@@ -333,7 +333,7 @@ const STEPS=[
 
 /* ===== 8. retour à l'énigme ===== */
 {cle:'retour-cube',beat:8,scene:'plan',d:1,set:PL({pts:'cube',pv:1}),sujet:'le cube de 2 + i',
-  text:[`Retour à l’énigme. La formule contient la racine cubique de ${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS} : on cherche un nombre de la forme <i>a</i> + ${I} dont le cube joue ce rôle.`,`Essaie ${h(T.CUBE.z)}, dont tu as calculé le carré.`],
+  text:[`Retour à l’énigme. La formule contient la racine cubique de ${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS} : on cherche un nombre de la forme <i>a</i> + ${I} qui puisse jouer ce rôle.`,`Essaie ${h(T.CUBE.z)}, dont tu as calculé le carré.`],
   deriv:[{tex:`(${tx(T.CUBE.z)})^2=${tx(T.CUBE.z2)}`,alt:`(${h(T.CUBE.z)})² = ${h(T.CUBE.z2)}`,r:'Le carré calculé plus haut.'},
     {tex:`(${tx(T.CUBE.z)})^3=(${tx(T.CUBE.z2)})(${tx(T.CUBE.z)})`,alt:`(${h(T.CUBE.z)})³ = (${h(T.CUBE.z2)})(${h(T.CUBE.z)})`,r:'Le cube est le carré multiplié encore une fois par le nombre.'},
     {tex:`=${T.CUBE.dev}`,alt:`= ${T.CUBE.devTxt}`,r:'On développe : quatre termes.'}],
@@ -344,7 +344,7 @@ const STEPS=[
     [h(T.CUBE.i2plus),false,`Tu as pris ${sup(I,2)} = +1 : ${cre(T.CUBE.z2)*cre(T.CUBE.z)} + ${cim(T.CUBE.z2)}. Or ${cim(T.CUBE.z2)}${sup(I,2)} = −${cim(T.CUBE.z2)}.`,`Que vaut ${cim(T.CUBE.z2)}${sup(I,2)} : +${cim(T.CUBE.z2)} ou −${cim(T.CUBE.z2)} ?`],
     [h(T.CUBE.sans),false,`Tu as oublié le terme ${cim(T.CUBE.z2)}${sup(I,2)} : il y a quatre termes, et le dernier retire ${cim(T.CUBE.z2)} au réel.`,'Combien de termes y a-t-il dans le développement de (<i>a</i> + <i>ib</i>)(<i>c</i> + <i>id</i>) ?']])}},
 {cle:'retour-conj',beat:8,scene:'plan',d:1,set:PL({pts:'cube2',pv:1}),sujet:'le conjugué d’un cube',
-  text:[`La formule contient aussi la racine cubique de ${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS} : on lui cherche un nombre au cube du même genre. Essaie ${h(cconj(T.CUBE.z))}.`,{t:`(${h(cconj(T.CUBE.z))})³ = ?, sans développer.`,fort:true}],
+  text:[`La formule contient aussi la racine cubique de ${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS} : il lui faut un nombre du même genre. Essaie ${h(cconj(T.CUBE.z))}.`,{t:`(${h(cconj(T.CUBE.z))})³ = ?, sans développer.`,fort:true}],
   pari:{...VF([
     [h(T.CUBE.conj),true,`Oui : le conjugué d’un produit est le produit des conjugués, donc (${h(cconj(T.CUBE.z))})³ est le conjugué de ${h(T.CUBE.z3)}.`],
     [h(T.CONJ_FAUX.meme),false,`Tu as lu le cube comme s’il effaçait le signe. (${h(cconj(T.CUBE.z))})³ est le conjugué de (${h(T.CUBE.z)})³ : la partie imaginaire change de signe.`,`(${h(cconj(T.CUBE.z))})³ est le conjugué de quel nombre ?`],
