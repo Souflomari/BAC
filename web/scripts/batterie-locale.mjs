@@ -39,6 +39,7 @@ const ETAPES = [
   ["modèle apprenant", ["node", "scripts/build-learner-inputs.mjs", "--verifie"]],
   ["migrations", ["node", "scripts/portes-migrations.mjs", "--porte"]],
   ["exercices des pilotes", ["node", "--no-warnings", "scripts/pilotes-exercices.mjs", "--porte"]],
+  ["réponses lisibles avant la question", ["node", "--no-warnings", "scripts/pilotes-fuites.mjs", "--porte"]],
 ];
 
 let rouges = 0;

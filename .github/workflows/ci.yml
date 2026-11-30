@@ -36,6 +36,8 @@ jobs:
         run: node scripts/liens-fichiers.mjs --porte
       - name: Exercices des pilotes (gabarits rejoués, réponses recalculées)
         run: node --no-warnings scripts/pilotes-exercices.mjs --porte
+      - name: Réponses lisibles avant la question (cliquet par leçon)
+        run: node --no-warnings scripts/pilotes-fuites.mjs --porte
       - name: validate-content (strict, toutes les notions)
         run: |
           dirs=$(find ../content -mindepth 2 -maxdepth 2 -type d -not -path '*_media-test*' | sed 's|^\.\./||' | sort)

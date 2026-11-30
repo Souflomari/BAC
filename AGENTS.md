@@ -27,6 +27,7 @@ L'état courant et le périmètre du lancement : [`docs/ETAT.md`](docs/ETAT.md).
 2. Une PR **brouillon** vers `claude/vibrant-fermi-v1lxj5`. Jamais vers `main`.
 3. Avant de pousser, depuis `web/` : `npx next build`, `npx tsc --noEmit`,
    `node scripts/pilotes-regles.mjs --porte`, `node scripts/pilotes-exercices.mjs --porte`,
+   `node scripts/pilotes-fuites.mjs --porte --detail`,
    `node scripts/token-gate.mjs`, `node scripts/contrast-gate.mjs`,
    `node scripts/syntaxe-vieux-moteurs.mjs` (« lookbehind dans src/ » reste à 0) ; à la racine :
    `scripts/verif-commit.sh` et `node web/scripts/liens-fichiers.mjs --porte`. Un contrôle rouge ne se pousse pas.
@@ -41,6 +42,12 @@ Pour chaque étape à question : rien à l'écran (titre de partie, titre et sou
 lecture, figure) ni dans l'étape précédente (texte, note, rétroactions) ne donne la réponse ; les options
 ont la même forme ; aucun leurre n'annonce sa propre erreur ; une leçon n'enseigne pas un geste qu'elle
 compte faux ailleurs.
+
+`node scripts/pilotes-fuites.mjs --detail` cherche une partie de ces défauts dans le texte des étapes
+(option seule chiffrée, plus longue, seule justifiée ; leurre qui s'annonce ; question oui/non ; réponse
+écrite à l'étape précédente). **Une leçon neuve part d'un plafond de 0** dans
+`web/scripts/pilotes-fuites.plafonds.json` : chaque signalement se corrige, ou se justifie en une phrase
+dans la PR avant de relever le plafond. Le script ne voit pas ce que la scène dessine.
 
 **Une leçon n'est jamais « finie » par celui qui l'a écrite.** Elle passe par
 [`.agents/workflows/relire-lecon.md`](.agents/workflows/relire-lecon.md), dans une conversation neuve,
