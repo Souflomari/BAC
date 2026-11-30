@@ -2,9 +2,9 @@
 
 > Relecture indépendante de la reprise faite d'après le rapport 20, en lecture du code seulement (pas de
 > rendu navigateur : les largeurs KaTeX et la géométrie à 390 px restent à contrôler à l'écran).
-> Lignes : fichiers de la branche `antigravity/dosage`, sous `web/src/components/pilote/`
-> (M = `dosage-moteur.js`, A = `dosage-scenes-a.js`, B = `dosage-scenes-b.js`, O = `dosage-outils.js`,
-> X = `exercices/dosage.js`, S = `web/scripts/apprentissage-gen/spec-dosage.mjs`).
+> Lignes : fichiers de la branche d'Antigravity pour le dosage, absents de cette branche tant que la PR 20
+> n'est pas fusionnée (M = le moteur de la leçon, A et B = ses scènes a et b, O = ses outils,
+> X = ses exercices, S = sa fiche de catalogue d'apprentissage).
 
 **Bilan.** Sur les 33 points du rapport 20 : 21 corrigés sans réserve, 8 corrigés avec un défaut à côté
 (n° 1, 2, 6, 9, 13, 27, 29, 31), 4 pas vraiment corrigés (n° 10, 20, 25, 26). Aucun bloquant ne reste.
