@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-10-22.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-11-30.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -44,8 +44,33 @@ Maths et physique-chimie pour SM, PC et SVT ; SVT pour SVT et SM ; sciences de l
 et anglais après. Les leçons d'abord, puis les exercices (à refaire, plus visuels) ; examens tels quels ;
 collecte anonyme branchée avant le lancement. Antigravity écrit les leçons à partir des plans, avec les
 règles de [`AGENTS.md`](../AGENTS.md) et les flux de `.agents/workflows/` ; rien n'entre sans relecture
-critique. **À faire en premier à la reprise** : la liste des notions du premier semestre par filière,
-tirée du programme officiel, et ce qu'il reste à écrire dedans.
+critique.
+
+**Reprise du 2026-11-30.**
+
+- **La carte du premier semestre** est écrite et sourcée : [`refonte/10-premier-semestre.md`](refonte/10-premier-semestre.md).
+  Le découpage en semestres n'est officiel que pour la SVT ; sept points restent sans source et attendent
+  un enseignant. La file d'Antigravity ([`revue-externe/FILE-ANTIGRAVITY.md`](revue-externe/FILE-ANTIGRAVITY.md))
+  est refaite d'après cette carte.
+- **Deux leçons écrites par Antigravity, pas encore fusionnées** : acides et bases (PR 19, 51 étapes ;
+  relue, 9 points bloquants dans le [rapport 21](revue-externe/rapports/21-relecture-acides-bases.md),
+  **non corrigée**) et dosage (PR 20, 48 étapes ; 14 points bloquants dans le
+  [rapport 20](revue-externe/rapports/20-relecture-dosage.md), corrigés ; vérification indépendante dans le
+  [rapport 22](revue-externe/rapports/22-verification-dosage.md) : plus aucun bloquant, 16 points à
+  corriger, 6 à discuter). Répartition retenue : le modèle le moins coûteux d'Antigravity écrit, planifie
+  et corrige ; le plus fort relit dans le navigateur.
+- **Ce que les relectures ont mesuré** : une leçon sort avec 6 à 14 points bloquants quel que soit
+  l'auteur ; une correction en retire la plupart et en laisse une quinzaine de petits. Chaque leçon passe
+  donc par deux passes de correction.
+- **Un contrôle nouveau, `web/scripts/pilotes-fuites.mjs`**, en CI et dans la batterie locale : il repère
+  la bonne réponse reconnaissable à sa forme (seule chiffrée, la plus longue, seule justifiée, leurre qui
+  dit son erreur) ou déjà écrite dans le texte de l'étape ou de la précédente. Plafond par leçon dans
+  `pilotes-fuites.plafonds.json`, qui ne peut que baisser ; une leçon nouvelle part de zéro. Il ne voit
+  pas ce que dessinent les scènes : la relecture dans le navigateur reste nécessaire.
+- **Reste, dans l'ordre** : corriger acides et bases, seconde passe du dosage, puis fusion des deux ;
+  plans des six leçons de la file ; conception de la collecte anonyme et séance supervisée de production ;
+  maquette des exercices refaits sur une notion ; seconde relecture des trois leçons du 25 novembre et
+  contrôle de leurs animations en mouvement réel.
 
 ## Décisions attendues du propriétaire
 

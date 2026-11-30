@@ -140,7 +140,7 @@ export function scenesE(ctx, O) {
       this.cen.forEach((c, i) => { c.setAttribute("cx", f1((sx(2 * i) + sx(2 * i + 1)) / 2)); c.setAttribute("cy", CY); c.style.opacity = cen; });
       this.cen2.forEach((c, k) => { c.setAttribute("cx", f1(sx(k))); c.setAttribute("cy", CY); c.style.opacity = 1 - cen; });
       /* le chiasma : entre les deux chromatides internes, à mi-hauteur de la zone */
-      const wc = clamp(u / 0.7, 0, 1) * clamp((1.5 - u) / 0.4, 0, 1), xm = (sx(1) + sx(2)) / 2, ym = (YA + YB) / 2;
+      const wc = clamp(u / 0.7, 0, 1) * clamp((1.2 - u) / 0.2, 0, 1), xm = (sx(1) + sx(2)) / 2, ym = (YA + YB) / 2;
       const cr = this.chi.firstChild; cr.setAttribute("cx", f1(xm)); cr.setAttribute("cy", f1(ym));
       this.chiT.setAttribute("x", f1(sx(3) + 48)); this.chiT.setAttribute("y", f1(ym + 8));
       show(this.chi, wc);

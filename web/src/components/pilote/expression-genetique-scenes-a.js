@@ -238,9 +238,9 @@ scene('drep',{
     this.bandS=E('rect',{x:364,width:72,height:18,rx:9,class:'s-ink'},this.gl);
     this.bandM=E('rect',{x:564,width:72,height:18,rx:9,class:'s-a'},this.gl);
     E('line',{x1:740,y1:150,x2:740,y2:500,class:'k-dim','stroke-width':2,'marker-end':'url(#arw)'},this.gl);
-    txt(this.gl,758,320,'les molécules','t-sous');txt(this.gl,758,344,'avancent','t-sous');txt(this.gl,758,368,'vers le pôle +','t-sous');
-    txt(this.gl,400,562,'hémoglobine','t-sous','middle');txt(this.gl,400,588,'normale (HbA)','t-titre s-ink','middle');
-    txt(this.gl,600,562,'hémoglobine','t-sous','middle');txt(this.gl,600,588,'des malades (HbS)','t-titre s-a','middle');
+    txt(this.gl,758,312,'les molécules','t-sous');txt(this.gl,758,344,'avancent','t-sous');txt(this.gl,758,376,'vers le pôle +','t-sous');
+    txt(this.gl,400,562,'hémoglobine','t-sous','middle');txt(this.gl,388,592,'normale (HbA)','t-titre s-ink','middle');
+    txt(this.gl,600,562,'hémoglobine','t-sous','middle');txt(this.gl,612,592,'malades (HbS)','t-titre s-a','middle');
     txt(this.gl,500,624,'schéma du test d’aujourd’hui : l’HbS avance moins loin vers le pôle +','t-sous','middle');
     /* la chaîne β : le maillon d'Ingram */
     this.ch=E('g',{},g);

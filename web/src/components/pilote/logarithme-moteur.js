@@ -534,7 +534,7 @@ scene('courbe',{
 
 /* ---------- 8. les règles de ln, sur les aires ---------- */
 scene('bandes',{
-  p:{tit:'',sous:'',r1:0,r2:0,br6:0,quot:0,r4:0,b3:0,h4:0,s12:0,z1:0,q38:0},
+  p:{tit:'',sous:'',r1:0,r2:0,br6:0,quot:0,qc:0,r4:0,b3:0,h4:0,s12:0,z1:0,q38:0},
   build(g){
     const X=x=>90+100*x,Y=y=>580-220*y;this.X=X;this.Y=Y;
     this.tit=RT(g,60,64,'','t-titre s-ink');this.sous=RT(g,60,90,'','t-sous');
@@ -558,7 +558,9 @@ scene('bandes',{
     // le produit, puis le quotient lu sur la même figure
     this.setR('r1',1,2,p.r1*(1-.6*q),'f-b');this.r1O.setAttribute('d',region(this.X,this.Y,1,2));show(this.r1O,p.r1*q);
     this.setR('r2',2,6,p.r2,'f-a');
-    this.lab('r1',1,2,q>.5?'ln 2':'ln 2 ≈ 0,69',p.r1);this.lab('r2',2,6,q>.5?'ln 6 − ln 2 = ln 3':'≈ 1,10 : c’est ln 3',p.r2);
+    this.lab('r1',1,2,q>.5?'ln 2':'ln 2 ≈ 0,69',p.r1);this.lab('r2',2,6,p.qc>.5?'ln 6 − ln 2 = ln 3':'≈ 1,10 : c’est ln 3',p.r2);
+    // au-dessus de la courbe 1/x, que le libellé coupait sur téléphone
+    this.L.r2.setAttribute('y',this.Y(.5)-14);
     this.brace('b6',1,6,q>.5?'ln 6':'ln 6 ≈ 1,79',p.br6);
     // la puissance : trois bandes égales
     this.setR('r4',1,8,p.r4*(1-p.b3),'f-b');this.lab('r4',1,8,'ln 8 ?',p.r4*(1-p.b3));
@@ -899,10 +901,10 @@ const STEPS=[
   text:['Des aires sortent toutes les règles de calcul de ln. Tu en as déjà deux, pour <i>a</i> > 0 et <i>b</i> > 0.',
     {t:'Le produit : le logarithme d’un produit est la somme des logarithmes. L’inverse, vu à gauche de 1.',a:1}],
   tex:[['\\ln(ab) = \\ln a + \\ln b','ln(ab) = ln a + ln b'],['\\ln\\dfrac{1}{a} = -\\ln a','ln(1/a) = −ln a']]},
-{cle:'r-quotient',beat:8,scene:'bandes',set:{tit:'Le quotient, sur les aires',sous:'6 ÷ 2 = 3'},seq:[{p:{quot:1},d:900,w:300}],
+{cle:'r-quotient',beat:8,scene:'bandes',set:{tit:'Le quotient, sur les aires',sous:'6 ÷ 2 = 3',qc:0},seq:[{p:{quot:1},d:900,w:300}],
   deriv:[
     {tex:'\\ln\\dfrac{a}{b} = \\ln\\Big(a \\times \\dfrac{1}{b}\\Big)',alt:'ln(a/b) = ln(a × 1/b)',r:'Diviser par <i>b</i>, c’est multiplier par 1/<i>b</i>.'}],
-  pari:{label:'La ligne suivante ?',apres:{tex:[['\\ln\\dfrac{a}{b} = \\ln a + \\ln\\dfrac{1}{b} = \\ln a - \\ln b','ln(a/b) = ln a + ln(1/b) = ln a − ln b']]},opts:[
+  pari:{label:'La ligne suivante ?',reveal:[{p:{qc:1},d:700}],apres:{tex:[['\\ln\\dfrac{a}{b} = \\ln a + \\ln\\dfrac{1}{b} = \\ln a - \\ln b','ln(a/b) = ln a + ln(1/b) = ln a − ln b']]},opts:[
     {t:'ln <i>a</i> + ln(1/<i>b</i>)',ok:true,fb:'Oui : la règle du produit.'},
     {t:'ln <i>a</i> × ln(1/<i>b</i>)',indice:'ln change-t-il un produit en produit, ou en somme ?',fb:'ln change un produit en somme, jamais en produit.'},
     {t:'ln <i>a</i> / ln <i>b</i>',indice:'La ligne écrite est un produit. Quelle règle s’applique ?',fb:'C’est l’erreur ln(<i>a</i>/<i>b</i>) = ln <i>a</i> / ln <i>b</i>.'}]}},

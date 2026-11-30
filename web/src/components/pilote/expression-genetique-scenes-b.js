@@ -17,11 +17,11 @@ const PN=18;
 export function verdict(A){
   if(A.kind==='normal')return{t:'Allèle normal',s:'Choisis un nucléotide du brin non transcrit, puis change-le.',n:''};
   const n=CONNUS[A.m]||'';
-  if(A.kind==='silencieuse')return{t:`Silencieuse · ${toARN(A.cN)} → ${toARN(A.cM)}`,s:`Substitution : le triplet ${A.j} change, l’acide aminé non (${AA3[A.aN]}). La protéine est identique.`,n};
-  if(A.kind==='faux-sens')return{t:`Faux-sens · ${AA3[A.aN]} ${A.j} → ${AA3[A.aM]}`,s:`Substitution : un seul acide aminé change ; la chaîne garde ${A.len} acides aminés.`,n};
-  if(A.kind==='non-sens')return{t:`Non-sens · le codon ${A.j} devient ${toARN(A.cM)}`,s:`Substitution : un codon stop ; la chaîne s’arrête après ${A.j-1} acides aminés au lieu de ${L_MURE}.`,n};
+  if(A.kind==='silencieuse')return{t:`Silencieuse · ${toARN(A.cN)} → ${toARN(A.cM)}`,s:`Le triplet ${A.j} change, pas l’acide aminé (${AA3[A.aN]}) : même protéine.`,n};
+  if(A.kind==='faux-sens')return{t:`Faux-sens · ${AA3[A.aN]} ${A.j} → ${AA3[A.aM]}`,s:`Un seul acide aminé change ; la chaîne garde ${A.len} acides aminés.`,n};
+  if(A.kind==='non-sens')return{t:`Non-sens · le codon ${A.j} devient ${toARN(A.cM)}`,s:`Codon stop : chaîne de ${A.j-1} acides aminés au lieu de ${L_MURE}.`,n};
   const op=A.t==='d'?'Délétion':'Insertion';
-  return{t:`Décalage du cadre de lecture · ${op.toLowerCase()}`,s:A.len!=null?`${op} d’un nucléotide : tout change à partir du n° ${A.first} ; stop au codon ${A.tr.stop} → ${A.len} acides aminés au lieu de ${L_MURE}.`:`${op} d’un nucléotide : tout change à partir du n° ${A.first}, sans stop avant la fin du gène.`,n};
+  return{t:`Décalage du cadre de lecture · ${op.toLowerCase()}`,s:A.len!=null?`${op} : tout change dès le n° ${A.first} ; stop au codon ${A.tr.stop}, ${A.len} acides aminés.`:`${op} : tout change dès le n° ${A.first}, sans stop avant la fin du gène.`,n};
 }
 
 export function scenesB(ctx){
@@ -202,6 +202,8 @@ scene('code',{
     for(let r=0;r<4;r++)for(let c=0;c<4;c++)for(let l=0;l<4;l++){const cod=B4[r]+B4[c]+B4[l];
       this.hl[cod]=E('rect',{x:x0+c*cw+2,y:y0+(r*4+l)*lh+1,width:cw-4,height:lh-2,rx:2,class:'reg f-b'},this.tab);}
     txt(this.tab,x0+2*cw,72,'deuxième base','t-sous','middle');
+    // l'initiation : une ligne sous le tableau (dans la cellule, elle écrasait « Met » au téléphone)
+    txt(this.tab,x0,670,'AUG : codon d’initiation','t-sous','start');
     E('text',{x:938,y:y0+8*lh,class:'t-sous','text-anchor':'middle',transform:`rotate(90 938 ${y0+8*lh})`,text:'troisième base'},this.tab);
     E('text',{x:62,y:y0+8*lh,class:'t-sous','text-anchor':'middle',transform:`rotate(-90 62 ${y0+8*lh})`,text:'première base'},this.tab);
     for(let c=0;c<4;c++)E('text',{x:x0+c*cw+cw/2,y:106,class:'mono t-titre s-ink','text-anchor':'middle',text:B4[c]},this.tab);
@@ -213,7 +215,6 @@ scene('code',{
       const cod=B4[r]+B4[c]+B4[l],a=CODE[cod],x=x0+c*cw,y=y0+(r*4+l)*lh+21;
       E('text',{x:x+14,y,class:'mono eg-cod s-ink',text:cod},this.tab);
       E('text',{x:x+80,y,class:'eg-aa '+(a==='*'?'s-a':'s-ink'),text:AA3[a]},this.tab);
-      if(cod==='AUG')E('text',{x:x+122,y,class:'t-sous',text:'initiation'},this.tab);
       const hit=E('rect',{x,y:y-21,width:cw,height:lh,class:'eg-hit'},this.tab);
       hit.addEventListener('click',()=>{const st=ctx.etape();if(st&&st.ctl==='table'){this.p.sel=cod;this.render();hooks.onCodon&&hooks.onCodon();}});
     }
@@ -322,7 +323,7 @@ scene('transl',{
 });
 
 /* ---------- 6. l'atelier de mutation ---------- */
-const XA=i=>176+i*34+Math.floor(i/3)*10,CXA=c=>XA(3*c+1),BX=j=>170+j*44;
+const XA=i=>176+i*34+Math.floor(i/3)*10,CXA=c=>XA(3*c+1),BX=j=>150+j*46;
 function dispOf(n,A){if(!A.m||A.t==='s')return n;if(A.t==='d')return n<A.k?n:n===A.k?null:n-1;return n<A.k?n:n+1;}
 function normOf(d,A){if(!A.m||A.t==='s')return d;if(A.t==='d')return d<A.k?d:d+1;return d<A.k?d:d===A.k?A.k:d-1;}
 scene('atelier',{
@@ -331,10 +332,10 @@ scene('atelier',{
     this.top=E('g',{},g);
     txt(this.top,500,56,'Atelier : les triplets 1 à 7, comptés depuis le premier montré','t-titre s-ink','middle');
     for(let c=0;c<7;c++)this['n'+c]=txt(this.top,CXA(c),98,String(c+1),'t-sous','middle');
-    txt(this.top,44,142,'brin non','t-sous');txt(this.top,44,162,'transcrit','t-sous');
-    txt(this.top,44,192,'brin','t-sous');txt(this.top,44,212,'transcrit','t-sous');
-    txt(this.top,44,262,'ARNm','t-sous');
-    txt(this.top,44,308,'acides','t-sous');txt(this.top,44,328,'aminés','t-sous');
+    txt(this.top,8,126,'brin non','t-sous');txt(this.top,8,158,'transcrit','t-sous');
+    txt(this.top,8,196,'brin','t-sous');txt(this.top,8,228,'transcrit','t-sous');
+    txt(this.top,8,262,'ARNm','t-sous');
+    txt(this.top,8,304,'acides','t-sous');txt(this.top,8,336,'aminés','t-sous');
     txt(this.top,XA(0)-26,150,'5′','t-sous','middle');txt(this.top,XA(20)+26,150,'3′','t-sous','middle');
     txt(this.top,XA(0)-26,202,'3′','t-sous','middle');txt(this.top,XA(20)+26,202,'5′','t-sous','middle');
     txt(this.top,XA(0)-26,262,'5′','t-sous','middle');txt(this.top,XA(20)+26,262,'3′','t-sous','middle');
@@ -352,9 +353,9 @@ scene('atelier',{
     this.aa=[];for(let c=0;c<7;c++){E('path',{d:`M${XA(3*c)-12} 274v6H${XA(3*c+2)+12}v-6`,class:'k-dim nofill','stroke-width':1.5},this.top);this.aa.push(txt(this.top,CXA(c),318,'','t-titre s-ink','middle'));}
     // les deux chaînes
     this.pr=E('g',{},g);
-    txt(this.pr,44,402,'chaîne','t-sous');txt(this.pr,44,422,'normale','t-sous');
-    txt(this.pr,44,486,'chaîne','t-sous');txt(this.pr,44,506,'mutée','t-sous');
-    const mkRow=y=>[...Array(PN)].map((_,j)=>{const bg=E('g',{},this.pr);if(j)E('line',{x1:BX(j)-44+20,x2:BX(j)-20,y1:y,y2:y,class:'k-line','stroke-width':2},bg);
+    txt(this.pr,8,396,'chaîne','t-sous');txt(this.pr,8,428,'normale','t-sous');
+    txt(this.pr,8,480,'chaîne','t-sous');txt(this.pr,8,512,'mutée','t-sous');
+    const mkRow=y=>[...Array(PN)].map((_,j)=>{const bg=E('g',{},this.pr);if(j)E('line',{x1:BX(j)-46+20,x2:BX(j)-20,y1:y,y2:y,class:'k-line','stroke-width':2},bg);
       const c=E('circle',{cx:BX(j),cy:y,r:20,class:'eg-bd'},bg),t=E('text',{x:BX(j),y:y+5.5,class:'eg-l16 s-ink','text-anchor':'middle'},bg);return{bg,c,t};});
     for(let j=0;j<PN;j++)txt(this.pr,BX(j),376,String(j+1),j===5?'t-titre s-ink':'t-sous','middle');
     this.rowN=mkRow(410);this.rowM=mkRow(494);
@@ -380,8 +381,8 @@ scene('atelier',{
     show(this.pr,p.prot);
     for(let j=0;j<PN;j++){const n=j+1,aN=NORMAL.aa[n],R=this.rowN[j];R.t.textContent=AA3[aN];
       const M=this.rowM[j],aM=A.tr.aa[n],isStop=A.tr.stop===n;
-      if(aM){M.bg.style.opacity=1;const df=aM!==aN;M.c.setAttribute('class',df?'eg-bd eg-bd-x':'eg-bd');M.t.textContent=AA3[aM];M.t.setAttribute('class','eg-l16 '+(df?'s-a':'s-ink'));}
-      else if(isStop){M.bg.style.opacity=1;M.c.setAttribute('class','eg-bd eg-bd-stop');M.t.textContent='stop';M.t.setAttribute('class','eg-l16 s-a');}
+      if(aM){M.bg.style.opacity=1;const df=aM!==aN;M.c.setAttribute('class',df?'eg-bd eg-bd-x':'eg-bd');M.t.textContent=AA3[aM];M.t.setAttribute('x',BX(j));M.t.setAttribute('class','eg-l16 '+(df?'s-a':'s-ink'));}
+      else if(isStop){M.bg.style.opacity=1;M.c.setAttribute('class','eg-bd eg-bd-stop');M.t.textContent='stop';M.t.setAttribute('x',BX(j)+9);M.t.setAttribute('class','eg-l16 s-a');}
       else M.bg.style.opacity=0;}
     show(this.dotM,A.tr.stop===-1||A.tr.stop>PN?1:0);
     const V=verdict(A);this.vT.textContent=ty(V.t);this.vS.textContent=ty(V.s);this.vN.textContent=ty(V.n);

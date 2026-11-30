@@ -299,7 +299,7 @@ const STEPS = [
     { t: "2 classes à ½ : l’hypothèse est juste", fb: `Tu avais prévu deux classes. Il y en a quatre : deux grandes, ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, et deux petites, ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}.` },
     { t: "4 classes à ¼ : les gènes sont indépendants", fb: `Tu avais prévu quatre classes égales. Ce sont deux grandes, ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, et deux petites, ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}.` },
     { t: "4 classes, deux grandes et deux petites", fb: `Tu avais vu juste : ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, puis ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}. Les grandes viennent des chromosomes du parent ; pour les petites, il s’est passé autre chose.` }] } },
-{ cle: "quatre-classes", beat: 6, scene: "echiquier", set: GR(D(CAS.sourisTC, { sub: "test-cross : largeurs proportionnelles, petites classes élargies" }), { fill: 4, aire: 1, phe: 1, leg: 0 }), sujet: "quatre classes inégales",
+{ cle: "quatre-classes", beat: 6, scene: "echiquier", set: GR(D(CAS.sourisTC, { sub: "test-cross : largeurs proportionnelles" }), { fill: 4, aire: 1, phe: 1, leg: 0 }), sujet: "quatre classes inégales",
   text: ["Chaque classe prend une largeur proportionnelle à son pourcentage.", { t: "Quatre classes : les gènes sont-ils indépendants ?", fort: true }],
   pari: { label: "Réponds", ...VF([
     ["non : liés, car les classes sont très inégales", true, "Oui : des gènes indépendants donneraient quatre classes égales."],

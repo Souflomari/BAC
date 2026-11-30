@@ -221,7 +221,7 @@ scene("loi", {
 
 /* ---------- les mesures de Rutherford (1900) ---------- */
 scene("ruther", {
-  p: { pts: 0, stairs: 0 },
+  p: { pts: 0, rest: 0, stairs: 0 },
   build(g) {
     const X = (t) => 110 + (780 * t) / 360, Y = (v) => 590 - 440 * v;
     this.ti = titre(g, "Le gaz du thorium, mesuré par Rutherford", "Philosophical Magazine, janvier 1900, tableau III");
@@ -238,7 +238,9 @@ scene("ruther", {
   },
   render() {
     const p = this.p;
-    this.pts.forEach((c, j) => show(c, clamp(p.pts * RUTH.length - j, 0, 1))); show(this.a62, clamp(p.pts * 2 - 1, 0, 1));
+    // avant le pari : seulement les mesures jusqu'à la première demi-vie ; le reste (dont 118 s) vient avec la réponse
+    const k = 3, m = RUTH.length - k;
+    this.pts.forEach((c, j) => show(c, j < k ? clamp(p.pts * k - j, 0, 1) : clamp(p.rest * m - (j - k), 0, 1))); show(this.a62, clamp(p.pts * 2 - 1, 0, 1));
     this.st.forEach((s, i) => show(s, clamp(p.stairs * 4 - i, 0, 1))); show(this.a118, clamp(p.stairs * 2 - 1, 0, 1));
   },
 });

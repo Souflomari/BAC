@@ -464,7 +464,7 @@ export function OuJEnSuis({ libelles }: { libelles: Record<string, string> }) {
         ) : (
           <>
             <p className="mt-6 font-mono text-caption text-secondary" data-state-source="journal:lu">
-              {fr(`Fondé sur ${pluriel(analyse.lecture.evenements, "réponse", "réponses")}, gardées sur cet appareil.`)}
+              {fr(`Fondé sur ${pluriel(analyse.lecture.evenements, "réponse", "réponses")}, ${analyse.lecture.evenements > 1 ? "gardées" : "gardée"} sur cet appareil.`)}
               {analyse.lecture.horlogeDouteuse ? fr(" L’horloge de l’appareil semble fausse : certaines dates ont été ramenées à des valeurs plausibles.") : ""}
             </p>
             <ProchainePas actions={analyse.actions} evenements={analyse.lecture.evenements} libelles={libelles} />

@@ -297,9 +297,9 @@ const STEPS=[
     {tex:tx`N(2\,t_{1/2})=\dfrac12\times\dfrac{N_0}{2}=\dfrac{N_0}{4}`,alt:'N(2 t½) = ½ × N₀/2 = N₀/4',r:'Pendant la deuxième, la moitié de ce qui restait part à son tour.',p:{st2:1}},
     {tex:tx`N(3\,t_{1/2})=\dfrac12\times\dfrac{N_0}{4}=\dfrac{N_0}{8}`,alt:'N(3 t½) = ½ × N₀/4 = N₀/8',r:'Une division par 2 à chaque demi-vie.',p:{st3:1}},
     {tex:tx`N(n\,t_{1/2})=\dfrac{N_0}{2^{n}}`,alt:'N(n t½) = N₀/2ⁿ',r:`Divisé <i>n</i> fois par 2 : par 2<sup><i>n</i></sup>, pas par <i>n</i>. C’est ce qui <b>reste</b> ; les noyaux désintégrés sont ${N0} − ${N0}/2<sup><i>n</i></sup>.`,p:{st4:1}}]},
-{cle:'ruther',beat:4,scene:'ruther',tag:'1900 · Montréal',set:{pts:0,stairs:0},seq:[{p:{pts:1},d:1600,w:200}],
+{cle:'ruther',beat:4,scene:'ruther',tag:'1900 · Montréal',set:{pts:0,rest:0,stairs:0},seq:[{p:{pts:1},d:1000,w:200}],
   text:['Des noyaux véritables font-ils pareil ? Voici les mesures de Rutherford sur le gaz de l’énigme.',{t:'Son rayonnement tombe à la moitié en une minute environ : 0,51 à 62 s.',a:0},'Au bout de combien de temps tombe-t-il au quart ?'],
-  pari:{reveal:[{p:{stairs:1},d:1600}],...BET([
+  pari:{reveal:[{p:{rest:1},d:1400},{p:{stairs:1},d:1600}],...BET([
     ['Vers 1 min 30 s','Un quart, c’est la moitié de la moitié : deux demi-vies, donc vers 2 min. Sa mesure à 118 s : 0,23, presque un quart.'],
     ['Vers 2 min','Oui : la moitié de la moitié, deux demi-vies. Sa mesure à 118 s : 0,23, presque un quart.',1],
     ['Vers 4 min','Quatre minutes, ce serait quatre demi-vies : un seizième. Le quart, c’est deux demi-vies, vers 2 min. Sa mesure à 118 s : 0,23.']])}},

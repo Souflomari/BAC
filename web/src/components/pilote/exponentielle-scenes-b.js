@@ -91,7 +91,8 @@ scene("expo", {
     this.lF = FCN.map((F) => F && fx(pl, X(F.lx), Y(F.ly), F.lab, "t-lab2 s-ink", F.an));
     this.tgL = E("line", { class: "k-a", "stroke-width": 3 }, cg);
     this.lEx = fx(pl, X(1.9) - 16, Y(Math.exp(1.9)) + 6, "*y* = e^{*x*}", "t-lab2 s-ink", "end");
-    this.lU3 = fx(pl, X(0.5) - 18, Y(Math.exp(1.5)) - 10, "*y* = e^{3*x*}", "t-lab2 s-ink", "end");
+    // à droite de la courbe, en haut : à gauche, le nom coupait la graduation de l'axe des y
+    this.lU3 = fx(pl, X(0.7) + 4, Y(7.5), "*y* = e^{3*x*}", "t-lab2 s-ink", "start");
     this.kT = fx(pl, X(3.25), 0, "", "t-lab2 s-ink", "end");
     this.kP = E("g", {}, pl);
     this.kD = E("circle", { r: 8, class: "s-a" }, this.kP); this.kS = fx(this.kP, 0, 0, "", "t-lab2 s-ink", "middle");
@@ -185,7 +186,7 @@ scene("taux", {
     this.rise = E("line", { class: "k-ink", "stroke-width": 4 }, g);
     this.dL = fx(g, 0, 0, "", "t-lab2 s-ink");
     this.pA = E("circle", { r: 7, class: "s-ink" }, g); this.pB = E("circle", { r: 7, class: "s-ink" }, g);
-    this.lA = fx(g, X(0) + 12, Y(0) + 26, "0", "t-lab2 s-ink"); this.lB = fx(g, 0, Y(0) + 26, "*x*", "t-lab2 s-ink", "middle");
+    this.lA = fx(g, X(0) + 12, Y(0) + 26, "0", "t-lab2 s-ink"); this.lB = fx(g, 0, Y(0) + 56, "*x*", "t-lab2 s-ink", "middle");
     // la tangente, et sa pente : la seule chose en rouge
     this.tanL = E("line", { class: "k-a", "stroke-width": 3 }, g);
     this.box = E("text", { x: 940, y: 650, class: "t-lab2 s-ink", "text-anchor": "end" }, g);
