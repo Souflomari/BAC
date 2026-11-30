@@ -27,8 +27,16 @@
  * Capacités du cadre 2025 : docs/referentiel/maths-sexp.yaml (2.4.1, 2.4.4, 2.4.8, 2.4.9) et
  * maths-sm.yaml (2.2.1, 2.2.3, 2.2.5, 2.2.6).
  */
-import { NB, fr, ent, M, TN, outilsScene } from "./exponentielle-outils";
-export { NB, fr, ent, M, TN, outilsScene };
+import { NB, fr, ent, M, TN, outilsScene as outilsBase } from "./exponentielle-outils";
+export { NB, fr, ent, M, TN };
+
+/** Les outils de scène de la leçon exponentielle, avec un filet d'air après un « i » italique qui précède un exposant ou
+ *  une racine : l'oblique synthétique du i (Archivo n'a pas d'italique) poussait son point sous l'exposant (« i² ») et sous
+ *  le signe √ (« i√(−Δ) »). */
+export function outilsScene(ctx) {
+  const O = outilsBase(ctx), air = (t) => (typeof t === "string" ? t.replace(/\*i\*(?=\^\{|√)/g, "*i* ") : t);
+  return { ...O, fx: (g, x, y, t, c, a) => O.fx(g, x, y, air(t), c, a), setFx: (e, t) => O.setFx(e, air(t)) };
+}
 
 /* ---------- fractions : [numérateur, dénominateur], réduites, dénominateur > 0 ---------- */
 const pgcd = (a, b) => (b ? pgcd(b, a % b) : Math.abs(a));

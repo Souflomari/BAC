@@ -53,8 +53,9 @@ const FORM = `Cardan, 1545 : *x* = ^{3}√(${CARDAN_DEMI} + √−${CARDAN_MOINS
 scene("cardan", {
   p: { cb: 0, x4: 0, form: 0, trois: 0, quatre: 0 },
   build(g) {
-    this.eq = fx(g, 60, 58, `*x*^{3} = ${CARDAN.p}*x* + ${CARDAN.q}`, "t-lab2 s-ink");
-    this.fm = fx(g, 60, 90, FORM, "t-lab s-ink");
+    g = E("g", { class: "cx-cardan" }, g);
+    this.eq = fx(g, 60, 46, `*x*^{3} = ${CARDAN.p}*x* + ${CARDAN.q}`, "t-lab2 s-ink cx-eq");
+    this.fm = fx(g, 60, 92, FORM, "t-lab s-ink cx-fm");
     this.ax = E("g", {}, g);
     E("line", { x1: PL.x0, x2: PL.x1, y1: Y(0), y2: Y(0), class: "k-dim", "stroke-width": 1.6 }, this.ax);
     E("line", { x1: X(0), x2: X(0), y1: PL.y0, y2: PL.y1, class: "k-dim", "stroke-width": 1.6 }, this.ax);
@@ -69,7 +70,7 @@ scene("cardan", {
     this.g4 = E("g", {}, g);
     this.r4 = E("circle", { cx: X(CUB_RAC[2]), cy: Y(0), r: 20, class: "k-a nofill", "stroke-width": 3 }, g);
     E("circle", { cx: X(CUB_RAC[2]), cy: Y(0), r: 9, class: "s-a" }, this.g4);
-    fx(this.g4, X(CUB_RAC[2]) + 4, Y(0) - 18, ent(CUB_RAC[2]), "t-lab2 s-ink", "middle");
+    fx(this.g4, X(CUB_RAC[2]) - 16, Y(0) - 20, ent(CUB_RAC[2]), "t-lab2 s-ink", "end");
     this.g3 = E("g", {}, g);
     [0, 1].forEach((i) => {
       const x = CUB_RAC[i];

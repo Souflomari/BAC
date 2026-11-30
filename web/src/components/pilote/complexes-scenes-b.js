@@ -61,11 +61,12 @@ scene("plan", {
     this.tys = Array.from({ length: NTY }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim", "end") }));
     this.nomR = fx(g, 0, 0, "axe des réels", "t-lab s-dim");
     this.nomI = fx(g, 0, 0, "axe des imaginaires", "t-lab s-dim", "middle");
-    this.oT = fx(g, 0, 0, "O", "t-lab s-ink", "end");
+    this.oT = fx(g, 0, 0, "O", "t-lab s-ink", "start");
     // les cercles et le segment, sous les points
     const cg = E("g", { "clip-path": "url(#cx-clip-plan)" }, g);
     this.cir = [0, 1].map(() => E("path", { class: "k-a nofill", "stroke-width": 3.4, pathLength: 1000, "stroke-dasharray": "1000 1000", "stroke-linecap": "round" }, cg));
     this.cirT = [0, 1].map(() => fx(g, 0, 0, "", "t-lab2 s-ink"));
+    this.tri = E("path", { class: "k-ink nofill", "stroke-width": 2.6, "stroke-linejoin": "round" }, g);
     this.rad = E("line", { class: "k-ink", "stroke-dasharray": "7 6", "stroke-width": 2.2 }, g);
     this.radT = fx(g, 0, 0, "", "t-lab2 s-ink");
     this.seg = E("path", { class: "k-a nofill", "stroke-width": 4.2, pathLength: 1000, "stroke-dasharray": "1000 1000", "stroke-linecap": "round" }, g);
@@ -78,6 +79,8 @@ scene("plan", {
     this.mirAx = E("line", { class: "k-ink", "stroke-dasharray": "14 9", "stroke-width": 3.6 }, g);
     this.arr = E("line", { class: "k-a", "stroke-width": 4, "marker-end": "url(#arw)" }, g);
     this.eqr = E("path", { class: "k-ink nofill", "stroke-width": 2.6 }, g);
+    this.ov1 = E("line", { class: "k-ink", "stroke-width": 2.4 }, g);
+    this.ov2 = E("line", { class: "k-ink", "stroke-width": 2.4 }, g);
     // les points : le point principal, son conjugué (produit), le produit, les quatre quarts, les ensembles, les candidats
     const pt = (r, cls, anchor) => { const gg = E("g", {}, g); return { g: gg, c: E("circle", { r, class: cls }, gg), t: fx(gg, 0, 0, "", "t-lab2 s-ink", anchor) }; };
     this.pz = pt(8, "s-ink");
@@ -97,8 +100,8 @@ scene("plan", {
     // un point étiqueté : (x, y) dans le repère, un texte, une ancre choisie selon la place
     const dot = (o, x, y, txt, op = 1, dx = 12, dy = -12, milieu = false) => {
       set(o.c, { cx: X(x), cy: Y(y) }); const px = X(x);
-      const fin = px > PLOT.x1 - 190, bas = y < -0.01 && dy < 0;
-      if (txt != null) { setFx(o.t, txt); at(o.t, milieu ? px : px + (fin ? -dx : dx), Y(y) + (bas ? 34 : dy)); o.t.setAttribute("text-anchor", milieu ? "middle" : fin ? "end" : "start"); }
+      const gauche = milieu === "g", fin = gauche || px > PLOT.x1 - 190, bas = y < -0.01 && dy < 0;
+      if (txt != null) { setFx(o.t, txt); at(o.t, milieu === true ? px : px + (fin ? -dx : dx), Y(y) + (bas ? 34 : dy)); o.t.setAttribute("text-anchor", milieu === true ? "middle" : fin ? "end" : "start"); }
       show(o.g, op);
     };
     const cx0 = Y(0), cy0 = X(0);
@@ -108,12 +111,12 @@ scene("plan", {
     const lo = Math.ceil(x0 - 1e-9);
     this.txs.forEach((q, i) => { const v = lo + i, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cx0 - 5, y2: cx0 + 5 }); if (v) { at(q.t, X(v), cx0 + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? 1 : 0; });
     const jlo = Math.ceil(y0 - 1e-9);
-    this.tys.forEach((q, i) => { const v = jlo + i, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cy0 - 5, x2: cy0 + 5, y1: Y(v), y2: Y(v) }); at(q.t, cy0 - 12, Y(v) + 6); setFx(q.t, Ssvg(C(0, v))); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
+    this.tys.forEach((q, i) => { const v = jlo + i, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cy0 - 5, x2: cy0 + 5, y1: Y(v), y2: Y(v) }); at(q.t, cy0 - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
     // le nom de l'axe : à droite, ou à gauche quand la vue large place z z̄ près de l'extrémité droite
     this.nomR.setAttribute("text-anchor", p.vue < 0.5 ? "end" : "start"); at(this.nomR, p.vue < 0.5 ? X(x1) - 6 : X(x0) + 6, cx0 - 12);
     at(this.nomI, cy0, PLOT.y0 - 6); show(this.nomI, p.axeI * p.lab);
-    at(this.oT, cy0 - 10, cx0 + 26);
-    setFx(this.h2, p.sub || ""); setFx(this.l1, p.t1 || ""); setFx(this.l2, p.t2 || ""); show(this.l1, 1); show(this.l2, p.lv);
+    at(this.oT, cy0 + 10, cx0 + 26);
+    setFx(this.h2, p.sub || ""); setFx(this.l1, p.t1 || ""); setFx(this.l2, p.t2 || ""); show(this.l1, 1);
 
     // le point principal et le geste
     const g = p.geste, u = clamp(p.u, 0, 1);
@@ -123,7 +126,10 @@ scene("plan", {
     const lbl = (c) => (c ? Ssvg(c) : "");
     // le point principal : visible seulement quand l'étape le pose (et sous prod)
     const vis = g === "prod" ? 1 : p.zv;
-    dot(this.pz, zr, zi, lbl(zc), vis);
+    // « M » et « M′ » nomment les points dont parlent les vecteurs OM et OM′ (étapes du quart de tour chiffré)
+    const nomme = g === "quart" && (p.eq > 0 || p.opts);
+    show(this.l2, g === "quart" ? p.lv * clamp((u - 0.9) * 10, 0, 1) : p.lv);
+    dot(this.pz, zr, zi, nomme && zc ? `M(${lbl(zc)})` : lbl(zc), vis);
     // projections : a et b
     const pjOn = p.proj * vis;
     set(this.pj[0].l, { x1: X(zr), y1: Y(zi), x2: X(zr), y2: Y(0) }); at(this.pj[0].t, X(zr), Y(0) - 14); setFx(this.pj[0].t, "*a*"); show(this.pj[0].l, pjOn); show(this.pj[0].t, pjOn);
@@ -137,7 +143,7 @@ scene("plan", {
       const a1 = (g === "demi" ? Math.PI : Math.PI / 2) * u, r = rotation(zc || C(0), 0);
       mx = rayon * Math.cos(ang0 + a1); my = rayon * Math.sin(ang0 + a1); mpOn = u > 0.001 ? 1 : 0;
       arcD = u > 0.001 ? tracer(a1) : "";
-      if (u >= 0.999 && zc) mt = lbl(g === "demi" ? cneg(zc) : cmul(ci, zc));
+      if (u >= 0.999 && zc) mt = g === "demi" ? lbl(cneg(zc)) : nomme ? `M′(${lbl(cmul(ci, zc))})` : lbl(cmul(ci, zc));
       if (g === "quart") eqOn = p.eq * clamp((u - 0.9) * 10, 0, 1);
     } else if (g === "trans") {
       mx = zr + u * p.wr; my = zi + u * p.wi; mpOn = u > 0.001 ? 1 : 0; arrOn = mpOn;
@@ -156,8 +162,9 @@ scene("plan", {
     set(this.mirAx, { x1: X(x0), y1: cx0, x2: X(x1), y2: cx0 }); show(this.mirAx, mirOn);
     // l'équerre en O, entre OM et OM′
     const da = [Math.cos(ang0), Math.sin(ang0)], db = [-Math.sin(ang0), Math.cos(ang0)], s = 22 / U;
+    set(this.ov1, { x1: X(0), y1: Y(0), x2: X(zr), y2: Y(zi) }); set(this.ov2, { x1: X(0), y1: Y(0), x2: X(mx), y2: Y(my) }); show(this.ov1, eqOn * (nomme ? 1 : 0)); show(this.ov2, eqOn * (nomme ? 1 : 0));
     set(this.eqr, { d: `M${fix(X(s * da[0]))} ${fix(Y(s * da[1]))}L${fix(X(s * (da[0] + db[0])))} ${fix(Y(s * (da[1] + db[1])))}L${fix(X(s * db[0]))} ${fix(Y(s * db[1]))}` }); show(this.eqr, eqOn);
-    dot(this.mp, mx, my, mt, mpOn && g !== "prod" ? 1 : 0, 0, -22, true);
+    if (nomme) dot(this.mp, mx, my, mt, mpOn ? 1 : 0, 14, -12, mx < -0.01 ? "g" : false); else dot(this.mp, mx, my, mt, mpOn && g !== "prod" ? 1 : 0, 0, -22, true);
     // les quatre quarts : 1, i, −1, −i, étiquetés quand le point les atteint
     this.tq.forEach((o, k) => { const c = cmul(C(Math.round(zr), Math.round(zi)), pow(k)); const q = cnum(c); dot(o, q.x, q.y, Ssvg(c), tourOn * (k === 0 || u >= k / 4 - 1e-6 ? 1 : 0), k === 0 ? 12 : 12, k === 1 || k === 3 ? -12 : -12); });
     // le produit z z̄ : le conjugué de z, puis le point sur l'axe des réels
@@ -169,12 +176,18 @@ scene("plan", {
     this.cand.forEach((o, k) => { const q = cnum(OPTS_FOIS[k]); set(o.c, { cx: X(q.x), cy: Y(q.y) }); setFx(o.t, ABC[k]); o.t.setAttribute("text-anchor", "middle"); at(o.t, X(q.x), Y(q.y) + 36); show(o.g, p.ov); });
     // les ensembles de points
     const E_ = ENSEMBLES[p.pts] || [];
-    this.ps.forEach((o, k) => { const e = E_[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), p.pv); });
+    // le triangle O, z, z + w : tracé avec ses trois sommets (aucune longueur écrite)
+    const T3 = p.pts === "tri" && E_.length === 3 ? E_.map((e) => cnum(e.z)) : null;
+    set(this.tri, { d: T3 ? `M${fix(X(0))} ${fix(Y(0))}L${fix(X(T3[0].x))} ${fix(Y(T3[0].y))}L${fix(X(T3[2].x))} ${fix(Y(T3[2].y))}Z` : "" }); show(this.tri, T3 ? p.pv : 0);
+    this.ps.forEach((o, k) => { const e = E_[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), p.pv, 14, -12, p.pts === "z-cercle" && q.x < 0 ? "g" : false); });
     // A et B
-    [AB.a, AB.b].forEach((c, k) => { const q = cnum(c); dot(this.pa[k], q.x, q.y, `${k ? "B" : "A"}(${Ssvg(c)})`, p.ab); });
+    [AB.a, AB.b].forEach((c, k) => { const q = cnum(c); dot(this.pa[k], q.x, q.y, `${k ? "B" : "A"}(${Ssvg(c)})`, p.ab, 12, -12, k ? false : "g"); });
     const qa = cnum(AB.a), qb = cnum(AB.b);
     set(this.seg, { d: `M${fix(X(qa.x))} ${fix(Y(qa.y))}L${fix(X(qb.x))} ${fix(Y(qb.y))}` }); this.seg.style.strokeDashoffset = 1000 * (1 - p.su); show(this.seg, p.su > 0 ? p.ab : 0);
-    setFx(this.segT, `*AB* = ${AB_TEX.ok}`); at(this.segT, (X(qa.x) + X(qb.x)) / 2 + 46, (Y(qa.y) + Y(qb.y)) / 2 - 8); show(this.segT, p.ab * clamp(p.su * 4 - 3, 0, 1));
+    // l'étiquette AB : sur la normale du segment, du côté des ordonnées positives (jamais sur un axe), et seulement une fois le segment tracé
+    const dxs = qb.x - qa.x, dys = qb.y - qa.y, nn = Math.hypot(dxs, dys) || 1, sgn = dxs >= 0 ? 1 : -1, nx = -dys * sgn / nn, ny = dxs * sgn / nn;
+    setFx(this.segT, `*AB* = ${AB_TEX.ok}`); this.segT.setAttribute("text-anchor", nx >= 0 ? "start" : "end");
+    at(this.segT, (X(qa.x) + X(qb.x)) / 2 + nx * 34, (Y(qa.y) + Y(qb.y)) / 2 - ny * 34 + 8); show(this.segT, p.ab * clamp((p.su - 0.97) * 33, 0, 1));
     // les cercles
     const K = CERCLES[p.cercles] || [];
     this.cir.forEach((el, k) => {
@@ -189,7 +202,8 @@ scene("plan", {
     // le rayon et sa longueur (le module)
     const rOn = p.cercles === "z" ? clamp(p.cu * 3, 0, 1) : 0, zq = cnum(C(Math.round(p.zr), Math.round(p.zi)));
     set(this.rad, { x1: X(0), y1: Y(0), x2: X(zq.x), y2: Y(zq.y) }); show(this.rad, rOn);
-    setFx(this.radT, `|*z*| = ${racMod(C(Math.round(p.zr), Math.round(p.zi)))}`); at(this.radT, X(zq.x / 2) - 14, Y(zq.y / 2) - 16); this.radT.setAttribute("text-anchor", "end"); show(this.radT, rOn);
+    setFx(this.radT, `|*z*| = ${racMod(C(Math.round(p.zr), Math.round(p.zi)))}`); const ar = Math.atan2(zq.y, zq.x), rx = X(zq.x / 2) - Math.sin(ar) * 24, ry = Y(zq.y / 2) - Math.cos(ar) * 24;
+    at(this.radT, rx, ry); this.radT.setAttribute("text-anchor", "middle"); this.radT.setAttribute("transform", `rotate(${fix(-ar * 180 / Math.PI)} ${fix(rx)} ${fix(ry)})`); show(this.radT, rOn);
   },
 });
 

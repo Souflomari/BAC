@@ -49,3 +49,27 @@
   .pilote[data-pilote="complexes"] .pilote-barre { flex-wrap: wrap; row-gap: 8px; }
   .pilote[data-pilote="complexes"] .beats { order: 3; flex-basis: 100%; }
 }
+
+/* le i italique (« i² », « 2i ») : Archivo n'a pas d'italique, l'oblique synthétique du i recevait l'exposant sur son point.
+   Le sérif de lecture, comme dans les phrases, partout où le i apparaît dans le panneau (options, calculs, contrôles). */
+.pilote[data-pilote="complexes"] :is(.opt, .deriv, .apres, .ctl, .pari-k, .formula, .mot-carte) i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
+
+/* téléphone : le titre est la seule ligne de la barre à ne pas passer à la ligne (white-space: nowrap dans pilote.css,
+   feuille PARTAGÉE avec les autres leçons) ; il poussait la page à 443 px pour 390. On le laisse passer à la ligne ici seulement. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="complexes"] .pilote-titre { white-space: normal; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
+  .pilote[data-pilote="complexes"] .pilote-barre { min-width: 0; }
+}
+
+/* téléphone : l'énigme de Cardan, les trois questions du bilan et la fin sont des scènes de texte ; le plancher de 11 px
+   les laissait minuscules sur un écran presque vide. On les grossit (les interlignes sont réglés dans les scènes). */
+@media (max-width: 639px) {
+  .pilote[data-pilote="complexes"] .cx-cardan .cx-eq { font-size: 38px; }
+  .pilote[data-pilote="complexes"] .cx-cardan .cx-fm { font-size: 30px; }
+  .pilote[data-pilote="complexes"] .cx-quiz .t-big2 { font-size: 54px; }
+  .pilote[data-pilote="complexes"] .cx-quiz .t-lab2 { font-size: 36px; }
+  .pilote[data-pilote="complexes"] .cx-quiz .t-sous { font-size: 32px; }
+  .pilote[data-pilote="complexes"] .cx-fin .t-titre { font-size: 36px; }
+  .pilote[data-pilote="complexes"] .cx-fin .t-lab2 { font-size: 34px; }
+  .pilote[data-pilote="complexes"] .cx-fin .t-lab { font-size: 30px; }
+}

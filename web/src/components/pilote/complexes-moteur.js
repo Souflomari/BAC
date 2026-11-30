@@ -47,7 +47,7 @@ const D2=T.polyHtml;
 const PIEGES=[
   {tag:'Question 1 sur 3',big:`√(−${T.BQ1.n}) = ?`,r1:'pas de sens dans ℝ',r2:`*z*^{2} = −${T.BQ1.n} : ${T.BQ1.rac}*i* et −${T.BQ1.rac}*i*`},
   {tag:'Question 2 sur 3',big:`(${T.S(T.BQ2.a)})(${T.S(T.BQ2.b)}) = ?`,r1:`= ${T.S(T.BQ2.ok)}`,r2:`${fr(T.BQ2.bd,0)}*i*^{2} = ${fr(-T.BQ2.bd,0)}, car *i*^{2} = −1`},
-  {tag:'Question 3 sur 3',big:`${T.polyScene(T.BQ3.a,T.BQ3.b,T.BQ3.c)} = 0`,r1:`Δ = ${fr(T.BQ3_DELTA,0)}`,r2:`deux solutions : ${T.S(T.BQ3_SOL.z1)} et ${T.S(T.BQ3_SOL.z2)}`}];
+  {tag:'Question 3 sur 3',big:`${T.polyScene(T.BQ3.a,T.BQ3.b,T.BQ3.c).replace(/\*x\*/g,'*z*')} = 0`,r1:`Δ = ${fr(T.BQ3_DELTA,0)}`,r2:`deux solutions : ${T.S(T.BQ3_SOL.z1)} et ${T.S(T.BQ3_SOL.z2)}`}];
 scenesA(ctx,O);
 scenesB(ctx,O);
 scenesC(ctx,O,PIEGES);
@@ -87,7 +87,7 @@ const STEPS=[
   text:[`On cherche les solutions réelles de l’équation <i>x</i>³ = ${CARD.p}<i>x</i> + ${CARD.q}.`,{t:`Tu peux vérifier que <i>x</i> = ${T.X4} en est une : ${T.X4}³ = ${T.CARDAN_GAUCHE} et ${CARD.p} × ${T.X4} + ${CARD.q} = ${T.CARDAN_DROITE}.`,a:0}]},
 {cle:'formule',beat:1,scene:'cardan',tag:'1545',set:{cb:0,x4:1,form:0,trois:0,quatre:0},seq:[{p:{form:1},d:700,w:200}],sujet:'la formule de Cardan',
   text:['En 1545, Cardan publie une formule pour les équations de ce type.',{t:`Appliquée à <i>x</i>³ = ${CARD.p}<i>x</i> + ${CARD.q}, elle donne ceci, et fait apparaître √−${T.CARDAN_MOINS}.`,a:0}],
-  tex:[[`x=\\sqrt[3]{${T.CARDAN_DEMI}+\\sqrt{-${T.CARDAN_MOINS}}}+\\sqrt[3]{${T.CARDAN_DEMI}-\\sqrt{-${T.CARDAN_MOINS}}}`,`x = ∛(${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS}) + ∛(${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS})`]],
+  tex:[[`x=\\sqrt[3]{${T.CARDAN_DEMI}+\\sqrt{-${T.CARDAN_MOINS}}}`,`x = ∛(${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS})`],[`\\qquad+\\sqrt[3]{${T.CARDAN_DEMI}-\\sqrt{-${T.CARDAN_MOINS}}}`,`+ ∛(${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS})`]],
   html:()=>`<div class="dit"><p class="say" data-a="-1">${ty(`Dans ℝ, −${T.CARDAN_MOINS} n’a pas de racine carrée : cette expression n’a pas de sens. Tu n’as pas à connaître cette formule.`)}</p></div>`},
 {cle:'fausse',beat:1,scene:'cardan',set:{cb:0,x4:1,form:1,trois:0,quatre:0},sujet:'une formule qui passe par √−121',
   text:[`La formule fait apparaître √−${T.CARDAN_MOINS}, qui n’est pas un réel. Pourtant ${T.X4} est solution.`,{t:'Alors, cette formule…',fort:true}],
@@ -96,7 +96,7 @@ const STEPS=[
     ['est fausse pour cette équation',PARI_CX],
     ['désigne une autre solution, qui n’est pas réelle',PARI_CX]]),
     reveal:[{p:{cb:1},d:1700},{p:{trois:1},d:900}],
-    apres:{html:`La courbe coupe l’axe en trois points : ${fr(T.CUB_RAC[0],2)} ; ${fr(T.CUB_RAC[1],2)} et ${ent(T.CUB_RAC[2])}. <b>Les trois solutions sont réelles</b>, et la formule passe pourtant par √−${T.CARDAN_MOINS}.`}}},
+    apres:{html:`La courbe coupe l’axe en trois points, d’abscisses environ ${fr(T.CUB_RAC[0],2)} et ${fr(T.CUB_RAC[1],2)}, et exactement ${ent(T.CUB_RAC[2])}. <b>Les trois solutions sont réelles</b>, et la formule passe pourtant par √−${T.CARDAN_MOINS}.`}}},
 {cle:'bombelli',beat:1,scene:'cardan',set:{cb:1,x4:1,form:1,trois:1,quatre:0},sujet:'deux règles qui se contredisent',
   text:[`Pour calculer avec la formule, on voudrait un nombre ${I} tel que ${sup(I,2)} = −1.`,`Mais la règle √<i>a</i> × √<i>b</i> = √(<i>ab</i>), appliquée à <i>a</i> = <i>b</i> = −1, donnerait √((−1) × (−1)) = √1 = 1, alors que ${I} × ${I} = −1.`,{t:'Les deux ne tiennent pas ensemble. Que fait-on ?',fort:true}],
   pari:{...VF([
@@ -147,7 +147,7 @@ const STEPS=[
     [`en A, au point ${PT(T.FOIS_I.echange)}`,false,`Tu as échangé les parties : (${cre(Z0)} ; ${cim(Z0)}) devient (${cim(Z0)} ; ${cre(Z0)}). Mais ${sup(I,2)} = −1 change le signe de l’abscisse.`,`Un quart de tour envoie le point (1 ; 0) sur (0 ; 1). Où envoie-t-il le point (0 ; 1) ?`],
     [`en C, au point ${PT(T.FOIS_I.demi)}`,false,`Tu as pris ${I} pour −1 : un demi-tour envoie ${h(Z0)} sur ${h(T.FOIS_I.demi)}. Multiplier par ${I}, c’est la moitié d’un demi-tour.`,`Multiplier deux fois par ${I} fait un demi-tour : une seule fois en fait-elle autant ?`]]),
     reveal:[{p:{u:1,eq:1,t2:`*iz* = ${T.S(T.FOIS_I.ok)}`,lv:1},d:1700}],
-    apres:{tex:[[`i(${tx(Z0)})=${cre(Z0)}i+${cim(Z0)}i^{2}=${tx(T.FOIS_I.ok)}`,`${I}(${h(Z0)}) = ${cre(Z0)}${I} + ${cim(Z0)}${sup(I,2)} = ${h(T.FOIS_I.ok)}`]],html:`Le point a tourné d’un quart de tour autour de O. Les vecteurs OM et OM′ sont orthogonaux : ${cre(Z0)} × (${fr(cre(T.FOIS_I.ok),0)}) + ${cim(Z0)} × ${cim(T.FOIS_I.ok)} = ${cre(Z0)*cre(T.FOIS_I.ok)+cim(Z0)*cim(T.FOIS_I.ok)}.`}}},
+    apres:{tex:[[`i(${tx(Z0)})=${cre(Z0)}i+${cim(Z0)}i^{2}=${tx(T.FOIS_I.ok)}`,`${I}(${h(Z0)}) = ${cre(Z0)}${I} + ${cim(Z0)}${sup(I,2)} = ${h(T.FOIS_I.ok)}`]],html:`Le point M′, d’affixe ${IZ}, est l’image de M par un quart de tour autour de O. Les vecteurs OM et OM′ sont orthogonaux : ${cre(Z0)} × (${fr(cre(T.FOIS_I.ok),0)}) + ${cim(Z0)} × ${cim(T.FOIS_I.ok)} = ${cre(Z0)*cre(T.FOIS_I.ok)+cim(Z0)*cim(T.FOIS_I.ok)}.`}}},
 {cle:'fois-i-curseur',beat:2,scene:'plan',d:1,set:PL({zv:1,geste:'quart',u:1,eq:1,t1:SZ(Z0),t2:`*iz* = ${T.S(T.FOIS_I.ok)}`,lv:1}),ctl:'z',need:()=>!!(S.zOk||S.zMontre),needLabel:'Fais glisser z d’abord',sujet:'iz est à angle droit de z',
   text:[`Fais glisser ${Z} d’un cran à l’autre.`,{t:`Regarde où va le point ${IZ} à chaque fois.`,fort:true}]},
 
@@ -227,7 +227,7 @@ const STEPS=[
     [h(T.RAPPEL.i2plus),false,`Tu as pris ${sup(I,2)} = +1. Or ${sup(I,2)} = −1, donc ${cim(T.RAPPEL.z)}${sup(I,2)} = −${cim(T.RAPPEL.z)}.`,`Que vaut ${cim(T.RAPPEL.z)}${sup(I,2)} : ${cim(T.RAPPEL.z)} ou −${cim(T.RAPPEL.z)} ?`],
     [h(T.RAPPEL.lu),false,`Tu as lu ${I} × ${cim(T.RAPPEL.z)}${I} comme ${cim(T.RAPPEL.z)}${I}. Mais ${I} × ${cim(T.RAPPEL.z)}${I} = ${cim(T.RAPPEL.z)}${sup(I,2)} = −${cim(T.RAPPEL.z)}.`,`Que vaut ${I} × ${I} ?`]])}},
 {cle:'module',beat:5,scene:'plan',d:1,set:PL({zv:1,cercles:'z',cu:0,pts:'z-cercle',pv:0}),seq:[{p:{cu:1},d:2000,w:300},{p:{pv:1},d:800,w:100}],sujet:'le module',
-  text:[`Le [[module|module]] de ${Z} = <i>a</i> + <i>ib</i> est |${Z}| = √(<i>a</i>² + <i>b</i>²) = √(${Z} ${ZB}) : c’est la distance OM.`,{t:`Le conjugué, l’opposé et ${IZ} sont sur le même cercle de centre O.`,a:1}]},
+  text:[`Le [[module|module]] de ${Z} = <i>a</i> + <i>ib</i> est |${Z}| = ${NW('√(<i>a</i>² + <i>b</i>²)')} = ${NW(`√(${Z} ${ZB})`)} : c’est la distance OM.`,{t:`Le conjugué, l’opposé et ${IZ} sont sur le même cercle de centre O.`,a:1}]},
 {cle:'module-calc',beat:5,scene:'plan',d:1,set:PL({zv:0}),sujet:'calculer un module',
   text:[`Calcule le module de ${h(T.MOD_Q)}.`,{t:`|${h(T.MOD_Q)}| = ?`,fort:true}],
   pari:{...VF([
@@ -333,17 +333,18 @@ const STEPS=[
 
 /* ===== 8. retour à l'énigme ===== */
 {cle:'retour-cube',beat:8,scene:'plan',d:1,set:PL({pts:'cube',pv:1}),sujet:'le cube de 2 + i',
-  text:[`Retour à l’énigme. Le terme ∛(${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS}) de la formule est un nombre dont le cube a ${T.CARDAN_DEMI} pour partie réelle : cherche-le sous la forme <i>a</i> + ${I}.`,`Essaie ${h(T.CUBE.z)}, dont tu as calculé le carré.`],
+  text:[`Retour à l’énigme. La formule contient la racine cubique de ${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS} : on cherche un nombre de la forme <i>a</i> + ${I} dont le cube joue ce rôle.`,`Essaie ${h(T.CUBE.z)}, dont tu as calculé le carré.`],
   deriv:[{tex:`(${tx(T.CUBE.z)})^2=${tx(T.CUBE.z2)}`,alt:`(${h(T.CUBE.z)})² = ${h(T.CUBE.z2)}`,r:'Le carré calculé plus haut.'},
-    {tex:`(${tx(T.CUBE.z)})^3=(${tx(T.CUBE.z2)})(${tx(T.CUBE.z)})=${T.CUBE.dev}`,alt:`(${h(T.CUBE.z)})³ = (${h(T.CUBE.z2)})(${h(T.CUBE.z)}) = ${T.CUBE.devTxt}`,r:'On développe : quatre termes.'}],
+    {tex:`(${tx(T.CUBE.z)})^3=(${tx(T.CUBE.z2)})(${tx(T.CUBE.z)})`,alt:`(${h(T.CUBE.z)})³ = (${h(T.CUBE.z2)})(${h(T.CUBE.z)})`,r:'Le cube est le carré multiplié encore une fois par le nombre.'},
+    {tex:`=${T.CUBE.dev}`,alt:`= ${T.CUBE.devTxt}`,r:'On développe : quatre termes.'}],
   pari:{label:`Donc (${h(T.CUBE.z)})³ = ?`,
-    apres:{html:`Et (${T.CUBE.onze}${I})² = ${fr(T.CUBE.onze2,0)} : dans la formule, ${T.CUBE.onze}${I} joue le rôle de √${fr(T.CUBE.onze2,0)}. Le nombre −${T.CUBE.onze}${I} a le même carré : la formule en choisit un, et l’autre terme prend l’opposé. <b>${h(T.CUBE.z)} est donc une racine cubique de ${cre(T.CUBE.z3)} + ${T.CUBE.onze}${I}, le terme ∛(${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS}).</b>`},
+    apres:{html:`Et (${T.CUBE.onze}${I})² = ${fr(T.CUBE.onze2,0)} : dans la formule, ${T.CUBE.onze}${I} joue le rôle de √${fr(T.CUBE.onze2,0)}. Le nombre −${T.CUBE.onze}${I} a le même carré : la formule en choisit un, et l’autre terme prend l’opposé. <b>${h(T.CUBE.z)} est donc une racine cubique de ${cre(T.CUBE.z3)} + ${T.CUBE.onze}${I} : dans la formule, il joue le rôle de la racine cubique de ${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS}.</b>`},
     ...VF([
     [h(T.CUBE.z3),true,`Oui : ${cim(T.CUBE.z2)}${sup(I,2)} = −${cim(T.CUBE.z2)}, donc ${cre(T.CUBE.z2)*cre(T.CUBE.z)} − ${cim(T.CUBE.z2)} = ${cre(T.CUBE.z3)}, et ${cre(T.CUBE.z2)*cim(T.CUBE.z)}${I} + ${cim(T.CUBE.z2)*cre(T.CUBE.z)}${I} = ${cim(T.CUBE.z3)}${I}.`],
     [h(T.CUBE.i2plus),false,`Tu as pris ${sup(I,2)} = +1 : ${cre(T.CUBE.z2)*cre(T.CUBE.z)} + ${cim(T.CUBE.z2)}. Or ${cim(T.CUBE.z2)}${sup(I,2)} = −${cim(T.CUBE.z2)}.`,`Que vaut ${cim(T.CUBE.z2)}${sup(I,2)} : +${cim(T.CUBE.z2)} ou −${cim(T.CUBE.z2)} ?`],
     [h(T.CUBE.sans),false,`Tu as oublié le terme ${cim(T.CUBE.z2)}${sup(I,2)} : il y a quatre termes, et le dernier retire ${cim(T.CUBE.z2)} au réel.`,'Combien de termes y a-t-il dans le développement de (<i>a</i> + <i>ib</i>)(<i>c</i> + <i>id</i>) ?']])}},
 {cle:'retour-conj',beat:8,scene:'plan',d:1,set:PL({pts:'cube2',pv:1}),sujet:'le conjugué d’un cube',
-  text:[`La formule contient aussi ∛(${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS}), où le ${T.CUBE.onze}${I} change de signe : essaie ${h(cconj(T.CUBE.z))}.`,{t:`(${h(cconj(T.CUBE.z))})³ = ?, sans développer.`,fort:true}],
+  text:[`La formule contient aussi la racine cubique de ${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS} : on lui cherche un nombre au cube du même genre. Essaie ${h(cconj(T.CUBE.z))}.`,{t:`(${h(cconj(T.CUBE.z))})³ = ?, sans développer.`,fort:true}],
   pari:{...VF([
     [h(T.CUBE.conj),true,`Oui : le conjugué d’un produit est le produit des conjugués, donc (${h(cconj(T.CUBE.z))})³ est le conjugué de ${h(T.CUBE.z3)}.`],
     [h(T.CONJ_FAUX.meme),false,`Tu as lu le cube comme s’il effaçait le signe. (${h(cconj(T.CUBE.z))})³ est le conjugué de (${h(T.CUBE.z)})³ : la partie imaginaire change de signe.`,`(${h(cconj(T.CUBE.z))})³ est le conjugué de quel nombre ?`],
@@ -355,8 +356,8 @@ const STEPS=[
     [h(T.CUBE_SOMME.parties),false,`Tu as ajouté les parties imaginaires sans leur signe. ${I} et −${I} s’annulent : ${Z} + ${ZB} = 2 Re(${Z}).`,`Que vaut ${I} + (−${I}) ?`],
     [h(T.CUBE_SOMME.diff),false,`Tu as calculé la différence ${Z} − ${ZB}. Dans la somme, ce sont les parties imaginaires qui s’annulent.`,`Dans une somme de deux conjugués, quelle partie disparaît ?`]]),
     reveal:[{p:{pts:'cube3'},d:900}],
-    apres:{tex:[[`x=\\sqrt[3]{${T.CARDAN_DEMI}+\\sqrt{-${T.CARDAN_MOINS}}}+\\sqrt[3]{${T.CARDAN_DEMI}-\\sqrt{-${T.CARDAN_MOINS}}}=(${tx(T.CUBE.z)})+(${tx(cconj(T.CUBE.z))})=${cre(T.CUBE_SOMME.somme)}`,`x = ∛(${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS}) + ∛(${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS}) = (${h(T.CUBE.z)}) + (${h(cconj(T.CUBE.z))}) = ${cre(T.CUBE_SOMME.somme)}`]],
-    get html(){const r=ctx.rep('fausse');return `${r===0?`Ton pari était juste : la formule donne ${ent(cre(T.CUBE_SOMME.somme))}.`:r===1?`Tu avais parié que la formule est fausse : elle ne l’est pas, elle donne ${ent(cre(T.CUBE_SOMME.somme))}.`:r===2?`Tu avais parié sur une autre solution, non réelle : la formule donne ${ent(cre(T.CUBE_SOMME.somme))}, une solution réelle.`:`La formule donne ${ent(cre(T.CUBE_SOMME.somme))}.`}<details class="detail"><summary>Pour aller plus loin</summary>Un complexe a trois racines cubiques ; la formule demande de les apparier : ici (${h(T.CUBE.z)})(${h(cconj(T.CUBE.z))}) = ${h(T.CUBE_PRODUIT)} = ${T.CARDAN.p}/3. Hors programme.</details>`;}}}},
+    apres:{tex:[[`x=(${tx(T.CUBE.z)})+(${tx(cconj(T.CUBE.z))})=${cre(T.CUBE_SOMME.somme)}`,`<i>x</i> = (${h(T.CUBE.z)}) + (${h(cconj(T.CUBE.z))}) = ${cre(T.CUBE_SOMME.somme)}`]],
+    get html(){const r=ctx.rep('fausse');return `La formule de Cardan additionne la racine cubique de ${T.CARDAN_DEMI} + √−${T.CARDAN_MOINS} et celle de ${T.CARDAN_DEMI} − √−${T.CARDAN_MOINS} : elles jouent le rôle de ${h(T.CUBE.z)} et de ${h(cconj(T.CUBE.z))}. ${r===0?`Ton pari était juste : la formule donne ${ent(cre(T.CUBE_SOMME.somme))}.`:r===1?`Tu avais parié que la formule est fausse : elle ne l’est pas, elle donne ${ent(cre(T.CUBE_SOMME.somme))}.`:r===2?`Tu avais parié sur une autre solution, non réelle : la formule donne ${ent(cre(T.CUBE_SOMME.somme))}, une solution réelle.`:`La formule donne ${ent(cre(T.CUBE_SOMME.somme))}.`}<details class="detail"><summary>Pour aller plus loin</summary>Un complexe a trois racines cubiques ; la formule demande de les apparier : ici (${h(T.CUBE.z)})(${h(cconj(T.CUBE.z))}) = ${h(T.CUBE_PRODUIT)} = ${T.CARDAN.p}/3. Hors programme.</details>`;}}}},
 {cle:'retour-pourquoi',beat:8,scene:'cardan',set:{cb:1,x4:1,form:1,trois:1,quatre:0},sujet:'pourquoi accepter un carré négatif',
   text:['Dans la formule, on a accepté de calculer avec un nombre de carré négatif.',{t:'Qu’est-ce qui justifie ce choix ?',fort:true}],
   pari:{...VF([
@@ -374,7 +375,7 @@ const STEPS=[
     [`écrire DM = ${T.BAC.r1}, c’est-à-dire |${Z} − <i>d</i>| = ${T.BAC.r1}`,true,`Oui : M ∈ (Γ) signifie DM = ${T.BAC.r1}, et DM est le module de ${Z} − <i>d</i>.`],
     [`écrire OM = ${T.BAC.r1}, c’est-à-dire |${Z}| = ${T.BAC.r1}`,false,`Tu as pris O pour centre de (Γ). Le centre de (Γ) est D : M ∈ (Γ) signifie DM = ${T.BAC.r1}, c’est-à-dire |${Z} − <i>d</i>| = ${T.BAC.r1}.`,'Quel est le centre de (Γ) : O ou D ?'],
     [`écrire DM = ${T.BAC.r1}, c’est-à-dire |${Z}| − |<i>d</i>| = ${T.BAC.r1}`,false,`Tu as traité le module d’une différence comme une différence de modules. DM est le module de ${Z} − <i>d</i> tout entier : |${Z} − <i>d</i>| = ${T.BAC.r1}.`,`La distance DM est-elle le module de ${Z} − <i>d</i>, ou une différence de modules ?`]]),
-    apres:{tex:[[`M\\in(\\Gamma)\\iff DM=${T.BAC.r1}\\iff |z-d|=${T.BAC.r1}`,`M ∈ (Γ) ⇔ DM = ${T.BAC.r1} ⇔ |${Z} − <i>d</i>| = ${T.BAC.r1}`]]}}},
+    apres:{tex:[[`M\\in(\\Gamma)\\iff DM=${T.BAC.r1}`,`M ∈ (Γ) ⇔ DM = ${T.BAC.r1}`],[`\\iff |z-d|=${T.BAC.r1}`,`⇔ |${Z} − <i>d</i>| = ${T.BAC.r1}`]]}}},
 {cle:'bac-a',beat:9,scene:'plan',d:1,set:PL({cercles:'bac',cu:0,pts:'bac',pv:1}),sujet:'z − d avec d négatif',
   text:[`Avec <i>d</i> = ${fr(T.BAC.d,0)}, on vérifie la question a).`,{t:`Pourquoi |${Z} + ${-T.BAC.d}| = ${T.BAC.r1} ?`,fort:true}],
   pari:{...VF([
@@ -385,7 +386,7 @@ const STEPS=[
   text:[`Question b) : il faut faire apparaître ${Z} + ${ZB}. L’outil : |<i>w</i>|² = <i>w</i> × conjugué de <i>w</i>.`,{t:`On l’applique à <i>w</i> = ${Z} + ${-T.BAC.d}.`,fort:true}],
   deriv:[{tex:`|z+${-T.BAC.d}|^2=${T.BAC.r1}^2=${T.BAC_B.carre}`,alt:`|${Z} + ${-T.BAC.d}|² = ${T.BAC.r1}² = ${T.BAC_B.carre}`,r:'La question a), élevée au carré.'}],
   pari:{label:`La ligne suivante${NNB}?`,
-    apres:{tex:[[`|z+${-T.BAC.d}|^2=(z+${-T.BAC.d})(\\bar z+${-T.BAC.d})=z\\bar z+${-T.BAC.d}(z+\\bar z)+${T.BAC_B.carre}`,`|${Z} + ${-T.BAC.d}|² = (${Z} + ${-T.BAC.d})(${ZB} + ${-T.BAC.d}) = ${Z} ${ZB} + ${-T.BAC.d}(${Z} + ${ZB}) + ${T.BAC_B.carre}`],[`${T.BAC_B.carre}=${T.BAC_B.zz}+${-T.BAC.d}(z+\\bar z)+${T.BAC_B.carre}`,`${T.BAC_B.carre} = ${T.BAC_B.zz} + ${-T.BAC.d}(${Z} + ${ZB}) + ${T.BAC_B.carre}`],[`z+\\bar z=${fr(T.BAC_S,0).replace('−','-')}`,`${Z} + ${ZB} = ${fr(T.BAC_S,0)}`]],html:`Avec ${Z} ${ZB} = |${Z}|² = ${T.BAC_B.zz} et |${Z} + ${-T.BAC.d}|² = ${T.BAC_B.carre}, on obtient ${Z} + ${ZB} = ${fr(T.BAC_S,0)}.`},
+    apres:{tex:[[`|z+${-T.BAC.d}|^2=(z+${-T.BAC.d})(\\bar z+${-T.BAC.d})`,`|${Z} + ${-T.BAC.d}|² = (${Z} + ${-T.BAC.d})(${ZB} + ${-T.BAC.d})`],[`=z\\bar z+${-T.BAC.d}(z+\\bar z)+${T.BAC_B.carre}`,`= ${Z} ${ZB} + ${-T.BAC.d}(${Z} + ${ZB}) + ${T.BAC_B.carre}`],[`${T.BAC_B.carre}=${T.BAC_B.zz}+${-T.BAC.d}(z+\\bar z)+${T.BAC_B.carre}`,`${T.BAC_B.carre} = ${T.BAC_B.zz} + ${-T.BAC.d}(${Z} + ${ZB}) + ${T.BAC_B.carre}`],[`z+\\bar z=${fr(T.BAC_S,0).replace('−','-')}`,`${Z} + ${ZB} = ${fr(T.BAC_S,0)}`]],html:`Avec ${Z} ${ZB} = |${Z}|² = ${T.BAC_B.zz} et |${Z} + ${-T.BAC.d}|² = ${T.BAC_B.carre}, on obtient ${Z} + ${ZB} = ${fr(T.BAC_S,0)}.`},
     ...VF([
     [M(`(z+${-T.BAC.d})(\\bar z+${-T.BAC.d})`,`(${Z} + ${-T.BAC.d})(${ZB} + ${-T.BAC.d})`),true,`Oui : le conjugué de ${Z} + ${-T.BAC.d} est ${ZB} + ${-T.BAC.d}, car ${-T.BAC.d} est réel : son conjugué est lui-même.`],
     [M(`(z+${-T.BAC.d})(\\bar z-${-T.BAC.d})`,`(${Z} + ${-T.BAC.d})(${ZB} − ${-T.BAC.d})`),false,`Tu as appliqué le conjugué au réel ${-T.BAC.d} pour en changer le signe. Un réel est son propre conjugué : le conjugué de ${Z} + ${-T.BAC.d} est ${ZB} + ${-T.BAC.d}.`,`Quel est le conjugué du réel ${-T.BAC.d} ?`],

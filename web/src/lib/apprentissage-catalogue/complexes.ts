@@ -102,6 +102,7 @@ export const COMPLEXES: CatalogueLecon = {
         "multiplier par i = échanger les parties": "cx.fois-i-echange",
         "conjugué pris pour l’opposé": "cx.conjugue-oppose",
         "conjugué pris pour la symétrie d’axe vertical": "cx.conjugue-oppose",
+        "opposé pris pour le conjugué": "cx.conjugue-oppose",
       },
     },
     "conjugue": {

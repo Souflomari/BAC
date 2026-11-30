@@ -174,7 +174,7 @@ export const EXERCICES = [
     titre: "Le quart de tour : $iz$, $-z$ et $\\bar z$",
     niveau: 1,
     capacites: ["maths-sm 2.2.3", "maths-sexp 2.4.4"],
-    erreurs: ["multiplier par i = échanger les parties", "conjugué pris pour l’opposé", "conjugué pris pour la symétrie d’axe vertical", "quart de tour pris pour un demi-tour"],
+    erreurs: ["multiplier par i = échanger les parties", "conjugué pris pour l’opposé", "opposé pris pour le conjugué", "conjugué pris pour la symétrie d’axe vertical", "quart de tour pris pour un demi-tour"],
     gen(h) {
       const [a, b] = tirer(h, () => [nonNul(h, -4, 4), nonNul(h, -4, 4)], ([a, b]) => a + b !== 0 && a !== b);
       const z = C(a, b);
@@ -190,7 +190,7 @@ export const EXERCICES = [
       ]);
       const q3 = opts(h, "un demi-tour autour de $O$", [
         { t: "un quart de tour autour de $O$", fb: "Tu as compté une seule multiplication par $i$. Multiplier par $i^2 = -1$ fait deux quarts de tour.", erreur: "quart de tour pris pour un demi-tour" },
-        { t: "la symétrie par rapport à l’axe des réels", fb: "Tu as pris la multiplication par $i^2$ pour le conjugué. Multiplier par $-1$ est la symétrie de centre $O$.", erreur: "conjugué pris pour l’opposé" },
+        { t: "la symétrie par rapport à l’axe des réels", fb: "Tu as pris la multiplication par $i^2$ pour le conjugué. Multiplier par $-1$ est la symétrie de centre $O$.", erreur: "opposé pris pour le conjugué" },
       ]);
       return {
         enonce: `<p>Le point $M$ a pour affixe $z = ${ct(z)}$ dans un repère orthonormé.</p>`,
@@ -395,7 +395,9 @@ export const EXERCICES = [
       const fautes = [{ t: "aucune solution", fb: "Tu as conclu comme dans $\\mathbb{R}$ : $\\Delta < 0$, aucune solution. Dans $\\mathbb{C}$, il y a deux solutions conjuguées.", erreur: "Δ < 0 : aucune solution" }];
       if (p[0] !== 0) fautes.push({ t: sol(qneg(p), qc, r3), fb: "Tu as perdu le signe de $-b$ : la partie réelle est $-\\dfrac{b}{2a}$.", erreur: "signe de −b perdu" });
       if (a > 1) fautes.push({ t: sol(qmul(p, Q(a)), qmul(qc, Q(a)), r3), fb: "Tu as oublié $a$ au dénominateur : les solutions sont $\\dfrac{-b \\pm i\\sqrt{-\\Delta}}{2a}$, pas $\\dfrac{\\dots}{2}$.", erreur: "a oublié au dénominateur" });
-      fautes.push({ t: `$z = ${rootTex(p, qc, r3, -1, false)} \\text{ ou } z = ${rootTex(p, qc, r3, 1, false)}$`, fb: "Tu as écrit $\\sqrt{-\\Delta}$ sans le $i$ : les solutions ne sont pas réelles. Elles s’écrivent $\\dfrac{-b \\pm i\\sqrt{-\\Delta}}{2a}$.", erreur: "√(−Δ) écrit sans le i" });
+      // sans le i : la racine du discriminant reste écrite, jamais un nombre (« 1 − 1 » se lirait comme un calcul)
+      const sansI = (sg) => `\\dfrac{${-b === 0 ? (sg === "-" ? "-" : "") : `${-b}${sg}`}\\sqrt{${-delta}}}{${2 * a}}`;
+      fautes.push({ t: `$z = ${sansI("-")} \\text{ ou } z = ${sansI("+")}$`, fb: "Tu as écrit $\\sqrt{-\\Delta}$ sans le $i$ : les solutions ne sont pas réelles. Elles s’écrivent $\\dfrac{-b \\pm i\\sqrt{-\\Delta}}{2a}$.", erreur: "√(−Δ) écrit sans le i" });
       const vus = new Set([bonne]);
       const sols = fautes.filter((f) => !vus.has(f.t) && vus.add(f.t));
       const q1 = opts(h, bonne, sols.slice(0, 3));
