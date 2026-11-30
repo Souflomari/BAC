@@ -67,10 +67,23 @@ critique.
   dit son erreur) ou déjà écrite dans le texte de l'étape ou de la précédente. Plafond par leçon dans
   `pilotes-fuites.plafonds.json`, qui ne peut que baisser ; une leçon nouvelle part de zéro. Il ne voit
   pas ce que dessinent les scènes : la relecture dans le navigateur reste nécessaire.
+- **Les 47 signalements du contrôle des fuites sont triés** : 38 corrigés, 9 restants qui sont des données
+  d'énoncé (noms de nucléides, valeurs du sujet, deux citations du bac 2022 gardées mot pour mot).
+- **Seconde relecture des trois leçons du 25 novembre** (dipôle RL, transformations non totales, nombres
+  complexes), dans le navigateur, animations filmées image par image :
+  [rapport 23](revue-externe/rapports/23-secondes-relectures.md). Les 24 points bloquants des premières
+  relectures étaient corrigés, sauf deux à moitié ; 11 nouveaux, dont cinq visibles seulement en mouvement
+  ou à la révélation (courant qui tombe à zéro puis remonte, tableau qui perd ses cases, « undefined »
+  dans une scène). Les 11 et les 33 points « à corriger » sont repris le jour même ; cette reprise n'a pas
+  été relue par un tiers. Règle ajoutée à la série : une relecture regarde les animations en mouvement.
+  Non vérifié sur ces trois leçons : thème sombre, mauvaises réponses et second essai, animations au
+  téléphone, points « à discuter » du rapport.
+- **Dans le lecteur commun** : le libellé d'une question contenant un indice ou une italique ne s'étale
+  plus en morceaux. Le titre de leçon ne passe pas à la ligne au téléphone (feuille partagée) : corrigé
+  pour les nombres complexes seulement.
 - **Reste, dans l'ordre** : corriger acides et bases, seconde passe du dosage, puis fusion des deux ;
   plans des six leçons de la file ; conception de la collecte anonyme et séance supervisée de production ;
-  maquette des exercices refaits sur une notion ; seconde relecture des trois leçons du 25 novembre et
-  contrôle de leurs animations en mouvement réel.
+  maquette des exercices refaits sur une notion.
 
 ## Décisions attendues du propriétaire
 
