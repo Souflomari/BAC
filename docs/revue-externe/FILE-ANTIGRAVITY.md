@@ -15,15 +15,21 @@
 ## Lot 2 — planifier
 
 Format allégé (30 à 35 étapes, 6 gabarits, scènes réutilisées). Un plan par ligne, dans `docs/refonte/specs/`.
+**Ordre refait le 2026-11-30 d'après la carte sourcée [`docs/refonte/10-premier-semestre.md`](../refonte/10-premier-semestre.md)** :
+d'abord ce qui arrive en classe entre mi-décembre et fin janvier, puis le début du second semestre. Les
+chapitres déjà passés en classe (limites, dérivation, ondes, cinétique) viennent après, pour la révision.
 
-| # | Notion (dossier de `content/`) | Fiche de la bible | Branche | État | PR | Bilan |
-|---|---|---|---|---|---|---|
-| 3 | `pc/rlc-serie` | physique E3 | `antigravity/plan-rlc-serie` | à faire | | |
-| 4 | `maths/limites-continuite` | maths A2 | `antigravity/plan-limites-continuite` | à faire | | |
-| 5 | `maths/derivabilite-etude-fonctions` | maths A4 | `antigravity/plan-derivation` | à faire | | |
-| 6 | `pc/ondes-mecaniques-progressives` | physique O1 | `antigravity/plan-ondes-progressives` | à faire | | |
-| 7 | `pc/transformations-lentes-rapides` | chimie C1 | `antigravity/plan-cinetique-1` | à faire | | |
-| 8 | `pc/suivi-temporel-vitesse` | chimie C2 | `antigravity/plan-cinetique-2` | à faire | | |
+| # | Notion (dossier de `content/`) | Fiche de la bible | Filières | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|---|---|
+| 3 | `pc/rlc-serie` (oscillations libres) | physique E3 | SM, PC, SVT | `antigravity/plan-rlc-serie` | à faire | | |
+| 4 | `svt/genetique-humaine` | SVT (génétique humaine) | SVT, SM | `antigravity/plan-genetique-humaine` | à faire | | |
+| 5 | `pc/lois-de-newton` | physique M1 | SM, PC, SVT | `antigravity/plan-lois-de-newton` | à faire | | |
+| 6 | `pc/evolution-spontanee` | chimie C7 | SM, PC, SVT | `antigravity/plan-evolution-spontanee` | à faire | | |
+| 7 | `maths/nombres-complexes-2` | maths B2 | SM, PC, SVT | `antigravity/plan-complexes-2` | à faire | | |
+| 8 | `pc/ondes-em-modulation` (place dans l'année contestée) | physique E5 | SM, PC | `antigravity/plan-modulation` | à faire | | |
+
+En attente d'un enseignant avant d'entrer dans la file : équations différentielles et RLC forcé (SM, place
+contestée), hérédité liée au sexe et codominance (à vérifier d'abord dans la leçon transmission existante).
 
 ## Lot 3 — écrire
 
