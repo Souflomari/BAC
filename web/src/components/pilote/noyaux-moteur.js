@@ -235,8 +235,8 @@ const STEPS=[
     apres:{tex:[[tx`\dfrac{E_\ell}{A}`,'Eℓ / A']],html:`<p class="small">C’est l’[[energieliaisonnucleon|énergie de liaison par nucléon]] ${ElA}, en MeV/nucléon. Au bac, « le plus stable » se lit ainsi : ${ElA} la plus grande. Ce n’est pas la durée de vie du noyau.</p>`},
     ...VF([
       ['au fer, malgré une énergie de liaison plus petite',true,`Oui : en moyenne, arracher un nucléon au fer coûte ${fg(ELT('56Fe'),0)} / 56 ≈ ${d2(ELA('56Fe'))} MeV, à l’uranium ${fg(ELT('238U'),0)} / 238 ≈ ${d2(ELA('238U'))} MeV.`],
-      [`à l’uranium : sa ${El} est ${fr(ELT('238U')/ELT('56Fe'),1)} fois plus grande`,false,`Ta ${El} est grande parce qu’il y a 238 nucléons à séparer. Ramenée à un nucléon, elle est plus petite que celle du fer.`,'Combien de nucléons sépare-t-on dans chaque noyau ?'],
-      ['pareil : un nucléon est un nucléon',false,`Arracher un nucléon ne coûte pas la même énergie dans tous les noyaux : en divisant ${El} par <i>A</i>, on trouve ${d2(ELA('56Fe'))} contre ${d2(ELA('238U'))} MeV.`,`Divise chaque ${El} par son nombre de nucléons : les deux résultats sont-ils égaux ?`]])}},
+      [`à l’uranium, sa ${El} est ${fr(ELT('238U')/ELT('56Fe'),1)} fois plus grande`,false,`Ta ${El} est grande parce qu’il y a 238 nucléons à séparer. Ramenée à un nucléon, elle est plus petite que celle du fer.`,'Combien de nucléons sépare-t-on dans chaque noyau ?'],
+      ['pareil, un nucléon est un nucléon',false,`Arracher un nucléon ne coûte pas la même énergie dans tous les noyaux : en divisant ${El} par <i>A</i>, on trouve ${d2(ELA('56Fe'))} contre ${d2(ELA('238U'))} MeV.`,`Divise chaque ${El} par son nombre de nucléons : les deux résultats sont-ils égaux ?`]])}},
 {cle:'rn-po',beat:5,scene:'calcul',set:{ci:CI.rn,ok:0,ok2:0},sujet:'comparer par E_ℓ/A',
   text:['Sujet 2019, session normale, exercice II, partie 2, question 1 (0,5 pt), réécrit : au lieu de l’énergie par nucléon, on te donne l’énergie de liaison.',`Lequel de ${nh('222Rn')} et ${nh('218Po')} est le plus stable ?`],
   verifie:{...VF([
@@ -267,8 +267,8 @@ const STEPS=[
   text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',{t:`${nh('235U')} (${El} ≈ ${fg(ELT('235U'),0)} MeV) ou ${nh('94Sr')} (${El} ≈ ${fg(ELT('94Sr'),0)} MeV) : lequel est le plus stable ?`,fort:true}],
   verifie:{...VF([
     [`le strontium ${NU['94Sr'].A}`,true,`Oui : ${d2(ELA('94Sr'))} contre ${d2(ELA('235U'))} MeV/nucléon, le strontium tient mieux chaque nucléon.`],
-    [`l’uranium ${NU['235U'].A} : sa ${El} est la plus grande`,false,`Tu as comparé les ${El} totales : l’uranium a 235 nucléons, le strontium 94. Par nucléon, le strontium gagne.`,'Les deux noyaux ont-ils le même nombre de nucléons ?'],
-    ['aucun : on ne compare pas des noyaux de tailles différentes',false,`C’est justement ce que permet ${ElA} : on divise par le nombre de nucléons.`,`À quoi sert ${ElA} ?`]]),
+    [`l’uranium ${NU['235U'].A}, sa ${El} est la plus grande`,false,`Tu as comparé les ${El} totales : l’uranium a 235 nucléons, le strontium 94. Par nucléon, le strontium gagne.`,'Les deux noyaux ont-ils le même nombre de nucléons ?'],
+    ['aucun, on ne compare pas des noyaux de tailles différentes',false,`C’est justement ce que permet ${ElA} : on divise par le nombre de nucléons.`,`À quoi sert ${ElA} ?`]]),
     reveal:[{p:{ok:1},d:600},{p:{ok2:1},d:600}]}},
 {cle:'trois-niveaux',beat:6,scene:'niveaux',set:NIV({jeu:'DT',lvA:1,lvB:1,axe:1}),
   text:['Sur l’échelle d’énergie, les nucléons séparés sont en haut, et ²H + ³H un peu plus bas.','Où placer ⁴He + n, fait des mêmes 5 nucléons ?'],
@@ -313,11 +313,11 @@ const STEPS=[
     {t:'Descendre sur la courbe, c’est descendre sur l’échelle d’énergie.',a:1,fort:true}],
   html:()=>'<button type="button" class="ctl-btn alt saut" data-aller="retour-eq">Passer à la suite →</button>'},
 {cle:'fer-fer',beat:7,scene:'aston',set:{pts:1,curve:1,top:0,fu:0,fi:0,ff:0,fiU:0,lire:0},
-  text:['Deux noyaux de fer 56 fusionnent en un noyau de <i>A</i> = 112.','De l’énergie est-elle libérée ?'],
+  text:['Deux noyaux de fer 56 fusionnent en un noyau de <i>A</i> = 112.','Que se passe-t-il pour l’énergie ?'],
   pari:{reveal:[{p:{ff:1},d:1200}],...BET([
-    ['oui : toute fusion libère de l’énergie',`Tu as généralisé : la fusion libère de l’énergie seulement en descendant vers le creux. À <i>A</i> = 112, le point est plus haut que le fer : il faudrait en fournir.`],
-    ['non : à A = 112, on est plus haut sur la courbe',`Oui : à <i>A</i> = 112, le noyau est moins lié par nucléon que le fer, ${d2(ELA(POINT_FANTOME))} contre ${d2(ELA('56Fe'))} MeV/nucléon. Il faudrait fournir de l’énergie.`,1],
-    ['oui, mais moins qu’avec de l’hydrogène',`Le fer est déjà au creux : deux noyaux de fer qui fusionnent ne libèrent rien, car le point à <i>A</i> = 112 est plus haut (${d2(ELA(POINT_FANTOME))} contre ${d2(ELA('56Fe'))} MeV/nucléon).`]])}},
+    ['elle en libère : toute fusion en libère',`Tu as généralisé : la fusion libère de l’énergie seulement en descendant vers le creux. À <i>A</i> = 112, le point est plus haut que le fer : il faudrait en fournir.`],
+    ['elle en demande : à A = 112, on est plus haut sur la courbe',`Oui : à <i>A</i> = 112, le noyau est moins lié par nucléon que le fer, ${d2(ELA(POINT_FANTOME))} contre ${d2(ELA('56Fe'))} MeV/nucléon. Il faudrait fournir de l’énergie.`,1],
+    ['elle en libère, mais moins qu’avec de l’hydrogène',`Le fer est déjà au creux : deux noyaux de fer qui fusionnent ne libèrent rien, car le point à <i>A</i> = 112 est plus haut (${d2(ELA(POINT_FANTOME))} contre ${d2(ELA('56Fe'))} MeV/nucléon).`]])}},
 {cle:'fission-eq',beat:7,scene:'desint',set:{ty:1,rv:0},sujet:'écrire une fission',
   text:['Un neutron frappe un noyau d’uranium 235, qui se casse en deux noyaux moyens.',`Écris la fission : ${nuc(1,0,'n')} + ${nh('235U')} → ${nh('94Sr')} + ${nh('140Xe')} + <i>x</i> ${nuc(1,0,'n')}. Combien de neutrons <i>x</i> sont émis ?`],
   verifie:{fixe:true,...VF([
@@ -349,7 +349,7 @@ const STEPS=[
   text:['Laquelle de ces équations est une fission ?'],
   verifie:{...VF([
     [`n + ${sn(235,'U')} → ${sn(94,'Sr')} + ${sn(140,'Xe')} + 2 n`,true,'Oui : un neutron frappe un noyau lourd, qui se casse en deux noyaux moyens.'],
-    [`${sn(238,'U')} → ${sn(234,'Th')} + ${sn(4,'He')}`,false,'Un noyau lourd perd aussi des nucléons ici, mais c’est une désintégration α, spontanée. Dans la fission, un neutron casse le noyau en deux noyaux moyens.','Qu’est-ce qui déclenche la réaction : un neutron ou rien ?'],
+    [`${sn(235,'U')} → ${sn(231,'Th')} + ${sn(4,'He')}`,false,'Un noyau lourd perd aussi des nucléons ici, mais c’est une désintégration α, spontanée. Dans la fission, un neutron casse le noyau en deux noyaux moyens.','Qu’est-ce qui déclenche la réaction : un neutron ou rien ?'],
     [`${sn(2,'H')} + ${sn(3,'H')} → ${sn(4,'He')} + n`,false,'Deux noyaux légers qui s’unissent : c’est une fusion, pas une fission.','Combien de noyaux a-t-on à gauche de la flèche ?']]),
     reveal:[{p:{fiU:1},d:900}]}},
 
@@ -371,15 +371,15 @@ const STEPS=[
       [`(${fg(MHE,5)} − 4 × ${fg(MP,5)}) × ${F9} ≈ ${fr(SOLEIL.deSans,1)} MeV`,false,`Tu as oublié les 2 positons émis : ils ont une masse. Avec eux, ΔE ≈ ${fr(SOLEIL.de,1)} MeV.`,'Que contient le côté droit de l’équation en plus de l’hélium ?'],
       [`(4 × ${fg(MP,5)} − ${fg(MHE,5)} − 2 × ${fg(ME,5)}) × ${F9} ≈ +${fr(-SOLEIL.de,1)} MeV`,false,'Tu as pris réactifs moins produits. ΔE = produits moins réactifs : négatif quand de l’énergie est libérée.','ΔE est-il « avant moins après » ou « après moins avant » ?']])}},
 {cle:'retour-duree',beat:8,scene:'soleil',set:{age:1,chim:1,grav:1,fus:0},
-  text:()=>[rappelCharbon(),`Dans le Soleil, ${pSol} % de la masse de l’hydrogène devient de l’énergie.`,`Est-ce assez pour ${fr(AGE_SOLEIL/1e9,1)} milliards d’années ?`],
+  text:()=>[rappelCharbon(),`Dans le Soleil, ${pSol} % de la masse de l’hydrogène devient de l’énergie.`,`Pour tenir ${fr(AGE_SOLEIL/1e9,1)} milliards d’années, cette énergie est…`],
   pari:{reveal:[{p:{fus:1},d:1300}],
     apres:{tex:[[tx`E=${TG(PART_SOLEIL,4)}\times M\times c^{2}\approx ${TG(E_SOLEIL_J/1e45,1)}\times10^{45}\ \mathrm{J}`,`E = ${fg(PART_SOLEIL,4)} × M × c² ≈ ${fg(E_SOLEIL_J/1e45,1)} × 10⁴⁵ J`],
         [tx`\text{durée}=\dfrac{E}{L}\approx ${TG(DUREE_100/1e9,0)}\ \text{milliards d’années}`,`durée = E / L ≈ ${ent(DUREE_100/1e9)} milliards d’années`]],
       html:`<p class="small">Ce calcul suppose que toute la masse du Soleil soit de l’hydrogène changé en hélium. Le feu de Kelvin durait ${ent(KELVIN_CHIMIE)} ans : ici, plus de ${ent(Math.floor(FOIS_KELVIN/1e6))} millions de fois plus.</p>`},
     ...BET([
-      ['non : moins de 1 %, c’est trop peu','La masse du Soleil est très grande et <i>c</i>² multiplie chaque kilogramme : 1 % suffit largement. Le calcul donne environ '+ent(DUREE_100/1e9)+' milliards d’années.'],
-      ['tout juste',`L’écart n’est pas serré : le calcul donne environ ${ent(DUREE_100/1e9)} milliards d’années, soit ${ent(Math.round(DUREE_100/AGE_SOLEIL))} fois l’âge du Soleil.`],
-      ['oui, largement',`Oui : environ ${ent(DUREE_100/1e9)} milliards d’années, soit ${ent(Math.round(DUREE_100/AGE_SOLEIL))} fois l’âge du Soleil.`,1]])}},
+      ['insuffisante : moins de 1 %, c’est trop peu','La masse du Soleil est très grande et <i>c</i>² multiplie chaque kilogramme : 1 % suffit largement. Le calcul donne environ '+ent(DUREE_100/1e9)+' milliards d’années.'],
+      ['tout juste suffisante',`L’écart n’est pas serré : le calcul donne environ ${ent(DUREE_100/1e9)} milliards d’années, soit ${ent(Math.round(DUREE_100/AGE_SOLEIL))} fois l’âge du Soleil.`],
+      ['largement suffisante',`Oui : environ ${ent(DUREE_100/1e9)} milliards d’années, soit ${ent(Math.round(DUREE_100/AGE_SOLEIL))} fois l’âge du Soleil.`,1]])}},
 
 /* ===== 9. usages et dangers ===== */
 {cle:'usages',beat:9,scene:'quiz',set:{qi:0,rv:0},sujet:'fission et désintégration',

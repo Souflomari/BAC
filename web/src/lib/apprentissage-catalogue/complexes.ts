@@ -72,7 +72,7 @@ export const COMPLEXES: CatalogueLecon = {
     "bac-c": { capacites: GEO, juste: 0, options: [{ t: "z = −4, car Re(z) = −4 et |z| =", e: "aucune" }, { t: "z = −8, car z + z barre vaut −8", e: "cx.z-zbar-lu-z" }, { t: "z = −4 ± 4i, car |z| = 4", e: "cx.module-lu-im" }] },
     "bac-2": { capacites: EQ, juste: 0, options: [{ t: "−36", e: "aucune" }, { t: "−16", e: "cx.a-oublie" }, { t: "44", e: "inattention" }] },
     "bac-2-racines": { capacites: EQ, juste: 0, options: [{ t: "−½ + (3/2)i et −½ − (3/2)i", e: "aucune" }, { t: "−1 + 3i et −1 − 3i", e: "cx.a-oublie" }, { t: "½ + (3/2)i et ½ − (3/2)i", e: "cx.signe-moins-b" }] },
-    q1: { capacites: ALG, juste: 0, options: [{ t: "aucun réel ; z2 = −9 a deux solu", e: "aucune" }, { t: "−3, car √(−9) = −√9", e: "cx.racine-negatif" }, { t: "3i, car (3i)² = −9, donc √(−9) =", e: "cx.racine-negatif" }] },
+    q1: { capacites: ALG, juste: 0, options: [{ t: "aucun réel ; z2 = −9 a deux solu", e: "aucune" }, { t: "−3, avec √(−9) = −√9", e: "cx.racine-negatif" }, { t: "3i, avec (3i)² = −9 et √(−9) = 3", e: "cx.racine-negatif" }] },
     q2: { capacites: ALG, juste: 0, options: [{ t: "9 − 7i", e: "aucune" }, { t: "3 − 7i", e: "cx.i-carre-plus-un" }, { t: "6 − 7i", e: "cx.produit-terme-a-terme" }] },
     q3: { capacites: EQ, juste: 0, options: [{ t: "−3 + 2i et −3 − 2i", e: "aucune" }, { t: "−6 + 4i et −6 − 4i", e: "inattention" }, { t: "3 + 2i et 3 − 2i", e: "cx.signe-moins-b" }] },
   },

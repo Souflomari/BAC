@@ -61,7 +61,7 @@ export const RADIOACTIVITE: CatalogueLecon = {
     activite: { capacites: [], juste: null, options: [{ t: "Toujours environ 17", e: "aucune" }, { t: "Environ 8", e: "aucune" }, { t: "Environ 33", e: "aucune" }] },
     "v-tau": { capacites: DEMI, juste: 2, options: [{ t: "37 %", e: "rad.restants-desintegres" }, { t: "50 %", e: "phys.tau-demivie" }, { t: "63 %", e: "aucune" }] },
     pari30: { capacites: [], juste: null, options: [{ t: "Moins de 5 730 ans", e: "aucune" }, { t: "Entre 5 730 et 11 460 ans", e: "aucune" }, { t: "Plus de 17 190 ans", e: "aucune" }] },
-    irhoud: { capacites: [], juste: null, options: [{ t: "Oui, avec un meilleur détecteur", e: "aucune" }, { t: "Non : il n’en reste presque rien", e: "aucune" }, { t: "Oui, mais avec moins de précisio", e: "aucune" }] },
+    irhoud: { capacites: [], juste: null, options: [{ t: "Un meilleur détecteur y parviend", e: "aucune" }, { t: "Il n’en reste presque rien à mes", e: "aucune" }, { t: "Elle serait possible, mais moins", e: "aucune" }] },
     "v-datation": { capacites: DATER, juste: 0, options: [{ t: "le tritium (12,3 ans)", e: "aucune" }, { t: "le carbone 14 (5 730 ans)", e: "aucune" }, { t: "le potassium 40 (1,25 milliard d", e: "aucune" }] },
     "bac-geste": { capacites: [], juste: null, options: [{ t: "Écrire ce qui reste : N(t1) = 0,", e: "aucune" }, { t: "Écrire N(t1) = 0,95 N0", e: "aucune" }, { t: "Lire t1 sur la courbe", e: "aucune" }] },
     "bac-litteral": { capacites: REL, juste: 0, options: [{ t: "eλt1 = 20", e: "aucune" }, { t: "eλt1 = 0,05", e: "inattention" }, { t: "eλt1 = 0,95", e: "rad.restants-desintegres" }] },

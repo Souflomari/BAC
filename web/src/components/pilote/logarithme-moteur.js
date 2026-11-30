@@ -827,7 +827,7 @@ const STEPS=[
 {cle:'bande',beat:6,scene:'hyper',set:{strip:1,xs:2.5,h:1.4},seq:[{p:{h:.08},d:4000,w:700}],
   text:['Fais la même chose avec l’aire : avance <i>x</i> d’un petit pas <i>h</i>.',{t:'L’aire gagne une bande fine, presque un rectangle. Combien vaut-elle, environ ?',a:0}],
   pari:{opts:[
-    {t:'<i>h</i> × 1/<i>x</i>',ok:true,fb:'Oui : largeur <i>h</i>, hauteur 1/<i>x</i>. Plus <i>h</i> est petit, plus le « presque » disparaît.'},
+    {t:'<i>h</i>/<i>x</i>',ok:true,fb:'Oui : largeur <i>h</i>, hauteur 1/<i>x</i>. Plus <i>h</i> est petit, plus le « presque » disparaît.'},
     {t:'<i>h</i> × <i>x</i>',indice:'<i>x</i> est l’endroit où l’on se trouve. Quelle est la hauteur de la courbe en <i>x</i> ?',fb:'<i>x</i> est une position sur l’axe ; la hauteur de la bande est 1/<i>x</i>.'},
     {t:'<i>h</i>',indice:'Une aire, c’est largeur × hauteur. La hauteur vaut-elle 1 ?',fb:'Ce serait vrai si la hauteur valait 1. Elle vaut 1/<i>x</i>.'}]}},
 {cle:'derivee',beat:6,scene:'hyper',
@@ -994,8 +994,8 @@ const STEPS=[
 {cle:'bac-erreur',beat:9,scene:'bac',sujet:'les conditions d’existence',
   text:['Deux candidats : 3 et −1. Une copie conclut « S = {−1 ; 3} ».','Où perd-elle le point ?'],
   verifie:VF([['Elle n’a pas confronté les candidats à <i>x</i> > 2',true,'Oui : −1 ne vérifie pas <i>x</i> > 2, et ln(−1) n’existe pas. S = {3}.'],
-    ['Elle s’est trompée dans l’équation du second degré',false,'Les racines sont justes : 3 et −1 annulent <i>x</i><sup>2</sup> − 2<i>x</i> − 3. L’oubli est ailleurs : −1 ne vérifie pas <i>x</i> > 2.','Vérifie : 3² − 2 × 3 − 3, puis (−1)² + 2 − 3.'],
-    ['Elle n’avait pas le droit de regrouper les deux ln',false,'Pour <i>x</i> > 2, les deux nombres sont positifs : regrouper est permis. L’oubli : −1 ne vérifie pas <i>x</i> > 2.','La règle du produit vaut pour deux nombres positifs. Est-ce le cas pour <i>x</i> > 2 ?']])},
+    ['Elle s’est trompée en résolvant <i>x</i><sup>2</sup> − 2<i>x</i> − 3 = 0',false,'Les racines sont justes : 3 et −1 annulent <i>x</i><sup>2</sup> − 2<i>x</i> − 3. L’oubli est ailleurs : −1 ne vérifie pas <i>x</i> > 2.','Vérifie : 3² − 2 × 3 − 3, puis (−1)² + 2 − 3.'],
+    ['Elle n’avait pas le droit de regrouper ln <i>x</i> + ln(<i>x</i> − 2)',false,'Pour <i>x</i> > 2, les deux nombres sont positifs : regrouper est permis. L’oubli : −1 ne vérifie pas <i>x</i> > 2.','La règle du produit vaut pour deux nombres positifs. Est-ce le cas pour <i>x</i> > 2 ?']])},
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},

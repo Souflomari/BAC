@@ -88,7 +88,7 @@ export const DIPOLE_RC: CatalogueLecon = {
     "bac-R": { capacites: UC, juste: 0, options: [{ t: "R = E/i0 = 12/(12 × 10−3) = 1,0", e: "aucune" }, { t: "R = E/i0 = 12/12 = 1 Ω", e: "inattention" }, { t: "R = i0/E = 12 × 10−3/12 = 1,0 ×", e: "inattention" }] },
     "bac-C": { capacites: COURBES, juste: 0, options: [{ t: "τ = 50 ms, où (T) coupe le palie", e: "aucune" }, { t: "τ ≈ 23 ms, où uC = 37 % de E, do", e: "rc.repere-63-37" }, { t: "τ ≈ 35 ms, où uC = E/2, donc C =", e: "rc.tau-moitie" }] },
     "bac-2a": { capacites: ED, juste: 0, options: [{ t: "uR + uC = E", e: "aucune" }, { t: "uR − uC = E", e: "aucune" }, { t: "uR = uC", e: "aucune" }] },
-    "bac-2b": { capacites: COURBES, juste: 0, options: [{ t: "−1/(RC)", e: "aucune" }, { t: "E/(RC)", e: "rc.pente-lue" }, { t: "−RC", e: "rc.coefficient-exposant" }] },
+    "bac-2b": { capacites: COURBES, juste: 0, options: [{ t: "−1/(RC)", e: "aucune" }, { t: "E/(RC) = 1 000 V·s−1", e: "rc.pente-lue" }, { t: "−RC", e: "rc.coefficient-exposant" }] },
     "bac-2c": { capacites: COURBES, juste: 0, options: [{ t: "RC = 1/83,3 = 1,2 × 10−2 s, donc", e: "aucune" }, { t: "RC = 83,3 s, donc C = 8,3 × 10−2", e: "rc.coefficient-exposant" }, { t: "RC = 1,2 × 10−2 s, donc C = 1,2", e: "inattention" }] },
     q1: { capacites: COURBES, juste: 0, options: [{ t: "elle a lu 63 % sur une courbe qu", e: "aucune" }, { t: "elle aurait dû lire à la moitié", e: "rc.tau-moitie" }, { t: "aucune : le repère 63 % vaut pou", e: "rc.repere-63-37" }] },
     q2: { capacites: ASSOC, juste: 0, options: [{ t: "5 µF", e: "aucune" }, { t: "20 µF", e: "aucune" }, { t: "10 µF", e: "aucune" }] },

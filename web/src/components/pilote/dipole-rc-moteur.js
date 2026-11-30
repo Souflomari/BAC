@@ -345,7 +345,7 @@ const STEPS=[
 {cle:'lecture-63',beat:6,scene:'courbe',set:CV({jeu:'charge',xmax:6,Eline:1,exact:1,tan:1,lect:Math.round(U63*10)/10}),sujet:'lire τ à 63 %',
   text:[`Ici ${Eh} = ${Ev} V : la courbe passe à ${u63} V. Lis ${th_} sur l’axe des temps.`],
   verifie:{fixe:true,...VF([
-    [`${d1(T_FAUX37)} s`,false,`Tu as lu à 37 % de ${Eh}, soit ${u37} V. 37 % est le repère d’une courbe qui descend.`,'Où lit-on τ quand la courbe monte : à 37 % ou à 63 % ?'],
+    [`${d1(T_FAUX37)} s`,false,`Tu as lu au repère d’une courbe qui descend. Quand la courbe monte, ${th_} se lit à ${p63} % de ${Eh}.`,'Où lit-on τ quand la courbe monte : à 37 % ou à 63 % ?'],
     [`${th} s`,false,`Tu as lu à la moitié de ${Eh}, soit ${dn(MOITIE)} V. C’est τ ln 2, la « demi-vie » de la charge, pas τ.`,'La moitié de E est-elle le repère de τ ?'],
     [`${tauS} s`,true,`Oui : ${p63} % de ${Ev} V font ${u63} V, atteints à <i>t</i> = ${th_} = ${tauS} s.`]])}},
 {cle:'reste',beat:6,scene:'couple',ctl:'temps',set:CP({t:0,tau1:1}),seq:[{p:{t:TAU},d:2600}],sujet:'ce qui reste à charger',
@@ -501,12 +501,12 @@ const STEPS=[
   text:[`Sujet 2021, question 2 (${fr(S21.bareme[1],1)} pt) : la droite ${dudt} = f(${uCh}) passe par (0 ; ${fr(S21.ordo,0)}), (${S21.mil[0]} ; ${S21.mil[1]}) et (${S21.abs} ; 0), avec ${Rh} = 10<sup>${Math.round(Math.log10(S21.R))}</sup> Ω.`,`Elle a pour équation ${dudt} = −${uCh}/(${RCh}) + ${Eh}/(${RCh}). Sa pente vaut…`],
   verifie:{...VF([
     [`−1/(${RCh})`,true,`Oui : le coefficient de ${uCh} est −1/(${RCh}).`],
-    [`${Eh}/(${RCh})`,false,`Tu as pris l’ordonnée à l’origine. ${Eh}/(${RCh}) est la valeur de ${dudt} quand ${uCh} = 0 : ici ${fr(S21.ordo,0)} V·s<sup>−1</sup>.`,'La pente est-elle le coefficient de u_C, ou le terme constant ?'],
+    [`${Eh}/(${RCh}) = ${fr(S21.ordo,0)} V·s<sup>−1</sup>`,false,`Tu as pris l’ordonnée à l’origine. ${Eh}/(${RCh}) est la valeur de ${dudt} quand ${uCh} = 0 : ici ${fr(S21.ordo,0)} V·s<sup>−1</sup>.`,'La pente est-elle le coefficient de u_C, ou le terme constant ?'],
     [`−${RCh}`,false,`Tu as inversé : le coefficient de ${uCh} est −1/(${RCh}), en s<sup>−1</sup>, pas −${RCh}.`,'Quelle unité a la pente de du_C/dt en fonction de u_C ?']]),
     reveal:[{p:{pt:1},d:700}],
     apres:{tex:[[tx`\text{pente}=-\dfrac{1}{RC}=-\dfrac{${TN(S21.ordo)}}{${TN(S21.abs)}}\approx -${TN(-S21.pente,1)}\ \mathrm{s^{-1}}`,`pente = −1/(RC) = −${fr(S21.ordo,0)}/${fr(S21.abs,0)} ≈ −${pente21} s⁻¹`]]}}},
 {cle:'bac-2c',beat:11,scene:'droite',set:DR({jeu:'dudt',line:1,pt:1}),sujet:'la capacité lue sur la droite du sujet 2021',
-  text:[`La pente vaut −${pente21} s<sup>−1</sup>, donc 1/(${RCh}) = ${pente21} s<sup>−1</sup>. Avec ${Rh} = 10<sup>${Math.round(Math.log10(S21.R))}</sup> Ω, montre que ${Ch} = ${C21} µF. Que vaut ${Ch} ?`],
+  text:[`La pente vaut −${pente21} s<sup>−1</sup>, donc 1/(${RCh}) = ${pente21} s<sup>−1</sup>. Avec ${Rh} = 10<sup>${Math.round(Math.log10(S21.R))}</sup> Ω, déduis ${Ch}. Que vaut ${Ch} ?`],
   verifie:{...VF([
     [`${RCh} = 1/${pente21} = ${RC21} s, donc ${Ch} = ${C21} µF`,true,`Oui : ${RCh} = 1/${pente21} = ${RC21} s, puis ${Ch} = ${RCh}/${Rh}. L’ordonnée à l’origine donne le même résultat : ${Eh}/(${RCh}) = ${fr(S21.ordo,0)} avec ${Eh} = ${fr(S21.abs,0)} V.`],
     [`${RCh} = ${pente21} s, donc ${Ch} = ${sci(S21.CFauxPente,1)} F`,false,`Tu as pris ${pente21} pour ${RCh} : c’est 1/(${RCh}). ${RCh} = 1/${pente21} = ${RC21} s.`,'La pente vaut-elle RC ou 1/RC ?'],

@@ -423,9 +423,9 @@ const STEPS=[
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},sujet:'la racine d’un négatif',
   text:['Trois questions pour finir.',{t:`Que vaut √(−${T.BQ1.n}) ?`,fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
-    [`aucun réel ; ${sup(Z,2)} = −${T.BQ1.n} a deux solutions, ±${T.BQ1.rac}${I}`,true,`Oui : √(−${T.BQ1.n}) n’est pas un réel. L’équation ${sup(Z,2)} = −${T.BQ1.n} a deux solutions, ${T.BQ1.rac}${I} et −${T.BQ1.rac}${I}.`],
-    [`−${T.BQ1.rac}, car √(−${T.BQ1.n}) = −√${T.BQ1.n}`,false,`Tu as sorti le signe moins de la racine. Mais (−${T.BQ1.rac})² = ${T.BQ1.n}, pas −${T.BQ1.n}.`,`Calcule (−${T.BQ1.rac})² : obtiens-tu −${T.BQ1.n} ?`],
-    [`${T.BQ1.rac}${I}, car (${T.BQ1.rac}${I})² = −${T.BQ1.n}, donc √(−${T.BQ1.n}) = ${T.BQ1.rac}${I}`,false,`Tu as pris ${T.BQ1.rac}${I} pour « la » racine carrée. Mais (−${T.BQ1.rac}${I})² = −${T.BQ1.n} aussi : ${sup(Z,2)} = −${T.BQ1.n} a deux solutions, et rien ne désigne l’une plutôt que l’autre.`,`Si ${T.BQ1.rac}${I} a pour carré −${T.BQ1.n}, quel autre nombre a le même carré ?`]])}},
+    [`aucun réel ; ${sup(Z,2)} = −${T.BQ1.n} a deux solutions`,true,`Oui : √(−${T.BQ1.n}) n’est pas un réel. L’équation ${sup(Z,2)} = −${T.BQ1.n} a deux solutions, ${T.BQ1.rac}${I} et −${T.BQ1.rac}${I}.`],
+    [`−${T.BQ1.rac}, avec √(−${T.BQ1.n}) = −√${T.BQ1.n}`,false,`Tu as sorti le signe moins de la racine. Mais (−${T.BQ1.rac})² = ${T.BQ1.n}, pas −${T.BQ1.n}.`,`Calcule (−${T.BQ1.rac})² : obtiens-tu −${T.BQ1.n} ?`],
+    [`${T.BQ1.rac}${I}, avec (${T.BQ1.rac}${I})² = −${T.BQ1.n} et √(−${T.BQ1.n}) = ${T.BQ1.rac}${I}`,false,`Tu as pris ${T.BQ1.rac}${I} pour « la » racine carrée. Mais (−${T.BQ1.rac}${I})² = −${T.BQ1.n} aussi : ${sup(Z,2)} = −${T.BQ1.n} a deux solutions, et rien ne désigne l’une plutôt que l’autre.`,`Si ${T.BQ1.rac}${I} a pour carré −${T.BQ1.n}, quel autre nombre a le même carré ?`]])}},
 {cle:'q2',beat:10,scene:'quiz',set:{qi:1,rv:0},sujet:'i² = −1 dans un produit',
   text:['La deuxième.',{t:`(${h(T.BQ2.a)})(${h(T.BQ2.b)}) = ?`,fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([

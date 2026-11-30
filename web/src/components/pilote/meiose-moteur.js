@@ -210,7 +210,7 @@ const STEPS = [
 { cle: "courbe", beat: 4, scene: "adn", set: { seg: 0, mit: 0, hl: 0, pal: 0, fec: 0, lab2: 0 }, seq: [{ p: { seg: 3 }, d: 3000, w: 300 }, { p: { seg: 5 }, d: 2200, w: 300 }], sujet: "la courbe de l’ADN",
   text: [{ t: `La quantité d’ADN double en phase S, puis la division I la partage : ${ADN_G1}<i>q</i>, ${ADN_S}<i>q</i>, ${ADN_DIV1}<i>q</i>.`, a: 0 }, { t: "Elle descend encore une fois.", a: 1 }, { t: `Que représente la chute de ${ADN_DIV1}<i>q</i> à <i>q</i> ?`, a: 1, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: 1, lab2: 1 }, d: 900 }], ...VF([
-    ["la division II : chromatides sœurs séparées", true, "Oui : la seconde chute est la division II, où les chromatides sœurs se séparent et se partagent entre deux cellules."],
+    ["la division II, qui sépare les chromatides sœurs", true, "Oui : la seconde chute est la division II, où les chromatides sœurs se séparent et se partagent entre deux cellules."],
     ["la réduction du nombre de chromosomes", false, "Tu as confondu quantité d’ADN et nombre de chromosomes. La réduction a eu lieu à la première chute, à la division I.", "Combien de chromosomes avant et après cette seconde chute ?"],
     ["la phase S, qui copie l’ADN", false, "La phase S fait monter la courbe, de 2<i>q</i> à 4<i>q</i>. Une chute est un partage de l’ADN entre deux cellules.", "La phase S fait-elle monter ou descendre la quantité d’ADN ?"]]) } },
 { cle: "schema-phases", beat: 4, scene: "schema", set: { on: 1, pl: 0 }, ctl: "schema", need: () => S.schema >= REPERES.length, needLabel: "Place les légendes", sujet: "légender les phases",
@@ -274,7 +274,7 @@ const STEPS = [
   text: ["Le chiasma se dénoue : les deux chromatides ont échangé un segment. La méiose continue avec cette tétrade.", { t: "Pour la grande paire, cette seule cellule donne…", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { u: 4 }, d: 4200 }, { p: { gam: 1, rc: 1 }, d: 600 }],
     apres: { html: "C’est le [[crossing-over]], ou [[brassage-intra|brassage intrachromosomique]] : il crée des combinaisons qui n’existent sur aucun des deux chromosomes de la cellule." }, ...VF([
-    [`${TYPES_GRANDE.length} types : ${TYPES_GRANDE.join(", ")}`, true, `Oui : les quatre chromatides sont différentes, et chaque gamète en reçoit une.`],
+    [`${TYPES_GRANDE.length} types (${TYPES_GRANDE.join(", ")})`, true, `Oui : les quatre chromatides sont différentes, et chaque gamète en reçoit une.`],
     [`${G_SANS2.length} types, comme sans crossing-over`, false, `Tu as gardé la règle d’avant. Après l’échange, les deux chromatides sœurs ne sont plus des copies : la division II sépare ${TYPES_GRANDE[0]} et ${TYPES_GRANDE[1]}.`, "Après l’échange, les deux chromatides d’un même chromosome sont-elles encore identiques ?"],
     [`${TYPES_GRANDE.length} types, tous nouveaux`, false, `Seules les deux chromatides du croisement ont changé : ${G_SANS2.map((g) => g.split(" ")[0]).join(" et ")} restent.`, "Combien de chromatides ont pris part à l’échange ?"]]) } },
 { cle: "quand-co", beat: 6, scene: "crossing", set: { u: 4, al: 1, tet: 0, gam: 0, rc: 0 }, sujet: "quand a lieu le crossing-over",
@@ -392,17 +392,17 @@ const STEPS = [
 { cle: "bac-erreur", beat: 9, scene: "bac", set: { ex2: 0, doc: 1, e1: 1, e2: 1, sch: 0, foc: 2 }, sujet: "ne pas conclure « diploïde » sur les chromatides",
   text: ["Une copie écrit, sur la cellule c : « c a des chromosomes à deux chromatides, donc elle est diploïde : c’est une métaphase de mitose. »", { t: "Où est l’erreur ?", fort: true }],
   verifie: VF([
-    ["elle conclut « diploïde » : sans paire, c est haploïde", true, "Oui : deux chromatides ne font pas une cellule diploïde. c n’a aucune paire, elle est haploïde : métaphase II."],
+    ["elle conclut « diploïde » alors que c n’a aucune paire", true, "Oui : deux chromatides ne font pas une cellule diploïde. c n’a aucune paire, elle est haploïde : métaphase II."],
     ["c’est une mitose, mais il fallait écrire prophase et non métaphase", false, "Les chromosomes sont alignés sur la plaque : c’est bien une métaphase. L’erreur est la conclusion « diploïde ».", "Où sont les chromosomes de la cellule c : dispersés ou sur la plaque ?"],
     ["elle ne devait pas compter les chromatides, seulement les chromosomes", false, "Compter les chromatides est utile : c’est la conclusion « diploïde » qui est fausse, car c n’a aucune paire.", "Compter les chromatides aide-t-il à repérer la phase ?"]]) },
 
 /* ===== 10. bilan ===== */
 { cle: "q1", beat: 10, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "haploïde et chromatides",
-  text: ["Trois pièges des copies, pour finir. Le premier : l’haploïde.", { t: "Une cellule haploïde peut-elle avoir des chromosomes à deux chromatides ?", fort: true }],
+  text: ["Trois pièges des copies, pour finir. Le premier : l’haploïde.", { t: "Quand une cellule haploïde a-t-elle des chromosomes à deux chromatides ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
-    ["oui, en métaphase II", true, "Oui : haploïde compte les chromosomes, un de chaque paire. En métaphase II, ils ont encore deux chromatides."],
-    ["non : haploïde veut dire une chromatide", false, "Tu as cru qu’haploïde veut dire une chromatide. Haploïde compte les chromosomes : un de chaque paire.", "Haploïde compte-t-il des chromosomes ou des chromatides ?"],
-    ["oui, mais seulement en prophase I", false, "En prophase I, la cellule est diploïde : elle a encore ses paires. Une cellule haploïde à deux chromatides, c’est la métaphase II.", "En prophase I, y a-t-il encore des paires ?"]]) } },
+    ["en métaphase II", true, "Oui : haploïde compte les chromosomes, un de chaque paire. En métaphase II, ils ont encore deux chromatides."],
+    ["jamais, haploïde veut dire une chromatide", false, "Tu as cru qu’haploïde veut dire une chromatide. Haploïde compte les chromosomes : un de chaque paire.", "Haploïde compte-t-il des chromosomes ou des chromatides ?"],
+    ["seulement en prophase I", false, "En prophase I, la cellule est diploïde : elle a encore ses paires. Une cellule haploïde à deux chromatides, c’est la métaphase II.", "En prophase I, y a-t-il encore des paires ?"]]) } },
 { cle: "q2", beat: 10, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "la règle 2ⁿ",
   text: ["Le deuxième : la règle des paires.", { t: `Une espèce à 2<i>n</i> = ${N2_BILAN} : combien de types de gamètes, sans crossing-over ?`, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([

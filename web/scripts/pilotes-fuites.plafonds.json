@@ -1,14 +1,14 @@
 {
-  "logarithme": 2,
-  "radioactivite": 1,
+  "logarithme": 0,
+  "radioactivite": 0,
   "expression-genetique": 0,
-  "exponentielle": 5,
-  "meiose": 4,
-  "transmission": 5,
-  "noyaux": 8,
-  "suites": 9,
-  "dipole-rc": 6,
-  "dipole-rl": 3,
-  "transformations-non-totales": 3,
-  "complexes": 1
+  "exponentielle": 1,
+  "meiose": 0,
+  "transmission": 0,
+  "noyaux": 3,
+  "suites": 0,
+  "dipole-rc": 3,
+  "dipole-rl": 2,
+  "transformations-non-totales": 0,
+  "complexes": 0
 }

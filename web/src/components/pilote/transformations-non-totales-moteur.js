@@ -170,7 +170,7 @@ const STEPS=[
 {cle:'ampholyte',beat:2,scene:'solution',set:GROS({acide:'nh3',tr:0}),sujet:'le rôle de l’eau face à une base',
   text:['Dans NH₃ + H₂O ⇄ NH₄⁺ + HO⁻, l’eau joue le rôle…'],
   verifie:{...VF([
-    ['d’acide : elle cède un proton',true,'Oui : H₂O perd un H⁺ et devient HO⁻, du couple H₂O/HO⁻.'],
+    ['d’acide, elle cède un proton',true,'Oui : H₂O perd un H⁺ et devient HO⁻, du couple H₂O/HO⁻.'],
     ['de base, comme avec l’acide éthanoïque',false,'Tu as gardé le rôle de l’eau d’avant. Face à une base, l’eau cède son proton : elle est acide.','L’eau capte-t-elle ou cède-t-elle un proton face à NH₃ ?'],
     ['de solvant seulement, sans réagir',false,'Tu as pris l’eau pour un simple décor. Elle a perdu un H⁺ : elle a réagi.','L’eau a-t-elle perdu un H⁺ dans cette équation ?']]),
     reveal:[{p:{tr:1},d:1500}],
@@ -301,8 +301,8 @@ const STEPS=[
   text:['Le système est dans un [[equilibre|état d’équilibre]].','À l’état d’équilibre, ce qui ne change plus, c’est…'],
   verifie:{...VF([
     ['la quantité de chaque espèce',true,'Oui : les quantités sont constantes, parce que les deux vitesses sont égales.'],
-    ['chaque molécule : celle qui est A⁻ le reste',false,'Tu as pris les molécules pour figées. Tu l’as vu : la molécule encadrée a changé, ce sont les quantités qui se stabilisent.','La molécule encadrée est-elle restée A⁻ ?'],
-    ['rien : les vitesses sont devenues nulles',false,'Tu as confondu égales et nulles. Les deux vitesses restent positives, et elles sont égales.','Au palier, les protons cédés et repris étaient-ils nuls ?']]),
+    ['chaque molécule, celle qui est A⁻ le reste',false,'Tu as pris les molécules pour figées. Tu l’as vu : la molécule encadrée a changé, ce sont les quantités qui se stabilisent.','La molécule encadrée est-elle restée A⁻ ?'],
+    ['rien, les vitesses sont devenues nulles',false,'Tu as confondu égales et nulles. Les deux vitesses restent positives, et elles sont égales.','Au palier, les protons cédés et repris étaient-ils nuls ?']]),
     reveal:[{p:{etiq:1},d:600}],
     apres:{html:'<p class="small">En PC et SM, c’est une capacité de ce chapitre. En SVT, c’est l’idée du chapitre suivant : l’équilibre dynamique.</p>'}}},
 {cle:'hcl-zoom',beat:4,scene:'solution',set:ZO({acide:'hcl',tic:0,graph:0,leg:3,sub:'HCl ; l’eau n’est pas dessinée'}),sujet:'l’acide chlorhydrique à la loupe : τ = 1',
@@ -345,7 +345,7 @@ const STEPS=[
   verifie:{...VF([
     ['de l’acide éthanoïque : A⁻ et H₃O⁺ réagissent',true,'Oui : A⁻ et H₃O⁺ sont les réactifs du sens 2, il se forme AH et H₂O.'],
     ['des ions éthanoate en plus : l’acide ajouté en dernier impose le sens direct',false,'Tu as cru que l’espèce ajoutée en dernier impose le sens. Regarde les réactifs présents : ici A⁻ et H₃O⁺, pas AH.','Quelles espèces sont présentes au départ : AH, ou A⁻ et H₃O⁺ ?'],
-    ['rien : la réaction va de l’acide vers sa base, jamais l’inverse',false,'Tu as cru le sens fixé par l’équation. Il dépend de ce qu’on met : ici, A⁻ et H₃O⁺ réagissent.','Peut-on écrire ⇄ si la réaction ne va que dans un sens ?']]),
+    ['rien : la réaction va de l’acide vers sa base, jamais dans l’autre sens',false,'Tu as cru le sens fixé par l’équation. Il dépend de ce qu’on met : ici, A⁻ et H₃O⁺ réagissent.','Peut-on écrire ⇄ si la réaction ne va que dans un sens ?']]),
     reveal:[{p:{tic:15},d:3200}],
     apres:{html:'<p class="small">Prévoir ce sens par le calcul, c’est le chapitre sur l’évolution spontanée.</p>'}}},
 

@@ -152,7 +152,7 @@ const STEPS=[
   verifie:{...VF([
     ['la résistance du fil de la bobine',true,'Oui : r est dans la bobine elle-même, on ne peut pas l’enlever.'],
     ['une résistance qu’on ajoute en série dans le montage',false,'Tu as confondu r et le conducteur ohmique R. r est dans la bobine elle-même : on ne peut pas l’enlever.','Peut-on retirer r du montage ?'],
-    ['nulle pour une bonne bobine : on l’oublie toujours',false,'Tu as supposé que r vaut 0. Les sujets donnent r, ou demandent de la mesurer.','Un fil de cuivre enroulé a-t-il une résistance ?']]),
+    ['nulle pour une bonne bobine, donc négligeable',false,'Tu as supposé que r vaut 0. Les sujets donnent r, ou demandent de la mesurer.','Un fil de cuivre enroulé a-t-il une résistance ?']]),
     reveal:[{p:{nr:1},d:700}]}},
 {cle:'convention',beat:2,scene:'circuit',set:CI({jeu:'rl',K:1,t:0.4,fi:1,fa:'i'}),sujet:'la convention récepteur',
   text:['Le courant i entre par le haut de la bobine : sa flèche pointe vers le bas.','En [[conventionrecepteur|convention récepteur]], la flèche de u_L…'],

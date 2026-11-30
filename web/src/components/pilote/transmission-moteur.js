@@ -248,10 +248,10 @@ const STEPS = [
 { cle: "f2-16", beat: 5, scene: "echiquier", set: GR(D(CAS.f2Indep, { sub: "F1 × F1 : L//ℓ J//j × L//ℓ J//j" }), { fill: 16, phe: 1 }), ctl: "classe", need: () => S.classes.size >= 4, needLabel: "Touche les quatre phénotypes", sujet: "le compte des 16 cases",
   text: ["F1 × F1 : chaque parent donne les quatre gamètes, donc 16 cases.", { t: "Touche un phénotype : ses cases s’allument.", fort: true }] },
 { cle: "retour-556", beat: 5, scene: "echiquier", set: GR(D(CAS.f2Indep, { sub: "F2 de Mendel : deux caractères", obsT: OBS_DI, obsC: Object.fromEntries(Object.entries(DI).map(([k, v], i) => [["[L, J]", "[L, j]", "[ℓ, J]", "[ℓ, j]"][i], ent(v)])) }), { fill: 16, phe: 1, cls: "[L, J]", obs: 0, leg: 0 }), sujet: "comparer un compte à l’attendu",
-  text: [`Mendel a compté ${DI.LJ} graines [L, J], ${DI.Lj} [L, j], ${DI.lJ} [ℓ, J] et ${DI.lj} [ℓ, j] : ${M_DI_TOT} en tout.`, { t: "La classe [L, J] est de loin la plus grande. Cela contredit-il deux gènes sur deux paires ?", fort: true }],
+  text: [`Mendel a compté ${DI.LJ} graines [L, J], ${DI.Lj} [L, j], ${DI.lJ} [ℓ, J] et ${DI.lj} [ℓ, j] : ${M_DI_TOT} en tout.`, { t: "La classe [L, J] est de loin la plus grande. Que conclure, pour deux gènes sur deux paires ?", fort: true }],
   pari: { label: LB("Réponds"), reveal: [{ p: { obs: 1, leg: 1, cls: "" }, d: 800 }], apres: { html: "<b>L’énigme de Mendel est résolue</b> : pourquoi le ridé revient, pourquoi un quart, et ce que donnent deux caractères." }, ...VF([
-    ["non : 9/16 de [L, J] est attendu", true, `Oui : 9/16 de ${M_DI_TOT} font ${fr(DA.LJ, 2)}, et Mendel en a compté ${DI.LJ}.`],
-    ["oui : [L, J] est une classe trop grande", false, "Tu as pris la classe la plus grande pour un signe d’autre chose que l’indépendance. Pour des gènes indépendants, [L, J] est justement la classe attendue la plus grande.", "Quelle classe est attendue la plus grande pour deux gènes sur deux paires ?"],
+    ["pas de contradiction : [L, J] est la classe attendue la plus grande", true, `Oui : 9/16 de ${M_DI_TOT} font ${fr(DA.LJ, 2)}, et Mendel en a compté ${DI.LJ}.`],
+    ["une contradiction : [L, J] est une classe trop grande", false, "Tu as pris la classe la plus grande pour un signe d’autre chose que l’indépendance. Pour des gènes indépendants, [L, J] est justement la classe attendue la plus grande.", "Quelle classe est attendue la plus grande pour deux gènes sur deux paires ?"],
     ["on ne peut rien dire : les comptes ne sont pas exacts", false, `Tu as exigé des comptes exacts. ${DI.LJ} pour ${fr(DA.LJ, 2)} attendus : l’écart est faible, les comptes sont compatibles.`, "Un compte réel tombe-t-il exactement sur l’attendu ?"]]) } },
 { cle: "demarche", beat: 5, scene: "echiquier", set: CX({ cr: CR_DI, v3: 1, fcnt: 1 }), ctl: "lignes", sujet: "la démarche du bac : lire, puis déduire",
   text: ["Au bac, la copie suit quatre gestes : lire, déduire, écrire, conclure.", "Voici la première ligne pour Mendel."],
@@ -300,10 +300,10 @@ const STEPS = [
     { t: "4 classes à ¼ : les gènes sont indépendants", fb: `Tu avais prévu quatre classes égales. Ce sont deux grandes, ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, et deux petites, ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}.` },
     { t: "4 classes, deux grandes et deux petites", fb: `Tu avais vu juste : ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, puis ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}. Les grandes viennent des chromosomes du parent ; pour les petites, il s’est passé autre chose.` }] } },
 { cle: "quatre-classes", beat: 6, scene: "echiquier", set: GR(D(CAS.sourisTC, { sub: "test-cross : largeurs proportionnelles" }), { fill: 4, aire: 1, phe: 1, leg: 0 }), sujet: "quatre classes inégales",
-  text: ["Chaque classe prend une largeur proportionnelle à son pourcentage.", { t: "Quatre classes : les gènes sont-ils indépendants ?", fort: true }],
+  text: ["Chaque classe prend une largeur proportionnelle à son pourcentage.", { t: "Quatre classes : que disent-elles des deux gènes ?", fort: true }],
   pari: { label: "Réponds", ...VF([
-    ["non : liés, car les classes sont très inégales", true, "Oui : des gènes indépendants donneraient quatre classes égales."],
-    ["oui, car il y a quatre classes", false, "Tu as cru que quatre classes disent « indépendants ». Des gènes indépendants donnent quatre classes égales, pas deux grandes et deux petites.", "Quatre classes égales ou inégales pour des gènes indépendants ?"],
+    ["liés, car les classes sont très inégales", true, "Oui : des gènes indépendants donneraient quatre classes égales."],
+    ["indépendants, car il y a quatre classes", false, "Tu as cru que quatre classes disent « indépendants ». Des gènes indépendants donnent quatre classes égales, pas deux grandes et deux petites.", "Quatre classes égales ou inégales pour des gènes indépendants ?"],
     ["liés, sans crossing-over : l’hypothèse est vérifiée", false, `Les ${pc(SV24R_REC, 0)} de souris recombinées ne viennent ni de G L ni de g ℓ. L’hypothèse est réfutée : c’est un linkage relatif, avec crossing-over.`, "Sans crossing-over, existerait-il des souris G ℓ ou g L ?"]]) } },
 { cle: "crossing-over", beat: 6, scene: "lies", set: LI({ u: 0, al: 1, tet: 1 }), sujet: "d’où vient un gamète recombiné",
   text: ["Dans le test-cross, des souris [G, ℓ] existent : chacune a reçu de F1 un gamète G ℓ. Or les chromosomes de F1 portent G L et g ℓ.", { t: "D’où vient un gamète G ℓ ?", fort: true }],
@@ -377,7 +377,7 @@ const STEPS = [
   deriv: [
     { tex: "", alt: "F1 homogène : vg⁺ et b⁺ dominants, vg et b récessifs.", h: "<b>1.</b> La F1 est homogène [vg⁺, b⁺] : vg⁺ (ailes longues) et b⁺ (corps clair) sont dominants, vg et b récessifs. (0,25 pt)", r: "Un seul phénotype parental en F1." }],
   pari: { label: LB("Ligne 2 ?"), apres: { html: "<b>3.</b> Le chromosome 2 n’est pas un chromosome sexuel : c’est un autosome, les deux caractères ne sont pas liés au sexe. (0,25 pt)" }, ...VF([
-    ["les deux gènes sont sur le chromosome 2 : liés", true, "Oui : le document 1 place les deux loci sur le même chromosome, donc ils sont liés. (0,25 pt)"],
+    ["les deux gènes sont sur le même chromosome : liés", true, "Oui : le document 1 place les deux loci sur le même chromosome, donc ils sont liés. (0,25 pt)"],
     ["F1 homogène : les gènes sont indépendants", false, "Tu as tiré la liaison de la F1. Une F1 homogène dit la dominance, pas la position des gènes : le document 1 la donne.", "Une F1 homogène dit-elle où sont les gènes ?"],
     ["il faut un test-cross pour le savoir", false, "Le document 1 place déjà les deux gènes sur le chromosome 2 : pas besoin de test-cross.", "Le document 1 dit-il où sont les deux gènes ?"]]) } },
 { cle: "bac-q2", beat: 8, scene: "bac", set: { doc: 1, e1: 1, ex2: 0 }, sujet: "le génotype d’une lignée hétérozygote",

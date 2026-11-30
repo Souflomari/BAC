@@ -103,11 +103,11 @@ const STEPS=[
 {cle:'k-curseur',beat:2,scene:'miroir',set:{kOn:1,k:0},ctl:'k',
   text:['Fais glisser la droite <i>y</i> = <i>k</i>.','Pour chaque <i>k</i> que tu essaies, elle coupe la courbe de ln en un seul point.',{t:'Une hauteur n’est jamais atteinte deux fois, car ln est strictement croissante.',fort:true}]},
 {cle:'cent',beat:2,scene:'miroir',set:{kOn:1,k:2},sujet:'ln prend toute valeur',
-  text:['Le capital de Bernoulli ralentissait, puis plafonnait.','La courbe de ln ralentit aussi.',{t:'Existe-t-il un nombre dont le ln vaut 100 ?',fort:true}],
+  text:['Le capital de Bernoulli ralentissait, puis plafonnait.','La courbe de ln ralentit aussi.',{t:'Combien de nombres ont un ln égal à 100 ?',fort:true}],
   pari:{...VF([
-    ['oui, un seul',true,`Oui : ln(2<sup>${PUISS_2}</sup>) = ${PUISS_2} ln 2 ≈ ${fr(LN2_145,1)}, donc ln dépasse 100. Continue et strictement croissante, elle passe par 100 une seule fois.`],
-    ['non, ln monte si doucement qu’elle plafonne',false,'Ralentir n’est pas plafonner. ln(2<sup><i>n</i></sup>) = <i>n</i> ln 2 dépasse n’importe quel nombre quand <i>n</i> grandit.','Que vaut ln(2<sup><i>n</i></sup>) quand <i>n</i> grandit ?'],
-    ['oui, plusieurs',false,'ln est strictement croissante : elle ne repasse jamais par la même hauteur. Un seul nombre convient.','Une fonction strictement croissante peut-elle repasser par la même hauteur ?']]),
+    ['un seul',true,`Oui : ln(2<sup>${PUISS_2}</sup>) = ${PUISS_2} ln 2 ≈ ${fr(LN2_145,1)}, donc ln dépasse 100. Continue et strictement croissante, elle passe par 100 une seule fois.`],
+    ['aucun, ln monte si doucement qu’elle plafonne',false,'Ralentir n’est pas plafonner. ln(2<sup><i>n</i></sup>) = <i>n</i> ln 2 dépasse n’importe quel nombre quand <i>n</i> grandit.','Que vaut ln(2<sup><i>n</i></sup>) quand <i>n</i> grandit ?'],
+    ['plusieurs',false,'ln est strictement croissante : elle ne repasse jamais par la même hauteur. Un seul nombre convient.','Une fonction strictement croissante peut-elle repasser par la même hauteur ?']]),
     apres:{html:'Vers le bas aussi : ln(1/2<sup><i>n</i></sup>) = −<i>n</i> ln 2 descend sans limite. Continue et strictement croissante, ln prend donc toute valeur réelle, une seule fois : c’est une [[bijection]] de '+I0+' sur ℝ.'}}},
 {cle:'exp-nom',beat:2,scene:'miroir',set:{kOn:0},
   text:['La fonction qui défait ln s’appelle la fonction [[exponentielle]] népérienne, notée exp.',{t:'C’est la [[reciproque|réciproque]] de ln.',fort:true},'Donc exp(0) = 1, car ln 1 = 0, et exp(1) = e, car ln e = 1 : le plafond de Bernoulli.'],
@@ -171,7 +171,7 @@ const STEPS=[
   tex:[['e^{a+b}=e^{a}\\,e^{b}','e^(a + b) = eᵃ eᵇ'],['\\left(e^{a}\\right)^{n}=e^{na}','(eᵃ)ⁿ = e^(na)']],
   pari:{...VF([
     [M('\\dfrac{1}{e^{a}}','1/eᵃ'),true,'Oui : eᵃ × e<sup>−a</sup> = e<sup>a−a</sup> = e<sup>0</sup> = 1, donc e<sup>−a</sup> est l’inverse de eᵃ.'],
-    [M('-e^{a}','−eᵃ'),false,'Un exposant négatif ne rend pas le nombre négatif : e<sup>−a</sup> > 0. C’est l’inverse de eᵃ.','Un exposant négatif change-t-il le signe de eˣ ? Rappelle-toi que eˣ > 0.'],
+    [M('-\\dfrac{1}{e^{a}}','−1/eᵃ'),false,'Un exposant négatif ne rend pas le nombre négatif : e<sup>−a</sup> > 0. C’est l’inverse de eᵃ.','Un exposant négatif change-t-il le signe de eˣ ? Rappelle-toi que eˣ > 0.'],
     [M('e^{a}','eᵃ'),false,`Le signe de l’exposant compte : e<sup>−1</sup> ≈ ${fr(EXP_MOINS1,2)} alors que e<sup>1</sup> ≈ ${fr(Math.E,2)}.`,'Si e<sup>−a</sup> valait eᵃ, le produit eᵃ × e<sup>−a</sup> vaudrait (eᵃ)². Vaut-il 1 pour <i>a</i> = 1 ?']]),
     apres:{tex:[['e^{-a}=\\dfrac{1}{e^{a}}','e^(−a) = 1/eᵃ'],['e^{a-b}=\\dfrac{e^{a}}{e^{b}}','e^(a − b) = eᵃ / eᵇ']]}}},
 {cle:'e2x',beat:4,scene:'expo',sujet:'e puissance 2x',
@@ -191,7 +191,7 @@ const STEPS=[
 {cle:'k-negatif',beat:5,scene:'expo',set:{k:-2,kPt:0,ki:0},sujet:'eˣ est toujours positif',
   text:['Même question, avec une droite sous l’axe.',{t:`Que vaut <i>x</i> si ${M('e^{x}=-2','eˣ = −2')} ?`,fort:true}],
   pari:{...VF([
-    ['aucune solution',true,'Oui : eˣ > 0 pour tout réel <i>x</i>, donc eˣ ne vaut jamais −2. La droite <i>y</i> = −2 reste sous la courbe.'],
+    ['aucun <i>x</i> ne donne −2',true,'Oui : eˣ > 0 pour tout réel <i>x</i>, donc eˣ ne vaut jamais −2. La droite <i>y</i> = −2 reste sous la courbe.'],
     [M('x=\\ln(-2)','x = ln(−2)'),false,'ln(−2) n’existe pas : ln n’est définie que sur '+I0+'. Une équation eˣ = <i>k</i> n’a de solution que si <i>k</i> > 0.','ln(−2) existe-t-il ? Rappelle-toi le domaine de ln.'],
     [M('x=-\\ln 2','x = −ln 2'),false,'Teste : e<sup>−ln 2</sup> = 1/2, qui est positif, pas −2. Aucun réel ne donne un eˣ négatif.','Calcule e<sup>−ln 2</sup> : vaut-il −2 ?']]),reveal:[{p:{kPt:1},d:900}]}},
 {cle:'ek-ineq',beat:5,scene:'expo',set:{kOn:1,k:5,kPt:0,ki:0},sujet:'résoudre eˣ < k',
@@ -322,7 +322,7 @@ const STEPS=[
   verifie:{...VF([
     ['0',true,'Oui : avec <i>X</i> = −<i>x</i>, <i>x</i>eˣ = −<i>X</i>/e<sup><i>X</i></sup>, qui tend vers 0 car e<sup><i>X</i></sup> l’emporte sur <i>X</i>.'],
     ['−∞',false,`Tu as fait gagner <i>x</i>. C’est l’exponentielle qui l’emporte : pour <i>x</i> = −10, <i>x</i>eˣ ≈ ${fr(X_MOINS10,5)}, déjà tout près de 0.`,'Calcule x eˣ pour x = −10.'],
-    ['on ne peut pas conclure : forme indéterminée',false,`Une forme indéterminée n’interdit pas de conclure : elle demande un calcul. Ici, pour <i>x</i> = −10, <i>x</i>eˣ ≈ ${fr(X_MOINS10,5)} : le produit tend vers 0.`,'Calcule x eˣ pour x = −10.']]),
+    ['on ne peut pas conclure : forme indéterminée 0 × ∞',false,`Une forme indéterminée n’interdit pas de conclure : elle demande un calcul. Ici, pour <i>x</i> = −10, <i>x</i>eˣ ≈ ${fr(X_MOINS10,5)} : le produit tend vers 0.`,'Calcule x eˣ pour x = −10.']]),
     apres:{tex:[['\\lim_{x\\to-\\infty}x\\,e^{x}=0','lim x eˣ = 0 quand x → −∞']]}}}
 
 /* ===== 10. au bac ===== */
