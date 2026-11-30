@@ -24,6 +24,7 @@
  *   ch     les lignes de champ dans la bobine : 0 aucune, 1 oui (leur nombre suit i)
  *   osc    le branchement d'oscilloscope : la voie Y₁ de l'autre côté de R, la masse entre R et la bobine ; tant qu'il vaut 0,
  *          le sous-titre ne le décrit pas (la question demande justement ce qu'on visualise)
+ *   rn     'rl' : 1 → la bobine du sujet a une résistance négligeable : elle n'est étiquetée que (L) ; 0 → (L, r)
  *   nr     'bobine' : 0 → 1, la résistance r du fil est nommée (à 0, seule l'inductance L l'est)
  *   rv     'henry' : 0 le fil hors du mercure, 1 il plonge (contact), 2 on le retire (rupture, étincelle)
  *   sub    un sous-titre imposé (sinon celui du jeu)
@@ -89,7 +90,7 @@ function lampe(parent, x, y, r) {
 }
 
 scene("circuit", {
-  p: { jeu: "rl", K: 1, t: 0, fi: 0, fu: 0, fr: 0, fe: 0, fa: "", ch: 1, osc: 0, rv: 0, nr: 1, sub: "" },
+  p: { jeu: "rl", K: 1, t: 0, fi: 0, fu: 0, fr: 0, fe: 0, fa: "", ch: 1, osc: 0, rv: 0, nr: 1, rn: 0, sub: "" },
   build(g) {
     this.ti = titre(g, "", "");
 
@@ -116,7 +117,7 @@ scene("circuit", {
     // la bobine, ses lignes de champ (dessinées sous le fil), son étiquette
     this.champ = Array.from({ length: NLIG }, (_, j) => { const x = XR + (j - (NLIG - 1) / 2) * 15; return line(L, x, BY0 + 2, x, BY1 - 8, "k-ink", 3.2); });
     helice(L, XR, BY0, BTURNS, BPITCH, BRX, BRY);
-    lab(L, XR - 62, (BY0 + BY1) / 2 + 12, "(*L*, *r*)", "rl-g s-ink", "end", 36);
+    this.bLab = lab(L, XR - 62, (BY0 + BY1) / 2 + 12, "(*L*, *r*)", "rl-g s-ink", "end", 36);
     // les flèches de la convention récepteur, avec leur étiquette
     this.aI = fleche(L, XR, 232, XR, 280);
     this.aIt = lab(L, XR - 20, 268, "*i*", "rl-g s-ink", "end", 36);
@@ -164,7 +165,8 @@ scene("circuit", {
     // la branche du haut : un conducteur ohmique, puis la lampe L₁
     poly(P, [[PBX0, PYA], [500, PYA]]); poly(P, [[590, PYA], [730, PYA]]); poly(P, [[790, PYA], [PBX1, PYA]]);
     E("rect", { x: 500, y: PYA - 20, width: 90, height: 40, class: "s-bg k-ink", "stroke-width": 3.5 }, P);
-    lab(P, 500, PYA + 62, "conducteur ohmique", "rl-l s-ink", "start", 26);
+    lab(P, 500, PYA + 62, "conducteur", "rl-l s-ink", "start", 26);
+    lab(P, 500, PYA + 92, "ohmique", "rl-l s-ink", "start", 26);
     this.l1 = lampe(P, 760, PYA, 30);
     lab(P, 760, PYA - 74, "*L*_{1}", "rl-g s-ink", "middle", 36);
     // la branche du bas : une bobine, puis la lampe L₂
@@ -184,7 +186,7 @@ scene("circuit", {
     // les fils de la pile aux coupelles
     poly(Y, [[CX1, CB], [CX1, 560], [470, 560]]); poly(Y, [[590, 560], [CX2, 560], [CX2, CB]]);
     line(Y, 480, 536, 480, 584, "k-ink", 5); line(Y, 508, 548, 508, 572, "k-ink", 5);
-    line(Y, 570, 536, 570, 584, "k-ink", 5); line(Y, 542, 548, 542, 572, "k-ink", 5);
+    line(Y, 542, 536, 542, 584, "k-ink", 5); line(Y, 570, 548, 570, 572, "k-ink", 5);
     line(Y, 480, 560, 470, 560, "k-ink", 3.5); line(Y, 508, 560, 542, 560, "k-ink", 3.5); line(Y, 570, 560, 590, 560, "k-ink", 3.5);
     lab(Y, 525, 612, "pile", "rl-l s-ink", "middle", 26);
     // les coupelles de mercure
@@ -201,8 +203,9 @@ scene("circuit", {
     this.leg = line(Y, CX2, 250, CX2, this.hx.hi, "k-ink", 4, {});
     this.legTip = E("circle", { cx: CX2, cy: this.hx.hi, r: 5, class: "s-ink" }, Y);
     // l'étincelle : une ligne brisée entre le bout du fil et le mercure
-    this.spark = poly(Y, [[CX2 - 14, 372], [CX2 + 8, 384], [CX2 - 8, 392], [CX2 + 14, 404]], "k-a", 5);
+    this.spark = E("path", { class: "k-a nofill", "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" }, Y);
     this.spLab = lab(Y, CX2 + 40, 330, "étincelle", "rl-l s-ink", "start", 26);
+    this.hMer = MER;
   },
 
   render() {
@@ -226,6 +229,7 @@ scene("circuit", {
       this.aIt.setAttribute("class", "rl-g " + (p.fa === "i" ? "s-a" : "s-ink")); this.aUt.setAttribute("class", "rl-g " + (p.fa === "uL" ? "s-a" : "s-ink"));
       this.aRt.setAttribute("class", "rl-g " + (p.fa === "uR" ? "s-a" : "s-ink")); this.aEt.setAttribute("class", "rl-g " + (p.fa === "E" ? "s-a" : "s-ink"));
       show(this.os, jeu === "oscillo" ? p.osc : 0);
+      setFx(this.bLab, p.rn > 0.5 ? "(*L*)" : "(*L*, *r*)");
     }
     if (jeu === "lampes") {
       const w = clamp((K - 0.9) / 0.1, 0, 1);
@@ -239,7 +243,11 @@ scene("circuit", {
       const r = clamp(p.rv, 0, 2), h = this.hx;
       const yb = r <= 1 ? h.hi + (h.lo - h.hi) * r : h.lo + (h.hi - h.lo) * (r - 1);
       this.leg.setAttribute("y2", yb.toFixed(1)); this.legTip.setAttribute("cy", yb.toFixed(1));
-      show(this.spark, clamp((r - 1.35) * 4, 0, 1)); show(this.spLab, clamp((r - 1.35) * 4, 0, 1));
+      // l'étincelle : un éclair entre le bout du fil et le mercure, tant que l'écart est petit (elle naît quand le fil quitte le mercure, elle meurt quand l'écart grandit)
+      const ecart = this.hMer - yb, vie = r <= 1 ? 0 : clamp(1.75 - r, 0, 0.25) / 0.25 * clamp((r - 1) * 12, 0, 1);
+      const zz = [0, 0.28, 0.55, 0.8, 1].map((u, j) => [h.x + (j % 2 ? 13 : -13) * (j === 4 ? 0 : 1), yb + ecart * u]);
+      this.spark.setAttribute("d", zz.map((q, j) => `${j ? "L" : "M"}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(""));
+      show(this.spark, vie); this.spLab.setAttribute("y", (yb - 18).toFixed(1)); show(this.spLab, vie);
     }
     const T = {
       rl: ["Le dipôle RL", `*E* = ${fr(E_V, 0)} V · *R* = ${fr(R_OHM, 0)} Ω · *L* = ${fr(L_H, 2)} H · *r* = ${fr(R_BOB, 0)} Ω`],

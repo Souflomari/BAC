@@ -34,7 +34,8 @@
  *  8. [V] TP de l'annexe des contenus : « tension entre les bornes d'une bobine dans le cas de
  *     l'application d'une tension triangulaire » (pc-pc.yaml l. 542, pc-sm.yaml l. 555).
  *  9. Valeurs de la leçon : E = 6 V, R = 50 Ω, r = 10 Ω, L = 0,30 H, donc τ = 5,0 ms ; R₂ = 1,0 kΩ ;
- *     courant triangulaire de ±20 mA en 5,0 ms : choix d'auteur, pas des données.
+ *     courant triangulaire de ±20 mA en 5,0 ms ; une autre bobine (L = 0,15 H ; r = 25 Ω à `r-palier`, 20 Ω au triangle) pour les étapes
+ *    `r-palier` et `triangle-L` : choix d'auteur, pas des données.
  * 10. à vérifier (non affiché) : l'expérience des deux lampes (qualitative, aucune valeur) ; la
  *     citation de Henry ; la tension de claquage de l'air ; la figure 2 du sujet 2020 ; le sens de la
  *     flèche u_L dans les figures des sujets ; la diode de roue libre ; l'« intérêt » d'un montage RL
@@ -51,7 +52,7 @@ export const L_H = 0.3;                     // H
 export const RT = R_OHM + R_BOB;            // Ω : R + r, 60
 export const I0 = E_V / RT;                 // A : 0,100
 export const TAU = L_H / RT;                // s : 5,0 ms
-export const T_MAX = 6 * TAU;               // s : l'axe des temps de la figure-clé
+export const T_MAX = 8 * TAU;               // s : l'axe des temps du couple, 40 ms : à 8τ, i = 100,0 mA affiché (à 6τ, 99,8 mA)
 export const UL_INF = R_BOB * I0;           // V : u_L(∞) = r·I₀, 1,0
 export const UR_INF = R_OHM * I0;           // V : u_R(∞) = R·I₀, 5,0
 export const DI0 = E_V / L_H;               // A·s⁻¹ : la pente de départ E/L, 20
@@ -109,19 +110,29 @@ export const FOIS_ENERGIE = EM_2 / EM_1;                      // 4
 export const I_CALC = 0.15;                                   // A : le courant de l'étape de calcul (autre que 100 mA et 200 mA, déjà vus)
 export const EM_CALC = energie(L_H, I_CALC);                  // 3,4 mJ
 
-/* ---------- le courant triangulaire du TP (choix d'auteur) ---------- */
-export const TRI = { imax: 20e-3, demi: 5e-3 };
+/* ---------- une autre bobine, pour les deux étapes où l'on LIT r puis L (choix d'auteur) ----------
+ * La bobine de la leçon (r = 10 Ω, L = 0,30 H) est affichée avant ces deux questions : on y lit une
+ * autre bobine, de même montage (E, R), dont ni r ni L ne figurent plus haut dans la leçon. */
+export const BOB2 = { r: 25, L: 0.15 };                       // Ω ; H
+BOB2.RT = R_OHM + BOB2.r;                                     // 75 Ω
+BOB2.I0 = E_V / BOB2.RT;                                      // 80 mA
+BOB2.tau = BOB2.L / BOB2.RT;                                  // 2,0 ms : le permanent est atteint bien avant la fin de l'axe
+BOB2.UL = BOB2.r * BOB2.I0;                                   // 2,0 V : u_L en régime permanent
+BOB2.rFauxInv = BOB2.I0 / BOB2.UL;                            // 0,04 Ω : le rapport inversé
+
+/* ---------- le courant triangulaire du TP (choix d'auteur), dans une bobine de L = BOB2.L ---------- */
+export const TRI = { imax: 20e-3, demi: 5e-3, L: BOB2.L, r: 20 };       // r = 20 Ω ≠ BOB2.r : la tension r·i du triangle ne donne pas la réponse de `r-palier`
 TRI.pente = (2 * TRI.imax) / TRI.demi;                        // 8,0 A·s⁻¹
-TRI.uPente = L_H * TRI.pente;                                 // L·di/dt : 2,4 V
-TRI.uR = R_BOB * TRI.imax;                                    // r·i en bout de rampe : 0,2 V
-TRI.uBout = TRI.uPente + TRI.uR;                              // 2,6 V : lu en bout de rampe
+TRI.uPente = TRI.L * TRI.pente;                               // L·di/dt : 1,2 V
+TRI.uR = TRI.r * TRI.imax;                                   // r·i en bout de rampe : 0,4 V
+TRI.uBout = TRI.uPente + TRI.uR;                              // 1,6 V : lu en bout de rampe
 TRI.di = 2 * TRI.imax;                                        // 0,040 A : la variation d'une rampe
-TRI.LFauxDt = TRI.uPente / TRI.di;                            // 60 H : Δt oublié
-TRI.LFauxInv = TRI.pente / TRI.uPente;                        // 3,3 H : rapport inversé
-TRI.LFauxBout = TRI.uBout / TRI.pente;                        // 0,325 H : u lue en bout de rampe
+TRI.LFauxDt = TRI.uPente / TRI.di;                            // 30 H : Δt oublié
+TRI.LFauxInv = TRI.pente / TRI.uPente;                        // 6,7 H : rapport inversé
+TRI.LFauxBout = TRI.uBout / TRI.pente;                        // 0,200 H : u lue en bout de rampe
 /** i(t) et u(t) pour un courant triangulaire qui part de −i_max et monte pendant `demi` */
 export const triI = (t) => { const p = ((t % (2 * TRI.demi)) + 2 * TRI.demi) % (2 * TRI.demi); return p < TRI.demi ? -TRI.imax + TRI.pente * p : TRI.imax - TRI.pente * (p - TRI.demi); };
-export const triU = (t) => { const p = ((t % (2 * TRI.demi)) + 2 * TRI.demi) % (2 * TRI.demi); return R_BOB * triI(t) + L_H * (p < TRI.demi ? TRI.pente : -TRI.pente); };
+export const triU = (t) => { const p = ((t % (2 * TRI.demi)) + 2 * TRI.demi) % (2 * TRI.demi); return TRI.r * triI(t) + TRI.L * (p < TRI.demi ? TRI.pente : -TRI.pente); };
 export const T_I0 = TRI.demi / 2;                             // 2,5 ms : où i = 0 à la montée
 
 /* ---------- la montée régulière de l'étape « pente-tension » ---------- */
@@ -166,7 +177,7 @@ S24.tau = S24.abs / S24.ordo;                                 // 2,0 µs
 S24.LFauxInv = S24.ordo / S24.E;                              // 500 H
 S24.LFauxE = 1 / S24.ordo;                                    // 3,3 × 10⁻⁴ H
 S24.pente = S24.ordo / S24.abs;                               // 5 × 10⁵ s⁻¹
-S24.tauFaux3 = (S24.abs / 2) / S24.ordo;                      // 1,0 µs : intersection lue à 3 mA
+S24.tauFauxmA = (S24.abs * 1e3) / S24.ordo;                   // 2,0 ms : l'abscisse (6 mA) divisée sans la convertir en A
 // 2020 N, Ex. IV, partie I (source 3) : seul l'énoncé sert
 export const S20 = { R: 90, bareme: [0.5, 0.5, 0.5] };
 // Q3 du bilan

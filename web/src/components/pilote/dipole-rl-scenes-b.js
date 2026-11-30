@@ -58,6 +58,7 @@ scene("courbe", {
     // les pas : un segment par pas, de pente (E − (R + r)·i)/L, et un point au bout
     this.stG = E("g", {}, T0);
     this.st = Array.from({ length: N_PAS }, () => ({ l: line(this.stG, "k-a", 4.5), d: E("circle", { r: 7, class: "s-a" }, this.stG) }));
+    T0.appendChild(this.cl);                                                  // la courbe exacte au-dessus des pas : on la voit à travers eux
     this.stT1 = lab(this.stG, 0, 0, "", "rl-l s-ink", "start", 26);
     this.stT2 = lab(this.stG, 0, 0, "", "rl-l s-ink", "start", 26);
     // l'hypothèse d'un saut de i : un trait vertical en pointillés, puis une ligne horizontale

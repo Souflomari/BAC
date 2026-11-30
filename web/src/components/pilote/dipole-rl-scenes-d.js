@@ -22,9 +22,12 @@
  *
  * Paramètres :
  *   jeu    'etab' (K en 1, puis en 2) | 'triangle' (un générateur impose un courant triangulaire)
- *   t      l'instant, en s (0 à 6τ ; 0 à 20 ms en 'triangle') : le repère vertical, les lignes de champ, les lectures
- *   dis    0 → 1 : 0 l'établissement (K en 1), 1 la rupture (K en 2, depuis le régime permanent) ; le levier de K
- *          pivote avec ce paramètre, et les courbes changent de loi à mi-course
+ *   t      l'instant, en s (0 à 8τ ; 0 à 20 ms en 'triangle') : le repère vertical, les lignes de champ, les lectures
+ *   dis    0 ou 1 : 0 l'établissement (K en 1), 1 la rupture (K en 2, depuis le régime permanent) ; les courbes changent
+ *          de loi à 0,5 (pose-le d'un coup : à t = 0, i vaut I₀ dans les deux lois, donc rien ne saute)
+ *   lev    0 → 1 : le levier de K (il pivote, animé) et l'estompage du générateur ; indépendant de `dis`, pour que le levier
+ *          pivote à instant fixé avant que le temps ne reparte de 0
+ *   bob    0 ou 1 : 1 → la bobine BOB2 (r et L d'autres valeurs) au lieu de celle de la leçon ; pose-le d'un coup
  *   ic     0 → 1 : tout ce qui dit i (la flèche, la courbe et son axe, le point, les lectures de i) ; à 0, la scène
  *          ne donne pas i (la réponse d'une question sur i va dans `reveal`)
  *   ul     0 → 1 : tout ce qui dit u_L (la courbe, son axe, le point, les lectures de u_L, u_R et leur somme)
@@ -37,7 +40,7 @@
  * Couleurs : des classes seulement. Le rouge n'est donné qu'à i (la flèche, la courbe, le point, la lecture).
  */
 import {
-  E_V, R_OHM, R_BOB, L_H, TAU, I0, T_MAX, R2_OHM, TRI, UL_INF, I_37, iEt, uLt, uRt, iRup, uLRup, triI, triU, fr,
+  E_V, R_OHM, R_BOB, L_H, TAU, I0, T_MAX, R2_OHM, TRI, BOB2, UL_INF, I_37, iEt, uLt, iRup, uLRup, triI, triU, fr,
 } from "./dipole-rl-outils";
 
 export function scenesD(ctx, O) {
@@ -77,7 +80,7 @@ const setC = (c, x, y) => { c.setAttribute("cx", x.toFixed(1)); c.setAttribute("
 const setY = (t, y) => t.setAttribute("y", y.toFixed(1));
 
 scene("couple", {
-  p: { jeu: "etab", t: 0, dis: 0, ic: 0, ul: 1, r2: 0, ech: 0, tau1: 0, lect: 0, trans: 0, sub: "" },
+  p: { jeu: "etab", t: 0, dis: 0, lev: 0, bob: 0, ic: 0, ul: 1, r2: 0, ech: 0, tau1: 0, lect: 0, trans: 0, sub: "" },
   build(g) {
     this.ti = titre(g, "Le circuit et les courbes, au même instant", "");
     this.mode = "";
@@ -182,7 +185,7 @@ scene("couple", {
     this.rs = lab(g, XRO, RY[4], "", "rl-l s-ink", "start", 26);
   },
 
-  /** l'axe des temps : ses graduations suivent le jeu (30 ms, ou 20 ms pour le triangle) */
+  /** l'axe des temps : ses graduations suivent le jeu (40 ms, ou 20 ms pour le triangle) */
   graduations(tri) {
     this.mode = tri ? "tri" : "etab";
     this.tkG.textContent = "";
@@ -191,7 +194,7 @@ scene("couple", {
       line(this.tkG, X(s * 1e-3), UB, X(s * 1e-3), UB + 7, "k-dim", 2);
       lab(this.tkG, X(s * 1e-3), UB + 32, fr(s, 0), "t-sous s-c", "middle", 22);
     }
-    lab(this.tkG, X1 + 16, UB + 32, "*t* (ms)", "rl-l s-c", "start", 26);
+    lab(this.tkG, 996, UB + 32, "*t* (ms)", "rl-l s-c", "end", 22);          // à droite du dernier repère, sans le toucher
   },
 
   render() {
@@ -199,18 +202,20 @@ scene("couple", {
     if (this.mode !== (tri ? "tri" : "etab")) this.graduations(tri);
     const TMs = tri ? TMT : T_MAX, X = (s) => X0 + ((X1 - X0) * s) / TMs;
     const t = clamp(p.t, 0, TMs), ic = clamp(p.ic, 0, 1), ul = clamp(p.ul, 0, 1), dis = tri ? 0 : clamp(p.dis, 0, 1), ech = clamp(p.ech, 0, 1);
-    const dec = dis >= 0.5, R2 = p.r2 > 0.5 ? R2_OHM : 0;
-    this.ti.set("Le circuit et les courbes, au même instant", p.sub || (tri ? "un courant triangulaire dans une bobine (*L*, *r*)" : `*E* = ${fr(E_V, 0)} V · *R* = ${fr(R_OHM, 0)} Ω · *r* = ${fr(R_BOB, 0)} Ω · *L* = ${fr(L_H, 2)} H`));
+    const dec = dis >= 0.5, R2 = p.r2 > 0.5 ? R2_OHM : 0, lev = clamp(p.lev, 0, 1);
+    const cr = p.bob > 0.5 ? BOB2.r : R_BOB, cL = p.bob > 0.5 ? BOB2.L : L_H;          // la bobine : r et L
+    const I0c = E_V / (R_OHM + cr), tauc = cL / (R_OHM + cr);
+    this.ti.set("Le circuit et les courbes, au même instant", p.sub || (tri ? "un courant triangulaire dans une bobine (*L*, *r*)" : `*E* = ${fr(E_V, 0)} V · *R* = ${fr(R_OHM, 0)} Ω · *r* = ${fr(cr, 0)} Ω · *L* = ${fr(cL, 2)} H`));
     // les lois du jeu : i en mA, u_L en V
-    const iF = tri ? (s) => triI(s) * 1e3 : dec ? (s) => iRup(s, R2) * 1e3 : (s) => iEt(s) * 1e3;
-    const uF = tri ? triU : dec ? (s) => uLRup(s, R2) : uLt;
-    const [ilo, ihi] = tri ? [-TRI.imax * 1e3, TRI.imax * 1e3] : [0, I0 * 1e3];
+    const iF = tri ? (s) => triI(s) * 1e3 : dec ? (s) => iRup(s, R2, E_V, R_OHM, cr, cL) * 1e3 : (s) => iEt(s, E_V, R_OHM, cr, cL) * 1e3;
+    const uF = tri ? triU : dec ? (s) => uLRup(s, R2, E_V, R_OHM, cr, cL) : (s) => uLt(s, E_V, R_OHM, cr, cL);
+    const [ilo, ihi] = tri ? [-TRI.imax * 1e3, TRI.imax * 1e3] : [0, I0c * 1e3];
     const ym = tri ? 3 : 6 + (120 - 6) * ech;
     const Yi = (v) => IB - ((IB - IT) * (v - ilo)) / (ihi - ilo), Yu = (v) => UB - ((UB - UT) * (v + ym)) / (2 * ym);
     // le fond : régime transitoire (hors triangle), axes
     show(this.trG, p.trans * (tri ? 0 : 1));
-    this.trB.setAttribute("x", X(0).toFixed(1)); this.trB.setAttribute("width", Math.max(0, X(5 * TAU) - X(0)).toFixed(1));
-    this.trL.setAttribute("x", ((X(0) + X(5 * TAU)) / 2).toFixed(1)); this.perL.setAttribute("x", (X(5 * TAU) + 8).toFixed(1));
+    this.trB.setAttribute("x", X(0).toFixed(1)); this.trB.setAttribute("width", Math.max(0, X(5 * tauc) - X(0)).toFixed(1));
+    this.trL.setAttribute("x", ((X(0) + X(5 * tauc)) / 2).toFixed(1)); this.perL.setAttribute("x", (X(5 * tauc) + 8).toFixed(1));
     setL(this.iZero, X0, Yi(Math.max(ilo, 0)), X1 + 10, Yi(Math.max(ilo, 0)));
     const il = tri ? [ilo, 0, ihi] : [0, ihi / 2, ihi];
     this.iL.forEach((l, j) => { setFx(l, fr(il[j], 0)); setY(l, Yi(il[j]) + 7); });
@@ -229,26 +234,26 @@ scene("couple", {
     this.iLv.setAttribute("d", courbe(iF, 0, t, X, Yi, n)); this.uLv.setAttribute("d", courbe(uF, 0, t, X, Yu, n));
     show(this.iG, ic); show(this.uG, ul);
     // le saut de u_L à t = 0 : de ce qu'elle valait juste avant à ce qu'elle vaut juste après
-    const avant = tri ? 0 : dec ? UL_INF : 0, apres = uF(0);
+    const avant = tri ? 0 : dec ? cr * I0c : 0, apres = uF(0);
     setL(this.jL, X(0), Yu(avant), X(0), Yu(apres)); setC(this.jD, X(0), Yu(avant)); show(this.jmp, tri ? 0 : 1);
     // le repère τ, la lecture de i à τ
-    const xt = X(TAU);
+    const xt = X(tauc);
     setL(this.t1L, xt, IT - 6, xt, UB); setY(this.t1T, UB + 70); this.t1T.setAttribute("x", xt.toFixed(1)); show(this.t1G, p.tau1 * (tri ? 0 : 1));
-    const iT = iF(TAU);
+    const iT = iF(tauc);
     setC(this.lcD, xt, Yi(iT)); setL(this.lcH, X(0), Yi(iT), xt, Yi(iT));
     setFx(this.lcT, `${fr(iT, 1)} mA`); this.lcT.setAttribute("x", (xt + 16).toFixed(1)); setY(this.lcT, Yi(iT) - 14);
     show(this.lcG, p.lect * (tri ? 0 : 1) * ic);
     show(this.trG, p.trans * (tri ? 0 : 1));
     // le circuit : les lignes de champ suivent |i|, la flèche i suit i
-    const fi = Math.abs(iF(t)) / (tri ? TRI.imax * 1e3 : I0 * 1e3);
+    const fi = Math.abs(iF(t)) / (tri ? TRI.imax * 1e3 : I0c * 1e3);
     this.champ.forEach((c, j) => show(c, clamp(fi * NLIG - j, 0, 1)));
-    const a = ANG * (2 * dis - 1);                                        // le levier : en (1) à l'établissement, en (2) à la rupture
+    const a = ANG * (2 * lev - 1);                                        // le levier : en (1) à l'établissement, en (2) à la rupture
     setL(this.lev, PV.x, PV.y, PV.x - LEV * Math.cos(a), PV.y + LEV * Math.sin(a));
-    show(this.gen, tri ? 1 : 1 - 0.7 * dis); show(this.w2, 0.35 + 0.65 * dis); show(this.r2g, p.r2 > 0.5 ? 1 : 0);
+    show(this.gen, tri ? 1 : 1 - 0.7 * lev); show(this.w2, 0.35 + 0.65 * lev); show(this.r2g, p.r2 > 0.5 ? 1 : 0);
     show(this.kg, tri ? 0 : 1); show(this.wE, tri ? 0 : 1); show(this.wT, tri ? 1 : 0); show(this.gE, tri ? 0 : 1); show(this.gI, tri ? 1 : 0);
     this.aiL.setAttribute("stroke-width", (1.5 + 4.5 * fi).toFixed(2)); show(this.ai, ic * (0.3 + 0.7 * fi) * clamp(fi / 0.05, 0, 1));
     // les lectures
-    setFx(this.rt, `*t* = ${fr(t * 1e3, 1)} ms`);
+    setFx(this.rt, `*t* = ${fr(t * 1e3, R2 ? 2 : 1)} ms`);   // τ = 0,28 ms avec R₂ : deux décimales
     setFx(this.ri, `*i* = ${fr(iF(t), 1)} mA`); show(this.ri, ic);
     if (tri) {
       setFx(this.ru, `*u* = ${fr(uF(t), 2)} V`); show(this.ru, ul);
@@ -257,7 +262,7 @@ scene("couple", {
       setFx(this.ru, `*u*_{L} = ${fr(uF(t), 1)} V`); show(this.ru, ul);
       if (R2 && dec) { setFx(this.rr, `(*R* + *R*_{2}) *i* = ${fr((R_OHM + R2) * iF(t) * 1e-3, 1)} V`); show(this.rr, ul); show(this.rs, 0); }
       else {
-        const ur = dec ? R_OHM * iF(t) * 1e-3 : uRt(t);
+        const ur = R_OHM * iF(t) * 1e-3;
         setFx(this.rr, `*u*_{R} = *R* *i* = ${fr(ur, 1)} V`); show(this.rr, ul);
         setFx(this.rs, `*u*_{R} + *u*_{L} = ${fr(ur + uF(t), 1)} V`); show(this.rs, ul);
       }

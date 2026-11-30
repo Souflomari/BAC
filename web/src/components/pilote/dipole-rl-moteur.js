@@ -22,7 +22,7 @@ import {
   fr, sciH, TN, outilsRl,
   E_V, R_OHM, R_BOB, L_H, RT, I0, TAU, T_MAX, UL_INF, UR_INF, DI0, tauDe, iEt, P63, P37, I_63, I_37, T_FAUX37, T_HALF, MOITIE, DUREE_5, PART_5,
   UL_TAU, SAUT, SEUIL_PCT, I_CALC, EM_CALC, N_PAS, DT_PAS, REDUC, iPas, dIPas, pente, uRPas, rIPas, I_10, I_10_EXACT, R2_OHM, UL_RUP0, UL_SURT, TAU_SURT, RAPPORT_TAU, R_MAILLE_SURT,
-  EM_1, EM_2, FOIS_ENERGIE, TRI, T_I0, PT, SAV, RAPPEL, BR, CRANS_L, CRANS_R, CRANS_r, CRANS_E, S23, S24, S20, Q3, HENRY_PIEDS, HENRY_FIL_M, chargePart, dechPart,
+  EM_1, EM_2, FOIS_ENERGIE, TRI, BOB2, T_I0, PT, SAV, RAPPEL, BR, CRANS_L, CRANS_R, CRANS_r, CRANS_E, S23, S24, S20, Q3, HENRY_PIEDS, HENRY_FIL_M, chargePart, dechPart,
 } from "./dipole-rl-outils";
 import { scenesA } from "./dipole-rl-scenes-a";
 import { scenesB } from "./dipole-rl-scenes-b";
@@ -55,6 +55,7 @@ const ulRup=d1(-UL_RUP0), ulSurt=fr(-UL_SURT,0), tauSurt=d2(TAU_SURT*1e3), rapTa
 const em1=d1(EM_1*1e3), em2=d1(EM_2*1e3), emFois=fr(FOIS_ENERGIE,0);
 const triI=fr(TRI.imax*1e3,0), triT=d1(TRI.demi*1e3), triP=d1(TRI.pente), triU=d1(TRI.uPente), triUb=d1(TRI.uBout), triDi=fr(TRI.di,3);
 const sciL=x=>sciH(x,1).replace(/<sup>(.*?)<\/sup>/,'<sup>$1</sup>');
+const i0b=fr(BOB2.I0*1e3,0), ulb=d1(BOB2.UL), rb=fr(BOB2.r,0), RTb=fr(BOB2.RT,0), Lb=fr(BOB2.L,2);
 const kOhmW=fr(R_MAILLE_SURT,0);
 
 /* ---------- les pièges des copies qui se jouent sur la scène « quiz » ---------- */
@@ -90,12 +91,12 @@ const saut=(cle,vers,oui,non)=>({get html(){return ctx.juste(cle)?`<button type=
 const dyn=f=>({get html(){return f();}});
 
 /* les états de scène : chaque étape les donne en entier, rien ne se hérite à l'aveugle */
-const CI=o=>({jeu:'rl',K:1,t:0,fi:0,fu:0,fr:0,fe:0,fa:'',ch:1,osc:0,rv:0,nr:1,sub:'',...o});
+const CI=o=>({jeu:'rl',K:1,t:0,fi:0,fu:0,fr:0,fe:0,fa:'',ch:1,osc:0,rv:0,nr:1,rn:0,sub:'',...o});
 const CV=o=>({jeu:'etab',xmax:30,ym:120,curve:0,exact:0,Pline:0,pas:0,tan:0,p63:0,ghL:0,ghR:0,base:0,L:L_H,R:R_OHM,r:R_BOB,E:E_V,live:0,pts:0,rep:0,saut:0,sub:'',...o});
 const DR=o=>({jeu:'rampe',line:1,pt:0,tri:0,sub:'',...o});
 // la scène couplée (circuit + i(t) + u_L(t)) : l'instant t pilote tout ; `dis` : 0 l'établissement, 1 la rupture (K en position 2) ;
 // `ic` : ce qui dit i, `ul` : ce qui dit u_L, cachés tant qu'une question les demande
-const CP=o=>({jeu:'etab',t:0,dis:0,ic:0,ul:1,r2:0,ech:0,tau1:0,lect:0,trans:0,sub:'',...o});
+const CP=o=>({jeu:'etab',t:0,dis:0,lev:o.dis||0,bob:0,ic:0,ul:1,r2:0,ech:0,tau1:0,lect:0,trans:0,sub:'',...o});
 const T6=T_MAX, TMT=4*TRI.demi;
 const ALL={fi:1,fu:1,fr:1,fe:1};
 
@@ -121,7 +122,7 @@ const STEPS=[
   verifie:{...VF([
     [`environ ${d1(SAV.u)} V : ${p63} % de E`,true,`Oui : à <i>t</i> = τ, ${p63} % de E sont atteints, soit ${d1(SAV.u)} V.`],
     [`${fr(SAV.E,0)} V : la charge est finie`,false,`Tu as pris τ pour la fin de la charge. À τ, la tension atteint ${p63} % de E seulement.`,'Quelle part de E est atteinte à <i>t</i> = τ ?'],
-    [`environ ${d1(SAV.uFaux37)} V : ${p37} % de E`,false,`Tu as appliqué le repère ${p37} % à une montée. À τ, ${p63} % sont atteints ; ${p37} %, c’est ce qui reste.`,'À la charge, 37 % est-il ce qui est atteint, ou ce qui reste ?']]),
+    [`environ ${d1(SAV.uFaux37)} V : ${p37} % de E`,false,`Tu as appliqué le repère ${p37} % à une montée. À τ, ${p63} % sont atteints ; ${p37} %, c’est ce qui reste.`,`À la charge, ${p37} % est-il ce qui est atteint, ou ce qui reste ?`]]),
     apres:saut('sav-test','deux-lampes','Je le sais : passer à l’énigme','La suite te le rappelle.')}},
 {cle:'sav-rappel',beat:0,scene:'circuit',set:CI({K:1,t:0.5}),
   text:[`Deux rappels avant d’avancer. Un solénoïde parcouru par un courant crée un champ magnétique, d’autant plus intense que le courant est grand.`,
@@ -185,7 +186,7 @@ const STEPS=[
 {cle:'triangle-L',beat:2,scene:'couple',set:CP({jeu:'triangle',t:T_I0,ic:1,ul:1}),sujet:'l’inductance lue sur une rampe',
   text:[`Là où i = 0, le terme r·i est nul et u = ${triU} V ; la pente de i vaut ${triP} A·s⁻¹.`,'Que vaut L ?'],
   verifie:{...VF([
-    [`${d2(L_H)} H : u divisée par la pente`,true,`Oui : L = u/(di/dt) = ${triU}/${triP} = ${d2(L_H)} H.`],
+    [`${d2(TRI.L)} H : u divisée par la pente`,true,`Oui : L = u/(di/dt) = ${triU}/${triP} = ${d2(TRI.L)} H.`],
     [`${fr(TRI.LFauxDt,0)} H : u divisée par Δi`,false,`Tu as divisé u par la variation Δi = ${triDi} A, sans la durée. L = u divisée par la pente, en A·s⁻¹.`,'Faut-il diviser par Δi seul, ou par la pente Δi/Δt ?'],
     [`${d1(TRI.LFauxInv)} H : la pente divisée par u`,false,'Tu as inversé le rapport. L’unité tranche : V divisé par A·s⁻¹ donne des henrys.','L est-elle une tension divisée par une pente, ou l’inverse ?'],
     [`${fr(TRI.LFauxBout,3)} H : u lue en bout de rampe`,false,`Tu as lu u à ${triUb} V, en bout de rampe, où r i s’ajoute. Lis u là où i = 0.`,'Où i est-il nul, pour que r i disparaisse ?']]),
@@ -216,7 +217,7 @@ const STEPS=[
     [`${sautU} V : la pente de i est très grande`,`Oui : di/dt = ${sautPente} A·s⁻¹ et L di/dt = ${sautU} V. La maille impose u_L = E − u_R, au plus ${Ev} V : i ne peut pas sauter.`,1]])}},
 {cle:'pas-pari',beat:3,scene:'courbe',set:CV({jeu:'etab',xmax:5,ym:70,pas:1}),
   text:[`Construisons la courbe par pas de ${dtp} ms. Pendant le premier pas, on garde la pente de départ, ${di0} A·s⁻¹ : i monte de ${dI1} mA.`,`Pendant les ${dtp} ms suivantes, i monte de…`],
-  pari:{reveal:[{p:{pas:2},d:900},{p:{pas:N_PAS},d:2400},{p:{exact:1},d:1300}],
+  pari:{reveal:[{p:{exact:1},d:1000},{p:{pas:2},d:800},{p:{pas:N_PAS},d:2000}],
     apres:dyn(()=>`<p>${rappelAllure()?rappelAllure()+' ':''}Comme en RC, à chaque pas, le reste à monter est multiplié par ${redP}. Après ${N_PAS} pas, i = ${i10} mA ; la courbe exacte donne un peu moins : les pas montent un peu trop vite.</p>`),
     ...BET([
     [`${dI1} mA : la pente ne change pas`,`Tu as gardé la même pente. i a monté, donc u_R et r i aussi : la pente a baissé, et la montée est de ${dI2} mA.`],
@@ -263,7 +264,7 @@ const STEPS=[
   text:['Vérifie que i = A(1 − e^(−t/τ)) est solution de L di/dt + (R + r) i = E.','A et τ sont deux constantes à trouver.'],
   deriv:[{tex:tx`i=A\left(1-e^{-t/\tau}\right)`,alt:'i = A (1 − e^(−t/τ))',r:'on essaie cette forme, qui part de 0'},
     {tex:tx`\dfrac{\mathrm{d}i}{\mathrm{d}t}=\dfrac{A}{\tau}\,e^{-t/\tau}`,alt:'di/dt = (A/τ) e^(−t/τ)',r:'on dérive'},
-    {tex:tx`L\,\dfrac{A}{\tau}\,e^{-t/\tau}+(R+r)A-(R+r)A\,e^{-t/\tau}=E`,alt:'L (A/τ) e^(−t/τ) + (R + r) A − (R + r) A e^(−t/τ) = E',r:'on remplace dans l’équation'},
+    {tex:tx`\begin{aligned}L\,\dfrac{A}{\tau}\,e^{-t/\tau}+(R+r)A&\\-(R+r)A\,e^{-t/\tau}&=E\end{aligned}`,alt:'L (A/τ) e^(−t/τ) + (R + r) A − (R + r) A e^(−t/τ) = E',r:'on remplace dans l’équation'},
     {tex:tx`A\left(\dfrac{L}{\tau}-(R+r)\right)e^{-t/\tau}+(R+r)A=E`,alt:'A (L/τ − (R + r)) e^(−t/τ) + (R + r) A = E',r:'on regroupe les termes en e^(−t/τ)'}],
   pari:{label:'Pour que ce soit vrai à tout instant, il faut…',
     apres:{tex:[[tx`i(t)=I_0\left(1-e^{-t/\tau}\right)`,'i(t) = I₀ (1 − e^(−t/τ))'],[tx`I_0=\dfrac{E}{R+r}\quad\text{et}\quad\tau=\dfrac{L}{R+r}`,'I₀ = E/(R + r) et τ = L/(R + r)']],html:'<p class="small">Contrôle : i(0) = 0, comme la courbe. Cette vérification est demandée au sujet 2020 (question 1).</p>'},
@@ -298,7 +299,7 @@ const STEPS=[
     ['i = E/(R + r) et u_L = 0',false,'Tu as décrit le condensateur. La bobine garde i continu ; c’est u_L qui saute.','Qu’est-ce qui est continu dans une bobine : i ou u_L ?'],
     ['i = 0 et u_L = 0',false,'Tu as fait partir u_L de zéro, comme i. À <i>t</i> = 0, u_R = 0 : toute la tension E est sur la bobine.','Que vaut u_R quand i = 0 ?']]),
     reveal:[{p:{ic:1,ul:1},d:1100}]}},
-{cle:'tau-63',beat:6,scene:'courbe',set:CV({jeu:'etab',exact:1,Pline:1}),sujet:'lire τ à 63 % de I₀',
+{cle:'tau-63',beat:6,scene:'courbe',set:CV({jeu:'etab',exact:1,Pline:1}),sujet:`lire τ à ${p63} % de I₀`,
   text:[`Le palier vaut I₀ = ${i0mA} mA. Comme pour u_C, lis τ sur la courbe.`],
   verifie:{fixe:true,...VF([
     [`${tFaux37} ms : lu à ${i37} mA`,false,`Tu as lu à ${i37} mA, soit ${p37} % de I₀. ${p37} % est le repère d’une courbe qui descend ; sur une montée, on lit ${p63} %.`,`Sur une courbe qui monte, lit-on ${p63} % ou ${p37} % ?`],
@@ -329,18 +330,18 @@ const STEPS=[
     reveal:[{p:{exact:1,Pline:1,p63:1},d:1400}]}},
 {cle:'curseurs',beat:6,scene:'courbe',ctl:'rl',needLabel:'Fais les quatre réglages d’abord',set:CV({jeu:'etab',exact:1,base:1,live:1,Pline:1}),
   text:['Bouge chacun des quatre curseurs, L, R, r et E.','Regarde ce qui change : la hauteur du palier, la durée de la montée, ou les deux.']},
-{cle:'r-palier',beat:6,scene:'couple',set:CP({t:T6,ic:1,ul:1,sub:`*E* = ${Ev} V · *R* = ${Rv} Ω · *L* = ${Lv} H`}),sujet:'la résistance r lue en régime permanent',
-  text:[`Régime permanent, comme à la question 2 du sujet 2020 (${fr(S20.bareme[1],1)} pt) : on lit i = ${i0mA} mA et u_L = ${ulInf} V.`,'La résistance r de la bobine vaut…'],
+{cle:'r-palier',beat:6,scene:'couple',d:1,set:CP({t:T6,ic:1,ul:1,bob:1,sub:`*E* = ${Ev} V · *R* = ${Rv} Ω · *L* = ${Lb} H`}),sujet:'la résistance r lue en régime permanent',
+  text:[`Régime permanent, comme à la question 2 du sujet 2020 (${fr(S20.bareme[1],1)} pt), mais avec une autre bobine sur le même montage : on lit i = ${i0b} mA et u_L = ${ulb} V.`,'La résistance r de cette bobine vaut…'],
   verifie:{...VF([
-    [`${rv} Ω : u_L / I₀`,true,`Oui : en courant constant, u_L = r I₀, donc r = ${ulInf}/${d1(I0)} = ${rv} Ω.`],
-    [`${RTv} Ω : E / I₀`,false,'Tu as divisé E par I₀ : cela donne R + r. Pour r seule, divise u_L par I₀, ou retranche R.','E/I₀ est-il la résistance de la bobine seule ?'],
-    ['0 : pas de tension en courant constant',false,`Tu as cru qu’une bobine en courant constant n’a pas de tension. u_L = r I₀ = ${ulInf} V, pas 0.`,'Que reste-t-il de u_L quand di/dt = 0 ?'],
-    [`${d1(I0/UL_INF)} Ω : I₀ / u_L`,false,'Tu as divisé I₀ par u_L. Une résistance est une tension divisée par un courant : r = u_L/I₀.','Une résistance est-elle une tension divisée par un courant, ou l’inverse ?']])}},
+    [`${rb} Ω : u_L / I₀`,true,`Oui : en courant constant, u_L = r I₀, donc r = ${ulb}/${d2(BOB2.I0)} = ${rb} Ω.`],
+    [`${RTb} Ω : E / I₀`,false,'Tu as divisé E par I₀ : cela donne R + r. Pour r seule, divise u_L par I₀, ou retranche R.','E/I₀ est-il la résistance de la bobine seule ?'],
+    ['0 : pas de tension en courant constant',false,`Tu as cru qu’une bobine en courant constant n’a pas de tension. u_L = r I₀ = ${ulb} V, pas 0.`,'Que reste-t-il de u_L quand di/dt = 0 ?'],
+    [`${d2(BOB2.rFauxInv)} Ω : I₀ / u_L`,false,'Tu as divisé I₀ par u_L. Une résistance est une tension divisée par un courant : r = u_L/I₀.','Une résistance est-elle une tension divisée par un courant, ou l’inverse ?']])}},
 
 /* ===== 7. la rupture ===== */
-{cle:'rupture-pari',beat:7,scene:'couple',ctl:'temps',set:CP({t:T6,dis:0,ic:1,ul:0}),sujet:'le courant à la rupture',
+{cle:'rupture-pari',beat:7,scene:'couple',ctl:'temps',d:1,set:CP({t:T6,dis:0,ic:1,ul:0}),sujet:'le courant à la rupture',
   text:[`Le régime permanent est atteint : i = ${i0mA} mA. À <i>t</i> = 0, on bascule K en position 2 : le générateur sort de la maille, qui reste fermée par R.`,'Le courant…'],
-  pari:{reveal:[{p:{dis:1,t:0},d:900},{p:{t:T6},d:4500}],...BET([
+  pari:{reveal:[{p:{lev:1},d:800},{p:{dis:1,t:0},d:1},{p:{t:T6},d:4500}],...BET([
     ['tombe à 0 aussitôt : plus de générateur','Tu as pensé que sans générateur, il n’y a plus de courant. Le courant de la bobine ne peut pas sauter : i part de la valeur qu’il avait et décroît.'],
     [`décroît à partir de ${i0mA} mA, sans saut`,'Oui : i est continu, il décroît à partir de sa valeur. La bobine retarde aussi la disparition du courant.',1],
     ['change de sens aussitôt : comme à la décharge du condensateur','Tu as transféré RC. Ici i garde son sens et décroît.']])}},
@@ -368,9 +369,9 @@ const STEPS=[
     [`+${ulInf} V : u_L est continue`,false,'Tu as fait de u_L une grandeur continue. C’est i qui l’est : u_L peut sauter, et même changer de signe.','Qu’est-ce qui est continu dans une bobine : i ou u_L ?'],
     ['0 : plus de générateur',false,`Tu as cru que u_L tombe à 0 avec le générateur. i vaut encore I₀, donc u_R = ${ulRup} V et u_L = −${ulRup} V.`,'Que valent i et u_R juste après la bascule ?']]),
     reveal:[{p:{ul:1},d:1000}]}},
-{cle:'surtension',beat:7,scene:'couple',ctl:'temps',set:CP({dis:0,t:T6,ic:1,ul:1,r2:1,ech:0}),sujet:'la surtension quand la maille de rupture résiste',
+{cle:'surtension',beat:7,scene:'couple',ctl:'temps',d:1,set:CP({dis:0,t:T6,ic:1,ul:1,r2:1,ech:0}),sujet:'la surtension quand la maille de rupture résiste',
   text:[`On recommence, mais le fil de la borne (2) passe maintenant par un conducteur ohmique R₂ = ${R2k} kΩ.`,'Juste après la bascule, la tension aux bornes de la bobine vaut, en valeur absolue…'],
-  pari:{reveal:[{p:{dis:1,t:0,ech:1},d:1300},{p:{t:T6},d:4200}],
+  pari:{reveal:[{p:{lev:1,ech:1},d:1300},{p:{dis:1,t:0},d:1},{p:{t:T6},d:4200}],
     apres:dyn(()=>`<p>Plus la maille de rupture résiste, plus la tension monte. <b>Ouvrir K, c’est mettre de l’air dans la maille : la tension devient assez grande pour faire jaillir l’étincelle de Henry.</b></p>${rappelEtincelle()?`<p class="small">${rappelEtincelle()}</p>`:''}`),
     ...BET([
     [`au plus ${Ev} V : la bobine ne rend pas plus que le générateur`,`Tu as supposé que la bobine ne peut pas donner plus de tension que le générateur. i garde sa valeur, ${i0mA} mA, et traverse R + R₂ : la tension monte à ${ulSurt} V.`],
@@ -423,13 +424,13 @@ const STEPS=[
   text:()=>[rappelLampes(),`i est continu dans la bobine : il monte de 0 vers E/(R + r), avec τ = L/(R + r).`,'L₂ traîne quelques τ, puis brille comme L₁ : en courant constant, la bobine n’est plus que sa résistance r.',{t:'La bobine ne bloque pas le courant : elle le retarde.',fort:true}]},
 
 /* ===== 11. au bac ===== */
-{cle:'bac',beat:11,scene:'circuit',set:CI({jeu:'rl',K:1,t:0.3,sub:'le montage du sujet, la bobine de résistance négligeable'}),
+{cle:'bac',beat:11,scene:'circuit',set:CI({jeu:'rl',K:1,t:0.3,sub:'le montage du sujet, la bobine de résistance négligeable',rn:1}),
   text:[`Bac PC 2023, session normale, exercice 3, question 1-1 (${fr(S23.bareme[0],2)} pt).`,'Établir l’équation différentielle vérifiée par i(<i>t</i>), la bobine ayant une résistance négligeable.','Quel est ton premier geste ?'],
   pari:{reveal:[{p:{...ALL},d:900}],...BET([
     ['Écrire l’additivité des tensions dans la maille','Oui : u_R + u_L = E, avec les flèches du schéma, est le point de départ de toute la question.',1],
     ['Dériver i(<i>t</i>) = A + B e^(−t/τ) et remplacer','Tu as pris la question 1-1 pour la 1-2. Dériver une solution, c’est la vérifier ; ici, on établit l’équation, avec la maille.'],
     ['Lire τ sur la tangente (T) du graphique','Aucune valeur n’est demandée en 1-1. Commence par l’équation : l’additivité des tensions dans la maille.']])}},
-{cle:'bac-ed',beat:11,scene:'circuit',set:CI({K:1,t:0.3,...ALL,sub:'le montage du sujet, la bobine de résistance négligeable'}),sujet:'la rédaction de la question 1-1',
+{cle:'bac-ed',beat:11,scene:'circuit',set:CI({K:1,t:0.3,...ALL,sub:'le montage du sujet, la bobine de résistance négligeable',rn:1}),sujet:'la rédaction de la question 1-1',
   text:['Voici comment on rédige la question 1-1, ligne après ligne.',`Barème imprimé en marge du sujet : ${fr(S23.bareme[0],2)} pt.`],
   deriv:[{tex:tx`u_R+u_L=E`,alt:'uR + uL = E',r:'on part de la maille : c’est la seule relation qui contient E'},{tex:tx`u_R=R\,i`,alt:'uR = R i',r:'on veut une équation en i seul : on remplace u_R par son expression'},{tex:tx`u_L=L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}`,alt:'uL = L di/dt',r:'même geste pour la bobine ; sa résistance est négligeable, le terme r i disparaît'}],
   pari:{label:'La ligne suivante : on remplace dans la maille',
@@ -446,11 +447,11 @@ const STEPS=[
     ['<i>A</i> = 0 et <i>B</i> = E/R',false,'Tu as pris le courant de RC, qui décroît. Ici i monte vers E/R : A = E/R en régime permanent.','Vers quoi tend i en régime permanent ?']]),
     apres:{tex:[[tx`i(t)=\dfrac{E}{R}\left(1-e^{-t/\tau}\right)`,'i(t) = (E/R) (1 − e^(−t/τ))']]}}},
 {cle:'bac-L',beat:11,scene:'courbe',set:CV({jeu:'bac23',curve:1,rep:0}),sujet:'l’inductance lue sur le sujet 2023',
-  text:[`Question 1-2-2 (${fr(S23.bareme[2],1)} pt) : montrer que L = ${fr(S23.L,0)} H.`,`E = ${fr(S23.E,0)} V ; le palier vaut I₀ = ${fr(S23.I0*1e3,0)} mA, et (T) est la tangente à l’origine.`],
+  text:[`Question 1-2-2 (${fr(S23.bareme[2],1)} pt) : montrer que L = ${fr(S23.L,0)} H.`,`E = ${fr(S23.E,0)} V ; le palier vaut I₀ = ${fr(S23.I0*1e3,0)} mA, et (T) est la tangente à l’origine.`,'Avant tout calcul, quelle démarche écris-tu ?'],
   verifie:{...VF([
-    [`R = E/I₀ = ${fr(S23.R,0)} Ω, puis L = R τ = ${d1(S23.L)} H`,true,`Oui : (T) coupe le palier à <i>t</i> = τ = ${d1(S23.tau*1e3)} ms, et τ = L/R donne L = R τ.`],
-    [`L = τ/R = ${sciL(S23.LFaux)} H`,false,'Tu as inversé le rapport. τ = L/R donne L = R τ.','Comment isole-t-on L dans τ = L/R ?'],
-    [`τ lu à ${p37} % : ${d2(S23.t37*1e3)} ms, donc L = ${d2(S23.LFaux37)} H`,false,`Tu as lu τ là où i = ${p37} % de I₀. Sur une montée, τ se lit à ${p63} %, ou là où (T) coupe le palier.`,'Où la tangente (T) coupe-t-elle le palier ?']]),
+    ['on calcule R = E/I₀, on lit τ là où (T) coupe le palier, puis L = R τ',true,`Oui : (T) coupe le palier à <i>t</i> = τ = ${d1(S23.tau*1e3)} ms, et τ = L/R donne L = R τ.`],
+    ['on calcule R = E/I₀, on lit τ là où (T) coupe le palier, puis L = τ/R',false,`Tu as inversé le rapport : cela donne L = ${sciL(S23.LFaux)} H, et non ${d1(S23.L)} H. τ = L/R donne L = R τ.`,'Comment isole-t-on L dans τ = L/R ?'],
+    [`on calcule R = E/I₀, on lit τ là où i = ${p37} % de I₀, puis L = R τ`,false,`Tu as lu τ là où i = ${p37} % de I₀ : ${d2(S23.t37*1e3)} ms, donc L = ${d2(S23.LFaux37)} H. Sur une montée, τ se lit à ${p63} %, ou là où (T) coupe le palier.`,'Où la tangente (T) coupe-t-elle le palier ?']]),
     reveal:[{p:{rep:1},d:700}],
     apres:{html:`<div class="rl-copie"><p><b>Littéral.</b> τ = L/R, donc L = R τ, avec R = E/I₀.</p><p><b>Lecture.</b> (T) coupe le palier à <i>t</i> = τ = ${d1(S23.tau*1e3)} ms.</p><p><b>Numérique.</b> R = ${fr(S23.E,0)}/(${fr(S23.I0*1e3,0)} × 10<sup>−3</sup>) = ${fr(S23.R,0)} Ω, puis L = ${fr(S23.R,0)} × ${d1(S23.tau*1e3)} × 10<sup>−3</sup> = ${d1(S23.L)} H.</p></div><p class="small">Barème imprimé du sujet : ${S23.bareme.map(b=>fr(b,Math.abs(b*10-Math.round(b*10))<1e-9?1:2)).join(' + ')} pt, soit ${fr(S23.bareme.reduce((a,b)=>a+b,0),2)} pt. Consigne imprimée sur les sujets : « On donnera les expressions littérales avant de passer aux applications numériques. »</p>`}}},
 {cle:'bac-uL',beat:11,scene:'courbe',set:CV({jeu:'bac23',curve:1}),sujet:'l’expression numérique de u_L(<i>t</i>) en unités SI',
@@ -479,7 +480,7 @@ const STEPS=[
   verifie:{...VF([
     [`${sciH(S24.tau,0)} s : 1/|pente|`,true,`Oui : la pente vaut −1/τ = −${sciH(S24.pente,0)} s⁻¹, donc τ = (${fr(S24.abs*1e3,0)} × 10⁻³)/(${sciH(S24.ordo,0)}) = ${sciH(S24.tau,0)} s.`],
     [`${sciH(S24.pente,0)} s : la valeur de la pente`,false,`Tu as pris la pente pour τ. Elle vaut −1/τ, en s⁻¹ : τ = 1/${sciH(S24.pente,0)} = ${sciH(S24.tau,0)} s.`,'La pente de la droite est-elle τ, ou −1/τ ?'],
-    [`${sciH(S24.tauFaux3,0)} s : ${fr(S24.abs*500,0)} mA divisés par ${sciH(S24.ordo,0)} A·s⁻¹`,false,`Tu as pris ${fr(S24.abs*500,0)} mA, la moitié de l’abscisse. La droite coupe l’axe des abscisses en i = ${fr(S24.abs*1e3,0)} mA : τ = ${fr(S24.abs*1e3,0)} × 10⁻³ divisé par ${sciH(S24.ordo,0)}.`,'Où la droite coupe-t-elle l’axe des abscisses ?']])}},
+    [`${sciH(S24.tauFauxmA,0)} s : ${fr(S24.abs*1e3,0)} divisé par ${sciH(S24.ordo,0)}`,false,`Tu as divisé l’abscisse en mA, sans la convertir en ampères. La droite coupe l’axe des abscisses en i = ${fr(S24.abs*1e3,0)} mA = ${fr(S24.abs*1e3,0)} × 10⁻³ A : τ = ${fr(S24.abs*1e3,0)} × 10⁻³ divisé par ${sciH(S24.ordo,0)} = ${sciH(S24.tau,0)} s.`,'L’abscisse du point lu est-elle en ampères ?']])}},
 
 /* ===== 12. bilan ===== */
 {cle:'q1',beat:12,scene:'quiz',set:{qi:0,rv:0},sujet:'r oubliée dans τ',
@@ -553,7 +554,7 @@ function profileHTML(){
   const e=bet('surtension');if(e!=null)bets.push(e?'tu avais prévu la surtension quand la maille résiste':'« la bobine ne rend pas plus que le générateur » t’a tenté');
   const revoir=vko.map(x=>x.sujet).filter(Boolean);
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/dipole-rl/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le saut du courant : les exercices 7 et 11. r oubliée : les exercices 1, 4, 5 et 7.</li><li>L·i au lieu de L·di/dt : les exercices 2 et 3. Le transfert de RC : les exercices 6, 10 et 11.</li><li>τ et les repères 63 % et 37 % : l’exercice 8. La droite di/dt = f(i) : l’exercice 9.</li><li>L’énergie : l’exercice 12. Les deux voies de l’oscilloscope : l’exercice 13.</li><li>Le bac : l’exercice 14.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le saut du courant : les exercices 7 et 11. r oubliée : les exercices 1, 4, 5 et 7.</li><li>L·i au lieu de L·di/dt : les exercices 2 et 3. Le transfert de RC : les exercices 6, 10 et 11.</li><li>τ et les repères ${p63} % et ${p37} % : l’exercice 8. La droite di/dt = f(i) : l’exercice 9.</li><li>L’énergie : l’exercice 12. Les deux voies de l’oscilloscope : l’exercice 13.</li><li>Le bac : l’exercice 14.</li></ol></div></details>`;
 }
 
 /* ---------- contrôles par étape ---------- */
