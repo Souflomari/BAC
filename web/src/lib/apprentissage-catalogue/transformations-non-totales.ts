@@ -41,7 +41,7 @@ export const TRANSFORMATIONS_NON_TOTALES: CatalogueLecon = {
     bronsted: { capacites: [], juste: null, options: [{ t: "NH₃ contient des ions HO⁻ et les", e: "aucune" }, { t: "NH₃ prend un proton H⁺ à l’eau,", e: "aucune" }, { t: "l’eau seule en fournit : NH₃ n’y", e: "aucune" }] },
     acide: { capacites: BRON, juste: 0, options: [{ t: "CH₃COO⁻", e: "aucune" }, { t: "CH₃COOH₂⁺", e: "inattention" }, { t: "HO⁻", e: "tnt.base-ho" }] },
     couple: { capacites: BRON, juste: 0, options: [{ t: "NH₄⁺/NH₃", e: "aucune" }, { t: "NH₃/NH₄⁺", e: "inattention" }, { t: "NH₄⁺/HO⁻", e: "tnt.base-ho" }] },
-    "eau-base": { capacites: EQ, juste: 0, options: [{ t: "CH₃COOH(aq) + H₂O(l) → CH₃COO⁻(a", e: "aucune" }, { t: "CH₃COOH(aq) → CH₃COO⁻(aq) + H⁺(a", e: "tnt.demi-equation" }, { t: "CH₃COOH(aq) + HO⁻(aq) → CH₃COO⁻(", e: "tnt.equation-dosage" }] },
+    "eau-base": { capacites: EQ, juste: 0, options: [{ t: "CH₃COOH(aq) + H₂O(l) = CH₃COO⁻(a", e: "aucune" }, { t: "CH₃COOH(aq) = CH₃COO⁻(aq) + H⁺(a", e: "tnt.demi-equation" }, { t: "CH₃COOH(aq) + HO⁻(aq) = CH₃COO⁻(", e: "tnt.equation-dosage" }] },
     "couples-eq": { capacites: EQ, juste: 0, options: [{ t: "CH₃COOH/CH₃COO⁻ et H₃O⁺/H₂O", e: "aucune" }, { t: "CH₃COOH/H₂O et CH₃COO⁻/H₃O⁺", e: "tnt.couples-croises" }, { t: "CH₃COOH/H₃O⁺ et H₂O/CH₃COO⁻", e: "tnt.couples-croises" }] },
     ampholyte: { capacites: EQ, juste: 0, options: [{ t: "d’acide, elle cède un proton", e: "aucune" }, { t: "de base, comme avec l’acide étha", e: "tnt.eau-solvant" }, { t: "de solvant seulement, sans réagi", e: "tnt.eau-solvant" }] },
     tableau: { capacites: XF, juste: 0, options: [{ t: "1,0 × 10−3 mol", e: "aucune" }, { t: "impossible sans la quantité d’ea", e: "tnt.eau-limitante" }, { t: "1,0 mol", e: "tnt.quantite-concentration" }] },
@@ -76,7 +76,7 @@ export const TRANSFORMATIONS_NON_TOTALES: CatalogueLecon = {
     "bac-2a": { capacites: XF, juste: 0, options: [{ t: "CA V − xf", e: "aucune" }, { t: "xf", e: "tnt.x-colonne-acide" }, { t: "CA V", e: "aucune" }] },
     "bac-2b": { capacites: TAU, juste: 0, options: [{ t: "0,982", e: "aucune" }, { t: "0,018", e: "aucune" }, { t: "0,999", e: "tnt.tau-c-oubliee" }] },
     q1: { capacites: TAU, juste: 0, options: [{ t: "le rapport est inversé", e: "aucune" }, { t: "le volume V est oublié", e: "tnt.il-manque-v" }, { t: "aucune : le calcul est juste", e: "tnt.limitee-rien" }] },
-    q2: { capacites: BRON, juste: 0, options: [{ t: "CH₃COO⁻ : elle peut capter un pr", e: "aucune" }, { t: "H₃O⁺ : elle peut capter un proto", e: "aucune" }, { t: "aucune des deux, faute d’ion HO⁻", e: "tnt.base-ho" }] },
+    q2: { capacites: BRON, juste: 0, options: [{ t: "CH₃COO⁻ : il peut capter un prot", e: "aucune" }, { t: "H₃O⁺ : il peut capter un proton", e: "aucune" }, { t: "aucune des deux, faute d’ion HO⁻", e: "tnt.base-ho" }] },
     q3: { capacites: TAU, juste: 0, options: [{ t: "une valeur identique, écrite aut", e: "aucune" }, { t: "une valeur cent fois trop petite", e: "tnt.tau-pourcentage" }, { t: "une valeur fausse : τ s’exprime", e: "aucune" }] },
   },
   gabarits: {

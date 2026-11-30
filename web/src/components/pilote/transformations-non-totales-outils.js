@@ -288,6 +288,10 @@ export const CRANS_C = [1e-3, 1e-2, 1e-1];                  // mol·L⁻¹
 export const phMin = (C) => Number((-Math.log10(C)).toFixed(1));
 export const PH_MAX = 6;
 export const pasPh = 0.1;
+/** τ à l'écran : « 1 » au-delà de 0,995, trois décimales sous 0,1, l'écriture scientifique sous 10⁻³ (jamais « 0,000 ») ; `sc` : sciH (texte) ou sciF (scène) */
+export const tauEcr = (tau, sc = sciH) => (tau >= 0.995 ? "1" : tau < 1e-3 ? sc(tau, 1) : fr(tau, tau < 0.1 ? 3 : 2));
+/** le même τ en pour cent : l’écriture scientifique sous 0,01 % */
+export const tauPctEcr = (tau, sc = sciH) => (tau * 100 < 0.01 ? `${sc(tau * 100, 1)} %` : `${fr(tau * 100, tau < 0.01 ? 2 : 1)} %`);
 
 /* ---------- les nombres du texte, à la française ---------- */
 export const mol = (n, d = 1) => `${sciH(n, d)} mol`;

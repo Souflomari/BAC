@@ -18,7 +18,7 @@
 import { monterLecon } from "./noyau";
 import {
   fr, sciH, sciF, TN, outilsTnt, C0, V_ML, V_L, N0, PH_HCL, PH_ETH, H_ETH, XF, TAU, FOIS_H, DIFF_PH, RAP_PH, C_DIL, PH_DIL, TAU_DIL,
-  NM, SAV_N, SAV_PH, FAUX, TF, TF2, RP, LIM, DC, S22, S23, S21, S12, PALIER, VIT, DILPAL, SERIE, SERIE_DEFAUTS, RING, CRANS_C, PH_MAX, phMin, hDe, tauDePh, TICS,
+  NM, SAV_N, SAV_PH, FAUX, TF, TF2, RP, LIM, DC, S22, S23, S21, S12, PALIER, VIT, DILPAL, SERIE, SERIE_DEFAUTS, RING, CRANS_C, PH_MAX, phMin, hDe, tauDePh, TICS, tauEcr, tauPctEcr,
 } from "./transformations-non-totales-outils";
 import { scenesA } from "./transformations-non-totales-scenes-a";
 import { scenesC } from "./transformations-non-totales-scenes-c";
@@ -37,7 +37,7 @@ if(SERIE_DEFAUTS.length)throw new Error('série de tics invalide : '+SERIE_DEFAU
 const Cv=sciH(C0,1), Vml=fr(V_ML,0), Vl=fr(V_L,3), n0=sciH(N0,1), phE=fr(PH_ETH,1), phC=fr(PH_HCL,1), hE=sciH(H_ETH,1), xfv=sciH(XF,1);
 const tauS=fr(TAU,3), tauP=fr(TAU*100,1), tau2=fr(TAU,2), pc4=fr(TAU*100,0), fois=fr(FOIS_H,0), dph=fr(DIFF_PH,1), rph=fr(RAP_PH,1);
 const nQ=fr(SERIE.n[35],0), nvitB=fr(VIT.B,0), nP=fr(PALIER.n,0), tauPal=fr(PALIER.tau,2), restePal=fr(PALIER.fauxReste*100,0), nvit=fr(VIT.F,0);
-const CdilS=sciH(C_DIL,1), phD=fr(PH_DIL,2), tauD=fr(TAU_DIL,2), pcD=fr(TAU_DIL*100,0), tauDfx=fr(DC.fauxAvant,3), nDil=fr(DILPAL.apres,0), nAvant=fr(DILPAL.avant,0);
+const CdilS=sciH(C_DIL,1), phD=fr(PH_DIL,2), tauD=fr(TAU_DIL,2), pcD=fr(TAU_DIL*100,0), tauDfx=fr(DC.fauxAvant,3);
 const n0sav=sciH(SAV_N.n,1), phS=fr(SAV_PH.pH,1), hS=sciH(SAV_PH.h,1), hSx=sciH(SAV_PH.fauxInv,1), hEth=sciH(hDe(PH_ETH),1);
 const rapT=fr(RP.tau,2), rapPh=fr(RP.pH,1);
 const CaS=sciH(S22.Ca,0), hS22=sciH(S22.h,1), tauS22=sciH(S22.tau,1), tauS22p=fr(S22.tau*100,1), pH22=fr(S22.pH,1), tauInv22=fr(S22.inv,0), hS22s=sciH(Number(S22.h.toPrecision(2)),1);
@@ -85,8 +85,6 @@ function rappelEnigme(){const j=S.first['deux-flacons'];if(j==null)return '';
   return [`Tu avais parié 2,0 aussi : le pH de l’acide éthanoïque est ${phE}.`,`Tu avais parié plus de 2,0 : il est de ${phE}.`,`Tu avais parié moins de 2,0 : il est plus grand, ${phE}.`][j];}
 function rappelAttendre(){const j=S.first.attendre;if(j==null)return '';
   return ['Tu avais parié que le compte monte jusqu’à 100 : il se stabilise.','Tu avais parié juste : le compte monte, puis se stabilise.','Tu avais parié qu’il redescend à 0 : il se stabilise.'][j];}
-function rappelDilution(){const j=S.first['dilution-pari'];if(j==null)return '';
-  return ['Tu avais parié que τ ne change pas : il augmente.','Tu avais parié juste : τ augmente.','Tu avais parié que τ diminue : il augmente.'][j];}
 
 /* ---------- le script ---------- */
 const BEATS=[
@@ -154,13 +152,13 @@ const STEPS=[
     ['NH₄⁺/HO⁻',false,'Tu as pris HO⁻ pour la base de NH₄⁺. La base du couple est ce qui reste quand NH₄⁺ a cédé H⁺.','Que reste-t-il de NH₄⁺ quand il perd un H⁺ ?']]),
     apres:{html:'<p>A⁻ s’appelle la [[baseconj|base conjuguée]] de AH.</p>'}}},
 {cle:'eau-base',beat:2,scene:'solution',set:GROS({acide:'ethan',tr:0}),sujet:'l’équation de l’acide avec l’eau',
-  text:['Un acide ne cède son proton qu’à une base.','Dans la solution, la base la plus présente est l’eau.','Les flèches des équations ci-dessous sont provisoires : la leçon dira plus loin laquelle convient.'],
-  deriv:[{tex:tx`\mathrm{CH_3COOH}\rightleftarrows\mathrm{CH_3COO^-}+\mathrm{H^+}`,alt:'CH₃COOH ⇄ CH₃COO⁻ + H⁺',r:'le couple de l’acide'},{tex:tx`\mathrm{H_2O}+\mathrm{H^+}\rightleftarrows\mathrm{H_3O^+}`,alt:'H₂O + H⁺ ⇄ H₃O⁺',r:'l’eau capte le proton : couple H₃O⁺/H₂O, ion [[oxonium]]'}],
+  text:['Un acide ne cède son proton qu’à une base.','Dans la solution, la base la plus présente est l’eau.','Ici, on écrit « = » dans les équations : la leçon dira plus loin quelle flèche convient.'],
+  deriv:[{tex:tx`\mathrm{CH_3COOH}=\mathrm{CH_3COO^-}+\mathrm{H^+}`,alt:'CH₃COOH = CH₃COO⁻ + H⁺',r:'le couple de l’acide'},{tex:tx`\mathrm{H_2O}+\mathrm{H^+}=\mathrm{H_3O^+}`,alt:'H₂O + H⁺ = H₃O⁺',r:'l’eau capte le proton : couple H₃O⁺/H₂O, ion [[oxonium]]'}],
   pari:{label:'L’équation de la réaction ?',reveal:[{p:{tr:1},d:1500}],
     ...VF([
-    ['CH₃COOH(aq) + H₂O(l) → CH₃COO⁻(aq) + H₃O⁺(aq)',true,'Oui : l’acide cède H⁺ à l’eau, qui devient H₃O⁺.'],
-    ['CH₃COOH(aq) → CH₃COO⁻(aq) + H⁺(aq)',false,'Tu as pris la demi-équation du couple pour l’équation de la réaction. Un proton ne reste pas seul : il faut la base qui le capte.','Où va le proton qui part de l’acide ?'],
-    ['CH₃COOH(aq) + HO⁻(aq) → CH₃COO⁻(aq) + H₂O(l)',false,'C’est la réaction avec la soude, pas avec l’eau. Ici, la base qui capte le proton est H₂O.','Y a-t-il des ions HO⁻ au départ dans la solution d’acide ?']])}},
+    ['CH₃COOH(aq) + H₂O(l) = CH₃COO⁻(aq) + H₃O⁺(aq)',true,'Oui : l’acide cède H⁺ à l’eau, qui devient H₃O⁺.'],
+    ['CH₃COOH(aq) = CH₃COO⁻(aq) + H⁺(aq)',false,'Tu as pris la demi-équation du couple pour l’équation de la réaction. Un proton ne reste pas seul : il faut la base qui le capte.','Où va le proton qui part de l’acide ?'],
+    ['CH₃COOH(aq) + HO⁻(aq) = CH₃COO⁻(aq) + H₂O(l)',false,'C’est la réaction avec la soude, pas avec l’eau. Ici, la base qui capte le proton est H₂O.','Y a-t-il des ions HO⁻ au départ dans la solution d’acide ?']])}},
 {cle:'couples-eq',beat:2,scene:'solution',set:GROS({acide:'ethan',tr:1}),sujet:'les deux couples de la réaction',
   text:['Les deux couples de cette réaction sont…'],
   verifie:{...VF([
@@ -181,7 +179,7 @@ const STEPS=[
   text:[`On met ${Vml} mL de solution d’acide éthanoïque, de concentration C = ${Cv} mol·L⁻¹.`,'Le tableau suit la quantité de chaque espèce, de l’état initial à l’état final.'],
   deriv:[{tex:tx`n_0(\mathrm{AH})=C\,V`,alt:'n₀(AH) = C V',r:'on n’a mis que l’acide : A⁻ et H₃O⁺ valent 0',p:{cases:4}},
     {tex:tx`n(\mathrm{AH})=C\,V-x`,alt:'n(AH) = C V − x',r:'un AH consommé pour un A⁻ et un H₃O⁺ formés',p:{cases:8}}],
-  pari:{label:'x_max = ?',reveal:[{p:{lit:1,exces:1},d:700}],...VF([
+  pari:{label:'x_max = ?',reveal:[{p:{lit:1,exces:1,cases:8},d:700}],...VF([
     [`${n0} mol`,true,`Oui : AH est le réactif limitant, l’eau est le solvant, en excès. x_max épuise AH : x_max = C V = ${n0} mol.`],
     ['impossible sans la quantité d’eau',false,'Tu as cherché le réactif limitant du côté de l’eau. L’eau est le solvant, en excès : seul AH peut limiter.','Laquelle des deux espèces ne risque pas de manquer ?'],
     [`${fr(SAV_N.fauxMl,1)} mol`,false,`Tu as laissé V en mL. ${Vml} mL = ${Vl} L, donc C V = ${n0} mol.`,'Dans C V, en quelle unité faut-il exprimer V ?']])}},
@@ -350,14 +348,14 @@ const STEPS=[
     apres:{html:'<p class="small">Prévoir ce sens par le calcul, c’est le chapitre sur l’évolution spontanée.</p>'}}},
 
 /* ===== 6. la dilution ===== */
-{cle:'dilution-pari',beat:6,scene:'solution',set:ZO({tic:45,graph:1,leg:3,lisse:1,vol:1,sub:'mêmes molécules, bocal dix fois plus grand'}),seq:[{p:{vol:10},d:1800}],
+{cle:'dilution-pari',beat:6,scene:'solution',set:ZO({tic:45,graph:1,leg:3,lisse:1,vol:1,phm:0,lecn:0,sub:'mêmes molécules, bocal dix fois plus grand'}),seq:[{p:{vol:10},d:1800}],
   text:['On dilue la solution 10 fois : les mêmes molécules AH, dans un bocal dix fois plus grand.','Le taux d’avancement final…'],
   pari:{reveal:[{p:{tic:80},d:4000}],
-    apres:dyn(()=>`<p>${rappelDilution()?rappelDilution()+' ':''}Le compte passe de ${nAvant} à environ ${nDil} sur ${NM}.</p><p class="small">En PC et SM, c’est un enrichissement ; en SVT, une capacité du programme.</p>`),
+    apres:{html:'<p class="small">En PC et SM, c’est un enrichissement ; en SVT, une capacité du programme.</p>'},
     ...BET([
-    ['ne change pas',`Tu as supposé que τ ne dépend que de l’acide. Le compte passe de ${nAvant} à environ ${nDil} sur ${NM} : τ a changé.`],
-    ['augmente',`Oui : le compte passe de ${nAvant} à environ ${nDil} sur ${NM}.`,1],
-    ['diminue',`Tu as compté l’acide par litre. Le compte ne baisse pas : il monte de ${nAvant} à environ ${nDil} sur ${NM}.`]])}},
+    ['ne change pas','Tu as supposé que τ ne dépend que de l’acide. Le compte augmente : τ a changé.'],
+    ['augmente','Oui : le compte augmente, donc τ augmente.',1],
+    ['diminue','Tu as compté l’acide par litre. Le compte ne baisse pas : il augmente.']])}},
 {cle:'dilution-calc',beat:6,scene:'solution',set:BE({dil:10,ph:1}),sujet:'τ après dilution',
   text:[`Après dilution, C = ${CdilS} mol·L⁻¹ et le pH vaut ${phD}.`,'τ = ?'],
   verifie:{...VF([
@@ -438,8 +436,8 @@ const STEPS=[
 {cle:'q2',beat:9,scene:'quiz',set:{qi:1,rv:0},sujet:'une base selon Brønsted',
   text:['Parmi CH₃COO⁻ et H₃O⁺, laquelle est une base selon Brønsted ?'],
   verifie:{...VF([
-    ['CH₃COO⁻ : elle peut capter un proton',true,'Oui : une base capte un proton, elle n’a pas à contenir HO⁻.'],
-    ['H₃O⁺ : elle peut capter un proton',false,'Tu as pris H₃O⁺ pour une base. Il peut céder un proton : c’est un acide.','H₃O⁺ cède-t-il ou capte-t-il un proton ?'],
+    ['CH₃COO⁻ : il peut capter un proton',true,'Oui : une base capte un proton, elle n’a pas à contenir HO⁻.'],
+    ['H₃O⁺ : il peut capter un proton',false,'Tu as pris H₃O⁺ pour une base. Il peut céder un proton : c’est un acide.','H₃O⁺ cède-t-il ou capte-t-il un proton ?'],
     ['aucune des deux, faute d’ion HO⁻',false,'Tu as cherché HO⁻ dans la formule. Une base capte un proton ; elle n’a pas à contenir HO⁻.','Qu’est-ce qui définit une base selon Brønsted ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'q3',beat:9,scene:'quiz',set:{qi:2,rv:0},sujet:'fraction et pourcentage',
@@ -522,7 +520,8 @@ const CTL={
   // les deux curseurs de la figure `barres` : C à trois crans, pH de −log C à 6 par pas de 0,1
   ph:{html:()=>`<div class="ctl"><div class="tn-cur"><label><span><i>C</i></span><input id="sl-C" type="range" min="0" max="${CRANS_C.length-1}" step="1" value="1" aria-label="Concentration C"><output id="so-C" for="sl-C">${sciH(C0,1)} mol·L⁻¹</output></label><label><span>pH</span><input id="sl-pH" type="range" min="${phMin(C0)}" max="${PH_MAX}" step="0.1" value="${PH_ETH}" aria-label="pH"><output id="so-pH" for="sl-pH">${fr(PH_ETH,1)}</output></label></div><div class="ctl-btns"><button type="button" class="ctl-btn alt" id="tnauto">Montre-moi un exemple</button></div></div><p class="ctl-note" id="tnfb"></p>`,
     init(st){const sc=scenes.barres,fb=$('#tnfb'),iC=$('#sl-C'),iP=$('#sl-pH'),oC=$('#so-C'),oP=$('#so-pH');
-      const note=()=>{const tau=Math.min(1,tauDePh(sc.p.C,sc.p.pH));fb.innerHTML=ix(`τ = 10<sup>−pH</sup> / C = ${tau>=0.995?'1':fr(tau,tau<0.1?3:2)}, soit ${fr(tau*100,tau<0.01?2:1)} %.<br>${S.tntBouges.includes('C')?'✓':'·'} C ${S.tntBouges.includes('pH')?'✓':'·'} pH`);};
+      // la note lit les curseurs, jamais la scène : à l'entrée, la scène est encore en transition
+      const note=()=>{const tau=Math.min(1,tauDePh(CRANS_C[+iC.value],+iP.value));fb.innerHTML=ix(`τ = 10<sup>−pH</sup> / C = ${tauEcr(tau)}, soit ${tau>=0.995?'100 %':tauPctEcr(tau)}.<br>${S.tntBouges.includes('C')?'✓':'·'} C ${S.tntBouges.includes('pH')?'✓':'·'} pH`);};
       const poser=(c,p,marquer)=>{const C=CRANS_C[c],mn=phMin(C);iC.value=c;iP.min=mn;const pv=clamp(+p,mn,PH_MAX);iP.value=pv;oC.innerHTML=ix(`${sciH(C,1)} mol·L⁻¹`);oP.textContent=fr(pv,1);
         sc.p.C=C;sc.p.pH=pv;sc.render();S.tntPos={c,p:pv};
         if(marquer&&!S.tntBouges.includes(marquer))S.tntBouges.push(marquer);note();ctx.majNav();};

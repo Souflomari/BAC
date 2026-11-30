@@ -20,6 +20,8 @@
  *   etiq   0 → 1                        « état d'équilibre » sur le palier
  *   vol    1 → 10                       la dilution : la vignette « avant / après » (les mêmes 100 molécules dans 1 puis 10 volumes) ;
  *                                       la grille ne change pas (cent molécules ne tiennent pas dix fois plus à l'aise dans la scène)
+ *   phm    0 | 1                        le pH-mètre couplé à la courbe lisse : 0 le masque (étape `dilution-pari`, avant que le pH soit demandé)
+ *   lecn   0 | 1                        la lecture « tic k · n A⁻ sur 100 » : 0 ne garde que le tic
  *   vign   0 → 1, vtr 0 → 1             la vignette d'une paire A⁻ / H₃O⁺ en gros plan, et le proton qui repasse
  *   leg    0 | 1 | 2 | 3                la légende : rien, AH, + A⁻, + H₃O⁺ (les noms ne sont dits qu'une fois utiles)
  *   gros   0 → 1, tr 0 → 1              le gros plan (acide + eau) et le proton qui passe
@@ -126,7 +128,7 @@ export function zoomBuild(ctx, O, g) {
   const eqL = lab(eqg, 444, 600, "CH_{3}COOH_{(aq)} + H_{2}O_{(l)}", "tn-g s-ink", "end", 30);
   const eqF = lab(eqg, 500, 600, "?", "tn-g s-ink", "middle", 40);
   const eqR = lab(eqg, 556, 600, "CH_{3}COO^{−}_{(aq)} + H_{3}O^{+}_{(aq)}", "tn-g s-ink", "start", 30);
-  const eq1 = lab(eqg, 528, 590, "1", "tn-l s-ink", "start", 26), eq2 = lab(eqg, 528, 618, "2", "tn-l s-ink", "start", 26);
+  const eq1 = lab(eqg, 500, 568, "1", "tn-l s-ink", "middle", 26), eq2 = lab(eqg, 500, 628, "2", "tn-l s-ink", "middle", 26);
   /* ----- le graphe, à droite ----- */
   const GX0 = 650, GX1 = 960, GY0 = 480, GY1 = 170, NX = 30;
   const ech = { NY: 20 };                                  // la hauteur de l'axe, en molécules : 20, ou 100 avant que le compte ait dit où il s'arrête
@@ -184,7 +186,8 @@ export function zoomBuild(ctx, O, g) {
   for (let v = 0; v < 10; v++) pas.forEach(([a, b]) => E("circle", { cx: BX0 + (v % 5) * U + 3 + a * (U - 6), cy: BY0 + Math.floor(v / 5) * U + 3 + b * (U - 6), r: 1.3, class: "tn-pn" }, dv));
   lab(dv, BX0 + 5 * U + 12, BY0 + U + 8, "après", "tn-s s-ink", "start", 22);
   /* ----- la note de bas de scène, toujours visible ----- */
-  const note = [lab(root, 60, 652, "Un modèle : 100 molécules d’acide, au lieu de milliards de milliards ; l’eau n’est pas dessinée.", "tn-s s-c", "start", 22), lab(root, 60, 676, "En vrai, toutes les molécules bougent. Un tic n’est pas une durée mesurée.", "tn-s s-c", "start", 22)];
+  // deux lignes de moins de 80 signes, au-dessus du bord bas visible sur un téléphone : une ligne plus longue sort du cadre à droite
+  const note = ["Un modèle : 100 molécules d’acide, l’eau n’est pas dessinée.", "En vrai, des milliards de milliards bougent ; un tic n’est pas une durée."].map((t, j) => lab(root, 60, 652 + 24 * j, t, "tn-s s-c", "start", 22));
 
   const CFG = {
     ethan: { dir: 1, l1a: "CH_{3}COOH", l1b: "CH_{3}COO^{−}", l2a: "H_{2}O", l2b: "H_{3}O^{+}", o1a: 0, o1b: 1, o2a: 0, o2b: 0 },
@@ -239,11 +242,12 @@ export function zoomBuild(ctx, O, g) {
         for (let j = Math.max(0, Math.floor(w0)); j <= Math.min(TICS, Math.ceil(w0 + NX)); j++) lp += `${X(j, w0).toFixed(1)},${Y(LISSE[j]).toFixed(1)} `;
         lissePath.setAttribute("points", lp); show(lissePath, p.lisse);
         const pal = TAU * NM;
-        palierL.setAttribute("y1", Y(pal)); palierL.setAttribute("y2", Y(pal)); show(palierL, clamp(p.lisse * 2 - 1, 0, 1));
-        palierT.setAttribute("y", (Y(pal + 3.6) - 8).toFixed(1)); setFx(palierT, `${fr(TAU * 100, 0)} %`); show(palierT, clamp(p.lisse * 2 - 1, 0, 1));
-        palierK.setAttribute("y1", (Y(pal + 3.6) - 2).toFixed(1)); palierK.setAttribute("y2", (Y(pal) - 8).toFixed(1)); show(palierK, clamp(p.lisse * 2 - 1, 0, 1));
-        show(phg, clamp(p.lisse * 2 - 1, 0, 1)); setFx(phT, fr(phLisse(tic, p.vol > 5 ? 10 : 1), p.vol > 5 ? 2 : 1));
-        setFx(lec, `tic ${k} · ${ions ? `${nAH} AH` : `${n} A^{−}`} sur ${NM}`);
+        const pa = clamp(p.lisse * 2 - 1, 0, 1) * clamp(2 - p.vol, 0, 1);   // le trait des 4 % ne vaut que pour le bocal d'origine : il s'efface quand on dilue
+        palierL.setAttribute("y1", Y(pal)); palierL.setAttribute("y2", Y(pal)); show(palierL, pa);
+        palierT.setAttribute("y", (Y(pal + 3.6) - 8).toFixed(1)); setFx(palierT, `${fr(TAU * 100, 0)} %`); show(palierT, pa);
+        palierK.setAttribute("y1", (Y(pal + 3.6) - 2).toFixed(1)); palierK.setAttribute("y2", (Y(pal) - 8).toFixed(1)); show(palierK, pa);
+        show(phg, clamp(p.lisse * 2 - 1, 0, 1) * p.phm); setFx(phT, fr(phLisse(tic, p.vol > 5 ? 10 : 1), p.vol > 5 ? 2 : 1));
+        setFx(lec, p.lecn > 0.5 ? `tic ${k} · ${ions ? `${nAH} AH` : `${n} A^{−}`} sur ${NM}` : `tic ${k}`);
         // l'étiquette « état d'équilibre » : un trait au-dessus du palier, de 10 à 30
         const xa = X(Math.max(w0, 10), w0) + 6, xb = X(Math.min(w0 + NX, Math.max(tic, 10)), w0) - 6;
         etL.setAttribute("x1", xa); etL.setAttribute("x2", xb); show(etg, p.etiq);
@@ -265,7 +269,7 @@ export function zoomBuild(ctx, O, g) {
       show(cg, loupe && p.cpt > 0.02 ? p.cpt : 0);
       if (p.cpt > 0.02) { const [F, B] = transferts(SERIE, 35, Math.max(35, Math.floor(tic + 1e-9))); setFx(cT1, `protons cédés : ${F}`); setFx(cT2, `protons repris : ${B}`); }
       /* les gros plans */
-      show(vig, loupe && p.vign > 0.02 ? p.vign : 0);
+      show(vig, loupe ? clamp((p.vign - 0.5) * 2, 0, 1) : 0);   // la vignette n'apparaît qu'une fois la grille poussée à gauche
       reglerPaire(P2, setFx, CFG.vign, clamp(p.vtr, 0, 1), true);
       reglerPaire(P1, setFx, nh3 ? CFG.nh3 : CFG.ethan, clamp(p.tr, 0, 1), nh3);
       eaux.forEach((e) => show(e, nh3 ? 1 : 0));
@@ -290,13 +294,13 @@ export function duoBuild(ctx, O, g) {
     const nom = lab(gp, x0 + 180, 154, "", "tn-g s-ink", "middle", 30), ph = lab(gp, x0 + 180, 196, "", "tn-l s-c", "middle", 26), tau = lab(gp, x0 + 180, 652, "", "tn-g s-ink", "middle", 32);
     return { gl, nom, ph, tau };
   });
-  const note = lab(root, 60, 684, "Un modèle : 100 molécules ; l’eau n’est pas dessinée. En vrai, toutes les molécules bougent.", "tn-s s-c", "start", 22);
+  const note = lab(root, 60, 684, "Un modèle : 100 molécules ; l’eau n’est pas dessinée ; tout bouge.", "tn-s s-c", "start", 22);
   return {
     render(p, ti, T) {
       show(root, 1);
       pans.forEach((P, j) => {
-        const e = j === 0 ? new Uint8Array(NM).fill(1) : SERIE.etats[30], T = j === 0 ? SERIE_HCL.tok[1] : SERIE.tok[30];
-        P.gl.forEach((G, i) => { poserGlyphe(G, e[i], 0, 0, null); poserJeton(G, T[i]); });
+        const e = j === 0 ? new Uint8Array(NM).fill(1) : SERIE.etats[30], jt = j === 0 ? SERIE_HCL.tok[1] : SERIE.tok[30];
+        P.gl.forEach((G, i) => { poserGlyphe(G, e[i], 0, 0, null); poserJeton(G, jt[i]); });
         setFx(P.nom, j === 0 ? "acide chlorhydrique" : "acide éthanoïque"); setFx(P.ph, j === 0 ? T.ph1 : T.ph2); setFx(P.tau, j === 0 ? T.tau1 : T.tau2);
       });
       ti.set("Les deux flacons, à la loupe", p.sub || "chaque molécule a un proton à céder");

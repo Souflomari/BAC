@@ -15,7 +15,7 @@
  * (la concentration et le pH), cur (0 ou 1 : les valeurs de C et du pH s'affichent, ce sont celles des curseurs).
  * Pas de quadrillage de fond. Le rouge ne marque que la case ou la barre qu'on regarde.
  */
-import { N0, V_L, XF, COLS, hDe, C0, PH_ETH, fr, sciF } from "./transformations-non-totales-outils";
+import { N0, V_L, XF, COLS, hDe, C0, PH_ETH, fr, sciF, tauEcr } from "./transformations-non-totales-outils";
 
 export function scenesC(ctx, O) {
 const { E, clamp, show, scene } = ctx;
@@ -87,7 +87,7 @@ scene("barres", {
     this.tm.setAttribute("y", BY - hm - 16); setFx(this.tm, `${sciF(xmax, 1)} mol`);
     this.tf.setAttribute("y", BY - hm - 16); setFx(this.tf, `${sciF(xf, 1)} mol`);
     show(this.gm, p.xm); show(this.gf, p.xf);
-    setFx(this.tt, `*τ* = *x*_{f} / *x*_{max} = ${tau >= 0.995 ? "1" : fr(tau, tau < 0.1 ? 3 : 2)}`); show(this.tt, p.tau);
+    setFx(this.tt, `*τ* = *x*_{f} / *x*_{max} = ${tauEcr(tau, sciF)}`); show(this.tt, p.tau);
     setFx(this.tc, `*C* = ${sciF(p.C, 1)} mol·L^{−1}`); setFx(this.tp, `pH = ${fr(p.pH, 1)}`); show(this.tc, p.cur); show(this.tp, p.cur);
     this.ti.set("Jusqu’où l’acide a réagi", p.sub || `*x*_{max} = *C* *V*, avec *V* = ${fr(V_L * 1000, 0)} mL`);
   },
