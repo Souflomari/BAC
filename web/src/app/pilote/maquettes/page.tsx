@@ -35,7 +35,10 @@ export default function PiloteMaquettesPage() {
           </h1>
         </div>
         <p className="text-caption text-secondary">
-           Pilotage élève · jetons clair / sombre · zéro lecture automatique
+           Pilotage élève · jetons clair / sombre · zéro lecture automatique ·{" "}
+          <Link href="/pilote/maquettes/exercices" className="underline hover:text-primary focus-ring">
+            Exercices sur le document
+          </Link>
         </p>
       </header>
 
