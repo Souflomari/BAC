@@ -9,7 +9,9 @@
 
 /* ---------- en-tête : choix de l'exercice et du tirage ---------- */
 .ex-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
-.ex-onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.ex-notions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; width: 100%; }
+.ex-notion { padding: 0 14px; font-size: 0.9375rem; font-weight: 700; }
+.ex-onglets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100%; }
 .ex-onglet { gap: 8px; padding: 0 8px; font-size: 0.875rem; }
 .ex-onglet-n { font: 700 0.8125rem var(--font-mono); color: var(--color-text-tertiary); }
 .ex-onglet-t { display: none; }
@@ -173,3 +175,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ex-page *, .ex-page *::before, .ex-page *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- suites : droite y = x, escalier, tracé de l'élève ---------- */
+.ex-droite { stroke: var(--figure-ink-soft); stroke-width: 3; fill: none; }
+.ex-escalier { stroke: var(--figure-ink); stroke-width: 4; stroke-linecap: round; fill: none; }
+.ex-escalier-donne { stroke: var(--figure-ink-soft); stroke-width: 3; stroke-linecap: round; fill: none; }
+.ex-corr-courbe { stroke: var(--figure-accent); stroke-width: 7; stroke-linecap: round; fill: none; opacity: 0.55; }

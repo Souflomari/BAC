@@ -3,10 +3,8 @@
 import { useMemo, useState } from "react";
 import { hasard } from "../../exercices/hasard";
 import { lireNombre } from "../../exercices/nombre";
-import { rendre } from "../../exercices/texte";
 import { Courbe } from "./Courbe";
-import { ty } from "../outils";
-import { Champ, Question, useQuestions } from "./Question";
+import { Champ, Choix, Copie, Disposition, Question, Questions, ptsTexte, useQuestions } from "../../exercices-document/Question";
 import { CmicroF, P63, energieMJ, evaluerC, nf, nt, sci, tirageCharge } from "./calculs";
 
 /**
@@ -16,7 +14,6 @@ import { CmicroF, P63, energieMJ, evaluerC, nf, nt, sci, tirageCharge } from "./
  */
 
 const BAREME = [0.5, 0.75, 0.75, 1];
-const ptsTexte = (x: number) => `${nf(x)} pt${x > 1 ? "s" : ""}`;
 
 export function Ex3({ graine }: { graine: number }) {
   const T = useMemo(() => tirageCharge(graine), [graine]);
@@ -120,12 +117,16 @@ export function Ex3({ graine }: { graine: number }) {
     `$E_e = \\dfrac12\\,C\\,E^2 = \\dfrac12\\times ${sci(T.C)}\\times ${nt(T.E)}^2 = ${sci(W * 1e-3)}$ J $= ${nt(W)}$ mJ.`,
   ];
   const total = BAREME.reduce((a, b) => a + b, 0);
-  const acquis = Q.qs.reduce((a, q, i) => a + (q.juste ? BAREME[i] : 0), 0);
   const fini = cour >= 4;
 
   return (
-    <div className="ex-disposition" data-exo="3" data-e={T.E} data-tau={T.tau} data-r={T.R} data-c={T.C} data-w={W}>
-      <div className="ex-doc">
+    <Disposition
+      exo="3"
+      donnees={{ e: T.E, tau: T.tau, r: T.R, c: T.C, w: W }}
+      kicker={`Exercice 3 · Exercice de type bac · ${nf(total)} points`}
+      enonce={enonce}
+      aide="Le repère mobile est un outil de lecture : fais-le glisser sur la courbe, au doigt, à la souris ou avec les flèches."
+      document={
         <Courbe
           T={T}
           etiqueterE={false}
@@ -137,13 +138,9 @@ export function Ex3({ graine }: { graine: number }) {
           calques={{ repere: Q.ferme(1), tangente: false, ligneC: Q.ferme(2) }}
           lecture="repere"
         />
-        <p className="ex-doc-aide">{ty("Le repère mobile est un outil de lecture : fais-le glisser sur la courbe, au doigt, à la souris ou avec les flèches.")}</p>
-      </div>
-
-      <div className="ex-col">
-        <p className="ex-kicker">Exercice 3 · Exercice de type bac · {nf(total)} points</p>
-        <div className="ex-enonce" dangerouslySetInnerHTML={{ __html: rendre(enonce) }} />
-        <ol className="ex-questions">
+      }
+    >
+      <Questions>
           <Question
             id="3a"
             num="1."
@@ -158,14 +155,7 @@ export function Ex3({ graine }: { graine: number }) {
             onReveler={() => Q.reveler(0)}
             correction={corrections[0]}
           >
-            <div className="ex-opts" role="radiogroup" aria-label="Équation différentielle">
-              {options.map((o, k) => (
-                <label key={k} className={`ex-opt${choix === k ? " sel" : ""}`}>
-                  <input type="radio" name="ex3-eq" checked={choix === k} onChange={() => setChoix(k)} />
-                  <span dangerouslySetInnerHTML={{ __html: rendre(o.t) }} />
-                </label>
-              ))}
-            </div>
+            <Choix nom="ex3-eq" label="Équation différentielle" options={options.map((o) => o.t)} valeur={choix} onChange={setChoix} />
           </Question>
           <Question
             id="3b"
@@ -216,33 +206,8 @@ export function Ex3({ graine }: { graine: number }) {
           >
             <Champ id="ex3-w" label="$E_e =$" unite="mJ" valeur={saisieW} onChange={setSaisieW} onEnter={validerW} />
           </Question>
-        </ol>
-
-        {fini && (
-          <section className="ex-copie" aria-label="Ta copie" data-copie>
-            <h3 className="ex-h3">Ta copie</h3>
-            <p className="ex-petit">{ty("Pour chaque question : ce qui était attendu sur la copie, et si c’est acquis.")}</p>
-            <ol className="ex-copie-liste">
-              {corrections.map((c, i) => (
-                <li key={i} className={Q.qs[i].juste ? "acquis" : "reprendre"}>
-                  <div className="ex-copie-tete">
-                    <span className="ex-copie-q">Question {i + 1}</span>
-                    <span className="ex-copie-bareme">{ptsTexte(BAREME[i])}</span>
-                    <span className="ex-copie-statut">
-                      {Q.qs[i].juste ? (Q.qs[i].essais > 1 ? "Acquis au second essai" : "Acquis") : "À reprendre"}
-                    </span>
-                  </div>
-                  <p className="ex-copie-attendu">Attendu sur la copie</p>
-                  <div className="ex-copie-ligne" dangerouslySetInnerHTML={{ __html: rendre(c) }} />
-                </li>
-              ))}
-            </ol>
-            <p className="ex-petit">
-              Barème : {nf(acquis)} sur {nf(total)}.
-            </p>
-          </section>
-        )}
-      </div>
-    </div>
+      </Questions>
+      {fini && <Copie attendus={corrections} qs={Q.qs} bareme={BAREME} />}
+    </Disposition>
   );
 }

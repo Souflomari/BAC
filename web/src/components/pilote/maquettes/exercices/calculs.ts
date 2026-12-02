@@ -4,28 +4,12 @@
  * de la leçon (uC, uR, P63, P37) et de calculs ci-dessous.
  */
 import { hasard } from "../../exercices/hasard";
+import { nf, nt, sci } from "../../exercices-document/maths";
 import { P63, P37, uC, uR } from "../../dipole-rc-outils";
 
 export { P63, P37, uC, uR };
 
-/** 3,5 → « 3,5 » ; 468,2 → « 468 » (trois chiffres significatifs, virgule décimale). */
-export function nf(x: number, sig = 3): string {
-  if (!Number.isFinite(x)) return "?";
-  const v = Number(Math.abs(x).toPrecision(sig));
-  const s = v >= 1e6 || (v !== 0 && v < 1e-3) ? v.toExponential(sig - 1) : String(v);
-  return (x < 0 && v !== 0 ? "−" : "") + s.replace(".", ",");
-}
-/** La même chose pour KaTeX : virgule protégée. */
-export const nt = (x: number, sig = 3) => nf(x, sig).replace(",", "{,}").replace("−", "-");
-
-/** x × 10^k pour KaTeX. */
-export function sci(x: number, sig = 3): string {
-  if (x === 0) return "0";
-  const e = Math.floor(Math.log10(Math.abs(x)));
-  const m = Number((x / 10 ** e).toPrecision(sig));
-  const ms = String(m).replace(".", "{,}");
-  return e === 0 ? ms : `${ms}\\times10^{${e}}`;
-}
+export { nf, nt, sci };
 
 export type Tirage1 = {
   graine: number;

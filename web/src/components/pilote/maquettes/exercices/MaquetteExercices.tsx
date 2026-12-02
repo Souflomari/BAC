@@ -8,21 +8,41 @@ import { GRAINE_DEPART } from "./calculs";
 import { Ex1 } from "./Ex1";
 import { Ex2 } from "./Ex2";
 import { Ex3 } from "./Ex3";
+import { ExS1 } from "./suites/ExS1";
+import { ExS2 } from "./suites/ExS2";
 
-const EXOS = [
-  { n: "1", titre: "Lire τ sur la courbe", court: "Lire τ" },
-  { n: "2", titre: "Brancher l’oscilloscope", court: "Oscilloscope" },
-  { n: "3", titre: "Exercice de type bac", court: "Type bac" },
+type Exo = { n: string; titre: string; court: string; rendu: (graine: number) => React.ReactNode };
+
+const NOTIONS: { nom: string; exos: Exo[] }[] = [
+  {
+    nom: "Dipôle RC",
+    exos: [
+      { n: "1", titre: "Lire τ sur la courbe", court: "Lire τ", rendu: (g) => <Ex1 key={`1-${g}`} graine={g} /> },
+      { n: "2", titre: "Brancher l’oscilloscope", court: "Oscilloscope", rendu: (g) => <Ex2 key={`2-${g}`} graine={g} /> },
+      { n: "3", titre: "Exercice de type bac", court: "Type bac", rendu: (g) => <Ex3 key={`3-${g}`} graine={g} /> },
+    ],
+  },
+  {
+    nom: "Suites",
+    exos: [
+      { n: "1", titre: "Construire les premiers termes", court: "Construire", rendu: (g) => <ExS1 key={`s1-${g}`} graine={g} /> },
+      { n: "2", titre: "Exercice de type bac", court: "Type bac", rendu: (g) => <ExS2 key={`s2-${g}`} graine={g} /> },
+    ],
+  },
 ];
 
 /**
  * « L’exercice se fait sur le document » : une figure collante à gauche (en haut sur téléphone),
- * l’énoncé et les questions qui défilent à côté. Maquette : rien n’est enregistré.
+ * l’énoncé et les questions qui défilent à côté. Deux notions, une même bibliothèque
+ * (components/pilote/exercices-document). Maquette : rien n’est enregistré.
  */
 export function MaquetteExercices() {
   const pret = useHydrated();
-  const [exo, setExo] = useState(0);
-  const [graine, setGraine] = useState(GRAINE_DEPART);
+  // ?graine=…&notion=1&exo=1 : rouvrir un tirage précis (contrôles, captures)
+  const q = (k: string) => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get(k));
+  const [notion, setNotion] = useState(() => (Number(q("notion")) === 1 ? 1 : 0));
+  const [exo, setExo] = useState(() => (Number(q("notion")) === 1 ? [0, Number(q("exo")) === 1 ? 1 : 0] : [Number(q("exo")) || 0, 0]));
+  const [graine, setGraine] = useState(() => Number(q("graine")) || GRAINE_DEPART);
 
   if (!pret) {
     return (
@@ -33,11 +53,18 @@ export function MaquetteExercices() {
   }
 
   return (
-    <div className="mq-page ex-page" data-graine={graine}>
+    <div className="mq-page ex-page" data-graine={graine} data-notion={NOTIONS[notion].nom}>
       <div className="ex-entete">
+        <nav aria-label={ty("Choix de la notion")} className="ex-notions">
+          {NOTIONS.map((nt, i) => (
+            <button key={nt.nom} type="button" className="mq-seg ex-notion" aria-pressed={notion === i} onClick={() => setNotion(i)}>
+              {ty(nt.nom)}
+            </button>
+          ))}
+        </nav>
         <nav aria-label={ty("Choix de l’exercice")} className="ex-onglets">
-          {EXOS.map((e, i) => (
-            <button key={e.n} type="button" className="mq-seg ex-onglet" aria-pressed={exo === i} onClick={() => setExo(i)}>
+          {NOTIONS[notion].exos.map((e, i) => (
+            <button key={e.n} type="button" className="mq-seg ex-onglet" aria-pressed={exo[notion] === i} onClick={() => setExo((c) => c.map((v, k) => (k === notion ? i : v)))}>
               <span className="ex-onglet-n">{e.n}</span>
               <span className="ex-onglet-t">{ty(e.titre)}</span>
               <span className="ex-onglet-c">{ty(e.court)}</span>
@@ -52,15 +79,13 @@ export function MaquetteExercices() {
         </div>
       </div>
 
-      <div hidden={exo !== 0}>
-        <Ex1 key={`1-${graine}`} graine={graine} />
-      </div>
-      <div hidden={exo !== 1}>
-        <Ex2 key={`2-${graine}`} graine={graine} />
-      </div>
-      <div hidden={exo !== 2}>
-        <Ex3 key={`3-${graine}`} graine={graine} />
-      </div>
+      {NOTIONS.map((nt, i) =>
+        nt.exos.map((e, k) => (
+          <div key={`${i}-${k}`} hidden={notion !== i || exo[i] !== k}>
+            {e.rendu(graine)}
+          </div>
+        )),
+      )}
     </div>
   );
 }

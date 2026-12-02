@@ -4,9 +4,11 @@ import { useMemo, useState } from "react";
 import { lireNombre } from "../../exercices/nombre";
 import { rendre } from "../../exercices/texte";
 import { ty } from "../outils";
-import { Champ, Question, useQuestions } from "./Question";
+import { Champ, Question, Questions, Disposition, useQuestions } from "../../exercices-document/Question";
+import { ChoixDeNoeud, type Noeud as NoeudDoc } from "../../exercices-document/Poignees";
+import { Calques, type Calque } from "../../exercices-document/Calques";
+import { Feuille, Txt } from "../../exercices-document/svg";
 import { Noeud, P63, POTENTIEL, baseTexte, kyTexte, nf, nomDuSignal, nt, tirageOscillo } from "./calculs";
-import { Txt } from "./svgOutils";
 
 /**
  * Exercice 2 — « Brancher l’oscilloscope » : l’élève pose deux pinces sur le schéma ; l’écran, à côté,
@@ -22,6 +24,7 @@ const NOEUDS: Record<Noeud, { x: number; y: number; nom: string; place: string }
   B: { x: 500, y: TOP, nom: "B", place: "entre R et C" },
   M: { x: 380, y: BOT, nom: "M", place: "entre C et le générateur" },
 };
+const NOEUDS_DOC: NoeudDoc[] = (Object.keys(NOEUDS) as Noeud[]).map((n) => ({ id: n, x: NOEUDS[n].x, y: NOEUDS[n].y, nom: n, sous: NOEUDS[n].y > TOP }));
 // l'écran
 const SX = 80;
 const SW = 600;
@@ -107,20 +110,31 @@ export function Ex2({ graine }: { graine: number }) {
       d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)} `;
     }
   }
-  const xTau = SX + T.tauDiv * DIV_X;
-  const y63 = Y0 - ((P63 * T.E) / T.ky) * DIV_Y;
   const tauFerme = Q.ferme(1);
+
+  const ECRAN = { X: (d: number) => SX + d * DIV_X, Y: (v: number) => Y0 - (v / T.ky) * DIV_Y, xDe: (p: number) => (p - SX) / DIV_X, yDe: (p: number) => ((Y0 - p) / DIV_Y) * T.ky };
+  const calquesEcran: Calque[] = [
+    { type: "trait", de: 1, a: [0, P63 * T.E], b: [T.tauDiv, P63 * T.E] },
+    { type: "trait", de: 1, a: [T.tauDiv, P63 * T.E], b: [T.tauDiv, 0] },
+    { type: "point", de: 1, at: [T.tauDiv, P63 * T.E] },
+    { type: "trait", de: 1, a: [0, 0], b: [T.tauDiv, 0], style: "plein", da: [0, 22], db: [0, 22] },
+    { type: "trait", de: 1, a: [0, 0], b: [0, 0], style: "plein", da: [0, 13], db: [0, 31] },
+    { type: "trait", de: 1, a: [T.tauDiv, 0], b: [T.tauDiv, 0], style: "plein", da: [0, 13], db: [0, 31] },
+    { type: "etiquette", de: 1, at: [T.tauDiv, 0], texte: `τ = ${nf(T.tauDiv)} div`, dx: 12, dy: 50 },
+  ];
 
   const nodeLabel = (n: Noeud) =>
     `Nœud ${n}, ${NOEUDS[n].place}${branchementFerme ? "" : ` : poser la pince ${p.active === "voie" ? "voie Y1" : "masse"} ici`}`;
 
   return (
-    <div className="ex-disposition" data-exo="2" data-e={T.E} data-tau={T.tau} data-base={T.base} data-ky={T.ky} data-taudiv={T.tauDiv}>
-      <div className="ex-doc">
-        <figure className="ex-doc-card" data-document="oscillo">
-          <figcaption className="ex-doc-legende">{ty("Document : le circuit RC série et l’écran de l’oscilloscope")}</figcaption>
-          <svg viewBox={`0 0 ${W} ${H}`} className="ex-svg" role="group" aria-label="Document : schéma du circuit RC série avec trois nœuds A, B et M, et écran de l’oscilloscope.">
-            <rect x={0} y={0} width={W} height={H} className="ex-fond" />
+    <Disposition
+      exo="2"
+      donnees={{ e: T.E, tau: T.tau, base: T.base, ky: T.ky, taudiv: T.tauDiv }}
+      kicker="Exercice 2 · Brancher l’oscilloscope"
+      enonce={enonce}
+      aide={!branchementFerme ? "Clique sur un nœud (ou active-le au clavier) pour poser la pince, ou utilise les boutons de la question." : "Le branchement est fixé : lis l’écran pour la question suivante."}
+      document={
+        <Feuille largeur={W} hauteur={H} type="oscillo" legende="Document : le circuit RC série et l’écran de l’oscilloscope" titre="Document : schéma du circuit RC série avec trois nœuds A, B et M, et écran de l’oscilloscope.">
             <defs>
               <clipPath id="ex2-ecran">
                 <rect x={SX} y={SY} width={SW} height={SH} />
@@ -149,33 +163,12 @@ export function Ex2({ graine }: { graine: number }) {
             <Txt x={700} y={158} s="C" cls="ex-t" anchor="start" />
 
             {/* les nœuds cliquables */}
-            {(Object.keys(NOEUDS) as Noeud[]).map((n) => {
-              const { x, y } = NOEUDS[n];
-              const sous = y > TOP;
-              return (
-                <g
-                  key={n}
-                  className={`ex-noeud${branchementFerme ? " ferme" : ""}`}
-                  role="button"
-                  tabIndex={branchementFerme ? -1 : 0}
-                  aria-disabled={branchementFerme}
-                  aria-label={nodeLabel(n)}
-                  data-noeud={n}
-                  onClick={() => poser(n)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      poser(n);
-                    }
-                  }}
-                >
-                  <circle cx={x} cy={y} r={52} fill="transparent" />
-                  <circle cx={x} cy={y} r={20} className="ex-anneau" />
-                  <circle cx={x} cy={y} r={11} className="ex-noeud-pt" />
-                  <Txt x={x} y={sous ? y + 52 : y - 26} s={n} cls="ex-t ex-gras" anchor="middle" />
-                </g>
-              );
-            })}
+            <ChoixDeNoeud
+              noeuds={NOEUDS_DOC}
+              ferme={branchementFerme}
+              libelle={(n) => nodeLabel(n.id as Noeud)}
+              onChoisir={(id) => poser(id as Noeud)}
+            />
 
             {/* les pinces */}
             {(["voie", "masse"] as const).map((q) => {
@@ -215,35 +208,14 @@ export function Ex2({ graine }: { graine: number }) {
             ))}
             <g clipPath="url(#ex2-ecran)">
               {sig && <path d={d} className="ex-courbe" fill="none" data-trace={nomDuSignal(sig.voie, sig.masse)} />}
-              {tauFerme && (
-                <g className="ex-corr" aria-hidden="true">
-                  <line x1={SX} x2={xTau} y1={y63} y2={y63} className="ex-corr-trait" />
-                  <line x1={xTau} x2={xTau} y1={y63} y2={Y0} className="ex-corr-trait" />
-                  <circle cx={xTau} cy={y63} r={9} className="ex-corr-pt" />
-                </g>
-              )}
+              <Calques conv={ECRAN} etape={tauFerme ? 1 : 0} liste={calquesEcran.slice(0, 3)} />
             </g>
-            {tauFerme && (
-              <g className="ex-corr" aria-hidden="true">
-                <line x1={SX} x2={xTau} y1={Y0 + 22} y2={Y0 + 22} className="ex-corr-plein" />
-                <line x1={SX} x2={SX} y1={Y0 + 13} y2={Y0 + 31} className="ex-corr-plein" />
-                <line x1={xTau} x2={xTau} y1={Y0 + 13} y2={Y0 + 31} className="ex-corr-plein" />
-                <Txt x={xTau + 12} y={Y0 + 50} s={`τ = ${nf(T.tauDiv)} div`} cls="ex-tc" />
-              </g>
-            )}
+            <Calques conv={ECRAN} etape={tauFerme ? 1 : 0} liste={calquesEcran.slice(3)} />
             {!sig && <Txt x={SX + SW / 2} y={Y0 - 14} s="Pose les deux pinces sur le schéma" cls="ex-ts" anchor="middle" />}
-          </svg>
-        </figure>
-        <p className="ex-doc-aide">
-          {!branchementFerme && ty("Clique sur un nœud (ou active-le au clavier) pour poser la pince, ou utilise les boutons de la question.")}
-          {branchementFerme && ty("Le branchement est fixé : lis l’écran pour la question suivante.")}
-        </p>
-      </div>
-
-      <div className="ex-col">
-        <p className="ex-kicker">Exercice 2 · Brancher l’oscilloscope</p>
-        <div className="ex-enonce" dangerouslySetInnerHTML={{ __html: rendre(enonce) }} />
-        <ol className="ex-questions">
+        </Feuille>
+      }
+    >
+      <Questions>
           <Question
             id="2a"
             num="a)"
@@ -285,9 +257,7 @@ export function Ex2({ graine }: { graine: number }) {
             <Champ id="ex2-b" label="$\tau =$" unite="div" valeur={saisie} onChange={setSaisie} onEnter={validerLecture} />
             <p className="ex-petit">{ty("Tolérance de lecture : un quart de division.")}</p>
           </Question>
-        </ol>
-      </div>
-    </div>
+      </Questions>
+    </Disposition>
   );
 }
-

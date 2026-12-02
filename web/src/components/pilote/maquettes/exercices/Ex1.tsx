@@ -5,7 +5,7 @@ import { lireNombre } from "../../exercices/nombre";
 import { rendre } from "../../exercices/texte";
 import { Courbe } from "./Courbe";
 import { ty } from "../outils";
-import { Champ, Question, useQuestions } from "./Question";
+import { Champ, CorrectionPas, Disposition, Question, Questions, useQuestions } from "../../exercices-document/Question";
 import { CmicroF, P37, P63, evaluerC, nt, sci, tirageCharge, uC } from "./calculs";
 
 /** Exercice 1 — « Lire τ sur la courbe » : repère à 63 %, tangente à l’origine, puis C. */
@@ -76,8 +76,13 @@ export function Ex1({ graine }: { graine: number }) {
   const titresEtapes = ["le repère à 63 %", "la tangente à l’origine", "la ligne C = τ/R"];
 
   return (
-    <div className="ex-disposition" data-exo="1" data-e={T.E} data-tau={T.tau} data-r={T.R} data-c={T.C}>
-      <div className="ex-doc">
+    <Disposition
+      exo="1"
+      donnees={{ e: T.E, tau: T.tau, r: T.R, c: T.C }}
+      kicker="Exercice 1 · Lire τ sur la courbe"
+      enonce={enonce}
+      aide={cour === 0 ? "Fais glisser le point le long de la courbe (souris, doigt ou flèches du clavier)." : cour === 1 ? "Fais glisser l’extrémité de la droite le long de u = E." : "Le document reste sous tes yeux pour la dernière question."}
+      document={
         <Courbe
           T={T}
           etiqueterE
@@ -89,17 +94,9 @@ export function Ex1({ graine }: { graine: number }) {
           calques={{ repere: etape >= 1, tangente: etape >= 2, ligneC: etape >= 3 }}
           lecture={cour === 1 || (cour === 2 && Q.qs[1].juste) ? "tangente" : "repere"}
         />
-        <p className="ex-doc-aide">
-          {cour === 0 && ty("Fais glisser le point le long de la courbe (souris, doigt ou flèches du clavier).")}
-          {cour === 1 && ty("Fais glisser l’extrémité de la droite le long de u = E.")}
-          {cour >= 2 && ty("Le document reste sous tes yeux pour la dernière question.")}
-        </p>
-      </div>
-
-      <div className="ex-col">
-        <p className="ex-kicker">Exercice 1 · Lire τ sur la courbe</p>
-        <div className="ex-enonce" dangerouslySetInnerHTML={{ __html: rendre(enonce) }} />
-        <ol className="ex-questions">
+      }
+    >
+      <Questions>
           <Question
             id="1a"
             num="a)"
@@ -145,26 +142,8 @@ export function Ex1({ graine }: { graine: number }) {
           >
             <Champ id="ex1-c" label="$C =$" unite="µF" valeur={saisieC} onChange={setSaisieC} onEnter={validerC} />
           </Question>
-        </ol>
-
-        <section className="ex-correction" aria-label="Correction pas à pas">
-          <h3 className="ex-h3">Correction sur le document</h3>
-          {etape === 0 && <p className="ex-petit">{ty("La correction se trace sur le document, une étape à la fois.")}</p>}
-          {titresEtapes.slice(0, etape).map((titre, i) => (
-            <div key={i} className="ex-etape">
-              <p className="ex-etape-titre">
-                Étape {i + 1} sur 3 · {titre}
-              </p>
-              <div dangerouslySetInnerHTML={{ __html: rendre(corrections[i]) }} />
-            </div>
-          ))}
-          {etape < 3 && (
-            <button type="button" className="ex-btn" onClick={() => setPas(etape + 1)}>
-              {etape === 0 ? "Voir la correction, étape 1" : `Étape suivante (${etape + 1} sur 3)`}
-            </button>
-          )}
-        </section>
-      </div>
-    </div>
+      </Questions>
+      <CorrectionPas etape={etape} titres={titresEtapes} corrections={corrections} onSuivante={setPas} />
+    </Disposition>
   );
 }
