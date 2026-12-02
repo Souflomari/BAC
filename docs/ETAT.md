@@ -81,7 +81,13 @@ critique.
 - **Dans le lecteur commun** : le libellé d'une question contenant un indice ou une italique ne s'étale
   plus en morceaux. Le titre de leçon ne passe pas à la ligne au téléphone (feuille partagée) : corrigé
   pour les nombres complexes seulement.
-- **Reste, dans l'ordre** : corriger acides et bases, seconde passe du dosage, puis fusion des deux ;
+- **Exercices « sur le document »** ([ADR 0048](decisions/0048-exercices-sur-le-document.md), direction
+  validée par le propriétaire le 2026-12-02 sur maquette) : l'élève travaille la figure, elle reste sous ses
+  yeux, la correction s'y dessine. Maquettes sur `/pilote/maquettes/exercices` : dipôle RC (lire τ, brancher
+  l'oscilloscope, type bac), suites (construire l'escalier, type bac), génétique (échiquier, type bac sur un
+  test-cross). Bibliothèque partagée dans `web/src/components/pilote/exercices-document/`. Rien n'est encore
+  branché sur les pages d'exercices des leçons ; les exercices générés actuels restent la base.
+- **Reste, dans l'ordre** : brancher l'exercice de type bac sur la page d'exercices d'une leçon ; corriger acides et bases, seconde passe du dosage, puis fusion des deux ;
   plans des six leçons de la file ; conception de la collecte anonyme et séance supervisée de production ;
   maquette des exercices refaits sur une notion.
 

@@ -20,6 +20,19 @@ les décisions de détail ci-dessous sont prises par délégation et restent ré
 5. **Lisibilité pour tout tirage** : un exercice n'entre que si un balayage de tirages ne trouve ni
    étiquettes qui se chevauchent, ni texte sous 11 px au téléphone.
 
+6. **Selon la matière** (mesuré le 2026-12-02 sur trois maquettes : dipôle RC, suites, génétique) : en
+   physique-chimie et en maths, où l'élève lit et trace sur une figure continue, deux ou trois exercices
+   par notion. En SVT, un seul par notion, l'exercice de type bac, dont le document change d'une question
+   à l'autre ; pas d'exercice de remplissage (un échiquier où chaque case est un choix parmi quatre devient
+   mécanique), sauf si la figure se lit ou se construit vraiment (arbre généalogique, caryotype, courbe).
+
+## Ce que la mesure a donné
+
+La bibliothèque (`web/src/components/pilote/exercices-document/`, environ 1 300 lignes avec la grille)
+ramène un exercice à 200 à 300 lignes, dont le tirage et les retours ciblés. Un balayage de 20 tirages par
+exercice, à 390 et 1 280 px, ne trouve ni chevauchement ni texte sous 11 px. Non vérifié : le doigt sur un
+vrai téléphone, le clavier dans la grille de bout en bout, le contenu de génétique par un enseignant de SVT.
+
 ## Pourquoi
 
 Le propriétaire jugeait les exercices trop légers et pas assez visuels (ADR 0047). Les épreuves du bac
