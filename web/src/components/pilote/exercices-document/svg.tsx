@@ -49,6 +49,7 @@ export function Feuille({
   titre,
   type,
   svgRef,
+  plot,
   children,
 }: {
   largeur: number;
@@ -60,12 +61,14 @@ export function Feuille({
   /** data-document, pour les tests */
   type: string;
   svgRef?: Ref<SVGSVGElement>;
+  /** data-plot : « x0,x1,yt,yb » en unités du viewBox, pour les tests */
+  plot?: string;
   children: ReactNode;
 }) {
   return (
     <figure className="ex-doc-card" data-document={type}>
       <figcaption className="ex-doc-legende" dangerouslySetInnerHTML={{ __html: rendre(legende) }} />
-      <svg ref={svgRef} viewBox={`0 0 ${largeur} ${hauteur}`} className="ex-svg" role="group" aria-label={titre}>
+      <svg ref={svgRef} viewBox={`0 0 ${largeur} ${hauteur}`} className="ex-svg" data-plot={plot} role="group" aria-label={titre}>
         <rect x={0} y={0} width={largeur} height={hauteur} className="ex-fond" />
         {children}
       </svg>

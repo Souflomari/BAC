@@ -39,12 +39,15 @@ type Props = {
   largeur?: number;
   hauteur?: number;
   marges?: { g: number; d: number; h: number; b: number };
+  /** repère orthonormé : une unité de x et une unité de y font la même longueur à l'écran (la hauteur est déduite de la largeur et des domaines) ; `hauteur` est alors ignoré */
+  echelleEgale?: boolean;
   /** les calques et les poignées, du fond vers le dessus */
   children?: ReactNode;
 };
 
 /** Un repère gradué : quadrillage, axes, graduations lisibles, étiquettes d'axes. Les calques se posent dedans. */
-export function Repere({ x, y, pasX, pasY, etiquetteX, etiquetteY, legende, titre, largeur = 760, hauteur = 480, marges = { g: 96, d: 30, h: 118, b: 76 }, children }: Props) {
+export function Repere({ x, y, pasX, pasY, etiquetteX, etiquetteY, legende, titre, largeur = 760, hauteur: hauteurDemandee = 480, marges = { g: 96, d: 30, h: 118, b: 76 }, echelleEgale = false, children }: Props) {
+  const hauteur = echelleEgale ? marges.h + marges.b + (largeur - marges.g - marges.d) * ((y[1] - y[0]) / (x[1] - x[0])) : hauteurDemandee;
   const svgRef = useRef<SVGSVGElement>(null);
   const x0 = marges.g;
   const x1 = largeur - marges.d;
@@ -72,7 +75,7 @@ export function Repere({ x, y, pasX, pasY, etiquetteX, etiquetteY, legende, titr
 
   return (
     <Ctx.Provider value={ctx}>
-      <Feuille largeur={largeur} hauteur={hauteur} legende={legende} titre={titre} type="repere" svgRef={svgRef}>
+      <Feuille largeur={largeur} hauteur={hauteur} legende={legende} titre={titre} type="repere" svgRef={svgRef} plot={`${x0},${x1},${yt},${yb}`}>
         {xs.map((t, i) => (
           <g key={`x${i}`}>
             <line x1={X(t)} x2={X(t)} y1={yt} y2={yb} className="ex-grille" />

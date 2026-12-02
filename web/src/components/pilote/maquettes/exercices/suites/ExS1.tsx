@@ -123,7 +123,7 @@ export function ExS1({ graine }: { graine: number }) {
     }
   const fini = cour >= 4;
   const suite: Calque[] = [];
-  for (let k = 3; k < 8; k++) for (const g of [0, 1, 2] as const) suite.push(...geste(S, k, g, 1, "pointille", false));
+  for (let k = 3; k < 8; k++) for (const g of [0, 1, 2] as const) suite.push(...geste(S, k, g, 1, "pointille", false, 84));
   const ellCalques: Calque[] = [
     { type: "trait", de: 1, a: [S.l, S.l], b: [S.l, 0] },
     { type: "point", de: 1, at: [S.l, S.l] },
@@ -131,9 +131,9 @@ export function ExS1({ graine }: { graine: number }) {
   ];
 
   const lignes = enTerme
-    ? [`point : x = ${nf(pt.x)} ; y = ${nf(s === 0 ? pt.y : s === 1 ? pt.x : 0)}`, ["monte jusqu’à la courbe", "reporte sur la droite y = x", "redescends sur l’axe"][s] + ` (u_${n + 1})`]
+    ? [`point : x = ${nf(pt.x)} ; y = ${nf(s === 0 ? pt.y : s === 1 ? pt.x : 0)}`, ["monte jusqu’à la courbe", "reporte sur y = x", "redescends sur l’axe"][s] + ` (u_${n + 1})`]
     : cour === 3
-      ? [`point sur la courbe : x = ${nf(xl)} ; y = ${nf(S.f(xl))}`]
+      ? [`sur la courbe : x = ${nf(xl)} ; y = ${nf(S.f(xl))}`]
       : [];
 
   return (
@@ -145,10 +145,7 @@ export function ExS1({ graine }: { graine: number }) {
       aide={enTerme ? "Fais glisser le point (souris, doigt ou flèches du clavier), ou clique à l’endroit voulu sur le document." : "Le document reste sous tes yeux : lis la limite dessus."}
       document={
         <DocSuite S={S} legende={`Document : $y = f(x)$ et $y = x$ ; $u_0 = ${nt(S.u[0])}$`} lignes={lignes}>
-          <Calques etape={9} liste={valides} />
-          <Calques etape={9} liste={corriges} />
-          {fini && <Calques etape={1} liste={suite} />}
-          {fini && <Calques etape={1} liste={ellCalques} />}
+          <Calques etiquettesDessus etape={9} liste={[...valides, ...corriges, ...(fini ? [...suite, ...ellCalques] : [])]} />
           {enTerme && s === 0 && (
             <PointLibre x={pt.x} y={pt.y} onChange={(p) => pose(p.x, p.y)} domaineX={[0, S.D]} domaineY={[0, S.D]} actif label={`Point à placer, à la verticale de u_${n}`} texte={(x, y) => `x = ${nf(x)} ; y = ${nf(y)}`} />
           )}

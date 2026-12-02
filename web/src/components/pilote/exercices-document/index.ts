@@ -8,3 +8,5 @@ export type { Calque } from "./Calques";
 export { Question, Questions, Champ, Choix, Copie, Disposition, CorrectionPas, useQuestions, ptsTexte } from "./Question";
 export type { EtatQ, Verdict } from "./Question";
 export { nf, nt, sci, borne, pasAuto, graduations } from "./maths";
+export { Grille, Palette, LegendeMotifs, comparer } from "./Grille";
+export type { CelluleGrille, Selection, Retour } from "./Grille";

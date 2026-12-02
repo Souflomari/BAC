@@ -2,7 +2,7 @@
 
 L'élève travaille la figure : il y lit, y trace, y branche. La figure reste sous ses yeux pendant toutes
 les questions et la correction s'y dessine. Pas de points, pas de badges : un retour ciblé, un indice,
-un second essai, puis la correction. Maquette vue sur `/pilote/maquettes/exercices` (dipôle RC et suites).
+un second essai, puis la correction. Maquette vue sur `/pilote/maquettes/exercices` (dipôle RC, suites, génétique).
 
 Jetons du projet uniquement (couleurs et tailles dans `exercices-document.css`), thèmes clair et sombre,
 `prefers-reduced-motion` respecté, texte de figure de 24 unités de viewBox (≥ 11 px réels à 390 px).
@@ -11,7 +11,7 @@ Jetons du projet uniquement (couleurs et tailles dans `exercices-document.css`),
 
 | Pièce | Fichier | Ce qu'elle fait |
 |---|---|---|
-| `Repere` | `Repere.tsx` | Repère gradué en SVG : quadrillage, axes, graduations « rondes » choisies automatiquement (ou `pasX`/`pasY` imposés), étiquettes d'axes, conversion données ↔ pixels (`useRepere()` rend `X`, `Y`, `xDe`, `yDe`). Les calques et les poignées se posent dedans. |
+| `Repere` | `Repere.tsx` | Repère gradué en SVG : quadrillage, axes, graduations « rondes » choisies automatiquement (ou `pasX`/`pasY` imposés), étiquettes d'axes, conversion données ↔ pixels (`useRepere()` rend `X`, `Y`, `xDe`, `yDe`). `echelleEgale` : repère orthonormé (la hauteur est déduite de la largeur et des domaines : y = x est à 45°). Les calques et les poignées se posent dedans. |
 | `Trace`, `Horizontale` | `Repere.tsx` | Une courbe `y = f(x)`, une asymptote. |
 | `Feuille` | `svg.tsx` | La figure sans repère (schéma, écran d'oscilloscope) : légende, SVG à l'échelle. |
 | `Txt`, `Mark` | `svg.tsx` | Texte de figure : `u_C` met le C en indice, typographie française. |
@@ -19,7 +19,10 @@ Jetons du projet uniquement (couleurs et tailles dans `exercices-document.css`),
 | `PointSurDroite` | `Poignees.tsx` | Une extrémité contrainte à `y = a·x + b` (tangente, sécante, droite `y = x`, un axe) ; `depuis` trace le segment. |
 | `PointLibre` | `Poignees.tsx` | Un point libre, aimanté à un pas de grille si `pas` est donné. |
 | `ChoixDeNoeud` | `Poignees.tsx` | Poser une étiquette sur un nœud parmi plusieurs (pixels du viewBox, sans repère). |
-| `Calques` | `Calques.tsx` | Les calques de correction, déclaratifs : « à l'étape k, ce trait, ce point, cette étiquette ». |
+| `Calques` | `Calques.tsx` | Les calques de correction, déclaratifs : « à l'étape k, ce trait, ce point, cette étiquette ». `etiquettesDessus` dessine les étiquettes après les traits (leur contour clair les garde lisibles). |
+| `Grille` | `Grille.tsx` | Une grille de cases à remplir (échiquier, tableau d'effectifs) : en-têtes de lignes et de colonnes (eux aussi remplissables), une case sélectionnée à la souris, au doigt ou au clavier (flèches, Début/Fin ; Entrée ou Espace envoie le focus à la palette), rôles `grid` / `gridcell`, cases d'au moins 44 px, retour par case (juste : trait plein ; à revoir : trait pointillé ; jamais de couleur de fête), calque de correction par case (`correction`), motifs de classe (`motif` 0 à 3 : hachures, points, teinte : jamais la couleur seule) et `LegendeMotifs`. |
+| `Palette` | `Grille.tsx` | Le choix pour la case sélectionnée : boutons `radio` de 44 px, indication de la case, retour du focus à la grille quand on a choisi au clavier. |
+| `comparer` | `Grille.tsx` | Valeurs de l'élève contre attendus : un retour `juste` / `revoir` par case (la validation par ensemble reste à l'exercice : par ligne, par colonne ou tout le tableau). |
 | `useQuestions`, `Question` | `Question.tsx` | Le cycle : valider, retour ciblé, indice, second essai, correction. `partiel: true` valide un geste sans fermer la question (une question en plusieurs gestes). |
 | `Champ`, `Choix` | `Question.tsx` | Champ numérique avec unité ; QCM (formules KaTeX permises). |
 | `Copie` | `Question.tsx` | La « copie » de fin : ce qui était attendu, question par question, et ce qui est acquis. |
@@ -93,7 +96,24 @@ Pour un exercice noté, ajouter `bareme="0,5 pt"` aux questions et `<Copie atten
 Pour une question en plusieurs gestes (construire un escalier), `Q.valider(i, { ok: true, partiel: true, message })`
 valide un geste et remet les essais à zéro ; le dernier geste appelle `Q.valider(i, { ok: true, … })`.
 
+## Une grille en quelques lignes
+
+```tsx
+const [sel, setSel] = useState<Selection | null>({ l: 0, c: 0 });
+<Grille id="g" legende="Document : échiquier" titre="Échiquier 4 × 4" colonnes={colonnes} lignes={lignes} cases={cases}
+  choisie={sel} onChoisir={setSel} paletteId="g-phe" corrige={Q.qs[0].revelee} />
+<Palette id="g-phe" grilleId="g" label="Phénotypes" options={options} valeur={valeurDeLaCaseChoisie} onChoisir={poser} actif indication="Choisis le phénotype." />
+```
+
+Chaque `CelluleGrille` dit ce qu'elle montre : `texte` (donné et calculé, par exemple un génotype), `valeur` (le choix de l'élève),
+`retour` (`juste` / `revoir`), `correction` (montrée en teinte de figure si la case est à revoir ou vide et que `corrige` est vrai),
+`motif`, `verrou`. L'exercice calcule tout ; la grille ne connaît aucune matière. `l = -1` ou `c = -1` désignent un en-tête.
+Voir `maquettes/exercices/genetique/` (échiquier 4 × 4 validé par ligne ; test-cross 1 × 4 avec un tableau d'effectifs).
+
 ## Limites connues
+
+- `Grille` : une seule case sélectionnée à la fois ; pas de fusion de cases ; le contenu d'une case doit tenir sur trois lignes courtes
+  (à 390 px, une case de 4 colonnes mesure environ 75 px : abréger les génotypes, par exemple `LJ//ℓj`).
 
 - `PointSurCourbe` et `PointSurDroite` règlent l'abscisse : pas de droite verticale, pas de courbe paramétrée.
 - Un seul repère par feuille ; un document à plusieurs panneaux se fait avec `Feuille` et ses propres conversions

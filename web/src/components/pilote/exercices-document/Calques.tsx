@@ -16,14 +16,15 @@ export type Calque =
 const STYLE = { pointille: "ex-corr-trait", plein: "ex-corr-plein", eleve: "ex-escalier", donne: "ex-escalier-donne" } as const;
 
 /** Dessine les calques dont l'étape est atteinte (`de` ≤ `etape`). Sans `conv`, dans le repère englobant. */
-export function Calques({ etape, liste, conv, classe = "ex-corr" }: { etape: number; liste: Calque[]; conv?: Conv; classe?: string }) {
+/** `etiquettesDessus` : les étiquettes se dessinent après les traits et les points (leur contour clair les garde lisibles là où un trait les croise). */
+export function Calques({ etape, liste, conv, classe = "ex-corr", etiquettesDessus = false }: { etape: number; liste: Calque[]; conv?: Conv; classe?: string; etiquettesDessus?: boolean }) {
   const englobant = useRepereSiPresent();
   const ctx = conv ?? englobant;
   if (!ctx) throw new Error("<Calques> se pose dans un <Repere> ou reçoit une conversion `conv`.");
   const { X, Y } = ctx;
   return (
-    <g className={classe} aria-hidden="true">
-      {liste
+    <g className={classe} aria-hidden="true" style={{ pointerEvents: "none" }}>
+      {(etiquettesDessus ? [...liste.filter((c) => c.type !== "etiquette"), ...liste.filter((c) => c.type === "etiquette")] : liste)
         .filter((c) => c.de <= etape)
         .map((c, i) => {
           if (c.type === "trait")

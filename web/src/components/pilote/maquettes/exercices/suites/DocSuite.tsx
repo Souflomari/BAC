@@ -15,7 +15,7 @@ import type { Suite } from "./calculsSuites";
 const PT = { type: "point" as const, r: 7, classe: "ex-pt-fige" };
 
 /** Le geste s (0 : monter jusqu'à la courbe ; 1 : reporter sur y = x ; 2 : redescendre sur l'axe) du terme n. */
-export function geste(S: Suite, n: number, s: 0 | 1 | 2, de: number, style: "eleve" | "pointille" | "donne", etiqueter = true): Calque[] {
+export function geste(S: Suite, n: number, s: 0 | 1 | 2, de: number, style: "eleve" | "pointille" | "donne", etiqueter = true, leve = 0): Calque[] {
   const a = S.u[n];
   const b = S.u[n + 1];
   const trait = [
@@ -25,7 +25,8 @@ export function geste(S: Suite, n: number, s: 0 | 1 | 2, de: number, style: "ele
   ][s] as { a: [number, number]; b: [number, number] };
   const fin = trait.b;
   return [
-    { type: "trait", de, a: trait.a, b: trait.b, style },
+    // `leve` : les verticales pointillées s'arrêtent à cette hauteur (px du viewBox) au-dessus de l'axe, pour laisser lisibles les étiquettes u_n
+    { type: "trait", de, a: trait.a, b: trait.b, style, ...(leve && s === 0 ? { da: [0, -leve] as [number, number] } : {}), ...(leve && s === 2 ? { db: [0, -leve] as [number, number] } : {}) },
     ...(style === "eleve" ? [{ ...PT, de, at: fin } as Calque] : []),
     ...(s === 2 && etiqueter ? [termeSurAxe(S, n + 1, de, style !== "pointille")] : []),
   ];
@@ -55,14 +56,17 @@ function Lignes({ lignes }: { lignes: string[] }) {
 }
 
 export function DocSuite({ S, legende, lignes = [], children }: { S: Suite; legende: string; lignes?: string[]; children?: ReactNode }) {
-  const xc = 0.12 * S.D;
+  // l'étiquette de la courbe se pose là où elle gêne le moins : le plus loin possible des termes de l'escalier
+  const xc = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85].map((f) => f * S.D).reduce((m, x) => (Math.min(...S.u.slice(0, 6).map((u) => Math.abs(u - x))) > Math.min(...S.u.slice(0, 6).map((u) => Math.abs(u - m))) ? x : m));
   return (
     <Repere
       x={[0, S.D]}
       y={[0, S.D]}
       pasX={S.pas}
       pasY={S.pas}
-      marges={{ g: 96, d: 30, h: lignes.length ? 118 : 64, b: 76 }}
+      echelleEgale
+      largeur={520}
+      marges={{ g: 84, d: 24, h: lignes.length ? 126 : 48, b: 76 }}
       etiquetteX="x"
       etiquetteY="y"
       legende={legende}
@@ -70,7 +74,10 @@ export function DocSuite({ S, legende, lignes = [], children }: { S: Suite; lege
     >
       <Trace f={(x) => x} classe="ex-droite" />
       <Trace f={S.f} />
+      <Lignes lignes={lignes} />
+      {children}
       <Calques
+        etiquettesDessus
         etape={0}
         classe=""
         liste={[
@@ -78,8 +85,6 @@ export function DocSuite({ S, legende, lignes = [], children }: { S: Suite; lege
           { type: "etiquette", de: 0, at: [xc, S.f(xc)], texte: "C_f", dy: -14, classe: "ex-t" },
         ]}
       />
-      <Lignes lignes={lignes} />
-      {children}
     </Repere>
   );
 }

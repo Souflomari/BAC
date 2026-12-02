@@ -40,27 +40,30 @@ export function ExS2({ graine }: { graine: number }) {
     const ge = inc ? "\\ge" : "\\le";
     const le = inc ? "\\le" : "\\ge";
     const hyp = `Soit $n$ tel que $${nt(m)} \\le u_n \\le ${nt(M)}$.`;
+    // Trois séries de cinq rédactions complètes, de même forme et de même longueur : une seule est juste, chaque leurre porte UNE erreur précise.
+    const ouvre = `${hyp} Comme $f$ est`;
     const q1: Opt[] = [
-      { ok: true, t: `${hyp} Comme $f$ est croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. Or $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "" },
-      { ok: false, t: `${hyp} Comme $u_{n+1} = f(u_n)$, on a directement $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "Tu conclus sans rien calculer : il faut appliquer $f$ aux trois membres de l’encadrement, en utilisant son sens de variation, puis comparer $f(m)$ et $f(M)$ aux bornes." },
-      { ok: false, t: `${hyp} Comme $f$ est décroissante : $f(${nt(M)}) \\le u_{n+1} \\le f(${nt(m)})$, soit $${nt(fM)} \\le u_{n+1} \\le ${nt(fm)}$.`, m: "$f$ n’est pas décroissante : sa courbe monte. Une fonction croissante conserve le sens des inégalités, une fonction décroissante le renverse." },
-      { ok: false, t: `On calcule $u_0 = ${nt(U(0))}$, $u_1 = ${nt(U(1))}$, $u_2 = ${nt(U(2))}$ : ils sont tous compris entre $${nt(m)}$ et $${nt(M)}$, donc l’encadrement est vrai pour tout $n$.`, m: "Vérifier quelques termes ne démontre rien pour tous les $n$ : une récurrence demande une initialisation et une hérédité (de $n$ à $n+1$)." },
-      { ok: false, t: `${hyp} Comme $f$ est croissante : $f(${nt(m)}) \\le u_{n+1} \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. C’est terminé.`, m: `Il manque la dernière étape : comparer $f(${nt(m)})$ et $f(${nt(M)})$ aux bornes de départ ($${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$) pour retrouver l’encadrement de $u_{n+1}$.` },
+      { ok: true, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. Or $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "" },
+      { ok: false, t: `${ouvre} décroissante : $f(${nt(M)}) \\le f(u_n) \\le f(${nt(m)})$, soit $${nt(fM)} \\le u_{n+1} \\le ${nt(fm)}$. Or $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "$f$ n’est pas décroissante : sa courbe monte. Une fonction croissante conserve le sens des inégalités, une fonction décroissante le renverse." },
+      { ok: false, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. Cet encadrement est vrai pour tout $n$, donc la propriété est héréditaire, et c’est fini.`, m: `Tu t’arrêtes avant la fin : il faut revenir à l’encadrement demandé, en comparant $f(${nt(m)})$ et $f(${nt(M)})$ aux bornes de départ ($${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$).` },
+      { ok: false, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. Or $${nt(fm)} \\le ${nt(m)}$ et $${nt(M)} \\le ${nt(fM)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: `Tu compares les bornes dans le mauvais sens : la courbe montre que $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$, ce qui place $u_{n+1}$ à l’intérieur de l’encadrement.` },
+      { ok: false, t: `Soit $n$ tel que $u_n \\le ${nt(M)}$. Comme $f$ est croissante : $f(u_n) \\le f(${nt(M)})$, soit $u_{n+1} \\le ${nt(fM)}$. Or $${nt(fM)} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: `L’hypothèse de récurrence est incomplète : avec $u_n \\le ${nt(M)}$ seulement, rien ne minore $u_{n+1}$. Il faut partir de l’encadrement complet $${nt(m)} \\le u_n \\le ${nt(M)}$.` },
     ];
     const q2: Opt[] = [
       { ok: true, t: `${Sens} : aux abscisses $u_n$, la courbe $(\\mathcal C_f)$ est ${pos} de la droite $y = x$, donc $f(u_n) ${ge} u_n$, c’est-à-dire $u_{n+1} ${ge} u_n$.`, m: "" },
-      { ok: false, t: `${Contraire} : aux abscisses $u_n$, la courbe $(\\mathcal C_f)$ est ${pos} de la droite $y = x$, donc $u_{n+1} ${le} u_n$.`, m: `Tu lis bien la position de la courbe, mais tu l’interprètes à l’envers : ${pos} de $y = x$, cela veut dire $f(u_n) ${ge} u_n$, donc $u_{n+1} ${ge} u_n$.` },
-      { ok: false, t: `Croissante : $f$ est croissante, donc $(u_n)$ a le même sens de variation que $f$.`, m: "Le sens de variation de $f$ n’est pas celui de $(u_n)$. Ce qui décide, c’est la position de la courbe par rapport à la droite $y = x$ aux abscisses $u_n$ : elle compare $f(u_n) = u_{n+1}$ à $u_n$." },
-      { ok: false, t: `${Sens} : on calcule $u_0 = ${nt(U(0))}$ et $u_1 = ${nt(U(1))}$, donc $u_1 ${inc ? ">" : "<"} u_0$.`, m: "Comparer deux termes ne prouve rien pour tous les $n$. Il faut une justification valable pour $u_n$ quelconque : ici, la position de la courbe par rapport à $y = x$." },
-      { ok: false, t: `${Contraire} : les termes se rapprochent de l’abscisse du point d’intersection de la courbe et de la droite.`, m: "Se rapprocher d’une valeur ne dit pas dans quel sens : on peut s’en rapprocher en montant (par valeurs inférieures) ou en descendant. Regarde l’escalier." },
+      { ok: false, t: `${Contraire} : aux abscisses $u_n$, la courbe $(\\mathcal C_f)$ est ${pos} de la droite $y = x$, donc $f(u_n) ${le} u_n$, c’est-à-dire $u_{n+1} ${le} u_n$.`, m: `Tu lis bien la position de la courbe, mais tu l’interprètes à l’envers : ${pos} de $y = x$, cela veut dire $f(u_n) ${ge} u_n$, donc $u_{n+1} ${ge} u_n$.` },
+      { ok: false, t: `${Sens} : aux abscisses $u_n$, la courbe $(\\mathcal C_f)$ monte parce que $f$ est croissante, donc $f(u_n) ${ge} u_n$, c’est-à-dire $u_{n+1} ${ge} u_n$.`, m: "Le sens de variation de $f$ n’est pas celui de $(u_n)$ : la conclusion peut tomber juste, la justification non. Ce qui décide, c’est la position de la courbe par rapport à la droite $y = x$ aux abscisses $u_n$." },
+      { ok: false, t: `${Sens} : aux abscisses $u_n$, la courbe $(\\mathcal C_f)$ est au-dessus de l’axe des abscisses, donc $f(u_n) \\ge 0$, c’est-à-dire $u_{n+1} ${ge} u_n$.`, m: "Tu compares la courbe à l’axe des abscisses : cela dit seulement que $u_{n+1}$ est positif. Pour comparer $u_{n+1}$ à $u_n$, il faut la droite $y = x$, qui reporte $u_n$ à sa propre hauteur." },
+      { ok: false, t: `Constante : aux abscisses $u_n$, la courbe $(\\mathcal C_f)$ rencontre la droite $y = x$, donc $f(u_n) = u_n$, c’est-à-dire $u_{n+1} = u_n$.`, m: "La courbe ne rencontre la droite $y = x$ qu’en un seul point, la limite : aux abscisses $u_n$, elle est d’un côté de la droite, pas dessus. Regarde de quel côté : l’escalier le montre." },
     ];
     const th = inc ? ["croissante", "majorée", "minorée", "majorée par $" + nt(M) + "$", "minorée par $u_0$"] : ["décroissante", "minorée", "majorée", "minorée par $" + nt(m) + "$", "majorée par $u_0$"];
+    const cote = inc ? "la majoration" : "la minoration";
     const q3: Opt[] = [
       { ok: true, t: `Toute suite ${th[0]} et ${th[1]} est convergente. Ici $(u_n)$ est ${th[0]} (question 2) et ${th[3]} (question 1).`, m: "" },
-      { ok: false, t: `Toute suite bornée est convergente. Ici $${nt(m)} \\le u_n \\le ${nt(M)}$.`, m: "Une suite bornée n’est pas forcément convergente : $(-1)^n$ est bornée et n’a pas de limite. Il faut en plus qu’elle soit monotone." },
-      { ok: false, t: `Toute suite ${th[0]} est convergente. Ici $(u_n)$ est ${th[0]}.`, m: `Une suite ${th[0]} qui n’est pas ${th[1]} peut tendre vers l’infini. C’est ${inc ? "la majoration" : "la minoration"} qui l’empêche de ${inc ? "monter" : "descendre"} sans fin.` },
-      { ok: false, t: `$f$ est continue sur $[${nt(m)} ; ${nt(M)}]$, donc $(u_n)$ est convergente.`, m: "La continuité de $f$ ne suffit pas à faire converger $(u_n)$ : elle servira après, pour dire que la limite vérifie $f(\\ell) = \\ell$." },
-      { ok: false, t: `Toute suite ${th[0]} et ${th[2]} est convergente. Ici $(u_n)$ est ${th[0]} et ${th[4]}.`, m: `Une suite ${th[0]} est déjà ${th[2]} par son premier terme : cela ne l’empêche pas de tendre vers l’infini. C’est ${inc ? "la majoration" : "la minoration"} par une constante qui fait converger.` },
+      { ok: false, t: `Toute suite ${th[0]} et ${th[2]} est convergente. Ici $(u_n)$ est ${th[0]} (question 2) et ${th[4]} (question 1).`, m: `Ce théorème est faux : une suite ${th[0]} et ${th[2]} par son premier terme peut tendre vers l’infini. C’est ${cote} par une constante qui fait converger.` },
+      { ok: false, t: `Toute suite ${th[0]} et ${th[1]} est convergente. Ici $(u_n)$ est ${th[0]} (question 2) et ${th[4]} (question 1).`, m: `Le théorème est bon, mais tu ne l’appliques pas : « ${th[4]} » ne donne pas la condition. Il faut ${cote} : $(u_n)$ est ${th[3]}.` },
+      { ok: false, t: `Toute suite bornée est convergente. Ici $${nt(m)} \\le u_n \\le ${nt(M)}$ (question 1) et $(u_n)$ est ${th[0]} (question 2).`, m: "Une suite bornée n’est pas forcément convergente : $(-1)^n$ est bornée et n’a pas de limite. Le théorème demande une suite monotone ET une borne du bon côté." },
+      { ok: false, t: `Toute suite $u_{n+1} = f(u_n)$ avec $f$ continue est convergente. Ici $f$ est continue (énoncé) et $(u_n)$ est ${th[0]} (question 2).`, m: "La continuité de $f$ ne suffit pas à faire converger $(u_n)$ : elle servira après, pour dire que la limite vérifie $f(\\ell) = \\ell$." },
     ];
     return [h.melange(q1), h.melange(q2), h.melange(q3)];
   }, [graine, S, m, M, fm, fM, inc]);
@@ -98,7 +101,7 @@ export function ExS2({ graine }: { graine: number }) {
   // le document : l'escalier donné, puis ce que chaque question fermée y dessine
   const [a, b] = [Math.min(U(0), l), Math.max(U(0), l)];
   const suite: Calque[] = [];
-  for (let k = 3; k < 9; k++) for (const g of [0, 1, 2] as const) suite.push(...geste(S, k, g, 3, "pointille", false));
+  for (let k = 3; k < 9; k++) for (const g of [0, 1, 2] as const) suite.push(...geste(S, k, g, 3, "pointille", false, 84));
   const carre: Calque[] = [
     { type: "trait", de: 1, a: [m, m], b: [m, M] },
     { type: "trait", de: 1, a: [m, M], b: [M, M] },
@@ -120,15 +123,14 @@ export function ExS2({ graine }: { graine: number }) {
   return (
     <Disposition
       exo="s2"
-      donnees={{ u: S.u.slice(0, 5).join(","), d: S.D, u0: S.u[0], l: S.l, m: S.m, M: S.M, croissante: String(S.croissante) }}
+      donnees={{ bonnes: options.map((o) => o.findIndex((x) => x.ok)).join(","), u: S.u.slice(0, 5).join(","), d: S.D, u0: S.u[0], l: S.l, m: S.m, M: S.M, croissante: String(S.croissante) }}
       kicker={`Exercice 2 · Exercice de type bac · ${nf(total)} points`}
       enonce={enonce}
       aide="Le document reste sous tes yeux : lis l’escalier pour répondre, la correction s’y trace question après question."
       document={
         <DocSuite S={S} legende={`Document : $(\\mathcal C_f)$, $y = x$ et les termes $u_0$ à $u_3$`}>
-          <Calques etape={0} liste={escalierDonne(S, 3)} classe="" />
           {fermees(1) && <Trace f={S.f} de={a} a={b} classe="ex-corr-courbe" />}
-          <Calques etape={nbFermees} liste={[...carre, ...suite, ...limite]} />
+          <Calques etiquettesDessus etape={nbFermees} liste={[...escalierDonne(S, 3), ...carre, ...suite, ...limite]} />
         </DocSuite>
       }
     >

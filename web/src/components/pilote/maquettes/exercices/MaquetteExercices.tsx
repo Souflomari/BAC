@@ -10,6 +10,8 @@ import { Ex2 } from "./Ex2";
 import { Ex3 } from "./Ex3";
 import { ExS1 } from "./suites/ExS1";
 import { ExS2 } from "./suites/ExS2";
+import { ExG1 } from "./genetique/ExG1";
+import { ExG2 } from "./genetique/ExG2";
 
 type Exo = { n: string; titre: string; court: string; rendu: (graine: number) => React.ReactNode };
 
@@ -29,19 +31,26 @@ const NOTIONS: { nom: string; exos: Exo[] }[] = [
       { n: "2", titre: "Exercice de type bac", court: "Type bac", rendu: (g) => <ExS2 key={`s2-${g}`} graine={g} /> },
     ],
   },
+  {
+    nom: "Génétique",
+    exos: [
+      { n: "1", titre: "Remplir l’échiquier de croisement", court: "Échiquier", rendu: (g) => <ExG1 key={`g1-${g}`} graine={g} /> },
+      { n: "2", titre: "Exercice de type bac", court: "Type bac", rendu: (g) => <ExG2 key={`g2-${g}`} graine={g} /> },
+    ],
+  },
 ];
 
 /**
  * « L’exercice se fait sur le document » : une figure collante à gauche (en haut sur téléphone),
- * l’énoncé et les questions qui défilent à côté. Deux notions, une même bibliothèque
+ * l’énoncé et les questions qui défilent à côté. Trois notions, une même bibliothèque
  * (components/pilote/exercices-document). Maquette : rien n’est enregistré.
  */
 export function MaquetteExercices() {
   const pret = useHydrated();
   // ?graine=…&notion=1&exo=1 : rouvrir un tirage précis (contrôles, captures)
   const q = (k: string) => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get(k));
-  const [notion, setNotion] = useState(() => (Number(q("notion")) === 1 ? 1 : 0));
-  const [exo, setExo] = useState(() => (Number(q("notion")) === 1 ? [0, Number(q("exo")) === 1 ? 1 : 0] : [Number(q("exo")) || 0, 0]));
+  const [notion, setNotion] = useState(() => Math.min(NOTIONS.length - 1, Math.max(0, Number(q("notion")) || 0)));
+  const [exo, setExo] = useState(() => NOTIONS.map((nt, i) => (i === (Math.min(NOTIONS.length - 1, Math.max(0, Number(q("notion")) || 0))) ? Math.min(nt.exos.length - 1, Math.max(0, Number(q("exo")) || 0)) : 0)));
   const [graine, setGraine] = useState(() => Number(q("graine")) || GRAINE_DEPART);
 
   if (!pret) {
