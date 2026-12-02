@@ -1,10 +1,10 @@
 "use client";
 
-import { Calques, type Calque } from "../../exercices-document/Calques";
-import { PointSurCourbe, PointSurDroite } from "../../exercices-document/Poignees";
-import { Horizontale, Repere, Trace, useRepere } from "../../exercices-document/Repere";
-import { Txt } from "../../exercices-document/svg";
-import { nf } from "../../exercices-document/maths";
+import { Calques, type Calque } from "../Calques";
+import { PointSurCourbe, PointSurDroite } from "../Poignees";
+import { Horizontale, Repere, Trace, useRepere } from "../Repere";
+import { Txt } from "../svg";
+import { nf } from "../maths";
 import { Tirage1, P63, uC } from "./calculs";
 
 /**

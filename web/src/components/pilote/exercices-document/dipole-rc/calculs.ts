@@ -4,7 +4,7 @@
  * de la leçon (uC, uR, P63, P37) et de calculs ci-dessous.
  */
 import { hasard } from "../../exercices/hasard";
-import { nf, nt, sci } from "../../exercices-document/maths";
+import { nf, nt, sci } from "../maths";
 import { P63, P37, uC, uR } from "../../dipole-rc-outils";
 
 export { P63, P37, uC, uR };

@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { lireNombre } from "../../../exercices/nombre";
-import { hasard } from "../../../exercices/hasard";
-import { rendre } from "../../../exercices/texte";
-import { Calques, type Calque } from "../../../exercices-document/Calques";
-import { PointLibre, PointSurCourbe, PointSurDroite } from "../../../exercices-document/Poignees";
-import { Champ, Choix, Disposition, Question, Questions, useQuestions } from "../../../exercices-document/Question";
-import { nf, nt } from "../../../exercices-document/maths";
+import { lireNombre } from "../../exercices/nombre";
+import { hasard } from "../../exercices/hasard";
+import { rendre } from "../../exercices/texte";
+import { Calques, type Calque } from "../Calques";
+import { PointLibre, PointSurCourbe, PointSurDroite } from "../Poignees";
+import { Champ, Choix, Disposition, Question, Questions, useQuestions } from "../Question";
+import { nf, nt } from "../maths";
 import { DocSuite, geste, termeSurAxe } from "./DocSuite";
 import { tirageSuite } from "./calculsSuites";
 
@@ -140,7 +140,7 @@ export function ExS1({ graine }: { graine: number }) {
     <Disposition
       exo="s1"
       donnees={{ u: S.u.slice(0, 5).join(","), d: S.D, u0: S.u[0], l: S.l, genre: S.genre, tol: S.tol }}
-      kicker="Exercice 1 · Construire les premiers termes"
+      kicker="Sur le document"
       enonce={enonce}
       aide={enTerme ? "Fais glisser le point (souris, doigt ou flèches du clavier), ou clique à l’endroit voulu sur le document." : "Le document reste sous tes yeux : lis la limite dessus."}
       document={

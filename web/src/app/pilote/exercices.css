@@ -26,6 +26,8 @@
 
 /* la colonne de lecture */
 .exos-col { max-width: 46rem; margin: 0 auto; padding: 36px var(--gutter) 64px; }
+/* un exercice sur le document : la figure collante et les questions ont besoin de la largeur de page */
+.exos-col.exos-doc { max-width: 76rem; }
 .exos-kicker { font: 700 0.8125rem/1 var(--font-ui); color: var(--color-signal); margin: 0 0 12px; }
 .exos-h { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.15; margin: 0 0 8px; font-variation-settings: "wdth" 88; }
 .exos-h3 { font-size: 1.125rem; font-weight: 700; margin: 0 0 10px; }

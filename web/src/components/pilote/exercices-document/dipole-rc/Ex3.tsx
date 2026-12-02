@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { hasard } from "../../exercices/hasard";
 import { lireNombre } from "../../exercices/nombre";
 import { Courbe } from "./Courbe";
-import { Champ, Choix, Copie, Disposition, Question, Questions, ptsTexte, useQuestions } from "../../exercices-document/Question";
+import { Champ, Choix, Copie, Disposition, Question, Questions, ptsTexte, useQuestions } from "../Question";
 import { CmicroF, P63, energieMJ, evaluerC, nf, nt, sci, tirageCharge } from "./calculs";
 
 /**
@@ -123,7 +123,7 @@ export function Ex3({ graine }: { graine: number }) {
     <Disposition
       exo="3"
       donnees={{ e: T.E, tau: T.tau, r: T.R, c: T.C, w: W }}
-      kicker={`Exercice 3 · Exercice de type bac · ${nf(total)} points`}
+      kicker={`Sur le document · ${nf(total)} points`}
       enonce={enonce}
       aide="Le repère mobile est un outil de lecture : fais-le glisser sur la courbe, au doigt, à la souris ou avec les flèches."
       document={

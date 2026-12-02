@@ -3,8 +3,8 @@
  * f vient d'une famille (affines contractantes, une homographique simple), u_0 du tirage, et tout le reste
  * (termes, limite, bornes, domaine de la figure, tolérance des gestes) est CALCULÉ ici.
  */
-import { hasard } from "../../../exercices/hasard";
-import { nt, pasAuto } from "../../../exercices-document/maths";
+import { hasard } from "../../exercices/hasard";
+import { nt, pasAuto } from "../maths";
 
 export type Suite = {
   graine: number;

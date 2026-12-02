@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { lireNombre } from "../../../exercices/nombre";
-import { hasard } from "../../../exercices/hasard";
-import { Calques, type Calque } from "../../../exercices-document/Calques";
-import { Trace } from "../../../exercices-document/Repere";
-import { Champ, Choix, Copie, Disposition, Question, Questions, ptsTexte, useQuestions } from "../../../exercices-document/Question";
-import { nf, nt } from "../../../exercices-document/maths";
+import { lireNombre } from "../../exercices/nombre";
+import { hasard } from "../../exercices/hasard";
+import { Calques, type Calque } from "../Calques";
+import { Trace } from "../Repere";
+import { Champ, Choix, Copie, Disposition, Question, Questions, ptsTexte, useQuestions } from "../Question";
+import { nf, nt } from "../maths";
 import { DocSuite, escalierDonne, geste } from "./DocSuite";
 import { tirageSuite } from "./calculsSuites";
 
@@ -124,7 +124,7 @@ export function ExS2({ graine }: { graine: number }) {
     <Disposition
       exo="s2"
       donnees={{ bonnes: options.map((o) => o.findIndex((x) => x.ok)).join(","), u: S.u.slice(0, 5).join(","), d: S.D, u0: S.u[0], l: S.l, m: S.m, M: S.M, croissante: String(S.croissante) }}
-      kicker={`Exercice 2 · Exercice de type bac · ${nf(total)} points`}
+      kicker={`Sur le document · ${nf(total)} points`}
       enonce={enonce}
       aide="Le document reste sous tes yeux : lis l’escalier pour répondre, la correction s’y trace question après question."
       document={

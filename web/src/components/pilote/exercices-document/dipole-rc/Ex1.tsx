@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { lireNombre } from "../../exercices/nombre";
 import { rendre } from "../../exercices/texte";
 import { Courbe } from "./Courbe";
-import { ty } from "../outils";
-import { Champ, CorrectionPas, Disposition, Question, Questions, useQuestions } from "../../exercices-document/Question";
+import { ty } from "../../maquettes/outils";
+import { Champ, CorrectionPas, Disposition, Question, Questions, useQuestions } from "../Question";
 import { CmicroF, P37, P63, evaluerC, nt, sci, tirageCharge, uC } from "./calculs";
 
 /** Exercice 1 — « Lire τ sur la courbe » : repère à 63 %, tangente à l’origine, puis C. */
@@ -79,7 +79,7 @@ export function Ex1({ graine }: { graine: number }) {
     <Disposition
       exo="1"
       donnees={{ e: T.E, tau: T.tau, r: T.R, c: T.C }}
-      kicker="Exercice 1 · Lire τ sur la courbe"
+      kicker="Sur le document"
       enonce={enonce}
       aide={cour === 0 ? "Fais glisser le point le long de la courbe (souris, doigt ou flèches du clavier)." : cour === 1 ? "Fais glisser l’extrémité de la droite le long de u = E." : "Le document reste sous tes yeux pour la dernière question."}
       document={

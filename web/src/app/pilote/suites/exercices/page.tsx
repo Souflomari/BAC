@@ -6,10 +6,11 @@
 
 import type { Metadata } from "next";
 import "../../exercices.css";
+import "@/components/pilote/exercices-document/exercices-document.css";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { LienEvitement } from "@/components/ui/LienEvitement";
 import { ExercicesPilote } from "@/components/pilote/ExercicesPilote";
-import { CATALOGUE } from "@/components/pilote/exercices/catalogue";
+import { idsCapacites } from "@/components/pilote/exercices-document/registre";
 import { libellesLisibles } from "@/lib/referentiel-libelles";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
@@ -22,9 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function ExercicesSuitesPage() {
-  const ids = new Set<string>(
-    (CATALOGUE as Record<string, { capacites: string[] }[]>).suites.flatMap((e) => e.capacites),
-  );
+  const ids = idsCapacites("suites");
   return (
     <div className="flex min-h-screen flex-col bg-surface-base">
       <LienEvitement />

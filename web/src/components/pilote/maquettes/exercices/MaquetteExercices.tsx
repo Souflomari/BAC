@@ -4,12 +4,12 @@ import { useState } from "react";
 import { useHydrated } from "@/lib/useHydrated";
 import { nouvelleGraine } from "../../exercices/hasard";
 import { ty } from "../outils";
-import { GRAINE_DEPART } from "./calculs";
-import { Ex1 } from "./Ex1";
-import { Ex2 } from "./Ex2";
-import { Ex3 } from "./Ex3";
-import { ExS1 } from "./suites/ExS1";
-import { ExS2 } from "./suites/ExS2";
+import { GRAINE_DEPART } from "../../exercices-document/dipole-rc/calculs";
+import { Ex1 } from "../../exercices-document/dipole-rc/Ex1";
+import { Ex2 } from "../../exercices-document/dipole-rc/Ex2";
+import { Ex3 } from "../../exercices-document/dipole-rc/Ex3";
+import { ExS1 } from "../../exercices-document/suites/ExS1";
+import { ExS2 } from "../../exercices-document/suites/ExS2";
 import { ExG1 } from "./genetique/ExG1";
 import { ExG2 } from "./genetique/ExG2";
 

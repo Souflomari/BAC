@@ -312,7 +312,7 @@ for (const nom of PILOTES) {
   const rep = await page.goto(`${BASE}/pilote/${nom}/exercices`, { waitUntil: "networkidle" });
   if (rep && rep.ok()) {
     await page.waitForSelector(".exos-q, .exos-bilan", { timeout: 15000, state: "attached" });
-    const n = await page.$$eval(".exos-suivi .exos-pastille:not(.fin)", (b) => b.length);
+    const n = await page.$$eval(".exos-suivi .exos-pastille:not(.fin):not(.sur-document)", (b) => b.length);
     if (!n) defauts.push(`${nom} : la page d'exercices n'a aucun exercice`);
     // G-01-007 : lien retour vers la leçon dans la barre des exercices
     const lienLecon = await page.$(`.exos-barre a[href="/pilote/${nom}"]`);
@@ -380,6 +380,9 @@ for (const nom of PILOTES) {
       }
       await page.click(".exos-actions .exos-btn:last-child");
     }
+    // les exercices « sur le document » (exercices-document/registre.ts) suivent les exercices générés : ils ont
+    // leur composant, pas de .exos-q ; le dernier « Exercice suivant » y mène, le bilan s'ouvre par sa pastille
+    if (!(await page.$(".exos-bilan"))) await page.click(".exos-pastille.fin");
     const bilan = await page.$(".exos-bilan");
     if (!bilan) defauts.push(`${nom} : le bilan des exercices ne s'affiche pas`);
     console.log(`${nom} : ${n} exercice(s) parcourus`);

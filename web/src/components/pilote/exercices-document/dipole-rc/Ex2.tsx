@@ -3,11 +3,11 @@
 import { useMemo, useState } from "react";
 import { lireNombre } from "../../exercices/nombre";
 import { rendre } from "../../exercices/texte";
-import { ty } from "../outils";
-import { Champ, Question, Questions, Disposition, useQuestions } from "../../exercices-document/Question";
-import { ChoixDeNoeud, type Noeud as NoeudDoc } from "../../exercices-document/Poignees";
-import { Calques, type Calque } from "../../exercices-document/Calques";
-import { Feuille, Txt } from "../../exercices-document/svg";
+import { ty } from "../../maquettes/outils";
+import { Champ, Question, Questions, Disposition, useQuestions } from "../Question";
+import { ChoixDeNoeud, type Noeud as NoeudDoc } from "../Poignees";
+import { Calques, type Calque } from "../Calques";
+import { Feuille, Txt } from "../svg";
 import { Noeud, P63, POTENTIEL, baseTexte, kyTexte, nf, nomDuSignal, nt, tirageOscillo } from "./calculs";
 
 /**
@@ -130,7 +130,7 @@ export function Ex2({ graine }: { graine: number }) {
     <Disposition
       exo="2"
       donnees={{ e: T.E, tau: T.tau, base: T.base, ky: T.ky, taudiv: T.tauDiv }}
-      kicker="Exercice 2 · Brancher l’oscilloscope"
+      kicker="Sur le document"
       enonce={enonce}
       aide={!branchementFerme ? "Clique sur un nœud (ou active-le au clavier) pour poser la pince, ou utilise les boutons de la question." : "Le branchement est fixé : lis l’écran pour la question suivante."}
       document={

@@ -12,6 +12,11 @@
  *
  * Rien n'est encore enregistré (le modèle apprenant viendra après la
  * validation du format).
+ *
+ * À la suite des exercices générés, la leçon peut déclarer des exercices « sur le
+ * document » (exercices-document/registre.ts) : ils s'ouvrent dans la même barre de
+ * navigation, avec leur propre composant. Ils ne sont ni journalisés ni comptés au
+ * bilan : leur état vit dans le composant, qui n'expose rien.
  */
 
 import { journal } from "@/lib/journal";
@@ -21,6 +26,7 @@ import { useHydrated } from "@/lib/useHydrated";
 import { CATALOGUE, SEANCES } from "./exercices/catalogue";
 import { hasard, nouvelleGraine } from "./exercices/hasard";
 import { NIVEAUX, normaliser } from "./exercices/modele";
+import { REGISTRE_DOCUMENT, type ExerciceDocument } from "./exercices-document/registre";
 import { lireNombre, proche } from "./exercices/nombre";
 import { formule, rendre, typo } from "./exercices/texte";
 
@@ -84,13 +90,29 @@ export function ExercicesPilote({
   const pret = useHydrated();
   const exercices: Gabarit[] = useMemo(() => (CATALOGUE as Record<string, Gabarit[]>)[nom] ?? [], [nom]);
   const N = exercices.length;
+  const documents: ExerciceDocument[] = useMemo(() => REGISTRE_DOCUMENT[nom] ?? [], [nom]);
+  const D = documents.length;
+  const NT = N + D;
   const [k, setK] = useState(0);
+  // une graine par exercice sur le document (tirée dans le navigateur) ; ceux déjà ouverts restent montés
+  // (cachés) pour que l'élève retrouve sa réponse en revenant
+  const [grainesDoc, setGrainesDoc] = useState<number[]>([]);
+  const [ouverts, setOuverts] = useState<number[]>([]);
   const [etats, setEtats] = useState<EtatEx[]>([]);
 
   // les nombres ne se tirent qu'une fois dans le navigateur (le serveur ne rend pas d'exercice)
   useEffect(() => {
     if (pret && !etats.length) setEtats(exercices.map(() => etatNeuf(nouvelleGraine(), 0)));
   }, [pret, etats.length, exercices]);
+  useEffect(() => {
+    if (pret && D && grainesDoc.length !== D) setGrainesDoc(documents.map(() => nouvelleGraine()));
+  }, [pret, D, documents, grainesDoc.length]);
+
+  const kd = k >= N && k < NT ? k - N : -1;
+  const docCourant = kd >= 0 ? documents[kd] : null;
+  useEffect(() => {
+    if (kd >= 0) setOuverts((o) => (o.includes(kd) ? o : [...o, kd]));
+  }, [kd]);
 
   const ex = k < N ? exercices[k] : null;
   const e = etats[k];
@@ -188,7 +210,7 @@ export function ExercicesPilote({
     }));
   };
 
-  if (!pret || (N > 0 && !etats.length) || (ex && (!tirage || !e || e.q.length !== tirage.questions.length))) {
+  if (!pret || (N > 0 && !etats.length) || grainesDoc.length !== D || (ex && (!tirage || !e || e.q.length !== tirage.questions.length))) {
     return (
       <div className="exos" data-exercices={nom} aria-busy="true">
         <p className="exos-attente">Préparation des exercices…</p>
@@ -222,11 +244,24 @@ export function ExercicesPilote({
             </li>
           );
         })}
+        {documents.map((d, i) => (
+          <li key={d.id} className={i === 0 ? "exos-sep" : undefined} data-seance={i === 0 ? "sur le document" : undefined}>
+            <button
+              type="button"
+              className={`exos-pastille sur-document${N + i === k ? " on" : ""}`}
+              aria-current={N + i === k ? "step" : undefined}
+              aria-label={`Exercice ${N + i + 1} : ${d.titre} — sur le document`}
+              onClick={() => setK(N + i)}
+            >
+              {N + i + 1}
+            </button>
+          </li>
+        ))}
         <li>
           <button
             type="button"
-            className={`exos-pastille fin${k === N ? " on" : ""}`}
-            onClick={() => setK(N)}
+            className={`exos-pastille fin${k === NT ? " on" : ""}`}
+            onClick={() => setK(NT)}
             aria-label="Le bilan"
           >
             ✓
@@ -238,6 +273,49 @@ export function ExercicesPilote({
       </Link>
     </div>
   );
+
+  // les exercices sur le document déjà ouverts : montés, cachés sauf celui qu'on regarde
+  const piles = documents.map((d, i) =>
+    ouverts.includes(i) || i === kd ? (
+      <div key={d.id} hidden={i !== kd}>
+        <d.composant key={grainesDoc[i]} graine={grainesDoc[i]} />
+      </div>
+    ) : null,
+  );
+
+  if (docCourant) {
+    return (
+      <div className="exos" data-exercices={nom}>
+        {barre}
+        <main className="exos-col exos-doc ex-page" data-exercice-document={docCourant.id}>
+          <p className="exos-kicker">
+            Exercice {k + 1} sur {NT} · {NIVEAUX[docCourant.niveau]} · sur le document
+          </p>
+          <h2 className="exos-h">{typo(docCourant.titre)}</h2>
+          <p className="exos-cadre">
+            Au programme :{" "}
+            <span title={docCourant.capacites.join(" · ")}>
+              {libelleCadre(libelles[docCourant.capacites[0]] ?? docCourant.capacites[0])}
+            </span>
+          </p>
+          {piles}
+          <div className="exos-actions">
+            <button
+              type="button"
+              className="exos-btn ghost"
+              onClick={() => setGrainesDoc((g) => g.map((x, i) => (i === kd ? nouvelleGraine() : x)))}
+            >
+              ↻ Nouveaux nombres
+            </button>
+            <span className="exos-graine">tirage n° {grainesDoc[kd]}</span>
+            <button type="button" className="exos-btn" onClick={() => setK(k + 1)}>
+              {k === NT - 1 ? "Voir le bilan →" : "Exercice suivant →"}
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   if (!ex) {
     const vues = etats.flatMap((x) => x.erreurs);
@@ -267,6 +345,11 @@ export function ExercicesPilote({
             {compte.premier} du premier coup, {compte.apres} après une erreur ou un indice, {compte.corrige} avec la
             correction, {compte.nonfait} pas encore faits.
           </p>
+          {D > 0 && (
+            <p className="exos-petit">
+              Les exercices sur le document ne sont pas comptés ici : l’application ne suit pas encore ce que tu y fais.
+            </p>
+          )}
           {vues.length > 0 && (
             <>
               <h3 className="exos-h3">Les erreurs classiques que tu as rencontrées</h3>
@@ -287,6 +370,8 @@ export function ExercicesPilote({
               className="exos-btn"
               onClick={() => {
                 setEtats(exercices.map(() => etatNeuf(nouvelleGraine(), 0)));
+                setGrainesDoc(documents.map(() => nouvelleGraine()));
+                setOuverts([]);
                 setK(0);
               }}
             >
@@ -296,6 +381,7 @@ export function ExercicesPilote({
               ← Revoir la leçon
             </Link>
           </div>
+          {piles}
         </main>
       </div>
     );
@@ -307,7 +393,7 @@ export function ExercicesPilote({
       {barre}
       <main className="exos-col">
         <p className="exos-kicker">
-          Exercice {k + 1} sur {N} · {NIVEAUX[ex.niveau as 1 | 2 | 3]}
+          Exercice {k + 1} sur {NT} · {NIVEAUX[ex.niveau as 1 | 2 | 3]}
         </p>
         {(ex.seance ?? 1) > 1 && (
           <p className="exos-seance">
@@ -453,9 +539,10 @@ export function ExercicesPilote({
           </button>
           <span className="exos-graine">tirage n° {e.graine}</span>
           <button type="button" className="exos-btn" onClick={() => setK(k + 1)}>
-            {k === N - 1 ? "Voir le bilan →" : "Exercice suivant →"}
+            {k === NT - 1 ? "Voir le bilan →" : "Exercice suivant →"}
           </button>
         </div>
+        {piles}
       </main>
     </div>
   );

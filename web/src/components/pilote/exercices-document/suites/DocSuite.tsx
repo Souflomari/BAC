@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Calques, type Calque } from "../../../exercices-document/Calques";
-import { Repere, Trace, useRepere } from "../../../exercices-document/Repere";
-import { Txt } from "../../../exercices-document/svg";
-import { nf } from "../../../exercices-document/maths";
+import { Calques, type Calque } from "../Calques";
+import { Repere, Trace, useRepere } from "../Repere";
+import { Txt } from "../svg";
+import { nf } from "../maths";
 import type { Suite } from "./calculsSuites";
 
 /**
