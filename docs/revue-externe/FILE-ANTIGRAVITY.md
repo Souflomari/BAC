@@ -5,14 +5,19 @@
 > Le genre dit aussi le modèle conseillé : **écrire, planifier, corriger avec le modèle économique ;
 > relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
 
-## Lot 1 — corriger
+> **Mise à jour du 2026-12-03** ([audit](../audits/2026-12-03-audit-processus.md), §5 et §11) : les corrections
+> et les plans sont repris par Claude, pour ne plus attendre un aller-retour. **Ne lance plus les lots 1 et
+> 2.** Le rôle d'Antigravity devient : de longs lots de premières versions (lot 3) à partir de plans
+> approuvés, quand ils seront inscrits ici.
+
+## Lot 1 — corriger (repris par Claude le 2026-12-03 : la ligne 2 et la seconde passe du dosage sont en cours)
 
 | # | Leçon | Branche | Rapport à suivre | État | PR | Bilan |
 |---|---|---|---|---|---|---|
 | 1 | dosage | `antigravity/dosage` | rapport 20, sur la branche `antigravity/relecture-dosage` | fait | 20 | 14 bloquants et 19 à corriger du rapport 20 repris + 3 points au balayage ; contrôles, parcours (desktop/mobile) et batterie verte (`next build` laissé à la CI). |
 | 2 | acides-bases | `antigravity/acides-bases` | rapport 21, sur la branche `antigravity/relecture-acides-bases` (PR 22) | à faire | 19 | Rapport 21 livré sur `antigravity/relecture-acides-bases` (PR 22, relue sous `next dev` en mouvement réel) : 9 bloquants, 11 à corriger, 4 à discuter (24 constats). |
 
-## Lot 2 — planifier
+## Lot 2 — planifier (repris par Claude le 2026-12-03)
 
 Format allégé (30 à 35 étapes, 6 gabarits, scènes réutilisées). Un plan par ligne, dans `docs/refonte/specs/`.
 **Ordre refait le 2026-11-30 d'après la carte sourcée [`docs/refonte/10-premier-semestre.md`](../refonte/10-premier-semestre.md)** :
