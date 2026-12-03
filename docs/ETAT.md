@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-11-30.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-03.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -87,6 +87,13 @@ critique.
   l'oscilloscope, type bac), suites (construire l'escalier, type bac), génétique (échiquier, type bac sur un
   test-cross). Bibliothèque partagée dans `web/src/components/pilote/exercices-document/`. Rien n'est encore
   branché sur les pages d'exercices des leçons ; les exercices générés actuels restent la base.
+- **Audit et chaîne v2 (2026-12-03)** : [audit du processus](audits/2026-12-03-audit-processus.md), puis
+  [ADR 0049](decisions/0049-chaine-v2-modeles-ouverture.md). Le périmètre du lancement fait 39 leçons, 12
+  sont en ligne ; ouverture discrète visée vers le 20 décembre sur 17. Les corrections d'acides-bases et du
+  dosage et les plans sont repris ici. Nouveaux : deux skills du métier, trois agents (relecteur dans le
+  navigateur, correcteur, candidat aveugle), deux chaînes enregistrées, un garde sur `git push`, des outils
+  d'appel à Gemini (solveur indépendant, critique de plan). **Le chemin critique reste la séance de
+  production, qui attend le propriétaire.**
 - **Reste, dans l'ordre** : brancher l'exercice de type bac sur la page d'exercices d'une leçon ; corriger acides et bases, seconde passe du dosage, puis fusion des deux ;
   plans des six leçons de la file ; conception de la collecte anonyme et séance supervisée de production ;
   maquette des exercices refaits sur une notion.
