@@ -5,19 +5,41 @@
 > Le genre dit aussi le modèle conseillé : **écrire, planifier, corriger avec le modèle économique ;
 > relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
 
-> **Mise à jour du 2026-12-03** ([audit](../audits/2026-12-03-audit-processus.md), §5 et §11) : les corrections
-> et les plans sont repris par Claude, pour ne plus attendre un aller-retour. **Ne lance plus les lots 1 et
-> 2.** Le rôle d'Antigravity devient : de longs lots de premières versions (lot 3) à partir de plans
-> approuvés, quand ils seront inscrits ici.
+> **Mise à jour du 2026-12-03** ([ADR 0049](../decisions/0049-chaine-v2-modeles-ouverture.md)). **Le travail
+> d'Antigravity est le lot 6** : avec Neon, mener dix notions du plan à la PR, d'une traite. Les lots 1 à 5
+> sont fermés : la correction d'acides-bases, la seconde passe du dosage et les plans du RLC libre et de la
+> génétique humaine sont en cours chez Claude ; ne les reprends pas.
 
-## Lot 1 — corriger (repris par Claude le 2026-12-03 : la ligne 2 et la seconde passe du dosage sont en cours)
+## Lot 6 — leçons complètes (flux [`lecon-complete`](../../.agents/workflows/lecon-complete.md), modèle : Neon)
+
+Une ligne = un plan et une leçon, sur une branche `antigravity/<route>` créée depuis
+`claude/vibrant-fermi-v1lxj5` à jour, une PR brouillon. Ordre : ce qui arrive en classe d'ici fin janvier,
+puis les chapitres déjà vus, par poids à l'examen ([carte](../refonte/10-premier-semestre.md), §4). Chaque
+leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour vers Antigravity.
+
+| # | Notion | Route | Fiche de la bible | Filières | État | PR | Bilan |
+|---|---|---|---|---|---|---|---|
+| 1 | `pc/ondes-em-modulation` (ondes électromagnétiques, modulation d'amplitude) | `modulation` | physique E5 | PC, SM | à faire | | |
+| 2 | `pc/lois-de-newton` | `lois-de-newton` | physique M1 | PC, SM, SVT | à faire | | |
+| 3 | `pc/evolution-spontanee` | `evolution-spontanee` | chimie C7 | PC, SM, SVT | à faire | | |
+| 4 | `maths/nombres-complexes-2` (forme trigonométrique, transformations) | `complexes-2` | maths B2 | PC, SVT, SM | à faire | | |
+| 5 | `maths/equations-differentielles` | `equations-differentielles` | maths A8 | SM, puis PC et SVT | à faire | | |
+| 6 | RLC série en régime forcé (aucun dossier de contenu : partir de la fiche et du cadre `pc-sm`) | `rlc-force` | physique E4 | SM | à faire | | |
+| 7 | `maths/derivabilite-etude-fonctions` (dérivation et étude de fonctions) | `derivation` | maths A3, A4 | toutes | à faire | | |
+| 8 | `maths/limites-continuite` | `limites` | maths A2 | toutes | à faire | | |
+| 9 | `pc/transformations-lentes-rapides` et `pc/suivi-temporel-vitesse` (cinétique) | `cinetique` | chimie C1, C2 | toutes | à faire | | |
+| 10 | `pc/ondes-mecaniques-progressives` | `ondes-progressives` | physique O1 | toutes | à faire | | |
+
+Si un chapitre ne tient pas en 35 étapes, il se coupe en deux leçons : ajoute la seconde ici, à faire.
+
+## Lot 1 — corriger (fermé : repris par Claude le 2026-12-03)
 
 | # | Leçon | Branche | Rapport à suivre | État | PR | Bilan |
 |---|---|---|---|---|---|---|
 | 1 | dosage | `antigravity/dosage` | rapport 20, sur la branche `antigravity/relecture-dosage` | fait | 20 | 14 bloquants et 19 à corriger du rapport 20 repris + 3 points au balayage ; contrôles, parcours (desktop/mobile) et batterie verte (`next build` laissé à la CI). |
 | 2 | acides-bases | `antigravity/acides-bases` | rapport 21, sur la branche `antigravity/relecture-acides-bases` (PR 22) | à faire | 19 | Rapport 21 livré sur `antigravity/relecture-acides-bases` (PR 22, relue sous `next dev` en mouvement réel) : 9 bloquants, 11 à corriger, 4 à discuter (24 constats). |
 
-## Lot 2 — planifier (repris par Claude le 2026-12-03)
+## Lot 2 — planifier (fermé : repris par Claude le 2026-12-03)
 
 Format allégé (30 à 35 étapes, 6 gabarits, scènes réutilisées). Un plan par ligne, dans `docs/refonte/specs/`.
 **Ordre refait le 2026-11-30 d'après la carte sourcée [`docs/refonte/10-premier-semestre.md`](../refonte/10-premier-semestre.md)** :
