@@ -32,6 +32,28 @@ leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour ver
 
 Si un chapitre ne tient pas en 35 étapes, il se coupe en deux leçons : ajoute la seconde ici, à faire.
 
+## Lot 7 — vérifier les clés (flux [`verifier-cles`](../../.agents/workflows/verifier-cles.md), modèle : Neon)
+
+Une ligne = une leçon en ligne : Neon résout chaque question sans connaître notre clé (questionnaire exporté par
+`web/scripts/questionnaire.mjs`), un script compare, puis il tranche chaque désaccord en refaisant le calcul. Une
+branche `antigravity/cles-<leçon>`, un rapport `docs/revue-externe/rapports/cles-<leçon>.md`, une PR brouillon
+vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
+
+| # | Leçon | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|
+| 1 | dipole-rc | `antigravity/cles-dipole-rc` | à faire | | |
+| 2 | dipole-rl | `antigravity/cles-dipole-rl` | à faire | | |
+| 3 | radioactivite | `antigravity/cles-radioactivite` | à faire | | |
+| 4 | noyaux | `antigravity/cles-noyaux` | à faire | | |
+| 5 | transformations-non-totales | `antigravity/cles-transformations-non-totales` | à faire | | |
+| 6 | logarithme | `antigravity/cles-logarithme` | à faire | | |
+| 7 | exponentielle | `antigravity/cles-exponentielle` | à faire | | |
+| 8 | suites | `antigravity/cles-suites` | à faire | | |
+| 9 | complexes | `antigravity/cles-complexes` | à faire | | |
+| 10 | expression-genetique | `antigravity/cles-expression-genetique` | à faire | | |
+| 11 | meiose | `antigravity/cles-meiose` | à faire | | |
+| 12 | transmission | `antigravity/cles-transmission` | à faire | | |
+
 ## Lot 1 — corriger (fermé : repris par Claude le 2026-12-03)
 
 | # | Leçon | Branche | Rapport à suivre | État | PR | Bilan |

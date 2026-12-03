@@ -5,7 +5,7 @@ description: Traiter d'affilée, sans s'arrêter, toutes les lignes ouvertes de 
 # Traiter un lot
 
 Tu travailles longtemps et seul. La file est [`docs/revue-externe/FILE-ANTIGRAVITY.md`](../../docs/revue-externe/FILE-ANTIGRAVITY.md).
-On te dit quel **genre** de lignes traiter (`lecon-complete`, `corriger`, `planifier`, `ecrire` ou `relire`) ;
+On te dit quel **genre** de lignes traiter (`lecon-complete`, `corriger`, `planifier`, `ecrire`, `relire` ou `verifier-cles`) ;
 tu les prends dans l'ordre de la file, l'une après l'autre, jusqu'à la dernière ou jusqu'à la fin de ton
 quota. À chaque nouveau lancement, tu reprends à la première ligne « à faire » : personne ne te redit où tu en étais.
 
@@ -15,7 +15,7 @@ Pour chaque ligne du genre demandé dont l'état est « à faire » :
 
 1. Mets-toi sur la branche indiquée (crée-la depuis `claude/vibrant-fermi-v1lxj5` à jour si elle n'existe pas).
 2. Applique le flux de la ligne ([`lecon-complete`](lecon-complete.md), [`planifier-lecon`](planifier-lecon.md), [`ecrire-lecon`](ecrire-lecon.md),
-   [`relire-lecon`](relire-lecon.md), [`corriger-lecon`](corriger-lecon.md)) en entier.
+   [`relire-lecon`](relire-lecon.md), [`corriger-lecon`](corriger-lecon.md), [`verifier-cles`](verifier-cles.md)) en entier.
 3. Pousse, ouvre ou mets à jour la PR brouillon vers `claude/vibrant-fermi-v1lxj5`.
 4. Sur la branche `antigravity/file`, mets la ligne à jour dans la file : état, numéro de PR, une phrase
    de bilan (pour une relecture : le décompte). Pousse. **C'est ce qui permet de reprendre après une coupure.**

@@ -21,9 +21,9 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 import { demander, bilan, BudgetAtteint, AucunModele, chaine } from "./gemini.mjs";
-import { chargerEtapes, questionDe, texteEtape, brut, WEB, PILOTE } from "./lib/pilote-etapes.mjs";
+import { chargerEtapes, questionDe, texteEtape, brut, WEB } from "./lib/pilote-etapes.mjs";
+import { presenter as presenterAvec, ligneOpts, etapesParPartie, chargerExercices } from "./lib/questions-pilote.mjs";
 
 const args = process.argv.slice(2);
 const val = (nom, def) => { const i = args.indexOf(nom); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : def; };
@@ -36,9 +36,8 @@ const GRAINE = Number(val("--graine", 1 + Math.floor(Math.random() * 1e6)));
 const SANS_LECON = args.includes("--sans-lecon");
 const PARALLELE = Number(process.env.GEMINI_PARALLELE) > 0 ? Number(process.env.GEMINI_PARALLELE) : 2;
 
-const { hasard } = await import(pathToFileURL(path.join(PILOTE, "exercices/hasard.js")).href);
+const { hasard, CATALOGUE, proche, lireNombre, normaliser } = await chargerExercices();
 const rng = hasard(GRAINE);
-const LETTRES = ["A", "B", "C", "D", "E"];
 
 const SYSTEME = `Tu es un candidat expert au baccalauréat marocain (2ème Bac, filières scientifiques, programme officiel, en français) et tu corriges des questions qu'un autre auteur a écrites. Pour CHAQUE question : résous-la toi-même, science et calculs complets (écris le calcul dans « calcul »), sans deviner d'après la forme des options (longueur, précision, ordre). N'utilise que ce que le texte fourni établit avant la question, plus le programme officiel. Si les données manquent (une figure, une courbe ou une valeur que tu ne vois pas dans le texte), si deux options sont défendables ou si aucune n'est juste, mets « ambigu » à vrai et dis pourquoi dans « raison_ambigu » ; tu choisis quand même la réponse la plus probable. « confiance » : « sûr » (tu as fait le calcul et tu es certain), « probable », « incertain ». « justification » : deux lignes au plus. N'invente aucune donnée.`;
 
@@ -67,13 +66,7 @@ function schema(avecNombres) {
   };
 }
 
-/** Mélange les options (ordre tiré au hasard) et rend { affichees:[{lettre,t,ok}], lettreJuste }. */
-function presenter(opts) {
-  const m = rng.melange(opts.map((o) => ({ t: o.t, ok: !!o.ok })));
-  const affichees = m.map((o, i) => ({ ...o, lettre: LETTRES[i] }));
-  return { affichees, lettreJuste: affichees.find((o) => o.ok).lettre };
-}
-const ligneOpts = (aff) => aff.map((o) => `   ${o.lettre}. ${o.t}`).join("\n");
+const presenter = (opts) => presenterAvec(rng, opts);
 
 const items = []; // toutes les questions posées, avec leur clé (jamais envoyée)
 const requetes = []; // { titre, texte, schema, items:[...] }
@@ -84,8 +77,7 @@ if (!SANS_LECON) {
   etapes = await chargerEtapes(PILOTE_NOM);
   const { BEATS, STEPS } = etapes;
   let nq = 0;
-  const parBeat = new Map();
-  STEPS.forEach((st, i) => { (parBeat.get(st.beat ?? 0) || parBeat.set(st.beat ?? 0, []).get(st.beat ?? 0)).push([st, i]); });
+  const parBeat = etapesParPartie(STEPS);
   for (const [beat, liste] of parBeat) {
     const dernier = liste.reduce((d, [st], k) => (questionDe(st) ? k : d), -1);
     if (dernier < 0) continue;
@@ -112,11 +104,6 @@ if (!SANS_LECON) {
 }
 
 /* ----------------------------- les exercices ----------------------------- */
-const { CATALOGUE } = await import(pathToFileURL(path.join(PILOTE, "exercices/catalogue.js")).href);
-const { proche } = await import(pathToFileURL(path.join(PILOTE, "exercices/nombre.js")).href);
-const { lireNombre } = await import(pathToFileURL(path.join(PILOTE, "exercices/nombre.js")).href);
-const { normaliser } = await import(pathToFileURL(path.join(PILOTE, "exercices/modele.js")).href);
-
 const exo = (CATALOGUE[PILOTE_NOM] || []);
 if (NB_EX > 0) {
   for (const ex of exo) {

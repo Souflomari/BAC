@@ -68,4 +68,6 @@ regard d'une autre famille de modèles passe par Antigravity lui-même, avec Neo
 | [`relire-lecon`](.agents/workflows/relire-lecon.md) | relire une leçon livrée, sans la modifier |
 | [`corriger-lecon`](.agents/workflows/corriger-lecon.md) | corriger une leçon d'après sa relecture |
 | [`planifier-lecon`](.agents/workflows/planifier-lecon.md) | écrire le plan d'une leçon (format allégé) |
+| [`lecon-complete`](.agents/workflows/lecon-complete.md) | mener une notion du plan à la PR d'une traite |
+| [`verifier-cles`](.agents/workflows/verifier-cles.md) | résoudre sans notre clé les questions d'une leçon, comparer, et trancher les désaccords (second regard sur les « bonnes réponses ») |
 | [`lot`](.agents/workflows/lot.md) | traiter d'affilée, sans s'arrêter, les lignes de la file [`docs/revue-externe/FILE-ANTIGRAVITY.md`](docs/revue-externe/FILE-ANTIGRAVITY.md) |
