@@ -19,7 +19,7 @@
  * type, properties, required, enum, items…). Forme vérifiée sur l'API le 3 décembre 2026 (la page de documentation n'a pas pu
  * être lue depuis le conteneur) ; si l'API la change, c'est ici et nulle part ailleurs.
  *
- * Dépense : chaque appel est inscrit dans scripts/.gemini-journal.jsonl (ignoré par git : date, script, modèle, jetons, coût
+ * Dépense : chaque appel est inscrit dans un journal local, à côté de ce script (constante JOURNAL, ignoré par git : date, script, modèle, jetons, coût
  * estimé ; JAMAIS le texte envoyé ni la clé). Plafond par exécution : GEMINI_BUDGET_USD (défaut 2). Quand il est atteint,
  * `demander` lève BudgetAtteint et le script rend ce qu'il a, en le disant. Le coût est une ESTIMATION d'après
  * scripts/gemini-prix.json (prix rapportés, à revérifier).
