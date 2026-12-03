@@ -133,7 +133,19 @@ async function exporter() {
 
   mkdirSync(path.join(dossier, "ne-pas-lire"), { recursive: true });
   if (figures.length) mkdirSync(path.join(dossier, "figures"), { recursive: true });
-  for (const [f, svg] of figures) writeFileSync(path.join(dossier, f), svg.includes("xmlns") || !/^\s*<svg/.test(svg) ? svg : svg.replace(/^\s*<svg/, '<svg xmlns="http://www.w3.org/2000/svg"'));
+  // Hors de la page, les figures n'ont plus les variables de couleur du site : sans elles, les traits
+  // (axes, courbes) ne se dessinent pas. On les pose dans la figure elle-même, sur fond blanc.
+  const teinte = (nom) =>
+    /text-primary/.test(nom) ? "black" : /text-secondary/.test(nom) ? "dimgray" : /text-/.test(nom) ? "gray"
+    : /signal/.test(nom) ? "firebrick" : /border/.test(nom) ? "silver" : /surface-base/.test(nom) ? "white"
+    : /surface/.test(nom) ? "whitesmoke" : "gray";
+  const autonome = (svg) => {
+    const s = svg.includes("xmlns") || !/^\s*<svg/.test(svg) ? svg : svg.replace(/^\s*<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    const noms = [...new Set(s.match(/--[a-z0-9-]+/g) || [])];
+    const style = `<style>svg{background:white;${noms.map((n) => `${n}:${teinte(n)}`).join(";")}}</style>`;
+    return s.replace(/^(\s*<svg[^>]*>)/, `$1${style}`);
+  };
+  for (const [f, svg] of figures) writeFileSync(path.join(dossier, f), autonome(svg));
   writeFileSync(path.join(dossier, `${NOM}-questionnaire.md`), md.join("\n"));
   writeFileSync(path.join(dossier, `${NOM}-reponses.json`), JSON.stringify(reponses, null, 2) + "\n");
   writeFileSync(path.join(dossier, "ne-pas-lire", `${NOM}-cle.json`), JSON.stringify({ pilote: NOM, graine: GRAINE, exercices_par_gabarit: NB_EX, cle }, null, 2) + "\n");

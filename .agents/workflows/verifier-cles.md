@@ -45,7 +45,10 @@ Lis `<nom>-questionnaire.md` dans l'ordre. Pour chaque question :
    la lecture) et lis la scène, la figure, la courbe. Pour un exercice, la page des exercices tire d'autres
    nombres à chaque ouverture : **ne rouvre pas le tirage, utilise le fichier de `figures/` indiqué** (un
    SVG, à ouvrir dans le navigateur) et les nombres de l'énoncé du questionnaire.
-3. N'invente aucune donnée. Si une donnée manque, si deux options se défendent ou si aucune n'est juste :
+3. Réponds à chaque question **avant** de lire l'étape suivante : le texte qui suit une question peut en
+   annoncer la réponse (l'élève, lui, le lit après avoir répondu). Si tu as lu plus loin, résous quand même
+   par le calcul et dis-le dans `justification`.
+4. N'invente aucune donnée. Si une donnée manque, si deux options se défendent ou si aucune n'est juste :
    `ambigu` à vrai, et la raison. Choisis tout de même la réponse la plus probable.
 
 ## 4. Remplir `<nom>-reponses.json`
