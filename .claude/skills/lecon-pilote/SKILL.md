@@ -68,18 +68,6 @@ node scripts/typo-francaise.mjs --porte /pilote/<nom>
 Un libellé d'option changé : régénère le catalogue
 (`node --experimental-strip-types scripts/apprentissage-gen/gen.mjs <nom>`).
 
-### Le second avis d'une autre famille (Gemini)
-
-```
-node scripts/gemini-plan.mjs docs/refonte/specs/<nom>.md          # avant d'écrire : le plan, question par question
-node scripts/gemini-cle.mjs --pilote <nom> [--exercices 3]        # après : un solveur indépendant, sans notre clé
-node scripts/gemini-relecture.mjs <nom>                           # après : relecture du texte (pas de l'écran)
-```
-
-Un **désaccord n'est pas une preuve** : refais le calcul toi-même, puis dis dans ton rapport « la clé a tort », « le modèle a tort » ou
-« la question est ambiguë » (et corrige la question si elle l'est). Le modèle ne voit ni scène ni figure. Zéro désaccord ne prouve
-rien sur ce qu'il n'a pas vu. Plafond de dépense par exécution : `GEMINI_BUDGET_USD` (défaut 2 $) ; rapports dans `web/.gemini-rapports/` (non suivi).
-
 ## 5. Regarder
 
 Les contrôles ne voient pas la pédagogie. Pour chaque étape à question que tu as écrite ou touchée : une
