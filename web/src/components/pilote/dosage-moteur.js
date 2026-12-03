@@ -3,7 +3,7 @@
 /**
  * Leçon « Le dosage acido-basique », V3 (plan : docs/refonte/specs/dosage-acido-basique.md).
  *
- * Onze parties, 48 étapes (sans la partie optionnelle de conductimétrie) : ce qu'il faut savoir (sautable),
+ * Onze parties, 49 étapes (sans la partie optionnelle de conductimétrie) : ce qu'il faut savoir (sautable),
  * l'énigme (une goutte fait virer tout le bécher), la réaction du dosage (équation, K, τ ≈ 1, montage),
  * dans le bécher (jeton par jeton, équivalence, C_A), la courbe pH = f(V_B) et base faible, repérer
  * l'équivalence (rappel, tangentes, dérivée, demi-équivalence, rapport, pourcentage), l'indicateur coloré,
@@ -46,7 +46,10 @@ return monterLecon(root, (ctx) => {
   const totV = fr(TOT.V, 1), totPh = fr(TOT.pH, 2), totXm = sciH(TOT.xmax, 1), totHo = sciH(TOT.nHO, 1), totFx = sciH(TOT.fauxEau, 1), totRap = sciH(TOT.rapport, 1);
   const tabV = fr(TAB_AV.V, 1), tabN0 = sciH(TAB_AV.n0, 1), tabNB = sciH(TAB_AV.nB, 1), tabNAH = sciH(TAB_AV.nAH, 1);
   const tabJV = fr(TAB_AV.jetVerses, 0), tabJR = fr(TAB_AV.jetRestants, 0);
-  const caInvS = fr(CA_STEP.fauxInv, 2), caCbS = fr(CA_STEP.fauxCB, 2);
+  const caInvS = sciH(CA_STEP.fauxInv, 1), caCbS = sciH(CA_STEP.fauxCB, 1);
+  const jt = (n) => `${fr(n, 0)} jeton${n >= 2 ? "s" : ""}`;
+  const dec3 = (x) => fr(x, Math.max(0, 2 - Math.floor(Math.log10(x)))); // trois chiffres significatifs, écriture décimale
+  const virHelA = fr(VIR_LECON.hel[0], 1), virHelB = fr(VIR_LECON.hel[1], 1), virHelMax = fr(Math.ceil(VIR_LECON.hel[1]), 0);
   const demiV = fr(DEMI.V, 1), demiFx = fr(DEMI.fauxMoitie, 1);
   const pcV = fr(POURCENT.V, 1), pcRap = fr(POURCENT.rap, 0), pcTot = fr(POURCENT.partsTot, 0), pcA = fr(POURCENT.pctA, 0), pcB = fr(POURCENT.pctB, 0);
   const indPhMin = fr(IND.phenolphtaleine.min, 1), indPhMax = fr(IND.phenolphtaleine.max, 0);
@@ -58,7 +61,7 @@ return monterLecon(root, (ctx) => {
   const indH18 = `${fr(IND.helianthine18.min, 0)}–${fr(IND.helianthine18.max, 1)}`;
   const virHel = `${fr(VIR_LECON.hel[0], 1)} à ${fr(VIR_LECON.hel[1], 1)} mL`;
   const virRm = `${fr(VIR_LECON.rm[0], 1)} à ${fr(VIR_LECON.rm[1], 1)} mL`;
-  const retV = fr(RET_V.V, 1), retCa = sciH(RET_V.CA, 1), retInv = fr(RET_V.fauxInv, 2);
+  const retV = fr(RET_V.V, 1), retCa = sciH(RET_V.CA, 1), retInv = sciH(RET_V.fauxInv, 1);
   // sujets
   const s18Va = fr(S18.VA, 0), s18Cb = sciH(S18.CB, 0), s18Ve = fr(S18.VE, 1), s18Ve2 = fr(S18.VE2, 1), s18Phe = fr(S18.pHE, 1);
   const s18Ca = sciH(S18.CA, 1), s18Inv = sciH(S18.fauxInv, 1), s18Pka = fr(S18.pKA, 1);
@@ -72,9 +75,10 @@ return monterLecon(root, (ctx) => {
   const s24m = fr(S24.mRest, 2), s24FxP = fr(S24.fauxPrise, 3), s24Ann = fr(S24.mAnnonce, 2);
   const s24B = S24.bareme.map((b) => fr(b, b % 0.5 === 0 ? 1 : 2));
   const s25Dil = fr(S25.dil, 0), s25Ca = sciH(S25.CA, 1), s25C0 = fr(S25.C0, 2), s25FxD = sciH(S25.fauxDilDiv, 1);
-  const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 0), s25DivM = fr(S25.fauxDivM, 3);
+  const s25C0D = dec3(S25.C0), s25FxDD = dec3(S25.fauxDilDiv), s25CaD = dec3(S25.CA);
+  const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 0), s25DivM = dec3(S25.fauxDivM), s25MsurC = dec3(S25.M / S25.C0), s25CmD = dec3(S25.Cm), s25Ecart = fr(S25.ecartRel, 2);
   const s25Va = fr(S25.VA, 1), s25Ve = fr(S25.VBE, 1), s25Xm = sciH(S25.xmax, 1), s25Ceq = sciH(S25.Ceq, 1);
-  const s25FxVa = sciH(S25.fauxVA, 1), s25FxVb = fr(S25.fauxVBE, 2);
+  const s25FxVa = sciH(S25.fauxVA, 1), s25FxVb = sciH(S25.fauxVBE, 1);
   const s25B13 = fr(S25.baremeQ13, 2), s25B14 = fr(S25.baremeQ14, 2), s25B16 = fr(S25.baremeQ16, 2);
 
   /* ---------- les pièges du bilan (scène `quiz`) ---------- */
@@ -106,11 +110,12 @@ return monterLecon(root, (ctx) => {
     "Q_r,éq": "<i>Q</i><sub>r,éq</sub>", "τ": "<i>τ</i>", "K": "<i>K</i>", "M": "<i>M</i>", "m": "<i>m</i>", "n": "<i>n</i>", "C": "<i>C</i>", "V": "<i>V</i>",
   };
   const IXRE = /(^|[^\p{L}\p{N}_])(K|M|m|n|C|V)(?![\p{L}\p{N}_’'])|x_max|x_f|C_eq|C_A|C_B|C_0|C_a|V_BE|V_bE|V_SA|V_A|V_B|V_E|V_a|V_b|S_A|S_a|S_0|pH_E|pK_A|K_A|K_e|Q_r,éq|τ/gu;
+  const conv = (p) => p.replace(IXRE, (m, pre, lettre) => (lettre ? pre + IX[lettre] : IX[m] || m));
   const ix = (s) => (typeof s !== "string" ? s : s
-    .replace(/10\^\(([^)]+)\)/g, "10<sup>$1</sup>")
+    .replace(/10\^\(([^)]+)\)/g, (m, a) => `10<sup>${conv(a)}</sup>`) // l'exposant porte aussi ses indices (10^(pH_E − pK_A))
     .replace(/10\^([0-9,−-]+)/g, "10<sup>$1</sup>")
     .split(/(vitamine C|<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<[^>]+>|\[\[[^\]]*\]\])/)
-    .map((p, i) => (i % 2 ? p : p.replace(IXRE, (m, pre, lettre) => (lettre ? pre + IX[lettre] : IX[m] || m))))
+    .map((p, i) => (i % 2 ? p : conv(p)))
     .join(""));
 
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
@@ -124,7 +129,7 @@ return monterLecon(root, (ctx) => {
   });
 
   /* états complets de chaque scène */
-  const DO = (o) => ({ jeu: "enigme", V: V_AV_G, ind: 1, jet: 0, phm: 0, cv: 0, lab: 0, zoom: 0, pe: 0, p7: 0, ghost: -1, ch: "", cas: "s25", rv: 0, hl: 0, eqc: 0, reac: 1, sub: "", ...o });
+  const DO = (o) => ({ jeu: "enigme", V: V_AV_G, ind: 1, jet: 0, phm: 0, cv: 0, lab: 0, zoom: 0, pe: 0, p7: 0, ghost: -1, ch: "", cas: "s25", rv: 0, hl: 0, eqc: 0, reac: 1, dec: 2, sub: "", ...o });
   const PV = (o) => ({ jeu: "lecon", curve: 1, tg: 0, med: 0, pe: 0, der: 0, demi: 0, lect: 0, bandeMin: 0, bandeMax: 0, bandePos: 0, bandeShow: 1, bandeLab: "", p7: 0, ptV: -1, curV: -1, rv: 0, axeMode: "predom", sub: "", ...o });
   const TB = (o) => ({ mode: "avant", cases: 12, rv: 0, fx: -1, sub: "", ...o });
 
@@ -147,14 +152,14 @@ return monterLecon(root, (ctx) => {
     ][j];
   }
 
-  /* ---------- les 11 parties (48 étapes) ---------- */
+  /* ---------- les 11 parties (49 étapes) ---------- */
   const BEATS = [
     { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
     { name: "La réaction du dosage", court: "Réaction" },
     { name: "Dans le bécher", court: "Bécher" },
     { name: "La courbe", court: "Courbe" },
-    { name: "Repérer l’équivalence", court: "Repérer" },
+    { name: "Lire la courbe", court: "Lire" },
     { name: "L’indicateur coloré", court: "Virage" },
     { name: "Exploiter le résultat", court: "Exploiter" },
     { name: "Retour à l’énigme", court: "Retour" },
@@ -176,7 +181,7 @@ return monterLecon(root, (ctx) => {
         apres: saut("sav-test", "goutte", "Je le sais : passer à l’énigme", "La suite te le rappelle."),
       } },
     { cle: "sav-rappel", beat: 0, scene: "phv", set: PV({ jeu: "axe", axeMode: "predom", rv: 1 }),
-      text: ["Trois rappels utiles pour la suite.", `n = C·V avec V en litres ; [H₃O⁺] = 10^(−pH) et [H₃O⁺][HO⁻] = K_e = 10^(−${PKE}) à 25 °C.`, "Pour pH < pK_A l’acide prédomine, pour pH > pK_A la base prédomine. Si besoin, revois la leçon sur le logarithme."],
+      text: ["Trois rappels utiles pour la suite.", `n = C·V avec V en litres ; [H₃O⁺] = 10^(−pH) et [H₃O⁺][HO⁻] = K_e = 10^(−${PKE}) à 25 °C.`, "Pour pH &lt; pK_A l’acide prédomine, pour pH &gt; pK_A la base prédomine. Si besoin, revois la leçon sur le logarithme."],
       tex: [[tx`n=C\,V\qquad [\mathrm{H_3O^+}][\mathrm{HO^-}]=K_e=10^{-${PKE}}`, `n = C V ; [H₃O⁺][HO⁻] = K_e = 10⁻¹⁴`]] },
 
     /* ===== 1. L'énigme (3 étapes) ===== */
@@ -201,7 +206,7 @@ return monterLecon(root, (ctx) => {
         ]),
       } },
     { cle: "question", beat: 1, scene: "dosage", set: DO({ jeu: "enigme", V: V_AP_G, ind: 1, phm: 0, ghost: 1 }),
-      text: [{ t: `Une fraction de millilitre (${dvSaut} mL) fait basculer ce que ${combV1} mL n’avaient pas touché. Pourquoi ?`, fort: true }, "Et pourquoi ce volume dit-il combien d’acide il y avait dans le bécher ?"] },
+      text: [{ t: `Une fraction de millilitre (${dvSaut} mL) fait basculer ce que ${vAvG} mL n’avaient pas touché. Pourquoi ?`, fort: true }, "Et pourquoi ce volume dit-il combien d’acide il y avait dans le bécher ?"] },
 
     /* ===== 2. La réaction du dosage (4 étapes) ===== */
     { cle: "equation", beat: 2, scene: "dosage", set: DO({ jeu: "enigme", V: V_AV_G, ind: 1, phm: 0, ghost: -1, sub: "la réaction dans le bécher" }), sujet: "l’équation de la réaction de dosage",
@@ -263,9 +268,9 @@ return monterLecon(root, (ctx) => {
       text: [`Un jeton représente ${sciH(JETON_MOL, 1)} mol : le bécher contient ${N_JETONS} jetons CH₃COOH au départ.`, `On verse ${tabV} mL de soude, soit ${tabJV} jetons HO⁻. Combien de jetons HO⁻ libres reste-t-il dans le bécher ?`],
       verifie: {
         ...VF([
-          ["aucun : chacun a réagi avec un CH₃COOH", true, "Oui : la réaction est totale, chaque HO⁻ prend un proton à un CH₃COOH et forme un CH₃COO⁻."],
-          ["quatre : la réaction attend l’équivalence", false, "La réaction n’attend pas l’équivalence : elle est totale dès la première goutte.", "La réaction de dosage a-t-elle lieu à chaque goutte ou seulement à l’équivalence ?"],
-          ["deux : la moitié seulement a réagi", false, "Tu as appliqué un taux de 0,5. La réaction de dosage est totale : τ ≈ 1.", "Que vaut τ pour la réaction de dosage ?"],
+          [`${jt(0)} : chacun a réagi avec un CH₃COOH`, true, "Oui : la réaction est totale, chaque HO⁻ prend un proton à un CH₃COOH et forme un CH₃COO⁻."],
+          [`${jt(tabJV)} : aucun n’a encore réagi`, false, "La réaction n’attend pas l’équivalence : elle est totale dès la première goutte.", "La réaction de dosage a-t-elle lieu à chaque goutte ou seulement à l’équivalence ?"],
+          [`${jt(tabJV / 2)} : la moitié seulement a réagi`, false, "Tu as supposé que la moitié seulement des HO⁻ réagit. La réaction de dosage est totale : τ ≈ 1.", "Que vaut τ pour la réaction de dosage ?"],
         ]),
         reveal: [{ p: { reac: 1 }, d: 900 }],
         apres: { html: "<p>Avant l’équivalence, HO⁻ est le [[limitant|réactif limitant]].</p>" },
@@ -286,23 +291,22 @@ return monterLecon(root, (ctx) => {
         ]),
       } },
     { cle: "pari-E", beat: 3, scene: "dosage", set: DO({ jeu: "jetons", V: TAB_AV.V }), seq: [{ p: { V: V_LENT_2 }, d: 1200, w: 200 }],
-      text: [`On continue jusqu’à V_B = ${veS} mL : on aura versé autant de HO⁻ qu’il y avait de CH₃COOH au départ.`, "À cet instant, le bécher contiendra…"],
+      text: [`On continue de verser la soude jusqu’à V_B = ${veS} mL.`, "À cet instant, le bécher contiendra…"],
       pari: {
         reveal: [{ p: { V: VE_L }, d: 1400 }],
         ...BET([
-          ["CH₃COOH et HO⁻ à parts égales", "Tu as lu « autant versé » comme « tous deux présents ». Ils ont réagi ensemble : il n’en reste plus."],
-          ["CH₃COO⁻ (et Na⁺), plus d’acide ni de HO⁻", `Oui : les ${N_JETONS} acides ont réagi avec les ${N_JETONS} HO⁻ ; il ne reste que ${N_JETONS} CH₃COO⁻.`, 1],
+          ["CH₃COOH et HO⁻ à parts égales", "Les deux réactifs ne restent pas ensemble : ils réagissent l’un avec l’autre, et il n’en reste plus."],
+          ["CH₃COO⁻ (et Na⁺), plus d’acide ni de HO⁻", `Oui : tout l’acide a réagi, il ne reste que ${N_JETONS} jetons CH₃COO⁻ (et Na⁺).`, 1],
           ["CH₃COOH et CH₃COO⁻, moitié-moitié", `Moitié-moitié, c’est à la demi-équivalence (${demiV} mL). À ${veS} mL, tout l’acide est consommé.`],
         ]),
       } },
-    { cle: "equivalence", beat: 3, scene: "dosage", set: DO({ jeu: "jetons", V: VE_L, eqc: 0 }), sujet: "ce qui est égal à l’équivalence",
-      text: ["Cet état s’appelle l’équivalence : les réactifs ont été mélangés dans les proportions de l’équation, et le réactif limitant change.", "À l’équivalence, ce qui est égal, ce sont…"],
+    { cle: "equivalence", beat: 3, scene: "dosage", set: DO({ jeu: "jetons", V: VE_L, eqc: 0 }), sujet: "la relation à l’équivalence",
+      text: ["Cet état s’appelle l’équivalence : les réactifs ont été mélangés dans les proportions de l’équation, et le réactif limitant change.", "Avec C_A et V_A pour l’acide, C_B et V_E pour la soude versée, l’équivalence se traduit par…"],
       verifie: {
         ...VF([
-          ["les quantités n(AH)₀ et n(HO⁻) versée", true, "Oui : C_A·V_A = C_B·V_E exprime l’égalité des quantités de matière."],
-          ["les volumes V_A et V_E", false, `Tu as égalé les volumes. Ici V_A = ${vaS} mL et V_E = ${veS} mL sont différents.`, "Les volumes V_A et V_E sont-ils égaux dans cette expérience ?"],
-          ["les concentrations C_A et C_B", false, "Tu as égalé les concentrations. Seuls les produits C·V sont égaux.", "Si les quantités C·V sont égales et V_A ≠ V_E, les concentrations sont-elles égales ?"],
-          ["les quantités d’ions H₃O⁺ et HO⁻ (pH = 7)", false, "La définition de l’équivalence ne parle pas du pH. La partie 4 mesure pH_E.", "La définition de l’équivalence mentionne-t-elle le pH ?"],
+          ["C_A·V_A = C_B·V_E", true, "Oui : l’équation est 1 pour 1, donc les quantités de matière n = C·V sont égales."],
+          ["C_A·V_E = C_B·V_A", false, "Tu as croisé les volumes. C_A multiplie V_A, le volume de l’acide, et C_B multiplie V_E, celui de la soude.", "Quel volume contient l’acide, de concentration C_A ?"],
+          ["C_A / V_A = C_B / V_E", false, "Ce sont des quantités de matière qui sont égales, donc des produits C·V et non des quotients.", "Quelle grandeur obtient-on en multipliant C par V ?"],
         ]),
         reveal: [{ p: { eqc: 1 }, d: 800 }],
         apres: {
@@ -335,7 +339,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 4. La courbe (5 étapes) ===== */
-    { cle: "pHE", beat: 4, scene: "dosage", set: DO({ jeu: "courbe", V: VE_L, jet: 1, phm: 0, cv: 0, pe: 0, p7: 0 }),
+    { cle: "pHE", beat: 4, scene: "dosage", set: DO({ jeu: "courbe", V: VE_L, jet: 1, phm: 0, cv: 0, pe: 0, p7: 0, dec: 1 }),
       text: ["On plonge la sonde du pH-mètre. À l’équivalence, le bécher ne contient plus que CH₃COO⁻ (et Na⁺), et l’afficheur est masqué.", "Pour ce dosage, pH_E est…"],
       pari: {
         reveal: [{ p: { phm: 1, pe: 1, p7: 1 }, d: 900 }],
@@ -345,7 +349,7 @@ return monterLecon(root, (ctx) => {
           ["inférieur à 7", `Il n’y a plus d’acide dans le bécher, seulement la base CH₃COO⁻ : pH_E = ${phES} > 7.`],
         ]),
       } },
-    { cle: "allure", beat: 4, scene: "dosage", set: DO({ jeu: "courbe", V: 0, jet: 1, phm: 1, cv: 0 }),
+    { cle: "allure", beat: 4, scene: "dosage", set: DO({ jeu: "courbe", V: 0, jet: 1, phm: 1, cv: 0, dec: 1 }),
       text: [`Au départ (V_B = 0), le pH-mètre indique pH = ${ph0S}.`, `Prédis l’allure de la courbe pH = f(V_B) de 0 à ${vmaxS} mL.`],
       pari: {
         reveal: [{ p: { cv: 1, V: VMAX_L }, d: 2400 }],
@@ -359,7 +363,7 @@ return monterLecon(root, (ctx) => {
       text: [`De ${vL1} à ${vL2} mL, le pH passe seulement de ${ph4S} à ${ph8S}.`, "Pourquoi change-t-il si peu alors qu’on ajoute de la soude ?"],
       verifie: {
         ...VF([
-          ["le bécher contient CH₃COOH et CH₃COO⁻ : le pH suit leur rapport", true, "Oui : tant que les deux formes coexistent, leur rapport varie peu, donc son logarithme aussi."],
+          ["le pH suit le rapport entre CH₃COOH et CH₃COO⁻, qui varie peu", true, "Oui : tant que les deux formes coexistent, leur rapport varie peu, donc son logarithme aussi."],
           [`la soude est trop diluée pour réagir avant ${ve0S} mL`, false, "Chaque HO⁻ versé réagit bien avec un acide : c’est le pH qui évolue lentement.", `Les ions HO⁻ versés entre ${vL1} et ${vL2} mL réagissent-ils ?`],
           ["les ions HO⁻ versés restent libres mais sont trop peu nombreux", false, "Avant l’équivalence, les HO⁻ ne restent pas libres : ils sont consommés par l’acide.", "Avant l’équivalence, quel est le réactif limitant ?"],
         ]),
@@ -369,7 +373,7 @@ return monterLecon(root, (ctx) => {
       text: [`Zoom autour de ${veS} mL : un ajout de ${dvSaut} mL (${vAvG} à ${vApG} mL) fait passer le pH de ${phAvS} à ${phApS}.`, "Pourquoi ce changement soudain ?"],
       verifie: {
         ...VF([
-          ["le dernier acide est consommé : les HO⁻ suivants restent libres", true, `Oui : [HO⁻] bondit de plusieurs puissances de 10, et le pH passe brutalement au-dessus de ${indPhMax}.`],
+          ["le dernier acide est consommé, les HO⁻ suivants restent libres", true, `Oui : [HO⁻] bondit de plusieurs puissances de 10, et le pH passe brutalement au-dessus de ${indPhMax}.`],
           ["l’indicateur change de couleur et fait monter le pH", false, "Tu as pris le signal pour la cause. L’indicateur réagit au saut de pH, il ne le provoque pas.", "Le saut de pH a-t-il lieu même sans indicateur coloré ?"],
           ["cet ajout est plus concentré que les précédents", false, "Toute la soude vient de la même burette : c’est le contenu du bécher qui a changé.", "La concentration de la soude dans la burette change-t-elle au cours du dosage ?"],
         ]),
@@ -398,18 +402,18 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { curve: 1 }, d: 700 }],
       } },
     { cle: "tangentes", beat: 5, scene: "phv", set: PV({ jeu: "lecon", curve: 1, tg: 0, med: 0, pe: 0, rv: 0 }), sujet: "repérer E par les tangentes parallèles",
-      text: ["Pour repérer graphiquement le point d’équivalence E, on utilise la méthode des tangentes parallèles."],
+      text: ["Une méthode graphique, dite des tangentes parallèles, repère un point particulier de la courbe."],
       deriv: [
-        { tex: tx`\text{1. Deux tangentes parallèles}`, alt: "deux tangentes parallèles aux coudes", r: "de part et d’autre du saut, elles encadrent le changement de courbure", p: { tg: 1 } },
-        { tex: tx`\text{2. Leur médiane parallèle}`, alt: "la parallèle à égale distance (médiane)", r: "à égale distance : elle coupe la courbe exactement en E", p: { med: 1, pe: 1 } },
+        { tex: tx`\text{1. Deux tangentes parallèles}`, alt: "deux tangentes parallèles aux coudes", r: "une de chaque côté du saut, chacune touchant la courbe à un coude", p: { tg: 1 } },
+        { tex: tx`\text{2. Leur médiane parallèle}`, alt: "la parallèle à égale distance (médiane)", r: "parallèle aux deux tangentes, à égale distance de chacune", p: { med: 1 } },
       ],
       pari: {
-        label: "Quelles sont les coordonnées du point E ?",
+        label: "La médiane coupe la courbe en un point. Ce point est…",
         reveal: [{ p: { tg: 1, med: 1, pe: 1, rv: 1 }, d: 600 }],
         ...VF([
-          [`(${veS} mL ; ${phES})`, true, `Oui : la médiane coupe la courbe à V_E = ${veS} mL et pH_E = ${phES}.`],
-          [`(${veS} mL ; 7,0)`, false, "Tu as fixé pH_E à 7. pH_E se lit sur la courbe, à l’intersection avec la médiane.", "La médiane coupe-t-elle la courbe à pH = 7 ?"],
-          [`(${demiV} mL ; ${pkaS})`, false, "Tu as lu la demi-équivalence. Le point E est au milieu du saut.", "Où se situe le saut de pH sur l’axe horizontal ?"],
+          ["le point d’équivalence E", true, `Oui : la médiane coupe la courbe en E, d’abscisse V_E = ${veS} mL et d’ordonnée pH_E = ${phES}.`],
+          ["le point de demi-équivalence", false, `Tu as pensé à V_E/2 = ${demiV} mL, où pH = pK_A = ${pkaS}. La médiane coupe la courbe au milieu du saut, en E.`, "La demi-équivalence est-elle au milieu du saut ou bien avant ?"],
+          ["le point où pH = 7", false, "Pour un acide faible dosé par la soude, pH_E > 7 : la médiane ne coupe pas la courbe à pH = 7.", "La médiane coupe-t-elle la courbe à pH = 7 ?"],
         ]),
       } },
     { cle: "derivee", beat: 5, scene: "phv", set: PV({ jeu: "lecon", curve: 1, der: 1, pe: 0, rv: 0 }), sujet: "repérer V_E avec la courbe dérivée",
@@ -448,8 +452,8 @@ return monterLecon(root, (ctx) => {
         label: "En divisant les deux lignes, [AH] / [A⁻] vaut…",
         ...VF([
           ["V_E / V_B − 1", true, "Oui : C_B(V_E − V_B) / (C_B V_B) = (V_E − V_B) / V_B = V_E / V_B − 1."],
-          ["V_B / V_E", false, "Tu as renversé le rapport et perdu la soustraction. Divise n(AH) par n(A⁻).", "Lequel est au numérateur : n(AH) ou n(A⁻) ?"],
-          ["V_E / V_B", false, "Tu as oublié le « − 1 » qui vient de − V_B / V_B dans (V_E − V_B) / V_B.", "Développe la fraction (V_E − V_B) / V_B."],
+          ["V_B / V_E − 1", false, "Tu as renversé le quotient. Divise n(AH) par n(A⁻) : V_E − V_B se trouve au numérateur.", "Lequel est au numérateur : n(AH) ou n(A⁻) ?"],
+          ["1 − V_E / V_B", false, "Tu as inversé le signe. Avant l’équivalence V_E > V_B : le rapport (V_E − V_B) / V_B est positif, comme V_E / V_B − 1.", "Développe la fraction (V_E − V_B) / V_B."],
         ]),
         apres: { tex: [[tx`\dfrac{[\mathrm{AH}]}{[\mathrm{A^-}]}=\dfrac{V_E}{V_B}-1`, "[AH]/[A⁻] = V_E/V_B − 1"]] },
       } },
@@ -475,13 +479,13 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { rv: 1 }, d: 600 }],
       } },
     { cle: "bande", beat: 6, scene: "phv", set: PV({ jeu: "lecon", curve: 1, bandeMin: IND.helianthine20.min, bandeMax: IND.helianthine20.max, bandePos: 0, bandeShow: 1, bandeLab: `hélianthine (${indHel})` }),
-      text: [`On met par erreur de l’hélianthine (zone ${indHel}) dans ce dosage d’acide éthanoïque.`, "Elle virera vers…"],
+      text: [`On met par erreur de l’hélianthine (zone ${indHel}) dans ce dosage d’acide éthanoïque.`, "Elle virera…"],
       pari: {
         reveal: [{ p: { bandePos: 1 }, d: 1400 }],
         ...BET([
-          [`${combV1} mL, à l’équivalence`, `Tout indicateur ne vire pas à l’équivalence : l’hélianthine vire entre ${virHel}, bien avant ${veS} mL.`],
-          ["les premiers millilitres", `Oui : la courbe traverse ${indHel} dès ${virHel}, bien avant l’équivalence.`, 1],
-          ["jamais : sa zone est trop basse", `La courbe démarre à pH = ${ph0S} : elle traverse ${indHel} entre ${virHel}.`],
+          [`autour de ${combV1} mL`, `Tout indicateur ne vire pas à l’équivalence : l’hélianthine vire entre ${virHelA} et ${virHelB} mL, bien avant ${veS} mL.`],
+          [`avant ${virHelMax} mL`, `Oui : la courbe traverse ${indHel} entre ${virHelA} et ${virHelB} mL, bien avant l’équivalence.`, 1],
+          ["jamais", `La courbe démarre à pH = ${ph0S} : elle traverse ${indHel} entre ${virHelA} et ${virHelB} mL.`],
         ]),
       } },
     { cle: "choix", beat: 6, scene: "phv", set: PV({ jeu: "lecon", curve: 1, pe: 1, rv: 1, bandeMin: IND.phenolphtaleine.min, bandeMax: IND.phenolphtaleine.max, bandePos: 0, bandeShow: 0, bandeLab: `phénolphtaléine (${indPh})` }), sujet: "choisir l’indicateur coloré adéquat",
@@ -495,7 +499,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { bandeShow: 1, bandePos: 1 }, d: 1000 }],
         apres: { html: "<p><b>Critère : la zone de virage doit contenir pH_E.</b></p>" },
       } },
-    { cle: "bbt", beat: 6, scene: "phv", set: PV({ jeu: "lecon", curve: 1, pe: 1, rv: 1, p7: 1, bandeMin: IND.bbt.min, bandeMax: IND.bbt.max, bandePos: 0, bandeShow: 0, bandeLab: `B.B.T (${indBbt})` }), sujet: "le B.B.T ne convient pas quand pH_E > 7,6",
+    { cle: "bbt", beat: 6, scene: "phv", set: PV({ jeu: "lecon", curve: 1, pe: 1, rv: 1, p7: 1, bandeMin: IND.bbt.min, bandeMax: IND.bbt.max, bandePos: 0, bandeShow: 0, bandeLab: `B.B.T (${indBbt})` }), sujet: `le B.B.T ne convient pas quand pH_E > ${fr(IND.bbt.max, 1)}`,
       text: [`Le bleu de bromothymol, B.B.T (zone ${indBbt}, sujet 2018), vire autour de 7.`, `Dans ce dosage (pH_E = ${phES}), le B.B.T change de couleur…`],
       verifie: {
         ...VF([
@@ -511,9 +515,9 @@ return monterLecon(root, (ctx) => {
       text: [`Sujet 2025, question 1-3 (${s25B13} pt) : une solution commerciale (S_0) a été diluée ${s25Dil} fois pour donner (S_A), de concentration C_A = ${s25Ca} mol·L⁻¹.`, "Que vaut la concentration C_0 de (S_0) ?"],
       verifie: {
         ...VF([
-          [`${s25C0} mol·L⁻¹`, true, `Oui : diluer divise la concentration par ${s25Dil}, donc C_0 = ${s25Dil} × C_A = ${s25C0} mol·L⁻¹.`],
-          [`${s25FxD} mol·L⁻¹`, false, `Tu as divisé au lieu de multiplier. La solution mère (S_0) est ${s25Dil} fois plus concentrée que (S_A).`, "La solution mère (S_0) est-elle plus ou moins concentrée que la solution diluée (S_A) ?"],
-          [`${s25Ca} mol·L⁻¹`, false, "Tu as gardé la concentration diluée C_A. Remonte le facteur de dilution.", "Par combien a-t-on dilué (S_0) pour obtenir (S_A) ?"],
+          [`${s25C0D} mol·L⁻¹`, true, `Oui : diluer divise la concentration par ${s25Dil}, donc C_0 = ${s25Dil} × C_A = ${s25C0} mol·L⁻¹.`],
+          [`${s25FxDD} mol·L⁻¹`, false, `Tu as divisé au lieu de multiplier. La solution mère (S_0) est ${s25Dil} fois plus concentrée que (S_A).`, "La solution mère (S_0) est-elle plus ou moins concentrée que la solution diluée (S_A) ?"],
+          [`${s25CaD} mol·L⁻¹`, false, "Tu as gardé la concentration diluée C_A. Remonte le facteur de dilution.", "Par combien a-t-on dilué (S_0) pour obtenir (S_A) ?"],
         ]),
       } },
     { cle: "masse", beat: 7, scene: "dosage", set: DO({ jeu: "chaine", cas: "s22", ch: "flacon" }), sujet: "masse dissoute dans un litre de S_0",
@@ -525,13 +529,22 @@ return monterLecon(root, (ctx) => {
           [`${s22FxP} g`, false, `Tu as multiplié par la prise d’essai (${s22Va} mL). On demande la masse dans 1 L de S_0.`, `Quel volume de S_0 demande l’énoncé : ${s22Va} mL ou 1 L ?`],
         ]),
       } },
-    { cle: "etiquette", beat: 7, scene: "dosage", set: DO({ jeu: "chaine", cas: "s25", ch: "flacon" }), sujet: "vérifier une indication d’étiquette",
-      text: [`Sujet 2025, question 1-4 (${s25B14} pt) : l’étiquette de (S_0) annonce ${s25Etiq} g·L⁻¹, avec M = ${s25M} g·mol⁻¹ et C_0 = ${s25C0} mol·L⁻¹.`, "Calcule la concentration massique C_0·M et conclus sur l’étiquette :"],
+    { cle: "etiquette", beat: 7, scene: "dosage", set: DO({ jeu: "chaine", cas: "s25", ch: "flacon" }), sujet: "calculer la concentration massique d’une solution commerciale",
+      text: [`Sujet 2025, question 1-4 (${s25B14} pt) : l’étiquette de (S_0) annonce ${s25Etiq} g·L⁻¹, avec M = ${s25M} g·mol⁻¹ et C_0 = ${s25C0} mol·L⁻¹.`, "Quelle est la concentration massique de (S_0) ?"],
       verifie: {
         ...VF([
-          [`C_0·M ≈ ${s25Cm} g·L⁻¹, proche de ${s25Etiq} g·L⁻¹ : étiquette vérifiée`, true, `Oui : C_0·M = ${s25C0} × ${s25M} ≈ ${s25Cm} g·L⁻¹, très proche des ${s25Etiq} g·L⁻¹ annoncés.`],
-          [`C_0·M ≈ ${s25Cm} g·L⁻¹, différent de ${s25Etiq} g·L⁻¹ : étiquette non vérifiée`, false, `Tu as exigé une égalité stricte. En mesure expérimentale, ${s25Cm} g·L⁻¹ confirme l’indication ${s25Etiq} g·L⁻¹.`, `En chimie expérimentale, ${s25Cm} g·L⁻¹ est-il compatible avec ${s25Etiq} g·L⁻¹ ?`],
-          [`C_0 / M ≈ ${s25DivM} g·L⁻¹, loin de ${s25Etiq} g·L⁻¹ : étiquette non vérifiée`, false, "Tu as divisé par M au lieu de multiplier. La concentration massique vaut C_0·M en g·L⁻¹.", "Quelle relation relie concentration molaire (mol·L⁻¹) et concentration massique (g·L⁻¹) ?"],
+          [`${s25CmD} g·L⁻¹`, true, `Oui : C_0·M = ${s25C0} × ${s25M} ≈ ${s25Cm} g·L⁻¹.`],
+          [`${s25DivM} g·L⁻¹`, false, "Tu as divisé par M au lieu de multiplier. La concentration massique vaut C_0·M.", "Quelle relation relie concentration molaire (mol·L⁻¹) et concentration massique (g·L⁻¹) ?"],
+          [`${s25MsurC} g·L⁻¹`, false, "Tu as divisé M par C_0. En mol·L⁻¹ × g·mol⁻¹, on obtient des g·L⁻¹ : la concentration massique vaut C_0·M.", "Quel produit donne des g·L⁻¹ à partir de mol·L⁻¹ et de g·mol⁻¹ ?"],
+        ]),
+      } },
+    { cle: "etiquette-ccl", beat: 7, scene: "dosage", set: DO({ jeu: "chaine", cas: "s25", ch: "flacon" }), sujet: "conclure sur l’étiquette d’après l’écart relatif",
+      text: [`Suite de la question 1-4 : on trouve C_0·M ≈ ${s25Cm} g·L⁻¹, et l’étiquette annonce ${s25Etiq} g·L⁻¹.`, "Que conclure sur l’étiquette ?"],
+      verifie: {
+        ...VF([
+          [`l’étiquette est vérifiée : l’écart relatif n’est que de ${s25Ecart} %`, true, `Oui : ${s25Cm} g·L⁻¹ et ${s25Etiq} g·L⁻¹ diffèrent de ${s25Ecart} %, ce qui est très petit pour une mesure expérimentale.`],
+          [`l’étiquette est vérifiée : ${s25Cm} g·L⁻¹ est égal à ${s25Etiq} g·L⁻¹`, false, `Les deux valeurs ne sont pas égales (${s25Cm} ≠ ${s25Etiq}) : on conclut d’après l’écart relatif, ici ${s25Ecart} %, et non d’après une égalité.`, "Deux valeurs mesurées sont-elles jamais exactement égales ?"],
+          [`l’étiquette n’est pas vérifiée : ${s25Cm} g·L⁻¹ est différent de ${s25Etiq} g·L⁻¹`, false, `Tu as exigé une égalité stricte. En mesure expérimentale, un écart relatif de ${s25Ecart} % confirme l’indication.`, `Un écart de ${s25Ecart} % est-il grand ou petit devant l’incertitude d’une mesure ?`],
         ]),
       } },
     { cle: "ceq", beat: 7, scene: "table", set: TB({ mode: "ceq", cases: 12, rv: 0, fx: 10 }), sujet: "concentration d’un produit à l’équivalence",
@@ -649,12 +662,12 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 10. Bilan (4 étapes) ===== */
     { cle: "q1", beat: 10, scene: "phv", set: PV({ jeu: "s22", curve: 1, der: 1, rv: 0 }), sujet: "lire V_bE au sommet du pic, pas au bout d’une flèche",
-      text: [`Sujet 2022, figure 2 : une copie lit V_bE = ${s22Fl} mL au bout de la flèche « dpH/dV_b », et trouve C_a ≈ ${s22Cp} mol·L⁻¹.`, "Quelle est son erreur ?"],
+      text: [`Sujet 2022, figure 2 : une copie lit V_bE = ${s22Fl} mL au bout de la flèche « dpH/dV_b », et trouve C_a ≈ ${s22Cp} mol·L⁻¹.`, "Où aurait-il fallu lire V_bE ?"],
       verifie: {
         ...VF([
-          ["la flèche désigne la courbe ; V_bE est au sommet du pic", true, `Oui : la flèche nomme la courbe sur sa queue descendante ; le sommet est sur ${s22Ve} mL.`],
-          ["aucune : V_bE se lit là où la dérivée redevient nulle", false, "La dérivée est nulle loin de l’équivalence. V_bE est à l’abscisse du maximum.", "Où se lit V_bE sur la courbe dérivée ?"],
-          ["il fallait lire V_bE là où la courbe coupe pH = 7", false, "Pour un acide faible dosé par la soude, pH_E > 7 : on ne lit pas V_bE à pH = 7.", "L’équivalence d’un acide faible est-elle à pH = 7 ?"],
+          ["au sommet du pic", true, `Oui : la flèche nomme la courbe sur sa queue descendante ; le sommet est sur ${s22Ve} mL.`],
+          ["là où la dérivée redevient nulle", false, "La dérivée est nulle loin de l’équivalence. V_bE est à l’abscisse du maximum.", "Où se lit V_bE sur la courbe dérivée ?"],
+          ["là où la courbe coupe pH = 7", false, "Pour un acide faible dosé par la soude, pH_E > 7 : on ne lit pas V_bE à pH = 7.", "L’équivalence d’un acide faible est-elle à pH = 7 ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
@@ -681,6 +694,24 @@ return monterLecon(root, (ctx) => {
     { cle: "fin", beat: 10, scene: "end", seq: [{ p: { n: 5 }, d: 3000, w: 300 }],
       text: ["Fin de la séance."], html: () => profileHTML() },
   ];
+
+  /* Le noyau fond l'état de la scène d'une étape à l'autre (750 ms) : quand le dessin change de jeu, ou que le
+     volume versé RECULE, ce fondu montrerait un état faux (burette qui se « dé-verse », pH qui redescend). On
+     saute alors directement à l'état de départ (d = 1 ms), comme le dessin lui-même change d'un coup. */
+  {
+    const fin = {};
+    STEPS.forEach((st) => {
+      const prev = fin[st.scene];
+      const base = { ...(prev || {}), ...(st.set || {}) };
+      if (prev && st.d == null && (prev.jeu !== base.jeu || prev.zoom !== base.zoom || (typeof base.V === "number" && typeof prev.V === "number" && base.V < prev.V - 1e-9))) st.d = 1;
+      const f = { ...base };
+      (st.seq || []).forEach((x) => Object.assign(f, x.p));
+      (st.deriv || []).forEach((x) => x.p && Object.assign(f, x.p));
+      if (st.pari && st.pari.reveal) st.pari.reveal.forEach((x) => Object.assign(f, x.p));
+      if (st.verifie && st.verifie.reveal) st.verifie.reveal.forEach((x) => Object.assign(f, x.p));
+      fin[st.scene] = f;
+    });
+  }
 
   // espace insécable avant % et entre nombre et unité
   const pct = (s) => (typeof s === "string"
@@ -740,7 +771,7 @@ return monterLecon(root, (ctx) => {
     const f = bet("bande"); if (f != null) bets.push(f ? "tu avais prévu le virage précoce de l’hélianthine" : "le virage de l’hélianthine t’avait surpris");
     const revoir = vko.map((x) => x.sujet).filter(Boolean);
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/dosage/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${bets.join(" ; ")}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${revoir.join(" ; ")}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Équation, flèche unique et K : exercices 1 et 2. Montage : exercice 3.</li><li>Volumes égaux et rapport inversé dans C_A·V_A = C_B·V_E : exercice 4. Contenu du bécher : exercice 5.</li><li>pH = 7, tangentes et dérivée nulle : exercice 6.</li><li>Demi-équivalence et rapport [AH]/[A⁻] : exercices 7 et 8.</li><li>Indicateur coloré : exercice 9. Dilution, prélèvement et C_eq : exercices 10 et 11.</li><li>Synthèse type bac : exercice 12.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Équation, flèche unique et K : exercices 1 et 2. Montage : exercice 3.</li><li>Volumes égaux et rapport inversé dans C_A·V_A = C_B·V_E : exercice 4. Contenu du bécher : exercice 5.</li><li>pH = 7, tangentes et dérivée nulle : exercice 6.</li><li>Demi-équivalence et rapport [AH]/[A⁻] : exercices 7 et 8.</li><li>Indicateur coloré : exercice 9. Dilution, prélèvement et C_eq : exercices 10 et 11.</li><li>Synthèse type bac : exercice 12.</li></ol></div>')}</details>`;
   }
 
   /* ---------- contrôle curseur V_B libre à `rappel` (débloqué après réponse) ---------- */

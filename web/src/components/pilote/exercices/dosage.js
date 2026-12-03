@@ -7,7 +7,7 @@
 import { frTex, sciTex } from "./nombre.js";
 import {
   phDosageAcide, phDosageBase, dphDvAcide, vDePhAcide, tangentesParalleles,
-  TABLE_2021, IND, S18, S20, S22, S24, S25, fr,
+  TABLE_2021, IND, S18, S20, S22, S24, S25, DV_APRES, fr,
 } from "../dosage-outils.js";
 
 const CAPD = (...rangs) => rangs.flatMap((r) => [`pc-pc 2.2.3.${r}`, `pc-sm 2.2.3.${r}`, `pc-svt 2.2.5.${r}`]);
@@ -32,6 +32,7 @@ function tire(f, ok) {
 }
 
 const sci = (x, c = 2) => sciTex(x, c);
+const dec3 = (x) => frTex(x, Math.max(0, 2 - Math.floor(Math.log10(x)))); // trois chiffres significatifs, écriture décimale
 const num = (x, n = 3) => {
   const a = Math.abs(x);
   if (a !== 0 && (a >= 1e5 || a < 1e-2)) return sci(x, n);
@@ -183,7 +184,7 @@ export const EXERCICES = [
     gen(h) {
       const proche = h.int(0, 2) === 0;
       if (proche) {
-        const p1 = 4.75, p2 = 4.2;
+        const p1 = ACIDES.find((x) => x.AH === "CH_3COOH").pKA, p2 = TABLE_2021.find((x) => x.AH === "C_6H_5COOH").pKA;
         const K = 10 ** (p2 - p1);
         return {
           enonce: `<p>On considère la réaction entre l’acide éthanoïque ($\\mathrm{p}K_{A1} = ${frTex(p1, 2)}$) et l’ion benzoate ($\\mathrm{p}K_{A2} = ${frTex(p2, 1)}$). Sa constante d’équilibre vaut $K = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}} \\approx ${num(K, 2)}$.</p>`,
@@ -353,7 +354,7 @@ export const EXERCICES = [
           correction: [{ t: `À l’équivalence, tout $${m(T.a.AH)}$ et tout $\\mathrm{HO^-}$ ont réagi : il ne reste que $${m(T.a.A)}$ (et $\\mathrm{Na^+}$).` }],
         };
       }
-      const VB = Number((T.VE + 4).toFixed(1));
+      const VB = Number((T.VE + DV_APRES).toFixed(1));
       const nHO = (T.CB * (VB - T.VE)) * 1e-3;
       const tol = { rel: 0.02 };
       return {
@@ -389,9 +390,11 @@ export const EXERCICES = [
     capacites: CAPD(12, 13),
     erreurs: ["lu à pH = 7 (AB-EQU-1)", "dérivée nulle (AB-EQU-2)", "demi-équivalence prise pour E (AB-EQU-3)", "hauteur du pic lue en ordonnée (+14)"],
     gen(h) {
-      const T = tirageDosage(h);
       const mode = h.int(0, 1) === 0 ? "tg" : "der";
-      const vmax = T.VE <= 15 ? 25 : 30;
+      const vmax0 = (VE) => (VE <= 15 ? 25 : 30);
+      // en mode « tangentes », on ne garde que les tirages où la médiane passe bien par E (écart ≤ 0,1 pH)
+      const T = tire(() => tirageDosage(h), (t) => mode !== "tg" || tangentesParalleles((v) => phDosageAcide(t.CA, t.VA, t.CB, t.a.pKA, v), t.VE, t.pHE, vmax0(t.VE)).err <= 0.1);
+      const vmax = vmax0(T.VE);
       const fn = (v) => phDosageAcide(T.CA, T.VA, T.CB, T.a.pKA, v);
       const dfn = (v) => dphDvAcide(T.CA, T.VA, T.CB, T.a.pKA, v);
       const fig = svgCourbe({ vmax, fn, dfn, ve: T.VE, phe: T.pHE, mode });
@@ -440,7 +443,7 @@ export const EXERCICES = [
   /* 7 : demi-équivalence et identification (tableau 2021) */
   {
     id: "dos-demi",
-    titre: "La demi-équivalence : lire pKₐ et identifier un acide",
+    titre: "La demi-équivalence : lire pK_A et identifier un acide",
     niveau: 2,
     capacites: CAPD(12),
     erreurs: ["pH_E/2 (+15)", "égalité placée à pH = 7 (AB-DIST-3)", "demi-équivalence confondue avec E (AB-EQU-3)", "mauvaise lecture du tableau"],
@@ -476,7 +479,9 @@ export const EXERCICES = [
                 const procheMoitie = Math.abs(x.pKA - phE2) < Math.abs(item.pKA - phE2) && Math.abs(x.pKA - phE2) < 0.45;
                 return {
                   t: x.nomArt,
-                  fb: `À la demi-équivalence, $\\mathrm{p}K_A = \\mathrm{pH} = ${frTex(pHdemi, 2)}$, ce qui correspond à ${item.nomArt}.`,
+                  fb: procheMoitie
+                    ? `Tu as divisé $\\mathrm{pH}_E$ par 2 (≈ $${frTex(phE2, 1)}$) puis cherché le $\\mathrm{p}K_A$ le plus proche dans le tableau. Le pH n’est pas proportionnel au volume : à la demi-équivalence, $\\mathrm{p}K_A = \\mathrm{pH} = ${frTex(pHdemi, 2)}$, ce qui correspond à ${item.nomArt}.`
+                    : `${x.nomArt[0].toUpperCase()}${x.nomArt.slice(1)} a un $\\mathrm{p}K_A$ de $${frTex(x.pKA, 2)}$, mais à la demi-équivalence on a lu $\\mathrm{pH} = ${frTex(pHdemi, 2)}$ : c’est le $\\mathrm{p}K_A$ de ${item.nomArt}.`,
                   erreur: procheMoitie ? "pH_E/2 (+15)" : "mauvaise lecture du tableau",
                 };
               }),
@@ -539,7 +544,7 @@ export const EXERCICES = [
     titre: "Choisir et justifier l’indicateur coloré adéquat",
     niveau: 2,
     capacites: CAPD(14),
-    erreurs: ["indicateur hors zone (AB-IND-1)", "tout indicateur vire à 7 (AB-IND-2)", "pH_E = 7 supposé (AB-TIT-1)", "pH_E > 7 recopié pour une base (+13)"],
+    erreurs: ["indicateur hors zone (AB-IND-1)", "pH_E = 7 supposé (AB-TIT-1)", "pH_E > 7 recopié pour une base (+13)"],
     gen(h) {
       const estBase = h.int(0, 2) === 0;
       const pHE = estBase ? S20.pHE : tirageDosage(h, { acide: ACIDES[h.int(0, 4)] }).pHE;
@@ -574,7 +579,7 @@ export const EXERCICES = [
     titre: "Dilution, prélèvement, masse et vérification d’étiquette",
     niveau: 2,
     capacites: CAPD(12),
-    erreurs: ["facteur de dilution oublié ou inversé (+17)", "prise d’essai confondue avec le volume total (+18)", "égalité stricte exigée (+19)", "formule C_0·M inversée"],
+    erreurs: ["facteur de dilution oublié ou inversé (+17)", "prise d’essai confondue avec le volume total (+18)", "égalité stricte exigée (+19)", "formule C_0·M inversée", "valeurs jugées égales sans écart relatif"],
     gen(h) {
       const cas = h.int(0, 2);
       const tol = { rel: 0.02 };
@@ -582,10 +587,11 @@ export const EXERCICES = [
         const a = h.pick([ACIDES[3], ACIDES[4], ACIDES[5]]);
         const dil = h.pick([10, 100]);
         const CA = h.pick([2.0, 4.0, 5.0]) * 1e-2;
+        const VA0 = S25.VA; // prise d’essai du sujet 2025
         const C0 = CA * dil;
         const mL = C0 * a.M;
         return {
-          enonce: `<p>Une solution commerciale $(S_0)$ ${a.de} ($M = ${a.M}\\ \\text{g·mol}^{-1}$) a été diluée ${dil} fois pour donner $(S_A)$. Le dosage d’une prise d’essai $V_A = 20{,}0\\ \\text{mL}$ donne $C_A = ${sci(CA, 2)}\\ \\text{mol·L}^{-1}$.</p>`,
+          enonce: `<p>Une solution commerciale $(S_0)$ ${a.de} ($M = ${a.M}\\ \\text{g·mol}^{-1}$) a été diluée ${dil} fois pour donner $(S_A)$. Le dosage d’une prise d’essai $V_A = ${frTex(VA0, 1)}\\ \\text{mL}$ donne $C_A = ${sci(CA, 2)}\\ \\text{mol·L}^{-1}$.</p>`,
           questions: [
             {
               type: "nombre", q: "Calcule la concentration molaire $C_0$ de $(S_0)$, en mol·L⁻¹.", reponse: C0, tol, unite: "mol·L⁻¹",
@@ -600,7 +606,7 @@ export const EXERCICES = [
               indice: "Pour $1\\ \\text{L}$ de $(S_0)$, $m = C_0 \\cdot 1 \\cdot M$.",
               pieges: pieges(mL, tol, [
                 { v: CA * a.M, fb: "Tu as utilisé $C_A$ au lieu de $C_0$.", erreur: "facteur de dilution oublié ou inversé (+17)" },
-                { v: C0 * 0.020 * a.M, fb: "Tu as multiplié par la prise d’essai ($20\\ \\text{mL}$) au lieu de $1\\ \\text{L}$.", erreur: "prise d’essai confondue avec le volume total (+18)" },
+                { v: C0 * VA0 * 1e-3 * a.M, fb: `Tu as multiplié par la prise d’essai ($${frTex(VA0, 0)}\\ \\text{mL}$) au lieu de $1\\ \\text{L}$.`, erreur: "prise d’essai confondue avec le volume total (+18)" },
               ]),
             },
           ],
@@ -627,15 +633,25 @@ export const EXERCICES = [
       }
       return {
         enonce: `<p>Sujet 2025 : l’étiquette d’une solution commerciale $(S_0)$ annonce $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ ($M = ${frTex(S25.M, 0)}\\ \\text{g·mol}^{-1}$). Le dosage après dilution par $${frTex(S25.dil, 0)}$ donne $C_0 = ${frTex(S25.C0, 2)}\\ \\text{mol·L}^{-1}$.</p>`,
-        questions: [{
-          type: "qcm", q: "Quelle concentration massique obtient-on et que conclure sur l’étiquette ?",
-          options: h.melange([
-            { t: `$C_0\\,M \\approx ${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$, proche de $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ : étiquette vérifiée`, ok: true },
-            { t: `$C_0\\,M \\approx ${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$, différent de $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ : étiquette non vérifiée`, fb: `En chimie expérimentale, $${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$ confirme l’indication $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$.`, erreur: "égalité stricte exigée (+19)" },
-            { t: `$C_0 / M \\approx ${frTex(S25.fauxDivM, 3)}\\ \\text{g·L}^{-1}$, loin de $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ : étiquette non vérifiée`, fb: "Tu as divisé par $M$ au lieu de multiplier : la concentration massique vaut $C_0\\,M$.", erreur: "formule C_0·M inversée" },
-          ]),
-        }],
-        correction: [{ t: `$C_0\\,M = ${frTex(S25.C0, 2)} \\times ${frTex(S25.M, 0)} \\approx ${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$, valeur très proche des $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ annoncés : l’étiquette est vérifiée.` }],
+        questions: [
+          {
+            type: "qcm", q: "Quelle est la concentration massique de $(S_0)$ ?",
+            options: h.melange([
+              { t: `$${dec3(S25.Cm)}\\ \\text{g·L}^{-1}$`, ok: true },
+              { t: `$${dec3(S25.fauxDivM)}\\ \\text{g·L}^{-1}$`, fb: "Tu as divisé par $M$ au lieu de multiplier : la concentration massique vaut $C_0\\,M$.", erreur: "formule C_0·M inversée" },
+              { t: `$${dec3(S25.M / S25.C0)}\\ \\text{g·L}^{-1}$`, fb: "Tu as divisé $M$ par $C_0$. En mol·L⁻¹ × g·mol⁻¹, on obtient des g·L⁻¹ : la concentration massique vaut $C_0\\,M$.", erreur: "formule C_0·M inversée" },
+            ]),
+          },
+          {
+            type: "qcm", q: `On trouve $C_0\\,M \\approx ${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$ et l’étiquette annonce $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$. Que conclure ?`,
+            options: h.melange([
+              { t: `L’étiquette est vérifiée : l’écart relatif n’est que de $${frTex(S25.ecartRel, 2)}\\ \\%$`, ok: true },
+              { t: `L’étiquette est vérifiée : $${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$ est égal à $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$`, fb: `Les deux valeurs ne sont pas égales : on conclut d’après l’écart relatif, ici $${frTex(S25.ecartRel, 2)}\\ \\%$.`, erreur: "valeurs jugées égales sans écart relatif" },
+              { t: `L’étiquette n’est pas vérifiée : $${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$ est différent de $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$`, fb: `En chimie expérimentale, un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ confirme l’indication.`, erreur: "égalité stricte exigée (+19)" },
+            ]),
+          },
+        ],
+        correction: [{ t: `$C_0\\,M = ${frTex(S25.C0, 2)} \\times ${frTex(S25.M, 0)} \\approx ${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$, soit un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ avec les $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ annoncés : l’étiquette est vérifiée.` }],
       };
     },
   },

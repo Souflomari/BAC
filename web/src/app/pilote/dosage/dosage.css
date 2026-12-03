@@ -37,6 +37,7 @@
 .pilote[data-pilote="dosage"] [data-pilote-scene] .ds-ah { fill: var(--st-ink); stroke: var(--st-ink); stroke-width: 2px; }
 .pilote[data-pilote="dosage"] [data-pilote-scene] .ds-am { fill: var(--st-bg); stroke: var(--st-ink); stroke-width: 2.5px; }
 .pilote[data-pilote="dosage"] [data-pilote-scene] .ds-ho { fill: var(--st-a); stroke: var(--st-a); stroke-width: 2px; }
+.pilote[data-pilote="dosage"] [data-pilote-scene] .ds-hv { fill: none; stroke: var(--st-a); stroke-width: 2.5px; stroke-dasharray: 5 4; }
 .pilote[data-pilote="dosage"] [data-pilote-scene] .ds-bande { fill: var(--st-a); fill-opacity: .16; stroke: var(--st-a); stroke-width: 1.5px; }
 .pilote[data-pilote="dosage"] [data-pilote-scene] .ds-bande-v { fill: var(--st-a); fill-opacity: .10; }
 

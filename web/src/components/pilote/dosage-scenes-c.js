@@ -111,7 +111,7 @@ export function scenesC(ctx, O, QUIZ) {
         ["La réaction de dosage est totale : une seule flèche.", "CH_{3}COOH_{(aq)} + HO^{−}_{(aq)} → CH_{3}COO^{−}_{(aq)} + H_{2}O_{(l)}"],
         ["À l’équivalence, les quantités de matière réagissent juste.", "*C*_{A}·*V*_{A} = *C*_{B}·*V*_{E}  (ni volumes égaux, ni concentrations égales)"],
         ["Le point E est au milieu du saut de pH.", "Tangentes parallèles et médiane, ou maximum de dpH/d*V*_{B}."],
-        ["pH_{E} dépend de l’espèce présente à l’équivalence.", "Acide faible par soude : pH_{E} > 7 ; base faible par HCl : pH_{E} < 7 ; p*K*_{A} à *V*_{E}/2."],
+        ["pH_{E} dépend de l’espèce présente à l’équivalence.", "Acide faible : pH_{E} > 7 ; base faible : pH_{E} < 7 ; p*K*_{A} à *V*_{E}/2."],
         ["Un indicateur convient si sa zone de virage contient pH_{E}.", "Il signale le saut de pH ; il ne le cause pas."],
       ];
       this.items = I.map((l, i) => {

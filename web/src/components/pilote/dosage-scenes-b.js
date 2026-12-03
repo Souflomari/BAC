@@ -14,7 +14,8 @@ export function scenesB(ctx, O) {
   const { E, clamp, show, scene } = ctx;
   const { setFx, titre, lab, axes } = O;
 
-  const X0 = 126, X1 = 910, Y0 = 590, Y1 = 150;
+  const X0 = 126, X1 = 870, Y0 = 590, Y1 = 150; // X1 laisse 130 unités à droite pour « pH = 7 » (texte remonté à 11 px au téléphone)
+  const BX0 = 34, BW = 36; // règle de la bande de virage au repos : x = 34…70, à gauche des graduations
 
   function sampleCurve(fn, vMax, n = 220) {
     const out = [];
@@ -76,13 +77,15 @@ export function scenesB(ctx, O) {
 
       /* ===== REPERE COURBE pH = f(V) ===== */
       this.gGr = E("g", {}, g);
-      this.axG = E("g", {}, this.gGr);
+      // la bande est dessinée sous les graduations : elle ne les recouvre jamais
       this.bandeR = E("rect", { x: X0, y: 200, width: 40, height: 40, class: "ds-bande" }, this.gGr);
+      this.axG = E("g", {}, this.gGr);
       this.bandeT = lab(this.gGr, X1, 200, "", "ds-s s-a", "end", 22);
       this.bandeVir = E("rect", { x: X0, y: Y1, width: 10, height: Y0 - Y1, class: "ds-bande-v" }, this.gGr);
       this.p7G = E("g", {}, this.gGr);
       this.p7L = E("line", { x1: X0, x2: X1, y1: 0, y2: 0, class: "k-dim", "stroke-width": 2, "stroke-dasharray": "8 6" }, this.p7G);
-      this.p7T = lab(this.p7G, X1, 0, "pH = 7", "ds-s s-c", "end", 22);
+      // l'étiquette est posée à droite du repère : une bande de virage qui contient pH 7 ne la recouvre jamais
+      this.p7T = lab(this.p7G, X1 + 10, 0, "pH = 7", "ds-s s-c", "start", 22);
       this.cvP = E("path", { d: "", class: "nofill k-ink", "stroke-width": 3.5 }, this.gGr);
       this.derP = E("path", { d: "", class: "nofill k-a", "stroke-width": 2.5, "stroke-dasharray": "7 5" }, this.gGr);
       this.derLab = lab(this.gGr, 0, 0, "", "ds-s s-a", "start", 22);
@@ -240,12 +243,13 @@ export function scenesB(ctx, O) {
       const hasB = p.bandeMax > p.bandeMin && p.bandeShow > 0.05;
       show(this.bandeR, hasB ? 1 : 0);
       show(this.bandeT, hasB ? 1 : 0);
-      show(this.bandeVir, hasB && p.bandePos > 0.7 && p.jeu === "lecon" && p.bandeMax < 5 ? 1 : 0);
+      show(this.bandeVir, hasB && p.jeu === "lecon" && p.bandeMax < 5 ? clamp((p.bandePos - 0.6) / 0.3, 0, 1) : 0);
       if (hasB) {
         const pos = clamp(p.bandePos, 0, 1);
         const yTop = Y(p.bandeMax), yBot = Y(p.bandeMin);
-        const xLeft = X0 - 52 * (1 - pos);
-        const w = 44 + pos * (X1 - X0 - 44);
+        // au repos (pos = 0) : une règle étroite à gauche des graduations de pH ; elle s'étend ensuite sur le tracé
+        const xLeft = BX0 + (X0 - BX0) * pos;
+        const w = BX0 + BW + pos * (X1 - BX0 - BW) - xLeft;
         this.bandeR.setAttribute("x", xLeft.toFixed(1));
         this.bandeR.setAttribute("y", yTop.toFixed(1));
         this.bandeR.setAttribute("width", w.toFixed(1));

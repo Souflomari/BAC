@@ -179,8 +179,8 @@ export function etatDosage(V) {
   const nAH = Math.max(0, N_JETONS - v);
   const nA = Math.min(N_JETONS, v);
   const nHO = Math.max(0, v - N_JETONS);
-  // phénolphtaléine (8,2–10) : 0 = incolore, 1 = rose
-  const vir = Math.max(0, Math.min(1, (pH - 8.2) / (10.0 - 8.2)));
+  // phénolphtaléine (plage de IND) : 0 = incolore, 1 = rose
+  const vir = Math.max(0, Math.min(1, (pH - IND.phenolphtaleine.min) / (IND.phenolphtaleine.max - IND.phenolphtaleine.min)));
   return { v, pH, nAH, nA, nHO, vir };
 }
 

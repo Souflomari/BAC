@@ -6,7 +6,7 @@
  * (classes de jetons seulement, teinte de l'indicateur écrite en toutes lettres) ; textes ≥ 22 unités (M5).
  */
 import {
-  CA_L, VA_L, CB_L, VE_L, VMAX_L, N_JETONS, JETON_MOL, PH_E,
+  CA_L, VA_L, CB_L, VE_L, VMAX_L, N_JETONS, JETON_MOL, PH_E, V_LENT_1, V_LENT_2,
   IND, phL, ph20, etatDosage, S20, S22, S24, S25, fr, sciF,
 } from "./dosage-outils";
 
@@ -51,7 +51,7 @@ export function scenesA(ctx, O) {
   scene("dosage", {
     p: {
       jeu: "enigme", V: 11.95, ind: 1, jet: 0, phm: 0, cv: 0, lab: 0,
-      zoom: 0, pe: 0, p7: 0, ghost: 0, ch: "", cas: "s25", rv: 0, hl: 0, eqc: 0, reac: 1, sub: "",
+      zoom: 0, pe: 0, p7: 0, ghost: 0, ch: "", cas: "s25", rv: 0, hl: 0, eqc: 0, reac: 1, dec: 2, sub: "",
     },
     build(g) {
       this.ti = titre(g, "", "");
@@ -85,7 +85,8 @@ export function scenesA(ctx, O) {
       E("polygon", { points: "692,290 708,290 702,322 698,322", class: "nofill k-dim", "stroke-width": 2 }, this.enGhost);
       this.enGhBeq = E("rect", { x: 604, y: 425, width: 192, height: 111, class: "ds-liq" }, this.enGhost);
       E("path", { d: "M 600 370 L 600 538 L 800 538 L 800 370", class: "nofill k-dim", "stroke-width": 3 }, this.enGhost);
-      this.enGhTeinte = lab(this.enGhost, 700, 488, "2 × concentré", "ds-s s-c", "middle", 22);
+      this.enGhTeinte = lab(this.enGhost, 700, 488, "?", "ds-g s-ink", "middle", 28);
+      lab(this.enGhost, 700, 620, "acide 2 × concentré", "ds-s s-c", "middle", 22);
       this.enGhVol = lab(this.enGhost, 700, 585, "*V*_{B} = ?", "ds-g s-a", "middle", 28);
 
       /* ===== 2. JEU MONTAGE ===== */
@@ -266,7 +267,7 @@ export function scenesA(ctx, O) {
           show(this.enGhost, 1);
           const gVire = p.ghost > 0.5;
           this.enGhBeq.setAttribute("class", gVire ? "ds-liq-vir" : "ds-liq");
-          setFx(this.enGhTeinte, gVire ? "rose (2 × acide)" : "2 × concentré");
+          setFx(this.enGhTeinte, gVire ? "rose" : "?");
           setFx(this.enGhVol, gVire ? `*V*_{B} = ${fr(2 * VE_L, 1)} mL` : "*V*_{B} = ?");
         }
         this.ti.set("Le bécher et la burette", p.sub || `${fr(VA_L, 1)} mL d’acide éthanoïque · soude à ${fr(CB_L, 2)} mol·L^{−1}`);
@@ -278,12 +279,18 @@ export function scenesA(ctx, O) {
         this.jeBurLiq.setAttribute("y", (230 - hBur).toFixed(1));
         this.jeBurLiq.setAttribute("height", hBur.toFixed(1));
         const reac = p.reac > 0.5;
-        const nPour = Math.floor(p.V + 1e-6);
-        const nA = reac ? Math.floor(st.nA + 1e-6) : 0;
-        const nHO = reac ? Math.floor(st.nHO + 1e-6) : 0;
+        // les jetons suivent le volume AFFICHÉ (0,1 mL) : jamais « 4,0 mL » avec 3 jetons versés
+        const vT = Math.round(p.V * 10) / 10, stT = etatDosage(vT);
+        const nPour = Math.floor(vT + 1e-6);
+        const nA = reac ? Math.floor(stT.nA + 1e-6) : 0;
+        const nHO = reac ? Math.floor(stT.nHO + 1e-6) : 0;
         this.jeTok.forEach((c, i) => c.setAttribute("class", i < nA ? "ds-am" : "ds-ah"));
-        this.jeHo.forEach((c, i) => show(c, i < nHO ? 1 : 0));
-        setFx(this.jeVol, `*V*_{B} = ${fr(p.V, 1)} mL (${fr(nPour, 0)} jeton${nPour >= 2 ? "s" : ""} HO^{−})`);
+        // avant la réaction (reac = 0) : les HO⁻ versés sont dessinés en anneaux pointillés, ni libres ni consommés
+        this.jeHo.forEach((c, i) => {
+          c.setAttribute("class", reac ? "ds-ho" : "ds-hv");
+          show(c, i < (reac ? nHO : Math.min(this.jeHo.length, nPour)) ? 1 : 0);
+        });
+        setFx(this.jeVol, `*V*_{B} = ${fr(vT, 1)} mL (${fr(nPour, 0)} jeton${nPour >= 2 ? "s" : ""} HO^{−})`);
         setFx(this.jeC1, reac ? `CH_{3}COOH restants : ${fr(Math.max(0, N_JETONS - nA), 0)}` : "CH_{3}COOH restants : ?");
         setFx(this.jeC2, reac ? `CH_{3}COO^{−} formés : ${fr(nA, 0)}` : "CH_{3}COO^{−} formés : ?");
         setFx(this.jeC3, reac ? `HO^{−} libres : ${fr(nHO, 0)}` : "HO^{−} libres : ?");
@@ -292,11 +299,12 @@ export function scenesA(ctx, O) {
       } else if (p.jeu === "courbe") {
         show(this.cvMini, p.jet);
         if (p.jet) {
-          const nA = Math.floor(st.nA + 1e-6), nHO = Math.floor(st.nHO + 1e-6);
+          const q = p.zoom > 0.5 ? 100 : 10, stT = etatDosage(Math.round(p.V * q) / q); // volume affiché : mêmes jetons que le texte
+          const nA = Math.floor(stT.nA + 1e-6), nHO = Math.floor(stT.nHO + 1e-6);
           this.cvTok.forEach((c, i) => c.setAttribute("class", i < nA ? "ds-am" : "ds-ah"));
           this.cvHo.forEach((c, i) => show(c, i < nHO ? 1 : 0));
         }
-        setFx(this.cvPh, p.phm ? `pH = ${fr(st.pH, p.zoom ? 1 : 2)}` : "pH = ?");
+        setFx(this.cvPh, p.phm ? `pH = ${fr(st.pH, p.zoom ? 1 : p.dec)}` : "pH = ?");
         setFx(this.cvVol, `${fr(p.V, p.zoom ? 2 : 1)} mL`);
 
         const z = p.zoom > 0.5 ? 1 : 0;
@@ -321,10 +329,10 @@ export function scenesA(ctx, O) {
           this.cvPt.setAttribute("cx", X(clamp(p.V, z ? 11.9 : 0, z ? 12.1 : VMAX_L)).toFixed(1));
           this.cvPt.setAttribute("cy", Y(st.pH).toFixed(1));
         }
-        // mise en valeur portion 4 → 8 mL
+        // mise en valeur de la portion V_LENT_1 → V_LENT_2
         if (p.hl && !z) {
           let dh = "";
-          for (let v = 4; v <= 8 + 1e-6; v += 0.25) dh += (dh ? " L " : "M ") + X(v).toFixed(1) + " " + Y(phL(v)).toFixed(1);
+          for (let v = V_LENT_1; v <= V_LENT_2 + 1e-6; v += 0.25) dh += (dh ? " L " : "M ") + X(v).toFixed(1) + " " + Y(phL(v)).toFixed(1);
           this.cvHl.setAttribute("d", dh);
           show(this.cvHl, 1);
         } else show(this.cvHl, 0);
