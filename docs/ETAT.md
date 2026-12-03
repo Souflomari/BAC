@@ -85,18 +85,32 @@ critique.
   validée par le propriétaire le 2026-12-02 sur maquette) : l'élève travaille la figure, elle reste sous ses
   yeux, la correction s'y dessine. Maquettes sur `/pilote/maquettes/exercices` : dipôle RC (lire τ, brancher
   l'oscilloscope, type bac), suites (construire l'escalier, type bac), génétique (échiquier, type bac sur un
-  test-cross). Bibliothèque partagée dans `web/src/components/pilote/exercices-document/`. Rien n'est encore
-  branché sur les pages d'exercices des leçons ; les exercices générés actuels restent la base.
+  test-cross). Bibliothèque partagée dans `web/src/components/pilote/exercices-document/`. Branchés sur les
+  pages d'exercices du dipôle RC et des suites ; la génétique reste en maquette. Les exercices générés
+  restent la base. Non vérifié : le doigt sur un vrai téléphone.
 - **Audit et chaîne v2 (2026-12-03)** : [audit du processus](audits/2026-12-03-audit-processus.md), puis
   [ADR 0049](decisions/0049-chaine-v2-modeles-ouverture.md). Le périmètre du lancement fait 39 leçons, 12
-  sont en ligne ; ouverture discrète visée vers le 20 décembre sur 17. Les corrections d'acides-bases et du
-  dosage et les plans sont repris ici. Nouveaux : deux skills du métier, trois agents (relecteur dans le
-  navigateur, correcteur, candidat aveugle), deux chaînes enregistrées, un garde sur `git push`, des outils
-  d'appel à Gemini (solveur indépendant, critique de plan). **Le chemin critique reste la séance de
-  production, qui attend le propriétaire.**
-- **Reste, dans l'ordre** : brancher l'exercice de type bac sur la page d'exercices d'une leçon ; corriger acides et bases, seconde passe du dosage, puis fusion des deux ;
-  plans des six leçons de la file ; conception de la collecte anonyme et séance supervisée de production ;
-  maquette des exercices refaits sur une notion.
+  sont en ligne ; ouverture discrète visée vers le 20 décembre sur 17. Nouveaux : deux skills du métier,
+  trois agents (relecteur dans le navigateur, correcteur, candidat aveugle), deux chaînes enregistrées
+  (critique croisée d'un plan ; écrire, mesurer, relire, corriger, vérifier une leçon), un garde sur
+  `git push`. **Le chemin critique reste la séance de production, qui attend le propriétaire.**
+- **Neon dans Antigravity** (abonnement du propriétaire) a deux rôles, chacun avec sa file dans
+  [`revue-externe/FILE-ANTIGRAVITY.md`](revue-externe/FILE-ANTIGRAVITY.md) : auteur des premières versions
+  (lot 6, dix notions, flux `lecon-complete` ; la finition se fait ici) et **second regard sur les bonnes
+  réponses** (lot 7, douze leçons en ligne, flux `verifier-cles` : il résout chaque question sans notre clé
+  à partir d'un questionnaire exporté par `web/scripts/questionnaire.mjs`, un script compare, il tranche
+  les désaccords). Aucun des deux lots n'a encore tourné. Les outils d'appel à Gemini par API
+  (`web/scripts/gemini*.mjs`) sont en réserve : sur l'offre gratuite, les modèles forts ne répondent pas.
+- **Deux leçons en cours d'écriture par la chaîne** (2026-12-03) : circuit RLC libre et génétique humaine.
+  Leurs plans ([`refonte/specs/rlc-libre.md`](refonte/specs/rlc-libre.md),
+  [`refonte/specs/genetique-humaine.md`](refonte/specs/genetique-humaine.md)) donnent, question par
+  question, ce que l'élève voit avant de répondre ; la critique croisée y a relevé 11 et 6 points bloquants,
+  traités avant l'écriture. C'est le premier essai mesuré de la chaîne v2.
+- **Reste, dans l'ordre** : fusion d'acides et bases et du dosage (corrections en cours) ; les deux leçons
+  ci-dessus ; outillage de relecture (paquet de captures, fuites à l'écran) à fusionner, puis les deux
+  chaînes à commiter ; plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et séance
+  supervisée de production ; exercice de type bac sur les autres leçons de physique-chimie et de maths.
+  Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la branche : à fermer.
 
 ## Décisions attendues du propriétaire
 

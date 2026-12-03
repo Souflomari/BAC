@@ -51,3 +51,15 @@ morts de l'auteur. Le modèle principal ne surveille plus rien : la chaîne est 
 La production reste décidée par un humain. La séance supervisée de production (synchronisation,
 migrations 048 à 051, fusion) reste le chemin critique du lancement, et elle attend le propriétaire.
 Aucun gain de la chaîne v2 n'est encore mesuré : les deux premières leçons qui y passent servent de mesure.
+
+## Complément du même jour : ce que l'essai a montré
+
+- **L'appel à Gemini par API ne sert à rien sur l'offre gratuite** : Neon et Carbon y ont un quota nul, les
+  modèles servis sont trop faibles pour un solveur ou une critique de plan. Les scripts `web/scripts/gemini*.mjs`
+  restent en réserve et ne sont lancés par personne (point 5 : la dernière phrase ne tient plus).
+- **Le solveur indépendant passe par Neon dans Antigravity**, par fichiers : `web/scripts/questionnaire.mjs`
+  exporte les questions d'une leçon sans la clé, Neon les résout (flux `verifier-cles`, lot 7 de la file),
+  le même script compare, et Neon tranche chaque désaccord en refaisant le calcul. C'est le seul regard sur
+  les bonnes réponses qui ne vienne pas de la famille de modèles qui les a écrites (point 7).
+- Les deux premiers plans passés par la critique croisée (RLC libre, génétique humaine) avaient 11 et 6
+  points bloquants, corrigés avant l'écriture.
