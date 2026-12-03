@@ -94,6 +94,10 @@ jobs:
         run: node scripts/desaccords-hydratation.mjs --porte
       - name: Leçons pilotes parcourues de bout en bout
         run: node scripts/pilotes-parcours.mjs --porte
+      - name: Réponses lisibles à l'écran avant la question (cliquet par leçon, texte rendu)
+        run: node scripts/pilotes-fuites-ecran.mjs --porte
+      - name: Exercices sur le document (3 tirages, 390 et 1280 px ; 20 en local)
+        run: node scripts/exercices-document-balayage.mjs --porte --tirages 3
       - name: Règles du format de leçon (pilotes)
         run: node scripts/pilotes-regles.mjs --porte
       - name: Étiquettes de figure non coupées

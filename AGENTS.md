@@ -71,3 +71,15 @@ regard d'une autre famille de modèles passe par Antigravity lui-même, avec Neo
 | [`lecon-complete`](.agents/workflows/lecon-complete.md) | mener une notion du plan à la PR d'une traite |
 | [`verifier-cles`](.agents/workflows/verifier-cles.md) | résoudre sans notre clé les questions d'une leçon, comparer, et trancher les désaccords (second regard sur les « bonnes réponses ») |
 | [`lot`](.agents/workflows/lot.md) | traiter d'affilée, sans s'arrêter, les lignes de la file [`docs/revue-externe/FILE-ANTIGRAVITY.md`](docs/revue-externe/FILE-ANTIGRAVITY.md) |
+
+## Les trois outils de relecture dans le navigateur
+
+Le serveur doit tourner (`cd web && npx next build && npx next start -p 3333`) ; les relecteurs jugent, ils ne réécrivent plus leur script de capture.
+
+| Commande (depuis `web/`) | À quoi elle sert |
+|---|---|
+| `node scripts/pilotes-captures.mjs --pilote <nom> [--ecran 1280x800\|390x844] [--theme clair\|sombre] [--etapes cle1,cle2] [--mauvaise] [--sortie dossier]` | Le paquet de captures d'une leçon (3 à 4 min à 1280 px) : par étape, l'entrée, la question AVANT réponse, l'état APRÈS révélation, deux bandes de 6 images en mouvement réel (entrée, révélation), et `index.json` : options (laquelle est juste), tout le texte lisible avant la réponse (scène, titre de partie, panneau, ce que l'étape précédente a laissé), puis après. `--mauvaise` capture le second essai. |
+| `node scripts/pilotes-fuites-ecran.mjs [--pilote nom] [--detail] [--porte]` | La fuite lue dans l'écran rendu (1 min 30, les 12 leçons) : E1 un nombre propre à la bonne option est écrit hors options, E2 la bonne option (ou un segment propre de 12 caractères) y est écrite, E3 (info) un leurre éliminé par l'écran. Cliquet par leçon dans `scripts/pilotes-fuites-ecran.plafonds.json`. Un signalement se corrige, ou se justifie en une phrase (donnée d'énoncé) avant de relever le plafond. Il complète `pilotes-fuites.mjs`, qui lit le moteur. |
+| `node scripts/exercices-document-balayage.mjs [--tirages 20] [--porte]` | Les exercices « sur le document » (dipôle RC, suites, génétique) : N tirages à 390 et 1280 px, trois états (départ, tout juste, tout faux) ; étiquettes qui se chevauchent, texte sous 11 px réels, défilement horizontal, cases qui débordent. Les défauts déjà connus sont dans `scripts/exercices-document-balayage.connus.json`. |
+
+`pilotes-fuites-ecran` et le balayage tournent dans le job `rendu` de la CI. Ils ne voient pas le mouvement : la bande d'images, elle, se regarde.
