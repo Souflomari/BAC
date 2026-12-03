@@ -53,6 +53,26 @@ dans la PR avant de relever le plafond. Le script ne voit pas ce que la scène d
 [`.agents/workflows/relire-lecon.md`](.agents/workflows/relire-lecon.md), dans une conversation neuve,
 puis par [`.agents/workflows/corriger-lecon.md`](.agents/workflows/corriger-lecon.md).
 
+## Un second avis d'une autre famille de modèles (Gemini, par API)
+
+Des relecteurs de la même famille partagent leurs angles morts, et personne d'extérieur ne vérifie qu'une bonne
+réponse est la bonne. Trois scripts (sur le module `web/scripts/gemini.mjs`), depuis `web/`, avec `GEMINI_API_KEY` dans l'environnement (jamais dans un fichier) :
+
+```
+node scripts/gemini-cle.mjs --pilote <nom> [--exercices 3] [--modele m]   # un modèle RÉSOUT nos questions sans voir la clé
+node scripts/gemini-plan.mjs docs/refonte/specs/<nom>.md                  # critique du plan, avant l'écriture
+node scripts/gemini-relecture.mjs <nom>                                   # second avis sur la leçon écrite (texte seulement)
+```
+
+- **Un désaccord n'est pas une preuve.** Le rapport (`web/.gemini-rapports/`, non suivi) liste les désaccords d'abord ; chacun se
+  vérifie à la main (calcul refait) : la clé peut avoir tort, le modèle aussi, ou la question être ambiguë. Le modèle ne voit
+  ni les scènes, ni les figures, ni le mouvement : une question qui en dépend sort « ambiguë ». Aucun point signalé n'est un feu vert.
+- **Plafond de dépense par exécution** : `GEMINI_BUDGET_USD` (défaut 2 $). L'exécution s'arrête et le dit. Chaque appel est inscrit dans
+  `web/scripts/.gemini-journal.jsonl` (jetons, coût estimé d'après `web/scripts/gemini-prix.json`, prix rapportés à revérifier).
+- **Chaîne de modèles** `gemini-4-neon → gemini-4-hydrogen → gemini-3.8-flash` (`--modele a,b` ou `GEMINI_MODELE`). Un « quota gratuit à
+  zéro » ou « épuisé pour le jour » (offre gratuite) passe tout de suite au suivant ; une surcharge (503) est réessayée à intervalles.
+  Pour une vraie vérification, la facturation du projet doit être activée : l'offre gratuite ne donne pas Neon, et ~20 requêtes par jour sur Hydrogen.
+
 ## Les flux de travail
 
 | Flux | Pour |
