@@ -249,34 +249,34 @@
     {
       "n": 15,
       "gravite": "a-corriger",
-      "cle": "sav-rappel",
+      "cle": "page",
       "type": "texte",
       "visible": "revelation",
-      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
+      "resume": "Les indices de second essai écrivent des puissances de dix avec un accent circonflexe brut."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "sav-rappel",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut (texte alternatif, justification, sujet à revoir)."
     },
     {
       "n": 15,
       "gravite": "a-corriger",
       "cle": "bac-ed",
       "type": "texte",
-      "visible": "revelation",
-      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
+      "visible": "statique",
+      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut (texte alternatif, justification, sujet à revoir)."
     },
     {
       "n": 15,
       "gravite": "a-corriger",
       "cle": "bilan",
       "type": "texte",
-      "visible": "revelation",
-      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
-    },
-    {
-      "n": 15,
-      "gravite": "a-corriger",
-      "cle": "page",
-      "type": "texte",
-      "visible": "revelation",
-      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
+      "visible": "statique",
+      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut (texte alternatif, justification, sujet à revoir)."
     },
     {
       "n": 16,
