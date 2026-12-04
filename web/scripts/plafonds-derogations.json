@@ -4,5 +4,11 @@
       "valeur": 2,
       "raison": "bac-ind (sujet 2018, question 4) et q2 (sujet 2020) : l'énoncé du bac nomme les trois indicateurs proposés avec leurs zones de virage ; la bonne réponse figure donc dans le texte au même titre que les deux autres. Regardé à la fusion, le 2026-12-04."
     }
+  },
+  "pilotes-fuites-ecran.plafonds.json": {
+    "dosage": {
+      "valeur": 4,
+      "raison": "indicateur, choix, bac-ind et q2 : l'énoncé donne lui-même les réponses possibles (les deux teintes de l'indicateur ; les trois indicateurs proposés, comme dans les sujets 2018 et 2020), la bonne y figure au même titre que les autres. Le contrôle ne distingue pas ce cas : à revoir avec le jeu d'étalonnage. Regardé à la fusion, le 2026-12-04."
+    }
   }
 }
