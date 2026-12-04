@@ -5,7 +5,9 @@
 #  2. dire en trois lignes où en est la branche, pour que la séance reparte de faits et non de souvenirs.
 racine=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$racine" || exit 0
-git config core.hooksPath scripts/git-hooks 2>/dev/null
+# Chemin absolu : une copie de travail partie d'un commit plus ancien n'a pas ce dossier, et un chemin relatif
+# y laisserait le crochet introuvable (constaté le 2026-12-04 sur une copie d'agent).
+git config core.hooksPath "$racine/scripts/git-hooks" 2>/dev/null
 branche=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 tete=$(git rev-parse --short=8 HEAD 2>/dev/null)
 non_pousses=$(git rev-list --count "origin/$branche..HEAD" 2>/dev/null || echo "?")
