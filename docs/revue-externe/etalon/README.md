@@ -1,0 +1,68 @@
+# Le jeu d'étalonnage des relecteurs
+
+> Né de l'[audit du 4 décembre](../../audits/2026-12-04-audit-chaine-sota.md) (§1, §4) : nous ne savions pas
+> quelle part des défauts notre relecteur trouve. Ce dossier le mesure.
+
+## Ce que c'est
+
+Un **cas** est une leçon pilote à un commit précis, et la liste des défauts que des relectures passées y
+ont trouvés, étape par étape. Un fichier par cas dans [`cas/`](cas/). Chaque défaut porte le numéro du
+point dans le rapport (`n`), sa gravité, la clé de l'étape (`cle` ; `exercice N`, `bilan` ou `page` quand
+ce n'est pas une étape), un `type`, ce qu'il faut regarder pour le voir (`visible` : `statique`,
+`mouvement` ou `revelation`) et un résumé. Un point qui touche plusieurs étapes donne une entrée par
+étape, avec le même `n`. Les points « à discuter » n'entrent pas. Les remarques du rapport 23 sur le
+lecteur commun aux trois leçons, qui n'étaient classées ni bloquantes ni à corriger, n'entrent pas non plus.
+
+| Cas | Leçon | Commit | Bloquants | À corriger | Entrées | Usage | Rapport |
+|---|---|---|---|---|---|---|---|
+| `dipole-rl-1` | dipole-rl | `799cc909` | 7 | 17 | 37 | exemple | 16 |
+| `dipole-rl-2` | dipole-rl | `735ba9ff` | 4 | 12 | 21 | exemple | 23 |
+| `complexes-1` | complexes | `d25292d3` | 8 | 16 | 32 | exemple | 16 |
+| `tnt-1` | transformations-non-totales | `0d9fb972` | 9 | 15 | 46 | mesure | 16 |
+| `tnt-2` | transformations-non-totales | `735ba9ff` | 4 | 8 | 17 | mesure | 23 |
+| `complexes-2` | complexes | `735ba9ff` | 3 | 13 | 25 | mesure | 23 |
+| `acides-bases-1` | acides-bases | `d45bcc6f` | 9 | 11 | 48 | mesure | 21 |
+| `dosage-1` | dosage | `7756c06b` | 14 | 19 | 85 | mesure | 20 |
+| `dosage-2` | dosage | `accb273f` | 0 | 16 | 22 | mesure | 22 |
+
+Bloquants et « à corriger » comptent les **points** du rapport (ils redonnent ses décomptes) ; les entrées
+comptent les couples point × clé. Le champ `preuve_commit` de chaque cas dit comment le commit a été
+établi. Pour les trois cas du rapport 23, les fichiers des leçons sont identiques de la reprise du
+25 novembre à `735ba9ff` ; le commit suivant (`5417b0a2`) ne retouche que la ponctuation de quelles
+options non citées, si bien que le choix entre les deux ne change aucun défaut.
+
+**Exemple ou mesure : la répartition est fixe.** Les cas `exemple` nourrissent
+[`exemples.md`](../../../.claude/skills/relecture-navigateur/exemples.md), lu par le relecteur ; leur
+mesure ne vaut donc rien. Seuls les cas `mesure` mesurent. Une précaution : `complexes-2` (mesure) garde
+quelques défauts déjà vus dans `complexes-1` (exemple), à moitié corrigés entre-temps (le triangle de
+`module-somme`, le leurre de l'exercice 8, l'égalité avec une racine de négatif) ; aucun d'eux n'est
+dans les exemples.
+
+## La limite, dite honnêtement
+
+La liste ne contient que **ce que des relecteurs ont trouvé**. Elle n'est pas la liste de tous les
+défauts. Un constat qui n'y est pas peut être un vrai défaut nouveau ou un faux positif : il s'arbitre à
+la main, en regardant la capture. Le rappel mesuré est donc un **rappel sur les défauts connus**, et un
+relecteur meilleur que ceux d'hier peut avoir l'air de faire du bruit. Deux autres limites : le
+rapport 22 (`dosage-2`) a été fait en lisant le code, sans navigateur ; et l'appariement par clé est
+large (un constat sur une étape « retrouve » tous les défauts connus de cette étape), d'où l'affichage
+côte à côte, à confirmer par un humain. Les entrées `page` ne se retrouvent que si le constat est lui
+aussi rangé sous `page`.
+
+## Comment on s'en sert
+
+1. Choisir un cas `mesure`. Partir d'une copie de travail détachée sur son commit
+   (`git checkout --detach <commit>` ; pour `acides-bases-1` et les deux `dosage`, d'abord
+   `git fetch origin antigravity/acides-bases antigravity/dosage`). Le relecteur ne doit voir ni ce
+   dossier ni le rapport du cas ; pour `dosage-2`, qui est une vérification, il reçoit le rapport 20
+   comme rapport précédent, comme le vérificateur d'alors.
+2. Faire relire la leçon : notre relecteur (agent `relecteur-navigateur`), Neon avec le flux
+   `relire-lecon`, ou un contrôle automatique. Le rapport se rend sous la forme de la chaîne `lecon`
+   (`{ "bloquants": [{ "cle", "defaut", "preuve", "correction" }], "aCorriger": [...], "aDiscuter": [...] }`) ;
+   un Markdown simple (clés entre accents graves en tête de point) est accepté en repli.
+3. Depuis `web/` : `node scripts/etalon-score.mjs --cas <id> --relecture <fichier> [--json]`
+   ([le script](../../../web/scripts/etalon-score.mjs)). Il imprime chaque défaut connu à côté des
+   constats de la relecture sur la même clé, puis le rappel sur les bloquants, sur l'ensemble, par
+   `type` et par `visible`, et la liste « à arbitrer ».
+4. Confirmer à la main les appariements douteux et arbitrer les constats hors liste. Un vrai défaut
+   nouveau peut s'ajouter au cas, avec sa source : la liste ne fait que grandir.

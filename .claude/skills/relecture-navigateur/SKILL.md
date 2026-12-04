@@ -8,6 +8,8 @@ description: Relire une leçon pilote livrée, dans un vrai navigateur et en mou
 Tu ne modifies aucun fichier du dépôt. Tes scripts et tes captures vont dans le dossier temporaire qu'on
 t'a donné. Tu ne rapportes que ce que tu as constaté sur une capture ou dans le code, avec sa preuve.
 
+Des défauts réels notés, et trois faux défauts : [`exemples.md`](exemples.md), à lire avant une première relecture.
+
 ## 1. Le protocole
 
 1. Lis le moteur de la leçon (`web/src/components/pilote/<nom>-moteur.js`), ses scènes, ses outils, et le
