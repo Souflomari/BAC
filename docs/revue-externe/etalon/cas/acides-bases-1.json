@@ -1,0 +1,394 @@
+{
+  "id": "acides-bases-1",
+  "lecon": "acides-bases",
+  "commit": "d45bcc6f92d2271075a34fb1f2db6e2cc7f5853b",
+  "rapport": "docs/revue-externe/rapports/21-relecture-acides-bases.md, « Bloquant » et « À corriger »",
+  "usage": "mesure",
+  "preuve_commit": "Hash donné par l’en-tête du rapport ; c’est la tête de origin/antigravity/acides-bases et le seul commit de la leçon ; 51 clés, toutes celles du rapport ; « l’équation bilan de la pile argent-chrome », « isolons », « cherchons », la phrase de la fiche constante y figurent aux lignes citées.",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "qr-solides",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La rétroaction précédente et le sous-texte de la scène donnent la règle sur les espèces dissoutes avant la question."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "qr-exposants",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Une équation à double flèche est appelée équation bilan de la pile, geste compté faux au bac."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "k-nom",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La fiche de mot élimine d’avance un leurre ; la dépendance en température n’a jamais été posée."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "dilution-k",
+      "type": "etat-intermediaire-faux",
+      "visible": "statique",
+      "resume": "Juste après la dilution, le pH-mètre garde l’ancienne valeur."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "dilution-sens",
+      "type": "etat-intermediaire-faux",
+      "visible": "revelation",
+      "resume": "À la révélation, le pH reste figé, saute puis monte alors qu’il devrait descendre."
+    },
+    {
+      "n": 5,
+      "gravite": "bloquant",
+      "cle": "autoprotolyse",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le titre de la scène annonce deux molécules d’eau, ce qui réfute le leurre."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "ka-tau",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le tableau d’avancement complet affiché contredit directement un leurre."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "ka-nom",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut au lieu d’être rendus."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "ph-melange",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut au lieu d’être rendus."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "bac",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut au lieu d’être rendus."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "bac-ed",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut au lieu d’être rendus."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "bac-pka",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut au lieu d’être rendus."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "bac-2c",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Des indices s’affichent avec un tiret bas brut au lieu d’être rendus."
+    },
+    {
+      "n": 8,
+      "gravite": "bloquant",
+      "cle": "exercice 4",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Titres d’exercices et liste des erreurs classiques affichent des tirets bas bruts."
+    },
+    {
+      "n": 8,
+      "gravite": "bloquant",
+      "cle": "exercice 12",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Titres d’exercices et liste des erreurs classiques affichent des tirets bas bruts."
+    },
+    {
+      "n": 8,
+      "gravite": "bloquant",
+      "cle": "bilan",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Titres d’exercices et liste des erreurs classiques affichent des tirets bas bruts."
+    },
+    {
+      "n": 9,
+      "gravite": "bloquant",
+      "cle": "exercice 10",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Au téléphone, graduations et étiquettes du graphique tombent bien sous 11 px."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "q1",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La question présuppose que la copie est fausse, ce qui disqualifie l’option « aucune »."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "nature",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Seule la bonne option est écrite en symboles, et le sous-titre oriente vers elle."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "exercice 8",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Une question oui/non à deux options seulement."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "bilan",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Le score de fin ignore la plupart des questions notées et leurs sujets à revoir."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "dilution-sens",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "indicateur",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "retour",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "retour-transfert",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "predom",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "domaines",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "distribution",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "predom-distrib",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "croisement",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Étiquettes barrées par un axe, un pointillé ou une courbe, ou qui se chevauchent."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "sav-rappel",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "bac-ed",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "bilan",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "Des puissances de dix restent écrites avec un accent circonflexe brut, surtout dans les indices."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "k-nom",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Titres de parties et de scènes sans italique ni indice pour Qr, KA et K."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "tau-k",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Titres de parties et de scènes sans italique ni indice pour Qr, KA et K."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Titres de parties et de scènes sans italique ni indice pour Qr, KA et K."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "rapport",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "ph-melange",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "exercice 11",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "exercice 12",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Première personne du pluriel au lieu de l’impératif tutoyé ; élisions fautives dans deux exercices."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "sav-test",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Le catalogue attribue au leurre une étiquette d’erreur qui ne correspond pas."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "exercice 3",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées, un leurre mal formulé et une liste de pièges vide."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées, un leurre mal formulé et une liste de pièges vide."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "exercice 12",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Étiquettes d’erreur mal attribuées, un leurre mal formulé et une liste de pièges vide."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "exercice 9",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des remplacements de chaînes à la volée subsistent au lieu de textes écrits proprement."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des remplacements de chaînes à la volée subsistent au lieu de textes écrits proprement."
+    },
+    {
+      "n": 20,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Des pKA d’indicateurs non sourcés, et de nombreux nombres écrits à la main."
+    }
+  ]
+}
