@@ -1,0 +1,178 @@
+{
+  "id": "dipole-rl-2",
+  "lecon": "dipole-rl",
+  "commit": "735ba9ffd0a32515993dd5dfa91679535d1e6756",
+  "rapport": "docs/revue-externe/rapports/23-secondes-relectures.md, « Dipôle RL »",
+  "usage": "exemple",
+  "preuve_commit": "Les fichiers de la leçon sont identiques entre la reprise fb5a50f8 et 735ba9ff (dernier commit avant 5417b0a2 du 30 novembre, qui ne retouche que la ponctuation de quelques options non citées ; rapport commité à 8362a45c, 16 h 10) ; le moteur compte 51 clés, le nombre d’étapes annoncé par le rapport, et contient les phrases citées. Exemples : « montrer que L = … H » et « = 1,0 H » (bac-L), « résistance négligeable », « 37 % » et « 63 % ».",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "bac-L",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "L’énoncé donne la valeur à montrer et seule la bonne option se termine par cette valeur."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "surtension",
+      "type": "etat-intermediaire-faux",
+      "visible": "revelation",
+      "resume": "À la révélation, l’instant revient à zéro pendant la bascule : le courant semble s’annuler puis remonter."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "rupture-pari",
+      "type": "etat-intermediaire-faux",
+      "visible": "revelation",
+      "resume": "Même retour en arrière de l’instant à la révélation : le courant affiché saute, à rebours de sa continuité."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "r-palier",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Les valeurs demandées (r, L) ont été affichées deux étapes plus tôt dans d’autres scènes."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "triangle-L",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Les valeurs demandées (r, L) ont été affichées deux étapes plus tôt dans d’autres scènes."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "etincelle",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "L’étincelle flotte sous le fil et reste affichée ; la pile est dessinée avec deux éléments opposés."
+    },
+    {
+      "n": 6,
+      "gravite": "a-corriger",
+      "cle": "verif",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "La troisième ligne de calcul déborde du panneau à 1280 px."
+    },
+    {
+      "n": 7,
+      "gravite": "a-corriger",
+      "cle": "pas-pari",
+      "type": "etat-intermediaire-faux",
+      "visible": "revelation",
+      "resume": "La courbe exacte reste cachée pendant toute la révélation alors que le texte en parle déjà."
+    },
+    {
+      "n": 8,
+      "gravite": "a-corriger",
+      "cle": "bac-2c",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La figure marque l’intersection à 6 mA, si bien que le leurre lu à 3 mA n’attrape rien."
+    },
+    {
+      "n": 9,
+      "gravite": "a-corriger",
+      "cle": "sav-test",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des pourcentages restent écrits à la main dans un indice et au bilan."
+    },
+    {
+      "n": 9,
+      "gravite": "a-corriger",
+      "cle": "bilan",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des pourcentages restent écrits à la main dans un indice et au bilan."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "bac",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le sous-titre dit la résistance négligeable alors que le schéma étiquette la bobine (L, r)."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "bac-ed",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le sous-titre dit la résistance négligeable alors que le schéma étiquette la bobine (L, r)."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "surtension",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "En fin d’animation, l’instant arrondi à 0,0 ms ne correspond plus au courant affiché."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "surtension",
+      "type": "etat-intermediaire-faux",
+      "visible": "mouvement",
+      "resume": "À l’entrée, l’instant est interpolé de 0 à 30 ms : le courant défile au lieu d’être posé."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "r-palier",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le texte annonce 100 mA quand la scène lit 99,8 mA."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "permanent",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le texte annonce 100 mA quand la scène lit 99,8 mA."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "permanent",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "L’étiquette « permanent » chevauche le repère et dépasse l’axe."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "deux-lampes",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le halo de la lampe recouvre le mot « ohmique »."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "retour-lampes",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Le halo de la lampe recouvre le mot « ohmique »."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Au téléphone, dans deux scènes à courbe, des graduations touchent le titre de l’axe des temps."
+    }
+  ]
+}

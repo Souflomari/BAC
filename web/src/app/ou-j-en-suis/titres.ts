@@ -8,6 +8,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "dipole-rc": "Le dipôle RC",
   "dipole-rl": "Le dipôle RL",
   "transformations-non-totales": "Transformations non totales",
+  dosage: "Le dosage acido-basique",
   complexes: "Nombres complexes : forme algébrique et équations",
   "acides-bases": "État d’équilibre, acides et bases",
   "expression-genetique": "Du gène à la protéine",
