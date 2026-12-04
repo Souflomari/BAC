@@ -76,7 +76,7 @@ export const ACIDES_BASES: CatalogueLecon = {
     indicateur: { capacites: PRED, juste: 0, options: [{ t: "In⁻", e: "aucune" }, { t: "HIn", e: "ab.nature-forme" }, { t: "autant de HIn que de In⁻", e: "ab.teinte-intermediaire" }] },
     "zone-virage": { capacites: PRED, juste: 0, options: [{ t: "jaune", e: "aucune" }, { t: "bleue", e: "ab.virage-commun" }, { t: "intermédiaire", e: "ab.teinte-intermediaire" }] },
     "retour-transfert": { capacites: PRED, juste: 0, options: [{ t: "incolore", e: "aucune" }, { t: "rose", e: "ab.indicateur-sept" }, { t: "rose pâle", e: "ab.teinte-intermediaire" }] },
-    bac: { capacites: KA, juste: 0, options: [{ t: "écrire Qr,éq sur l’équation, pui", e: "aucune" }, { t: "poser d’emblée Qr,éq = [H₃O⁺]éq", e: "ab.acide-intact" }, { t: "poser pKA = pH = 3,1, puis calcu", e: "ab.pka-ph-solution" }] },
+    bac: { capacites: KA, juste: 0, options: [{ t: "écrire Qr,éq sur l’équation, pui", e: "aucune" }, { t: "poser d’emblée Qr,éq = [H₃O⁺]²éq", e: "ab.acide-intact" }, { t: "poser pKA = pH = 3,1, puis calcu", e: "ab.pka-ph-solution" }] },
     "bac-pka": { capacites: PKA, juste: 0, options: [{ t: "4,89", e: "aucune" }, { t: "3,1", e: "ab.pka-ph-solution" }, { t: "−4,89", e: "ab.pk-signe" }] },
     "bac-2a": { capacites: HOPH, juste: 0, options: [{ t: "Ke / 10−pH ≈ 3,98 × 10−4 mol·L⁻¹", e: "aucune" }, { t: "10−pH ≈ 2,5 × 10−11 mol·L⁻¹", e: "ab.ho-pris-pour-h3o" }, { t: "Ke / pH ≈ 9,4 × 10−16 mol·L⁻¹", e: "ab.ph-concentration" }] },
     "bac-2b": { capacites: HOPH, juste: 0, options: [{ t: "[HO⁻]éq / Cb ≈ 4,0 × 10−2", e: "aucune" }, { t: "[H₃O⁺]éq / Cb ≈ 2,5 × 10−9", e: "ab.tau-base-h3o" }, { t: "Cb / [HO⁻]éq ≈ 25", e: "ab.rapport-inverse" }] },

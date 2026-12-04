@@ -135,7 +135,7 @@ export function monterPilote(root) {
       "τ": "<i>τ</i>", "K": "<i>K</i>", "C": "<i>C</i>", "V": "<i>V</i>", "x": "<i>x</i>", "n": "<i>n</i>",
     };
     const IXRE = /\[[^\[\]]+\]²?_éq|pK_A1|pK_A2|pK_A|pK_e|K_A1|K_A2|K_A|K_e|Q_r,éq|Q_r|C_a|C_b|C_1|C_2|C_3|n_1|n_2|x_max|x_f|\[H₃O⁺\]_éq|\[HO⁻\]_éq|\[AH\]_éq|\[A⁻\]_éq|\[CH₃COOH\]_éq|\[CH₃COO⁻\]_éq|\[C₂H₅COOH\]_éq|\[C₂H₅COO⁻\]_éq|\[NH₃\]_éq|\[NH₄⁺\]_éq|τ|(^|[^\p{L}\p{N}_°])(K|C|V|x|n)(?![\p{L}\p{N}_’'])/gu;
-    const ixSub = (m, pre, lettre) => (lettre ? pre + IX[lettre] : IX[m] || (/_éq$/.test(m) ? m.slice(0, -4) + "<sub>éq</sub>" : m));
+    const ixSub = (m, pre, lettre) => (lettre ? pre + IX[lettre] : IX[m] || (/_éq$/.test(m) ? m.slice(0, -3) + "<sub>éq</sub>" : m));
     const ix = (s) => typeof s !== "string" ? s : s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<\/?[a-zA-Z][^>]*>|\[\[[^\]]*\]\])/).map((p, i) => {
       if (i % 2 === 0) return p.replace(IXRE, ixSub);
       const f = /^\[\[([^\]|]+)\|([^\]]+)\]\]$/.exec(p);   // la fiche cliquable garde son étiquette typographiée
