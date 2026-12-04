@@ -8,10 +8,10 @@
  *   - la loupe sur 100 molécules d’acide éthanoïque couplée par `tic` au graphe lisse Q_r(tic)
  *     (`qr-monte`, `qr-nom`, `qr-valeur`) : ordonnée sans graduation numérique pour ne jamais livrer
  *     la valeur avant le calcul ; bandeau de formule (`qrf`) et étiquette du palier (`pal`) séparés ;
- *   - le gros plan de deux molécules d’eau (`gros: 1, acide: 'eau'`, étape `autoprotolyse`) : aucun
+ *   - le gros plan de deux molécules d’eau (`gros: "eau"`, étape `autoprotolyse`) : aucun
  *     proton dessiné au repos (`tr = 0`), transfert animé au `reveal` (`tr: 0 → 1`).
  */
-import { NM, SERIE, TICS, KA_CACHE, QR_VAL, COURBES_QR, fr, sciF } from "./acides-bases-outils";
+import { NM, SERIE, TICS, KA_CACHE, QR_VAL, COURBES_QR, QR_YMAX, fr, sciF } from "./acides-bases-outils";
 
 const RG = 15;
 const PS = [11, -11];
@@ -100,13 +100,13 @@ export function zoomBuild(ctx, O, g) {
   });
 
   /* ----- le graphe Q_r(tic), à droite ----- */
-  const GX0 = 560, GX1 = 948, GY0 = 490, GY1 = 190, YMAX = 2.0e-5;
+  const GX0 = 560, GX1 = 948, GY0 = 490, GY1 = 190, YMAX = QR_YMAX;
   const X = (t) => GX0 + ((GX1 - GX0) * t) / TICS;
   const Y = (q) => GY0 - ((GY0 - GY1) * clamp(q, 0, YMAX)) / YMAX;
   const gr = E("g", {}, root);
   E("line", { x1: GX0, y1: GY0, x2: GX1 + 12, y2: GY0, class: "k-dim", "stroke-width": 2.5 }, gr);
   E("line", { x1: GX0, y1: GY0, x2: GX0, y2: GY1 - 16, class: "k-dim", "stroke-width": 2.5 }, gr);
-  [0, 10, 20, 30].forEach((v) => {
+  [0, 1, 2, 3].map((j) => (j * TICS) / 3).forEach((v) => {
     E("line", { x1: X(v), x2: X(v), y1: GY0, y2: GY0 + 7, class: "k-dim", "stroke-width": 2 }, gr);
     lab(gr, X(v), GY0 + 32, String(v), "t-sous s-c", "middle", 24);
   });
@@ -136,29 +136,35 @@ export function zoomBuild(ctx, O, g) {
 
   /* ----- le gros plan de l'autoprotolyse de l'eau ----- */
   const gros = E("g", {}, root);
+  /* le cadre du gros plan : seul élément visible avant la réponse (aucune molécule dessinée d'avance) */
+  E("rect", { x: 130, y: 196, width: 740, height: 372, rx: 24, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, gros);
+  lab(gros, 500, 548, "gros plan sur l’eau pure", "ab-s s-c", "middle", 24);
+  const mol = E("g", {}, gros);
   const c1 = { x: 320, y: 370, r: 80 }, c2 = { x: 680, y: 370, r: 80 };
-  const d1 = E("circle", { cx: c1.x, cy: c1.y, r: c1.r, class: "ab-ah" }, gros);
-  const d2 = E("circle", { cx: c2.x, cy: c2.y, r: c2.r, class: "ab-ah" }, gros);
-  const m1 = E("line", { x1: c1.x - 28, x2: c1.x + 28, y1: c1.y, y2: c1.y, class: "k-ink", "stroke-width": 4, "stroke-linecap": "round" }, gros);
-  const p2 = E("g", {}, gros);
+  const d1 = E("circle", { cx: c1.x, cy: c1.y, r: c1.r, class: "ab-ah" }, mol);
+  const d2 = E("circle", { cx: c2.x, cy: c2.y, r: c2.r, class: "ab-ah" }, mol);
+  const m1 = E("line", { x1: c1.x - 28, x2: c1.x + 28, y1: c1.y, y2: c1.y, class: "k-ink", "stroke-width": 4, "stroke-linecap": "round" }, mol);
+  const p2 = E("g", {}, mol);
   E("line", { x1: c2.x - 24, x2: c2.x + 24, y1: c2.y, y2: c2.y, class: "k-ink", "stroke-width": 4, "stroke-linecap": "round" }, p2);
   E("line", { x1: c2.x, x2: c2.x, y1: c2.y - 24, y2: c2.y + 24, class: "k-ink", "stroke-width": 4, "stroke-linecap": "round" }, p2);
-  const prG = E("circle", { r: 13, class: "s-a" }, gros);
-  const hpT = lab(gros, 500, 260, "H^{+}", "ab-g s-a", "middle", 28);
-  const l1 = lab(gros, c1.x, c1.y + 130, "H_{2}O", "ab-g s-ink", "middle", 32);
-  const l2 = lab(gros, c2.x, c2.y + 130, "H_{2}O", "ab-g s-ink", "middle", 32);
+  const prG = E("circle", { r: 13, class: "s-a" }, mol);
+  const hpT = lab(mol, 500, 260, "H^{+}", "ab-g s-a", "middle", 28);
+  const l1 = lab(mol, c1.x, c1.y + 130, "H_{2}O", "ab-g s-ink", "middle", 32);
+  const l2 = lab(mol, c2.x, c2.y + 130, "H_{2}O", "ab-g s-ink", "middle", 32);
 
   return {
     render(p, ti) {
       show(root, 1);
-      const eau = p.gros > 0.5;
+      const eau = p.gros === "eau";                 // valeur non numérique : le changement de vue est immédiat, sans état intermédiaire
       show(grille, eau ? 0 : 1);
       show(gr, eau ? 0 : 1);
       note.forEach((n) => show(n, eau ? 0 : 1));
       show(gros, eau ? 1 : 0);
 
       if (eau) {
-        const tr = clamp(p.tr, 0, 1);
+        /* tr de 0 à 0,15 : les deux molécules apparaissent ; de 0,15 à 1 : le proton passe de l'une à l'autre */
+        const tr0 = clamp(p.tr, 0, 1), ap = clamp(tr0 / 0.15, 0, 1), tr = clamp((tr0 - 0.15) / 0.85, 0, 1);
+        show(mol, ap);
         const k = tr < 0.5 ? 2 * tr * tr : 1 - 2 * (1 - tr) * (1 - tr);
         const xa = c1.x + c1.r * 0.72, ya = c1.y - c1.r * 0.65;
         const xb = c2.x - c2.r * 0.72, yb = c2.y - c2.r * 0.65;
@@ -168,14 +174,18 @@ export function zoomBuild(ctx, O, g) {
         // aucun proton dessiné avant la réponse (`tr === 0`)
         show(prG, tr > 1e-3 ? 1 : 0);
         show(hpT, tr > 1e-3 ? 1 : 0);
-        const apres = tr >= 0.5;
-        d1.setAttribute("class", apres ? "ab-an" : "ab-ah");
+        /* la molécule donneuse devient HO⁻ quand le proton l'a quittée, l'autre devient H₃O⁺ quand il est arrivé */
+        const donne = tr >= 0.15, apres = tr >= 0.85;
+        d1.setAttribute("class", donne ? "ab-an" : "ab-ah");
         d2.setAttribute("class", "ab-ah");
-        show(m1, apres ? 1 : 0);
+        show(m1, donne ? 1 : 0);
         show(p2, apres ? 1 : 0);
-        setFx(l1, apres ? "HO^{−}" : "H_{2}O");
+        setFx(l1, donne ? "HO^{−}" : "H_{2}O");
         setFx(l2, apres ? "H_{3}O^{+}" : "H_{2}O");
-        ti.set(p.tit || "Deux molécules d’eau", p.sub || "l’eau est un ampholyte");
+        /* titres et étiquettes changent ensemble, au moment où les molécules deviennent HO⁻ et H₃O⁺ */
+        if (apres) ti.set("Un proton est transféré", "HO^{−} et H_{3}O^{+} se forment");
+        else if (ap > 0) ti.set("Dans l’eau pure", "une molécule d’eau cède un proton à l’autre");
+        else ti.set("Dans l’eau pure", "l’eau est un ampholyte");
         return;
       }
 

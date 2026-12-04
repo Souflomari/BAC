@@ -198,12 +198,12 @@ export function scenesD(ctx, O, QUIZ) {
         this.ti.set(p.tit || "Ce qu’il faut savoir", p.sub || "le logarithme décimal");
       } else if (m === "qr1") {
         setFx(this.cMain, "Zn_{(s)} + Cu^{2+}_{(aq)} ⇄ Zn^{2+}_{(aq)} + Cu_{(s)}");
-        setFx(this.cSub, "espèces en présence : deux métaux solides et deux ions dissous");
-        this.ti.set(p.tit || "Quotient de réaction : présence de solides", p.sub || "sujet 2012, session normale, 2ᵉ partie");
+        setFx(this.cSub, "équation de la réaction étudiée");
+        this.ti.set(p.tit || "Expression de *Q*_{r}", p.sub || "sujet 2012, session normale, 2ᵉ partie");
       } else if (m === "qr2") {
         setFx(this.cMain, `${COEF_PILE} Ag^{+}_{(aq)} + Cr_{(s)} ⇄ ${COEF_PILE} Ag_{(s)} + Cr^{3+}_{(aq)}`);
-        setFx(this.cSub, "équation bilan de la pile argent-chrome");
-        this.ti.set(p.tit || "Quotient de réaction : nombres stœchiométriques", p.sub || "sujet 2020, session normale, partie 2");
+        setFx(this.cSub, "réaction entre les couples Ag^{+}/Ag et Cr^{3+}/Cr");
+        this.ti.set(p.tit || "Expression de *Q*_{r}", p.sub || "sujet 2020, session normale, partie 2");
       } else if (m === "c2012") {
         setFx(this.cMain, "CH_{3}COOH_{(aq)} + NH_{3(aq)} ⇄ CH_{3}COO^{−}_{(aq)} + NH_{4(aq)}^{+}");
         setFx(this.cSub, `couple 1 : p*K*_{A1} = ${fr(C12.pka1, 1)}   ·   couple 2 : p*K*_{A2} = ${fr(C12.pka2, 1)}`);

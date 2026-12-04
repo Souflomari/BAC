@@ -14,7 +14,7 @@
  */
 import { frTex, sciTex } from "./nombre.js";
 import {
-  PKA, KE, PKE, PH_NEUTRE, INDICATEURS, teinteInd,
+  PKA, KE, PKE, PH_NEUTRE, TEMP_C, K_GRAND, F_DIL, DEMI_PCT, CENT_PCT, INDICATEURS, teinteInd,
   hDe, hoDePh, phDeHo, phReel, phBaseReel, tauDePh, qrDePh, kaDeTau,
   rapCouple, partAcide, partBase, kDeuxCouples, tauEquimol,
   S22, S20, S21, S23, S15, S19, C12,
@@ -68,6 +68,15 @@ const num = (x, n = 3) => {
 };
 const m = (s) => `\\mathrm{${s}}`;
 const aq = (s) => `${s}{}_{(aq)}`;
+/* Valeurs de la leçon, jamais retapées : température, produit ionique, neutralité, seuil de grand K */
+const T25 = `${TEMP_C}\\ ^\\circ\\mathrm{C}`;
+const KE_TEX = sci(KE, 1), H7_TEX = sci(10 ** -PH_NEUTRE, 1), PH7_TEX = frTex(PH_NEUTRE, 1);
+const KGRAND_EXP = Math.log10(K_GRAND);
+const DPH_PROCHE = 0.2, DPH_LOIN = 3;                 // choix d’auteur : écarts au pK_A des deux solutions de la dernière question
+const PCT = (x) => `${x}\\ \\%`;
+const TAU_DEMI = frTex(DEMI_PCT / 100, 2);
+const BAR = (x) => `${String(x).replace(".", ",")}\u00a0pt`;
+const milliers = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,");
 
 const ACIDES = [
   { id: "metha", nom: "l’acide méthanoïque", de: "d’acide méthanoïque", AH: "HCOOH", A: "HCOO^-", pka: PKA.metha, decPka: 2 },
@@ -95,7 +104,8 @@ const BASES = [
 const CS = [1, 2, 5];
 
 function svgDistribution(pka, labelAH, labelA) {
-  const W = 520, H = 220, x0 = 56, x1 = 486, y0 = 184, y1 = 26;
+  /* Textes à 20 unités dans un viewBox de 540 : au moins 11 px réels sur un écran de 390 px */
+  const W = 540, H = 270, x0 = 84, x1 = 470, y0 = 214, y1 = 34, FS = 20;
   const X = (ph) => x0 + ((x1 - x0) * ph) / 14;
   const Y = (pct) => y0 - ((y0 - y1) * pct) / 100;
   let pA = "", pB = "";
@@ -105,13 +115,13 @@ function svgDistribution(pka, labelAH, labelA) {
     pB += `${X(ph).toFixed(1)},${Y(partBase(ph, pka) * 100).toFixed(1)} `;
   }
   const ticksX = [0, 2, 4, 6, 8, 10, 12, 14]
-    .map((v) => `<line x1="${X(v).toFixed(1)}" y1="${y0}" x2="${X(v).toFixed(1)}" y2="${y0 + 5}" stroke="var(--color-text-secondary)" stroke-width="1.5"/><text x="${X(v).toFixed(1)}" y="${y0 + 20}" text-anchor="middle" font-size="12" fill="var(--color-text-secondary)">${v}</text>`)
+    .map((v) => `<line x1="${X(v).toFixed(1)}" y1="${y0}" x2="${X(v).toFixed(1)}" y2="${y0 + 6}" stroke="var(--color-text-secondary)" stroke-width="1.5"/><text x="${X(v).toFixed(1)}" y="${y0 + 28}" text-anchor="middle" font-size="${FS}" fill="var(--color-text-secondary)">${v}</text>`)
     .join("");
   const subTicks = Array.from({ length: 15 }, (_, v) => `<line x1="${X(v).toFixed(1)}" y1="${y1}" x2="${X(v).toFixed(1)}" y2="${y0}" stroke="var(--color-border-soft)" stroke-width="0.7"/>`).join("");
-  const ticksY = [0, 50, 100]
-    .map((v) => `<line x1="${x0 - 5}" y1="${Y(v).toFixed(1)}" x2="${x1}" y2="${Y(v).toFixed(1)}" stroke="var(--color-border-soft)" stroke-width="${v === 50 ? "1.2" : "0.8"}" ${v === 50 ? 'stroke-dasharray="4 4"' : ""}/><text x="${x0 - 9}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--color-text-secondary)">${v} %</text>`)
+  const ticksY = [0, DEMI_PCT, CENT_PCT]
+    .map((v) => `<line x1="${x0 - 6}" y1="${Y(v).toFixed(1)}" x2="${x1}" y2="${Y(v).toFixed(1)}" stroke="var(--color-border-soft)" stroke-width="${v === DEMI_PCT ? "1.2" : "0.8"}" ${v === DEMI_PCT ? 'stroke-dasharray="4 4"' : ""}/><text x="${x0 - 12}" y="${(Y(v) + 7).toFixed(1)}" text-anchor="end" font-size="${FS}" fill="var(--color-text-secondary)">${v}\u202f%</text>`)
     .join("");
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Diagramme de distribution des deux formes du couple en fonction du pH">${subTicks}${ticksY}<line x1="${x0}" y1="${y0}" x2="${x1 + 8}" y2="${y0}" stroke="var(--color-text-primary)" stroke-width="1.5"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1 - 6}" stroke="var(--color-text-primary)" stroke-width="1.5"/>${ticksX}<text x="${x1 + 12}" y="${y0 + 4}" font-size="12" font-weight="700" fill="var(--color-text-primary)">pH</text><polyline fill="none" stroke="var(--color-text-primary)" stroke-width="2.2" stroke-dasharray="7 4" points="${pA.trim()}"/><polyline fill="none" stroke="var(--color-signal)" stroke-width="2.5" points="${pB.trim()}"/><text x="${x0 + 12}" y="${y1 + 18}" font-size="12" font-weight="700" fill="var(--color-text-primary)">% ${labelAH}</text><text x="${x1 - 10}" y="${y1 + 18}" text-anchor="end" font-size="12" font-weight="700" fill="var(--color-signal)">% ${labelA}</text></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Diagramme de distribution des deux formes du couple en fonction du pH">${subTicks}${ticksY}<line x1="${x0}" y1="${y0}" x2="${x1 + 10}" y2="${y0}" stroke="var(--color-text-primary)" stroke-width="1.5"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1 - 8}" stroke="var(--color-text-primary)" stroke-width="1.5"/>${ticksX}<text x="${x1 + 16}" y="${y0 + 7}" font-size="${FS}" font-weight="700" fill="var(--color-text-primary)">pH</text><polyline fill="none" stroke="var(--color-text-primary)" stroke-width="2.2" stroke-dasharray="7 4" points="${pA.trim()}"/><polyline fill="none" stroke="var(--color-signal)" stroke-width="2.5" points="${pB.trim()}"/><text x="${x0 + 12}" y="${y1 + 32}" font-size="${FS}" font-weight="700" fill="var(--color-text-primary)">% ${labelAH}</text><text x="${x1 - 10}" y="${y1 + 32}" text-anchor="end" font-size="${FS}" font-weight="700" fill="var(--color-signal)">% ${labelA}</text></svg>`;
 }
 
 export const EXERCICES = [
@@ -121,7 +131,7 @@ export const EXERCICES = [
     titre: "Quotient de réaction : solvant, solides et exposants",
     niveau: 1,
     capacites: CAPAB("2.2.2.3"),
-    erreurs: ["quotient renversé", "eau solvant écrite dans Q_r", "solide écrit dans Q_r", "coefficient mis en facteur", "coefficient oublié"],
+    erreurs: ["quotient renversé", "eau solvant écrite dans $Q_r$", "solide écrit dans $Q_r$", "coefficient mis en facteur", "coefficient oublié"],
     gen(h) {
       const cas = h.int(0, 3);
       if (cas === 0) {
@@ -134,7 +144,7 @@ export const EXERCICES = [
             q: "Quelle est l’expression littérale du quotient de réaction $Q_r$ dans un état donné ?",
             options: h.melange([
               { t: `$Q_r = \\dfrac{[${m(a.A)}][${m("H_3O^+")}]}{[${m(a.AH)}]}$`, ok: true },
-              { t: `$Q_r = \\dfrac{[${m(a.A)}][${m("H_3O^+")}]}{[${m(a.AH)}][${m("H_2O")}]}$`, fb: "Eau solvant écrite dans $Q_r$ : l’eau est le solvant, seules les espèces dissoutes figurent par leur concentration.", erreur: "eau solvant écrite dans Q_r" },
+              { t: `$Q_r = \\dfrac{[${m(a.A)}][${m("H_3O^+")}]}{[${m(a.AH)}][${m("H_2O")}]}$`, fb: "Eau solvant écrite dans $Q_r$ : l’eau est le solvant, seules les espèces dissoutes figurent par leur concentration.", erreur: "eau solvant écrite dans $Q_r$" },
               { t: `$Q_r = \\dfrac{[${m(a.AH)}]}{[${m(a.A)}][${m("H_3O^+")}]}$`, fb: "Quotient renversé : les produits vont au numérateur et les réactifs au dénominateur.", erreur: "quotient renversé" },
               { t: `$Q_r = \\dfrac{[${m(a.AH)}][${m("H_2O")}]}{[${m(a.A)}][${m("H_3O^+")}]}$`, fb: "Quotient renversé et eau incluse : produits en haut, réactifs en bas, sans l’eau solvant.", erreur: "quotient renversé" },
             ]),
@@ -152,9 +162,9 @@ export const EXERCICES = [
             q: "Quelle est l’expression littérale du quotient de réaction $Q_r$ ?",
             options: h.melange([
               { t: "$Q_r = \\dfrac{[\\mathrm{Zn^{2+}}]}{[\\mathrm{Cu^{2+}}]}$", ok: true },
-              { t: "$Q_r = \\dfrac{[\\mathrm{Zn^{2+}}][\\mathrm{Cu}]}{[\\mathrm{Cu^{2+}}][\\mathrm{Zn}]}$", fb: "Solides écrits dans $Q_r$ : $\\mathrm{Zn_{(s)}}$ et $\\mathrm{Cu_{(s)}}$ ne sont pas des espèces dissoutes.", erreur: "solide écrit dans Q_r" },
+              { t: "$Q_r = \\dfrac{[\\mathrm{Zn^{2+}}][\\mathrm{Cu}]}{[\\mathrm{Cu^{2+}}][\\mathrm{Zn}]}$", fb: "Solides écrits dans $Q_r$ : $\\mathrm{Zn_{(s)}}$ et $\\mathrm{Cu_{(s)}}$ ne sont pas des espèces dissoutes.", erreur: "solide écrit dans $Q_r$" },
               { t: "$Q_r = \\dfrac{[\\mathrm{Cu^{2+}}]}{[\\mathrm{Zn^{2+}}]}$", fb: "Quotient renversé : le produit dissous $\\mathrm{Zn^{2+}}$ doit être au numérateur.", erreur: "quotient renversé" },
-              { t: "$Q_r = \\dfrac{[\\mathrm{Zn^{2+}}]}{[\\mathrm{Cu^{2+}}][\\mathrm{Zn}]}$", fb: "Solide écrit au dénominateur : le métal solide $\\mathrm{Zn_{(s)}}$ ne figure pas dans $Q_r$.", erreur: "solide écrit dans Q_r" },
+              { t: "$Q_r = \\dfrac{[\\mathrm{Zn^{2+}}]}{[\\mathrm{Cu^{2+}}][\\mathrm{Zn}]}$", fb: "Solide écrit au dénominateur : le métal solide $\\mathrm{Zn_{(s)}}$ ne figure pas dans $Q_r$.", erreur: "solide écrit dans $Q_r$" },
             ]),
           }],
           correction: [
@@ -191,7 +201,7 @@ export const EXERCICES = [
           q: "Quelle est l’expression littérale de $Q_r$ ?",
           options: h.melange([
             { t: "$Q_r = \\dfrac{[\\mathrm{NH_4^+}][\\mathrm{HO^-}]}{[\\mathrm{NH_3}]}$", ok: true },
-            { t: "$Q_r = \\dfrac{[\\mathrm{NH_4^+}][\\mathrm{HO^-}]}{[\\mathrm{NH_3}][\\mathrm{H_2O}]}$", fb: "Eau solvant écrite dans $Q_r$ : $\\mathrm{H_2O_{(l)}}$ est le solvant et ne figure pas dans $Q_r$.", erreur: "eau solvant écrite dans Q_r" },
+            { t: "$Q_r = \\dfrac{[\\mathrm{NH_4^+}][\\mathrm{HO^-}]}{[\\mathrm{NH_3}][\\mathrm{H_2O}]}$", fb: "Eau solvant écrite dans $Q_r$ : $\\mathrm{H_2O_{(l)}}$ est le solvant et ne figure pas dans $Q_r$.", erreur: "eau solvant écrite dans $Q_r$" },
             { t: "$Q_r = \\dfrac{[\\mathrm{NH_3}]}{[\\mathrm{NH_4^+}][\\mathrm{HO^-}]}$", fb: "Quotient renversé : les produits dissous vont au numérateur.", erreur: "quotient renversé" },
           ]),
         }],
@@ -208,7 +218,7 @@ export const EXERCICES = [
     titre: "Constante d’équilibre K, état initial et dilution",
     niveau: 2,
     capacites: CAPAB("2.2.2.2", "2.2.2.4", "2.2.2.5"),
-    erreurs: ["K dépendrait de C", "Q_r confondu avec K", "équilibre pris pour un arrêt", "τ fixé par K seul", "catalyseur change K"],
+    erreurs: ["K dépendrait de C", "$Q_r$ confondu avec $K$", "équilibre pris pour un arrêt", "τ fixé par K seul", "catalyseur change K"],
     gen(h) {
       const T = tire(() => {
         const a = h.pick(ACIDES);
@@ -220,7 +230,7 @@ export const EXERCICES = [
       const tol = { rel: 0.02 };
       const opeQ = h.int(0, 1) === 0;
       return {
-        enonce: `<p>À $25\\ ^\\circ\\mathrm{C}$, deux flacons contiennent ${T.a.nom} ($\\mathrm{AH + H_2O \\rightleftarrows A^- + H_3O^+}$) aux concentrations $C_1 = ${num(T.C1, 2)}\\ \\text{mol·L}^{-1}$ ($\\mathrm{pH}_1 = ${frTex(T.pH1, 2)}$) et $C_2 = ${num(T.C2, 2)}\\ \\text{mol·L}^{-1}$ ($\\mathrm{pH}_2 = ${frTex(T.pH2, 2)}$). Dans le premier flacon, $Q_{r,\\text{éq}} \\approx ${sci(T.qr1, 3)}$.</p>`,
+        enonce: `<p>À $${T25}$, deux flacons contiennent ${T.a.nom} ($\\mathrm{AH + H_2O \\rightleftarrows A^- + H_3O^+}$) aux concentrations $C_1 = ${num(T.C1, 2)}\\ \\text{mol·L}^{-1}$ ($\\mathrm{pH}_1 = ${frTex(T.pH1, 2)}$) et $C_2 = ${num(T.C2, 2)}\\ \\text{mol·L}^{-1}$ ($\\mathrm{pH}_2 = ${frTex(T.pH2, 2)}$). Dans le premier flacon, $Q_{r,\\text{éq}} \\approx ${sci(T.qr1, 3)}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "Q_r,éq = K indépendant de la concentration initiale",
@@ -237,13 +247,13 @@ export const EXERCICES = [
               q: "Laquelle de ces opérations peut modifier la constante d’équilibre $K$ associée à cette équation ?",
               options: h.melange([
                 { t: "modifier la température de la solution", ok: true },
-                { t: "diluer la solution dix fois à température constante", fb: "$K$ supposée dépendre de l’état initial : $K$ ne dépend que de la réaction et de la température.", erreur: "K dépendrait de C" },
+                { t: `diluer la solution ${T.f} fois à température constante`, fb: "$K$ supposée dépendre de l’état initial : $K$ ne dépend que de la réaction et de la température.", erreur: "K dépendrait de C" },
                 { t: "ajouter un catalyseur dans le bécher", fb: "Catalyseur supposé déplacer l’équilibre : il accélère autant les deux sens sans changer $K$.", erreur: "catalyseur change K" },
               ]),
             }
             : {
               type: "qcm", sujet: "τ dépend de K et de l’état initial",
-              q: "Quand on passe de $C_1$ à $C_2 = C_1 / 10$ à $25\\ ^\\circ\\mathrm{C}$, que font $K$ et $\\tau$ ?",
+              q: `Quand on passe de $C_1$ à $C_2 = C_1 / ${T.f}$ à $${T25}$, que font $K$ et $\\tau$ ?`,
               options: h.melange([
                 { t: "$K$ reste identique et $\\tau$ augmente", ok: true },
                 { t: "$K$ et $\\tau$ restent tous les deux identiques", fb: "$\\tau$ supposé fixé par $K$ seul : $\\tau$ dépend à la fois de $K$ et de la concentration initiale $C$.", erreur: "τ fixé par K seul" },
@@ -252,17 +262,17 @@ export const EXERCICES = [
             },
           {
             type: "qcm", sujet: "évolution de Q_r après l’instant d’une dilution",
-            q: "On dilue $10$ fois le premier flacon déjà à l’équilibre. À l’instant de la dilution et juste après…",
+            q: `On dilue $${T.f}$ fois le premier flacon déjà à l’équilibre. À l’instant de la dilution et juste après…`,
             options: h.melange([
-              { t: "$Q_r$ tombe à $K/10$, puis remonte jusqu’à $K$", ok: true },
-              { t: "$Q_r$ reste égal à $K$ dès l’instant de la dilution", fb: "$Q_r$ confondu avec $K$ : à l’instant où chaque concentration est divisée par $10$, $Q_r$ vaut $K/10$.", erreur: "Q_r confondu avec K" },
-              { t: "$Q_r$ tombe à $K/10$ et y reste figé", fb: "Équilibre pris pour un arrêt : les réactions directe et inverse continuent et ramènent $Q_r$ jusqu’à $K$.", erreur: "équilibre pris pour un arrêt" },
+              { t: `$Q_r$ tombe à $K/${T.f}$, puis remonte jusqu’à $K$`, ok: true },
+              { t: "$Q_r$ reste égal à $K$ dès l’instant de la dilution", fb: `$Q_r$ confondu avec $K$ : à l’instant où chaque concentration est divisée par $${T.f}$, $Q_r$ vaut $K/${T.f}$.`, erreur: "$Q_r$ confondu avec $K$" },
+              { t: `$Q_r$ tombe à $K/${T.f}$ et y reste figé`, fb: "Équilibre pris pour un arrêt : les réactions directe et inverse continuent et ramènent $Q_r$ jusqu’à $K$.", erreur: "équilibre pris pour un arrêt" },
             ]),
           },
         ],
         correction: [
           { tex: `Q_{r,\\text{éq}} = \\dfrac{(10^{-${frTex(T.pH2, 2)}})^2}{${num(T.C2, 2)} - 10^{-${frTex(T.pH2, 2)}}} \\approx ${sci(T.qr2, 3)}`, r: "Aux arrondis près, les deux flacons ont la même constante $K$." },
-          { t: "$K$ ne dépend que de l’équation et de la température ; $\\tau$ dépend de $K$ et de l’état initial. Lors d’une dilution $\\times 10$, $Q_r$ chute à $K/10$ puis remonte jusqu’à $K$." },
+          { t: `$K$ ne dépend que de l’équation et de la température ; $\\tau$ dépend de $K$ et de l’état initial. Lors d’une dilution $\\times ${T.f}$, $Q_r$ chute à $K/${T.f}$ puis remonte jusqu’à $K$.` },
         ],
       };
     },
@@ -274,7 +284,7 @@ export const EXERCICES = [
     titre: "Produit ionique de l’eau, nature d’une solution et ions HO⁻",
     niveau: 1,
     capacites: CAPAB("2.2.3.1", "2.2.3.2", "2.2.3.3", "2.2.3.4"),
-    erreurs: ["−log[HO⁻] pris pour le pH", "pH et concentration confondus", "contient HO⁻ donc basique", "pH neutre pris égal à pK_e", "deux ions présents donc neutre"],
+    erreurs: ["−log[HO⁻] pris pour le pH", "pH et concentration confondus", "signe de log[HO⁻] perdu", "contient HO⁻ donc basique", "contient H₃O⁺ donc acide", "pH neutre pris égal à $pK_e$", "deux ions présents donc neutre"],
     gen(h) {
       const T = tire(() => {
         const mant = h.pick([1.0, 2.0, 2.5, 4.0, 5.0]);
@@ -288,48 +298,48 @@ export const EXERCICES = [
       const sensHoVersPh = h.int(0, 1) === 0;
       const q1Neutre = h.int(0, 2) === 0;
       return {
-        enonce: `<p>On travaille à $25\\ ^\\circ\\mathrm{C}$, température à laquelle le produit ionique de l’eau vaut $K_e = 1{,}0 \\times 10^{-14}$ ($\\mathrm{p}K_e = 14$).</p>`,
+        enonce: `<p>On travaille à $${T25}$, température à laquelle le produit ionique de l’eau vaut $K_e = ${KE_TEX}$ ($\\mathrm{p}K_e = ${PKE}$).</p>`,
         questions: [
           q1Neutre
             ? {
               type: "qcm", sujet: "K_e et le pH d’une solution neutre à 25 °C",
-              q: "Quel est le pH d’une solution aqueuse neutre à $25\\ ^\\circ\\mathrm{C}$ ?",
+              q: `Quel est le pH d’une solution aqueuse neutre à $${T25}$ ?`,
               options: h.melange([
-                { t: "$7{,}0$ : car $[\\mathrm{H_3O^+}] = [\\mathrm{HO^-}] = \\sqrt{K_e}$", ok: true },
-                { t: "$14$ : car $\\mathrm{pH} = \\mathrm{p}K_e$", fb: "pH neutre pris égal à $\\mathrm{p}K_e$ : $[\\mathrm{H_3O^+}]^2 = K_e$ donne $2\\,\\mathrm{pH} = \\mathrm{p}K_e = 14$, soit $\\mathrm{pH} = 7{,}0$.", erreur: "pH neutre pris égal à pK_e" },
-                { t: "$1{,}0 \\times 10^{-7}$ : la concentration des ions", fb: "Concentration prise pour le pH : $1{,}0 \\times 10^{-7}\\ \\text{mol·L}^{-1}$ est $[\\mathrm{H_3O^+}]$, dont le pH vaut $7{,}0$.", erreur: "pH et concentration confondus" },
+                { t: `$${PH7_TEX}$ : car $[\\mathrm{H_3O^+}] = [\\mathrm{HO^-}] = \\sqrt{K_e}$`, ok: true },
+                { t: `$${PKE}$ : car $\\mathrm{pH} = \\mathrm{p}K_e$`, fb: `pH neutre pris égal à $\\mathrm{p}K_e$ : $[\\mathrm{H_3O^+}]^2 = K_e$ donne $2\\,\\mathrm{pH} = \\mathrm{p}K_e = ${PKE}$, soit $\\mathrm{pH} = ${PH7_TEX}$.`, erreur: "pH neutre pris égal à $pK_e$" },
+                { t: `$${H7_TEX}$ : la concentration des ions`, fb: `Concentration prise pour le pH : $${H7_TEX}\\ \\text{mol·L}^{-1}$ est $[\\mathrm{H_3O^+}]$, dont le pH vaut $${PH7_TEX}$.`, erreur: "pH et concentration confondus" },
               ]),
             }
             : {
               type: "qcm", sujet: "nature d’une solution aqueuse selon son pH",
-              q: `Une solution aqueuse a un pH égal à $${frTex(T.phNat, 1)}$ à $25\\ ^\\circ\\mathrm{C}$. Quelle est sa nature ?`,
+              q: `Une solution aqueuse a un pH égal à $${frTex(T.phNat, 1)}$ à $${T25}$. Quelle est sa nature ?`,
               options: acide
                 ? h.melange([
-                  { t: "acide : $[\\mathrm{H_3O^+}] > [\\mathrm{HO^-}]$", ok: true },
-                  { t: "basique : elle contient aussi des ions $\\mathrm{HO^-}$", fb: "Présence d’ions $\\mathrm{HO^-}$ prise pour de la basicité : toute solution aqueuse en contient, mais ici $[\\mathrm{HO^-}] < [\\mathrm{H_3O^+}]$.", erreur: "contient HO⁻ donc basique" },
-                  { t: "neutre : les deux ions $\\mathrm{H_3O^+}$ et $\\mathrm{HO^-}$ coexistent", fb: "Coexistence confondue avec égalité : une solution n’est neutre que si $[\\mathrm{H_3O^+}] = [\\mathrm{HO^-}]$.", erreur: "deux ions présents donc neutre" },
+                  { t: "acide : il y a plus d’ions $\\mathrm{H_3O^+}$ que d’ions $\\mathrm{HO^-}$", ok: true },
+                  { t: "basique : il y a aussi des ions $\\mathrm{HO^-}$ dans la solution", fb: "Présence d’ions $\\mathrm{HO^-}$ prise pour de la basicité : toute solution aqueuse en contient, mais ici $[\\mathrm{HO^-}] < [\\mathrm{H_3O^+}]$.", erreur: "contient HO⁻ donc basique" },
+                  { t: "neutre : il y a des ions $\\mathrm{H_3O^+}$ et des ions $\\mathrm{HO^-}$", fb: "Coexistence confondue avec égalité : une solution n’est neutre que si $[\\mathrm{H_3O^+}] = [\\mathrm{HO^-}]$.", erreur: "deux ions présents donc neutre" },
                 ])
                 : h.melange([
-                  { t: "basique : $[\\mathrm{HO^-}] > [\\mathrm{H_3O^+}]$", ok: true },
-                  { t: "neutre : les deux ions $\\mathrm{H_3O^+}$ et $\\mathrm{HO^-}$ coexistent", fb: "Coexistence confondue avec égalité : ici $\\mathrm{pH} > 7$, donc $[\\mathrm{HO^-}] > [\\mathrm{H_3O^+}]$.", erreur: "deux ions présents donc neutre" },
-                  { t: "acide : elle contient encore des ions $\\mathrm{H_3O^+}$", fb: "Comparaison oubliée : à $\\mathrm{pH} > 7$, $[\\mathrm{HO^-}]$ dépasse largement $[\\mathrm{H_3O^+}]$.", erreur: "contient HO⁻ donc basique" },
+                  { t: "basique : il y a plus d’ions $\\mathrm{HO^-}$ que d’ions $\\mathrm{H_3O^+}$", ok: true },
+                  { t: "neutre : il y a des ions $\\mathrm{H_3O^+}$ et des ions $\\mathrm{HO^-}$", fb: `Coexistence confondue avec égalité : ici $\\mathrm{pH} > ${PH7_TEX}$, donc $[\\mathrm{HO^-}] > [\\mathrm{H_3O^+}]$.`, erreur: "deux ions présents donc neutre" },
+                  { t: "acide : il y a encore des ions $\\mathrm{H_3O^+}$ dans la solution", fb: `Comparaison oubliée : à $\\mathrm{pH} > ${PH7_TEX}$, $[\\mathrm{HO^-}]$ dépasse largement $[\\mathrm{H_3O^+}]$.`, erreur: "contient H₃O⁺ donc acide" },
                 ]),
             },
           sensHoVersPh
             ? {
               type: "nombre", sujet: "calculer le pH depuis [HO⁻]",
-              q: `Dans une solution aqueuse à $25\\ ^\\circ\\mathrm{C}$, $[\\mathrm{HO^-}] = ${sci(T.ho, 2)}\\ \\text{mol·L}^{-1}$. Calcule son pH.`,
+              q: `Dans une solution aqueuse à $${T25}$, $[\\mathrm{HO^-}] = ${sci(T.ho, 2)}\\ \\text{mol·L}^{-1}$. Calcule son pH.`,
               reponse: T.pH, tol: { abs: 0.06 }, indice: "$[\\mathrm{H_3O^+}] = \\dfrac{K_e}{[\\mathrm{HO^-}]} \\implies \\mathrm{pH} = \\mathrm{p}K_e + \\log[\\mathrm{HO^-}]$.",
               pieges: pieges(T.pH, { abs: 0.06 }, [
-                { v: T.poh, fb: "$\\mathrm{-\\log[HO^-]}$ pris pour le pH : passe par $[\\mathrm{H_3O^+}] = K_e / [\\mathrm{HO^-}]$ (ou $\\mathrm{pH} = 14 + \\log[\\mathrm{HO^-}]$).", erreur: "−log[HO⁻] pris pour le pH" },
-                { v: PKE + T.poh, fb: "Signe de $\\log[\\mathrm{HO^-}]$ perdu : $\\log[\\mathrm{HO^-}]$ est négatif, donc $\\mathrm{pH} = 14 - " + frTex(T.poh, 1) + "$.", erreur: "pH et concentration confondus" },
+                { v: T.poh, fb: `$\\mathrm{-\\log[HO^-]}$ pris pour le pH : passe par $[\\mathrm{H_3O^+}] = K_e / [\\mathrm{HO^-}]$ (ou $\\mathrm{pH} = ${PKE} + \\log[\\mathrm{HO^-}]$).`, erreur: "−log[HO⁻] pris pour le pH" },
+                { v: PKE + T.poh, fb: `Signe de $\\log[\\mathrm{HO^-}]$ perdu : $\\log[\\mathrm{HO^-}]$ est négatif, donc $\\mathrm{pH} = ${PKE} - ${frTex(T.poh, 1)}$.`, erreur: "signe de log[HO⁻] perdu" },
               ]),
             }
             : {
               type: "nombre", sujet: "calculer [HO⁻] depuis le pH",
-              q: `Une solution basique a un pH égal à $${frTex(Number(T.pH.toFixed(1)), 1)}$ à $25\\ ^\\circ\\mathrm{C}$. Calcule $[\\mathrm{HO^-}]$ en $\\text{mol·L}^{-1}$.`,
+              q: `Une solution basique a un pH égal à $${frTex(Number(T.pH.toFixed(1)), 1)}$ à $${T25}$. Calcule $[\\mathrm{HO^-}]$ en $\\text{mol·L}^{-1}$.`,
               reponse: hoDePh(Number(T.pH.toFixed(1))), tol: { rel: 0.04 }, unite: "mol·L⁻¹",
-              indice: "$[\\mathrm{HO^-}] = \\dfrac{K_e}{[\\mathrm{H_3O^+}]} = 10^{\\mathrm{pH} - 14}$.",
+              indice: `$[\\mathrm{HO^-}] = \\dfrac{K_e}{[\\mathrm{H_3O^+}]} = 10^{\\mathrm{pH} - ${PKE}}$.`,
               pieges: pieges(hoDePh(Number(T.pH.toFixed(1))), { rel: 0.04 }, [
                 { v: hDe(Number(T.pH.toFixed(1))), fb: "$10^{-\\mathrm{pH}}$ donne $[\\mathrm{H_3O^+}]$, pas $[\\mathrm{HO^-}]$ : utilise $[\\mathrm{HO^-}] = K_e / 10^{-\\mathrm{pH}}$.", erreur: "−log[HO⁻] pris pour le pH" },
                 { v: KE / Number(T.pH.toFixed(1)), fb: "pH pris pour une concentration : on divise $K_e$ par $10^{-\\mathrm{pH}}$, pas par le nombre pH.", erreur: "pH et concentration confondus" },
@@ -337,7 +347,7 @@ export const EXERCICES = [
             },
         ],
         correction: [
-          { tex: "2\\,\\mathrm{H_2O_{(l)} \\rightleftarrows H_3O^+_{(aq)} + HO^-_{(aq)}}\\quad;\\quad K_e = [\\mathrm{H_3O^+}][\\mathrm{HO^-}] = 1{,}0\\times10^{-14}", r: "À $25\\ ^\\circ\\mathrm{C}$, la frontière de neutralité est $\\mathrm{pH} = \\tfrac{1}{2}\\,\\mathrm{p}K_e = 7{,}0$." },
+          { tex: `2\\,\\mathrm{H_2O_{(l)} \\rightleftarrows H_3O^+_{(aq)} + HO^-_{(aq)}}\\quad;\\quad K_e = [\\mathrm{H_3O^+}][\\mathrm{HO^-}] = ${KE_TEX}`, r: `À $${T25}$, la frontière de neutralité est $\\mathrm{pH} = \\tfrac{1}{2}\\,\\mathrm{p}K_e = ${PH7_TEX}$.` },
           { tex: `\\mathrm{pH} = \\mathrm{p}K_e + \\log[\\mathrm{HO^-}] \\approx ${frTex(T.pH, 2)}`, r: "Lien direct entre le pH et la concentration en ions hydroxyde." },
         ],
       };
@@ -347,10 +357,10 @@ export const EXERCICES = [
   /* 4 : C et pH -> K_A et pK_A */
   {
     id: "ab-ka-ph",
-    titre: "Constante d’acidité K_A et pK_A à partir de C et du pH",
+    titre: "Constante d’acidité Kₐ et pKₐ à partir de C et du pH",
     niveau: 2,
     capacites: CAPAB("2.2.3.5", "2.2.3.6"),
-    erreurs: ["acide faible supposé intact", "carré oublié au numérateur", "pK_A pris égal au pH", "signe moins oublié dans pK_A"],
+    erreurs: ["acide faible supposé intact", "carré oublié au numérateur", "$pK_A$ pris égal au pH", "signe moins oublié dans $pK_A$"],
     gen(h) {
       const T = tire(() => {
         const a = h.pick(ACIDES);
@@ -381,8 +391,8 @@ export const EXERCICES = [
             reponse: T.pka, tol: tolPka,
             indice: "$\\mathrm{p}K_A = -\\log K_A$.",
             pieges: pieges(T.pka, tolPka, [
-              { v: T.pH, fb: "$\\mathrm{p}K_A$ pris égal au pH : le pH dépend de $C$, tandis que $\\mathrm{p}K_A = -\\log K_A$.", erreur: "pK_A pris égal au pH" },
-              { v: -T.pka, fb: "Signe moins oublié : $\\mathrm{p}K_A = -\\log K_A$ est positif ici.", erreur: "signe moins oublié dans pK_A" },
+              { v: T.pH, fb: "$\\mathrm{p}K_A$ pris égal au pH : le pH dépend de $C$, tandis que $\\mathrm{p}K_A = -\\log K_A$.", erreur: "$pK_A$ pris égal au pH" },
+              { v: -T.pka, fb: "Signe moins oublié : $\\mathrm{p}K_A = -\\log K_A$ est positif ici.", erreur: "signe moins oublié dans $pK_A$" },
             ]),
           },
         ],
@@ -400,7 +410,7 @@ export const EXERCICES = [
     titre: "Relier la constante d’acidité à C et au taux d’avancement τ",
     niveau: 2,
     capacites: CAPAB("2.2.3.5", "2.2.2.3"),
-    erreurs: ["acide faible supposé intact", "C simplifiée à tort", "mantisse ignorée dans −log K_A"],
+    erreurs: ["acide faible supposé intact", "C simplifiée à tort", "mantisse ignorée dans −log $K_A$"],
     gen(h) {
       const T = tire(() => {
         const C = h.pick([2e-3, 5e-3, 1e-2, 2e-2]);
@@ -439,8 +449,8 @@ export const EXERCICES = [
             reponse: T.pka, tol: tolPka,
             indice: "$\\mathrm{p}K_A = -\\log K_A$ : prends en compte la mantisse et l’exposant.",
             pieges: pieges(T.pka, tolPka, [
-              { v: T.expSeul, fb: "Mantisse ignorée : tu n’as gardé que l’exposant de $10$, calcule $-\\log K_A$ complet.", erreur: "mantisse ignorée dans −log K_A" },
-              { v: T.expSeul - 1, fb: "Mantisse ignorée : calcule $-\\log K_A$ à la calculatrice.", erreur: "mantisse ignorée dans −log K_A" },
+              { v: T.expSeul, fb: "Mantisse ignorée : tu n’as gardé que l’exposant de $10$, calcule $-\\log K_A$ complet.", erreur: "mantisse ignorée dans −log $K_A$" },
+              { v: T.expSeul - 1, fb: "Mantisse ignorée : calcule $-\\log K_A$ à la calculatrice.", erreur: "mantisse ignorée dans −log $K_A$" },
             ]),
           },
         ],
@@ -458,7 +468,7 @@ export const EXERCICES = [
     titre: "Comparer des acides ou des bases à même concentration",
     niveau: 1,
     capacites: CAPAB("2.2.3.6"),
-    erreurs: ["force et concentration confondues", "échelle de pK_A lue à l’envers", "K_A et pK_A comparés sans conversion"],
+    erreurs: ["force et concentration confondues", "échelle de $pK_A$ lue à l’envers", "$K_A$ et $pK_A$ comparés sans conversion"],
     gen(h) {
       const C = h.pick([1e-3, 1e-2, 5e-2]);
       const mode = h.int(0, 2); // 0 : deux acides (pK_A), 1 : deux acides (K_A vs pK_A), 2 : deux bases (pK_A)
@@ -471,7 +481,7 @@ export const EXERCICES = [
             q: "Laquelle de ces deux solutions a le pH le plus bas ?",
             options: h.melange([
               { t: `${a1.nom} : son $\\mathrm{p}K_A$ est le plus petit`, ok: true },
-              { t: `${a2.nom} : son $\\mathrm{p}K_A$ est le plus grand`, fb: "Échelle de $\\mathrm{p}K_A$ lue à l’envers : plus le $\\mathrm{p}K_A$ est petit, plus $K_A$ est grand et plus le pH est bas.", erreur: "échelle de pK_A lue à l’envers" },
+              { t: `${a2.nom} : son $\\mathrm{p}K_A$ est le plus grand`, fb: "Échelle de $\\mathrm{p}K_A$ lue à l’envers : plus le $\\mathrm{p}K_A$ est petit, plus $K_A$ est grand et plus le pH est bas.", erreur: "échelle de $pK_A$ lue à l’envers" },
               { t: "les deux ont le même pH : même concentration $C$", fb: "Force et concentration confondues : à même concentration $C$, deux acides de $\\mathrm{p}K_A$ différents n’ont pas le même taux d’avancement.", erreur: "force et concentration confondues" },
             ]),
           }],
@@ -490,8 +500,8 @@ export const EXERCICES = [
             q: "Lequel des deux acides est le plus fort (donne le pH le plus bas à même $C$) ?",
             options: h.melange([
               { t: `${a1.nom} : $\\mathrm{p}K_{A1} = ${frTex(a1.pka, a1.decPka)} < ${frTex(a2.pka, a2.decPka)}$`, ok: true },
-              { t: `${a2.nom} : $${frTex(a2.pka, a2.decPka)} > ${sci(ka1, 2)}$`, fb: "$K_A$ et $\\mathrm{p}K_A$ comparés sans conversion : calcule d’abord $\\mathrm{p}K_{A1} = -\\log K_{A1} \\approx " + frTex(a1.pka, a1.decPka) + "$.", erreur: "K_A et pK_A comparés sans conversion" },
-              { t: `${a2.nom} : son $\\mathrm{p}K_A$ est plus élevé`, fb: "Échelle de $\\mathrm{p}K_A$ lue à l’envers : l’acide le plus fort a le plus petit $\\mathrm{p}K_A$.", erreur: "échelle de pK_A lue à l’envers" },
+              { t: `${a2.nom} : $${frTex(a2.pka, a2.decPka)} > ${sci(ka1, 2)}$`, fb: "$K_A$ et $\\mathrm{p}K_A$ comparés sans conversion : calcule d’abord $\\mathrm{p}K_{A1} = -\\log K_{A1} \\approx " + frTex(a1.pka, a1.decPka) + "$.", erreur: "$K_A$ et $pK_A$ comparés sans conversion" },
+              { t: `${a2.nom} : son $\\mathrm{p}K_A$ est plus élevé`, fb: "Échelle de $\\mathrm{p}K_A$ lue à l’envers : l’acide le plus fort a le plus petit $\\mathrm{p}K_A$.", erreur: "échelle de $pK_A$ lue à l’envers" },
             ]),
           }],
           correction: [
@@ -507,7 +517,7 @@ export const EXERCICES = [
           q: "Laquelle de ces deux solutions a le pH le plus élevé ?",
           options: h.melange([
             { t: `${b1.nom} : son couple a le plus grand $\\mathrm{p}K_A$`, ok: true },
-            { t: `${b2.nom} : son couple a le plus petit $\\mathrm{p}K_A$`, fb: "Règle des acides appliquée aux bases : plus le $\\mathrm{p}K_A$ est grand, plus l’acide conjugué est faible et plus la base est forte.", erreur: "échelle de pK_A lue à l’envers" },
+            { t: `${b2.nom} : son couple a le plus petit $\\mathrm{p}K_A$`, fb: "Règle des acides appliquée aux bases : plus le $\\mathrm{p}K_A$ est grand, plus l’acide conjugué est faible et plus la base est forte.", erreur: "échelle de $pK_A$ lue à l’envers" },
             { t: "les deux ont le même pH : même concentration $C$", fb: "Force et concentration confondues : deux bases de couples différents ne réagissent pas autant avec l’eau.", erreur: "force et concentration confondues" },
           ]),
         }],
@@ -524,7 +534,7 @@ export const EXERCICES = [
     titre: "Constante d’équilibre entre deux couples acide/base",
     niveau: 2,
     capacites: CAPAB("2.2.3.7"),
-    erreurs: ["rapport K_A2 / K_A1 inversé", "écart des pK_A pris pour K", "toute réaction acide-base dite totale", "K < 1 lu comme réaction nulle", "⇄ donc τ = 0,50"],
+    erreurs: ["rapport $K_{A2}$ / $K_{A1}$ inversé", "écart des $pK_A$ pris pour $K$", "toute réaction acide-base dite totale", "K < 1 lu comme réaction nulle", "acide faible et base faible : réaction jugée limitée", "⇄ donc τ = 0,50"],
     gen(h) {
       const T = tire(() => {
         const [c1, c2] = h.melange(COUPLES).slice(0, 2);
@@ -545,9 +555,9 @@ export const EXERCICES = [
             reponse: T.K, tol,
             indice: "L’acide à gauche est $" + m(T.c1.AH) + "$, donc $K = \\dfrac{K_{A1}}{K_{A2}} = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$.",
             pieges: pieges(T.K, tol, [
-              { v: T.Kinv, fb: "Rapport inversé : l’acide qui réagit à gauche donne son $K_A$ au numérateur, $K = K_{A1}/K_{A2}$.", erreur: "rapport K_A2 / K_A1 inversé" },
-              { v: T.delta, fb: "Écart des $\\mathrm{p}K_A$ pris pour $K$ : $\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}$ est $\\log K$, il reste à calculer $10^{\\log K}$.", erreur: "écart des pK_A pris pour K" },
-              { v: Math.abs(T.delta), fb: "Écart des $\\mathrm{p}K_A$ pris pour $K$ : $K = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$.", erreur: "écart des pK_A pris pour K" },
+              { v: T.Kinv, fb: "Rapport inversé : l’acide qui réagit à gauche donne son $K_A$ au numérateur, $K = K_{A1}/K_{A2}$.", erreur: "rapport $K_{A2}$ / $K_{A1}$ inversé" },
+              { v: T.delta, fb: "Écart des $\\mathrm{p}K_A$ pris pour $K$ : $\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}$ est $\\log K$, il reste à calculer $10^{\\log K}$.", erreur: "écart des $pK_A$ pris pour $K$" },
+              { v: Math.abs(T.delta), fb: "Écart des $\\mathrm{p}K_A$ pris pour $K$ : $K = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$.", erreur: "écart des $pK_A$ pris pour $K$" },
             ]),
           },
           grandK
@@ -556,8 +566,8 @@ export const EXERCICES = [
               q: "Pour des quantités initiales égales des deux réactifs, que dire de cette transformation ?",
               options: h.melange([
                 { t: `pratiquement totale : $\\tau \\approx ${frTex(T.tau, 2)}$ est très proche de $1$`, ok: true },
-                { t: "limitée à la moitié : la double flèche impose $\\tau = 0{,}50$", fb: "Double flèche lue comme $\\tau = 0{,}50$ : $\\tau$ se calcule avec $K$, ici $\\sqrt{K}/(1+\\sqrt{K})$ est proche de $1$.", erreur: "⇄ donc τ = 0,50" },
-                { t: "très limitée : car l’équation comporte deux acides faibles", fb: "Constante $K$ ignorée : ici $K > 10^3$, la réaction entre l’acide et la base est quasi totale.", erreur: "K < 1 lu comme réaction nulle" },
+                { t: `limitée à la moitié : la double flèche impose $\\tau = ${TAU_DEMI}$`, fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau$ se calcule avec $K$, ici $\\sqrt{K}/(1+\\sqrt{K})$ est proche de $1$.`, erreur: "⇄ donc τ = 0,50" },
+                { t: "très limitée : un acide faible réagit peu avec une base faible", fb: "Valeur de $K$ ignorée : ici $K > 10^3$, la réaction entre l’acide et la base est quasi totale.", erreur: "acide faible et base faible : réaction jugée limitée" },
               ]),
             }
             : {
@@ -568,7 +578,7 @@ export const EXERCICES = [
                 { t: "totale : un acide et une base réagissent jusqu’à épuisement", fb: "Toute réaction acide-base supposée totale : seule une grande constante $K$ ($K > 10^4$) donne $\\tau \\approx 1$.", erreur: "toute réaction acide-base dite totale" },
                 petitK
                   ? { t: "nulle : comme $K < 1$, aucune molécule ne réagit", fb: "$K < 1$ lu comme absence de réaction : même avec $K < 1$, une fraction $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ réagit.", erreur: "K < 1 lu comme réaction nulle" }
-                  : { t: "partagée exactement en deux : $\\tau = 0{,}50$ à cause de $\\rightleftarrows$", fb: "Double flèche lue comme $\\tau = 0{,}50$ : $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ dépend de la valeur de $K$.", erreur: "⇄ donc τ = 0,50" },
+                  : { t: `partagée exactement en deux : $\\tau = ${TAU_DEMI}$ à cause de $\\rightleftarrows$`, fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ dépend de la valeur de $K$.`, erreur: "⇄ donc τ = 0,50" },
               ]),
             },
         ],
@@ -585,8 +595,8 @@ export const EXERCICES = [
     id: "ab-melange",
     titre: "Mélange équimolaire d’un acide et de la base d’un autre couple",
     niveau: 3,
-    capacites: CAPAB("2.2.3.7", "2.2.3.5"),
-    erreurs: ["rapport K_A2 / K_A1 inversé", "différence des pK_A au lieu de la demi-somme", "division par 2 oubliée", "demi-somme appliquée à des quantités inégales"],
+    capacites: CAPAB("2.2.3.7", "2.2.3.5", "2.2.2.5"),
+    erreurs: ["rapport $K_{A2}$ / $K_{A1}$ inversé", "différence des $pK_A$ au lieu de la demi-somme", "division par 2 oubliée", "τ supposé augmenter avec toute dilution", "dilution supposée faire reculer l’équilibre"],
     gen(h) {
       const T = tire(() => {
         const [c1, c2] = h.melange(COUPLES).slice(0, 2);
@@ -606,7 +616,7 @@ export const EXERCICES = [
             reponse: T.K, tol: { rel: 0.03 },
             indice: "$K = \\dfrac{K_{A1}}{K_{A2}} = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$.",
             pieges: pieges(T.K, { rel: 0.03 }, [
-              { v: T.Kinv, fb: "Rapport inversé : l’acide à gauche est $" + m(T.c1.AH) + "$, donc $K = K_{A1}/K_{A2}$.", erreur: "rapport K_A2 / K_A1 inversé" },
+              { v: T.Kinv, fb: "Rapport inversé : l’acide à gauche est $" + m(T.c1.AH) + "$, donc $K = K_{A1}/K_{A2}$.", erreur: "rapport $K_{A2}$ / $K_{A1}$ inversé" },
             ]),
           },
           {
@@ -615,23 +625,25 @@ export const EXERCICES = [
             reponse: T.ph, tol: { abs: 0.05 },
             indice: "Additionne $\\mathrm{pH} = \\mathrm{p}K_{A1} + \\log([\\mathrm{A_1^-}]/[\\mathrm{A_1H}])$ et $\\mathrm{pH} = \\mathrm{p}K_{A2} + \\log([\\mathrm{A_2^-}]/[\\mathrm{A_2H}])$.",
             pieges: pieges(T.ph, { abs: 0.05 }, [
-              { v: T.diff, fb: "Différence utilisée au lieu de la somme : l’addition des deux relations donne $2\\,\\mathrm{pH} = \\mathrm{p}K_{A1} + \\mathrm{p}K_{A2}$.", erreur: "différence des pK_A au lieu de la demi-somme" },
-              { v: -T.diff, fb: "Différence utilisée au lieu de la somme : $\\mathrm{pH} = (\\mathrm{p}K_{A1} + \\mathrm{p}K_{A2}) / 2$.", erreur: "différence des pK_A au lieu de la demi-somme" },
+              { v: T.diff, fb: "Différence utilisée au lieu de la somme : l’addition des deux relations donne $2\\,\\mathrm{pH} = \\mathrm{p}K_{A1} + \\mathrm{p}K_{A2}$.", erreur: "différence des $pK_A$ au lieu de la demi-somme" },
+              { v: -T.diff, fb: "Différence utilisée au lieu de la somme : $\\mathrm{pH} = (\\mathrm{p}K_{A1} + \\mathrm{p}K_{A2}) / 2$.", erreur: "différence des $pK_A$ au lieu de la demi-somme" },
               { v: T.somme, fb: "Division par $2$ oubliée : la somme des deux égalités donne $2\\,\\mathrm{pH}$ à gauche.", erreur: "division par 2 oubliée" },
             ]),
           },
           {
-            type: "qcm", sujet: "condition d’égalité des quantités initiales",
-            q: "Si l’on prenait $V_2 = 3\\,V_1$ (même concentration $C$), la relation $\\mathrm{pH} = \\tfrac{1}{2}(\\mathrm{p}K_{A1} + \\mathrm{p}K_{A2})$ resterait-elle vraie ?",
+            type: "qcm", sujet: "effet d’une dilution sur le taux d’avancement d’une réaction entre deux couples",
+            q: `Le mélange est à l’équilibre. On le dilue $${F_DIL}$ fois. Que fait le taux d’avancement final $\\tau$ ?`,
             options: h.melange([
-              { t: "non : les deux rapports de concentrations ne sont plus inverses", ok: true },
-              { t: "oui : le pH d’un mélange de deux couples ne dépend que des $\\mathrm{p}K_A$", fb: "Condition d’équimolarité oubliée : $[\\mathrm{A_1H}]_{\\text{éq}} = [\\mathrm{A_2^-}]_{\\text{éq}}$ n’est vraie que si $C_1 V_1 = C_2 V_2$.", erreur: "demi-somme appliquée à des quantités inégales" },
+              { t: "il ne change pas", ok: true },
+              { t: "il augmente", fb: `Règle de l’acide dans l’eau généralisée à tort : ici deux concentrations en haut et deux en bas sont divisées par $${F_DIL}$, donc $Q_r$ reste égal à $K$.`, erreur: "τ supposé augmenter avec toute dilution" },
+              { t: "il diminue", fb: "Dilution supposée faire reculer l’équilibre : $Q_r$ garde exactement la valeur $K$, aucun sens ne l’emporte.", erreur: "dilution supposée faire reculer l’équilibre" },
             ]),
           },
         ],
         correction: [
           { tex: `K = 10^{${frTex(T.c2.pka, T.c2.decPka)} - ${frTex(T.c1.pka, T.c1.decPka)}} \\approx ${num(T.K, 3)}`, r: "Rapport $K_{A1}/K_{A2}$." },
           { tex: `2\\,\\mathrm{pH} = \\mathrm{p}K_{A1} + \\mathrm{p}K_{A2} \\implies \\mathrm{pH} = \\dfrac{${frTex(T.c1.pka, T.c1.decPka)} + ${frTex(T.c2.pka, T.c2.decPka)}}{2} = ${frTex(T.ph, 2)}`, r: "Car $C V_1 = C V_2$ rend les deux rapports inverses l’un de l’autre." },
+          { t: `À l’équilibre, la dilution divise par $${F_DIL}$ les quatre concentrations : $Q_r$ reste égal à $K$, donc $\\tau$ ne change pas.` },
         ],
       };
     },
@@ -661,7 +673,7 @@ export const EXERCICES = [
       const espOk = baseDom ? m(T.c.A) : m(T.c.AH);
       const espKo = baseDom ? m(T.c.AH) : m(T.c.A);
       return {
-        enonce: `<p>À $25\\ ^\\circ\\mathrm{C}$, une solution aqueuse contenant le couple $${m(T.c.AH)}/${m(T.c.A)}$ ($\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$) a un pH égal à $${frTex(T.pH, 1)}$.</p>`,
+        enonce: `<p>À $${T25}$, une solution aqueuse contenant le couple $${m(T.c.AH)}/${m(T.c.A)}$ ($\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$) a un pH égal à $${frTex(T.pH, 1)}$.</p>`,
         questions: [
           {
             type: "qcm", sujet: "juger la nature face à 7 et la prédominance face au pK_A",
@@ -678,7 +690,7 @@ export const EXERCICES = [
             type: "nombre", sujet: "calculer [A⁻]_éq / [AH]_éq = 10^(pH − pK_A)",
             q: `Calcule le rapport $\\dfrac{[${m(T.c.A)}]_{\\text{éq}}}{[${m(T.c.AH)}]_{\\text{éq}}}$.`,
             reponse: T.rap, tol: { rel: 0.03 },
-            indice: "$\\mathrm{pH} = \\mathrm{p}K_A + \\log\\!\\left(\\dfrac{[\\mathrm{A^-} finalize]}{[\\mathrm{AH}]}\\right)$ donne $\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{AH}]} = 10^{\\mathrm{pH} - \\mathrm{p}K_A}$. ".replace(" finalize", ""),
+            indice: "$\\mathrm{pH} = \\mathrm{p}K_A + \\log\\!\\left(\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{AH}]}\\right)$ donne $\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{AH}]} = 10^{\\mathrm{pH} - \\mathrm{p}K_A}$.",
             pieges: pieges(T.rap, { rel: 0.03 }, [
               { v: T.rapInv, fb: "Exposant pris à l’envers ($10^{\\mathrm{p}K_A - \\mathrm{pH}}$) : quand $\\mathrm{pH} > \\mathrm{p}K_A$, $[\\mathrm{A^-}]/[\\mathrm{AH}] > 1$.", erreur: "échelle de pH lue à l’envers" },
             ]),
@@ -695,7 +707,7 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { t: `À $25\\ ^\\circ\\mathrm{C}$, $\\mathrm{pH} = ${frTex(T.pH, 1)}$ comparé à $7$ donne une solution ${natMot} ; comparé à $\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$, il indique que $${espOk}$ prédomine.` },
+          { t: `À $${T25}$, $\\mathrm{pH} = ${frTex(T.pH, 1)}$ comparé à $${PH7_TEX}$ donne une solution ${natMot} ; comparé à $\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$, il indique que $${espOk}$ prédomine.` },
           { tex: `\\dfrac{[${m(T.c.A)}]_{\\text{éq}}}{[${m(T.c.AH)}]_{\\text{éq}}} = 10^{${frTex(T.pH, 1)} - ${frTex(T.c.pka, T.c.decPka)}} \\approx ${num(T.rap, 3)}`, r: "Et l’égalité des concentrations a lieu pour $\\mathrm{pH} = \\mathrm{p}K_A$." },
         ],
       };
@@ -717,25 +729,27 @@ export const EXERCICES = [
         const pH = Number((a.pka + dph).toFixed(2));
         const pctB = partBase(pH, a.pka) * 100;
         const pctLin = clampPct(50 + 10 * (pH - a.pka));
-        const pctTout = dph > 0 ? 100 : 0;
+        const pctTout = dph > 0 ? CENT_PCT : 0;
         return { a, pH, dph, pctB, pctLin, pctTout };
       }, (t) => Math.abs(t.pctB - t.pctLin) >= 6 && Math.abs(t.pctB - t.pctTout) >= 4);
       function clampPct(x) { return Math.max(0, Math.min(100, x)); }
-      const phProche = Number((T.a.pka + 0.2).toFixed(2));
-      const phLoin = Number((T.a.pka + 3.0).toFixed(2));
+      const phProche = Number((T.a.pka + DPH_PROCHE).toFixed(2));
+      const phLoin = Number((T.a.pka + DPH_LOIN).toFixed(2));
       const pProche = Math.round(partBase(phProche, T.a.pka) * 100);
+      const pLoin = frTex(partBase(phLoin, T.a.pka) * 100, 1);
+      const linProche = Math.round(50 + 10 * DPH_PROCHE), linLoin = Math.round(Math.min(CENT_PCT, 50 + 10 * DPH_LOIN));
       return {
         enonce: `<p>Le graphique ci-dessous donne le diagramme de distribution d’un couple acide/base noté $\\mathrm{AH/A^-}$ en fonction du pH.</p>`,
         figure: svgDistribution(T.a.pka, "AH", "A⁻"),
         questions: [
           {
             type: "nombre", sujet: "lire le pK_A au croisement à 50 %",
-            q: `Sachant que les deux courbes se croisent exactement en $\\mathrm{pH} = ${frTex(T.a.pka, T.a.decPka)}$ (ou en lisant l’abscisse du croisement), que vaut le $\\mathrm{p}K_A$ du couple ?`.replace(`exactement en $\\mathrm{pH} = ${frTex(T.a.pka, T.a.decPka)}$ (ou en lisant l’abscisse du croisement)`, "à $50\\ \\%$ sur le diagramme"),
+            q: `Sachant que les deux courbes se croisent à $${PCT(DEMI_PCT)}$ sur le diagramme, que vaut le $\\mathrm{p}K_A$ du couple ?`,
             reponse: T.a.pka, tol: { abs: 0.2 },
-            indice: "Les deux courbes se coupent à $50\\ \\%$, là où $[\\mathrm{A^-}] = [\\mathrm{AH}]$, soit $\\mathrm{pH} = \\mathrm{p}K_A$.",
+            indice: `Les deux courbes se coupent à $${PCT(DEMI_PCT)}$, là où $[\\mathrm{A^-}] = [\\mathrm{AH}]$, soit $\\mathrm{pH} = \\mathrm{p}K_A$.`,
             pieges: pieges(T.a.pka, { abs: 0.2 }, [
               { v: PH_NEUTRE, fb: "Croisement placé à $\\mathrm{pH} = 7$ : les courbes de distribution se coupent en $\\mathrm{pH} = \\mathrm{p}K_A$.", erreur: "croisement placé à pH 7" },
-              { v: T.a.pka + 2, fb: "Abscisse lue là où la courbe approche $100\\ \\%$ : le $\\mathrm{p}K_A$ se lit au croisement à $50\\ \\%$.", erreur: "bascule supposée totale à 100 %" },
+              { v: T.a.pka + 2, fb: `Abscisse lue là où la courbe approche $${PCT(CENT_PCT)}$ : le $\\mathrm{p}K_A$ se lit au croisement à $${PCT(DEMI_PCT)}$.`, erreur: "bascule supposée totale à 100 %" },
             ]),
           },
           {
@@ -752,14 +766,14 @@ export const EXERCICES = [
             type: "qcm", sujet: "prédominance (> 50 %) face à présence quasi exclusive",
             q: `À $\\mathrm{pH}_1 = ${frTex(phProche, 2)}$ comme à $\\mathrm{pH}_2 = ${frTex(phLoin, 2)}$, la forme $\\mathrm{A^-}$ prédomine. Sa part vaut…`,
             options: h.melange([
-              { t: `environ $${pProche}\\ \\%$ à $\\mathrm{pH}_1$ et $99{,}9\\ \\%$ à $\\mathrm{pH}_2$`, ok: true },
-              { t: "$100\\ \\%$ dans les deux solutions puisqu’elle prédomine", fb: "Prédominance confondue avec présence unique : prédominer signifie seulement dépasser $50\\ \\%$.", erreur: "prédominance confondue avec 100 %" },
-              { t: `environ $52\\ \\%$ à $\\mathrm{pH}_1$ et $80\\ \\%$ à $\\mathrm{pH}_2$`, fb: "Variation supposée linéaire : $3$ unités au-dessus du $\\mathrm{p}K_A$, le rapport vaut $10^3 = 1\\,000$, soit $99{,}9\\ \\%$.", erreur: "variation supposée linéaire" },
+              { t: `environ $${PCT(pProche)}$ à $\\mathrm{pH}_1$ et $${PCT(pLoin)}$ à $\\mathrm{pH}_2$`, ok: true },
+              { t: `$${PCT(CENT_PCT)}$ dans les deux solutions puisqu’elle prédomine`, fb: `Prédominance confondue avec présence unique : prédominer signifie seulement dépasser $${PCT(DEMI_PCT)}$.`, erreur: "prédominance confondue avec 100 %" },
+              { t: `environ $${PCT(linProche)}$ à $\\mathrm{pH}_1$ et $${PCT(linLoin)}$ à $\\mathrm{pH}_2$`, fb: `Variation supposée linéaire : $${DPH_LOIN}$ unités au-dessus du $\\mathrm{p}K_A$, le rapport vaut $10^{${DPH_LOIN}} = ${milliers(Math.round(10 ** DPH_LOIN))}$, soit $${PCT(pLoin)}$.`, erreur: "variation supposée linéaire" },
             ]),
           },
         ],
         correction: [
-          { t: `Au croisement des deux courbes ($50\\ \\%$), $[\\mathrm{A^-}] = [\\mathrm{AH}]$, d’où $\\mathrm{p}K_A = ${frTex(T.a.pka, T.a.decPka)}$.` },
+          { t: `Au croisement des deux courbes ($${PCT(DEMI_PCT)}$), $[\\mathrm{A^-}] = [\\mathrm{AH}]$, d’où $\\mathrm{p}K_A = ${frTex(T.a.pka, T.a.decPka)}$.` },
           { tex: `\\%(\\mathrm{A^-}) = \\dfrac{100}{1 + 10^{${frTex(T.a.pka, T.a.decPka)} - ${frTex(T.pH, 2)}}} \\approx ${frTex(T.pctB, 1)}\\ \\%`, r: "Calcul exact à partir du rapport $10^{\\mathrm{pH} - \\mathrm{p}K_A}$." },
         ],
       };
@@ -787,7 +801,7 @@ export const EXERCICES = [
       const baseDom = info.zone > 0;
       const piegePdg = (c.ind.id === "hel" && c.pH === 5.0) || (c.ind.id === "phph" && c.pH === 7.6);
       return {
-        enonce: `<p>On ajoute deux gouttes de <b>${c.ind.court}</b> (couple $\\mathrm{HIn/In^-}$) dans une solution aqueuse de $\\mathrm{pH} = ${frTex(c.pH, 1)}$ à $25\\ ^\\circ\\mathrm{C}$. Données : forme acide $\\mathrm{HIn}$ <b>${c.ind.acide}</b>, forme basique $\\mathrm{In^-}$ <b>${c.ind.base}</b>, zone de virage $[${frTex(c.ind.zone[0], 1)}\\ ;\\ ${frTex(c.ind.zone[1], 1)}]$.</p>`,
+        enonce: `<p>On ajoute deux gouttes <b>${c.ind.de}</b> (couple $\\mathrm{HIn/In^-}$) dans une solution aqueuse de $\\mathrm{pH} = ${frTex(c.pH, 1)}$ à $25\\ ^\\circ\\mathrm{C}$. Données : forme acide $\\mathrm{HIn}$ <b>${c.ind.acide}</b>, forme basique $\\mathrm{In^-}$ <b>${c.ind.base}</b>, zone de virage $[${frTex(c.ind.zone[0], 1)}\\ ;\\ ${frTex(c.ind.zone[1], 1)}]$.</p>`,
         questions: [
           {
             type: "qcm", sujet: "forme prédominante HIn ou In⁻ d’un indicateur",
@@ -824,14 +838,15 @@ export const EXERCICES = [
   /* 12 : Les sujets du bac */
   {
     id: "ab-bac",
-    titre: "Au bac : Q_r,éq, pK_A d’un acide ou d’une base, identification et deux couples",
+    titre: "Au bac : Qr,éq, pKₐ d’un acide ou d’une base, identification et deux couples",
     niveau: 3,
     capacites: CAPAB("2.2.2.3", "2.2.3.4", "2.2.3.5", "2.2.3.6", "2.2.3.7", "2.2.3.8"),
     erreurs: [
-      "acide faible supposé intact", "pK_A pris égal au pH", "signe moins oublié dans pK_A",
+      "acide faible supposé intact", "$pK_A$ pris égal au pH", "signe moins oublié dans $pK_A$",
       "−log[HO⁻] pris pour le pH", "pH et concentration confondus", "τ d’une base calculé avec [H₃O⁺]",
-      "Q_r,éq d’une base pris pour K_A", "échelle de pK_A lue à l’envers", "rapport K_A2 / K_A1 inversé",
-      "différence des pK_A au lieu de la demi-somme", "C simplifiée à tort",
+      "$Q_{r,\\text{éq}}$ d’une base pris pour $K_A$", "rapport $K_{A2}$ / $K_{A1}$ inversé",
+      "différence des $pK_A$ au lieu de la demi-somme", "C simplifiée à tort", "carré oublié au numérateur",
+      "⇄ donc τ = 0,50", "rapport inversé dans le calcul de τ",
     ],
     gen(h) {
       const forme = h.pick([2022, 2020, 2021, 2023, 2015, 2012]);
@@ -851,21 +866,21 @@ export const EXERCICES = [
           questions: [
             {
               type: "qcm", sujet: "expression littérale de Q_r,éq (sujet 2022)",
-              q: "Quelle est l’expression de $Q_{r,\\text{éq}}$ en fonction de $C_a$ et $[\\mathrm{H_3O^+}]_{\\text{éq}}$ (0,75 pt) ?",
+              q: `Quelle est l’expression de $Q_{r,\\text{éq}}$ en fonction de $C_a$ et $[\\mathrm{H_3O^+}]_{\\text{éq}}$ (${BAR(S22.bareme[0])}) ?`,
               options: h.melange([
                 { t: "$Q_{r,\\text{éq}} = \\dfrac{[\\mathrm{H_3O^+}]_{\\text{éq}}^2}{C_a - [\\mathrm{H_3O^+}]_{\\text{éq}}}$", ok: true },
                 { t: "$Q_{r,\\text{éq}} = \\dfrac{[\\mathrm{H_3O^+}]_{\\text{éq}}^2}{C_a}$", fb: "Acide faible supposé intact : l’expression exacte garde $C_a - [\\mathrm{H_3O^+}]_{\\text{éq}}$ au dénominateur.", erreur: "acide faible supposé intact" },
-                { t: "$Q_{r,\\text{éq}} = \\dfrac{[\\mathrm{H_3O^+}]_{\\text{éq}}}{C_a - [\\mathrm{H_3O^+}]_{\\text{éq}}}$", fb: "Un seul facteur mis au numérateur : $[\\mathrm{A^-}]_{\\text{éq}} = [\\mathrm{H_3O^+}]_{\\text{éq}}$ donne un carré.", erreur: "C simplifiée à tort" },
+                { t: "$Q_{r,\\text{éq}} = \\dfrac{[\\mathrm{H_3O^+}]_{\\text{éq}}}{C_a - [\\mathrm{H_3O^+}]_{\\text{éq}}}$", fb: "Un seul facteur mis au numérateur : $[\\mathrm{A^-}]_{\\text{éq}} = [\\mathrm{H_3O^+}]_{\\text{éq}}$ donne un carré.", erreur: "carré oublié au numérateur" },
               ]),
             },
             {
               type: "nombre", sujet: "calculer pK_A depuis Q_r,éq (sujet 2022)",
-              q: "Calcule la valeur du $\\mathrm{p}K_A$ du couple (0,5 pt).",
+              q: `Calcule la valeur du $\\mathrm{p}K_A$ du couple (${BAR(S22.bareme[1])}).`,
               reponse: pka, tol: { abs: 0.05 },
               indice: "Calcule d’abord $Q_{r,\\text{éq}} = K_A$, puis $\\mathrm{p}K_A = -\\log K_A$.",
               pieges: pieges(pka, { abs: 0.05 }, [
-                { v: T.pH, fb: "$\\mathrm{p}K_A$ pris égal au pH : $\\mathrm{p}K_A = -\\log Q_{r,\\text{éq}}$.", erreur: "pK_A pris égal au pH" },
-                { v: -pka, fb: "Signe moins oublié dans $\\mathrm{p}K_A = -\\log K_A$.", erreur: "signe moins oublié dans pK_A" },
+                { v: T.pH, fb: "$\\mathrm{p}K_A$ pris égal au pH : $\\mathrm{p}K_A = -\\log Q_{r,\\text{éq}}$.", erreur: "$pK_A$ pris égal au pH" },
+                { v: -pka, fb: "Signe moins oublié dans $\\mathrm{p}K_A = -\\log K_A$.", erreur: "signe moins oublié dans $pK_A$" },
               ]),
             },
           ],
@@ -886,13 +901,13 @@ export const EXERCICES = [
           }, (t) => hoDePh(t.pH) / t.Cb >= 0.02 && hoDePh(t.pH) / t.Cb <= 0.25);
         const ho = hoDePh(T.pH), tau = ho / T.Cb, qr = (ho * ho) / (T.Cb - ho), pka = -Math.log10(KE / qr);
         return {
-          enonce: `<p>Forme du sujet 2020, §2 : à $25\\ ^\\circ\\mathrm{C}$ ($K_e = 1{,}0\\times10^{-14}$), une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_{4(aq)}^+ + HO^-_{(aq)}}$.</p>`,
+          enonce: `<p>Forme du sujet 2020, §2 : à $${T25}$ ($K_e = ${KE_TEX}$), une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_{4(aq)}^+ + HO^-_{(aq)}}$.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer [HO⁻]_éq dans une solution d’ammoniac",
-              q: "Calcule $[\\mathrm{HO^-}]_{\\text{éq}}$ en $\\text{mol·L}^{-1}$ (0,75 pt).",
+              q: `Calcule $[\\mathrm{HO^-}]_{\\text{éq}}$ en $\\text{mol·L}^{-1}$ (${BAR(S20.bareme[0])}).`,
               reponse: ho, tol: { rel: 0.03 }, unite: "mol·L⁻¹",
-              indice: "$[\\mathrm{HO^-}]_{\\text{éq}} = 10^{\\mathrm{pH} - 14}$.",
+              indice: `$[\\mathrm{HO^-}]_{\\text{éq}} = 10^{\\mathrm{pH} - ${PKE}}$.`,
               pieges: pieges(ho, { rel: 0.03 }, [
                 { v: hDe(T.pH), fb: "$10^{-\\mathrm{pH}}$ donne $[\\mathrm{H_3O^+}]_{\\text{éq}}$, pas $[\\mathrm{HO^-}]_{\\text{éq}}$.", erreur: "−log[HO⁻] pris pour le pH" },
                 { v: KE / T.pH, fb: "pH pris pour une concentration dans $K_e / [\\mathrm{H_3O^+}]$.", erreur: "pH et concentration confondus" },
@@ -900,7 +915,7 @@ export const EXERCICES = [
             },
             {
               type: "nombre", sujet: "calculer τ d’une base avec [HO⁻]_éq / C_b",
-              q: "Calcule le taux d’avancement final $\\tau$ (0,5 pt).",
+              q: `Calcule le taux d’avancement final $\\tau$ (${BAR(S20.bareme[1])}).`,
               reponse: tau, tol: { rel: 0.03 },
               indice: "$\\tau = \\dfrac{x_\\mathrm{f}}{x_\\mathrm{max}} = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}}{C_b}$.",
               pieges: pieges(tau, { rel: 0.03 }, [
@@ -909,17 +924,17 @@ export const EXERCICES = [
             },
             {
               type: "nombre", sujet: "déduire pK_A = −log(K_e / Q_r,éq) pour une base",
-              q: "À partir de $Q_{r,\\text{éq}} = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}^2}{C_b - [\\mathrm{HO^-}]_{\\text{éq}}}$, déduis le $\\mathrm{p}K_A$ du couple $\\mathrm{NH_4^+/NH_3}$ (0,5 pt).",
+              q: `À partir de $Q_{r,\\text{éq}} = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}^2}{C_b - [\\mathrm{HO^-}]_{\\text{éq}}}$, déduis le $\\mathrm{p}K_A$ du couple $\\mathrm{NH_4^+/NH_3}$ (${BAR(S20.bareme[3])}).`,
               reponse: pka, tol: { abs: 0.06 },
               indice: "$K_A(\\mathrm{NH_4^+/NH_3}) = \\dfrac{K_e}{Q_{r,\\text{éq}}}$, puis $\\mathrm{p}K_A = -\\log K_A$.",
               pieges: pieges(pka, { abs: 0.06 }, [
-                { v: -Math.log10(qr), fb: "$Q_{r,\\text{éq}}$ de la base avec l’eau pris directement pour $K_A$ : il faut utiliser $K_A = K_e / Q_{r,\\text{éq}}$.", erreur: "Q_r,éq d’une base pris pour K_A" },
-                { v: T.pH, fb: "$\\mathrm{p}K_A$ pris égal au pH de la solution.", erreur: "pK_A pris égal au pH" },
+                { v: -Math.log10(qr), fb: "$Q_{r,\\text{éq}}$ de la base avec l’eau pris directement pour $K_A$ : il faut utiliser $K_A = K_e / Q_{r,\\text{éq}}$.", erreur: "$Q_{r,\\text{éq}}$ d’une base pris pour $K_A$" },
+                { v: T.pH, fb: "$\\mathrm{p}K_A$ pris égal au pH de la solution.", erreur: "$pK_A$ pris égal au pH" },
               ]),
             },
           ],
           correction: [
-            { tex: `[\\mathrm{HO^-}]_{\\text{éq}} = 10^{${frTex(T.pH, T.dec)} - 14} \\approx ${sci(ho, 3)}\\ \\text{mol·L}^{-1}\\quad;\\quad \\tau = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}}{C_b} \\approx ${sci(tau, 3)}`, r: "Questions 2.2 et 2.3." },
+            { tex: `[\\mathrm{HO^-}]_{\\text{éq}} = 10^{${frTex(T.pH, T.dec)} - ${PKE}} \\approx ${sci(ho, 3)}\\ \\text{mol·L}^{-1}\\quad;\\quad \\tau = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}}{C_b} \\approx ${sci(tau, 3)}`, r: "Questions 2.2 et 2.3." },
             { tex: `Q_{r,\\text{éq}} \\approx ${sci(qr, 3)}\\implies K_A = \\dfrac{K_e}{Q_{r,\\text{éq}}} \\implies \\mathrm{p}K_A \\approx ${frTex(pka, 2)}`, r: "Questions 2.4 et 2.5." },
           ],
         };
@@ -927,10 +942,10 @@ export const EXERCICES = [
 
       if (forme === 2021) {
         const TABLE_21 = [
-          { nom: "l’acide méthanoïque", pka: 3.75, dec: 2 },
-          { nom: "l’acide benzoïque", pka: 4.2, dec: 1 },
-          { nom: "l’acide éthanoïque", pka: 4.75, dec: 2 },
-          { nom: "l’acide propanoïque", pka: 4.9, dec: 1 },
+          { nom: "l’acide méthanoïque", pka: PKA.metha, dec: 2 },
+          { nom: "l’acide benzoïque", pka: PKA.benzo, dec: 1 },
+          { nom: "l’acide éthanoïque", pka: PKA.ethan21, dec: 2 },
+          { nom: "l’acide propanoïque", pka: PKA.propan, dec: 1 },
         ];
         const T = rejoue
           ? { cible: TABLE_21[2], Ca: S21.Ca, tau: S21.tau }
@@ -950,11 +965,11 @@ export const EXERCICES = [
         const qr = kaDeTau(T.Ca, T.tau), pka = -Math.log10(qr);
         const autres = h.melange(TABLE_21.filter((x) => x.nom !== T.cible.nom)).slice(0, 2);
         return {
-          enonce: `<p>Forme du sujet 2021, §2 : une solution d’acide carboxylique $\\mathrm{AH}$ de concentration $C_a = ${num(T.Ca, 2)}\\ \\text{mol·L}^{-1}$ a un taux d’avancement final $\\tau = ${frTex(T.tau * 100, 2)}\\ \\%$. Tableau des $\\mathrm{p}K_A$ : méthanoïque ($3{,}75$), benzoïque ($4{,}2$), éthanoïque ($4{,}75$), propanoïque ($4{,}9$).</p>`,
+          enonce: `<p>Forme du sujet 2021, §2 : une solution d’acide carboxylique $\\mathrm{AH}$ de concentration $C_a = ${num(T.Ca, 2)}\\ \\text{mol·L}^{-1}$ a un taux d’avancement final $\\tau = ${frTex(T.tau * 100, 2)}\\ \\%$. Tableau des $\\mathrm{p}K_A$ : ${TABLE_21.map((x) => `${x.nom.replace("l’acide ", "")} ($${frTex(x.pka, x.dec)}$)`).join(", ")}.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer Q_r,éq = C_a τ² / (1 − τ) (sujet 2021)",
-              q: "Calcule $Q_{r,\\text{éq}}$ à partir de $C_a$ et $\\tau$ (0,75 pt).",
+              q: `Calcule $Q_{r,\\text{éq}}$ à partir de $C_a$ et $\\tau$ (${BAR(S21.bareme[0])}).`,
               reponse: qr, tol: { rel: 0.025 },
               indice: "$Q_{r,\\text{éq}} = \\dfrac{C_a\\,\\tau^2}{1 - \\tau}$, avec $\\tau$ en écriture décimale (sans le facteur $100$).",
               pieges: pieges(qr, { rel: 0.025 }, [
@@ -963,11 +978,11 @@ export const EXERCICES = [
             },
             {
               type: "qcm", sujet: "identifier un acide par son pK_A dans un tableau",
-              q: "Identifie l’acide carboxylique $\\mathrm{AH}$ étudié (0,5 pt).",
+              q: `Identifie l’acide carboxylique $\\mathrm{AH}$ étudié (${BAR(S21.bareme[1])}).`,
               options: h.melange([
                 { t: `${T.cible.nom} ($\\mathrm{p}K_A = ${frTex(T.cible.pka, T.cible.dec)}$)`, ok: true },
-                { t: `${autres[0].nom} ($\\mathrm{p}K_A = ${frTex(autres[0].pka, autres[0].dec)}$)`, fb: "$\\mathrm{p}K_A$ mal identifié : calcule $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$.", erreur: "échelle de pK_A lue à l’envers" },
-                { t: `${autres[1].nom} ($\\mathrm{p}K_A = ${frTex(autres[1].pka, autres[1].dec)}$)`, fb: "$\\mathrm{p}K_A$ mal identifié : $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$.", erreur: "échelle de pK_A lue à l’envers" },
+                { t: `${autres[0].nom} ($\\mathrm{p}K_A = ${frTex(autres[0].pka, autres[0].dec)}$)`, fb: "$\\mathrm{p}K_A$ mal identifié : calcule $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$." },
+                { t: `${autres[1].nom} ($\\mathrm{p}K_A = ${frTex(autres[1].pka, autres[1].dec)}$)`, fb: "$\\mathrm{p}K_A$ mal identifié : $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$." },
               ]),
             },
           ],
@@ -979,31 +994,31 @@ export const EXERCICES = [
 
       if (forme === 2023) {
         const T = rejoue
-          ? { p1: S23.pka1, p2: S23.pka2, nom1: "l’acide éthanoïque", AH1: "CH_3COOH", A1: "CH_3COO^-", A2: "HCOO^-", AH2: "HCOOH" }
+          ? { p1: S23.pka1, p2: S23.pka2, nom1: "l’acide éthanoïque", de1: "d’acide éthanoïque", AH1: "CH_3COOH", A1: "CH_3COO^-", A2: "HCOO^-", AH2: "HCOOH" }
           : tire(() => {
             const [c1, c2] = h.melange(ACIDES).slice(0, 2);
-            return { p1: c1.pka, p2: c2.pka, nom1: c1.nom, AH1: c1.AH, A1: c1.A, A2: c2.A, AH2: c2.AH };
+            return { p1: c1.pka, p2: c2.pka, nom1: c1.nom, de1: c1.de, AH1: c1.AH, A1: c1.A, A2: c2.A, AH2: c2.AH };
           }, (t) => Math.abs(t.p1 - t.p2) >= 0.45 && Math.abs((t.p1 + t.p2) / 2 - Math.abs(t.p1 - t.p2) / 2) >= 0.5);
         const K = kDeuxCouples(T.p1, T.p2), ph = (T.p1 + T.p2) / 2;
         return {
-          enonce: `<p>Forme du sujet 2023, §2 : on mélange des volumes égaux $V_1 = V_2$ de même concentration $C$ de ${T.nom1} ($\\mathrm{p}K_{A1} = ${frTex(T.p1, 2)}$) et d’ions $${m(T.A2)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.p2, 2)}$) : $${m(aq(T.AH1))} + ${m(aq(T.A2))} \\rightleftarrows ${m(aq(T.A1))} + ${m(aq(T.AH2))}$.</p>`,
+          enonce: `<p>Forme du sujet 2023, §2 : on mélange des volumes égaux $V_1 = V_2$ de même concentration $C$ ${T.de1} ($\\mathrm{p}K_{A1} = ${frTex(T.p1, 2)}$) et d’ions $${m(T.A2)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.p2, 2)}$) : $${m(aq(T.AH1))} + ${m(aq(T.A2))} \\rightleftarrows ${m(aq(T.A1))} + ${m(aq(T.AH2))}$.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer Q_r,éq = K_A1 / K_A2 (sujet 2023)",
-              q: "Calcule la valeur de $Q_{r,\\text{éq}} = K$ associée à cette réaction (0,75 pt).",
+              q: `Calcule la valeur de $Q_{r,\\text{éq}} = K$ associée à cette réaction (${BAR(S23.bareme[1])}).`,
               reponse: K, tol: { rel: 0.03 },
               indice: "$K = \\dfrac{K_{A1}}{K_{A2}} = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$.",
               pieges: pieges(K, { rel: 0.03 }, [
-                { v: 1 / K, fb: "Rapport inversé : $K = K_{A1}/K_{A2}$ et non $K_{A2}/K_{A1}$.", erreur: "rapport K_A2 / K_A1 inversé" },
+                { v: 1 / K, fb: "Rapport inversé : $K = K_{A1}/K_{A2}$ et non $K_{A2}/K_{A1}$.", erreur: "rapport $K_{A2}$ / $K_{A1}$ inversé" },
               ]),
             },
             {
               type: "nombre", sujet: "calculer le pH du mélange équimolaire (sujet 2023)",
-              q: "Calcule le pH du mélange réactionnel à l’équilibre (0,5 pt).",
+              q: `Calcule le pH du mélange réactionnel à l’équilibre (${BAR(S23.bareme[2])}).`,
               reponse: ph, tol: { abs: 0.05 },
               indice: "$\\mathrm{pH} = \\dfrac{\\mathrm{p}K_{A1} + \\mathrm{p}K_{A2}}{2}$.",
               pieges: pieges(ph, { abs: 0.05 }, [
-                { v: Math.abs(T.p1 - T.p2) / 2, fb: "Différence utilisée au lieu de la demi-somme.", erreur: "différence des pK_A au lieu de la demi-somme" },
+                { v: Math.abs(T.p1 - T.p2) / 2, fb: "Différence utilisée au lieu de la demi-somme.", erreur: "différence des $pK_A$ au lieu de la demi-somme" },
               ]),
             },
           ],
@@ -1024,7 +1039,7 @@ export const EXERCICES = [
           questions: [
             {
               type: "nombre", sujet: "calculer K_A depuis C et τ (sujets 2015 et 2019)",
-              q: "Calcule la constante d’équilibre $K$ de la réaction de l’acide benzoïque avec l’eau (0,75 pt).",
+              q: `Calcule la constante d’équilibre $K$ de la réaction de l’acide benzoïque avec l’eau (${BAR(S15.bareme[0])}).`,
               reponse: qr, tol: { rel: 0.025 },
               indice: "$K = \\dfrac{C\\,\\tau^2}{1 - \\tau}$.",
               pieges: pieges(qr, { rel: 0.025 }, [
@@ -1034,11 +1049,11 @@ export const EXERCICES = [
             },
             {
               type: "nombre", sujet: "déduire pK_A = −log K_A (sujets 2015 et 2019)",
-              q: "Déduis-en le $\\mathrm{p}K_A$ du couple $\\mathrm{C_6H_5COOH/C_6H_5COO^-}$ (0,75 pt).",
+              q: `Déduis-en le $\\mathrm{p}K_A$ du couple $\\mathrm{C_6H_5COOH/C_6H_5COO^-}$ (${BAR(S15.bareme[1])}).`,
               reponse: pka, tol: { abs: 0.05 },
               indice: "$\\mathrm{p}K_A = -\\log K$.",
               pieges: pieges(pka, { abs: 0.05 }, [
-                { v: -pka, fb: "Signe moins oublié dans $\\mathrm{p}K_A = -\\log K_A$.", erreur: "signe moins oublié dans pK_A" },
+                { v: -pka, fb: "Signe moins oublié dans $\\mathrm{p}K_A = -\\log K_A$.", erreur: "signe moins oublié dans $pK_A$" },
               ]),
             },
           ],
@@ -1051,27 +1066,30 @@ export const EXERCICES = [
       /* Forme 2012 : 1-2 et 1-3 */
       const K = C12.K, tau = C12.tau;
       return {
-        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = 1{,}0\\times10^{-3}\\ \\text{mol}$ d’acide éthanoïque ($\\mathrm{p}K_{A1} = 4{,}8$) et $n_2 = 1{,}0\\times10^{-3}\\ \\text{mol}$ d’ammoniac ($\\mathrm{p}K_{A2} = 9{,}2$) : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)} \\rightleftarrows CH_3COO^-_{(aq)} + NH_{4(aq)}^+}$.</p>`,
+        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’acide éthanoïque ($\\mathrm{p}K_{A1} = ${frTex(C12.pka1, 1)}$) et $n_2 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’ammoniac ($\\mathrm{p}K_{A2} = ${frTex(C12.pka2, 1)}$) : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)} \\rightleftarrows CH_3COO^-_{(aq)} + NH_{4(aq)}^+}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer Q_r,éq = 10^(pK_A2 − pK_A1) (sujet 2012)",
-            q: "Calcule $Q_{r,\\text{éq}}$ en fonction de $\\mathrm{p}K_{A1}$ et $\\mathrm{p}K_{A2}$ (1 pt).",
+            q: `Calcule $Q_{r,\\text{éq}}$ en fonction de $\\mathrm{p}K_{A1}$ et $\\mathrm{p}K_{A2}$ (${BAR(C12.bareme[1])}).`,
             reponse: K, tol: { rel: 0.03 },
             indice: "$Q_{r,\\text{éq}} = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$.",
             pieges: pieges(K, { rel: 0.03 }, [
-              { v: 1 / K, fb: "Rapport inversé : $K = K_{A1}/K_{A2} = 10^{9{,}2 - 4{,}8}$.", erreur: "rapport K_A2 / K_A1 inversé" },
+              { v: 1 / K, fb: `Rapport inversé : $K = K_{A1}/K_{A2} = 10^{${frTex(C12.pka2, 1)} - ${frTex(C12.pka1, 1)}}$.`, erreur: "rapport $K_{A2}$ / $K_{A1}$ inversé" },
             ]),
           },
           {
             type: "nombre", sujet: "calculer τ = √K / (1 + √K) (sujet 2012)",
-            q: "Calcule le taux d’avancement final $\\tau$ de cette transformation (1 pt).",
+            q: `Calcule le taux d’avancement final $\\tau$ de cette transformation (${BAR(C12.bareme[2])}).`,
             reponse: tau, tol: { abs: 0.01 },
             indice: "$\\dfrac{x_\\mathrm{f}}{n_1 - x_\\mathrm{f}} = \\sqrt{K} \\implies \\tau = \\dfrac{\\sqrt{K}}{1 + \\sqrt{K}}$.",
-            pieges: pieges(tau, { abs: 0.01 }, []),
+            pieges: pieges(tau, { abs: 0.01 }, [
+              { v: C12.fauxDemi, fb: "Double flèche lue comme un partage moitié-moitié : $\\tau$ se calcule à partir de $K$, il ne se lit pas sur $\\rightleftarrows$.", erreur: "⇄ donc τ = 0,50" },
+              { v: C12.fauxInvRac, fb: "Rapport inversé : $\\sqrt{K}$ vaut $x_\\mathrm{f}/(n - x_\\mathrm{f})$, donc $n - x_\\mathrm{f}$ est très petit devant $x_\\mathrm{f}$ et $\\tau$ est proche de $1$.", erreur: "rapport inversé dans le calcul de τ" },
+            ]),
           },
         ],
         correction: [
-          { tex: `Q_{r,\\text{éq}} = 10^{9{,}2 - 4{,}8} \\approx ${sci(K, 3)}\\quad;\\quad \\tau = \\dfrac{\\sqrt{K}}{1 + \\sqrt{K}} \\approx ${frTex(tau, 3)}`, r: "$\\tau \\approx 0{,}99$ : la transformation est pratiquement totale." },
+          { tex: `Q_{r,\\text{éq}} = 10^{${frTex(C12.pka2, 1)} - ${frTex(C12.pka1, 1)}} \\approx ${sci(K, 3)}\\quad;\\quad \\tau = \\dfrac{\\sqrt{K}}{1 + \\sqrt{K}} \\approx ${frTex(tau, 3)}`, r: `$\\tau \\approx ${frTex(tau, 2)}$ : la transformation est pratiquement totale.` },
         ],
       };
     },

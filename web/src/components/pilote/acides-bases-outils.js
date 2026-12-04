@@ -34,7 +34,8 @@
  *     Sujet PC 2025, session normale : HSO₃⁻/SO₃²⁻, pK_A = 7,2.
  *  7. [V] Cadre officiel 2025 : pc-pc.yaml l. 417-443, 526-527 ; pc-sm.yaml l. 432-458, 540 ; pc-svt.yaml l. 338-364
  *     (le cadre SVT porte le diagramme de prédominance, sans le diagramme de distribution).
- *  8. [V] Hélianthine : rouge sous 3,1, jaune au-dessus de 4,4, pK_A ≈ 3,47 à 25 °C (affiché ≈ 3,5),
+ *  8. [V] (BBT et phénolphtaléine : seules les zones de virage des sujets sont utilisées ; aucun pK_A n'est affiché.)
+ *     Hélianthine : rouge sous 3,1, jaune au-dessus de 4,4, pK_A ≈ 3,47 à 25 °C (affiché ≈ 3,5),
  *     Wikipédia « Methyl orange » (lu le 2026-11-25). BBT : jaune / bleue ; phénolphtaléine : incolore / rose,
  *     Wikipédia « pH indicator » (lu le 2026-11-25) ; zones affichées = celles des sujets 2018 et 2020.
  *  9. [V] Guldberg et Waage, 1864 : à l’équilibre, un même rapport des concentrations se retrouve, et
@@ -76,14 +77,14 @@ export const COUPLES_AXE = {
   metha: { acide: "HCOOH", base: "HCOO^{−}", nom: "HCOOH / HCOO⁻", pka: PKA.metha },
   benzo: { acide: "C_{6}H_{5}COOH", base: "C_{6}H_{5}COO^{−}", nom: "C₆H₅COOH / C₆H₅COO⁻", pka: PKA.benzo },
   hel: { acide: "HIn", base: "In^{−}", nom: "hélianthine (HIn / In⁻)", pka: PKA.hel },
-  bbt: { acide: "HIn", base: "In^{−}", nom: "BBT", pka: 7.0 },
-  phph: { acide: "HIn", base: "In^{−}", nom: "phénolphtaléine", pka: 9.1 },
+  bbt: { acide: "HIn", base: "In^{−}", nom: "BBT", pka: null },
+  phph: { acide: "HIn", base: "In^{−}", nom: "phénolphtaléine", pka: null },
 };
 
 export const INDICATEURS = {
-  hel: { id: "hel", nom: "l’hélianthine", court: "hélianthine", pka: PKA.hel, zone: [3.1, 4.4], acide: "rouge", base: "jaune", entre: "teinte intermédiaire" },
-  bbt: { id: "bbt", nom: "le BBT", court: "BBT", pka: 7.0, zone: [6.0, 7.6], acide: "jaune", base: "bleue", entre: "teinte intermédiaire" },
-  phph: { id: "phph", nom: "la phénolphtaléine", court: "phénolphtaléine", pka: 9.1, zone: [8.2, 10.0], acide: "incolore", base: "rose", entre: "teinte intermédiaire" },
+  hel: { id: "hel", nom: "l’hélianthine", court: "hélianthine", de: "d’hélianthine", pka: PKA.hel, zone: [3.1, 4.4], acide: "rouge", base: "jaune", entre: "teinte intermédiaire" },
+  bbt: { id: "bbt", nom: "le BBT", court: "BBT", de: "de BBT", pka: null, zone: [6.0, 7.6], acide: "jaune", base: "bleue", entre: "teinte intermédiaire" },
+  phph: { id: "phph", nom: "la phénolphtaléine", court: "phénolphtaléine", de: "de phénolphtaléine", pka: null, zone: [8.2, 10.0], acide: "incolore", base: "rose", entre: "teinte intermédiaire" },
 };
 export function teinteInd(id, ph) {
   const ind = INDICATEURS[id] || INDICATEURS.hel;
@@ -131,10 +132,13 @@ export const ENIGME = {
   zoneBas: INDICATEURS.hel.zone[0],
   zoneHaut: INDICATEURS.hel.zone[1],
   vers: 4,
+  exBas: 2.2,                                               // choix d'auteur : valeurs du bouton « Montre-moi un exemple »
+  exHaut: 5.2,
 };
 
 /* ---------- Parties 2 et 3 : Q_r, les trois flacons et la dilution ---------- */
 export const C_TRIO = [1.0e-1, 1.0e-2, 1.0e-3];
+export const QR_YMAX = 2.0e-5;                              // choix d'auteur : sommet de l'axe des Q_r
 export const C0 = C_TRIO[1];                                // 1,0 × 10⁻² mol·L⁻¹
 export const V_ML = 100;
 export const F_DIL = 10;
@@ -150,6 +154,8 @@ export const QR_VAL = {
   fauxInverse: 1 / QR_TRIO[1],                              // 6,06 × 10⁴
   restePct: (1 - TAU_TRIO[1]) * 100,                        // 96 %
 };
+/** Exposant décimal de chacune des trois concentrations (C = 10^e) */
+export const EXP_TRIO = C_TRIO.map((C) => Math.round(Math.log10(C)));
 export const COEF_PILE = 3;                                 // 3 Ag⁺(aq) + Cr(s) ⇄ 3 Ag(s) + Cr³⁺(aq)
 
 export const MEME_K = {
@@ -228,7 +234,14 @@ export const qrModele = (n, vol) => ((C0 / NM) * n * n) / ((NM - n) * vol);
 export const VOLS_TRIO = [0.1, 1, 10];
 export const COURBES_QR = VOLS_TRIO.map((vol) => serieLisse(vol, TICS_TRIO, 0).map((n) => qrModele(n, vol)));
 /** La remontée après dilution ×10 du flacon du milieu : part de nPalier(1) dans vol = 10 (où Q_r vaut K/10) */
-export const COURBE_REMONTE = serieLisse(F_DIL, 30, nPalier(1)).map((n) => qrModele(n, F_DIL));
+export const N_REMONTE = serieLisse(F_DIL, 30, nPalier(1));
+export const COURBE_REMONTE = N_REMONTE.map((n) => qrModele(n, F_DIL));
+/** Part (0 à 1) du chemin parcouru par le flacon dilué vers son nouvel équilibre, au tic fractionnaire `kr` de la remontée */
+export function avanceRemonte(kr) {
+  const k = Math.min(N_REMONTE.length - 2, Math.max(0, Math.floor(kr + 1e-9))), f = Math.min(1, Math.max(0, kr - k));
+  const n = N_REMONTE[k] + (N_REMONTE[k + 1] - N_REMONTE[k]) * f;
+  return (n - N_REMONTE[0]) / (N_REMONTE[N_REMONTE.length - 1] - N_REMONTE[0]);
+}
 
 /* ---------- Partie 4 : L'eau elle-même ---------- */
 export const NAT_EX = { pH: 5.0, h: hDe(5.0), ho: hoDePh(5.0) };
@@ -242,6 +255,8 @@ export const KA_NOM = { ka: 1.6e-5, phC3: 3.4 };
 KA_NOM.rep = -Math.log10(KA_NOM.ka);                        // 4,80
 KA_NOM.fauxSigne = Math.log10(KA_NOM.ka);                   // −4,80
 KA_NOM.fauxExp = 5.0;
+KA_NOM.mant = KA_NOM.ka / 10 ** Math.floor(Math.log10(KA_NOM.ka));  // 1,6
+KA_NOM.exp = -Math.floor(Math.log10(KA_NOM.ka));                    // 5
 
 export const COMP_ACIDES = [
   { id: "metha", formule: "HCOOH", nom: "acide méthanoïque", pka: PKA.metha },
@@ -252,7 +267,7 @@ export const COMP_ACIDES = [
   return { ...a, C: C0, pH, tau: tauReel(C0, a.pka) };
 });
 
-export const S21 = { Ca: 0.10, pH: 2.88, tauPct: 1.32, tau: 0.0132, qrImp: 1.77e-5 };
+export const S21 = { Ca: 0.10, pH: 2.88, tauPct: 1.32, tau: 0.0132, qrImp: 1.77e-5, bareme: [0.75, 0.5] };
 S21.qr = kaDeTau(S21.Ca, S21.tau);                          // 1,766 × 10⁻⁵ ≈ 1,77 × 10⁻⁵
 S21.pka = -Math.log10(S21.qrImp);                           // 4,752
 
@@ -292,6 +307,7 @@ C12.tau = tauEquimol(C12.K);                                // 0,9937 ≈ 0,99
 C12.fauxDemi = 0.50;
 C12.fauxInvRac = 1 / C12.racK;                              // 6,31 × 10⁻³
 
+export const K_GRAND = 1.0e4;                               // seuil usuel : au-delà, la transformation est quasi totale
 export const K_PROCHES = { pka1: PKA.ethan, pka2: PKA.benzo };
 K_PROCHES.K = kDeuxCouples(K_PROCHES.pka1, K_PROCHES.pka2); // 0,251
 K_PROCHES.tau = tauEquimol(K_PROCHES.K);                    // 0,334
@@ -330,17 +346,18 @@ S20.fauxPkaQr = -Math.log10(S20.qr);                        // 4,78
 export const Q1_23 = { pka1: PKA.ethan23, pka2: PKA.metha };
 Q1_23.K = kDeuxCouples(Q1_23.pka1, Q1_23.pka2);             // 9,12 × 10⁻²
 Q1_23.fauxInv = kDeuxCouples(Q1_23.pka2, Q1_23.pka1);       // 10,96 ≈ 11
+Q1_23.fauxProd = 10 ** -(Q1_23.pka1 + Q1_23.pka2);          // 2,9 × 10⁻⁹ : K_A1 × K_A2
 
 export const Q2_COMP = { kaBenzo: 6.3e-5, pkaEthan: PKA.ethan };
 Q2_COMP.pkaBenzo = -Math.log10(Q2_COMP.kaBenzo);            // 4,20
 
-export const S23 = { CA: 5e-2, pH: 3.05, pka1: 4.79, pka2: 3.75 };
+export const S23 = { CA: 5e-2, pH: 3.05, pka1: 4.79, pka2: 3.75, bareme: [0.75, 0.75, 0.5] };
 S23.qr = qrDePh(S23.CA, S23.pH);
 S23.pka = -Math.log10(S23.qr);
 S23.K2 = kDeuxCouples(S23.pka1, S23.pka2);
 S23.phMel = (S23.pka1 + S23.pka2) / 2;
 
-export const S15 = { C: 1.0e-2, tau: 0.072 };
+export const S15 = { C: 1.0e-2, tau: 0.072, bareme: [0.75, 0.75] };
 S15.qr = kaDeTau(S15.C, S15.tau);                           // 5,59 × 10⁻⁵
 S15.pka = -Math.log10(S15.qr);                              // 4,25
 
@@ -374,7 +391,7 @@ export const COPIE_22 = [
 export const COPIE_22_EQ = "C_{2}H_{5}COOH_{(aq)} + H_{2}O_{(l)} ⇄ C_{2}H_{5}COO^{−}_{(aq)} + H_{3}O^{+}_{(aq)}";
 
 export const COPIE_20 = [
-  `[HO^{−}]_{éq} = *K*_{e} / [H_{3}O^{+}]_{éq} = 10^{pH − ${PKE}} ≈ ${sciF(S20.ho, 1)} mol·L^{−1}`,
+  `[HO^{−}]_{éq} = *K*_{e} / [H_{3}O^{+}]_{éq} = 10^{pH − ${PKE}} ≈ ${sciF(S20.ho, 2)} mol·L^{−1}`,
   `*τ* = *x*_{f} / *x*_{max} = [HO^{−}]_{éq} / *C*_{b} ≈ ${sciF(S20.tau, 1)}`,
   `*Q*_{r,éq} = [HO^{−}]_{éq}^{2} / (*C*_{b} − [HO^{−}]_{éq}) ≈ ${sciF(S20.qr, 2)}`,
   `*K*_{A} = *K*_{e} / *Q*_{r,éq} ≈ ${sciF(S20.ka, 1)}   ⇒   p*K*_{A} = −log *K*_{A} ≈ ${fr(S20.pka, 1)}`,

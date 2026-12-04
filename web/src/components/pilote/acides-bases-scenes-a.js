@@ -13,10 +13,12 @@
  */
 import { zoomBuild } from "./acides-bases-scenes-b";
 import {
-  C0, V_ML, ENIGME, INDICATEURS, teinteInd, QR_VAL, COMP_BASES,
-  C_TRIO, PH_TRIO, TAU_TRIO, KA_CACHE, F_DIL, TICS_TRIO, COURBES_QR, COURBE_REMONTE,
+  C0, V_ML, ENIGME, INDICATEURS, teinteInd, QR_VAL, COMP_BASES, EXP_TRIO, QR_YMAX,
+  C_TRIO, PH_TRIO, TAU_TRIO, KA_CACHE, F_DIL, TICS_TRIO, COURBES_QR, COURBE_REMONTE, avanceRemonte,
   fr, sciF,
 } from "./acides-bases-outils";
+
+const NREM = COURBE_REMONTE.length - 1;                     // nombre de tics de la remontée après dilution
 
 export function scenesA(ctx, O) {
   const { E, clamp, lerp, show, scene } = ctx;
@@ -46,7 +48,7 @@ export function scenesA(ctx, O) {
   function trioBuild(g) {
     const root = E("g", {}, g);
     const CX = [112, 276, 440];
-    const EXPS = ["10^{−1}", "10^{−2}", "10^{−3}"];
+    const EXPS = EXP_TRIO.map((e) => `10^{${String(e).replace("-", "−")}}`);
     const fls = CX.map((cx, i) => {
       const gf = E("g", {}, root);
       const tC = lab(gf, cx, 152, `*C*_{${i + 1}} = ${EXPS[i]}`, "ab-l s-ink", "middle", 25);
@@ -76,7 +78,7 @@ export function scenesA(ctx, O) {
     lab(dlBadge, 276, 141, `dilué ×${fr(F_DIL, 0)}`, "ab-g s-a", "middle", 26);
 
     /* Graphe Q_r(tic) à droite */
-    const GX0 = 618, GX1 = 944, GY0 = 516, GY1 = 186, YMAX = 2.0e-5;
+    const GX0 = 618, GX1 = 944, GY0 = 516, GY1 = 186, YMAX = QR_YMAX;
     const Y = (q) => GY0 - ((GY0 - GY1) * clamp(q, 0, YMAX)) / YMAX;
     const gr = E("g", {}, root);
     E("line", { x1: GX0, y1: GY0, x2: GX1 + 12, y2: GY0, class: "k-dim", "stroke-width": 2.5 }, gr);
@@ -90,7 +92,7 @@ export function scenesA(ctx, O) {
     }));
 
     const gradG = E("g", {}, gr);
-    [1.0e-5, 2.0e-5].forEach((v) => {
+    [QR_YMAX / 2, QR_YMAX].forEach((v) => {
       const y = Y(v);
       E("line", { x1: GX0 - 7, x2: GX0, y1: y, y2: y, class: "k-dim", "stroke-width": 2 }, gradG);
       lab(gradG, GX0 - 12, y + 8, sciF(v, 0), "t-sous s-c", "end", 22);
@@ -112,7 +114,8 @@ export function scenesA(ctx, O) {
     E("line", { x1: GX0, x2: GX1 + 6, y1: yK, y2: yK, class: "k-ink", "stroke-width": 2.5, "stroke-dasharray": "8 6" }, klG);
     lab(klG, GX1 + 14, yK + 9, "*K*", "ab-g s-ink", "start", 30);
 
-    const kDixT = lab(gr, GX0 + 196, Y(KA_CACHE / F_DIL) + 34, `*K* / ${fr(F_DIL, 0)}`, "ab-g s-a", "middle", 26);
+    /* à gauche du pied de la chute, à hauteur de K/10 : ni sur l'axe, ni sur les graduations */
+    const kDixT = lab(gr, 0, Y(KA_CACHE / F_DIL) + 9, `*K* / ${fr(F_DIL, 0)}`, "ab-g s-a", "end", 26);
 
     lab(root, 500, 672, "Modèle : courbes moyennes par tic (un tic n’est pas une durée mesurée).", "ab-s s-c", "middle", 22);
 
@@ -120,9 +123,9 @@ export function scenesA(ctx, O) {
       render(p, ti) {
         show(root, 1);
         const dl = p.dl > 0.5;
-        const xmax = dl ? 75 : TICS_TRIO;
+        const xmax = dl ? TICS_TRIO + NREM : TICS_TRIO;
         const X = (t) => GX0 + ((GX1 - GX0) * t) / xmax;
-        const xv = dl ? [0, 25, 50, 75] : [0, 15, 30, 45];
+        const pas = xmax / 3, xv = [0, 1, 2, 3].map((j) => j * pas);
         xTicks.forEach((tk, j) => {
           const x = X(xv[j]);
           tk.l.setAttribute("x1", x.toFixed(1)); tk.l.setAttribute("x2", x.toFixed(1));
@@ -135,6 +138,7 @@ export function scenesA(ctx, O) {
         show(tauLeg, p.tb);
 
         const rem = clamp(p.remonte, 0, 1), chu = clamp(p.chute, 0, 1);
+        const avance = avanceRemonte(rem * NREM);              // pH et τ suivent la même courbe que Q_r
         fls.forEach((f, i) => {
           const actif = Math.round(p.hl) === i + 1;
           f.bord.setAttribute("class", actif ? "k-a nofill" : "k-ink nofill");
@@ -143,11 +147,16 @@ export function scenesA(ctx, O) {
           show(f.tC, dl && i === 1 ? 0 : 1);
 
           const phMontre = i === 1 || (i === 2 && (p.ph3 > 0.5 || p.grad > 0.5)) || (i === 0 && p.grad > 0.5);
-          const phV = i === 1 && dl && rem > 0.5 ? lerp(PH_TRIO[1], PH_TRIO[2], rem) : PH_TRIO[i];
-          setFx(f.phVal, phMontre ? fr(phV, 2) : "—");
+          /* Flacon du milieu dilué : juste après la dilution le pH vaut celui des concentrations divisées
+             par F_DIL (le pH monte d'un cran), puis il redescend en continu jusqu'au pH du nouvel équilibre.
+             Pendant le geste de la dilution (dl entre 0 et 1), le pH-mètre n'affiche rien : aucune valeur fausse. */
+          const enDilution = i === 1 && p.dl > 0.001;
+          const dilue = enDilution && p.dl > 0.999;
+          const tauV = i === 1 && dl ? lerp(TAU_TRIO[1], TAU_TRIO[2], avance) : TAU_TRIO[i];
+          const phV = dilue ? -Math.log10((C_TRIO[1] / F_DIL) * tauV) : PH_TRIO[i];   // [H₃O⁺] = C × τ, avec C divisée par F_DIL
+          setFx(f.phVal, phMontre && (!enDilution || dilue) ? fr(phV, 2) : "—");
 
           show(f.barG, p.tb);
-          const tauV = i === 1 && dl ? lerp(TAU_TRIO[1], TAU_TRIO[2], rem) : TAU_TRIO[i];
           const bh = Math.max(6, (92 * tauV) / 0.14);
           f.barR.setAttribute("y", (536 - bh).toFixed(1));
           f.barR.setAttribute("height", bh.toFixed(1));
@@ -172,13 +181,14 @@ export function scenesA(ctx, O) {
           chuteL.setAttribute("x1", x45.toFixed(1)); chuteL.setAttribute("x2", x45.toFixed(1));
           chuteL.setAttribute("y1", yHaut.toFixed(1)); chuteL.setAttribute("y2", yBas.toFixed(1));
           show(chuteL, 1);
+          kDixT.setAttribute("x", (X(TICS_TRIO) - 16).toFixed(1));
           show(kDixT, chu > 0.85 ? 1 : 0);
           if (rem > 0.02) {
-            const kr = rem * 30, kf = Math.min(30, Math.floor(kr + 1e-9)), frRem = kf >= 30 ? 0 : kr - kf;
+            const kr = rem * NREM, kf = Math.min(NREM, Math.floor(kr + 1e-9)), frRem = kf >= NREM ? 0 : kr - kf;
             let rpts = "";
             for (let k = 0; k <= kf; k++) rpts += `${X(TICS_TRIO + k).toFixed(1)},${Y(COURBE_REMONTE[k]).toFixed(1)} `;
-            const qNow = frRem > 1e-3 && kf < 30 ? lerp(COURBE_REMONTE[kf], COURBE_REMONTE[kf + 1], frRem) : COURBE_REMONTE[kf];
-            if (frRem > 1e-3 && kf < 30) rpts += `${X(TICS_TRIO + kr).toFixed(1)},${Y(qNow).toFixed(1)}`;
+            const qNow = frRem > 1e-3 && kf < NREM ? lerp(COURBE_REMONTE[kf], COURBE_REMONTE[kf + 1], frRem) : COURBE_REMONTE[kf];
+            if (frRem > 1e-3 && kf < NREM) rpts += `${X(TICS_TRIO + kr).toFixed(1)},${Y(qNow).toFixed(1)}`;
             remonteP.setAttribute("points", rpts.trim());
             show(remonteP, 1);
             ptDil.setAttribute("cx", X(TICS_TRIO + kr).toFixed(1));

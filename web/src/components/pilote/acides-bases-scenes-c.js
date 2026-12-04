@@ -15,7 +15,7 @@
  * Règle M9 : avant chaque question, aucun domaine, pourcentage ni nom de teinte demandé n’est affiché.
  */
 import {
-  PH_AXE_MIN, PH_AXE_MAX, PH_NEUTRE, COUPLES_AXE, INDICATEURS,
+  PH_AXE_MIN, PH_AXE_MAX, PH_NEUTRE, TEMP_C, DEMI_PCT, CENT_PCT, COUPLES_AXE, INDICATEURS,
   teinteInd, rapCouple, partAcide, partBase, fr, sciF,
 } from "./acides-bases-outils";
 
@@ -62,14 +62,10 @@ export function scenesC(ctx, O) {
 
       /* ----- Bande 1 : nature de la solution aqueuse (frontière 7) ----- */
       this.solG = E("g", {}, g);
-      this.solL = E("rect", { x: X(0), y: 188, width: X(7) - X(0), height: 52, rx: 4, class: "f-c k-line", "stroke-width": 1.5 }, this.solG);
-      this.solR = E("rect", { x: X(7), y: 188, width: X(14) - X(7), height: 52, rx: 4, class: "f-b k-line", "stroke-width": 1.5 }, this.solG);
-      lab(this.solG, X(3.5), 222, "solution acide", "ab-l s-ink", "middle", 25);
-      lab(this.solG, X(10.5), 222, "solution basique", "ab-l s-ink", "middle", 25);
-
-      this.p7G = E("g", {}, g);
-      this.p7Line = E("line", { x1: X(7), x2: X(7), y1: AY - 10, y2: 248, class: "k-ink", "stroke-width": 3.5 }, this.p7G);
-      this.p7Txt = lab(this.p7G, X(7), 274, "pH = 7", "ab-g s-ink", "middle", 25);
+      this.solL = E("rect", { x: X(0), y: 188, width: X(PH_NEUTRE) - X(0), height: 52, rx: 4, class: "f-c k-line", "stroke-width": 1.5 }, this.solG);
+      this.solR = E("rect", { x: X(PH_NEUTRE), y: 188, width: X(PH_AXE_MAX) - X(PH_NEUTRE), height: 52, rx: 4, class: "f-b k-line", "stroke-width": 1.5 }, this.solG);
+      lab(this.solG, X(PH_NEUTRE / 2), 222, "solution acide", "ab-l s-ink", "middle", 25);
+      lab(this.solG, X((PH_NEUTRE + PH_AXE_MAX) / 2), 222, "solution basique", "ab-l s-ink", "middle", 25);
 
       /* ----- Bande 2 : prédominance du couple ou zone de virage ----- */
       this.cpG = E("g", {}, g);
@@ -77,10 +73,6 @@ export function scenesC(ctx, O) {
       this.cpR = E("rect", { rx: 4, class: "f-b k-line", "stroke-width": 1.5 }, this.cpG);
       this.cpTL = lab(this.cpG, 0, 0, "", "ab-l s-ink", "middle", 25);
       this.cpTR = lab(this.cpG, 0, 0, "", "ab-l s-ink", "middle", 25);
-
-      this.banG = E("g", {}, g);
-      this.banR = E("rect", { rx: 4, class: "cell hl-a" }, this.banG);
-      this.banT = lab(this.banG, 0, 0, "", "ab-l s-a", "middle", 24);
 
       /* Marques de pK_A */
       this.pk1G = E("g", {}, g);
@@ -97,15 +89,15 @@ export function scenesC(ctx, O) {
       this.DY0 = DY0; this.DY1 = DY1;
       E("line", { x1: AX0, y1: DY0, x2: AX1 + 14, y2: DY0, class: "k-dim", "stroke-width": 2 }, this.distG);
       E("line", { x1: AX0, y1: DY0, x2: AX0, y2: DY1 - 14, class: "k-dim", "stroke-width": 2 }, this.distG);
-      [0, 50, 100].forEach((v) => {
+      [0, DEMI_PCT, CENT_PCT].forEach((v) => {
         const y = DY0 - ((DY0 - DY1) * v) / 100;
-        E("line", { x1: AX0 - 6, x2: v === 50 ? AX1 : AX0, y1: y, y2: y, class: "k-dim", "stroke-width": v === 50 ? 1.5 : 2, ...(v === 50 ? { "stroke-dasharray": "6 6" } : {}) }, this.distG);
+        E("line", { x1: AX0 - 6, x2: v === DEMI_PCT ? AX1 : AX0, y1: y, y2: y, class: "k-dim", "stroke-width": v === DEMI_PCT ? 1.5 : 2, ...(v === DEMI_PCT ? { "stroke-dasharray": "6 6" } : {}) }, this.distG);
         lab(this.distG, AX0 - 12, y + 8, `${v} %`, "t-sous s-c", "end", 22);
       });
       this.cAcide = E("polyline", { class: "k-ink nofill", "stroke-width": 3.5, "stroke-dasharray": "10 6" }, this.distG);
       this.cBase = E("polyline", { class: "k-ink nofill", "stroke-width": 4 }, this.distG);
-      this.lblAcide = lab(this.distG, AX0 + 22, DY1 + 36, "", "ab-g s-ink", "start", 25);
-      this.lblBase = lab(this.distG, AX1 - 18, DY1 + 36, "", "ab-g s-ink", "end", 25);
+      this.lblAcide = lab(this.distG, AX0 + 22, DY1 - 14, "", "ab-g s-ink", "start", 25);
+      this.lblBase = lab(this.distG, AX1 - 18, DY1 - 14, "", "ab-g s-ink", "end", 25);
       this.ptPct1 = E("circle", { r: 7, class: "s-a" }, this.distG);
       this.txtPct1 = lab(this.distG, 0, 0, "", "ab-g s-a", "start", 25);
       this.ptPct2 = E("circle", { r: 7, class: "s-a" }, this.distG);
@@ -121,6 +113,15 @@ export function scenesC(ctx, O) {
       this.cur2L = E("line", { class: "k-a", "stroke-width": 3, "stroke-dasharray": "5 4" }, this.cur2);
       this.cur2C = E("circle", { cy: AY, r: 8.5, class: "s-a" }, this.cur2);
       this.cur2T = lab(this.cur2, 0, 0, "", "ab-g s-a", "middle", 25);
+
+      /* Étiquettes dessinées par-dessus les pointillés des curseurs : jamais barrées */
+      this.p7G = E("g", {}, g);
+      this.p7Line = E("line", { x1: X(PH_NEUTRE), x2: X(PH_NEUTRE), y1: AY - 10, y2: 248, class: "k-ink", "stroke-width": 3.5 }, this.p7G);
+      this.p7Txt = lab(this.p7G, X(PH_NEUTRE), 274, `pH = ${PH_NEUTRE}`, "ab-g s-ink", "middle", 25);
+
+      this.banG = E("g", {}, g);
+      this.banR = E("rect", { rx: 4, class: "cell hl-a" }, this.banG);
+      this.banT = lab(this.banG, 0, 0, "", "ab-l s-a", "middle", 24);
 
       /* ----- Cartouche bas : rapport [A⁻]/[AH], égalité, ou teinte écrite ----- */
       this.boxG = E("g", {}, g);
@@ -138,7 +139,7 @@ export function scenesC(ctx, O) {
       show(this.p7G, p.p7);
       this.p7Line.setAttribute("y2", solOn ? "246" : "202");
       this.p7Txt.setAttribute("y", solOn ? "274" : "232");
-      setFx(this.p7Txt, solOn ? "neutre (7)" : "7");
+      setFx(this.p7Txt, solOn ? `neutre (${PH_NEUTRE})` : String(PH_NEUTRE));
 
       /* Position verticale de la bande du couple : plus haute si le graphe de distribution est affiché */
       const cy = distOn ? 188 : (solOn || p.p7 > 0.5 ? 304 : 230);
@@ -178,9 +179,21 @@ export function scenesC(ctx, O) {
         this.banR.setAttribute("y", String(cy));
         this.banR.setAttribute("width", (X(p.b1) - X(p.b0)).toFixed(1));
         this.banR.setAttribute("height", String(ch));
-        this.banT.setAttribute("x", X((p.b0 + p.b1) / 2).toFixed(1));
+        /* l'étiquette se place là où aucun pointillé (pK_A, curseurs) ne la traverse : au-dessus de la zone, sinon à sa gauche, sinon à sa droite */
+        const texte = `virage ${fr(p.b0, 1)} – ${fr(p.b1, 1)}`;
+        const larg = 11 * texte.length;
+        const traits = [p.pk1, p.pk2, p.ph, p.ph2].filter((v) => v >= 0).map(X);
+        const libre = (xa, xb) => xa >= AX0 - 50 && xb <= AX1 + 20 && traits.every((t) => t < xa - 8 || t > xb + 8);
+        const xm = X((p.b0 + p.b1) / 2), xg = X(p.b0) - 8, xd = X(p.b1) + 8;
+        let ancre = "middle", xt = xm;
+        if (!libre(xm - larg / 2, xm + larg / 2)) {
+          if (libre(xg - larg, xg)) { ancre = "end"; xt = xg; }
+          else if (libre(xd, xd + larg)) { ancre = "start"; xt = xd; }
+        }
+        this.banT.setAttribute("text-anchor", ancre);
+        this.banT.setAttribute("x", xt.toFixed(1));
         this.banT.setAttribute("y", String(cy - 12));
-        setFx(this.banT, `virage ${fr(p.b0, 1)} – ${fr(p.b1, 1)}`);
+        setFx(this.banT, texte);
       } else {
         show(this.banG, 0);
       }
@@ -192,7 +205,11 @@ export function scenesC(ctx, O) {
         const yBas = distOn ? DY0 : cy + ch + 8;
         this.pk1L.setAttribute("x1", x1.toFixed(1)); this.pk1L.setAttribute("x2", x1.toFixed(1));
         this.pk1L.setAttribute("y1", String(AY)); this.pk1L.setAttribute("y2", String(yBas));
-        const decX = p.pk2 >= 0 ? -74 : 0;
+        /* un curseur de pH voisin (moins de 70 unités) : l'étiquette passe de l'autre côté de son pointillé */
+        const dxCur = p.ph >= 0 && p.pk2 < 0 ? X(p.ph) - x1 : Infinity;
+        const proche = Math.abs(dxCur) < 70;
+        this.pk1T.setAttribute("text-anchor", proche ? (dxCur > 0 ? "end" : "start") : "middle");
+        const decX = p.pk2 >= 0 ? -74 : proche ? (dxCur > 0 ? -10 : 10) : 0;
         this.pk1T.setAttribute("x", (x1 + decX).toFixed(1));
         this.pk1T.setAttribute("y", String(distOn ? DY0 + 36 : yBas + 28));
         const dec = Math.abs(p.pk1 * 10 - Math.round(p.pk1 * 10)) > 1e-3 ? 2 : 1;
@@ -261,7 +278,10 @@ export function scenesC(ctx, O) {
         this.cur1L.setAttribute("x1", x.toFixed(1)); this.cur1L.setAttribute("x2", x.toFixed(1));
         this.cur1L.setAttribute("y1", String(AY)); this.cur1L.setAttribute("y2", String(yCurBas));
         this.cur1C.setAttribute("cx", x.toFixed(1));
-        this.cur1T.setAttribute("x", (p.ph2 >= 0 && Math.abs(p.ph2 - p.ph) < 2.2 ? x - 36 : x).toFixed(1));
+        const dxPk = p.pk1 >= 0 && p.pk2 < 0 ? x - X(p.pk1) : Infinity;
+        const procheCur = Math.abs(dxPk) < 70;
+        this.cur1T.setAttribute("text-anchor", procheCur ? (dxPk > 0 ? "start" : "end") : "middle");
+        this.cur1T.setAttribute("x", (procheCur ? x + (dxPk > 0 ? 10 : -10) : p.ph2 >= 0 && Math.abs(p.ph2 - p.ph) < 2.2 ? x - 36 : x).toFixed(1));
         this.cur1T.setAttribute("y", String(distOn ? DY0 + 62 : yCurBas + 58));
         const decPh = Math.abs(p.ph * 10 - Math.round(p.ph * 10)) > 1e-3 ? 2 : 1;
         setFx(this.cur1T, `pH ${fr(p.ph, decPh)}`);
@@ -305,7 +325,7 @@ export function scenesC(ctx, O) {
 
       this.ti.set(
         p.tit || (distOn ? "Diagramme de distribution" : "L’axe des pH"),
-        p.sub || (ind ? `${ind.court} : un couple coloré sur l’axe des pH` : "de 0 à 14, à 25 °C"),
+        p.sub || (ind ? `${ind.court} : un couple coloré sur l’axe des pH` : `de ${PH_AXE_MIN} à ${PH_AXE_MAX}, à ${TEMP_C} °C`),
       );
     },
   });
