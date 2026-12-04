@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-03.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -101,16 +101,30 @@ critique.
   à partir d'un questionnaire exporté par `web/scripts/questionnaire.mjs`, un script compare, il tranche
   les désaccords). Aucun des deux lots n'a encore tourné. Les outils d'appel à Gemini par API
   (`web/scripts/gemini*.mjs`) sont en réserve : sur l'offre gratuite, les modèles forts ne répondent pas.
-- **Deux leçons en cours d'écriture par la chaîne** (2026-12-03) : circuit RLC libre et génétique humaine.
+- **Deux leçons à écrire par la chaîne** (plans approuvés le 2026-12-03) : circuit RLC libre et génétique humaine.
   Leurs plans ([`refonte/specs/rlc-libre.md`](refonte/specs/rlc-libre.md),
   [`refonte/specs/genetique-humaine.md`](refonte/specs/genetique-humaine.md)) donnent, question par
   question, ce que l'élève voit avant de répondre ; la critique croisée y a relevé 11 et 6 points bloquants,
   traités avant l'écriture. C'est le premier essai mesuré de la chaîne v2.
-- **Reste, dans l'ordre** : fusion d'acides et bases et du dosage (corrections en cours) ; les deux leçons
-  ci-dessus ; outillage de relecture (paquet de captures, fuites à l'écran) à fusionner, puis les deux
-  chaînes à commiter ; plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et séance
-  supervisée de production ; exercice de type bac sur les autres leçons de physique-chimie et de maths.
-  Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la branche : à fermer.
+- **La chaîne est décrite en une page** (2026-12-04) : [`PIPELINE.md`](PIPELINE.md), décisions dans
+  l'[ADR 0050](decisions/0050-postes-de-la-chaine-credits-outils-google.md). Les crédits mensuels de l'API
+  paient le travail de masse (solveur indépendant sur captures, lecture citée des PDF officiels) et non les
+  agents de Claude Code ; Antigravity se pilote par sa file, et peut se lancer sans présence par `agy -p`
+  ou par une automatisation ; NotebookLM est le second lecteur des sources, côté propriétaire
+  ([carnets et liens](revue-externe/NOTEBOOKLM.md)). Rien de cela n'a encore tourné une fois.
+- **Outillage de relecture fusionné** (2026-12-04) : `pilotes-captures.mjs` (paquet de captures avant et
+  après chaque question, bandes d'images des animations), `pilotes-fuites-ecran.mjs` (réponse écrite à
+  l'écran hors des options, en CI avec plafonds) et `exercices-document-balayage.mjs`. Étalonnage honnête :
+  le contrôle à l'écran n'a retrouvé aucune des sept fuites connues ; il a signalé deux vrais défauts en
+  ligne, à corriger (radioactivité `v-demivie`, dipôle RL `q2`). Les deux chaînes `lecon` et `plan-lecon`
+  sont commitées dans `.claude/workflows/`.
+- **Arrêtés le 2026-12-03 faute d'usage, à reprendre** : la correction d'acides et bases (11 fichiers
+  modifiés, non commités, dans la copie de travail de l'agent) ; l'écriture du RLC libre et de la génétique
+  humaine (à peine commencée). Prêt à fusionner : la seconde passe du dosage (49 étapes).
+- **Reste, dans l'ordre** : fusion du dosage ; reprise d'acides et bases ; les deux leçons par la chaîne ;
+  premier lancement de Neon sur les lots 6 et 7 ; solveur indépendant par l'API une fois la clé posée ;
+  plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et séance supervisée de
+  production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la branche : à fermer.
 
 ## Décisions attendues du propriétaire
 
