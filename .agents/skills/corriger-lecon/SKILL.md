@@ -1,10 +1,11 @@
 ---
+name: corriger-lecon
 description: Corriger une leçon pilote d'après le rapport de sa relecture
 ---
 
 # Corriger une leçon
 
-Rôle : [`.claude/agents/lesson-author.md`](../../.claude/agents/lesson-author.md).
+Rôle : [`.claude/agents/lesson-author.md`](../../../.claude/agents/lesson-author.md).
 
 1. Lis le rapport de relecture en entier. Vérifie chaque point dans le code avant de le corriger ; si un
    point est faux, dis-le et ne change rien.

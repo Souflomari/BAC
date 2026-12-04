@@ -23,6 +23,10 @@ git -C "$ARBRE" checkout -q --detach "$REF" || exit 9
 [ -e "$ARBRE/web/node_modules" ] || ln -s "$RACINE/web/node_modules" "$ARBRE/web/node_modules"
 cd "$ARBRE/web" && timeout 1800 node scripts/batterie-locale.mjs > "$JOURNAL" 2>&1
 code=$?
+# Le témoin lu par scripts/garde-push.sh : le commit sur lequel la batterie vient de réussir.
+TEMOIN=$(git -C "$RACINE" rev-parse --git-common-dir)/verif-ok
+case "$TEMOIN" in /*) ;; *) TEMOIN="$RACINE/$TEMOIN" ;; esac
+if [ "$code" -eq 0 ]; then echo "$REF" > "$TEMOIN"; else rm -f "$TEMOIN"; fi
 echo "batterie $REF → exit $code   (journal : $JOURNAL)"
 grep -E "✗" "$JOURNAL" | head -12
 tail -1 "$JOURNAL"

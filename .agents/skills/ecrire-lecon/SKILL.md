@@ -1,11 +1,12 @@
 ---
+name: ecrire-lecon
 description: Écrire une leçon pilote à partir de son plan (docs/refonte/specs/<nom>.md)
 ---
 
 # Écrire une leçon
 
-Rôle : [`.claude/agents/lesson-author.md`](../../.claude/agents/lesson-author.md), puis
-[`.claude/agents/visual-author.md`](../../.claude/agents/visual-author.md) pour les scènes. Tu suis le plan
+Rôle : [`.claude/agents/lesson-author.md`](../../../.claude/agents/lesson-author.md), puis
+[`.claude/agents/visual-author.md`](../../../.claude/agents/visual-author.md) pour les scènes. Tu suis le plan
 étape par étape (ordre, paris, leurres) ; tu ne décides pas le périmètre.
 
 1. Lis le plan donné, puis `docs/refonte/07-regles-du-format.md`, `docs/refonte/08-kit-de-lecon.md`,

@@ -174,7 +174,7 @@ animée pas à pas.**
   moi-même, sur son quota d'abonnement. Les agents distants et les automatisations d'Antigravity ne se
   déclenchent pas de l'extérieur.
 - **À corriger chez nous** (rapporté) : Antigravity lit `AGENTS.md`, pas le fichier d'instructions de
-  Claude ; le dossier `.agents/workflows/` est déprécié au profit de skills et de règles dans `.agents/`.
+  Claude ; le dossier `.agents/skills/` est déprécié au profit de skills et de règles dans `.agents/`.
 - **Fermés ou hors abonnement** (rapporté) : Jules, la CLI Gemini, la relecture de PR grand public, les
   notebooks Colab planifiés.
 

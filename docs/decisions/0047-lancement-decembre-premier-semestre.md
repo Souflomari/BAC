@@ -15,7 +15,7 @@ Date : 2026-11-25. Décidé par le propriétaire.
 4. **Données** : la collecte anonyme des réponses est branchée avant le lancement ; l'analyse vient après.
 5. **Production des leçons** : Antigravity écrit à partir des plans, à condition que la qualité ne
    baisse pas. La condition est une étape, pas une règle : aucune leçon n'entre sans relecture critique
-   dans une conversation neuve, puis correction (`AGENTS.md` et les flux de `.agents/workflows/`).
+   dans une conversation neuve, puis correction (`AGENTS.md` et les flux de `.agents/skills/`).
 
 ## Pourquoi
 

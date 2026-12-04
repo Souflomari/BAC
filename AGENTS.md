@@ -50,15 +50,47 @@ compte faux ailleurs.
 dans la PR avant de relever le plafond. Le script ne voit pas ce que la scène dessine.
 
 **Une leçon n'est jamais « finie » par celui qui l'a écrite.** Elle passe par
-[`.agents/workflows/relire-lecon.md`](.agents/workflows/relire-lecon.md), dans une conversation neuve,
-puis par [`.agents/workflows/corriger-lecon.md`](.agents/workflows/corriger-lecon.md).
+[`.agents/skills/relire-lecon/SKILL.md`](.agents/skills/relire-lecon/SKILL.md), dans une conversation neuve,
+puis par [`.agents/skills/corriger-lecon/SKILL.md`](.agents/skills/corriger-lecon/SKILL.md).
+
+## Outils en réserve : Gemini par API
+
+`web/scripts/gemini-cle.mjs`, `web/scripts/gemini-plan.mjs` et `web/scripts/gemini-relecture.mjs` appellent
+un modèle de Google par son API. **Ne les lance pas** : essayés le 2026-12-03, ils ne donnent rien d'utile sur
+l'offre gratuite de la clé (Neon et Carbon à zéro, une vingtaine de requêtes par jour ailleurs). Le second
+regard d'une autre famille de modèles passe par Antigravity lui-même, avec Neon, sur le quota de l'abonnement.
+
+## Ce que vaut ton travail ici
+
+Tu es le regard d'une autre famille de modèles que celle qui écrit et relit le reste : c'est pour cela que
+tes désaccords comptent. Rends des **constats avec leur preuve** (le calcul, la capture, la ligne du cadre),
+jamais un « c'est vérifié » ni un « approuvé » : rien de ce que tu rends n'est fusionné sans être repris par
+le calcul ou regardé à l'écran. Un constat faux coûte dix minutes ; un « rien à signaler » de complaisance
+coûte une erreur devant un élève. Quand tu n'as pas pu vérifier, dis-le en une ligne.
 
 ## Les flux de travail
 
+Ce sont des skills d'Antigravity (`.agents/skills/<nom>/SKILL.md`), que tu peux aussi appeler par `/<nom>`.
+Lis le fichier du flux en entier avant de commencer : il fait foi, pas ton souvenir d'un lancement précédent.
+
 | Flux | Pour |
 |---|---|
-| [`ecrire-lecon`](.agents/workflows/ecrire-lecon.md) | écrire une leçon à partir de son plan de `docs/refonte/specs/` |
-| [`relire-lecon`](.agents/workflows/relire-lecon.md) | relire une leçon livrée, sans la modifier |
-| [`corriger-lecon`](.agents/workflows/corriger-lecon.md) | corriger une leçon d'après sa relecture |
-| [`planifier-lecon`](.agents/workflows/planifier-lecon.md) | écrire le plan d'une leçon (format allégé) |
-| [`lot`](.agents/workflows/lot.md) | traiter d'affilée, sans s'arrêter, les lignes de la file [`docs/revue-externe/FILE-ANTIGRAVITY.md`](docs/revue-externe/FILE-ANTIGRAVITY.md) |
+| [`ecrire-lecon`](.agents/skills/ecrire-lecon/SKILL.md) | écrire une leçon à partir de son plan de `docs/refonte/specs/` |
+| [`relire-lecon`](.agents/skills/relire-lecon/SKILL.md) | relire une leçon livrée, sans la modifier |
+| [`corriger-lecon`](.agents/skills/corriger-lecon/SKILL.md) | corriger une leçon d'après sa relecture |
+| [`planifier-lecon`](.agents/skills/planifier-lecon/SKILL.md) | écrire le plan d'une leçon (format allégé) |
+| [`lecon-complete`](.agents/skills/lecon-complete/SKILL.md) | mener une notion du plan à la PR d'une traite |
+| [`verifier-cles`](.agents/skills/verifier-cles/SKILL.md) | résoudre sans notre clé les questions d'une leçon, comparer, et trancher les désaccords (second regard sur les « bonnes réponses ») |
+| [`lot`](.agents/skills/lot/SKILL.md) | traiter d'affilée, sans s'arrêter, les lignes de la file [`docs/revue-externe/FILE-ANTIGRAVITY.md`](docs/revue-externe/FILE-ANTIGRAVITY.md) |
+
+## Les trois outils de relecture dans le navigateur
+
+Le serveur doit tourner (`cd web && npx next build && npx next start -p 3333`) ; les relecteurs jugent, ils ne réécrivent plus leur script de capture.
+
+| Commande (depuis `web/`) | À quoi elle sert |
+|---|---|
+| `node scripts/pilotes-captures.mjs --pilote <nom> [--ecran 1280x800\|390x844] [--theme clair\|sombre] [--etapes cle1,cle2] [--mauvaise] [--sortie dossier]` | Le paquet de captures d'une leçon (3 à 4 min à 1280 px) : par étape, l'entrée, la question AVANT réponse, l'état APRÈS révélation, deux bandes de 6 images en mouvement réel (entrée, révélation), et `index.json` : options (laquelle est juste), tout le texte lisible avant la réponse (scène, titre de partie, panneau, ce que l'étape précédente a laissé), puis après. `--mauvaise` capture le second essai. |
+| `node scripts/pilotes-fuites-ecran.mjs [--pilote nom] [--detail] [--porte]` | La fuite lue dans l'écran rendu (1 min 30, les 12 leçons) : E1 un nombre propre à la bonne option est écrit hors options, E2 la bonne option (ou un segment propre de 12 caractères) y est écrite, E3 (info) un leurre éliminé par l'écran. Cliquet par leçon dans `scripts/pilotes-fuites-ecran.plafonds.json`. Un signalement se corrige, ou se justifie en une phrase (donnée d'énoncé) avant de relever le plafond. Il complète `pilotes-fuites.mjs`, qui lit le moteur. |
+| `node scripts/exercices-document-balayage.mjs [--tirages 20] [--porte]` | Les exercices « sur le document » (dipôle RC, suites, génétique) : N tirages à 390 et 1280 px, trois états (départ, tout juste, tout faux) ; étiquettes qui se chevauchent, texte sous 11 px réels, défilement horizontal, cases qui débordent. Les défauts déjà connus sont dans `scripts/exercices-document-balayage.connus.json`. |
+
+`pilotes-fuites-ecran` et le balayage tournent dans le job `rendu` de la CI. Ils ne voient pas le mouvement : la bande d'images, elle, se regarde.

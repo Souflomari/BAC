@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-11-30.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -43,7 +43,7 @@ trois semaines d'avance), le reste s'ajoutant pendant l'année : [ADR 0047](deci
 Maths et physique-chimie pour SM, PC et SVT ; SVT pour SVT et SM ; sciences de l'ingénieur, philosophie
 et anglais après. Les leçons d'abord, puis les exercices (à refaire, plus visuels) ; examens tels quels ;
 collecte anonyme branchée avant le lancement. Antigravity écrit les leçons à partir des plans, avec les
-règles de [`AGENTS.md`](../AGENTS.md) et les flux de `.agents/workflows/` ; rien n'entre sans relecture
+règles de [`AGENTS.md`](../AGENTS.md) et les flux de `.agents/skills/` ; rien n'entre sans relecture
 critique.
 
 **Reprise du 2026-11-30.**
@@ -85,11 +85,54 @@ critique.
   validée par le propriétaire le 2026-12-02 sur maquette) : l'élève travaille la figure, elle reste sous ses
   yeux, la correction s'y dessine. Maquettes sur `/pilote/maquettes/exercices` : dipôle RC (lire τ, brancher
   l'oscilloscope, type bac), suites (construire l'escalier, type bac), génétique (échiquier, type bac sur un
-  test-cross). Bibliothèque partagée dans `web/src/components/pilote/exercices-document/`. Rien n'est encore
-  branché sur les pages d'exercices des leçons ; les exercices générés actuels restent la base.
-- **Reste, dans l'ordre** : brancher l'exercice de type bac sur la page d'exercices d'une leçon ; corriger acides et bases, seconde passe du dosage, puis fusion des deux ;
-  plans des six leçons de la file ; conception de la collecte anonyme et séance supervisée de production ;
-  maquette des exercices refaits sur une notion.
+  test-cross). Bibliothèque partagée dans `web/src/components/pilote/exercices-document/`. Branchés sur les
+  pages d'exercices du dipôle RC et des suites ; la génétique reste en maquette. Les exercices générés
+  restent la base. Non vérifié : le doigt sur un vrai téléphone.
+- **Audit et chaîne v2 (2026-12-03)** : [audit du processus](audits/2026-12-03-audit-processus.md), puis
+  [ADR 0049](decisions/0049-chaine-v2-modeles-ouverture.md). Le périmètre du lancement fait 39 leçons, 12
+  sont en ligne ; ouverture discrète visée vers le 20 décembre sur 17. Nouveaux : deux skills du métier,
+  trois agents (relecteur dans le navigateur, correcteur, candidat aveugle), deux chaînes enregistrées
+  (critique croisée d'un plan ; écrire, mesurer, relire, corriger, vérifier une leçon), un garde sur
+  `git push`. **Le chemin critique reste la séance de production, qui attend le propriétaire.**
+- **Neon dans Antigravity** (abonnement du propriétaire) a deux rôles, chacun avec sa file dans
+  [`revue-externe/FILE-ANTIGRAVITY.md`](revue-externe/FILE-ANTIGRAVITY.md) : auteur des premières versions
+  (lot 6, dix notions, flux `lecon-complete` ; la finition se fait ici) et **second regard sur les bonnes
+  réponses** (lot 7, douze leçons en ligne, flux `verifier-cles` : il résout chaque question sans notre clé
+  à partir d'un questionnaire exporté par `web/scripts/questionnaire.mjs`, un script compare, il tranche
+  les désaccords). Aucun des deux lots n'a encore tourné. Les outils d'appel à Gemini par API
+  (`web/scripts/gemini*.mjs`) sont en réserve : sur l'offre gratuite, les modèles forts ne répondent pas.
+- **Deux leçons à écrire par la chaîne** (plans approuvés le 2026-12-03) : circuit RLC libre et génétique humaine.
+  Leurs plans ([`refonte/specs/rlc-libre.md`](refonte/specs/rlc-libre.md),
+  [`refonte/specs/genetique-humaine.md`](refonte/specs/genetique-humaine.md)) donnent, question par
+  question, ce que l'élève voit avant de répondre ; la critique croisée y a relevé 11 et 6 points bloquants,
+  traités avant l'écriture. C'est le premier essai mesuré de la chaîne v2.
+- **La chaîne est décrite en une page** (2026-12-04) : [`PIPELINE.md`](PIPELINE.md), décisions dans
+  l'[ADR 0050](decisions/0050-postes-de-la-chaine-credits-outils-google.md). Les crédits mensuels de l'API
+  paient le travail de masse (solveur indépendant sur captures, lecture citée des PDF officiels) et non les
+  agents de Claude Code ; Antigravity se pilote par sa file, et peut se lancer sans présence par `agy -p`
+  ou par une automatisation ; NotebookLM est le second lecteur des sources, côté propriétaire
+  ([carnets et liens](revue-externe/NOTEBOOKLM.md)). Rien de cela n'a encore tourné une fois.
+- **Audit de la chaîne contre l'état de l'art** (2026-12-04) : [le rapport](audits/2026-12-04-audit-chaine-sota.md).
+  Faits le jour même : quatre garde-fous par code (attribution des commits, pousse pendant la CI, plafonds
+  qui ne remontent pas, règles de séance rechargées à chaque ouverture) ; les sept flux d'Antigravity
+  passés en skills (`.agents/skills/`) ; un lanceur de Neon pour le poste du propriétaire
+  (`scripts/neon.ps1`, `scripts/neon.sh`), la file étant la télécommande (ligne « Lot courant »).
+  **Le trou qui reste : nos juges ne sont pas mesurés.** Premier travail de la prochaine nuit : le jeu
+  d'étalonnage (défauts connus sur commits connus), puis la mesure de notre relecteur et de Neon dessus.
+  Non vérifié : le lanceur sur le poste, le hook de début de séance, les séances filles.
+- **Outillage de relecture fusionné** (2026-12-04) : `pilotes-captures.mjs` (paquet de captures avant et
+  après chaque question, bandes d'images des animations), `pilotes-fuites-ecran.mjs` (réponse écrite à
+  l'écran hors des options, en CI avec plafonds) et `exercices-document-balayage.mjs`. Étalonnage honnête :
+  le contrôle à l'écran n'a retrouvé aucune des sept fuites connues ; il a signalé deux vrais défauts en
+  ligne, à corriger (radioactivité `v-demivie`, dipôle RL `q2`). Les deux chaînes `lecon` et `plan-lecon`
+  sont commitées dans `.claude/workflows/`.
+- **Arrêtés le 2026-12-03 faute d'usage, à reprendre** : la correction d'acides et bases (11 fichiers
+  modifiés, non commités, dans la copie de travail de l'agent) ; l'écriture du RLC libre et de la génétique
+  humaine (à peine commencée). Prêt à fusionner : la seconde passe du dosage (49 étapes).
+- **Reste, dans l'ordre** : fusion du dosage ; reprise d'acides et bases ; les deux leçons par la chaîne ;
+  premier lancement de Neon sur les lots 6 et 7 ; solveur indépendant par l'API une fois la clé posée ;
+  plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et séance supervisée de
+  production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la branche : à fermer.
 
 ## Décisions attendues du propriétaire
 

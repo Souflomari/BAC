@@ -1,0 +1,34 @@
+{
+  "worktree": {
+    "baseRef": "head",
+    "symlinkDirectories": ["web/node_modules"]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(git rev-parse --show-toplevel)\"/scripts/debut-seance.sh",
+            "timeout": 20,
+            "statusMessage": "Branchement des crochets du dépôt"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git push*)",
+            "command": "\"$(git rev-parse --show-toplevel)\"/scripts/garde-push.sh",
+            "timeout": 20,
+            "statusMessage": "Vérification du témoin de batterie, de l'attribution et de la CI avant la pousse"
+          }
+        ]
+      }
+    ]
+  }
+}

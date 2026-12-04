@@ -17,6 +17,7 @@ au bac.
 | [`docs/product/VISION.md`](../docs/product/VISION.md) | toute décision produit : ce que l'application est, et pourquoi |
 | [`docs/Rules/RULES.md`](../docs/Rules/RULES.md) | comment on travaille (une page, 21 règles) |
 | [`docs/ETAT.md`](../docs/ETAT.md) | où on en est, et les décisions attendues du propriétaire |
+| [`docs/PIPELINE.md`](../docs/PIPELINE.md) | la chaîne de production : qui fait quoi (Claude, Neon dans Antigravity, l'API, NotebookLM), comment lancer une nuit |
 | [`docs/bible/`](../docs/bible/README.md) | notion par notion : ce que demande le bac, prérequis, pièges, représentations, histoire |
 | [`docs/referentiel/`](../docs/referentiel/README.md) | ce que l'examen national teste, mot pour mot des cadres officiels 2025 |
 | [`docs/refonte/`](../docs/refonte/00-plan.md) | le plan de refonte, le programme du bac (01), le format de leçon v3 (02) |

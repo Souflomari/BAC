@@ -40,6 +40,7 @@ const ETAPES = [
   ["migrations", ["node", "scripts/portes-migrations.mjs", "--porte"]],
   ["exercices des pilotes", ["node", "--no-warnings", "scripts/pilotes-exercices.mjs", "--porte"]],
   ["réponses lisibles avant la question", ["node", "--no-warnings", "scripts/pilotes-fuites.mjs", "--porte"]],
+  ["plafonds : aucune hausse", ["node", "scripts/plafonds-cliquet.mjs", "--porte"]],
 ];
 
 let rouges = 0;
