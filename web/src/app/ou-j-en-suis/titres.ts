@@ -7,6 +7,7 @@ export const TITRES_LECONS: Record<string, string> = {
   noyaux: "Noyaux, masse et énergie",
   "dipole-rc": "Le dipôle RC",
   "dipole-rl": "Le dipôle RL",
+  "rlc-libre": "Le circuit RLC série : oscillations libres",
   "transformations-non-totales": "Transformations non totales",
   complexes: "Nombres complexes : forme algébrique et équations",
   "expression-genetique": "Du gène à la protéine",

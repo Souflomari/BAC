@@ -15,6 +15,7 @@ import { EXERCICES as noyaux } from "./noyaux.js";
 import { EXERCICES as suites } from "./suites.js";
 import { EXERCICES as dipoleRc } from "./dipole-rc.js";
 import { EXERCICES as dipoleRl } from "./dipole-rl.js";
+import { EXERCICES as rlcLibre } from "./rlc-libre.js";
 import { EXERCICES as transformationsNonTotales } from "./transformations-non-totales.js";
 import { EXERCICES as complexes } from "./complexes.js";
 
@@ -29,6 +30,7 @@ export const CATALOGUE = {
   suites,
   "dipole-rc": dipoleRc,
   "dipole-rl": dipoleRl,
+  "rlc-libre": rlcLibre,
   "transformations-non-totales": transformationsNonTotales,
   complexes,
 };

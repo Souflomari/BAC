@@ -37,6 +37,7 @@ export const MATIERES: Record<string, Matiere> = {
   noyaux: "physique",
   "dipole-rc": "physique",
   "dipole-rl": "physique",
+  "rlc-libre": "physique",
   "transformations-non-totales": "physique",
   complexes: "maths",
   "expression-genetique": "svt",
