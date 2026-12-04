@@ -39,3 +39,19 @@ SDK d'agents par les crédits, le coût réel d'un solveur par leçon.
 
 La production reste décidée par un humain. La relecture dans le navigateur reste chez Claude : le contrôle
 des fuites à l'écran n'a retrouvé aucune des sept fuites connues sur lesquelles il a été étalonné.
+
+## Complément du même jour : après l'audit contre l'état de l'art
+
+[Audit du 4 décembre](../audits/2026-12-04-audit-chaine-sota.md). Trois décisions s'ajoutent.
+
+6. **Un garde-fou par code ne se crée que pour une erreur déjà commise**, et il en existe désormais un pour
+   chacune des nôtres : attribution des commits, pousse pendant la CI, plafond relevé, état perdu au résumé.
+   Pas de mémoire d'agent, pas de hooks par agent, pas de règles par dossier tant qu'aucune erreur ne les demande.
+7. **Le poste du propriétaire ne se relie pas à la séance, et la chaîne n'en dépend plus.** GitHub est le
+   lien : la ligne « Lot courant » de la file commande Neon, un lanceur local (`scripts/neon.ps1`,
+   `scripts/neon.sh`) le démarre quand la file a du travail. Le point 3 ci-dessus est remplacé sur ce point.
+   Les flux d'Antigravity deviennent des skills (`.agents/skills/`), le dossier `workflows` étant déprécié.
+8. **Les juges se mesurent avant qu'on leur confie un poste.** Un jeu d'étalonnage tiré de nos propres
+   rapports (défauts connus, sur des commits connus) dira qui, de notre relecteur ou de Neon, relit en
+   première ligne, et quels contrôles automatiques méritent leur place. Neon rend des constats avec
+   preuve, jamais une approbation.

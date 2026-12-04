@@ -1,10 +1,11 @@
 ---
+name: planifier-lecon
 description: Écrire le plan d'auteur d'une leçon pilote (docs/refonte/specs/<nom>.md) à partir du cadre officiel, de la bible et des sujets
 ---
 
 # Planifier une leçon
 
-Rôle : [`.claude/agents/notion-designer.md`](../../.claude/agents/notion-designer.md). Tu écris un seul
+Rôle : [`.claude/agents/notion-designer.md`](../../../.claude/agents/notion-designer.md). Tu écris un seul
 fichier, le plan ; aucune ligne de code.
 
 1. Lis la fiche de la notion dans `docs/bible/`, ses capacités dans `docs/referentiel/` (mot pour mot,

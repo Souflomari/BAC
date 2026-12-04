@@ -1,16 +1,19 @@
 # File de travail d'Antigravity
 
-> Traitée par le flux `lot` (`.agents/workflows/lot.md`), un genre à la fois. Une ligne = un travail fermé,
+> Traitée par le flux `lot` (`.agents/skills/lot/SKILL.md`), un genre à la fois. Une ligne = un travail fermé,
 > sur sa branche, en PR brouillon vers `claude/vibrant-fermi-v1lxj5`. États : à faire, fait, bloquée.
 > Le genre dit aussi le modèle conseillé : **écrire, planifier, corriger avec le modèle économique ;
 > relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
 
-> **Mise à jour du 2026-12-03** ([ADR 0049](../decisions/0049-chaine-v2-modeles-ouverture.md)). **Le travail
-> d'Antigravity est le lot 6** : avec Neon, mener dix notions du plan à la PR, d'une traite. Les lots 1 à 5
-> sont fermés : la correction d'acides-bases, la seconde passe du dosage et les plans du RLC libre et de la
-> génétique humaine sont en cours chez Claude ; ne les reprends pas.
+> **Lot courant** (c'est cette ligne que tu suis quand on ne te dit pas quel genre traiter ; Claude la
+> change et la pousse, tu la relis à chaque lancement) : **1° le lot 7, genre `verifier-cles` ; 2° le lot 6,
+> genre `lecon-complete`.** Tu passes au second quand le premier n'a plus de ligne « à faire ».
+>
+> Les lots 1 à 5 sont fermés : la correction d'acides-bases, la seconde passe du dosage et les leçons du RLC
+> libre et de la génétique humaine se finissent chez Claude ; ne les reprends pas
+> ([ADR 0049](../decisions/0049-chaine-v2-modeles-ouverture.md), [la chaîne](../PIPELINE.md)).
 
-## Lot 6 — leçons complètes (flux [`lecon-complete`](../../.agents/workflows/lecon-complete.md), modèle : Neon)
+## Lot 6 — leçons complètes (flux [`lecon-complete`](../../.agents/skills/lecon-complete/SKILL.md), modèle : Neon)
 
 Une ligne = un plan et une leçon, sur une branche `antigravity/<route>` créée depuis
 `claude/vibrant-fermi-v1lxj5` à jour, une PR brouillon. Ordre : ce qui arrive en classe d'ici fin janvier,
@@ -32,7 +35,7 @@ leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour ver
 
 Si un chapitre ne tient pas en 35 étapes, il se coupe en deux leçons : ajoute la seconde ici, à faire.
 
-## Lot 7 — vérifier les clés (flux [`verifier-cles`](../../.agents/workflows/verifier-cles.md), modèle : Neon)
+## Lot 7 — vérifier les clés (flux [`verifier-cles`](../../.agents/skills/verifier-cles/SKILL.md), modèle : Neon)
 
 Une ligne = une leçon en ligne : Neon résout chaque question sans connaître notre clé (questionnaire exporté par
 `web/scripts/questionnaire.mjs`), un script compare, puis il tranche chaque désaccord en refaisant le calcul. Une

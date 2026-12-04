@@ -34,14 +34,17 @@ l'API paient le travail de masse qui n'a pas besoin de cette session.
 2. **Dire à Claude « lance la nuit »** dans cette session, avec le périmètre s'il diffère de l'ordre ci-dessous.
 3. Au réveil : lire le bilan de Claude, et fermer ou relancer Antigravity.
 
-**Relancer Neon sans y être (non vérifié sur ce poste).** Antigravity a une ligne de commande :
-`agy -p "<la phrase ci-dessus>" --model <nom donné par agy models>` exécute une demande et s'arrête ; la
-connexion se fait une fois, dans une session `agy` ordinaire. Sans approbation possible, une demande refusée
-est sautée : l'exécution a donc besoin des permissions accordées d'avance, ou de `--dangerously-skip-permissions`
-(décision du propriétaire, sur son propre poste). L'application a aussi des automatisations (`/automation`,
-cadence horaire à hebdomadaire ou cron) : chaque exécution part d'une conversation neuve, ce qui convient à
-la file (« reprends à la première ligne à faire ») ; la documentation ne propose pour elles que Flash Lite,
-Flash ou Pro.
+**Relancer Neon sans y être : GitHub est le lien.** Le poste du propriétaire n'est pas relié à la session
+Claude, et n'a pas besoin de l'être. Claude écrit la file et la pousse ; sa ligne « Lot courant » dit à Neon
+quoi traiter. Sur le poste, [`scripts/neon.ps1`](../scripts/neon.ps1) (Windows) ou
+[`scripts/neon.sh`](../scripts/neon.sh) lit la file sur GitHub et ne lance `agy -p` que s'il reste une
+ligne « à faire » ; lancé par le Planificateur de tâches toutes les cinq heures, il suit le quota tout seul
+(la commande est en tête du script). Premier essai : `-Essai` (ou `--essai`), qui dit ce qu'il ferait sans
+rien lancer. Sans approbation possible, une action à approuver est sautée : il faut donc des permissions
+accordées d'avance dans Antigravity, ou `-SansDemander` (décision du propriétaire, sur son propre poste).
+**Non vérifié :** la version PowerShell n'a pas pu être essayée ici, et `agy -p` n'a jamais tourné sur ce
+poste (deux signalements publics de blocage hors d'un terminal). L'application a aussi des automatisations
+(`/automation`), mais sa documentation ne propose pour elles que Flash Lite, Flash ou Pro.
 
 **Côté Claude, l'ordre d'une nuit.** Chaque unité se fusionne seule ; si l'usage manque, la nuit s'arrête
 proprement entre deux unités.
@@ -55,12 +58,35 @@ proprement entre deux unités.
 
 Jamais pendant une nuit : toucher à `main`, fusionner la PR 2, lancer une migration.
 
-## Donner à Claude la main sur le poste du propriétaire (facultatif)
+## Ce que le propriétaire installe une fois
 
-Dans l'application Claude pour ordinateur : Réglages → Code → Remote Control ; activer « Let your phone and
-claude.ai start sessions here » et « Let cloud sessions run commands here in auto mode », puis ajouter le
-dossier du dépôt. L'application doit rester ouverte. La session peut alors exécuter des commandes dans ce
-dossier (donc `agy`), pas piloter l'écran. **(non vérifié sur ce poste)**
+1. **Le lanceur de Neon**, sur son poste, dans le dépôt à jour. D'abord `scripts\neon.ps1 -Essai` (rien n'est
+   lancé) ; puis `agy models` pour lire le nom exact de Neon ; puis les commandes accordées d'avance et la
+   tâche planifiée, toutes deux écrites en tête du script.
+2. **Dans Antigravity** : régler le dépassement sur crédits à « jamais » ; regarder si les agents distants
+   (ceux qui tournent chez Google, poste éteint) proposent Neon — si oui, le dire à Claude : le poste ne
+   sera plus nécessaire.
+3. **Une tâche déclenchée par GitHub** (claude.ai/code/routines ; l'application GitHub de Claude doit être
+   installée sur le dépôt) : événement `pull_request.opened`, filtre « branche de tête commence par
+   `antigravity/` », un modèle léger, et cette consigne :
+   « Une PR vient d'être ouverte par Antigravity. Lis docs/PIPELINE.md. Fais seulement le tri mécanique :
+   depuis web/, npx next build ; si la PR porte une leçon /pilote/<nom>, lance sur elle pilotes-parcours
+   --porte, pilotes-fuites --detail, pilotes-fuites-ecran --detail, puis plafonds-cliquet --porte ; si elle
+   porte un rapport docs/revue-externe/rapports/cles-*.md, compte les clés fausses et les questions
+   ambiguës. Écris le résultat en un commentaire sur la PR (codes de sortie, dix lignes au plus). Ne corrige
+   rien, ne fusionne rien. » Elle consomme l'usage de l'abonnement, d'où le modèle léger. **(non vérifié)**
+4. **La clé de l'API**, section suivante.
+
+## Les garde-fous par code
+
+| Erreur déjà commise | Ce qui la tient maintenant |
+|---|---|
+| pousser avec une batterie rouge, ou sans l'avoir lancée | `scripts/garde-push.sh` (hook du projet) : témoin de `scripts/verif-commit.sh` égal au commit de tête |
+| pousser pendant que la CI tourne, et l'annuler | le même garde lit la CI du commit distant ; `.git/pousse-quand-meme` pour passer outre une fois |
+| un commit d'agent signé d'un autre nom | `scripts/git-hooks/commit-msg`, branché par `scripts/debut-seance.sh` ; le garde le revérifie à la pousse |
+| un plafond relevé par l'agent qui devait le respecter | `web/scripts/plafonds-cliquet.mjs`, batterie et CI ; dérogation motivée dans `plafonds-derogations.json` |
+| des copies de travail parties de `main` | `worktree.baseRef: "head"` dans `.claude/settings.json` |
+| les règles apprises perdues au résumé de la conversation | `.claude/rules/travail-en-seance.md`, chargé à chaque ouverture |
 
 ## Les crédits de l'API
 

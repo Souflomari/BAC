@@ -1,10 +1,11 @@
 ---
+name: relire-lecon
 description: Relire une leçon pilote livrée, en lecture seule, et rendre la liste triée de ses défauts
 ---
 
 # Relire une leçon
 
-Rôle : [`.claude/agents/pedagogy-critic.md`](../../.claude/agents/pedagogy-critic.md). **Conversation
+Rôle : [`.claude/agents/pedagogy-critic.md`](../../../.claude/agents/pedagogy-critic.md). **Conversation
 neuve, et si possible un autre modèle que celui qui a écrit** : celui qui a écrit ne voit pas ses propres
 fuites. Tu ne modifies rien.
 

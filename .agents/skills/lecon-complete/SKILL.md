@@ -1,4 +1,5 @@
 ---
+name: lecon-complete
 description: Mener une notion du plan à la PR en une seule fois — planifier, écrire, se contrôler, regarder — pour une relecture par Claude
 ---
 
@@ -9,12 +10,12 @@ seule branche. Tu ne la relis pas toi-même et tu ne la dis pas prête : une aut
 relit ensuite dans le navigateur (chaîne `lecon` de Claude), parce que celui qui a écrit ne voit pas ses
 propres fuites.
 
-**Avant de commencer, lis en entier** [`.claude/skills/lecon-pilote/SKILL.md`](../../.claude/skills/lecon-pilote/SKILL.md) :
+**Avant de commencer, lis en entier** [`.claude/skills/lecon-pilote/SKILL.md`](../../../.claude/skills/lecon-pilote/SKILL.md) :
 c'est le métier, tiré de quatorze leçons relues. Il fait foi quand il est plus strict qu'un autre document.
 
 ## 1. Le plan
 
-Suis [`planifier-lecon`](planifier-lecon.md) (format allégé : 30 à 35 étapes, 6 gabarits, scènes
+Suis [`planifier-lecon`](../planifier-lecon/SKILL.md) (format allégé : 30 à 35 étapes, 6 gabarits, scènes
 réutilisées), avec deux choses en plus, obligatoires :
 
 - **pour chaque question, un tableau « avant / après »** : ce que l'élève a sous les yeux avant de
@@ -27,7 +28,7 @@ Si le chapitre ne tient pas en 35 étapes, coupe-le en deux leçons et ajoute la
 
 ## 2. La leçon
 
-Suis [`ecrire-lecon`](ecrire-lecon.md) en entier, à partir de ton plan. Avant d'écrire chaque question,
+Suis [`ecrire-lecon`](../ecrire-lecon/SKILL.md) en entier, à partir de ton plan. Avant d'écrire chaque question,
 relis la ligne de son tableau « avant / après » et vérifie que la scène cache bien ce qui doit l'être.
 
 ## 3. Te contrôler

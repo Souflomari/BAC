@@ -27,7 +27,7 @@ if (!version) {
   version = await agent(
     `Écris la leçon « ${A.titre} » (/pilote/${A.nom}) à partir du plan approuvé ${A.spec}. ${COPIE(A.base)} Crée ta branche : \`git checkout -b lecon/${A.nom}\`. Sers ton build sur le port ${A.port}.
 Charge le skill lecon-pilote et suis-le ; les fichiers et les champs d'une étape sont dans docs/refonte/08-kit-de-lecon.md. Le plan fait foi pour l'ordre, le périmètre et les conceptions erronées : imite ses trois étapes rédigées, et respecte pour chaque question son tableau « avant / après » (rien de la colonne « avant » ne donne la réponse ; ce qui la donne n'apparaît qu'à la révélation). Déclare la leçon dans toutes les listes partagées (kit, §1), inscris-la à 0 dans web/scripts/pilotes-fuites.plafonds.json, écris ses gabarits d'exercices et sa fiche du catalogue d'apprentissage.
-Tu n'as pas fini tant que tous les contrôles du skill ne passent pas après ta dernière modification et que tu n'as pas regardé une capture avant réponse de chaque question, à 1280 et à 390 px. Un seul commit. Rends le hash du commit, ta branche, ce qui est fait, le résultat exact des contrôles et ce que tu n'as pas vérifié.`,
+Tu n'as pas fini tant que tous les contrôles du skill ne passent pas après ta dernière modification et que tu n'as pas regardé une capture avant réponse de chaque question, à 1280 et à 390 px. Commite au fil de l'eau sur ta branche, au moins à la fin de chaque partie de la leçon : un travail non commité se perd si tu es arrêté. Rends le hash du dernier commit, ta branche, ce qui est fait, le résultat exact des contrôles et ce que tu n'as pas vérifié.`,
     { label: `écrire ${A.nom}`, phase: 'Écrire', agentType: 'visual-author', isolation: 'worktree', schema: LIVRE })
   if (!version) return { nom: A.nom, etat: "l'écriture a échoué" }
 }
@@ -71,7 +71,7 @@ while (tours < 2 && (aFaire.bloquants.length > 0 || aFaire.aCorriger.length > 0)
   const corrige = await agent(
     `Corrige la leçon /pilote/${A.nom} d'après la relecture ci-dessous (tour ${tours}). ${COPIE(commit)} Reprends la branche : \`git checkout -B lecon/${A.nom}\`. Ton port : ${A.port + 3}.
 ${tours === 1 ? `Enregistre d'abord le rapport tel quel, mis en forme, dans docs/revue-externe/rapports/${A.rapport}.md (trois listes, puis ce qui n'a pas été vérifié).` : `Ajoute au rapport docs/revue-externe/rapports/${A.rapport}.md une section « Vérification, tour ${tours - 1} » avec ces points.`}
-Tous les points « bloquants » et « aCorriger » ; « aDiscuter » seulement si c'est une réponse lisible avant sa question. Un seul commit par-dessus ${commit}. Rends le hash, ce qui est corrigé, ce qui ne l'est pas et pourquoi, le résultat exact des contrôles, ce que tu n'as pas vérifié.
+Tous les points « bloquants » et « aCorriger » ; « aDiscuter » seulement si c'est une réponse lisible avant sa question. Commite au fil de l'eau par-dessus ${commit} (un travail non commité se perd si tu es arrêté). Rends le hash du dernier commit, ce qui est corrigé, ce qui ne l'est pas et pourquoi, le résultat exact des contrôles, ce que tu n'as pas vérifié.
 RELECTURE : ${JSON.stringify(aFaire)}`,
     { label: `corriger ${A.nom} (${tours})`, phase: 'Corriger', agentType: 'correcteur-lecon', isolation: 'worktree', schema: LIVRE })
   if (!corrige) { log(`${A.nom} : la correction du tour ${tours} a échoué`); break }

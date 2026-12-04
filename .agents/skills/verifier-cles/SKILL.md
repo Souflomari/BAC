@@ -1,4 +1,5 @@
 ---
+name: verifier-cles
 description: Résoudre sans connaître notre clé toutes les questions d'une leçon pilote, puis comparer, et rendre un rapport sur les désaccords
 ---
 
@@ -9,7 +10,7 @@ leçons sont écrites et relues par des modèles Claude. Ton rôle : **un candid
 question sans connaître notre réponse**. Un script compare ensuite ; toi, tu tranches les désaccords en
 refaisant le calcul. Tu ne corriges **rien** dans la leçon.
 
-La file est le lot 7 de [`docs/revue-externe/FILE-ANTIGRAVITY.md`](../../docs/revue-externe/FILE-ANTIGRAVITY.md) ;
+La file est le lot 7 de [`docs/revue-externe/FILE-ANTIGRAVITY.md`](../../../docs/revue-externe/FILE-ANTIGRAVITY.md) ;
 une ligne = une leçon (`<nom>` = son nom de pilote : `dipole-rc`, `transmission`…).
 
 ## 1. Exporter
@@ -103,4 +104,4 @@ Pas de compliments, pas de résumé de la leçon. Ne signale que ce que tu as v�
 
 Pousse la branche `antigravity/cles-<nom>` (le rapport seul) et ouvre une PR **brouillon** vers
 `claude/vibrant-fermi-v1lxj5`. Il n'y a **aucune correction** de la leçon dans cette PR : Claude les fait
-d'après ton rapport. Mets à jour la ligne de la file (état, PR, bilan en une phrase) selon [`lot`](lot.md).
+d'après ton rapport. Mets à jour la ligne de la file (état, PR, bilan en une phrase) selon [`lot`](../lot/SKILL.md).

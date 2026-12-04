@@ -84,3 +84,6 @@ web/shots/
 # Journal d'usage et rapports des scripts gemini-* (web/scripts/gemini.mjs) : jamais suivis.
 web/scripts/.gemini-journal.jsonl
 web/.gemini-rapports/
+
+# journal local du lanceur de Neon (scripts/neon.sh, scripts/neon.ps1)
+.neon-journal.txt

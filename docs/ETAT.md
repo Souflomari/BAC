@@ -43,7 +43,7 @@ trois semaines d'avance), le reste s'ajoutant pendant l'année : [ADR 0047](deci
 Maths et physique-chimie pour SM, PC et SVT ; SVT pour SVT et SM ; sciences de l'ingénieur, philosophie
 et anglais après. Les leçons d'abord, puis les exercices (à refaire, plus visuels) ; examens tels quels ;
 collecte anonyme branchée avant le lancement. Antigravity écrit les leçons à partir des plans, avec les
-règles de [`AGENTS.md`](../AGENTS.md) et les flux de `.agents/workflows/` ; rien n'entre sans relecture
+règles de [`AGENTS.md`](../AGENTS.md) et les flux de `.agents/skills/` ; rien n'entre sans relecture
 critique.
 
 **Reprise du 2026-11-30.**
@@ -112,6 +112,14 @@ critique.
   agents de Claude Code ; Antigravity se pilote par sa file, et peut se lancer sans présence par `agy -p`
   ou par une automatisation ; NotebookLM est le second lecteur des sources, côté propriétaire
   ([carnets et liens](revue-externe/NOTEBOOKLM.md)). Rien de cela n'a encore tourné une fois.
+- **Audit de la chaîne contre l'état de l'art** (2026-12-04) : [le rapport](audits/2026-12-04-audit-chaine-sota.md).
+  Faits le jour même : quatre garde-fous par code (attribution des commits, pousse pendant la CI, plafonds
+  qui ne remontent pas, règles de séance rechargées à chaque ouverture) ; les sept flux d'Antigravity
+  passés en skills (`.agents/skills/`) ; un lanceur de Neon pour le poste du propriétaire
+  (`scripts/neon.ps1`, `scripts/neon.sh`), la file étant la télécommande (ligne « Lot courant »).
+  **Le trou qui reste : nos juges ne sont pas mesurés.** Premier travail de la prochaine nuit : le jeu
+  d'étalonnage (défauts connus sur commits connus), puis la mesure de notre relecteur et de Neon dessus.
+  Non vérifié : le lanceur sur le poste, le hook de début de séance, les séances filles.
 - **Outillage de relecture fusionné** (2026-12-04) : `pilotes-captures.mjs` (paquet de captures avant et
   après chaque question, bandes d'images des animations), `pilotes-fuites-ecran.mjs` (réponse écrite à
   l'écran hors des options, en CI avec plafonds) et `exercices-document-balayage.mjs`. Étalonnage honnête :
