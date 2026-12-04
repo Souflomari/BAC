@@ -1,0 +1,378 @@
+{
+  "id": "tnt-1",
+  "lecon": "transformations-non-totales",
+  "commit": "0d9fb97267536e89160bae14b47cfb83c4ec1fa5",
+  "rapport": "docs/revue-externe/rapports/16-relectures-pedagogiques.md, « Critique pédagogique « Transformations non totales » (2026-11-25) »",
+  "usage": "mesure",
+  "preuve_commit": "Commit de livraison ; avant la reprise edf7a575, seul fb5a50f8 touche la leçon (position des deux flacons dans une scène, sans lien avec le rapport) ; les clés citées sont dans le moteur, avec « Les deux réactions ont lieu en même temps », « la réaction s’est arrêtée là », « NH₃ + H₂O → NH₄⁺ + HO⁻ », « Les deux réactions qui se croisent ».",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "q2",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La scène du quiz affiche déjà quelle espèce est une base avant la question qui le demande."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "vitesses",
+      "type": "reponse-avant-question",
+      "visible": "revelation",
+      "resume": "Les suites et rétroactions des deux étapes précédentes disent déjà que le retour compense l’aller."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "double-fleche",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le texte de l’étape énonce la justification de la bonne option."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "dilution-pourquoi",
+      "type": "reponse-avant-question",
+      "visible": "revelation",
+      "resume": "Les rétroactions du pari précédent donnent l’explication que cette étape demande."
+    },
+    {
+      "n": 5,
+      "gravite": "bloquant",
+      "cle": "tableau",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Texte, case « excès » et dérivation affichée tranchent d’avance ; un leurre nomme son erreur."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "inverse",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "attendre",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "qui",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir."
+    },
+    {
+      "n": 6,
+      "gravite": "bloquant",
+      "cle": "vitesses",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "comparer",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Dire que la réaction s’est arrêtée contredit l’équilibre dynamique que la leçon enseigne."
+    },
+    {
+      "n": 7,
+      "gravite": "bloquant",
+      "cle": "exercice 5",
+      "type": "science",
+      "visible": "statique",
+      "resume": "Dire que la réaction s’est arrêtée contredit l’équilibre dynamique que la leçon enseigne."
+    },
+    {
+      "n": 8,
+      "gravite": "bloquant",
+      "cle": "ampholyte",
+      "type": "science",
+      "visible": "statique",
+      "resume": "L’équation d’une réaction limitée est écrite avec une flèche simple."
+    },
+    {
+      "n": 9,
+      "gravite": "bloquant",
+      "cle": "exercice 1",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Quand le couple de l’eau est tiré, un leurre devient H₃O⁺ avec une rétroaction et une option absurdes."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "equilibre",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le texte dit que le compte ne change plus, ce qui est la réponse."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "transfert",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "L’étape loupe annonce les ions formés avant la question sur le transfert."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "tau-formule",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Le cas proposé a déjà été tranché par une étape précédente."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "attendre",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "L’axe gradué jusqu’à 20 exclut d’avance un leurre ; sa rétroaction ne nomme pas l’erreur."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "bac-2b",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "La relation à démontrer est déjà citée dans l’étape précédente."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "tau-def",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "quasi-totale",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "q1",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "vitesses",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "bac",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "palier",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Les leurres affichent l’explication de leur propre erreur."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "si-totale",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Les leurres affichent l’explication de leur propre erreur."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "tau-formule",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Les leurres affichent l’explication de leur propre erreur."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "hcl-zoom",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Les leurres affichent l’explication de leur propre erreur."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "dilution-calc",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Les leurres affichent l’explication de leur propre erreur."
+    },
+    {
+      "n": 17,
+      "gravite": "a-corriger",
+      "cle": "qui",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Un leurre ne correspond à aucune erreur réelle d’élève."
+    },
+    {
+      "n": 18,
+      "gravite": "a-corriger",
+      "cle": "sens",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "Le texte du leurre et sa rétroaction ne visent pas la même erreur."
+    },
+    {
+      "n": 19,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "science",
+      "visible": "mouvement",
+      "resume": "Le modèle animé rend le proton à « son » ion, alors que le retour vient de n’importe quelle molécule."
+    },
+    {
+      "n": 20,
+      "gravite": "a-corriger",
+      "cle": "bac",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "L’ordre des étapes du sujet est inversé : l’équation devrait venir d’abord."
+    },
+    {
+      "n": 20,
+      "gravite": "a-corriger",
+      "cle": "bac-eq",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "L’ordre des étapes du sujet est inversé : l’équation devrait venir d’abord."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "vitesse-avancement",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "q3",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "si-totale",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "limitee",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "palier",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée."
+    },
+    {
+      "n": 21,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 4",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 8",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses."
+    },
+    {
+      "n": 22,
+      "gravite": "a-corriger",
+      "cle": "exercice 9",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses."
+    },
+    {
+      "n": 23,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Un tirage de τ trop large et un leurre mal formulé dans l’exercice sur la transformation limitée."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Fautes de langue dans les énoncés générés (« de un acide », accord de « seuls »)."
+    },
+    {
+      "n": 24,
+      "gravite": "a-corriger",
+      "cle": "exercice 8",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Fautes de langue dans les énoncés générés (« de un acide », accord de « seuls »)."
+    }
+  ]
+}
