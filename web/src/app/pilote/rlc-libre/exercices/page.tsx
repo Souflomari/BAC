@@ -37,7 +37,7 @@ export default function ExercicesRlcLibrePage() {
         <ExercicesPilote
           nom="rlc-libre"
           matiere="Physique-chimie · 2ᵉ Bac"
-          titre="Le circuit RLC série : oscillations libres"
+          titre="Le circuit RLC série"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/rlc-libre"
         />

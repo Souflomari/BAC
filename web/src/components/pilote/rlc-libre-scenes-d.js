@@ -44,7 +44,7 @@ const IT = 560, IB = 650;                                   // le graphique de i
 const XL = 110, XR = 600, TOP = 150, YT = 174, YB = 308;    // la boucle : rails, fil du générateur, fil du haut, fil du bas
 const GY = (TOP + YB) / 2, GR = 28;                         // le générateur
 const PV = { x: 380, y: YT }, LEV = 86, DY = YT - TOP, DX = Math.sqrt(LEV * LEV - DY * DY), ANG = Math.atan2(DY, DX);
-const C1 = { x: PV.x - DX, y: TOP }, C2 = { x: PV.x - DX, y: YT + DY }, X2 = 225;
+const C1 = { x: PV.x - DX, y: TOP }, C2 = { x: PV.x - DX, y: YT + DY }, X2 = 150;
 const CA = 450, CB = 470, CH = 54;                          // le condensateur
 const BY0 = 192, BT = 5, BP = 20, BY1 = BY0 + BT * BP;      // la bobine : haut, spires, pas, bas
 const NLIG = 4, NCH = 3;                                    // les lignes de champ, les charges par armature, au plus
@@ -229,7 +229,7 @@ scene("couple", {
     this.aiR.setAttribute("stroke-width", (1.5 + 4.5 * fi).toFixed(2));
     show(this.ai, ic); show(this.aiR, clamp(fi / 0.05, 0, 1));
     // quart : les annotations, au bout du mouvement
-    setX(this.an1, x + 18); setY(this.an1, Yu(uF(t)) - 18); setX(this.an2, x + 18); setY(this.an2, Yi(iF(t)) - 22);
+    setX(this.an1, x + 18); setY(this.an1, Yu(uF(t)) - 18); setX(this.an2, x + 18); setY(this.an2, Yi(0) - 10);
     show(this.anG, p.ann * ic);
 
     /* les lectures : t seulement si l'axe est gradué, u_C, et i seulement avec sa graduation */

@@ -14,7 +14,7 @@ export function RlcLibrePilote() {
     <PiloteCoquille
       nom="rlc-libre"
       matiere="Physique-chimie · 2ᵉ Bac"
-      titre="Le circuit RLC série : oscillations libres"
+      titre="Le circuit RLC série"
       filieres="SM · PC · SVT"
       exercices="/pilote/rlc-libre/exercices"
       monter={monterPilote}

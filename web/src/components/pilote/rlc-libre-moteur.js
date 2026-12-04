@@ -84,13 +84,13 @@ const CV=o=>({jeu:'regimes',curve:0,Rt:RT,L:L_H,C:C_F,nom:0,mot:0,gh:0,lect:0,pt
 const CN=o=>CV({jeu:'energies',...o});
 const CB23=o=>CV({jeu:'bac23',curve:1,...o});
 const CB25=o=>CV({jeu:'bac25',curve:1,...o});
-const SUBLC=`C = ${Cv} µF · L = ${Lv} H · résistance négligeable`;
+const SUBLC=`*C* = ${Cv} µF · *L* = ${Lv} H · résistance négligeable`;
 const FL=o=>CI({K:2,rr:0,rn:1,fi:1,fc:1,fu:1,...o});
 
 /* ---------- le script ---------- */
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’échange',court:'Échange'},
-  {name:'L’équation et T₀',court:'Équation'},{name:'La solution',court:'Solution'},{name:'Une bobine réelle',court:'Bobine réelle'},
+  {name:'L’équation et T₀',court:'Équation'},{name:'La solution',court:'Solution'},{name:'Une bobine réelle',court:'Bobine'},
   {name:'L’énergie perdue',court:'Énergie'},{name:'L’entretien',court:'Entretien'},{name:'Mesurer',court:'Mesurer'},
   {name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 
@@ -150,7 +150,7 @@ const STEPS=[
     [`+${U0v} V`,false,'Tu as pris le condensateur pour un condensateur qui revient à sa charge de départ. Le courant a gardé son sens : il l’a chargé à l’envers.','Le courant a-t-il changé de sens quand u_C est passée par zéro ?'],
     [`${fr(0,1)} V`,false,'Tu as pris le courant nul pour un condensateur vide. Quand le courant s’annule, l’énergie est revenue dans le condensateur.','Où est l’énergie quand le courant est nul ?']]),
     reveal:[{p:{t:T0/2},d:1600}]}},
-{cle:'isochrone',beat:2,scene:'couple',set:CP({K:2,t:0,uc:1,suit:0,ic:0,ch:1,lig:0,tg:0,umin:-12,tit:'Et si on charge plus ?',sub:`C = ${Cv} µF · L = ${Lv} H`}),
+{cle:'isochrone',beat:2,scene:'couple',set:CP({K:2,t:0,uc:1,suit:0,ic:0,ch:1,lig:0,tg:0,umin:-12,tit:'Et si on charge plus ?',sub:`*C* = ${Cv} µF · *L* = ${Lv} H`}),
   text:[`Le condensateur, chargé sous ${U0v} V, met une certaine durée à se vider (u_C = 0).`,`Chargé sous ${fr(2*U0,0)} V, il se vide…`],
   pari:{reveal:[{p:{gh:1,zr:1},d:1300}],
     apres:{html:'<p>Mêmes passages par zéro, quelle que soit la charge de départ. La formule le confirmera.</p>'},
@@ -178,7 +178,7 @@ const STEPS=[
     ['−(2π/T₀)²·u_C',true,'Oui : on dérive une seconde fois, et le facteur 2π/T₀ sort deux fois, avec le signe moins.'],
     ['+(2π/T₀)²·u_C',false,'Tu as perdu un signe. La dérivée de sin donne un cos, et le facteur −1 de la première dérivée reste.','Quel signe a la dérivée de sin(u) : + cos(u) ou − cos(u) ?'],
     ['−(2π/T₀)·u_C',false,'Tu as oublié le carré. Le facteur 2π/T₀ sort à chaque dérivation : deux fois.','Combien de fois dérive-t-on pour obtenir d²u_C/dt² ?']])}},
-{cle:'t0-calc',beat:3,scene:'circuit',set:FL({tit:'La décharge dans la bobine',sub:`C = ${Cv} µF · L = ${Lv} H`}),sujet:'la période propre T₀ = 2π√(LC) et les préfixes',
+{cle:'t0-calc',beat:3,scene:'circuit',set:FL({tit:'La décharge dans la bobine',sub:`*C* = ${Cv} µF · *L* = ${Lv} H`}),sujet:'la période propre T₀ = 2π√(LC) et les préfixes',
   text:[`Pour C = ${Cv} µF et L = ${Lv} H, applique la formule de la période propre.`,'T₀ = ?'],
   verifie:{...VF([
     [`${sciH(T0,1)} s`,true,`Oui : T₀ = 2π√(L·C) = 2π√(${Lv} × ${Cv} × 10<sup>−6</sup>), avec C en farads.`],
@@ -188,14 +188,14 @@ const STEPS=[
     apres:{tex:[[tx`T_0=2\pi\sqrt{LC}=2\pi\sqrt{${TN(L_H,2)}\times${TN(C_F*1e6,0)}\times10^{-6}}=2\pi\times10^{-3}\ \mathrm{s}`,`T₀ = 2π√(${Lv} × ${Cv} × 10⁻⁶) = 2π × 10⁻³ s`]],html:`<p>√(LC) = ${sqlc} ms, donc T₀ = 2π ms ≈ ${T0v} ms.</p>`}}},
 
 /* ===== 4. la solution ===== */
-{cle:'phase',beat:4,scene:'couple',set:CP({K:2,t:0,uc:1,suit:0,ic:0,tg:1,leg:0,ch:1,umin:-6,tit:'u_C(t)',sub:`T₀ = ${T0v} ms`}),sujet:'l’amplitude U₀ et la phase φ de u_C',
+{cle:'phase',beat:4,scene:'couple',set:CP({K:2,t:0,uc:1,suit:0,ic:0,tg:1,leg:0,ch:1,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’amplitude U₀ et la phase φ de u_C',
   text:['u_C = U₀·cos(2πt/T₀ + φ) : U₀ et φ restent à trouver.','À t = 0, la courbe donne u_C(0). U₀ et φ valent…'],
   verifie:{...VF([
     [`U₀ = ${U0v} V et φ = 0`,true,'Oui : à t = 0, u_C est maximale, donc cos φ = 1 : φ = 0 et U₀ = u_C(0).'],
     [`U₀ = ${U0v} V et φ = π/2`,false,'Tu as pris la phase d’un sinus. À t = 0, u_C est maximale : cos φ = 1, donc φ = 0.','Que vaut cos φ quand u_C est maximale ?'],
     [`U₀ = ${fr(2*U0,0)} V et φ = 0`,false,'Tu as lu l’amplitude de crête à crête. U₀ est la valeur maximale de u_C, mesurée depuis zéro.','L’amplitude se mesure-t-elle de zéro au sommet, ou de creux à sommet ?']]),
     reveal:[{p:{leg:1},d:600}]}},
-{cle:'i-t',beat:4,scene:'couple',set:CP({K:2,t:0,uc:1,suit:0,ic:0,ig:0,tg:1,leg:1,ch:1,umin:-6,tit:'u_C(t)',sub:`T₀ = ${T0v} ms`}),sujet:'l’expression de i(t) déduite de q(t)',
+{cle:'i-t',beat:4,scene:'couple',set:CP({K:2,t:0,uc:1,suit:0,ic:0,ig:0,tg:1,leg:1,ch:1,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’expression de i(t) déduite de q(t)',
   text:['u_C est connue : déduis-en le courant dans le circuit.','On a q = C·u_C et i = dq/dt.'],
   deriv:[{tex:tx`q=C\,u_C=C\,U_0\cos\left(\dfrac{2\pi t}{T_0}\right)`,alt:'q = C uC = C U₀ cos(2πt/T₀)',r:'la charge de l’armature A'},{tex:tx`i=\dfrac{\mathrm{d}q}{\mathrm{d}t}`,alt:'i = dq/dt',r:'la définition de l’intensité'}],
   pari:{label:'i(t) = ?',reveal:[{p:{ic:1,ig:1},d:1300}],
@@ -204,14 +204,14 @@ const STEPS=[
     ['−(2π/T₀)·C·U₀·sin(2πt/T₀)',true,'Oui : on dérive q, le facteur 2π/T₀ sort et la dérivée de cos donne −sin.'],
     ['+(2π/T₀)·C·U₀·sin(2πt/T₀)',false,'Tu as perdu un signe. La dérivée de cos(u) est −u′·sin(u).','Quelle est la dérivée de cos(u) ?'],
     ['−C·U₀·sin(2πt/T₀)',false,'Tu as oublié le facteur 2π/T₀. La dérivée de cos(at) contient a.','Que sort de la dérivée de cos(at) en plus de −sin(at) ?']])}},
-{cle:'rappel',beat:4,scene:'couple',set:CP({K:2,t:T0/2,uc:1,suit:1,ic:0,ig:1,tg:1,leg:0,ch:1,lig:1,bar:0,umin:-6,tit:'u_C(t)',sub:`T₀ = ${T0v} ms`}),sujet:'l’énergie de la bobine à T₀/2',
+{cle:'rappel',beat:4,scene:'couple',set:CP({K:2,t:T0/2,uc:1,suit:1,ic:0,ig:1,tg:1,leg:0,ch:1,lig:1,bar:0,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’énergie de la bobine à T₀/2',
   text:['Mi-parcours : une pause, puis un rappel.','À cet instant, E_m vaut…'],
   verifie:{...VF([
     ['0 µJ',true,'Oui : à cet instant le courant s’annule, donc E_m = ½·L·i² = 0. Toute l’énergie est revenue dans le condensateur.'],
     [`${Etv} µJ`,false,'Tu as compté E_m et E_e au maximum ensemble. Quand l’un est au maximum, l’autre est nul : le courant est nul quand u_C est extrémale.','Quand E_e est maximale, que vaut i ?'],
     [`${fr(ET/2*1e6,0)} µJ`,false,'Tu as supposé que la bobine garde la moitié de l’énergie. Quand i = 0, E_m = ½·L·i² = 0.','Que vaut ½·L·i² quand i = 0 ?']]),
     reveal:[{p:{bar:1,ic:1},d:900}]}},
-{cle:'periode-energie',beat:4,scene:'courbe',set:CN({amo:0,tit:'E_e au cours du temps',sub:SUBLC}),sujet:'la période de l’énergie E_e',
+{cle:'periode-energie',beat:4,scene:'courbe',set:CN({amo:0,tit:'*E*_{e} au cours du temps',sub:SUBLC}),sujet:'la période de l’énergie E_e',
   text:[`Le circuit n’a pas de résistance : T₀ = ${T0v} ms. L’énergie électrique vaut E_e = ½·C·u_C².`,'Deux maxima successifs de E_e sont séparés de…'],
   verifie:{...VF([
     [`T₀/2, soit ${T02} ms`,true,`Oui. u_C = ${U0v} V et u_C = −${U0v} V donnent la même énergie, car u_C est au carré : E_e est maximale deux fois par période.`],
@@ -221,7 +221,7 @@ const STEPS=[
     apres:{html:'<p><b>Une période lue sur un graphe d’énergie se double avant d’écrire T₀.</b></p>'}}},
 
 /* ===== 5. une bobine réelle ===== */
-{cle:'amorti-pari',beat:5,scene:'courbe',set:CV({curve:0,Rt:RT,tit:'Avec une résistance',sub:`r = ${rv} Ω · R = ${Rv} Ω · C = ${Cv} µF · L = ${Lv} H`}),
+{cle:'amorti-pari',beat:5,scene:'courbe',set:CV({curve:0,Rt:RT,tit:'Avec une résistance',sub:`*r* = ${rv} Ω · *R* = ${Rv} Ω · *C* = ${Cv} µF · *L* = ${Lv} H`}),
   text:['Le circuit a maintenant une résistance : celle d’un conducteur ohmique, et celle de la bobine.',`K est en (2), C chargé sous ${U0v} V.`],
   pari:{label:'u_C(t) :',reveal:[{p:{curve:1},d:2400},{p:{nom:1,mot:1},d:400}],
     apres:{html:'<p>L’<b>amortissement</b> : la résistance dissipe l’énergie par effet Joule, et l’amplitude des oscillations décroît. C’est le régime pseudo-périodique.</p>'},
@@ -229,7 +229,7 @@ const STEPS=[
     ['la même sinusoïde, d’amplitude constante','Tu as pensé que la résistance ne change rien. Sans générateur, R ne reçoit rien : elle dissipe l’énergie, l’amplitude baisse.'],
     ['des oscillations dont l’amplitude diminue','Oui : la résistance dissipe de l’énergie à chaque oscillation.',1],
     ['des oscillations dont l’amplitude augmente','Tu as pensé que R nourrit le va-et-vient. Elle ne fournit aucune énergie : elle en dissipe.']])}},
-{cle:'pseudo-pari',beat:5,scene:'courbe',set:CV({curve:1,nom:1,mot:1,Rt:RT,tit:'Pseudo-période et période propre',sub:`R + r = ${RTv} Ω`}),
+{cle:'pseudo-pari',beat:5,scene:'courbe',set:CV({curve:1,nom:1,mot:1,Rt:RT,tit:'Pseudo-période et période propre',sub:`*R* + *r* = ${RTv} Ω`}),
   text:[`T₀ = ${T0v} ms est la période du circuit sans résistance.`,'Sur cette courbe amortie, la durée entre deux maxima successifs est la [[pseudoperiode|pseudo-période]] T.'],
   pari:{label:'La pseudo-période T, comparée à T₀ :',reveal:[{p:{gh:1},d:900},{p:{lect:1},d:500}],
     apres:{html:`<p><b>Pour un amortissement faible, R ne change presque pas le rythme : elle freine.</b></p><p>Au bac : « la pseudopériode est égale à la période propre » (2020 N, Ex. IV, II-3).</p><p class="small">Pour aller plus loin : mesuré, T = ${Tpseudo} ms et T₀ = ${Ttrue} ms.</p>`},
@@ -250,7 +250,7 @@ const STEPS=[
     ['d²u_C/dt² + (R + r)·C·du_C/dt + u_C/(LC) = 0',false,'Tu as groupé (R + r)·C, comme dans RC. Ici le terme vient de L : le coefficient est (R + r)/L.','Par quoi divise-t-on la maille pour isoler d²u_C/dt² : L·C, ou L ?']])}},
 
 /* ===== 6. l'énergie perdue ===== */
-{cle:'escalier-pari',beat:6,scene:'courbe',set:CN({amo:RT,ee:1,em:1,et:0,tit:'E_e et E_m',sub:`R + r = ${RTv} Ω`}),
+{cle:'escalier-pari',beat:6,scene:'courbe',set:CN({amo:RT,ee:1,em:1,et:0,tit:'*E*_{e} et *E*_{m}',sub:`*R* + *r* = ${RTv} Ω`}),
   text:['Avec la résistance, l’énergie totale E_t = E_e + E_m n’est plus constante.','E_t baisse le plus vite quand…'],
   pari:{reveal:[{p:{et:1,qj:1},d:1500}],
     apres:{html:'<p>E_t est plate là où i = 0, et tombe là où |i| est maximal : c’est l’effet Joule.</p>'},
@@ -258,7 +258,7 @@ const STEPS=[
     ['u_C est extrémale','Tu as cru que l’énergie se perd quand le condensateur est chargé. Il ne passe alors aucun courant : rien n’est dissipé.'],
     ['|i| est maximal','Oui : la puissance dissipée est (R + r)·i², maximale quand |i| l’est.',1],
     ['tout le temps, au même rythme','Tu as pris la perte pour un rythme régulier. Elle suit i² : nulle quand i = 0, maximale quand |i| l’est.']])}},
-{cle:'dEdt',beat:6,scene:'courbe',set:CN({amo:RT,ee:1,em:1,et:1,qj:1,sub:`R + r = ${RTv} Ω`}),sujet:'la dérivée de l’énergie totale',
+{cle:'dEdt',beat:6,scene:'courbe',set:CN({amo:RT,ee:1,em:1,et:1,qj:1,sub:`*R* + *r* = ${RTv} Ω`}),sujet:'la dérivée de l’énergie totale',
   text:['L’escalier dit que E_t baisse quand le courant passe. Calcule de combien, à chaque instant.'],
   deriv:[{tex:tx`E_t=\dfrac{1}{2}\,C\,u_C^{2}+\dfrac{1}{2}\,L\,i^{2}`,alt:'Et = ½ C uC² + ½ L i²',r:'l’énergie totale'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=C\,u_C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}+L\,i\,\dfrac{\mathrm{d}i}{\mathrm{d}t}`,alt:'dEt/dt = C uC duC/dt + L i di/dt',r:'la dérivée de u², c’est 2u·u′'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=i\left(u_C+L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}\right)`,alt:'dEt/dt = i (uC + L di/dt)',r:'C·duC/dt = i'}],
   pari:{label:'Avec l’équation de la maille du circuit amorti, dE_t/dt = …',
@@ -267,7 +267,7 @@ const STEPS=[
     ['−(R + r)·i²',true,'Oui : la maille donne u_C + L·di/dt = −(R + r)·i. La dérivée est négative dès que i ≠ 0 : c’est la puissance perdue par effet Joule.'],
     ['−R·i²',false,'Tu as écrit la maille sans la résistance de la bobine. r est dans la maille comme R.','Reprends la maille de l’équation amortie : u_R = R·i, mais u_L = r·i + L·di/dt.'],
     ['−(R + r)·i',false,'Tu as remplacé la parenthèse, mais oublié le i qui la multiplie.','La ligne 3 est i·( … ) : multiplie −(R + r)·i par i.']])}},
-{cle:'joule-calc',beat:6,scene:'courbe',set:CV({curve:1,pts:1,Rt:RT,tit:'L’énergie dissipée',sub:`C = ${Cv} µF · R + r = ${RTv} Ω`}),sujet:'l’énergie dissipée entre deux maxima de u_C',
+{cle:'joule-calc',beat:6,scene:'courbe',set:CV({curve:1,pts:1,Rt:RT,tit:'L’énergie dissipée',sub:`*C* = ${Cv} µF · *R* + *r* = ${RTv} Ω`}),sujet:'l’énergie dissipée entre deux maxima de u_C',
   text:['À un maximum de u_C, i = C·du_C/dt = 0.','Entre t = 0 et le maximum suivant, l’énergie dissipée vaut…'],
   verifie:{...VF([
     [`${sciH(E_DISS,1)} J`,true,`Oui : à chaque maximum i = 0, donc E_t = ½·C·u_C². L’énergie perdue est ½·C·(${U0v}² − ${UTlu}²).`],
@@ -276,7 +276,7 @@ const STEPS=[
     apres:{html:`<p>E_t(0) = ${ET0v} µJ ; E_t(T) = ${ETTv} µJ. Les sujets la notent ΔE, E_j = |ΔE_t| ou |E_th|.</p>`}}},
 
 /* ===== 7. l'entretien ===== */
-{cle:'entretien-pari',beat:7,scene:'courbe',set:CV({curve:1,Rt:RT,tit:'L’entretien',sub:`R + r = ${RTv} Ω · un générateur G en série`}),
+{cle:'entretien-pari',beat:7,scene:'courbe',set:CV({curve:1,Rt:RT,tit:'L’entretien',sub:`*R* + *r* = ${RTv} Ω · un générateur G en série`}),
   text:['On veut des oscillations qui durent : on ajoute un générateur G en série dans la maille.','G doit…'],
   pari:{reveal:[{p:{ent:1,gh:1,rep:1,et:1},d:2000}],
     apres:{html:'<p><b>G ne fixe pas le rythme : il rend l’énergie dissipée.</b></p><p>L’amplitude reste constante, et la période est T₀.</p>'},
@@ -284,7 +284,7 @@ const STEPS=[
     ['imposer au circuit sa propre fréquence','Tu as pris l’entretien pour un régime forcé. Ici G n’impose rien : les oscillations gardent leur période T₀.'],
     ['rendre à chaque instant l’énergie dissipée','Oui : G compense l’effet Joule, E_t ne baisse plus.',1],
     ['charger le condensateur plus fort au départ','Tu as cru qu’entretenir, c’est donner plus d’énergie au départ. Elle serait dissipée à nouveau : il faut en rendre à chaque instant.']])}},
-{cle:'entretien-ed',beat:7,scene:'circuit',set:CI({jeu:'entretien',K:2,rr:1,rn:0,fi:1,fc:1,fu:1,fr:1,fg:1,tit:'u_G = k·i',sub:'un générateur G en série dans la maille'}),sujet:'l’équation différentielle de l’entretien',
+{cle:'entretien-ed',beat:7,scene:'circuit',set:CI({jeu:'entretien',K:2,rr:1,rn:0,fi:1,fc:1,fu:1,fr:1,fg:1,tit:'*u*_{G} = *k*·*i*',sub:'un générateur G en série dans la maille'}),sujet:'l’équation différentielle de l’entretien',
   text:['G applique la tension u_G = k·i, proportionnelle au courant.','Avec les flèches du schéma :'],
   deriv:[{tex:tx`u_C+(R+r)\,i+L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}=k\,i`,alt:'uC + (R + r) i + L di/dt = k i',r:'la maille : u_C + u_R + u_L = u_G'},{tex:tx`i=C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}`,alt:'i = C duC/dt',r:'la convention'}],
   pari:{label:'Le coefficient de du_C/dt ?',
@@ -295,7 +295,7 @@ const STEPS=[
     ['(R + r)/L',false,'Tu as oublié u_G. Le terme k·i est dans la maille : il modifie le coefficient.','Le générateur G est-il dans la maille ?']])}},
 
 /* ===== 8. mesurer ===== */
-{cle:'oscillo',beat:8,scene:'circuit',set:CI({jeu:'oscillo',K:1,rr:1,rn:0,osc:0,tit:'Mesurer',sub:'voie Y₁ aux bornes de C'}),sujet:'le branchement de l’oscilloscope pour voir i',
+{cle:'oscillo',beat:8,scene:'circuit',set:CI({jeu:'oscillo',K:1,rr:1,rn:0,osc:0,tit:'Mesurer',sub:'voie *Y*_{1} aux bornes de *C*'}),sujet:'le branchement de l’oscilloscope pour voir i',
   text:['Un oscilloscope ne montre que des tensions : la voie Y₁, aux bornes de C, montre u_C.','Pour voir l’allure de i, la voie Y₂ va aux bornes…'],
   verifie:{...VF([
     ['du conducteur ohmique',true,'Oui : u_R = R·i est l’image de i, à R près.'],

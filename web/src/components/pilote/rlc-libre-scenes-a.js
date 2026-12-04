@@ -121,8 +121,8 @@ scene("circuit", {
     // le branchement d'oscilloscope : Y₁ aux bornes de C, la masse entre C et R ; Y₂ de l'autre côté de R
     this.os = E("g", {}, L);
     E("circle", { cx: CA - 22, cy: YT, r: 7.5, class: "s-a" }, this.os);
-    line(this.os, CA - 22, YT, CA - 22, YT - 92, "k-a", 4.5, { "stroke-dasharray": "2 9", "marker-end": "url(#rlarwA)" });
-    lab(this.os, CA - 22, YT - 112, "*Y*_{1}", "rl-g s-ink", "middle", 36);
+    line(this.os, CA - 22, YT, CA - 22, YT - 62, "k-a", 4.5, { "stroke-dasharray": "2 9", "marker-end": "url(#rlarwA)" });
+    lab(this.os, CA - 22, YT - 82, "*Y*_{1}", "rl-g s-ink", "middle", 36);
     E("circle", { cx: CB + 22, cy: YT, r: 7.5, class: "s-ink" }, this.os);
     line(this.os, CB + 22, YT, CB + 22, YT - 44, "k-ink", 3);
     [[40, 0], [26, 11], [12, 22]].forEach(([w, dy]) => line(this.os, CB + 22 - w / 2, YT - 44 - dy, CB + 22 + w / 2, YT - 44 - dy, "k-ink", 3));
@@ -138,7 +138,7 @@ scene("circuit", {
     E("path", { d: `M${JX0} ${JY0}H${JX1}V${JY1 - 14}Q${JX1} ${JY1} ${JX1 - 14} ${JY1}H${JX0 + 14}Q${JX0} ${JY1} ${JX0} ${JY1 - 14}Z`, class: "s-bg k-ink", "stroke-width": 4.5, "stroke-linejoin": "round" }, S);
     poly(S, [[(JX0 + JX1) / 2 - 24, JY0], [(JX0 + JX1) / 2 - 24, 190], [(JX0 + JX1) / 2 + 24, 190], [(JX0 + JX1) / 2 + 24, JY0]], "k-ink", 4.5);
     line(S, JX0 + 8, JY0 + 70, JX1 - 8, JY0 + 70, "k-dim", 2.5, { "stroke-dasharray": "6 7" });
-    lab(S, (JX0 + JX1) / 2, JY1 + 44, "bouteille de Leyde", "rl-l s-ink", "middle", 26);
+    lab(S, (JX0 + JX1) / 2, JY1 + 104, "bouteille de Leyde", "rl-l s-ink", "middle", 26);
     const KX = (JX0 + JX1) / 2;
     E("circle", { cx: KX, cy: 160, r: 11, class: "s-ink" }, S);
     line(S, KX, 190, KX, 171, "k-ink", 4);

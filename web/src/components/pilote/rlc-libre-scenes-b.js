@@ -69,9 +69,9 @@ scene("courbe", {
     this.rRep = E("g", {}, R0);
     this.rRepL = line(this.rRep, "k-dim", 2.5, { "stroke-dasharray": "6 7" });
     this.rRepT = lab(this.rRep, 0, 0, "*T*_{0}", "rl-l rl-halo s-ink", "middle", 26);
-    this.rNom = lab(R0, 890, 140, "", "rl-l s-ink", "end", 26);
+    this.rNom = lab(R0, 890, 150, "", "rl-l s-ink", "end", 26);
     this.rMot = lab(R0, 890, 172, "amortissement", "rl-l s-c", "end", 26);
-    this.rLect = lab(R0, 890, 204, "", "rl-l s-ink", "end", 26);
+    this.rLect = lab(R0, 890, 184, "", "rl-l s-ink", "end", 26);
     this.rPts = E("g", {}, R0);
     this.rP = [0, 1].map(() => ({ h: line(this.rPts, "k-dim", 2.5, { "stroke-dasharray": "6 7" }), v: line(this.rPts, "k-dim", 2.5, { "stroke-dasharray": "6 7" }), d: E("circle", { r: 8, class: "s-a" }, this.rPts), t: lab(this.rPts, 0, 0, "", "rl-l rl-halo s-ink", "start", 26) }));
     this.rEt = E("g", {}, R0);
@@ -90,7 +90,7 @@ scene("courbe", {
     this.nDbl = dbl(N0, "*T*_{0}/2");
     this.nQ = E("g", {}, N0);
     this.nQr = E("rect", { width: 34, class: "s-dim" }, this.nQ);
-    this.nQt = lab(this.nQ, 955, 0, "Joule", "rl-l s-ink", "middle", 26);
+    this.nQt = lab(this.nQ, 992, 0, "chaleur", "rl-l s-ink", "end", 26);
 
     /* ----- la figure 4 du sujet 2023 ----- */
     const B0 = this.B = E("g", {}, g);
@@ -100,12 +100,12 @@ scene("courbe", {
     this.bC = E("g", {}, B0);
     this.bCl = line(this.bC, "k-a", 3, { "stroke-dasharray": "8 7" });
     this.bCd = E("circle", { r: 9, class: "s-a" }, this.bC);
-    this.bCt = lab(this.bC, 0, 0, "", "rl-l rl-halo s-ink", "start", 26);
+    this.bCt = lab(this.bC, 0, 0, "", "rl-l rl-halo s-ink", "end", 26);
     this.bE = E("g", {}, B0);
-    this.bEt = [0, 1, 2].map(() => lab(this.bE, 890, 0, "", "rl-l rl-halo s-ink", "end", 26));
+    this.bEt = [0, 1, 2].map(() => lab(this.bE, 130, 0, "", "rl-l rl-halo s-ink", "start", 26));
     this.bCoin = E("g", {}, B0);
-    E("rect", { x: 760, y: 118, width: 130, height: 60, class: "s-bg k-dim", "stroke-width": 2 }, this.bCoin);
-    lab(this.bCoin, 825, 144, "5V / 0,5 ms", "rl-l s-ink", "middle", 26);
+    E("rect", { x: 720, y: 118, width: 170, height: 52, class: "s-bg k-dim", "stroke-width": 2 }, this.bCoin);
+    lab(this.bCoin, 805, 152, "5V / 0,5 ms", "rl-l s-ink", "middle", 26);
 
     /* ----- la figure 3 du sujet 2025 ----- */
     const D0 = this.D = E("g", {}, g);
@@ -126,19 +126,19 @@ scene("courbe", {
     if (jeu === "regimes") {
       const Rt = p.Rt, L = p.L, C = p.C, T = periodePropre(L, C), { xs, xmax } = axeTemps(T);
       const X = (t) => XA + (XW * t) / xmax;           // t en ms
-      const Yc = 310, ky = 165 / 7, Y = (v) => Yc - ky * v;
+      const Yc = 310, ky = 165 / 10, Y = (v) => Yc - ky * v;
       const key = ["r", xmax, xs, p.et > 0.5 ? 1 : 0].join();
       if (this._kr !== key) {
         this._kr = key;
         const ax = this.rAx; ax.textContent = "";
         const yb = 485;
-        E("line", { x1: X(0), y1: Y(7), x2: X(0), y2: yb, class: "k-dim", "stroke-width": 2 }, ax);
+        E("line", { x1: X(0), y1: Y(9.5), x2: X(0), y2: yb, class: "k-dim", "stroke-width": 2 }, ax);
         E("line", { x1: X(0), y1: yb, x2: X(xmax) + 14, y2: yb, class: "k-dim", "stroke-width": 2 }, ax);
         E("line", { x1: X(0), y1: Y(0), x2: X(xmax), y2: Y(0), class: "k-dim", "stroke-width": 2, "stroke-dasharray": "3 8" }, ax);
         for (let v = 0; v <= xmax + 1e-9; v += xs) { E("line", { x1: X(v), x2: X(v), y1: yb, y2: yb + 7, class: "k-dim", "stroke-width": 2 }, ax); lab(ax, X(v), yb + 30, fr(v, 0), "t-sous s-c", "middle", 22); }
         [-6, -3, 0, 3, 6].forEach((v) => { E("line", { x1: X(0) - 7, x2: X(0), y1: Y(v), y2: Y(v), class: "k-dim", "stroke-width": 2 }, ax); lab(ax, X(0) - 12, Y(v) + 7, fr(v, 0), "t-sous s-c", "end", 22); });
-        lab(ax, X(xmax) + 14, yb + 30, "*t* (ms)", "rl-l s-c", "end", 22);
-        lab(ax, X(0) + 14, Y(7) - 6, "*u*_{C} (V)", "rl-l s-c", "start", 26);
+        lab(ax, X(xmax) + 14, yb + 58, "*t* (ms)", "rl-l s-c", "end", 22);
+        lab(ax, X(0) + 14, Y(9.5) - 6, "*u*_{C} (V)", "rl-l s-c", "start", 26);
         // l'encart de E_t : 0 à 200 µJ
         const ex = this.rEtAx; ex.textContent = "";
         const e0 = 650, e1 = 570;
@@ -157,9 +157,9 @@ scene("courbe", {
       const ye = (e) => 650 - (80 * e) / ET;
       this.rEtCv.setAttribute("d", courbe((t) => eTt(t / MS, effRt, L, C, U0), 0, xmax, X, ye, 200)); show(this.rEt, p.et);
       // le repère T₀, la lecture, le nom
-      setL(this.rRepL, X(T * MS), Y(7), X(T * MS), 485); setT(this.rRepT, X(T * MS), Y(7) - 10); show(this.rRep, p.rep);
+      setL(this.rRepL, X(T * MS), Y(9.5), X(T * MS), 485); setT(this.rRepT, X(T * MS), Y(9.5) - 10); show(this.rRep, p.rep);
       const rg = regime(Rt, L, C);
-      setFx(this.rNom, `régime ${NOM_REGIME[rg]}`); show(this.rNom, p.nom); show(this.rMot, p.mot * (p.nom > 0.5 ? 1 : 0));
+      setFx(this.rNom, `${p.mot > 0.5 ? "amortissement · " : ""}régime ${NOM_REGIME[rg]}`); show(this.rNom, p.nom); show(this.rMot, 0);
       setFx(this.rLect, `*T* ≈ *T*_{0} ≈ ${fr(T_PSEUDO * MS, 1)} ms`); show(this.rLect, p.lect);
       // les deux maxima lus (à 0 et à T), avec leurs valeurs
       const pts = [[0, U0], [T_PSEUDO * MS, U_T_LU]];
@@ -196,7 +196,7 @@ scene("courbe", {
       // la chaleur cumulée : ce que E_t a perdu depuis le départ
       const q = Math.max(0, eTt(0, Rt) - eTt(10 / MS, Rt)) * MUJ;
       this.nQr.setAttribute("x", "938"); this.nQr.setAttribute("y", Y(q).toFixed(1)); this.nQr.setAttribute("height", Math.max(0, Y(0) - Y(q)).toFixed(1));
-      setT(this.nQt, 955, Y(0) + 56); show(this.nQ, p.qj * (Rt > 0 ? 1 : 0));
+      setT(this.nQt, 992, Y(q) - 12); show(this.nQ, p.qj * (Rt > 0 ? 1 : 0));
       a = p.tit || "L’énergie au cours du temps"; b = p.sub || "";
     } else if (jeu === "bac23") {
       const DXd = 130, DYd = 78, X = (div) => XA + DXd * div, Yc = 330, Y = (v) => Yc - (DYd * v) / S23.divV;
@@ -212,9 +212,9 @@ scene("courbe", {
       this.bT.set(X(0), X(S23.nT), Y(-10) + 40, `*T*_{0} = ${fr(S23.T0 * MS, 1)} ms`); show(this.bT.g, p.rep);
       const dc = S23.tc / S23.divT;
       setL(this.bCl, X(dc), Y(10), X(dc), Y(-10)); setC(this.bCd, X(dc), Y(f(dc)));
-      setFx(this.bCt, `*u*_{C} = ${fr(S23.ucLu, 1)} V`); setT(this.bCt, X(dc) + 16, Y(f(dc)) - 14); show(this.bC, p.tc);
+      setFx(this.bCt, `*u*_{C} = ${fr(S23.ucLu, 1)} V`); setT(this.bCt, X(dc) - 18, Y(f(dc)) - 8); show(this.bC, p.tc);
       const lignes = [`*E*_{t} = ${sciRF(S23.Et)} J`, `*E*_{e} = ${sciRF(S23.Ee)} J`, `*E*_{m} = ${sciRF(S23.Em)} J`];
-      this.bEt.forEach((t, j) => { setFx(t, lignes[j]); setT(t, 890, 218 + 36 * j); }); show(this.bE, p.en);
+      this.bEt.forEach((t, j) => { setFx(t, lignes[j]); setT(t, 130, 600 + 36 * j); }); show(this.bE, p.en);
       show(this.bCoin, 1);
       a = p.tit || "Sujet 2023, session normale"; b = p.sub || "figure 4 : la tension *u*_{C}(*t*)";
     } else if (jeu === "bac25") {
@@ -227,7 +227,7 @@ scene("courbe", {
         for (let d = 0; d <= 10; d++) E("line", { x1: X(d), y1: Y(10), x2: X(d), y2: Y(-10), class: "k-dim", "stroke-width": d === 0 ? 2.5 : 1.5, "stroke-dasharray": d === 0 ? "" : "2 9" }, ax);
         [-8, -4, 0, 4, 8].forEach((v) => E("line", { x1: X(0), y1: Y(v), x2: X(10), y2: Y(v), class: "k-dim", "stroke-width": v === 0 ? 2.5 : 1.5, "stroke-dasharray": v === 0 ? "" : "2 9" }, ax));
         [4, 0, -4].forEach((v) => lab(ax, X(0) - 12, Y(v) + 7, fr(v, 0), "t-sous s-c", "end", 22));
-        lab(ax, X(0) + 14, Y(10) - 22, "*u*_{C} (V)", "rl-l s-c", "start", 26);
+        lab(ax, X(10), Y(10) - 22, "*u*_{C} (V)", "rl-l s-c", "end", 26);
       }
       this.d1.setAttribute("d", courbe(f, 0, 10, X, Y, 360)); this.d1.style.strokeDashoffset = 0;
       this.dEt.set(X(0), X(1), Y(-10) + 40, `${sciRF(S25.div, 0)} s`); show(this.dEt.g, p.etal);
