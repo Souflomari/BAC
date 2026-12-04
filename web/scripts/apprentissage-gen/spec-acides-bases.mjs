@@ -134,7 +134,7 @@ export default {
     },
     "ab-indicateur": {
       "indicateur supposé virer à pH 7": "ab.indicateur-sept",
-      "nature de la solution et forme confondues": "ab.nature-forme",
+      "forme lue à l’envers sur l’échelle de pH": "ab.echelle-ph-envers",
       "teinte intermédiaire hors de la zone": "ab.teinte-intermediaire",
       "tous les indicateurs vireraient au même pH": "ab.virage-commun",
     },
@@ -142,6 +142,8 @@ export default {
       "acide faible supposé intact": "ab.acide-intact",
       "C simplifiée à tort": "ab.c-simplifiee",
       "$pK_A$ pris égal au pH": "ab.pka-ph-solution",
+      "mantisse ignorée dans −log $K_A$": "ab.pk-exposant",
+      "$K_A$ et $pK_A$ comparés sans conversion": "ab.ka-pka-melanges",
       "signe moins oublié dans $pK_A$": "ab.pk-signe",
       "−log[HO⁻] pris pour le pH": "ab.ho-pris-pour-h3o",
       "pH et concentration confondus": "ab.ph-concentration",

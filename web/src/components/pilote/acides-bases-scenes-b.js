@@ -162,8 +162,8 @@ export function zoomBuild(ctx, O, g) {
       show(gros, eau ? 1 : 0);
 
       if (eau) {
-        /* tr de 0 à 0,15 : les deux molécules apparaissent ; de 0,15 à 1 : le proton passe de l'une à l'autre */
-        const tr0 = clamp(p.tr, 0, 1), ap = clamp(tr0 / 0.15, 0, 1), tr = clamp((tr0 - 0.15) / 0.85, 0, 1);
+        /* tr de 0 à 0,08 : les deux molécules apparaissent ; de 0,08 à 0,35 : H₂O + H₂O tenues à pleine opacité (≈ 500 ms) ; de 0,35 à 1 : le proton passe de l'une à l'autre */
+        const tr0 = clamp(p.tr, 0, 1), ap = clamp(tr0 / 0.08, 0, 1), tr = clamp((tr0 - 0.35) / 0.65, 0, 1);
         show(mol, ap);
         const k = tr < 0.5 ? 2 * tr * tr : 1 - 2 * (1 - tr) * (1 - tr);
         const xa = c1.x + c1.r * 0.72, ya = c1.y - c1.r * 0.65;
@@ -175,7 +175,7 @@ export function zoomBuild(ctx, O, g) {
         show(prG, tr > 1e-3 ? 1 : 0);
         show(hpT, tr > 1e-3 ? 1 : 0);
         /* la molécule donneuse devient HO⁻ quand le proton l'a quittée, l'autre devient H₃O⁺ quand il est arrivé */
-        const donne = tr >= 0.15, apres = tr >= 0.85;
+        const donne = tr >= 0.3, apres = tr >= 0.85;
         d1.setAttribute("class", donne ? "ab-an" : "ab-ah");
         d2.setAttribute("class", "ab-ah");
         show(m1, donne ? 1 : 0);
@@ -184,7 +184,8 @@ export function zoomBuild(ctx, O, g) {
         setFx(l2, apres ? "H_{3}O^{+}" : "H_{2}O");
         /* titres et étiquettes changent ensemble, au moment où les molécules deviennent HO⁻ et H₃O⁺ */
         if (apres) ti.set("Un proton est transféré", "HO^{−} et H_{3}O^{+} se forment");
-        else if (ap > 0) ti.set("Dans l’eau pure", "une molécule d’eau cède un proton à l’autre");
+        else if (tr > 1e-3) ti.set("Dans l’eau pure", "une molécule d’eau cède un proton à l’autre");
+        else if (ap > 0) ti.set("Dans l’eau pure", "deux molécules d’eau");
         else ti.set("Dans l’eau pure", "l’eau est un ampholyte");
         return;
       }

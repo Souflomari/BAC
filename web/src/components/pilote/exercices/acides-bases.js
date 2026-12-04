@@ -195,7 +195,7 @@ export const EXERCICES = [
       }
       const b = BASES[0];
       return {
-        enonce: `<p>On dissout de ${b.nom} dans l’eau : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_{4(aq)}^+ + HO^-_{(aq)}}$.</p>`,
+        enonce: `<p>On dissout de ${b.nom} dans l’eau : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
         questions: [{
           type: "qcm", sujet: "Q_r de la réaction d’une base avec l’eau",
           q: "Quelle est l’expression littérale de $Q_r$ ?",
@@ -357,7 +357,7 @@ export const EXERCICES = [
   /* 4 : C et pH -> K_A et pK_A */
   {
     id: "ab-ka-ph",
-    titre: "Constante d’acidité Kₐ et pKₐ à partir de C et du pH",
+    titre: "Constante d’acidité et son pK, à partir de C et du pH",
     niveau: 2,
     capacites: CAPAB("2.2.3.5", "2.2.3.6"),
     erreurs: ["acide faible supposé intact", "carré oublié au numérateur", "$pK_A$ pris égal au pH", "signe moins oublié dans $pK_A$"],
@@ -808,8 +808,8 @@ export const EXERCICES = [
             q: "Quelle forme du couple de l’indicateur prédomine nettement dans cette solution ?",
             options: h.melange([
               { t: baseDom ? "$\\mathrm{In^-}$ : le pH est au-dessus de la zone de virage" : "$\\mathrm{HIn}$ : le pH est en dessous de la zone de virage", ok: true },
-              { t: baseDom ? "$\\mathrm{HIn}$ : en comparant le pH à $7$" : "$\\mathrm{In^-}$ : en comparant le pH à $7$", fb: "Nature de la solution confondue avec la forme de l’indicateur : l’indicateur bascule autour de son propre $\\mathrm{p}K_A$ (sa zone de virage), pas à $7$.", erreur: "nature de la solution et forme confondues" },
-              { t: "autant de $\\mathrm{HIn}$ que de $\\mathrm{In^-}$", fb: "Teinte sensible placée hors de la zone : $\\mathrm{pH} = " + frTex(c.pH, 1) + "$ est en dehors de la zone de virage.", erreur: "teinte intermédiaire hors de la zone" },
+              { t: baseDom ? "$\\mathrm{HIn}$ : le pH est au-dessus de la zone de virage" : "$\\mathrm{In^-}$ : le pH est en dessous de la zone de virage", fb: "Formes lues à l’envers : au-dessus de la zone de virage, c’est la forme basique $\\mathrm{In^-}$ qui prédomine ; en dessous, la forme acide $\\mathrm{HIn}$.", erreur: "forme lue à l’envers sur l’échelle de pH" },
+              { t: "autant de $\\mathrm{HIn}$ que de $\\mathrm{In^-}$ : le pH est dans la zone de virage", fb: "Teinte sensible placée hors de la zone : $\\mathrm{pH} = " + frTex(c.pH, 1) + "$ est en dehors de la zone de virage.", erreur: "teinte intermédiaire hors de la zone" },
             ]),
           },
           {
@@ -838,7 +838,7 @@ export const EXERCICES = [
   /* 12 : Les sujets du bac */
   {
     id: "ab-bac",
-    titre: "Au bac : Qr,éq, pKₐ d’un acide ou d’une base, identification et deux couples",
+    titre: "Au bac : quotient à l’équilibre, pK d’un acide ou d’une base, identification et deux couples",
     niveau: 3,
     capacites: CAPAB("2.2.2.3", "2.2.3.4", "2.2.3.5", "2.2.3.6", "2.2.3.7", "2.2.3.8"),
     erreurs: [
@@ -847,6 +847,7 @@ export const EXERCICES = [
       "$Q_{r,\\text{éq}}$ d’une base pris pour $K_A$", "rapport $K_{A2}$ / $K_{A1}$ inversé",
       "différence des $pK_A$ au lieu de la demi-somme", "C simplifiée à tort", "carré oublié au numérateur",
       "⇄ donc τ = 0,50", "rapport inversé dans le calcul de τ",
+      "mantisse ignorée dans −log $K_A$", "$K_A$ et $pK_A$ comparés sans conversion",
     ],
     gen(h) {
       const forme = h.pick([2022, 2020, 2021, 2023, 2015, 2012]);
@@ -901,7 +902,7 @@ export const EXERCICES = [
           }, (t) => hoDePh(t.pH) / t.Cb >= 0.02 && hoDePh(t.pH) / t.Cb <= 0.25);
         const ho = hoDePh(T.pH), tau = ho / T.Cb, qr = (ho * ho) / (T.Cb - ho), pka = -Math.log10(KE / qr);
         return {
-          enonce: `<p>Forme du sujet 2020, §2 : à $${T25}$ ($K_e = ${KE_TEX}$), une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_{4(aq)}^+ + HO^-_{(aq)}}$.</p>`,
+          enonce: `<p>Forme du sujet 2020, §2 : à $${T25}$ ($K_e = ${KE_TEX}$), une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer [HO⁻]_éq dans une solution d’ammoniac",
@@ -981,8 +982,8 @@ export const EXERCICES = [
               q: `Identifie l’acide carboxylique $\\mathrm{AH}$ étudié (${BAR(S21.bareme[1])}).`,
               options: h.melange([
                 { t: `${T.cible.nom} ($\\mathrm{p}K_A = ${frTex(T.cible.pka, T.cible.dec)}$)`, ok: true },
-                { t: `${autres[0].nom} ($\\mathrm{p}K_A = ${frTex(autres[0].pka, autres[0].dec)}$)`, fb: "$\\mathrm{p}K_A$ mal identifié : calcule $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$." },
-                { t: `${autres[1].nom} ($\\mathrm{p}K_A = ${frTex(autres[1].pka, autres[1].dec)}$)`, fb: "$\\mathrm{p}K_A$ mal identifié : $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$." },
+                { t: `${autres[0].nom} ($\\mathrm{p}K_A = ${frTex(autres[0].pka, autres[0].dec)}$)`, fb: "Seul l’exposant de $10$ retenu dans $-\\log Q_{r,\\text{éq}}$ : la mantisse compte, $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$.", erreur: "mantisse ignorée dans −log $K_A$" },
+                { t: `${autres[1].nom} ($\\mathrm{p}K_A = ${frTex(autres[1].pka, autres[1].dec)}$)`, fb: "$Q_{r,\\text{éq}} = K_A$ comparé directement à un $\\mathrm{p}K_A$ : convertis d’abord, $\\mathrm{p}K_A = -\\log K_A \\approx " + frTex(pka, 2) + "$.", erreur: "$K_A$ et $pK_A$ comparés sans conversion" },
               ]),
             },
           ],
@@ -1066,7 +1067,7 @@ export const EXERCICES = [
       /* Forme 2012 : 1-2 et 1-3 */
       const K = C12.K, tau = C12.tau;
       return {
-        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’acide éthanoïque ($\\mathrm{p}K_{A1} = ${frTex(C12.pka1, 1)}$) et $n_2 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’ammoniac ($\\mathrm{p}K_{A2} = ${frTex(C12.pka2, 1)}$) : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)} \\rightleftarrows CH_3COO^-_{(aq)} + NH_{4(aq)}^+}$.</p>`,
+        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’acide éthanoïque ($\\mathrm{p}K_{A1} = ${frTex(C12.pka1, 1)}$) et $n_2 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’ammoniac ($\\mathrm{p}K_{A2} = ${frTex(C12.pka2, 1)}$) : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)} \\rightleftarrows CH_3COO^-_{(aq)} + NH_4^+{}_{(aq)}}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer Q_r,éq = 10^(pK_A2 − pK_A1) (sujet 2012)",

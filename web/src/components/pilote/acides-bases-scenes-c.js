@@ -41,7 +41,7 @@ export function scenesC(ctx, O) {
     p: {
       tit: "", sub: "",
       p7: 0, dsol: 0, couple: "aucun",
-      pk1: -1, pk2: -1, eq50: 0, dcp: 0,
+      pk1: -1, pk2: -1, pkv: 1, eq50: 0, dcp: 0,
       b0: -1, b1: -1,
       ph: -1, ph2: -1,
       rap: 0, dist: 0, pct: 0, sw: 0,
@@ -130,7 +130,8 @@ export function scenesC(ctx, O) {
     },
 
     render() {
-      const p = this.p, AY = this.AY, DY0 = this.DY0, DY1 = this.DY1;
+      /* `pkv` à 0 : la marque du p*K*_{A} n'est pas encore montrée (une question dont elle donnerait la réponse) */
+      const p = this.p.pkv > 0.5 ? this.p : { ...this.p, pk1: -1 }, AY = this.AY, DY0 = this.DY0, DY1 = this.DY1;
       const YD = (pct) => DY0 - ((DY0 - DY1) * clamp(pct, 0, 100)) / 100;
       const distOn = p.dist > 0.02;
       const solOn = p.dsol > 0.02;

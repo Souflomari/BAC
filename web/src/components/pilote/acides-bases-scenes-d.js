@@ -205,7 +205,7 @@ export function scenesD(ctx, O, QUIZ) {
         setFx(this.cSub, "réaction entre les couples Ag^{+}/Ag et Cr^{3+}/Cr");
         this.ti.set(p.tit || "Expression de *Q*_{r}", p.sub || "sujet 2020, session normale, partie 2");
       } else if (m === "c2012") {
-        setFx(this.cMain, "CH_{3}COOH_{(aq)} + NH_{3(aq)} ⇄ CH_{3}COO^{−}_{(aq)} + NH_{4(aq)}^{+}");
+        setFx(this.cMain, "CH_{3}COOH_{(aq)} + NH_{3(aq)} ⇄ CH_{3}COO^{−}_{(aq)} + NH_{4}^{+}_{(aq)}");
         setFx(this.cSub, `couple 1 : p*K*_{A1} = ${fr(C12.pka1, 1)}   ·   couple 2 : p*K*_{A2} = ${fr(C12.pka2, 1)}`);
         this.ti.set(p.tit || "Réaction entre deux couples acide/base", p.sub || "sujet 2012, session normale, question 1-2");
       }

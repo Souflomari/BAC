@@ -39,7 +39,7 @@ export function monterPilote(root) {
     const phHcl = fr(ENIGME.phHcl, 1), phSoude = fr(ENIGME.phSoude, 1), phFl = fr(ENIGME.phFlacon, 1);
     const zHelB = fr(ENIGME.zoneBas, 1), zHelH = fr(ENIGME.zoneHaut, 1), vers4 = ent(ENIGME.vers), pkaHel = fr(PKA.hel, 1);
     const zBbtB = fr(INDICATEURS.bbt.zone[0], 1), zBbtH = fr(INDICATEURS.bbt.zone[1], 1);
-    const zPhB = fr(INDICATEURS.phph.zone[0], 1), zPhH = fr(INDICATEURS.phph.zone[1], 0);
+    const zPhB = fr(INDICATEURS.phph.zone[0], 1), zPhH = fr(INDICATEURS.phph.zone[1], 1);
     const phTr = fr(PH_TRANSFERT, 1);
 
     const Cv = sciH(C0, 1), C1v = sciH(C_TRIO[0], 1), C3v = sciH(C_TRIO[2], 1), fDil = ent(F_DIL);
@@ -80,7 +80,7 @@ export function monterPilote(root) {
     const Ca22 = sciH(S22.Ca, 0), ph22 = fr(S22.pH, 1), h22 = sciH(S22.h, 1), qr22 = sciH(S22.qr, 2), pka22 = fr(S22.pka, 2), pka22Neg = fr(S22.fauxSigne, 2);
     const b22_3 = fr(S22.bareme[0], 2), b22_4 = fr(S22.bareme[1], 1);
 
-    const Cb20 = sciH(S20.Cb, 1), ph20 = fr(S20.pH, 1), ho20 = sciH(S20.ho, 2), h3o20 = sciH(S20.fauxH3o, 1), surPh20 = sciH(S20.fauxSurPh, 1);
+    const Cb20 = sciH(S20.Cb, 1), ph20 = fr(S20.pH, 1), ho20 = sciH(S20.ho, 1), h3o20 = sciH(S20.fauxH3o, 1), surPh20 = sciH(S20.fauxSurPh, 1);
     const tau20 = sciH(S20.tau, 1), tauH20 = sciH(S20.fauxTauH, 1), tauInv20 = fr(S20.fauxTauInv, 0);
     const qr20 = sciH(S20.qrImp, 2), ka20 = sciH(S20.ka, 1), pka20 = fr(S20.pka, 1), pkaQr20 = fr(S20.fauxPkaQr, 1);
     const b20_2 = fr(S20.bareme[0], 2), b20_3 = fr(S20.bareme[1], 1), b20_4 = fr(S20.bareme[2], 1), b20_5 = fr(S20.bareme[3], 1);
@@ -107,7 +107,7 @@ export function monterPilote(root) {
         r2: "on compare deux p*K*_{A} entre eux, pas un *K*_{A} et un p*K*_{A}",
       },
       {
-        titre: "Piège de copie",
+        titre: "Un mélange que l’on dilue",
         tag: "dilution d’une réaction entre deux couples",
         big: "CH_{3}COOH_{(aq)} + C_{6}H_{5}COO^{−}_{(aq)} ⇄ CH_{3}COO^{−}_{(aq)} + C_{6}H_{5}COOH_{(aq)}",
         sub: `mélange à l’équilibre, dilué ${fDil} fois`,
@@ -164,7 +164,7 @@ export function monterPilote(root) {
     const ZO = (o) => BE({ jeu: "zoom", ...o });
     const TR = (o) => BE({ jeu: "trio", ...o });
     const AX = (o) => ({
-      tit: "", sub: "", p7: 0, dsol: 0, couple: "aucun", pk1: -1, pk2: -1, eq50: 0, dcp: 0,
+      tit: "", sub: "", p7: 0, dsol: 0, couple: "aucun", pk1: -1, pk2: -1, pkv: 1, eq50: 0, dcp: 0,
       b0: -1, b1: -1, ph: -1, ph2: -1, rap: 0, dist: 0, pct: 0, sw: 0, ...o,
     });
     const AV = (o) => ({ mode: "conc", cases: 4, fx: -1, tit: "", sub: "", ...o });
@@ -473,7 +473,7 @@ export function monterPilote(root) {
             ["2 H₂O(l) ⇄ 2 H⁺(aq) + 2 HO⁻(aq)", false, "Proton laissé libre : en solution aqueuse, H⁺ ne reste pas libre, une autre molécule H₂O le capte et devient H₃O⁺.", "Un proton H⁺ reste-t-il libre dans l’eau, ou est-il capté par une molécule H₂O ?"],
             ["H₂O(l) ⇄ H₃O⁺(aq) + HO⁻(aq)", false, "Une seule molécule d’eau écrite à gauche : compte les atomes d’hydrogène, il en faut quatre de chaque côté.", "Combien d’atomes H y a-t-il dans H₃O⁺ + HO⁻ ?"],
           ]),
-          reveal: [{ p: { tr: 1 }, d: 1500 }],
+          reveal: [{ p: { tr: 1 }, d: 1900 }],
           apres: { html: "<p>Cette réaction très limitée est l’[[autoprotolyse|autoprotolyse de l’eau]].</p>" },
         },
       },
@@ -649,7 +649,7 @@ export function monterPilote(root) {
       },
       {
         cle: "egalite", beat: 6, scene: "axe",
-        set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, eq50: 0, tit: "La frontière d’un couple" }),
+        set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, pkv: 0, eq50: 0, tit: "Le rapport des formes d’un couple" }),
         sujet: "à pH = pK_A, [A⁻]_éq = [AH]_éq",
         text: [
           "Dans une solution contenant le couple AH/A⁻, les deux formes ont la même concentration : [A⁻]_éq = [AH]_éq.",
@@ -658,15 +658,15 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             ["pK_A", true, "Oui : [A⁻]_éq / [AH]_éq = 1 et log 1 = 0, donc pH = pK_A."],
-            ["la moitié de pK_e", false, `Frontière de l’eau confondue avec celle du couple : ${ph7} marque [H₃O⁺] = [HO⁻], tandis que [A⁻]_éq = [AH]_éq a lieu à pH = pK_A.`, `pH = ${ph7} marque-t-il l’égalité [A⁻] = [AH], ou l’égalité [H₃O⁺] = [HO⁻] ?`],
+            [ph7, false, `Neutralité de la solution confondue avec l’égalité des formes du couple : pH = ${ph7} marque [H₃O⁺] = [HO⁻], tandis que [A⁻]_éq = [AH]_éq a lieu à pH = pK_A.`, `pH = ${ph7} marque-t-il l’égalité [A⁻] = [AH], ou l’égalité [H₃O⁺] = [HO⁻] ?`],
             ["pK_A + 1", false, "Valeur de log 1 prise égale à 1 : comme 10⁰ = 1, log 1 vaut 0 et non 1.", "Que vaut log 1 (l’exposant de 10 qui donne 1) ?"],
           ]),
-          reveal: [{ p: { eq50: 1 }, d: 700 }],
+          reveal: [{ p: { eq50: 1, pkv: 1 }, d: 700 }],
         },
       },
       {
         cle: "predom", beat: 6, scene: "axe",
-        set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, ph: PREDOM.pH, rap: 0, tit: "Deux frontières distinctes" }),
+        set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, ph: PREDOM.pH, rap: 0, tit: "Un couple et une solution sur l’axe des pH" }),
         sujet: "distinguer nature de la solution et espèce prédominante",
         text: [
           `Un mélange d’acide éthanoïque et d’éthanoate de sodium (pK_A = ${pkaEth}) a un pH égal à ${phPred} (donnée de l’énoncé, à ${t25} °C).`,
@@ -732,7 +732,7 @@ export function monterPilote(root) {
       },
       {
         cle: "predom-distrib", beat: 6, scene: "axe", tag: "PC et SM",
-        set: AX({ couple: "ethan", pk1: PKA.ethan, dcp: 1, ph: PREDOM_DIST.ph1, ph2: PREDOM_DIST.ph2, dist: 0, pct: 0, tit: "Prédominer n’est pas être seul" }),
+        set: AX({ couple: "ethan", pk1: PKA.ethan, dcp: 1, ph: PREDOM_DIST.ph1, ph2: PREDOM_DIST.ph2, dist: 0, pct: 0, tit: "Deux solutions du même couple" }),
         sujet: "distinguer prédominance (> 50 %) et présence quasi exclusive",
         text: [
           `Couple CH₃COOH / CH₃COO⁻ (pK_A = ${pkaEth}) : l’ion CH₃COO⁻ prédomine à pH ${pdPh1} comme à pH ${pdPh2}.`,
@@ -786,7 +786,7 @@ export function monterPilote(root) {
           ...VF([
             [`≈ ${tau12} : pratiquement totale`, true, `Oui : x_f / (n − x_f) = τ / (1 − τ) = √K, d’où τ = √K / (1 + √K) ≈ ${tau12}.`],
             [`≈ ${tau12Demi} : la double flèche partage en deux`, false, "Double flèche lue comme un partage moitié-moitié : τ ne se lit pas sur ⇄, il se calcule à partir de K.", `Si x_f / (n − x_f) ≈ ${rac12}, x_f est-il égal à n − x_f ou beaucoup plus grand ?`],
-            [`≈ ${tau12Inv} : le rapport vaut 1 / √K`, false, `Rapport inversé : √K vaut x_f / (n − x_f) ≈ ${rac12}, c’est donc n − x_f qui est très petit devant x_f.`, `Si x_f est ${rac12} fois plus grand que n − x_f, τ = x_f / n est-il proche de 1 ou de 0 ?`],
+            [`≈ ${tau12Inv} : τ vaut 1 / √K`, false, `Inverse de √K pris pour τ : √K = ${rac12} est le rapport x_f / (n − x_f), et τ = x_f / n ne se déduit pas en inversant ce rapport.`, `Si x_f est beaucoup plus grand que n − x_f, τ = x_f / n est-il très petit ou proche de 1 ?`],
           ]),
           apres: {
             tex: [[tx`\tau=\dfrac{\sqrt{K}}{1+\sqrt{K}}\approx ${TN(C12.tau,2)}`, `τ = √K / (1 + √K) ≈ ${tau12}`]],
@@ -910,7 +910,7 @@ export function monterPilote(root) {
         cle: "bac", beat: 10, scene: "bac", set: BC({ mode: "s2022", n: 0 }),
         sujet: "premier geste pour exprimer Q_r,éq (sujet 2022)",
         text: [
-          `Bac PC 2022, session normale, exercice 1, partie 2, §1 (la suite du sujet commencé en C3) : acide propanoïque, C_a = ${Ca22} mol·L⁻¹ et pH = ${ph22}.`,
+          `Bac PC 2022, session normale, exercice 1, partie 2, §1 (la suite du sujet de la leçon précédente) : acide propanoïque, C_a = ${Ca22} mol·L⁻¹ et pH = ${ph22}.`,
           `Question 1.3 (${b22_3} pt) : exprimer Q_r,éq en fonction de C_a et [H₃O⁺]_éq, puis calculer sa valeur. Quel est ton premier geste ?`,
         ],
         verifie: {

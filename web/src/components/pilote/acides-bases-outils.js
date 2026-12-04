@@ -396,7 +396,7 @@ export const COPIE_20 = [
   `*Q*_{r,éq} = [HO^{−}]_{éq}^{2} / (*C*_{b} − [HO^{−}]_{éq}) ≈ ${sciF(S20.qr, 2)}`,
   `*K*_{A} = *K*_{e} / *Q*_{r,éq} ≈ ${sciF(S20.ka, 1)}   ⇒   p*K*_{A} = −log *K*_{A} ≈ ${fr(S20.pka, 1)}`,
 ];
-export const COPIE_20_EQ = "NH_{3(aq)} + H_{2}O_{(l)} ⇄ NH_{4(aq)}^{+} + HO^{−}_{(aq)}";
+export const COPIE_20_EQ = "NH_{3(aq)} + H_{2}O_{(l)} ⇄ NH_{4}^{+}_{(aq)} + HO^{−}_{(aq)}";
 
 /* ---------- Outils de scène adaptés à la leçon ---------- */
 export function outilsAb(ctx) {
