@@ -768,7 +768,7 @@ export function monterPilote(root) {
             [`pK_A2 − pK_A1 = ${k12Del}`, false, `Écart des pK_A pris pour K lui-même : ${k12Del} est log K, donc K = 10<sup>${k12Del}</sup> ≈ ${k12S}.`, "pK_A2 − pK_A1 est-il égal à K, ou à log K ?"],
           ]),
           apres: {
-            tex: [[tx`K=\dfrac{K_{A1}}{K_{A2}}=10^{\mathrm{p}K_{A2}-\mathrm{p}K_{A1}}`, "K = K_A1 / K_A2 = 10^(pK_A2 − pK_A1)"]],
+            tex: [[tx`K=\dfrac{K_{A1}}{K_{A2}}=10^{\mathrm{p}K_{A2}-\mathrm{p}K_{A1}}`, "K = K_A1 / K_A2 = 10 puissance (pK_A2 − pK_A1)"]],
             html: "<p>Repère sûr : l’acide qui réagit à gauche de l’équation met son K_A au numérateur.</p>",
           },
         },
@@ -892,7 +892,7 @@ export function monterPilote(root) {
         set: AX({ p7: 1, dsol: 0, couple: "phph", b0: INDICATEURS.phph.zone[0], b1: INDICATEURS.phph.zone[1], dcp: 0, ph: PH_TRANSFERT, sw: 0, tit: "Transfert : la phénolphtaléine" }),
         sujet: "teinte d’un indicateur dans une solution basique sous sa zone",
         text: [
-          `La phénolphtaléine (tableau du sujet 2020) est incolore sous sa zone de virage (${zPhB} – ${zPhH}) et rose au-dessus.`,
+          `Phénolphtaléine (tableau du sujet 2020) : zone de virage ${zPhB} – ${zPhH}, forme acide HIn incolore, forme basique In⁻ rose.`,
           `On en verse deux gouttes dans une solution basique de pH ${phTr}. Elle y est…`,
         ],
         verifie: {
