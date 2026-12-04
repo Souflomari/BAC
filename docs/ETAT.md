@@ -52,13 +52,14 @@ critique.
   Le découpage en semestres n'est officiel que pour la SVT ; sept points restent sans source et attendent
   un enseignant. La file d'Antigravity ([`revue-externe/FILE-ANTIGRAVITY.md`](revue-externe/FILE-ANTIGRAVITY.md))
   est refaite d'après cette carte.
-- **Deux leçons écrites par Antigravity, pas encore fusionnées** : acides et bases (PR 19, 51 étapes ;
-  relue, 9 points bloquants dans le [rapport 21](revue-externe/rapports/21-relecture-acides-bases.md),
-  **non corrigée**) et dosage (PR 20, 48 étapes ; 14 points bloquants dans le
-  [rapport 20](revue-externe/rapports/20-relecture-dosage.md), corrigés ; vérification indépendante dans le
-  [rapport 22](revue-externe/rapports/22-verification-dosage.md) : plus aucun bloquant, 16 points à
-  corriger, 6 à discuter). Répartition retenue : le modèle le moins coûteux d'Antigravity écrit, planifie
-  et corrige ; le plus fort relit dans le navigateur.
+- **Deux leçons écrites par Antigravity.** Le **dosage** (PR 20) est **fusionné le 2026-12-04** : 49 étapes,
+  12 gabarits ; relu ([rapport 20](revue-externe/rapports/20-relecture-dosage.md), 14 points bloquants),
+  corrigé, vérifié ([rapport 22](revue-externe/rapports/22-verification-dosage.md)), puis une seconde passe
+  (16 points, trois réponses lisibles avant la question, animations regardées en mouvement). Treizième
+  leçon au format v3 ; elle n'est liée depuis aucune page. Non vérifié : thème sombre à 1280 px, thème
+  clair au téléphone, la reprise n'a pas été relue par un tiers. **Acides et bases** (PR 19, 51 étapes) :
+  relue ([rapport 21](revue-externe/rapports/21-relecture-acides-bases.md), 9 points bloquants), correction
+  reprise le 2026-12-04.
 - **Ce que les relectures ont mesuré** : une leçon sort avec 6 à 14 points bloquants quel que soit
   l'auteur ; une correction en retire la plupart et en laisse une quinzaine de petits. Chaque leçon passe
   donc par deux passes de correction.
@@ -126,13 +127,15 @@ critique.
   le contrôle à l'écran n'a retrouvé aucune des sept fuites connues ; il a signalé deux vrais défauts en
   ligne, à corriger (radioactivité `v-demivie`, dipôle RL `q2`). Les deux chaînes `lecon` et `plan-lecon`
   sont commitées dans `.claude/workflows/`.
-- **Arrêtés le 2026-12-03 faute d'usage, à reprendre** : la correction d'acides et bases (11 fichiers
-  modifiés, non commités, dans la copie de travail de l'agent) ; l'écriture du RLC libre et de la génétique
-  humaine (à peine commencée). Prêt à fusionner : la seconde passe du dosage (49 étapes).
-- **Reste, dans l'ordre** : fusion du dosage ; reprise d'acides et bases ; les deux leçons par la chaîne ;
-  premier lancement de Neon sur les lots 6 et 7 ; solveur indépendant par l'API une fois la clé posée ;
-  plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et séance supervisée de
-  production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la branche : à fermer.
+- **Nuit du 4 au 5 décembre, en cours** : la leçon du RLC libre tourne dans une séance fille (premier essai
+  de ce mode) ; la correction d'acides et bases est reprise depuis le travail sauvé ; le jeu d'étalonnage
+  des relecteurs s'écrit (`docs/revue-externe/etalon/`).
+- **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
+  chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
+  solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
+  avant le 9 décembre) ; plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et
+  séance supervisée de production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la
+  branche : à fermer ; la PR 20 l'est aussi.
 
 ## Décisions attendues du propriétaire
 

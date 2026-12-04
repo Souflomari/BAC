@@ -21,6 +21,7 @@
 ## 0. La leçon livrée
 
 - **Route et titre** : `/pilote/dosage`, « Le dosage acido-basique » (`DosagePilote.tsx`, `dosage-moteur.js`, `dosage-outils.js`, `dosage-scenes-{a,b,c}.js`, `exercices/dosage.js`, catalogue `web/src/lib/apprentissage-catalogue/dosage.ts` généré par `spec-dosage.mjs`).
+- **Depuis la seconde passe du 2026-12-04, la leçon a 49 étapes** : `etiquette` est coupée en deux (`etiquette`, puis `etiquette-ccl`). Le fichier de la leçon fait foi ; la liste ci-dessous est celle de la première livraison.
 - **Périmètre retenu** : 11 parties, **48 étapes** (partie optionnelle de conductimétrie écartée ; aucun gabarit de conductimétrie). Valeurs de la leçon : acide éthanoïque ($pK_A = 4{,}75$, $C_A = 6{,}0 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$, $V_A = 20{,}0\ \mathrm{mL}$) titré par la soude ($C_B = 0{,}10\ \mathrm{mol\cdot L^{-1}}$, $V_E = 12{,}0\ \mathrm{mL}$), pH calculé par électroneutralité exacte.
 - **Ordre réel des 48 étapes** :
   - Partie 0 (Savoir) : `sav-test`, `sav-rappel`

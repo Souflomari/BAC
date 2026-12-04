@@ -1,1 +1,8 @@
-{}
+{
+  "pilotes-fuites.plafonds.json": {
+    "dosage": {
+      "valeur": 2,
+      "raison": "bac-ind (sujet 2018, question 4) et q2 (sujet 2020) : l'énoncé du bac nomme les trois indicateurs proposés avec leurs zones de virage ; la bonne réponse figure donc dans le texte au même titre que les deux autres. Regardé à la fusion, le 2026-12-04."
+    }
+  }
+}
