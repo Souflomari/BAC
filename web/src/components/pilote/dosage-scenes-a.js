@@ -356,13 +356,13 @@ export function scenesA(ctx, O) {
         const defs = {
           s25: [
             ["Flacon (S_{0})", "étiquette", `${fr(S25.etiq, 0)} g·L^{−1}`],
-            ["Fiole jaugée", `dilution × ${fr(S25.dil, 0)}`, `*C*_{A} = ${sciF(S25.CA, 1)}`],
+            ["Fiole jaugée", `diluée ${fr(S25.dil, 0)} fois`, `*C*_{A} = ${sciF(S25.CA, 1)}`],
             ["Pipette jaugée", "prise d’essai", `*V*_{A} = ${fr(S25.VA, 1)} mL`],
             ["Bécher", "dosage", `*V*_{BE} = ${fr(S25.VBE, 1)} mL`],
           ],
           s22: [
             ["Flacon (S_{0})", "1 L de S_{0}", `*M* = ${fr(S22.M, 0)} g·mol^{−1}`],
-            ["Fiole jaugée", `dilution × ${fr(S22.dil, 0)}`, `*C*_{a} = ${sciF(S22.Ca, 0)}`],
+            ["Fiole jaugée", `diluée ${fr(S22.dil, 0)} fois`, `*C*_{a} = ${sciF(S22.Ca, 0)}`],
             ["Pipette jaugée", "prise d’essai", `*V*_{a} = ${fr(S22.Va, 0)} mL`],
             ["Bécher", "dosage", `*V*_{bE} = ${fr(S22.VE, 1)} mL`],
           ],
