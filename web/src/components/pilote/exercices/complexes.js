@@ -97,7 +97,8 @@ export const EXERCICES = [
       }, (e) => {
         const sw = [qdiv(Q(e.v - e.qq), Q(e.p)), qdiv(Q(e.u - e.s), Q(e.r))];
         const ig = qdiv(Q(e.v + e.s), Q(e.r));
-        return distincts([`${e.x}|${e.y}`, `${sw[0]}|${sw[1]}`, `${e.x}|${ig}`]) && qnum(sw[0]) !== e.x;
+        return distincts([`${e.x}|${e.y}`, `${sw[0]}|${sw[1]}`, `${e.x}|${ig}`]) && qnum(sw[0]) !== e.x
+          && !(qnum(ig) % 1 && (qnum(sw[0]) % 1 || qnum(sw[1]) % 1));   // jamais deux leurres fractionnaires : l’option entière serait la bonne
       });
       const sw = [qdiv(Q(e.v - e.qq), Q(e.p)), qdiv(Q(e.u - e.s), Q(e.r))];
       const ig = qdiv(Q(e.v + e.s), Q(e.r));
