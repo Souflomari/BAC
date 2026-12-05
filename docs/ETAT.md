@@ -57,9 +57,16 @@ critique.
   corrigé, vérifié ([rapport 22](revue-externe/rapports/22-verification-dosage.md)), puis une seconde passe
   (16 points, trois réponses lisibles avant la question, animations regardées en mouvement). Treizième
   leçon au format v3 ; elle n'est liée depuis aucune page. Non vérifié : thème sombre à 1280 px, thème
-  clair au téléphone, la reprise n'a pas été relue par un tiers. **Acides et bases** (PR 19, 51 étapes) :
-  relue ([rapport 21](revue-externe/rapports/21-relecture-acides-bases.md), 9 points bloquants), correction
-  reprise le 2026-12-04.
+  clair au téléphone, la reprise n'a pas été relue par un tiers. **Acides et bases** (PR 19, 51 étapes, 12 gabarits) est
+  **fusionnée le 2026-12-05**, quatorzième leçon au format v3 : relue
+  ([rapport 21](revue-externe/rapports/21-relecture-acides-bases.md), 9 points bloquants), corrigée deux fois,
+  vérifiée ([rapport 26](revue-externe/rapports/26-verification-acides-bases.md)), puis relue par trois
+  lecteurs à question unique ([rapport 27](revue-externe/rapports/27-relectures-specialisees-acides-bases.md)),
+  qui y ont encore trouvé quatre points bloquants : trois dans les exercices (une tolérance qui refusait la
+  méthode de la leçon dans deux exercices, un seuil contraire à la leçon, une tolérance qui acceptait τ = 1)
+  et une marque « pK_A = 4,8 » restée à l'écran une fraction de seconde à l'entrée d'une étape. Tous corrigés,
+  preuves par comptage sur 1 000 tirages et par un film image par image. Non vérifié : thème sombre à 1280 px,
+  thème clair au téléphone, une partie des captures des étapes changées à la dernière passe.
 - **Ce que les relectures ont mesuré** : une leçon sort avec 6 à 14 points bloquants quel que soit
   l'auteur ; une correction en retire la plupart et en laisse une quinzaine de petits. Chaque leçon passe
   donc par deux passes de correction.
