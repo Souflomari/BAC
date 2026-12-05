@@ -300,7 +300,7 @@ export const EXERCICES = [
           enonce: `<p>On étudie la réaction d’un acide avec l’eau. Le taux d’avancement final vaut $\\tau = ${frTex(tau, 2)}$.</p>`,
           questions: [{ type: "qcm", q: "La transformation est…", options: h.melange([
             { t: "limitée (non totale) : elle s’arrête avant la fin", ok: true },
-            { t: "totale : une grande part de l’acide a réagi", fb: "Tu as pris « une grande part » pour « tout ». Totale veut dire $\\tau = 1$ : ici $\\tau$ est loin de 1 (un acide dont $\\tau$ est tout près de 1 se dit pratiquement totale).", erreur: "grande part = totale" },
+            { t: "totale : une grande part de l’acide a réagi", fb: "Tu as pris « une grande part » pour « tout ». Totale veut dire $\\tau = 1$ : ici $\\tau$ est loin de 1, la transformation est limitée. On ne dit « pratiquement totale » que pour un $\\tau$ tout près de 1.", erreur: "grande part = totale" },
             { t: "limitée : presque rien n’a réagi", fb: "Tu as lu « limitée » comme « presque rien ». Limitée veut dire « s’arrête avant la fin », quelle que soit la part qui a réagi.", erreur: "limitée = rien" }]) }],
           correction: [{ tex: `\\tau = ${frTex(tau, 2)} < 1`, r: "La transformation s’arrête avant la fin : elle est limitée, même si $\\tau$ est grand. On ne dit « pratiquement totale » que lorsque $\\tau$ est tout près de 1, vers 0,99." }],
         };
