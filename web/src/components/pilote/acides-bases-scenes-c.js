@@ -41,7 +41,7 @@ export function scenesC(ctx, O) {
     p: {
       tit: "", sub: "",
       p7: 0, dsol: 0, couple: "aucun",
-      pk1: -1, pk2: -1, pkv: 1, eq50: 0, dcp: 0,
+      pk1: -1, pk2: -1, pkv: true, eq50: 0, dcp: 0,
       b0: -1, b1: -1,
       ph: -1, ph2: -1,
       rap: 0, dist: 0, pct: 0, sw: 0,
@@ -130,8 +130,9 @@ export function scenesC(ctx, O) {
     },
 
     render() {
-      /* `pkv` à 0 : la marque du p*K*_{A} n'est pas encore montrée (une question dont elle donnerait la réponse) */
-      const p = this.p.pkv > 0.5 ? this.p : { ...this.p, pk1: -1 }, AY = this.AY, DY0 = this.DY0, DY1 = this.DY1;
+      /* `pkv` faux : la marque du p*K*_{A} n'est pas montrée (une question dont elle donnerait la réponse). Un booléen
+         n'est pas interpolé par le lecteur : la marque est absente dès la première image, à l'entrée comme au retour. */
+      const p = this.p.pkv ? this.p : { ...this.p, pk1: -1 }, AY = this.AY, DY0 = this.DY0, DY1 = this.DY1;
       const YD = (pct) => DY0 - ((DY0 - DY1) * clamp(pct, 0, 100)) / 100;
       const distOn = p.dist > 0.02;
       const solOn = p.dsol > 0.02;
@@ -139,20 +140,23 @@ export function scenesC(ctx, O) {
       /* Les étiquettes des bandes et de la neutralité se placent dans l'intervalle libre autour de leur centre :
          aucun pointillé (curseurs de pH, p*K*_{A}) ne les traverse ni ne les touche. */
       const lignes = [p.pk1, p.pk2, p.ph, p.ph2].filter((v) => v >= 0).map(X).sort((a, b) => a - b);
-      const placer = (el, xc, larg, xa, xb) => {
+      const placer = (el, xc, larg, xa, xb, courte) => {
         const marge = 10;
-        let a = xa, b = xb;
-        for (const x of lignes) {
-          if (x <= xa || x >= xb) continue;
-          if (x <= xc) a = Math.max(a, x + marge); else if (b === xb) b = x - marge;
-        }
-        if (b - a < larg) { a = xa; b = xb; }
-        const c = clamp(xc, a + larg / 2, b - larg / 2);
+        const coupes = lignes.filter((x) => x > xa && x < xb);
+        const trous = []; let debut = xa;
+        for (const x of coupes) { trous.push([debut, x - marge]); debut = x + marge; }
+        trous.push([debut, xb]);
+        /* le plus proche du centre parmi les intervalles libres assez larges (celui du centre, sinon un côté) */
+        const meilleur = (w) => trous.filter(([a, b]) => b - a >= w).map(([a, b]) => clamp(xc, a + w / 2, b - w / 2))
+          .sort((u, v) => Math.abs(u - xc) - Math.abs(v - xc))[0];
+        let x = meilleur(larg), court = false;
+        if (x === undefined && courte) { x = meilleur(courte.larg); court = x !== undefined; }
         el.setAttribute("text-anchor", "middle");
-        el.setAttribute("x", (b - a < larg ? xc : c).toFixed(1));
+        el.setAttribute("x", (x === undefined ? xc : x).toFixed(1));
+        if (courte) setFx(el, court ? courte.texte : courte.long);
       };
-      placer(this.solTA, X(PH_NEUTRE / 2), 180, X(0), X(PH_NEUTRE) - 6);
-      placer(this.solTB, X((PH_NEUTRE + PH_AXE_MAX) / 2), 205, X(PH_NEUTRE) + 6, X(PH_AXE_MAX));
+      placer(this.solTA, X(PH_NEUTRE / 2), 180, X(0), X(PH_NEUTRE) - 6, { larg: 80, texte: "acide", long: "solution acide" });
+      placer(this.solTB, X((PH_NEUTRE + PH_AXE_MAX) / 2), 205, X(PH_NEUTRE) + 6, X(PH_AXE_MAX), { larg: 100, texte: "basique", long: "solution basique" });
       placer(this.p7Txt, X(PH_NEUTRE), solOn ? 125 : 26, X(PH_AXE_MIN) - 40, X(PH_AXE_MAX) + 40);
 
       show(this.solG, p.dsol);
@@ -200,7 +204,8 @@ export function scenesC(ctx, O) {
         this.banR.setAttribute("width", (X(p.b1) - X(p.b0)).toFixed(1));
         this.banR.setAttribute("height", String(ch));
         /* l'étiquette se place là où aucun pointillé (pK_A, curseurs) ne la traverse : au-dessus de la zone, sinon à sa gauche, sinon à sa droite */
-        const texte = `virage ${fr(p.b0, 1)} – ${fr(p.b1, 1)}`;
+        const frB = (x) => fr(x, Number.isInteger(x) ? 0 : 1);   // « 6 – 7,6 » et « 8,2 – 10 », comme dans les sujets
+        const texte = `virage ${frB(p.b0)} – ${frB(p.b1)}`;
         const larg = 11 * texte.length;
         const traits = [p.pk1, p.pk2, p.ph, p.ph2].filter((v) => v >= 0).map(X);
         const libre = (xa, xb) => xa >= AX0 - 50 && xb <= AX1 + 20 && traits.every((t) => t < xa - 8 || t > xb + 8);

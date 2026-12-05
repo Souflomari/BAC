@@ -37,14 +37,16 @@ export function monterPilote(root) {
     /* ---------- Nombres formatés depuis les outils ---------- */
     const savX = sciH(SAV_LOG.x, 1), savRep = ent(SAV_LOG.rep), savNeg = fr(SAV_LOG.fauxSigne, 0), savExp = ent(SAV_LOG.exp);
     const phHcl = fr(ENIGME.phHcl, 1), phSoude = fr(ENIGME.phSoude, 1), phFl = fr(ENIGME.phFlacon, 1);
-    const zHelB = fr(ENIGME.zoneBas, 1), zHelH = fr(ENIGME.zoneHaut, 1), vers4 = ent(ENIGME.vers), pkaHel = fr(PKA.hel, 1);
-    const zBbtB = fr(INDICATEURS.bbt.zone[0], 1), zBbtH = fr(INDICATEURS.bbt.zone[1], 1);
-    const zPhB = fr(INDICATEURS.phph.zone[0], 1), zPhH = fr(INDICATEURS.phph.zone[1], 1);
+    const zHelB = fr(ENIGME.zoneBas, 1), zHelH = fr(ENIGME.zoneHaut, 1), pkaHel = fr(PKA.hel, 1);
+    /* les bornes citées « comme dans le sujet » s'écrivent comme le sujet les imprime : « 6 – 7,6 » et « 8,2 – 10 » */
+    const frZone = (x) => fr(x, Number.isInteger(x) ? 0 : 1);
+    const zBbtB = frZone(INDICATEURS.bbt.zone[0]), zBbtH = frZone(INDICATEURS.bbt.zone[1]);
+    const zPhB = frZone(INDICATEURS.phph.zone[0]), zPhH = frZone(INDICATEURS.phph.zone[1]);
     const phTr = fr(PH_TRANSFERT, 1);
 
     const Cv = sciH(C0, 1), C1v = sciH(C_TRIO[0], 1), C3v = sciH(C_TRIO[2], 1), fDil = ent(F_DIL);
     const ph2 = fr(PH_TRIO[1], 2), ph3 = fr(PH_TRIO[2], 2);
-    const tau1P = fr(TAU_TRIO[0] * 100, 1), tau2P = fr(TAU_TRIO[1] * 100, 1), tau3P = fr(TAU_TRIO[2] * 100, 1), tau3Prond = fr(TAU_TRIO[2] * 100, 0);
+    const tau1P = fr(TAU_TRIO[0] * 100, 1), tau2P = fr(TAU_TRIO[1] * 100, 1), tau3P = fr(TAU_TRIO[2] * 100, 1);
     const qr2S = sciH(QR_VAL.rep, 2), qr2Fx1 = sciH(QR_VAL.fauxSansCarre, 2), qr2Fx2 = sciH(QR_VAL.fauxInverse, 2), reste96 = fr(QR_VAL.restePct, 0);
     const coefAg = ent(COEF_PILE);
     const qr3S = sciH(MEME_K.rep, 2), qr3Int = sciH(MEME_K.fauxIntact, 2), qr3Sc = sciH(MEME_K.fauxSansCarre, 2);
@@ -80,7 +82,7 @@ export function monterPilote(root) {
     const Ca22 = sciH(S22.Ca, 0), ph22 = fr(S22.pH, 1), h22 = sciH(S22.h, 1), qr22 = sciH(S22.qr, 2), pka22 = fr(S22.pka, 2), pka22Neg = fr(S22.fauxSigne, 2);
     const b22_3 = fr(S22.bareme[0], 2), b22_4 = fr(S22.bareme[1], 1);
 
-    const Cb20 = sciH(S20.Cb, 1), ph20 = fr(S20.pH, 1), ho20 = sciH(S20.ho, 2), h3o20 = sciH(S20.fauxH3o, 2), surPh20 = sciH(S20.fauxSurPh, 2);
+    const Cb20 = `10<sup>${ent(Math.log10(S20.Cb))}</sup>`, ph20 = fr(S20.pH, 1), ho20 = sciH(S20.ho, 2), h3o20 = sciH(S20.fauxH3o, 2), surPh20 = sciH(S20.fauxSurPh, 2);
     const tau20 = sciH(S20.tau, 1), tauH20 = sciH(S20.fauxTauH, 1), tauInv20 = fr(S20.fauxTauInv, 0);
     const qr20 = sciH(S20.qrImp, 2), ka20 = sciH(S20.ka, 1), pka20 = fr(S20.pka, 1), pkaQr20 = fr(S20.fauxPkaQr, 1);
     const b20_2 = fr(S20.bareme[0], 2), b20_3 = fr(S20.bareme[1], 1), b20_4 = fr(S20.bareme[2], 1), b20_5 = fr(S20.bareme[3], 1);
@@ -164,7 +166,7 @@ export function monterPilote(root) {
     const ZO = (o) => BE({ jeu: "zoom", ...o });
     const TR = (o) => BE({ jeu: "trio", ...o });
     const AX = (o) => ({
-      tit: "", sub: "", p7: 0, dsol: 0, couple: "aucun", pk1: -1, pk2: -1, pkv: 1, eq50: 0, dcp: 0,
+      tit: "", sub: "", p7: 0, dsol: 0, couple: "aucun", pk1: -1, pk2: -1, pkv: true, eq50: 0, dcp: 0,
       b0: -1, b1: -1, ph: -1, ph2: -1, rap: 0, dist: 0, pct: 0, sw: 0, ...o,
     });
     const AV = (o) => ({ mode: "conc", cases: 4, fx: -1, tit: "", sub: "", ...o });
@@ -267,7 +269,7 @@ export function monterPilote(root) {
         set: BE({ ind: "hel", pv: ENIGME.phFlacon, ph: 1, teinte: 1, ref: 1, tit: "Deux gouttes d’hélianthine", sub: `bascule observée entre ${zHelB} et ${zHelH}` }),
         text: [
           `La teinte ne change qu’entre ${zHelB} et ${zHelH}, loin de ${ph7}.`,
-          { t: `Une solution acide où l’hélianthine a la teinte de la soude : pourquoi, et pourquoi bascule-t-elle vers ${vers4} plutôt que ${ph7} ?`, fort: true },
+          { t: `Une solution acide où l’hélianthine a la teinte de la soude : pourquoi, et pourquoi bascule-t-elle dans cette zone plutôt qu’autour de ${ph7} ?`, fort: true },
         ],
       },
 
@@ -351,7 +353,7 @@ export function monterPilote(root) {
             [`[Cr³⁺] / (${coefAg}[Ag⁺])`, false, `Coefficient écrit en facteur au lieu d’exposant : ${coefAg} ions Ag⁺ engagés donnent [Ag⁺] × [Ag⁺] × [Ag⁺] = [Ag⁺]<sup>${coefAg}</sup>.`, `Dans Q_r, le nombre stœchiométrique ${coefAg} multiplie-t-il la concentration ou passe-t-il en exposant ?`],
             ["[Cr³⁺] / [Ag⁺]", false, `Coefficient stœchiométrique oublié : l’équation engage ${coefAg} ions Ag⁺(aq), d’où [Ag⁺]<sup>${coefAg}</sup> au dénominateur.`, "Quel est le nombre stœchiométrique devant Ag⁺(aq) dans l’équation ?"],
           ]),
-          apres: { html: "<p>Dans Q_r, le nombre stœchiométrique de chaque espèce dissoute passe en exposant de sa concentration.</p>" },
+          apres: { html: "<p>Dans Q_r, le nombre stœchiométrique de chaque espèce dissoute passe en exposant de sa concentration. Cette équation écrite avec ⇄ sert à écrire Q_r ; l’équation bilan du fonctionnement de la pile, elle, s’écrit avec une seule flèche.</p>" },
         },
       },
 
@@ -361,7 +363,7 @@ export function monterPilote(root) {
         set: TR({ cv: 0, grad: 0, kl: 0, tb: 0, hl: 0, dl: 0, ph3: 0, tit: "Trois flacons d’acide éthanoïque" }),
         text: [
           `Trois flacons du même acide éthanoïque : C_1 = ${C1v}, C_2 = ${Cv} et C_3 = ${C3v} mol·L⁻¹.`,
-          `Au milieu, Q_r,éq = ${qr2S} et τ = ${tau2P} % ; à droite, ${fDil} fois plus dilué, τ monte à ${tau3Prond} %.`,
+          `Au milieu, Q_r,éq = ${qr2S} et τ = ${tau2P} % ; à droite, ${fDil} fois plus dilué, τ monte à ${tau3P} %.`,
           `Dans ce flacon ${fDil} fois plus dilué, Q_r,éq…`,
         ],
         pari: {
@@ -385,10 +387,10 @@ export function monterPilote(root) {
         verifie: {
           ...VF([
             [`${qr3S}`, true, `Oui : (10<sup>−${ph3}</sup>)² / (${C3v} − 10<sup>−${ph3}</sup>) ≈ ${qr3S}.`],
-            [`${qr3Int}`, false, `Acide supposé intact ([AH]_éq pris égal à C_3) : ici ${tau3Prond} % de l’acide a réagi, il faut garder C_3 − 10<sup>−${ph3}</sup> au dénominateur.`, "Que vaut [AH]_éq dans la ligne finale du tableau : C_3, ou C_3 − 10<sup>−pH</sup> ?"],
+            [`${qr3Int}`, false, `Acide supposé intact ([AH]_éq pris égal à C_3) : ici ${tau3P} % de l’acide a réagi, il faut garder C_3 − 10<sup>−${ph3}</sup> au dénominateur.`, "Que vaut [AH]_éq dans la ligne finale du tableau : C_3, ou C_3 − 10<sup>−pH</sup> ?"],
             [`${qr3Sc}`, false, `Carré oublié au numérateur : [A⁻]_éq et [H₃O⁺]_éq valent chacun 10<sup>−${ph3}</sup>, soit (10<sup>−${ph3}</sup>)² en haut.`, "Combien d’ions produits multiplient leurs concentrations au numérateur ?"],
           ]),
-          apres: { html: `<p>${qr2S} et ${qr3S} : le léger écart vient de l’arrondi du pH à deux décimales. Sans arrondi, les trois flacons donnent exactement la même valeur.</p>` },
+          apres: { html: `<p>${qr2S} et ${qr3S} : le léger écart vient de l’arrondi du pH à deux décimales. Sans arrondi, les trois flacons donnent exactement la même valeur : K ≈ ${kaEx}.</p>` },
         },
       },
       {
@@ -402,7 +404,7 @@ export function monterPilote(root) {
           apres: { html: "<p>Pour une équation donnée, K ne dépend que de la température : elle est indépendante des concentrations initiales.</p>" },
           ...BET([
             ["la chauffer", "Oui : chauffer la solution change la température, et K est associée à l’équation de la réaction à une température donnée.", 1],
-            ["attendre plus longtemps", "K supposée grandir avec la durée : une fois l’équilibre atteint, Q_r,éq vaut K et plus rien ne change, aussi longtemps qu’on attende."],
+            ["y ajouter des ions éthanoate", "Concentration d’une espèce modifiée prise pour un changement de K : ajouter des ions éthanoate écarte Q_r de K un instant, puis le système revient à Q_r,éq = K ; la valeur de K, elle, ne bouge pas."],
             ["y ajouter un catalyseur", "Catalyseur supposé déplacer l’équilibre : il accélère autant les deux sens et laisse K inchangé."],
           ]),
         },
@@ -576,7 +578,7 @@ export function monterPilote(root) {
         cle: "comparer-acides", beat: 5, scene: "barres", set: BA({ montrer: 0 }),
         sujet: "comparer des acides de même concentration par leur pK_A",
         text: [
-          `Trois solutions d’acides à la même concentration C = ${Cv} mol·L⁻¹ (tableau du sujet 2021) : HCOOH (pK_A = ${pkaMet}), C₆H₅COOH (${pkaBen}) et C₂H₅COOH (${pkaPro}).`,
+          `Trois solutions d’acides à la même concentration C = ${Cv} mol·L⁻¹ : HCOOH (pK_A = ${pkaMet}), C₆H₅COOH (${pkaBen}) et C₂H₅COOH (${pkaPro}), valeurs du tableau du sujet 2021.`,
           "Laquelle a le pH le plus bas ?",
         ],
         pari: {
@@ -649,19 +651,19 @@ export function monterPilote(root) {
       },
       {
         cle: "egalite", beat: 6, scene: "axe",
-        set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, pkv: 0, eq50: 0, tit: "Le rapport des formes d’un couple" }),
+        set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, pkv: false, eq50: 0, tit: "Le rapport des formes d’un couple" }),
         sujet: "à pH = pK_A, [A⁻]_éq = [AH]_éq",
         text: [
           `Dans une solution contenant le couple CH₃COOH/CH₃COO⁻, les deux formes ont la même concentration : [CH₃COO⁻]_éq = [CH₃COOH]_éq.`,
-          "Que vaut alors le pH ?",
+          "Que vaut alors le pH, par rapport au pK_A de ce couple ?",
         ],
         pari: {
           ...VF([
-            [pkaEth, true, `Oui : [A⁻]_éq / [AH]_éq = 1 et log 1 = 0, donc pH = pK_A = ${pkaEth}.`],
-            [ph7, false, `Neutralité de la solution confondue avec l’égalité des formes du couple : pH = ${ph7} marque [H₃O⁺] = [HO⁻], tandis que [A⁻]_éq = [AH]_éq a lieu à pH = pK_A.`, `pH = ${ph7} marque-t-il l’égalité [A⁻] = [AH], ou l’égalité [H₃O⁺] = [HO⁻] ?`],
-            [fr(PKA.ethan + 1, 1), false, "Valeur de log 1 prise égale à 1 : comme 10⁰ = 1, log 1 vaut 0 et non 1, donc pH = pK_A et non pK_A + 1.", "Que vaut log 1 (l’exposant de 10 qui donne 1) ?"],
+            ["pH = pK_A", true, `Oui : [A⁻]_éq / [AH]_éq = 1 et log 1 = 0, donc pH = pK_A = ${pkaEth}.`],
+            [`pH = ${ph7}`, false, `Neutralité de la solution confondue avec l’égalité des formes du couple : pH = ${ph7} marque [H₃O⁺] = [HO⁻], tandis que [A⁻]_éq = [AH]_éq a lieu à pH = pK_A.`, `pH = ${ph7} marque-t-il l’égalité [A⁻] = [AH], ou l’égalité [H₃O⁺] = [HO⁻] ?`],
+            ["pH = pK_A + 1", false, "Valeur de log 1 prise égale à 1 : comme 10⁰ = 1, log 1 vaut 0 et non 1, donc pH = pK_A et non pK_A + 1.", "Que vaut log 1 (l’exposant de 10 qui donne 1) ?"],
           ]),
-          reveal: [{ p: { eq50: 1, pkv: 1 }, d: 700 }],
+          reveal: [{ p: { eq50: 1, pkv: true }, d: 700 }],
         },
       },
       {
@@ -805,7 +807,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             ["est limitée : ni totale, ni négligeable", true, `Oui : avec K ≈ ${kPr}, les quatre espèces coexistent en proportions comparables à l’équilibre.`],
-            ["est totale : un acide rencontre une base", false, `Toute réaction acide-base supposée totale : seule une grande constante K (en pratique K > ${kGrand}) rend la transformation quasi totale.`, `K ≈ ${kPr} est-il très grand devant 1 ?`],
+            ["est totale : un acide rencontre une base", false, `Toute réaction acide-base supposée totale : seule une grande constante K (en pratique K > ${kGrand}) rend la transformation quasi totale, pour des quantités initiales égales.`, `K ≈ ${kPr} est-il très grand devant 1 ?`],
             ["n’a presque pas lieu : K est inférieur à 1", false, `K < 1 lu comme « rien ne réagit » : pour des quantités égales, √K / (1 + √K) donne τ ≈ ${tauPr} (${tauPrPct} % des réactifs réagissent).`, `Avec √${kPr} = ${racKPr}, que donne √K / (1 + √K) ?`],
           ]),
           apres: { html: `<p>Pour un mélange initial équimolaire, τ = √K / (1 + √K) ≈ ${tauPr} : un tiers des réactifs a réagi.</p>` },
@@ -836,7 +838,7 @@ export function monterPilote(root) {
             [`pK_A1 + pK_A2 = ${melSom}`, false, "Division par 2 oubliée : additionner pH = … et pH = … donne 2 pH à gauche, pas pH.", "Que donne pH + pH dans le membre de gauche ?"],
           ]),
           reveal: [{ p: { ph: MELANGE.rep }, d: 800 }],
-          apres: { html: "<p>Attention : cette relation ne s’applique que si l’acide 1 et la base 2 ont été introduits en quantités égales.</p>" },
+          apres: { html: "<p>Attention : cette relation ne s’applique que si l’acide 1 et la base 2 ont été introduits en quantités égales, sans CH₃COO⁻ ni C₆H₅COOH au départ.</p>" },
         },
       },
 
@@ -869,7 +871,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             ["jaune", true, `Oui : ${phFl} est en dessous de ${zBbtB}, la forme acide du BBT impose donc sa teinte jaune.`],
-            ["bleue", false, `Tous les indicateurs supposés virer au même pH : la zone du BBT (${zBbtB} – ${zBbtH}) est au-dessus de ${phFl}, c’est donc sa forme acide qui l’emporte.`, `Le pH ${phFl} est-il inférieur à ${zBbtB} ou supérieur à ${zBbtH} ?`],
+            ["bleue", false, `Couleurs des deux formes inversées : la zone du BBT (${zBbtB} – ${zBbtH}) est au-dessus de ${phFl}, c’est donc sa forme acide, jaune, qui l’emporte.`, `Le pH ${phFl} est-il inférieur à ${zBbtB} ou supérieur à ${zBbtH} ?`],
             ["intermédiaire", false, `Teinte sensible étendue hors de la zone : on ne voit la teinte intermédiaire qu’entre ${zBbtB} et ${zBbtH}.`, `Le pH ${phFl} appartient-il à l’intervalle [${zBbtB} ; ${zBbtH}] ?`],
           ]),
           reveal: [{ p: { dcp: 1, sw: 1 }, d: 800 }],
@@ -1036,7 +1038,7 @@ export function monterPilote(root) {
           ...VF([
             [`l’acide benzoïque : pK_A = ${pkaBenCalc} < ${pkaEth}`, true, `Oui : −log(${kaBenS}) ≈ ${pkaBenCalc} < ${pkaEth}, l’acide benzoïque a le plus petit pK_A.`],
             [`l’acide éthanoïque : ${pkaEth} > ${kaBenS}`, false, "Un K_A et un pK_A comparés directement sans conversion : il faut d’abord exprimer les deux couples avec la même grandeur.", "Peut-on comparer directement K_A et pK_A sans calculer −log K_A ?"],
-            ["l’acide éthanoïque : son pK_A est plus grand", false, "Échelle des pK_A lue à l’envers : l’acide le plus fort a le plus grand K_A, donc le plus petit pK_A.", "L’acide le plus fort a-t-il le plus grand pK_A ou le plus petit pK_A ?"],
+            ["les deux acides : même concentration C, même pH", false, "Force et concentration confondues : à même concentration C, deux acides de pK_A différents n’ont pas le même τ ni le même pH.", "Deux acides de pK_A différents, à même C, ont-ils le même avancement final ?"],
           ]),
           reveal: [{ p: { rv: 1 }, d: 1200 }],
         },
@@ -1109,7 +1111,7 @@ export function monterPilote(root) {
       },
       quotient: {
         t: "quotient de réaction",
-        d: "Grandeur sans unité, notée <i>Q</i><sub>r</sub>, associée à l’équation d’une réaction dans un état donné du système : produit des concentrations des produits sur celui des réactifs (en mol·L<sup>−1</sup>). À l’équilibre, on l’écrit <i>Q</i><sub>r,éq</sub>.",
+        d: "Grandeur sans unité, notée <i>Q</i><sub>r</sub>, associée à l’équation d’une réaction dans un état donné du système : produit des concentrations des produits, chacune élevée à la puissance de son coefficient stœchiométrique, sur celui des réactifs (en mol·L<sup>−1</sup>) ; ni le solvant ni les solides n’y figurent. À l’équilibre, on l’écrit <i>Q</i><sub>r,éq</sub>.",
       },
       constante: {
         t: "constante d’équilibre",

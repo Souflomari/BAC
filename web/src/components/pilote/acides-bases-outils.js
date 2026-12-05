@@ -131,7 +131,6 @@ export const ENIGME = {
   phMax: 6.0,
   zoneBas: INDICATEURS.hel.zone[0],
   zoneHaut: INDICATEURS.hel.zone[1],
-  vers: 4,
   exBas: 2.2,                                               // choix d'auteur : valeurs du bouton « Montre-moi un exemple »
   exHaut: 5.2,
 };
@@ -251,7 +250,7 @@ HO_PH.fauxPoh = -Math.log10(HO_PH.ho);                      // 2,70
 HO_PH.fauxPlus = PKE - Math.log10(HO_PH.ho);                // 16,70
 
 /* ---------- Partie 5 : La constante d'acidité ---------- */
-export const KA_NOM = { ka: 1.6e-5, phC3: 3.4 };
+export const KA_NOM = { ka: KA_CACHE, phC3: PH_TRIO[1] };       // la constante cachée (1,62 × 10⁻⁵), pas une valeur retapée
 KA_NOM.rep = -Math.log10(KA_NOM.ka);                        // 4,80
 KA_NOM.fauxSigne = Math.log10(KA_NOM.ka);                   // −4,80
 KA_NOM.fauxExp = 5.0;
@@ -264,7 +263,7 @@ export const COMP_ACIDES = [
   { id: "propan", formule: "C_{2}H_{5}COOH", nom: "acide propanoïque", pka: PKA.propan },
 ].map((a) => {
   const pH = phAff(C0, a.pka, 2);
-  return { ...a, C: C0, pH, tau: tauReel(C0, a.pka) };
+  return { ...a, C: C0, pH, tau: tauDePh(C0, pH) };            // τ calculé depuis le pH affiché, comme à `trio`
 });
 
 export const S21 = { Ca: 0.10, pH: 2.88, tauPct: 1.32, tau: 0.0132, qrImp: 1.77e-5, bareme: [0.75, 0.5] };
@@ -284,9 +283,9 @@ export const DOM_BORNES = { bas: 4.5, haut: 5.1, exBas: 3.6, exHaut: 6.0 };
 export const DIST_1 = { pka: PKA.ethan, pH: 5.8, ecart: 1 };
 DIST_1.part = partBase(DIST_1.pH, DIST_1.pka) * 100;        // 90,9 % ≈ 91 %
 DIST_1.fauxTout = 100;
-DIST_1.fauxLin = 60;
-DIST_1.num = 10;
-DIST_1.den = 11;
+DIST_1.fauxLin = Math.round(DEMI_PCT + 10 * (DIST_1.pH - DIST_1.pka));   // 60 : variation supposée linéaire (10 points par unité)
+DIST_1.num = Math.round(10 ** (DIST_1.pH - DIST_1.pka));                  // 10
+DIST_1.den = DIST_1.num + 1;                                              // 11
 
 export const CROIS = { pka: PKA.metha, fauxNeutre: 7.0, faux99: 5.8 };
 
@@ -294,8 +293,8 @@ export const PREDOM_DIST = { pka: PKA.ethan, ph1: 4.9, ph2: 7.8 };
 PREDOM_DIST.p1 = partBase(PREDOM_DIST.ph1, PREDOM_DIST.pka) * 100; // 55,7 % ≈ 56 %
 PREDOM_DIST.p2 = partBase(PREDOM_DIST.ph2, PREDOM_DIST.pka) * 100; // 99,9 %
 PREDOM_DIST.fauxTout = 100;
-PREDOM_DIST.fauxLin1 = 51;
-PREDOM_DIST.fauxLin2 = 80;
+PREDOM_DIST.fauxLin1 = Math.round(DEMI_PCT + 10 * (PREDOM_DIST.ph1 - PREDOM_DIST.pka));   // 51
+PREDOM_DIST.fauxLin2 = Math.round(DEMI_PCT + 10 * (PREDOM_DIST.ph2 - PREDOM_DIST.pka));   // 80
 
 /* ---------- Partie 7 : Deux couples face à face ---------- */
 export const C12 = { pka1: PKA.ethan, pka2: PKA.nh4, n: 1.0e-3, bareme: [0.5, 1, 1] };

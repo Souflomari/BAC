@@ -14,6 +14,9 @@ import {
   S22, S20, COPIE_22, COPIE_22_EQ, COPIE_20, COPIE_20_EQ, fr, sciF,
 } from "./acides-bases-outils";
 
+/** Une puissance de 10 écrite comme dans les sujets : 10^{−2}, 10^{−14} */
+const pw10 = (x) => `10^{${fr(Math.round(Math.log10(x)), 0)}}`;
+
 export function scenesD(ctx, O, QUIZ) {
   const { E, clamp, show, scene } = ctx;
   const { setFx, titre, lab } = O;
@@ -157,7 +160,7 @@ export function scenesD(ctx, O, QUIZ) {
       /* Vue copie sujet 2020 */
       this.g20 = E("g", {}, g);
       E("rect", { x: 50, y: 116, width: 900, height: 154, rx: 6, class: "nofill k-dim", "stroke-width": 2 }, this.g20);
-      lab(this.g20, 74, 150, `*C*_{b} = ${sciF(S20.Cb, 0)} mol·L^{−1}   ·   pH = ${fr(S20.pH, 1)}   ·   *K*_{e} = ${sciF(KE, 0)}`, "ab-l s-ink", "start", 23);
+      lab(this.g20, 74, 150, `*C*_{b} = ${pw10(S20.Cb)} mol·L^{−1}   ·   pH = ${fr(S20.pH, 1)}   ·   *K*_{e} = ${pw10(KE)}`, "ab-l s-ink", "start", 23);
       lab(this.g20, 74, 184, COPIE_20_EQ, "ab-l s-ink", "start", 23);
       lab(this.g20, 74, 219, `2.2  Calculer [HO^{−}]_{éq} (${fr(S20.bareme[0], 2)} pt)   ·   2.3  Calculer *τ* (${fr(S20.bareme[1], 1)} pt)`, "ab-l s-ink", "start", 23);
       this.q20Suite = lab(this.g20, 74, 252, `2.4  *Q*_{r,éq} = ${sciF(S20.qrImp, 2)} (${fr(S20.bareme[2], 1)} pt)  ·  2.5  p*K*_{A}(NH_{4}^{+}/NH_{3}) (${fr(S20.bareme[3], 1)} pt)`, "ab-l s-ink", "start", 22);
