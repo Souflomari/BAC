@@ -281,7 +281,7 @@ const STEPS = [
     ["les quatre", `Tu avais vu juste : deux gamètes ont un 21 de trop, deux autres n’en ont aucun. Une erreur à la division I touche les quatre gamètes.`],
     ["deux", "Il n’y en a pas deux seulement. La cellule qui a reçu les deux 21 donne deux gamètes n + 1 ; l’autre, vide, donne deux gamètes n − 1 : les quatre sont anormaux."],
     ["un seul", "Une erreur ne touche pas un seul gamète. À la division I, ce sont deux cellules entières qui sont anormales, donc les quatre gamètes."]]) } },
-{ cle: "origine-t21", beat: 8, scene: "nd", sujet: "l’origine d’un chromosome en trop",
+{ cle: "origine-t21", beat: 8, scene: "caryotype", sujet: "l’origine d’un chromosome en trop",
   set: KA({ tri: 1, sx: "XY", t21: 1, num: 1, cnt: 1, tit: "Le caryotype d’un enfant atteint de trisomie 21" }),
   text: ["Le plus souvent, les parents d’un enfant atteint de trisomie 21 n’ont eux-mêmes aucune anomalie chromosomique.", { t: "D’où vient le chromosome 21 en plus ?", fort: true }],
   verifie: { reveal: [{ p: { orig: 1, hl: 21 }, d: 900 }], apres: { html: "Deux des trois chromosomes 21 ont la même couleur : ils viennent du même parent, dont un gamète en avait deux." }, ...VF([
@@ -332,7 +332,7 @@ const STEPS = [
   set: KA({ tri: 1, sx: "XY", t21: 1, num: 1, cnt: 1, tit: "Le caryotype d’un fœtus", src: "cellules fœtales, prélevées par amniocentèse" }),
   text: ["Le programme demande d’exprimer son opinion sur le diagnostic prénatal, à partir de données.", { t: "Quelle réponse est construite comme il faut ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "<b>Trois temps :</b> une position, une donnée du document qui l’appuie, une limite. La leçon ne prend aucune position à ta place." }, ...VF([
-    [`« Je suis favorable au diagnostic prénatal : le caryotype du fœtus compte ${K_21.total} chromosomes au lieu de ${N_HOMME}. Mais il ne soigne pas cette anomalie : la décision revient aux parents. »`, true, `Oui : une position, une donnée du document (${K_21.total} chromosomes au caryotype), puis une limite (le diagnostic ne soigne pas).`],
+    [`« Je suis favorable au diagnostic prénatal : le caryotype du fœtus révèle une anomalie du nombre de chromosomes. Mais il ne la soigne pas : la décision revient aux parents. »`, true, `Oui : une position, une donnée du document (2n = ${K_21.total} au caryotype du fœtus), puis une limite (le diagnostic ne soigne pas).`],
     ["« Le diagnostic prénatal est un ensemble de techniques, dont l’amniocentèse, qui prélèvent des cellules du fœtus pour en faire le caryotype et repérer des anomalies. »", false, "Tu as récité le cours. Une opinion demande une position : définir et décrire les techniques ne répond pas à la consigne.", "La consigne demande-t-elle de définir, ou de se positionner ?"],
     ["« Je suis favorable au diagnostic prénatal : savoir est toujours préférable, et chacun a le droit de connaître l’avenir de son enfant, quoi qu’il arrive. »", false, "Tu as donné un avis sans données. L’opinion doit s’appuyer sur le document : une position nette seule ne suffit pas.", "Sur quoi la consigne demande-t-elle de s’appuyer ?"]]) } },
 

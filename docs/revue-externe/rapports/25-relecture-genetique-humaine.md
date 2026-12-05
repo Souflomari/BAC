@@ -122,3 +122,37 @@ Non vérifié par le relecteur :
 - les exercices, sauf la lecture du code de « Le risque pour un enfant » ;
 - le thème clair au téléphone, les largeurs 900 et 1024 px ;
 - la lecture vocale ; la reprise (localStorage) ; l'étape `fin` au-delà de sa capture d'entrée.
+
+## Vérification, tour 1
+
+Relecture du commit ea8867f, corrigée sur la branche `lecon/genetique-humaine`.
+
+**Bloquant**
+- `opinion` : corrigé. La scène montre maintenant un caryotype de trisomie 21 rangé et compté (2n = 47), sous le titre
+  « Le caryotype d’un fœtus » ; l’option juste (« révèle une anomalie du nombre de chromosomes ») s’appuie sur une
+  donnée lisible à l’écran. Une version chiffrée de l’option a été essayée puis écartée : le contrôle de fuites
+  signale une bonne réponse seule chiffrée.
+
+**À corriger**
+- `dominant-homozygote` : corrigé. Les génotypes de II₂, II₃ et III₁ sont posés à côté des symboles (`gtCote`, nouvelle
+  donnée de famille), plus rien ne touche le cadre, le trait de fratrie ou la légende, à 1280 et à 390. La ligne de
+  copie conclut sur le génotype (« son fils III₁, malade, est donc D//d »).
+- `origine-t21` : corrigé. La question est posée sur le caryotype de trisomie 21 (plus de scène « méiose ») ; l’option
+  juste ne reprend plus « d’un parent au caryotype normal ». La révélation colore l’origine des chromosomes (deux 21 de
+  la même couleur). Perdu : la révélation animée de la méiose, qui n’existe plus dans cette étape.
+- `translocation`, figure : corrigé. Paire 5 en accent, paire 11 en encre (plus de gris estompé), deux segments de même
+  longueur, plus courts qu’un bras, légende « rouge : venu du 5 · noir : venu du 11 ».
+- `garrod` au téléphone : corrigé. « N//n » à gauche de I₁ (plus de contact avec le sous-titre), arbre descendu et
+  soulignements dégagés des traits de fratrie.
+
+**À discuter, traités**
+- `translocation`, question : la figure est affichée avant la question (sans le compte, pour ne pas contredire le leurre).
+- `dominant-homozygote`, leurre 1 : remplacé par « d//d : il a reçu d de sa mère et d de son père ».
+- `difficultes`, leurre 2 : « les gènes de l’Homme sont sur les chromosomes sexuels : seul un arbre les suit ».
+- `turner` : titre « La fécondation » et note « Une seule paire est dessinée » pendant la fécondation.
+- `caryotype-lire` : cadre de mise en valeur plus haut de 10, largeur 92 pour XXY.
+- `victoria`, `retour-victoria` : les trois fils sont étiquetés « fils ».
+
+**À discuter, non traités** : `rappel`, `bac-p1`, `bac-p1-qcm`, `bac-p1-vf` (moitié gauche vide : décision de mise en
+page, aucune réponse lisible) ; `independance`, `dpn`, `couple-decisif`, `bac-doc`, `echiquier-x` (pas une réponse lisible
+avant sa question).
