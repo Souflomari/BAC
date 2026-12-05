@@ -200,7 +200,7 @@ export const EXERCICES = [
   /* 3 : un courant triangulaire : des créneaux, et L */
   {
     id: "rl-triangle",
-    titre: "Un courant triangulaire : la tension en créneaux et L",
+    titre: "Un courant triangulaire dans une bobine : L et la tension u",
     niveau: 2,
     capacites: CAPR("1.3.2.4", "1.3.2.2"),
     erreurs: ["durée laissée en ms", "Δi pris égal à I_m", "Δt oublié", "rapport inversé", "u triangle comme i", "u lue comme la moyenne de i"],
