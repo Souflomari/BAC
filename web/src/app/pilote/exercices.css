@@ -38,6 +38,9 @@
 .exos-enonce p { margin: 0 0 8px; }
 .exos-figure { margin: 0 0 18px; }
 .exos-figure svg { width: 100%; height: auto; max-height: 320px; }
+/* une rangée de petites figures (trois schémas, trois courbes) : côte à côte quand la place existe, l'une sous l'autre au téléphone */
+.exos-figure .exos-rang { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.exos-figure .exos-rang > svg { flex: 1 1 200px; width: auto; min-width: 0; max-width: 22.5rem; }
 .exos-texte { font-size: 1.0625rem; line-height: 1.55; }
 .exos-petit { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; }
 .exos-niveau { color: var(--color-text-secondary); font-size: 0.875rem; }
