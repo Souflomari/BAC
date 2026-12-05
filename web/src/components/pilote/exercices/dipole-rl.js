@@ -73,6 +73,12 @@ function pas(max) {
   for (const m of [1, 2, 5, 10]) if (max / (m * 10 ** e) <= 8) return m * 10 ** e;
   return 10 ** (e + 1);
 }
+/** une valeur arrondie à n chiffres significatifs : ce que l'énoncé affiche, et donc ce que l'élève utilise */
+const sig = (x, n = 3) => Number(x.toPrecision(n));
+/** les graduations 0, d, 2d, … jusqu'à max */
+const grad = (max, d) => Array.from({ length: Math.floor(max / d + 1e-9) + 1 }, (_, k) => Number((k * d).toPrecision(6)));
+/** un tirage où la constante de temps tombe sur une graduation de l'axe des temps est rejeté : la forme de la figure donnerait la réponse */
+const surGraduation = (tau) => { const q = tau / pas(6 * tau); return Math.abs(q - Math.round(q)) < 0.15; };
 /** un repère : axes gradués (l'axe horizontal passe par y = 0), des courbes (listes de points) et des points */
 function figure({ x1, y0 = 0, y1, xs, ys, xn, yn, courbes, droites = [], points = [], etiq = [], aria }) {
   const L = 84, R = 600, T = 26, B = 262, X = (x) => L + ((R - L) * x) / x1, Y = (y) => B - ((B - T) * (y - y0)) / (y1 - y0), Z = Y(0);
@@ -94,6 +100,14 @@ function figureOscillo({ hNe, divTau }) {
   for (let i = 0; i <= 10; i++) g += `<line x1="${f1(L + i * dx)}" x2="${f1(L + i * dx)}" y1="${T}" y2="${T + H}" stroke="${gris}" stroke-width="${i % 5 ? 0.6 : 1.2}"/>`;
   for (let j = 0; j <= 8; j++) g += `<line x1="${L}" x2="${L + W}" y1="${f1(T + j * dy)}" y2="${f1(T + j * dy)}" stroke="${gris}" stroke-width="${j % 4 ? 0.6 : 1.2}"/>`;
   const X = (d) => L + d * dx, Y = (v) => T + H - v * dy;
+  // cinq sous-graduations par division : sur les axes centraux et sur la ligne du bas (le zéro de Y₁)
+  for (let k = 0; k < 50; k++) {
+    if (k % 5 === 0) continue;
+    const xk = L + (k * dx) / 5, yk = T + (k * dy) / 5;
+    g += `<line x1="${f1(xk)}" x2="${f1(xk)}" y1="${f1(T + 4 * dy - 4)}" y2="${f1(T + 4 * dy + 4)}" stroke="${gris}" stroke-width="0.8"/>`;
+    g += `<line x1="${f1(xk)}" x2="${f1(xk)}" y1="${f1(T + H - 4)}" y2="${f1(T + H)}" stroke="${gris}" stroke-width="0.8"/>`;
+    if (k < 40) g += `<line x1="${f1(L + 5 * dx - 4)}" x2="${f1(L + 5 * dx + 4)}" y1="${f1(yk)}" y2="${f1(yk)}" stroke="${gris}" stroke-width="0.8"/>`;
+  }
   let d = "";
   for (let i = 0; i <= 100; i++) { const x = (10 * i) / 100; d += `${i ? "L" : "M"}${f1(X(x))} ${f1(Y(hNe * (1 - Math.exp(-x / divTau))))}`; }
   g += `<path d="${d}" fill="none" stroke="${encre}" stroke-width="2.5"/>`;
@@ -109,10 +123,10 @@ export const EXERCICES = [
   /* 1 : les unités : henrys, ohms, τ = L/(R + r) et I₀ */
   {
     id: "rl-unites",
-    titre: "Les unités : mH, ohms, τ = L/(R + r) et I₀",
+    titre: "Les unités : mH, ohms, τ et I₀",
     niveau: 1,
     capacites: CAPR("1.3.2.3", "1.3.2.9", "1.3.2.10"),
-    erreurs: ["r oubliée dans τ", "R/L : τ inversé", "préfixe non converti", "µ et m confondus"],
+    erreurs: ["r oubliée dans τ", "r oubliée dans I₀", "R/L : τ inversé", "préfixe non converti", "µ et m confondus"],
     gen(h) {
       const T = tire(() => ({ Lm: h.pick(Lsmall), R: Rserie(h), r: h.pick([2, 5, 10, 15, 20, 30]), E: h.pick([3, 6, 9, 12, 24]) }), (t) => {
         const Rt = t.R + t.r, tau = (t.Lm * 1e-3) / Rt;
@@ -127,7 +141,7 @@ export const EXERCICES = [
           { type: "nombre", q: `Calcule la constante de temps $\\tau$ du circuit, en ${tu}.`, reponse: tv, tol, unite: tu, indice: "$\\tau = \\dfrac{L}{R + r}$ : convertis $L$ en henrys avant de diviser, et n’oublie pas $r$.",
             pieges: pieges(tv, tol, [{ v: L / T.R / UT[tu], fb: "Tu as oublié $r$. La résistance totale du circuit est $R + r$ : $\\tau = L/(R + r)$.", erreur: "r oubliée dans τ" }, { v: Rt / L, fb: "Tu as calculé $(R + r)/L$, qui est en s⁻¹. La constante de temps est l’inverse : $L/(R + r)$, en secondes.", erreur: "R/L : τ inversé" }, { v: T.Lm / Rt / UT[tu], fb: "Tu as laissé $L$ en mH. Convertis $L$ en henrys avant de diviser.", erreur: "préfixe non converti" }]) },
           { type: "nombre", q: "Calcule l’intensité $I_0$ en régime permanent, en mA.", reponse: I0, tol, unite: "mA", indice: "En courant constant, la bobine se comporte comme un conducteur ohmique de résistance $r$ : $I_0 = E/(R + r)$.",
-            pieges: pieges(I0, tol, [{ v: (T.E / T.R) * 1e3, fb: "Tu as oublié $r$. En régime permanent, la bobine n’est plus que sa résistance $r$, en série avec $R$.", erreur: "r oubliée dans τ" }, { v: T.E / Rt, fb: "Cette valeur est en ampères : l’énoncé demande des mA.", erreur: "préfixe non converti" }]) },
+            pieges: pieges(I0, tol, [{ v: (T.E / T.R) * 1e3, fb: "Tu as oublié $r$. En régime permanent, la bobine n’est plus que sa résistance $r$, en série avec $R$.", erreur: "r oubliée dans I₀" }, { v: T.E / Rt, fb: "Cette valeur est en ampères : l’énoncé demande des mA.", erreur: "préfixe non converti" }]) },
         ],
         correction: [
           { tex: `L = ${num(T.Lm, 3)}\\ \\text{mH} = ${num(L, 3)}\\ \\text{H}`, r: "On remplace le préfixe par sa puissance de dix." },
@@ -151,7 +165,8 @@ export const EXERCICES = [
         return (t.monte || t.i1 > t.di + 0.04) && t.r * t.i1 >= 0.08 * lp && t.r * t.i1 <= 0.8 * lp && !prox(t.L * t.i1, lp, 0.05);
       });
       const sg = T.monte ? 1 : -1, ia = T.i1, ib = T.i1 + sg * T.di, p = (sg * T.di) / (T.dt * 1e-3), tol = { rel: 0.02 };
-      const iDebut = ia, uRamp = T.r * iDebut + T.L * p, uPal = T.r * ib, saut = T.L * Math.abs(p);
+      const uRamp = T.r * ia + T.L * p, uFin = T.r * ib + T.L * p, uPal = T.r * ib, saut = T.L * Math.abs(p);
+      const pTex = p < 0 ? `\\left(${num(p, 3)}\\right)` : num(p, 3);
       const pts = [[0, ia], [T.dt, ib], [2 * T.dt, ib]];
       const figure_ = figure({ x1: 2 * T.dt, y0: 0, y1: Math.max(ia, ib) * 1.15, xs: [0, T.dt, 2 * T.dt], ys: [0, ia, ib].filter((v, k, a) => a.indexOf(v) === k), xn: "t (ms)", yn: "i (A)", courbes: [pts], aria: "Le courant i en fonction du temps : une rampe, puis un palier" });
       return {
@@ -163,13 +178,13 @@ export const EXERCICES = [
           { type: "nombre", q: `Calcule la tension $u$ une fois le courant constant, $i = ${num(ib, 3)}\\ \\text{A}$, en V.`, reponse: uPal, tol, unite: "V", indice: "Quand $i$ est constant, $\\mathrm{d}i/\\mathrm{d}t = 0$ : que reste-t-il dans $u = r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t$ ?",
             pieges: pieges(uPal, tol, [{ v: 0, fb: "Tu as oublié $r\\,i$. En courant constant, il reste $u = r\\,i$ : la bobine se comporte comme un conducteur ohmique de résistance $r$.", erreur: "r·i oublié" }, { v: T.L * ib, fb: "Tu as multiplié $L$ par $i$. $L$ multiplie $\\mathrm{d}i/\\mathrm{d}t$, qui est nul ici.", erreur: "L·i au lieu de L·di/dt" }]) },
           { type: "qcm", q: "À la fin de la rampe, quand $i$ devient constant, la tension $u$…", options: h.melange([
-            { t: `saute de $${num(saut, 3)}\\ \\text{V}$`, ok: true },
-            { t: `reste à $${num(uRamp, 3)}\\ \\text{V}$ : elle est continue`, fb: "Tu as fait de $u$ une grandeur continue. C’est $i$ qui l’est : $u$ peut sauter, car $L\\,\\mathrm{d}i/\\mathrm{d}t$ passe d’une valeur non nulle à 0.", erreur: "u continue" },
+            { t: `saute de $${num(saut, 3)}\\ \\text{V}$ : $L\\,\\mathrm{d}i/\\mathrm{d}t$ passe à 0`, ok: true },
+            { t: `reste à $${num(uFin, 3)}\\ \\text{V}$ : elle est continue`, fb: "Tu as fait de $u$ une grandeur continue. C’est $i$ qui l’est : $u$ peut sauter, car $L\\,\\mathrm{d}i/\\mathrm{d}t$ passe d’une valeur non nulle à 0.", erreur: "u continue" },
             { t: "tombe à $0\\ \\text{V}$ : plus de variation", fb: `Tu as oublié $r\\,i$. En courant constant, il reste $u = r\\,i = ${num(uPal, 3)}\\ \\text{V}$ : $u$ ne s’annule pas.`, erreur: "r·i oublié" }]) },
         ],
         correction: [
           { tex: `\\dfrac{\\mathrm{d}i}{\\mathrm{d}t} = \\dfrac{${num(ib - ia, 3)}}{${num(T.dt * 1e-3, 3)}} = ${num(p, 3)}\\ \\text{A·s}^{-1}`, r: "La pente de $i$ sur la rampe, avec la durée en secondes." },
-          { tex: `u = r\\,i + L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t} = ${num(T.r, 3)} \\times ${num(ia, 3)} + ${num(T.L, 3)} \\times ${num(p, 3)} = ${num(uRamp, 3)}\\ \\text{V}`, r: "Sur la rampe, les deux termes comptent." },
+          { tex: `u = r\\,i + L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t} = ${num(T.r, 3)} \\times ${num(ia, 3)} + ${num(T.L, 3)} \\times ${pTex} = ${num(uRamp, 3)}\\ \\text{V}`, r: "Sur la rampe, les deux termes comptent." },
           { tex: `u = r\\,i = ${num(T.r, 3)} \\times ${num(ib, 3)} = ${num(uPal, 3)}\\ \\text{V}`, r: "Sur le palier, il ne reste que $r\\,i$." },
         ],
       };
@@ -189,11 +204,10 @@ export const EXERCICES = [
         return ur / u >= 0.05 && ur / u <= 0.3 && !prox(t.L, 1 / pente, 0.1) && !memeChiffre(u, t.im);
       });
       const di = 2 * T.im * 1e-3, pente = di / (T.dm * 1e-3), u0 = T.L * pente, ur = T.r * T.im * 1e-3, ubout = u0 + ur, tol = { rel: 0.03 };
-      const uF = (t) => { const p = ((t % (2 * T.dm)) + 2 * T.dm) % (2 * T.dm), mont = p < T.dm, i = (mont ? -T.im + (2 * T.im * p) / T.dm : T.im - (2 * T.im * (p - T.dm)) / T.dm) * 1e-3; return T.r * i + T.L * (mont ? pente : -pente); };
-      const umax = Math.ceil((ubout * 1.15) / pas(ubout)) * pas(ubout);
-      const fig = figure({ x1: 4 * T.dm, y0: -umax, y1: umax, xs: [0, T.dm, 2 * T.dm, 3 * T.dm, 4 * T.dm], ys: [-u0, 0, u0].map((v) => Number(v.toPrecision(3))), xn: "t (ms)", yn: "u (V)", courbes: [echant(uF, 0, 4 * T.dm, 200)], points: [[T.dm / 2, uF(T.dm / 2)]], aria: "La tension aux bornes de la bobine : des créneaux" });
+      const iF = (t) => { const p = ((t % (2 * T.dm)) + 2 * T.dm) % (2 * T.dm); return p < T.dm ? -T.im + (2 * T.im * p) / T.dm : T.im - (2 * T.im * (p - T.dm)) / T.dm; };
+      const fig = figure({ x1: 4 * T.dm, y0: -T.im * 1.2, y1: T.im * 1.2, xs: [0, T.dm, 2 * T.dm, 3 * T.dm, 4 * T.dm], ys: [-T.im, 0, T.im], xn: "t (ms)", yn: "i (mA)", courbes: [echant(iF, 0, 4 * T.dm, 200)], points: [[T.dm / 2, 0]], aria: "Le courant triangulaire i en fonction du temps" });
       return {
-        enonce: `<p>Un générateur impose à une bobine de résistance $r = ${num(T.r, 3)}\\ \\Omega$ un courant triangulaire, qui varie de $-${num(T.im, 3)}\\ \\text{mA}$ à $+${num(T.im, 3)}\\ \\text{mA}$ en $${num(T.dm, 3)}\\ \\text{ms}$, puis revient. La figure montre la tension $u$ à ses bornes. Là où $i = 0$ (point repéré sur la figure), $r\\,i$ est nul et on lit $u = ${num(u0, 3)}\\ \\text{V}$.</p>`,
+        enonce: `<p>Un générateur impose à une bobine de résistance $r = ${num(T.r, 3)}\\ \\Omega$ un courant triangulaire, qui varie de $-${num(T.im, 3)}\\ \\text{mA}$ à $+${num(T.im, 3)}\\ \\text{mA}$ en $${num(T.dm, 3)}\\ \\text{ms}$, puis revient. La figure montre ce courant $i(t)$. Un voltmètre, branché aux bornes de la bobine là où $i = 0$ (point repéré sur la figure), où $r\\,i$ est nul, indique $u = ${num(u0, 3)}\\ \\text{V}$.</p>`,
         figure: fig,
         questions: [
           { type: "nombre", q: "Calcule la pente $\\mathrm{d}i/\\mathrm{d}t$ de $i$ sur une rampe montante, en A·s⁻¹.", reponse: pente, tol, unite: "A·s⁻¹", indice: "La variation de $i$ est de $-I_m$ à $+I_m$ ; la durée de la rampe est donnée en ms.",
@@ -219,31 +233,34 @@ export const EXERCICES = [
     titre: "La résistance r de la bobine, en régime permanent",
     niveau: 2,
     capacites: CAPR("1.3.2.4", "1.3.2.7"),
-    erreurs: ["r = E/I₀", "r = 0 en régime permanent", "I₀/u au lieu de u/I₀", "R oubliée"],
+    erreurs: ["r = E/I₀", "r = 0 en régime permanent", "I₀/u au lieu de u/I₀", "R ajoutée au lieu d’être retranchée", "u_L(∞) = E (valeur de t = 0⁺)"],
     gen(h) {
       const formeA = h.int(0, 1) === 0;
-      const T = tire(() => ({ R: Rserie(h), r: h.pick([4, 5, 8, 10, 12, 15, 20, 30]), E: h.pick([3, 6, 9, 12, 24]) }), (t) => { const Rt = t.R + t.r; return t.r / Rt >= 0.06 && !memeChiffre(t.E, (t.E / Rt) * 1e3) && (t.E / Rt) * 1e3 >= 5; });
-      const Rt = T.R + T.r, I0 = T.E / Rt, ul = T.r * I0, tol = { rel: 0.03 };
+      // r doit peser au moins 20 % de R + r : la soustraction E/I₀ − R n'amplifie alors l'arrondi de I₀ que d'un facteur 5 au plus
+      const T = tire(() => ({ R: Rserie(h), r: h.pick([4, 5, 8, 10, 12, 15, 20, 30]), E: h.pick([3, 6, 9, 12, 24]) }), (t) => { const Rt = t.R + t.r; return t.r / Rt >= 0.2 && !memeChiffre(t.E, (t.E / Rt) * 1e3) && (t.E / Rt) * 1e3 >= 5; });
+      // la réponse attendue se calcule sur les nombres AFFICHÉS : I₀ et u_L arrondis à 3 chiffres, comme dans l'énoncé
+      const Rt = T.R + T.r, I0mA = sig((T.E / Rt) * 1e3), I0 = I0mA * 1e-3, ulAff = sig(T.r * (T.E / Rt)), tol = { rel: 0.03 };
+      const rA = ulAff / I0, rB = T.E / I0 - T.R, rep_ = formeA ? rA : rB;
       const qs = [];
       if (formeA) {
-        qs.push({ type: "nombre", q: "Détermine la résistance $r$ de la bobine, en Ω.", reponse: T.r, tol, unite: "Ω", indice: "En régime permanent, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $u_L = r\\,I_0$.",
-          pieges: pieges(T.r, tol, [{ v: T.E / I0, fb: "Tu as divisé $E$ par $I_0$ : cela donne $R + r$. Pour $r$ seule, divise $u_L$ par $I_0$.", erreur: "r = E/I₀" }, { v: 0, fb: "Tu as cru qu’une bobine en courant constant n’a pas de tension. $u_L = r\\,I_0$ ne s’annule pas.", erreur: "r = 0 en régime permanent" }, { v: I0 / ul, fb: "Tu as divisé $I_0$ par $u_L$. Une résistance est une tension divisée par un courant : $r = u_L/I_0$.", erreur: "I₀/u au lieu de u/I₀" }]) });
+        qs.push({ type: "nombre", q: "Détermine la résistance $r$ de la bobine, en Ω.", reponse: rep_, tol, unite: "Ω", indice: "En régime permanent, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $u_L = r\\,I_0$.",
+          pieges: pieges(rep_, tol, [{ v: T.E / I0, fb: "Tu as divisé $E$ par $I_0$ : cela donne $R + r$. Pour $r$ seule, divise $u_L$ par $I_0$.", erreur: "r = E/I₀" }, { v: 0, fb: "Tu as cru qu’une bobine en courant constant n’a pas de tension. $u_L = r\\,I_0$ ne s’annule pas.", erreur: "r = 0 en régime permanent" }, { v: I0 / ulAff, fb: "Tu as divisé $I_0$ par $u_L$. Une résistance est une tension divisée par un courant : $r = u_L/I_0$.", erreur: "I₀/u au lieu de u/I₀" }]) });
       } else {
-        qs.push({ type: "nombre", q: "Détermine la résistance $r$ de la bobine, en Ω.", reponse: T.r, tol, unite: "Ω", indice: "En régime permanent, $E = (R + r)\\,I_0$ : $r = E/I_0 - R$.",
-          pieges: pieges(T.r, tol, [{ v: T.E / I0, fb: "Tu as divisé $E$ par $I_0$ : cela donne $R + r$. Il reste à retrancher $R$.", erreur: "r = E/I₀" }, { v: 0, fb: "Tu as pris la bobine pour un fil sans résistance. $E/I_0$ vaut $R + r$ : il reste $r$ après avoir retranché $R$.", erreur: "r = 0 en régime permanent" }, { v: T.E / I0 + T.R, fb: "Tu as ajouté $R$ au lieu de la retrancher : $E/I_0 = R + r$, donc $r = E/I_0 - R$.", erreur: "R oubliée" }]) });
+        qs.push({ type: "nombre", q: "Détermine la résistance $r$ de la bobine, en Ω.", reponse: rep_, tol, unite: "Ω", indice: "En régime permanent, $E = (R + r)\\,I_0$ : $r = E/I_0 - R$.",
+          pieges: pieges(rep_, tol, [{ v: T.E / I0, fb: "Tu as divisé $E$ par $I_0$ : cela donne $R + r$. Il reste à retrancher $R$.", erreur: "r = E/I₀" }, { v: 0, fb: "Tu as pris la bobine pour un fil sans résistance. $E/I_0$ vaut $R + r$ : il reste $r$ après avoir retranché $R$.", erreur: "r = 0 en régime permanent" }, { v: T.E / I0 + T.R, fb: "Tu as ajouté $R$ au lieu de la retrancher : $E/I_0 = R + r$, donc $r = E/I_0 - R$.", erreur: "R ajoutée au lieu d’être retranchée" }]) });
       }
       qs.push({ type: "qcm", q: "En régime permanent, la tension $u_L$ aux bornes de la bobine vaut…", options: h.melange([
         { t: "$r\\,I_0$ : la bobine n’est plus que sa résistance", ok: true },
         { t: "0 : la bobine est un fil", fb: "Tu as oublié $r$. En courant constant, $u_L = r\\,I_0$ : elle ne s’annule que si $r$ est négligeable.", erreur: "r = 0 en régime permanent" },
-        { t: "$E$ : toute la tension est sur la bobine", fb: "C’est ce qui se passe à $t = 0^+$, quand $i = 0$. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "r = E/I₀" }]) });
+        { t: "$E$ : toute la tension est sur la bobine", fb: "C’est ce qui se passe à $t = 0^+$, quand $i = 0$. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de t = 0⁺)" }]) });
       return {
         enonce: formeA
-          ? `<p>Le montage comporte un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et une bobine $(L, r)$. En régime permanent, on lit $I_0 = ${num(I0 * 1e3, 3)}\\ \\text{mA}$ et $u_L = ${num(ul, 3)}\\ \\text{V}$ aux bornes de la bobine.</p>`
-          : `<p>Le montage comporte un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et une bobine $(L, r)$. En régime permanent, l’intensité vaut $I_0 = ${num(I0 * 1e3, 3)}\\ \\text{mA}$.</p>`,
+          ? `<p>Le montage comporte un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et une bobine $(L, r)$. En régime permanent, on lit $I_0 = ${num(I0mA, 3)}\\ \\text{mA}$ et $u_L = ${num(ulAff, 3)}\\ \\text{V}$ aux bornes de la bobine.</p>`
+          : `<p>Le montage comporte un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et une bobine $(L, r)$. En régime permanent, l’intensité vaut $I_0 = ${num(I0mA, 3)}\\ \\text{mA}$.</p>`,
         questions: qs,
         correction: formeA
-          ? [{ tex: `r = \\dfrac{u_L}{I_0} = \\dfrac{${num(ul, 3)}}{${num(I0, 3)}} = ${num(T.r, 3)}\\ \\Omega`, r: "En courant constant, $u_L = r\\,I_0$ (avec $I_0$ en ampères)." }]
-          : [{ tex: `r = \\dfrac{E}{I_0} - R = \\dfrac{${num(T.E, 3)}}{${num(I0, 3)}} - ${num(T.R, 3)} = ${num(T.r, 3)}\\ \\Omega`, r: "En régime permanent, la résistance totale est $R + r = E/I_0$." }],
+          ? [{ tex: `r = \\dfrac{u_L}{I_0} = \\dfrac{${num(ulAff, 3)}}{${num(I0, 3)}} \\approx ${num(rA, 3)}\\ \\Omega`, r: "En courant constant, $u_L = r\\,I_0$ (avec $I_0$ en ampères)." }]
+          : [{ tex: `r = \\dfrac{E}{I_0} - R = \\dfrac{${num(T.E, 3)}}{${num(I0, 3)}} - ${num(T.R, 3)} \\approx ${num(rB, 3)}\\ \\Omega`, r: "En régime permanent, la résistance totale est $R + r = E/I_0$." }],
       };
     },
   },
@@ -271,7 +288,7 @@ export const EXERCICES = [
       if (etab) qs.push({ type: "nombre", q: "Calcule le second membre $b$, en A·s⁻¹.", reponse: b, tol, unite: "A·s⁻¹", indice: "Après division par $L$, le second membre est $E/L$.",
         pieges: pieges(b, tol, [{ v: T.E / Rt, fb: "Tu as divisé $E$ par $R + r$ : cela donne $I_0$, en ampères. Le second membre de cette forme est $E/L$.", erreur: "I₀ pris pour b" }, { v: T.E * T.L, fb: "Tu as multiplié par $L$ au lieu de diviser.", erreur: "multiplié par L au lieu de divisé" }]) });
       return {
-        enonce: `<p>Une bobine d’inductance $L = ${num(T.L, 3)}\\ \\text{H}$ et de résistance $r = ${num(T.r, 3)}\\ \\Omega$ est en série avec un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, par un interrupteur à deux positions. ${etab ? "À $t = 0$, on place K en position 1 : le générateur est dans la maille." : "Le régime permanent est atteint ; à $t = 0$, on place K en position 2."} Les flèches de $u_R$ et de $u_L$ sont à l’opposé de $i$.</p>`,
+        enonce: `<p>Une bobine d’inductance $L = ${num(T.L, 3)}\\ \\text{H}$ et de résistance $r = ${num(T.r, 3)}\\ \\Omega$ est en série avec un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, par un interrupteur à deux positions. ${etab ? "À $t = 0$, on place K en position 1 : le générateur est dans la maille." : "Le régime permanent est atteint ; à $t = 0$, on place K en position 2 : la maille ne contient plus que $R$ et la bobine."} Les flèches de $u_R$ et de $u_L$ sont à l’opposé de $i$.</p>`,
         questions: qs,
         correction: [
           { tex: `u_R + u_L = ${second}\\ ;\\quad u_R = R\\,i\\ ;\\quad u_L = r\\,i + L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}`, r: etab ? "L’additivité des tensions, la loi d’Ohm, la bobine." : "Sans générateur, la somme des tensions est nulle." },
@@ -284,7 +301,7 @@ export const EXERCICES = [
   /* 6 : la solution i = A + B e^(−t/τ) (forme du sujet 2023) */
   {
     id: "rl-solution",
-    titre: "La solution i = A + B e^(−t/τ) : A, B et τ",
+    titre: "La solution exponentielle : A, B et τ",
     niveau: 2,
     capacites: CAPR("1.3.2.5", "1.3.2.6", "1.3.2.9"),
     erreurs: ["B = +A (i ne part pas de 0)", "B = 0 : i reste égal à A", "A = 0 : le courant de RC", "r oubliée", "τ = (R + r)/L"],
@@ -313,10 +330,10 @@ export const EXERCICES = [
   /* 7 : les expressions de u_L(t) : valeurs à 0, τ et ∞ */
   {
     id: "rl-expressions",
-    titre: "Les expressions de u_L(t) : à 0⁺, à τ et en régime permanent",
+    titre: "La tension de la bobine : à 0⁺, à τ et en régime permanent",
     niveau: 2,
     capacites: CAPR("1.3.2.6", "1.3.2.8"),
-    erreurs: ["u_L(0) = 0 comme i", "u_L(∞) = 0 (r oubliée)", "u_L(0) = r·I₀", "u_L monte comme i"],
+    erreurs: ["u_L(0) = 0 comme i", "u_L(∞) = 0 (r oubliée)", "u_L(0) = r·I₀", "u_L monte comme i", "u_L(∞) = E (valeur de départ gardée)"],
     gen(h) {
       const T = tire(() => ({ E: h.pick([3, 6, 9, 12, 24]), R: Rserie(h), r: h.pick([5, 10, 20, 30]) }), (t) => { const Rt = t.R + t.r, I0 = t.E / Rt; return t.r / Rt >= 0.06 && t.r / Rt <= 0.5 && !memeChiffre(t.E, I0 * 1e3); });
       const Rt = T.R + T.r, I0 = T.E / Rt, uInf = T.r * I0, uTau = uInf + T.R * I0 * Math.exp(-1), tol = { rel: 0.02 };
@@ -326,7 +343,7 @@ export const EXERCICES = [
           { type: "nombre", q: "Que vaut la tension $u_L$ aux bornes de la bobine à $t = 0^+$, en V ?", reponse: T.E, tol, unite: "V", indice: "À $t = 0^+$, $i = 0$, donc $u_R = R\\,i = 0$ : que reste-t-il dans $u_R + u_L = E$ ?",
             pieges: pieges(T.E, tol, [{ v: 0, fb: "Tu as copié $i$. $u_L = E - u_R$, et $u_R = R\\,i = 0$ : toute la tension $E$ est sur la bobine.", erreur: "u_L(0) = 0 comme i" }, { v: uInf, fb: "Tu as pris la valeur de fin, $r\\,I_0$. $r\\,i$ est nul tant que $i = 0$ : c’est $L\\,\\mathrm{d}i/\\mathrm{d}t$ qui vaut $E$.", erreur: "u_L(0) = r·I₀" }]) },
           { type: "nombre", q: "Que vaut $u_L$ en régime permanent, en V ?", reponse: uInf, tol, unite: "V", indice: "En courant constant, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $u_L = r\\,I_0$.",
-            pieges: pieges(uInf, tol, [{ v: 0, fb: "Tu as oublié $r$. Une bobine réelle garde $u_L = r\\,I_0$ en courant constant.", erreur: "u_L(∞) = 0 (r oubliée)" }, { v: T.E, fb: "Tu as pris la valeur de départ. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L monte comme i" }]) },
+            pieges: pieges(uInf, tol, [{ v: 0, fb: "Tu as oublié $r$. Une bobine réelle garde $u_L = r\\,I_0$ en courant constant.", erreur: "u_L(∞) = 0 (r oubliée)" }, { v: T.E, fb: "Tu as pris la valeur de départ. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de départ gardée)" }]) },
           { type: "nombre", q: "Que vaut $u_L$ à $t = \\tau$, en V ?", reponse: uTau, tol, unite: "V", indice: `$u_L = E - R\\,i$, avec $i(\\tau) = ${num(P63, 2)}\\,I_0$ ; ou $u_L = r\\,I_0 + R\\,I_0\\,e^{-1}$.`,
             pieges: pieges(uTau, tol, [{ v: T.E * Math.exp(-1), fb: "Tu as supposé $r$ nulle : $E\\,e^{-t/\\tau}$ est la tension d’une bobine idéale. Avec $r$, $u_L$ finit à $r\\,I_0$.", erreur: "u_L(∞) = 0 (r oubliée)" }, { v: uInf + T.R * I0 * (1 - Math.exp(-1)), fb: "Tu as fait monter $u_L$ comme $i$. $u_L$ part de $E$ et descend : le terme en exponentielle est $R\\,I_0\\,e^{-t/\\tau}$.", erreur: "u_L monte comme i" }]) },
         ],
@@ -348,12 +365,12 @@ export const EXERCICES = [
     erreurs: ["lecture à la moitié", "63 % lu sur une descente", "37 % lu sur une montée", "τ = fin de la rupture ou de l’établissement", "L = τ/(R + r) au lieu de τ (R + r)"],
     gen(h) {
       const monte = h.int(0, 1) === 0, tang = h.int(0, 1) === 0;
-      const T = tire(() => ({ I0: h.pick([40, 50, 60, 80, 100, 120, 150, 200]), tau: h.pick([0.5, 1, 2, 4, 5, 8, 10, 20]), Rt: h.pick([20, 30, 50, 60, 100, 150, 200, 500]) }), (t) => !memeChiffre(t.I0, t.tau) && !memeChiffre(t.I0, t.Rt));
+      const T = tire(() => ({ I0: h.pick([40, 50, 60, 80, 100, 120, 150, 200]), tau: h.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20]), Rt: h.pick([20, 30, 50, 60, 100, 150, 200, 500]) }), (t) => !memeChiffre(t.I0, t.tau) && !memeChiffre(t.I0, t.Rt) && !surGraduation(t.tau));
       const tmax = 6 * T.tau, fn = monte ? (t) => T.I0 * (1 - Math.exp(-t / T.tau)) : (t) => T.I0 * Math.exp(-t / T.tau);
       const tauU = T.tau, tol = { rel: 0.05 }, L = T.tau * T.Rt;                       // L en mH : ms × Ω
       const lu37 = monte ? -T.tau * Math.log(1 - P37) : T.tau, luFauxPct = monte ? -T.tau * Math.log(1 - P37) : -T.tau * Math.log(P63);
       const moitie = T.tau * Math.LN2;
-      const fig = figure({ x1: tmax, y1: T.I0 * 1.1, xs: Array.from({ length: 7 }, (_, k) => Number((k * T.tau).toPrecision(4))), ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant(fn, 0, tmax)], droites: tang ? [monte ? [0, 0, T.tau, T.I0] : [0, T.I0, T.tau, 0]] : [], aria: "L’intensité du courant en fonction du temps" });
+      const fig = figure({ x1: tmax, y1: T.I0 * 1.1, xs: grad(tmax, pas(tmax)), ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant(fn, 0, tmax)], droites: tang ? [monte ? [0, 0, T.tau, T.I0] : [0, T.I0, T.tau, 0]] : [], aria: "L’intensité du courant en fonction du temps" });
       const lecture = monte ? `où $i$ atteint ${PC63} % de $I_0$` : `où il reste ${PC37} % de la valeur de départ`;
       return {
         enonce: `<p>On visualise l’intensité $i(t)$ dans un circuit RL, ${monte ? "à la fermeture de K" : "à la rupture, K étant basculé en position 2"}${tang ? " ; la tangente à l’origine est tracée en pointillés" : ""}. La résistance totale vaut $R + r = ${num(T.Rt, 3)}\\ \\Omega$.</p>`,
@@ -388,7 +405,7 @@ export const EXERCICES = [
         enonce: `<p>On ferme un interrupteur dans un circuit comprenant un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, un conducteur ohmique et une bobine $(L, r)$. L’équation est $\\dfrac{\\mathrm{d}i}{\\mathrm{d}t} = -\\dfrac{R + r}{L}\\,i + \\dfrac{E}{L}$. On trace $\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$ en fonction de $i$ : c’est la droite de la figure.</p>`,
         figure: fig,
         questions: [
-          { type: "nombre", q: "Vérifie puis calcule l’inductance $L$ de la bobine, en mH.", reponse: Lm, tol, unite: "mH", indice: "À $i = 0$, $\\mathrm{d}i/\\mathrm{d}t = E/L$ : l’ordonnée à l’origine de la droite.",
+          { type: "nombre", q: "Calcule l’inductance $L$ de la bobine, en mH.", reponse: Lm, tol, unite: "mH", indice: "À $i = 0$, $\\mathrm{d}i/\\mathrm{d}t = E/L$ : l’ordonnée à l’origine de la droite.",
             pieges: pieges(Lm, tol, [{ v: (T.a0 / T.E) * 1e3, fb: "Tu as inversé le rapport. L’unité tranche : V divisé par A·s⁻¹ donne des henrys.", erreur: "ordonnée inversée (a₀/E)" }, { v: (1 / T.a0) * 1e3, fb: "Tu as oublié $E$. À $i = 0$, $\\mathrm{d}i/\\mathrm{d}t = E/L$ : $L = E$ divisée par l’ordonnée.", erreur: "E oublié" }]) },
           { type: "nombre", q: `Détermine la constante de temps $\\tau$, en ${tu}.`, reponse: tv, tol, unite: tu, indice: "La pente de la droite vaut $-1/\\tau$ ; elle coupe l’axe des abscisses en $I_0$, avec $\\tau = I_0/(\\mathrm{d}i/\\mathrm{d}t)_0$.",
             pieges: pieges(tv, tol, [{ v: T.a0 / (T.I0 * 1e-3), fb: "Tu as pris la pente pour $\\tau$. Elle vaut $-1/\\tau$, en s⁻¹ : $\\tau$ est son inverse.", erreur: "pente prise pour τ" }, { v: tv / 2, fb: "Tu as lu l’intersection avec l’axe des abscisses à mi-course. La droite coupe l’axe en $I_0$ tout entier.", erreur: "abscisse lue à mi-course" }]) },
@@ -420,7 +437,8 @@ export const EXERCICES = [
       const etat = (x) => ({ ...base, [mode]: x });
       const pal = (s) => (s.E / (s.R + s.r)) * 1e3, tau = (s) => (s.L / (s.R + s.r)) * 1e3;
       const desc = v.map((x, j) => `courbe ${j + 1} : $${mode} = ${num(x, 3)}\\ ${mode === "E" ? "\\text{V}" : mode === "L" ? "\\text{H}" : "\\Omega"}$`).join(" ; ");
-      const fixe = { E: "$R = 50\\ \\Omega$, $r = 10\\ \\Omega$ et $L = 0{,}30\\ \\text{H}$", L: "$E = 6\\ \\text{V}$, $R = 50\\ \\Omega$ et $r = 10\\ \\Omega$", R: "$E = 6\\ \\text{V}$, $r = 10\\ \\Omega$ et $L = 0{,}30\\ \\text{H}$" }[mode];
+      const gE = `$E = ${num(base.E, 3)}\\ \\text{V}$`, gR = `$R = ${num(base.R, 3)}\\ \\Omega$`, gr = `$r = ${num(base.r, 3)}\\ \\Omega$`, gL = `$L = ${num(base.L, 3)}\\ \\text{H}$`;
+      const fixe = { E: `${gR}, ${gr} et ${gL}`, L: `${gE}, ${gR} et ${gr}`, R: `${gE}, ${gr} et ${gL}` }[mode];
       const tol = { rel: 0.02 };
       const S = etat(v[k]);
       const qs = [];
@@ -432,24 +450,23 @@ export const EXERCICES = [
         qs.push({ type: "nombre", q: `Quel est le palier de la courbe ${k + 1}, en mA ?`, reponse: pal(S), tol, unite: "mA", indice: "Le palier est $I_0 = E/(R + r)$.",
           pieges: pieges(pal(S), tol, [{ v: (S.E / S.R) * 1e3, fb: "Tu as oublié $r$ : le palier est $E/(R + r)$.", erreur: "r oubliée dans le palier" }]) });
       } else if (mode === "L") {
-        qs.push({ type: "qcm", q: "Les trois courbes $i(t)$ ont-elles le même palier ?", options: h.melange([
-          { t: "oui : le palier $E/(R + r)$ ne contient pas $L$, seule la durée change", ok: true },
-          { t: "non : plus $L$ est grand, plus le palier est haut", fb: "Tu as cru que $L$ change le palier. En courant constant, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $L$ disparaît.", erreur: "L change le palier" },
-          { t: "non : plus $L$ est grand, plus le palier est bas", fb: "Tu as cru qu’une bobine plus grande limite le courant final. Elle ne fait que freiner la montée : le palier ne dépend pas de $L$.", erreur: "L change le palier" }]) });
+        qs.push({ type: "qcm", q: "Comment le palier des trois courbes $i(t)$ dépend-il de $L$ ?", options: h.melange([
+          { t: "il ne dépend pas de $L$ : seule la durée de la montée change", ok: true },
+          { t: "il croît avec $L$ : la bobine stocke plus de courant", fb: "Tu as cru que $L$ change le palier. En courant constant, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $L$ disparaît.", erreur: "L change le palier" },
+          { t: "il décroît quand $L$ croît : la bobine s’oppose davantage", fb: "Tu as cru qu’une bobine plus grande limite le courant final. Elle ne fait que freiner la montée : le palier ne dépend pas de $L$.", erreur: "L change le palier" }]) });
         qs.push({ type: "nombre", q: `Quelle est la constante de temps de la courbe ${k + 1}, en ms ?`, reponse: tau(S), tol, unite: "ms", indice: "$\\tau = L/(R + r)$, avec $L$ en henrys.",
           pieges: pieges(tau(S), tol, [{ v: (S.L / S.R) * 1e3, fb: "Tu as oublié $r$ : $\\tau = L/(R + r)$.", erreur: "r oubliée dans τ" }]) });
       } else {
         qs.push({ type: "qcm", q: "Quand $R$ change, que changent les courbes $i(t)$ ?", options: h.melange([
           { t: "le palier et $\\tau$ : $R + r$ figure dans les deux", ok: true },
           { t: "seulement $\\tau$, comme pour un dipôle RC", fb: "Tu as transféré RC. Ici, $R$ figure aussi dans le palier $E/(R + r)$ : il change avec $\\tau$.", erreur: "R ne change que τ (comme en RC)" },
-          { t: "seulement le palier", fb: "Tu as pensé que $R$ ne règle que la hauteur. $R$ figure aussi dans $\\tau = L/(R + r)$.", erreur: "R ne change que le palier" }]) });
+          { t: "seulement le palier : $R$ ne règle que la hauteur", fb: "Tu as pensé que $R$ ne règle que la hauteur. $R$ figure aussi dans $\\tau = L/(R + r)$.", erreur: "R ne change que le palier" }]) });
         qs.push({ type: "nombre", q: `Quelle est la constante de temps de la courbe ${k + 1}, en ms ?`, reponse: tau(S), tol, unite: "ms", indice: "$\\tau = L/(R + r)$, avec $L$ en henrys.",
           pieges: pieges(tau(S), tol, [{ v: (S.L / S.R) * 1e3, fb: "Tu as oublié $r$ : $\\tau = L/(R + r)$.", erreur: "r oubliée dans τ" }, { v: (base.L / (base.R + base.r)) * 1e3, fb: "Tu as gardé la valeur de $\\tau$ pour $R = 50\\ \\Omega$. $R$ change la résistance totale, donc $\\tau$.", erreur: "τ de référence gardé" }]) });
       }
       // les trois courbes i(t), numérotées : le document que l'élève exploite (pc 1.3.2.11)
       const etats = v.map((x) => etat(x)), tmax = 6 * Math.max(...etats.map(tau)), pmax = Math.max(...etats.map(pal));
       const pasT = pas(tmax), pasI = pas(pmax * 1.1);
-      const grad = (max, d) => Array.from({ length: Math.floor(max / d + 1e-9) + 1 }, (_, k) => Number((k * d).toPrecision(6)));
       const fig = figure({ x1: tmax, y1: pmax * 1.1, xs: grad(tmax, pasT), ys: grad(pmax * 1.1, pasI), xn: "t (ms)", yn: "i (mA)",
         courbes: etats.map((s) => echant((t) => pal(s) * (1 - Math.exp(-t / tau(s))), 0, tmax)),
         etiq: etats.map((s, j) => [2.2 * tau(s), (1 - Math.exp(-2.2)) * pal(s), String(j + 1)]), aria: "Trois courbes numérotées de l’intensité i en fonction du temps" });
@@ -465,23 +482,23 @@ export const EXERCICES = [
   /* 11 : la rupture et la surtension */
   {
     id: "rl-rupture",
-    titre: "La rupture du courant : i, u_L et la surtension",
+    titre: "La rupture du courant : i, la tension de la bobine et la surtension",
     niveau: 2,
     capacites: CAPR("1.3.2.8", "1.3.2.2", "1.3.2.5"),
-    erreurs: ["i tombe à 0 aussitôt", "u_L continue", "|u_L| ≤ E", "τ inchangé quand la maille change"],
+    erreurs: ["i tombe à 0 aussitôt", "u_L continue", "|u_L| ≤ E", "τ inchangé quand la maille change", "r oubliée dans τ′"],
     gen(h) {
       const T = tire(() => ({ E: h.pick([6, 12, 24]), R: h.pick([22, 47, 100]), r: h.pick([5, 10, 20]), L: h.pick([0.1, 0.2, 0.5, 1]), R2: h.pick([0, 470, 1000, 4700]) }), (t) => !memeChiffre(t.E, (t.E / (t.R + t.r)) * 1e3) && t.R + t.r >= 40);
       const Rt = T.R + T.r, I0 = T.E / Rt, Rp = T.R + T.R2, ul0 = -Rp * I0, uav = T.r * I0, tau1 = T.L / (Rp + T.r), tau0 = T.L / Rt, [tv, tu] = tSI(tau1), tol = { rel: 0.02 };
       const montage = T.R2 ? `la maille de rupture contient $R$ et un conducteur ohmique supplémentaire $R_2 = ${num(T.R2, 3)}\\ \\Omega$` : "la maille de rupture contient $R$ et la bobine";
       return {
-        enonce: `<p>Un dipôle RL ($E = ${num(T.E, 3)}\\ \\text{V}$, $R = ${num(T.R, 3)}\\ \\Omega$, bobine $L = ${num(T.L, 3)}\\ \\text{H}$ et $r = ${num(T.r, 3)}\\ \\Omega$) est en régime permanent. À $t = 0$, on bascule K en position 2 : le générateur est hors de la maille, et ${montage}.</p>`,
+        enonce: `<p>Un dipôle RL ($E = ${num(T.E, 3)}\\ \\text{V}$, $R = ${num(T.R, 3)}\\ \\Omega$, bobine $L = ${num(T.L, 3)}\\ \\text{H}$ et $r = ${num(T.r, 3)}\\ \\Omega$) est en régime permanent. À $t = 0$, on bascule K en position 2 : le générateur est hors de la maille, et ${montage}. La flèche de $u_L$ est en convention récepteur, à l’opposé de $i$, qui garde son sens.</p>`,
         questions: [
           { type: "nombre", q: "Que vaut l’intensité $i(0^+)$ juste après la bascule, en mA ?", reponse: I0 * 1e3, tol, unite: "mA", indice: "$i$ est continu dans une bobine : $i(0^+) = i(0^-)$, le courant du régime permanent.",
             pieges: pieges(I0 * 1e3, tol, [{ v: 0, fb: "Tu as pensé que sans générateur, il n’y a plus de courant. Le courant de la bobine ne peut pas sauter : $i(0^+) = I_0$.", erreur: "i tombe à 0 aussitôt" }]) },
           { type: "nombre", q: "Que vaut la tension $u_L(0^+)$ juste après la bascule, avec son signe, en V ?", reponse: ul0, tol, unite: "V", indice: `Sans générateur, $u_L = -(\\text{la tension des conducteurs ohmiques de la maille})$ : ici $-${T.R2 ? "(R + R_2)" : "R"}\\,i$.`,
-            pieges: pieges(ul0, tol, [{ v: uav, fb: "Tu as fait de $u_L$ une grandeur continue. C’est $i$ qui l’est : $u_L$ saute, et change de signe.", erreur: "u_L continue" }, { v: T.E, fb: T.R2 ? "Tu as supposé que la bobine ne peut pas donner plus de tension que le générateur. La maille résiste : $|u_L| = (R + R_2)\\,i$ dépasse $E$." : "Tu as repris $E$. Le générateur est hors de la maille : $u_L = -R\\,i$.", erreur: "|u_L| ≤ E" }, { v: 0, fb: "Tu as cru que $u_L$ s’annule avec le générateur. $i$ vaut encore $I_0$ : $u_L = -R\\,I_0$ ne s’annule pas.", erreur: "i tombe à 0 aussitôt" }]) },
+            pieges: pieges(ul0, tol, [{ v: uav, fb: "Tu as fait de $u_L$ une grandeur continue. C’est $i$ qui l’est : $u_L$ saute, et change de signe.", erreur: "u_L continue" }, { v: T.E, fb: T.R2 ? "Tu as supposé que la bobine ne peut pas donner plus de tension que le générateur. La maille résiste : $|u_L| = (R + R_2)\\,i$ dépasse $E$." : "Tu as repris $E$. Le générateur est hors de la maille : $u_L = -R\\,i$.", erreur: "|u_L| ≤ E" }, { v: 0, fb: `Tu as cru que $u_L$ s’annule avec le générateur. $i$ vaut encore $I_0$ : $u_L = -${T.R2 ? "(R + R_2)" : "R"}\\,I_0$ ne s’annule pas.`, erreur: "i tombe à 0 aussitôt" }]) },
           { type: "nombre", q: `Quelle est la constante de temps $\\tau'$ de la décroissance, en ${tu} ?`, reponse: tv, tol, unite: tu, indice: "L’équation est $L\\,\\mathrm{d}i/\\mathrm{d}t + (R_{\\text{maille}} + r)\\,i = 0$ : $\\tau' = L/(R_{\\text{maille}} + r)$.",
-            pieges: pieges(tv, tol, [{ v: tau0 / UT[tu], fb: "Tu as gardé la constante de temps de l’établissement. La résistance de la maille de rupture a changé : $\\tau' = L/(R + R_2 + r)$.", erreur: "τ inchangé quand la maille change" }, { v: T.L / Rp / UT[tu], fb: "Tu as oublié $r$ : la résistance totale de la maille inclut la bobine.", erreur: "τ inchangé quand la maille change" }]) },
+            pieges: pieges(tv, tol, [{ v: tau0 / UT[tu], fb: "Tu as gardé la constante de temps de l’établissement. La résistance de la maille de rupture a changé : $\\tau' = L/(R + R_2 + r)$.", erreur: "τ inchangé quand la maille change" }, { v: T.L / Rp / UT[tu], fb: "Tu as oublié $r$ : la résistance totale de la maille inclut la bobine.", erreur: "r oubliée dans τ′" }]) },
         ],
         correction: [
           { tex: `i(0^+) = i(0^-) = \\dfrac{E}{R + r} = ${num(I0 * 1e3, 3)}\\ \\text{mA}`, r: "$i$ est continu." },
@@ -510,7 +527,7 @@ export const EXERCICES = [
         enonce: `<p>Une bobine d’inductance $L = ${num(lv, 3)}\\ ${lu}$ et de résistance $r = ${num(r, 3)}\\ \\Omega$ est traversée par un courant constant $i = ${num(iv, 3)}\\ \\text{mA}$.</p>`,
         questions: [
           { type: "nombre", q: `Calcule l’énergie $E_m$ emmagasinée dans la bobine, en ${eu}.`, reponse: ev, tol, unite: eu, indice: "$E_m = \\dfrac{1}{2}\\,L\\,i^{2}$, avec $L$ en henrys et $i$ en ampères.",
-            pieges: pieges(ev, tol, [{ v: f(0.5 * L * i), fb: "Tu n’as pas élevé le courant au carré : $E_m = \\tfrac{1}{2} L i^{2}$, pas $\\tfrac{1}{2} L i$.", erreur: "½ L i (carré oublié)" }, { v: f(L * i * i), fb: "Tu as oublié le ½ : la dérivée de $i^{2}$ est $2i\\,\\mathrm{d}i/\\mathrm{d}t$, d’où $E_m = \\tfrac{1}{2} L i^{2}$.", erreur: "L i² (½ oublié)" }, { v: f(0.5 * lv * iv * iv), fb: "Tu as laissé $L$ et $i$ dans leurs préfixes. Convertis $L$ en henrys et $i$ en ampères.", erreur: "préfixe non converti" }, { v: f(Em + r * i * i), fb: "Tu as ajouté $r\\,i^{2}$. Cette puissance chauffe le fil : elle n’est pas emmagasinée.", erreur: "r i² compté" }]) },
+            pieges: pieges(ev, tol, [{ v: f(0.5 * L * i), fb: "Tu n’as pas élevé le courant au carré : $E_m = \\tfrac{1}{2} L i^{2}$, pas $\\tfrac{1}{2} L i$.", erreur: "½ L i (carré oublié)" }, { v: f(L * i * i), fb: "Tu as oublié le ½ : la dérivée de $i^{2}$ est $2i\\,\\mathrm{d}i/\\mathrm{d}t$, d’où $E_m = \\tfrac{1}{2} L i^{2}$.", erreur: "L i² (½ oublié)" }, { v: f(0.5 * lv * iv * iv), fb: ln === "H" ? "Tu as laissé $i$ en mA. Convertis $i$ en ampères avant de l’élever au carré." : "Tu as laissé $L$ et $i$ dans leurs préfixes. Convertis $L$ en henrys et $i$ en ampères.", erreur: "préfixe non converti" }, { v: f(Em + r * i * i), fb: "Tu as ajouté $r\\,i^{2}$. Cette puissance chauffe le fil : elle n’est pas emmagasinée.", erreur: "r i² compté" }]) },
           { type: "nombre", q: "Le courant double. Par quel facteur l’énergie emmagasinée est-elle multipliée ?", reponse: 4, tol: { rel: 0.02 }, unite: "", indice: "$E_m$ est proportionnelle à $i^{2}$.",
             pieges: [{ v: 2, fb: "Tu as cru l’énergie proportionnelle au courant. $E_m \\propto i^{2}$ : doubler $i$ la multiplie par 4.", erreur: "× 2 quand i double" }] },
         ],
@@ -525,7 +542,7 @@ export const EXERCICES = [
   /* 13 : mesurer à l'oscilloscope */
   {
     id: "rl-mesure",
-    titre: "Mesurer à l’oscilloscope : u_R, u_L et τ",
+    titre: "Mesurer à l’oscilloscope : la tension de R et τ",
     niveau: 1,
     capacites: CAPR("1.3.2.13", "1.3.2.11"),
     erreurs: ["u_L prise pour l’image de i", "l’oscilloscope donne i directement", "divisions lues comme des unités", "division par la sensibilité", "division par la base de temps"],
@@ -534,14 +551,14 @@ export const EXERCICES = [
       const divTau = h.pick([1.6, 2, 2.4, 3.2, 4]), tauU = divTau * sh, unite = shU[0], uniteTex = uTex(unite), tolT = { rel: 0.05 };
       const Rv = h.pick([22, 47, 100, 220]), E = hNe * sv;
       return {
-        enonce: `<p>Un dipôle RL est soumis à un échelon de tension. La voie $Y_1$ d’un oscilloscope est branchée de l’autre côté du conducteur ohmique de résistance $R = ${num(Rv, 3)}\\ \\Omega$, et la masse entre ce conducteur et la bobine. La sensibilité verticale est de $${num(sv, 2)}\\ \\text{V}$ par division, la base de temps de $${num(sh, 3)}\\ ${uniteTex}$ par division. La figure montre la voie $Y_1$ et sa tangente à l’origine.</p>`,
+        enonce: `<p>Un dipôle RL est soumis à un échelon de tension. La voie $Y_1$ d’un oscilloscope est branchée de l’autre côté du conducteur ohmique de résistance $R = ${num(Rv, 3)}\\ \\Omega$, et la masse entre ce conducteur et la bobine. Le zéro de $Y_1$ est sur la ligne du bas de l’écran. La sensibilité verticale est de $${num(sv, 2)}\\ \\text{V}$ par division, la base de temps de $${num(sh, 3)}\\ ${uniteTex}$ par division. La figure montre la voie $Y_1$ et sa tangente à l’origine.</p>`,
         figure: figureOscillo({ hNe, divTau }),
         questions: [
           { type: "qcm", q: "Que montre l’oscilloscope avec ce branchement, et que peut-on en déduire ?", options: h.melange([
             { t: "la tension $u_R = R\\,i$ : l’allure de $i$, à $R$ près", ok: true },
             { t: "la tension $u_L$ : l’allure de $i$", fb: "Tu as pris $u_L$ pour l’image de $i$. $u_L = r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t$ n’est pas proportionnelle à $i$ : c’est $u_R$ qui l’est.", erreur: "u_L prise pour l’image de i" },
             { t: "directement l’intensité $i$ en ampères", fb: "Un oscilloscope ne montre que des tensions. Pour voir l’allure de $i$, il faut visualiser $u_R = R\\,i$.", erreur: "l’oscilloscope donne i directement" }]) },
-          { type: "nombre", q: `Lis le nombre de divisions entre l’origine et l’abscisse où la tangente coupe l’asymptote : calcule $\\tau$, en ${unite}.`, reponse: tauU, tol: tolT, unite, indice: `$\\tau$ = divisions × base de temps (${num(sh, 3)} ${unite} par division). Ici, la tangente coupe l’asymptote à ${num(divTau, 2)} divisions.`,
+          { type: "nombre", q: `Lis le nombre de divisions entre l’origine et l’abscisse où la tangente coupe l’asymptote : calcule $\\tau$, en ${unite}.`, reponse: tauU, tol: tolT, unite, indice: `$\\tau$ = divisions × base de temps (${num(sh, 3)} ${unite} par division).`,
             pieges: pieges(tauU, tolT, [{ v: divTau, fb: `Tu as lu des divisions comme des ${unite}. Multiplie par la base de temps.`, erreur: "divisions lues comme des unités" }, { v: divTau / sh, fb: "Tu as divisé par la base de temps. $\\tau$ = divisions × base de temps.", erreur: "division par la base de temps" }]) },
           { type: "nombre", q: "Quelle est la valeur de $u_R$ en régime permanent, lue sur l’asymptote, en V ?", reponse: E, tol: { rel: 0.03 }, unite: "V", indice: "Hauteur de l’asymptote en divisions, fois la sensibilité verticale.",
             pieges: pieges(E, { rel: 0.03 }, [{ v: hNe, fb: "Tu as lu des divisions comme des volts. Multiplie par la sensibilité verticale.", erreur: "divisions lues comme des unités" }, { v: hNe / sv, fb: "Tu as divisé par la sensibilité verticale. $u_R$ = divisions × sensibilité.", erreur: "division par la sensibilité" }]) },
@@ -560,11 +577,11 @@ export const EXERCICES = [
     titre: "Au bac : la réponse d’un dipôle RL (forme du sujet 2023)",
     niveau: 3,
     capacites: CAPR("1.3.2.5", "1.3.2.6", "1.3.2.7", "1.3.2.8", "1.3.2.9"),
-    erreurs: ["τ/R au lieu de Rτ", "τ lu à 37 %", "τ laissé en ms", "u_L monte comme i", "B = +A", "I₀ laissé en mA", "R = I₀/E (rapport inversé)", "r ajoutée alors qu’elle est négligeable"],
+    erreurs: ["τ/R au lieu de Rτ", "τ lu à 37 %", "τ laissé en ms", "u_L monte comme i", "B = +A", "I₀ laissé en mA", "R = I₀/E (rapport inversé)", "B = −R/E (rapport inversé)"],
     gen(h) {
-      const T = tire(() => ({ E: h.pick([6, 12, 24]), I0: h.pick([20, 30, 40, 48, 60, 80]), tau: h.pick([1, 2, 4, 5]) }), (t) => !memeChiffre(t.E, t.I0) && !memeChiffre(t.E, t.tau) && !memeChiffre(t.I0, t.tau));
+      const T = tire(() => ({ E: h.pick([6, 12, 24]), I0: h.pick([20, 30, 40, 48, 60, 80]), tau: h.pick([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]) }), (t) => !memeChiffre(t.E, t.I0) && !memeChiffre(t.E, t.tau) && !memeChiffre(t.I0, t.tau) && !surGraduation(t.tau));
       const R = T.E / (T.I0 * 1e-3), L = R * T.tau * 1e-3, t37 = -T.tau * Math.log(1 - P37), tol = { rel: 0.03 }, k = 1e3 / T.tau;
-      const fig = figure({ x1: 6 * T.tau, y1: T.I0 * 1.15, xs: Array.from({ length: 7 }, (_, j) => Number((j * T.tau).toPrecision(4))), ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant((t) => T.I0 * (1 - Math.exp(-t / T.tau)), 0, 6 * T.tau)], droites: [[0, 0, T.tau, T.I0]], aria: "L’intensité du courant en fonction du temps, avec sa tangente à l’origine" });
+      const fig = figure({ x1: 6 * T.tau, y1: T.I0 * 1.15, xs: grad(6 * T.tau, pas(6 * T.tau)), ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant((t) => T.I0 * (1 - Math.exp(-t / T.tau)), 0, 6 * T.tau)], droites: [[0, 0, T.tau, T.I0]], aria: "L’intensité du courant en fonction du temps, avec sa tangente à l’origine" });
       return {
         enonce: `<p>On ferme à $t = 0$ l’interrupteur d’un circuit en série : générateur $E = ${num(T.E, 3)}\\ \\text{V}$, conducteur ohmique $R$ et bobine $(b)$ de résistance négligeable. La courbe donne $i(t)$ (en pointillés, la tangente à l’origine). On donne $i(t) = A + B\\,e^{-t/\\tau}$.</p>`,
         figure: fig,
@@ -572,10 +589,10 @@ export const EXERCICES = [
           { type: "qcm", q: "Quelle est l’expression de $B$ en fonction de $E$ et $R$ ?", options: h.melange([
             { t: "$B = -\\dfrac{E}{R}$", ok: true },
             { t: "$B = +\\dfrac{E}{R}$", fb: "Tu as oublié que $i(0) = 0$. $i(0) = A + B$ doit être nul : $B = -A$.", erreur: "B = +A" },
-            { t: "$B = -\\dfrac{E}{R + r}$", fb: "Tu as repris le cas général. Ici la bobine est de résistance négligeable : $r = 0$, donc $A = E/R$ et $B = -E/R$.", erreur: "r ajoutée alors qu’elle est négligeable" }]) },
+            { t: "$B = -\\dfrac{R}{E}$", fb: "Tu as inversé le rapport. $B$ est une intensité : une tension divisée par une résistance, $B = -A = -E/R$.", erreur: "B = −R/E (rapport inversé)" }]) },
           { type: "nombre", q: "Détermine la résistance $R$ du conducteur ohmique, en Ω.", reponse: R, tol, unite: "Ω", indice: "En régime permanent, $I_0 = E/R$, avec $I_0$ en ampères.",
             pieges: pieges(R, tol, [{ v: T.E / T.I0, fb: "Tu as laissé $I_0$ en mA. Convertis en ampères : $R = E/I_0$.", erreur: "I₀ laissé en mA" }, { v: T.I0 * 1e-3 / T.E, fb: "Tu as divisé $I_0$ par $E$. Une résistance est une tension divisée par un courant.", erreur: "R = I₀/E (rapport inversé)" }]) },
-          { type: "nombre", q: "Montre puis calcule l’inductance $L$ de la bobine, en H.", reponse: L, tol, unite: "H", indice: "$\\tau = L/R$ : $L = R\\,\\tau$, avec $\\tau$ lu où la tangente coupe le palier, en secondes.",
+          { type: "nombre", q: "Montre que $L = R\\,\\tau$, puis calcule l’inductance $L$ de la bobine, en H.", reponse: L, tol, unite: "H", indice: "$\\tau = L/R$ : $L = R\\,\\tau$, avec $\\tau$ lu où la tangente coupe le palier, en secondes.",
             pieges: pieges(L, tol, [{ v: (T.tau * 1e-3) / R, fb: "Tu as inversé le rapport. $\\tau = L/R$ donne $L = R\\,\\tau$.", erreur: "τ/R au lieu de Rτ" }, { v: R * t37 * 1e-3, fb: `Tu as lu $\\tau$ là où $i = ${PC37}\\ \\%$ de $I_0$. Sur une montée, $\\tau$ se lit à ${PC63} %, ou là où la tangente coupe le palier.`, erreur: "τ lu à 37 %" }, { v: R * T.tau, fb: "Tu as laissé $\\tau$ en ms. Convertis en secondes avant de multiplier.", erreur: "τ laissé en ms" }]) },
           { type: "qcm", q: "Quelle est l’expression numérique de $u_L(t)$, en unités SI ?", options: h.melange([
             { t: `$u_L = ${num(T.E, 3)}\\,e^{-${num(k, 3)}\\,t}$`, ok: true },
@@ -598,7 +615,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["PC", "SM"],
     capacites: CAPR_PCSM("1.3.2.15"),
-    erreurs: ["½ oublié dans la dérivée", "r i² compté", "puissance prise pour l’énergie"],
+    erreurs: ["½ oublié dans la dérivée", "r i² compté", "i oublié dans p = u_L i", "r i non multiplié par i"],
     gen(h) {
       const r = h.pick([5, 10, 20]);
       return {
@@ -606,8 +623,8 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Quelle est l’expression de $p$ ?", options: h.melange([
             { t: "$p = r\\,i^{2} + L\\,i\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$", ok: true },
-            { t: "$p = L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$", fb: "Tu as oublié de multiplier par $i$. La puissance est $p = u_L\\,i$.", erreur: "puissance prise pour l’énergie" },
-            { t: "$p = r\\,i + L\\,i\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$", fb: "Tu as oublié de multiplier $r\\,i$ par $i$ : $p = (r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t)\\,i$.", erreur: "puissance prise pour l’énergie" }]) },
+            { t: "$p = L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$", fb: "Tu as oublié de multiplier par $i$. La puissance est $p = u_L\\,i$.", erreur: "i oublié dans p = u_L i" },
+            { t: "$p = r\\,i + L\\,i\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$", fb: "Tu as oublié de multiplier $r\\,i$ par $i$ : $p = (r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t)\\,i$.", erreur: "r i non multiplié par i" }]) },
           { type: "qcm", q: "La part de la puissance qui est emmagasinée est la dérivée de…", options: h.melange([
             { t: "$\\dfrac{1}{2}\\,L\\,i^{2}$", ok: true },
             { t: "$L\\,i^{2}$", fb: "Tu as oublié le ½ : la dérivée de $i^{2}$ est $2i\\,\\mathrm{d}i/\\mathrm{d}t$.", erreur: "½ oublié dans la dérivée" },

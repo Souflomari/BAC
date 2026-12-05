@@ -256,7 +256,7 @@ scene("couple", {
     setFx(this.rt, `*t* = ${fr(t * 1e3, R2 ? 2 : 1)} ms`);   // τ = 0,28 ms avec R₂ : deux décimales
     setFx(this.ri, `*i* = ${fr(iF(t), 1)} mA`); show(this.ri, ic);
     if (tri) {
-      setFx(this.ru, `*u* = ${fr(uF(t), 2)} V`); show(this.ru, ul);
+      setFx(this.ru, `*u* = ${fr(uF(t), 1)} V`); show(this.ru, ul);
       show(this.rr, 0); show(this.rs, 0);
     } else {
       setFx(this.ru, `*u*_{L} = ${fr(uF(t), 1)} V`); show(this.ru, ul);
