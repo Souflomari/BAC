@@ -44,6 +44,12 @@ import { NB, fr, ent, sig3, sciH, sciF, TN, TS, outilsScene } from "./radioactiv
 export { NB, fr, ent, sig3, sciH, sciF, TN, TS, outilsScene };
 
 /* ---------- constantes et calculs chimiques exacts ---------- */
+/** Nombre de décimales d'une donnée telle que le sujet la donne (3,75 → 2 ; 4,2 → 1 ; 8 → 0). */
+export const decimales = (x) => (String(x).split(".")[1] || "").length;
+
+/** Masse molaire (g·mol⁻¹) d'une formule brute, à partir des masses atomiques arrondies des sujets (C 12, H 1, O 16). */
+export const masseMolaire = ({ C = 0, H = 0, O = 0 }) => 12 * C + 1 * H + 16 * O;
+
 export const KE = 1e-14;
 export const PKE = 14;
 
