@@ -50,7 +50,7 @@ export const DIPOLE_RL: CatalogueLecon = {
     "pente-tension": { capacites: UEXPR, juste: 0, options: [{ t: "7,5 V : L·Δi/Δt", e: "aucune" }, { t: "0,06 V : L·i", e: "rl.li-ldidt" }, { t: "0 : une bobine est un simple fil", e: "aucune" }] },
     "bobine-reelle": { capacites: UEXPR, juste: 0, options: [{ t: "1,0 V : r·i, car di/dt = 0", e: "aucune" }, { t: "0 : plus de variation, plus de t", e: "rl.r-oubliee" }, { t: "0,03 V : L·i", e: "rl.li-ldidt" }] },
     triangle: { capacites: [], juste: null, options: [{ t: "est un triangle aussi : elle sui", e: "aucune" }, { t: "est faite de créneaux : elle sui", e: "aucune" }, { t: "est presque nulle : i revient sa", e: "aucune" }] },
-    "triangle-L": { capacites: CARAC, juste: 0, options: [{ t: "0,15 H : u divisée par la pente", e: "aucune" }, { t: "30 H : u divisée par Δi", e: "inattention" }, { t: "6,7 H : la pente divisée par u", e: "aucune" }, { t: "0,200 H : u lue en bout de rampe", e: "aucune" }] },
+    "triangle-L": { capacites: CARAC, juste: 0, options: [{ t: "0,15 H : u divisée par la pente", e: "aucune" }, { t: "30 H : u divisée par Δi", e: "inattention" }, { t: "6,7 H : la pente divisée par u", e: "aucune" }, { t: "0,20 H : u lue en bout de rampe", e: "aucune" }] },
     allure: { capacites: [], juste: null, options: [{ t: "il saute aussitôt à sa valeur ma", e: "aucune" }, { t: "il monte en ligne droite, puis s", e: "aucune" }, { t: "il part de 0, monte vite, puis d", e: "aucune" }] },
     u0: { capacites: CONT, juste: 0, options: [{ t: "E = 6 V : tout est sur la bobine", e: "aucune" }, { t: "0 : uL et i partent de zéro", e: "rl.ul-continue" }, { t: "1,0 V : la valeur de r·I0", e: "aucune" }] },
     "i-saute": { capacites: [], juste: null, options: [{ t: "0 V : i est constant avant et ap", e: "aucune" }, { t: "6 V : la tension E du générateur", e: "aucune" }, { t: "15 000 V : la pente de i est trè", e: "aucune" }] },
@@ -72,7 +72,7 @@ export const DIPOLE_RL: CatalogueLecon = {
     "ed-rupture": { capacites: ED, juste: 0, options: [{ t: "L di/dt + (R + r) i = 0", e: "aucune" }, { t: "L di/dt + (R + r) i = E", e: "aucune" }, { t: "L di/dt − (R + r) i = 0", e: "aucune" }] },
     "rupture-tau": { capacites: COURBES, juste: 0, options: [{ t: "environ 37 mA : il en reste 37 %", e: "aucune" }, { t: "environ 63 mA : 63 % de I0", e: "aucune" }, { t: "0 : τ est la fin de la rupture", e: "aucune" }] },
     "uL-rupture": { capacites: CONT, juste: 0, options: [{ t: "−5,0 V : uL = −uR", e: "aucune" }, { t: "+1,0 V : uL est continue", e: "rl.ul-continue" }, { t: "0 : plus de générateur", e: "rl.courant-saute" }] },
-    surtension: { capacites: [], juste: null, options: [{ t: "au plus 6 V : la bobine ne rend", e: "aucune" }, { t: "environ 100 V : i traverse R + R", e: "aucune" }, { t: "0 : le générateur est parti", e: "aucune" }] },
+    surtension: { capacites: [], juste: null, options: [{ t: "au plus 6 V : la bobine ne rend", e: "aucune" }, { t: "environ 105 V : i traverse R + R", e: "aucune" }, { t: "0 : le générateur est parti", e: "aucune" }] },
     "energie-pari": { capacites: [], juste: null, options: [{ t: "deux fois plus d’énergie", e: "aucune" }, { t: "quatre fois plus d’énergie", e: "aucune" }, { t: "autant : la durée de la décroiss", e: "aucune" }] },
     "energie-etablir": { capacites: ETABLIR, juste: 0, options: [{ t: "½ L i2", e: "aucune" }, { t: "L i2", e: "aucune" }, { t: "½ L i2 + r i2", e: "aucune" }] },
     "energie-calc": { capacites: ENERGIE, juste: 0, options: [{ t: "3,4 mJ", e: "aucune" }, { t: "22,5 mJ", e: "aucune" }, { t: "3,4 × 103 J", e: "inattention" }] },
@@ -98,6 +98,7 @@ export const DIPOLE_RL: CatalogueLecon = {
         "µ et m confondus": "inattention",
         "r oubliée dans τ": "rl.r-oubliee",
         "R/L : τ inversé": "aucune",
+        "r oubliée dans I₀": "rl.r-oubliee",
       },
     },
     "rl-tension-bobine": {
@@ -116,7 +117,6 @@ export const DIPOLE_RL: CatalogueLecon = {
         "Δi pris égal à I_m": "inattention",
         "Δt oublié": "aucune",
         "rapport inversé": "aucune",
-        "u lue en bout de rampe": "aucune",
         "u triangle comme i": "rl.li-ldidt",
         "u lue comme la moyenne de i": "rl.li-ldidt",
       },
@@ -126,7 +126,8 @@ export const DIPOLE_RL: CatalogueLecon = {
       erreurs: {
         "r = E/I₀": "aucune",
         "r = 0 en régime permanent": "rl.r-oubliee",
-        "R oubliée": "aucune",
+        "R ajoutée au lieu d’être retranchée": "aucune",
+        "u_L(∞) = E (valeur de t = 0⁺)": "aucune",
         "I₀/u au lieu de u/I₀": "aucune",
       },
     },
@@ -157,6 +158,7 @@ export const DIPOLE_RL: CatalogueLecon = {
         "u_L(0) = 0 comme i": "rl.courant-saute",
         "u_L(0) = r·I₀": "aucune",
         "u_L(∞) = 0 (r oubliée)": "rl.r-oubliee",
+        "u_L(∞) = E (valeur de t = 0⁺)": "aucune",
         "u_L monte comme i": "rl.ul-continue",
       },
     },
@@ -199,6 +201,7 @@ export const DIPOLE_RL: CatalogueLecon = {
         "u_L continue": "rl.ul-continue",
         "|u_L| ≤ E": "rl.surtension",
         "τ inchangé quand la maille change": "aucune",
+        "r oubliée dans τ′": "rl.r-oubliee",
       },
     },
     "rl-energie": {
@@ -225,7 +228,7 @@ export const DIPOLE_RL: CatalogueLecon = {
       capacites: ["pc-pc 1.3.2.5", "pc-sm 1.3.2.5", "pc-svt 1.3.2.5", "pc-pc 1.3.2.6", "pc-sm 1.3.2.6", "pc-svt 1.3.2.6", "pc-pc 1.3.2.7", "pc-sm 1.3.2.7", "pc-svt 1.3.2.7", "pc-pc 1.3.2.8", "pc-sm 1.3.2.8", "pc-svt 1.3.2.8", "pc-pc 1.3.2.9", "pc-sm 1.3.2.9", "pc-svt 1.3.2.9"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "B = +A": "aucune",
-        "r ajoutée alors qu’elle est négligeable": "aucune",
+        "B = −R/E (rapport inversé)": "aucune",
         "I₀ laissé en mA": "inattention",
         "R = I₀/E (rapport inversé)": "aucune",
         "τ/R au lieu de Rτ": "aucune",
@@ -237,7 +240,8 @@ export const DIPOLE_RL: CatalogueLecon = {
     "rl-energie-etablir": {
       capacites: ["pc-pc 1.3.2.15", "pc-sm 1.3.2.15"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "puissance prise pour l’énergie": "aucune",
+        "r i non multiplié par i": "aucune",
+        "i oublié dans p = u_L i": "aucune",
         "½ oublié dans la dérivée": "aucune",
         "r i² compté": "aucune",
       },
