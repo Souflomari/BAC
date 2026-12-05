@@ -127,6 +127,12 @@ critique.
   le contrôle à l'écran n'a retrouvé aucune des sept fuites connues ; il a signalé deux vrais défauts en
   ligne, à corriger (radioactivité `v-demivie`, dipôle RL `q2`). Les deux chaînes `lecon` et `plan-lecon`
   sont commitées dans `.claude/workflows/`.
+- **Nos juges sont mesurés** (nuit du 4 au 5 décembre ; [jeu d'étalonnage](revue-externe/etalon/README.md),
+  neuf cas tirés de nos rapports). Une passe du relecteur dans le navigateur retrouve **la moitié des
+  défauts bloquants connus** (30 sur 60) : bien l'écran et la forme, mal la science (4 sur 17), presque pas
+  les exercices (1 sur 20). Avec deux lecteurs spécialisés de plus (science et calculs ; exercices), 75 %
+  sur les deux cas essayés. Ils entrent dans la chaîne `lecon` ; le candidat aveugle en sort (il signalait
+  104 questions sur 109). La file d'Antigravity commence par le lot 8 : les mêmes cas, pour mesurer Neon.
 - **Nuit du 4 au 5 décembre, en cours** : la leçon du RLC libre tourne dans une séance fille (premier essai
   de ce mode) ; la correction d'acides et bases est reprise depuis le travail sauvé ; le jeu d'étalonnage
   des relecteurs s'écrit (`docs/revue-externe/etalon/`).

@@ -24,7 +24,7 @@
 - Deux agents qui construisent en même temps, au plus, dans un conteneur de quatre cœurs. Au-delà : des
   séances filles, une par leçon.
 - Un agent commite au fil de l'eau sur sa branche : un travail non commité se perd quand l'agent est arrêté.
-- Un serveur s'arrête par son numéro de processus (`ss -ltnp | grep ':<port> '`, puis `kill`), jamais par `pkill -f`.
+- Un serveur s'arrête par son numéro de processus (`lsof -ti :<port>`, ou `ss -ltnp | grep ':<port> '` quand `ss` est là ; puis `kill`), jamais par `pkill -f`.
 - Le rapport d'un agent est un témoignage, pas une preuve : regarder le diff et au moins les captures des
   étapes changées avant de fusionner.
 
