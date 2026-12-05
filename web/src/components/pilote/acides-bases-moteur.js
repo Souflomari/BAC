@@ -652,7 +652,7 @@ export function monterPilote(root) {
         set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, pkv: 0, eq50: 0, tit: "Le rapport des formes d’un couple" }),
         sujet: "à pH = pK_A, [A⁻]_éq = [AH]_éq",
         text: [
-          `Dans une solution contenant le couple CH₃COOH/CH₃COO⁻ (pK_A = ${pkaEth}), les deux formes ont la même concentration : [CH₃COO⁻]_éq = [CH₃COOH]_éq.`,
+          `Dans une solution contenant le couple CH₃COOH/CH₃COO⁻, les deux formes ont la même concentration : [CH₃COO⁻]_éq = [CH₃COOH]_éq.`,
           "Que vaut alors le pH ?",
         ],
         pari: {
