@@ -142,7 +142,8 @@ export function outilsRlc(ctx) {
   const { fx, setFx } = O;
   function lab(parent, x, y, str, cls, anchor, fs = 26) {
     const t = fx(parent, x, y, "", cls, anchor);
-    t.__fs = fs; t.__s = null; setFx(t, str);
+    // au téléphone, les indices et exposants (0,7 × fs) partent de 9 px réels au lieu de 7 : fs monte d'un quart
+    t.__fs = typeof matchMedia === "function" && matchMedia("(max-width: 639px)").matches ? fs * 1.25 : fs; t.__s = null; setFx(t, str);
     return t;
   }
   function titre(g, t, s, x = 500) {

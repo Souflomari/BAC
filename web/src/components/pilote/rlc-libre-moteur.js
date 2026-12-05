@@ -402,7 +402,7 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const V=STEPS.filter(s=>s.verifie),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
+  const V=STEPS.filter(s=>s.verifie||(s.pari&&s.pari.opts.some(o=>o.ok))),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','R mise à tort dans la période propre'],['q2','l’énergie dissipée entre deux maxima']];
   const res=Q.map(([k])=>ctx.juste(k));

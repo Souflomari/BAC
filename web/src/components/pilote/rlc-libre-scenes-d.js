@@ -187,6 +187,8 @@ scene("couple", {
 
     /* l'axe des temps, l'axe de u_C et sa graduation */
     show(this.tkG, tg); setFx(this.tT, tg > 0.5 ? "*t* (ms)" : "*t*");
+    // sans graduation, « t » se pose au bout de l’axe ; avec, « t (ms) » passe sous les nombres, qu’il ne doit pas toucher
+    const tard = tg > 0.5; this.tT.setAttribute("text-anchor", tard ? "end" : "start"); setX(this.tT, tard ? 996 : X1 + 24); setY(this.tT, tard ? IB + 60 : IB + 9);
     setL(this.uZero, X0, Yu(0), X1, Yu(0));
     this.uK.forEach((k) => {
       const ok = k.v >= umin - 0.4 && k.v <= umax + 0.4 && (umax <= 6.5 || k.v % 6 === 0) ? 1 : 0;

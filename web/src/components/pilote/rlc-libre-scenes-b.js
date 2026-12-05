@@ -50,7 +50,7 @@ function axeTemps(T) {
 function dbl(parent, txt, cls = "k-ink") {
   const g = E("g", {}, parent);
   const l = line(g, cls, 3.5, { "marker-start": "url(#rlarw)", "marker-end": "url(#rlarw)" });
-  const t = lab(g, 0, 0, txt, "rl-l rl-halo s-ink", "middle", 26);
+  const t = lab(g, 0, 0, txt, "rl-l s-ink", "middle", 26);
   return { g, l, t, set(x1, x2, y, tx) { setL(l, x1, y, x2, y); setT(t, (x1 + x2) / 2, y - 14); if (tx != null) setFx(t, tx); } };
 }
 
