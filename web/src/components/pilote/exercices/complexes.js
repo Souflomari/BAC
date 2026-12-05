@@ -83,7 +83,7 @@ export const EXERCICES = [
     titre: "Parties réelle et imaginaire, égalité de deux complexes",
     niveau: 1,
     capacites: ["maths-sexp 2.4.1", "maths-sm 2.2.1"],
-    erreurs: ["le i gardé dans la partie imaginaire", "parties réelle et imaginaire échangées", "le i gardé dans l’inconnue réelle d’une égalité", "imaginaire pur : la mauvaise partie annulée"],
+    erreurs: ["le i gardé dans la partie imaginaire", "parties réelle et imaginaire échangées", "signe du terme constant perdu dans une égalité", "imaginaire pur : la mauvaise partie annulée"],
     gen(h) {
       const [a, b] = tirer(h, () => [nonNul(h, -6, 6), nonNul(h, -6, 6)], ([a, b]) => a !== b);
       const im = opts(h, D(b), [
@@ -96,14 +96,14 @@ export const EXERCICES = [
         return { p, r, x, y, qq, s, u: p * x + qq, v: r * y + s };
       }, (e) => {
         const sw = [qdiv(Q(e.v - e.qq), Q(e.p)), qdiv(Q(e.u - e.s), Q(e.r))];
-        const ig = C(qdiv(Q(-e.s), Q(e.r)), qdiv(Q(e.v), Q(e.r)));
-        return distincts([`${e.x}|${e.y}`, `${sw[0]}|${sw[1]}`, ckey(ig)]) && qnum(sw[0]) !== e.x && ig.im[0] !== 0;
+        const ig = qdiv(Q(e.v + e.s), Q(e.r));
+        return distincts([`${e.x}|${e.y}`, `${sw[0]}|${sw[1]}`, `${e.x}|${ig}`]) && qnum(sw[0]) !== e.x;
       });
       const sw = [qdiv(Q(e.v - e.qq), Q(e.p)), qdiv(Q(e.u - e.s), Q(e.r))];
-      const ig = C(qdiv(Q(-e.s), Q(e.r)), qdiv(Q(e.v), Q(e.r)));
+      const ig = qdiv(Q(e.v + e.s), Q(e.r));
       const eq = opts(h, D(`x = ${e.x} \\text{ et } y = ${e.y}`), [
         { t: D(`x = ${qt(sw[0])} \\text{ et } y = ${qt(sw[1])}`), fb: "Tu as comparé la partie réelle d’un côté à la partie imaginaire de l’autre. On compare abscisse avec abscisse, ordonnée avec ordonnée.", erreur: "parties réelle et imaginaire échangées" },
-        { t: D(`x = ${e.x} \\text{ et } y = ${ct(ig)}`), fb: "Tu as gardé le $i$ dans la partie imaginaire. Ici $y$ est un réel : $ry + s = v$, sans $i$.", erreur: "le i gardé dans l’inconnue réelle d’une égalité" },
+        { t: D(`x = ${e.x} \\text{ et } y = ${qt(ig)}`), fb: "Tu as déplacé le terme constant de la partie imaginaire sans changer son signe. De $ry + s = v$, on tire $ry = v - s$.", erreur: "signe du terme constant perdu dans une égalité" },
       ]);
       // imaginaire pur : (m − k) + (m + j)i
       const [k, j] = tirer(h, () => [nonNul(h, -5, 5), nonNul(h, -5, 5)], ([k, j]) => k !== -j && k !== j);
@@ -174,7 +174,7 @@ export const EXERCICES = [
     titre: "Le quart de tour : $iz$, $-z$ et $\\bar z$",
     niveau: 1,
     capacites: ["maths-sm 2.2.3", "maths-sexp 2.4.4"],
-    erreurs: ["multiplier par i = échanger les parties", "conjugué pris pour l’opposé", "opposé pris pour le conjugué", "conjugué pris pour la symétrie d’axe vertical", "quart de tour pris pour un demi-tour"],
+    erreurs: ["multiplier par i = échanger les parties", "conjugué pris pour l’opposé", "opposé pris pour le conjugué", "conjugué pris pour la symétrie d’axe vertical", "quart de tour pris pour un demi-tour", "demi-tour pris pour un quart de tour"],
     gen(h) {
       const [a, b] = tirer(h, () => [nonNul(h, -4, 4), nonNul(h, -4, 4)], ([a, b]) => a + b !== 0 && a !== b);
       const z = C(a, b);
@@ -189,7 +189,7 @@ export const EXERCICES = [
         { t: dz(vert), fb: "Tu as changé le signe de la partie réelle. Le conjugué change le signe de la partie imaginaire : le miroir est l’axe des réels, pas l’axe vertical.", erreur: "conjugué pris pour la symétrie d’axe vertical" },
       ]);
       const q3 = opts(h, "un demi-tour autour de $O$", [
-        { t: "un quart de tour autour de $O$", fb: "Tu as compté une seule multiplication par $i$. Multiplier par $i^2 = -1$ fait deux quarts de tour.", erreur: "quart de tour pris pour un demi-tour" },
+        { t: "un quart de tour autour de $O$", fb: "Tu as compté une seule multiplication par $i$. Multiplier par $i^2 = -1$ fait deux quarts de tour.", erreur: "demi-tour pris pour un quart de tour" },
         { t: "la symétrie par rapport à l’axe des réels", fb: "Tu as pris la multiplication par $i^2$ pour le conjugué. Multiplier par $-1$ est la symétrie de centre $O$.", erreur: "opposé pris pour le conjugué" },
       ]);
       return {
@@ -295,7 +295,7 @@ export const EXERCICES = [
     titre: "Module et distance",
     niveau: 2,
     capacites: ["maths-sexp 2.4.4", "maths-sm 2.2.3"],
-    erreurs: ["module = a + b", "module sans la racine", "distance lue sur |z_B| au lieu de |z_B − z_A|", "module d’un produit lu comme une somme"],
+    erreurs: ["module = a + b", "module sans la racine", "distance lue sur OB au lieu de AB", "module d’un produit lu comme une somme"],
     gen(h) {
       const T = [[3, 4], [4, 3], [5, 12], [12, 5], [6, 8], [8, 6], [8, 15], [15, 8]];
       const [a0, b0] = h.pick(T), a = a0 * h.pick([1, -1]), b = b0 * h.pick([1, -1]);
@@ -309,7 +309,7 @@ export const EXERCICES = [
       });
       const A = C(g.xa, g.ya), B = C(g.xb, g.yb), df = csub(B, A);
       const dist = opts(h, D(racTex(cmod2(df)[0])), [
-        { t: D(racTex(cmod2(B)[0])), fb: "Tu as calculé $OB = |z_B|$, la distance de $B$ à l’origine. $AB$ est la distance de $A$ à $B$ : il faut la différence $z_B - z_A$.", erreur: "distance lue sur |z_B| au lieu de |z_B − z_A|" },
+        { t: D(racTex(cmod2(B)[0])), fb: "Tu as calculé $OB = |z_B|$, la distance de $B$ à l’origine. $AB$ est la distance de $A$ à $B$ : il faut la différence $z_B - z_A$.", erreur: "distance lue sur OB au lieu de AB" },
         { t: D(String(Math.abs(df.re[0]) + Math.abs(df.im[0]))), fb: "Tu as additionné les valeurs absolues des parties réelle et imaginaire. Le module est une racine de somme de carrés, comme Pythagore.", erreur: "module = a + b" },
       ]);
       const [u0, w0] = tirer(h, () => [h.pick([[3, 4], [5, 12], [8, 6]]), h.pick([[4, 3], [12, 5], [6, 8], [15, 8]])], ([x, y]) => Math.hypot(...x) !== Math.hypot(...y));
@@ -338,7 +338,7 @@ export const EXERCICES = [
     titre: "Un cercle donné par un module",
     niveau: 2,
     capacites: ["maths-sexp 2.4.4", "maths-sm 2.2.3"],
-    erreurs: ["centre de signe opposé", "rayon r² au lieu de r", "|z + k| lu |z| + k"],
+    erreurs: ["centre de signe opposé", "rayon r² au lieu de r", "terme qui accompagne z oublié : centre pris en O"],
     gen(h) {
       const W = tirer(h, () => {
         const f = h.int(0, 2), k = h.int(2, 4);
@@ -347,19 +347,20 @@ export const EXERCICES = [
       const { w, r } = W;
       const p = cneg(w);
       const expr = p.im[0] === 0 ? `z ${p.re[0] < 0 ? "-" : "+"} ${Math.abs(p.re[0])}` : p.re[0] === 0 ? `z ${p.im[0] < 0 ? "-" : "+"} ${Math.abs(p.im[0]) === 1 ? "" : Math.abs(p.im[0])}i` : `z + (${ct(p)})`;
+      const moins = expr.startsWith("z -");
       const [lib, val, valp] = w.re[0] !== 0 ? ["la partie réelle", qnum(w.re), qnum(p.re)] : ["la partie imaginaire", qnum(w.im), qnum(p.im)];
       const centre = (x) => `$\\text{le cercle de centre } ${ct(x)} \\text{ et de rayon } ${r}$`;
       const q1 = opts(h, centre(w), [
-        { t: centre(p), fb: `Tu as pris pour centre l’affixe qui apparaît dans l’égalité. $|z - \\omega| = r$ est la distance de $M$ à $\\omega$ : ici $${expr} = z - (${ct(w)})$, donc le centre est $${ct(w)}$.`, erreur: "centre de signe opposé" },
+        { t: centre(p), fb: moins ? `Tu as changé le signe : $${expr}$ est déjà de la forme $z - \\omega$, donc le centre est $\\omega = ${ct(w)}$ lui-même.` : `Tu as pris pour centre l’affixe qui apparaît dans l’égalité. $|z - \\omega| = r$ est la distance de $M$ à $\\omega$ : ici $${expr} = z - (${ct(w)})$, donc le centre est $${ct(w)}$.`, erreur: "centre de signe opposé" },
         { t: `$\\text{le cercle de centre } ${ct(w)} \\text{ et de rayon } ${r * r}$`, fb: "Tu as pris le carré du rayon. Dans $|z - \\omega| = r$, le rayon est $r$ lui-même.", erreur: "rayon r² au lieu de r" },
-        { t: `$\\text{le cercle de centre } O \\text{ et de rayon } ${r}$`, fb: "Tu as lu $|z + k|$ comme $|z| + k$. Le module d’une somme n’est pas la somme des modules : $|z - \\omega|$ est la distance à un point fixe.", erreur: "|z + k| lu |z| + k" },
+        { t: `$\\text{le cercle de centre } O \\text{ et de rayon } ${r}$`, fb: `Tu as oublié le terme qui accompagne $z$ : $|${expr}|$ est la distance de $M$ au point d’affixe $${ct(w)}$, pas à $O$.`, erreur: "terme qui accompagne z oublié : centre pris en O" },
       ]);
       return {
         enonce: `<p>Le plan est rapporté à un repère orthonormé. $M$ est le point d’affixe $z$.</p><p>On considère l’ensemble $(E)$ des points $M$ tels que $|${expr}| = ${r}$.</p>`,
         questions: [
           { type: "qcm", q: "L’ensemble $(E)$ est…", options: q1 },
           { type: "nombre", q: `Quelle est ${lib} de l’affixe du centre de $(E)$ ?`, reponse: val, tol: { abs: 0.01 }, indice: `Écris $|${expr}|$ sous la forme $|z - \\omega|$.`,
-            pieges: [{ v: valp, fb: "Tu as lu la valeur dans l’égalité sans changer le signe. $z + k = z - (-k)$ : le centre est $-k$.", erreur: "centre de signe opposé" }] },
+            pieges: [{ v: valp, fb: moins ? "Tu as changé le signe : dans $z - \\omega$, le centre est $\\omega$ lui-même." : "Tu as lu la valeur dans l’égalité sans changer le signe. $z + k = z - (-k)$ : le centre est $-k$.", erreur: "centre de signe opposé" }] },
         ],
         correction: [
           { tex: `|${expr}| = |z - (${ct(w)})| = ${r}`, r: "On écrit le module comme une distance : $|z - \\omega|$." },
@@ -372,7 +373,7 @@ export const EXERCICES = [
   /* 8 — le second degré à coefficients réels, Δ < 0 */
   {
     id: "second-degre-reel",
-    titre: "Une équation du second degré à coefficients réels, $\\Delta < 0$",
+    titre: "Une équation du second degré à coefficients réels, dans $\\mathbb{C}$",
     niveau: 2,
     capacites: ["maths-sexp 2.4.8", "maths-sm 2.2.5"],
     erreurs: ["Δ < 0 : aucune solution", "a oublié au dénominateur", "signe de −b perdu", "√(−Δ) écrit sans le i", "a oublié dans 4ac", "signe de −4ac perdu dans Δ"],
@@ -395,9 +396,9 @@ export const EXERCICES = [
       const fautes = [{ t: "aucune solution", fb: "Tu as conclu comme dans $\\mathbb{R}$ : $\\Delta < 0$, aucune solution. Dans $\\mathbb{C}$, il y a deux solutions conjuguées.", erreur: "Δ < 0 : aucune solution" }];
       if (p[0] !== 0) fautes.push({ t: sol(qneg(p), qc, r3), fb: "Tu as perdu le signe de $-b$ : la partie réelle est $-\\dfrac{b}{2a}$.", erreur: "signe de −b perdu" });
       if (a > 1) fautes.push({ t: sol(qmul(p, Q(a)), qmul(qc, Q(a)), r3), fb: "Tu as oublié $a$ au dénominateur : les solutions sont $\\dfrac{-b \\pm i\\sqrt{-\\Delta}}{2a}$, pas $\\dfrac{\\dots}{2}$.", erreur: "a oublié au dénominateur" });
-      // sans le i : la racine du discriminant reste écrite, jamais un nombre (« 1 − 1 » se lirait comme un calcul)
-      const sansI = (sg) => `\\dfrac{${-b === 0 ? (sg === "-" ? "-" : "") : `${-b}${sg}`}\\sqrt{${-delta}}}{${2 * a}}`;
-      fautes.push({ t: `$z = ${sansI("-")} \\text{ ou } z = ${sansI("+")}$`, fb: "Tu as écrit $\\sqrt{-\\Delta}$ sans le $i$ : les solutions ne sont pas réelles. Elles s’écrivent $\\dfrac{-b \\pm i\\sqrt{-\\Delta}}{2a}$.", erreur: "√(−Δ) écrit sans le i" });
+      // sans le i : les deux réels p ± q, réduits comme les autres options (jamais « 3 − 1 », qui se lirait comme un calcul)
+      const reel = (sg) => (r3 === 1 ? qt(qadd(p, sg < 0 ? qneg(qc) : qc)) : rootTex(p, qc, r3, sg, false));
+      fautes.push({ t: `$z = ${reel(-1)} \\text{ ou } z = ${reel(1)}$`, fb: "Tu as écrit $\\sqrt{-\\Delta}$ sans le $i$ : les solutions ne sont pas réelles. Elles s’écrivent $\\dfrac{-b \\pm i\\sqrt{-\\Delta}}{2a}$.", erreur: "√(−Δ) écrit sans le i" });
       const vus = new Set([bonne]);
       const sols = fautes.filter((f) => !vus.has(f.t) && vus.add(f.t));
       const q1 = opts(h, bonne, sols.slice(0, 3));
@@ -460,7 +461,8 @@ export const EXERCICES = [
           { tex: `z = ${A.r} \\quad\\text{ou}\\quad ${poly(1, b, c)} = 0`, r: "Un produit est nul si l’un des facteurs est nul." },
           { tex: `\\Delta = ${b * b - 4 * c}, \\quad z = ${A.p}\\pm ${A.q === 1 ? "" : A.q}i`, r: "Le facteur du second degré a deux solutions conjuguées." },
           { tex: `Z^2 ${s > 0 ? "-" : "+"} ${Math.abs(s)}Z ${pr < 0 ? "-" : "+"} ${Math.abs(pr)} = 0 \\iff Z = ${B[0]} \\text{ ou } Z = ${B[1]}`, r: "Le changement d’inconnue ramène au second degré." },
-          { tex: `z^2 = ${B[0]} \\text{ ou } z^2 = ${B[1]}`, r: "On revient à $z$ : chaque $Z$ donne deux solutions opposées." },
+          { tex: `z^2 = ${B[0]} \\text{ ou } z^2 = ${B[1]}`, r: "On revient à $z$ : $z^2 = Z$." },
+          { tex: `z = ${pm(B[0])} \\text{ ou } z = ${pm(B[1])}`, r: "Chaque $Z$ donne deux solutions opposées." },
         ],
       };
     },
