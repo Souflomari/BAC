@@ -2,6 +2,8 @@
 
 Leçon écrite par la chaîne dans sa propre séance (PR 23, commit 3fcb8cf6 ; relecture dans le navigateur : [rapport 24](24-relecture-rlc-libre.md)). Ce rapport garde la suite : deux lecteurs à question unique (science et calculs ; exercices), sans navigateur ; un correcteur ; un lecteur neuf sur le diff ; une reprise ; puis ce que la séance principale a vu sur les captures avant de fusionner. Les constats sont enregistrés tels que rendus.
 
+La leçon est entrée sur la branche de travail en un seul commit (1a5baaff) : les hash cités aux sections 1 à 4 sont ceux des branches de la leçon et de sa correction (`lecon/rlc-libre`, PR 23, pour l'écriture ; branches locales pour la correction).
+
 ## 1. Les deux lecteurs (commit 3fcb8cf6)
 
 ### Bloquants (5 ; l’exercice 1 est signalé par les deux lecteurs)
@@ -190,7 +192,7 @@ Non vérifié : Pas regardé les six captures à 300 ms de l'entrée et de la r�
 
 ## 5. Vu par la séance principale avant la fusion
 
-Étapes regardées : `oscillo`, `regimes`, `t0-calc`, `bac-Em`, `quart`, `i-t` à 390 px ; `periode-energie` (bande de révélation), `oscillo`, `regimes` à 1280 px ; exercices 1, 2, 5 et 7 à 390 px. Deux défauts trouvés à la capture, que ni les lecteurs sans navigateur ni les comptages ne pouvaient voir, corrigés à la main (commit 7ab7dfbc) :
+Étapes regardées : `oscillo`, `regimes`, `t0-calc`, `bac-Em`, `quart`, `i-t` à 390 px ; `periode-energie` (bande de révélation), `oscillo`, `regimes` à 1280 px ; exercices 1, 2, 5 et 7 à 390 px. Deux défauts trouvés à la capture, que ni les lecteurs sans navigateur ni les comptages ne pouvaient voir, corrigés à la main (commit 1dc4d225) :
 
 - **exercice 2** : les trois schémas et les trois courbes tenaient dans un seul dessin, réduit à 390 px au point que les étiquettes mesuraient 5 px. Un dessin par schéma, dans une rangée qui passe à la ligne (classe `exos-rang` de la feuille commune des exercices) ;
 - **exercice 1** (défaut né de la correction) : la figure du second circuit s’affichait entre l’énoncé et la question a, qui porte sur le premier, et la question b disait « ci-dessous ». L’énoncé annonce maintenant le second circuit et sa figure.

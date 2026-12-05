@@ -15,6 +15,9 @@
 
 - Au début d'une séance, écrire dans `.git/attribution` les lignes d'attribution que la séance impose. Le
   crochet `scripts/git-hooks/commit-msg` les pose sur chaque commit de ce clone, agents compris.
+- Le travail d'une séance fille (sa propre signature, sa propre branche, sa PR) entre ici en **un commit de
+  cette séance** qui dit d'où il vient (`git commit-tree` sur l'arbre fusionné) : le garde refuse une autre
+  signature, et on ne réécrit ni les commits d'une autre séance ni le garde pour passer.
 
 ## Déléguer
 
