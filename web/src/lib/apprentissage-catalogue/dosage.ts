@@ -61,7 +61,7 @@ export const DOSAGE: CatalogueLecon = {
     bande: { capacites: [], juste: null, options: [{ t: "autour de 12 mL", e: "aucune" }, { t: "avant 4 mL", e: "aucune" }, { t: "jamais", e: "aucune" }] },
     choix: { capacites: IND, juste: 0, options: [{ t: "la phénolphtaléine", e: "aucune" }, { t: "le rouge de méthyle", e: "dos.indicateur-zone" }, { t: "l’hélianthine", e: "dos.indicateur-zone" }] },
     bbt: { capacites: IND, juste: 0, options: [{ t: "avant l’équivalence : il ne conv", e: "aucune" }, { t: "à l’équivalence : il convient ca", e: "dos.ph-equival-7" }, { t: "après l’équivalence : il vire tr", e: "dos.indicateur-zone" }] },
-    dilution: { capacites: EXPL, juste: 0, options: [{ t: "4,80 mol·L⁻¹", e: "aucune" }, { t: "4,8 × 10−4 mol·L⁻¹", e: "dos.dilution-chaine" }, { t: "4,8 × 10−2 mol·L⁻¹", e: "dos.dilution-chaine" }] },
+    dilution: { capacites: EXPL, juste: 0, options: [{ t: "4,8 × 100 mol·L⁻¹", e: "aucune" }, { t: "4,8 × 10−4 mol·L⁻¹", e: "dos.dilution-chaine" }, { t: "4,8 × 10−2 mol·L⁻¹", e: "dos.dilution-chaine" }] },
     masse: { capacites: EXPL, juste: 0, options: [{ t: "37 g", e: "aucune" }, { t: "3,7 g", e: "dos.dilution-chaine" }, { t: "0,74 g", e: "dos.prise-essai" }] },
     etiquette: { capacites: EXPL, juste: 0, options: [{ t: "499 g·L⁻¹", e: "aucune" }, { t: "0,0462 g·L⁻¹", e: "inattention" }, { t: "21,7 g·L⁻¹", e: "inattention" }] },
     "etiquette-ccl": { capacites: EXPL, juste: 0, options: [{ t: "l’étiquette est vérifiée : l’éca", e: "aucune" }, { t: "l’étiquette est vérifiée : 499 g", e: "inattention" }, { t: "l’étiquette n’est pas vérifiée :", e: "dos.etiquette-stricte" }] },
