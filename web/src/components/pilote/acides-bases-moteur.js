@@ -402,7 +402,7 @@ export function monterPilote(root) {
           apres: { html: "<p>Pour une équation donnée, K ne dépend que de la température : elle est indépendante des concentrations initiales.</p>" },
           ...BET([
             ["la chauffer", "Oui : chauffer la solution change la température, et K est associée à l’équation de la réaction à une température donnée.", 1],
-            [`la diluer ${fDil} fois`, "K supposée dépendre de la concentration : les trois flacons ont des concentrations différentes et pourtant le même K."],
+            ["attendre plus longtemps", "K supposée grandir avec la durée : une fois l’équilibre atteint, Q_r,éq vaut K et plus rien ne change, aussi longtemps qu’on attende."],
             ["y ajouter un catalyseur", "Catalyseur supposé déplacer l’équilibre : il accélère autant les deux sens et laisse K inchangé."],
           ]),
         },

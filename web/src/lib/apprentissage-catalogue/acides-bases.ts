@@ -50,7 +50,7 @@ export const ACIDES_BASES: CatalogueLecon = {
     "qr-exposants": { capacites: QR, juste: 0, options: [{ t: "[Cr³⁺] / [Ag⁺]3", e: "aucune" }, { t: "[Cr³⁺] / (3[Ag⁺])", e: "ab.coef-facteur" }, { t: "[Cr³⁺] / [Ag⁺]", e: "ab.coef-oublie" }] },
     "trois-flacons": { capacites: [], juste: null, options: [{ t: "triple", e: "aucune" }, { t: "garde la même valeur", e: "aucune" }, { t: "est divisé par 10", e: "aucune" }] },
     "meme-k-calc": { capacites: K, juste: 0, options: [{ t: "1,64 × 10−5", e: "aucune" }, { t: "1,45 × 10−5", e: "ab.acide-intact" }, { t: "1,37 × 10−1", e: "ab.qr-carre-oublie" }] },
-    "k-nom": { capacites: [], juste: null, options: [{ t: "la chauffer", e: "aucune" }, { t: "la diluer 10 fois", e: "aucune" }, { t: "y ajouter un catalyseur", e: "aucune" }] },
+    "k-nom": { capacites: [], juste: null, options: [{ t: "la chauffer", e: "aucune" }, { t: "attendre plus longtemps", e: "aucune" }, { t: "y ajouter un catalyseur", e: "aucune" }] },
     "tau-k": { capacites: TAUK, juste: 0, options: [{ t: "de K et de C", e: "aucune" }, { t: "de K seulement", e: "tnt.conditions-sans-effet" }, { t: "de C seulement", e: "ab.k-sans-effet" }] },
     "dilution-k": { capacites: QR, juste: 0, options: [{ t: "K / 10", e: "aucune" }, { t: "K", e: "ab.confond-qr-et-k" }, { t: "10 K", e: "ab.qr-inverse" }] },
     "dilution-sens": { capacites: [], juste: null, options: [{ t: "il remonte jusqu’à K : la réacti", e: "aucune" }, { t: "il reste à K / 10 : la réaction", e: "aucune" }, { t: "il descend encore : la dilution", e: "aucune" }] },
