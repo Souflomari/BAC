@@ -66,3 +66,40 @@ aussi rangé sous `page`.
    `type` et par `visible`, et la liste « à arbitrer ».
 4. Confirmer à la main les appariements douteux et arbitrer les constats hors liste. Un vrai défaut
    nouveau peut s'ajouter au cas, avec sa source : la liste ne fait que grandir.
+
+## Première mesure : notre relecteur, le 5 décembre 2026
+
+Le relecteur de la chaîne (`relecteur-navigateur`, avec le paquet de captures et les exemples notés), rejoué
+à l'aveugle sur quatre cas de mesure, une seule passe par cas. Constats bruts et comptages dans
+[`mesures/2026-12-05-relecteur/`](mesures/2026-12-05-relecteur/). L'appariement se fait par clé d'étape : un
+constat sur la bonne étape compte comme « retrouvé » même s'il vise autre chose, donc ces chiffres sont des
+**plafonds**.
+
+| Cas | Bloquants retrouvés | Tous défauts retrouvés | Constats hors liste (à arbitrer) |
+|---|---|---|---|
+| `tnt-1` | 5 / 13 | 21 / 46 | 9 |
+| `tnt-2` | 5 / 7 | 8 / 17 | 8 |
+| `acides-bases-1` | 8 / 17 | 18 / 48 | 6 |
+| `dosage-1` | 12 / 23 | 37 / 85 | 1 |
+| **Ensemble** | **30 / 60 (50 %)** | **84 / 196 (43 %)** | 24 |
+
+Par type, sur les quatre cas : réponse lisible avant la question 20 / 32 ; forme des options 11 / 18 ; mise en
+page 23 / 36 ; texte 16 / 50 ; **science 4 / 17** ; **exercices 1 / 20** ; défauts visibles seulement en
+mouvement 1 / 5, à la révélation 4 / 10.
+
+Les trois autres composants, sur les mêmes cas (étapes portant une fuite connue : 45) :
+
+| Composant | Étapes signalées | Dont sur une fuite connue | Fuites connues touchées |
+|---|---|---|---|
+| `pilotes-fuites` (texte du moteur) | 24 | 11 | 24 % |
+| `pilotes-fuites-ecran` (écran rendu) | 11 | 7 | 16 % |
+| candidat aveugle | 104 sur 109 questions | 30 | 79 % |
+
+Ce que cela dit. **Une passe de relecture trouve la moitié des défauts bloquants connus** : c'est pourquoi une
+seconde relecture en trouvait toujours. Le relecteur regarde l'écran et la forme, peu la science, presque
+pas les exercices. Les deux contrôles automatiques sont étroits mais justes une fois sur deux : ils gardent
+leur place de filet. **Le candidat aveugle signale presque toutes les questions : il ne trie rien, il sort
+de la chaîne.** Limites : quatre cas, une passe, un seul relecteur ; les listes de défauts connus viennent
+elles-mêmes de relecteurs de la même famille de modèles ; le paquet de captures n'a pas pu être produit pour
+`acides-bases-1` (leçon trop ancienne pour l'outil), où le relecteur a donc travaillé sans lui.
+

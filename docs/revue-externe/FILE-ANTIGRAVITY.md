@@ -6,12 +6,38 @@
 > relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
 
 > **Lot courant** (c'est cette ligne que tu suis quand on ne te dit pas quel genre traiter ; Claude la
-> change et la pousse, tu la relis à chaque lancement) : **1° le lot 7, genre `verifier-cles` ; 2° le lot 6,
-> genre `lecon-complete`.** Tu passes au second quand le premier n'a plus de ligne « à faire ».
+> change et la pousse, tu la relis à chaque lancement) : **1° le lot 8, genre `relire` (quatre
+> lignes : c'est une mesure) ; 2° le lot 7, genre `verifier-cles` ; 3° le lot 6, genre `lecon-complete`.** Tu
+> passes au suivant quand le précédent n'a plus de ligne « à faire ».
 >
 > Les lots 1 à 5 sont fermés : la correction d'acides-bases, la seconde passe du dosage et les leçons du RLC
 > libre et de la génétique humaine se finissent chez Claude ; ne les reprends pas
 > ([ADR 0049](../decisions/0049-chaine-v2-modeles-ouverture.md), [la chaîne](../PIPELINE.md)).
+
+## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
+
+Nous mesurons les relecteurs : sur ces quatre états passés de leçons, les défauts sont connus, et notre propre
+relecteur vient d'être mesuré dessus. À toi, dans les mêmes conditions, pour savoir ce que ton regard ajoute.
+**Ce lot ne vaut que si tu relis à l'aveugle** : tu n'ouvres ni `docs/revue-externe/rapports/`, ni
+`docs/revue-externe/etalon/`, ni le plan de la leçon dans `docs/refonte/specs/`, ni l'historique git au-delà du
+commit donné ; tu ne cherches pas ce que la leçon est devenue. Si tu as lu l'un de ces fichiers par ailleurs,
+dis-le en tête de ton rapport : la mesure sera écartée, sans reproche.
+
+Pour chaque ligne : crée une copie de travail sur le commit (`git worktree add ../etalon-<cas> <commit>`),
+installe et sers la leçon de cette copie (`npm ci` puis `npx next dev` dans son dossier `web/`), relis
+`/pilote/<leçon>` en entier comme le veut le flux (chaque question avant la réponse, les animations en
+mouvement, les exercices, le téléphone), **refais le calcul de chaque question chiffrée**. Rends un seul
+fichier, `docs/revue-externe/etalon/mesures/neon/<cas>.md`, sur la branche `antigravity/etalon-<cas>` (créée
+depuis `claude/vibrant-fermi-v1lxj5`), en PR brouillon : trois listes (bloquant, à corriger, à discuter), chaque
+constat sur une ligne qui commence par la **clé exacte de l'étape entre accents graves** (ou `exercice <n>`,
+`bilan`, `page`), puis le défaut et sa preuve ; à la fin, ce que tu n'as pas vérifié. Tu ne corriges rien.
+
+| # | Cas | Leçon | Commit | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|---|---|
+| 1 | `tnt-1` | `transformations-non-totales` | `0d9fb972` | `antigravity/etalon-tnt-1` | à faire | | |
+| 2 | `dosage-1` | `dosage` | `7756c06b` | `antigravity/etalon-dosage-1` | à faire | | |
+| 3 | `acides-bases-1` | `acides-bases` | `d45bcc6f` | `antigravity/etalon-acides-bases-1` | à faire | | |
+| 4 | `tnt-2` | `transformations-non-totales` | `735ba9ff` | `antigravity/etalon-tnt-2` | à faire | | |
 
 ## Lot 6 — leçons complètes (flux [`lecon-complete`](../../.agents/skills/lecon-complete/SKILL.md), modèle : Neon)
 

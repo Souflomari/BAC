@@ -1,0 +1,148 @@
+Cas tnt-1 — leçon transformations-non-totales, commit 0d9fb972 (usage : mesure)
+
+Défauts connus, côte à côte avec les constats de la relecture (à confirmer à la main) :
+[x] n°1 bloquant · q2 · reponse-avant-question · statique
+      connu   : La scène du quiz affiche déjà quelle espèce est une base avant la question qui le demande.
+      relecture (bloquant) : Avant la question « laquelle est une base selon Brønsted ? », la scène affiche en grand « CH₃COO⁻ est une base » et dessous « au sens de Brønsted ».
+[ ] n°2 bloquant · vitesses · reponse-avant-question · revelation
+      connu   : Les suites et rétroactions des deux étapes précédentes disent déjà que le retour compense l’aller.
+[x] n°3 bloquant · double-fleche · reponse-avant-question · statique
+      connu   : Le texte de l’étape énonce la justification de la bonne option.
+      relecture (bloquant) : Le texte de l'étape dit « Les deux réactions ont lieu en même temps. Comment écrire l'équation ? ». La bonne option est « avec ⇄ : les deux réactions ont lieu …
+      relecture (bloquant) : Notation fausse à l'écran. Dans l'équation de la scène, les numéros de sens « 1 » et « 2 » sont empilés à droite de ⇄, devant CH₃COO⁻. On lit « CH₃COOH + H₂O ⇄…
+[x] n°4 bloquant · dilution-pourquoi · reponse-avant-question · revelation
+      connu   : Les rétroactions du pari précédent donnent l’explication que cette étape demande.
+      relecture (bloquant) : Les trois rétroactions du pari dilution-pari, quelle que soit l'option choisie, disent « A⁻ et H₃O⁺ se rencontrent moins souvent : le retour ralentit ». La bon…
+[x] n°5 bloquant · tableau · reponse-avant-question · statique
+      connu   : Texte, case « excès » et dérivation affichée tranchent d’avance ; un leurre nomme son erreur.
+      relecture (bloquant) : Avant la question « x_max = ? », le tableau de la scène affiche n₀(AH) = 1,0 × 10⁻³ et « excès » sous H₂O. La dérivation écrit n₀(AH) = C V = 1,0 × 10⁻³ mol et…
+      relecture (a-corriger) : L'étiquette de la question est cassée. « x_max = ? » s'affiche « x » à gauche, « max » flottant au milieu, « = ? » à droite. Même défaut aux étapes xf (« x f =…
+[ ] n°6 bloquant · inverse · reponse-avant-question · statique
+      connu   : Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir.
+[x] n°6 bloquant · attendre · reponse-avant-question · statique
+      connu   : Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir.
+      relecture (a-corriger) : Si l'élève choisit « monte jusqu'à 100 », la même phrase s'affiche deux fois de suite : « Plus il y a de A⁻ et de H₃O⁺, plus ils se rencontrent : le retour fin…
+[ ] n°6 bloquant · qui · reponse-avant-question · statique
+      connu   : Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir.
+[ ] n°6 bloquant · vitesses · reponse-avant-question · statique
+      connu   : Le titre de partie annonce la réaction inverse avant les questions qui la font découvrir.
+[ ] n°7 bloquant · comparer · science · statique
+      connu   : Dire que la réaction s’est arrêtée contredit l’équilibre dynamique que la leçon enseigne.
+[ ] n°7 bloquant · exercice 5 · science · statique
+      connu   : Dire que la réaction s’est arrêtée contredit l’équilibre dynamique que la leçon enseigne.
+[ ] n°8 bloquant · ampholyte · science · statique
+      connu   : L’équation d’une réaction limitée est écrite avec une flèche simple.
+[ ] n°9 bloquant · exercice 1 · exercice · statique
+      connu   : Quand le couple de l’eau est tiré, un leurre devient H₃O⁺ avec une rétroaction et une option absurdes.
+[x] n°10 a-corriger · equilibre · reponse-avant-question · statique
+      connu   : Le texte dit que le compte ne change plus, ce qui est la réponse.
+      relecture (bloquant) : Le texte de la question commence par « Le compte ne change plus : le système est dans un état d'équilibre », puis demande « ce qui ne change plus, c'est… ». La…
+      relecture (a-corriger) : L'étiquette « état d'équilibre » est tracée sur une ligne horizontale à la hauteur 8,2 du graphe, alors que le palier est à 4. Elle se lit comme une valeur, et…
+[x] n°11 a-corriger · transfert · reponse-avant-question · statique
+      connu   : L’étape loupe annonce les ions formés avant la question sur le transfert.
+      relecture (a-corriger) : La réponse a déjà été donnée. Le texte de l'étape loupe, juste avant, dit « Deux espèces vont apparaître : l'ion A⁻ et l'ion H₃O⁺ ». L'étape eau-base a écrit H…
+[x] n°12 a-corriger · tau-formule · reponse-avant-question · statique
+      connu   : Le cas proposé a déjà été tranché par une étape précédente.
+      relecture (bloquant) : La question demande τ pour l'acide chlorhydrique à pH 2,0. Le leurre « on ne peut pas : le volume V manque » est contredit par la ligne juste au-dessus (« V se…
+[x] n°13 a-corriger · attendre · reponse-avant-question · statique
+      connu   : L’axe gradué jusqu’à 20 exclut d’avance un leurre ; sa rétroaction ne nomme pas l’erreur.
+      relecture (a-corriger) : Si l'élève choisit « monte jusqu'à 100 », la même phrase s'affiche deux fois de suite : « Plus il y a de A⁻ et de H₃O⁺, plus ils se rencontrent : le retour fin…
+[x] n°14 a-corriger · bac-2b · reponse-avant-question · statique
+      connu   : La relation à démontrer est déjà citée dans l’étape précédente.
+      relecture (bloquant) : L'énoncé cité à l'étape précédente dit « montrer que α = 1 − τ ». Seule la bonne option commence par « α = 1 − τ ». C'est le cas noté bac-L : on choisit par co…
+[x] n°15 a-corriger · tau-def · forme-des-options · statique
+      connu   : La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres.
+      relecture (bloquant) : La bonne option de l'étape précédente (comparer) dit déjà « x_f < x_max : 4 % seulement de l'acide a réagi », et sa rétroaction dit « x_f vaut 4 % de x_max ». …
+[x] n°15 a-corriger · quasi-totale · forme-des-options · statique
+      connu   : La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres.
+      relecture (a-corriger) : Le texte cite « τ ≈ 0,99 » et la bonne option est la seule à porter ce nombre. Le leurre « avec ⇄, τ reste forcément loin de 1 » est contredit par l'écran (0,9…
+[x] n°15 a-corriger · q1 · forme-des-options · statique
+      connu   : La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres.
+      relecture (a-corriger) : La bonne option est la seule chiffrée et la seule justifiée. Le titre « Piège n° 1 des copies » écarte d'emblée le leurre « aucune » (il y a donc une erreur). …
+[ ] n°15 a-corriger · vitesses · forme-des-options · statique
+      connu   : La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres.
+[ ] n°15 a-corriger · bac · forme-des-options · statique
+      connu   : La bonne réponse se reconnaît à sa forme (longueur, justification) parmi les leurres.
+[x] n°16 a-corriger · palier · forme-des-options · statique
+      connu   : Les leurres affichent l’explication de leur propre erreur.
+      relecture (bloquant) : Le texte dit « en moyenne 4 molécules sur 100 ont cédé leur proton », et la bonne option recopie « 0,04 : 4 molécules sur 100 ». Les deux leurres s'annoncent :…
+      relecture (a-corriger) : Le nombre du texte diffère de la figure. Le texte et la courbe lisse disent « en moyenne 4 sur 100 », mais les points visibles de la série (tics 10 à 30) valen…
+[x] n°16 a-corriger · si-totale · forme-des-options · statique
+      connu   : Les leurres affichent l’explication de leur propre erreur.
+      relecture (a-corriger) : Le leurre « 1,0 × 10⁻², la valeur de C » s'annonce : il dit lui-même qu'il donne C et non un pH. La réponse « 2,0 » est aussi le pH du flacon d'acide chlorhydr…
+[x] n°16 a-corriger · tau-formule · forme-des-options · statique
+      connu   : Les leurres affichent l’explication de leur propre erreur.
+      relecture (bloquant) : La question demande τ pour l'acide chlorhydrique à pH 2,0. Le leurre « on ne peut pas : le volume V manque » est contredit par la ligne juste au-dessus (« V se…
+[x] n°16 a-corriger · hcl-zoom · forme-des-options · statique
+      connu   : Les leurres affichent l’explication de leur propre erreur.
+      relecture (a-corriger) : Le texte donne « dont τ = 1 », puis demande combien d'ions Cl⁻ sur 100 : la réponse 100 est la même donnée réécrite. L'option juste ajoute « on écrit → », la c…
+[x] n°16 a-corriger · dilution-calc · forme-des-options · statique
+      connu   : Les leurres affichent l’explication de leur propre erreur.
+      relecture (bloquant) : La révélation de dilution-pari affiche « τ passe de 0,04 à environ 0,12 », et la scène montre pH 3,92. La question suivante demande τ avec ce même pH, et la ré…
+[ ] n°17 a-corriger · qui · forme-des-options · statique
+      connu   : Un leurre ne correspond à aucune erreur réelle d’élève.
+[ ] n°18 a-corriger · sens · texte · revelation
+      connu   : Le texte du leurre et sa rétroaction ne visent pas la même erreur.
+[ ] n°19 a-corriger · page · science · mouvement
+      connu   : Le modèle animé rend le proton à « son » ion, alors que le retour vient de n’importe quelle molécule.
+[ ] n°20 a-corriger · bac · autre · statique
+      connu   : L’ordre des étapes du sujet est inversé : l’équation devrait venir d’abord.
+[ ] n°20 a-corriger · bac-eq · autre · statique
+      connu   : L’ordre des étapes du sujet est inversé : l’équation devrait venir d’abord.
+[ ] n°21 a-corriger · vitesse-avancement · autre · statique
+      connu   : Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée.
+[x] n°21 a-corriger · q3 · autre · statique
+      connu   : Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée.
+      relecture (bloquant) : La scène affiche « τ = 0,0132 » et « on trouve une fraction, le sujet écrit un pourcentage ». L'après de tau-def a dit « 0,040 et 4,0 % sont la même valeur ». …
+[x] n°21 a-corriger · si-totale · autre · statique
+      connu   : Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée.
+      relecture (a-corriger) : Le leurre « 1,0 × 10⁻², la valeur de C » s'annonce : il dit lui-même qu'il donne C et non un pH. La réponse « 2,0 » est aussi le pH du flacon d'acide chlorhydr…
+[ ] n°21 a-corriger · limitee · autre · statique
+      connu   : Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée.
+[x] n°21 a-corriger · palier · autre · statique
+      connu   : Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée.
+      relecture (bloquant) : Le texte dit « en moyenne 4 molécules sur 100 ont cédé leur proton », et la bonne option recopie « 0,04 : 4 molécules sur 100 ». Les deux leurres s'annoncent :…
+      relecture (a-corriger) : Le nombre du texte diffère de la figure. Le texte et la courbe lisse disent « en moyenne 4 sur 100 », mais les points visibles de la série (tics 10 à 30) valen…
+[ ] n°21 a-corriger · page · autre · statique
+      connu   : Des nombres sont écrits à la main au lieu d’être tirés des outils, dont une valeur non sourcée.
+[ ] n°22 a-corriger · exercice 4 · exercice · statique
+      connu   : Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses.
+[ ] n°22 a-corriger · exercice 7 · exercice · statique
+      connu   : Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses.
+[ ] n°22 a-corriger · exercice 8 · exercice · statique
+      connu   : Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses.
+[ ] n°22 a-corriger · exercice 9 · exercice · statique
+      connu   : Les étiquettes d’erreur de plusieurs leurres d’exercices sont fausses.
+[ ] n°23 a-corriger · exercice 7 · exercice · statique
+      connu   : Un tirage de τ trop large et un leurre mal formulé dans l’exercice sur la transformation limitée.
+[ ] n°24 a-corriger · exercice 10 · texte · statique
+      connu   : Fautes de langue dans les énoncés générés (« de un acide », accord de « seuls »).
+[ ] n°24 a-corriger · exercice 8 · texte · statique
+      connu   : Fautes de langue dans les énoncés générés (« de un acide », accord de « seuls »).
+
+Rappel sur les défauts connus (une entrée = un point du rapport sur une clé) :
+  bloquants                    5 / 13  38 %
+  ensemble                    21 / 46  46 %
+  points du rapport           13 / 24  54 %
+Par type :
+  autre                        3 / 8   38 %
+  exercice                     0 / 6   0 %
+  forme-des-options            8 / 11  73 %
+  reponse-avant-question      10 / 14  71 %
+  science                      0 / 4   0 %
+  texte                        0 / 3   0 %
+Par ce qu'il faut regarder :
+  mouvement                    0 / 1   0 %
+  revelation                   1 / 3   33 %
+  statique                    20 / 42  48 %
+
+À arbitrer (constats sur des clés sans défaut connu) : 9
+  - couples-eq (bloquant) : La réponse est donnée par l'étape précédente. Dans eau-base, la dérivation écrit CH₃COOH ⇄ CH₃COO⁻ + H⁺ avec la légende « le couple de l'acide », puis « l'eau …
+  - bac-2a (bloquant) : La ligne « en cours » affiche « C_A V − x » sous CH₃COOH, et la ligne finale affiche déjà x_f dans les autres colonnes. Seule la case cherchée est cachée. La r…
+  - bronsted (a-corriger) : L'étiquette est en avance sur le dessin. Dans la révélation, à 0,9 s, les étiquettes sont déjà NH₄⁺ et HO⁻ alors que le proton est encore en vol entre les deux…
+  - deux-flacons (a-corriger) : L'étiquette « 100 mL » du premier bécher sort du cadre : on lit « 00 mL » au bord gauche, aux étapes deux-flacons et ecart, sur ordinateur comme sur téléphone.
+  - premiers-tics (a-corriger) : La scène reste figée si l'élève clique « Tic suivant » pendant l'animation d'entrée. Chaque clic appelle ctx.stop(), ce qui arrête le seq {graph:1}. Résultat :…
+  - bac-ed (a-corriger) : La copie de la scène écrit « x_max = C_a V x_f = [H₃O⁺]_f V = 10⁻ᵖᴴ V » : les espaces qui séparaient les deux égalités sont écrasés par le SVG. On lit une égal…
+  - bac-ed (a-corriger) : Sur téléphone, la deuxième formule KaTeX du panneau (« x_max = C_a V x_f = [H₃O⁺]_f V = 10⁻ᵖᴴ V ») déborde à droite et se coupe sur « V ». Le texte de la copie…
+  - bac-conclure (a-corriger) : La bonne option « τ < 1 : la transformation est limitée (non totale) » fait 50 caractères, les leurres environ 30. C'est la seule qui donne un critère, et elle…
+  - eau-base (a-corriger) : Les deux demi-équations sont affichées avant la question « L'équation de la réaction ? », dont « l'eau capte le proton ». La question se réduit à les additionn…
