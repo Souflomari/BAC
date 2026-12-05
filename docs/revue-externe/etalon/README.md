@@ -103,3 +103,27 @@ de la chaîne.** Limites : quatre cas, une passe, un seul relecteur ; les listes
 elles-mêmes de relecteurs de la même famille de modèles ; le paquet de captures n'a pas pu être produit pour
 `acides-bases-1` (leçon trop ancienne pour l'outil), où le relecteur a donc travaillé sans lui.
 
+## Deuxième mesure : deux lecteurs spécialisés, le 5 décembre 2026
+
+Deux lecteurs sans navigateur, chacun avec une seule question, sur `tnt-1` et `dosage-1` : l'un refait la
+science et les calculs, l'autre tire et recalcule les exercices. Constats bruts dans
+[`mesures/2026-12-05-lentilles/`](mesures/2026-12-05-lentilles/). Même appariement par clé, mêmes plafonds
+(une clé « exercice n » est retrouvée dès qu'un constat porte sur cet exercice).
+
+| Cas | Bloquants : relecteur seul → avec les deux lecteurs | Tous défauts | Science | Exercices |
+|---|---|---|---|---|
+| `tnt-1` | 5 / 13 → 9 / 13 | 21 / 46 → 32 / 46 | 0 / 4 → 3 / 4 | 0 / 6 → 6 / 6 |
+| `dosage-1` | 12 / 23 → 18 / 23 | 37 / 85 → 62 / 85 | 3 / 10 → 5 / 10 | 0 / 11 → 11 / 11 |
+| **Ensemble** | **17 / 36 (47 %) → 27 / 36 (75 %)** | 58 / 131 → 94 / 131 | 3 / 14 → 8 / 14 | 0 / 17 → 17 / 17 |
+
+Coût : environ 220 000 jetons et dix minutes par lecteur, sans construire le site. Les deux lecteurs ont aussi
+rendu 16 constats hors liste ; trois, vérifiés à la main, sont de vrais défauts encore présents dans la leçon
+en ligne (une tolérance de 1 % sur une valeur proche de 1 qui accepte une réponse fausse, une correction qui
+dit « le pH est l'exposant de dix » pour une mantisse différente de 1, un retour qui affirme « très
+inférieur » quand le tirage ne le garantit pas).
+
+Décision : les deux lecteurs entrent dans la chaîne `lecon` à côté du relecteur dans le navigateur
+(`.claude/agents/relecteur-science.md`, `relecteur-exercices.md`), et passent une fois sur chaque leçon déjà en
+ligne. La science reste le point faible (8 sur 14) : c'est là que le regard d'une autre famille de modèles
+(lot 7 et lot 8 de la file d'Antigravity, solveur par l'API) est attendu.
+
