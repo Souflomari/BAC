@@ -57,9 +57,16 @@ critique.
   corrigé, vérifié ([rapport 22](revue-externe/rapports/22-verification-dosage.md)), puis une seconde passe
   (16 points, trois réponses lisibles avant la question, animations regardées en mouvement). Treizième
   leçon au format v3 ; elle n'est liée depuis aucune page. Non vérifié : thème sombre à 1280 px, thème
-  clair au téléphone, la reprise n'a pas été relue par un tiers. **Acides et bases** (PR 19, 51 étapes) :
-  relue ([rapport 21](revue-externe/rapports/21-relecture-acides-bases.md), 9 points bloquants), correction
-  reprise le 2026-12-04.
+  clair au téléphone, la reprise n'a pas été relue par un tiers. **Acides et bases** (PR 19, 51 étapes, 12 gabarits) est
+  **fusionnée le 2026-12-05**, quatorzième leçon au format v3 : relue
+  ([rapport 21](revue-externe/rapports/21-relecture-acides-bases.md), 9 points bloquants), corrigée deux fois,
+  vérifiée ([rapport 26](revue-externe/rapports/26-verification-acides-bases.md)), puis relue par trois
+  lecteurs à question unique ([rapport 27](revue-externe/rapports/27-relectures-specialisees-acides-bases.md)),
+  qui y ont encore trouvé quatre points bloquants : trois dans les exercices (une tolérance qui refusait la
+  méthode de la leçon dans deux exercices, un seuil contraire à la leçon, une tolérance qui acceptait τ = 1)
+  et une marque « pK_A = 4,8 » restée à l'écran une fraction de seconde à l'entrée d'une étape. Tous corrigés,
+  preuves par comptage sur 1 000 tirages et par un film image par image. Non vérifié : thème sombre à 1280 px,
+  thème clair au téléphone, une partie des captures des étapes changées à la dernière passe.
 - **Ce que les relectures ont mesuré** : une leçon sort avec 6 à 14 points bloquants quel que soit
   l'auteur ; une correction en retire la plupart et en laisse une quinzaine de petits. Chaque leçon passe
   donc par deux passes de correction.
@@ -127,6 +134,12 @@ critique.
   le contrôle à l'écran n'a retrouvé aucune des sept fuites connues ; il a signalé deux vrais défauts en
   ligne, à corriger (radioactivité `v-demivie`, dipôle RL `q2`). Les deux chaînes `lecon` et `plan-lecon`
   sont commitées dans `.claude/workflows/`.
+- **Nos juges sont mesurés** (nuit du 4 au 5 décembre ; [jeu d'étalonnage](revue-externe/etalon/README.md),
+  neuf cas tirés de nos rapports). Une passe du relecteur dans le navigateur retrouve **la moitié des
+  défauts bloquants connus** (30 sur 60) : bien l'écran et la forme, mal la science (4 sur 17), presque pas
+  les exercices (1 sur 20). Avec deux lecteurs spécialisés de plus (science et calculs ; exercices), 75 %
+  sur les deux cas essayés. Ils entrent dans la chaîne `lecon` ; le candidat aveugle en sort (il signalait
+  104 questions sur 109). La file d'Antigravity commence par le lot 8 : les mêmes cas, pour mesurer Neon.
 - **Nuit du 4 au 5 décembre, en cours** : la leçon du RLC libre tourne dans une séance fille (premier essai
   de ce mode) ; la correction d'acides et bases est reprise depuis le travail sauvé ; le jeu d'étalonnage
   des relecteurs s'écrit (`docs/revue-externe/etalon/`).

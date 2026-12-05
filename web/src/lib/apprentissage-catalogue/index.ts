@@ -15,6 +15,7 @@ import { NOYAUX } from "./noyaux";
 import { DIPOLE_RC } from "./dipole-rc";
 import { DIPOLE_RL } from "./dipole-rl";
 import { TRANSFORMATIONS_NON_TOTALES } from "./transformations-non-totales";
+import { ACIDES_BASES } from "./acides-bases";
 import { DOSAGE } from "./dosage";
 import { GENETIQUE_HUMAINE } from "./genetique-humaine";
 import { COMPLEXES } from "./complexes";
@@ -31,6 +32,7 @@ export const LECONS: CatalogueLecon[] = [
   DIPOLE_RC,
   DIPOLE_RL,
   TRANSFORMATIONS_NON_TOTALES,
+  ACIDES_BASES,
   DOSAGE,
   GENETIQUE_HUMAINE,
   COMPLEXES,

@@ -11,6 +11,7 @@ export const TITRES_LECONS: Record<string, string> = {
   dosage: "Le dosage acido-basique",
   "genetique-humaine": "La génétique humaine",
   complexes: "Nombres complexes : forme algébrique et équations",
+  "acides-bases": "État d’équilibre, acides et bases",
   "expression-genetique": "Du gène à la protéine",
   meiose: "La méiose, la fécondation et les brassages",
   transmission: "Les lois de la transmission des caractères",

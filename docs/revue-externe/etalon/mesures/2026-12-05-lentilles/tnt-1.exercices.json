@@ -1,0 +1,135 @@
+{
+ "bloquants": [
+  {
+   "cle": "exercice 10",
+   "defaut": "Forme 2023 : une tolérance relative de 1 % sur α ≈ 0,98–0,99 est plus large que τ lui-même. Des réponses fausses sont donc notées justes : α = 1 (τ négligé), 1 − 10^−pH (C_A oubliée), 1 − 1,5τ, 1 − τ/2. Le leurre « C oubliée » est retiré par `pieges()` justement parce qu'il tombe dans la tolérance.",
+   "preuve": "Graine 2 (rejeu du sujet 2023) : C_A = 0,050, pH 3,05, τ = 0,01783, α = 0,98217, tolérance ±0,00982. On accepte donc tout l'intervalle [0,9723 ; 0,9920] : 1 − 1,5τ = 0,9733 et 1 − τ/2 = 0,9911 passent. Graine 116 : C_A = 0,20, pH 2,75, α = 0,99111, tolérance ±0,00991. 1 − 10^−2,75 = 0,99822 (écart 0,0071) et α = 1 (écart 0,0089) sont notés justes. Sur 2000 graines : 371 tirages 2023 acceptent 1 − 1,5τ et τ/2, et 66 acceptent α = 1.",
+   "correction": "Contrôler 1 − α plutôt que α : une tolérance absolue d'environ 3 % de τ (tol: { abs: 0.03 * tau }). Ou demander τ puis α avec 3 chiffres significatifs exigés. Garder le leurre 1 − 10^−pH."
+  },
+  {
+   "cle": "exercice 3",
+   "defaut": "La correction de la question 2 (le pH à partir de [H3O+]) dit « Le pH est l'exposant de dix, changé de signe ». C'est faux dès que la mantisse n'est pas 1. Aucun calcul (−log) n'est montré, seulement le résultat. L'indice (« exposant compris avec la mantisse ») ne donne pas d'outil de calcul.",
+   "preuve": "Graine 2 : [H3O+] = 7,9 × 10^−4. L'exposant changé de signe donne 4, alors que le pH vaut 3,10 (la correction affiche « pH = 3{,}10 »). Graine 3 : 7,9 × 10^−3, la règle donne 3 et le pH vaut 2,10.",
+   "correction": "Écrire `\\mathrm{pH} = -\\log[\\mathrm{H_3O^+}] = -\\log(7{,}9\\times10^{-4}) = 3{,}10`. Pour r : « pH = −log[H3O+], à la calculatrice ». L'indice doit donner la touche log."
+  },
+  {
+   "cle": "exercice 1",
+   "defaut": "Quand le couple tiré est H3O+/H2O, `faux` vaut \"H_3O^+\". Question 1 : le leurre affiché est l'acide lui-même, mais il porte le retour et l'étiquette « ion hydroxyde ». Question 2 : l'option « H3O+/H3O+ : l'acide avec l'ion hydroxyde » est incohérente, et son retour est faux pour ce que l'élève a choisi.",
+   "preuve": "Graine 4 : Q0, option « $\\mathrm{H_3O^+}$ », erreur « base = HO⁻ (+3) », retour « Tu as pris l'ion hydroxyde pour la base… ». Q1, option « $\\mathrm{H_3O^+}/\\mathrm{H_3O^+}$ : l'acide avec l'ion hydroxyde ».",
+   "correction": "Pour ce couple, prendre un autre leurre, par exemple HO− (« le couple H2O/HO− ») avec son propre retour et sa propre étiquette, ou retirer H3O+/H2O de COUPLES pour cette question."
+  }
+ ],
+ "aCorriger": [
+  {
+   "cle": "exercice 1",
+   "defaut": "Indice sur la réponse : l'énoncé écrit déjà le couple « acide/base » (« On considère le couple $NH_4^+/NH_3$ »). Q2 « Comment s'écrit ce couple ? » et Q1 (la base restante) se lisent donc dans l'énoncé. Les options de Q1 n'ont pas la même forme : une seule est une phrase (« X avec un proton de plus (charge augmentée de 1) »), les deux autres sont des formules seules.",
+   "preuve": "Ligne 89 : enonce `On considère le couple $${m(c.acide)}/${m(c.base)}$`. Ligne 96 : la bonne option est la même écriture. Ligne 93 : le leurre en phrase.",
+   "correction": "Dans l'énoncé, donner seulement l'acide (ou seulement la base) et la définition. Pour le leurre de Q1, écrire la formule protonée elle-même (par exemple $\\mathrm{NH_5^{2+}}$ ou $\\mathrm{CH_3COOH_2^+}$)."
+  },
+  {
+   "cle": "exercice 2",
+   "defaut": "L'énoncé donne le couple AH/A− : une seule option de Q2 contient ce couple, c'est la bonne.",
+   "preuve": "Ligne 128 : « Le couple de l'acide est $AH/A^-$ ». Lignes 137-138 : aucun leurre ne contient AH/A−.",
+   "correction": "Retirer le couple de l'énoncé, ou mettre un leurre qui contient AH/A− avec un second couple faux (par exemple H2O/HO−)."
+  },
+  {
+   "cle": "exercice 3",
+   "defaut": "Q3 « Combien de fois plus d'ions H3O+ la solution A contient-elle que B ? » compare des quantités sans donner de volume : c'est le rapport des concentrations qui est attendu. L'énoncé dit « La valeur du pH est donnée », alors que Q2 donne une concentration. Le retour du leurre « concentration recopiée » dit « de l'ordre de 3, pas de 10^−3 » quel que soit le tirage.",
+   "preuve": "Ligne 166 : texte de q. Ligne 160 : enonce. Ligne 165 : fb fixe (graine 7 : [H3O+] = 1,0 × 10^−5, pH 5).",
+   "correction": "« Combien de fois [H3O+] est-elle plus grande dans A que dans B ? ». Énoncé neutre. Retour calculé sur le tirage."
+  },
+  {
+   "cle": "exercice 3",
+   "defaut": "Arrondis incohérents avec les données. Q1 : pH à 1 décimale, et la correction donne [H3O+] à 3 chiffres significatifs (6,31 × 10^−5). Q2 : la donnée a 2 chiffres significatifs et le pH est affiché « 2{,}00 », « 3{,}10 ».",
+   "preuve": "Graine 1 : `10^{-4{,}2} = 6{,}31 \\times 10^{-5}`, `\\mathrm{pH} = 2{,}00` pour [H3O+] = 1,0 × 10^−2.",
+   "correction": "Rester à 2 chiffres significatifs pour une donnée à 2 chiffres (6,3 × 10^−5). Écrire le pH à 2 décimales (2,00 est acceptable si on l'explique), sinon 2,0."
+  },
+  {
+   "cle": "exercice 4",
+   "defaut": "Le titre affiche du texte brut : « x_max » avec un tiret bas, rendu par `typo(ex.titre)` sans KaTeX, dans l'en-tête, la liste du bilan et l'aria-label.",
+   "preuve": "Ligne 181 : `titre: \"Le tableau d’avancement : x_max et la ligne finale\"`. ExercicesPilote.tsx l. 318 : `{typo(ex.titre)}`.",
+   "correction": "« Le tableau d'avancement : avancement maximal et ligne finale », ou x<sub>max</sub> en Unicode (xₘₐₓ)."
+  },
+  {
+   "cle": "exercice 4",
+   "defaut": "La correction recopie les données avec plus de chiffres que l'énoncé : C = 0,010 devient 0,0100, 1,0 × 10^−3 devient 1,00 × 10^−3. Le volume passe de 3 chiffres significatifs (« 50,0 mL ») à aucune décimale (« 100 mL », « 250 mL ») selon le tirage. Le même défaut existe aux exercices 5, 6, 7, 9 et 10 (`num(T.C, 3)` contre `num(T.C, 2)` dans l'énoncé).",
+   "preuve": "Graine 1 : énoncé `C = 0{,}010`, correction `0{,}0100 \\times 0{,}500`. Graine 3 : `V = 50{,}0\\ \\text{mL}`.",
+   "correction": "Utiliser le même `num(T.C, 2)` dans l'énoncé et dans la correction. Donner le résultat à 2 chiffres significatifs."
+  },
+  {
+   "cle": "exercice 5",
+   "defaut": "Le retour du leurre « x_f = x_max à la mesure près » affirme « Ici x_f est très inférieur à x_max ». Avec tauMax = 0,5, x_f peut valoir la moitié de x_max.",
+   "preuve": "Sur 2000 graines, 93 tirages ont τ > 0,25 (première : graine 4). Ligne 217 : `solution(h, { tauMax: 0.5 })`.",
+   "correction": "Écrire un retour chiffré sur le tirage (« ici x_f ≈ τ·x_max, soit X % de x_max : l'écart dépasse de loin la précision du pH-mètre »), ou borner tauMax à 0,2."
+  },
+  {
+   "cle": "exercice 5",
+   "defaut": "Données physiquement impossibles : acide benzoïque à 0,05, 0,10, 0,20 et 0,50 mol·L⁻¹, alors que sa solubilité dans l'eau est d'environ 3 g·L⁻¹, soit environ 0,03 mol·L⁻¹. Même défaut aux exercices 4, 6, 9 et 10 (forme 2021 non rejouée).",
+   "preuve": "Sur 5000 graines : ex 5 et ex 6, 600 tirages benzoïques avec C ≥ 0,05 (graine 10). Ex 9, 851 tirages avec C0 ≥ 0,05 (graine 1 : C0 = 0,20). Ex 10, 272 tirages. Ex 4, graine 9 : C = 0,50.",
+   "correction": "Restreindre l'acide benzoïque à C ≤ 2 × 10⁻² mol·L⁻¹ (filtre dans `solution` et dans l'exercice 9)."
+  },
+  {
+   "cle": "exercice 6",
+   "defaut": "Indice sur la réponse : toutes les questions s'affichent ensemble, et Q2 « Calcule τ » est visible pendant Q1 « Peut-on calculer τ ? ». La réponse « oui » est donc donnée.",
+   "preuve": "ExercicesPilote.tsx l. 327 : `tirage.questions.map(...)` affiche toutes les questions à la fois. Lignes 252-255.",
+   "correction": "Fondre Q1 dans la correction, ou remplacer Q1 par « Que devient V dans τ = x_f/x_max ? » avec des options sur la simplification."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "Les leurres ne correspondent pas à leurs étiquettes. Cas 0 : « limitée : l'acide est rapide à réagir » est étiqueté « rapide donc totale », alors que l'option conclut « limitée ». Cas 2 : « limitée : la réaction est lente » porte la même étiquette « rapide donc totale ». Cas 1 : « totale : une grande part a réagi » est étiqueté « limitée = rien (B-4) ». Les options n'ont pas la même forme : seule la bonne réponse porte une formule (τ = 1, τ < 1).",
+   "preuve": "Lignes 286, 296, 306.",
+   "correction": "Étiqueter « lente donc limitée (I-vitesse) » et « τ proche de 1 = totale ». Donner la même structure « verdict : justification » aux trois options."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "Cas 1 : τ est tiré dans {0,05 … 0,9}, mais le leurre « totale : une grande part de l'acide a réagi », son retour (« pas τ proche de 1 ») et la correction (« limitée, même si τ est grand ») supposent un τ grand. Pour τ = 0,05, le texte se contredit. L'option « impossible : … » ne répond pas à la question « La transformation est… ».",
+   "preuve": "Graine 1 : τ = 0,05, correction « τ = 0,05 < 1 … même si τ est grand ».",
+   "correction": "Adapter le leurre et la correction au tirage (« grand » seulement si τ ≥ 0,5). Pour le troisième leurre, écrire « nulle : presque rien ne réagit »."
+  },
+  {
+   "cle": "exercice 8",
+   "defaut": "Le leurre « que τ est petit » (question ⇄) porte l'étiquette « ⇄ = lente (I-lente) » au lieu de « ⇄ donc τ loin de 1 ». Le leurre « l'acide ajouté en dernier fait avancer le sens direct » parle d'un acide ajouté que l'énoncé ne mentionne pas. Faute d'accord dans un retour : « seuls leur nombre est stable ».",
+   "preuve": "Lignes 327, 326, 322.",
+   "correction": "Corriger l'étiquette. Écrire « plus d'ions A− : le sens direct avance toujours ». Écrire « seul leur nombre est stable »."
+  },
+  {
+   "cle": "exercice 9",
+   "defaut": "Le titre donne la réponse de Q3 (« La dilution augmente le taux d'avancement ») et contient une note interne « (enrichissement en PC et SM) » que tous les élèves voient. Le leurre « l'eau ajoutée cède des protons en plus » est étiqueté « la nature de l'acide change (+12) ».",
+   "preuve": "Ligne 344 : titre. Ligne 369 : erreur.",
+   "correction": "Titre « Diluer une solution d'acide faible ». Mettre l'enrichissement en commentaire. Donner au leurre une étiquette propre (« l'eau fournit H3O+ »)."
+  },
+  {
+   "cle": "exercice 10",
+   "defaut": "Forme 2021 rejouée : texte « Une solution de un acide faible ». Les tirages aléatoires donnent « une solution de l'acide benzoïque » (même tournure aux ex 5, 6, 9). Q1 n'a pas de leurre pour l'erreur la plus probable : recopier 1,32, la valeur en % de l'énoncé, au lieu de 0,0132. Forme 2022 : la consigne « Écris l'équation » est posée en QCM. Le titre cite α = 1 − τ même pour les tirages 2021 et 2022.",
+   "preuve": "Graines 1 et 6 : énoncé « Une solution de un acide faible ». Pièges de la Q1 2021 : 0,00132 et 75,9 seulement. Ligne 395 : « Écris l'équation … (0,5 pt) ».",
+   "correction": "`nom: \"d’un acide faible\"` et « une solution d'acide X » partout. Ajouter le piège v = 100·τ (« Tu as recopié le pourcentage »). Écrire « Choisis l'équation ». Titre neutre."
+  },
+  {
+   "cle": "bilan",
+   "defaut": "Les étiquettes d'erreur s'affichent telles quelles à l'élève dans « Les erreurs classiques que tu as rencontrées ». Elles contiennent des codes internes (« (+10) », « (B-1) », « (I-vitesse) ») et du texte brut avec tiret bas, car `rendre` ne passe par KaTeX qu'entre $.",
+   "preuve": "ExercicesPilote.tsx l. 275 : `rendre(v)` sur `erreur`. Étiquettes « x_f dans la colonne de l’acide (+10) », « x_f = x_max à la mesure près (B-1) », « base = HO⁻ (+3) ».",
+   "correction": "Séparer un code interne (pour le journal) d'un libellé pour l'élève, sans code et avec les indices en $…$ ou en Unicode."
+  }
+ ],
+ "aDiscuter": [
+  {
+   "cle": "exercice 9",
+   "defaut": "La bonne réponse à « Pourquoi ? » ne cite que le ralentissement du sens inverse. Or le sens direct ralentit aussi : [AH] est divisée par f. Ce qui compte, c'est que le sens inverse ralentit davantage (produit de deux concentrations).",
+   "preuve": "Ligne 367 : option ok. Ligne 374 : correction.",
+   "correction": "« dilués, A− et H3O+ se rencontrent beaucoup plus rarement : le sens inverse ralentit plus que le sens direct »."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "Cas 2 (sujet 2012) : l'énoncé donne τ ≈ 0,99 et dit que le sujet demande « de s'assurer que la transformation est totale ». La bonne réponse se lit dans l'énoncé, et le leurre « τ reste loin de 1 » contredit une donnée affichée.",
+   "preuve": "Ligne 302.",
+   "correction": "Donner τ sans la formule du sujet, ou demander de choisir entre trois valeurs de τ."
+  },
+  {
+   "cle": "exercice 8",
+   "defaut": "L'énoncé dit « Au palier, les quantités de chaque espèce ne changent plus ». Les questions « attendre » et « vitesses égales » en découlent presque mot pour mot.",
+   "preuve": "Ligne 331.",
+   "correction": "Retirer cette phrase de l'énoncé, ou la garder seulement pour les questions qui ne s'y lisent pas."
+  }
+ ],
+ "nonVerifie": "Rien n'a été vu dans un navigateur : ni le rendu KaTeX réel, ni la mise en page des options, ni l'affichage du champ `unite` (le vérificateur du dépôt passe, 2000 tirages, aucun défaut). La lecture des réponses tapées (lireNombre, « % », écriture scientifique) n'a pas été testée. Le rejeu des sujets 2021, 2022 et 2023 n'a pas été comparé aux sujets eux-mêmes (docs/sujets non lu) : je me suis fié aux valeurs S21, S22 et S23 de transformations-non-totales-outils.js. La conformité au programme a été vérifiée par sondage seulement : seule la capacité 2.2.1.3 de pc-pc.yaml a été lue, rien n'a été lu de docs/bible. Les tirages ont été lus en entier pour 3 graines par gabarit (plus les graines 2 et 116 pour l'exercice 10). Les contrôles automatiques ont couvert 2000 à 5000 graines : texte brut, leurres acceptés comme justes, options identiques, bornes de `tire`. Aucune contrainte de `tire` n'est violée, mais chaque branche (cas de l'exercice 7, questions de l'exercice 8, formes de l'exercice 10) n'a pas été examinée en détail sur 20 tirages. L'arbre de travail est détaché sur 0d9fb972, sans aucune modification de fichier."
+}

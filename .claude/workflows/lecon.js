@@ -4,8 +4,8 @@ export const meta = {
   whenToUse: "Pour produire ou reprendre UNE leçon /pilote/<nom> à partir d'un plan approuvé et commité (docs/refonte/specs/). args : { nom, titre, spec, base, port, tmp, rapport, depart? }. Une leçon par exécution ; plusieurs exécutions en parallèle pour plusieurs leçons.",
   phases: [
     { title: 'Écrire', detail: 'un seul auteur, dans sa copie de travail' },
-    { title: 'Mesurer', detail: 'contrôles, paquet de captures, candidat aveugle' },
-    { title: 'Relire', detail: 'relecteur Opus dans le navigateur, en mouvement' },
+    { title: 'Mesurer', detail: 'contrôles, paquet de captures' },
+    { title: 'Relire', detail: 'trois regards : écran en mouvement, science et calculs, exercices' },
     { title: 'Corriger', detail: 'correcteur neuf, puis vérification des étapes changées (deux tours au plus)' },
   ],
 }
@@ -47,19 +47,37 @@ Arrête ton serveur par son numéro de processus (\`ss -ltnp | grep ':${A.port +
     schema: { type: 'object', properties: { dossier: { type: 'string' }, commandes: { type: 'array', items: { type: 'object', properties: { commande: { type: 'string' }, code: { type: 'integer' }, sortie: { type: 'string' } }, required: ['commande', 'code'] } }, erreurs: { type: 'string' } }, required: ['dossier', 'commandes'] } })
 if (!mesures) log(`${A.nom} : les mesures ont échoué ; la relecture se fera sans paquet de captures`)
 
-const aveugle = mesures ? await agent(
-  `Les captures d'une leçon sont dans ${A.tmp}/captures-1280 : index.json donne, pour chaque étape à question, sa clé, ses options et le nom de la capture prise AVANT la réponse. Pour chaque question, regarde cette capture et joue ton rôle. Rends la liste des étapes où tu as pu choisir « sûr » ou « probable », avec l'indice exact lu à l'écran ou dans la forme des options.`,
-  { label: `candidat aveugle ${A.nom}`, phase: 'Mesurer', agentType: 'candidat-aveugle',
-    schema: { type: 'object', properties: { suspects: { type: 'array', items: { type: 'object', properties: { cle: { type: 'string' }, choix: { type: 'string' }, indice: { type: 'string' } }, required: ['cle', 'indice'] } }, questionsVues: { type: 'integer' } }, required: ['suspects'] } }) : null
+// Le candidat aveugle est sorti de la chaîne le 2026-12-05 : sur le jeu d'étalonnage, il signalait 104 questions
+// sur 109 et ne triait donc rien (docs/revue-externe/etalon/README.md).
 
 // ---------- 3. Relire ----------
 phase('Relire')
-const pistes = `Mesures déjà faites (ne les refais pas) : dossier ${A.tmp} — sorties des contrôles, paquets de captures captures-1280 et captures-390 (index.json, captures avant et après chaque question, bandes d'images des animations). Pistes du candidat aveugle, à confirmer ou écarter une par une : ${JSON.stringify(aveugle ? aveugle.suspects : [])}.`
-const relu = await agent(
-  `Relis la leçon /pilote/${A.nom} au commit ${version.commit}, première relecture. ${COPIE(version.commit)} Tes scripts et captures : ${A.tmp}/relecture. Ton serveur, si tu en as besoin (mauvaises réponses, second essai, curseurs, ce que le paquet ne montre pas) : port ${A.port + 2}, arrêté par son numéro de processus.
+const pistes = mesures
+  ? `Mesures déjà faites (ne les refais pas) : dossier ${A.tmp} — sorties des contrôles (dont les signalements de pilotes-fuites et de pilotes-fuites-ecran, à confirmer ou écarter un par un), paquets de captures captures-1280 et captures-390 (index.json, captures avant et après chaque question, bandes d'images des animations).`
+  : `Aucun paquet de captures n'a pu être produit : fais tes propres captures.`
+const interdit = `Tu ne modifies rien, tu ne commites rien, tu ne pousses rien. Dans chaque constat, \`cle\` est la clé exacte de l'étape (ou « exercice <n> », gabarits numérotés à partir de 1 dans l'ordre du fichier, ou « bilan »).`
+// Trois regards, mesurés sur le jeu d'étalonnage (docs/revue-externe/etalon/README.md) : le relecteur dans le
+// navigateur seul retrouvait 47 % des défauts bloquants connus ; avec les deux lecteurs spécialisés, 75 %.
+const [ecran, science, exos] = await parallel([
+  () => agent(
+    `Relis la leçon /pilote/${A.nom} au commit ${version.commit}, première relecture. ${COPIE(version.commit)} Tes scripts et captures : ${A.tmp}/relecture. Ton serveur, si tu en as besoin (mauvaises réponses, second essai, curseurs, ce que le paquet ne montre pas) : port ${A.port + 2}, arrêté par son numéro de processus.
 ${pistes}
-Pars du paquet de captures : regarde la capture « avant » de chaque question et la bande de chaque animation. Tranche chaque piste du candidat aveugle. Refais toi-même le calcul de chaque question chiffrée : une clé fausse est un point bloquant. Suis le skill relecture-navigateur pour l'ordre des recherches et la forme du rapport.`,
-  { label: `relire ${A.nom}`, phase: 'Relire', agentType: 'relecteur-navigateur', isolation: 'worktree', schema: RELECTURE })
+Pars du paquet de captures : regarde la capture « avant » de chaque question et la bande de chaque animation. La science et les exercices sont relus par deux autres lecteurs : ton affaire est ce que l'élève voit. Suis le skill relecture-navigateur pour l'ordre des recherches et la forme du rapport. ${interdit}`,
+    { label: `relire ${A.nom} (écran)`, phase: 'Relire', agentType: 'relecteur-navigateur', isolation: 'worktree', schema: RELECTURE }),
+  () => agent(
+    `Relis la science et les calculs de la leçon /pilote/${A.nom} au commit ${version.commit}. ${COPIE(version.commit)} Ne construis pas le site. ${interdit}`,
+    { label: `relire ${A.nom} (science)`, phase: 'Relire', agentType: 'relecteur-science', isolation: 'worktree', schema: RELECTURE }),
+  () => agent(
+    `Relis les exercices de la leçon /pilote/${A.nom} au commit ${version.commit} (web/src/components/pilote/exercices/${A.nom}.js). ${COPIE(version.commit)} Ne construis pas le site. ${interdit}`,
+    { label: `relire ${A.nom} (exercices)`, phase: 'Relire', agentType: 'relecteur-exercices', isolation: 'worktree', schema: RELECTURE }),
+])
+const lus = [ecran, science, exos].filter(Boolean)
+const relu = lus.length === 0 ? null : {
+  bloquants: lus.flatMap((r) => r.bloquants || []),
+  aCorriger: lus.flatMap((r) => r.aCorriger || []),
+  aDiscuter: lus.flatMap((r) => r.aDiscuter || []),
+  nonVerifie: [ecran ? `Écran : ${ecran.nonVerifie}` : "Écran : la relecture dans le navigateur a échoué.", science ? `Science : ${science.nonVerifie}` : 'Science : la relecture a échoué.', exos ? `Exercices : ${exos.nonVerifie}` : 'Exercices : la relecture a échoué.'].join(' '),
+}
 if (!relu) return { nom: A.nom, etat: 'écrite, non relue', commit: version.commit }
 log(`${A.nom} : première relecture — ${relu.bloquants.length} bloquant(s), ${relu.aCorriger.length} à corriger`)
 
@@ -91,6 +109,5 @@ return {
   nom: A.nom, commit, branche: `lecon/${A.nom}`, tours,
   premiereRelecture: { bloquants: relu.bloquants.length, aCorriger: relu.aCorriger.length },
   reste: reste ? { bloquants: reste.bloquants, aCorriger: reste.aCorriger, aDiscuter: reste.aDiscuter || [], nonVerifie: reste.nonVerifie } : 'non vérifié',
-  pistesAveugle: aveugle ? aveugle.suspects.length : null,
   dossier: A.tmp,
 }
