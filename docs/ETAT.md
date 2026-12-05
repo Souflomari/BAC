@@ -140,9 +140,18 @@ critique.
   les exercices (1 sur 20). Avec deux lecteurs spécialisés de plus (science et calculs ; exercices), 75 %
   sur les deux cas essayés. Ils entrent dans la chaîne `lecon` ; le candidat aveugle en sort (il signalait
   104 questions sur 109). La file d'Antigravity commence par le lot 8 : les mêmes cas, pour mesurer Neon.
-- **Nuit du 4 au 5 décembre, en cours** : la leçon du RLC libre tourne dans une séance fille (premier essai
-  de ce mode) ; la correction d'acides et bases est reprise depuis le travail sauvé ; le jeu d'étalonnage
-  des relecteurs s'écrit (`docs/revue-externe/etalon/`).
+- **Nuit du 4 au 5 décembre : ce qui est en attente de fusion** (à reprendre tel quel si la conversation est
+  résumée). (1) Quatre leçons en ligne relues par les deux lecteurs spécialisés, 96 constats dont 4 bloquants,
+  corrigées sur les branches locales `lentilles/transformations-non-totales`, `lentilles/dosage`,
+  `lentilles/dipole-rl`, `lentilles/complexes` ; un lecteur neuf vérifie le diff de chacune avant fusion.
+  (2) Deux leçons neuves, écrites chacune par la chaîne dans sa propre séance : circuit RLC libre (PR 23,
+  CI verte) et génétique humaine (PR 24 ; son job `texte` a échoué sur un téléchargement de police, erreur
+  passagère du build) ; elles passent maintenant par les deux lecteurs spécialisés, une correction et une
+  vérification du diff (branches locales `lentilles/rlc-libre`, `lentilles/genetique-humaine`). Avant de
+  fusionner une branche : regarder le diff et les captures des étapes changées, écrire la dérogation de
+  plafond s'il en faut une, batterie, pousse, CI. (3) Reste à faire après : les neuf autres leçons en ligne
+  par les deux lecteurs (logarithme, exponentielle, suites, radioactivité, noyaux, dipôle RC, expression
+  génétique, méiose, transmission).
 - **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
   chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
   solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
