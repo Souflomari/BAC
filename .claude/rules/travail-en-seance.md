@@ -27,6 +27,9 @@
 - Un serveur s'arrête par son numéro de processus (`lsof -ti :<port>`, ou `ss -ltnp | grep ':<port> '` quand `ss` est là ; puis `kill`), jamais par `pkill -f`.
 - Le rapport d'un agent est un témoignage, pas une preuve : regarder le diff et au moins les captures des
   étapes changées avant de fusionner.
+- Avant de lancer des agents : `get_session` sans identifiant, champ `rate_limit_info`. Fenêtre de cinq heures
+  en `allowed_warning` : ne rien lancer avant `resetsAt`. À la limite, toute la séance se fige jusqu'à la remise
+  à zéro (nuit du 4 au 5 décembre : 5 h 45 perdues, deux correcteurs coupés en plein travail).
 
 ## Tenir l'état
 
