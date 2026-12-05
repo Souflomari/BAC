@@ -171,7 +171,7 @@ export const EXERCICES = [
   /* 3 — le quart de tour : iz, −z, z̄ */
   {
     id: "quart-de-tour",
-    titre: "Le quart de tour : $iz$, $-z$ et $\\bar z$",
+    titre: "Le quart de tour : multiplier par i, passer à l’opposé et au conjugué",
     niveau: 1,
     capacites: ["maths-sm 2.2.3", "maths-sexp 2.4.4"],
     erreurs: ["multiplier par i = échanger les parties", "conjugué pris pour l’opposé", "opposé pris pour le conjugué", "conjugué pris pour la symétrie d’axe vertical", "quart de tour pris pour un demi-tour", "demi-tour pris pour un quart de tour"],
@@ -373,7 +373,7 @@ export const EXERCICES = [
   /* 8 — le second degré à coefficients réels, Δ < 0 */
   {
     id: "second-degre-reel",
-    titre: "Une équation du second degré à coefficients réels, dans $\\mathbb{C}$",
+    titre: "Une équation du second degré à coefficients réels, résolue dans ℂ",
     niveau: 2,
     capacites: ["maths-sexp 2.4.8", "maths-sm 2.2.5"],
     erreurs: ["Δ < 0 : aucune solution", "a oublié au dénominateur", "signe de −b perdu", "√(−Δ) écrit sans le i", "a oublié dans 4ac", "signe de −4ac perdu dans Δ"],
