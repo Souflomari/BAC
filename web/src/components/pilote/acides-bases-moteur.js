@@ -662,6 +662,7 @@ export function monterPilote(root) {
             ["pH = pK_A", true, `Oui : [A⁻]_éq / [AH]_éq = 1 et log 1 = 0, donc pH = pK_A = ${pkaEth}.`],
             [`pH = ${ph7}`, false, `Neutralité de la solution confondue avec l’égalité des formes du couple : pH = ${ph7} marque [H₃O⁺] = [HO⁻], tandis que [A⁻]_éq = [AH]_éq a lieu à pH = pK_A.`, `pH = ${ph7} marque-t-il l’égalité [A⁻] = [AH], ou l’égalité [H₃O⁺] = [HO⁻] ?`],
             ["pH = pK_A + 1", false, "Valeur de log 1 prise égale à 1 : comme 10⁰ = 1, log 1 vaut 0 et non 1, donc pH = pK_A et non pK_A + 1.", "Que vaut log 1 (l’exposant de 10 qui donne 1) ?"],
+            ["pH = −pK_A", false, "Signe de pK_A mal reporté : pH = pK_A + log([A⁻]_éq / [AH]_éq) avec log 1 = 0 donne pH = pK_A, positif, et non −pK_A.", "Dans pH = pK_A + log([A⁻]_éq / [AH]_éq), quel signe porte pK_A ?"],
           ]),
           reveal: [{ p: { eq50: 1, pkv: true }, d: 700 }],
         },

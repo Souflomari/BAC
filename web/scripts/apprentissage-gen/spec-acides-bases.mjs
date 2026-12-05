@@ -44,7 +44,7 @@ export default {
     "ka-tau": ["KA", "-", "ab.acide-intact", "ab.c-simplifiee"],
     "bases-comparer": ["PKA", "-", "ab.pka-envers", "ab.force-concentration"],
     "rapport": ["KA", "-", "ab.echelle-ph-envers", "ab.pk-signe"],
-    "egalite": ["PRED", "-", "ab.egalite-a-sept", "ab.log-un"],
+    "egalite": ["PRED", "-", "ab.egalite-a-sept", "ab.log-un", "ab.pka-signe-egalite"],
     "predom": ["PRED", "-", "ab.nature-forme", "ab.nature-forme"],
     "distribution": ["DIST", "-", "ab.bascule-totale", "ab.distribution-lineaire"],
     "croisement": ["DIST", "-", "ab.egalite-a-sept", "ab.bascule-totale"],

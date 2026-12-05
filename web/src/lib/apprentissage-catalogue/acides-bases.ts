@@ -64,7 +64,7 @@ export const ACIDES_BASES: CatalogueLecon = {
     "ka-tau": { capacites: KA, juste: 0, options: [{ t: "C τ² / (1 − τ)", e: "aucune" }, { t: "C τ²", e: "ab.acide-intact" }, { t: "τ² / (1 − τ)", e: "ab.c-simplifiee" }] },
     "bases-comparer": { capacites: PKA, juste: 0, options: [{ t: "NH₃ : son couple a le plus grand", e: "aucune" }, { t: "CH₃COO⁻ : son couple a le plus p", e: "ab.pka-envers" }, { t: "les deux ont le même pH : même C", e: "ab.force-concentration" }] },
     rapport: { capacites: KA, juste: 0, options: [{ t: "pH = pKA + log([A⁻]éq / [AH]éq)", e: "aucune" }, { t: "pH = pKA − log([A⁻]éq / [AH]éq)", e: "ab.echelle-ph-envers" }, { t: "pH = log KA + log([A⁻]éq / [AH]é", e: "ab.pk-signe" }] },
-    egalite: { capacites: PRED, juste: 0, options: [{ t: "pH = pKA", e: "aucune" }, { t: "pH = 7", e: "ab.egalite-a-sept" }, { t: "pH = pKA + 1", e: "ab.log-un" }] },
+    egalite: { capacites: PRED, juste: 0, options: [{ t: "pH = pKA", e: "aucune" }, { t: "pH = 7", e: "ab.egalite-a-sept" }, { t: "pH = pKA + 1", e: "ab.log-un" }, { t: "pH = −pKA", e: "ab.pka-signe-egalite" }] },
     predom: { capacites: PRED, juste: 0, options: [{ t: "acide, et CH₃COO⁻ prédomine", e: "aucune" }, { t: "acide, et CH₃COOH prédomine", e: "ab.nature-forme" }, { t: "basique, et CH₃COO⁻ prédomine", e: "ab.nature-forme" }] },
     distribution: { capacites: DIST, juste: 0, options: [{ t: "environ 91 %", e: "aucune" }, { t: "100 %", e: "ab.bascule-totale" }, { t: "environ 60 %", e: "ab.distribution-lineaire" }] },
     croisement: { capacites: DIST, juste: 0, options: [{ t: "3,75", e: "aucune" }, { t: "7,0", e: "ab.egalite-a-sept" }, { t: "5,8", e: "ab.bascule-totale" }] },
