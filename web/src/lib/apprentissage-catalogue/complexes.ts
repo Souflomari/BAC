@@ -52,7 +52,7 @@ export const COMPLEXES: CatalogueLecon = {
     "module-calc": { capacites: GEO, juste: 0, options: [{ t: "13", e: "aucune" }, { t: "17", e: "cx.module-lineaire" }, { t: "169", e: "cx.module-lineaire" }] },
     "module-somme": { capacites: GEO, juste: 0, options: [{ t: "5 et 7", e: "aucune" }, { t: "7 et 7", e: "cx.module-somme" }, { t: "25 et 7", e: "cx.module-lineaire" }] },
     distance: { capacites: GEO, juste: 0, options: [{ t: "10", e: "aucune" }, { t: "4√2", e: "cx.distance-affixe-brute" }, { t: "14", e: "cx.module-lineaire" }] },
-    cercle: { capacites: GEO, juste: 0, options: [{ t: "le cercle de centre le point d’a", e: "aucune" }, { t: "le cercle de centre le point d’a", e: "cx.centre-signe-oppose" }, { t: "le cercle de centre O et de rayo", e: "cx.module-somme" }] },
+    cercle: { capacites: GEO, juste: 0, options: [{ t: "le cercle de centre le point d’a", e: "aucune" }, { t: "le cercle de centre le point d’a", e: "cx.centre-signe-oppose" }, { t: "le cercle de centre O et de rayo", e: "cx.terme-oublie-centre-o" }] },
     "somme-carres": { capacites: ALG, juste: 0, options: [{ t: "(x + 4i)(x − 4i)", e: "aucune" }, { t: "(x + 4)²", e: "cx.double-produit" }, { t: "(x + 4)(x − 4)", e: "inattention" }] },
     "x2-moins": { capacites: EQ, juste: 0, options: [{ t: "2i et −2i", e: "aucune" }, { t: "2 et −2", e: "cx.racine-negatif" }, { t: "2i seulement", e: "inattention" }] },
     canonique: { capacites: EQ, juste: 0, options: [{ t: "1 + 2i et 1 − 2i", e: "aucune" }, { t: "1 + 4i et 1 − 4i", e: "inattention" }, { t: "−1 + 2i et −1 − 2i", e: "inattention" }] },
@@ -82,7 +82,7 @@ export const COMPLEXES: CatalogueLecon = {
       erreurs: {
         "parties réelle et imaginaire échangées": "cx.re-im-confondus",
         "le i gardé dans la partie imaginaire": "cx.im-inclut-i",
-        "le i gardé dans l’inconnue réelle d’une égalité": "cx.im-inclut-i",
+        "signe du terme constant perdu dans une égalité": "cx.signe-partie-perdu",
         "imaginaire pur : la mauvaise partie annulée": "cx.imaginaire-pur-partie",
       },
     },
@@ -103,6 +103,7 @@ export const COMPLEXES: CatalogueLecon = {
         "conjugué pris pour l’opposé": "cx.conjugue-oppose",
         "conjugué pris pour la symétrie d’axe vertical": "cx.conjugue-oppose",
         "opposé pris pour le conjugué": "cx.conjugue-oppose",
+        "demi-tour pris pour un quart de tour": "cx.quart-demi-tour",
       },
     },
     "conjugue": {
@@ -128,7 +129,7 @@ export const COMPLEXES: CatalogueLecon = {
       erreurs: {
         "module = a + b": "cx.module-lineaire",
         "module sans la racine": "cx.module-lineaire",
-        "distance lue sur |z_B| au lieu de |z_B − z_A|": "cx.distance-affixe-brute",
+        "distance lue sur OB au lieu de AB": "cx.distance-affixe-brute",
         "module d’un produit lu comme une somme": "cx.module-somme",
       },
     },
@@ -137,7 +138,7 @@ export const COMPLEXES: CatalogueLecon = {
       erreurs: {
         "rayon r² au lieu de r": "inattention",
         "centre de signe opposé": "cx.centre-signe-oppose",
-        "|z + k| lu |z| + k": "cx.module-somme",
+        "terme qui accompagne z oublié : centre pris en O": "cx.terme-oublie-centre-o",
       },
     },
     "second-degre-reel": {

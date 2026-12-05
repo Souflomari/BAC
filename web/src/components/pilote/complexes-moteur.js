@@ -73,7 +73,7 @@ const Z0=T.Z0, CD=T.CANON_ROUTE, SAV=T.SAV, CARD=T.CARDAN, VC=T.VIETE_CTRL;
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
 {cle:'savoir',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'le discriminant et ses trois cas',
-  text:['Avant l’énigme, un seul rappel : le second degré. Un test, réussi du premier coup, te permet de passer le rappel.',{t:`Quelles sont les solutions réelles de ${D2(SAV.a,SAV.b,SAV.c)} = 0 ?`,fort:true}],
+  text:['Avant l’énigme, un seul rappel : le second degré. Un test, réussi du premier coup, te permet de passer le rappel.',{t:`Pour ${D2(SAV.a,SAV.b,SAV.c)} = 0, que vaut Δ, et combien y a-t-il de solutions réelles ?`,fort:true}],
   verifie:{...VF([
     [`aucune : Δ = ${SAV.b**2} − ${4*SAV.a*SAV.c} = ${fr(T.SAV_DELTA,0)} &lt; 0`,true,`Oui : Δ = ${fr(T.SAV_DELTA,0)} est négatif, donc l’équation n’a aucune solution réelle.`],
     [`aucune : Δ = ${fr(-(SAV.b**2),0)} − ${4*SAV.a*SAV.c} = ${fr(T.SAV_DELTA_CARRE,0)} &lt; 0`,false,`Tu as pris (${fr(SAV.b,0)})² = ${fr(-(SAV.b**2),0)}. Le carré d’un réel est positif : (${fr(SAV.b,0)})² = ${SAV.b**2}, donc Δ = ${fr(T.SAV_DELTA,0)}.`,`Quel est le signe de (${fr(SAV.b,0)})² ?`],
@@ -238,7 +238,7 @@ const STEPS=[
   text:[`Prends ${Z} = ${h(T.MSOMME.z)} et <i>w</i> = ${h(T.MSOMME.w)}.`,{t:`Que valent |${Z} + <i>w</i>| et |${Z}| + |<i>w</i>| ?`,fort:true}],
   pari:{...VF([
     [`${ent(T.MSOMME_VALEURS.somme)} et ${ent(T.MSOMME_VALEURS.parties)}`,true,`Oui : |${h(T.MSOMME.s)}| = √${ent(T.MSOMME_VALEURS.carre)} = ${ent(T.MSOMME_VALEURS.somme)}, alors que |${h(T.MSOMME.z)}| + |${h(T.MSOMME.w)}| = ${ent(T.MSOMME_VALEURS.parties)}. Dans le triangle de sommets O, ${Z} et ${Z} + <i>w</i>, un côté est plus court que la somme des deux autres.`],
-    [`${ent(T.MSOMME_VALEURS.parties)} et ${ent(T.MSOMME_VALEURS.parties)}`,false,`Tu as traité le module comme une valeur absolue : le module d’une somme n’est pas la somme des modules. |${h(T.MSOMME.s)}| = √${ent(T.MSOMME_VALEURS.carre)}.`,`Dans le triangle de sommets O, ${Z} et ${Z} + <i>w</i>, un côté peut-il égaler la somme des deux autres ?`],
+    [`${ent(T.MSOMME_VALEURS.parties)} et ${ent(T.MSOMME_VALEURS.parties)}`,false,`Tu as additionné les modules : |${Z} + <i>w</i>| n’est égal à |${Z}| + |<i>w</i>| que si les points O, ${Z} et ${Z} + <i>w</i> sont alignés. Ici |${h(T.MSOMME.s)}| = √${ent(T.MSOMME_VALEURS.carre)} = ${ent(T.MSOMME_VALEURS.somme)}.`,`Les points O, ${Z} et ${Z} + <i>w</i> sont-ils alignés ?`],
     [`${ent(T.MSOMME_VALEURS.carre)} et ${ent(T.MSOMME_VALEURS.parties)}`,false,`Tu as oublié la racine pour |${h(T.MSOMME.s)}| : ${ent(T.MSOMME_VALEURS.carre)} est le carré du module.`,`${ent(T.MSOMME_VALEURS.carre)} est-il le module, ou son carré ?`]]),
     apres:{html:`Pour un produit, en revanche, |${Z}<i>w</i>| = |${Z}| × |<i>w</i>|.`}}},
 {cle:'distance',beat:5,scene:'plan',d:1,set:PL({ab:1,su:0}),sujet:'la distance AB',
@@ -254,7 +254,7 @@ const STEPS=[
   pari:{...VF([
     [`le cercle de centre le point d’affixe ${fr(cre(T.CERCLE_Q.centre),0)} et de rayon ${T.CERCLE_Q.r}`,true,`Oui : |${Z} + ${-cre(T.CERCLE_Q.centre)}| = |${Z} − (${fr(cre(T.CERCLE_Q.centre),0)})| est la distance de M au point d’affixe ${fr(cre(T.CERCLE_Q.centre),0)}.`],
     [`le cercle de centre le point d’affixe ${fr(cre(T.CERCLE_FAUX.centre),0)} et de rayon ${T.CERCLE_Q.r}`,false,`Tu as lu |${Z} + ${-cre(T.CERCLE_Q.centre)}| comme |${Z} − ${-cre(T.CERCLE_Q.centre)}|. Or |${Z} + ${-cre(T.CERCLE_Q.centre)}| = |${Z} − (${fr(cre(T.CERCLE_Q.centre),0)})| : le centre a pour affixe ${fr(cre(T.CERCLE_Q.centre),0)}.`,`Écris |${Z} + ${-cre(T.CERCLE_Q.centre)}| sous la forme |${Z} − <i>a</i>| : que vaut <i>a</i> ?`],
-    [`le cercle de centre O et de rayon ${T.CERCLE_Q.r}`,false,`Tu as lu |${Z} + ${-cre(T.CERCLE_Q.centre)}| comme |${Z}| + ${-cre(T.CERCLE_Q.centre)}. Le module d’une somme n’est pas la somme des modules : |${Z} + ${-cre(T.CERCLE_Q.centre)}| est la distance de M à un point fixe.`,`|${Z} − <i>a</i>| est la distance de M à quel point ?`]]),
+    [`le cercle de centre O et de rayon ${T.CERCLE_Q.r}`,false,`Tu as lu |${Z} + ${-cre(T.CERCLE_Q.centre)}| comme |${Z}| : le +${-cre(T.CERCLE_Q.centre)} a disparu. |${Z} + ${-cre(T.CERCLE_Q.centre)}| = |${Z} − (${fr(cre(T.CERCLE_Q.centre),0)})| est la distance de M au point d’affixe ${fr(cre(T.CERCLE_Q.centre),0)}, pas à O.`,`|${Z} − <i>a</i>| est la distance de M à quel point ?`]]),
     reveal:[{p:{cu:1,pts:'m2',pv:1},d:2000}],
     apres:{html:'Ce cercle revient au bac.'}}},
 
@@ -270,7 +270,7 @@ const STEPS=[
   pari:{...VF([
     [`${T.X2M_RAC}${I} et −${T.X2M_RAC}${I}`,true,`Oui : (${T.X2M_RAC}${I})² = ${T.X2M_RAC**2}${sup(I,2)} = −${T.X2M}, et (−${T.X2M_RAC}${I})² aussi.`],
     [`${T.X2M_RAC} et −${T.X2M_RAC}`,false,`Tu as pris les racines de ${T.X2M} : mais ${T.X2M_RAC}² = ${T.X2M} et (−${T.X2M_RAC})² = ${T.X2M}, pas −${T.X2M}. Le carré d’un réel n’est jamais négatif.`,`Calcule ${T.X2M_RAC}² : obtiens-tu −${T.X2M} ?`],
-    [`${T.X2M_RAC}${I} seulement`,false,`Tu as oublié −${T.X2M_RAC}${I} : (−${T.X2M_RAC}${I})² = (−${T.X2M_RAC})² × ${sup(I,2)} = −${T.X2M} aussi. Une équation ${sup(Z,2)} = <i>c</i> a deux solutions opposées.`,`Si ${T.X2M_RAC}${I} est solution, quel autre nombre a le même carré ?`]])}},
+    [`${T.X2M_RAC}${I} seulement`,false,`Tu as oublié −${T.X2M_RAC}${I} : (−${T.X2M_RAC}${I})² = (−${T.X2M_RAC})² × ${sup(I,2)} = −${T.X2M} aussi. Pour <i>c</i> ≠ 0, l’équation ${sup(Z,2)} = <i>c</i> a deux solutions opposées.`,`Si ${T.X2M_RAC}${I} est solution, quel autre nombre a le même carré ?`]])}},
 {cle:'canonique',beat:6,scene:'plan',d:1,set:PL({}),sujet:'résoudre par la forme canonique',
   text:[`Reprends l’équation du début : ${D2(SAV.a,SAV.b,SAV.c,'z')} = 0, de discriminant ${fr(T.SAV_DELTA,0)}.`],
   deriv:[{tex:`${T.polyTex(SAV.a,SAV.b,SAV.c,'z')}=(z-${T.CANON_H})^2+${T.CANON_K}`,alt:`${D2(SAV.a,SAV.b,SAV.c,'z')} = (${Z} − ${T.CANON_H})² + ${T.CANON_K}`,r:'La [[canonique|forme canonique]].'},
@@ -370,7 +370,7 @@ const STEPS=[
 /* ===== 9. au bac ===== */
 {cle:'bac',beat:9,scene:'plan',d:1,set:PL({cercles:'bac',cu:0,pts:'bac',pv:1}),sujet:'traduire M ∈ cercle par une distance',
   text:['Sciences expérimentales (SVT et Sciences Physiques), 2022, session normale, exercice 2 (3 points), question 4.',`Le point D a pour affixe ${fr(T.BAC.d,0)} (question 1). M, d’affixe ${Z}, est sur le cercle (Γ) de centre D et de rayon ${T.BAC.r1}, et sur le cercle (Γ′) de centre O et de rayon ${T.BAC.r2}.`,{t:'Premier geste pour la question a) ?',fort:true}],
-  html:()=>`<div class="lg-copie"><p>${ty(`<b>4 a)</b> (0,25 point) Vérifier que |${Z} + ${-T.BAC.d}| = ${T.BAC.r1}.`)}</p><p>${ty(`<b>4 b)</b> (0,5) Prouver que ${Z} + ${ZB} = ${fr(T.BAC_S,0)} (remarquer que |${Z}| = ${T.BAC.r2}).`)}</p><p>${ty(`<b>4 c)</b> (0,25) En déduire que (Γ) et (Γ′) se coupent en un seul point.`)}</p></div>`,
+  html:()=>`<div class="lg-copie"><p>${ty(`<b>4 a)</b> (0,25 point) Vérifier que |${Z} + ${-T.BAC.d}| = ${T.BAC.r1}.`)}</p><p>${ty(`<b>4 b)</b> (0,5) Prouver que ${Z} + ${ZB} = ${fr(T.BAC_S,0)} (remarquer que |${Z}| = ${T.BAC.r2}).`)}</p><p>${ty(`<b>4 c)</b> (0,25) En déduire que les cercles (Γ) et (Γ′) se coupent en un point unique qu’on déterminera.`)}</p></div>`,
   verifie:{...VF([
     [`écrire DM = ${T.BAC.r1}, c’est-à-dire |${Z} − <i>d</i>| = ${T.BAC.r1}`,true,`Oui : M ∈ (Γ) signifie DM = ${T.BAC.r1}, et DM est le module de ${Z} − <i>d</i>.`],
     [`écrire OM = ${T.BAC.r1}, c’est-à-dire |${Z}| = ${T.BAC.r1}`,false,`Tu as pris O pour centre de (Γ). Le centre de (Γ) est D : M ∈ (Γ) signifie DM = ${T.BAC.r1}, c’est-à-dire |${Z} − <i>d</i>| = ${T.BAC.r1}.`,'Quel est le centre de (Γ) : O ou D ?'],
@@ -471,14 +471,14 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 
 /* ---------- la fin de séance ---------- */
 function profileHTML(){
-  const Q=[['q1','la racine d’un négatif','exercice 9'],['q2','<i>i</i>² = −1 dans un produit','exercice 2'],['q3','le second degré avec Δ négatif','exercice 8']];
+  const Q=[['q1','la racine d’un négatif, <i>z</i>² = <i>Z</i> avec <i>Z</i> &lt; 0','exercice 9'],['q2','<i>i</i>² = −1 dans un produit','exercice 2'],['q3','le second degré avec Δ négatif','exercice 8']];
   const res=Q.map(([k])=>ctx.juste(k));
   const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
   const r=k=>ctx.rep(k),paris=[];
   if(r('fausse')!=null)paris.push(r('fausse')===0?'tu avais parié que la formule de Cardan donne 4':'la formule qui donne 4 t’a surpris');
   const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
-    +'<li>· la partie réelle, la partie imaginaire, l’égalité : exercice 1</li><li>· le quart de tour : exercice 3</li><li>· le conjugué : exercice 4</li><li>· la division : exercice 5</li><li>· le module, la distance : exercice 6</li><li>· le module d’une somme, le cercle |<i>z</i> − ω| = <i>r</i> : exercice 7</li><li>· le changement d’inconnue : exercice 9</li><li>· en SM : la racine de Δ, les coefficients complexes : exercices 10 et 11</li><li>· au bac : deux cercles : exercice 12</li>';
+    +'<li>· la partie réelle, la partie imaginaire, l’égalité : exercice 1</li><li>· le quart de tour : exercice 3</li><li>· le conjugué : exercice 4</li><li>· la division : exercice 5</li><li>· le module, la distance : exercice 6</li><li>· le cercle |<i>z</i> − ω| = <i>r</i> : exercice 7</li><li>· le changement d’inconnue, <i>z</i>⁴ → <i>Z</i> = <i>z</i>² : exercice 9</li><li>· en SM : la racine de Δ, les coefficients complexes : exercices 10 et 11</li><li>· au bac : deux cercles : exercice 12</li>';
   const suite=['l’argument et la forme trigonométrique d’un complexe','la forme exponentielle, les formules de Moivre et d’Euler','la rotation, la translation et l’homothétie écrites avec des complexes','distance, alignement, orthogonalité : la géométrie par les complexes'];
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/complexes/exercices">Faire les exercices →</a>`
     +`<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`
