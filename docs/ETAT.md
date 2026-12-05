@@ -1,0 +1,188 @@
+# État du projet
+
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04.
+> Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
+> `git show d3810007:<chemin>`).
+
+## Ce qui existe
+
+- **L'application** (Next.js, `web/`) : 62 notions (14 maths, 25 PC, 12 philosophie, 11 SVT), 39
+  épreuves réelles en mode examen, 17 scènes manipulables (2D et 3D), un modèle apprenant, 3
+  explications vidéo. Design « Grille » (validé par le propriétaire le 2026-10-21).
+- **Où elle vit** : tout le travail est sur la branche `claude/vibrant-fermi-v1lxj5` (PR #2 en
+  brouillon). L'aperçu Vercel de la branche : https://bac-pink.vercel.app. `main` est la production
+  et n'a pas reçu ce travail (voir « Production »).
+- **La CI** : `.github/workflows/ci.yml` à chaque push (4 jobs parallèles, environ 15 min) ;
+  `scenes.yml` seulement quand le code d'une scène change ; `hebdo.yml` chaque lundi pour les
+  contrôles lents. Avant de pousser : `scripts/verif-commit.sh` (le job `source`, en local).
+
+## La refonte (plan : [`docs/refonte/00-plan.md`](refonte/00-plan.md))
+
+| Chantier | État |
+|---|---|
+| Design Grille | validé, appliqué au site |
+| Format de leçon v3 | **validé par le propriétaire le 2026-11-23** ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)) sur trois pilotes, liés depuis l'accueil : `/pilote/logarithme` (maths), `/pilote/radioactivite` (physique), `/pilote/expression-genetique` (SVT), chacun avec sa page d'exercices générés (`…/exercices`). Retours du 2026-10-26 ([`refonte/04-retours-pilotes.md`](refonte/04-retours-pilotes.md)) ; v2 le 2026-10-26 sur le noyau commun ([ADR 0043](decisions/0043-noyau-des-pilotes.md)) ; audit de la v2 et **V3 le 2026-10-27** ([`refonte/05-audit-v2-plan-v3.md`](refonte/05-audit-v2-plan-v3.md), [ADR 0044](decisions/0044-exercices-generes-et-second-essai.md)) : maths 55 étapes et 14 exercices, physique 56 et 11, SVT 54 et 10 ; revue externe et améliorations du **2026-11-23** : maths 62 étapes et 16 exercices, physique 59 et 12, SVT 57 et 11, reprise après rechargement, règles du format vérifiées en CI ([`refonte/07-regles-du-format.md`](refonte/07-regles-du-format.md)). L'extension aux autres notions est ouverte, sous les règles du format. Pas de comptes pour l'instant : ils viendront juste avant le lancement. |
+| Production des leçons v3 | **six leçons écrites par la chaîne** (plan, écriture, contrôles, relecture ; 2026-11-23 et 24), aucune liée depuis l'accueil ni montrée aux élèves : `/pilote/exponentielle`, `/pilote/suites` (maths), `/pilote/noyaux`, `/pilote/dipole-rc` (physique), `/pilote/meiose`, `/pilote/transmission` (SVT). Plans dans [`refonte/specs/`](refonte/specs/), journal de la série dans [`refonte/06-plan-lancement.md`](refonte/06-plan-lancement.md) §4 bis. Les six ont été relues par deux critiques (pédagogie, visuel) puis corrigées le 2026-11-24 (suites 53 étapes, méiose 52, exponentielle 53, noyaux 54, dipôle RC 56, transmission 53) ; chaque plan de `refonte/specs/` porte en tête une section 0 « La leçon livrée » (ordre réel des étapes ; le fichier de la leçon fait foi). Trois défauts communs aux neuf leçons corrigés dans le lecteur le 2026-11-24 : le calcul en plusieurs lignes se déroule avant que la question apparaisse ; un fondu au bas du panneau dit qu'il reste du texte, et le retour après une erreur s'arrête au-dessus de la barre ; au téléphone, le texte des scènes remonte à 11 px quand il ne touche rien. Les trois maquettes animées d'Antigravity (rapport 10, `/pilote/maquettes`) sont portées dans les leçons le 2026-11-24 : dipôle RC (circuit et courbes au même instant, curseur de temps après la réponse), méiose (chromosomes à deux chromatides, fuseau, plaque, deux orientations ; 12 étapes), suites (escalier en deux gestes, jauge de l'écart) ; Antigravity a rendu les règles du mouvement ([`refonte/09-regles-du-mouvement.md`](refonte/09-regles-du-mouvement.md)) et six maquettes de plus (rapport 11) ; portées le 2026-11-25 : noyaux (la balance des nucléons séparés et du noyau), radioactivité (le nucléon qui change et le saut sur le diagramme N, Z, pour β⁻ et β⁺), transmission (les gamètes qui se rejoignent dans l'échiquier, le bilan des phénotypes). Puis exponentielle (la fenêtre qui s'élargit pendant que eˣ écrase la droite), expression génétique (le cadre de lecture qui se décale, délétion et insertion) et logarithme (les deux arcs, + sur les pas et × sur les valeurs) : les neuf leçons ont leur scène animée. Antigravity a aussi rendu la vérification des faits (rapport 12), une revue des trois premières leçons portées (rapport 13 : six étapes où la scène donne la réponse avant la question, corrigées le 2026-11-25 avec les défauts de dessin relevés) et quatre maquettes de plus (rapport 14) : la décharge du dipôle RC (quatre étapes, le courant caché jusqu'à la réponse) et le crossing-over (quatre étapes, mêmes chromosomes que la division) sont portés le 2026-11-25, ainsi que le miroir ln/exp (exponentielle : curseur de pliage, triangle de pente qui se reflète, curseur de x sur la dérivée) et les gènes liés (transmission : scène `lies`, des quatre gamètes de F1 aux classes du test-cross et au pourcentage de recombinés). Le même dessin des chromosomes remplace l'ancien sur six étapes de la méiose et quatre de la transmission (restent sur l'ancien : caryotypes, fécondation, documents de bac, bilan). Quatre plans de leçons écrits le 2026-11-25 dans `refonte/specs/` pour la série suivante : dipôle RL, transformations non totales, nombres complexes (première partie), dosage acido-basique ; trois demandent une scène d'un type nouveau (plan complexe, solution et sa loupe, montage de dosage). Première leçon de cette série livrée le 2026-11-25 : `/pilote/dipole-rl` (51 étapes, 15 gabarits d'exercices, scènes adaptées du dipôle RC sans rien importer d'elle ; dix leçons au format v3). Ses points « à vérifier » ne sont pas affichés (Henry sans citation, pas de tension de claquage) ; ses animations n'ont été contrôlées que dans leur état final. La relecture pédagogique du même jour y relevait sept étapes où un titre, un sous-titre ou l'étape précédente donnait la réponse avant la question, et dix-sept points à corriger : tous sont repris le 2026-11-25 (section 0 du plan), sauf quatre points à discuter (forme cible de `ed-forme`, lecture de la pente au triangle, `sav-rappel`, bilan). Deuxième leçon de la série, première de chimie : `/pilote/transformations-non-totales` (51 étapes, 10 gabarits, scène nouvelle de la solution et sa loupe sur 100 molécules ; onze leçons au format v3), relue par le critique le même jour (neuf points bloquants, dont six réponses données avant la question et deux erreurs de chimie) puis reprise : 52 étapes, la loupe où un proton revient d'une autre molécule, une vignette pour le bocal dilué. Règle tirée de ces deux leçons pour la série : aucun contrôle automatique ne voit une réponse donnée par un titre de partie, un sous-titre de scène, l'étape précédente ou la forme des options ; chaque leçon passe donc par le critique pédagogique, puis par sa correction avec un balayage de toutes les questions, avant d'être dite livrée. Troisième leçon de la série : `/pilote/complexes` (nombres complexes, forme algébrique et équations ; 55 étapes, 12 gabarits, scène nouvelle du plan complexe ; douze leçons au format v3), écrite le 2026-11-25 avec ces règles dans le brief ; la relecture a encore relevé 8 points bloquants (trois réponses lisibles avant la question, trois gabarits d'exercices cassés sur certains tirages, « √−121 = 11i » enseigné puis compté faux au bilan, un fait d'histoire non vérifié), tous repris le même jour. Le contrôle des exercices ne voyait ni les options égales en valeur ni les énoncés mal formés : un tirage programmé (400 par gabarit) les détecte sur cette leçon, à généraliser aux autres. Plan écrit pour la leçon suivante de chimie : `refonte/specs/acides-bases.md` (état d'équilibre, acides et bases ; scène nouvelle de l'axe des pH). **Arrêt du 2026-11-25 au soir** : Claude s'arrête pour la semaine sur décision du propriétaire ; la suite passe par Antigravity et les outils Google, selon [`revue-externe/MANDAT-SEMAINE.md`](revue-externe/MANDAT-SEMAINE.md) (seconde relecture des trois leçons du jour, maquettes des trois scènes de chimie, vérification sourcée de quinze faits). Les trois relectures du critique sont rangées dans [`revue-externe/rapports/16-relectures-pedagogiques.md`](revue-externe/rapports/16-relectures-pedagogiques.md). Non fait à l'arrêt : la leçon acides et bases (plan prêt, écriture non commencée), la seconde relecture des trois leçons corrigées, la vérification des animations en mouvement réel. Quatrième leçon de la série livrée le 2026-11-26 (à relire par le flux `relire-lecon`) : `/pilote/dosage` (le dosage acido-basique ; 48 étapes, 12 gabarits d'exercices, scène nouvelle `dosage` ; treize leçons au format v3). Reste : une trentaine d'étapes où un texte de scène demeure sous 11 px au téléphone (tableaux et légendes serrés, à retoucher scène par scène), et le panneau qui dépasse l'écran après deux erreurs sur 22 à 27 étapes par leçon (signalé par le fondu). Avant de les montrer : les points « à vérifier » de chaque leçon, et pour les deux de SVT, la vérification des sujets transcrits dans [`sujets/svt/`](sujets/svt/). Reste 52 notions sur 62 à l'ancien format. |
+| Plan jusqu'au lancement | [`refonte/06-plan-lancement.md`](refonte/06-plan-lancement.md) : ce qui reste (interface, pilotes, données, bloquants du lancement) et qui fait quoi. Données d'apprentissage : spécifiées dans [`design/APPRENTISSAGE-DONNEES.md`](design/APPRENTISSAGE-DONNEES.md) ; le modèle pur de suivi et de diagnostic est écrit et testé (`web/src/lib/apprentissage.ts`, 50 cas). Branché le 2026-11-24, sur l'appareil seulement : chaque réponse enregistre la version de la leçon, l'ordre et le nombre d'options, le temps mis, l'indice et la correction ouverte ; les neuf leçons sont cataloguées (`web/src/lib/apprentissage-catalogue/`, 364 questions, 122 gabarits, 91 conceptions erronées et 19 arêtes, relues une fois par un critique le soir même : fusions, libellés reformulés, étiquettes trop affirmatives retirées, libellés d'exercices scindés quand ils couvraient plusieurs erreurs) ; la page `/ou-j-en-suis` dit la prochaine chose à faire, ce qui est compris, fragile ou à voir par capacité officielle, et les erreurs repérées (non liée depuis l'accueil ; un lien discret dans la barre des leçons pilotes). Le propriétaire a précisé le 2026-11-25 que ces données servent d'abord à l'équipe (analyser, mesurer) ; la page élève reste, comme simple repère de là où il en est, et la vue d'analyse pour l'équipe reste à faire, avec le serveur. Les libellés officiels sont rendus lisibles à l'affichage (`web/src/lib/libelle-lisible.ts` : majuscules accentuées, une seule graphie, indices, listes), sur cette page et sur les pages d'exercices ; le référentiel reste mot pour mot. Reste : l'envoi au serveur avec les comptes ; le calage des paramètres sur de vraies réponses. Le propriétaire a confirmé (2026-11-24) que les comptes ouvriront avant le lancement : le modèle est conçu pour tourner aussi au serveur. |
+| Bible du bac ([`docs/bible/`](bible/README.md)) | brouillon v0 complet : stratégie d'examen, maths (19 fiches), physique (19), chimie (11, relue une deuxième fois le 2026-10-22), SVT (26). Version lisible : https://claude.ai/artifact/G2iDVCxMC4mfeEYQ9hCZtk |
+| Référentiel officiel 2025 ([`docs/referentiel/`](referentiel/README.md)) | les 8 cadres faits : maths (73 + 61 capacités), PC (277 + 290 + 201), SVT (94 + 89 + 22) ; règles communes dans `examen.yaml`. L'ancien `docs/cadre/` est supprimé (la proposition de philosophie et le PDF du cadre PC ont été déplacés dans le référentiel). Reste : générer la liste de `web/src/lib/curriculum.ts` depuis ce référentiel, après relecture du propriétaire. |
+| Allègement du cadre de travail | fait le 2026-10-22 ([ADR 0042](decisions/0042-allegement.md)) |
+| Vérificateur puis générateur d'exercices | à faire, après le format (règles 15 à 17) |
+
+## Production
+
+`main` = production. La fusion de la PR #2 serait un déploiement **et** apporterait quatre
+migrations (`backend/supabase/migrations/048` à `051`) que la production n'a jamais reçues. Avant :
+la vérification supervisée de la synchronisation (règle 7, `docs/pipeline/production-sync-session.md`),
+`scripts/branch-test.ps1` vert contre staging, et la décision du propriétaire.
+
+## Le cap jusqu'au lancement (décidé le 2026-11-25)
+
+Lancement fin décembre sur le **premier semestre** seulement (ce que les classes ont vu, plus deux à
+trois semaines d'avance), le reste s'ajoutant pendant l'année : [ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md).
+Maths et physique-chimie pour SM, PC et SVT ; SVT pour SVT et SM ; sciences de l'ingénieur, philosophie
+et anglais après. Les leçons d'abord, puis les exercices (à refaire, plus visuels) ; examens tels quels ;
+collecte anonyme branchée avant le lancement. Antigravity écrit les leçons à partir des plans, avec les
+règles de [`AGENTS.md`](../AGENTS.md) et les flux de `.agents/skills/` ; rien n'entre sans relecture
+critique.
+
+**Reprise du 2026-11-30.**
+
+- **La carte du premier semestre** est écrite et sourcée : [`refonte/10-premier-semestre.md`](refonte/10-premier-semestre.md).
+  Le découpage en semestres n'est officiel que pour la SVT ; sept points restent sans source et attendent
+  un enseignant. La file d'Antigravity ([`revue-externe/FILE-ANTIGRAVITY.md`](revue-externe/FILE-ANTIGRAVITY.md))
+  est refaite d'après cette carte.
+- **Deux leçons écrites par Antigravity.** Le **dosage** (PR 20) est **fusionné le 2026-12-04** : 49 étapes,
+  12 gabarits ; relu ([rapport 20](revue-externe/rapports/20-relecture-dosage.md), 14 points bloquants),
+  corrigé, vérifié ([rapport 22](revue-externe/rapports/22-verification-dosage.md)), puis une seconde passe
+  (16 points, trois réponses lisibles avant la question, animations regardées en mouvement). Treizième
+  leçon au format v3 ; elle n'est liée depuis aucune page. Non vérifié : thème sombre à 1280 px, thème
+  clair au téléphone, la reprise n'a pas été relue par un tiers. **Acides et bases** (PR 19, 51 étapes, 12 gabarits) est
+  **fusionnée le 2026-12-05**, quatorzième leçon au format v3 : relue
+  ([rapport 21](revue-externe/rapports/21-relecture-acides-bases.md), 9 points bloquants), corrigée deux fois,
+  vérifiée ([rapport 26](revue-externe/rapports/26-verification-acides-bases.md)), puis relue par trois
+  lecteurs à question unique ([rapport 27](revue-externe/rapports/27-relectures-specialisees-acides-bases.md)),
+  qui y ont encore trouvé quatre points bloquants : trois dans les exercices (une tolérance qui refusait la
+  méthode de la leçon dans deux exercices, un seuil contraire à la leçon, une tolérance qui acceptait τ = 1)
+  et une marque « pK_A = 4,8 » restée à l'écran une fraction de seconde à l'entrée d'une étape. Tous corrigés,
+  preuves par comptage sur 1 000 tirages et par un film image par image. Non vérifié : thème sombre à 1280 px,
+  thème clair au téléphone, une partie des captures des étapes changées à la dernière passe.
+  **Circuit RLC libre** (PR 23, 35 étapes, 7 gabarits) est **fusionnée le 2026-12-05**, quinzième leçon au
+  format v3, la première écrite de bout en bout par la chaîne dans sa propre séance : relue dans le navigateur
+  ([rapport 24](revue-externe/rapports/24-relecture-rlc-libre.md)), puis par les deux lecteurs à question
+  unique, corrigée, vérifiée sur le diff et reprise
+  ([rapport 28](revue-externe/rapports/28-relectures-specialisees-rlc-libre.md)). Les lecteurs y ont trouvé
+  quatre défauts bloquants, tous dans les exercices (un énoncé contradictoire, un schéma « faux » identique
+  au bon, une question sans sa donnée, un énoncé en TeX brut) ; deux défauts de plus, visibles seulement à
+  l'écran d'un téléphone, ont été trouvés aux captures avant la fusion (schémas illisibles à 390 px, figure
+  placée avant la mauvaise question). Non vérifié : thème sombre, exercices 3, 4 et 6 dans le navigateur.
+- **Ce que les relectures ont mesuré** : une leçon sort avec 6 à 14 points bloquants quel que soit
+  l'auteur ; une correction en retire la plupart et en laisse une quinzaine de petits. Chaque leçon passe
+  donc par deux passes de correction.
+- **Un contrôle nouveau, `web/scripts/pilotes-fuites.mjs`**, en CI et dans la batterie locale : il repère
+  la bonne réponse reconnaissable à sa forme (seule chiffrée, la plus longue, seule justifiée, leurre qui
+  dit son erreur) ou déjà écrite dans le texte de l'étape ou de la précédente. Plafond par leçon dans
+  `pilotes-fuites.plafonds.json`, qui ne peut que baisser ; une leçon nouvelle part de zéro. Il ne voit
+  pas ce que dessinent les scènes : la relecture dans le navigateur reste nécessaire.
+- **Les 47 signalements du contrôle des fuites sont triés** : 38 corrigés, 9 restants qui sont des données
+  d'énoncé (noms de nucléides, valeurs du sujet, deux citations du bac 2022 gardées mot pour mot).
+- **Seconde relecture des trois leçons du 25 novembre** (dipôle RL, transformations non totales, nombres
+  complexes), dans le navigateur, animations filmées image par image :
+  [rapport 23](revue-externe/rapports/23-secondes-relectures.md). Les 24 points bloquants des premières
+  relectures étaient corrigés, sauf deux à moitié ; 11 nouveaux, dont cinq visibles seulement en mouvement
+  ou à la révélation (courant qui tombe à zéro puis remonte, tableau qui perd ses cases, « undefined »
+  dans une scène). Les 11 et les 33 points « à corriger » sont repris le jour même ; cette reprise n'a pas
+  été relue par un tiers. Règle ajoutée à la série : une relecture regarde les animations en mouvement.
+  Non vérifié sur ces trois leçons : thème sombre, mauvaises réponses et second essai, animations au
+  téléphone, points « à discuter » du rapport.
+- **Dans le lecteur commun** : le libellé d'une question contenant un indice ou une italique ne s'étale
+  plus en morceaux. Le titre de leçon ne passe pas à la ligne au téléphone (feuille partagée) : corrigé
+  pour les nombres complexes seulement.
+- **Exercices « sur le document »** ([ADR 0048](decisions/0048-exercices-sur-le-document.md), direction
+  validée par le propriétaire le 2026-12-02 sur maquette) : l'élève travaille la figure, elle reste sous ses
+  yeux, la correction s'y dessine. Maquettes sur `/pilote/maquettes/exercices` : dipôle RC (lire τ, brancher
+  l'oscilloscope, type bac), suites (construire l'escalier, type bac), génétique (échiquier, type bac sur un
+  test-cross). Bibliothèque partagée dans `web/src/components/pilote/exercices-document/`. Branchés sur les
+  pages d'exercices du dipôle RC et des suites ; la génétique reste en maquette. Les exercices générés
+  restent la base. Non vérifié : le doigt sur un vrai téléphone.
+- **Audit et chaîne v2 (2026-12-03)** : [audit du processus](audits/2026-12-03-audit-processus.md), puis
+  [ADR 0049](decisions/0049-chaine-v2-modeles-ouverture.md). Le périmètre du lancement fait 39 leçons, 12
+  sont en ligne ; ouverture discrète visée vers le 20 décembre sur 17. Nouveaux : deux skills du métier,
+  trois agents (relecteur dans le navigateur, correcteur, candidat aveugle), deux chaînes enregistrées
+  (critique croisée d'un plan ; écrire, mesurer, relire, corriger, vérifier une leçon), un garde sur
+  `git push`. **Le chemin critique reste la séance de production, qui attend le propriétaire.**
+- **Neon dans Antigravity** (abonnement du propriétaire) a deux rôles, chacun avec sa file dans
+  [`revue-externe/FILE-ANTIGRAVITY.md`](revue-externe/FILE-ANTIGRAVITY.md) : auteur des premières versions
+  (lot 6, dix notions, flux `lecon-complete` ; la finition se fait ici) et **second regard sur les bonnes
+  réponses** (lot 7, douze leçons en ligne, flux `verifier-cles` : il résout chaque question sans notre clé
+  à partir d'un questionnaire exporté par `web/scripts/questionnaire.mjs`, un script compare, il tranche
+  les désaccords). Aucun des deux lots n'a encore tourné. Les outils d'appel à Gemini par API
+  (`web/scripts/gemini*.mjs`) sont en réserve : sur l'offre gratuite, les modèles forts ne répondent pas.
+- **Deux leçons à écrire par la chaîne** (plans approuvés le 2026-12-03) : circuit RLC libre et génétique humaine.
+  Leurs plans ([`refonte/specs/rlc-libre.md`](refonte/specs/rlc-libre.md),
+  [`refonte/specs/genetique-humaine.md`](refonte/specs/genetique-humaine.md)) donnent, question par
+  question, ce que l'élève voit avant de répondre ; la critique croisée y a relevé 11 et 6 points bloquants,
+  traités avant l'écriture. C'est le premier essai mesuré de la chaîne v2.
+- **La chaîne est décrite en une page** (2026-12-04) : [`PIPELINE.md`](PIPELINE.md), décisions dans
+  l'[ADR 0050](decisions/0050-postes-de-la-chaine-credits-outils-google.md). Les crédits mensuels de l'API
+  paient le travail de masse (solveur indépendant sur captures, lecture citée des PDF officiels) et non les
+  agents de Claude Code ; Antigravity se pilote par sa file, et peut se lancer sans présence par `agy -p`
+  ou par une automatisation ; NotebookLM est le second lecteur des sources, côté propriétaire
+  ([carnets et liens](revue-externe/NOTEBOOKLM.md)). Rien de cela n'a encore tourné une fois.
+- **Audit de la chaîne contre l'état de l'art** (2026-12-04) : [le rapport](audits/2026-12-04-audit-chaine-sota.md).
+  Faits le jour même : quatre garde-fous par code (attribution des commits, pousse pendant la CI, plafonds
+  qui ne remontent pas, règles de séance rechargées à chaque ouverture) ; les sept flux d'Antigravity
+  passés en skills (`.agents/skills/`) ; un lanceur de Neon pour le poste du propriétaire
+  (`scripts/neon.ps1`, `scripts/neon.sh`), la file étant la télécommande (ligne « Lot courant »).
+  **Le trou qui reste : nos juges ne sont pas mesurés.** Premier travail de la prochaine nuit : le jeu
+  d'étalonnage (défauts connus sur commits connus), puis la mesure de notre relecteur et de Neon dessus.
+  Non vérifié : le lanceur sur le poste, le hook de début de séance, les séances filles.
+- **Outillage de relecture fusionné** (2026-12-04) : `pilotes-captures.mjs` (paquet de captures avant et
+  après chaque question, bandes d'images des animations), `pilotes-fuites-ecran.mjs` (réponse écrite à
+  l'écran hors des options, en CI avec plafonds) et `exercices-document-balayage.mjs`. Étalonnage honnête :
+  le contrôle à l'écran n'a retrouvé aucune des sept fuites connues ; il a signalé deux vrais défauts en
+  ligne, à corriger (radioactivité `v-demivie`, dipôle RL `q2`). Les deux chaînes `lecon` et `plan-lecon`
+  sont commitées dans `.claude/workflows/`.
+- **Nos juges sont mesurés** (nuit du 4 au 5 décembre ; [jeu d'étalonnage](revue-externe/etalon/README.md),
+  neuf cas tirés de nos rapports). Une passe du relecteur dans le navigateur retrouve **la moitié des
+  défauts bloquants connus** (30 sur 60) : bien l'écran et la forme, mal la science (4 sur 17), presque pas
+  les exercices (1 sur 20). Avec deux lecteurs spécialisés de plus (science et calculs ; exercices), 75 %
+  sur les deux cas essayés. Ils entrent dans la chaîne `lecon` ; le candidat aveugle en sort (il signalait
+  104 questions sur 109). La file d'Antigravity commence par le lot 8 : les mêmes cas, pour mesurer Neon.
+- **Nuit du 4 au 5 décembre : où en est le travail** (à reprendre tel quel si la conversation est résumée).
+  (1) **Fusionnées** : les corrections de quatre leçons en ligne (transformations non totales, dosage,
+  dipôle RL, complexes) après lecture par les deux lecteurs spécialisés (96 constats dont 4 bloquants),
+  correction, vérification du diff par un lecteur neuf (6 bloquants et 17 points de plus, dont trois créés
+  par la première correction : dans le dipôle RL, deux lectures graphiques sans grille et un énoncé au
+  voltmètre physiquement faux) et reprise. Regardé avant fusion : le diff, les étapes changées à 390 px, les exercices 3, 8 et 14 du
+  dipôle RL ; un défaut vu à la capture et corrigé à la main (le titre de l'exercice 3 donnait la réponse
+  de sa question c). (2) **Circuit RLC libre : fusionnée** (voir plus haut), la PR 23 est à fermer par le propriétaire.
+  **Génétique humaine (PR 24) : en cours.** Les deux lecteurs y ont trouvé 6 bloquants (cinq retours ou clés
+  d'exercices faux pour l'hérédité liée à l'X, une règle fausse au bilan) et 31 points ; la correction,
+  coupée une fois par la limite d'usage de cinq heures, a repris sur la branche locale
+  `lentilles/genetique-humaine`. Avant de fusionner : regarder le diff, les captures des étapes changées et
+  **les exercices à 390 px** (c'est là que les deux derniers défauts du RLC ont été vus), écrire la
+  dérogation de plafond s'il en faut une, batterie, pousse, CI. (3) **Reste** : les neuf autres leçons en
+  ligne par les deux lecteurs (logarithme, exponentielle, suites, radioactivité, noyaux, dipôle RC,
+  expression génétique, méiose, transmission), à étaler sur plusieurs fenêtres d'usage.
+- **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
+  chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
+  solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
+  avant le 9 décembre) ; plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et
+  séance supervisée de production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la
+  branche : à fermer ; la PR 20 l'est aussi.
+
+## Décisions attendues du propriétaire
+
+1. **Les matières annoncées au lancement** : sciences de l'ingénieur (vide), anglais (absent),
+   philosophie (en français alors que l'épreuve est en arabe). Le format et la question des comptes
+   sont tranchés ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)) ;
+   reste la séance 2 des maths (« ln comme fonction »), pas encore écrite.
+2. **La bible** : les questions de [`docs/bible/QUESTIONS.md`](bible/QUESTIONS.md).
+3. **La production** : quand vérifier la synchronisation et fusionner (voir ci-dessus).
+4. **Les médias générés** (Gemini pour l'image et la vidéo, ElevenLabs pour la voix) : leurs usages
+   permis. Défaut : jamais à la place d'un manipulable quand la pédagogie demande de manipuler.
+5. **Les explications vidéo (Manim)** : 3 en ligne, la voie est en sommeil depuis août. Défaut :
+   on les garde, on n'en produit plus avant de savoir si le format v3 les remplace.
+6. **`correct_feedback`** : 1 629 rétroactions écrites et jamais affichées. Défaut : les afficher
+   dans le format v3, sinon arrêter d'en écrire.

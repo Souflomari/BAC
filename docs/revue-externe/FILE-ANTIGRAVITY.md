@@ -1,0 +1,125 @@
+# File de travail d'Antigravity
+
+> Traitée par le flux `lot` (`.agents/skills/lot/SKILL.md`), un genre à la fois. Une ligne = un travail fermé,
+> sur sa branche, en PR brouillon vers `claude/vibrant-fermi-v1lxj5`. États : à faire, fait, bloquée.
+> Le genre dit aussi le modèle conseillé : **écrire, planifier, corriger avec le modèle économique ;
+> relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
+
+> **Lot courant** (c'est cette ligne que tu suis quand on ne te dit pas quel genre traiter ; Claude la
+> change et la pousse, tu la relis à chaque lancement) : **1° le lot 8, genre `relire` (quatre
+> lignes : c'est une mesure) ; 2° le lot 7, genre `verifier-cles` ; 3° le lot 6, genre `lecon-complete`.** Tu
+> passes au suivant quand le précédent n'a plus de ligne « à faire ».
+>
+> Les lots 1 à 5 sont fermés : la correction d'acides-bases, la seconde passe du dosage et les leçons du RLC
+> libre et de la génétique humaine se finissent chez Claude ; ne les reprends pas
+> ([ADR 0049](../decisions/0049-chaine-v2-modeles-ouverture.md), [la chaîne](../PIPELINE.md)).
+
+## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
+
+Nous mesurons les relecteurs : sur ces quatre états passés de leçons, les défauts sont connus, et notre propre
+relecteur vient d'être mesuré dessus. À toi, dans les mêmes conditions, pour savoir ce que ton regard ajoute.
+**Ce lot ne vaut que si tu relis à l'aveugle** : tu n'ouvres ni `docs/revue-externe/rapports/`, ni
+`docs/revue-externe/etalon/`, ni le plan de la leçon dans `docs/refonte/specs/`, ni l'historique git au-delà du
+commit donné ; tu ne cherches pas ce que la leçon est devenue. Si tu as lu l'un de ces fichiers par ailleurs,
+dis-le en tête de ton rapport : la mesure sera écartée, sans reproche.
+
+Pour chaque ligne : crée une copie de travail sur le commit (`git worktree add ../etalon-<cas> <commit>`),
+installe et sers la leçon de cette copie (`npm ci` puis `npx next dev` dans son dossier `web/`), relis
+`/pilote/<leçon>` en entier comme le veut le flux (chaque question avant la réponse, les animations en
+mouvement, les exercices, le téléphone), **refais le calcul de chaque question chiffrée**. Rends un seul
+fichier, `docs/revue-externe/etalon/mesures/neon/<cas>.md`, sur la branche `antigravity/etalon-<cas>` (créée
+depuis `claude/vibrant-fermi-v1lxj5`), en PR brouillon : trois listes (bloquant, à corriger, à discuter), chaque
+constat sur une ligne qui commence par la **clé exacte de l'étape entre accents graves** (ou `exercice <n>`,
+`bilan`, `page`), puis le défaut et sa preuve ; à la fin, ce que tu n'as pas vérifié. Tu ne corriges rien.
+
+| # | Cas | Leçon | Commit | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|---|---|
+| 1 | `tnt-1` | `transformations-non-totales` | `0d9fb972` | `antigravity/etalon-tnt-1` | à faire | | |
+| 2 | `dosage-1` | `dosage` | `7756c06b` | `antigravity/etalon-dosage-1` | à faire | | |
+| 3 | `acides-bases-1` | `acides-bases` | `d45bcc6f` | `antigravity/etalon-acides-bases-1` | à faire | | |
+| 4 | `tnt-2` | `transformations-non-totales` | `735ba9ff` | `antigravity/etalon-tnt-2` | à faire | | |
+
+## Lot 6 — leçons complètes (flux [`lecon-complete`](../../.agents/skills/lecon-complete/SKILL.md), modèle : Neon)
+
+Une ligne = un plan et une leçon, sur une branche `antigravity/<route>` créée depuis
+`claude/vibrant-fermi-v1lxj5` à jour, une PR brouillon. Ordre : ce qui arrive en classe d'ici fin janvier,
+puis les chapitres déjà vus, par poids à l'examen ([carte](../refonte/10-premier-semestre.md), §4). Chaque
+leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour vers Antigravity.
+
+| # | Notion | Route | Fiche de la bible | Filières | État | PR | Bilan |
+|---|---|---|---|---|---|---|---|
+| 1 | `pc/ondes-em-modulation` (ondes électromagnétiques, modulation d'amplitude) | `modulation` | physique E5 | PC, SM | à faire | | |
+| 2 | `pc/lois-de-newton` | `lois-de-newton` | physique M1 | PC, SM, SVT | à faire | | |
+| 3 | `pc/evolution-spontanee` | `evolution-spontanee` | chimie C7 | PC, SM, SVT | à faire | | |
+| 4 | `maths/nombres-complexes-2` (forme trigonométrique, transformations) | `complexes-2` | maths B2 | PC, SVT, SM | à faire | | |
+| 5 | `maths/equations-differentielles` | `equations-differentielles` | maths A8 | SM, puis PC et SVT | à faire | | |
+| 6 | RLC série en régime forcé (aucun dossier de contenu : partir de la fiche et du cadre `pc-sm`) | `rlc-force` | physique E4 | SM | à faire | | |
+| 7 | `maths/derivabilite-etude-fonctions` (dérivation et étude de fonctions) | `derivation` | maths A3, A4 | toutes | à faire | | |
+| 8 | `maths/limites-continuite` | `limites` | maths A2 | toutes | à faire | | |
+| 9 | `pc/transformations-lentes-rapides` et `pc/suivi-temporel-vitesse` (cinétique) | `cinetique` | chimie C1, C2 | toutes | à faire | | |
+| 10 | `pc/ondes-mecaniques-progressives` | `ondes-progressives` | physique O1 | toutes | à faire | | |
+
+Si un chapitre ne tient pas en 35 étapes, il se coupe en deux leçons : ajoute la seconde ici, à faire.
+
+## Lot 7 — vérifier les clés (flux [`verifier-cles`](../../.agents/skills/verifier-cles/SKILL.md), modèle : Neon)
+
+Une ligne = une leçon en ligne : Neon résout chaque question sans connaître notre clé (questionnaire exporté par
+`web/scripts/questionnaire.mjs`), un script compare, puis il tranche chaque désaccord en refaisant le calcul. Une
+branche `antigravity/cles-<leçon>`, un rapport `docs/revue-externe/rapports/cles-<leçon>.md`, une PR brouillon
+vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
+
+| # | Leçon | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|
+| 1 | dipole-rc | `antigravity/cles-dipole-rc` | à faire | | |
+| 2 | dipole-rl | `antigravity/cles-dipole-rl` | à faire | | |
+| 3 | radioactivite | `antigravity/cles-radioactivite` | à faire | | |
+| 4 | noyaux | `antigravity/cles-noyaux` | à faire | | |
+| 5 | transformations-non-totales | `antigravity/cles-transformations-non-totales` | à faire | | |
+| 6 | logarithme | `antigravity/cles-logarithme` | à faire | | |
+| 7 | exponentielle | `antigravity/cles-exponentielle` | à faire | | |
+| 8 | suites | `antigravity/cles-suites` | à faire | | |
+| 9 | complexes | `antigravity/cles-complexes` | à faire | | |
+| 10 | expression-genetique | `antigravity/cles-expression-genetique` | à faire | | |
+| 11 | meiose | `antigravity/cles-meiose` | à faire | | |
+| 12 | transmission | `antigravity/cles-transmission` | à faire | | |
+
+## Lot 1 — corriger (fermé : repris par Claude le 2026-12-03)
+
+| # | Leçon | Branche | Rapport à suivre | État | PR | Bilan |
+|---|---|---|---|---|---|---|
+| 1 | dosage | `antigravity/dosage` | rapport 20, sur la branche `antigravity/relecture-dosage` | fait | 20 | 14 bloquants et 19 à corriger du rapport 20 repris + 3 points au balayage ; contrôles, parcours (desktop/mobile) et batterie verte (`next build` laissé à la CI). |
+| 2 | acides-bases | `antigravity/acides-bases` | rapport 21, sur la branche `antigravity/relecture-acides-bases` (PR 22) | à faire | 19 | Rapport 21 livré sur `antigravity/relecture-acides-bases` (PR 22, relue sous `next dev` en mouvement réel) : 9 bloquants, 11 à corriger, 4 à discuter (24 constats). |
+
+## Lot 2 — planifier (fermé : repris par Claude le 2026-12-03)
+
+Format allégé (30 à 35 étapes, 6 gabarits, scènes réutilisées). Un plan par ligne, dans `docs/refonte/specs/`.
+**Ordre refait le 2026-11-30 d'après la carte sourcée [`docs/refonte/10-premier-semestre.md`](../refonte/10-premier-semestre.md)** :
+d'abord ce qui arrive en classe entre mi-décembre et fin janvier, puis le début du second semestre. Les
+chapitres déjà passés en classe (limites, dérivation, ondes, cinétique) viennent après, pour la révision.
+
+| # | Notion (dossier de `content/`) | Fiche de la bible | Filières | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|---|---|
+| 3 | `pc/rlc-serie` (oscillations libres) | physique E3 | SM, PC, SVT | `antigravity/plan-rlc-serie` | à faire | | |
+| 4 | `svt/genetique-humaine` | SVT (génétique humaine) | SVT, SM | `antigravity/plan-genetique-humaine` | à faire | | |
+| 5 | `pc/lois-de-newton` | physique M1 | SM, PC, SVT | `antigravity/plan-lois-de-newton` | à faire | | |
+| 6 | `pc/evolution-spontanee` | chimie C7 | SM, PC, SVT | `antigravity/plan-evolution-spontanee` | à faire | | |
+| 7 | `maths/nombres-complexes-2` | maths B2 | SM, PC, SVT | `antigravity/plan-complexes-2` | à faire | | |
+| 8 | `pc/ondes-em-modulation` (place dans l'année contestée) | physique E5 | SM, PC | `antigravity/plan-modulation` | à faire | | |
+
+En attente d'un enseignant avant d'entrer dans la file : équations différentielles et RLC forcé (SM, place
+contestée), hérédité liée au sexe et codominance (à vérifier d'abord dans la leçon transmission existante).
+
+## Lot 3 — écrire
+
+Une leçon par plan du lot 2, sur une branche `antigravity/<nom>` créée depuis `claude/vibrant-fermi-v1lxj5`
+à laquelle on ajoute la branche du plan. Lignes 9 à 14 : mêmes notions que 3 à 8, dans le même ordre.
+État de chacune : à faire, dès que son plan est « fait ».
+
+## Lot 4 — relire
+
+Toutes les leçons du lot 3 dont l'état est « fait ». Un rapport par leçon dans le dossier des rapports de
+la revue externe, avec le décompte dans le bilan.
+
+## Lot 5 — corriger
+
+Toutes les leçons relues au lot 4.
