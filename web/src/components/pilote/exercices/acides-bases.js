@@ -245,7 +245,7 @@ export const EXERCICES = [
       const tol = T.tol;
       const opeQ = h.int(0, 1) === 0;
       return {
-        enonce: `<p>À $${T25}$, deux flacons contiennent ${T.a.nom} (\u2060$\\mathrm{AH + H_2O \\rightleftarrows A^- + H_3O^+}$) aux concentrations $C_1 = ${num(T.C1, 2)}\\ \\text{mol·L}^{-1}$ (\u2060$\\mathrm{pH}_1 = ${frTex(T.pH1, 2)}$) et $C_2 = ${num(T.C2, 2)}\\ \\text{mol·L}^{-1}$ (\u2060$\\mathrm{pH}_2 = ${frTex(T.pH2, 2)}$). Dans le premier flacon, $Q_{r,\\text{éq}} \\approx ${sci(T.qr1, 3)}$.</p>`,
+        enonce: `<p>À $${T25}$, deux flacons contiennent ${T.a.nom} $(\\mathrm{AH + H_2O \\rightleftarrows A^- + H_3O^+})$ aux concentrations $C_1 = ${num(T.C1, 2)}\\ \\text{mol·L}^{-1}$ $(\\mathrm{pH}_1 = ${frTex(T.pH1, 2)})$ et $C_2 = ${num(T.C2, 2)}\\ \\text{mol·L}^{-1}$ $(\\mathrm{pH}_2 = ${frTex(T.pH2, 2)})$. Dans le premier flacon, $Q_{r,\\text{éq}} \\approx ${sci(T.qr1, 3)}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "Q_r,éq = K indépendant de la concentration initiale",
@@ -314,7 +314,7 @@ export const EXERCICES = [
       const sensHoVersPh = h.int(0, 1) === 0;
       const q1Neutre = h.int(0, 2) === 0;
       return {
-        enonce: `<p>On travaille à $${T25}$, température à laquelle le produit ionique de l’eau vaut $K_e = ${KE_TEX}$ (\u2060$\\mathrm{p}K_e = ${PKE}$).</p>`,
+        enonce: `<p>On travaille à $${T25}$, température à laquelle le produit ionique de l’eau vaut $K_e = ${KE_TEX}$ $(\\mathrm{p}K_e = ${PKE})$.</p>`,
         questions: [
           q1Neutre
             ? {
@@ -394,7 +394,7 @@ export const EXERCICES = [
         && horsTol(t.ka, t.tol, [(t.h * t.h) / t.C, t.h / (t.C - t.h), (t.hr * t.hr) / t.C, t.hr / (t.C - t.hr)]));
       const tolKa = T.tol, tolPka = { abs: 0.05 };
       return {
-        enonce: `<p>On prépare une solution aqueuse ${T.a.de} (\u2060$${m(T.a.AH)}$ / $${m(T.a.A)}$) de concentration apportée $C = ${num(T.C, 2)}\\ \\text{mol·L}^{-1}$. À l’équilibre, son pH vaut $${frTex(T.pH, 2)}$.</p>`,
+        enonce: `<p>On prépare une solution aqueuse ${T.a.de} ($${m(T.a.AH)}$ / $${m(T.a.A)}$) de concentration apportée $C = ${num(T.C, 2)}\\ \\text{mol·L}^{-1}$. À l’équilibre, son pH vaut $${frTex(T.pH, 2)}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer K_A = [H₃O⁺]²_éq / (C − [H₃O⁺]_éq)",
@@ -500,7 +500,7 @@ export const EXERCICES = [
         const [a1, a2] = h.melange(ACIDES).slice(0, 2).sort((x, y) => x.pka - y.pka); // a1 : le plus fort
         const [n1, n2] = cite(a1, a2);
         return {
-          enonce: `<p>Deux solutions aqueuses ont la même concentration $C = ${num(C, 2)}\\ \\text{mol·L}^{-1}$ : une solution ${n1.de} (\u2060$\\mathrm{p}K_{A1} = ${frTex(n1.pka, n1.decPka)}$) et une solution ${n2.de} (\u2060$\\mathrm{p}K_{A2} = ${frTex(n2.pka, n2.decPka)}$).</p>`,
+          enonce: `<p>Deux solutions aqueuses ont la même concentration $C = ${num(C, 2)}\\ \\text{mol·L}^{-1}$ : une solution ${n1.de} $(\\mathrm{p}K_{A1} = ${frTex(n1.pka, n1.decPka)})$ et une solution ${n2.de} $(\\mathrm{p}K_{A2} = ${frTex(n2.pka, n2.decPka)})$.</p>`,
           questions: [{
             type: "qcm", sujet: "à même C, le plus petit pK_A donne le pH le plus bas",
             q: "Laquelle de ces deux solutions a le pH le plus bas ?",
@@ -525,7 +525,7 @@ export const EXERCICES = [
           ? { t: `${faible.nom} : $${frTex(faible.pka, faible.decPka)} > ${sci(ka, 2)}$`, fb: "$K_A$ et $\\mathrm{p}K_A$ comparés sans conversion : calcule d’abord $\\mathrm{p}K_A = -\\log K_A \\approx " + frTex(fort.pka, fort.decPka) + "$ pour l’acide dont on donne $K_A$.", erreur: "$K_A$ et $pK_A$ comparés sans conversion" }
           : { t: `${faible.nom} : $\\mathrm{p}K_A = ${frTex(faible.pka, faible.decPka)} > ${frTex(fort.pka, fort.decPka)}$`, fb: "Échelle de $\\mathrm{p}K_A$ lue à l’envers : l’acide le plus fort a le plus petit $\\mathrm{p}K_A$.", erreur: "échelle de $pK_A$ lue à l’envers" };
         return {
-          enonce: `<p>À la même concentration $C = ${num(C, 2)}\\ \\text{mol·L}^{-1}$, on compare ${n1.nom} (\u2060$${dit(n1, 1)}$) et ${n2.nom} (\u2060$${dit(n2, 2)}$).</p>`,
+          enonce: `<p>À la même concentration $C = ${num(C, 2)}\\ \\text{mol·L}^{-1}$, on compare ${n1.nom} $(${dit(n1, 1)})$ et ${n2.nom} $(${dit(n2, 2)})$.</p>`,
           questions: [{
             type: "qcm", sujet: "convertir K_A en pK_A avant de comparer deux acides",
             q: "Lequel des deux acides est le plus fort (donne le pH le plus bas à même $C$) ?",
@@ -543,7 +543,7 @@ export const EXERCICES = [
       const [b1, b2] = h.melange(BASES).slice(0, 2).sort((x, y) => y.pka - x.pka); // b1 a le plus grand pK_A -> pH le plus haut
       const [m1, m2] = cite(b1, b2);
       return {
-        enonce: `<p>Deux solutions basiques ont la même concentration $C = ${num(C, 2)}\\ \\text{mol·L}^{-1}$ : ${m1.nom} (\u2060$${m(m1.couple)}$, $\\mathrm{p}K_{A1} = ${frTex(m1.pka, m1.decPka)}$) et ${m2.nom} (\u2060$${m(m2.couple)}$, $\\mathrm{p}K_{A2} = ${frTex(m2.pka, m2.decPka)}$).</p>`,
+        enonce: `<p>Deux solutions basiques ont la même concentration $C = ${num(C, 2)}\\ \\text{mol·L}^{-1}$ : ${m1.nom} ($${m(m1.couple)}$, $\\mathrm{p}K_{A1} = ${frTex(m1.pka, m1.decPka)}$) et ${m2.nom} ($${m(m2.couple)}$, $\\mathrm{p}K_{A2} = ${frTex(m2.pka, m2.decPka)}$).</p>`,
         questions: [{
           type: "qcm", sujet: "à même C, la base du couple de plus grand pK_A donne le pH le plus haut",
           q: "Laquelle de ces deux solutions a le pH le plus élevé ?",
@@ -580,7 +580,7 @@ export const EXERCICES = [
       const grandK = T.K > K_GRAND;
       const petitK = T.K < 1;
       return {
-        enonce: `<p>On écrit la réaction entre ${T.c1.nom} (\u2060$\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) et la base $${m(T.c2.A)}$ du couple $${m(T.c2.AH)}$ / $${m(T.c2.A)}$ (\u2060$\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) : $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
+        enonce: `<p>On écrit la réaction entre ${T.c1.nom} $(\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)})$ et la base $${m(T.c2.A)}$ du couple $${m(T.c2.AH)}$ / $${m(T.c2.A)}$ $(\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)})$ : $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer K = K_A1 / K_A2 = 10^(pK_A2 − pK_A1)",
@@ -641,7 +641,7 @@ export const EXERCICES = [
         return { c1, c2, K, Kinv, ph, diff, somme };
       }, (t) => Math.abs(t.c1.pka - t.c2.pka) >= 0.45 && Math.abs(t.ph - 7) >= 0.15 && distinctsVal([t.ph, t.diff, t.somme], 0.05, 0.2));
       return {
-        enonce: `<p>Forme du sujet 2023, §2 : on mélange un volume $V_1$ d’une solution contenant $${m(T.c1.AH)}$ (\u2060$\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) de concentration $C$ avec un volume $V_2 = V_1$ d’une solution contenant $${m(T.c2.A)}$ (\u2060$\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) de même concentration $C$. L’équation est $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
+        enonce: `<p>Forme du sujet 2023, §2 : on mélange un volume $V_1$ d’une solution contenant $${m(T.c1.AH)}$ $(\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)})$ de concentration $C$ avec un volume $V_2 = V_1$ d’une solution contenant $${m(T.c2.A)}$ $(\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)})$ de même concentration $C$. L’équation est $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "K = K_A1 / K_A2 entre deux couples",
@@ -706,7 +706,7 @@ export const EXERCICES = [
       const espOk = baseDom ? m(T.c.A) : m(T.c.AH);
       const espKo = baseDom ? m(T.c.AH) : m(T.c.A);
       return {
-        enonce: `<p>À $${T25}$, une solution aqueuse contenant le couple $${m(T.c.AH)}$ / $${m(T.c.A)}$ (\u2060$\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$) a un pH égal à $${frTex(T.pH, 1)}$.</p>`,
+        enonce: `<p>À $${T25}$, une solution aqueuse contenant le couple $${m(T.c.AH)}$ / $${m(T.c.A)}$ $(\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)})$ a un pH égal à $${frTex(T.pH, 1)}$.</p>`,
         questions: [
           {
             type: "qcm", sujet: "juger la nature face à 7 et la prédominance face au pK_A",
@@ -813,7 +813,7 @@ export const EXERCICES = [
         ],
         correction: [
           { t: `Au croisement des deux courbes ($${PCT(DEMI_PCT)}$), $[\\mathrm{A^-}] = [\\mathrm{AH}]$, d’où $\\mathrm{p}K_A = ${frTex(T.a.pka, T.a.decPka)}$.` },
-          { tex: `\\%(\\mathrm{A^-}) = \\dfrac{100}{1 + 10^{\\mathrm{p}K_A - \\mathrm{pH}}} = \\dfrac{100}{1 + 10^{${T.dph > 0 ? "-" : ""}${frTex(Math.abs(T.dph), 1)}}} \\approx ${frTex(T.pctB, 1)}\\ \\%`, r: "Calcul exact à partir du rapport $10^{\\mathrm{pH} - \\mathrm{p}K_A}$." },
+          { tex: LG(`\\%(\\mathrm{A^-}) = \\dfrac{100}{1 + 10^{\\mathrm{p}K_A - \\mathrm{pH}}}`, `= \\dfrac{100}{1 + 10^{${T.dph > 0 ? "-" : ""}${frTex(Math.abs(T.dph), 1)}}}`, `\\approx ${frTex(T.pctB, 1)}\\ \\%`), r: "Calcul exact à partir du rapport $10^{\\mathrm{pH} - \\mathrm{p}K_A}$." },
         ],
       };
     },
@@ -904,7 +904,7 @@ export const EXERCICES = [
           }, (t) => tauDePh(t.C, t.pH) >= 0.04 && Math.abs(t.pH + Math.log10(qrDePh(t.C, t.pH))) >= 0.35);
         const qr = qrDePh(T.C, T.pH), pka = -Math.log10(qr);
         return {
-          enonce: `<p>Forme du sujet 2022, §1 : une solution aqueuse ${T.a.de} (\u2060$${m(T.a.AH)}$) a pour concentration $C_a = ${num(T.C, 2)}\\ \\text{mol·L}^{-1}$ et pour pH $${frTex(T.pH, T.dec)}$.</p>`,
+          enonce: `<p>Forme du sujet 2022, §1 : une solution aqueuse ${T.a.de} $(${m(T.a.AH)})$ a pour concentration $C_a = ${num(T.C, 2)}\\ \\text{mol·L}^{-1}$ et pour pH $${frTex(T.pH, T.dec)}$.</p>`,
           questions: [
             {
               type: "qcm", sujet: "expression littérale de Q_r,éq (sujet 2022)",
@@ -943,7 +943,7 @@ export const EXERCICES = [
           }, (t) => hoDePh(t.pH) / t.Cb >= 0.02 && hoDePh(t.pH) / t.Cb <= 0.25);
         const ho = hoDePh(T.pH), tau = ho / T.Cb, qr = (ho * ho) / (T.Cb - ho), pka = -Math.log10(KE / qr);
         return {
-          enonce: `<p>Forme du sujet 2020, §2 : à $${T25}$ (\u2060$K_e = ${KE_TEX}$), une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)}}$ $\\rightleftarrows$ $\\mathrm{NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
+          enonce: `<p>Forme du sujet 2020, §2 : à $${T25}$ $(K_e = ${KE_TEX})$, une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)}}$ $\\rightleftarrows$ $\\mathrm{NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer [HO⁻]_éq dans une solution d’ammoniac",
@@ -1015,7 +1015,7 @@ export const EXERCICES = [
           ? { fb: "Seul l’exposant de $10$ retenu dans $-\\log Q_{r,\\text{éq}}$ : la mantisse compte, $-\\log Q_{r,\\text{éq}} \\approx " + frTex(pka, 2) + "$.", erreur: "mantisse ignorée dans −log $K_A$" }
           : { fb: "Cet acide ne correspond pas au $\\mathrm{p}K_A$ calculé : convertis $Q_{r,\\text{éq}} = K_A$ en $\\mathrm{p}K_A = -\\log K_A \\approx " + frTex(pka, 2) + "$, puis cherche dans le tableau le $\\mathrm{p}K_A$ le plus proche.", erreur: "pK_A calculé mal rapproché du tableau" });
         return {
-          enonce: `<p>Forme du sujet 2021, §2 : une solution d’acide carboxylique $\\mathrm{AH}$ de concentration $C_a = ${num(T.Ca, 2)}\\ \\text{mol·L}^{-1}$ a un taux d’avancement final $\\tau = ${frTex(T.tau * 100, 2)}\\ \\%$. Tableau des $\\mathrm{p}K_A$ : ${TABLE_21.map((x) => `${x.nom.replace("l’acide ", "")} (\u2060$${frTex(x.pka, x.dec)}$)`).join(", ")}.</p>`,
+          enonce: `<p>Forme du sujet 2021, §2 : une solution d’acide carboxylique $\\mathrm{AH}$ de concentration $C_a = ${num(T.Ca, 2)}\\ \\text{mol·L}^{-1}$ a un taux d’avancement final $\\tau = ${frTex(T.tau * 100, 2)}\\ \\%$. Tableau des $\\mathrm{p}K_A$ : ${TABLE_21.map((x) => `${x.nom.replace("l’acide ", "")} $(${frTex(x.pka, x.dec)})$`).join(", ")}.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer Q_r,éq = C_a τ² / (1 − τ) (sujet 2021)",
@@ -1051,7 +1051,7 @@ export const EXERCICES = [
           }, (t) => Math.abs(t.p1 - t.p2) >= 0.45 && Math.abs((t.p1 + t.p2) / 2 - Math.abs(t.p1 - t.p2) / 2) >= 0.5);
         const K = kDeuxCouples(T.p1, T.p2), ph = (T.p1 + T.p2) / 2;
         return {
-          enonce: `<p>Forme du sujet 2023, §2 : on mélange des volumes égaux $V_1 = V_2$ de même concentration $C$ ${T.de1} (\u2060$\\mathrm{p}K_{A1} = ${frTex(T.p1, T.d1)}$) et d’ions $${m(T.A2)}$ (\u2060$\\mathrm{p}K_{A2} = ${frTex(T.p2, T.d2)}$) : $${m(aq(T.AH1))} + ${m(aq(T.A2))}$ $\\rightleftarrows$ $${m(aq(T.A1))} + ${m(aq(T.AH2))}$.</p>`,
+          enonce: `<p>Forme du sujet 2023, §2 : on mélange des volumes égaux $V_1 = V_2$ de même concentration $C$ ${T.de1} $(\\mathrm{p}K_{A1} = ${frTex(T.p1, T.d1)})$ et d’ions $${m(T.A2)}$ $(\\mathrm{p}K_{A2} = ${frTex(T.p2, T.d2)})$ : $${m(aq(T.AH1))} + ${m(aq(T.A2))}$ $\\rightleftarrows$ $${m(aq(T.A1))} + ${m(aq(T.AH2))}$.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer Q_r,éq = K_A1 / K_A2 (sujet 2023)",
@@ -1118,7 +1118,7 @@ export const EXERCICES = [
       /* 0,99 (arrondi usuel de τ ≈ 0,9937) reste accepté ; 1 (écart 0,006) est refusé et nommé */
       const TOL_TAU_2012 = { abs: 0.005 };
       return {
-        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’acide éthanoïque (\u2060$\\mathrm{p}K_{A1} = ${frTex(C12.pka1, 1)}$) et $n_2 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’ammoniac (\u2060$\\mathrm{p}K_{A2} = ${frTex(C12.pka2, 1)}$) : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)}}$ $\\rightleftarrows$ $\\mathrm{CH_3COO^-_{(aq)} + NH_4^+{}_{(aq)}}$.</p>`,
+        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’acide éthanoïque $(\\mathrm{p}K_{A1} = ${frTex(C12.pka1, 1)})$ et $n_2 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’ammoniac $(\\mathrm{p}K_{A2} = ${frTex(C12.pka2, 1)})$ : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)}}$ $\\rightleftarrows$ $\\mathrm{CH_3COO^-_{(aq)} + NH_4^+{}_{(aq)}}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer Q_r,éq = 10^(pK_A2 − pK_A1) (sujet 2012)",
