@@ -32,6 +32,7 @@ function pieges(rep, tol, liste) {
   for (const p of liste) {
     if (!Number.isFinite(p.v)) continue;
     if (Math.abs(p.v - rep) <= 2 * seuil) continue;
+    if (Math.abs(Number(p.v.toPrecision(2)) - rep) <= seuil + 1e-9 * Math.abs(rep)) continue;   // le leurre arrondi à deux chiffres tomberait dans la tolérance
     if (garde.some((q) => Math.abs(q.v - p.v) <= (tol.abs != null ? tol.abs : Math.abs(q.v) * tol.rel))) continue;
     garde.push(p);
   }
@@ -77,12 +78,17 @@ function pas(max) {
 const sig = (x, n = 3) => Number(x.toPrecision(n));
 /** les graduations 0, d, 2d, … jusqu'à max */
 const grad = (max, d) => Array.from({ length: Math.floor(max / d + 1e-9) + 1 }, (_, k) => Number((k * d).toPrecision(6)));
-/** un tirage où la constante de temps tombe sur une graduation de l'axe des temps est rejeté : la forme de la figure donnerait la réponse */
-const surGraduation = (tau) => { const q = tau / pas(6 * tau); return Math.abs(q - Math.round(q)) < 0.15; };
+/** l'axe des temps porte des sous-graduations (un cinquième de pas) et une grille légère : τ doit tomber sur une sous-graduation,
+ *  jamais sur une graduation principale (la forme de la figure donnerait la réponse), pour que l'élève le lise sans estimer */
+const surSousGrad = (tau) => {
+  const p = pas(6 * tau), q = tau / (p / 5), r = tau / p;
+  return Math.abs(q - Math.round(q)) < 1e-6 && Math.abs(r - Math.round(r)) > 1e-6;
+};
 /** un repère : axes gradués (l'axe horizontal passe par y = 0), des courbes (listes de points) et des points */
-function figure({ x1, y0 = 0, y1, xs, ys, xn, yn, courbes, droites = [], points = [], etiq = [], aria }) {
+function figure({ x1, y0 = 0, y1, xs, ys, xn, yn, sousX = 0, courbes, droites = [], points = [], etiq = [], aria }) {
   const L = 84, R = 600, T = 26, B = 262, X = (x) => L + ((R - L) * x) / x1, Y = (y) => B - ((B - T) * (y - y0)) / (y1 - y0), Z = Y(0);
   let g = `<line x1="${L}" x2="${R + 8}" y1="${f1(Z)}" y2="${f1(Z)}" stroke="${encre}" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T - 8}" y2="${B}" stroke="${encre}" stroke-width="1.5"/>`;
+  if (sousX > 0) for (let k = 1; k * sousX <= x1 * (1 + 1e-9); k++) { const v = k * sousX, xv = f1(X(v)); g += `<line x1="${xv}" x2="${xv}" y1="${T}" y2="${f1(Z)}" stroke="${gris}" stroke-width="0.6" stroke-opacity="0.45"/><line x1="${xv}" x2="${xv}" y1="${f1(Z)}" y2="${f1(Z + 3)}" stroke="${encre}"/>`; }
   for (const v of xs) g += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${f1(Z)}" y2="${f1(Z + 5)}" stroke="${encre}"/><text x="${f1(X(v))}" y="${f1(Math.max(Z, B) + 22)}" text-anchor="middle" font-size="14" fill="${gris}">${lbl(v)}</text>`;
   for (const v of ys) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 5)}" text-anchor="end" font-size="14" fill="${gris}">${lbl(v)}</text>`;
   for (const c of courbes) g += `<path d="${c.map(([x, y], i) => `${i ? "L" : "M"}${f1(X(x))} ${f1(Y(y))}`).join("")}" fill="none" stroke="${encre}" stroke-width="2.5"/>`;
@@ -197,23 +203,23 @@ export const EXERCICES = [
     titre: "Un courant triangulaire : la tension en créneaux et L",
     niveau: 2,
     capacites: CAPR("1.3.2.4", "1.3.2.2"),
-    erreurs: ["durée laissée en ms", "Δi pris égal à I_m", "Δt oublié", "rapport inversé", "u lue en bout de rampe", "u triangle comme i", "u lue comme la moyenne de i"],
+    erreurs: ["durée laissée en ms", "Δi pris égal à I_m", "Δt oublié", "rapport inversé", "u triangle comme i", "u lue comme la moyenne de i"],
     gen(h) {
       const T = tire(() => ({ L: h.pick([0.1, 0.2, 0.3, 0.5, 1]), r: h.pick([5, 10, 20]), im: h.pick([10, 20, 30, 40]), dm: h.pick([2, 4, 5, 10]) }), (t) => {
         const pente = (2 * t.im * 1e-3) / (t.dm * 1e-3), u = t.L * pente, ur = t.r * t.im * 1e-3;
         return ur / u >= 0.05 && ur / u <= 0.3 && !prox(t.L, 1 / pente, 0.1) && !memeChiffre(u, t.im);
       });
-      const di = 2 * T.im * 1e-3, pente = di / (T.dm * 1e-3), u0 = T.L * pente, ur = T.r * T.im * 1e-3, ubout = u0 + ur, tol = { rel: 0.03 };
+      const di = 2 * T.im * 1e-3, pente = di / (T.dm * 1e-3), u0 = T.L * pente, ur = T.r * T.im * 1e-3, tol = { rel: 0.03 };
       const iF = (t) => { const p = ((t % (2 * T.dm)) + 2 * T.dm) % (2 * T.dm); return p < T.dm ? -T.im + (2 * T.im * p) / T.dm : T.im - (2 * T.im * (p - T.dm)) / T.dm; };
       const fig = figure({ x1: 4 * T.dm, y0: -T.im * 1.2, y1: T.im * 1.2, xs: [0, T.dm, 2 * T.dm, 3 * T.dm, 4 * T.dm], ys: [-T.im, 0, T.im], xn: "t (ms)", yn: "i (mA)", courbes: [echant(iF, 0, 4 * T.dm, 200)], points: [[T.dm / 2, 0]], aria: "Le courant triangulaire i en fonction du temps" });
       return {
-        enonce: `<p>Un générateur impose à une bobine de résistance $r = ${num(T.r, 3)}\\ \\Omega$ un courant triangulaire, qui varie de $-${num(T.im, 3)}\\ \\text{mA}$ à $+${num(T.im, 3)}\\ \\text{mA}$ en $${num(T.dm, 3)}\\ \\text{ms}$, puis revient. La figure montre ce courant $i(t)$. Un voltmètre, branché aux bornes de la bobine là où $i = 0$ (point repéré sur la figure), où $r\\,i$ est nul, indique $u = ${num(u0, 3)}\\ \\text{V}$.</p>`,
+        enonce: `<p>Un générateur impose à une bobine de résistance $r = ${num(T.r, 3)}\\ \\Omega$ un courant triangulaire, qui varie de $-${num(T.im, 3)}\\ \\text{mA}$ à $+${num(T.im, 3)}\\ \\text{mA}$ en $${num(T.dm, 3)}\\ \\text{ms}$, puis revient. La figure montre ce courant $i(t)$. Un oscilloscope branché aux bornes de la bobine montre qu’à l’instant où $i = 0$ (point repéré sur la figure), $u = ${num(u0, 3)}\\ \\text{V}$ ; $r\\,i$ y est nul.</p>`,
         figure: fig,
         questions: [
           { type: "nombre", q: "Calcule la pente $\\mathrm{d}i/\\mathrm{d}t$ de $i$ sur une rampe montante, en A·s⁻¹.", reponse: pente, tol, unite: "A·s⁻¹", indice: "La variation de $i$ est de $-I_m$ à $+I_m$ ; la durée de la rampe est donnée en ms.",
             pieges: pieges(pente, tol, [{ v: di / T.dm, fb: "Tu as laissé la durée en ms. Pour une pente en A·s⁻¹, il faut des secondes.", erreur: "durée laissée en ms" }, { v: T.im * 1e-3 / (T.dm * 1e-3), fb: "Tu as pris $I_m$ au lieu de la variation $2I_m$ : sur la rampe, $i$ passe de $-I_m$ à $+I_m$.", erreur: "Δi pris égal à I_m" }]) },
           { type: "nombre", q: "Détermine l’inductance $L$ de la bobine, en H.", reponse: T.L, tol, unite: "H", indice: "Là où $i = 0$ : $u = L\\,\\mathrm{d}i/\\mathrm{d}t$, donc $L$ est $u$ divisée par la pente.",
-            pieges: pieges(T.L, tol, [{ v: u0 / di, fb: "Tu as divisé $u$ par la variation $\\Delta i$ sans la durée. $L$ est $u$ divisée par la pente $\\Delta i/\\Delta t$, en A·s⁻¹.", erreur: "Δt oublié" }, { v: pente / u0, fb: "Tu as inversé le rapport. L’unité tranche : V divisé par A·s⁻¹ donne des henrys.", erreur: "rapport inversé" }, { v: ubout / pente, fb: "Tu as lu $u$ en bout de rampe, où $r\\,i$ s’ajoute. Lis $u$ là où $i = 0$.", erreur: "u lue en bout de rampe" }]) },
+            pieges: pieges(T.L, tol, [{ v: u0 / di, fb: "Tu as divisé $u$ par la variation $\\Delta i$ sans la durée. $L$ est $u$ divisée par la pente $\\Delta i/\\Delta t$, en A·s⁻¹.", erreur: "Δt oublié" }, { v: pente / u0, fb: "Tu as inversé le rapport. L’unité tranche : V divisé par A·s⁻¹ donne des henrys.", erreur: "rapport inversé" }]) },
           { type: "qcm", q: "La tension $u$ aux bornes de la bobine est…", options: h.melange([
             { t: "faite de créneaux : elle suit la pente de $i$", ok: true },
             { t: "un triangle aussi : elle suit $i$", fb: "Tu as supposé que $u$ suit $i$. $u = r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t$ dépend surtout de la pente de $i$, pas de sa valeur.", erreur: "u triangle comme i" },
@@ -333,7 +339,7 @@ export const EXERCICES = [
     titre: "La tension de la bobine : à 0⁺, à τ et en régime permanent",
     niveau: 2,
     capacites: CAPR("1.3.2.6", "1.3.2.8"),
-    erreurs: ["u_L(0) = 0 comme i", "u_L(∞) = 0 (r oubliée)", "u_L(0) = r·I₀", "u_L monte comme i", "u_L(∞) = E (valeur de départ gardée)"],
+    erreurs: ["u_L(0) = 0 comme i", "u_L(∞) = 0 (r oubliée)", "u_L(0) = r·I₀", "u_L monte comme i", "u_L(∞) = E (valeur de t = 0⁺)"],
     gen(h) {
       const T = tire(() => ({ E: h.pick([3, 6, 9, 12, 24]), R: Rserie(h), r: h.pick([5, 10, 20, 30]) }), (t) => { const Rt = t.R + t.r, I0 = t.E / Rt; return t.r / Rt >= 0.06 && t.r / Rt <= 0.5 && !memeChiffre(t.E, I0 * 1e3); });
       const Rt = T.R + T.r, I0 = T.E / Rt, uInf = T.r * I0, uTau = uInf + T.R * I0 * Math.exp(-1), tol = { rel: 0.02 };
@@ -343,7 +349,7 @@ export const EXERCICES = [
           { type: "nombre", q: "Que vaut la tension $u_L$ aux bornes de la bobine à $t = 0^+$, en V ?", reponse: T.E, tol, unite: "V", indice: "À $t = 0^+$, $i = 0$, donc $u_R = R\\,i = 0$ : que reste-t-il dans $u_R + u_L = E$ ?",
             pieges: pieges(T.E, tol, [{ v: 0, fb: "Tu as copié $i$. $u_L = E - u_R$, et $u_R = R\\,i = 0$ : toute la tension $E$ est sur la bobine.", erreur: "u_L(0) = 0 comme i" }, { v: uInf, fb: "Tu as pris la valeur de fin, $r\\,I_0$. $r\\,i$ est nul tant que $i = 0$ : c’est $L\\,\\mathrm{d}i/\\mathrm{d}t$ qui vaut $E$.", erreur: "u_L(0) = r·I₀" }]) },
           { type: "nombre", q: "Que vaut $u_L$ en régime permanent, en V ?", reponse: uInf, tol, unite: "V", indice: "En courant constant, $\\mathrm{d}i/\\mathrm{d}t = 0$ : $u_L = r\\,I_0$.",
-            pieges: pieges(uInf, tol, [{ v: 0, fb: "Tu as oublié $r$. Une bobine réelle garde $u_L = r\\,I_0$ en courant constant.", erreur: "u_L(∞) = 0 (r oubliée)" }, { v: T.E, fb: "Tu as pris la valeur de départ. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de départ gardée)" }]) },
+            pieges: pieges(uInf, tol, [{ v: 0, fb: "Tu as oublié $r$. Une bobine réelle garde $u_L = r\\,I_0$ en courant constant.", erreur: "u_L(∞) = 0 (r oubliée)" }, { v: T.E, fb: "Tu as pris la valeur de départ. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de t = 0⁺)" }]) },
           { type: "nombre", q: "Que vaut $u_L$ à $t = \\tau$, en V ?", reponse: uTau, tol, unite: "V", indice: `$u_L = E - R\\,i$, avec $i(\\tau) = ${num(P63, 2)}\\,I_0$ ; ou $u_L = r\\,I_0 + R\\,I_0\\,e^{-1}$.`,
             pieges: pieges(uTau, tol, [{ v: T.E * Math.exp(-1), fb: "Tu as supposé $r$ nulle : $E\\,e^{-t/\\tau}$ est la tension d’une bobine idéale. Avec $r$, $u_L$ finit à $r\\,I_0$.", erreur: "u_L(∞) = 0 (r oubliée)" }, { v: uInf + T.R * I0 * (1 - Math.exp(-1)), fb: "Tu as fait monter $u_L$ comme $i$. $u_L$ part de $E$ et descend : le terme en exponentielle est $R\\,I_0\\,e^{-t/\\tau}$.", erreur: "u_L monte comme i" }]) },
         ],
@@ -365,12 +371,12 @@ export const EXERCICES = [
     erreurs: ["lecture à la moitié", "63 % lu sur une descente", "37 % lu sur une montée", "τ = fin de la rupture ou de l’établissement", "L = τ/(R + r) au lieu de τ (R + r)"],
     gen(h) {
       const monte = h.int(0, 1) === 0, tang = h.int(0, 1) === 0;
-      const T = tire(() => ({ I0: h.pick([40, 50, 60, 80, 100, 120, 150, 200]), tau: h.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20]), Rt: h.pick([20, 30, 50, 60, 100, 150, 200, 500]) }), (t) => !memeChiffre(t.I0, t.tau) && !memeChiffre(t.I0, t.Rt) && !surGraduation(t.tau));
+      const T = tire(() => ({ I0: h.pick([40, 50, 60, 80, 100, 120, 150, 200]), tau: h.pick([0.6, 0.8, 1.2, 1.6, 2.4, 3, 4, 6, 8, 12, 16]), Rt: h.pick([20, 30, 50, 60, 100, 150, 200, 500]) }), (t) => !memeChiffre(t.I0, t.tau) && !memeChiffre(t.I0, t.Rt) && surSousGrad(t.tau));
       const tmax = 6 * T.tau, fn = monte ? (t) => T.I0 * (1 - Math.exp(-t / T.tau)) : (t) => T.I0 * Math.exp(-t / T.tau);
       const tauU = T.tau, tol = { rel: 0.05 }, L = T.tau * T.Rt;                       // L en mH : ms × Ω
       const lu37 = monte ? -T.tau * Math.log(1 - P37) : T.tau, luFauxPct = monte ? -T.tau * Math.log(1 - P37) : -T.tau * Math.log(P63);
       const moitie = T.tau * Math.LN2;
-      const fig = figure({ x1: tmax, y1: T.I0 * 1.1, xs: grad(tmax, pas(tmax)), ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant(fn, 0, tmax)], droites: tang ? [monte ? [0, 0, T.tau, T.I0] : [0, T.I0, T.tau, 0]] : [], aria: "L’intensité du courant en fonction du temps" });
+      const fig = figure({ x1: tmax, y1: T.I0 * 1.1, xs: grad(tmax, pas(tmax)), sousX: pas(tmax) / 5, ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant(fn, 0, tmax)], droites: tang ? [monte ? [0, 0, T.tau, T.I0] : [0, T.I0, T.tau, 0]] : [], aria: "L’intensité du courant en fonction du temps" });
       const lecture = monte ? `où $i$ atteint ${PC63} % de $I_0$` : `où il reste ${PC37} % de la valeur de départ`;
       return {
         enonce: `<p>On visualise l’intensité $i(t)$ dans un circuit RL, ${monte ? "à la fermeture de K" : "à la rupture, K étant basculé en position 2"}${tang ? " ; la tangente à l’origine est tracée en pointillés" : ""}. La résistance totale vaut $R + r = ${num(T.Rt, 3)}\\ \\Omega$.</p>`,
@@ -579,9 +585,9 @@ export const EXERCICES = [
     capacites: CAPR("1.3.2.5", "1.3.2.6", "1.3.2.7", "1.3.2.8", "1.3.2.9"),
     erreurs: ["τ/R au lieu de Rτ", "τ lu à 37 %", "τ laissé en ms", "u_L monte comme i", "B = +A", "I₀ laissé en mA", "R = I₀/E (rapport inversé)", "B = −R/E (rapport inversé)"],
     gen(h) {
-      const T = tire(() => ({ E: h.pick([6, 12, 24]), I0: h.pick([20, 30, 40, 48, 60, 80]), tau: h.pick([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]) }), (t) => !memeChiffre(t.E, t.I0) && !memeChiffre(t.E, t.tau) && !memeChiffre(t.I0, t.tau) && !surGraduation(t.tau));
+      const T = tire(() => ({ E: h.pick([6, 12, 24]), I0: h.pick([20, 30, 40, 48, 60, 80]), tau: h.pick([0.8, 1.2, 1.6, 2.4, 3, 4, 6, 8]) }), (t) => !memeChiffre(t.E, t.I0) && !memeChiffre(t.E, t.tau) && !memeChiffre(t.I0, t.tau) && surSousGrad(t.tau));
       const R = T.E / (T.I0 * 1e-3), L = R * T.tau * 1e-3, t37 = -T.tau * Math.log(1 - P37), tol = { rel: 0.03 }, k = 1e3 / T.tau;
-      const fig = figure({ x1: 6 * T.tau, y1: T.I0 * 1.15, xs: grad(6 * T.tau, pas(6 * T.tau)), ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant((t) => T.I0 * (1 - Math.exp(-t / T.tau)), 0, 6 * T.tau)], droites: [[0, 0, T.tau, T.I0]], aria: "L’intensité du courant en fonction du temps, avec sa tangente à l’origine" });
+      const fig = figure({ x1: 6 * T.tau, y1: T.I0 * 1.15, xs: grad(6 * T.tau, pas(6 * T.tau)), sousX: pas(6 * T.tau) / 5, ys: [0, T.I0 / 2, T.I0].map((v) => Number(v.toPrecision(4))), xn: "t (ms)", yn: "i (mA)", courbes: [echant((t) => T.I0 * (1 - Math.exp(-t / T.tau)), 0, 6 * T.tau)], droites: [[0, 0, T.tau, T.I0]], aria: "L’intensité du courant en fonction du temps, avec sa tangente à l’origine" });
       return {
         enonce: `<p>On ferme à $t = 0$ l’interrupteur d’un circuit en série : générateur $E = ${num(T.E, 3)}\\ \\text{V}$, conducteur ohmique $R$ et bobine $(b)$ de résistance négligeable. La courbe donne $i(t)$ (en pointillés, la tangente à l’origine). On donne $i(t) = A + B\\,e^{-t/\\tau}$.</p>`,
         figure: fig,
@@ -638,3 +644,18 @@ export const EXERCICES = [
     },
   },
 ];
+
+/** Une réponse que la leçon arrondit à deux chiffres significatifs doit être acceptée. Quand la tolérance ne le permet pas
+ *  (l'arrondi à deux chiffres s'écarte de plus que la tolérance de la réponse exacte), la question demande trois chiffres. */
+const arrondiRefuse = (q) => {
+  const a = Number(q.reponse.toPrecision(2)), seuil = q.tol.abs != null ? q.tol.abs : Math.abs(q.reponse) * q.tol.rel;
+  return Math.abs(a - q.reponse) > seuil;
+};
+for (const ex of EXERCICES) {
+  const gen = ex.gen;
+  ex.gen = (h) => {
+    const t = gen(h);
+    for (const q of t.questions) if (q.type === "nombre" && Number.isFinite(q.reponse) && arrondiRefuse(q)) q.q += " Donne le résultat avec trois chiffres significatifs.";
+    return t;
+  };
+}

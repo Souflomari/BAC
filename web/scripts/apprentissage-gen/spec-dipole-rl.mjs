@@ -49,11 +49,11 @@ export default {
   g: {
     "rl-unites": { "préfixe non converti": "i", "µ et m confondus": "i", "r oubliée dans τ": "rl.r-oubliee", "r oubliée dans I₀": "rl.r-oubliee", "R/L : τ inversé": "-" },
     "rl-tension-bobine": { "L·i au lieu de L·di/dt": "rl.li-ldidt", "r·i oublié": "rl.r-oubliee", "signe de di/dt": "-", "u continue": "rl.ul-continue" },
-    "rl-triangle": { "durée laissée en ms": "i", "Δi pris égal à I_m": "i", "Δt oublié": "-", "rapport inversé": "-", "u lue en bout de rampe": "-", "u triangle comme i": "rl.li-ldidt", "u lue comme la moyenne de i": "rl.li-ldidt" },
+    "rl-triangle": { "durée laissée en ms": "i", "Δi pris égal à I_m": "i", "Δt oublié": "-", "rapport inversé": "-", "u triangle comme i": "rl.li-ldidt", "u lue comme la moyenne de i": "rl.li-ldidt" },
     "rl-r-palier": { "r = E/I₀": "-", "r = 0 en régime permanent": "rl.r-oubliee", "R ajoutée au lieu d’être retranchée": "-", "u_L(∞) = E (valeur de t = 0⁺)": "-", "I₀/u au lieu de u/I₀": "-" },
     "rl-equation": { "E gardé à la rupture": "-", "r oubliée dans l’équation": "rl.r-oubliee", "multiplié par L au lieu de divisé": "-", "signe perdu": "-", "a pris pour τ = L/(R + r)": "-", "I₀ pris pour b": "-" },
     "rl-solution": { "r oubliée": "rl.r-oubliee", "A = 0 : le courant de RC": "rl.courant-saute", "B = +A (i ne part pas de 0)": "-", "B = 0 : i reste égal à A": "-", "τ = (R + r)/L": "-" },
-    "rl-expressions": { "u_L(0) = 0 comme i": "rl.courant-saute", "u_L(0) = r·I₀": "-", "u_L(∞) = 0 (r oubliée)": "rl.r-oubliee", "u_L monte comme i": "rl.ul-continue", "u_L(∞) = E (valeur de départ gardée)": "rl.ul-continue" },
+    "rl-expressions": { "u_L(0) = 0 comme i": "rl.courant-saute", "u_L(0) = r·I₀": "-", "u_L(∞) = 0 (r oubliée)": "rl.r-oubliee", "u_L monte comme i": "rl.ul-continue", "u_L(∞) = E (valeur de t = 0⁺)": "-" },
     "rl-lecture-tau": { "63 % lu sur une descente": "-", "lecture à la moitié": "-", "τ = fin de la rupture ou de l’établissement": "-", "37 % lu sur une montée": "-", "L = τ/(R + r) au lieu de τ (R + r)": "-" },
     "rl-droite-didt": { "ordonnée inversée (a₀/E)": "-", "E oublié": "-", "pente prise pour τ": "-", "abscisse lue à mi-course": "i" },
     "rl-influence": { "L change le palier": "rl.l-change-palier", "R ne change que τ (comme en RC)": "rl.r-seul-tau", "R ne change que le palier": "-", "E change τ": "rl.e-change-tau", "E sans effet sur le palier": "-", "r oubliée dans le palier": "rl.r-oubliee", "r oubliée dans τ": "rl.r-oubliee", "τ de référence gardé": "-" },
