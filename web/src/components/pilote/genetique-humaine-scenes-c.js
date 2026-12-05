@@ -106,7 +106,7 @@ export function scenesC(ctx, O, FIN) {
       this.cur = E("polygon", { class: "s-a" }, g);
       // la fécondation : un panneau par-dessus les quatre cellules
       this.Z = E("g", {}, g);
-      E("rect", { x: 40, y: 118, width: 920, height: 520, rx: 16, class: "cell" }, this.Z);
+      E("rect", { x: 40, y: 118, width: 920, height: 496, rx: 16, class: "cell" }, this.Z);
       this.zc = [190, 450, 790].map((x, i) => {
         const gg = E("g", {}, this.Z);
         E("circle", { cx: x, cy: 340, r: 100, class: "s-bg k-ink", "stroke-width": 3 }, gg);
@@ -115,12 +115,12 @@ export function scenesC(ctx, O, FIN) {
         return { gg, rods, nomT, sousT, x };
       });
       fx(this.Z, 320, 350, "+", "t-big2 s-ink", "middle", 44); fx(this.Z, 620, 350, "=", "t-big2 s-ink", "middle", 44);
-      this.zNom = fx(this.Z, 500, 590, "", "t-big2 s-a", "middle", 34);
+      this.zNom = fx(this.Z, 500, 584, "", "t-big2 s-a", "middle", 34);
       this.Z.style.transition = trans("opacity .45s ease");
       this.etqT.forEach((t) => (t.style.transition = trans("opacity .3s ease")));
     },
     render() {
-      const p = this.p, u = clamp(p.u, 0, 6), nd = Math.round(p.nd);
+      const p = this.p, u = clamp(p.u, 0, 6), nd = Math.round(p.nd), dz = 1 - clamp(p.fz, 0, 1);      // dz : ce que le panneau de la fécondation recouvre s'efface avec lui
       this.ti.set("La méiose : une seule paire dessinée", SOUS(u));
       /* les cellules : une, deux (cytocinèse de la division I), quatre (division II) */
       const s1 = lisse(clamp((u - 2.65) / 0.35, 0, 1)), s2 = lisse(clamp((u - 5.35) / 0.65, 0, 1));
@@ -154,10 +154,10 @@ export function scenesC(ctx, O, FIN) {
         ob.cen.setAttribute("cx", f1(q.x)); ob.cen.setAttribute("cy", f1(q.y)); show(ob.cen, cenOp);
         ob.cen2.forEach((c, i) => { c.setAttribute("cx", f1(q.x + offs[i])); c.setAttribute("cy", f1(q.y)); show(c, sepOp); });
         const t = al ? al[ci] || "" : "";
-        ob.lab.forEach((l, i) => { setFx(l, t); l.setAttribute("x", f1(i ? q.x + offs[1] : lerp(q.x, q.x + offs[0], sepOp))); l.setAttribute("y", f1(q.y - LH - 12)); show(l, al ? (i ? sepOp : 1) : 0); });
+        ob.lab.forEach((l, i) => { setFx(l, t); l.setAttribute("x", f1(i ? q.x + offs[1] : lerp(q.x, q.x + offs[0], sepOp))); l.setAttribute("y", f1(q.y - LH - 12)); show(l, al ? (i ? sepOp : 1) * dz : 0); });
       });
       /* les gamètes : le nombre d'exemplaires de la paire, sous chacun */
-      const C = gametesNd(nd), gv = clamp((u - 5.6) / 0.4, 0, 1) * clamp(p.cnt2, 0, 1);
+      const C = gametesNd(nd), gv = clamp((u - 5.6) / 0.4, 0, 1) * clamp(p.cnt2, 0, 1) * dz;
       const xs = [188, 396, 604, 812];
       this.cnt.forEach(([a, b], i) => {
         const c = C[i];
@@ -166,11 +166,11 @@ export function scenesC(ctx, O, FIN) {
         show(a, gv); show(b, gv);
       });
       const v = clamp((u - 5.8) / 0.2, 0, 1);
-      this.etqT.forEach((t, i) => { t.setAttribute("x", xs[i]); setFx(t, p.etq[i] || ""); show(t, p.etq[i] ? v : 0); });
+      this.etqT.forEach((t, i) => { t.setAttribute("x", xs[i]); setFx(t, p.etq[i] || ""); show(t, p.etq[i] ? v * dz : 0); });
       // le gamète en cours (manipulation) : un triangle sous sa cellule
       const cu = p.cur;
       this.cur.setAttribute("points", cu >= 0 ? `${xs[cu]},${Y1 + 8} ${xs[cu] - 12},${Y1 + 28} ${xs[cu] + 12},${Y1 + 28}` : "0,0 0,0 0,0");
-      show(this.cur, cu >= 0 && u >= 5.8 ? 1 : 0);
+      show(this.cur, cu >= 0 && u >= 5.8 ? dz : 0);
       const gen = p.pr === "21" ? "le chromosome 21" : "les deux X de la mère";
       setFx(this.note[0], `Une seule paire est dessinée : ${gen}.`); setFx(this.note[1], "Les autres paires ne sont pas dessinées.");
       /* la fécondation */
@@ -180,7 +180,7 @@ export function scenesC(ctx, O, FIN) {
         const c = C[clamp(Math.round(p.fg), 0, 3)], X = p.pr !== "21";
         const rodsDe = [c, 1, c + 1];
         const noms = [`gamète ${etiqN(c)}`, "gamète normal", "œuf"];
-        const sous = [X ? etiqGamete(c) : `${c} exemplaire${c > 1 ? "s" : ""} du 21`, p.fp || "", p.fzf || ""];
+        const sous = [X ? etiqGamete(c) : `${c} exemplaire${c > 1 ? "s" : ""}`, p.fp || "", p.fzf || ""];
         this.zc.forEach((z, i) => {
           setFx(z.nomT, noms[i]); setFx(z.sousT, sous[i]);
           const n = rodsDe[i], dx = n === 1 ? [0] : n === 2 ? [-22, 22] : n === 3 ? [-34, 0, 34] : [];

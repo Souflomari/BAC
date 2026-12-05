@@ -284,7 +284,7 @@ const STEPS = [
 { cle: "origine-t21", beat: 8, scene: "nd", sujet: "l’origine d’un chromosome en trop",
   set: ND({ pr: "21", nd: 1, u: 6, cnt2: 1 }),
   text: ["Le plus souvent, les parents d’un enfant atteint de trisomie 21 n’ont eux-mêmes aucune anomalie chromosomique.", { t: "D’où vient le chromosome 21 en plus ?", fort: true }],
-  verifie: { reveal: [{ p: { fz: 1, fg: 0, fp: "un chromosome 21", fzf: "trois chromosomes 21" }, d: 900 }], ...VF([
+  verifie: { reveal: [{ p: { fz: 1, fg: 0, fp: "1 exemplaire", fzf: "trois chromosomes 21" }, d: 900 }], ...VF([
     ["d’une non-disjonction à la méiose d’un parent au caryotype normal", true, "Oui : un gamète n + 1 féconde avec un gamète normal, et l’œuf a trois chromosomes 21. Les parents, eux, ont un caryotype normal."],
     ["d’un allèle récessif reçu des deux parents, comme une maladie génique", false, "Tu as pris l’anomalie pour une maladie génique. Un allèle ne se compte pas au caryotype : ici, c’est un chromosome entier qui est en trop.", "Un caryotype compte-t-il des allèles ou des chromosomes ?"],
     ["de la fécondation, qui ajoute un chromosome 21 à l’œuf", false, "Tu as cru que la fécondation ajoute un chromosome. Elle réunit deux gamètes : l’un d’eux avait déjà un 21 de trop.", "D’où vient le gamète qui avait deux chromosomes 21 ?"]]) } },
