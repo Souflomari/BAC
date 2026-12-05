@@ -91,6 +91,7 @@ export const FAM = {
       P("III1", "M", 0, 2, ["II2", "II1"]), P("III2", "F", 0, 2, ["II3", "II4"]), P("E1", "M", 0, 3, ["III1", "III2"])],
     unions: [["I1", "I2"], ["II2", "II1"], ["II3", "II4"], ["III1", "III2", true]],
     rows: [["I1", "I2"], ["II2", "II1", "II3", "II4"], ["III1", "III2"], ["E1"]],
+    cadre: { haut: 165, bas: 500 }, gtDessus: ["I1"],
     q: { E1: [0, 99] },
   },
   // la famille B (dominant) : on donne II3 hétérozygote et II2 homozygote

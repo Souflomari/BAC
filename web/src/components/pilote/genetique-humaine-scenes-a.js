@@ -87,7 +87,8 @@ export function scenesA(ctx, O) {
       if (!fam) return;
       // au téléphone, les textes sont relevés à 11 px réels : l'étiquette descend, l'arbre prend plus de hauteur
       const tel = PETIT.matches;
-      const D = disposer(fam, { gauche: 100, haut: this.src ? (tel ? 190 : 200) : (tel ? 170 : 175), bas: this.src ? (tel ? 500 : 470) : (tel ? 490 : 465) }), S = D.S, h = S / 2;
+      const cad = fam.cadre || {};
+      const D = disposer(fam, { gauche: 100, haut: cad.haut || (this.src ? (tel ? 190 : 200) : (tel ? 170 : 175)), bas: cad.bas || (this.src ? (tel ? 500 : 470) : (tel ? 490 : 465)) }), S = D.S, h = S / 2;
       this.tel = tel;
       // la barre de fratrie passe sous le numéro et le génotype, jamais à travers
       const yb = (y) => y + Math.min(h + (tel ? 74 : 62), D.dy - h - (tel ? 14 : 10));
@@ -127,7 +128,8 @@ export function scenesA(ctx, O) {
         o.lab = fx(g, 0, h + (tel ? 30 : 22), nomL, "t-lab s-ink", "middle", 19);
         const lw = Math.max(16, nomL.length * (tel ? 7 : 5.2)), yh = h + (tel ? 38 : 31);
         o.hl = E("line", { x1: -lw, y1: yh, x2: lw, y2: yh, class: "k-a", "stroke-width": tel ? 4 : 5, "stroke-linecap": "round" }, g);
-        o.gt = fx(g, 0, h + (tel ? 62 : 52), "", "t-lab s-a", "middle", 19);
+        // le génotype : sous le numéro ; au-dessus du symbole pour les individus que `fam.gtDessus` nomme (un arbre serré, où le trait de fratrie passerait dessus)
+        o.gt = fx(g, 0, (fam.gtDessus || []).includes(pe.id) ? -(h + 14) : h + (tel ? 62 : 52), "", "t-lab s-a", "middle", 19);
         o.gt.style.fontWeight = 700;
         o.gtS = "";
         [o.sym, o.unk, o.lab, o.gt, o.hl].forEach((el) => (el.style.transition = trans("opacity .3s ease")));

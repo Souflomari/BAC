@@ -30,7 +30,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const graine = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const PHI = 0.19;
 const LMAX = 96, ECHELLE_VRAC = 0.55;
-const TRL_K = ["k-a", "k-b"];                  // la couleur de la paire 5, puis celle de la paire 11
+const TRL_K = ["k-a", "k-dim"];                  // la couleur de la paire 5, puis celle de la paire 11
 const PAIRE_TRL = [4, 10];                     // la translocation : un segment passe d'un chromosome de la paire 5 à un de la paire 11, et inversement
 
 export function scenesB(ctx, O, GR) {
