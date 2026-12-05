@@ -143,6 +143,11 @@ export const NM = 100;                                      // molécules d'acid
 export const PD = 0.01;                                     // probabilité, par tic, qu'une molécule AH cède son proton
 export const T_DIL = 45;                                    // à partir de ce tic, le bocal est dix fois plus grand
 export const TICS = 80;                                     // la série va jusqu'au tic 80
+export const TIC_5 = 5;                                     // les cinq premiers tics, faits à la main
+export const TIC_PAL = 30;                                  // le palier : le compte et la molécule encadrée
+export const TIC_QUI = 35;                                  // où l'on regarde la molécule encadrée ; début de la fenêtre des vitesses
+export const TIC_VIT = 45;                                  // fin de la fenêtre des vitesses
+export const FEN_VIT = TIC_VIT - TIC_QUI;                   // sa durée, en tics
 export const R_EQ = (NM * TAU_ETH_REEL ** 2) / (1 - TAU_ETH_REEL);   // n²/((100 − n)·vol) au palier : 0,162
 export const KREP = PD / R_EQ;                              // probabilité de reprise, par A⁻ et par H₃O⁺ rencontré : 0,0616
 export const CAP_REPRISE = 0.5;                             // plafond d'une probabilité (l'étape `sens` part de 100 ions)
@@ -218,11 +223,11 @@ export function controlesJetons(S) {
 export function ringDe(S) {
   let best = -1, bt = -1;
   for (let i = 0; i < NM; i++) {
-    if (S.etats[30][i] !== 1 || S.etats[35][i] !== 0) continue;
-    let t = 31; while (t <= 35 && S.etats[t][i] === 1) t++;
-    if (t > 35) continue;
-    let propre = true; for (let u = t; u <= 35; u++) if (S.etats[u][i] !== 0) propre = false;
-    for (let u = 30; u < t; u++) if (S.etats[u][i] !== 1) propre = false;
+    if (S.etats[TIC_PAL][i] !== 1 || S.etats[TIC_QUI][i] !== 0) continue;
+    let t = TIC_PAL + 1; while (t <= TIC_QUI && S.etats[t][i] === 1) t++;
+    if (t > TIC_QUI) continue;
+    let propre = true; for (let u = t; u <= TIC_QUI; u++) if (S.etats[u][i] !== 0) propre = false;
+    for (let u = TIC_PAL; u < t; u++) if (S.etats[u][i] !== 1) propre = false;
     if (propre && t > bt) { bt = t; best = i; }
   }
   return best < 0 ? null : { i: best, t: bt };
@@ -266,8 +271,8 @@ export const phLisse = (k, vol) => phDe(((C0 / vol) * LISSE[Math.min(TICS, Math.
 export const phAuPalier = (vol) => phAff(C0 / vol, PKA.ethan, vol > 1 ? 2 : 1);
 /** les transferts cumulés (cédés, repris) entre le tic a et le tic b */
 export function transferts(S, a, b) { let F = 0, B = 0; for (let k = a + 1; k <= b; k++) { F += S.fwd[k].length; B += S.bwd[k].length; } return [F, B]; }
-export const VIT = (() => { const [F, B] = transferts(SERIE, 35, 45); return { F, B, fen: 10 }; })();
-export const PALIER = { n: SERIE.n[30], tau: SERIE.n[30] / NM, faux: SERIE.n[30], fauxReste: 1 - SERIE.n[30] / NM };
+export const VIT = (() => { const [F, B] = transferts(SERIE, TIC_QUI, TIC_VIT); return { F, B, fen: FEN_VIT }; })();
+export const PALIER = { n: SERIE.n[TIC_PAL], tau: SERIE.n[TIC_PAL] / NM, faux: SERIE.n[TIC_PAL], fauxReste: 1 - SERIE.n[TIC_PAL] / NM };
 export const DILPAL = { avant: SERIE.n[45], apres: SERIE.n[80], lisse: nPalier(DIL), tau: nPalier(DIL) / NM };
 
 /* ---------- le tableau d'avancement : colonnes et lignes ---------- */

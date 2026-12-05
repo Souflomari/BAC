@@ -18,7 +18,7 @@
 import { monterLecon } from "./noyau";
 import {
   fr, sciH, sciF, TN, outilsTnt, C0, V_ML, V_L, N0, PH_HCL, PH_ETH, H_ETH, XF, TAU, FOIS_H, DIFF_PH, RAP_PH, C_DIL, PH_DIL, TAU_DIL,
-  NM, SAV_N, SAV_PH, FAUX, TF, TF2, RP, LIM, DC, S22, S23, S21, S12, PALIER, VIT, DILPAL, SERIE, SERIE_DEFAUTS, RING, CRANS_C, PH_MAX, phMin, hDe, tauDePh, TICS, tauEcr, tauPctEcr,
+  NM, SAV_N, SAV_PH, FAUX, TF, TF2, RP, LIM, DC, S22, S23, S21, S12, PALIER, VIT, DILPAL, SERIE, SERIE_DEFAUTS, RING, CRANS_C, PH_MAX, phMin, hDe, tauDePh, TICS, tauEcr, tauPctEcr, TIC_5, TIC_PAL, TIC_QUI, TIC_VIT,
 } from "./transformations-non-totales-outils";
 import { scenesA } from "./transformations-non-totales-scenes-a";
 import { scenesC } from "./transformations-non-totales-scenes-c";
@@ -36,7 +36,7 @@ if(SERIE_DEFAUTS.length)throw new Error('série de tics invalide : '+SERIE_DEFAU
 /* ---------- les nombres du texte, tous calculés ---------- */
 const Cv=sciH(C0,1), Vml=fr(V_ML,0), Vl=fr(V_L,3), n0=sciH(N0,1), phE=fr(PH_ETH,1), phC=fr(PH_HCL,1), hE=sciH(H_ETH,1), xfv=sciH(XF,1);
 const tauS=fr(TAU,3), tauP=fr(TAU*100,1), tau2=fr(TAU,2), pc4=fr(TAU*100,0), fois=fr(FOIS_H,0), dph=fr(DIFF_PH,1), rph=fr(RAP_PH,1);
-const nQ=fr(SERIE.n[35],0), nvitB=fr(VIT.B,0), nP=fr(PALIER.n,0), tauPal=fr(PALIER.tau,2), restePal=fr(PALIER.fauxReste*100,0), nvit=fr(VIT.F,0);
+const nQ=fr(SERIE.n[TIC_QUI],0), nvitB=fr(VIT.B,0), nP=fr(PALIER.n,0), tauPal=fr(PALIER.tau,2), restePal=fr(PALIER.fauxReste*100,0), nvit=fr(VIT.F,0);
 const CdilS=sciH(C_DIL,1), phD=fr(PH_DIL,2), tauD=fr(TAU_DIL,2), pcD=fr(TAU_DIL*100,0), tauDfx=fr(DC.fauxAvant,3);
 const n0sav=sciH(SAV_N.n,1), phS=fr(SAV_PH.pH,1), hS=sciH(SAV_PH.h,1), hSx=sciH(SAV_PH.fauxInv,1), hEth=sciH(hDe(PH_ETH),1);
 const rapT=fr(RP.tau,2), rapPh=fr(RP.pH,1);
@@ -44,6 +44,7 @@ const CaS=sciH(S22.Ca,0), hS22=sciH(S22.h,1), tauS22=sciH(S22.tau,1), tauS22p=fr
 const CAS=sciH(S23.CA,0), pH23=fr(S23.pH,2), tauS23=sciH(S23.tau,2), alpha23=fr(S23.alpha,3), tauFx23=fr(S23.fauxAlphaTau,3), sansC23=fr(S23.fauxSansC,3);
 const tauS21=fr(S21.tau,4), tauS21p=fr(S21.tau*100,2), pH21=fr(S21.pH,2), tauS12=fr(S12.tau,2);
 const bq=(a,d)=>fr(a,d);
+const nMol=fr(NM,0), nMoitie=fr(NM/2,0), tPlus=fr(TIC_PAL-TIC_5,0), tPal=fr(TIC_PAL,0), tQui=fr(TIC_QUI,0), tFen=fr(VIT.fen,0);
 
 /* ---------- les pièges des copies qui se jouent sur la scène « quiz » ---------- */
 const QUIZ=[
@@ -82,9 +83,9 @@ const SUBETH='AH : CH₃COOH ; l’eau n’est pas dessinée';
 
 /* ---------- les rappels qui dépendent d'un pari ---------- */
 function rappelEnigme(){const j=S.first['deux-flacons'];if(j==null)return '';
-  return [`Tu avais parié 2,0 aussi : le pH de l’acide éthanoïque est ${phE}.`,`Tu avais parié plus de 2,0 : il est de ${phE}.`,`Tu avais parié moins de 2,0 : il est plus grand, ${phE}.`][j];}
+  return [`Tu avais parié ${phC} aussi : le pH de l’acide éthanoïque est ${phE}.`,`Tu avais parié plus de ${phC} : il est de ${phE}.`,`Tu avais parié moins de ${phC} : il est plus grand, ${phE}.`][j];}
 function rappelAttendre(){const j=S.first.attendre;if(j==null)return '';
-  return ['Tu avais parié que le compte monte jusqu’à 100 : il se stabilise.','Tu avais parié juste : le compte monte, puis se stabilise.','Tu avais parié qu’il redescend à 0 : il se stabilise.'][j];}
+  return [`Tu avais parié que le compte monte jusqu’à ${nMol} : il se stabilise.`,'Tu avais parié juste : le compte monte, puis se stabilise.',`Tu avais parié qu’il redescend à 0 : il se stabilise.`][j];}
 
 /* ---------- le script ---------- */
 const BEATS=[
@@ -115,9 +116,9 @@ const STEPS=[
 {cle:'deux-flacons',beat:1,scene:'solution',set:BE({flacons:2,ph:1,ph2:0}),
   text:[`Deux flacons de même concentration, C = ${Cv} mol·L⁻¹ : de l’acide chlorhydrique, et de l’acide éthanoïque, celui du vinaigre.`,'Chaque molécule de l’un comme de l’autre porte un proton qu’elle peut céder.',`Le premier pH-mètre affiche ${phC} (les pH de la leçon sont [[phcalc|calculés]]). Dans l’acide éthanoïque, il affichera…`],
   pari:{reveal:[{p:{ph2:1},d:1400}],...BET([
-    ['2,0 aussi','Tu as supposé que chaque molécule cède son proton : le pH serait alors le même. Le pH-mètre dit autre chose.'],
-    ['plus de 2,0','Oui : un pH plus grand, c’est moins d’ions H₃O⁺ que dans l’acide chlorhydrique. La suite compte de combien.',1],
-    ['moins de 2,0','Tu as pris « acide » pour « beaucoup d’ions H₃O⁺ ». Le pH-mètre dit le contraire : un pH plus grand, c’est moins d’ions.']])}},
+    [`${phC} aussi`,'Tu as supposé que chaque molécule cède son proton : le pH serait alors le même. Le pH-mètre dit autre chose.'],
+    [`plus de ${phC}`,'Oui : un pH plus grand, c’est moins d’ions H₃O⁺ que dans l’acide chlorhydrique. La suite compte de combien.',1],
+    [`moins de ${phC}`,'Tu as pris « acide » pour « beaucoup d’ions H₃O⁺ ». Le pH-mètre dit le contraire : un pH plus grand, c’est moins d’ions.']])}},
 {cle:'ecart',beat:1,scene:'solution',set:BE({flacons:2,ph:1,ph2:1}),sujet:'comparer deux pH : un facteur 10 par unité',
   text:[`${phE} au lieu de ${phC}.`,'Combien de fois moins d’ions H₃O⁺ y a-t-il dans l’acide éthanoïque ?'],
   verifie:{...VF([
@@ -145,7 +146,7 @@ const STEPS=[
     ['HO⁻',false,'Tu as pris HO⁻ pour la base de tous les acides. La base qui reste garde tout l’acide, sauf un H⁺.','Que reste-t-il de CH₃COOH quand il perd un H⁺ ?']])}},
 {cle:'couple',beat:2,scene:'solution',set:GROS({acide:'ethan',tr:0}),sujet:'écrire un couple acide/base',
   text:['Un acide et la base qu’il devient forment un [[couple]], écrit acide/base : AH/A⁻.','Le couple de l’ion ammonium s’écrit…'],
-  tex:[[tx`\mathrm{AH}\rightleftarrows\mathrm{A^-}+\mathrm{H^+}`,'AH ⇄ A⁻ + H⁺']],
+  tex:[[tx`\mathrm{AH}=\mathrm{A^-}+\mathrm{H^+}`,'AH = A⁻ + H⁺']],
   verifie:{...VF([
     ['NH₄⁺/NH₃',true,'Oui : NH₄⁺ est l’acide, il cède H⁺ et devient la base NH₃.'],
     ['NH₃/NH₄⁺',false,'Tu as écrit la base avant l’acide. Un couple s’écrit acide/base.','Dans un couple, lequel s’écrit en premier ?'],
@@ -258,34 +259,34 @@ const STEPS=[
     apres:{html:'<p>En PC et SM, une rencontre qui réagit s’appelle un [[chocefficace|choc efficace]].</p>'}}},
 {cle:'premiers-tics',beat:4,scene:'solution',ctl:'tic',needLabel:'Fais les cinq tics d’abord',set:ZO({tic:0,leg:3,graph:0,vign:0,ymax:100,sub:SUBETH}),seq:[{p:{graph:1},d:700}],
   text:['À chaque tic, quelques molécules AH cèdent leur proton, et quelques ions A⁻ en reprennent un.','Clique cinq fois sur « Tic suivant » et regarde le compte.']},
-{cle:'attendre',beat:4,scene:'solution',set:ZO({tic:5,graph:1,leg:3,ymax:100,sub:SUBETH}),
-  text:['On laisse tourner 25 tics de plus.','Le nombre d’ions A⁻…'],
-  pari:{reveal:[{p:{tic:30,ymax:20},d:3000}],
+{cle:'attendre',beat:4,scene:'solution',set:ZO({tic:TIC_5,graph:1,leg:3,ymax:NM,sub:SUBETH}),
+  text:[`On laisse tourner ${tPlus} tics de plus.`,'Le nombre d’ions A⁻…'],
+  pari:{reveal:[{p:{tic:TIC_PAL,ymax:20},d:3000}],
     ...BET([
-    ['monte régulièrement jusqu’à 100',`Tu as supposé que seul le sens direct agit. Le compte s’arrête à ${nP} sur 100, loin de 100.`],
-    ['monte encore un peu, puis se stabilise',`Oui : le compte monte, puis se stabilise autour de ${nP} sur 100.`,1],
-    ['redescend peu à peu jusqu’à 0',`Tu as supposé que le sens inverse l’emporte. Le compte ne redescend pas à 0 : il se stabilise autour de ${nP} sur 100.`]])}},
-{cle:'palier',beat:4,scene:'solution',set:ZO({tic:30,graph:1,leg:3,lisse:0,sub:SUBETH}),sujet:`τ au palier, ${nP} molécules sur ${NM}`,
+    [`monte régulièrement jusqu’à ${nMol}`,`Tu as supposé que seul le sens direct agit. Le compte s’arrête à ${nP} sur ${nMol}, loin de ${nMol}.`],
+    ['monte encore un peu, puis se stabilise',`Oui : le compte monte, puis se stabilise autour de ${nP} sur ${nMol}.`,1],
+    [`redescend peu à peu jusqu’à 0`,`Tu as supposé que le sens inverse l’emporte. Le compte ne redescend pas à 0 : il se stabilise autour de ${nP} sur ${nMol}.`]])}},
+{cle:'palier',beat:4,scene:'solution',set:ZO({tic:TIC_PAL,graph:1,leg:3,lisse:0,sub:SUBETH}),sujet:`τ au palier, ${nP} molécules sur ${NM}`,
   text:[`Au palier, en moyenne ${nP} molécules sur ${NM} ont cédé leur proton.`,'Quel est le taux d’avancement final τ ?'],
   verifie:{...VF([
     [`${tauPal}`,true,`Oui : τ = ${nP}/${NM} = ${tauPal}, la valeur que le pH donnait dans la partie 4.`],
-    [`${nP}`,false,'Tu as donné un nombre de molécules, pas un rapport. τ se divise par les 100 du départ.','τ est-il un nombre de molécules, ou un rapport entre deux nombres ?'],
-    [`${fr(PALIER.fauxReste,2)}`,false,`Tu as donné la part des AH restés. τ compte ce qui a réagi : ${nP} sur 100.`,'τ compte-t-il les molécules qui ont réagi, ou celles qui restent ?']]),
+    [`${nP}`,false,'Tu as donné un nombre de molécules, pas un rapport. τ se divise par les '+nMol+' du départ.','τ est-il un nombre de molécules, ou un rapport entre deux nombres ?'],
+    [`${fr(PALIER.fauxReste,2)}`,false,`Tu as donné la part des AH restés. τ compte ce qui a réagi : ${nP} sur ${nMol}.`,'τ compte-t-il les molécules qui ont réagi, ou celles qui restent ?']]),
     reveal:[{p:{lisse:1},d:1500}],
     apres:{html:'<p>Dans un vrai bécher, il y a des milliards de milliards de molécules : le compte ne fluctue plus, c’est la courbe lisse.</p>'}}},
-{cle:'qui',beat:4,scene:'solution',set:ZO({tic:30,graph:1,leg:3,lisse:1,ring:RING.i,sub:SUBETH}),
-  text:['Une molécule A⁻ est encadrée au tic 30.','Au tic 35, cette molécule…'],
-  pari:{reveal:[{p:{tic:35,hist:1},d:2600}],...BET([
+{cle:'qui',beat:4,scene:'solution',set:ZO({tic:TIC_PAL,graph:1,leg:3,lisse:1,ring:RING.i,sub:SUBETH}),
+  text:[`Une molécule A⁻ est encadrée au tic ${tPal}.`,`Au tic ${tQui}, cette molécule…`],
+  pari:{reveal:[{p:{tic:TIC_QUI,hist:1},d:2600}],...BET([
     ['est restée A⁻ : le compte ne bouge plus','Tu as lu un compte stable comme des molécules figées. Le compte garde sa valeur, pas les mêmes molécules.'],
-    ['est redevenue AH, et une autre l’a remplacée',`Oui : au tic 35, la molécule encadrée est redevenue AH. Le compte, lui, est à ${nQ}, comme au tic 30.`,1],
-    ['est redevenue AH : le compte a baissé de 1',`Tu as suivi le retour d’une molécule sans regarder le compte : au tic 35, il est resté à ${nQ}.`]])}},
-{cle:'vitesses',beat:4,scene:'solution',set:ZO({tic:35,graph:1,leg:3,lisse:1,ring:-1,hist:0,cpt:0,sub:SUBETH}),
-  text:['Pendant dix tics au palier, on compte les protons cédés par AH (sens direct) et les protons repris par A⁻ (sens inverse).','Combien de chaque ?'],
-  pari:{reveal:[{p:{cpt:1},d:300},{p:{tic:45},d:4000}],
+    ['est redevenue AH, et une autre l’a remplacée',`Oui : au tic ${tQui}, la molécule encadrée est redevenue AH. Le compte, lui, est à ${nQ}, comme au tic ${tPal}.`,1],
+    ['est redevenue AH : le compte a baissé de 1',`Tu as suivi le retour d’une molécule sans regarder le compte : au tic ${tQui}, il est resté à ${nQ}.`]])}},
+{cle:'vitesses',beat:4,scene:'solution',set:ZO({tic:TIC_QUI,graph:1,leg:3,lisse:1,ring:-1,hist:0,cpt:0,sub:SUBETH}),
+  text:[`Pendant ${tFen} tics au palier, on compte les protons cédés par AH (sens direct) et les protons repris par A⁻ (sens inverse).`,'Combien de chaque ?'],
+  pari:{reveal:[{p:{cpt:1},d:300},{p:{tic:TIC_VIT},d:4000}],
     apres:{html:'<p><b>Au palier, les deux réactions continuent, à la même vitesse.</b></p>'},
     ...BET([
     ['plus de cédés que de repris','Tu as supposé que le sens direct l’emporte. Au palier, le compte ne monte plus : il n’y a pas plus de protons cédés que de protons repris.'],
-    ['autant de cédés que de repris, à un près',`Oui : ${nvit} cédés et ${nvitB} repris en dix tics, et le compte est stable.`,1],
+    ['autant de cédés que de repris, à un près',`Oui : ${nvit} cédés et ${nvitB} repris en ${tFen} tics, et le compte est stable.`,1],
     ['aucun de chaque : tout est arrêté','Tu as lu un compte stable comme un arrêt. Il reste stable parce que chaque sens continue, à la même vitesse.']])}},
 {cle:'double-fleche',beat:4,scene:'solution',set:ZO({tic:45,graph:1,leg:3,lisse:1,eq:1,sub:SUBETH}),sujet:'la double flèche ⇄',
   text:['Comment écrire l’équation de ce que tu viens de compter ?'],
@@ -304,16 +305,16 @@ const STEPS=[
     reveal:[{p:{etiq:1},d:600}],
     apres:{html:'<p class="small">En PC et SM, c’est une capacité de ce chapitre. En SVT, c’est l’idée du chapitre suivant : l’équilibre dynamique.</p>'}}},
 {cle:'hcl-zoom',beat:4,scene:'solution',set:ZO({acide:'hcl',tic:0,graph:0,leg:3,sub:'HCl ; l’eau n’est pas dessinée'}),sujet:'l’acide chlorhydrique à la loupe : τ = 1',
-  text:[`La même loupe sur l’acide chlorhydrique, dont τ = ${fr(TF.tau,0)}.`,'Au palier, combien d’ions Cl⁻ sur 100 ?'],
+  text:[`La même loupe sur l’acide chlorhydrique, dont τ = ${fr(TF.tau,0)}.`,`Au palier, combien d’ions Cl⁻ sur ${nMol} ?`],
   verifie:{...VF([
-    ['100',true,'Oui : τ = 1, toutes les molécules ont cédé leur proton. L’équation s’écrit avec →.'],
+    [nMol,true,'Oui : τ = 1, toutes les molécules ont cédé leur proton. L’équation s’écrit avec →.'],
     [`${nP}`,false,'Tu as repris la valeur de l’acide éthanoïque. Ici τ = 1 : toutes les molécules ont cédé.','Quel est τ pour l’acide chlorhydrique ?'],
-    ['50',false,'Tu as lu l’équilibre comme « moitié-moitié ». Il est l’égalité des vitesses, pas celle des quantités.','L’équilibre partage-t-il les quantités en deux moitiés, ou égalise-t-il les vitesses ?']]),
+    [nMoitie,false,'Tu as lu l’équilibre comme « moitié-moitié ». Il est l’égalité des vitesses, pas celle des quantités.','L’équilibre partage-t-il les quantités en deux moitiés, ou égalise-t-il les vitesses ?']]),
     reveal:[{p:{tic:10},d:2200}]}},
 
 /* ===== 5. l'équilibre et ses pièges ===== */
 {cle:'rappel',beat:5,scene:'barres',set:BA({xm:1,xf:0,tau:0,pH:RP.pH}),sujet:'τ = 10^(−pH) / C',
-  text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',`C = ${Cv} mol·L⁻¹ et pH = ${rapPh}. Que vaut τ ?`],
+  text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',`Un acide : C = ${Cv} mol·L⁻¹ et pH = ${rapPh}. Que vaut τ ?`],
   verifie:{...VF([
     [`${rapT}`,true,`Oui : τ = 10<sup>−${rapPh}</sup> / ${Cv} = ${rapT}.`],
     [`${sciH(RP.fauxSansC,1)}`,false,'Tu as oublié de diviser par C. τ = 10<sup>−pH</sup> / C.','Le rapport est-il 10^(−pH) seul, ou divisé par C ?'],
@@ -323,7 +324,7 @@ const STEPS=[
   text:['Un [[catalyseur]] accélère une réaction sans être consommé.','Qu’advient-il de τ, pour une transformation limitée ?'],
   verifie:{...VF([
     ['τ ne change pas : l’équilibre est atteint plus vite',true,'Exactement : il accélère les deux sens autant, donc il ne déplace pas l’équilibre.'],
-    ['τ augmente : le catalyseur aide la réaction à aller au bout',false,'Tu as supposé qu’une grande quantité de catalyseur change τ. Il accélère les deux sens autant : τ reste le même.','Un catalyseur accélère-t-il un sens plus que l’autre ?'],
+    ['τ augmente : le catalyseur aide la réaction à aller au bout',false,'Tu as cru qu’un catalyseur pousse la réaction vers la fin. Il accélère les deux sens autant : τ reste le même.','Un catalyseur accélère-t-il un sens plus que l’autre ?'],
     ['τ finit par valoir 1, mais il faut attendre plus longtemps',false,'Tu as pensé qu’il suffit d’attendre. Un catalyseur raccourcit l’attente, il ne change pas le palier.','Attendre plus longtemps change-t-il le palier du compte ?']]),
     apres:{html:'<p class="small">Tu le reverras avec l’estérification.</p>'}}},
 {cle:'vitesse-avancement',beat:5,scene:'solution',set:ZO({tic:45,graph:1,leg:3,lisse:1,eq:2,sub:SUBETH}),sujet:'la vitesse et τ sont deux questions séparées',
@@ -385,7 +386,7 @@ const STEPS=[
   verifie:{...VF([
     ['C₂H₅COOH(aq) + H₂O(l) ⇄ C₂H₅COO⁻(aq) + H₃O⁺(aq)',true,'Oui : l’acide cède H⁺ à l’eau, qui devient H₃O⁺.'],
     ['C₂H₅COOH(aq) ⇄ C₂H₅COO⁻(aq) + H⁺(aq)',false,'Tu as écrit la demi-équation du couple. Dans l’équation, le proton passe à l’eau, qui devient H₃O⁺.','Un proton H⁺ reste-t-il seul dans une équation de réaction ?'],
-    ['C₂H₅COOH(aq) + HO⁻(aq) ⇄ C₂H₅COO⁻(aq) + H₂O(l)',false,'C’est l’équation du dosage, question 2.1 du même sujet. Ici, la base qui capte le proton est l’eau.','Y a-t-il des ions HO⁻ dans la solution d’acide au départ ?']]),
+    ['C₂H₅COOH(aq) + HO⁻(aq) ⇄ C₂H₅COO⁻(aq) + H₂O(l)',false,'Tu as écrit l’équation de la réaction avec les ions hydroxyde, celle du dosage de la question 2.1 du même sujet : elle est totale et s’écrit avec →. Ici, la base qui capte le proton est l’eau.','Y a-t-il des ions HO⁻ dans la solution d’acide au départ ?']]),
     reveal:[{p:{eqn:1},d:700}]}},
 {cle:'bac',beat:8,scene:'bac',set:BC({eqn:1,n:0}),
   text:[`Question 1.2 (${fr(S22.bareme[1],2)} pt) : calculer τ. Que peut-on conclure ?`,'On ne donne aucun volume.','Quel est ton premier geste ?'],
@@ -472,7 +473,7 @@ const mots={
   phcalc:{t:'une valeur calculée',d:'Dans la leçon, les pH sont calculés par le programme à partir d’une donnée de l’acide (son pK<sub>A</sub>, que le chapitre suivant enseigne). Ce ne sont pas des mesures faites au laboratoire. Au bac, la valeur du pH est donnée.'},
   acide:{t:'acide (Brønsted)',d:'Une espèce capable de céder un proton H⁺. Exemples : CH₃COOH, H₃O⁺, NH₄⁺.'},
   base:{t:'base (Brønsted)',d:'Une espèce capable de capter un proton H⁺. Elle n’a pas à contenir d’ion HO⁻. Exemples : CH₃COO⁻, NH₃, H₂O.'},
-  couple:{t:'couple acide/base',d:'Un acide et la base qu’il devient en cédant un proton, écrits acide/base : AH/A⁻. Leur demi-équation : AH ⇄ A⁻ + H⁺. Elle n’est pas une équation de réaction : un proton ne reste pas seul.'},
+  couple:{t:'couple acide/base',d:'Un acide et la base qu’il devient en cédant un proton, écrits acide/base : AH/A⁻. Leur demi-équation : AH = A⁻ + H⁺. Elle n’est pas une équation de réaction : un proton ne reste pas seul.'},
   baseconj:{t:'base conjuguée',d:'La base d’un couple : ce qui reste d’un acide quand il a cédé son proton. A⁻ est la base conjuguée de AH.'},
   oxonium:{t:'ion oxonium',d:'L’ion H₃O⁺ : une molécule d’eau qui a capté un proton. Son couple est H₃O⁺/H₂O.'},
   ampholyte:{t:'ampholyte',d:'Une espèce à la fois acide et base. L’eau est acide dans le couple H₂O/HO⁻, base dans le couple H₃O⁺/H₂O.'},
@@ -494,9 +495,9 @@ function profileHTML(){
   const ligne=`« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
-  const a=bet('deux-flacons');if(a!=null)bets.push(a?'tu avais prévu que l’acide éthanoïque a un pH plus grand':'« 2,0 aussi » ou « moins de 2,0 » t’a tenté');
+  const a=bet('deux-flacons');if(a!=null)bets.push(a?'tu avais prévu que l’acide éthanoïque a un pH plus grand':`« ${phC} aussi » ou « moins de ${phC} » t’a tenté`);
   const b=bet('bronsted');if(b!=null)bets.push(b?'tu avais vu que NH₃ prend un proton à l’eau':'tu n’avais pas vu que NH₃ prend un proton à l’eau');
-  const c=bet('attendre');if(c!=null)bets.push(c?'tu savais que le compte se stabilise':'« jusqu’à 100 » ou « retour à 0 » t’a tenté');
+  const c=bet('attendre');if(c!=null)bets.push(c?'tu savais que le compte se stabilise':`« jusqu’à ${nMol} » ou « retour à 0 » t’a tenté`);
   const d=bet('qui');if(d!=null)bets.push(d?'tu savais que les molécules changent quand le compte ne bouge plus':'tu croyais les molécules figées au palier');
   const e=bet('vitesses');if(e!=null)bets.push(e?'tu savais que les deux réactions continuent à la même vitesse':'« plus de cédés » ou « zéro et zéro » t’a tenté');
   const f=bet('dilution-pari');if(f!=null)bets.push(f?'tu avais prévu que τ augmente quand on dilue':'« τ ne change pas » ou « τ diminue » t’a tenté');
