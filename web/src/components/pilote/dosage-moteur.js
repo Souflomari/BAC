@@ -77,7 +77,7 @@ return monterLecon(root, (ctx) => {
   const s24Ve = fr(S24.VBE, 1), s24Ve2 = fr(S24.VBE / 2, 1), s24FxDer = fr(S24.vFauxDer, 1), s24Ca = sciH(S24.CA, 1), s24Inv = sciH(S24.fauxInv, 1);
   const s24m = fr(S24.mRest, 2), s24FxP = fr(S24.fauxPrise, 3), s24Ann = fr(S24.mAnnonce, 2);
   const s24B = S24.bareme.map((b) => fr(b, b % 0.5 === 0 ? 1 : 2));
-  const s25Dil = fr(S25.dil, 0), s25Ca = sciH(S25.CA, 1), s25C0 = fr(S25.C0, 2), s25FxD = sciH(S25.fauxDilDiv, 1);
+  const s25Dil = fr(S25.dil, 0), s25Ca = sciH(S25.CA, 1), s25C0 = fr(S25.C0, 2), s25C0H = sciH(S25.C0, 1), s25FxD = sciH(S25.fauxDilDiv, 1);
   const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 0), s25DivM = dec3(S25.fauxDivM), s25MsurC = dec3(S25.M / S25.C0), s25CmD = dec3(S25.Cm), s25Ecart = fr(S25.ecartRel, 2);
   const s25Va = fr(S25.VA, 1), s25Ve = fr(S25.VBE, 1), s25Xm = sciH(S25.xmax, 1), s25Ceq = sciH(S25.Ceq, 1);
   const s25FxVa = sciH(S25.fauxVA, 1), s25FxVb = sciH(S25.fauxVBE, 1);
@@ -517,7 +517,7 @@ return monterLecon(root, (ctx) => {
       text: [`Sujet 2025, question 1-3 (${s25B13} pt) : une solution commerciale (S_0) a été diluée ${s25Dil} fois pour donner (S_A), de concentration C_A = ${s25Ca} mol·L⁻¹.`, "Que vaut la concentration C_0 de (S_0) ?"],
       verifie: {
         ...VF([
-          [`${s25C0} mol·L⁻¹`, true, `Oui : diluer divise la concentration par ${s25Dil}, donc C_0 = ${s25Dil} × C_A = ${s25C0} mol·L⁻¹.`],
+          [`${s25C0H} mol·L⁻¹`, true, `Oui : diluer divise la concentration par ${s25Dil}, donc C_0 = ${s25Dil} × C_A = ${s25C0} mol·L⁻¹.`],
           [`${s25FxD} mol·L⁻¹`, false, `Tu as divisé au lieu de multiplier. La solution mère (S_0) est ${s25Dil} fois plus concentrée que (S_A).`, "La solution mère (S_0) est-elle plus ou moins concentrée que la solution diluée (S_A) ?"],
           [`${s25Ca} mol·L⁻¹`, false, "Tu as gardé la concentration diluée C_A. Remonte le facteur de dilution.", "Par combien a-t-on dilué (S_0) pour obtenir (S_A) ?"],
         ]),

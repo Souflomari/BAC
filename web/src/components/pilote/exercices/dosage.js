@@ -298,7 +298,8 @@ export const EXERCICES = [
           }],
           correction: [
             ...(melange ? [{ tex: `V_A = ${vAtxt} = ${frTex(T.VA, 1)}\\ \\text{mL}`, r: "On convertit $V_A$ en mL pour l’exprimer dans la même unité que $V_E$." }] : []),
-            { tex: `C_A = \\dfrac{C_B\\,V_E}{V_A} = \\dfrac{${sci(T.CB, 2)}\\ \\text{mol·L}^{-1} \\times ${frTex(T.VE, 1)}\\ \\text{mL}}{${frTex(T.VA, 1)}\\ \\text{mL}} = ${sci(T.CA, 2)}\\ \\text{mol·L}^{-1}`, r: "Relation à l’équivalence, volumes dans la même unité." },
+            { tex: `C_A = \\dfrac{C_B\\,V_E}{V_A} = \\dfrac{${sci(T.CB, 2)} \\times ${frTex(T.VE, 1)}\\ \\text{mL}}{${frTex(T.VA, 1)}\\ \\text{mL}}`, r: "Relation à l’équivalence, volumes dans la même unité ($C_B$ en mol·L⁻¹)." },
+            { tex: `C_A = ${sci(T.CA, 2)}\\ \\text{mol·L}^{-1}`, r: "Les mL se simplifient : $C_A$ s’exprime comme $C_B$." },
           ],
         };
       }
@@ -353,7 +354,10 @@ export const EXERCICES = [
               ]),
             },
           ],
-          correction: [{ tex: `n(\\mathrm{AH}) = C_A V_A - C_B V_B = ${sciT(nAH, tol.rel)}\\ \\text{mol}`, r: "Avant $V_E$, $\\mathrm{HO^-}$ est limitant." }],
+          correction: [
+            { tex: `n(\\mathrm{AH}) = C_A V_A - C_B V_B`, r: "Avant $V_E$, $\\mathrm{HO^-}$ est limitant." },
+            { tex: `n(\\mathrm{AH}) = ${sciT(nAH, tol.rel)}\\ \\text{mol}`, r: "Volumes convertis en litres." },
+          ],
         };
       }
       if (cas === 1) {
@@ -393,7 +397,10 @@ export const EXERCICES = [
             ]),
           },
         ],
-        correction: [{ tex: `n(\\mathrm{HO^-})_{\\text{excès}} = C_B(V_B - V_E) = ${sciT(nHO, tol.rel)}\\ \\text{mol}`, r: "Tout ce qui est versé après $V_E$ reste libre." }],
+        correction: [
+          { tex: `n(\\mathrm{HO^-})_{\\text{excès}} = C_B(V_B - V_E)`, r: "Tout ce qui est versé après $V_E$ reste libre." },
+          { tex: `n(\\mathrm{HO^-})_{\\text{excès}} = ${sciT(nHO, tol.rel)}\\ \\text{mol}`, r: "Volumes convertis en litres." },
+        ],
       };
     },
   },
@@ -512,7 +519,8 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `V_B = \\dfrac{V_E}{2} = ${frTex(demiV, decDemi)}\\ \\text{mL} \\implies \\mathrm{p}K_A \\approx \\mathrm{pH} = ${frTex(pHdemi, 2)}`, r: `Cette valeur est proche du $\\mathrm{p}K_A$ de ${item.nomArt} dans le tableau ($${pKAtxt(item.pKA)}$) : c’est l’acide identifié.` },
+          { tex: `V_B = \\dfrac{V_E}{2} = ${frTex(demiV, decDemi)}\\ \\text{mL}`, r: "À la demi-équivalence, $\\mathrm{pH} \\approx \\mathrm{p}K_A$." },
+          { tex: `\\mathrm{p}K_A \\approx \\mathrm{pH} = ${frTex(pHdemi, 2)}`, r: `Cette valeur est proche du $\\mathrm{p}K_A$ de ${item.nomArt} dans le tableau ($${pKAtxt(item.pKA)}$) : c’est l’acide identifié.` },
         ],
       };
     },
