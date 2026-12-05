@@ -80,7 +80,7 @@ export function monterPilote(root) {
     const Ca22 = sciH(S22.Ca, 0), ph22 = fr(S22.pH, 1), h22 = sciH(S22.h, 1), qr22 = sciH(S22.qr, 2), pka22 = fr(S22.pka, 2), pka22Neg = fr(S22.fauxSigne, 2);
     const b22_3 = fr(S22.bareme[0], 2), b22_4 = fr(S22.bareme[1], 1);
 
-    const Cb20 = sciH(S20.Cb, 1), ph20 = fr(S20.pH, 1), ho20 = sciH(S20.ho, 1), h3o20 = sciH(S20.fauxH3o, 1), surPh20 = sciH(S20.fauxSurPh, 1);
+    const Cb20 = sciH(S20.Cb, 1), ph20 = fr(S20.pH, 1), ho20 = sciH(S20.ho, 2), h3o20 = sciH(S20.fauxH3o, 2), surPh20 = sciH(S20.fauxSurPh, 2);
     const tau20 = sciH(S20.tau, 1), tauH20 = sciH(S20.fauxTauH, 1), tauInv20 = fr(S20.fauxTauInv, 0);
     const qr20 = sciH(S20.qrImp, 2), ka20 = sciH(S20.ka, 1), pka20 = fr(S20.pka, 1), pkaQr20 = fr(S20.fauxPkaQr, 1);
     const b20_2 = fr(S20.bareme[0], 2), b20_3 = fr(S20.bareme[1], 1), b20_4 = fr(S20.bareme[2], 1), b20_5 = fr(S20.bareme[3], 1);
@@ -652,14 +652,14 @@ export function monterPilote(root) {
         set: AX({ p7: 1, dsol: 0, couple: "ethan", pk1: PKA.ethan, pkv: 0, eq50: 0, tit: "Le rapport des formes d’un couple" }),
         sujet: "à pH = pK_A, [A⁻]_éq = [AH]_éq",
         text: [
-          "Dans une solution contenant le couple AH/A⁻, les deux formes ont la même concentration : [A⁻]_éq = [AH]_éq.",
+          `Dans une solution contenant le couple CH₃COOH/CH₃COO⁻ (pK_A = ${pkaEth}), les deux formes ont la même concentration : [CH₃COO⁻]_éq = [CH₃COOH]_éq.`,
           "Que vaut alors le pH ?",
         ],
         pari: {
           ...VF([
-            ["pK_A", true, "Oui : [A⁻]_éq / [AH]_éq = 1 et log 1 = 0, donc pH = pK_A."],
+            [pkaEth, true, `Oui : [A⁻]_éq / [AH]_éq = 1 et log 1 = 0, donc pH = pK_A = ${pkaEth}.`],
             [ph7, false, `Neutralité de la solution confondue avec l’égalité des formes du couple : pH = ${ph7} marque [H₃O⁺] = [HO⁻], tandis que [A⁻]_éq = [AH]_éq a lieu à pH = pK_A.`, `pH = ${ph7} marque-t-il l’égalité [A⁻] = [AH], ou l’égalité [H₃O⁺] = [HO⁻] ?`],
-            ["pK_A + 1", false, "Valeur de log 1 prise égale à 1 : comme 10⁰ = 1, log 1 vaut 0 et non 1.", "Que vaut log 1 (l’exposant de 10 qui donne 1) ?"],
+            [fr(PKA.ethan + 1, 1), false, "Valeur de log 1 prise égale à 1 : comme 10⁰ = 1, log 1 vaut 0 et non 1, donc pH = pK_A et non pK_A + 1.", "Que vaut log 1 (l’exposant de 10 qui donne 1) ?"],
           ]),
           reveal: [{ p: { eq50: 1, pkv: 1 }, d: 700 }],
         },
