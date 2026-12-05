@@ -16,6 +16,7 @@ import { DIPOLE_RC } from "./dipole-rc";
 import { DIPOLE_RL } from "./dipole-rl";
 import { RLC_LIBRE } from "./rlc-libre";
 import { TRANSFORMATIONS_NON_TOTALES } from "./transformations-non-totales";
+import { DOSAGE } from "./dosage";
 import { COMPLEXES } from "./complexes";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
@@ -31,6 +32,7 @@ export const LECONS: CatalogueLecon[] = [
   DIPOLE_RL,
   RLC_LIBRE,
   TRANSFORMATIONS_NON_TOTALES,
+  DOSAGE,
   COMPLEXES,
   EXPRESSION_GENETIQUE,
   MEIOSE,

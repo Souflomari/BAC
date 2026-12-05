@@ -18,6 +18,7 @@ import { EXERCICES as dipoleRl } from "./dipole-rl.js";
 import { EXERCICES as rlcLibre } from "./rlc-libre.js";
 import { EXERCICES as transformationsNonTotales } from "./transformations-non-totales.js";
 import { EXERCICES as complexes } from "./complexes.js";
+import { EXERCICES as dosage } from "./dosage.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -33,6 +34,7 @@ export const CATALOGUE = {
   "rlc-libre": rlcLibre,
   "transformations-non-totales": transformationsNonTotales,
   complexes,
+  dosage,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */

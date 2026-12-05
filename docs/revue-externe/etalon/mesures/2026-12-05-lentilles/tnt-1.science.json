@@ -1,0 +1,80 @@
+{
+ "bloquants": [
+  {
+   "cle": "exercice 1",
+   "defaut": "Quand le tirage tombe sur le couple H₃O⁺/H₂O, le leurre « faux » vaut H₃O⁺ au lieu de HO⁻. La 2e question affiche alors l'option « H₃O⁺/H₃O⁺ : l'acide avec l'ion hydroxyde », qui appelle H₃O⁺ « ion hydroxyde ». Le retour du leurre de la 1re question (« Tu as pris l'ion hydroxyde pour la base de tous les acides ») porte lui aussi sur H₃O⁺. L'élève lit donc une identification chimique fausse.",
+   "preuve": "exercices/transformations-non-totales.js l. 86 : `faux = c.base === \"H_2O\" ? \"H_3O^+\" : \"HO^-\"`. l. 98 : `{ t: `$${m(c.acide)}/${m(faux)}$ : l’acide avec l’ion hydroxyde` }`. Pour c = {acide:H_3O^+, base:H_2O}, cela affiche « H₃O⁺/H₃O⁺ : l'acide avec l'ion hydroxyde ». l. 94 : fb « ion hydroxyde » sur l'option $H_3O^+$.",
+   "correction": "Pour ce couple, garder HO⁻ comme leurre : c'est H₂O qui aurait perdu un proton de plus, une erreur réelle. Sinon, prendre un leurre propre à ce couple (par exemple H₂O/H₃O⁺, l'ordre inversé) et écrire des étiquettes et des retours qui nomment l'espèce réellement affichée."
+  }
+ ],
+ "aCorriger": [
+  {
+   "cle": "eau-base",
+   "defaut": "La note renvoie à « la partie 4 » pour la double flèche. Le bandeau numérote pourtant les parties à partir de 01 (beat + 1) : la double flèche est en partie 05, et la partie 04 est celle de τ.",
+   "preuve": "noyau.js l. 222 : kicker `${String(st.beat+1).padStart(2,'0')}`. La double flèche est à l'étape `double-fleche`, beat 4, affichée « 05 ». moteur l. 160 : « la partie 4 dira laquelle convient ».",
+   "correction": "Écrire « la partie 5 », ou nommer la partie (« Les deux réactions qui se croisent »)."
+  },
+  {
+   "cle": "comparer",
+   "defaut": "Le retour du leurre 3 dit « la partie 4 montre pourquoi elle s'arrête là ». L'étape est elle-même en partie 04 (beat 3), et l'explication vient en partie 05.",
+   "preuve": "moteur l. 208. La clé `comparer` a beat:3, affichée « 04 ».",
+   "correction": "« la partie 5 montre pourquoi… »"
+  },
+  {
+   "cle": "palier",
+   "defaut": "Le retour juste dit « la valeur que le pH donnait dans la partie 3 ». τ par le pH est en partie 04 ; la partie 03 est « Acide et base ». Le texte donne aussi « τ = 0,04 », alors que la partie 04 donnait 0,040 / 4,0 % : notation non uniforme.",
+   "preuve": "moteur l. 269. Le calcul de τ est à l'étape `tau-def`, beat 3, affichée « 04 ». tauS = fr(TAU,3) = 0,040 ; tauPal = fr(0.04,2) = 0,04.",
+   "correction": "« dans la partie 4 ». Garder le même nombre de chiffres significatifs (0,040) ou dire « environ 0,04 »."
+  },
+  {
+   "cle": "palier",
+   "defaut": "Le texte dit « Au palier, en moyenne 4 molécules sur 100 ont cédé leur proton ». Les points tracés jusqu'au tic 30, que l'élève voit à cet instant, ont une moyenne d'environ 3, avec de longues séries à 2. Seul le point du tic 30 vaut 4 ; la courbe lisse (3,95) n'apparaît qu'après.",
+   "preuve": "SERIE.n[10..30] : moyenne 2,90 ; n[5..30] : 2,96 ; n[14..20] = 2 ; n[30] = 4 (calcul node sur SERIE).",
+   "correction": "Dire « au tic 30, 4 molécules sur 100 ; en moyenne, la courbe lisse le confirme : environ 4 ». Ou choisir une graine dont la moyenne entre les tics 10 et 30 soit proche de 4 (ajouter cette contrainte dans controlesSerie)."
+  },
+  {
+   "cle": "attendre",
+   "defaut": "Le pari marqué juste dit « monte encore un peu, puis reste autour d'une même valeur ». Sur la série affichée (tic 5 → 30), le compte ne monte pas : il part de 3 et reste en moyenne vers 2,96, avec une plage à 2 du tic 14 au tic 20. L'image révélée contredit la réponse annoncée juste.",
+   "preuve": "SERIE.n[5] = 3 ; moyenne n[5..30] = 2,96 ; n[14..20] = 2,2,2,2,2,2,2 ; n[30] = 4.",
+   "correction": "Ajouter à controlesSerie une contrainte de montée (par exemple une moyenne de n[15..30] ≥ 3,5), ou reformuler l'option en « fluctue autour d'une même valeur »."
+  },
+  {
+   "cle": "ampholyte",
+   "defaut": "L'équation NH₃ + H₂O → NH₄⁺ + HO⁻ est écrite avec une flèche simple. Cette réaction est limitée (τ de quelques % à 10⁻² mol·L⁻¹), et la leçon enseigne ensuite que → signifie « le réactif disparaît ». Ici, contrairement à `eau-base`, aucune mention de flèche provisoire.",
+   "preuve": "moteur l. 172 : 'Dans NH₃ + H₂O → NH₄⁺ + HO⁻, l’eau joue le rôle…'. moteur l. 292 : « → dit que l’acide disparaît ».",
+   "correction": "Écrire NH₃ + H₂O ⇄ NH₄⁺ + HO⁻, ou ajouter la même note « flèche provisoire »."
+  },
+  {
+   "cle": "eau-base",
+   "defaut": "L'option marquée juste est écrite avec → (CH₃COOH + H₂O → …). Trois parties plus loin, la leçon dit que cette écriture est fausse pour cet acide (étape `double-fleche`). La note « flèche provisoire » n'apparaît qu'après la réponse.",
+   "preuve": "moteur l. 162 (option ok avec →) ; l. 292 : « avec → … ici, il en reste 96 % » (leurre).",
+   "correction": "Mettre la note « flèche provisoire » dans le texte de la question, avant le choix, ou écrire la flèche de façon neutre (« = »)."
+  },
+  {
+   "cle": "bilan",
+   "defaut": "Dans la fiche de mot `tauxavancement`, la valeur « 0,072 » est écrite à la main. Aucune donnée sourcée dans les outils ne la justifie, aucun sujet cité par la leçon ne la donne, et l'en-tête du moteur promet qu'aucun nombre affiché n'est écrit à la main.",
+   "preuve": "moteur l. 476 : « Les sujets l’écrivent en fraction (0,072) ou en pourcentage (1,32 %) ». Les sujets cités donnent 1,6 × 10⁻² (2022), 1,78 × 10⁻² (2023), 1,32 % (2021) et 0,99 (2012).",
+   "correction": "Remplacer par une valeur sourcée et calculée, par exemple sciH(S22.tau,1) ou fr(S23.tau,3), avec fr(S21.tau*100,2) pour le pourcentage."
+  },
+  {
+   "cle": "exercice 5",
+   "defaut": "Le retour du leurre « x_f = x_max à la précision du pH-mètre près » affirme « Ici x_f est très inférieur à x_max ». Or le gabarit accepte τ jusqu'à 0,5 : avec τ = 0,34, l'affirmation est fausse.",
+   "preuve": "l. 217 : solution(h, { tauMax: 0.5 }). Exemple atteignable : acide méthanoïque (pK_A 3,75), C = 1 × 10⁻³ mol·L⁻¹ : [H₃O⁺] = 3,4 × 10⁻⁴, τ = 0,34, pH 3,47 (dans 2–5,5). l. 227 : « Ici x_f est très inférieur à x_max ».",
+   "correction": "Baisser tauMax (par exemple 0,15), ou écrire « x_f < x_max : l'écart dépasse de loin la précision de la mesure »."
+  },
+  {
+   "cle": "exercice 10",
+   "defaut": "Forme 2023 : la tolérance relative de 1 % sur α ≈ 0,98 revient à accepter τ avec environ ±55 %. Une réponse fausse comme α = 0,99 (pour α = 0,982) est notée juste. De plus, le piège « C oubliée » (1 − 10⁻ᵖᴴ ≈ 0,999) est retiré du tirage par la règle des 2 × seuil : il n'a jamais de retour.",
+   "preuve": "l. 437 : tol: { rel: 0.01 }. α = 0,9822, seuil = 0,0098 ; |0,99 − 0,982| = 0,008 < seuil, donc accepté. Piège |0,9991 − 0,9822| = 0,017 < 2 × 0,0098 = 0,0196, donc retiré par pieges().",
+   "correction": "Utiliser une tolérance absolue sur α, liée à τ (par exemple abs = 0,03·τ), ou demander τ puis α, chacun avec sa tolérance."
+  },
+  {
+   "cle": "exercice 3",
+   "defaut": "La correction dit « Le pH est l'exposant de dix, changé de signe ». C'est faux quand la concentration a une mantisse différente de 1, ce qui est le cas du tirage : h2 a 2 chiffres significatifs (par exemple 2,5 × 10⁻⁴ donne pH = 3,60, pas 4).",
+   "preuve": "l. 157 : h2 = Number(hDe(T.p2).toPrecision(2)). l. 171 : r: « Le pH est l’exposant de dix, changé de signe. »",
+   "correction": "« pH = −log [H₃O⁺] : à la calculatrice, −log(2,5 × 10⁻⁴) = 3,60. »"
+  }
+ ],
+ "aDiscuter": [],
+ "nonVerifie": "J'ai vérifié par le calcul (node, sur les outils de 0d9fb972) toutes les valeurs affichées. Elles concordent : 1,0 × 10⁻³ mol, pH 3,4, 4,0 × 10⁻⁴, 4,0 × 10⁻⁵, τ 0,040, facteur 25, 3,92 et 0,12, sujet 2022 (1,6 × 10⁻², copie inversée 63), sujet 2023 (1,78 × 10⁻², α = 0,982), sujet 2021 (0,0132), sujet 2012 (0,994), palier 4/100, 10 protons cédés contre 10 repris, dilution 4 → 12, molécule encadrée n° 63 (A⁻ du tic 30 au tic 34, AH au tic 35). Tous les leurres sont faux et différents de la bonne réponse.\n\nJe n'ai pas vérifié :\n- le texte exact des sujets 2012, 2020, 2021, 2022 et 2023 : numéros de questions, barèmes, mention « question 2.1 du même sujet » pour l'équation de dosage (étape `bac-eq`), consigne « expressions littérales » ;\n- les dates et attributions Brønsted–Lowry 1923 et Sørensen 1909, que j'ai jugées seulement de mémoire ;\n- le rendu réel : site non construit, scènes non regardées, donc pas les états intermédiaires des animations ni le texte KaTeX des exercices ;\n- les centaines de tirages des gabarits : je n'ai pas lancé scripts/pilotes-exercices.mjs ; j'ai raisonné sur des tirages limites ;\n- la cohérence entre le pH à 1 décimale (3,4) avant la dilution et à 2 décimales (3,92) après : relevée mais non classée ;\n- les étiquettes `erreur` des gabarits 7 et 8 qui ne collent pas à l'option (« limitée = rien » sur une option « totale », « ⇄ = lente » sur « τ est petit ») : elles ne touchent pas la note."
+}
