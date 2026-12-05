@@ -48,6 +48,13 @@
 .pilote[data-pilote="rlc-libre"] [data-pilote-scene] .t-tick { font-size: 22px; }
 .pilote[data-pilote="rlc-libre"] .band { fill: var(--st-fa); }
 
+/* au téléphone (390 px, la toile mesure 1 000 unités) : 28 unités font 11 px réels. Le noyau remonte déjà chaque texte à 11 px,
+   mais en rabat un dès que deux se touchent : avec une taille d'origine à 28, aucun ne redescend sous 11 px. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="rlc-libre"] [data-pilote-scene] :is(.rl-s, .t-sous, .t-tick) { font-size: 28.4px; }
+  .pilote[data-pilote="rlc-libre"] [data-pilote-scene] :is(.rl-t, .rl-l) { font-size: 30px; }
+}
+
 /* les trois curseurs de la figure-clé : L, R, r et E, à crans */
 .pilote[data-pilote="rlc-libre"] .rl-cur { display: grid; gap: 4px; margin: 8px 0 4px; }
 .pilote[data-pilote="rlc-libre"] .rl-cur label { display: grid; grid-template-columns: 2.4rem 1fr 5.4rem; align-items: center; gap: 10px; font-size: 1.0625rem; }

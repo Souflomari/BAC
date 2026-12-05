@@ -188,11 +188,12 @@ scene("courbe", {
       this.nEt.setAttribute("d", courbe(f((t, r) => eTt(t, r)), 0, 10, X, Y, 360)); show(this.nEt, p.et);
       // les noms des courbes, posés près d'un maximum de chacune
       const tm = (T0 / 4) * MS, te = 0.5 * (T0 / 2) * MS;
-      setT(this.nLe, X(0) + 16, Y(eEt(0, Rt) * MUJ) - 22); show(this.nLe, p.ee);
+      const dz = clamp(p.dbl, 0, 1);   // avec la double flèche, le nom de E_e passe sur le second maximum : la flèche garde la place
+      setT(this.nLe, X(0) + 16 + dz * (X((T0 / 2) * MS) - X(0)), Y(eEt((dz * T0) / 2, Rt) * MUJ) - 22); show(this.nLe, p.ee);
       setT(this.nLm, X(tm) + 18, Y(eMt(tm / MS, Rt) * MUJ) + 6); show(this.nLm, p.em);
       setT(this.nLt, X(8.3) , Y(eTt(8.3 / MS, Rt) * MUJ) - 20); show(this.nLt, p.et);
       // la double flèche entre deux maxima de E_e : à 0 et à T₀/2
-      this.nDbl.set(X(0), X((T0 / 2) * MS), Y(0) - 20); show(this.nDbl.g, p.dbl);
+      this.nDbl.set(X(0), X((T0 / 2) * MS), Y(190)); show(this.nDbl.g, p.dbl);
       // la chaleur cumulée : ce que E_t a perdu depuis le départ
       const q = Math.max(0, eTt(0, Rt) - eTt(10 / MS, Rt)) * MUJ;
       this.nQr.setAttribute("x", "938"); this.nQr.setAttribute("y", Y(q).toFixed(1)); this.nQr.setAttribute("height", Math.max(0, Y(0) - Y(q)).toFixed(1));

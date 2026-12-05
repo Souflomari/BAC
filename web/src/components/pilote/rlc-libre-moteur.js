@@ -61,14 +61,14 @@ scenesD(ctx,O);
 /* ---------- des écritures pour le panneau ---------- */
 const sb=(a,b)=>`<i>${a}</i><sub>${b}</sub>`;
 const IX={'E_e':sb('E','e'),'E_m':sb('E','m'),'E_t':sb('E','t'),'E_T':sb('E','T'),'E_th':sb('E','th'),'u_C':sb('u','C'),'u_L':sb('u','L'),'u_R':sb('u','R'),'u_G':sb('u','G'),'u_A':sb('u','A'),'t_A':sb('t','A'),
-  'I_max':sb('I','max'),'I_m':sb('I','m'),'Q_m':sb('Q','m'),'U₀':sb('U','0'),'T₀':sb('T','0'),'C₀':sb('C','0'),
+  'E_j':sb('E','j'),'I_max':sb('I','max'),'I_m':sb('I','m'),'Q_m':sb('Q','m'),'U₀':sb('U','0'),'T₀':sb('T','0'),'C₀':sb('C','0'),
   'dE_t/dt':'d<i>E</i><sub>t</sub>/d<i>t</i>','dE_T/dt':'d<i>E</i><sub>T</sub>/d<i>t</i>','du_C/dt':'d<i>u</i><sub>C</sub>/d<i>t</i>','d²u_C/dt²':'d<sup>2</sup><i>u</i><sub>C</sub>/d<i>t</i><sup>2</sup>',
   'd²q/dt²':'d<sup>2</sup><i>q</i>/d<i>t</i><sup>2</sup>','dq/dt':'d<i>q</i>/d<i>t</i>','di/dt':'d<i>i</i>/d<i>t</i>','LC':'<i>LC</i>','i²':'<i>i</i><sup>2</sup>',
   'E':'<i>E</i>','R':'<i>R</i>','r':'<i>r</i>','L':'<i>L</i>','i':'<i>i</i>','C':'<i>C</i>','k':'<i>k</i>','q':'<i>q</i>','T':'<i>T</i>','φ':'<i>φ</i>','G':'<i>G</i>'};
 const SINGLES=['E','R','r','L','i','C','k','q','T','φ','G'];
 const MULTI=Object.keys(IX).filter(k=>!SINGLES.includes(k)).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&'));
 const IXRE=new RegExp(`(^|[^\\p{L}\\p{N}_])(${SINGLES.join('|')})(?![\\p{L}\\p{N}_’'])|${MULTI.join('|')}`,'gu');
-const ix=s=>typeof s!=='string'?s:s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p.replace(IXRE,(m,pre,lettre)=>lettre?pre+IX[lettre]:IX[m]||m).replace(/²/g,'<sup>2</sup>')).join('');
+const ix=s=>typeof s!=='string'?s:s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p.replace(IXRE,(m,pre,lettre)=>lettre?pre+IX[lettre]:IX[m]||m).replace(/²/g,'<sup>2</sup>').replace(/<\/i><sup>2<\/sup>/g,'</i><sup style="margin-left:.12em">2</sup>')).join('');
 
 // un pari : neutre à l'écran ; `juste` (3ᵉ case) ne sert qu'au profil de fin
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j}))});
@@ -79,7 +79,7 @@ const boutonSaut=(cle,vers,oui,non)=>ctx.juste(cle)?`<button type="button" class
 
 /* les états de scène : chaque étape les donne en entier, rien ne se hérite à l'aveugle */
 const CI=o=>({jeu:'rlc',K:1,fi:0,fc:0,fu:0,fr:0,fg:0,fe:0,fa:'',rr:0,rn:1,osc:0,rv:0,tit:'',sub:'',...o});
-const CP=o=>({t:0,K:2,uc:1,ic:0,ig:0,suit:1,tg:0,umin:-6,gh:0,zr:0,ch:1,lig:0,bar:0,bt:0,ann:0,leg:0,amo:0,tit:'',sub:'',...o});
+const CP=o=>({bv:1,t:0,K:2,uc:1,ic:0,ig:0,suit:1,tg:0,umin:-6,gh:0,zr:0,ch:1,lig:0,bar:0,bt:0,ann:0,leg:0,amo:0,tit:'',sub:'',...o});
 const CV=o=>({jeu:'regimes',curve:0,Rt:RT,L:L_H,C:C_F,nom:0,mot:0,gh:0,lect:0,pts:0,ent:0,rep:0,et:0,ee:0,em:0,dbl:0,qj:0,amo:0,tc:0,en:0,etal:0,tit:'',sub:'',...o});
 const CN=o=>CV({jeu:'energies',...o});
 const CB23=o=>CV({jeu:'bac23',curve:1,...o});
@@ -113,7 +113,7 @@ const STEPS=[
 {cle:'decharge-pari',beat:1,scene:'couple',set:CP({K:1,t:0,uc:0,ic:0,umin:0,tit:'Le condensateur se vide dans la bobine',sub:SUBLC}),
   text:[`Un condensateur chargé sous ${U0v} V se décharge dans une bobine de résistance négligeable.`,'À t = 0, K bascule en (2). Prédis u_C(t).'],
   pari:{reveal:[{p:{K:2},d:900},{p:{uc:1,umin:-6},d:700},{p:{t:F_PARI*T0},d:1800}],
-    apres:{html:`<p>u_C est passée sous zéro : à ${d1(F_PARI)}·T₀, elle vaut ${Upari} V. La suite vient plus loin.</p>`},
+    apres:{html:`<p>u_C est passée sous zéro : à t = ${d1(F_PARI*T0*1e3)} ms, elle vaut ${Upari} V. La suite vient plus loin.</p>`},
     ...BET([
     ['u_C descend vers 0 et s’y arrête','C’est ce qui se passait en RC, sans bobine. Ici la bobine garde le courant : regarde la suite.'],
     ['u_C passe par 0 et devient négative','Oui : u_C passe sous zéro. Pourquoi ? C’est la question de la leçon.',1],
@@ -134,17 +134,17 @@ const STEPS=[
     apres:{html:'<p><b>Condensateur vide, courant au plus fort : la bobine a pris le relais.</b></p>'},
     ...BET([
     ['est nul : plus rien ne pousse les charges','C’est ce qui se passait en RC, sans bobine. Ici la bobine maintient le courant : il est au plus fort quand le condensateur est vide.'],
-    ['est le plus fort depuis le départ','Oui : dans la boucle, u_L = −u_C. À u_C = 0, u_L = 0, donc di/dt = 0 comme dans « Ce qu’il faut savoir » : le courant cesse de grandir, c’est son maximum.',1],
+    ['est le plus fort depuis le départ','Oui : dans la boucle, u_L = −u_C. À u_C = 0, u_L = 0, donc di/dt = 0 comme dans « Ce qu’il faut savoir » : |i| cesse de grandir, c’est son maximum.',1],
     ['change de sens, en même temps que u_C','u_C change de signe, mais le courant est continu. Il garde son sens : c’est lui qui va charger le condensateur à l’envers.']])}},
-{cle:'energie-quart',beat:2,scene:'couple',set:CP({K:2,t:0,uc:1,suit:1,ic:1,ch:1,lig:1,tg:0,umin:-6,bar:1,bt:0,tit:'Le condensateur se vide dans la bobine',sub:SUBLC}),sujet:'l’énergie de la bobine quand le condensateur est vide',
+{cle:'energie-quart',beat:2,scene:'couple',set:CP({K:2,t:0,uc:1,suit:1,ic:1,ch:1,lig:1,tg:0,umin:-6,bar:1,bv:0,bt:0,tit:'Le condensateur se vide dans la bobine',sub:SUBLC}),sujet:'l’énergie de la bobine quand le condensateur est vide',
   text:['E_e = ½·C·u_C² et E_m = ½·L·i² : le circuit n’a pas de résistance.','À l’instant où u_C = 0, E_m vaut…'],
   verifie:{...VF([
     [`${Etv} µJ`,true,`Oui : toute l’énergie ${Etv} µJ du condensateur est passée dans la bobine. E_t = E_e + E_m reste constante.`],
     [`${fr(ET/2*1e6,0)} µJ`,false,'Tu as supposé qu’une partie de l’énergie se perd dans l’échange. Sans résistance, rien ne se perd : E_t reste constante.','Où irait l’énergie perdue, sans résistance ?'],
     ['0 µJ',false,'Tu as supposé que l’énergie du condensateur disparaît quand il se vide. Elle ne disparaît pas : elle passe dans la bobine.','Que devient l’énergie du condensateur quand il se vide ?']]),
-    reveal:[{p:{t:T0/4,bt:1},d:1600}]}},
+    reveal:[{p:{t:T0/4,bt:1,bv:1},d:1600}]}},
 {cle:'demi',beat:2,scene:'couple',set:CP({K:2,t:T0/4,uc:1,suit:1,ic:1,ch:1,lig:1,tg:0,umin:-6,bar:1,bt:1,tit:'Le condensateur se vide dans la bobine',sub:SUBLC}),sujet:'u_C quand le courant s’annule de nouveau',
-  text:['Après T₀/4, le courant décroît à son tour.','À l’instant où le courant s’annule de nouveau, u_C vaut…'],
+  text:['Après l’instant où u_C atteint 0, |i| diminue à son tour.','À l’instant où le courant s’annule de nouveau, u_C vaut…'],
   verifie:{...VF([
     [`−${U0v} V`,true,'Oui : E_m est revenue en E_e, et le courant a gardé son sens : C est chargé à l’envers.'],
     [`+${U0v} V`,false,'Tu as pris le condensateur pour un condensateur qui revient à sa charge de départ. Le courant a gardé son sens : il l’a chargé à l’envers.','Le courant a-t-il changé de sens quand u_C est passée par zéro ?'],
@@ -185,7 +185,7 @@ const STEPS=[
     [`${sciH(T0_FAUX_LC,1)} s`,false,'Tu as pris 2π√(L/C). Le rapport L/C est celui de l’impédance, pas celui de la période : T₀ = 2π√(L·C).','La période propre contient-elle le produit L·C, ou le rapport L/C ?'],
     [`${sciH(T0_FAUX_UNITE,1)} s`,false,`Tu as lu ${Cv} µF comme ${Cv} F. Convertis le préfixe : µ vaut 10<sup>−6</sup>.`,`Une capacité de ${Cv} µF vaut-elle ${Cv} F ?`]]),
     fixe:true,
-    apres:{tex:[[tx`T_0=2\pi\sqrt{LC}=2\pi\sqrt{${TN(L_H,2)}\times${TN(C_F*1e6,0)}\times10^{-6}}=2\pi\times10^{-3}\ \mathrm{s}`,`T₀ = 2π√(${Lv} × ${Cv} × 10⁻⁶) = 2π × 10⁻³ s`]],html:`<p>√(LC) = ${sqlc} ms, donc T₀ = 2π ms ≈ ${T0v} ms.</p>`}}},
+    apres:{tex:[[tx`T_0=2\pi\sqrt{LC}=2\pi\sqrt{${TN(L_H,2)}\times${TN(C_F*1e6,0)}\times10^{-6}}`,`T₀ = 2π√(LC) = 2π√(${Lv} × ${Cv} × 10⁻⁶)`],[tx`T_0=2\pi\times10^{-3}\ \mathrm{s}`,'T₀ = 2π × 10⁻³ s']],html:`<p>√(LC) = ${sqlc} ms, donc T₀ = 2π ms ≈ ${T0v} ms.</p>`}}},
 
 /* ===== 4. la solution ===== */
 {cle:'phase',beat:4,scene:'couple',set:CP({K:2,t:0,uc:1,suit:0,ic:0,tg:1,leg:0,ch:1,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’amplitude U₀ et la phase φ de u_C',
@@ -205,7 +205,7 @@ const STEPS=[
     ['+(2π/T₀)·C·U₀·sin(2πt/T₀)',false,'Tu as perdu un signe. La dérivée de cos(u) est −u′·sin(u).','Quelle est la dérivée de cos(u) ?'],
     ['−C·U₀·sin(2πt/T₀)',false,'Tu as oublié le facteur 2π/T₀. La dérivée de cos(at) contient a.','Que sort de la dérivée de cos(at) en plus de −sin(at) ?']])}},
 {cle:'rappel',beat:4,scene:'couple',set:CP({K:2,t:T0/2,uc:1,suit:1,ic:0,ig:1,tg:1,leg:0,ch:1,lig:1,bar:0,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’énergie de la bobine à T₀/2',
-  text:['Mi-parcours : une pause, puis un rappel.','À cet instant, E_m vaut…'],
+  text:[`À t = T₀/2 (${T02} ms), u_C = −${U0v} V.`,'À cet instant, E_m vaut…'],
   verifie:{...VF([
     ['0 µJ',true,'Oui : à cet instant le courant s’annule, donc E_m = ½·L·i² = 0. Toute l’énergie est revenue dans le condensateur.'],
     [`${Etv} µJ`,false,'Tu as compté E_m et E_e au maximum ensemble. Quand l’un est au maximum, l’autre est nul : le courant est nul quand u_C est extrémale.','Quand E_e est maximale, que vaut i ?'],
@@ -226,13 +226,13 @@ const STEPS=[
   pari:{label:'u_C(t) :',reveal:[{p:{curve:1},d:2400},{p:{nom:1,mot:1},d:400}],
     apres:{html:'<p>L’<b>amortissement</b> : la résistance dissipe l’énergie par effet Joule, et l’amplitude des oscillations décroît. C’est le régime pseudo-périodique.</p>'},
     ...BET([
-    ['la même sinusoïde, d’amplitude constante','Tu as pensé que la résistance ne change rien. Sans générateur, R ne reçoit rien : elle dissipe l’énergie, l’amplitude baisse.'],
+    ['la même sinusoïde, d’amplitude constante','Tu as pensé que la résistance ne change rien. Sans générateur, rien ne remplace l’énergie que la résistance reçoit et dissipe par effet Joule : l’amplitude baisse.'],
     ['des oscillations dont l’amplitude diminue','Oui : la résistance dissipe de l’énergie à chaque oscillation.',1],
     ['des oscillations dont l’amplitude augmente','Tu as pensé que R nourrit le va-et-vient. Elle ne fournit aucune énergie : elle en dissipe.']])}},
 {cle:'pseudo-pari',beat:5,scene:'courbe',set:CV({curve:1,nom:1,mot:1,Rt:RT,tit:'Pseudo-période et période propre',sub:`*R* + *r* = ${RTv} Ω`}),
-  text:[`T₀ = ${T0v} ms est la période du circuit sans résistance.`,'Sur cette courbe amortie, la durée entre deux maxima successifs est la [[pseudoperiode|pseudo-période]] T.'],
+  text:[`T₀ = ${T0v} ms est la période du circuit sans résistance.`,'Sur cette courbe amortie, la durée entre deux maxima successifs est la pseudo-période T.'],
   pari:{label:'La pseudo-période T, comparée à T₀ :',reveal:[{p:{gh:1},d:900},{p:{lect:1},d:500}],
-    apres:{html:`<p><b>Pour un amortissement faible, R ne change presque pas le rythme : elle freine.</b></p><p>Au bac : « la pseudopériode est égale à la période propre » (2020 N, Ex. IV, II-3).</p><p class="small">Pour aller plus loin : mesuré, T = ${Tpseudo} ms et T₀ = ${Ttrue} ms.</p>`},
+    apres:{html:`<p><b>Pour un amortissement faible, R ne change presque pas le rythme : elle freine.</b></p><p>Le mot : [[pseudoperiode|pseudo-période]].</p><p>Au bac : « la pseudopériode est égale à la période propre » (2020 N, Ex. IV, II-3).</p><p class="small">Pour aller plus loin : mesuré, T = ${Tpseudo} ms et T₀ = ${Ttrue} ms.</p>`},
     ...BET([
     ['voisine de T₀ : au bac on prend T ≈ T₀','Oui : la résistance freine l’amplitude, presque pas le rythme.',1],
     ['nettement plus longue : R freine, donc ralentit','Tu as cru que R change nettement le rythme. Elle freine l’amplitude ; la pseudo-période reste voisine de T₀.'],
@@ -260,7 +260,7 @@ const STEPS=[
     ['tout le temps, au même rythme','Tu as pris la perte pour un rythme régulier. Elle suit i² : nulle quand i = 0, maximale quand |i| l’est.']])}},
 {cle:'dEdt',beat:6,scene:'courbe',set:CN({amo:RT,ee:1,em:1,et:1,qj:1,sub:`*R* + *r* = ${RTv} Ω`}),sujet:'la dérivée de l’énergie totale',
   text:['L’escalier dit que E_t baisse quand le courant passe. Calcule de combien, à chaque instant.'],
-  deriv:[{tex:tx`E_t=\dfrac{1}{2}\,C\,u_C^{2}+\dfrac{1}{2}\,L\,i^{2}`,alt:'Et = ½ C uC² + ½ L i²',r:'l’énergie totale'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=C\,u_C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}+L\,i\,\dfrac{\mathrm{d}i}{\mathrm{d}t}`,alt:'dEt/dt = C uC duC/dt + L i di/dt',r:'la dérivée de u², c’est 2u·u′'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=i\left(u_C+L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}\right)`,alt:'dEt/dt = i (uC + L di/dt)',r:'C·duC/dt = i'}],
+  deriv:[{tex:tx`E_t=\dfrac{1}{2}\,C\,u_C^{2}+\dfrac{1}{2}\,L\,i^{2}`,alt:'Et = ½ C uC² + ½ L i²',r:'l’énergie totale'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=C\,u_C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}+L\,i\,\dfrac{\mathrm{d}i}{\mathrm{d}t}`,alt:'dEt/dt = C uC duC/dt + L i di/dt',r:'la dérivée de u², c’est 2u·u′'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=i\left(u_C+L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}\right)`,alt:'dEt/dt = i (uC + L di/dt)',r:'C·du_C/dt = i'}],
   pari:{label:'Avec l’équation de la maille du circuit amorti, dE_t/dt = …',
     apres:{tex:[[tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=-(R+r)\,i^{2}\le0`,'dEt/dt = −(R + r) i² ≤ 0']],html:'<p>Les marches plates : i = 0. Si R + r est grande, l’effet Joule dissipe l’énergie avant que la bobine ait pu recharger le condensateur à l’envers : c’est le régime apériodique, sans oscillation.</p>'},
     ...VF([
@@ -306,7 +306,7 @@ const STEPS=[
 
 /* ===== 9. retour à l'énigme ===== */
 {cle:'retour-savary',beat:9,scene:'circuit',set:CI({jeu:'savary',rv:1}),sujet:'pourquoi un condensateur qui se vide se recharge à l’envers',
-  text:()=>[rappelSavary(),'Condensateur vide, le courant est au plus fort : la bobine ne le laisse pas tomber, et ce courant, qui garde son sens, charge le condensateur à l’envers.','Puis tout recommence en sens inverse : le courant change de sens, et les aiguilles de Savary l’ont gardé. La résistance du fil amortit.',{t:'La bobine ne laisse pas le courant s’arrêter quand le condensateur est vide : elle le recharge à l’envers.',fort:true}]},
+  text:()=>[rappelSavary(),'Condensateur vide, le courant est au plus fort : le fil de décharge, par son inductance, joue le rôle de la bobine et ne le laisse pas tomber. Ce courant, qui garde son sens, charge le condensateur à l’envers.','Puis tout recommence en sens inverse : le courant change de sens, et les aiguilles de Savary l’ont gardé. La résistance du fil amortit.',{t:'Comme une bobine, le fil de décharge ne laisse pas le courant s’arrêter quand le condensateur est vide : ce courant recharge le condensateur à l’envers.',fort:true}]},
 
 /* ===== 10. au bac ===== */
 {cle:'bac',beat:10,scene:'courbe',set:CB23({rep:0,tit:'Sujet 2023 N, Ex. 3, §2'}),
@@ -359,7 +359,7 @@ const STEPS=[
     apres:{html:`<p>i = 0 aux deux instants, donc E_T = ½·C₀·u_C² ; |E_th| = ${sciR(S25.Ej,1)} J. Ailleurs : ΔE (2022), E_j = |ΔE_t| (2024).</p>`}}},
 
 /* ===== 11. bilan ===== */
-{cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'R oubliée dans la période propre',
+{cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'R mise à tort dans la période propre',
   text:['Une copie : T₀ = 2π√((R + r)·C). Son erreur ?'],
   verifie:{...VF([
     ['R n’est pas dans T₀ : T₀ = 2π√(LC)',true,'Oui : seules L et C fixent la période propre. R freine l’amplitude, pas la période.'],
@@ -382,7 +382,7 @@ STEPS.forEach(st=>{if(st.ctl==='rlc')st.need=()=>S.rlcBouges.length>=3;});
 // une espace insécable avant « % » ; un nombre ne se sépare pas de son unité
 const pct=s=>typeof s==='string'?s.replace(/(\d) %/g,'$1 %').replace(/(\d) (µJ|µF|mH|ms|mA|kΩ|Ω|µs|mJ|V|H|A|J|F|s)(?=[\s.,;:)<]|$)/g,'$1 $2'):s;
 const pctP=p=>typeof p==='string'?pct(ix(p)):p&&typeof p==='object'?{...p,t:pct(ix(p.t))}:p;
-const pctOpts=P=>{if(!P)return;if(P.opts)P.opts.forEach(o=>{o.t=pct(o.t);o.fb=pct(o.fb);o.indice=pct(o.indice);});
+const pctOpts=P=>{if(!P)return;if(typeof P.label==='string')P.label=pct(ix(P.label));if(P.opts)P.opts.forEach(o=>{o.t=pct(o.t);o.fb=pct(o.fb);o.indice=pct(o.indice);});
   if(P.apres){const d=Object.getOwnPropertyDescriptor(P.apres,'html');if(d&&!d.get&&typeof P.apres.html==='string')P.apres.html=pct(ix(P.apres.html));
     else if(d&&d.get){const f=d.get;Object.defineProperty(P.apres,'html',{get:()=>pct(ix(f())),enumerable:true,configurable:true});}}};
 STEPS.forEach(st=>{
@@ -404,7 +404,7 @@ const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==nul
 function profileHTML(){
   const V=STEPS.filter(s=>s.verifie),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
-  const Q=[['q1','R oubliée dans la période propre'],['q2','l’énergie dissipée entre deux maxima']];
+  const Q=[['q1','R mise à tort dans la période propre'],['q2','l’énergie dissipée entre deux maxima']];
   const res=Q.map(([k])=>ctx.juste(k));
   const ligne=`« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
@@ -439,8 +439,8 @@ const CTL={
         if(marquer&&!S.rlcBouges.includes(k))S.rlcBouges.push(k);
         note();ctx.majNav();};
       ks.forEach(k=>I[k].addEventListener('input',()=>{ctx.stop();poser(k,I[k].value,true);}));
-      // l'exemple : L = 0,40 H, C = 2,5 µF, et un amortissement fort
-      $('#rlcauto').addEventListener('click',()=>{ctx.stop();poser('L',CRANS_L.length-1,true);poser('C',0,true);poser('R',3,true);});
+      // l'exemple : L = 0,40 H, C = 10 µF (LC change, donc T₀ aussi), et un amortissement fort
+      $('#rlcauto').addEventListener('click',()=>{ctx.stop();poser('L',CRANS_L.length-1,true);poser('C',CRANS_C.length-1,true);poser('R',3,true);});
       if(S.rlcPos)setTimeout(()=>{if(ctx.etape()===st){ks.forEach(k=>poser(k,S.rlcPos[k],false));}},900);
       else {lab();note();}}}
 };

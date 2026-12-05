@@ -72,7 +72,7 @@ const setX = (t, x) => t.setAttribute("x", x.toFixed(1));
 const UTICKS = [-12, -9, -6, -3, 0, 3, 6, 9, 12];
 
 scene("couple", {
-  p: { t: 0, K: 2, uc: 1, ic: 0, ig: 0, suit: 1, tg: 0, umin: -6, gh: 0, zr: 0, ch: 1, lig: 0, bar: 0, bt: 0, ann: 0, leg: 0, amo: 0, tit: "", sub: "" },
+  p: { t: 0, K: 2, uc: 1, ic: 0, ig: 0, suit: 1, tg: 0, umin: -6, gh: 0, zr: 0, ch: 1, lig: 0, bar: 0, bv: 1, bt: 0, ann: 0, leg: 0, amo: 0, tit: "", sub: "" },
   build(g) {
     this.ti = titre(g, "", "");
 
@@ -86,7 +86,7 @@ scene("couple", {
       line(gg, X0 + ((X1 - X0) * s * 1e-3) / XMAX, IB, X0 + ((X1 - X0) * s * 1e-3) / XMAX, IB + 7, "k-dim", 2);
       lab(gg, X0 + ((X1 - X0) * s * 1e-3) / XMAX, IB + 30, fr(s, 0), "t-sous s-c", "middle", 22);
     }
-    this.tT = lab(Gc, 996, IB + 30, "*t*", "rl-l s-c", "end", 22);
+    this.tT = lab(Gc, 996, IB + 60, "*t*", "rl-l s-c", "end", 22);
     // le graphique de u_C : l'axe et la graduation sont toujours là, la courbe vient avec `uc`
     this.uG = E("g", {}, Gc);
     line(this.uG, X0, UT - 12, X0, UB, "k-dim", 2);
@@ -97,7 +97,8 @@ scene("couple", {
     this.zr = [1, 3, 5, 7].map(() => line(this.zrG, 0, UT - 6, 0, IB, "k-dim", 2, { "stroke-dasharray": "5 7" }));
     this.uGhC = E("g", {}, this.uG);
     this.uGh = E("path", { class: "k-a nofill", "stroke-width": 3.5, "stroke-dasharray": "12 8", "stroke-linejoin": "round" }, this.uGhC);
-    this.ghT = lab(this.uGhC, 0, 0, "", "rl-l s-ink", "start", 26);
+    this.ghT = lab(this.uGhC, 0, 0, "", "rl-l rl-halo s-ink", "middle", 26);
+    this.ghT6 = lab(this.uGhC, 0, 0, "", "rl-l rl-halo s-ink", "middle", 26);
     this.ucG = E("g", {}, this.uG);
     this.uLv = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, this.ucG);
     this.uD = E("circle", { r: 8.5, class: "s-ink" }, this.uG);
@@ -125,8 +126,8 @@ scene("couple", {
     this.wE = poly(this.gen, [[XL, GY - GR], [XL, TOP], [C1.x, TOP]]);
     poly(this.gen, [[XL, GY + GR], [XL, YB]]);
     E("circle", { cx: XL, cy: GY, r: GR, class: "s-bg k-ink", "stroke-width": 3.5 }, this.gen);
-    line(this.gen, XL + 52, GY + 29, XL + 52, GY - 27, "k-ink", 4, { "marker-end": "url(#rlarw)" });
-    lab(this.gen, XL + 66, GY + 9, "*E*", "rl-g s-ink", "start", 36);
+    line(this.gen, XL - 52, GY + 29, XL - 52, GY - 27, "k-ink", 4, { "marker-end": "url(#rlarw)" });
+    lab(this.gen, XL - 66, GY + 9, "*E*", "rl-g s-ink", "end", 36);
     poly(L, [[XL, YB], [XR, YB]]);
     this.w2 = E("g", {}, L);                                                  // la borne (2) et son fil, plus nets quand K y est
     poly(this.w2, [[C2.x, C2.y], [X2, C2.y], [X2, YB]]);
@@ -197,7 +198,8 @@ scene("couple", {
     // la courbe fantôme U₀ × 2 : on ne l'affiche que si elle tient dans l'axe
     const fg = loi(Rt, L_H, C_F, 2 * U0).u;
     this.uGh.setAttribute("d", courbe(fg, 0, XMAX, X, Yu, 240));
-    setX(this.ghT, X(0) + 16); setY(this.ghT, Yu(2 * U0) + 34); setFx(this.ghT, `${fr(2 * U0, 0)} V`);
+    setX(this.ghT, X(T0)); setY(this.ghT, Yu(2 * U0) - 14); setFx(this.ghT, `${fr(2 * U0, 0)} V`);
+    setX(this.ghT6, X(T0)); setY(this.ghT6, Yu(U0) + 32); setFx(this.ghT6, `${fr(U0, 0)} V`);
     show(this.uGhC, gh);
     setFx(this.legT, `*u*_{C}(*t*) = ${fr(U0, 1)} cos(2π*t*/*T*_{0})`); show(this.legT, p.leg);
 
@@ -241,7 +243,7 @@ scene("couple", {
     [ee, em, et].forEach((v, j) => {
       const b = this.br[j];
       b.r.setAttribute("width", (BW * clamp(v / BMAX, 0, 1)).toFixed(1));
-      setFx(b.v, `${fr(v * 1e6, 0)} µJ`);
+      setFx(b.v, `${fr(v * 1e6, 0)} µJ`); show(b.v, p.bv);
       show(b.g, j < 2 ? p.bar : p.bt);
     });
     show(this.bG, 1);
