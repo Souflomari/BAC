@@ -33,10 +33,10 @@ scene("end", {
     titre(g, "Ce que tu as compris", "");
     const I = [
       ["Chacun garde ce qu’il a : *u*_{C} et *i* sont continues.", "Condensateur vide, la bobine recharge à l’envers."],
-      ["*i* = 0 quand *u*_{C} est extrémale, et l’inverse.", "*u*_{C} et *i* sont en quadrature : quand l’une est au sommet, l’autre est nulle."],
+      ["*i* = 0 quand *u*_{C} est extrémale, et l’inverse.", "*u*_{C} et *i* sont en quadrature : l’une au sommet, l’autre nulle."],
       ["*T*_{0} = 2π√(*LC*) : ni *U*_{0}, ni *R*.", "*u*_{C} = *U*_{0} cos(2π*t*/*T*_{0} + *φ*) vérifie l’équation sans résistance."],
-      ["*E*_{t} = ½ *C* *u*_{C}^{2} + ½ *L* *i*^{2}.", "Constante sans résistance ; *E*_{e} a pour période *T*_{0}/2."],
-      ["d*E*_{t}/d*t* = −(*R* + *r*) *i*^{2}.", "Trois régimes : périodique, pseudo-périodique, apériodique."],
+      ["*E*_{t} = ½ *C* *u*_{C}^{2} + ½ *L* *i* ^{2}.", "Constante sans résistance ; *E*_{e} a pour période *T*_{0}/2."],
+      ["d*E*_{t}/d*t* = −(*R* + *r*) *i* ^{2}.", "Trois régimes : périodique, pseudo-périodique, apériodique."],
       ["Entretien : *u*_{G} = *k* *i*, avec *k* = *R* + *r*.", "Le générateur rend l’énergie dissipée ; il ne fixe pas le rythme."],
     ];
     this.items = I.map((l, i) => {

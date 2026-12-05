@@ -102,7 +102,7 @@ scene("couple", {
     this.ucG = E("g", {}, this.uG);
     this.uLv = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, this.ucG);
     this.uD = E("circle", { r: 8.5, class: "s-ink" }, this.uG);
-    this.legT = lab(this.uG, X1, UT - 30, "", "rl-l rl-halo s-ink", "end", 26);
+    this.legT = lab(this.uG, X1, UT - 12, "", "rl-l rl-halo s-ink", "end", 26);
     // le graphique de i
     this.iG = E("g", {}, Gc);
     line(this.iG, X0, IT - 12, X0, IB, "k-dim", 2);
@@ -127,7 +127,7 @@ scene("couple", {
     poly(this.gen, [[XL, GY + GR], [XL, YB]]);
     E("circle", { cx: XL, cy: GY, r: GR, class: "s-bg k-ink", "stroke-width": 3.5 }, this.gen);
     line(this.gen, XL - 52, GY + 29, XL - 52, GY - 27, "k-ink", 4, { "marker-end": "url(#rlarw)" });
-    lab(this.gen, XL - 66, GY + 9, "*E*", "rl-g s-ink", "end", 36);
+    lab(this.gen, XL - 52, GY - 40, "*E*", "rl-g s-ink", "middle", 36);
     poly(L, [[XL, YB], [XR, YB]]);
     this.w2 = E("g", {}, L);                                                  // la borne (2) et son fil, plus nets quand K y est
     poly(this.w2, [[C2.x, C2.y], [X2, C2.y], [X2, YB]]);

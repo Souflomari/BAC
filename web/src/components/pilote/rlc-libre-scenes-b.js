@@ -189,7 +189,7 @@ scene("courbe", {
       // les noms des courbes, posés près d'un maximum de chacune
       const tm = (T0 / 4) * MS, te = 0.5 * (T0 / 2) * MS;
       const dz = clamp(p.dbl, 0, 1);   // avec la double flèche, le nom de E_e passe sur le second maximum : la flèche garde la place
-      setT(this.nLe, X(0) + 16 + dz * (X((T0 / 2) * MS) - X(0)), Y(eEt((dz * T0) / 2, Rt) * MUJ) - 22); show(this.nLe, p.ee);
+      setT(this.nLe, X(0) + 16 + dz * (X((T0 / 2) * MS) - X(0)), Y(eEt(0, Rt) * MUJ) - 22); show(this.nLe, p.ee);
       setT(this.nLm, X(tm) + 18, Y(eMt(tm / MS, Rt) * MUJ) + 6); show(this.nLm, p.em);
       setT(this.nLt, X(8.3) , Y(eTt(8.3 / MS, Rt) * MUJ) - 20); show(this.nLt, p.et);
       // la double flèche entre deux maxima de E_e : à 0 et à T₀/2

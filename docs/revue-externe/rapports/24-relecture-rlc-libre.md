@@ -71,3 +71,16 @@
 - Thème sombre, voix, page /pilote/rlc-libre/exercices non vérifiés.
 - Fidélité des citations des sujets 2023 et 2025 au texte officiel non vérifiée (docs/sujets/pc/rlc-serie.md non ouvert).
 - Sources historiques de Savary et de Kelvin non vérifiées.
+
+## Vérification, tour 1
+
+Relecture de 34ed5ab, points corrigés ensuite.
+
+- periode-energie (mouvement) : corrigé. L'étiquette E_e garde y à la hauteur du premier maximum (les deux maxima ont la même hauteur sans résistance) ; seul x glisse.
+- rappel → periode-energie (fuite) : corrigé autrement que proposé. « T₀/2 » est retiré du texte, la lecture de t est masquée (tg:0). L'instant n'est pas non plus désigné par « le courant s'annule », ce qui donnerait la réponse (E_m = ½·L·i² = 0) : le texte dit « Quand u_C atteint −6,0 V pour la première fois, E_m vaut… ».
+- dEdt (second essai) : corrigé. L'intitulé est raccourci : « Avec la maille amortie, dE_t/dt = … ».
+- i² et indices : corrigé. Espace fine avant l'exposant dans la scène bilan ; « C₀·du_C/dt = i » à bac-2b.
+- téléphone, 390 px : corrigé. Ligne 2 du bilan raccourcie ; légende u_C(t) descendue (UT − 12) ; le « E » du générateur est posé au-dessus de sa flèche.
+- regimes : corrigé. L'exemple garde R au cran 1 (régime pseudo-périodique) avec L = 0,40 H : la période double.
+- fin (profil) : corrigé. « Questions réussies du premier coup ».
+- oscillo (K en (2), signe de Y₂) et axes de la scène couple : non traités, des choix de fond laissés au propriétaire.

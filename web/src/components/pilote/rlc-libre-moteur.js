@@ -204,8 +204,8 @@ const STEPS=[
     ['−(2π/T₀)·C·U₀·sin(2πt/T₀)',true,'Oui : on dérive q, le facteur 2π/T₀ sort et la dérivée de cos donne −sin.'],
     ['+(2π/T₀)·C·U₀·sin(2πt/T₀)',false,'Tu as perdu un signe. La dérivée de cos(u) est −u′·sin(u).','Quelle est la dérivée de cos(u) ?'],
     ['−C·U₀·sin(2πt/T₀)',false,'Tu as oublié le facteur 2π/T₀. La dérivée de cos(at) contient a.','Que sort de la dérivée de cos(at) en plus de −sin(at) ?']])}},
-{cle:'rappel',beat:4,scene:'couple',set:CP({K:2,t:T0/2,uc:1,suit:1,ic:0,ig:1,tg:1,leg:0,ch:1,lig:1,bar:0,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’énergie de la bobine à T₀/2',
-  text:[`À t = T₀/2, u_C = −${U0v} V.`,'À cet instant, E_m vaut…'],
+{cle:'rappel',beat:4,scene:'couple',set:CP({K:2,t:T0/2,uc:1,suit:1,ic:0,ig:1,tg:0,leg:0,ch:1,lig:1,bar:0,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’énergie de la bobine quand u_C atteint son minimum',
+  text:[`Quand u_C atteint −${U0v} V pour la première fois, E_m vaut…`],
   verifie:{...VF([
     ['0 µJ',true,'Oui : à cet instant le courant s’annule, donc E_m = ½·L·i² = 0. Toute l’énergie est revenue dans le condensateur.'],
     [`${Etv} µJ`,false,'Tu as compté E_m et E_e au maximum ensemble. Quand l’un est au maximum, l’autre est nul : le courant est nul quand u_C est extrémale.','Quand E_e est maximale, que vaut i ?'],
@@ -261,7 +261,7 @@ const STEPS=[
 {cle:'dEdt',beat:6,scene:'courbe',set:CN({amo:RT,ee:1,em:1,et:1,qj:1,sub:`*R* + *r* = ${RTv} Ω`}),sujet:'la dérivée de l’énergie totale',
   text:['L’escalier dit que E_t baisse quand le courant passe. Calcule de combien, à chaque instant.'],
   deriv:[{tex:tx`E_t=\dfrac{1}{2}\,C\,u_C^{2}+\dfrac{1}{2}\,L\,i^{2}`,alt:'Et = ½ C uC² + ½ L i²',r:'l’énergie totale'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=C\,u_C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}+L\,i\,\dfrac{\mathrm{d}i}{\mathrm{d}t}`,alt:'dEt/dt = C uC duC/dt + L i di/dt',r:'la dérivée de u², c’est 2u·u′'},{tex:tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=i\left(u_C+L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}\right)`,alt:'dEt/dt = i (uC + L di/dt)',r:'C·du_C/dt = i'}],
-  pari:{label:'Avec l’équation de la maille du circuit amorti, dE_t/dt = …',
+  pari:{label:'Avec la maille amortie, dE_t/dt = …',
     apres:{tex:[[tx`\dfrac{\mathrm{d}E_t}{\mathrm{d}t}=-(R+r)\,i^{2}\le0`,'dEt/dt = −(R + r) i² ≤ 0']],html:'<p>Les marches plates : i = 0. Si R + r est grande, l’effet Joule dissipe l’énergie avant que la bobine ait pu recharger le condensateur à l’envers : c’est le régime apériodique, sans oscillation.</p>'},
     ...VF([
     ['−(R + r)·i²',true,'Oui : la maille donne u_C + L·di/dt = −(R + r)·i. La dérivée est négative dès que i ≠ 0 : c’est la puissance perdue par effet Joule.'],
@@ -343,7 +343,7 @@ const STEPS=[
     reveal:[{p:{rep:1},d:800}]}},
 {cle:'bac-2b',beat:10,scene:'courbe',set:CB25({etal:0,rep:1,lect:0,tit:'Sujet 2025 N, Ex. 3, Partie 2'}),sujet:'la dérivée de l’énergie totale, copie du sujet 2025',
   text:[`Question 2-3 (${fr(S25.bareme[1],1)} pt) : « Montrer que : dE_T/dt = −r.i², avec E_T l’énergie totale du circuit à un instant t. »`],
-  deriv:[{tex:tx`E_T=\dfrac{1}{2}\,C_0\,u_C^{2}+\dfrac{1}{2}\,L\,i^{2}`,alt:'E_T = ½ C₀ uC² + ½ L i²',r:'l’énergie totale'},{tex:tx`\dfrac{\mathrm{d}E_T}{\mathrm{d}t}=i\left(u_C+L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}\right)`,alt:'dE_T/dt = i (uC + L di/dt)',r:'C₀·duC/dt = i'}],
+  deriv:[{tex:tx`E_T=\dfrac{1}{2}\,C_0\,u_C^{2}+\dfrac{1}{2}\,L\,i^{2}`,alt:'E_T = ½ C₀ uC² + ½ L i²',r:'l’énergie totale'},{tex:tx`\dfrac{\mathrm{d}E_T}{\mathrm{d}t}=i\left(u_C+L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}\right)`,alt:'dE_T/dt = i (uC + L di/dt)',r:'C₀·du_C/dt = i'}],
   pari:{label:'La ligne suivante ?',
     apres:{tex:[[tx`\dfrac{\mathrm{d}E_T}{\mathrm{d}t}=-r\,i^{2}`,'dE_T/dt = −r i²']]},
     ...VF([
@@ -406,7 +406,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','R mise à tort dans la période propre'],['q2','l’énergie dissipée entre deux maxima']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
+  const ligne=`Questions réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
   const a=bet('decharge-pari');if(a!=null)bets.push(a?'tu avais prévu que u_C passe sous zéro':`« u_C s’arrête à 0 », comme en RC, ou « u_C reste à ${U0v} V » t’a tenté`);
@@ -439,8 +439,8 @@ const CTL={
         if(marquer&&!S.rlcBouges.includes(k))S.rlcBouges.push(k);
         note();ctx.majNav();};
       ks.forEach(k=>I[k].addEventListener('input',()=>{ctx.stop();poser(k,I[k].value,true);}));
-      // l'exemple : L = 0,40 H, C = 10 µF (LC change, donc T₀ aussi), et un amortissement fort
-      $('#rlcauto').addEventListener('click',()=>{ctx.stop();poser('L',CRANS_L.length-1,true);poser('C',CRANS_C.length-1,true);poser('R',3,true);});
+      // l'exemple : L = 0,40 H, C = 10 µF (LC change, donc T₀ aussi), et un amortissement faible
+      $('#rlcauto').addEventListener('click',()=>{ctx.stop();poser('L',CRANS_L.length-1,true);poser('C',CRANS_C.length-1,true);poser('R',1,true);});
       if(S.rlcPos)setTimeout(()=>{if(ctx.etape()===st){ks.forEach(k=>poser(k,S.rlcPos[k],false));}},900);
       else {lab();note();}}}
 };
