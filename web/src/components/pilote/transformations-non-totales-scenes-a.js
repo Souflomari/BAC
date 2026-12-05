@@ -17,7 +17,7 @@
  * Les paramètres du jeu `zoom` sont décrits dans `transformations-non-totales-scenes-b.js`.
  */
 import { zoomBuild, duoBuild } from "./transformations-non-totales-scenes-b";
-import { C0, C_DIL, PH_HCL, PH_ETH, PH_DIL, TAU, TF, NOMS, fr, sciF } from "./transformations-non-totales-outils";
+import { C0, V_ML, C_DIL, PH_HCL, PH_ETH, PH_DIL, TAU, TF, NOMS, fr, sciF } from "./transformations-non-totales-outils";
 
 export function scenesA(ctx, O) {
 const { E, clamp, show, scene } = ctx;
@@ -30,7 +30,7 @@ function unite(parent) {
   E("path", { d: "M-108 10 L-108 140 Q-108 160 -88 160 L28 160 Q48 160 48 140 L48 10 Z", class: "f-b" }, gu);
   E("path", { d: "M-110 -60 L-110 140 Q-110 162 -88 162 L28 162 Q50 162 50 140 L50 -60", class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round" }, gu);
   E("line", { x1: -108, x2: 48, y1: 10, y2: 10, class: "k-ink", "stroke-width": 2.5 }, gu);
-  lab(gu, -124, 20, "100 mL", "tn-l s-c", "end", 26);
+  lab(gu, -124, 20, `${fr(V_ML, 0)} mL`, "tn-l s-c", "end", 26);
   const conc = lab(gu, -30, 218, "", "tn-l s-ink", "middle", 26);
   E("path", { d: "M145 -60 L145 -112 L-30 -112 L-30 124", class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }, gu);
   E("circle", { cx: -30, cy: 124, r: 8, class: "s-ink" }, gu);
@@ -90,7 +90,7 @@ scene("solution", {
       setFx(a.nom, p.nomx || NOMS[p.acide] || NOMS.ethan);
       setFx(a.conc, p.pv > 0 ? "" : `*C* = ${sciF(C, 1)} mol·L^{−1}`);
       setFx(a.val, aff(v, p.ph, p.pv > 0 ? 1 : dil && !hcl ? 2 : 1));
-      this.ti.set("Un flacon et son pH-mètre", p.sub || "100 mL de solution");
+      this.ti.set("Un flacon et son pH-mètre", p.sub || `${fr(V_ML, 0)} mL de solution`);
     }
   },
 });
