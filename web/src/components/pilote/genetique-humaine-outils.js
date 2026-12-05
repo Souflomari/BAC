@@ -77,7 +77,7 @@ export const FAM = {
   // la famille de la reine Victoria : arbre simplifié (deux des cinq filles)
   victoria: {
     pers: [P("Alb", "M", 0, 0, null, "Albert"), P("Vic", "F", 0, 0, null, "Victoria"),
-      P("K1", "M", 0, 1, ["Alb", "Vic"], "aîné"), P("K2", "M", 0, 1, ["Alb", "Vic"], "aîné"), P("K3", "M", 0, 1, ["Alb", "Vic"], "aîné"),
+      P("K1", "M", 0, 1, ["Alb", "Vic"], "fils"), P("K2", "M", 0, 1, ["Alb", "Vic"], "fils"), P("K3", "M", 0, 1, ["Alb", "Vic"], "fils"),
       P("Leo", "M", 1, 1, ["Alb", "Vic"], "Leopold"), P("Ali", "F", 0, 1, ["Alb", "Vic"], "Alice"), P("Bea", "F", 0, 1, ["Alb", "Vic"], "Béatrice")],
     unions: [["Alb", "Vic"]],
     rows: [["Alb", "Vic"], ["K1", "K2", "K3", "Leo", "Ali", "Bea"]],
@@ -91,7 +91,7 @@ export const FAM = {
       P("III1", "M", 0, 2, ["II2", "II1"]), P("III2", "F", 0, 2, ["II3", "II4"]), P("E1", "M", 0, 3, ["III1", "III2"])],
     unions: [["I1", "I2"], ["II2", "II1"], ["II3", "II4"], ["III1", "III2", true]],
     rows: [["I1", "I2"], ["II2", "II1", "II3", "II4"], ["III1", "III2"], ["E1"]],
-    cadre: { haut: 165, bas: 500 }, gtDessus: ["I1"],
+    cadre: { haut: 160, bas: 505 }, gtCote: { I1: -1 },
     q: { E1: [0, 99] },
   },
   // la famille B (dominant) : on donne II3 hétérozygote et II2 homozygote
@@ -102,6 +102,7 @@ export const FAM = {
     unions: [["I1", "I2"], ["II3", "II2"]],
     rows: [["I1", "I2"], ["II1", "II2", "II3"], ["III1", "III2"]],
     q: {},
+    gtCote: { II2: -1, II3: 1, III1: -1 },
     info: { het: ["II3"], hom: ["II2"] },
   },
   // la famille C (dominant, test du chromosome) : un père malade et sa fille saine, une mère saine et son fils malade

@@ -122,7 +122,7 @@ export function scenesC(ctx, O, FIN) {
     },
     render() {
       const p = this.p, u = clamp(p.u, 0, 6), nd = Math.round(p.nd), dz = 1 - clamp(p.fz, 0, 1);      // dz : ce que le panneau de la fécondation recouvre s'efface avec lui
-      this.ti.set("La méiose : une seule paire dessinée", p.fz > 0.5 ? "Fécondation : gamète + gamète = œuf" : SOUS(u));
+      this.ti.set(p.fz > 0.5 ? "La fécondation" : "La méiose : une seule paire dessinée", p.fz > 0.5 ? "Fécondation : gamète + gamète = œuf" : SOUS(u));
       /* les cellules : une, deux (cytocinèse de la division I), quatre (division II) */
       const s1 = lisse(clamp((u - 2.65) / 0.35, 0, 1)), s2 = lisse(clamp((u - 5.35) / 0.65, 0, 1));
       const x1A = lerp(110, 96, s1), Rx1 = lerp(890, 512, s1), Rx2 = lerp(890, 904, s1);
@@ -173,7 +173,7 @@ export function scenesC(ctx, O, FIN) {
       this.cur.setAttribute("points", cu >= 0 ? `${xs[cu]},${Y1 + 8} ${xs[cu] - 12},${Y1 + 28} ${xs[cu] + 12},${Y1 + 28}` : "0,0 0,0 0,0");
       show(this.cur, cu >= 0 && u >= 5.8 ? dz : 0);
       const gen = p.pr === "21" ? "le chromosome 21" : "les deux X de la mère";
-      setFx(this.note[0], `Une seule paire est dessinée : ${gen}.`); setFx(this.note[1], "Les autres paires ne sont pas dessinées.");
+      setFx(this.note[0], p.fz > 0.5 ? "Une seule paire est dessinée." : `Une seule paire est dessinée : ${gen}.`); setFx(this.note[1], "Les autres paires ne sont pas dessinées.");
       /* la fécondation */
       const fz = clamp(p.fz, 0, 1);
       show(this.Z, fz); this.Z.style.pointerEvents = fz > 0.5 ? "auto" : "none";

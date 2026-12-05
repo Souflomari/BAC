@@ -108,7 +108,7 @@ const STEPS = [
   pari: { label: "Réponds", apres: { html: "On ne fait pas les croisements : on lit des croisements déjà faits, que l’arbre rassemble." }, ...VF([
     ["on ne choisit pas les unions : peu d’enfants, générations longues", true, "Oui : on ne choisit ni les unions ni le nombre d’enfants, et une génération dure des décennies. Les lois de la méiose, elles, valent pour toute l’espèce."],
     ["la méiose humaine est différente : les proportions de Mendel n’y valent pas", false, "Tu as cru que la méiose humaine suit d’autres règles. Les gamètes se forment comme ceux de la drosophile : seul le choix des unions manque.", "Les chromosomes de l’Homme se séparent-ils autrement que ceux de la drosophile ?"],
-    ["tout gène humain est porté par l’X : un arbre suit ces gènes-là", false, "Tu as réduit la génétique humaine aux gènes de l’X. Un gène humain peut être sur un autosome, comme chez la drosophile ; ce qui manque, c’est le choix des unions.", "Un gène humain est-il toujours porté par un chromosome sexuel ?"]]) } },
+    ["les gènes de l’Homme sont sur les chromosomes sexuels : seul un arbre les suit", false, "Tu as réduit la génétique humaine aux gènes des chromosomes sexuels. Un gène humain peut être sur un autosome, comme chez la drosophile ; ce qui manque, c’est le choix des unions.", "Un gène humain est-il toujours porté par un chromosome sexuel ?"]]) } },
 
 /* ===== 3. le couple décisif (la figure-clé) ===== */
 { cle: "couple-decisif", beat: 3, scene: "arbre", sujet: "deux parents sains, un enfant malade",
@@ -188,10 +188,10 @@ const STEPS = [
   set: AR({ fam: "B", leg: 1 }),
   text: ["II₂, saine, est [[homozygote]] ; son fils III₁ est malade.", { t: "Quel est le génotype de III₁ ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { win: ["II2", "III1"], gt: { II2: "d//d", II3: "D//d", III1: "D//d" }, wcap: "II₂ ne donne que d : III₁ tient D de son père" }, d: 900 }],
-    apres: { html: `Ligne de copie : « II₂ est saine et homozygote, et son fils III₁ est malade : cela montre que l’allèle responsable de la maladie est dominant. » ${FORME}` }, ...VF([
+    apres: { html: `Ligne de copie : « II₂, saine, est d//d et ne donne que d : son fils III₁, malade, est donc D//d. » ${FORME}` }, ...VF([
     ["D//d : il a reçu d de sa mère et D de son père", true, "Oui : II₂ est homozygote saine, d//d : elle ne donne que d. III₁, malade, a donc reçu D de son père, et il est D//d."],
     ["D//D : il est malade, donc il a deux allèles D", false, "Tu as cru qu’un malade est homozygote. Un seul D suffit quand D est dominant, et sa mère d//d ne lui a donné que d.", "Combien d’allèles D faut-il pour être malade quand D est dominant ?"],
-    ["D//d ou D//D : on ne sait pas ce que donne sa mère", false, "Tu as oublié que II₂ est homozygote. Une mère d//d ne donne que d : III₁ est D//d, jamais D//D.", "Que donne à ses enfants une mère homozygote d//d ?"]]) } },
+    ["d//d : il a reçu d de sa mère et d de son père", false, "Tu as donné à III₁ deux allèles normaux. Un fils d//d serait sain : III₁, malade, porte au moins un D, venu de son père.", "Un individu malade peut-il être d//d quand D est dominant ?"]]) } },
 { cle: "rappel", beat: 5, scene: "arbre", sujet: "les gamètes d’un homozygote",
   set: AR({ fam: null, ti: "Un rappel", su: "les gamètes d’un homozygote" }),
   text: ["Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.", { t: "Un homme n//n et une femme N//N : leurs enfants ?", fort: true }],
@@ -282,10 +282,10 @@ const STEPS = [
     ["deux", "Il n’y en a pas deux seulement. La cellule qui a reçu les deux 21 donne deux gamètes n + 1 ; l’autre, vide, donne deux gamètes n − 1 : les quatre sont anormaux."],
     ["un seul", "Une erreur ne touche pas un seul gamète. À la division I, ce sont deux cellules entières qui sont anormales, donc les quatre gamètes."]]) } },
 { cle: "origine-t21", beat: 8, scene: "nd", sujet: "l’origine d’un chromosome en trop",
-  set: ND({ pr: "21", nd: 1, u: 0, cnt2: 0 }),
+  set: KA({ tri: 1, sx: "XY", t21: 1, num: 1, cnt: 1, tit: "Le caryotype d’un enfant atteint de trisomie 21" }),
   text: ["Le plus souvent, les parents d’un enfant atteint de trisomie 21 n’ont eux-mêmes aucune anomalie chromosomique.", { t: "D’où vient le chromosome 21 en plus ?", fort: true }],
-  verifie: { reveal: [{ p: { u: 6 }, d: 6000 }, { p: { cnt2: 1 }, d: 500 }, { p: { fz: 1, fg: 0, fp: "1 exemplaire", fzf: "trois chromosomes 21" }, d: 900 }], ...VF([
-    ["d’une non-disjonction à la méiose d’un parent au caryotype normal", true, "Oui : un gamète n + 1 féconde avec un gamète normal, et l’œuf a trois chromosomes 21. Les parents, eux, ont un caryotype normal."],
+  verifie: { reveal: [{ p: { orig: 1, hl: 21 }, d: 900 }], apres: { html: "Deux des trois chromosomes 21 ont la même couleur : ils viennent du même parent, dont un gamète en avait deux." }, ...VF([
+    ["d’une non-disjonction à la formation d’un gamète", true, "Oui : un gamète n + 1 féconde avec un gamète normal, et l’œuf a trois chromosomes 21. Les parents, eux, ont un caryotype normal."],
     ["d’un allèle récessif reçu des deux parents, comme une maladie génique", false, "Tu as pris l’anomalie pour une maladie génique. Un allèle ne se compte pas au caryotype : ici, c’est un chromosome entier qui est en trop.", "Un caryotype compte-t-il des allèles ou des chromosomes ?"],
     ["de la fécondation, qui ajoute un chromosome 21 à l’œuf", false, "Tu as cru que la fécondation ajoute un chromosome. Elle réunit deux gamètes : l’un d’eux avait déjà un 21 de trop.", "D’où vient le gamète qui avait deux chromosomes 21 ?"]]) } },
 { cle: "nd-2", beat: 8, scene: "nd", sujet: "une non-disjonction à la division II",
@@ -313,9 +313,9 @@ const STEPS = [
     [`${caryo("XX").total + 1} chromosomes : toute maladie héréditaire change le caryotype`, false, "Tu as cru que toute maladie héréditaire change le caryotype. Une maladie génique laisse un nombre normal de chromosomes ; seule une anomalie de nombre ou de structure se voit.", "Le caryotype montre-t-il les allèles, ou seulement les chromosomes ?"],
     ["un chromosome raccourci : le gène a muté à cet endroit", false, "Tu as cru qu’une mutation se voit au microscope. Un seul nucléotide est bien trop petit pour changer l’aspect d’un chromosome.", "Un nucléotide est-il visible sur un chromosome entier ?"]]) } },
 { cle: "translocation", beat: 8, scene: "caryotype", sujet: "une translocation équilibrée",
-  set: KA({ tri: 1, sx: "XX", num: 1, trl: 0, tit: "Le caryotype d’une personne" }),
+  set: KA({ tri: 1, sx: "XX", num: 1, trl: 1, tit: "Le caryotype d’une personne" }),
   text: ["Une [[translocation]] : deux chromosomes non homologues échangent un segment.", { t: "Une personne qui porte une telle translocation…", fort: true }],
-  verifie: { reveal: [{ p: { trl: 1 }, d: 900 }, { p: { cnt: 1 }, d: 400 }], apres: { html: "Ses gamètes peuvent, en revanche, être déséquilibrés." }, ...VF([
+  verifie: { reveal: [{ p: { cnt: 1 }, d: 600 }], apres: { html: "Ses gamètes peuvent, en revanche, être déséquilibrés." }, ...VF([
     ["est en général saine : tous ses gènes sont présents", true, `Oui : aucun gène n’est perdu, la personne est en général saine. Ses chromosomes ont changé de structure, pas de nombre : ${caryo("XX").total} chromosomes.`],
     ["est malade : ses chromosomes sont anormaux", false, "Tu as cru qu’une translocation se voit toujours dans le phénotype. Sans perte de gène, la personne est en général saine, même si son caryotype est modifié.", "Tous les gènes sont-ils présents, ou en manque-t-il ?"],
     ["a un chromosome en plus : une translocation en ajoute un", false, "Tu as confondu structure et nombre. Les segments changent de chromosome, mais le total reste le même.", "Compte les chromosomes avant et après l’échange : change-t-il ?"]]) } },
@@ -329,10 +329,10 @@ const STEPS = [
     ["une échographie du fœtus, qui permet de compter ses chromosomes", false, "Tu as pris une image pour un caryotype. L’échographie montre le fœtus, pas ses chromosomes : il faut des cellules.", "Une échographie donne-t-elle des cellules à examiner ?"],
     ["une prise de sang des parents, pour faire leur propre caryotype", false, "Tu as cherché l’anomalie chez les parents. Ils ont, le plus souvent, un caryotype normal : l’erreur s’est produite à la formation d’un gamète.", "Les parents d’un enfant trisomique ont-ils eux-mêmes une anomalie ?"]]) } },
 { cle: "opinion", beat: 9, scene: "caryotype", sujet: "exprimer une opinion à partir de données",
-  set: KA({ tri: 0, sx: "XY", tit: "Les chromosomes d’un fœtus", src: "cellules fœtales, prélevées par amniocentèse" }),
+  set: KA({ tri: 1, sx: "XY", t21: 1, num: 1, cnt: 1, tit: "Le caryotype d’un fœtus", src: "cellules fœtales, prélevées par amniocentèse" }),
   text: ["Le programme demande d’exprimer son opinion sur le diagnostic prénatal, à partir de données.", { t: "Quelle réponse est construite comme il faut ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "<b>Trois temps :</b> une position, une donnée du document qui l’appuie, une limite. La leçon ne prend aucune position à ta place." }, ...VF([
-    ["« Je suis favorable au diagnostic prénatal : le caryotype du fœtus révèle une anomalie du nombre de chromosomes. Mais il ne la soigne pas : la décision revient aux parents. »", true, "Oui : une position, une donnée du document (le caryotype du fœtus), puis une limite (le diagnostic ne soigne pas)."],
+    [`« Je suis favorable au diagnostic prénatal : le caryotype du fœtus compte ${K_21.total} chromosomes au lieu de ${N_HOMME}. Mais il ne soigne pas cette anomalie : la décision revient aux parents. »`, true, `Oui : une position, une donnée du document (${K_21.total} chromosomes au caryotype), puis une limite (le diagnostic ne soigne pas).`],
     ["« Le diagnostic prénatal est un ensemble de techniques, dont l’amniocentèse, qui prélèvent des cellules du fœtus pour en faire le caryotype et repérer des anomalies. »", false, "Tu as récité le cours. Une opinion demande une position : définir et décrire les techniques ne répond pas à la consigne.", "La consigne demande-t-elle de définir, ou de se positionner ?"],
     ["« Je suis favorable au diagnostic prénatal : savoir est toujours préférable, et chacun a le droit de connaître l’avenir de son enfant, quoi qu’il arrive. »", false, "Tu as donné un avis sans données. L’opinion doit s’appuyer sur le document : une position nette seule ne suffit pas.", "Sur quoi la consigne demande-t-elle de s’appuyer ?"]]) } },
 

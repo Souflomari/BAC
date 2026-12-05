@@ -126,10 +126,11 @@ export function scenesA(ctx, O) {
         // le numéro : en indice au bureau (III₄), en chiffres de pleine taille au téléphone (III4), où l'indice ferait 4 px
         const nomL = pe.nom || (tel ? pe.id : lab(pe.id));
         o.lab = fx(g, 0, h + (tel ? 30 : 22), nomL, "t-lab s-ink", "middle", 19);
-        const lw = Math.max(16, nomL.length * (tel ? 7 : 5.2)), yh = h + (tel ? 38 : 31);
-        o.hl = E("line", { x1: -lw, y1: yh, x2: lw, y2: yh, class: "k-a", "stroke-width": tel ? 4 : 5, "stroke-linecap": "round" }, g);
-        // le génotype : sous le numéro ; au-dessus du symbole pour les individus que `fam.gtDessus` nomme (un arbre serré, où le trait de fratrie passerait dessus)
-        o.gt = fx(g, 0, (fam.gtDessus || []).includes(pe.id) ? -(h + 14) : h + (tel ? 62 : 52), "", "t-lab s-a", "middle", 19);
+        const lw = Math.max(16, nomL.length * (tel ? 7 : 5.2)), yh = h + (tel ? 35 : 31);
+        o.hl = E("line", { x1: -lw, y1: yh, x2: lw, y2: yh, class: "k-a", "stroke-width": tel ? 3.5 : 5, "stroke-linecap": "round" }, g);
+        // le génotype : sous le numéro ; à côté du symbole (à gauche si -1, à droite si 1) pour les individus que `fam.gtCote` nomme (un arbre serré, où le trait de fratrie ou la légende passerait dessus)
+        const cote = (fam.gtCote || {})[pe.id] || 0;
+        o.gt = cote ? fx(g, cote * (h + 22), 6, "", "t-lab s-a", cote < 0 ? "end" : "start", 19) : fx(g, 0, h + (tel ? 62 : 52), "", "t-lab s-a", "middle", 19);
         o.gt.style.fontWeight = 700;
         o.gtS = "";
         [o.sym, o.unk, o.lab, o.gt, o.hl].forEach((el) => (el.style.transition = trans("opacity .3s ease")));

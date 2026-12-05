@@ -30,7 +30,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const graine = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const PHI = 0.19;
 const LMAX = 96, ECHELLE_VRAC = 0.55;
-const TRL_K = ["k-a", "k-dim"];                  // la couleur de la paire 5, puis celle de la paire 11
+const TRL_K = ["k-a", "k-ink"];                  // la couleur de la paire 5 (accent), puis celle de la paire 11 (encre)
 const PAIRE_TRL = [4, 10];                     // la translocation : un segment passe d'un chromosome de la paire 5 à un de la paire 11, et inversement
 
 export function scenesB(ctx, O, GR) {
@@ -63,6 +63,7 @@ export function scenesB(ctx, O, GR) {
       this.orig = E("g", {}, g);
       ln(this.orig, "k-ink", 6, { x1: 250, y1: 548, x2: 280, y2: 548 }); fx(this.orig, 292, 555, "noir : reçu de la mère", "t-lab s-ink", "start", 20);
       ln(this.orig, "k-a", 6, { x1: 560, y1: 548, x2: 590, y2: 548 }); fx(this.orig, 602, 555, "rouge : reçu du père", "t-lab s-ink", "start", 20);
+      this.trlT = fx(g, 500, 548, "rouge : venu du 5 · noir : venu du 11", "t-lab s-ink", "middle", 20);
       this.cntT = fx(g, 500, 596, "", "t-big2 s-ink", "middle", 30);
       this.nomT = fx(g, 500, 636, "", "t-big2 s-a", "middle", 30);
       this._cle = null;
@@ -93,10 +94,11 @@ export function scenesB(ctx, O, GR) {
         c.cen = c.rodG.querySelector("circle");
         // la translocation : le haut d'un chromosome de la paire 5 et de la paire 11 change de chromosome
         // chaque chromosome prend le segment de l'autre, à la longueur de l'autre ; le corps et le segment étranger ont chacun la couleur de leur paire d'origine
+        if (c.pair === PAIRE_TRL[0]) c.kc = TRL_K[0];
         if (PAIRE_TRL.includes(c.pair) && c.j === 0) {
           const ix = PAIRE_TRL.indexOf(c.pair), kt = TRL_K[1 - ix];
-          c.kc = TRL_K[ix];
-          c.seg = E("g", {}, c.g); const h = c.L / 2, a = PHI, l = Math.min(0.3 * Ls[PAIRE_TRL[1 - ix]], c.L * 0.45);
+          // deux segments de même longueur, plus courts qu'un bras : chaque chromosome garde sa longueur
+          c.seg = E("g", {}, c.g); const h = c.L / 2, a = PHI, l = 0.3 * Math.min(Ls[PAIRE_TRL[0]], Ls[PAIRE_TRL[1]]);
           [a, -a].forEach((aa) => ln(c.seg, kt, 7, { x1: f1(h * Math.sin(aa)), y1: f1(-h * Math.cos(aa)), x2: f1((h - l) * Math.sin(aa)), y2: f1(-(h - l) * Math.cos(aa)) }));
         }
         return c;
@@ -128,6 +130,7 @@ export function scenesB(ctx, O, GR) {
       });
       this.nums.forEach((n) => { n.t.style.opacity = clamp(p.num, 0, 1) * (tri > 0.99 ? 1 : 0); if (n.gon) n.t.style.opacity = tri > 0.99 ? 1 : 0; });
       show(this.orig, p.orig && tri > 0.99 ? 1 : 0);
+      show(this.trlT, p.trl > 0.5 && tri > 0.99 ? 1 : 0);
       setFx(this.srcT, p.src || ""); show(this.srcT, p.src && !p.orig ? 1 : 0);
       setFx(this.cntT, p.frm ? ca.formule.replace("2n", "2*n*") : p.cnt ? ca.cnt.replace("2n", "2*n*") : "");
       show(this.cntT, p.cnt || p.frm ? 1 : 0);
@@ -136,9 +139,9 @@ export function scenesB(ctx, O, GR) {
       const h = p.hl;
       if (h && tri > 0.99) {
         const i = h === "G" ? 22 : h - 1, n = this.nums[i];
-        const larg = h === "G" ? (ca.sx.length > 2 ? 100 : 74) : 62, x = i === 22 ? 70 + 10 * 78 : n.x;
+        const larg = h === "G" ? (ca.sx.length > 2 ? 92 : 74) : 62, x = i === 22 ? 70 + 10 * 78 : n.x;
         const y = n.row ? 400 : 225;
-        this.hlR.setAttribute("x", f1(x - larg / 2)); this.hlR.setAttribute("y", f1(y - 62)); this.hlR.setAttribute("width", larg); this.hlR.setAttribute("height", 140);
+        this.hlR.setAttribute("x", f1(x - larg / 2)); this.hlR.setAttribute("y", f1(y - 62)); this.hlR.setAttribute("width", larg); this.hlR.setAttribute("height", 150);
         this.hlR.style.opacity = 1;
       } else this.hlR.style.opacity = 0;
     },
