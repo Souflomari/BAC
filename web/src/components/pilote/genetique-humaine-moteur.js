@@ -107,8 +107,8 @@ const STEPS = [
   text: ["Voici une famille dont certains membres sont atteints d’une maladie héréditaire : un [[arbre-genealogique|arbre généalogique]].", { t: "Pourquoi ne peut-on pas l’étudier comme on étudie la drosophile ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "On ne fait pas les croisements : on lit des croisements déjà faits, que l’arbre rassemble." }, ...VF([
     ["on ne choisit pas les unions : peu d’enfants, générations longues", true, "Oui : on ne choisit ni les unions ni le nombre d’enfants, et une génération dure des décennies. Les lois de la méiose, elles, valent pour toute l’espèce."],
-    ["les lois de Mendel ne valent pas : l’Homme y échappe", false, "Tu as cru que l’Homme échappe aux lois de la méiose. Ses gamètes se forment comme ceux de la drosophile : seul le choix des unions manque.", "Les chromosomes de l’Homme se séparent-ils autrement que ceux de la drosophile ?"],
-    ["l’arbre montre directement les génotypes : on les lit", false, "Tu as pris le phénotype pour le génotype. L’arbre montre qui est malade ; les génotypes se déduisent, ils ne se lisent pas.", "L’arbre dessine-t-il les allèles de chaque personne, ou seulement qui est malade ?"]]) } },
+    ["la méiose humaine est différente : les proportions de Mendel n’y valent pas", false, "Tu as cru que la méiose humaine suit d’autres règles. Les gamètes se forment comme ceux de la drosophile : seul le choix des unions manque.", "Les chromosomes de l’Homme se séparent-ils autrement que ceux de la drosophile ?"],
+    ["tout gène humain est porté par l’X : un arbre suit ces gènes-là", false, "Tu as réduit la génétique humaine aux gènes de l’X. Un gène humain peut être sur un autosome, comme chez la drosophile ; ce qui manque, c’est le choix des unions.", "Un gène humain est-il toujours porté par un chromosome sexuel ?"]]) } },
 
 /* ===== 3. le couple décisif (la figure-clé) ===== */
 { cle: "couple-decisif", beat: 3, scene: "arbre", sujet: "deux parents sains, un enfant malade",
@@ -170,7 +170,7 @@ const STEPS = [
 { cle: "garrod", beat: 4, scene: "arbre", tag: "1902 · Garrod", sujet: "la consanguinité rapproche deux copies d’un allèle",
   set: AR({ fam: "garrod", leg: 1, gen: 2, ti: "Deux cousins germains et leur enfant attendu", su: "double trait : union entre cousins germains · « ? » : enfant attendu" }),
   text: ["L’alcaptonurie est une maladie héréditaire rare. Ce couple est formé de deux cousins germains : la mère de l’un et le père de l’autre sont frère et sœur.", { t: "Chez les enfants de cousins germains, cette maladie est-elle plus, aussi ou moins fréquente que chez les autres ?", fort: true }],
-  pari: { label: "Ton pari", reveal: [{ p: { gen: 0, hl: ["GP1", "II1", "II3", "III1", "III2"], gt: { GP1: "N//n" }, wcap: "un seul allèle, deux chemins" }, d: 900 }],
+  pari: { label: "Ton pari", reveal: [{ p: { gen: 0, hl: ["I1", "II1", "II3", "III1", "III2"], gt: { I1: "N//n" }, wcap: "un seul allèle, deux chemins" }, d: 900 }],
     apres: { html: "La [[consanguinite|consanguinité]] ne crée pas l’allèle : elle rapproche deux copies d’un même allèle rare, venu d’un grand-parent commun." }, ...BET([
     ["plus fréquente", "Tu avais vu juste : Garrod l’a observé en 1902. Les deux cousins ont pu recevoir le même allèle rare d’un grand-parent commun."],
     ["aussi fréquente", "Tu as supposé que les allèles se tirent au hasard dans la population. Garrod a observé en 1902 que la maladie est plus fréquente chez les enfants de cousins germains."],
@@ -184,16 +184,16 @@ const STEPS = [
     ["dominant : II₃ porte les deux allèles et il est malade", true, "Oui : chez un hétérozygote, seul l’allèle dominant s’exprime. II₃ porte D et d, et il est malade."],
     ["dominant : les malades sont nombreux dans l’arbre", false, "La conclusion est juste, la raison ne l’est pas. Le nombre de malades ne dit rien de la dominance : c’est l’hétérozygote malade qui la prouve.", "Une maladie dominante peut-elle être rare ? Regarde plutôt II₃."],
     ["récessif : un hétérozygote est un porteur sain", false, "Tu as appliqué une règle apprise à un cas qui ne la suit pas. Un hétérozygote reste sain pour un allèle récessif ; ici II₃ est malade, donc D est dominant.", "Chez un hétérozygote malade, quel allèle s’exprime ?"]]) } },
-{ cle: "dominant-homozygote", beat: 5, scene: "arbre", sujet: "un enfant malade d’une mère saine homozygote",
+{ cle: "dominant-homozygote", beat: 5, scene: "arbre", sujet: "le génotype d’un enfant malade d’une mère saine homozygote",
   set: AR({ fam: "B", leg: 1 }),
-  text: ["II₂, saine, est [[homozygote]] ; son fils III₁ est malade.", { t: "Que conclut-on sur l’allèle de la maladie ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { win: ["II2", "III1"], wcap: "mère saine homozygote, fils malade : dominant" }, d: 700 }],
+  text: ["II₂, saine, est [[homozygote]] ; son fils III₁ est malade.", { t: "Quel est le génotype de III₁ ?", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { win: ["II2", "III1"], gt: { II2: "d//d", II3: "D//d", III1: "D//d" }, wcap: "II₂ ne donne que d : III₁ tient D de son père" }, d: 900 }],
     apres: { html: `Ligne de copie : « II₂ est saine et homozygote, et son fils III₁ est malade : cela montre que l’allèle responsable de la maladie est dominant. » ${FORME}` }, ...VF([
-    ["dominant : III₁ n’a reçu de sa mère qu’un allèle normal", true, "Oui : II₂ est homozygote saine, elle ne donne que l’allèle normal. L’allèle de III₁ vient de son père, malade."],
-    ["récessif : un enfant malade d’une mère saine", false, "Tu as appliqué le test du trio à un seul parent sain. Une mère homozygote saine ne cache aucun allèle : elle ne peut pas transmettre l’allèle de la maladie.", "Une mère homozygote saine porte-t-elle un allèle D à transmettre ?"],
-    ["récessif : la mère homozygote lui a transmis l’allèle", false, "Tu as pris un homozygote sain pour un porteur. II₂ porte deux allèles normaux : elle n’a aucun allèle de la maladie à donner.", "Combien d’allèles D une mère homozygote saine possède-t-elle ?"]]) } },
+    ["D//d : il a reçu d de sa mère et D de son père", true, "Oui : II₂ est homozygote saine, d//d : elle ne donne que d. III₁, malade, a donc reçu D de son père, et il est D//d."],
+    ["D//D : il est malade, donc il a deux allèles D", false, "Tu as cru qu’un malade est homozygote. Un seul D suffit quand D est dominant, et sa mère d//d ne lui a donné que d.", "Combien d’allèles D faut-il pour être malade quand D est dominant ?"],
+    ["D//d ou D//D : on ne sait pas ce que donne sa mère", false, "Tu as oublié que II₂ est homozygote. Une mère d//d ne donne que d : III₁ est D//d, jamais D//D.", "Que donne à ses enfants une mère homozygote d//d ?"]]) } },
 { cle: "rappel", beat: 5, scene: "arbre", sujet: "les gamètes d’un homozygote",
-  set: AR({ fam: "B", leg: 1, win: ["II2", "III1"], wcap: "mère saine homozygote, fils malade : dominant" }),
+  set: AR({ fam: null, ti: "Un rappel", su: "les gamètes d’un homozygote" }),
   text: ["Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.", { t: "Un homme n//n et une femme N//N : leurs enfants ?", fort: true }],
   verifie: { apres: { html: `Échiquier : un seul gamète de chaque côté.${tabHTML([{ pl: "1", t: "n" }], [{ pl: "1", t: "N" }], grilleAuto(["n"], ["N"], "N", "n"))}` }, ...VF([
     ["tous sains, de génotype N//n", true, "Oui : l’homme ne donne que n, la femme que N. Tous leurs enfants sont N//n, donc sains."],
@@ -202,7 +202,7 @@ const STEPS = [
 
 /* ===== 6. les chromosomes sexuels ===== */
 { cle: "echiquier-x", beat: 6, scene: "echiquier", set: EC({ G: "xhx", fill: -1, cd: 1 }), ctl: "case", need: () => S.cases.size >= GR.xhx.cells.length, needLabel: "Remplis quatre cases", sujet: "l’échiquier d’un gène de l’X",
-  text: ["Un gène peut être porté par le chromosome X. <i>X<sup>H</sup></i> est l’allèle normal de la coagulation, <i>X<sup>h</sup></i> celui de l’hémophilie.", "Un homme n’a qu’un X : il est [[hemizygote]]. Le Y ne porte pas ce gène.", { t: "Remplis les quatre cases : chacune naît de la rencontre de deux gamètes.", fort: true }] },
+  text: ["Un gène peut être porté par le chromosome X. <i>X<sup>H</sup></i> est l’allèle normal de la coagulation, <i>X<sup>h</sup></i> celui de l’hémophilie.", "Un homme n’a qu’un X : il est [[hemizygote|hémizygote]]. Le Y ne porte pas ce gène.", { t: "Remplis les quatre cases : chacune naît de la rencontre de deux gamètes.", fort: true }] },
 { cle: "fille-atteinte", beat: 6, scene: "echiquier", sujet: "une fille hémophile : deux X porteurs",
   set: EC({ G: "xhx", fill: 99, cd: 1 }),
   text: ["Dans cette grille, aucune fille n’est atteinte.", { t: "Une fille peut-elle être hémophile ?", fort: true }],
@@ -218,15 +218,15 @@ const STEPS = [
     ["sur X : III₁ est conductrice, saine mais porteuse de D", false, "Tu as raisonné comme pour un allèle récessif. Sous dominance, une fille qui porte D est malade : « conductrice » n’existe pas ici.", "Une fille <i>X<sup>D</sup>X<sup>d</sup></i> est-elle saine ou malade quand D est dominant ?"],
     ["rien à dire : II₁ a pu donner son autre X à sa fille", false, "Tu as oublié qu’un homme n’a qu’un X. II₁ n’a que <i>X<sup>D</sup></i>, et c’est celui-là qu’il donne à toutes ses filles.", "Combien de X II₁ possède-t-il ?"]]) } },
 { cle: "dominant-x-fils", beat: 6, scene: "arbre", sujet: "fils malade, mère saine : pas sur X",
-  set: AR({ fam: "C", leg: 1, win: ["II1", "III1"], wcap: "père malade, fille saine : pas sur X" }),
+  set: AR({ fam: "C", leg: 1 }),
   text: ["D est toujours dominant. III₂, malade, est le fils de II₂, saine.", { t: "Que dit ce couple d’un gène porté par X ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { win: ["II2", "III2"], wcap: "fils malade, mère saine : pas sur X" }, d: 700 }],
     apres: { html: "Sous dominance, deux couples écartent X : un père malade et sa fille saine, ou une mère saine et son fils malade." }, ...VF([
-    ["pas sur X : son seul X vient de sa mère, saine, donc <i>X<sup>d</sup></i>", true, "Oui : un fils reçoit son seul X de sa mère. Saine, elle est <i>X<sup>d</sup>X<sup>d</sup></i> : III₂ serait sain si D était sur X."],
-    ["sur X : il a reçu <i>X<sup>D</sup></i> de son père, malade", false, "Tu as cru qu’un père donne un X à son fils. Un fils reçoit le Y de son père : son X ne peut venir que de sa mère.", "Qui donne le Y à un garçon ?"],
-    ["sur X : sa mère est conductrice, saine mais porteuse de D", false, "Tu as appelé conductrice une femme saine sous dominance. Une mère qui porte D est malade : II₂, saine, n’a que des allèles d.", "Sous dominance, une femme qui porte D est-elle saine ?"]]) } },
+    ["son seul X vient de sa mère, saine : il ne peut pas porter D", true, "Oui : un fils reçoit son seul X de sa mère. Saine, elle est <i>X<sup>d</sup>X<sup>d</sup></i> : III₂ serait sain si D était sur X."],
+    ["il tient son X de son père, malade : <i>X<sup>D</sup></i>", false, "Tu as cru qu’un père donne un X à son fils. Un fils reçoit le Y de son père : son X ne peut venir que de sa mère.", "Qui donne le Y à un garçon ?"],
+    ["sa mère, saine, porte D sur un X : elle est conductrice", false, "Tu as appelé conductrice une femme saine sous dominance. Une mère qui porte D est malade : II₂, saine, n’a que des allèles d.", "Sous dominance, une femme qui porte D est-elle saine ?"]]) } },
 { cle: "y-lie", beat: 6, scene: "arbre", sujet: "un gène porté par Y",
-  set: AR({ fam: "Y", leg: 1, inc: ["II1", "II2", "II3", "II4"] }),
+  set: AR({ fam: "Y", leg: 1, ti: "Un père et ses enfants", inc: ["II1", "II2", "II3", "II4"] }),
   text: ["Supposons maintenant que l’allèle de la maladie soit porté par Y. I₁ est malade ; ses quatre enfants sont dessinés « ? ».", { t: "Quels enfants de I₁ seraient malades ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { inc: [] }, d: 800 }], apres: { html: "Une seule femme malade suffit donc à écarter Y : c’est la première ligne des corrigés." }, ...VF([
     ["tous ses fils, aucune de ses filles : seuls les fils reçoivent son Y", true, "Oui : le Y passe du père à tous ses fils, et à aucune fille. Un gène de Y ne touche jamais une femme."],
@@ -242,7 +242,7 @@ const STEPS = [
 
 /* ===== 7. retour à Victoria ===== */
 { cle: "retour-victoria", beat: 7, scene: "arbre", sujet: "une conductrice et un hémizygote",
-  set: AR({ fam: "victoria", leg: 1, cd: 1, lcd: 1, ti: "La famille de la reine Victoria", su: "carré : homme · cercle : femme · plein : malade · arbre simplifié" }),
+  set: AR({ fam: "victoria", leg: 1, cd: 2, lcd: 1, ti: "La famille de la reine Victoria", su: "carré : homme · cercle : femme · plein : malade · arbre simplifié" }),
   text: ["Victoria porte l’allèle h sans être malade ; Leopold le porte et l’est.", { t: "Pourquoi ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { gt: { Vic: xs("H", "h"), Ali: xs("H", "h"), Bea: xs("H", "h"), Leo: xs("h", "Y"), Alb: xs("H", "Y"), K1: xs("H", "Y"), K2: xs("H", "Y"), K3: xs("H", "Y") } }, d: 900 }],
     apres: { html: "<b>Les questions 1 et 2 sont résolues.</b> Une femme saine transmet la maladie parce qu’elle porte l’allèle sur l’un de ses deux X ; un fils la subit parce qu’il n’a qu’un X." }, ...VF([
@@ -282,9 +282,9 @@ const STEPS = [
     ["deux", "Il n’y en a pas deux seulement. La cellule qui a reçu les deux 21 donne deux gamètes n + 1 ; l’autre, vide, donne deux gamètes n − 1 : les quatre sont anormaux."],
     ["un seul", "Une erreur ne touche pas un seul gamète. À la division I, ce sont deux cellules entières qui sont anormales, donc les quatre gamètes."]]) } },
 { cle: "origine-t21", beat: 8, scene: "nd", sujet: "l’origine d’un chromosome en trop",
-  set: ND({ pr: "21", nd: 1, u: 6, cnt2: 1 }),
+  set: ND({ pr: "21", nd: 1, u: 0, cnt2: 0 }),
   text: ["Le plus souvent, les parents d’un enfant atteint de trisomie 21 n’ont eux-mêmes aucune anomalie chromosomique.", { t: "D’où vient le chromosome 21 en plus ?", fort: true }],
-  verifie: { reveal: [{ p: { fz: 1, fg: 0, fp: "1 exemplaire", fzf: "trois chromosomes 21" }, d: 900 }], ...VF([
+  verifie: { reveal: [{ p: { u: 6 }, d: 6000 }, { p: { cnt2: 1 }, d: 500 }, { p: { fz: 1, fg: 0, fp: "1 exemplaire", fzf: "trois chromosomes 21" }, d: 900 }], ...VF([
     ["d’une non-disjonction à la méiose d’un parent au caryotype normal", true, "Oui : un gamète n + 1 féconde avec un gamète normal, et l’œuf a trois chromosomes 21. Les parents, eux, ont un caryotype normal."],
     ["d’un allèle récessif reçu des deux parents, comme une maladie génique", false, "Tu as pris l’anomalie pour une maladie génique. Un allèle ne se compte pas au caryotype : ici, c’est un chromosome entier qui est en trop.", "Un caryotype compte-t-il des allèles ou des chromosomes ?"],
     ["de la fécondation, qui ajoute un chromosome 21 à l’œuf", false, "Tu as cru que la fécondation ajoute un chromosome. Elle réunit deux gamètes : l’un d’eux avait déjà un 21 de trop.", "D’où vient le gamète qui avait deux chromosomes 21 ?"]]) } },
@@ -296,15 +296,15 @@ const STEPS = [
     [`quatre : deux à ${etiqN(2)}, deux à ${etiqN(0)}`, false, "Tu as recopié la division I. Ici l’erreur n’a lieu que dans une cellule : l’autre donne deux gamètes normaux.", "L’autre cellule se divise-t-elle normalement ?"],
     [`deux : tous deux à ${etiqN(2)}`, false, "Tu as cru que les deux gamètes d’une même cellule ont tous deux un 21 en trop. Ce qui est en trop chez l’un manque chez l’autre.", "Les deux chromatides vont au même pôle : que reçoit l’autre pôle ?"]]) } },
 { cle: "nd-schema", beat: 8, scene: "nd", sujet: "le schéma d’une non-disjonction des X",
-  set: ND({ pr: "X X", nd: 1, u: 6, cnt2: 0, cur: 0 }), ctl: "etiq", need: () => S.eqN >= 4, needLabel: "Étiquette les quatre ovules",
-  text: ["Chez une mère, les deux X partent au même pôle à l’anaphase I.", { t: "Étiquette chaque ovule.", fort: true }] },
+  set: ND({ pr: "X X", nd: 1, u: 6, cnt2: 0, cur: 0 }), ctl: "etiq", need: () => S.eqN >= 4, needLabel: "Étiquette les quatre gamètes",
+  text: ["Chez une mère, les deux X partent au même pôle à l’anaphase I.", "Des quatre cellules issues de la méiose, une seule deviendra l’ovule : on étiquette les quatre gamètes possibles.", { t: "Étiquette chaque gamète.", fort: true }] },
 { cle: "turner", beat: 8, scene: "nd", sujet: "la formule d’un œuf à un seul X",
   set: ND({ pr: "X X", nd: 1, u: 6, cnt2: 0, etq: G1.map(etiqGamete) }),
-  text: [`Un ovule « ${etiqGamete(0)} », sans X, est fécondé par un spermatozoïde « ${etiqGamete(1)} ».`, { t: "Quelle est la formule de l’œuf, et le sexe de la personne ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { fz: 1, fg: G1.indexOf(0), fp: etiqGamete(1), fzf: OEUF_TURNER.formule, nom: "syndrome de Turner" }, d: 900 }], ...VF([
-    [`${OEUF_TURNER.formule} : une fille`, true, `Oui : ${OEUF_TURNER.A} autosomes et un seul X, soit ${OEUF_TURNER.total} chromosomes. C’est une fille atteinte du syndrome de Turner.`],
-    [`${OEUF_TURNER.formule} : un garçon`, false, "Tu as cru que le syndrome de Turner touche les garçons parce qu’il n’y a qu’un X. Il ne touche que des filles, à un seul X.", "Cherche un Y dans l’œuf : y en a-t-il un ?"],
-    [`${OEUF_TURNER_AUTRE.formule} : une fille`, false, `Tu as pris l’autre gamète de la non-disjonction pour celui qui féconde. L’ovule « ${etiqGamete(0)} » est celui qui féconde ; « ${etiqGamete(2)} » donnerait ${OEUF_TURNER_AUTRE.A}A + XXX.`, "Quel ovule féconde ici : celui qui porte XX, ou celui qui n’a pas de X ?"]]) } },
+  text: [`L’ovule est l’une des quatre cellules : ici « ${etiqGamete(0)} », sans X. Il est fécondé par un spermatozoïde « ${etiqGamete(1)} ».`, { t: "Quelle est la formule de l’œuf, et le sexe de la personne ?", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { fz: 1, fg: G1.indexOf(0), fp: etiqGamete(1), fzf: OEUF_TURNER.formuleS, nom: "syndrome de Turner" }, d: 900 }], ...VF([
+    [`${OEUF_TURNER.formuleH} : une fille`, true, `Oui : ${OEUF_TURNER.A} autosomes et un seul X, soit ${OEUF_TURNER.total} chromosomes. C’est une fille atteinte du syndrome de Turner.`],
+    [`${OEUF_TURNER.formuleH} : un garçon`, false, "Tu as cru que le syndrome de Turner touche les garçons parce qu’il n’y a qu’un X. Il ne touche que des filles, à un seul X.", "Cherche un Y dans l’œuf : y en a-t-il un ?"],
+    [`${OEUF_TURNER_AUTRE.formuleH} : une fille`, false, `Tu as pris l’autre gamète de la non-disjonction pour celui qui féconde. L’ovule « ${etiqGamete(0)} » est celui qui féconde ; « ${etiqGamete(2)} » donnerait ${OEUF_TURNER_AUTRE.A}A + XXX.`, "Quel ovule féconde ici : celui qui porte XX, ou celui qui n’a pas de X ?"]]) } },
 { cle: "gene-ou-chromosome", beat: 8, scene: "caryotype", sujet: "un caryotype ne voit pas une substitution",
   set: KA({ vide: 1, tri: 1, sx: "XX", num: 1, tit: "Un caryotype à venir" }),
   text: ["Rappel : la drépanocytose est due à la substitution d’un seul nucléotide dans un gène. On réalise le caryotype d’une personne atteinte.", { t: "Que va-t-on voir ?", fort: true }],
@@ -314,7 +314,7 @@ const STEPS = [
     ["un chromosome raccourci : le gène a muté à cet endroit", false, "Tu as cru qu’une mutation se voit au microscope. Un seul nucléotide est bien trop petit pour changer l’aspect d’un chromosome.", "Un nucléotide est-il visible sur un chromosome entier ?"]]) } },
 { cle: "translocation", beat: 8, scene: "caryotype", sujet: "une translocation équilibrée",
   set: KA({ tri: 1, sx: "XX", num: 1, trl: 0, tit: "Le caryotype d’une personne" }),
-  text: ["Une [[translocation]] : deux chromosomes non homologues échangent un segment, sans perte de matière.", { t: "Une personne qui porte une telle translocation…", fort: true }],
+  text: ["Une [[translocation]] : deux chromosomes non homologues échangent un segment.", { t: "Une personne qui porte une telle translocation…", fort: true }],
   verifie: { reveal: [{ p: { trl: 1 }, d: 900 }, { p: { cnt: 1 }, d: 400 }], apres: { html: "Ses gamètes peuvent, en revanche, être déséquilibrés." }, ...VF([
     ["est en général saine : tous ses gènes sont présents", true, `Oui : aucun gène n’est perdu, la personne est en général saine. Ses chromosomes ont changé de structure, pas de nombre : ${caryo("XX").total} chromosomes.`],
     ["est malade : ses chromosomes sont anormaux", false, "Tu as cru qu’une translocation se voit toujours dans le phénotype. Sans perte de gène, la personne est en général saine, même si son caryotype est modifié.", "Tous les gènes sont-ils présents, ou en manque-t-il ?"],
@@ -332,9 +332,9 @@ const STEPS = [
   set: KA({ tri: 0, sx: "XY", tit: "Les chromosomes d’un fœtus", src: "cellules fœtales, prélevées par amniocentèse" }),
   text: ["Le programme demande d’exprimer son opinion sur le diagnostic prénatal, à partir de données.", { t: "Quelle réponse est construite comme il faut ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "<b>Trois temps :</b> une position, une donnée du document qui l’appuie, une limite. La leçon ne prend aucune position à ta place." }, ...VF([
-    ["une position, appuyée sur une donnée du document, puis une limite", true, "Oui : on prend position, on l’appuie sur une donnée du document, puis on donne une limite ou une réserve."],
-    ["la définition et les techniques du diagnostic, sans position", false, "Tu as récité le cours. Une opinion demande une position : définir et décrire les techniques ne répond pas à la consigne.", "La consigne demande-t-elle de définir, ou de se positionner ?"],
-    ["une position nette, qui dit simplement ce qu’on pense", false, "Tu as donné un avis sans données. L’opinion doit s’appuyer sur le document : une position nette seule ne suffit pas.", "Sur quoi la consigne demande-t-elle de s’appuyer ?"]]) } },
+    ["« Je suis favorable au diagnostic prénatal : le caryotype du fœtus révèle une anomalie du nombre de chromosomes, comme la trisomie 21. Mais il ne la soigne pas : la décision reste celle des parents. »", true, "Oui : une position, une donnée du document (le caryotype du fœtus), puis une limite (le diagnostic ne soigne pas)."],
+    ["« Le diagnostic prénatal est un ensemble de techniques, dont l’amniocentèse, qui prélèvent des cellules du fœtus pour en faire le caryotype. »", false, "Tu as récité le cours. Une opinion demande une position : définir et décrire les techniques ne répond pas à la consigne.", "La consigne demande-t-elle de définir, ou de se positionner ?"],
+    ["« Je suis favorable au diagnostic prénatal : savoir est toujours préférable, et chacun a le droit de connaître l’avenir de son enfant. »", false, "Tu as donné un avis sans données. L’opinion doit s’appuyer sur le document : une position nette seule ne suffit pas.", "Sur quoi la consigne demande-t-elle de s’appuyer ?"]]) } },
 
 /* ===== 10. au bac ===== */
 { cle: "bac-doc", beat: 10, scene: "arbre", sujet: "le premier geste devant un arbre",
@@ -381,7 +381,7 @@ const STEPS = [
     ["II₅ B//b · II₆ B//b", false, "Tu as pris un individu sain pour un hétérozygote. II₆ est saine, et le sujet la dit homozygote : b//b.", "II₆ est saine, et B est l’allèle de la maladie : porte-t-elle B ?"]]) } },
 { cle: "bac-p1-qcm", beat: 10, scene: "arbre", sujet: "un QCM sur l’hérédité liée à l’X dominante",
   set: AR({ fam: null, ti: "Partie I : restitution des connaissances", su: "SVT, 2020, session de rattrapage" }),
-  text: ["SVT, 2020, session de rattrapage, Partie I, II, donnée 2 (0,5 pt). « Dans le cas d’une maladie héréditaire liée à un allèle dominant porté par le chromosome X : » a. le père atteint est hétérozygote ; b. une femme saine donne naissance à un garçon malade ; c. un père atteint donne naissance à une fille saine ; d. un père atteint donne naissance à une fille malade.", { t: "Copier le couple (2, …) : ton couple ?", fort: true }],
+  text: ["SVT, 2020, session de rattrapage, Partie I, II, donnée 2 (0,5 pt). « Dans le cas d’une maladie héréditaire liée à un allèle dominant porté par le chromosome X : » a. le père atteint de la maladie est hétérozygote ; b. une femme saine donne naissance à un garçon malade ; c. un père atteint de la maladie donne naissance à une fille saine ; d. un père atteint de la maladie donne naissance à une fille malade.", { t: "Copier le couple (2, …) : ton couple ?", fort: true }],
   pari: { label: LB("Ton couple ?"), apres: { html: "Le corrigé : « (2,d) » (0,5 pt)." }, ...VF([
     ["(2, d)", true, "Oui : un père atteint donne son <i>X<sup>D</sup></i> à toutes ses filles, qui sont malades."],
     ["(2, b)", false, "Tu as raisonné comme pour un allèle récessif. Sous dominance, une femme qui porte l’allèle est malade : une femme saine ne le porte pas.", "Sous dominance, une femme saine peut-elle porter l’allèle ?"],
@@ -410,16 +410,16 @@ const BEATS = [
 /* ---------- les mots ---------- */
 const mots = {
   "arbre-genealogique": { t: "arbre généalogique", d: "Un schéma qui représente les membres d’une famille sur plusieurs générations : un carré pour un homme, un cercle pour une femme, un symbole plein pour une personne malade. Il montre qui est malade, pas les génotypes." },
-  conductrice: { t: "conductrice", d: "Une femme qui porte l’allèle d’une maladie liée à l’X sans être malade, parce que son second X porte l’allèle normal. Elle peut le transmettre à ses enfants." },
+  conductrice: { t: "conductrice", d: "Une femme qui porte l’allèle d’une maladie liée à l’X sans être malade. Elle peut le transmettre à ses enfants." },
   hemizygote: { t: "hémizygote", d: "Un individu qui n’a qu’un exemplaire d’un gène, comme un homme pour un gène porté par l’X : le Y ne porte pas ce gène. L’allèle qu’il porte s’exprime toujours." },
-  hemophilie: { t: "hémophilie", d: "Une maladie héréditaire : le sang coagule mal. L’allèle responsable est récessif et porté par le chromosome X." },
+  hemophilie: { t: "hémophilie", d: "Une maladie héréditaire : le sang coagule mal." },
   consanguinite: { t: "consanguinité", d: "L’union de deux personnes qui ont un ancêtre commun, par exemple deux cousins germains. Elle ne crée pas d’allèle : elle rapproche deux copies d’un même allèle." },
   heterozygote: { t: "hétérozygote", d: "Un individu qui porte deux allèles différents d’un gène, comme D//d. Pour un allèle dominant, il en montre le caractère." },
   homozygote: { t: "homozygote", d: "Un individu qui porte deux fois le même allèle d’un gène, comme N//N ou n//n. Il ne produit qu’un type de gamète pour ce gène." },
   gonosome: { t: "gonosome", d: `Un chromosome sexuel : X ou Y. Une femme a deux X, un homme un X et un Y. Les ${AUTO} autres paires de l’espèce humaine sont des autosomes.` },
   trisomie: { t: "trisomie", d: "La présence de trois exemplaires d’un chromosome au lieu de deux. Dans la trisomie 21, ce sont trois chromosomes 21." },
   "non-disjonction": { t: "non-disjonction", d: "Une erreur de la méiose : deux chromosomes homologues (division I) ou deux chromatides sœurs (division II) partent au même pôle. Elle donne des gamètes n + 1 et n − 1." },
-  translocation: { t: "translocation", d: "Un échange de segments entre deux chromosomes non homologues. Quand elle est équilibrée, elle ne change ni le nombre de chromosomes ni la quantité de gènes." },
+  translocation: { t: "translocation", d: "Un échange de segments entre deux chromosomes non homologues." },
   "diagnostic-prenatal": { t: "diagnostic prénatal", d: "Un ensemble de techniques qui examinent un fœtus avant la naissance, par exemple pour repérer une anomalie chromosomique." },
   amniocentese: { t: "amniocentèse", d: "Un prélèvement de liquide amniotique, qui contient des cellules du fœtus : on les cultive pour faire son caryotype." },
 };
@@ -480,7 +480,7 @@ const CTL = {
       sc.onCell = (i) => { if (ctx.etape() && ctx.etape().cle === "echiquier-x") remplir(i); };
       sync(null);
     } },
-  // etiq : l'élève étiquette les quatre ovules, un par un ; une erreur grise l'étiquette et fait clignoter l'ovule
+  // etiq : l'élève étiquette les quatre gamètes possibles, un par un ; une erreur grise l'étiquette et fait clignoter la cellule
   etiq: { html: () => `<div class="ctl" id="eqz">${ETQ.map((t, j) => `<button type="button" class="ctl-btn" data-eq="${j}">${t}</button>`).join("")}</div><p class="ctl-note" id="eqfb" aria-live="polite"></p>`,
     init() {
       const sc = scenes.nd, vrai = G1.map(etiqGamete);
@@ -488,7 +488,7 @@ const CTL = {
         const cur = S.eqN;
         sc.p.etq = S.eq.map((x) => x || ""); sc.p.cur = cur < 4 ? cur : -1; sc.render();
         root.querySelectorAll("[data-eq]").forEach((b) => { const j = +b.dataset.eq; b.disabled = cur >= 4 || S.eqBan[cur].includes(j); });
-        $("#eqfb").innerHTML = ty(msg || (cur >= 4 ? "Les quatre ovules sont étiquetés : deux reçoivent les deux X, deux n’en reçoivent aucun." : `Ovule ${cur + 1} sur 4 : choisis son étiquette.`));
+        $("#eqfb").innerHTML = ty(msg || (cur >= 4 ? "Les quatre gamètes sont étiquetés : deux reçoivent les deux X, deux n’en reçoivent aucun." : `Gamète ${cur + 1} sur 4 : choisis son étiquette.`));
       };
       root.querySelectorAll("[data-eq]").forEach((b) => b.addEventListener("click", () => {
         const cur = S.eqN, j = +b.dataset.eq;
@@ -497,7 +497,7 @@ const CTL = {
         else {
           S.eqBan[cur].push(j); sc.p.flash = cur; sc.render();
           clearTimeout(minuteur); minuteur = setTimeout(() => { sc.p.flash = -1; sc.render(); }, 900);
-          sync(`Compte les chromosomes X dessinés dans l’ovule ${cur + 1}.`);
+          sync(`Compte les chromosomes X dessinés dans le gamète ${cur + 1}.`);
         }
         ctx.majNav();
       }));

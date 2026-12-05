@@ -81,16 +81,16 @@ export const FAM = {
       P("Leo", "M", 1, 1, ["Alb", "Vic"], "Leopold"), P("Ali", "F", 0, 1, ["Alb", "Vic"], "Alice"), P("Bea", "F", 0, 1, ["Alb", "Vic"], "Béatrice")],
     unions: [["Alb", "Vic"]],
     rows: [["Alb", "Vic"], ["K1", "K2", "K3", "Leo", "Ali", "Bea"]],
-    porteuses: ["Ali", "Bea"],
+    porteuses: ["Ali", "Bea"], porteuses2: ["Vic"],
     q: {},
   },
   // Garrod : des cousins germains (union consanguine) et leur enfant attendu
   garrod: {
-    pers: [P("GP1", "M", 0, 0), P("GP2", "F", 0, 0),
-      P("II1", "F", 0, 1, ["GP1", "GP2"]), P("II2", "M", 0, 1), P("II3", "M", 0, 1, ["GP1", "GP2"]), P("II4", "F", 0, 1),
+    pers: [P("I1", "M", 0, 0), P("I2", "F", 0, 0),
+      P("II1", "F", 0, 1, ["I1", "I2"]), P("II2", "M", 0, 1), P("II3", "M", 0, 1, ["I1", "I2"]), P("II4", "F", 0, 1),
       P("III1", "M", 0, 2, ["II2", "II1"]), P("III2", "F", 0, 2, ["II3", "II4"]), P("E1", "M", 0, 3, ["III1", "III2"])],
-    unions: [["GP1", "GP2"], ["II2", "II1"], ["II3", "II4"], ["III1", "III2", true]],
-    rows: [["GP1", "GP2"], ["II2", "II1", "II3", "II4"], ["III1", "III2"], ["E1"]],
+    unions: [["I1", "I2"], ["II2", "II1"], ["II3", "II4"], ["III1", "III2", true]],
+    rows: [["I1", "I2"], ["II2", "II1", "II3", "II4"], ["III1", "III2"], ["E1"]],
     q: { E1: [0, 99] },
   },
   // la famille B (dominant) : on donne II3 hétérozygote et II2 homozygote
@@ -105,11 +105,11 @@ export const FAM = {
   },
   // la famille C (dominant, test du chromosome) : un père malade et sa fille saine, une mère saine et son fils malade
   C: {
-    pers: [P("I1", "F", 1, 0), P("I2", "M", 0, 0),
-      P("II1", "M", 1, 1, ["I2", "I1"]), P("II2", "F", 0, 1),
+    pers: [P("I1", "M", 0, 0), P("I2", "F", 1, 0),
+      P("II1", "M", 1, 1, ["I1", "I2"]), P("II2", "F", 0, 1),
       P("III1", "F", 0, 2, ["II1", "II2"]), P("III2", "M", 1, 2, ["II1", "II2"])],
-    unions: [["I2", "I1"], ["II1", "II2"]],
-    rows: [["I2", "I1"], ["II1", "II2"], ["III1", "III2"]],
+    unions: [["I1", "I2"], ["II1", "II2"]],
+    rows: [["I1", "I2"], ["II1", "II2"], ["III1", "III2"]],
     q: {},
   },
   // la famille Y : seul le père est connu ; ses enfants sont dessinés « ? » (phénotype caché)
@@ -374,7 +374,7 @@ export function grilleX(mere, pere, dom, rec) {
   const cells = [];
   mere.forEach((m, ri) => pere.forEach((f, ci) => {
     if (f === "Y") { cells.push({ ri, ci, sx: "M", a: [m], y: true, geno: xs(m, "Y"), genoH: xh(m, "Y"), phe: `[${m}]`, ill: m === rec, cond: false }); return; }
-    const a = [m, f].sort((x, y) => (x === dom ? -1 : y === dom ? -1 : 0));
+    const a = [m, f].sort((x, y) => (x === dom ? (y === dom ? 0 : -1) : y === dom ? 1 : 0));
     const ill = a[0] === rec;
     cells.push({ ri, ci, sx: "F", a, y: false, geno: xs(...a), genoH: xh(...a), phe: `[${ill ? rec : dom}]`, ill, cond: a[0] !== a[1] });
   }));
@@ -410,14 +410,16 @@ export const sexeDe = (sx) => (sx.includes("Y") ? "homme" : "femme");
  * cellule de gauche seulement.
  */
 export const gametesNd = (nd) => (nd === 1 ? [2, 2, 0, 0] : nd === 2 ? [2, 0, 1, 1] : [1, 1, 1, 1]);
-export const etiqN = (c) => (c === 2 ? "n + 1" : c === 0 ? "n − 1" : "n");
+export const etiqN = (c) => (c === 2 ? "n\u00A0+\u00A01" : c === 0 ? "n\u00A0−\u00A01" : "n");
 export const exemplaires = (c) => (c === 0 ? "aucun exemplaire" : c === 1 ? "1 exemplaire" : `${c} exemplaires`);
 /** l'étiquette d'un gamète de la paire gonosomique de la mère : « 22A + XX », « 22A + X », « 22A » */
 export const etiqGamete = (c) => `22A${c ? " + " + "X".repeat(c) : ""}`;
 /** l'œuf d'un gamète de la mère (c exemplaires de X) et d'un gamète du père (« X » ou « Y ») */
 export function oeufX(c, pere) {
   const sx = "X".repeat(c) + pere, A = 44;
-  return { A, sx, total: A + sx.length, formule: `2n = ${A + sx.length} = ${A}A + ${sx}` };
+  const t = A + sx.length;
+  // formule : texte brut ; formuleH : pour une option (HTML) ; formuleS : pour une scène (2*n* : italique)
+  return { A, sx, total: t, formule: `2n = ${t} = ${A}A + ${sx}`, formuleH: `2<i>n</i> = ${t} = ${A}A + ${sx}`, formuleS: `2*n* = ${t} = ${A}A + ${sx}` };
 }
 /** l'œuf quand c'est la paire 21 : le gamète porte c exemplaires, le partenaire en porte un */
 export const oeuf21 = (c) => ({ n21: c + 1, total: 46 + (c - 1) });

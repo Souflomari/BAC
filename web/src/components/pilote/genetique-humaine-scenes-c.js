@@ -76,10 +76,11 @@ export function scenesC(ctx, O, FIN) {
   const ln = (parent, k, w, a) => E("line", { class: k, "stroke-width": w, "stroke-linecap": "round", ...(a || {}) }, parent);
   const setL = (el, x1, y1, x2, y2) => { el.setAttribute("x1", f1(x1)); el.setAttribute("y1", f1(y1)); el.setAttribute("x2", f1(x2)); el.setAttribute("y2", f1(y2)); };
   // un petit chromosome vertical (le dessin de la fécondation)
+  // un seul bâtonnet : à la fécondation, un gamète porte des chromosomes à UNE chromatide, comme les cellules de la méiose juste au-dessus
   const mini = (parent, k, L = 40) => {
     const g = E("g", {}, parent);
-    [-4.5, 4.5].forEach((d) => ln(g, k, 6, { x1: d, y1: -L, x2: d, y2: L }));
-    E("circle", { cx: 0, cy: 0, r: 5, class: `s-bg ${k}`, "stroke-width": 2 }, g);
+    g.__l = ln(g, k, 7, { x1: 0, y1: -L, x2: 0, y2: L });
+    g.__c = E("circle", { cx: 0, cy: 0, r: 6, class: `s-bg ${k}`, "stroke-width": 2 }, g);
     return g;
   };
 
@@ -110,7 +111,7 @@ export function scenesC(ctx, O, FIN) {
       this.zc = [190, 450, 790].map((x, i) => {
         const gg = E("g", {}, this.Z);
         E("circle", { cx: x, cy: 340, r: 100, class: "s-bg k-ink", "stroke-width": 3 }, gg);
-        const rods = [0, 1, 2].map((j) => { const r = mini(gg, j === 0 ? "k-a" : "k-ink"); return r; });
+        const rods = [0, 1, 2].map(() => mini(gg, "k-ink"));
         const nomT = fx(gg, x, 206, "", "t-lab2 s-ink", "middle", 22), sousT = fx(gg, x, 482, "", "t-lab2 s-ink", "middle", 24);
         return { gg, rods, nomT, sousT, x };
       });
@@ -121,7 +122,7 @@ export function scenesC(ctx, O, FIN) {
     },
     render() {
       const p = this.p, u = clamp(p.u, 0, 6), nd = Math.round(p.nd), dz = 1 - clamp(p.fz, 0, 1);      // dz : ce que le panneau de la fécondation recouvre s'efface avec lui
-      this.ti.set("La méiose : une seule paire dessinée", SOUS(u));
+      this.ti.set("La méiose : une seule paire dessinée", p.fz > 0.5 ? "Fécondation : gamète + gamète = œuf" : SOUS(u));
       /* les cellules : une, deux (cytocinèse de la division I), quatre (division II) */
       const s1 = lisse(clamp((u - 2.65) / 0.35, 0, 1)), s2 = lisse(clamp((u - 5.35) / 0.65, 0, 1));
       const x1A = lerp(110, 96, s1), Rx1 = lerp(890, 512, s1), Rx2 = lerp(890, 904, s1);
@@ -178,13 +179,15 @@ export function scenesC(ctx, O, FIN) {
       show(this.Z, fz); this.Z.style.pointerEvents = fz > 0.5 ? "auto" : "none";
       if (fz > 0) {
         const c = C[clamp(Math.round(p.fg), 0, 3)], X = p.pr !== "21";
-        const rodsDe = [c, 1, c + 1];
+        // la couleur d'un bâtonnet suit son origine : les homologues du gamète de la mère (accent, encre), le chromosome du gamète du père (accent) ; l'œuf les réunit
+        const kM = Array.from({ length: c }, (_, j) => (j === 0 ? "k-a" : "k-ink")), kP = ["k-a"];
+        const cols = [kM, kP, [...kM, ...kP]], rodsDe = cols.map((x) => x.length);
         const noms = [`gamète ${etiqN(c)}`, "gamète normal", "œuf"];
         const sous = [X ? etiqGamete(c) : `${c} exemplaire${c > 1 ? "s" : ""}`, p.fp || "", p.fzf || ""];
         this.zc.forEach((z, i) => {
           setFx(z.nomT, noms[i]); setFx(z.sousT, sous[i]);
           const n = rodsDe[i], dx = n === 1 ? [0] : n === 2 ? [-22, 22] : n === 3 ? [-34, 0, 34] : [];
-          z.rods.forEach((r, j) => { r.setAttribute("transform", `translate(${f1(z.x + (dx[j] || 0))} 340)`); show(r, j < n ? 1 : 0); });
+          z.rods.forEach((r, j) => { r.setAttribute("transform", `translate(${f1(z.x + (dx[j] || 0))} 340)`); show(r, j < n ? 1 : 0); const k = cols[i][j] || "k-ink"; r.__l.setAttribute("class", k); r.__c.setAttribute("class", `s-bg ${k}`); });
         });
         setFx(this.zNom, p.nom || ""); show(this.zNom, p.nom ? 1 : 0);
       }

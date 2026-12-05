@@ -67,7 +67,7 @@ export function scenesA(ctx, O) {
     },
     posLegende(avec) {
       // la largeur d'un texte de légende : 10,6 unités par caractère à 20 de corps ; au téléphone, le noyau relève les textes à 11 px réels (28 unités)
-      const cw = PETIT.matches ? 14.8 : 10.6, S = 22, gap = 26, n = avec ? 5 : 4;
+      const cw = PETIT.matches ? 16.2 : 10.6, S = 22, gap = PETIT.matches ? 40 : 26, n = avec ? 5 : 4;
       const w = this.legItems.map((o) => S + 10 + o.it[2].length * cw);
       const rows = [[]]; let cur = 0;
       this.legItems.slice(0, n).forEach((o, i) => { if (cur && cur + gap + w[i] > 900) { rows.push([]); cur = 0; } rows[rows.length - 1].push(i); cur += (cur ? gap : 0) + w[i]; });
@@ -85,9 +85,12 @@ export function scenesA(ctx, O) {
       const fam = key ? FAM[key] : null;
       this.fam = fam;
       if (!fam) return;
-      const D = disposer(fam, { gauche: 100, haut: this.src ? 200 : 175, bas: this.src ? 470 : 465 }), S = D.S, h = S / 2;
+      // au téléphone, les textes sont relevés à 11 px réels : l'étiquette descend, l'arbre prend plus de hauteur
+      const tel = PETIT.matches;
+      const D = disposer(fam, { gauche: 100, haut: this.src ? (tel ? 190 : 200) : (tel ? 170 : 175), bas: this.src ? (tel ? 500 : 470) : (tel ? 490 : 465) }), S = D.S, h = S / 2;
+      this.tel = tel;
       // la barre de fratrie passe sous le numéro et le génotype, jamais à travers
-      const yb = (y) => y + Math.min(h + 62, D.dy - h - 14);
+      const yb = (y) => y + Math.min(h + (tel ? 74 : 62), D.dy - h - (tel ? 14 : 10));
       this.D = D;
       // les numéros de génération
       this.gl = fam.rows.map((_, gi) => {
@@ -119,9 +122,12 @@ export function scenesA(ctx, O) {
         o.unk = E("g", {}, g);
         E("polygon", { points: `0,${-h * 1.12} ${h * 1.12},0 0,${h * 1.12} ${-h * 1.12},0`, class: "k-dim s-bg", "stroke-width": 3, "stroke-dasharray": "7 5" }, o.unk);
         fx(o.unk, 0, S * 0.18, "?", "t-lab2 s-ink", "middle", S * 0.55);
-        o.lab = fx(g, 0, h + 22, pe.nom || lab(pe.id), "t-lab s-ink", "middle", 19);
-        o.hl = E("line", { x1: -Math.max(16, (pe.nom || lab(pe.id)).length * 5.2), y1: h + 31, x2: Math.max(16, (pe.nom || lab(pe.id)).length * 5.2), y2: h + 31, class: "k-a", "stroke-width": 5, "stroke-linecap": "round" }, g);
-        o.gt = fx(g, 0, h + 52, "", "t-lab s-a", "middle", 19);
+        // le numéro : en indice au bureau (III₄), en chiffres de pleine taille au téléphone (III4), où l'indice ferait 4 px
+        const nomL = pe.nom || (tel ? pe.id : lab(pe.id));
+        o.lab = fx(g, 0, h + (tel ? 30 : 22), nomL, "t-lab s-ink", "middle", 19);
+        const lw = Math.max(16, nomL.length * (tel ? 7 : 5.2)), yh = h + (tel ? 38 : 31);
+        o.hl = E("line", { x1: -lw, y1: yh, x2: lw, y2: yh, class: "k-a", "stroke-width": tel ? 4 : 5, "stroke-linecap": "round" }, g);
+        o.gt = fx(g, 0, h + (tel ? 62 : 52), "", "t-lab s-a", "middle", 19);
         o.gt.style.fontWeight = 700;
         o.gtS = "";
         [o.sym, o.unk, o.lab, o.gt, o.hl].forEach((el) => (el.style.transition = trans("opacity .3s ease")));
@@ -129,19 +135,19 @@ export function scenesA(ctx, O) {
       });
       // les cadres de la fenêtre : trois au plus
       for (let i = 0; i < 3; i++) {
-        const r = E("rect", { x: -(S + 26) / 2, y: -(h + 11), width: S + 26, height: S + 45, rx: 12, class: "k-a nofill", "stroke-width": 4 }, this.W);
+        const r = E("rect", { x: -(S + 26) / 2, y: -(h + 11), width: S + 26, height: S + (tel ? 58 : 45), rx: 12, class: "k-a nofill", "stroke-width": 4 }, this.W);
         r.style.opacity = 0; r.style.transition = "none"; r.__vu = false;
         this.rings.push(r);
       }
     },
     render() {
       const p = this.p;
-      const cle = `${p.fam}|${p.src ? 1 : 0}`;
+      const cle = `${p.fam}|${p.src ? 1 : 0}|${PETIT.matches ? 1 : 0}`;
       if (cle !== this._fam) { this._fam = cle; this.src = !!p.src; this.buildFam(p.fam); this._gt = {}; }
       this.ti.set(p.ti, p.su);
       setFx(this.srcT, p.src ? (p.nb ? `${p.src} · ${p.nb}` : p.src) : ""); setFx(this.nbT, "");
       setFx(this.capT, p.wcap || "");
-      this.capT.style.opacity = p.wcap && p.win && p.win.length ? 1 : 0;
+      this.capT.style.opacity = p.wcap ? 1 : 0;
       const legOn = p.leg && p.fam ? 1 : 0;
       this.L.style.opacity = legOn; this.posLegende(!!p.lcd);
       const fam = this.fam;
@@ -158,7 +164,7 @@ export function scenesA(ctx, O) {
         o.shape.setAttribute("class", `k-ink ${pe.ill && !cache ? "s-ink" : "s-bg"}`);
         o.shape.setAttribute("stroke-dasharray", inc ? "7 5" : "none");
         o.qm.style.opacity = inc ? 1 : 0;
-        o.dot.style.opacity = p.cd && fam.porteuses && fam.porteuses.includes(pe.id) ? 1 : 0;
+        o.dot.style.opacity = (p.cd >= 1 && fam.porteuses && fam.porteuses.includes(pe.id)) || (p.cd >= 2 && fam.porteuses2 && fam.porteuses2.includes(pe.id)) ? 1 : 0;
         o.lab.style.opacity = vis && !inconnu ? 1 : 0;
         o.hl.style.opacity = vis && (p.hl || []).includes(pe.id) ? 1 : 0;
         // le génotype : un par un, 250 ms entre deux
@@ -168,7 +174,8 @@ export function scenesA(ctx, O) {
           if (s) { setFx(o.gt, s); o.gt.style.transitionDelay = RM.matches ? "0ms" : `${nouveaux.length * 250}ms`; nouveaux.push(pe.id); o.gt.style.opacity = vis ? 1 : 0; }
           else { o.gt.style.transitionDelay = "0ms"; o.gt.style.opacity = 0; }
         }
-        if (!s) o.gt.style.opacity = 0;
+        // l'opacité se recalcule à chaque rendu : un génotype posé pendant que sa génération est encore cachée apparaît avec elle
+        o.gt.style.opacity = s && vis ? 1 : 0;
         o.vis = vis;
       });
       // les traits
