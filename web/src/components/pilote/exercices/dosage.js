@@ -32,9 +32,9 @@ function tire(f, ok) {
 }
 
 const sci = (x, c = 2) => sciTex(x, c);
-/** Écriture scientifique avec le moins de chiffres significatifs qui tiennent dans la moitié de la tolérance : la valeur corrigée est toujours acceptée. */
+/** Écriture scientifique avec le moins de chiffres significatifs qui tiennent dans la tolérance : la valeur corrigée est toujours acceptée. */
 const sciT = (x, tol = 0.02) => {
-  for (let c = 2; c < 5; c++) if (Math.abs(Number(x.toPrecision(c)) - x) <= Math.abs(x) * tol * 0.5) return sci(x, c);
+  for (let c = 2; c < 5; c++) if (Math.abs(Number(x.toPrecision(c)) - x) <= Math.abs(x) * tol) return sci(x, c);
   return sci(x, 5);
 };
 const dec3 = (x) => frTex(x, Math.max(0, 2 - Math.floor(Math.log10(x)))); // trois chiffres significatifs, écriture décimale
@@ -333,7 +333,7 @@ export const EXERCICES = [
         const nB = T.CB * VB * 1e-3;
         const nAH = (T.CA * T.VA - T.CB * VB) * 1e-3;
         const n0 = T.CA * T.VA * 1e-3;
-        const tol = { rel: 0.02 };
+        const tol = { rel: 0.05 };
         return {
           enonce: `<p>On dose $V_A = ${frTex(T.VA, 1)}\\ \\text{mL}$ de solution ${T.a.de} ($C_A = ${sci(T.CA, 2)}\\ \\text{mol·L}^{-1}$) par la soude ($C_B = ${sci(T.CB, 2)}\\ \\text{mol·L}^{-1}$, $V_E = ${frTex(T.VE, 1)}\\ \\text{mL}$). On a versé $V_B = ${frTex(VB, 1)}\\ \\text{mL}$.</p>`,
           questions: [
@@ -376,7 +376,7 @@ export const EXERCICES = [
       }
       const VB = Number((T.VE + DV_APRES).toFixed(1));
       const nHO = (T.CB * (VB - T.VE)) * 1e-3;
-      const tol = { rel: 0.02 };
+      const tol = { rel: 0.05 };
       return {
         enonce: `<p>Dans le dosage de ${T.a.nom} par la soude ($C_B = ${sci(T.CB, 2)}\\ \\text{mol·L}^{-1}$, $V_E = ${frTex(T.VE, 1)}\\ \\text{mL}$), on a versé $V_B = ${frTex(VB, 1)}\\ \\text{mL}$.</p>`,
         questions: [
@@ -613,7 +613,7 @@ export const EXERCICES = [
     erreurs: ["facteur de dilution oublié ou inversé", "prise d’essai confondue avec le volume total", "égalité stricte exigée", "formule de la concentration massique inversée", "valeurs jugées égales sans écart relatif"],
     gen(h) {
       const cas = h.int(0, 2);
-      const tol = { rel: 0.02 };
+      const tol = { rel: 0.05 };
       if (cas === 0) {
         const a = h.pick([ACIDES[3], ACIDES[4], ACIDES[5]]);
         const dil = h.pick([10, 100]);
@@ -674,11 +674,11 @@ export const EXERCICES = [
             ]),
           },
           {
-            type: "qcm", q: `Compare ta valeur à l’étiquette ($${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$). Que conclure ?`,
+            type: "qcm", q: `Compare $C_0\\,M$ à l’étiquette ($${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$). Que conclure ?`,
             options: h.melange([
-              { t: `L’étiquette est vérifiée : l’écart relatif avec ta valeur n’est que de $${frTex(S25.ecartRel, 2)}\\ \\%$`, ok: true },
-              { t: "L’étiquette est vérifiée : ta valeur est égale à celle de l’étiquette", fb: `Les deux valeurs ne sont pas égales : on conclut d’après l’écart relatif, ici $${frTex(S25.ecartRel, 2)}\\ \\%$.`, erreur: "valeurs jugées égales sans écart relatif" },
-              { t: "L’étiquette n’est pas vérifiée : ta valeur est différente de celle de l’étiquette", fb: `En chimie expérimentale, un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ confirme l’indication.`, erreur: "égalité stricte exigée" },
+              { t: `L’étiquette est vérifiée : écart relatif $\\approx ${frTex(S25.ecartRel, 2)}\\ \\%$, faible`, ok: true },
+              { t: `L’étiquette est vérifiée : $${frTex(S25.Cm, 0)} = ${frTex(S25.etiq, 0)}$`, fb: `Les deux valeurs ne sont pas égales : on conclut d’après l’écart relatif, ici $${frTex(S25.ecartRel, 2)}\\ \\%$.`, erreur: "valeurs jugées égales sans écart relatif" },
+              { t: `L’étiquette n’est pas vérifiée : $${frTex(S25.Cm, 0)} \\neq ${frTex(S25.etiq, 0)}$`, fb: `En chimie expérimentale, un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ confirme l’indication.`, erreur: "égalité stricte exigée" },
             ]),
           },
         ],
@@ -698,7 +698,7 @@ export const EXERCICES = [
       const T = tirageDosage(h);
       const xmax = T.CA * T.VA * 1e-3;
       const Ceq = xmax / ((T.VA + T.VE) * 1e-3);
-      const tol = { rel: 0.02 };
+      const tol = { rel: 0.05 };
       return {
         enonce: `<p>On dose $V_A = ${frTex(T.VA, 1)}\\ \\text{mL}$ d’une solution ${T.a.de} ($C_A = ${sci(T.CA, 2)}\\ \\text{mol·L}^{-1}$) par la soude ($C_B = ${sci(T.CB, 2)}\\ \\text{mol·L}^{-1}$). L’équivalence est atteinte pour $V_{BE} = ${frTex(T.VE, 1)}\\ \\text{mL}$.</p>`,
         questions: [{

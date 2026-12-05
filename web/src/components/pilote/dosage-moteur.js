@@ -64,7 +64,7 @@ return monterLecon(root, (ctx) => {
   const indH18 = `${fr(IND.helianthine18.min, 0)}–${fr(IND.helianthine18.max, 1)}`;
   const virHel = `${fr(VIR_LECON.hel[0], 1)} à ${fr(VIR_LECON.hel[1], 1)} mL`;
   const virRm = `${fr(VIR_LECON.rm[0], 1)} à ${fr(VIR_LECON.rm[1], 1)} mL`;
-  const retV = fr(RET_V.V, 1), retCa = sciH(RET_V.CA, 1), retInv = sciH(RET_V.fauxInv, 1);
+  const retV = fr(RET_V.V, 1);
   // sujets
   const s18Va = fr(S18.VA, 0), s18Cb = sciH(S18.CB, 0), s18Ve = fr(S18.VE, 1), s18Ve2 = fr(S18.VE2, 1), s18Phe = fr(S18.pHE, 1);
   const s18Ca = sciH(S18.CA, 1), s18Inv = sciH(S18.fauxInv, 1), s18Pka = fr(S18.pKA, 1);
@@ -77,7 +77,7 @@ return monterLecon(root, (ctx) => {
   const s24Ve = fr(S24.VBE, 1), s24Ve2 = fr(S24.VBE / 2, 1), s24FxDer = fr(S24.vFauxDer, 1), s24Ca = sciH(S24.CA, 1), s24Inv = sciH(S24.fauxInv, 1);
   const s24m = fr(S24.mRest, 2), s24FxP = fr(S24.fauxPrise, 3), s24Ann = fr(S24.mAnnonce, 2);
   const s24B = S24.bareme.map((b) => fr(b, b % 0.5 === 0 ? 1 : 2));
-  const s25Dil = fr(S25.dil, 0), s25Ca = sciH(S25.CA, 1), s25C0 = fr(S25.C0, 2), s25C0H = sciH(S25.C0, 1), s25FxD = sciH(S25.fauxDilDiv, 1);
+  const s25Dil = fr(S25.dil, 0), s25Ca = sciH(S25.CA, 1), s25C0 = fr(S25.C0, 2);
   const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 0), s25DivM = dec3(S25.fauxDivM), s25MsurC = dec3(S25.M / S25.C0), s25CmD = dec3(S25.Cm), s25Ecart = fr(S25.ecartRel, 2);
   const s25Va = fr(S25.VA, 1), s25Ve = fr(S25.VBE, 1), s25Xm = sciH(S25.xmax, 1), s25Ceq = sciH(S25.Ceq, 1);
   const s25FxVa = sciH(S25.fauxVA, 1), s25FxVb = sciH(S25.fauxVBE, 1);
@@ -249,7 +249,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["τ ≈ 1", true, `Oui : n(HO⁻) restant est ${totRap} fois plus petit que x_max, donc x_f ≈ x_max et τ ≈ 1.`],
           [`τ ≈ ${totFx}`, false, "Tu as appliqué 10^(−pH)/C_A, la formule de l’acide dans l’eau. Ici on suit le réactif limitant HO⁻.", "Quel réactif est limitant ici : CH₃COOH ou HO⁻ ?"],
-          ["τ ≈ 0,5", false, "Tu as pris x_max = C_A·V_A, comme si l’acide était limitant. Avant l’équivalence, c’est HO⁻ : x_max = C_B·V_B, et n(HO⁻) restant est négligeable, donc τ ≈ 1.", `Quel réactif est limitant à ${totV} mL ?`],
+          ["τ ≈ 0,5", false, "Tu as pris x_max = C_A·V_A, comme si l’acide était limitant. Avant l’équivalence, c’est HO⁻ : x_max = C_B·V_B, et n(HO⁻) restant est négligeable, donc τ ≈ 1.", "x_max se calcule avec quelle quantité : C_A·V_A ou C_B·V_B ?"],
         ]),
         apres: { html: "<p><b>Totale : c’est ce qui permet au volume versé de compter l’acide.</b></p>" },
       } },
@@ -517,9 +517,9 @@ return monterLecon(root, (ctx) => {
       text: [`Sujet 2025, question 1-3 (${s25B13} pt) : une solution commerciale (S_0) a été diluée ${s25Dil} fois pour donner (S_A), de concentration C_A = ${s25Ca} mol·L⁻¹.`, "Que vaut la concentration C_0 de (S_0) ?"],
       verifie: {
         ...VF([
-          [`${s25C0H} mol·L⁻¹`, true, `Oui : diluer divise la concentration par ${s25Dil}, donc C_0 = ${s25Dil} × C_A = ${s25C0} mol·L⁻¹.`],
-          [`${s25FxD} mol·L⁻¹`, false, `Tu as divisé au lieu de multiplier. La solution mère (S_0) est ${s25Dil} fois plus concentrée que (S_A).`, "La solution mère (S_0) est-elle plus ou moins concentrée que la solution diluée (S_A) ?"],
-          [`${s25Ca} mol·L⁻¹`, false, "Tu as gardé la concentration diluée C_A. Remonte le facteur de dilution.", "Par combien a-t-on dilué (S_0) pour obtenir (S_A) ?"],
+          [`${dec3(S25.C0)} mol·L⁻¹`, true, `Oui : diluer divise la concentration par ${s25Dil}, donc C_0 = ${s25Dil} × C_A = ${s25C0} mol·L⁻¹.`],
+          [`${dec3(S25.fauxDilDiv)} mol·L⁻¹`, false, `Tu as divisé au lieu de multiplier. La solution mère (S_0) est ${s25Dil} fois plus concentrée que (S_A).`, "La solution mère (S_0) est-elle plus ou moins concentrée que la solution diluée (S_A) ?"],
+          [`${dec3(S25.CA)} mol·L⁻¹`, false, "Tu as gardé la concentration diluée C_A. Remonte le facteur de dilution.", "Par combien a-t-on dilué (S_0) pour obtenir (S_A) ?"],
         ]),
       } },
     { cle: "masse", beat: 7, scene: "dosage", set: DO({ jeu: "chaine", cas: "s22", ch: "flacon" }), sujet: "masse dissoute dans un litre de S_0",
@@ -579,9 +579,9 @@ return monterLecon(root, (ctx) => {
       ],
       verifie: {
         ...VF([
-          [`${retCa} mol·L⁻¹`, true, `Oui : C_A = C_B·V_E / V_A = ${cbS} × ${retV} / ${vaS} = ${retCa} mol·L⁻¹.`],
-          [`${caS} mol·L⁻¹`, false, "Tu as gardé l’ancienne concentration. Même acide ne veut pas dire même concentration : le volume V_E a changé.", "Si V_E change à V_A et C_B fixés, C_A reste-t-elle la même ?"],
-          [`${retInv} mol·L⁻¹`, false, "Tu as inversé V_E et V_A. Isole C_A : C_A = C_B·V_E / V_A.", "Dans C_A·V_A = C_B·V_E, par quel volume divise-t-on ?"],
+          [`${dec2(RET_V.CA)} mol·L⁻¹`, true, `Oui : C_A = C_B·V_E / V_A = ${cbS} × ${retV} / ${vaS} = ${dec2(RET_V.CA)} mol·L⁻¹.`],
+          [`${caD} mol·L⁻¹`, false, "Tu as gardé l’ancienne concentration. Même acide ne veut pas dire même concentration : le volume V_E a changé.", "Si V_E change à V_A et C_B fixés, C_A reste-t-elle la même ?"],
+          [`${dec2(RET_V.fauxInv)} mol·L⁻¹`, false, "Tu as inversé V_E et V_A. Isole C_A : C_A = C_B·V_E / V_A.", "Dans C_A·V_A = C_B·V_E, par quel volume divise-t-on ?"],
         ]),
       } },
 
