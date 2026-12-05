@@ -234,7 +234,7 @@ const STEPS=[
   text:[`τ = ${fr(LIM.tau,2)}.`,'La transformation est…'],
   verifie:{...VF([
     [`limitée : τ < 1, même à ${fr(LIM.tau*100,0)} %`,true,`Oui : ${fr(LIM.tau*100,0)} % de l’acide a réagi, mais τ < 1 : la transformation s’arrête avant la fin.`],
-    [`totale : ${fr(LIM.tau*100,0)} %, c’est presque tout`,false,'Tu as pris « presque tout » pour « tout ». Totale veut dire τ = 1, pas τ proche de 1.','Que vaut τ pour une transformation totale ?'],
+    [`totale : ${fr(LIM.tau*100,0)} %, c’est presque tout`,false,`Tu as pris « presque tout » pour « tout ». Totale veut dire τ = 1. Ici τ = ${fr(LIM.tau,2)} est loin de 1 : limitée. On ne dit « pratiquement totale » que pour τ tout près de 1, vers 0,99.`,'Que vaut τ pour une transformation totale ?'],
     ['impossible : limitée veut dire presque rien',false,'Tu as lu « limitée » comme « il ne se passe presque rien ». Limitée veut dire « s’arrête avant la fin », quelle que soit la part qui a réagi.','Limitée parle-t-elle de la part qui a réagi, ou de l’arrêt avant la fin ?']]),
     reveal:[{p:{tau:1},d:700}],
     apres:{html:'<p>[[limitee|Transformation limitée (non totale)]] : x_f < x_max, τ < 1. Transformation totale : τ = 1.</p>'}}},
@@ -473,7 +473,7 @@ const mots={
   phcalc:{t:'une valeur calculée',d:'Dans la leçon, les pH sont calculés par le programme à partir d’une donnée de l’acide (son pK<sub>A</sub>, que le chapitre suivant enseigne). Ce ne sont pas des mesures faites au laboratoire. Au bac, la valeur du pH est donnée.'},
   acide:{t:'acide (Brønsted)',d:'Une espèce capable de céder un proton H⁺. Exemples : CH₃COOH, H₃O⁺, NH₄⁺.'},
   base:{t:'base (Brønsted)',d:'Une espèce capable de capter un proton H⁺. Elle n’a pas à contenir d’ion HO⁻. Exemples : CH₃COO⁻, NH₃, H₂O.'},
-  couple:{t:'couple acide/base',d:'Un acide et la base qu’il devient en cédant un proton, écrits acide/base : AH/A⁻. Leur demi-équation : AH = A⁻ + H⁺. Elle n’est pas une équation de réaction : un proton ne reste pas seul.'},
+  couple:{t:'couple acide/base',d:'Un acide et la base qu’il devient en cédant un proton, écrits acide/base : AH/A⁻. Leur demi-équation : AH = A⁻ + H⁺ (on écrit aussi AH ⇄ A⁻ + H⁺). Elle n’est pas une équation de réaction : un proton ne reste pas seul.'},
   baseconj:{t:'base conjuguée',d:'La base d’un couple : ce qui reste d’un acide quand il a cédé son proton. A⁻ est la base conjuguée de AH.'},
   oxonium:{t:'ion oxonium',d:'L’ion H₃O⁺ : une molécule d’eau qui a capté un proton. Son couple est H₃O⁺/H₂O.'},
   ampholyte:{t:'ampholyte',d:'Une espèce à la fois acide et base. L’eau est acide dans le couple H₂O/HO⁻, base dans le couple H₃O⁺/H₂O.'},

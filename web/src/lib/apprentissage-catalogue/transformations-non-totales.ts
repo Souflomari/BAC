@@ -150,6 +150,7 @@ export const TRANSFORMATIONS_NON_TOTALES: CatalogueLecon = {
       capacites: ["pc-pc 2.2.1.6", "pc-sm 2.2.1.6"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "sens fixe": "tnt.sens-fixe",
+        "demi-équation": "tnt.demi-equation",
         "équilibre figé": "tnt.equilibre-fige",
         "⇄ = lente": "tnt.double-fleche-lente",
         "⇄ donc τ loin de 1": "tnt.double-fleche-loin",
