@@ -549,7 +549,7 @@ export const EXERCICES = [
       const grandK = T.K >= 1e3;
       const petitK = T.K < 1;
       return {
-        enonce: `<p>On écrit la réaction entre ${T.c1.nom} ($\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) et la base $${m(T.c2.A)}$ du couple $${m(T.c2.AH)}/${m(T.c2.A)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) : $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
+        enonce: `<p>On écrit la réaction entre ${T.c1.nom} ($\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) et la base $${m(T.c2.A)}$ du couple $${m(T.c2.AH)}$ / $${m(T.c2.A)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) : $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer K = K_A1 / K_A2 = 10^(pK_A2 − pK_A1)",
