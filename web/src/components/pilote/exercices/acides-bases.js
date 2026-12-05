@@ -27,6 +27,8 @@ const CAPAB = (...ids) =>
     const svtCh = ch === "2" ? "4" : "5";
     return [`pc-pc ${id}`, `pc-sm ${id}`, `pc-svt 2.2.${svtCh}.${r}`];
   });
+/** Une formule en plusieurs lignes alignées à gauche : chaque ligne tient dans la largeur d’un téléphone. */
+const LG = (...lignes) => "\\begin{aligned}" + lignes.map((x) => "&" + x).join("\\\\") + "\\end{aligned}";
 const CAPAB_PCSM = (...ids) => ids.flatMap((id) => [`pc-pc ${id}`, `pc-sm ${id}`]);
 
 function pieges(rep, tol, liste) {
@@ -136,7 +138,7 @@ export const EXERCICES = [
       const cas = h.int(0, 3);
       if (cas === 0) {
         const a = h.pick(ACIDES);
-        const eq = `$${m(aq(a.AH))} + ${m("H_2O_{(l)}")} \\rightleftarrows ${m(aq(a.A))} + ${m("H_3O^+_{(aq)}")}$`;
+        const eq = `$${m(aq(a.AH))} + ${m("H_2O_{(l)}")}$ $\\rightleftarrows$ $${m(aq(a.A))} + ${m("H_3O^+_{(aq)}")}$`;
         return {
           enonce: `<p>On considère la réaction de ${a.nom} avec l’eau, d’équation ${eq}.</p>`,
           questions: [{
@@ -174,8 +176,8 @@ export const EXERCICES = [
       }
       if (cas === 2) {
         const pile = h.int(0, 1) === 0
-          ? { eq: "3\\,\\mathrm{Ag^+_{(aq)} + Cr_{(s)} \\rightleftarrows 3\\,Ag_{(s)} + Cr^{3+}_{(aq)}}", ionR: "Ag^+", ionP: "Cr^{3+}", k: 3 }
-          : { eq: "2\\,\\mathrm{Ag^+_{(aq)} + Cu_{(s)} \\rightleftarrows 2\\,Ag_{(s)} + Cu^{2+}_{(aq)}}", ionR: "Ag^+", ionP: "Cu^{2+}", k: 2 };
+          ? { eq: "3\\,\\mathrm{Ag^+_{(aq)} + Cr_{(s)}}$ $\\rightleftarrows$ $3\\,\\mathrm{Ag_{(s)} + Cr^{3+}_{(aq)}}", ionR: "Ag^+", ionP: "Cr^{3+}", k: 3 }
+          : { eq: "2\\,\\mathrm{Ag^+_{(aq)} + Cu_{(s)}}$ $\\rightleftarrows$ $2\\,\\mathrm{Ag_{(s)} + Cu^{2+}_{(aq)}}", ionR: "Ag^+", ionP: "Cu^{2+}", k: 2 };
         return {
           enonce: `<p>On considère la transformation électrochimique d’équation $${pile.eq}$.</p>`,
           questions: [{
@@ -195,7 +197,7 @@ export const EXERCICES = [
       }
       const b = BASES[0];
       return {
-        enonce: `<p>On dissout de ${b.nom} dans l’eau : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
+        enonce: `<p>On dissout de ${b.nom} dans l’eau : $\\mathrm{NH_{3(aq)} + H_2O_{(l)}}$ $\\rightleftarrows$ $\\mathrm{NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
         questions: [{
           type: "qcm", sujet: "Q_r de la réaction d’une base avec l’eau",
           q: "Quelle est l’expression littérale de $Q_r$ ?",
@@ -271,7 +273,7 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `Q_{r,\\text{éq}} = \\dfrac{(10^{-${frTex(T.pH2, 2)}})^2}{${num(T.C2, 2)} - 10^{-${frTex(T.pH2, 2)}}} \\approx ${sci(T.qr2, 3)}`, r: "Aux arrondis près, les deux flacons ont la même constante $K$." },
+          { tex: LG(`Q_{r,\\text{éq}} = \\dfrac{(10^{-${frTex(T.pH2, 2)}})^2}{${num(T.C2, 2)} - 10^{-${frTex(T.pH2, 2)}}}`, `\\approx ${sci(T.qr2, 3)}`), r: "Aux arrondis près, les deux flacons ont la même constante $K$." },
           { t: `$K$ ne dépend que de l’équation et de la température ; $\\tau$ dépend de $K$ et de l’état initial. Lors d’une dilution $\\times ${T.f}$, $Q_r$ chute à $K/${T.f}$ puis remonte jusqu’à $K$.` },
         ],
       };
@@ -347,7 +349,7 @@ export const EXERCICES = [
             },
         ],
         correction: [
-          { tex: `2\\,\\mathrm{H_2O_{(l)} \\rightleftarrows H_3O^+_{(aq)} + HO^-_{(aq)}}\\quad;\\quad K_e = [\\mathrm{H_3O^+}][\\mathrm{HO^-}] = ${KE_TEX}`, r: `À $${T25}$, la frontière de neutralité est $\\mathrm{pH} = \\tfrac{1}{2}\\,\\mathrm{p}K_e = ${PH7_TEX}$.` },
+          { tex: LG("2\\,\\mathrm{H_2O_{(l)} \\rightleftarrows H_3O^+_{(aq)} + HO^-_{(aq)}}", `K_e = [\\mathrm{H_3O^+}][\\mathrm{HO^-}] = ${KE_TEX}`), r: `À $${T25}$, la frontière de neutralité est $\\mathrm{pH} = \\tfrac{1}{2}\\,\\mathrm{p}K_e = ${PH7_TEX}$.` },
           { tex: `\\mathrm{pH} = \\mathrm{p}K_e + \\log[\\mathrm{HO^-}] \\approx ${frTex(T.pH, 2)}`, r: "Lien direct entre le pH et la concentration en ions hydroxyde." },
         ],
       };
@@ -373,7 +375,7 @@ export const EXERCICES = [
       }, (t) => t.tau >= 0.04 && t.tau <= 0.5 && Math.abs(t.pH - t.pka) >= 0.35);
       const tolKa = { rel: 0.015 }, tolPka = { abs: 0.05 };
       return {
-        enonce: `<p>On prépare une solution aqueuse ${T.a.de} ($${m(T.a.AH)}/${m(T.a.A)}$) de concentration apportée $C = ${num(T.C, 2)}\\ \\text{mol·L}^{-1}$. À l’équilibre, son pH vaut $${frTex(T.pH, 2)}$.</p>`,
+        enonce: `<p>On prépare une solution aqueuse ${T.a.de} ($${m(T.a.AH)}$ / $${m(T.a.A)}$) de concentration apportée $C = ${num(T.C, 2)}\\ \\text{mol·L}^{-1}$. À l’équilibre, son pH vaut $${frTex(T.pH, 2)}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer K_A = [H₃O⁺]²_éq / (C − [H₃O⁺]_éq)",
@@ -397,7 +399,7 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `K_A = \\dfrac{[\\mathrm{H_3O^+}]_{\\text{éq}}^2}{C - [\\mathrm{H_3O^+}]_{\\text{éq}}} = \\dfrac{(10^{-${frTex(T.pH, 2)}})^2}{${num(T.C, 2)} - 10^{-${frTex(T.pH, 2)}}} \\approx ${sci(T.ka, 3)}`, r: "Expression littérale issue du tableau d’avancement, puis application numérique." },
+          { tex: LG("K_A = \\dfrac{[\\mathrm{H_3O^+}]_{\\text{éq}}^2}{C - [\\mathrm{H_3O^+}]_{\\text{éq}}}", `= \\dfrac{(10^{-${frTex(T.pH, 2)}})^2}{${num(T.C, 2)} - 10^{-${frTex(T.pH, 2)}}}`, `\\approx ${sci(T.ka, 3)}`), r: "Expression littérale issue du tableau d’avancement, puis application numérique." },
           { tex: `\\mathrm{p}K_A = -\\log K_A \\approx ${frTex(T.pka, 2)}`, r: "Définition du $\\mathrm{p}K_A$." },
         ],
       };
@@ -455,7 +457,7 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `K_A = \\dfrac{[\\mathrm{A^-}][\\mathrm{H_3O^+}]}{[\\mathrm{AH}]} = \\dfrac{(C\\tau)^2}{C(1 - \\tau)} = \\dfrac{C\\,\\tau^2}{1 - \\tau} \\approx ${sci(T.ka, 3)}`, r: "Avec $[\\mathrm{H_3O^+}]_{\\text{éq}} = [\\mathrm{A^-}]_{\\text{éq}} = C\\tau$ et $[\\mathrm{AH}]_{\\text{éq}} = C(1 - \\tau)$." },
+          { tex: LG("K_A = \\dfrac{[\\mathrm{A^-}][\\mathrm{H_3O^+}]}{[\\mathrm{AH}]} = \\dfrac{(C\\tau)^2}{C(1 - \\tau)}", `= \\dfrac{C\\,\\tau^2}{1 - \\tau} \\approx ${sci(T.ka, 3)}`), r: "Avec $[\\mathrm{H_3O^+}]_{\\text{éq}} = [\\mathrm{A^-}]_{\\text{éq}} = C\\tau$ et $[\\mathrm{AH}]_{\\text{éq}} = C(1 - \\tau)$." },
           { tex: `\\mathrm{p}K_A = -\\log K_A \\approx ${frTex(T.pka, 2)}`, r: "Application de $\\mathrm{p}K_A = -\\log K_A$." },
         ],
       };
@@ -505,7 +507,7 @@ export const EXERCICES = [
             ]),
           }],
           correction: [
-            { tex: `\\mathrm{p}K_{A1} = -\\log(${sci(ka1, 2)}) \\approx ${frTex(a1.pka, a1.decPka)} < \\mathrm{p}K_{A2}`, r: "On convertit dans la même grandeur avant de comparer : le plus petit $\\mathrm{p}K_A$ désigne l’acide le plus fort." },
+            { tex: LG(`\\mathrm{p}K_{A1} = -\\log(${sci(ka1, 2)})`, `\\approx ${frTex(a1.pka, a1.decPka)} < \\mathrm{p}K_{A2}`), r: "On convertit dans la même grandeur avant de comparer : le plus petit $\\mathrm{p}K_A$ désigne l’acide le plus fort." },
           ],
         };
       }
@@ -565,8 +567,8 @@ export const EXERCICES = [
               type: "qcm", sujet: "grand K et transformation quasi totale",
               q: "Pour des quantités initiales égales des deux réactifs, que dire de cette transformation ?",
               options: h.melange([
-                { t: `pratiquement totale : $\\tau \\approx ${frTex(T.tau, 2)}$ est très proche de $1$`, ok: true },
-                { t: `limitée à la moitié : la double flèche impose $\\tau = ${TAU_DEMI}$`, fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau$ se calcule avec $K$, ici $\\sqrt{K}/(1+\\sqrt{K})$ est proche de $1$.`, erreur: "⇄ donc τ = 0,50" },
+                { t: "pratiquement totale : $K$ est grand, donc $\\tau$ est très proche de son maximum", ok: true },
+                { t: "limitée à la moitié : la double flèche impose un partage égal des réactifs", fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau$ se calcule avec $K$, ici $\\sqrt{K}/(1+\\sqrt{K})$ est proche de $1$.`, erreur: "⇄ donc τ = 0,50" },
                 { t: "très limitée : un acide faible réagit peu avec une base faible", fb: "Valeur de $K$ ignorée : ici $K > 10^3$, la réaction entre l’acide et la base est quasi totale.", erreur: "acide faible et base faible : réaction jugée limitée" },
               ]),
             }
@@ -574,11 +576,11 @@ export const EXERCICES = [
               type: "qcm", sujet: "réaction limitée quand K n’est pas très grand",
               q: "Pour des quantités initiales égales des deux réactifs, que dire de cette transformation ?",
               options: h.melange([
-                { t: `limitée : à l’équilibre, $\\tau \\approx ${frTex(T.tau, 2)}$`, ok: true },
+                { t: "limitée : à l’équilibre, la transformation s’arrête avant l’épuisement des réactifs", ok: true },
                 { t: "totale : un acide et une base réagissent jusqu’à épuisement", fb: "Toute réaction acide-base supposée totale : seule une grande constante $K$ ($K > 10^4$) donne $\\tau \\approx 1$.", erreur: "toute réaction acide-base dite totale" },
                 petitK
                   ? { t: "nulle : comme $K < 1$, aucune molécule ne réagit", fb: "$K < 1$ lu comme absence de réaction : même avec $K < 1$, une fraction $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ réagit.", erreur: "K < 1 lu comme réaction nulle" }
-                  : { t: `partagée exactement en deux : $\\tau = ${TAU_DEMI}$ à cause de $\\rightleftarrows$`, fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ dépend de la valeur de $K$.`, erreur: "⇄ donc τ = 0,50" },
+                  : { t: "partagée exactement en deux : la double flèche impose un partage égal des réactifs", fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ dépend de la valeur de $K$.`, erreur: "⇄ donc τ = 0,50" },
               ]),
             },
         ],
@@ -642,7 +644,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `K = 10^{${frTex(T.c2.pka, T.c2.decPka)} - ${frTex(T.c1.pka, T.c1.decPka)}} \\approx ${num(T.K, 3)}`, r: "Rapport $K_{A1}/K_{A2}$." },
-          { tex: `2\\,\\mathrm{pH} = \\mathrm{p}K_{A1} + \\mathrm{p}K_{A2} \\implies \\mathrm{pH} = \\dfrac{${frTex(T.c1.pka, T.c1.decPka)} + ${frTex(T.c2.pka, T.c2.decPka)}}{2} = ${frTex(T.ph, 2)}`, r: "Car $C V_1 = C V_2$ rend les deux rapports inverses l’un de l’autre." },
+          { tex: LG("2\\,\\mathrm{pH} = \\mathrm{p}K_{A1} + \\mathrm{p}K_{A2}", `\\implies \\mathrm{pH} = \\dfrac{${frTex(T.c1.pka, T.c1.decPka)} + ${frTex(T.c2.pka, T.c2.decPka)}}{2} = ${frTex(T.ph, 2)}`), r: "Car $C V_1 = C V_2$ rend les deux rapports inverses l’un de l’autre." },
           { t: `À l’équilibre, la dilution divise par $${F_DIL}$ les quatre concentrations : $Q_r$ reste égal à $K$, donc $\\tau$ ne change pas.` },
         ],
       };
@@ -886,7 +888,7 @@ export const EXERCICES = [
             },
           ],
           correction: [
-            { tex: `Q_{r,\\text{éq}} = \\dfrac{(10^{-${frTex(T.pH, T.dec)}})^2}{${num(T.C, 2)} - 10^{-${frTex(T.pH, T.dec)}}} \\approx ${sci(qr, 3)}`, r: "Expression littérale puis application numérique." },
+            { tex: LG(`Q_{r,\\text{éq}} = \\dfrac{(10^{-${frTex(T.pH, T.dec)}})^2}{${num(T.C, 2)} - 10^{-${frTex(T.pH, T.dec)}}}`, `\\approx ${sci(qr, 3)}`), r: "Expression littérale puis application numérique." },
             { tex: `\\mathrm{p}K_A = -\\log Q_{r,\\text{éq}} \\approx ${frTex(pka, 2)}`, r: "Car $K_A = Q_{r,\\text{éq}}$ pour la réaction de l’acide avec l’eau." },
           ],
         };
@@ -902,7 +904,7 @@ export const EXERCICES = [
           }, (t) => hoDePh(t.pH) / t.Cb >= 0.02 && hoDePh(t.pH) / t.Cb <= 0.25);
         const ho = hoDePh(T.pH), tau = ho / T.Cb, qr = (ho * ho) / (T.Cb - ho), pka = -Math.log10(KE / qr);
         return {
-          enonce: `<p>Forme du sujet 2020, §2 : à $${T25}$ ($K_e = ${KE_TEX}$), une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)} \\rightleftarrows NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
+          enonce: `<p>Forme du sujet 2020, §2 : à $${T25}$ ($K_e = ${KE_TEX}$), une solution d’ammoniac $\\mathrm{NH_3}$ de concentration $C_b = ${num(T.Cb, 2)}\\ \\text{mol·L}^{-1}$ a un pH égal à $${frTex(T.pH, T.dec)}$. Équation : $\\mathrm{NH_{3(aq)} + H_2O_{(l)}}$ $\\rightleftarrows$ $\\mathrm{NH_4^+{}_{(aq)} + HO^-_{(aq)}}$.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer [HO⁻]_éq dans une solution d’ammoniac",
@@ -935,8 +937,8 @@ export const EXERCICES = [
             },
           ],
           correction: [
-            { tex: `[\\mathrm{HO^-}]_{\\text{éq}} = 10^{${frTex(T.pH, T.dec)} - ${PKE}} \\approx ${sci(ho, 3)}\\ \\text{mol·L}^{-1}\\quad;\\quad \\tau = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}}{C_b} \\approx ${sci(tau, 3)}`, r: "Questions 2.2 et 2.3." },
-            { tex: `Q_{r,\\text{éq}} \\approx ${sci(qr, 3)}\\implies K_A = \\dfrac{K_e}{Q_{r,\\text{éq}}} \\implies \\mathrm{p}K_A \\approx ${frTex(pka, 2)}`, r: "Questions 2.4 et 2.5." },
+            { tex: LG(`[\\mathrm{HO^-}]_{\\text{éq}} = 10^{${frTex(T.pH, T.dec)} - ${PKE}}`, `\\approx ${sci(ho, 3)}\\ \\text{mol·L}^{-1}`, `\\tau = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}}{C_b} \\approx ${sci(tau, 3)}`), r: "Questions 2.2 et 2.3." },
+            { tex: LG(`Q_{r,\\text{éq}} \\approx ${sci(qr, 3)}`, "\\implies K_A = \\dfrac{K_e}{Q_{r,\\text{éq}}}", `\\implies \\mathrm{p}K_A \\approx ${frTex(pka, 2)}`), r: "Questions 2.4 et 2.5." },
           ],
         };
       }
@@ -988,7 +990,7 @@ export const EXERCICES = [
             },
           ],
           correction: [
-            { tex: `Q_{r,\\text{éq}} = \\dfrac{C_a\\,\\tau^2}{1 - \\tau} \\approx ${sci(qr, 3)}\\implies \\mathrm{p}K_A = -\\log Q_{r,\\text{éq}} \\approx ${frTex(pka, 2)}`, r: `On reconnaît ${T.cible.nom}.` },
+            { tex: LG(`Q_{r,\\text{éq}} = \\dfrac{C_a\\,\\tau^2}{1 - \\tau} \\approx ${sci(qr, 3)}`, `\\implies \\mathrm{p}K_A = -\\log Q_{r,\\text{éq}} \\approx ${frTex(pka, 2)}`), r: `On reconnaît ${T.cible.nom}.` },
           ],
         };
       }
@@ -1059,7 +1061,7 @@ export const EXERCICES = [
             },
           ],
           correction: [
-            { tex: `K = \\dfrac{C\\,\\tau^2}{1 - \\tau} \\approx ${sci(qr, 3)}\\implies \\mathrm{p}K_A = -\\log K \\approx ${frTex(pka, 2)}`, r: "Constante d’acidité puis $\\mathrm{p}K_A$." },
+            { tex: LG(`K = \\dfrac{C\\,\\tau^2}{1 - \\tau} \\approx ${sci(qr, 3)}`, `\\implies \\mathrm{p}K_A = -\\log K \\approx ${frTex(pka, 2)}`), r: "Constante d’acidité puis $\\mathrm{p}K_A$." },
           ],
         };
       }
@@ -1067,7 +1069,7 @@ export const EXERCICES = [
       /* Forme 2012 : 1-2 et 1-3 */
       const K = C12.K, tau = C12.tau;
       return {
-        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’acide éthanoïque ($\\mathrm{p}K_{A1} = ${frTex(C12.pka1, 1)}$) et $n_2 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’ammoniac ($\\mathrm{p}K_{A2} = ${frTex(C12.pka2, 1)}$) : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)} \\rightleftarrows CH_3COO^-_{(aq)} + NH_4^+{}_{(aq)}}$.</p>`,
+        enonce: `<p>Forme du sujet 2012, 1ʳᵉ partie : on introduit $n_1 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’acide éthanoïque ($\\mathrm{p}K_{A1} = ${frTex(C12.pka1, 1)}$) et $n_2 = ${sci(C12.n, 1)}\\ \\text{mol}$ d’ammoniac ($\\mathrm{p}K_{A2} = ${frTex(C12.pka2, 1)}$) : $\\mathrm{CH_3COOH_{(aq)} + NH_{3(aq)}}$ $\\rightleftarrows$ $\\mathrm{CH_3COO^-_{(aq)} + NH_4^+{}_{(aq)}}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer Q_r,éq = 10^(pK_A2 − pK_A1) (sujet 2012)",
@@ -1090,7 +1092,7 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `Q_{r,\\text{éq}} = 10^{${frTex(C12.pka2, 1)} - ${frTex(C12.pka1, 1)}} \\approx ${sci(K, 3)}\\quad;\\quad \\tau = \\dfrac{\\sqrt{K}}{1 + \\sqrt{K}} \\approx ${frTex(tau, 3)}`, r: `$\\tau \\approx ${frTex(tau, 2)}$ : la transformation est pratiquement totale.` },
+          { tex: LG(`Q_{r,\\text{éq}} = 10^{${frTex(C12.pka2, 1)} - ${frTex(C12.pka1, 1)}} \\approx ${sci(K, 3)}`, `\\tau = \\dfrac{\\sqrt{K}}{1 + \\sqrt{K}} \\approx ${frTex(tau, 3)}`), r: `$\\tau \\approx ${frTex(tau, 2)}$ : la transformation est pratiquement totale.` },
         ],
       };
     },

@@ -64,8 +64,8 @@ export function scenesC(ctx, O) {
       this.solG = E("g", {}, g);
       this.solL = E("rect", { x: X(0), y: 188, width: X(PH_NEUTRE) - X(0), height: 52, rx: 4, class: "f-c k-line", "stroke-width": 1.5 }, this.solG);
       this.solR = E("rect", { x: X(PH_NEUTRE), y: 188, width: X(PH_AXE_MAX) - X(PH_NEUTRE), height: 52, rx: 4, class: "f-b k-line", "stroke-width": 1.5 }, this.solG);
-      lab(this.solG, X(PH_NEUTRE / 2), 222, "solution acide", "ab-l s-ink", "middle", 25);
-      lab(this.solG, X((PH_NEUTRE + PH_AXE_MAX) / 2), 222, "solution basique", "ab-l s-ink", "middle", 25);
+      this.solTA = lab(this.solG, X(PH_NEUTRE / 2), 222, "solution acide", "ab-l s-ink", "middle", 25);
+      this.solTB = lab(this.solG, X((PH_NEUTRE + PH_AXE_MAX) / 2), 222, "solution basique", "ab-l s-ink", "middle", 25);
 
       /* ----- Bande 2 : prédominance du couple ou zone de virage ----- */
       this.cpG = E("g", {}, g);
@@ -135,6 +135,25 @@ export function scenesC(ctx, O) {
       const YD = (pct) => DY0 - ((DY0 - DY1) * clamp(pct, 0, 100)) / 100;
       const distOn = p.dist > 0.02;
       const solOn = p.dsol > 0.02;
+
+      /* Les étiquettes des bandes et de la neutralité se placent dans l'intervalle libre autour de leur centre :
+         aucun pointillé (curseurs de pH, p*K*_{A}) ne les traverse ni ne les touche. */
+      const lignes = [p.pk1, p.pk2, p.ph, p.ph2].filter((v) => v >= 0).map(X).sort((a, b) => a - b);
+      const placer = (el, xc, larg, xa, xb) => {
+        const marge = 10;
+        let a = xa, b = xb;
+        for (const x of lignes) {
+          if (x <= xa || x >= xb) continue;
+          if (x <= xc) a = Math.max(a, x + marge); else if (b === xb) b = x - marge;
+        }
+        if (b - a < larg) { a = xa; b = xb; }
+        const c = clamp(xc, a + larg / 2, b - larg / 2);
+        el.setAttribute("text-anchor", "middle");
+        el.setAttribute("x", (b - a < larg ? xc : c).toFixed(1));
+      };
+      placer(this.solTA, X(PH_NEUTRE / 2), 180, X(0), X(PH_NEUTRE) - 6);
+      placer(this.solTB, X((PH_NEUTRE + PH_AXE_MAX) / 2), 205, X(PH_NEUTRE) + 6, X(PH_AXE_MAX));
+      placer(this.p7Txt, X(PH_NEUTRE), solOn ? 125 : 26, X(PH_AXE_MIN) - 40, X(PH_AXE_MAX) + 40);
 
       show(this.solG, p.dsol);
       show(this.p7G, p.p7);

@@ -636,7 +636,7 @@ export function monterPilote(root) {
         text: ["Sujet 2024, session normale, question 5-1 : isole le rapport [A⁻]_éq / [AH]_éq dans l’expression de K_A."],
         deriv: [
           { tex: tx`\dfrac{[\mathrm{A^-}]_{\text{éq}}}{[\mathrm{AH}]_{\text{éq}}}=\dfrac{K_A}{[\mathrm{H_3O^+}]_{\text{éq}}}`, alt: "[A⁻]_éq / [AH]_éq = K_A / [H₃O⁺]_éq", r: "on divise K_A = [A⁻]_éq [H₃O⁺]_éq / [AH]_éq par [H₃O⁺]_éq" },
-          { tex: tx`\log\!\left(\dfrac{[\mathrm{A^-}]_{\text{éq}}}{[\mathrm{AH}]_{\text{éq}}}\right)=\log K_A-\log[\mathrm{H_3O^+}]_{\text{éq}}`, alt: "log([A⁻]_éq / [AH]_éq) = log K_A − log[H₃O⁺]_éq", r: "logarithme d’un quotient" },
+          { tex: tx`\begin{aligned}&\log\!\left(\dfrac{[\mathrm{A^-}]_{\text{éq}}}{[\mathrm{AH}]_{\text{éq}}}\right)\\&=\log K_A-\log[\mathrm{H_3O^+}]_{\text{éq}}\end{aligned}`, alt: "log([A⁻]_éq / [AH]_éq) = log K_A − log[H₃O⁺]_éq", r: "logarithme d’un quotient" },
         ],
         pari: {
           label: "Comme pH = −log[H₃O⁺]_éq et pK_A = −log K_A, on obtient…",
@@ -758,7 +758,7 @@ export function monterPilote(root) {
         ],
         deriv: [
           { tex: tx`K=\dfrac{[\mathrm{CH_3COO^-}][\mathrm{NH_4^+}]}{[\mathrm{CH_3COOH}][\mathrm{NH_3}]}`, alt: "K = [CH₃COO⁻][NH₄⁺] / ([CH₃COOH][NH₃])", r: "expression de Q_r,éq associée à l’équation écrite" },
-          { tex: tx`K=\dfrac{[\mathrm{CH_3COO^-}][\mathrm{H_3O^+}]}{[\mathrm{CH_3COOH}]}\times\dfrac{[\mathrm{NH_4^+}]}{[\mathrm{NH_3}][\mathrm{H_3O^+}]}`, alt: "K = ([CH₃COO⁻][H₃O⁺]/[CH₃COOH]) × ([NH₄⁺]/([NH₃][H₃O⁺]))", r: "on multiplie en haut et en bas par [H₃O⁺]_éq pour faire apparaître les deux couples" },
+          { tex: tx`\begin{aligned}K&=\dfrac{[\mathrm{CH_3COO^-}][\mathrm{H_3O^+}]}{[\mathrm{CH_3COOH}]}\\&\quad\times\dfrac{[\mathrm{NH_4^+}]}{[\mathrm{NH_3}][\mathrm{H_3O^+}]}\end{aligned}`, alt: "K = ([CH₃COO⁻][H₃O⁺]/[CH₃COOH]) × ([NH₄⁺]/([NH₃][H₃O⁺]))", r: "on multiplie en haut et en bas par [H₃O⁺]_éq pour faire apparaître les deux couples" },
         ],
         pari: {
           label: "Donc K s’écrit…",

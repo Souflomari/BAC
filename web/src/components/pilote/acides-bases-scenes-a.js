@@ -61,9 +61,9 @@ export function scenesA(ctx, O) {
         class: "k-ink nofill", "stroke-width": 3.5, "stroke-linejoin": "round",
       }, gf);
       E("line", { x1: cx - 42, x2: cx + 42, y1: 236, y2: 236, class: "k-ink", "stroke-width": 2 }, gf);
-      const phRect = E("rect", { x: cx - 58, y: 334, width: 116, height: 50, rx: 8, class: "s-bg k-ink", "stroke-width": 2.2 }, gf);
-      lab(gf, cx - 46, 367, "pH", "ab-s s-c", "start", 22);
-      const phVal = lab(gf, cx + 48, 368, "", "ab-g s-ink", "end", 27);
+      const phRect = E("rect", { x: cx - 62, y: 334, width: 124, height: 50, rx: 8, class: "s-bg k-ink", "stroke-width": 2.2 }, gf);
+      lab(gf, cx - 53, 367, "pH", "ab-s s-c", "start", 22);
+      const phVal = lab(gf, cx + 54, 368, "", "ab-g s-ink", "end", 25);
 
       const barG = E("g", {}, gf);
       E("line", { x1: cx - 46, x2: cx + 46, y1: 536, y2: 536, class: "k-dim", "stroke-width": 2 }, barG);
@@ -78,7 +78,7 @@ export function scenesA(ctx, O) {
     lab(dlBadge, 276, 141, `dilué ×${fr(F_DIL, 0)}`, "ab-g s-a", "middle", 26);
 
     /* Graphe Q_r(tic) à droite */
-    const GX0 = 618, GX1 = 944, GY0 = 516, GY1 = 186, YMAX = QR_YMAX;
+    const GX0 = 650, GX1 = 944, GY0 = 516, GY1 = 186, YMAX = QR_YMAX;
     const Y = (q) => GY0 - ((GY0 - GY1) * clamp(q, 0, YMAX)) / YMAX;
     const gr = E("g", {}, root);
     E("line", { x1: GX0, y1: GY0, x2: GX1 + 12, y2: GY0, class: "k-dim", "stroke-width": 2.5 }, gr);
