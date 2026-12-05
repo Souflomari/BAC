@@ -549,7 +549,7 @@ export const EXERCICES = [
       const grandK = T.K >= 1e3;
       const petitK = T.K < 1;
       return {
-        enonce: `<p>On écrit la réaction entre ${T.c1.nom} ($\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) et la base $${m(T.c2.A)}$ du couple $${m(T.c2.AH)}/${m(T.c2.A)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) : $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))} \\rightleftarrows ${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
+        enonce: `<p>On écrit la réaction entre ${T.c1.nom} ($\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) et la base $${m(T.c2.A)}$ du couple $${m(T.c2.AH)}/${m(T.c2.A)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) : $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "calculer K = K_A1 / K_A2 = 10^(pK_A2 − pK_A1)",
@@ -610,7 +610,7 @@ export const EXERCICES = [
         return { c1, c2, K, Kinv, ph, diff, somme };
       }, (t) => Math.abs(t.c1.pka - t.c2.pka) >= 0.45 && Math.abs(t.ph - 7) >= 0.15 && distinctsVal([t.ph, t.diff, t.somme], 0.05, 0.2));
       return {
-        enonce: `<p>Forme du sujet 2023, §2 : on mélange un volume $V_1$ d’une solution contenant $${m(T.c1.AH)}$ ($\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) de concentration $C$ avec un volume $V_2 = V_1$ d’une solution contenant $${m(T.c2.A)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) de même concentration $C$. L’équation est $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))} \\rightleftarrows ${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
+        enonce: `<p>Forme du sujet 2023, §2 : on mélange un volume $V_1$ d’une solution contenant $${m(T.c1.AH)}$ ($\\mathrm{p}K_{A1} = ${frTex(T.c1.pka, T.c1.decPka)}$) de concentration $C$ avec un volume $V_2 = V_1$ d’une solution contenant $${m(T.c2.A)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.c2.pka, T.c2.decPka)}$) de même concentration $C$. L’équation est $${m(aq(T.c1.AH))} + ${m(aq(T.c2.A))}$ $\\rightleftarrows$ $${m(aq(T.c1.A))} + ${m(aq(T.c2.AH))}$.</p>`,
         questions: [
           {
             type: "nombre", sujet: "K = K_A1 / K_A2 entre deux couples",
@@ -675,7 +675,7 @@ export const EXERCICES = [
       const espOk = baseDom ? m(T.c.A) : m(T.c.AH);
       const espKo = baseDom ? m(T.c.AH) : m(T.c.A);
       return {
-        enonce: `<p>À $${T25}$, une solution aqueuse contenant le couple $${m(T.c.AH)}/${m(T.c.A)}$ ($\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$) a un pH égal à $${frTex(T.pH, 1)}$.</p>`,
+        enonce: `<p>À $${T25}$, une solution aqueuse contenant le couple $${m(T.c.AH)}$ / $${m(T.c.A)}$ ($\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$) a un pH égal à $${frTex(T.pH, 1)}$.</p>`,
         questions: [
           {
             type: "qcm", sujet: "juger la nature face à 7 et la prédominance face au pK_A",
@@ -710,7 +710,7 @@ export const EXERCICES = [
         ],
         correction: [
           { t: `À $${T25}$, $\\mathrm{pH} = ${frTex(T.pH, 1)}$ comparé à $${PH7_TEX}$ donne une solution ${natMot} ; comparé à $\\mathrm{p}K_A = ${frTex(T.c.pka, T.c.decPka)}$, il indique que $${espOk}$ prédomine.` },
-          { tex: `\\dfrac{[${m(T.c.A)}]_{\\text{éq}}}{[${m(T.c.AH)}]_{\\text{éq}}} = 10^{${frTex(T.pH, 1)} - ${frTex(T.c.pka, T.c.decPka)}} \\approx ${num(T.rap, 3)}`, r: "Et l’égalité des concentrations a lieu pour $\\mathrm{pH} = \\mathrm{p}K_A$." },
+          { tex: LG(`\\dfrac{[${m(T.c.A)}]_{\\text{éq}}}{[${m(T.c.AH)}]_{\\text{éq}}}`, `= 10^{${frTex(T.pH, 1)} - ${frTex(T.c.pka, T.c.decPka)}} \\approx ${num(T.rap, 3)}`), r: "Et l’égalité des concentrations a lieu pour $\\mathrm{pH} = \\mathrm{p}K_A$." },
         ],
       };
     },
@@ -1004,7 +1004,7 @@ export const EXERCICES = [
           }, (t) => Math.abs(t.p1 - t.p2) >= 0.45 && Math.abs((t.p1 + t.p2) / 2 - Math.abs(t.p1 - t.p2) / 2) >= 0.5);
         const K = kDeuxCouples(T.p1, T.p2), ph = (T.p1 + T.p2) / 2;
         return {
-          enonce: `<p>Forme du sujet 2023, §2 : on mélange des volumes égaux $V_1 = V_2$ de même concentration $C$ ${T.de1} ($\\mathrm{p}K_{A1} = ${frTex(T.p1, 2)}$) et d’ions $${m(T.A2)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.p2, 2)}$) : $${m(aq(T.AH1))} + ${m(aq(T.A2))} \\rightleftarrows ${m(aq(T.A1))} + ${m(aq(T.AH2))}$.</p>`,
+          enonce: `<p>Forme du sujet 2023, §2 : on mélange des volumes égaux $V_1 = V_2$ de même concentration $C$ ${T.de1} ($\\mathrm{p}K_{A1} = ${frTex(T.p1, 2)}$) et d’ions $${m(T.A2)}$ ($\\mathrm{p}K_{A2} = ${frTex(T.p2, 2)}$) : $${m(aq(T.AH1))} + ${m(aq(T.A2))}$ $\\rightleftarrows$ $${m(aq(T.A1))} + ${m(aq(T.AH2))}$.</p>`,
           questions: [
             {
               type: "nombre", sujet: "calculer Q_r,éq = K_A1 / K_A2 (sujet 2023)",

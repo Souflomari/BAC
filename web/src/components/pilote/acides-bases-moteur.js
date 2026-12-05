@@ -484,7 +484,7 @@ export function monterPilote(root) {
         text: ["La constante d’équilibre associée à l’autoprotolyse de l’eau se nomme le [[produit-ionique|produit ionique de l’eau]], noté K_e."],
         deriv: [
           { tex: tx`K_e=[\mathrm{H_3O^+}][\mathrm{HO^-}]`, alt: "K_e = [H₃O⁺][HO⁻]", r: "Q_r,éq de 2 H₂O(l) ⇄ H₃O⁺(aq) + HO⁻(aq) : l’eau solvant n’y figure pas" },
-          { tex: tx`K_e=${TS(KE,1)},\quad \mathrm{p}K_e=-\log K_e=${pkeS}`, alt: `K_e = ${keS} ; pK_e = −log K_e = ${pkeS}`, r: `valeurs usuelles données à ${t25} °C dans les sujets` },
+          { tex: tx`\begin{aligned}K_e&=${TS(KE,1)}\\\mathrm{p}K_e&=-\log K_e=${pkeS}\end{aligned}`, alt: `K_e = ${keS} ; pK_e = −log K_e = ${pkeS}`, r: `valeurs usuelles données à ${t25} °C dans les sujets` },
           { tex: tx`[\mathrm{H_3O^+}]=[\mathrm{HO^-}]`, alt: "[H₃O⁺] = [HO⁻]", r: "définition d’une solution neutre, à toute température" },
         ],
         pari: {
@@ -530,7 +530,7 @@ export function monterPilote(root) {
             [`${hoFx2}`, false, `Signe de log[HO⁻] perdu : pH = ${pkeS} + log[HO⁻], et log(${hoV}) vaut −${hoFx1}, donc ${pkeS} − ${hoFx1} = ${hoRep}.`, `log(${hoV}) est-il positif ou négatif ?`],
           ]),
           reveal: [{ p: { ph: HO_PH.rep }, d: 800 }],
-          apres: { tex: [[tx`[\mathrm{H_3O^+}]=\dfrac{K_e}{[\mathrm{HO^-}]}\implies \mathrm{pH}=\mathrm{p}K_e+\log[\mathrm{HO^-}]`, "[H₃O⁺] = K_e / [HO⁻] ⇒ pH = pK_e + log[HO⁻]"]] },
+          apres: { tex: [[tx`\begin{aligned}[\mathrm{H_3O^+}]&=\dfrac{K_e}{[\mathrm{HO^-}]}\\\implies \mathrm{pH}&=\mathrm{p}K_e+\log[\mathrm{HO^-}]\end{aligned}`, "[H₃O⁺] = K_e / [HO⁻] ⇒ pH = pK_e + log[HO⁻]"]] },
         },
       },
 
@@ -932,7 +932,7 @@ export function monterPilote(root) {
           { tex: tx`Q_{r,\text{éq}}=\dfrac{[\mathrm{C_2H_5COO^-}]_{\text{éq}}[\mathrm{H_3O^+}]_{\text{éq}}}{[\mathrm{C_2H_5COOH}]_{\text{éq}}}`, alt: "Q_r,éq = [C₂H₅COO⁻]_éq [H₃O⁺]_éq / [C₂H₅COOH]_éq", r: "je pars de l’équation 1.1 : produits sur réactifs, sans l’eau solvant", p: { n: 1 } },
           { tex: tx`[\mathrm{C_2H_5COOH}]_{\text{éq}}=C_a-[\mathrm{H_3O^+}]_{\text{éq}}`, alt: "[C₂H₅COOH]_éq = C_a − [H₃O⁺]_éq", r: "et [C₂H₅COO⁻]_éq = [H₃O⁺]_éq sur la ligne d’équilibre du tableau", p: { n: 2 } },
           { tex: tx`Q_{r,\text{éq}}=\dfrac{[\mathrm{H_3O^+}]_{\text{éq}}^2}{C_a-[\mathrm{H_3O^+}]_{\text{éq}}}`, alt: "Q_r,éq = [H₃O⁺]²_éq / (C_a − [H₃O⁺]_éq)", r: "j’écris l’expression littérale exacte demandée par l’énoncé", p: { n: 3 } },
-          { tex: tx`Q_{r,\text{éq}}=\dfrac{(10^{-${TN(S22.pH,1)}})^2}{${TS(S22.Ca,0)}-10^{-${TN(S22.pH,1)}}}\approx ${TS(S22.qr,2)}`, alt: `[H₃O⁺]_éq ≈ ${h22} mol·L⁻¹ ⇒ Q_r,éq ≈ ${qr22}`, r: `avec [H₃O⁺]_éq = 10<sup>−${ph22}</sup> ≈ ${h22} mol·L⁻¹ ; Q_r,éq est sans unité`, p: { n: 4 } },
+          { tex: tx`\begin{aligned}Q_{r,\text{éq}}&=\dfrac{(10^{-${TN(S22.pH,1)}})^2}{${TS(S22.Ca,0)}-10^{-${TN(S22.pH,1)}}}\\&\approx ${TS(S22.qr,2)}\end{aligned}`, alt: `[H₃O⁺]_éq ≈ ${h22} mol·L⁻¹ ⇒ Q_r,éq ≈ ${qr22}`, r: `avec [H₃O⁺]_éq = 10<sup>−${ph22}</sup> ≈ ${h22} mol·L⁻¹ ; Q_r,éq est sans unité`, p: { n: 4 } },
         ],
       },
       {
