@@ -424,9 +424,9 @@ export const oeuf21 = (c) => ({ n21: c + 1, total: 46 + (c - 1) });
 
 /* ---------- le bilan et les renvois ---------- */
 export const PIEGES_FIN = [
-  ["Un couple et son enfant tranchent : un test par question.", "Dominance d'abord, chromosome ensuite : jamais un seul test pour deux questions."],
-  ["Une fille malade d'un père sain : pas sur X.", "Des femmes malades : pas sur Y ; alors seulement, l'autosome."],
-  ["Un frère sain d'un malade : deux chances sur trois d'être porteur.", "Le risque d'un nouvel enfant ne dépend pas des enfants déjà nés."],
+  ["Un couple et son enfant tranchent : un test par question.", "Dominance d’abord, chromosome ensuite : jamais un seul test pour deux questions."],
+  ["Une fille malade d’un père sain : pas sur X.", "Des femmes malades : pas sur Y ; alors seulement, l’autosome."],
+  ["Un frère sain d’un malade : deux chances sur trois d’être porteur.", "Le risque d’un nouvel enfant ne dépend pas des enfants déjà nés."],
   ["Une non-disjonction fait des gamètes n + 1 et n − 1.", "Une erreur de division I ou de division II : on compte les gamètes."],
   ["Un caryotype compte les chromosomes, pas les allèles.", "Une substitution dans un gène ne se voit pas au microscope."],
 ];
@@ -492,20 +492,21 @@ export function arbreExo(h, mode) {
 /** l'arbre en SVG (jetons de couleur), pour la figure d'un exercice ; `hl` : individus encadrés */
 export function svgArbre(fam, hl = []) {
   const n = fam.rows.length, D = disposer(fam, { gauche: 90, droite: 960, haut: 70, bas: 70 + (n - 1) * 130 });
+  const yb = (y) => y + Math.min(D.S / 2 + 40, D.dy - D.S / 2 - 12);
   const f1 = (v) => v.toFixed(1), h = D.S / 2, encre = "var(--color-text-primary)", fond = "var(--color-surface-base)", gris = "var(--color-text-secondary)", acc = "var(--color-signal)";
   let g = "";
   fam.rows.forEach((r, gi) => { g += `<text x="20" y="${f1(D.pos[r[0]].y + 8)}" font-size="22" font-weight="700" fill="${gris}">${ROM[gi]}</text>`; });
   D.unions.forEach((u) => {
     const a = D.pos[u.a], b = D.pos[u.b], xa = Math.min(a.x, b.x) + h, xb = Math.max(a.x, b.x) - h;
     g += `<line x1="${f1(xa)}" y1="${f1(a.y)}" x2="${f1(xb)}" y2="${f1(a.y)}" stroke="${encre}" stroke-width="2.5"/>`;
-    if (u.kids.length) g += `<line x1="${f1(u.xm)}" y1="${f1(a.y)}" x2="${f1(u.xm)}" y2="${f1(a.y + D.dy / 2)}" stroke="${encre}" stroke-width="2.5"/>`;
-    u.kids.forEach((id) => { const k = D.pos[id]; g += `<path d="M${f1(u.xm)} ${f1(a.y + D.dy / 2)}H${f1(k.x)}V${f1(k.y - h)}" fill="none" stroke="${encre}" stroke-width="2.5" stroke-linejoin="round"/>`; });
+    if (u.kids.length) g += `<line x1="${f1(u.xm)}" y1="${f1(a.y)}" x2="${f1(u.xm)}" y2="${f1(yb(a.y))}" stroke="${encre}" stroke-width="2.5"/>`;
+    u.kids.forEach((id) => { const k = D.pos[id]; g += `<path d="M${f1(u.xm)} ${f1(yb(a.y))}H${f1(k.x)}V${f1(k.y - h)}" fill="none" stroke="${encre}" stroke-width="2.5" stroke-linejoin="round"/>`; });
   });
   fam.pers.forEach((p) => {
     const { x, y } = D.pos[p.id], fill = p.ill ? encre : fond;
     g += p.sx === "M" ? `<rect x="${f1(x - h)}" y="${f1(y - h)}" width="${f1(D.S)}" height="${f1(D.S)}" fill="${fill}" stroke="${encre}" stroke-width="3"/>` : `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(h)}" fill="${fill}" stroke="${encre}" stroke-width="3"/>`;
     g += `<text x="${f1(x)}" y="${f1(y + h + 24)}" text-anchor="middle" font-size="21" fill="${encre}">${lab(p.id)}</text>`;
-    if (hl.includes(p.id)) g += `<rect x="${f1(x - h - 8)}" y="${f1(y - h - 8)}" width="${f1(D.S + 16)}" height="${f1(D.S + 16)}" rx="10" fill="none" stroke="${acc}" stroke-width="4"/>`;
+    if (hl.includes(p.id)) g += `<rect x="${f1(x - h - 8)}" y="${f1(y - h - 8)}" width="${f1(D.S + 16)}" height="${f1(D.S + 46)}" rx="10" fill="none" stroke="${acc}" stroke-width="4"/>`;
   });
   const H = 70 + (n - 1) * 130 + 80;
   return `<svg viewBox="0 0 1000 ${H}" role="img" aria-label="Un arbre généalogique sur ${n} générations : carré, un homme ; cercle, une femme ; symbole plein, une personne malade">${g}</svg>`;

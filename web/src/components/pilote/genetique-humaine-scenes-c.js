@@ -100,7 +100,7 @@ export function scenesC(ctx, O, FIN) {
         const lab = [0, 1].map(() => fx(g, 0, 0, "", "t-big2 s-ink", "middle", 28));
         return { c, k, arcs, cen, cen2, lab };
       });
-      this.note = fx(g, 500, 650, "", "t-sous", "middle", 16);
+      this.note = [fx(g, 500, 654, "", "t-sous", "middle", 16), fx(g, 500, 692, "", "t-sous", "middle", 16)];
       this.cnt = [0, 1, 2, 3].map(() => [fx(g, 0, 578, "", "t-lab s-dim", "middle", 17), fx(g, 0, 606, "", "t-lab2 s-ink", "middle", 22)]);
       this.etqT = [0, 1, 2, 3].map(() => fx(g, 0, 590, "", "t-lab2 s-a", "middle", 24));
       this.cur = E("polygon", { class: "s-a" }, g);
@@ -172,7 +172,7 @@ export function scenesC(ctx, O, FIN) {
       this.cur.setAttribute("points", cu >= 0 ? `${xs[cu]},${Y1 + 8} ${xs[cu] - 12},${Y1 + 28} ${xs[cu] + 12},${Y1 + 28}` : "0,0 0,0 0,0");
       show(this.cur, cu >= 0 && u >= 5.8 ? 1 : 0);
       const gen = p.pr === "21" ? "le chromosome 21" : "les deux X de la mère";
-      setFx(this.note, `Une seule paire est dessinée : ${gen}. Les autres paires ne sont pas dessinées.`);
+      setFx(this.note[0], `Une seule paire est dessinée : ${gen}.`); setFx(this.note[1], "Les autres paires ne sont pas dessinées.");
       /* la fécondation */
       const fz = clamp(p.fz, 0, 1);
       show(this.Z, fz); this.Z.style.pointerEvents = fz > 0.5 ? "auto" : "none";

@@ -26,7 +26,7 @@ export function GenetiqueHumainePilote() {
             d’abord d’où vient l’allèle, puis tu le prouves sur un arbre.
           </li>
           <li>
-            <b>Un arbre détective.</b> Un couple et son enfant tranchent : un test pour la dominance, un autre pour le
+            <b>Un arbre détective.</b> Un couple et son enfant tranchent : un test pour la dominance, un autre pour le
             chromosome. Les modes qui restent possibles sont calculés, jamais recopiés.
           </li>
           <li>
@@ -34,7 +34,7 @@ export function GenetiqueHumainePilote() {
             non-disjonction, puis tu écris la formule d’un syndrome.
           </li>
           <li>
-            <b>La rigueur du bac.</b> Deux arbres de vrais sujets, avec le barème imprimé du corrigé : un exemple
+            <b>La rigueur du bac.</b> Deux arbres de vrais sujets, avec le barème imprimé du corrigé : un exemple
             commenté, puis un que tu complètes.
           </li>
         </>

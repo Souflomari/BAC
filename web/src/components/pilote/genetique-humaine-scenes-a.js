@@ -28,6 +28,7 @@
 import { FAM, disposer, lab } from "./genetique-humaine-outils.js";
 
 const RM = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+const PETIT = typeof matchMedia === "function" ? matchMedia("(max-width: 639px)") : { matches: false };
 const ROMAINS = ["I", "II", "III", "IV", "V"];
 const DEF = { fam: null, leg: 0, lcd: 0, cd: 0, gt: {}, win: [], wcap: "", hl: [], q: 0, inc: [], gen: 0, ti: "Une famille, trois générations", su: "carré : homme · cercle : femme · plein : malade", src: "", nb: "" };
 
@@ -56,8 +57,7 @@ export function scenesA(ctx, O) {
       this.leg = [];
       const items = [["M", 0, "Homme sain"], ["M", 1, "Homme malade"], ["F", 0, "Femme saine"], ["F", 1, "Femme malade"], ["C", 0, "conductrice"]];
       // largeur estimée du texte : 10,6 unités par caractère à 20 de corps
-      const larg = items.map((it) => S + 10 + it[2].length * 10.6);
-      this.legItems = items.map((it, i) => ({ it, w: larg[i], g: E("g", {}, L) }));
+      this.legItems = items.map((it) => ({ it, g: E("g", {}, L) }));
       this.legItems.forEach(({ it, g: gg }) => {
         const [sx, ill, t] = it, k = `k-ink ${ill ? "s-ink" : "s-bg"}`;
         if (sx === "M") E("rect", { x: 0, y: -S / 2, width: S, height: S, class: k, "stroke-width": 2.5 }, gg);
@@ -66,10 +66,17 @@ export function scenesA(ctx, O) {
       });
     },
     posLegende(avec) {
-      const n = avec ? 5 : 4, gap = 28, items = this.legItems.slice(0, n);
-      const tot = items.reduce((a, x) => a + x.w, 0) + gap * (n - 1);
-      let x = 500 - tot / 2;
-      this.legItems.forEach((o, i) => { o.g.setAttribute("transform", `translate(${f1(x)} 612)`); if (i < n) x += o.w + gap; o.g.style.opacity = i < n ? 1 : 0; });
+      // la largeur d'un texte de légende : 10,6 unités par caractère à 20 de corps ; au téléphone, le noyau relève les textes à 11 px réels (28 unités)
+      const cw = PETIT.matches ? 14.8 : 10.6, S = 22, gap = 26, n = avec ? 5 : 4;
+      const w = this.legItems.map((o) => S + 10 + o.it[2].length * cw);
+      const rows = [[]]; let cur = 0;
+      this.legItems.slice(0, n).forEach((o, i) => { if (cur && cur + gap + w[i] > 900) { rows.push([]); cur = 0; } rows[rows.length - 1].push(i); cur += (cur ? gap : 0) + w[i]; });
+      this.legItems.forEach((o, i) => { o.g.style.opacity = i < n ? 1 : 0; });
+      rows.forEach((r, k) => {
+        const tot = r.reduce((a, i) => a + w[i], 0) + gap * (r.length - 1);
+        let x = 500 - tot / 2;
+        r.forEach((i) => { this.legItems[i].g.setAttribute("transform", `translate(${f1(x)} ${rows.length === 1 ? 612 : 604 + k * 36})`); x += w[i] + gap; });
+      });
     },
     /* ---------- une famille ---------- */
     buildFam(key) {
@@ -78,7 +85,9 @@ export function scenesA(ctx, O) {
       const fam = key ? FAM[key] : null;
       this.fam = fam;
       if (!fam) return;
-      const D = disposer(fam, { gauche: 100 }), S = D.S, h = S / 2;
+      const D = disposer(fam, { gauche: 100, haut: this.src ? 200 : 175, bas: this.src ? 470 : 465 }), S = D.S, h = S / 2;
+      // la barre de fratrie passe sous le numéro et le génotype, jamais à travers
+      const yb = (y) => y + Math.min(h + 62, D.dy - h - 14);
       this.D = D;
       // les numéros de génération
       this.gl = fam.rows.map((_, gi) => {
@@ -90,10 +99,10 @@ export function scenesA(ctx, O) {
         const a = D.pos[u.a], b = D.pos[u.b], g = E("g", {}, F), ob = { u, g, kids: [] };
         const xa = Math.min(a.x, b.x) + h, xb = Math.max(a.x, b.x) - h;
         [u.cons ? -3.5 : 0, ...(u.cons ? [3.5] : [])].forEach((d) => E("line", { x1: f1(xa), y1: f1(a.y + d), x2: f1(xb), y2: f1(a.y + d), class: "k-ink", "stroke-width": 2.5 }, g));
-        ob.drop = E("line", { x1: f1(u.xm), y1: f1(a.y), x2: f1(u.xm), y2: f1(a.y + D.dy / 2), class: "k-ink", "stroke-width": 2.5 }, g);
+        ob.drop = E("line", { x1: f1(u.xm), y1: f1(a.y), x2: f1(u.xm), y2: f1(yb(a.y)), class: "k-ink", "stroke-width": 2.5 }, g);
         u.kids.forEach((id) => {
           const k = D.pos[id];
-          const path = E("path", { d: `M${f1(u.xm)} ${f1(a.y + D.dy / 2)}H${f1(k.x)}V${f1(k.y - h)}`, class: "k-ink nofill", "stroke-width": 2.5, "stroke-linejoin": "round" }, g);
+          const path = E("path", { d: `M${f1(u.xm)} ${f1(yb(a.y))}H${f1(k.x)}V${f1(k.y - h)}`, class: "k-ink nofill", "stroke-width": 2.5, "stroke-linejoin": "round" }, g);
           ob.kids.push({ id, path });
         });
         this.U.push(ob);
@@ -120,16 +129,17 @@ export function scenesA(ctx, O) {
       });
       // les cadres de la fenêtre : trois au plus
       for (let i = 0; i < 3; i++) {
-        const r = E("rect", { x: -(S + 26) / 2, y: -(S + 26) / 2 - 2, width: S + 26, height: S + 26 + 4, rx: 12, class: "k-a nofill", "stroke-width": 4 }, this.W);
+        const r = E("rect", { x: -(S + 26) / 2, y: -(h + 11), width: S + 26, height: S + 45, rx: 12, class: "k-a nofill", "stroke-width": 4 }, this.W);
         r.style.opacity = 0; r.style.transition = "none"; r.__vu = false;
         this.rings.push(r);
       }
     },
     render() {
       const p = this.p;
-      if (p.fam !== this._fam) { this._fam = p.fam; this.buildFam(p.fam); this._gt = {}; }
+      const cle = `${p.fam}|${p.src ? 1 : 0}`;
+      if (cle !== this._fam) { this._fam = cle; this.src = !!p.src; this.buildFam(p.fam); this._gt = {}; }
       this.ti.set(p.ti, p.su);
-      setFx(this.srcT, p.src || ""); setFx(this.nbT, p.nb || "");
+      setFx(this.srcT, p.src ? (p.nb ? `${p.src} · ${p.nb}` : p.src) : ""); setFx(this.nbT, "");
       setFx(this.capT, p.wcap || "");
       this.capT.style.opacity = p.wcap && p.win && p.win.length ? 1 : 0;
       const legOn = p.leg && p.fam ? 1 : 0;
@@ -175,12 +185,13 @@ export function scenesA(ctx, O) {
       const win = (p.win || []).filter((id) => this.P[id]);
       this.rings.forEach((r, i) => {
         const id = win[i], o = id ? this.P[id] : null;
+        const tr = trans("transform .65s ease, opacity .35s ease");
         if (o) {
           const t = `translate(${f1(o.x)}px, ${f1(o.y)}px)`;
-          if (!r.__vu) { r.style.transition = "none"; r.style.transform = t; void r.getBoundingClientRect(); r.style.transition = trans("transform .65s ease, opacity .35s ease"); r.__vu = true; }
-          else r.style.transform = t;
+          if (!r.__vu) { r.style.transition = "none"; r.style.transform = t; void r.getBoundingClientRect(); r.style.transition = tr; r.__vu = true; }
+          else { r.style.transition = tr; r.style.transform = t; }
           r.style.opacity = 1;
-        } else if (r.__vu) { r.style.opacity = 0; r.__vu = false; }
+        } else if (r.__vu) { r.style.transition = tr; r.style.opacity = 0; r.__vu = false; }
       });
     },
   });

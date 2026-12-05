@@ -205,7 +205,7 @@ const STEPS = [
   text: ["Un gène peut être porté par le chromosome X. <i>X<sup>H</sup></i> est l’allèle normal de la coagulation, <i>X<sup>h</sup></i> celui de l’hémophilie.", "Un homme n’a qu’un X : il est [[hemizygote]]. Le Y ne porte pas ce gène.", { t: "Remplis les quatre cases : chacune naît de la rencontre de deux gamètes.", fort: true }] },
 { cle: "fille-atteinte", beat: 6, scene: "echiquier", sujet: "une fille hémophile : deux X porteurs",
   set: EC({ G: "xhx", fill: 99, cd: 1 }),
-  text: ["Dans cette grille, aucune fille n’est hémophile.", { t: "Une fille peut-elle être hémophile ?", fort: true }],
+  text: ["Dans cette grille, aucune fille n’est atteinte.", { t: "Une fille peut-elle être hémophile ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { G: "xhh" }, d: 700 }], apres: { html: `Une fille hémophile est <i>X<sup>h</sup>X<sup>h</sup></i> : c’est rare, car il faut un père hémophile.` }, ...VF([
     ["possible : son père est hémophile et sa mère au moins conductrice", true, "Oui : <i>X<sup>h</sup>X<sup>h</sup></i> exige un <i>X<sup>h</sup></i> de chaque parent. Le père le donne s’il est hémophile ; la mère, au moins conductrice, en a un à donner."],
     ["impossible : une maladie liée à X ne touche que les garçons", false, "Tu as cru qu’une maladie liée à X ne touche que les garçons. Une fille hémophile existe : elle a reçu <i>X<sup>h</sup></i> de ses deux parents.", "Qui donne un X à une fille : un seul parent, ou les deux ?"],
@@ -283,7 +283,7 @@ const STEPS = [
     ["un seul", "Une erreur ne touche pas un seul gamète. À la division I, ce sont deux cellules entières qui sont anormales, donc les quatre gamètes."]]) } },
 { cle: "origine-t21", beat: 8, scene: "nd", sujet: "l’origine d’un chromosome en trop",
   set: ND({ pr: "21", nd: 1, u: 6, cnt2: 1 }),
-  text: ["Les parents d’un enfant atteint de trisomie 21 ont, le plus souvent, un caryotype normal.", { t: "D’où vient le chromosome 21 en plus ?", fort: true }],
+  text: ["Le plus souvent, les parents d’un enfant atteint de trisomie 21 n’ont eux-mêmes aucune anomalie chromosomique.", { t: "D’où vient le chromosome 21 en plus ?", fort: true }],
   verifie: { reveal: [{ p: { fz: 1, fg: 0, fp: "un chromosome 21", fzf: "trois chromosomes 21" }, d: 900 }], ...VF([
     ["d’une non-disjonction à la méiose d’un parent au caryotype normal", true, "Oui : un gamète n + 1 féconde avec un gamète normal, et l’œuf a trois chromosomes 21. Les parents, eux, ont un caryotype normal."],
     ["d’un allèle récessif reçu des deux parents, comme une maladie génique", false, "Tu as pris l’anomalie pour une maladie génique. Un allèle ne se compte pas au caryotype : ici, c’est un chromosome entier qui est en trop.", "Un caryotype compte-t-il des allèles ou des chromosomes ?"],
@@ -309,7 +309,7 @@ const STEPS = [
   set: KA({ vide: 1, tri: 1, sx: "XX", num: 1, tit: "Un caryotype à venir" }),
   text: ["Rappel : la drépanocytose est due à la substitution d’un seul nucléotide dans un gène. On réalise le caryotype d’une personne atteinte.", { t: "Que va-t-on voir ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { vide: 0 }, d: 700 }, { p: { cnt: 1 }, d: 400 }], apres: { html: "Le caryotype compte les chromosomes, pas les allèles." }, ...VF([
-    [`${caryo("XX").total} chromosomes normaux : une substitution ne se voit pas`, true, "Oui : le caryotype compte et range les chromosomes. Une substitution dans un gène ne change ni leur nombre ni leur aspect."],
+    [`${caryo("XX").total} chromosomes normaux : le changement est trop petit pour se voir`, true, "Oui : le caryotype compte et range les chromosomes. Une substitution dans un gène ne change ni leur nombre ni leur aspect."],
     [`${caryo("XX").total + 1} chromosomes : toute maladie héréditaire change le caryotype`, false, "Tu as cru que toute maladie héréditaire change le caryotype. Une maladie génique laisse un nombre normal de chromosomes ; seule une anomalie de nombre ou de structure se voit.", "Le caryotype montre-t-il les allèles, ou seulement les chromosomes ?"],
     ["un chromosome raccourci : le gène a muté à cet endroit", false, "Tu as cru qu’une mutation se voit au microscope. Un seul nucléotide est bien trop petit pour changer l’aspect d’un chromosome.", "Un nucléotide est-il visible sur un chromosome entier ?"]]) } },
 { cle: "translocation", beat: 8, scene: "caryotype", sujet: "une translocation équilibrée",
@@ -341,14 +341,14 @@ const STEPS = [
   set: AR({ ...BAC24 }),
   text: ["SVT, 2024, session normale, exercice 2, question 3 (1,25 pt).", "« A partir du le document 5, et sachant que l’individu IV₄ est hétérozygote, montrez que l’allèle responsable de la maladie de Charcot est dominant et porté par un chromosome non sexuel (autosome). (1,25pts) » (sic)", { t: "Quel est ton premier geste ?", fort: true }],
   pari: { label: LB("Premier geste ?"), reveal: [{ p: { win: ["IV4"] }, d: 700 }], ...VF([
-    ["Repérer IV₄, hétérozygote et malade", true, "Oui : le sujet donne le génotype de IV₄, et elle est malade. C’est le seul individu dont on connaisse à la fois génotype et phénotype."],
+    ["Repérer IV₄, dont le sujet donne le génotype", true, "Oui : le sujet donne le génotype de IV₄, et elle est malade. C’est le seul individu dont on connaisse à la fois génotype et phénotype."],
     ["Compter les hommes et les femmes malades", false, `Tu as pris une fréquence pour une preuve. Ici ${C24.h} hommes et ${C24.f} femmes sont malades : ce nombre ne prouve aucun mode.`, "Un nombre de malades prouve-t-il un mode ? Cherche l’individu dont l’énoncé donne le génotype."],
     ["Faire l’échiquier de III₁ × III₂", false, "Tu as calculé avant de lire. Un échiquier demande des génotypes : on les déduit d’abord du document.", "Un échiquier demande des génotypes : les connais-tu déjà ?"]]) } },
 { cle: "bac-q3", beat: 10, scene: "arbre", ctl: "lignes", sujet: "déterminer le mode de transmission sur un arbre",
   set: AR({ ...BAC24, win: ["IV4"] }),
   text: ["Question 3, le corrigé en quatre lignes (0,5 + 0,25 + 0,25 + 0,25 pt). Les deux premières sont données."],
   deriv: [
-    { tex: "", alt: "Ligne 1 : IV₄ hétérozygote et malade : dominant.", h: "<b>Ligne 1</b> (0,5 pt) : « L’individu IV₄ hétérozygote portant les 2 allèles, son phénotype “malade”, montre que l’allèle responsable de la maladie est dominant noté M, et l’allèle normal est récessif noté m »", r: "Un hétérozygote malade : l’allèle qui s’exprime est dominant." },
+    { tex: "", alt: "Ligne 1 : IV₄ hétérozygote et malade : dominant.", h: "<b>Ligne 1</b> (0,5 pt) : « L’individu IV₄ hétérozygote portant les 2 allèles, son phénotype “malade”, montre que l’allèle responsable de la maladie est dominant noté M, et l’allèle normal est récessif noté m »", r: "Chez un hétérozygote malade, c’est l’allèle dominant qui s’exprime." },
     { tex: "", alt: "Ligne 2 : des femmes malades : pas Y.", h: "<b>Ligne 2</b> (0,25 pt) : « La présence des femmes malades montre que l’allèle morbide n’est pas porté par le chromosome Y »", r: "Une femme n’a pas de Y : elle ne peut pas tenir sa maladie de lui." }],
   pari: { label: LB("Ligne 3 ?"), reveal: [{ p: { win: PERE_FILLE24, wcap: "père malade, fille saine : pas sur X" }, d: 700 }],
     apres: { html: `<b>Ligne 4</b> (0,25 pt) : « Donc l’allèle morbide est porté par un autosome ». Question 4.a (0,5 pt) : « L’individu III₁ → individu sain et l’allèle normal récessif : m//m » (0,25 pt) ; « L’individu III₂ → individu malade (porteur d’un allèle M) et son père II₁ sain [m] : M//m » (0,25 pt).` }, ...VF([
@@ -375,7 +375,7 @@ const STEPS = [
   set: AR({ ...BAC22 }),
   text: ["Question 3.b (1 pt) : « En vous aidant d’un échiquier de croisement, calculez la probabilité pour que le couple (II₅ et II₆) donne naissance à un enfant sain. (Utilisez les symboles B et b) »", { t: "La ligne des génotypes ?", fort: true }],
   pari: { label: LB("Ligne des génotypes ?"), reveal: [{ p: { gt: { II5: "B//b", II6: "b//b" } }, d: 800 }],
-    apres: { html: (() => { const c = grilleAuto(["B", "b"], ["b"], "B", "b"), sain = c.filter((x) => !x.ill).length; return `Gamètes : « (50%) B/ et (50%) b/ · (100%) b/ » (0,25 pt). Échiquier (0,25 pt) :${tabHTML([{ pl: "(50%)", t: "B" }, { pl: "(50%)", t: "b" }], [{ pl: "(100%)", t: "b" }], c)}« La probabilité d’avoir un enfant sain est de ${fLab(sain, c.length)} (${Math.round((100 * sain) / c.length)}%) » (0,25 pt). Les génotypes valent 0,25 pt.`; })() }, ...VF([
+    apres: { html: (() => { const c = grilleAuto(["B", "b"], ["b"], "B", "b").map((x) => ({ ...x, ill: !x.ill })), sain = c.filter((x) => !x.ill).length; return `Gamètes : « (50%) B/ et (50%) b/ · (100%) b/ » (0,25 pt). Échiquier (0,25 pt) :${tabHTML([{ pl: "(50%)", t: "B" }, { pl: "(50%)", t: "b" }], [{ pl: "(100%)", t: "b" }], c)}« La probabilité d’avoir un enfant sain est de ${fLab(sain, c.length)} (${Math.round((100 * sain) / c.length)}%) » (0,25 pt). Les génotypes valent 0,25 pt.`; })() }, ...VF([
     ["II₅ B//b · II₆ b//b", true, "Oui : II₅ est malade et sa mère I₂ est b//b, donc II₅ est B//b ; II₆, saine, est b//b."],
     ["II₅ B//B · II₆ b//b", false, "Tu as pris un malade dominant pour un homozygote. Sa mère I₂ est b//b : II₅ a reçu b d’elle, il est B//b.", "Quel allèle II₅ a-t-il reçu de sa mère I₂, homozygote saine ?"],
     ["II₅ B//b · II₆ B//b", false, "Tu as pris un individu sain pour un hétérozygote. II₆ est saine, et le sujet la dit homozygote : b//b.", "II₆ est saine, et B est l’allèle de la maladie : porte-t-elle B ?"]]) } },
