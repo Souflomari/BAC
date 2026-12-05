@@ -205,7 +205,7 @@ const STEPS=[
     ['+(2π/T₀)·C·U₀·sin(2πt/T₀)',false,'Tu as perdu un signe. La dérivée de cos(u) est −u′·sin(u).','Quelle est la dérivée de cos(u) ?'],
     ['−C·U₀·sin(2πt/T₀)',false,'Tu as oublié le facteur 2π/T₀. La dérivée de cos(at) contient a.','Que sort de la dérivée de cos(at) en plus de −sin(at) ?']])}},
 {cle:'rappel',beat:4,scene:'couple',set:CP({K:2,t:T0/2,uc:1,suit:1,ic:0,ig:1,tg:1,leg:0,ch:1,lig:1,bar:0,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’énergie de la bobine à T₀/2',
-  text:[`À t = T₀/2 (${T02} ms), u_C = −${U0v} V.`,'À cet instant, E_m vaut…'],
+  text:[`À t = T₀/2, u_C = −${U0v} V.`,'À cet instant, E_m vaut…'],
   verifie:{...VF([
     ['0 µJ',true,'Oui : à cet instant le courant s’annule, donc E_m = ½·L·i² = 0. Toute l’énergie est revenue dans le condensateur.'],
     [`${Etv} µJ`,false,'Tu as compté E_m et E_e au maximum ensemble. Quand l’un est au maximum, l’autre est nul : le courant est nul quand u_C est extrémale.','Quand E_e est maximale, que vaut i ?'],
@@ -306,7 +306,7 @@ const STEPS=[
 
 /* ===== 9. retour à l'énigme ===== */
 {cle:'retour-savary',beat:9,scene:'circuit',set:CI({jeu:'savary',rv:1}),sujet:'pourquoi un condensateur qui se vide se recharge à l’envers',
-  text:()=>[rappelSavary(),'Condensateur vide, le courant est au plus fort : le fil de décharge, par son inductance, joue le rôle de la bobine et ne le laisse pas tomber. Ce courant, qui garde son sens, charge le condensateur à l’envers.','Puis tout recommence en sens inverse : le courant change de sens, et les aiguilles de Savary l’ont gardé. La résistance du fil amortit.',{t:'Comme une bobine, le fil de décharge ne laisse pas le courant s’arrêter quand le condensateur est vide : ce courant recharge le condensateur à l’envers.',fort:true}]},
+  text:()=>[rappelSavary(),'Condensateur vide, le courant est au plus fort : l’inductance du fil de décharge joue le rôle de la bobine. Ce courant, qui garde son sens, charge le condensateur à l’envers.','Puis tout recommence en sens inverse : le courant change de sens, et les aiguilles de Savary l’ont gardé. La résistance du fil amortit.',{t:'Comme une bobine, le fil de décharge retient le courant : il recharge le condensateur à l’envers.',fort:true}]},
 
 /* ===== 10. au bac ===== */
 {cle:'bac',beat:10,scene:'courbe',set:CB23({rep:0,tit:'Sujet 2023 N, Ex. 3, §2'}),
