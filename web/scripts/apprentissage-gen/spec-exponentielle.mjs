@@ -57,7 +57,7 @@ export default {
     // aᵏ/kᵃ, e^{k ln a}=ka, ln(eˣ) pris pour eˣ, e^{−ln a}=−a, e^{−ln a}=a, exp(ln x)=x pour x≤0
     "exp-ln-retour": ["i", "exp.exposant-facteur", "ln.nombre-et-logarithme", "exp.exposant-negatif", "i", "ln.domaine-oublie"],
     // signe de b, x=eᵏ, ln(−k), diviser par a oublié, eᵘ=0
-    "exp-equation": { "signe de b mal changé": "i", "x = eᵏ": "exp.reciproque-confondue", "x = ln(−k) quand k ≤ 0": "exp.t-negatif", "ln d’un négatif": "exp.t-negatif", "diviser par a oublié": "isoler.coefficient-oublie", "eᵘ = 0 pris pour u = 0": "-", "ln 0 pris pour un nombre": "ln.domaine-oublie" },
+    "exp-equation": { "signe de b mal changé": "i", "x = eᵏ": "exp.reciproque-confondue", "x = ln(−k) quand k ≤ 0": "exp.t-negatif", "ln d’un négatif": "exp.t-negatif", "diviser par a oublié": "isoler.coefficient-oublie", "eᵘ = 0 pris pour u = 0": "-", "ln 0 pris pour un nombre": "ln.domaine-oublie", "absence de solution conclue à tort": "-" },
     // borne, sens renversé, conditions ajoutées, sens gardé /négatif
     "exp-inequation": ["i", "ln.croissance-renversee", "exp.conditions-ajoutees", "ineq.sens-diviser-negatif"],
     // poser t oublié, e^{2x}=2eˣ, garder t<0, revenir à x oublié, exp au lieu de ln

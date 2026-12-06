@@ -35,6 +35,8 @@ const fracTex = (n, d) => {
 };
 /** ln r, avec ln 1 = 0 */
 const L = (r) => (r === 1 ? "0" : `\\ln ${r}`);
+/** « ln 2 ≈ 0,69, ln 3 ≈ 1,10 » : les valeurs données à l'élève, calculées et arrondies comme la correction */
+const lnDonnes = (ks) => ks.map((k) => `$\\ln ${k} \\approx ${frTex(Math.log(k), 2)}$`).join(", ");
 /** retire les options en double (même texte) en gardant la bonne */
 const sansDoublon = (opts) => {
   const vus = new Set(opts.filter((o) => o.ok).map((o) => String(o.t)));
@@ -131,7 +133,7 @@ export const EXERCICES = [
         { t: `$${a}$`, fb: `$\\ln(-${a})$ n’existe pas : on ne peut pas poser $x = -${a}$ dans $e^{\\ln x}$.`, erreur: "exp(ln x) = x pour x ≤ 0" },
       ]);
       return {
-        enonce: "<p>exp et ln se défont l’une l’autre : on utilise $\\ln(e^{x}) = x$ et $e^{\\ln x} = x$.</p>",
+        enonce: "<p>exp et ln se défont l’une l’autre, chacune là où elle est définie.</p>",
         questions: [
           { type: "qcm", q: `Que vaut $e^{${k}\\ln ${a}}$ ?`, options: puis },
           {
@@ -171,14 +173,14 @@ export const EXERCICES = [
     titre: "Une équation avec une exponentielle",
     niveau: 1,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["x = ln(−k) quand k ≤ 0 (au lieu de l’absence de solution)", "ln d’un négatif", "ln 0 pris pour un nombre", "eᵘ = 0 pris pour u = 0", "diviser par a oublié", "x = eᵏ"],
+    erreurs: ["x = ln(−k) quand k ≤ 0 (au lieu de l’absence de solution)", "ln d’un négatif", "ln 0 pris pour un nombre", "eᵘ = 0 pris pour u = 0", "diviser par a oublié", "x = eᵏ", "absence de solution conclue à tort"],
     gen(h) {
       const a = h.pick([-3, -2, -1, 1, 2, 3]);
       const b = h.pick([-4, -3, -2, -1, 1, 2, 3, 4]);
       const k = h.pick([-3, -1, 0, 2, 3, 5, 7]);
       const eq = `e^{${lin(a, b)}} = ${k}`;
       const ens = (x) => `$S = \\left\\{${x}\\right\\}$`;
-      const enonce = `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$, $\\ln 7 \\approx 1{,}95$.</p>`;
+      const enonce = `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$.</p>`;
       // (ln k + s)/a, écrit sans fraction inutile
       const quot = (s, kk) => {
         const num = `${kk} ${sg(s)}`, neg = `${-s} - ${kk}`;
@@ -186,31 +188,32 @@ export const EXERCICES = [
         if (a === -1) return neg;
         return a > 0 ? `\\dfrac{${num}}{${a}}` : `\\dfrac{${neg}}{${-a}}`;
       };
+      // Mêmes questions dans tous les cas, et dans le même ordre : le nombre de solutions, puis leur ensemble.
+      // Les options ont toujours la même forme : ∅ et deux ensembles à un élément.
+      const vide = "$S = \\emptyset$";
+      const nbSol = (n, indice) => ({ type: "nombre", q: "Combien l’équation a-t-elle de solutions réelles ?", reponse: n, tol: { abs: 0.01 }, indice });
       if (k > 0) {
-        const x = (Math.log(k) - b) / a;
-        const opts = sansDoublon(
-          h.melange([
-            { t: ens(quot(-b, `\\ln ${k}`)), ok: true },
-            { t: ens(quot(b, `\\ln ${k}`)), fb: `Tu as passé $${b}$ de l’autre côté sans changer son signe : $${lin(a, b)} = \\ln ${k}$ donne $${kx(a)} = \\ln ${k} ${sg(-b)}$.`, erreur: "signe de b mal changé" },
-            { t: ens(`\\ln ${k} ${sg(-b)}`), fb: `Tu as oublié de diviser par $${a}$ : $${kx(a)} = \\ln ${k} ${sg(-b)}$ donne $x$ en divisant les deux membres par $${a}$.`, erreur: "diviser par a oublié" },
-            { t: ens(quot(-b, `e^{${k}}`)), fb: `Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.`, erreur: "x = eᵏ" },
-          ]),
-        );
-        const pieges = [
-          { v: (Math.log(k) + b) / a, fb: "Tu as ajouté $b$ au lieu de le soustraire. On isole $ax$ : $ax = \\ln k - b$.", erreur: "signe de b mal changé" },
-          { v: Math.log(k) - b, fb: `Tu as oublié de diviser par $${a}$ après avoir isolé $${kx(a)}$.`, erreur: "diviser par a oublié" },
-        ].filter((p) => Math.abs(p.v - x) > 0.05);
+        const leurres = sansDoublon([
+          { t: ens(quot(-b, `\\ln ${k}`)), ok: true },
+          { t: ens(quot(b, `\\ln ${k}`)), fb: `Tu as passé $${b}$ de l’autre côté sans changer son signe : $${lin(a, b)} = \\ln ${k}$ donne $${kx(a)} = \\ln ${k} ${sg(-b)}$.`, erreur: "signe de b mal changé" },
+          { t: ens(`\\ln ${k} ${sg(-b)}`), fb: `Tu as oublié de diviser par $${a}$ : $${kx(a)} = \\ln ${k} ${sg(-b)}$ donne $x$ en divisant les deux membres par $${a}$.`, erreur: "diviser par a oublié" },
+          { t: ens(quot(-b, `e^{${k}}`)), fb: `Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.`, erreur: "x = eᵏ" },
+        ]).filter((o) => !o.ok);
+        const opts = [
+          { t: ens(quot(-b, `\\ln ${k}`)), ok: true },
+          { t: vide, fb: `Tu as conclu à l’absence de solution. Mais $${k} > 0$ et $e^{u}$ prend toute valeur strictement positive : l’équation a une solution.`, erreur: "absence de solution conclue à tort" },
+          h.pick(leurres),
+        ];
         return {
           enonce,
           questions: [
-            { type: "qcm", q: "Quel est l’ensemble des solutions ?", options: opts },
-            { type: "nombre", q: "Combien l’équation a-t-elle de solutions réelles ?", reponse: 1, tol: { abs: 0.01 }, indice: "$e^{u}$ prend chaque valeur strictement positive une seule fois." },
-            { type: "nombre", q: "Donne une valeur approchée à $0{,}01$ près de la solution, si elle existe.", reponse: x, tol: { abs: 0.02 }, indice: "Remplace $\\ln k$ par la valeur donnée, puis termine le calcul.", pieges },
+            nbSol(1, "$e^{u}$ prend chaque valeur strictement positive une seule fois."),
+            { type: "qcm", q: "Quel est l’ensemble des solutions ?", options: h.melange(opts) },
           ],
           correction: [
             { tex: `${eq} \\iff ${lin(a, b)} = \\ln ${k}`, r: `exp est strictement croissante et $${k} > 0$ : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.` },
-            { tex: `${kx(a)} = \\ln ${k} ${sg(-b)}`, r: `On isole le terme en $x$.` },
-            { tex: `x = ${quot(-b, `\\ln ${k}`)} \\approx ${frTex(x, 2)}`, r: "On divise par le coefficient de $x$." },
+            ...(a === 1 ? [] : [{ tex: `${kx(a)} = \\ln ${k} ${sg(-b)}`, r: `On isole le terme en $x$.` }]),
+            { tex: `x = ${quot(-b, `\\ln ${k}`)} \\approx ${frTex((Math.log(k) - b) / a, 2)}`, r: a === 1 ? "On isole $x$." : "On divise par le coefficient de $x$." },
           ],
         };
       }
@@ -218,7 +221,7 @@ export const EXERCICES = [
       const faux1 = k < 0 ? ens(quot(-b, `\\ln(${k})`)) : ens(fracTex(-b, a));
       const faux2 = k < 0 ? ens(quot(-b, `\\ln ${-k}`)) : ens(quot(-b, "\\ln 0"));
       const opts = [
-        { t: "$S = \\emptyset$", ok: true },
+        { t: vide, ok: true },
         k < 0
           ? { t: faux1, fb: `$\\ln(${k})$ n’existe pas : ln n’est définie que sur $]0,+\\infty[$. Or $e^{u} > 0$ pour tout $u$, donc $e^{u} = ${k}$ est impossible.`, erreur: "ln d’un négatif" }
           : { t: faux1, fb: "Tu as supposé que l’exposant s’annule. Mais $e^{u}$ ne s’annule jamais : $e^{u} = 0$ est impossible.", erreur: "eᵘ = 0 pris pour u = 0" },
@@ -229,8 +232,8 @@ export const EXERCICES = [
       return {
         enonce,
         questions: [
+          nbSol(0, "$e^{u}$ prend-elle des valeurs négatives ou nulles ?"),
           { type: "qcm", q: "Quel est l’ensemble des solutions ?", options: h.melange(opts) },
-          { type: "nombre", q: "Combien l’équation a-t-elle de solutions réelles ?", reponse: 0, tol: { abs: 0.01 }, indice: "$e^{u}$ prend-elle des valeurs négatives ou nulles ?" },
         ],
         correction: [
           { tex: `e^{${lin(a, b)}} > 0 \\quad \\text{pour tout réel } x`, r: "Une exponentielle est toujours strictement positive." },
@@ -410,7 +413,7 @@ export const EXERCICES = [
       const enT = large ? tGe : tLe;
       const plusGrand = Math.max(r1, r2);
       return {
-        enonce: `<p>Résous dans $\\mathbb{R}$ l’inéquation $${ineq}$, en posant $t = e^{x}$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$.</p>`,
+        enonce: `<p>Résous dans $\\mathbb{R}$ l’inéquation $${ineq}$, en posant $t = e^{x}$. On donne ${lnDonnes([2, 3, 5])}.</p>`,
         questions: [
           {
             type: "qcm",
@@ -423,7 +426,7 @@ export const EXERCICES = [
           },
           {
             type: "nombre",
-            q: cas === 0 ? "Quelle est la plus grande des bornes finies de $S$ ? (valeur approchée à $0{,}01$ près)" : "Quelle est la borne finie de $S$ ? (valeur approchée à $0{,}01$ près)",
+            q: "Quelle est la plus grande borne finie de $S$ ? (valeur approchée à $0{,}01$ près)",
             reponse: Math.log(plusGrand),
             tol: { abs: 0.015 },
             indice: "Chaque borne en $x$ est le logarithme d’une racine $t$.",
@@ -433,7 +436,7 @@ export const EXERCICES = [
         correction: [
           { tex: `(t ${sgSigne(-r1)})(t ${sgSigne(-r2)}) ${large ? "\\ge" : "\\le"} 0`, r: `Avec $t = e^{x} > 0$, le trinôme se factorise par ses racines $${r1}$ et $${r2}$.` },
           { tex: large ? `t \\le ${r1} \\ \\text{ou}\\ t \\ge ${r2}` : `${r1} \\le t \\le ${r2}`, r: large ? "Un trinôme est positif à l’extérieur de ses racines." : "Un trinôme est négatif entre ses racines." },
-          { tex: `S = ${bonne}`, r: (cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.`) + (plusGrand === 4 || r1 === 4 ? " Ici $\\ln 4 = 2\\ln 2 \\approx 1{,}38$." : "") },
+          { tex: `S = ${bonne}`, r: (cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.`) + (plusGrand === 4 || r1 === 4 ? ` Ici $\\ln 4 = 2\\ln 2 \\approx 2 \\times ${frTex(Math.log(2), 2)} \\approx ${frTex(2 * Number(Math.log(2).toFixed(2)), 2)}$.` : "") },
         ],
       };
     },
@@ -475,7 +478,7 @@ export const EXERCICES = [
       if (type === 1) {
         const k = h.pick([2, 3, 5, 7]);
         return {
-          enonce: `<p>Soit $f(x) = e^{x} - ${k}$ pour tout réel $x$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$, $\\ln 7 \\approx 1{,}95$.</p>`,
+          enonce: `<p>Soit $f(x) = e^{x} - ${k}$ pour tout réel $x$. On donne ${lnDonnes([2, 3, 5, 7])}.</p>`,
           questions: [
             {
               type: "qcm",
@@ -566,7 +569,7 @@ export const EXERCICES = [
           ],
           correction: [
             { tex: `u(x) = ${lin1}, \\quad v(x) = ${ecx}`, r: "On reconnaît un produit." },
-            { tex: `u'(x) = ${a}, \\quad v'(x) = ${co(c)}${ecx}`, r: `La dérivée de $${ecx}$ est $${c}$ fois $${ecx}$ : $(e^{${kx(c)}})' = ${c}\\,e^{${kx(c)}}$.` },
+            { tex: `u'(x) = ${a}, \\quad v'(x) = ${co(c)}${ecx}`, r: `On multiplie par la dérivée de l’exposant : $(${ecx})' = ${co(c)}${ecx}$.` },
             { tex: `\\begin{aligned} f'(x) &= u'v + uv' \\\\ &= ${co(a)}${ecx} + (${lin1}) \\times ${c < 0 ? `(${co(c)}${ecx})` : `${co(c)}${ecx}`} \\end{aligned}`, r: "$(uv)' = u'v + uv'$." },
             { tex: `f'(x) = ${bonne}`, r: `On factorise par $${ecx}$.` },
             { tex: `f'(0) = ${a} + ${wrap(c)} \\times ${wrap(b)} = ${f0}`, r: "$e^{0} = 1$." },
@@ -640,7 +643,7 @@ export const EXERCICES = [
           { tex: `u(x) = e^{x}, \\quad v(x) = ${den}`, r: "On reconnaît un quotient." },
           { tex: "u'(x) = e^{x}, \\quad v'(x) = 1", r: "$(e^{x})' = e^{x}$ et $(x + a)' = 1$." },
           { tex: `f'(x) = \\dfrac{e^{x}(${den}) - e^{x}}{(${den})^{2}} = \\dfrac{(${a > 0 ? `x + ${a - 1}` : `x - ${1 - a}`})e^{x}}{(${den})^{2}}`, r: "$\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^{2}}$." },
-          { tex: `f'(0) = \\dfrac{${a - 1}}{${a * a}} = ${fracTex(a - 1, a * a)} \\approx ${frTex(v, 2)}`, r: "$e^{0} = 1$ et $(0 + a)^{2} = a^{2}$." },
+          { tex: `f'(0) = \\dfrac{${a - 1}}{${a * a}}${fracTex(a - 1, a * a) === `\\dfrac{${a - 1}}{${a * a}}` ? "" : ` = ${fracTex(a - 1, a * a)}`} \\approx ${frTex(v, 2)}`, r: "$e^{0} = 1$ et $(0 + a)^{2} = a^{2}$." },
         ],
       };
     },

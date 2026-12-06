@@ -103,13 +103,14 @@ export const EXPONENTIELLE: CatalogueLecon = {
     "exp-equation": {
       capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "signe de b mal changé": "inattention",
+        "absence de solution conclue à tort": "aucune",
         "x = eᵏ": "exp.reciproque-confondue",
         "x = ln(−k) quand k ≤ 0": "exp.t-negatif",
         "ln d’un négatif": "exp.t-negatif",
-        "diviser par a oublié": "isoler.coefficient-oublie",
+        "signe de b mal changé": "inattention",
         "eᵘ = 0 pris pour u = 0": "aucune",
         "ln 0 pris pour un nombre": "ln.domaine-oublie",
+        "diviser par a oublié": "isoler.coefficient-oublie",
       },
     },
     "exp-inequation": {
