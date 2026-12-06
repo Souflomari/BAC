@@ -24,8 +24,8 @@ export default {
     q3: ["ACTIVITE", "-", "-", "-"],
   },
   g: {
-    "noyau-composition": ["noy.composition", "noy.composition", "-", "-", "rad.conditions-exterieures"],
-    "equation-desintegration": ["-", "-", "i", "-", "-"],
+    "noyau-composition": { "Z et A inversés": "noy.composition", "nombre de neutrons = A": "noy.composition", "isotopes = même nombre de neutrons": "-", "isotopes = même A": "-", "autre élément (Z différent)": "-", "radioactivité provoquée ou prévisible": "rad.conditions-exterieures", "ion confondu avec noyau radioactif": "-" },
+    "equation-desintegration": { "α ne change que A": "-", "A conservé à tort en α": "-", "particule β comptée comme un nucléon": "-", "signe de la charge de la particule": "i", "charge de la particule oubliée": "-", "charge de la particule ajoutée au lieu d’être retranchée": "i", "type de radioactivité confondu": "-", "γ change Z ou A": "-" },
     "fraction-demivies": ["rad.puissance-demivies", "rad.restants-desintegres"],
     "lire-demivie-tau": { "τ confondu avec t½": "phys.tau-demivie", "lire a₀/4 au lieu de a₀/2": "i", "τ = t½ × ln 2": "i", "t½ = 1/λ": "phys.tau-demivie", "τ donné pour λ": "-" },
     "lambda-unites": { "dimension de λ inversée": "-", "unités non converties": "i", "t½ = 1/λ": "phys.tau-demivie", "λ = ln 2 × t½": "i", "τ confondu avec t½": "phys.tau-demivie", "τ = t½ × ln 2": "i" },
@@ -34,7 +34,7 @@ export default {
     "desintegres-entre-dates": ["rad.puissance-demivies", "-", "rad.restants-desintegres"],
     "datation-c14": { "décroissance prise pour linéaire": "rad.part-du-depart", "signe du logarithme": "rad.signe-log", "t½ = 1/λ": "phys.tau-demivie" },
     "choisir-radioelement": ["-", "-"],
-    "bac-complet": { "α ne change que A": "-", "signe de la charge de l’électron": "i", "τ confondu avec t½": "phys.tau-demivie", "lire a₀/4 au lieu de a₀/2": "i", "t½ = 1/λ": "phys.tau-demivie", "expression littérale inversée": "-", "unités non converties": "i", "activité prise pour N": "-", "restants pris pour désintégrés": "rad.restants-desintegres", "signe du logarithme": "rad.signe-log" },
-    "nz-diagramme": ["-", "-", "-"],
+    "bac-complet": { "α ne change que A": "-", "particule β comptée comme un nucléon": "-", "charge de la particule oubliée": "-", "charge de la particule ajoutée au lieu d’être retranchée": "i", "signe de la charge de la particule": "i", "τ confondu avec t½": "phys.tau-demivie", "lire a₀/4 au lieu de a₀/2": "i", "t½ = 1/λ": "phys.tau-demivie", "expression littérale inversée": "-", "unités non converties": "i", "activité prise pour N": "-", "restants pris pour désintégrés": "rad.restants-desintegres", "signe du logarithme": "rad.signe-log" },
+    "nz-diagramme": { "inverser zones β⁻ et β⁺": "-", "confondre zone α et β⁻": "-", "confondre zone α et β⁺": "-", "noyau radioactif pris pour stable": "-", "sens de déplacement inversé dans (N, Z)": "-", "N et Z confondus": "-" },
   },
 };
