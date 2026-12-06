@@ -414,7 +414,7 @@ const CTL={
       const dispo=()=>{if(S.nOk||S.nMontre)return;S.nDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
       const sync=()=>{const n=Math.round(sc.p.n);rn.value=idx();$('#on').textContent=ent(n);
         if(n>=T.SEUIL_JOURS&&!S.nOk&&!S.nMontre){S.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
-        $('#nfb').innerHTML=ty(S.nOk||S.nMontre?`Au jour 5, ${fr(D[5],4)} ; au jour 10, ≈ ${fmt6(D[10])}. Le sommet de chaque dent monte de moins en moins, et le creux tend vers 1.`:'Fais glisser le nombre de jours vers la droite. Que devient la quantité ?');};
+        $('#nfb').innerHTML=ty(S.nOk||S.nMontre?`Au jour 5, ${fmt6(D[5])} ; au jour 10, ≈ ${fmt6(D[10])}. Le sommet de chaque dent monte de moins en moins, et le creux tend vers 1.`:'Fais glisser le nombre de jours vers la droite. Que devient la quantité ?');};
       // le curseur attend le pari : manipulé avant, il donnerait la réponse
       const libre=()=>{rn.disabled=ctx.rep('plateau')==null;};libre();
       root.querySelectorAll('#body .opt').forEach(o=>o.addEventListener('click',()=>setTimeout(libre,0)));

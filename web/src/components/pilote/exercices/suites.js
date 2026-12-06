@@ -719,8 +719,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `v_{n+1} = \\dfrac{${moins("f(u_n)", al)}}{${moins("f(u_n)", be)}} = \\dfrac{${coef(A, pv("u_n", al))}}{${coef(B, pv("u_n", be))}}`, r: `Car $f(\\alpha) = \\alpha$ et $f(\\beta) = \\beta$ : $f(x) - \\alpha$ et $f(x) - \\beta$ se factorisent, avec le même dénominateur $${coef(c, "x")}${plus(d)}$, qui se simplifie.` },
-          { tex: `v_{n+1} = \\dfrac{${A}}{${B}}\\,v_n = ${nb(lam)}\\,v_n`, r: "Le quotient des deux facteurs est la raison de $(v_n)$." },
-          { tex: `v_0 = \\dfrac{${moins(u0, al)}}{${moins(u0, be)}} = ${nb(v0)}`, r: "On applique la formule de $v_n$ au rang $0$." },
+          { tex: `v_{n+1} = ${B < 0 ? "-" : ""}\\dfrac{${A * (B < 0 ? -1 : 1)}}{${Math.abs(B)}}\\,v_n = ${nb(lam)}\\,v_n`, r: "Le quotient des deux facteurs est la raison de $(v_n)$." },
+          { tex: `v_0 = \\dfrac{${moins(u0, al)}}{${moins(u0, be)}} ${egal(v0)}`, r: "On applique la formule de $v_n$ au rang $0$." },
         ],
       };
     },

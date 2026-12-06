@@ -78,7 +78,7 @@ export function ExS2({ graine }: { graine: number }) {
 
   const ell = egaliteTex("\\ell", l);
   const equation = S.hom
-    ? `$\\dfrac{${S.hom[0]}\\ell+${S.hom[1]}}{\\ell+${S.hom[2]}} = \\ell \\iff \\ell^{2} ${S.hom[2] - S.hom[0] < 0 ? "-" : "+"} ${Math.abs(S.hom[2] - S.hom[0])}\\ell - ${S.hom[1]} = 0$, dont les solutions sont $${nt(l)}$ et $${nt(S.autre!)}$ ; seule $${nt(l)}$ est dans $[${nt(m)} ; ${nt(M)}]$`
+    ? `$\\dfrac{${S.hom[0]}\\ell+${S.hom[1]}}{\\ell+${S.hom[2]}} = \\ell \\iff \\ell^{2} ${S.hom[2] - S.hom[0] < 0 ? "-" : "+"} ${Math.abs(S.hom[2] - S.hom[0]) === 1 ? "" : Math.abs(S.hom[2] - S.hom[0])}\\ell - ${S.hom[1]} = 0$, dont les solutions sont $${nt(l)}$ et $${nt(S.autre!)}$ ; seule $${nt(l)}$ est dans $[${nt(m)} ; ${nt(M)}]$`
     : `$${nt(S.ab![0])}\\,\\ell + ${nt(S.ab![1])} = \\ell \\iff \\ell = \\dfrac{${nt(S.ab![1])}}{1 - ${nt(S.ab![0])}}$`;
   const CORR = [
     `Hérédité : si $${nt(m)} \\le u_n \\le ${nt(M)}$, $f$ croissante donne $${fmT} \\le u_{n+1} \\le ${fMT}$, avec $${nt(m)} \\le ${fmT}$ et $${fMT} \\le ${nt(M)}$ ; l’initialisation est $${nt(m)} \\le u_0 \\le ${nt(M)}$.`,
