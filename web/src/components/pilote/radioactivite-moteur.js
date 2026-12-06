@@ -32,9 +32,9 @@
 import { monterLecon } from "./noyau";
 import { lireNombre, proche } from "./exercices/nombre";
 import {
-  NB, fr, ent, sig3, sciH, TN, TS, nucT, outilsScene, mulberry32, tirerDes, serie,
+  NB, fr, ent, sig3, sciH, sciF, TN, TS, nucT, outilsScene, mulberry32, tirerDes, serie,
   DE, ND, TV, EK, LAMD, TH, NA, N_U, T14, IRHOUD, IRH_DV, IRH_FRAC, N_C14_1G, IRH_RESTE, AGE30,
-  T_THORON, DEPUIS, PERTE_U, T_I, LAM_I, T95, M_I, N0_I, A0_SAISIE,
+  T_THORON, T_U238, T_TRITIUM, T_K40, PERTE_C14_10, milliards, RUTH, DEPUIS, PERTE_U, T_I, LAM_I, T95, M_I, N0_I, A0_SAISIE,
 } from "./radioactivite-outils";
 import { scenesA } from "./radioactivite-scenes-a";
 import { scenesB } from "./radioactivite-scenes-b";
@@ -64,7 +64,7 @@ const GRANDES=[];for(let s=0;s<10;s++)GRANDES.push(serie(rng,10000).map(n=>n/100
 /* ---------- les trois pièges des copies (scène du bilan) ---------- */
 const QUIZ=[
   {tag:'QCM du bac 2023',big:'*t* = 2 *t*_{1/2}',sub:'quelle part des noyaux s’est désintégrée ?',r1:'il reste *N*_{0}/4, soit 25 %',r2:'donc 75 % se sont désintégrés'},
-  {tag:'sujet 2022, question 3.2',big:'λ = ln 2 / *t*_{1/2}',sub:'*t*_{1/2} = 8 jours ; *a*_{0} en becquerels',r1:'convertir : 8 jours = 691 200 s',r2:`λ ≈ 1,00 × 10^{−6} s^{−1}`},
+  {tag:'sujet 2022, question 3.2',big:'λ = ln 2 / *t*_{1/2}',sub:'*t*_{1/2} = 8 jours ; *a*_{0} en becquerels',r1:`convertir : ${T_I} jours = ${ent(T_I*86400)} s`,r2:`λ ≈ ${sciF(LAM_I,2)} s^{−1}`},
   {tag:'sujets 2021, 2022 et 2024',big:'*a* = 8,0 × 10^{6} Bq',sub:'combien de noyaux *N* ?',r1:'*a* = λ*N*, donc *N* = *a* / λ',r2:'l’activité compte des désintégrations par seconde'},
 ];
 scenesA(ctx,O);
@@ -146,7 +146,7 @@ function rappelEnigme(){const j=S.first.enigme;if(j==null)return '';
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
 {cle:'sav-test',beat:0,scene:'atome',set:{atom:1,zoom:0,q:1,nota:0,iso:0,emit:0},sujet:'la composition d’un noyau',
-  text:[`Ce qu’il faut savoir : juste du premier coup, tu passes. QCM du bac 2022 : le [[noyau]] ${nuc(14,6,'C')} contient…`],
+  text:[`Ce qu’il faut savoir : juste du premier coup, tu passes. QCM du bac 2022 (rattrapage) : le [[noyau]] ${nuc(14,6,'C')} contient…`],
   verifie:{...VF([
     ['6 protons et 8 neutrons',true,'Oui : 6 protons en bas, 14 nucléons en haut : 8 neutrons.'],
     ['6 protons et 14 neutrons',false,'En haut, 14 compte tous les nucléons : 14 − 6 = 8 neutrons.','Le nombre du haut compte-t-il seulement les neutrons ?'],
@@ -209,7 +209,7 @@ const STEPS=[
     ['Il perd 2 nucléons, dont 2 protons','α compte 4 nucléons : <i>A</i> baisse de 4, <i>Z</i> de 2. Le noyau fils est le thorium 234.']]),
     apres:{tex:[[tx`${nucT(238,92,'U')}\longrightarrow ${nucT(234,90,'Th')}+${nucT(4,2,'He')}`,'uranium 238 donne thorium 234 plus hélium 4']]}}},
 {cle:'betaplus',beat:2,scene:'transmutation',set:{u:0,cas:1},
-  text:[`Le fluor 18 (imagerie médicale) émet un [[positon]] ${nuc(0,'+1','e')} : comme un électron, mais de charge +1. C’est la radioactivité ${bp}. Que devient <i>Z</i> ?`],
+  text:[`Le fluor 18 (imagerie médicale) émet un [[positon]] ${nuc(0,'+1','e')} : comme un électron, mais de charge +<i>e</i> (nombre de charge +1). C’est la radioactivité ${bp}. Que devient <i>Z</i> ?`],
   pari:{reveal:[{p:{u:1},d:3200}],...BET([
     ['<i>Z</i> augmente de 1',`Ce serait vrai en ${bm}. Ici la particule emporte +1 : <i>Z</i> passe de 9 à 8, de l’oxygène 18.`],
     ['<i>Z</i> diminue de 1','Oui : la charge se conserve, 9 = 8 + 1, et <i>A</i> ne change pas. De l’oxygène 18.',1],
@@ -220,7 +220,7 @@ const STEPS=[
   pari:{reveal:[{p:{rv:1},d:1100}],...BET([
     ['Il diminue <i>Z</i> de 1',`γ n’a pas de charge. C’est ${bm} qui fait passer <i>Z</i> de 77 à 78.`],
     ['Il diminue <i>A</i> de 1','γ n’emporte aucun nucléon : <i>A</i> ne change pas. C’est une onde électromagnétique.'],
-    ['Ni <i>A</i> ni <i>Z</i>','Oui : γ n’a ni masse ni charge. Il accompagne α ou β sans changer l’équation.',1]]),
+    ['Ni <i>A</i> ni <i>Z</i>','Oui : γ n’a ni masse ni charge. Il accompagne α ou β sans changer <i>A</i> ni <i>Z</i>.',1]]),
     apres:{tex:[[tx`${nucT(192,77,'Ir')}\longrightarrow ${nucT(192,78,'Pt')}^{*}+${nucT(0,-1,'e')}`,'iridium 192 donne platine 192 excité plus un électron'],[tx`${nucT(192,78,'Pt')}^{*}\longrightarrow ${nucT(192,78,'Pt')}+\gamma`,'le platine 192 excité se désexcite en émettant un rayonnement gamma']]}}},
 {cle:'nz',beat:2,scene:'nz',set:{pt:1,fl:0,dom:0},sujet:'le diagramme (N, Z)',
   text:['Range les noyaux sur un diagramme : <i>N</i> en abscisse, <i>Z</i> en ordonnée. Les noyaux stables y dessinent une bande, la vallée de stabilité.',
@@ -298,11 +298,11 @@ const STEPS=[
     {tex:tx`N(3\,t_{1/2})=\dfrac12\times\dfrac{N_0}{4}=\dfrac{N_0}{8}`,alt:'N(3 t½) = ½ × N₀/4 = N₀/8',r:'Une division par 2 à chaque demi-vie.',p:{st3:1}},
     {tex:tx`N(n\,t_{1/2})=\dfrac{N_0}{2^{n}}`,alt:'N(n t½) = N₀/2ⁿ',r:`Divisé <i>n</i> fois par 2 : par 2<sup><i>n</i></sup>, pas par <i>n</i>. C’est ce qui <b>reste</b> ; les noyaux désintégrés sont ${N0} − ${N0}/2<sup><i>n</i></sup>.`,p:{st4:1}}]},
 {cle:'ruther',beat:4,scene:'ruther',tag:'1900 · Montréal',set:{pts:0,rest:0,stairs:0},seq:[{p:{pts:1},d:1000,w:200}],
-  text:['Des noyaux véritables font-ils pareil ? Voici les mesures de Rutherford sur le gaz de l’énigme.',{t:'Son rayonnement tombe à la moitié en une minute environ : 0,51 à 62 s.',a:0},'Au bout de combien de temps tombe-t-il au quart ?'],
+  text:['Des noyaux véritables font-ils pareil ? Voici les mesures de Rutherford sur le gaz de l’énigme.',{t:`Son rayonnement tombe à la moitié en une minute environ : ${fr(RUTH[2][1],2)} à ${RUTH[2][0]} s.`,a:0},'Au bout de combien de temps tombe-t-il au quart ?'],
   pari:{reveal:[{p:{rest:1},d:1400},{p:{stairs:1},d:1600}],...BET([
-    ['Vers 1 min 30 s','Un quart, c’est la moitié de la moitié : deux demi-vies, donc vers 2 min. Sa mesure à 118 s : 0,23, presque un quart.'],
-    ['Vers 2 min','Oui : la moitié de la moitié, deux demi-vies. Sa mesure à 118 s : 0,23, presque un quart.',1],
-    ['Vers 4 min','Quatre minutes, ce serait quatre demi-vies : un seizième. Le quart, c’est deux demi-vies, vers 2 min. Sa mesure à 118 s : 0,23.']])}},
+    ['Vers 1 min 30 s',`Un quart, c’est la moitié de la moitié : deux demi-vies, donc vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`],
+    ['Vers 2 min',`Oui : la moitié de la moitié, deux demi-vies. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`,1],
+    ['Vers 4 min',`Quatre minutes, ce serait quatre demi-vies : un seizième. Le quart, c’est deux demi-vies, vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}.`]])}},
 {cle:'v-demivie',beat:4,scene:'loi',set:{st1:1,st2:1,st3:1,st4:1,stSym:1,run:0},sujet:'N₀/2ⁿ après n demi-vies',
   text:['L’iode 131 a une demi-vie de 8 jours.',`Au bout de 24 jours, quelle part des noyaux initiaux ${N0} reste-t-il ?`],
   verifie:VF([
@@ -376,7 +376,7 @@ const STEPS=[
     {tex:tx`e^{-\lambda t_{1/2}}=\dfrac12\iff e^{\lambda t_{1/2}}=2`,alt:'e^(−λ t½) = 1/2 ⇔ e^(λ t½) = 2',r:`On divise par ${N0}, qui n’est pas nul, puis on prend l’inverse.`}],
   pari:{label:'La ligne suivante ?',reveal:[{p:{st1:1,th:1},d:700}],
     apres:{tex:[[tx`t_{1/2}=\dfrac{\ln 2}{\lambda}`,'t½ = ln 2 / λ']],
-      html:`<p class="small">${N0} a disparu : la demi-vie ne dépend pas du nombre de noyaux. Pour les dés : ln 2 / ${fr(LAMD,3)} ≈ ${fr(TH,2)} tics, la largeur d’une marche.</p>`},opts:[
+      html:`<p class="small">${N0} a disparu : la demi-vie ne dépend pas du nombre de noyaux. Pour les dés : ln 2 / ${fr(LAMD,4)} ≈ ${fr(TH,2)} tics, la largeur d’une marche.</p>`},opts:[
     {t:`λ ${Th} = ln 2`,ok:true,fb:'Oui : e<sup><i>x</i></sup> = 2 ⇔ <i>x</i> = ln 2.'},
     {t:`λ ${Th} = 2`,indice:'Pour enlever une exponentielle, quelle fonction applique-t-on ?',fb:'On enlève l’exponentielle avec le logarithme : e<sup><i>x</i></sup> = 2 ⇔ <i>x</i> = ln 2.'},
     {t:`λ ${Th} = 1`,indice:'Si λ<i>t</i> valait 1, que vaudrait e<sup>λ<i>t</i></sup> ? Est-ce 2 ?',fb:`Ce serait écrire ${Th} = 1/λ : l’erreur classique. e<sup>1</sup> ≈ 2,72, pas 2. Il faut λ ${Th} = ln 2 ≈ 0,69.`}]}},
@@ -445,13 +445,13 @@ const STEPS=[
 {cle:'v-datation',beat:7,scene:'choix',set:{obj:1,vin:0},sujet:'choisir le radioélément',
   text:['Pour vérifier l’âge d’un vin d’une dizaine d’années, quel radioélément choisir ?'],
   verifie:{...VF([
-    ['le tritium (12,3 ans)',true,'Oui : sa demi-vie est à l’échelle de 10 ans. En 10 ans, il en disparaît près de la moitié : la différence se mesure bien.'],
-    [`le carbone 14 (${ent(T14)} ans)`,false,'En 10 ans, le carbone 14 ne perd que 0,12 % : la différence serait trop petite pour être mesurée.','En 10 ans, quelle part du carbone 14 a disparu ?'],
-    ['le potassium 40 (1,25 milliard d’années)',false,'En 10 ans, il ne perd que quelques milliardièmes : rien de mesurable.','Sa demi-vie est-elle à l’échelle de 10 ans ?']]),reveal:[{p:{vin:1},d:900}]}},
+    [`le tritium (${fr(T_TRITIUM,1)} ans)`,true,'Oui : sa demi-vie est à l’échelle de 10 ans. En 10 ans, il en disparaît près de la moitié : la différence se mesure bien.'],
+    [`le carbone 14 (${ent(T14)} ans)`,false,`En 10 ans, le carbone 14 ne perd que ${fr(PERTE_C14_10,2)} % : la différence serait trop petite pour être mesurée.`,'En 10 ans, quelle part du carbone 14 a disparu ?'],
+    [`le potassium 40 (${milliards(T_K40,2)})`,false,'En 10 ans, il ne perd que quelques milliardièmes : rien de mesurable.','Sa demi-vie est-elle à l’échelle de 10 ans ?']]),reveal:[{p:{vin:1},d:900}]}},
 
 /* ===== 8. la réponse à l'énigme ===== */
 {cle:'reponse',beat:8,scene:'enigme',set:{thor:1,ura:1,rep:0},seq:[{p:{rep:1},d:1200,w:300}],
-  text:()=>[rappelEnigme(),`Le gaz de Rutherford, le thoron, a une demi-vie de ${fr(T_THORON,0)} s ; l’uranium 238, de 4,5 milliards d’années.`,
+  text:()=>[rappelEnigme(),`Le gaz de Rutherford, le thoron, a une demi-vie de ${fr(T_THORON,0)} s ; l’uranium 238, de ${milliards(T_U238)}.`,
     {t:`Chaque sorte de noyau a sa constante λ. Depuis 1896, l’uranium de Becquerel n’a perdu que ${fr(PERTE_U*1e8,0)} cent-millionièmes de ses noyaux : son activité n’a pas bougé.`,a:0},
     {t:'Ce que ça a changé : des horloges pour dater, et des noyaux choisis pour soigner, comme l’iode 131.',a:0,fort:true}]},
 
@@ -534,11 +534,11 @@ const mots={
     fig:fig(`${O.noyauHTML(70,56,40,6,6,9)}${O.noyauHTML(220,56,40,6,8,9)}<text x="70" y="120" text-anchor="middle" class="t-lab s-ink">carbone 12</text><text x="220" y="120" text-anchor="middle" class="t-lab s-ink">carbone 14</text>`,'Carbone 12 : 6 protons et 6 neutrons ; carbone 14 : 6 protons et 8 neutrons')},
   phosphorescent:{t:'phosphorescent',d:'Qui continue de luire un moment dans l’obscurité après avoir reçu de la lumière. Les sels d’uranium de Becquerel brillaient ainsi après une exposition au soleil.'},
   rayonnement:{t:'rayonnement',d:'De l’énergie, ou des particules, lancées par une source : invisibles, elles traversent la matière. Ici, le rayonnement traverse le papier noir et noircit la plaque.'},
-  betamoins:{t:'particule β<sup>−</sup>',d:`Un électron émis par un noyau quand un de ses neutrons se change en proton. Il s’écrit ${nuc(0,-1,'e')} : aucun nucléon, une charge −1. C’est une particule, à ne pas confondre avec le rayonnement γ.`},
+  betamoins:{t:'particule β<sup>−</sup>',d:`Un électron émis par un noyau quand un de ses neutrons se change en proton. Il s’écrit ${nuc(0,-1,'e')} : aucun nucléon, une charge −<i>e</i> (nombre de charge −1). C’est une particule, à ne pas confondre avec le rayonnement γ.`},
   desintegration:{t:'désintégration',d:'Un noyau instable, le noyau père, se transforme en un autre noyau, le noyau fils, en émettant une particule : noyau père → noyau fils + particule. On ne peut ni la prévoir ni la provoquer.'},
   radioactivite:{t:'radioactivité',d:'La désintégration spontanée (sans cause extérieure) et aléatoire (imprévisible) d’un noyau instable : noyau père → noyau fils + particule. Le mot est dû à Marie et Pierre Curie.'},
   alpha:{t:'particule α',d:`Un noyau d’hélium ${nuc(4,2,'He')} : 2 protons et 2 neutrons. La radioactivité α concerne surtout les noyaux lourds.`},
-  positon:{t:'positon',d:`Une particule de même masse que l’électron, mais de charge +1 : ${nuc(0,'+1','e')}. Il est émis quand un proton du noyau se change en neutron : c’est la radioactivité β<sup>+</sup>.`},
+  positon:{t:'positon',d:`Une particule de même masse que l’électron, mais de charge +<i>e</i> (nombre de charge +1) : ${nuc(0,'+1','e')}. Il est émis quand un proton du noyau se change en neutron : c’est la radioactivité β<sup>+</sup>.`},
   gamma:{t:'rayonnement γ',d:'Une onde électromagnétique, comme la lumière, mais bien plus énergétique. Émis par un noyau fils formé avec trop d’énergie, il ne change ni <i>A</i> ni <i>Z</i>.'},
   soddy:{t:'lois de conservation',d:'Dans toute réaction nucléaire, le nombre total de nucléons (<i>A</i>) et la charge totale (<i>Z</i>) sont les mêmes avant et après. On les appelle aussi lois de Soddy.'},
   aleatoire:{t:'aléatoire',d:'Qui dépend du hasard : on ne peut pas savoir à l’avance quand un noyau donné va se désintégrer. On connaît seulement sa chance de le faire.'},
@@ -618,7 +618,7 @@ const CTL={
       if(S.n0ok){inp.value=S.n0val||'';fb.innerHTML=N0_BON;fini();}
       inp.addEventListener('input',()=>{ok.disabled=!inp.value.trim();});
       const tester=()=>{const v=lireNombre(inp.value);
-        if(!Number.isFinite(v)){fb.innerHTML='Écris un nombre, par exemple 4,6 × 10^15 ou 4,6e15.';return;}
+        if(!Number.isFinite(v)){fb.innerHTML='Écris un nombre, par exemple 3,2 × 10^12 ou 3,2e12.';return;}
         if(proche(v,N0_I,{rel:0.03})){S.n0ok=true;S.n0val=inp.value;fb.innerHTML=`Oui. ${N0_BON}`;fini();$('#next').focus();}
         else{S.n0essais=(S.n0essais||0)+1;fb.innerHTML=`<b>Pas tout à fait.</b> ${noteN0(v)}`;}
         ctx.voir(fb);};

@@ -233,8 +233,8 @@ scene("ruther", {
       return sg;
     });
     this.pts = RUTH.map(([t, v]) => E("circle", { cx: X(t), cy: Y(v), r: 7, class: "s-ink" }, g));
-    this.a62 = fx(g, X(62) + 14, Y(0.51) - 12, "0,51 à 62 s", "rd-fort s-ink");
-    this.a118 = fx(g, X(118) + 14, Y(0.23) - 12, "0,23 à 118 s : presque 1/4", "rd-fort s-a");
+    this.a62 = fx(g, X(RUTH[2][0]) + 14, Y(RUTH[2][1]) - 12, `${fr(RUTH[2][1], 2)} à ${RUTH[2][0]} s`, "rd-fort s-ink");
+    this.a118 = fx(g, X(RUTH[3][0]) + 14, Y(RUTH[3][1]) - 12, `${fr(RUTH[3][1], 2)} à ${RUTH[3][0]} s : presque 1/4`, "rd-fort s-a");
   },
   render() {
     const p = this.p;

@@ -71,13 +71,15 @@ export const RADIOACTIVITE: CatalogueLecon = {
   },
   gabarits: {
     "noyau-composition": {
-      capacites: ["pc-pc 1.2.1.1", "pc-sm 1.2.1.1", "pc-svt 1.2.1.1", "pc-pc 1.2.1.2", "pc-sm 1.2.1.2", "pc-svt 1.2.1.2", "pc-pc 1.2.1.5", "pc-sm 1.2.1.5", "pc-svt 1.2.1.5"], niveau: 1, optionsQcm: 4,
+      capacites: ["pc-pc 1.2.1.2", "pc-sm 1.2.1.2", "pc-svt 1.2.1.2", "pc-pc 1.2.1.1", "pc-sm 1.2.1.1", "pc-svt 1.2.1.1", "pc-pc 1.2.1.5", "pc-sm 1.2.1.5", "pc-svt 1.2.1.5"], niveau: 1, optionsQcm: 4,
       erreurs: {
         "Z et A inversés": "noy.composition",
         "nombre de neutrons = A": "noy.composition",
-        "isotopes = même A": "aucune",
+        "autre élément (Z différent)": "aucune",
         "isotopes = même nombre de neutrons": "aucune",
         "radioactivité provoquée ou prévisible": "rad.conditions-exterieures",
+        "ion confondu avec noyau radioactif": "aucune",
+        "isotopes = même A": "aucune",
       },
     },
     "equation-desintegration": {
@@ -85,9 +87,12 @@ export const RADIOACTIVITE: CatalogueLecon = {
       erreurs: {
         "A conservé à tort en α": "aucune",
         "α ne change que A": "aucune",
-        "signe de la charge de l’électron": "inattention",
-        "type de radioactivité": "aucune",
+        "charge de la particule ajoutée au lieu d’être retranchée": "inattention",
+        "type de radioactivité confondu": "aucune",
         "γ change Z ou A": "aucune",
+        "particule β comptée comme un nucléon": "aucune",
+        "charge de la particule oubliée": "aucune",
+        "signe de la charge de la particule": "inattention",
       },
     },
     "fraction-demivies": {
@@ -162,7 +167,7 @@ export const RADIOACTIVITE: CatalogueLecon = {
       capacites: ["pc-pc 1.2.1.8", "pc-sm 1.2.1.8", "pc-svt 1.2.1.8", "pc-pc 1.2.1.10", "pc-sm 1.2.1.10", "pc-svt 1.2.1.10", "pc-pc 1.2.1.11", "pc-sm 1.2.1.11", "pc-svt 1.2.1.11", "pc-pc 1.2.1.13", "pc-sm 1.2.1.13", "pc-svt 1.2.1.13"], niveau: 3, optionsQcm: 4,
       erreurs: {
         "α ne change que A": "aucune",
-        "signe de la charge de l’électron": "inattention",
+        "charge de la particule ajoutée au lieu d’être retranchée": "inattention",
         "τ confondu avec t½": "phys.tau-demivie",
         "lire a₀/4 au lieu de a₀/2": "inattention",
         "t½ = 1/λ": "phys.tau-demivie",
@@ -171,14 +176,20 @@ export const RADIOACTIVITE: CatalogueLecon = {
         "activité prise pour N": "aucune",
         "restants pris pour désintégrés": "rad.restants-desintegres",
         "signe du logarithme": "rad.signe-log",
+        "particule β comptée comme un nucléon": "aucune",
+        "charge de la particule oubliée": "aucune",
+        "signe de la charge de la particule": "inattention",
       },
     },
     "nz-diagramme": {
       capacites: ["pc-pc 1.2.1.3", "pc-sm 1.2.1.3", "pc-svt 1.2.1.3", "pc-pc 1.2.1.4", "pc-sm 1.2.1.4", "pc-svt 1.2.1.4"], niveau: 2, optionsQcm: 4,
       erreurs: {
-        "confondre zone α et β⁻": "aucune",
+        "noyau radioactif pris pour stable": "aucune",
+        "confondre zone α et β⁺": "aucune",
         "inverser zones β⁻ et β⁺": "aucune",
         "sens de déplacement inversé dans (N, Z)": "aucune",
+        "N et Z confondus": "aucune",
+        "confondre zone α et β⁻": "aucune",
       },
     },
   },

@@ -55,6 +55,14 @@ const partitif = (nom) => { const n = nom.replace(/^(le |la |l’)/, ""); return
 /** « 95 % » hors formule : une espace fine insécable */
 const PC = " %";
 
+/** un entier à la française : 12 813 (espace fine insécable) ; puis pour KaTeX (12\,813) */
+const milliers = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const milliersTex = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,");
+/** « = 4,0 × 10^16 » quand l'écriture à 2 à 4 chiffres est exacte, « ≈ 3,75 × … » sinon (KaTeX) */
+const egalSci = (x) => { for (let c = 2; c <= 4; c++) if (Math.abs(Number(x.toPrecision(c)) - x) <= 1e-9 * Math.abs(x)) return `= ${sci(x, c)}`; return `\\approx ${sci(x, 3)}`; };
+/** « = 276 » quand le résultat est exact, « ≈ 1,6 » sinon (KaTeX) */
+const egalD = (x, d) => (Math.abs(x - Number(x.toFixed(3))) < 1e-9 ? `= ${frsT(x)}` : `\\approx ${frTex(x, d)}`);
+
 /* ---------- les noyaux (réels) ---------- */
 const ELEMENTS = [
   ["H", "hydrogène", 1, [1, 2, 3]], ["He", "hélium", 2, [3, 4]], ["C", "carbone", 6, [12, 13, 14]], ["N", "azote", 7, [14, 15]],
@@ -70,7 +78,7 @@ const TOUS = ELEMENTS.flatMap(([X, nom, Z, As]) => As.map((A) => ({ X, nom, Z, A
 const DESINT = [
   ["C", "carbone", 14, 6, "N", "azote", "bm"], ["I", "iode", 131, 53, "Xe", "xénon", "bm"], ["Ir", "iridium", 192, 77, "Pt", "platine", "bm"],
   ["Sr", "strontium", 90, 38, "Y", "yttrium", "bm"], ["Co", "cobalt", 60, 27, "Ni", "nickel", "bm"], ["P", "phosphore", 32, 15, "S", "soufre", "bm"],
-  ["H", "tritium", 3, 1, "He", "hélium", "bm"], ["Cs", "césium", 137, 55, "Ba", "baryum", "bm"],
+  ["H", "hydrogène", 3, 1, "He", "hélium", "bm"], ["Cs", "césium", 137, 55, "Ba", "baryum", "bm"],
   ["U", "uranium", 238, 92, "Th", "thorium", "al"], ["Pu", "plutonium", 238, 94, "U", "uranium", "al"], ["Ra", "radium", 226, 88, "Rn", "radon", "al"],
   ["Rn", "radon", 222, 86, "Po", "polonium", "al"], ["Po", "polonium", 210, 84, "Pb", "plomb", "al"], ["Am", "américium", 241, 95, "Np", "neptunium", "al"],
   ["F", "fluor", 18, 9, "O", "oxygène", "bp"], ["Na", "sodium", 22, 11, "Ne", "néon", "bp"], ["P", "phosphore", 30, 15, "Si", "silicium", "bp"],
@@ -95,7 +103,7 @@ const unSing = (u) => ({ jours: "jour", ans: "an", heures: "heure", min: "min" }
 /* ---------- une courbe a(t) dessinée (jetons de couleur seulement) ---------- */
 function pas(x) { const e = 10 ** Math.floor(Math.log10(x)); for (const m of [1, 2, 2.5, 5, 10]) if (m * e >= x - 1e-12) return m * e; return 10 * e; }
 function figureActivite({ a0m, e, th, u, xmax, s, tangente }) {
-  const L = 76, R = 600, T = 24, B = 312, ymax = Math.ceil(a0m) + 1;
+  const L = 80, R = 600, T = 44, B = 316, ymax = Math.ceil(a0m) + 1;
   const X = (t) => L + ((R - L) * t) / xmax, Y = (a) => B - ((B - T) * a) / ymax;
   const f = (v) => v.toFixed(1);
   let g = "";
@@ -106,11 +114,11 @@ function figureActivite({ a0m, e, th, u, xmax, s, tangente }) {
   g += `<path d="${d}" fill="none" stroke="var(--color-text-primary)" stroke-width="2.5"/>`;
   if (tangente) { const tau = th / LN2; g += `<line x1="${f(X(0))}" y1="${f(Y(a0m))}" x2="${f(X(tau))}" y2="${f(Y(0))}" stroke="var(--color-signal)" stroke-width="2" stroke-dasharray="7 5"/>`; }
   g += `<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="var(--color-text-primary)" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="var(--color-text-primary)" stroke-width="1.5"/>`;
-  for (let k = 0; k * s <= xmax + 1e-9; k++) { const t = k * s; g += `<text x="${f(X(t))}" y="${B + 22}" text-anchor="middle" font-size="15" fill="var(--color-text-secondary)">${frs(t)}</text>`; }
-  for (let a = 1; a <= ymax; a++) g += `<text x="${L - 10}" y="${f(Y(a) + 5)}" text-anchor="end" font-size="15" fill="var(--color-text-secondary)">${a}</text>`;
-  g += `<text x="${R}" y="${B + 44}" text-anchor="end" font-size="15" fill="var(--color-text-primary)">t (${u})</text>`;
-  g += `<text x="${L - 8}" y="${T - 6}" font-size="15" fill="var(--color-text-primary)">a (10<tspan dy="-6" font-size="11">${e}</tspan><tspan dy="6"> Bq)</tspan></text>`;
-  return `<svg viewBox="0 0 640 ${B + 56}" role="img" aria-label="Courbe de l’activité a(t) en fonction du temps">${g}</svg>`;
+  for (let k = 0; k * s <= xmax + 1e-9; k++) { const t = k * s; g += `<text x="${f(X(t))}" y="${B + 26}" text-anchor="middle" font-size="22" fill="var(--color-text-secondary)">${frs(t)}</text>`; }
+  for (let a = 1; a <= ymax; a++) g += `<text x="${L - 10}" y="${f(Y(a) + 7)}" text-anchor="end" font-size="22" fill="var(--color-text-secondary)">${a}</text>`;
+  g += `<text x="${R}" y="${B + 56}" text-anchor="end" font-size="22" fill="var(--color-text-primary)">t (${u})</text>`;
+  g += `<text x="${L - 8}" y="${T - 14}" font-size="22" fill="var(--color-text-primary)">a (10<tspan dy="-9" font-size="18">${e}</tspan><tspan dy="9"> Bq)</tspan></text>`;
+  return `<svg viewBox="0 0 640 ${B + 66}" role="img" aria-label="Courbe de l’activité a(t) en fonction du temps">${g}</svg>`;
 }
 
 export const EXERCICES = [
@@ -119,8 +127,8 @@ export const EXERCICES = [
     id: "noyau-composition",
     titre: "La composition d’un noyau ; les isotopes",
     niveau: 1,
-    capacites: CAP("1.2.1.1", "1.2.1.2", "1.2.1.5"),
-    erreurs: ["Z et A inversés", "nombre de neutrons = A", "isotopes = même nombre de neutrons", "isotopes = même A", "radioactivité provoquée ou prévisible"],
+    capacites: CAP("1.2.1.2", "1.2.1.1", "1.2.1.5"),
+    erreurs: ["Z et A inversés", "nombre de neutrons = A", "isotopes = même nombre de neutrons", "isotopes = même A", "autre élément (Z différent)", "radioactivité provoquée ou prévisible", "ion confondu avec noyau radioactif"],
     gen(h) {
       const el = h.pick(ELEMENTS.filter((x) => x[3].length >= 2));
       const [X, nom, Z, As] = el;
@@ -132,12 +140,12 @@ export const EXERCICES = [
       if (isobares.length) { const b = h.pick(isobares); opts.push({ t: `${$n(b.A, b.Z, b.X)} (${b.nom} ${b.A})`, fb: `Même nombre de masse ${A}, mais ${b.Z} protons au lieu de ${Z} : un autre élément. Des isotopes ont le même $Z$.`, erreur: "isotopes = même A" }); }
       if (isotones.length) { const b = h.pick(isotones); opts.push({ t: `${$n(b.A, b.Z, b.X)} (${b.nom} ${b.A})`, fb: `Il a aussi ${Nn} neutrons, mais ${b.Z} protons : un autre élément. Des isotopes ont le même nombre de <b>protons</b>.`, erreur: "isotopes = même nombre de neutrons" }); }
       const loin = TOUS.filter((x) => x.Z !== Z && x.A !== A && x.N !== Nn && !opts.some((o) => o.t.includes(`(${x.nom} ${x.A})`)));
-      while (opts.length < 3) { const b = h.pick(loin); if (!opts.some((o) => o.t.includes(`(${b.nom} ${b.A})`))) opts.push({ t: `${$n(b.A, b.Z, b.X)} (${b.nom} ${b.A})`, fb: `${b.Z} protons au lieu de ${Z} : c’est un autre élément.`, erreur: "isotopes = même A" }); }
+      while (opts.length < 3) { const b = h.pick(loin); if (!opts.some((o) => o.t.includes(`(${b.nom} ${b.A})`))) opts.push({ t: `${$n(b.A, b.Z, b.X)} (${b.nom} ${b.A})`, fb: `${b.Z} protons au lieu de ${Z} : c’est un autre élément.`, erreur: "autre élément (Z différent)" }); }
       const qDef = h.melange([
         { t: "Un noyau instable qui se désintègre spontanément en émettant une particule", ok: true },
         { t: "Un noyau instable dont on peut calculer l’instant exact de désintégration", fb: "La désintégration d’un noyau individuel est aléatoire : on ne peut pas prévoir son instant exact.", erreur: "radioactivité provoquée ou prévisible" },
         { t: "Un noyau qui ne se désintègre que s’il est chauffé ou soumis à la lumière", fb: "La radioactivité est spontanée et indépendante des conditions extérieures (température, pression, lumière).", erreur: "radioactivité provoquée ou prévisible" },
-        { t: "Un atome qui a gagné ou perdu un ou plusieurs électrons de son cortège", fb: "Un atome qui gagne ou perd des électrons est un ion ; la radioactivité concerne le noyau.", erreur: "radioactivité provoquée ou prévisible" },
+        { t: "Un atome qui a gagné ou perdu un ou plusieurs électrons de son cortège", fb: "Un atome qui gagne ou perd des électrons est un ion ; la radioactivité concerne le noyau.", erreur: "ion confondu avec noyau radioactif" },
       ]);
       const tolE = { abs: 0.01 };
       return {
@@ -167,7 +175,7 @@ export const EXERCICES = [
     titre: "Compléter une équation de désintégration",
     niveau: 2,
     capacites: CAP("1.2.1.6", "1.2.1.7", "1.2.1.8", "1.2.1.9"),
-    erreurs: ["α ne change que A", "signe de la charge de l’électron", "γ change Z ou A", "A conservé à tort en α"],
+    erreurs: ["α ne change que A", "A conservé à tort en α", "particule β comptée comme un nucléon", "signe de la charge de la particule", "charge de la particule oubliée", "charge de la particule ajoutée au lieu d’être retranchée", "type de radioactivité confondu", "γ change Z ou A"],
     gen(h) {
       const [X, nomX, A, Z, Y, nomY, ty] = h.pick(DESINT);
       const [a, z, P] = PART[ty];
@@ -180,23 +188,23 @@ export const EXERCICES = [
         enonce = `<p>Le noyau ${$n(A, Z, X)} (${nomX} ${A}) se désintègre en un noyau ${partitif(nomY)} en émettant la particule ${$n(a, zTex(z), P)} :</p>$$${nuc(A, Z, X)} \\longrightarrow {}^{A'}_{Z'}\\mathrm{${Y}} + ${nuc(a, zTex(z), P)}$$`;
         const pA = ty === "al"
           ? [{ v: A, fb: `La particule α emporte 4 nucléons : $A' = ${A} - 4$.`, erreur: "A conservé à tort en α" }, { v: A - 2, fb: "La particule α compte 4 nucléons, pas 2.", erreur: "α ne change que A" }]
-          : [{ v: A - 1, fb: `La particule ne contient aucun nucléon ($a = 0$) : $A' = A = ${A}$.`, erreur: "A conservé à tort en α" }];
+          : [{ v: A - 1, fb: `La particule ne contient aucun nucléon ($a = 0$) : $A' = A = ${A}$.`, erreur: "particule β comptée comme un nucléon" }];
         q1 = { type: "nombre", q: "Que vaut le nombre de masse $A'$ du noyau fils ?", reponse: A2, tol: tolE, indice: "Le nombre de nucléons se conserve : $A = A' + a$.", pieges: pieges(A2, tolE, pA) };
         q2 = { type: "nombre", q: "Que vaut le nombre de charge $Z'$ du noyau fils ?", reponse: Z2, tol: tolE, indice: "La charge se conserve : $Z = Z' + z$, avec le signe de $z$.",
-          pieges: pieges(Z2, tolE, [{ v: Z, fb: ty === "al" ? "La particule α emporte aussi 2 protons : « α ne change que $A$ » est faux." : "La particule emporte une charge : $Z$ change d’une unité.", erreur: ty === "al" ? "α ne change que A" : "signe de la charge de l’électron" }, { v: Z + z, fb: `Attention au signe : $${Z} = Z' + (${z})$, donc $Z' = ${Z} - (${z}) = ${Z2}$.`, erreur: "signe de la charge de l’électron" }]) };
+          pieges: pieges(Z2, tolE, [{ v: Z, fb: ty === "al" ? "La particule α emporte aussi 2 protons : « α ne change que $A$ » est faux." : "La particule emporte une charge : $Z$ change d’une unité.", erreur: ty === "al" ? "α ne change que A" : "charge de la particule oubliée" }, { v: Z + z, fb: `Attention au signe : $${Z} = Z' + ${z < 0 ? `(${z})` : z}$, donc $Z' = ${Z} - ${z < 0 ? `(${z})` : z} = ${Z2}$.`, erreur: ty === "al" ? "charge de la particule ajoutée au lieu d’être retranchée" : "signe de la charge de la particule" }]) };
       } else {
         enonce = `<p>Le noyau ${$n(A, Z, X)} (${nomX} ${A}) se désintègre en ${$n(A2, Z2, Y)} (${nomY} ${A2}) en émettant une particule $\\,{}^{a}_{z}\\mathrm{P}$ :</p>$$${nuc(A, Z, X)} \\longrightarrow ${nuc(A2, Z2, Y)} + {}^{a}_{z}\\mathrm{P}$$`;
         const pa = ty === "al"
           ? [{ v: 2, fb: "Une particule α compte 4 nucléons : 2 protons et 2 neutrons.", erreur: "α ne change que A" }, { v: A + A2, fb: "On écrit $A = A' + a$ : $a = A - A'$.", erreur: "A conservé à tort en α" }]
-          : [{ v: 1, fb: `$a = A - A' = ${A} - ${A2} = 0$ : la particule ne contient aucun nucléon.`, erreur: "A conservé à tort en α" }];
+          : [{ v: 1, fb: `$a = A - A' = ${A} - ${A2} = 0$ : la particule ne contient aucun nucléon.`, erreur: "particule β comptée comme un nucléon" }];
         q1 = { type: "nombre", q: "Que vaut le nombre de masse $a$ de la particule ?", reponse: a, tol: tolE, indice: "Les nucléons se conservent : $A = A' + a$.", pieges: pieges(a, tolE, pa) };
         q2 = { type: "nombre", q: "Que vaut son nombre de charge $z$ ?", reponse: z, tol: tolE, indice: "La charge se conserve : $z = Z - Z'$, avec son signe.",
-          pieges: pieges(z, tolE, [{ v: -z, fb: `Attention au signe : $z = Z - Z' = ${Z} - ${Z2} = ${z}$.`, erreur: "signe de la charge de l’électron" }, { v: 0, fb: "La charge du noyau a changé : la particule emporte cette différence.", erreur: "γ change Z ou A" }]) };
+          pieges: pieges(z, tolE, [{ v: -z, fb: `Attention au signe : $z = Z - Z' = ${Z} - ${Z2} = ${z}$.`, erreur: "signe de la charge de la particule" }, { v: 0, fb: "La charge du noyau a changé : la particule emporte cette différence.", erreur: "charge de la particule oubliée" }]) };
       }
       const types = ["al", "bm", "bp"];
-      const desc = { al: `$\\alpha$ : particule $${nuc(4, 2, "He")}$`, bm: `$\\beta^-$ : particule $${nuc(0, -1, "e")}$`, bp: `$\\beta^+$ : particule $${nuc(0, "+1", "e")}$` };
-      const opts = types.map((t) => (t === ty ? { t: desc[t], ok: true } : { t: desc[t], fb: `Ici la particule est $${nuc(a, zTex(z), P)}$. ${t === "al" ? "Une particule α est un noyau d’hélium ; ce n’est pas le cas." : t === "bm" ? "Une particule β⁻ a une charge −1." : "Une particule β⁺ a une charge +1."}`, erreur: "type de radioactivité" }));
-      opts.push({ t: "$\\gamma$ : rayonnement sans masse ni charge", fb: "Le rayonnement γ ne change ni $A$ ni $Z$ ; ici le noyau a changé d’élément.", erreur: "γ change Z ou A" });
+      const desc = { al: "Radioactivité $\\alpha$", bm: "Radioactivité $\\beta^-$", bp: "Radioactivité $\\beta^+$" };
+      const opts = types.map((t) => (t === ty ? { t: desc[t], ok: true } : { t: desc[t], fb: `Ici la particule est $${nuc(a, zTex(z), P)}$. ${t === "al" ? "Une particule α est un noyau d’hélium ; ce n’est pas le cas." : t === "bm" ? "Une particule β⁻ a une charge −1." : "Une particule β⁺ a une charge +1."}`, erreur: "type de radioactivité confondu" }));
+      opts.push({ t: "Émission $\\gamma$", fb: "Le rayonnement γ ne change ni $A$ ni $Z$ ; ici le noyau a changé d’élément.", erreur: "γ change Z ou A" });
       return {
         enonce,
         questions: [q1, q2, { type: "qcm", q: "De quel type de radioactivité s’agit-il ?", options: h.melange(opts) }],
@@ -300,16 +308,22 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Dans $N(t) = N_0\\,e^{-\\lambda t}$, l’exposant $\\lambda t$ est sans dimension. Quelles sont les dimensions de $\\lambda$ et de $\\tau = 1/\\lambda$ ?", options: qDim },
           { type: "nombre", q: "Exprime $t_{1/2}$ en secondes.", reponse: ts, tol: tR, unite: "s", indice: r.u === "jours" ? "Multiplie par le nombre de secondes d’un jour." : "Convertis les années en secondes avec la donnée.",
-            pieges: pieges(ts, tR, [{ v: r.t, fb: "Il faut convertir : la valeur en secondes est bien plus grande.", erreur: "unités non converties" }, { v: r.t * (r.u === "jours" ? 3600 : 365), fb: r.u === "jours" ? "Un jour compte 86 400 s (24 × 3 600), pas 3 600." : "Ça, c’est en jours. Il reste à multiplier par 86 400 s.", erreur: "unités non converties" }]) },
+            pieges: pieges(ts, tR, [{ v: r.t, fb: "Il faut convertir : la valeur en secondes est bien plus grande.", erreur: "unités non converties" }, r.u === "jours"
+              ? { v: r.t * 3600, fb: "Un jour compte 86 400 s (24 × 3 600), pas 3 600.", erreur: "unités non converties" }
+              : an === 365 * JOUR
+                ? { v: r.t * 365, fb: "Ça, c’est en jours. Il reste à multiplier par 86 400 s.", erreur: "unités non converties" }
+                : { v: r.t * an / 1e3, fb: `Vérifie la puissance de dix : d’après la donnée, 1 an vaut $${sci(an, 3)}$ s.`, erreur: "unités non converties" }]) },
           { type: "nombre", q: "Calcule la constante radioactive λ, en s$^{-1}$.", reponse: lam, tol: tR, unite: "s$^{-1}$", indice: "$t_{1/2} = \\dfrac{\\ln 2}{\\lambda}$, donc $\\lambda = \\dfrac{\\ln 2}{t_{1/2}}$, avec $t_{1/2}$ en secondes.",
             pieges: pieges(lam, tR, [{ v: 1 / ts, fb: "Il manque $\\ln 2$ : $\\lambda = \\ln 2 / t_{1/2}$.", erreur: "t½ = 1/λ" }, { v: LN2 / r.t, fb: `Ça, c’est λ en ${unSing(r.u)}$^{-1}$. Pour l’avoir en s$^{-1}$, $t_{1/2}$ doit être en secondes.`, erreur: "unités non converties" }, { v: LN2 * ts, fb: "λ est l’inverse d’un temps : $\\lambda = \\ln 2 / t_{1/2}$, pas $\\ln 2 \\times t_{1/2}$.", erreur: "λ = ln 2 × t½" }]) },
           { type: "nombre", q: "Calcule la constante de temps τ, en secondes.", reponse: tau, tol: tR, unite: "s", indice: "$\\tau = 1/\\lambda$.",
             pieges: pieges(tau, tR, [{ v: ts, fb: "Ça, c’est $t_{1/2}$. $\\tau = 1/\\lambda = t_{1/2}/\\ln 2$, plus grand que $t_{1/2}$.", erreur: "τ confondu avec t½" }, { v: ts * LN2, fb: "$\\tau = t_{1/2}/\\ln 2$ : on divise par $\\ln 2$.", erreur: "τ = t½ × ln 2" }]) },
         ],
         correction: [
-          { tex: `[\\lambda]\\cdot[t] = 1 \\implies [\\lambda] = \\mathrm{T}^{-1}, \\qquad [\\tau] = \\frac{1}{[\\lambda]} = \\mathrm{T}`, r: "Analyse dimensionnelle : $\\lambda$ s’exprime en $\\text{s}^{-1}$ et $\\tau$ est une durée (en $\\text{s}$)." },
+          { tex: `[\\lambda]\\cdot[t] = 1 \\implies [\\lambda] = \\mathrm{T}^{-1}`, r: "Analyse dimensionnelle : $\\lambda$ s’exprime en $\\text{s}^{-1}$." },
+          { tex: `[\\tau] = \\frac{1}{[\\lambda]} = \\mathrm{T}`, r: "$\\tau$ est une durée (en $\\text{s}$)." },
           { tex: `t_{1/2} = ${frsT(r.t)} \\times ${unTex}\\ \\text{s} \\approx ${sci(ts, 3)}\\ \\text{s}`, r: "On convertit d’abord en secondes." },
-          { tex: `\\lambda = \\dfrac{\\ln 2}{t_{1/2}} \\approx \\dfrac{0{,}693}{${sci(ts, 3)}} \\approx ${sci(lam, 3)}\\ \\text{s}^{-1}`, r: "λ en s$^{-1}$, puisque $t_{1/2}$ est en secondes." },
+          { tex: `\\lambda = \\dfrac{\\ln 2}{t_{1/2}} = \\dfrac{\\ln 2}{${sci(ts, 3)}\\ \\text{s}}`, r: "Avec $t_{1/2}$ en secondes." },
+          { tex: `\\lambda \\approx ${sci(lam, 3)}\\ \\text{s}^{-1}`, r: "λ en s$^{-1}$, puisque $t_{1/2}$ est en secondes." },
           { tex: `\\tau = \\dfrac{1}{\\lambda} \\approx ${sci(tau, 3)}\\ \\text{s}`, r: "τ en secondes." },
         ],
       };
@@ -332,10 +346,10 @@ export const EXERCICES = [
       const N0 = (m / M) * NA;
       const unS = r.u === "jours" ? JOUR : 3.15e7;
       const lam = LN2 / (r.t * unS), a0 = lam * N0;
-      const tN = { rel: 0.02 }, tA = { rel: 0.03 };
+      const tN = { rel: 0.05 }, tA = { rel: 0.05 };
       const donnee = r.u === "jours" ? "$1\\ \\text{jour} = 86\\,400\\ \\text{s}$" : "$1\\ \\text{an} = 3{,}15 \\times 10^{7}\\ \\text{s}$";
       return {
-        enonce: `<p>Un échantillon contient $m = ${frTex(mv, 1)}\\ ${uT}$ ${partitif(r.nom)} ${$n(r.A, r.Z, r.X)}, de masse molaire $M = ${M}\\ \\text{g·mol}^{-1}$ et de demi-vie $t_{1/2} = ${duree(r.t, r.u)}$.</p><p>On donne : $N_{\\mathrm{A}} = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$ ; ${donnee}.</p>`,
+        enonce: `<p>Un échantillon contient $m = ${frTex(mv, 1)}\\ ${uT}$ ${partitif(r.nom)} ${$n(r.A, r.Z, r.X)}, de masse molaire $M = ${M}\\ \\text{g·mol}^{-1}$ et de demi-vie $t_{1/2} = ${duree(r.t, r.u)}$.</p><p>On donne : $N_{\\mathrm{A}} = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$ et ${donnee}.</p>`,
         questions: [
           { type: "nombre", q: "Calcule le nombre $N_0$ de noyaux de l’échantillon.", reponse: N0, tol: tN, indice: `$N_0 = \\dfrac{m}{M} \\times N_{\\mathrm{A}}$, avec $m$ en grammes ($1\\ ${uT} = ${sci(kM, 1)}\\ \\text{g}$).`,
             pieges: pieges(N0, tN, [
@@ -354,9 +368,12 @@ export const EXERCICES = [
             ]) },
         ],
         correction: [
-          { tex: `N_0 = \\dfrac{m}{M}\\,N_{\\mathrm{A}} = \\dfrac{${sci(m, 2)}\\ \\text{g}}{${M}\\ \\text{g·mol}^{-1}} \\times ${sci(NA, 3)}\\ \\text{mol}^{-1}`, r: "L’expression littérale, puis les valeurs, la masse en grammes." },
-          { tex: `N_0 \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "" },
-          { tex: `\\lambda = \\dfrac{\\ln 2}{t_{1/2}} = \\dfrac{\\ln 2}{${sci(r.t * unS, 3)}\\ \\text{s}} \\approx ${sci(lam, 3)}\\ \\text{s}^{-1}`, r: "λ en s$^{-1}$." },
+          { tex: `N_0 = \\dfrac{m}{M}\\,N_{\\mathrm{A}}`, r: "L’expression littérale d’abord." },
+          { tex: `n = \\dfrac{m}{M} = \\dfrac{${sci(m, 2)}\\ \\text{g}}{${M}\\ \\text{g·mol}^{-1}}`, r: "Les valeurs, avec la masse en grammes : la quantité de matière." },
+          { tex: `n \\approx ${sci(m / M, 3)}\\ \\text{mol}`, r: "En moles." },
+          { tex: `N_0 = n\\,N_{\\mathrm{A}} \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "Puis le nombre de noyaux, avec $N_{\\mathrm{A}} = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$." },
+          { tex: `\\lambda = \\dfrac{\\ln 2}{t_{1/2}} = \\dfrac{\\ln 2}{${sci(r.t * unS, 3)}\\ \\text{s}}`, r: "Avec $t_{1/2}$ en secondes." },
+          { tex: `\\lambda \\approx ${sci(lam, 3)}\\ \\text{s}^{-1}`, r: "λ en s$^{-1}$." },
           { tex: `a_0 = \\lambda N_0 \\approx ${sci(a0, 2)}\\ \\text{Bq}`, r: "L’activité : des désintégrations par seconde." },
         ],
       };
@@ -389,7 +406,7 @@ export const EXERCICES = [
         enonce: `<p>La demi-vie ${de(r.nom)} est $t_{1/2} = ${duree(r.t, r.u)}$. On cherche ${phrase}.</p>`,
         questions: [
           { type: "qcm", q: "Quelle est l’expression littérale de $t_1$ ?", options: h.melange(opts) },
-          { type: "nombre", q: `Calcule $t_1$, en ${r.u}.`, reponse: t1, tol, unite: r.u, indice: "Remplace $t_{1/2}$ par sa valeur, dans la même unité : $t_1$ sort en " + r.u + ".",
+          { type: "nombre", q: `Calcule $t_1$, en ${r.u === "ans" ? "années" : r.u}.`, reponse: t1, tol, unite: r.u, indice: "Remplace $t_{1/2}$ par sa valeur, dans la même unité : $t_1$ sort en " + r.u + ".",
             pieges: pieges(t1, tol, [
               { v: -t1, fb: "Un instant négatif signale une erreur de signe : c’est $\\ln(N_0/N)$, positif.", erreur: "signe du logarithme" },
               { v: (1 - reste) * r.t, fb: "La décroissance n’est pas linéaire : on utilise la loi exponentielle.", erreur: "décroissance prise pour linéaire" },
@@ -420,17 +437,20 @@ export const EXERCICES = [
       const N0 = m * 10 ** e, N1 = N0 / 2 ** n1, N2 = N0 / 2 ** n2, Nd = N1 - N2;
       const tol = { rel: 0.01 };
       return {
-        enonce: `<p>Un échantillon ${partitif(r.nom)} ($t_{1/2} = ${duree(r.t, r.u)}$) contient $N_0 = ${sci(N0, 2)}$ noyaux à $t = 0$. On note $t_1 = ${n1 === 1 ? "" : n1}\\,t_{1/2}$ et $t_2 = ${n2}\\,t_{1/2}$ (le sujet 2025 fait ce calcul avec $t_1 = 2\\,t_{1/2}$ et $t_2 = 3\\,t_{1/2}$).</p>`,
+        enonce: `<p>Un échantillon ${partitif(r.nom)} $(t_{1/2} = ${duree(r.t, r.u)})$ contient $N_0 = ${sci(N0, 2)}$ noyaux à $t = 0$. On note $t_1 = ${n1 === 1 ? "" : n1}\\,t_{1/2}$ et $t_2 = ${n2}\\,t_{1/2}$${n1 === 2 && n2 === 3 ? " (le sujet 2025 fait ce calcul avec ces deux dates)" : ""}.</p>`,
         questions: [
           { type: "nombre", q: "Combien de noyaux restent à l’instant $t_1$ ?", reponse: N1, tol, indice: `À $t_1$, il s’est écoulé ${n1} demi-vie${n1 > 1 ? "s" : ""} : on divise $N_0$ par $2^{${n1}}$.`,
             pieges: pieges(N1, tol, [{ v: N0 / n1, fb: `On divise par 2 à chaque demi-vie : $N_0/2^{${n1}}$.`, erreur: "N₀/n au lieu de N₀/2ⁿ" }, { v: N0 - N1, fb: "Ça, ce sont les noyaux déjà désintégrés.", erreur: "restants pris pour désintégrés" }]) },
           { type: "nombre", q: "Combien de noyaux se désintègrent entre $t_1$ et $t_2$ ?", reponse: Nd, tol, indice: "Les désintégrés entre deux dates : ce qui restait à $t_1$, moins ce qui reste à $t_2$.",
-            pieges: pieges(Nd, tol, [{ v: N0 - N2, fb: "Ça, ce sont les désintégrés depuis $t = 0$. Entre $t_1$ et $t_2$ : $N(t_1) - N(t_2)$.", erreur: "désintégrés depuis t = 0 au lieu de entre t₁ et t₂" }, { v: N2, fb: "Ça, c’est ce qui reste à $t_2$.", erreur: "restants pris pour désintégrés" }]) },
+            pieges: pieges(Nd, tol, [{ v: N0 - N2, fb: "Ça, ce sont les désintégrés depuis $t = 0$. Entre $t_1$ et $t_2$ : $N(t_1) - N(t_2)$.", erreur: "désintégrés depuis t = 0 au lieu de entre t₁ et t₂" }, n2 === n1 + 1
+              ? { v: N0 - N1, fb: "Ça, ce sont les désintégrés depuis $t = 0$ jusqu’à $t_1$ ; il faut ceux d’entre $t_1$ et $t_2$.", erreur: "désintégrés depuis t = 0 au lieu de entre t₁ et t₂" }
+              : { v: N2, fb: "Ça, c’est ce qui reste à $t_2$.", erreur: "restants pris pour désintégrés" }]) },
         ],
         correction: [
-          { tex: `N(t_1) = \\dfrac{N_0}{2^{${n1}}} \\approx ${sci(N1, 3)}`, r: `${n1} demi-vie${n1 > 1 ? "s" : ""} écoulée${n1 > 1 ? "s" : ""}.` },
-          { tex: `N(t_2) = \\dfrac{N_0}{2^{${n2}}} \\approx ${sci(N2, 3)}`, r: `${n2} demi-vies écoulées.` },
-          { tex: `N_d = N(t_1) - N(t_2) = N_0\\left(\\dfrac{1}{${2 ** n1}} - \\dfrac{1}{${2 ** n2}}\\right) \\approx ${sci(Nd, 3)}`, r: "Les noyaux désintégrés entre les deux dates." },
+          { tex: `N(t_1) = \\dfrac{N_0}{2^{${n1}}} ${egalSci(N1)}`, r: `${n1} demi-vie${n1 > 1 ? "s" : ""} écoulée${n1 > 1 ? "s" : ""}.` },
+          { tex: `N(t_2) = \\dfrac{N_0}{2^{${n2}}} ${egalSci(N2)}`, r: `${n2} demi-vies écoulées.` },
+          { tex: `N_d = N(t_1) - N(t_2) = N_0\\left(\\dfrac{1}{${2 ** n1}} - \\dfrac{1}{${2 ** n2}}\\right)`, r: "Les noyaux désintégrés entre les deux dates." },
+          { tex: `N_d ${egalSci(Nd)}`, r: "Le nombre de noyaux désintégrés entre $t_1$ et $t_2$." },
         ],
       };
     },
@@ -455,7 +475,7 @@ export const EXERCICES = [
       const tol = { rel: 0.01 };
       const objet = h.pick(["un morceau de bois ancien", "un charbon de bois d’un ancien foyer", "une statue en bois"]);
       return {
-        enonce: `<p>L’activité du carbone 14 dans ${objet} est $a_1 = ${a1}\\ \\text{Bq}$ ; celle d’un bois récent de même masse et de même nature est $a_0 = ${a0}\\ \\text{Bq}$. Demi-vie du carbone 14 : $t_{1/2} = ${T}\\ \\text{ans}$.</p>`,
+        enonce: `<p>L’activité du carbone 14 dans ${objet} est $a_1 = ${a1}\\ \\text{Bq}$ ; celle d’un bois récent de même masse et de même nature est $a_0 = ${a0}\\ \\text{Bq}$. Demi-vie du carbone 14 : $t_{1/2} = ${milliersTex(T)}\\ \\text{ans}$.</p>`,
         questions: [
           { type: "qcm", q: "Sans calcul, son âge est…", options: h.melange(opts) },
           { type: "nombre", q: "Calcule son âge $t_1$, en années.", reponse: age, tol, unite: "ans", indice: "$a_1 = a_0\\,e^{-\\lambda t_1}$, donc $t_1 = \\dfrac{t_{1/2}}{\\ln 2}\\,\\ln\\dfrac{a_0}{a_1}$.",
@@ -464,7 +484,7 @@ export const EXERCICES = [
         correction: [
           { tex: `\\dfrac{a_1}{a_0} = \\dfrac{${a1}}{${a0}} \\approx ${frTex(q, 3)}`, r: n === 0 ? `Plus que $1/2$ : ${tranches[0][0]}.` : `Entre $1/${2 ** (n + 1)}$ et $1/${2 ** n}$ : ${tranches[Math.min(n, 3)][0]}.` },
           { tex: `a_1 = a_0\\,e^{-\\lambda t_1} \\iff t_1 = \\dfrac{t_{1/2}}{\\ln 2}\\,\\ln\\dfrac{a_0}{a_1}`, r: "L’expression littérale d’abord." },
-          { tex: `t_1 = \\dfrac{${T}}{\\ln 2}\\times\\ln\\dfrac{${a0}}{${a1}} \\approx ${frTex(age, 0)}\\ \\text{ans}`, r: "Puis l’application numérique, avec l’unité." },
+          { tex: `t_1 = \\dfrac{${milliersTex(T)}}{\\ln 2}\\times\\ln\\dfrac{${a0}}{${a1}} \\approx ${milliersTex(age)}\\ \\text{ans}`, r: "Puis l’application numérique, avec l’unité." },
         ],
       };
     },
@@ -486,11 +506,11 @@ export const EXERCICES = [
       ];
       const cas = h.pick([
         { k: "H3", age: h.int(5, 40), quoi: (a) => `un vin mis en bouteille il y a environ ${a} ans` },
-        { k: "C14", age: h.pick([2000, 3500, 6000, 9000, 15000, 25000]), quoi: (a) => `un os trouvé dans une grotte, vieux d’environ ${fr(a, 0)} ans` },
+        { k: "C14", age: h.pick([2000, 3500, 6000, 9000, 15000, 25000]), quoi: (a) => `un os trouvé dans une grotte, vieux d’environ ${milliers(a)} ans` },
         { k: "K40", age: h.pick([0.5, 0.8, 1.2, 2, 3]), quoi: (a) => `une roche volcanique de ${fr(a, 1).replace(",0", "")} milliard${a >= 2 ? "s" : ""} d’années` },
       ]);
       const age = cas.k === "K40" ? cas.age * 1e9 : cas.age;
-      const combien = (n) => (n < 1000 ? `${fr(n, 0)} demi-vies` : n < 1e6 ? "des milliers de demi-vies" : "des millions de demi-vies");
+      const combien = (n) => (n < 1000 ? `${fr(n, 0)} demi-vies` : n < 1e6 ? "des milliers de demi-vies" : `environ $${sci(n, 2)}$ demi-vies`);
       const opts = R.map((x) => x.k === cas.k ? { t: x.t, ok: true } : { t: x.t,
         fb: x.th < age / 30 ? `Sa demi-vie est bien trop courte devant l’âge : il s’est écoulé ${combien(age / x.th)}, il n’en reste plus rien à mesurer.` : `Sa demi-vie est bien trop longue : sur cette durée, il ne perd presque rien, la différence ne se mesure pas.`,
         erreur: x.th < age / 30 ? "demi-vie trop courte devant l’âge" : "demi-vie trop longue devant l’âge" });
@@ -520,13 +540,13 @@ export const EXERCICES = [
     titre: "Un exercice complet, au format du bac",
     niveau: 3,
     capacites: CAP("1.2.1.8", "1.2.1.10", "1.2.1.11", "1.2.1.13"),
-    erreurs: ["α ne change que A", "signe de la charge de l’électron", "unités non converties", "restants pris pour désintégrés", "τ confondu avec t½", "expression littérale inversée"],
+    erreurs: ["α ne change que A", "particule β comptée comme un nucléon", "charge de la particule oubliée", "charge de la particule ajoutée au lieu d’être retranchée", "signe de la charge de la particule", "unités non converties", "activité prise pour N", "t½ = 1/λ", "restants pris pour désintégrés", "signe du logarithme", "τ confondu avec t½", "lire a₀/4 au lieu de a₀/2", "expression littérale inversée"],
     gen(h) {
       const r = h.pick([
         { nom: "l’iode 131", X: "I", A: 131, Z: 53, Y: "Xe", fils: "xénon", ty: "bm", t: 8, usage: "utilisé pour soigner la thyroïde (sujet 2022)" },
         { nom: "l’iridium 192", X: "Ir", A: 192, Z: 77, Y: "Pt", fils: "platine", ty: "bm", t: 74, usage: "utilisé en curiethérapie (sujet 2024)" },
         { nom: "le radon 222", X: "Rn", A: 222, Z: 86, Y: "Po", fils: "polonium", ty: "al", t: 3.8, usage: "présent dans l’air des maisons (sujet 2019)" },
-        { nom: "le polonium 210", X: "Po", A: 210, Z: 84, Y: "Pb", fils: "plomb", ty: "al", t: 138, usage: "un émetteur α naturel" },
+        { nom: "le polonium 210", X: "Po", A: 210, Z: 84, Y: "Pb", fils: "plomb", ty: "al", t: 138, usage: "un noyau lourd" },
         { nom: "le phosphore 32", X: "P", A: 32, Z: 15, Y: "S", fils: "soufre", ty: "bm", t: 14.3, usage: "utilisé comme traceur en biologie" },
       ]);
       const [a, z, P] = PART[r.ty];
@@ -534,8 +554,8 @@ export const EXERCICES = [
       const a0m = h.pick([2, 3, 4, 5, 6]), e = h.int(5, 12), a0 = a0m * 10 ** e;
       const p = h.pick([75, 87.5, 90, 95, 99]), reste = 1 - p / 100;
       const lam = LN2 / (r.t * JOUR), N0 = a0 / lam, t1 = (r.t / LN2) * Math.log(1 / reste);
-      const s = r.t, xmax = 5 * r.t;
-      const tolE = { abs: 0.01 }, tolL = { abs: 0.15 * r.t }, tolN = { rel: 0.03 }, tolT = { rel: 0.015 };
+      const xmax0 = 5 * r.t, s = pas(xmax0 / 8), xmax = Math.ceil(xmax0 / s) * s;
+      const tolE = { abs: 0.01 }, tolL = { abs: 0.15 * r.t }, tolN = { rel: 0.05 }, tolT = { rel: 0.015 };
       const qLitN0 = h.melange([
         { t: "$N_0 = \\dfrac{a_0\\,t_{1/2}}{\\ln 2}$", ok: true },
         { t: "$N_0 = \\dfrac{a_0\\,\\ln 2}{t_{1/2}}$", fb: "Comme $a_0 = \\lambda N_0$ et $\\lambda = \\frac{\\ln 2}{t_{1/2}}$, on divise par $\\lambda$ : $N_0 = \\frac{a_0\\,t_{1/2}}{\\ln 2}$.", erreur: "expression littérale inversée" },
@@ -543,28 +563,31 @@ export const EXERCICES = [
         { t: "$N_0 = \\dfrac{\\ln 2}{a_0\\,t_{1/2}}$", fb: "$N_0$ est proportionnel à $a_0$ (plus il y a de noyaux, plus l’activité est grande) : $N_0 = \\frac{a_0\\,t_{1/2}}{\\ln 2}$.", erreur: "expression littérale inversée" },
       ]);
       return {
-        enonce: `<p>${r.nom[0].toUpperCase() + r.nom.slice(1)} ${$n(r.A, r.Z, r.X)}, ${r.usage}, est radioactif ${NOM_TYPE[r.ty]} : il donne un noyau ${partitif(r.fils)} $\\,{}^{A'}_{Z'}\\mathrm{${r.Y}}$. La figure donne l’activité $a(t)$ d’un échantillon, $t$ en jours.</p><p>Données : $1\\ \\text{jour} = 86\\,400\\ \\text{s}$. On donnera les expressions littérales avant les applications numériques.</p>`,
+        enonce: `<p>${r.nom[0].toUpperCase() + r.nom.slice(1)} ${$n(r.A, r.Z, r.X)}, ${r.usage}, est radioactif ${NOM_TYPE[r.ty]} : il donne un noyau ${partitif(r.fils)} $\\,{}^{A'}_{Z'}\\mathrm{${r.Y}}$. La figure donne l’activité $a(t)$ d’un échantillon, $t$ en jours et $a$ en unités de $10^{${e}}\\ \\text{Bq}$.</p><p>Données : $1\\ \\text{jour} = 86\\,400\\ \\text{s}$. On donnera les expressions littérales avant les applications numériques.</p>`,
         figure: figureActivite({ a0m, e, th: r.t, u: "jours", xmax, s, tangente: false }),
         questions: [
           { type: "nombre", q: "1. Écrire l’équation de la désintégration : que vaut $A'$ ?", reponse: A2, tol: tolE, indice: "Conservation du nombre de nucléons.",
-            pieges: pieges(A2, tolE, [{ v: r.A, fb: r.ty === "al" ? "La particule α emporte 4 nucléons." : "Ici $A'$ ne change pas… vérifie la particule.", erreur: "α ne change que A" }, ...(r.ty === "al" ? [{ v: r.A - 2, fb: "La particule α compte 4 nucléons.", erreur: "α ne change que A" }] : [{ v: r.A - 1, fb: "La particule β⁻ ne contient aucun nucléon : $A' = A$.", erreur: "α ne change que A" }])]) },
+            pieges: pieges(A2, tolE, [{ v: r.A, fb: r.ty === "al" ? "La particule α emporte 4 nucléons." : "Ici $A'$ ne change pas… vérifie la particule.", erreur: "α ne change que A" }, ...(r.ty === "al" ? [{ v: r.A - 2, fb: "La particule α compte 4 nucléons.", erreur: "α ne change que A" }] : [{ v: r.A - 1, fb: "La particule β⁻ ne contient aucun nucléon : $A' = A$.", erreur: "particule β comptée comme un nucléon" }])]) },
           { type: "nombre", q: "… et $Z'$ ?", reponse: Z2, tol: tolE, indice: "Conservation du nombre de charge, avec le signe de la particule.",
-            pieges: pieges(Z2, tolE, [{ v: r.Z, fb: r.ty === "al" ? "α emporte aussi 2 protons : « α ne change que $A$ » est faux." : "La particule emporte une charge : $Z$ change.", erreur: "α ne change que A" }, { v: r.Z + z, fb: "Attention au signe de la charge de la particule.", erreur: "signe de la charge de l’électron" }]) },
+            pieges: pieges(Z2, tolE, [{ v: r.Z, fb: r.ty === "al" ? "α emporte aussi 2 protons : « α ne change que $A$ » est faux." : "La particule emporte une charge : $Z$ change.", erreur: r.ty === "al" ? "α ne change que A" : "charge de la particule oubliée" }, { v: r.Z + z, fb: "Attention au signe de la charge de la particule.", erreur: r.ty === "al" ? "charge de la particule ajoutée au lieu d’être retranchée" : "signe de la charge de la particule" }]) },
           { type: "nombre", q: "2. Déterminer graphiquement la demi-vie $t_{1/2}$, en jours.", reponse: r.t, tol: tolL, unite: "jours", indice: "Cherche l’instant où $a = a_0/2$.",
             pieges: pieges(r.t, tolL, [{ v: r.t / LN2, fb: "Tu as lu à 37 % de $a_0$ (c’est τ). La demi-vie se lit à $a_0/2$.", erreur: "τ confondu avec t½" }, { v: 2 * r.t, fb: "À cet instant, il reste $a_0/4$.", erreur: "lire a₀/4 au lieu de a₀/2" }]) },
           { type: "qcm", q: "3a. Quelle est l’expression littérale de $N_0$ en fonction de $a_0$ et $t_{1/2}$ ?", options: qLitN0 },
-          { type: "nombre", q: "3b. Calculer $N_0$, le nombre de noyaux à l’instant initial.", reponse: N0, tol: tolN, indice: "Utilise l’expression littérale trouvée en 3a, avec $t_{1/2}$ converti en secondes.",
+          { type: "nombre", q: `3b. On prendra $t_{1/2} = ${frsT(r.t)}$ jours. Calculer $N_0$, le nombre de noyaux à l’instant initial.`, reponse: N0, tol: tolN, indice: "Utilise l’expression littérale trouvée en 3a, avec $t_{1/2}$ converti en secondes.",
             pieges: pieges(N0, tolN, [{ v: a0 / (LN2 / r.t), fb: "λ doit être en s$^{-1}$ : un becquerel compte des désintégrations par seconde.", erreur: "unités non converties" }, { v: a0 * lam, fb: "$N_0 = a_0/\\lambda$ : on divise.", erreur: "expression littérale inversée" }, { v: a0, fb: "L’activité n’est pas le nombre de noyaux.", erreur: "activité prise pour N" }]) },
-          { type: "nombre", q: `4. Déterminer, en jours, l’instant $t_1$ où ${frs(p)}${PC} des noyaux se sont désintégrés.`, reponse: t1, tol: tolT, unite: "jours", indice: `Il en reste ${frs(100 - p)}${PC} : écris $N(t_1) = ${frsT(reste)}\\,N_0$.`,
+          { type: "nombre", q: `4. On prendra $t_{1/2} = ${frsT(r.t)}$ jours. Déterminer, en jours, l’instant $t_1$ où ${frs(p)}${PC} des noyaux se sont désintégrés.`, reponse: t1, tol: tolT, unite: "jours", indice: `Il en reste ${frs(100 - p)}${PC} : écris $N(t_1) = ${frsT(reste)}\\,N_0$.`,
             pieges: pieges(t1, tolT, [{ v: (r.t / LN2) * Math.log(1 / (p / 100)), fb: `${frs(p)}${PC}, ce sont les désintégrés ; la loi porte sur ce qui reste.`, erreur: "restants pris pour désintégrés" }, { v: -t1, fb: "Un instant négatif : vérifie le signe du logarithme.", erreur: "signe du logarithme" }]) },
         ],
         correction: [
-          { tex: `${nuc(r.A, r.Z, r.X)} \\longrightarrow ${nuc(A2, Z2, r.Y)} + ${nuc(a, zTex, P)}`, r: `Lois de Soddy : $${r.A} = ${A2} + ${a}$ et $${r.Z} = ${Z2} + ${z < 0 ? `(${z})` : z}$.` },
-          { t: `À $a = a_0/2 = ${frTex(a0m / 2, a0m % 2 ? 1 : 0)}\\times10^{${e}}$ Bq, on lit $t_{1/2} = ${frsT(r.t)}$ jours.` },
+          { tex: `${nuc(r.A, r.Z, r.X)} \\longrightarrow ${nuc(A2, Z2, r.Y)} + ${nuc(a, zTex, P)}`, r: "L’équation, d’après les lois de Soddy." },
+          { tex: `${r.A} = ${A2} + ${a}`, r: "Conservation du nombre de nucléons." },
+          { tex: `${r.Z} = ${Z2} + ${z < 0 ? `(${z})` : z}`, r: "Conservation du nombre de charge." },
+          { t: `À $a = a_0/2 = ${frTex(a0m / 2, a0m % 2 ? 1 : 0)}\\times10^{${e}}$ Bq, on lit $t_{1/2} \\approx ${frsT(r.t)}$ jours (à la précision de la lecture).` },
           { tex: `N_0 = \\dfrac{a_0}{\\lambda} = \\dfrac{a_0\\,t_{1/2}}{\\ln 2}`, r: "Expression littérale, avec $a_0 = \\lambda N_0$ et $\\lambda = \\ln 2 / t_{1/2}$." },
-          { tex: `N_0 \\approx \\dfrac{${sci(a0, 2)} \\times (${frsT(r.t)} \\times 86\\,400)}{\\ln 2} \\approx ${sci(N0, 2)}`, r: "On convertit $t_{1/2}$ en secondes car $a_0$ est en Bq ($\\text{s}^{-1}$)." },
+          { tex: `N_0 = \\dfrac{${sci(a0, 2)} \\times (${frsT(r.t)} \\times 86\\,400)}{\\ln 2}`, r: "On convertit $t_{1/2}$ en secondes car $a_0$ est en Bq ($\\text{s}^{-1}$)." },
+          { tex: `N_0 \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "Le nombre de noyaux à l’instant initial." },
           { tex: `N(t_1) = ${frsT(reste)}\\,N_0 \\iff t_1 = \\dfrac{t_{1/2}}{\\ln 2}\\,\\ln\\dfrac{1}{${frsT(reste)}}`, r: "Ce qui reste, l’expression littérale." },
-          { tex: `t_1 \\approx ${frTex(t1, 1)}\\ \\text{jours}`, r: "L’application numérique, avec l’unité." },
+          { tex: `t_1 ${egalD(t1, 1)}\\ \\text{jours}`, r: "L’application numérique, avec l’unité." },
         ],
       };
     },
@@ -578,30 +601,35 @@ export const EXERCICES = [
     titre: "Exploiter le diagramme (N, Z) de Segrè",
     niveau: 2,
     capacites: CAP("1.2.1.3", "1.2.1.4"),
-    erreurs: ["inverser zones β⁻ et β⁺", "confondre zone α et β⁻", "sens de déplacement inversé dans (N, Z)"],
+    erreurs: ["inverser zones β⁻ et β⁺", "confondre zone α et β⁻", "confondre zone α et β⁺", "noyau radioactif pris pour stable", "sens de déplacement inversé dans (N, Z)", "N et Z confondus"],
     gen(h) {
       /* Noyaux réels ; fenêtre agrandie autour du noyau et de la vallée de stabilité (N en abscisse, Z en ordonnée). */
+      const ZONE = {
+        bm: { pos: "en dessous (à droite) de la vallée de stabilité", cause: "il a un excès de neutrons" },
+        bp: { pos: "au-dessus (à gauche) de la vallée de stabilité", cause: "il a un excès de protons" },
+        al: { pos: "au-delà de $Z = 82$", cause: "c’est un noyau lourd" },
+      };
       const POOL = [
-        { X: "Sr", nom: "strontium", A: 90, Z: 38, ty: "bm", zone: "en dessous (à droite) de la vallée de stabilité : excès de neutrons" },
-        { X: "I", nom: "iode", A: 131, Z: 53, ty: "bm", zone: "en dessous (à droite) de la vallée de stabilité : excès de neutrons" },
-        { X: "Cs", nom: "césium", A: 137, Z: 55, ty: "bm", zone: "en dessous (à droite) de la vallée de stabilité : excès de neutrons" },
-        { X: "Ba", nom: "baryum", A: 140, Z: 56, ty: "bm", zone: "en dessous (à droite) de la vallée de stabilité : excès de neutrons" },
-        { X: "Ce", nom: "cérium", A: 144, Z: 58, ty: "bm", zone: "en dessous (à droite) de la vallée de stabilité : excès de neutrons" },
-        { X: "Fe", nom: "fer", A: 52, Z: 26, ty: "bp", zone: "au-dessus (à gauche) de la vallée de stabilité : excès de protons" },
-        { X: "Cu", nom: "cuivre", A: 58, Z: 29, ty: "bp", zone: "au-dessus (à gauche) de la vallée de stabilité : excès de protons" },
-        { X: "Br", nom: "brome", A: 72, Z: 35, ty: "bp", zone: "au-dessus (à gauche) de la vallée de stabilité : excès de protons" },
-        { X: "Sb", nom: "antimoine", A: 118, Z: 51, ty: "bp", zone: "au-dessus (à gauche) de la vallée de stabilité : excès de protons" },
-        { X: "I", nom: "iode", A: 120, Z: 53, ty: "bp", zone: "au-dessus (à gauche) de la vallée de stabilité : excès de protons" },
-        { X: "Po", nom: "polonium", A: 210, Z: 84, ty: "al", zone: "au-delà de Z = 82 (noyau lourd)" },
-        { X: "Rn", nom: "radon", A: 222, Z: 86, ty: "al", zone: "au-delà de Z = 82 (noyau lourd)" },
-        { X: "Ra", nom: "radium", A: 226, Z: 88, ty: "al", zone: "au-delà de Z = 82 (noyau lourd)" },
-        { X: "U", nom: "uranium", A: 238, Z: 92, ty: "al", zone: "au-delà de Z = 82 (noyau lourd)" },
-        { X: "Pu", nom: "plutonium", A: 238, Z: 94, ty: "al", zone: "au-delà de Z = 82 (noyau lourd)" },
+        { X: "Sr", nom: "strontium", A: 90, Z: 38, ty: "bm", zone: ZONE.bm },
+        { X: "I", nom: "iode", A: 131, Z: 53, ty: "bm", zone: ZONE.bm },
+        { X: "Cs", nom: "césium", A: 137, Z: 55, ty: "bm", zone: ZONE.bm },
+        { X: "Ba", nom: "baryum", A: 140, Z: 56, ty: "bm", zone: ZONE.bm },
+        { X: "Ce", nom: "cérium", A: 144, Z: 58, ty: "bm", zone: ZONE.bm },
+        { X: "Fe", nom: "fer", A: 52, Z: 26, ty: "bp", zone: ZONE.bp },
+        { X: "Cu", nom: "cuivre", A: 58, Z: 29, ty: "bp", zone: ZONE.bp },
+        { X: "Br", nom: "brome", A: 72, Z: 35, ty: "bp", zone: ZONE.bp },
+        { X: "Sb", nom: "antimoine", A: 118, Z: 51, ty: "bp", zone: ZONE.bp },
+        { X: "I", nom: "iode", A: 120, Z: 53, ty: "bp", zone: ZONE.bp },
+        { X: "Po", nom: "polonium", A: 210, Z: 84, ty: "al", zone: ZONE.al },
+        { X: "Rn", nom: "radon", A: 222, Z: 86, ty: "al", zone: ZONE.al },
+        { X: "Ra", nom: "radium", A: 226, Z: 88, ty: "al", zone: ZONE.al },
+        { X: "U", nom: "uranium", A: 238, Z: 92, ty: "al", zone: ZONE.al },
+        { X: "Pu", nom: "plutonium", A: 238, Z: 94, ty: "al", zone: ZONE.al },
       ];
       /* Vallée de stabilité réelle (Z -> N moyen des isotopes stables, de Z = 2 à Pb-208 Z = 82) */
       const VALLEE = [
         [2, 2], [10, 10], [20, 20], [26, 30], [29, 34], [35, 44], [38, 49], [40, 51],
-        [50, 69], [51, 71], [53, 74], [55, 78], [56, 81], [58, 82], [60, 84], [70, 103], [82, 126],
+        [50, 69], [51, 70], [53, 74], [55, 78], [56, 81], [58, 82], [60, 84], [70, 103], [82, 126],
       ];
       const nVal = (z) => {
         if (z <= VALLEE[0][0]) return VALLEE[0][1];
@@ -630,7 +658,7 @@ export const EXERCICES = [
         zMin = nucP.Z - 8; zMax = nucP.Z + 8; pasZ = 4;
       }
 
-      const L = 68, R = 602, T = 26, B = 294;
+      const L = 72, R = 602, T = 44, B = 296;
       const X = (n) => L + ((R - L) * (n - nMin)) / (nMax - nMin);
       const Y = (z) => B - ((B - T) * (z - zMin)) / (zMax - zMin);
       const f = (v) => v.toFixed(1);
@@ -641,12 +669,12 @@ export const EXERCICES = [
       const nStart = Math.ceil(nMin / pasN) * pasN;
       for (let n = nStart; n <= nMax; n += pasN) {
         g += `<line x1="${f(X(n))}" x2="${f(X(n))}" y1="${T}" y2="${B}" stroke="var(--color-border-soft)" stroke-width="1"/>`;
-        g += `<text x="${f(X(n))}" y="${B + 18}" text-anchor="middle" font-size="13" fill="var(--color-text-secondary)">${n}</text>`;
+        g += `<text x="${f(X(n))}" y="${B + 24}" text-anchor="middle" font-size="19" fill="var(--color-text-secondary)">${n}</text>`;
       }
       const zStart = Math.ceil(zMin / pasZ) * pasZ;
       for (let z = zStart; z <= zMax; z += pasZ) {
         g += `<line x1="${L}" x2="${R}" y1="${f(Y(z))}" y2="${f(Y(z))}" stroke="var(--color-border-soft)" stroke-width="1"/>`;
-        g += `<text x="${L - 8}" y="${f(Y(z) + 4)}" text-anchor="end" font-size="13" fill="var(--color-text-secondary)">${z}</text>`;
+        g += `<text x="${L - 8}" y="${f(Y(z) + 7)}" text-anchor="end" font-size="19" fill="var(--color-text-secondary)">${z}</text>`;
       }
 
       /* Contenu découpé dans la fenêtre du repère */
@@ -655,13 +683,15 @@ export const EXERCICES = [
         /* Zone Z > 82 légèrement teintée + ligne horizontale Z = 82 */
         inner += `<rect x="${L}" y="${T}" width="${R - L}" height="${f(Y(82) - T)}" fill="var(--color-surface-container-low)"/>`;
         inner += `<line x1="${L}" x2="${R}" y1="${f(Y(82))}" y2="${f(Y(82))}" stroke="var(--color-text-secondary)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
-        inner += `<text x="${R - 8}" y="${f(Y(82) + 16)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite de stabilité)</text>`;
+        /* au-dessus de la ligne, du côté où le noyau n'envoie pas ses projections : à droite, sauf si le noyau est tout à droite */
+        const zADroite = N0 < 140;
+        inner += `<text x="${f(zADroite ? R - 8 : L + 8)}" y="${f(Y(82) - 8)}" text-anchor="${zADroite ? "end" : "start"}" font-size="20" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite)</text>`;
       } else {
         /* Droite N = Z si elle traverse la fenêtre */
         const dMin = Math.max(nMin, zMin), dMax = Math.min(nMax, zMax);
         if (dMax > dMin + 2) {
           inner += `<line x1="${f(X(dMin))}" y1="${f(Y(dMin))}" x2="${f(X(dMax))}" y2="${f(Y(dMax))}" stroke="var(--color-text-secondary)" stroke-width="1.2" stroke-dasharray="5 5"/>`;
-          inner += `<text x="${f(X(dMax) - 22)}" y="${f(Y(dMax) + 14)}" text-anchor="end" font-size="12" fill="var(--color-text-secondary)">N = Z</text>`;
+          inner += `<text x="${f(X(dMax) - 22)}" y="${f(Y(dMax) + 20)}" text-anchor="end" font-size="20" fill="var(--color-text-secondary)">N = Z</text>`;
         }
       }
 
@@ -678,8 +708,8 @@ export const EXERCICES = [
       if (nucP.ty === "al") {
         /* Pb-208, dernier noyau stable au bout de la vallée */
         inner += `<rect x="${f(X(126) - 4.5)}" y="${f(Y(82) - 4.5)}" width="9" height="9" fill="var(--color-text-primary)"/>`;
-        inner += `<text x="${f(X(126) + 10)}" y="${f(Y(82) + 16)}" font-size="12" fill="var(--color-text-primary)">Pb-208 (stable)</text>`;
-        inner += `<text x="${f(X(116) + 16)}" y="${f(Y(76) + 6)}" font-size="12" font-weight="600" fill="var(--color-text-primary)">Vallée de stabilité</text>`;
+        inner += `<text x="${f(X(126) + 10)}" y="${f(Y(82) + 22)}" font-size="20" fill="var(--color-text-primary)">Pb-208</text>`;
+        inner += `<text x="${f(X(116) + 16)}" y="${f(Y(76) + 6)}" font-size="20" font-weight="600" fill="var(--color-text-primary)">Vallée de stabilité</text>`;
       } else {
         /* Repère d'un isotope stable du même élément (même ligne horizontale Z = Z0) */
         const nv = Math.round(nVal(nucP.Z));
@@ -689,15 +719,15 @@ export const EXERCICES = [
         const xLab = X(nVal(zLab)) + (nucP.ty === "bp" ? 26 : -26);
         const yLab = Y(zLab) + 4;
         const anchLab = nucP.ty === "bp" ? "start" : "end";
-        inner += `<text x="${f(xLab)}" y="${f(yLab)}" text-anchor="${anchLab}" font-size="12" font-weight="600" fill="var(--color-text-primary)">Vallée de stabilité</text>`;
+        inner += `<text x="${f(xLab)}" y="${f(yLab)}" text-anchor="${anchLab}" font-size="20" font-weight="600" fill="var(--color-text-primary)">Vallée de stabilité</text>`;
       }
       g += `<g clip-path="url(#${clipId})">${inner}</g>`;
 
       /* Axes */
       g += `<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="var(--color-text-primary)" stroke-width="1.6"/>`;
       g += `<line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="var(--color-text-primary)" stroke-width="1.6"/>`;
-      g += `<text x="${R}" y="${B + 38}" text-anchor="end" font-size="14" fill="var(--color-text-primary)">N (neutrons)</text>`;
-      g += `<text x="${L - 8}" y="${T - 8}" font-size="14" fill="var(--color-text-primary)">Z (protons)</text>`;
+      g += `<text x="${R}" y="${B + 54}" text-anchor="end" font-size="20" fill="var(--color-text-primary)">N (neutrons)</text>`;
+      g += `<text x="${L - 8}" y="${T - 14}" font-size="20" fill="var(--color-text-primary)">Z (protons)</text>`;
 
       /* Point du noyau étudié + projections */
       const px = X(N0), py = Y(nucP.Z);
@@ -707,15 +737,15 @@ export const EXERCICES = [
       const lx = nucP.ty === "bm" ? px + 11 : nucP.ty === "bp" ? px - 11 : (N0 > 138 ? px - 11 : px + 11);
       const ly = nucP.ty === "al" ? py - 9 : py - 9;
       const anchor = nucP.ty === "bm" ? "start" : nucP.ty === "bp" ? "end" : (N0 > 138 ? "end" : "start");
-      g += `<text x="${f(lx)}" y="${f(ly)}" text-anchor="${anchor}" font-size="14" font-weight="700" fill="var(--color-signal)">${nucP.X}-${nucP.A}</text>`;
+      g += `<text x="${f(lx)}" y="${f(ly)}" text-anchor="${anchor}" font-size="20" font-weight="700" fill="var(--color-signal)">${nucP.X}-${nucP.A}</text>`;
 
-      const figure = `<svg viewBox="0 0 640 344" role="img" aria-label="Extrait agrandi du diagramme de Segrè (N en abscisse, Z en ordonnée) situant le noyau ${nucP.nom} ${nucP.A}">${g}</svg>`;
+      const figure = `<svg viewBox="0 0 640 358" role="img" aria-label="Extrait agrandi du diagramme de Segrè (N en abscisse, Z en ordonnée) situant le noyau ${nucP.nom} ${nucP.A}">${g}</svg>`;
 
       const qType = h.melange([
-        { t: "Radioactivité $\\beta^-$ (excès de neutrons)", ...(nucP.ty === "bm" ? { ok: true } : { fb: `Le noyau se situe ${nucP.zone} ; sur le diagramme $(N, Z)$, la zone $\\beta^-$ est en dessous (à droite) de la vallée de stabilité.`, erreur: nucP.ty === "bp" ? "inverser zones β⁻ et β⁺" : "confondre zone α et β⁻" }) },
-        { t: "Radioactivité $\\beta^+$ (excès de protons)", ...(nucP.ty === "bp" ? { ok: true } : { fb: `Le noyau se situe ${nucP.zone} ; sur le diagramme $(N, Z)$, la zone $\\beta^+$ est au-dessus (à gauche) de la vallée de stabilité.`, erreur: "inverser zones β⁻ et β⁺" }) },
-        { t: "Radioactivité $\\alpha$ (noyau lourd, $Z > 82$)", ...(nucP.ty === "al" ? { ok: true } : { fb: `Ici $Z = ${nucP.Z} \\leq 82$ : la radioactivité $\\alpha$ concerne les noyaux lourds au-delà de $Z = 82$.`, erreur: "confondre zone α et β⁻" }) },
-        { t: "Noyau stable (dans la vallée de stabilité)", fb: `Le point rouge est en dehors de la vallée de stabilité (${nucP.zone}) : ce noyau est radioactif.`, erreur: "confondre zone α et β⁻" },
+        { t: "Radioactivité $\\beta^-$ (excès de neutrons)", ...(nucP.ty === "bm" ? { ok: true } : { fb: `Le noyau se situe ${nucP.zone.pos} ; sur le diagramme $(N, Z)$, la zone $\\beta^-$ est en dessous (à droite) de la vallée de stabilité.`, erreur: nucP.ty === "bp" ? "inverser zones β⁻ et β⁺" : "confondre zone α et β⁻" }) },
+        { t: "Radioactivité $\\beta^+$ (excès de protons)", ...(nucP.ty === "bp" ? { ok: true } : { fb: `Le noyau se situe ${nucP.zone.pos} ; sur le diagramme $(N, Z)$, la zone $\\beta^+$ est au-dessus (à gauche) de la vallée de stabilité.`, erreur: nucP.ty === "al" ? "confondre zone α et β⁺" : "inverser zones β⁻ et β⁺" }) },
+        { t: "Radioactivité $\\alpha$ (noyau lourd, $Z > 82$)", ...(nucP.ty === "al" ? { ok: true } : { fb: `Ici $Z = ${nucP.Z} \\leq 82$ : la radioactivité $\\alpha$ concerne les noyaux lourds au-delà de $Z = 82$.`, erreur: nucP.ty === "bp" ? "confondre zone α et β⁺" : "confondre zone α et β⁻" }) },
+        { t: "Noyau stable (dans la vallée de stabilité)", fb: `Le point rouge est en dehors de la vallée de stabilité : le noyau se situe ${nucP.zone.pos}, il est radioactif.`, erreur: "noyau radioactif pris pour stable" },
       ]);
       const qDepl = h.melange([
         { t: "$Z$ augmente de 1 et $N$ diminue de 1", ...(nucP.ty === "bm" ? { ok: true } : { fb: "C’est le déplacement d’une désintégration $\\beta^-$ (un neutron devient un proton).", erreur: "sens de déplacement inversé dans (N, Z)" }) },
@@ -738,12 +768,12 @@ export const EXERCICES = [
             pieges: pieges(N1, tolE, [
               { v: N0, fb: "Le nombre de neutrons change lors de cette désintégration.", erreur: "sens de déplacement inversé dans (N, Z)" },
               { v: N0 - dN, fb: `Tu as appliqué la variation en sens inverse : ici $N' = ${N0} ${dN > 0 ? `+ ${dN}` : `- ${-dN}`} = ${N1}$.`, erreur: "sens de déplacement inversé dans (N, Z)" },
-              { v: Z1, fb: "C’est le nombre de protons $Z'$ du noyau fils, pas son nombre de neutrons $N'$.", erreur: "sens de déplacement inversé dans (N, Z)" },
+              { v: Z1, fb: "C’est le nombre de protons $Z'$ du noyau fils, pas son nombre de neutrons $N'$.", erreur: "N et Z confondus" },
             ]),
           },
         ],
         correction: [
-          { t: `Le noyau ${$n(nucP.A, nucP.Z, nucP.X)} ($N = ${N0}$, $Z = ${nucP.Z}$) se trouve ${nucP.zone} : il est émetteur ${NOM_TYPE[nucP.ty]}.` },
+          { t: `Le noyau ${$n(nucP.A, nucP.Z, nucP.X)} ($N = ${N0}$, $Z = ${nucP.Z}$) se trouve ${nucP.zone.pos} : ${nucP.zone.cause}, il est émetteur ${NOM_TYPE[nucP.ty]}.` },
           { tex: `Z' = ${nucP.Z} ${dZ > 0 ? `+ ${dZ}` : `- ${-dZ}`} = ${Z1}, \\qquad N' = ${N0} ${dN > 0 ? `+ ${dN}` : `- ${-dN}`} = ${N1}`, r: "Le noyau fils se rapproche de la vallée de stabilité." },
         ],
       };
