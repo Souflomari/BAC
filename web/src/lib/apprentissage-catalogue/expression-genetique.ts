@@ -75,26 +75,29 @@ export const EXPRESSION_GENETIQUE: CatalogueLecon = {
       erreurs: {
         "recopier le brin transcrit en changeant T en U": "gen.brin-transcrit",
         "garder T dans l’ARNm": "gen.t-dans-arn",
+        "écrire l’ARNm à l’envers": "aucune",
       },
     },
     "complementer-ou-non": {
       capacites: ["svt-svt 2.2.1", "svt-pc 2.2.1", "svt-svt 2.2.2", "svt-pc 2.2.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "complémenter le brin non transcrit": "gen.brin-transcrit",
-        "recopier le brin transcrit en changeant T en U": "gen.brin-transcrit",
         "transcrire un ARNm": "aucune",
+        "recopier le brin transcrit en changeant T en U": "gen.brin-transcrit",
+        "prendre l’ADN pour l’ARNm": "aucune",
+        "écrire l’ARNm à l’envers": "aucune",
+        "complémenter le brin non transcrit": "gen.brin-transcrit",
         "garder T dans l’ARNm": "gen.t-dans-arn",
       },
     },
     "adn-arn": {
       capacites: ["svt-svt 2.2.1", "svt-pc 2.2.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "ARNm à deux brins": "aucune",
         "confondre ARN et protéine": "aucune",
+        "l’ADN quitte le noyau": "aucune",
         "confondre ribose et désoxyribose": "aucune",
         "confondre nucléotide et codon": "aucune",
-        "mettre T dans l’ARN": "gen.t-dans-arn",
-        "l’ADN quitte le noyau": "aucune",
+        "ARNm à deux brins": "gen.t-dans-arn",
+        "mettre T dans l’ARN": "aucune",
       },
     },
     "arnm-chaine": {
@@ -128,10 +131,11 @@ export const EXPRESSION_GENETIQUE: CatalogueLecon = {
     "type-mutation": {
       capacites: ["svt-svt 2.1.9", "svt-pc 2.1.9"], niveau: 2, optionsQcm: 5,
       erreurs: {
+        "confondre délétion et insertion": "aucune",
         "ne pas voir le décalage du cadre de lecture": "gen.decalage-cadre",
+        "numéroter les nucléotides au lieu des triplets": "inattention",
         "toute mutation change la protéine": "aucune",
         "confondre faux-sens et non-sens": "aucune",
-        "numéroter les nucléotides au lieu des triplets": "inattention",
       },
     },
     "decalage": {
@@ -147,21 +151,24 @@ export const EXPRESSION_GENETIQUE: CatalogueLecon = {
       erreurs: {
         "lire le mauvais brin": "gen.brin-transcrit",
         "réciter le cours sans le document": "aucune",
-        "mal numéroter les triplets": "inattention",
+        "confondre délétion et insertion": "aucune",
         "ne pas voir le décalage du cadre de lecture": "gen.decalage-cadre",
+        "mal numéroter les triplets": "inattention",
         "confondre allèle et code": "gen.allele-code",
-        "la mutation vient d’un besoin": "aucune",
+        "inverser cause et effet": "aucune",
         "compter le codon stop comme un acide aminé": "gen.codon-stop",
         "lire après le codon stop": "gen.codon-stop",
         "confondre substitution et délétion": "aucune",
         "confondre faux-sens et non-sens": "aucune",
+        "confondre substitution et insertion": "aucune",
       },
     },
     "schema-synthese": {
       capacites: ["svt-svt 2.2.4", "svt-pc 2.2.4"], niveau: 1, optionsQcm: 4,
       erreurs: {
-        "confondre ARNm et ARNt": "aucune",
+        "mal légender le schéma": "aucune",
         "confondre transcription et traduction": "aucune",
+        "confondre ARNm et ARNt": "aucune",
         "inverser noyau et cytoplasme": "aucune",
       },
     },

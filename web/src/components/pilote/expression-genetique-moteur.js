@@ -460,7 +460,7 @@ STEPS.forEach(st=>{
 /* ---------- la fin : une ligne de résultat, les exercices, le détail replié ---------- */
 const PIEGES=[['q1','lire le bon brin (U, jamais T)','les exercices 2 et 3 (brin transcrit, complémenter ou non)'],
   ['q2','du codon d’initiation au codon stop','l’exercice 5 (de l’ARNm à la chaîne)'],
-  ['q3','gène, allèle, code','l’exercice 8 (le type de mutation)']];
+  ['q3','gène, allèle, code','l’exercice 10 (question 5 : l’origine de la maladie)']];
 function finHTML(){
   const res=PIEGES.map(([k])=>juste(k));
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${PIEGES[i][1]}</li>`).join('');
