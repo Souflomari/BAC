@@ -11,7 +11,7 @@
 | 1 | Plan d'une leçon | Claude | `notion-designer`, puis la chaîne `plan-lecon` (critique pédagogie + fidélité au bac, révision) | abonnement Claude |
 | 2 | Première version | **Neon dans Antigravity** | lot 6 de la [file](revue-externe/FILE-ANTIGRAVITY.md), flux `lecon-complete` ; une PR brouillon par leçon | abonnement Google |
 | 2 bis | Première version, sans Neon | Claude | chaîne `lecon`, étape « Écrire » | abonnement Claude |
-| 3 | Mesures | du code | contrôles, `pilotes-captures`, `pilotes-fuites`, `pilotes-fuites-ecran` | rien |
+| 3 | Mesures | du code | contrôles, `pilotes-captures`, `pilotes-exercices-captures`, `pilotes-fuites`, `pilotes-fuites-ecran` | rien |
 | 4 | Relecture, correction, vérification | Claude | chaîne `lecon` (avec `depart` = la PR de Neon) : relecteur dans le navigateur, correcteur, deux tours au plus | abonnement Claude |
 | 5 | Les bonnes réponses | **Neon** et **l'API Claude** | lot 7, flux `verifier-cles` ; solveur indépendant sur les captures **(non vérifié, à écrire)** | abonnement Google ; crédits |
 | 6 | Les sources | **NotebookLM** et **l'API Claude** | carnets de [`revue-externe/NOTEBOOKLM.md`](revue-externe/NOTEBOOKLM.md) ; lecture citée des PDF officiels **(non vérifié, à écrire)** | gratuit ; crédits |

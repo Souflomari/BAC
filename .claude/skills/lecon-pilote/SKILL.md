@@ -59,6 +59,7 @@ node scripts/pilotes-parcours.mjs --porte --pilote <nom>            # puis avec 
 node scripts/pilotes-fuites.mjs --porte --pilote <nom>              # plafond dans pilotes-fuites.plafonds.json, ne monte jamais
 node scripts/pilotes-regles.mjs --porte
 node scripts/pilotes-exercices.mjs --porte
+node scripts/pilotes-exercices-captures.mjs --pilote <nom> --base http://localhost:<port> --porte   # les exercices à 390 px : étiquettes de figure, débordements, texte non rendu
 node scripts/token-gate.mjs && node scripts/contrast-gate.mjs && node scripts/syntaxe-vieux-moteurs.mjs
 npx tsc --noEmit
 node --experimental-strip-types scripts/apprentissage-catalogue.mjs --strict
@@ -74,6 +75,13 @@ Les contrôles ne voient pas la pédagogie. Pour chaque étape à question que t
 capture avant de répondre, à 1280×800 et à 390×844, que tu **regardes** en te demandant « la réponse
 est-elle lisible ici ? ». Pour chaque animation touchée : six captures à 300 ms d'intervalle à l'entrée et
 à la révélation. Une capture non regardée ne compte pas.
+
+Pour chaque exercice écrit ou touché : sa capture à 390×844 (`pilotes-exercices-captures`, images
+`exNN-t1-enonce.png` et `-correction.png`), que tu regardes avec trois questions. Les étiquettes de la figure
+se lisent-elles (plusieurs petits dessins : une rangée `<div class="exos-rang">` d'un `<svg>` par dessin, qui
+passe à la ligne au téléphone) ? La figure, affichée entre l'énoncé et la première question, concerne-t-elle
+tout l'exercice, ou l'énoncé l'annonce-t-il ? Le titre, lu à côté des questions, donne-t-il une réponse ou
+une méthode ? Un titre ne contient pas de formule entre `$` : il n'est pas rendu.
 
 ## 6. Rendre
 

@@ -129,7 +129,7 @@ export const EXERCICES = [
   /* 2 — le produit, le carré, les puissances de i */
   {
     id: "produit",
-    titre: "Produit, carré et puissances de $i$",
+    titre: "Produit, carré et puissances de i",
     niveau: 1,
     capacites: ["maths-sexp 2.4.1", "maths-sm 2.2.1"],
     erreurs: ["i² pris pour +1", "produit fait terme à terme", "(a + b)² lu a² + b²", "cycle des puissances de i mal compté"],
@@ -212,7 +212,7 @@ export const EXERCICES = [
   /* 4 — le conjugué */
   {
     id: "conjugue",
-    titre: "Le conjugué : $z\\bar z$, $z + \\bar z$, produit",
+    titre: "Le conjugué d’un nombre complexe",
     niveau: 2,
     capacites: ["maths-sexp 2.4.1", "maths-sm 2.2.1"],
     erreurs: ["z + z̄ et z − z̄ confondus", "conjugué pris pour l’opposé", "z z̄ calculé comme a² − b²", "z² pris pour z z̄", "conjugué d’un produit mal formé"],
@@ -472,7 +472,7 @@ export const EXERCICES = [
   /* 10 — SM : une racine carrée de Δ */
   {
     id: "racine-de-delta",
-    titre: "Une racine carrée de $\\Delta$",
+    titre: "Une racine carrée de Δ",
     niveau: 3,
     filieres: ["SM"],
     capacites: ["maths-sm 2.2.5"],
@@ -558,7 +558,7 @@ export const EXERCICES = [
   /* 12 — la fin d'un exercice du bac : deux cercles tangents (type 2022) */
   {
     id: "deux-cercles",
-    titre: "Deux cercles : $z + \\bar z$ puis le point commun",
+    titre: "Au bac : deux cercles et leur point commun",
     niveau: 3,
     capacites: ["maths-sexp 2.4.4", "maths-sexp 2.4.1", "maths-sm 2.2.3"],
     erreurs: ["z − d lu avec le signe de d perdu", "z + z̄ lu Re(z)", "z + z̄ lu z", "|z| lu |Im(z)|"],
