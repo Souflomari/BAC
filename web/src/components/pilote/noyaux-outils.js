@@ -224,8 +224,8 @@ export const S20 = {
 export const S22 = { mI: 130.906125, mXe: 130.905082, mB: 5.4858e-4, u: 931.5,
   get dE() { return (this.mXe + this.mB - this.mI) * this.u; },          // −0,461 MeV (négatif : libérée)
   get sansBeta() { return (this.mXe - this.mI) * this.u; },              // −0,972 MeV : la masse du β⁻ oubliée
-  get kg() { return (this.mXe + this.mB - this.mI) * 9e16; },
-  get dENoyaux() { return bilan(["131I"], ["131Xe", "e-"], this.u); } };   // −0,971 MeV : avec les vraies masses des noyaux          // u pris pour des kg : sans sens, jamais un MeV
+  get kg() { return (this.mXe + this.mB - this.mI) * 9e16; },   // u pris pour des kg : sans sens, jamais un MeV
+  get dENoyaux() { return bilan(["131I"], ["131Xe", "e-"], this.u); } };   // −0,971 MeV : avec les vraies masses des noyaux
 /** sujet 2023 N, Exercice 2, §2 : E_ℓ en MeV (2,366 est la donnée du sujet) */
 export const S23 = { h2: 2.366, h3: 8.475, he: 28.296,
   get lib() { return Math.abs(this.h2 + this.h3 - this.he); },   // 17,455 MeV
