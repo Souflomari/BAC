@@ -317,7 +317,7 @@ export const EXERCICES = [
         questions,
         correction: [
           { t: mod === "indep" ? "Quatre classes proches de 25 % : le test-cross montre quatre gamètes égaux, les gènes sont indépendants." : mod === "absolu" ? "Deux classes seulement, proches de 50 % : aucun recombiné, les gènes sont liés sans crossing-over." : `Deux grandes classes et deux petites : les gènes sont liés, et les petites classes sont recombinées.`, r: "Les proportions d’un test-cross sont celles des gamètes du parent testé." },
-          mod === "relatif" ? { tex: `d = \\dfrac{${tx(obs[1])} + ${tx(obs[2])}}{${tx(N)}} \\times 100 = ${f2(dObs)}\\ \\text{cM}`, r: "On divise les recombinés par tous les descendants." } : { t: `Attendu : ${att.filter((x) => x > 0).map((x) => `${f2(x)} %`).join(", ")} ; les comptes réels s’écartent un peu de ces valeurs.` },
+          mod === "relatif" ? { tex: `d = \\dfrac{${tx(obs[1])} + ${tx(obs[2])}}{${tx(N)}} \\times 100 ${Math.abs(dObs - Math.round(dObs * 100) / 100) < 1e-9 ? "=" : "\\approx"} ${f2(dObs).replace(",", "{,}")}\\ \\text{cM}`, r: "On divise les recombinés par tous les descendants." } : { t: `Attendu : ${att.filter((x) => x > 0).map((x) => `${f2(x)} %`).join(", ")} ; les comptes réels s’écartent un peu de ces valeurs.` },
         ],
       };
     },
