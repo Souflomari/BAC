@@ -595,10 +595,10 @@ export const EXERCICES = [
       return {
         enonce: `<p>Soit $u_n = \\ell - ${c}\\,q^{n}$, avec $q = ${qt}$, $\\ell$ un réel et $\\varepsilon = ${epsT}$. On cherche le plus petit entier $n$ tel que $|u_n - \\ell| \\le \\varepsilon$.</p><p>En SM, on donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$ et $\\ln 10 \\approx 2{,}30$ ; en PC et SVT, la calculatrice suffit.</p>`,
         questions: [
-          { type: "qcm", q: `On écrit $${c}\\,q^{n} \\le \\varepsilon$, puis on prend $\\ln$ : $n \\ln q \\le \\ln\\left(\\varepsilon / ${c}\\right)$. Que devient le sens en divisant par $\\ln q$ ?`, options: h.melange([
-            { t: "il est renversé, car $\\ln q < 0$", ok: true },
-            { t: "il est gardé, car $\\ln$ est croissante", fb: "Tu as gardé le sens en divisant par $\\ln q$. $\\ln$ garde l’ordre, mais ici on divise par $\\ln q$ : diviser par un nombre négatif renverse le sens de l’inégalité.", erreur: "le sens gardé en divisant par ln q < 0" },
-            { t: `il est gardé, car $\\ln\\left(\\varepsilon / ${c}\\right) < 0$`, fb: "Tu as lu le sens sur le signe du second membre. Ce qui décide, c’est le signe du diviseur $\\ln q$ : ici $\\ln q < 0$, donc le sens est renversé.", erreur: "sens lié à ε" },
+          { type: "qcm", q: `On écrit $${c}\\,q^{n} \\le \\varepsilon$, puis on prend $\\ln$ : $n \\ln q \\le \\ln\\left(\\varepsilon / ${c}\\right)$. Que devient le sens en divisant par $\\ln q$, et pour quelle raison ?`, options: h.melange([
+            { t: "il est renversé, car on divise par $\\ln q$ négatif", ok: true },
+            { t: "il est gardé, car la fonction $\\ln$ est croissante", fb: "Tu as gardé le sens en divisant par $\\ln q$. $\\ln$ garde l’ordre, mais ici on divise par $\\ln q$ : diviser par un nombre négatif renverse le sens de l’inégalité.", erreur: "le sens gardé en divisant par ln q < 0" },
+            { t: `il est renversé, car $\\ln(\\varepsilon / ${c}) < 0$`, fb: "Le sens est bien renversé, mais pour une autre raison : tu l’as lue sur le signe du second membre. Ce qui décide, c’est le signe du diviseur $\\ln q$ : ici $\\ln q < 0$.", erreur: "sens lié à ε" },
           ]) },
           { type: "nombre", q: "Quel est le plus petit entier $n$ qui convient ?", reponse: n, tol: { abs: 0.01 }, indice: `$n \\ge \\dfrac{\\ln(${epsT}/${c})}{\\ln q}$ : arrondis à l’entier supérieur.`, pieges: distincts(n, [
             { v: Math.floor(exact), fb: `Tu as arrondi vers le bas : $n \\ge ${frTex(exact, 2)}$, donc le plus petit entier est ${n}.`, erreur: "arrondi vers le bas" },
