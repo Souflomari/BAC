@@ -165,8 +165,10 @@ export const EXERCICES = [
     erreurs: ["N = A (A neutrons)", "Z et N inversés", "signe de la soustraction inversé", "u non converti en kg"],
     gen(h) {
       const k = h.pick(["3H", "3He", "4He", "7Li", "16O", "56Fe", "235U"]), { Z, A } = NUCL[k], N = A - Z, m = m5(k);
-      // les masses sont données à 10⁻⁵ u : 5 × 10⁻⁴ u laisse passer l'arrondi de Δm à 3 décimales, pas l'inversion de Z et N (écart ≥ 1,39 × 10⁻³ u)
-      const dm = Z * MP5 + N * MN5 - m, tol = { abs: 5e-4 }, tolKg = { abs: 5e-4 * 1.66e-27 }, kg = dm * 1.66e-27;
+      // les masses sont données à 10⁻⁵ u : 5 × 10⁻⁴ u laisse passer l'arrondi de Δm à 3 décimales, et 0,5 % de Δm l'arrondi à 3 chiffres significatifs
+      // (uranium 235 : Δm = 1,91 u), pas l'inversion de Z et N (écart ≥ 1,39 × 10⁻³ u, et ce piège est retiré du tirage s'il tombe dans la tolérance).
+      // En kilogrammes, la même tolérance, multipliée par 1,66 × 10⁻²⁷ : l'élève qui convertit son Δm arrondi est accepté.
+      const dm = Z * MP5 + N * MN5 - m, tol = { abs: Math.max(5e-4, 0.005 * dm) }, tolKg = { abs: tol.abs * 1.66e-27 }, kg = dm * 1.66e-27;
       return {
         enonce: `<p>On donne les masses (en u) : $m_{\\mathrm p} = ${f5(MP5)}$ ; $m_{\\mathrm n} = ${f5(MN5)}$ ; $m\\left(${nk(k)}\\right) = ${f5(m)}$ (masse du noyau), et $1\\ \\text{u} = 1{,}66 \\times 10^{-27}\\ \\text{kg}$.</p><p>On étudie le noyau ${deN(k)}, ${$k(k)}.</p>`,
         questions: [
@@ -193,8 +195,9 @@ export const EXERCICES = [
     erreurs: ["Δm non converti (× 931,5 oublié)", "E_ℓ/A : division par Z", "E_ℓ/A : division par N", "E_ℓ/A : E_ℓ non divisée"],
     gen(h) {
       const k = h.pick(["3H", "3He", "4He", "7Li", "16O", "56Fe", "235U"]), F = h.pick(FACS), { Z, A } = NUCL[k], N = A - Z, m = m5(k);
-      // Δm donné à 4 chiffres significatifs par la correction : 0,3 % laisse passer cet arrondi
-      const dm = dm5(k), E = dm * F, e = E / A, tolE = { rel: 0.003 };
+      // 0,5 % laisse passer E_ℓ à 3 chiffres significatifs ; et l'écart de 5 × 10⁻⁴ u sur Δm arrondi à 3 décimales (comme au gabarit 3),
+      // soit 0,0005 / Δm de E_ℓ (5,5 % pour le tritium). Aucun leurre (Δm, Δm/F, E/Z, E/N, E) n'est à moins de 10 % de la réponse.
+      const dm = dm5(k), E = dm * F, e = E / A, tolE = { rel: Math.max(0.005, 5e-4 / dm) };
       return {
         enonce: `<p>On donne : $m_{\\mathrm p} = ${f5(MP5)}\\ \\text{u}$ ; $m_{\\mathrm n} = ${f5(MN5)}\\ \\text{u}$ ; $m\\left(${nk(k)}\\right) = ${f5(m)}\\ \\text{u}$ (masse du noyau) ; $1\\ \\text{u} = ${facTex(F)}$.</p><p>On étudie le noyau ${deN(k)}, ${$k(k)}.</p>`,
         questions: [
