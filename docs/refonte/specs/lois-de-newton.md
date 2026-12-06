@@ -761,6 +761,16 @@ pousse le cheval vers l'avant » (`cheval`, `apres`) est de la physique de la le
     milieu (la génétique humaine en a 41), ou couper après la partie 6 (les trois lois, puis « la méthode, le plan
     incliné, au bac »). Noté par la séance principale le 2026-12-06 ; à trancher avant l'écriture.
 
+**Tranché par la séance principale le 2026-12-06** (décisions déléguées par le propriétaire, qui peut les
+reprendre avant l'écriture ; l'auteur de la leçon les suit telles quelles) :
+1 : **la scène `mobile` est acceptée, un seul type à cinq jeux** : sans elle il n'y a pas de leçon de mécanique,
+et les chapitres suivants (chute, mouvements plans) la reprendront. C'est la décision la plus coûteuse de ce
+plan : le propriétaire la confirme ou la refuse avant l'écriture. 2 : la chronophotographie est la figure-clé.
+3 : valeurs comme proposées. 4 : les exemples 2024 R et 2022 R ; leur report dans `docs/sujets/pc/` est à faire
+avant la mise en ligne. 5 : pas d'étape propre pour v² − v₀² = 2·a·Δx. 6 : « base de Freinet » à l'écran.
+7 : le plan horizontal et incliné reste dans cette leçon. 8 : comme proposé. 9 : route et fichiers comme
+proposés. 10 : « m·s⁻² » hors citations. 11 : **une seule leçon de 40 étapes**, avec sa pause au milieu.
+
 ---
 
 ## 11. Défauts des plans précédents : comment ce plan les tient
