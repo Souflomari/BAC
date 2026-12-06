@@ -348,14 +348,15 @@ export const EXERCICES = [
         { v: p1c * N, x: p1c, fb: "Tu n’as suivi que le premier caractère. La classe demandée fixe les deux caractères à la fois : on multiplie.", erreur: "un seul caractère suivi" },
         { v: p2c * N, x: p2c, fb: "Tu n’as suivi que le second caractère. La classe demandée fixe les deux caractères à la fois : on multiplie.", erreur: "second caractère seul" },
         ...(ps < 1 ? [{ v: somme, x: ps, fb: "Tu as additionné les proportions des deux caractères. Deux conditions à la fois se multiplient.", erreur: "addition pour « et »" }] : []),
-        { v: N / 16, x: 1 / 16, fb: "Tu n’as compté qu’une case. Une classe de phénotype regroupe toutes les cases qui donnent ce phénotype.", erreur: "une seule case comptée" },
+        { v: N / E.nTot, x: 1 / E.nTot, fb: "Tu n’as compté qu’une case. Une classe de phénotype regroupe toutes les cases qui donnent ce phénotype.", erreur: "une seule case comptée" },
         { v: N * (1 - frac), x: 1 - frac, fb: "Tu as pris la part de toutes les autres classes ensemble, et non celle de la classe demandée.", erreur: "autres classes comptées" },
         ...(mod === "un" ? [{ v: faux9, x: faux9 / N, fb: "Tu as appliqué 9:3:3:1 à tout croisement. Ici un parent est homozygote pour le second gène : les proportions sont des huitièmes.", erreur: "9:3:3:1 appliqué à tout croisement" }] : []),
       ];
       const pieges = sansDoublon(leurres, rep, 0.5);
-      const bonne = fLab(Math.round(frac * 16), 16);
+      const lab = (x) => `${Math.round(x * E.nTot)}/${E.nTot}`;                              // toutes les options au dénominateur de l’échiquier : la forme ne désigne pas la bonne
+      const bonne = lab(frac);
       const vusQ = new Set([bonne]);
-      const leurresQ = leurres.filter((x) => { const l = fLab(Math.round(x.x * 16), 16); if (vusQ.has(l)) return false; vusQ.add(l); return true; }).map((x) => ({ ...x, l: fLab(Math.round(x.x * 16), 16) }));
+      const leurresQ = leurres.filter((x) => Math.abs(x.x * E.nTot - Math.round(x.x * E.nTot)) < 1e-9).filter((x) => { const l = lab(x.x); if (vusQ.has(l)) return false; vusQ.add(l); return true; }).map((x) => ({ ...x, l: lab(x.x) }));
       const parents = mod === "F1F1" ? `entre eux deux individus de F₁ $${texAl(a.dom)}//${texAl(a.rec)}\\ ${texAl(b.dom)}//${texAl(b.rec)}$` : `un individu de F₁ $${texAl(a.dom)}//${texAl(a.rec)}\\ ${texAl(b.dom)}//${texAl(b.rec)}$ avec un individu $${texAl(a.dom)}//${texAl(a.rec)}\\ ${texAl(b.rec)}//${texAl(b.rec)}$`;
       return {
         enonce: `<p>Les deux gènes sont indépendants. On croise ${parents}. On obtient ${f0(N)} descendants.</p><p>${NB2(a, b)}</p>`,
@@ -368,7 +369,7 @@ export const EXERCICES = [
         ],
         correction: [
           { t: mod === "F1F1" ? "Quatre gamètes à ¼ de chaque côté : 16 cases d’un seizième. Classes : 9/16, 3/16, 3/16, 1/16." : "Quatre gamètes à ¼ d’un côté, deux à ½ de l’autre : 8 cases. Classes : 3/8, 3/8, 1/8, 1/8." },
-          { t: `La classe [${doms.join(", ")}] vaut ${fLab(Math.round(frac * 16), 16)} : ${f0(rep)} descendants.`, r: "Les proportions des gamètes se multiplient." },
+          { t: `La classe [${doms.join(", ")}] vaut ${lab(frac)} : ${f0(rep)} descendants.`, r: "Les proportions des gamètes se multiplient." },
         ],
       };
     },
