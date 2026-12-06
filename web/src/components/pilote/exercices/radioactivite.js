@@ -555,7 +555,9 @@ export const EXERCICES = [
       const p = h.pick([75, 87.5, 90, 95, 99]), reste = 1 - p / 100;
       const lam = LN2 / (r.t * JOUR), N0 = a0 / lam, t1 = (r.t / LN2) * Math.log(1 / reste);
       const xmax0 = 5 * r.t, s = pas(xmax0 / 8), xmax = Math.ceil(xmax0 / s) * s;
-      const tolE = { abs: 0.01 }, tolL = { abs: 0.15 * r.t }, tolN = { rel: 0.05 }, tolT = { rel: 0.015 };
+      const tolE = { abs: 0.01 }, tolL = { abs: 0.15 * r.t };
+      /* N0 et t1 sont proportionnels à la demi-vie lue à la question 2 : ils héritent de sa tolérance de lecture, sinon une lecture acceptée en 2 serait refusée en 3b et en 4. Tous les pièges sont à plus de 30 %. */
+      const tolN = { rel: 0.16 }, tolT = { rel: 0.16 };
       const qLitN0 = h.melange([
         { t: "$N_0 = \\dfrac{a_0\\,t_{1/2}}{\\ln 2}$", ok: true },
         { t: "$N_0 = \\dfrac{a_0\\,\\ln 2}{t_{1/2}}$", fb: "Comme $a_0 = \\lambda N_0$ et $\\lambda = \\frac{\\ln 2}{t_{1/2}}$, on divise par $\\lambda$ : $N_0 = \\frac{a_0\\,t_{1/2}}{\\ln 2}$.", erreur: "expression littérale inversée" },
@@ -573,9 +575,9 @@ export const EXERCICES = [
           { type: "nombre", q: "2. Déterminer graphiquement la demi-vie $t_{1/2}$, en jours.", reponse: r.t, tol: tolL, unite: "jours", indice: "Cherche l’instant où $a = a_0/2$.",
             pieges: pieges(r.t, tolL, [{ v: r.t / LN2, fb: "Tu as lu à 37 % de $a_0$ (c’est τ). La demi-vie se lit à $a_0/2$.", erreur: "τ confondu avec t½" }, { v: 2 * r.t, fb: "À cet instant, il reste $a_0/4$.", erreur: "lire a₀/4 au lieu de a₀/2" }]) },
           { type: "qcm", q: "3a. Quelle est l’expression littérale de $N_0$ en fonction de $a_0$ et $t_{1/2}$ ?", options: qLitN0 },
-          { type: "nombre", q: `3b. On prendra $t_{1/2} = ${frsT(r.t)}$ jours. Calculer $N_0$, le nombre de noyaux à l’instant initial.`, reponse: N0, tol: tolN, indice: "Utilise l’expression littérale trouvée en 3a, avec $t_{1/2}$ converti en secondes.",
+          { type: "nombre", q: "3b. Calculer $N_0$, le nombre de noyaux à l’instant initial, avec la demi-vie lue à la question 2.", reponse: N0, tol: tolN, indice: "Utilise l’expression littérale trouvée en 3a, avec $t_{1/2}$ converti en secondes.",
             pieges: pieges(N0, tolN, [{ v: a0 / (LN2 / r.t), fb: "λ doit être en s$^{-1}$ : un becquerel compte des désintégrations par seconde.", erreur: "unités non converties" }, { v: a0 * lam, fb: "$N_0 = a_0/\\lambda$ : on divise.", erreur: "expression littérale inversée" }, { v: a0, fb: "L’activité n’est pas le nombre de noyaux.", erreur: "activité prise pour N" }]) },
-          { type: "nombre", q: `4. On prendra $t_{1/2} = ${frsT(r.t)}$ jours. Déterminer, en jours, l’instant $t_1$ où ${frs(p)}${PC} des noyaux se sont désintégrés.`, reponse: t1, tol: tolT, unite: "jours", indice: `Il en reste ${frs(100 - p)}${PC} : écris $N(t_1) = ${frsT(reste)}\\,N_0$.`,
+          { type: "nombre", q: `4. Déterminer, en jours, l’instant $t_1$ où ${frs(p)}${PC} des noyaux se sont désintégrés.`, reponse: t1, tol: tolT, unite: "jours", indice: `Il en reste ${frs(100 - p)}${PC} : écris $N(t_1) = ${frsT(reste)}\\,N_0$.`,
             pieges: pieges(t1, tolT, [{ v: (r.t / LN2) * Math.log(1 / (p / 100)), fb: `${frs(p)}${PC}, ce sont les désintégrés ; la loi porte sur ce qui reste.`, erreur: "restants pris pour désintégrés" }, { v: -t1, fb: "Un instant négatif : vérifie le signe du logarithme.", erreur: "signe du logarithme" }]) },
         ],
         correction: [
@@ -585,7 +587,7 @@ export const EXERCICES = [
           { t: `À $a = a_0/2 = ${frTex(a0m / 2, a0m % 2 ? 1 : 0)}\\times10^{${e}}$ Bq, on lit $t_{1/2} \\approx ${frsT(r.t)}$ jours (à la précision de la lecture).` },
           { tex: `N_0 = \\dfrac{a_0}{\\lambda} = \\dfrac{a_0\\,t_{1/2}}{\\ln 2}`, r: "Expression littérale, avec $a_0 = \\lambda N_0$ et $\\lambda = \\ln 2 / t_{1/2}$." },
           { tex: `N_0 = \\dfrac{${sci(a0, 2)} \\times (${frsT(r.t)} \\times 86\\,400)}{\\ln 2}`, r: "On convertit $t_{1/2}$ en secondes car $a_0$ est en Bq ($\\text{s}^{-1}$)." },
-          { tex: `N_0 \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "Le nombre de noyaux à l’instant initial." },
+          { tex: `N_0 \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "Le nombre de noyaux à l’instant initial. Avec ta propre lecture de $t_{1/2}$, ta valeur peut s’écarter de quelques pour cent : elle est acceptée." },
           { tex: `N(t_1) = ${frsT(reste)}\\,N_0 \\iff t_1 = \\dfrac{t_{1/2}}{\\ln 2}\\,\\ln\\dfrac{1}{${frsT(reste)}}`, r: "Ce qui reste, l’expression littérale." },
           { tex: `t_1 ${egalD(t1, 1)}\\ \\text{jours}`, r: "L’application numérique, avec l’unité." },
         ],
