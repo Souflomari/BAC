@@ -20,8 +20,8 @@ const H = 620;
 const TOP = 84;
 const BOT = 224;
 const NOEUDS: Record<Noeud, { x: number; y: number; nom: string; place: string }> = {
-  A: { x: 270, y: TOP, nom: "A", place: "entre le générateur et R" },
-  B: { x: 500, y: TOP, nom: "B", place: "entre R et C" },
+  P: { x: 270, y: TOP, nom: "P", place: "entre le générateur et R" },
+  N: { x: 500, y: TOP, nom: "N", place: "entre R et C" },
   M: { x: 380, y: BOT, nom: "M", place: "entre C et le générateur" },
 };
 const NOEUDS_DOC: NoeudDoc[] = (Object.keys(NOEUDS) as Noeud[]).map((n) => ({ id: n, x: NOEUDS[n].x, y: NOEUDS[n].y, nom: n, sous: NOEUDS[n].y > TOP }));
@@ -47,7 +47,7 @@ export function Ex2({ graine }: { graine: number }) {
   const cour = Q.courante;
   const branchementFerme = cour > 0;
   // une fois la question 1 corrigée, l’écran montre le bon branchement
-  const pinces: Pinces = Q.qs[0].revelee && !Q.qs[0].juste ? { voie: "B", masse: "M", active: "voie" } : p;
+  const pinces: Pinces = Q.qs[0].revelee && !Q.qs[0].juste ? { voie: "N", masse: "M", active: "voie" } : p;
 
   const poser = (n: Noeud) => {
     if (branchementFerme) return;
@@ -63,14 +63,14 @@ export function Ex2({ graine }: { graine: number }) {
     if (s === "uC")
       return Q.valider(0, {
         ok: true,
-        message: `Juste. La voie en B et la masse en M : l’écran affiche $V_B - V_M = u_C$, la tension aux bornes du condensateur. Tu la vois monter vers $E$.`,
+        message: `Juste. La voie en N et la masse en M : l’écran affiche $V_N - V_M = u_C$, la tension aux bornes du condensateur. Tu la vois monter vers $E$.`,
       });
     const retours: Record<string, string> = {
-      uR: `La voie en A et la masse en B : l’écran affiche $V_A - V_B = u_R$, la tension aux bornes du conducteur ohmique. Elle part de $E$ et descend. Le condensateur est entre B et M.`,
-      E: `La voie en A et la masse en M : l’écran affiche $V_A - V_M = E$, la tension du générateur, une ligne plate. Le condensateur n’est pas entre A et M : il est entre B et M.`,
-      "-uC": `Les deux pinces sont inversées : l’écran affiche $V_M - V_B = -u_C$, la courbe retournée. La voie se met sur la borne où l’on veut une tension positive, la masse sur l’autre.`,
-      "-uR": `La voie en B et la masse en A : l’écran affiche $V_B - V_A = -u_R$, la tension de R, mais retournée. Et ce n’est pas $u_C$ : le condensateur est entre B et M.`,
-      "-E": `La voie en M et la masse en A : l’écran affiche $-E$, une ligne plate sous le zéro. Le condensateur est entre B et M.`,
+      uR: `La voie en P et la masse en N : l’écran affiche $V_P - V_N = u_R$, la tension aux bornes du conducteur ohmique. Elle part de $E$ et descend. Le condensateur est entre N et M.`,
+      E: `La voie en P et la masse en M : l’écran affiche $V_P - V_M = E$, la tension du générateur, une ligne plate. Le condensateur n’est pas entre P et M : il est entre N et M.`,
+      "-uC": `Les deux pinces sont inversées : l’écran affiche $V_M - V_N = -u_C$, la courbe retournée. La voie se met sur la borne où l’on veut une tension positive, la masse sur l’autre.`,
+      "-uR": `La voie en N et la masse en P : l’écran affiche $V_N - V_P = -u_R$, la tension de R, mais retournée. Et ce n’est pas $u_C$ : le condensateur est entre N et M.`,
+      "-E": `La voie en M et la masse en P : l’écran affiche $-E$, une ligne plate sous le zéro. Le condensateur est entre N et M.`,
       nul: `Les deux pinces sont sur le même nœud : la tension entre elles est nulle, l’écran montre une ligne plate sur le zéro. Il faut deux nœuds différents, ceux des bornes du condensateur.`,
     };
     Q.valider(0, { ok: false, message: retours[s] });
@@ -134,7 +134,7 @@ export function Ex2({ graine }: { graine: number }) {
       enonce={enonce}
       aide={!branchementFerme ? "Clique sur un nœud (ou active-le au clavier) pour poser la pince, ou utilise les boutons de la question." : "Le branchement est fixé : lis l’écran pour la question suivante."}
       document={
-        <Feuille largeur={W} hauteur={H} type="oscillo" legende="Document : le circuit RC série et l’écran de l’oscilloscope" titre="Document : schéma du circuit RC série avec trois nœuds A, B et M, et écran de l’oscilloscope.">
+        <Feuille largeur={W} hauteur={H} type="oscillo" legende="Document : le circuit RC série et l’écran de l’oscilloscope" titre="Document : schéma du circuit RC série avec trois nœuds P, N et M, et écran de l’oscilloscope.">
             <defs>
               <clipPath id="ex2-ecran">
                 <rect x={SX} y={SY} width={SW} height={SH} />
@@ -227,12 +227,12 @@ export function Ex2({ graine }: { graine: number }) {
             indiceTexte="Le condensateur est entre deux nœuds : cherche lesquels. La voie mesure le potentiel du nœud où elle est posée, par rapport à la masse. Pour que $u_C$ soit positive, la voie se pose du côté de la borne $+$ du condensateur."
             onIndice={() => Q.indice(0)}
             onReveler={() => Q.reveler(0)}
-            correction={`Le condensateur est entre B et M. On pose la voie $Y_1$ en B et la masse en M : l’écran affiche $V_B - V_M = u_C$.`}
+            correction={`Le condensateur est entre N et M. On pose la voie $Y_1$ en N et la masse en M : l’écran affiche $V_N - V_M = u_C$.`}
           >
             {(["voie", "masse"] as const).map((q) => (
               <div key={q} className="ex-pose" role="group" aria-label={q === "voie" ? "Voie Y1" : "Masse"}>
                 <span className="ex-pose-nom">{q === "voie" ? <>Voie Y<sub>1</sub></> : "Masse"}</span>
-                {(["A", "B", "M"] as Noeud[]).map((n) => (
+                {(["P", "N", "M"] as Noeud[]).map((n) => (
                   <button key={n} type="button" className="ex-noeud-btn" aria-pressed={pinces[q] === n} aria-label={`${q === "voie" ? "Voie Y1" : "Masse"} sur le nœud ${n}`} onClick={() => placer(q, n)}>
                     {n}
                   </button>

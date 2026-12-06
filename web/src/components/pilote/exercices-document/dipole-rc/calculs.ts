@@ -116,20 +116,20 @@ export function tirageOscillo(graine: number): Tirage2 {
 export const baseTexte = (b: number) => (b >= 1 ? `${nf(b)} s/div` : `${nf(b * 1000)} ms/div`);
 export const kyTexte = (k: number) => `${nf(k)} V/div`;
 
-export type Noeud = "A" | "B" | "M";
-export const POTENTIEL = (n: Noeud, t: number, E: number, tau: number) => (n === "A" ? E : n === "B" ? uC(t, E, tau) : 0);
+export type Noeud = "P" | "N" | "M";
+export const POTENTIEL = (n: Noeud, t: number, E: number, tau: number) => (n === "P" ? E : n === "N" ? uC(t, E, tau) : 0);
 
 /** Ce que montrerait l'écran selon le branchement, désigné par la différence de potentiel calculée. */
 export function nomDuSignal(voie: Noeud, masse: Noeud): "uC" | "uR" | "E" | "-uC" | "-uR" | "-E" | "nul" {
   if (voie === masse) return "nul";
   const k = voie + masse;
   const t: Record<string, "uC" | "uR" | "E" | "-uC" | "-uR" | "-E"> = {
-    BM: "uC",
-    AB: "uR",
-    AM: "E",
-    MB: "-uC",
-    BA: "-uR",
-    MA: "-E",
+    NM: "uC",
+    PN: "uR",
+    PM: "E",
+    MN: "-uC",
+    NP: "-uR",
+    MP: "-E",
   };
   return t[k];
 }

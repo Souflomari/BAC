@@ -31,26 +31,26 @@ export function Ex3({ graine }: { graine: number }) {
   const options = useMemo(() => {
     const h = hasard(graine + 31);
     return h.melange([
-      { ok: true, t: "$RC\\,\\dfrac{du_C}{dt} + u_C = E$", m: "" },
+      { ok: true, t: "$RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E$", m: "" },
       {
         ok: false,
-        t: "$RC\\,\\dfrac{du_C}{dt} - u_C = E$",
-        m: "Regarde le signe : la loi des mailles donne $E = u_R + u_C$ avec $u_R = R\\,i = RC\\,\\dfrac{du_C}{dt}$. Les deux termes s’ajoutent.",
+        t: "$RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} - u_C = E$",
+        m: "Regarde le signe : la loi des mailles donne $E = u_R + u_C$ avec $u_R = R\\,i = RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$. Les deux termes s’ajoutent.",
       },
       {
         ok: false,
-        t: "$\\dfrac{du_C}{dt} + RC\\,u_C = E$",
-        m: "Le produit $RC$ est un temps : il multiplie la dérivée ($u_R = R\\,i = RC\\,\\dfrac{du_C}{dt}$), pas $u_C$. Vérifie l’homogénéité de chaque terme.",
+        t: "$\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + RC\\,u_C = E$",
+        m: "Le produit $RC$ est un temps : il multiplie la dérivée ($u_R = R\\,i = RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$), pas $u_C$. Vérifie l’homogénéité de chaque terme.",
       },
       {
         ok: false,
-        t: "$RC\\,\\dfrac{du_C}{dt} + u_C = 0$",
+        t: "$RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = 0$",
         m: "Le second membre nul est celui de la décharge. Ici le générateur impose $E$ dans la maille : $E = u_R + u_C$.",
       },
       {
         ok: false,
-        t: "$R\\,\\dfrac{du_C}{dt} + C\\,u_C = E$",
-        m: "$R$ et $C$ ne se séparent pas ainsi : $i = C\\,\\dfrac{du_C}{dt}$ puis $u_R = R\\,i$ donnent un seul terme $RC\\,\\dfrac{du_C}{dt}$.",
+        t: "$R\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + C\\,u_C = E$",
+        m: "$R$ et $C$ ne se séparent pas ainsi : $i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$ puis $u_R = R\\,i$ donnent un seul terme $RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$.",
       },
     ]);
   }, [graine]);
@@ -58,7 +58,7 @@ export function Ex3({ graine }: { graine: number }) {
   const validerEq = () => {
     if (choix === null) return;
     const o = options[choix];
-    if (o.ok) return Q.valider(0, { ok: true, message: "Juste : $E = u_R + u_C$ avec $u_R = R\\,i$ et $i = C\\,\\dfrac{du_C}{dt}$." });
+    if (o.ok) return Q.valider(0, { ok: true, message: "Juste : $E = u_R + u_C$ avec $u_R = R\\,i$ et $i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$." });
     Q.valider(0, { ok: false, message: o.m });
   };
 
@@ -111,8 +111,8 @@ export function Ex3({ graine }: { graine: number }) {
   const enonce = `Un condensateur de capacité $C$ inconnue est chargé à travers un conducteur ohmique de résistance $R = ${nt(T.Rk)}$ kΩ, par un générateur idéal de tension $E$ constante. À $t = 0$, le condensateur est déchargé. Le document donne $u_C(t)$.`;
 
   const corrections = [
-    "Loi des mailles : $E = u_R + u_C$ ; $u_R = R\\,i$ et $i = C\\,\\dfrac{du_C}{dt}$ ; donc $RC\\,\\dfrac{du_C}{dt} + u_C = E$.",
-    `$E = ${nt(T.E)}$ V (asymptote) ; à $t = \\tau$, $u_C = 0{,}63\\,E = ${nt(P63 * T.E)}$ V, d’où $\\tau = ${nt(T.tau)}$ s.`,
+    "Loi des mailles : $E = u_R + u_C$ ; $u_R = R\\,i$ et $i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$ ; donc $RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E$.",
+    `$E = ${nt(T.E)}$ V (asymptote) ; à $t = \\tau$, $u_C = \\left(1 - e^{-1}\\right)E \\approx ${nt(P63 * T.E)}$ V, d’où $\\tau = ${nt(T.tau)}$ s.`,
     `$\\tau = RC$ donc $C = \\dfrac{\\tau}{R} = \\dfrac{${nt(T.tau)}}{${sci(T.R)}} = ${sci(T.C)}$ F $= ${nt(CmicroF(T))}$ µF.`,
     `$E_e = \\dfrac12\\,C\\,E^2 = \\dfrac12\\times ${sci(T.C)}\\times ${nt(T.E)}^2 = ${sci(W * 1e-3)}$ J $= ${nt(W)}$ mJ.`,
   ];

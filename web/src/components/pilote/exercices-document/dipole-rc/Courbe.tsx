@@ -84,7 +84,7 @@ function Contenu({ T, etiqueterE, repere, onRepere, tangente, onTangente, calque
       />
       {repere.visible && lecture === "tangente" && repere.fige && <Calques etape={0} liste={[{ type: "point", de: 0, at: [repere.t, ur], r: 7, classe: "ex-pt-fige" }]} classe="" />}
       <Txt x={plot.x0} y={36} s={lectureTexte} cls="ex-tm" />
-      {calques.ligneC && <Txt x={plot.x0} y={70} s={`C = τ / R = ${nf(T.tau)} / ${nf(T.Rk)} kΩ = ${nf(T.Cuf)} µF`} cls="ex-tc" />}
+      {calques.ligneC && <Txt x={plot.x0} y={70} s={`C = τ / R = ${nf(T.tau)} / (${nf(T.Rk)} × 10³ Ω) = ${nf(T.Cuf)} µF`} cls="ex-tc" />}
       <PointSurCourbe
         f={f}
         x={repere.t}
