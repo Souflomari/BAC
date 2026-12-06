@@ -960,7 +960,7 @@ const STEPS=[
   text:['La solution, une ligne à la fois.'],
   deriv:[
     {tex:'x - 1 > 0 \\ \\text{et}\\ x + 1 > 0 \\iff x > 1',alt:'x − 1 > 0 et x + 1 > 0 ⇔ x > 1',r:'Les conditions d’existence : ce qui est dans chaque ln doit être strictement positif. On cherche <i>x</i> dans '+I1+'.',p:{dom:1}},
-    {tex:'\\ln(x-1) + \\ln(x+1) = \\ln\\big((x-1)(x+1)\\big)',alt:'ln(x − 1) + ln(x + 1) = ln((x − 1)(x + 1))',r:'Pour <i>x</i> > 1, les deux nombres sont positifs : la règle du produit s’applique.',p:{grp:1}},
+    {tex:'\\begin{aligned}&\\ln(x-1) + \\ln(x+1)\\\\&= \\ln\\big((x-1)(x+1)\\big)\\end{aligned}',alt:'ln(x − 1) + ln(x + 1) = ln((x − 1)(x + 1))',r:'Pour <i>x</i> > 1, les deux nombres sont positifs : la règle du produit s’applique.',p:{grp:1}},
     {tex:'\\ln(x^2 - 1) = \\ln 3 \\iff x^2 - 1 = 3',alt:'ln(x² − 1) = ln 3 ⇔ x² − 1 = 3',r:'(<i>x</i> − 1)(<i>x</i> + 1) = <i>x</i><sup>2</sup> − 1, puis ln <i>a</i> = ln <i>b</i> ⇔ <i>a</i> = <i>b</i>.'},
     {tex:'x^2 = 4 \\iff x = 2 \\ \\text{ou}\\ x = -2',alt:'x² = 4 ⇔ x = 2 ou x = −2',r:'Deux candidats. Sont-ils tous les deux solutions ?',p:{cand:1}}]},
 {cle:'bac-rejet',beat:9,scene:'bac',
@@ -987,7 +987,7 @@ const STEPS=[
 {cle:'bac-2-suite',beat:9,scene:'bac',sujet:'résoudre une équation avec ln',
   text:['Pour <i>x</i> > 2, tu regroupes, puis tu enlèves les ln.'],
   deriv:[{tex:'\\ln\\big(x(x-2)\\big) = \\ln 3',alt:'ln(x(x − 2)) = ln 3',r:'La règle du produit, permise car les deux nombres sont positifs.'}],
-  pari:{label:'La ligne suivante ?',apres:{tex:[['x^2 - 2x - 3 = 0 \\iff x = 3 \\ \\text{ou}\\ x = -1','x² − 2x − 3 = 0 ⇔ x = 3 ou x = −1']]},opts:[
+  pari:{label:'La ligne suivante ?',apres:{tex:[['x^2 - 2x - 3 = 0','x² − 2x − 3 = 0'],['\\iff x = 3 \\ \\text{ou}\\ x = -1','équivaut à x = 3 ou x = −1']]},opts:[
     {t:'<i>x</i><sup>2</sup> − 2<i>x</i> = 3',ok:true,fb:'Oui : ln <i>a</i> = ln <i>b</i> ⇔ <i>a</i> = <i>b</i>, puis on développe.'},
     {t:'<i>x</i> + (<i>x</i> − 2) = 3',indice:'Dans le ln regroupé, y a-t-il une somme ou un produit ?',fb:'Le ln regroupé contient le produit <i>x</i>(<i>x</i> − 2), pas la somme.'},
     {t:'<i>x</i>(<i>x</i> − 2) = ln 3',indice:'On enlève ln des deux côtés, pas d’un seul.',fb:'On enlève ln des deux côtés : à droite il reste 3, pas ln 3.'}]}},

@@ -111,7 +111,7 @@ const STEPS=[
     apres:{html:'Vers le bas aussi : ln(1/2<sup><i>n</i></sup>) = −<i>n</i> ln 2 descend sans limite. Continue et strictement croissante, ln prend donc toute valeur réelle, une seule fois : c’est une [[bijection]] de '+I0+' sur ℝ.'}}},
 {cle:'exp-nom',beat:2,scene:'miroir',set:{kOn:0},
   text:['La fonction qui défait ln s’appelle la fonction [[exponentielle]] népérienne, notée exp.',{t:'C’est la [[reciproque|réciproque]] de ln.',fort:true},'Donc exp(0) = 1, car ln 1 = 0, et exp(1) = e, car ln e = 1 : le plafond de Bernoulli.'],
-  tex:[['\\forall x\\in\\mathbb{R},\\ \\forall y>0,\\quad \\exp(x)=y\\iff x=\\ln y','pour tout réel x et tout y > 0 : exp(x) = y ⇔ x = ln y']]},
+  tex:[['\\forall x\\in\\mathbb{R},\\ \\forall y>0,','pour tout réel x et tout y > 0 :'],['\\exp(x)=y\\iff x=\\ln y','exp(x) = y ⇔ x = ln y']]},
 {cle:'aller-retour',beat:2,scene:'miroir',sujet:'ln et exp se défont',
   text:['ln et exp se défont l’une l’autre.','Mais leurs deux identités n’ont pas le même domaine.',{t:'Laquelle est vraie pour tout réel <i>x</i> ?',fort:true}],
   verifie:{...VF([
@@ -299,7 +299,7 @@ const STEPS=[
   text:['Deuxième question : pourquoi e, le nombre de ln ?','Prends le ln du capital.'],
   deriv:[
     {tex:'\\ln\\left(\\left(1+\\dfrac{1}{n}\\right)^{n}\\right)=n\\ln\\left(1+\\dfrac{1}{n}\\right)',alt:'ln((1 + 1/n)^n) = n ln(1 + 1/n)',r:'ln(<i>a</i><sup><i>n</i></sup>) = <i>n</i> ln <i>a</i>.'}],
-  pari:{label:'Avec h = 1/n, la ligne suivante ?',apres:{tex:[['n\\ln\\left(1+\\dfrac{1}{n}\\right)=\\dfrac{\\ln(1+h)-\\ln 1}{h}\\longrightarrow\\ln\'(1)=1','n ln(1 + 1/n) = (ln(1 + h) − ln 1)/h tend vers ln′(1) = 1'],['\\left(1+\\dfrac{1}{n}\\right)^{n}=e^{\\,n\\ln(1+1/n)}\\longrightarrow e^{1}=e','(1 + 1/n)^n = e^(n ln(1 + 1/n)) tend vers e¹ = e']],html:'C’est le taux d’accroissement de ln en 1, car ln 1 = 0 : il tend vers ln′(1) = 1. exp est continue, car dérivable : on passe à la limite dans l’exposant. <b>L’énigme est résolue : le plafond est e.</b>'},opts:[
+  pari:{label:'Avec h = 1/n, la ligne suivante ?',apres:{tex:[['n\\ln\\left(1+\\dfrac{1}{n}\\right)=\\dfrac{\\ln(1+h)-\\ln 1}{h}','n ln(1 + 1/n) = (ln(1 + h) − ln 1)/h'],['\\longrightarrow\\ln\'(1)=1','tend vers ln′(1) = 1'],['\\left(1+\\dfrac{1}{n}\\right)^{n}=e^{\\,n\\ln(1+1/n)}\\longrightarrow e^{1}=e','(1 + 1/n)^n = e^(n ln(1 + 1/n)) tend vers e¹ = e']],html:'C’est le taux d’accroissement de ln en 1, car ln 1 = 0 : il tend vers ln′(1) = 1. exp est continue, car dérivable : on passe à la limite dans l’exposant. <b>L’énigme est résolue : le plafond est e.</b>'},opts:[
     {t:M('\\dfrac{\\ln(1+h)}{h}','ln(1 + h)/h'),ok:true,fb:'Oui : <i>h</i> = 1/<i>n</i> donne <i>n</i> = 1/<i>h</i>, donc <i>n</i> ln(1 + 1/<i>n</i>) = ln(1 + <i>h</i>)/<i>h</i>.'},
     {t:M('h\\,\\ln(1+h)','h ln(1 + h)'),indice:'Si h = 1/n, que vaut n ?',fb:'Tu as remplacé <i>n</i> par <i>h</i>. Mais <i>h</i> = 1/<i>n</i>, donc <i>n</i> = 1/<i>h</i>.'},
     {t:M('\\ln(1+h)','ln(1 + h)'),indice:'Le produit n ln(1 + 1/n) contient le facteur n. Que devient-il ?',fb:'Tu as oublié le facteur <i>n</i>, qui devient 1/<i>h</i> : il reste ln(1 + <i>h</i>)/<i>h</i>.'}]}},

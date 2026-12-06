@@ -303,7 +303,7 @@ const STEPS=[
   text:['Une durée, ou autre chose ? Les dimensions de <i>R</i> et de <i>C</i> viennent de <i>u</i> = <i>R</i> <i>i</i>, de <i>q</i> = <i>C</i> <i>u</i> et de <i>i</i> = d<i>q</i>/d<i>t</i>, qui donne [<i>Q</i>] = [<i>I</i>][<i>T</i>].'],
   tex:[[tx`[R]=[U]\cdot[I]^{-1}`,'[R] = [U]·[I]⁻¹'],[tx`[C]=[Q]\cdot[U]^{-1}=[I]\cdot[T]\cdot[U]^{-1}`,'[C] = [Q]·[U]⁻¹ = [I]·[T]·[U]⁻¹']],
   pari:{label:'[RC] ?',
-    apres:{tex:[[tx`[RC]=[U]\cdot[I]^{-1}\times[I]\cdot[T]\cdot[U]^{-1}=[T]`,'[RC] = [U]·[I]⁻¹ × [I]·[T]·[U]⁻¹ = [T]']],html:'Comme 1/λ pour les noyaux, τ est une durée. (Une [[dimensions|équation aux dimensions]], comme au bac.)'},
+    apres:{tex:[[tx`[RC]=[R]\cdot[C]`,'[RC] = [R]·[C]'],[tx`=[U]\cdot[I]^{-1}\times[I]\cdot[T]\cdot[U]^{-1}`,'= [U]·[I]⁻¹ × [I]·[T]·[U]⁻¹'],[tx`=[T]`,'= [T]']],html:'Comme 1/λ pour les noyaux, τ est une durée. (Une [[dimensions|équation aux dimensions]], comme au bac.)'},
     ...VF([
     ['[T] : τ est en secondes',true,'Oui : [U][I]<sup>−1</sup> × [I][T][U]<sup>−1</sup> laisse [T].'],
     ['sans dimension : R et C se compensent',false,'Tu as cru que R et C se compensent. [U][I]<sup>−1</sup> × [I][T][U]<sup>−1</sup> laisse [T].','Que reste-t-il quand [U] et [I] se simplifient ?'],

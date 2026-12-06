@@ -279,7 +279,7 @@ const STEPS=[
     ['[T] : τ est une durée',true,'Oui : [U][T][I]⁻¹ × [I][U]⁻¹ laisse [T].'],
     ['[T]⁻¹ : c’est (R + r)/L',false,'[T]⁻¹ est la dimension de (R + r)/L, le coefficient de i dans la forme du sujet 2020. L/(R + r) donne [T].','Lequel est une durée : L/(R + r) ou (R + r)/L ?'],
     ['sans dimension : [U] et [I] se compensent',false,'Tu as cru que tout se compense. [U][T][I]⁻¹ × [I][U]⁻¹ laisse [T].','Que reste-t-il quand [U] et [I] se simplifient ?']]),
-    apres:{tex:[[tx`\left[\dfrac{L}{R+r}\right]=[U][T][I]^{-1}\times[I][U]^{-1}=[T]`,'[L/(R + r)] = [U][T][I]⁻¹ × [I][U]⁻¹ = [T]']],html:'Comme RC, τ est une durée.'}}},
+    apres:{tex:[[tx`\left[\dfrac{L}{R+r}\right]=[U][T][I]^{-1}\times[I][U]^{-1}`,'[L/(R + r)] = [U][T][I]⁻¹ × [I][U]⁻¹'],[tx`=[T]`,'= [T]']],html:'Comme RC, τ est une durée.'}}},
 {cle:'uL-t',beat:5,scene:'couple',ctl:'temps',set:CP({t:T6,ic:1,ul:0}),sujet:'l’expression de u_L(<i>t</i>)',
   text:['i(t) est établie : déduis-en la tension aux bornes de la bobine.','On a u_R = R i, et la maille donne u_L = E − u_R.'],
   deriv:[{tex:tx`u_R=R\,i=R\,I_0\left(1-e^{-t/\tau}\right)`,alt:'uR = R i = R I₀ (1 − e^(−t/τ))',r:'la loi d’Ohm'},{tex:tx`u_L=E-u_R`,alt:'uL = E − uR',r:'la maille'}],

@@ -478,7 +478,7 @@ const STEPS=[
     {tex:tx`t_1\approx ${TN(T95,1)}\ \text{jours}`,alt:`t₁ ≈ ${fr(T95,1)} jours`,r:`8 / ln 2 ≈ ${fr(T_I/Math.LN2,2)} et ln 20 ≈ ${fr(Math.log(20),2)}. Contrôle : entre 4 demi-vies (32 jours, 6,25 % restent) et 5 (40 jours).`,p:{t95:1}}]},
 {cle:'bac-copie',beat:9,scene:'bac',set:{th:1,t95:1},
   text:['La rédaction attendue : la loi écrite pour ce qui reste, l’expression littérale de <i>t</i><sub>1</sub>, puis la valeur avec son unité.','C’est la consigne des sujets : les expressions littérales avant les applications numériques.'],
-  tex:[[tx`N(t_1)=0{,}05\,N_0\iff e^{-\lambda t_1}=0{,}05`,'N(t₁) = 0,05 N₀ ⇔ e^(−λ t₁) = 0,05'],[tx`t_1=\dfrac{t_{1/2}}{\ln 2}\,\ln 20`,'t₁ = (t½ / ln 2) ln 20'],[tx`t_1=\dfrac{8}{\ln 2}\times\ln 20\approx ${TN(T95,1)}\ \text{jours}`,`t₁ ≈ ${fr(T95,1)} jours`]]},
+  tex:[[tx`N(t_1)=0{,}05\,N_0`,'N(t₁) = 0,05 N₀'],[tx`\iff e^{-\lambda t_1}=0{,}05`,'équivaut à e^(−λ t₁) = 0,05'],[tx`t_1=\dfrac{t_{1/2}}{\ln 2}\,\ln 20`,'t₁ = (t½ / ln 2) ln 20'],[tx`t_1=\dfrac{8}{\ln 2}\times\ln 20\approx ${TN(T95,1)}\ \text{jours}`,`t₁ ≈ ${fr(T95,1)} jours`]]},
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},

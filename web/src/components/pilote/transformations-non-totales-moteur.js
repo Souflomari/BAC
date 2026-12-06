@@ -295,7 +295,7 @@ const STEPS=[
     ['avec → : le sens direct l’a emporté au début',false,`Tu n’as gardé que le sens direct. → dit que l’acide disparaît : ici, il en reste ${restePal} %.`,'La flèche simple dit-elle que l’acide disparaît ? Qu’en reste-t-il ici ?'],
     ['avec ⇄ : la réaction est lente, donc inachevée',false,'Tu as pris ⇄ pour un signe de lenteur. La double flèche ne dit rien de la vitesse.','⇄ parle-t-elle d’un nombre de sens, ou d’une vitesse ?']]),
     reveal:[{p:{eq:2},d:700}],
-    apres:{tex:[[tx`\mathrm{CH_3COOH_{(aq)}}+\mathrm{H_2O_{(l)}}\ \overset{1}{\underset{2}{\rightleftarrows}}\ \mathrm{CH_3COO^-_{(aq)}}+\mathrm{H_3O^+_{(aq)}}`,'CH₃COOH(aq) + H₂O(l) ⇄ CH₃COO⁻(aq) + H₃O⁺(aq)']],html:'<p>Le sens 1 est le sens direct, le sens 2 le sens inverse : c’est la forme du sujet 2012.</p>'}}},
+    apres:{tex:[[tx`\mathrm{CH_3COOH_{(aq)}}+\mathrm{H_2O_{(l)}}`,'CH₃COOH(aq) + H₂O(l)'],[tx`\overset{1}{\underset{2}{\rightleftarrows}}\ \mathrm{CH_3COO^-_{(aq)}}+\mathrm{H_3O^+_{(aq)}}`,'⇄ CH₃COO⁻(aq) + H₃O⁺(aq)']],html:'<p>Le sens 1 est le sens direct, le sens 2 le sens inverse : c’est la forme du sujet 2012.</p>'}}},
 {cle:'equilibre',beat:4,scene:'solution',set:ZO({tic:45,graph:1,leg:3,lisse:1,eq:2,etiq:0,sub:SUBETH}),sujet:'ce qui ne change plus à l’équilibre',
   text:['Le système est dans un [[equilibre|état d’équilibre]].','À l’état d’équilibre, ce qui ne change plus, c’est…'],
   verifie:{...VF([

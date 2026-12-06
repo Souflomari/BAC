@@ -184,7 +184,7 @@ return monterLecon(root, (ctx) => {
       } },
     { cle: "sav-rappel", beat: 0, scene: "phv", set: PV({ jeu: "axe", axeMode: "predom", rv: 1 }),
       text: ["Trois rappels utiles pour la suite.", `n = C·V avec V en litres ; [H₃O⁺] = 10^(−pH) et [H₃O⁺][HO⁻] = K_e = 10^(−${PKE}) à 25 °C.`, "Pour pH &lt; pK_A l’acide prédomine, pour pH &gt; pK_A la base prédomine. Si besoin, revois la leçon sur le logarithme."],
-      tex: [[tx`n=C\,V\qquad [\mathrm{H_3O^+}][\mathrm{HO^-}]=K_e=10^{-${PKE}}`, `n = C V ; [H₃O⁺][HO⁻] = K_e = 10⁻¹⁴`]] },
+      tex: [[tx`n=C\,V`, 'n = C V'], [tx`[\mathrm{H_3O^+}][\mathrm{HO^-}]=K_e=10^{-${PKE}}`, '[H₃O⁺][HO⁻] = K_e = 10⁻¹⁴']] },
 
     /* ===== 1. L'énigme (3 étapes) ===== */
     { cle: "goutte", beat: 1, scene: "dosage", set: DO({ jeu: "enigme", V: V_AV_G, ind: 1, phm: 0, ghost: -1 }),
@@ -241,7 +241,7 @@ return monterLecon(root, (ctx) => {
       deriv: [
         { tex: tx`x_\mathrm{max}=C_B\,V_B=${TS(TOT.xmax, 1)}\ \mathrm{mol}`, alt: `x_max = C_B V_B = ${totXm} mol`, r: "avant l’équivalence, HO⁻ versé est limitant" },
         { tex: tx`[\mathrm{HO^-}]_\mathrm{f}=10^{\mathrm{pH}-${PKE}}\quad ;\quad V_\mathrm{tot}=V_A+V_B`, alt: `[HO⁻]_f = 10^(pH − 14) ; V_tot = V_A + V_B`, r: "d’après le pH et K_e = [H₃O⁺][HO⁻]" },
-        { tex: tx`n(\mathrm{HO^-})_\mathrm{f}=[\mathrm{HO^-}]_\mathrm{f}\,V_\mathrm{tot}\approx ${TS(TOT.nHO, 1)}\ \mathrm{mol}`, alt: `n(HO⁻)_f ≈ ${totHo} mol`, r: "quantité d’ions HO⁻ restante dans le bécher" },
+        { tex: tx`\begin{aligned}n(\mathrm{HO^-})_\mathrm{f}&=[\mathrm{HO^-}]_\mathrm{f}\,V_\mathrm{tot}\\&\approx ${TS(TOT.nHO, 1)}\ \mathrm{mol}\end{aligned}`, alt: `n(HO⁻)_f ≈ ${totHo} mol`, r: "quantité d’ions HO⁻ restante dans le bécher" },
       ],
       pari: {
         label: "Que vaut le taux d’avancement final τ ?",
