@@ -182,12 +182,14 @@ export const DIPOLE_RC: CatalogueLecon = {
       capacites: ["pc-pc 1.3.1.13", "pc-sm 1.3.1.13", "pc-svt 1.3.1.13"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "63 % et 37 % échangés": "rc.repere-63-37",
-        "100 % atteint": "rc.tau-fin-charge",
+        "100 % atteint (2τ ou 3τ)": "aucune",
         "τ = fin de la charge": "rc.tau-fin-charge",
         "2τ pris pour la durée du régime transitoire": "aucune",
         "régime permanent avec i ≠ 0": "rc.condensateur-conduit",
         "u_C dépasse E": "aucune",
-        "0 % atteint": "aucune",
+        "100 % atteint": "rc.tau-fin-charge",
+        "100 % atteint (5τ)": "aucune",
+        "0 % atteint (5τ)": "aucune",
       },
     },
     "rc-influence": {
@@ -238,8 +240,8 @@ export const DIPOLE_RC: CatalogueLecon = {
       erreurs: {
         "C oublié": "aucune",
         "u_C oublié": "aucune",
-        "C u_C pris pour une énergie": "inattention",
-        "½ oublié (dérivée de u²)": "aucune",
+        "C u_C pris pour une énergie": "aucune",
+        "½ oublié (dérivée de u²)": "inattention",
       },
     },
   },
