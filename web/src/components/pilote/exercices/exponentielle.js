@@ -558,7 +558,7 @@ export const EXERCICES = [
           correction: [
             { tex: `u(x) = ${lin1}, \\quad v(x) = ${ecx}`, r: "On reconnaît un produit." },
             { tex: `u'(x) = ${a}, \\quad v'(x) = ${co(c)}${ecx}`, r: `La dérivée de $${ecx}$ est $${c}$ fois $${ecx}$ : $(e^{${kx(c)}})' = ${c}\\,e^{${kx(c)}}$.` },
-            { tex: `f'(x) = u'v + uv' = ${co(a)}${ecx} + (${lin1}) \\times ${c < 0 ? `(${co(c)}${ecx})` : `${co(c)}${ecx}`}`, r: "$(uv)' = u'v + uv'$." },
+            { tex: `\\begin{aligned} f'(x) &= u'v + uv' \\\\ &= ${co(a)}${ecx} + (${lin1}) \\times ${c < 0 ? `(${co(c)}${ecx})` : `${co(c)}${ecx}`} \\end{aligned}`, r: "$(uv)' = u'v + uv'$." },
             { tex: `f'(x) = ${bonne}`, r: `On factorise par $${ecx}$.` },
             { tex: `f'(0) = ${a} + ${wrap(c)} \\times ${wrap(b)} = ${f0}`, r: "$e^{0} = 1$." },
           ],
@@ -628,7 +628,8 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `u(x) = e^{x}, \\quad v(x) = ${den}, \\quad u'(x) = e^{x}, \\quad v'(x) = 1`, r: "On reconnaît un quotient." },
+          { tex: `u(x) = e^{x}, \\quad v(x) = ${den}`, r: "On reconnaît un quotient." },
+          { tex: "u'(x) = e^{x}, \\quad v'(x) = 1", r: "$(e^{x})' = e^{x}$ et $(x + a)' = 1$." },
           { tex: `f'(x) = \\dfrac{e^{x}(${den}) - e^{x}}{(${den})^{2}} = \\dfrac{(${a > 0 ? `x + ${a - 1}` : `x - ${1 - a}`})e^{x}}{(${den})^{2}}`, r: "$\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^{2}}$." },
           { tex: `f'(0) = \\dfrac{${a - 1}}{${a * a}} = ${fracTex(a - 1, a * a)} \\approx ${frTex(v, 2)}`, r: "$e^{0} = 1$ et $(0 + a)^{2} = a^{2}$." },
         ],
