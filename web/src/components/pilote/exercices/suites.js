@@ -738,7 +738,7 @@ export const EXERCICES = [
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.1.2", "maths-sm 1.1.2"],
-    erreurs: ["quotient sans positivité", "gendarmes mal appliqué", "exposant décalé"],
+    erreurs: ["quotient sans positivité", "gendarmes mal appliqué", "exposant décalé", "puissance remplacée par un produit"],
     gen(h) {
       const K = h.pick([{ v: 1 / 3, t: "\\dfrac{1}{3}" }, { v: 0.5, t: "\\dfrac{1}{2}" }, { v: 0.4, t: "\\dfrac{2}{5}" }]);
       const u0 = h.int(2, 6), n = h.pick([3, 4, 5]);
@@ -753,7 +753,7 @@ export const EXERCICES = [
           ]) },
           { type: "nombre", q: `On montre que $u_n \\le u_0 \\left(${K.t}\\right)^{n}$. Quelle borne obtient-on pour $u_{${n}}$ ? (valeur approchée à $0{,}001$ près)`, reponse: rep, tol: { abs: 0.001 }, indice: `$u_{${n}} \\le u_0 \\times k^{${n}}$ : de $u_0$ à $u_{${n}}$, il y a ${n} pas.`, pieges: distincts(rep, [
             { v: u0 * Math.pow(K.v, n + 1), fb: `Tu as décalé l’exposant : $k^{${n + 1}}$. De $u_0$ à $u_{${n}}$, il y a ${n} pas : $k^{${n}}$.`, erreur: "exposant décalé" },
-            { v: u0 * n * K.v, fb: "Tu as multiplié par $n$ au lieu d’élever à la puissance $n$. Chaque pas multiplie par $k$ : $k^n$.", erreur: "arithmétique et géométrique confondues" },
+            { v: u0 * n * K.v, fb: "Tu as multiplié par $n$ au lieu d’élever à la puissance $n$. Chaque pas multiplie par $k$ : $k^n$.", erreur: "puissance remplacée par un produit" },
           ], 0.001) },
           { type: "qcm", q: `On a $0 < u_n \\le u_0 \\left(${K.t}\\right)^{n}$. Quelle est la limite de $(u_n)$ ?`, options: h.melange([
             { t: "$0$", ok: true },
