@@ -198,7 +198,7 @@ export const EXERCICES = [
         ]) },
         { type: "nombre", q: `Parmi les individus nés, quelle fraction est ${g.d} ?`, reponse: part, tol: { abs: 0.01 }, indice: "Compte les cases des vivants : la case barrée ne donne aucun individu.",
           pieges: sansDoublon([{ v: 0.5, fb: "Tu as compté sur 4 cases alors qu’une est barrée. On compte sur les cases des vivants : 3.", erreur: "compter sur 4 cases" }, { v: 0.75, fb: "Tu as oublié la case barrée. Elle ne donne aucun individu : trois cases, dont deux dominantes.", erreur: "oublier la case barrée" }], part, 0.01) },
-        { type: "nombre", q: `Dans un autre élevage, ${f0(Nq)} individus sont nés. Combien sont ${g.r}, en moyenne ?`, reponse: effR, tol: { abs: 0.5 }, indice: "Le tiers des vivants est récessif.",
+        { type: "nombre", q: `Le même croisement, répété dans un autre élevage, donne ${f0(Nq)} individus nés. Combien sont ${g.r}, en moyenne ?`, reponse: effR, tol: { abs: 0.5 }, indice: "Le tiers des vivants est récessif.",
           pieges: sansDoublon([{ v: Nq / 4, fb: "Tu as compté sur 4 cases. Il en reste 3 pour les vivants : un tiers.", erreur: "compter sur 4 cases" }, { v: Nq / 2, fb: "Tu as pris le rapport du test-cross. Parmi les vivants, un tiers est récessif.", erreur: "½ du test-cross" }], effR, 0.5) },
       ];
       return {
