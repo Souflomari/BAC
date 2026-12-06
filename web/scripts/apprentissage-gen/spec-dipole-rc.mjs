@@ -69,6 +69,6 @@ export default {
     "rc-energie": { "½ C u (carré oublié)": "i", "C u² (½ oublié)": "i", "préfixe non converti": "i", "× 2 quand u double": "-", "moitié de l’énergie seulement dissipée": "-" },
     "rc-mesure": { "bornes A et B mal identifiées": "-", "divisions lues comme des unités": "i", "division par la sensibilité": "i" },
     "rc-bac": { "RC multiplié au lieu de divisé": "rc.coefficient-exposant", "signe perdu": "-", "i part de zéro": "rc.i-comme-uc", "C oublié": "-", "mA non converti": "i", "i₀/E au lieu de E/i₀": "i", "τ lu à 37 % ou à la moitié": "rc.tau-moitie", "τ laissé en ms": "i" },
-    "rc-energie-etablir": { "u_C oublié": "-", "C oublié": "-", "½ oublié (dérivée de u²)": "i", "C u_C pris pour une énergie": "-" },
+    "rc-energie-etablir": { "u_C oublié": "-", "C au dénominateur": "-", "½ oublié (dérivée de u²)": "i", "C u_C pris pour une énergie": "-" },
   },
 };

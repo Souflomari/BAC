@@ -683,7 +683,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["PC", "SM"],
     capacites: CAPR_PCSM("1.3.1.17"),
-    erreurs: ["u_C oublié", "C oublié", "½ oublié (dérivée de u²)", "C u_C pris pour une énergie"],
+    erreurs: ["u_C oublié", "C au dénominateur", "½ oublié (dérivée de u²)", "C u_C pris pour une énergie"],
     gen(h) {
       return {
         enonce: `<p>Un condensateur de capacité $C$ reçoit, en convention récepteur, la puissance $p = u_C\\,i$ avec $i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$. On cherche l’énergie $E_e$ emmagasinée, telle que $p = \\dfrac{\\mathrm{d}E_e}{\\mathrm{d}t}$, sachant que le condensateur est vide à $t = 0$.</p>`,
@@ -691,7 +691,7 @@ export const EXERCICES = [
           { type: "qcm", q: "Quelle est l’expression de $p$ ?", options: h.melange([
             { t: "$p = C\\,u_C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", ok: true },
             { t: "$p = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", fb: "Tu as donné l’intensité $i$, pas la puissance : il manque le facteur $u_C$ de $p = u_C\\,i$.", erreur: "u_C oublié" },
-            { t: "$p = u_C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", fb: "Tu as oublié $C$ : $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$, donc $p = u_C\\,i = C\\,u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$.", erreur: "C oublié" }]) },
+            { t: "$p = \\dfrac{u_C}{C}\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", fb: "Tu as divisé par $C$ : $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$, donc $p = u_C\\,i = C\\,u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$.", erreur: "C au dénominateur" }]) },
           { type: "qcm", q: "$p$ est la dérivée par rapport au temps de…", options: h.melange([
             { t: "$\\dfrac{1}{2}\\,C\\,u_C^{2}$", ok: true },
             { t: "$C\\,u_C^{2}$", fb: "Tu as oublié le ½ : la dérivée de $u_C^{2}$ est $2u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$, d’où le $\\tfrac{1}{2}$.", erreur: "½ oublié (dérivée de u²)" },

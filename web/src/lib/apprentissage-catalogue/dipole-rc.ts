@@ -238,7 +238,7 @@ export const DIPOLE_RC: CatalogueLecon = {
     "rc-energie-etablir": {
       capacites: ["pc-pc 1.3.1.17", "pc-sm 1.3.1.17"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "C oublié": "aucune",
+        "C au dénominateur": "aucune",
         "u_C oublié": "aucune",
         "C u_C pris pour une énergie": "aucune",
         "½ oublié (dérivée de u²)": "inattention",
