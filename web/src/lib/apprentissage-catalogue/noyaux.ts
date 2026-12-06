@@ -90,6 +90,7 @@ export const NOYAUX: CatalogueLecon = {
       erreurs: {
         "931,5 oublié (u lu comme MeV)": "inattention",
         "diviser au lieu de multiplier": "inattention",
+        "valeur en MeV/c² convertie au lieu de la valeur en u": "inattention",
         "MeV et eV confondus": "inattention",
       },
     },
@@ -122,6 +123,7 @@ export const NOYAUX: CatalogueLecon = {
     "nme-stabilite": {
       capacites: ["pc-pc 1.2.2.2", "pc-sm 1.2.2.2", "pc-svt 1.2.2.2", "pc-pc 1.2.2.4", "pc-sm 1.2.2.4", "pc-svt 1.2.2.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "deux noyaux crus aussi stables sans calculer E_ℓ/A": "aucune",
         "comparer E_ℓ au lieu de E_ℓ/A": "noy.stabilite-el-totale",
         "E_ℓ/A : division par Z": "aucune",
       },
@@ -130,24 +132,35 @@ export const NOYAUX: CatalogueLecon = {
       capacites: ["pc-pc 1.2.2.4", "pc-sm 1.2.2.4", "pc-pc 1.2.2.7", "pc-sm 1.2.2.7"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "fission et fusion confondues": "aucune",
+        "réaction nucléaire prise pour une désintégration α": "aucune",
         "toute fusion libère de l’énergie": "aucune",
+        "fusion légère crue coûteuse en énergie": "aucune",
+        "toute fission libère de l’énergie": "aucune",
         "plus lourd = plus stable": "aucune",
       },
     },
     "nme-equation": {
       capacites: ["pc-pc 1.2.2.8", "pc-sm 1.2.2.8"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "neutron incident oublié": "inattention",
+        "particule produite oubliée": "inattention",
         "Z du neutron pris égal à 1": "inattention",
         "une seule loi de conservation appliquée": "aucune",
+        "neutron incident oublié": "inattention",
       },
     },
     "nme-type": {
       capacites: ["pc-pc 1.2.2.9", "pc-sm 1.2.2.9", "pc-pc 1.2.1.9", "pc-sm 1.2.1.9"], niveau: 1, optionsQcm: 5,
       erreurs: {
-        "β⁺ prise pour une fusion": "aucune",
-        "désintégration α prise pour une fission": "aucune",
-        "fusion prise pour une fission": "aucune",
+        "β⁻ et β⁺ confondues": "aucune",
+        "α et β⁺ confondues": "aucune",
+        "β⁺ et fission confondues": "aucune",
+        "β⁺ et fusion confondues": "aucune",
+        "β⁻ et fusion confondues": "aucune",
+        "α et β⁻ confondues": "aucune",
+        "β⁻ et fission confondues": "aucune",
+        "fission et fusion confondues": "aucune",
+        "α et fission confondues": "aucune",
+        "α et fusion confondues": "aucune",
       },
     },
     "nme-bilan-masses": {
@@ -170,7 +183,9 @@ export const NOYAUX: CatalogueLecon = {
       capacites: ["pc-pc 1.2.2.1", "pc-sm 1.2.2.1", "pc-svt 1.2.2.1", "pc-pc 1.2.2.3", "pc-sm 1.2.2.3", "pc-svt 1.2.2.3", "pc-pc 1.2.2.10", "pc-sm 1.2.2.10", "pc-svt 1.2.2.6", "pc-pc 1.2.2.11", "pc-sm 1.2.2.11", "pc-svt 1.2.2.7"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "l’écart le plus grand lu comme E_lib": "aucune",
+        "E_ℓ du père prise pour E_lib": "aucune",
         "E_ℓ des produits prise pour celle du père": "aucune",
+        "E_lib prise pour E_ℓ": "aucune",
         "MeV/c² lus comme des u": "inattention",
         "facteur 931,41 dans le mauvais sens": "inattention",
       },
@@ -187,7 +202,11 @@ export const NOYAUX: CatalogueLecon = {
       capacites: ["pc-pc 1.2.2.12", "pc-sm 1.2.2.12", "pc-svt 1.2.2.8", "pc-pc 1.2.2.13", "pc-sm 1.2.2.13", "pc-svt 1.2.2.9"], niveau: 1, optionsQcm: 2,
       erreurs: {
         "irradiation et contamination confondues": "aucune",
+        "faible dose crue sans risque": "aucune",
+        "production d’électricité par fission ignorée": "aucune",
+        "type d’émission du fluor 18 ignoré": "aucune",
         "désintégration prise pour une fission": "aucune",
+        "usage médical de l’iode 131 ignoré": "aucune",
       },
     },
     "nme-vrai-faux": {
