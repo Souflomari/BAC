@@ -412,7 +412,7 @@ const CTL={
     init(){const sc=scenes.doses,rn=$('#rn'),bt=$('#montre');
       const idx=()=>T.JOURS.reduce((m,v,i)=>Math.abs(v-sc.p.n)<Math.abs(T.JOURS[m]-sc.p.n)?i:m,0);
       const dispo=()=>{if(S.nOk||S.nMontre)return;S.nDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
-      const sync=()=>{const n=Math.round(sc.p.n);rn.value=idx();$('#on').textContent=ent(n);
+      const sync=()=>{if(!$('#on'))return;const n=Math.round(sc.p.n);rn.value=idx();$('#on').textContent=ent(n);
         if(n>=T.SEUIL_JOURS&&!S.nOk&&!S.nMontre){S.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
         $('#nfb').innerHTML=ty(S.nOk||S.nMontre?`Au jour 5, ${fmt6(D[5])} ; au jour 10, ≈ ${fmt6(D[10])}. Le sommet de chaque dent monte de moins en moins, et le creux tend vers 1.`:'Fais glisser le nombre de jours vers la droite. Que devient la quantité ?');};
       // le curseur attend le pari : manipulé avant, il donnerait la réponse
@@ -428,7 +428,7 @@ const CTL={
     init(){const sc=scenes.toile,ru=$('#ru'),bt=$('#montre');
       const idx=()=>T.CRANS_U0.reduce((m,v,i)=>Math.abs(v-sc.p.u0)<Math.abs(T.CRANS_U0[m]-sc.p.u0)?i:m,0);
       const dispo=()=>{if(S.uOk||S.uMontre)return;S.uDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
-      const sync=()=>{ru.value=idx();$('#ou').textContent=ent(sc.p.u0);
+      const sync=()=>{if(!$('#ou'))return;ru.value=idx();$('#ou').textContent=ent(sc.p.u0);
         $('#ufb').innerHTML=ty(S.uOk||S.uMontre?`Du dessous (0, 1) ou du dessus (3, 5, 6), les marches vont à 2 : ${U(10)} ≈ ${fr(T.U10(0),3)} pour 0, ${fr(T.U10(6),3)} pour 6.`:'Fais glisser le départ. Où vont les marches ?');};
       const joue=()=>{ctx.stop();sc.p.u0=T.CRANS_U0[+ru.value];sc.p.k=0;sc.render();sync();ctx.tween(sc,{k:T.U0_MARCHES},1500);};
       ru.addEventListener('input',joue);
