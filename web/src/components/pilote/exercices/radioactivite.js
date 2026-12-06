@@ -370,7 +370,7 @@ export const EXERCICES = [
         correction: [
           { tex: `N_0 = \\dfrac{m}{M}\\,N_{\\mathrm{A}}`, r: "L’expression littérale d’abord." },
           { tex: `n = \\dfrac{m}{M} = \\dfrac{${sci(m, 2)}\\ \\text{g}}{${M}\\ \\text{g·mol}^{-1}}`, r: "Les valeurs, avec la masse en grammes : la quantité de matière." },
-          { tex: `n \\approx ${sci(m / M, 2)}\\ \\text{mol}`, r: "En moles." },
+          { tex: `n \\approx ${sci(m / M, 3)}\\ \\text{mol}`, r: "En moles." },
           { tex: `N_0 = n\\,N_{\\mathrm{A}} \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "Puis le nombre de noyaux, avec $N_{\\mathrm{A}} = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$." },
           { tex: `\\lambda = \\dfrac{\\ln 2}{t_{1/2}} = \\dfrac{\\ln 2}{${sci(r.t * unS, 3)}\\ \\text{s}}`, r: "Avec $t_{1/2}$ en secondes." },
           { tex: `\\lambda \\approx ${sci(lam, 3)}\\ \\text{s}^{-1}`, r: "λ en s$^{-1}$." },
@@ -432,17 +432,19 @@ export const EXERCICES = [
     erreurs: ["désintégrés depuis t = 0 au lieu de entre t₁ et t₂", "restants pris pour désintégrés", "N₀/n au lieu de N₀/2ⁿ"],
     gen(h) {
       const r = h.pick(COURTS);
-      const n1 = h.int(1, 3), n2 = n1 + h.int(2, 3);
+      const n1 = h.int(1, 3), n2 = n1 + h.int(1, 2);
       const m = h.pick([1.6, 2.4, 3.2, 4.0, 4.8, 6.4, 8.0]), e = h.int(10, 16);
       const N0 = m * 10 ** e, N1 = N0 / 2 ** n1, N2 = N0 / 2 ** n2, Nd = N1 - N2;
       const tol = { rel: 0.01 };
       return {
-        enonce: `<p>Un échantillon ${partitif(r.nom)} $(t_{1/2} = ${duree(r.t, r.u)})$ contient $N_0 = ${sci(N0, 2)}$ noyaux à $t = 0$. On note $t_1 = ${n1 === 1 ? "" : n1}\\,t_{1/2}$ et $t_2 = ${n2}\\,t_{1/2}$.</p>`,
+        enonce: `<p>Un échantillon ${partitif(r.nom)} $(t_{1/2} = ${duree(r.t, r.u)})$ contient $N_0 = ${sci(N0, 2)}$ noyaux à $t = 0$. On note $t_1 = ${n1 === 1 ? "" : n1}\\,t_{1/2}$ et $t_2 = ${n2}\\,t_{1/2}$${n1 === 2 && n2 === 3 ? " (le sujet 2025 fait ce calcul avec ces deux dates)" : ""}.</p>`,
         questions: [
           { type: "nombre", q: "Combien de noyaux restent à l’instant $t_1$ ?", reponse: N1, tol, indice: `À $t_1$, il s’est écoulé ${n1} demi-vie${n1 > 1 ? "s" : ""} : on divise $N_0$ par $2^{${n1}}$.`,
             pieges: pieges(N1, tol, [{ v: N0 / n1, fb: `On divise par 2 à chaque demi-vie : $N_0/2^{${n1}}$.`, erreur: "N₀/n au lieu de N₀/2ⁿ" }, { v: N0 - N1, fb: "Ça, ce sont les noyaux déjà désintégrés.", erreur: "restants pris pour désintégrés" }]) },
           { type: "nombre", q: "Combien de noyaux se désintègrent entre $t_1$ et $t_2$ ?", reponse: Nd, tol, indice: "Les désintégrés entre deux dates : ce qui restait à $t_1$, moins ce qui reste à $t_2$.",
-            pieges: pieges(Nd, tol, [{ v: N0 - N2, fb: "Ça, ce sont les désintégrés depuis $t = 0$. Entre $t_1$ et $t_2$ : $N(t_1) - N(t_2)$.", erreur: "désintégrés depuis t = 0 au lieu de entre t₁ et t₂" }, { v: N2, fb: "Ça, c’est ce qui reste à $t_2$.", erreur: "restants pris pour désintégrés" }]) },
+            pieges: pieges(Nd, tol, [{ v: N0 - N2, fb: "Ça, ce sont les désintégrés depuis $t = 0$. Entre $t_1$ et $t_2$ : $N(t_1) - N(t_2)$.", erreur: "désintégrés depuis t = 0 au lieu de entre t₁ et t₂" }, n2 === n1 + 1
+              ? { v: N0 - N1, fb: "Ça, ce sont les désintégrés depuis $t = 0$ jusqu’à $t_1$ ; il faut ceux d’entre $t_1$ et $t_2$.", erreur: "désintégrés depuis t = 0 au lieu de entre t₁ et t₂" }
+              : { v: N2, fb: "Ça, c’est ce qui reste à $t_2$.", erreur: "restants pris pour désintégrés" }]) },
         ],
         correction: [
           { tex: `N(t_1) = \\dfrac{N_0}{2^{${n1}}} ${egalSci(N1)}`, r: `${n1} demi-vie${n1 > 1 ? "s" : ""} écoulée${n1 > 1 ? "s" : ""}.` },
@@ -571,16 +573,16 @@ export const EXERCICES = [
           { type: "nombre", q: "2. Déterminer graphiquement la demi-vie $t_{1/2}$, en jours.", reponse: r.t, tol: tolL, unite: "jours", indice: "Cherche l’instant où $a = a_0/2$.",
             pieges: pieges(r.t, tolL, [{ v: r.t / LN2, fb: "Tu as lu à 37 % de $a_0$ (c’est τ). La demi-vie se lit à $a_0/2$.", erreur: "τ confondu avec t½" }, { v: 2 * r.t, fb: "À cet instant, il reste $a_0/4$.", erreur: "lire a₀/4 au lieu de a₀/2" }]) },
           { type: "qcm", q: "3a. Quelle est l’expression littérale de $N_0$ en fonction de $a_0$ et $t_{1/2}$ ?", options: qLitN0 },
-          { type: "nombre", q: "3b. Calculer $N_0$, le nombre de noyaux à l’instant initial.", reponse: N0, tol: tolN, indice: "Utilise l’expression littérale trouvée en 3a, avec $t_{1/2}$ converti en secondes.",
+          { type: "nombre", q: `3b. On prendra $t_{1/2} = ${frsT(r.t)}$ jours. Calculer $N_0$, le nombre de noyaux à l’instant initial.`, reponse: N0, tol: tolN, indice: "Utilise l’expression littérale trouvée en 3a, avec $t_{1/2}$ converti en secondes.",
             pieges: pieges(N0, tolN, [{ v: a0 / (LN2 / r.t), fb: "λ doit être en s$^{-1}$ : un becquerel compte des désintégrations par seconde.", erreur: "unités non converties" }, { v: a0 * lam, fb: "$N_0 = a_0/\\lambda$ : on divise.", erreur: "expression littérale inversée" }, { v: a0, fb: "L’activité n’est pas le nombre de noyaux.", erreur: "activité prise pour N" }]) },
-          { type: "nombre", q: `4. Déterminer, en jours, l’instant $t_1$ où ${frs(p)}${PC} des noyaux se sont désintégrés.`, reponse: t1, tol: tolT, unite: "jours", indice: `Il en reste ${frs(100 - p)}${PC} : écris $N(t_1) = ${frsT(reste)}\\,N_0$.`,
+          { type: "nombre", q: `4. On prendra $t_{1/2} = ${frsT(r.t)}$ jours. Déterminer, en jours, l’instant $t_1$ où ${frs(p)}${PC} des noyaux se sont désintégrés.`, reponse: t1, tol: tolT, unite: "jours", indice: `Il en reste ${frs(100 - p)}${PC} : écris $N(t_1) = ${frsT(reste)}\\,N_0$.`,
             pieges: pieges(t1, tolT, [{ v: (r.t / LN2) * Math.log(1 / (p / 100)), fb: `${frs(p)}${PC}, ce sont les désintégrés ; la loi porte sur ce qui reste.`, erreur: "restants pris pour désintégrés" }, { v: -t1, fb: "Un instant négatif : vérifie le signe du logarithme.", erreur: "signe du logarithme" }]) },
         ],
         correction: [
           { tex: `${nuc(r.A, r.Z, r.X)} \\longrightarrow ${nuc(A2, Z2, r.Y)} + ${nuc(a, zTex, P)}`, r: "L’équation, d’après les lois de Soddy." },
           { tex: `${r.A} = ${A2} + ${a}`, r: "Conservation du nombre de nucléons." },
           { tex: `${r.Z} = ${Z2} + ${z < 0 ? `(${z})` : z}`, r: "Conservation du nombre de charge." },
-          { t: `À $a = a_0/2 = ${frTex(a0m / 2, a0m % 2 ? 1 : 0)}\\times10^{${e}}$ Bq, on lit $t_{1/2} = ${frsT(r.t)}$ jours.` },
+          { t: `À $a = a_0/2 = ${frTex(a0m / 2, a0m % 2 ? 1 : 0)}\\times10^{${e}}$ Bq, on lit $t_{1/2} \\approx ${frsT(r.t)}$ jours (à la précision de la lecture).` },
           { tex: `N_0 = \\dfrac{a_0}{\\lambda} = \\dfrac{a_0\\,t_{1/2}}{\\ln 2}`, r: "Expression littérale, avec $a_0 = \\lambda N_0$ et $\\lambda = \\ln 2 / t_{1/2}$." },
           { tex: `N_0 = \\dfrac{${sci(a0, 2)} \\times (${frsT(r.t)} \\times 86\\,400)}{\\ln 2}`, r: "On convertit $t_{1/2}$ en secondes car $a_0$ est en Bq ($\\text{s}^{-1}$)." },
           { tex: `N_0 \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "Le nombre de noyaux à l’instant initial." },
@@ -681,7 +683,7 @@ export const EXERCICES = [
         /* Zone Z > 82 légèrement teintée + ligne horizontale Z = 82 */
         inner += `<rect x="${L}" y="${T}" width="${R - L}" height="${f(Y(82) - T)}" fill="var(--color-surface-container-low)"/>`;
         inner += `<line x1="${L}" x2="${R}" y1="${f(Y(82))}" y2="${f(Y(82))}" stroke="var(--color-text-secondary)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
-        inner += `<text x="${L + 8}" y="${f(Y(82) - 8)}" text-anchor="start" font-size="20" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite)</text>`;
+        inner += `<text x="${L + 8}" y="${f(Y(82) + 22)}" text-anchor="start" font-size="20" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite)</text>`;
       } else {
         /* Droite N = Z si elle traverse la fenêtre */
         const dMin = Math.max(nMin, zMin), dMax = Math.min(nMax, zMax);
@@ -704,7 +706,7 @@ export const EXERCICES = [
       if (nucP.ty === "al") {
         /* Pb-208, dernier noyau stable au bout de la vallée */
         inner += `<rect x="${f(X(126) - 4.5)}" y="${f(Y(82) - 4.5)}" width="9" height="9" fill="var(--color-text-primary)"/>`;
-        inner += `<text x="${f(X(126) + 10)}" y="${f(Y(82) + 22)}" font-size="20" fill="var(--color-text-primary)">Pb-208 (stable)</text>`;
+        inner += `<text x="${f(X(126) - 10)}" y="${f(Y(82) + 46)}" text-anchor="end" font-size="20" fill="var(--color-text-primary)">Pb-208 (stable)</text>`;
         inner += `<text x="${f(X(116) + 16)}" y="${f(Y(76) + 6)}" font-size="20" font-weight="600" fill="var(--color-text-primary)">Vallée de stabilité</text>`;
       } else {
         /* Repère d'un isotope stable du même élément (même ligne horizontale Z = Z0) */
@@ -740,7 +742,7 @@ export const EXERCICES = [
       const qType = h.melange([
         { t: "Radioactivité $\\beta^-$ (excès de neutrons)", ...(nucP.ty === "bm" ? { ok: true } : { fb: `Le noyau se situe ${nucP.zone.pos} ; sur le diagramme $(N, Z)$, la zone $\\beta^-$ est en dessous (à droite) de la vallée de stabilité.`, erreur: nucP.ty === "bp" ? "inverser zones β⁻ et β⁺" : "confondre zone α et β⁻" }) },
         { t: "Radioactivité $\\beta^+$ (excès de protons)", ...(nucP.ty === "bp" ? { ok: true } : { fb: `Le noyau se situe ${nucP.zone.pos} ; sur le diagramme $(N, Z)$, la zone $\\beta^+$ est au-dessus (à gauche) de la vallée de stabilité.`, erreur: nucP.ty === "al" ? "confondre zone α et β⁺" : "inverser zones β⁻ et β⁺" }) },
-        { t: "Radioactivité $\\alpha$ (noyau lourd, $Z > 82$)", ...(nucP.ty === "al" ? { ok: true } : { fb: `Ici $Z = ${nucP.Z} \\leq 82$ : la radioactivité $\\alpha$ concerne les noyaux lourds au-delà de $Z = 82$.`, erreur: "confondre zone α et β⁻" }) },
+        { t: "Radioactivité $\\alpha$ (noyau lourd, $Z > 82$)", ...(nucP.ty === "al" ? { ok: true } : { fb: `Ici $Z = ${nucP.Z} \\leq 82$ : la radioactivité $\\alpha$ concerne les noyaux lourds au-delà de $Z = 82$.`, erreur: nucP.ty === "bp" ? "confondre zone α et β⁺" : "confondre zone α et β⁻" }) },
         { t: "Noyau stable (dans la vallée de stabilité)", fb: `Le point rouge est en dehors de la vallée de stabilité : le noyau se situe ${nucP.zone.pos}, il est radioactif.`, erreur: "noyau radioactif pris pour stable" },
       ]);
       const qDepl = h.melange([

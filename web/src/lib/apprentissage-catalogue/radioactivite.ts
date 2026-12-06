@@ -185,11 +185,11 @@ export const RADIOACTIVITE: CatalogueLecon = {
       capacites: ["pc-pc 1.2.1.3", "pc-sm 1.2.1.3", "pc-svt 1.2.1.3", "pc-pc 1.2.1.4", "pc-sm 1.2.1.4", "pc-svt 1.2.1.4"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "noyau radioactif pris pour stable": "aucune",
-        "confondre zone α et β⁻": "aucune",
+        "confondre zone α et β⁺": "aucune",
         "inverser zones β⁻ et β⁺": "aucune",
         "sens de déplacement inversé dans (N, Z)": "aucune",
         "N et Z confondus": "aucune",
-        "confondre zone α et β⁺": "aucune",
+        "confondre zone α et β⁻": "aucune",
       },
     },
   },
