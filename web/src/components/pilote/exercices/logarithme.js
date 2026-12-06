@@ -587,8 +587,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `10^x ${sym} ${valA} \\iff x ${sym} \\log(${valA})`, r: "$\\log$ est strictement croissante sur $]0,+\\infty[$ : l’ordre est conservé." },
-          { tex: `\\log(${valA}) = \\log ${m} + \\log 10^{${k}} = ${k} + \\log ${m}`, r: "Logarithme d’un produit." },
-          { tex: `${k} + \\log ${m} \\approx ${frTex(x, 2)}`, r: `On remplace $\\log ${m}$ par la valeur donnée.` },
+          { tex: `\\log(${valA}) = \\log ${m} + \\log 10^{${k}}`, r: "Logarithme d’un produit." },
+          { tex: `= ${k} + \\log ${m} \\approx ${frTex(x, 2)}`, r: `On remplace $\\log ${m}$ par la valeur donnée.` },
           { tex: `S = ${ensOk}`, r: `Avec la borne $\\approx ${frTex(x, 2)}$.` },
         ],
       };
