@@ -96,8 +96,8 @@ export const EXPRESSION_GENETIQUE: CatalogueLecon = {
         "l’ADN quitte le noyau": "aucune",
         "confondre ribose et désoxyribose": "aucune",
         "confondre nucléotide et codon": "aucune",
-        "ARNm à deux brins": "gen.t-dans-arn",
-        "mettre T dans l’ARN": "aucune",
+        "ARNm à deux brins": "aucune",
+        "mettre T dans l’ARN": "gen.t-dans-arn",
       },
     },
     "arnm-chaine": {
