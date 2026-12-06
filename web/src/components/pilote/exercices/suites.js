@@ -711,6 +711,11 @@ export const EXERCICES = [
       } while (a * d - b * c === 0 || u0 === al || u0 === be || c * u0 + d === 0 || Math.abs(lam) === 1 || !Number.isFinite(lam) || Math.abs(Math.round(lam * 12) / 12 - lam) > 1e-9 || poleAtteint);
       const A = a - c * al, B = a - c * be;
       const pv = (v, x) => (x === 0 ? v : `\\left(${v} - ${x}\\right)`);
+      // la raison A/B : le signe devant, la fraction réduite ; la fraction non réduite n'est écrite que si elle diffère
+      const gg = pgcd(Math.abs(A), Math.abs(B)), sgn = lam < 0 ? "-" : "";
+      const reduit = Math.abs(B) / gg === 1 ? `${sgn}${Math.abs(A) / gg}` : `${sgn}\\dfrac{${Math.abs(A) / gg}}{${Math.abs(B) / gg}}`;
+      const brut = Math.abs(B) === 1 ? "" : `${sgn}\\dfrac{${Math.abs(A)}}{${Math.abs(B)}}`;
+      const raison = brut && brut !== reduit ? `${brut}\\,v_n = ${reduit}\\,v_n` : `${reduit}\\,v_n`;
       return {
         enonce: `<p>Soit $(u_n)$ définie par $u_0 = ${u0}$ et $u_{n+1} = \\dfrac{${coef(a, "u_n")}${plus(b)}}{${coef(c, "u_n")}${plus(d)}}$. Les points fixes de $f$ sont $\\alpha = ${al}$ et $\\beta = ${be}$ (on admet que $u_n \\ne \\beta$ pour tout $n$). On pose $v_n = \\dfrac{${moins("u_n", al)}}{${moins("u_n", be)}}$ : la suite $(v_n)$ est géométrique.</p>`,
         questions: [
@@ -719,7 +724,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `v_{n+1} = \\dfrac{${moins("f(u_n)", al)}}{${moins("f(u_n)", be)}} = \\dfrac{${coef(A, pv("u_n", al))}}{${coef(B, pv("u_n", be))}}`, r: `Car $f(\\alpha) = \\alpha$ et $f(\\beta) = \\beta$ : $f(x) - \\alpha$ et $f(x) - \\beta$ se factorisent, avec le même dénominateur $${coef(c, "x")}${plus(d)}$, qui se simplifie.` },
-          { tex: `v_{n+1} = ${Math.abs(B) === 1 ? "" : `\\dfrac{${B < 0 ? -A : A}}{${Math.abs(B)}}\\,v_n = `}${nb(lam)}\\,v_n`, r: "Le quotient des deux facteurs est la raison de $(v_n)$." },
+          { tex: `v_{n+1} = ${raison}`, r: "Le quotient des deux facteurs est la raison de $(v_n)$." },
           { tex: `v_0 = \\dfrac{${moins(u0, al)}}{${moins(u0, be)}} ${egal(v0)}`, r: "On applique la formule de $v_n$ au rang $0$." },
         ],
       };
