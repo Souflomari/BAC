@@ -225,11 +225,21 @@ export const Q3_UNE = distanceCM(Q3.r1, Q3_N);                                  
 export const TC1 = { lisses: 52, ridees: 48 };
 
 /* ---------- les nombres tirés au sort : les exercices ---------- */
-/** un test-cross « observé » : écart d'au plus 8 % par classe autour de l'attendu (jamais l'attendu exact plus d'une fois sur trois) */
-export function observe(h, attendus, N) {
+/**
+ * un test-cross « observé » : écart d'au plus 8 % par classe autour de l'attendu (jamais l'attendu exact plus d'une fois
+ * sur trois), puis effectifs ramenés à une somme EXACTEMENT égale à N (plus fort reste) : le total annoncé est la somme
+ * des classes affichées. `pasExact` : jamais des classes toutes égales (un énoncé qui dit « pas exactement égaux » reste vrai).
+ */
+export function observe(h, attendus, N, { pasExact = false } = {}) {
   const exact = h.r() < 1 / 3;
-  const brut = attendus.map((p) => { const e = p * N; return exact ? Math.round(e) : Math.round(e * (1 + (h.r() * 2 - 1) * 0.08)); });
-  return brut;
+  const brut = attendus.map((p) => { const e = p * N; return exact ? e : e * (1 + (h.r() * 2 - 1) * 0.08); });
+  const S = brut.reduce((a, b) => a + b, 0);
+  const cible = brut.map((x) => (x * N) / S);
+  const res = cible.map((x) => Math.floor(x + 1e-9));
+  let reste = N - res.reduce((a, b) => a + b, 0);
+  cible.map((x, i) => ({ i, f: x - res[i] })).sort((a, b) => b.f - a.f || a.i - b.i).forEach(({ i }) => { if (reste > 0) { res[i] += 1; reste -= 1; } });
+  if (pasExact && res.length > 1 && res.every((x) => x === res[0])) { res[0] += 1; res[res.length - 1] -= 1; }
+  return res;
 }
 
 /* ---------- les outils de scène (liés au noyau) ---------- */
