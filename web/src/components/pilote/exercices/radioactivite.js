@@ -683,7 +683,9 @@ export const EXERCICES = [
         /* Zone Z > 82 légèrement teintée + ligne horizontale Z = 82 */
         inner += `<rect x="${L}" y="${T}" width="${R - L}" height="${f(Y(82) - T)}" fill="var(--color-surface-container-low)"/>`;
         inner += `<line x1="${L}" x2="${R}" y1="${f(Y(82))}" y2="${f(Y(82))}" stroke="var(--color-text-secondary)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
-        inner += `<text x="${L + 8}" y="${f(Y(82) + 22)}" text-anchor="start" font-size="20" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite)</text>`;
+        /* au-dessus de la ligne, du côté où le noyau n'envoie pas ses projections : à droite, sauf si le noyau est tout à droite */
+        const zADroite = N0 < 140;
+        inner += `<text x="${f(zADroite ? R - 8 : L + 8)}" y="${f(Y(82) - 8)}" text-anchor="${zADroite ? "end" : "start"}" font-size="20" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite)</text>`;
       } else {
         /* Droite N = Z si elle traverse la fenêtre */
         const dMin = Math.max(nMin, zMin), dMax = Math.min(nMax, zMax);
@@ -706,7 +708,7 @@ export const EXERCICES = [
       if (nucP.ty === "al") {
         /* Pb-208, dernier noyau stable au bout de la vallée */
         inner += `<rect x="${f(X(126) - 4.5)}" y="${f(Y(82) - 4.5)}" width="9" height="9" fill="var(--color-text-primary)"/>`;
-        inner += `<text x="${f(X(126) - 10)}" y="${f(Y(82) + 46)}" text-anchor="end" font-size="20" fill="var(--color-text-primary)">Pb-208 (stable)</text>`;
+        inner += `<text x="${f(X(126) + 10)}" y="${f(Y(82) + 22)}" font-size="20" fill="var(--color-text-primary)">Pb-208</text>`;
         inner += `<text x="${f(X(116) + 16)}" y="${f(Y(76) + 6)}" font-size="20" font-weight="600" fill="var(--color-text-primary)">Vallée de stabilité</text>`;
       } else {
         /* Repère d'un isotope stable du même élément (même ligne horizontale Z = Z0) */
