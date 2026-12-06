@@ -324,9 +324,9 @@ scene('transl',{
       if(c===0)b.setAttribute('transform',`translate(${(-40*p.met).toFixed(1)} ${(-40*p.met).toFixed(1)})`);});
     this.links.forEach((l,i)=>{l.style.opacity=clamp((k-i-1.6-hold)/.4,0,1)*(i===0?1-p.met:1);});
     show(this.pepG,p.pep*clamp((k-1.6)/.4,0,1)*(1-e));
-    const kk=clamp(Math.ceil(k-.001),1,NB);this.link.setAttribute('x1',PX(kk-1));this.link.setAttribute('x2',CXL(kk-1));
+    const kk=clamp(Math.ceil(k-.001),1,NB);this.link.setAttribute('x1',f>0?910:PX(kk-1));this.link.setAttribute('x2',CXL(kk-1));
     show(this.link,clamp(k-.6-hold,0,1)*(1-e)*p.on);
-    show(this.tail,e);show(this.tot1,e*(1-p.met));show(this.tot2,p.met);show(this.nums,p.met);
+    show(this.tail,f);show(this.tot1,e*(1-p.met));show(this.tot2,p.met);show(this.nums,p.met);
     show(this.labG,p.lab*p.on*(1-e));
   }
 });
