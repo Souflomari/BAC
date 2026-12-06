@@ -262,21 +262,21 @@ export const EXERCICES = [
       const par = somme(Cs), ser = 1 / inv(Cs), ceq = serie ? ser : par;
       const liste = Cs.map((c, i) => `$C_${i + 1} = ${num(c, 3)}\\ \\mu\\text{F}$`).join(", ");
       // b) : un second montage, avec ses propres valeurs ; on donne C_éq (arrondie comme on l'affiche) et n − 1 capacités.
-      // La réponse se calcule à partir de la valeur affichée ; on rejette les tirages où l'arrondi l'écarte de plus de 1 % de la capacité visée.
+      // La réponse se calcule à partir de la valeur affichée ; on rejette les tirages où l'arrondi l'écarte de plus de 1 % de la capacité visée,
+      // et, en série, ceux où la méthode de la correction (inverses arrondis à 3 chiffres significatifs) sort de la tolérance : la soustraction est alors mal conditionnée.
       const T2 = tire(() => {
         const C2 = tirageCs(), ce = serie ? 1 / inv(C2) : somme(C2), aff = sig(ce, 3), connus = C2.slice(0, n - 1);
         const rest = serie ? 1 / aff - inv(connus) : aff - somme(connus);
         return { C2, aff, connus, rest, x: C2[n - 1], x2: serie ? 1 / rest : rest };
-      }, (t) => t.rest > 0 && Math.abs(t.x2 - t.x) <= 0.01 * t.x && t.C2.some((c, i) => c !== Cs[i]));
+      }, (t) => t.rest > 0 && Math.abs(t.x2 - t.x) <= 0.01 * t.x && t.C2.some((c, i) => c !== Cs[i]) && (!serie || Math.abs(1 / sig(sig(1 / t.aff, 3) - t.connus.reduce((a, c) => a + sig(1 / c, 3), 0), 3) - t.x2) <= 0.015 * t.x2));
       const { aff, connus, rest, x2 } = T2;
-      const positif = (v) => (v > 0 ? v : NaN);
       return {
         enonce: `<p>On associe ${n} condensateurs, ${serie ? "en série" : "en parallèle"} : ${liste}.</p>`,
         questions: [
           { type: "nombre", q: "Calcule la capacité équivalente $C_{\\text{éq}}$, en µF.", reponse: ceq, tol, unite: "µF", indice: serie ? "En série, ce sont les inverses des capacités qui s’ajoutent." : "En parallèle, les capacités s’ajoutent.",
             pieges: pieges(ceq, tol, [{ v: serie ? par : ser, fb: serie ? "Tu as additionné les capacités : c’est la formule du montage en parallèle. En série, $1/C_{\\text{éq}} = \\sum 1/C_i$." : "Tu as appliqué la formule du montage en série. En parallèle, les capacités s’ajoutent.", erreur: "formules échangées" }, { v: par / n, fb: "Tu as fait la moyenne des capacités. Les capacités ne se moyennent pas : elles s’ajoutent (parallèle) ou leurs inverses s’ajoutent (série).", erreur: "moyenne des capacités" }]) },
           { type: "nombre", q: `Un second montage de ${n} condensateurs, ${serie ? "en série" : "en parallèle"}, a pour capacité équivalente $C_{\\text{éq}} = ${num(aff, 3)}\\ \\mu\\text{F}$ ; on connaît ${connus.map((c, i) => `$C_${i + 1} = ${num(c, 3)}\\ \\mu\\text{F}$`).join(", ")}. Calcule $C_${n}$, en µF.`, reponse: x2, tol, unite: "µF", indice: serie ? "$1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$ pour les autres." : "$C_n = C_{\\text{éq}} - \\sum C_i$ pour les autres.",
-            pieges: pieges(x2, tol, [{ v: positif(serie ? aff - somme(connus) : 1 / (1 / aff - inv(connus))), fb: serie ? "Tu as soustrait les capacités : c’est la formule du montage en parallèle. En série, on soustrait les inverses : $1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$." : "Tu as soustrait les inverses : c’est la formule du montage en série. En parallèle, on soustrait les capacités : $C_n = C_{\\text{éq}} - \\sum C_i$.", erreur: "formules échangées" }, { v: aff + somme(connus), fb: serie ? "Tu as ajouté $C_{\\text{éq}}$ aux autres capacités. En série, $1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$ : on retranche les inverses." : "Tu as ajouté au lieu de retrancher : en parallèle, $C_n = C_{\\text{éq}} - \\sum C_i$.", erreur: "addition au lieu de soustraction" }]) },
+            pieges: pieges(x2, tol, [{ v: aff + somme(connus), fb: serie ? "Tu as ajouté $C_{\\text{éq}}$ aux autres capacités. En série, $1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$ : on retranche les inverses." : "Tu as ajouté au lieu de retrancher : en parallèle, $C_n = C_{\\text{éq}} - \\sum C_i$.", erreur: "addition au lieu de soustraction" }]) },
           { type: "qcm", q: serie ? "L’intérêt d’un montage en série est d’obtenir…" : "L’intérêt d’un montage en parallèle est d’obtenir…", options: h.melange([
             { t: serie ? "une capacité plus petite que chacune" : "une capacité plus grande que chacune", ok: true },
             { t: serie ? "une capacité plus grande que chacune" : "une capacité plus petite que chacune", fb: serie ? "Tu as pris le montage en parallèle. En série, $1/C_{\\text{éq}}$ est plus grand que chaque $1/C_i$ : la capacité est plus petite." : "Tu as pris le montage en série. En parallèle, $C_{\\text{éq}} = \\sum C_i$ est plus grande que chaque capacité.", erreur: "formules échangées" },
