@@ -46,7 +46,7 @@ const GY = (YT + YB) / 2 - 10, GR = 36;                   // le générateur : c
 const YA = 345, YBP = 411, PW = 176;                      // armatures A (haut) et B (bas), largeur
 const XP1 = 700, XP2 = XR, PW2 = 64;                      // les deux condensateurs en parallèle
 const LAMP = { x: (RX0 + RX1) / 2, y: YT, r: 30 };
-const SLOTS = [22, -22, 54, -54, 84, -84];                // les charges, du centre vers les bords (le fil passe au centre)
+const SLOTS = [20, -20, 46, -46, 72, -72];               // les charges, du centre vers les bords (le fil passe au centre)
 const ANG = Math.atan2(DY, DX);                           // l'angle du levier
 
 const line = (parent, x1, y1, x2, y2, cls = "k-ink", w = 3.5, extra = {}) => E("line", { x1, y1, x2, y2, class: cls, "stroke-width": w, "stroke-linecap": "round", ...extra }, parent);
