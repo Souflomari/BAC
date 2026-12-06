@@ -47,7 +47,7 @@ const HOMOGRAPHIQUES: [number, number, number][] = [
 
 const N_TERMES = 10;
 
-function essai(h: ReturnType<typeof hasard>, graine: number): Suite | null {
+function essai(h: ReturnType<typeof hasard>, graine: number, avecBornes: boolean): Suite | null {
   let f: (x: number) => number;
   let fTex: string;
   let l: number;
@@ -78,14 +78,15 @@ function essai(h: ReturnType<typeof hasard>, graine: number): Suite | null {
   const u0 = h.pick(candidats);
   const u = [u0];
   for (let i = 1; i < N_TERMES; i++) u.push(f(u[i - 1]));
-  const haut = Math.max(u0, l) * 1.08;
+  const bornePlus = Math.floor(l) + 1;
+  const borneMoins = Math.ceil(l) - 1;
+  // avec les bornes de l'encadrement : le carré m ≤ y ≤ M doit tenir dans le document
+  const haut = Math.max(u0, l, avecBornes ? bornePlus : 0) * 1.08;
   const pas = pasAuto(0, haut, 6);
   const D = pas * Math.ceil(haut / pas - 1e-9);
   const marche = Math.min(Math.abs(u[1] - u[0]), Math.abs(u[2] - u[1]), Math.abs(u[3] - u[2]));
   if (marche < 0.05 * D) return null;
   const croissante = u0 < l;
-  const bornePlus = Math.floor(l) + 1;
-  const borneMoins = Math.ceil(l) - 1;
   return {
     graine,
     genre,
@@ -105,11 +106,35 @@ function essai(h: ReturnType<typeof hasard>, graine: number): Suite | null {
   };
 }
 
-export function tirageSuite(graine: number): Suite {
+export function tirageSuite(graine: number, avecBornes = false): Suite {
   const h = hasard(graine + 104729);
   for (let i = 0; i < 400; i++) {
-    const S = essai(h, graine);
+    const S = essai(h, graine, avecBornes);
     if (S) return S;
   }
   throw new Error("tirageSuite : aucun tirage admissible");
+}
+
+const pgcd = (a: number, b: number): number => (b ? pgcd(b, a % b) : a);
+
+/**
+ * Une valeur écrite sans arrondi caché : un décimal fini (trois décimales au plus) tel quel, sinon une fraction simplifiée
+ * (dénominateur au plus 60). `decimale` dit si l'écriture est décimale ; sinon on y ajoute « ≈ valeur arrondie ».
+ */
+export function valeurExacte(x: number): { tex: string; decimale: boolean } {
+  const fini = (y: number, k: number) => Math.abs(y * k - Math.round(y * k)) < 1e-9;
+  if (fini(x, 1000)) return { tex: String(+x.toFixed(3)).replace(".", "{,}"), decimale: true };
+  for (let q = 2; q <= 60; q++) {
+    if (!fini(x, q)) continue;
+    const p = Math.round(x * q);
+    const g = pgcd(Math.abs(p), q);
+    return { tex: `${p < 0 ? "-" : ""}\\dfrac{${Math.abs(p) / g}}{${q / g}}`, decimale: false };
+  }
+  return { tex: nt(x, 4), decimale: false };
+}
+
+/** « ℓ = 20/7 ≈ 2,86 » ou « ℓ = 2,5 » : l'égalité n'est écrite que si elle est exacte. */
+export function egaliteTex(nom: string, x: number): string {
+  const v = valeurExacte(x);
+  return v.decimale ? `${nom} = ${v.tex}` : `${nom} = ${v.tex} \\approx ${nt(x)}`;
 }
