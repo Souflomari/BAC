@@ -72,7 +72,7 @@ export default {
     // ordonnée oubliée, pente a, ordonnée à l'origine, courbe sous tangente
     "exp-tangente": { "ordonnée eᵃ oubliée": "-", "pente a au lieu de eᵃ": "-", "ordonnée à l’origine prise pour l’ordonnée du point": "-", "courbe sous sa tangente": "-", "traversée en 0": "-" },
     // inconnues eˣ eʸ, système non résolu, eˣ+eʸ, somme racine
-    "exp-systeme": ["-", "i", "exp.somme-en-somme", "i"],
+    "exp-systeme": ["-", "i", "i", "i"],
     // 0/0→0, facteur k oublié, ∞−∞→0, croissances envers
     "exp-limite-facteur": ["lim.forme-indeterminee-nulle", "-", "lim.forme-indeterminee-nulle", "lim.croissances-comparees-envers"],
     // produit mal lu, lim −∞ = −∞ (x gagne), f et f′, asymptote oubliée, verticale inventée, horizontale supposée, e⁰ oublié, ∞−∞, croissances envers

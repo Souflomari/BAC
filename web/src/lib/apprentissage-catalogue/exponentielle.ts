@@ -191,7 +191,7 @@ export const EXPONENTIELLE: CatalogueLecon = {
       erreurs: {
         "inconnues prises pour eˣ, eʸ": "aucune",
         "système en x + y et x − y non résolu": "inattention",
-        "eˣ + eʸ lu comme eˣ": "exp.somme-en-somme",
+        "eˣ + eʸ lu comme eˣ": "inattention",
         "somme prise pour une racine": "inattention",
       },
     },
