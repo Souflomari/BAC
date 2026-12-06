@@ -30,7 +30,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
   scene("schema", {
     p: { on: 0, pl: 0 },
     build(g) {
-      titre(g, "Six cellules, six phases", "chaque cellule : 2*n* = 4 ; le chromosome du père est en rouge");
+      titre(g, "Six cellules, six phases", `chaque cellule : 2*n* = ${N2} ; le chromosome du père est en rouge`);
       const X = [50, 360, 670], Y = [128, 378];
       this.rep = REPERES.map((r, i) => {
         const x = X[i % 3], y = Y[Math.floor(i / 3)], rg = E("g", {}, g);
@@ -58,7 +58,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
   scene("bac", {
     p: { doc: 0, e1: 0, e2: 0, ex2: 0, foc: 0, sch: 0 },
     build(g) {
-      this.ti = titre(g, "Exercice type : ce n’est pas un sujet du bac", "animal à 2*n* = 4 : la quantité d’ADN par cellule, puis trois cellules");
+      this.ti = titre(g, "Exercice type : ce n’est pas un sujet du bac", `animal à 2*n* = ${N2} : la quantité d’ADN par cellule, puis trois cellules`);
       this.d = E("g", {}, g);
       fx(this.d, 112, 126, "Document 1", "t-lab2 s-ink", "start");   // à droite du « 4q » : les deux textes ne se touchent plus, le téléphone peut les agrandir
       E("line", { x1: 100, x2: 100, y1: 140, y2: 330, class: "k-ink", "stroke-width": 2 }, this.d);

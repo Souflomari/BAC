@@ -15,7 +15,7 @@
  * horizontal, la plaque équatoriale verticale. Toutes les positions sont CALCULÉES (tables de phases,
  * interpolation continue) ; aucune n'est posée à l'œil.
  */
-import { ESPECES, PHASES, etat, lignesCompteur, gametes, longueursPaires } from "./meiose-outils";
+import { ESPECES, N2, PHASES, etat, lignesCompteur, gametes, longueursPaires } from "./meiose-outils";
 
 const PHI = 0.19;           // demi-écart entre deux chromatides sœurs (rad)
 const LG = 140, LP = 84;    // longueur de la grande et de la petite tige
@@ -103,7 +103,7 @@ export function scenesA(ctx, O) {
     build(g) {
       /* ===== mode division ===== */
       this.D = E("g", {}, g);
-      this.ti = titre(this.D, "Méiose d’une cellule à 2*n* = 4", "");
+      this.ti = titre(this.D, `Méiose d’une cellule à 2*n* = ${N2}`, "");
       this.W = E("g", {}, this.D);
       this.cells = [0, 1, 2, 3].map(() => E("rect", { y: CELL_Y0, height: CELL_H, rx: 70, class: "cell" }, this.W));
       this.pl = [0, 1].map(() => ln(this.W, "k-dim", 1.6, { "stroke-dasharray": "6 6" }));
@@ -145,7 +145,7 @@ export function scenesA(ctx, O) {
     buildKar(esp) {
       const K = this.K, e = ESPECES[esp];
       clear(K);
-      const tit = { ascaris4: ["Une cellule à 2*n* = 4 chromosomes", "schéma : deux paires, une grande et une petite"], droso8: ["Un caryotype de drosophile", "schéma : chromosomes rangés par paires de même taille"], homme46: ["Un caryotype d’homme", "schéma : chromosomes rangés par paires de même taille"] }[esp];
+      const tit = { ascaris4: [`Une cellule à 2*n* = ${N2} chromosomes`, "schéma : deux paires, une grande et une petite"], droso8: ["Un caryotype de drosophile", "schéma : chromosomes rangés par paires de même taille"], homme46: ["Un caryotype d’homme", "schéma : chromosomes rangés par paires de même taille"] }[esp];
       titre(K, tit[0], tit[1]);
       this.alK = []; this.mere = [];
       // une paire : l'homologue du père (rouge) à gauche, celui de la mère (encre) à droite ; `ecart` : demi-écart dans la paire
@@ -162,7 +162,7 @@ export function scenesA(ctx, O) {
         // pas de numéros d'autosomes : la nomenclature (X = chromosome 1, autosomes 2, 3, 4) n'est pas celle d'un rang de dessin
         const Ls = longueursPaires(esp, 156), xs = [200, 380, 560, 790];
         xs.forEach((x, i) => pair(x, 330, Ls[i], i, i < 3 ? "" : "XX"));
-        fx(K, 380, 500, "3 paires d’autosomes", "t-sous", "middle");
+        fx(K, 380, 500, `${e.auto} paires d’autosomes`, "t-sous", "middle");
         fx(K, 790, 500, "1 paire de gonosomes", "t-sous", "middle");
         this.alPair = [200, 330, Ls[0]];
       } else {
@@ -177,7 +177,7 @@ export function scenesA(ctx, O) {
             fx(K, x, y + 38 + 30, "XY", "t-lab s-ink", "middle");
           }
         }
-        fx(K, 500, 530, "22 paires d’autosomes et 1 paire de gonosomes (XY)", "t-sous", "middle");
+        fx(K, 500, 530, `${e.auto} paires d’autosomes et 1 paire de gonosomes (XY)`, "t-sous", "middle");
         this.alPair = null;
       }
       this.nK = fx(K, 500, 600, `2*n* = ${e.n2}`, "t-big2 s-ink", "middle");
@@ -238,7 +238,7 @@ export function scenesA(ctx, O) {
     renderDiv() {
       const p = this.p, ph = clamp(p.ph, 0, 8), o = p.or2, f1 = (v) => v.toFixed(1), rg = p.rg > 0.5;
       const ri = Math.round(ph), co = p.co, gx = clamp(co * 2, 0, 1), gy = clamp(co * 2 - 1, 0, 1), wT = clamp(1 - Math.abs(ph - 2), 0, 1);
-      this.ti.set("Méiose d’une cellule à 2*n* = 4", SOUS[ri]);
+      this.ti.set(`Méiose d’une cellule à 2*n* = ${N2}`, SOUS[ri]);
       /* la vignette de mitose : la figure de méiose se réduit et passe à gauche (36 de marge de chaque côté) */
       const s = lerp(1, 0.7, p.mit);
       this.W.setAttribute("transform", `translate(${f1(lerp(0, -90, p.mit))} ${f1(330 * (1 - s))}) scale(${s.toFixed(3)})`);
