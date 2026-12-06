@@ -371,10 +371,13 @@ function updateChrome(st){
 /* maths : KaTeX (déjà chargé par l'app) */
 function renderMath(r){r.querySelectorAll('.m[data-tex]:not([data-done])').forEach(n=>{try{katex.render(n.dataset.tex,n,{displayMode:n.dataset.display==='1',throwOnError:false});n.dataset.done='1';}catch(e){}});ajusteMath(r);}
 // Une formule détachée plus large que le panneau défile de côté sans que rien le montre (33 formules dans neuf
-// leçons à 390 px, le 6 décembre). On la réduit jusqu'à ce qu'elle tienne, sans descendre sous les trois quarts
-// de sa taille : en dessous elle défile comme avant, et pilotes-parcours la signale.
-const MATH_MIN=.75;
-function ajusteMath(r){(r||root).querySelectorAll('.m[data-display="1"][data-done]').forEach(n=>{n.style.fontSize='';const W=n.clientWidth;if(!W)return;let d=-1e9,g=1e9;n.querySelectorAll('.katex-html .base').forEach(b=>{const q=b.getBoundingClientRect();if(q.width<1)return;d=Math.max(d,q.right);g=Math.min(g,q.left);});const w=d-g;if(w>W-1)n.style.fontSize=Math.max(MATH_MIN,(W-2)/w)*parseFloat(getComputedStyle(n).fontSize)+'px';});}
+// leçons à 390 px, le 6 décembre). On la réduit jusqu'à ce qu'elle tienne, sans descendre sous 12,75 px (KaTeX
+// dessine alors ses lettres à 15 px, à peu près la taille du texte courant) : en dessous elle défile comme
+// avant, et pilotes-parcours la signale. Les lignes d'un même bloc de formules gardent la même taille.
+const MATH_MIN_PX=12.75;
+function ajusteMath(r){const G=new Map();(r||root).querySelectorAll('.m[data-display="1"][data-done]').forEach(n=>{n.style.fontSize='';const W=n.clientWidth;if(!W)return;let d=-1e9,g=1e9;n.querySelectorAll('.katex-html .base').forEach(b=>{const q=b.getBoundingClientRect();if(q.width<1)return;d=Math.max(d,q.right);g=Math.min(g,q.left);});
+  const t=parseFloat(getComputedStyle(n).fontSize),w=d-g,bloc=n.closest('.formula')||n,v=w>W-1?Math.max(Math.min(t,MATH_MIN_PX),t*(W-2)/w):t,e=G.get(bloc)||{v:Infinity,ns:[]};e.v=Math.min(e.v,v);e.ns.push([n,t]);G.set(bloc,e);});
+  G.forEach(e=>e.ns.forEach(([n,t])=>{if(e.v<t-.01)n.style.fontSize=e.v+'px';}));}
 
 /* voix */
 let voiceOn=false;
