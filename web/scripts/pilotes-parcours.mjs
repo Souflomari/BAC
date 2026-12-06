@@ -22,6 +22,7 @@
  *     ponctuation du cadre, absence de « demande un indice » sans indice ou après ouverture,
  *     statut conservé quand on lit la correction rédigée après réussite, et thème sombre adouci ;
  *   - (pour information, sous 640 px) les étapes dont un texte de scène reste sous 11 px réels ;
+ *   - (pour information) les formules plus larges que le panneau ;
  *   - (pour information) les étapes dont le texte déborde du panneau, et
  *     celles qui laissent plus des deux tiers du panneau vides — le retour
  *     du propriétaire du 2026-10-26 sur le « trop d'espace en dessous ».
@@ -203,6 +204,7 @@ for (const nom of PILOTES) {
   };
   const vues = new Set();
   const debordent = [];
+  const rognees = [];
   const vides = [];
   let motTeste = false;
   let garde = 0;
@@ -226,6 +228,14 @@ for (const nom of PILOTES) {
         rempli: body.scrollHeight / Math.max(1, sc.clientHeight - nav.offsetHeight - 60),
         mots: document.querySelectorAll("#body .mot").length,
         lignesCachees: document.querySelectorAll("#body .deriv li.cache").length,
+        // une formule plus large que le panneau est rognée à droite (suites, étape « continuite », le 6 décembre) :
+        // KaTeX ne coupe pas une formule détachée, et le bloc qui la porte ne défile pas
+        rognees: [...document.querySelectorAll("#body .katex")].flatMap((k) => {
+          const boite = body.getBoundingClientRect();
+          let droite = -Infinity, gauche = Infinity;
+          k.querySelectorAll(".katex-html .base").forEach((b) => { const r = b.getBoundingClientRect(); if (r.width < 1) return; droite = Math.max(droite, r.right); gauche = Math.min(gauche, r.left); });
+          return droite > boite.right + 1 || gauche < boite.left - 1 ? [(k.querySelector("annotation")?.textContent || k.textContent).slice(0, 60)] : [];
+        }),
       };
     });
     const premiereFois = !vues.has(e.i);
@@ -247,6 +257,7 @@ for (const nom of PILOTES) {
     }
     if (e.lab.startsWith("Recommencer")) {
       if (e.deborde) debordent.push(e.i);
+      for (const t of e.rognees) rognees.push(`${e.i} (${t})`);
       await transcrire(e.i);
       if (CAPTURES) await finAnimation(), await page.screenshot({ path: path.join(CAPTURES, nom, `etape-${String(e.i).padStart(2, "0")}.png`) });
       break;
@@ -290,6 +301,7 @@ for (const nom of PILOTES) {
       if (min != null && min < 11) petits.push(`${e.i} (${String(min).replace(".", ",")} px)`);
     }
     if (e.deborde) debordent.push(e.i);
+    for (const t of e.rognees) rognees.push(`${e.i} (${t})`);
     if (e.rempli < 0.34) vides.push(e.i);
     if (CAPTURES) await finAnimation(), await page.screenshot({ path: path.join(CAPTURES, nom, `etape-${String(e.i).padStart(2, "0")}.png`) });
     await transcrire(e.i);
@@ -302,6 +314,8 @@ for (const nom of PILOTES) {
   for (const m of erreurs.splice(0)) defauts.push(`${nom} : erreur de la page — ${m}`);
   if (vues.size !== total) defauts.push(`${nom} : ${vues.size} étape(s) vue(s) sur ${total}`);
   console.log(`${nom} : ${vues.size} / ${total} étapes parcourues, ${erreurs.length} erreur(s)`);
+  // pour information tant que les leçons existantes ne sont pas toutes reprises ; à armer ensuite
+  for (const r of rognees) infos.push(`${nom} (${LARGEUR} px) étape ${r} : formule plus large que le panneau`);
   if (debordent.length) infos.push(`${nom} : le texte déborde du panneau aux étapes ${debordent.join(", ")}`);
   if (petits.length) infos.push(`${nom} : texte de scène sous 11 px réels au téléphone aux étapes ${petits.join(", ")}`);
   if (vides.length) infos.push(`${nom} : plus des deux tiers du panneau vides aux étapes ${vides.join(", ")}`);

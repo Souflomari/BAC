@@ -205,7 +205,7 @@ const STEPS=[
 /* ===== 6. la limite ===== */
 {cle:'continuite',beat:6,scene:'toile',set:{f:'dose',u0:0,k:T.U0_MARCHES,zoom:0,cad:0,fixe:1,axeU:1,wr:0,cb:1,diag:1,zone:0,ecart:0,bornes:1},sujet:'la limite vérifie ℓ = f(ℓ)',
   text:[`Rappel de l’énigme : la dose est croissante et majorée par ${ent(T.PLATEAU)}, elle converge.`,`Supposons que (${un}) converge vers ℓ, et que <i>f</i> est continue. Alors ${F(un)} tend vers ${F('ℓ')}.`,`Or ${F(un)} = ${un1}, qui tend aussi vers ℓ.`,{t:`Donc ℓ = ${F('ℓ')}.`,fort:true}],
-  tex:[['\\ell=f(\\ell)','ℓ = f(ℓ)'],['\\text{si } f \\text{ continue sur } I \\text{ fermé},\\ f(I)\\subset I,','si f est continue sur I fermé, f(I) ⊂ I,'],['u_0\\in I,\\ (u_n)\\text{ convergente}','u(0) ∈ I et u(n) converge']]},
+  tex:[['\\ell=f(\\ell)','ℓ = f(ℓ)'],['\\text{si } f \\text{ continue sur } I \\text{ fermé,}','si f est continue sur I fermé,'],['f(I)\\subset I,\\quad u_0\\in I,','f(I) ⊂ I, u(0) ∈ I,'],['(u_n)\\text{ convergente}','et u(n) converge']]},
 {cle:'limite-dose',beat:6,scene:'toile',set:{zoom:0,fixe:1,bornes:0},sujet:'justifier la convergence',
   text:['La suite de l’énigme converge.',{t:'Quelle justification écris-tu ?',fort:true}],
   verifie:{...VF([
