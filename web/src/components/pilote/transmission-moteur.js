@@ -60,7 +60,7 @@ const SCP = (x) => pc(x, 2);
 const QUIZ = [
   { big: `${Q1.a} %, ${Q1.b} %, ${Q1.c} %, ${Q1.d} %`, sub: "test-cross : quatre classes, indépendants ?", r1: "quatre classes inégales : liés", r2: `${Q1.c} + ${Q1.d} = ${Q1_D} % : ${Q1_D} cM` },
   { big: "⅔ [A] et ⅓ [a]", sub: "[A] × [A] : les [A] sont… ?", r1: "2 pour 1 : un gène létal", r2: "tous A//a, jamais A//A" },
-  { big: `${Q3.p1} · ${Q3.p2} · ${Q3.r1} · ${Q3.r2}`, sub: "test-cross : la distance ?", r1: `${Q3.r1} + ${Q3.r2} sur ${ent(Q3_N)} (le total)`, r2: `${Q3.r1 + Q3.r2} ÷ ${ent(Q3_N)} = ${Q3_D} cM` },
+  { big: `${Q3.p1} · ${Q3.p2} · ${Q3.r1} · ${Q3.r2}`, sub: "test-cross : la distance ?", r1: `${Q3.r1} + ${Q3.r2} sur ${ent(Q3_N)} (le total)`, r2: `${Q3.r1 + Q3.r2} ÷ ${ent(Q3_N)} = ${fr(Q3_D / 100, 2)}, soit ${Q3_D}${NB}% : ${Q3_D} cM` },
 ];
 // ce que l'élève a compris, cinq lignes (scène `end`)
 const FIN = [
@@ -119,7 +119,7 @@ const STEPS = [
 /* ===== 0. ce qu'il faut savoir ===== */
 { cle: "sav-notation", beat: 0, scene: "echiquier", set: CX({ cr: CR_NOT, v2: 1 }),
   text: ["Le [[genotype|génotype]] écrit les deux allèles d’un gène, un par chromosome de la paire, séparés par deux traits : G//g.",
-    "Le [[phenotype|phénotype]], ce qu’on observe, s’écrit entre crochets : [G]. L’allèle [[dominant]] prend une majuscule, le [[recessif|récessif]] une minuscule.",
+    "Le [[phenotype|phénotype]], ce qu’on observe, s’écrit entre crochets : [G]. L’allèle [[dominant]] prend une majuscule, le [[recessif|récessif]] une minuscule ; l’énoncé peut aussi noter l’allèle dominant avec un +, comme vg⁺ chez la drosophile.",
     "Au bac, l’énoncé donne les symboles : « NB : utilisez les symboles… »."] },
 { cle: "sav-lignee", beat: 0, scene: "echiquier", set: CX({ cr: CR_PUR, v2: 1 }), sujet: "les gamètes d’une lignée pure",
   text: [{ t: "Une [[lignee-pure|lignée pure]], G//G, produit des gamètes…", fort: true }],
@@ -208,7 +208,7 @@ const STEPS = [
   verifie: { reveal: [{ p: { crx: 0, grille: 1, G: D(CAS.tcL, { sub: "test-cross : observé", obsC: { "[L]": `${TC1.lisses}`, "[ℓ]": `${TC1.ridees}` } }), fill: 4, phe: 1, obs: 1 }, d: 1000 }], ...VF([
     ["L//ℓ", true, "Oui : une seule graine ridée suffit à exclure L//L, car elle a reçu ℓ du parent testé."],
     ["L//L", false, "Une seule graine ridée exclut L//L : elle a reçu ℓ du parent testé.", "Une plante L//L peut-elle donner un descendant ridé ?"],
-    ["impossible à dire, 52 n’est pas 50", false, `Tu as exigé un rapport exact. Un compte réel s’écarte un peu de l’attendu : le corrigé de PC 2024 R juge ${fr(PC24_TC[1] / PC24_TC.reduce((a, b) => a + b, 0) * 100, 2)} % « proches de 25 % ».`, "Un compte réel tombe-t-il exactement sur l’attendu ?"]]) } },
+    [`impossible à dire, ${TC1.lisses} n’est pas ${(TC1.lisses + TC1.ridees) / 2}`, false, `Tu as exigé un rapport exact. Un compte réel s’écarte un peu de l’attendu : le corrigé de PC 2024 R juge « proches de 25${NB}% » des classes de ${fr(Math.floor(Math.min(...PC24_TC) / PC24_TC.reduce((a, b) => a + b, 0) * 1e4) / 100, 2)}${NB}% à ${fr(Math.floor(Math.max(...PC24_TC) / PC24_TC.reduce((a, b) => a + b, 0) * 1e4) / 100, 2)}${NB}% (valeurs imprimées).`, "Un compte réel tombe-t-il exactement sur l’attendu ?"]]) } },
 
 /* ===== 4. un rapport inattendu ===== */
 { cle: "jaunes", beat: 4, scene: "echiquier", set: CX({ cr: CR_J, v3: 1, fcnt: 1 }), sujet: "dominance et parents hybrides",
@@ -254,16 +254,16 @@ const STEPS = [
     ["une contradiction : [L, J] est une classe trop grande", false, "Tu as pris la classe la plus grande pour un signe d’autre chose que l’indépendance. Pour des gènes indépendants, [L, J] est justement la classe attendue la plus grande.", "Quelle classe est attendue la plus grande pour deux gènes sur deux paires ?"],
     ["on ne peut rien dire : les comptes ne sont pas exacts", false, `Tu as exigé des comptes exacts. ${DI.LJ} pour ${fr(DA.LJ, 2)} attendus : l’écart est faible, les comptes sont compatibles.`, "Un compte réel tombe-t-il exactement sur l’attendu ?"]]) } },
 { cle: "demarche", beat: 5, scene: "echiquier", set: CX({ cr: CR_DI, v3: 1, fcnt: 1 }), ctl: "lignes", sujet: "la démarche du bac : lire, puis déduire",
-  text: ["Au bac, la copie suit quatre gestes : lire, déduire, écrire, conclure.", "Voici la première ligne pour Mendel."],
+  text: ["Au bac, la copie suit quatre gestes : lire, déduire, écrire, conclure.", "Voici la première ligne, pour un test-cross d’exemple."],
   deriv: [
-    { tex: "", alt: "Lire : la F1 est homogène, toute [L, J] ; le test-cross de F1 donne quatre classes.", h: `<b>1. Lire</b> : la F1 est homogène, toute [L, J]. Le test-cross de F1 donne ${DEM.LJ} [L, J], ${DEM.Lj} [L, j], ${DEM.lJ} [ℓ, J] et ${DEM.lj} [ℓ, j], soit ${DEM_N} descendants.`, r: "On lit les résultats avant de rien déduire." }],
+    { tex: "", alt: "Lire : la F1 est homogène, toute [L, J] ; le test-cross d’exemple de F1 donne quatre classes.", h: `<b>1. Lire</b> : la F1 est homogène, toute [L, J]. Le test-cross d’exemple de F1 donne ${DEM.LJ} [L, J], ${DEM.Lj} [L, j], ${DEM.lJ} [ℓ, J] et ${DEM.lj} [ℓ, j], soit ${DEM_N} descendants.`, r: "On lit les résultats avant de rien déduire." }],
   pari: { label: LB("Ligne 2 ?"), apres: { html: "Il reste deux gestes : <b>3. Écrire</b>, puis <b>4. Conclure</b>." }, ...VF([
     ["Déduire : quatre classes proches de ¼, les gènes sont indépendants", true, `Oui : les quatre classes sont entre ${pc(Math.min(...DEM_PARTS))} et ${pc(Math.max(...DEM_PARTS))}, proches de ¼. F1 donne donc quatre gamètes à égalité.`],
-    ["Déduire : 98 n’est pas 102, on ne peut pas conclure", false, `Tu as exigé des effectifs exacts. Un compte réel s’écarte un peu de l’attendu : ici de ${fr(Math.max(...DEM_PARTS.map((x) => Math.abs(x - 25))), 1)} point au plus.`, "Un compte réel tombe-t-il exactement sur l’attendu ?"],
+    [`Déduire : ${DEM.Lj} n’est pas ${DEM.LJ}, on ne peut pas conclure`, false, `Tu as exigé des effectifs exacts. Un compte réel s’écarte un peu de l’attendu : ici de ${fr(Math.max(...DEM_PARTS.map((x) => Math.abs(x - 25))), 1)} point au plus.`, "Un compte réel tombe-t-il exactement sur l’attendu ?"],
     ["Déduire : les deux gènes sont sur le même chromosome", false, "Tu as lié des classes égales à un même chromosome. Quatre gamètes à égalité chez F1 viennent de deux gènes sur deux paires.", "Des gènes sur deux paires donnent-ils quatre gamètes à égalité ?"]]) } },
 { cle: "demarche-ecrire", beat: 5, scene: "echiquier", set: CX({ cr: CR_DI, v3: 1, fcnt: 1 }), sujet: "l’ordre de la copie : écrire avant conclure",
   text: ["Lignes 1 et 2 faites : les deux gènes sont indépendants.", { t: "Quelle ligne écris-tu juste avant l’échiquier ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "La copie : parents, phénotypes, génotypes, gamètes, échiquier. Puis <b>4. Conclure</b> : on compare le théorique à l’observé, par exemple « les résultats théoriques sont conformes aux résultats expérimentaux » (corrigé de PC 2024 R)." }, ...VF([
+  pari: { label: "Réponds", apres: { html: "La copie : parents, phénotypes, génotypes, gamètes, échiquier. Puis <b>4. Conclure</b> : on compare le théorique à l’observé, par exemple « Les résultats théoriques ne sont pas conformes aux résultats expérimentaux » (corrigé de PC 2024 R, question 3.b). Ici, avec quatre classes proches de ¼, ils seraient conformes." }, ...VF([
     ["les gamètes de chaque parent et leurs proportions", true, "Oui : l’échiquier réunit ces gamètes, il faut donc les écrire avant lui."],
     ["la conclusion : les résultats sont conformes", false, "Tu as mis la conclusion avant le tableau. Elle compare l’échiquier aux résultats : elle vient après.", "La conclusion vient-elle avant ou après l’échiquier ?"],
     ["les phénotypes de tous les descendants", false, "Les phénotypes des descendants sortent de l’échiquier : ils viennent après lui. Avant, on écrit les gamètes.", "D’où viennent les phénotypes des descendants ?"]]) } },
@@ -333,7 +333,7 @@ const STEPS = [
   text: [`Les souris n’ont que ${pc(SV24R_REC, 0)} de recombinés.`, { t: "Le crossing-over entre G et L a donc lieu…", fort: true }],
   verifie: { apres: { html: `Avec un crossing-over à chaque méiose, 2 gamètes sur 4 seraient recombinés : 50${NB}%. Pour des gènes liés, on n’observe pas plus de 50${NB}% de recombinés.` }, ...VF([
     ["dans peu de méioses", true, `Oui : un crossing-over donne 2 gamètes recombinés sur 4, et on n’en compte que ${pc(SV24R_REC, 0)}.`],
-    ["à chaque méiose", false, `Tu as cru que tout est échangé à chaque fois. Ce serait 2 gamètes recombinés sur 4, donc 50${NB}%, pas 3${NB}%.`, "Combien de recombinés si chaque méiose avait un crossing-over ?"],
+    ["à chaque méiose", false, `Tu as cru que tout est échangé à chaque fois. Ce serait 2 gamètes recombinés sur 4, donc 50${NB}%, pas ${pc(SV24R_REC, 0)}.`, "Combien de recombinés si chaque méiose avait un crossing-over ?"],
     ["jamais : ces souris sont des erreurs", false, "Les souris [G, ℓ] et [g, L] existent : un crossing-over a bien eu lieu, mais rarement.", "Des gamètes G ℓ existent-ils sans crossing-over ?"]]) } },
 
 /* ===== 7. la distance et la carte ===== */
@@ -382,7 +382,7 @@ const STEPS = [
     ["il faut un test-cross pour le savoir", false, "Le document 1 place déjà les deux gènes sur le chromosome 2 : pas besoin de test-cross.", "Le document 1 dit-il où sont les deux gènes ?"]]) } },
 { cle: "bac-q2", beat: 8, scene: "bac", set: { doc: 1, e1: 1, ex2: 0 }, sujet: "le génotype d’une lignée hétérozygote",
   text: ["Question 2 (1 pt) : les génotypes des trois lignées. La lignée B a le même phénotype que A ; croisée avec C, elle donne quatre phénotypes.", { t: "Quel est le génotype de la lignée B ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `Lignée A : ${GF(["vg⁺", "b⁺"], ["vg⁺", "b⁺"])} ; lignée C : ${GF(["vg", "b"], ["vg", "b"])} (0,25 pt), « lignées pures selon la première loi de Mendel » (0,25 pt). Lignée B (0,25 pt) et sa justification (0,25 pt).` }, ...VF([
+  pari: { label: "Réponds", apres: { html: `Lignée A : ${GF(["vg⁺", "b⁺"], ["vg⁺", "b⁺"])} ; lignée C : ${GF(["vg", "b"], ["vg", "b"])} (0,25 pt), « les deux parents sont de lignée pure selon la première loi de Mendel » (0,25 pt). Lignée B (0,25 pt) et sa justification (0,25 pt).` }, ...VF([
     [GF(["vg⁺", "b⁺"], ["vg", "b"]), true, "Oui : C est pure, et quatre phénotypes en descendance exigent que B soit hétérozygote pour les deux gènes."],
     [GF(["vg⁺", "b⁺"], ["vg⁺", "b⁺"]), false, "Tu as copié le phénotype dans le génotype. C est pure : quatre phénotypes exigent que B soit hétérozygote pour les deux gènes.", "Une lignée pure croisée avec C peut-elle donner quatre phénotypes ?"],
     ["vg⁺//vg b⁺//b", false, "Tu as écrit deux gènes indépendants. Le document 1 les place sur le même chromosome.", "Les deux gènes sont-ils sur deux paires ou sur le chromosome 2 ?"]]) } },

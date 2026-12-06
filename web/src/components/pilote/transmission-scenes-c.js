@@ -96,9 +96,9 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       this.ti = titre(g, "Drosophile : ailes et corps", "le document 1 et le croisement 1");
       this.d = E("g", {}, g);
       fx(this.d, 40, 134, "Document 1 : chromosome 2", "t-lab2 s-ink", "start", 24);
-      const CX = 262, Y0 = 170, K = 5.4, yc = (v) => Y0 + K * v;
+      const CX = 306, Y0 = 170, K = 5.4, yc = (v) => Y0 + K * v;
       E("rect", { x: CX - 11, y: Y0 - 14, width: 22, height: yc(67) - Y0 + 60, rx: 11, class: "k-ink nofill", "stroke-width": 3 }, this.d);
-      E("circle", { cx: CX, cy: Y0 + 128, r: 11, class: "s-ink" }, this.d);
+      E("circle", { cx: CX, cy: yc((SV22.corps + SV22.ailes) / 2), r: 11, class: "s-ink" }, this.d);   // le centromère, entre le locus du corps (au-dessus) et celui des ailes (au-dessous), comme au document 1
       const axe = ln(this.d, "k-ink", 2.5, { x1: 436, x2: 436, y1: Y0 - 14, y2: yc(67) + 50 });
       axe.setAttribute("marker-end", "url(#arw)");
       [[0, ""], [SV22.corps, "couleur du corps"], [SV22.ailes, "taille des ailes"]].forEach(([v, nom]) => {
