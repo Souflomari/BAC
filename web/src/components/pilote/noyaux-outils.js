@@ -27,8 +27,9 @@
  *     931,5 (2022 N) ; niveaux d'énergie du sujet 2020 N (Exercice III, Q2) ; E_ℓ du sujet 2023 N
  *     (Exercice 2, §2 : 2,366 ; 8,475 ; 28,296 MeV) ; E_ℓ/A du sujet 2019 N (Exercice II, partie 2 :
  *     7,07 ; 7,69 ; 7,73 MeV/nucléon). Ces valeurs ne s'emploient que dans les étapes qui citent le
- *     sujet. Les masses des sujets 2022 N et 2025 N sont des masses de noyaux (« masse du noyau »
- *     dans le sujet 2022 ; la masse de l'électron est donnée à part).
+ *     sujet. Les masses imprimées du sujet 2022 N (130,906125 u et 130,905082 u) sont en réalité
+ *     des masses d'ATOMES (AME2020 : 130,906126 u et 130,905084 u), que le sujet appelle « masse du noyau » ; la masse de
+ *     l'électron est donnée à part. La leçon applique l'énoncé et prévient (S22.dENoyaux : avec les vraies masses de noyaux).
  *  5. [V] J. N. Bahcall, « How the Sun Shines », Nobel e-Museum (2000), arXiv:astro-ph/0009259 :
  *     Kelvin, 1862 : la meilleure réaction chimique, sur toute la masse du Soleil, « would only
  *     generate about 3,000 years' heat » ; contraction : 30 millions d'années ; âge du Soleil
@@ -168,6 +169,9 @@ export const SOLEIL = {
 };
 export const DE_SOLEIL_X = (MHE_X + 2 * ME_X - 4 * MP_X) * UMEV;
 export const PART_SOLEIL = -(MHE_X + 2 * ME_X - 4 * MP_X) / (4 * MP_X);
+/** les 2 positons pèsent 0,03 % de la masse des 4 protons ; en s'annihilant avec 2 électrons ils libèrent 4 m_e c² de plus : au total, environ 0,7 % (le chiffre d'Eddington) */
+export const PART_POSITONS = (2 * ME_X) / (4 * MP_X);
+export const PART_TOTALE = PART_SOLEIL + ME_X / MP_X;
 /** l'écart d'Aston : quatre protons contre un noyau d'hélium */
 export const ASTON = { m4p: r5(4 * MP), mHe: MHE, get ecart() { return this.m4p - this.mHe; }, get part() { return this.ecart / this.m4p; } };
 
@@ -220,7 +224,8 @@ export const S20 = {
 export const S22 = { mI: 130.906125, mXe: 130.905082, mB: 5.4858e-4, u: 931.5,
   get dE() { return (this.mXe + this.mB - this.mI) * this.u; },          // −0,461 MeV (négatif : libérée)
   get sansBeta() { return (this.mXe - this.mI) * this.u; },              // −0,972 MeV : la masse du β⁻ oubliée
-  get kg() { return (this.mXe + this.mB - this.mI) * 9e16; } };          // u pris pour des kg : sans sens, jamais un MeV
+  get kg() { return (this.mXe + this.mB - this.mI) * 9e16; },   // u pris pour des kg : sans sens, jamais un MeV
+  get dENoyaux() { return bilan(["131I"], ["131Xe", "e-"], this.u); } };   // −0,971 MeV : avec les vraies masses des noyaux
 /** sujet 2023 N, Exercice 2, §2 : E_ℓ en MeV (2,366 est la donnée du sujet) */
 export const S23 = { h2: 2.366, h3: 8.475, he: 28.296,
   get lib() { return Math.abs(this.h2 + this.h3 - this.he); },   // 17,455 MeV

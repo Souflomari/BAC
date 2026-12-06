@@ -37,7 +37,7 @@ scene("end", {
       ["Un noyau pèse moins que ses nucléons séparés.", "Δ*m* > 0, et *E*_{ℓ} = Δ*m* *c*^{2} est l’énergie à fournir."],
       ["On compare les noyaux par *E*_{ℓ}/*A*.", "Le creux de la courbe d’Aston est vers le fer et le nickel."],
       ["Un bilan se lit sur un diagramme d’énergie.", "Δ*E* < 0 : l’énergie est libérée, *E*_{lib} = |Δ*E*|."],
-      ["Fission et fusion vont vers le creux de la courbe.", "Elles libèrent de l’énergie : c’est celle du Soleil."],
+      ["En descendant vers le creux, fission et fusion libèrent de l’énergie.", "La fusion de l’hydrogène est celle du Soleil."],
     ];
     this.items = I.map((l, i) => {
       const gg = E("g", {}, g), y = 160 + i * 100;

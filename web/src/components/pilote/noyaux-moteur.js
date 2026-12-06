@@ -21,7 +21,7 @@ import { monterLecon } from "./noyau";
 import { lireNombre, proche } from "./exercices/nombre";
 import {
   fr, ent, fg, TG, sg, sciH, sciF, TN, TS, nucT, outilsNoyaux, UMEV, F931, U_SUJETS, C, U_KG, MEV_J, EV_J,
-  MP, MN, ME, MHE, MD, MT, MP_X, MN_X, M_SEP_HE, DM_HE, EL_HE, PART_HE, ASTON, DT, SOLEIL, DE_DT_X, DE_SOLEIL_X, PART_SOLEIL,
+  MP, MN, ME, MHE, MD, MT, MP_X, MN_X, M_SEP_HE, DM_HE, EL_HE, PART_HE, ASTON, DT, SOLEIL, DE_DT_X, DE_SOLEIL_X, PART_SOLEIL, PART_POSITONS, PART_TOTALE,
   L_SOL, M_SOL, AGE_SOLEIL, KELVIN_CHIMIE, KELVIN_GRAVITE, DUREE_100, FOIS_KELVIN, E_1G, FISSION, N_GRAMME, E_GRAMME_J, E_CARBONE_EV, FOIS_CHIMIE,
   FL_AFF, E_CARBONE_G, FOIS_GRAMME, MEITNER_MEV, KG_PAR_S, E_MASSE_PROTON, E_SOLEIL_J, S22,
   CINQUIEME, S19, S20, S23, NUCL, ELA, ELT, EL, ASTON_NOYAUX, POINT_FANTOME,
@@ -44,7 +44,7 @@ const d2=x=>fr(x,2);
 const F9=fg(F931,1), UMEV_S=fg(UMEV,1);
 const aPart=fr(ASTON.part*100,2), pHe=fr(PART_HE*100,2), pSol=fr(PART_SOLEIL*100,2);
 const dmHe=fg(DM_HE,5), elHe=sg(EL_HE);
-const cS=sciH(C,3), mevJ=fg(MEV_J*1e13,5), evJ=fg(EV_J*1e19,3);
+const cS=sciH(C,3), mevJ=fg(MEV_J*1e13,3), evJ=fg(EV_J*1e19,3);
 const fl=(x,d)=>Math.pow(10,Math.floor(Math.log10(x)))*Math.floor(x/Math.pow(10,Math.floor(Math.log10(x))));
 const kgG=sciH(E_1G,0);
 const r1=x=>Math.round(x*10)/10;
@@ -136,7 +136,7 @@ const STEPS=[
 
 /* ===== 2. masse et énergie ===== */
 {cle:'einstein',beat:2,scene:'calcul',set:{ci:CI.einstein,ok:0,ok2:0},
-  text:['Une masse <i>m</i>, au repos, correspond à une [[energiemasse|énergie de masse]] : c’est la relation d’Einstein.','Ici, <i>c</i> est la célérité de la lumière.'],
+  text:['Une masse <i>m</i>, au repos, correspond à une [[energiemasse|énergie de masse]] : c’est la relation d’Einstein.','Ici, <i>c</i> est la célérité de la lumière dans le vide.'],
   tex:[[tx`E=m\,c^{2}`,'E = mc²']]},
 {cle:'pile',beat:2,scene:'calcul',set:{ci:CI.einstein,ok:0,ok2:0},
   text:['Une pile neuve se vide en allumant une lampe.','Sa masse…'],
@@ -230,13 +230,13 @@ const STEPS=[
 
 /* ===== 5. comparer les noyaux ===== */
 {cle:'par-nucleon',beat:5,scene:'nz',set:{pt:1},
-  text:[`Fer 56 : ${El} ≈ ${fg(ELT('56Fe'),0)} MeV. Uranium 238 : ${El} ≈ ${fg(ELT('238U'),0)} MeV.`,'L’uranium se désintègre seul, le fer jamais.','Arracher un nucléon coûte en moyenne le plus…'],
-  pari:{label:'Où coûte-t-il le plus ?',
+  text:[`Fer 56 : ${El} ≈ ${fg(ELT('56Fe'),0)} MeV. Uranium 238 : ${El} ≈ ${fg(ELT('238U'),0)} MeV.`,'L’uranium se désintègre seul, le fer jamais.','Pour séparer entièrement le noyau, l’énergie à fournir par nucléon est la plus grande…'],
+  pari:{label:'Pour quel noyau est-elle la plus grande ?',
     apres:{tex:[[tx`\dfrac{E_\ell}{A}`,'Eℓ / A']],html:`<p class="small">C’est l’[[energieliaisonnucleon|énergie de liaison par nucléon]] ${ElA}, en MeV/nucléon. Au bac, « le plus stable » se lit ainsi : ${ElA} la plus grande. Ce n’est pas la durée de vie du noyau.</p>`},
     ...VF([
-      ['au fer, malgré une énergie de liaison plus petite',true,`Oui : en moyenne, arracher un nucléon au fer coûte ${fg(ELT('56Fe'),0)} / 56 ≈ ${d2(ELA('56Fe'))} MeV, à l’uranium ${fg(ELT('238U'),0)} / 238 ≈ ${d2(ELA('238U'))} MeV.`],
+      ['au fer, malgré une énergie de liaison plus petite',true,`Oui : séparer tout le noyau demande, par nucléon, ${fg(ELT('56Fe'),0)} / 56 ≈ ${d2(ELA('56Fe'))} MeV pour le fer, ${fg(ELT('238U'),0)} / 238 ≈ ${d2(ELA('238U'))} MeV pour l’uranium.`],
       [`à l’uranium, sa ${El} est ${fr(ELT('238U')/ELT('56Fe'),1)} fois plus grande`,false,`Ta ${El} est grande parce qu’il y a 238 nucléons à séparer. Ramenée à un nucléon, elle est plus petite que celle du fer.`,'Combien de nucléons sépare-t-on dans chaque noyau ?'],
-      ['pareil, un nucléon est un nucléon',false,`Arracher un nucléon ne coûte pas la même énergie dans tous les noyaux : en divisant ${El} par <i>A</i>, on trouve ${d2(ELA('56Fe'))} contre ${d2(ELA('238U'))} MeV.`,`Divise chaque ${El} par son nombre de nucléons : les deux résultats sont-ils égaux ?`]])}},
+      ['pareil, un nucléon est un nucléon',false,`L’énergie à fournir par nucléon n’est pas la même dans tous les noyaux : en divisant ${El} par <i>A</i>, on trouve ${d2(ELA('56Fe'))} contre ${d2(ELA('238U'))} MeV.`,`Divise chaque ${El} par son nombre de nucléons : les deux résultats sont-ils égaux ?`]])}},
 {cle:'rn-po',beat:5,scene:'calcul',set:{ci:CI.rn,ok:0,ok2:0},sujet:'comparer par E_ℓ/A',
   text:['Sujet 2019, session normale, exercice II, partie 2, question 1 (0,5 pt), réécrit : au lieu de l’énergie par nucléon, on te donne l’énergie de liaison.',`Lequel de ${nh('222Rn')} et ${nh('218Po')} est le plus stable ?`],
   verifie:{...VF([
@@ -264,7 +264,7 @@ const STEPS=[
 
 /* ===== 6. le bilan d'une réaction ===== */
 {cle:'rappel',beat:6,scene:'calcul',set:{ci:CI.usr,ok:0,ok2:0},sujet:'E_ℓ et E_ℓ/A',
-  text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',{t:`${nh('235U')} (${El} ≈ ${fg(ELT('235U'),0)} MeV) ou ${nh('94Sr')} (${El} ≈ ${fg(ELT('94Sr'),0)} MeV) : lequel est le plus stable ?`,fort:true}],
+  text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',{t:`${nh('235U')} (${El} ≈ ${fg(ELT('235U'),1)} MeV) ou ${nh('94Sr')} (${El} ≈ ${fg(ELT('94Sr'),1)} MeV) : lequel est le plus stable ?`,fort:true}],
   verifie:{...VF([
     [`le strontium ${NU['94Sr'].A}`,true,`Oui : ${d2(ELA('94Sr'))} contre ${d2(ELA('235U'))} MeV/nucléon, le strontium tient mieux chaque nucléon.`],
     [`l’uranium ${NU['235U'].A}, sa ${El} est la plus grande`,false,`Tu as comparé les ${El} totales : l’uranium a 235 nucléons, le strontium 94. Par nucléon, le strontium gagne.`,'Les deux noyaux ont-ils le même nombre de nucléons ?'],
@@ -329,9 +329,9 @@ const STEPS=[
 {cle:'fission-bilan',beat:7,scene:'aston',set:{pts:1,curve:1,top:0,fu:0,fi:0,ff:0,fiU:1,lire:0},sujet:'le bilan d’une fission',
   text:[`Bilan de la fission, par les énergies de liaison lues sur la courbe : ${El} = <i>A</i> × ${ElA}.`],
   deriv:[
-    {tex:tx`E_\ell\left({}^{235}\mathrm U\right)\approx ${TG(ELT('235U'),1)}\ \mathrm{MeV}`,alt:`Eℓ(²³⁵U) ≈ ${fg(ELT('235U'),1)} MeV`,r:`${NU['235U'].A} × ${d2(ELA('235U'))} : l’énergie à fournir pour défaire le père.`},
-    {tex:tx`E_\ell\left({}^{94}\mathrm{Sr}\right)\approx ${TG(ELT('94Sr'),1)}\ \mathrm{MeV}`,alt:`Eℓ(⁹⁴Sr) ≈ ${fg(ELT('94Sr'),1)} MeV`,r:`${NU['94Sr'].A} × ${d2(ELA('94Sr'))}.`},
-    {tex:tx`E_\ell\left({}^{140}\mathrm{Xe}\right)\approx ${TG(ELT('140Xe'),1)}\ \mathrm{MeV}`,alt:`Eℓ(¹⁴⁰Xe) ≈ ${fg(ELT('140Xe'),1)} MeV`,r:`${NU['140Xe'].A} × ${d2(ELA('140Xe'))} : l’énergie qu’on récupère avec le strontium. Un neutron seul a ${El} = 0.`}],
+    {tex:tx`E_\ell\left({}^{235}\mathrm U\right)\approx ${TG(ELT('235U'),1)}\ \mathrm{MeV}`,alt:`Eℓ(²³⁵U) ≈ ${fg(ELT('235U'),1)} MeV`,r:`${NU['235U'].A} × ${fr(ELA('235U'),3)} : l’énergie à fournir pour défaire le père.`},
+    {tex:tx`E_\ell\left({}^{94}\mathrm{Sr}\right)\approx ${TG(ELT('94Sr'),1)}\ \mathrm{MeV}`,alt:`Eℓ(⁹⁴Sr) ≈ ${fg(ELT('94Sr'),1)} MeV`,r:`${NU['94Sr'].A} × ${fr(ELA('94Sr'),3)}.`},
+    {tex:tx`E_\ell\left({}^{140}\mathrm{Xe}\right)\approx ${TG(ELT('140Xe'),1)}\ \mathrm{MeV}`,alt:`Eℓ(¹⁴⁰Xe) ≈ ${fg(ELT('140Xe'),1)} MeV`,r:`${NU['140Xe'].A} × ${fr(ELA('140Xe'),3)} : l’énergie qu’on récupère avec le strontium. Un neutron seul a ${El} = 0.`}],
   pari:{label:'Énergie libérée ?',apres:{tex:[[tx`E_{\text{lib}}=|\Delta E|\approx ${TG(FL,1)}\ \mathrm{MeV}`,`Elib = |ΔE| ≈ ${fg(FL,1)} MeV`]],html:`<p class="small">Meitner et Frisch l’avaient estimée dès 1938 : environ ${MEITNER_MEV} MeV pour une seule cassure.</p>`},
     ...VF([
       [`${fg(FISSION.elF1,1)} + ${fg(FISSION.elF2,1)} − ${fg(FISSION.elP,1)} ≈ ${fg(FL,1)} MeV`,true,'Oui : on récupère celles des fils, moins ce qu’on fournit pour le père.'],
@@ -365,13 +365,13 @@ const STEPS=[
 {cle:'retour-de',beat:8,scene:'niveaux',set:NIV({jeu:'soleil',lvA:1,axe:1}),seq:[{p:{lvB:1},d:800}],sujet:'le bilan du Soleil',
   text:['Fais le bilan par les masses : la masse du noyau d’hélium et des 2 positons, moins celle des 4 protons.'],
   deriv:[{tex:tx`\Delta E=\left[m\left({}^{4}\mathrm{He}\right)+2\,m(\mathrm e)-4\,m(\mathrm p)\right]c^{2}`,alt:'ΔE = [m(⁴He) + 2 m(e) − 4 m(p)] c²',r:'Après moins avant.'}],
-  pari:{label:'ΔE ?',reveal:[{p:{de:1},d:1100}],apres:{html:`<p class="small">Environ ${pSol} % de la masse des 4 protons devient de l’énergie.</p>`},
+  pari:{label:'ΔE ?',reveal:[{p:{de:1},d:1100}],apres:{html:`<p class="small">Environ ${pSol} % de la masse des 4 protons devient de l’énergie. Les 2 positons s’annihilent ensuite avec 2 électrons : la masse de ces 4 particules, ${fr(2*PART_POSITONS*100,2)} % de cette masse, devient encore de l’énergie. Au total, environ ${fr(PART_TOTALE*100,1)} %, le chiffre d’Eddington.</p>`},
     ...VF([
       [`(${fg(MHE,5)} + 2 × ${fg(ME,5)} − 4 × ${fg(MP,5)}) × ${F9} ≈ ${fr(SOLEIL.de,1)} MeV`,true,'Oui : ΔE est négatif, de l’énergie est libérée.'],
       [`(${fg(MHE,5)} − 4 × ${fg(MP,5)}) × ${F9} ≈ ${fr(SOLEIL.deSans,1)} MeV`,false,`Tu as oublié les 2 positons émis : ils ont une masse. Avec eux, ΔE ≈ ${fr(SOLEIL.de,1)} MeV.`,'Que contient le côté droit de l’équation en plus de l’hélium ?'],
       [`(4 × ${fg(MP,5)} − ${fg(MHE,5)} − 2 × ${fg(ME,5)}) × ${F9} ≈ +${fr(-SOLEIL.de,1)} MeV`,false,'Tu as pris réactifs moins produits. ΔE = produits moins réactifs : négatif quand de l’énergie est libérée.','ΔE est-il « avant moins après » ou « après moins avant » ?']])}},
 {cle:'retour-duree',beat:8,scene:'soleil',set:{age:1,chim:1,grav:1,fus:0},
-  text:()=>[rappelCharbon(),`Dans le Soleil, ${pSol} % de la masse de l’hydrogène devient de l’énergie.`,`Pour tenir ${fr(AGE_SOLEIL/1e9,1)} milliards d’années, cette énergie est…`],
+  text:()=>[rappelCharbon(),`Dans le Soleil, d’après le bilan par les masses, ${pSol} % de la masse de l’hydrogène devient de l’énergie.`,`Pour tenir ${fr(AGE_SOLEIL/1e9,1)} milliards d’années, cette énergie est…`],
   pari:{reveal:[{p:{fus:1},d:1300}],
     apres:{tex:[[tx`E=${TG(PART_SOLEIL,4)}\times M\times c^{2}\approx ${TG(E_SOLEIL_J/1e45,1)}\times10^{45}\ \mathrm{J}`,`E = ${fg(PART_SOLEIL,4)} × M × c² ≈ ${fg(E_SOLEIL_J/1e45,1)} × 10⁴⁵ J`],
         [tx`\text{durée}=\dfrac{E}{L}\approx ${TG(DUREE_100/1e9,0)}\ \text{milliards d’années}`,`durée = E / L ≈ ${ent(DUREE_100/1e9)} milliards d’années`]],
@@ -447,7 +447,7 @@ const STEPS=[
     [`|(${fg(S22.mXe,6)} − ${fg(S22.mI,6)}) × ${fg(S22.u,1)}| ≈ ${fr(Math.abs(S22.sansBeta),3)} MeV`,false,`Tu as oublié la masse de la particule β<sup>−</sup> : avec elle, |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.`,'Les produits sont-ils le xénon seul ?'],
     [`|(${fg(S22.mXe,6)} + 5,4858 × 10<sup>−4</sup> − ${fg(S22.mI,6)}) × (3,00 × 10<sup>8</sup>)²| ≈ ${sciH(Math.abs(S22.kg),2)} MeV`,false,'Tu as pris des u pour des kilogrammes. Une masse en u se convertit avec 1 u = 931,5 MeV/<i>c</i>², pas avec <i>c</i>².','Que vaut 1 u en MeV ?']]),
     reveal:[{p:{ok:1},d:700}],
-    apres:{tex:[[tx`\begin{aligned}\Delta E&=\left[m(\mathrm{Xe})+m(\beta^{-})-m(\mathrm I)\right]c^{2}\\&\approx ${TG(S22.dE,3)}\ \mathrm{MeV}\end{aligned}`,`ΔE ≈ ${fg(S22.dE,3)} MeV`]],html:`<p class="small">Ta phrase de conclusion : ${dE} &lt; 0, la désintégration libère de l’énergie, ${Elib} = |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.</p>`}}},
+    apres:{tex:[[tx`\begin{aligned}\Delta E&=\left[m(\mathrm{Xe})+m(\beta^{-})-m(\mathrm I)\right]c^{2}\\&\approx ${TG(S22.dE,3)}\ \mathrm{MeV}\end{aligned}`,`ΔE ≈ ${fg(S22.dE,3)} MeV`]],html:`<p class="small">Ta phrase de conclusion : ${dE} &lt; 0, la désintégration libère de l’énergie, ${Elib} = |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.</p><p class="small">Les masses imprimées dans ce sujet sont en réalité celles des atomes, qui comptent déjà les électrons : la masse de la particule β⁻ y est déjà, d’où |${dE}| ≈ ${fr(Math.abs(S22.dENoyaux),2)} MeV avec les masses des noyaux. Le jour du bac, applique l’énoncé.</p>`}}},
 {cle:'bac-2b',beat:10,scene:'calcul',set:{ci:CI.sujet23,ok:0,ok2:0},sujet:'le bilan par les énergies de liaison',
   text:[`Bac PC 2023, session normale, exercice 2, partie 2, question 2-2 (0,5 pt) : l’énergie libérée ${Elib} = |${dE}| par la fusion d’un noyau de tritium et d’un noyau de deutérium, en MeV.`,`Prends les valeurs du sujet : ${El}(<sup>2</sup>H) = ${fg(S23.h2,3)} MeV est une donnée du sujet.`],
   verifie:{...VF([
@@ -456,18 +456,18 @@ const STEPS=[
     [`|${fg(S23.ela.h2,3)} + ${fg(S23.ela.h3,3)} − ${fg(S23.he/4,3)}| = ${fg(S23.parA,3)} MeV`,false,`Tu as additionné des ${ElA} : ce sont les ${El} qui s’additionnent, car les noyaux n’ont pas le même nombre de nucléons.`,`Additionne-t-on des ${El} ou des ${ElA} ?`]]),
     reveal:[{p:{ok:1},d:700}],
     apres:{tex:[[tx`E_{\text{lib}}=|\Delta E|=\left|E_\ell({}^{2}\mathrm H)+E_\ell({}^{3}\mathrm H)-E_\ell({}^{4}\mathrm{He})\right|=${TG(S23.lib,3)}\ \mathrm{MeV}`,`Elib = |Eℓ(²H) + Eℓ(³H) − Eℓ(⁴He)| = ${fg(S23.lib,3)} MeV`]],
-      html:`<p class="small">Dans le même sujet, question 2-1 a- (0,25 pt) : « l’énergie à fournir pour dissocier le tritium est ${fg(S23.h3,3)} MeV » est vraie, c’est ${El}. Question 2-1 b- (0,25 pt) : ${ElA} vaut ${fg(S23.ela.h3,3)} MeV pour le tritium contre ${fg(S23.ela.h2,3)} pour le deutérium : le tritium est plus stable.</p>`}}},
+      html:`<p class="small">Dans le même sujet, question 2-1 a- (0,25 pt) : « l’énergie à fournir pour dissocier le tritium est ${fg(S23.h3,3)} MeV » est vraie, c’est ${El}. Question 2-1 b- (0,25 pt) : ${ElA} vaut ${fg(S23.ela.h3,3)} MeV pour le tritium contre ${fg(S23.ela.h2,3)} pour le deutérium : le tritium est plus stable.</p><p class="small">Les données du sujet donnent ${fr(S23.lib,1)} MeV ; avec les masses réelles, on trouve ${fr(Math.abs(DE_DT_X),1)} MeV. Au bac, prends les valeurs de l’énoncé.</p>`}}},
 {cle:'bac-erreur',beat:10,scene:'quiz',set:{qi:2,rv:0},sujet:'ne pas additionner des E_ℓ/A',
   text:[`Bac PC 2019, session normale, exercice II, partie 2, question 3 (0,5 pt), un QCM : ${nh('222Rn')} → ${nh('218Po')} + ${nh('4He')}, avec ${ElA} = ${fg(S19.rn,2)} ; ${fg(S19.po,2)} ; ${fg(S19.he,2)} MeV/nucléon.`,`Une copie coche ${Elib} = ${fg(S19.faux1,2)} MeV. Quelle est son erreur ?`],
   verifie:{...VF([
-    [`elle a calculé ${fg(S19.po,2)} + ${fg(S19.he,2)} − ${fg(S19.rn,2)}, des ${ElA} additionnées`,true,`Oui : il faut <i>A</i> × ${ElA}, d’où ${fg(S19.lib,2)} MeV. L’autre case, ${fg(S19.faux2,1)} MeV, est la somme des trois ${El}.`],
+    [`elle a calculé ${fg(S19.po,2)} + ${fg(S19.he,2)} − ${fg(S19.rn,2)}, des ${ElA} additionnées`,true,`Oui : il faut <i>A</i> × ${ElA}, d’où ${fg(S19.lib,2)} MeV. Une autre case, ${fg(S19.faux2,1)} MeV, est la somme des trois ${El}.`],
     [`elle a calculé 218 × ${fg(S19.po,2)} − 222 × ${fg(S19.rn,2)}, et oublié α`,false,`Ce calcul donne ${fr(Math.abs(S19.elPo-S19.elRn),2)} MeV, pas ${fg(S19.faux1,2)}. Cherche le calcul qui donne ${fg(S19.faux1,2)}.`,`Que donne ${fg(S19.po,2)} + ${fg(S19.he,2)} − ${fg(S19.rn,2)} ?`],
-    [`elle a calculé ${fg(S19.elPo,2)} + ${fg(S19.elHe,2)} + ${fg(S19.elRn,2)}, la somme des ${El}`,false,`Ce calcul donne ${fg(S19.faux2,1)} MeV, l’autre case du QCM, pas ${fg(S19.faux1,2)}. Cherche avec quels nombres la copie a calculé ${fg(S19.faux1,2)}.`,`Que donne ${fg(S19.po,2)} + ${fg(S19.he,2)} − ${fg(S19.rn,2)} ?`]]),
+    [`elle a calculé ${fg(S19.elPo,2)} + ${fg(S19.elHe,2)} + ${fg(S19.elRn,2)}, la somme des ${El}`,false,`Ce calcul donne ${fg(S19.faux2,1)} MeV, une autre case du QCM, pas ${fg(S19.faux1,2)}. Cherche avec quels nombres la copie a calculé ${fg(S19.faux1,2)}.`,`Que donne ${fg(S19.po,2)} + ${fg(S19.he,2)} − ${fg(S19.rn,2)} ?`]]),
     reveal:[{p:{rv:1},d:1200}]}},
 
 /* ===== 11. pour finir ===== */
 {cle:'q1',beat:11,scene:'quiz',set:{qi:3,rv:0},sujet:'la masse ne se conserve pas',
-  text:['Bac PC 2023, session normale, exercice 2, partie 1, question 1-1 (0,5 pt), un QCM. Laquelle de ces affirmations est juste ?'],
+  text:['Bac PC 2023, session normale, exercice 2, partie 1, question 1-1 (0,5 pt), un QCM, extrait et réécrit : deux des cinq affirmations du sujet, et une réponse « aucune des deux » qui n’y figure pas. Laquelle de ces affirmations est juste ?'],
   verifie:{fixe:false,...VF([
     ['Lors d’une réaction de fission nucléaire, de la masse est convertie en énergie',true,'Oui : la masse qui disparaît devient de l’énergie, c’est le principe du bilan.'],
     ['La masse d’un noyau atomique est égale à la somme des masses de ses nucléons',false,'Tu as supposé que la masse se conserve. Un noyau pèse moins que ses nucléons séparés : Δ<i>m</i> > 0.','Le noyau pèse-t-il plus, autant ou moins que ses nucléons séparés ?'],
@@ -507,7 +507,7 @@ STEPS.forEach(st=>{
 /* ---------- les mots ---------- */
 const mots={
   soddy:{t:'lois de conservation',d:'Dans toute réaction nucléaire, le nombre total de nucléons (<i>A</i>) et la charge totale (<i>Z</i>) sont les mêmes avant et après. On les appelle aussi lois de Soddy.'},
-  energiemasse:{t:'énergie de masse',d:`<i>E</i> = <i>mc</i>² : l’énergie qu’un système possède du seul fait de sa masse <i>m</i>, au repos. <i>c</i> = ${cS} m·s<sup>−1</sup> est la célérité de la lumière.`},
+  energiemasse:{t:'énergie de masse',d:`<i>E</i> = <i>mc</i>² : l’énergie qu’un système possède du seul fait de sa masse <i>m</i>, au repos. <i>c</i> = ${cS} m·s<sup>−1</sup> est la célérité de la lumière dans le vide.`},
   uma:{t:'unité de masse atomique',d:`Le u : 1/12 de la masse d’un atome de carbone 12. 1 u = ${fg(U_KG*1e27,5)} × 10<sup>−27</sup> kg, de l’ordre de la masse d’un nucléon. 1 u correspond à ${F9} MeV/<i>c</i>².`},
   mev:{t:'MeV',d:`Le méga-électronvolt : 1 MeV = 10<sup>6</sup> eV, et 1 eV = ${evJ} × 10<sup>−19</sup> J, donc 1 MeV = ${mevJ} × 10<sup>−13</sup> J. C’est l’unité commode pour l’énergie des noyaux.`},
   massenoyau:{t:'masse du noyau',d:'Un atome compte aussi ses <i>Z</i> électrons : sa masse est plus grande que celle de son noyau. Dans un énoncé, prends les masses telles qu’elles sont nommées.'},

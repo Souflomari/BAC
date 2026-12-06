@@ -20,8 +20,8 @@ const EFE = Math.round(ELT("56Fe"));
 const CAS = [
   { id: "einstein", t: "Une masse est une énergie", s: "la relation d’équivalence masse-énergie", l: ["*E* = *mc*^{2}", `*c* = ${sciF(C, 3)} m·s^{−1}`], f: "", r1: "Δ*m* = Δ*E* / *c*^{2}", r2: "" },
   { id: "gramme1", t: "Un gramme de matière", s: "son énergie de masse", l: ["*m* = 1 g = 10^{−3} kg", `*c* = ${sciF(C, 3)} m·s^{−1}`], f: "*E* = *mc*^{2}", r1: `*E* ≈ ${sciF(E_1G, 0)} J`, r2: "" },
-  { id: "mev", t: "Le méga-électronvolt", s: "l’unité d’énergie des noyaux", l: [`1 eV = ${fg(EV_J * 1e19, 5)} × 10^{−19} J`], f: "1 MeV = 10^{6} eV", r1: `1 MeV = ${fg(MEV_J * 1e13, 5)} × 10^{−13} J`, r2: "" },
-  { id: "unite", t: "L’unité de masse atomique", s: "1 u en kilogrammes, en joules, puis en MeV", l: [`1 u = ${fg(U_KG * 1e27, 5)} × 10^{−27} kg`, `1 MeV = ${fg(MEV_J * 1e13, 5)} × 10^{−13} J`], f: "*E* = 1 u × *c*^{2}", r1: `1 u ↔ ${fg(F931, 1)} MeV/*c*^{2}`, r2: "" },
+  { id: "mev", t: "Le méga-électronvolt", s: "l’unité d’énergie des noyaux", l: [`1 eV = ${fg(EV_J * 1e19, 3)} × 10^{−19} J`], f: "1 MeV = 10^{6} eV", r1: `1 MeV = ${fg(MEV_J * 1e13, 3)} × 10^{−13} J`, r2: "" },
+  { id: "unite", t: "L’unité de masse atomique", s: "1 u en kilogrammes, en joules, puis en MeV", l: [`1 u = ${fg(U_KG * 1e27, 5)} × 10^{−27} kg`, `1 MeV = ${fg(MEV_J * 1e13, 3)} × 10^{−13} J`], f: "*E* = 1 u × *c*^{2}", r1: `1 u ↔ ${fg(F931, 1)} MeV/*c*^{2}`, r2: "" },
   { id: "dm", t: "Le défaut de masse de l’hélium 4", s: "les masses de noyaux, en u (arrondies comme dans un énoncé)",
     l: [`*m*_{p} = ${fg(MP, 5)} u`, `*m*_{n} = ${fg(MN, 5)} u`, `*m*(^{4}He) = ${fg(MHE, 5)} u`], f: "Δ*m* = 2 *m*_{p} + 2 *m*_{n} − *m*(^{4}He)",
     r1: `Δ*m* ≈ ${fg(DM_HE, 5)} u`, r2: "" },
@@ -31,7 +31,7 @@ const CAS = [
     l: [`^{222}Rn : *E*_{ℓ} ≈ ${fg(S19.elRn, 1)} MeV`, `^{218}Po : *E*_{ℓ} ≈ ${fg(S19.elPo, 1)} MeV`], f: "",
     r1: `^{222}Rn : *E*_{ℓ}/*A* = ${fg(S19.rn, 2)} MeV/nucléon`, r2: `^{218}Po : *E*_{ℓ}/*A* = ${fg(S19.po, 2)} MeV/nucléon` },
   { id: "usr", t: "Un noyau lourd contre un noyau moyen", s: "énergies de liaison de l’AME2020",
-    l: [`^{235}U : *E*_{ℓ} ≈ ${fg(ELT("235U"), 0)} MeV`, `^{94}Sr : *E*_{ℓ} ≈ ${fg(ELT("94Sr"), 0)} MeV`], f: "",
+    l: [`^{235}U : *E*_{ℓ} ≈ ${fg(ELT("235U"), 1)} MeV`, `^{94}Sr : *E*_{ℓ} ≈ ${fg(ELT("94Sr"), 1)} MeV`], f: "",
     r1: `^{235}U : ${fg(ELA("235U"), 2)} MeV/nucléon`, r2: `^{94}Sr : ${fg(ELA("94Sr"), 2)} MeV/nucléon` },
   { id: "bilan", t: "Le bilan de ^{2}H + ^{3}H → ^{4}He + n", s: "les masses de noyaux, en u",
     l: [`*m*(^{2}H) = ${fg(MD, 5)} u`, `*m*(^{3}H) = ${fg(MT, 5)} u`, `*m*(^{4}He) = ${fg(MHE, 5)} u`, `*m*(n) = ${fg(MN, 5)} u`], f: "Δ*E* = [Σ*m*(produits) − Σ*m*(réactifs)] *c*^{2}",
@@ -136,7 +136,7 @@ scene("aston", {
     this.ff = E("g", {}, g);
     E("circle", { cx: gx, cy: gy, r: 10, class: "k-a nofill", "stroke-width": 3, "stroke-dasharray": "4 4" }, this.ff);
     E("line", { x1: fe.x + 14, y1: fe.y - 6, x2: gx - 14, y2: gy - 14, class: "k-a", "stroke-width": 3.5, "marker-end": "url(#nxarwA)" }, this.ff);
-    fx(this.ff, gx, gy - 30, `A = 112 : ${fg(-ELA(POINT_FANTOME), 2)} MeV/nucléon`, "nx-a s-ink", "middle");
+    fx(this.ff, gx, gy - 30, `A = 112 : *E*_{ℓ}/*A* = ${fg(ELA(POINT_FANTOME), 2)} MeV/nucléon`, "nx-a s-ink", "middle");
     // le curseur : le noyau désigné
     this.cur = E("g", {}, g);
     this.curC = E("circle", { r: 13, class: "k-a nofill", "stroke-width": 4 }, this.cur);
