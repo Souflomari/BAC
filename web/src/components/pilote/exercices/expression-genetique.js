@@ -133,7 +133,7 @@ export const EXERCICES = [
     titre: "Ce brin, je le complémente ou non ?",
     niveau: 1,
     capacites: CAP("2.2.1", "2.2.2"),
-    erreurs: ["complémenter le brin non transcrit", "recopier le brin transcrit en changeant T en U", "transcrire un ARNm", "prendre l’ADN pour l’ARNm", "écrire l’ARNm à l’envers"],
+    erreurs: ["complémenter le brin non transcrit", "recopier le brin transcrit en changeant T en U", "transcrire un ARNm", "prendre l’ADN pour l’ARNm", "écrire l’ARNm à l’envers", "garder T dans l’ARNm"],
     gen(h) {
       const s = triplets(h, 3).join("");
       const cas = h.pick([
@@ -184,7 +184,7 @@ export const EXERCICES = [
     titre: "L’ADN et l’ARNm : ce qui change",
     niveau: 1,
     capacites: CAP("2.2.1"),
-    erreurs: ["mettre T dans l’ARN", "ARNm à deux brins", "confondre ribose et désoxyribose", "confondre nucléotide et codon"],
+    erreurs: ["mettre T dans l’ARN", "ARNm à deux brins", "confondre ribose et désoxyribose", "confondre nucléotide et codon", "l’ADN quitte le noyau", "confondre ARN et protéine"],
     gen(h) {
       const vrais = [
         "L’ARNm contient du ribose ; l’ADN, du désoxyribose.",
@@ -400,7 +400,7 @@ export const EXERCICES = [
     titre: "Le type d’une mutation et son effet",
     niveau: 2,
     capacites: CAP("2.1.9"),
-    erreurs: ["toute mutation change la protéine", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "confondre délétion et insertion", "numéroter les nucléotides au lieu des triplets"],
+    erreurs: ["toute mutation change la protéine", "croire la protéine inchangée", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "confondre délétion et insertion", "confondre substitution et délétion", "confondre substitution et insertion", "numéroter les nucléotides au lieu des triplets"],
     gen(h) {
       const genre = h.pick(["silencieuse", "faux-sens", "non-sens", "délétion", "insertion"]);
       let s, m, j, p;
@@ -460,9 +460,10 @@ export const EXERCICES = [
       };
       const errDe = (k) => {
         if (decaleG && sub3.includes(k)) return "ne pas voir le décalage du cadre de lecture";
-        if (k === "silencieuse") return "toute mutation change la protéine";
+        if (k === "silencieuse") return "croire la protéine inchangée";
         if (k === "faux-sens" || k === "non-sens") return genre === "silencieuse" ? "toute mutation change la protéine" : "confondre faux-sens et non-sens";
-        return decaleG ? "confondre délétion et insertion" : "ne pas voir le décalage du cadre de lecture";
+        if (decaleG) return "confondre délétion et insertion";
+        return k === "délétion" ? "confondre substitution et délétion" : "confondre substitution et insertion";
       };
       const opts = h.melange(Object.keys(libel).map((k) => (k === genre ? { t: libel[k], ok: true } : { t: libel[k], fb: fbDe(k), erreur: errDe(k) })));
       const codons = [...codonsDe(toARN(s)), ...codonsDe(toARN(m))];
@@ -560,7 +561,7 @@ export const EXERCICES = [
     titre: "Un exercice complet, au format 2026",
     niveau: 3,
     capacites: CAP("2.1.8", "2.1.9", "2.2.2"),
-    erreurs: ["lire le mauvais brin", "lire après le codon stop", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "réciter le cours sans le document", "inverser cause et effet", "confondre allèle et code", "mal numéroter les triplets", "confondre délétion et insertion", "confondre substitution et délétion", "confondre substitution et insertion"],
+    erreurs: ["lire le mauvais brin", "lire après le codon stop", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "réciter le cours sans le document", "inverser cause et effet", "confondre allèle et code", "mal numéroter les triplets", "confondre délétion et insertion", "confondre substitution et délétion", "confondre substitution et insertion", "compter le codon stop comme un acide aminé"],
     gen(h) {
       const genre = h.pick(["non-sens", "faux-sens", "délétion", "insertion"]);
       const brin = h.pick(["non transcrit", "transcrit"]);
@@ -609,6 +610,9 @@ export const EXERCICES = [
       const fbNum = "Recompte les triplets depuis le premier montré.";
       const fbSub = "Une substitution garde le même nombre de nucléotides et ne touche qu’un triplet ; ici tout le cadre de lecture se décale.";
       const motif = h.pick(["A", "B"]);
+      /* le numéro juste n'est ni toujours le plus petit ni toujours le plus grand : chaque leurre numéroté se décale d'un triplet, vers l'avant ou vers l'arrière (j ≥ 2, donc j − 1 existe) */
+      const o1 = j + h.pick([-1, 1]),
+        o2 = j + h.pick([-1, 1]);
       const Tg = genre === "délétion" ? "Délétion" : "Insertion",
         T2 = genre === "délétion" ? "Insertion" : "Délétion";
       const dec = (T, n) => `${T} au triplet ${n} : décalage du cadre de lecture`;
@@ -622,30 +626,30 @@ export const EXERCICES = [
             motif === "A"
               ? [
                   { t: labelOk, ok: true },
-                  { t: dec(Tg, j + 1), fb: fbNum, erreur: "mal numéroter les triplets" },
-                  { t: dec(T2, j + 1), fb: `${fbType} ${fbNum}`, erreur: "confondre délétion et insertion" },
+                  { t: dec(Tg, o1), fb: fbNum, erreur: "mal numéroter les triplets" },
+                  { t: dec(T2, o2), fb: `${fbType} ${fbNum}`, erreur: "confondre délétion et insertion" },
                   { t: sb(j, "faux-sens"), fb: fbSub, erreur: "ne pas voir le décalage du cadre de lecture" },
                 ]
               : [
                   { t: labelOk, ok: true },
                   { t: dec(T2, j), fb: fbType, erreur: "confondre délétion et insertion" },
-                  { t: dec(T2, j + 1), fb: `${fbType} ${fbNum}`, erreur: "confondre délétion et insertion" },
-                  { t: sb(j + 1, "faux-sens"), fb: `${fbSub} ${fbNum}`, erreur: "ne pas voir le décalage du cadre de lecture" },
+                  { t: dec(T2, o2), fb: `${fbType} ${fbNum}`, erreur: "confondre délétion et insertion" },
+                  { t: sb(o1, "faux-sens"), fb: `${fbSub} ${fbNum}`, erreur: "ne pas voir le décalage du cadre de lecture" },
                 ],
           )
         : h.melange(
             motif === "A"
               ? [
                   { t: labelOk, ok: true },
-                  { t: sb(j + 1, eff), fb: fbNum, erreur: "mal numéroter les triplets" },
-                  { t: sb(j + 1, eff2), fb: `${fbEff} ${fbNum}`, erreur: "confondre faux-sens et non-sens" },
+                  { t: sb(o1, eff), fb: fbNum, erreur: "mal numéroter les triplets" },
+                  { t: sb(o2, eff2), fb: `${fbEff} ${fbNum}`, erreur: "confondre faux-sens et non-sens" },
                   { t: dec("Délétion", j), fb: "Les deux allèles ont le même nombre de nucléotides : rien n’est supprimé, un nucléotide est remplacé.", erreur: "confondre substitution et délétion" },
                 ]
               : [
                   { t: labelOk, ok: true },
                   { t: sb(j, eff2), fb: fbEff, erreur: "confondre faux-sens et non-sens" },
-                  { t: sb(j + 1, eff2), fb: `${fbEff} ${fbNum}`, erreur: "confondre faux-sens et non-sens" },
-                  { t: dec("Insertion", j + 1), fb: "Les deux allèles ont le même nombre de nucléotides : rien n’est ajouté, un nucléotide est remplacé.", erreur: "confondre substitution et insertion" },
+                  { t: sb(o1, eff2), fb: `${fbEff} ${fbNum}`, erreur: "confondre faux-sens et non-sens" },
+                  { t: dec("Insertion", o2), fb: "Les deux allèles ont le même nombre de nucléotides : rien n’est ajouté, un nucléotide est remplacé.", erreur: "confondre substitution et insertion" },
                 ],
           );
       /* trois justifications de même forme et de même longueur ; chaque leurre a sa propre erreur */
@@ -692,7 +696,7 @@ export const EXERCICES = [
           { t: `ARNm de la personne saine : 5′-${groupe(RN)}-3′ ; chaîne : ${ch(cN)}.`, r: brin === "transcrit" ? "ARNm complémentaire du brin transcrit, U en face de A. (0,5 pt)" : "Même séquence que le brin non transcrit, U à la place de T. (0,5 pt)" },
           { t: `ARNm de la personne malade : 5′-${groupe(RM)}-3′ ; chaîne : ${ch(cM.aa)}${cM.stop ? ", puis arrêt (codon stop)" : ""}.`, r: "(0,5 pt)" },
           { t: ligneMut, r: "(0,25 pt)" },
-          { t: ligneConcl, r: "(0,25 pt) Barème indicatif, sur le modèle du sujet 2026 : 0,5 + 0,5 + 0,25 + 0,25 = 1,5." },
+          { t: ligneConcl, r: "(0,25 pt) Barème du sujet 2026 : 0,5 + 0,5 + 0,5 (explication) ; ici l’explication est découpée, à titre indicatif, en 0,25 (mutation) + 0,25 (conséquence)." },
         ],
       };
     },
