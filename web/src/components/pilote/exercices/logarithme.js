@@ -871,7 +871,7 @@ export const EXERCICES = [
         const rep = k * Math.log(2) + y0;
         const opts = h.melange([
           { t: `$F(x) = ${kStr}\\ln(${r} - x)$`, ok: true },
-          { t: `$F(x) = ${kStr}\\ln(x - ${r})$`, fb: `Sur $]-\\infty, ${r}[$, on a $x - ${r} < 0$ : $\\ln(x - ${r})$ n’existe pas. Une primitive de $u'/u$ est $\\ln|u| = \\ln(${r} - x)$.`, erreur: "oublier la valeur absolue sur ln|u|" },
+          { t: `$F(x) = ${kStr}\\ln(x - ${r})$`, fb: `Sur $]{-\\infty}, ${r}[$, on a $x - ${r} < 0$ : $\\ln(x - ${r})$ n’existe pas. Une primitive de $u'/u$ est $\\ln|u| = \\ln(${r} - x)$.`, erreur: "oublier la valeur absolue sur ln|u|" },
           { t: `$F(x) = -${kStr}\\ln(${r} - x)$`, fb: `La dérivée de $\\ln(${r} - x)$ est $\\frac{-1}{${r} - x} = \\frac{1}{x - ${r}}$, déjà avec le bon signe : pas de signe moins devant.`, erreur: "erreur de signe sur la dérivée de r − x" },
           { t: `$F(x) = \\dfrac{-${k}}{(x - ${r})^2}$`, fb: "C’est la dérivée de $f$, pas une primitive.", erreur: "confondre dérivée et primitive" },
         ]);

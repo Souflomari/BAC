@@ -896,7 +896,7 @@ export const EXERCICES = [
           correction: [
             { tex: `(${xa})e^{x} = xe^{x} + ${a === 1 ? "" : a}e^{x} \\longrightarrow 0`, r: "Quand $x \\to -\\infty$ : $xe^{x} \\to 0$ et $e^{x} \\to 0$." },
             { tex: `f'(x) = e^{x} + (${xa})e^{x} = (x + ${a + 1})e^{x}`, r: "Dérivée d’un produit." },
-            { tex: `f'(x) \\ \\text{a le signe de}\\ x + ${a + 1} \\quad (e^{x} > 0)`, r: `$f$ décroît sur $]-\\infty,${xm}]$ puis croît : son minimum est $f(${xm}) = -e^{${xm}}$.` },
+            { tex: `f'(x) \\ \\text{a le signe de}\\ x + ${a + 1} \\quad (e^{x} > 0)`, r: `$f$ décroît sur $]{-\\infty},${xm}]$ puis croît : son minimum est $f(${xm}) = -e^{${xm}}$.` },
             { tex: "\\lim_{x \\to -\\infty} f(x) = 0", r: "La droite $y = 0$ est asymptote en $-\\infty$." },
           ],
         };
@@ -929,7 +929,7 @@ export const EXERCICES = [
         correction: [
           { tex: `f(x) - (${fb}) = -e^{x} \\longrightarrow 0`, r: `Quand $x \\to -\\infty$, la droite $y = ${fb}$ est asymptote oblique.` },
           { tex: "f'(x) = 1 - e^{x}", r: "$f'(x) > 0$ équivaut à $e^{x} < 1$, soit $x < 0$." },
-          { tex: `f(0) = ${b} - 1 = ${b - 1}`, r: "$f$ croît sur $]-\\infty,0]$ puis décroît : son maximum est $f(0)$." },
+          { tex: `f(0) = ${b} - 1 = ${b - 1}`, r: "$f$ croît sur $]{-\\infty},0]$ puis décroît : son maximum est $f(0)$." },
           { tex: "\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to +\\infty} x\\left(1 - \\dfrac{e^{x}}{x}\\right) = -\\infty", r: "$\\frac{e^{x}}{x} \\to +\\infty$." },
         ],
       };

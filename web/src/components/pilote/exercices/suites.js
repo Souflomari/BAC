@@ -255,7 +255,7 @@ export const EXERCICES = [
           ]
         : [
             { t: "croissante : $f$ est croissante, donc $u_{n+1} - u_n$ est positif là où vivent les $u_n$", fb: "Tu as lu le sens de la suite sur celui de $f$. Le sens de $f$ ne dit pas celui de la suite : on étudie $u_{n+1} - u_n$.", erreur: "f croissante donc suite croissante" },
-            { t: `croissante : $f(x) - x > 0$ sur $]-\\infty\\,;\\,${l}[$, donc $u_{n+1} - u_n$ est positif là où vivent les $u_n$`, fb: `Tu as lu le signe de $f(x) - x$ sur $]-\\infty\\,;\\,${l}[$, pas là où vivent les $u_n$ (ils sont au-dessus de $${l}$).`, erreur: "signe de f(x) − x lu sur le mauvais intervalle" },
+            { t: `croissante : $f(x) - x > 0$ sur $]{-\\infty}\\,;\\,${l}[$, donc $u_{n+1} - u_n$ est positif là où vivent les $u_n$`, fb: `Tu as lu le signe de $f(x) - x$ sur $]{-\\infty}\\,;\\,${l}[$, pas là où vivent les $u_n$ (ils sont au-dessus de $${l}$).`, erreur: "signe de f(x) − x lu sur le mauvais intervalle" },
           ];
       return {
         enonce: `<p>Soit $f(x) = ${lin(a, "x", b)}$, croissante sur $\\mathbb{R}$, et la suite définie par $u_0 = ${u0}$ et $u_{n+1} = f(u_n)$. Le point fixe de $f$ est $\\ell = ${l}$, et tous les $u_n$ restent ${sous ? "au-dessous" : "au-dessus"} de $${l}$.</p>`,

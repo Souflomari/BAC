@@ -90,6 +90,12 @@ bas. On ne règle jamais cela en redonnant la valeur dans une question suivante 
 toutes les questions d'un exercice sont à l'écran ensemble, la réponse se lirait avant sa question. Et dans
 une correction, un même nombre s'arrondit une seule fois : |ΔE| reprend la valeur écrite pour ΔE.
 
+Une formule détachée tient dans le panneau à 390 px. Le lecteur commun la réduit un peu si elle dépasse,
+jamais sous la taille du texte ; au-delà, `pilotes-parcours` la refuse (« formule plus large que le panneau »).
+On la coupe alors à un signe : une rangée de plus dans `tex`, ou un `\begin{aligned}` dans une ligne de calcul
+(`deriv`), sans changer un nombre. Dans un intervalle, le moins de −∞ est un signe : `\left]-\infty` ou
+`]{-\infty}`, jamais `]-\infty` (KaTeX le compose comme une soustraction et coupe la ligne à cet endroit).
+
 ## 6. Rendre
 
 Un seul commit sur ta branche, message en français. Un rapport court : pour chaque point demandé,
