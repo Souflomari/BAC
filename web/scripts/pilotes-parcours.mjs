@@ -234,7 +234,7 @@ for (const nom of PILOTES) {
           const boite = body.getBoundingClientRect();
           let droite = -Infinity, gauche = Infinity;
           k.querySelectorAll(".katex-html .base").forEach((b) => { const r = b.getBoundingClientRect(); if (r.width < 1) return; droite = Math.max(droite, r.right); gauche = Math.min(gauche, r.left); });
-          return droite > boite.right + 1 || gauche < boite.left - 1 ? [(k.querySelector("annotation")?.textContent || k.textContent).slice(0, 60)] : [];
+          return droite > boite.right + 1 || gauche < boite.left - 1 ? [`${(k.querySelector("annotation")?.textContent || k.textContent).slice(0, 60)} — ${Math.round((100 * (droite - gauche)) / boite.width)} % de la largeur`] : [];
         }),
       };
     });
