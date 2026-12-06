@@ -61,10 +61,10 @@ export default {
     // borne, sens renversé, conditions ajoutées, sens gardé /négatif
     "exp-inequation": ["i", "ln.croissance-renversee", "exp.conditions-ajoutees", "ineq.sens-diviser-negatif"],
     // poser t oublié, e^{2x}=2eˣ, garder t<0, revenir à x oublié, exp au lieu de ln
-    "exp-trinome": { "oublier de poser t = eˣ": "-", "e^{2x} = 2eˣ": "exp.exposant-facteur", "garder t < 0": "exp.t-negatif", "oublier de revenir de t à x": "exp.retour-t-x" },
+    "exp-trinome": { "oublier de poser t = eˣ": "-", "e^{2x} = 2eˣ": "exp.exposant-facteur", "garder t < 0": "exp.t-negatif", "oublier de revenir de t à x": "exp.retour-t-x", "exp au lieu de ln": "exp.reciproque-confondue" },
     "exp-trinome-ineq": ["exp.retour-t-x", "-"],
     // eˣ−k>0 partout, eˣ−k signe de x−k, eˣ−1>0 partout, produit mal lu, comptées deux fois, toujours positif, facteur inversé, eˣ facteur nul
-    "exp-signe": ["exp.positivite-etendue", "-", "exp.positivite-etendue", "i", "i", "exp.positivite-etendue", "i", "-"],
+    "exp-signe": { "eˣ − k > 0 partout": "exp.positivite-etendue", "eˣ − k a le signe de x − k": "-", "eˣ − 1 > 0 partout": "exp.positivite-etendue", "signe d’un produit mal lu": "i", "valeurs comptées deux fois": "i", "« toujours positif car eˣ > 0 »": "exp.positivite-etendue", "signe du facteur inversé": "i", "eˣ pris pour un facteur nul": "-" },
     // (e^u)′=e^u, (eˣ)′=xe^{x−1}, signe u′v−uv′, quotient terme à terme, produit des dérivées
     "exp-derivee": { "(e^u)′ = e^u": "deriv.u-prime-oublie", "(eˣ)′ = x e^{x−1}": "exp.derivee-regle-puissance", "erreur de signe dans u′v − uv′": "i", "quotient dérivé terme à terme": "deriv.terme-a-terme", "f(0) donné au lieu de f′(0)": "i", "produit dérivé comme un produit des dérivées": "deriv.terme-a-terme", "uv′ oublié": "i" },
     // lim −∞ = −∞, e^{−x} lu eˣ, 0/0→∞, 0/0→0, lim −∞ = 1, croissances envers, ∞/∞=1

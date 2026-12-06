@@ -306,7 +306,7 @@ export const EXERCICES = [
     titre: "Une équation à deux exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["garder t < 0 (ln d’un négatif)", "e^{2x} = 2eˣ", "oublier de revenir de t à x"],
+    erreurs: ["garder t < 0 (ln d’un négatif)", "e^{2x} = 2eˣ", "oublier de revenir de t à x", "exp au lieu de ln"],
     gen(h) {
       const pool = [-4, -3, -2, -1, 1, 2, 3, 4, 5];
       let r1, r2;
@@ -314,7 +314,7 @@ export const EXERCICES = [
         r1 = h.pick(pool);
         r2 = h.pick(pool);
         if (r1 > r2) [r1, r2] = [r2, r1];
-      } while (r1 === r2 || r1 > -1 || r2 < 1);
+      } while (r1 === r2 || r2 < 1);
       const beta = -(r1 + r2),
         gamma = r1 * r2,
         pos = [r1, r2].filter((r) => r > 0);
@@ -326,6 +326,19 @@ export const EXERCICES = [
       const bonne = S(pos.map(L));
       const enT = S([r1, r2]);
       const neg = S([`\\ln(${r1})`, L(r2)]);
+      // deux racines > 0 : le leurre « exp au lieu de ln » a deux éléments, comme la bonne réponse ;
+      // une racine négative : le leurre « resté en t » n'en garde qu'un, comme la bonne réponse
+      const retourT = "Il faut revenir à $x$ : $e^{x} = t$ équivaut à $x = \\ln t$.";
+      const leurres =
+        pos.length === 2
+          ? [
+              { t: `$S = ${enT}$`, fb: `Tu as donné les racines en $t$. ${retourT}`, erreur: "oublier de revenir de t à x" },
+              { t: `$S = ${S([ep(r1), ep(r2)])}$`, fb: "Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{x} = t$ équivaut à $x = \\ln t$.", erreur: "exp au lieu de ln" },
+            ]
+          : [
+              { t: `$S = ${S([r2])}$`, fb: `Tu as rejeté $t = ${r1}$ mais gardé $t = ${r2}$ sans revenir à $x$. ${retourT}`, erreur: "oublier de revenir de t à x" },
+              { t: `$S = ${neg}$`, fb: `Tu as gardé $t = ${r1}$. Mais $t = e^{x} > 0$, et $\\ln(${r1})$ n’existe pas.`, erreur: "garder t < 0" },
+            ];
       return {
         enonce: `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$, en posant $t = e^{x}$.</p>`,
         questions: [
@@ -343,17 +356,13 @@ export const EXERCICES = [
             q: "Combien de solutions réelles a l’équation en $x$ ?",
             reponse: pos.length,
             tol: { abs: 0.01 },
-            indice: "Chaque racine $t$ strictement positive donne une valeur de $x$. Que devient une racine négative ?",
+            indice: "Chaque racine $t$ strictement positive donne une valeur de $x$. Que donne $e^{x} = t$ quand $t \\le 0$ ?",
             pieges: [{ v: 2, fb: "Tu as gardé les deux racines. Mais $t = e^{x} > 0$ : une racine négative ne donne aucune solution.", erreur: "garder t < 0" }].filter(() => pos.length !== 2),
           },
           {
             type: "qcm",
             q: "Quel est l’ensemble des solutions ?",
-            options: h.melange([
-              { t: `$S = ${bonne}$`, ok: true },
-              { t: `$S = ${enT}$`, fb: `Tu as donné les racines en $t$. Il faut revenir à $x$ : $e^{x} = t$ équivaut à $x = \\ln t$.`, erreur: "oublier de revenir de t à x" },
-              { t: `$S = ${neg}$`, fb: `Tu as gardé $t = ${r1}$. Mais $t = e^{x} > 0$, et $\\ln(${r1})$ n’existe pas.`, erreur: "garder t < 0" },
-            ]),
+            options: h.melange([{ t: `$S = ${bonne}$`, ok: true }, ...leurres]),
           },
         ],
         correction: [

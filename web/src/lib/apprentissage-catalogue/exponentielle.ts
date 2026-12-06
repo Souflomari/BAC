@@ -128,6 +128,7 @@ export const EXPONENTIELLE: CatalogueLecon = {
         "e^{2x} = 2eˣ": "exp.exposant-facteur",
         "garder t < 0": "exp.t-negatif",
         "oublier de revenir de t à x": "exp.retour-t-x",
+        "exp au lieu de ln": "exp.reciproque-confondue",
       },
     },
     "exp-trinome-ineq": {
@@ -142,8 +143,8 @@ export const EXPONENTIELLE: CatalogueLecon = {
       erreurs: {
         "eˣ − k > 0 partout": "exp.positivite-etendue",
         "eˣ − k a le signe de x − k": "aucune",
-        "signe d’un produit mal lu": "exp.positivite-etendue",
-        "eˣ − 1 > 0 partout": "inattention",
+        "signe d’un produit mal lu": "inattention",
+        "eˣ − 1 > 0 partout": "exp.positivite-etendue",
         "valeurs comptées deux fois": "inattention",
         "« toujours positif car eˣ > 0 »": "exp.positivite-etendue",
         "signe du facteur inversé": "inattention",
