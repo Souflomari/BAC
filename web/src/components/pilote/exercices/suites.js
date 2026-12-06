@@ -162,9 +162,9 @@ export const EXERCICES = [
             { t: `$${fa(a)}\\,u_{n+1} ${sg(b)} ${opT} ${fa(a)} \\times ${l} ${sg(b)} = ${l}$`, fb: "Tu as utilisé le rang $n + 1$ dans l’hypothèse, alors qu’on ne sait encore rien de $u_{n+1}$. L’hypothèse porte sur $u_n$.", erreur: "rang n + 1 utilisé" },
           ]) },
           { type: "qcm", q: "Que faut-il vérifier d’abord ?", options: h.melange([
-            { t: `$u_0 ${opT} ${l}$ : ici $${u0} ${opT} ${l}$`, ok: true },
+            { t: `$u_0 ${opT} ${l}$, au rang $0$`, ok: true },
             { t: "rien : l’hérédité suffit", fb: "Tu as oublié l’initialisation. Sans premier domino, l’hérédité ne démarre pas : il faut vérifier la propriété au rang 0.", erreur: "initialisation oubliée" },
-            { t: `$u_1 ${opT} ${l}$ : ici $${nb(u1)} ${opT} ${l}$`, fb: "Tu as vérifié le rang 1. L’initialisation porte sur le premier rang, $n = 0$ : c’est la propriété pour $u_0$.", erreur: "initialisation décalée" },
+            { t: `$u_1 ${opT} ${l}$, au rang $1$`, fb: "Tu as vérifié le rang 1. L’initialisation porte sur le premier rang, $n = 0$ : c’est la propriété pour $u_0$.", erreur: "initialisation décalée" },
           ]) },
           { type: "nombre", q: "Que vaut $u_1$ ? (valeur approchée à $0{,}01$ près)", reponse: u1, tol: { abs: 0.01 }, indice: "Applique la relation une seule fois, à $u_0$.", pieges: distincts(u1, [{ v: ordre, fb: "Tu as écrit $a(u_0 + b)$ au lieu de $a\\,u_0 + b$. On multiplie $u_0$ par $a$, puis on ajoute $b$.", erreur: "a(u_n + b) au lieu de a·u_n + b" }], 0.01) },
         ],
