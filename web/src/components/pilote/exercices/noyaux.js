@@ -72,29 +72,29 @@ const f5 = (x) => frTex(x, 5).replace(/(\{,\})(\d{3})(\d+)/, "$1$2\\,$3");
 
 /* ---------- la courbe d'Aston, dessinée (jetons de couleur seulement) ---------- */
 function figureAston({ inv, marques = [] }) {
-  // textes à 22 dans un viewBox de 640 (affiché vers 350 px : environ 12 px à l'écran)
-  const L = 84, R = 610, T = 60, B = 320, X = (a) => L + ((R - L) * a) / 240, Y = (e) => (inv ? B - ((B - T) * e) / 9.5 : T + ((B - T) * e) / 9.5);
+  // textes à 28 dans un viewBox de 640 (affiché vers 310 px : environ 13 px à l'écran)
+  const L = 92, R = 610, T = 64, B = 320, X = (a) => L + ((R - L) * a) / 240, Y = (e) => (inv ? B - ((B - T) * e) / 9.5 : T + ((B - T) * e) / 9.5);
   const f = (v) => v.toFixed(1);
   const P = ASTON_NOYAUX.map((k) => [X(NUCL[k].A), Y(ELA(k)), k]);
   let g = "";
   g += `<line x1="${L}" x2="${R}" y1="${B + 8}" y2="${B + 8}" stroke="var(--color-text-primary)" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T - 12}" y2="${B + 8}" stroke="var(--color-text-primary)" stroke-width="1.5"/>`;
-  for (let a = 0; a <= 240; a += 40) g += `<text x="${f(X(a))}" y="${B + 36}" text-anchor="middle" font-size="22" fill="var(--color-text-secondary)">${a}</text>`;
-  for (let e = 0; e <= 8; e += 2) g += `<text x="${L - 10}" y="${f(Y(e) + 8)}" text-anchor="end" font-size="22" fill="var(--color-text-secondary)">${inv ? e : e === 0 ? "0" : "−" + e}</text>`;
+  for (let a = 0; a <= 240; a += 40) g += `<text x="${f(X(a))}" y="${B + 40}" text-anchor="middle" font-size="28" fill="var(--color-text-secondary)">${a}</text>`;
+  for (let e = 0; e <= 8; e += 2) g += `<text x="${L - 10}" y="${f(Y(e) + 10)}" text-anchor="end" font-size="28" fill="var(--color-text-secondary)">${inv ? e : e === 0 ? "0" : "−" + e}</text>`;
   g += `<path d="${P.map((p, i) => `${i ? "L" : "M"}${f(p[0])} ${f(p[1])}`).join(" ")}" fill="none" stroke="var(--color-text-primary)" stroke-width="2.5"/>`;
   P.forEach(([x, y]) => { g += `<circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="var(--color-text-primary)"/>`; });
-  marques.forEach(([A, lab]) => { const k = ASTON_NOYAUX.reduce((b, c) => (Math.abs(NUCL[c].A - A) < Math.abs(NUCL[b].A - A) ? c : b)); g += `<text x="${f(X(A))}" y="${f(Y(ELA(k)) + (inv ? 32 : -16))}" text-anchor="middle" font-size="22" fill="var(--color-signal)">${lab}</text>`; });
-  g += `<text x="${R}" y="${B + 72}" text-anchor="end" font-size="22" fill="var(--color-text-primary)">A (nombre de nucléons)</text>`;
-  g += `<text x="${L - 8}" y="${T - 28}" font-size="22" fill="var(--color-text-primary)">${inv ? "E<tspan dy=\"5\" font-size=\"16\">ℓ</tspan><tspan dy=\"-5\">/A (MeV/nucléon)</tspan>" : "−E<tspan dy=\"5\" font-size=\"16\">ℓ</tspan><tspan dy=\"-5\">/A (MeV/nucléon)</tspan>"}</text>`;
-  return `<svg viewBox="0 0 640 ${B + 90}" role="img" aria-label="Courbe d’Aston : l’énergie de liaison par nucléon en fonction du nombre de nucléons">${g}</svg>`;
+  marques.forEach(([A, lab]) => { const k = ASTON_NOYAUX.reduce((b, c) => (Math.abs(NUCL[c].A - A) < Math.abs(NUCL[b].A - A) ? c : b)); g += `<text x="${f(X(A))}" y="${f(Y(ELA(k)) + (inv ? 38 : -18))}" text-anchor="middle" font-size="28" fill="var(--color-signal)">${lab}</text>`; });
+  g += `<text x="${R}" y="${B + 78}" text-anchor="end" font-size="28" fill="var(--color-text-primary)">A (nombre de nucléons)</text>`;
+  g += `<text x="${L - 8}" y="${T - 30}" font-size="28" fill="var(--color-text-primary)">${inv ? "E<tspan dy=\"5\" font-size=\"20\">ℓ</tspan><tspan dy=\"-5\">/A (MeV/nucléon)</tspan>" : "−E<tspan dy=\"5\" font-size=\"20\">ℓ</tspan><tspan dy=\"-5\">/A (MeV/nucléon)</tspan>"}</text>`;
+  return `<svg viewBox="0 0 640 ${B + 96}" role="img" aria-label="Courbe d’Aston : l’énergie de liaison par nucléon en fonction du nombre de nucléons">${g}</svg>`;
 }
 
 /* ---------- le diagramme d'énergie du sujet 2020, dessiné ---------- */
 function figureDiagramme({ niveaux, coupe }) {
-  // niveaux : [{ y (px), nom, val }] du plus haut au plus bas ; textes à 24 dans un viewBox de 700
+  // niveaux : [{ y (px), nom, val }] du plus haut au plus bas ; textes à 30 dans un viewBox de 700
   const L = 90, R = 660;
   let g = `<line x1="${L - 40}" x2="${L - 40}" y1="20" y2="270" stroke="var(--color-text-secondary)" stroke-width="1.5"/>`;
   if (coupe) g += `<line x1="${L - 50}" x2="${L - 30}" y1="205" y2="195" stroke="var(--color-text-primary)" stroke-width="2"/><line x1="${L - 50}" x2="${L - 30}" y1="214" y2="204" stroke="var(--color-text-primary)" stroke-width="2"/>`;
-  niveaux.forEach((n) => { g += `<line x1="${L}" x2="${R}" y1="${n.y}" y2="${n.y}" stroke="var(--color-text-primary)" stroke-width="3"/><text x="${R}" y="${n.y - 10}" text-anchor="end" font-size="24" fill="var(--color-text-primary)">${n.nom}</text><text x="${L + 6}" y="${n.y - 10}" font-size="24" fill="var(--color-text-secondary)">${n.val}</text>`; });
+  niveaux.forEach((n) => { g += `<line x1="${L}" x2="${R}" y1="${n.y}" y2="${n.y}" stroke="var(--color-text-primary)" stroke-width="3"/><text x="${R}" y="${n.y - 12}" text-anchor="end" font-size="30" fill="var(--color-text-primary)">${n.nom}</text><text x="${L + 6}" y="${n.y - 12}" font-size="30" fill="var(--color-text-secondary)">${n.val}</text>`; });
   return `<svg viewBox="0 0 700 290" role="img" aria-label="Diagramme d’énergie à trois niveaux">${g}</svg>`;
 }
 
@@ -177,7 +177,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `\\Delta m = Z\\,m_{\\mathrm p} + (A - Z)\\,m_{\\mathrm n} - m\\left(${nk(k)}\\right)`, r: "La définition : les nucléons séparés, moins le noyau." },
-          { tex: al(`\\Delta m &= ${Z} \\times ${f5(MP5)} + ${N} \\times ${f5(MN5)} - ${f5(m)}`, `&\\approx ${num(dm, 4)}\\ \\text{u}`), r: `${proton(Z)} et ${N} ${N === 1 ? "neutron" : "neutrons"}.` },
+          { tex: al(`\\Delta m &= ${Z} \\times ${f5(MP5)} + ${N} \\times ${f5(MN5)}`, `&\\quad - ${f5(m)}`, `&\\approx ${num(dm, 4)}\\ \\text{u}`), r: `${proton(Z)} et ${N} ${N === 1 ? "neutron" : "neutrons"}.` },
           { tex: al(`\\Delta m &\\approx ${num(dm, 4)} \\times 1{,}66 \\times 10^{-27}`, `&\\approx ${num(kg, 3)}\\ \\text{kg}`), r: "La conversion en kilogrammes." },
         ],
       };
@@ -205,7 +205,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `\\Delta m = ${num(dm, 4)}\\ \\text{u}`, r: `${proton(Z)} et ${N} ${N === 1 ? "neutron" : "neutrons"}, moins la masse du noyau.` },
-          { tex: al(`E_\\ell &= \\Delta m\\,c^{2} = ${num(dm, 4)} \\times ${facN(F)}`, `&\\approx ${num(E, 4)}\\ \\text{MeV}`), r: "u vers MeV : on multiplie." },
+          { tex: al(`E_\\ell &= \\Delta m\\,c^{2}`, `&= ${num(dm, 4)} \\times ${facN(F)}`, `&\\approx ${num(E, 4)}\\ \\text{MeV}`), r: "u vers MeV : on multiplie." },
           { tex: al(`\\dfrac{E_\\ell}{A} &= \\dfrac{${num(E, 4)}}{${A}}`, `&\\approx ${num(e, 3)}\\ \\text{MeV/nucléon}`), r: "On divise par le nombre total de nucléons." },
         ],
       };
@@ -398,7 +398,7 @@ export const EXERCICES = [
             pieges: pieges(Math.abs(dE), tol, [{ v: Math.abs((mPr - mPart - mRe) * F), fb: "Tu as oublié la particule émise dans le bilan des masses.", erreur: "particule émise oubliée (neutron, α, β)" }, { v: Math.abs(dm), fb: "Il reste à convertir $\\Delta m$ en MeV.", erreur: "× 931,5 oublié" }]) },
         ],
         correction: [
-          { tex: al("\\Delta m &= \\sum m(\\text{produits}) - \\sum m(\\text{réactifs})", `&= ${g6(mPr)} - ${g6(mRe)}`, `&= ${g6(dm)}\\ \\text{u}`), r: "Après moins avant, particule émise comprise." },
+          { tex: al("\\Delta m &= \\sum m(\\text{produits})", "&\\quad - \\sum m(\\text{réactifs})", `&= ${g6(mPr)} - ${g6(mRe)}`, `&= ${g6(dm)}\\ \\text{u}`), r: "Après moins avant, particule émise comprise." },
           { tex: al("\\Delta E &= \\Delta m\\,c^{2}", `&= ${g6(dm)} \\times ${facN(F)}`, `&\\approx ${num(dE, 3)}\\ \\text{MeV}`), r: "$\\Delta E < 0$ : de l’énergie est libérée." },
           { tex: `E_{\\text{lib}} = |\\Delta E| \\approx ${num(Math.abs(dE), 3)}\\ \\text{MeV}`, r: "L’énergie libérée est positive." },
         ],
@@ -447,7 +447,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: al(`E_\\ell(\\text{père}) &= ${NUCL[pere].A} \\times ${frTex(r2(pere), dec)}`, `&= ${sg(ePere)}\\ \\text{MeV}`), r: "On multiplie par le nombre de nucléons." },
-          { tex: al(`E_\\ell(\\text{fils}) + E_\\ell(\\alpha) &= ${NUCL[fils].A} \\times ${frTex(r2(fils), dec)} + 4 \\times ${frTex(r2(He), dec)}`, `&= ${sg(eFils + eHe)}\\ \\text{MeV}`), r: "Les produits, particule α comprise." },
+          { tex: al(`E_\\ell(\\text{fils}) &= ${NUCL[fils].A} \\times ${frTex(r2(fils), dec)} = ${sg(eFils)}\\ \\text{MeV}`, `E_\\ell(\\alpha) &= 4 \\times ${frTex(r2(He), dec)} = ${sg(eHe)}\\ \\text{MeV}`), r: "Les produits : le fils, et la particule α." },
           { tex: al(`\\Delta E &= E_\\ell(\\text{père}) - \\left[E_\\ell(\\text{fils}) + E_\\ell(\\alpha)\\right]`, `&= ${sg(ePere)} - ${sg(eFils + eHe)}`, `&= ${frTex(ePere - eFils - eHe, 2)}\\ \\text{MeV}`), r: "Le père moins les produits : le signe dit si de l’énergie est libérée." },
           { tex: `E_{\\text{lib}} = |\\Delta E| = ${sg(lib)}\\ \\text{MeV}`, r: "L’énergie libérée est positive." },
         ],
@@ -492,8 +492,8 @@ export const EXERCICES = [
             pieges: pieges(dkg, tolM, [{ v: elP * 1.66e-27, fb: "Tu as converti des MeV/c² comme des u. Passe d’abord aux u.", erreur: "MeV/c² lus comme des u" }, { v: elP * F * 1.66e-27, fb: "Le facteur est dans le mauvais sens : on divise par la valeur de 1 u en MeV/c².", erreur: "facteur 931,41 dans le mauvais sens" }]) },
         ],
         correction: [
-          { tex: al("E_{\\text{lib}} &= E(\\text{père}) - E(\\text{produits})", `&= ${frTex(lib, 1)}\\ \\text{MeV}`), r: "Du noyau père aux produits." },
-          { tex: al("E_\\ell(\\text{père}) &= E(\\text{nucléons séparés}) - E(\\text{père})", `&= ${frTex(elP, 1)}\\ \\text{MeV}`), r: "Des nucléons séparés au noyau père." },
+          { tex: al("E_{\\text{lib}} &= E(\\text{père})", "&\\quad - E(\\text{produits})", `&=${frTex(lib, 1)}\\ \\text{MeV}`), r: "Du noyau père aux produits." },
+          { tex: al("E_\\ell(\\text{père}) &= E(\\text{nucléons séparés})", "&\\quad - E(\\text{père})", `&=${frTex(elP, 1)}\\ \\text{MeV}`), r: "Des nucléons séparés au noyau père." },
           { tex: al("\\Delta m &= \\dfrac{E_\\ell}{c^{2}}", `&= \\dfrac{${frTex(elP, 1)}}{${facN(F)}}`, `&\\approx ${num(dmu, 4)}\\ \\text{u}`, `&\\approx ${num(dkg, 3)}\\ \\text{kg}`), r: "$E_\\ell = \\Delta m\\,c^{2}$ : on divise par la valeur de 1 u en MeV/c², puis on convertit en kilogrammes." },
         ],
       };
