@@ -231,7 +231,7 @@ const STEPS=[
 /* ===== 5. comparer les noyaux ===== */
 {cle:'par-nucleon',beat:5,scene:'nz',set:{pt:1},
   text:[`Fer 56 : ${El} ≈ ${fg(ELT('56Fe'),0)} MeV. Uranium 238 : ${El} ≈ ${fg(ELT('238U'),0)} MeV.`,'L’uranium se désintègre seul, le fer jamais.','Pour séparer entièrement le noyau, l’énergie à fournir par nucléon est la plus grande…'],
-  pari:{label:'Où coûte-t-il le plus ?',
+  pari:{label:'Pour quel noyau est-elle la plus grande ?',
     apres:{tex:[[tx`\dfrac{E_\ell}{A}`,'Eℓ / A']],html:`<p class="small">C’est l’[[energieliaisonnucleon|énergie de liaison par nucléon]] ${ElA}, en MeV/nucléon. Au bac, « le plus stable » se lit ainsi : ${ElA} la plus grande. Ce n’est pas la durée de vie du noyau.</p>`},
     ...VF([
       ['au fer, malgré une énergie de liaison plus petite',true,`Oui : séparer tout le noyau demande, par nucléon, ${fg(ELT('56Fe'),0)} / 56 ≈ ${d2(ELA('56Fe'))} MeV pour le fer, ${fg(ELT('238U'),0)} / 238 ≈ ${d2(ELA('238U'))} MeV pour l’uranium.`],
@@ -365,7 +365,7 @@ const STEPS=[
 {cle:'retour-de',beat:8,scene:'niveaux',set:NIV({jeu:'soleil',lvA:1,axe:1}),seq:[{p:{lvB:1},d:800}],sujet:'le bilan du Soleil',
   text:['Fais le bilan par les masses : la masse du noyau d’hélium et des 2 positons, moins celle des 4 protons.'],
   deriv:[{tex:tx`\Delta E=\left[m\left({}^{4}\mathrm{He}\right)+2\,m(\mathrm e)-4\,m(\mathrm p)\right]c^{2}`,alt:'ΔE = [m(⁴He) + 2 m(e) − 4 m(p)] c²',r:'Après moins avant.'}],
-  pari:{label:'ΔE ?',reveal:[{p:{de:1},d:1100}],apres:{html:`<p class="small">Environ ${pSol} % de la masse des 4 protons devient de l’énergie. Les 2 positons, eux, pèsent ${fr(PART_POSITONS*100,2)} % de cette masse et s’annihilent ensuite avec des électrons : cela libère encore de l’énergie. Au total, environ ${fr(PART_TOTALE*100,1)} %, le chiffre d’Eddington.</p>`},
+  pari:{label:'ΔE ?',reveal:[{p:{de:1},d:1100}],apres:{html:`<p class="small">Environ ${pSol} % de la masse des 4 protons devient de l’énergie. Les 2 positons s’annihilent ensuite avec 2 électrons : la masse de ces 4 particules, ${fr(2*PART_POSITONS*100,2)} % de cette masse, devient encore de l’énergie. Au total, environ ${fr(PART_TOTALE*100,1)} %, le chiffre d’Eddington.</p>`},
     ...VF([
       [`(${fg(MHE,5)} + 2 × ${fg(ME,5)} − 4 × ${fg(MP,5)}) × ${F9} ≈ ${fr(SOLEIL.de,1)} MeV`,true,'Oui : ΔE est négatif, de l’énergie est libérée.'],
       [`(${fg(MHE,5)} − 4 × ${fg(MP,5)}) × ${F9} ≈ ${fr(SOLEIL.deSans,1)} MeV`,false,`Tu as oublié les 2 positons émis : ils ont une masse. Avec eux, ΔE ≈ ${fr(SOLEIL.de,1)} MeV.`,'Que contient le côté droit de l’équation en plus de l’hélium ?'],
@@ -447,7 +447,7 @@ const STEPS=[
     [`|(${fg(S22.mXe,6)} − ${fg(S22.mI,6)}) × ${fg(S22.u,1)}| ≈ ${fr(Math.abs(S22.sansBeta),3)} MeV`,false,`Tu as oublié la masse de la particule β<sup>−</sup> : avec elle, |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.`,'Les produits sont-ils le xénon seul ?'],
     [`|(${fg(S22.mXe,6)} + 5,4858 × 10<sup>−4</sup> − ${fg(S22.mI,6)}) × (3,00 × 10<sup>8</sup>)²| ≈ ${sciH(Math.abs(S22.kg),2)} MeV`,false,'Tu as pris des u pour des kilogrammes. Une masse en u se convertit avec 1 u = 931,5 MeV/<i>c</i>², pas avec <i>c</i>².','Que vaut 1 u en MeV ?']]),
     reveal:[{p:{ok:1},d:700}],
-    apres:{tex:[[tx`\begin{aligned}\Delta E&=\left[m(\mathrm{Xe})+m(\beta^{-})-m(\mathrm I)\right]c^{2}\\&\approx ${TG(S22.dE,3)}\ \mathrm{MeV}\end{aligned}`,`ΔE ≈ ${fg(S22.dE,3)} MeV`]],html:`<p class="small">Ta phrase de conclusion : ${dE} &lt; 0, la désintégration libère de l’énergie, ${Elib} = |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.</p><p class="small">Les masses imprimées dans ce sujet sont en réalité celles des atomes ; avec les vraies masses des noyaux, |${dE}| ≈ ${fr(Math.abs(S22.dENoyaux),2)} MeV. Le jour du bac, applique l’énoncé.</p>`}}},
+    apres:{tex:[[tx`\begin{aligned}\Delta E&=\left[m(\mathrm{Xe})+m(\beta^{-})-m(\mathrm I)\right]c^{2}\\&\approx ${TG(S22.dE,3)}\ \mathrm{MeV}\end{aligned}`,`ΔE ≈ ${fg(S22.dE,3)} MeV`]],html:`<p class="small">Ta phrase de conclusion : ${dE} &lt; 0, la désintégration libère de l’énergie, ${Elib} = |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.</p><p class="small">Les masses imprimées dans ce sujet sont en réalité celles des atomes, qui comptent déjà les électrons : la masse de la particule β⁻ y est déjà, d’où |${dE}| ≈ ${fr(Math.abs(S22.dENoyaux),2)} MeV avec les masses des noyaux. Le jour du bac, applique l’énoncé.</p>`}}},
 {cle:'bac-2b',beat:10,scene:'calcul',set:{ci:CI.sujet23,ok:0,ok2:0},sujet:'le bilan par les énergies de liaison',
   text:[`Bac PC 2023, session normale, exercice 2, partie 2, question 2-2 (0,5 pt) : l’énergie libérée ${Elib} = |${dE}| par la fusion d’un noyau de tritium et d’un noyau de deutérium, en MeV.`,`Prends les valeurs du sujet : ${El}(<sup>2</sup>H) = ${fg(S23.h2,3)} MeV est une donnée du sujet.`],
   verifie:{...VF([
