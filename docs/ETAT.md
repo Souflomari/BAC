@@ -195,10 +195,13 @@ critique.
   **SVT (expression génétique, méiose, transmission) : en cours**, lancée le 6 décembre à 21 h UTC sur la
   base 22b5460f (le script de la campagne, exécution neuve) ; l'exercice 11 d'expression génétique a des
   étiquettes de 8 px.
-  À faire une fois pour toutes les leçons : (a) dans le rendu commun des exercices, à 390 px, la ponctuation
-  qui suit une formule passe parfois seule à la ligne ; (b) dans les leçons, une formule détachée plus large
-  que l'écran défile de côté sans que rien le montre : `pilotes-parcours` les signale depuis le 6 décembre,
-  pour information, et la mesure reste à armer une fois les leçons existantes reprises.
+  **Fait pour toutes les leçons le 6 décembre, au téléphone (390 px) :** (a) dans les exercices, la
+  ponctuation qui touche une formule ne passe plus seule à la ligne (`rendre()` la colle au bloc voisin ;
+  tests `web/scripts/test-texte-exercices.mjs`) ; (b) dans les leçons, 33 formules détachées de neuf leçons
+  dépassaient l'écran et ne se lisaient qu'en défilant de côté, sans que rien le montre : le lecteur commun
+  réduit maintenant une formule jusqu'à ce qu'elle tienne (jamais sous la taille du texte), 19 formules trop
+  longues sont coupées en deux ou trois lignes, et `pilotes-parcours` refuse désormais une formule plus
+  large que le panneau (consigne dans le skill `lecon-pilote`). Non regardé : le thème sombre.
   (4) **L'usage** : la part hebdomadaire a été épuisée le 5 décembre vers 10 h 20 UTC (aucun crédit payant
   dépensé) ; la séance est restée figée jusqu'au message du propriétaire le 6 décembre. Une fenêtre de cinq
   heures tient environ trois leçons de cette chaîne (lot physique : 2,9 millions de jetons pour les agents,
