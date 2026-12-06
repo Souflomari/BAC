@@ -18,6 +18,7 @@ import { RLC_LIBRE } from "./rlc-libre";
 import { TRANSFORMATIONS_NON_TOTALES } from "./transformations-non-totales";
 import { ACIDES_BASES } from "./acides-bases";
 import { DOSAGE } from "./dosage";
+import { GENETIQUE_HUMAINE } from "./genetique-humaine";
 import { COMPLEXES } from "./complexes";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
@@ -35,6 +36,7 @@ export const LECONS: CatalogueLecon[] = [
   TRANSFORMATIONS_NON_TOTALES,
   ACIDES_BASES,
   DOSAGE,
+  GENETIQUE_HUMAINE,
   COMPLEXES,
   EXPRESSION_GENETIQUE,
   MEIOSE,
