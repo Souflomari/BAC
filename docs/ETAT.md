@@ -167,7 +167,7 @@ critique.
   dipôle RL ; un défaut vu à la capture et corrigé à la main (le titre de l'exercice 3 donnait la réponse
   de sa question c). (2) **Circuit RLC libre et génétique humaine : fusionnées** (voir plus haut) ; les PR 23 et 24 sont à
   fermer par le propriétaire (leur contenu est entré en un commit chacune, elles ne se ferment pas seules).
-  (3) **Les neuf autres leçons en ligne** passent par la même chaîne depuis le 6 décembre, trois
+  (3) **Les neuf autres leçons en ligne sont passées par la même chaîne le 6 décembre**, trois
   à la fois : deux lecteurs à question unique, correction, vérification du diff, reprise, sur les branches
   locales `lentilles/<leçon>` puis `reprise/<leçon>`. Le lecteur des exercices regarde aussi les captures à
   390 px de chaque exercice (`web/scripts/pilotes-exercices-captures.mjs`, écrit le 6 décembre : il mesure le
@@ -192,20 +192,33 @@ critique.
   `resumeFromRunId`** : le cache est positionnel et l'ordre des appels en parallèle n'est pas stable, un
   lecteur déjà fini a été relancé (coupé au bout d'une minute). Elle se reprend par un script à part, nourri
   des résultats enregistrés (`maths-suite`, dans les scripts de la séance) ; aucune lecture n'a été refaite.
-  **SVT (expression génétique, méiose, transmission) : en cours**, lancée le 6 décembre à 21 h UTC sur la
-  base 22b5460f (le script de la campagne, exécution neuve) ; l'exercice 11 d'expression génétique a des
-  étiquettes de 8 px.
+  **SVT (expression génétique, méiose, transmission) : fusionnée le 6 décembre**
+  ([rapport 33](revue-externe/rapports/33-relectures-specialisees-expression-genetique-meiose-transmission.md)) :
+  76 constats à corriger dont 15 bloquants (9 dans la transmission) ; le lecteur neuf en a trouvé 16 de plus
+  sur les diffs (2 bloquants) ; deux citations de corrigés officiels remises mot pour mot, comparées à la
+  transcription du dépôt ; deux défauts de plus vus aux captures et corrigés à la main, dont un commun (la page
+  d'exercices de méiose et de transmission défilait de côté au téléphone : titre trop long pour l'en-tête).
+  Les étiquettes de l'exercice 11 d'expression génétique ne font plus 8 px. Reste, signalé et non traité :
+  expression génétique, exercice 5 (une séquence d'ARNm qui se coupe au milieu d'un codon au téléphone) ;
+  méiose, deux points « à discuter » du lecteur du diff (rapport 33).
   **Fait pour toutes les leçons le 6 décembre, au téléphone (390 px) :** (a) dans les exercices, la
   ponctuation qui touche une formule ne passe plus seule à la ligne (`rendre()` la colle au bloc voisin ;
   tests `web/scripts/test-texte-exercices.mjs`) ; (b) dans les leçons, 33 formules détachées de neuf leçons
   dépassaient l'écran et ne se lisaient qu'en défilant de côté, sans que rien le montre : le lecteur commun
   réduit maintenant une formule jusqu'à ce qu'elle tienne (jamais sous la taille du texte), 19 formules trop
   longues sont coupées en deux ou trois lignes, et `pilotes-parcours` refuse désormais une formule plus
-  large que le panneau (consigne dans le skill `lecon-pilote`). Non regardé : le thème sombre.
+  large que le panneau (consigne dans le skill `lecon-pilote`) ; (c) la page d'exercices ne défile plus de côté
+  quand le titre de la leçon est long, et `pilotes-exercices-captures` mesure la largeur de la page entière ;
+  (d) le thème sombre : `pilotes-parcours --sombre` passe sur les seize leçons à 390 px, les exercices de six
+  leçons passent la mesure, quatre écrans regardés, rien à corriger. **Et pour les fiches d'apprentissage :**
+  `gen.mjs` arrête la génération quand un libellé changerait d'étiquette sous une table du spec lue par
+  position (deux bloquants du jour avaient cette cause).
   (4) **L'usage** : la part hebdomadaire a été épuisée le 5 décembre vers 10 h 20 UTC (aucun crédit payant
   dépensé) ; la séance est restée figée jusqu'au message du propriétaire le 6 décembre. Une fenêtre de cinq
   heures tient environ trois leçons de cette chaîne (lot physique : 2,9 millions de jetons pour les agents,
-  deux heures ; fin du lot des mathématiques : 1,1 million, une heure vingt-cinq).
+  deux heures ; fin du lot des mathématiques : 1,1 million, une heure vingt-cinq ; lot de SVT : 2,4 millions, une
+  heure quarante). Le 6 décembre au soir, le propriétaire a rendu la nuit à condition que l'usage soit libre à
+  7 h de Paris : la séance s'arrête avant 2 h 15 UTC et ne programme rien après.
 - **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
   chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
   solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
