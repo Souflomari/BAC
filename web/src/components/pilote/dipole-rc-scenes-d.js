@@ -15,7 +15,7 @@
  * gauche (il occupe presque la moitié de la largeur) et les lectures à sa droite, les deux courbes empilées
  * dessous, sur le même axe des temps. Pas de deux panneaux côte à côte : ils seraient trop petits.
  *
- * Exactitude physique : les charges sont dessinées sur les faces extérieures des armatures, jamais dans
+ * Exactitude physique : les charges sont dessinées contre les faces intérieures des armatures, en regard de part et d’autre de
  * l'isolant ; la flèche i suit le sens conventionnel (du pôle + du générateur vers A) ; u_C part de B vers A,
  * à l'opposé de i (convention récepteur) ; u_R + u_C = E à tout instant à la charge. À la décharge, K est
  * en position (2) : le générateur sort de la maille (il s'estompe), la flèche i ne change pas, mais le
@@ -51,7 +51,7 @@ const YI = (i) => IB - ((IB - IT) * i) / I0;                // la charge : i de 
 const YID = (i) => IT + ((IB - IT) * -i) / I0;              // la décharge : i de 0 (haut) à −I₀ (bas)
 const XL = 70, XR = 595, TOP = 150, YT = 174, YB = 308;     // la boucle : rails gauche et droit, fil du générateur, fil du haut (R, C), fil du bas
 const GY = (TOP + YB) / 2, GR = 28;                         // le générateur
-const YA = 232, YBP = 268, PW = 140;                        // armatures A (haut) et B (bas), largeur
+const YA = 222, YBP = 288, PW = 140;                        // armatures A (haut) et B (bas), largeur
 const SLOTS = [19, -19, 52, -52];                           // les charges, du centre vers les bords (le fil passe au centre)
 const PV = { x: 353, y: YT }, LEV = 86, DY = YT - TOP, DX = Math.sqrt(LEV * LEV - DY * DY), ANG = Math.atan2(DY, DX);   // le pivot et le levier de K
 const C1 = { x: PV.x - DX, y: TOP }, C2 = { x: PV.x - DX, y: YT + DY }, X2 = 215;   // les bornes (1) et (2) ; le fil de (2) rejoint le fil du bas en X2
@@ -180,9 +180,9 @@ scene("couple", {
     line(L, XR - PW / 2, YBP, XR + PW / 2, YBP, "k-ink", 6);
     lab(L, XR - PW / 2 - 14, YA + 12, "A", "rc-g s-ink", "end", 36);
     lab(L, XR - PW / 2 - 14, YBP + 12, "B", "rc-g s-ink", "end", 36);
-    // les charges : quatre places par armature, du centre vers les bords, hors de l'isolant
-    this.qA = SLOTS.map((o) => Object.assign(charge(L, XR + o, YA - 24, true), { o }));
-    this.qB = SLOTS.map((o) => Object.assign(charge(L, XR + o, YBP + 24, false), { o }));
+    // les charges : quatre places par armature, du centre vers les bords, contre la face intérieure de chaque armature
+    this.qA = SLOTS.map((o) => Object.assign(charge(L, XR + o, YA + 18, true), { o }));
+    this.qB = SLOTS.map((o) => Object.assign(charge(L, XR + o, YBP - 18, false), { o }));
     // la flèche i, à la charge : sens conventionnel, du pôle + du générateur vers A ; son trait suit i
     this.ai = E("g", {}, L);
     this.aiL = line(this.ai, RX1 + 28, YT, XR - 12, YT, "k-a", 6, { "marker-end": "url(#rcarwA)" });

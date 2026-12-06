@@ -56,7 +56,7 @@ export const DIPOLE_RC: CatalogueLecon = {
     permanent: { capacites: CONT, juste: 0, options: [{ t: "est nul", e: "aucune" }, { t: "vaut encore E/R", e: "rc.condensateur-conduit" }, { t: "devient négatif, car uC dépasse", e: "aucune" }] },
     "courant-constant": { capacites: CAPA, juste: 0, options: [{ t: "C0 = I0/pente = 1 × 10−6 F", e: "aucune" }, { t: "C0 = pente/I0 = 1 × 106 F", e: "inattention" }, { t: "C0 = 1 F", e: "inattention" }] },
     convention: { capacites: CONV, juste: 0, options: [{ t: "pointe vers A, à l’opposé de i", e: "aucune" }, { t: "suit le sens de i", e: "aucune" }, { t: "se choisit librement, seul le si", e: "aucune" }] },
-    dqdt: { capacites: IDQ, juste: 0, options: [{ t: "+0,50 mA", e: "aucune" }, { t: "+2,0 mA", e: "inattention" }, { t: "+1,0 mA", e: "aucune" }] },
+    dqdt: { capacites: IDQ, juste: 0, options: [{ t: "+0,43 mA", e: "aucune" }, { t: "+2,3 mA", e: "inattention" }, { t: "+17,1 mA", e: "aucune" }] },
     "ed-maille": { capacites: ED, juste: 0, options: [{ t: "uR + uC = E", e: "aucune" }, { t: "uR − uC = E", e: "aucune" }, { t: "uR = uC", e: "aucune" }] },
     "ed-i": { capacites: IDQ, juste: 0, options: [{ t: "i = dq/dt = C duC/dt", e: "aucune" }, { t: "i = C uC", e: "aucune" }, { t: "i = −C duC/dt", e: "aucune" }] },
     "ed-q": { capacites: ED, juste: 0, options: [{ t: "R dq/dt + q/C = E", e: "aucune" }, { t: "R dq/dt + C q = E", e: "aucune" }, { t: "R q + (1/C) dq/dt = E", e: "aucune" }] },
@@ -104,7 +104,7 @@ export const DIPOLE_RC: CatalogueLecon = {
       },
     },
     "rc-signes": {
-      capacites: ["pc-pc 1.3.1.1", "pc-sm 1.3.1.1", "pc-svt 1.3.1.1", "pc-pc 1.3.1.2", "pc-sm 1.3.1.2", "pc-svt 1.3.1.2"], niveau: 1, optionsQcm: 3,
+      capacites: ["pc-pc 1.3.1.2", "pc-sm 1.3.1.2", "pc-svt 1.3.1.2", "pc-pc 1.3.1.1", "pc-sm 1.3.1.1", "pc-svt 1.3.1.1"], niveau: 1, optionsQcm: 2,
       erreurs: {
         "u_C fléchée comme i": "aucune",
         "i = −dq/dt (autre armature)": "aucune",
@@ -132,10 +132,14 @@ export const DIPOLE_RC: CatalogueLecon = {
     "rc-equation": {
       capacites: ["pc-pc 1.3.1.7", "pc-sm 1.3.1.7", "pc-svt 1.3.1.7", "pc-pc 1.3.1.2", "pc-sm 1.3.1.2", "pc-svt 1.3.1.2", "pc-pc 1.3.1.3", "pc-sm 1.3.1.3", "pc-svt 1.3.1.3"], niveau: 2, optionsQcm: 4,
       erreurs: {
-        "E gardé à la décharge": "aucune",
+        "E retiré pendant la charge": "aucune",
         "signe perdu": "aucune",
         "RC multiplié au lieu de divisé": "rc.coefficient-exposant",
         "préfixe non converti": "inattention",
+        "E gardé dans l’équation de u_R": "aucune",
+        "E gardé à la décharge": "aucune",
+        "u_C = C·q": "aucune",
+        "rôles de R et 1/C échangés": "aucune",
       },
     },
     "rc-solution": {
@@ -149,16 +153,17 @@ export const DIPOLE_RC: CatalogueLecon = {
       },
     },
     "rc-expressions": {
-      capacites: ["pc-pc 1.3.1.8", "pc-sm 1.3.1.8", "pc-svt 1.3.1.8", "pc-pc 1.3.1.10", "pc-sm 1.3.1.10", "pc-svt 1.3.1.10"], niveau: 2, optionsQcm: 3,
+      capacites: ["pc-pc 1.3.1.10", "pc-sm 1.3.1.10", "pc-svt 1.3.1.10", "pc-pc 1.3.1.8", "pc-sm 1.3.1.8", "pc-svt 1.3.1.8"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "C oublié": "aucune",
         "i part de zéro": "rc.i-comme-uc",
+        "u_R confondue avec u_C": "aucune",
         "u_C(0) = E": "aucune",
         "signe de i à la décharge": "inattention",
       },
     },
     "rc-lecture-tau": {
-      capacites: ["pc-pc 1.3.1.9", "pc-sm 1.3.1.9", "pc-svt 1.3.1.9", "pc-pc 1.3.1.11", "pc-sm 1.3.1.11", "pc-svt 1.3.1.11", "pc-pc 1.3.1.13", "pc-sm 1.3.1.13", "pc-svt 1.3.1.13"], niveau: 3, optionsQcm: 3,
+      capacites: ["pc-pc 1.3.1.11", "pc-sm 1.3.1.11", "pc-svt 1.3.1.11", "pc-pc 1.3.1.9", "pc-sm 1.3.1.9", "pc-svt 1.3.1.9", "pc-pc 1.3.1.13", "pc-sm 1.3.1.13", "pc-svt 1.3.1.13"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "63 % lu sur une descente": "rc.repere-63-37",
         "lecture à la moitié": "rc.tau-moitie",
@@ -177,16 +182,22 @@ export const DIPOLE_RC: CatalogueLecon = {
       capacites: ["pc-pc 1.3.1.13", "pc-sm 1.3.1.13", "pc-svt 1.3.1.13"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "63 % et 37 % échangés": "rc.repere-63-37",
+        "100 % atteint (2τ ou 3τ)": "aucune",
         "τ = fin de la charge": "rc.tau-fin-charge",
         "2τ pris pour la durée du régime transitoire": "aucune",
         "régime permanent avec i ≠ 0": "rc.condensateur-conduit",
         "u_C dépasse E": "aucune",
+        "100 % atteint": "rc.tau-fin-charge",
+        "100 % atteint (5τ)": "aucune",
+        "0 % atteint (5τ)": "aucune",
       },
     },
     "rc-influence": {
       capacites: ["pc-pc 1.3.1.16", "pc-sm 1.3.1.16", "pc-svt 1.3.1.17", "pc-pc 1.3.1.13", "pc-sm 1.3.1.13", "pc-svt 1.3.1.13"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "R seul règle la vitesse": "aucune",
+        "produit RC non comparé": "aucune",
+        "τ = R/C": "aucune",
+        "préfixe non converti": "inattention",
         "un R plus grand charge plus vite": "aucune",
         "E change τ": "rc.e-change-tau",
         "τ = fin de la charge": "rc.tau-fin-charge",
@@ -200,12 +211,13 @@ export const DIPOLE_RC: CatalogueLecon = {
         "C u² (½ oublié)": "inattention",
         "préfixe non converti": "inattention",
         "× 2 quand u double": "aucune",
+        "moitié de l’énergie seulement dissipée": "aucune",
       },
     },
     "rc-mesure": {
       capacites: ["pc-pc 1.3.1.14", "pc-sm 1.3.1.14", "pc-svt 1.3.1.14", "pc-pc 1.3.1.15", "pc-sm 1.3.1.15", "pc-svt 1.3.1.16"], niveau: 1, optionsQcm: 3,
       erreurs: {
-        "i visualisé par u_C": "aucune",
+        "bornes A et B mal identifiées": "aucune",
         "divisions lues comme des unités": "inattention",
         "division par la sensibilité": "inattention",
       },
@@ -220,12 +232,14 @@ export const DIPOLE_RC: CatalogueLecon = {
         "mA non converti": "inattention",
         "i₀/E au lieu de E/i₀": "inattention",
         "τ lu à 37 % ou à la moitié": "rc.tau-moitie",
+        "τ laissé en ms": "inattention",
       },
     },
     "rc-energie-etablir": {
       capacites: ["pc-pc 1.3.1.17", "pc-sm 1.3.1.17"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "puissance et énergie confondues": "aucune",
+        "C au dénominateur": "aucune",
+        "u_C oublié": "aucune",
         "C u_C pris pour une énergie": "aucune",
         "½ oublié (dérivée de u²)": "inattention",
       },

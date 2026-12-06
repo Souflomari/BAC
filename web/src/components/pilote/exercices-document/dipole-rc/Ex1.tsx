@@ -69,7 +69,7 @@ export function Ex1({ graine }: { graine: number }) {
   const enonce = `On charge un condensateur de capacité $C$ inconnue à travers un conducteur ohmique $R = ${nt(T.Rk)}$ kΩ, sous une tension $E = ${nt(T.E)}$ V. Le document montre la tension $u_C(t)$ pendant la charge, avec son asymptote $u = E$.`;
 
   const corrections = [
-    `À $t = \\tau$, $u_C = 0{,}63\\,E = 0{,}63\\times ${nt(T.E)} = ${nt(P63 * T.E)}$ V : sur la courbe, cette hauteur correspond à $t = \\tau = ${nt(T.tau)}$ s.`,
+    `À $t = \\tau$, $u_C = \\left(1 - e^{-1}\\right)E \\approx ${nt(P63 * T.E)}$ V : sur la courbe, cette hauteur correspond à $t = \\tau = ${nt(T.tau)}$ s.`,
     `La tangente à l’origine coupe l’asymptote $u = E$ en $t = \\tau$ : on relit $\\tau = ${nt(T.tau)}$ s, par une autre voie.`,
     `$C = \\dfrac{\\tau}{R} = \\dfrac{${nt(T.tau)}}{${sci(T.R)}} = ${sci(T.C)}$ F $= ${nt(CmicroF(T))}$ µF.`,
   ];
