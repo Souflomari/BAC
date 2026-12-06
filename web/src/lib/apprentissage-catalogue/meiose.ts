@@ -83,25 +83,35 @@ export const MEIOSE: CatalogueLecon = {
       capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1"], niveau: 1, optionsQcm: 4,
       erreurs: {
         "phases confondues": "aucune",
-        "haploïde lu comme diploïde": "aucune",
+        "diploïde lu comme haploïde": "aucune",
         "anaphase I et II confondues": "aucune",
         "la méiose, c’est deux mitoses": "meiose.division-i-mitose",
+        "haploïde lu comme diploïde": "aucune",
       },
     },
     "meiose-comptes": {
       capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "tétrades comptées comme chromosomes": "aucune",
+        "chromatides comptées comme chromosomes": "aucune",
         "haploïde = une chromatide": "meiose.haploide-une-chromatide",
         "la quantité d’ADN suit le nombre de chromosomes": "meiose.adn-chromosomes",
+        "un seul pôle compté": "aucune",
       },
     },
     "meiose-courbe": {
       capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-svt 3.1.3", "svt-pc 2.3.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "une chute confondue avec une montée": "aucune",
+        "un gamète placé trop haut": "aucune",
+        "métaphase I placée à q": "aucune",
         "la réduction placée à la division II": "meiose.adn-chromosomes",
+        "deux chutes confondues": "aucune",
         "la phase S confondue avec une chute": "aucune",
-        "la fécondation oubliée": "aucune",
+        "métaphase II placée à 4q": "aucune",
+        "haploïde = q": "aucune",
+        "deux montées confondues": "aucune",
+        "la fécondation confondue avec une chute": "aucune",
       },
     },
     "caryotype-formule": {
@@ -117,6 +127,7 @@ export const MEIOSE: CatalogueLecon = {
       erreurs: {
         "le nombre de types s’additionne (2 × n)": "meiose.additionner-choix",
         "n² au lieu de 2ⁿ": "meiose.additionner-choix",
+        "les homologues restent ensemble": "aucune",
         "une cellule donne tous les types": "aucune",
       },
     },
@@ -130,7 +141,7 @@ export const MEIOSE: CatalogueLecon = {
     "anaphase-alleles": {
       capacites: ["svt-svt 3.1.4", "svt-pc 2.3.4", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "les deux chromosomes paternels toujours ensemble": "aucune",
+        "orientation de l’énoncé non lue": "aucune",
         "chromatides séparées en anaphase I": "meiose.division-i-mitose",
         "homologues séparés en anaphase II": "aucune",
       },
@@ -141,6 +152,7 @@ export const MEIOSE: CatalogueLecon = {
         "échange entre chromosomes de paires différentes": "aucune",
         "échange entre chromatides sœurs": "meiose.soeurs-homologues",
         "4 recombinés sur 4": "aucune",
+        "un seul gamète touché par l’échange": "aucune",
         "confondre parental et recombiné": "aucune",
         "crossing-over hors intervalle compté": "aucune",
       },
@@ -156,9 +168,10 @@ export const MEIOSE: CatalogueLecon = {
     "cycle-caryotype": {
       capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
+        "le gamète garde 2n": "aucune",
         "n + n = n": "aucune",
+        "gamète compté à 2n": "aucune",
         "la fécondation partage": "aucune",
-        "23 paires dans le gamète": "aucune",
       },
     },
     "brassage-identifier": {
@@ -176,11 +189,14 @@ export const MEIOSE: CatalogueLecon = {
         "la méiose, c’est deux mitoses": "meiose.division-i-mitose",
         "anaphase I et II confondues": "aucune",
         "haploïde = q": "meiose.haploide-une-chromatide",
-        "une phase sans justification": "aucune",
+        "cellule c placée trop haut": "aucune",
         "le nombre de types s’additionne": "meiose.additionner-choix",
         "n² au lieu de 2ⁿ": "meiose.additionner-choix",
         "réciter au lieu d’exploiter": "aucune",
+        "une phase sans justification": "aucune",
         "haploïde lu comme diploïde": "aucune",
+        "cellule c placée trop bas": "aucune",
+        "le gamète garde 2n": "aucune",
       },
     },
   },

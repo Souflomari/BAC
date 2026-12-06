@@ -261,15 +261,16 @@ export function dessinCellule(phase, n, { W = 300, H = 220, o = [], w: wImp } = 
     cell(4, 4, W - 8, H - 8); plaque(cx);
     for (let i = 0; i < n; i++) {
       const d = L[i] / 2 + w * 1.4;
-      tige(it, cx - d, yc[i], L[i], 0, "a", 2, w); tige(it, cx + d, yc[i], L[i], 0, "ink", 2, w);
+      const [kg, kd] = side(i) < 0 ? ["a", "ink"] : ["ink", "a"];
+      tige(it, cx - d, yc[i], L[i], 0, kg, 2, w); tige(it, cx + d, yc[i], L[i], 0, kd, 2, w);
     }
     return { W, H, items: it };
   }
   if (phase === "anaphase1") {
     cell(4, 4, W - 8, H - 8);
     for (let i = 0; i < n; i++) {
-      const d = Math.min(W * 0.32, W / 2 - L[i] / 2 - 24);
-      tige(it, cx - d, yc[i], L[i], 0, "a", 2, w); tige(it, cx + d, yc[i], L[i], 0, "ink", 2, w);
+      const d = Math.min(W * 0.32, W / 2 - L[i] / 2 - 24), [kg, kd] = side(i) < 0 ? ["a", "ink"] : ["ink", "a"];
+      tige(it, cx - d, yc[i], L[i], 0, kg, 2, w); tige(it, cx + d, yc[i], L[i], 0, kd, 2, w);
     }
     return { W, H, items: it };
   }
@@ -294,7 +295,7 @@ export function dessinCellule(phase, n, { W = 300, H = 220, o = [], w: wImp } = 
   if (phase === "prophase2" || phase === "metaphase2" || phase === "anaphase2") {
     // une cellule haploïde : un chromosome de chaque paire (celui du côté `o`)
     cell(4, 4, W - 8, H - 8);
-    if (phase !== "prophase2") plaque(cx);
+    if (phase === "metaphase2") plaque(cx);
     for (let i = 0; i < n; i++) {
       const k = o[i] ? "ink" : "a";
       if (phase === "prophase2") tige(it, W * (0.28 + 0.44 * ((i * 0.618) % 1)), yc[i], Math.min(L[i], W * 0.4), 0.35 * (i % 2 ? 1 : -1), k, 2, w);

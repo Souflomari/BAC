@@ -32,7 +32,7 @@
  *   mit  garde : 1 réduit la méiose et dessine à côté la mitose (les chromosomes alignés un par un)
  * Couleurs : des classes seulement ; le chromosome d'origine paternelle est en `k-a`, celui de la mère en `k-ink`.
  */
-import { etat, lignesCompteur, gametes, typesDe } from "./meiose-outils";
+import { N2, etat, lignesCompteur, gametes, typesDe } from "./meiose-outils";
 
 const CY = 342;                         // l'axe du fuseau (horizontal)
 const PL = 500;                         // le plan équatorial
@@ -104,7 +104,7 @@ export function scenesD(ctx, O) {
   scene("division", {
     p: { u: 0, o: 0, al: 0, tet: 0, cnt: 0, gam: 0, cmp: 0, frz: 0, mit: 0, rep: 1, alc: 0, pt: 1 },
     build(g) {
-      this.ti = titre(g, "Méiose d’une cellule à 2*n* = 4", "");
+      this.ti = titre(g, `Méiose d’une cellule à 2*n* = ${N2}`, "");
       this.frz = E("g", {}, g);
       [[190, "départ : 2*n*", "t-lab s-ink"], [345, "division I →", "t-lab2 s-a"], [500, "*n*", "t-lab s-ink"], [655, "division II →", "t-lab s-dim"], [810, "*n*", "t-lab s-ink"]].forEach(([x, t, c]) => fx(this.frz, x, 122, t, c, "middle"));
       /* le fond : les cellules, le noyau, les tétrades, les plaques */
@@ -150,7 +150,7 @@ export function scenesD(ctx, O) {
     render() {
       const p = this.p, u = clamp(p.u, 0, 6), rp = clamp(p.rep, 0, 1), alc = clamp(p.alc, 0, 1), pt = clamp(p.pt, 0, 1), o = p.o, mit = clamp(p.mit, 0, 1), al = clamp(p.al, 0, 1);
       const s = lerp(1, 0.7, mit), X = (x) => 500 + (x - 500) * s - 170 * mit, Y = (y) => CY + (y - CY) * s, Ls = (l) => l * s;
-      this.ti.set("Méiose d’une cellule à 2*n* = 4", u < 0.5 && rp < 0.5 ? "Avant la phase S : chromosomes non copiés" : u < 0.5 && rp < 1 ? "Phase S : l’ADN est copié" : SOUS(u));
+      this.ti.set(`Méiose d’une cellule à 2*n* = ${N2}`, u < 0.5 && rp < 0.5 ? "Avant la phase S : chromosomes non copiés" : u < 0.5 && rp < 1 ? "Phase S : l’ADN est copié" : SOUS(u));
       show(this.MG, mit); show(this.capM, mit); show(this.capT, mit);
       show(this.frz, clamp(p.frz, 0, 1));
       /* les cellules : une, deux (cytocinèse de la division I), quatre (division II) */

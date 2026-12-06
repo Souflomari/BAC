@@ -91,11 +91,11 @@ const STEPS = [
 { cle: "v-savoir", beat: 0, scene: "zoom", set: { z: 0 }, seq: [{ p: { z: 3 }, d: 2600, w: 300 }], ctl: "saut", sujet: "chromosome et chromatides",
   text: ["Avant l’énigme, un test sur le chromosome. Réussi du premier coup, il te permet de passer le rappel.", { t: "Un chromosome en forme de X, c’est…", fort: true }],
   verifie: VF([
-    ["un chromosome dupliqué", true, "Oui : les deux bras du X sont deux chromatides identiques, les copies l’une de l’autre."],
-    ["deux chromosomes collés", false, "Tu as pris les deux bras du X pour deux chromosomes. Ce sont les deux chromatides d’un seul chromosome dupliqué.", "Les deux bras du X sont-ils des copies l’un de l’autre ?"],
-    ["la forme de tout chromosome", false, "Tu as cru que tout chromosome a la forme d’un X. Avant la copie de l’ADN, il n’a qu’une chromatide.", "Un chromosome qui n’a pas encore été copié a-t-il deux bras ?"]]) },
+    ["un chromosome dupliqué", true, "Oui : les deux bâtonnets du X sont deux chromatides identiques, les copies l’une de l’autre."],
+    ["deux chromosomes collés", false, "Tu as pris les deux bâtonnets du X pour deux chromosomes. Ce sont les deux chromatides d’un seul chromosome dupliqué.", "Les deux bâtonnets du X sont-ils des copies l’un de l’autre ?"],
+    ["la forme de tout chromosome", false, "Tu as cru que tout chromosome a la forme d’un X. Avant la copie de l’ADN, il n’a qu’une chromatide.", "Un chromosome qui n’a pas encore été copié a-t-il deux chromatides ?"]]) },
 { cle: "sav-chromatides", beat: 0, scene: "division", set: DV({ u: 0, rep: 0 }), seq: [{ p: { rep: 1 }, d: 2400, w: 700 }],
-  text: ["Voici une cellule à 4 chromosomes. Avant de se diviser, elle copie son ADN : c’est la phase S.",
+  text: [`Voici une cellule à ${N2} chromosomes. Avant de se diviser, elle copie son ADN : c’est la phase S.`,
     { t: "Un chromosome non copié n’a qu’une [[chromatide]], une seule molécule d’ADN.", a: 0 },
     { t: "Après la copie, il en a deux : des chromatides sœurs, identiques tant qu’il n’y a pas eu de crossing-over, reliées par le [[centromere|centromère]].", a: 0, fort: true }] },
 
@@ -204,15 +204,15 @@ const STEPS = [
   text: [`Chez l’Homme, 2<i>n</i> = ${H.n2} : ${H.auto} paires d’[[autosome|autosomes]] et une paire de [[gonosome|chromosomes sexuels]], XX chez la femme, XY chez l’homme.`,
     `On écrit 2<i>n</i> = ${H.n2 - 2}A + XY chez l’homme.`, { t: "Quelle est la formule d’un spermatozoïde ?", fort: true }],
   pari: { label: "Réponds", ...VF([
-    [`<i>n</i> = ${H.auto}A + X (ou Y)`, true, `Oui : X et Y sont homologues, ils se séparent à la division I comme les autres paires. Un spermatozoïde porte X ou Y.`],
-    [`<i>n</i> = ${H.auto}A + XY`, false, "Tu as gardé la paire XY ensemble. X et Y sont homologues : ils se séparent à la division I, comme les autres paires.", "X et Y forment une paire : que devient une paire dans un gamète ?"],
+    [`<i>n</i> = ${H.auto}A + X (ou Y)`, true, `Oui : X et Y forment une paire : ils se séparent à la division I, comme les autres paires. Un spermatozoïde porte X ou Y.`],
+    [`<i>n</i> = ${H.auto}A + XY`, false, "Tu as gardé la paire XY ensemble. X et Y forment une paire : ils se séparent à la division I, comme les autres paires.", "X et Y forment une paire : que devient une paire dans un gamète ?"],
     [`<i>n</i> = ${H.n}A + X`, false, `Tu as divisé ${H.n2} au lieu de ${H.n2 - 2}. Les ${H.n2 - 2} autosomes donnent ${H.auto} ; le gonosome se compte à part.`, "Combien d’autosomes dans la cellule ? Et dans le gamète ?"]]) } },
 { cle: "courbe", beat: 4, scene: "adn", set: { seg: 0, mit: 0, hl: 0, pal: 0, fec: 0, lab2: 0 }, seq: [{ p: { seg: 3 }, d: 3000, w: 300 }, { p: { seg: 5 }, d: 2200, w: 300 }], sujet: "la courbe de l’ADN",
   text: [{ t: `La quantité d’ADN double en phase S, puis la division I la partage : ${ADN_G1}<i>q</i>, ${ADN_S}<i>q</i>, ${ADN_DIV1}<i>q</i>.`, a: 0 }, { t: "Elle descend encore une fois.", a: 1 }, { t: `Que représente la chute de ${ADN_DIV1}<i>q</i> à <i>q</i> ?`, a: 1, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: 1, lab2: 1 }, d: 900 }], ...VF([
     ["la division II, qui sépare les chromatides sœurs", true, "Oui : la seconde chute est la division II, où les chromatides sœurs se séparent et se partagent entre deux cellules."],
     ["la réduction du nombre de chromosomes", false, "Tu as confondu quantité d’ADN et nombre de chromosomes. La réduction a eu lieu à la première chute, à la division I.", "Combien de chromosomes avant et après cette seconde chute ?"],
-    ["la phase S, qui copie l’ADN", false, "La phase S fait monter la courbe, de 2<i>q</i> à 4<i>q</i>. Une chute est un partage de l’ADN entre deux cellules.", "La phase S fait-elle monter ou descendre la quantité d’ADN ?"]]) } },
+    ["la phase S, qui copie l’ADN", false, `La phase S fait monter la courbe, de ${ADN_G1}<i>q</i> à ${ADN_S}<i>q</i>. Une chute est un partage de l’ADN entre deux cellules.`, "La phase S fait-elle monter ou descendre la quantité d’ADN ?"]]) } },
 { cle: "schema-phases", beat: 4, scene: "schema", set: { on: 1, pl: 0 }, ctl: "schema", need: () => S.schema >= REPERES.length, needLabel: "Place les légendes", sujet: "légender les phases",
   text: [{ t: "Trois questions décident d’une phase : des paires ? une ou deux chromatides ? sur la plaque ou vers les pôles ?", fort: true }, "Pour chaque repère, du 1 au 6, choisis la légende."] },
 
@@ -236,8 +236,8 @@ const STEPS = [
   text: ["Dans la figure, une seule cellule fait sa méiose, sans crossing-over.", { t: "Combien de types de gamètes produit-elle ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { u: 6 }, d: 4200 }, { p: { gam: 1 }, d: 600 }], apres: { html: "Pour chaque paire, un gamète reçoit soit le chromosome du père, soit celui de la mère : 2 choix." }, ...VF([
     [`${typesDe(0, 0, 1).length}`, true, `Oui : une cellule n’a qu’une orientation à la métaphase I, donc ${typesDe(0, 0, 1).length} types de gamètes (ici ${G_SANS.join(" et ")}).`],
-    [`${typesDe(0, 0, 1).length * 2}`, false, "Tu as confondu une cellule et l’ensemble des cellules. Les 4 types viennent de cellules orientées différemment : une cellule n’a qu’une orientation.", "Combien d’orientations une même cellule a-t-elle à la métaphase I ?"],
-    ["1", false, "Les deux homologues d’une paire partent dans des cellules différentes : les 4 gamètes ne sont pas tous identiques.", "Les deux homologues d’une paire partent-ils dans la même cellule ?"]]) } },
+    [`${typesDe(0, 0, 1).length * 2}`, false, `Tu as confondu une cellule et l’ensemble des cellules. Les ${types(2)} types viennent de cellules orientées différemment : une cellule n’a qu’une orientation.`, "Combien d’orientations une même cellule a-t-elle à la métaphase I ?"],
+    ["1", false, `Les deux homologues d’une paire partent dans des cellules différentes : les ${etat(8).cellules} gamètes ne sont pas tous identiques.`, "Les deux homologues d’une paire partent-ils dans la même cellule ?"]]) } },
 { cle: "deux-paires", beat: 5, scene: "table", set: { rows: 2, vis: 2, pr: 1, prv: 1, cpl: 0, cv: 0, big: 0, cro: 0 },
   text: ["Avec ces 2 paires, chez un individu entier, des milliers de cellules font leur méiose.", { t: `Dans quelles proportions sortent les ${types(2)} types de gamètes ?`, fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { prv: 2 }, d: 600 }], opts: [
@@ -307,18 +307,18 @@ const STEPS = [
 { cle: "v-cycle", beat: 7, scene: "adn", set: { seg: 5, mit: 0, hl: 0, pal: 0, fec: 0 }, seq: [{ p: { fec: 1 }, d: 2000, w: 400 }], sujet: "méiose et fécondation alternent",
   text: [`Méiose et fécondation alternent : 2<i>n</i>, puis <i>n</i>, puis de nouveau 2<i>n</i>. La courbe remonte de <i>q</i> à ${ADN_ZYGOTE}<i>q</i>.`, { t: "Sans la méiose, que ferait la fécondation au nombre de chromosomes ?", fort: true }],
   verifie: { apres: { html: "Le caryotype de l’espèce se maintient ainsi de génération en génération." }, ...VF([
-    ["elle le doublerait à chaque génération", true, "Oui : deux lots de 2<i>n</i> font 4<i>n</i>. C’est l’énigme de l’Ascaris, 4 + 4 = 8."],
-    ["rien : il resterait le même", false, "Tu as oublié que deux lots de 2<i>n</i> se réunissent : 4<i>n</i>. C’est l’énigme de l’Ascaris, 4 + 4 = 8.", "Que donnent deux lots de 2n réunis ?"],
+    ["elle le doublerait à chaque génération", true, `Oui : deux lots de 2<i>n</i> font 4<i>n</i>. C’est l’énigme de l’Ascaris, ${A4.n2} + ${A4.n2} = ${2 * A4.n2}.`],
+    ["rien : il resterait le même", false, `Tu as oublié que deux lots de 2<i>n</i> se réunissent : 4<i>n</i>. C’est l’énigme de l’Ascaris, ${A4.n2} + ${A4.n2} = ${2 * A4.n2}.`, "Que donnent deux lots de 2n réunis ?"],
     ["elle le diviserait par deux", false, "La fécondation réunit, elle ne partage pas. Sans méiose, les lots s’ajoutent.", "La fécondation partage-t-elle ou réunit-elle ?"]]) } },
 
 /* ===== 8. retour à l'énigme ===== */
 { cle: "retour-moitie", beat: 8, scene: "meiose", set: { ...MEIOSE_0, fec: 1, esp: "ascaris4", fcnt: 1, zyg: 0 }, sujet: "un chromosome de chaque paire",
   text: () => [{ 1: "Ton pari du début était le bon : un chromosome de chaque paire, au hasard, paire par paire.", 0: "Tu avais parié sur « toujours celui du père » : ce n’est pas le cas, le hasard choisit dans chaque paire.", 2: "Tu avais parié sur « tout le père ou toute la mère » : ce n’est pas le cas, chaque paire choisit à son tour." }[ctx.rep("quelle-moitie")] || "La première question est résolue : un chromosome de chaque paire.",
-    "Le gamète reçoit un chromosome de chaque paire ; lequel des deux, c’est le hasard de l’orientation.", { t: "Pourquoi le spermatozoïde de l’Ascaris a-t-il 2 chromosomes ?", fort: true }],
+    "Le gamète reçoit un chromosome de chaque paire ; lequel des deux, c’est le hasard de l’orientation.", { t: `Pourquoi le spermatozoïde de l’Ascaris a-t-il ${A4.n} chromosomes ?`, fort: true }],
   pari: { label: "Réponds", ...VF([
     ["la division I a séparé les homologues", true, "Oui : la division I sépare les deux chromosomes de chaque paire, le gamète en reçoit un."],
     ["la division II a séparé ses chromatides", false, "Tu as pensé à la division II. Elle sépare des chromatides et garde <i>n</i> : c’est la division I qui réduit.", "Quelle division fait passer de 2n à n ?"],
-    ["il en a perdu 2 au hasard", false, "Il n’a pas perdu 2 chromosomes au hasard : il en a un de chaque paire, jamais deux de la même.", "Chaque gamète reçoit-il toujours un chromosome de chaque paire ?"]]) } },
+    [`il en a perdu ${A4.n} au hasard`, false, `Il n’a pas perdu ${A4.n} chromosomes au hasard : il en a un de chaque paire, jamais deux de la même.`, "Chaque gamète reçoit-il toujours un chromosome de chaque paire ?"]]) } },
 { cle: "retour-freres", beat: 8, scene: "table", set: { rows: 23, vis: 23, big: 1, cpl: 0, pr: 0, cro: 0 }, sujet: "deux frères presque jamais identiques",
   text: ["Deux frères, nés du même père : voyons s’ils se ressemblent. Le père a déjà un fils.", { t: "Quelle est la probabilité qu’un second enfant reçoive de lui exactement les mêmes chromosomes, sans crossing-over ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Avec le crossing-over et la mère, c’est encore beaucoup moins : deux frères ne sont presque jamais identiques. <b>L’énigme est résolue.</b>" }, ...VF([
@@ -362,7 +362,7 @@ const STEPS = [
   pari: { label: "La ligne pour b ?", apres: { html: `La cellule c : ${N} chromosomes à 2 chromatides, aucune paire, alignés sur la plaque : <b>métaphase II</b>. (0,25 indicatif chacune)` }, ...VF([
     [`b : ${N} chromosomes à 1 chromatide par pôle, aucune paire : anaphase II`, true, "Oui : on sépare des chromatides dans une cellule haploïde. (0,25 indicatif)"],
     [`b : ${N} chromosomes partent vers chaque pôle : anaphase I`, false, "Tu as retenu « des chromosomes partent vers les pôles ». En anaphase I, chaque chromosome a deux chromatides ; ici une seule.", "En anaphase I, les chromosomes ont-ils une ou deux chromatides ?"],
-    [`b : ${N} chromosomes à 1 chromatide par pôle : anaphase de mitose`, false, `En mitose, chaque pôle recevrait ${N2} chromosomes (2<i>n</i>). Ici, ${N} par pôle et aucune paire : la cellule est haploïde, c’est l’anaphase II.`, "Combien de chromosomes vers chaque pôle en mitose, pour 2n = 4 ?"]]) } },
+    [`b : ${N} chromosomes à 1 chromatide par pôle : anaphase de mitose`, false, `En mitose, chaque pôle recevrait ${N2} chromosomes (2<i>n</i>). Ici, ${N} par pôle et aucune paire : la cellule est haploïde, c’est l’anaphase II.`, `Combien de chromosomes vers chaque pôle en mitose, pour 2n = ${N2} ?`]]) } },
 { cle: "bac-courbe", beat: 9, scene: "bac", set: { doc: 1, e1: 1, e2: 0, foc: 2 }, sujet: "situer une cellule sur la courbe",
   text: ["Question 2 : situe les cellules sur la courbe (barème indicatif : 0,75).", { t: "Où placer la cellule c ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { e2: 1 }, d: 1200 }], ...VF([
@@ -373,9 +373,9 @@ const STEPS = [
   text: ["Question 3 : montre que les gamètes sont haploïdes et différents (barème indicatif : 0,25 par ligne).", "Voici la première ligne de la copie."],
   deriv: [{ tex: "", alt: "La division I sépare les homologues : 2n devient n, les cellules sont haploïdes.",
     h: "La division I sépare les homologues : 2<i>n</i> devient <i>n</i>, les cellules sont haploïdes.", r: "C’est la preuve de « haploïdes ». (0,25 indicatif)" }],
-  pari: { label: "La ligne qui prouve « différents » ?", apres: { html: "Dernière ligne : un crossing-over en prophase I ajoute des combinaisons nouvelles. (0,25 indicatif)" }, ...VF([
+  pari: { label: "La ligne qui prouve « différents » ?", apres: { html: "Ligne suivante : la division II sépare les chromatides sœurs : <i>n</i> reste <i>n</i>, chaque gamète vaut <i>q</i>. (0,25 indicatif)<br>Dernière ligne : un crossing-over en prophase I ajoute des combinaisons nouvelles. (0,25 indicatif)" }, ...VF([
     [`Chaque paire s’oriente au hasard en métaphase I : ${sup(2, N)} = ${types(N)} types de gamètes`, true, `Oui : le hasard de l’orientation donne ${types(N)} types pour ${N} paires. (0,25 indicatif)`],
-    ["La division II sépare des chromatides différentes : 4 types de gamètes", false, "Tu as pensé que la division II brasse. Elle sépare des chromatides sœurs, identiques sans crossing-over.", "Deux chromatides sœurs sont-elles différentes, sans crossing-over ?"],
+    [`La division II sépare des chromatides différentes : ${types(N)} types de gamètes`, false, "Tu as pensé que la division II brasse. Elle sépare des chromatides sœurs, identiques sans crossing-over.", "Deux chromatides sœurs sont-elles différentes, sans crossing-over ?"],
     ["Une mutation à chaque méiose crée de nouveaux allèles dans les gamètes", false, "Tu as confondu brassage et mutation. La mutation n’a pas lieu à chaque méiose : le hasard des paires suffit.", "La mutation a-t-elle lieu à chaque méiose ?"]]) } },
 { cle: "bac-2", beat: 9, scene: "bac", set: { ex2: 1, e1: 0, e2: 0, sch: 0, foc: 0 }, sujet: "nommer l’anaphase I",
   text: [`À toi, avec un second exercice type : un animal à 2<i>n</i> = ${N2_BAC2}, une cellule en anaphase, ${N_BAC2} chromosomes à 2 chromatides vers chaque pôle.`, "Consigne : nomme la phase et justifie.", { t: "Quelle est la première ligne de la copie ?", fort: true }],
@@ -423,9 +423,9 @@ const STEPS = [
 /* ---------- les mots ---------- */
 const mots = {
   caryotype: { t: "caryotype", d: "L’ensemble des chromosomes d’une cellule, photographiés pendant une mitose, rangés par paires de même taille et de même forme, et numérotés." },
-  homologue: { t: "chromosomes homologues", d: "Les deux chromosomes d’une même paire : l’un vient du père, l’autre de la mère. Ils portent les mêmes gènes, aux mêmes places, mais pas forcément les mêmes allèles." },
+  homologue: { t: "chromosomes homologues", d: "Les deux chromosomes d’une même paire : l’un vient du père, l’autre de la mère. Ils portent les mêmes gènes, aux mêmes places, mais pas forcément les mêmes allèles (X et Y font exception : ils forment une paire sans porter tous les mêmes gènes)." },
   allele: { t: "allèle", d: "Une version d’un gène. Chez un individu, les deux chromosomes d’une paire portent chacun une version du même gène : les deux allèles peuvent différer, A et a." },
-  autosome: { t: "autosome", d: "Un chromosome qui n’est pas un chromosome sexuel. Chez l’Homme, 44 autosomes, soit 22 paires." },
+  autosome: { t: "autosome", d: `Un chromosome qui n’est pas un chromosome sexuel. Chez l’Homme, ${H.n2 - 2} autosomes, soit ${H.auto} paires.` },
   gonosome: { t: "gonosome", d: "Un chromosome sexuel : X ou Y. Une femme a deux X (XX), un homme un X et un Y (XY)." },
   diploide: { t: "diploïde", d: "Une cellule diploïde a ses chromosomes en paires : 2<i>n</i> chromosomes." },
   haploide: { t: "haploïde", d: "Une cellule haploïde a un chromosome de chaque paire : <i>n</i> chromosomes. C’est le cas des gamètes. Elle peut avoir des chromosomes à deux chromatides." },
