@@ -283,11 +283,16 @@ export const EXERCICES = [
             { t: "une capacité égale à la moyenne", fb: "La capacité équivalente n’est jamais la moyenne : elle se calcule par la somme (parallèle) ou la somme des inverses (série).", erreur: "moyenne des capacités" }]) },
         ],
         correction: [
-          { tex: serie ? `\\dfrac{1}{C_{\\text{éq}}} = ${Cs.map((c) => `\\dfrac{1}{${num(c, 3)}}`).join(" + ")} \\Rightarrow C_{\\text{éq}} \\approx ${num(ser, 3)}\\ \\mu\\text{F}` : `C_{\\text{éq}} = ${Cs.map((c) => num(c, 3)).join(" + ")} = ${num(par, 3)}\\ \\mu\\text{F}`, r: serie ? "En série, les inverses s’ajoutent." : "En parallèle, les capacités s’ajoutent." },
           ...(serie
-            ? [{ tex: `\\dfrac{1}{C_${n}} = \\dfrac{1}{${num(aff, 3)}} - ${connus.map((c) => `\\dfrac{1}{${num(c, 3)}}`).join(" - ")} \\approx ${num(rest, 3)}\\ \\mu\\text{F}^{-1}`, r: "En série, on retranche les inverses des capacités connues." },
-              { tex: `C_${n} = \\dfrac{1}{${num(rest, 3)}} \\approx ${num(x2, 3)}\\ \\mu\\text{F}`, r: "On inverse pour revenir à la capacité." }]
-            : [{ tex: `C_${n} = C_{\\text{éq}} - ${connus.length > 1 ? "\\left(" : ""}${connus.map((c) => num(c, 3)).join(" + ")}${connus.length > 1 ? "\\right)" : ""} = ${num(aff, 3)} - ${num(somme(connus), 3)} = ${num(x2, 3)}\\ \\mu\\text{F}`, r: "En parallèle, on retranche les capacités connues." }]),
+            ? [{ tex: `\\dfrac{1}{C_{\\text{éq}}} = ${Cs.map((c) => `\\dfrac{1}{${num(c, 3)}}`).join(" + ")}`, r: "En série, les inverses s’ajoutent." },
+              { tex: `C_{\\text{éq}} \\approx ${num(ser, 3)}\\ \\mu\\text{F}`, r: "On inverse pour revenir à la capacité." }]
+            : [{ tex: `C_{\\text{éq}} = ${Cs.map((c) => num(c, 3)).join(" + ")} = ${num(par, 3)}\\ \\mu\\text{F}`, r: "En parallèle, les capacités s’ajoutent." }]),
+          ...(serie
+            ? [{ tex: `\\dfrac{1}{C_${n}} = \\dfrac{1}{${num(aff, 3)}} - ${connus.map((c) => `\\dfrac{1}{${num(c, 3)}}`).join(" - ")}`, r: "Second montage, en série : on retranche les inverses des capacités connues." },
+              { tex: `\\dfrac{1}{C_${n}} \\approx ${num(rest, 3)}\\ \\mu\\text{F}^{-1}`, r: "L’inverse de la capacité cherchée." },
+              { tex: `C_${n} \\approx ${num(x2, 3)}\\ \\mu\\text{F}`, r: "On inverse pour revenir à la capacité." }]
+            : [{ tex: `C_${n} = C_{\\text{éq}} - ${connus.length > 1 ? "\\left(" : ""}${connus.map((c) => num(c, 3)).join(" + ")}${connus.length > 1 ? "\\right)" : ""}`, r: "Second montage, en parallèle : on retranche les capacités connues." },
+              { tex: `C_${n} = ${num(aff, 3)} - ${num(somme(connus), 3)} = ${num(x2, 3)}\\ \\mu\\text{F}`, r: "Valeur numérique." }]),
         ],
       };
     },
@@ -466,7 +471,7 @@ export const EXERCICES = [
             pieges: pieges(C_, tol, [{ v: CfauxOrd, fb: "Tu as pris l’ordonnée à l’origine pour $1/(RC)$ : c’est $E/(RC)$. Il faut aussi $E$, lue où la droite coupe l’axe.", erreur: "ordonnée prise pour 1/(RC)" }, { v: CfauxPente, fb: "Tu as pris la pente pour $RC$ : elle vaut $-1/(RC)$. Ici $RC = 1/|\\text{pente}|$.", erreur: "pente prise pour RC" }]) },
         ],
         correction: [
-          { tex: `u_C = 0 : \\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = \\dfrac{E}{RC} = ${num(a, 4)}\\ \\text{V·s}^{-1}`, r: "L’ordonnée à l’origine." },
+          { tex: `u_C = 0 : \\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = \\dfrac{E}{RC} = ${num(a, 3)}\\ \\text{V·s}^{-1}`, r: "L’ordonnée à l’origine." },
           { tex: `RC = \\dfrac{E}{${num(a, 3)}} = \\dfrac{${num(T.E, 2)}}{${num(a, 3)}} = ${num(tau, 3)}\\ \\text{s}`, r: "$E$ est lue à l’intersection avec l’axe des abscisses." },
           { tex: `C = \\dfrac{RC}{R} = \\dfrac{${num(tau, 3)}}{${milliers(T.R)}} = ${num(C_, 3)}\\ \\mu\\text{F}`, r: "$R$ en ohms : $C$ sort en farads, puis en µF." },
         ],
@@ -661,7 +666,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `u_R + u_C = E \\;;\\; u_R = R\\,i \\;;\\; i = C\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}`, r: "La maille, la loi d’Ohm et la relation du condensateur." },
-          { tex: `RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E \\;\\Rightarrow\\; \\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + \\dfrac{1}{RC}\\,u_C = \\dfrac{E}{RC}`, r: "On divise par $RC$." },
+          { tex: `RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E`, r: "On remplace $u_R$ et $i$ dans la maille." },
+          { tex: `\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + \\dfrac{1}{RC}\\,u_C = \\dfrac{E}{RC}`, r: "On divise par $RC$." },
           { tex: `i(t) = C\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = \\dfrac{E}{R}\\,e^{-t/RC}`, r: "On dérive $u_C = E(1 - e^{-t/RC})$, puis on multiplie par $C$." },
           { tex: `R = \\dfrac{E}{i_0} = \\dfrac{${num(T.E, 2)}}{${num(i0 * 1e-3, 3)}} = ${milliers(T.R)}\\ \\Omega`, r: "Littéral, puis numérique." },
           { tex: `C = \\dfrac{\\tau}{R} = \\dfrac{${num(tauMs * 1e-3, 3)}}{${milliers(T.R)}} = ${num(T.C, 3)}\\ \\mu\\text{F}`, r: "$\\tau$ est lue là où la tangente coupe le palier." },
