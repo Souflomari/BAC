@@ -93,13 +93,14 @@ export const EXERCICES = [
     titre: "Du brin transcrit à l’ARNm",
     niveau: 1,
     capacites: CAP("2.2.1"),
-    erreurs: ["recopier le brin transcrit en changeant T en U", "garder T dans l’ARNm"],
+    erreurs: ["recopier le brin transcrit en changeant T en U", "garder T dans l’ARNm", "écrire l’ARNm à l’envers"],
     gen(h) {
       let s;
       do s = triplets(h, h.int(3, 5)).join("");
       while (!s.includes("T"));
       const t = compl(s),
-        R = toARN(s);
+        R = toARN(s),
+        envers = [...R].reverse().join("");
       return {
         enonce: `<p>Voici un fragment du <b>brin transcrit</b> d’un gène, écrit de 3′ vers 5′ :</p><p>3′-${groupe(t)}-5′</p>`,
         questions: [
@@ -113,6 +114,7 @@ export const EXERCICES = [
             pieges: [
               { v: toARN(t), fb: "Tu as recopié le brin transcrit en changeant T en U. Mais l’ARNm est son complémentaire : en face de A, U ; en face de T, A ; G et C s’échangent.", erreur: "recopier le brin transcrit en changeant T en U" },
               { v: s, fb: "Le bon complémentaire, mais avec des T : dans l’ARNm, en face d’un A, on place un U.", erreur: "garder T dans l’ARNm" },
+              ...(envers !== R && envers !== s && envers !== toARN(t) ? [{ v: envers, fb: "Les bonnes bases, mais à l’envers : le brin donné est écrit de 3′ vers 5′, et l’ARNm se lit de 5′ vers 3′. Écris-le en partant du côté gauche du brin donné.", erreur: "écrire l’ARNm à l’envers" }] : []),
             ],
           },
         ],
@@ -131,7 +133,7 @@ export const EXERCICES = [
     titre: "Ce brin, je le complémente ou non ?",
     niveau: 1,
     capacites: CAP("2.2.1", "2.2.2"),
-    erreurs: ["complémenter le brin non transcrit", "recopier le brin transcrit en changeant T en U", "transcrire un ARNm"],
+    erreurs: ["complémenter le brin non transcrit", "recopier le brin transcrit en changeant T en U", "transcrire un ARNm", "prendre l’ADN pour l’ARNm", "écrire l’ARNm à l’envers", "garder T dans l’ARNm"],
     gen(h) {
       const s = triplets(h, 3).join("");
       const cas = h.pick([
@@ -148,17 +150,24 @@ export const EXERCICES = [
         comp: { t: "Prendre le complémentaire, avec U en face de A", fb: "C’est le geste pour le brin transcrit, celui que lit l’ARN polymérase.", erreur: "complémenter le brin non transcrit" },
         rien: { t: "Rien : découper directement en codons", fb: "C’est le geste quand on a déjà l’ARNm.", erreur: "transcrire un ARNm" },
       };
-      const opts = h.melange(Object.entries(fbs).map(([k, o]) => (k === cas.geste ? { t: o.t, ok: true } : { t: o.t, fb: o.fb + " Relis ce que le document donne.", erreur: o.erreur })));
+      /* l'erreur se lit sur le couple (ce que le document donne, ce que l'élève choisit) */
+      const erreurDe = (donne, choisi) =>
+        donne === "rien" ? "transcrire un ARNm"
+          : choisi === "rien" ? "prendre l’ADN pour l’ARNm"
+            : donne === "copie" ? "complémenter le brin non transcrit"
+              : "recopier le brin transcrit en changeant T en U";
+      const opts = h.melange(Object.entries(fbs).map(([k, o]) => (k === cas.geste ? { t: o.t, ok: true } : { t: o.t, fb: o.fb + " Relis ce que le document donne.", erreur: erreurDe(cas.geste, k) })));
       const pieges = [];
       if (cas.geste === "copie") pieges.push({ v: toARN(compl(s)).slice(0, 3), fb: "Tu as complémenté un brin qui a déjà la séquence de l’ARNm.", erreur: "complémenter le brin non transcrit" });
       if (cas.geste === "comp") pieges.push({ v: toARN(compl(s)).slice(0, 3), fb: "Tu as recopié le brin transcrit. L’ARNm est son complémentaire.", erreur: "recopier le brin transcrit en changeant T en U" });
       if (cas.geste === "rien") pieges.push({ v: toARN(compl(s)).slice(0, 3), fb: "Le document donne déjà l’ARNm : il n’y a rien à complémenter.", erreur: "transcrire un ARNm" });
       if (c1.includes("U")) pieges.push({ v: ADN(c1), fb: "Les bonnes bases, mais un ARN n’a pas de T : U à la place.", erreur: "garder T dans l’ARNm" });
+      if (cas.geste === "comp") pieges.push({ v: [...R].reverse().join("").slice(0, 3), fb: "Les bonnes bases, mais lues à l’envers : le brin est écrit de 3′ vers 5′, et l’ARNm se lit de 5′ vers 3′. Pars du côté gauche du brin donné.", erreur: "écrire l’ARNm à l’envers" });
       return {
         enonce: `<p>Un document donne ${cas.dit} :</p><p>${cas.brin}</p>`,
         questions: [
           { type: "qcm", q: "Pour écrire l’ARNm, quel est ton geste ?", options: opts },
-          { type: "texte", q: "Écris le premier codon de l’ARNm (côté 5′).", reponse: c1, aide: "trois bases", indice: "Repère d’abord quel brin est donné : le brin transcrit se complémente, le brin non transcrit se recopie (U à la place de T). Puis lis depuis l’extrémité 5′ de l’ARNm.", pieges: pieges.filter((p) => p.v !== c1) },
+          { type: "texte", q: "Écris le premier codon de l’ARNm (côté 5′).", reponse: c1, aide: "trois bases", indice: "Repère d’abord quel brin est donné : le brin transcrit se complémente, le brin non transcrit se recopie (U à la place de T). Puis lis depuis l’extrémité 5′ de l’ARNm.", pieges: pieges.filter((p, i, a) => p.v !== c1 && a.findIndex((y) => y.v === p.v) === i) },
         ],
         correction: [
           { t: cas.geste === "rien" ? "Le document donne l’ARNm : on le découpe en codons, sans rien transformer." : cas.geste === "copie" ? "Ce brin a la séquence du brin non transcrit : l’ARNm a les mêmes bases, U à la place de T." : "Ce brin est le brin transcrit : l’ARNm est son complémentaire, U en face de A." },
@@ -175,7 +184,7 @@ export const EXERCICES = [
     titre: "L’ADN et l’ARNm : ce qui change",
     niveau: 1,
     capacites: CAP("2.2.1"),
-    erreurs: ["mettre T dans l’ARN", "ARNm à deux brins", "confondre ribose et désoxyribose", "confondre nucléotide et codon"],
+    erreurs: ["mettre T dans l’ARN", "ARNm à deux brins", "confondre ribose et désoxyribose", "confondre nucléotide et codon", "l’ADN quitte le noyau", "confondre ARN et protéine"],
     gen(h) {
       const vrais = [
         "L’ARNm contient du ribose ; l’ADN, du désoxyribose.",
@@ -190,7 +199,10 @@ export const EXERCICES = [
         { t: "L’ADN sort du noyau pour être traduit.", fb: "L’ADN reste dans le noyau ; c’est l’ARNm qui sort et qui est traduit.", erreur: "l’ADN quitte le noyau" },
         { t: "L’ARNm est une chaîne d’acides aminés.", fb: "L’ARNm est une suite de nucléotides ; c’est la protéine qui est une chaîne d’acides aminés.", erreur: "confondre ARN et protéine" },
       ];
-      const opts = h.melange([{ t: h.pick(vrais), ok: true }, ...h.melange(faux).slice(0, 2)]);
+      /* la phrase fausse qui nie la phrase vraie tirée n'est jamais proposée : on ne choisirait qu'entre deux options */
+      const contraire = [2, 1, 0, 3];   // faux[contraire[i]] est l'inverse de vrais[i]
+      const iv = h.int(0, vrais.length - 1);
+      const opts = h.melange([{ t: vrais[iv], ok: true }, ...h.melange(faux.filter((_, i) => i !== contraire[iv])).slice(0, 2)]);
       const arn = h.pick([true, false]);
       const nuA = { t: "un phosphate, du ribose et une base (A, U, G ou C)", fb: "C’est un nucléotide d’ARN : ribose et uracile.", erreur: "confondre ribose et désoxyribose" };
       const nuD = { t: "un phosphate, du désoxyribose et une base (A, T, G ou C)", fb: "C’est un nucléotide d’ADN : désoxyribose et thymine.", erreur: "confondre ribose et désoxyribose" };
@@ -344,10 +356,12 @@ export const EXERCICES = [
         ...Object.keys(ph).map((k) => (k === ev.p ? { t: k, ok: true } : { t: k, fb: `${art[k]} : ${ph[k].charAt(0).toLowerCase()}${ph[k].slice(1)}`, erreur: "confondre les phases de la traduction" })),
         { t: "transcription", fb: "La transcription est la copie du gène en ARNm, dans le noyau. Ici, le ribosome traduit : c’est la traduction.", erreur: "confondre transcription et traduction" },
       ]);
-      const site = h.pick([
+      /* un énoncé qui nomme le site A ne laisse pas poser la question sur le site A */
+      const sites = [
         { q: "Où se trouve l’ARNt qui tient la chaîne en cours ?", ok: "Au site P" },
         { q: "Où arrive l’ARNt qui apporte l’acide aminé suivant ?", ok: "Au site A" },
-      ]);
+      ];
+      const site = ev.t.includes("site A") ? sites[0] : h.pick(sites);
       const opts2 = h.melange(
         ["Au site P", "Au site A", "Dans le noyau"].map((t) =>
           t === site.ok
@@ -386,7 +400,7 @@ export const EXERCICES = [
     titre: "Le type d’une mutation et son effet",
     niveau: 2,
     capacites: CAP("2.1.9"),
-    erreurs: ["toute mutation change la protéine", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "numéroter les nucléotides au lieu des triplets"],
+    erreurs: ["toute mutation change la protéine", "croire la protéine inchangée", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "confondre délétion et insertion", "confondre substitution et délétion", "confondre substitution et insertion", "numéroter les nucléotides au lieu des triplets"],
     gen(h) {
       const genre = h.pick(["silencieuse", "faux-sens", "non-sens", "délétion", "insertion"]);
       let s, m, j, p;
@@ -417,7 +431,10 @@ export const EXERCICES = [
         if (genre === "délétion" || genre === "insertion") {
           const a = lire(toARN(s)).aa,
             b = lire(toARN(m)).aa;
-          if (tir(a) === tir(b)) continue;
+          /* un acide aminé au moins doit changer dans la partie lue du mutant (ou la chaîne s'arrête avant la fin) */
+          const bl = lire(toARN(m));
+          const vu = b.some((x, i) => x !== a[i]) || (bl.stop && b.length < a.length);
+          if (!vu) continue;
         }
         break;
       }
@@ -430,21 +447,25 @@ export const EXERCICES = [
         délétion: "Délétion : décalage du cadre de lecture",
         insertion: "Insertion : décalage du cadre de lecture",
       };
-      const fbs = {
-        silencieuse: "Compare les acides aminés : ici, ils ne sont pas tous identiques.",
-        "faux-sens": "Le triplet muté ne désigne pas un autre acide aminé ici. Relis-le dans le tableau.",
-        "non-sens": "Le triplet muté n’est pas un codon stop ici.",
-        délétion: "Compte les nucléotides des deux allèles : un nucléotide a-t-il disparu ?",
-        insertion: "Compte les nucléotides des deux allèles : un nucléotide a-t-il été ajouté ?",
+      const decaleG = genre === "délétion" || genre === "insertion";
+      const sub3 = ["silencieuse", "faux-sens", "non-sens"];
+      /* le retour et l'étiquette dépendent du genre tiré, pas seulement de l'option choisie */
+      const fbDe = (k) => {
+        if (decaleG && sub3.includes(k)) return "Compte les nucléotides : les deux allèles n’en ont pas le même nombre. Une substitution garde la longueur et ne touche qu’un triplet.";
+        if (k === "silencieuse") return "Compare les acides aminés : ici, ils ne sont pas tous identiques.";
+        if (k === "faux-sens") return "Le triplet muté ne désigne pas un autre acide aminé ici. Relis-le dans le tableau.";
+        if (k === "non-sens") return "Le triplet muté n’est pas un codon stop ici.";
+        if (decaleG) return k === "délétion" ? "Compte les nucléotides : l’allèle muté en a un de plus, pas un de moins." : "Compte les nucléotides : l’allèle muté en a un de moins, pas un de plus.";
+        return k === "délétion" ? "Compte les nucléotides des deux allèles : aucun n’a disparu, un nucléotide est remplacé." : "Compte les nucléotides des deux allèles : aucun n’a été ajouté, un nucléotide est remplacé.";
       };
-      const err = {
-        silencieuse: "toute mutation change la protéine",
-        "faux-sens": "confondre faux-sens et non-sens",
-        "non-sens": "confondre faux-sens et non-sens",
-        délétion: "ne pas voir le décalage du cadre de lecture",
-        insertion: "ne pas voir le décalage du cadre de lecture",
+      const errDe = (k) => {
+        if (decaleG && sub3.includes(k)) return "ne pas voir le décalage du cadre de lecture";
+        if (k === "silencieuse") return "croire la protéine inchangée";
+        if (k === "faux-sens" || k === "non-sens") return genre === "silencieuse" ? "toute mutation change la protéine" : "confondre faux-sens et non-sens";
+        if (decaleG) return "confondre délétion et insertion";
+        return k === "délétion" ? "confondre substitution et délétion" : "confondre substitution et insertion";
       };
-      const opts = h.melange(Object.keys(libel).map((k) => (k === genre ? { t: libel[k], ok: true } : { t: libel[k], fb: fbs[k], erreur: err[k] })));
+      const opts = h.melange(Object.keys(libel).map((k) => (k === genre ? { t: libel[k], ok: true } : { t: libel[k], fb: fbDe(k), erreur: errDe(k) })));
       const codons = [...codonsDe(toARN(s)), ...codonsDe(toARN(m))];
       const decale = genre === "délétion" || genre === "insertion";
       return {
@@ -540,7 +561,7 @@ export const EXERCICES = [
     titre: "Un exercice complet, au format 2026",
     niveau: 3,
     capacites: CAP("2.1.8", "2.1.9", "2.2.2"),
-    erreurs: ["lire le mauvais brin", "lire après le codon stop", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "réciter le cours sans le document", "la mutation vient d’un besoin"],
+    erreurs: ["lire le mauvais brin", "lire après le codon stop", "confondre faux-sens et non-sens", "ne pas voir le décalage du cadre de lecture", "réciter le cours sans le document", "inverser cause et effet", "confondre allèle et code", "mal numéroter les triplets", "confondre délétion et insertion", "confondre substitution et délétion", "confondre substitution et insertion", "compter le codon stop comme un acide aminé"],
     gen(h) {
       const genre = h.pick(["non-sens", "faux-sens", "délétion", "insertion"]);
       const brin = h.pick(["non transcrit", "transcrit"]);
@@ -562,7 +583,9 @@ export const EXERCICES = [
           if (ts.size !== 1) continue;
           const a = lire(toARN(s)).aa,
             b = lire(toARN(m)).aa;
-          if (tir(a) === tir(b) || b.length < 2) continue;
+          const bl = lire(toARN(m));
+          const vu = b.some((x, i) => x !== a[i]) || (bl.stop && b.length < a.length);   // un acide aminé change dans la partie lue
+          if (!vu || b.length < 2) continue;
           break;
         } else {
           const b = h.pick(["A", "T", "G", "C"].filter((x) => x !== s[k]));
@@ -583,34 +606,64 @@ export const EXERCICES = [
       const labelOk = decale
         ? `${genre === "délétion" ? "Délétion" : "Insertion"} au triplet ${j} : décalage du cadre de lecture`
         : `Substitution au triplet ${j} : ${ns ? "non-sens" : "faux-sens"}`;
+      /* Les leurres ne se déduisent pas par « l'option qui ressemble le plus aux autres » : l'un d'eux est au centre. */
+      const fbNum = "Recompte les triplets depuis le premier montré.";
+      const fbSub = "Une substitution garde le même nombre de nucléotides et ne touche qu’un triplet ; ici tout le cadre de lecture se décale.";
+      const motif = h.pick(["A", "B"]);
+      /* le numéro juste n'est ni toujours le plus petit ni toujours le plus grand : chaque leurre numéroté se décale d'un triplet, vers l'avant ou vers l'arrière (j ≥ 2, donc j − 1 existe) */
+      const o1 = j + h.pick([-1, 1]),
+        o2 = j + h.pick([-1, 1]);
+      const Tg = genre === "délétion" ? "Délétion" : "Insertion",
+        T2 = genre === "délétion" ? "Insertion" : "Délétion";
+      const dec = (T, n) => `${T} au triplet ${n} : décalage du cadre de lecture`;
+      const sb = (n, e) => `Substitution au triplet ${n} : ${e}`;
+      const eff = ns ? "non-sens" : "faux-sens",
+        eff2 = ns ? "faux-sens" : "non-sens";
+      const fbEff = ns ? "Le triplet muté devient un codon stop : c’est une mutation non-sens." : "Le triplet muté désigne un autre acide aminé, pas un arrêt : c’est une mutation faux-sens.";
+      const fbType = genre === "délétion" ? "Compte les nucléotides : la séquence mutée en a un de moins (délétion), pas un de plus." : "Compte les nucléotides : la séquence mutée en a un de plus (insertion), pas un de moins.";
       const opt4 = decale
-        ? h.melange([
-            { t: labelOk, ok: true },
-            {
-              t: `${genre === "délétion" ? "Insertion" : "Délétion"} au triplet ${j} : décalage du cadre de lecture`,
-              fb: genre === "délétion" ? "Compte les nucléotides : la séquence mutée en a un de moins (délétion), pas un de plus." : "Compte les nucléotides : la séquence mutée en a un de plus (insertion), pas un de moins.",
-              erreur: "ne pas voir le décalage du cadre de lecture",
-            },
-            { t: `Substitution au triplet ${j} : faux-sens`, fb: "Une substitution garde le même nombre de nucléotides et ne touche qu’un triplet ; ici tout le cadre de lecture se décale.", erreur: "ne pas voir le décalage du cadre de lecture" },
-            { t: `${genre === "délétion" ? "Délétion" : "Insertion"} au triplet ${j + 1} : décalage du cadre de lecture`, fb: "Recompte les triplets depuis le premier montré.", erreur: "mal numéroter les triplets" },
-          ])
-        : h.melange([
-            { t: labelOk, ok: true },
-            { t: `Substitution au triplet ${j} : ${ns ? "faux-sens" : "non-sens"}`, fb: ns ? "Le triplet muté devient un codon stop : c’est une mutation non-sens." : "Le triplet muté désigne un autre acide aminé, pas un arrêt : c’est une mutation faux-sens.", erreur: "confondre faux-sens et non-sens" },
-            { t: `Délétion au triplet ${j} : décalage du cadre de lecture`, fb: "Les deux allèles ont le même nombre de nucléotides : rien n’est supprimé, un nucléotide est remplacé.", erreur: "confondre substitution et délétion" },
-            { t: `Substitution au triplet ${j + 1} : ${ns ? "non-sens" : "faux-sens"}`, fb: "Recompte les triplets depuis le premier montré.", erreur: "mal numéroter les triplets" },
-          ]);
+        ? h.melange(
+            motif === "A"
+              ? [
+                  { t: labelOk, ok: true },
+                  { t: dec(Tg, o1), fb: fbNum, erreur: "mal numéroter les triplets" },
+                  { t: dec(T2, o2), fb: `${fbType} ${fbNum}`, erreur: "confondre délétion et insertion" },
+                  { t: sb(j, "faux-sens"), fb: fbSub, erreur: "ne pas voir le décalage du cadre de lecture" },
+                ]
+              : [
+                  { t: labelOk, ok: true },
+                  { t: dec(T2, j), fb: fbType, erreur: "confondre délétion et insertion" },
+                  { t: dec(T2, o2), fb: `${fbType} ${fbNum}`, erreur: "confondre délétion et insertion" },
+                  { t: sb(o1, "faux-sens"), fb: `${fbSub} ${fbNum}`, erreur: "ne pas voir le décalage du cadre de lecture" },
+                ],
+          )
+        : h.melange(
+            motif === "A"
+              ? [
+                  { t: labelOk, ok: true },
+                  { t: sb(o1, eff), fb: fbNum, erreur: "mal numéroter les triplets" },
+                  { t: sb(o2, eff2), fb: `${fbEff} ${fbNum}`, erreur: "confondre faux-sens et non-sens" },
+                  { t: dec("Délétion", j), fb: "Les deux allèles ont le même nombre de nucléotides : rien n’est supprimé, un nucléotide est remplacé.", erreur: "confondre substitution et délétion" },
+                ]
+              : [
+                  { t: labelOk, ok: true },
+                  { t: sb(j, eff2), fb: fbEff, erreur: "confondre faux-sens et non-sens" },
+                  { t: sb(o1, eff2), fb: `${fbEff} ${fbNum}`, erreur: "confondre faux-sens et non-sens" },
+                  { t: dec("Insertion", o2), fb: "Les deux allèles ont le même nombre de nucléotides : rien n’est ajouté, un nucléotide est remplacé.", erreur: "confondre substitution et insertion" },
+                ],
+          );
+      /* trois justifications de même forme et de même longueur ; chaque leurre a sa propre erreur */
       const opt5 = h.melange([
         {
           t: decale
             ? "Le décalage du cadre de lecture modifie la suite de la chaîne : la protéine est anormale, d’où la maladie"
             : ns
-              ? "La protéine est raccourcie, donc non fonctionnelle : d’où la maladie"
-              : "Un acide aminé change, la protéine est modifiée et ne fonctionne plus : d’où la maladie",
+              ? "La chaîne est raccourcie par un codon stop prématuré : la protéine est non fonctionnelle, d’où la maladie"
+              : "Un acide aminé de la chaîne change : la protéine est modifiée et ne fonctionne plus, d’où la maladie",
           ok: true,
         },
-        { t: "La mutation a changé le code génétique de la personne", fb: "Le code est universel : il ne change pas. C’est le message, l’allèle, qui a changé.", erreur: "confondre allèle et code" },
-        { t: "La maladie a provoqué la mutation", fb: "C’est l’inverse : la mutation arrive par hasard, puis l’allèle muté donne une protéine anormale.", erreur: "la mutation vient d’un besoin" },
+        { t: "Le code génétique de la personne a changé : ses codons ne désignent plus les mêmes acides aminés, d’où la maladie", fb: "Le code est universel : il ne change pas. C’est le message, l’allèle, qui a changé.", erreur: "confondre allèle et code" },
+        { t: "La personne était déjà malade : la maladie a provoqué la mutation, qui a ensuite modifié la protéine", fb: "C’est l’inverse : la mutation arrive par hasard, puis l’allèle muté donne une protéine anormale.", erreur: "inverser cause et effet" },
       ]);
       const pieges1 = brin === "transcrit"
         ? [{ v: toARN(compl(s)), fb: "Tu as recopié le brin transcrit en changeant T en U : l’ARNm est son complémentaire.", erreur: "lire le mauvais brin" }]
@@ -643,7 +696,7 @@ export const EXERCICES = [
           { t: `ARNm de la personne saine : 5′-${groupe(RN)}-3′ ; chaîne : ${ch(cN)}.`, r: brin === "transcrit" ? "ARNm complémentaire du brin transcrit, U en face de A. (0,5 pt)" : "Même séquence que le brin non transcrit, U à la place de T. (0,5 pt)" },
           { t: `ARNm de la personne malade : 5′-${groupe(RM)}-3′ ; chaîne : ${ch(cM.aa)}${cM.stop ? ", puis arrêt (codon stop)" : ""}.`, r: "(0,5 pt)" },
           { t: ligneMut, r: "(0,25 pt)" },
-          { t: ligneConcl, r: "(0,25 pt) Barème indicatif, sur le modèle du sujet 2026 : 0,5 + 0,5 + 0,5." },
+          { t: ligneConcl, r: "(0,25 pt) Barème du sujet 2026 : 0,5 + 0,5 + 0,5 (explication) ; ici l’explication est découpée, à titre indicatif, en 0,25 (mutation) + 0,25 (conséquence)." },
         ],
       };
     },
@@ -655,7 +708,7 @@ export const EXERCICES = [
     titre: "Légender le schéma de synthèse des protéines",
     niveau: 1,
     capacites: CAP("2.2.4"),
-    erreurs: ["confondre transcription et traduction", "confondre ARNm et ARNt", "inverser noyau et cytoplasme"],
+    erreurs: ["confondre transcription et traduction", "confondre ARNm et ARNt", "inverser noyau et cytoplasme", "mal légender le schéma"],
     gen(h) {
       const elements = [
         { k: "transcription", nom: "Transcription", bx: 84, by: 162, tx: 160, ty: 162, fb: "La transcription a lieu dans le noyau : c’est la copie de l’ADN en ARNm." },
@@ -672,16 +725,16 @@ export const EXERCICES = [
       let svg = "";
       /* Noyau (gauche) */
       svg += `<circle cx="164" cy="166" r="118" fill="var(--color-surface-container-low)" stroke="var(--color-text-primary)" stroke-width="1.8" stroke-dasharray="30 9"/>`;
-      svg += `<text x="164" y="74" text-anchor="middle" font-size="13" fill="var(--color-text-secondary)">Noyau</text>`;
+      svg += `<text x="164" y="74" text-anchor="middle" font-size="24" fill="var(--color-text-secondary)">Noyau</text>`;
       /* ADN double brin */
       svg += `<path d="M98 114 Q131 98 164 114 T230 114" fill="none" stroke="var(--color-text-primary)" stroke-width="2.2"/>`;
       svg += `<path d="M98 128 Q131 144 164 128 T230 128" fill="none" stroke="var(--color-text-primary)" stroke-width="2.2"/>`;
-      svg += `<text x="164" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="var(--color-text-primary)">ADN</text>`;
+      svg += `<text x="164" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="var(--color-text-primary)">ADN</text>`;
       /* Flèche transcription */
       svg += `<line x1="164" y1="142" x2="164" y2="180" stroke="var(--color-text-primary)" stroke-width="2"/>`;
       svg += `<polygon points="164,186 159,176 169,176" fill="var(--color-text-primary)"/>`;
       /* Cytoplasme */
-      svg += `<text x="456" y="34" text-anchor="middle" font-size="13" fill="var(--color-text-secondary)">Cytoplasme</text>`;
+      svg += `<text x="456" y="34" text-anchor="middle" font-size="24" fill="var(--color-text-secondary)">Cytoplasme</text>`;
       /* Ribosome (grande sous-unité + petite sous-unité encadrant l'ARNm) */
       svg += `<rect x="404" y="168" width="124" height="58" rx="18" fill="var(--color-surface-container-low)" stroke="var(--color-text-primary)" stroke-width="1.6"/>`;
       svg += `<rect x="414" y="236" width="104" height="24" rx="10" fill="var(--color-surface-container-low)" stroke="var(--color-text-primary)" stroke-width="1.6"/>`;
@@ -714,10 +767,11 @@ export const EXERCICES = [
       for (const e of parNum) {
         svg += `<line x1="${e.bx}" y1="${e.by}" x2="${e.tx}" y2="${e.ty}" stroke="var(--color-text-secondary)" stroke-width="1.4"/>`;
         svg += `<circle cx="${e.tx}" cy="${e.ty}" r="3" fill="var(--color-text-primary)"/>`;
-        svg += `<circle cx="${e.bx}" cy="${e.by}" r="13" fill="var(--color-surface-base)" stroke="var(--color-signal)" stroke-width="2"/>`;
-        svg += `<text x="${e.bx}" y="${e.by + 4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--color-text-primary)">${e.num}</text>`;
+        svg += `<circle cx="${e.bx}" cy="${e.by}" r="19" fill="var(--color-surface-base)" stroke="var(--color-signal)" stroke-width="2"/>`;
+        svg += `<text x="${e.bx}" y="${e.by + 7.5}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--color-text-primary)">${e.num}</text>`;
       }
       const figure = `<svg viewBox="0 0 640 326" role="img" aria-label="Schéma bilan de la synthèse des protéines avec six repères numérotés de 1 à 6 reliés par traits de rappel">${svg}</svg>`;
+      const paire = (x, y, p, q) => (x === p && y === q) || (x === q && y === p);
       const cibles = h.melange(parNum).slice(0, 3).sort((a, b) => a.num - b.num);
       const questions = cibles.map((c) => {
         const autres = h.melange(elements.filter((e) => e.k !== c.k)).slice(0, 3);
@@ -726,15 +780,15 @@ export const EXERCICES = [
           ...autres.map((a) => ({
             t: `(${c.num}, ${a.nom})`,
             fb: `${a.fb} Ici le repère ${c.num} désigne : ${c.nom}.`,
-            erreur: a.k === "transcription" || a.k === "traduction" ? "confondre transcription et traduction" : "confondre ARNm et ARNt",
+            erreur: paire(c.k, a.k, "transcription", "traduction") ? "confondre transcription et traduction" : paire(c.k, a.k, "arnm", "arnt") ? "confondre ARNm et ARNt" : "mal légender le schéma",
           })),
         ]);
         return { type: "qcm", q: `Quel couple associe correctement le repère ${c.num} à sa légende ?`, options: opts };
       });
       const qOrdre = h.melange([
-        { t: `Transcription (repère ${numDe.transcription}, dans le noyau) puis traduction (repère ${numDe.traduction}, dans le cytoplasme)`, ok: true },
-        { t: `Traduction (repère ${numDe.traduction}, dans le noyau) puis transcription (repère ${numDe.transcription}, dans le cytoplasme)`, fb: "C’est l’inverse : on transcrit d’abord l’ADN en ARNm dans le noyau, puis on traduit l’ARNm en protéine dans le cytoplasme.", erreur: "confondre transcription et traduction" },
-        { t: `Transcription (repère ${numDe.transcription}) et traduction (repère ${numDe.traduction}) ont toutes les deux lieu dans le noyau`, fb: "La traduction se fait dans le cytoplasme, sur les ribosomes ; l’ARNm sort du noyau par un pore.", erreur: "inverser noyau et cytoplasme" },
+        { t: "Transcription dans le noyau, puis traduction dans le cytoplasme", ok: true },
+        { t: "Traduction dans le noyau, puis transcription dans le cytoplasme", fb: "C’est l’inverse : on transcrit d’abord l’ADN en ARNm dans le noyau, puis on traduit l’ARNm en protéine dans le cytoplasme.", erreur: "confondre transcription et traduction" },
+        { t: "Transcription et traduction ont toutes les deux lieu dans le noyau", fb: "La traduction se fait dans le cytoplasme, sur les ribosomes ; l’ARNm sort du noyau par un pore.", erreur: "inverser noyau et cytoplasme" },
       ]);
       questions.push({ type: "qcm", q: "Dans quel ordre et dans quel compartiment se déroulent les deux étapes ?", options: qOrdre });
       return {
@@ -743,8 +797,8 @@ export const EXERCICES = [
         questions,
         correction: [
           { t: `Couples attendus : ${parNum.map((e) => `(${e.num}, ${e.nom})`).join(" ; ")}.` },
-          { t: "1. <b>Transcription</b> dans le noyau : l’ADN est copié en ARNm, qui sort par un pore nucléaire." },
-          { t: "2. <b>Traduction</b> dans le cytoplasme : le ribosome lit l’ARNm, les ARNt apportent les acides aminés reliés par des liaisons peptidiques." },
+          { t: `<b>Transcription</b> (repère ${numDe.transcription}) dans le noyau : l’ADN est copié en ARNm, qui sort par un pore nucléaire.` },
+          { t: `<b>Traduction</b> (repère ${numDe.traduction}) dans le cytoplasme : le ribosome lit l’ARNm, les ARNt apportent les acides aminés reliés par des liaisons peptidiques.` },
         ],
       };
     },

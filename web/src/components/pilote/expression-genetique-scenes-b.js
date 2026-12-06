@@ -237,7 +237,7 @@ scene('code',{
 const XL=i=>110+i*30+Math.floor(i/3)*14,CXL=c=>XL(3*c+1),PAS=3*30+14;   // un codon = 104 unités
 const PX=c=>150+c*104;                                                    // les perles de la chaîne
 scene('transl',{
-  p:{on:0,rib:0,k:0,end:0,met:0,lab:0,hold:0,sites:0,pep:0},
+  p:{on:0,rib:0,k:0,end:0,met:0,lab:0,hold:0,sites:0,pep:0,fin:0},
   build(g){
     /* le ribosome : deux sous-unités ; la grande porte les sites P (à gauche) et A (à droite) */
     this.rib=E('g',{},g);
@@ -262,11 +262,19 @@ scene('transl',{
       const bead=E('g',{},tg);E('circle',{cx,cy:240,r:28,class:'eg-trna'},bead);E('text',{x:cx,y:246,class:'eg-aa s-ink','text-anchor':'middle',text:AA3[a]},bead);
       this.trna.push({tg,bead});
     }
+    /* l'ARNt du dernier codon lu (CAC), au site P, quand on montre la fin du message : son anticodon est celui du codon qu'il a en face */
+    {const tg=E('g',{},g),c=6,cx=CXL(c),cod=FIN.slice(6,9),ac=anticodon(cod);
+      E('line',{x1:cx,x2:cx,y1:268,y2:312,class:'k-ink','stroke-width':2},tg);
+      E('rect',{x:cx-40,y:312,width:80,height:96,rx:10,class:'eg-trna'},tg);
+      txt(tg,cx,366,'ARNt','t-sous','middle');
+      for(let j=0;j<3;j++){E('text',{x:XL(3*c+j),y:438,class:'mono t-mid s-a','text-anchor':'middle',text:ac[j]},tg);E('line',{x1:XL(3*c+j),x2:XL(3*c+j),y1:445,y2:457,class:'k-a','stroke-width':2},tg);}
+      this.trF=tg;}
     /* la fin du message : le codon stop au site A */
     this.eg=E('g',{},g);
     FIN.split('').forEach((b,i)=>E('text',{x:XL(12+i),y:480,class:'mono t-mid '+(i>=9?'s-a':'s-ink'),'text-anchor':'middle',text:b},this.eg));
     txt(this.eg,XL(12)-44,480,'…','t-sous','middle');txt(this.eg,XL(23)+30,480,'3′','t-sous','middle');
-    txt(this.eg,CXL(5)-20,330,`aucun ARNt pour ${FIN.slice(9)} :`,'t-titre s-a','end');txt(this.eg,CXL(5)-20,356,'la chaîne est libérée','t-titre s-a','end');
+    this.egL=E('g',{},g);
+    txt(this.egL,CXL(5)-20,330,`aucun ARNt pour ${FIN.slice(9)} :`,'t-titre s-a','end');txt(this.egL,CXL(5)-20,356,'la chaîne est libérée','t-titre s-a','end');
     /* la chaîne */
     this.links=[];this.beads=[];
     for(let c=0;c<NB;c++){const x=PX(c);
@@ -305,19 +313,20 @@ scene('transl',{
     const rx=CXL(0)+PAS/2+Math.max(0,k-1)*PAS-(1-p.rib)*240;
     this.rib.setAttribute('transform',`translate(${rx.toFixed(1)} 0)`);show(this.rib,p.on*clamp(p.rib*1.5,0,1));
     show(this.siteG,p.sites);show(this.ribT,1-p.lab);
-    show(this.sg,p.on*(1-e));show(this.sgL,1-p.lab);show(this.eg,e);
+    const f=Math.max(e,p.fin);   // « fin » montre la fin du message (UAA au site A) sans le dire ; « end » ajoute la légende
+    show(this.sg,p.on*(1-f));show(this.sgL,1-p.lab);show(this.eg,f);show(this.egL,e);show(this.trF,f*(1-e));
     const hold=.4*p.hold;   // tant que « hold » vaut 1, l'ARNt garde son acide aminé : on peut le montrer
     this.trna.forEach(({tg,bead},c)=>{const a=clamp(k-c,0,1),l=clamp(k-c-1,0,1);
       tg.setAttribute('transform',`translate(${(-l*90).toFixed(1)} ${((1-a)*-150-l*120).toFixed(1)})`);
-      tg.style.opacity=a*(1-l)*(1-e);
+      tg.style.opacity=a*(1-l)*(1-f);
       bead.style.opacity=1-clamp((k-c-.6-hold)/.4,0,1);});
     this.beads.forEach((b,c)=>{const o=clamp((k-c-.6-hold)/.4,0,1);b.style.opacity=c===0?o*(1-p.met):o;
       if(c===0)b.setAttribute('transform',`translate(${(-40*p.met).toFixed(1)} ${(-40*p.met).toFixed(1)})`);});
     this.links.forEach((l,i)=>{l.style.opacity=clamp((k-i-1.6-hold)/.4,0,1)*(i===0?1-p.met:1);});
     show(this.pepG,p.pep*clamp((k-1.6)/.4,0,1)*(1-e));
-    const kk=clamp(Math.ceil(k-.001),1,NB);this.link.setAttribute('x1',PX(kk-1));this.link.setAttribute('x2',CXL(kk-1));
+    const kk=clamp(Math.ceil(k-.001),1,NB);this.link.setAttribute('x1',f>0?910:PX(kk-1));this.link.setAttribute('x2',CXL(kk-1));
     show(this.link,clamp(k-.6-hold,0,1)*(1-e)*p.on);
-    show(this.tail,e);show(this.tot1,e*(1-p.met));show(this.tot2,p.met);show(this.nums,p.met);
+    show(this.tail,f);show(this.tot1,e*(1-p.met));show(this.tot2,p.met);show(this.nums,p.met);
     show(this.labG,p.lab*p.on*(1-e));
   }
 });
