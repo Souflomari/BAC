@@ -179,26 +179,30 @@ critique.
   toutes les leçons) ; cinq défauts de plus vus aux captures et corrigés à la main avant la fusion, dont un
   créé par la reprise (une question redonnait la demi-vie que la précédente faisait lire). Les étiquettes
   des figures font au moins 11 px au téléphone dans ces trois leçons.
-  **Mathématiques (logarithme, exponentielle, suites) : lues, pas corrigées.** Les deux lecteurs ont rendu
-  96 constats dont 9 bloquants (7 dans les suites), gardés tels quels dans le
-  [rapport 31](revue-externe/rapports/31-relectures-specialisees-logarithme-exponentielle-suites-constats.md).
-  La séance s'est arrêtée le 6 décembre vers 18 h 15 UTC à la demande du propriétaire (il a besoin de son
-  usage). À l'arrêt, sur des branches locales non poussées : `lentilles/logarithme` corrigée (708ec218) et
-  relue par le lecteur neuf, reprise à faire ; `lentilles/exponentielle` corrigée (903419a3), à relire ;
-  `lentilles/suites` commencée seulement. Rien de cela n'est vérifié par la séance principale ni fusionné.
-  Pour reprendre, si ces branches existent encore : relancer le script de la campagne avec les mêmes
-  arguments et `resumeFromRunId: wf_b40b1491-f35` (les étapes finies sont rejouées sans coût ; la correction
-  des suites repart de zéro) ; sinon repartir du rapport 31. Aucune lecture n'est à refaire. À
-  corriger avec ce lot : trois questions où 0 est accepté parce que la tolérance absolue dépasse la réponse
-  (exponentielle, exercice 3 ; suites, exercices 1 et 14). **SVT (expression génétique, méiose,
-  transmission) : pas commencée** (lecture, correction, vérification, reprise : le script de la campagne,
-  base = tête du moment) ; l'exercice 11 d'expression génétique a des étiquettes de 8 px.
-  À faire une fois pour toutes les leçons, dans le rendu commun : à 390 px, le point qui suit une formule en
-  fin de phrase passe parfois seul à la ligne.
+  **Mathématiques (logarithme, exponentielle, suites) : fusionnées le 6 décembre**
+  ([rapport 32](revue-externe/rapports/32-relectures-specialisees-logarithme-exponentielle-suites.md) ; les
+  constats des lecteurs seuls restent dans le
+  [rapport 31](revue-externe/rapports/31-relectures-specialisees-logarithme-exponentielle-suites-constats.md)) :
+  96 constats à corriger dont 9 bloquants (7 dans les suites) ; le lecteur neuf en a trouvé 24 de plus sur les
+  diffs (2 bloquants, dans l'exponentielle) ; un défaut de plus vu aux captures et corrigé à la main (suites,
+  étape `continuite` : une formule plus large que l'écran). Les trois questions où 0 était accepté pour une
+  réponse non nulle (exponentielle, exercice 3 ; suites, exercices 1 et 14) sont corrigées.
+  Le propriétaire avait demandé l'arrêt le 6 décembre vers 17 h 25 UTC, puis rendu la nuit vers 19 h 30
+  (« je commence à 7 h, l'usage doit être libre »). **Une campagne interrompue ne se reprend pas par
+  `resumeFromRunId`** : le cache est positionnel et l'ordre des appels en parallèle n'est pas stable, un
+  lecteur déjà fini a été relancé (coupé au bout d'une minute). Elle se reprend par un script à part, nourri
+  des résultats enregistrés (`maths-suite`, dans les scripts de la séance) ; aucune lecture n'a été refaite.
+  **SVT (expression génétique, méiose, transmission) : en cours**, lancée le 6 décembre à 21 h UTC sur la
+  base 22b5460f (le script de la campagne, exécution neuve) ; l'exercice 11 d'expression génétique a des
+  étiquettes de 8 px.
+  À faire une fois pour toutes les leçons : (a) dans le rendu commun des exercices, à 390 px, la ponctuation
+  qui suit une formule passe parfois seule à la ligne ; (b) dans les leçons, une formule détachée plus large
+  que l'écran défile de côté sans que rien le montre : `pilotes-parcours` les signale depuis le 6 décembre,
+  pour information, et la mesure reste à armer une fois les leçons existantes reprises.
   (4) **L'usage** : la part hebdomadaire a été épuisée le 5 décembre vers 10 h 20 UTC (aucun crédit payant
   dépensé) ; la séance est restée figée jusqu'au message du propriétaire le 6 décembre. Une fenêtre de cinq
   heures tient environ trois leçons de cette chaîne (lot physique : 2,9 millions de jetons pour les agents,
-  deux heures). Le 6 décembre vers 17 h 25 UTC, le propriétaire a demandé l'arrêt sous une heure.
+  deux heures ; fin du lot des mathématiques : 1,1 million, une heure vingt-cinq).
 - **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
   chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
   solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
