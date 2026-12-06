@@ -18,6 +18,8 @@ const pgcd = (x, y) => (y ? pgcd(y, x % y) : Math.abs(x));
 const ep = (k) => `e^{${k}}`;
 /** k·x avec k entier : x, −x, 3x */
 const kx = (k) => (k === 1 ? "x" : k === -1 ? "-x" : `${k}x`);
+/** coefficient devant e^{…} : 1 → rien, −1 → « - », sinon le nombre */
+const co = (k) => (k === 1 ? "" : k === -1 ? "-" : `${k}`);
 /** un terme signé : + 3, − 3 */
 const sg = (k) => (k < 0 ? `- ${-k}` : `+ ${k}`);
 /** ax + b, écrit proprement */
@@ -33,6 +35,8 @@ const fracTex = (n, d) => {
 };
 /** ln r, avec ln 1 = 0 */
 const L = (r) => (r === 1 ? "0" : `\\ln ${r}`);
+/** « ln 2 ≈ 0,69, ln 3 ≈ 1,10 » : les valeurs données à l'élève, calculées et arrondies comme la correction */
+const lnDonnes = (ks) => ks.map((k) => `$\\ln ${k} \\approx ${frTex(Math.log(k), 2)}$`).join(", ");
 /** retire les options en double (même texte) en gardant la bonne */
 const sansDoublon = (opts) => {
   const vus = new Set(opts.filter((o) => o.ok).map((o) => String(o.t)));
@@ -61,7 +65,7 @@ export const EXERCICES = [
         p = h.int(-5, 5);
         q = h.int(-5, 5);
         r = h.int(-5, 5);
-      } while (!p || !q || !r || p * q === p + q || p * q - r === p + q - r);
+      } while (!p || !q || !r || Math.abs(q) < 2 || p * q === p + q || p * q - r === p + q - r);
       const k = p + q - r;
       const somme = h.melange([
         { t: `$${ep(p)} \\times ${ep(q)}$`, ok: true },
@@ -116,7 +120,7 @@ export const EXERCICES = [
     gen(h) {
       const a = h.pick([2, 3, 5]);
       let k;
-      do k = h.pick([-3, -2, -1, 3, 4]);
+      do k = h.pick([-3, -2, 2, 3, 4]);
       while (a ** k === k * a || a ** k === k ** a);
       const puis = h.melange([
         { t: `$${a}^{${k}}$`, ok: true },
@@ -124,12 +128,12 @@ export const EXERCICES = [
         { t: `$(${k})^{${a}}$`, fb: `Tu as échangé les rôles. Le nombre $${a}$ est la base, $${k}$ l’exposant : $e^{${k}\\ln ${a}} = ${a}^{${k}}$.`, erreur: "confondre aᵏ et kᵃ" },
       ]);
       const inex = h.melange([
-        { t: "Il n’existe pas, car $\\ln(-" + a + ")$ n’existe pas", ok: true },
+        { t: "Il n’existe pas", ok: true },
         { t: `$-${a}$`, fb: `Tu as appliqué $e^{\\ln x} = x$ à un nombre négatif. Elle exige $x > 0$ : $\\ln(-${a})$ n’existe pas.`, erreur: "exp(ln x) = x pour x ≤ 0" },
         { t: `$${a}$`, fb: `$\\ln(-${a})$ n’existe pas : on ne peut pas poser $x = -${a}$ dans $e^{\\ln x}$.`, erreur: "exp(ln x) = x pour x ≤ 0" },
       ]);
       return {
-        enonce: "<p>exp et ln se défont l’une l’autre, mais chaque identité a son domaine : $\\ln(e^{x}) = x$ pour tout réel $x$, $e^{\\ln x} = x$ pour $x > 0$.</p>",
+        enonce: "<p>exp et ln se défont l’une l’autre, chacune là où elle est définie.</p>",
         questions: [
           { type: "qcm", q: `Que vaut $e^{${k}\\ln ${a}}$ ?`, options: puis },
           {
@@ -142,7 +146,7 @@ export const EXERCICES = [
           },
           {
             type: "nombre",
-            q: `Donne la valeur décimale de $e^{-\\ln ${a}}$.`,
+            q: `Donne une valeur approchée à $0{,}01$ près de $e^{-\\ln ${a}}$.`,
             reponse: 1 / a,
             tol: { abs: 0.005 },
             indice: `$e^{-\\ln ${a}} = \\dfrac{1}{e^{\\ln ${a}}}$.`,
@@ -157,7 +161,7 @@ export const EXERCICES = [
           { tex: `e^{${k}\\ln ${a}} = e^{\\ln(${a}^{${k}})} = ${a}^{${k}}`, r: "$k\\ln a = \\ln(a^k)$, puis exp défait ln." },
           { tex: `\\ln\\left(e^{${k}}\\right) = ${k}`, r: "ln défait exp, pour tout réel." },
           { tex: `e^{-\\ln ${a}} = \\dfrac{1}{e^{\\ln ${a}}} = \\dfrac{1}{${a}}`, r: `Ici $${a} > 0$, donc $e^{\\ln ${a}} = ${a}$.` },
-          { t: `$e^{\\ln(-${a})}$ n’existe pas : $\\ln(-${a})$ n’existe pas, car $-${a} \\le 0$.` },
+          { t: `$e^{\\ln x} = x$ exige $x > 0$. Or $-${a} \\le 0$ : $\\ln(-${a})$ n’existe pas, donc $e^{\\ln(-${a})}$ n’existe pas.` },
         ],
       };
     },
@@ -169,12 +173,14 @@ export const EXERCICES = [
     titre: "Une équation avec une exponentielle",
     niveau: 1,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["x = ln(−k) quand k ≤ 0 (au lieu de l’absence de solution)", "diviser par a oublié", "x = eᵏ"],
+    erreurs: ["x = ln(−k) quand k ≤ 0 (au lieu de l’absence de solution)", "ln d’un négatif", "ln 0 pris pour un nombre", "eᵘ = 0 pris pour u = 0", "diviser par a oublié", "x = eᵏ", "absence de solution conclue à tort"],
     gen(h) {
       const a = h.pick([-3, -2, -1, 1, 2, 3]);
       const b = h.pick([-4, -3, -2, -1, 1, 2, 3, 4]);
       const k = h.pick([-3, -1, 0, 2, 3, 5, 7]);
       const eq = `e^{${lin(a, b)}} = ${k}`;
+      const ens = (x) => `$S = \\left\\{${x}\\right\\}$`;
+      const enonce = `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$.</p>`;
       // (ln k + s)/a, écrit sans fraction inutile
       const quot = (s, kk) => {
         const num = `${kk} ${sg(s)}`, neg = `${-s} - ${kk}`;
@@ -182,48 +188,53 @@ export const EXERCICES = [
         if (a === -1) return neg;
         return a > 0 ? `\\dfrac{${num}}{${a}}` : `\\dfrac{${neg}}{${-a}}`;
       };
+      // Mêmes questions dans tous les cas, et dans le même ordre : le nombre de solutions, puis leur ensemble.
+      // Les options ont toujours la même forme : ∅ et deux ensembles à un élément.
+      const vide = "$S = \\emptyset$";
+      const nbSol = (n, indice) => ({ type: "nombre", q: "Combien l’équation a-t-elle de solutions réelles ?", reponse: n, tol: { abs: 0.01 }, indice });
       if (k > 0) {
-        const x = (Math.log(k) - b) / a;
-        const opts = sansDoublon(
-          h.melange([
-            { t: `$x = ${quot(-b, `\\ln ${k}`)}$`, ok: true },
-            { t: `$x = ${quot(b, `\\ln ${k}`)}$`, fb: `Tu as passé $${b}$ de l’autre côté sans changer son signe : $${lin(a, b)} = \\ln ${k}$ donne $${kx(a)} = \\ln ${k} ${sg(-b)}$.`, erreur: "signe de b mal changé" },
-            { t: `$x = \\ln ${k} ${sg(-b)}$`, fb: `Tu as oublié de diviser par $${a}$ : $${kx(a)} = \\ln ${k} ${sg(-b)}$ donne $x$ en divisant les deux membres par $${a}$.`, erreur: "diviser par a oublié" },
-            { t: `$x = ${quot(-b, `e^{${k}}`)}$`, fb: `Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.`, erreur: "x = eᵏ" },
-          ]),
-        );
-        const pieges = [
-          { v: (Math.log(k) + b) / a, fb: "Tu as ajouté $b$ au lieu de le soustraire. On isole $ax$ : $ax = \\ln k - b$.", erreur: "signe de b mal changé" },
-          { v: Math.log(k) - b, fb: `Tu as oublié de diviser par $${a}$ après avoir isolé $${kx(a)}$.`, erreur: "diviser par a oublié" },
-        ].filter((p) => Math.abs(p.v - x) > 0.05);
+        const leurres = sansDoublon([
+          { t: ens(quot(-b, `\\ln ${k}`)), ok: true },
+          { t: ens(quot(b, `\\ln ${k}`)), fb: `Tu as passé $${b}$ de l’autre côté sans changer son signe : $${lin(a, b)} = \\ln ${k}$ donne $${kx(a)} = \\ln ${k} ${sg(-b)}$.`, erreur: "signe de b mal changé" },
+          { t: ens(`\\ln ${k} ${sg(-b)}`), fb: `Tu as oublié de diviser par $${a}$ : $${kx(a)} = \\ln ${k} ${sg(-b)}$ donne $x$ en divisant les deux membres par $${a}$.`, erreur: "diviser par a oublié" },
+          { t: ens(quot(-b, `e^{${k}}`)), fb: `Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.`, erreur: "x = eᵏ" },
+        ]).filter((o) => !o.ok);
+        const opts = [
+          { t: ens(quot(-b, `\\ln ${k}`)), ok: true },
+          { t: vide, fb: `Tu as conclu à l’absence de solution. Mais $${k} > 0$ et $e^{u}$ prend toute valeur strictement positive : l’équation a une solution.`, erreur: "absence de solution conclue à tort" },
+          h.pick(leurres),
+        ];
         return {
-          enonce: `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$, $\\ln 7 \\approx 1{,}95$.</p>`,
+          enonce,
           questions: [
-            { type: "qcm", q: "Quelle est la solution exacte ?", options: opts },
-            { type: "nombre", q: "Donne-en une valeur approchée à $0{,}01$ près.", reponse: x, tol: { abs: 0.02 }, indice: "Remplace $\\ln k$ par la valeur donnée, puis termine le calcul.", pieges },
+            nbSol(1, "$e^{u}$ prend chaque valeur strictement positive une seule fois."),
+            { type: "qcm", q: "Quel est l’ensemble des solutions ?", options: h.melange(opts) },
           ],
           correction: [
             { tex: `${eq} \\iff ${lin(a, b)} = \\ln ${k}`, r: `exp est strictement croissante et $${k} > 0$ : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.` },
-            { tex: `${kx(a)} = \\ln ${k} ${sg(-b)}`, r: `On isole le terme en $x$.` },
-            { tex: `x = ${quot(-b, `\\ln ${k}`)} \\approx ${frTex(x, 2)}`, r: "On divise par le coefficient de $x$." },
+            ...(a === 1 ? [] : [{ tex: `${kx(a)} = \\ln ${k} ${sg(-b)}`, r: `On isole le terme en $x$.` }]),
+            { tex: `x = ${quot(-b, `\\ln ${k}`)} \\approx ${frTex((Math.log(k) - b) / a, 2)}`, r: a === 1 ? "On isole $x$." : "On divise par le coefficient de $x$." },
           ],
         };
       }
       // k ≤ 0 : aucune solution
-      const faux1 = k < 0 ? `$x = ${quot(-b, `\\ln(${k})`)}$` : `$x = ${fracTex(-b, a)}$`;
-      const faux2 = k < 0 ? `$x = ${quot(-b, `\\ln ${-k}`)}$` : `$x = ${quot(-b, "\\ln 0")}$`;
+      const faux1 = k < 0 ? ens(quot(-b, `\\ln(${k})`)) : ens(fracTex(-b, a));
+      const faux2 = k < 0 ? ens(quot(-b, `\\ln ${-k}`)) : ens(quot(-b, "\\ln 0"));
       const opts = [
-        { t: "Aucune solution", ok: true },
+        { t: vide, ok: true },
         k < 0
-          ? { t: faux1, fb: `$\\ln(${k})$ n’existe pas : ln n’est définie que sur $]0,+\\infty[$. Or $e^{u} > 0$ pour tout $u$, donc $e^{u} = ${k}$ est impossible.`, erreur: "x = ln(−k) quand k ≤ 0" }
+          ? { t: faux1, fb: `$\\ln(${k})$ n’existe pas : ln n’est définie que sur $]0,+\\infty[$. Or $e^{u} > 0$ pour tout $u$, donc $e^{u} = ${k}$ est impossible.`, erreur: "ln d’un négatif" }
           : { t: faux1, fb: "Tu as supposé que l’exposant s’annule. Mais $e^{u}$ ne s’annule jamais : $e^{u} = 0$ est impossible.", erreur: "eᵘ = 0 pris pour u = 0" },
         k < 0
           ? { t: faux2, fb: `Tu as pris la valeur absolue de $${k}$. Mais $e^{u} = ${k}$ est impossible, car $e^{u} > 0$.`, erreur: "x = ln(−k) quand k ≤ 0" }
-          : { t: faux2, fb: "$\\ln 0$ n’existe pas. Comme $e^{u} > 0$ pour tout $u$, l’équation $e^{u} = 0$ n’a pas de solution.", erreur: "x = ln(−k) quand k ≤ 0" },
+          : { t: faux2, fb: "$\\ln 0$ n’existe pas. Comme $e^{u} > 0$ pour tout $u$, l’équation $e^{u} = 0$ n’a pas de solution.", erreur: "ln 0 pris pour un nombre" },
       ];
       return {
-        enonce: `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$.</p>`,
-        questions: [{ type: "qcm", q: "Quel est l’ensemble des solutions ?", options: h.melange(opts) }],
+        enonce,
+        questions: [
+          nbSol(0, "$e^{u}$ prend-elle des valeurs négatives ou nulles ?"),
+          { type: "qcm", q: "Quel est l’ensemble des solutions ?", options: h.melange(opts) },
+        ],
         correction: [
           { tex: `e^{${lin(a, b)}} > 0 \\quad \\text{pour tout réel } x`, r: "Une exponentielle est toujours strictement positive." },
           { t: `Or $${k} \\le 0$ : l’équation $${eq}$ n’a aucune solution. L’ensemble des solutions est $\\emptyset$.` },
@@ -244,7 +255,7 @@ export const EXERCICES = [
       do {
         a = h.int(-3, 3);
         c = h.int(-3, 3);
-      } while (a === c);
+      } while (a === c || !a || !c);
       const m = a - c,
         b = h.int(-3, 3),
         x0 = h.pick([-3, -2, -1, 1, 2, 3, 4]),
@@ -284,8 +295,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `${eqn} \\iff ${lin(a, b)} ${op} ${lin(c, d)}`, r: "exp est strictement croissante : elle garde l’ordre. Aucune condition d’existence." },
-          { tex: `${kx(m)} ${op} ${d - b}`, r: "On regroupe les termes en $x$ d’un côté, les constantes de l’autre." },
-          { tex: `x ${m > 0 ? op : op === "<" ? ">" : "\\le"} ${x0}`, r: m > 0 ? `On divise par $${m} > 0$ : le sens est conservé.` : `On divise par $${m} < 0$ : le sens est renversé.` },
+          { tex: `${kx(m)} ${op} ${d - b}`, r: m === 1 ? "On regroupe les termes en $x$ d’un côté, les constantes de l’autre : le coefficient de $x$ vaut $1$, le sens est conservé." : "On regroupe les termes en $x$ d’un côté, les constantes de l’autre." },
+          ...(m === 1 ? [] : [{ tex: `x ${m > 0 ? op : op === "<" ? ">" : "\\le"} ${x0}`, r: m > 0 ? `On divise par $${m} > 0$ : le sens est conservé.` : `On divise par $${m} < 0$ : le sens est renversé.` }]),
           { tex: `S = ${bonne}`, r: "L’ensemble des solutions." },
         ],
       };
@@ -295,10 +306,10 @@ export const EXERCICES = [
   /* 5 — l'équation du second degré en eˣ */
   {
     id: "exp-trinome",
-    titre: "Une équation du second degré en eˣ",
+    titre: "Une équation à deux exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["garder t < 0 (ln d’un négatif)", "e^{2x} = 2eˣ", "oublier de revenir de t à x"],
+    erreurs: ["garder t < 0 (ln d’un négatif)", "e^{2x} = 2eˣ", "oublier de revenir de t à x", "exp au lieu de ln"],
     gen(h) {
       const pool = [-4, -3, -2, -1, 1, 2, 3, 4, 5];
       let r1, r2;
@@ -317,7 +328,20 @@ export const EXERCICES = [
       const S = (xs) => `\\left\\{${xs.join(" ; ")}\\right\\}`;
       const bonne = S(pos.map(L));
       const enT = S([r1, r2]);
-      const neg = r1 < 0 ? S([`\\ln(${r1})`, L(r2)]) : S([`e^{${r1}}`, `e^{${r2}}`]);
+      const neg = S([`\\ln(${r1})`, L(r2)]);
+      // deux racines > 0 : le leurre « exp au lieu de ln » a deux éléments, comme la bonne réponse ;
+      // une racine négative : le leurre « resté en t » n'en garde qu'un, comme la bonne réponse
+      const retourT = "Il faut revenir à $x$ : $e^{x} = t$ équivaut à $x = \\ln t$.";
+      const leurres =
+        pos.length === 2
+          ? [
+              { t: `$S = ${enT}$`, fb: `Tu as donné les racines en $t$. ${retourT}`, erreur: "oublier de revenir de t à x" },
+              { t: `$S = ${S([ep(r1), ep(r2)])}$`, fb: "Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{x} = t$ équivaut à $x = \\ln t$.", erreur: "exp au lieu de ln" },
+            ]
+          : [
+              { t: `$S = ${S([r2])}$`, fb: `Tu as rejeté $t = ${r1}$ mais gardé $t = ${r2}$ sans revenir à $x$. ${retourT}`, erreur: "oublier de revenir de t à x" },
+              { t: `$S = ${neg}$`, fb: `Tu as gardé $t = ${r1}$. Mais $t = e^{x} > 0$, et $\\ln(${r1})$ n’existe pas.`, erreur: "garder t < 0" },
+            ];
       return {
         enonce: `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$, en posant $t = e^{x}$.</p>`,
         questions: [
@@ -325,7 +349,7 @@ export const EXERCICES = [
             type: "qcm",
             q: "Quelle équation obtient-on en $t$ ?",
             options: h.melange([
-              { t: `$${tri}$, avec $t > 0$`, ok: true },
+              { t: `$${tri}$`, ok: true },
               { t: `$${tri.replace("t^{2}", "2t")}$`, fb: "Tu as lu $e^{2x}$ comme $2e^{x}$. Mais $e^{2x} = (e^{x})^{2} = t^{2}$.", erreur: "e^{2x} = 2eˣ" },
               { t: `$${tri.replace(/t/g, "x")}$`, fb: "Tu as oublié de poser $t = e^{x}$ : l’inconnue est $t$, pas $x$.", erreur: "oublier de poser t = eˣ" },
             ]),
@@ -335,19 +359,13 @@ export const EXERCICES = [
             q: "Combien de solutions réelles a l’équation en $x$ ?",
             reponse: pos.length,
             tol: { abs: 0.01 },
-            indice: "Chaque racine $t$ strictement positive donne une valeur de $x$. Que devient une racine négative ?",
+            indice: "Chaque racine $t$ strictement positive donne une valeur de $x$. Que donne $e^{x} = t$ quand $t \\le 0$ ?",
             pieges: [{ v: 2, fb: "Tu as gardé les deux racines. Mais $t = e^{x} > 0$ : une racine négative ne donne aucune solution.", erreur: "garder t < 0" }].filter(() => pos.length !== 2),
           },
           {
             type: "qcm",
             q: "Quel est l’ensemble des solutions ?",
-            options: h.melange([
-              { t: `$S = ${bonne}$`, ok: true },
-              { t: `$S = ${enT}$`, fb: `Tu as donné les racines en $t$. Il faut revenir à $x$ : $e^{x} = t$ équivaut à $x = \\ln t$.`, erreur: "oublier de revenir de t à x" },
-              r1 < 0
-                ? { t: `$S = ${neg}$`, fb: `Tu as gardé $t = ${r1}$. Mais $t = e^{x} > 0$, et $\\ln(${r1})$ n’existe pas.`, erreur: "garder t < 0" }
-                : { t: `$S = ${neg}$`, fb: "Tu as appliqué exp au lieu de ln. $e^{x} = t$ équivaut à $x = \\ln t$.", erreur: "exp au lieu de ln" },
-            ]),
+            options: h.melange([{ t: `$S = ${bonne}$`, ok: true }, ...leurres]),
           },
         ],
         correction: [
@@ -364,7 +382,7 @@ export const EXERCICES = [
   /* 6 — l'inéquation du second degré en eˣ */
   {
     id: "exp-trinome-ineq",
-    titre: "Une inéquation du second degré en eˣ",
+    titre: "Une inéquation à deux exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
     erreurs: ["S donné en t au lieu de x", "t ≤ 0 non écarté", "signe du trinôme inversé"],
@@ -378,7 +396,7 @@ export const EXERCICES = [
         } while (r1 >= r2);
       } else {
         r1 = h.pick([-4, -3, -2, -1]);
-        r2 = h.int(1, 5);
+        r2 = h.int(2, 5);
       }
       const large = h.pick([false, true]); // false : ≤ 0 ; true : ≥ 0
       const beta = -(r1 + r2),
@@ -395,7 +413,7 @@ export const EXERCICES = [
       const enT = large ? tGe : tLe;
       const plusGrand = Math.max(r1, r2);
       return {
-        enonce: `<p>Résous dans $\\mathbb{R}$ l’inéquation $${ineq}$, en posant $t = e^{x}$.</p>`,
+        enonce: `<p>Résous dans $\\mathbb{R}$ l’inéquation $${ineq}$, en posant $t = e^{x}$. On donne ${lnDonnes([2, 3, 5])}.</p>`,
         questions: [
           {
             type: "qcm",
@@ -408,7 +426,7 @@ export const EXERCICES = [
           },
           {
             type: "nombre",
-            q: "Quelle est la plus grande des bornes finies de $S$ ? (valeur approchée à $0{,}01$ près)",
+            q: "Quelle est la plus grande borne finie de $S$ ? (valeur approchée à $0{,}01$ près)",
             reponse: Math.log(plusGrand),
             tol: { abs: 0.015 },
             indice: "Chaque borne en $x$ est le logarithme d’une racine $t$.",
@@ -418,7 +436,7 @@ export const EXERCICES = [
         correction: [
           { tex: `(t ${sgSigne(-r1)})(t ${sgSigne(-r2)}) ${large ? "\\ge" : "\\le"} 0`, r: `Avec $t = e^{x} > 0$, le trinôme se factorise par ses racines $${r1}$ et $${r2}$.` },
           { tex: large ? `t \\le ${r1} \\ \\text{ou}\\ t \\ge ${r2}` : `${r1} \\le t \\le ${r2}`, r: large ? "Un trinôme est positif à l’extérieur de ses racines." : "Un trinôme est négatif entre ses racines." },
-          { tex: `S = ${bonne}`, r: cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.` },
+          { tex: `S = ${bonne}`, r: (cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.`) + (plusGrand === 4 || r1 === 4 ? ` Ici $\\ln 4 = 2\\ln 2 \\approx 2 \\times ${frTex(Math.log(2), 2)} \\approx ${frTex(2 * Number(Math.log(2).toFixed(2)), 2)}$.` : "") },
         ],
       };
     },
@@ -427,7 +445,7 @@ export const EXERCICES = [
   /* 7 — le signe avec exp */
   {
     id: "exp-signe",
-    titre: "Le signe d’une expression avec eˣ",
+    titre: "Le signe d’une expression avec exp",
     niveau: 2,
     capacites: ["maths-sexp 1.2.22", "maths-sm 1.3.16"],
     erreurs: ["« toujours positif car eˣ > 0 »", "eˣ − k a le signe de x − k", "eˣ − 1 > 0 partout"],
@@ -460,7 +478,7 @@ export const EXERCICES = [
       if (type === 1) {
         const k = h.pick([2, 3, 5, 7]);
         return {
-          enonce: `<p>Soit $f(x) = e^{x} - ${k}$ pour tout réel $x$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$, $\\ln 7 \\approx 1{,}95$.</p>`,
+          enonce: `<p>Soit $f(x) = e^{x} - ${k}$ pour tout réel $x$. On donne ${lnDonnes([2, 3, 5, 7])}.</p>`,
           questions: [
             {
               type: "qcm",
@@ -480,24 +498,26 @@ export const EXERCICES = [
           ],
         };
       }
-      // x(e^{x/2} − 1) : le produit de deux facteurs de même signe
+      // x(e^{kx} − 1) : le produit de deux facteurs de même signe
+      const k = h.pick([1, 2, 3]);
+      const ar = kx(k);
       return {
-        enonce: "<p>Soit $f(x) = x\\left(e^{x/2} - 1\\right)$ pour tout réel $x$.</p>",
+        enonce: `<p>Soit $f(x) = x\\left(e^{${ar}} - 1\\right)$ pour tout réel $x$.</p>`,
         questions: [
           {
             type: "qcm",
             q: "Pour quels $x$ a-t-on $f(x) > 0$ ?",
             options: h.melange([
               { t: "pour tout $x \\neq 0$", ok: true },
-              { t: "pour $x > 0$ seulement", fb: "Tu as supposé $e^{x/2} - 1 > 0$ pour tout $x$. Mais $e^{x/2} - 1$ a le signe de $x$ : il est négatif pour $x < 0$.", erreur: "eˣ − 1 > 0 partout" },
+              { t: "pour $x > 0$ seulement", fb: `Tu as supposé $e^{${ar}} - 1 > 0$ pour tout $x$. Mais $e^{${ar}} - 1$ a le signe de $x$ : il est négatif pour $x < 0$.`, erreur: "eˣ − 1 > 0 partout" },
               { t: "pour $x < 0$ seulement", fb: "Pour $x < 0$, les deux facteurs sont négatifs : leur produit est positif. Même chose pour $x > 0$ avec deux facteurs positifs.", erreur: "signe d’un produit mal lu" },
             ]),
           },
-          { type: "nombre", q: "En combien de réels $x$ la fonction $f$ s’annule-t-elle ?", reponse: 1, tol: { abs: 0.01 }, indice: "$e^{x/2} = 1$ équivaut à $x = 0$.", pieges: [{ v: 2, fb: "$x = 0$ annule les deux facteurs à la fois : il n’y a qu’une seule valeur.", erreur: "valeurs comptées deux fois" }] },
+          { type: "nombre", q: "En combien de réels $x$ la fonction $f$ s’annule-t-elle ?", reponse: 1, tol: { abs: 0.01 }, indice: "Quand chaque facteur s’annule-t-il ?", pieges: [{ v: 2, fb: "$x = 0$ annule les deux facteurs à la fois : il n’y a qu’une seule valeur.", erreur: "valeurs comptées deux fois" }] },
         ],
         correction: [
-          { tex: "e^{x/2} - 1 > 0 \\iff e^{x/2} > e^{0} \\iff x > 0", r: "exp garde l’ordre : $e^{x/2} - 1$ a le signe de $x$." },
-          { tex: "f(x) = x \\times \\left(e^{x/2} - 1\\right)", r: "Deux facteurs de même signe : leur produit est positif sauf en $0$." },
+          { tex: `e^{${ar}} - 1 > 0 \\iff e^{${ar}} > e^{0} \\iff ${ar} > 0`, r: "exp garde l’ordre : $e^{" + ar + "} - 1$ a le signe de $x$." },
+          { tex: `f(x) = x \\times \\left(e^{${ar}} - 1\\right)`, r: "Deux facteurs de même signe : leur produit est positif sauf en $0$." },
           { tex: "f(x) > 0 \\iff x \\neq 0", r: "$f(0) = 0$." },
         ],
       };
@@ -507,10 +527,10 @@ export const EXERCICES = [
   /* 8 — la dérivée */
   {
     id: "exp-derivee",
-    titre: "Dériver avec eˣ",
+    titre: "Dériver avec exp",
     niveau: 2,
     capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.22", "maths-sm 1.3.16"],
-    erreurs: ["(e^u)′ = e^u", "(eˣ)′ = x e^{x−1}", "produit dérivé comme un produit des dérivées"],
+    erreurs: ["(e^u)′ = e^u", "(eˣ)′ = x e^{x−1}", "produit dérivé comme un produit des dérivées", "uv′ oublié", "f(0) donné au lieu de f′(0)"],
     gen(h) {
       const type = h.pick([0, 1, 2]);
       if (type === 0) {
@@ -530,7 +550,7 @@ export const EXERCICES = [
               q: "Quelle est l’expression de $f'(x)$ ?",
               options: h.melange([
                 { t: `$${bonne}$`, ok: true },
-                { t: `$${a * c}${ecx}$`, fb: `Tu as dérivé chaque facteur et multiplié les dérivées. Pour un produit : $(uv)' = u'v + uv'$.`, erreur: "produit dérivé comme un produit des dérivées" },
+                { t: `$${co(a * c)}${ecx}$`, fb: `Tu as dérivé chaque facteur et multiplié les dérivées. Pour un produit : $(uv)' = u'v + uv'$.`, erreur: "produit dérivé comme un produit des dérivées" },
                 { t: `$(${lin(a, a + b)})${ecx}$`, fb: `Tu as dérivé $e^{${kx(c)}}$ en $e^{${kx(c)}}$. Mais $(e^{u})' = u'e^{u}$ : ici $u' = ${c}$.`, erreur: "(e^u)′ = e^u" },
               ]),
             },
@@ -541,16 +561,18 @@ export const EXERCICES = [
               tol: { abs: 0.01 },
               indice: "Remplace $x$ par $0$ dans l’expression de $f'(x)$ : $e^{0} = 1$.",
               pieges: [
-                { v: a, fb: `Tu as oublié le terme $${c}\\times ${b}$ venu de $uv'$.`, erreur: "produit dérivé comme un produit des dérivées" },
-                { v: a + b, fb: `Tu as oublié le facteur $${c}$ de $(e^{${kx(c)}})' = ${c}e^{${kx(c)}}$.`, erreur: "(e^u)′ = e^u" },
-              ].filter((p) => p.v !== f0),
+                { v: a, fb: `Tu as oublié le terme $${wrap(c)} \\times ${wrap(b)}$ venu de $uv'$.`, erreur: "uv′ oublié" },
+                { v: a + b, fb: `Tu as oublié le facteur $${c}$ de $(e^{${kx(c)}})' = ${co(c)}${ecx}$.`, erreur: "(e^u)′ = e^u" },
+                { v: a * c, fb: `Tu as multiplié les dérivées $u'$ et $v'$ : $(uv)' = u'v + uv'$, et non $u'v'$.`, erreur: "produit dérivé comme un produit des dérivées" },
+              ].filter((p, i, arr) => p.v !== f0 && arr.findIndex((q) => q.v === p.v) === i),
             },
           ],
           correction: [
             { tex: `u(x) = ${lin1}, \\quad v(x) = ${ecx}`, r: "On reconnaît un produit." },
-            { tex: `u'(x) = ${a}, \\quad v'(x) = ${c}${ecx}`, r: "$(e^{u})' = u'e^{u}$ avec $u = " + kx(c) + "$." },
-            { tex: `f'(x) = ${a}${ecx} + (${lin1}) \\times ${c}${ecx} = ${bonne}`, r: "$(uv)' = u'v + uv'$." },
-            { tex: `f'(0) = ${a} + ${c} \\times ${b < 0 ? `(${b})` : b} = ${f0}`, r: "$e^{0} = 1$." },
+            { tex: `u'(x) = ${a}, \\quad v'(x) = ${co(c)}${ecx}`, r: `On multiplie par la dérivée de l’exposant : $(${ecx})' = ${co(c)}${ecx}$.` },
+            { tex: `\\begin{aligned} f'(x) &= u'v + uv' \\\\ &= ${co(a)}${ecx} + (${lin1}) \\times ${c < 0 ? `(${co(c)}${ecx})` : `${co(c)}${ecx}`} \\end{aligned}`, r: "$(uv)' = u'v + uv'$." },
+            { tex: `f'(x) = ${bonne}`, r: `On factorise par $${ecx}$.` },
+            { tex: `f'(0) = ${a} + ${wrap(c)} \\times ${wrap(b)} = ${f0}`, r: "$e^{0} = 1$." },
           ],
         };
       }
@@ -601,7 +623,7 @@ export const EXERCICES = [
             q: "Quelle est l’expression de $f'(x)$ ?",
             options: h.melange([
               { t: `$\\dfrac{(${a > 0 ? `x + ${a - 1}` : `x - ${1 - a}`})e^{x}}{(${den})^{2}}$`, ok: true },
-              { t: `$\\dfrac{e^{x}}{1}$`, fb: "Tu as dérivé le numérateur et le dénominateur séparément. Pour un quotient : $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^{2}}$.", erreur: "quotient dérivé terme à terme" },
+              { t: `$e^{x}$`, fb: "Tu as dérivé le numérateur et le dénominateur séparément. Pour un quotient : $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^{2}}$.", erreur: "quotient dérivé terme à terme" },
               { t: `$\\dfrac{(${a > 0 ? `x + ${a + 1}` : `x - ${-a - 1}`})e^{x}}{(${den})^{2}}$`, fb: "Tu as une erreur de signe dans le numérateur : $u'v - uv' = e^{x}(x + a) - e^{x}$, donc $e^{x}(x + a - 1)$.", erreur: "erreur de signe dans u′v − uv′" },
             ]),
           },
@@ -611,13 +633,17 @@ export const EXERCICES = [
             reponse: v,
             tol: { abs: 0.015 },
             indice: "$e^{0} = 1$ : remplace $x$ par $0$ dans $f'(x)$.",
-            pieges: [{ v: 1 / a, fb: "Tu as dérivé le quotient terme à terme. Utilise $\\frac{u'v - uv'}{v^{2}}$.", erreur: "quotient dérivé terme à terme" }].filter((p) => Math.abs(p.v - v) > 0.02),
+            pieges: [
+              { v: 1, fb: "Tu as dérivé le quotient terme à terme : $\\frac{u'}{v'} = e^{x}$, qui vaut $1$ en $0$. Utilise $\\frac{u'v - uv'}{v^{2}}$.", erreur: "quotient dérivé terme à terme" },
+              { v: 1 / a, fb: "Tu as calculé $f(0)$, pas $f'(0)$. Il faut dériver avant de remplacer $x$ par $0$.", erreur: "f(0) donné au lieu de f′(0)" },
+            ].filter((p) => Math.abs(p.v - v) > 0.02),
           },
         ],
         correction: [
-          { tex: `u(x) = e^{x}, \\quad v(x) = ${den}, \\quad u'(x) = e^{x}, \\quad v'(x) = 1`, r: "On reconnaît un quotient." },
+          { tex: `u(x) = e^{x}, \\quad v(x) = ${den}`, r: "On reconnaît un quotient." },
+          { tex: "u'(x) = e^{x}, \\quad v'(x) = 1", r: "$(e^{x})' = e^{x}$ et $(x + a)' = 1$." },
           { tex: `f'(x) = \\dfrac{e^{x}(${den}) - e^{x}}{(${den})^{2}} = \\dfrac{(${a > 0 ? `x + ${a - 1}` : `x - ${1 - a}`})e^{x}}{(${den})^{2}}`, r: "$\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^{2}}$." },
-          { tex: `f'(0) = \\dfrac{${a - 1}}{${a * a}}`, r: "$e^{0} = 1$ et $(0 + a)^{2} = a^{2}$." },
+          { tex: `f'(0) = \\dfrac{${a - 1}}{${a * a}}${fracTex(a - 1, a * a) === `\\dfrac{${a - 1}}{${a * a}}` ? "" : ` = ${fracTex(a - 1, a * a)}`} \\approx ${frTex(v, 2)}`, r: "$e^{0} = 1$ et $(0 + a)^{2} = a^{2}$." },
         ],
       };
     },
@@ -629,28 +655,32 @@ export const EXERCICES = [
     titre: "Les limites de base de exp",
     niveau: 2,
     capacites: ["maths-sexp 1.2.21", "maths-sm 1.3.14"],
-    erreurs: ["lim_{−∞} eˣ = −∞", "forme 0/0 prise pour 0", "croissances comparées à l’envers"],
+    erreurs: ["lim_{−∞} eˣ = −∞", "forme 0/0 prise pour 0", "croissances comparées à l’envers", "lim_{−∞} eˣ appliquée en +∞", "lim_{−∞} eˣ = 1", "e^{−x} lu comme eˣ", "∞/∞ pris pour 1", "forme 0/0 prise pour ∞", "eˣ pris pour 1 à l’infini"],
     gen(h) {
       const n = h.int(1, 3);
       const POOL = [
-        { f: "e^{x}", en: "-\\infty", bonne: "0", fausses: [["-\\infty", "Tu as pensé que $e^{x}$ tend vers $-\\infty$ quand $x$ tend vers $-\\infty$. Mais $e^{x} > 0$ : elle s’approche de $0$.", "lim_{−∞} eˣ = −∞"], ["1", "$e^{x}$ s’approche de $e^{0} = 1$ seulement quand $x$ tend vers $0$. En $-\\infty$, elle tend vers $0$.", "lim_{−∞} eˣ = 1"]] },
-        { f: "e^{-x}", en: "+\\infty", bonne: "0", fausses: [["+\\infty", "Tu as oublié le signe : $e^{-x}$ est l’inverse de $e^{x}$. Quand $x \\to +\\infty$, $e^{-x} \\to 0$.", "e^{−x} lu comme eˣ"], ["-\\infty", "Une exponentielle est positive : $e^{-x} > 0$ ne peut pas tendre vers $-\\infty$.", "lim_{−∞} eˣ = −∞"]] },
-        { f: `\\dfrac{e^{x}}{x^{${n}}}`, en: "+\\infty", bonne: "+\\infty", fausses: [["0", "Tu as mis les croissances comparées à l’envers : $e^{x}$ l’emporte sur toute puissance de $x$.", "croissances comparées à l’envers"], ["1", "« $\\infty/\\infty = 1$ » n’est pas une règle : $e^{x}$ l’emporte sur $x^{" + n + "}$, donc le quotient tend vers $+\\infty$.", "∞/∞ pris pour 1"]] },
-        { f: "x\\,e^{-x}", en: "+\\infty", bonne: "0", fausses: [["+\\infty", "Tu as fait gagner $x$. Mais $xe^{-x} = \\frac{x}{e^{x}}$, et $e^{x}$ l’emporte sur $x$ : la limite est $0$.", "croissances comparées à l’envers"], ["1", "« $\\infty/\\infty = 1$ » n’est pas une règle : $\\frac{x}{e^{x}}$ tend vers $0$.", "∞/∞ pris pour 1"]] },
-        { f: "x\\,e^{x}", en: "-\\infty", bonne: "0", fausses: [["-\\infty", "Tu as fait gagner $x$. Avec $X = -x$, $xe^{x} = -Xe^{-X}$ tend vers $0$ : l’exponentielle l’emporte.", "croissances comparées à l’envers"], ["+\\infty", "Pour $x < 0$, $xe^{x}$ est négatif, et $e^{x}$ l’emporte sur $x$ : la limite est $0$.", "croissances comparées à l’envers"]] },
-        { f: "\\dfrac{e^{x} - 1}{x}", en: "0", bonne: "1", fausses: [["0", "Tu as pris la forme $0/0$ pour $0$. C’est le taux d’accroissement de exp en $0$ : il tend vers $e^{0} = 1$.", "forme 0/0 prise pour 0"], ["+\\infty", "Diviser par un nombre qui tend vers $0$ ne suffit pas : le numérateur tend aussi vers $0$.", "forme 0/0 prise pour ∞"]] },
+        { f: "e^{x}", en: "-\\infty", bonne: "0", j: "Quand $x \\to -\\infty$, $e^{x}$ est positive et tend vers $0$.", fausses: [["-\\infty", "Tu as pensé que $e^{x}$ tend vers $-\\infty$ quand $x$ tend vers $-\\infty$. Mais $e^{x} > 0$ : elle s’approche de $0$.", "lim_{−∞} eˣ = −∞"], ["1", "$e^{x}$ s’approche de $e^{0} = 1$ seulement quand $x$ tend vers $0$. En $-\\infty$, elle tend vers $0$.", "lim_{−∞} eˣ = 1"]] },
+        { f: "e^{x}", en: "+\\infty", bonne: "+\\infty", j: "Quand $x \\to +\\infty$, $e^{x}$ croît sans borne.", fausses: [["0", "Tu as appliqué la limite en $-\\infty$. En $+\\infty$, $e^{x}$ est croissante et dépasse tout nombre : elle tend vers $+\\infty$.", "lim_{−∞} eˣ appliquée en +∞"], ["1", "$e^{x}$ vaut $1$ seulement en $x = 0$. En $+\\infty$, elle tend vers $+\\infty$.", "eˣ pris pour 1 à l’infini"]] },
+        { f: "e^{-x}", en: "+\\infty", bonne: "0", j: "Avec $X = -x$, $e^{-x} = e^{X}$ et $X \\to -\\infty$ : la limite est $0$.", fausses: [["+\\infty", "Tu as oublié le signe : $e^{-x}$ est l’inverse de $e^{x}$. Quand $x \\to +\\infty$, $e^{-x} \\to 0$.", "e^{−x} lu comme eˣ"], ["-\\infty", "Une exponentielle est positive : $e^{-x} > 0$ ne peut pas tendre vers $-\\infty$.", "lim_{−∞} eˣ = −∞"]] },
+        { f: `\\dfrac{e^{x}}{x^{${n}}}`, en: "+\\infty", bonne: "+\\infty", j: `Croissances comparées : $e^{x}$ l’emporte sur $x^{${n}}$.`, fausses: [["0", "Tu as mis les croissances comparées à l’envers : $e^{x}$ l’emporte sur toute puissance de $x$.", "croissances comparées à l’envers"], ["1", "« $\\infty/\\infty = 1$ » n’est pas une règle : $e^{x}$ l’emporte sur $x^{" + n + "}$, donc le quotient tend vers $+\\infty$.", "∞/∞ pris pour 1"]] },
+        { f: "x\\,e^{-x}", en: "+\\infty", bonne: "0", j: "$xe^{-x} = \\frac{x}{e^{x}}$ : $e^{x}$ l’emporte sur $x$.", fausses: [["+\\infty", "Tu as fait gagner $x$. Mais $xe^{-x} = \\frac{x}{e^{x}}$, et $e^{x}$ l’emporte sur $x$ : la limite est $0$.", "croissances comparées à l’envers"], ["1", "« $\\infty/\\infty = 1$ » n’est pas une règle : $\\frac{x}{e^{x}}$ tend vers $0$.", "∞/∞ pris pour 1"]] },
+        { f: "x\\,e^{x}", en: "-\\infty", bonne: "0", j: "Avec $X = -x$, $xe^{x} = -Xe^{-X} = -\\frac{X}{e^{X}}$ et $X \\to +\\infty$ : la limite est $0$.", fausses: [["-\\infty", "Tu as fait gagner $x$. Avec $X = -x$, $xe^{x} = -Xe^{-X}$ tend vers $0$ : l’exponentielle l’emporte.", "croissances comparées à l’envers"], ["+\\infty", "Pour $x < 0$, $xe^{x}$ est négatif, et $e^{x}$ l’emporte sur $x$ : la limite est $0$.", "croissances comparées à l’envers"]] },
+        { f: "\\dfrac{e^{x} - 1}{x}", en: "0", bonne: "1", j: "C’est le taux d’accroissement de exp en $0$ : il tend vers $\\exp'(0) = 1$.", fausses: [["0", "Tu as pris la forme $0/0$ pour $0$. C’est le taux d’accroissement de exp en $0$ : il tend vers $e^{0} = 1$.", "forme 0/0 prise pour 0"], ["+\\infty", "Diviser par un nombre qui tend vers $0$ ne suffit pas : le numérateur tend aussi vers $0$.", "forme 0/0 prise pour ∞"]] },
       ];
-      const [A, B] = h.melange(POOL).slice(0, 2);
+      // x eˣ en −∞ figure toujours dans l’exercice : la séance l’annonce
+      const A = POOL[5];
+      const B = h.melange(POOL.filter((P) => P !== A))[0];
+      const [A1, B1] = h.melange([A, B]);
       const q = (P) => ({
         type: "qcm",
         q: `Quelle est la limite de $${P.f}$ quand $x$ tend vers $${P.en}$ ?`,
         options: h.melange([{ t: `$${P.bonne}$`, ok: true }, ...P.fausses.map(([t, fb, erreur]) => ({ t: `$${t}$`, fb, erreur }))]),
       });
-      const cor = (P) => ({ tex: `\\lim_{x \\to ${P.en}} ${P.f} = ${P.bonne}`, r: "Limite de base de l’exponentielle." });
+      const cor = (P) => ({ tex: `\\lim_{x \\to ${P.en}} ${P.f} = ${P.bonne}`, r: P.j });
       return {
         enonce: "<p>Pour chaque fonction, donne la limite demandée.</p>",
-        questions: [q(A), q(B)],
-        correction: [cor(A), cor(B)],
+        questions: [q(A1), q(B1)],
+        correction: [cor(A1), cor(B1)],
       };
     },
   },
@@ -661,15 +691,16 @@ export const EXERCICES = [
     titre: "La tangente à la courbe de exp",
     niveau: 2,
     capacites: ["maths-sexp 1.2.22", "maths-sm 1.3.16"],
-    erreurs: ["pente a au lieu de eᵃ", "ordonnée eᵃ oubliée", "courbe sous sa tangente"],
+    erreurs: ["pente a au lieu de eᵃ", "ordonnée eᵃ oubliée", "courbe sous sa tangente", "traversée en 0", "ordonnée à l’origine prise pour l’ordonnée du point"],
     gen(h) {
-      const a = h.pick([-1, 0, 1, 2]);
+      const a = h.pick([-2, -1, 1, 2]);
       const c = 1 - a; // y = eᵃ(x + c)
-      const facteur = a === 0 ? "" : a === 1 ? "e" : `e^{${a}}`;
+      const E = a === 1 ? "e" : `e^{${a}}`; // le facteur, écrit comme dans les options
+      const xa = `x ${sg(-a)}`;
       const paren = c === 0 ? "x" : c > 0 ? `(x + ${c})` : `(x - ${-c})`;
-      const bonne = a === 0 ? `y = ${c === 0 ? "x" : `x + ${c}`}` : c === 0 ? `y = ${facteur}\\,x` : `y = ${facteur}${paren}`;
-      const sansOrd = a === 0 ? "y = x" : `y = ${facteur}(x ${a > 0 ? `- ${a}` : `+ ${-a}`})`;
-      const pentea = `y = ${a === 0 ? "" : `${a}(x ${a > 0 ? `- ${a}` : `+ ${-a}`}) + `}${a === 0 ? "1" : facteur}`;
+      const bonne = c === 0 ? `y = ${E}\\,x` : `y = ${E}${paren}`;
+      const sansOrd = `y = ${E}(${xa})`;
+      const pentea = `y = ${co(a)}(${xa}) + ${E}`;
       const ord = Math.exp(a) * (1 - a);
       return {
         enonce: `<p>On note $\\mathcal{C}$ la courbe de la fonction exp. On s’intéresse à sa tangente au point d’abscisse $${a}$.</p>`,
@@ -680,8 +711,8 @@ export const EXERCICES = [
             options: sansDoublon(
               h.melange([
                 { t: `$${bonne}$`, ok: true },
-                { t: `$${pentea}$`, fb: `Tu as pris pour pente $${a}$, l’abscisse. La pente est $\\exp'(${a}) = e^{${a}}$.`, erreur: "pente a au lieu de eᵃ" },
-                { t: `$${sansOrd}$`, fb: `Tu as oublié l’ordonnée du point : la tangente passe par $(${a} ; e^{${a}})$, donc $y = e^{${a}}(x - ${a}) + e^{${a}}$.`, erreur: "ordonnée eᵃ oubliée" },
+                { t: `$${pentea}$`, fb: `Tu as pris pour pente $${a}$, l’abscisse. La pente est $\\exp'(${a}) = ${E}$.`, erreur: "pente a au lieu de eᵃ" },
+                { t: `$${sansOrd}$`, fb: `Tu as oublié l’ordonnée du point : la tangente passe par $(${a} ; ${E})$, donc $y = ${E}(${xa}) + ${E}$.`, erreur: "ordonnée eᵃ oubliée" },
               ]),
             ),
           },
@@ -691,23 +722,23 @@ export const EXERCICES = [
             reponse: ord,
             tol: { abs: 0.015 },
             indice: "Remplace $x$ par $0$ dans l’équation de la tangente.",
-            pieges: [{ v: Math.exp(a), fb: `Tu as donné l’ordonnée $e^{${a}}$ du point de contact. Pour $x = 0$, $y = e^{${a}}(0 - ${a}) + e^{${a}} = e^{${a}}(1 - ${a})$.`, erreur: "ordonnée à l’origine prise pour l’ordonnée du point" }].filter((p) => Math.abs(p.v - ord) > 0.03),
+            pieges: [{ v: Math.exp(a), fb: `Tu as donné l’ordonnée $${E}$ du point de contact. Pour $x = 0$, $y = ${E}(0 ${sg(-a)}) + ${E} = ${E}(1 ${sg(-a)})$.`, erreur: "ordonnée à l’origine prise pour l’ordonnée du point" }].filter((p) => Math.abs(p.v - ord) > 0.03),
           },
           {
             type: "qcm",
             q: "Où est la courbe de exp par rapport à sa tangente en $x = 0$, d’équation $y = x + 1$ ?",
             options: h.melange([
-              { t: "au-dessus, sauf au point de contact", ok: true },
-              { t: "en dessous", fb: "Tu as pensé que la courbe reste sous sa tangente. Mais $e^{x} \\ge x + 1$ pour tout réel $x$ : la courbe est au-dessus.", erreur: "courbe sous sa tangente" },
-              { t: "elle traverse la tangente en $0$", fb: "Il n’y a pas de traversée : $g(x) = e^{x} - x - 1$ est minimale en $0$, avec $g(0) = 0$, donc $g \\ge 0$.", erreur: "courbe sous sa tangente" },
+              { t: "au-dessus de la tangente", ok: true },
+              { t: "en dessous de la tangente", fb: "Tu as pensé que la courbe reste sous sa tangente. Mais $e^{x} \\ge x + 1$ pour tout réel $x$ : la courbe est au-dessus.", erreur: "courbe sous sa tangente" },
+              { t: "des deux côtés de la tangente", fb: "Il n’y a pas de traversée : $g(x) = e^{x} - x - 1$ est minimale en $0$, avec $g(0) = 0$, donc $g \\ge 0$.", erreur: "traversée en 0" },
             ]),
           },
         ],
         correction: [
-          { tex: `\\exp'(${a}) = e^{${a}}`, r: "$(e^{x})' = e^{x}$ : la pente est la hauteur." },
-          { tex: `y = e^{${a}}(x - ${a}) + e^{${a}}`, r: `L’équation de la tangente en $x = ${a}$ : $y = f'(a)(x - a) + f(a)$.` },
-          { tex: `y(0) = e^{${a}}(1 - ${a}) \\approx ${frTex(ord, 2)}`, r: "On remplace $x$ par $0$." },
-          { tex: "e^{x} \\ge x + 1", r: "La courbe est au-dessus de sa tangente en $0$, pour tout réel $x$." },
+          { tex: `\\exp'(${a}) = ${E}`, r: "$(e^{x})' = e^{x}$ : la pente est la hauteur." },
+          { tex: `y = ${E}(${xa}) + ${E}`, r: `L’équation de la tangente en $x = ${a}$ : $y = f'(a)(x - a) + f(a)$.` },
+          { tex: `y(0) = ${E}(1 ${sg(-a)}) ${ord === 0 ? "= 0" : `\\approx ${frTex(ord, 2)}`}`, r: "On remplace $x$ par $0$." },
+          { tex: "e^{x} \\ge x + 1", r: "La courbe est au-dessus de sa tangente en $0$, pour tout réel $x$, avec égalité seulement en $0$." },
         ],
       };
     },
@@ -719,7 +750,7 @@ export const EXERCICES = [
     titre: "Un système avec des exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["inconnues prises pour eˣ, eʸ", "eˣ + eʸ = e^{x+y}"],
+    erreurs: ["inconnues prises pour eˣ, eʸ", "eˣ + eʸ lu comme eˣ", "système en x + y et x − y non résolu", "somme prise pour une racine"],
     gen(h) {
       if (h.pick([false, true])) {
         // eˣeʸ = e^p et eˣ/eʸ = e^q : x + y = p, x − y = q
@@ -768,7 +799,7 @@ export const EXERCICES = [
             options: h.melange([
               { t: `$(${L(u)}\\,;\\,${L(v)})$`, ok: true },
               { t: `$(${u}\\,;\\,${v})$`, fb: `Tu as pris pour inconnues $e^{x}$ et $e^{y}$. Les inconnues sont $x$ et $y$ : $e^{x} = ${u}$ donne $x = ${L(u)}$.`, erreur: "inconnues prises pour eˣ, eʸ" },
-              { t: "aucun couple, car $e^{x} + e^{y} = e^{x+y}$ est faux", fb: `Justement : $e^{x} + e^{y}$ ne se simplifie pas. On pose $t = e^{x}$ et $t' = e^{y}$ : $t + t' = ${s}$ et $tt' = ${P}$.`, erreur: "eˣ + eʸ = e^{x+y}" },
+              { t: `$(${L(s)}\\,;\\,${L(P)})$`, fb: `Tu as lu chaque équation comme une valeur de $e^{x}$ ou de $e^{y}$. Mais $e^{x} + e^{y} = ${s}$ est une somme. On pose $t = e^{x}$ et $t' = e^{y}$ : $t + t' = ${s}$ et $tt' = ${P}$.`, erreur: "eˣ + eʸ lu comme eˣ" },
             ]),
           },
           { type: "nombre", q: "Quelle est la plus grande des deux valeurs de $e^{x}$ et $e^{y}$ ?", reponse: v, tol: { abs: 0.01 }, indice: "Ce sont les racines de $t^{2} - st + P = 0$, avec $s$ leur somme et $P$ leur produit.", pieges: [{ v: s, fb: `$${s}$ est la somme des deux valeurs. La plus grande est une racine de $t^{2} - ${s}t + ${P}$.`, erreur: "somme prise pour une racine" }] },
@@ -818,7 +849,8 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `\\dfrac{e^{${kx(k)}} - 1}{x} = ${k} \\times \\dfrac{e^{${kx(k)}} - 1}{${kx(k)}} \\longrightarrow ${k} \\times 1 = ${k}`, r: `On pose $h = ${kx(k)}$, qui tend vers $0$.` },
+          { tex: `\\dfrac{e^{${kx(k)}} - 1}{x} = ${k} \\times \\dfrac{e^{${kx(k)}} - 1}{${kx(k)}}`, r: `On pose $h = ${kx(k)}$, qui tend vers $0$.` },
+          { tex: `${k} \\times \\dfrac{e^{h} - 1}{h} \\longrightarrow ${k} \\times 1 = ${k}`, r: "$\\frac{e^{h} - 1}{h} \\to 1$ quand $h \\to 0$." },
           { tex: `e^{x} - ${m}x = x\\left(\\dfrac{e^{x}}{x} - ${m}\\right) \\longrightarrow +\\infty`, r: "$\\frac{e^{x}}{x} \\to +\\infty$ : le facteur entre parenthèses tend vers $+\\infty$." },
         ],
       };
@@ -850,7 +882,7 @@ export const EXERCICES = [
                 { t: "$+\\infty$", fb: "Pour $x$ très négatif, $x + a < 0$ : le produit est négatif, il ne peut pas tendre vers $+\\infty$. Il tend vers $0$.", erreur: "signe du produit mal lu" },
               ]),
             },
-            { type: "nombre", q: "En quelle abscisse $f'$ s’annule-t-elle ?", reponse: xm, tol: { abs: 0.01 }, indice: "$f'(x) = e^{x} + (x + a)e^{x} = (x + a + 1)e^{x}$ : un seul facteur s’annule.", pieges: [{ v: -a, fb: `Tu as annulé $${xa}$, qui est $f$ elle-même. La dérivée est $(x + ${a + 1})e^{x}$.`, erreur: "f et f′ confondues" }] },
+            { type: "nombre", q: "En quelle abscisse $f'$ s’annule-t-elle ?", reponse: xm, tol: { abs: 0.01 }, indice: "Dérive le produit avec $(uv)' = u'v + uv'$, puis factorise par $e^{x}$.", pieges: [{ v: -a, fb: `Tu as annulé $${xa}$ : c’est là que $f$ s’annule, pas $f'$. La dérivée est $(x + ${a + 1})e^{x}$.`, erreur: "f et f′ confondues" }] },
             {
               type: "qcm",
               q: "La courbe de $f$ admet-elle une asymptote en $-\\infty$ ?",
@@ -862,7 +894,7 @@ export const EXERCICES = [
             },
           ],
           correction: [
-            { tex: `\\lim_{x \\to -\\infty} (${xa})e^{x} = \\lim_{x \\to -\\infty} xe^{x} + ${a === 1 ? "" : a}e^{x} = 0`, r: "$xe^{x} \\to 0$ et $e^{x} \\to 0$ en $-\\infty$." },
+            { tex: `(${xa})e^{x} = xe^{x} + ${a === 1 ? "" : a}e^{x} \\longrightarrow 0`, r: "Quand $x \\to -\\infty$ : $xe^{x} \\to 0$ et $e^{x} \\to 0$." },
             { tex: `f'(x) = e^{x} + (${xa})e^{x} = (x + ${a + 1})e^{x}`, r: "Dérivée d’un produit." },
             { tex: `f'(x) \\ \\text{a le signe de}\\ x + ${a + 1} \\quad (e^{x} > 0)`, r: `$f$ décroît sur $]-\\infty,${xm}]$ puis croît : son minimum est $f(${xm}) = -e^{${xm}}$.` },
             { tex: "\\lim_{x \\to -\\infty} f(x) = 0", r: "La droite $y = 0$ est asymptote en $-\\infty$." },
@@ -895,7 +927,7 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `f(x) - (${fb}) = -e^{x} \\longrightarrow 0 \\quad (x \\to -\\infty)`, r: `La droite $y = ${fb}$ est asymptote oblique en $-\\infty$.` },
+          { tex: `f(x) - (${fb}) = -e^{x} \\longrightarrow 0`, r: `Quand $x \\to -\\infty$, la droite $y = ${fb}$ est asymptote oblique.` },
           { tex: "f'(x) = 1 - e^{x}", r: "$f'(x) > 0$ équivaut à $e^{x} < 1$, soit $x < 0$." },
           { tex: `f(0) = ${b} - 1 = ${b - 1}`, r: "$f$ croît sur $]-\\infty,0]$ puis décroît : son maximum est $f(0)$." },
           { tex: "\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to +\\infty} x\\left(1 - \\dfrac{e^{x}}{x}\\right) = -\\infty", r: "$\\frac{e^{x}}{x} \\to +\\infty$." },
@@ -907,7 +939,7 @@ export const EXERCICES = [
   /* 14 — aˣ et xᵃ (SM) */
   {
     id: "exp-base-a",
-    titre: "aˣ et xᵃ : l’exponentielle de base a",
+    titre: "L’exponentielle de base a",
     niveau: 2,
     seance: 2,
     filieres: ["SM"],
@@ -915,11 +947,13 @@ export const EXERCICES = [
     erreurs: ["(aˣ)′ = x a^{x−1}", "(x^a)′ = ln x · x^a", "aˣ défini pour a ≤ 0"],
     gen(h) {
       const a = h.pick([2, 3, 5, "1/2"]);
-      const aTex = a === "1/2" ? "\\dfrac{1}{2}" : `${a}`;
+      const aTex = a === "1/2" ? "\\tfrac{1}{2}" : `${a}`;
+      const aE = a === "1/2" ? "1/2" : `${a}`; // l’exposant, sans fraction haute
       const lna = a === "1/2" ? "-\\ln 2" : `\\ln ${a}`;
-      const aS = a === "1/2" ? "\\left(\\dfrac{1}{2}\\right)" : `${a}`;
+      const aS = a === "1/2" ? "\\left(\\tfrac{1}{2}\\right)" : `${a}`;
+      const dxa = a === 2 ? "2x" : a === "1/2" ? "\\tfrac{1}{2}\\,x^{-1/2}" : `${a}\\,x^{${a - 1}}`;
       return {
-        enonce: `<p>Soit $a = ${aTex}$. Pour $a > 0$, on définit $a^{x} = e^{x \\ln a}$ pour tout réel $x$, et $x^{a} = e^{a \\ln x}$ pour $x > 0$.</p>`,
+        enonce: `<p>Soit $a = ${aTex}$. On s’intéresse aux fonctions $x \\mapsto a^{x}$ et $x \\mapsto x^{a}$.</p>`,
         questions: [
           {
             type: "qcm",
@@ -941,16 +975,16 @@ export const EXERCICES = [
           },
           {
             type: "qcm",
-            q: `Quelle est la dérivée de $x \\mapsto x^{${aTex}}$ sur $]0,+\\infty[$ ?`,
+            q: `Quelle est la dérivée de $x \\mapsto x^{${aE}}$ sur $]0,+\\infty[$ ?`,
             options: h.melange([
-              { t: `$${a === 2 ? "2x" : `${aTex}\\,x^{${a === "1/2" ? "\\frac{1}{2} - 1" : a - 1}}`}$`, ok: true },
-              { t: `$\\ln x \\times x^{${aTex}}$`, fb: "Tu as dérivé comme si l’exposant variait. Ici l’exposant $a$ est fixe : $(x^{a})' = a\\,x^{a-1}$.", erreur: "(x^a)′ = ln x · x^a" },
-              { t: `$x^{${aTex}} \\ln ${a === "1/2" ? "2" : a}$`, fb: "Tu as confondu $x^{a}$ et $a^{x}$. Ici $x$ est la base : la dérivée est $a\\,x^{a-1}$.", erreur: "confondre aˣ et xᵃ" },
+              { t: `$${dxa}$`, ok: true },
+              { t: `$\\ln x \\times x^{${aE}}$`, fb: "Tu as dérivé comme si l’exposant variait. Ici l’exposant $a$ est fixe : $(x^{a})' = a\\,x^{a-1}$.", erreur: "(x^a)′ = ln x · x^a" },
+              { t: `$${a === "1/2" ? "-\\ln 2" : `\\ln ${a}`} \\times x^{${aE}}$`, fb: "Tu as confondu $x^{a}$ et $a^{x}$. Ici $x$ est la base : la dérivée est $a\\,x^{a-1}$.", erreur: "confondre aˣ et xᵃ" },
             ]),
           },
           {
             type: "qcm",
-            q: "Pour quelles valeurs de $a$ la fonction $x \\mapsto a^{x}$ est-elle définie sur $\\mathbb{R}$ ?",
+            q: "Pour quelles valeurs de $a$ l’écriture $e^{x\\ln a}$ a-t-elle un sens pour tout réel $x$ ?",
             options: h.melange([
               { t: "$a > 0$", ok: true },
               { t: "$a \\ge 0$", fb: "Pour $a = 0$, $\\ln a$ n’existe pas : on ne peut pas écrire $e^{x\\ln a}$.", erreur: "aˣ défini pour a ≤ 0" },
@@ -960,9 +994,10 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `${aS}^{x} = e^{x \\ln ${aTex}} = e^{x \\times (${lna})}`, r: "Définition : $a^{x} = e^{x\\ln a}$, pour $a > 0$." },
-          { tex: `\\left(${aS}^{x}\\right)' = (${lna})\\,e^{x\\ln ${aTex}} = ${lna} \\times ${aS}^{x}`, r: "$(e^{u})' = u'e^{u}$ avec $u = x\\ln a$." },
-          { tex: `\\left(x^{${aTex}}\\right)' = ${aTex}\\,x^{${aTex} - 1}`, r: "L’exposant est fixe : la règle des puissances s’applique." },
-          { t: "$a^{x}$ n’est défini que pour $a > 0$ : il faut que $\\ln a$ existe." },
+          { tex: `\\left(${aS}^{x}\\right)' = (${lna})\\,e^{x\\ln ${aTex}}`, r: "$(e^{u})' = u'e^{u}$ avec $u = x\\ln a$." },
+          { tex: `\\left(${aS}^{x}\\right)' = ${lna} \\times ${aS}^{x}`, r: "On reconnaît $e^{x\\ln a} = a^{x}$." },
+          { tex: `\\left(x^{${aE}}\\right)' = ${dxa}`, r: "L’exposant est fixe : la règle des puissances s’applique." },
+          { t: "$e^{x\\ln a}$ n’a un sens que pour $a > 0$ : il faut que $\\ln a$ existe." },
         ],
       };
     },
