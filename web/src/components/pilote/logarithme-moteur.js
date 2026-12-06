@@ -496,7 +496,7 @@ scene('courbe',{
     this.cLab=T(g,X(1.8),Y(0)+50,'même aire ≈ 0,69','t-lab2 s-ink','middle');
     // vers 0 : l'aire de x à 1 grandit sans fin, ln x descend sans fin
     this.nearDot=E('circle',{r:7,class:'s-a'},g);
-    this.nearT=E('g',{},g);T(this.nearT,X(.45)+16,66,'1/x monte sans fin','t-lab s-dim');T(this.nearT,X(.1)+20,Y(-2.3)+2,'ln x descend sans fin','t-lab s-dim');
+    this.nearT=E('g',{},g);T(this.nearT,X(.45)+16,66,'l’aire de x à 1 grandit','t-lab s-dim');T(this.nearT,X(.1)+20,Y(-2.3)+2,'ln x descend sans fin','t-lab s-dim');
     // le signe et la croissance
     // le signe, écrit là où la courbe le montre : sous l'axe avant 1, au-dessus après
     this.sgG=E('g',{},g);
@@ -655,9 +655,9 @@ scene('end',{
   build(g){
     T(g,90,96,'Ce que tu as compris','t-titre s-ink');
     const I=[['Un logarithme compte des pas :','il change les × en +.'],
-      ['ln _x_ est l’aire sous 1/_x_, de 1 à _x_ :','ln 1 = 0 et ln e = 1.'],
+      ['Pour _x_ ≥ 1, ln _x_ est l’aire sous 1/_x_, de 1 à _x_ :','ln 1 = 0 et ln e = 1.'],
       ['ln est la primitive de 1/_x_ nulle en 1,','définie sur ]0,+∞[ et strictement croissante.'],
-      ['ln _x_ < 0 sur ]0,1[, ln _x_ > 0 sur ]1,+∞[,','et ln _a_ < ln _b_ équivaut à _a_ < _b_.'],
+      ['ln _x_ < 0 sur ]0,1[, ln _x_ > 0 sur ]1,+∞[,','et, pour _a_ > 0 et _b_ > 0, ln _a_ < ln _b_ équivaut à _a_ < _b_.'],
       ['Produit, inverse, quotient, puissance :','aucune règle pour ln(_a_ + _b_).']];
     this.items=I.map((l,i)=>{const gg=E('g',{},g),y=170+i*100;E('text',{x:90,y:y+8,class:'t-cle s-ink',text:String(i+1)},gg);RT(gg,140,y,l[0],'t-lab2 s-ink');RT(gg,140,y+30,l[1],'t-lab s-dim');return gg;});
   },
@@ -732,9 +732,9 @@ const STEPS=[
 {cle:'p21',beat:3,scene:'fine',
   text:['Alors, 3 × 7 = 21 se trouve à combien de pas ?'],
   pari:{reveal:[{p:{sumA:1},d:700},{p:{sumB:1},d:1500},{p:{m306:1},d:900}],opts:[
-    {t:'110 + 196 = 306 pas',fb:'C’est ça. Regarde les deux longueurs mises bout à bout : 110 pas, puis 196, arrivent au pas 306. Et au pas 306, on lit 21,0.'},
-    {t:'110 × 196 = 21 560 pas',fb:'Ce sont les valeurs qu’on multiplie. Les pas, eux, se mettent bout à bout : 110 + 196 = 306. Au pas 306, on lit 21,0.'},
-    {t:'21 pas',fb:'21 est la valeur, lue sur l’axe vertical. Les pas vivent sur l’axe horizontal : 110 + 196 = 306, et au pas 306 on lit 21,0.'}]}},
+    {t:'110 + 196 = 306 pas',fb:'C’est ça. Regarde les deux longueurs mises bout à bout : 110 pas, puis 196, arrivent au pas 306. Et au pas 306, on lit 21,01.'},
+    {t:'110 × 196 = 21 560 pas',fb:'Ce sont les valeurs qu’on multiplie. Les pas, eux, se mettent bout à bout : 110 + 196 = 306. Au pas 306, on lit 21,01.'},
+    {t:'21 pas',fb:'21 est la valeur, lue sur l’axe vertical. Les pas vivent sur l’axe horizontal : 110 + 196 = 306, et au pas 306 on lit 21,01.'}]}},
 {cle:'p21-pourquoi',beat:3,scene:'fine',
   text:['Pourquoi les pas s’additionnent-ils ? Écris-le, une ligne à la fois.'],
   deriv:[
@@ -772,7 +772,7 @@ const STEPS=[
     ['Deux fois plus haute',false,'Plus large et plus haute, l’aire serait quatre fois plus grande. Pour garder la même aire, la hauteur est divisée par 2.','Aire = largeur × hauteur. La largeur double : que doit faire la hauteur ?'],
     ['À la même hauteur',false,'À la même hauteur, une bande deux fois plus large aurait une aire double. La hauteur doit être divisée par 2.','Aire = largeur × hauteur. La largeur double : que doit faire la hauteur ?']])},
 {cle:'hyper',beat:5,scene:'hyper',set:{curve:0,pts2:0,A1:0,A2:0,A3:0,lab:0},seq:[{p:{curve:1},d:2400,w:300},{p:{pts2:1},d:900,w:500},{p:{pts2:0,A1:1},d:1000,w:2000}],
-  text:[{t:'Une courbe dont la hauteur est divisée par 2 quand <i>x</i> double : c’est l’[[hyperbole]] <i>y</i> = 1/<i>x</i>.',a:0,fort:true},
+  text:[{t:'Une courbe dont la hauteur est divisée par 2 quand <i>x</i> double : par exemple l’[[hyperbole]] <i>y</i> = 1/<i>x</i>, la plus simple (hauteur 1 en <i>x</i> = 1).',a:0,fort:true},
     {t:'Une trentaine d’années après Napier, la réponse est sortie de là : l’[[aire]] sous cette courbe.',a:1},
     {t:'Voici l’aire de 1 à 2. Garde-la en tête.',a:2}]},
 {cle:'a24',beat:5,scene:'hyper',seq:[{p:{A2:1},d:1100}],
@@ -802,7 +802,7 @@ const STEPS=[
   pari:{reveal:[{p:{tab3:1},d:500},{p:{tabAll:1},d:1800}],opts:[
     {t:'Environ 1,10',fb:'C’est ça : 1,10, à peu près 110 ÷ 100. Regarde le tableau : pour chaque nombre, l’aire vaut à peu près ses pas divisés par 100. Les pas et l’aire, c’est la même chose.'},
     {t:'Environ 3',fb:'3, c’est le nombre lui-même. Son aire vaut 1,10, à peu près 110 ÷ 100. Regarde le tableau : pour chaque nombre, l’aire vaut ses pas divisés par 100.'},
-    {t:'Environ 1,39',fb:'1,39 = 0,69 + 0,69, c’est l’aire de 1 à 4. Celle de 3 vaut 1,10, à peu près 110 ÷ 100. Regarde le tableau : l’aire vaut les pas divisés par 100.'}]}},
+    {t:'Environ 1,39',fb:'1,39 ≈ 0,69 + 0,69, c’est l’aire de 1 à 4. Celle de 3 vaut 1,10, à peu près 110 ÷ 100. Regarde le tableau : l’aire vaut les pas divisés par 100.'}]}},
 {cle:'v-aire',beat:5,scene:'hyper',set:{tab:0,tab3:0,tabAll:0,va:0},
   text:['L’aire de 1 à 2 vaut environ 0,69, et celle de 1 à 3 environ 1,10.','Combien vaut l’aire de 1 à 6 ?'],
   verifie:{...VF([['Environ 1,79',true,'Oui : 6 = 2 × 3, donc A(6) = A(2) + A(3) ≈ 0,69 + 1,10 = 1,79.'],
@@ -812,10 +812,10 @@ const STEPS=[
 /* ===== 6. la dérivée et la définition du bac ===== */
 {cle:'rappel',beat:6,scene:'hyper',set:{va:0},sujet:'ajouter des aires',
   text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',
-    {t:'L’aire de 1 à 2 vaut environ 0,69. Combien vaut l’aire de 1 à 8 ?',fort:true}],
-  verifie:VF([['Environ 2,08',true,'Oui : 8 = 2 × 2 × 2. Trois doublements, donc trois fois la même aire : 3 × 0,69.'],
-    ['Environ 5,5',false,'On ne multiplie pas l’aire par 8 : chaque doublement ajoute la même aire. 8 = 2 × 2 × 2, donc 3 × 0,69 ≈ 2,08.','Combien de doublements pour aller de 1 à 8 ?'],
-    ['Environ 1,38',false,'C’est l’aire de 1 à 4 : deux doublements. De 1 à 8, il y en a trois : 3 × 0,69 ≈ 2,08.','Combien de doublements pour aller de 1 à 8 ?']])},
+    {t:'L’aire de 1 à 2 vaut environ 0,693. Combien vaut l’aire de 1 à 8 ?',fort:true}],
+  verifie:VF([['Environ 2,08',true,'Oui : 8 = 2 × 2 × 2. Trois doublements, donc trois fois la même aire : 3 × 0,693 ≈ 2,08.'],
+    ['Environ 5,5',false,'On ne multiplie pas l’aire par 8 : chaque doublement ajoute la même aire. 8 = 2 × 2 × 2, donc 3 × 0,693 ≈ 2,08.','Combien de doublements pour aller de 1 à 8 ?'],
+    ['Environ 1,39',false,'C’est l’aire de 1 à 4 : deux doublements. De 1 à 8, il y en a trois : 3 × 0,693 ≈ 2,08.','Combien de doublements pour aller de 1 à 8 ?']])},
 {cle:'cours',beat:6,scene:'hyper',set:{va:0},
   text:['Ton cours ne définit pas ln par une aire, mais par une [[derivee|dérivée]] : ln est « la [[primitive]] de 1/<i>x</i> qui s’annule en 1 ».',
     'Pour faire le lien, regarde à quelle vitesse l’aire grandit quand <i>x</i> avance.',{t:'Un rappel d’abord : qu’est-ce qu’une dérivée ?',fort:true}]},
@@ -876,7 +876,7 @@ const STEPS=[
   tex:[['\\ln\\dfrac{1}{a} = -\\ln a','ln(1/a) = −ln a']]},
 {cle:'domaine',beat:7,scene:'courbe',set:{half:0,cp:0,cLab:0,dot5:0,dom:0,near:1,xd:.5},seq:[{p:{xd:.12},d:3000,w:600},{p:{dom:1},d:900,w:400}],
   text:['Et pour <i>x</i> ≤ 0 ?',
-    {t:'Plus <i>x</i> s’approche de 0, plus 1/<i>x</i> monte : l’aire de <i>x</i> à 1 grandit sans fin, et ln <i>x</i> descend sans fin.',a:0},
+    {t:'Plus <i>x</i> s’approche de 0, plus l’aire colorée, de <i>x</i> à 1, grandit : ln <i>x</i> perd cette aire, donc il descend sans fin.',a:0},
     {t:'En 0, 1/<i>x</i> n’existe pas : on ne passe pas de l’autre côté. ln <i>x</i> n’existe que pour <i>x</i> > 0 : son [[ensemble|ensemble de définition]] est '+I0+'.',a:1,fort:true},
     {t:'Au bac, ln <i>u</i> n’existe que si <i>u</i> > 0 : ce sont les [[conditions|conditions d’existence]].',a:1}]},
 {cle:'croissance',beat:7,scene:'courbe',set:{near:0,dom:0},seq:[{p:{sg:1},d:900,w:300},{p:{ab:1},d:900,w:1200}],
@@ -1092,9 +1092,9 @@ const CTL={
       ra.addEventListener('input',()=>{ctx.stop();sc.p.la=+ra.value;sc.p.lb=Math.min(sc.p.lb,1-sc.p.la);sc.render();sync();});
       rb.addEventListener('input',()=>{ctx.stop();sc.p.lb=Math.min(+rb.value,1-sc.p.la);sc.render();sync();});
       hooks.frame=sync;sync();}},
-  gen:{html:()=>`<div class="ctl"><label class="sl"><span><i>a</i> = <output id="oa"></output></span><input id="ga" type="range" min="1.2" max="3" step="0.01"></label><label class="sl"><span><i>b</i> = <output id="ob"></output> (entre 1 et <i>a</i>)</span><input id="gb" type="range" min="1.1" max="3" step="0.01"></label></div><p class="ctl-note" id="genfb"></p>`,
+  gen:{html:()=>`<div class="ctl"><label class="sl"><span><i>a</i> = <output id="oa"></output></span><input id="ga" type="range" min="1.2" max="3" step="0.01"></label><label class="sl"><span><i>b</i> = <output id="ob"></output> (entre 1,1 et <i>a</i>)</span><input id="gb" type="range" min="1.1" max="3" step="0.01"></label></div><p class="ctl-note" id="genfb"></p>`,
     init(){const sc=scenes.hyper,ga=$('#ga'),gb=$('#gb');
-      // ab reste dans la scène (ab ≤ 8,8)
+      // b ≤ a : les deux tranches (de 1 à b, de a à ab) ne se chevauchent pas ; ab reste dans la scène (ab ≤ 8,8)
       const borne=()=>{sc.p.b=clamp(sc.p.b,1.1,Math.min(sc.p.a,8.8/sc.p.a));};
       const sync=()=>{ga.value=sc.p.a;gb.value=sc.p.b;$('#oa').textContent=fr(sc.p.a);$('#ob').textContent=fr(sc.p.b);
         $('#genfb').innerHTML=ty(`Aire de 1 à ${fr(sc.p.b)} : <b>${fr(integ(1,sc.p.b),3)}</b><br>Aire de ${fr(sc.p.a)} à ${fr(sc.p.a*sc.p.b)} : <b>${fr(integ(sc.p.a,sc.p.a*sc.p.b),3)}</b>`);};

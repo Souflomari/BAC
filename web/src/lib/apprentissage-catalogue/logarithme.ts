@@ -41,7 +41,7 @@ export const LOGARITHME: CatalogueLecon = {
     a24: { capacites: [], juste: null, options: [{ t: "Celle de 2 à 4", e: "aucune" }, { t: "Elles sont égales", e: "aucune" }, { t: "Celle de 1 à 2", e: "aucune" }] },
     sarasa: { capacites: [], juste: null, options: [{ t: "Environ 1,10", e: "aucune" }, { t: "Environ 3", e: "aucune" }, { t: "Environ 1,39", e: "aucune" }] },
     "v-aire": { capacites: REGLES, juste: 0, options: [{ t: "Environ 1,79", e: "aucune" }, { t: "Environ 0,76", e: "ln.produit-en-produit" }, { t: "Environ 0,41", e: "aucune" }] },
-    rappel: { capacites: REGLES, juste: 0, options: [{ t: "Environ 2,08", e: "aucune" }, { t: "Environ 5,5", e: "aucune" }, { t: "Environ 1,38", e: "inattention" }] },
+    rappel: { capacites: REGLES, juste: 0, options: [{ t: "Environ 2,08", e: "aucune" }, { t: "Environ 5,5", e: "aucune" }, { t: "Environ 1,39", e: "inattention" }] },
     bande: { capacites: [], juste: 0, options: [{ t: "h/x", e: "aucune" }, { t: "h × x", e: "aucune" }, { t: "h", e: "aucune" }] },
     derivee: { capacites: ETUDE, juste: 0, options: [{ t: "A′(x) = 1/x", e: "aucune" }, { t: "A(x) = 1/x", e: "aucune" }, { t: "A′(x) = h/x", e: "inattention" }] },
     pente: { capacites: ETUDE, juste: 0, options: [{ t: "0,1", e: "aucune" }, { t: "10", e: "graphe.pente-hauteur" }, { t: "Environ 2,30", e: "graphe.pente-hauteur" }] },
@@ -75,7 +75,7 @@ export const LOGARITHME: CatalogueLecon = {
     },
     "ln-somme": {
       capacites: REGLES, niveau: 1, optionsQcm: 3,
-      erreurs: { "ln(a + b) = ln a + ln b": "ln.somme-en-somme", "ln(ab) = ln a × ln b": "ln.produit-en-produit" },
+      erreurs: { "ln(a + b) = ln a + ln b": "ln.somme-en-somme", "ln(ab) = ln a × ln b": "ln.produit-en-produit", "soustraire dans l’autre sens": "inattention" },
     },
     "ln-vrai-faux": {
       capacites: REGLES, niveau: 1, optionsQcm: 2,
@@ -98,23 +98,23 @@ export const LOGARITHME: CatalogueLecon = {
     },
     "ln-domaine": {
       capacites: [...RESOUDRE, "maths-sexp 1.2.22"], niveau: 1, optionsQcm: 4,
-      erreurs: { "≥ au lieu de >": "ln.inegalite-stricte", "recopier ]0,+∞[ sans calcul": "ln.domaine-oublie", "garder le sens de l’inégalité en divisant par un négatif": "ineq.sens-diviser-negatif" },
+      erreurs: { "≥ au lieu de >": "ln.inegalite-stricte", "recopier ]0,+∞[ sans calcul": "ln.domaine-oublie", "garder le sens de l’inégalité en divisant par un négatif": "ineq.sens-diviser-negatif", "changer le sens de l’inégalité sans raison": "inattention" },
     },
     "ln-simplifier": {
       capacites: REGLES, niveau: 2, optionsQcm: 4,
-      erreurs: { "ln(1/a) = 1/ln a": "ln.inverse-mal-traite", "oublier le signe de l’inverse": "ln.inverse-mal-traite", "ln(aⁿ) = (ln a)ⁿ": "ln.exposant-reste-puissance", "ln √a = 2 ln a": "ln.racine", "oublier ln √e = ½": "ln.racine", "ln(eᵖ) = eᵖ": "ln.nombre-et-logarithme" },
+      erreurs: { "ln(1/a) = 1/ln a": "ln.inverse-mal-traite", "oublier le signe de l’inverse": "ln.inverse-mal-traite", "ln(aⁿ) = (ln a)ⁿ": "ln.exposant-reste-puissance", "ln √a = 2 ln a": "ln.racine", "ln √a compté négatif": "ln.racine", "additionner au lieu de soustraire ln √e": "inattention", "oublier ln √e = ½": "ln.racine", "ln(eᵖ) = eᵖ": "ln.nombre-et-logarithme" },
     },
     "ln-inequation": {
-      capacites: RESOUDRE, niveau: 2, optionsQcm: 3,
-      erreurs: { "oublier l’ensemble de définition": "ln.domaine-oublie", "changer le sens de l’inégalité sans raison": "ln.croissance-renversee" },
+      capacites: RESOUDRE, niveau: 2, optionsQcm: 4,
+      erreurs: { "oublier l’ensemble de définition": "ln.domaine-oublie", "changer le sens de l’inégalité sans raison": "ln.croissance-renversee", "≥ au lieu de >": "ln.inegalite-stricte" },
     },
     "ln-equation": {
-      capacites: RESOUDRE, niveau: 3, optionsQcm: 3,
-      erreurs: { "ne garder qu’une des deux conditions": "ln.domaine-oublie", "recopier ]0,+∞[ sans calcul": "ln.domaine-oublie", "garder un ln d’un seul côté": "isoler.ln-un-seul-cote", "ln a + ln b = ln(a + b)": "ln.somme-en-somme", "garder une racine hors de l’ensemble de définition": "ln.domaine-oublie" },
+      capacites: RESOUDRE, niveau: 3, optionsQcm: 4,
+      erreurs: { "ne garder qu’une des deux conditions": "ln.domaine-oublie", "inverser la seconde condition": "inattention", "≥ au lieu de >": "ln.inegalite-stricte", "recopier ]0,+∞[ sans calcul": "ln.domaine-oublie", "garder un ln d’un seul côté": "isoler.ln-un-seul-cote", "ln a + ln b = ln(a + b)": "ln.somme-en-somme", "garder une racine hors de l’ensemble de définition": "ln.domaine-oublie" },
     },
     "log-decimal": {
       capacites: ["maths-sexp 1.2.18"], niveau: 1, optionsQcm: 3,
-      erreurs: { "sens d’une inéquation inversé": "ln.croissance-renversee", "log(10^x) = 10x": "log.puissance-de-dix", "confondre log et ln": "log.confondre-ln" },
+      erreurs: { "sens d’une inéquation inversé": "ln.croissance-renversee", "log(m × 10^k) = k (oublier log m)": "log.puissance-de-dix", "confondre log et ln": "log.confondre-ln" },
     },
     "ln-limites": {
       capacites: ["maths-sexp 1.2.19", "maths-sm 1.3.11"], niveau: 2, optionsQcm: 4,
@@ -125,8 +125,8 @@ export const LOGARITHME: CatalogueLecon = {
       erreurs: { "(ln u)′ = 1/u": "deriv.u-prime-oublie", "(ln u)′ = ln(u′)": "ln.derivee" },
     },
     "ln-tangente": {
-      capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"], niveau: 2, optionsQcm: 3,
-      erreurs: { "oublier l’ordonnée ln a": "graphe.pente-hauteur", "prendre ln a pour pente": "graphe.pente-hauteur" },
+      capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"], niveau: 2, optionsQcm: 4,
+      erreurs: { "oublier l’ordonnée ln a": "graphe.pente-hauteur", "prendre ln a pour pente": "graphe.pente-hauteur", "erreur de signe dans x − a": "inattention" },
     },
     "ln-etude": {
       capacites: ["maths-sexp 1.2.22", "maths-sexp 1.2.19", "maths-sexp 1.2.7", "maths-sm 1.3.16", "maths-sm 1.3.11"], niveau: 3, optionsQcm: 3,
@@ -134,6 +134,7 @@ export const LOGARITHME: CatalogueLecon = {
         "forme indéterminée prise pour 0": "lim.forme-indeterminee-nulle",
         "signe de −ln x en 0⁺": "ln.signe-sur-0-1",
         "confondre asymptote verticale et horizontale": "graphe.asymptote",
+        "ne pas relier limite infinie en un réel et asymptote verticale": "graphe.asymptote",
         "croissances comparées à l’envers": "lim.croissances-comparees-envers",
         "(ln x)′ = ln x": "ln.derivee",
         "(ax)′ = ax": "inattention",
@@ -147,7 +148,7 @@ export const LOGARITHME: CatalogueLecon = {
     },
     "ln-primitive": {
       capacites: ["maths-sexp 1.2.15", "maths-sm 1.3.8"], niveau: 2, optionsQcm: 4,
-      erreurs: { "oublier le facteur devant ln|u|": "prim.facteur-oublie", "confondre dérivée et primitive": "prim.derivee-primitive", "erreur de signe sur la constante C": "inattention", "oublier la valeur absolue sur ln|u|": "ln.domaine-oublie" },
+      erreurs: { "oublier le facteur devant ln|u|": "prim.facteur-oublie", "mauvais facteur devant ln|u|": "prim.facteur-oublie", "confondre dérivée et primitive": "prim.derivee-primitive", "erreur de signe sur la dérivée de r − x": "inattention", "erreur de signe sur la constante C": "inattention", "oublier la constante C": "inattention", "oublier la valeur absolue sur ln|u|": "ln.domaine-oublie" },
     },
   },
 };

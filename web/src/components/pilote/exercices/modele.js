@@ -96,7 +96,9 @@ export function defautsTirage(ex, t, { capacitesConnues, rendre, formule }) {
       if (o.length < 2) d.push(`${n} : moins de deux options`);
       const justes = o.filter((x) => x.ok).length;
       if (justes !== 1) d.push(`${n} : ${justes} bonne(s) réponse(s) au lieu d'une`);
-      const textes = o.map((x) => String(x.t).replace(/\s+/g, " ").trim());
+      // \left, \right, \dfrac et \, ne changent pas ce que l'élève lit : « \left]0,+\infty\right[ » et « ]0,+\infty[ » sont la même option
+      const affiche = (t) => String(t).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, "").replace(/\\[dt]frac\b/g, "\\frac").replace(/\\[,;! ]/g, "").replace(/\s+/g, " ").trim();
+      const textes = o.map((x) => affiche(x.t));
       if (new Set(textes).size !== textes.length) d.push(`${n} : deux options identiques (${textes.join(" | ")})`);
       const cles = o.map((x) => aOrdrePres(x.t));
       if (new Set(cles).size !== cles.length && new Set(textes).size === textes.length) d.push(`${n} : deux options égales à l'ordre près (${textes.join(" | ")})`);
