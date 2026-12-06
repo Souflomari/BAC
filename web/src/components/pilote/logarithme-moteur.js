@@ -496,7 +496,7 @@ scene('courbe',{
     this.cLab=T(g,X(1.8),Y(0)+50,'même aire ≈ 0,69','t-lab2 s-ink','middle');
     // vers 0 : l'aire de x à 1 grandit sans fin, ln x descend sans fin
     this.nearDot=E('circle',{r:7,class:'s-a'},g);
-    this.nearT=E('g',{},g);T(this.nearT,X(.45)+16,66,'1/x monte sans fin','t-lab s-dim');T(this.nearT,X(.1)+20,Y(-2.3)+2,'ln x descend sans fin','t-lab s-dim');
+    this.nearT=E('g',{},g);T(this.nearT,X(.45)+16,66,'l’aire de x à 1 grandit','t-lab s-dim');T(this.nearT,X(.1)+20,Y(-2.3)+2,'ln x descend sans fin','t-lab s-dim');
     // le signe et la croissance
     // le signe, écrit là où la courbe le montre : sous l'axe avant 1, au-dessus après
     this.sgG=E('g',{},g);
@@ -876,7 +876,7 @@ const STEPS=[
   tex:[['\\ln\\dfrac{1}{a} = -\\ln a','ln(1/a) = −ln a']]},
 {cle:'domaine',beat:7,scene:'courbe',set:{half:0,cp:0,cLab:0,dot5:0,dom:0,near:1,xd:.5},seq:[{p:{xd:.12},d:3000,w:600},{p:{dom:1},d:900,w:400}],
   text:['Et pour <i>x</i> ≤ 0 ?',
-    {t:'Plus <i>x</i> s’approche de 0, plus ln <i>x</i> descend : chaque fois que <i>x</i> est divisé par 2, ln perd encore 0,69, donc ln <i>x</i> descend sans fin.',a:0},
+    {t:'Plus <i>x</i> s’approche de 0, plus l’aire colorée, de <i>x</i> à 1, grandit : ln <i>x</i> perd cette aire, donc il descend sans fin.',a:0},
     {t:'En 0, 1/<i>x</i> n’existe pas : on ne passe pas de l’autre côté. ln <i>x</i> n’existe que pour <i>x</i> > 0 : son [[ensemble|ensemble de définition]] est '+I0+'.',a:1,fort:true},
     {t:'Au bac, ln <i>u</i> n’existe que si <i>u</i> > 0 : ce sont les [[conditions|conditions d’existence]].',a:1}]},
 {cle:'croissance',beat:7,scene:'courbe',set:{near:0,dom:0},seq:[{p:{sg:1},d:900,w:300},{p:{ab:1},d:900,w:1200}],
