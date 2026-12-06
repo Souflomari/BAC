@@ -300,14 +300,14 @@ export const EXERCICES = [
               { t: `elle tend vers ${A ? "$+\\infty$, car elle est croissante" : "$-\\infty$, car elle est décroissante"}`, fb: `Tu as oublié la borne : une suite ${A ? "majorée ne peut pas tendre vers $+\\infty$" : "minorée ne peut pas tendre vers $-\\infty$"}.`, erreur: labInf },
             ]) },
             { type: "qcm", q: `Et si $(u_n)$ était ${A ? "croissante et seulement minorée" : "décroissante et seulement majorée"} ?`, options: h.melange([
-              { t: `rien encore : elle converge ou tend vers ${A ? "$+\\infty$" : "$-\\infty$"}`, ok: true },
-              { t: "elle converge, car elle est monotone", fb: `Tu as cru que la monotonie suffit. ${A ? "Une suite croissante est déjà minorée par son premier terme" : "Une suite décroissante est déjà majorée par son premier terme"} : cette borne-là n’apprend rien, il manque ${A ? "un majorant" : "un minorant"}.`, erreur: "une seule hypothèse suffit" },
-              { t: `elle tend vers ${A ? "$+\\infty$, car elle est croissante" : "$-\\infty$, car elle est décroissante"}`, fb: `Tu as conclu trop vite : sans ${A ? "majorant" : "minorant"}, elle peut encore converger. Il faut la borne du bon côté pour trancher.`, erreur: labInf },
+              { t: "elle peut converger ou diverger, car une hypothèse manque", ok: true },
+              { t: "elle converge, car toute suite monotone converge", fb: `Tu as cru que la monotonie suffit. ${A ? "Une suite croissante est déjà minorée par son premier terme" : "Une suite décroissante est déjà majorée par son premier terme"} : cette borne-là n’apprend rien, il manque ${A ? "un majorant" : "un minorant"}.`, erreur: "une seule hypothèse suffit" },
+              { t: `elle tend vers ${A ? "$+\\infty$, car elle est croissante, donc non bornée" : "$-\\infty$, car elle est décroissante, donc non bornée"}`, fb: `Tu as conclu trop vite : sans ${A ? "majorant" : "minorant"}, elle peut encore converger. Il faut la borne du bon côté pour trancher.`, erreur: labInf },
             ]) },
           ],
           correction: [
             { t: `$(u_n)$ est ${A ? "croissante et majorée" : "décroissante et minorée"} : elle converge (critère admis).` },
-            { tex: `\\ell ${dir} ${M}`, r: `${A ? "Un majorant" : "Un minorant"} borne la limite, il n’est pas la limite.` },
+            { tex: `\\lim u_n ${dir} ${M}`, r: `${A ? "Un majorant" : "Un minorant"} borne la limite, il n’est pas la limite.` },
             { t: `Avec ${A ? "une borne inférieure seulement" : "une borne supérieure seulement"}, la borne n’est pas du bon côté : le critère ne s’applique pas.` },
           ],
         };
@@ -317,13 +317,13 @@ export const EXERCICES = [
         enonce: C ? `<p>La suite $(u_n)$ est croissante.</p>` : `<p>La suite $(u_n)$ est bornée : $-${d} \\le u_n \\le ${L + d}$.</p>`,
         questions: [
           { type: "qcm", q: "Que peut-on conclure sur sa convergence ?", options: h.melange(C ? [
-            { t: "rien encore : elle converge ou tend vers $+\\infty$", ok: true },
-            { t: "elle converge", fb: "Tu as oublié qu’il manque une hypothèse. Croissante seule, elle peut tendre vers $+\\infty$ : il faut aussi qu’elle soit majorée.", erreur: "une seule hypothèse suffit" },
-            { t: "elle tend vers $+\\infty$, car elle est croissante", fb: "Tu as cru que croissante suffit pour tendre vers $+\\infty$. Si elle est majorée, elle converge : tout dépend d’une borne.", erreur: "croissante donc +∞" },
+            { t: "elle peut converger ou diverger, car une hypothèse manque", ok: true },
+            { t: "elle converge, car toute suite croissante converge", fb: "Tu as oublié qu’il manque une hypothèse. Croissante seule, elle peut tendre vers $+\\infty$ : il faut aussi qu’elle soit majorée.", erreur: "une seule hypothèse suffit" },
+            { t: "elle tend vers $+\\infty$, car elle est croissante, donc non bornée", fb: "Tu as cru que croissante suffit pour tendre vers $+\\infty$. Si elle est majorée, elle converge : tout dépend d’une borne.", erreur: "croissante donc +∞" },
           ] : [
-            { t: "rien encore : il manque la monotonie", ok: true },
-            { t: "elle converge, car elle est bornée", fb: "Tu as cru qu’être bornée suffit. $(-1)^n$ est bornée et ne converge pas : il faut aussi la monotonie.", erreur: "une seule hypothèse suffit" },
-            { t: "elle est monotone, car elle est bornée", fb: "Tu as cru qu’une suite bornée est monotone. $(-1)^n$ est bornée, ni croissante ni décroissante.", erreur: "bornée donc monotone" },
+            { t: "elle peut converger ou non, car une hypothèse manque", ok: true },
+            { t: "elle converge, car toute suite bornée converge", fb: "Tu as cru qu’être bornée suffit. $(-1)^n$ est bornée et ne converge pas : il faut aussi la monotonie.", erreur: "une seule hypothèse suffit" },
+            { t: "elle est monotone, car toute suite bornée est monotone", fb: "Tu as cru qu’une suite bornée est monotone. $(-1)^n$ est bornée, ni croissante ni décroissante.", erreur: "bornée donc monotone" },
           ]) },
           { type: "qcm", q: "Quelle hypothèse faut-il ajouter pour appliquer le critère ?", options: h.melange(C ? [
             { t: "qu’elle est majorée", ok: true },
