@@ -10,6 +10,9 @@
 .exos-titre { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; min-width: 0; }
 .exos-titre strong { font-size: 1.375rem; font-weight: 700; }
 .exos-matiere { font-size: 0.875rem; color: var(--color-text-secondary); }
+/* une séquence de nucléotides sans espaces tient sur une ligne : coupée par le navigateur, elle laisserait croire
+   qu'un codon finit à la coupure (expression génétique, exercice 5 : jusqu'à 31 lettres) */
+.exos-seq { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.875rem; white-space: nowrap; overflow-x: auto; }
 .exos-badge { white-space: nowrap; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; border: 1px solid var(--color-text-primary); color: var(--color-text-primary); padding: 2px 6px; align-self: center; }
 .exos-suivi { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .exos-pastille { width: 34px; height: 34px; font: 700 0.875rem var(--font-ui); background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-border-soft); cursor: pointer; }

@@ -250,7 +250,7 @@ export const EXERCICES = [
       }
       const R = tir(rep);
       return {
-        enonce: `<p>Voici un fragment d’ARNm, de 5′ vers 3′ :</p><p>5′-${arn}-3′</p>${extrait([...codonsDe(arn, debut), ...codonsDe(arn, 0), "AUG"])}`,
+        enonce: `<p>Voici un fragment d’ARNm, de 5′ vers 3′ :</p><p class="exos-seq">5′‑${arn}‑3′</p>${extrait([...codonsDe(arn, debut), ...codonsDe(arn, 0), "AUG"])}`,
         questions: [
           {
             type: "texte",
