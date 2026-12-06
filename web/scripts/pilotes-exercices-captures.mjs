@@ -69,6 +69,9 @@ const mesurer = () =>
       const r = e.getBoundingClientRect();
       if (r.width > 0 && r.right > largeur + 1) debords.push(`${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.split(" ")[0] : ""} : ${Math.round(r.right - largeur)} px de trop (« ${(e.textContent || "").trim().slice(0, 40)} »)`);
     }
+    // la page entière : un en-tête trop large la fait défiler de côté sans qu'aucun élément de l'exercice dépasse
+    // (transmission, le 6 décembre : le titre de la leçon et son badge sur une seule ligne, 455 px pour un écran de 390)
+    if (document.documentElement.scrollWidth > largeur + 1) debords.push(`page : ${document.documentElement.scrollWidth - largeur} px de trop en largeur, elle défile de côté`);
     // le texte hors des formules rendues (KaTeX garde sa source dans une annotation : on l'écarte)
     const clone = col.cloneNode(true);
     clone.querySelectorAll(".katex, annotation, svg").forEach((n) => n.remove());

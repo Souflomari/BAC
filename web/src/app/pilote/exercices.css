@@ -6,10 +6,11 @@
 
 /* la barre : titre et suivi des exercices */
 .exos-barre { display: flex; align-items: center; gap: 24px; padding: 10px var(--gutter); border-bottom: 1px solid var(--color-border-subtle); flex-wrap: wrap; }
-.exos-titre { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+/* un titre long passe à la ligne (« Les lois de la transmission des caractères » élargissait la page à 455 px au téléphone) */
+.exos-titre { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; min-width: 0; }
 .exos-titre strong { font-size: 1.375rem; font-weight: 700; }
 .exos-matiere { font-size: 0.875rem; color: var(--color-text-secondary); }
-.exos-badge { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; border: 1px solid var(--color-text-primary); color: var(--color-text-primary); padding: 2px 6px; align-self: center; }
+.exos-badge { white-space: nowrap; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; border: 1px solid var(--color-text-primary); color: var(--color-text-primary); padding: 2px 6px; align-self: center; }
 .exos-suivi { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .exos-pastille { width: 34px; height: 34px; font: 700 0.875rem var(--font-ui); background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-border-soft); cursor: pointer; }
 .exos-pastille.b-premier { background: var(--color-text-primary); color: var(--color-surface-base); border-color: var(--color-text-primary); }

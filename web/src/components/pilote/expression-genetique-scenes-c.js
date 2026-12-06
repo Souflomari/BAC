@@ -179,7 +179,7 @@ scene('end',{
   p:{n:0},
   build(g){
     txt(g,90,96,'Ce que tu as compris','t-titre s-ink');
-    const I=[['Un gène est la recette d’une chaîne de protéine :','la transcription le copie en ARNm, dans le noyau.'],['Le code se lit par codons de trois nucléotides,','du codon d’initiation AUG jusqu’à un codon stop.'],['Le ribosome traduit codon par codon :','initiation, élongation, terminaison.'],['Un seul nucléotide changé : la protéine reste la même (silencieuse)','ou change (faux-sens, non-sens, décalage).']];
+    const I=[['Un gène est la recette d’une chaîne de protéine :','la transcription le copie en ARNm, dans le noyau.'],['Le code se lit par codons de trois nucléotides,','du codon d’initiation AUG jusqu’à un codon stop.'],['Le ribosome traduit codon par codon :','initiation, élongation, terminaison.'],['Un seul nucléotide changé : la protéine reste la même','(silencieuse) ou change (faux-sens, non-sens, décalage).']];
     this.items=I.map((l,i)=>{const gg=E('g',{},g),y=180+i*124;E('text',{x:90,y:y+16,class:'t-cle s-ink',text:String(i+1)},gg);txt(gg,140,y,l[0],'eg-l20 s-ink');txt(gg,140,y+34,l[1],'eg-l20 s-dim');return gg;});
   },
   render(){this.items.forEach((g,i)=>{const o=clamp(this.p.n-i,0,1);g.style.opacity=o;g.setAttribute('transform',`translate(${((1-o)*-16).toFixed(1)} 0)`);});}
