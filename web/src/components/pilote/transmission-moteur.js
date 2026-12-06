@@ -208,7 +208,7 @@ const STEPS = [
   verifie: { reveal: [{ p: { crx: 0, grille: 1, G: D(CAS.tcL, { sub: "test-cross : observé", obsC: { "[L]": `${TC1.lisses}`, "[ℓ]": `${TC1.ridees}` } }), fill: 4, phe: 1, obs: 1 }, d: 1000 }], ...VF([
     ["L//ℓ", true, "Oui : une seule graine ridée suffit à exclure L//L, car elle a reçu ℓ du parent testé."],
     ["L//L", false, "Une seule graine ridée exclut L//L : elle a reçu ℓ du parent testé.", "Une plante L//L peut-elle donner un descendant ridé ?"],
-    [`impossible à dire, ${TC1.lisses} n’est pas ${(TC1.lisses + TC1.ridees) / 2}`, false, `Tu as exigé un rapport exact. Un compte réel s’écarte un peu de l’attendu : le corrigé de PC 2024 R juge « proches de 25 % » des classes de ${fr(Math.min(...PC24_TC) / PC24_TC.reduce((a, b) => a + b, 0) * 100, 2)} % à ${fr(Math.max(...PC24_TC) / PC24_TC.reduce((a, b) => a + b, 0) * 100, 2)} %.`, "Un compte réel tombe-t-il exactement sur l’attendu ?"]]) } },
+    [`impossible à dire, ${TC1.lisses} n’est pas ${(TC1.lisses + TC1.ridees) / 2}`, false, `Tu as exigé un rapport exact. Un compte réel s’écarte un peu de l’attendu : le corrigé de PC 2024 R juge « proches de 25${NB}% » des classes de ${fr(Math.floor(Math.min(...PC24_TC) / PC24_TC.reduce((a, b) => a + b, 0) * 1e4) / 100, 2)}${NB}% à ${fr(Math.floor(Math.max(...PC24_TC) / PC24_TC.reduce((a, b) => a + b, 0) * 1e4) / 100, 2)}${NB}% (valeurs imprimées).`, "Un compte réel tombe-t-il exactement sur l’attendu ?"]]) } },
 
 /* ===== 4. un rapport inattendu ===== */
 { cle: "jaunes", beat: 4, scene: "echiquier", set: CX({ cr: CR_J, v3: 1, fcnt: 1 }), sujet: "dominance et parents hybrides",
