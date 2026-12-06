@@ -363,10 +363,10 @@ export const EXERCICES = [
           enonce: `<p>Soit $(v_n)$ définie par $v_0 = ${u0}$ et $v_{n+1} = ${coef(a, "v_n")}${plus(b)}$. On résout $\\ell = ${coef(a, "\\ell")}${plus(b)}$.</p>`,
           questions: [
             { type: "nombre", q: "Quelle est la solution $\\ell$ de cette équation ?", reponse: l, tol: { abs: 0.01 }, indice: `Résous $\\ell = ${coef(a, "\\ell")}${plus(b)}$.`, pieges: distincts(l, [{ v: u0, fb: "Tu as donné $v_0$. $\\ell$ est la solution de $\\ell = f(\\ell)$, pas le terme initial.", erreur: "la limite dépend du terme initial" }], 0.01) },
-            { type: "qcm", q: "Peut-on en conclure que $(v_n)$ converge vers $\\ell$ ?", options: h.melange([
-              { t: `non : $v_n - \\ell = ${A}^n\\,(v_0 - \\ell)$ ne tend pas vers $0$`, ok: true },
-              { t: "oui : la limite vérifie $\\ell = f(\\ell)$", fb: `Tu as cru que résoudre $\\ell = f(\\ell)$ prouve la convergence. Elle dit où aller, si l’on y va : ici l’écart à $\\ell$ est multiplié par $${a}$ à chaque pas.`, erreur: "un point fixe prouve la convergence" },
-              { t: `oui, vers $v_0 = ${u0}$`, fb: "Tu as pris le terme initial pour la limite. La limite ne dépend pas du départ, et ici il n’y a pas de limite finie.", erreur: "la limite dépend du terme initial" },
+            { type: "qcm", q: "Que peut-on dire de $(v_n)$, une fois $\\ell$ trouvé ?", options: h.melange([
+              { t: `elle diverge, car l’écart $v_n - \\ell$ est multiplié par $${a}$ à chaque pas`, ok: true },
+              { t: "elle converge vers $\\ell$, car la limite éventuelle vérifie $\\ell = f(\\ell)$", fb: `Tu as cru que résoudre $\\ell = f(\\ell)$ prouve la convergence. Elle dit où aller, si l’on y va : ici l’écart à $\\ell$ est multiplié par $${a}$ à chaque pas.`, erreur: "un point fixe prouve la convergence" },
+              { t: `elle tend vers $v_0 = ${u0}$, car la limite est le premier terme`, fb: "Tu as pris le terme initial pour la limite. La limite ne dépend pas du départ, et ici il n’y a pas de limite finie.", erreur: "la limite dépend du terme initial" },
             ]) },
           ],
           correction: [
