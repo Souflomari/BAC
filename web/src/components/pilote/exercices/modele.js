@@ -36,6 +36,8 @@
  * pour qu'une graine donne toujours le même ordre.
  */
 
+import { proche } from "./nombre.js";
+
 export const NIVEAUX = { 1: "Application", 2: "Entraînement", 3: "Niveau bac" };
 
 /** Une réponse écrite, ramenée à ses lettres : « aug-GUG cac » → « AUGGUGCAC », « Met–Val » → « METVAL ». */
@@ -108,11 +110,14 @@ export function defautsTirage(ex, t, { capacitesConnues, rendre, formule }) {
       if (!Number.isFinite(q.reponse)) d.push(`${n} : réponse non finie (${q.reponse})`);
       const tol = q.tol || {};
       if (!(tol.abs > 0) && !(tol.rel > 0)) d.push(`${n} : tolérance absente`);
+      // (réponses minuscules seulement : kg, J. Des tolérances absolues plus larges que la réponse existent ailleurs, à relire leçon par leçon)
+      if (q.reponse !== 0 && Math.abs(q.reponse) < 1e-6 && proche(0, q.reponse, tol)) d.push(`${n} : 0 est accepté par proche() comme bonne réponse`);
       (q.pieges || []).forEach((p, j) => {
         if (!Number.isFinite(p.v)) d.push(`${n} piège ${j + 1} : valeur non finie`);
         const ecart = Math.abs(p.v - q.reponse);
         const seuil = tol.abs != null ? tol.abs : Math.abs(q.reponse) * tol.rel;
         if (ecart <= seuil) d.push(`${n} piège ${j + 1} : se confond avec la bonne réponse`);
+        else if (proche(p.v, q.reponse, tol)) d.push(`${n} piège ${j + 1} : accepté par proche() comme bonne réponse`);
         essai(`${n} piège ${j + 1}`, () => rendre(p.fb, true));
       });
     } else if (q.type === "texte") {

@@ -29,8 +29,10 @@ export function lireNombre(s) {
 /** v est-il assez proche de ref ? tol = { abs } ou { rel } (rel : 0,01 = 1 %). */
 export function proche(v, ref, tol = { rel: 0.01 }) {
   if (!Number.isFinite(v) || !Number.isFinite(ref)) return false;
-  if (tol.abs != null) return Math.abs(v - ref) <= tol.abs + 1e-12;
-  return Math.abs(v - ref) <= Math.abs(ref) * tol.rel + 1e-12;
+  // la marge d'arrondi des flottants est relative à la référence : une marge absolue accepterait 0 pour tout ce qui vaut moins de 1e-12 (kg, J)
+  const marge = 1e-12 * Math.abs(ref);
+  if (tol.abs != null) return Math.abs(v - ref) <= tol.abs + marge;
+  return Math.abs(v - ref) <= Math.abs(ref) * tol.rel + marge;
 }
 
 /** 0,69 — virgule, signe moins typographique. */
