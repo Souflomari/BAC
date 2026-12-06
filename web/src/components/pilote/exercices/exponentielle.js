@@ -18,6 +18,8 @@ const pgcd = (x, y) => (y ? pgcd(y, x % y) : Math.abs(x));
 const ep = (k) => `e^{${k}}`;
 /** k·x avec k entier : x, −x, 3x */
 const kx = (k) => (k === 1 ? "x" : k === -1 ? "-x" : `${k}x`);
+/** coefficient devant e^{…} : 1 → rien, −1 → « - », sinon le nombre */
+const co = (k) => (k === 1 ? "" : k === -1 ? "-" : `${k}`);
 /** un terme signé : + 3, − 3 */
 const sg = (k) => (k < 0 ? `- ${-k}` : `+ ${k}`);
 /** ax + b, écrit proprement */
@@ -61,7 +63,7 @@ export const EXERCICES = [
         p = h.int(-5, 5);
         q = h.int(-5, 5);
         r = h.int(-5, 5);
-      } while (!p || !q || !r || p * q === p + q || p * q - r === p + q - r);
+      } while (!p || !q || !r || Math.abs(q) < 2 || p * q === p + q || p * q - r === p + q - r);
       const k = p + q - r;
       const somme = h.melange([
         { t: `$${ep(p)} \\times ${ep(q)}$`, ok: true },
@@ -116,7 +118,7 @@ export const EXERCICES = [
     gen(h) {
       const a = h.pick([2, 3, 5]);
       let k;
-      do k = h.pick([-3, -2, -1, 3, 4]);
+      do k = h.pick([-3, -2, 2, 3, 4]);
       while (a ** k === k * a || a ** k === k ** a);
       const puis = h.melange([
         { t: `$${a}^{${k}}$`, ok: true },
@@ -124,12 +126,12 @@ export const EXERCICES = [
         { t: `$(${k})^{${a}}$`, fb: `Tu as échangé les rôles. Le nombre $${a}$ est la base, $${k}$ l’exposant : $e^{${k}\\ln ${a}} = ${a}^{${k}}$.`, erreur: "confondre aᵏ et kᵃ" },
       ]);
       const inex = h.melange([
-        { t: "Il n’existe pas, car $\\ln(-" + a + ")$ n’existe pas", ok: true },
+        { t: "Il n’existe pas", ok: true },
         { t: `$-${a}$`, fb: `Tu as appliqué $e^{\\ln x} = x$ à un nombre négatif. Elle exige $x > 0$ : $\\ln(-${a})$ n’existe pas.`, erreur: "exp(ln x) = x pour x ≤ 0" },
         { t: `$${a}$`, fb: `$\\ln(-${a})$ n’existe pas : on ne peut pas poser $x = -${a}$ dans $e^{\\ln x}$.`, erreur: "exp(ln x) = x pour x ≤ 0" },
       ]);
       return {
-        enonce: "<p>exp et ln se défont l’une l’autre, mais chaque identité a son domaine : $\\ln(e^{x}) = x$ pour tout réel $x$, $e^{\\ln x} = x$ pour $x > 0$.</p>",
+        enonce: "<p>exp et ln se défont l’une l’autre : on utilise $\\ln(e^{x}) = x$ et $e^{\\ln x} = x$.</p>",
         questions: [
           { type: "qcm", q: `Que vaut $e^{${k}\\ln ${a}}$ ?`, options: puis },
           {
@@ -142,7 +144,7 @@ export const EXERCICES = [
           },
           {
             type: "nombre",
-            q: `Donne la valeur décimale de $e^{-\\ln ${a}}$.`,
+            q: `Donne une valeur approchée à $0{,}01$ près de $e^{-\\ln ${a}}$.`,
             reponse: 1 / a,
             tol: { abs: 0.005 },
             indice: `$e^{-\\ln ${a}} = \\dfrac{1}{e^{\\ln ${a}}}$.`,
@@ -157,7 +159,7 @@ export const EXERCICES = [
           { tex: `e^{${k}\\ln ${a}} = e^{\\ln(${a}^{${k}})} = ${a}^{${k}}`, r: "$k\\ln a = \\ln(a^k)$, puis exp défait ln." },
           { tex: `\\ln\\left(e^{${k}}\\right) = ${k}`, r: "ln défait exp, pour tout réel." },
           { tex: `e^{-\\ln ${a}} = \\dfrac{1}{e^{\\ln ${a}}} = \\dfrac{1}{${a}}`, r: `Ici $${a} > 0$, donc $e^{\\ln ${a}} = ${a}$.` },
-          { t: `$e^{\\ln(-${a})}$ n’existe pas : $\\ln(-${a})$ n’existe pas, car $-${a} \\le 0$.` },
+          { t: `$e^{\\ln x} = x$ exige $x > 0$. Or $-${a} \\le 0$ : $\\ln(-${a})$ n’existe pas, donc $e^{\\ln(-${a})}$ n’existe pas.` },
         ],
       };
     },
@@ -169,12 +171,14 @@ export const EXERCICES = [
     titre: "Une équation avec une exponentielle",
     niveau: 1,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["x = ln(−k) quand k ≤ 0 (au lieu de l’absence de solution)", "diviser par a oublié", "x = eᵏ"],
+    erreurs: ["x = ln(−k) quand k ≤ 0 (au lieu de l’absence de solution)", "ln d’un négatif", "ln 0 pris pour un nombre", "eᵘ = 0 pris pour u = 0", "diviser par a oublié", "x = eᵏ"],
     gen(h) {
       const a = h.pick([-3, -2, -1, 1, 2, 3]);
       const b = h.pick([-4, -3, -2, -1, 1, 2, 3, 4]);
       const k = h.pick([-3, -1, 0, 2, 3, 5, 7]);
       const eq = `e^{${lin(a, b)}} = ${k}`;
+      const ens = (x) => `$S = \\left\\{${x}\\right\\}$`;
+      const enonce = `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$, $\\ln 7 \\approx 1{,}95$.</p>`;
       // (ln k + s)/a, écrit sans fraction inutile
       const quot = (s, kk) => {
         const num = `${kk} ${sg(s)}`, neg = `${-s} - ${kk}`;
@@ -186,10 +190,10 @@ export const EXERCICES = [
         const x = (Math.log(k) - b) / a;
         const opts = sansDoublon(
           h.melange([
-            { t: `$x = ${quot(-b, `\\ln ${k}`)}$`, ok: true },
-            { t: `$x = ${quot(b, `\\ln ${k}`)}$`, fb: `Tu as passé $${b}$ de l’autre côté sans changer son signe : $${lin(a, b)} = \\ln ${k}$ donne $${kx(a)} = \\ln ${k} ${sg(-b)}$.`, erreur: "signe de b mal changé" },
-            { t: `$x = \\ln ${k} ${sg(-b)}$`, fb: `Tu as oublié de diviser par $${a}$ : $${kx(a)} = \\ln ${k} ${sg(-b)}$ donne $x$ en divisant les deux membres par $${a}$.`, erreur: "diviser par a oublié" },
-            { t: `$x = ${quot(-b, `e^{${k}}`)}$`, fb: `Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.`, erreur: "x = eᵏ" },
+            { t: ens(quot(-b, `\\ln ${k}`)), ok: true },
+            { t: ens(quot(b, `\\ln ${k}`)), fb: `Tu as passé $${b}$ de l’autre côté sans changer son signe : $${lin(a, b)} = \\ln ${k}$ donne $${kx(a)} = \\ln ${k} ${sg(-b)}$.`, erreur: "signe de b mal changé" },
+            { t: ens(`\\ln ${k} ${sg(-b)}`), fb: `Tu as oublié de diviser par $${a}$ : $${kx(a)} = \\ln ${k} ${sg(-b)}$ donne $x$ en divisant les deux membres par $${a}$.`, erreur: "diviser par a oublié" },
+            { t: ens(quot(-b, `e^{${k}}`)), fb: `Tu as appliqué exp au lieu de ln. C’est ln qui défait exp : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.`, erreur: "x = eᵏ" },
           ]),
         );
         const pieges = [
@@ -197,10 +201,11 @@ export const EXERCICES = [
           { v: Math.log(k) - b, fb: `Tu as oublié de diviser par $${a}$ après avoir isolé $${kx(a)}$.`, erreur: "diviser par a oublié" },
         ].filter((p) => Math.abs(p.v - x) > 0.05);
         return {
-          enonce: `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$, $\\ln 7 \\approx 1{,}95$.</p>`,
+          enonce,
           questions: [
-            { type: "qcm", q: "Quelle est la solution exacte ?", options: opts },
-            { type: "nombre", q: "Donne-en une valeur approchée à $0{,}01$ près.", reponse: x, tol: { abs: 0.02 }, indice: "Remplace $\\ln k$ par la valeur donnée, puis termine le calcul.", pieges },
+            { type: "qcm", q: "Quel est l’ensemble des solutions ?", options: opts },
+            { type: "nombre", q: "Combien l’équation a-t-elle de solutions réelles ?", reponse: 1, tol: { abs: 0.01 }, indice: "$e^{u}$ prend chaque valeur strictement positive une seule fois." },
+            { type: "nombre", q: "Donne une valeur approchée à $0{,}01$ près de la solution, si elle existe.", reponse: x, tol: { abs: 0.02 }, indice: "Remplace $\\ln k$ par la valeur donnée, puis termine le calcul.", pieges },
           ],
           correction: [
             { tex: `${eq} \\iff ${lin(a, b)} = \\ln ${k}`, r: `exp est strictement croissante et $${k} > 0$ : $e^{u} = ${k}$ équivaut à $u = \\ln ${k}$.` },
@@ -210,20 +215,23 @@ export const EXERCICES = [
         };
       }
       // k ≤ 0 : aucune solution
-      const faux1 = k < 0 ? `$x = ${quot(-b, `\\ln(${k})`)}$` : `$x = ${fracTex(-b, a)}$`;
-      const faux2 = k < 0 ? `$x = ${quot(-b, `\\ln ${-k}`)}$` : `$x = ${quot(-b, "\\ln 0")}$`;
+      const faux1 = k < 0 ? ens(quot(-b, `\\ln(${k})`)) : ens(fracTex(-b, a));
+      const faux2 = k < 0 ? ens(quot(-b, `\\ln ${-k}`)) : ens(quot(-b, "\\ln 0"));
       const opts = [
-        { t: "Aucune solution", ok: true },
+        { t: "$S = \\emptyset$", ok: true },
         k < 0
-          ? { t: faux1, fb: `$\\ln(${k})$ n’existe pas : ln n’est définie que sur $]0,+\\infty[$. Or $e^{u} > 0$ pour tout $u$, donc $e^{u} = ${k}$ est impossible.`, erreur: "x = ln(−k) quand k ≤ 0" }
+          ? { t: faux1, fb: `$\\ln(${k})$ n’existe pas : ln n’est définie que sur $]0,+\\infty[$. Or $e^{u} > 0$ pour tout $u$, donc $e^{u} = ${k}$ est impossible.`, erreur: "ln d’un négatif" }
           : { t: faux1, fb: "Tu as supposé que l’exposant s’annule. Mais $e^{u}$ ne s’annule jamais : $e^{u} = 0$ est impossible.", erreur: "eᵘ = 0 pris pour u = 0" },
         k < 0
           ? { t: faux2, fb: `Tu as pris la valeur absolue de $${k}$. Mais $e^{u} = ${k}$ est impossible, car $e^{u} > 0$.`, erreur: "x = ln(−k) quand k ≤ 0" }
-          : { t: faux2, fb: "$\\ln 0$ n’existe pas. Comme $e^{u} > 0$ pour tout $u$, l’équation $e^{u} = 0$ n’a pas de solution.", erreur: "x = ln(−k) quand k ≤ 0" },
+          : { t: faux2, fb: "$\\ln 0$ n’existe pas. Comme $e^{u} > 0$ pour tout $u$, l’équation $e^{u} = 0$ n’a pas de solution.", erreur: "ln 0 pris pour un nombre" },
       ];
       return {
-        enonce: `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$.</p>`,
-        questions: [{ type: "qcm", q: "Quel est l’ensemble des solutions ?", options: h.melange(opts) }],
+        enonce,
+        questions: [
+          { type: "qcm", q: "Quel est l’ensemble des solutions ?", options: h.melange(opts) },
+          { type: "nombre", q: "Combien l’équation a-t-elle de solutions réelles ?", reponse: 0, tol: { abs: 0.01 }, indice: "$e^{u}$ prend-elle des valeurs négatives ou nulles ?" },
+        ],
         correction: [
           { tex: `e^{${lin(a, b)}} > 0 \\quad \\text{pour tout réel } x`, r: "Une exponentielle est toujours strictement positive." },
           { t: `Or $${k} \\le 0$ : l’équation $${eq}$ n’a aucune solution. L’ensemble des solutions est $\\emptyset$.` },
@@ -244,7 +252,7 @@ export const EXERCICES = [
       do {
         a = h.int(-3, 3);
         c = h.int(-3, 3);
-      } while (a === c);
+      } while (a === c || !a || !c);
       const m = a - c,
         b = h.int(-3, 3),
         x0 = h.pick([-3, -2, -1, 1, 2, 3, 4]),
@@ -284,8 +292,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `${eqn} \\iff ${lin(a, b)} ${op} ${lin(c, d)}`, r: "exp est strictement croissante : elle garde l’ordre. Aucune condition d’existence." },
-          { tex: `${kx(m)} ${op} ${d - b}`, r: "On regroupe les termes en $x$ d’un côté, les constantes de l’autre." },
-          { tex: `x ${m > 0 ? op : op === "<" ? ">" : "\\le"} ${x0}`, r: m > 0 ? `On divise par $${m} > 0$ : le sens est conservé.` : `On divise par $${m} < 0$ : le sens est renversé.` },
+          { tex: `${kx(m)} ${op} ${d - b}`, r: m === 1 ? "On regroupe les termes en $x$ d’un côté, les constantes de l’autre : le coefficient de $x$ vaut $1$, le sens est conservé." : "On regroupe les termes en $x$ d’un côté, les constantes de l’autre." },
+          ...(m === 1 ? [] : [{ tex: `x ${m > 0 ? op : op === "<" ? ">" : "\\le"} ${x0}`, r: m > 0 ? `On divise par $${m} > 0$ : le sens est conservé.` : `On divise par $${m} < 0$ : le sens est renversé.` }]),
           { tex: `S = ${bonne}`, r: "L’ensemble des solutions." },
         ],
       };
@@ -295,7 +303,7 @@ export const EXERCICES = [
   /* 5 — l'équation du second degré en eˣ */
   {
     id: "exp-trinome",
-    titre: "Une équation du second degré en eˣ",
+    titre: "Une équation à deux exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
     erreurs: ["garder t < 0 (ln d’un négatif)", "e^{2x} = 2eˣ", "oublier de revenir de t à x"],
@@ -306,7 +314,7 @@ export const EXERCICES = [
         r1 = h.pick(pool);
         r2 = h.pick(pool);
         if (r1 > r2) [r1, r2] = [r2, r1];
-      } while (r1 === r2 || r2 < 1);
+      } while (r1 === r2 || r1 > -1 || r2 < 1);
       const beta = -(r1 + r2),
         gamma = r1 * r2,
         pos = [r1, r2].filter((r) => r > 0);
@@ -317,7 +325,7 @@ export const EXERCICES = [
       const S = (xs) => `\\left\\{${xs.join(" ; ")}\\right\\}`;
       const bonne = S(pos.map(L));
       const enT = S([r1, r2]);
-      const neg = r1 < 0 ? S([`\\ln(${r1})`, L(r2)]) : S([`e^{${r1}}`, `e^{${r2}}`]);
+      const neg = S([`\\ln(${r1})`, L(r2)]);
       return {
         enonce: `<p>Résous dans $\\mathbb{R}$ l’équation $${eq}$, en posant $t = e^{x}$.</p>`,
         questions: [
@@ -325,7 +333,7 @@ export const EXERCICES = [
             type: "qcm",
             q: "Quelle équation obtient-on en $t$ ?",
             options: h.melange([
-              { t: `$${tri}$, avec $t > 0$`, ok: true },
+              { t: `$${tri}$`, ok: true },
               { t: `$${tri.replace("t^{2}", "2t")}$`, fb: "Tu as lu $e^{2x}$ comme $2e^{x}$. Mais $e^{2x} = (e^{x})^{2} = t^{2}$.", erreur: "e^{2x} = 2eˣ" },
               { t: `$${tri.replace(/t/g, "x")}$`, fb: "Tu as oublié de poser $t = e^{x}$ : l’inconnue est $t$, pas $x$.", erreur: "oublier de poser t = eˣ" },
             ]),
@@ -344,9 +352,7 @@ export const EXERCICES = [
             options: h.melange([
               { t: `$S = ${bonne}$`, ok: true },
               { t: `$S = ${enT}$`, fb: `Tu as donné les racines en $t$. Il faut revenir à $x$ : $e^{x} = t$ équivaut à $x = \\ln t$.`, erreur: "oublier de revenir de t à x" },
-              r1 < 0
-                ? { t: `$S = ${neg}$`, fb: `Tu as gardé $t = ${r1}$. Mais $t = e^{x} > 0$, et $\\ln(${r1})$ n’existe pas.`, erreur: "garder t < 0" }
-                : { t: `$S = ${neg}$`, fb: "Tu as appliqué exp au lieu de ln. $e^{x} = t$ équivaut à $x = \\ln t$.", erreur: "exp au lieu de ln" },
+              { t: `$S = ${neg}$`, fb: `Tu as gardé $t = ${r1}$. Mais $t = e^{x} > 0$, et $\\ln(${r1})$ n’existe pas.`, erreur: "garder t < 0" },
             ]),
           },
         ],
@@ -364,7 +370,7 @@ export const EXERCICES = [
   /* 6 — l'inéquation du second degré en eˣ */
   {
     id: "exp-trinome-ineq",
-    titre: "Une inéquation du second degré en eˣ",
+    titre: "Une inéquation à deux exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
     erreurs: ["S donné en t au lieu de x", "t ≤ 0 non écarté", "signe du trinôme inversé"],
@@ -378,7 +384,7 @@ export const EXERCICES = [
         } while (r1 >= r2);
       } else {
         r1 = h.pick([-4, -3, -2, -1]);
-        r2 = h.int(1, 5);
+        r2 = h.int(2, 5);
       }
       const large = h.pick([false, true]); // false : ≤ 0 ; true : ≥ 0
       const beta = -(r1 + r2),
@@ -395,7 +401,7 @@ export const EXERCICES = [
       const enT = large ? tGe : tLe;
       const plusGrand = Math.max(r1, r2);
       return {
-        enonce: `<p>Résous dans $\\mathbb{R}$ l’inéquation $${ineq}$, en posant $t = e^{x}$.</p>`,
+        enonce: `<p>Résous dans $\\mathbb{R}$ l’inéquation $${ineq}$, en posant $t = e^{x}$. On donne $\\ln 2 \\approx 0{,}69$, $\\ln 3 \\approx 1{,}10$, $\\ln 5 \\approx 1{,}61$.</p>`,
         questions: [
           {
             type: "qcm",
@@ -408,7 +414,7 @@ export const EXERCICES = [
           },
           {
             type: "nombre",
-            q: "Quelle est la plus grande des bornes finies de $S$ ? (valeur approchée à $0{,}01$ près)",
+            q: cas === 0 ? "Quelle est la plus grande des bornes finies de $S$ ? (valeur approchée à $0{,}01$ près)" : "Quelle est la borne finie de $S$ ? (valeur approchée à $0{,}01$ près)",
             reponse: Math.log(plusGrand),
             tol: { abs: 0.015 },
             indice: "Chaque borne en $x$ est le logarithme d’une racine $t$.",
@@ -418,7 +424,7 @@ export const EXERCICES = [
         correction: [
           { tex: `(t ${sgSigne(-r1)})(t ${sgSigne(-r2)}) ${large ? "\\ge" : "\\le"} 0`, r: `Avec $t = e^{x} > 0$, le trinôme se factorise par ses racines $${r1}$ et $${r2}$.` },
           { tex: large ? `t \\le ${r1} \\ \\text{ou}\\ t \\ge ${r2}` : `${r1} \\le t \\le ${r2}`, r: large ? "Un trinôme est positif à l’extérieur de ses racines." : "Un trinôme est négatif entre ses racines." },
-          { tex: `S = ${bonne}`, r: cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.` },
+          { tex: `S = ${bonne}`, r: (cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.`) + (plusGrand === 4 || r1 === 4 ? " Ici $\\ln 4 = 2\\ln 2 \\approx 1{,}38$." : "") },
         ],
       };
     },
@@ -427,7 +433,7 @@ export const EXERCICES = [
   /* 7 — le signe avec exp */
   {
     id: "exp-signe",
-    titre: "Le signe d’une expression avec eˣ",
+    titre: "Le signe d’une expression avec exp",
     niveau: 2,
     capacites: ["maths-sexp 1.2.22", "maths-sm 1.3.16"],
     erreurs: ["« toujours positif car eˣ > 0 »", "eˣ − k a le signe de x − k", "eˣ − 1 > 0 partout"],
@@ -480,24 +486,26 @@ export const EXERCICES = [
           ],
         };
       }
-      // x(e^{x/2} − 1) : le produit de deux facteurs de même signe
+      // x(e^{kx} − 1) : le produit de deux facteurs de même signe
+      const k = h.pick([1, 2, 3]);
+      const ar = kx(k);
       return {
-        enonce: "<p>Soit $f(x) = x\\left(e^{x/2} - 1\\right)$ pour tout réel $x$.</p>",
+        enonce: `<p>Soit $f(x) = x\\left(e^{${ar}} - 1\\right)$ pour tout réel $x$.</p>`,
         questions: [
           {
             type: "qcm",
             q: "Pour quels $x$ a-t-on $f(x) > 0$ ?",
             options: h.melange([
               { t: "pour tout $x \\neq 0$", ok: true },
-              { t: "pour $x > 0$ seulement", fb: "Tu as supposé $e^{x/2} - 1 > 0$ pour tout $x$. Mais $e^{x/2} - 1$ a le signe de $x$ : il est négatif pour $x < 0$.", erreur: "eˣ − 1 > 0 partout" },
+              { t: "pour $x > 0$ seulement", fb: `Tu as supposé $e^{${ar}} - 1 > 0$ pour tout $x$. Mais $e^{${ar}} - 1$ a le signe de $x$ : il est négatif pour $x < 0$.`, erreur: "eˣ − 1 > 0 partout" },
               { t: "pour $x < 0$ seulement", fb: "Pour $x < 0$, les deux facteurs sont négatifs : leur produit est positif. Même chose pour $x > 0$ avec deux facteurs positifs.", erreur: "signe d’un produit mal lu" },
             ]),
           },
-          { type: "nombre", q: "En combien de réels $x$ la fonction $f$ s’annule-t-elle ?", reponse: 1, tol: { abs: 0.01 }, indice: "$e^{x/2} = 1$ équivaut à $x = 0$.", pieges: [{ v: 2, fb: "$x = 0$ annule les deux facteurs à la fois : il n’y a qu’une seule valeur.", erreur: "valeurs comptées deux fois" }] },
+          { type: "nombre", q: "En combien de réels $x$ la fonction $f$ s’annule-t-elle ?", reponse: 1, tol: { abs: 0.01 }, indice: "Quand chaque facteur s’annule-t-il ?", pieges: [{ v: 2, fb: "$x = 0$ annule les deux facteurs à la fois : il n’y a qu’une seule valeur.", erreur: "valeurs comptées deux fois" }] },
         ],
         correction: [
-          { tex: "e^{x/2} - 1 > 0 \\iff e^{x/2} > e^{0} \\iff x > 0", r: "exp garde l’ordre : $e^{x/2} - 1$ a le signe de $x$." },
-          { tex: "f(x) = x \\times \\left(e^{x/2} - 1\\right)", r: "Deux facteurs de même signe : leur produit est positif sauf en $0$." },
+          { tex: `e^{${ar}} - 1 > 0 \\iff e^{${ar}} > e^{0} \\iff ${ar} > 0`, r: "exp garde l’ordre : $e^{" + ar + "} - 1$ a le signe de $x$." },
+          { tex: `f(x) = x \\times \\left(e^{${ar}} - 1\\right)`, r: "Deux facteurs de même signe : leur produit est positif sauf en $0$." },
           { tex: "f(x) > 0 \\iff x \\neq 0", r: "$f(0) = 0$." },
         ],
       };
