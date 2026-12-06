@@ -349,7 +349,7 @@ export const EXERCICES = [
       const tN = { rel: 0.05 }, tA = { rel: 0.05 };
       const donnee = r.u === "jours" ? "$1\\ \\text{jour} = 86\\,400\\ \\text{s}$" : "$1\\ \\text{an} = 3{,}15 \\times 10^{7}\\ \\text{s}$";
       return {
-        enonce: `<p>Un échantillon contient $m = ${frTex(mv, 1)}\\ ${uT}$ ${partitif(r.nom)} ${$n(r.A, r.Z, r.X)}, de masse molaire $M = ${M}\\ \\text{g·mol}^{-1}$ et de demi-vie $t_{1/2} = ${duree(r.t, r.u)}$.</p><p>On donne : $N_{\\mathrm{A}} = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$\u202f; ${donnee}.</p>`,
+        enonce: `<p>Un échantillon contient $m = ${frTex(mv, 1)}\\ ${uT}$ ${partitif(r.nom)} ${$n(r.A, r.Z, r.X)}, de masse molaire $M = ${M}\\ \\text{g·mol}^{-1}$ et de demi-vie $t_{1/2} = ${duree(r.t, r.u)}$.</p><p>On donne : $N_{\\mathrm{A}} = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$ et ${donnee}.</p>`,
         questions: [
           { type: "nombre", q: "Calcule le nombre $N_0$ de noyaux de l’échantillon.", reponse: N0, tol: tN, indice: `$N_0 = \\dfrac{m}{M} \\times N_{\\mathrm{A}}$, avec $m$ en grammes ($1\\ ${uT} = ${sci(kM, 1)}\\ \\text{g}$).`,
             pieges: pieges(N0, tN, [
@@ -369,7 +369,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `N_0 = \\dfrac{m}{M}\\,N_{\\mathrm{A}}`, r: "L’expression littérale d’abord." },
-          { tex: `n = \\dfrac{m}{M} = \\dfrac{${sci(m, 2)}\\ \\text{g}}{${M}\\ \\text{g·mol}^{-1}} \\approx ${sci(m / M, 2)}\\ \\text{mol}`, r: "Les valeurs, avec la masse en grammes : la quantité de matière." },
+          { tex: `n = \\dfrac{m}{M} = \\dfrac{${sci(m, 2)}\\ \\text{g}}{${M}\\ \\text{g·mol}^{-1}}`, r: "Les valeurs, avec la masse en grammes : la quantité de matière." },
+          { tex: `n \\approx ${sci(m / M, 2)}\\ \\text{mol}`, r: "En moles." },
           { tex: `N_0 = n\\,N_{\\mathrm{A}} \\approx ${sci(N0, 2)}\\ \\text{noyaux}`, r: "Puis le nombre de noyaux, avec $N_{\\mathrm{A}} = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$." },
           { tex: `\\lambda = \\dfrac{\\ln 2}{t_{1/2}} = \\dfrac{\\ln 2}{${sci(r.t * unS, 3)}\\ \\text{s}}`, r: "Avec $t_{1/2}$ en secondes." },
           { tex: `\\lambda \\approx ${sci(lam, 3)}\\ \\text{s}^{-1}`, r: "λ en s$^{-1}$." },
@@ -446,7 +447,8 @@ export const EXERCICES = [
         correction: [
           { tex: `N(t_1) = \\dfrac{N_0}{2^{${n1}}} ${egalSci(N1)}`, r: `${n1} demi-vie${n1 > 1 ? "s" : ""} écoulée${n1 > 1 ? "s" : ""}.` },
           { tex: `N(t_2) = \\dfrac{N_0}{2^{${n2}}} ${egalSci(N2)}`, r: `${n2} demi-vies écoulées.` },
-          { tex: `N_d = N(t_1) - N(t_2) = N_0\\left(\\dfrac{1}{${2 ** n1}} - \\dfrac{1}{${2 ** n2}}\\right) ${egalSci(Nd)}`, r: "Les noyaux désintégrés entre les deux dates." },
+          { tex: `N_d = N(t_1) - N(t_2) = N_0\\left(\\dfrac{1}{${2 ** n1}} - \\dfrac{1}{${2 ** n2}}\\right)`, r: "Les noyaux désintégrés entre les deux dates." },
+          { tex: `N_d ${egalSci(Nd)}`, r: "Le nombre de noyaux désintégrés entre $t_1$ et $t_2$." },
         ],
       };
     },
@@ -679,7 +681,7 @@ export const EXERCICES = [
         /* Zone Z > 82 légèrement teintée + ligne horizontale Z = 82 */
         inner += `<rect x="${L}" y="${T}" width="${R - L}" height="${f(Y(82) - T)}" fill="var(--color-surface-container-low)"/>`;
         inner += `<line x1="${L}" x2="${R}" y1="${f(Y(82))}" y2="${f(Y(82))}" stroke="var(--color-text-secondary)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
-        inner += `<text x="${R - 8}" y="${f(Y(82) - 8)}" text-anchor="end" font-size="20" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite de stabilité)</text>`;
+        inner += `<text x="${L + 8}" y="${f(Y(82) - 8)}" text-anchor="start" font-size="20" font-weight="600" fill="var(--color-text-secondary)">Z = 82 (limite)</text>`;
       } else {
         /* Droite N = Z si elle traverse la fenêtre */
         const dMin = Math.max(nMin, zMin), dMax = Math.min(nMax, zMax);
