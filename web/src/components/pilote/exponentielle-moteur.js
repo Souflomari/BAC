@@ -122,11 +122,11 @@ const STEPS=[
 
 /* ===== 3. le miroir ===== */
 ,{cle:'diag',beat:3,scene:'miroir',set:{a:A_PT,lnc:1,kOn:0,diag:0,pA:1,pA2:0,perp:0,refl:0,expc:0},sujet:'le miroir entre ln et exp',
-  text:[`Le point (${A_PT} ; ${fr(Math.log(A_PT),2)}) est sur la courbe de ln.`,'exp défait ln.',{t:'Quel point est sur la courbe de exp ?',fort:true}],
+  text:[`Le point (${A_PT} ; ln ${A_PT}), soit environ (${A_PT} ; ${fr(Math.log(A_PT),2)}), est sur la courbe de ln.`,'exp défait ln.',{t:'Quel point est sur la courbe de exp ?',fort:true}],
   pari:{...VF([
-    [`(${fr(Math.log(A_PT),2)} ; ${A_PT})`,true,`Oui : exp(${fr(Math.log(A_PT),2)}) ≈ ${A_PT}. Les deux coordonnées se sont échangées.`],
-    [`(${A_PT} ; ${fr(Math.log(A_PT),2)})`,false,`Tu as gardé le point de ln. Pour exp, on part de la valeur ${fr(Math.log(A_PT),2)} et on retrouve ${A_PT} : les coordonnées s’échangent.`,'Ce point est déjà sur la courbe de ln. Que fait exp : elle retrouve l’abscisse ou l’ordonnée ?'],
-    [`(${fr(-Math.log(A_PT),2)} ; ${A_PT})`,false,`Tu as changé un signe en échangeant. exp(${fr(-Math.log(A_PT),2)}) ≈ ${fr(1/A_PT,2)}, pas ${A_PT} : on échange sans toucher aux signes.`,`Calcule exp(${fr(-Math.log(A_PT),2)}) : vaut-il ${A_PT} ?`]]),
+    [`(ln ${A_PT} ; ${A_PT}) ≈ (${fr(Math.log(A_PT),2)} ; ${A_PT})`,true,`Oui : exp(ln ${A_PT}) = ${A_PT}, avec ln ${A_PT} ≈ ${fr(Math.log(A_PT),2)}. Les deux coordonnées se sont échangées.`],
+    [`(${A_PT} ; ln ${A_PT}) ≈ (${A_PT} ; ${fr(Math.log(A_PT),2)})`,false,`Tu as gardé le point de ln. Pour exp, on part de la valeur ${fr(Math.log(A_PT),2)} et on retrouve ${A_PT} : les coordonnées s’échangent.`,'Ce point est déjà sur la courbe de ln. Que fait exp : elle retrouve l’abscisse ou l’ordonnée ?'],
+    [`(−ln ${A_PT} ; ${A_PT}) ≈ (${fr(-Math.log(A_PT),2)} ; ${A_PT})`,false,`Tu as changé un signe en échangeant. exp(${fr(-Math.log(A_PT),2)}) ≈ ${fr(1/A_PT,2)}, pas ${A_PT} : on échange sans toucher aux signes.`,`Calcule exp(${fr(-Math.log(A_PT),2)}) : vaut-il ${A_PT} ?`]]),
     reveal:[{p:{pA2:1},d:900},{p:{diag:1,perp:1},d:900}],
     apres:{html:'Échanger les coordonnées, c’est la symétrie par rapport à la droite <i>y</i> = <i>x</i> : le segment qui joint un point à son image est perpendiculaire à cette droite, et son milieu est sur elle.'}}},
 {cle:'domaine-exp',beat:3,scene:'miroir',set:{pA:0,pA2:0,perp:0,diag:1,expc:0,pts:0,ptsR:0,zone:0,zoneR:0,asym:0},sujet:'le domaine et le signe de exp',
@@ -154,7 +154,7 @@ const STEPS=[
 
 /* ===== 4. les règles de exp ===== */
 {cle:'somme-produit',beat:4,scene:'table',set:{cells:0,arrA:0,arrB:0,demo:0,da:2,db:3},seq:[{p:{cells:8,arrA:7,arrB:7},d:1600,w:100},{p:{demo:1},d:500,w:300},{p:{demo:2},d:500,w:900}],sujet:'exp d’une somme',
-  text:['Rappelle la table des puissances de 2 : les pas du haut s’additionnent, les valeurs du bas se multiplient.',{t:'Les pas 2 et 3 mènent aux valeurs 4 et 8.',a:1},{t:'Lue de bas en haut, la table agit comme ln ; de haut en bas, comme exp.',a:2},{t:'Alors exp(<i>a</i> + <i>b</i>) = ?',a:2,fort:true}],
+  text:['Rappelle la table des puissances de 2 : les pas du haut s’additionnent, les valeurs du bas se multiplient.',{t:'Les pas 2 et 3 mènent aux valeurs 4 et 8.',a:1},{t:'Lue de bas en haut, la table agit comme un logarithme ; de haut en bas, comme une exponentielle.',a:2},{t:'Alors exp(<i>a</i> + <i>b</i>) = ?',a:2,fort:true}],
   pari:{...VF([
     [M('\\exp(a)\\times\\exp(b)','exp(a) × exp(b)'),true,'Oui : exp change l’addition des exposants en multiplication des valeurs, comme 2<sup>2</sup> × 2<sup>3</sup> = 2<sup>5</sup>.'],
     [M('\\exp(a)+\\exp(b)','exp(a) + exp(b)'),false,'Tu as distribué exp sur la somme, comme si exp était une addition. Dans la table, additionner les pas multiplie les valeurs.','Teste <i>a</i> = <i>b</i> = 0 : exp(0 + 0) = exp 0 = 1. Et exp 0 + exp 0 ?'],
@@ -304,7 +304,7 @@ const STEPS=[
     {t:M('h\\,\\ln(1+h)','h ln(1 + h)'),indice:'Si h = 1/n, que vaut n ?',fb:'Tu as remplacé <i>n</i> par <i>h</i>. Mais <i>h</i> = 1/<i>n</i>, donc <i>n</i> = 1/<i>h</i>.'},
     {t:M('\\ln(1+h)','ln(1 + h)'),indice:'Le produit n ln(1 + 1/n) contient le facteur n. Que devient-il ?',fb:'Tu as oublié le facteur <i>n</i>, qui devient 1/<i>h</i> : il reste ln(1 + <i>h</i>)/<i>h</i>.'}]}},
 {cle:'croissance',beat:8,scene:'interets',set:{n:CRANS[CRANS.length-1],stair:1,fin:1,ghost:0,plaf:0,courbe:1},
-  text:[{t:'Capitalisé à chaque instant, le capital gagne 100 % de ce qu’il vaut : sa pente est sa hauteur.',fort:true},'C’est la courbe <i>y</i> = e<sup><i>t</i></sup>, qui vaut e à <i>t</i> = 1.','En physique, <i>N</i>(<i>t</i>) = <i>N</i><sub>0</sub>e<sup>−λ<i>t</i></sup> suit la même idée : sa pente est proportionnelle à sa hauteur, mais négative.']}
+  text:[{t:'Capitalisé à chaque instant, le capital croît à tout moment au rythme de 100 % par an de ce qu’il vaut : sa pente est sa hauteur.',fort:true},'C’est la courbe <i>y</i> = e<sup><i>t</i></sup>, qui vaut e à <i>t</i> = 1.','En physique, <i>N</i>(<i>t</i>) = <i>N</i><sub>0</sub>e<sup>−λ<i>t</i></sup> suit la même idée : sa pente est proportionnelle à sa hauteur, mais négative.']}
 
 /* ===== 9. les limites ===== */
 ,{cle:'course',beat:9,scene:'course',set:{x:1},sujet:'les croissances comparées',
@@ -358,7 +358,7 @@ const STEPS=[
     [`${NW(`0 ≤ <i>x</i> ≤ ln ${ent(R1.r2)}`)}`,true,`Oui : ${R1.r1} ≤ eˣ ≤ ${R1.r2} équivaut à e<sup>0</sup> ≤ eˣ ≤ ${R1.r2}, donc à 0 ≤ <i>x</i> ≤ ln ${ent(R1.r2)}, car exp et ln gardent l’ordre.`],
     [NW(`${R1.r1} ≤ <i>x</i> ≤ ${R1.r2}`),false,`Tu n’es pas revenu de <i>t</i> à <i>x</i>. ${R1.r1} ≤ <i>t</i> ≤ ${R1.r2} est une condition sur <i>t</i> = eˣ, pas sur <i>x</i>.`,`On a posé t = eˣ. L’encadrement ${R1.r1} ≤ t ≤ ${R1.r2} porte-t-il sur x ?`],
     [NW(`<i>x</i> ≤ 0 ou <i>x</i> ≥ ln ${ent(R1.r2)}`),false,`Tu as pris l’extérieur des racines. Un trinôme est négatif entre ses racines, pas à l’extérieur.`,`Teste x = 1 : e ≈ ${fr(Math.E,2)} est entre ${R1.r1} et ${R1.r2}. x = 1 est-il dans ta réponse ?`]]),
-    reveal:[{p:{back:1},d:900}],apres:{tex:[[`S=\\left[0\\,;\\,\\ln ${R1.r2}\\right]`,`S = [0 ; ln ${R1.r2}]`]]}}},
+    reveal:[{p:{back:1},d:900}],apres:{tex:[[`S=\\left[0,\\ln ${R1.r2}\\right]`,`S = [0, ln ${R1.r2}]`]]}}},
 {cle:'bac-2',beat:10,scene:'bac',set:{ex2:1,f:0,dom:0,roots:0,back:0,neg:0,rej:0},sujet:'poser t = eˣ',
   text:['À toi, avec un exercice type du même genre (ce n’est pas un sujet).'],
   tex:[[`e^{2x}-e^{x}-6=0`,'e^(2x) − eˣ − 6 = 0']],
@@ -376,9 +376,9 @@ const STEPS=[
   text:['Même exercice type, avec une inéquation.',{t:'Quel est l’ensemble des solutions ?',fort:true}],
   tex:[[`e^{2x}-e^{x}-6\\le 0`,'e^(2x) − eˣ − 6 ≤ 0']],
   pari:{...VF([
-    [NW(`]−∞ ; ln ${R2.r2}]`),true,`Oui : le trinôme est négatif pour ${fr(R2.r1,0)} ≤ <i>t</i> ≤ ${R2.r2}. Comme <i>t</i> = eˣ > 0, il reste eˣ ≤ ${R2.r2}, soit <i>x</i> ≤ ln ${R2.r2}.`],
-    [NW(`[${fr(R2.r1,0)} ; ${R2.r2}]`),false,`Tu as donné l’ensemble des <i>t</i>. Il faut revenir à <i>x</i> avec <i>t</i> = eˣ, et <i>t</i> > 0 écarte les valeurs négatives.`,'On a posé t = eˣ. Cet ensemble est-il celui des x ?'],
-    [NW(`]0 ; ln ${R2.r2}]`),false,`Tu as confondu <i>t</i> > 0 et <i>x</i> > 0. C’est <i>t</i> = eˣ qui est positif : <i>x</i> = −1 convient, car e<sup>−1</sup> ≈ ${fr(EXP_MOINS1,2)} est dans ]0 ; ${R2.r2}].`,`Essaie x = −1 : eˣ est-il dans ]0 ; ${R2.r2}] ?`]]),reveal:[{p:{dom:1},d:700},{p:{rej:1,back:1},d:1000}]}}
+    [NW(`]−∞, ln ${R2.r2}]`),true,`Oui : le trinôme est négatif pour ${fr(R2.r1,0)} ≤ <i>t</i> ≤ ${R2.r2}. Comme <i>t</i> = eˣ > 0, il reste eˣ ≤ ${R2.r2}, soit <i>x</i> ≤ ln ${R2.r2}.`],
+    [NW(`[${fr(R2.r1,0)}, ${R2.r2}]`),false,`Tu as donné l’ensemble des <i>t</i>. Il faut revenir à <i>x</i> avec <i>t</i> = eˣ, et <i>t</i> > 0 écarte les valeurs négatives.`,'On a posé t = eˣ. Cet ensemble est-il celui des x ?'],
+    [NW(`]0, ln ${R2.r2}]`),false,`Tu as confondu <i>t</i> > 0 et <i>x</i> > 0. C’est <i>t</i> = eˣ qui est positif : <i>x</i> = −1 convient, car e<sup>−1</sup> ≈ ${fr(EXP_MOINS1,2)} est dans ]0, ${R2.r2}].`,`Essaie x = −1 : eˣ est-il dans ]0, ${R2.r2}] ?`]]),reveal:[{p:{dom:1},d:700},{p:{rej:1,back:1},d:1000}]}}
 
 /* ===== 11. bilan ===== */
 ,{cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'e puissance (a + b)',
@@ -495,7 +495,7 @@ const CTL={
   xt:{html:()=>`<div class="ctl" id="xctl" hidden><label class="sl"><span><i>x</i> = <output id="oxt"></output></span><input id="rxt" type="range" min="-2" max="1.6" step="0.02" aria-label="Abscisse x du point de exp"></label><p class="ctl-note" id="xfb"></p></div>`,
     init(st){const sc=scenes.miroir,r=$('#rxt'),z=$('#xctl');
       const lu=()=>{const ex=Math.exp(sc.p.xt);$('#oxt').textContent=fr(sc.p.xt,2);r.setAttribute('aria-valuetext',`x = ${fr(sc.p.xt,2)}`);
-        $('#xfb').innerHTML=ty(`Hauteur ${fr(ex,2)}, pente de exp ${fr(ex,2)} ; la pente de ln au point reflété vaut 1/${fr(ex,2)} ≈ ${fr(1/ex,2)}.`);};
+        $('#xfb').innerHTML=ty(`Hauteur ${fr(ex,2)}, pente de exp ${fr(ex,2)} ; la pente de ln au point reflété vaut 1/e<sup><i>x</i></sup> ≈ ${fr(1/ex,2)}.`);};
       const libre=()=>{const a=ctx.rep(st.cle),ok=a!=null&&(ctx.juste(st.cle)===true||(S.essais[st.cle]||[]).length>=2);if(ok&&z.hidden)z.hidden=false;};
       libre();root.querySelectorAll('#body .opt').forEach(o=>o.addEventListener('click',()=>setTimeout(libre,0)));
       hooks.frame=()=>{if(document.activeElement!==r){r.value=sc.p.xt;}lu();};

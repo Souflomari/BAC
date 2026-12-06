@@ -224,8 +224,9 @@ scene("miroir", {
     setFx(this.kT, `ln *x* = ${kk} pour *x* ${Math.abs(k) < 1e-9 ? "= 1" : "≈ " + fr(xk, 2)}`); show(this.kT, p.kOn * so);
     // un point de ln et son reflet
     const A = p.a, lA = Math.log(A), fa = (v) => fr(v, Number.isInteger(v) ? 0 : 2);
-    pt(this.ptA, A, lA); at(this.ptAT, X(A) + 14, Y(lA) + 34); setFx(this.ptAT, `(${fa(A)} ; ${fa(lA)})`); show(this.ptA, p.pA * so); show(this.ptAT, p.pA * so);
-    pt(this.ptB, lA, A); at(this.ptBT, X(lA) - 14, Y(A) - 14); setFx(this.ptBT, `(${fa(lA)} ; ${fa(A)})`); show(this.ptB, p.pA2 * so); show(this.ptBT, p.pA2 * so);
+    const lnA = Number.isInteger(A) && A > 1 ? `ln ${A}` : fa(lA);
+    pt(this.ptA, A, lA); at(this.ptAT, X(A) + 14, Y(lA) + 34); setFx(this.ptAT, `(${fa(A)} ; ${lnA})`); show(this.ptA, p.pA * so); show(this.ptAT, p.pA * so);
+    pt(this.ptB, lA, A); at(this.ptBT, X(lA) - 14, Y(A) - 14); setFx(this.ptBT, `(${lnA} ; ${fa(A)})`); show(this.ptB, p.pA2 * so); show(this.ptBT, p.pA2 * so);
     seg(this.pr, A, lA, lA, A); show(this.pr, p.perp * so);
     pt(this.mid, (A + lA) / 2, (A + lA) / 2); show(this.mid, p.perp * so);
     // les points-clés

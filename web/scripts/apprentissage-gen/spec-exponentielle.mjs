@@ -57,20 +57,20 @@ export default {
     // aᵏ/kᵃ, e^{k ln a}=ka, ln(eˣ) pris pour eˣ, e^{−ln a}=−a, e^{−ln a}=a, exp(ln x)=x pour x≤0
     "exp-ln-retour": ["i", "exp.exposant-facteur", "ln.nombre-et-logarithme", "exp.exposant-negatif", "i", "ln.domaine-oublie"],
     // signe de b, x=eᵏ, ln(−k), diviser par a oublié, eᵘ=0
-    "exp-equation": ["i", "exp.reciproque-confondue", "exp.t-negatif", "isoler.coefficient-oublie", "-"],
+    "exp-equation": { "signe de b mal changé": "i", "x = eᵏ": "exp.reciproque-confondue", "x = ln(−k) quand k ≤ 0": "exp.t-negatif", "ln d’un négatif": "exp.t-negatif", "diviser par a oublié": "isoler.coefficient-oublie", "eᵘ = 0 pris pour u = 0": "-", "ln 0 pris pour un nombre": "ln.domaine-oublie" },
     // borne, sens renversé, conditions ajoutées, sens gardé /négatif
     "exp-inequation": ["i", "ln.croissance-renversee", "exp.conditions-ajoutees", "ineq.sens-diviser-negatif"],
     // poser t oublié, e^{2x}=2eˣ, garder t<0, revenir à x oublié, exp au lieu de ln
-    "exp-trinome": ["-", "exp.exposant-facteur", "exp.t-negatif", "exp.retour-t-x", "exp.reciproque-confondue"],
+    "exp-trinome": { "oublier de poser t = eˣ": "-", "e^{2x} = 2eˣ": "exp.exposant-facteur", "garder t < 0": "exp.t-negatif", "oublier de revenir de t à x": "exp.retour-t-x" },
     "exp-trinome-ineq": ["exp.retour-t-x", "-"],
     // eˣ−k>0 partout, eˣ−k signe de x−k, eˣ−1>0 partout, produit mal lu, comptées deux fois, toujours positif, facteur inversé, eˣ facteur nul
     "exp-signe": ["exp.positivite-etendue", "-", "exp.positivite-etendue", "i", "i", "exp.positivite-etendue", "i", "-"],
     // (e^u)′=e^u, (eˣ)′=xe^{x−1}, signe u′v−uv′, quotient terme à terme, produit des dérivées
-    "exp-derivee": ["deriv.u-prime-oublie", "exp.derivee-regle-puissance", "i", "deriv.terme-a-terme", "deriv.terme-a-terme"],
+    "exp-derivee": { "(e^u)′ = e^u": "deriv.u-prime-oublie", "(eˣ)′ = x e^{x−1}": "exp.derivee-regle-puissance", "erreur de signe dans u′v − uv′": "i", "quotient dérivé terme à terme": "deriv.terme-a-terme", "f(0) donné au lieu de f′(0)": "i", "produit dérivé comme un produit des dérivées": "deriv.terme-a-terme", "uv′ oublié": "i" },
     // lim −∞ = −∞, e^{−x} lu eˣ, 0/0→∞, 0/0→0, lim −∞ = 1, croissances envers, ∞/∞=1
-    "exp-limites": ["exp.exposant-negatif", "i", "-", "lim.forme-indeterminee-nulle", "-", "lim.croissances-comparees-envers", "-"],
+    "exp-limites": { "lim_{−∞} eˣ = −∞": "exp.exposant-negatif", "e^{−x} lu comme eˣ": "i", "forme 0/0 prise pour ∞": "-", "forme 0/0 prise pour 0": "lim.forme-indeterminee-nulle", "lim_{−∞} eˣ = 1": "-", "croissances comparées à l’envers": "lim.croissances-comparees-envers", "∞/∞ pris pour 1": "-", "lim_{−∞} eˣ appliquée en +∞": "-", "eˣ pris pour 1 à l’infini": "-" },
     // ordonnée oubliée, pente a, ordonnée à l'origine, courbe sous tangente
-    "exp-tangente": { "ordonnée eᵃ oubliée": "-", "pente a au lieu de eᵃ": "-", "ordonnée à l’origine prise pour l’ordonnée du point": "-", "courbe sous sa tangente": "-" },
+    "exp-tangente": { "ordonnée eᵃ oubliée": "-", "pente a au lieu de eᵃ": "-", "ordonnée à l’origine prise pour l’ordonnée du point": "-", "courbe sous sa tangente": "-", "traversée en 0": "-" },
     // inconnues eˣ eʸ, système non résolu, eˣ+eʸ, somme racine
     "exp-systeme": ["-", "i", "exp.somme-en-somme", "i"],
     // 0/0→0, facteur k oublié, ∞−∞→0, croissances envers
