@@ -162,9 +162,18 @@ critique.
   coupée une fois par la limite d'usage de cinq heures, a repris sur la branche locale
   `lentilles/genetique-humaine`. Avant de fusionner : regarder le diff, les captures des étapes changées et
   **les exercices à 390 px** (c'est là que les deux derniers défauts du RLC ont été vus), écrire la
-  dérogation de plafond s'il en faut une, batterie, pousse, CI. (3) **Reste** : les neuf autres leçons en
-  ligne par les deux lecteurs (logarithme, exponentielle, suites, radioactivité, noyaux, dipôle RC,
-  expression génétique, méiose, transmission), à étaler sur plusieurs fenêtres d'usage.
+  dérogation de plafond s'il en faut une, batterie, pousse, CI. (3) **Les neuf autres leçons en ligne** passent par la même chaîne depuis le 6 décembre, trois
+  à la fois (physique : radioactivité, noyaux, dipôle RC ; puis maths : logarithme, exponentielle, suites ;
+  puis SVT : expression génétique, méiose, transmission) : deux lecteurs à question unique, correction,
+  vérification du diff, reprise, sur les branches locales `lentilles/<leçon>` puis `reprise/<leçon>`. Le
+  lecteur des exercices regarde maintenant aussi les captures à 390 px de chaque exercice
+  (`web/scripts/pilotes-exercices-captures.mjs`, écrit le 6 décembre : il mesure le plus petit texte d'une
+  figure, les débordements, le texte non rendu). Son premier passage sur les quinze leçons a trouvé quatre
+  titres d'exercices des complexes affichés avec leur formule entre dollars (corrigés) et deux figures aux
+  étiquettes de 7 à 8 px (radioactivité, exercice 12 ; expression génétique, exercice 11).
+  (4) **L'usage** : la part hebdomadaire a été épuisée le 5 décembre vers 10 h 20 UTC (aucun crédit payant
+  dépensé) ; la séance est restée figée jusqu'au message du propriétaire le 6 décembre. Une fenêtre de cinq
+  heures tient environ trois leçons de cette chaîne.
 - **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
   chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
   solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
