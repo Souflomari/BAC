@@ -264,7 +264,9 @@ function majSuite(){
 }
 let suiteRaf=0;
 const planSuite=()=>{if(suiteRaf)return;suiteRaf=requestAnimationFrame(()=>{suiteRaf=0;majSuite();});};
-window.addEventListener('scroll',planSuite,{passive:true});window.addEventListener('resize',planSuite);
+window.addEventListener('scroll',planSuite,{passive:true});window.addEventListener('resize',planSuite);window.addEventListener('resize',()=>ajusteMath(root));
+// les largeurs changent quand les polices de KaTeX arrivent
+if(document.fonts){document.fonts.ready.then(()=>ajusteMath(root));if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>ajusteMath(root));}
 $('#script').addEventListener('scroll',planSuite,{passive:true});
 const obsSuite=typeof ResizeObserver!=='undefined'?new ResizeObserver(planSuite):null;
 if(obsSuite){obsSuite.observe($('#body'));obsSuite.observe($('#script'));}
@@ -314,7 +316,7 @@ function updateNav(){const st=STEPS[cur],n=$('#next'),bet=!!(st.pari&&!resolu(st
 function ligneSuivante(st){
   const j=lignesVues(st);if(j>=st.deriv.length)return false;
   S.lignes[st.k]=j+1;
-  root.querySelectorAll('.deriv li').forEach(x=>{const i=+x.dataset.l;x.className=classeLigne(i,j+1,st)+(x.classList.contains('ouvert')?' ouvert':'');});
+  root.querySelectorAll('.deriv li').forEach(x=>{const i=+x.dataset.l;x.className=classeLigne(i,j+1,st)+(x.classList.contains('ouvert')?' ouvert':'');});ajusteMath(root);
   const li=root.querySelector(`.deriv li[data-l="${j}"]`),pq=root.querySelector('.pari.attend');
   if(pq&&!attend(st)){pq.classList.remove('attend');tVue=performance.now();}
   if(li)voir(li,pq&&!attend(st)?pq:null);
@@ -367,7 +369,12 @@ function updateChrome(st){
 }
 
 /* maths : KaTeX (déjà chargé par l'app) */
-function renderMath(r){r.querySelectorAll('.m[data-tex]:not([data-done])').forEach(n=>{try{katex.render(n.dataset.tex,n,{displayMode:n.dataset.display==='1',throwOnError:false});n.dataset.done='1';}catch(e){}});}
+function renderMath(r){r.querySelectorAll('.m[data-tex]:not([data-done])').forEach(n=>{try{katex.render(n.dataset.tex,n,{displayMode:n.dataset.display==='1',throwOnError:false});n.dataset.done='1';}catch(e){}});ajusteMath(r);}
+// Une formule détachée plus large que le panneau défile de côté sans que rien le montre (33 formules dans neuf
+// leçons à 390 px, le 6 décembre). On la réduit jusqu'à ce qu'elle tienne, sans descendre sous les trois quarts
+// de sa taille : en dessous elle défile comme avant, et pilotes-parcours la signale.
+const MATH_MIN=.75;
+function ajusteMath(r){(r||root).querySelectorAll('.m[data-display="1"][data-done]').forEach(n=>{n.style.fontSize='';const W=n.clientWidth;if(!W)return;let d=-1e9,g=1e9;n.querySelectorAll('.katex-html .base').forEach(b=>{const q=b.getBoundingClientRect();if(q.width<1)return;d=Math.max(d,q.right);g=Math.min(g,q.left);});const w=d-g;if(w>W-1)n.style.fontSize=Math.max(MATH_MIN,(W-2)/w)*parseFloat(getComputedStyle(n).fontSize)+'px';});}
 
 /* voix */
 let voiceOn=false;
