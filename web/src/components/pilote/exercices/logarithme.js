@@ -228,7 +228,7 @@ export const EXERCICES = [
             x.vrai ? { t: "Faux", fb: x.pourquoi, erreur: `douter d’une règle juste (la confondre avec « ${x.erreur} »)` } : { t: "Faux", ok: true },
           ],
         })),
-        correction: choix.map((x, i) => ({ tex: `\\text{${x.vrai ? "Vrai" : "Faux"} :}\\ ${x.s}`, r: `${i + 1}. ${x.pourquoi}` })),
+        correction: choix.map((x, i) => ({ tex: `\\text{${x.vrai ? "Vrai" : "Faux"} :}\\ ${x.s}`, r: `${i + 1}. ${x.pourquoi.replace(/^(Vrai|Faux) : /, "")}` })),
       };
     },
   },
@@ -685,7 +685,7 @@ export const EXERCICES = [
       const ordo = Math.log(a) - 1;
       const opts = h.melange([
         { t: `$y = \\dfrac{1}{${a}}(x - ${a}) + \\ln ${a}$`, ok: true },
-        { t: `$y = \\ln ${a}\\,(x - ${a}) + \\ln ${a}$`, fb: `La pente est le nombre dérivé $\\ln'(${a}) = \\frac{1}{${a}}$, pas $\\ln ${a}$.`, erreur: "prendre ln a pour pente" },
+        { t: `$y = \\ln ${a}\\,(x - ${a})$`, fb: `La pente est le nombre dérivé $\\ln'(${a}) = \\frac{1}{${a}}$, pas $\\ln ${a}$ (et la tangente passe par le point d’ordonnée $\\ln ${a}$).`, erreur: "prendre ln a pour pente" },
         { t: `$y = \\dfrac{1}{${a}}(x + ${a}) + \\ln ${a}$`, fb: `La tangente est $y = f'(${a})(x - ${a}) + f(${a})$ : c’est $x - ${a}$ qui apparaît, pas $x + ${a}$.`, erreur: "erreur de signe dans x − a" },
         { t: `$y = \\dfrac{1}{${a}}(x - ${a})$`, fb: `La tangente passe par le point de la courbe d’abscisse $${a}$, d’ordonnée $\\ln ${a}$ : il manque $+\\ln ${a}$.`, erreur: "oublier l’ordonnée ln a" },
       ]);
@@ -879,7 +879,7 @@ export const EXERCICES = [
         if (y0 !== 0) pieges.push({ v: k * Math.log(2), fb: "Tu as oublié la constante : $G(x) = F(x) + C$, avec $C$ fixée par la valeur donnée.", erreur: "oublier la constante C" });
         if (y0 === 0) pieges.shift();
         return {
-          enonce: `<p>Soit $f$ la fonction définie sur $I = ${itv("-\\infty", r)}$ par $f(x) = ${fTex}$. On donne $\\ln 2 \\approx 0{,}693$.</p>`,
+          enonce: `<p>Soit $f$ la fonction définie sur $I = ${itv("-\\infty", r)}$ par $f(x) = ${fTex}$. ${donneesLn([2])}</p>`,
           questions: [
             { type: "qcm", q: "Quelle fonction est une primitive de $f$ sur $I$ ?", options: opts },
             {
