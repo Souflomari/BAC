@@ -172,7 +172,7 @@ scene("circuit", {
     line(K, CX - CW / 2, CA, CX + CW / 2, CA, "k-ink", 6);
     line(K, CX - CW / 2, CB, CX + CW / 2, CB, "k-ink", 6);
     E("rect", { x: CX - CW / 2, y: CA + 4, width: CW, height: CB - CA - 8, class: "f-c" }, K);
-    lab(K, CX + 24, (CA + CB) / 2 + 9, "isolant", "rc-l s-ink", "start", 26);
+    lab(K, CX + CW / 2 + 18, (CA + CB) / 2 + 9, "isolant", "rc-l s-ink", "start", 26);
     lab(K, CX - CW / 2 - 18, CA + 9, "A", "rc-g s-ink", "end", 36);
     lab(K, CX - CW / 2 - 18, CB + 9, "B", "rc-g s-ink", "end", 36);
     const SL = [44, -44, 104, -104, 164, -164];
