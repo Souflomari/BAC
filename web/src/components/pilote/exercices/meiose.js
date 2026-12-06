@@ -392,11 +392,11 @@ export const EXERCICES = [
       const nonBon = deux ? "le brassage intrachromosomique" : "le brassage interchromosomique";
       return {
         enonce: `<p>Un individu hétérozygote pour deux gènes, $A/a$ et $B/b$, ${deux ? "est issu de la rencontre d’un gamète $AB$ et d’un gamète $ab$" : "a reçu de ses parents les chromosomes $AB$ et $ab$"}. Il produit des gamètes $AB$, $ab$, $Ab$ et $aB$. Les deux gènes sont portés par ${deux ? "deux paires de chromosomes différentes" : "la même paire de chromosomes"}.</p>`,
-        questions: [{ type: "qcm", q: `Quel brassage explique la présence du gamète ${nouv}, absent ${deux ? "des gamètes dont il est issu" : "des chromosomes reçus des parents"} ?`, options: h.melange([
+        questions: [{ type: "qcm", q: `Quel brassage explique la présence du gamète $${nouv}$, absent ${deux ? "des gamètes dont il est issu" : "des chromosomes reçus des parents"} ?`, options: h.melange([
           { t: bon, ok: true },
           { t: nonBon, fb: deux ? "Tu as attribué le type nouveau au crossing-over. Ici, les gènes sont sur deux paires : c’est le hasard de l’orientation des paires qui les recombine." : "Tu as attribué le type nouveau au hasard des paires. Ici, les deux gènes sont sur le même chromosome : seul un crossing-over peut séparer A de B.", erreur: deux ? "tout type nouveau attribué au crossing-over" : "brassages inter et intra confondus" },
           { t: "une mutation", fb: "Une mutation crée un allèle nouveau. Ici, A, a, B et b existaient déjà : seule leur combinaison est nouvelle.", erreur: "« mutation » pour une combinaison nouvelle" }]) }],
-        correction: [{ t: deux ? "Les gènes sont sur deux paires : chaque paire s’oriente au hasard en métaphase I (brassage interchromosomique)." : "Les gènes sont sur la même paire : seul un crossing-over entre eux peut former une combinaison nouvelle (brassage intrachromosomique)." }, { t: `Le gamète ${nouv} associe des allèles qui existaient déjà, dans une combinaison nouvelle : ce n’est pas une mutation.` }],
+        correction: [{ t: deux ? "Les gènes sont sur deux paires : chaque paire s’oriente au hasard en métaphase I (brassage interchromosomique)." : "Les gènes sont sur la même paire : seul un crossing-over entre eux peut former une combinaison nouvelle (brassage intrachromosomique)." }, { t: `Le gamète $${nouv}$ associe des allèles qui existaient déjà, dans une combinaison nouvelle : ce n’est pas une mutation.` }],
       };
     },
   },
