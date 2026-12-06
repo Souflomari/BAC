@@ -236,7 +236,7 @@ export const EXERCICES = [
     titre: "Le sens de variation d’une suite récurrente",
     niveau: 2,
     capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4"],
-    erreurs: ["f croissante donc suite croissante", "signe de f(x) − x lu sur le mauvais intervalle", "différence inversée"],
+    erreurs: ["f croissante donc suite croissante", "signe de f(x) − x lu sur le mauvais intervalle", "différence inversée", "majorée ou minorée prise pour le sens"],
     gen(h) {
       const { a, l, b } = tirerAffine(h);
       const sous = h.pick([true, false]);
@@ -247,6 +247,7 @@ export const EXERCICES = [
       const opts = [
         { t: `${verbe} : $u_{n+1} - u_n = ${fa(1 - a)}\\,(${l} - u_n)$ est ${sous ? "positif" : "négatif"} là où vivent les $u_n$`, ok: true },
       ];
+      const position = { t: `${verbe}, car $(u_n)$ est ${sous ? "majorée" : "minorée"} par $\\ell = ${l}$ : elle ne peut que ${sous ? "monter" : "descendre"}`, fb: `Tu as lu le sens sur la position des $u_n$. Ici la suite est bien ${verbe}, mais être ${sous ? "majorée" : "minorée"} ne le prouve pas : une suite ${sous ? "majorée peut aussi décroître" : "minorée peut aussi croître"}. On étudie $u_{n+1} - u_n$.`, erreur: "majorée ou minorée prise pour le sens" };
       const faux = sous
         ? [
             { t: `${autre} : on a étudié $u_n - u_{n+1}$, qui est positif là où vivent les $u_n$`, fb: "Tu as inversé la différence : $u_n - u_{n+1}$ a le signe contraire de $u_{n+1} - u_n$. On étudie $u_{n+1} - u_n$.", erreur: "différence inversée" },
@@ -259,7 +260,7 @@ export const EXERCICES = [
       return {
         enonce: `<p>Soit $f(x) = ${lin(a, "x", b)}$, croissante sur $\\mathbb{R}$, et la suite définie par $u_0 = ${u0}$ et $u_{n+1} = f(u_n)$. Le point fixe de $f$ est $\\ell = ${l}$, et tous les $u_n$ restent ${sous ? "au-dessous" : "au-dessus"} de $${l}$.</p>`,
         questions: [
-          { type: "qcm", q: "Que dire du sens de variation de $(u_n)$ ?", options: h.melange([...opts, ...faux]) },
+          { type: "qcm", q: "Que dire du sens de variation de $(u_n)$, et pourquoi ?", options: h.melange([...opts, position, h.pick(faux)]) },
           { type: "nombre", q: "Que vaut $u_1 - u_0$ ? (valeur approchée à $0{,}01$ près)", reponse: diff, tol: { abs: 0.01 }, indice: "$u_1 = f(u_0)$ : calcule $f(u_0) - u_0$.", pieges: distincts(diff, [
             { v: -diff, fb: "Tu as calculé $u_0 - u_1$ : la différence est inversée. On étudie $u_{n+1} - u_n$.", erreur: "différence inversée" },
             { v: a * u0 + b, fb: "Tu as donné $u_1$, pas la différence $u_1 - u_0$.", erreur: "terme pris pour la différence" },
@@ -621,7 +622,7 @@ export const EXERCICES = [
     titre: "La fin d’un problème",
     niveau: 3,
     capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4", "maths-sexp 1.1.3"],
-    erreurs: ["ordre renversé (f traitée comme décroissante)", "sens de f reporté sur la suite", "un majorant pris pour la limite", "un point fixe prouve la convergence"],
+    erreurs: ["ordre renversé (f traitée comme décroissante)", "sens de f reporté sur la suite", "majorée ou minorée prise pour le sens", "un majorant pris pour la limite", "un point fixe prouve la convergence"],
     gen(h) {
       const cas = h.pick(["bac22", "bac19", "ln", "rac"]);
       const C = h.pick([2, 6, 12]);
@@ -652,6 +653,7 @@ export const EXERCICES = [
         { t: croit ? "décroissante, car on a étudié $u_n - u_{n+1}$" : "croissante, car $f$ est croissante", fb: croit ? "Tu as inversé la différence : on étudie $u_{n+1} - u_n$, qui est $f(u_n) - u_n$." : "Tu as lu le sens de la suite sur celui de $f$. Le sens de $f$ ne dit pas celui de la suite : on étudie le signe de $f(u_n) - u_n$.", erreur: croit ? "différence inversée" : "sens de f reporté sur la suite" },
         { t: croit ? "décroissante, car $f$ est croissante" : "croissante, car on a étudié $u_n - u_{n+1}$", fb: croit ? "Tu as confondu « $f$ croissante » et « $(u_n)$ décroissante ». Étudie le signe de $f(u_n) - u_n$." : "Tu as inversé la différence : on étudie $u_{n+1} - u_n$, qui est $f(u_n) - u_n$.", erreur: croit ? "sens de f reporté sur la suite" : "différence inversée" },
       ];
+      const positionF = { t: `${sens}, car $(u_n)$ est ${croit ? "majorée" : "minorée"} par $${croit ? bT : aT}$ : elle ne peut que ${croit ? "monter" : "descendre"}`, fb: `Tu as lu le sens sur la position des $u_n$. Ici la suite est bien ${sens}, mais être ${croit ? "majorée" : "minorée"} ne le prouve pas. On étudie le signe de $f(u_n) - u_n$.`, erreur: "majorée ou minorée prise pour le sens" };
       const conv = [
         { t: `elle converge, vers un réel $\\ell \\in ${I}$`, ok: true },
         { t: `elle converge vers $${bT}$, la borne de l’intervalle`, fb: "Tu as pris un majorant ou une borne pour la limite. Elle converge, mais sa limite se calcule avec $\\ell = f(\\ell)$.", erreur: "un majorant pris pour la limite", si: lim !== b },
@@ -672,7 +674,7 @@ export const EXERCICES = [
         enonce: `<p>Soit $f(x) = ${fx}$, $I = ${I}$ et $(u_n)$ définie par $u_0 = ${u0T}$ et $u_{n+1} = f(u_n)$. La partie I du problème a établi : $f$ est continue et croissante sur $I$ ; $f(${aT}) = ${FA}$ et $f(${bT}) = ${FB}$ ; $${signe}$.</p><p>On veut montrer par récurrence que $u_n \\in I$ pour tout $n$, avec $f(I) \\subset I$ ; l’initialisation $u_0 \\in I$ est admise. Les questions suivantes utilisent ce résultat.</p>`,
         questions: [
           { type: "qcm", q: `Hérédité : on suppose $${aT} \\le u_n \\le ${bT}$. Quelle est la ligne suivante ?`, options: h.melange(opts4) },
-          { type: "qcm", q: "Que dire du sens de variation de $(u_n)$ ?", options: h.melange(monot) },
+          { type: "qcm", q: "Que dire du sens de variation de $(u_n)$, et pourquoi ?", options: h.melange([monot[0], positionF, h.pick(monot.slice(1))]) },
           { type: "qcm", q: `Monotone et bornée par $${aT}$ et $${bT}$ : que conclure ?`, options: h.melange(conv) },
           { type: "nombre", q: "Quelle est sa limite ? (valeur approchée à $0{,}01$ près)", reponse: lim, tol: { abs: 0.01 }, indice: `$\\ell$ vérifie $f(\\ell) = \\ell$ et reste dans $${I}$, du bon côté de $u_0$.`, pieges: distincts(lim, pl, 0.01) },
         ],

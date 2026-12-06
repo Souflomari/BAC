@@ -107,10 +107,11 @@ export const SUITES: CatalogueLecon = {
     "monotonie": {
       capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "f croissante donc suite croissante": "suites.sens-f-sens-suite",
         "signe de f(x) − x lu sur le mauvais intervalle": "aucune",
+        "majorée ou minorée prise pour le sens": "aucune",
         "différence inversée": "inattention",
         "terme pris pour la différence": "inattention",
+        "f croissante donc suite croissante": "suites.sens-f-sens-suite",
       },
     },
     "critere-convergence": {
@@ -191,14 +192,15 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "hérédité sans hypothèse": "suites.heredite-sans-hypothese",
         "ordre renversé (f traitée comme décroissante)": "suites.croissante-renverse-ordre",
-        "sens de f reporté sur la suite": "suites.sens-f-sens-suite",
         "différence inversée": "inattention",
-        "un majorant pris pour la limite": "suites.majorant-limite",
+        "majorée ou minorée prise pour le sens": "aucune",
         "critère non appliqué": "aucune",
+        "un majorant pris pour la limite": "suites.majorant-limite",
         "croissante donc +∞": "suites.critere-incomplet",
         "la limite dépend du terme initial": "suites.depart-limite",
         "un minorant pris pour la limite": "suites.majorant-limite",
         "un terme de la suite pris pour la limite": "aucune",
+        "sens de f reporté sur la suite": "suites.sens-f-sens-suite",
       },
     },
     "homographique": {
