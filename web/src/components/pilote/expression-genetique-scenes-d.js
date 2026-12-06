@@ -34,11 +34,13 @@ const MODES = [FS6, INS3].map((m) => {
   const j0 = A.j - 1;                          // numéro du premier codon montré (comme dans l'atelier)
   const aval = [];                             // les codons de la fenêtre à partir du premier qui change
   for (let c = 0; c < NC; c++) if (j0 + c >= A.first) aval.push(c);
-  const nd = aval.filter((c) => aaN[c] !== aaM[c]).length;
+  const sens = aval.filter((c) => aaM[c] !== "*");          // un codon stop ne désigne aucun acide aminé
+  const nd = sens.filter((c) => aaN[c] !== aaM[c]).length;
+  const stopDansFenetre = aval.some((c) => aaM[c] === "*");
   const stop = A.tr.stop !== -1 ? A.tr.stop : null;
   return { m, A, W, dl, norm, aaN, aaM, j0, nd, na: aval.length,
     del: A.t === "d", ins: A.t === "i", base: A.t === "d" ? toARN(CDS[A.k]) : toARN(A.b),
-    bilan: `${A.t === "d" ? "Délétion" : "Insertion"} : ${nd} acides aminés sur ${aval.length} changent, à partir du n° ${A.first}`,
+    bilan: `${A.t === "d" ? "Délétion" : "Insertion"} : ${nd} acides aminés sur ${sens.length} changent, à partir du n° ${A.first}${stopDansFenetre ? ", puis un codon stop" : ""}`,
     stopT: A.len != null ? `la chaîne s’arrête au codon ${stop} : ${A.len} acides aminés au lieu de ${L_MURE}` : "sans codon stop avant la fin du gène" };
 });
 

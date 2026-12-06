@@ -237,7 +237,7 @@ scene('code',{
 const XL=i=>110+i*30+Math.floor(i/3)*14,CXL=c=>XL(3*c+1),PAS=3*30+14;   // un codon = 104 unités
 const PX=c=>150+c*104;                                                    // les perles de la chaîne
 scene('transl',{
-  p:{on:0,rib:0,k:0,end:0,met:0,lab:0,hold:0,sites:0,pep:0},
+  p:{on:0,rib:0,k:0,end:0,met:0,lab:0,hold:0,sites:0,pep:0,fin:0},
   build(g){
     /* le ribosome : deux sous-unités ; la grande porte les sites P (à gauche) et A (à droite) */
     this.rib=E('g',{},g);
@@ -266,7 +266,8 @@ scene('transl',{
     this.eg=E('g',{},g);
     FIN.split('').forEach((b,i)=>E('text',{x:XL(12+i),y:480,class:'mono t-mid '+(i>=9?'s-a':'s-ink'),'text-anchor':'middle',text:b},this.eg));
     txt(this.eg,XL(12)-44,480,'…','t-sous','middle');txt(this.eg,XL(23)+30,480,'3′','t-sous','middle');
-    txt(this.eg,CXL(5)-20,330,`aucun ARNt pour ${FIN.slice(9)} :`,'t-titre s-a','end');txt(this.eg,CXL(5)-20,356,'la chaîne est libérée','t-titre s-a','end');
+    this.egL=E('g',{},g);
+    txt(this.egL,CXL(5)-20,330,`aucun ARNt pour ${FIN.slice(9)} :`,'t-titre s-a','end');txt(this.egL,CXL(5)-20,356,'la chaîne est libérée','t-titre s-a','end');
     /* la chaîne */
     this.links=[];this.beads=[];
     for(let c=0;c<NB;c++){const x=PX(c);
@@ -305,7 +306,8 @@ scene('transl',{
     const rx=CXL(0)+PAS/2+Math.max(0,k-1)*PAS-(1-p.rib)*240;
     this.rib.setAttribute('transform',`translate(${rx.toFixed(1)} 0)`);show(this.rib,p.on*clamp(p.rib*1.5,0,1));
     show(this.siteG,p.sites);show(this.ribT,1-p.lab);
-    show(this.sg,p.on*(1-e));show(this.sgL,1-p.lab);show(this.eg,e);
+    const f=Math.max(e,p.fin);   // « fin » montre la fin du message (UAA au site A) sans le dire ; « end » ajoute la légende
+    show(this.sg,p.on*(1-f));show(this.sgL,1-p.lab);show(this.eg,f);show(this.egL,e);
     const hold=.4*p.hold;   // tant que « hold » vaut 1, l'ARNt garde son acide aminé : on peut le montrer
     this.trna.forEach(({tg,bead},c)=>{const a=clamp(k-c,0,1),l=clamp(k-c-1,0,1);
       tg.setAttribute('transform',`translate(${(-l*90).toFixed(1)} ${((1-a)*-150-l*120).toFixed(1)})`);

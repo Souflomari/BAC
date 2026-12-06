@@ -151,7 +151,7 @@ const STEPS=[
     {t:'Un chromosome non dupliqué, comme celui-ci, contient une seule molécule d’[[adn|ADN]], très longue.',a:1},
     {t:'L’ADN est une double hélice, écrite avec quatre « lettres » : A, T, G, C.',a:2}]},
 {cle:'gene',beat:0,scene:'zoom',set:{gv:1,gn:0,hl:0},seq:[{p:{gn:2},d:2800,w:300},{p:{gn:3},d:2400,w:500},{p:{hl:1},d:1000,w:400}],
-  text:['Quatrième idée : le [[gene|gène]]. Un chromosome en porte des centaines : ce sont des segments de son ADN.',
+  text:['Quatrième idée : le [[gene|gène]]. Un chromosome en porte des centaines, parfois plus d’un millier : ce sont des segments de son ADN.',
     {t:'Chaque gène est la recette d’une chaîne de protéine.',a:1,fort:true},
     {t:'Celui de la chaîne β s’appelle HBB. Il est sur le chromosome 11.',a:2}]},
 
@@ -176,7 +176,7 @@ const STEPS=[
     {t:'Un seul acide aminé différent',fb:'Oui, un seul : chez les malades, une valine (Val) remplace un acide glutamique (Glu).'},
     {t:'Un acide aminé en plus',fb:'Non : rien en plus. Un seul acide aminé diffère : une valine (Val) remplace un acide glutamique (Glu).'}]}},
 {cle:'v-enigme',beat:1,scene:'drep',
-  text:['Ingram a donc trouvé une chaîne β différente.','Où faut-il chercher la cause de cette différence ?'],
+  text:['Ingram a donc trouvé une hémoglobine qui diffère par un seul acide aminé (on saura ensuite : dans la chaîne β).','Où faut-il chercher la cause de cette différence ?'],
   verifie:VF([
     ['Dans le gène HBB, sa recette',true,'Oui. Si la chaîne change, c’est que sa recette, le gène HBB, a changé.'],
     ['Dans le globule rouge déformé',false,'Le globule se déforme à cause de la chaîne, pas l’inverse. La chaîne est fabriquée d’après le gène HBB.','Le globule se déforme après coup. Qui dicte la chaîne β ?'],
@@ -205,7 +205,7 @@ const STEPS=[
 {cle:'v-messager',beat:2,scene:'cell',
   text:['Imagine une cellule dont les pores du noyau sont bouchés.','Quelle étape devient impossible ?'],
   verifie:VF([
-    ['La transcription',false,'La transcription se fait dans le noyau, sans traverser les pores : elle continue. C’est la sortie de l’ARNm qui est bloquée, donc la traduction.','Où se fait la copie du gène ? A-t-elle besoin de traverser les pores ?'],
+    ['La transcription',false,'La transcription se fait dans le noyau, sans traverser les pores : au moment du blocage, elle continue. C’est la sortie de l’ARNm qui est bloquée, donc la traduction.','Où se fait la copie du gène ? A-t-elle besoin de traverser les pores ?'],
     ['La traduction',true,'Oui. L’ARNm est bien fabriqué dans le noyau, mais il ne peut plus rejoindre les ribosomes : pas de traduction.'],
     ['Aucune des deux',false,'Sans pore, l’ARNm reste enfermé dans le noyau, et l’ADN ne sort jamais : la traduction devient impossible.','Sans pore, que devient l’ARNm une fois fabriqué ?']])},
 
@@ -216,7 +216,7 @@ const STEPS=[
     {t:'Quatre bases : adénine (A), thymine (T), guanine (G), cytosine (C). Ce sont les « lettres » de l’ADN.',a:1},
     {t:'Elles vont par paires : A avec T, G avec C.',a:2,fort:true}]},
 {cle:'double-brin',beat:3,scene:'trans',set:{dna:1,dn:0,open:0,tpl:0,ez:0,n:0,fo:0,cmp:0,lv:0,dir:0,a1:0,a2:0,a3:0,rd:0},seq:[{p:{dn:21},d:2800,w:200},{p:{dir:1},d:1500,w:400}],
-  text:[`Voici le tout début du gène HBB : ${TR_COD.length} paires de nucléotides, sur deux [[brin|brins]] [[complementaire|complémentaires]].`,
+  text:[`Voici le début de la partie codante du gène HBB : ${TR_COD.length} paires de nucléotides, sur deux [[brin|brins]] [[complementaire|complémentaires]].`,
     {t:'Les deux bouts d’un brin sont différents : on les appelle [[sens|5′ et 3′]]. Un brin a un sens, comme une flèche.',a:1},
     {t:'Les deux brins vont en sens inverse : l’un vers la droite, l’autre vers la gauche.',a:1,fort:true}]},
 {cle:'polymerase',beat:3,scene:'trans',set:{dir:0},seq:[{p:{open:1},d:2300,w:400},{p:{a1:1},d:600,w:100},{p:{tpl:1,a2:1,ez:1},d:1100,w:900}],
@@ -293,7 +293,7 @@ const STEPS=[
   text:['Trois repères à connaître dans ce tableau.',
     {t:`${sq(AUG)} est le [[codon-init|codon d’initiation]] : toute lecture commence par lui. Il désigne la [[methionine|méthionine]] (Met).`,a:0},
     {t:`${sq('UAA')}, ${sq('UAG')} et ${sq('UGA')} sont les [[codon-stop|codons stop]], dits non-sens : la lecture s’arrête.`,a:1},
-    {t:`Les ${N_SENS} autres se partagent 20 acides aminés : le code est [[redondant]]. ${MOT_NB[NLEU]||NLEU} codons désignent la leucine.`,a:2}]},
+    {t:`Les ${N_SENS} codons qui ne sont pas des codons stop (AUG compris) se partagent 20 acides aminés : le code est [[redondant]]. ${MOT_NB[NLEU]||NLEU} codons désignent la leucine.`,a:2}]},
 {cle:'v-code',beat:4,scene:'code',set:{hi:''},
   text:[`Lis cet ARNm : ${sq(groupe(DECODE))}.`,'Quelle chaîne donne-t-il ?'],
   verifie:VF([
@@ -302,13 +302,13 @@ const STEPS=[
     [chaine(traduire(DECODE).aa.slice(1)),false,`${AUG}, le codon d’initiation, est traduit aussi : il donne Met.`,'Le codon d’initiation est-il lu, lui aussi ?']])},
 
 /* ===== 5. la traduction ===== */
-{cle:'rappel',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0},sujet:'du brin à l’ARNm',
+{cle:'rappel',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},sujet:'du brin à l’ARNm',
   text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',
-    {t:'Un brin non transcrit commence par ATG. Par quoi commence l’ARNm ?',fort:true}],
+    {t:'Un fragment de brin non transcrit commence par ATG. Par quoi commence le fragment d’ARNm correspondant ?',fort:true}],
   verifie:VF([['AUG',true,'Oui : l’ARNm a la séquence du brin non transcrit, avec U à la place de T.'],
     ['UAC',false,'UAC serait juste à partir du brin transcrit. À partir du brin non transcrit, on recopie, avec U à la place de T : AUG.','Le brin non transcrit et l’ARNm ont la même séquence, à une base près.'],
     ['ATG',false,'L’ARN n’a pas de T : il porte U à sa place. L’ARNm commence par AUG.','Quelle base l’ARN ne possède-t-il pas ?']])},
-{cle:'ribosome',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0},seq:[{p:{rib:1},d:1900,w:300},{p:{sites:1},d:900,w:600}],
+{cle:'ribosome',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},seq:[{p:{rib:1},d:1900,w:300},{p:{sites:1},d:900,w:600}],
   text:['Place à la traduction, dans le cytoplasme.',
     {t:`[[initiation|Initiation]] : un [[ribosome]] se fixe sur l’ARNm, au codon d’initiation ${sq(AUG)}.`,a:0},
     {t:'Il a deux places, les [[sites|sites P et A]], chacune en face d’un codon. Il lit l’ARNm de 5′ vers 3′.',a:1}]},
@@ -326,19 +326,19 @@ const STEPS=[
   text:['[[elongation|Élongation]] : un ARNt arrive au site A, en face du codon suivant.',
     'Une [[peptidique|liaison peptidique]] relie son acide aminé à la chaîne ; puis le ribosome avance d’un codon.',
     `À toi : avance jusqu’au ${ORD(NB)} codon.`]},
-{cle:'stop',beat:5,scene:'transl',set:{k:NB,lab:0,hold:0,pep:0},sujet:'le codon stop',
+{cle:'stop',beat:5,scene:'transl',set:{k:NB,lab:0,hold:0,pep:0,fin:1},sujet:'le codon stop',
   text:[`Le ribosome arrive au codon ${sq(FIN.slice(9))}. Aucun ARNt ne lui correspond. Que se passe-t-il ?`],
   pari:VF([['La chaîne est libérée',true,'Oui : c’est un codon stop. La traduction s’arrête et la chaîne est libérée.'],
     ['Un ARNt apporte un acide aminé « stop »',false,'Un codon stop ne désigne aucun acide aminé. La traduction s’arrête et la chaîne est libérée.','Un codon stop désigne-t-il un acide aminé ?'],
     ['Le ribosome saute ce codon et continue',false,'Le ribosome ne saute rien : il lit triplet par triplet. Au codon stop, la traduction s’arrête.','Le ribosome lit triplet par triplet. Peut-il en ignorer un ?']])},
 {cle:'fin-traduction',beat:5,scene:'transl',set:{k:NB,lab:0,hold:0,pep:0},seq:[{p:{end:1},d:1500,w:300},{p:{met:1},d:1700,w:1400}],
   text:[{t:`[[terminaison|Terminaison]] : la chaîne est libérée (${NORMAL.aa.length} acides aminés), et le ribosome se détache.`,a:0},
-    {t:`Puis la méthionine du début est retirée : la chaîne β compte ${L_MURE} acides aminés et commence par Val.`,a:1,fort:true},
+    {t:`La méthionine du début est retirée, en fait pendant la fabrication de la chaîne (montrée ici à la fin) : la chaîne β compte ${L_MURE} acides aminés et commence par Val.`,a:1,fort:true},
     {t:'On la numérote donc depuis Val : l’acide glutamique d’Ingram est le n° 6.',a:1}]},
 {cle:'schema',beat:5,scene:'schema',set:{on:1,pl:0},ctl:'schema',need:()=>S.schema>=REPERES.length,needLabel:'Place les légendes',
   text:['Au bac, on demande souvent ce schéma : il résume toute la synthèse.',
     'Pour chaque repère, du 1 au 6, choisis sa légende.']},
-{cle:'v-traduction',beat:5,scene:'transl',set:{k:1,end:0,met:0,lab:1,hold:1,pep:0,sites:1,rib:1},
+{cle:'v-traduction',beat:5,scene:'transl',set:{k:1,end:0,met:0,lab:1,hold:1,pep:0,sites:1,rib:1,fin:0},
   text:[`Un ARNt porte l’anticodon 3′-${sq(CAC)}-5′, écrit sous le codon, base en face de base.`,'Quel acide aminé apporte-t-il ?'],
   verifie:VF([
     [`L’histidine (${AA3[CODE[CAC]]})`,false,`${CAC}, lu dans le tableau, donnerait ${AA3[CODE[CAC]]}. Mais c’est un anticodon : le codon en face est ${GUG}, qui désigne ${AA3[CODE[GUG]]}.`,`${CAC} est un anticodon : quel codon lui fait face ?`],
@@ -384,7 +384,7 @@ const STEPS=[
   text:[`Et si on ajoute un nucléotide ? On insère un ${INS3.split(':')[2]} au début du triplet ${C3/3}.`,'Que devient la chaîne ?'],
   verifie:{...VF([
     [`Tout change à partir du n° ${A_INS.first}`,true,`Oui : une [[insertion]] décale aussi le cadre de lecture. ${chaine(A_INS.tr.aa.slice(1))}, puis un codon stop : ${A_INS.len} acides aminés au lieu de ${L_MURE}.`],
-    [`Seul le n° ${A_INS.first} change`,false,'Ce serait vrai pour une substitution. Une insertion décale le découpage de tous les codons suivants.','Un nucléotide en plus : comment le ribosome découpe-t-il la suite, trois par trois ?'],
+    [`Seul le n° ${A_INS.first} change`,false,'Ce serait vrai pour une substitution faux-sens. Une insertion décale le découpage de tous les codons suivants.','Un nucléotide en plus : comment le ribosome découpe-t-il la suite, trois par trois ?'],
     ['Rien : il est ignoré',false,'Le ribosome ne peut pas repérer le nucléotide ajouté : il lit trois par trois, et tout le découpage se décale.','Le ribosome lit trois par trois, sans repère entre les codons : peut-il sauter un nucléotide ?']]),reveal:[{p:{u:3},d:4800}]}},
 
 /* ===== 7. retour à l'énigme ===== */
