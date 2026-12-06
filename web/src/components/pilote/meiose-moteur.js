@@ -362,7 +362,7 @@ const STEPS = [
   pari: { label: "La ligne pour b ?", apres: { html: `La cellule c : ${N} chromosomes à 2 chromatides, aucune paire, alignés sur la plaque : <b>métaphase II</b>. (0,25 indicatif chacune)` }, ...VF([
     [`b : ${N} chromosomes à 1 chromatide par pôle, aucune paire : anaphase II`, true, "Oui : on sépare des chromatides dans une cellule haploïde. (0,25 indicatif)"],
     [`b : ${N} chromosomes partent vers chaque pôle : anaphase I`, false, "Tu as retenu « des chromosomes partent vers les pôles ». En anaphase I, chaque chromosome a deux chromatides ; ici une seule.", "En anaphase I, les chromosomes ont-ils une ou deux chromatides ?"],
-    [`b : ${N} chromosomes à 1 chromatide par pôle : anaphase de mitose`, false, `En mitose, chaque pôle recevrait ${N2} chromosomes (2<i>n</i>). Ici, ${N} par pôle et aucune paire : la cellule est haploïde, c’est l’anaphase II.`, "Combien de chromosomes vers chaque pôle en mitose, pour 2n = 4 ?"]]) } },
+    [`b : ${N} chromosomes à 1 chromatide par pôle : anaphase de mitose`, false, `En mitose, chaque pôle recevrait ${N2} chromosomes (2<i>n</i>). Ici, ${N} par pôle et aucune paire : la cellule est haploïde, c’est l’anaphase II.`, `Combien de chromosomes vers chaque pôle en mitose, pour 2n = ${N2} ?`]]) } },
 { cle: "bac-courbe", beat: 9, scene: "bac", set: { doc: 1, e1: 1, e2: 0, foc: 2 }, sujet: "situer une cellule sur la courbe",
   text: ["Question 2 : situe les cellules sur la courbe (barème indicatif : 0,75).", { t: "Où placer la cellule c ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { e2: 1 }, d: 1200 }], ...VF([
@@ -375,7 +375,7 @@ const STEPS = [
     h: "La division I sépare les homologues : 2<i>n</i> devient <i>n</i>, les cellules sont haploïdes.", r: "C’est la preuve de « haploïdes ». (0,25 indicatif)" }],
   pari: { label: "La ligne qui prouve « différents » ?", apres: { html: "Ligne suivante : la division II sépare les chromatides sœurs : <i>n</i> reste <i>n</i>, chaque gamète vaut <i>q</i>. (0,25 indicatif)<br>Dernière ligne : un crossing-over en prophase I ajoute des combinaisons nouvelles. (0,25 indicatif)" }, ...VF([
     [`Chaque paire s’oriente au hasard en métaphase I : ${sup(2, N)} = ${types(N)} types de gamètes`, true, `Oui : le hasard de l’orientation donne ${types(N)} types pour ${N} paires. (0,25 indicatif)`],
-    ["La division II sépare des chromatides différentes : 4 types de gamètes", false, "Tu as pensé que la division II brasse. Elle sépare des chromatides sœurs, identiques sans crossing-over.", "Deux chromatides sœurs sont-elles différentes, sans crossing-over ?"],
+    [`La division II sépare des chromatides différentes : ${types(N)} types de gamètes`, false, "Tu as pensé que la division II brasse. Elle sépare des chromatides sœurs, identiques sans crossing-over.", "Deux chromatides sœurs sont-elles différentes, sans crossing-over ?"],
     ["Une mutation à chaque méiose crée de nouveaux allèles dans les gamètes", false, "Tu as confondu brassage et mutation. La mutation n’a pas lieu à chaque méiose : le hasard des paires suffit.", "La mutation a-t-elle lieu à chaque méiose ?"]]) } },
 { cle: "bac-2", beat: 9, scene: "bac", set: { ex2: 1, e1: 0, e2: 0, sch: 0, foc: 0 }, sujet: "nommer l’anaphase I",
   text: [`À toi, avec un second exercice type : un animal à 2<i>n</i> = ${N2_BAC2}, une cellule en anaphase, ${N_BAC2} chromosomes à 2 chromatides vers chaque pôle.`, "Consigne : nomme la phase et justifie.", { t: "Quelle est la première ligne de la copie ?", fort: true }],
