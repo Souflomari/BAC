@@ -24,12 +24,12 @@ const CAPR = (...ids) => ids.flatMap((id) => [`pc-pc ${id}`, `pc-sm ${id}`, ...(
 const CAPR_PCSM = (...ids) => ids.flatMap((id) => [`pc-pc ${id}`, `pc-sm ${id}`]);
 
 /** retire les pièges qui tombent dans la tolérance de la bonne réponse (ou qui se répètent) */
-function pieges(rep, tol, liste) {
+function pieges(rep, tol, liste, marge = 2) {
   const seuil = tol.abs != null ? tol.abs : Math.abs(rep) * tol.rel;
   const garde = [];
   for (const p of liste) {
     if (!Number.isFinite(p.v)) continue;
-    if (Math.abs(p.v - rep) <= 2 * seuil) continue;
+    if (Math.abs(p.v - rep) <= marge * seuil) continue;
     if (garde.some((q) => Math.abs(q.v - p.v) <= (tol.abs != null ? tol.abs : Math.abs(q.v) * tol.rel))) continue;
     garde.push(p);
   }
@@ -49,6 +49,12 @@ const num = (x, n = 3) => {
   const e = Math.floor(Math.log10(a || 1));
   return frTex(x, Math.max(0, n - 1 - e));
 };
+/** une résistance : en kΩ dès 1 000 Ω, comme la leçon */
+const rTex = (R) => (R >= 1000 ? `${frTex(R / 1000, Number.isInteger(R / 1000) ? 0 : 1)}\\ \\text{k}\\Omega` : `${R}\\ \\Omega`);
+/** un entier de 4 chiffres ou plus, avec l'espace fine des milliers (KaTeX) */
+const milliers = (x) => (x >= 1000 && Number.isInteger(x) ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : num(x, 3));
+/** l'instant n τ, écrit « τ » quand n = 1 */
+const nt = (n) => (n === 1 ? "\\tau" : `${n}\\tau`);
 const prox = (a, b, rel = 0.02) => Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b));
 const E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
 /** une valeur lisible : la mantisse et son préfixe */
@@ -63,7 +69,7 @@ const E12D = (h, dec0, dec1) => h.pick(E12) * 10 ** h.int(dec0, dec1);
 /* ---------- les figures, en SVG (des jetons de couleur seulement) ---------- */
 const f1 = (v) => v.toFixed(1);
 /** u_C, du_C/dt : l'indice est un tspan abaissé */
-const et = (t) => String(t).replace(/_([A-Za-z]+)/g, '<tspan dy="4" font-size="10">$1</tspan><tspan dy="-4">\u200b</tspan>');
+const et = (t) => String(t).replace(/_([A-Za-z]+)/g, '<tspan dy="5" font-size="15">$1</tspan><tspan dy="-5">\u200b</tspan>');
 const encre = "var(--color-text-primary)", gris = "var(--color-text-secondary)", accent = "var(--color-signal)";
 /** des graduations « rondes » : un pas parmi 1, 2, 5 × 10^k qui donne entre 4 et 8 divisions */
 function pas(max) {
@@ -78,17 +84,17 @@ function figureCourbe({ E, tau, mode, tangente, uT, uY, tmax }) {
   const fn = mode === "monte" ? (t) => E * (1 - Math.exp(-t / tau)) : (t) => E * Math.exp(-t / tau);
   let g = `<line x1="${L}" x2="${R + 8}" y1="${B}" y2="${B}" stroke="${encre}" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T - 8}" y2="${B}" stroke="${encre}" stroke-width="1.5"/>`;
   const ps = pas(tmax);
-  for (let t = 0; t <= tmax * 1.0001; t += ps) g += `<line x1="${f1(X(t))}" x2="${f1(X(t))}" y1="${B}" y2="${B + 5}" stroke="${encre}"/><text x="${f1(X(t))}" y="${B + 22}" text-anchor="middle" font-size="14" fill="${gris}">${lbl(t)}</text>`;
+  for (let t = 0; t <= tmax * 1.0001; t += ps) g += `<line x1="${f1(X(t))}" x2="${f1(X(t))}" y1="${B}" y2="${B + 5}" stroke="${encre}"/><text x="${f1(X(t))}" y="${B + 26}" text-anchor="middle" font-size="20" fill="${gris}">${lbl(t)}</text>`;
   const py = pas(E);
-  for (let v = 0; v <= E * 1.0001; v += py) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 5)}" text-anchor="end" font-size="14" fill="${gris}">${lbl(v)}</text>`;
+  for (let v = 0; v <= E * 1.0001; v += py) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 7)}" text-anchor="end" font-size="20" fill="${gris}">${lbl(v)}</text>`;
   let d = "";
   for (let i = 0; i <= 120; i++) { const t = (tmax * i) / 120; d += `${i ? "L" : "M"}${f1(X(t))} ${f1(Y(fn(t)))}`; }
   g += `<path d="${d}" fill="none" stroke="${encre}" stroke-width="2.5"/>`;
   if (tangente) g += mode === "monte"
     ? `<line x1="${f1(X(0))}" y1="${f1(Y(0))}" x2="${f1(X(tau))}" y2="${f1(Y(E))}" stroke="${accent}" stroke-width="2" stroke-dasharray="6 5"/>`
     : `<line x1="${f1(X(0))}" y1="${f1(Y(E))}" x2="${f1(X(tau))}" y2="${f1(Y(0))}" stroke="${accent}" stroke-width="2" stroke-dasharray="6 5"/>`;
-  g += `<text x="${R + 8}" y="${B + 46}" text-anchor="end" font-size="14" fill="${encre}">t (${uT})</text><text x="${L + 8}" y="${T - 10}" font-size="14" fill="${encre}">${et(uY)}</text>`;
-  return `<svg viewBox="0 0 640 ${B + 56}" role="img" aria-label="Courbe d’une tension ou d’une intensité en fonction du temps">${g}</svg>`;
+  g += `<text x="${R + 8}" y="${B + 52}" text-anchor="end" font-size="20" fill="${encre}">t (${uT})</text><text x="${L + 8}" y="${T - 10}" font-size="20" fill="${encre}">${et(uY)}</text>`;
+  return `<svg viewBox="0 0 640 ${B + 62}" role="img" aria-label="Courbe d’une tension ou d’une intensité en fonction du temps">${g}</svg>`;
 }
 /** deux flèches (i et u_C) sur un condensateur vertical : A en haut, B en bas ; `entreA` : i entre par A */
 function figureCond({ entreA }) {
@@ -101,7 +107,7 @@ function figureCond({ entreA }) {
     ? `<line x1="${cx + 22}" y1="36" x2="${cx + 22}" y2="${yA - 14}" stroke="${accent}" stroke-width="3"/><path d="M${cx + 22} ${yA - 4}l-7 -14h14z" fill="${accent}"/><text x="${cx + 36}" y="70" font-size="16" fill="${accent}">i</text>`
     : `<line x1="${cx + 22}" y1="214" x2="${cx + 22}" y2="${yB + 14}" stroke="${accent}" stroke-width="3"/><path d="M${cx + 22} ${yB + 4}l-7 14h14z" fill="${accent}"/><text x="${cx + 36}" y="190" font-size="16" fill="${accent}">i</text>`;
   g += `<text x="${cx + 80}" y="${(yA + yB) / 2 + 5}" font-size="16" fill="${encre}">condensateur</text>`;
-  return `<svg viewBox="0 0 320 250" role="img" aria-label="Un condensateur : armatures A en haut et B en bas, et le courant i qui entre par l’une d’elles">${g}</svg>`;
+  return `<svg viewBox="0 0 380 250" role="img" aria-label="Un condensateur : armatures A en haut et B en bas, et le courant i qui entre par l’une d’elles">${g}</svg>`;
 }
 /** un écran d'oscilloscope : 10 divisions de large, 8 de haut ; la montée de u_C et sa tangente à l'origine */
 function figureOscillo({ hNe, divTau }) {
@@ -110,6 +116,9 @@ function figureOscillo({ hNe, divTau }) {
   for (let i = 0; i <= 10; i++) g += `<line x1="${f1(L + i * dx)}" x2="${f1(L + i * dx)}" y1="${T}" y2="${T + H}" stroke="${gris}" stroke-width="${i % 5 ? 0.6 : 1.2}"/>`;
   for (let j = 0; j <= 8; j++) g += `<line x1="${L}" x2="${L + W}" y1="${f1(T + j * dy)}" y2="${f1(T + j * dy)}" stroke="${gris}" stroke-width="${j % 4 ? 0.6 : 1.2}"/>`;
   const X = (d) => L + d * dx, Y = (v) => T + H - v * dy;
+  // les graduations au cinquième de division, sur les bords où l'on lit (abscisse en bas, ordonnée à gauche), comme sur un vrai écran
+  for (let i = 0; i < 50; i++) if (i % 5) g += `<line x1="${f1(L + i * dx / 5)}" x2="${f1(L + i * dx / 5)}" y1="${T + H - 6}" y2="${T + H}" stroke="${encre}" stroke-width="1"/>`;
+  for (let j = 0; j < 40; j++) if (j % 5) g += `<line x1="${L}" x2="${L + 6}" y1="${f1(T + j * dy / 5)}" y2="${f1(T + j * dy / 5)}" stroke="${encre}" stroke-width="1"/>`;
   let d = "";
   for (let i = 0; i <= 100; i++) { const x = (10 * i) / 100; d += `${i ? "L" : "M"}${f1(X(x))} ${f1(Y(hNe * (1 - Math.exp(-x / divTau))))}`; }
   g += `<path d="${d}" fill="none" stroke="${encre}" stroke-width="2.5"/>`;
@@ -121,18 +130,18 @@ function figureOscillo({ hNe, divTau }) {
 function figureDroite({ x1, y1, x2, y2, xn, yn, xs, ys }) {
   const L = 80, R = 590, T = 26, B = 262, X = (v) => L + ((R - L) * v) / x1, Y = (v) => B - ((B - T) * v) / y1;
   let g = `<line x1="${L}" x2="${R + 8}" y1="${B}" y2="${B}" stroke="${encre}" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T - 8}" y2="${B}" stroke="${encre}" stroke-width="1.5"/>`;
-  for (const v of xs) g += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${B}" y2="${B + 5}" stroke="${encre}"/><text x="${f1(X(v))}" y="${B + 22}" text-anchor="middle" font-size="14" fill="${gris}">${lbl(v)}</text>`;
-  for (const v of ys) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 5)}" text-anchor="end" font-size="14" fill="${gris}">${lbl(v)}</text>`;
+  for (const v of xs) g += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${B}" y2="${B + 5}" stroke="${encre}"/><text x="${f1(X(v))}" y="${B + 26}" text-anchor="middle" font-size="20" fill="${gris}">${lbl(v)}</text>`;
+  for (const v of ys) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 7)}" text-anchor="end" font-size="20" fill="${gris}">${lbl(v)}</text>`;
   g += `<line x1="${f1(X(0))}" y1="${f1(Y(0))}" x2="${f1(X(x1))}" y2="${f1(Y(y2))}" stroke="${encre}" stroke-width="2.5"/>`;
-  g += `<text x="${R + 8}" y="${B + 46}" text-anchor="end" font-size="14" fill="${encre}">${et(xn)}</text><text x="${L + 8}" y="${T - 10}" font-size="14" fill="${encre}">${et(yn)}</text>`;
-  return `<svg viewBox="0 0 640 ${B + 56}" role="img" aria-label="Une droite en fonction d’une grandeur, avec ses graduations">${g}</svg>`;
+  g += `<text x="${R + 8}" y="${B + 52}" text-anchor="end" font-size="20" fill="${encre}">${et(xn)}</text><text x="${L + 8}" y="${T - 10}" font-size="20" fill="${encre}">${et(yn)}</text>`;
+  return `<svg viewBox="0 0 640 ${B + 62}" role="img" aria-label="Une droite en fonction d’une grandeur, avec ses graduations">${g}</svg>`;
 }
 
 export const EXERCICES = [
   /* 1 : les unités : farads et sous-multiples, τ = RC */
   {
     id: "rc-unites",
-    titre: "Les unités : F, µF, nF, pF et τ = RC",
+    titre: "Les unités de capacité et la constante de temps",
     niveau: 1,
     capacites: CAPR("1.3.1.4", "1.3.1.11"),
     erreurs: ["préfixe non converti", "µ, n et p confondus", "τ = R/C"],
@@ -165,9 +174,9 @@ export const EXERCICES = [
   /* 2 : les signes : convention récepteur, q = q_A, i = dq/dt */
   {
     id: "rc-signes",
-    titre: "Les signes : armatures, flèches et i = dq/dt",
+    titre: "Les signes : armatures, flèches et sens du courant",
     niveau: 1,
-    capacites: CAPR("1.3.1.1", "1.3.1.2"),
+    capacites: CAPR("1.3.1.2", "1.3.1.1"),
     erreurs: ["i = −dq/dt (autre armature)", "u_C fléchée comme i", "Δt/Δq", "i positif à la décharge"],
     gen(h) {
       const entreA = h.int(0, 1) === 1, charge = h.int(0, 1) === 1, X = entreA ? "A" : "B", Y = entreA ? "B" : "A";
@@ -178,9 +187,8 @@ export const EXERCICES = [
         figure: figureCond({ entreA }),
         questions: [
           { type: "qcm", q: "En convention récepteur, la flèche de la tension $u_C$ aux bornes du condensateur pointe…", options: h.melange([
-            { t: `vers l’armature ${X}, à l’opposé du courant`, ok: true },
-            { t: `vers l’armature ${Y}, dans le sens du courant`, fb: "Tu as pris la convention générateur. Pour un récepteur, la flèche de tension s’oppose au courant : elle pointe vers l’armature par laquelle $i$ entre.", erreur: "u_C fléchée comme i" },
-            { t: `vers l’armature ${X}, comme le courant`, fb: "La flèche du courant et celle de la tension ne vont pas dans le même sens en convention récepteur : elles s’opposent.", erreur: "u_C fléchée comme i" }]) },
+            { t: `vers l’armature ${X}`, ok: true },
+            { t: `vers l’armature ${Y}`, fb: `Tu as fléché $u_C$ dans le même sens que $i$, comme en convention générateur. Pour un récepteur, la flèche de tension s’oppose à celle du courant : elle pointe vers l’armature par laquelle $i$ entre, ici ${X}.`, erreur: "u_C fléchée comme i" }]) },
           { type: "qcm", q: `La charge $q$ de l’énoncé est celle de l’armature…`, options: h.melange([
             { t: X, ok: true },
             { t: Y, fb: `Tu as pris l’autre armature : $q$ est la charge de l’armature par laquelle entre $i$, ici ${X}. La charge de l’autre est $-q$.`, erreur: "i = −dq/dt (autre armature)" }]) },
@@ -189,7 +197,7 @@ export const EXERCICES = [
         ],
         correction: [
           { t: `$i$ entre par l’armature ${X} : $q = q_${X}$ et la flèche de $u_C$ pointe vers ${X}.` },
-          { tex: `i = \\dfrac{\\Delta q}{\\Delta t} = \\dfrac{${num(q2, 2)} - ${num(q1, 2)}}{${num(dt, 2)}} = ${num(va, 3)}\\ \\mu\\text{A}`, r: ch ? "La charge augmente : $i > 0$." : "La charge diminue : $i < 0$, à l’inverse de la flèche." },
+          { tex: `i = \\dfrac{\\Delta q}{\\Delta t} = \\dfrac{${num(q2, 2)} - ${num(q1, 2)}}{${num(dt, 2)}} = ${num(va, 2)}\\ \\mu\\text{A}`, r: ch ? "La charge augmente : $i > 0$." : "La charge diminue : $i < 0$, à l’inverse de la flèche." },
         ],
       };
     },
@@ -208,7 +216,7 @@ export const EXERCICES = [
         // forme 2018 : q = f(u) est une droite par l'origine
         const umax = h.pick([4, 5, 6, 8, 10]), Cm = h.pick([2.2, 4.7, 10, 22, 47, 100]) , qmax = Cm * umax, tol = { rel: 0.02 };
         return {
-          enonce: `<p>On charge un condensateur avec un générateur de courant et on mesure la charge $q$ de l’armature en fonction de la tension $u_{AB}$ (figure). La droite passe par l’origine et par le point $(${num(umax, 2)}\\ \\text{V}\\ ;\\ ${num(qmax, 3)}\\ \\mu\\text{C})$.</p>`,
+          enonce: `<p>On charge un condensateur avec un générateur de courant et on mesure la charge $q = q_A$ de l’armature A en fonction de la tension $u_{AB}$ (figure). La droite passe par l’origine et par le point $(${num(umax, 2)}\\ \\text{V}\\ ;\\ ${num(qmax, 3)}\\ \\mu\\text{C})$.</p>`,
           figure: figureDroite({ x1: umax, y1: qmax, y2: qmax, xn: "u_AB (V)", yn: "q (µC)", xs: [0, umax / 2, umax], ys: [0, qmax / 2, qmax] }),
           questions: [
             { type: "nombre", q: "Détermine la capacité $C$ du condensateur, en µF.", reponse: Cm, tol, unite: "µF", indice: "$q = C\\,u$ : $C$ est la pente de la droite, une charge divisée par une tension.",
@@ -247,20 +255,28 @@ export const EXERCICES = [
     capacites: CAPR("1.3.1.6"),
     erreurs: ["formules échangées", "moyenne des capacités", "addition au lieu de soustraction"],
     gen(h) {
-      const serie = h.int(0, 1) === 1, n = h.int(2, 3), Cs = Array.from({ length: n }, () => h.pick([1, 2.2, 4.7, 10, 22, 47]));
-      const par = Cs.reduce((a, c) => a + c, 0), ser = 1 / Cs.reduce((a, c) => a + 1 / c, 0), ceq = serie ? ser : par, tol = { rel: 0.02 };
+      const serie = h.int(0, 1) === 1, n = h.int(2, 3), tolC = { rel: 0.02 }, tol = tolC;
+      const somme = (v) => v.reduce((a, c) => a + c, 0), inv = (v) => v.reduce((a, c) => a + 1 / c, 0);
+      const tirageCs = () => Array.from({ length: n }, () => h.pick([1, 2.2, 4.7, 10, 22, 47]));
+      const Cs = tirageCs();
+      const par = somme(Cs), ser = 1 / inv(Cs), ceq = serie ? ser : par;
       const liste = Cs.map((c, i) => `$C_${i + 1} = ${num(c, 3)}\\ \\mu\\text{F}$`).join(", ");
-      // la capacité inconnue : on donne C_éq et n − 1 capacités
-      const k = n - 1, connus = Cs.slice(0, k), x = Cs[k];
-      const rest = serie ? 1 / ceq - connus.reduce((a, c) => a + 1 / c, 0) : ceq - connus.reduce((a, c) => a + c, 0);
-      const x2 = serie ? 1 / rest : rest;
+      // b) : un second montage, avec ses propres valeurs ; on donne C_éq (arrondie comme on l'affiche) et n − 1 capacités.
+      // La réponse se calcule à partir de la valeur affichée ; on rejette les tirages où l'arrondi l'écarte de plus de 1 % de la capacité visée.
+      const T2 = tire(() => {
+        const C2 = tirageCs(), ce = serie ? 1 / inv(C2) : somme(C2), aff = sig(ce, 3), connus = C2.slice(0, n - 1);
+        const rest = serie ? 1 / aff - inv(connus) : aff - somme(connus);
+        return { C2, aff, connus, rest, x: C2[n - 1], x2: serie ? 1 / rest : rest };
+      }, (t) => t.rest > 0 && Math.abs(t.x2 - t.x) <= 0.01 * t.x && t.C2.some((c, i) => c !== Cs[i]));
+      const { aff, connus, rest, x2 } = T2;
+      const positif = (v) => (v > 0 ? v : NaN);
       return {
         enonce: `<p>On associe ${n} condensateurs, ${serie ? "en série" : "en parallèle"} : ${liste}.</p>`,
         questions: [
           { type: "nombre", q: "Calcule la capacité équivalente $C_{\\text{éq}}$, en µF.", reponse: ceq, tol, unite: "µF", indice: serie ? "En série, ce sont les inverses des capacités qui s’ajoutent." : "En parallèle, les capacités s’ajoutent.",
             pieges: pieges(ceq, tol, [{ v: serie ? par : ser, fb: serie ? "Tu as additionné les capacités : c’est la formule du montage en parallèle. En série, $1/C_{\\text{éq}} = \\sum 1/C_i$." : "Tu as appliqué la formule du montage en série. En parallèle, les capacités s’ajoutent.", erreur: "formules échangées" }, { v: par / n, fb: "Tu as fait la moyenne des capacités. Les capacités ne se moyennent pas : elles s’ajoutent (parallèle) ou leurs inverses s’ajoutent (série).", erreur: "moyenne des capacités" }]) },
-          { type: "nombre", q: `On connaît $C_{\\text{éq}} = ${num(ceq, 3)}\\ \\mu\\text{F}$ et ${connus.map((c, i) => `$C_${i + 1} = ${num(c, 3)}\\ \\mu\\text{F}$`).join(", ")}. Calcule $C_${n}$, en µF.`, reponse: x2, tol, unite: "µF", indice: serie ? "$1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$ pour les autres." : "$C_n = C_{\\text{éq}} - \\sum C_i$ pour les autres.",
-            pieges: pieges(x2, tol, [{ v: serie ? ceq - connus.reduce((a, c) => a + c, 0) : 1 / (1 / ceq - connus.reduce((a, c) => a + 1 / c, 0)), fb: "Tu as mélangé les deux formules : en parallèle, on soustrait les capacités ; en série, on soustrait les inverses.", erreur: "formules échangées" }, { v: ceq + connus.reduce((a, c) => a + c, 0), fb: "Tu as ajouté au lieu de retrancher : $C_n = C_{\\text{éq}} - \\sum C_i$ en parallèle.", erreur: "addition au lieu de soustraction" }]) },
+          { type: "nombre", q: `Un second montage de ${n} condensateurs, ${serie ? "en série" : "en parallèle"}, a pour capacité équivalente $C_{\\text{éq}} = ${num(aff, 3)}\\ \\mu\\text{F}$ ; on connaît ${connus.map((c, i) => `$C_${i + 1} = ${num(c, 3)}\\ \\mu\\text{F}$`).join(", ")}. Calcule $C_${n}$, en µF.`, reponse: x2, tol, unite: "µF", indice: serie ? "$1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$ pour les autres." : "$C_n = C_{\\text{éq}} - \\sum C_i$ pour les autres.",
+            pieges: pieges(x2, tol, [{ v: positif(serie ? aff - somme(connus) : 1 / (1 / aff - inv(connus))), fb: serie ? "Tu as soustrait les capacités : c’est la formule du montage en parallèle. En série, on soustrait les inverses : $1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$." : "Tu as soustrait les inverses : c’est la formule du montage en série. En parallèle, on soustrait les capacités : $C_n = C_{\\text{éq}} - \\sum C_i$.", erreur: "formules échangées" }, { v: aff + somme(connus), fb: serie ? "Tu as ajouté $C_{\\text{éq}}$ aux autres capacités. En série, $1/C_n = 1/C_{\\text{éq}} - \\sum 1/C_i$ : on retranche les inverses." : "Tu as ajouté au lieu de retrancher : en parallèle, $C_n = C_{\\text{éq}} - \\sum C_i$.", erreur: "addition au lieu de soustraction" }]) },
           { type: "qcm", q: serie ? "L’intérêt d’un montage en série est d’obtenir…" : "L’intérêt d’un montage en parallèle est d’obtenir…", options: h.melange([
             { t: serie ? "une capacité plus petite que chacune" : "une capacité plus grande que chacune", ok: true },
             { t: serie ? "une capacité plus grande que chacune" : "une capacité plus petite que chacune", fb: serie ? "Tu as pris le montage en parallèle. En série, $1/C_{\\text{éq}}$ est plus grand que chaque $1/C_i$ : la capacité est plus petite." : "Tu as pris le montage en série. En parallèle, $C_{\\text{éq}} = \\sum C_i$ est plus grande que chaque capacité.", erreur: "formules échangées" },
@@ -268,7 +284,10 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: serie ? `\\dfrac{1}{C_{\\text{éq}}} = ${Cs.map((c) => `\\dfrac{1}{${num(c, 3)}}`).join(" + ")} \\Rightarrow C_{\\text{éq}} \\approx ${num(ser, 3)}\\ \\mu\\text{F}` : `C_{\\text{éq}} = ${Cs.map((c) => num(c, 3)).join(" + ")} = ${num(par, 3)}\\ \\mu\\text{F}`, r: serie ? "En série, les inverses s’ajoutent." : "En parallèle, les capacités s’ajoutent." },
-          { t: `On retrouve $C_${n} = ${num(x, 3)}\\ \\mu\\text{F}$ en isolant l’inconnue.` },
+          ...(serie
+            ? [{ tex: `\\dfrac{1}{C_${n}} = \\dfrac{1}{${num(aff, 3)}} - ${connus.map((c) => `\\dfrac{1}{${num(c, 3)}}`).join(" - ")} \\approx ${num(rest, 3)}\\ \\mu\\text{F}^{-1}`, r: "En série, on retranche les inverses des capacités connues." },
+              { tex: `C_${n} = \\dfrac{1}{${num(rest, 3)}} \\approx ${num(x2, 3)}\\ \\mu\\text{F}`, r: "On inverse pour revenir à la capacité." }]
+            : [{ tex: `C_${n} = C_{\\text{éq}} - ${connus.length > 1 ? "\\left(" : ""}${connus.map((c) => num(c, 3)).join(" + ")}${connus.length > 1 ? "\\right)" : ""} = ${num(aff, 3)} - ${num(somme(connus), 3)} = ${num(x2, 3)}\\ \\mu\\text{F}`, r: "En parallèle, on retranche les capacités connues." }]),
         ],
       };
     },
@@ -280,7 +299,7 @@ export const EXERCICES = [
     titre: "L’équation différentielle de la charge et de la décharge",
     niveau: 2,
     capacites: CAPR("1.3.1.7", "1.3.1.2", "1.3.1.3"),
-    erreurs: ["signe perdu", "RC multiplié au lieu de divisé", "E gardé à la décharge", "i = C·u_C"],
+    erreurs: ["signe perdu", "RC multiplié au lieu de divisé", "E gardé à la décharge", "E retiré pendant la charge", "u_C = C·q", "rôles de R et 1/C échangés", "E gardé dans l’équation de u_R", "i = C·u_C"],
     gen(h) {
       const charge = h.int(0, 1) === 1, qui = h.pick(["u_C", "q", "u_R"]);
       const R = h.pick([470, 1000, 2200, 4700, 10000, 22000]), C = h.pick([1, 2.2, 4.7, 10, 22, 47, 100]), RC = R * C * 1e-6, alpha = 1 / RC, tol = { rel: 0.02 };
@@ -293,18 +312,22 @@ export const EXERCICES = [
       const fbs = { u_C: ["Tu as écrit $u_R = u_C$ ou perdu un signe : avec ce signe, la solution grandirait sans fin.", charge ? "Tu as retiré $E$ pendant la charge : le générateur est dans la maille, le second membre vaut $E$." : "Tu as gardé $E$ à la décharge : le générateur a quitté la maille, le second membre est nul.", "Tu as multiplié par $RC$ au lieu de diviser. L’homogénéité tranche : $RC\\,u_C$ n’est pas en V·s⁻¹."],
         q: ["Tu as écrit $u_C = C\\,q$. $q = C\\,u_C$ donne $u_C = q/C$.", "Tu as échangé les rôles : $u_R = R\\,i = R\\,\\mathrm{d}q/\\mathrm{d}t$ et $u_C = q/C$.", charge ? "Tu as retiré $E$ pendant la charge : le générateur est dans la maille." : "Tu as gardé $E$ à la décharge : le générateur a quitté la maille."],
         u_R: ["Tu as perdu un signe : avec ce signe, $u_R$ grandirait sans fin.", "Tu as gardé $E$ : $u_R = E - u_C$ donne un second membre nul pour $u_R$.", "Tu as multiplié par $RC$ au lieu de diviser. L’homogénéité tranche."] }[qui];
-      const opts = h.melange([{ t: `$${bonne}$`, ok: true }, ...faux.map((f, i) => ({ t: `$${f}$`, fb: fbs[i], erreur: ["signe perdu", charge ? "E gardé à la décharge" : "E gardé à la décharge", "RC multiplié au lieu de divisé"][i] }))]);
+      const etiq = { u_C: ["signe perdu", charge ? "E retiré pendant la charge" : "E gardé à la décharge", "RC multiplié au lieu de divisé"],
+        q: ["u_C = C·q", "rôles de R et 1/C échangés", charge ? "E retiré pendant la charge" : "E gardé à la décharge"],
+        u_R: ["signe perdu", "E gardé dans l’équation de u_R", "RC multiplié au lieu de divisé"] }[qui];
+      const opts = h.melange([{ t: `$${bonne}$`, ok: true }, ...faux.map((f, i) => ({ t: `$${f}$`, fb: fbs[i], erreur: etiq[i] }))]);
       return {
-        enonce: `<p>Un condensateur ${charge ? "initialement déchargé" : "chargé sous la tension $E$"} est ${charge ? "branché" : "relié, à $t = 0$,"} ${charge ? "à un générateur idéal de tension $E$ par l’intermédiaire d’un conducteur ohmique $R$" : "à un conducteur ohmique $R$ seul, le générateur ayant quitté la maille"}. Les flèches sont en convention récepteur et $i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t}$ avec $q = C\\,u_C$.</p><p>$R = ${num(R, 3)}\\ \\Omega$ et $C = ${num(C, 3)}\\ \\mu\\text{F}$.</p>`,
+        enonce: `<p>Un condensateur ${charge ? "initialement déchargé" : "chargé sous la tension $E$"} est ${charge ? "branché" : "relié, à $t = 0$,"} ${charge ? "à un générateur idéal de tension $E$ par l’intermédiaire d’un conducteur ohmique $R$" : "à un conducteur ohmique $R$ seul, le générateur ayant quitté la maille"}. Les flèches sont en convention récepteur : le courant $i$ entre par l’armature A, dont la charge est $q$, et $i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t}$ avec $q = C\\,u_C$.</p><p>$R = ${rTex(R)}$ et $C = ${num(C, 3)}\\ \\mu\\text{F}$.</p>`,
         questions: [
           { type: "qcm", q: `Quelle est l’équation différentielle vérifiée par ${nom} ${charge ? "pendant la charge" : "pendant la décharge"} ?`, options: opts },
-          { type: "nombre", q: `Sous la forme normalisée, le coefficient de $u_C$ dans $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + \\alpha\\,u_C = ${rhsN}$ est $\\alpha = \\dfrac{1}{RC}$. Calcule $\\alpha$, en s⁻¹.`, reponse: alpha, tol, unite: "s⁻¹", indice: "$RC$ est une durée : $R$ en ohms, $C$ en farads. $\\alpha$ est son inverse.",
+          { type: "nombre", q: `On note $\\alpha = \\dfrac{1}{RC}$ l’inverse de la constante de temps. Calcule $\\alpha$, en s⁻¹.`, reponse: alpha, tol, unite: "s⁻¹", indice: "$RC$ est une durée : $R$ en ohms, $C$ en farads. $\\alpha$ est son inverse.",
             pieges: pieges(alpha, tol, [{ v: RC, fb: "Tu as donné $RC$ au lieu de $1/(RC)$ : $\\alpha$ est l’inverse de la constante de temps.", erreur: "RC multiplié au lieu de divisé" }, { v: 1 / (R * C), fb: "Tu as laissé $C$ en µF. Convertis : $C$ en farads, puis $\\alpha = 1/(RC)$.", erreur: "préfixe non converti" }]) },
         ],
         correction: [
           { tex: `u_R + u_C = ${charge ? "E" : "0"} \\quad ; \\quad u_R = R\\,i = RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}`, r: charge ? "La maille avec le générateur, puis la loi d’Ohm et $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$." : "La maille sans le générateur, puis la loi d’Ohm et $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$." },
           { tex: bonne, r: `L’équation pour ${nom}.` },
-          { tex: `\\alpha = \\dfrac{1}{RC} = \\dfrac{1}{${num(R, 3)} \\times ${num(C * 1e-6, 3)}} \\approx ${num(alpha, 3)}\\ \\text{s}^{-1}`, r: "L’inverse de la constante de temps." },
+          { tex: `\\alpha = \\dfrac{1}{RC} = \\dfrac{1}{${milliers(R)} \\times ${num(C * 1e-6, 3)}}`, r: "$R$ en ohms, $C$ en farads." },
+          { tex: `\\alpha \\approx ${num(alpha, 3)}\\ \\text{s}^{-1}`, r: "L’inverse de la constante de temps." },
         ],
       };
     },
@@ -333,12 +356,13 @@ export const EXERCICES = [
       else qs.push({ type: "nombre", q: "Calcule la constante de temps $\\tau$, en s.", reponse: tau, tol, unite: "s", indice: "La substitution dans l’équation donne $\\tau = RC$.",
         pieges: pieges(tau, tol, [{ v: T.R / (T.C * 1e-6), fb: "Tu as divisé $R$ par $C$. $\\tau = RC$ : le produit.", erreur: "τ = R/C" }, { v: T.R * T.C, fb: "Tu as laissé $C$ en µF. Convertis $C$ en farads : $\\tau = RC$ sort en secondes.", erreur: "préfixe non converti" }, { v: 1 / tau, fb: "Tu as donné $1/\\tau$. La constante de temps est $\\tau = RC$ elle-même.", erreur: "α = RC" }]) });
       return {
-        enonce: `<p>On étudie ${enonceForme}. $E = ${num(T.E, 2)}\\ \\text{V}$, $R = ${num(T.R, 3)}\\ \\Omega$ et $C = ${num(T.C, 3)}\\ \\mu\\text{F}$.</p>`,
+        enonce: `<p>On étudie ${enonceForme}. $E = ${num(T.E, 2)}\\ \\text{V}$, $R = ${rTex(T.R)}$ et $C = ${num(T.C, 3)}\\ \\mu\\text{F}$.</p>`,
         questions: qs,
         correction: [
           { t: T.forme === 0 ? "L’équation $R\\,\\dfrac{\\mathrm{d}q}{\\mathrm{d}t} + \\dfrac{q}{C} = E$ donne $A = C\\,E$ et $\\alpha = \\dfrac{1}{RC}$." : "La substitution dans l’équation impose $\\tau = RC$ ; la condition initiale impose l’amplitude." },
           { tex: T.forme === 0 ? `A = C\\,E = ${num(T.C, 3)} \\times ${num(T.E, 2)} = ${num(Q, 3)}\\ \\mu\\text{C}` : `${T.forme === 1 ? "A" : "U_0"} = E = ${num(T.E, 2)}\\ \\text{V}`, r: "L’amplitude." },
-          { tex: T.forme === 0 ? `\\alpha = \\dfrac{1}{RC} \\approx ${num(alpha, 3)}\\ \\text{s}^{-1}` : `\\tau = RC \\approx ${num(tau, 3)}\\ \\text{s}`, r: "La constante de temps, ou son inverse." },
+          { tex: T.forme === 0 ? `\\alpha = \\dfrac{1}{RC} = \\dfrac{1}{${milliers(T.R)} \\times ${num(T.C * 1e-6, 3)}}` : `\\tau = RC = ${milliers(T.R)} \\times ${num(T.C * 1e-6, 3)}`, r: "$R$ en ohms, $C$ en farads." },
+          { tex: T.forme === 0 ? `\\alpha \\approx ${num(alpha, 3)}\\ \\text{s}^{-1}` : `\\tau \\approx ${num(tau, 3)}\\ \\text{s}`, r: "La constante de temps, ou son inverse." },
         ],
       };
     },
@@ -349,8 +373,8 @@ export const EXERCICES = [
     id: "rc-expressions",
     titre: "L’intensité, la charge et la tension de R : expressions et valeurs",
     niveau: 2,
-    capacites: CAPR("1.3.1.8", "1.3.1.10"),
-    erreurs: ["i part de zéro", "C oublié", "u_C(0) = E", "signe de i à la décharge"],
+    capacites: CAPR("1.3.1.10", "1.3.1.8"),
+    erreurs: ["i part de zéro", "C oublié", "u_C(0) = E", "signe de i à la décharge", "u_R confondue avec u_C"],
     gen(h) {
       const charge = h.int(0, 1) === 1, E = h.pick([5, 6, 9, 12]), R = h.pick([1000, 2200, 4700, 10000]), C = h.pick([10, 22, 47, 100, 220]);
       const tau = R * C * 1e-6, k = h.pick([0, 1, 2]), t = k * tau, k2 = h.pick([1, 2, 3]), t2 = k2 * tau;
@@ -358,24 +382,25 @@ export const EXERCICES = [
       const uRv = (charge ? 1 : -1) * E * Math.exp(-t2 / tau), tolU = { rel: 0.02 };
       const qv = charge ? C * E * (1 - Math.exp(-t2 / tau)) : C * E * Math.exp(-t2 / tau), tolQ = { rel: 0.02 };
       const forme = charge ? `u_C(t) = E\\left(1 - e^{-t/RC}\\right)` : `u_C(t) = E\\,e^{-t/RC}`;
-      const ti = k === 0 ? "t = 0" : `t = ${k}\\tau`;
+      const ti = k === 0 ? "t = 0" : `t = ${nt(k)}`;
       const dudt = (charge ? 1 : -1) * (E / tau) * Math.exp(-t / tau);                      // du_C/dt, en V/s : C oublié
       const iFauxMonte = charge ? (E / R) * (1 - Math.exp(-t / tau)) * 1e3 : null;           // i comme u_C (B-2)
       return {
-        enonce: `<p>Un condensateur ${charge ? "initialement déchargé est chargé" : "chargé sous la tension $E$ est déchargé"} à travers un conducteur ohmique. ${charge ? "La solution est" : "La solution est"} $${forme}$, avec $E = ${num(E, 2)}\\ \\text{V}$, $R = ${num(R, 3)}\\ \\Omega$ et $C = ${num(C, 3)}\\ \\mu\\text{F}$, donc $\\tau = RC = ${num(tau * 1e3, 3)}\\ \\text{ms}$. Les flèches sont en convention récepteur.</p>`,
+        enonce: `<p>Un condensateur ${charge ? "initialement déchargé est chargé" : "chargé sous la tension $E$ est déchargé"} à travers un conducteur ohmique. ${charge ? "La solution est" : "La solution est"} $${forme}$, avec $E = ${num(E, 2)}\\ \\text{V}$, $R = ${rTex(R)}$ et $C = ${num(C, 3)}\\ \\mu\\text{F}$, donc $\\tau = RC = ${tTex(tau)}$. Les flèches sont en convention récepteur.</p>`,
         questions: [
           { type: "nombre", q: `Calcule l’intensité $i$ à $${ti}$, en mA (avec son signe).`, reponse: iv, tol: tolI, unite: "mA", indice: "$i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$ : on dérive $u_C$, puis on multiplie par $C$.",
             pieges: pieges(iv, tolI, [{ v: dudt, fb: "Tu as oublié $C$ : la dérivée de $u_C$ est en V·s⁻¹. Multiplie par $C$ pour obtenir $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$.", erreur: "C oublié" }, ...(iFauxMonte !== null ? [{ v: iFauxMonte, fb: "Tu as fait monter le courant comme $u_C$. $i$ part de $E/R$ à $t = 0$ et décroît.", erreur: "i part de zéro" }] : [{ v: Math.abs(iv), fb: "Tu as perdu le signe. À la décharge, $u_C$ décroît : $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$ est négatif.", erreur: "signe de i à la décharge" }])]) },
-          { type: "nombre", q: `Calcule la tension $u_R$ à $t = ${k2}\\tau$, en V.`, reponse: uRv, tol: tolU, unite: "V", indice: charge ? "$u_R = E - u_C$ : ce qui reste à charger." : "$u_R = R\\,i$, et $u_R + u_C = 0$ : $u_R$ est l’opposée de $u_C$ à la décharge.",
-            pieges: pieges(uRv, tolU, [{ v: charge ? E * (1 - Math.exp(-t2 / tau)) : E * Math.exp(-t2 / tau), fb: charge ? "Tu as donné $u_C$ au lieu de $u_R = E - u_C$." : "Tu as donné $u_C$ ; à la décharge, $u_R = -u_C$ est négative.", erreur: charge ? "u_C(0) = E" : "signe de i à la décharge" }]) },
-          { type: "nombre", q: `Calcule la charge $q$ de l’armature A à $t = ${k2}\\tau$, en µC.`, reponse: qv, tol: tolQ, unite: "µC", indice: "$q = C\\,u_C$, avec $C$ en farads : en µF et en V, $q$ sort en µC.",
+          { type: "nombre", q: `Calcule la tension $u_R$ à $t = ${nt(k2)}$, en V.`, reponse: uRv, tol: tolU, unite: "V", indice: charge ? "$u_R = E - u_C$ : ce qui reste à charger." : "$u_R = R\\,i$, et $u_R + u_C = 0$ : $u_R$ est l’opposée de $u_C$ à la décharge.",
+            pieges: pieges(uRv, tolU, [{ v: charge ? E * (1 - Math.exp(-t2 / tau)) : E * Math.exp(-t2 / tau), fb: charge ? "Tu as donné $u_C$ au lieu de $u_R = E - u_C$." : "Tu as donné $u_C$ ; à la décharge, $u_R = -u_C$ est négative.", erreur: "u_R confondue avec u_C" }]) },
+          { type: "nombre", q: `Calcule la charge $q$ de l’armature A à $t = ${nt(k2)}$, en µC.`, reponse: qv, tol: tolQ, unite: "µC", indice: "$q = C\\,u_C$, avec $C$ en farads : en µF et en V, $q$ sort en µC.",
             pieges: pieges(qv, tolQ, [{ v: C * E * (charge ? Math.exp(-t2 / tau) : (1 - Math.exp(-t2 / tau))), fb: charge ? "Tu as pris la décroissance pour la charge. $q = C\\,u_C$ monte pendant la charge." : "Tu as pris la montée pour la décharge. $q = C\\,u_C$ décroît pendant la décharge.", erreur: "u_C(0) = E" }, { v: E * (charge ? 1 - Math.exp(-t2 / tau) : Math.exp(-t2 / tau)), fb: "Tu as donné $u_C$ : $q = C\\,u_C$, il reste à multiplier par $C$.", erreur: "C oublié" }]) },
         ],
         correction: [
           { tex: `i(t) = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = ${charge ? "" : "-"}\\dfrac{E}{R}\\,e^{-t/RC}`, r: charge ? "Le courant part de $E/R$ et décroît." : "Le courant est négatif : il circule à l’inverse de sa flèche." },
           { tex: `i(${ti}) = ${num(iv, 3)}\\ \\text{mA}`, r: "Valeur numérique, avec le signe." },
-          { tex: `u_R(t) = ${charge ? "" : "-"}E\\,e^{-t/RC} \\;\\Rightarrow\\; u_R(${k2}\\tau) = ${num(uRv, 3)}\\ \\text{V}`, r: charge ? "Ce qui reste à charger." : "L’opposée de $u_C$ : $u_R = R\\,i$ est négative." },
-          { tex: `q(t) = C\\,u_C(t) \\;\\Rightarrow\\; q(${k2}\\tau) = ${num(qv, 3)}\\ \\mu\\text{C}`, r: "$q = C\\,u_C$." },
+          { tex: `u_R(t) = ${charge ? "" : "-"}E\\,e^{-t/RC}`, r: charge ? "Ce qui reste à charger." : "L’opposée de $u_C$ : $u_R = R\\,i$ est négative." },
+          { tex: `u_R(${nt(k2)}) = ${num(uRv, 3)}\\ \\text{V}`, r: "Valeur numérique, avec le signe." },
+          { tex: `q(t) = C\\,u_C(t) \\;\\Rightarrow\\; q(${nt(k2)}) = ${num(qv, 3)}\\ \\mu\\text{C}`, r: "$q = C\\,u_C$." },
         ],
       };
     },
@@ -386,7 +411,7 @@ export const EXERCICES = [
     id: "rc-lecture-tau",
     titre: "Lire la constante de temps sur une courbe",
     niveau: 3,
-    capacites: CAPR("1.3.1.9", "1.3.1.11", "1.3.1.13"),
+    capacites: CAPR("1.3.1.11", "1.3.1.9", "1.3.1.13"),
     erreurs: ["63 % lu sur une descente", "37 % lu sur une montée", "lecture à la moitié", "préfixe ms"],
     gen(h) {
       const mode = h.pick(["monte", "descend"]), grandeur = mode === "monte" ? "uC" : h.pick(["uC", "uR", "i"]);
@@ -399,7 +424,7 @@ export const EXERCICES = [
       const amp = grandeur === "i" ? (T.E / T.R) * 1e3 : T.E, yl = { uC: "u_C (V)", uR: "u_R (V)", i: "i (mA)" }[grandeur];
       const figure = figureCourbe({ E: amp, tau: tauU, mode, tangente: T.tang, uT: un, uY: yl, tmax: tmaxU });
       return {
-        enonce: `<p>La figure donne ${nom} pour un circuit RC où $E = ${num(T.E, 2)}\\ \\text{V}$${T.tang ? " ; la tangente à l’origine est tracée en pointillés" : ""}. On donne $R = ${num(T.R, 3)}\\ \\Omega$.</p>`,
+        enonce: `<p>La figure donne ${nom} pour un circuit RC où $E = ${num(T.E, 2)}\\ \\text{V}$${T.tang ? " ; la tangente à l’origine est tracée en pointillés" : ""}. On donne $R = ${rTex(T.R)}$.</p>`,
         figure,
         questions: [
           { type: "nombre", q: `Détermine graphiquement la constante de temps $\\tau$, en ${un}.`, reponse: tauU, tol: tolT, unite: un, indice: mode === "monte" ? `Lis ${lecture63}${T.tang ? ", ou l’abscisse où la tangente coupe la droite $u = E$" : ""}.` : `Lis ${lecture63}${T.tang ? ", ou l’abscisse où la tangente coupe l’axe des temps" : ""}.`,
@@ -410,7 +435,7 @@ export const EXERCICES = [
         correction: [
           { t: `Sur une courbe ${mode === "monte" ? "qui monte" : "qui descend"}, on lit $\\tau$ ${lecture63}.` },
           { tex: `\\tau \\approx ${num(tauU, 3)}\\ \\text{${un}}`, r: "La lecture." },
-          { tex: `C = \\dfrac{\\tau}{R} = \\dfrac{${num(tau, 3)}}{${num(T.R, 3)}} = ${num(Cm, 3)}\\ \\mu\\text{F}`, r: "$\\tau = RC$, avec $\\tau$ en secondes." },
+          { tex: `C = \\dfrac{\\tau}{R} = \\dfrac{${num(tau, 3)}}{${milliers(T.R)}} = ${num(Cm, 3)}\\ \\mu\\text{F}`, r: "$\\tau = RC$, avec $\\tau$ en secondes et $R$ en ohms." },
         ],
       };
     },
@@ -429,11 +454,11 @@ export const EXERCICES = [
       const T = tire(() => { const E = h.pick([5, 6, 9, 12, 15]), a0 = h.pick([250, 500, 1000, 2000]), R = h.pick([500, 1000, 2000, 5000]); return { E, a0, R, C: (E / (a0 * R)) * 1e6 }; }, (t) => { const tau = t.E / t.a0; return !prox(t.E, tau * 1e3, 0.05) && !prox(t.E, tau, 0.05) && !prox(t.E, tau * 1e6, 0.05); });
       const tau = T.R * T.C * 1e-6, a = T.a0, tol = { rel: 0.03 };
       const ymax = a;
-      const fig = ((e, y) => { const L = 80, R = 590, T0 = 26, B = 262; const X = (v) => L + ((R - L) * v) / e, Y = (v) => B - ((B - T0) * v) / y; let g = `<line x1="${L}" x2="${R + 8}" y1="${B}" y2="${B}" stroke="${encre}" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T0 - 8}" y2="${B}" stroke="${encre}" stroke-width="1.5"/>`; [0, e / 2, e].forEach((v) => { g += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${B}" y2="${B + 5}" stroke="${encre}"/><text x="${f1(X(v))}" y="${B + 22}" text-anchor="middle" font-size="14" fill="${gris}">${lbl(v)}</text>`; }); [0, y / 2, y].forEach((v) => { g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 5)}" text-anchor="end" font-size="14" fill="${gris}">${lbl(v)}</text>`; }); g += `<line x1="${f1(X(0))}" y1="${f1(Y(y))}" x2="${f1(X(e))}" y2="${f1(Y(0))}" stroke="${encre}" stroke-width="2.5"/><text x="${R + 8}" y="${B + 46}" text-anchor="end" font-size="14" fill="${encre}">${et("u_C (V)")}</text><text x="${L + 8}" y="${T0 - 10}" font-size="14" fill="${encre}">${et("du_C/dt (V/s)")}</text>`; return `<svg viewBox="0 0 640 ${B + 56}" role="img" aria-label="Une droite décroissante : du_C/dt en fonction de u_C">${g}</svg>`; })(T.E, ymax);
+      const fig = ((e, y) => { const L = 80, R = 590, T0 = 26, B = 262; const X = (v) => L + ((R - L) * v) / e, Y = (v) => B - ((B - T0) * v) / y; let g = `<line x1="${L}" x2="${R + 8}" y1="${B}" y2="${B}" stroke="${encre}" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T0 - 8}" y2="${B}" stroke="${encre}" stroke-width="1.5"/>`; [0, e / 2, e].forEach((v) => { g += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${B}" y2="${B + 5}" stroke="${encre}"/><text x="${f1(X(v))}" y="${B + 26}" text-anchor="middle" font-size="20" fill="${gris}">${lbl(v)}</text>`; }); [0, y / 2, y].forEach((v) => { g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 7)}" text-anchor="end" font-size="20" fill="${gris}">${lbl(v)}</text>`; }); g += `<line x1="${f1(X(0))}" y1="${f1(Y(y))}" x2="${f1(X(e))}" y2="${f1(Y(0))}" stroke="${encre}" stroke-width="2.5"/><text x="${R + 8}" y="${B + 52}" text-anchor="end" font-size="20" fill="${encre}">${et("u_C (V)")}</text><text x="${L + 8}" y="${T0 - 10}" font-size="20" fill="${encre}">${et("du_C/dt (V/s)")}</text>`; return `<svg viewBox="0 0 640 ${B + 62}" role="img" aria-label="Une droite décroissante : du_C/dt en fonction de u_C">${g}</svg>`; })(T.E, ymax);
       const pente = a / T.E;                                  // 1/(RC)
       const C_ = T.C, CfauxOrd = 1 / (a * T.R) * 1e6, CfauxPente = (pente / T.R) * 1e6;
       return {
-        enonce: `<p>On charge un condensateur, initialement déchargé, avec un générateur idéal de tension $E$ à travers un conducteur ohmique de résistance $R = ${num(T.R, 3)}\\ \\Omega$. L’équation est $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = -\\dfrac{1}{RC}\\,u_C + \\dfrac{E}{RC}$. On trace $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$ en fonction de $u_C$ : c’est la droite de la figure.</p>`,
+        enonce: `<p>On charge un condensateur, initialement déchargé, avec un générateur idéal de tension $E$ à travers un conducteur ohmique de résistance $R = ${rTex(T.R)}$. L’équation est $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = -\\dfrac{1}{RC}\\,u_C + \\dfrac{E}{RC}$. On trace $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$ en fonction de $u_C$ : c’est la droite de la figure.</p>`,
         figure: fig,
         questions: [
           { type: "nombre", q: "Lis la valeur de $E$ sur la figure, en V.", reponse: T.E, tol: { rel: 0.02 }, unite: "V", indice: "$\\mathrm{d}u_C/\\mathrm{d}t$ s’annule quand $u_C = E$ : la droite coupe l’axe des abscisses en $E$.", pieges: [] },
@@ -442,7 +467,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `u_C = 0 : \\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = \\dfrac{E}{RC} = ${num(a, 4)}\\ \\text{V·s}^{-1}`, r: "L’ordonnée à l’origine." },
-          { tex: `RC = \\dfrac{E}{${num(a, 4)}} = ${num(tau, 3)}\\ \\text{s} \\;\\Rightarrow\\; C = \\dfrac{RC}{R} = ${num(C_, 3)}\\ \\mu\\text{F}`, r: "$E$ est lue à l’intersection avec l’axe des abscisses." },
+          { tex: `RC = \\dfrac{E}{${num(a, 3)}} = \\dfrac{${num(T.E, 2)}}{${num(a, 3)}} = ${num(tau, 3)}\\ \\text{s}`, r: "$E$ est lue à l’intersection avec l’axe des abscisses." },
+          { tex: `C = \\dfrac{RC}{R} = \\dfrac{${num(tau, 3)}}{${milliers(T.R)}} = ${num(C_, 3)}\\ \\mu\\text{F}`, r: "$R$ en ohms : $C$ sort en farads, puis en µF." },
         ],
       };
     },
@@ -451,31 +477,31 @@ export const EXERCICES = [
   /* 10 : les régimes et les pourcentages */
   {
     id: "rc-regimes",
-    titre: "Régime transitoire, régime permanent, 63 % et 37 %",
+    titre: "Régime transitoire et régime permanent",
     niveau: 1,
     capacites: CAPR("1.3.1.13"),
-    erreurs: ["τ = fin de la charge", "63 % et 37 % échangés", "régime permanent avec i ≠ 0"],
+    erreurs: ["τ = fin de la charge", "100 % atteint", "0 % atteint", "63 % et 37 % échangés", "régime permanent avec i ≠ 0"],
     gen(h) {
       const T = tire(() => ({ R: h.pick([1000, 2200, 4700, 10000]), C: h.pick([10, 22, 47, 100, 220]), n: h.pick([1, 2, 3, 5]), charge: h.int(0, 1) === 1 }), (t) => true);
-      const tau = T.R * T.C * 1e-6, [tv, tu] = tSI(tau), part = (T.charge ? chargePart(T.n) : dechPart(T.n)) * 100, tolP = { rel: 0.02 };
+      const tau = T.R * T.C * 1e-6, [tv, tu] = tSI(tau), part = (T.charge ? chargePart(T.n) : dechPart(T.n)) * 100, tolP = { abs: 0.5 };   // en points de pourcentage : « 0,7 % » à 5τ en décharge est juste, « 100 % » à 5τ en charge ne l'est pas
       const tU = tu.startsWith("\\") ? "µs" : tu;
-      const dur = 5 * tv, tolD = { rel: 0.02 };
+      const tvA = sig(tv, 3), dur = 5 * tvA, tolD = { rel: 0.02 };      // 5τ calculé sur le τ affiché
       const autre = (T.charge ? dechPart(T.n) : chargePart(T.n)) * 100;
       return {
         enonce: `<p>Un condensateur est ${T.charge ? "chargé, depuis l’état déchargé" : "déchargé, depuis l’état chargé sous $E$"}, à travers un conducteur ohmique. La constante de temps vaut $\\tau = ${num(tv, 3)}\\ ${uTex(tU)}$.</p>`,
         questions: [
           { type: "nombre", q: `À $t = ${T.n === 1 ? "" : T.n}\\tau$, quelle part de $E$ la tension $u_C$ ${T.charge ? "a-t-elle atteinte" : "a-t-elle conservée"} ? Donne un pourcentage.`, reponse: part, tol: tolP, unite: "%", indice: T.charge ? "$u_C = E\\left(1 - e^{-t/\\tau}\\right)$ : calcule $1 - e^{-n}$." : "$u_C = E\\,e^{-t/\\tau}$ : calcule $e^{-n}$.",
-            pieges: pieges(part, tolP, [{ v: autre, fb: T.charge ? "Tu as pris la part qui reste (la décroissance). À la charge, $u_C = E(1 - e^{-t/\\tau})$ monte vers $E$." : "Tu as pris la part atteinte (la montée). À la décharge, $u_C = E\\,e^{-t/\\tau}$ : il reste $e^{-n}$.", erreur: "63 % et 37 % échangés" }, { v: 100, fb: "Tu as cru que la charge est finie à $\\tau$ : à $n\\tau$, la part n’est pas 100 %.", erreur: "τ = fin de la charge" }]) },
+            pieges: pieges(part, tolP, [{ v: autre, fb: T.charge ? "Tu as pris la part qui reste (la décroissance). À la charge, $u_C = E(1 - e^{-t/\\tau})$ monte vers $E$." : "Tu as pris la part atteinte (la montée). À la décharge, $u_C = E\\,e^{-t/\\tau}$ : il reste $e^{-n}$.", erreur: "63 % et 37 % échangés" }, ...(T.charge ? [{ v: 100, fb: T.n === 5 ? `Tu as cru la charge terminée à $5\\tau$ : la tension n’en est qu’à ${num(part, 3)} % de $E$. Elle n’atteint $E$ que très longtemps après.` : `Tu as cru la charge terminée : à $${nt(T.n)}$, la tension n’est qu’à ${num(part, 3)} % de $E$.`, erreur: "100 % atteint" }] : T.n === 5 ? [{ v: 0, fb: `Tu as cru la décharge terminée à $5\\tau$ : il reste ${num(part, 3)} % de $E$. La tension n’est nulle que très longtemps après.`, erreur: "0 % atteint" }] : [])], 1) },
           { type: "nombre", q: `Quelle est la durée du régime transitoire (environ $5\\tau$), en ${tU} ?`, reponse: dur, tol: tolD, unite: tU, indice: "Au bout de $5\\tau$, la charge est faite à plus de 99 %.",
-            pieges: pieges(dur, tolD, [{ v: tv, fb: "Tu as pris $\\tau$ pour la durée du régime transitoire. À $\\tau$, 63 % seulement sont atteints : il faut environ $5\\tau$.", erreur: "τ = fin de la charge" }, { v: 2 * tv, fb: "À $2\\tau$, 86 % seulement sont atteints : il faut environ $5\\tau$.", erreur: "2τ pris pour la durée du régime transitoire" }]) },
+            pieges: pieges(dur, tolD, [{ v: tvA, fb: "Tu as pris $\\tau$ pour la durée du régime transitoire. À $\\tau$, 63 % seulement sont atteints : il faut environ $5\\tau$.", erreur: "τ = fin de la charge" }, { v: 2 * tvA, fb: "À $2\\tau$, 86 % seulement sont atteints : il faut environ $5\\tau$.", erreur: "2τ pris pour la durée du régime transitoire" }]) },
           { type: "qcm", q: "Longtemps après la fermeture, en régime permanent, l’intensité du courant…", options: h.melange([
             { t: "est nulle, et $u_C = E$ à la charge", ok: true },
             { t: "vaut $E/R$ : le condensateur chargé laisse passer le courant", fb: "Tu as cru qu’un condensateur chargé conduit. En régime permanent, $u_R = 0$, donc $i = 0$.", erreur: "régime permanent avec i ≠ 0" },
             { t: "est négative : $u_C$ dépasse $E$", fb: "La courbe approche $E$ sans le dépasser : $u_R$ reste positive, puis tend vers 0.", erreur: "u_C dépasse E" }]) },
         ],
         correction: [
-          { tex: `${T.charge ? "\\dfrac{u_C}{E} = 1 - e^{-" + T.n + "}" : "\\dfrac{u_C}{E} = e^{-" + T.n + "}"} \\approx ${num(part / 100, 3)}`, r: T.charge ? "La part atteinte à la charge." : "La part qui reste à la décharge." },
-          { tex: `5\\tau = 5 \\times ${num(tv, 3)} = ${num(dur, 3)}\\ ${uTex(tU)}`, r: "La durée du régime transitoire." },
+          { tex: `${T.charge ? "\\dfrac{u_C}{E} = 1 - e^{-" + T.n + "}" : "\\dfrac{u_C}{E} = e^{-" + T.n + "}"} \\approx ${num(part, 3)}\\ \\%`, r: T.charge ? "La part atteinte à la charge." : "La part qui reste à la décharge." },
+          { tex: `5\\tau = 5 \\times ${num(tvA, 3)} = ${num(dur, 3)}\\ ${uTex(tU)}`, r: "La durée du régime transitoire." },
         ],
       };
     },
@@ -487,7 +513,7 @@ export const EXERCICES = [
     titre: "L’influence de R, de C et de E sur la charge",
     niveau: 2,
     capacites: CAPR("1.3.1.16", "1.3.1.13"),
-    erreurs: ["R seul règle la vitesse", "E change τ", "un R plus grand charge plus vite"],
+    erreurs: ["E change τ", "produit RC non comparé", "un R plus grand charge plus vite", "τ = R/C", "préfixe non converti"],
     gen(h) {
       const modeE = h.int(0, 2) === 0;     // une fois sur trois : l'amplitude E varie, τ ne change pas
       const paire = h.int(0, 2) === 0;      // une fois sur trois : une paire de même produit RC
@@ -508,33 +534,32 @@ export const EXERCICES = [
       if (T.mode === "E") {
         const Es = T.Es, k = h.int(0, 2), tau = T.R * T.C * 1e-6;
         return {
-          enonce: `<p>On charge trois fois le même condensateur de capacité $C = ${num(T.C, 3)}\\ \\mu\\text{F}$ à travers le même conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$, sous trois tensions $E$ différentes : ${Es.map((E, j) => `courbe ${j + 1} : $E_${j + 1} = ${E}\\ \\text{V}$`).join(" ; ")}.</p>`,
+          enonce: `<p>On charge trois fois le même condensateur de capacité $C = ${num(T.C, 3)}\\ \\mu\\text{F}$ à travers le même conducteur ohmique $R = ${rTex(T.R)}$, sous trois tensions $E$ différentes : ${Es.map((E, j) => `courbe ${j + 1} : $E_${j + 1} = ${E}\\ \\text{V}$`).join(" ; ")}.</p>`,
           questions: [
-            { type: "qcm", q: "Les trois courbes $u_C(t)$ ont-elles la même constante de temps $\\tau$ ?", options: h.melange([
-              { t: `oui : $\\tau = RC = ${num(tau * 1e3, 3)}\\ \\text{ms}$ ne dépend pas de $E$`, ok: true },
-              { t: "non : plus $E$ est grand, plus $\\tau$ est grand", fb: "Tu as cru que $E$ change $\\tau$. $\\tau = RC$ ne contient pas $E$ : seule la hauteur de l’asymptote change.", erreur: "E change τ" },
-              { t: "non : plus $E$ est grand, plus la charge va vite", fb: "Tu as cru qu’une tension plus grande charge plus vite. La courbe monte plus haut dans le même temps : $\\tau$ ne change pas.", erreur: "E change τ" }]) },
+            { type: "qcm", q: "Que dire de la constante de temps $\\tau$ des trois courbes $u_C(t)$ ?", options: h.melange([
+              { t: "elle est la même pour les trois courbes", ok: true },
+              { t: "elle est plus grande pour la plus grande valeur de $E$", fb: `Tu as cru que $E$ change $\\tau$. $\\tau = RC = ${num(tau * 1e3, 3)}\\ \\text{ms}$ ne contient pas $E$ : seule la hauteur de l’asymptote change.`, erreur: "E change τ" },
+              { t: "elle est plus petite pour la plus grande valeur de $E$", fb: "Tu as cru qu’une tension plus grande charge plus vite. La courbe monte plus haut dans le même temps : $\\tau$ ne change pas.", erreur: "E change τ" }]) },
             { type: "nombre", q: `Quelle est la valeur de $u_C$ à $t = \\tau$ pour la courbe ${k + 1}, en V ?`, reponse: Es[k] * P63, tol: { rel: 0.02 }, unite: "V", indice: "À $t = \\tau$, la tension a atteint 63 % de sa valeur finale $E$.",
               pieges: pieges(Es[k] * P63, { rel: 0.02 }, [{ v: Es[k], fb: "Tu as pris $\\tau$ pour la fin de la charge. À $t = \\tau$, 63 % seulement sont atteints.", erreur: "τ = fin de la charge" }, { v: Es[k] * P37, fb: "Tu as pris 37 % : c’est le repère d’une courbe qui descend. À la charge, on lit 63 %.", erreur: "37 % lu sur une montée" }]) },
           ],
-          correction: [{ t: `$\\tau = RC = ${num(tau * 1e3, 3)}\\ \\text{ms}$ est le même pour les trois courbes : $E$ ne change que la hauteur de l’asymptote.` }, { tex: `u_C(\\tau) = 0{,}63\\,E_${k + 1} = ${num(Es[k] * P63, 3)}\\ \\text{V}`, r: "63 % de la valeur finale." }],
+          correction: [{ t: `$\\tau = RC = ${num(tau * 1e3, 3)}\\ \\text{ms}$ est le même pour les trois courbes : $E$ ne change que la hauteur de l’asymptote.` }, { tex: `u_C(\\tau) = \\left(1 - e^{-1}\\right) E_${k + 1} \\approx ${num(Es[k] * P63, 3)}\\ \\text{V}`, r: "63 % de la valeur finale." }],
         };
       }
       const taus = T.cs.map(([r, c]) => r * c * 1e-6), noms = ["1", "2", "3"];
       const lent = taus.indexOf(Math.max(...taus)), vite = taus.indexOf(Math.min(...taus));
-      const desc = T.cs.map(([r, c], j) => `couple ${j + 1} : $R = ${num(r, 3)}\\ \\Omega$, $C = ${num(c, 3)}\\ \\mu\\text{F}$`).join(" ; ");
+      const desc = T.cs.map(([r, c], j) => `couple ${j + 1} : $R = ${rTex(r)}$, $C = ${num(c, 3)}\\ \\mu\\text{F}$`).join(" ; ");
       const qs = [];
       if (T.paire) {
         const pair = [0, 1, 2].flatMap((i) => [0, 1, 2].filter((j) => j > i && !(Math.abs(taus[i] - taus[j]) / Math.max(taus[i], taus[j]) > 0.2)).map((j) => [i + 1, j + 1]))[0];
-        qs.push({ type: "qcm", q: `Les couples ${pair[0]} et ${pair[1]} donnent-ils la même courbe $u_C(t)$ ?`, options: h.melange([
-          { t: "oui : le produit $RC$ est le même", ok: true },
-          { t: "non : $R$ n’est pas le même, donc la vitesse change", fb: "Tu as retenu $R$ seul. Un $R$ plus grand freine, mais un $C$ plus petit se remplit plus vite : seul le produit $RC$ compte.", erreur: "R seul règle la vitesse" },
-          { t: "non : $C$ n’est pas le même, donc la vitesse change", fb: "Tu as retenu $C$ seul. Un $C$ plus grand se remplit plus lentement, mais un $R$ plus petit accélère : seul le produit $RC$ compte.", erreur: "R seul règle la vitesse" }]) });
+        qs.push({ type: "qcm", q: "Quels couples donnent la même courbe $u_C(t)$ ?", options: h.melange([[1, 2], [1, 3], [2, 3]].map(([i, j]) => (i === pair[0] && j === pair[1]
+          ? { t: `les couples ${i} et ${j}`, ok: true }
+          : { t: `les couples ${i} et ${j}`, fb: `Les couples ${i} et ${j} n’ont pas le même produit : $\\tau_${i} = ${num(taus[i - 1] * 1e3, 3)}\\ \\text{ms}$ et $\\tau_${j} = ${num(taus[j - 1] * 1e3, 3)}\\ \\text{ms}$. Seul le produit $RC$ fixe la courbe : un $R$ ou un $C$ qui ressemble ne suffit pas.`, erreur: "produit RC non comparé" }))) });
       } else {
-        qs.push({ type: "qcm", q: "Quelle est la courbe la plus lente à atteindre $E$ ?", options: [0, 1, 2].map((j) => j === lent ? { t: `celle du couple ${j + 1} : $RC$ le plus grand`, ok: true } : { t: `celle du couple ${j + 1}`, fb: `Le couple ${j + 1} a $\\tau = ${num(taus[j] * 1e3, 3)}\\ \\text{ms}$, plus petit que celui du couple ${lent + 1} ($${num(taus[lent] * 1e3, 3)}\\ \\text{ms}$). Un $R$ ou un $C$ plus grand ne suffit pas : on compare le produit $RC$.`, erreur: "un R plus grand charge plus vite" }) });
+        qs.push({ type: "qcm", q: "Quelle est la courbe la plus lente à atteindre $E$ ?", options: [0, 1, 2].map((j) => j === lent ? { t: `celle du couple ${j + 1}`, ok: true } : { t: `celle du couple ${j + 1}`, fb: `Le couple ${j + 1} a $\\tau = ${num(taus[j] * 1e3, 3)}\\ \\text{ms}$, plus petit que celui du couple ${lent + 1} ($${num(taus[lent] * 1e3, 3)}\\ \\text{ms}$). Un $R$ ou un $C$ plus grand ne suffit pas : on compare le produit $RC$.`, erreur: "un R plus grand charge plus vite" }) });
       }
       qs.push({ type: "nombre", q: `Quelle est la constante de temps du couple ${vite + 1}, en ms ?`, reponse: taus[vite] * 1e3, tol: { rel: 0.02 }, unite: "ms", indice: "$\\tau = RC$, avec $R$ en ohms et $C$ en farads.",
-        pieges: pieges(taus[vite] * 1e3, { rel: 0.02 }, [{ v: (T.cs[vite][0] / (T.cs[vite][1] * 1e-6)) * 1e3, fb: "Tu as divisé $R$ par $C$ : $\\tau = RC$.", erreur: "R seul règle la vitesse" }, { v: T.cs[vite][0] * T.cs[vite][1] * 1e3, fb: "Tu as laissé $C$ en µF. Convertis en farads avant de multiplier.", erreur: "R seul règle la vitesse" }]) });
+        pieges: pieges(taus[vite] * 1e3, { rel: 0.02 }, [{ v: (T.cs[vite][0] / (T.cs[vite][1] * 1e-6)) * 1e3, fb: "Tu as divisé $R$ par $C$ : $\\tau = RC$.", erreur: "τ = R/C" }, { v: T.cs[vite][0] * T.cs[vite][1] * 1e3, fb: "Tu as laissé $C$ en µF. Convertis en farads avant de multiplier.", erreur: "préfixe non converti" }]) });
       return {
         enonce: `<p>On charge un condensateur sous la même tension $E$ pour trois couples $(R, C)$ : ${desc}.</p>`,
         questions: qs,
@@ -549,7 +574,7 @@ export const EXERCICES = [
     titre: "L’énergie emmagasinée dans un condensateur",
     niveau: 2,
     capacites: CAPR("1.3.1.18"),
-    erreurs: ["½ C u (carré oublié)", "C u² (½ oublié)", "préfixe non converti", "× 2 quand u double"],
+    erreurs: ["½ C u (carré oublié)", "C u² (½ oublié)", "préfixe non converti", "× 2 quand u double", "moitié de l’énergie seulement dissipée"],
     gen(h) {
       const [cu, cm, cn] = h.pick([["\\mu\\text{F}", 1e-6, "µF"], ["\\text{nF}", 1e-9, "nF"], ["\\text{mF}", 1e-3, "mF"]]);
       const cv = h.pick([10, 22, 47, 100, 220, 470, 1000]), u = h.pick([5, 6, 9, 12, 15, 24]), C = cv * cm, tol = { rel: 0.02 };
@@ -563,7 +588,7 @@ export const EXERCICES = [
           { type: "nombre", q: "On double la tension : $u_C' = 2u_C$. Par quel facteur l’énergie est-elle multipliée ?", reponse: 4, tol: { rel: 0.02 }, unite: "", indice: "$E_e$ est proportionnelle à $u_C^{2}$.",
             pieges: [{ v: 2, fb: "Tu as cru l’énergie proportionnelle à la tension. $E_e \\propto u_C^{2}$ : doubler $u_C$ la multiplie par 4.", erreur: "× 2 quand u double" }] },
           { type: "nombre", q: `Le condensateur se décharge dans un conducteur ohmique. Quelle énergie est dissipée par effet Joule, en ${eu} ?`, reponse: ev, tol, unite: eu, indice: "Toute l’énergie emmagasinée est dissipée dans le conducteur ohmique, à la décharge complète.",
-            pieges: pieges(ev, tol, [{ v: ev / 2, fb: "Tu as retranché la moitié. À la décharge complète, toute l’énergie emmagasinée est dissipée dans $R$.", erreur: "C u² (½ oublié)" }]) },
+            pieges: pieges(ev, tol, [{ v: ev / 2, fb: "Tu as retranché la moitié. À la décharge complète, toute l’énergie emmagasinée est dissipée dans $R$.", erreur: "moitié de l’énergie seulement dissipée" }]) },
         ],
         correction: [
           { tex: `E_e = \\dfrac{1}{2}\\,C\\,u_C^{2} = \\dfrac{1}{2} \\times ${num(C, 3)} \\times ${num(u, 2)}^{2} \\approx ${num(ev, 3)}\\ ${euTex}`, r: "Avec $C$ en farads : l’énergie sort en joules." },
@@ -579,9 +604,9 @@ export const EXERCICES = [
     titre: "Mesurer à l’oscilloscope",
     niveau: 1,
     capacites: CAPR("1.3.1.14", "1.3.1.15"),
-    erreurs: ["divisions lues comme des unités", "division par la sensibilité", "i visualisé par u_C"],
+    erreurs: ["divisions lues comme des unités", "division par la sensibilité", "bornes A et B mal identifiées"],
     gen(h) {
-      const sv = h.pick([0.5, 1, 2]), shU = h.pick([["ms", 1e-3], ["s", 1]]), sh = shU[0] === "ms" ? h.pick([0.5, 1, 2, 5, 10, 20]) : h.pick([0.1, 0.2, 0.5, 1]), hNe = h.pick([4, 5, 6]);
+      const sv = h.pick([0.5, 2]), shU = h.pick([["ms", 1e-3], ["s", 1]]), sh = shU[0] === "ms" ? h.pick([0.5, 2, 5, 10, 20]) : h.pick([0.1, 0.2, 0.5]), hNe = h.pick([4, 5, 6]);
       const divTau = h.pick([1.6, 2, 2.4, 3.2, 4]), E = hNe * sv, tau = divTau * sh * shU[1], tolT = { rel: 0.05 };
       const tauU = divTau * sh, unite = shU[0];
       return {
@@ -590,8 +615,8 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Quelle tension l’oscilloscope montre-t-il avec ce branchement ?", options: h.melange([
             { t: "la tension $u_C$ aux bornes du condensateur", ok: true },
-            { t: "la tension $u_R$ aux bornes du conducteur ohmique", fb: "Tu as pris $u_R$. Entre A et B, c’est le condensateur : la voie $Y_1$ sur A et la masse sur B montrent $u_C$.", erreur: "i visualisé par u_C" },
-            { t: "l’intensité $i$ du courant", fb: "Un oscilloscope ne montre que des tensions. Pour voir l’allure de $i$, il faut visualiser $u_R = R\\,i$.", erreur: "i visualisé par u_C" }]) },
+            { t: "la tension $u_R$ aux bornes du conducteur ohmique", fb: "Tu as pris $u_R$. Entre A et B, c’est le condensateur : la voie $Y_1$ sur A et la masse sur B montrent $u_C$.", erreur: "bornes A et B mal identifiées" },
+            { t: "la tension $E$ aux bornes du générateur", fb: "Tu as pris la tension du générateur. La voie $Y_1$ sur A et la masse sur B encadrent le condensateur : l’écran montre $u_C$, pas la tension entre les bornes du générateur.", erreur: "bornes A et B mal identifiées" }]) },
           { type: "nombre", q: `Lis le nombre de divisions $N$ entre l’origine et l’abscisse où la tangente coupe l’asymptote : calcule $\\tau$, en ${unite}.`, reponse: tauU, tol: tolT, unite, indice: `$\\tau$ = divisions × ${unite} par division.`,
             pieges: pieges(tauU, tolT, [{ v: divTau, fb: "Tu as lu des divisions comme des " + unite + ". Multiplie par la sensibilité horizontale.", erreur: "divisions lues comme des unités" }, { v: divTau / sh, fb: "Tu as divisé par la sensibilité. $\\tau$ = nombre de divisions × " + unite + " par division.", erreur: "division par la sensibilité" }]) },
           { type: "nombre", q: "Quelle est la valeur de $E$, lue sur l’asymptote, en V ?", reponse: E, tol: { rel: 0.03 }, unite: "V", indice: "Hauteur de l’asymptote en divisions, fois la sensibilité verticale.",
@@ -612,14 +637,14 @@ export const EXERCICES = [
     titre: "Au bac : l’équation, i(t), R et C",
     niveau: 3,
     capacites: CAPR("1.3.1.7", "1.3.1.8", "1.3.1.9", "1.3.1.11"),
-    erreurs: ["mA non converti", "i₀/E au lieu de E/i₀", "τ lu à 37 % ou à la moitié", "E oublié", "C oublié"],
+    erreurs: ["mA non converti", "i₀/E au lieu de E/i₀", "τ lu à 37 % ou à la moitié", "τ laissé en ms", "E oublié", "C oublié"],
     gen(h) {
       // E (en V) et i₀ (en mA) ne doivent pas avoir le même chiffre (R = 1 000 Ω) : « mA non converti » donnerait R/1000 par hasard
       const T = tire(() => ({ E: h.pick([6, 9, 12]), R: h.pick([470, 1000, 2200, 4700, 10000]), C: h.pick([10, 22, 47, 100, 220, 470]) }), (t) => !prox(t.E, (t.E / t.R) * 1e3, 0.02));
       const i0 = T.E / T.R * 1e3, tau = T.R * T.C * 1e-6, tauMs = tau * 1e3, tol = { rel: 0.03 };
       const lu37 = -Math.log(1 - P37) * tauMs, moitie = Math.LN2 * tauMs;
       return {
-        enonce: `<p>À $t = 0$, on place l’interrupteur sur la position (1) d’un montage où un générateur idéal de tension $E$, un conducteur ohmique $R$ et un condensateur initialement déchargé sont en série. On lit sur les courbes de la figure 2 : $u_C$ tend vers $E = ${num(T.E, 2)}\\ \\text{V}$ ; $i(0) = ${num(i0, 3)}\\ \\text{mA}$ ; la tangente à l’origine de $u_C(t)$ coupe le palier à $t = ${num(tauMs, 3)}\\ \\text{ms}$.</p>`,
+        enonce: `<p>À $t = 0$, on place l’interrupteur sur la position (1) d’un montage où un générateur idéal de tension $E$, un conducteur ohmique $R$ et un condensateur initialement déchargé sont en série. On relève : $u_C$ tend vers $E = ${num(T.E, 2)}\\ \\text{V}$ ; $i(0) = ${num(i0, 3)}\\ \\text{mA}$ ; la tangente à l’origine de $u_C(t)$ coupe le palier à $t = ${num(tauMs, 3)}\\ \\text{ms}$.</p>`,
         questions: [
           { type: "qcm", q: "Quelle est l’équation différentielle vérifiée par $u_C(t)$ ?", options: h.melange([
             { t: "$\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + \\dfrac{1}{RC}\\,u_C = \\dfrac{E}{RC}$", ok: true },
@@ -632,13 +657,14 @@ export const EXERCICES = [
           { type: "nombre", q: "Détermine la résistance $R$, en Ω.", reponse: T.R, tol, unite: "Ω", indice: "À $t = 0$, $u_C = 0$ : $i(0) = E/R$.",
             pieges: pieges(T.R, tol, [{ v: T.E / (i0), fb: "Tu as laissé $i_0$ en mA. Convertis : $i_0$ en ampères, puis $R = E/i_0$.", erreur: "mA non converti" }, { v: i0 * 1e-3 / T.E, fb: "Tu as divisé $i_0$ par $E$. $R = E/i_0$ : la tension sur le courant.", erreur: "i₀/E au lieu de E/i₀" }]) },
           { type: "nombre", q: "Déduis la capacité $C$ du condensateur, en µF.", reponse: T.C, tol, unite: "µF", indice: "$\\tau = RC$, lu là où la tangente à l’origine coupe le palier.",
-            pieges: pieges(T.C, tol, [{ v: (lu37 * 1e-3 / T.R) * 1e6, fb: "Tu as lu $\\tau$ à 37 % de $E$ sur une courbe qui monte : ce n’est pas $\\tau$. Lis-le où la tangente coupe le palier.", erreur: "τ lu à 37 % ou à la moitié" }, { v: (moitie * 1e-3 / T.R) * 1e6, fb: "Tu as lu $\\tau$ à la moitié de $E$ : c’est $\\tau \\ln 2$, pas $\\tau$.", erreur: "τ lu à 37 % ou à la moitié" }, { v: T.C * 1e3, fb: "Tu as laissé $\\tau$ en ms : convertis en secondes avant de diviser par $R$.", erreur: "τ lu à 37 % ou à la moitié" }]) },
+            pieges: pieges(T.C, tol, [{ v: (lu37 * 1e-3 / T.R) * 1e6, fb: "Tu as lu $\\tau$ à 37 % de $E$ sur une courbe qui monte : ce n’est pas $\\tau$. Lis-le où la tangente coupe le palier.", erreur: "τ lu à 37 % ou à la moitié" }, { v: (moitie * 1e-3 / T.R) * 1e6, fb: "Tu as lu $\\tau$ à la moitié de $E$ : c’est $\\tau \\ln 2$, pas $\\tau$.", erreur: "τ lu à 37 % ou à la moitié" }, { v: T.C * 1e3, fb: "Tu as laissé $\\tau$ en ms : convertis en secondes avant de diviser par $R$.", erreur: "τ laissé en ms" }]) },
         ],
         correction: [
-          { tex: `u_R + u_C = E \\;;\\; u_R = R\\,i \\;;\\; i = C\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} \\;\\Rightarrow\\; \\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + \\dfrac{1}{RC}\\,u_C = \\dfrac{E}{RC}`, r: "La maille, la loi d’Ohm et $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$, puis on divise par $RC$." },
+          { tex: `u_R + u_C = E \\;;\\; u_R = R\\,i \\;;\\; i = C\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}`, r: "La maille, la loi d’Ohm et la relation du condensateur." },
+          { tex: `RC\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E \\;\\Rightarrow\\; \\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + \\dfrac{1}{RC}\\,u_C = \\dfrac{E}{RC}`, r: "On divise par $RC$." },
           { tex: `i(t) = C\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = \\dfrac{E}{R}\\,e^{-t/RC}`, r: "On dérive $u_C = E(1 - e^{-t/RC})$, puis on multiplie par $C$." },
-          { tex: `R = \\dfrac{E}{i_0} = \\dfrac{${num(T.E, 2)}}{${num(i0 * 1e-3, 3)}} = ${num(T.R, 3)}\\ \\Omega`, r: "Littéral, puis numérique." },
-          { tex: `C = \\dfrac{\\tau}{R} = \\dfrac{${num(tauMs * 1e-3, 3)}}{${num(T.R, 3)}} = ${num(T.C, 3)}\\ \\mu\\text{F}`, r: "$\\tau$ est lue là où la tangente coupe le palier." },
+          { tex: `R = \\dfrac{E}{i_0} = \\dfrac{${num(T.E, 2)}}{${num(i0 * 1e-3, 3)}} = ${milliers(T.R)}\\ \\Omega`, r: "Littéral, puis numérique." },
+          { tex: `C = \\dfrac{\\tau}{R} = \\dfrac{${num(tauMs * 1e-3, 3)}}{${milliers(T.R)}} = ${num(T.C, 3)}\\ \\mu\\text{F}`, r: "$\\tau$ est lue là où la tangente coupe le palier." },
         ],
       };
     },
@@ -651,15 +677,15 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["PC", "SM"],
     capacites: CAPR_PCSM("1.3.1.17"),
-    erreurs: ["½ oublié (dérivée de u²)", "C u_C pris pour une énergie", "puissance et énergie confondues"],
+    erreurs: ["u_C oublié", "C oublié", "½ oublié (dérivée de u²)", "C u_C pris pour une énergie"],
     gen(h) {
       return {
         enonce: `<p>Un condensateur de capacité $C$ reçoit, en convention récepteur, la puissance $p = u_C\\,i$ avec $i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$. On cherche l’énergie $E_e$ emmagasinée, telle que $p = \\dfrac{\\mathrm{d}E_e}{\\mathrm{d}t}$, sachant que le condensateur est vide à $t = 0$.</p>`,
         questions: [
-          { type: "qcm", q: "Quelle est l’expression de $p$ en fonction de $u_C$ et de sa dérivée ?", options: h.melange([
+          { type: "qcm", q: "Quelle est l’expression de $p$ ?", options: h.melange([
             { t: "$p = C\\,u_C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", ok: true },
-            { t: "$p = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", fb: "Tu as oublié de multiplier par $u_C$ : $p = u_C\\,i$ avec $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$.", erreur: "puissance et énergie confondues" },
-            { t: "$p = C\\,u_C^{2}$", fb: "Tu as confondu puissance et énergie : $p$ contient la dérivée de $u_C$, pas $u_C^{2}$.", erreur: "puissance et énergie confondues" }]) },
+            { t: "$p = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", fb: "Tu as donné l’intensité $i$, pas la puissance : il manque le facteur $u_C$ de $p = u_C\\,i$.", erreur: "u_C oublié" },
+            { t: "$p = u_C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$", fb: "Tu as oublié $C$ : $i = C\\,\\mathrm{d}u_C/\\mathrm{d}t$, donc $p = u_C\\,i = C\\,u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$.", erreur: "C oublié" }]) },
           { type: "qcm", q: "$p$ est la dérivée par rapport au temps de…", options: h.melange([
             { t: "$\\dfrac{1}{2}\\,C\\,u_C^{2}$", ok: true },
             { t: "$C\\,u_C^{2}$", fb: "Tu as oublié le ½ : la dérivée de $u_C^{2}$ est $2u_C\\,\\mathrm{d}u_C/\\mathrm{d}t$, d’où le $\\tfrac{1}{2}$.", erreur: "½ oublié (dérivée de u²)" },
