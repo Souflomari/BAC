@@ -26,6 +26,8 @@ import { scenesC } from "./suites-scenes-c";
 const { fr, ent, M, outilsScene } = T;
 // l'espace fine insécable, pour les libellés que le noyau ne retouche pas
 const NNB = " ";
+// les bornes de l'intervalle I et de son image f(I), pour la dose : jamais écrites à la main
+const [I0, I1] = T.FONCS.dose.I, [J0] = T.FONCS.dose.J;
 
 export function monterPilote(root) {
 return monterLecon(root, ctx => {
@@ -136,7 +138,7 @@ const STEPS=[
 {cle:'heredite',beat:3,scene:'toile',set:{u0:0,bornes:0},sujet:'l’hérédité, par une fonction croissante',
   text:[`On a supposé 0 ≤ ${un} &lt; 2. La fonction ${F('<i>x</i>')} = ½<i>x</i> + 1 est strictement croissante : elle garde l’ordre.`,{t:`Comment encadrer ${un1} = ${F(un)} ?`,fort:true}],
   deriv:[{tex:'0\\le u_n<2',alt:'0 ≤ u(n) < 2',r:'L’[[hypothese|hypothèse de récurrence]], au rang <i>n</i>.'}],
-  pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{bornes:1},d:900}],apres:{tex:[['f(0)\\le f(u_n)<f(2)','f(0) ≤ f(u(n)) < f(2)'],['\\iff 1\\le u_{n+1}<2','soit 1 ≤ u(n+1) < 2'],['0\\le u_{n+1}<2','0 ≤ u(n+1) < 2']],html:`C’est P(<i>n</i> + 1). <b>Conclusion : pour tout <i>n</i>, 0 ≤ ${un} &lt; 2.</b> La fonction ${F('<i>x</i>')} envoie [0 ; 2[ dans [${ent(T.f_dose(0))} ; 2[ : l’intervalle <i>I</i> = [0 ; 2] vérifie ${F('<i>I</i>')} ⊂ <i>I</i>.`},opts:[
+  pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{bornes:1},d:900}],apres:{tex:[[`f(${ent(I0)})\\le f(u_n)<f(${ent(I1)})`,`f(${ent(I0)}) ≤ f(u(n)) < f(${ent(I1)})`],[`\\iff ${ent(J0)}\\le u_{n+1}<${ent(I1)}`,`soit ${ent(J0)} ≤ u(n+1) < ${ent(I1)}`],[`${ent(I0)}\\le u_{n+1}<${ent(I1)}`,`${ent(I0)} ≤ u(n+1) < ${ent(I1)}`]],html:`C’est P(<i>n</i> + 1). <b>Conclusion : pour tout <i>n</i>, 0 ≤ ${un} &lt; 2.</b> La fonction ${F('<i>x</i>')} envoie [0 ; 2[ dans [${ent(T.f_dose(0))} ; 2[ : l’intervalle <i>I</i> = [0 ; 2] vérifie ${F('<i>I</i>')} ⊂ <i>I</i>.`},opts:[
     {t:M('f(0)\\le f(u_n)<f(2)',`${F('0')} ≤ ${F(un)} &lt; ${F('2')}`)+', car <i>f</i> est strictement croissante',ok:true,fb:`Oui : <i>f</i> garde l’ordre, avec ${F('0')} = ${ent(T.f_dose(0))} et ${F('2')} = ${ent(T.f_dose(2))}. Cela donne ${ent(T.f_dose(0))} ≤ ${un1} &lt; 2, donc 0 ≤ ${un1} &lt; 2.`},
     {t:M('f(0)\\ge f(u_n)>f(2)',`${F('0')} ≥ ${F(un)} > ${F('2')}`)+', car <i>f</i> renverse l’ordre',indice:`${F('0')} = ${ent(T.f_dose(0))} et ${F('2')} = ${ent(T.f_dose(2))} : une fonction croissante garde-t-elle ou renverse-t-elle l’ordre ?`,fb:`Tu as renversé l’ordre, comme pour une fonction décroissante. <i>f</i> est strictement croissante, et ton encadrement donnerait ${ent(T.f_dose(0))} ≥ ${un1} > ${ent(T.f_dose(2))}, impossible.`},
     {t:`${F(un)} &lt; 2, car ½<i>x</i> + 1 &lt; 2 pour tout réel <i>x</i>`,indice:`Teste ½<i>x</i> + 1 &lt; 2 avec <i>x</i> = 3 : est-ce vrai pour tout réel <i>x</i> ?`,fb:`Tu as écrit une hérédité sans hypothèse : ½<i>x</i> + 1 &lt; 2 est faux pour <i>x</i> = 3, qui donne ${fr(T.HEREDITE_CONTRE,1)}. Il faut partir de 0 ≤ ${un} &lt; 2.`},
