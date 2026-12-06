@@ -179,7 +179,7 @@ export const EXERCICES = [
             reponse: Math.log(a + b) - Math.log(a * b),
             tol: { abs: 0.015 },
             indice: "Calcule chaque terme séparément, puis soustrais. Si la règle de l’élève était juste, tu trouverais 0.",
-            pieges: [{ v: 0, fb: "Tu trouves 0 ? Recalcule : ln(a + b) et ln a + ln b ne sont pas égaux.", erreur: "ln(a + b) = ln a + ln b" },
+            pieges: [{ v: 0, fb: "Tu trouves 0 ? Recalcule : $\\ln(a + b)$ et $\\ln a + \\ln b$ ne sont pas égaux.", erreur: "ln(a + b) = ln a + ln b" },
               { v: -(Math.log(a + b) - Math.log(a * b)), fb: "Tu as fait la soustraction dans l’autre sens : on demande $\\ln(" + (a + b) + ") - (\\ln " + a + " + \\ln " + b + ")$.", erreur: "soustraire dans l’autre sens" },
             ],
           },
