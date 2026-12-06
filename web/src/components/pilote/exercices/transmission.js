@@ -533,7 +533,7 @@ export const EXERCICES = [
       const pieges = sansDoublon([
         { v: sans, fb: "Tu as oublié le gène létal : tu as compté sur toutes les cases. Les cases létales ne donnent aucun individu.", erreur: "oubli du gène létal" },
         { v: barSans, fb: "Tu as barré les cases sans recompter. On compte sur les cases des vivants.", erreur: "cases barrées sans recompter" },
-        { v: comptes, fb: "Tu as compté les individus létaux dans la classe. Les cases barrées sont exclues.", erreur: "individus létaux comptés" },
+        ...(comptes < N - 0.5 ? [{ v: comptes, fb: "Tu as compté les individus létaux dans la classe. Les cases barrées sont exclues.", erreur: "individus létaux comptés" }] : []),   // si la classe prend toutes les cases des vivants, ce leurre vaudrait l’effectif total : personne ne le donnerait
       ], rep, 0.5);
       return {
         enonce: `<p>${texte}</p>`,
