@@ -74,6 +74,7 @@ async function analyserLecon(nom) {
 
 const resultats = [];
 const file = [...lecons];
+const aRejouer = [];
 await Promise.all(
   Array.from({ length: Math.min(PARALLELE, file.length) }, async () => {
     while (file.length) {
@@ -81,11 +82,21 @@ await Promise.all(
       try {
         resultats.push(await analyserLecon(nom));
       } catch (e) {
-        resultats.push({ nom, total: 0, questions: 0, trouves: [], blocages: [`le parcours a échoué : ${String(e.message).split("\n")[0]}`] });
+        aRejouer.push({ nom, premier: String(e.message).split("\n")[0] });
       }
     }
   }),
 );
+// Un parcours qui échoue pendant que d'autres leçons tournent à côté (un clic qui dépasse son délai sur une machine
+// chargée : vu deux fois sur la méiose, le 5 décembre en local et le 6 en CI) est rejoué une fois, seul. Il doit alors
+// passer en entier ; un second échec est un vrai blocage. La ligne de la leçon dit qu'elle a été rejouée.
+for (const { nom, premier } of aRejouer) {
+  try {
+    resultats.push({ ...(await analyserLecon(nom)), rejoue: premier });
+  } catch (e) {
+    resultats.push({ nom, total: 0, questions: 0, trouves: [], blocages: [`le parcours a échoué deux fois : ${premier} ; puis, rejoué seul : ${String(e.message).split("\n")[0]}`] });
+  }
+}
 await navigateur.close();
 serveur.arreter();
 
@@ -104,6 +115,7 @@ for (const r of resultats) {
   console.log(
     `${etat} ${r.nom} : ${porte.length} signalement(s) (plafond ${plafond}) ${Object.entries(par).map(([k, v]) => `${k}×${v}`).join(" ")} · ${r.questions} question(s) lue(s) sur ${r.total} étapes${infos.length ? ` · info ×${infos.length}` : ""}`,
   );
+  if (r.rejoue) console.log(`    · rejoué seul après un premier échec (${r.rejoue})`);
   for (const b of r.blocages) console.log(`    ✗ ${b}`);
   if (DETAIL || porte.length > plafond) porte.forEach((t) => console.log(`    ${t.code} ${t.cle} (étape ${t.i}) — ${t.msg}`));
   if (DETAIL) infos.forEach((t) => console.log(`    ${t.code} ${t.cle} (étape ${t.i}) · info — ${t.msg}`));
