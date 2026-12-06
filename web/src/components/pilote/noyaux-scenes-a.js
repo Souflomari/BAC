@@ -90,7 +90,7 @@ scene("soleil", {
     this.chim = rep(KELVIN_CHIMIE, 430, "feu chimique : ≈ 3 000 ans", "Kelvin, 1862", "k-ink");
     this.grav = rep(KELVIN_GRAVITE, 350, "contraction : ≈ 30 millions d’années", "Kelvin cherche ailleurs", "k-ink", "end");
     this.age = rep(AGE_SOLEIL, 270, "âge du Soleil : 4,6 milliards d’années", "datation des météorites", "k-ink", "end");
-    this.fus = rep(DUREE_100, 190, `fusion de l’hydrogène : ≈ ${ent(DUREE_100 / 1e9)} milliards d’années`, "si tout l’hydrogène y passait", "k-a", "end");
+    this.fus = rep(DUREE_100, 190, `fusion de l’hydrogène : ≈ ${ent(DUREE_100 / 1e9)} milliards d’années`, "si toute la masse du Soleil y passait", "k-a", "end");
   },
   render() { const p = this.p; show(this.chim, p.chim); show(this.grav, p.grav); show(this.age, p.age); show(this.fus, p.fus); },
 });

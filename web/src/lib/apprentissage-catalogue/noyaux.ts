@@ -45,7 +45,7 @@ export const NOYAUX: CatalogueLecon = {
     eddington: { capacites: [], juste: null, options: [{ t: "Elle est sortie du noyau sous fo", e: "aucune" }, { t: "Ce n’est qu’une erreur de mesure", e: "aucune" }, { t: "Elle est restée cachée dans le n", e: "aucune" }] },
     pile: { capacites: [], juste: null, options: [{ t: "diminue, d’une quantité bien tro", e: "aucune" }, { t: "ne change pas : E = mc² ne conce", e: "aucune" }, { t: "diminue de la masse des électron", e: "aucune" }] },
     "un-gramme": { capacites: EMASSE, juste: 0, options: [{ t: "≈ 9 × 1013 J", e: "aucune" }, { t: "≈ 9 × 1016 J", e: "inattention" }, { t: "≈ 3 × 105 J", e: "inattention" }] },
-    "mev-ev": { capacites: UNIT, juste: 0, options: [{ t: "1,602 18 × 10−13 J", e: "aucune" }, { t: "1,602 × 10−19 J", e: "inattention" }, { t: "1,602 × 10−25 J", e: "inattention" }] },
+    "mev-ev": { capacites: UNIT, juste: 0, options: [{ t: "1,602 × 10−13 J", e: "aucune" }, { t: "1,602 × 10−19 J", e: "inattention" }, { t: "1,602 × 10−25 J", e: "inattention" }] },
     "u-mev": { capacites: UNIT, juste: 0, options: [{ t: "E ≈ 931,5 MeV", e: "aucune" }, { t: "E ≈ 1,49 × 10−10 MeV", e: "inattention" }, { t: "E ≈ 9,31 × 108 MeV", e: "inattention" }] },
     peser: { capacites: [], juste: null, options: [{ t: "autant : ce sont les mêmes nuclé", e: "aucune" }, { t: "moins, de moins de 1 %", e: "aucune" }, { t: "moins, d’environ un quart", e: "aucune" }] },
     "v-dm": { capacites: DM, juste: 0, options: [{ t: "0,009 10 u", e: "aucune" }, { t: "0,007 72 u", e: "noy.composition-defaut" }, { t: "0,006 34 u", e: "noy.composition-defaut" }, { t: "−0,009 10 u", e: "inattention" }] },
