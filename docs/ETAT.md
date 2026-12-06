@@ -76,6 +76,15 @@ critique.
   au bon, une question sans sa donnée, un énoncé en TeX brut) ; deux défauts de plus, visibles seulement à
   l'écran d'un téléphone, ont été trouvés aux captures avant la fusion (schémas illisibles à 390 px, figure
   placée avant la mauvaise question). Non vérifié : thème sombre, exercices 3, 4 et 6 dans le navigateur.
+  **Génétique humaine** (PR 24, 41 étapes, 6 gabarits ; SVT et SM-A) est **fusionnée le 2026-12-06**,
+  seizième leçon au format v3, écrite elle aussi par la chaîne dans sa propre séance : relue dans le
+  navigateur ([rapport 25](revue-externe/rapports/25-relecture-genetique-humaine.md)), puis par les deux
+  lecteurs à question unique (6 points bloquants : cinq retours ou clés d'exercices faux pour l'hérédité liée
+  à l'X, une règle fausse au bilan ; 31 autres points), corrigée, vérifiée sur le diff et reprise
+  ([rapport 29](revue-externe/rapports/29-relectures-specialisees-genetique-humaine.md)). Trois défauts de
+  plus vus aux captures des exercices à 390 px et corrigés avant la pousse (noms des individus de l'arbre à
+  7 px, mention « barème indicatif » sans barème, une phrase de correction ambiguë). Non vérifié : thème
+  sombre, animations en mouvement après la dernière reprise.
 - **Ce que les relectures ont mesuré** : une leçon sort avec 6 à 14 points bloquants quel que soit
   l'auteur ; une correction en retire la plupart et en laisse une quinzaine de petits. Chaque leçon passe
   donc par deux passes de correction.
@@ -156,13 +165,9 @@ critique.
   par la première correction : dans le dipôle RL, deux lectures graphiques sans grille et un énoncé au
   voltmètre physiquement faux) et reprise. Regardé avant fusion : le diff, les étapes changées à 390 px, les exercices 3, 8 et 14 du
   dipôle RL ; un défaut vu à la capture et corrigé à la main (le titre de l'exercice 3 donnait la réponse
-  de sa question c). (2) **Circuit RLC libre : fusionnée** (voir plus haut), la PR 23 est à fermer par le propriétaire.
-  **Génétique humaine (PR 24) : en cours.** Les deux lecteurs y ont trouvé 6 bloquants (cinq retours ou clés
-  d'exercices faux pour l'hérédité liée à l'X, une règle fausse au bilan) et 31 points ; la correction,
-  coupée une fois par la limite d'usage de cinq heures, a repris sur la branche locale
-  `lentilles/genetique-humaine`. Avant de fusionner : regarder le diff, les captures des étapes changées et
-  **les exercices à 390 px** (c'est là que les deux derniers défauts du RLC ont été vus), écrire la
-  dérogation de plafond s'il en faut une, batterie, pousse, CI. (3) **Les neuf autres leçons en ligne** passent par la même chaîne depuis le 6 décembre, trois
+  de sa question c). (2) **Circuit RLC libre et génétique humaine : fusionnées** (voir plus haut) ; les PR 23 et 24 sont à
+  fermer par le propriétaire (leur contenu est entré en un commit chacune, elles ne se ferment pas seules).
+  (3) **Les neuf autres leçons en ligne** passent par la même chaîne depuis le 6 décembre, trois
   à la fois (physique : radioactivité, noyaux, dipôle RC ; puis maths : logarithme, exponentielle, suites ;
   puis SVT : expression génétique, méiose, transmission) : deux lecteurs à question unique, correction,
   vérification du diff, reprise, sur les branches locales `lentilles/<leçon>` puis `reprise/<leçon>`. Le
