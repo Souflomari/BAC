@@ -168,14 +168,23 @@ critique.
   de sa question c). (2) **Circuit RLC libre et génétique humaine : fusionnées** (voir plus haut) ; les PR 23 et 24 sont à
   fermer par le propriétaire (leur contenu est entré en un commit chacune, elles ne se ferment pas seules).
   (3) **Les neuf autres leçons en ligne** passent par la même chaîne depuis le 6 décembre, trois
-  à la fois (physique : radioactivité, noyaux, dipôle RC ; puis maths : logarithme, exponentielle, suites ;
-  puis SVT : expression génétique, méiose, transmission) : deux lecteurs à question unique, correction,
-  vérification du diff, reprise, sur les branches locales `lentilles/<leçon>` puis `reprise/<leçon>`. Le
-  lecteur des exercices regarde maintenant aussi les captures à 390 px de chaque exercice
-  (`web/scripts/pilotes-exercices-captures.mjs`, écrit le 6 décembre : il mesure le plus petit texte d'une
-  figure, les débordements, le texte non rendu). Son premier passage sur les quinze leçons a trouvé quatre
-  titres d'exercices des complexes affichés avec leur formule entre dollars (corrigés) et deux figures aux
-  étiquettes de 7 à 8 px (radioactivité, exercice 12 ; expression génétique, exercice 11).
+  à la fois : deux lecteurs à question unique, correction, vérification du diff, reprise, sur les branches
+  locales `lentilles/<leçon>` puis `reprise/<leçon>`. Le lecteur des exercices regarde aussi les captures à
+  390 px de chaque exercice (`web/scripts/pilotes-exercices-captures.mjs`, écrit le 6 décembre : il mesure le
+  plus petit texte d'une figure, les débordements, le texte non rendu).
+  **Physique (radioactivité, noyaux, dipôle RC) : fusionnée le 6 décembre**
+  ([rapport 30](revue-externe/rapports/30-relectures-specialisees-radioactivite-noyaux-dipole-rc.md)) :
+  119 constats dont 13 bloquants, 101 corrigés ; le lecteur neuf en a trouvé 20 de plus sur les diffs (4
+  bloquants, dont `proche()` qui acceptait 0 pour toute réponse en kilogrammes ou en joules : corrigé pour
+  toutes les leçons) ; cinq défauts de plus vus aux captures et corrigés à la main avant la fusion, dont un
+  créé par la reprise (une question redonnait la demi-vie que la précédente faisait lire). Les étiquettes
+  des figures font au moins 11 px au téléphone dans ces trois leçons.
+  **Mathématiques (logarithme, exponentielle, suites) : en cours** (même script, base 29e064b7) ; à corriger
+  avec ce lot, trois questions où 0 est accepté parce que la tolérance absolue dépasse la réponse
+  (exponentielle, exercice 3 ; suites, exercices 1 et 14). **SVT (expression génétique, méiose,
+  transmission) : ensuite** ; l'exercice 11 d'expression génétique a des étiquettes de 8 px.
+  À faire une fois pour toutes les leçons, dans le rendu commun : à 390 px, le point qui suit une formule en
+  fin de phrase passe parfois seul à la ligne.
   (4) **L'usage** : la part hebdomadaire a été épuisée le 5 décembre vers 10 h 20 UTC (aucun crédit payant
   dépensé) ; la séance est restée figée jusqu'au message du propriétaire le 6 décembre. Une fenêtre de cinq
   heures tient environ trois leçons de cette chaîne.
