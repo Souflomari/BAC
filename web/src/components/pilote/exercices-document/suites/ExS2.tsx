@@ -8,7 +8,7 @@ import { Trace } from "../Repere";
 import { Champ, Choix, Copie, Disposition, Question, Questions, ptsTexte, useQuestions } from "../Question";
 import { nf, nt } from "../maths";
 import { DocSuite, escalierDonne, geste } from "./DocSuite";
-import { tirageSuite } from "./calculsSuites";
+import { egaliteTex, tirageSuite, valeurExacte } from "./calculsSuites";
 
 /**
  * Suites 2 — « Exercice de type bac » : quatre questions notées sur le même document (la courbe, la droite y = x
@@ -19,7 +19,7 @@ const BAREME = [0.75, 0.5, 0.75, 1];
 type Opt = { ok: boolean; t: string; m: string };
 
 export function ExS2({ graine }: { graine: number }) {
-  const S = useMemo(() => tirageSuite(graine + 5), [graine]);
+  const S = useMemo(() => tirageSuite(graine + 5, true), [graine]);
   const Q = useQuestions(4);
   const [choix, setChoix] = useState<(number | null)[]>([null, null, null]);
   const [saisie, setSaisie] = useState("");
@@ -27,6 +27,7 @@ export function ExS2({ graine }: { graine: number }) {
   const { m, M, l, croissante: inc } = S;
   const fm = S.f(m);
   const fM = S.f(M);
+  const fmT = valeurExacte(fm).tex, fMT = valeurExacte(fM).tex;
   const U = (k: number) => S.u[k];
 
   const options = useMemo<Opt[][]>(() => {
@@ -43,11 +44,11 @@ export function ExS2({ graine }: { graine: number }) {
     // Trois séries de cinq rédactions complètes, de même forme et de même longueur : une seule est juste, chaque leurre porte UNE erreur précise.
     const ouvre = `${hyp} Comme $f$ est`;
     const q1: Opt[] = [
-      { ok: true, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. Or $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "" },
-      { ok: false, t: `${ouvre} décroissante : $f(${nt(M)}) \\le f(u_n) \\le f(${nt(m)})$, soit $${nt(fM)} \\le u_{n+1} \\le ${nt(fm)}$. Or $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "$f$ n’est pas décroissante : sa courbe monte. Une fonction croissante conserve le sens des inégalités, une fonction décroissante le renverse." },
-      { ok: false, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. Cet encadrement est vrai pour tout $n$, donc la propriété est héréditaire, et c’est fini.`, m: `Tu t’arrêtes avant la fin : il faut revenir à l’encadrement demandé, en comparant $f(${nt(m)})$ et $f(${nt(M)})$ aux bornes de départ ($${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$).` },
-      { ok: false, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$. Or $${nt(fm)} \\le ${nt(m)}$ et $${nt(M)} \\le ${nt(fM)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: `Tu compares les bornes dans le mauvais sens : la courbe montre que $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$, ce qui place $u_{n+1}$ à l’intérieur de l’encadrement.` },
-      { ok: false, t: `Soit $n$ tel que $u_n \\le ${nt(M)}$. Comme $f$ est croissante : $f(u_n) \\le f(${nt(M)})$, soit $u_{n+1} \\le ${nt(fM)}$. Or $${nt(fM)} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: `L’hypothèse de récurrence est incomplète : avec $u_n \\le ${nt(M)}$ seulement, rien ne minore $u_{n+1}$. Il faut partir de l’encadrement complet $${nt(m)} \\le u_n \\le ${nt(M)}$.` },
+      { ok: true, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${fmT} \\le u_{n+1} \\le ${fMT}$. Or $${nt(m)} \\le ${fmT}$ et $${fMT} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "" },
+      { ok: false, t: `${ouvre} décroissante : $f(${nt(M)}) \\le f(u_n) \\le f(${nt(m)})$, soit $${fMT} \\le u_{n+1} \\le ${fmT}$. Or $${nt(m)} \\le ${fmT}$ et $${fMT} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: "$f$ n’est pas décroissante : sa courbe monte. Une fonction croissante conserve le sens des inégalités, une fonction décroissante le renverse." },
+      { ok: false, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${fmT} \\le u_{n+1} \\le ${fMT}$. Cet encadrement est vrai pour tout $n$, donc la propriété est héréditaire, et c’est fini.`, m: `Tu t’arrêtes avant la fin : il faut revenir à l’encadrement demandé, en comparant $f(${nt(m)})$ et $f(${nt(M)})$ aux bornes de départ ($${nt(m)} \\le ${fmT}$ et $${fMT} \\le ${nt(M)}$).` },
+      { ok: false, t: `${ouvre} croissante : $f(${nt(m)}) \\le f(u_n) \\le f(${nt(M)})$, soit $${fmT} \\le u_{n+1} \\le ${fMT}$. Or $${fmT} \\le ${nt(m)}$ et $${nt(M)} \\le ${fMT}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: `Tu compares les bornes dans le mauvais sens : la courbe montre que $${nt(m)} \\le ${fmT}$ et $${fMT} \\le ${nt(M)}$, ce qui place $u_{n+1}$ à l’intérieur de l’encadrement.` },
+      { ok: false, t: `Soit $n$ tel que $u_n \\le ${nt(M)}$. Comme $f$ est croissante : $f(u_n) \\le f(${nt(M)})$, soit $u_{n+1} \\le ${fMT}$. Or $${fMT} \\le ${nt(M)}$, donc $${nt(m)} \\le u_{n+1} \\le ${nt(M)}$.`, m: `L’hypothèse de récurrence est incomplète : avec $u_n \\le ${nt(M)}$ seulement, rien ne minore $u_{n+1}$. Il faut partir de l’encadrement complet $${nt(m)} \\le u_n \\le ${nt(M)}$.` },
     ];
     const q2: Opt[] = [
       { ok: true, t: `${Sens} : aux abscisses $u_n$, la courbe $(\\mathcal C_f)$ est ${pos} de la droite $y = x$, donc $f(u_n) ${ge} u_n$, c’est-à-dire $u_{n+1} ${ge} u_n$.`, m: "" },
@@ -75,12 +76,12 @@ export function ExS2({ graine }: { graine: number }) {
     Q.valider(i, o.ok ? { ok: true, message: `Juste. ${CORR[i]}` } : { ok: false, message: o.m });
   };
 
-  const ell = `\\ell = ${nt(l)}`;
+  const ell = egaliteTex("\\ell", l);
   const equation = S.hom
-    ? `$\\dfrac{${S.hom[0]}\\ell+${S.hom[1]}}{\\ell+${S.hom[2]}} = \\ell \\iff \\ell^{2} ${S.hom[2] - S.hom[0] < 0 ? "-" : "+"} ${Math.abs(S.hom[2] - S.hom[0])}\\ell - ${S.hom[1]} = 0$, dont les solutions sont $${nt(l)}$ et $${nt(S.autre!)}$ ; seule $${nt(l)}$ est dans $[${nt(m)} ; ${nt(M)}]$`
+    ? `$\\dfrac{${S.hom[0]}\\ell+${S.hom[1]}}{\\ell+${S.hom[2]}} = \\ell \\iff \\ell^{2} ${S.hom[2] - S.hom[0] < 0 ? "-" : "+"} ${Math.abs(S.hom[2] - S.hom[0]) === 1 ? "" : Math.abs(S.hom[2] - S.hom[0])}\\ell - ${S.hom[1]} = 0$, dont les solutions sont $${nt(l)}$ et $${nt(S.autre!)}$ ; seule $${nt(l)}$ est dans $[${nt(m)} ; ${nt(M)}]$`
     : `$${nt(S.ab![0])}\\,\\ell + ${nt(S.ab![1])} = \\ell \\iff \\ell = \\dfrac{${nt(S.ab![1])}}{1 - ${nt(S.ab![0])}}$`;
   const CORR = [
-    `Hérédité : si $${nt(m)} \\le u_n \\le ${nt(M)}$, $f$ croissante donne $${nt(fm)} \\le u_{n+1} \\le ${nt(fM)}$, avec $${nt(m)} \\le ${nt(fm)}$ et $${nt(fM)} \\le ${nt(M)}$ ; l’initialisation est $${nt(m)} \\le u_0 \\le ${nt(M)}$.`,
+    `Hérédité : si $${nt(m)} \\le u_n \\le ${nt(M)}$, $f$ croissante donne $${fmT} \\le u_{n+1} \\le ${fMT}$, avec $${nt(m)} \\le ${fmT}$ et $${fMT} \\le ${nt(M)}$ ; l’initialisation est $${nt(m)} \\le u_0 \\le ${nt(M)}$.`,
     `La courbe est ${inc ? "au-dessus" : "au-dessous"} de la droite $y = x$ aux abscisses $u_n$ : $f(u_n) ${inc ? "\\ge" : "\\le"} u_n$, la suite est ${inc ? "croissante" : "décroissante"}.`,
     `$(u_n)$ est ${inc ? "croissante et majorée" : "décroissante et minorée"} : elle converge (théorème de la suite monotone et bornée).`,
     `$f$ est continue, donc $f(\\ell) = \\ell$ : ${equation}. Ainsi $${ell}$.`,

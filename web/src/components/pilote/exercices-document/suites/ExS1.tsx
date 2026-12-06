@@ -9,7 +9,7 @@ import { PointLibre, PointSurCourbe, PointSurDroite } from "../Poignees";
 import { Champ, Choix, Disposition, Question, Questions, useQuestions } from "../Question";
 import { nf, nt } from "../maths";
 import { DocSuite, geste, termeSurAxe } from "./DocSuite";
-import { tirageSuite } from "./calculsSuites";
+import { egaliteTex, tirageSuite } from "./calculsSuites";
 
 /**
  * Suites 1 — « Construire les premiers termes » : l'escalier se construit geste par geste sur le document
@@ -86,7 +86,7 @@ export function ExS1({ graine }: { graine: number }) {
 
   const validerL = () => {
     const x = lireNombre(saisie);
-    if (Number.isFinite(x) && Math.abs(x - S.l) <= 0.04 * S.D) return Q.valider(3, { ok: true, message: `Juste : l’escalier se resserre autour de l’abscisse du point où la courbe coupe la droite $y = x$, soit $\\ell = ${nt(S.l)}$.` });
+    if (Number.isFinite(x) && Math.abs(x - S.l) <= 0.04 * S.D) return Q.valider(3, { ok: true, message: `Juste : l’escalier se resserre autour de l’abscisse du point où la courbe coupe la droite $y = x$, soit $${egaliteTex("\\ell", S.l)}$.` });
     let m = `Cherche où l’escalier s’arrête : là où la courbe rencontre la droite $y = x$. Lis l’abscisse de ce point d’intersection.`;
     if (Number.isFinite(x) && pres(x, S.u[0])) m = `Tu as lu ${U(0)}, le point de départ. La suite s’en éloigne : cherche l’abscisse où l’escalier se resserre.`;
     else if (Number.isFinite(x) && pres(x, S.u[3])) m = `${U(3)} est un terme de la suite, pas sa limite : la suite continue de se rapprocher. Cherche le point où la courbe coupe la droite $y = x$.`;
@@ -185,7 +185,7 @@ export function ExS1({ graine }: { graine: number }) {
           indiceTexte="Regarde où l’escalier se resserre : c’est le point où la courbe rencontre la droite $y = x$. Son abscisse est la valeur cherchée."
           onIndice={() => Q.indice(3)}
           onReveler={() => Q.reveler(3)}
-          correction={`La suite semble tendre vers $\\ell = ${nt(S.l)}$ : l’escalier se resserre autour du point où la courbe coupe la droite $y = x$.`}
+          correction={`La suite semble tendre vers $${egaliteTex("\\ell", S.l)}$ : l’escalier se resserre autour du point où la courbe coupe la droite $y = x$.`}
         >
           <Champ id="s1-ell" label="$\ell \approx$" unite="" valeur={saisie} onChange={setSaisie} onEnter={validerL} />
         </Question>
@@ -197,7 +197,7 @@ export function ExS1({ graine }: { graine: number }) {
           verrou={cour < 4}
           pret={eq !== null}
           onValider={validerEq}
-          indiceTexte="Le point cherché est sur la courbe ET sur la droite $y = x$ : son abscisse et son ordonnée sont égales à $\ell$."
+          indiceTexte="Le point cherché est sur la courbe ET sur la droite $y = x$ : écris ce que ces deux appartenances disent de $\ell$."
           onIndice={() => Q.indice(4)}
           onReveler={() => Q.reveler(4)}
           correction="$\ell$ est l’abscisse d’un point de la courbe qui est aussi sur la droite $y = x$ : $f(\ell) = \ell$."

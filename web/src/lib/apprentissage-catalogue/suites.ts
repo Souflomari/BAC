@@ -40,7 +40,7 @@ export const SUITES: CatalogueLecon = {
     depart: { capacites: [], juste: null, options: [{ t: "2, comme avant", e: "aucune" }, { t: "un plafond plus haut que 2, car", e: "aucune" }, { t: "5 : la suite reste près de son d", e: "aucune" }] },
     "pas-assez": { capacites: [], juste: null, options: [{ t: "inférieur à 2", e: "aucune" }, { t: "supérieur à 2", e: "aucune" }] },
     "heredite-debut": { capacites: REC, juste: 0, options: [{ t: "Soit n tel que 0 ≤ un < 2. Montr", e: "aucune" }, { t: "Supposons que 0 ≤ un < 2 pour to", e: "aucune" }, { t: "Montrons que 0 ≤ un+1 < 2, sans", e: "suites.heredite-sans-hypothese" }] },
-    heredite: { capacites: REC, juste: 0, options: [{ t: "f(0) ≤ f(un) < f(2), car f est c", e: "aucune" }, { t: "f(2)\">f(0) ≥ f(un) > f(2), car f", e: "suites.croissante-renverse-ordre" }, { t: "f(un) < 2, car ½x + 1 < 2 pour t", e: "suites.heredite-sans-hypothese" }, { t: "f(0) ≤ f(un+1) < f(2), car f est", e: "aucune" }] },
+    heredite: { capacites: REC, juste: 0, options: [{ t: "f(0) ≤ f(un) < f(2), car f est s", e: "aucune" }, { t: "f(2)\">f(0) ≥ f(un) > f(2), car f", e: "suites.croissante-renverse-ordre" }, { t: "f(un) < 2, car ½x + 1 < 2 pour t", e: "suites.heredite-sans-hypothese" }, { t: "f(0) ≤ f(un+1) < f(2), car f est", e: "aucune" }] },
     "init-oubliee": { capacites: REC, juste: 0, options: [{ t: "faux : l’initialisation manque", e: "aucune" }, { t: "juste : l’hérédité suffit", e: "suites.initialisation-oubliee" }, { t: "faux : l’hérédité contient une e", e: "aucune" }] },
     "v-recurrence": { capacites: REC, juste: 0, options: [{ t: "un > 2 pour tout n", e: "aucune" }, { t: "un < 2 pour tout n", e: "aucune" }, { t: "un ≥ 5 pour tout n", e: "aucune" }] },
     difference: { capacites: REC, juste: 0, options: [{ t: "0,\\ \\text{car}\\ u_n= ½(2 − un) >", e: "aucune" }, { t: "> 0, car f est croissante", e: "suites.sens-f-sens-suite" }, { t: "0,\\ \\text{donc décroissante}\">un", e: "inattention" }] },
@@ -107,10 +107,11 @@ export const SUITES: CatalogueLecon = {
     "monotonie": {
       capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "f croissante donc suite croissante": "suites.sens-f-sens-suite",
         "signe de f(x) − x lu sur le mauvais intervalle": "aucune",
+        "majorée ou minorée prise pour le sens": "aucune",
         "différence inversée": "inattention",
         "terme pris pour la différence": "inattention",
+        "f croissante donc suite croissante": "suites.sens-f-sens-suite",
       },
     },
     "critere-convergence": {
@@ -118,12 +119,14 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "une seule hypothèse suffit": "suites.critere-incomplet",
         "croissante donc +∞": "suites.critere-incomplet",
-        "hérédité circulaire": "aucune",
+        "raisonnement circulaire": "aucune",
         "mauvaise borne": "aucune",
         "bornée donc monotone": "aucune",
         "confusion suite et fonction": "aucune",
         "un signe ajouté au lieu de la monotonie": "aucune",
         "un majorant pris pour la limite": "suites.majorant-limite",
+        "un minorant pris pour la limite": "suites.majorant-limite",
+        "décroissante donc −∞": "suites.critere-incomplet",
       },
     },
     "point-fixe": {
@@ -134,8 +137,8 @@ export const SUITES: CatalogueLecon = {
         "racine négative gardée": "aucune",
         "l’autre point fixe pris pour la limite": "aucune",
         "un point fixe prouve la convergence": "suites.point-fixe-convergence",
-        "u₀ ou le majorant pris pour la limite": "aucune",
         "un majorant pris pour la limite": "aucune",
+        "une valeur qui ne vérifie pas l’équation": "aucune",
       },
     },
     "limite-geometrique": {
@@ -148,6 +151,7 @@ export const SUITES: CatalogueLecon = {
         "1ⁿ → +∞": "aucune",
         "qⁿ → 0 pour q ≤ −1": "aucune",
         "signe alterné ignoré": "aucune",
+        "valeur absolue prise pour la limite": "aucune",
         "−∞ au lieu de 0": "aucune",
         "q < 0 donc pas de limite": "aucune",
       },
@@ -158,12 +162,14 @@ export const SUITES: CatalogueLecon = {
         "g(u_0) au lieu de g(ℓ)": "suites.depart-limite",
         "g oubliée": "aucune",
         "continuité en ℓ non regardée": "aucune",
+        "limite de ln en 0 : signe inversé": "aucune",
       },
     },
     "suite-auxiliaire-affine": {
       capacites: ["maths-sexp 1.1.1", "maths-sm 1.1.1", "maths-sexp 1.1.2"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "raison b au lieu de a": "aucune",
+        "point fixe pris pour la raison": "aucune",
         "v_0 pris pour u_0": "aucune",
         "v_n pris pour u_n": "aucune",
         "un point fixe prouve la convergence": "suites.point-fixe-convergence",
@@ -176,6 +182,7 @@ export const SUITES: CatalogueLecon = {
       capacites: ["maths-sexp 1.1.5", "maths-sm 1.1.5", "maths-sexp 1.2.17", "maths-sm 1.3.10"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "le sens gardé en divisant par ln q < 0": "suites.sens-ln-q",
+        "sens lié à ε": "aucune",
         "arrondi vers le bas": "inattention",
         "ln(a/b) = ln a / ln b": "ln.quotient-en-quotient",
       },
@@ -185,14 +192,15 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "hérédité sans hypothèse": "suites.heredite-sans-hypothese",
         "ordre renversé (f traitée comme décroissante)": "suites.croissante-renverse-ordre",
-        "f croissante donc suite croissante": "suites.sens-f-sens-suite",
         "différence inversée": "inattention",
-        "un majorant pris pour la limite": "suites.majorant-limite",
+        "majorée ou minorée prise pour le sens": "aucune",
         "critère non appliqué": "aucune",
+        "un majorant pris pour la limite": "suites.majorant-limite",
         "croissante donc +∞": "suites.critere-incomplet",
         "la limite dépend du terme initial": "suites.depart-limite",
-        "un minorant pris pour la limite": "aucune",
+        "un minorant pris pour la limite": "suites.majorant-limite",
         "un terme de la suite pris pour la limite": "aucune",
+        "sens de f reporté sur la suite": "suites.sens-f-sens-suite",
       },
     },
     "homographique": {
@@ -207,7 +215,7 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "quotient sans positivité": "aucune",
         "exposant décalé": "inattention",
-        "arithmétique et géométrique confondues": "suites.arith-geo-confondues",
+        "puissance remplacée par un produit": "suites.arith-geo-confondues",
         "gendarmes mal appliqué": "aucune",
       },
     },
@@ -216,6 +224,7 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "intervalle non stable": "aucune",
         "exposant décalé": "inattention",
+        "puissance remplacée par un produit": "suites.arith-geo-confondues",
         "k ≥ 1": "aucune",
       },
     },
