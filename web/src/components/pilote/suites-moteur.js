@@ -20,7 +20,7 @@
 import { monterLecon } from "./noyau";
 import * as T from "./suites-outils";
 import { scenesA } from "./suites-scenes-a";
-import { scenesB } from "./suites-scenes-b";
+import { scenesB, fmt6 } from "./suites-scenes-b";
 import { scenesC } from "./suites-scenes-c";
 
 const { fr, ent, M, outilsScene } = T;
@@ -134,13 +134,13 @@ const STEPS=[
     [`Supposons que 0 ≤ ${un} &lt; 2 pour tout <i>n</i>`,false,'Tu supposes la propriété pour tout <i>n</i> : c’est ce qu’on veut démontrer. On la suppose à un seul rang <i>n</i>, puis on prouve le suivant.','Que veut-on démontrer à la fin : la propriété pour un <i>n</i>, ou pour tout <i>n</i> ?'],
     [`Montrons que 0 ≤ ${un1} &lt; 2, sans rien supposer`,false,`Sans hypothèse, rien ne borne ${un1}. L’hérédité part de P(<i>n</i>) : on suppose 0 ≤ ${un} &lt; 2 à un rang <i>n</i>.`,`Que sais-tu de ${un1} si tu ne supposes rien sur ${un} ?`]])}},
 {cle:'heredite',beat:3,scene:'toile',set:{u0:0,bornes:0},sujet:'l’hérédité, par une fonction croissante',
-  text:[`On a supposé 0 ≤ ${un} &lt; 2. La fonction ${F('<i>x</i>')} = ½<i>x</i> + 1 est croissante : elle garde l’ordre.`,{t:`Comment encadrer ${un1} = ${F(un)} ?`,fort:true}],
+  text:[`On a supposé 0 ≤ ${un} &lt; 2. La fonction ${F('<i>x</i>')} = ½<i>x</i> + 1 est strictement croissante : elle garde l’ordre.`,{t:`Comment encadrer ${un1} = ${F(un)} ?`,fort:true}],
   deriv:[{tex:'0\\le u_n<2',alt:'0 ≤ u(n) < 2',r:'L’[[hypothese|hypothèse de récurrence]], au rang <i>n</i>.'}],
   pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{bornes:1},d:900}],apres:{tex:[['f(0)\\le f(u_n)<f(2)\\iff 1\\le u_{n+1}<2','f(0) ≤ f(u(n)) < f(2), soit 1 ≤ u(n+1) < 2'],['0\\le u_{n+1}<2','0 ≤ u(n+1) < 2']],html:`C’est P(<i>n</i> + 1). <b>Conclusion : pour tout <i>n</i>, 0 ≤ ${un} &lt; 2.</b> La fonction ${F('<i>x</i>')} envoie [0 ; 2[ dans [${ent(T.f_dose(0))} ; 2[ : l’intervalle <i>I</i> = [0 ; 2] vérifie ${F('<i>I</i>')} ⊂ <i>I</i>.`},opts:[
-    {t:M('f(0)\\le f(u_n)<f(2)',`${F('0')} ≤ ${F(un)} &lt; ${F('2')}`)+', car <i>f</i> est croissante',ok:true,fb:`Oui : <i>f</i> garde l’ordre, avec ${F('0')} = ${ent(T.f_dose(0))} et ${F('2')} = ${ent(T.f_dose(2))}. Cela donne ${ent(T.f_dose(0))} ≤ ${un1} &lt; 2, donc 0 ≤ ${un1} &lt; 2.`},
-    {t:M('f(0)\\ge f(u_n)>f(2)',`${F('0')} ≥ ${F(un)} > ${F('2')}`)+', car <i>f</i> renverse l’ordre',indice:`${F('0')} = ${ent(T.f_dose(0))} et ${F('2')} = ${ent(T.f_dose(2))} : une fonction croissante garde-t-elle ou renverse-t-elle l’ordre ?`,fb:`Tu as renversé l’ordre, comme pour une fonction décroissante. <i>f</i> est croissante, et ton encadrement donnerait ${ent(T.f_dose(0))} ≥ ${un1} > ${ent(T.f_dose(2))}, impossible.`},
+    {t:M('f(0)\\le f(u_n)<f(2)',`${F('0')} ≤ ${F(un)} &lt; ${F('2')}`)+', car <i>f</i> est strictement croissante',ok:true,fb:`Oui : <i>f</i> garde l’ordre, avec ${F('0')} = ${ent(T.f_dose(0))} et ${F('2')} = ${ent(T.f_dose(2))}. Cela donne ${ent(T.f_dose(0))} ≤ ${un1} &lt; 2, donc 0 ≤ ${un1} &lt; 2.`},
+    {t:M('f(0)\\ge f(u_n)>f(2)',`${F('0')} ≥ ${F(un)} > ${F('2')}`)+', car <i>f</i> renverse l’ordre',indice:`${F('0')} = ${ent(T.f_dose(0))} et ${F('2')} = ${ent(T.f_dose(2))} : une fonction croissante garde-t-elle ou renverse-t-elle l’ordre ?`,fb:`Tu as renversé l’ordre, comme pour une fonction décroissante. <i>f</i> est strictement croissante, et ton encadrement donnerait ${ent(T.f_dose(0))} ≥ ${un1} > ${ent(T.f_dose(2))}, impossible.`},
     {t:`${F(un)} &lt; 2, car ½<i>x</i> + 1 &lt; 2 pour tout réel <i>x</i>`,indice:`Teste ½<i>x</i> + 1 &lt; 2 avec <i>x</i> = 3 : est-ce vrai pour tout réel <i>x</i> ?`,fb:`Tu as écrit une hérédité sans hypothèse : ½<i>x</i> + 1 &lt; 2 est faux pour <i>x</i> = 3, qui donne ${fr(T.HEREDITE_CONTRE,1)}. Il faut partir de 0 ≤ ${un} &lt; 2.`},
-    {t:M('f(0)\\le f(u_{n+1})<f(2)',`${F('0')} ≤ ${F(un1)} &lt; ${F('2')}`)+', car <i>f</i> est croissante',indice:`Que sais-tu déjà : ${un} ou ${un1} ?`,fb:`Tu as mélangé ${un} et ${un1} : on ne sait encore rien de ${un1}, c’est ce qu’on cherche. L’hypothèse porte sur ${un} : on applique <i>f</i> à ${un}.`}]}},
+    {t:M('f(0)\\le f(u_{n+1})<f(2)',`${F('0')} ≤ ${F(un1)} &lt; ${F('2')}`)+', car <i>f</i> est strictement croissante',indice:`Que sais-tu déjà : ${un} ou ${un1} ?`,fb:`Tu as mélangé ${un} et ${un1} : on ne sait encore rien de ${un1}, c’est ce qu’on cherche. L’hypothèse porte sur ${un} : on applique <i>f</i> à ${un}.`}]}},
 {cle:'init-oubliee',beat:3,scene:'toile',set:{bornes:0},sujet:'l’initialisation ne s’oublie pas',
   text:[`Une copie démontre : si ${un} > 2, alors ½${un} + 1 > 2. Elle conclut que cette inégalité est vraie à tous les rangs.`,{t:'Qu’en penses-tu ?',fort:true}],
   pari:{apres:{html:'Sans initialisation, la récurrence ne démarre pas : l’hérédité seule ne prouve rien.'},...VF([
@@ -171,14 +171,14 @@ const STEPS=[
 {cle:'spirale',beat:4,scene:'toile',set:{f:'expm',u0:0,k:0,cad:0,zone:0,ecart:0,axeU:1,fixe:0,lecU:0,zoom:0},sujet:'f décroissante, la suite aussi ?',
   text:[`Une autre machine : ${un1} = e<sup>−${un}</sup>, avec ${U(0)} = 0.`,`Ici ${F('<i>x</i>')} = e<sup>−<i>x</i></sup> est décroissante.`,{t:`La suite (${un}) est…`,fort:true}],
   pari:{...BET([['décroissante, comme <i>f</i>',PARI_NOTE],['croissante',PARI_NOTE],['ni l’une ni l’autre',PARI_NOTE]]),reveal:[{p:{k:8},d:3800},{p:{fixe:1},d:500}],
-    apres:{tex:[['e^{-\\ell}=\\ell','e^(−ℓ) = ℓ']],html:`Les termes alternent : ${T.SPIRALE.slice(0,6).map(v=>fr(v,2)).join(' ; ')}, autour de ℓ ≈ ${fr(T.FIX_EXPM,3)}. Une fonction décroissante renverse l’ordre : ${U(0)} &lt; ${U(2)} entraîne ${U(1)} > ${U(3)}. <b>La suite n’est pas monotone, elle tourne, et pourtant elle converge vers ℓ.</b>`}}},
+    apres:{tex:[['e^{-\\ell}=\\ell','e^(−ℓ) = ℓ']],html:`Les termes alternent : ${T.SPIRALE.slice(0,6).map((v,i)=>i<2?String(v):fr(v,2)).join(' ; ')}, autour de ℓ ≈ ${fr(T.FIX_EXPM,3)}. Une fonction décroissante renverse l’ordre : ${U(0)} &lt; ${U(2)} entraîne ${U(1)} > ${U(3)}. <b>La suite n’est pas monotone, elle tourne, et pourtant elle converge vers ℓ.</b>`}}},
 /* ===== 5. converger ===== */
 {cle:'rappel',beat:5,scene:'toile',set:{f:'dose',u0:5,k:0,cb:1,diag:1,cad:0,zoom:0,fixe:0,zone:0,ecart:0,axeU:1,pt1:0,bornes:0,lecU:0,wr:0},sujet:'le sens d’une suite récurrente',
   text:['Mi-parcours : c’est le bon moment pour une pause.',`Un rappel des parties précédentes : ${U(0)} = 5 et ${un1} = ½${un} + 1.`,{t:'La suite est… et pourquoi ?',fort:true}],
   verifie:{...VF([
-    [`décroissante, car ${F('<i>x</i>')} − <i>x</i> = ½(2 − <i>x</i>) &lt; 0 pour <i>x</i> > 2`,true,`Oui : ${un} > 2, donc ${un1} − ${un} &lt; 0. Les marches descendent : ${U(1)} = ${fr(T.U_DEPART5[1],2)} &lt; ${U(0)} = 5.`],
-    ['croissante, car <i>f</i> est croissante',false,`Tu as lu le sens de la suite sur celui de <i>f</i>. Le sens de <i>f</i> ne dit pas celui de la suite : ${U(1)} = ${fr(T.U_DEPART5[1],2)} est plus petit que ${U(0)} = 5.`,`Calcule ${U(1)} : est-il plus grand ou plus petit que ${U(0)} = 5 ?`],
-    ['ni croissante ni décroissante : elle tourne autour de 2',false,`Tu as confondu avec la spirale, où <i>f</i> est décroissante. Ici <i>f</i> est croissante : les termes restent du même côté de 2, ${U(1)} = ${fr(T.U_DEPART5[1],2)}, ${U(2)} = ${fr(T.U_DEPART5[2],2)}.`,`${U(1)} = ${fr(T.U_DEPART5[1],2)} et ${U(2)} = ${fr(T.U_DEPART5[2],2)} : de quel côté de 2 sont-ils ?`]]),reveal:[{p:{k:6},d:2400}]}},
+    [`décroissante, car ${F('<i>x</i>')} − <i>x</i> = ½(2 − <i>x</i>) &lt; 0 pour <i>x</i> > 2`,true,`Oui : ${un} > 2, donc ${un1} − ${un} &lt; 0. Les marches descendent : ${U(1)} = ${fr(T.U_DEPART5[1],1)} &lt; ${U(0)} = 5.`],
+    ['croissante, car <i>f</i> est croissante',false,`Tu as lu le sens de la suite sur celui de <i>f</i>. Le sens de <i>f</i> ne dit pas celui de la suite : ${U(1)} = ${fr(T.U_DEPART5[1],1)} est plus petit que ${U(0)} = 5.`,`Calcule ${U(1)} : est-il plus grand ou plus petit que ${U(0)} = 5 ?`],
+    ['ni croissante ni décroissante : elle tourne autour de 2',false,`Tu as confondu avec la spirale, où <i>f</i> est décroissante. Ici <i>f</i> est croissante : les termes restent du même côté de 2, ${U(1)} = ${fr(T.U_DEPART5[1],1)}, ${U(2)} = ${fr(T.U_DEPART5[2],2)}.`,`${U(1)} = ${fr(T.U_DEPART5[1],1)} et ${U(2)} = ${fr(T.U_DEPART5[2],2)} : de quel côté de 2 sont-ils ?`]]),reveal:[{p:{k:6},d:2400}]}},
 {cle:'theoreme',beat:5,scene:'toile',set:{f:'dose',u0:0,k:T.U0_MARCHES,zoom:0,cad:0,fixe:0,zone:0,ecart:0,axeU:1,lecU:0,bornes:0},sujet:'le critère de convergence monotone',
   text:[`La dose monte et ne dépasse jamais ${ent(T.PLATEAU)}.`,{t:'Que peut-on affirmer à coup sûr ?',fort:true}],
   pari:{...BET([['elle converge',PARI_NOTE],['elle peut monter sans fin',PARI_NOTE],['cela dépend de son départ',PARI_NOTE]]),
@@ -203,7 +203,7 @@ const STEPS=[
 /* ===== 6. la limite ===== */
 {cle:'continuite',beat:6,scene:'toile',set:{f:'dose',u0:0,k:T.U0_MARCHES,zoom:0,cad:0,fixe:1,axeU:1,wr:0,cb:1,diag:1,zone:0,ecart:0,bornes:1},sujet:'la limite vérifie ℓ = f(ℓ)',
   text:[`Rappel de l’énigme : la dose est croissante et majorée par ${ent(T.PLATEAU)}, elle converge.`,`Supposons que (${un}) converge vers ℓ, et que <i>f</i> est continue. Alors ${F(un)} tend vers ${F('ℓ')}.`,`Or ${F(un)} = ${un1}, qui tend aussi vers ℓ.`,{t:`Donc ℓ = ${F('ℓ')}.`,fort:true}],
-  tex:[['\\ell=f(\\ell)\\quad\\text{si } f \\text{ continue sur } I,\\ f(I)\\subset I,\\ u_0\\in I,\\ (u_n)\\text{ convergente}','ℓ = f(ℓ) si f est continue sur I, f(I) ⊂ I, u(0) ∈ I et u(n) converge']]},
+  tex:[['\\ell=f(\\ell)\\quad\\text{si } f \\text{ continue sur } I \\text{ fermé},\\ f(I)\\subset I,\\ u_0\\in I,\\ (u_n)\\text{ convergente}','ℓ = f(ℓ) si f est continue sur I fermé, f(I) ⊂ I, u(0) ∈ I et u(n) converge']]},
 {cle:'limite-dose',beat:6,scene:'toile',set:{zoom:0,fixe:1,bornes:0},sujet:'justifier la convergence',
   text:['La suite de l’énigme converge.',{t:'Quelle justification écris-tu ?',fort:true}],
   verifie:{...VF([
@@ -327,7 +327,7 @@ const STEPS=[
 {cle:'bac-2-lim',beat:9,scene:'toile',set:{k:3,ecart:0},sujet:'la limite et les points fixes',
   text:[`Questions 1 c) et 2 (0,5 et 0,75 point) : croissante et majorée par e, (${un}) converge vers ℓ dans [1 ; e].`,`La limite vérifie ${F('ℓ')} = ℓ, c’est-à-dire ½(ln ℓ − 1)² = 0.`,{t:'Que vaut ℓ ?',fort:true}],
   pari:{reveal:[{p:{k:T.U0_MARCHES},d:2600}],apres:{html:'Barème du problème de 2019 (Sciences expérimentales, session normale), deuxième partie : 1 a) 0,5 ; 1 b) 0,5 ; 1 c) 0,5 ; 2) 0,75.'},...VF([
-    ['e',true,`Oui : ln ℓ = 1, donc ℓ = e. Ici la limite est le majorant, par hasard : pour la dose, ${un} &lt; 3, et la limite était 2.`],
+    ['e',true,`Oui : ln ℓ = 1, donc ℓ = e. Ici la limite est le majorant, par hasard : pour la dose, ${un} &lt; 3, et la limite était 2. La courbe touche la droite en e, sans la traverser : les marches s’en approchent très lentement, et celles qui sont tracées n’y arrivent pas.`],
     ['1',false,`Tu as pris ${U(0)} pour la limite. La suite est croissante : elle ne revient pas à 1, car ℓ ≥ ${U(1)} = 3/2.`,`La suite croît à partir de ${U(0)} = 1 : peut-elle revenir à 1 ?`],
     ['+∞',false,`Tu as oublié que (${un}) est majorée par e. Croissante et majorée, elle converge : elle ne tend pas vers +∞.`,'Une suite majorée par e peut-elle tendre vers +∞ ?']])}},
 {cle:'bac-2-cite',beat:9,scene:'toile',set:{k:T.U0_MARCHES,ecart:0},sujet:'les conditions pour écrire f(ℓ) = ℓ',
@@ -353,7 +353,7 @@ const STEPS=[
   text:['Le troisième : le point fixe.',{t:'ℓ = <i>f</i>(ℓ) a une solution. Que peut-on en conclure pour la suite ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     ['pas forcément : il faut prouver la convergence',true,`Oui : ${Sg(0)} = 2 et ${sn1} = 2${sn} − 1 ont le point fixe 1, mais ${sn} = 1 + 2<sup><i>n</i></sup> tend vers +∞.`],
-    ['elle converge vers cette solution',false,'Tu as cru que résoudre ℓ = <i>f</i>(ℓ) prouve la convergence. Elle dit où aller, si l’on y va : il faut prouver la convergence d’abord.','La suite v(n) = 1 + 2^n a le point fixe 1. Converge-t-elle ?'],
+    ['elle converge vers cette solution',false,'Tu as cru que résoudre ℓ = <i>f</i>(ℓ) prouve la convergence. Elle dit où aller, si l’on y va : il faut prouver la convergence d’abord.',`La suite ${sn} = 1 + 2<sup><i>n</i></sup> vient de <i>f</i>(<i>x</i>) = 2<i>x</i> − 1, dont le point fixe est 1. Converge-t-elle ?`],
     ['elle converge, car la suite est bornée',false,'Tu as supposé la suite bornée, ce que rien ne dit. Et bornée ne suffirait pas : (−1)<sup><i>n</i></sup> est bornée et ne converge pas.','Une suite bornée converge-t-elle toujours ? Pense à (−1)ⁿ.']])}},
 {cle:'fin',beat:10,scene:'end',set:{n:0},seq:[{p:{n:5},d:3000,w:300}],
   text:['Fin de la séance « La machine ».'],html:()=>profileHTML()}
@@ -414,7 +414,7 @@ const CTL={
       const dispo=()=>{if(S.nOk||S.nMontre)return;S.nDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
       const sync=()=>{const n=Math.round(sc.p.n);rn.value=idx();$('#on').textContent=ent(n);
         if(n>=T.SEUIL_JOURS&&!S.nOk&&!S.nMontre){S.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
-        $('#nfb').innerHTML=ty(S.nOk||S.nMontre?`Au jour 5, ${fr(D[5],4)} ; au jour 10, ${fr(D[10],4)}. Le sommet de chaque dent monte de moins en moins, et le creux tend vers 1.`:'Fais glisser le nombre de jours vers la droite. Que devient la quantité ?');};
+        $('#nfb').innerHTML=ty(S.nOk||S.nMontre?`Au jour 5, ${fr(D[5],4)} ; au jour 10, ≈ ${fmt6(D[10])}. Le sommet de chaque dent monte de moins en moins, et le creux tend vers 1.`:'Fais glisser le nombre de jours vers la droite. Que devient la quantité ?');};
       // le curseur attend le pari : manipulé avant, il donnerait la réponse
       const libre=()=>{rn.disabled=ctx.rep('plateau')==null;};libre();
       root.querySelectorAll('#body .opt').forEach(o=>o.addEventListener('click',()=>setTimeout(libre,0)));
@@ -429,7 +429,7 @@ const CTL={
       const idx=()=>T.CRANS_U0.reduce((m,v,i)=>Math.abs(v-sc.p.u0)<Math.abs(T.CRANS_U0[m]-sc.p.u0)?i:m,0);
       const dispo=()=>{if(S.uOk||S.uMontre)return;S.uDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
       const sync=()=>{ru.value=idx();$('#ou').textContent=ent(sc.p.u0);
-        $('#ufb').innerHTML=ty(S.uOk||S.uMontre?`Du dessous (−1, 0, 1) ou du dessus (3, 5, 6), les marches vont à 2 : ${U(10)} ≈ ${fr(T.U10(-1),3)} pour −1, ${fr(T.U10(6),3)} pour 6.`:'Fais glisser le départ. Où vont les marches ?');};
+        $('#ufb').innerHTML=ty(S.uOk||S.uMontre?`Du dessous (0, 1) ou du dessus (3, 5, 6), les marches vont à 2 : ${U(10)} ≈ ${fr(T.U10(0),3)} pour 0, ${fr(T.U10(6),3)} pour 6.`:'Fais glisser le départ. Où vont les marches ?');};
       const joue=()=>{ctx.stop();sc.p.u0=T.CRANS_U0[+ru.value];sc.p.k=0;sc.render();sync();ctx.tween(sc,{k:T.U0_MARCHES},1500);};
       ru.addEventListener('input',joue);
       ru.addEventListener('change',()=>{if(S.uOk||S.uMontre)return;const v=T.CRANS_U0[+ru.value];if(!S.uPos.includes(v))S.uPos.push(v);S.uEssais++;if(S.uEssais>=2)dispo();if(S.uPos.length>=2){S.uOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();sync();}});

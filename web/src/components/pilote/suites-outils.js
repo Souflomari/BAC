@@ -111,7 +111,7 @@ export const TG7 = tgeo(7), TG8 = tgeo(8);
 
 /* ---------- la machine (partie 2) ---------- */
 export const U_DEPART5 = orbite(f_dose, 5, 40);                       // u_0 = 5 : décroît vers 2
-export const CRANS_U0 = [-1, 0, 1, 3, 5, 6];                          // les départs du curseur
+export const CRANS_U0 = [0, 1, 3, 5, 6];                           // les départs du curseur
 export const U10 = (u0) => orbite(f_dose, u0, 10)[10];
 export const U0_MARCHES = 12;                                         // marches tracées de l'énigme
 
