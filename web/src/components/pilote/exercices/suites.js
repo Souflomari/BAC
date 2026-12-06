@@ -797,10 +797,10 @@ export const EXERCICES = [
             { v: Math.pow(K.v, n + 1) * gap, fb: `Tu as décalé l’exposant : $k^{${n + 1}}$. Après ${n} pas, la borne est $k^{${n}}\\,|u_0 - \\alpha|$.`, erreur: "exposant décalé" },
             { v: gap * n * K.v, fb: "Tu as multiplié par $n$ au lieu d’élever à la puissance $n$.", erreur: "puissance remplacée par un produit" },
           ], 0.001) },
-          { type: "qcm", q: "Pour un réel $k \\ge 0$ quelconque, que faut-il sur $k$ pour que cette inégalité prouve que $(u_n)$ converge vers $\\alpha$ ?", options: h.melange([
-            { t: "$0 \\le k < 1$ strictement", ok: true },
-            { t: "$k \\ge 1$ suffit", fb: "Tu as cru que $k \\ge 1$ suffit. Avec $k \\ge 1$, $k^n$ ne tend pas vers $0$ : l’inégalité ne dit rien.", erreur: "k ≥ 1" },
-            { t: "$k \\le 1$ suffit", fb: "Tu as accepté $k = 1$. Avec $k = 1$, la borne $|u_n - \\alpha| \\le |u_0 - \\alpha|$ ne tend pas vers $0$ : il faut $k < 1$ strictement.", erreur: "k ≥ 1" },
+          { type: "qcm", q: "Si $|f'(x)| \\le c$ sur $I$, avec une constante $c \\ge 0$ quelconque à la place de $k$, que faut-il sur $c$ pour que cette inégalité prouve que $(u_n)$ converge vers $\\alpha$ ?", options: h.melange([
+            { t: "$0 \\le c < 1$", ok: true },
+            { t: "$c \\ge 1$", fb: "Tu as cru que $c \\ge 1$ suffit. Avec $c \\ge 1$, $c^n$ ne tend pas vers $0$ : l’inégalité ne dit rien.", erreur: "k ≥ 1" },
+            { t: "$0 \\le c \\le 1$", fb: "Tu as accepté $c = 1$. Avec $c = 1$, la borne $|u_n - \\alpha| \\le |u_0 - \\alpha|$ ne tend pas vers $0$ : il faut $c < 1$ strictement.", erreur: "k ≥ 1" },
           ]) },
         ],
         correction: [
