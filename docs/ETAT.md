@@ -183,10 +183,12 @@ critique.
   96 constats dont 9 bloquants (7 dans les suites), gardés tels quels dans le
   [rapport 31](revue-externe/rapports/31-relectures-specialisees-logarithme-exponentielle-suites-constats.md).
   La séance s'est arrêtée le 6 décembre vers 18 h 15 UTC à la demande du propriétaire (il a besoin de son
-  usage), pendant que les correcteurs du logarithme et de l'exponentielle travaillaient. Pour reprendre : si
-  les branches locales `lentilles/logarithme` et `lentilles/exponentielle` existent encore avec des commits
-  au-dessus de 29e064b7, continuer d'elles (un correcteur par leçon, à partir des constats du rapport 31, puis
-  lecteur neuf sur le diff et reprise) ; sinon repartir du rapport 31. Aucune lecture n'est à refaire. À
+  usage). À l'arrêt, sur des branches locales non poussées : `lentilles/logarithme` corrigée (708ec218) et
+  relue par le lecteur neuf, reprise à faire ; `lentilles/exponentielle` corrigée (903419a3), à relire ;
+  `lentilles/suites` commencée seulement. Rien de cela n'est vérifié par la séance principale ni fusionné.
+  Pour reprendre, si ces branches existent encore : relancer le script de la campagne avec les mêmes
+  arguments et `resumeFromRunId: wf_b40b1491-f35` (les étapes finies sont rejouées sans coût ; la correction
+  des suites repart de zéro) ; sinon repartir du rapport 31. Aucune lecture n'est à refaire. À
   corriger avec ce lot : trois questions où 0 est accepté parce que la tolérance absolue dépasse la réponse
   (exponentielle, exercice 3 ; suites, exercices 1 et 14). **SVT (expression génétique, méiose,
   transmission) : pas commencée** (lecture, correction, vérification, reprise : le script de la campagne,
