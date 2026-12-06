@@ -1,6 +1,6 @@
 // usage: node --experimental-strip-types gen.mjs <lecon>  (lit spec-<lecon>.mjs, écrit le catalogue)
 import { register } from "node:module";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 const WEB = path.dirname(path.dirname(path.dirname(new URL(import.meta.url).pathname)));
 const PILOTE = path.join(WEB, "src/components/pilote");
@@ -56,6 +56,18 @@ for (const k of Object.keys(spec.q)) if (!steps.some((s) => String(s.cle) === k 
 const m = await import(path.join(PILOTE, `exercices/${lecon}.js`));
 const liste = Object.values(m).find((v) => Array.isArray(v) && v.every((x) => x && typeof x.gen === "function")) ?? [];
 const glignes = [];
+// Un tableau du spec est lu dans l'ordre où les libellés apparaissent au tirage. Quand une correction change cet
+// ordre, les étiquettes glissent d'un libellé à l'autre sans bruit (exponentielle, exp-signe ; expression génétique,
+// adn-arn : deux bloquants trouvés par la relecture du diff, le 6 décembre). On compare donc avec la fiche déjà
+// écrite : un libellé qui change d'étiquette sous un tableau arrête la génération.
+const ancienne = (() => {
+  const f = path.join(WEB, `src/lib/apprentissage-catalogue/${lecon}.ts`), o = {};
+  if (!existsSync(f)) return o;
+  for (const b of readFileSync(f, "utf8").matchAll(/^    ("(?:[^"\\]|\\.)*"): \{\n      capacites:[^\n]*\n      erreurs: \{\n([\s\S]*?)\n      \},/gm)) {
+    try { o[JSON.parse(b[1])] = JSON.parse(`{${b[2].trim().replace(/,$/, "")}}`); } catch { /* fiche écrite à la main : pas de comparaison */ }
+  }
+  return o;
+})();
 for (const ex of liste) {
   const lib = []; const nopt = new Map();
   for (let g = 0; g < 400; g++) { let t; try { t = ex.gen(hasard(g)); } catch { continue; }
@@ -73,6 +85,8 @@ for (const ex of liste) {
   const er = lib.map((l, i) => {
     const e = lab(etiq(l, i));
     if (e === "?") errs.push(`${ex.id}: libellé sans étiquette ${J(l)}`);
+    const avant = ancienne[ex.id]?.[l];
+    if (!parLib && avant && avant !== e && !process.env.ETIQUETTES_CHANGEES) errs.push(`${ex.id}: « ${l} » passerait de ${avant} à ${e} sous un tableau lu par position. Si l'ordre des libellés a changé, écris la table du spec en { "libellé": "étiquette" } ; si le changement est voulu, relance avec ETIQUETTES_CHANGEES=1.`);
     if (e !== "aucune" && e !== "inattention" && !ids.has(e) && !(spec.nouvelles || []).includes(e)) errs.push(`${ex.id}: conception inconnue ${e}`);
     if (e === "aucune") stats.gauc++; else if (e === "inattention") stats.ginat++; else stats.gconc++;
     return `${J(l)}: ${J(e)}`;

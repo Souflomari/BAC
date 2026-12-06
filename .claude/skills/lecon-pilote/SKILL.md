@@ -67,7 +67,9 @@ node scripts/typo-francaise.mjs --porte /pilote/<nom>
 ```
 
 Un libellé d'option changé : régénère le catalogue
-(`node --experimental-strip-types scripts/apprentissage-gen/gen.mjs <nom>`).
+(`node --experimental-strip-types scripts/apprentissage-gen/gen.mjs <nom>`). Si la génération s'arrête sur un libellé qui
+« passerait de X à Y », ta correction a changé l'ordre dans lequel les libellés d'erreur apparaissent, et le
+tableau du spec, lu par position, décalait les étiquettes : écris cette table en `{ "libellé": "étiquette" }`.
 
 ## 5. Regarder
 
