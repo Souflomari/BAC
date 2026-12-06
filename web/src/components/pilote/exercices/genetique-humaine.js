@@ -88,15 +88,15 @@ const ex1 = {
     const corr = mode === "AR" ? [
       { t: `Le premier geste est de repérer le couple décisif : ${parents}, sains, et leur enfant malade ${L(ev.enfant)}.` },
       { t: `Dominance : ${parents}, sains, ont un enfant malade : l’allèle est récessif.` },
-      { t: `Chromosome : ${L(ev.fille)} est une fille malade, donc pas Y ; son père ${L(ev.pere)} est sain, donc pas X ; l’allèle est porté par un autosome. Mode de transmission : autosomique récessif (barème indicatif).` },
+      { t: `Chromosome : ${L(ev.fille)} est une fille malade, donc pas Y ; son père ${L(ev.pere)} est sain, donc pas X ; l’allèle est porté par un autosome. Mode de transmission : autosomique récessif.` },
     ] : mode === "XR" ? [
       { t: `Le premier geste est de repérer le couple décisif : ${parents}, sains, et leur fils malade ${L(ev.enfant)}.` },
       { t: `Dominance : ${parents}, sains, ont un fils malade : l’allèle est récessif.` },
-      { t: `Chromosome : ${L(ev.pere)} ne porte pas l’allèle et donne son Y à son fils ${L(ev.fils)}, qui est pourtant malade : ni Y ni un autosome ne l’expliquent, l’allèle vient de la mère et il est porté par X. Mode de transmission : récessif lié au chromosome X (barème indicatif).` },
+      { t: `Chromosome : ${L(ev.pere)} ne porte pas l’allèle et donne son Y à son fils ${L(ev.fils)}, qui est pourtant malade : ni Y ni un autosome ne l’expliquent, l’allèle vient de la mère et il est porté par X. Mode de transmission : récessif lié au chromosome X.` },
     ] : [
       { t: `Le premier geste est de repérer le couple décisif : ${L(ev.homo)} (homozygote, saine) et son enfant malade ${L(ev.enfant)}.` },
       { t: `Dominance : ${L(ev.homo)}, homozygote saine, ne donne que l’allèle normal ; son enfant malade tient donc l’allèle de la maladie de son père : l’allèle est dominant.` },
-      { t: `Chromosome : des femmes sont malades, donc pas Y ; ${couple}, donc pas X ; l’allèle est porté par un autosome. Mode de transmission : autosomique dominant (barème indicatif).` },
+      { t: `Chromosome : des femmes sont malades, donc pas Y ; ${couple}, donc pas X ; l’allèle est porté par un autosome. Mode de transmission : autosomique dominant.` },
     ];
     return {
       enonce: `<p>L’arbre ci-dessous est celui d’une famille dont certains membres sont atteints d’une maladie héréditaire (carré : homme, cercle : femme, symbole plein : malade). ${don}${don ? "d" : "D"}éterminez le mode de transmission de cette maladie. ${NB_AR(l[0], l[1])}</p>`,
@@ -167,7 +167,7 @@ const ex2 = {
       enonce: `<p>Dans cette famille, l’allèle responsable de la maladie est ${nom}. ${mode === "AD" ? `${L(A.ev.homo)} est homozygote. ` : mode === "XR" ? `${L(A.ev.pere)} ne porte pas l’allèle de la maladie. ` : ""}${NB_AR(a, b)}</p>`,
       figure: svgArbre(fam, sels.map((p) => p.id)),
       questions,
-      correction: sels.map((p) => ({ t: `${L(p.id)} : ${fmt(p, certains[p.id][0])}, car ${raison(p, certains[p.id][0])} (barème indicatif).` })),
+      correction: sels.map((p) => ({ t: `${L(p.id)} : ${fmt(p, certains[p.id][0])}, car ${raison(p, certains[p.id][0])}.` })),
     };
   },
 };
@@ -245,9 +245,9 @@ const ex3 = {
       questions,
       correction: [
         { t: `Gamètes ${parent1} : ${lignesG}.` },
-        { t: `Échiquier : ${N} cases, dont ${ill} ${ill > 1 ? "correspondent" : "correspond"} à un enfant malade${lieX ? ` (${fils.length} garçons, ${filles.length} filles)` : ""}.` },
+        { t: `Échiquier : ${N} cases${lieX ? ` (${fils.length} garçons, ${filles.length} filles)` : ""}, dont ${ill} ${ill > 1 ? "correspondent" : "correspond"} à un enfant malade.` },
         { t: denom },
-        { t: `La probabilité d’avoir ${texte} est ${F(p)} (barème indicatif).` },
+        { t: `La probabilité d’avoir ${texte} est ${F(p)}.` },
         ...(schema ? [{ t: lieX ? "Schéma : la mère a deux X, un allèle sur chacun ; le père a un X qui porte un allèle et un Y qui n’en porte pas ; chaque gamète reçoit un seul gonosome." : "Schéma : chaque parent a deux chromosomes de la paire, un allèle sur chacun ; chaque gamète reçoit un seul chromosome de la paire." }] : []),
       ],
     };
@@ -285,7 +285,7 @@ const ex4 = {
       corr.push({ t: conj === `${a}//${b}` ? `Le risque est le produit : ${fLab(p1[0], p1[1])} × ${fLab(1, 4)} = ${fLab(risque[0], risque[1])}.` : "Le conjoint est homozygote normal : le risque est nul." });
     }
     return {
-      enonce: `<p>Une maladie est autosomique récessive. Deux parents sains, ${L("II1")} et ${L("II2")}, ont un enfant malade, ${L("III1")}, puis une fille saine, ${L("III2")}. Exercice d’entraînement (barème indicatif). ${NB_AR(a, b)}</p>`,
+      enonce: `<p>Une maladie est autosomique récessive. Deux parents sains, ${L("II1")} et ${L("II2")}, ont un enfant malade, ${L("III1")}, puis une fille saine, ${L("III2")}. ${NB_AR(a, b)}</p>`,
       questions, correction: corr,
     };
   },
@@ -306,7 +306,7 @@ const ex5 = {
           opt("un chromosome raccourci, à l’endroit du gène", false, "Tu as cru qu’une mutation se voit au caryotype. Une substitution d’un seul nucléotide ne change ni le nombre ni l’aspect des chromosomes.", "mutation visible au caryotype"),
           opt(`${NORMAL + 1} chromosomes, dont un en trop`, false, "Tu as cru que toute maladie héréditaire est une anomalie du nombre. Une maladie génique laisse un caryotype normal.", "mutation visible au caryotype"),
         ]) }],
-        correction: [{ t: "Le caryotype compte et range les chromosomes ; il ne montre pas les allèles (barème indicatif)." }],
+        correction: [{ t: "Le caryotype compte et range les chromosomes ; il ne montre pas les allèles." }],
       };
     }
     const S = h.pick(SYNDROMES), K = caryo(S.sx, S.t21), homme = sexeDe(S.sx) === "homme";
@@ -367,7 +367,7 @@ const ex6 = {
     return {
       enonce: `<p>On étudie la méiose d’${paire === "21" ? "un parent" : "une mère"}, en suivant une seule paire : la ${lib}. À l’${division === 1 ? "anaphase I, les deux chromosomes homologues partent au même pôle" : "anaphase II, dans une seule des deux cellules, les deux chromatides sœurs partent au même pôle"}.</p>`,
       questions,
-      correction: [{ t: `${anormaux} cellules sur quatre sont anormales : ${G.map(etiqN).join(", ")} (barème indicatif).` }, { t: ligne2 }],
+      correction: [{ t: `${anormaux} cellules sur quatre sont anormales : ${G.map(etiqN).join(", ")}.` }, { t: ligne2 }],
     };
   },
 };

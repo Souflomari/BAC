@@ -499,10 +499,10 @@ export function arbreExo(h, mode) {
 /** l'arbre en SVG (jetons de couleur), pour la figure d'un exercice ; `hl` : individus encadrés */
 export function svgArbre(fam, hl = []) {
   const n = fam.rows.length, D = disposer(fam, { gauche: 90, droite: 960, haut: 70, bas: 70 + (n - 1) * 130 });
-  const yb = (y) => y + Math.min(D.S / 2 + 40, D.dy - D.S / 2 - 12);
+  const yb = (y) => y + Math.min(D.S / 2 + 48, D.dy - D.S / 2 - 12);
   const f1 = (v) => v.toFixed(1), h = D.S / 2, encre = "var(--color-text-primary)", fond = "var(--color-surface-base)", gris = "var(--color-text-secondary)", acc = "var(--color-signal)";
   let g = "";
-  fam.rows.forEach((r, gi) => { g += `<text x="20" y="${f1(D.pos[r[0]].y + 8)}" font-size="22" font-weight="700" fill="${gris}">${ROM[gi]}</text>`; });
+  fam.rows.forEach((r, gi) => { g += `<text x="20" y="${f1(D.pos[r[0]].y + 8)}" font-size="28" font-weight="700" fill="${gris}">${ROM[gi]}</text>`; });
   D.unions.forEach((u) => {
     const a = D.pos[u.a], b = D.pos[u.b], xa = Math.min(a.x, b.x) + h, xb = Math.max(a.x, b.x) - h;
     g += `<line x1="${f1(xa)}" y1="${f1(a.y)}" x2="${f1(xb)}" y2="${f1(a.y)}" stroke="${encre}" stroke-width="2.5"/>`;
@@ -512,8 +512,8 @@ export function svgArbre(fam, hl = []) {
   fam.pers.forEach((p) => {
     const { x, y } = D.pos[p.id], fill = p.ill ? encre : fond;
     g += p.sx === "M" ? `<rect x="${f1(x - h)}" y="${f1(y - h)}" width="${f1(D.S)}" height="${f1(D.S)}" fill="${fill}" stroke="${encre}" stroke-width="3"/>` : `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(h)}" fill="${fill}" stroke="${encre}" stroke-width="3"/>`;
-    g += `<text x="${f1(x)}" y="${f1(y + h + 24)}" text-anchor="middle" font-size="21" fill="${encre}">${lab(p.id)}</text>`;
-    if (hl.includes(p.id)) g += `<rect x="${f1(x - h - 8)}" y="${f1(y - h - 8)}" width="${f1(D.S + 16)}" height="${f1(D.S + 46)}" rx="10" fill="none" stroke="${acc}" stroke-width="4"/>`;
+    g += `<text x="${f1(x)}" y="${f1(y + h + 30)}" text-anchor="middle" font-size="28" fill="${encre}">${lab(p.id)}</text>`;
+    if (hl.includes(p.id)) g += `<rect x="${f1(x - h - 8)}" y="${f1(y - h - 8)}" width="${f1(D.S + 16)}" height="${f1(D.S + 54)}" rx="10" fill="none" stroke="${acc}" stroke-width="4"/>`;
   });
   const H = 70 + (n - 1) * 130 + 80;
   return `<svg viewBox="0 0 1000 ${H}" role="img" aria-label="Un arbre généalogique sur ${n} générations : carré, un homme ; cercle, une femme ; symbole plein, une personne malade">${g}</svg>`;
