@@ -23,7 +23,7 @@ import {
   fr, ent, sciH, TN, outilsRc,
   E_V, R_OHM, C_F, TAU, I0, T_MAX, uC, U63, U37, I_TAU, T_HALF, MOITIE, DUREE_5, PARTS_N, chargePart, dechPart,
   N_PAS, DT_PAS, REDUC, T_FAUX37, uPas, dUPas, iPas, qPas, U_10, U_10_EXACT, EE_12, EE_24, FOIS_ENERGIE, OSC_S_DIV, OSC_DIV,
-  CRANS_R, CRANS_C, CRANS_E, S22, S21, S18, S25,
+  CRANS_R, CRANS_C, CRANS_E, S22, S21, S18, S25, DQ_DT_MS, DQ_Q0, DQ_Q1,
 } from "./dipole-rc-outils";
 import { scenesA } from "./dipole-rc-scenes-a";
 import { scenesB } from "./dipole-rc-scenes-b";
@@ -114,7 +114,7 @@ const BEATS=[
 
 const U_SAV=4;
 const QA=3.0;
-const QA0=2.0, QA1=4.0, DTQ=4.0;                 // dq/dt : µC, µC, ms, donc des mA
+const QA0=DQ_Q0, QA1=DQ_Q1, DTQ=DQ_DT_MS;          // dq/dt : µC, µC, ms (donc des mA), calculés à t = τ dans les outils
 const iQ=(QA1-QA0)/DTQ;
 const reste=k=>E_V-uPas(k);                      // ce qui reste à charger après k pas
 const STEPS=[
@@ -237,13 +237,13 @@ const STEPS=[
     [`se choisit librement, seul le signe compte`,false,`On choisit le sens de ${ih}, mais « convention récepteur » fixe ensuite la flèche de ${uCh} : à l’opposé de ${ih}.`,'Une fois i orienté, où place-t-on la flèche de la tension d’un récepteur ?']]),
     reveal:[{p:{fu:1,fa:'uC'},d:700}],
     apres:{html:`<p class="small">Comme dans les sujets 2021 et 2025 : ${ih} vers le bas dans le condensateur, ${uCh} vers le haut.</p>`}}},
-{cle:'dqdt',beat:4,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.4,fi:1,fu:1,nm:1}),sujet:'i = dq/dt',
-  text:[`Avec ces flèches, ${ih} est la dérivée de ${qh} : c’est <i>I</i> = <i>Q</i>/Δ<i>t</i> sur une durée très courte.`,`K est en position 1. Pendant ${fr(DTQ,1)} ms, ${qh} passe de ${fr(QA0,1)} µC à ${fr(QA1,1)} µC. Que vaut ${ih}, supposé constant ?`],
+{cle:'dqdt',beat:4,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.2,fi:1,fu:1,nm:1}),sujet:'i = dq/dt',
+  text:[`Avec ces flèches, ${ih} est la dérivée de ${qh} : c’est <i>I</i> = <i>Q</i>/Δ<i>t</i> sur une durée très courte.`,`K est en position 1. Pendant ${ent(DTQ)} ms, ${qh} passe de ${ent(QA0)} µC à ${ent(QA1)} µC. Que vaut ${ih}, supposé constant ?`],
   tex:[[tx`i=\dfrac{\mathrm{d}q}{\mathrm{d}t}`,'i = dq/dt']],
   verifie:{...VF([
-    [`+${fr(iQ,2)} mA`,true,`Oui : ${qh} augmente de ${fr(QA1-QA0,1)} µC en ${fr(DTQ,1)} ms, donc ${ih} = Δ${qh}/Δ<i>t</i> = ${fr(iQ,2)} mA, positif : ${ih} circule dans le sens de sa flèche.`],
+    [`+${fr(iQ,2)} mA`,true,`Oui : ${qh} augmente de ${ent(QA1-QA0)} µC en ${ent(DTQ)} ms, donc ${ih} = Δ${qh}/Δ<i>t</i> = ${fr(iQ,2)} mA, positif : ${ih} circule dans le sens de sa flèche.`],
     [`+${fr(DTQ/(QA1-QA0),1)} mA`,false,'Tu as divisé la durée par la charge. Un débit est une charge par seconde : Δq/Δt.','Un débit de charge, c’est une charge par seconde ou une seconde par charge ?'],
-    [`+${fr(QA1/DTQ,1)} mA`,false,`Tu as pris la charge finale au lieu de la variation. Δ${qh} = ${fr(QA1,1)} − ${fr(QA0,1)} = ${fr(QA1-QA0,1)} µC.`,'Faut-il la charge finale, ou ce qu’elle a varié ?']])}},
+    [`+${fr(QA1/DTQ,1)} mA`,false,`Tu as pris la charge finale au lieu de la variation. Δ${qh} = ${ent(QA1)} − ${ent(QA0)} = ${ent(QA1-QA0)} µC.`,'Faut-il la charge finale, ou ce qu’elle a varié ?']])}},
 {cle:'ed-maille',beat:4,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.3,...ALL}),sujet:'la loi des mailles avec les flèches du schéma',
   text:['Dans une boucle en série, le même courant <i>i</i> traverse <i>R</i> et <i>C</i>.','K est en position 1. Avec les flèches du schéma, la loi d’additivité des tensions s’écrit…'],
   pari:{label:'Dans la maille ?',
@@ -284,7 +284,7 @@ const STEPS=[
   text:[`Vérifie que ${uCh} = <i>A</i>(1 − ${eTau}) est solution de ${RCh} ${dudt} + ${uCh} = ${Eh}.`,`Cette forme part de 0 ; <i>A</i> est une tension, ${th_} une durée à trouver.`],
   tex:[[tx`u_C=A\left(1-e^{-t/\tau}\right)`,'uC = A (1 − e^(−t/τ))'],[tx`\dfrac{\mathrm{d}u_C}{\mathrm{d}t}=\dfrac{A}{\tau}\,e^{-t/\tau}`,'duC/dt = (A/τ) e^(−t/τ)']],
   pari:{label:'On remplace dans l’équation',
-    apres:{tex:[[tx`A\left(\dfrac{RC}{\tau}-1\right)e^{-t/\tau}+A=E`,'A (RC/τ − 1) e^(−t/τ) + A = E']],html:'<p class="small">On a regroupé les deux termes en e<sup>−t/τ</sup>. Cette vérification est demandée au sujet 2019 (question 2) et au sujet 2022 (question 1.2).</p>'},
+    apres:{tex:[[tx`A\left(\dfrac{RC}{\tau}-1\right)e^{-t/\tau}+A=E`,'A (RC/τ − 1) e^(−t/τ) + A = E']],html:'<p class="small">On a regroupé les deux termes en e<sup>−t/τ</sup>. Cette vérification est demandée au sujet 2019 (question 2) ; au sujet 2022, la solution est donnée et sert à établir <i>i</i>(<i>t</i>) (question 1.2.1).</p>'},
     ...VF([
     [`${RCh} (<i>A</i>/${th_}) ${eTau} + <i>A</i> − <i>A</i> ${eTau} = ${Eh}`,true,`Oui : ${uCh} = <i>A</i> − <i>A</i> ${eTau} et ${dudt} = (<i>A</i>/${th_}) ${eTau}, remplacés dans l’équation.`],
     [`${RCh} (<i>A</i>/${th_}) ${eTau} + <i>A</i> ${eTau} = ${Eh}`,false,`Tu as remplacé ${uCh} par <i>A</i> ${eTau}. ${uCh} vaut <i>A</i>(1 − ${eTau}).`,'Que vaut u_C : A e^(−t/τ) ou A(1 − e^(−t/τ)) ?'],
@@ -462,13 +462,13 @@ const STEPS=[
     [`divise ${Rh} par deux`,false,`Tu as fait l’inverse : ${th_} = ${RCh} serait divisé par deux, et la charge deux fois plus courte.`,'Diviser R par deux allonge-t-il ou raccourcit-il τ ?']])}},
 
 /* ===== 11. au bac ===== */
-{cle:'bac',beat:11,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.3,fi:0,fu:0,fr:0,fe:0,sub:'le montage du sujet, sans la bobine'}),
+{cle:'bac',beat:11,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.3,fi:0,fu:0,fr:0,fe:0,sub:'le montage de la leçon : même boucle de charge que le sujet'}),
   text:[`Bac PC 2022, session normale, exercice 3, question 1.1 (${fr(S22.bareme[0],2)} pt).`,`Montrer que l’équation différentielle de ${uCh} s’écrit ${dudt} + ${uCh}/(${RCh}) = ${Eh}/(${RCh}).`,'Quel est ton premier geste ?'],
   pari:{reveal:[{p:{...ALL},d:900}],...BET([
     ['Écrire l’additivité des tensions dans la maille, avec les flèches du schéma',`Oui : ${uRh} + ${uCh} = ${Eh}, avec les flèches du schéma, est le point de départ de toute la question.`,1],
-    ['Dériver la solution donnée en 1.2 et la remplacer','Tu as pris la question 1.1 pour la 1.2. Dériver une solution, c’est la vérifier ; ici, on établit l’équation, avec la maille.'],
+    ['Dériver la solution donnée en 1.2 et la remplacer','Tu as pris la question 1.1 pour la 1.2.1 : dériver la solution donnée sert à établir l’intensité. Ici, on établit l’équation, avec la maille.'],
     ['Lire τ sur la courbe (T)','Aucune valeur n’est demandée en 1.1. Commence par l’équation : l’additivité des tensions dans la maille.']])}},
-{cle:'bac-ed',beat:11,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.3,...ALL,sub:'le montage du sujet, sans la bobine'}),sujet:'la forme normalisée de l’équation',
+{cle:'bac-ed',beat:11,scene:'circuit',set:CI({jeu:'rc',K:1,t:0.3,...ALL,sub:'le montage de la leçon : même boucle de charge que le sujet'}),sujet:'la forme normalisée de l’équation',
   text:['Voici ta copie pour la question 1.1 du sujet 2022 : les quatre premières lignes sont écrites.','Il reste la ligne que l’énoncé demande.'],
   tex:[[tx`u_R+u_C=E`,'uR + uC = E'],[tx`u_R=R\,i`,'uR = R i'],[tx`i=\dfrac{\mathrm{d}q}{\mathrm{d}t}=C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}`,'i = dq/dt = C duC/dt'],[tx`RC\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}+u_C=E`,'RC duC/dt + uC = E']],
   pari:{label:'Dernière ligne',

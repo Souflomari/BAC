@@ -57,6 +57,9 @@ export const uC = (t, E = E_V, tau = TAU) => E * (1 - Math.exp(-t / tau));
 export const uR = (t, E = E_V, tau = TAU) => E * Math.exp(-t / tau);
 export const iC = (t, E = E_V, R = R_OHM, tau = TAU) => (E / R) * Math.exp(-t / tau);
 export const qC = (t, E = E_V, C = C_F, tau = TAU) => C * E * (1 - Math.exp(-t / tau));
+/** i = dq/dt sur une durée courte, à t = τ : q à t = τ, puis 100 ms plus tard (µC, arrondis comme affichés) ; µC par ms = mA */
+export const DQ_DT_MS = 100;
+export const DQ_Q0 = Math.round(qC(TAU) * 1e6), DQ_Q1 = Math.round(qC(TAU + DQ_DT_MS * 1e-3) * 1e6);
 export const uDech = (t, E = E_V, tau = TAU) => E * Math.exp(-t / tau);
 export const iDech = (t, E = E_V, R = R_OHM, tau = TAU) => -(E / R) * Math.exp(-t / tau);
 export const dechPart = (n) => Math.exp(-n);                  // part qui reste à t = nτ (décharge, ou u_R)

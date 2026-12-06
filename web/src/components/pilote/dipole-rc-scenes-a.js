@@ -43,7 +43,7 @@ const C1 = { x: PV.x - DX, y: YT - DY }, C2 = { x: PV.x - DX, y: YT + DY };   //
 const X2 = 260;                                           // le fil de la borne (2) rejoint le fil du bas ici
 const RX0 = 520, RX1 = 640, RH = 40;                      // le conducteur ohmique
 const GY = (YT + YB) / 2 - 10, GR = 36;                   // le générateur : centre et rayon
-const YA = 345, YBP = 385, PW = 176;                      // armatures A (haut) et B (bas), largeur
+const YA = 345, YBP = 411, PW = 176;                      // armatures A (haut) et B (bas), largeur
 const XP1 = 700, XP2 = XR, PW2 = 64;                      // les deux condensateurs en parallèle
 const LAMP = { x: (RX0 + RX1) / 2, y: YT, r: 30 };
 const SLOTS = [22, -22, 54, -54, 84, -84];                // les charges, du centre vers les bords (le fil passe au centre)
@@ -127,8 +127,8 @@ scene("circuit", {
     lab(this.noms, XR - PW / 2 - 16, YA + 12, "A", "rc-g s-ink", "end", 36);
     lab(this.noms, XR - PW / 2 - 16, YBP + 12, "B", "rc-g s-ink", "end", 36);
     // les charges : six places par armature, du centre vers les bords
-    this.qA = SLOTS.map((o) => charge(L, XR + o, YA - 24, true));
-    this.qB = SLOTS.map((o) => charge(L, XR + o, YBP + 24, false));
+    this.qA = SLOTS.map((o) => charge(L, XR + o, YA + 18, true));
+    this.qB = SLOTS.map((o) => charge(L, XR + o, YBP - 18, false));
     // les flèches de la convention récepteur, avec leur étiquette
     this.aI = fleche(L, XR, 252, XR, 298);
     this.aIt = lab(L, XR - 20, 286, "*i*", "rc-g s-ink", "end", 36);
@@ -176,8 +176,8 @@ scene("circuit", {
     lab(K, CX - CW / 2 - 18, CA + 9, "A", "rc-g s-ink", "end", 36);
     lab(K, CX - CW / 2 - 18, CB + 9, "B", "rc-g s-ink", "end", 36);
     const SL = [44, -44, 104, -104, 164, -164];
-    this.kA = SL.map((o) => charge(K, CX + o, CA - 30, true));
-    this.kB = SL.map((o) => charge(K, CX + o, CB + 30, false));
+    this.kA = SL.map((o) => charge(K, CX + o, CA + 30, true));
+    this.kB = SL.map((o) => charge(K, CX + o, CB - 30, false));
 
     /* ----- la bouteille de Leyde, en schéma ----- */
     const Y = this.Y = E("g", {}, g);
