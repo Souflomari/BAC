@@ -17,13 +17,14 @@ const donneesLn = (bases) =>
 const puiss = (b, e) => (e === 1 ? `${b}` : `${b}^{${e}}`);
 const pgcd = (x, y) => (y ? pgcd(y, x % y) : Math.abs(x));
 /** n/d en TeX, simplifiée, le signe devant (entier si possible). */
-const fracTex = (n, d) => {
+const fracTex = (n, d, grand = false) => {
   if (d < 0) [n, d] = [-n, -d];
   const g = pgcd(Math.abs(n), d) || 1,
     N = n / g,
     D = d / g;
   if (D === 1) return `${N}`;
-  return N < 0 ? `-\\frac{${-N}}{${D}}` : `\\frac{${N}}{${D}}`;
+  const f = grand ? "\\dfrac" : "\\frac";
+  return N < 0 ? `-${f}{${-N}}{${D}}` : `${f}{${N}}{${D}}`;
 };
 /** Un intervalle ouvert comme dans les sujets : ]a,b[ */
 const itv = (lo, hi) => `\\left]${lo},${hi}\\right[`;
@@ -139,7 +140,7 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `\\ln\\frac{${a}}{${puiss(b, p)}} = \\ln ${a} - \\ln ${puiss(b, p)}`, r: "Le logarithme d’un quotient est la différence des logarithmes." },
-          { tex: `\\ln\\frac{${a}}{${puiss(b, p)}} = \\ln ${a} - ${coef(p)}\\ln ${b}`, r: "L’exposant descend." },
+          ...(p > 1 ? [{ tex: `\\ln\\frac{${a}}{${puiss(b, p)}} = \\ln ${a} - ${coef(p)}\\ln ${b}`, r: "L’exposant descend." }] : []),
           { tex: `\\ln\\frac{${a}}{${puiss(b, p)}} \\approx ${frTex(v, 2)}`, r: `Le signe dit si $\\frac{${a}}{${puiss(b, p)}}$ est plus grand ou plus petit que 1.` },
         ],
       };
@@ -178,12 +179,15 @@ export const EXERCICES = [
             reponse: Math.log(a + b) - Math.log(a * b),
             tol: { abs: 0.015 },
             indice: "Calcule chaque terme séparément, puis soustrais. Si la règle de l’élève était juste, tu trouverais 0.",
-            pieges: [{ v: 0, fb: "Tu trouves 0 ? Recalcule : ln(a + b) et ln a + ln b ne sont pas égaux.", erreur: "ln(a + b) = ln a + ln b" }],
+            pieges: [{ v: 0, fb: "Tu trouves 0 ? Recalcule : ln(a + b) et ln a + ln b ne sont pas égaux.", erreur: "ln(a + b) = ln a + ln b" },
+              { v: -(Math.log(a + b) - Math.log(a * b)), fb: "Tu as fait la soustraction dans l’autre sens : on demande $\\ln(" + (a + b) + ") - (\\ln " + a + " + \\ln " + b + ")$.", erreur: "soustraire dans l’autre sens" },
+            ],
           },
         ],
         correction: [
           { tex: `\\ln ${a} + \\ln ${b} = \\ln(${a} \\times ${b}) = \\ln ${a * b}`, r: "La règle du cours transforme un produit en somme, et inversement." },
           { tex: `\\ln(${a + b}) \\approx ${frTex(Math.log(a + b), 3)} \\quad\\text{et}\\quad \\ln ${a * b} \\approx ${frTex(Math.log(a * b), 3)}`, r: "Les deux nombres sont différents : l’élève s’est trompé." },
+          { tex: `\\ln(${a + b}) - \\ln ${a * b} \\approx ${frTex(Math.log(a + b) - Math.log(a * b), 2)} \\neq 0`, r: "La différence n’est pas nulle." },
           { t: "Aucune formule ne découpe le logarithme d’une somme." },
         ],
       };
@@ -219,12 +223,12 @@ export const EXERCICES = [
         questions: choix.map((x) => ({
           type: "qcm",
           q: `$${x.s}$`,
-          options: h.melange([
+          options: [
             x.vrai ? { t: "Vrai", ok: true } : { t: "Vrai", fb: x.pourquoi, erreur: x.erreur },
             x.vrai ? { t: "Faux", fb: x.pourquoi, erreur: `douter d’une règle juste (la confondre avec « ${x.erreur} »)` } : { t: "Faux", ok: true },
-          ]),
+          ],
         })),
-        correction: choix.map((x, i) => ({ tex: x.s, r: `${i + 1}. ${x.pourquoi}` })),
+        correction: choix.map((x, i) => ({ tex: `\\text{${x.vrai ? "Vrai" : "Faux"} :}\\ ${x.s}`, r: `${i + 1}. ${x.pourquoi}` })),
       };
     },
   },
@@ -232,12 +236,12 @@ export const EXERCICES = [
   /* 5 — le signe de ln(x − a) */
   {
     id: "ln-signe",
-    titre: "Le signe de ln(x − a)",
+    titre: "Le signe d’un logarithme",
     niveau: 1,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10"],
     erreurs: ["ln x < 0 sur ]0,1[ oublié", "oublier l’ensemble de définition", "confondre x et x − a"],
     gen(h) {
-      const a = h.int(-3, 5);
+      const a = h.pick([-3, -2, -1, 1, 2, 3, 4, 5]);
       const u = xm(a);
       const opts = [
         { t: `$${itv(a, a + 1)}$`, ok: true },
@@ -286,31 +290,32 @@ export const EXERCICES = [
   /* 6 — l'ensemble de définition de ln(px + q) */
   {
     id: "ln-domaine",
-    titre: "L’ensemble de définition de ln(px + q)",
+    titre: "Où un logarithme est-il défini ?",
     niveau: 1,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10", "maths-sexp 1.2.22"],
-    erreurs: ["≥ au lieu de >", "garder le sens de l’inégalité en divisant par un négatif", "recopier ]0,+∞[ sans calcul"],
+    erreurs: ["≥ au lieu de >", "garder le sens de l’inégalité en divisant par un négatif", "changer le sens de l’inégalité sans raison", "recopier ]0,+∞[ sans calcul"],
     gen(h) {
       const p = h.pick([-3, -2, -1, 1, 2, 3]),
         q = h.pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
       const expr = `${kx(p)} ${sg(q)}`;
       const r = -q / p,
         rt = fracTex(-q, p);
-      const bon = p > 0 ? itv(rt, "+\\infty") : itv("-\\infty", rt);
+      const rtD = fracTex(-q, p, true);
+      const bon = p > 0 ? itv(rtD, "+\\infty") : itv("-\\infty", rtD);
       const opts = [
         { t: `$${bon}$`, ok: true },
         {
-          t: p > 0 ? `$\\left[${rt},+\\infty\\right[$` : `$\\left]-\\infty,${rt}\\right]$`,
+          t: p > 0 ? `$\\left[${rtD},+\\infty\\right[$` : `$\\left]-\\infty,${rtD}\\right]$`,
           fb: `En $x = ${rt}$, on a $${expr} = 0$, et $\\ln 0$ n’existe pas : la borne est exclue, crochet ouvert.`,
           erreur: "≥ au lieu de >",
         },
         {
-          t: `$${p > 0 ? itv("-\\infty", rt) : itv(rt, "+\\infty")}$`,
+          t: `$${p > 0 ? itv("-\\infty", rtD) : itv(rtD, "+\\infty")}$`,
           fb:
             p > 0
-              ? `$${expr} > 0$ donne $x > ${rt}$ : on divise par $${p} > 0$, le sens ne change pas.`
+              ? `$${expr} > 0$ donne $x > ${rt}$ : le sens de l’inégalité ne change pas.`
               : `En divisant par $${p} < 0$, le sens de l’inégalité change : $${expr} > 0$ donne $x < ${rt}$.`,
-          erreur: "garder le sens de l’inégalité en divisant par un négatif",
+          erreur: p > 0 ? "changer le sens de l’inégalité sans raison" : "garder le sens de l’inégalité en divisant par un négatif",
         },
       ];
       if (!(p > 0 && r === 0)) opts.push({ t: "$]0,+\\infty[$", fb: `C’est l’ensemble de définition de $\\ln x$. Ici, c’est $${expr}$ qui doit être strictement positif.`, erreur: "recopier ]0,+∞[ sans calcul" });
@@ -330,11 +335,15 @@ export const EXERCICES = [
           },
         ],
         correction: [
-          { tex: `${expr} > 0`, r: "ln n’existe que pour un nombre strictement positif." },
-          {
-            tex: `${kx(p)} > ${-q} \\iff x ${p > 0 ? ">" : "<"} ${rt}`,
-            r: p > 0 ? `On divise par $${p} > 0$ : le sens ne change pas.` : `On divise par $${p} < 0$ : le sens de l’inégalité change.`,
-          },
+          ...(p === 1
+            ? [{ tex: `${expr} > 0 \\iff x > ${rt}`, r: "ln n’existe que pour un nombre strictement positif ; on isole $x$." }]
+            : [
+                { tex: `${expr} > 0`, r: "ln n’existe que pour un nombre strictement positif." },
+                {
+                  tex: `${kx(p)} > ${-q} \\iff x ${p > 0 ? ">" : "<"} ${rt}`,
+                  r: p > 0 ? `On divise par $${p} > 0$ : le sens ne change pas.` : `On divise par $${p} < 0$ : le sens de l’inégalité change.`,
+                },
+              ]),
           { tex: `D_f = ${bon}`, r: "Crochet ouvert : la borne est exclue." },
         ],
       };
@@ -347,7 +356,7 @@ export const EXERCICES = [
     titre: "Simplifier une expression avec ln",
     niveau: 2,
     capacites: ["maths-sexp 1.2.16", "maths-sm 1.3.9"],
-    erreurs: ["ln(1/a) = 1/ln a", "oublier le signe de l’inverse", "ln √a = 2 ln a", "ln(eᵖ) = eᵖ"],
+    erreurs: ["ln(1/a) = 1/ln a", "oublier le signe de l’inverse", "ln √a = 2 ln a", "ln √a compté négatif", "additionner au lieu de soustraire ln √e", "ln(eᵖ) = eᵖ"],
     gen(h) {
       const b = h.pick([2, 3, 5]),
         r = h.int(2, 4),
@@ -372,7 +381,7 @@ export const EXERCICES = [
             pieges: [
               { v: r + 0.5, fb: "Le premier terme est négatif : $\\ln\\frac{1}{a^r} = -r\\ln a$.", erreur: "oublier le signe de l’inverse" },
               { v: -r + 2, fb: "La racine carrée donne la moitié, pas le double : $\\ln\\sqrt a = \\frac{1}{2}\\ln a$.", erreur: "ln √a = 2 ln a" },
-              { v: -r - 0.5, fb: "$\\ln\\sqrt a = +\\frac{1}{2}\\ln a$ : c’est un nombre positif quand $a > 1$.", erreur: "oublier le signe de l’inverse" },
+              { v: -r - 0.5, fb: "$\\ln\\sqrt a = +\\frac{1}{2}\\ln a$ : c’est un nombre positif quand $a > 1$.", erreur: "ln √a compté négatif" },
             ],
           },
           {
@@ -383,7 +392,7 @@ export const EXERCICES = [
             indice: "$\\ln e = 1$ : $\\ln(e^p) = p$ et $\\ln\\sqrt e = \\frac{1}{2}$.",
             pieges: [
               { v: p, fb: "Tu as oublié le second terme : $\\ln\\sqrt e = \\frac{1}{2}$.", erreur: "oublier ln √e = ½" },
-              { v: p + 0.5, fb: "On soustrait $\\ln\\sqrt e$ : $B = p - \\frac{1}{2}$.", erreur: "oublier le signe de l’inverse" },
+              { v: p + 0.5, fb: "On soustrait $\\ln\\sqrt e$ : $B = p - \\frac{1}{2}$.", erreur: "additionner au lieu de soustraire ln √e" },
               { v: Math.exp(p) - 0.5, fb: "ln « défait » l’exponentielle : $\\ln(e^p) = p\\ln e = p$, pas $e^p$.", erreur: "ln(eᵖ) = eᵖ" },
             ],
           },
@@ -404,7 +413,7 @@ export const EXERCICES = [
     titre: "Une inéquation logarithmique",
     niveau: 2,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10"],
-    erreurs: ["oublier l’ensemble de définition", "changer le sens de l’inégalité sans raison"],
+    erreurs: ["oublier l’ensemble de définition", "changer le sens de l’inégalité sans raison", "≥ au lieu de >"],
     gen(h) {
       const a = h.int(2, 4),
         b = h.int(1, 6),
@@ -412,10 +421,13 @@ export const EXERCICES = [
       // ln(a x − b) < ln c  ⇔  b/a < x < (c + b)/a
       const lo = fracTex(b, a),
         hi = fracTex(c + b, a);
+      const loD = fracTex(b, a, true),
+        hiD = fracTex(c + b, a, true);
       const opts = h.melange([
-        { t: `$${itv(lo, hi)}$`, ok: true },
-        { t: `$${itv("-\\infty", hi)}$`, fb: `Il faut d’abord que $${a}x - ${b} > 0$, soit $x > ${lo}$ : la solution commence là.`, erreur: "oublier l’ensemble de définition" },
-        { t: `$${itv(hi, "+\\infty")}$`, fb: "ln est strictement CROISSANTE : elle conserve le sens de l’inégalité. Plus petit dedans, plus petit dehors.", erreur: "changer le sens de l’inégalité sans raison" },
+        { t: `$${itv(loD, hiD)}$`, ok: true },
+        { t: `$\\left[${loD},${hiD}\\right[$`, fb: `En $x = ${lo}$, $${a}x - ${b} = 0$ et $\\ln 0$ n’existe pas : la borne est exclue, crochet ouvert.`, erreur: "≥ au lieu de >" },
+        { t: `$${itv("-\\infty", hiD)}$`, fb: `Il faut d’abord que $${a}x - ${b} > 0$, soit $x > ${lo}$ : la solution commence là.`, erreur: "oublier l’ensemble de définition" },
+        { t: `$${itv(hiD, "+\\infty")}$`, fb: "ln est strictement CROISSANTE : elle conserve le sens de l’inégalité. Plus petit dedans, plus petit dehors.", erreur: "changer le sens de l’inégalité sans raison" },
       ]);
       return {
         enonce: `<p>On veut résoudre dans $\\mathbb{R}$ l’inéquation $\\ln(${a}x - ${b}) < \\ln ${c}$.</p>`,
@@ -426,14 +438,16 @@ export const EXERCICES = [
             q: "Quelle est la plus grande valeur entière de $x$ qui est solution ?",
             reponse: Math.ceil((c + b) / a) - 1,
             tol: { abs: 0.001 },
-            indice: `Les solutions sont strictement plus petites que $${hi} \\approx ${frTex((c + b) / a, 2)}$.`,
+            indice: Number.isInteger((c + b) / a)
+              ? `Les solutions sont strictement plus petites que $${hi}$.`
+              : `Les solutions sont strictement plus petites que $${hi} \\approx ${frTex((c + b) / a, 2)}$.`,
           },
         ],
         correction: [
           { tex: `${a}x - ${b} > 0 \\iff x > ${lo}`, r: "L’inéquation n’a de sens que si ce qui est dans le logarithme est strictement positif." },
           { tex: `\\ln(${a}x-${b}) < \\ln ${c} \\iff ${a}x - ${b} < ${c}`, r: "ln est strictement croissante sur $]0,+\\infty[$ : $\\ln a < \\ln b \\iff a < b$." },
           { tex: `\\iff x < ${hi}`, r: "On résout l’inéquation du premier degré." },
-          { tex: `S = ${itv(lo, hi)}`, r: "On garde les $x$ qui vérifient les deux conditions." },
+          { tex: `S = ${itv(loD, hiD)}`, r: "On garde les $x$ qui vérifient les deux conditions." },
         ],
       };
     },
@@ -442,13 +456,13 @@ export const EXERCICES = [
   /* 9 — l'équation du bac : ln(x − a) + ln(x − b) = ln c */
   {
     id: "ln-equation",
-    titre: "Une équation au format bac : les conditions d’abord",
+    titre: "Une équation au format bac",
     niveau: 3,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10"],
-    erreurs: ["garder une racine hors de l’ensemble de définition", "ln a + ln b = ln(a + b)", "ne garder qu’une des deux conditions"],
+    erreurs: ["garder une racine hors de l’ensemble de définition", "ln a + ln b = ln(a + b)", "ne garder qu’une des deux conditions", "inverser la seconde condition", "≥ au lieu de >"],
     gen(h) {
       const a = h.int(-3, 2),
-        d = h.int(1, 3),
+        d = h.pick([1, 2, 3].filter((x) => a + x !== 0)),
         b = a + d,
         t = h.int(1, 3);
       const s = b + t,
@@ -462,10 +476,10 @@ export const EXERCICES = [
         [
           { t: `$${itv(b, "+\\infty")}$`, ok: true },
           { t: `$${itv(a, "+\\infty")}$`, fb: `Avec seulement $x > ${a}$, le nombre $${xm(b)}$ peut être négatif. Il faut les deux conditions à la fois : $x > ${b}$.`, erreur: "ne garder qu’une des deux conditions" },
-          { t: `$${itv(a, b)}$`, fb: `Sur cet intervalle, $${xm(b)} < 0$ : $\\ln(${xm(b)})$ n’existe pas. Les deux conditions donnent $x > ${b}$.`, erreur: "ne garder qu’une des deux conditions" },
-          b !== 0
+          { t: `$${itv(a, b)}$`, fb: `Sur cet intervalle, $${xm(b)} < 0$ : $\\ln(${xm(b)})$ n’existe pas. Les deux conditions donnent $x > ${b}$.`, erreur: "inverser la seconde condition" },
+          a !== 0
             ? { t: "$]0,+\\infty[$", fb: `C’est l’ensemble de définition de $\\ln x$. Ici, ce sont $${xm(a)}$ et $${xm(b)}$ qui doivent être strictement positifs.`, erreur: "recopier ]0,+∞[ sans calcul" }
-            : null,
+            : { t: `$\\left[${b},+\\infty\\right[$`, fb: `En $x = ${b}$, $${xm(b)} = 0$ et $\\ln 0$ n’existe pas : la borne est exclue, crochet ouvert.`, erreur: "≥ au lieu de >" },
         ].filter(Boolean),
       );
       const regroupe = h.melange([
@@ -492,8 +506,10 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `${xm(a)} > 0 \\ \\text{et}\\ ${xm(b)} > 0 \\iff x > ${b}`, r: "Les conditions d’existence : ce qui est dans chaque logarithme doit être strictement positif." },
-          { tex: `\\ln(${xm(a)}) + \\ln(${xm(b)}) = \\ln\\big(${par(a)}${par(b)}\\big)`, r: `Pour $x > ${b}$, les deux nombres sont positifs : la règle du produit s’applique.` },
-          { tex: `${par(a)}${par(b)} = ${c} \\iff ${poly}`, r: "$\\ln u = \\ln v \\iff u = v$ ; on développe." },
+          { tex: `\\ln(${xm(a)}) + \\ln(${xm(b)})`, r: `Pour $x > ${b}$, les deux nombres sont positifs : la règle du produit s’applique.` },
+          { tex: `= \\ln\\big(${par(a)}${par(b)}\\big)`, r: "La somme des logarithmes est le logarithme du produit." },
+          { tex: `${par(a)}${par(b)} = ${c}`, r: "$\\ln u = \\ln v \\iff u = v$." },
+          { tex: `\\iff ${poly}`, r: "On développe." },
           { tex: `\\Delta = ${S * S - 4 * P} = ${s - r}^2, \\quad x = ${s} \\ \\text{ou}\\ x = ${r}`, r: "Le discriminant est un carré parfait : deux racines entières." },
           { tex: `S = \\{${s}\\}`, r: `$${r}$ ne vérifie pas $x > ${b}$ : on la rejette.` },
         ],
@@ -511,7 +527,7 @@ export const EXERCICES = [
     seance: 2,
     filieres: ["PC", "SVT"],
     capacites: ["maths-sexp 1.2.18"],
-    erreurs: ["log(10^x) = 10x", "confondre log et ln", "sens d’une inéquation inversé"],
+    erreurs: ["log(m × 10^k) = k (oublier log m)", "confondre log et ln", "sens d’une inéquation inversé"],
     gen(h) {
       const k = h.int(2, 6),
         m = h.pick([2, 3, 5]);
@@ -528,11 +544,11 @@ export const EXERCICES = [
               type: "nombre",
               q: "Donne la solution $x$ à $0{,}01$ près.",
               reponse: x,
-              tol: { abs: 0.006 },
-              indice: `Applique $\\log$ aux deux membres : $x = \\log(${valA}) = \\log ${m} + ${k}$.`,
+              tol: { abs: 0.015 },
+              indice: "Applique $\\log$ aux deux membres, puis la règle du produit.",
               pieges: [
                 { v: Math.log(A), fb: "C’est $\\ln$ du nombre, pas $\\log$ : avec la base 10, on divise par $\\ln 10$.", erreur: "confondre log et ln" },
-                { v: k, fb: `Il manque $\\log ${m}$ : $\\log(${valA}) = \\log ${m} + \\log 10^{${k}}$.`, erreur: "log(10^x) = 10x" },
+                { v: k, fb: `Il manque $\\log ${m}$ : $\\log(${valA}) = \\log ${m} + \\log 10^{${k}}$.`, erreur: "log(m × 10^k) = k (oublier log m)" },
               ],
             },
           ],
@@ -551,7 +567,7 @@ export const EXERCICES = [
       const opts = h.melange([
         { t: `$S = ${ensOk}$`, ok: true },
         { t: `$S = ${ensInv}$`, fb: `La fonction $\\log$ est strictement croissante : appliquer $\\log$ conserve le sens de l’inégalité ($${sym}$, pas $${invSym}$).`, erreur: "sens d’une inéquation inversé" },
-        { t: `$S = ${ensK}$`, fb: `Tu as oublié le facteur $${m}$ : $\\log(${valA}) = \\log ${m} + ${k}$, pas $${k}$.`, erreur: "log(10^x) = 10x" },
+        { t: `$S = ${ensK}$`, fb: `Tu as oublié le facteur $${m}$ : $\\log(${valA}) = \\log ${m} + ${k}$, pas $${k}$.`, erreur: "log(m × 10^k) = k (oublier log m)" },
       ]);
       return {
         enonce: `<p>Le logarithme décimal est $\\log x = \\dfrac{\\ln x}{\\ln 10}$ ; il est strictement croissant sur $]0,+\\infty[$ et vérifie $\\log(10^n) = n$. On donne $\\log ${m} \\approx ${logm}$. On veut résoudre l’inéquation $10^x ${sym} ${valA}$.</p>`,
@@ -561,17 +577,18 @@ export const EXERCICES = [
             type: "nombre",
             q: "Donne une valeur approchée de la borne de $S$ à $0{,}01$ près.",
             reponse: x,
-            tol: { abs: 0.006 },
+            tol: { abs: 0.015 },
             indice: `Calcule $${k} + \\log ${m}$ avec la valeur donnée dans l’énoncé.`,
             pieges: [
               { v: Math.log(A), fb: "C’est $\\ln$ du nombre, pas $\\log$ : utilise $\\log " + m + " + " + k + "$.", erreur: "confondre log et ln" },
-              { v: k, fb: `Il manque $\\log ${m}$ : la borne est $${k} + \\log ${m}$.`, erreur: "log(10^x) = 10x" },
+              { v: k, fb: `Il manque $\\log ${m}$ : la borne est $${k} + \\log ${m}$.`, erreur: "log(m × 10^k) = k (oublier log m)" },
             ],
           },
         ],
         correction: [
           { tex: `10^x ${sym} ${valA} \\iff x ${sym} \\log(${valA})`, r: "$\\log$ est strictement croissante sur $]0,+\\infty[$ : l’ordre est conservé." },
-          { tex: `\\log(${valA}) = \\log ${m} + \\log 10^{${k}} = ${k} + \\log ${m} \\approx ${frTex(x, 2)}`, r: "Logarithme d’un produit." },
+          { tex: `\\log(${valA}) = \\log ${m} + \\log 10^{${k}} = ${k} + \\log ${m}`, r: "Logarithme d’un produit." },
+          { tex: `${k} + \\log ${m} \\approx ${frTex(x, 2)}`, r: `On remplace $\\log ${m}$ par la valeur donnée.` },
           { tex: `S = ${ensOk}`, r: `Avec la borne $\\approx ${frTex(x, 2)}$.` },
         ],
       };
@@ -616,7 +633,7 @@ export const EXERCICES = [
   /* 12 — dérivée de ln(u) */
   {
     id: "ln-derivee",
-    titre: "La dérivée de ln(u)",
+    titre: "Dériver un logarithme composé",
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"],
@@ -640,7 +657,7 @@ export const EXERCICES = [
             type: "nombre",
             q: `Calcule $f'(${x0})$ (valeur exacte ou approchée à $0{,}01$ près).`,
             reponse: val,
-            tol: { abs: 0.006 },
+            tol: { abs: 0.015 },
             indice: `Remplace $x$ par $${x0}$ dans l’expression $f'(x) = \\dfrac{u'(x)}{u(x)}$ trouvée à la question précédente.`,
             pieges: [{ v: 1 / (a * x0 * x0 + b), fb: "Tu as oublié le numérateur $u'(x)$.", erreur: "(ln u)′ = 1/u" }],
           },
@@ -662,13 +679,14 @@ export const EXERCICES = [
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"],
-    erreurs: ["prendre ln a pour pente", "oublier l’ordonnée ln a"],
+    erreurs: ["prendre ln a pour pente", "oublier l’ordonnée ln a", "erreur de signe dans x − a"],
     gen(h) {
       const a = h.pick([2, 3, 4, 5]);
       const ordo = Math.log(a) - 1;
       const opts = h.melange([
-        { t: `$y = \\dfrac{1}{${a}}x + \\ln ${a} - 1$`, ok: true },
-        { t: `$y = \\ln ${a}\\,(x - ${a})$`, fb: `La pente est le nombre dérivé $\\ln'(${a}) = \\frac{1}{${a}}$, pas $\\ln ${a}$.`, erreur: "prendre ln a pour pente" },
+        { t: `$y = \\dfrac{1}{${a}}(x - ${a}) + \\ln ${a}$`, ok: true },
+        { t: `$y = \\ln ${a}\\,(x - ${a}) + \\ln ${a}$`, fb: `La pente est le nombre dérivé $\\ln'(${a}) = \\frac{1}{${a}}$, pas $\\ln ${a}$.`, erreur: "prendre ln a pour pente" },
+        { t: `$y = \\dfrac{1}{${a}}(x + ${a}) + \\ln ${a}$`, fb: `La tangente est $y = f'(${a})(x - ${a}) + f(${a})$ : c’est $x - ${a}$ qui apparaît, pas $x + ${a}$.`, erreur: "erreur de signe dans x − a" },
         { t: `$y = \\dfrac{1}{${a}}(x - ${a})$`, fb: `La tangente passe par le point de la courbe d’abscisse $${a}$, d’ordonnée $\\ln ${a}$ : il manque $+\\ln ${a}$.`, erreur: "oublier l’ordonnée ln a" },
       ]);
       return {
@@ -700,7 +718,7 @@ export const EXERCICES = [
     niveau: 3,
     seance: 2,
     capacites: ["maths-sexp 1.2.22", "maths-sexp 1.2.19", "maths-sexp 1.2.7", "maths-sm 1.3.16", "maths-sm 1.3.11"],
-    erreurs: ["(ln x)′ = ln x", "croissances comparées à l’envers", "conclure sur le signe sans le minimum", "confondre asymptote verticale et horizontale"],
+    erreurs: ["(ln x)′ = ln x", "croissances comparées à l’envers", "conclure sur le signe sans le minimum", "confondre asymptote verticale et horizontale", "ne pas relier limite infinie en un réel et asymptote verticale"],
     gen(h) {
       const a = h.pick([1, 2, 3]);
       const xm0 = 1 / a,
@@ -715,7 +733,7 @@ export const EXERCICES = [
       const qAsymp = h.melange([
         { t: "Une asymptote verticale d’équation $x = 0$", ok: true },
         { t: "Une asymptote horizontale d’équation $y = 0$", fb: "Ici $x \\to 0^+$ et $f(x) \\to +\\infty$ : la courbe longe l’axe vertical $x = 0$, pas l’axe horizontal $y = 0$.", erreur: "confondre asymptote verticale et horizontale" },
-        { t: "Aucune asymptote au voisinage de $0^+$", fb: "Une limite infinie en un réel fini ($0^+$) traduit toujours une asymptote verticale d’équation $x = 0$.", erreur: "confondre asymptote verticale et horizontale" },
+        { t: "Aucune asymptote au voisinage de $0^+$", fb: "Une limite infinie en un réel fini ($0^+$) traduit toujours une asymptote verticale d’équation $x = 0$.", erreur: "ne pas relier limite infinie en un réel et asymptote verticale" },
       ]);
       const qLimInf = h.melange([
         { t: "$+\\infty$", ok: true },
@@ -760,7 +778,8 @@ export const EXERCICES = [
           { tex: `\\lim_{x\\to 0^+} ${ax} = 0, \\quad \\lim_{x\\to 0^+} (-\\ln x) = +\\infty`, r: "Donc $\\lim_{x\\to 0^+} f(x) = +\\infty$ : la droite d’équation $x = 0$ est asymptote verticale à $\\mathcal{C}_f$." },
           { tex: `\\lim_{x\\to +\\infty} f(x) = \\lim_{x\\to +\\infty} x\\left(${a} - \\frac{\\ln x}{x}\\right) = +\\infty`, r: "Car $\\lim_{x\\to +\\infty}\\frac{\\ln x}{x} = 0$ (croissance comparée) et $" + a + " > 0$." },
           { tex: `f'(x) = ${a} - \\frac{1}{x} = \\frac{${ax} - 1}{x}`, r: "On dérive terme à terme, puis on réduit au même dénominateur." },
-          { tex: `f'(x) < 0 \\ \\text{sur}\\ ${itv(0, inv)}, \\qquad f'(x) > 0 \\ \\text{sur}\\ ${itv(inv, "+\\infty")}`, r: "Le dénominateur $x$ est positif : $f'$ a le signe de $" + ax + " - 1$." },
+          { tex: `f'(x) < 0 \\ \\text{sur}\\ ${itv(0, inv)}`, r: "Le dénominateur $x$ est positif : $f'$ a le signe de $" + ax + " - 1$, négatif avant $" + inv + "$." },
+          { tex: `f'(x) > 0 \\ \\text{sur}\\ ${itv(inv, "+\\infty")}`, r: "Et positif après." },
           { tex: a === 1 ? "f(1) = 1 - \\ln 1 = 1" : `f\\left(${inv}\\right) = 1 - \\ln ${inv} = 1 + \\ln ${a} \\approx ${frTex(ym, 2)}`, r: "$f$ décroît puis croît : ce minimum est la plus petite valeur de $f$." },
           { tex: `f(x) \\geq 1 + \\ln ${a} > 0`, r: "Le minimum est strictement positif, donc $f$ l’est partout : la courbe reste au-dessus de l’axe." },
         ],
@@ -815,7 +834,8 @@ export const EXERCICES = [
         correction: [
           { t: "Conditions d’existence : $x > 0$ et $y > 0$." },
           { tex: `\\begin{cases} X + Y = ${s} \\\\ 2X - Y = ${d} \\end{cases}`, r: "On pose $X = \\ln x$ et $Y = \\ln y$." },
-          { tex: `3X = ${s + d} \\iff X = ${X}, \\qquad Y = ${s} - (${X}) = ${Y}`, r: "On additionne les deux lignes, puis on remplace dans la première." },
+          { tex: `3X = ${s + d} \\iff X = ${X}`, r: "On additionne les deux lignes." },
+          { tex: `Y = ${s} - ${X} = ${Y}`, r: "On remplace dans la première ligne." },
           { tex: `x = ${expTex(X)}, \\quad y = ${expTex(Y)}`, r: "Les deux sont strictement positifs : $S = \\{\\left(" + expTex(X) + ",\\," + expTex(Y) + "\\right)\\}$." },
         ],
       };
@@ -825,43 +845,58 @@ export const EXERCICES = [
   /* 16 — primitives de u'/u et ln|u| (maths-sexp 1.2.15, maths-sm 1.3.8) */
   {
     id: "ln-primitive",
-    titre: "Primitives de u′/u (avec ln|u|)",
+    titre: "Retrouver une fonction à partir de sa dérivée",
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.2.15", "maths-sm 1.3.8"],
-    erreurs: ["oublier la valeur absolue sur ln|u|", "oublier le facteur devant ln|u|", "confondre dérivée et primitive", "erreur de signe sur la constante C"],
+    erreurs: [
+      "oublier la valeur absolue sur ln|u|",
+      "oublier le facteur devant ln|u|",
+      "mauvais facteur devant ln|u|",
+      "confondre dérivée et primitive",
+      "erreur de signe sur la dérivée de r − x",
+      "erreur de signe sur la constante C",
+      "oublier la constante C",
+    ],
     gen(h) {
       const cas = h.pick(["neg", "pos"]);
       if (cas === "neg") {
         const r = h.int(1, 5);
         const k = h.pick([1, 2, 3]);
         const y0 = h.int(-3, 4);
-        const x0 = r - 1;
+        const x0 = r - 1,
+          x1 = r - 2;
         const kStr = k === 1 ? "" : `${k}`;
         const fTex = `\\dfrac{${k}}{x - ${r}}`;
+        const rep = k * Math.log(2) + y0;
         const opts = h.melange([
           { t: `$F(x) = ${kStr}\\ln(${r} - x)$`, ok: true },
           { t: `$F(x) = ${kStr}\\ln(x - ${r})$`, fb: `Sur $]-\\infty, ${r}[$, on a $x - ${r} < 0$ : $\\ln(x - ${r})$ n’existe pas. Une primitive de $u'/u$ est $\\ln|u| = \\ln(${r} - x)$.`, erreur: "oublier la valeur absolue sur ln|u|" },
-          { t: `$F(x) = -${kStr}\\ln(${r} - x)$`, fb: `La dérivée de $\\ln(${r} - x)$ est $\\frac{-1}{${r} - x} = \\frac{1}{x - ${r}}$, déjà avec le bon signe : pas de signe moins devant.`, erreur: "confondre dérivée et primitive" },
+          { t: `$F(x) = -${kStr}\\ln(${r} - x)$`, fb: `La dérivée de $\\ln(${r} - x)$ est $\\frac{-1}{${r} - x} = \\frac{1}{x - ${r}}$, déjà avec le bon signe : pas de signe moins devant.`, erreur: "erreur de signe sur la dérivée de r − x" },
           { t: `$F(x) = \\dfrac{-${k}}{(x - ${r})^2}$`, fb: "C’est la dérivée de $f$, pas une primitive.", erreur: "confondre dérivée et primitive" },
         ]);
+        const pieges = [{ v: k * Math.log(2) - y0, fb: `On résout $0 + C = ${y0}$, donc $C = ${y0}$, sans changer de signe.`, erreur: "erreur de signe sur la constante C" }];
+        if (y0 !== 0) pieges.push({ v: k * Math.log(2), fb: "Tu as oublié la constante : $G(x) = F(x) + C$, avec $C$ fixée par la valeur donnée.", erreur: "oublier la constante C" });
+        if (y0 === 0) pieges.shift();
         return {
-          enonce: `<p>Soit $f$ la fonction définie sur $I = ${itv("-\\infty", r)}$ par $f(x) = ${fTex}$.</p>`,
+          enonce: `<p>Soit $f$ la fonction définie sur $I = ${itv("-\\infty", r)}$ par $f(x) = ${fTex}$. On donne $\\ln 2 \\approx 0{,}693$.</p>`,
           questions: [
             { type: "qcm", q: "Quelle fonction est une primitive de $f$ sur $I$ ?", options: opts },
             {
               type: "nombre",
-              q: `On cherche la primitive $G$ de $f$ sur $I$ telle que $G(${x0}) = ${y0}$. Que vaut la constante $C$ dans $G(x) = ${kStr}\\ln(${r} - x) + C$ ?`,
-              reponse: y0,
-              tol: { abs: 0.01 },
-              indice: `Remplace $x$ par $${x0}$ dans $G(x) = ${kStr}\\ln(${r} - x) + C$ et utilise $\\ln 1 = 0$.`,
-              pieges: y0 !== 0 ? [{ v: -y0, fb: `On résout $0 + C = ${y0}$, donc $C = ${y0}$, sans changer de signe.`, erreur: "erreur de signe sur la constante C" }] : [],
+              q: `Soit $G$ la primitive de $f$ sur $I$ telle que $G(${x0}) = ${y0}$. Calcule $G(${x1})$ à $0{,}01$ près.`,
+              reponse: rep,
+              tol: { abs: 0.015 },
+              indice: `Écris $G = F + C$ avec la primitive trouvée à la question précédente, puis détermine $C$ avec $G(${x0}) = ${y0}$.`,
+              pieges,
             },
           ],
           correction: [
-            { tex: `u(x) = x - ${r} < 0 \\ \\text{sur}\\ ${itv("-\\infty", r)}, \\quad u'(x) = 1`, r: "On reconnaît $f = " + (k === 1 ? "" : k + "\\cdot ") + "\\dfrac{u'}{u}$ avec $u < 0$ sur $I$." },
+            { tex: `u(x) = x - ${r} < 0 \\ \\text{sur}\\ I`, r: "On reconnaît $f = " + (k === 1 ? "" : k + "\\cdot ") + "\\dfrac{u'}{u}$ avec $u < 0$ sur $I$." },
+            { tex: "u'(x) = 1", r: "On dérive $u$." },
             { tex: `F(x) = ${kStr}\\ln|x - ${r}| = ${kStr}\\ln(${r} - x)`, r: "Puisque $x - " + r + " < 0$, on a $|x - " + r + "| = " + r + " - x$." },
             { tex: `G(${x0}) = ${kStr}\\ln 1 + C = C = ${y0}`, r: `Donc $G(x) = ${kStr}\\ln(${r} - x) ${y0 === 0 ? "" : sg(y0)}$.` },
+            { tex: `G(${x1}) = ${kStr}\\ln 2 ${y0 === 0 ? "" : sg(y0)} \\approx ${frTex(rep, 2)}`, r: `Car $${r} - ${x1 < 0 ? `(${x1})` : x1} = 2$.` },
           ],
         };
       }
@@ -872,29 +907,40 @@ export const EXERCICES = [
       const num = 2 * a * k;
       const kStr = k === 1 ? "" : `${k}`;
       const fTex = `\\dfrac{${num}x}{${u}}`;
+      const rep = k * Math.log(a + 1) + y0;
       const opts = h.melange([
         { t: `$F(x) = ${kStr}\\ln(${u})$`, ok: true },
         { t: `$F(x) = ${num}\\ln(${u})$`, fb: `La dérivée de $\\ln(${u})$ est $\\frac{${2 * a}x}{${u}}$ : le facteur devant $\\ln$ est $\\frac{${num}}{${2 * a}} = ${k}$, pas $${num}$.`, erreur: "oublier le facteur devant ln|u|" },
-        { t: `$F(x) = \\ln(${u})$` + (k === 1 ? " + x" : ""), fb: k === 1 ? `La dérivée de $\\ln(${u}) + x$ vaut $f(x) + 1$, pas $f(x)$.` : `La dérivée de $\\ln(${u})$ est $\\frac{${2 * a}x}{${u}}$ : il manque le facteur $${k}$.`, erreur: "oublier le facteur devant ln|u|" },
+        k === 1
+          ? { t: `$F(x) = \\dfrac{1}{2}\\ln(${u})$`, fb: `Ici $f(x) = \\frac{u'(x)}{u(x)}$ exactement : $\\frac{1}{2}\\ln(${u})$ aurait pour dérivée $\\frac{1}{2}f(x)$, un facteur $\\frac{1}{2}$ de trop.`, erreur: "mauvais facteur devant ln|u|" }
+          : { t: `$F(x) = \\ln(${u})$`, fb: `La dérivée de $\\ln(${u})$ est $\\frac{${2 * a}x}{${u}}$ : il manque le facteur $${k}$.`, erreur: "oublier le facteur devant ln|u|" },
         { t: `$F(x) = \\dfrac{1}{\\ln(${u})}$`, fb: "Une primitive de $u'/u$ est $\\ln|u|$, jamais $1/\\ln u$.", erreur: "confondre dérivée et primitive" },
       ]);
+      const pieges = [];
+      if (y0 !== 0) {
+        pieges.push({ v: k * Math.log(a + 1) - y0, fb: `On résout $0 + C = ${y0}$, donc $C = ${y0}$.`, erreur: "erreur de signe sur la constante C" });
+        pieges.push({ v: k * Math.log(a + 1), fb: "Tu as oublié la constante : $G(x) = F(x) + C$, avec $C$ fixée par la valeur donnée.", erreur: "oublier la constante C" });
+      }
+      if (k > 1) pieges.push({ v: Math.log(a + 1) + y0, fb: `Il manque le facteur $${k}$ devant $\\ln$ : $F(x) = ${k}\\ln(${u})$.`, erreur: "oublier le facteur devant ln|u|" });
       return {
-        enonce: `<p>Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x) = ${fTex}$.</p>`,
+        enonce: `<p>Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x) = ${fTex}$. On donne $\\ln ${a + 1} \\approx ${frTex(Math.log(a + 1), 3)}$.</p>`,
         questions: [
           { type: "qcm", q: "Quelle fonction est une primitive de $f$ sur $\\mathbb{R}$ ?", options: opts },
           {
             type: "nombre",
-            q: `On cherche la primitive $G$ de $f$ sur $\\mathbb{R}$ telle que $G(0) = ${y0}$. Que vaut la constante $C$ dans $G(x) = ${kStr}\\ln(${u}) + C$ ?`,
-            reponse: y0,
-            tol: { abs: 0.01 },
-            indice: `Remplace $x$ par $0$ dans $G(x)$ et utilise $\\ln 1 = 0$.`,
-            pieges: y0 !== 0 ? [{ v: -y0, fb: `On résout $0 + C = ${y0}$, donc $C = ${y0}$.`, erreur: "erreur de signe sur la constante C" }] : [],
+            q: `Soit $G$ la primitive de $f$ sur $\\mathbb{R}$ telle que $G(0) = ${y0}$. Calcule $G(1)$ à $0{,}01$ près.`,
+            reponse: rep,
+            tol: { abs: 0.015 },
+            indice: "Écris $G = F + C$ avec la primitive trouvée à la question précédente, puis détermine $C$ avec $G(0)$.",
+            pieges,
           },
         ],
         correction: [
-          { tex: `u(x) = ${u} > 0 \\ \\text{sur}\\ \\mathbb{R}, \\quad u'(x) = ${2 * a}x`, r: `On reconnaît $f(x) = ${k === 1 ? "" : k + "\\cdot "}\\dfrac{u'(x)}{u(x)}$.` },
+          { tex: `u(x) = ${u} > 0 \\ \\text{sur}\\ \\mathbb{R}`, r: `On reconnaît $f(x) = ${k === 1 ? "" : k + "\\cdot "}\\dfrac{u'(x)}{u(x)}$.` },
+          { tex: `u'(x) = ${2 * a}x`, r: "On dérive $u$." },
           { tex: `F(x) = ${kStr}\\ln(${u})`, r: "Comme $u(x) > 0$ sur $\\mathbb{R}$, $|u(x)| = u(x)$." },
           { tex: `G(0) = ${kStr}\\ln 1 + C = C = ${y0}`, r: `Donc $G(x) = ${kStr}\\ln(${u}) ${y0 === 0 ? "" : sg(y0)}$.` },
+          { tex: `G(1) = ${kStr}\\ln ${a + 1} ${y0 === 0 ? "" : sg(y0)} \\approx ${frTex(rep, 2)}`, r: `Car $u(1) = ${a + 1}$.` },
         ],
       };
     },
