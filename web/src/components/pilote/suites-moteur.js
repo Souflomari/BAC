@@ -127,7 +127,7 @@ const STEPS=[
     apres:{html:`${Tt(8)} = 0,1 × 1,5<sup>8</sup> ≈ ${fr(T.TG8,2)} : huit termes sous ${ent(T.PLATEAU)} ne disent rien du suivant. <b>Des termes calculés ne prouvent rien : il faut un argument valable pour tout <i>n</i>.</b>`}}},
 {cle:'dominos',beat:3,scene:'toile',set:{f:'dose',cb:1,diag:1,u0:0,k:6,zoom:0,cad:0,fixe:0,zone:0,ecart:0,axeU:1,pt1:0,bornes:0,lecU:0},sujet:'la récurrence en deux pièces',
   text:['La [[recurrence|récurrence]] marche comme des dominos, en deux pièces.','L’initialisation : la propriété est vraie au rang 0.','L’hérédité : si elle est vraie à un rang <i>n</i>, elle l’est au rang <i>n</i> + 1.',{t:'Il faut les deux pièces.',fort:true}],
-  tex:[['P(0)\\ \\text{vraie}','P(0) vraie'],['\\text{et}\\ \\bigl(P(n)\\Rightarrow P(n+1)\\bigr)\\ \\text{pour tout}\\ n','et P(n) ⇒ P(n + 1) pour tout n'],['\\Longrightarrow\\ P(n)\\ \\text{pour tout}\\ n','donnent P(n) pour tout n']]},
+  tex:[['P(0)\\ \\text{vraie}','P(0) vraie'],['\\text{et, pour tout}\\ n,','et, pour tout n,'],['P(n)\\Rightarrow P(n+1)','P(n) ⇒ P(n + 1)'],['\\Longrightarrow\\ P(n)\\ \\text{pour tout}\\ n','donnent P(n) pour tout n']]},
 {cle:'heredite-debut',beat:3,scene:'toile',sujet:'rédiger le début de l’hérédité',
   text:[`Prenons la propriété P(<i>n</i>) : 0 ≤ ${un} &lt; 2. Au rang 0, ${U(0)} = 0 : P(0) est vraie.`,'On rédige l’hérédité.',{t:'Comment commence-t-elle ?',fort:true}],
   tex:[['P(n):\\ 0\\le u_n<2','P(n) : 0 ≤ u(n) < 2']],

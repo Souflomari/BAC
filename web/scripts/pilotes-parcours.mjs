@@ -13,6 +13,7 @@
  *   - les formules que KaTeX n'a pas su rendre ;
  *   - une phrase restée cachée après l'animation ;
  *   - un « Suivant » bloqué sans geste possible ;
+ *   - une formule plus large que le panneau, même réduite par le lecteur commun (à toutes les largeurs) ;
  *   - les largeurs intermédiaires (900 et 1024 px : barre des parties non tronquée) ;
  *   - en mouvement réel : clic « Suivant » pendant une animation (termine l'étape au lieu
  *     de la quitter sur des phrases cachées) et présence d'un bouton « Rejouer » ;
@@ -22,7 +23,6 @@
  *     ponctuation du cadre, absence de « demande un indice » sans indice ou après ouverture,
  *     statut conservé quand on lit la correction rédigée après réussite, et thème sombre adouci ;
  *   - (pour information, sous 640 px) les étapes dont un texte de scène reste sous 11 px réels ;
- *   - (pour information) les formules plus larges que le panneau ;
  *   - (pour information) les étapes dont le texte déborde du panneau, et
  *     celles qui laissent plus des deux tiers du panneau vides — le retour
  *     du propriétaire du 2026-10-26 sur le « trop d'espace en dessous ».
@@ -314,8 +314,7 @@ for (const nom of PILOTES) {
   for (const m of erreurs.splice(0)) defauts.push(`${nom} : erreur de la page — ${m}`);
   if (vues.size !== total) defauts.push(`${nom} : ${vues.size} étape(s) vue(s) sur ${total}`);
   console.log(`${nom} : ${vues.size} / ${total} étapes parcourues, ${erreurs.length} erreur(s)`);
-  // pour information tant que les leçons existantes ne sont pas toutes reprises ; à armer ensuite
-  for (const r of rognees) infos.push(`${nom} (${LARGEUR} px) étape ${r} : formule plus large que le panneau`);
+  for (const r of rognees) defauts.push(`${nom} (${LARGEUR} px) étape ${r} : formule plus large que le panneau (à couper en lignes : elle ne se lit qu'en défilant de côté)`);
   if (debordent.length) infos.push(`${nom} : le texte déborde du panneau aux étapes ${debordent.join(", ")}`);
   if (petits.length) infos.push(`${nom} : texte de scène sous 11 px réels au téléphone aux étapes ${petits.join(", ")}`);
   if (vides.length) infos.push(`${nom} : plus des deux tiers du panneau vides aux étapes ${vides.join(", ")}`);
