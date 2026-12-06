@@ -179,15 +179,24 @@ critique.
   toutes les leçons) ; cinq défauts de plus vus aux captures et corrigés à la main avant la fusion, dont un
   créé par la reprise (une question redonnait la demi-vie que la précédente faisait lire). Les étiquettes
   des figures font au moins 11 px au téléphone dans ces trois leçons.
-  **Mathématiques (logarithme, exponentielle, suites) : en cours** (même script, base 29e064b7) ; à corriger
-  avec ce lot, trois questions où 0 est accepté parce que la tolérance absolue dépasse la réponse
+  **Mathématiques (logarithme, exponentielle, suites) : lues, pas corrigées.** Les deux lecteurs ont rendu
+  96 constats dont 9 bloquants (7 dans les suites), gardés tels quels dans le
+  [rapport 31](revue-externe/rapports/31-relectures-specialisees-logarithme-exponentielle-suites-constats.md).
+  La séance s'est arrêtée le 6 décembre vers 18 h 15 UTC à la demande du propriétaire (il a besoin de son
+  usage), pendant que les correcteurs du logarithme et de l'exponentielle travaillaient. Pour reprendre : si
+  les branches locales `lentilles/logarithme` et `lentilles/exponentielle` existent encore avec des commits
+  au-dessus de 29e064b7, continuer d'elles (un correcteur par leçon, à partir des constats du rapport 31, puis
+  lecteur neuf sur le diff et reprise) ; sinon repartir du rapport 31. Aucune lecture n'est à refaire. À
+  corriger avec ce lot : trois questions où 0 est accepté parce que la tolérance absolue dépasse la réponse
   (exponentielle, exercice 3 ; suites, exercices 1 et 14). **SVT (expression génétique, méiose,
-  transmission) : ensuite** ; l'exercice 11 d'expression génétique a des étiquettes de 8 px.
+  transmission) : pas commencée** (lecture, correction, vérification, reprise : le script de la campagne,
+  base = tête du moment) ; l'exercice 11 d'expression génétique a des étiquettes de 8 px.
   À faire une fois pour toutes les leçons, dans le rendu commun : à 390 px, le point qui suit une formule en
   fin de phrase passe parfois seul à la ligne.
   (4) **L'usage** : la part hebdomadaire a été épuisée le 5 décembre vers 10 h 20 UTC (aucun crédit payant
   dépensé) ; la séance est restée figée jusqu'au message du propriétaire le 6 décembre. Une fenêtre de cinq
-  heures tient environ trois leçons de cette chaîne.
+  heures tient environ trois leçons de cette chaîne (lot physique : 2,9 millions de jetons pour les agents,
+  deux heures). Le 6 décembre vers 17 h 25 UTC, le propriétaire a demandé l'arrêt sous une heure.
 - **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
   chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
   solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
