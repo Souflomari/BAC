@@ -71,7 +71,7 @@ const RADIO = [
 const OBJETS = [
   { t: "un foyer de 10 000 ans", a: 1e4, y: 586 },
   { t: `Jebel Irhoud : ${ent(IRHOUD)} ans`, a: IRHOUD, y: 612 },
-  { t: "une roche de 2 milliards d’années", a: 2e9, y: 586 },
+  { t: "une roche de 2 milliards d’années", a: 2e9, y: 638 },   // sa propre rangée : au téléphone, elle sortait à droite ou touchait le foyer
   { t: "un vin de 10 ans", a: 10, y: 586, vin: true },
 ];
 scene("choix", {
@@ -93,7 +93,7 @@ scene("choix", {
       RADIO.forEach((r) => E("line", { x1: x, x2: x, y1: r.y - 20, y2: r.y + 20, class: "k-ink", "stroke-width": 1.5, "stroke-dasharray": "3 4" }, og));
       E("line", { x1: x, x2: x, y1: 500, y2: 562, class: "k-ink", "stroke-width": 1.5, "stroke-dasharray": "3 4" }, og);
       E("circle", { cx: x, cy: 500, r: 6, class: "s-ink" }, og);
-      fx(og, clamp(x, 160, 800), o.y, o.t, "t-lab s-ink", "middle");
+      fx(og, clamp(x, 160, 715), o.y, o.t, "t-lab s-ink", "middle");
       return { g: og, vin: o.vin };
     });
   },

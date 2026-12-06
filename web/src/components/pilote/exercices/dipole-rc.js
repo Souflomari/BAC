@@ -83,9 +83,14 @@ function figureCourbe({ E, tau, mode, tangente, uT, uY, tmax }) {
   const L = 76, R = 600, T = 26, B = 270, X = (t) => L + ((R - L) * t) / tmax, Y = (v) => B - ((B - T) * v) / (E * 1.08);
   const fn = mode === "monte" ? (t) => E * (1 - Math.exp(-t / tau)) : (t) => E * Math.exp(-t / tau);
   let g = `<line x1="${L}" x2="${R + 8}" y1="${B}" y2="${B}" stroke="${encre}" stroke-width="1.5"/><line x1="${L}" x2="${L}" y1="${T - 8}" y2="${B}" stroke="${encre}" stroke-width="1.5"/>`;
-  const ps = pas(tmax);
+  const ps = pas(tmax), py = pas(E);
+  // un quadrillage, comme sur le papier millimétré d'un sujet : sans lui, lire τ = 22 ms entre deux graduations distantes de 20 ms
+  // ne se fait pas à 10 % près sur un téléphone. Un trait fin tous les quarts de graduation en temps, toutes les demi-graduations en ordonnée.
+  let grille = "";
+  for (let k = 0; (k * ps) / 4 <= tmax * 1.0001; k++) { const x = f1(X((k * ps) / 4)); grille += `<line x1="${x}" x2="${x}" y1="${T}" y2="${B}" stroke="var(--color-border-soft)" stroke-width="${k % 4 ? 0.6 : 1.2}"/>`; }
+  for (let k = 0; (k * py) / 2 <= E * 1.08; k++) { const y = f1(Y((k * py) / 2)); grille += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="var(--color-border-soft)" stroke-width="${k % 2 ? 0.6 : 1.2}"/>`; }
+  g = grille + g;
   for (let t = 0; t <= tmax * 1.0001; t += ps) g += `<line x1="${f1(X(t))}" x2="${f1(X(t))}" y1="${B}" y2="${B + 5}" stroke="${encre}"/><text x="${f1(X(t))}" y="${B + 26}" text-anchor="middle" font-size="20" fill="${gris}">${lbl(t)}</text>`;
-  const py = pas(E);
   for (let v = 0; v <= E * 1.0001; v += py) g += `<line x1="${L - 5}" x2="${L}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${encre}"/><text x="${L - 9}" y="${f1(Y(v) + 7)}" text-anchor="end" font-size="20" fill="${gris}">${lbl(v)}</text>`;
   let d = "";
   for (let i = 0; i <= 120; i++) { const t = (tmax * i) / 120; d += `${i ? "L" : "M"}${f1(X(t))} ${f1(Y(fn(t)))}`; }
@@ -422,10 +427,10 @@ export const EXERCICES = [
       const mode = h.pick(["monte", "descend"]), grandeur = mode === "monte" ? "uC" : h.pick(["uC", "uR", "i"]);
       const nom = mode === "monte" ? "$u_C$ pendant la charge" : { uC: "$u_C$ pendant la décharge", uR: "$u_R$ pendant la charge", i: "l’intensité $i$ pendant la charge" }[grandeur];
       const T = tire(() => ({ E: h.pick([5, 6, 9, 12]), R: h.pick([1000, 2200, 4700, 10000]), C: h.pick([10, 22, 47, 100, 220]), tang: h.int(0, 1) === 1 }), (t) => { const tau = t.R * t.C * 1e-6; return tau >= 0.02 && tau <= 3; });
-      const tau = T.R * T.C * 1e-6, [uu, un] = tau >= 1 ? [1, "s"] : [1e-3, "ms"], tauU = tau / uu, ps = pas(5 * tauU), tmaxU = ps * Math.ceil((5 * tauU) / ps), tolT = { rel: 0.07 };
+      const tau = T.R * T.C * 1e-6, [uu, un] = tau >= 1 ? [1, "s"] : [1e-3, "ms"], tauU = tau / uu, ps = pas(5 * tauU), tmaxU = ps * Math.ceil((5 * tauU) / ps), tolT = { rel: 0.1 };   // une lecture sur un téléphone : 10 % ; les pièges sont à plus de 30 %
       const lu37 = -Math.log(1 - P37) * tauU, moitie = Math.LN2 * tauU;
       const lecture63 = mode === "monte" ? "là où $u_C$ atteint 63 % de $E$" : "là où il reste 37 % de la valeur de départ";
-      const Cm = T.C, tolC = { rel: 0.07 };
+      const Cm = T.C, tolC = { rel: 0.1 };   // C hérite de la tolérance de la lecture de τ
       const amp = grandeur === "i" ? (T.E / T.R) * 1e3 : T.E, yl = { uC: "u_C (V)", uR: "u_R (V)", i: "i (mA)" }[grandeur];
       const figure = figureCourbe({ E: amp, tau: tauU, mode, tangente: T.tang, uT: un, uY: yl, tmax: tmaxU });
       return {
@@ -463,7 +468,7 @@ export const EXERCICES = [
       const pente = a / T.E;                                  // 1/(RC)
       const C_ = T.C, CfauxOrd = 1 / (a * T.R) * 1e6, CfauxPente = (pente / T.R) * 1e6;
       return {
-        enonce: `<p>On charge un condensateur, initialement déchargé, avec un générateur idéal de tension $E$ à travers un conducteur ohmique de résistance $R = ${rTex(T.R)}$. L’équation est $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = -\\dfrac{1}{RC}\\,u_C + \\dfrac{E}{RC}$. On trace $\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$ en fonction de $u_C$ : c’est la droite de la figure.</p>`,
+        enonce: `<p>On charge un condensateur, initialement déchargé, avec un générateur idéal de tension $E$ à travers un conducteur ohmique de résistance $R = ${rTex(T.R)}$. L’équation différentielle est :</p><p>$$\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = -\\dfrac{1}{RC}\\,u_C + \\dfrac{E}{RC}$$</p><p>On trace $\\mathrm{d}u_C/\\mathrm{d}t$ en fonction de $u_C$ : c’est la droite de la figure.</p>`,
         figure: fig,
         questions: [
           { type: "nombre", q: "Lis la valeur de $E$ sur la figure, en V.", reponse: T.E, tol: { rel: 0.02 }, unite: "V", indice: "$\\mathrm{d}u_C/\\mathrm{d}t$ s’annule quand $u_C = E$ : la droite coupe l’axe des abscisses en $E$.", pieges: [] },

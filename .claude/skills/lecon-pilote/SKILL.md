@@ -83,6 +83,13 @@ passe à la ligne au téléphone) ? La figure, affichée entre l'énoncé et la 
 tout l'exercice, ou l'énoncé l'annonce-t-il ? Le titre, lu à côté des questions, donne-t-il une réponse ou
 une méthode ? Un titre ne contient pas de formule entre `$` : il n'est pas rendu.
 
+Une valeur que l'élève lit sur une figure (une demi-vie, une constante de temps) : la figure porte un
+quadrillage, et la tolérance est celle d'une lecture au téléphone (10 à 15 %). Toute question qui se calcule
+à partir de cette lecture hérite de la même tolérance, sinon une lecture acceptée est refusée deux lignes plus
+bas. On ne règle jamais cela en redonnant la valeur dans une question suivante (« On prendra t½ = … ») :
+toutes les questions d'un exercice sont à l'écran ensemble, la réponse se lirait avant sa question. Et dans
+une correction, un même nombre s'arrondit une seule fois : |ΔE| reprend la valeur écrite pour ΔE.
+
 ## 6. Rendre
 
 Un seul commit sur ta branche, message en français. Un rapport court : pour chaque point demandé,

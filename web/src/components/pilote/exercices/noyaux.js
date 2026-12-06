@@ -440,6 +440,9 @@ export const EXERCICES = [
       const lib = Math.abs(eFils + eHe - ePere), tol = { rel: 0.02 };
       const fausse1 = Math.abs(r2(fils) + r2(He) - r2(pere)), fausse2 = ePere + eFils + eHe;
       const sg = (x) => frTex(x, 2);
+      // la différence affichée se calcule sur les deux nombres affichés (arrondis à 0,01), et |ΔE| reprend la même valeur :
+      // sinon 1645,20 − 1650,63 s'écrit −5,43 sur une ligne et 5,42 sur la suivante (la valeur exacte est 5,425)
+      const a2 = (x) => Math.round(x * 100) / 100, dEaff = a2(a2(ePere) - a2(eFils + eHe));
       return {
         enonce: `<p>${cas === "rn" ? "Forme du sujet 2019" : "Même forme que le sujet 2019, avec les valeurs de la table AME2020"} : la désintégration $${nk(pere)} \\longrightarrow ${nk(fils)} + ${nk(He)}$. Énergies de liaison par nucléon, en MeV/nucléon : ${$k(pere)} : $${frTex(r2(pere), dec)}$ ; ${$k(fils)} : $${frTex(r2(fils), dec)}$ ; ${$k(He)} : $${frTex(r2(He), dec)}$.</p>`,
         questions: [
@@ -451,8 +454,8 @@ export const EXERCICES = [
         correction: [
           { tex: al(`E_\\ell(\\text{père}) &= ${NUCL[pere].A} \\times ${frTex(r2(pere), dec)}`, `&= ${sg(ePere)}\\ \\text{MeV}`), r: "On multiplie par le nombre de nucléons." },
           { tex: al(`E_\\ell(\\text{fils}) &= ${NUCL[fils].A} \\times ${frTex(r2(fils), dec)} = ${sg(eFils)}\\ \\text{MeV}`, `E_\\ell(\\alpha) &= 4 \\times ${frTex(r2(He), dec)} = ${sg(eHe)}\\ \\text{MeV}`), r: "Les produits : le fils, et la particule α." },
-          { tex: al(`\\Delta E &= E_\\ell(\\text{père}) - \\left[E_\\ell(\\text{fils}) + E_\\ell(\\alpha)\\right]`, `&= ${sg(ePere)} - ${sg(eFils + eHe)}`, `&= ${frTex(ePere - eFils - eHe, 2)}\\ \\text{MeV}`), r: "Le père moins les produits : le signe dit si de l’énergie est libérée." },
-          { tex: `E_{\\text{lib}} = |\\Delta E| = ${sg(lib)}\\ \\text{MeV}`, r: "L’énergie libérée est positive." },
+          { tex: al(`\\Delta E &= E_\\ell(\\text{père}) - \\left[E_\\ell(\\text{fils}) + E_\\ell(\\alpha)\\right]`, `&= ${sg(ePere)} - ${sg(eFils + eHe)}`, `&= ${frTex(dEaff, 2)}\\ \\text{MeV}`), r: "Le père moins les produits : le signe dit si de l’énergie est libérée." },
+          { tex: `E_{\\text{lib}} = |\\Delta E| = ${sg(Math.abs(dEaff))}\\ \\text{MeV}`, r: "L’énergie libérée est positive." },
         ],
       };
     },
