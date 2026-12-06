@@ -429,7 +429,7 @@ export const EXERCICES = [
         metaphase2: `les chromatides de c ne sont pas encore séparées : ${n} chromosomes × 2 = ${n2} chromatides, 2$q$.`,
         anaphase2: `les chromatides de c se séparent, mais la cellule n’est pas encore divisée : elle contient ${n2} chromatides, 2$q$.`,
       })[c];
-      const errC = (v) => (v === 1 ? (pal[c] === 4 ? "cellule c placée trop bas" : "haploïde = q") : "cellule c placée trop haut");
+      const errC = (v) => (v === 1 && pal[c] === 2 ? "haploïde = q" : v < pal[c] ? "cellule c placée trop bas" : "cellule c placée trop haut");
       const placer = { type: "qcm", q: "Sur la courbe, où placer la cellule c ?", options: h.melange([1, 2, 4].map((v) => (v === pal[c] ? { t: `le palier à ${v === 1 ? "" : v}$q$`, ok: true } : { t: `le palier à ${v === 1 ? "" : v}$q$`, fb: v === 1 && pal[c] === 2 ? `Tu as cru que haploïde vaut $q$. Ici, ${cn}` : `Ici, ${cn}`, erreur: errC(v) }))) };
       const questions = [quest("a", a), quest("b", b), placer];
       if (n2 === 6) questions.push({ type: "nombre", q: "Combien de types de gamètes cet animal produit-il, sans crossing-over ?", reponse: types(n), tol: { abs: 0.5 }, indice: "Chaque paire s’oriente au hasard, de 2 façons.", pieges: [{ v: 2 * n, fb: "Tu as additionné : 2 par paire. Chaque paire double le nombre.", erreur: "le nombre de types s’additionne" }, { v: n * n, fb: `Tu as calculé ${n}². C’est 2 choix par paire, ${n} fois.`, erreur: "n² au lieu de 2ⁿ" }] });
