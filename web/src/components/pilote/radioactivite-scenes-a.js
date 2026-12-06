@@ -10,7 +10,7 @@
  * (16, 18, 26), au plus deux objets rouges, aucun exposant Unicode (les
  * exposants sont des tspan décalés : `fx`).
  */
-import { T_THORON, DEPUIS } from "./radioactivite-outils";
+import { T_THORON, T_U238, DEPUIS, milliards } from "./radioactivite-outils";
 
 export function scenesA(ctx, O) {
 const { E, lerp, clamp, show, scene } = ctx;
@@ -83,7 +83,7 @@ scene("enigme", {
       return { g: pg, bars, capT, repT };
     };
     this.th = panneau(60, "Le gaz du thorium", "Rutherford, 1900 · son rayonnement", [["0 min", 1], ["1 min", 0.5], ["2 min", 0.25], ["3 min", 0.125]], "la moitié en une minute environ", `demi-vie : ${Math.round(T_THORON)} s`);
-    this.ur = panneau(540, "Le sel d’uranium", "Becquerel, 1896 · son rayonnement", [["1896", 1], ["aujourd’hui", 1]], `toujours autant, ${DEPUIS} ans plus tard`, "demi-vie : 4,5 milliards d’années");
+    this.ur = panneau(540, "Le sel d’uranium", "Becquerel, 1896 · son rayonnement", [["1896", 1], ["aujourd’hui", 1]], `toujours autant, ${DEPUIS} ans plus tard`, `demi-vie : ${milliards(T_U238)}`);
     this.cle = fx(g, 500, 610, "Chaque sorte de noyau a sa demi-vie.", "t-cle s-ink", "middle");
     this.ti = titre(g, "L’énigme", "");
   },

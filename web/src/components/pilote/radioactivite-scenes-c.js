@@ -5,7 +5,7 @@
  * carbone 14, le choix du radioélément, la figure du sujet 2022 (iode 131),
  * les trois pièges des copies et ce que l'élève a compris.
  */
-import { T14, LIM14, IRHOUD, T_TRITIUM, T_K40, T_I, A0_I, T95, N0_I, ageC14, fr, ent, sig3, sciF } from "./radioactivite-outils";
+import { T14, LIM14, milliards, IRHOUD, T_TRITIUM, T_K40, T_I, A0_I, T95, N0_I, ageC14, fr, ent, sig3, sciF } from "./radioactivite-outils";
 
 export function scenesC(ctx, O, QUIZ) {
 const { E, clamp, show, scene } = ctx;
@@ -18,7 +18,7 @@ scene("horloge", {
     this.ti = titre(g, "L’horloge du carbone 14", "");
     this.ax = E("g", {}, g);
     this.band = E("rect", { y: 150, height: 440, class: "band" }, g);
-    this.bandL = fx(g, 0, 262, "le carbone 14 date jusqu’à environ 50 000 ans", "t-lab s-ink");
+    this.bandL = fx(g, 0, 262, `le carbone 14 date jusqu’à environ ${ent(LIM14)} ans`, "t-lab s-ink");
     this.cv = E("path", { class: "k-ink nofill", "stroke-width": 3, pathLength: 1000, "stroke-dasharray": "1000 1000" }, g);
     this.st = [1, 2, 3, 4].map((n) => {
       const sg = E("g", {}, g);
@@ -31,7 +31,7 @@ scene("horloge", {
     this.lnR = fx(this.lnG, 124, 0, "", "rd-fort s-ink");
     this.lnA = fx(g, 0, 662, "", "rd-fort s-ink", "middle");
     this.irM = E("line", { y1: 150, y2: 590, class: "k-ink", "stroke-width": 2, "stroke-dasharray": "8 6" }, g);
-    this.irL = fx(g, 0, 190, "Jebel Irhoud : ≈ 315 000 ans", "rd-fort s-ink", "end");
+    this.irL = fx(g, 0, 190, `Jebel Irhoud : ≈ ${ent(IRHOUD)} ans`, "rd-fort s-ink", "end");
   },
   render() {
     const p = this.p, X = (t) => 110 + (760 * t) / p.xmax, Y = (v) => 590 - (440 * v) / 100;
@@ -57,20 +57,20 @@ scene("horloge", {
     this.bandL.setAttribute("x", X(LIM14) + 12); show(this.bandL, io);
     this.irM.setAttribute("x1", X(IRHOUD)); this.irM.setAttribute("x2", X(IRHOUD)); this.irL.setAttribute("x", X(IRHOUD) - 12);
     show(this.irM, io); show(this.irL, io);
-    this.ti.set(p.irh > 0.5 ? "Et pour 315 000 ans ?" : "L’horloge du carbone 14", p.irh > 0.5 ? "la portée de l’horloge, et l’âge de Jebel Irhoud" : p.age > 0.5 || p.line > 0.5 ? "l’activité mesurée donne l’âge" : "à la mort, le carbone 14 n’est plus renouvelé");
+    this.ti.set(p.irh > 0.5 ? `Et pour ${ent(IRHOUD)} ans ?` : "L’horloge du carbone 14", p.irh > 0.5 ? "la portée de l’horloge, et l’âge de Jebel Irhoud" : p.age > 0.5 || p.line > 0.5 ? "l’activité mesurée donne l’âge" : "à la mort, le carbone 14 n’est plus renouvelé");
   },
 });
 
 /* ---------- choisir le radioélément : une demi-vie à l'échelle de l'âge ---------- */
 const LX = (a) => 120 + 76 * Math.log10(a);
 const RADIO = [
-  { nom: "tritium", t: T_TRITIUM, tl: "12,3 ans", y: 230, c: "f-c k-dim" },
+  { nom: "tritium", t: T_TRITIUM, tl: `${fr(T_TRITIUM, 1)} ans`, y: 230, c: "f-c k-dim" },
   { nom: "carbone 14", t: T14, tl: `${ent(T14)} ans`, y: 330, c: "f-a k-a" },
-  { nom: "potassium 40", t: T_K40, tl: "1,25 milliard d’années", y: 430, c: "f-b k-ink" },
+  { nom: "potassium 40", t: T_K40, tl: milliards(T_K40, 2), y: 430, c: "f-b k-ink" },
 ];
 const OBJETS = [
   { t: "un foyer de 10 000 ans", a: 1e4, y: 586 },
-  { t: "Jebel Irhoud : 315 000 ans", a: IRHOUD, y: 612 },
+  { t: `Jebel Irhoud : ${ent(IRHOUD)} ans`, a: IRHOUD, y: 612 },
   { t: "une roche de 2 milliards d’années", a: 2e9, y: 586 },
   { t: "un vin de 10 ans", a: 10, y: 586, vin: true },
 ];

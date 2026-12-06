@@ -101,9 +101,12 @@ export const T_THORON = 55.6;                                // s
 export const T_U238 = 4.468e9;                               // ans
 export const AN_S = 365.25 * 86400;
 export const LAM_THORON = Math.LN2 / T_THORON, LAM_U238 = Math.LN2 / (T_U238 * AN_S);
-export const DEPUIS = 2026 - 1896;                           // ans depuis la plaque de Becquerel
+export const DEPUIS = new Date().getFullYear() - 1896;       // ans depuis la plaque de Becquerel (l'année en cours)
 export const PERTE_U = 1 - 2 ** (-DEPUIS / T_U238);          // part de l'uranium 238 désintégrée depuis
 export const T_TRITIUM = 12.3, T_K40 = 1.25e9;
+export const PERTE_C14_10 = 100 * (1 - 2 ** (-10 / T14));   // % du carbone 14 disparu en 10 ans
+/** « 4,5 milliards d’années », « 1,25 milliard d’années » */
+export const milliards = (x, d = 1) => `${fr(x / 1e9, d)} milliard${x / 1e9 >= 2 ? "s" : ""} d’années`;
 // l'iode 131 (bac 2022) : t½ = 8 jours ; a₀ = 4,0 × 10⁶ Bq (figure 3) ; 95 % désintégrés
 export const T_I = 8, A0_I = 4.0e6;
 export const LAM_I = Math.LN2 / (T_I * 86400);
