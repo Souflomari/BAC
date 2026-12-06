@@ -490,7 +490,7 @@ export const EXERCICES = [
         ]) },
       ];
       return {
-        enonce: `<p>Trois gènes liés, A, B et C, sont étudiés par des test-cross. Les pourcentages de recombinés donnent les distances : ${dist.map((x) => `${x.k.replace("–", " – ")} = ${x.v} cM`).join(" ; ")}.</p>`,
+        enonce: `<p>Trois gènes liés, A, B et C, sont étudiés par des test-cross. Les pourcentages de recombinés donnent les distances : ${dist.map((x) => `${x.k.replace("–", " –⁠ ")} = ${x.v} cM`).join(" ; ")}.</p>`,
         questions,
         correction: [
           { t: `${M0} est au milieu : ${a} + ${b} = ${s}, la distance entre ${E1} et ${E2}.` },
@@ -555,7 +555,7 @@ export const EXERCICES = [
     gen(h) {
       const S = h.pick(SETS), a = S.g1, b = S.g2, mod = h.pick(["indep", "lie"]), N = 100 * alea(h, 6, 20), d = alea(h, 4, 24);
       let obs, F1, resumé;
-      if (mod === "indep") { obs = observe(h, [0.25, 0.25, 0.25, 0.25], N, { pasExact: true }); F1 = `$${texAl(a.dom)}//${texAl(a.rec)}\\ ${texAl(b.dom)}//${texAl(b.rec)}$`; resumé = "quatre classes proches de 25 %"; }
+      if (mod === "indep") { obs = observe(h, [0.25, 0.25, 0.25, 0.25], N, { pasExact: true }); F1 = `$${texAl(a.dom)}//${texAl(a.rec)}\\ ${texAl(b.dom)}//${texAl(b.rec)}$`; resumé = "quatre classes proches de 25 %"; }
       else { obs = observe(h, [(100 - d) / 200, d / 200, d / 200, (100 - d) / 200], N); F1 = gx([a.dom, b.dom], [a.rec, b.rec]); resumé = "deux grandes classes et deux petites"; }
       const cl = mod === "indep" ? [0, 1, 2, 3] : [0, 3, 1, 2];
       const K = (i) => `[${clefs2([a, b])[i].join(", ")}]`;
