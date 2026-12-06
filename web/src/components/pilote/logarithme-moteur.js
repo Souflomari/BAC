@@ -1092,10 +1092,10 @@ const CTL={
       ra.addEventListener('input',()=>{ctx.stop();sc.p.la=+ra.value;sc.p.lb=Math.min(sc.p.lb,1-sc.p.la);sc.render();sync();});
       rb.addEventListener('input',()=>{ctx.stop();sc.p.lb=Math.min(+rb.value,1-sc.p.la);sc.render();sync();});
       hooks.frame=sync;sync();}},
-  gen:{html:()=>`<div class="ctl"><label class="sl"><span><i>a</i> = <output id="oa"></output></span><input id="ga" type="range" min="1.2" max="3" step="0.01"></label><label class="sl"><span><i>b</i> = <output id="ob"></output></span><input id="gb" type="range" min="1.1" max="3" step="0.01"></label></div><p class="ctl-note" id="genfb"></p>`,
+  gen:{html:()=>`<div class="ctl"><label class="sl"><span><i>a</i> = <output id="oa"></output></span><input id="ga" type="range" min="1.2" max="3" step="0.01"></label><label class="sl"><span><i>b</i> = <output id="ob"></output> (entre 1,1 et <i>a</i>)</span><input id="gb" type="range" min="1.1" max="3" step="0.01"></label></div><p class="ctl-note" id="genfb"></p>`,
     init(){const sc=scenes.hyper,ga=$('#ga'),gb=$('#gb');
-      // ab reste dans la scène (ab ≤ 8,8)
-      const borne=()=>{sc.p.b=clamp(sc.p.b,1.1,8.8/sc.p.a);};
+      // b ≤ a : les deux tranches (de 1 à b, de a à ab) ne se chevauchent pas ; ab reste dans la scène (ab ≤ 8,8)
+      const borne=()=>{sc.p.b=clamp(sc.p.b,1.1,Math.min(sc.p.a,8.8/sc.p.a));};
       const sync=()=>{ga.value=sc.p.a;gb.value=sc.p.b;$('#oa').textContent=fr(sc.p.a);$('#ob').textContent=fr(sc.p.b);
         $('#genfb').innerHTML=ty(`Aire de 1 à ${fr(sc.p.b)} : <b>${fr(integ(1,sc.p.b),3)}</b><br>Aire de ${fr(sc.p.a)} à ${fr(sc.p.a*sc.p.b)} : <b>${fr(integ(sc.p.a,sc.p.a*sc.p.b),3)}</b>`);};
       ga.addEventListener('input',()=>{ctx.stop();sc.p.a=+ga.value;borne();sc.render();sync();});
