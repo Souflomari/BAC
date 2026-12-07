@@ -65,7 +65,9 @@ scene("plan", {
     this.pjTa = fx(g, 0, 0, "*r* cos θ", "t-lab s-ink", "middle");
     this.pjTb = fx(g, 0, 0, "*r* sin θ", "t-lab s-ink", "end");
     this.tri = E("path", { class: "k-ink nofill", "stroke-width": 2.6, "stroke-linejoin": "round" }, cg);
-    this.trv = [0, 1].map(() => E("line", { class: "k-a", "stroke-width": 4, "marker-end": "url(#arw)" }, cg));
+    const mkv = E("marker", { id: "c2-arw", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "3.2", markerHeight: "3.2", orient: "auto" }, defs);
+    E("path", { d: "M0 0L10 5L0 10z", class: "s-a" }, mkv);
+    this.trv = [0, 1].map(() => E("line", { class: "k-a", "stroke-width": 4, "marker-end": "url(#c2-arw)" }, cg));
     this.eqT = [0, 1].map(() => E("line", { class: "k-ink", "stroke-width": 3 }, g));
     this.spL = E("path", { class: "k-dim nofill", "stroke-width": 2.4, "stroke-linejoin": "round" }, cg);
     this.path = E("path", { class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "3 7", "stroke-linecap": "round" }, cg);
@@ -156,7 +158,7 @@ scene("plan", {
     line(this.pjA, 0, 0, zq.x, 0); line(this.pjB, 0, 0, 0, zq.y);
     const pj = p.proj * p.zv;
     [this.pjA, this.pjB, this.pjV, this.pjH, this.pjTa, this.pjTb].forEach((e) => show(e, pj));
-    at(this.pjTa, X(zq.x / 2), cx0 - 14); at(this.pjTb, cy0 - 40, Y(zq.y / 2) + 6);
+    at(this.pjTa, X(zq.x / 2), cx0 + 62); at(this.pjTb, cy0 - 40, Y(zq.y / 2) + 6);
 
     // les points supplémentaires
     const L = PTS[p.pts] || [];
@@ -184,7 +186,7 @@ scene("plan", {
         const dx = V[k].x - cen[0], dy = V[k].y - cen[1], nn = Math.hypot(dx, dy) || 1, lo = T.lab && T.lab[k], px = X(V[k].x) + (lo ? lo[0] : (dx / nn) * 28), py = Y(V[k].y) + (lo ? lo[1] : -(dy / nn) * 28 + 8);
         at(o.t, px, py); o.t.setAttribute("text-anchor", "middle");
       });
-      if (T.vec) { [V.B, V.C].forEach((q, i) => line(this.trv[i], V.A.x, V.A.y, q.x, q.y)); }
+      if (T.vec) { [V.B, V.C].forEach((q, i) => { const dx = q.x - V.A.x, dy = q.y - V.A.y, nn = Math.hypot(dx, dy) || 1, cut = 20 / U; line(this.trv[i], V.A.x, V.A.y, q.x - (dx / nn) * cut, q.y - (dy / nn) * cut); }); }
       (T.egal || []).forEach(([a, b], i) => {
         const mxx = (V[a].x + V[b].x) / 2, myy = (V[a].y + V[b].y) / 2, ex = V[b].x - V[a].x, ey = V[b].y - V[a].y, nn = Math.hypot(ex, ey) || 1, tx = (-ey / nn) * 9 / U, ty = (ex / nn) * 9 / U;
         line(this.eqT[i], mxx - tx, myy - ty, mxx + tx, myy + ty);
@@ -203,8 +205,8 @@ scene("plan", {
       const f = a.g ? clamp(p.ar, 0, 1) : 1, c = cnum(a.c), cx = X(c.x), cy = Y(c.y), n = 30;
       let d = ""; for (let i = 0; i <= n; i++) { const t = a.a0 + ((a.a1 - a.a0) * i * f) / n; d += (i ? "L" : "M") + fix(cx + a.r * Math.cos(t)) + " " + fix(cy - a.r * Math.sin(t)); }
       set(o.p, { d }); show(o.p, f > 0 ? 1 : 0);
-      const lab = p.ar >= 0.95 ? a.l1 : a.l0, mid = a.a0 + (a.a1 - a.a0) * (a.la == null ? 0.5 : a.la);
-      setFx(o.t, lab || ""); at(o.t, cx + (a.r + 24) * Math.cos(mid), cy - (a.r + 24) * Math.sin(mid) + 6); show(o.t, lab ? (a.g && p.ar < 0.95 ? 0 : 1) : 0);
+      const lab = p.ar >= 0.95 ? a.l1 : a.l0, mid = a.a0 + (a.a1 - a.a0) * (a.la == null ? 0.5 : a.la), lr = a.lr || a.r + 24;
+      setFx(o.t, lab || ""); at(o.t, cx + lr * Math.cos(mid), cy - lr * Math.sin(mid) + 6); show(o.t, lab ? (a.g && p.ar < 0.95 ? 0 : 1) : 0);
     });
     // le miroir : le point z̄ reste en place, étiqueté, quand le demi-tour emmène le point vers −z̄
     if (g === "conjdemi") dot(this.tp[2], zq.x, -zq.y, mlabs[0], u >= 0.499 ? 1 : 0);

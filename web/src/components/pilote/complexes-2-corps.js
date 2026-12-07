@@ -174,7 +174,7 @@ export function expStr(k, mode = "html") {
   if (k === 0) return mode === "tex" ? "e^{0}" : mode === "svg" ? "*e*^{0}" : "<i>e</i><sup>0</sup>";
   const g = pgcd(Math.abs(k), 12), n = Math.abs(k) / g, d = 12 / g, neg = k < 0;
   if (mode === "tex") return `e^{${neg ? "-" : ""}i${d === 1 ? `${n === 1 ? "" : n}\\pi` : `\\frac{${n === 1 ? "" : n}\\pi}{${d}}`}}`;
-  const a = `${neg ? "−" : ""}${IT(mode)}${n === 1 ? "" : n}π${d === 1 ? "" : `/${d}`}`;
+  const a = `${neg ? "−" : ""}${mode === "svg" ? "i" : IT(mode)}${n === 1 ? "" : n}π${d === 1 ? "" : `/${d}`}`;
   return mode === "svg" ? `*e*^{${a}}` : `<i>e</i><sup>${a}</sup>`;
 }
 /** la forme exponentielle r e^{iθ} complète : « 2e^{-i\frac{5\pi}{6}} » */

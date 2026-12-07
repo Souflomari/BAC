@@ -189,7 +189,7 @@ export const EXERCICES = [
           if (type === "rotation") { const ac = cconj(a); f3 = [eqz(ac, cmul(om, csub(C(1), ac))), "Tu as pris $e^{-i\\theta}$ : un angle de $\\theta$ se compte dans le sens direct, le coefficient est $e^{i\\theta}$.", "angle de signe perdu : e^{-iθ}", imgDe(ac, om)]; }
           else if (cnum(a).x < 0) { const ap = cneg(a); f3 = [eqz(ap, cmul(om, csub(C(1), ap))), "Tu as pris $|k|$ : le rapport est négatif, il garde son signe. L'image est de l'autre côté du centre.", "signe du rapport négatif perdu", imgDe(ap, om)]; }
           fausses = h.melange([f1, f2, ...(f3 ? [f3] : [])]).slice(0, 2);
-          corr = [{ tex: `z' - \\omega = ${cle}(z - \\omega)`, r: type === "rotation" ? "La rotation de centre $\\Omega$ et d'angle $\\theta$ multiplie le vecteur $\\vec{\\Omega M}$ par $e^{i\\theta}$." : "L'homothétie de centre $\\Omega$ et de rapport $k$ multiplie le vecteur $\\vec{\\Omega M}$ par $k$." },
+          corr = [{ tex: `z' - \\omega = ${cle}(z - \\omega)`, r: type === "rotation" ? "La rotation de centre $\\Omega$ et d'angle $\\theta$ multiplie le vecteur $\\overrightarrow{\\Omega M}$ par $e^{i\\theta}$." : "L'homothétie de centre $\\Omega$ et de rapport $k$ multiplie le vecteur $\\overrightarrow{\\Omega M}$ par $k$." },
             { tex: `${bon}`, r: "On développe : $z' = az + b$ avec $b = \\omega(1 - a)$." }, { tex: `m' = ${T(img)}`, r: "On applique l'écriture au point $M$." }];
         }
         return {
@@ -282,15 +282,15 @@ export const EXERCICES = [
           qcm(h, "Que vaut le quotient $\\dfrac{c - a}{b - a}$ ?", dz(q), [faute(dz(cdiv(c, b)), "Tu as pris les vecteurs depuis $O$ : le quotient est celui de $c - a$ par $b - a$, le sommet est $A$.", "rapport pris depuis O : c/b"), faute(dz(cdiv(u, cu)), "Tu as renversé la fraction : $(b - a)/(c - a)$ est l'inverse du quotient demandé.", "quotient renversé")]),
           qcm(h, "Que peut-on conclure ?", conc[0], conc.slice(1).map(([t, e]) => faute(t, fbConc[e], e))),
         ];
-        if (kind !== "reel") qs.push(qcm(h, "Quelle est la mesure de l'angle orienté $(\\vec{AB}, \\vec{AC})$ ?", A(ka), [faute(A(-ka), "Tu as pris l'angle de $\\vec{AC}$ vers $\\vec{AB}$ : l'ordre des vecteurs compte, c'est l'argument de $(c - a)/(b - a)$.", "angle de sens inverse"), faute(A(argK(cu)), "Tu as lu l'argument de $c - a$ seul : c'est l'angle depuis l'axe des réels. L'angle de $\\vec{AB}$ à $\\vec{AC}$ est un écart.", "angle lu depuis l'axe au lieu d'un écart")]));
+        if (kind !== "reel") qs.push(qcm(h, "Quelle est la mesure de l'angle orienté $(\\overrightarrow{AB}, \\overrightarrow{AC})$ ?", A(ka), [faute(A(-ka), "Tu as pris l'angle de $\\overrightarrow{AC}$ vers $\\overrightarrow{AB}$ : l'ordre des vecteurs compte, c'est l'argument de $(c - a)/(b - a)$.", "angle de sens inverse"), faute(A(argK(cu)), "Tu as lu l'argument de $c - a$ seul : c'est l'angle depuis l'axe des réels. L'angle de $\\overrightarrow{AB}$ à $\\overrightarrow{AC}$ est un écart.", "angle lu depuis l'axe au lieu d'un écart")]));
         return {
           enonce: `<p>Dans le plan complexe, on considère les points $A$, $B$ et $C$ d'affixes $a = ${T(a)}$, $b = ${T(b)}$ et $c = ${T(c)}$.</p>`,
           questions: qs,
           correction: [
-            { tex: `c - a = ${T(cu)}, \\quad b - a = ${T(u)}`, r: "Les affixes de $\\vec{AC}$ et de $\\vec{AB}$ : l'extrémité moins l'origine." },
+            { tex: `c - a = ${T(cu)}, \\quad b - a = ${T(u)}`, r: "Les affixes de $\\overrightarrow{AC}$ et de $\\overrightarrow{AB}$ : l'extrémité moins l'origine." },
             { tex: `\\dfrac{c - a}{b - a} = ${T(q)}`, r: "On calcule le quotient." },
             { t: conc[0] + "." },
-            ...(kind !== "reel" ? [{ tex: `(\\vec{AB}, \\vec{AC}) \\equiv \\arg\\dfrac{c - a}{b - a} \\equiv ${angStr(K(ka), "tex")}\\ [2\\pi]`, r: "L'argument du quotient est l'angle orienté en $A$." }] : []),
+            ...(kind !== "reel" ? [{ tex: `(\\overrightarrow{AB}, \\overrightarrow{AC}) \\equiv \\arg\\dfrac{c - a}{b - a} \\equiv ${angStr(K(ka), "tex")}\\ [2\\pi]`, r: "L'argument du quotient est l'angle orienté en $A$." }] : []),
           ],
         };
       }, valide);

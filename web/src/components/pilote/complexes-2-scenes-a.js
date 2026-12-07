@@ -22,7 +22,7 @@ scene("savoir", {
     this.qa = fx(this.qg, 494, 390, AS(SAV.ok), "t-big2 s-a");
     const sans = (s) => s.replace(/<[^>]+>/g, "");
     const rem = REMARQ.map((r) => `${AS(r.k)} : ${sans(r.c)} et ${sans(r.s)}`).join(" ; ");
-    const L = [["cos et sin de π/6, π/4, π/3", rem],
+    const L = [[`cos et sin de ${REMARQ.map((r) => AS(r.k)).join(", ")}`, rem],
       ["|*z*| = *OM*", "le module est la distance de O au point M d’affixe *z*"],
       ["×*i* : un quart de tour autour de O", "multiplier par *i* fait tourner d’un quart de tour, sans agrandir"]];
     this.rs = L.map(([a, b], i) => { const rg = E("g", {}, g), y = 230 + i * 130; fx(rg, 500, y, a, "t-big2 s-ink", "middle"); fx(rg, 500, y + 38, b, "t-lab s-dim", "middle"); return rg; });

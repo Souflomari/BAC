@@ -63,7 +63,7 @@ SAV.ok = angRed(SAV.k);                                                  // −�
 SAV.moinsPi = SAV.k - 12;                                                // 3π/4 : on a retranché π
 SAV.inverse = 24 - SAV.k;                                                // π/4 : 2π − 7π/4, la soustraction à l'envers
 check(SAV.ok === -3 && SAV.moinsPi === 9 && SAV.inverse === 3, "sav-test");
-export const REMARQ = [6, 3, 4].map((k) => ({ k, c: rStr(fromPolar(1, k).re, "html"), s: rStr(fromPolar(1, k).im, "html") }));   // π/6, π/4, π/3
+export const REMARQ = [2, 3, 4].map((k) => ({ k, c: rStr(fromPolar(1, k).re, "html"), s: rStr(fromPolar(1, k).im, "html") }));   // π/6, π/4, π/3
 
 /* ---------- partie 1 : l'énigme, z = 3 + 2i multiplié par 1 + i ---------- */
 export const Z0 = C(3, 2);
@@ -253,7 +253,7 @@ export const PTS = {
 export const TRI = {
   nat: { P: { A: NAT.A, B: NAT.B, C: NAT.C }, droit: "A", egal: [["A", "B"], ["A", "C"]] },
   ang: { P: { A: ANG.A, B: ANG.B, C: ANG.C }, vec: true, lab: { A: [-24, -16] } },
-  alg: { P: { A: ALG.A, B: ALG.B, C: ALG.C }, ligne: true },
+  alg: { P: { A: ALG.A, B: ALG.B, C: ALG.C }, ligne: true, lab: { B: [-16, -26] } },
   bacc: { P: { O: C(0), A: BAC18.a, C: BAC18.c }, egal: [["O", "A"], ["O", "C"]], sans: true },
 };
 const ang = (z) => Math.atan2(cim(z), cre(z));
@@ -268,13 +268,13 @@ export const ARCS = {
   ],
   argz: [{ c: C(0), a0: 0, a1: THETA0, r: 84, g: 0, l0: "arg *z*", l1: "arg *z*" }],
   trigo: [{ c: C(0), a0: 0, a1: THETA0, r: 84, g: 0, l0: "θ", l1: "θ" }],
-  argc: [{ c: C(0), a0: 0, a1: angNum(ARGC.k), r: 70, g: 1, l0: "", l1: AS(ARGC.k) }],
-  valg: [{ c: C(0), a0: 0, a1: angNum(VALG.k), r: 56, g: 1, l0: "", l1: AS(VALG.k) }],
+  argc: [{ c: C(0), a0: 0, a1: angNum(ARGC.k), r: 70, la: 0.3, g: 1, l0: "", l1: AS(ARGC.k) }],
+  valg: [{ c: C(0), a0: 0, a1: angNum(VALG.k), r: 56, la: 0.25, g: 1, l0: "", l1: AS(VALG.k) }],
   rap: [{ c: C(0), a0: 0, a1: angNum(RAPP.k), r: 70, g: 1, l0: "", l1: AS(RAPP.k) }],
-  sg: [{ c: C(0), a0: 0, a1: angNum(SG.k), r: 90, g: 1, l0: "", l1: AS(SG.k) }],
+  sg: [{ c: C(0), a0: 0, a1: angNum(SG.k), r: 90, lr: 132, g: 1, l0: "", l1: AS(SG.k) }],
   fois: [{ c: C(0), a0: K_W1 * PI12, a1: K_W1 * PI12 + angNum(FA.k), r: 70, g: 1, l0: "", l1: AS(FA.k) }],
   conj: [{ c: C(0), a0: 0, a1: THETA0, r: 84, g: 0, l0: "arg *z*", l1: "arg *z*" }, { c: C(0), a0: 0, a1: CONJ.pimoins, r: 140, g: 1, l0: "", l1: "π − θ" }],
-  ang1: [{ c: ANG.A, a0: ANG.ku * PI12, a1: ANG.kv * PI12, r: 70, g: 1, l0: "", l1: "" }],
-  ang2: [{ c: ANG.A, a0: ANG.ku * PI12, a1: ANG.kv * PI12, r: 70, g: 1, l0: "", l1: AS(ANG.ok) }],
+  ang1: [{ c: ANG.A, a0: ANG.ku * PI12, a1: ANG.kv * PI12, r: 34, g: 1, l0: "", l1: "" }],
+  ang2: [{ c: ANG.A, a0: ANG.ku * PI12, a1: ANG.kv * PI12, r: 34, lr: 62, g: 1, l0: "", l1: AS(ANG.ok) }],
   bacc: [{ c: C(0), a0: ang(BAC18.a), a1: ang(BAC18.c), r: 50, g: 1, l0: "", l1: AS(BAC18.kq) }],
 };
