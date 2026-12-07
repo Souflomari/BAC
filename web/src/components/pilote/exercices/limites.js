@@ -26,7 +26,7 @@ const TOL = { abs: 0.005 };
 /** un entier, un décimal exact (trois décimales au plus) ou une fraction simplifiée, pour KaTeX */
 const nb = (x) => {
   if (Number.isInteger(x)) return String(x);
-  for (const d of [2, 3, 4, 5, 6, 8, 10, 12]) {
+  for (const d of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
     const n = Math.round(x * d);
     if (Math.abs(x * d - n) < 1e-9) { const g = pgcd(Math.abs(n), d), N = n / g, D = d / g; return D === 1 ? String(N) : N < 0 ? `-\\dfrac{${-N}}{${D}}` : `\\dfrac{${N}}{${D}}`; }
   }
@@ -88,6 +88,8 @@ export const EXERCICES = [
       const poly1 = h.pick([true, false, false]);
       if (poly1) {
         const m = h.pick([2, 3]), a = lead(), P = mk(m, a);
+        // un vrai « ∞ − ∞ » : le terme suivant est de signe opposé au terme de tête en la borne
+        P[1] = -sgn(a) * borne * h.int(1, 9);
         const s = sgn(a) * (borne < 0 && m % 2 ? -1 : 1);
         const opts = sansDoublon([
           { t: `$${INF(s)}$`, ok: true },
@@ -128,21 +130,22 @@ export const EXERCICES = [
           { t: "c’est une forme indéterminée : pas de limite", fb: "Tu as jugé la forme indéterminée sans la lever. Le quotient des termes de plus haut degré donne un infini.", erreur: "forme déterminée jugée indéterminée" },
         ]);
         qs.push({ type: "qcm", q: qLim, sujet: "un quotient dont le haut a le plus haut degré", options: h.melange(opts) });
-        corr = [{ tex: `f(x) \\sim \\dfrac{${mono(a, m)}}{${mono(d, n)}} = ${nb(r)}\\,${xp(m - n)} \\to ${INF(s)}`, r: "À l’infini, on garde le terme de plus haut degré en haut et en bas." }];
+        corr = [{ tex: `f(x) \\sim \\dfrac{${mono(a, m)}}{${mono(d, n)}} = ${r === 1 ? "" : r === -1 ? "-" : nb(r) + "\\,"}${xp(m - n)} \\to ${INF(s)}`, r: "À l’infini, on garde le terme de plus haut degré en haut et en bas." }];
       } else {
-        const faux = e0 !== 0 && Math.abs(c0 / e0 - r) > 1e-9 ? c0 / e0 : 1;
+        const constOk = e0 !== 0 && Math.abs(c0 / e0 - r) > 1e-9 && Math.abs(c0 / e0 - 1) > 1e-9;
+        const faux = constOk ? c0 / e0 : 1;
         const opts = sansDoublon([
           { t: "$0$", ok: true },
           { t: `$${nb(r)}$`, fb: "Tu as pris le quotient des coefficients de tête, comme si les degrés étaient égaux. Ici le bas a un degré plus grand que le haut.", erreur: "quotient des coefficients de tête, degrés ignorés" },
-          e0 !== 0 ? { t: `$${nb(faux)}$`, fb: "Tu as pris le quotient des termes constants. À l’infini, ils ne comptent pas.", erreur: "quotient des termes constants" } : { t: "$1$", fb: "Tu as lu « ∞/∞ » comme 1. Ce n’est pas une valeur.", erreur: "« ∞/∞ » prise pour 1" },
+          constOk ?{ t: `$${nb(faux)}$`, fb: "Tu as pris le quotient des termes constants. À l’infini, ils ne comptent pas.", erreur: "quotient des termes constants" } : { t: "$1$", fb: "Tu as lu « ∞/∞ » comme 1. Ce n’est pas une valeur.", erreur: "« ∞/∞ » prise pour 1" },
           { t: "c’est une forme indéterminée : pas de limite", fb: "Tu as jugé la forme indéterminée sans la lever. Le bas l’emporte : le quotient tend vers 0.", erreur: "forme déterminée jugée indéterminée" },
         ]);
         qs.push({ type: "qcm", q: qLim, sujet: "un quotient dont le bas a le plus haut degré", options: h.melange(opts) });
-        corr = [{ tex: `f(x) \\sim \\dfrac{${mono(a, m)}}{${mono(d, n)}} = \\dfrac{${nb(r)}}{${xp(n - m)}} \\to 0`, r: "À l’infini, on garde le terme de plus haut degré en haut et en bas." }];
+        corr = [{ tex: `f(x) \\sim \\dfrac{${mono(a, m)}}{${mono(d, n)}} = \\dfrac{${a}}{${mono(d, n - m)}} \\to 0`, r: "À l’infini, on garde le terme de plus haut degré en haut et en bas." }];
       }
       if (m <= n && h.pick([true, false])) {
         const l = m === n ? r : 0;
-        qs.push({ type: "qcm", q: `La courbe $(C)$ de $f$ admet une asymptote en $${bt}$. Laquelle ?`, sujet: "l’asymptote horizontale", options: h.melange(sansDoublon([
+        qs.push({ type: "qcm", q: `Interpréter géométriquement ce résultat : que peut-on dire de la courbe $(C)$ de $f$ en $${bt}$ ?`, sujet: "l’asymptote horizontale", options: h.melange(sansDoublon([
           { t: "la droite d’équation $y = \\ell$, où $\\ell$ est la limite trouvée", ok: true },
           { t: "la droite d’équation $x = \\ell$, où $\\ell$ est la limite trouvée", fb: "Tu as écrit l’asymptote comme une droite verticale. Une limite finie ℓ à l’infini donne une asymptote horizontale, d’équation $y = ℓ$.", erreur: "asymptote verticale écrite pour une limite finie" },
           { t: "aucune : la limite est finie, pas infinie", fb: "Tu as cru qu’une limite finie à l’infini ne donne pas d’asymptote. C’est l’inverse : $y = ℓ$ est asymptote horizontale.", erreur: "limite finie sans asymptote horizontale" },
@@ -167,15 +170,15 @@ export const EXERCICES = [
         do { r = h.int(-3, 4); s = h.int(-5, 5); u = h.int(-5, 5); } while (s === r || u === r || s === u || r === s * 0 && false || r * s === 0 && r * u === 0 && false);
         const rep = (r - s) / (r - u);
         const N = [1, -(r + s), r * s], D = [1, -(r + u), r * u];
+        const fac = (z) => (z === 0 ? "x" : z > 0 ? `x-${z}` : `x+${-z}`);
         const ps = distincts(rep, [
-          { v: 0, fb: "Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on factorise et on simplifie par $x - " + r + "$.".replace("- -", "+ "), erreur: "« 0/0 » prise pour 0" },
+          { v: 0, fb: "Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on factorise et on simplifie par $" + fac(r) + "$.", erreur: "« 0/0 » prise pour 0" },
           { v: 1, fb: "Tu as pris le quotient des coefficients de tête, qui sert à l’infini. Ici $x$ tend vers " + mn(r) + " : on cherche le facteur qui s’annule.", erreur: "terme dominant appliqué en un point fini" },
           ...(u !== 0 ? [{ v: s / u, fb: "Tu as pris le quotient des termes constants, $\\dfrac{" + r * s + "}{" + r * u + "}$ : il ne dit rien en " + mn(r) + ". Il faut le facteur qui s’annule.", erreur: "quotient des termes constants appliqué en un point" }] : []),
         ]);
-        const fac = (z) => (z === 0 ? "x" : z > 0 ? `x-${z}` : `x+${-z}`);
         return {
-          enonce: `<p>Soit $f(x) = \\dfrac{${poly(N)}}{${poly(D)}}$ pour $x \\neq ${r}$ et $x \\neq ${u === r ? s : u}$.</p>`.replace(/ et \$x \\neq [-\d]+\$/, ""),
-          questions: [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${r}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "un quotient de polynômes « 0/0 » en un point", reponse: rep, tol: TOL, indice: `${r} annule le haut et le bas : mets $x - ${r}$ en facteur des deux.`.replace("- -", "+ "), pieges: ps }],
+          enonce: `<p>Soit $f(x) = \\dfrac{${poly(N)}}{${poly(D)}}$ pour $x \\neq ${r}$ et $x \\neq ${u}$.</p>`,
+          questions: [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${r}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "un quotient de polynômes « 0/0 » en un point", reponse: rep, tol: TOL, indice: `${mn(r)} annule le haut et le bas : mets $${fac(r)}$ en facteur des deux.`, pieges: ps }],
           correction: [
             { tex: `f(x) = \\dfrac{${pf(r)}${pf(s)}}{${pf(r)}${pf(u)}} = \\dfrac{${fac(s)}}{${fac(u)}}`, r: `Le haut et le bas s’annulent en ${mn(r)} : ils ont le facteur $${fac(r)}$ (pour $x \\neq ${r}$).` },
             { tex: `\\lim_{x \\to ${r}} f(x) = \\dfrac{${r - s}}{${r - u}} = ${nb(rep)}`, r: "On remplace $x$ dans le quotient simplifié." },
@@ -207,7 +210,7 @@ export const EXERCICES = [
   /* 3 — signe, limite infinie et asymptotes */
   {
     id: "lim-signe-asymptote",
-    titre: "Une limite et ses asymptotes",
+    titre: "Une limite en une valeur interdite",
     niveau: 2,
     capacites: CAP_ASY,
     erreurs: ["signe du côté ignoré", "forme déterminée jugée indéterminée", "asymptote verticale écrite y = a", "asymptote verticale refusée : limites différentes de chaque côté", "asymptote horizontale écrite x = α", "asymptote horizontale écrite y = a"],
@@ -220,7 +223,7 @@ export const EXERCICES = [
       const num = poly([al, be]);
       const q1 = sansDoublon([
         { t: `$${INF(s)}$`, ok: true },
-        { t: `$${INF(-s)}$`, fb: `Tu as oublié le signe du côté : le numérateur tend vers $${N}$ et $x - ${a}$ est ${cote > 0 ? "positif" : "négatif"} pour $x ${cote > 0 ? ">" : "<"} ${a}$ : le quotient est ${s > 0 ? "positif" : "négatif"}.`.replace("- -", "+ "), erreur: "signe du côté ignoré" },
+        { t: `$${INF(-s)}$`, fb: `Tu as oublié le signe du côté : le numérateur tend vers $${N}$ et $${xa}$ est ${cote > 0 ? "positif" : "négatif"} pour $x ${cote > 0 ? ">" : "<"} ${a}$ : le quotient est ${s > 0 ? "positif" : "négatif"}.`, erreur: "signe du côté ignoré" },
         { t: "c’est une forme indéterminée : pas de limite", fb: `Ce n’est pas une forme indéterminée : le numérateur tend vers $${N}$, un nombre non nul, et le dénominateur vers 0. Le quotient est un infini, avec un signe.`, erreur: "forme déterminée jugée indéterminée" },
       ]);
       const q2 = sansDoublon([
@@ -271,20 +274,21 @@ export const EXERCICES = [
         { v: gauche + P2.f(a), fb: `Tu as perdu un signe en déplaçant ${P2.f(a)} : de $${P2.f(a)} + m = ${gauche}$, on tire $m = ${gauche} - ${P2.f(a)}$.`.replace("- -", "+ "), erreur: "signe perdu en déplaçant un terme" },
       ]);
       const q2 = sansDoublon([
-        { t: "une seule valeur de $m$", ok: true },
-        { t: "toutes les valeurs de $m$ : la limite à gauche suffit", fb: "Tu as oublié la limite à droite. Pour être continue au point $a$, $s$ doit avoir la même limite des deux côtés, égale à $s(a)$ : cela fixe $m$.", erreur: "une seule limite latérale vérifiée" },
-        { t: `aucune : $s$ change de formule en ${mn(a)}`, fb: "Tu as vu le changement de formule comme une rupture. Il suffit que la valeur et les deux limites soient égales : cela fixe $m$.", erreur: "continuité refusée : deux formules" },
+        { t: "une seule valeur de $m$ : l’égalité de $s$ en ce point et de la limite à gauche fixe $m$", ok: true },
+        { t: "toutes les valeurs de $m$ : la limite à gauche suffit", fb: `La limite à droite vaut $s(${a})$ pour toute valeur de $m$ ; c’est l’égalité de la limite à gauche et de $s(${a})$ qui fixe $m$ : une seule valeur.`, erreur: "une seule limite latérale vérifiée" },
+        { t: `aucune : $s$ change de formule en ${mn(a)}`, fb: "Tu as vu le changement de formule comme une rupture. Il suffit que la valeur et les deux limites soient égales : cette égalité fixe $m$.", erreur: "continuité refusée : deux formules" },
       ]);
       return {
         enonce: `<p>Soit $s$ la fonction définie sur $\\mathbb{R}$ par :</p><p>$$s(x) = \\begin{cases} ${poly([k, b])} & \\text{si } x < ${a} \\\\ ${P2.tex} + m & \\text{si } x \\geq ${a} \\end{cases}$$</p><p>où $m$ est un nombre réel.</p>`,
         questions: [
-          { type: "nombre", q: `Déterminer $m$ pour que $s$ soit continue au point ${mn(a)}.`, sujet: "recoller deux formules en un point", reponse: m, tol: TOL, indice: `$s(${a})$ se calcule avec la formule de $x \\geq ${a}$ ; la limite à gauche, avec celle de $x < ${a}$.`, pieges: ps },
           { type: "qcm", q: `Combien de valeurs de $m$ rendent $s$ continue au point ${mn(a)} ?`, sujet: "ce que fixe la continuité", options: h.melange(q2) },
+          { type: "nombre", q: `Déterminer $m$ pour que $s$ soit continue au point ${mn(a)}.`, sujet: "recoller deux formules en un point", reponse: m, tol: TOL, indice: `$s(${a})$ se calcule avec la formule de $x \\geq ${a}$ ; la limite à gauche, avec celle de $x < ${a}$.`, pieges: ps },
         ],
         correction: [
           { tex: `\\lim_{x \\to ${a}^{-}} s(x) = ${poly([k, b]).replace("x", `(${a})`)} = ${gauche}`, r: "À gauche, $s$ est un polynôme." },
-          { tex: `s(${a}) = ${P2.f(a)} + m`, r: "La valeur en $a$ vient de la formule de $x \\geq a$." },
-          { tex: `${P2.f(a)} + m = ${gauche} \\iff m = ${m}`, r: "Continue au point $a$ : la valeur et la limite à gauche coïncident." },
+          { tex: `s(${a}) = ${P2.f(a)} + m`, r: `La valeur en ${a} vient de la formule de $x \\geq ${a}$.` },
+          { tex: `\\lim_{x \\to ${a}^{+}} s(x) = s(${a}) = ${P2.f(a)} + m`, r: "À droite, $s$ est un polynôme : sa limite est sa valeur, pour tout $m$." },
+          { tex: `${P2.f(a)} + m = ${gauche} \\iff m = ${m}`, r: `Continue au point ${mn(a)} : la valeur et la limite à gauche coïncident.` },
         ],
       };
     },
@@ -315,17 +319,17 @@ export const EXERCICES = [
         questions.push({ type: "qcm", q: "Etudier la continuité à droite de $f$ au point $0$ : que conclure ?", sujet: "comparer la limite et la valeur", options: h.melange(sansDoublon([
           { t: "$f$ n’est pas continue à droite au point $0$ : la limite à droite est différente de $f(0)$", ok: true },
           { t: `$f$ est continue à droite au point $0$ : $f(0) = ${c}$ existe`, fb: "Tu as pris la valeur donnée pour la limite. Être définie en 0 ne suffit pas : il faut que la limite à droite soit égale à $f(0)$.", erreur: "valeur donnée prise pour la limite" },
-          { t: `$f$ est continue à droite au point $0$ : la limite à droite existe`, fb: "Tu as cru que l’existence de la limite suffit. La continuité demande qu’elle soit égale à $f(0)$.", erreur: "valeur donnée prise pour la limite" },
+          { t: `$f$ n’est pas continue à droite au point $0$ : $f$ change de formule en $0$`, fb: "Tu as vu le changement de formule comme la raison de la rupture. Ici, la conclusion est juste, mais pas la raison : ce qui compte, c’est que la limite à droite et $f(0)$ sont différentes.", erreur: "formule différente prise pour une rupture" },
         ])) });
       } else if (mode === "egal") {
-        questions.push({ type: "qcm", q: "Montrer que $f$ est continue à droite au point $0$ : quelle conclusion écrire ?", sujet: "comparer la limite et la valeur", options: h.melange(sansDoublon([
+        questions.push({ type: "qcm", q: "Etudier la continuité à droite de $f$ au point $0$ : que conclure ?", sujet: "comparer la limite et la valeur", options: h.melange(sansDoublon([
           { t: "$f$ est continue à droite au point $0$ : la limite à droite est égale à $f(0)$", ok: true },
           { t: `$f$ n’est pas continue à droite au point $0$ : $f$ n’a pas la même formule en $0$`, fb: "Tu as vu le changement de formule comme une rupture. Ce qui compte, c’est l’égalité de la limite à droite et de $f(0)$ : ici, elles sont égales.", erreur: "formule différente prise pour une rupture" },
           { t: `on ne peut pas conclure : la limite en $0$ est de la forme « $0/0$ »`, fb: "Tu as lu « 0/0 » comme une absence de limite. C’est une forme indéterminée : on simplifie, et la limite existe.", erreur: "« 0/0 » prise pour 0" },
         ])) });
       }
       return {
-        enonce: `<p>Soit $f$ la fonction définie sur $[0, +\\infty[$ par ${mode === "cherche" ? "" : `$f(0) = ${c}$ et `}$f(x) = \\dfrac{${num}}{${r}x}$ si $x > 0$.</p>${mode === "cherche" ? "<p>On cherche la valeur de $f(0)$ pour que $f$ soit continue à droite au point $0$ : c’est la limite à droite en 0.</p>" : ""}`,
+        enonce: `<p>Soit $f$ la fonction définie sur ${mode === "cherche" ? "$]0, +\\infty[$" : "$[0, +\\infty[$"} par ${mode === "cherche" ? "" : `$f(0) = ${c}$ et `}$f(x) = \\dfrac{${num}}{${r}x}$ si $x > 0$.</p>${mode === "cherche" ? "<p>On prolonge $f$ en $0$ : on cherche la valeur de $f(0)$ pour que $f$ soit continue à droite au point $0$.</p>" : ""}`,
         questions,
         correction: [
           { tex: `f(x) = \\dfrac{x(${poly([p, q])})}{${r}x} = \\dfrac{${poly([p, q])}}{${r}}`, r: "Pour $x > 0$, on simplifie par $x$." },
@@ -342,7 +346,7 @@ export const EXERCICES = [
     titre: "Une fonction que l’on ne connaît pas",
     niveau: 2,
     capacites: CAP,
-    erreurs: ["encadrer pris pour borner", "la formule de f jugée nécessaire", "la limite d’une seule borne retenue"],
+    erreurs: ["encadrer pris pour borner", "la formule de f jugée nécessaire", "la limite d’une seule borne retenue", "limite de la borne mal calculée"],
     gen(h) {
       const cas = h.pick(["a", "a", "b", "c"]);
       if (cas === "a") {
@@ -356,6 +360,7 @@ export const EXERCICES = [
             { t: `$f(x)$ tend vers $${l}$`, ok: true },
             { t: `$f$ est bornée, mais n’a pas de limite`, fb: "Tu as lu l’encadrement comme une simple borne. Les deux bornes ont la même limite : elles coincent $f$, qui a cette limite.", erreur: "encadrer pris pour borner" },
             { t: "on ne peut rien dire sans la formule de $f$", fb: "Tu as cru qu’il faut la formule de $f$. L’encadrement suffit : on n’a besoin que des limites des deux bornes.", erreur: "la formule de f jugée nécessaire" },
+            { t: `$f(x)$ tend vers $${l === 0 ? 1 : 0}$`, fb: `Tu as mal calculé la limite des bornes : en séparant le terme en $\\dfrac{1}{x}$ (ou $\\dfrac{1}{x^{2}}$), qui tend vers 0, il reste la constante $${l}$.`, erreur: "limite de la borne mal calculée" },
           ])) }],
           correction: [
             { tex: `${basTex} = ${l === 0 ? "" : nb(l)} - \\dfrac{${p}}{${q}x} \\to ${l}`, r: "La borne de gauche tend vers $" + l + "$." },
@@ -372,6 +377,7 @@ export const EXERCICES = [
             { t: "$f(x)$ tend vers $+\\infty$", ok: true },
             { t: "$f$ est minorée, mais n’a pas de limite", fb: "Tu as lu la minoration comme une simple borne. Quand la fonction qui minore tend vers $+\\infty$, $f$ y tend aussi.", erreur: "encadrer pris pour borner" },
             { t: "on ne peut rien dire sans la formule de $f$", fb: "Tu as cru qu’il faut la formule de $f$. La minoration suffit : $x^{" + n + "} - " + k + "$ tend vers $+\\infty$.", erreur: "la formule de f jugée nécessaire" },
+            { t: "$f(x)$ tend vers $-\\infty$", fb: "Tu as mal calculé la limite de la borne : $x^{" + n + "}$ l’emporte sur la constante, donc $x^{" + n + "} - " + k + "$ tend vers $+\\infty$, pas $-\\infty$.", erreur: "limite de la borne mal calculée" },
           ])) }],
           correction: [
             { tex: `\\lim_{x \\to +\\infty} (x^{${n}} - ${k}) = +\\infty`, r: "Un polynôme a la limite de son terme de plus haut degré." },
@@ -381,21 +387,23 @@ export const EXERCICES = [
       }
       // (c) 0 ≤ f(x) ≤ k/x : réponse 0 (ou, une fois sur cinq, bornes de limites différentes)
       const k = h.int(2, 9), diff = h.int(0, 4) === 0;
-      const haut = h.pick([`\\dfrac{${k}}{x}`, `\\dfrac{${k}}{\\sqrt{x}}`]);
-      const bas = diff ? `1` : `0`;
+      const fin = h.pick([`\\dfrac{${k}}{x}`, `\\dfrac{${k}}{\\sqrt{x}}`]);
+      const haut = diff ? `1 + ${fin}` : fin;
+      const bas = `0`;
       return {
         enonce: `<p>On ne connaît pas la fonction $f$. On sait seulement que, pour tout $x \\geq 1$ : $${bas} \\leq f(x) \\leq ${haut}$.</p>`,
         questions: [{ type: "qcm", q: "Que peut-on dire de $f(x)$ quand $x$ tend vers $+\\infty$ ?", sujet: "le théorème d’encadrement, avec une borne qui tend vers 0", options: h.melange(sansDoublon(diff ? [
           { t: "on ne peut pas conclure : les deux bornes n’ont pas la même limite", ok: true },
-          { t: "$f(x)$ tend vers $0$", fb: "Tu as retenu la limite d’une seule borne, celle de droite. Pour conclure, il faut que les deux bornes aient la même limite : ici, 1 et 0.", erreur: "la limite d’une seule borne retenue" },
-          { t: "$f(x)$ tend vers $1$", fb: "Tu as retenu la limite d’une seule borne, celle de gauche. Pour conclure, il faut que les deux bornes aient la même limite : ici, 1 et 0.", erreur: "la limite d’une seule borne retenue" },
+          { t: "$f(x)$ tend vers $0$", fb: "Tu as retenu la limite d’une seule borne, celle de gauche. Pour conclure, il faut que les deux bornes aient la même limite : ici, 0 et 1.", erreur: "la limite d’une seule borne retenue" },
+          { t: "$f(x)$ tend vers $1$", fb: "Tu as retenu la limite d’une seule borne, celle de droite. Pour conclure, il faut que les deux bornes aient la même limite : ici, 0 et 1.", erreur: "la limite d’une seule borne retenue" },
         ] : [
           { t: "$f(x)$ tend vers $0$", ok: true },
           { t: "$f$ est bornée, mais n’a pas de limite", fb: "Tu as lu l’encadrement comme une simple borne. Les deux bornes tendent vers 0 : elles coincent $f$.", erreur: "encadrer pris pour borner" },
           { t: "on ne peut rien dire sans la formule de $f$", fb: "Tu as cru qu’il faut la formule de $f$. L’encadrement suffit : on n’a besoin que des limites des deux bornes.", erreur: "la formule de f jugée nécessaire" },
+          { t: "$f(x)$ tend vers $1$", fb: "Tu as mal calculé la limite des bornes : $" + haut + "$ tend vers 0, et la borne de gauche est 0.", erreur: "limite de la borne mal calculée" },
         ])) }],
         correction: diff ? [
-          { tex: `\\lim 1 = 1 \\quad\\text{et}\\quad \\lim ${haut} = 0`, r: "Les deux bornes n’ont pas la même limite." },
+          { tex: `\\lim 0 = 0 \\quad\\text{et}\\quad \\lim_{x \\to +\\infty} ${haut} = 1`, r: "Les deux bornes n’ont pas la même limite." },
           { t: "Le théorème d’encadrement ne s’applique pas : on ne peut pas conclure." },
         ] : [
           { tex: `\\lim_{x \\to +\\infty} ${haut} = 0`, r: "Une fonction de référence tend vers 0 à l’infini." },
@@ -417,7 +425,7 @@ export const EXERCICES = [
       let a, p, q, r, t, k, b0;
       do {
         a = h.pick([0, 1, -1, 2]); p = h.pick([1, 2, 3]); q = h.int(-5, 5); r = h.pick([1, 2, 3]); t = h.int(-5, 5); k = h.pick([-3, -2, -1, 1, 2, 3]); b0 = h.int(-5, 5);
-      } while (r * a + t === 0 || p * a + q === 0 || p === r || q === 0 || t === 0 || p * a + q === r * a + t);
+      } while (r * a + t <= 0 || p * a + q === 0 || p === r || q === 0 || t === 0 || p * a + q === r * a + t);
       const L = (p * a + q) / (r * a + t), linf = p / r;
       const avecM = h.pick([true, false]);
       const continue_ = !avecM && Number.isInteger(L) && h.pick([true, false]);
@@ -428,7 +436,7 @@ export const EXERCICES = [
       const Ptex = poly([k, b0]) + (avecM ? " + m" : "");
       const ps1 = distincts(linf, [
         { v: 1, fb: "Tu as lu « ∞/∞ » comme 1. Ce n’est pas une valeur : on met les termes de plus haut degré en facteur.", erreur: "« ∞/∞ » prise pour 1" },
-        { v: q / t, fb: "Tu as pris le quotient des termes constants. À l’infini, ce sont les termes de plus haut degré qui l’emportent.", erreur: "quotient des termes constants" },
+        ...(a !== 0 ? [{ v: q / t, fb: "Tu as pris le quotient des termes constants. À l’infini, ce sont les termes de plus haut degré qui l’emportent.", erreur: "quotient des termes constants" }] : []),
       ]);
       const ps2 = distincts(L, [
         { v: 0, fb: `Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on simplifie par $${pf(a)}$.`, erreur: "« 0/0 » prise pour 0" },
@@ -447,7 +455,7 @@ export const EXERCICES = [
         : { type: "qcm", q: `Etudier la continuité de $h$ au point ${mn(a)}.`, sujet: "conclure sur la continuité au point de jonction", options: h.melange(sansDoublon(continue_ ? [
           { t: `$h(${a})$, la limite à gauche et la limite à droite sont égales : $h$ est continue au point ${mn(a)}`, ok: true },
           { t: `$h$ change de formule en ${mn(a)} : $h$ n’est pas continue au point ${mn(a)}`, fb: "Tu as vu le changement de formule comme une rupture. Ce qui compte, c’est l’égalité de la valeur et des deux limites.", erreur: "valeur et limite confondues" },
-          { t: `$h$ est continue au point ${mn(a)} : la limite à gauche suffit`, fb: "Tu as oublié la limite à droite. Pour être continue en un point, $h$ doit avoir la même limite des deux côtés, égale à $h(a)$.", erreur: "valeur et limite confondues" },
+          { t: `$h$ n’est continue qu’à gauche au point ${mn(a)} : la limite à droite est différente de $h(${a})$`, fb: `Tu as oublié de calculer la limite à droite : elle vaut $${nb(L)}$, comme $h(${a}) = ${P0}$. Les deux côtés coïncident : $h$ est continue au point ${mn(a)}.`, erreur: "valeur et limite confondues" },
         ] : [
           { t: `la limite à droite et $h(${a})$ sont différentes : $h$ n’est pas continue au point ${mn(a)}`, ok: true },
           { t: `$h$ est continue au point ${mn(a)} : $h(${a})$ existe`, fb: "Tu as pris l’existence de la valeur pour la continuité. Il faut que la limite à droite soit égale à $h(a)$.", erreur: "valeur et limite confondues" },
