@@ -202,6 +202,16 @@ for (const nom of PILOTES) {
       return min === Infinity ? null : Math.round(min * 10) / 10;
     });
   };
+  // Une formule plus large que le panneau ne se lit qu'en défilant de côté (suites, étape « continuite », le
+  // 6 décembre) : KaTeX ne coupe pas une formule détachée. Mesurée une fois par étape, quand elle est complète.
+  const formulesTropLarges = () => page.evaluate(() => {
+    const boite = document.querySelector("#body").getBoundingClientRect();
+    return [...document.querySelectorAll("#body .katex")].flatMap((k) => {
+      let droite = -Infinity, gauche = Infinity;
+      k.querySelectorAll(".katex-html .base").forEach((b) => { const r = b.getBoundingClientRect(); if (r.width < 1) return; droite = Math.max(droite, r.right); gauche = Math.min(gauche, r.left); });
+      return droite > boite.right + 1 || gauche < boite.left - 1 ? [`${(k.querySelector("annotation")?.textContent || k.textContent).slice(0, 60)} — ${Math.round((100 * (droite - gauche)) / boite.width)} % de la largeur`] : [];
+    });
+  });
   const vues = new Set();
   const debordent = [];
   const rognees = [];
@@ -228,14 +238,6 @@ for (const nom of PILOTES) {
         rempli: body.scrollHeight / Math.max(1, sc.clientHeight - nav.offsetHeight - 60),
         mots: document.querySelectorAll("#body .mot").length,
         lignesCachees: document.querySelectorAll("#body .deriv li.cache").length,
-        // une formule plus large que le panneau est rognée à droite (suites, étape « continuite », le 6 décembre) :
-        // KaTeX ne coupe pas une formule détachée, et le bloc qui la porte ne défile pas
-        rognees: [...document.querySelectorAll("#body .katex")].flatMap((k) => {
-          const boite = body.getBoundingClientRect();
-          let droite = -Infinity, gauche = Infinity;
-          k.querySelectorAll(".katex-html .base").forEach((b) => { const r = b.getBoundingClientRect(); if (r.width < 1) return; droite = Math.max(droite, r.right); gauche = Math.min(gauche, r.left); });
-          return droite > boite.right + 1 || gauche < boite.left - 1 ? [`${(k.querySelector("annotation")?.textContent || k.textContent).slice(0, 60)} — ${Math.round((100 * (droite - gauche)) / boite.width)} % de la largeur`] : [];
-        }),
       };
     });
     const premiereFois = !vues.has(e.i);
@@ -257,7 +259,7 @@ for (const nom of PILOTES) {
     }
     if (e.lab.startsWith("Recommencer")) {
       if (e.deborde) debordent.push(e.i);
-      for (const t of e.rognees) rognees.push(`${e.i} (${t})`);
+      for (const t of await formulesTropLarges()) rognees.push(`${e.i} (${t})`);
       await transcrire(e.i);
       if (CAPTURES) await finAnimation(), await page.screenshot({ path: path.join(CAPTURES, nom, `etape-${String(e.i).padStart(2, "0")}.png`) });
       break;
@@ -301,7 +303,7 @@ for (const nom of PILOTES) {
       if (min != null && min < 11) petits.push(`${e.i} (${String(min).replace(".", ",")} px)`);
     }
     if (e.deborde) debordent.push(e.i);
-    for (const t of e.rognees) rognees.push(`${e.i} (${t})`);
+    for (const t of await formulesTropLarges()) rognees.push(`${e.i} (${t})`);
     if (e.rempli < 0.34) vides.push(e.i);
     if (CAPTURES) await finAnimation(), await page.screenshot({ path: path.join(CAPTURES, nom, `etape-${String(e.i).padStart(2, "0")}.png`) });
     await transcrire(e.i);
