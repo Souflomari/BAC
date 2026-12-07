@@ -36,7 +36,7 @@ E("rect", { x: PLOT.x0, y: PLOT.y0 - 6, width: PLOT.x1 - PLOT.x0, height: PLOT.y
 const pasMoins = (s) => String(s).replace("-", "−");
 
 scene("plan", {
-  p: { vue: 0, cadre: "", axeI: 1, lab: 1, z: "z0", zv: 0, zl: "", geste: "", u: 0, rc: "O", rth: "a0", rk: "1", eq: 0, mlab: "", seg: 0, lv: 0, t1: "", t2: "", sub: "",
+  p: { vue: 0, cadre: "", axeI: 1, lab: 1, z: "z0", zv: 0, zl: "", zp: "", geste: "", u: 0, rc: "O", rth: "a0", rk: "1", eq: 0, mlab: "", seg: 0, lv: 0, t1: "", t2: "", sub: "",
        pts: "", pv: 0, opts: "", ov: 0, arcs: "", ar: 0, tri: "", trv: 0, eg: 0, spir: -1, proj: 0, rl: "", rv: 0 },
   repere() {
     const v = this.p.cadre === "bac" ? VUE_BAC : null, t = clamp(this.p.vue, 0, 1), m = (k) => (v ? v[k] : lerp(VUES[0][k], VUES[1][k], t));
@@ -96,8 +96,9 @@ scene("plan", {
         if (pos === "g" || px > PLOT.x1 - 190) { dx = -14; anc = "end"; }
         if (pos === "m") { dx = 0; anc = "middle"; dy = -18; }
         if (pos === "b") { dx = 0; anc = "middle"; dy = 38; }
+        if (pos === "B") { dx = 0; anc = "middle"; dy = 62; }
         if (pos !== "b" && y < -0.01 && pos !== "h") dy = 34;
-        if (py + dy < PLOT.y0 + 18) { dy = 30; if (pos === "m") dx = 16, anc = "start"; }
+        if (py + dy < PLOT.y0 + 18) { dy = 8; if (pos === "m") dx = 16, anc = "start"; }
         at(o.t, px + dx, py + dy); o.t.setAttribute("text-anchor", anc);
       }
       show(o.g, op);
@@ -109,7 +110,7 @@ scene("plan", {
     this.txs.forEach((q, i) => { const v = lo + i * pas, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cx0 - 5, y2: cx0 + 5 }); if (v) { at(q.t, X(v), cx0 + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? 1 : 0; });
     const pasY = y1 - y0 > 9 ? 2 : 1, jlo = Math.ceil(y0 / pasY - 1e-9) * pasY;
     this.tys.forEach((q, i) => { const v = jlo + i * pasY, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cy0 - 5, x2: cy0 + 5, y1: Y(v), y2: Y(v) }); at(q.t, cy0 - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
-    this.nomR.setAttribute("text-anchor", p.vue < 0.5 ? "end" : "start"); at(this.nomR, p.vue < 0.5 ? X(x1) - 6 : X(x0) + 6, cx0 - 12);
+    show(this.nomR, 1 - clamp(p.vue * 2, 0, 1)); this.nomR.setAttribute("text-anchor", p.vue < 0.5 ? "end" : "start"); at(this.nomR, p.vue < 0.5 ? X(x1) - 6 : X(x0) + 6, cx0 - 12);
     at(this.nomI, cy0, PLOT.y0 - 6); show(this.nomI, p.axeI * p.lab);
     at(this.oT, cy0 + 10, cx0 + 26);
     setFx(this.h2, p.sub || ""); setFx(this.l1, p.t1 || ""); setFx(this.l2, p.t2 || "");
@@ -135,8 +136,8 @@ scene("plan", {
     set(this.path, { d: geste && u > 0.001 ? trace : "" }); show(this.path, geste && u > 0.001 ? 1 : 0);
     const fini = geste ? clamp((u - 0.9) * 10, 0, 1) : 1;
     const zlab = p.zl === "-" ? "" : p.zl || Ssvg(Z);
-    dot(this.pz, zq.x, zq.y, zlab, p.zv);
-    const mlabs = String(p.mlab || "").split("|"), ml = g === "conjdemi" ? (u >= 0.999 ? mlabs[1] : u >= 0.499 ? mlabs[0] : "") : u >= 0.999 ? mlabs[0] : "";
+    dot(this.pz, zq.x, zq.y, zlab, p.zv, p.zp);
+    const mlabs = String(p.mlab || "").split("|"), ml = g === "conjdemi" ? (u >= 0.999 ? mlabs[1] : "") : u >= 0.999 ? mlabs[0] : "";
     dot(this.mp, mx, my, ml || "", geste && u > 0.001 ? 1 : 0, mx < -0.01 ? "g" : "");
     // les segments du centre au point et à son image, et l'équerre
     const segOn = geste && g !== "conjdemi" ? p.seg * fini : 0;
@@ -162,7 +163,7 @@ scene("plan", {
     this.ps.forEach((o, k) => { const e = L[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), clamp(p.pv - (e.g || 1) + 1, 0, 1), e.pos || ""); });
     // les trois emplacements candidats, sans affixe
     const OP = OPTS[p.opts] || [];
-    this.cand.forEach((o, k) => { const e = OP[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e); set(o.c, { cx: X(q.x), cy: Y(q.y) }); setFx(o.t, ABC[k]); at(o.t, X(q.x), Y(q.y) + 38); show(o.g, p.ov); });
+    this.cand.forEach((o, k) => { const e = OP[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e); set(o.c, { cx: X(q.x), cy: Y(q.y) }); setFx(o.t, ABC[k]); at(o.t, X(q.x), Y(q.y) - 24 < PLOT.y0 + 20 ? Y(q.y) + 38 : Y(q.y) - 24); show(o.g, p.ov); });
     // la spirale (1 + i)^k
     const sp = p.spir;
     this.sp.forEach((o, k) => { const q = cnum(SPIR[k]); dot(o, q.x, q.y, [0, 1, 2, 4, 6, 8].includes(k) ? Ssvg(SPIR[k]) : "", sp >= 0 ? clamp(sp - k + 1, 0, 1) : 0, k === 4 || k === 6 ? "g" : ""); });
@@ -180,7 +181,7 @@ scene("plan", {
       this.tp.forEach((o, i) => {
         const k = ks[i]; if (!k) { show(o.g, 0); return; }
         dot(o, V[k].x, V[k].y, k, T.sans ? 0 : tOn);
-        const dx = V[k].x - cen[0], dy = V[k].y - cen[1], nn = Math.hypot(dx, dy) || 1, px = X(V[k].x) + (dx / nn) * 28, py = Y(V[k].y) - (dy / nn) * 28 + 8;
+        const dx = V[k].x - cen[0], dy = V[k].y - cen[1], nn = Math.hypot(dx, dy) || 1, lo = T.lab && T.lab[k], px = X(V[k].x) + (lo ? lo[0] : (dx / nn) * 28), py = Y(V[k].y) + (lo ? lo[1] : -(dy / nn) * 28 + 8);
         at(o.t, px, py); o.t.setAttribute("text-anchor", "middle");
       });
       if (T.vec) { [V.B, V.C].forEach((q, i) => line(this.trv[i], V.A.x, V.A.y, q.x, q.y)); }
@@ -202,9 +203,11 @@ scene("plan", {
       const f = a.g ? clamp(p.ar, 0, 1) : 1, c = cnum(a.c), cx = X(c.x), cy = Y(c.y), n = 30;
       let d = ""; for (let i = 0; i <= n; i++) { const t = a.a0 + ((a.a1 - a.a0) * i * f) / n; d += (i ? "L" : "M") + fix(cx + a.r * Math.cos(t)) + " " + fix(cy - a.r * Math.sin(t)); }
       set(o.p, { d }); show(o.p, f > 0 ? 1 : 0);
-      const lab = p.ar >= 0.95 ? a.l1 : a.l0, mid = (a.a0 + a.a1) / 2;
+      const lab = p.ar >= 0.95 ? a.l1 : a.l0, mid = a.a0 + (a.a1 - a.a0) * (a.la == null ? 0.5 : a.la);
       setFx(o.t, lab || ""); at(o.t, cx + (a.r + 24) * Math.cos(mid), cy - (a.r + 24) * Math.sin(mid) + 6); show(o.t, lab ? (a.g && p.ar < 0.95 ? 0 : 1) : 0);
     });
+    // le miroir : le point z̄ reste en place, étiqueté, quand le demi-tour emmène le point vers −z̄
+    if (g === "conjdemi") dot(this.tp[2], zq.x, -zq.y, mlabs[0], u >= 0.499 ? 1 : 0);
     // les lectures chiffrées (en haut à droite), qui attendent la fin du geste
     show(this.l1, p.lv * fini); show(this.l2, p.lv * fini);
   },
