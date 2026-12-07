@@ -148,7 +148,8 @@ export const EXERCICES = [
           correction: [
             { tex: `|z_1 z_2| = |z_1||z_2| = ${modStr(ra * rb, "tex")}`, r: "Les modules se multiplient." },
             { tex: `\\arg\\dfrac{z_1}{z_2} \\equiv ${angStr(K(ka - kb), "tex")}\\ [2\\pi]`, r: "Un quotient retranche l'argument du dénominateur." },
-            { tex: `|z_1|^{${n}} = (${modStr(ra, "tex")})^{${n}} = ${modStr(ra ** n, "tex")}, \\quad ${n}\\arg z_1 = ${angStr(ka * n, "tex")}${ka * n !== K(ka * n) ? ` \\equiv ${angStr(K(ka * n), "tex")}\\ [2\\pi]` : ""}`, r: "Moivre : le module à la puissance $n$, l'argument fois $n$, réduit modulo $2\\pi$." },
+            { tex: `|z_1|^{${n}} = (${modStr(ra, "tex")})^{${n}} = ${modStr(ra ** n, "tex")}`, r: "Le module à la puissance $n$." },
+            { tex: `${n}\\arg z_1 = ${angStr(ka * n, "tex")}${ka * n !== K(ka * n) ? ` \\equiv ${angStr(K(ka * n), "tex")}\\ [2\\pi]` : ""}`, r: "Moivre : l'argument fois $n$, réduit modulo $2\\pi$." },
             { tex: `z_1^{${n}} = ${polStr(ra ** n, K(ka * n), "tex")}`, r: "On écrit le résultat avec l'argument réduit." },
             { tex: `${kmin}\\theta = ${angStr(ka * kmin, "tex")} \\equiv 0\\ [\\pi], \\quad n = ${kmin}`, r: "$z_1^n$ est réel quand $n\\theta \\equiv 0\\ [\\pi]$ : on cherche le plus petit $n$." },
           ],
