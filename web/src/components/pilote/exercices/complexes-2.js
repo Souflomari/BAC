@@ -280,14 +280,15 @@ export const EXERCICES = [
         const fbConc = { "réel et imaginaire pur confondus": "Tu as confondu réel et imaginaire pur : un réel donne un angle nul ou plat (alignés), un imaginaire pur un angle droit.", "réel lu comme un module égal à 1": "Un réel non nul n'est pas de module 1 : le module du quotient donne $AC/AB$, qui n'est pas imposé ici.", "mauvais sommet pour l'angle droit": "L'angle se lit au sommet A, celui du quotient $(c - a)/(b - a)$ : pas en B.", "module du quotient oublié": "Le module du quotient donne $AC/AB$ : il faut le lire aussi, pas seulement l'argument." };
         const ka = argK(q), qs = [
           qcm(h, "Que vaut le quotient $\\dfrac{c - a}{b - a}$ ?", dz(q), [faute(dz(cdiv(c, b)), "Tu as pris les vecteurs depuis $O$ : le quotient est celui de $c - a$ par $b - a$, le sommet est $A$.", "rapport pris depuis O : c/b"), faute(dz(cdiv(u, cu)), "Tu as renversé la fraction : $(b - a)/(c - a)$ est l'inverse du quotient demandé.", "quotient renversé")]),
-          qcm(h, "Que peut-on conclure ?", D(`\\text{${conc[0]}}`), conc.slice(1).map(([t, e]) => faute(D(`\\text{${t}}`), fbConc[e], e))),
+          qcm(h, "Que peut-on conclure ?", conc[0], conc.slice(1).map(([t, e]) => faute(t, fbConc[e], e))),
         ];
         if (kind !== "reel") qs.push(qcm(h, "Quelle est la mesure de l'angle orienté $(\\vec{AB}, \\vec{AC})$ ?", A(ka), [faute(A(-ka), "Tu as pris l'angle de $\\vec{AC}$ vers $\\vec{AB}$ : l'ordre des vecteurs compte, c'est l'argument de $(c - a)/(b - a)$.", "angle de sens inverse"), faute(A(argK(cu)), "Tu as lu l'argument de $c - a$ seul : c'est l'angle depuis l'axe des réels. L'angle de $\\vec{AB}$ à $\\vec{AC}$ est un écart.", "angle lu depuis l'axe au lieu d'un écart")]));
         return {
           enonce: `<p>Dans le plan complexe, on considère les points $A$, $B$ et $C$ d'affixes $a = ${T(a)}$, $b = ${T(b)}$ et $c = ${T(c)}$.</p>`,
           questions: qs,
           correction: [
-            { tex: `\\dfrac{c - a}{b - a} = \\dfrac{${T(cu)}}{${T(u)}} = ${T(q)}`, r: "On calcule le quotient des affixes de $\\vec{AC}$ et $\\vec{AB}$." },
+            { tex: `c - a = ${T(cu)}, \\quad b - a = ${T(u)}`, r: "Les affixes de $\\vec{AC}$ et de $\\vec{AB}$ : l'extrémité moins l'origine." },
+            { tex: `\\dfrac{c - a}{b - a} = ${T(q)}`, r: "On calcule le quotient." },
             { t: conc[0] + "." },
             ...(kind !== "reel" ? [{ tex: `(\\vec{AB}, \\vec{AC}) \\equiv \\arg\\dfrac{c - a}{b - a} \\equiv ${angStr(K(ka), "tex")}\\ [2\\pi]`, r: "L'argument du quotient est l'angle orienté en $A$." }] : []),
           ],
@@ -318,11 +319,12 @@ export const EXERCICES = [
             qcm(h, "Quelle est la forme exponentielle de $a$ ?", POL(r2, ka), [f1, f2].map(([kk, er, fb]) => faute(POL(r2, kk), fb, er))),
             qcm(h, `On écrit $z' = e^{i\\theta}z$ sous la forme $z' = \\dfrac{1}{${mm}}\\,c\\,z$. Que vaut $c$ ?`, dz(c), [faute(dz(cconj(c)), "Tu as pris $e^{-i\\theta}$ : un angle de $\\theta$ se compte dans le sens direct, le coefficient est $e^{i\\theta}$.", "angle de signe perdu : e^{-iθ}"), faute(dz(cscal(mm === 2 ? 2 : Q(1, 2), c)), `Tu as lu le coefficient sans le module : $e^{i\\theta} = \\dfrac{c}{${mm}}$, donc $c = ${mm}e^{i\\theta}$.`, "coefficient lu sans le module")]),
             qcm(h, "Quel est un argument de $a'$ ?", A(ka + kt), [faute(A(ka - kt), "Tu as retranché l'angle de la rotation : $\\arg(a') \\equiv \\arg a + \\theta$.", "angle de signe perdu : e^{-iθ}"), faute(A(kt), "Tu as oublié l'argument de $a$ : $a' = e^{i\\theta}a$, les arguments s'ajoutent.", "argument de a oublié")]),
-            qcm(h, "Que peut-on dire du triangle $OAA'$ ?", D(`\\text{${nat[0]}}`), nat.slice(1).map(([t, er, fb]) => faute(D(`\\text{${t}}`), fb, er))),
+            qcm(h, "Que peut-on dire du triangle $OAA'$ ?", nat[0], nat.slice(1).map(([t, er, fb]) => faute(t, fb, er))),
           ],
           correction: [
             { tex: `a = ${polStr(r2, K(ka), "tex")}`, r: "Les deux signes de $\\cos\\theta$ et de $\\sin\\theta$ placent $A$ dans son quadrant." },
-            { tex: `e^{i\\theta} = ${T(e)} = \\dfrac{${T(c)}}{${mm}}, \\quad c = ${T(c)}`, r: "La rotation de centre $O$ et d'angle $\\theta$ multiplie par $e^{i\\theta}$." },
+            { tex: `e^{i\\theta} = ${T(e)}`, r: "La rotation de centre $O$ et d'angle $\\theta$ multiplie par $e^{i\\theta}$." },
+            { tex: `e^{i\\theta} = \\dfrac{${T(c)}}{${mm}}, \\quad c = ${T(c)}`, r: `On met $e^{i\\theta}$ sur le dénominateur ${mm}.` },
             { tex: `a' = e^{i\\theta}a = ${polStr(r2, K(ka + kt), "tex")}`, r: "Les modules se multiplient, les arguments s'ajoutent : $|a'| = |a|$, $\\arg a' \\equiv \\arg a + \\theta$." },
             { t: `${nat[0]} : $OA = OA'$ et l'angle en $O$ vaut $|\\theta|$.` },
           ],

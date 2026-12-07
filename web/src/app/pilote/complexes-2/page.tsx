@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pilote/complexes-2" },
-  title: "Nombres complexes : tourner et agrandir — la leçon",
+  title: "Nombres complexes : tourner et agrandir — la leçon",
   description:
     "Multiplier un complexe, c'est le tourner et l'agrandir : argument, forme trigonométrique et exponentielle, puissances, rotation et homothétie, angle et alignement par un quotient, et deux exercices du bac.",
 };

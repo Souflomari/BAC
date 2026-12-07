@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pilote/complexes-2/exercices" },
-  title: "Nombres complexes : tourner et agrandir — exercices",
-  description: "Des exercices générés sur les nombres complexes : argument, formes trigonométrique et exponentielle, produit et puissance, rotation et homothétie, angle et alignement, et un problème de bac.",
+  title: "Nombres complexes : tourner et agrandir — exercices",
+  description: "Des exercices générés sur les nombres complexes : argument, formes trigonométrique et exponentielle, produit et puissance, rotation et homothétie, angle et alignement, et un problème de bac.",
 };
 
 export default function ExercicesComplexes2Page() {
@@ -37,7 +37,7 @@ export default function ExercicesComplexes2Page() {
         <ExercicesPilote
           nom="complexes-2"
           matiere="Maths · 2ᵉ Bac"
-          titre="Nombres complexes : tourner et agrandir"
+          titre="Nombres complexes : tourner et agrandir"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/complexes-2"
         />
