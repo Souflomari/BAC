@@ -11,6 +11,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "transformations-non-totales": "Transformations non totales",
   dosage: "Le dosage acido-basique",
   "genetique-humaine": "La génétique humaine",
+  "complexes-2": "Nombres complexes : tourner et agrandir",
   complexes: "Nombres complexes : forme algébrique et équations",
   "acides-bases": "État d’équilibre, acides et bases",
   "expression-genetique": "Du gène à la protéine",

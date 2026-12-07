@@ -20,6 +20,7 @@ import { ACIDES_BASES } from "./acides-bases";
 import { DOSAGE } from "./dosage";
 import { GENETIQUE_HUMAINE } from "./genetique-humaine";
 import { COMPLEXES } from "./complexes";
+import { COMPLEXES_2 } from "./complexes-2";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
 import { TRANSMISSION } from "./transmission";
@@ -38,6 +39,7 @@ export const LECONS: CatalogueLecon[] = [
   DOSAGE,
   GENETIQUE_HUMAINE,
   COMPLEXES,
+  COMPLEXES_2,
   EXPRESSION_GENETIQUE,
   MEIOSE,
   TRANSMISSION,
