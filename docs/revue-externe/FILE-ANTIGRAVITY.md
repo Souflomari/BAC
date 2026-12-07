@@ -6,9 +6,13 @@
 > relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
 
 > **Lot courant** (c'est cette ligne que tu suis quand on ne te dit pas quel genre traiter ; Claude la
-> change et la pousse, tu la relis à chaque lancement) : **1° le lot 8, genre `relire` (quatre
-> lignes : c'est une mesure) ; 2° le lot 7, genre `verifier-cles` ; 3° le lot 6, genre `lecon-complete`.** Tu
-> passes au suivant quand le précédent n'a plus de ligne « à faire ».
+> change et la pousse, tu la relis à chaque lancement) : **1° le lot 6, genre `lecon-complete`, dans cet ordre de
+> lignes : 3 (évolution spontanée), 9 (cinétique), 8 (limites), 4 (complexes 2). Pour ces quatre lignes le plan
+> existe déjà, critiqué et révisé, avec ses décisions tranchées au §10 : tu n'écris pas de plan, tu écris la
+> leçon. La ligne 2 (lois de Newton) attend que le propriétaire confirme sa scène nouvelle : ne la commence pas.
+> Les autres lignes du lot 6 viennent après ces quatre. 2° le lot 8, genre `relire` (une mesure). 3° le lot 7,
+> genre `verifier-cles`.** Tu passes au suivant quand le précédent n'a plus de ligne « à faire ».
+> (Ordre changé le 2026-12-07.)
 >
 > Les lots 1 à 5 sont fermés : la correction d'acides-bases, la seconde passe du dosage et les leçons du RLC
 > libre et de la génétique humaine se finissent chez Claude ; ne les reprends pas

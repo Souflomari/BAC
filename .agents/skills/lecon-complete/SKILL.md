@@ -15,6 +15,13 @@ c'est le métier, tiré de quatorze leçons relues. Il fait foi quand il est plu
 
 ## 1. Le plan
 
+**Si la ligne de la file dit que le plan existe** (`docs/refonte/specs/<notion>.md`), tu ne l'écris pas et tu ne
+le modifies pas : lis-le en entier, suis les décisions tranchées à la fin de son §10, et passe au §2. Ce que le
+plan range sous « à vérifier » (§9.3) ne s'affiche jamais à l'élève. Si le plan te paraît faux sur un point,
+écris-le dans la PR ; ne le corrige pas dans la leçon.
+
+Sinon :
+
 Suis [`planifier-lecon`](../planifier-lecon/SKILL.md) (format allégé : 30 à 35 étapes, 6 gabarits, scènes
 réutilisées), avec deux choses en plus, obligatoires :
 
