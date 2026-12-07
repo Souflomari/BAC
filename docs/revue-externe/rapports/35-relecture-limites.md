@@ -185,3 +185,19 @@ Aucun bloquant trouvé à l'écran : 11 « à corriger » et 8 « à discuter »
 `git checkout --detach c17e333`. Le vérificateur `node scripts/pilotes-exercices.mjs --tirages 300` passe sans défaut sur les 8 gabarits de limites : les trois défauts bloquants lui échappent. Pour chaque gabarit, graines 1 à 20/25 tirées et au moins trois tirages lus en entier. Réponses attendues refaites à la main pour plusieurs tirages par gabarit (exercice 1 : graines 10, 18 et 20 ; exercice 2 : 7, 8 et 10 ; exercice 3 : 1, 3 et 7 ; exercice 5 : 2 ; exercice 6 : 7 ; exercice 7 : 3 et 5 ; exercice 8 : 1, entre autres), toutes justes. Fréquence de deux défauts comptée par code : domaine de l'exercice 7 (406 tirages sur 1000) et polynômes sans forme indéterminée de l'exercice 1 (120 sur 299). Graines du cas impossible de l'exercice 6 cherchées par code (77 sur 2000).
 
 Non vérifié : la concordance de la notation et des chiffres significatifs avec le texte de la leçon (`LimitesPilote.tsx` et `docs/refonte/specs/limites-continuite.md` non relus) ; le rendu réel de KaTeX et de rendre(), en particulier le « < » brut dans l'environnement cases de l'exercice 4 et les fractions imbriquées ; l'affichage à largeur de téléphone ; les capacités du référentiel au-delà de ce que contrôle le vérificateur ; les poids de tirage par filière ; les graines au-delà de 2000.
+
+## Vérification, tour 1
+
+Corrections faites sur la relecture du tour 2 (écrans regardés à 1280×800 et 390×844).
+
+- **factoriser** : corrigé. Les lectures « f(1,99) », « f(2,01) » ne s'affichent plus dès que la droite `x + 3` est posée (la scène `trou` masque ses lectures quand `eq` paraît). Capture vue aux deux largeurs.
+- **retour-cuve** : corrigé. Le leurre « −3 000/… », contredit par la courbe, est remplacé par « 3 000/(10t − 100) » (signe du dénominateur), positif comme la figure. La courbe reste tracée avant la question.
+- **cuve-curseur** : corrigé. NNB est une vraie insécable. Au téléphone, l'axe des t ne porte qu'un repère sur deux quand l'étiquette est longue, et la dernière est ramenée dans le cadre. Cran 4 vu à 390 et 1280.
+- **trois** : corrigé. Au téléphone, les graduations « 10⁶ », « 5·10⁵ » s'écrivent avec des exposants à la taille du chiffre. Capture vue.
+- **exercice 7** : corrigé. La question de continuité a quatre options de même forme (continue des deux côtés / à gauche seulement / à droite seulement / d'aucun côté) ; la forme ne trahit plus la réponse. Libellés propres.
+- **exercice 5** : corrigé. Le leurre à conclusion juste est remplacé par des leurres à assertion fausse (mode « diff » : deux conclusions de chaque espèce) ; libellé « forme indéterminée prise pour une absence de limite » créé.
+- **exercice 1** : corrigé. Options d'asymptote en phrases complètes ; libellé renommé (nœud `limites.indeterminee-sans-limite` ajouté, spec mise à jour, catalogue régénéré).
+- **exercice 4** : corrigé. « Combien » devient « quelle égalité écrire », quatre options de même forme ; `mn()` pour les négatifs.
+- **exercice 3** : corrigé. `mn()` sur a, ℓ et N.
+- **exercice 6** : corrigé. Correction `\lim_{x\to+\infty}\left(1 + k/x\right) = 1` ; leurre refus mal justifié ajouté (point « à discuter »).
+- **zero-zero** (à discuter, tracé en un geste) : non corrigé, non touché.

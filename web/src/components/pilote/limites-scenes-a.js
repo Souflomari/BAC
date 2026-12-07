@@ -218,7 +218,7 @@ scene("lim", {
         e.s = s; pool.set(v, e);
       }
       if (vert) { const yy = fi(Y(v)); e.l.setAttribute("x1", PL.x0 - 6); e.l.setAttribute("x2", PL.x0); e.l.setAttribute("y1", yy); e.l.setAttribute("y2", yy); e.t.setAttribute("x", PL.x0 - 12); e.t.setAttribute("y", fi(Y(v) + 5)); }
-      else { const xx = fi(X(v)); e.l.setAttribute("x1", xx); e.l.setAttribute("x2", xx); e.t.setAttribute("x", xx); e.t.setAttribute("y", PL.y1 + 28); }
+      else { const xx = fi(X(v)); e.l.setAttribute("x1", xx); e.l.setAttribute("x2", xx); e.t.setAttribute("x", TEL.matches ? Math.min(+xx, 895) : xx); e.t.setAttribute("y", PL.y1 + 28); }
       if (Math.abs(e.s - s) > 1e-12 || e.p !== this._puis + "|" + TEL.matches) { e.s = s; e.p = this._puis + "|" + TEL.matches; setFx(e.t, etiq(v, s, this._puis)); }
       show(e.l, a); show(e.t, a);
     };
@@ -301,7 +301,7 @@ scene("lim", {
     // l'équation sous la courbe, les lectures
     if (f.eq) { setFx(this.tEq, f.eq); const [qx, qy, an] = POS[f.eqPos || "tr"]; this.tEq.setAttribute("x", qx); this.tEq.setAttribute("y", qy); this.tEq.setAttribute("text-anchor", an); show(this.tEq, p.eq); } else show(this.tEq, 0);
     // les lectures : celles des trois points, ou celles du curseur
-    const lignes = p.cur > 0.5 && f.cur ? f.cur(p.tt) : f.lec ? [0, 1, 2].filter((i) => p.np - i > 0.5).map((i) => f.lec(xs[i])) : [];
+    const lignes = p.cur > 0.5 && f.cur ? f.cur(p.tt) : f.lec && !(f.eq && p.eq > 0.01) ? [0, 1, 2].filter((i) => p.np - i > 0.5).map((i) => f.lec(xs[i])) : [];
     const [lx, ly, la] = POS[f.lecPos || "tl"];
     this.tLect.forEach((t, i) => {
       setFx(t, lignes[i] || ""); t.setAttribute("x", lx); t.setAttribute("y", ly + i * 30); t.setAttribute("text-anchor", la);
