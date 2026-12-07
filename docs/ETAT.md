@@ -248,10 +248,22 @@ critique.
   fois par cette limite le 7 décembre (toutes ses étapes vertes jusque-là). La limite est à 40 minutes. Avec
   seize leçons, parcourir chacune de bout en bout prend près de neuf minutes : à la vingtième, ce job sera à
   couper en deux.
-- **Reste, dans l'ordre** : écrire les leçons des cinq plans (la chaîne `lecon`, une séance fille par leçon,
-  ou Neon sur le lot 6 : le plan y est déjà) ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à
-  installer par le propriétaire) ; solveur indépendant et lecture citée des corrigés par l'API une fois la clé
-  posée (crédits à dépenser avant le 9 décembre) ; plans de `tvi`, de `complexes-3`, de la dérivation et des
+  (7) **Nuit du 7 au 8 décembre : trois séances filles lancées le 7 décembre à 17 h 52 UTC**, chacune sur sa
+  branche, avec sa PR brouillon vers la branche de travail, arrêt à 2 h UTC le 8 : **limites et continuité**
+  (`lecon/limites`, chaîne `lecon`, rapport 35) ; **nombres complexes, deuxième partie** (`lecon/complexes-2`,
+  rapport 36) ; **solveur indépendant** par l'API (`outil/solveur-api`, son script n'existe que sur cette branche,
+  rapport 34, PR 25, plafond de 70 $ sur le crédit qui expire le 9 décembre ; la clé n'est lue que dans `BAC_CLE_API`).
+  À 18 h 25 UTC : les deux leçons tournaient, le solveur avait ouvert sa PR et envoyait ses lots. **Le partage
+  avec Neon** (file d'Antigravity, « Lot courant ») : Neon écrit l'évolution spontanée (ligne 3) puis la
+  cinétique (ligne 9) ; les lois de Newton (ligne 2) attendent la décision 7 du propriétaire. Neon n'était pas
+  encore lancé : le propriétaire avait tapé les commandes git hors du dossier du dépôt. **L'usage** : la
+  limite hebdomadaire était en alerte le 7 décembre (remise à zéro le 12 décembre à 20 h UTC) ; le propriétaire
+  a dit avoir une remise à zéro à employer avant le 9 décembre, d'où le lancement. Non fait : rien de ces trois
+  branches n'est relu ni fusionné ici.
+- **Reste, dans l'ordre** : relire et fusionner les PR des trois séances filles et celles de Neon
+  (`git merge --no-commit`, un commit d'ici), puis la chaîne `relectures` sur chaque leçon entrée, les écrans à
+  390 px, les contrôles ; trancher les désaccords que le solveur rapporte ; lecture citée des PDF officiels par
+  l'API sur le crédit de janvier ; plans de `tvi`, de `complexes-3`, de la dérivation et des
   ondes ; conception de la collecte anonyme et séance supervisée de production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la
   branche : à fermer ; la PR 20 l'est aussi.
 
