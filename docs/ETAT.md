@@ -220,6 +220,18 @@ critique.
   deux heures ; fin du lot des mathématiques : 1,1 million, une heure vingt-cinq ; lot de SVT : 2,4 millions, une
   heure quarante). Le 6 décembre au soir, le propriétaire a rendu la nuit à condition que l'usage soit libre à
   7 h de Paris : la séance s'arrête avant 2 h 15 UTC et ne programme rien après.
+  **Où part l'usage (mesuré sur la nuit du 6 au 7 décembre, en équivalent du tarif de l'API, faute de détail de
+  l'abonnement)** : environ un tiers pour la séance principale, deux tiers pour les agents. La séance principale
+  a fait 267 appels ; chacun relit tout son contexte (de 130 000 à 630 000 jetons, 107 millions de jetons relus
+  dans la nuit) : c'est la relecture du contexte qui coûte, pas le modèle (la lecture du cache a le même prix
+  sur Fable et sur Opus). Les leçons ne tournent pas sur Fable : les lecteurs, critiques et concepteurs sont sur
+  Opus, l'auteur et le correcteur sur Sonnet, le candidat aveugle sur Haiku (`.claude/agents/`, ADR 0049).
+  **Proposé au propriétaire le 7 décembre, pas encore décidé** : (a) reprendre dans une séance neuve à chaque
+  bloc de travail, avec ce fichier comme passage de main ; (b) dépenser les crédits de l'API avant le 9 décembre
+  sur le solveur indépendant et la lecture citée des PDF officiels, par lots ; (c) faire écrire les premières
+  versions des cinq leçons par Neon ; (d) mesurer un lecteur moins cher sur le jeu d'étalonnage avant de changer
+  un seul poste. La clé de l'API a été collée dans la conversation le 7 décembre : elle est à révoquer et à
+  recréer ; la nouvelle se saisit dans les réglages de l'environnement, variable `BAC_CLE_API`.
   (5) **Cinq plans de leçons écrits dans la nuit du 6 au 7 décembre**, chacun par le concepteur de notions,
   puis critiqué par deux lecteurs (pédagogie, fidélité au bac) et révisé ; les décisions que chaque plan
   laissait ouvertes sont tranchées dans son §10 par la séance principale, sous la délégation du propriétaire
