@@ -68,7 +68,8 @@ const MZ0=`M(${T.S(Z0)})`;                                                // « 
 const lect=(a,b)=>({t1:`*OM* = ${a}`,t2:`*OM*′ = ${b}`});
 const L_ENIGME=lect(T.OM0,T.OMP0);
 const FA=T.FA, ROT=T.ROT, CENT=T.CENT, HOMO=T.HOMO, ANG=T.ANG, NAT=T.NAT, ALG=T.ALG, B18=T.BAC18, B19=T.BAC19;
-const FA_PL=PL({z:'fa',zv:1,geste:'rot',rc:'O',rth:`a${FA.k}`,rk:'2',u:1,mlab:'M′',seg:1,lv:1,sub:`*a* = ${polStr(FA.r2,FA.k,'svg')}`,...lect(T.MODS(W1),T.MODS(FA.az))});
+const FA_SUB=`*a* : module ${T.modStr(Q(FA.r2,1),'svg')}, argument ${T.AS(FA.k)}`;
+const FA_PL=PL({z:'fa',zv:1,geste:'rot',rc:'O',rth:`a${FA.k}`,rk:'2',u:1,mlab:'M′',seg:1,lv:1,sub:FA_SUB,...lect(T.MODS(W1),T.MODS(FA.az))});
 
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
@@ -103,7 +104,7 @@ const STEPS=[
 {cle:'argument',beat:2,scene:'plan',d:1,set:PL({z:'z0',zv:1,zl:MZ0,arcs:'argz',ar:1,rv:1,sub:'L’argument d’un complexe'}),sujet:'l’argument',
   text:[`Pour ${Z} ≠ 0 d’image M, un [[argument|argument]] de ${Z} est une mesure de l’angle orienté ${M('(\\vec{u},\\overrightarrow{OM})','(u⃗, OM⃗)')}.`,`Il est défini à 2π près : ${M('\\arg(z)\\equiv\\theta\\ [2\\pi]','arg(z) ≡ θ [2π]')}.`,`Ainsi arg(${h(W1)}) ≡ ${AH(T.K_W1)} [2π].`,'Le nombre 0 n’a pas d’argument.']},
 {cle:'trigo',beat:2,scene:'plan',d:1,set:PL({z:'z0',zv:1,zl:MZ0,arcs:'trigo',ar:1,proj:1,rv:1,rl:'*r*',sub:'Lire un module et un argument'}),sujet:'la forme trigonométrique',
-  text:[`M est à la distance <i>r</i> = |${Z}| de O, dans la direction θ.`,`Donc <i>a</i> = <i>r</i> cos θ et <i>b</i> = <i>r</i> sin θ, et ${Z} = ${NW(`<i>r</i>(cos θ + ${I} sin θ)`)} : la [[trigo|forme trigonométrique]], avec <i>r</i> &gt; 0.`]},
+  text:[`M est à la distance <i>r</i> = |${Z}| de O, dans la direction θ.`,`Donc ${NW('<i>a</i> = <i>r</i> cos θ')} et ${NW('<i>b</i> = <i>r</i> sin θ')}, et ${Z} = ${NW(`<i>r</i>(cos θ + ${I} sin θ)`)} : la [[trigo|forme trigonométrique]], avec <i>r</i> &gt; 0.`]},
 {cle:'arg-calc',beat:2,scene:'plan',d:1,set:PL({z:'argc',zv:0,zp:'g',arcs:'argc',ar:0,sub:'Un argument'}),sujet:'un argument avec les deux signes',
   text:[`${Z} = ${h(T.ARGC.z)}, et |${Z}| = ${ent(T.ARGC.r)}.`,{t:`Un argument de ${Z} ?`,fort:true}],
   pari:{...VF([
@@ -124,7 +125,7 @@ const STEPS=[
     apres:{html:`${NW(`2(cos ${AH(T.VALG.k)} + ${I} sin ${AH(T.VALG.k)}) = 2(${CS(T.VALG.k).c} + ${I}${CS(T.VALG.k).s})`)}. Au bac : « Ecrire a sous forme algébrique » (SExp 2021, Q2a, a = ${EK(2)}).`}}},
 
 /* ===== 3. multiplier ===== */
-{cle:'fois-a',beat:3,scene:'plan',d:1,set:PL({z:'fa',zv:1,geste:'rot',rc:'O',rth:`a${FA.k}`,rk:'2',u:0,opts:'foisa',ov:1,arcs:'fois',ar:0,mlab:'M′',sub:`*a* = ${polStr(FA.r2,FA.k,'svg')}`,...lect(T.MODS(W1),T.MODS(FA.az))}),sujet:'multiplier par un nombre de module et d’argument donnés',
+{cle:'fois-a',beat:3,scene:'plan',d:1,set:PL({z:'fa',zv:1,geste:'rot',rc:'O',rth:`a${FA.k}`,rk:'2',u:0,opts:'foisa',ov:1,arcs:'fois',ar:0,mlab:'M′',sub:FA_SUB,...lect(T.MODS(W1),T.MODS(FA.az))}),sujet:'multiplier par un nombre de module et d’argument donnés',
   text:[`Le module de <i>a</i> est ${T.modStr(Q(FA.r2,1))}, son argument ${AH(FA.k)}, et ${Z} = ${h(W1)}.`,{t:`Où arrive le point d’affixe <i>a</i>${Z} ?`,fort:true}],
   pari:{...VF([
     ['en C',true,`Oui : C est tourné de ${AH(FA.k)} et ${T.modStr(Q(FA.r2,1))} fois plus loin de O. Le module ${T.modStr(Q(FA.r2,1))} agrandit, l’argument ${AH(FA.k)} fait tourner.`],
@@ -247,13 +248,13 @@ const STEPS=[
     [`l’angle orienté ${M('(\\overrightarrow{OB},\\overrightarrow{OC})','(OB⃗, OC⃗)')}`,false,`Tu as pris les vecteurs depuis O. Le quotient de <i>c</i> − <i>a</i> par <i>b</i> − <i>a</i> mesure l’angle au sommet A.`,`Quelle est l’origine des deux vecteurs d’affixes <i>b</i> − <i>a</i> et <i>c</i> − <i>a</i> ?`]]),
     reveal:[{p:{ar:1},d:1200}],
     apres:{tex:[["(\\overrightarrow{AB},\\overrightarrow{AC})\\equiv\\arg\\dfrac{c-a}{b-a}\\ [2\\pi]",`(AB⃗, AC⃗) ≡ arg((<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>)) [2π]`],["\\dfrac{AC}{AB}=\\left|\\dfrac{c-a}{b-a}\\right|",`AC/AB = |(<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>)|`]]}}},
-{cle:'angle-calc',beat:7,scene:'plan',d:1,set:PL({tri:'ang',trv:1,arcs:'ang2',ar:0,sub:'Un angle, deux vecteurs'}),sujet:'calculer un angle par un quotient',
+{cle:'angle-calc',beat:7,scene:'plan',d:1,set:PL({tri:'ang',trv:0,arcs:'ang2',ar:0,sub:'Un angle, deux vecteurs'}),sujet:'calculer un angle par un quotient',
   text:[`arg(<i>c</i> − <i>a</i>) ≡ ${AH(ANG.kv)} et arg(<i>b</i> − <i>a</i>) ≡ ${AH(ANG.ku)} [2π].`,{t:`${M('(\\overrightarrow{AB},\\overrightarrow{AC})','(AB⃗, AC⃗)')} ≡ ?`,fort:true}],
   pari:{...VF([
     [MA(ANG.ok),true,`Oui : on calcule ${AH(ANG.kv)} − ${AH(ANG.ku)} = ${AH(ANG.ok)}. Un quotient retranche l’argument du dénominateur.`],
     [MA(ANG.somme),false,`Tu as ajouté les arguments, ${AH(ANG.kv)} + ${AH(ANG.ku)}. Un quotient retranche : arg(<i>c</i> − <i>a</i>) − arg(<i>b</i> − <i>a</i>).`,`Un quotient ajoute-t-il les arguments ?`],
     [MA(ANG.inverse),false,`Tu as retranché dans l’ordre inverse : arg(<i>b</i> − <i>a</i>) − arg(<i>c</i> − <i>a</i>). Le numérateur est <i>c</i> − <i>a</i>.`,`Dans le quotient (<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>), lequel est au numérateur ?`]]),
-    reveal:[{p:{ar:1},d:1000}]}},
+    reveal:[{p:{trv:1,ar:1},d:1000}]}},
 {cle:'nature',beat:7,scene:'plan',d:1,set:PL({tri:'nat',trv:0,eq:0,eg:0,sub:'Le triangle ABC'}),sujet:'la nature d’un triangle par un quotient',
   text:[`Les points A, B et C ont pour affixes <i>a</i> = ${h(NAT.A)}, <i>b</i> = ${h(NAT.B)} et <i>c</i> = ${h(NAT.C)}.`,'Pour trouver la nature du triangle ABC, calcule le quotient.',{t:`(<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>) = ?`,fort:true}],
   pari:{...VF([
@@ -296,13 +297,13 @@ const STEPS=[
   pari:{...VF([
     [`OA = OC et ${M(`(\\overrightarrow{OA},\\overrightarrow{OC})\\equiv${T.angStr(B18.kq,'tex')}\\ [2\\pi]`,`(OA⃗, OC⃗) ≡ ${AH(B18.kq)} [2π]`)}`,true,`Oui : |<i>c</i>/<i>a</i>| = 1 donne OC = OA, et arg(<i>c</i>/<i>a</i>) ≡ ${AH(B18.kq)} donne ${M('(\\overrightarrow{OA},\\overrightarrow{OC})','(OA⃗, OC⃗)')} ≡ ${AH(B18.kq)}.`],
     [`OA = OC et ${M(`(\\overrightarrow{OC},\\overrightarrow{OA})\\equiv${T.angStr(B18.kq,'tex')}\\ [2\\pi]`,`(OC⃗, OA⃗) ≡ ${AH(B18.kq)} [2π]`)}`,false,`Tu as pris les vecteurs dans l’ordre inverse : l’angle ${M('(\\overrightarrow{OA},\\overrightarrow{OC})','(OA⃗, OC⃗)')} est l’argument de <i>c</i>/<i>a</i>, pas de <i>a</i>/<i>c</i>. Ici ${M(`(\\overrightarrow{OC},\\overrightarrow{OA})\\equiv${T.angStr(-B18.kq,'tex')}`,`(OC⃗, OA⃗) ≡ ${AH(-B18.kq)}`)}.`,`L’angle de ${vec('OA')} à ${vec('OC')} est l’argument de <i>c</i>/<i>a</i> ou de <i>a</i>/<i>c</i> ?`],
-    [`OA = OC et ${M(`(\\overrightarrow{OA},\\overrightarrow{OC})\\equiv${T.angStr(-B18.kq,'tex')}\\ [2\\pi]`,`(OA⃗, OC⃗) ≡ ${AH(-B18.kq)} [2π]`)}`,false,`Tu as perdu le signe du sinus : sin θ = ${CS(B18.kq).s} est positif, donc l’argument de <i>c</i>/<i>a</i> est ${AH(B18.kq)}, pas ${AH(-B18.kq)}.`,`cos θ = ${CS(B18.kq).c} et sin θ = ${CS(B18.kq).s} : quel est le signe de θ ?`]]),
+    [`OA = OC et ${M(`(\\overrightarrow{OC},\\overrightarrow{OA})\\equiv${T.angStr(B18.kq - 2,'tex')}\\ [2\\pi]`,`(OC⃗, OA⃗) ≡ ${AH(B18.kq - 2)} [2π]`)}`,false,`Deux erreurs. Les vecteurs sont dans l’ordre inverse, et tu as pris le sinus pour le cosinus : cos θ = ${CS(B18.kq).c} et sin θ = ${CS(B18.kq).s} donnent ${AH(B18.kq)}, pas ${AH(B18.kq - 2)}.`,`cos θ = ${CS(B18.kq).c} et sin θ = ${CS(B18.kq).s} : quel angle, ${AH(B18.kq)} ou ${AH(B18.kq - 2)} ? Et dans quel ordre sont les vecteurs ?`]]),
     reveal:[{p:{pv:2,trv:1,eg:1,ar:1},d:1200}],
     apres:{html:`OA = OC et l’angle en O vaut ${AH(B18.kq)} : les deux autres valent (π − ${AH(B18.kq)})/2 = ${AH((12-B18.kq)/2)}. OAC est équilatéral.`}}},
 {cle:'bac-copie',beat:8,scene:'plan',d:1,set:PL({cadre:'bac',z:'a18',zv:1,zl:'A',pts:'bac1',pv:2,tri:'bacc',trv:1,eg:1,arcs:'bacc',ar:1,sub:'Le triangle OAC'}),sujet:'rédiger la fin d’un exercice de bac',
   text:['La rédaction attendue pour les questions 2 et 3, en quatre blocs.','Barème imprimé dans le sujet (Sciences expérimentales, 2018, session normale, exercice 2) : 2)a 0,25 ; 2)b 0,5 ; 3)a 0,75 ; 3)b 0,75. La question 1 (0,75) était l’exemple de la première partie.'],
   html:()=>`<div class="lg-copie">${[
-    `<b>2 a)</b> ${NW(`|<i>d</i>| = √(${T.rStr(B18.re2)} + ${T.rStr(B18.im2)}) = ${T.MOD(B18.d)}`)}, ${NW(`cos θ = ${T.rStr(B18.d.re)}`)} et ${NW(`sin θ = ${T.rStr(B18.d.im)}`)} : ${NW(`<i>d</i> = cos ${AH(B18.K)} + ${I} sin ${AH(B18.K)} = ${EK(B18.K)}`)}.`,
+    `<b>2 a)</b> ${NW(`|<i>d</i>| = √(${B18.re2[0]}/${B18.re2[1]} + ${B18.im2[0]}/${B18.im2[1]}) = ${T.MOD(B18.d)}`)}, ${NW(`cos θ = ${T.rStr(B18.d.re)}`)} et ${NW(`sin θ = ${T.rStr(B18.d.im)}`)} : ${NW(`<i>d</i> = cos ${AH(B18.K)} + ${I} sin ${AH(B18.K)} = ${EK(B18.K)}`)}.`,
     `<b>2 b)</b> B est l’image de A par la rotation de centre O et d’angle ${AH(B18.K)} : ${NW(`<i>b</i> = ${EK(B18.K)}<i>a</i> = <i>da</i>`)}.`,
     `<b>3 a)</b> ${NW(`<i>c</i> = <i>b</i> + <i>a</i> = <i>da</i> + <i>a</i> = <i>a</i>(<i>d</i> + 1)`)}, et ${NW(`<i>d</i> + 1 = ${h(B18.d1)}`)}.`,
     `<b>3 b)</b> ${NW(`<i>c</i>/<i>a</i> = ${h(B18.q)} = ${EK(B18.kq)}`)} : OC = OA et ${M(`(\\overrightarrow{OA},\\overrightarrow{OC})\\equiv${T.angStr(B18.kq,'tex')}\\ [2\\pi]`,`(OA, OC) ≡ ${AH(B18.kq)} [2π]`)}. Un triangle isocèle avec un angle de ${AH(B18.kq)} est équilatéral.`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`},
@@ -420,7 +421,7 @@ const CTL={
     init(){const sc=scenes.plan,rm=$('#ram'),ra=$('#raa'),bt=$('#montre');
       const dispo=()=>{if(S.aOk||S.aMontre)return;S.aDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
       const sync=()=>{const c=T.curseur(+rm.value,+ra.value);$('#oam').innerHTML=ty(T.modStr(T.CRAN_R.map(q=>Q(q[0]**2,q[1]**2))[+rm.value],'html'));$('#oaa').innerHTML=ty(AH(T.CRAN_K[+ra.value]));
-        sc.p.t1=c.ta;sc.p.t2=c.taz;sc.p.lv=1;sc.p.rk=T.CRAN_RK[+rm.value];sc.p.rth=T.CRAN_AK[+ra.value];sc.p.sub=c.ta;sc.render();
+        sc.p.t1=c.ta;sc.p.t2=c.taz;sc.p.lv=1;sc.p.rk=T.CRAN_RK[+rm.value];sc.p.rth=T.CRAN_AK[+ra.value];sc.p.sub=c.ts;sc.render();
         $('#afb').innerHTML=ty(S.aOk||S.aMontre?'Le module de <i>a</i> règle la distance, son argument l’angle.':`Fais glisser le module, puis l’argument. Où va le point <i>a</i>${Z} ?`);};
       const joue=()=>{ctx.stop();sc.p.u=0;sc.p.seg=1;sync();ctx.tween(sc,{u:1},1100);};
       rm.value=T.CRAN_RK.indexOf('2');ra.value=T.CRAN_K.indexOf(FA.k);

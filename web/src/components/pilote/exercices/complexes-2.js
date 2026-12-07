@@ -120,7 +120,7 @@ export const EXERCICES = [
     titre: "Produit, quotient et puissance sous forme exponentielle",
     niveau: 2,
     capacites: ["maths-sexp 2.4.1", "maths-sm 2.2.1", "maths-sm 2.2.3"],
-    erreurs: ["modules additionnés dans un produit", "produit lu comme un quotient", "arguments ajoutés dans un quotient", "arguments retranchés dans l'ordre inverse", "module multiplié par n dans une puissance", "argument non multiplié par n dans une puissance", "n minimal pour un réel positif", "z^n imaginaire pur pris pour réel", "n réel mais pas le plus petit", "n voisin de la bonne valeur sans vérifier nθ ≡ 0 [π]", "module multiplié par n et argument inchangé", "module multiplié par n et argument réduit modulo π"],
+    erreurs: ["modules additionnés dans un produit", "produit lu comme un quotient", "arguments ajoutés dans un quotient", "arguments retranchés dans l'ordre inverse", "module multiplié par n dans une puissance", "n minimal pour un réel positif", "z^n imaginaire pur pris pour réel", "n réel mais pas le plus petit", "n voisin de la bonne valeur sans vérifier nθ ≡ 0 [π]", "module multiplié par n et argument inchangé", "module multiplié par n et argument réduit modulo π"],
     gen(h) {
       return tirer(h, () => {
         const ra = h.pick(R2S), rb = h.pick(R2S), ka = h.pick([2, 3, 4, 6, 8, 9, -2, -3, -4, -6, -8, -9]), kb = h.pick([2, 3, 4, 6, 8, 9, -2, -3, -4, -6, -8, -9]);

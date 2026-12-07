@@ -111,7 +111,7 @@ export const curseur = (i, j) => {
   const r2 = Q(CRAN_R[i][0] ** 2, CRAN_R[i][1] ** 2), k = CRAN_K[j];
   const az = { r2: Q(r2[0] * 2, r2[1]), k: k + K_W1 };
   const a = { r2, k }, ex = (p, mode) => polStr(p.r2, p.k, mode);
-  return { a, az, ta: `*a* = ${ex(a, "svg")}`, taz: `*az* = ${ex(az, "svg")}`, ha: ex(a, "html"), haz: ex(az, "html") };
+  return { a, az, ts: `*a* : module ${modStr(r2, "svg")}, argument ${AS(k)}`, ta: `*a* = ${ex(a, "svg")}`, taz: `*az* = ${ex(az, "svg")}`, ha: ex(a, "html"), haz: ex(az, "html") };
 };
 export const SG = { z: C(R(0, 0, 1), 1) };                                // √3 + i
 SG.k = argK(SG.z);                                                        // π/6
@@ -271,7 +271,7 @@ export const ARCS = {
   argc: [{ c: C(0), a0: 0, a1: angNum(ARGC.k), r: 70, la: 0.3, g: 1, l0: "", l1: AS(ARGC.k) }],
   valg: [{ c: C(0), a0: 0, a1: angNum(VALG.k), r: 56, la: 0.25, g: 1, l0: "", l1: AS(VALG.k) }],
   rap: [{ c: C(0), a0: 0, a1: angNum(RAPP.k), r: 70, g: 1, l0: "", l1: AS(RAPP.k) }],
-  sg: [{ c: C(0), a0: 0, a1: angNum(SG.k), r: 90, lr: 132, g: 1, l0: "", l1: AS(SG.k) }],
+  sg: [{ c: C(0), a0: 0, a1: angNum(SG.k), r: 50, la: 1.5, lr: 74, g: 1, l0: "", l1: AS(SG.k) }],
   fois: [{ c: C(0), a0: K_W1 * PI12, a1: K_W1 * PI12 + angNum(FA.k), r: 70, g: 1, l0: "", l1: AS(FA.k) }],
   conj: [{ c: C(0), a0: 0, a1: THETA0, r: 84, g: 0, l0: "arg *z*", l1: "arg *z*" }, { c: C(0), a0: 0, a1: CONJ.pimoins, r: 140, g: 1, l0: "", l1: "π − θ" }],
   ang1: [{ c: ANG.A, a0: ANG.ku * PI12, a1: ANG.kv * PI12, r: 34, g: 1, l0: "", l1: "" }],
