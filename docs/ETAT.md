@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04 ; dernière mise à jour : nuit du 6 au 7 décembre 2026.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -210,7 +210,8 @@ critique.
   large que le panneau (consigne dans le skill `lecon-pilote`) ; (c) la page d'exercices ne défile plus de côté
   quand le titre de la leçon est long, et `pilotes-exercices-captures` mesure la largeur de la page entière ;
   (d) le thème sombre : `pilotes-parcours --sombre` passe sur les seize leçons à 390 px, les exercices de six
-  leçons passent la mesure, quatre écrans regardés, rien à corriger. **Et pour les fiches d'apprentissage :**
+  leçons passent la mesure, quatre écrans regardés, rien à corriger ; (e) les exercices à 1280 px : les seize
+  leçons passent la mesure, trois écrans regardés, rien à corriger. **Et pour les fiches d'apprentissage :**
   `gen.mjs` arrête la génération quand un libellé changerait d'étiquette sous une table du spec lue par
   position (deux bloquants du jour avaient cette cause).
   (4) **L'usage** : la part hebdomadaire a été épuisée le 5 décembre vers 10 h 20 UTC (aucun crédit payant
@@ -219,11 +220,27 @@ critique.
   deux heures ; fin du lot des mathématiques : 1,1 million, une heure vingt-cinq ; lot de SVT : 2,4 millions, une
   heure quarante). Le 6 décembre au soir, le propriétaire a rendu la nuit à condition que l'usage soit libre à
   7 h de Paris : la séance s'arrête avant 2 h 15 UTC et ne programme rien après.
-- **Reste, dans l'ordre** : mesurer notre relecteur sur le jeu d'étalonnage ; génétique humaine par la
-  chaîne ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à installer par le propriétaire) ;
-  solveur indépendant et lecture citée des corrigés par l'API une fois la clé posée (crédits à dépenser
-  avant le 9 décembre) ; plans des leçons suivantes du palier 1 ; conception de la collecte anonyme et
-  séance supervisée de production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la
+  (5) **Cinq plans de leçons écrits dans la nuit du 6 au 7 décembre**, chacun par le concepteur de notions,
+  puis critiqué par deux lecteurs (pédagogie, fidélité au bac) et révisé ; les décisions que chaque plan
+  laissait ouvertes sont tranchées dans son §10 par la séance principale, sous la délégation du propriétaire
+  (qui peut les reprendre avant l'écriture). Dans `docs/refonte/specs/` : **lois de Newton** (40 étapes, 8 points
+  bloquants à la critique) ; **évolution spontanée** (31 étapes, 4) ; **nombres complexes, deuxième partie**
+  (38 étapes, 4) ; **limites et continuité en un point** (33 étapes, 4) ; **cinétique** (35 étapes, 5). Les
+  citations de sujets ont été comparées aux transcriptions de `docs/sujets/` (les mots s'y retrouvent ; les
+  formules sont recomposées). Deux chapitres ne tenaient pas en une leçon : la continuité sur un intervalle
+  (`tvi`) et la suite des complexes (`complexes-3`) ont leur ligne dans la file, plans à écrire. La file
+  d'Antigravity dit pour chaque ligne que le plan existe. Non fait : aucune leçon n'est écrite ; les plans
+  citent quatre sujets encore rangés dans `docs/sujets/_incoming/` (PC 2011 R, 2017 N, 2022 R, 2024 R), à
+  reporter dans `docs/sujets/pc/` avant la mise en ligne ; chaque plan garde sa liste « à vérifier » (§9.3).
+  (6) **La CI** : le job `rendu` tournait entre 22 et 25 minutes pour une limite de 25 ; il a été coupé une
+  fois par cette limite le 7 décembre (toutes ses étapes vertes jusque-là). La limite est à 40 minutes. Avec
+  seize leçons, parcourir chacune de bout en bout prend près de neuf minutes : à la vingtième, ce job sera à
+  couper en deux.
+- **Reste, dans l'ordre** : écrire les leçons des cinq plans (la chaîne `lecon`, une séance fille par leçon,
+  ou Neon sur le lot 6 : le plan y est déjà) ; premier lancement de Neon sur les lots 7 puis 6 (lanceur à
+  installer par le propriétaire) ; solveur indépendant et lecture citée des corrigés par l'API une fois la clé
+  posée (crédits à dépenser avant le 9 décembre) ; plans de `tvi`, de `complexes-3`, de la dérivation et des
+  ondes ; conception de la collecte anonyme et séance supervisée de production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la
   branche : à fermer ; la PR 20 l'est aussi.
 
 ## Décisions attendues du propriétaire
@@ -240,3 +257,8 @@ critique.
    on les garde, on n'en produit plus avant de savoir si le format v3 les remplace.
 6. **`correct_feedback`** : 1 629 rétroactions écrites et jamais affichées. Défaut : les afficher
    dans le format v3, sinon arrêter d'en écrire.
+7. **Les lois de Newton demandent une scène d'un type nouveau** (`mobile` : un solide, ses forces, ses vecteurs
+   vitesse et accélération ; cinq jeux). Défaut pris par la séance principale : acceptée, parce qu'aucune leçon
+   de mécanique n'existe sans elle et que les chapitres suivants la reprendront. À confirmer ou refuser avant
+   l'écriture ; même chose pour les longueurs (40 étapes pour Newton, 38 pour les complexes 2, au-dessus des 35
+   du format allégé).
