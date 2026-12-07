@@ -234,7 +234,7 @@ async function preparer(nom) {
         image(path.join(cap.dir, fichier)),
         { type: "text", text: `Question 1 (QCM) :\n${question}\n\n${options.map((o) => `${o.lettre}. ${o.t}`).join("\n")}` },
       ];
-      demandes.push({ id: `L-${st.cle}`, sorte: "leçon", max: 6000, contenu, questions: [{ id: `L-${st.cle}`, ref, type: "qcm", question, options, lettre: LETTRES[e.options.findIndex((o) => o.juste)] }] });
+      demandes.push({ id: `L-${st.cle}`, sorte: "leçon", max: 3000, contenu, questions: [{ id: `L-${st.cle}`, ref, type: "qcm", question, options, lettre: LETTRES[e.options.findIndex((o) => o.juste)] }] });
     });
   }
 
@@ -258,7 +258,7 @@ async function preparer(nom) {
         return `Question ${k + 1} (réponse écrite) : ${q.question}${q.aide ? `\nFormat attendu : ${q.aide}` : ""}`;
       }).join("\n\n");
       demandes.push({
-        id: `T-${ex.id}-${g}`, sorte: "exercice", max: Math.min(14000, 4000 + 2500 * questions.length), png,
+        id: `T-${ex.id}-${g}`, sorte: "exercice", max: Math.min(8000, 2000 + 1000 * questions.length), png,
         contenu: [{ type: "text", text: `Exercice — leçon « ${nom} ».\n\nÉnoncé :\n${enonce}${png ? "\n\nL'image qui suit est la figure de l'énoncé." : ""}` }, ...(png ? [null] : []), { type: "text", text: texteQ }],
         questions,
       });
