@@ -74,6 +74,7 @@ export default {
       "encadrer pris pour borner": "limites.encadrer-borner",
       "la formule de f jugée nécessaire": "limites.encadrer-borner",
       "la limite d’une seule borne retenue": "limites.bornes-differentes",
+      "limite de la borne mal calculée": "i",
     },
     "probleme-limites": {
       "« ∞/∞ » prise pour 1": "limites.forme-prise-pour-valeur",
