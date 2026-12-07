@@ -266,7 +266,7 @@ const STEPS=[
   pari:{...VF([
     ['remplacer x par 0 pour lire la forme',true,'Oui : le premier geste est de remplacer <i>x</i> par 0, pour savoir à quelle forme on a affaire.'],
     ['conclure que la limite vaut 0',false,'Tu as lu 0/0 comme 0. Le numérateur tend vers 0, mais le dénominateur aussi : la forme ne donne pas la valeur.','Le numérateur tend vers 0, mais le dénominateur aussi : lis la forme.'],
-    ['mettre e^{2x} en facteur en haut et en bas',false,'Tu as appliqué la méthode de l’infini. Ici x tend vers 0, pas vers l’infini : c’est un facteur qui s’annule qu’on cherche.','x tend vers 0, pas vers l’infini : quel facteur s’annule ?']]),
+    ['mettre e<sup>2<i>x</i></sup> en facteur en haut et en bas',false,'Tu as appliqué la méthode de l’infini. Ici x tend vers 0, pas vers l’infini : c’est un facteur qui s’annule qu’on cherche.','x tend vers 0, pas vers l’infini : quel facteur s’annule ?']]),
     apres:{html:`En 0 : e⁰ = 1, donc 1 − 4 + 3 = 0 et 1 − 1 = 0. C’est une forme « 0/0 ».`}}},
 {cle:'bac-calc',beat:9,scene:'lim',sujet:'réutiliser la factorisation de la question 1 a)',
   text:['La question 1 a) a donné les racines de <i>t</i>² − 4<i>t</i> + 3, avec <i>t</i> = e<sup><i>x</i></sup>.'],

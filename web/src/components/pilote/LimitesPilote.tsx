@@ -22,17 +22,17 @@ export function LimitesPilote() {
       pourquoi={
         <>
           <li>
-            <b>Une énigme de cuve d’abord.</b> On y verse de l’eau salée sans arrêt : la concentration grandit-elle
-            sans fin ? Tu paries, tu fais glisser le temps, et trois questions restent ouvertes jusqu’au retour de
+            <b>Une énigme de cuve d’abord.</b> On y verse de l’eau salée sans arrêt&#8239;: la concentration grandit-elle
+            sans fin&#8239;? Tu paries, tu fais glisser le temps, et trois questions restent ouvertes jusqu’au retour de
             l’énigme.
           </li>
           <li>
             <b>Une limite dit où va f(x).</b> Elle peut être une valeur prise, ou non. De là viennent les asymptotes,
-            les quatre formes indéterminées et la façon de les lever : le terme de plus haut degré, le facteur qui
+            les quatre formes indéterminées et la façon de les lever&#8239;: le terme de plus haut degré, le facteur qui
             s’annule, la quantité conjuguée, l’encadrement.
           </li>
           <li>
-            <b>La continuité en un point.</b> Une valeur en <i>a</i> et une limite en <i>a</i> peuvent différer ; la
+            <b>La continuité en un point.</b> Une valeur en <i>a</i> et une limite en <i>a</i> peuvent différer&#8239;; la
             fonction est continue quand elles coïncident. La leçon finit sur deux extraits du bac 2021, cités avec
             leur barème.
           </li>

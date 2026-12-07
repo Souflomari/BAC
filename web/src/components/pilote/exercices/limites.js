@@ -69,6 +69,8 @@ const distincts = (rep, pieges) => {
   });
 };
 const sgn = (x) => (x > 0 ? 1 : -1);
+/** un entier dans le texte courant : le vrai signe moins */
+const mn = (v) => String(v).replace("-", "−");
 
 export const EXERCICES = [
   /* 1 — limite d'un polynôme ou d'un quotient de polynômes à l'infini */
@@ -141,8 +143,8 @@ export const EXERCICES = [
       if (m <= n && h.pick([true, false])) {
         const l = m === n ? r : 0;
         qs.push({ type: "qcm", q: `La courbe $(C)$ de $f$ admet une asymptote en $${bt}$. Laquelle ?`, sujet: "l’asymptote horizontale", options: h.melange(sansDoublon([
-          { t: `la droite d’équation $y = ${nb(l)}$`, ok: true },
-          { t: `la droite d’équation $x = ${nb(l)}$`, fb: "Tu as écrit l’asymptote comme une droite verticale. Une limite finie ℓ à l’infini donne une asymptote horizontale, d’équation $y = ℓ$.", erreur: "asymptote verticale écrite pour une limite finie" },
+          { t: "la droite d’équation $y = \\ell$, où $\\ell$ est la limite trouvée", ok: true },
+          { t: "la droite d’équation $x = \\ell$, où $\\ell$ est la limite trouvée", fb: "Tu as écrit l’asymptote comme une droite verticale. Une limite finie ℓ à l’infini donne une asymptote horizontale, d’équation $y = ℓ$.", erreur: "asymptote verticale écrite pour une limite finie" },
           { t: "aucune : la limite est finie, pas infinie", fb: "Tu as cru qu’une limite finie à l’infini ne donne pas d’asymptote. C’est l’inverse : $y = ℓ$ est asymptote horizontale.", erreur: "limite finie sans asymptote horizontale" },
         ])) });
         corr.push({ t: `La droite d’équation $y = ${nb(l)}$ est asymptote à $(C)$ en $${bt}$.` });
@@ -154,7 +156,7 @@ export const EXERCICES = [
   /* 2 — 0/0 : le facteur qui s'annule (a), la quantité conjuguée (b) */
   {
     id: "lim-zero-zero",
-    titre: "Un quotient « 0/0 »",
+    titre: "Une limite en un point",
     niveau: 2,
     capacites: CAP,
     erreurs: ["« 0/0 » prise pour 0", "terme dominant appliqué en un point fini", "quotient des termes constants appliqué en un point", "conjugué multiplié en haut seulement", "le +2 du conjugué perdu"],
@@ -167,15 +169,15 @@ export const EXERCICES = [
         const N = [1, -(r + s), r * s], D = [1, -(r + u), r * u];
         const ps = distincts(rep, [
           { v: 0, fb: "Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on factorise et on simplifie par $x - " + r + "$.".replace("- -", "+ "), erreur: "« 0/0 » prise pour 0" },
-          { v: 1, fb: "Tu as pris le quotient des coefficients de tête, qui sert à l’infini. Ici $x$ tend vers " + r + " : on cherche le facteur qui s’annule.", erreur: "terme dominant appliqué en un point fini" },
-          ...(u !== 0 ? [{ v: s / u, fb: "Tu as pris le quotient des termes constants, $\\dfrac{" + r * s + "}{" + r * u + "}$ : il ne dit rien en " + r + ". Il faut le facteur qui s’annule.", erreur: "quotient des termes constants appliqué en un point" }] : []),
+          { v: 1, fb: "Tu as pris le quotient des coefficients de tête, qui sert à l’infini. Ici $x$ tend vers " + mn(r) + " : on cherche le facteur qui s’annule.", erreur: "terme dominant appliqué en un point fini" },
+          ...(u !== 0 ? [{ v: s / u, fb: "Tu as pris le quotient des termes constants, $\\dfrac{" + r * s + "}{" + r * u + "}$ : il ne dit rien en " + mn(r) + ". Il faut le facteur qui s’annule.", erreur: "quotient des termes constants appliqué en un point" }] : []),
         ]);
         const fac = (z) => (z === 0 ? "x" : z > 0 ? `x-${z}` : `x+${-z}`);
         return {
           enonce: `<p>Soit $f(x) = \\dfrac{${poly(N)}}{${poly(D)}}$ pour $x \\neq ${r}$ et $x \\neq ${u === r ? s : u}$.</p>`.replace(/ et \$x \\neq [-\d]+\$/, ""),
           questions: [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${r}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "un quotient de polynômes « 0/0 » en un point", reponse: rep, tol: TOL, indice: `${r} annule le haut et le bas : mets $x - ${r}$ en facteur des deux.`.replace("- -", "+ "), pieges: ps }],
           correction: [
-            { tex: `f(x) = \\dfrac{${pf(r)}${pf(s)}}{${pf(r)}${pf(u)}} = \\dfrac{${fac(s)}}{${fac(u)}}`, r: `Le haut et le bas s’annulent en ${r} : ils ont le facteur $${fac(r)}$ (pour $x \\neq ${r}$).` },
+            { tex: `f(x) = \\dfrac{${pf(r)}${pf(s)}}{${pf(r)}${pf(u)}} = \\dfrac{${fac(s)}}{${fac(u)}}`, r: `Le haut et le bas s’annulent en ${mn(r)} : ils ont le facteur $${fac(r)}$ (pour $x \\neq ${r}$).` },
             { tex: `\\lim_{x \\to ${r}} f(x) = \\dfrac{${r - s}}{${r - u}} = ${nb(rep)}`, r: "On remplace $x$ dans le quotient simplifié." },
           ],
         };
@@ -186,7 +188,7 @@ export const EXERCICES = [
       const rac = `\\sqrt{x ${signe(k)}}`;
       const ps = distincts(rep, [
         { v: 1, fb: "Tu as multiplié le haut seulement par le conjugué : le nombre change. Il faut multiplier aussi le bas.", erreur: "conjugué multiplié en haut seulement" },
-        { v: 1 / c, fb: "Tu as perdu le +" + c + " du conjugué : le dénominateur est $\\sqrt{x " + signe(k) + "} + " + c + "$, qui vaut $2 \\times " + c + "$ en " + r + ".", erreur: "le +2 du conjugué perdu" },
+        { v: 1 / c, fb: "Tu as perdu le +" + c + " du conjugué : le dénominateur est $\\sqrt{x " + signe(k) + "} + " + c + "$, qui vaut $2 \\times " + c + "$ en " + mn(r) + ".", erreur: "le +2 du conjugué perdu" },
         { v: 0, fb: "Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on multiplie par la quantité conjuguée.", erreur: "« 0/0 » prise pour 0" },
       ]);
       const xr = r === 0 ? "x" : r > 0 ? `x-${r}` : `x+${-r}`;
@@ -194,8 +196,9 @@ export const EXERCICES = [
         enonce: `<p>Soit $f(x) = \\dfrac{${rac} - ${c}}{${xr}}$ pour $x > ${-k}$, $x \\neq ${r}$.</p>`,
         questions: [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${r}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la quantité conjuguée (entraînement : aucun sujet transcrit ne la demande)", reponse: rep, tol: TOL, indice: `Multiplie le haut et le bas par $${rac} + ${c}$.`, pieges: ps }],
         correction: [
-          { tex: `f(x) = \\dfrac{(${rac} - ${c})(${rac} + ${c})}{(${xr})(${rac} + ${c})} = \\dfrac{${xr}}{(${xr})(${rac} + ${c})} = \\dfrac{1}{${rac} + ${c}}`, r: "On multiplie en haut et en bas par la quantité conjuguée : $(a - b)(a + b) = a^2 - b^2$." },
-          { tex: `\\lim_{x \\to ${r}} f(x) = \\dfrac{1}{${c} + ${c}} = ${nb(rep)}`, r: "On remplace $x$ par " + r + "." },
+          { tex: `f(x) = \\dfrac{(${rac} - ${c})(${rac} + ${c})}{(${xr})(${rac} + ${c})}`, r: "On multiplie en haut et en bas par la quantité conjuguée : $(a - b)(a + b) = a^2 - b^2$." },
+          { tex: `= \\dfrac{${xr}}{(${xr})(${rac} + ${c})} = \\dfrac{1}{${rac} + ${c}}`, r: "On simplifie par $" + xr + "$." },
+          { tex: `\\lim_{x \\to ${r}} f(x) = \\dfrac{1}{${c} + ${c}} = ${nb(rep)}`, r: "On remplace $x$ par " + mn(r) + "." },
         ],
       };
     },
@@ -204,7 +207,7 @@ export const EXERCICES = [
   /* 3 — signe, limite infinie et asymptotes */
   {
     id: "lim-signe-asymptote",
-    titre: "Une limite infinie et ses asymptotes",
+    titre: "Une limite et ses asymptotes",
     niveau: 2,
     capacites: CAP_ASY,
     erreurs: ["signe du côté ignoré", "forme déterminée jugée indéterminée", "asymptote verticale écrite y = a", "asymptote verticale refusée : limites différentes de chaque côté", "asymptote horizontale écrite x = α", "asymptote horizontale écrite y = a"],
@@ -222,7 +225,7 @@ export const EXERCICES = [
       ]);
       const q2 = sansDoublon([
         { t: `la droite d’équation $x = ${a}$ est asymptote à la courbe $(C)$`, ok: true },
-        { t: `la droite d’équation $y = ${a}$ est asymptote à la courbe $(C)$`, fb: `Tu as écrit l’asymptote comme une droite horizontale. Une limite infinie en ${a} donne une asymptote verticale, d’équation $x = ${a}$.`, erreur: "asymptote verticale écrite y = a" },
+        { t: `la droite d’équation $y = ${a}$ est asymptote à la courbe $(C)$`, fb: `Tu as écrit l’asymptote comme une droite horizontale. Une limite infinie en ${mn(a)} donne une asymptote verticale, d’équation $x = ${a}$.`, erreur: "asymptote verticale écrite y = a" },
         { t: "aucune asymptote : les limites à gauche et à droite diffèrent", fb: "Tu as cru qu’il faut la même limite des deux côtés. Une limite infinie d’un seul côté suffit pour l’asymptote verticale.", erreur: "asymptote verticale refusée : limites différentes de chaque côté" },
       ]);
       const q3 = sansDoublon([
@@ -249,7 +252,7 @@ export const EXERCICES = [
   /* 4 — deux formules qui se recollent : continuité au point a, paramètre m */
   {
     id: "continuite-morceaux",
-    titre: "Deux formules qui se recollent",
+    titre: "Deux formules, un point",
     niveau: 2,
     capacites: CAP,
     erreurs: ["paramètre égalé à la limite d’un seul morceau", "signe perdu en déplaçant un terme", "une seule limite latérale vérifiée", "continuité refusée : deux formules"],
@@ -270,13 +273,13 @@ export const EXERCICES = [
       const q2 = sansDoublon([
         { t: "une seule valeur de $m$", ok: true },
         { t: "toutes les valeurs de $m$ : la limite à gauche suffit", fb: "Tu as oublié la limite à droite. Pour être continue au point $a$, $s$ doit avoir la même limite des deux côtés, égale à $s(a)$ : cela fixe $m$.", erreur: "une seule limite latérale vérifiée" },
-        { t: `aucune : $s$ change de formule en ${a}`, fb: "Tu as vu le changement de formule comme une rupture. Il suffit que la valeur et les deux limites soient égales : cela fixe $m$.", erreur: "continuité refusée : deux formules" },
+        { t: `aucune : $s$ change de formule en ${mn(a)}`, fb: "Tu as vu le changement de formule comme une rupture. Il suffit que la valeur et les deux limites soient égales : cela fixe $m$.", erreur: "continuité refusée : deux formules" },
       ]);
       return {
         enonce: `<p>Soit $s$ la fonction définie sur $\\mathbb{R}$ par :</p><p>$$s(x) = \\begin{cases} ${poly([k, b])} & \\text{si } x < ${a} \\\\ ${P2.tex} + m & \\text{si } x \\geq ${a} \\end{cases}$$</p><p>où $m$ est un nombre réel.</p>`,
         questions: [
-          { type: "nombre", q: `Déterminer $m$ pour que $s$ soit continue au point ${a}.`, sujet: "recoller deux formules en un point", reponse: m, tol: TOL, indice: `$s(${a})$ se calcule avec la formule de $x \\geq ${a}$ ; la limite à gauche, avec celle de $x < ${a}$.`, pieges: ps },
-          { type: "qcm", q: `Combien de valeurs de $m$ rendent $s$ continue au point ${a} ?`, sujet: "ce que fixe la continuité", options: h.melange(q2) },
+          { type: "nombre", q: `Déterminer $m$ pour que $s$ soit continue au point ${mn(a)}.`, sujet: "recoller deux formules en un point", reponse: m, tol: TOL, indice: `$s(${a})$ se calcule avec la formule de $x \\geq ${a}$ ; la limite à gauche, avec celle de $x < ${a}$.`, pieges: ps },
+          { type: "qcm", q: `Combien de valeurs de $m$ rendent $s$ continue au point ${mn(a)} ?`, sujet: "ce que fixe la continuité", options: h.melange(q2) },
         ],
         correction: [
           { tex: `\\lim_{x \\to ${a}^{-}} s(x) = ${poly([k, b]).replace("x", `(${a})`)} = ${gauche}`, r: "À gauche, $s$ est un polynôme." },
@@ -310,14 +313,14 @@ export const EXERCICES = [
       const questions = [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to 0^{+}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la limite à droite d’un quotient « 0/0 »", reponse: lim, tol: TOL, indice: "Pour $x > 0$, simplifie par $x$.", pieges: ps }];
       if (mode === "diff") {
         questions.push({ type: "qcm", q: "Etudier la continuité à droite de $f$ au point $0$ : que conclure ?", sujet: "comparer la limite et la valeur", options: h.melange(sansDoublon([
-          { t: `$f$ n’est pas continue à droite au point $0$ : la limite à droite vaut $${nb(lim)}$, pas $${c}$`, ok: true },
+          { t: "$f$ n’est pas continue à droite au point $0$ : la limite à droite est différente de $f(0)$", ok: true },
           { t: `$f$ est continue à droite au point $0$ : $f(0) = ${c}$ existe`, fb: "Tu as pris la valeur donnée pour la limite. Être définie en 0 ne suffit pas : il faut que la limite à droite soit égale à $f(0)$.", erreur: "valeur donnée prise pour la limite" },
           { t: `$f$ est continue à droite au point $0$ : la limite à droite existe`, fb: "Tu as cru que l’existence de la limite suffit. La continuité demande qu’elle soit égale à $f(0)$.", erreur: "valeur donnée prise pour la limite" },
         ])) });
       } else if (mode === "egal") {
         questions.push({ type: "qcm", q: "Montrer que $f$ est continue à droite au point $0$ : quelle conclusion écrire ?", sujet: "comparer la limite et la valeur", options: h.melange(sansDoublon([
-          { t: `$f$ est continue à droite au point $0$ : la limite à droite vaut $${c}$, comme $f(0)$`, ok: true },
-          { t: `$f$ n’est pas continue à droite au point $0$ : $f$ n’a pas la même formule en $0$`, fb: "Tu as vu le changement de formule comme une rupture. Ce qui compte, c’est l’égalité de la limite à droite et de $f(0)$ : ici, elles valent " + c + ".", erreur: "formule différente prise pour une rupture" },
+          { t: "$f$ est continue à droite au point $0$ : la limite à droite est égale à $f(0)$", ok: true },
+          { t: `$f$ n’est pas continue à droite au point $0$ : $f$ n’a pas la même formule en $0$`, fb: "Tu as vu le changement de formule comme une rupture. Ce qui compte, c’est l’égalité de la limite à droite et de $f(0)$ : ici, elles sont égales.", erreur: "formule différente prise pour une rupture" },
           { t: `on ne peut pas conclure : la limite en $0$ est de la forme « $0/0$ »`, fb: "Tu as lu « 0/0 » comme une absence de limite. C’est une forme indéterminée : on simplifie, et la limite existe.", erreur: "« 0/0 » prise pour 0" },
         ])) });
       }
@@ -336,7 +339,7 @@ export const EXERCICES = [
   /* 6 — le théorème d'encadrement */
   {
     id: "encadrement",
-    titre: "Un encadrement",
+    titre: "Une fonction que l’on ne connaît pas",
     niveau: 2,
     capacites: CAP,
     erreurs: ["encadrer pris pour borner", "la formule de f jugée nécessaire", "la limite d’une seule borne retenue"],
@@ -429,26 +432,26 @@ export const EXERCICES = [
       ]);
       const ps2 = distincts(L, [
         { v: 0, fb: `Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on simplifie par $${pf(a)}$.`, erreur: "« 0/0 » prise pour 0" },
-        { v: linf, fb: `Tu as appliqué le terme dominant, qui sert à l’infini. Ici $x$ tend vers ${a} : on simplifie par le facteur qui s’annule.`, erreur: "terme dominant appliqué en un point fini" },
+        { v: linf, fb: `Tu as appliqué le terme dominant, qui sert à l’infini. Ici $x$ tend vers ${mn(a)} : on simplifie par le facteur qui s’annule.`, erreur: "terme dominant appliqué en un point fini" },
       ]);
       const q1b = sansDoublon([
-        { t: `la droite d’équation $y = ${nb(linf)}$ est asymptote à la courbe $(C)$`, ok: true },
-        { t: `la droite d’équation $x = ${nb(linf)}$ est asymptote à la courbe $(C)$`, fb: "Tu as écrit l’asymptote comme une droite verticale. Une limite finie ℓ en $+\\infty$ donne une asymptote horizontale, d’équation $y = ℓ$.", erreur: "asymptote verticale écrite pour une limite finie" },
+        { t: "la droite d’équation $y = \\ell$ est asymptote à la courbe $(C)$, où $\\ell$ est la limite trouvée", ok: true },
+        { t: "la droite d’équation $x = \\ell$ est asymptote à la courbe $(C)$, où $\\ell$ est la limite trouvée", fb: "Tu as écrit l’asymptote comme une droite verticale. Une limite finie ℓ en $+\\infty$ donne une asymptote horizontale, d’équation $y = ℓ$.", erreur: "asymptote verticale écrite pour une limite finie" },
         { t: "aucune asymptote : la limite est finie, pas infinie", fb: "Tu as cru qu’une limite finie à l’infini ne donne pas d’asymptote. C’est l’inverse : $y = ℓ$ est asymptote horizontale.", erreur: "limite finie sans asymptote horizontale" },
       ]);
       const q3 = avecM
-        ? { type: "nombre", q: `Déterminer $m$ pour que $h$ soit continue au point ${a}.`, sujet: "le paramètre qui recolle deux formules", reponse: mm, tol: TOL, indice: `$h(${a})$ se calcule avec la formule de $x \\leq ${a}$ ; la limite à droite vient de la question précédente.`, pieges: distincts(mm, [
+        ? { type: "nombre", q: `Déterminer $m$ pour que $h$ soit continue au point ${mn(a)}.`, sujet: "le paramètre qui recolle deux formules", reponse: mm, tol: TOL, indice: `$h(${a})$ se calcule avec la formule de $x \\leq ${a}$ ; la limite à droite vient de la question précédente.`, pieges: distincts(mm, [
           { v: L, fb: `Tu as égalé $m$ à la limite à droite, $${nb(L)}$. Mais $h(${a}) = ${P0} + m$ : c’est cette valeur qui doit valoir $${nb(L)}$.`, erreur: "paramètre égalé à la limite d’un seul morceau" },
           { v: L + P0, fb: `Tu as perdu un signe en déplaçant $${P0}$ : de $${P0} + m = ${nb(L)}$, on tire $m = ${nb(L)} - ${P0 < 0 ? `(${P0})` : P0}$.`, erreur: "signe perdu en déplaçant un terme" },
         ]) }
-        : { type: "qcm", q: `Etudier la continuité de $h$ au point ${a}.`, sujet: "conclure sur la continuité au point de jonction", options: h.melange(sansDoublon(continue_ ? [
-          { t: `$h(${a}) = ${nb(L)}$, comme la limite à gauche et la limite à droite : $h$ est continue au point ${a}`, ok: true },
-          { t: `$h$ change de formule en ${a} : $h$ n’est pas continue au point ${a}`, fb: "Tu as vu le changement de formule comme une rupture. Ce qui compte, c’est l’égalité de la valeur et des deux limites.", erreur: "valeur et limite confondues" },
-          { t: `$h$ est continue au point ${a} : la limite à gauche suffit`, fb: "Tu as oublié la limite à droite. Pour être continue en un point, $h$ doit avoir la même limite des deux côtés, égale à $h(a)$.", erreur: "valeur et limite confondues" },
+        : { type: "qcm", q: `Etudier la continuité de $h$ au point ${mn(a)}.`, sujet: "conclure sur la continuité au point de jonction", options: h.melange(sansDoublon(continue_ ? [
+          { t: `$h(${a})$, la limite à gauche et la limite à droite sont égales : $h$ est continue au point ${mn(a)}`, ok: true },
+          { t: `$h$ change de formule en ${mn(a)} : $h$ n’est pas continue au point ${mn(a)}`, fb: "Tu as vu le changement de formule comme une rupture. Ce qui compte, c’est l’égalité de la valeur et des deux limites.", erreur: "valeur et limite confondues" },
+          { t: `$h$ est continue au point ${mn(a)} : la limite à gauche suffit`, fb: "Tu as oublié la limite à droite. Pour être continue en un point, $h$ doit avoir la même limite des deux côtés, égale à $h(a)$.", erreur: "valeur et limite confondues" },
         ] : [
-          { t: `la limite à droite vaut $${nb(L)}$, et $h(${a}) = ${P0}$ : $h$ n’est pas continue au point ${a}`, ok: true },
-          { t: `$h$ est continue au point ${a} : $h(${a}) = ${P0}$ existe`, fb: "Tu as pris l’existence de la valeur pour la continuité. Il faut que la limite à droite soit égale à $h(a)$.", erreur: "valeur et limite confondues" },
-          { t: `$h$ est continue au point ${a} : la limite à gauche suffit`, fb: "Tu as oublié la limite à droite. Elle vaut $" + nb(L) + "$, pas la valeur en " + a + ".", erreur: "valeur et limite confondues" },
+          { t: `la limite à droite et $h(${a})$ sont différentes : $h$ n’est pas continue au point ${mn(a)}`, ok: true },
+          { t: `$h$ est continue au point ${mn(a)} : $h(${a})$ existe`, fb: "Tu as pris l’existence de la valeur pour la continuité. Il faut que la limite à droite soit égale à $h(a)$.", erreur: "valeur et limite confondues" },
+          { t: `$h$ est continue au point ${mn(a)} : la limite à gauche suffit`, fb: "Tu as oublié la limite à droite. Elle diffère de la valeur en " + mn(a) + " : les deux côtés comptent.", erreur: "valeur et limite confondues" },
         ])) };
       return {
         enonce: `<p>Soit $h$ la fonction définie sur $\\mathbb{R}$ par :</p><p>$$h(x) = \\begin{cases} ${Ptex} & \\text{si } x \\leq ${a} \\\\ \\dfrac{${poly(Nd)}}{${poly(Dd)}} & \\text{si } x > ${a} \\end{cases}$$</p>${avecM ? "<p>où $m$ est un nombre réel.</p>" : ""}`,
@@ -462,7 +465,7 @@ export const EXERCICES = [
           { tex: `\\lim_{x \\to +\\infty} h(x) = \\dfrac{${p}}{${r}}${nb(linf) === `\\dfrac{${p}}{${r}}` ? "" : ` = ${nb(linf)}`}`, r: `À l’infini, on garde les termes de plus haut degré : la droite d’équation $y = ${nb(linf)}$ est asymptote à $(C)$ en $+\\infty$.` },
           { tex: `h(x) = \\dfrac{${pf(a)}(${poly([p, q])})}{${pf(a)}(${poly([r, t])})} = \\dfrac{${poly([p, q])}}{${poly([r, t])}}`, r: `Pour $x > ${a}$, on simplifie par $${pf(a)}$.` },
           { tex: `\\lim_{x \\to ${a}^{+}} h(x) = ${nb(L)}`, r: "On remplace $x$ dans le quotient simplifié." },
-          { t: avecM ? `Continue au point ${a} : $${P0} + m = ${nb(L)}$, donc $m = ${nb(mm)}$.` : continue_ ? `La valeur $h(${a}) = ${P0}$ et les deux limites coïncident : $h$ est continue au point ${a}.` : `La valeur $h(${a}) = ${P0}$ et la limite à droite $${nb(L)}$ diffèrent : $h$ n’est pas continue au point ${a}.` },
+          { t: avecM ? `Continue au point ${mn(a)} : $${P0} + m = ${nb(L)}$, donc $m = ${nb(mm)}$.` : continue_ ? `La valeur $h(${a}) = ${P0}$ et les deux limites coïncident : $h$ est continue au point ${mn(a)}.` : `La valeur $h(${a}) = ${P0}$ et la limite à droite $${nb(L)}$ diffèrent : $h$ n’est pas continue au point ${mn(a)}.` },
         ],
       };
     },
@@ -471,7 +474,7 @@ export const EXERCICES = [
   /* 8 — synthèse : encadrement, continuité et paramètre */
   {
     id: "continuite-encadrement",
-    titre: "Encadrement et continuité ensemble",
+    titre: "Une fonction connue en partie",
     niveau: 3,
     capacites: CAP,
     erreurs: ["paramètre égalé à la limite d’un seul morceau", "signe perdu en déplaçant un terme", "la formule de f jugée nécessaire", "une seule limite latérale vérifiée"],
