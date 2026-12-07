@@ -33,9 +33,9 @@ const {ty}=O;
 // les deux expériences du quiz : Berkeley (partie 5), puis les trois pièges du bilan
 const PIEGES=[
   {tag:'1734 : Berkeley lit Newton',big:'((3 + *o*)^{2} − 9) / *o*',lignes:[...T.BK.o.map(T.bkLigne),`= ${T.BK_LIM} + *o*`,'Cauchy, 1821 : *o* s’approche de 0 sans jamais valoir 0']},
-  {tag:'Piège 1 sur 3 : « ∞ − ∞ »',big:'lim_{*x*→+∞} (*x*^{3} − 4*x*^{2}) = « ∞ − ∞ » = 0',lignes:['*x*^{3}(1 − 4/*x*) : le facteur 1 − 4/*x* tend vers 1','donc *x*^{3} l’emporte : +∞']},
-  {tag:'Piège 2 sur 3 : la limite et la valeur',big:'lim_{*x*→1} *f*(*x*) = *f*(1) = 0',lignes:['pour *x* ≠ 1 : *f*(*x*) = *x* + 3',`la limite en 1 vaut ${T.Q2.lim}, pas *f*(1)`]},
-  {tag:'Piège 3 sur 3 : l’asymptote',big:'lim_{*x*→2^{+}} *f*(*x*) = +∞',lignes:['la droite *x* = 2 est asymptote','pas la droite *y* = 2']}];
+  {tag:'Copie 1 sur 3',big:'lim_{*x*→+∞} (*x*^{3} − 4*x*^{2}) = « ∞ − ∞ » = 0',lignes:['*x*^{3}(1 − 4/*x*) : le facteur 1 − 4/*x* tend vers 1','donc *x*^{3} l’emporte : +∞']},
+  {tag:'Copie 2 sur 3',big:'lim_{*x*→1} *f*(*x*) = *f*(1) = 0',lignes:['pour *x* ≠ 1 : *f*(*x*) = *x* + 3',`la limite en 1 vaut ${T.Q2.lim}, pas *f*(1)`]},
+  {tag:'Copie 3 sur 3',big:'lim_{*x*→2⁺} *f*(*x*) = +∞',lignes:['la droite *x* = 2 est asymptote','pas la droite *y* = 2']}];
 scenesA(ctx,O);
 scenesC(ctx,O,PIEGES);
 
@@ -63,8 +63,8 @@ const ADMIS=t=>`<div class="lg-admis"><p><b>Admis ici.</b> ${t}</p></div>`;
 const FORMES=[['+\\infty-\\infty','« +∞ − ∞ »'],['0\\times\\infty','« 0 × ∞ »'],['\\dfrac{\\infty}{\\infty}','« ∞/∞ »'],['\\dfrac{0}{0}','« 0/0 »']];
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},ctl:'saut',sujet:'les limites de référence',
-  text:['Avant l’énigme, un seul test sur les limites de référence. Réussi du premier coup, il te permet de passer le rappel.',{t:'Que vaut cette limite ?',fort:true}],
+{cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'les limites de référence',
+  text:['Avant l’énigme, un seul test sur les limites de référence.',{t:'Que vaut cette limite ?',fort:true}],
   verifie:{...VF([
     ['+∞',true,`Oui : ${x_} reste positif et s’approche de 0, donc 1/${x_} devient aussi grand qu’on veut, avec le signe +.`],
     ['0',false,`Tu as pris la limite en +∞ : 1/${x_} → 0 quand ${x_} → +∞. Ici ${x_} s’approche de 0, et 1/${x_} grandit.`,`Que devient 1/${x_} quand ${x_} prend des valeurs de plus en plus proches de 0 ?`],
@@ -137,7 +137,7 @@ const STEPS=[
     [fracTxt(T.QUOT.lim),true,`Oui : les termes de plus haut degré donnent ${T.QUOT.a}${x_}² / (${T.QUOT.c}${x_}²) = ${fracTxt(T.QUOT.lim)}.`],
     ['1',false,'Tu as lu « ∞/∞ » comme 1. Ce n’est pas une valeur : c’est une forme indéterminée, qu’il faut transformer.',`« ∞/∞ » n’est pas 1 : mets ${x_}² en facteur en haut et en bas.`],
     ['0',false,`Tu as pris le quotient des termes constants, 0/5. Quand ${x_} est grand, ce sont les termes de plus haut degré qui l’emportent.`,'0/5 est le quotient des termes constants : quand x est grand, lesquels l’emportent ?']]),
-    reveal:[{p:{cb:1},d:1400},{p:{asy:1,asyL:1},d:700}],
+    reveal:[{p:{dz:1},d:1000},{p:{cb:1},d:1400},{p:{asy:1,asyL:1},d:700}],
     apres:{tex:[[`f(x)=\\dfrac{x^2\\left(12-\\dfrac{1}{x}\\right)}{x^2\\left(4+\\dfrac{5}{x^2}\\right)}=\\dfrac{12-\\dfrac{1}{x}}{4+\\dfrac{5}{x^2}}`,'f(x) = (12 − 1/x) / (4 + 5/x²)'],[`\\lim_{x\\to+\\infty}f(x)=\\dfrac{12}{4}=3`,'lim_{x→+∞} f(x) = 12/4 = 3']],
       html:`On met ${x_}² en facteur en haut et en bas, puis on simplifie (${x_} ≠ 0). <b>À l’infini, un quotient de polynômes a la limite du quotient de leurs termes de plus haut degré.</b>`}}},
 
@@ -179,7 +179,7 @@ const STEPS=[
     [fracTxt(T.ZZ.lim),true,`Oui : après simplification par ${x_} − ${T.ZZ.a}, g(${x_}) = (${x_} − 3)/(${x_} + 2), qui s’approche de ${fracTxt(T.ZZ.lim)}.`],
     [fracTxt(T.ZZ.constants),false,`Tu as pris le quotient des termes constants, 6/(−4). Il ne dit rien en ${T.ZZ.a} : ce qui compte, c’est le facteur qui s’annule.`,`6/(−4) est le quotient des termes constants : il ne dit rien en ${T.ZZ.a}. ${T.ZZ.a} annule le haut et le bas : mets ${x_} − ${T.ZZ.a} en facteur des deux.`],
     [fracTxt(T.ZZ.tete),false,`Tu as pris le quotient des termes de plus haut degré, qui sert quand ${x_} tend vers ±∞. Ici ${x_} s’approche de ${T.ZZ.a}.`,`Le terme dominant sert quand ${x_} tend vers ±∞. Ici ${x_} s’approche de ${T.ZZ.a} : cherche le facteur qui s’annule.`]]),
-    reveal:[{p:{cb:1},d:1400},{p:{trou:1},d:800}],
+    reveal:[{p:{dz:1},d:1000},{p:{cb:1},d:1400},{p:{trou:1},d:800}],
     apres:{tex:[[`g(x)=\\dfrac{(x-2)(x-3)}{(x-2)(x+2)}=\\dfrac{x-3}{x+2}\\to${fracTex(T.ZZ.lim)}`,`g(x) = (x − 2)(x − 3) / ((x − 2)(x + 2)) = (x − 3)/(x + 2) → ${fracTxt(T.ZZ.lim)}`]]}}},
 {cle:'conjugue',beat:5,scene:'lim',set:Z('conj'),d:1,sujet:'la quantité conjuguée',
   text:[`En ${T.CONJ.a}, √${T.CONJ.a} − 2 = 0 et ${T.CONJ.a} − ${T.CONJ.a} = 0 : c’est une forme « 0/0 ».`,`√${x_} + 2 est la [[conjugue|quantité conjuguée]] de √${x_} − 2 : leur produit vaut ${x_} − 4, car (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>) = <i>a</i>² − <i>b</i>².`,{t:`Que vaut la limite de k(${x_}) quand ${x_} tend vers ${T.CONJ.a} ?`,fort:true}],
@@ -188,8 +188,8 @@ const STEPS=[
     [fracTxt(T.CONJ.lim),true,`Oui : après simplification, k(${x_}) = 1/(√${x_} + 2), qui s’approche de 1/(2 + 2) = ${fracTxt(T.CONJ.lim)}.`],
     ['1',false,`Tu as multiplié le haut seulement : (${x_} − 4)/(${x_} − 4) = 1 change le nombre. Il faut multiplier le haut et le bas.`,`(${x_} − 4)/(${x_} − 4) = 1 : tu as multiplié le haut seulement. Multiplie aussi le bas par √${x_} + 2.`],
     [fracTxt(T.CONJ.perdu),false,`Tu as perdu le +2 du conjugué : le dénominateur est √${x_} + 2, pas √${x_}.`,`Le dénominateur est √${x_} + 2, pas √${x_} : que vaut √${T.CONJ.a} + 2 ?`]]),
-    reveal:[{p:{cb:1},d:1400},{p:{trou:1},d:800}],
-    apres:{tex:[[`k(x)=\\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)}=\\dfrac{x-4}{(x-4)(\\sqrt{x}+2)}`,'k(x) = (√x − 2)(√x + 2) / ((x − 4)(√x + 2)) = (x − 4) / ((x − 4)(√x + 2))'],[`=\\dfrac{1}{\\sqrt{x}+2}\\to${fracTex(T.CONJ.lim)}`,`= 1/(√x + 2) → ${fracTxt(T.CONJ.lim)}`]],
+    reveal:[{p:{dz:1},d:1000},{p:{cb:1},d:1400},{p:{trou:1},d:800}],
+    apres:{tex:[[`k(x)=\\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)}`,'k(x) = (√x − 2)(√x + 2) / ((x − 4)(√x + 2))'],[`=\\dfrac{x-4}{(x-4)(\\sqrt{x}+2)}`,'= (x − 4) / ((x − 4)(√x + 2))'],[`=\\dfrac{1}{\\sqrt{x}+2}\\to${fracTex(T.CONJ.lim)}`,`= 1/(√x + 2) → ${fracTxt(T.CONJ.lim)}`]],
       html:`On multiplie en haut et en bas : sinon le nombre change.<details class="detail"><summary>Pour aller plus loin</summary><p>Le 2 de l’étape « Même forme, trois limites », démontré : pour ${x_} &gt; 0, √(${x_}² + 4${x_}) − ${x_} = 4/(√(1 + 4/${x_}) + 1), qui tend vers 2.</p></details>`}}},
 
 /* ===== 6. encadrer, composer ===== */
@@ -200,7 +200,7 @@ const STEPS=[
     [`f tend vers ${ent(T.ENC.lim)}`,true,`Oui : (12${x_} − 1)/(4${x_}) = 3 − 1/(4${x_}) et (15${x_}² + 2)/(5${x_}²) = 3 + 2/(5${x_}²) tendent toutes deux vers ${ent(T.ENC.lim)}, et f est coincée entre elles.`],
     [`f reste entre ${T.ENC.bas} et ${T.ENC.haut}, sans limite`,false,'Tu as lu l’encadrement comme une simple borne. Quand les deux bornes ont la même limite, elles coincent f : elle a cette limite.',`Les deux bornes se rapprochent-elles l’une de l’autre quand ${x_} grandit ?`],
     [`on ne sait rien sans connaître f(${x_})`,false,'Tu as cru qu’il faut la formule de f. L’encadrement suffit : on n’a besoin que des deux bornes.','Les deux bornes ont-elles une limite ? Que devient alors ce qui est entre elles ?']]),
-    reveal:[{p:{bd:1},d:1400},{p:{cb:1},d:1400,w:200}],
+    reveal:[{p:{dz:1},d:1000},{p:{bd:1},d:1400},{p:{cb:1},d:1400,w:200}],
     apres:{tex:[['g(x)\\le f(x)\\le h(x),\\ \\lim g=\\lim h=\\ell','g(x) ≤ f(x) ≤ h(x), lim g = lim h = ℓ'],['\\Longrightarrow\\ \\lim f=\\ell','donc lim f = ℓ']],
       html:`C’est le théorème d’[[encadrement|encadrement]]. Une variante : si f(${x_}) ≥ g(${x_}) et si lim g = +∞, alors lim f = +∞.<br>Bac 2020 (sciences expérimentales, session normale), exercice 3, question 1 d) (1 point) : « Montrer que pour tout ${x_} de ${M('[1,+\\infty[','[1,+∞[')}, ${M('0\\le\\dfrac{(\\ln x)^3}{x^2}\\le\\dfrac{8}{\\sqrt{x}}','0 ≤ (ln x)³/x² ≤ 8/√x')} et en déduire ${M('\\lim_{x\\to+\\infty}\\dfrac{(\\ln x)^3}{x^2}','lim_{x→+∞} (ln x)³/x²')} »`}}},
 {cle:'composee',beat:6,scene:'lim',set:Z('comp'),d:1,sujet:'la limite d’une composée',
@@ -210,7 +210,7 @@ const STEPS=[
     [ent(T.COMP.lim),true,`Oui : <i>t</i> tend vers ${ent(T.COMP.t)} (termes de plus haut degré), donc √<i>t</i> tend vers √${ent(T.COMP.t)} = ${ent(T.COMP.lim)}.`],
     [ent(T.COMP.t),false,`Tu as oublié la racine : <i>t</i> tend vers ${ent(T.COMP.t)}, mais ${fx_} = √<i>t</i>.`,`<i>t</i> tend vers ${ent(T.COMP.t)} : et ${fx_}, est-ce <i>t</i> ou une fonction de <i>t</i> ?`],
     ['+∞',false,`Tu as regardé 9${x_} + 1 seul. Le dénominateur ${x_} + 2 tend aussi vers +∞ : c’est une forme « ∞/∞ ».`,`Le haut et le bas tendent tous deux vers +∞ : le quotient de leurs termes de plus haut degré donne <i>t</i>.`]]),
-    reveal:[{p:{cb:1},d:1400},{p:{asy:1,asyL:1},d:700}],
+    reveal:[{p:{dz:1},d:1000},{p:{cb:1},d:1400},{p:{asy:1,asyL:1},d:700}],
     apres:{tex:[[`t=\\dfrac{9x+1}{x+2}\\to9,\\quad \\sqrt{t}\\to\\sqrt{9}=3`,'t → 9, donc √t → √9 = 3']],html:'C’est la limite d’une composée : on cherche la limite de l’intérieur, puis celle de l’extérieur.'}}},
 
 /* ===== 7. continuité en un point ===== */
@@ -367,13 +367,9 @@ function profileHTML(){
 /* ---------- contrôles par étape ---------- */
 S.tOk=false;S.tMontre=false;S.tEssais=0;S.tDispo=false;
 const resetS=()=>{S.tOk=false;S.tMontre=false;S.tEssais=0;S.tDispo=false;};
-// le test de « Ce qu'il faut savoir », réussi du premier coup : on peut passer le rappel
-function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='sav-test')return;
-  if(ctx.juste('sav-test')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="cuve">Passer à l’énigme →</button>`;}
 let minuteur=null;
 let boucle=0;
 const CTL={
-  saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},
   // t : le temps de la cuve, à crans ; « Montre-moi » après deux essais ou vingt secondes ; l'étape attend le dernier cran
   t:{html:()=>`<div class="ctl"><label class="sl"><span>Temps <i>t</i> = <output id="ot"></output> min</span><input id="rt" type="range" min="0" max="${T.CRANS_T.length-1}" step="1" value="0"></label></div><p class="ctl-note" id="tfb"></p><button type="button" class="ctl-btn alt${S.tDispo&&!S.tOk&&!S.tMontre?'':' lg-cache'}" id="montre"${S.tMontre||S.tOk?' disabled hidden':''}>Montre-moi</button>`,
     init(){const sc=scenes.lim,rt=$('#rt'),bt=$('#montre');
@@ -391,16 +387,9 @@ const CTL={
       hooks.frame=sync;
       clearTimeout(minuteur);minuteur=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='cuve-curseur')dispo();},20000);}},
 };
-// « Passer à l'énigme » ; après un choix (clic ou touche), le noyau a rendu la réponse
-const surClicL=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');
-  if(b&&root.contains(b)){const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0)ctx.aller(i);return;}
-  setTimeout(majSaut,0);};
-const surToucheL=()=>setTimeout(majSaut,0);
-root.addEventListener('click',surClicL);window.addEventListener('keydown',surToucheL);
-
 return {BEATS,STEPS,CTL,mots,profileHTML,
   reset(){resetS();},
   plain:s=>s.replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/ℓ/g,' ℓ ').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à ').replace(/≠/g,' différent de '),
-  demonter(){boucle++;clearTimeout(minuteur);root.removeEventListener('click',surClicL);window.removeEventListener('keydown',surToucheL);}};
+  demonter(){boucle++;clearTimeout(minuteur);}};
 });
 }

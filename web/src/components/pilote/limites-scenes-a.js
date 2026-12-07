@@ -23,12 +23,12 @@ scene("savoir", {
   build(g) {
     this.ti = titre(g, "Ce qu’il faut savoir", "les limites de référence");
     this.qg = E("g", {}, g);
-    fx(this.qg, 500, 330, "lim_{*x*→0^{+}} 1/*x* =", "t-big2 s-ink", "end");
+    fx(this.qg, 500, 330, "lim_{*x*→0⁺} 1/*x* =", "t-big2 s-ink", "end");
     this.qm = fx(this.qg, 520, 330, "?", "t-big2 s-ink");
     this.qa = fx(this.qg, 520, 330, "+∞", "t-big2 s-a");
     const L = [["lim_{*x*→±∞} 1/*x*^{*n*} = 0", "pour un entier *n* ≥ 1"],
       ["lim_{*x*→+∞} *x*^{*n*} = +∞", "et en −∞ : +∞ si *n* est pair, −∞ si *n* est impair"],
-      ["lim_{*x*→0^{+}} 1/*x* = +∞ ; lim_{*x*→0^{−}} 1/*x* = −∞", "lim_{*x*→+∞} √*x* = +∞"]];
+      ["lim_{*x*→0⁺} 1/*x* = +∞ ; lim_{*x*→0⁻} 1/*x* = −∞", "lim_{*x*→+∞} √*x* = +∞"]];
     this.rs = L.map(([a, b], i) => { const rg = E("g", {}, g), y = 250 + i * 120; fx(rg, 500, y, a, "t-big2 s-ink", "middle"); fx(rg, 500, y + 38, b, "t-lab s-dim", "middle"); return rg; });
   },
   render() {
@@ -122,7 +122,7 @@ const LIST = {
 Object.keys(LIST).forEach((k) => { if (!FIG[k]) throw new Error("lim : pas de fenêtre pour " + k); });
 
 /** l'encart de `trois` : √(x² + 4x) − x, gradué de 0 à 3, avec la droite y = 2 */
-const EB = { x0: 220, x1: 560, y0: 168, y1: 288, xmax: 1000, ymax: 3 };
+const EB = { x0: 220, x1: 540, y0: 164, y1: 266, xmax: 1000, ymax: 3 };
 
 scene("lim", {
   p: { f: "cuve", dz: 45, yz: 60, cb: 0, bd: 0, rp: 0, multi: 0, a: 0, gry: 1, np: 0, x1: 1, x2: 3, x3: 5, lect: 0, cur: 0, tt: 10, trou: 0, pt: 0, asy: 0, asyL: 0, ecart: 0, eq: 0, ll: 0 },
