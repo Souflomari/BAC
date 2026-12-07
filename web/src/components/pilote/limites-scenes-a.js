@@ -59,11 +59,15 @@ function graduations(lo, hi) {
   return [...out.values()];
 }
 /** « 5·10^{5} » à partir de 100 000, sinon le nombre à la française */
+const TEL = typeof matchMedia === "function" ? matchMedia("(max-width: 639px)") : { matches: false };
+const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
 function etiq(v, s, puis) {
   if (v === 0) return "0";
   const av = Math.abs(v);
   if (puis && av >= 1e5) {
     const e = Math.floor(Math.log10(av) + 1e-9), m = av / 10 ** e, ms = Math.abs(m - Math.round(m)) < 1e-9 ? String(Math.round(m)) : fr(m, 1);
+    // au téléphone, l'exposant en indice du moteur ne ferait que quelques pixels : exposant d'écriture, à la taille du chiffre
+    if (TEL.matches) return (v < 0 ? "−" : "") + (ms === "1" ? "10" : `${ms}·10`) + String(e).replace(/\d/g, (c) => SUP[c]);
     return (v < 0 ? "−" : "") + (ms === "1" ? `10^{${e}}` : `${ms}·10^{${e}}`);
   }
   return fr(v, Math.max(0, -Math.floor(Math.log10(s) + 1e-9)));
@@ -215,12 +219,13 @@ scene("lim", {
       }
       if (vert) { const yy = fi(Y(v)); e.l.setAttribute("x1", PL.x0 - 6); e.l.setAttribute("x2", PL.x0); e.l.setAttribute("y1", yy); e.l.setAttribute("y2", yy); e.t.setAttribute("x", PL.x0 - 12); e.t.setAttribute("y", fi(Y(v) + 5)); }
       else { const xx = fi(X(v)); e.l.setAttribute("x1", xx); e.l.setAttribute("x2", xx); e.t.setAttribute("x", xx); e.t.setAttribute("y", PL.y1 + 28); }
-      if (Math.abs(e.s - s) > 1e-12 || e.p !== this._puis) { e.s = s; e.p = this._puis; setFx(e.t, etiq(v, s, this._puis)); }
+      if (Math.abs(e.s - s) > 1e-12 || e.p !== this._puis + "|" + TEL.matches) { e.s = s; e.p = this._puis + "|" + TEL.matches; setFx(e.t, etiq(v, s, this._puis)); }
       show(e.l, a); show(e.t, a);
     };
     [[this.gx, graduations(W.x0, W.x1), false, 1], [this.gy, graduations(W.y0, W.y1), true, p.gry]].forEach(([pool, list, vert, vis]) => {
       const vus = new Set(); this._puis = (vert ? Math.max(Math.abs(W.y0), Math.abs(W.y1)) : Math.max(Math.abs(W.x0), Math.abs(W.x1))) >= 3e5;
-      list.forEach(({ v, a, s }) => { vus.add(v); tick(pool, v, a * vis, s, vert); });
+      // au téléphone, un repère sur deux quand l'étiquette est longue (« 120 000 » ne tient pas à côté de « 100 000 »)
+      list.forEach(({ v, a, s }) => { if (TEL.matches && !vert && etiq(v, s, this._puis).length > 5 && Math.round(v / s) % 2) return; vus.add(v); tick(pool, v, a * vis, s, vert); });
       pool.forEach((e, k) => { if (!vus.has(k)) { show(e.l, 0); show(e.t, 0); } });
       if (pool.size > 90) pool.forEach((e, k) => { if (!vus.has(k)) { e.l.remove(); e.t.remove(); pool.delete(k); } });
     });

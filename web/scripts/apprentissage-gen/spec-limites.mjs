@@ -36,7 +36,7 @@ export default {
     "lim-infini": {
       "« ∞ − ∞ » prise pour 0": "limites.infini-moins-infini-nul",
       "l’infini opposé": "limites.infini-oppose",
-      "forme déterminée jugée indéterminée": "limites.determinee-jugee-indeterminee",
+      "forme indéterminée prise pour une absence de limite": "limites.indeterminee-sans-limite",
       "« ∞/∞ » prise pour 1": "limites.forme-prise-pour-valeur",
       "quotient des termes constants": "limites.constantes-prises",
       "quotient des coefficients de tête, degrés ignorés": "limites.degres-ignores",
@@ -69,6 +69,8 @@ export default {
       "valeur donnée prise pour la limite": "limites.valeur-limite-confondues",
       "simplification incomplète": "i",
       "formule différente prise pour une rupture": "limites.continuite-refusee",
+      "existence de la limite prise pour la continuité": "limites.valeur-limite-confondues",
+      "forme indéterminée prise pour une absence de limite": "limites.indeterminee-sans-limite",
     },
     encadrement: {
       "encadrer pris pour borner": "limites.encadrer-borner",
@@ -84,6 +86,9 @@ export default {
       "paramètre égalé à la limite d’un seul morceau": "limites.parametre-limite-seule",
       "signe perdu en déplaçant un terme": "limites.signe-deplace",
       "valeur et limite confondues": "limites.valeur-limite-confondues",
+      "une seule limite latérale vérifiée": "limites.laterales-oubliees",
+      "côtés de la continuité inversés": "limites.laterales-oubliees",
+      "formule différente prise pour une rupture": "limites.continuite-refusee",
       "asymptote verticale écrite pour une limite finie": "limites.asymptote-mal-ecrite",
       "limite finie sans asymptote horizontale": "limites.asymptote-mal-ecrite",
     },

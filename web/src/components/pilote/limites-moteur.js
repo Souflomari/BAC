@@ -21,7 +21,7 @@ import { scenesA } from "./limites-scenes-a";
 import { scenesC } from "./limites-scenes-c";
 
 const { fr, ent, M, outilsScene, TN, fracTxt, fracTex } = T;
-const NNB = " ";
+const NNB = "\u00a0";
 
 export function monterPilote(root) {
 return monterLecon(root, ctx => {
@@ -158,7 +158,7 @@ const STEPS=[
 {cle:'factoriser',beat:5,scene:'lim',set:{lect:0,trou:0,np:0},sujet:'factoriser pour simplifier',
   text:['Pour simplifier le quotient, on factorise le numérateur.'],
   deriv:[{tex:`${T.TROU.a}^2+${T.TROU.a}-6=0`,alt:`${T.TROU.a}² + ${T.TROU.a} − 6 = 0`,r:`${T.TROU.a} est racine du numérateur.`}],
-  pari:{label:`Donc ${x_}² + ${x_} − 6 =${NNB}?`,reveal:[{p:{cb:1},d:1400},{p:{eq:1},d:600},{p:{np:2,lect:1,trou:1},d:700}],opts:[
+  pari:{label:`Donc ${x_}² + ${x_} − 6 =${NNB}?`,reveal:[{p:{cb:1},d:1400},{p:{eq:1},d:600},{p:{np:2,lect:0,trou:1},d:700}],opts:[
     {t:`(x − ${T.TRI.r})(x + ${-T.TRI.s})`,ok:true,fb:`Oui : la somme des racines vaut −${T.TRI.b} et leur produit ${fr(T.TRI.c,0)}. Avec la racine ${T.TRI.r}, l’autre est ${fr(T.TRI.s,0)}.`},
     {t:`(x − ${T.TRI.r})(x − ${T.TRI.sProduitSansSigne})`,indice:`Développe (x − ${T.TRI.r})(x − ${T.TRI.sProduitSansSigne}) : retrouves-tu le terme constant ${fr(T.TRI.c,0)} ?`,fb:`Le produit des racines vaut ${fr(T.TRI.c,0)}, pas ${Math.abs(T.TRI.c)} : le signe compte. Avec la racine ${T.TRI.r}, l’autre est ${fr(T.TRI.s,0)}.`},
     {t:`(x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne})`,indice:`Développe (x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne}) : retrouves-tu le terme constant ${fr(T.TRI.c,0)} ?`,fb:`La somme des racines vaut −${T.TRI.b}, pas ${T.TRI.b} : le signe compte. Avec la racine ${T.TRI.r}, l’autre est ${fr(T.TRI.s,0)}.`}],
@@ -254,7 +254,7 @@ const STEPS=[
     {tex:`${CU.conc}-C(t)=\\dfrac{${CU.conc}(${T.RETOUR.a}t+${T.RETOUR.b})-${T.SEL}t}{${T.RETOUR.a}t+${T.RETOUR.b}}`,alt:`${CU.conc} − C(t) = (${CU.conc}(${T.RETOUR.a}t + ${T.RETOUR.b}) − ${T.SEL}t) / (${T.RETOUR.a}t + ${T.RETOUR.b})`,r:`Pour savoir de quel côté de ${CU.conc} est C(t), on étudie le signe de l’écart ${CU.conc} − C(t).`}],
   pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{ecart:1},d:900}],opts:[
     {t:`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t + ${T.RETOUR.b})`,ok:true,fb:`Oui : ${CU.conc} × ${T.RETOUR.b} = ${ent(T.RETOUR.haut)}, et ${T.SEL}t − ${T.SEL}t = 0. Ce nombre est positif pour tout <i>t</i> : C(t) reste sous ${CU.conc}.`},
-    {t:`${CU.conc} − C(t) = −${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t + ${T.RETOUR.b})`,indice:`À t = 0, C(0) = 0 : que vaut ${CU.conc} − C(0) ?`,fb:`Le signe s’est perdu en développant : ${CU.conc} × ${T.RETOUR.b} = +${ent(T.RETOUR.haut)}.`},
+    {t:`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t − ${T.RETOUR.b})`,indice:`À t = 0, C(0) = 0 : que vaut ${CU.conc} − C(0) ? Et ce quotient en t = 0 ?`,fb:`Le dénominateur reste celui de C(t), ${T.RETOUR.a}t + ${T.RETOUR.b} : on a mis le même dénominateur, on ne le change pas. Seul le numérateur se développe.`},
     {t:`${CU.conc} − C(t) = ${T.RETOUR_LEURRE}/(${T.RETOUR.a}t + ${T.RETOUR.b})`,indice:`Développe ${CU.conc}(${T.RETOUR.a}t + ${T.RETOUR.b}) terme à terme.`,fb:`Tu as multiplié ${T.RETOUR.a}t par ${CU.conc}, mais pas ${T.RETOUR.b}.`}],
     apres:{tex:[[`${CU.conc}-C(t)=\\dfrac{${TN(T.RETOUR.haut,0)}}{${T.RETOUR.a}t+${T.RETOUR.b}}>0`,`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t + ${T.RETOUR.b}) > 0`]],
       html:`L’écart tend vers 0 : C(t) s’approche de ${CU.conc} sans jamais l’atteindre. Et ${CU.conc} vient de ${T.SEL}t/${T.RETOUR.a}t : à la longue, la cuve ne contient presque que l’eau versée, à ${CU.conc} g/L. <b>Une limite se démontre : sans tableau, sans calculatrice.</b>`}}},

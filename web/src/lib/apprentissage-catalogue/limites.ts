@@ -48,7 +48,7 @@ export const LIMITES: CatalogueLecon = {
     "continu-pari": { capacites: LIM, juste: 0, options: [{ t: "elle vaut 4", e: "aucune" }, { t: "elle vaut 1", e: "limites.valeur-limite-confondues" }, { t: "elle n’existe pas", e: "limites.continuite-refusee" }] },
     recoller: { capacites: LIM, juste: 0, options: [{ t: "a = 6", e: "aucune" }, { t: "a = 7", e: "limites.parametre-limite-seule" }, { t: "a = 8", e: "limites.signe-deplace" }] },
     droite: { capacites: LIM, juste: 0, options: [{ t: "3/2", e: "aucune" }, { t: "0", e: "limites.forme-prise-pour-valeur" }, { t: "3", e: "aucune" }] },
-    "retour-cuve": { capacites: LIM_ASY, juste: 0, options: [{ t: "30 − C(t) = 3 000/(10t + 100)", e: "aucune" }, { t: "30 − C(t) = −3 000/(10t + 100)", e: "limites.signe-deplace" }, { t: "30 − C(t) = 100/(10t + 100)", e: "inattention" }] },
+    "retour-cuve": { capacites: LIM_ASY, juste: 0, options: [{ t: "30 − C(t) = 3 000/(10t + 100)", e: "aucune" }, { t: "30 − C(t) = 3 000/(10t − 100)", e: "limites.signe-deplace" }, { t: "30 − C(t) = 100/(10t + 100)", e: "inattention" }] },
     bac: { capacites: LIM, juste: 0, options: [{ t: "remplacer x par 0 pour lire la f", e: "aucune" }, { t: "conclure que la limite vaut 0", e: "limites.forme-prise-pour-valeur" }, { t: "mettre e2x en facteur en haut et", e: "limites.dominant-en-un-point" }] },
     "bac-calc": { capacites: LIM, juste: 0, options: [{ t: "e^{2x} − 4e^x + 3 = (e^x − 1)(e^", e: "aucune" }, { t: "e^{2x} − 4e^x + 3 = (e^x + 1)(e^", e: "inattention" }, { t: "e^{2x} − 4e^x + 3 = (e^x − 1)(e^", e: "inattention" }] },
     "bac-2": { capacites: LIM, juste: 0, options: [{ t: "h(0) = 0³ + 3 × 0 = 0", e: "aucune" }, { t: "h(0) = 2 × 0 × ln 0 − 0", e: "aucune" }, { t: "h(0) n’est pas défini", e: "limites.continuite-refusee" }] },
@@ -62,7 +62,7 @@ export const LIMITES: CatalogueLecon = {
     "lim-infini": {
       capacites: ["maths-sexp 1.2.1", "maths-sm 1.2.1", "maths-sexp 1.2.22", "maths-sm 1.3.16"], niveau: 1, optionsQcm: 4,
       erreurs: {
-        "forme déterminée jugée indéterminée": "limites.determinee-jugee-indeterminee",
+        "forme indéterminée prise pour une absence de limite": "limites.indeterminee-sans-limite",
         "« ∞ − ∞ » prise pour 0": "limites.infini-moins-infini-nul",
         "l’infini opposé": "limites.infini-oppose",
         "quotient des coefficients de tête, degrés ignorés": "limites.degres-ignores",
@@ -94,11 +94,11 @@ export const LIMITES: CatalogueLecon = {
       },
     },
     "continuite-morceaux": {
-      capacites: ["maths-sexp 1.2.1", "maths-sm 1.2.1"], niveau: 2, optionsQcm: 3,
+      capacites: ["maths-sexp 1.2.1", "maths-sm 1.2.1"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "une seule limite latérale vérifiée": "limites.laterales-oubliees",
-        "continuité refusée : deux formules": "limites.continuite-refusee",
         "paramètre égalé à la limite d’un seul morceau": "limites.parametre-limite-seule",
+        "continuité refusée : deux formules": "limites.continuite-refusee",
         "signe perdu en déplaçant un terme": "limites.signe-deplace",
       },
     },
@@ -108,7 +108,9 @@ export const LIMITES: CatalogueLecon = {
         "« 0/0 » prise pour 0": "limites.forme-prise-pour-valeur",
         "simplification incomplète": "inattention",
         "formule différente prise pour une rupture": "limites.continuite-refusee",
+        "forme indéterminée prise pour une absence de limite": "limites.indeterminee-sans-limite",
         "valeur donnée prise pour la limite": "limites.valeur-limite-confondues",
+        "existence de la limite prise pour la continuité": "limites.valeur-limite-confondues",
       },
     },
     "encadrement": {
@@ -124,14 +126,17 @@ export const LIMITES: CatalogueLecon = {
       capacites: ["maths-sexp 1.2.1", "maths-sm 1.2.1", "maths-sexp 1.2.22", "maths-sm 1.3.16"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "« ∞/∞ » prise pour 1": "limites.forme-prise-pour-valeur",
-        "limite finie sans asymptote horizontale": "limites.asymptote-mal-ecrite",
         "asymptote verticale écrite pour une limite finie": "limites.asymptote-mal-ecrite",
+        "limite finie sans asymptote horizontale": "limites.asymptote-mal-ecrite",
         "« 0/0 » prise pour 0": "limites.forme-prise-pour-valeur",
         "terme dominant appliqué en un point fini": "limites.dominant-en-un-point",
         "valeur et limite confondues": "limites.valeur-limite-confondues",
+        "formule différente prise pour une rupture": "limites.continuite-refusee",
+        "côtés de la continuité inversés": "limites.laterales-oubliees",
         "quotient des termes constants": "limites.constantes-prises",
         "paramètre égalé à la limite d’un seul morceau": "limites.parametre-limite-seule",
         "signe perdu en déplaçant un terme": "limites.signe-deplace",
+        "une seule limite latérale vérifiée": "limites.laterales-oubliees",
       },
     },
     "continuite-encadrement": {
