@@ -31,6 +31,10 @@
 /* le conjugué : la barre au-dessus de la lettre (z̄), dans le panneau et dans les options */
 .pilote[data-pilote="complexes-2"] .ov { text-decoration: overline; text-decoration-thickness: 1.5px; text-underline-offset: 0; }
 
+/* une flèche de vecteur (\overrightarrow) dans une option : le calque de sa flèche déborde de sa ligne et captait le clic
+   d'une option voisine ; seul le bouton reçoit le clic */
+.pilote[data-pilote="complexes-2"] .opt .katex :is(.stretchy, .svg-align, svg) { pointer-events: none; }
+
 /* au téléphone (390 px de large, la toile mesure 1 000 unités), le texte de la scène part de 28 unités, soit 11 px réels :
    le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent, et il ne s'en souvient plus d'une
    étape à l'autre. Avec une taille d'origine à 28, aucun ne redescend sous 11 px. */
