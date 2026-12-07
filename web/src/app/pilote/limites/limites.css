@@ -38,6 +38,9 @@
 .pilote[data-pilote="limites"] .lim-zone { fill-opacity: 0.16; }
 .dark .pilote[data-pilote="limites"] .lim-zone { fill-opacity: 0.24; }
 
+/* un texte posé sur la courbe ou sur un axe garde un halo de la couleur du fond : il se lit sans que le trait passe derrière */
+.pilote[data-pilote="limites"] [data-pilote-scene] .lim-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 6px; stroke-linejoin: round; }
+
 /* au téléphone (390 px de large, la toile mesure 1 000 unités), le texte de la scène part de 28 unités, soit 11 px réels :
    le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent. */
 @media (max-width: 639px) {

@@ -23,6 +23,7 @@ import { COMPLEXES } from "./complexes";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
 import { TRANSMISSION } from "./transmission";
+import { LIMITES } from "./limites";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -41,6 +42,7 @@ export const LECONS: CatalogueLecon[] = [
   EXPRESSION_GENETIQUE,
   MEIOSE,
   TRANSMISSION,
+  LIMITES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

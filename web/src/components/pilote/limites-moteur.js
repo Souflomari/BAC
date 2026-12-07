@@ -143,7 +143,7 @@ const STEPS=[
 
 /* ===== 5. en un point : le facteur qui s'annule ===== */
 {cle:'berkeley',beat:5,scene:'quiz',tag:'1734',set:{qi:0,rv:0},sujet:'ce que devient 0/0',
-  text:['Newton calcule le rapport des accroissements de <i>x</i>² et de <i>x</i>, avec un accroissement <i>o</i> qu’il laisse ensuite s’évanouir. Berkeley objecte : quand <i>o</i> devient nul, ce rapport s’écrit 0/0.',`Prends <i>x</i> = ${T.BK.x} et <i>o</i> = ${T.BK.o.map(o=>fr(o,String(o).split('.')[1].length)).join(' ; ')} (valeurs choisies pour la leçon, pas par Newton).`,{t:'Quand o s’approche de 0, ce rapport…',fort:true}],
+  text:['Newton calcule le rapport des accroissements de <i>x</i>² et de <i>x</i>, avec un accroissement <i>o</i> qu’il laisse ensuite s’évanouir. Berkeley objecte : quand <i>o</i> devient nul, ce rapport s’écrit 0/0.',`Prends <i>x</i> = ${T.BK.x} et <i>o</i> = ${T.BK.o.map(o=>fr(o,String(o).split('.')[1].length)).join(' ; ')} (valeurs choisies pour la leçon, pas par Newton).`,{t:'Quand <i>o</i> s’approche de 0, ce rapport…',fort:true}],
   pari:{...BET([['s’approche d’un nombre','C’est ce que montrent les valeurs : '+fr(T.bkRapport(T.BK.o[0]),1)+', puis '+fr(T.bkRapport(T.BK.o[1]),2)+', puis '+fr(T.bkRapport(T.BK.o[2]),3)+'.'],['s’approche de 0','0/0 n’est pas lu comme un nombre : pour <i>o</i> proche de 0 sans être nul, le haut et le bas sont petits tous les deux, et le rapport reste près de '+T.BK_LIM+'.'],['grandit sans fin','Un haut et un bas tous deux petits ne donnent pas un infini, comme « 3/0 » : le rapport reste près de '+T.BK_LIM+'.']]),
     reveal:[{p:{rv:5},d:4400}],
     apres:{html:`La limite répond à Berkeley : on ne divise jamais par 0, on regarde où va le rapport quand <i>o</i> s’approche de 0. Ici, vers ${T.BK_LIM}.`}}},
@@ -159,9 +159,9 @@ const STEPS=[
   text:['Pour simplifier le quotient, on factorise le numérateur.'],
   deriv:[{tex:`${T.TROU.a}^2+${T.TROU.a}-6=0`,alt:`${T.TROU.a}² + ${T.TROU.a} − 6 = 0`,r:`${T.TROU.a} est racine du numérateur.`}],
   pari:{label:`Donc ${x_}² + ${x_} − 6 =${NNB}?`,reveal:[{p:{cb:1},d:1400},{p:{eq:1},d:600}],opts:[
-    {t:`(x − ${T.TRI.r})(x + ${-T.TRI.s})`,ok:true,fb:`Oui : la somme des racines vaut −${T.TRI.b} et leur produit ${T.TRI.c}. Avec la racine ${T.TRI.r}, l’autre est ${T.TRI.s}.`},
-    {t:`(x − ${T.TRI.r})(x − ${T.TRI.sProduitSansSigne})`,indice:`Développe (x − ${T.TRI.r})(x − ${T.TRI.sProduitSansSigne}) : retrouves-tu le terme constant ${fr(T.TRI.c,0)} ?`,fb:`Le produit des racines vaut ${fr(T.TRI.c,0)}, pas ${Math.abs(T.TRI.c)} : le signe compte. Avec la racine ${T.TRI.r}, l’autre est ${T.TRI.s}.`},
-    {t:`(x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne})`,indice:`Développe (x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne}) : retrouves-tu le terme constant ${fr(T.TRI.c,0)} ?`,fb:`La somme des racines vaut −${T.TRI.b}, pas ${T.TRI.b} : le signe compte. Avec la racine ${T.TRI.r}, l’autre est ${T.TRI.s}.`}],
+    {t:`(x − ${T.TRI.r})(x + ${-T.TRI.s})`,ok:true,fb:`Oui : la somme des racines vaut −${T.TRI.b} et leur produit ${fr(T.TRI.c,0)}. Avec la racine ${T.TRI.r}, l’autre est ${fr(T.TRI.s,0)}.`},
+    {t:`(x − ${T.TRI.r})(x − ${T.TRI.sProduitSansSigne})`,indice:`Développe (x − ${T.TRI.r})(x − ${T.TRI.sProduitSansSigne}) : retrouves-tu le terme constant ${fr(T.TRI.c,0)} ?`,fb:`Le produit des racines vaut ${fr(T.TRI.c,0)}, pas ${Math.abs(T.TRI.c)} : le signe compte. Avec la racine ${T.TRI.r}, l’autre est ${fr(T.TRI.s,0)}.`},
+    {t:`(x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne})`,indice:`Développe (x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne}) : retrouves-tu le terme constant ${fr(T.TRI.c,0)} ?`,fb:`La somme des racines vaut −${T.TRI.b}, pas ${T.TRI.b} : le signe compte. Avec la racine ${T.TRI.r}, l’autre est ${fr(T.TRI.s,0)}.`}],
     apres:{tex:[[`x\\neq2:\\quad f(x)=\\dfrac{(x-2)(x+3)}{x-2}=x+3`,'x ≠ 2 : f(x) = (x − 2)(x + 3)/(x − 2) = x + 3'],[`\\lim_{x\\to2}f(x)=${T.TROU.lim}`,`lim_{x→2} f(x) = ${T.TROU.lim}`]],
       html:`« ${x_} ≠ 2 » : on ne divise jamais par 0, c’est la réponse à Berkeley. <b>Quand le haut et le bas sont des polynômes, une forme « 0/0 » en <i>a</i> cache un facteur (<i>x</i> − <i>a</i>).</b>`}}},
 {cle:'rappel',beat:5,scene:'lim',set:Z('cuve',{dz:T.DZ_JOURS,cb:1,asy:1}),d:1,sujet:'la limite d’un quotient à l’infini',
@@ -290,7 +290,7 @@ const STEPS=[
   deriv:[{tex:'h(0)=0^3+3\\times0=0',alt:'h(0) = 0³ + 3 × 0 = 0',r:'Première formule, car 0 ≤ 0.'},{tex:'\\lim_{x\\to0^{-}}h(x)=0',alt:'lim_{x→0⁻} h(x) = 0',r:'À gauche, h est un polynôme.'}],
   html:()=>ENONCE([`8. a) (0,5) Etudier la continuité de h au point 0`,`1. (0,5) Montrer que f est continue à droite au point 0.`]),
   pari:{label:`La ligne de la limite à droite${NNB}?`,opts:[
-    {t:'lim h = lim f = f(0) = 0 quand x → 0⁺, par la question 1',ok:true,fb:'Oui : pour <i>x</i> &gt; 0, h(<i>x</i>) = f(<i>x</i>), et la question 1 donne la limite à droite de f en 0.'},
+    {t:'lim h = lim f = 0 quand x → 0⁺ : c’est la question 1',ok:true,fb:'Oui : pour <i>x</i> &gt; 0, h(<i>x</i>) = f(<i>x</i>), et la question 1 donne la limite à droite de f en 0.'},
     {t:'lim h = 0 × (−∞) quand x → 0⁺ : elle n’existe pas',indice:'« 0 × (−∞) » est une forme indéterminée : elle ne dit pas que la limite manque. Pour x > 0, h(x) = f(x) : que dit la question 1 ?',fb:'« 0 × (−∞) » est une forme indéterminée, pas une absence de limite. Pour <i>x</i> &gt; 0, h(<i>x</i>) = f(<i>x</i>) et la question 1 donne déjà la limite.'},
     {t:'lim h = lim f = −∞ quand x → 0⁺, car ln x → −∞',indice:'ln x tend vers −∞, mais 2x tend vers 0 : la question 1 a déjà tranché.',fb:'Tu as gardé ln <i>x</i> → −∞ sans le facteur <i>x</i>, qui tend vers 0. La question 1 a déjà donné cette limite.'}],
     apres:{html:'Pour <i>x</i> &gt; 0, h(<i>x</i>) = f(<i>x</i>) : la question 1 donne la limite.'}}},
@@ -313,13 +313,13 @@ const STEPS=[
 {cle:'q2',beat:10,scene:'quiz',set:{qi:2,rv:0},sujet:'la limite et la valeur en un point',
   text:[`f(${x_}) = (${x_}² + 2${x_} − 3)/(${x_} − 1) si ${x_} ≠ 1, et f(1) = 0. Une copie : « lim f(${x_}) = f(1) = 0 quand ${x_} → 1, donc f est continue au point 1. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    [`la limite vaut ${T.Q2.lim}, pas f(1) : f n’est pas continue au point 1`,true,`Oui : pour ${x_} ≠ 1, f(${x_}) = (${x_} − 1)(${x_} + 3)/(${x_} − 1) = ${x_} + 3, qui s’approche de ${T.Q2.lim}. La limite et la valeur diffèrent.`],
+    [`la limite vaut ${T.Q2.lim}, pas f(1) : f n’est pas continue`,true,`Oui : pour ${x_} ≠ 1, f(${x_}) = (${x_} − 1)(${x_} + 3)/(${x_} − 1) = ${x_} + 3, qui s’approche de ${T.Q2.lim}. La limite et la valeur diffèrent.`],
     ['aucune : la limite en 1 est toujours f(1)',false,'Tu as confondu la limite avec la valeur. La limite regarde les x proches de 1, jamais 1 lui-même.','La limite en 1 regarde-t-elle x = 1 ?'],
     ['la limite n’existe pas : en 1, c’est 0/0',false,'Tu as lu « 0/0 » comme une absence de limite. C’est une forme indéterminée : on factorise, et la limite existe.',`Pour ${x_} ≠ 1, factorise ${x_}² + 2${x_} − 3 : 1 en est une racine.`]])}},
 {cle:'q3',beat:10,scene:'quiz',set:{qi:3,rv:0},sujet:'asymptote verticale ou horizontale',
   text:['Une copie : « lim f(<i>x</i>) = +∞ quand <i>x</i> → 2⁺, donc la droite d’équation <i>y</i> = 2 est asymptote à la courbe (C). »',{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    ['l’asymptote est verticale : c’est la droite d’équation x = 2',true,'Oui : une limite infinie en 2 donne une asymptote verticale, la droite d’équation <i>x</i> = 2.'],
+    ['l’asymptote est verticale : c’est la droite x = 2',true,'Oui : une limite infinie en 2 donne une asymptote verticale, la droite d’équation <i>x</i> = 2.'],
     ['aucune : une limite infinie en 2 donne y = 2',false,'Tu as écrit l’asymptote comme une droite horizontale. Une limite infinie en 2 donne <i>x</i> = 2, pas <i>y</i> = 2.','La droite y = 2 est-elle verticale ou horizontale ?'],
     ['il faut aussi la limite en +∞ pour conclure',false,'Tu as cru qu’il faut la limite à l’infini. La limite infinie en 2 suffit pour l’asymptote verticale.','Pour l’asymptote verticale x = 2, la limite en 2 suffit-elle ?']])}},
 {cle:'fin',beat:10,scene:'end',set:{n:0},seq:[{p:{n:6},d:3200,w:300}],
@@ -382,7 +382,7 @@ const CTL={
       const pose=i=>{sc.p.tt=T.CRANS_T[i];sc.p.dz=1.2*T.CRANS_T[i];sc.p.cur=1;sc.render();};
       const sync=()=>{if(!$('#ot'))return;const i=idx(),t=T.CRANS_T[i];rt.value=i;$('#ot').textContent=ent(t);
         if(t>=T.T_FIN&&!S.tOk&&!S.tMontre){S.tOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
-        $('#tfb').innerHTML=ty(S.tOk||S.tMontre?`Aussi près de ${T.CUVE.conc} qu’on veut : il suffit d’attendre assez. À ${ent(T.T_FIN)} minutes, il manque ${T.sig3(T.ECART(T.T_FIN))} g/L.`:'Fais glisser le temps vers la droite. Que devient la concentration ?');};
+        $('#tfb').innerHTML=ty(t>=T.T_FIN?`Aussi près de ${T.CUVE.conc} qu’on veut : il suffit d’attendre assez. À ${ent(T.T_FIN)} minutes, il manque ${T.sig3(T.ECART(T.T_FIN))} g/L.`:'Fais glisser le temps vers la droite. Que devient la concentration ?');};
       rt.addEventListener('input',()=>{ctx.stop();pose(+rt.value);sync();});
       rt.addEventListener('change',()=>{if(S.tOk||S.tMontre)return;S.tEssais++;if(S.tEssais>=2)dispo();});
       bt.addEventListener('click',()=>{if(S.tOk||S.tMontre)return;S.tMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();ctx.stop();

@@ -49,7 +49,7 @@ const PAS = []; for (let e = -6; e <= 8; e++) NICE.forEach((m) => PAS.push(+(m *
 function graduations(lo, hi) {
   const span = hi - lo, out = new Map();
   for (const s of PAS) {
-    const n = span / s, a = clamp((n - 2.5) / 1.5, 0, 1) * clamp((11 - n) / 3, 0, 1);
+    const n = span / s, a = clamp((n - 3) / 0.6, 0, 1) * clamp((9 - n) / 1.5, 0, 1);
     if (a < 0.03) continue;
     for (let k = Math.ceil(lo / s - 1e-9), k1 = Math.floor(hi / s + 1e-9); k <= k1; k++) {
       const v = +(k * s).toPrecision(10), o = out.get(v);
@@ -85,7 +85,7 @@ const LIST = {
   fi1: { titre: "Une différence d’infinis", sous: "f(*x*) = *x*^{2} − *x*", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.fi1)], lec: (x) => `f(${ent(x)}) = ${ent(FN.fi1(x))}`, lecPos: "tl" },
   fi12: { titre: "Une différence d’infinis", sous: "trois fonctions, une même forme", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.fi1, { lab: { at: 0.8, txt: "*x*^{2} − *x*", tag: "+∞ − ∞", dy: -16 } }),
+    courbes: [COURBE(FN.fi1, { lab: { at: 0.8, txt: "*x*^{2} − *x*", tag: "+∞ − ∞", dy: -46 } }),
       COURBE(FN.fi2, { vis: "multi", lab: { at: 0.8, txt: "*x* − *x*^{2}", tag: "+∞ − ∞", dy: 30 } })],
     encart: true, lec: null },
   dom: { titre: "Le terme qui l’emporte", sous: "f(*x*) = −2*x*^{3} − 4*x*^{2} + 1, en −∞", xl: "*x*", yl: "*y*",
@@ -156,13 +156,13 @@ scene("lim", {
     this.hole = E("circle", { r: 9, class: "s-bg k-a", "stroke-width": 4 }, this.cg);
     this.isol = E("circle", { r: 8, class: "s-a" }, this.cg);
     // les textes
-    this.tAsy = fx(g, 0, 0, "", "t-lab2 s-ink", "end");
-    this.tEc = fx(g, 0, 0, "", "t-lab2 s-ink", "start");
-    this.tHole = fx(g, 0, 0, "", "t-lab2 s-ink", "start");
-    this.tPt = fx(g, 0, 0, "", "t-lab2 s-ink", "start");
-    this.tEq = fx(g, 0, 0, "", "t-lab2 s-ink", "end");
-    this.tLect = [0, 1, 2].map(() => fx(g, 0, 0, "", "t-lab2 s-ink", "start"));
-    this.tCv = [0, 1].map(() => ({ l: fx(g, 0, 0, "", "t-lab2 s-ink", "end"), t: fx(g, 0, 0, "", "t-lab s-dim", "end") }));
+    this.tAsy = fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "end");
+    this.tEc = fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "start");
+    this.tHole = fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "start");
+    this.tPt = fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "start");
+    this.tEq = fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "end");
+    this.tLect = [0, 1, 2].map(() => fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "start"));
+    this.tCv = [0, 1].map(() => ({ l: fx(g, 0, 0, "", "t-lab2 s-ink lim-halo", "end"), t: fx(g, 0, 0, "", "t-lab s-dim lim-halo", "end") }));
     // l'encart de `trois`
     this.en = E("g", {}, g);
     E("rect", { x: EB.x0, y: EB.y0, width: EB.x1 - EB.x0, height: EB.y1 - EB.y0, class: "s-bg k-dim", "stroke-width": 1.6 }, this.en);
@@ -174,7 +174,7 @@ scene("lim", {
     this.enC = E("path", { d, class: "k-ink nofill", "stroke-width": 3 }, this.en);
     E("line", { x1: EB.x0, x2: EB.x1, y1: ey(2), y2: ey(2), class: "k-ink", "stroke-dasharray": "9 7", "stroke-width": 2 }, this.en);
     fx(this.en, EB.x1 - 6, ey(2) - 10, "*y* = 2", "t-lab s-dim", "end");
-    fx(this.en, EB.x0, EB.y0 - 12, "√(*x*^{2} + 4*x*) − *x* : +∞ − ∞", "t-lab2 s-ink");
+    fx(this.en, EB.x0, EB.y0 - 12, "√(*x*^{2} + 4*x*) − *x* : +∞ − ∞", "t-lab2 s-ink lim-halo");
     this.enL = LECT.fi3.map((s, i) => fx(this.en, EB.x1 - 10, EB.y1 - 46 + i * 26, s, "t-lab s-ink", "end"));
   },
   /** le chemin de la courbe c dans la fenêtre W : une ligne par morceau, jamais à travers un pôle */
@@ -254,14 +254,14 @@ scene("lim", {
       const long = p.asyL > 0.5 || !A.tag;
       setFx(this.tAsy, long ? A.long : A.tag);
       if (A.h != null) { this.tAsy.setAttribute("text-anchor", "end"); this.tAsy.setAttribute("x", PL.x1 - 14); this.tAsy.setAttribute("y", fi(Y(A.h) - 12)); }
-      else { const c = A.cote || 1; this.tAsy.setAttribute("text-anchor", c < 0 ? "end" : "start"); this.tAsy.setAttribute("x", fi(X(A.v) + c * 14)); this.tAsy.setAttribute("y", PL.y0 + 28); }
+      else { const c = A.cote || 1; this.tAsy.setAttribute("text-anchor", c < 0 ? "end" : "start"); this.tAsy.setAttribute("x", fi(X(A.v) + c * 14)); this.tAsy.setAttribute("y", fi(Y(Math.max(W.y0, Math.min(W.y1, 0))) - 14)); }
       show(this.tAsy, A.tag ? p.asy : p.asyL);
     } else { show(this.asyL, 0); show(this.tAsy, 0); }
     // l'écart (segment vertical entre la courbe et l'asymptote)
     if (f.ecart) {
       const x = X(f.ecart.x);
       this.ecL.setAttribute("x1", fi(x)); this.ecL.setAttribute("x2", fi(x)); this.ecL.setAttribute("y1", fi(Y(C(f.ecart.x)))); this.ecL.setAttribute("y2", fi(Y(CUVE.conc)));
-      setFx(this.tEc, f.ecart.lab); this.tEc.setAttribute("x", fi(x + 14)); this.tEc.setAttribute("y", fi((Y(C(f.ecart.x)) + Y(CUVE.conc)) / 2 + 8));
+      setFx(this.tEc, f.ecart.lab); this.tEc.setAttribute("x", fi(x + 14)); this.tEc.setAttribute("y", fi(Y(CUVE.conc) - 16));
       show(this.ecL, p.ecart); show(this.tEc, p.ecart);
     } else { show(this.ecL, 0); show(this.tEc, 0); }
     // les points : les trois du pari, puis celui du curseur
