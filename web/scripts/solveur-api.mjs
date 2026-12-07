@@ -179,7 +179,7 @@ async function captures(nom) {
   if (!fs.existsSync(index)) {
     console.log(`[${nom}] captures (pilotes-captures --sans-bandes)…`);
     const r = await lancer("node", ["scripts/pilotes-captures.mjs", "--pilote", nom, "--base", await base(), "--sans-bandes", "--sortie", dir]);
-    if (!fs.existsSync(index)) throw new Error(`pilotes-captures n'a rien rendu pour ${nom} :\n${r.sortie.slice(-800)}`);
+    if (!fs.existsSync(index)) { console.log(`[${nom}] pilotes-captures n'a rien rendu : ${r.sortie.trim().split("\n").find((l) => /Error|Timeout|✗/.test(l)) ?? "sans message"}`); return { dir, index: { etapes: [], blocages: ["pilotes-captures a planté avant d'écrire son index"] } }; }
     if (r.code !== 0) console.log(`[${nom}] pilotes-captures signale (code ${r.code}) : ${r.sortie.trim().split("\n").slice(-4).join(" | ")}`);
   }
   return { dir, index: JSON.parse(fs.readFileSync(index, "utf8")) };
@@ -211,6 +211,7 @@ async function rendreFigures(nom, figures) {
 async function preparer(nom) {
   const demandes = [];
   const nonCouvert = [];
+  const sansCapture = [];
   const { BEATS, STEPS } = await chargerEtapes(nom);
   const cap = await captures(nom);
   const parCle = new Map(cap.index.etapes.map((e) => [e.cle, e]));
@@ -223,21 +224,25 @@ async function preparer(nom) {
       const ref = `étape ${i + 1} (${st.cle})`;
       if (!questionDe(st)) return void nonCouvert.push(`${ref} : pari ou question sans option marquée juste dans le moteur (la scène répond) : pas de clé à comparer`);
       const e = parCle.get(st.cle);
-      const fichier = e && (e.fichiers || []).find((f) => f.endsWith("-avant.png"));
-      if (!e || !Array.isArray(e.options) || !fichier) return void nonCouvert.push(`${ref} : pas de capture « avant la réponse »`);
-      if (e.options.filter((o) => o.juste).length !== 1 || e.options.length > LETTRES.length) return void nonCouvert.push(`${ref} : la capture ne donne pas une seule option juste`);
-      const options = e.options.map((o, k) => ({ lettre: LETTRES[k], t: brut(o.texte) }));
+      const fichier = e && Array.isArray(e.options) && e.options.filter((o) => o.juste).length === 1 && e.options.length <= LETTRES.length ? (e.fichiers || []).find((f) => f.endsWith("-avant.png")) : null;
+      // Sans capture (pilotes-captures bloqué ou planté avant cette étape) : la question est posée quand même, sur le
+      // texte seul et dans l'ordre des options du moteur, et le rapport le dit ; une question qui se lit à l'écran y perd.
+      const P1 = questionDe(st);
+      const source = fichier ? e.options.map((o) => ({ t: o.texte, ok: o.juste })) : P1.opts.map((o) => ({ t: o.t, ok: !!o.ok }));
+      if (!fichier) sansCapture.push(ref);
+      const options = source.map((o, k) => ({ lettre: LETTRES[k], t: brut(o.t) }));
       const avant = liste.slice(0, rang).map(([x]) => texteEtape(x)).filter(Boolean);
       const question = texteEtape(st);
       const contenu = [
-        { type: "text", text: `Question d'une leçon — leçon « ${nom} », partie ${beat + 1} : ${partie}.\n\n${avant.length ? `Ce que l'élève a lu avant, dans cette partie (dans l'ordre) :\n${avant.map((t) => `— ${t}`).join("\n")}` : "Cette question ouvre la partie."}\n\nL'image qui suit est la capture de son écran au moment où la question est posée.` },
-        image(path.join(cap.dir, fichier)),
+        { type: "text", text: `Question d'une leçon — leçon « ${nom} », partie ${beat + 1} : ${partie}.\n\n${avant.length ? `Ce que l'élève a lu avant, dans cette partie (dans l'ordre) :\n${avant.map((t) => `— ${t}`).join("\n")}` : "Cette question ouvre la partie."}\n\n${fichier ? "L'image qui suit est la capture de son écran au moment où la question est posée." : "La capture de son écran n'est pas disponible pour cette question : si elle ne peut pas se résoudre sans voir l'écran, dis-le (ambigu)."}` },
+        ...(fichier ? [image(path.join(cap.dir, fichier))] : []),
         { type: "text", text: `Question 1 (QCM) :\n${question}\n\n${options.map((o) => `${o.lettre}. ${o.t}`).join("\n")}` },
       ];
-      demandes.push({ id: `L-${st.cle}`, sorte: "leçon", max: 3000, contenu, questions: [{ id: `L-${st.cle}`, ref, type: "qcm", question, options, lettre: LETTRES[e.options.findIndex((o) => o.juste)] }] });
+      demandes.push({ id: `L-${st.cle}`, sorte: "leçon", max: 3000, contenu, questions: [{ id: `L-${st.cle}`, ref, type: "qcm", question, options, sansCapture: !fichier, lettre: LETTRES[source.findIndex((o) => o.ok)] }] });
     });
   }
 
+  if (sansCapture.length) nonCouvert.push(`${sansCapture.length} question(s) d'étape posée(s) SANS capture, sur le texte seul (${(cap.index.blocages || []).join(" ; ") || "étape non capturée"}) : ${sansCapture.join(", ")}`);
   const figures = [];
   (TIRAGES > 0 ? CATALOGUE[nom] || [] : []).forEach((ex, n) => {
     for (let g = 1; g <= TIRAGES; g++) {
@@ -396,7 +401,7 @@ async function finir({ nom, demandes, nonCouvert, fiche }) {
     demandes: demandes.length, questions: lignes.length, questionsLecon: lignes.filter((l) => l.sorte === "leçon").length, questionsExercice: lignes.filter((l) => l.sorte === "exercice").length,
     accords: lignes.filter((l) => l.solveur.juste === true).length,
     sansReponse: lignes.filter((l) => l.solveur.echec).map((l) => ({ id: l.id, ref: l.q.ref, raison: l.solveur.echec })),
-    desaccords: desaccords.map(({ q, demande, sorte, ...l }) => ({ ...l, sorte, ref: q.ref, type: q.type, enonce: q.enonce, question: q.question, options: q.options, figure: q.figure, notre: notreReponse(q) })),
+    desaccords: desaccords.map(({ q, demande, sorte, ...l }) => ({ ...l, sorte, sansCapture: !!q.sansCapture, ref: q.ref, type: q.type, enonce: q.enonce, question: q.question, options: q.options, figure: q.figure, notre: notreReponse(q) })),
     ambiguesAccord: lignes.filter((l) => l.solveur.juste === true && l.solveur.ambigu).map((l) => ({ id: l.id, ref: l.q.ref, raison: l.solveur.raison_ambigu })),
     nonCouvert,
     cout: { solveur: rep.reel, second: coutSecond, usage: rep.usage, parQuestion: rep.reel / Math.max(1, lignes.length), sortieMoyenneParDemande: sorties.length ? Math.round(sorties.reduce((s, x) => s + x, 0) / sorties.length) : null, sortieMaxParDemande: sorties.length ? Math.max(...sorties) : null },
@@ -418,7 +423,7 @@ function rapport(fichier) {
   const tous = bilans.flatMap((b) => b.desaccords.map((d) => ({ ...d, lecon: b.lecon })));
   const citer = (s) => String(s).replace(/\n/g, "\n> ");
   const bloc = (d) => [
-    `#### ${d.lecon} — ${d.ref}`,
+    `#### ${d.lecon} — ${d.ref}${d.sansCapture ? " — posée sans capture" : ""}`,
     "",
     ...(d.enonce ? [`Énoncé${d.figure ? " (avec une figure)" : ""} : ${d.enonce}`, ""] : []),
     `> ${citer(d.question)}`,
