@@ -161,6 +161,12 @@ const depenses = () => lire(F_DEPENSES, []);
 const engage = () => depenses().reduce((s, l) => s + (l.reel ?? l.pire), 0);
 const inscrire = (ligne) => { const d = depenses().filter((l) => l.lot !== ligne.lot); d.push(ligne); ecrire(F_DEPENSES, d); };
 
+/** Le texte d'un énoncé d'exercice : comme `brut`, mais seules les vraies balises HTML sont ôtées. `brut` retire
+ * tout ce qui va d'un « < » à un « > » : dans « $\\ln(3x-1) < \\ln 9$ … $x > 2$ », il avalait le membre de droite
+ * (constaté le 2026-12-07 : le solveur a dû deviner une inéquation tronquée). */
+const BALISE = /<\/?(?:b|i|em|strong|u|small|span|p|div|br|sub|sup|code|ul|ol|li|table|thead|tbody|tr|td|th|a|svg|math)\b[^<>]*>/gi;
+const propre = (s) => String(s ?? "").replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, "$1").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/<sub>(.*?)<\/sub>/g, "_$1").replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<br\s*\/?>/g, " ").replace(BALISE, "").replace(/&nbsp;|[\u00a0\u202f]/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
 /* ------------------------------------------------------------------------------------------- préparation */
 const { hasard, CATALOGUE, proche, normaliser } = await chargerExercices();
 const image = (fichier) => ({ type: "image", source: { type: "base64", media_type: "image/png", data: fs.readFileSync(fichier).toString("base64") } });
@@ -212,6 +218,7 @@ async function preparer(nom) {
   const demandes = [];
   const nonCouvert = [];
   const sansCapture = [];
+  const paris = [];
   const { BEATS, STEPS } = await chargerEtapes(nom);
   const cap = await captures(nom);
   const parCle = new Map(cap.index.etapes.map((e) => [e.cle, e]));
@@ -222,7 +229,7 @@ async function preparer(nom) {
       const P = st.verifie || st.pari;
       if (!P) return;
       const ref = `étape ${i + 1} (${st.cle})`;
-      if (!questionDe(st)) return void nonCouvert.push(`${ref} : pari ou question sans option marquée juste dans le moteur (la scène répond) : pas de clé à comparer`);
+      if (!questionDe(st)) return void paris.push(ref);
       const e = parCle.get(st.cle);
       const fichier = e && Array.isArray(e.options) && e.options.filter((o) => o.juste).length === 1 && e.options.length <= LETTRES.length ? (e.fichiers || []).find((f) => f.endsWith("-avant.png")) : null;
       // Sans capture (pilotes-captures bloqué ou planté avant cette étape) : la question est posée quand même, sur le
@@ -242,20 +249,21 @@ async function preparer(nom) {
     });
   }
 
+  if (paris.length) nonCouvert.push(`${paris.length} pari(s) ou question(s) sans option marquée juste dans le moteur (la scène répond : pas de clé à comparer) : ${paris.join(", ")}`);
   if (sansCapture.length) nonCouvert.push(`${sansCapture.length} question(s) d'étape posée(s) SANS capture, sur le texte seul (${(cap.index.blocages || []).join(" ; ") || "étape non capturée"}) : ${sansCapture.join(", ")}`);
   const figures = [];
   (TIRAGES > 0 ? CATALOGUE[nom] || [] : []).forEach((ex, n) => {
     for (let g = 1; g <= TIRAGES; g++) {
       let t;
       try { t = ex.gen(hasard(g)); } catch (err) { nonCouvert.push(`exercice ${n + 1} (${ex.id}), graine ${g} : le gabarit plante (${err.message})`); continue; }
-      const enonce = brut(t.enonce);
+      const enonce = propre(t.enonce);
       const png = t.figure ? path.join(DOSSIER, nom, "figures", `${ex.id}-${g}.png`) : null;
       if (png) figures.push({ png, html: String(t.figure) });
       const questions = t.questions.map((q, k) => {
-        const b = { id: `X-${ex.id}-${g}-${k + 1}`, ref: `exercice ${n + 1} (${ex.id}), graine ${g}, question ${k + 1}`, type: q.type, question: brut(q.q), enonce, figure: !!t.figure };
-        if (q.type === "qcm") { const options = q.options.map((o, j) => ({ lettre: LETTRES[j], t: brut(o.t) })); return { ...b, options, lettre: LETTRES[q.options.findIndex((o) => o.ok)] }; }
+        const b = { id: `X-${ex.id}-${g}-${k + 1}`, ref: `exercice ${n + 1} (${ex.id}), graine ${g}, question ${k + 1}`, type: q.type, question: propre(q.q), enonce, figure: !!t.figure };
+        if (q.type === "qcm") { const options = q.options.map((o, j) => ({ lettre: LETTRES[j], t: propre(o.t) })); return { ...b, options, lettre: LETTRES[q.options.findIndex((o) => o.ok)] }; }
         if (q.type === "nombre") return { ...b, valeur: q.reponse, tol: q.tol, unite: q.unite || "" };
-        return { ...b, reponse: q.reponse, variantes: q.variantes || [], aide: q.aide ? brut(q.aide) : "" };
+        return { ...b, reponse: q.reponse, variantes: q.variantes || [], aide: q.aide ? propre(q.aide) : "" };
       });
       const texteQ = questions.map((q, k) => {
         if (q.type === "qcm") return `Question ${k + 1} (QCM) : ${q.question}\n${q.options.map((o) => `${o.lettre}. ${o.t}`).join("\n")}`;
@@ -413,6 +421,12 @@ async function finir({ nom, demandes, nonCouvert, fiche }) {
 
 /* --------------------------------------------------------------------------------------------- le rapport */
 function rapport(fichier) {
+  // un bilan écrit avant le regroupement porte une ligne par pari : on les rassemble ici
+  const regrouper = (liste) => {
+    const paris = liste.filter((x) => /^étape \d+ \([^)]*\) : pari ou question sans option/.test(x)).map((x) => x.split(" : ")[0]);
+    const reste = liste.filter((x) => !/^étape \d+ \([^)]*\) : pari ou question sans option/.test(x));
+    return [...(paris.length ? [`${paris.length} pari(s) ou question(s) sans option marquée juste dans le moteur (la scène répond : pas de clé à comparer) : ${paris.join(", ")}`] : []), ...reste];
+  };
   const bilans = CONNUS.map((n) => lire(path.join(DOSSIER, n, "bilan.json"), null)).filter(Boolean);
   const sans = CONNUS.filter((n) => !bilans.some((b) => b.lecon === n));
   const reg = depenses();
@@ -473,7 +487,7 @@ function rapport(fichier) {
         ...(reste.length ? reste.flatMap(bloc) : []),
         ...(b.sansReponse.length ? ["Sans réponse :", "", ...b.sansReponse.map((s) => `- ${s.ref} : ${s.raison}`), ""] : []),
         ...(b.ambiguesAccord.length ? ["D'accord avec notre clé, mais jugées ambiguës par le solveur :", "", ...b.ambiguesAccord.map((s) => `- ${s.ref} : ${s.raison || "(sans raison)"}`), ""] : []),
-        ...(b.nonCouvert.length ? ["Non couvert :", "", ...b.nonCouvert.map((s) => `- ${s}`), ""] : []),
+        ...(b.nonCouvert.length ? ["Non couvert :", "", ...regrouper(b.nonCouvert).map((s) => `- ${s}`), ""] : []),
       ];
     }),
     "## Le coût, lot par lot",
