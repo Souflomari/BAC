@@ -7,11 +7,10 @@
 
 > **Lot courant** (c'est cette ligne que tu suis quand on ne te dit pas quel genre traiter ; Claude la
 > change et la pousse, tu la relis à chaque lancement) : **1° le lot 6, genre `lecon-complete`, dans cet ordre de
-> lignes : 3 (évolution spontanée), puis 9 (cinétique). Pour ces deux lignes le plan existe déjà, critiqué et
-> révisé, avec ses décisions tranchées au §10 : tu n'écris pas de plan, tu écris la leçon. Les lignes 8 (limites)
-> et 4 (complexes 2) sont écrites par Claude depuis le 7 décembre au soir : ne les commence pas. La ligne 2 (lois
-> de Newton) attend que le propriétaire confirme sa scène nouvelle : ne la commence pas. Les autres lignes du lot 6
-> viennent après. 2° le lot 8, genre `relire` (une mesure). 3° le lot 7,
+> lignes : 3 (évolution spontanée), 9 (cinétique), 8 (limites), 4 (complexes 2). Pour ces quatre lignes le plan
+> existe déjà, critiqué et révisé, avec ses décisions tranchées au §10 : tu n'écris pas de plan, tu écris la
+> leçon. La ligne 2 (lois de Newton) attend que le propriétaire confirme sa scène nouvelle : ne la commence pas.
+> Les autres lignes du lot 6 viennent après ces quatre. 2° le lot 8, genre `relire` (une mesure). 3° le lot 7,
 > genre `verifier-cles`.** Tu passes au suivant quand le précédent n'a plus de ligne « à faire ».
 > (Ordre changé le 2026-12-07.)
 >
@@ -56,11 +55,11 @@ leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour ver
 | 1 | `pc/ondes-em-modulation` (ondes électromagnétiques, modulation d'amplitude) | `modulation` | physique E5 | PC, SM | à faire | | |
 | 2 | `pc/lois-de-newton` | `lois-de-newton` | physique M1 | PC, SM, SVT | à faire : **plan déjà écrit et critiqué** (`docs/refonte/specs/lois-de-newton.md`), ne le refais pas ; il demande une scène nouvelle (`mobile`), à confirmer par le propriétaire avant d'écrire | | |
 | 3 | `pc/evolution-spontanee` | `evolution-spontanee` | chimie C7 | PC, SM, SVT | à faire : **plan déjà écrit et critiqué** (`docs/refonte/specs/evolution-spontanee.md`), ne le refais pas : écris la leçon à partir de lui | | |
-| 4 | `maths/nombres-complexes-2` (forme trigonométrique, transformations) | `complexes-2` | maths B2 | PC, SVT, SM | prise par Claude le 2026-12-07 (branche `lecon/complexes-2`) : ne la commence pas | | |
+| 4 | `maths/nombres-complexes-2` (forme trigonométrique, transformations) | `complexes-2` | maths B2 | PC, SVT, SM | à faire : **plan déjà écrit et critiqué** (`docs/refonte/specs/nombres-complexes-2.md`), ne le refais pas : écris la leçon à partir de lui | | |
 | 5 | `maths/equations-differentielles` | `equations-differentielles` | maths A8 | SM, puis PC et SVT | à faire | | |
 | 6 | RLC série en régime forcé (aucun dossier de contenu : partir de la fiche et du cadre `pc-sm`) | `rlc-force` | physique E4 | SM | à faire | | |
 | 7 | `maths/derivabilite-etude-fonctions` (dérivation et étude de fonctions) | `derivation` | maths A3, A4 | toutes | à faire | | |
-| 8 | `maths/limites-continuite` (limites, continuité en un point) | `limites` | maths A2 | toutes | prise par Claude le 2026-12-07 (branche `lecon/limites`) : ne la commence pas | | |
+| 8 | `maths/limites-continuite` (limites, continuité en un point) | `limites` | maths A2 | toutes | à faire : **plan déjà écrit et critiqué** (`docs/refonte/specs/limites-continuite.md`), ne le refais pas : écris la leçon à partir de lui | | |
 | 9 | `pc/transformations-lentes-rapides` et `pc/suivi-temporel-vitesse` (cinétique) | `cinetique` | chimie C1, C2 | toutes | à faire : **plan déjà écrit et critiqué** (`docs/refonte/specs/cinetique.md`), ne le refais pas : écris la leçon à partir de lui | | |
 | 10 | `pc/ondes-mecaniques-progressives` | `ondes-progressives` | physique O1 | toutes | à faire | | |
 | 11 | `maths/limites-continuite`, seconde leçon : continuité sur un intervalle, théorème des valeurs intermédiaires, unicité ; dichotomie en SM (squelette au §1.5 du plan des limites) | `tvi` | maths A2 | toutes | à faire (plan à écrire) | | |
