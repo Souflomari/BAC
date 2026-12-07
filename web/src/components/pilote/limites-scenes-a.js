@@ -11,7 +11,7 @@
  * paraissent et disparaissent en fondu selon la place qu'elles ont). Aucune couleur écrite en dur : les
  * classes de pilote.css seulement. Tous les nombres viennent de limites-outils.js.
  */
-import { fr, ent, FN, FIG, CUVE, SEL, C, s1d, S1, P3, TROU, LECT, lecC, ECART, T_ECART, T_PARI, NICE, sig3, fmt, TN } from "./limites-outils";
+import { fr, ent, FN, FIG, CUVE, SEL, C, s1d, S1, P3, TROU, ZZ, CONJ, Q0, BAC_LIM, QUOT, COMP, LECT, lecC, ECART, T_ECART, T_PARI, NICE, sig3, fmt, TN } from "./limites-outils";
 
 export function scenesA(ctx, O) {
 const { E, clamp, show, scene, defs } = ctx;
@@ -59,10 +59,10 @@ function graduations(lo, hi) {
   return [...out.values()];
 }
 /** « 5·10^{5} » à partir de 100 000, sinon le nombre à la française */
-function etiq(v, s) {
+function etiq(v, s, puis) {
   if (v === 0) return "0";
   const av = Math.abs(v);
-  if (av >= 1e5) {
+  if (puis && av >= 1e5) {
     const e = Math.floor(Math.log10(av) + 1e-9), m = av / 10 ** e, ms = Math.abs(m - Math.round(m)) < 1e-9 ? String(Math.round(m)) : fr(m, 1);
     return (v < 0 ? "−" : "") + (ms === "1" ? `10^{${e}}` : `${ms}·10^{${e}}`);
   }
@@ -91,19 +91,19 @@ const LIST = {
   dom: { titre: "Le terme qui l’emporte", sous: "f(*x*) = −2*x*^{3} − 4*x*^{2} + 1, en −∞", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.dom)], lec: null },
   quot: { titre: "Un quotient d’infinis", sous: "f(*x*) = (12*x*^{2} − *x*) / (4*x*^{2} + 5), en +∞", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.quot)], lec: null, asy: { h: 3, tag: "", long: "asymptote horizontale *y* = 3" } },
+    courbes: [COURBE(FN.quot)], lec: null, asy: { h: QUOT.lim, tag: "", long: `asymptote horizontale *y* = ${ent(QUOT.lim)}` } },
   trou: { titre: "f(2) n’existe pas", sous: "f(*x*) = (*x*^{2} + *x* − 6) / (*x* − 2)", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.trou)], lec: (x) => `f(${fr(x, 2)}) = ${fr(FN.trou(x), 2)}`, lecPos: "tl",
+    courbes: [COURBE(FN.trou)], lec: (x) => `f(${fr(x, 2)}) = ${fr(FN.trou(x), 2)}`, lecPos: "tr",
     hole: { x: TROU.a, y: TROU.lim, lab: "f(2) n’existe pas : un trou" }, eq: "f(*x*) = *x* + 3 pour *x* ≠ 2", eqPos: "br" },
   zz: { titre: "Un autre 0/0", sous: "g(*x*) = (*x*^{2} − 5*x* + 6) / (*x*^{2} − 4)", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.zz, { poles: [-2, 2] })], lec: null, hole: { x: 2, y: -0.25, lab: "" } },
+    courbes: [COURBE(FN.zz, { poles: [-ZZ.a] })], lec: null, hole: { x: ZZ.a, y: ZZ.lim, lab: "" } },
   conj: { titre: "Une racine carrée", sous: "k(*x*) = (√*x* − 2) / (*x* − 4)", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.conj, { dom: [0, Infinity] })], lec: null, hole: { x: 4, y: 0.25, lab: "" } },
+    courbes: [COURBE(FN.conj, { dom: [0, Infinity] })], lec: null, hole: { x: CONJ.a, y: CONJ.lim, lab: "" } },
   enc: { titre: "Coincée", sous: "f est inconnue", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.encBas, { vis: "bd", w: 2.5, dash: "9 7", dom: [1, Infinity] }), COURBE(FN.encHaut, { vis: "bd", w: 2.5, dash: "9 7", dom: [1, Infinity] }), COURBE(FN.enc, { cls: "k-a", dom: [1, Infinity] })],
     bande: [FN.encBas, FN.encHaut], lec: null },
   comp: { titre: "Une limite dans une limite", sous: "f(*x*) = √((9*x* + 1) / (*x* + 2)), en +∞", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.comp, { dom: [0, Infinity] })], lec: null, asy: { h: 3, tag: "", long: "asymptote horizontale *y* = 3" } },
+    courbes: [COURBE(FN.comp, { dom: [0, Infinity] })], lec: null, asy: { h: COMP.lim, tag: "", long: `asymptote horizontale *y* = ${ent(COMP.lim)}` } },
   p3: { titre: "Une fonction définie en 3", sous: "p(*x*) = (*x*^{2} − 2*x* − 3) / (*x* − 3) si *x* ≠ 3", sous2: "p(3) = 1", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.p3)], lec: null, hole: { x: P3.a, y: P3.lim, ll: `limite : ${ent(P3.lim)}` },
     pt: { x: P3.a, y: P3.val, vis: "pt", lab: "", ll: `valeur : ${ent(P3.val)}` } },
@@ -111,9 +111,9 @@ const LIST = {
     courbes: [COURBE(FN.s1g, { dom: [-Infinity, S1.x0] }), COURBE((x, p) => s1d(x, p.a), { dom: [S1.x0, Infinity], vis: "rp", cls: "k-a" })],
     lec: null, hole: { x: S1.x0, y: S1.lim, lab: "", base: 1 }, pt: { x: S1.x0, y: (p) => s1d(S1.x0, p.a), vis: "rp", lab: "" } },
   q0: { titre: "Continue à droite", sous: "q(*x*) = (*x*^{2} + 3*x*) / (2*x*) si *x* > 0", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.q0, { dom: [0, Infinity] })], lec: null, pt: { x: 0, y: 1.5, vis: "pt", lab: "" } },
+    courbes: [COURBE(FN.q0, { dom: [0, Infinity] })], lec: null, pt: { x: Q0.a, y: Q0.lim, vis: "pt", lab: "" } },
   bac21c: { titre: "Bac 2021, session normale", sous: "Exercice 1, question 1-c", xl: "*x*", yl: "*y*",
-    courbes: [COURBE(FN.bac21c)], lec: null, hole: { x: 0, y: -1, lab: "" } },
+    courbes: [COURBE(FN.bac21c)], lec: null, hole: { x: 0, y: BAC_LIM, lab: "" } },
   bac21h: { titre: "Bac 2021, session normale", sous: "Problème, question 8-a", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.bac21g, { dom: [-Infinity, 0] }), COURBE(FN.bac21d, { dom: [0, Infinity] })],
     lec: null, pt: { x: 0, y: 0, vis: "pt", lab: "h(0) = 0" } },
@@ -122,7 +122,7 @@ const LIST = {
 Object.keys(LIST).forEach((k) => { if (!FIG[k]) throw new Error("lim : pas de fenêtre pour " + k); });
 
 /** l'encart de `trois` : √(x² + 4x) − x, gradué de 0 à 3, avec la droite y = 2 */
-const EB = { x0: 220, x1: 540, y0: 164, y1: 266, xmax: 1000, ymax: 3 };
+const EB = { x0: 290, x1: 590, y0: 164, y1: 266, xmax: 1000, ymax: 3 };
 
 scene("lim", {
   p: { f: "cuve", dz: 45, yz: 60, cb: 0, bd: 0, rp: 0, multi: 0, a: 0, gry: 1, np: 0, x1: 1, x2: 3, x3: 5, lect: 0, cur: 0, tt: 10, trou: 0, pt: 0, asy: 0, asyL: 0, ecart: 0, eq: 0, ll: 0 },
@@ -174,8 +174,8 @@ scene("lim", {
     this.enC = E("path", { d, class: "k-ink nofill", "stroke-width": 3 }, this.en);
     E("line", { x1: EB.x0, x2: EB.x1, y1: ey(2), y2: ey(2), class: "k-ink", "stroke-dasharray": "9 7", "stroke-width": 2 }, this.en);
     fx(this.en, EB.x1 - 6, ey(2) - 10, "*y* = 2", "t-lab s-dim", "end");
-    fx(this.en, EB.x0, EB.y0 - 12, "√(*x*^{2} + 4*x*) − *x* : +∞ − ∞", "t-lab2 s-ink lim-halo");
-    this.enL = LECT.fi3.map((s, i) => fx(this.en, EB.x1 - 10, EB.y1 - 46 + i * 26, s, "t-lab s-ink", "end"));
+    fx(this.en, EB.x0, EB.y0 - 12, "*u*(*x*) = √(*x*^{2} + 4*x*) − *x*  (+∞ − ∞)", "t-lab2 s-ink lim-halo");
+    this.enL = LECT.fi3.map((s, i) => fx(this.en, EB.x1 - 10, EB.y1 - 34 + i * 24, s, "t-lab s-ink", "end"));
   },
   /** le chemin de la courbe c dans la fenêtre W : une ligne par morceau, jamais à travers un pôle */
   chemin(c, W, X, Y, p) {
@@ -209,17 +209,17 @@ scene("lim", {
       let e = pool.get(v);
       if (!e) {
         e = vert
-          ? { l: E("line", { y1: 0, y2: 0, class: "k-dim" }, this.gr), t: fx(this.gr, 0, 0, etiq(v, s), "t-tick s-dim", "end") }
-          : { l: E("line", { y1: PL.y1, y2: PL.y1 + 6, class: "k-dim" }, this.gr), t: fx(this.gr, 0, 0, etiq(v, s), "t-tick s-dim", "middle") };
+          ? { l: E("line", { y1: 0, y2: 0, class: "k-dim" }, this.gr), t: fx(this.gr, 0, 0, etiq(v, s, this._puis), "t-tick s-dim", "end") }
+          : { l: E("line", { y1: PL.y1, y2: PL.y1 + 6, class: "k-dim" }, this.gr), t: fx(this.gr, 0, 0, etiq(v, s, this._puis), "t-tick s-dim", "middle") };
         e.s = s; pool.set(v, e);
       }
       if (vert) { const yy = fi(Y(v)); e.l.setAttribute("x1", PL.x0 - 6); e.l.setAttribute("x2", PL.x0); e.l.setAttribute("y1", yy); e.l.setAttribute("y2", yy); e.t.setAttribute("x", PL.x0 - 12); e.t.setAttribute("y", fi(Y(v) + 5)); }
       else { const xx = fi(X(v)); e.l.setAttribute("x1", xx); e.l.setAttribute("x2", xx); e.t.setAttribute("x", xx); e.t.setAttribute("y", PL.y1 + 28); }
-      if (Math.abs(e.s - s) > 1e-12) { e.s = s; setFx(e.t, etiq(v, s)); }
+      if (Math.abs(e.s - s) > 1e-12 || e.p !== this._puis) { e.s = s; e.p = this._puis; setFx(e.t, etiq(v, s, this._puis)); }
       show(e.l, a); show(e.t, a);
     };
     [[this.gx, graduations(W.x0, W.x1), false, 1], [this.gy, graduations(W.y0, W.y1), true, p.gry]].forEach(([pool, list, vert, vis]) => {
-      const vus = new Set();
+      const vus = new Set(); this._puis = (vert ? Math.max(Math.abs(W.y0), Math.abs(W.y1)) : Math.max(Math.abs(W.x0), Math.abs(W.x1))) >= 3e5;
       list.forEach(({ v, a, s }) => { vus.add(v); tick(pool, v, a * vis, s, vert); });
       pool.forEach((e, k) => { if (!vus.has(k)) { show(e.l, 0); show(e.t, 0); } });
       if (pool.size > 90) pool.forEach((e, k) => { if (!vus.has(k)) { e.l.remove(); e.t.remove(); pool.delete(k); } });

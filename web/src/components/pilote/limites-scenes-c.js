@@ -32,11 +32,11 @@ scene("end", {
   build(g) {
     fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
     const I = [["Une limite dit où va *f*(*x*).", "Elle peut être une valeur prise, ou non."],
-      ["Quatre formes indéterminées.", "« +∞ − ∞ », « 0 × ∞ », « ∞/∞ », « 0/0 » : partout ailleurs, les règles décident."],
+      ["Quatre formes indéterminées ; ailleurs, les règles décident.", "« +∞ − ∞ », « 0 × ∞ », « ∞/∞ », « 0/0 »."],
       ["À l’infini, le terme de plus haut degré l’emporte.", "Pour un polynôme, et pour un quotient de polynômes."],
       ["En *a*, avec des polynômes, « 0/0 » cache un facteur (*x* − *a*).", "Avec une racine, le conjugué le fait paraître."],
-      ["Non nul sur 0 : un infini, avec un signe.", "La droite *x* = *a* est une asymptote verticale."],
-      ["Continue en *a* : lim_{*x*→*a*} *f*(*x*) = *f*(*a*).", "La limite existe des deux côtés et vaut *f*(*a*)."]];
+      ["Non nul sur 0⁺ ou 0⁻ : un infini, avec un signe.", "La droite *x* = *a* est une asymptote verticale."],
+      ["Continue en *a* : *f*(*x*) tend vers *f*(*a*) quand *x* tend vers *a*.", "La limite existe des deux côtés et vaut *f*(*a*)."]];
     this.items = I.map((l, i) => { const gg = E("g", {}, g), y = 170 + i * 84; E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y, l[0], "t-lab2 s-ink"); fx(gg, 140, y + 30, l[1], "t-lab s-dim"); return gg; });
   },
   render() { this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },

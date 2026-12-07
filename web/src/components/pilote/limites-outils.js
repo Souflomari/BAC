@@ -123,7 +123,7 @@ export const FIG = {
   inv2: { dz0: 0, fen: (p) => ({ x0: lerp(-2, 1.5, p.dz), x1: lerp(6, 2.5, p.dz), y0: lerp(-12, -YZOOM_INV, p.dz), y1: lerp(12, YZOOM_INV, p.dz) }) },
   fi1: { dz0: 3, fen: (p) => { const m = FN.fi1(p.dz); return { x0: 0, x1: p.dz, y0: -0.06 * m, y1: 1.1 * m }; } },
   fi12: { dz0: 1000, fen: (p) => { const m = FN.fi1(p.dz); return { x0: 0, x1: p.dz, y0: -1.1 * m, y1: 1.1 * m }; } },
-  dom: { dz0: 0, fen: () => ({ x0: -4, x1: 1, y0: -10, y1: 1.1 * FN.dom(-4) }) },
+  dom: { dz0: 0, fen: (p) => ({ x0: lerp(-40, -4, p.dz), x1: lerp(40, 1, p.dz), y0: lerp(-40, -10, p.dz), y1: lerp(40, 1.1 * FN.dom(-4), p.dz) }) },
   quot: { dz0: 0, fen: (p) => ({ x0: -2, x1: 40, y0: lerp(-5, -0.4, p.dz), y1: lerp(8, 3.8, p.dz) }) },
   trou: { dz0: 0, fen: () => ({ x0: -1, x1: 5, y0: 0, y1: 8 }) },
   zz: { dz0: 0, fen: (p) => ({ x0: -1, x1: 5, y0: lerp(-6, 1.1 * FN.zz(-1), p.dz), y1: lerp(4, 1.5, p.dz) }) },
@@ -144,7 +144,7 @@ export const YZ0 = (f) => (FIG[f].yz0 != null ? FIG[f].yz0 : 0);
 export const LECT = {
   inv2: INV_D.map((x) => `f(${fr(x, 2)}) = ${ent(FN.inv2(x))}`),
   fi1: [100, 1000].map((x) => `f(${ent(x)}) = ${ent(FN.fi1(x))}`),
-  fi3: [[100, 2], [1000, 3]].map(([x, d]) => `k(${ent(x)}) = ${fr(FN.fi3(x), d)}`),
+  fi3: [[100, 2], [1000, 3]].map(([x, d]) => `u(${ent(x)}) = ${fr(FN.fi3(x), d)}`),
   trou: TROU_D.map((x) => `f(${fr(x, 2)}) = ${fr(FN.trou(x), 2)}`),
 };
 
@@ -192,7 +192,7 @@ COMP.lim = Math.sqrt(COMP.t);
 export const Q0 = { a: 0, lim: limEn(FN.q0, 1e-6) , fautes: [0, 3] };
 
 /* ---------- 6. le bilan ---------- */
-export const Q2 = { lim: 4 };                                    // (x² + 2x − 3)/(x − 1) = x + 3 → 4, f(1) = 0
+export const Q2 = { lim: limEn((x) => (x * x + 2 * x - 3) / (x - 1), 1) };   // (x² + 2x − 3)/(x − 1) = x + 3 → 4, f(1) = 0
 /** la décomposition du bilan : x³ − 4x² = x³(1 − 4/x) */
 /* ---------- 7. des paliers de repères, pour les tracés ---------- */
 export const NICE = [1, 2, 5];
