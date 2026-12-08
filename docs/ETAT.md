@@ -255,9 +255,11 @@ critique.
   complexes, deuxième partie** (`/pilote/complexes-2`, 38 étapes, sept exercices, rapport 36) : tous les
   contrôles passent sur les deux (parcours à 390 px et en sombre, fuites, fuites à l'écran, règles, exercices,
   catalogue) ; les 71 écrans d’étape et les corrections d'exercices ont été regardés à 390 px par la séance
-  principale, les calculs vus refaits. Limites se lit bien. Complexes 2 est juste, mais sa scène du plan a des
-  étiquettes qui se chevauchent au téléphone et son écran de bilan une ligne coupée : un correcteur y
-  travaillait encore à 4 h UTC (voir « Reste »). La chaîne `lecon` contient déjà les trois lecteurs (écran,
+  principale, les calculs vus refaits. Limites se lit bien. Complexes 2 était juste, mais sa scène du plan avait
+  des étiquettes qui se chevauchaient au téléphone et son écran de bilan une ligne coupée : neuf défauts
+  d'affichage relevés, corrigés par un correcteur, puis revus sur de nouvelles captures (il reste de petites
+  collisions sans gravité : « π − θ » à l'étape « Miroir et demi-tour », une graduation près de « M′ » aux
+  étapes 11 et 12). La chaîne `lecon` contient déjà les trois lecteurs (écran,
   science, exercices) : la chaîne `relectures` n'a pas été relancée par-dessus.
   **Le solveur indépendant** ([`web/scripts/solveur-api.mjs`](../web/scripts/solveur-api.mjs),
   [rapport 34](revue-externe/rapports/34-solveur-independant.md)) : un modèle qui ne connaît pas nos clés a
@@ -269,8 +271,13 @@ critique.
   été reprises par un correcteur dans huit leçons (forme attendue d'une fraction ou d'un taux, orientation dite
   en mots quand il n'y a pas de figure, décharge de `rc-regimes`, tension de la bobine entière dans
   `rl-rupture`) ; deux de ses reprises ont été corrigées à la relecture du diff (la convention récepteur dite à
-  l'envers ; le mot « restante » du sujet 2024 retiré à tort). Dépense réelle sur le crédit de l'API : 7,96 $,
-  plus un passage de six tirages de plus par gabarit lancé à 4 h UTC (plafond au pire cas : 62 $).
+  l'envers ; le mot « restante » du sujet 2024 retiré à tort). **Six tirages de plus par gabarit**
+  (graines 5 à 10, 3 110 questions d'exercice sur les dix-huit leçons) : cinq désaccords, dont deux vrais
+  défauts que quatre tirages n'avaient pas montrés, corrigés : (c) transmission, gabarit `notation` : l'énoncé
+  ne disait pas le phénotype de F₁, donc pas quels allèles dominent ; (d) dipôle RC, `rc-mesure` : la tolérance
+  refusait une lecture juste à 0,1 division près. Les trois autres sans changement (une figure de méiose lue
+  sans les styles de la page ; « Arg-Ala-stop », qui est le piège voulu). Dépense réelle de la nuit sur le
+  crédit de l'API : 14,29 $ (7,38 + 0,58 + 6,33), sur les 100 $ qui expirent le 9 décembre.
   **Trouvé en regardant, et corrigé pour les dix-huit leçons** : (a) une formule de correction plus large que son
   bloc voyait sa fin cachée à 390 px sans qu'aucun contrôle le dise (75 cas sur trois tirages par exercice, dix
   leçons). La page des exercices réduit maintenant la formule pour qu'elle tienne, et la plie aux signes de
@@ -285,8 +292,7 @@ critique.
   ces leçons ont été posées au solveur sans capture ; les deux leçons de la nuit n'ont été lues par aucun humain.
   **L'usage** : la limite hebdomadaire est restée en alerte toute la nuit (remise à zéro le 12 décembre à
   20 h UTC) ; deux agents correcteurs seulement ont été lancés par la séance principale.
-- **Reste, dans l'ordre** : fusionner la correction de complexes 2 quand le correcteur rend (lire son diff,
-  regarder ses captures) ; lire le résultat du passage du solveur à six tirages de plus ; premier lancement de
+- **Reste, dans l'ordre** : premier lancement de
   Neon sur les lignes 3 et 9 de la file (évolution spontanée, cinétique), depuis le dossier du dépôt ; les lois
   de Newton après la décision 7 ; corriger `pilotes-captures` pour les trois leçons et reposer leurs questions
   d'étape au solveur ; lecture citée des PDF officiels par l'API sur le crédit de janvier ; plans de `tvi`, de
