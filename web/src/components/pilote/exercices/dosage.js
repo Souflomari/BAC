@@ -758,7 +758,7 @@ export const EXERCICES = [
       if (s === 1) {
         // 2024 N
         return {
-          enonce: `<p><b>Bac PC 2024 (NS 28F)</b> : un comprimé de vitamine C ($M = ${S24.M}\\ \\text{g·mol}^{-1}$) est dissous dans $V_{SA} = ${frTex(S24.VSA, 1)}\\ \\text{mL}$. On dose $V_A = ${frTex(S24.VA, 1)}\\ \\text{mL}$ par la soude ($C_B = ${sci(S24.CB, 3)}\\ \\text{mol·L}^{-1}$). Le pic de la dérivée est à $V_{BE} = ${frTex(S24.VBE, 1)}\\ \\text{mL}$.</p>`,
+          enonce: `<p><b>Bac PC 2024 (NS 28F)</b> : un comprimé de vitamine C ($M = ${S24.M}\\ \\text{g·mol}^{-1}$), laissé à l’air libre, est écrasé puis dissous dans $V_{SA} = ${frTex(S24.VSA, 1)}\\ \\text{mL}$. On dose $V_A = ${frTex(S24.VA, 1)}\\ \\text{mL}$ par la soude ($C_B = ${sci(S24.CB, 3)}\\ \\text{mol·L}^{-1}$). Le pic de la dérivée est à $V_{BE} = ${frTex(S24.VBE, 1)}\\ \\text{mL}$.</p>`,
           questions: [
             {
               type: "nombre", q: "Calcule $C_A$, en mol·L⁻¹.", reponse: S24.CA, tol, unite: "mol·L⁻¹",
@@ -769,7 +769,7 @@ export const EXERCICES = [
               ]),
             },
             {
-              type: "nombre", q: "Déduis la masse $m$ de vitamine C contenue dans le comprimé (donc dans les $V_{SA}$ de solution), en g.", reponse: S24.mRest, tol, unite: "g",
+              type: "nombre", q: "Déduis la masse $m$ de vitamine C restante dans le comprimé (donc dans les $V_{SA}$ de solution), en g.", reponse: S24.mRest, tol, unite: "g",
               indice: "$m = C_A V_{SA} M$, avec $V_{SA}$ en litres.",
               pieges: pieges(S24.mRest, tol, [
                 { v: S24.fauxPrise, fb: "Tu as utilisé la prise d’essai $V_A$ au lieu du volume total $V_{SA}$.", erreur: "prise d’essai confondue avec le volume total" },
