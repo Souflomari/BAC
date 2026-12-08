@@ -343,7 +343,7 @@ pour que la réponse à la question ouverte arrive quand le critère vient d'êt
 | Clé | Avant | Après | Options |
 |---|---|---|---|
 | 17 `rappel` · V (pause, A8) · `echelle` | texte : « mi-parcours : une pause, puis un rappel ». Axe, marque « K = 0,25 », **curseur caché** (`qv:0`), **domaines cachés** (`dom:0`), barres cachées. Énoncé : un mélange de la réaction de l'énigme a Q_r,i = 5,0 (valeur jamais vue dans la leçon ; `mel:'P'` : 5,0 mmol d'éthanoate, 1,0 mmol des trois autres). L'étape demande un fait des parties 2 et 3, pas une lecture. | curseur à 5,0, glisse jusqu'à K ; `dom:1` | « Au cours du temps, Q_r… » ✓ « diminue jusqu'à 0,25 » · ✗ « augmente au-delà de 5,0 » (es.critere-inverse) · ✗ « diminue jusqu'à 1,0 » (es.seuil-un) |
-| 18 `volumes` · Q (`2.3.1.1`) · `bac` mode `vol` | « Préparer un mélange » / « quatre flacons à 1,0 × 10⁻² mol·L⁻¹ » ; quatre lignes : 20 mL d'acide éthanoïque, 20 mL de benzoate de sodium, 5,0 mL d'éthanoate de sodium, 4,0 mL d'acide benzoïque. Aucun Q_r, aucune quantité calculée. Indice du second essai : « Chaque espèce est maintenant dans 49 mL : sa concentration n'est plus celle du flacon. Calcule d'abord n = C·V. » | `apres` : n = C·V ligne par ligne (0,20 ; 0,20 ; 0,050 ; 0,040 mmol) ; « le volume total, 49 mL, se simplifie : deux concentrations en haut, deux en bas » ; « 5,0 × 10⁻² < K : sens direct (1) » | « Q_r,i = ? » ✓ 5,0 × 10⁻² · ✗ 1,0 (+6) · ✗ 20 (es.qr-inverse) |
+| 18 `volumes` · Q (`2.3.1.1`) · `bac` mode `vol` | « Préparer un mélange » / « quatre flacons à 1,0 × 10⁻² mol·L⁻¹ » ; l'équation de la réaction, puis quatre lignes : 25 mL de solution d'acide éthanoïque, 20 mL de solution de benzoate de sodium, 5,0 mL de solution d'éthanoate de sodium, 4,0 mL de solution d'acide benzoïque (la concentration n'est écrite qu'au sous-titre). Aucun Q_r, aucune quantité calculée. Indice du second essai : « Chaque espèce est maintenant dans 54 mL : sa concentration n'est plus celle du flacon. Calcule d'abord n = C·V. » | `apres` : n = C·V ligne par ligne (0,25 ; 0,20 ; 0,050 ; 0,040 mmol) ; « le volume total, 54 mL, se simplifie : deux concentrations en haut, deux en bas » ; « 4,0 × 10⁻² < K : sens direct (1) » | « Q_r,i = ? » ✓ 4,0 × 10⁻² · ✗ 1,0 (+6) · ✗ 25 (es.qr-inverse) |
 
 ### Partie 7 · Avec des métaux
 
@@ -620,8 +620,8 @@ C₆H₅COO⁻ 1,19, CH₃COO⁻ et C₆H₅COOH 0,81 ; contrôle 0,8094²/(2,19
 qui amènerait Q_r,i sur K (fb 3) : 1/n = 0,25119 ⇒ n = 3,98 mmol (« environ 4,0 mmol au total »).
 **`rappel`** (`mel:'P'`, CH₃COO⁻ 5,0, le reste 1,0) : Q_r,i = 5,0 > K (facteur 19,9) ; valeur jamais affichée avant
 (valeurs vues : 1,0 ; 0,44 ; 0,25 ; 0,10 ; 2,0 ; crans 0,050 à 2,0 ; 0,50 ; 0,125 ; 50). Sens 2 : l'acide benzoïque
-diminue, aucune limite de solubilité en jeu ; barres cachées. **`volumes`** : n = 0,20 ; 0,20 ; 0,050 ; 0,040 mmol ;
-Q = (0,050 × 0,040)/(0,20 × 0,20) = 0,050 ; leurres 1,0 (C égales) et 20 ; 0,050 < K (facteur 5,0).
+diminue, aucune limite de solubilité en jeu ; barres cachées. **`volumes`** : n = 0,25 ; 0,20 ; 0,050 ; 0,040 mmol ;
+Q = (0,050 × 0,040)/(0,25 × 0,20) = 0,040 ; leurres 1,0 (C égales) et 25 ; 0,040 < K (facteur 6,3).
 
 **Oxydoréduction** (`mel:'R'`, mélange construit, K = 10¹⁸ du sujet 2011 R) : Q_r,i = 1,0 × 10⁻²/1,0 × 10⁻³ = 10 ;
 log K − log Q = 17 décades. Pratiquement tout Ni²⁺ réagit : [Zn²⁺]_éq = 1,0 × 10⁻² + 1,0 × 10⁻³ = 1,1 × 10⁻² ;
@@ -774,7 +774,7 @@ D'après `rlc-libre.md` §12, `transformations-non-totales.md` §0 et `acides-ba
   des quantités fixes (+13) ; `rappel` à Q_r,i = 5,0, jamais vu ; barres Ni²⁺ cachées du `reveal` de `redox-sens`
   jusqu'à l'`apres` de `ni-final` (la critique ne visait que `ni-final`, mais la barre tombait déjà à
   `redox-sens`) ; `q1` à `q3` sans leurre « aucune », copies dites « imaginées », `q2` vise les exposants de 2017 ;
-  indice de `volumes` sur les 49 mL ; concentrations en notation normalisée.
+  indice de `volumes` sur les 54 mL ; concentrations en notation normalisée.
 - *Fidélité au cadre* : paires d'ids PC, SM | SVT pour tous les prérequis (§1.2, §1.4, `sav-test`, `sav-qr`,
   `qr-glisse`, gabarit 4, décision 7) ; §1.3 réécrit sur le transfert direct dans un mélange ; `redox-sens` sous-titré
   « mélange construit, avec le K du sujet 2011 R » ; `ni-final`, `egal-k` et `vitesse` déclarés comme prérequis

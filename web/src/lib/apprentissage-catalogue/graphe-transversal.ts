@@ -44,6 +44,7 @@ export const MATIERES: Record<string, Matiere> = {
   complexes: "maths",
   limites: "maths",
   "complexes-2": "maths",
+  "evolution-spontanee": "physique",
   "expression-genetique": "svt",
   meiose: "svt",
   transmission: "svt",
@@ -73,6 +74,9 @@ const AB_C4 = (r: number) => [`pc-pc 2.2.2.${r}`, `pc-sm 2.2.2.${r}`, `pc-svt 2.
 const AB_C5 = (r: number) => [`pc-pc 2.2.3.${r}`, `pc-sm 2.2.3.${r}`, `pc-svt 2.2.5.${r}`];
 const AB_DIST = ["pc-pc 2.2.3.9", "pc-sm 2.2.3.9"];
 const BIBLE_LN = "docs/bible/01-maths.md A6 (conceptions erronées)";
+const SRC_ES = "docs/refonte/specs/evolution-spontanee.md";
+const ES_QR = ["pc-pc 2.3.1.1", "pc-sm 2.3.1.1", "pc-svt 2.3.6.1"];
+const ES_CRIT = ["pc-pc 2.3.1.2", "pc-sm 2.3.1.2", "pc-svt 2.3.6.2"];
 
 export const CONCEPTIONS: Conception[] = [
   // ── logarithme (catalogue complet : apprentissage-catalogue/logarithme.ts) ──
@@ -496,6 +500,21 @@ export const CONCEPTIONS: Conception[] = [
   { id: "cx2.arg-reel-signe", lecon: "complexes-2", libelle: "l’argument d’un produit par un réel : un réel positif qui ajoute π, un réel négatif sans effet, ou l’argument changé de signe", capacites: CX2_ALG, exercices: [["complexes-2", "proprietes-argument", "réel positif qui ajoute π"], ["complexes-2", "proprietes-argument", "réel négatif sans effet"], ["complexes-2", "proprietes-argument", "argument changé de signe pour un produit par un réel"]], source: `${SRC_CX2} (I-r, gabarit 7)` },
   { id: "cx2.isocele-equilateral", lecon: "complexes-2", libelle: "un triangle isocèle d’angle au sommet π/3 pris pour non équilatéral, ou l’inverse", capacites: CX2_PB, exercices: [["complexes-2", "probleme-rotation", "triangle isocèle pris pour équilatéral"]], source: `${SRC_CX2} (gabarit 6)` },
   { id: "cx2.arg-image-oublie", lecon: "complexes-2", libelle: "l’argument de a oublié quand on compose avec une rotation : a′ = e^{iθ}a a pour argument α + θ", capacites: CX2_ARG, exercices: [["complexes-2", "probleme-rotation", "argument de a oublié"]], source: `${SRC_CX2} (gabarit 6)` },
+  // ── évolution spontanée (catalogue : apprentissage-catalogue/evolution-spontanee.ts) ──
+  { id: "es.seuil-un", lecon: "evolution-spontanee", libelle: "le seuil du critère pris égal à 1 : Q_r,i comparé à 1 au lieu de K", capacites: ES_CRIT, etapes: ["critere", "rappel"], exercices: [["evolution-spontanee", "es-sens", "le seuil pris égal à 1"]], source: `${SRC_ES} §6` },
+  { id: "es.critere-envers", lecon: "evolution-spontanee", libelle: "le critère lu à l’envers : Q_r,i < K lu comme sens inverse", capacites: ES_CRIT, etapes: ["rappel"], exercices: [["evolution-spontanee", "es-sens", "critère lu à l’envers"]], source: `${SRC_ES} §6` },
+  { id: "es.k-suit-melange", lecon: "evolution-spontanee", libelle: "la constante K supposée suivre le mélange quand on ajoute une espèce", capacites: ES_CRIT, etapes: ["qr-ou-k"], exercices: [["evolution-spontanee", "es-ajout", "$K$ censé suivre le mélange"]], source: `${SRC_ES} §6` },
+  { id: "es.ajout-impose", lecon: "evolution-spontanee", libelle: "l’espèce ajoutée supposée imposer le sens : un réactif ajouté serait consommé", capacites: ES_CRIT, exercices: [["evolution-spontanee", "es-ajout", "l’espèce ajoutée imposerait le sens"]], source: `${SRC_ES} §6` },
+  { id: "es.ajout-compense", lecon: "evolution-spontanee", libelle: "un ajout supposé « compenser » : le système n’évoluerait plus", capacites: ES_CRIT, etapes: ["retour-transfert"], exercices: [["evolution-spontanee", "es-ajout", "l’ajout « compense »"]], source: `${SRC_ES} §6` },
+  { id: "es.sens-ecriture", lecon: "evolution-spontanee", libelle: "le sens d’évolution supposé fixé par l’écriture ou par l’exemple précédent", capacites: ES_CRIT, etapes: ["retour-transfert"], exercices: [["evolution-spontanee", "es-echelle", "le sens fixé par l’écriture"]], source: `${SRC_ES} §6` },
+  { id: "es.spontane-rapide", lecon: "evolution-spontanee", libelle: "« spontané » ou K grand pris pour « rapide » : le critère ne dit rien de la durée", capacites: ES_CRIT, etapes: ["vitesse"], exercices: [["evolution-spontanee", "es-echelle", "« spontané » pris pour « rapide »"]], source: `${SRC_ES} §6` },
+  { id: "es.flacons-pour-melange", lecon: "evolution-spontanee", libelle: "les concentrations des flacons prises pour celles du mélange, sans passer par n = C·V", capacites: ES_QR, etapes: ["volumes"], exercices: [["evolution-spontanee", "es-melange", "concentrations des flacons prises pour celles du mélange"]], source: `${SRC_ES} §6` },
+  { id: "es.oxyde-reduit", lecon: "evolution-spontanee", libelle: "oxydé et réduit inversés : l’espèce qui cède des électrons dite réduite", capacites: [], etapes: ["redox-qui"], exercices: [["evolution-spontanee", "es-bac", "oxydé et réduit inversés"]], source: `${SRC_ES} §6` },
+  { id: "es.metal-reactif", lecon: "evolution-spontanee", libelle: "le métal « le plus réactif » supposé décider du sens sans calcul", capacites: ES_CRIT, etapes: ["bac"], exercices: [["evolution-spontanee", "es-bac", "le métal le plus réactif décide"]], source: `${SRC_ES} §6` },
+  { id: "es.egalite-equilibre", lecon: "evolution-spontanee", libelle: "deux concentrations égales prises pour un équilibre", capacites: ES_CRIT, etapes: ["bac-2c"], exercices: [["evolution-spontanee", "es-bac", "deux concentrations égales prises pour l’équilibre"]], source: `${SRC_ES} §6` },
+  { id: "es.exposants-mal-simplifies", lecon: "evolution-spontanee", libelle: "des puissances d’exposants différents simplifiées comme si elles étaient égales", capacites: ES_QR, etapes: ["bac-2b"], exercices: [["evolution-spontanee", "es-bac", "puissances mal simplifiées"]], source: `${SRC_ES} §6` },
+  { id: "es.k-seul", lecon: "evolution-spontanee", libelle: "le sens lu sur K seul, sans le comparer à Q_r,i", capacites: ES_CRIT, etapes: ["bac", "q1"], exercices: [["evolution-spontanee", "es-bac", "le sens lu sur $K$ seul"]], source: `${SRC_ES} §6` },
+  { id: "es.bases-numerateur", lecon: "evolution-spontanee", libelle: "les bases mises au numérateur de Q_r et les acides au dénominateur, quels que soient les produits", capacites: ES_QR, etapes: ["sav-qr"], exercices: [["evolution-spontanee", "es-qr", "bases au numérateur et acides au dénominateur"]], source: `${SRC_ES} §6` },
 ];
 
 const P = "proposition à relire" as const;
