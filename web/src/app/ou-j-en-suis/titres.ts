@@ -16,6 +16,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "expression-genetique": "Du gène à la protéine",
   meiose: "La méiose, la fécondation et les brassages",
   transmission: "Les lois de la transmission des caractères",
+  limites: "Les limites",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;

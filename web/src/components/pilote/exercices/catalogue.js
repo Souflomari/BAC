@@ -21,6 +21,7 @@ import { EXERCICES as complexes } from "./complexes.js";
 import { EXERCICES as acidesBases } from "./acides-bases.js";
 import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
+import { EXERCICES as limites } from "./limites.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -39,6 +40,7 @@ export const CATALOGUE = {
   "acides-bases": acidesBases,
   dosage,
   "genetique-humaine": genetiqueHumaine,
+  limites,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
