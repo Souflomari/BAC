@@ -66,7 +66,7 @@ function svgDroite({ xmax, xs, ymax, ys, xl, yl, pts, ligne, aria, sx = 1, sy = 
   for (let i = 0; i <= nx; i += sx) ticks += `${ln(X(i * xs), Y0, X(i * xs), Y0 + 5, 1, 1)}<text x="${X(i * xs).toFixed(1)}" y="${Y0 + 21}" text-anchor="middle" font-size="17" fill="var(--color-text-secondary)">${f(i * xs, 2)}</text>`;
   for (let j = 0; j <= ny; j += sy) ticks += `${ln(X0 - 5, Y(j * ys), X0, Y(j * ys), 1, 1)}<text x="${X0 - 9}" y="${(Y(j * ys) + 6).toFixed(1)}" text-anchor="end" font-size="17" fill="var(--color-text-secondary)">${f(j * ys, 2)}</text>`;
   const [[a0, b0], [a1, b1]] = ligne;
-  const lab = (o) => `<tspan font-style="italic">${o.l}</tspan> (${o.u})`;
+  const lab = (o) => `<tspan font-style="italic">${o.l.replace(/_(\w)/, '</tspan><tspan font-style="italic" font-size="13" dy="4">$1</tspan><tspan dy="-4">')}</tspan> (${o.u})`;
   return `<svg viewBox="0 0 470 278" width="100%" role="img" aria-label="${aria}" style="max-width:470px;display:block;margin:8px 0">
     ${grid}
     <line x1="${X0}" y1="${Y0}" x2="${X1 + 10}" y2="${Y0}" stroke="var(--color-text-secondary)" stroke-width="1.5"/>
@@ -301,8 +301,7 @@ export const EXERCICES = [
           nombre(`À un instant, la caisse a la vitesse $${v0}\\ ${UV}$ et la force $\\vec F$ disparaît. Calculer la distance parcourue avant l’arrêt.`, d, TOL, "m", "Sans $\\vec F$, $a_x=-\\dfrac{f}{m}$. Trouve la durée d’arrêt, puis la distance.",
             pieges(d, TOL, [
               { v: v0 * tarr, fb: "Tu as pris la vitesse initiale pendant toute la durée : elle diminue régulièrement, la distance est $\\tfrac12 v_0\\,t$.", erreur: "a = 0 après la coupure" },
-              { v: d * mm / (mm + 0), fb: "", erreur: "" },
-            ].slice(0, 1)), "le mouvement après la coupure"),
+            ]), "le mouvement après la coupure"),
         ],
         correction: [
           { tex: `a_x=\\dfrac{F-f}{m}=\\dfrac{${fl(F, 1)}-${fl(f, 1)}}{${fl(mm, 1)}}=${nb(a, 2)}\\ ${UA}`, r: "sur $Ox$ : $F-f=m\\,a_x$" },

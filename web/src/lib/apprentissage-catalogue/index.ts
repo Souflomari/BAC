@@ -27,6 +27,7 @@ import { TRANSMISSION } from "./transmission";
 import { LIMITES } from "./limites";
 import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
 import { CINETIQUE } from "./cinetique";
+import { LOIS_DE_NEWTON } from "./lois-de-newton";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -49,6 +50,7 @@ export const LECONS: CatalogueLecon[] = [
   LIMITES,
   EVOLUTION_SPONTANEE,
   CINETIQUE,
+  LOIS_DE_NEWTON,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

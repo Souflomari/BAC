@@ -88,11 +88,15 @@ return monterLecon(root, (ctx) => {
   const escA = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const subTex = (s) => (/^[A-Za-z0-9]$/.test(s) ? s : /^[A-Za-z]{2,}$/.test(s) ? `\\mathrm{${s}}` : s.replace(/→/g, "\\to "));
   const mathe = (tex, alt) => `<span class="m" data-tex="${escA(tex)}">${alt}</span>`;
-  const conv = (p) => p
-    .replace(/\*([A-Za-z])⃗\*(?:_\{([^}]*)\})?/g, (m, l, sub) => mathe(`\\vec{${l}}${sub ? `_{${subTex(sub)}}` : ""}`, `${l}⃗${sub ? `<sub>${sub}</sub>` : ""}`))
-    .replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
-    .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
-    .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>");
+  const conv = (p) => {
+    const vec = [];
+    return p
+      .replace(/\*([A-Za-z])⃗\*(?:_\{([^}]*)\})?/g, (m, l, sub) => { vec.push(mathe(`\\vec{${l}}${sub ? `_{${subTex(sub)}}` : ""}`, `${l}⃗${sub ? `<sub>${sub}</sub>` : ""}`)); return `\u0001${vec.length - 1}\u0002`; })
+      .replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
+      .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
+      .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
+      .replace(/\u0001(\d+)\u0002/g, (m, k) => vec[Number(k)]);
+  };
   const ix = (s) => (typeof s !== "string" ? s : s
     .split(/(<[^>]+>|\[\[[^\]]*\]\])/)
     .map((p, i) => (i % 2 ? p : conv(p)))
