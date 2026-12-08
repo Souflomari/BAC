@@ -92,7 +92,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
         setLn(this.gh, gr.X(0), gr.Y(0), gr.X(T_BANC), gr.Y(p.ga * T_BANC));
         this.lpl.setAttribute("x", (gr.X(T_BANC) - 6).toFixed(1)); this.lpl.setAttribute("y", (gr.Y(a * T_BANC) - 22).toFixed(1));
         setFx(this.lpl, p.lp ? `pente : ${fr(a, a < 1 ? 2 : 1)} ${U.a}` : "");
-        this.ghl.setAttribute("x", (gr.X(T_BANC) - 6).toFixed(1)); this.ghl.setAttribute("y", (gr.Y(p.ga * T_BANC) + 34).toFixed(1));
+        this.ghl.setAttribute("x", (gr.X(T_BANC) - 6).toFixed(1)); this.ghl.setAttribute("y", (gr.Y(p.ga * T_BANC) - 22).toFixed(1));
         setFx(this.ghl, p.ga > 0.001 && p.lp ? `avant : ${fr(p.ga, p.ga < 1 ? 2 : 1)} ${U.a}` : "");
         this.lpl.style.opacity = p.lp ? 1 : 0; this.ghl.style.opacity = p.ga > 0.001 && p.lp ? 1 : 0;
       } else { this.lpl.style.opacity = 0; this.ghl.style.opacity = 0; }
@@ -101,7 +101,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       this.lD.style.opacity = tr;
       show(this.pC, p.pt); show(this.pD, p.pt); show(this.pE, p.pt); show(this.tC, p.tri); show(this.tD, p.tri);
       setFx(this.lect, p.lect || ""); this.lect.style.opacity = p.lect ? 1 : 0;
-      this.ti.set(p.tit, p.sub);
+      this.ti.set(p.tit, String(p.sub).replace("{m}", fr(p.mv, 2)));
     },
   });
 

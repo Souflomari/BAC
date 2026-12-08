@@ -110,7 +110,7 @@ export function jeuPlan(ctx, O, D) {
       const pt = (fr_) => [PVX + fr_ * LP * u[0], PVY + fr_ * LP * u[1]];
 
       // la position du solide
-      const sFrac = p.ch > 0.5 ? (50 + KM * xCoupe(clamp(p.cn, 0, N_COUPE) * COUPE.tau)) / LP : p.x;
+      const sFrac = p.ch > 0.5 ? (50 + KM * xCoupe(clamp(p.cn, 0, N_COUPE) * COUPE.tau)) / LP : clamp(p.x, BW / 2 / LP + 0.012, 1 - BW / 2 / LP - 0.012);   // le solide reste sur le plan
       const C0 = pt(sFrac), Gc = [C0[0] + nn[0] * BH / 2, C0[1] + nn[1] * BH / 2];
       t.bloc.setAttribute("transform", `translate(${Gc[0].toFixed(1)} ${Gc[1].toFixed(1)}) rotate(${(-sm * al).toFixed(2)})`);
       setFx(t.nom, p.nom || "");
@@ -119,12 +119,12 @@ export function jeuPlan(ctx, O, D) {
       Object.values(t.ptsL).forEach((o) => { o.tick.style.opacity = 0; o.txt.style.opacity = 0; });
       const marque = (k, f) => { const q = pt(f), o = t.ptsL[k]; o.tick.setAttribute("x1", q[0]); o.tick.setAttribute("y1", q[1]); o.tick.setAttribute("x2", q[0] + nn[0] * -14); o.tick.setAttribute("y2", q[1] + nn[1] * -14); o.tick.style.opacity = 1; setT(o.txt, q[0] - nn[0] * 38, q[1] - nn[1] * 38 + 9); o.txt.style.opacity = 1; };
       if (sj === "24r") { marque("A", 0.97); marque("B", 0.03); }
-      if (sj === "22r") { const k = 0.84 / (S22.OA + 2.0); marque("O", 0.04); marque("A", 0.04 + S22.OA * k); marque("B", 0.04 + (S22.OA + 2.0) * k); }
+      if (sj === "22r") { const k = 0.84 / (S22.OA + S22.AB); marque("O", 0.04); marque("A", 0.04 + S22.OA * k); marque("B", 0.04 + (S22.OA + S22.AB) * k); }
 
       // les forces, à l'échelle commune
       const kf = 170 / (Math.max(p.m, 1e-6) * G), mg = p.m * G;
       const down = [0, 1], dirF = ox, dirf = [-ox[0], -ox[1]];
-      const pa = ou(p.P), na = ou(p.RN), fa = ou(p.f), Fa = ou(p.F);
+      const pa = ou(p.P), na = ou(p.RN), fa = ou(p.f) * (1 - (p.ch > 0.5 ? ou((p.cn - (N_COUPE - 0.4)) / 0.4) : 0)), Fa = ou(p.F);   // la caisse arrêtée : plus de frottement cinétique
       const Pst = [Gc[0], Gc[1]];
       t.Pa.set(Pst[0], Pst[1], Pst[0], Pst[1] + kf * mg * pa); t.Pa.g.style.opacity = pa;
       setT(t.Pl, Pst[0] - 22, Pst[1] + kf * mg * pa + 8); t.Pl.style.opacity = pa > 0.97 ? 1 : 0;
@@ -134,15 +134,16 @@ export function jeuPlan(ctx, O, D) {
       const fL = kf * p.fv * fa;
       const f0 = [Gc[0], Gc[1]];
       t.fa.set(f0[0], f0[1], f0[0] + dirf[0] * fL, f0[1] + dirf[1] * fL); t.fa.g.style.opacity = fa > 0 && p.fv > 0 ? fa : 0;
-      const dfl = Math.max(fL + 26, BW / 2 + 26); setT(t.fl, f0[0] + dirf[0] * dfl + nn[0] * 14, f0[1] + dirf[1] * dfl + nn[1] * 14 + 8); t.fl.style.opacity = fa > 0.97 && p.fv > 0 ? 1 : 0;
+      /* l'étiquette suit le bout de SA flèche, même courte : un peu au-delà de la pointe, sur la droite de la flèche */
+      const dfl = fL + 26; setT(t.fl, f0[0] + dirf[0] * dfl, f0[1] + dirf[1] * dfl + 8); t.fl.style.opacity = fa > 0.97 && p.fv > 0 ? 1 : 0;
       const FL = kf * p.Fv * Fa;
       const F0 = [Gc[0], Gc[1]];
       t.Fa.set(F0[0], F0[1], F0[0] + dirF[0] * FL, F0[1] + dirF[1] * FL); t.Fa.g.style.opacity = Fa > 0 && p.Fv > 0 ? Fa : 0;
-      const dFl = Math.max(FL + 24, BW / 2 + 26); setT(t.Fl, F0[0] + dirF[0] * dFl + nn[0] * 12, F0[1] + dirF[1] * dFl + nn[1] * 12 + 8); t.Fl.style.opacity = Fa > 0.97 && p.Fv > 0 ? 1 : 0;
+      const dFl = FL + 26; setT(t.Fl, F0[0] + dirF[0] * dFl, F0[1] + dirF[1] * dFl + 8); t.Fl.style.opacity = Fa > 0.97 && p.Fv > 0 ? 1 : 0;
       // R⃗ = R⃗_N + f⃗ et son parallélogramme
       const ro = ou(p.R), Rx = nn[0] * RNv + dirf[0] * kf * p.fv, Ry = nn[1] * RNv + dirf[1] * kf * p.fv;
       t.Ra.set(Gc[0], Gc[1], Gc[0] + Rx * ro, Gc[1] + Ry * ro, 15); t.Ra.g.style.opacity = ro;
-      setT(t.Rl, Gc[0] + Rx * ro + 26, Gc[1] + Ry * ro - 4); t.Rl.style.opacity = ro > 0.97 ? 1 : 0;
+      setT(t.Rl, Gc[0] + Rx * ro - 28, Gc[1] + Ry * ro - 12); t.Rl.style.opacity = ro > 0.97 ? 1 : 0;
       const tN = [Gc[0] + nn[0] * RNv, Gc[1] + nn[1] * RNv], tf = [Gc[0] + dirf[0] * kf * p.fv, Gc[1] + dirf[1] * kf * p.fv];
       t.par1.setAttribute("x1", tN[0]); t.par1.setAttribute("y1", tN[1]); t.par1.setAttribute("x2", Gc[0] + Rx); t.par1.setAttribute("y2", Gc[1] + Ry);
       t.par2.setAttribute("x1", tf[0]); t.par2.setAttribute("y1", tf[1]); t.par2.setAttribute("x2", Gc[0] + Rx); t.par2.setAttribute("y2", Gc[1] + Ry);
@@ -151,10 +152,11 @@ export function jeuPlan(ctx, O, D) {
       const co = ou(p.comp), kx = kf * mg * sinD(al) * co, ky = kf * mg * cosD(al) * co;
       t.cx.set(Gc[0], Gc[1], Gc[0] - u[0] * kx, Gc[1] - u[1] * kx, 14); t.cx.g.style.opacity = co;
       t.cy.set(Gc[0], Gc[1], Gc[0] - nn[0] * ky, Gc[1] - nn[1] * ky, 14); t.cy.g.style.opacity = co;
-      setT(t.cxl, Gc[0] - u[0] * kx + (sm < 0 ? 10 : -190), Gc[1] - u[1] * kx + 30); t.cxl.style.opacity = co > 0.97 && al > 4 ? 1 : 0;
+      setT(t.cxl, clamp(Gc[0] - u[0] * kx + (sm < 0 ? 10 : -190), 20, 800), Gc[1] - u[1] * kx + 30); t.cxl.style.opacity = co > 0.97 && al > 4 ? 1 : 0;
       setT(t.cyl, Gc[0] - nn[0] * ky + 16, Gc[1] - nn[1] * ky + 8); t.cyl.style.opacity = co > 0.97 && al < 85 ? 1 : 0;
       // le repère, posé à part sur le plan
-      const O0 = pt(p.xo), O1 = [O0[0] + nn[0] * 34, O0[1] + nn[1] * 34];
+      /* sur une figure de sujet, le repère part du point marqué du plan (A ou O) ; ailleurs, il est posé un peu au-dessus */
+      const O0 = pt(p.xo), O1 = sj ? O0 : [O0[0] + nn[0] * 34, O0[1] + nn[1] * 34];
       t.ri.set(O1[0], O1[1], O1[0] + ox[0] * 96, O1[1] + ox[1] * 96, 14);
       t.rj.set(O1[0], O1[1], O1[0] + nn[0] * 96, O1[1] + nn[1] * 96, 14);
       setT(t.ril, O1[0] + ox[0] * 96 + ox[0] * 18 + nn[0] * 10, O1[1] + ox[1] * 96 + ox[1] * 18 + nn[1] * 10 + 8);
@@ -162,21 +164,21 @@ export function jeuPlan(ctx, O, D) {
       setC(t.rO, O1[0], O1[1]); setT(t.rOl, O1[0] - ox[0] * 22 - nn[0] * 16, O1[1] - ox[1] * 22 - nn[1] * 16 + 9);
       const un = sj === "24r";
       setFx(t.ril, un ? "*i⃗*_{1}" : "*i⃗*"); setFx(t.rjl, un ? "*j⃗*_{1}" : "*j⃗*");
-      setFx(t.rOl, sj === "24r" ? "A" : sj === "22r" ? "" : "O");
+      setFx(t.rOl, sj ? "" : "O");
       t.rep.style.opacity = p.rep;
       // une distance, à côté du plan
       if (p.dist) {
         const q0 = pt(Math.min(p.x, 0.9)), q1 = pt(0.9);
-        const off = [nn[0] * -46, nn[1] * -46];
+        const off = [nn[0] * (BH + 30), nn[1] * (BH + 30)];   // la cote court parallèlement à la pente, au-dessus du solide
         t.dl.setAttribute("x1", q0[0] + off[0]); t.dl.setAttribute("y1", q0[1] + off[1]); t.dl.setAttribute("x2", q1[0] + off[0]); t.dl.setAttribute("y2", q1[1] + off[1]);
-        [[t.d1, q0], [t.d2, q1]].forEach(([l, q]) => { l.setAttribute("x1", q[0] + off[0] - nn[0] * -10 * 0); l.setAttribute("y1", q[1] + off[1] - 10); l.setAttribute("x2", q[0] + off[0]); l.setAttribute("y2", q[1] + off[1] + 10); });
-        setT(t.dt, (q0[0] + q1[0]) / 2 + off[0] * 1.9, (q0[1] + q1[1]) / 2 + off[1] * 1.9 + 10);
+        [[t.d1, q0], [t.d2, q1]].forEach(([l, q]) => { l.setAttribute("x1", q[0] + off[0] - nn[0] * 12); l.setAttribute("y1", q[1] + off[1] - nn[1] * 12); l.setAttribute("x2", q[0] + off[0] + nn[0] * 12); l.setAttribute("y2", q[1] + off[1] + nn[1] * 12); });
+        setT(t.dt, (q0[0] + q1[0]) / 2 + off[0] + nn[0] * 50, (q0[1] + q1[1]) / 2 + off[1] + nn[1] * 50 + 10);
         setFx(t.dt, p.dist); t.dist.style.opacity = 1;
       } else t.dist.style.opacity = 0;
       // la chronophotographie : une rangée de points au-dessus du solide
       for (let i = 0; i <= 10; i++) {
         const q = pt((50 + KM * xCoupe(i * COUPE.tau)) / LP), vis = ou(p.ch) * ou((p.cn - i) * 12 + 1);
-        setC(t.cd[i], q[0] + nn[0] * (BH + 44), q[1] + nn[1] * (BH + 44)); t.cd[i].style.opacity = vis;
+        setC(t.cd[i], q[0] + nn[0] * (BH + 200), q[1] + nn[1] * (BH + 200)); t.cd[i].style.opacity = vis;
       }
     },
   };

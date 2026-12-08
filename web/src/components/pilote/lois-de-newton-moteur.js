@@ -68,12 +68,12 @@ return monterLecon(root, (ctx) => {
   /* ---------- les pièges du bilan (scène `quiz`) ---------- */
   const QUIZ = [
     { titre: "Une copie", tag: "projection sur un axe montant", big: "Axe (O, *i⃗*) vers le haut de la pente.", sub: "*P*_{x} = *m*·*g*·sin *α*", r1: "*P⃗* descend, l’axe monte : le signe change", r2: "*P*_{x} = −*m*·*g*·sin *α*" },
-    { titre: "Une copie", tag: "pente de x = f(t²)", big: `*x* = f(*t*²) est une droite de pente ${cq2} ${uv.replace("⁻¹", "^{−1}")}`, sub: `donc *a* = ${cq2} m·s^{−2}`, r1: "*x* = ½·*a*·*t*² : la pente vaut *a*/2", r2: `*a* = ${cq2a} m·s^{−2}` },
+    { titre: "Une copie", tag: "pente de x = f(t²)", big: `*x* = f(*t*²) est une droite de pente ${cq2} m·s^{−2}`, sub: `donc *a* = ${cq2} m·s^{−2}`, r1: "*x* = ½·*a*·*t*² : la pente vaut *a*/2", r2: `*a* = ${cq2a} m·s^{−2}` },
     { titre: "Une copie", tag: "réaction du plan", big: "Sur le plan incliné,", sub: "*R*_{N} = *m*·*g*", r1: "*R*_{N} compense la composante perpendiculaire", r2: "*R*_{N} = *m*·*g*·cos *α*" },
     { titre: "Une copie", tag: "x(t) depuis le repos", big: `Parti du repos, *a* = ${cq4a} m·s^{−2}.`, sub: `*x* = *a*·*t*², donc *x*(${cq4t} s) = ${cq4f} m`, r1: "*x* = ½·*a*·*t*²", r2: `*x*(${cq4t} s) = ${cq4x} m` },
   ];
   const FIN = [
-    ["Une force ne fait pas avancer : elle change la vitesse.", "sans force, la vitesse se conserve (inertie)"],
+    ["Une force ne fait pas avancer : elle change la vitesse.", "sans force horizontale, la vitesse se conserve (inertie)"],
     ["*a⃗* = d*v⃗*/d*t* en m·s^{−2} ; *a*_{x} = d²*x*/d*t*²", "virage : *a*_{T} = d*v*/d*t*, *a*_{N} = *v*²/ρ vers le centre"],
     ["*a⃗*·*v⃗* > 0 : accéléré ; *a⃗*·*v⃗* < 0 : retardé", "seule la composante tangente compte"],
     ["Σ*F⃗*_{ext} = *m*·*a⃗*_{G}, dans un référentiel galiléen", "G : centre d’inertie ; *m* mesure l’inertie"],
@@ -90,7 +90,10 @@ return monterLecon(root, (ctx) => {
   const mathe = (tex, alt) => `<span class="m" data-tex="${escA(tex)}">${alt}</span>`;
   const conv = (p) => {
     const vec = [];
+    /* un texte brut (« Δv⃗/Δt », « a_N », sujets et paris) passe aussi par KaTeX et <sub> : la flèche combinante seule n'a pas de glyphe */
     return p
+      .replace(/_(?!\{)([A-Za-z0-9]+)/g, "_{$1}")
+      .replace(/(\*?)([A-Za-z])⃗(\*?)/g, (m, a, l, b) => (a || b ? m : `*${l}⃗*`))
       .replace(/\*([A-Za-z])⃗\*(?:_\{([^}]*)\})?/g, (m, l, sub) => { vec.push(mathe(`\\vec{${l}}${sub ? `_{${subTex(sub)}}` : ""}`, `${l}⃗${sub ? `<sub>${sub}</sub>` : ""}`)); return `\u0001${vec.length - 1}\u0002`; })
       .replace(/0⃗/g, () => { vec.push(mathe("\\vec{0}", "0⃗")); return `\u0001${vec.length - 1}\u0002`; })
       .replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
@@ -178,7 +181,7 @@ return monterLecon(root, (ctx) => {
       text: ["Galilée raisonne sur une bille qui roule sans frottement.", "Dans ce cas idéal, elle remonte à sa hauteur de départ, quelle que soit la pente du second plan."],
       pari: {
         label: "Si le second plan est horizontal, la bille…",
-        reveal: [{ p: { bt: 0 }, d: 300 }, { p: { b2: 0 }, d: 800 }, { p: { bt: 1 }, d: 2300 }, { p: { fin: 1 }, d: 400 }],
+        reveal: [{ p: { bt: 0 }, d: 1 }, { p: { b2: 0 }, d: 800 }, { p: { bt: 1 }, d: 2300 }, { p: { fin: 1 }, d: 400 }],
         ...BET([
           ["finit par s’arrêter", "Tu penses que l’élan s’épuise. Dans le cas idéal, rien ne le consomme."],
           ["roule sans jamais s’arrêter", "Oui : plus le second plan est plat, plus la bille va loin pour retrouver sa hauteur. À 0°, elle ne la retrouve jamais.", 1],
@@ -203,7 +206,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 3. Ce que fait une force (6 étapes) ===== */
-    { cle: "vitesse", beat: 3, scene: "mobile", set: TB({ tit: "Le vecteur vitesse", sub: subTau, n: N_TABLE, cote: 1 }), sujet: "v⃗ = M₃M₅/2τ",
+    { cle: "vitesse", beat: 3, scene: "mobile", set: TB({ tit: "Le vecteur vitesse", sub: subTau, n: N_TABLE, cote: 1 }), sujet: "v₄ = M₃M₅/2τ",
       text: ["*v⃗*_{4} se construit avec les deux points qui encadrent M_{4}."],
       pari: {
         label: ix("*v*_{4} = ?"),
@@ -219,7 +222,7 @@ return monterLecon(root, (ctx) => {
       text: ["À partir de M_{2}, une force constante agit, toujours la même."],
       pari: {
         label: "Après M_{2}, les écarts…",
-        reveal: [{ p: { n: 8 }, d: 2000 }, { p: { lect: `chaque écart dépasse le précédent de ${incS} cm` }, d: 1 }, { p: { vs: "35", vv: 0 }, d: 1 }, { p: { vv: 1 }, d: 800 }, { p: { ds: "3", dv: 0 }, d: 1 }, { p: { dv: 1 }, d: 1000 }],
+        reveal: [{ p: { n: 8 }, d: 2000 }, { p: { lect: `dès M₃M₄, chaque écart dépasse le précédent de ${incS} cm` }, d: 1 }, { p: { vs: "35", vv: 0 }, d: 1 }, { p: { vv: 1 }, d: 800 }, { p: { ds: "3", dv: 0 }, d: 1 }, { p: { dv: 1 }, d: 1000 }],
         ...BET([
           ["restent égaux, mais plus grands", "Tu penses qu’une force constante fixe une vitesse. Tant qu’elle agit, la vitesse change à chaque intervalle."],
           ["augmentent régulièrement", "Oui : la vitesse augmente de la même quantité à chaque intervalle.", 1],
@@ -264,9 +267,9 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Force opposée au mouvement : Δ*v⃗* opposé à *v⃗*, la vitesse baisse de la même quantité à chaque intervalle.</p>" },
       } },
     { cle: "accel", beat: 3, scene: "mobile", set: TB({ tit: "Les coordonnées de *a⃗*", sub: "", ax: -A_FREIN, n: N_FREIN, rep: 1 }), sujet: "a_x = d²x/dt²",
-      text: [`Le palet freiné, dans le repère (O, *i⃗*). Ici, *x*(*t*) = ${xcS} *t*² + ${v0S} *t* (SI).`],
+      text: [`Le palet freiné, dans le repère (O, *i⃗*). Ici, *x*(*t*) = ${xcS} *t*² + ${v0S} *t* (SI).`],
       deriv: [
-        { tex: tx`\vec{a}=\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}`, alt: "a⃗ = dv⃗/dt", r: "la limite de Δv⃗/Δt quand Δt devient de plus en plus petit" },
+        { tex: tx`\vec{a}=\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}`, alt: "a⃗ = dv⃗/dt", r: "la limite de Δ*v⃗*/Δ*t* quand Δ*t* devient de plus en plus petit" },
         { tex: tx`v_x=\dfrac{\mathrm{d}x}{\mathrm{d}t}\ ;\ a_x=\dfrac{\mathrm{d}v_x}{\mathrm{d}t}`, alt: "v_x = dx/dt ; a_x = dv_x/dt", r: "les coordonnées, dans un repère fixe" },
         { tex: tx`a_x=\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}\ ;\ [a]=\mathrm{m\cdot s^{-2}}`, alt: "a_x = d²x/dt² ; [a] = m·s⁻²", r: "des m·s⁻¹ par seconde" },
       ],
@@ -308,7 +311,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Les sujets de ce chapitre n’ont pas posé de virage ; la base de Freinet revient au bac avec les satellites, au chapitre suivant.</p>" },
       } },
-    { cle: "nature", beat: 4, scene: "mobile", set: PI({ tit: "Le signe de *a⃗*·*v⃗*", sub: `*v* = ${vVS} ${sv(uv)} · *a*_{T} = ${atS} ${sv(ua)} · *a*_{N} = ${an20} ${sv(ua)}`, aT: AT_FREIN, s: S_MILIEU_ARC, base: 1, ctxt: `*a*_{T} = ${atS} ${sv(ua)}  ·  *a*_{N} = ${an20} ${sv(ua)}` }), sujet: "le signe de a⃗·v⃗",
+    { cle: "nature", beat: 4, scene: "mobile", set: PI({ tit: "Le signe de *a⃗*·*v⃗*", sub: "", aT: AT_FREIN, s: S_MILIEU_ARC, base: 1, ctxt: `*a*_{T} = ${atS} ${sv(ua)}  ·  *a*_{N} = ${an20} ${sv(ua)}` }), sujet: "le signe de a⃗·v⃗",
       text: ["Le mouvement est accéléré si *a⃗*·*v⃗* > 0, retardé si *a⃗*·*v⃗* < 0."],
       pari: {
         label: "*a⃗*·*v⃗* est…",
@@ -322,7 +325,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. La deuxième loi (4 étapes) ===== */
-    { cle: "masse-pari", beat: 5, scene: "droite", set: DR({ jeu: "banc", tit: "Un mobile sur un banc sans frottement", sub: `*F* = ${fbS} N · *m* = ${mbS} kg`, Fv: F_BANC, mv: M_BANC }), sujet: "à force égale, masse double, accélération moitié",
+    { cle: "masse-pari", beat: 5, scene: "droite", set: DR({ jeu: "banc", tit: "Un mobile sur un banc sans frottement", sub: `*F* = ${fbS} N · *m* = {m} kg`, Fv: F_BANC, mv: M_BANC }), sujet: "à force égale, masse double, accélération moitié",
       text: ["On double la masse ; la force ne change pas."],
       pari: {
         label: "La nouvelle pente…",
@@ -340,8 +343,8 @@ return monterLecon(root, (ctx) => {
     { cle: "dimension", beat: 5, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.3, nom: "mobile", tit: "Les équations aux dimensions", sub: "" }), sujet: "[F] = M·L·T⁻²",
       text: ["Une équation aux dimensions écrit une grandeur avec les dimensions de base."],
       deriv: [
-        { tex: tx`[L]\ \text{longueur}\ ;\ [T]\ \text{temps}\ ;\ [M]\ \text{masse}`, alt: "[L] longueur ; [T] temps ; [M] masse", r: "les trois grandeurs de base" },
-        { tex: tx`[a]=\dfrac{[v]}{[T]}=\mathrm{L\cdot T^{-2}}`, alt: "[a] = L·T⁻²", r: "des m·s⁻¹ divisés par des s" },
+        { tex: tx`\mathrm{L}\ \text{longueur}\ ;\ \mathrm{T}\ \text{temps}\ ;\ \mathrm{M}\ \text{masse}`, alt: "L longueur ; T temps ; M masse", r: "les trois dimensions de base" },
+        { tex: tx`[a]=\dfrac{[v]}{[t]}=\mathrm{L\cdot T^{-2}}`, alt: "[a] = [v]/[t] = L·T⁻²", r: "des m·s⁻¹ divisés par des s" },
         { tex: tx`\sum F=m\,a`, alt: "ΣF = m·a", r: "la deuxième loi, que tu viens de vérifier" },
       ],
       pari: {
@@ -430,7 +433,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 8. Le plan incliné (7 étapes) ===== */
-    { cle: "composante", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, P: 1, rep: 1, sens: "desc", xo: 0.82, tit: "Le poids sur un plan incliné", sub: `α = ${alS}°` }), sujet: "P_x = m·g·sin α",
+    { cle: "composante", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, P: 1, rep: 1, sens: "desc", xo: 0.93, tit: "Le poids sur un plan incliné", sub: "α = {al}°" }), sujet: "P_x = m·g·sin α",
       text: ["Un solide est posé sur un plan incliné d’un angle α. Seul le poids *P⃗* est dessiné.", "On cherche sa coordonnée le long du plan, sur l’axe Ox."],
       pari: {
         label: "La coordonnée de *P⃗* sur Ox vaut…",
@@ -442,7 +445,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`P_x=m\,g\sin\alpha`, "P_x = m·g·sin α"], [tx`P_y=-m\,g\cos\alpha`, "P_y = −m·g·cos α"]] },
       } },
-    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.82, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
+    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.93, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
       text: ["Le solide descend, freiné par un frottement constant.", "Écris la deuxième loi, puis projette-la sur Ox."],
       deriv: [
         { tex: tx`\text{système : le solide}`, alt: "système : le solide", r: "on pose le système" },
@@ -480,11 +483,11 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${rpS} N`, true, `Oui : *R*_{N} et *f* sont perpendiculaires, donc *R* = √(${rnpS}² + ${fpS}²) = ${rpS} N.`],
           [`${rpF1} N`, false, "Tu as additionné les deux intensités. *R*_{N} et *f* sont perpendiculaires : on additionne des vecteurs, avec le théorème de Pythagore.", "*R⃗*_{N} et *f⃗* ont-elles la même direction ?"],
-          [`${mgS} N`, false, "Tu as pris l’action du plan égale au poids *m*·*g*. Sur un plan incliné, elle ne compense pas le poids.", "*R⃗*_{N} et *f⃗* suffisent-elles à compenser le poids ?"],
+          [`${mgS} N`, false, `Tu as pris l’action du plan égale au poids *m*·*g*. Ici le solide accélère (*a* = ${apS} ${ua}) : *P⃗* + *R⃗* = *m*·*a⃗* ≠ 0⃗, donc *R⃗* ne compense pas le poids.`, "Le solide est-il en mouvement uniforme ?"],
         ]),
         apres: { tex: [[tx`R=\sqrt{R_N^2+f^2}`, "R = √(R_N² + f²)"]], html: `<p>*R* = ${rpS} N : on additionne des vecteurs, pas des nombres.</p>` },
       } },
-    { cle: "horaire-x", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.85, rep: 1, sens: "desc", xo: 0.85, tit: "Où et quand", sub: `*a*_{x} = ${apS} ${sv(ua)}` }), sujet: "x(t) depuis le repos",
+    { cle: "horaire-x", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.45, rep: 1, sens: "desc", xo: 0.9, tit: "Où et quand", sub: `*a*_{x} = ${apS} ${sv(ua)}` }), sujet: "x(t) depuis le repos",
       text: ["Le solide part du repos en O, à *t* = 0.", "*x* est la fonction dont la dérivée vaut *v*_{G}, et *x*(0) = 0."],
       deriv: [
         { tex: tx`v_G(t)=b\,t+c\ ;\ b=a_x=${TN(A_PLAN, 1)}\ \mathrm{m\cdot s^{-2}}\ ;\ c=v_0=0`, alt: `v_G(t) = b·t + c, avec b = a_x = ${apS} ${ua} et c = v₀ = 0`, r: "la fonction dont la dérivée vaut l’accélération ; c’est la forme que demande le sujet 2017 N, question 1.2" },
@@ -523,12 +526,12 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 9. Retour à l'énigme (1 étape) ===== */
-    { cle: "retour", beat: 9, scene: "mobile", set: TB({ tit: "Le palet de la première partie", sub: `${subTau} · aucune force`, n: 0 }),
+    { cle: "retour", beat: 9, scene: "mobile", set: TB({ tit: "Le palet de la première partie", sub: `${subTau} · aucune force horizontale`, n: 0 }),
       seq: [{ p: { n: N_TABLE }, d: 2600, w: 300 }, { p: { lect: "*a⃗* = 0⃗" }, d: 1 }],
-      text: ["Le palet du début revient, sans force : ses écarts restent égaux, donc *a⃗* = 0⃗.", "Une force ajoute à la vitesse, à chaque instant, un Δ*v⃗* dans son sens à elle. Sans force, rien ne change, et le palet continue.", { t: "Une force ne fait pas avancer : elle change la vitesse.", fort: true }] },
+      text: ["Le palet du début revient, sans force horizontale : ses écarts restent égaux, donc *a⃗* = 0⃗.", "Une force ajoute à la vitesse, à chaque instant, un Δ*v⃗* dans son sens à elle. Sans force horizontale, rien ne change, et le palet continue.", { t: "Une force ne fait pas avancer : elle change la vitesse.", fort: true }] },
 
     /* ===== 10. Au bac (6 étapes) ===== */
-    { cle: "bac", beat: 10, scene: "mobile", set: PL({ al: S24.al, sm: 1, x: 0.55, m: S24.m, sujet: "24r", sens: "desc", nom: "(S)", tit: "Sujet 2024 R, Ex. 5, partie 1", sub: `α = ${al24}° · *m* = ${fr(S24.m * 1000, 0)} g` }), sujet: "le premier geste : définir le système et le référentiel",
+    { cle: "bac", beat: 10, scene: "mobile", set: PL({ al: S24.al, sm: 1, x: 0.22, m: S24.m, sujet: "24r", sens: "desc", nom: "(S)", tit: "Sujet 2024 R, Ex. 5, partie 1", sub: `α = ${al24}° · *m* = ${fr(S24.m * 1000, 0)} g` }), sujet: "le premier geste : définir le système et le référentiel",
       text: [`Question 1-1 (${b24[0]} pt) : « En appliquant la deuxième loi de Newton, montrer que l’expression de l’accélération *a*_{x1} du mouvement de *G* s’écrit : »`],
       tex: [[tx`a_{x1}=g.\sin\alpha-\dfrac{f}{m}`, "a_x1 = g.sinα − f/m"]],
       pari: {
@@ -555,7 +558,7 @@ return monterLecon(root, (ctx) => {
         label: ix("*a*_{x1} ≈ ?"),
         reveal: [{ p: { pt: 1 }, d: 700 }, { p: { tri: 1 }, d: 800 }],
         ...VF([
-          [`≈ ${a24r} ${ua}`, true, `Oui : une lecture entre 0,40 et 0,45 ${uv} à ${tl24} s donne ${fr(S24.aMin, 2)} à ${fr(S24.aMax, 2)} ${ua} : c’est juste.`],
+          [`≈ ${a24r} ${ua}`, true, `Oui : une lecture entre ${fr(S24.vLuMin, 2)} et ${fr(S24.vLuMax, 2)} ${uv} à ${tl24} s donne ${fr(S24.aMin, 2)} à ${fr(S24.aMax, 2)} ${ua} : c’est juste.`],
           [`≈ ${a24b} ${ua}`, false, `Tu as divisé *V* par la durée en partant de l’origine. La droite ne part pas de 0 : à *t* = 0, *V*_{x} vaut déjà ${v24} ${uv}.`, "À t = 0, la droite passe-t-elle par l’origine ?"],
           [`≈ ${a24c} ${ua}`, false, "Tu as pris la variation de *V*_{x} sans diviser par la durée. *a* est une variation de *V*_{x} par seconde.", "Quelle est l’unité de *a* ? Que manque-t-il à Δ*V* ?"],
         ]),
@@ -570,7 +573,7 @@ return monterLecon(root, (ctx) => {
           html: `<p>Les deux questions suivantes se rédigent avec ce résultat : 1-2-2 (${b24[2]} pt), « Déduire l’intensité *f*. », puis 1-3 (${b24[3]} pt), la vitesse en B. L’expression littérale vient avant le nombre.</p>`,
         },
       } },
-    { cle: "bac2-ed", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.35, m: S22.m, fv: S22.f, Fv: S22.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, partie 1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "R⃗_N est perpendiculaire à l’axe : absent de la projection",
+    { cle: "bac2-ed", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.76, m: S22.m, fv: S22.f, Fv: S22.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, partie 1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "R⃗_N est perpendiculaire à l’axe : absent de la projection",
       text: [`Question 1.1 (${b22[0]} pt) : « Montrer que l’équation différentielle du mouvement s’écrit ainsi : »`],
       tex: [[tx`\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}=`, "d²x/dt² ="], [tx`\dfrac{F-f}{m}-g\sin\alpha`, "(F − f)/m − g·sin α"]],
       deriv: [
@@ -610,7 +613,7 @@ return monterLecon(root, (ctx) => {
           html: `<p>1.2.2 (${b22[2]} pt) et 1.2.3 (${b22[3]} pt) se rédigent avec ce résultat : la force, puis la vitesse en A.</p>`,
         },
       } },
-    { cle: "bac2-b", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.5, m: S22.m, fv: S22.f, P: 1, RN: 1, f: 1, F: 0, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, 2.1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "a_2x sans la force motrice",
+    { cle: "bac2-b", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.04 + (S22.OA + S22.AB / 2) * (0.84 / (S22.OA + S22.AB)), m: S22.m, fv: S22.f, P: 1, RN: 1, f: 1, F: 0, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, 2.1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "a_2x sans la force motrice",
       text: [`Question 2.1 (${b22[4]} pt) : « Déterminer l’accélération *a*_{2x} de *G* sur la portion AB. »`],
       pari: {
         label: ix("*a*_{2x} = ?"),
@@ -707,7 +710,7 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- fiches de mots ---------- */
   const mots = {
-    inertie: { t: "principe d’inertie", d: "Un corps sur lequel aucune force n’agit, ou dont les forces se compensent, garde une vitesse constante : au repos, ou en mouvement rectiligne uniforme. Newton l’écrit ainsi (traduction de la leçon) : « Tout corps persévère dans son état de repos ou de mouvement uniforme en ligne droite, à moins que des forces ne le contraignent à changer cet état. »" },
+    inertie: { t: "principe d’inertie", d: "Dans un référentiel galiléen, le centre d’inertie G d’un solide isolé (aucune force n’agit) ou pseudo-isolé (les forces se compensent) est au repos ou en mouvement rectiligne uniforme. Newton l’écrit ainsi (traduction de la leçon) : « Tout corps persévère dans son état de repos ou de mouvement uniforme en ligne droite, à moins que des forces ne le contraignent à changer cet état. »" },
     galileen: { t: "référentiel galiléen", d: "Référentiel dans lequel le principe d’inertie est vérifié. Un référentiel qui accélère par rapport à un référentiel galiléen n’est pas galiléen : la deuxième loi de Newton ne s’y applique pas sous sa forme simple." },
     centreinertie: { t: "centre d’inertie", d: "Le point G d’un solide dont le mouvement résume celui du solide : c’est lui que décrit la deuxième loi de Newton." },
     freinet: { t: "base de Freinet", d: "La base (<i>u⃗</i> ; <i>n⃗</i>) liée au mobile : <i>u⃗</i> tangent à la trajectoire dans le sens du mouvement, <i>n⃗</i> perpendiculaire, vers le centre de courbure. Le cadre et les sujets écrivent « Freinet » ; le mathématicien qui a donné son nom à cette base s’appelait Frenet." },

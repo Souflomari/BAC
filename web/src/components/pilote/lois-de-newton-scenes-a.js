@@ -43,7 +43,7 @@ function jeuTable(ctx, O, D) {
       const gr = E("g", {}, g);
       for (let k = 0; TX0 + k * PX <= TX1 + 0.1; k++) { const l = L(gr, "k-dim", k % 5 === 0 ? 1.3 : 0.7, TX0 + k * PX, TY0, TX0 + k * PX, TY1); l.style.opacity = k % 5 === 0 ? 0.42 : 0.2; }
       for (let k = 0; TY0 + k * PX <= TY1 + 0.1; k++) { const l = L(gr, "k-dim", k % 5 === 0 ? 1.3 : 0.7, TX0, TY0 + k * PX, TX1, TY0 + k * PX); l.style.opacity = k % 5 === 0 ? 0.42 : 0.2; }
-      lab(g, TX0 + 8, TY1 - 10, "grille : 1 cm", "nw-s s-c", "start", 20);
+      lab(g, TX1 - 8, TY1 - 10, "grille : 1 cm", "nw-s s-c", "end", 20);
 
       s.tb = {};
       const t = s.tb;
@@ -79,7 +79,7 @@ function jeuTable(ctx, O, D) {
       t.rO = lab(t.rep, 0, 0, "O", "nw-l s-ink", "middle", 24);
       t.rIl = lab(t.rep, 0, 0, "*i⃗*", "nw-l s-ink", "middle", 24);
       t.rX = lab(t.rep, 0, 0, "*x*", "nw-l s-ink", "middle", 24);
-      t.lect = lab(g, 500, 640, "", "nw-g s-ink", "middle", 30);
+      t.lect = lab(g, 500, 616, "", "nw-g s-ink", "middle", 30);
       t.sc1 = lab(g, TX1 - 10, TY0 + 28, "", "nw-s s-c", "end", 20);
       t.sc2 = lab(g, TX1 - 10, TY0 + 54, "", "nw-s s-c", "end", 20);
     },
@@ -129,7 +129,7 @@ function jeuTable(ctx, O, D) {
         const est = vsl.includes(i) && i >= 1, o = ou(p.vv) * ou(n - i);
         const [x, y] = P(i), v = est ? vCentree(m, i) : [0, 0];
         if (est && o > 0.01) { t.va[i].set(x, y, x + v[0] * ks * ou(p.vv), y + v[1] * ks * ou(p.vv)); t.va[i].g.style.opacity = o; } else t.va[i].g.style.opacity = 0;
-        setT(t.vl[i], x + v[0] * ks * ou(p.vv) + 8, y + v[1] * ks * ou(p.vv) - 10);
+        setT(t.vl[i], x + v[0] * ks * ou(p.vv) + 8, y + v[1] * ks * ou(p.vv) - (rect ? 74 : 10));
         t.vl[i].style.opacity = est && ou(p.vv) > 0.97 && ou(n - i) > 0.97 ? 1 : 0;
         const dd = dsl.includes(i) && i >= 1, od = ou(p.dv) * ou(n - i - 1);
         if (dd && od > 0.01) {
@@ -146,7 +146,7 @@ function jeuTable(ctx, O, D) {
       if (dK.length && p.dv > 0.97) {
         const i = dK[dK.length - 1], [x, y] = P(i), vi = vCentree(m, i), vj = vCentree(m, i + 2);
         const mx = x + ((vi[0] + vj[0]) / 2) * ks, my = y + ((vi[1] + vj[1]) / 2) * ks;
-        setT(t.dvl, mx + 14, my + 28 + (rect ? 46 : 0)); t.dvl.style.opacity = 1;
+        setT(t.dvl, mx - 10, my + 74 + (rect ? 46 : 0)); t.dvl.style.opacity = 1;
       } else t.dvl.style.opacity = 0;
 
       // a⃗ : au point Mᵢ, à l'échelle
@@ -262,20 +262,21 @@ function jeuPiste(ctx, O, D) {
       t.u.set(q.x, q.y, q.x + ux * 80, q.y + uy * 80);
       t.nn.set(q.x, q.y, q.x + vers[0] * 80, q.y + vers[1] * 80);
       setT(t.ul, q.x + ux * 80 + 8, q.y + uy * 80 - 14);
-      setT(t.nl, q.x + vers[0] * 80 - 18, q.y + vers[1] * 80 - 8);
+      setT(t.nl, q.x + vers[0] * 80 + ux * 22, q.y + vers[1] * 80 + uy * 22 + 6);
       // a⃗ : aN vers le centre, aT le long de la piste
       const aNv = (p.v * p.v) / R_VIRAGE, aTv = p.aT;
       const accx = vers[0] * aNv * SC + ux * aTv * SC, accy = vers[1] * aNv * SC + uy * aTv * SC;
       const ao = ou(p.acc);
       t.a.set(q.x, q.y, q.x + accx * ao, q.y + accy * ao, 15);
       t.a.g.style.opacity = ao;
-      setT(t.al, q.x + accx * ao + 24, q.y + accy * ao - 4);
+      const la_ = Math.hypot(accx, accy) || 1;   // a⃗ : au-delà de SA pointe, dans sa direction
+      setT(t.al, q.x + accx * ao + (accx / la_) * 30, q.y + accy * ao + (accy / la_) * 30 + 6);
       t.al.style.opacity = ao > 0.97 ? 1 : 0;
       const co = ou(p.comp) * ao;
       t.aN.set(q.x, q.y, q.x + vers[0] * aNv * SC * ao, q.y + vers[1] * aNv * SC * ao, 13); t.aN.g.style.opacity = co;
       t.aT.set(q.x, q.y, q.x + ux * aTv * SC * ao, q.y + uy * aTv * SC * ao, 13); t.aT.g.style.opacity = co;
-      setT(t.aNl, q.x + vers[0] * aNv * SC * ao + 12, q.y + vers[1] * aNv * SC * ao + 4); t.aNl.style.opacity = co > 0.97 ? 1 : 0;
-      setT(t.aTl, q.x + ux * aTv * SC * ao - 10, q.y + uy * aTv * SC * ao + 28); t.aTl.style.opacity = co > 0.97 && Math.abs(aTv) > 0.01 ? 1 : 0;
+      setT(t.aNl, q.x + vers[0] * aNv * SC * ao + vers[0] * 14 + ux * 34, q.y + vers[1] * aNv * SC * ao + vers[1] * 14 + uy * 34 + 6); t.aNl.style.opacity = co > 0.97 ? 1 : 0;
+      if (aTv < 0) setT(t.aTl, q.x + ux * aTv * SC * ao - 10, q.y + uy * aTv * SC * ao - 8); else setT(t.aTl, q.x + ux * aTv * SC * ao - 10, q.y + uy * aTv * SC * ao + 28); t.aTl.style.opacity = co > 0.97 && Math.abs(aTv) > 0.01 ? 1 : 0;
       // ΣF⃗ : colinéaire à a⃗, de même sens (la masse est positive)
       const so = ou(p.sf);
       t.sf.set(q.x, q.y, q.x + accx * 1.0 * so, q.y + accy * 1.0 * so, 15);
@@ -312,7 +313,7 @@ function jeuRampes(ctx, O, D) {
       t.p1 = L(g, "k-ink", 5, x0, VY - H, VX, VY);
       t.p2 = L(g, "k-ink", 5, VX, VY, VX + 300, VY - 100);
       t.hh = L(g, "k-dim", 2.5, x0 - 20, VY - H, 960, VY - H, { "stroke-dasharray": "9 8" });
-      t.hhl = lab(g, 960, VY - H - 12, "hauteur de départ", "nw-l s-c", "end", 22);
+      t.hhl = lab(g, 960, VY - H - 40, "hauteur de départ", "nw-l s-c", "end", 22);
       t.bille = E("circle", { r: RB, class: "s-ink" }, g);
       t.fin = fleche(g, "ink", 5);
       t.finl = lab(g, 0, 0, "…", "nw-g s-ink", "middle", 34);
@@ -336,12 +337,13 @@ function jeuRampes(ctx, O, D) {
       setC(t.bille, x + nxs * RB, y + nys * RB);
       t.bille.style.opacity = x > 975 ? 0 : 1;
       // pente du second plan, écrite quand elle est inclinée
-      t.al2.style.opacity = b2 > 3 ? 1 : 0;
+      t.al2.style.opacity = 0;
       t.al2.textContent = "";
-      O.setFx(t.al2, b2 > 3 ? `${Math.round(b2)}°` : "");
+      O.setFx(t.al2, "");
       setT(t.al2, VX + 120, VY - 12);
       t.fin.set(840, VY - 40, 940, VY - 40, 16);
-      t.fin.g.style.opacity = p.fin; t.finl.style.opacity = p.fin;
+      const bord = b2 <= 0.5 ? ou((x - 880) / 40) : 0, fo = Math.max(p.fin, bord);   // la flèche « … » paraît quand la bille atteint le bord
+      t.fin.g.style.opacity = fo; t.finl.style.opacity = fo;
       setT(t.finl, 958, VY - 30);
     },
   };
@@ -370,17 +372,17 @@ function jeuPaire(ctx, O, D) {
       E("rect", { x: 650, y: SOL - 150, width: 220, height: 150, rx: 6, class: "cell k-ink", "stroke-width": 3.5 }, t.h);
       lab(t.h, 760, SOL - 68, "cheval", "nw-g s-ink", "middle", 30);
       L(t.h, "k-ink", 3.5, 430, SOL - 55, 650, SOL - 55, { "stroke-dasharray": "2 9" });
-      lab(t.h, 540, SOL - 74, "corde", "nw-s s-c", "middle", 20);
+      lab(t.h, 540, SOL - 80, "corde", "nw-s s-c", "middle", 20);
       t.fab = fleche(t.h, "ink", 7); t.fabl = lab(t.h, 0, 0, "*F⃗*_{C→P}", "nw-l s-ink", "middle", 26);
       t.fba = fleche(t.h, "ink", 7); t.fbal = lab(t.h, 0, 0, "*F⃗*_{P→C}", "nw-l s-ink", "middle", 26);
       t.sol = fleche(t.h, "ink", 7); t.soll = lab(t.h, 0, 0, "*F⃗*_{sol→C}", "nw-l s-ink", "middle", 26);
       /* le livre sur la table */
       t.v = E("g", {}, g);
       E("rect", { x: 250, y: 400, width: 500, height: 70, rx: 6, class: "cell k-ink", "stroke-width": 3.5 }, t.v);
-      lab(t.v, 500, 446, "table", "nw-g s-c", "middle", 28);
+      lab(t.v, 330, 446, "table", "nw-g s-c", "middle", 28);
       L(t.v, "k-dim", 3, 290, 470, 290, SOL); L(t.v, "k-dim", 3, 710, 470, 710, SOL);
       E("rect", { x: 380, y: 290, width: 240, height: 110, rx: 6, class: "cell k-ink", "stroke-width": 3.5 }, t.v);
-      lab(t.v, 500, 354, "livre", "nw-g s-ink", "middle", 30);
+      lab(t.v, 436, 350, "livre", "nw-g s-ink", "middle", 30);
       t.P = fleche(t.v, "ink", 7); t.Pl = lab(t.v, 0, 0, "*P⃗*", "nw-g s-ink", "middle", 30);
       t.R = fleche(t.v, "ink", 7); t.Rl = lab(t.v, 0, 0, "*R⃗*", "nw-g s-ink", "middle", 30);
       t.Fv = fleche(t.v, "ink", 7); t.Fvl = lab(t.v, 0, 0, "*F⃗*_{livre→table}", "nw-l s-ink", "start", 26);
@@ -390,16 +392,16 @@ function jeuPaire(ctx, O, D) {
       t.h.style.opacity = p.dispo === "h" ? 1 : 0;
       t.v.style.opacity = p.dispo === "v" ? 1 : 0;
       // cheval et pierre : la force du cheval sur la pierre agit sur la pierre ; la réciproque, sur le cheval
-      t.fab.set(430, SOL - 55, 430 + 150, SOL - 55, 18); setT(t.fabl, 505, SOL - 100);
-      t.fba.set(650, SOL - 100, 650 - 150, SOL - 100, 18); setT(t.fbal, 575, SOL - 128);
+      t.fab.set(430, SOL - 55, 430 + 100, SOL - 55, 18); setT(t.fabl, 485, SOL - 15);
+      t.fba.set(650, SOL - 55, 650 - 100, SOL - 55, 18); setT(t.fbal, 595, SOL - 15);
       t.fab.g.style.opacity = 1; t.fabl.style.opacity = 1;
       t.fba.g.style.opacity = ou(p.fba); t.fbal.style.opacity = ou(p.fba) > 0.97 ? 1 : 0;
       t.sol.set(700, SOL - 4, 700 + 130, SOL - 4, 18); setT(t.soll, 770, SOL + 36);
       t.sol.g.style.opacity = ou(p.sol); t.soll.style.opacity = ou(p.sol) > 0.97 ? 1 : 0;
       // le livre : P⃗ part de G, R⃗ du contact
-      t.P.set(450, 345, 450, 345 + 120, 18); setT(t.Pl, 428, 505 + 40); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
-      t.R.set(550, 400, 550, 400 - 120, 18); setT(t.Rl, 586, 296); t.R.g.style.opacity = 1;
-      t.Fv.set(550, 470, 550, 470 + 120, 18); setT(t.Fvl, 570, 560);
+      t.P.set(500, 345, 500, 345 + 120, 18); setT(t.Pl, 530, 492); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
+      t.R.set(500, 400, 500, 400 - 120, 18); setT(t.Rl, 532, 292); t.R.g.style.opacity = 1;
+      t.Fv.set(580, 400, 580, 400 + 120, 18); setT(t.Fvl, 596, 548);
       t.Fv.g.style.opacity = ou(p.fab); t.Fvl.style.opacity = ou(p.fab) > 0.97 ? 1 : 0;
     },
   };
@@ -428,7 +430,7 @@ export function scenesA(ctx, O, jeuPlan) {
       const j = this.p.jeu;
       Object.keys(J).forEach((k) => show(this.G[k], k === j ? 1 : 0));
       if (J[j]) J[j].render(this);
-      this.ti.set(this.p.tit, this.p.sub);
+      this.ti.set(this.p.tit, String(this.p.sub).replace("{al}", String(Math.round(this.p.al))));
     },
   });
 }

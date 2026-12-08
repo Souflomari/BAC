@@ -126,10 +126,10 @@ export const MG_PLAN = PLAN.m * G;                                              
 export const X_COEF_PLAN = A_PLAN / 2;                                                  // 1,5 (x = 1,5·t²)
 export const D_HORAIRE = 24;                                                            // m
 export const T_HORAIRE = Math.sqrt((2 * D_HORAIRE) / A_PLAN);                           // 4,0 s
-export const V_HORAIRE = A_PLAN * T_HORAIRE;                                            // 9,0 m·s⁻¹
-export const T_FAUX_T2 = T_HORAIRE ** 2;                                                // 9,0 : t² pris pour t
-export const T_FAUX_DEMI = Math.sqrt(D_HORAIRE / A_PLAN);                               // 2,1 : x = a·t²
-export const T_FAUX_DA = D_HORAIRE / A_PLAN;                                            // 4,5 : t = d/a (contrôle B3 : pas 3,0)
+export const V_HORAIRE = A_PLAN * T_HORAIRE;                                            // 12 m·s⁻¹ (D_HORAIRE = 24 m ; le plan d'origine disait 13,5 m)
+export const T_FAUX_T2 = T_HORAIRE ** 2;                                                // 16 : t² pris pour t
+export const T_FAUX_DEMI = Math.sqrt(D_HORAIRE / A_PLAN);                               // 2,83 : x = a·t²
+export const T_FAUX_DA = D_HORAIRE / A_PLAN;                                            // 8,0 : t = d/a (contrôle B3 : pas 3,0)
 // x = f(t²) : une droite de (0 ; 0) à (4,0 s² ; 2,0 m)
 export const XT2 = { t2: 4.0, x: 2.0 };
 export const XT2_PENTE = XT2.x / XT2.t2;                                                // 0,50
@@ -144,7 +144,7 @@ export const S24 = (() => {
     al, m, v0, vLu, tLu, tAB, a, gsin: G * sinD(al),
     f: m * (G * sinD(al) - a), vB: v0 + a * tAB,
     // lectures de la plage acceptée (0,40 à 0,45 m·s⁻¹ à 0,5 s) : a de 0,60 à 0,70
-    aMin: (0.40 - v0) / tLu, aMax: (0.45 - v0) / tLu,
+    vLuMin: 0.40, vLuMax: 0.45, aMin: (0.40 - v0) / tLu, aMax: (0.45 - v0) / tLu,
     fauxV: vLu / tLu, fauxDv: vLu - v0,
     bareme: [0.5, 0.5, 0.5, 0.75],
   };
