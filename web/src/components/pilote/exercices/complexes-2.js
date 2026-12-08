@@ -105,7 +105,7 @@ export const EXERCICES = [
           ],
           correction: [
             { tex: `|z| = \\sqrt{(${rStr(z.re, "tex")})^2 + (${rStr(z.im, "tex")})^2} = ${modStr(r2, "tex")}`, r: "Le module est la distance de $O$ au point." },
-            { tex: `\\cos\\theta = ${cm.c}, \\quad \\sin\\theta = ${cm.s} \\quad\\Rightarrow\\quad \\theta = ${angStr(K(k), "tex")}`, r: "Les deux signes placent le point dans son quadrant." },
+            { tex: `\\begin{aligned} \\cos\\theta &= ${cm.c}, \\quad \\sin\\theta = ${cm.s} \\\\ \\Rightarrow\\quad \\theta &= ${angStr(K(k), "tex")} \\end{aligned}`, r: "Les deux signes placent le point dans son quadrant." },
             { tex: `z = ${polStr(r2, K(k), "tex")}`, r: "Forme exponentielle : $z = re^{i\\theta}$, avec $r > 0$." },
             { tex: `z' = r'(\\cos\\theta' + i\\sin\\theta') = ${T(zb)}`, r: `Avec $\\cos\\theta' = ${cs.c}$ et $\\sin\\theta' = ${cs.s}$ : la partie réelle est $r'\\cos\\theta'$.` },
           ],
@@ -256,7 +256,7 @@ export const EXERCICES = [
           corr.push({ tex: `m' = m + b = ${T(cadd(m, b))}`, r: "On applique l'écriture au point $M$." });
         } else {
           q3 = qcm(h, "Quelle est l'affixe du centre ?", dz(om), [faute(dz(b), "Tu as lu le centre sur $b$. Le centre est le point fixe : il vérifie $\\omega = a\\omega + b$, donc $\\omega = b/(1 - a)$.", "centre lu sur b"), faute(dz(cneg(om)), "Tu as perdu un signe en isolant $\\omega$ : $\\omega(1 - a) = b$, donc $\\omega = b/(1 - a)$, pas $b/(a - 1)$.", "centre au signe perdu : b/(a − 1)")]);
-          corr.push({ tex: `\\omega = a\\omega + b \\iff \\omega(1 - a) = b \\iff \\omega = ${T(om)}`, r: "Le centre est le seul point fixe." });
+          corr.push({ tex: `\\begin{aligned} \\omega = a\\omega + b &\\iff \\omega(1 - a) = b \\\\ &\\iff \\omega = ${T(om)} \\end{aligned}`, r: "Le centre est le seul point fixe." });
         }
         return { enonce: `<p>Soit $f$ la transformation d'écriture complexe $${eqz(a, b)}$.</p>`, questions: [q1, q2, q3], correction: corr };
       }, valide);
