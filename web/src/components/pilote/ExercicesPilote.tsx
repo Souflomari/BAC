@@ -52,15 +52,19 @@ type EtatEx = {
  */
 const FORMULE_MIN_PX = 12.75;
 function ajusterFormules() {
-  document.querySelectorAll<HTMLElement>(".exos-f").forEach((f) => {
+  // les lignes de correction, et les formules détachées d'un énoncé ou d'une question (un système, une fonction
+  // définie par morceaux) : celles-ci ne se plient pas, elles se réduisent seulement
+  document.querySelectorAll<HTMLElement>(".exos-f, .exos-col .katex-display").forEach((f) => {
+    const ligne = f.classList.contains("exos-f");
+    if (!ligne && f.closest(".exos-f")) return;
     f.classList.remove("exos-f-plie");
     f.style.fontSize = "";
     const W = f.clientWidth;
     if (!W || f.scrollWidth <= W + 1) return;
     const t = parseFloat(getComputedStyle(f).fontSize);
     const tenir = () => (t * (W - 2)) / f.scrollWidth;
-    if (tenir() >= FORMULE_MIN_PX) {
-      f.style.fontSize = `${tenir()}px`;
+    if (!ligne || tenir() >= FORMULE_MIN_PX) {
+      f.style.fontSize = `${Math.max(FORMULE_MIN_PX, tenir())}px`;
       return;
     }
     f.classList.add("exos-f-plie");

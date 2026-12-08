@@ -84,7 +84,7 @@
 /* aucune transition dans une formule : avec « réduire les animations », la règle globale donne 0,01 ms à toute
    transition, et tout changement de style devient asynchrone ; la mesure prise juste après (ajusterFormules)
    lisait alors l'état d'avant, et la formule restait dépliée, ses morceaux les uns sur les autres */
-.exos-f, .exos-f * { transition: none !important; }
+.exos-f, .exos-f *, .exos-col .katex-display, .exos-col .katex-display * { transition: none !important; }
 /* une formule qui ne tient pas, même réduite au corps plancher : elle se plie aux signes de relation, les lignes
    de suite en retrait (ExercicesPilote, ajusterFormules) */
 .exos-f.exos-f-plie .katex-display > .katex { white-space: normal; text-align: left; }
