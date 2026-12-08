@@ -16,6 +16,8 @@
  *                         dépassent jamais ; sinon le lot n'est pas envoyé (code 4).
  *   --dossier <chemin>    dossier de travail (défaut : <tmp>/solveur-api). Hors du dépôt : il contient notre clé.
  *   --tirages <n>         tirages par gabarit d'exercice (graines 1..n, comme questionnaire.mjs ; défaut 3)
+ *   --graines <a-b>       à la place de --tirages : les graines a..b (pour ajouter des tirages à un passage déjà fait)
+ *   --sans-etapes         ne pose pas les questions d'étape (elles ne changent pas d'un passage à l'autre) : pas de captures
  *   --base <url>          un serveur `next start` déjà lancé (sinon le script en lance un sur le build)
  *   --sans-second         ne demande pas le second avis sur les désaccords
  *   --a-blanc             prépare et estime, n'envoie rien
@@ -50,7 +52,9 @@ const a = (nom) => args.includes(nom);
 const usage = (m) => { if (m) console.error(m); console.error("usage :\n  node scripts/solveur-api.mjs --essai <leçon> --plafond <dollars>\n  node scripts/solveur-api.mjs (--toutes | --lecons a,b) --plafond <dollars> [--tirages 3] [--dossier d] [--base url] [--sans-second] [--a-blanc]\n  node scripts/solveur-api.mjs --rapport <fichier.md> [--dossier d]"); process.exit(2); };
 
 const DOSSIER = path.resolve(val("--dossier", path.join(os.tmpdir(), "solveur-api")));
-const TIRAGES = Number(val("--tirages", 3));
+const [G0, G1] = val("--graines") ? val("--graines").split("-").map(Number) : [1, Number(val("--tirages", 3))];
+const TIRAGES = G1 - G0 + 1;
+const SANS_ETAPES = a("--sans-etapes");
 const PLAFOND = val("--plafond") == null ? null : Number(val("--plafond"));
 const CONNUS = pilotesConnus();
 const LECONS = val("--essai") ? [val("--essai")] : a("--toutes") ? CONNUS : (val("--lecons", "") || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -58,7 +62,7 @@ const RAPPORT = val("--rapport");
 if (!LECONS.length && !RAPPORT) usage();
 for (const n of LECONS) if (!CONNUS.includes(n)) usage(`leçon inconnue : ${n} (connues : ${CONNUS.join(", ")})`);
 if (LECONS.length && !a("--a-blanc") && !(PLAFOND > 0)) usage("--plafond <dollars> est obligatoire.");
-if (!(TIRAGES >= 0)) usage("--tirages : un entier positif ou nul.");
+if (!(G0 >= 1) || !(TIRAGES >= 0)) usage("--tirages : un entier positif ou nul ; --graines : a-b avec 1 ≤ a ≤ b.");
 
 /* ------------------------------------------------------------------------------------------- les modèles */
 /** Dollars par million de jetons (prix publics de l'API au 2026-11) ; un lot coûte la moitié. */
@@ -220,10 +224,10 @@ async function preparer(nom) {
   const sansCapture = [];
   const paris = [];
   const { BEATS, STEPS } = await chargerEtapes(nom);
-  const cap = await captures(nom);
+  const cap = SANS_ETAPES ? { dir: "", index: { etapes: [] } } : await captures(nom);
   const parCle = new Map(cap.index.etapes.map((e) => [e.cle, e]));
 
-  for (const [beat, liste] of etapesParPartie(STEPS)) {
+  for (const [beat, liste] of SANS_ETAPES ? [] : etapesParPartie(STEPS)) {
     const partie = brut((BEATS[beat] && BEATS[beat].name) || `partie ${beat + 1}`);
     liste.forEach(([st, i], rang) => {
       const P = st.verifie || st.pari;
@@ -253,7 +257,7 @@ async function preparer(nom) {
   if (sansCapture.length) nonCouvert.push(`${sansCapture.length} question(s) d'étape posée(s) SANS capture, sur le texte seul (${(cap.index.blocages || []).join(" ; ") || "étape non capturée"}) : ${sansCapture.join(", ")}`);
   const figures = [];
   (TIRAGES > 0 ? CATALOGUE[nom] || [] : []).forEach((ex, n) => {
-    for (let g = 1; g <= TIRAGES; g++) {
+    for (let g = G0; g <= G1; g++) {
       let t;
       try { t = ex.gen(hasard(g)); } catch (err) { nonCouvert.push(`exercice ${n + 1} (${ex.id}), graine ${g} : le gabarit plante (${err.message})`); continue; }
       const enonce = propre(t.enonce);

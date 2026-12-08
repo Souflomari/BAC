@@ -248,24 +248,51 @@ critique.
   fois par cette limite le 7 décembre (toutes ses étapes vertes jusque-là). La limite est à 40 minutes. Avec
   seize leçons, parcourir chacune de bout en bout prend près de neuf minutes : à la vingtième, ce job sera à
   couper en deux.
-  (7) **Nuit du 7 au 8 décembre : trois séances filles lancées le 7 décembre à 17 h 52 UTC**, chacune sur sa
-  branche, avec sa PR brouillon vers la branche de travail, arrêt à 2 h UTC le 8 : **limites et continuité**
-  (`lecon/limites`, chaîne `lecon`, rapport 35) ; **nombres complexes, deuxième partie** (`lecon/complexes-2`,
-  rapport 36) ; **solveur indépendant** par l'API (`outil/solveur-api`, son script n'existe que sur cette branche,
-  rapport 34, PR 25, plafond de 70 $ sur le crédit qui expire le 9 décembre ; la clé n'est lue que dans `BAC_CLE_API`).
-  À 18 h 25 UTC : les deux leçons tournaient, le solveur avait ouvert sa PR et envoyait ses lots. **Le partage
-  avec Neon** (file d'Antigravity, « Lot courant ») : Neon écrit l'évolution spontanée (ligne 3) puis la
-  cinétique (ligne 9) ; les lois de Newton (ligne 2) attendent la décision 7 du propriétaire. Neon n'était pas
-  encore lancé : le propriétaire avait tapé les commandes git hors du dossier du dépôt. **L'usage** : la
-  limite hebdomadaire était en alerte le 7 décembre (remise à zéro le 12 décembre à 20 h UTC) ; le propriétaire
-  a dit avoir une remise à zéro à employer avant le 9 décembre, d'où le lancement. Non fait : rien de ces trois
-  branches n'est relu ni fusionné ici.
-- **Reste, dans l'ordre** : relire et fusionner les PR des trois séances filles et celles de Neon
-  (`git merge --no-commit`, un commit d'ici), puis la chaîne `relectures` sur chaque leçon entrée, les écrans à
-  390 px, les contrôles ; trancher les désaccords que le solveur rapporte ; lecture citée des PDF officiels par
-  l'API sur le crédit de janvier ; plans de `tvi`, de `complexes-3`, de la dérivation et des
-  ondes ; conception de la collecte anonyme et séance supervisée de production. Les PR 3 et 4 (Antigravity, 22 novembre) sont déjà reprises dans la
-  branche : à fermer ; la PR 20 l'est aussi.
+  (7) **Nuit du 7 au 8 décembre : deux leçons de plus et le solveur indépendant, entrés dans la branche de
+  travail.** Trois séances filles lancées le 7 décembre à 17 h 52 UTC ont rendu leurs PR brouillons (25, 26, 27)
+  avant 2 h UTC ; la séance principale les a reprises chacune en un commit, puis relues.
+  **Limites et continuité en un point** (`/pilote/limites`, 33 étapes, huit exercices, rapport 35) et **nombres
+  complexes, deuxième partie** (`/pilote/complexes-2`, 38 étapes, sept exercices, rapport 36) : tous les
+  contrôles passent sur les deux (parcours à 390 px et en sombre, fuites, fuites à l'écran, règles, exercices,
+  catalogue) ; les 71 écrans d’étape et les corrections d'exercices ont été regardés à 390 px par la séance
+  principale, les calculs vus refaits. Limites se lit bien. Complexes 2 est juste, mais sa scène du plan a des
+  étiquettes qui se chevauchent au téléphone et son écran de bilan une ligne coupée : un correcteur y
+  travaillait encore à 4 h UTC (voir « Reste »). La chaîne `lecon` contient déjà les trois lecteurs (écran,
+  science, exercices) : la chaîne `relectures` n'a pas été relancée par-dessus.
+  **Le solveur indépendant** ([`web/scripts/solveur-api.mjs`](../web/scripts/solveur-api.mjs),
+  [rapport 34](revue-externe/rapports/34-solveur-independant.md)) : un modèle qui ne connaît pas nos clés a
+  résolu 2 440 questions des seize leçons d'alors (quatre tirages par gabarit), puis les 208 des deux nouvelles :
+  trois désaccords en tout, aucun sur limites ni complexes 2, **aucune clé fausse**. Tranchés : (a) méiose,
+  cellule en prophase I : les tétrades étaient rangées en colonne sur l'axe de la cellule, là où la métaphase I
+  trace sa plaque ; elles sont maintenant décalées (leçon et exercices) ; (b) RLC libre, étape « rappel » : la
+  question nomme « l'énergie magnétique E_m de la bobine ». Dix questions jugées ambiguës par le solveur ont
+  été reprises par un correcteur dans huit leçons (forme attendue d'une fraction ou d'un taux, orientation dite
+  en mots quand il n'y a pas de figure, décharge de `rc-regimes`, tension de la bobine entière dans
+  `rl-rupture`) ; deux de ses reprises ont été corrigées à la relecture du diff (la convention récepteur dite à
+  l'envers ; le mot « restante » du sujet 2024 retiré à tort). Dépense réelle sur le crédit de l'API : 7,96 $,
+  plus un passage de six tirages de plus par gabarit lancé à 4 h UTC (plafond au pire cas : 62 $).
+  **Trouvé en regardant, et corrigé pour les dix-huit leçons** : (a) une formule de correction plus large que son
+  bloc voyait sa fin cachée à 390 px sans qu'aucun contrôle le dise (75 cas sur trois tirages par exercice, dix
+  leçons). La page des exercices réduit maintenant la formule pour qu'elle tienne, et la plie aux signes de
+  relation si elle ne tiendrait que sous le corps plancher ; `pilotes-exercices-captures` mesure ce défaut :
+  zéro sur les dix-huit leçons. (b) Sous « réduire les animations », la règle globale donne 0,01 ms à toute
+  transition : une mesure prise juste après un changement de style lisait l'état d'avant. Plus aucune
+  transition dans une formule (exercices et lecteur des leçons). (c) `brut()`, qui prépare le questionnaire lu
+  par Neon, coupait les inéquations (« a < b … x > 2 ») : corrigé.
+  **Non fait** : Neon n'a rien rendu (aucune branche `antigravity/` nouvelle : le lanceur n'a pas tourné sur le
+  poste du propriétaire) ; les quatre sujets rangés dans `docs/sujets/_incoming/` ne sont pas reportés ; `pilotes-captures`
+  ne franchit toujours pas radioactivité (étape 15), méiose ni transmission, si bien que 92 questions d'étape de
+  ces leçons ont été posées au solveur sans capture ; les deux leçons de la nuit n'ont été lues par aucun humain.
+  **L'usage** : la limite hebdomadaire est restée en alerte toute la nuit (remise à zéro le 12 décembre à
+  20 h UTC) ; deux agents correcteurs seulement ont été lancés par la séance principale.
+- **Reste, dans l'ordre** : fusionner la correction de complexes 2 quand le correcteur rend (lire son diff,
+  regarder ses captures) ; lire le résultat du passage du solveur à six tirages de plus ; premier lancement de
+  Neon sur les lignes 3 et 9 de la file (évolution spontanée, cinétique), depuis le dossier du dépôt ; les lois
+  de Newton après la décision 7 ; corriger `pilotes-captures` pour les trois leçons et reposer leurs questions
+  d'étape au solveur ; lecture citée des PDF officiels par l'API sur le crédit de janvier ; plans de `tvi`, de
+  `complexes-3`, de la dérivation et des ondes ; conception de la collecte anonyme et séance supervisée de
+  production. Les PR 3, 4, 20, 23, 24, 25, 26 et 27 sont déjà reprises dans la branche : à fermer par le
+  propriétaire.
 
 ## Décisions attendues du propriétaire
 
