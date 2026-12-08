@@ -65,7 +65,8 @@ function svgDroite({ xmax, xs, ymax, ys, xl, yl, pts, ligne, aria, sx = 1, sy = 
   const f = (v, d) => Number(v.toFixed(d)).toString().replace(".", ",");
   for (let i = 0; i <= nx; i += sx) ticks += `${ln(X(i * xs), Y0, X(i * xs), Y0 + 5, 1, 1)}<text x="${X(i * xs).toFixed(1)}" y="${Y0 + 21}" text-anchor="middle" font-size="17" fill="var(--color-text-secondary)">${f(i * xs, 2)}</text>`;
   for (let j = 0; j <= ny; j += sy) ticks += `${ln(X0 - 5, Y(j * ys), X0, Y(j * ys), 1, 1)}<text x="${X0 - 9}" y="${(Y(j * ys) + 6).toFixed(1)}" text-anchor="end" font-size="17" fill="var(--color-text-secondary)">${f(j * ys, 2)}</text>`;
-  const [[a0, b0], [a1, b1]] = ligne;
+  let [[a0, b0], [a1, b1]] = ligne;
+  if (b1 > ymax) { a1 = a0 + ((a1 - a0) * (ymax - b0)) / (b1 - b0); b1 = ymax; }
   const lab = (o) => `<tspan font-style="italic">${o.l.replace(/_(\w)/, '</tspan><tspan font-style="italic" font-size="13" dy="4">$1</tspan><tspan dy="-4">')}</tspan> (${o.u})`;
   return `<svg viewBox="0 0 470 278" width="100%" role="img" aria-label="${aria}" style="max-width:470px;display:block;margin:8px 0">
     ${grid}

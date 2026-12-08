@@ -184,7 +184,7 @@ function jeuTable(ctx, O, D) {
 /* =====================================================================================================
    jeu `piste` : la moto réduite à un point G, dans un virage de rayon R (valeur de la leçon)
    Paramètres : R (m, fixe) · v (m·s⁻¹ : le compteur) · aT (m·s⁻², régime) · s (abscisse le long de la piste, m) ·
-   base (u⃗, n⃗) · acc (a⃗, et ses composantes si comp) · cen (le centre de l'arc) · sf (ΣF⃗) · lect (texte calculé) ·
+   base (u⃗, n⃗) · acc (a⃗, et ses composantes si comp) · cen (le centre de l’arc) · sf (ΣF⃗) · lect (texte calculé) ·
    cpt (le compteur est montré) · ctxt (le texte à côté de G : a_T et a_N côte à côte)
    ===================================================================================================== */
 function jeuPiste(ctx, O, D) {
@@ -193,7 +193,7 @@ function jeuPiste(ctx, O, D) {
   const { L, setC, setT, fleche, ou } = D;
   const K = 10;                                  // px par mètre
   const Rp = R_VIRAGE * K, a1 = ANGLE_ENTREE, a2 = ANGLE_SORTIE;
-  const CX = 470, CY = 330;                      // le centre de l'arc ; le bas de l'arc est en (CX, CY + Rp)
+  const CX = 470, CY = 330;                      // le centre de l’arc ; le bas de l'arc est en (CX, CY + Rp)
   const arcLen = PISTE.arc;                      // m
   const L1 = PISTE.L1, L2 = PISTE.L2;            // les deux droites, m
   const [sx0, sy0] = [CX - Rp * sinD(a1) - L1 * K * cosD(a1), CY + Rp * cosD(a1) - L1 * K * sinD(a1)];
@@ -219,12 +219,12 @@ function jeuPiste(ctx, O, D) {
       const pts = [];
       for (let u = 0; u <= tot + 1e-9; u += 0.5) { const q = sur(u); pts.push([q.x, q.y]); }
       t.piste = E("path", { d: D.ptsPath(pts), class: "k-ink nofill", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
-      // le centre de l'arc et le rayon (dashé)
+      // le centre de l’arc et le rayon (dashé)
       t.cen = E("g", {}, g);
       L(t.cen, "k-dim", 2.5, CX, CY, CX, CY + Rp - 14, { "stroke-dasharray": "9 8" });
       E("circle", { cx: CX, cy: CY, r: 7, class: "s-ink" }, t.cen);
-      lab(t.cen, CX + 16, CY + 8, "centre de l'arc", "nw-l s-ink", "start", 24);
-      t.R = lab(t.cen, CX + 14, CY + Rp / 2, `*R* = ${fr(R_VIRAGE, 0)} m`, "nw-l s-c", "start", 24);
+      lab(t.cen, CX + 16, CY + 8, "centre de l’arc", "nw-l s-ink", "start", 24);
+      t.R = lab(t.cen, CX - 14, CY + Rp / 2 - 30, `*R* = ${fr(R_VIRAGE, 0)} m`, "nw-l s-c", "end", 24);
       // la moto : un point G
       t.G = E("g", {}, g);
       E("circle", { r: 13, class: "s-bg k-ink", "stroke-width": 4 }, t.G);

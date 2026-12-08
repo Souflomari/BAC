@@ -30,7 +30,7 @@ export function LoisDeNewtonPilote() {
             puis la deuxième loi de Newton et le rôle de la masse. Les figures sont des modèles calculés, pas des mesures.
           </li>
           <li>
-            <b>La troisième loi, puis la méthode.</b> Deux corps, deux forces ; système, référentiel, bilan, projection,
+            <b>La troisième loi, puis la méthode.</b> Deux corps, deux forces&#8239;; système, référentiel, bilan, projection,
             sur un plan horizontal puis incliné. Les valeurs sont calculées par le programme.
           </li>
           <li>

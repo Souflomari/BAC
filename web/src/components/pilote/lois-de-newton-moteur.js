@@ -67,7 +67,7 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les pièges du bilan (scène `quiz`) ---------- */
   const QUIZ = [
-    { titre: "Une copie", tag: "projection sur un axe montant", big: "Axe (O, *i⃗*) vers le haut de la pente.", sub: "*P*_{x} = *m*·*g*·sin *α*", r1: "*P⃗* descend, l'axe monte : le signe change", r2: "*P*_{x} = −*m*·*g*·sin *α*" },
+    { titre: "Une copie", tag: "projection sur un axe montant", big: "Axe (O, *i⃗*) vers le haut de la pente.", sub: "*P*_{x} = *m*·*g*·sin *α*", r1: "*P⃗* descend, l’axe monte : le signe change", r2: "*P*_{x} = −*m*·*g*·sin *α*" },
     { titre: "Une copie", tag: "pente de x = f(t²)", big: `*x* = f(*t*²) est une droite de pente ${cq2} ${uv.replace("⁻¹", "^{−1}")}`, sub: `donc *a* = ${cq2} m·s^{−2}`, r1: "*x* = ½·*a*·*t*² : la pente vaut *a*/2", r2: `*a* = ${cq2a} m·s^{−2}` },
     { titre: "Une copie", tag: "réaction du plan", big: "Sur le plan incliné,", sub: "*R*_{N} = *m*·*g*", r1: "*R*_{N} compense la composante perpendiculaire", r2: "*R*_{N} = *m*·*g*·cos *α*" },
     { titre: "Une copie", tag: "x(t) depuis le repos", big: `Parti du repos, *a* = ${cq4a} m·s^{−2}.`, sub: `*x* = *a*·*t*², donc *x*(${cq4t} s) = ${cq4f} m`, r1: "*x* = ½·*a*·*t*²", r2: `*x*(${cq4t} s) = ${cq4x} m` },
@@ -76,8 +76,8 @@ return monterLecon(root, (ctx) => {
     ["Une force ne fait pas avancer : elle change la vitesse.", "sans force, la vitesse se conserve (inertie)"],
     ["*a⃗* = d*v⃗*/d*t* en m·s^{−2} ; *a*_{x} = d²*x*/d*t*²", "virage : *a*_{T} = d*v*/d*t*, *a*_{N} = *v*²/ρ vers le centre"],
     ["*a⃗*·*v⃗* > 0 : accéléré ; *a⃗*·*v⃗* < 0 : retardé", "seule la composante tangente compte"],
-    ["Σ*F⃗*_{ext} = *m*·*a⃗*_{G}, dans un référentiel galiléen", "G : centre d'inertie ; *m* mesure l'inertie"],
-    ["*F⃗*_{A→B} = −*F⃗*_{B→A}", "deux forces, deux corps : elles ne s'annulent pas"],
+    ["Σ*F⃗*_{ext} = *m*·*a⃗*_{G}, dans un référentiel galiléen", "G : centre d’inertie ; *m* mesure l’inertie"],
+    ["*F⃗*_{A→B} = −*F⃗*_{B→A}", "deux forces, deux corps : elles ne s’annulent pas"],
     ["Méthode : système, référentiel, bilan, loi, projection", "*m*·*g*·sin *α* le long du plan ; *R⃗* = *R⃗*_{N} + *f⃗*"],
   ];
 
