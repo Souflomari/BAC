@@ -80,3 +80,33 @@ Non vérifié : les révélations à 390 px ; le thème sombre à 1280 ; la page
 **Science.** Non recalculé : la lecture de la figure R 2024 (point 0,5 s ; 0,42 m·s⁻¹, pente 0,639 du plan), transcription de `docs/sujets/_incoming/pc-spc-2024-r.md` crue sur parole ; la traduction française des Principia (citation du cheval, première loi) et l'affirmation historique sur Galilée ; l'usage de v_G = b·t + c en 2017 N question 1.2 (grep seul) ; le rendu pixel des scènes au-delà des positions lues dans le code ; le rendu KaTeX des vecteurs et indices du panneau ; les énoncés d'exercice en affichage final (formats frTex comme « 30,0° ») ; le catalogue d'apprentissage et `content/pc/lois-de-newton/*.yaml` ; la bible M1/M3 au-delà des lignes lues.
 
 **Exercices.** Examinés : 7 gabarits, 22 à 26 tirages chacun, comptages sur 1000 à 2000 graines (4000 pour les balayages). Restent : le rendu visuel KaTeX et SVG dans le navigateur, la largeur téléphone, l'affichage réel du titre de l'exercice 2 (déduit du code) ; la concordance des chiffres significatifs avec la leçon (sondage seulement) ; la comparaison des formes « 2011 N », « 2019 N », « 2022 R », « 2024 R » aux sujets originaux ; les identifiants de capacités (`pilotes-exercices.mjs` sur 400 tirages ne signale rien) ; la tolérance de 2 % de l'exercice 5 pour un élève qui arrondit sin α à deux décimales (graine 13 : 0,98 contre 1, exactement la limite) ; les banques YAML items.yaml et bank.yaml.
+
+## Vérification, tour 1
+
+Relecture du commit 23d2a00 (1280×800 et 390×844, mouvement réel). Corrections du tour 2, point par point.
+
+**Bloquants**
+- **bac2-ed** : corrigé. Le solide revient sur OA (x = 0,45, son bord droit à A) ; F⃗ n'agit que sur OA.
+- **plan-ed** : corrigé. Repère hors sujet raccourci (72 px) et posé à xo = 0,97, solide à x = 0,3 : i⃗ et f⃗ ne se touchent plus.
+- **bac-ed** : corrigé. Le nom de l'axe i⃗₁ passe sous le plan, le solide est à x = 0,45 : f⃗ et i⃗₁ sont séparés.
+
+**À corriger**
+- **livre** : corrigé. P⃗ (depuis G) et R⃗ (depuis le contact) décalées de 14 px, avec un point en G et un point de contact.
+- **horizontal, coupe-pari** : corrigé. Étiquette de f⃗ et de F⃗ au-delà du bord du solide quand la flèche finit dedans ; F⃗ remontée de 18 px (plus de double flèche) ; aucune marque de chronophotographie avant la question.
+- **virage-pari, an-calc** : corrigé. Étiquette de a⃗ décalée de 24 px le long de la tangente.
+- **frein** : corrigé en partie. v⃗₀ s'efface quand les points sont tracés, a⃗ passe au-dessus des Mᵢ, Δv⃗ rapproché de sa flèche. Non corrigé : échelle plus grande et noms de M₄ et M₆ (les noms sont éclaircis à dessein quand les points se serrent).
+- **delta, cote-pari** : corrigé. Étiquette de v⃗ᵢ relevée de 52 px, hors des noms des Mᵢ suivants.
+- **composante** : corrigé. Axes estompés au-delà de 70° ; noms des composantes masqués hors de 8° à 50° ; m·g·cos α passe de l'autre côté de sa flèche ; solide à x = 0,4 (i⃗ hors du coin).
+- **nature** : corrigé. a_T au-dessus-gauche de sa flèche, hors de la piste ; les deux lectures séparées par « ; ».
+- **fin (paris)** : corrigé. « sans force horizontale » et « même intensité, des sens opposés ».
+
+**À discuter**
+- **masse-pari** : corrigé. 0,50 puis 1,00 kg, sans valeur intermédiaire.
+- **coupe-pari** : corrigé (voir plus haut).
+- **retour** : corrigé. Coupe franche entre scènes (CSS propre à la leçon, `.scene { transition: none }`).
+- **horaire-x** : corrigé par le texte (« ici dessiné plus bas sur le plan »).
+- **exercice 3 (passager)** : corrigé. « se déplace avec le train, car il y est assis » (longueur proche des leurres).
+
+**Contrôles** : build, parcours 1280 et 390 (0 défaut), fuites 0 (plafond 0), règles, exercices (2100 tirages), captures d'exercices, token-gate, contrast-gate, syntaxe, tsc, catalogue --strict, typographie : verts.
+
+**Non vérifié** : thème sombre, 900 et 1024 px, révélations à 390 px, exercices au-delà de l'exercice 3, téléphone réel.
