@@ -62,7 +62,6 @@ export default {
       "paramètre égalé à la limite d’un seul morceau": "limites.parametre-limite-seule",
       "signe perdu en déplaçant un terme": "limites.signe-deplace",
       "une seule limite latérale vérifiée": "limites.laterales-oubliees",
-      "continuité refusée : deux formules": "limites.continuite-refusee",
     },
     "continuite-droite": {
       "« 0/0 » prise pour 0": "limites.forme-prise-pour-valeur",

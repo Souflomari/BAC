@@ -258,7 +258,7 @@ export const EXERCICES = [
     titre: "Deux formules, un point",
     niveau: 2,
     capacites: CAP,
-    erreurs: ["paramètre égalé à la limite d’un seul morceau", "signe perdu en déplaçant un terme", "une seule limite latérale vérifiée", "continuité refusée : deux formules"],
+    erreurs: ["paramètre égalé à la limite d’un seul morceau", "signe perdu en déplaçant un terme", "une seule limite latérale vérifiée"],
     gen(h) {
       const P2 = h.pick([
         { tex: "x^{2}", f: (x) => x * x },
@@ -277,13 +277,12 @@ export const EXERCICES = [
       const q2 = sansDoublon([
         { t: `$s(${a}) = ${lg}$ : la valeur en ${mn(a)} est égale à la limite à gauche`, ok: true },
         { t: `$m = ${lg}$ : le paramètre est égal à la limite à gauche`, fb: `Tu as égalé $m$ à la limite à gauche. C’est $s(${a}) = ${P2.f(a)} + m$, la valeur en ${mn(a)}, qui doit être égale à la limite à gauche.`, erreur: "paramètre égalé à la limite d’un seul morceau" },
-        { t: `$${lg}$ existe : la continuité ne demande rien de plus`, fb: `La limite à droite vaut $s(${a})$ pour toute valeur de $m$ ; c’est l’égalité de la limite à gauche et de $s(${a})$ qui fixe $m$.`, erreur: "une seule limite latérale vérifiée" },
-        { t: `$s$ change de formule en ${mn(a)} : aucune égalité ne la rend continue`, fb: "Tu as vu le changement de formule comme une rupture. Il suffit que la valeur et les deux limites soient égales : cette égalité fixe $m$.", erreur: "continuité refusée : deux formules" },
+        { t: `$s(${a}) = \\lim_{x \\to ${a}^{+}} s(x)$ : la valeur en ${mn(a)} est égale à la limite à droite`, fb: `Cette égalité est vraie pour toute valeur de $m$ : à droite, $s$ est un polynôme, sa limite est sa valeur. C’est l’égalité de $s(${a})$ et de la limite à gauche qui fixe $m$.`, erreur: "une seule limite latérale vérifiée" },
       ]);
       return {
         enonce: `<p>Soit $s$ la fonction définie sur $\\mathbb{R}$ par :</p><p>$$s(x) = \\begin{cases} ${poly([k, b])} & \\text{si } x < ${a} \\\\ ${P2.tex} + m & \\text{si } x \\geq ${a} \\end{cases}$$</p><p>où $m$ est un nombre réel.</p>`,
         questions: [
-          { type: "qcm", q: `Quelle égalité écrire pour que $s$ soit continue au point ${mn(a)} ?`, sujet: "l’égalité qui exprime la continuité en un point", options: h.melange(q2) },
+          { type: "qcm", q: `Pour que $s$ soit continue au point ${mn(a)}, quelle égalité impose une condition sur $m$ ?`, sujet: "l’égalité qui exprime la continuité en un point", options: h.melange(q2) },
           { type: "nombre", q: `Déterminer $m$ pour que $s$ soit continue au point ${mn(a)}.`, sujet: "recoller deux formules en un point", reponse: m, tol: TOL, indice: `$s(${a})$ se calcule avec la formule de $x \\geq ${a}$ ; la limite à gauche, avec celle de $x < ${a}$.`, pieges: ps },
         ],
         correction: [
@@ -322,7 +321,7 @@ export const EXERCICES = [
           { t: "$f$ n’est pas continue à droite au point $0$ : la limite à droite est différente de $f(0)$", ok: true },
           { t: `$f$ est continue à droite au point $0$ : $f(0) = ${c}$ existe`, fb: "Tu as pris la valeur donnée pour la limite. Être définie en 0 ne suffit pas : il faut que la limite à droite soit égale à $f(0)$.", erreur: "valeur donnée prise pour la limite" },
           { t: "$f$ est continue à droite au point $0$ : la limite à droite existe", fb: `Tu as pris l’existence de la limite pour la continuité. La limite à droite existe, elle vaut $${nb(lim)}$, mais elle doit être égale à $f(0) = ${c}$.`, erreur: "existence de la limite prise pour la continuité" },
-          { t: "$f$ n’est pas continue à droite au point $0$ : la limite à droite n’existe pas", fb: `Tu as lu « 0/0 » comme une absence de limite. C’est une forme indéterminée : on simplifie par $x$, et la limite existe, elle vaut $${nb(lim)}$. C’est l’écart avec $f(0) = ${c}$ qui rompt la continuité.`, erreur: "forme indéterminée prise pour une absence de limite" },
+          { t: "on ne peut pas conclure : la limite en $0$ est de la forme « $0/0$ »", fb: `Tu as lu « 0/0 » comme une absence de limite. C’est une forme indéterminée : on simplifie par $x$, et la limite existe, elle vaut $${nb(lim)}$. On la compare alors à $f(0) = ${c}$.`, erreur: "forme indéterminée prise pour une absence de limite" },
         ])) });
       } else if (mode === "egal") {
         questions.push({ type: "qcm", q: "Etudier la continuité à droite de $f$ au point $0$ : que conclure ?", sujet: "comparer la limite et la valeur", options: h.melange(sansDoublon([
@@ -399,7 +398,7 @@ export const EXERCICES = [
           { t: "on ne peut pas conclure : les deux bornes n’ont pas la même limite", ok: true },
           { t: "$f(x)$ tend vers $0$", fb: "Tu as retenu la limite d’une seule borne, celle de gauche. Pour conclure, il faut que les deux bornes aient la même limite : ici, 0 et 1.", erreur: "la limite d’une seule borne retenue" },
           { t: "$f(x)$ tend vers $1$", fb: "Tu as retenu la limite d’une seule borne, celle de droite. Pour conclure, il faut que les deux bornes aient la même limite : ici, 0 et 1.", erreur: "la limite d’une seule borne retenue" },
-          { t: "on ne peut rien dire sans la formule de $f$", fb: "Tu as cru qu’il faut la formule de $f$. Ici on ne conclut pas, mais pour une autre raison : les deux bornes n’ont pas la même limite, 0 et 1.", erreur: "la formule de f jugée nécessaire" },
+          { t: "$f$ est bornée, mais n’a pas de limite", fb: "Tu as lu l’encadrement comme une preuve qu’il n’y a pas de limite. Il ne dit pas cela : $f$ peut avoir une limite entre 0 et 1, ou ne pas en avoir. On ne peut pas conclure.", erreur: "encadrer pris pour borner" },
         ] : [
           { t: "$f(x)$ tend vers $0$", ok: true },
           { t: "$f$ est bornée, mais n’a pas de limite", fb: "Tu as lu l’encadrement comme une simple borne. Les deux bornes tendent vers 0 : elles coincent $f$.", erreur: "encadrer pris pour borner" },

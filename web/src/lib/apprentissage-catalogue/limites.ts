@@ -94,11 +94,10 @@ export const LIMITES: CatalogueLecon = {
       },
     },
     "continuite-morceaux": {
-      capacites: ["maths-sexp 1.2.1", "maths-sm 1.2.1"], niveau: 2, optionsQcm: 4,
+      capacites: ["maths-sexp 1.2.1", "maths-sm 1.2.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "une seule limite latérale vérifiée": "limites.laterales-oubliees",
         "paramètre égalé à la limite d’un seul morceau": "limites.parametre-limite-seule",
-        "continuité refusée : deux formules": "limites.continuite-refusee",
+        "une seule limite latérale vérifiée": "limites.laterales-oubliees",
         "signe perdu en déplaçant un terme": "limites.signe-deplace",
       },
     },

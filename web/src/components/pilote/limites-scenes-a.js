@@ -98,7 +98,7 @@ const LIST = {
     courbes: [COURBE(FN.quot)], lec: null, asy: { h: QUOT.lim, tag: "", long: `asymptote horizontale *y* = ${ent(QUOT.lim)}` } },
   trou: { titre: "f(2) n’existe pas", sous: "f(*x*) = (*x*^{2} + *x* − 6) / (*x* − 2)", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.trou)], lec: (x) => `f(${fr(x, 2)}) = ${fr(FN.trou(x), 2)}`, lecPos: "tr",
-    hole: { x: TROU.a, y: TROU.lim, lab: "f(2) n’existe pas : un trou" }, eq: "f(*x*) = *x* + 3 pour *x* ≠ 2", eqPos: "br" },
+    hole: { x: TROU.a, y: TROU.lim, lab: "f(2) n’existe pas : un trou" }, eq: "f(*x*) = *x* + 3 pour *x* ≠ 2", eqPos: "br", lecSansEq: true },
   zz: { titre: "Un autre 0/0", sous: "g(*x*) = (*x*^{2} − 5*x* + 6) / (*x*^{2} − 4)", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.zz, { poles: [-ZZ.a] })], lec: null, hole: { x: ZZ.a, y: ZZ.lim, lab: "" } },
   conj: { titre: "Une racine carrée", sous: "k(*x*) = (√*x* − 2) / (*x* − 4)", xl: "*x*", yl: "*y*",
@@ -224,8 +224,9 @@ scene("lim", {
     };
     [[this.gx, graduations(W.x0, W.x1), false, 1], [this.gy, graduations(W.y0, W.y1), true, p.gry]].forEach(([pool, list, vert, vis]) => {
       const vus = new Set(); this._puis = (vert ? Math.max(Math.abs(W.y0), Math.abs(W.y1)) : Math.max(Math.abs(W.x0), Math.abs(W.x1))) >= 3e5;
-      // au téléphone, un repère sur deux quand l'étiquette est longue (« 120 000 » ne tient pas à côté de « 100 000 »)
-      list.forEach(({ v, a, s }) => { if (TEL.matches && !vert && etiq(v, s, this._puis).length > 5 && Math.round(v / s) % 2) return; vus.add(v); tick(pool, v, a * vis, s, vert); });
+      // au téléphone, un repère sur deux sur tout l'axe dès qu'une étiquette visible est longue (« 120 000 » ne tient pas à côté de « 100 000 ») : la graduation reste régulière
+      const unSurDeux = TEL.matches && !vert && list.some(({ v, a, s }) => a > 0.5 && etiq(v, s, this._puis).length > 5);
+      list.forEach(({ v, a, s }) => { if (unSurDeux && Math.round(v / s) % 2) return; vus.add(v); tick(pool, v, a * vis, s, vert); });
       pool.forEach((e, k) => { if (!vus.has(k)) { show(e.l, 0); show(e.t, 0); } });
       if (pool.size > 90) pool.forEach((e, k) => { if (!vus.has(k)) { e.l.remove(); e.t.remove(); pool.delete(k); } });
     });
@@ -301,7 +302,7 @@ scene("lim", {
     // l'équation sous la courbe, les lectures
     if (f.eq) { setFx(this.tEq, f.eq); const [qx, qy, an] = POS[f.eqPos || "tr"]; this.tEq.setAttribute("x", qx); this.tEq.setAttribute("y", qy); this.tEq.setAttribute("text-anchor", an); show(this.tEq, p.eq); } else show(this.tEq, 0);
     // les lectures : celles des trois points, ou celles du curseur
-    const lignes = p.cur > 0.5 && f.cur ? f.cur(p.tt) : f.lec && !(f.eq && p.eq > 0.01) ? [0, 1, 2].filter((i) => p.np - i > 0.5).map((i) => f.lec(xs[i])) : [];
+    const lignes = p.cur > 0.5 && f.cur ? f.cur(p.tt) : f.lec && !(f.lecSansEq && p.eq > 0.01) ? [0, 1, 2].filter((i) => p.np - i > 0.5).map((i) => f.lec(xs[i])) : [];
     const [lx, ly, la] = POS[f.lecPos || "tl"];
     this.tLect.forEach((t, i) => {
       setFx(t, lignes[i] || ""); t.setAttribute("x", lx); t.setAttribute("y", ly + i * 30); t.setAttribute("text-anchor", la);
