@@ -617,7 +617,7 @@ export const EXERCICES = [
     erreurs: ["divisions lues comme des unités", "division par la sensibilité", "bornes A et B mal identifiées"],
     gen(h) {
       const sv = h.pick([0.5, 2]), shU = h.pick([["ms", 1e-3], ["s", 1]]), sh = shU[0] === "ms" ? h.pick([0.5, 2, 5, 10, 20]) : h.pick([0.1, 0.2, 0.5]), hNe = h.pick([4, 5, 6]);
-      const divTau = h.pick([1.6, 2, 2.4, 3.2, 4]), E = hNe * sv, tau = divTau * sh * shU[1], tolT = { rel: 0.05 };
+      const divTau = h.pick([1.6, 2, 2.4, 3.2, 4]), E = hNe * sv, tau = divTau * sh * shU[1], tolT = { rel: Math.max(0.05, 0.105 / divTau) }; // une lecture à 0,1 division près est juste (1,5 pour 1,6 : rapport 34, passage à dix tirages)
       const tauU = divTau * sh, unite = shU[0];
       return {
         enonce: `<p>On charge un condensateur à travers un conducteur ohmique ; la voie $Y_1$ d’un oscilloscope est branchée sur l’armature A du condensateur et la masse sur l’armature B. La sensibilité verticale est de $${num(sv, 2)}\\ \\text{V/div}$ et la sensibilité horizontale de $${num(sh, 2)}\\ \\text{${unite}/div}$. La tangente à l’origine est tracée en pointillés.</p>`,
