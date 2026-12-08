@@ -45,12 +45,16 @@ const POS = { 1: 0, 2: 1, 3: 2, 6: 3 };
 const rmod = (r2) => { const [f, m] = sqrtInt(r2); const x = R(); x[POS[m]] = Q(f); return x; };
 /** une écriture complexe z' = (a) z + b, sans signes qui se touchent */
 const simple = (s) => /^(\d+|i|\d*\\sqrt\{\d+\}|\\dfrac\{\d+\}\{\d+\}|\d*i)$/.test(s);
-const fact = (a) => { const s = T(a); return simple(s) ? s : `(${s})`; };
-const cste = (b) => { const s = T(b), o = T(cneg(b)); if (/ [+-] /.test(s)) return s.startsWith("-") ? ` - ${s.slice(1)}` : ` + ${s}`; return s.startsWith("-") && simple(o) ? ` - ${o}` : simple(s) ? ` + ${s}` : ` + (${s})`; };
+/** des parenthèses à la hauteur du contenu quand il porte une fraction */
+const par = (s) => (/\\d?frac/.test(s) ? `\\left(${s}\\right)` : `(${s})`);
+/** une écriture complexe longue, coupée à son premier signe + ou − hors parenthèses (dans un \begin{aligned}, après « &= ») */
+const coupe = (s) => { let d = 0; if (s.length < 50) return s; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === "(" || c === "{") d++; else if (c === ")" || c === "}") d--; else if (!d && i > 0 && c === " " && (s[i + 1] === "+" || s[i + 1] === "-") && s[i + 2] === " ") return `${s.slice(0, i)}\\\\ &\\quad ${s.slice(i + 1)}`; } return s; };
+const fact = (a) => { const s = T(a); return simple(s) ? s : par(s); };
+const cste = (b) => { const s = T(b), o = T(cneg(b)); if (/ [+-] /.test(s)) return s.startsWith("-") ? ` - ${s.slice(1)}` : ` + ${s}`; return s.startsWith("-") && simple(o) ? ` - ${o}` : simple(s) ? ` + ${s}` : ` + ${par(s)}`; };
 /** le coefficient en tête d'une écriture : « −2z », « (…)z » */
 const tete = (a) => { const s = T(a); return /^-?(\d+|i|\d*i|\\dfrac\{\d+\}\{\d+\})$/.test(s) ? s : fact(a); };
 /** z − ω, écrit comme on l'écrit à la main : « − (3 + 3i) », « + 2 » */
-const moins = (o) => { const s = T(o); if (s.startsWith("-") && simple(T(cneg(o)))) return ` + ${T(cneg(o))}`; return simple(s) ? ` - ${s}` : ` - (${s})`; };
+const moins = (o) => { const s = T(o); if (s.startsWith("-") && simple(T(cneg(o)))) return ` + ${T(cneg(o))}`; return simple(s) ? ` - ${s}` : ` - ${par(s)}`; };
 const eqz = (a, b) => `z' = ${ceq(a, C(1)) ? "" : tete(a)}z${rzero(b.re) && rzero(b.im) ? "" : cste(b)}`;
 const cosK = (k) => { const [c, s] = cosSin(k); return { c: rStr(c, "tex"), s: rStr(s, "tex") }; };
 const R2S = [1, 2, 4, 3, 8, 12, 16, 6];
@@ -104,7 +108,7 @@ export const EXERCICES = [
               faute(dz(ab), "Tu as pris les valeurs remarquables sans le signe du quadrant : $\\theta'$ est hors du premier quadrant, au moins un des deux signes est négatif.", "signe du quadrant perdu")]),
           ],
           correction: [
-            { tex: `|z| = \\sqrt{(${rStr(z.re, "tex")})^2 + (${rStr(z.im, "tex")})^2} = ${modStr(r2, "tex")}`, r: "Le module est la distance de $O$ au point." },
+            { tex: `|z| = \\sqrt{${par(rStr(z.re, "tex"))}^2 + ${par(rStr(z.im, "tex"))}^2} = ${modStr(r2, "tex")}`, r: "Le module est la distance de $O$ au point." },
             { tex: `\\begin{aligned} \\cos\\theta &= ${cm.c}, \\quad \\sin\\theta = ${cm.s} \\\\ \\Rightarrow\\quad \\theta &= ${angStr(K(k), "tex")} \\end{aligned}`, r: "Les deux signes placent le point dans son quadrant." },
             { tex: `z = ${polStr(r2, K(k), "tex")}`, r: "Forme exponentielle : $z = re^{i\\theta}$, avec $r > 0$." },
             { tex: `z' = r'(\\cos\\theta' + i\\sin\\theta') = ${T(zb)}`, r: `Avec $\\cos\\theta' = ${cs.c}$ et $\\sin\\theta' = ${cs.s}$ : la partie réelle est $r'\\cos\\theta'$.` },
@@ -148,7 +152,7 @@ export const EXERCICES = [
           correction: [
             { tex: `|z_1 z_2| = |z_1||z_2| = ${modStr(ra * rb, "tex")}`, r: "Les modules se multiplient." },
             { tex: `\\arg\\dfrac{z_1}{z_2} \\equiv ${angStr(K(ka - kb), "tex")}\\ [2\\pi]`, r: "Un quotient retranche l'argument du dénominateur." },
-            { tex: `|z_1|^{${n}} = (${modStr(ra, "tex")})^{${n}} = ${modStr(ra ** n, "tex")}`, r: "Le module à la puissance $n$." },
+            { tex: `|z_1|^{${n}} = ${par(modStr(ra, "tex"))}^{${n}} = ${modStr(ra ** n, "tex")}`, r: "Le module à la puissance $n$." },
             { tex: `${n}\\arg z_1 = ${angStr(ka * n, "tex")}${ka * n !== K(ka * n) ? ` \\equiv ${angStr(K(ka * n), "tex")}\\ [2\\pi]` : ""}`, r: "Moivre : l'argument fois $n$, réduit modulo $2\\pi$." },
             { tex: `z_1^{${n}} = ${polStr(ra ** n, K(ka * n), "tex")}`, r: "On écrit le résultat avec l'argument réduit." },
             { tex: `${kmin}\\theta = ${angStr(ka * kmin, "tex")} \\equiv 0\\ [\\pi], \\quad n = ${kmin}`, r: "$z_1^n$ est réel quand $n\\theta \\equiv 0\\ [\\pi]$ : on cherche le plus petit $n$." },
@@ -250,7 +254,7 @@ export const EXERCICES = [
         }
         if (type !== "translation" && ceq(om, C(0))) {
           q3 = qcm(h, `Quelle est l'affixe de l'image du point $M$ d'affixe $m = ${T(m)}$ ?`, dz(cmul(a, m)), [faute(dz(cmul(cconj(a), m)), "Tu as pris le conjugué du coefficient : un angle se compte dans le sens direct, avec $a$ lui-même.", "angle de signe perdu"), faute(dz(cadd(m, a)), "Tu as ajouté $a$ : le coefficient de $z$ multiplie, il n'ajoute pas.", "translation confondue avec une autre transformation")]);
-          corr.push({ tex: `m' = am = ${T(cmul(a, m))}`, r: "Le centre est $O$ : $z' = az$ s'applique au point $M$." });
+          corr.push({ tex: `\\begin{aligned}m' &= am\\\\ &= ${T(cmul(a, m))}\\end{aligned}`, r: "Le centre est $O$ : $z' = az$ s'applique au point $M$." });
         } else if (type === "translation") {
           q3 = qcm(h, `Quelle est l'affixe de l'image du point $M$ d'affixe $m = ${T(m)}$ ?`, dz(cadd(m, b)), [faute(dz(csub(m, b)), "Tu as retranché $b$ : la translation ajoute $b$.", "image par la translation de sens inversé"), faute(dz(csub(b, m)), "Tu as retranché $m$ de $b$ : l'image est $m + b$.", "b − m au lieu de m + b")]);
           corr.push({ tex: `m' = m + b = ${T(cadd(m, b))}`, r: "On applique l'écriture au point $M$." });
@@ -293,7 +297,7 @@ export const EXERCICES = [
           enonce: `<p>Dans le plan complexe, on considère les points $A$, $B$ et $C$ d'affixes $a = ${T(a)}$, $b = ${T(b)}$ et $c = ${T(c)}$.</p>`,
           questions: qs,
           correction: [
-            { tex: `c - a = ${T(cu)}, \\quad b - a = ${T(u)}`, r: "Les affixes de $\\overrightarrow{AC}$ et de $\\overrightarrow{AB}$ : l'extrémité moins l'origine." },
+            { tex: `\\begin{aligned}c - a &= ${coupe(T(cu))}\\\\ b - a &= ${coupe(T(u))}\\end{aligned}`, r: "Les affixes de $\\overrightarrow{AC}$ et de $\\overrightarrow{AB}$ : l'extrémité moins l'origine." },
             { tex: `\\dfrac{c - a}{b - a} = ${T(q)}`, r: "On calcule le quotient." },
             { t: conc[0] + "." },
             ...(kind !== "reel" ? [{ tex: `(\\overrightarrow{AB}, \\overrightarrow{AC}) \\equiv \\arg\\dfrac{c - a}{b - a} \\equiv ${angStr(K(ka), "tex")}\\ [2\\pi]`, r: "L'argument du quotient est l'angle orienté en $A$." }] : []),

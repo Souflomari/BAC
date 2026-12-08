@@ -32,12 +32,13 @@ scene("end", {
   build(g) {
     g = E("g", { class: "c2-fin" }, g);
     fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
-    const I = [["Un argument se lit sur cos θ et sin θ.", "*z* = *r*(cos θ + *i* sin θ) = *re*^{*i*θ}, avec *r* > 0."],
-      ["Un produit tourne et agrandit.", "Les modules se multiplient, les arguments s’ajoutent : pas pour une somme."],
-      ["Une puissance : module à la puissance *n*, argument fois *n*.", "Moivre : (*re*^{*i*θ})^{*n*} = *r*^{*n*}*e*^{*in*θ}."],
-      ["Rotation, homothétie, translation.", "*z*′ − ω = *e*^{*i*θ}(*z* − ω), *z*′ − ω = *k*(*z* − ω), *z*′ = *z* + *b*."],
-      ["Un quotient lit un angle et un rapport.", "(*c* − *a*)/(*b* − *a*) : l’angle de AB à AC, et le rapport AC/AB."]];
-    this.items = I.map((l, i) => { const gg = E("g", {}, g), y = 176 + i * 108; E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y, l[0], "t-lab2 s-ink"); fx(gg, 140, y + 44, l[1], "t-lab s-dim"); return gg; });
+    const I = [["Un argument se lit sur cos θ et sin θ.", ["*z* = *r*(cos θ + *i* sin θ), avec *r* > 0.", "Forme exponentielle : *r* fois *e* puissance *i* θ."]],
+      ["Un produit tourne et agrandit.", ["Modules multipliés, arguments ajoutés ; pas pour une somme."]],
+      ["Une puissance : module à la puissance *n*, argument fois *n*.", ["C’est la formule de Moivre, pour tout entier *n*."]],
+      ["Rotation, homothétie, translation.", ["Rotation : on multiplie *z* − ω par *e* puissance *i* θ.", "Homothétie : *k*(*z* − ω). Translation : *z* + *b*."]],
+      ["Un quotient lit un angle et un rapport.", ["(*c* − *a*)/(*b* − *a*) : l’angle de AB à AC, le rapport AC/AB."]]];
+    let y = 176;
+    this.items = I.map((l, i) => { const gg = E("g", {}, g), y0 = y; y += 98 + 34 * (l[1].length - 1); E("text", { x: 90, y: y0 + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y0, l[0], "t-lab2 s-ink"); l[1].forEach((t, j) => fx(gg, 140, y0 + 44 + j * 34, t, "t-lab s-dim")); return gg; });
   },
   render() { this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },
 });

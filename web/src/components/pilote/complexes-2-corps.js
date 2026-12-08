@@ -132,13 +132,15 @@ export function rStr(x, mode = "html") {
   if (!t.length) return "0";
   return t.map(([q, m], i) => (i ? ` ${q[0] < 0 ? MOINS(mode) : "+"} ` : q[0] < 0 ? MOINS(mode) : "") + terme(q, m, mode)).join("");
 }
+/** des parenthèses autour de s ; en tex, à la hauteur du contenu quand il porte une fraction */
+const PAR = (s, mode) => (mode === "tex" && /\\d?frac/.test(s) ? `\\left(${s}\\right)` : `(${s})`);
 /** le coefficient de i : sans parenthèses (un terme) ou entre parenthèses (plusieurs) ; renvoie { s, c } */
 function coefIm(y, mode) {
   const t = termes(y), I = IT(mode);
   if (t.length > 1) {
     // tous les termes négatifs : le moins sort de la parenthèse (− (1 + √3)i)
     const tous = t.every(([q]) => q[0] < 0);
-    return tous ? { s: MOINS(mode), c: `(${rStr(rneg(y), mode)})${I}` } : { s: "+", c: `(${rStr(y, mode)})${I}` };
+    return tous ? { s: MOINS(mode), c: `${PAR(rStr(rneg(y), mode), mode)}${I}` } : { s: "+", c: `${PAR(rStr(y, mode), mode)}${I}` };
   }
   const [q, m] = t[0], neg = q[0] < 0, [n, d] = q, N = Math.abs(n);
   let c;
@@ -153,7 +155,7 @@ export function zStr(z, mode = "html") {
   if (!hasIm) return rStr(z.re, mode);
   const { s, c } = coefIm(z.im, mode);
   if (!hasRe) return (s === "+" ? "" : s) + c;
-  const re = termes(z.re).length > 1 ? `(${rStr(z.re, mode)})` : rStr(z.re, mode);
+  const re = termes(z.re).length > 1 ? PAR(rStr(z.re, mode), mode) : rStr(z.re, mode);
   return `${re} ${s} ${c}`;
 }
 /** kπ/12 : « 5π/6 », « −π/4 », « 0 » ; en tex, \dfrac{-5\pi}{6} comme dans les sujets */

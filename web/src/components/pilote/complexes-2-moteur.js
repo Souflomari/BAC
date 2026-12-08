@@ -152,7 +152,7 @@ const STEPS=[
     [`|${Z}|/|${ZP}| et arg ${ZP} − arg ${Z}`,false,`Tu as renversé la différence des arguments : arg ${Z} ≡ arg(${Z}/${ZP}) + arg ${ZP}, donc arg(${Z}/${ZP}) = arg ${Z} − arg ${ZP}.`,`Dans arg ${Z} ≡ arg(${Z}/${ZP}) + arg ${ZP}, qui est seul d’un côté ?`],
     [`|${Z}| − |${ZP}| et arg ${ZP} − arg ${Z}`,false,`Les modules se divisent, ils ne se retranchent pas, et la différence des arguments est à l’envers : |${Z}| = |${Z}/${ZP}| × |${ZP}| et arg ${Z} ≡ arg(${Z}/${ZP}) + arg ${ZP}.`,`Le produit multiplie les modules : que fait le quotient ?`]]),
     apres:{tex:[["|z/z'|=\\dfrac{|z|}{|z'|}",`|${Z}/${ZP}| = |${Z}|/|${ZP}|`],["\\arg\\dfrac{z}{z'}\\equiv\\arg z-\\arg z'\\ [2\\pi]",`arg(${Z}/${ZP}) ≡ arg ${Z} − arg ${ZP} [2π]`],["\\dfrac{1}{z}=\\dfrac{1}{r}e^{-i\\theta}",`1/${Z} = (1/<i>r</i>)${sup('<i>e</i>',`−<i>i</i>θ`)}`]]}}},
-{cle:'somme-arg',beat:3,scene:'plan',d:1,set:PL({z:'sg',zv:0,pts:'sg0',pv:1,arcs:'sg',ar:0,sub:`L’argument de ${T.S(T.SG.z)}`}),sujet:'l’argument d’une somme',
+{cle:'somme-arg',beat:3,scene:'plan',d:1,set:PL({z:'sg',zv:0,pts:'sg0',pv:1,arcs:'sg',ar:0,zp:'u',sub:`L’argument de ${T.S(T.SG.z)}`}),sujet:'l’argument d’une somme',
   text:[`arg(${h(T.ZS.sg1)}) ≡ ${AH(T.argK(T.ZS.sg1))} et arg(${I}) ≡ ${AH(KI)} [2π].`,{t:`Un argument de ${h(T.SG.z)} ?`,fort:true}],
   pari:{...VF([
     [AH(T.SG.k),true,`Oui : |${h(T.SG.z)}| = ${T.MOD(T.SG.z)}, cos θ = ${CS(T.SG.k).c} et sin θ = ${CS(T.SG.k).s} donnent θ = ${AH(T.SG.k)}.`],
@@ -349,7 +349,7 @@ const STEPS=[
     [`le module est ${-T.Q3.r}, et un argument est ${M(`${T.piQ(T.Q3.al,'tex')}+\\pi`,`${T.piQ(T.Q3.al)} + π`)}`,true,`Oui : une forme trigonométrique exige <i>r</i> &gt; 0. ${fr(T.Q3.r,0)}(cos α + ${I} sin α) = ${-T.Q3.r}(cos(α + π) + ${I} sin(α + π)).`],
     ['aucune erreur, <i>r</i> peut être négatif',false,`Le module est un réel positif : une forme trigonométrique <i>r</i>(cos θ + ${I} sin θ) exige <i>r</i> &gt; 0.`,'Un module est une distance : peut-elle être négative ?'],
     [`le module est ${-T.Q3.r}, et un argument est ${M(`${T.piQ(T.Q3.neg,'tex')}`,T.piQ(T.Q3.neg))}`,false,`Tu as traité l’opposé comme un conjugué : changer le signe de ${Z} ajoute π à l’argument, il ne le change pas en son opposé.`,`Passer de ${Z} à −${Z}, est-ce un miroir ou un demi-tour ?`]]),
-    apres:{html:`Une forme trigonométrique exige <i>r</i> &gt; 0. ${fr(T.Q3.r,0)}(cos(${T.piQ(T.Q3.al)}) + ${I} sin(${T.piQ(T.Q3.al)})) = ${-T.Q3.r}(cos(${T.piQ(T.Q3.ok)}) + ${I} sin(${T.piQ(T.Q3.ok)})) : module ${-T.Q3.r}, un argument ${T.piQ(T.Q3.ok)} (ou ${M(T.piQ(T.Q3.reduit,'tex'),T.piQ(T.Q3.reduit))}).`}}},
+    apres:{html:`Une forme trigonométrique exige <i>r</i> &gt; 0. ${fr(T.Q3.r,0)}(cos(${T.piQ(T.Q3.al)}) + ${I} sin(${T.piQ(T.Q3.al)})) = ${-T.Q3.r}(cos(${T.piQ(T.Q3.ok)}) + ${I} sin(${T.piQ(T.Q3.ok)})) : module ${-T.Q3.r}, un argument ${T.piQ(T.Q3.ok)} ${NW(`(ou ${M(T.piQ(T.Q3.reduit,'tex'),T.piQ(T.Q3.reduit))})`)}.`}}},
 {cle:'fin',beat:9,scene:'end',set:{n:0},seq:[{p:{n:5},d:3000,w:300}],
   text:['Fin de la séance « Tourner et agrandir ».'],html:()=>profileHTML()}
 ];
