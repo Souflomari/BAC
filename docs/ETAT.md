@@ -292,29 +292,31 @@ critique.
   ces leçons ont été posées au solveur sans capture ; les deux leçons de la nuit n'ont été lues par aucun humain.
   **L'usage** : la limite hebdomadaire est restée en alerte toute la nuit (remise à zéro le 12 décembre à
   20 h UTC) ; deux agents correcteurs seulement ont été lancés par la séance principale.
-  (8) **8 décembre, le crédit de l'API qui expire le 9 : deux leçons lancées dessus**
-  ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), décidé par le propriétaire). Le
-  lanceur `scripts/lecon-par-credit-api.sh` fait tourner la chaîne `lecon` par le SDK d'agents, la clé passée au
-  seul processus, en mode de permission « auto », sous un plafond de 40 $ par leçon. **Évolution spontanée**
-  tourne depuis 9 h 55 UTC dans le conteneur de la séance principale (copie `/home/user/lecons/evolution-spontanee`,
-  branche locale `lecon/evolution-spontanee`, rapport 37) ; **cinétique** depuis 9 h 58 UTC dans une séance
-  fille (branche `lecon/cinetique`, rapport 38, PR brouillon à la fin). Arrêt au plus tard vers 20 h 55 UTC.
-  À 10 h 16 UTC les deux tournaient, la première payée par la clé (`apiKeySource : ANTHROPIC_API_KEY`).
-  Un premier lancement, à 9 h 33 UTC dans deux séances filles, s'était arrêté à 0,13 $ sans leçon : une
-  consigne donnée d'un bloc finit avec son premier tour, qui ne fait que lancer le workflow ; le lanceur garde
-  maintenant la séance ouverte jusqu'à la marque de fin. Dépense du jour avant ces deux leçons : environ 1,50 $
-  d'essais. **Non vérifié** : quel solde paie (la page du programme dit que ces crédits ne couvrent pas Claude
-  Code ; le lanceur passe par le SDK d'agents, que la page dit couvert ; seule la console du propriétaire le
-  montre) ; le plafond ne se vérifie qu'entre deux tours du processus. La file d'Antigravity donne maintenant à
-  Neon la dérivation puis les équations différentielles.
-- **Reste, dans l'ordre** : reprendre les deux leçons du crédit de l'API quand elles rendent (relire le diff,
-  contrôles, écrans à 390 px, fusion en un commit ; la première est une branche locale de ce conteneur, à
-  fusionner avant qu'il ne soit repris) ; premier lancement de
+  (8) **8 décembre, le crédit de l'API qui expire le 9 : deux leçons de plus, entrées dans la branche de
+  travail** ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), décidé par le propriétaire).
+  Le lanceur `scripts/lecon-par-credit-api.sh` fait tourner la chaîne `lecon` par le SDK d'agents, la clé passée
+  au seul processus, en mode de permission « auto », sous plafond de dépense. **Évolution spontanée**
+  (`/pilote/evolution-spontanee`, 31 étapes, sept exercices, rapport 37) et **la cinétique chimique**
+  (`/pilote/cinetique`, 35 étapes, huit exercices, rapport 38, PR 28). La séance principale a repassé tous les
+  contrôles sur le build de la branche de travail (verts), regardé les 66 écrans d'étape à 390 px, et fait
+  passer le solveur indépendant : 103 et 112 questions, aucun désaccord. Évolution spontanée a une dérogation
+  motivée aux fuites à l'écran (trois données de la question, plafond 3). Défauts restants, tous au rapport :
+  quelques notations et corrections d'exercices (37), un leurre de bac-2a apparié à l'énoncé, le tableau de
+  l'exercice 2 au téléphone, une image fantôme de tangente (38). Le second tour de correction d'évolution
+  spontanée n'a pas été revu par un relecteur neuf. **Coût sur le crédit** : cinétique 34,28 $ (annoncé par le
+  processus) ; évolution spontanée 8,58 $ pour la reprise, plus le premier passage, coupé sans total (estimé de
+  15 à 25 $) ; essais et solveur du jour, environ 2,50 $. Avec les 14,29 $ du 7 décembre, la dépense est de
+  l'ordre de 75 à 85 $ sur 100 ; seule la console du propriétaire donne le chiffre et dit quel solde a payé.
+  **Deux pannes, corrigées** (ADR 0051) : une consigne donnée d'un bloc finissait avec son premier tour (deux
+  lancements arrêtés à 0,13 $) ; un conteneur au repos est repris et tue le processus (évolution spontanée
+  coupée à deux heures, reprise par une consigne de reprise). La file d'Antigravity donne maintenant à Neon la
+  dérivation puis les équations différentielles.
+- **Reste, dans l'ordre** : premier lancement de
   Neon sur les lignes 7 et 5 de la file (dérivation, équations différentielles), depuis le dossier du dépôt ; les lois
   de Newton après la décision 7 ; corriger `pilotes-captures` pour les trois leçons et reposer leurs questions
   d'étape au solveur ; lecture citée des PDF officiels par l'API sur le crédit de janvier ; plans de `tvi`, de
   `complexes-3`, de la dérivation et des ondes ; conception de la collecte anonyme et séance supervisée de
-  production. Les PR 3, 4, 20, 23, 24, 25, 26 et 27 sont déjà reprises dans la branche : à fermer par le
+  production. Les PR 3, 4, 20, 23, 24, 25, 26, 27 et 28 sont déjà reprises dans la branche : à fermer par le
   propriétaire.
 
 ## Décisions attendues du propriétaire
