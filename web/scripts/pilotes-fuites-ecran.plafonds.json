@@ -16,5 +16,6 @@
   "acides-bases": 2,
   "dosage": 4,
   "genetique-humaine": 0,
-  "limites": 0
+  "limites": 0,
+  "cinetique": 0
 }
