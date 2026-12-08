@@ -181,10 +181,29 @@ export const billeX = (t) => BUS.v0 * t;
 /** outils de scène : titre + étiquettes (même modèle que les autres leçons) */
 export function outilsNewton(ctx) {
   const O = outilsScene(ctx);
-  const { fx, setFx } = O;
+  const { fx } = O;
+  const { E } = ctx;
+  /** le U+20D7 (flèche combinante) manque à beaucoup de polices : on le dessine, une petite flèche au-dessus de la lettre */
+  function fleches(t) {
+    const fs = t.__fs || 26;
+    for (const sp of Array.from(t.querySelectorAll ? t.querySelectorAll("tspan") : [])) {
+      const txt = sp.textContent || "";
+      if (!txt.includes("\u20d7")) continue;
+      sp.textContent = txt.replace(/\u20d7/g, "");
+      const suiv = sp.nextSibling;
+      const dyS = Number(sp.getAttribute("dy") || 0);
+      const mono = txt.replace(/\u20d7/g, "").length;
+      const ar = E("tspan", { text: "→", dx: (-0.56 * fs * (mono ? 1 : 0)).toFixed(1), dy: (-0.62 * fs).toFixed(1), "font-size": (0.62 * fs).toFixed(1), "font-style": "normal" });
+      t.insertBefore(ar, suiv);
+      if (suiv) { const d = Number(suiv.getAttribute("dy") || 0); suiv.setAttribute("dy", (d + 0.62 * fs).toFixed(1)); }
+      void dyS;
+    }
+  }
+  function setFx(t, str) { O.setFx(t, str); fleches(t); }
   function lab(parent, x, y, str, cls, anchor, fs = 26) {
     const t = fx(parent, x, y, "", cls, anchor);
-    t.__fs = fs; t.__s = null; setFx(t, str);
+    const TC = { "nw-t": 30, "nw-s": 28, "nw-l": 29, "nw-g": 32 };
+    t.__fs = String(cls).split(/\s+/).map((c) => TC[c]).find(Boolean) || fs; t.__s = null; setFx(t, str);
     return t;
   }
   function titre(g, t, s, x = 500) {
@@ -192,5 +211,5 @@ export function outilsNewton(ctx) {
     const S = lab(g, x, 82, s || "", "nw-s s-c", "middle", 22);
     return { T, S, set(a, b) { setFx(T, a || ""); setFx(S, b || ""); } };
   }
-  return { ...O, lab, titre };
+  return { ...O, lab, titre, setFx };
 }

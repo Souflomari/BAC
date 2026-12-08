@@ -92,6 +92,7 @@ return monterLecon(root, (ctx) => {
     const vec = [];
     return p
       .replace(/\*([A-Za-z])⃗\*(?:_\{([^}]*)\})?/g, (m, l, sub) => { vec.push(mathe(`\\vec{${l}}${sub ? `_{${subTex(sub)}}` : ""}`, `${l}⃗${sub ? `<sub>${sub}</sub>` : ""}`)); return `\u0001${vec.length - 1}\u0002`; })
+      .replace(/0⃗/g, () => { vec.push(mathe("\\vec{0}", "0⃗")); return `\u0001${vec.length - 1}\u0002`; })
       .replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
       .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
       .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
@@ -307,7 +308,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Les sujets de ce chapitre n’ont pas posé de virage ; la base de Freinet revient au bac avec les satellites, au chapitre suivant.</p>" },
       } },
-    { cle: "nature", beat: 4, scene: "mobile", set: PI({ tit: "Le signe de *a⃗*·*v⃗*", sub: `*v* = ${vVS} ${sv(uv)} · *a*_{T} = ${atS} ${sv(ua)} · *a*_{N} = ${an20} ${sv(ua)}`, aT: AT_FREIN, s: S_MILIEU_ARC, base: 1, ctxt: `*a*_{T} = ${atS} ${sv(ua)}   *a*_{N} = ${an20} ${sv(ua)}` }), sujet: "le signe de a⃗·v⃗",
+    { cle: "nature", beat: 4, scene: "mobile", set: PI({ tit: "Le signe de *a⃗*·*v⃗*", sub: `*v* = ${vVS} ${sv(uv)} · *a*_{T} = ${atS} ${sv(ua)} · *a*_{N} = ${an20} ${sv(ua)}`, aT: AT_FREIN, s: S_MILIEU_ARC, base: 1, ctxt: `*a*_{T} = ${atS} ${sv(ua)}  ·  *a*_{N} = ${an20} ${sv(ua)}` }), sujet: "le signe de a⃗·v⃗",
       text: ["Le mouvement est accéléré si *a⃗*·*v⃗* > 0, retardé si *a⃗*·*v⃗* < 0."],
       pari: {
         label: "*a⃗*·*v⃗* est…",
@@ -400,7 +401,7 @@ return monterLecon(root, (ctx) => {
         { tex: tx`\text{système : la caisse}`, alt: "système : la caisse", r: "on pose le système" },
         { tex: tx`\text{référentiel terrestre supposé galiléen}`, alt: "référentiel terrestre supposé galiléen", r: "la loi ne vaut que dans un référentiel galiléen" },
         { tex: tx`\vec{P}+\vec{R}_N+\vec{f}+\vec{F}=m\,\vec{a}_G`, alt: "P⃗ + R⃗_N + f⃗ + F⃗ = m·a⃗_G", r: "le bilan des forces" },
-        { tex: tx`\text{sur }Oy\ :\ R_N-m\,g=0`, alt: "sur Oy : R_N − m·g = 0", r: "a_y = 0 : la caisse reste sur le plan" },
+        { tex: tx`\text{sur }Oy\ :\ R_N-m\,g=0`, alt: "sur Oy : R_N − m·g = 0", r: "l’accélération sur Oy est nulle : la caisse reste sur le plan" },
       ],
       pari: {
         label: "Sur Ox : *a*_{x} = ?",
@@ -486,7 +487,7 @@ return monterLecon(root, (ctx) => {
     { cle: "horaire-x", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.85, rep: 1, sens: "desc", xo: 0.85, tit: "Où et quand", sub: `*a*_{x} = ${apS} ${sv(ua)}` }), sujet: "x(t) depuis le repos",
       text: ["Le solide part du repos en O, à *t* = 0.", "*x* est la fonction dont la dérivée vaut *v*_{G}, et *x*(0) = 0."],
       deriv: [
-        { tex: tx`v_G(t)=b\,t+c\ ;\ b=a_x=${TN(A_PLAN, 1)}\ \mathrm{m\cdot s^{-2}}\ ;\ c=v_0=0`, alt: `v_G(t) = b·t + c, avec b = a_x = ${apS} ${ua} et c = v₀ = 0`, r: "la fonction dont la dérivée vaut a_x ; c’est la forme que demande le sujet 2017 N, question 1.2" },
+        { tex: tx`v_G(t)=b\,t+c\ ;\ b=a_x=${TN(A_PLAN, 1)}\ \mathrm{m\cdot s^{-2}}\ ;\ c=v_0=0`, alt: `v_G(t) = b·t + c, avec b = a_x = ${apS} ${ua} et c = v₀ = 0`, r: "la fonction dont la dérivée vaut l’accélération ; c’est la forme que demande le sujet 2017 N, question 1.2" },
       ],
       pari: {
         label: ix("*x*(*t*) = ?"),
@@ -544,8 +545,8 @@ return monterLecon(root, (ctx) => {
       deriv: [
         { tex: tx`\text{système : le solide }(S)`, alt: "système : le solide (S)", r: "on pose le système" },
         { tex: tx`\text{référentiel terrestre supposé galiléen}`, alt: "référentiel terrestre supposé galiléen", r: "on commence par poser le cadre" },
-        { tex: tx`\vec{P}+\vec{R}_N+\vec{f}=m\,\vec{a}_G`, alt: "P⃗ + R⃗_N + f⃗ = m·a⃗_G", r: "f⃗ : une force de même direction, de sens opposé au mouvement et d’intensité constante f" },
-        { tex: tx`\text{sur }(A,\vec{i}_1)\ :\ m\,g\sin\alpha+0-f=m\,a_{x1}`, alt: "sur (A, i⃗₁) : m·g·sin α + 0 − f = m·a_x1", r: "l’axe est orienté vers B ; R⃗_N est perpendiculaire à l’axe" },
+        { tex: tx`\vec{P}+\vec{R}_N+\vec{f}=m\,\vec{a}_G`, alt: "P⃗ + R⃗_N + f⃗ = m·a⃗_G", r: "le frottement : même direction que le mouvement, sens opposé, intensité constante f" },
+        { tex: tx`\text{sur }(A,\vec{i}_1)\ :\ m\,g\sin\alpha+0-f=m\,a_{x1}`, alt: "sur (A, i⃗₁) : m·g·sin α + 0 − f = m·a_x1", r: "l’axe est orienté vers B ; la composante normale est perpendiculaire à l’axe" },
         { tex: tx`a_{x1}=g\sin\alpha-\dfrac{f}{m}`, alt: "a_x1 = g·sin α − f/m", r: "on divise par m : c’est l’expression demandée" },
       ] },
     { cle: "bac-a", beat: 10, scene: "droite", set: DR({ jeu: "bac24", tit: "Sujet 2024 R, figure 2", sub: "*V*_{x} en fonction de *t*", line: 1, pt: 0, tri: 0 }), sujet: "lire a_x1 sur v(t) quand v₀ ≠ 0",

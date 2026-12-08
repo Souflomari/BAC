@@ -113,9 +113,9 @@ function jeuTable(ctx, O, D) {
 
       // la force : une flèche sans nombre, dans le sens de a⃗
       const an = Math.hypot(p.ax, p.ay) || 1, ux = p.ax / an, uy = p.ay / an;
-      t.F.set(pc[0] + ux * 16, pc[1] + uy * 16, pc[0] + ux * 92, pc[1] + uy * 92);
+      t.F.set(pc[0] + ux * 16, pc[1] + uy * 16, pc[0] + ux * 66, pc[1] + uy * 66);
       t.F.g.style.opacity = p.F * (an > 0 && (p.ax || p.ay) ? 1 : 0);
-      setT(t.Fl, pc[0] + ux * 118 - (Math.abs(uy) > 0.5 ? 22 : 0), pc[1] + uy * 118 + 10 + (Math.abs(uy) > 0.5 ? 0 : -2));
+      setT(t.Fl, pc[0] + ux * (Math.abs(uy) > 0.5 ? 0 : 42) - (Math.abs(uy) > 0.5 ? 22 : 0) - (Math.abs(uy) > 0.5 ? 0 : 0), pc[1] + uy * 94 + (Math.abs(uy) > 0.5 ? 10 : 50));
       t.Fl.style.opacity = t.F.g.style.opacity;
 
       // les vecteurs vitesse

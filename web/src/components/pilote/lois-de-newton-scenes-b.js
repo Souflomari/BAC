@@ -22,7 +22,7 @@ export function jeuPlan(ctx, O, D) {
   const { E, clamp } = ctx;
   const { lab, setFx } = O;
   const { L, setC, setT, fleche, ou, ptsPath } = D;
-  const PVY = 580, LP0 = 440, LPH = 840, BW = 104, BH = 56, KM = 190;
+  const PVY = 500, LP0 = 440, LPH = 840, BW = 170, BH = 80, KM = 190;
   const rad = (d) => (d * Math.PI) / 180;
 
   return {
@@ -46,7 +46,7 @@ export function jeuPlan(ctx, O, D) {
       /* le solide */
       t.bloc = E("g", {}, t.plan);
       E("rect", { x: -BW / 2, y: -BH / 2, width: BW, height: BH, rx: 5, class: "cell k-ink", "stroke-width": 3.5 }, t.bloc);
-      t.nom = lab(t.bloc, 0, 8, "", "nw-l s-ink", "middle", 24);
+      t.nom = lab(t.bloc, -BW / 2 + 10, BH / 2 - 14, "", "nw-l s-ink", "start", 22); t.nom.style.fontSize = "24px"; t.nom.__fs = 24;
       /* la chronophotographie */
       t.chr = E("g", {}, t.plan);
       t.cd = []; for (let i = 0; i <= 10; i++) t.cd.push(E("circle", { r: 6, class: "s-ink" }, t.chr));
@@ -122,30 +122,30 @@ export function jeuPlan(ctx, O, D) {
       if (sj === "22r") { const k = 0.84 / (S22.OA + 2.0); marque("O", 0.04); marque("A", 0.04 + S22.OA * k); marque("B", 0.04 + (S22.OA + 2.0) * k); }
 
       // les forces, à l'échelle commune
-      const kf = 140 / (Math.max(p.m, 1e-6) * G), mg = p.m * G;
+      const kf = 170 / (Math.max(p.m, 1e-6) * G), mg = p.m * G;
       const down = [0, 1], dirF = ox, dirf = [-ox[0], -ox[1]];
       const pa = ou(p.P), na = ou(p.RN), fa = ou(p.f), Fa = ou(p.F);
-      const Pst = [Gc[0] - u[0] * 36, Gc[1] - u[1] * 36];
+      const Pst = [Gc[0], Gc[1]];
       t.Pa.set(Pst[0], Pst[1], Pst[0], Pst[1] + kf * mg * pa); t.Pa.g.style.opacity = pa;
       setT(t.Pl, Pst[0] - 22, Pst[1] + kf * mg * pa + 8); t.Pl.style.opacity = pa > 0.97 ? 1 : 0;
       const RNv = mg * cosD(al) * kf;
-      t.Na.set(C0[0], C0[1], C0[0] + nn[0] * RNv * na, C0[1] + nn[1] * RNv * na); t.Na.g.style.opacity = na;
-      setT(t.Nl, C0[0] + nn[0] * RNv * na + nn[0] * 30 + 18, C0[1] + nn[1] * RNv * na + nn[1] * 30); t.Nl.style.opacity = na > 0.97 ? 1 : 0;
+      t.Na.set(Gc[0], Gc[1], Gc[0] + nn[0] * RNv * na, Gc[1] + nn[1] * RNv * na); t.Na.g.style.opacity = na;
+      setT(t.Nl, Gc[0] + nn[0] * RNv * na + nn[0] * 30 + 18, Gc[1] + nn[1] * RNv * na + nn[1] * 30); t.Nl.style.opacity = na > 0.97 ? 1 : 0;
       const fL = kf * p.fv * fa;
-      const f0 = [C0[0] + nn[0] * 8, C0[1] + nn[1] * 8];
+      const f0 = [Gc[0], Gc[1]];
       t.fa.set(f0[0], f0[1], f0[0] + dirf[0] * fL, f0[1] + dirf[1] * fL); t.fa.g.style.opacity = fa > 0 && p.fv > 0 ? fa : 0;
-      setT(t.fl, f0[0] + dirf[0] * (fL + 26) + nn[0] * 14, f0[1] + dirf[1] * (fL + 26) + nn[1] * 14 + 8); t.fl.style.opacity = fa > 0.97 && p.fv > 0 ? 1 : 0;
+      const dfl = Math.max(fL + 26, BW / 2 + 26); setT(t.fl, f0[0] + dirf[0] * dfl + nn[0] * 14, f0[1] + dirf[1] * dfl + nn[1] * 14 + 8); t.fl.style.opacity = fa > 0.97 && p.fv > 0 ? 1 : 0;
       const FL = kf * p.Fv * Fa;
-      const F0 = [Gc[0] - ox[0] * (BW / 2) + nn[0] * 14, Gc[1] - ox[1] * (BW / 2) + nn[1] * 14];
+      const F0 = [Gc[0], Gc[1]];
       t.Fa.set(F0[0], F0[1], F0[0] + dirF[0] * FL, F0[1] + dirF[1] * FL); t.Fa.g.style.opacity = Fa > 0 && p.Fv > 0 ? Fa : 0;
-      setT(t.Fl, F0[0] + dirF[0] * (FL + 24) + nn[0] * 12, F0[1] + dirF[1] * (FL + 24) + nn[1] * 12 + 8); t.Fl.style.opacity = Fa > 0.97 && p.Fv > 0 ? 1 : 0;
+      const dFl = Math.max(FL + 24, BW / 2 + 26); setT(t.Fl, F0[0] + dirF[0] * dFl + nn[0] * 12, F0[1] + dirF[1] * dFl + nn[1] * 12 + 8); t.Fl.style.opacity = Fa > 0.97 && p.Fv > 0 ? 1 : 0;
       // R⃗ = R⃗_N + f⃗ et son parallélogramme
       const ro = ou(p.R), Rx = nn[0] * RNv + dirf[0] * kf * p.fv, Ry = nn[1] * RNv + dirf[1] * kf * p.fv;
-      t.Ra.set(C0[0], C0[1], C0[0] + Rx * ro, C0[1] + Ry * ro, 15); t.Ra.g.style.opacity = ro;
-      setT(t.Rl, C0[0] + Rx * ro + 26, C0[1] + Ry * ro - 4); t.Rl.style.opacity = ro > 0.97 ? 1 : 0;
-      const tN = [C0[0] + nn[0] * RNv, C0[1] + nn[1] * RNv], tf = [C0[0] + dirf[0] * kf * p.fv, C0[1] + dirf[1] * kf * p.fv];
-      t.par1.setAttribute("x1", tN[0]); t.par1.setAttribute("y1", tN[1]); t.par1.setAttribute("x2", C0[0] + Rx); t.par1.setAttribute("y2", C0[1] + Ry);
-      t.par2.setAttribute("x1", tf[0]); t.par2.setAttribute("y1", tf[1]); t.par2.setAttribute("x2", C0[0] + Rx); t.par2.setAttribute("y2", C0[1] + Ry);
+      t.Ra.set(Gc[0], Gc[1], Gc[0] + Rx * ro, Gc[1] + Ry * ro, 15); t.Ra.g.style.opacity = ro;
+      setT(t.Rl, Gc[0] + Rx * ro + 26, Gc[1] + Ry * ro - 4); t.Rl.style.opacity = ro > 0.97 ? 1 : 0;
+      const tN = [Gc[0] + nn[0] * RNv, Gc[1] + nn[1] * RNv], tf = [Gc[0] + dirf[0] * kf * p.fv, Gc[1] + dirf[1] * kf * p.fv];
+      t.par1.setAttribute("x1", tN[0]); t.par1.setAttribute("y1", tN[1]); t.par1.setAttribute("x2", Gc[0] + Rx); t.par1.setAttribute("y2", Gc[1] + Ry);
+      t.par2.setAttribute("x1", tf[0]); t.par2.setAttribute("y1", tf[1]); t.par2.setAttribute("x2", Gc[0] + Rx); t.par2.setAttribute("y2", Gc[1] + Ry);
       t.par1.style.opacity = ro; t.par2.style.opacity = ro;
       // les composantes de P⃗ : le long du plan (vers le bas) et perpendiculairement
       const co = ou(p.comp), kx = kf * mg * sinD(al) * co, ky = kf * mg * cosD(al) * co;
@@ -162,7 +162,7 @@ export function jeuPlan(ctx, O, D) {
       setC(t.rO, O1[0], O1[1]); setT(t.rOl, O1[0] - ox[0] * 22 - nn[0] * 16, O1[1] - ox[1] * 22 - nn[1] * 16 + 9);
       const un = sj === "24r";
       setFx(t.ril, un ? "*i⃗*_{1}" : "*i⃗*"); setFx(t.rjl, un ? "*j⃗*_{1}" : "*j⃗*");
-      setFx(t.rOl, sj === "24r" ? "A" : sj === "22r" ? "O" : "O");
+      setFx(t.rOl, sj === "24r" ? "A" : sj === "22r" ? "" : "O");
       t.rep.style.opacity = p.rep;
       // une distance, à côté du plan
       if (p.dist) {

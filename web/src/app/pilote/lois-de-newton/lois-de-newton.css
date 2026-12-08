@@ -19,10 +19,10 @@
 }
 
 /* scène SVG : tailles lisibles à 390 px */
-.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-t { font-size: 26px; font-weight: 700; }
-.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-s { font-size: 22px; }
-.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-l { font-size: 26px; }
-.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-g { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-t { font-size: 30px; font-weight: 700; }
+.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-s { font-size: 28px; }
+.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-l { font-size: 29px; }
+.pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .nw-g { font-size: 32px; font-weight: 700; }
 .pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .t-sous { font-size: 22px; }
 .pilote[data-pilote="lois-de-newton"] [data-pilote-scene] .t-tick { font-size: 22px; }
 
