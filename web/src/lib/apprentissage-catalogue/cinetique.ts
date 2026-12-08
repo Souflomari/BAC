@@ -75,7 +75,7 @@ export const CINETIQUE: CatalogueLecon = {
     "bac-vf": { capacites: C_VF, juste: 0, options: [{ t: "faux : à 2 t1/2, x n’a pas encor", e: "aucune" }, { t: "faux : x atteint xf à 2 t1/2, ma", e: "cin.deux-demi-termine" }, { t: "vrai : la seconde moitié dure t1", e: "cin.deux-demi-termine" }] },
     "bac-demi": { capacites: C_LIRE, juste: 0, options: [{ t: "24 h", e: "aucune" }, { t: "6 h", e: "cin.echelle-carreau" }, { t: "120 h", e: "cin.demi-moitie-duree" }] },
     "bac-v": { capacites: C_VT, juste: 0, options: [{ t: "1,3 × 10−2 mmol.L⁻¹.h⁻¹", e: "aucune" }, { t: "2,5 × 10−3 mmol.L⁻¹.h⁻¹", e: "cin.vitesse-sans-volume" }, { t: "3,4 × 10−2 mmol.L⁻¹.h⁻¹", e: "cin.vitesse-moyenne" }] },
-    "bac-2a": { capacites: C_TABLEAU, juste: 0, options: [{ t: "1,0 × 10−3 mol", e: "aucune" }, { t: "1,0 × 10−2 mol", e: "cin.concentration-quantite" }, { t: "1,0 × 10−4 mol", e: "cin.concentration-quantite" }] },
+    "bac-2a": { capacites: C_TABLEAU, juste: 0, options: [{ t: "1,0 × 10−3 mol", e: "aucune" }, { t: "1,0 × 10−2 mol", e: "cin.concentration-quantite" }, { t: "2,0 × 10−3 mol", e: "cin.coefficient-oublie" }] },
     "bac-2b": { capacites: C_DEF, juste: 0, options: [{ t: "la durée au bout de laquelle x a", e: "aucune" }, { t: "la durée totale de la transforma", e: "cin.demi-moitie-duree" }, { t: "la durée où chaque réactif est d", e: "cin.demi-demivie" }] },
     "bac-2c": { capacites: C_SIGMA, juste: 0, options: [{ t: "0,17 S.m⁻¹", e: "aucune" }, { t: "0,125 S.m⁻¹", e: "cin.g0-sur-2" }, { t: "0,08 S.m⁻¹", e: "cin.variation-seule" }] },
     q1: { capacites: C_DEF, juste: 0, options: [{ t: "t1/2 se lit à xf/2, pas à la moi", e: "aucune" }, { t: "aucune : t1/2 est la moitié de l", e: "cin.demi-moitie-duree" }, { t: "t1/2 se lit quand chaque réactif", e: "cin.demi-demivie" }] },
@@ -98,9 +98,9 @@ export const CINETIQUE: CatalogueLecon = {
       erreurs: {
         "variable non isolée": "cin.variable-non-isolee",
         "facteur confondu": "cin.facteur-confondu",
-        "facteur sans effet": "cin.facteur-sans-effet",
         "x_max d’une transformation totale changé par la température": "cin.xmax-temperature",
         "facteur actionné dans le mauvais sens": "cin.facteur-mauvais-sens",
+        "facteur sans effet": "cin.facteur-sans-effet",
       },
     },
     "cin-suivi": {

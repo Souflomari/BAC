@@ -47,7 +47,7 @@ return monterLecon(root, (ctx) => {
   // sujets
   const g0S = fr(S10.G0, 1), gfS = fr(S10.Gf, 2), gdS = fr(S10.Gdemi, 2), gfausS = fr(S10.faux0, 2), aS = fr(-S10.a, 2), bS = sciH(S10.b, 1);
   const xfS10 = sciH(S10.xf, 1), xdS10 = sciH(S10.xf / 2, 1);
-  const n0S = sciH(S21.n0, 1), v0S21 = fr(S21.V0, 0), xfS21 = sciH(S21.xf, 1), xfFaux1 = sciH(S21.fauxConc, 1), xfFaux2 = sciH(S21.fauxProd, 1);
+  const n0S = sciH(S21.n0, 1), v0S21 = fr(S21.V0, 0), xfS21 = sciH(S21.xf, 1), xfFaux1 = sciH(S21.fauxConc, 1), xfFaux2 = sciH(S21.fauxIons, 1);
   const sdS = fr(S21.sdemi, 2), sfS = fr(S21.sf, 2), s0S = fr(S21.s0, 2), s0hS = fr(S21.faux0, 3), svS = fr(S21.fauxVar, 2), kS = fr(S21.k, 0);
   const x24 = fr(S24.xf, 2), x24d = fr(S24.xf / 2, 2), td24 = fr(S24.tdemi, 0), v24 = sciH(S24.v + 1e-12, 1), v24a = sciH(S24.sansV, 1), v24b = sciH(S24.fauxXt, 1);
   const p0S = fr(S24.p0, 2), p1S = fr(S24.p1, 2), t124 = fr(S24.t1, 0), pt24 = sciH(S24.pente, 1), car24 = fr(S24.fauxCarreau, 0), win24 = fr(S24.fauxFenetre, 0), cadre24 = fr(S24.cadre, 0), carre24 = fr(S24.carre, 0);
@@ -546,14 +546,14 @@ return monterLecon(root, (ctx) => {
         apres: { html: copie(`v = (1/V)·(${dxdt})(t₁)`, `pente de (T) : (${p1S} − ${p0S}) / ${t124} = ${pt24} mmol.h⁻¹`, `v = ${v24} mmol.L⁻¹.h⁻¹`) + "<p class=\"small\">L’expression littérale vient avant le nombre.</p>" },
       } },
     { cle: "bac-2a", beat: 11, scene: "bac", set: BC({ jeu: "s21", q: 1, n: 0 }), sujet: "x_f est la quantité du réactif limitant",
-      text: [`Bac PC 2021, session normale, exercice I, partie 1 : de l’éthanoate d’éthyle en excès réagit avec de l’hydroxyde de sodium. Données : n_0(HO⁻) = ${sciH(S21.n0, 0)} mol, V_0 = ${v0S21} mL.`, `Question 1 (${bar21[0]} pt) : « Dresser le tableau d’avancement de cette réaction et déterminer la valeur de l’avancement final x_f sachant que cette réaction est totale. »`],
+      text: [`Bac PC 2021, session normale, exercice I, partie 1 : de l’éthanoate d’éthyle en excès réagit avec de l’hydroxyde de sodium. Données : n_0(HO⁻) = ${sciH(S21.n0, 0).replace(/ /g, "\u00a0")}\u00a0mol, V_0 = ${v0S21} mL.`, `Question 1 (${bar21[0]} pt) : « Dresser le tableau d’avancement de cette réaction et déterminer la valeur de l’avancement final x_f sachant que cette réaction est totale. »`],
       verifie: {
         label: "x_f = ?",
         fixe: true,
         ...VF([
           [`${xfS21} mol`, true, `Oui : HO⁻ est limitant, il disparaît : x_f = n_0(HO⁻) = ${xfS21} mol.`],
           [`${xfFaux1} mol`, false, "Tu as divisé n_0 par V_0 : c’est une concentration, en mol·L⁻¹, pas un avancement.", "Un avancement s’exprime-t-il en mol ou en mol·L⁻¹ ?"],
-          [`${xfFaux2} mol`, false, "Tu as multiplié n_0 par V_0 : un avancement est une quantité de matière, il ne se multiplie pas par un volume.", "Que vaut x_f quand HO⁻ est entièrement consommé ?"],
+          [`${xfFaux2} mol`, false, "Tu as compté les deux ions de la solution, Na⁺ et HO⁻ : Na⁺ est spectateur, seul HO⁻ réagit avec l’ester.", "Quel ion de la solution d’hydroxyde de sodium réagit avec l’ester ?"],
         ]),
         reveal: [{ p: { n: 1 }, d: 900 }],
       } },

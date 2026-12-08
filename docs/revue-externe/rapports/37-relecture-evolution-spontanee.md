@@ -193,3 +193,43 @@ Les autres sont laissés en l'état : 3, 4, 5, 6, 7, 8, 9 (couvert par le 16), 1
 - Les exercices, au-delà de deux tirages chacun à 390 px.
 - `rate_limit_info` (get_session) n'a pas été consulté avant les agents : l'outil n'est pas disponible dans
   cette séance.
+
+## Finitions du 8 décembre
+
+Séance de finitions sur `lecon/finitions`, sans agent ; commits c968d1d2 et 8b786962.
+
+### Corrigé
+- **retour-transfert, Q_r,i à trois chiffres.** Le mélange T passe de 8,0 à 10 mmol de benzoate : Q_r,i = 1/10 = 0,10,
+  deux chiffres comme les autres quotients ; toujours sous K = 0,25, sens direct, la clé ne change pas. À l'équilibre :
+  1,30 mmol d'acide benzoïque (1,30 × 10⁻² mol·L⁻¹, sous la solubilité 1,5 × 10⁻²). Le spec est mis à jour (calcul d'origine
+  gardé pour mémoire). Bande de révélation à 390 regardée : « Q_r,i = 0,10 », le curseur monte jusqu'à K.
+- **Exercice 4, correction.** Q_r,i s'écrit avec les espèces, n(B₁)·n(A₂) / (n(A₁)·n(B₂)), puis avec les nombres de
+  l'énoncé, en deux lignes ; la dernière ligne nomme les deux espèces formées. Capture 390 regardée (tirage 4663 :
+  2,0 × 4,0 / (2,0 × 0,50) = 8,00 > K, sens inverse, NH₄⁺ et CH₃COO⁻ formés). La même écriture est appliquée à la
+  branche « ajout » de l'exercice 5 (capture 390 regardée, tirage 1878).
+- **Exercice 5, notation mêlée.** Dans la branche 2017 (dilution), Q_r et Q_r' s'écrivent dans une même notation :
+  scientifique dès que l'un des deux sort de [10⁻², 10³[. Graine 43 : 1,00 × 10³ puis 1,00 × 10⁴ (vérifié par code,
+  avec les graines 20 et 41).
+- **Étiquettes d'erreur non déclarées.** Ajoutées aux `erreurs` : exercice 3 « quotient renversé » ; exercice 4
+  « quotient renversé », « critère lu à l'envers » ; exercice 5 « $Q_r$ pris égal à $K$ à tout instant », « le seuil
+  pris égal à 1 ». Le spec du catalogue les associait déjà ; catalogue régénéré, sans changement.
+- **ajout, 800 ms de lectures intermédiaires.** Deux défauts : l'entrée interpolait depuis qr-ou-k (« 1,62 mmol »,
+  « 1,01 mmol » à l'écran) et la montée de la barre affichait les quantités en route. L'étape est posée sans
+  interpolation (`d: 1`), les lectures se cachent pendant que la barre monte et reviennent à 2,0 mmol. Bande d'entrée
+  à 390 regardée après correction.
+
+### Non corrigé
+- Les trois E1 de `pilotes-fuites-ecran` (qri-calc, qr-ou-k, rappel), au plafond 3 : la dérogation motivée est déjà
+  écrite (commit ec1e778c) ; inchangé.
+- Exercice 3, E3 de l'étape 16 et les « à discuter » du tour 1 (3 à 8, 11) : hors du périmètre de ces finitions.
+
+### Contrôles (serveur `next start` sur 3600, build de 8b786962)
+`next build` vert ; `pilotes-parcours` 1280, 390×844, 390×844 sombre : 31/31, aucun défaut ; `pilotes-fuites` 0 ;
+`pilotes-fuites-ecran` 3 E1 (plafond 3, les mêmes) ; `pilotes-regles` vert ; `pilotes-exercices` vert (2100 tirages) ;
+`pilotes-exercices-captures` 7/7, 0 défaut ; catalogue `--strict` 0 écart ; token-gate, contrast-gate,
+syntaxe-vieux-moteurs, `tsc`, typo française verts.
+
+### Non vérifié
+- La branche 2017 de l'exercice 5 à l'écran (vérifiée par code seulement) ; les autres exercices au-delà d'un tirage.
+- Le retour en arrière vers ajout ; retour-transfert avant réponse à 1280 ; le thème sombre à l'œil.
+- Aucun relecteur neuf n'a revu ces finitions.

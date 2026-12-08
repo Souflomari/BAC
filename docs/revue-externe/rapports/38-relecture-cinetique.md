@@ -130,3 +130,42 @@ contrast-gate, syntaxe-vieux-moteurs, `tsc` verts ; catalogue `--strict` 0 écar
   une à une ; seuls les écrans bac-2a, chaud-pari et fin ont été regardés à 390 (clair et sombre).
 - Les animations n'ont pas été revues en mouvement après la fusion (chocs, demi).
 - Les largeurs 900 et 1024, la voix, le clavier.
+
+## Finitions du 8 décembre
+
+Séance de finitions sur `lecon/finitions`, sans agent ; commits 6e4e8ce5 et 20cdfd01.
+
+### Corrigé
+- **bac-2a, correspondance avec l'énoncé.** Le leurre n₀·V₀ (1,0 × 10⁻⁴ mol, la même étiquette que n₀/V₀) est remplacé
+  par 2,0 × 10⁻³ mol, « tu as compté les deux ions de la solution, Na⁺ et HO⁻ », étiquette `cin.coefficient-oublie`
+  (une quantité mal comptée dans le tableau) ; spec du catalogue et `docs/refonte/specs/cinetique.md` mis à jour,
+  catalogue régénéré. Deux options en 10⁻³ désormais. **Limite assumée** : la bonne réponse reste égale à la donnée
+  n₀(HO⁻) de l'énoncé, parce que c'est la question du sujet (x_f = n₀ pour une réaction totale où HO⁻ est limitant) ;
+  la citation ne se reformule pas. Le choix de l'étiquette est une décision de cette séance : aucune conception du
+  graphe ne nomme exactement « Na⁺ compté avec HO⁻ ».
+- **bac-2a à 1280.** « 1 × 10⁻³ mol » est écrit avec des espaces insécables : il tient sur une ligne (capture 1280 regardée).
+- **Exercice 2, tableau au téléphone.** L'en-tête « 1er bleu » devient « Durée » (l'énoncé dit « la durée avant le premier
+  bleu ») : la colonne finit avec une marge visible à droite de l'encadré (capture 390 regardée).
+- **Exercice 2 b), leurre contredit par le tableau.** « La transformation va aussi vite » devient « À θ₁, la transformation
+  va plus vite : la concentration est un facteur cinétique » (erreur « facteur confondu », déjà déclarée) ; la
+  rétroaction rappelle que B et C ont la même concentration. Catalogue régénéré.
+- **demi, image fantôme de la tangente.** Pendant le fondu de sortie, la tangente glissait de l'instant choisi vers
+  t = 0 (ct interpolé). La scène garde maintenant la tangente à l'instant où elle a été laissée tant qu'elle s'efface
+  (`cinetique-scenes-b.js`). Bande d'entrée de demi à 390 px regardée : la tangente reste à t = 40 min et s'éteint.
+
+### Non corrigé
+- La correspondance de fond de bac-2a (voir plus haut) : inhérente au sujet.
+- bac-2a : 61 mots pour une cible de 60 (information de `pilotes-regles`, inchangée).
+
+### Contrôles (serveur `next start` sur 3600, build du commit 8b786962 pour l'évolution, 20cdfd01 pour la cinétique)
+`next build` vert ; `pilotes-parcours` 1280, 390×844, 390×844 sombre : 35/35, aucun défaut ; `pilotes-fuites` 0
+(plafond 0) ; `pilotes-fuites-ecran` 0 (28 questions) ; `pilotes-regles` vert ; `pilotes-exercices` vert (2400
+tirages) ; `pilotes-exercices-captures` 8/8, 0 défaut ; catalogue `--strict` 0 écart ; token-gate, contrast-gate,
+syntaxe-vieux-moteurs, `tsc`, typo française verts.
+
+### Non vérifié
+- Captures regardées : exercice 2 (énoncé, 390), bac-2a (avant, 1280), bande d'entrée de demi (390). Les autres
+  captures d'exercices et bac-2a à 390 n'ont pas été regardées une à une.
+- Le retour en arrière de demi vers ralentit (la tangente réapparaît par un fondu d'entrée à l'instant 0, sans glisser,
+  d'après le code ; non vu).
+- Le thème sombre à l'œil, les largeurs 900 et 1024, la voix, le clavier. Aucun relecteur neuf n'a revu ces finitions.

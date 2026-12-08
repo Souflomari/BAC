@@ -327,7 +327,9 @@ export function monterPilote(root) {
       {
         cle: "ajout", beat: 4, scene: "echelle",
         set: EC({ ...M("E"), x: 0, ax: 1, kv: 1, qv: 0, dom: 1, hl: 0, bars: 1, nlab: 1, tit: "Un réactif en plus", sub: `+ ${n1(1)} mmol d’acide éthanoïque` }),
-        seq: [{ p: { n1: 2 }, d: 800, w: 200 }],
+        d: 1,   // posée sans interpolation : l’entrée depuis qr-ou-k montrait 1,62 puis 1,01 mmol en route
+        // les lectures en mmol se cachent pendant que la barre monte : aucune quantité intermédiaire (1,37 mmol…) à l’écran
+        seq: [{ p: { nlab: 0 }, d: 1, w: 200 }, { p: { n1: 2 }, d: 800 }, { p: { nlab: 1 }, d: 1 }],
         text: [`Au mélange de l’énigme, avant toute évolution, on ajoute ${n1(1)} mmol d’acide éthanoïque, un réactif.`],
         pari: {
           label: "Le mélange évolue…",

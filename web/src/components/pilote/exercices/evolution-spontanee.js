@@ -287,7 +287,7 @@ export const EXERCICES = [
     titre: "Prévoir le sens d’évolution d’un système",
     niveau: 1,
     capacites: C2,
-    erreurs: ["le seuil pris égal à 1", "critère lu à l’envers", "$Q_r$ pris égal à $K$ à tout instant", "évolution prévue alors que $Q_{r,i}=K$", "les deux sens à la fois", "$Q_r$ censé tendre vers 1"],
+    erreurs: ["le seuil pris égal à 1", "critère lu à l’envers", "$Q_r$ pris égal à $K$ à tout instant", "évolution prévue alors que $Q_{r,i}=K$", "les deux sens à la fois", "$Q_r$ censé tendre vers 1", "quotient renversé"],
     gen(h) {
       const type = h.int(0, 3);
       let K0, eq, kTex, calcul = null, suj = "";
@@ -346,7 +346,7 @@ export const EXERCICES = [
     titre: "Deux couples face à face : la constante, puis le sens",
     niveau: 2,
     capacites: C12,
-    erreurs: ["$K$ renversé", "écart des $pK_A$ pris pour $K$", "volume mal placé", "$Q_r$ pris égal à $K$ à tout instant", "espèces formées échangées", "prérequis réinvesti : $K = 10^{pK_{A2}-pK_{A1}}$ (constante entre deux couples)"],
+    erreurs: ["$K$ renversé", "écart des $pK_A$ pris pour $K$", "volume mal placé", "$Q_r$ pris égal à $K$ à tout instant", "espèces formées échangées", "quotient renversé", "critère lu à l’envers", "prérequis réinvesti : $K = 10^{pK_{A2}-pK_{A1}}$ (constante entre deux couples)"],
     gen(h) {
       const t = tire(() => {
         const r = reaction(h);
@@ -396,8 +396,8 @@ export const EXERCICES = [
         ],
         correction: [
           { tex: `K=\\dfrac{K_{A1}}{K_{A2}}=10^{pK_{A2}-pK_{A1}}=10^{${frTex(r.c2.pka, r.c2.pka === 3.75 ? 2 : 1)}-${frTex(r.c1.pka, r.c1.pka === 3.75 ? 2 : 1)}}=${num(K0, 3)}`, r: "Constante entre deux couples : l’acide qui réagit place son $K_A$ au numérateur." },
-          { tex: `${QRi}=\\dfrac{n_3\\,n_4}{n_1\\,n_2}=${num(q, 3)}\\ ${sens === 1 ? "<" : ">"}\\ K`, r: "Le volume se simplifie : on compare à $K$." },
-          { t: sens === 1 ? "$Q_{r,i} < K$ : sens direct (1)." : "$Q_{r,i} > K$ : sens inverse (2)." },
+          { tex: LG(`${QRi}=\\dfrac{n(${m(b1)})\\,n(${m(a2)})}{n(${m(a1)})\\,n(${m(b2)})}`, `=\\dfrac{${num(n[2], 2)}\\times${num(n[3], 2)}}{${num(n[0], 2)}\\times${num(n[1], 2)}}=${num(q, 3)}\\ ${sens === 1 ? "<" : ">"}\\ K`), r: "Le volume se simplifie : on compare à $K$." },
+          { t: sens === 1 ? `$Q_{r,i} < K$ : sens direct (1) ; il se forme $${m(b1)}$ et $${m(a2)}$.` : `$Q_{r,i} > K$ : sens inverse (2) ; il se forme $${m(a1)}$ et $${m(b2)}$.` },
         ],
       };
     },
@@ -409,7 +409,7 @@ export const EXERCICES = [
     titre: "Ajouter un réactif, diluer : le quotient et le sens",
     niveau: 2,
     capacites: C12,
-    erreurs: ["l’espèce ajoutée imposerait le sens", "critère lu à l’envers", "l’ajout « compense »", "$K$ censé suivre le mélange", "$Q_r$ non recalculé après l’opération"],
+    erreurs: ["l’espèce ajoutée imposerait le sens", "critère lu à l’envers", "l’ajout « compense »", "$K$ censé suivre le mélange", "$Q_r$ non recalculé après l’opération", "$Q_r$ pris égal à $K$ à tout instant", "le seuil pris égal à 1"],
     gen(h) {
       const choix = h.int(0, 3);
       if (choix === 3) {
@@ -439,6 +439,9 @@ export const EXERCICES = [
         const R = REDOX.a17;
         const t = tire(() => ({ cR: h.pick(CONC), cP: h.pick(CONC) }), (u) => Math.abs(lg(qRedox(R, u.cR, u.cP))) < 8 && Math.abs(qRedox(R, u.cR, u.cP) - 1) > 0.15);
         const q0 = qRedox(R, t.cR, t.cP), rep = q0 * dilu;
+        // une seule notation pour Q_r et Q_r' : 1000 puis 1,00 × 10⁴ mêlait deux écritures
+        const enSci = [q0, rep].some((x) => x >= 1e3 || x < 1e-2);
+        const fq = (x) => (enSci ? sci(x, 3) : num(x, 3));
         return {
           enonce: `<p>Dans un même bécher, une lame d’aluminium plonge dans une solution contenant $${br(R.R)}_i = ${exTex(t.cR)}\\ \\text{mol}\\cdot\\text{L}^{-1}$ et $${br(R.P)}_i = ${exTex(t.cP)}\\ \\text{mol}\\cdot\\text{L}^{-1}$ (équation du sujet 2017 N, filière PC) :</p>${eqD(R.g, R.d)}<p>On dilue la solution ${dilu} fois, avant toute évolution.</p>`,
           questions: [
@@ -449,8 +452,8 @@ export const EXERCICES = [
               ]) },
           ],
           correction: [
-            { tex: LG(`${QRi}=\\dfrac{[\\mathrm{Al^{3+}}]^{2}}{[\\mathrm{Cu^{2+}}]^{3}}`, `=\\dfrac{(${exTex(t.cP)})^{2}}{(${exTex(t.cR)})^{3}}=${num(q0, 3)}`), r: "Avant la dilution, avec les concentrations de l’énoncé." },
-            { tex: LG(`Q_r'=\\dfrac{(c_P/f)^2}{(c_R/f)^3}=f\\,Q_r`, `=${dilu}\\times ${num(q0, 3)}=${num(rep, 3)}`), r: `Chaque concentration est divisée par $f=${dilu}$ ; l’exposant du dénominateur est plus grand d’une unité : $Q_r$ est multiplié par $f$.` },
+            { tex: LG(`${QRi}=\\dfrac{[\\mathrm{Al^{3+}}]^{2}}{[\\mathrm{Cu^{2+}}]^{3}}`, `=\\dfrac{(${exTex(t.cP)})^{2}}{(${exTex(t.cR)})^{3}}=${fq(q0)}`), r: "Avant la dilution, avec les concentrations de l’énoncé." },
+            { tex: LG(`Q_r'=\\dfrac{(c_P/f)^2}{(c_R/f)^3}=f\\,Q_r`, `=${dilu}\\times ${fq(q0)}=${fq(rep)}`), r: `Chaque concentration est divisée par $f=${dilu}$ ; l’exposant du dénominateur est plus grand d’une unité : $Q_r$ est multiplié par $f$.` },
           ],
         };
       }
@@ -497,7 +500,7 @@ export const EXERCICES = [
           { type: "qcm", sujet: "le sens après l’ajout : le nouveau Q_r face à K", q: "Après l’ajout, le système évolue dans…", options: h.melange(optsSens) },
         ],
         correction: [
-          { tex: `${QRi}=\\dfrac{n_3\\,n_4}{n_1\\,n_2}=${num(q1, 3)}\\ ${sens === 1 ? "<" : ">"}\\ K`, r: "On recalcule avec les quantités après l’ajout, puis on compare à $K$." },
+          { tex: LG(`${QRi}=\\dfrac{n(${m(NOMS[2])})\\,n(${m(NOMS[3])})}{n(${m(NOMS[0])})\\,n(${m(NOMS[1])})}`, `=\\dfrac{${num(apres[2], depart === "equilibre" ? 3 : 2)}\\times${num(apres[3], depart === "equilibre" ? 3 : 2)}}{${num(apres[0], depart === "equilibre" ? 3 : 2)}\\times${num(apres[1], depart === "equilibre" ? 3 : 2)}}=${num(q1, 3)}\\ ${sens === 1 ? "<" : ">"}\\ K`), r: "On recalcule avec les quantités après l’ajout, puis on compare à $K$." },
           { t: sens === 1 ? "Le sens direct (1) : $Q_r$ monte jusqu’à $K$." : "Le sens inverse (2) : $Q_r$ descend jusqu’à $K$." },
         ],
       };

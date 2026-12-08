@@ -264,7 +264,7 @@ export default {
       "C_TABLEAU",
       "-",
       "cin.concentration-quantite",
-      "cin.concentration-quantite"
+      "cin.coefficient-oublie"
     ],
     "bac-2b": [
       "C_DEF",

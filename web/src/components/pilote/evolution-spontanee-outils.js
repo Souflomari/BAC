@@ -80,7 +80,7 @@ export const MEL = {
   S: [1, 1, 0.1, 1],      // le second mélange (sous K)
   A: [2, 1, 1, 1],        // + 1,0 mmol d’acide éthanoïque
   P: [1, 1, 5, 1],        // le rappel
-  T: [1, 8, 1, 1],        // 8,0 mmol de benzoate
+  T: [1, 10, 1, 1],       // 10 mmol de benzoate : Q_r,i = 0,10, deux chiffres comme ailleurs
 };
 export const CRANS = [0.05, 0.1, 0.5, 1, 2];                 // n(CH₃COO⁻) du curseur, les trois autres à 1,0 mmol
 export const melCran = (v) => [1, 1, v, 1];
@@ -101,7 +101,7 @@ export const SECOND = { n0: MEL.S, qi: qrDe(MEL.S), fin: etatDe(MEL.S, 1), sens:
 export const CRITERE = { K: kDeuxCouples(PKA.ethan, PKA.nh4), qi: 50 };       // 10^(9,2 − 4,8) = 2,5 × 10⁴
 export const AJOUT = { n0: MEL.A, qi: qrDe(MEL.A), fin: etatDe(MEL.A, 1), sens: sensDe(MEL.A), nPourK: 1 / K };   // 0,50 ; 4,0 mmol
 export const RAPPEL = { n0: MEL.P, qi: qrDe(MEL.P), sens: sensDe(MEL.P) };   // 5,0
-export const TRANSFERT = { n0: MEL.T, qi: qrDe(MEL.T), fin: etatDe(MEL.T, 1), sens: sensDe(MEL.T) };   // 0,125
+export const TRANSFERT = { n0: MEL.T, qi: qrDe(MEL.T), fin: etatDe(MEL.T, 1), sens: sensDe(MEL.T) };   // 0,10
 export const DOUBLE = { qi: qrDe(melCran(2)) };                               // qr-ou-k : Q_r,i passe de 1,0 à 2,0
 
 /* ---------- préparer un mélange (volumes) : quatre flacons à 1,0 × 10⁻² mol·L⁻¹ ---------- */

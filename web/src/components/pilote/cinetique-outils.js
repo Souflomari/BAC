@@ -151,7 +151,7 @@ export const S10 = (() => {
 export const S21 = (() => {
   const n0 = 1e-3, V0 = 100, s0 = 0.25, k = 160;
   const xf = n0, sf = s0 - k * xf, sdemi = s0 - k * xf / 2;
-  return { n0, V0, s0, k, xf, sf, sdemi, faux0: s0 / 2, fauxVar: k * xf / 2, fauxConc: n0 / (V0 * 1e-3), fauxProd: n0 * (V0 * 1e-3), bareme: [0.75, 0.25, 0.5] };
+  return { n0, V0, s0, k, xf, sf, sdemi, faux0: s0 / 2, fauxVar: k * xf / 2, fauxConc: n0 / (V0 * 1e-3), fauxIons: 2 * n0, bareme: [0.75, 0.25, 0.5] };
 })();
 // 2024 N : dégradation de la vitamine C
 export const S24 = (() => {

@@ -182,10 +182,13 @@ export function scenesB(ctx, O) {
       tang(this.tg1, TG1.m, TG1.b, 0, T_TG1_PALIER); show(this.tg1, p.tg1);
       this.x1.setAttribute("transform", `translate(${X(T1).toFixed(1)} ${Y(xt(T1)).toFixed(1)})`); show(this.x1, p.tg1);
       const on = p.cto > 0.01;
+      // pendant un fondu de sortie, la tangente reste à l'instant où on l'a laissée (sinon elle glisse vers ct = 0)
+      if (!on) this.ctVu = null; else if (p.cto >= 0.99 || this.ctVu == null) this.ctVu = p.ct;
       if (on) {
-        const m = dxt(p.ct), b = xt(p.ct) - m * p.ct;
-        tang(this.tgc, m, b, p.ct - 8, p.ct + 8);
-        this.xc.setAttribute("transform", `translate(${X(p.ct).toFixed(1)} ${Y(xt(p.ct)).toFixed(1)})`);
+        const tc = p.cto >= 0.99 ? p.ct : this.ctVu;
+        const m = dxt(tc), b = xt(tc) - m * tc;
+        tang(this.tgc, m, b, tc - 8, tc + 8);
+        this.xc.setAttribute("transform", `translate(${X(tc).toFixed(1)} ${Y(xt(tc)).toFixed(1)})`);
         setFx(this.pente, `pente : ${fr(m, 3)} mmol·min^{−1}`);
       }
       show(this.tgc, p.cto); show(this.xc, p.cto); show(this.pente, p.cto);

@@ -150,7 +150,7 @@ calculait avant de mélanger**. Berthollet avait vu une réaction aller dans l'a
 Texte selon l'option de `melange-pari` ; pour l'option 3, il nomme le cas d'une bonne réponse pour une mauvaise
 raison : « Si ta raison était “K est plus petit que 1, donc la réaction recule”, l'étape suivante la met à
 l'épreuve : même K, et pourtant le sens direct. » Phrase forte : « Le sens se calcule : Q_r,i face à K. »
-Transfert : `retour-transfert` (8,0 mmol de benzoate : cette fois l'acide benzoïque se forme).
+Transfert : `retour-transfert` (10 mmol de benzoate, 8,0 avant les finitions du 8 décembre : cette fois l'acide benzoïque se forme).
 
 ---
 
@@ -336,7 +336,7 @@ pour que la réponse à la question ouverte arrive quand le critère vient d'êt
 
 | Clé | Avant | Après | Options |
 |---|---|---|---|
-| 16 `retour-transfert` · Q (`2.3.1.1`, `2.3.1.2`) | « Le même bécher » / « 8,0 mmol de benzoate · 1,0 mmol des trois autres » ; `mel:'T'`, barres initiales, marque « K = 0,25 », **curseur caché**, domaines visibles. | curseur à 0,125, glisse jusqu'à K ; barres : C₆H₅COOH et CH₃COO⁻ montent (1,23 mmol), CH₃COOH 0,77, C₆H₅COO⁻ 7,77 mmol ; `apres` : « Même K, plus petit que 1, et pourtant le sens direct : K seul ne dit pas le sens. » | « Il se forme… » options nues : ✓ « de l'acide benzoïque » · ✗ « de l'acide éthanoïque » (tnt.B-5 ; fb : « comme dans l'énigme ? Le mélange a changé : calcule Q_r,i ») · ✗ « ni l'un ni l'autre » (+8 ; fb : « le benzoate ajouté ne “compense” rien : Q_r,i = 0,125 n'est pas K ») |
+| 16 `retour-transfert` · Q (`2.3.1.1`, `2.3.1.2`) | « Le même bécher » / « 10 mmol de benzoate · 1,0 mmol des trois autres » (8,0 avant le 8 décembre) ; `mel:'T'`, barres initiales, marque « K = 0,25 », **curseur caché**, domaines visibles. | curseur à 0,125, glisse jusqu'à K ; barres : C₆H₅COOH et CH₃COO⁻ montent (1,23 mmol), CH₃COOH 0,77, C₆H₅COO⁻ 7,77 mmol ; `apres` : « Même K, plus petit que 1, et pourtant le sens direct : K seul ne dit pas le sens. » | « Il se forme… » options nues : ✓ « de l'acide benzoïque » · ✗ « de l'acide éthanoïque » (tnt.B-5 ; fb : « comme dans l'énigme ? Le mélange a changé : calcule Q_r,i ») · ✗ « ni l'un ni l'autre » (+8 ; fb : « le benzoate ajouté ne “compense” rien : Q_r,i = 0,125 n'est pas K ») |
 
 ### Partie 6 · Préparer un mélange
 
@@ -448,7 +448,7 @@ pour que la réponse à la question ouverte arrive quand le critère vient d'êt
 - **Après** (`fort`) : « Ce n'est pas l'espèce ajoutée qui décide : c'est Q_r,i face à K. » (seule phrase forte sur
   ce point ; celle de `curseur` ne dit plus « c'est la place de Q_r,i qui donne le sens »)
 - Conceptions : (1) tnt.B-6 (principal) ; (3) +8. Le geste revient dans `retour-transfert`, juste après `retour`
-  (8,0 mmol de benzoate : cette fois l'ajout fait passer Q_r,i sous K).
+  (10 mmol de benzoate : cette fois l'ajout fait passer Q_r,i sous K).
 
 ---
 
@@ -629,7 +629,7 @@ log K − log Q = 17 décades. Pratiquement tout Ni²⁺ réagit : [Zn²⁺]_éq
 Ni²⁺ initiale : 10 % de la barre Zn²⁺, visible à `redox-sens` ; barres cachées du `reveal` de `redox-sens` à
 l'`apres` de `ni-final` (une barre presque nulle écarterait à l'œil le leurre 5,0 × 10⁻⁴).
 
-**`retour-transfert`** (`mel:'T'`, C₆H₅COO⁻ 8,0, le reste 1,0) : Q_r,i = 1/8 = 0,125 < K ; sens 1, (1 + x)² =
+**`retour-transfert`** — finitions du 8 décembre : C₆H₅COO⁻ passe à 10 mmol, pour que Q_r,i = 1/10 = 0,10 s'écrive avec deux chiffres comme les autres quotients ; à l'équilibre x = 0,303 mmol, C₆H₅COOH et CH₃COO⁻ 1,30, CH₃COOH 0,70, C₆H₅COO⁻ 9,70 mmol (acide benzoïque 1,30 × 10⁻² mol·L⁻¹ ≤ 1,5 × 10⁻²). Le calcul d'origine, pour mémoire : (`mel:'T'`, C₆H₅COO⁻ 8,0, le reste 1,0) : Q_r,i = 1/8 = 0,125 < K ; sens 1, (1 + x)² =
 K(1 − x)(8 − x) ⇔ 0,74881x² + 4,26071x − 1,00952 = 0 ⇒ x = 0,2278 mmol ; finales C₆H₅COOH et CH₃COO⁻ 1,23,
 CH₃COOH 0,77, C₆H₅COO⁻ 7,77 mmol ; acide benzoïque 1,23 × 10⁻² mol·L⁻¹ (≤ 1,5 × 10⁻²) ; contrôle 1,2278²/(0,7722
 × 7,7722) = 1,5075/6,0017 = 0,2512.
