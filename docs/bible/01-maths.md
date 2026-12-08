@@ -688,7 +688,7 @@ La géométrie devient du calcul.
 - **Animation** : la spirale de Moivre (`spirale-moivre.stages.json`).
 
 **Histoire et personnages.**
-③ **Caspar Wessel, 1797**, arpenteur danois : l'interprétation géométrique, ignorée près d'un
+③ **Caspar Wessel, 1797**, arpenteur norvégien, au service du Danemark : l'interprétation géométrique, ignorée près d'un
 siècle ; **Argand** la republie à compte d'auteur en 1806 [V].
 ③ **Euler, 1748** : e^{ix} = cos x + i sin x [V].
 
