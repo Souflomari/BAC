@@ -13,6 +13,10 @@
     "acides-bases": {
       "valeur": 2,
       "raison": "retour-transfert : « incolore » est une donnée du tableau du sujet 2020 (forme acide HIn incolore, forme basique rose), l'élève doit encore comparer le pH à la zone de virage. q2 : les deux acides comparés sont nommés dans l'énoncé. Captures « avant » regardées à la fusion, le 2026-12-05."
+    },
+    "evolution-spontanee": {
+      "valeur": 3,
+      "raison": "qri-calc : « 1,0 » est la quantité affichée sous chaque espèce (1,0 mmol), donnée nécessaire au calcul de Q_r,i ; qr-ou-k et rappel : K = 0,25 est écrit sur l'échelle, donnée de la question (l'élève doit dire si Q_r,i change, ou vers où va Q_r) ; les options reprennent les valeurs de l'écran. Captures « avant » à 390 px regardées à la fusion, le 2026-12-08."
     }
   }
 }
