@@ -436,7 +436,7 @@ export const EXERCICES = [
         correction: [
           { tex: `(t ${sgSigne(-r1)})(t ${sgSigne(-r2)}) ${large ? "\\ge" : "\\le"} 0`, r: `Avec $t = e^{x} > 0$, le trinôme se factorise par ses racines $${r1}$ et $${r2}$.` },
           { tex: large ? `t \\le ${r1} \\ \\text{ou}\\ t \\ge ${r2}` : `${r1} \\le t \\le ${r2}`, r: large ? "Un trinôme est positif à l’extérieur de ses racines." : "Un trinôme est négatif entre ses racines." },
-          { tex: `S = ${bonne}`, r: (cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.`) + (plusGrand === 4 || r1 === 4 ? ` Ici $\\ln 4 = 2\\ln 2 \\approx 2 \\times ${frTex(Math.log(2), 2)} \\approx ${frTex(2 * Number(Math.log(2).toFixed(2)), 2)}$.` : "") },
+          { tex: `S = ${bonne}`, r: (cas === 0 ? "On revient à $x$ : chaque borne $t$ devient $\\ln t$." : `$t = e^{x} > 0$ écarte les $t \\le 0$ : seule la racine $${r2}$ compte, et $e^{x} = ${r2}$ équivaut à $x = ${L(r2)}$.`) + (plusGrand === 4 || r1 === 4 ? ` Ici $\\ln 4 = 2\\ln 2 \\approx 2 \\times ${frTex(Math.log(2), 2)} \\approx ${frTex(2 * Number(Math.log(2).toFixed(2)), 2)}$ ; avec la valeur exacte, $\\ln 4 \\approx ${frTex(Math.log(4), 2)}$ : les deux réponses sont acceptées.` : "") },
         ],
       };
     },

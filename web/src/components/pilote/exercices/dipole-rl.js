@@ -497,7 +497,7 @@ export const EXERCICES = [
       const Rt = T.R + T.r, I0 = T.E / Rt, Rp = T.R + T.R2, ul0 = -Rp * I0, uav = T.r * I0, tau1 = T.L / (Rp + T.r), tau0 = T.L / Rt, [tv, tu] = tSI(tau1), tol = { rel: 0.02 };
       const montage = T.R2 ? `la maille de rupture contient $R$ et un conducteur ohmique supplémentaire $R_2 = ${num(T.R2, 3)}\\ \\Omega$` : "la maille de rupture contient $R$ et la bobine";
       return {
-        enonce: `<p>Un dipôle RL ($E = ${num(T.E, 3)}\\ \\text{V}$, $R = ${num(T.R, 3)}\\ \\Omega$, bobine $L = ${num(T.L, 3)}\\ \\text{H}$ et $r = ${num(T.r, 3)}\\ \\Omega$) est en régime permanent. À $t = 0$, on bascule K en position 2 : le générateur est hors de la maille, et ${montage}. La flèche de $u_L$ est en convention récepteur, à l’opposé de $i$, qui garde son sens.</p>`,
+        enonce: `<p>Un dipôle RL ($E = ${num(T.E, 3)}\\ \\text{V}$, $R = ${num(T.R, 3)}\\ \\Omega$, bobine $L = ${num(T.L, 3)}\\ \\text{H}$ et $r = ${num(T.r, 3)}\\ \\Omega$) est en régime permanent. À $t = 0$, on bascule K en position 2 : le générateur est hors de la maille, et ${montage}. $u_L$ est la tension aux bornes de la bobine entière (son inductance $L$ et sa résistance $r$ ensemble). Sa flèche est en convention récepteur, à l’opposé de $i$, qui garde son sens.</p>`,
         questions: [
           { type: "nombre", q: "Que vaut l’intensité $i(0^+)$ juste après la bascule, en mA ?", reponse: I0 * 1e3, tol, unite: "mA", indice: "$i$ est continu dans une bobine : $i(0^+) = i(0^-)$, le courant du régime permanent.",
             pieges: pieges(I0 * 1e3, tol, [{ v: 0, fb: "Tu as pensé que sans générateur, il n’y a plus de courant. Le courant de la bobine ne peut pas sauter : $i(0^+) = I_0$.", erreur: "i tombe à 0 aussitôt" }]) },

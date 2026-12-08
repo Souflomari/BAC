@@ -957,7 +957,7 @@ export const EXERCICES = [
             },
             {
               type: "nombre", sujet: "calculer τ d’une base avec [HO⁻]_éq / C_b",
-              q: `Calcule le taux d’avancement final $\\tau$ (${BAR(S20.bareme[1])}).`,
+              q: `Calcule le taux d’avancement final $\\tau$ (${BAR(S20.bareme[1])}). Donne $\\tau$ comme une fraction, sans unité.`,
               reponse: tau, tol: { rel: 0.03 },
               indice: "$\\tau = \\dfrac{x_\\mathrm{f}}{x_\\mathrm{max}} = \\dfrac{[\\mathrm{HO^-}]_{\\text{éq}}}{C_b}$.",
               pieges: pieges(tau, { rel: 0.03 }, [
@@ -1131,7 +1131,7 @@ export const EXERCICES = [
           },
           {
             type: "nombre", sujet: "calculer τ = √K / (1 + √K) (sujet 2012)",
-            q: `Calcule le taux d’avancement final $\\tau$ de cette transformation (${BAR(C12.bareme[2])}).`,
+            q: `Calcule le taux d’avancement final $\\tau$ de cette transformation (${BAR(C12.bareme[2])}). Donne $\\tau$ comme une fraction, sans unité.`,
             reponse: tau, tol: TOL_TAU_2012,
             indice: "$\\dfrac{x_\\mathrm{f}}{n_1 - x_\\mathrm{f}} = \\sqrt{K} \\implies \\tau = \\dfrac{\\sqrt{K}}{1 + \\sqrt{K}}$.",
             pieges: [

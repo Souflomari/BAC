@@ -769,7 +769,7 @@ export const EXERCICES = [
               ]),
             },
             {
-              type: "nombre", q: "Déduis la masse restante $m$ dans le comprimé, en g.", reponse: S24.mRest, tol, unite: "g",
+              type: "nombre", q: "Déduis la masse $m$ de vitamine C contenue dans le comprimé (donc dans les $V_{SA}$ de solution), en g.", reponse: S24.mRest, tol, unite: "g",
               indice: "$m = C_A V_{SA} M$, avec $V_{SA}$ en litres.",
               pieges: pieges(S24.mRest, tol, [
                 { v: S24.fauxPrise, fb: "Tu as utilisé la prise d’essai $V_A$ au lieu du volume total $V_{SA}$.", erreur: "prise d’essai confondue avec le volume total" },
