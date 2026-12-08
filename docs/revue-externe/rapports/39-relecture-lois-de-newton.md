@@ -110,3 +110,93 @@ Relecture du commit 23d2a00 (1280×800 et 390×844, mouvement réel). Correction
 **Contrôles** : build, parcours 1280 et 390 (0 défaut), fuites 0 (plafond 0), règles, exercices (2100 tirages), captures d'exercices, token-gate, contrast-gate, syntaxe, tsc, catalogue --strict, typographie : verts.
 
 **Non vérifié** : thème sombre, 900 et 1024 px, révélations à 390 px, exercices au-delà de l'exercice 3, téléphone réel.
+
+## Vérification, tour 2 (relecteur-navigateur, commit c5b9594) — constats tels quels
+
+Bloquants : aucun.
+
+**À corriger**
+
+1. **plan-ed (NOUVEAU, causé par la correction x 0,5 → 0,3)** : Les étiquettes i⃗ et f⃗ sont maintenant bien séparées (corrigé). Mais le solide est descendu au pied du plan : l'arc de α (rayon 96 depuis le pied) passe presque entièrement sous le solide, il n'en reste qu'un bout entre P⃗ et la caisse. L'étiquette « α » se retrouve dans le coin formé par la verticale de P⃗ et la ligne du plan, loin du sommet de l'angle. On la lit comme l'angle entre P⃗ et le plan (qui vaut 90° − α), juste avant le choix « m·g·cos α − f » / « m·g·sin α − f ». C'est exactement le piège que vise le leurre. Preuve : /home/user/lecon-credit-api/tmp/verification-2/z-planed.png (zoom ×3 de run/1280-23-plan-ed-avant.png) ; run/1280-23-plan-ed-complet.png ; 390 : m-390b.png (1re image). moteur.js:448 (x: 0.3), scenes-b.js:107 (ar = 96 quand al ≥ 20). Correction proposée : Remonter le solide (x ≈ 0,45) et garder xo 0,97 avec l'axe raccourci, ou réduire l'arc (ar 64) quand le solide est à moins de BW du pied, pour que l'arc et son « α » restent dégagés au pied du plan.
+2. **bac2-ed (à moitié : corrigé, puis un défaut voisin)** : Corrigé : le solide est maintenant sur OA, entre O et A. Défaut voisin, venu du repère de sujet (étiquette de i⃗ passée sous le plan, ilp −28) : la flèche i⃗ part de O et finit au coin bas du solide, et la seule étiquette près de sa pointe est « f⃗ », posée juste au-dessus. La vraie flèche f⃗ n'est qu'un bout de 6 px caché à G, sous la jonction de R⃗_N et P⃗. L'étiquette « i⃗ » se retrouve sous le solide, collée à « α » : on lit « α i⃗ ». Même chose sur bac2-b (« f⃗ (S) » au-dessus de la pointe de i⃗). Preuve : /home/user/lecon-credit-api/tmp/verification-2/z-bac2ed.png (zoom de run/1280-33-bac2-ed-avant.png) ; run/1280-33-bac2-ed-rep2-15.png ; 390 : z-390bac2ed.png ; bac2-b : m-bac.png (en haut à droite). scenes-b.js:139 (dfl = max(fL, BW/2) + 26) et :166-167. Correction proposée : Raccourcir la flèche i⃗ du sujet 22r (elle doit finir avant le solide) et poser « i⃗ » à sa pointe, côté opposé à α ; quand f⃗ est plus courte que la demi-largeur, poser son nom au-dessus du solide, du côté de f⃗, et pas à la hauteur de la pointe d'un axe.
+3. **an-calc (NOUVEAU, causé par le décalage +ux·24 de l'étiquette a⃗)** : Le décalage latéral ajouté pour dégager a⃗ de « R = 25 m » dans virage-pari est bon là-bas (corrigé). Mais à 10 m·s⁻¹, a⃗ est courte (4 m·s⁻²) et finit sous la pointe de n⃗ : l'étiquette « a⃗ » tombe exactement sur « n⃗ », les deux sont superposées. Avant la correction, elles étaient côte à côte. Preuve : /home/user/lecon-credit-api/tmp/verification-2/z-ancalc.png (à gauche avant, run de verification-1 ; à droite après : run/1280-12-an-calc-rep1-13.png) ; 390 : m-390a.png (en bas à droite). scenes-a.js:274. Correction proposée : Faire dépendre le décalage de la longueur de a⃗ (au-delà de la pointe de n⃗ quand ‖a⃗‖·SC < longueur de n⃗), ou poser « a⃗ » du côté opposé à n⃗ (−ux).
+4. **livre (à moitié : P⃗/R⃗ corrigé, défaut voisin)** : P⃗ et R⃗ sont maintenant deux flèches distinctes, avec un point en G et un au contact (corrigé). Mais en marquant le point de contact (x 507), la figure montre que la réciproque F⃗_livre→table part de x 580, loin de ce point, sur une autre droite d'action. La scène sert à reconnaître une paire réciproque, et les deux forces de la paire (R⃗ et F⃗_livre→table) ne sont ni au même point ni sur la même droite. Preuve : /home/user/lecon-credit-api/tmp/verification-2/run/1280-19-livre-complet.png ; 390 : m-390a.png (en bas au milieu). scenes-a.js:406 (t.Fv.set(580, 400, …)). Correction proposée : Faire partir F⃗_livre→table du point de contact marqué (507, 400) vers le bas, et décaler P⃗ un peu plus à gauche pour que les trois flèches restent lisibles.
+5. **composante (presque corrigé)** : Corrigé : le repère s'efface vers 70–80° et ne sort plus du cadre ; à 30°, « m·g·cos α » est dégagé de P⃗ ; les noms disparaissent hors de 8–50°. Reste, dans l'état final : « m·g·sin α » est écrit en travers de la ligne du plan, et l'arc α touche le « sin ». Preuve : /home/user/lecon-credit-api/tmp/verification-2/z-compo.png (run/1280-22-composante-complet.png) ; m-compo.png (images rep2-00 à 15 : 27°, 8°, 0°, 1°, 17°, 68°, 88°, 90°, 79°, 40°, 30°). Correction proposée : Poser « m·g·sin α » au-dessus du plan, au bout de sa flèche, côté solide (décalage +nn), et non en dessous de la ligne de pente.
+6. **frein (presque corrigé)** : Corrigé : v⃗₀ s'efface quand les points se tracent (plus de « M₂v⃗₀ ») ; Δv⃗ est sous sa flèche ; a⃗ est au-dessus des Mᵢ. Reste : la flèche F⃗ et le palet couvrent les derniers points (M₇ et les suivants), et la flèche rouge a⃗ est tracée sur la flèche v⃗₁ (même ligne, M₁→M₃). À 390, les étiquettes font environ 8 px. Preuve : /home/user/lecon-credit-api/tmp/verification-2/z-frein.png (run/1280-09-frein-complet.png, ×2) ; z-frein-mid.png ; 390 : run/390-09-frein-rep1-15.png. Correction proposée : Effacer F⃗ (ou la poser sous la ligne) une fois les points tracés, et décaler a⃗ verticalement (comme Δv⃗, dy +22) pour qu'elle ne recouvre pas v⃗₁.
+
+**À discuter**
+
+1. **masse-pari (à moitié)** : La masse affichée ne passe plus par 0,77 kg, mais le test retient tout multiple de 0,25 : pendant le balayage, le sous-titre montre « m = 0,75 kg » alors que la courbe affiche déjà « pente : 0,60 m·s⁻² » (0,60 N / 0,75 kg = 0,80, pas 0,60). Une image avant, le sous-titre dit 0,50 kg alors que la pente vaut 0,91. Non signalé avant, mais présent aussi avant la correction : à la première image de la révélation, « pente : 1,2 » et « avant : 1,2 m·s⁻² » sont superposés (« peavant:1,2… »). Preuve : /home/user/lecon-credit-api/tmp/verification-2/m-masse.png (avant, rep1-00 à 05) ; z-masse.png (en haut : verification-1 rep1-00 ; au milieu : maintenant rep1-00 ; en bas : rep1-02). scenes-c.js:104-106. Correction proposée : Garder 0,50 kg jusqu'à la fin du balayage puis passer à 1,00 kg (mAff = p.mv seulement quand p.mv vaut 0,5 ou 1), et ne faire apparaître « avant : … » qu'une fois les deux courbes séparées.
+2. **horaire-x (à moitié)** : Le dessin n'a pas changé (le solide est au milieu du plan, pas en O). Le texte ajoute « (ici dessiné plus bas sur le plan) » : l'énoncé avoue que la figure ne montre pas ce qu'il dit, au lieu de la corriger. Preuve : /home/user/lecon-credit-api/tmp/verification-2/run/1280-26-horaire-x-avant.png ; moteur.js:490-491. Correction proposée : Dessiner le solide en O (x ≈ xo − BW/2/LP) et retirer la parenthèse.
+3. **horizontal, bac2-ed : F⃗ décollée de G ; livre : R⃗ hors de la droite de P⃗** : Pour éviter la double flèche, F⃗ part maintenant d'un point 18 px au-dessus de G, sur la droite de R⃗_N, alors que P⃗, R⃗_N et f⃗ partent de G. Dans la scène « la méthode », le seul point d'application montré qui n'est pas G est celui de F⃗. Dans livre, R⃗ est décalé de 14 px de la droite de P⃗ : la figure de l'équilibre montre deux forces égales et opposées sur deux droites parallèles, qui forment un couple. Preuve : /home/user/lecon-credit-api/tmp/verification-2/z-horiz.png (run/1280-20-horizontal-rep1-15.png) ; run/1280-33-bac2-ed-avant.png ; run/1280-19-livre-avant.png. scenes-b.js:141 (FOFF 18) ; scenes-a.js:404-405 (493 / 507). Correction proposée : Pour F⃗/f⃗, garder G comme origine et séparer par la couleur ou l'épaisseur ; pour le livre, réduire l'écart à 4–6 px comme proposé au tour 1.
+4. **retour (corrigé, effet global)** : Coupe franche, plus de titres superposés (corrigé). La règle « .scene { transition: none } » supprime le fondu sur tous les changements de scène de la leçon, pas seulement à retour. Je n'ai vu aucun saut gênant sur les étapes filmées. Preuve : /home/user/lecon-credit-api/tmp/verification-2/m-retour.png (pente-t2, puis retour-entree-00 et 01, puis avant) ; lois-de-newton.css:36. Correction proposée : Laisser tel quel si c'est voulu, sinon limiter la règle aux changements de scène (classe posée au changement).
+
+**Bilan et non vérifié du relecteur**
+
+Décompte : 0 bloquant, 6 à corriger (3 nouveaux, causés par la correction : plan-ed α, an-calc a⃗ sur n⃗, livre F⃗_livre→table ; 1 voisin : bac2-ed f⃗ à la pointe de i⃗ ; 2 restes : composante, frein), 4 à discuter.
+
+Les points de la relecture précédente, un par un :
+- Bloquants
+  - bac2-ed : corrigé (solide sur OA), avec un défaut voisin (étiquettes f⃗ et i⃗).
+  - plan-ed : i⃗/f⃗ corrigé, avec un nouveau défaut (α).
+  - bac-ed : corrigé (f⃗ au-dessus du plan, i⃗₁ dessous, run/1280-31-bac-ed-avant.png).
+- À corriger
+  - livre : P⃗/R⃗ corrigé, défaut voisin sur la réciproque.
+  - horizontal et coupe-pari (f⃗ sur « caisse ») : corrigé (z-horiz.png, z-390coupe.png).
+  - virage-pari (a⃗ contre « R = 25 m ») : corrigé (run/1280-11-virage-pari-rep1-15.png), avec un nouveau défaut dans an-calc.
+  - frein : presque corrigé.
+  - delta : corrigé (run/1280-08-delta-avant.png).
+  - cote-pari : corrigé (run/1280-07-cote-pari-complet.png).
+  - composante : presque corrigé.
+  - nature : corrigé (a_T au-dessus de la piste, lectures séparées par « ; », run/1280-13-nature-rep2-12.png).
+  - fin : corrigé (« sans force horizontale », « même intensité, des sens opposés », run/1280-40-fin-detail.png).
+- À discuter
+  - masse-pari : à moitié.
+  - coupe-pari : corrigé (aucune marque avant la question, m-coupe.png).
+  - retour : corrigé.
+  - horaire-x : à moitié.
+  - exercice 3 (passager) : corrigé dans le code (« se déplace avec le train, car il y est assis » n'est plus la plus longue), pas vu dans le navigateur.
+
+Ce que j'ai fait : checkout détaché de c5b9594 dans la copie de travail (web/node_modules déjà présent). J'ai lancé `next dev` sur le port 3702, puis je l'ai arrêté par ses PID (1257, 1243, 1242, 1227, 1226) ; le next-server 2076, qui sert le port 3904, n'est pas à moi et je n'y ai pas touché. J'ai fait un parcours complet en mouvement réel, thème clair, à 1280×800 et à 390×844. J'ai capturé chaque étape avant sa question, et filmé l'entrée (6 images) et la révélation (16 images, 300 ms) de toutes les étapes changées et de leurs voisines (cote-pari à masse-pari, livre à plan-ed, horaire-x, pente-t2, retour, bac à bac2-a). J'ai répondu faux sur delta, nature (deux fois), composante, plan-ed et bac2-ed (deux fois) : j'ai vu l'indice, le second essai et la révélation après deux erreurs. Le script n'a relevé aucune erreur de page. Scripts et captures : /home/user/lecon-credit-api/tmp/verification-2 (run/1280-*, run/390-*, planches m-*.png, zooms z-*.png). Je n'ai modifié aucun fichier du dépôt et je n'ai rien poussé.
+
+Non vérifié :
+- La page des exercices dans le navigateur, et la question du passager à l'écran.
+- Le thème sombre et les largeurs intermédiaires (900 et 1024).
+- Les révélations à 390 hors de ma liste filmée, que je n'ai regardées qu'en partie (cote-pari, frein, nature, masse-pari et plan-ed vus ; virage-pari et bac2-b non regardés à 390).
+- L'effet de « transition: none » sur les étapes non filmées (le contenu figé, les curseurs du banc, le mode Voix).
+- Le rendu sur un vrai téléphone.
+
+## Tour 3 (séance de pilotage, après le workflow)
+
+Le workflow `lecon` (run wf_8f20dc0c-13b, 9 agents) a commité directement sur `lecon/lois-de-newton` (5a4f9f2 … c5b9594) :
+il n'y avait donc rien à fusionner pour cette partie, le travail est déjà dans l'historique linéaire de la branche.
+Les neuf points ci-dessus (six « à corriger », trois « à discuter » : masse-pari, horaire-x, F⃗ décollée de G / couple du livre)
+ont été confiés à un seul agent `correcteur-lecon` ; son commit dfd84e8 entre par la fusion 119458d.
+
+**Corrigé** (diff relu, captures à 390 px regardées par la séance : plan-ed, bac2-ed, an-calc, livre, composante, frein, masse-pari, horaire-x)
+- **plan-ed** : solide remonté (x 0,45), arc de α de 80 px ; α est dans l'angle au pied du plan, à droite de P⃗, dégagé.
+- **bac2-ed, bac2-b** : axe i⃗ du sujet 2022 R raccourci (64 px), il finit avant le solide, « i⃗ » à sa pointe ; quand f⃗ finit dans le solide, son nom passe au-dessus du solide.
+- **an-calc** : quand a⃗ est courte, son nom passe de l'autre côté de la flèche ; « a⃗ » et « n⃗ » sont séparés. virage-pari inchangé.
+- **livre** : R⃗ et F⃗_livre→table partent du même point de contact, sur la même droite ; P⃗ part de G à 6 px de cette droite ; traits de 4 px.
+- **horizontal, bac2-ed** : F⃗ part de G comme les autres forces ; F⃗ épaisse, f⃗ fine.
+- **composante** : « m·g·sin α » au bout de sa flèche, au-dessus du plan ; solide à x 0,5.
+- **frein** : F⃗ s'efface quand le palet part ; a⃗ décalée de 50 px au-dessus de la ligne des points.
+- **masse-pari** : la masse affichée suit la pente tracée (couples vrais 0,50/1,2 ; 0,75/0,80 ; 1,00/0,60) ; « avant : … » n'apparaît qu'une fois les courbes séparées.
+- **horaire-x** : solide dessiné en O, repère depuis G ; la parenthèse « (ici dessiné plus bas sur le plan) » est retirée.
+
+**Non corrigé**
+- **retour** : la règle `.scene { transition: none }` de la leçon supprime le fondu sur tous les changements de scène de la leçon ; laissé tel quel (aucun saut gênant vu par le relecteur).
+- **horaire-x** : à 390 px, le nom « O » tombe dans le contour du solide (vu sur la capture, non signalé par un relecteur).
+- **livre** : à 390 px, P⃗ et R⃗ (6 px d'écart à 1280) se lisent presque comme un seul trait ; c'est le prix de l'alignement demandé.
+- **frein** : à 390 px les noms des points et des vecteurs restent petits (≈ 8 px) ; M₄ et M₆ ne sont pas nommés.
+- **horizontal** : quand f⃗ est très courte, elle se réduit à un crochet à G que seul son nom signale (relevé par le correcteur).
+- **bac-2a** : 61 mots pour une cible de 60 (pilotes-regles, cible non atteinte, pas un écart).
+
+**Contrôles sur 119458d** (build, puis serveur sur le port 3700) : `next build` vert ; pilotes-parcours 1280, 390×844 et 390×844 sombre : 40/40 étapes, 7 exercices, aucun défaut (infos : texte de scène 10,9 px aux étapes 8 et 9 à 390 ; texte qui déborde du panneau à 1280, info seulement) ; pilotes-fuites 0 (plafond 0) ; pilotes-fuites-ecran 0 (plafond 0, 26 questions) ; pilotes-regles vert ; pilotes-exercices 2100 tirages, aucun défaut ; pilotes-exercices-captures 7/7, 0 défaut ; catalogue --strict 0 écart ; typographie 0 ; token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc verts.
+
+**Non vérifié**
+- Le tour 3 n'a pas eu de relecteur neuf dans le navigateur : seules les captures avant question à 390 px des étapes touchées ont été regardées par la séance, pas les révélations en mouvement (six images à 300 ms) ni le 1280 de chaque étape.
+- L'animation de composante (0° → 90° → 30°) avec le solide à x 0,5, image par image.
+- bac-ed, coupe-pari, normale et reaction à 390 px après le tour 3.
+- Les images d'exercices `exNN-t1-*.png` : le contrôle automatique passe, elles n'ont pas été regardées au tour 3 (aucun exercice touché).
+- Le thème sombre à 1280, les largeurs 900 et 1024, un téléphone réel.
