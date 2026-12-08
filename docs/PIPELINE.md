@@ -99,5 +99,8 @@ Jamais pendant une nuit : toucher à `main`, fusionner la PR 2, lancer une migra
   plafond mensuel.
 - **À quoi ils servent, dans l'ordre** : (1) le solveur indépendant, qui reçoit la capture « avant » de
   chaque question et ses options, résout sans la clé, et dont les désaccords vont au relecteur ; (2) la
-  lecture citée des corrigés officiels pour lever les réserves « à vérifier » ; (3) un essai du SDK d'agents
-  pour faire tourner relecteur et correcteur hors de l'abonnement. Aucun des trois n'a encore tourné.
+  lecture citée des corrigés officiels pour lever les réserves « à vérifier » ; (3) le SDK d'agents,
+  pour écrire une leçon entière hors de l'abonnement : `scripts/lecon-par-credit-api.sh`
+  ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md)), une leçon par séance fille, sous
+  plafond de dépense. Le premier tourne depuis le 7 décembre (rapport 34), le troisième depuis le 8 ; le deuxième
+  n'a pas encore tourné.
