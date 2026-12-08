@@ -26,6 +26,7 @@ import { MEIOSE } from "./meiose";
 import { TRANSMISSION } from "./transmission";
 import { LIMITES } from "./limites";
 import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
+import { CINETIQUE } from "./cinetique";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -47,6 +48,7 @@ export const LECONS: CatalogueLecon[] = [
   TRANSMISSION,
   LIMITES,
   EVOLUTION_SPONTANEE,
+  CINETIQUE,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

@@ -24,6 +24,7 @@ import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
 import { EXERCICES as limites } from "./limites.js";
 import { EXERCICES as evolutionSpontanee } from "./evolution-spontanee.js";
+import { EXERCICES as cinetique } from "./cinetique.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -45,6 +46,7 @@ export const CATALOGUE = {
   "genetique-humaine": genetiqueHumaine,
   limites,
   "evolution-spontanee": evolutionSpontanee,
+  cinetique,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */

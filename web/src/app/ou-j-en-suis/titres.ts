@@ -19,6 +19,7 @@ export const TITRES_LECONS: Record<string, string> = {
   transmission: "Les lois de la transmission des caractères",
   limites: "Les limites",
   "evolution-spontanee": "Évolution spontanée d’un système chimique",
+  cinetique: "La cinétique chimique",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
