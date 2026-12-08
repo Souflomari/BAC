@@ -239,13 +239,13 @@ export const OPTS = { ouva: [IZ0, P0, T0], foisa: [FA.tourne, FA.agrandi, FA.az]
 export const ABC = ["A", "B", "C"];
 /** les points supplémentaires : clé → [{ z, nom?, g? }] ; g : le groupe (visible quand pv ≥ g) */
 export const PTS = {
-  w1: [{ z: W1 }],
+  w1: [{ z: W1, pos: "m" }],
   om1: [{ z: ROT.om, nom: `Ω(${S(ROT.om)})`, pos: "B" }],
   om2: [{ z: CENT.om, nom: `Ω(${S(CENT.om)})`, pos: "B" }],
   omi: [{ z: HOMO.om, nom: `Ω(${S(HOMO.om)})` }],
   moiv: [{ z: C(1) }, { z: W1 }],
   sg0: [{ z: ZS.sg1 }, { z: ci }],
-  ret: [{ z: RET.pt, nom: `${expStr(K_W1, "svg")}*z*`, g: 1 }],
+  ret: [{ z: RET.pt, nom: `(${S(W1)})*z*/${modStr(RET.mod, "svg")}`, g: 1, pos: "a" }],
   bac1: [{ z: BAC18.b, nom: "B", g: 1 }, { z: BAC18.c, nom: "C", g: 2, pos: "g" }],
   bac2: [{ z: BAC19.a, nom: "A", g: 1 }, { z: BAC19.b, nom: "B", g: 1 }, { z: BAC19.c, nom: "C", g: 1 }, { z: BAC19.h, nom: "H", g: 2 }, { z: BAC19.p, nom: "P", g: 2 }],
 };
@@ -253,7 +253,7 @@ export const PTS = {
 export const TRI = {
   nat: { P: { A: NAT.A, B: NAT.B, C: NAT.C }, droit: "A", egal: [["A", "B"], ["A", "C"]] },
   ang: { P: { A: ANG.A, B: ANG.B, C: ANG.C }, vec: true, lab: { A: [-24, -16] } },
-  alg: { P: { A: ALG.A, B: ALG.B, C: ALG.C }, ligne: true, lab: { B: [-16, -26] } },
+  alg: { P: { A: ALG.A, B: ALG.B, C: ALG.C }, ligne: true, lab: { A: [-22, -26], B: [-16, -26] } },
   bacc: { P: { O: C(0), A: BAC18.a, C: BAC18.c }, egal: [["O", "A"], ["O", "C"]], sans: true },
 };
 const ang = (z) => Math.atan2(cim(z), cre(z));
@@ -261,18 +261,18 @@ const ang = (z) => Math.atan2(cim(z), cre(z));
  *  l0 : étiquette avant, l1 : étiquette après }. Une mesure négative se trace dans le sens indirect. */
 export const ARCS = {
   wessel: [
-    { c: C(0), a0: 0, a1: K_W1 * PI12, r: 46, g: 0, l0: AS(K_W1), l1: AS(K_W1) },
+    { c: C(0), a0: 0, a1: K_W1 * PI12, r: 38, la: 0.27, lr: 70, g: 0, l0: AS(K_W1), l1: AS(K_W1) },
     { c: C(0), a0: 0, a1: THETA0, r: 100, g: 0, l0: "", l1: "θ" },
     { c: C(0), a0: 0, a1: THETA0 + PI / 4, r: 140, la: 0.82, g: 0, l0: "", l1: "θ + π/4" },
-    { c: C(0), a0: THETA0, a1: THETA0 + PI / 4, r: 196, g: 1, l0: "", l1: AS(K_W1) },
+    { c: C(0), a0: THETA0, a1: THETA0 + PI / 4, r: 196, la: 0.85, lr: 222, g: 1, l0: "", l1: AS(K_W1) },
   ],
   argz: [{ c: C(0), a0: 0, a1: THETA0, r: 84, g: 0, l0: "arg *z*", l1: "arg *z*" }],
   trigo: [{ c: C(0), a0: 0, a1: THETA0, r: 84, g: 0, l0: "θ", l1: "θ" }],
   argc: [{ c: C(0), a0: 0, a1: angNum(ARGC.k), r: 70, la: 0.3, g: 1, l0: "", l1: AS(ARGC.k) }],
   valg: [{ c: C(0), a0: 0, a1: angNum(VALG.k), r: 56, la: 0.25, g: 1, l0: "", l1: AS(VALG.k) }],
-  rap: [{ c: C(0), a0: 0, a1: angNum(RAPP.k), r: 70, g: 1, l0: "", l1: AS(RAPP.k) }],
-  sg: [{ c: C(0), a0: 0, a1: angNum(SG.k), r: 50, la: 1.5, lr: 74, g: 1, l0: "", l1: AS(SG.k) }],
-  fois: [{ c: C(0), a0: K_W1 * PI12, a1: K_W1 * PI12 + angNum(FA.k), r: 70, g: 1, l0: "", l1: AS(FA.k) }],
+  rap: [{ c: C(0), a0: 0, a1: angNum(RAPP.k), r: 70, lr: 104, g: 1, l0: "", l1: AS(RAPP.k) }],
+  sg: [{ c: C(0), a0: 0, a1: angNum(SG.k), r: 50, la: 1.5, lr: 98, g: 1, l0: "", l1: AS(SG.k) }],
+  fois: [{ c: C(0), a0: K_W1 * PI12, a1: K_W1 * PI12 + angNum(FA.k), r: 70, lr: 86, g: 1, l0: "", l1: AS(FA.k) }],
   conj: [{ c: C(0), a0: 0, a1: THETA0, r: 84, g: 0, l0: "arg *z*", l1: "arg *z*" }, { c: C(0), a0: 0, a1: CONJ.pimoins, r: 140, g: 1, l0: "", l1: "π − θ" }],
   ang1: [{ c: ANG.A, a0: ANG.ku * PI12, a1: ANG.kv * PI12, r: 34, g: 1, l0: "", l1: "" }],
   ang2: [{ c: ANG.A, a0: ANG.ku * PI12, a1: ANG.kv * PI12, r: 34, lr: 62, g: 1, l0: "", l1: AS(ANG.ok) }],

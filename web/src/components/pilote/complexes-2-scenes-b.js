@@ -89,6 +89,7 @@ scene("plan", {
     const at = (e, x, y) => { e.setAttribute("x", fix(x)); e.setAttribute("y", fix(y)); };
     const line = (l, ax, ay, bx, by) => set(l, { x1: X(ax), y1: Y(ay), x2: X(bx), y2: Y(by) });
     // un point étiqueté : (x, y) dans le repère, un texte, une ancre choisie selon la place
+    const axeBoites = [];
     const dot = (o, x, y, txt, op = 1, pos = "") => {
       const px = X(x), py = Y(y);
       set(o.c, { cx: px, cy: py });
@@ -99,9 +100,14 @@ scene("plan", {
         if (pos === "m") { dx = 0; anc = "middle"; dy = -18; }
         if (pos === "b") { dx = 0; anc = "middle"; dy = 38; }
         if (pos === "B") { dx = 0; anc = "middle"; dy = 62; }
+        if (pos === "d") dy = 34;
+        if (pos === "u") dy = -34;
+        if (pos === "a") { anc = "end"; dx = cy0 - 18 - px; dy = 6; }   // à gauche de l'axe des imaginaires, à la hauteur du point
         if (pos !== "b" && y < -0.01 && pos !== "h") dy = 34;
         if (py + dy < PLOT.y0 + 18) { dy = 8; if (pos === "m") dx = 16, anc = "start"; }
         at(o.t, px + dx, py + dy); o.t.setAttribute("text-anchor", anc);
+        // une étiquette posée au-dessus de l'axe des réels : sa place, pour que « axe des réels » s'en écarte
+        if (txt && op > 0.3 && Math.abs(y) < 0.01 && dy < 0) { const w = String(txt).replace(/[*_]/g, "").length * 15, l = anc === "end" ? px + dx - w : anc === "middle" ? px + dx - w / 2 : px + dx; axeBoites.push([l, l + w]); }
       }
       show(o.g, op);
     };
@@ -113,7 +119,10 @@ scene("plan", {
     const pasY = y1 - y0 > 9 ? 2 : 1, jlo = Math.ceil(y0 / pasY - 1e-9) * pasY;
     this.tys.forEach((q, i) => { const v = jlo + i * pasY, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cy0 - 5, x2: cy0 + 5, y1: Y(v), y2: Y(v) }); at(q.t, cy0 - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
     show(this.nomR, 1 - clamp(p.vue * 2, 0, 1)); this.nomR.setAttribute("text-anchor", p.vue < 0.5 ? "end" : "start"); at(this.nomR, p.vue < 0.5 ? X(x1) - 6 : X(x0) + 6, cx0 - 12);
-    at(this.nomI, cy0, PLOT.y0 - 6); show(this.nomI, p.axeI * p.lab);
+    // « axe des imaginaires » : au-dessus de l'axe ; à droite de l'axe quand la dernière graduation en occupe la place (cadre du bac)
+    const hautY = Math.floor(y1 + 1e-9), vHaut = pasY > 1 ? Math.floor(hautY / pasY) * pasY : hautY, droite = Y(vHaut) < PLOT.y0 + 40;
+    this.nomI.setAttribute("text-anchor", droite ? "start" : "middle");
+    at(this.nomI, droite ? cy0 + 14 : cy0, PLOT.y0 - 6); show(this.nomI, p.axeI * p.lab);
     at(this.oT, cy0 + 10, cx0 + 26);
     setFx(this.h2, p.sub || ""); setFx(this.l1, p.t1 || ""); setFx(this.l2, p.t2 || "");
 
@@ -165,7 +174,14 @@ scene("plan", {
     this.ps.forEach((o, k) => { const e = L[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), clamp(p.pv - (e.g || 1) + 1, 0, 1), e.pos || ""); });
     // les trois emplacements candidats, sans affixe
     const OP = OPTS[p.opts] || [];
-    this.cand.forEach((o, k) => { const e = OP[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e); set(o.c, { cx: X(q.x), cy: Y(q.y) }); setFx(o.t, ABC[k]); at(o.t, X(q.x), Y(q.y) - 24 < PLOT.y0 + 20 ? Y(q.y) + 38 : Y(q.y) - 24); show(o.g, p.ov); });
+    this.cand.forEach((o, k) => { const e = OP[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e); set(o.c, { cx: X(q.x), cy: Y(q.y) }); setFx(o.t, ABC[k]);
+      // la lettre se pose de côté, perpendiculairement au rayon issu de O (les candidats sont sur des rayons, avec leurs segments) :
+      // à gauche du rayon ; à droite si le candidat est l'image finale et que l'étiquette de l'image est à gauche
+      const an = Math.atan2(q.y, q.x), coin = geste && Math.hypot(q.x - fx_, q.y - fy_) < 0.02, sd = coin && fx_ < -0.01 ? 1 : -1;
+      let ux = -Math.sin(an), uy = Math.cos(an); if (ux * sd < 0) { ux = -ux; uy = -uy; }
+      o.t.setAttribute("text-anchor", sd > 0 ? "start" : "end");
+      const dl = coin && sd < 0 ? 54 : 26;   // l'image à étiquette à droite : sa lettre à gauche, hors de l'axe des imaginaires
+      at(o.t, X(q.x) + ux * dl + sd * 10, Y(q.y) - uy * dl + 8); show(o.g, p.ov); });
     // la spirale (1 + i)^k
     const sp = p.spir;
     this.sp.forEach((o, k) => { const q = cnum(SPIR[k]); dot(o, q.x, q.y, [0, 1, 2, 4, 6, 8].includes(k) ? Ssvg(SPIR[k]) : "", sp >= 0 ? clamp(sp - k + 1, 0, 1) : 0, k === 4 || k === 6 ? "g" : ""); });
@@ -212,6 +228,11 @@ scene("plan", {
     if (g === "conjdemi") dot(this.tp[2], zq.x, -zq.y, mlabs[0], u >= 0.499 ? 1 : 0);
     // les lectures chiffrées (en haut à droite), qui attendent la fin du geste
     show(this.l1, p.lv * fini); show(this.l2, p.lv * fini);
+    // « O » : sous l'axe, du côté opposé au rayon quand le point principal est sous l'axe (le rayon traverserait la lettre)
+    const oGauche = p.zv > 0.3 && zq.y < -0.01 && zq.x >= 0;
+    this.oT.setAttribute("text-anchor", oGauche ? "end" : "start"); at(this.oT, oGauche ? cy0 - 10 : cy0 + 10, oGauche ? cx0 - 12 : cx0 + 26);
+    // « axe des réels » (à droite, au-dessus de l'axe) passe sous les graduations quand une étiquette de point y est déjà
+    if (p.vue < 0.5) { const l = X(x1) - 6 - 13 * 15; at(this.nomR, X(x1) - 6, axeBoites.some(([a, b]) => b > l - 8) ? cx0 + 62 : cx0 - 12); }
   },
 });
 }
