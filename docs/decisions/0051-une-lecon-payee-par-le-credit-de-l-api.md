@@ -38,3 +38,12 @@ et pas Claude Code (`claude -p` compris). Le lanceur passe donc par le SDK d'age
 passés avec la clé, mais seule la console du propriétaire dit quel solde a payé. Le rechargement automatique
 doit y rester coupé. Le plafond de dépense se vérifie entre deux tours du processus : un workflow en
 cours n'est pas coupé au milieu.
+
+## Deux pannes du premier jour, et ce qui les tient
+
+- Une consigne donnée d'un bloc finit avec son premier tour, qui ne fait que lancer le workflow : deux
+  lancements se sont arrêtés à 0,13 $ sans leçon. Le lanceur garde la séance ouverte jusqu'à la marque de fin.
+- Le conteneur d'une séance au repos est repris en quelques minutes, et le processus détaché meurt avec lui :
+  une leçon a été coupée à deux heures, pendant son premier tour de correction. La séance qui lance garde une
+  tâche de fond vivante (`attend`, relancée à chaque limite de deux heures) jusqu'à la fin. Le travail déjà
+  commité survit ; la reprise se fait par une consigne de reprise, sans relancer le workflow entier.

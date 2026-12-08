@@ -15,6 +15,9 @@
 # jusqu'à trois lecteurs à la fois. Le dossier de travail est hors du dépôt. La clé n'est jamais écrite ni affichée.
 # Vérifier après deux minutes que `etat` dit « apiKeySource : ANTHROPIC_API_KEY » : sinon c'est l'abonnement qui
 # paie, et il faut arrêter.
+# Le conteneur d'une séance au repos est repris en quelques minutes, et le processus meurt avec lui (8 décembre :
+# une leçon coupée à deux heures). La séance qui lance garde donc toujours une tâche de fond vivante : `attend`,
+# relancée à chaque fois que sa limite de deux heures la coupe, jusqu'à la fin du processus.
 set -u
 racine=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "hors d'un dépôt git" >&2; exit 2; }
 D="${LECON_API_DOSSIER:-$(dirname "$racine")/lecon-credit-api}"
