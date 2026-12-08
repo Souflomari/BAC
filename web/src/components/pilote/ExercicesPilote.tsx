@@ -44,6 +44,19 @@ type EtatEx = {
   erreurs: string[];
 };
 
+/** Le corps le plus petit auquel une formule de correction se réduit pour tenir dans son bloc (celui des leçons). */
+const FORMULE_MIN_PX = 12.75;
+function ajusterFormules() {
+  document.querySelectorAll<HTMLElement>(".exos-f").forEach((f) => {
+    f.style.fontSize = "";
+    const W = f.clientWidth;
+    if (!W || f.scrollWidth <= W + 1) return;
+    const t = parseFloat(getComputedStyle(f).fontSize);
+    const v = Math.max(Math.min(t, FORMULE_MIN_PX), (t * (W - 2)) / f.scrollWidth);
+    if (v < t - 0.01) f.style.fontSize = `${v}px`;
+  });
+}
+
 const etatNeuf = (graine: number, n: number): EtatEx => ({
   graine,
   q: Array.from({ length: n }, () => ({ saisie: "", choix: null, essais: 0, juste: false, message: null })),
@@ -127,6 +140,18 @@ export function ExercicesPilote({
   }, [tirage, e, k]);
 
   const maj = (f: (x: EtatEx) => EtatEx) => setEtats((s) => s.map((x, i) => (i === k ? f(x) : x)));
+
+  // une ligne de correction plus large que son bloc : son corps se réduit pour qu'elle tienne, comme dans le
+  // lecteur des leçons (noyau.js, ajusteMath) ; sous le plancher, elle défile et le contrôle la signale
+  useEffect(() => {
+    ajusterFormules();
+  });
+  useEffect(() => {
+    const f = () => ajusterFormules();
+    window.addEventListener("resize", f);
+    document.fonts?.ready.then(f).catch(() => {});
+    return () => window.removeEventListener("resize", f);
+  }, []);
 
   // le temps mis à répondre : depuis l'affichage de l'énoncé, puis depuis la réponse précédente
   const tVue = useRef(0);

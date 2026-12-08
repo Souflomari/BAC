@@ -60,7 +60,11 @@ export function brut(s) {
     .replace(/<sub>(.*?)<\/sub>/g, "_$1")
     .replace(/<sup>(.*?)<\/sup>/g, "^$1")
     .replace(/<br\s*\/?>/g, " ")
-    .replace(/<[^>]+>/g, "")
+    // seulement les vraies balises, et jamais dans une formule : « $a < b$ … $x > 2$ » perdait tout ce qui
+    // séparait les deux signes (rapport 34 : cinq énoncés d'inéquation tronqués dans le questionnaire)
+    .split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g)
+    .map((x, i) => (i % 2 ? x : x.replace(/<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s[^<>]*)?\/?>/g, "")))
+    .join("")
     .replace(/&nbsp;|[  ]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
