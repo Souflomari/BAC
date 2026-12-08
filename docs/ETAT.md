@@ -305,8 +305,10 @@ critique.
   l'exercice 2 au téléphone, une image fantôme de tangente (38). Le second tour de correction d'évolution
   spontanée n'a pas été revu par un relecteur neuf. **Coût sur le crédit** : cinétique 34,28 $ (annoncé par le
   processus) ; évolution spontanée 8,58 $ pour la reprise, plus le premier passage, coupé sans total (estimé de
-  15 à 25 $) ; essais et solveur du jour, environ 2,50 $. Avec les 14,29 $ du 7 décembre, la dépense est de
-  l'ordre de 75 à 85 $ sur 100 ; seule la console du propriétaire donne le chiffre et dit quel solde a payé.
+  15 à 25 $) ; essais et solveur du jour, environ 2,50 $. Selon la console (le propriétaire, le 8 décembre au
+  soir) : **81,25 $ ont été pris sur le crédit qui expire le 6 janvier**, pas sur celui qui expire le 9 décembre ;
+  il reste donc environ 19 $ jusqu'au 6 janvier, et ce que couvre le crédit du 9 décembre est à vérifier dans la
+  console. Aucune dépense de l'API n'est engagée tant que ce n'est pas éclairci.
   **Deux pannes, corrigées** (ADR 0051) : une consigne donnée d'un bloc finissait avec son premier tour (deux
   lancements arrêtés à 0,13 $) ; un conteneur au repos est repris et tue le processus (évolution spontanée
   coupée à deux heures, reprise par une consigne de reprise). La file d'Antigravity donne maintenant à Neon la

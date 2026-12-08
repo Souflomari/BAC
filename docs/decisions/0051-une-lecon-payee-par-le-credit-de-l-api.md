@@ -47,3 +47,9 @@ cours n'est pas coupé au milieu.
   une leçon a été coupée à deux heures, pendant son premier tour de correction. La séance qui lance garde une
   tâche de fond vivante (`attend`, relancée à chaque limite de deux heures) jusqu'à la fin. Le travail déjà
   commité survit ; la reprise se fait par une consigne de reprise, sans relancer le workflow entier.
+
+## Constaté le 8 décembre au soir
+
+La console du propriétaire montre 81,25 $ pris sur le crédit qui expire le 6 janvier, et non sur celui qui
+expirait le 9 décembre, que ce lancement visait. Avant tout nouveau lancement : lire dans la console quel crédit
+la clé consomme, et ce que couvre l'autre.
