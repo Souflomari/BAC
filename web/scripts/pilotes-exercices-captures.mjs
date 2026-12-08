@@ -69,6 +69,12 @@ const mesurer = () =>
       const r = e.getBoundingClientRect();
       if (r.width > 0 && r.right > largeur + 1) debords.push(`${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.split(" ")[0] : ""} : ${Math.round(r.right - largeur)} px de trop (« ${(e.textContent || "").trim().slice(0, 40)} »)`);
     }
+    // une formule plus large que son bloc : le bloc défile de côté et la fin de la ligne reste cachée
+    // (limites, exercice 8, le 8 décembre : deux limites côte à côte dans une ligne de correction, coupées à 390 px)
+    for (const e of col.querySelectorAll(".exos-f, .katex-display")) {
+      if (e.matches(".katex-display") && e.closest(".exos-f")) continue;
+      if (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1) debords.push(`formule plus large que son bloc de ${e.scrollWidth - e.clientWidth} px, sa fin est cachée : à couper en lignes (« ${(e.querySelector("annotation")?.textContent || e.textContent || "").trim().slice(0, 60)} »)`);
+    }
     // la page entière : un en-tête trop large la fait défiler de côté sans qu'aucun élément de l'exercice dépasse
     // (transmission, le 6 décembre : le titre de la leçon et son badge sur une seule ligne, 455 px pour un écran de 390)
     if (document.documentElement.scrollWidth > largeur + 1) debords.push(`page : ${document.documentElement.scrollWidth - largeur} px de trop en largeur, elle défile de côté`);

@@ -505,7 +505,7 @@ export const EXERCICES = [
         enonce: `<p>Soit $f$ une fonction définie sur $\\mathbb{R}$ telle que $f(x) = ${gtex}$ pour $x \\leq 0$, où $m$ est un nombre réel, et dont on sait seulement que, pour tout $x$ de $]0, 1]$ :</p><p>$$${lo} \\leq f(x) \\leq ${hi}$$</p>`,
         questions: [{ type: "qcm", q: "Déterminer $m$ pour que $f$ soit continue au point $0$.", sujet: "encadrement et continuité en un point", options: h.melange(opts) }],
         correction: [
-          { tex: `\\lim_{x \\to 0^{+}} (${lo}) = ${l} \\quad\\text{et}\\quad \\lim_{x \\to 0^{+}} (${hi}) = ${l}`, r: "Les deux bornes ont la même limite en 0." },
+          { tex: `\\begin{gathered} \\lim_{x \\to 0^{+}} (${lo}) = ${l} \\\\ \\lim_{x \\to 0^{+}} (${hi}) = ${l} \\end{gathered}`, r: "Les deux bornes ont la même limite en 0." },
           { tex: `\\lim_{x \\to 0^{+}} f(x) = ${l}`, r: "Théorème d’encadrement : on n’a pas besoin de la formule de $f$ pour $x > 0$." },
           { tex: `f(0) = ${b} + m = ${l} \\iff m = ${m}`, r: "Continue au point 0 : la valeur et les deux limites coïncident." },
         ],

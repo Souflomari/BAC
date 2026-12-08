@@ -205,7 +205,7 @@ const STEPS=[
     ['+(2π/T₀)·C·U₀·sin(2πt/T₀)',false,'Tu as perdu un signe. La dérivée de cos(u) est −u′·sin(u).','Quelle est la dérivée de cos(u) ?'],
     ['−C·U₀·sin(2πt/T₀)',false,'Tu as oublié le facteur 2π/T₀. La dérivée de cos(at) contient a.','Que sort de la dérivée de cos(at) en plus de −sin(at) ?']])}},
 {cle:'rappel',beat:4,scene:'couple',set:CP({K:2,t:T0/2,uc:1,suit:1,ic:0,ig:1,tg:0,leg:0,ch:1,lig:1,bar:0,umin:-6,tit:'*u*_{C}(*t*)',sub:`*T*_{0} = ${T0v} ms`}),sujet:'l’énergie de la bobine quand u_C atteint son minimum',
-  text:[`Quand u_C atteint −${U0v} V pour la première fois, E_m vaut…`],
+  text:[`Quand u_C atteint −${U0v} V pour la première fois, l’énergie magnétique E_m de la bobine vaut…`],
   verifie:{...VF([
     ['0 µJ',true,'Oui : à cet instant le courant s’annule, donc E_m = ½·L·i² = 0. Toute l’énergie est revenue dans le condensateur.'],
     [`${Etv} µJ`,false,'Tu as compté E_m et E_e au maximum ensemble. Quand l’un est au maximum, l’autre est nul : le courant est nul quand u_C est extrémale.','Quand E_e est maximale, que vaut i ?'],

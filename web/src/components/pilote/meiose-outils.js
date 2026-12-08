@@ -247,8 +247,12 @@ export function dessinCellule(phase, n, { W = 300, H = 220, o = [], w: wImp } = 
     // (la même figure que dans la scène `meiose`) ; les tétrades s'empilent dans la cellule
     const s = Math.min(w * 1.55, (H * 0.8) / (3 * n + 1.6 * (n - 1) + 1) * 0.9);
     const hT = 3 * s + w, gT = Math.max(hT * 0.45, 12), totT = n * hT + (n - 1) * gT, top = (H - totT) / 2;
+    // elles ne sont PAS rangées sur l'axe de la cellule : en prophase I les paires accolées sont éparses, et une
+    // colonne au milieu se lisait comme la plaque de la métaphase I (solveur indépendant, rapport 34 : deux
+    // modèles y ont lu une métaphase I). Une à gauche, une à droite.
     for (let i = 0; i < n; i++) {
-      const yc0 = top + i * (hT + gT) + hT / 2, Li = Math.min(L[i] * 0.9, W * 0.5), x = W / 2;
+      const yc0 = top + i * (hT + gT) + hT / 2, Li = Math.min(L[i] * 0.9, W * 0.5);
+      const dx = n > 1 ? Math.max(0, Math.min(W * 0.13, (W - 8 - (Li + 24)) / 2 - 8)) : 0, x = W / 2 + (i % 2 ? dx : -dx);
       it.push({ t: "rect", x: x - Li / 2 - 12, y: yc0 - hT / 2 - 6, w: Li + 24, h: hT + 12, rx: 4, k: "dim", dash: "4 4" });
       [[-1.5, "a"], [-0.5, "a"], [0.5, "ink"], [1.5, "ink"]].forEach(([u, k]) => {
         it.push({ t: "line", x1: x - Li / 2, y1: yc0 + u * s, x2: x + Li / 2, y2: yc0 + u * s, k, w });
