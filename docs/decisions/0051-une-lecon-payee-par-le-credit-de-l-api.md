@@ -50,6 +50,5 @@ cours n'est pas coupé au milieu.
 
 ## Constaté le 8 décembre au soir
 
-La console du propriétaire montre 81,25 $ pris sur le crédit qui expire le 6 janvier, et non sur celui qui
-expirait le 9 décembre, que ce lancement visait. Avant tout nouveau lancement : lire dans la console quel crédit
-la clé consomme, et ce que couvre l'autre.
+La console du propriétaire montre 81,25 $ pris sur le crédit qui expirait le 9 décembre, celui que ce
+lancement visait : le crédit de l'API a bien payé.
