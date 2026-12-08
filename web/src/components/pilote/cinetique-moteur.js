@@ -75,7 +75,7 @@ return monterLecon(root, (ctx) => {
     ["Suivre : prélever, tremper, doser ; *x* = *n*(I_{2}).", "l’équivalence du dosage donne *n*(I_{2})"],
     ["*v* = (1/*V*)·d*x*/d*t* : la pente de la tangente, divisée par *V*.", "elle baisse quand le réactif limitant s’épuise"],
     ["*t*_{1/2} se lit à *x*_{f}/2, pas à la moitié de la durée.", "*x*(*t*_{1/2}) = *x*_{f}/2, sur n’importe quelle espèce"],
-    ["Totale : chauffer ne change pas *x*_{f} = *x*_{max}.", "elle est fixée par le réactif limitant"],
+    ["Totale : chauffer ne change pas *x*_{f} = *x*_{max}.", "la valeur finale est fixée par le réactif limitant"],
   ];
 
   scenesA(ctx, O);
@@ -418,7 +418,7 @@ return monterLecon(root, (ctx) => {
         label: "À t_{1/2}, n(I⁻) vaut…",
         ...VF([
           [`${niD} mmol`, true, `Oui : n(I⁻) = ${nIS} − 2x, et x = ${xd} mmol à t_{1/2}.`],
-          [`${niZ} mmol`, false, "Tu as pris la moitié de n₀(I⁻). I⁻ est en excès : sa quantité ne tombe pas à la moitié, elle baisse de 2x.", "Combien de I⁻ sont consommés quand x = 1,0 mmol ?".replace("1,0", xd)],
+          [`${niZ} mmol`, false, "Tu as pris la moitié de n_0(I⁻). I⁻ est en excès : sa quantité ne tombe pas à la moitié, elle baisse de 2x.", "Combien de I⁻ sont consommés quand x = 1,0 mmol ?".replace("1,0", xd)],
           [`${niC} mmol`, false, "Tu as oublié le coefficient 2 de I⁻ : chaque unité d’avancement en consomme deux.", "Quel est le coefficient de I⁻ dans l’équation ?"],
         ]),
         reveal: [{ p: { ni: 1 }, d: 1400 }],
@@ -436,7 +436,7 @@ return monterLecon(root, (ctx) => {
           ["à la même hauteur", "Oui : le réactif limitant est le même, donc x_max aussi.", 1],
           ["plus bas", "Tu as pensé que la réaction n’est plus la même à chaud. Même réaction, même réactif limitant : même x_max."],
         ]),
-        apres: { html: "<p><b>Pour une transformation totale, chauffer change la vitesse, pas la valeur finale x_f = x_max, fixée par le réactif limitant.</b></p><p>Une question voisine au bac : 2025 N, 2-3, en fin d’année (sous-domaine 4).</p>" },
+        apres: { html: "<p><b>Pour une transformation totale, chauffer change la vitesse, pas la valeur finale <i>x</i><sub>f</sub> = <i>x</i><sub>max</sub>, fixée par le réactif limitant.</b></p><p>Une question voisine au bac : 2025 N, 2-3, en fin d’année (sous-domaine 4).</p>" },
       } },
     { cle: "chaud-demi", beat: 8, scene: "courbe", set: CO({ tit: "Plus chaud", sub: "courbes de la leçon (modèle)", ...CX, xmax: 1, gh: 1, demi: 0.5, demi2: 0 }), sujet: "t_{1/2} diminue quand la température monte",
       text: ["Lis t_{1/2} sur la courbe à 40 °C."],
@@ -546,14 +546,14 @@ return monterLecon(root, (ctx) => {
         apres: { html: copie(`v = (1/V)·(${dxdt})(t₁)`, `pente de (T) : (${p1S} − ${p0S}) / ${t124} = ${pt24} mmol.h⁻¹`, `v = ${v24} mmol.L⁻¹.h⁻¹`) + "<p class=\"small\">L’expression littérale vient avant le nombre.</p>" },
       } },
     { cle: "bac-2a", beat: 11, scene: "bac", set: BC({ jeu: "s21", q: 1, n: 0 }), sujet: "x_f est la quantité du réactif limitant",
-      text: [`Bac PC 2021, session normale, exercice I, partie 1 : de l’éthanoate d’éthyle en excès réagit avec de l’hydroxyde de sodium. Données : n₀(HO⁻) = ${sciH(S21.n0, 0)} mol, V₀ = ${v0S21} mL.`, `Question 1 (${bar21[0]} pt) : « Dresser le tableau d’avancement de cette réaction et déterminer la valeur de l’avancement final x_f sachant que cette réaction est totale. »`],
+      text: [`Bac PC 2021, session normale, exercice I, partie 1 : de l’éthanoate d’éthyle en excès réagit avec de l’hydroxyde de sodium. Données : n_0(HO⁻) = ${sciH(S21.n0, 0)} mol, V_0 = ${v0S21} mL.`, `Question 1 (${bar21[0]} pt) : « Dresser le tableau d’avancement de cette réaction et déterminer la valeur de l’avancement final x_f sachant que cette réaction est totale. »`],
       verifie: {
         label: "x_f = ?",
         fixe: true,
         ...VF([
-          [`${xfS21} mol`, true, `Oui : HO⁻ est limitant, il disparaît : x_f = n₀(HO⁻) = ${xfS21} mol.`],
-          [`${xfFaux1} mol`, false, "Tu as divisé n₀ par V₀ : c’est une concentration, en mol·L⁻¹, pas un avancement.", "Un avancement s’exprime-t-il en mol ou en mol·L⁻¹ ?"],
-          [`${xfFaux2} mol`, false, "Tu as multiplié n₀ par V₀ : un avancement est une quantité de matière, il ne se multiplie pas par un volume.", "Que vaut x_f quand HO⁻ est entièrement consommé ?"],
+          [`${xfS21} mol`, true, `Oui : HO⁻ est limitant, il disparaît : x_f = n_0(HO⁻) = ${xfS21} mol.`],
+          [`${xfFaux1} mol`, false, "Tu as divisé n_0 par V_0 : c’est une concentration, en mol·L⁻¹, pas un avancement.", "Un avancement s’exprime-t-il en mol ou en mol·L⁻¹ ?"],
+          [`${xfFaux2} mol`, false, "Tu as multiplié n_0 par V_0 : un avancement est une quantité de matière, il ne se multiplie pas par un volume.", "Que vaut x_f quand HO⁻ est entièrement consommé ?"],
         ]),
         reveal: [{ p: { n: 1 }, d: 900 }],
       } },

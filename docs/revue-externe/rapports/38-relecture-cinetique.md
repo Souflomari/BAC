@@ -84,3 +84,49 @@ Bloquants
 
 À discuter (traités seulement : bac-vf « 0,375 » → deux décimales ; exercice 2 c), tournure de la bonne réponse alignée sur les leurres)
 - bac-2a (leurre en 10⁻³), demi (image fantôme de 0,3 s au fondu), exercice 2 b) (leurre contredit par le tableau) : laissés.
+
+## Vérification, tour 2 (commit 92de639) — constats du relecteur, tels quels
+
+0 bloquant, 2 à corriger, 4 à discuter.
+
+À corriger
+- chaud-pari : « Ce défaut RESTE : la relecture 1 l'a manqué. […] Après la réponse, la phrase en gras affiche la notation brute : « pas la valeur finale x_f = x_max, fixée par le réactif limitant. » On voit les tirets bas, sans indice. » Correction proposée : écrire la ligne 439 avec ses indices.
+- bac-2a : « Les caractères « n₀ » et « V₀ » (indice Unicode U+2080) s'affichent comme un « o » gras en indice : l'élève lit « nₒ(HO⁻) » et « Vₒ », alors que la scène, juste à gauche, écrit bien n_0 et V_0. Le même glyphe revient dans la rétroaction « Tu as multiplié n₀ par V₀ ». À 1280, « 1 × » et « 10⁻³ mol » tombent aussi sur deux lignes. »
+
+À discuter
+- exercice 2 : « Au téléphone, « 1er bleu » tient sur une ligne, mais le tableau mange le retrait droit de l'encadré […] « bleu » finit donc à environ 4 px du bord gris, contre 20 px à gauche. […] le leurre de b) « La transformation va aussi vite » est toujours contredit par le tableau affiché. »
+- bac-2a : « Le seul nombre en mol de l'énoncé, « 1 × 10⁻³ mol », est juste au-dessus de l'option juste « 1,0 × 10⁻³ mol », face à 10⁻² et 10⁻⁴. On peut choisir par simple correspondance. »
+- fin : « la ligne de dessous, « elle est fixée par le réactif limitant », n'a plus d'antécédent clair. »
+- demi : « l'image fantôme de la tangente pendant le fondu de sortie n'a pas été rejouée ici. »
+
+## Après le workflow (séance de reprise, 8 décembre 2026)
+
+Le travail du workflow (commits 60c2695..92de639, sauvegardés sur `sauvegarde/cinetique-wf`) entre dans
+`lecon/cinetique` en un commit de fusion de cette séance.
+
+### Corrigé
+- chaud-pari : la phrase de la suite écrit *x*<sub>f</sub> = *x*<sub>max</sub> en HTML (capture 390 sombre : indices rendus).
+- bac-2a : `n₀`, `V₀` remplacés par `n_0`, `V_0`, que le convertisseur de la leçon rend en indices, dans l'énoncé
+  et les rétroactions (et à l'étape du tableau, ligne 421). Capture 390 clair : *n*<sub>0</sub>(HO⁻), *V*<sub>0</sub>.
+- fin : « elle est fixée… » devient « la valeur finale est fixée par le réactif limitant ».
+
+Ces trois corrections sont de texte seul, faites directement par la séance (pas de `correcteur-lecon`) : le
+plafond de dépense restant (≈ 6 $) ne permettait pas un agent correcteur et sa revérification.
+
+### Non corrigé
+- bac-2a : correspondance entre « 1 × 10⁻³ mol » de l'énoncé et l'option juste (leurre en 10⁻³ à ajouter, avec son
+  étiquette et le catalogue régénéré) ; « 1 × » / « 10⁻³ mol » coupés à 1280 (non revu).
+- exercice 2 : tableau collé au bord droit de l'encadré au téléphone ; leurre de b) contredit par le tableau.
+- demi : image fantôme de la tangente au fondu de sortie (`ct` remis à zéro).
+
+### Contrôles (sur l'arbre du commit final, serveur `next start` sur 3700)
+`next build` vert ; `pilotes-parcours` 1280, 390×844 et 390×844 sombre : 35/35, aucun défaut ; `pilotes-fuites`
+0 (plafond 0) ; `pilotes-fuites-ecran` 0 (28 questions lues) ; `pilotes-regles` vert (info : bac-2a 61 mots pour
+une cible de 60) ; `pilotes-exercices` vert ; `pilotes-exercices-captures` 8/8, 0 défaut ; token-gate,
+contrast-gate, syntaxe-vieux-moteurs, `tsc` verts ; catalogue `--strict` 0 écart ; typo française verte.
+
+### Non vérifié par cette séance
+- Les captures d'exercices (`/tmp/pilotes-exercices-captures/cinetique-390x844-clair`) n'ont pas été regardées
+  une à une ; seuls les écrans bac-2a, chaud-pari et fin ont été regardés à 390 (clair et sombre).
+- Les animations n'ont pas été revues en mouvement après la fusion (chocs, demi).
+- Les largeurs 900 et 1024, la voix, le clavier.
