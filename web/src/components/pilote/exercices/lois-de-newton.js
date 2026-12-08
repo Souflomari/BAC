@@ -87,16 +87,16 @@ export const EXERCICES = [
     titre: "Vitesse et accélération : de la chronophotographie à x(t)",
     niveau: 1,
     capacites: [...C1(1, 2, 3, 4), ...MRUV_ID],
-    erreurs: ["Mᵢ₋₁Mᵢ₊₁/τ au lieu de /2τ", "cm non convertis", "Δv sans ÷Δt", "coefficient de t² pris pour a", "v₀ pris pour a", "nature lue sur le signe de a seul", "v⃗ vers le centre de la courbure"],
+    erreurs: ["Mᵢ₋₁Mᵢ₊₁/τ au lieu de /2τ", "cm non convertis", "Δv sans ÷Δt", "coefficient de t² pris pour a", "v₀ oublié", "v₀ pris pour a", "nature lue sur le signe de a seul", "a⃗ ≠ 0 ignoré", "produit a·v mal lu", "v⃗ vers le centre de la courbure", "v⃗ perpendiculaire à la trajectoire"],
     gen(h) {
       if (h.int(0, 1) === 0) {
-        /* (a) chronophotographie à cotes imprimées */
+        /* (a) chronophotographie rectiligne à cotes imprimées : le palet reste en mouvement jusqu'en M6 */
         const t = tire(() => {
           const tau = h.pick([20, 40, 60, 80]) / 1000, v0 = h.pick([2, 3, 4, 5, 6, 7, 8, 9, 10]) / 10, a = h.pick([0.5, 1, 1.5, 2, 2.5, 3]) * h.pick([-1, 1]);
           const x = (k) => v0 * k * tau + 0.5 * a * (k * tau) ** 2;
           const d1 = 100 * (x(4) - x(2)), d2 = 100 * (x(6) - x(4));
-          return { tau, v0, a, d1: Number(d1.toFixed(2)), d2: Number(d2.toFixed(2)) };
-        }, (s) => s.d1 > 0.05 && s.d2 > 0.05);
+          return { tau, v0, a, d1: Number(d1.toFixed(2)), d2: Number(d2.toFixed(2)), v6: v0 + a * 6 * tau };
+        }, (s) => s.d1 > 0.05 && s.d2 > 0.05 && s.v6 > 0.05);
         const { tau, d1, d2 } = t, taums = Math.round(tau * 1000);
         const v3 = d1 / 100 / (2 * tau), v5 = d2 / 100 / (2 * tau), a = (v5 - v3) / (2 * tau);
         const q1 = nombre(`Calculer la valeur $v_3$ de la vitesse en $M_3$.`, v3, TOL, "m·s⁻¹", "$v_3=\\dfrac{M_2M_4}{2\\tau}$, avec $M_2M_4$ en mètres.",
@@ -104,21 +104,21 @@ export const EXERCICES = [
             { v: d1 / 100 / tau, fb: "Tu as divisé par $\\tau$ : de $M_2$ à $M_4$, il s’écoule deux intervalles.", erreur: "Mᵢ₋₁Mᵢ₊₁/τ au lieu de /2τ" },
             { v: d1 / (2 * tau), fb: "Tu as gardé la distance en centimètres : convertis-la en mètres avant de diviser.", erreur: "cm non convertis" },
           ]), "v⃗ = Mᵢ₋₁Mᵢ₊₁/2τ");
-        const q2 = nombre("Calculer la valeur de l’accélération moyenne entre $M_3$ et $M_5$, sachant que $v_5=" + fl(v5, 2) + "\\ \\mathrm{m\\cdot s^{-1}}$.".replace(/^/, ""), a, TOL, "m·s⁻²", "$a=\\dfrac{v_5-v_3}{t_5-t_3}$ : combien de temps entre $M_3$ et $M_5$ ?",
+        const q2 = nombre("Calculer la coordonnée $a_x$ de l’accélération moyenne entre $M_3$ et $M_5$, sachant que $v_5=" + fl(v5, 2) + "\\ \\mathrm{m\\cdot s^{-1}}$.", a, TOL, "m·s⁻²", "$a_x=\\dfrac{v_5-v_3}{t_5-t_3}$ : combien de temps entre $M_3$ et $M_5$ ?",
           pieges(a, TOL, [
             { v: v5 - v3, fb: "Tu as donné la variation de vitesse : divise-la par la durée qui sépare $M_3$ de $M_5$.", erreur: "Δv sans ÷Δt" },
             { v: (v5 - v3) / tau, fb: "Tu as divisé par $\\tau$ : entre $M_3$ et $M_5$, il s’écoule deux intervalles.", erreur: "Mᵢ₋₁Mᵢ₊₁/τ au lieu de /2τ" },
           ]), "a⃗ ≈ Δv⃗/Δt");
-        const q3 = qcm(h, "La trajectoire est courbe. Le vecteur vitesse $\\vec v_3$ est…", "tangent à la trajectoire en $M_3$, dans le sens du mouvement",
+        const q3 = qcm(h, "Sur une autre chronophotographie, la trajectoire est courbe. Le vecteur vitesse $\\vec v_3$ est…", "tangent à la trajectoire en $M_3$",
           [{ t: "dirigé vers le centre de la courbure", fb: "Le vecteur vitesse est tangent à la trajectoire. Vers le centre de la courbure pointe la composante normale de l’accélération.", erreur: "v⃗ vers le centre de la courbure" },
-            { t: "perpendiculaire à la trajectoire en $M_3$", fb: "Le vecteur vitesse est tangent à la trajectoire, pas perpendiculaire.", erreur: "v⃗ vers le centre de la courbure" }], "la direction de v⃗");
+            { t: "perpendiculaire à la trajectoire en $M_3$", fb: "Le vecteur vitesse est tangent à la trajectoire, pas perpendiculaire.", erreur: "v⃗ perpendiculaire à la trajectoire" }], "la direction de v⃗");
         return {
-          enonce: `<p>Un palet glisse sur une table à coussin d’air. On marque sa position toutes les $\\tau=${taums}\\ \\mathrm{ms}$. On mesure $M_2M_4=${fl(d1, 2)}\\ \\mathrm{cm}$ et $M_4M_6=${fl(d2, 2)}\\ \\mathrm{cm}$.</p>`,
+          enonce: `<p>Un palet glisse en ligne droite sur une table à coussin d’air ; il est soumis à une force constante, parallèle au mouvement. On marque sa position toutes les $\\tau=${taums}\\ \\mathrm{ms}$. On mesure $M_2M_4=${fl(d1, 2)}\\ \\mathrm{cm}$ et $M_4M_6=${fl(d2, 2)}\\ \\mathrm{cm}$. On oriente l’axe $Ox$ dans le sens du mouvement.</p>`,
           questions: [q1, q2, q3],
           correction: [
             { tex: `v_3=\\dfrac{M_2M_4}{2\\tau}=\\dfrac{${fl(d1 / 100, 4)}}{${fl(2 * tau, 3)}}=${nb(v3, 3)}\\ ${UV}`, r: "la vitesse en $M_3$ s’obtient avec les deux points qui l’encadrent, en mètres" },
             { tex: `v_5=${nb(v5, 3)}\\ ${UV}`, r: "même calcul avec $M_4M_6$" },
-            { tex: `a=\\dfrac{v_5-v_3}{2\\tau}=\\dfrac{${nb(v5 - v3, 3)}}{${fl(2 * tau, 3)}}=${nb(a, 2)}\\ ${UA}`, r: "deux intervalles séparent $M_3$ de $M_5$" },
+            { tex: `a_x=\\dfrac{v_5-v_3}{2\\tau}=\\dfrac{${nb(v5 - v3, 3)}}{${fl(2 * tau, 3)}}=${nb(a, 2)}\\ ${UA}`, r: "deux intervalles séparent $M_3$ de $M_5$" },
           ],
         };
       }
@@ -128,11 +128,17 @@ export const EXERCICES = [
         return { a, v0, x0, t0, v: a * t0 + v0 };
       }, (s) => s.v !== 0 && Math.abs(s.a / 2) !== Math.abs(s.v0) && Math.abs(s.v0) !== Math.abs(s.a));
       const { a, v0, x0, t0, v } = t;
-      const xe = `${a % 2 === 0 ? `${a / 2}` : `${frTex(a / 2, 1)}`}t^2${v0 >= 0 ? "+" : "-"}${Math.abs(v0)}t${x0 ? `+${x0}` : ""}`.replace(/^1t/, "t").replace(/^(-?)1t\^2/, "$1t^2");
+      /* un coefficient 1 ou −1 s'écrit sans le chiffre, un terme nul disparaît */
+      const coef = (c) => (c === 1 ? "" : c === -1 ? "-" : String(c).replace(".", ","));
+      const cs = a % 2 === 0 ? a / 2 : null;
+      const terme2 = `${cs === null ? frTex(a / 2, 1) : coef(cs)}t^2`;
+      const terme1 = v0 === 0 ? "" : `${v0 > 0 ? "+" : "-"}${coef(Math.abs(v0))}t`;
+      const xe = `${terme2}${terme1}${x0 ? `+${x0}` : ""}`;
+      const ve = `${coef(a)}t${v0 === 0 ? "" : `${v0 > 0 ? "+" : "-"}${Math.abs(v0)}`}`;
       const accel = a * v > 0;
-      const q1 = nombre(`Quelle est la valeur de la vitesse $v_x$ à l’instant $t=${t0}\\ \\mathrm{s}$ ?`, v, { abs: 0.05 }, "m·s⁻¹", "$v_x=\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$.",
+      const q1 = nombre(`Quelle est la coordonnée $v_x$ de la vitesse à l’instant $t=${t0}\\ \\mathrm{s}$ ?`, v, { abs: 0.05 }, "m·s⁻¹", "$v_x=\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$.",
         pieges(v, { rel: 0.02 }, [
-          { v: a * t0, fb: "Tu as oublié $v_0$ : $v_x=\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=a\\,t+v_0$.", erreur: "v₀ pris pour a" },
+          { v: a * t0, fb: "Tu as oublié $v_0$ : $v_x=\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=a\\,t+v_0$.", erreur: "v₀ oublié" },
           { v: a / 2 * t0 + v0, fb: "Tu as mal dérivé $\\tfrac12 a\\,t^2$ : sa dérivée est $a\\,t$.", erreur: "coefficient de t² pris pour a" },
         ]), "v_x = dx/dt");
       const q2 = nombre("Quelle est la coordonnée $a_x$ de l’accélération ?", a, { abs: 0.05 }, "m·s⁻²", "$a_x=\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}^2x}{\\mathrm{d}t^2}$.",
@@ -140,14 +146,17 @@ export const EXERCICES = [
           { v: a / 2, fb: "Tu as pris le coefficient de $t^2$. Dérive deux fois : $\\tfrac12 a\\,t^2$ donne $a$.", erreur: "coefficient de t² pris pour a" },
           { v: v0, fb: "Tu as pris la vitesse initiale, coefficient de $t$ : elle disparaît à la seconde dérivée.", erreur: "v₀ pris pour a" },
         ]), "a_x = d²x/dt²");
-      const q3 = qcm(h, `À $t=${t0}\\ \\mathrm{s}$, le mouvement est…`, accel ? "accéléré" : "retardé",
-        [{ t: accel ? "retardé" : "accéléré", fb: `Le signe de $a_x$ seul ne suffit pas : on regarde le signe de $a_x\\,v_x=${nb(a * v, 0)}$, ${accel ? "positif : accéléré" : "négatif : retardé"}.`, erreur: "nature lue sur le signe de a seul" },
-          { t: "uniforme", fb: "Un mouvement uniforme a une vitesse constante : ici $a_x\\neq0$.", erreur: "nature lue sur le signe de a seul" }], "le signe de a⃗·v⃗");
+      /* la lecture « signe de a seul » donne « accéléré » si a > 0, « retardé » sinon : on n'étiquette ainsi que le leurre qu'elle produit */
+      const nature = accel ? "accéléré" : "retardé", oppose = accel ? "retardé" : "accéléré";
+      const parSigneA = a > 0 ? "accéléré" : "retardé";
+      const q3 = qcm(h, `À $t=${t0}\\ \\mathrm{s}$, le mouvement est…`, nature,
+        [{ t: oppose, fb: `Le signe de $a_x$ seul ne suffit pas : on regarde le signe de $a_x\\,v_x=${nb(a * v, 0)}$, ${accel ? "positif : accéléré" : "négatif : retardé"}.`, erreur: oppose === parSigneA ? "nature lue sur le signe de a seul" : "produit a·v mal lu" },
+          { t: "uniforme", fb: "Un mouvement uniforme a une vitesse constante : ici $a_x\\neq0$.", erreur: "a⃗ ≠ 0 ignoré" }], "le signe de a⃗·v⃗");
       return {
         enonce: `<p>Un mobile se déplace sur un axe $Ox$. Sa position est $x(t)=${xe}$, avec $x$ en mètres et $t$ en secondes.</p>`,
         questions: [q1, q2, q3],
         correction: [
-          { tex: `v_x(t)=${nb(a, 0)}\\,t${v0 >= 0 ? "+" : "-"}${Math.abs(v0)}`, r: "la vitesse est la dérivée de la position" },
+          { tex: `v_x(t)=${ve}`, r: "la vitesse est la dérivée de la position" },
           { tex: `a_x=${nb(a, 0)}\\ ${UA}`, r: "l’accélération est la dérivée de la vitesse" },
           { tex: `a_x\\,v_x=${nb(a, 0)}\\times(${nb(v, 0)})=${nb(a * v, 0)}`, r: accel ? "produit positif : le mouvement est accéléré" : "produit négatif : le mouvement est retardé" },
         ],
@@ -158,12 +167,16 @@ export const EXERCICES = [
   /* 2 : le virage, la base de Freinet */
   {
     id: "newton-freinet",
-    titre: "Le virage : a_N, a_T et la nature du mouvement",
+    titre: "Le virage : accélération normale et tangentielle",
     niveau: 2,
     capacites: [...C1(3, 4, 10)],
     erreurs: ["v/ρ au lieu de v²/ρ", "v²·ρ au lieu de v²/ρ", "a_T + a_N au lieu de √(a_T² + a_N²)", "a⃗ vers l’extérieur", "a⃗ nulle à vitesse constante", "dimension de a_N confondue"],
     gen(h) {
-      const t = tire(() => ({ v: h.int(6, 30), rho: h.pick([10, 15, 20, 25, 30, 50]), aT: h.pick([-4, -2, 2, 4]) }), (s) => s.v ** 2 / s.rho >= 2);
+      /* un véhicule : a_N de 2 à 10 m·s⁻², comparable à |a_T| (oublier a_T doit se voir) */
+      const t = tire(() => ({ v: h.int(5, 20), rho: h.pick([10, 15, 20, 25, 30, 40, 50, 60, 80, 100]), aT: h.pick([-4, -2, 2, 4]) }), (s) => {
+        const aN0 = s.v ** 2 / s.rho, an0 = Math.hypot(s.aT, aN0);
+        return aN0 >= 2 && aN0 <= 10 && aN0 / Math.abs(s.aT) >= 1 && aN0 / Math.abs(s.aT) <= 3 && an0 - aN0 > 0.05 * an0;
+      });
       const { v, rho, aT } = t;
       const aN = v * v / rho, an = Math.hypot(aT, aN);
       const q1 = nombre("Calculer $a_N$, la coordonnée normale de l’accélération.", aN, TOL, "m·s⁻²", "$a_N=\\dfrac{v^2}{\\rho}$.",
@@ -197,54 +210,72 @@ export const EXERCICES = [
   /* 3 : les trois lois, en questions courtes */
   {
     id: "newton-lois",
-    titre: "Inertie, référentiel, actions réciproques, a = F/m",
+    titre: "Les trois lois en questions courtes",
     niveau: 1,
     capacites: [...C1(5, 6, 7, 9, 10)],
-    erreurs: ["le mouvement a besoin d’une force", "l’élan s’épuise", "sans frottement, il accélère", "mouvement absolu", "référentiel accéléré pris pour galiléen", "paire confondue avec un équilibre", "forces réciproques inégales", "réciproque cherchée dans une autre interaction", "a = F·m", "dimension confondue"],
+    erreurs: ["le mouvement a besoin d’une force", "l’élan s’épuise", "sans frottement, il accélère", "mouvement absolu", "référentiel accéléré pris pour galiléen", "paire confondue avec un équilibre", "forces réciproques inégales", "forces réciproques de même sens", "réciproque cherchée dans une autre interaction", "a = F·m", "dimension confondue"],
     gen(h) {
       const Q = [];
-      Q.push(() => qcm(h, "Un palet glisse sur une table à coussin d’air, sans frottement. Que devient sa vitesse après qu’on l’a lâché ?", "Elle reste constante",
-        [{ t: "Elle diminue peu à peu", fb: "Rien ne consomme l’élan : sans force, la vitesse se conserve.", erreur: "l’élan s’épuise" },
-          { t: "Elle augmente", fb: "Sans frottement ne veut pas dire avec une force motrice : sans force, la vitesse ne change pas.", erreur: "sans frottement, il accélère" }], "le principe d’inertie"));
+      /* chaque entrée donne sa question et la ligne de correction qui lui répond (avec les nombres du tirage) */
+      Q.push(() => ({
+        q: qcm(h, "Un palet glisse sur une table à coussin d’air, sans frottement. Que devient sa vitesse après qu’on l’a lâché ?", "Elle reste constante",
+          [{ t: "Elle diminue peu à peu", fb: "Rien ne consomme l’élan : sans force horizontale, la vitesse se conserve.", erreur: "l’élan s’épuise" },
+            { t: "Elle augmente", fb: "Sans frottement ne veut pas dire avec une force motrice : sans force horizontale, la vitesse ne change pas.", erreur: "sans frottement, il accélère" }], "le principe d’inertie"),
+        c: { t: "Palet : sans force horizontale (le poids et l’action de la table se compensent), sa vitesse reste constante ; c’est le principe d’inertie." },
+      }));
       Q.push(() => {
         const cas = h.pick([
-          { ok: "Une cabine d’ascenseur qui monte à vitesse constante", f1: "Un bus qui freine", f2: "Un manège qui tourne" },
-          { ok: "Un train qui roule en ligne droite à vitesse constante", f1: "Un train qui démarre", f2: "Un manège qui tourne" },
+          { ok: "Une cabine d’ascenseur qui monte en ligne droite à vitesse constante", f1: "Un bus qui prend un virage à vitesse constante", f2: "Un manège qui tourne à vitesse constante" },
+          { ok: "Un train qui roule en ligne droite à vitesse constante", f1: "Un train qui prend un virage à vitesse constante", f2: "Un manège qui tourne à vitesse constante" },
         ]);
-        return qcm(h, "Dans lequel de ces référentiels le principe d’inertie est-il vérifié, en bonne approximation ?", cas.ok,
-          [{ t: cas.f1, fb: "Ce référentiel accélère par rapport au sol : le principe d’inertie n’y est pas vérifié, il n’est pas galiléen.", erreur: "référentiel accéléré pris pour galiléen" },
-            { t: cas.f2, fb: "Ce référentiel accélère par rapport au sol : le principe d’inertie n’y est pas vérifié, il n’est pas galiléen.", erreur: "référentiel accéléré pris pour galiléen" }], "le référentiel galiléen");
+        const fb = "La direction de la vitesse y change : ce référentiel accélère par rapport au sol, le principe d’inertie n’y est pas vérifié, il n’est pas galiléen.";
+        return {
+          q: qcm(h, "Dans lequel de ces référentiels le principe d’inertie est-il vérifié, en bonne approximation ?", cas.ok,
+            [{ t: cas.f1, fb, erreur: "référentiel accéléré pris pour galiléen" }, { t: cas.f2, fb, erreur: "référentiel accéléré pris pour galiléen" }], "le référentiel galiléen"),
+          c: { t: `Référentiel : « ${cas.ok.toLowerCase()} » se déplace en ligne droite à vitesse constante par rapport au sol ; il est galiléen. Un référentiel qui tourne ou qui accélère ne l’est pas.` },
+        };
       });
-      Q.push(() => qcm(h, "Un passager est assis dans un train qui roule à vitesse constante. Par rapport au sol, il…", "se déplace à la vitesse du train",
-        [{ t: "est immobile, comme il l’est par rapport au train", fb: "Le mouvement dépend du référentiel : immobile dans le train, il se déplace par rapport au sol.", erreur: "mouvement absolu" },
-          { t: "est immobile, car aucune force n’agit sur lui", fb: "Une absence de force ne rend pas immobile : elle conserve la vitesse. Il garde celle du train.", erreur: "le mouvement a besoin d’une force" }], "le choix du référentiel"));
+      Q.push(() => ({
+        q: qcm(h, "Un passager est assis dans un train qui roule à vitesse constante. Par rapport au sol, il…", "se déplace à la vitesse du train, car la vitesse dépend du référentiel",
+          [{ t: "est immobile, car il ne bouge pas dans le train", fb: "Le mouvement dépend du référentiel : immobile dans le train, il se déplace par rapport au sol.", erreur: "mouvement absolu" },
+            { t: "a une vitesse nulle, car aucune force n’agit sur lui", fb: "Une absence de force ne rend pas immobile : elle conserve la vitesse. Il garde celle du train.", erreur: "le mouvement a besoin d’une force" }], "le choix du référentiel"),
+        c: { t: "Passager : immobile par rapport au train, il se déplace à la vitesse du train par rapport au sol. Le mouvement dépend du référentiel." },
+      }));
       Q.push(() => {
         const F = h.int(2, 9);
-        return qcm(h, `Un aimant A attire un aimant B avec une force de ${F} N. La force exercée par B sur A est…`, `de ${F} N, de sens opposé`,
-          [{ t: `plus petite que ${F} N, car B est plus petit`, fb: "Les deux forces ont la même intensité, quels que soient les deux corps : c’est la troisième loi.", erreur: "forces réciproques inégales" },
-            { t: "nulle, car B est immobile", fb: "L’action réciproque ne dépend pas du mouvement : elle existe toujours, de même intensité.", erreur: "forces réciproques inégales" }], "la troisième loi");
+        return {
+          q: qcm(h, `Un aimant A attire un aimant B avec une force de ${F} N. La force exercée par B sur A est…`, `de ${F} N, de sens opposé`,
+            [{ t: `plus petite que ${F} N`, fb: "Les deux forces ont la même intensité, quels que soient les deux corps : c’est la troisième loi.", erreur: "forces réciproques inégales" },
+              { t: `de ${F} N, de même sens`, fb: "Les deux forces d’une paire réciproque ont des sens opposés : elles agissent sur deux corps différents, l’un vers l’autre.", erreur: "forces réciproques de même sens" }], "la troisième loi"),
+          c: { t: `Aimants : la force de B sur A a la même intensité que celle de A sur B, ${F} N, et un sens opposé (troisième loi).` },
+        };
       });
-      Q.push(() => qcm(h, "Un livre est posé sur une table. La force réciproque de l’action de la table sur le livre est…", "l’action du livre sur la table",
-        [{ t: "le poids du livre", fb: "Le poids et l’action de la table agissent sur le même corps : une réciproque agit sur l’autre corps.", erreur: "paire confondue avec un équilibre" },
-          { t: "l’action du livre sur la Terre", fb: "Cette force est la réciproque du poids, pas de l’action de la table.", erreur: "réciproque cherchée dans une autre interaction" }], "les actions réciproques"));
+      Q.push(() => ({
+        q: qcm(h, "Un livre est posé sur une table. La force réciproque de l’action de la table sur le livre est…", "l’action du livre sur la table",
+          [{ t: "le poids du livre", fb: "Le poids et l’action de la table agissent sur le même corps : une réciproque agit sur l’autre corps.", erreur: "paire confondue avec un équilibre" },
+            { t: "l’action du livre sur la Terre", fb: "Cette force est la réciproque du poids, pas de l’action de la table.", erreur: "réciproque cherchée dans une autre interaction" }], "les actions réciproques"),
+        c: { t: "Livre : les deux forces d’une paire réciproque agissent sur deux corps différents ; la réciproque de l’action de la table sur le livre est l’action du livre sur la table." },
+      }));
       Q.push(() => {
         const t = tire(() => ({ F: h.int(4, 24), mm: h.pick([0.5, 1, 2, 4, 5]) }), (s) => Number.isInteger(s.F / s.mm * 10));
         const a = t.F / t.mm;
-        return nombre(`Une force résultante $F=${t.F}\\ \\mathrm{N}$ agit sur un solide de masse $m=${fl(t.mm, 1)}\\ \\mathrm{kg}$. Calculer l’accélération.`, a, TOL, "m·s⁻²", "$\\Sigma\\vec F=m\\,\\vec a$ : divise par la masse.",
-          pieges(a, TOL, [{ v: t.F * t.mm, fb: "Tu as multiplié par la masse : $a=\\dfrac{F}{m}$.", erreur: "a = F·m" }, { v: t.mm / t.F, fb: "Tu as inversé le rapport : $a=\\dfrac{F}{m}$.", erreur: "a = F·m" }]), "ΣF = m·a");
+        return {
+          q: nombre(`Une force résultante $F=${t.F}\\ \\mathrm{N}$ agit sur un solide de masse $m=${fl(t.mm, 1)}\\ \\mathrm{kg}$. Calculer l’accélération.`, a, TOL, "m·s⁻²", "$\\Sigma\\vec F=m\\,\\vec a$ : divise par la masse.",
+            pieges(a, TOL, [{ v: t.F * t.mm, fb: "Tu as multiplié par la masse : $a=\\dfrac{F}{m}$.", erreur: "a = F·m" }, { v: t.mm / t.F, fb: "Tu as inversé le rapport : $a=\\dfrac{F}{m}$.", erreur: "a = F·m" }]), "ΣF = m·a"),
+          c: { tex: `a=\\dfrac{F}{m}=\\dfrac{${t.F}}{${fl(t.mm, 1)}}=${nb(a, 2)}\\ ${UA}`, r: "deuxième loi : à force donnée, l’accélération est inversement proportionnelle à la masse" },
+        };
       });
-      Q.push(() => qcm(h, "Quelle expression d’une accélération est homogène ($F$ force, $m$ masse, $\\beta$ angle) ?", "$a=\\dfrac{F}{m}+g\\sin\\beta$",
-        [{ t: "$a=F\\,m+g\\sin\\beta$", fb: "$F\\,m$ n’a pas la dimension d’une accélération : $\\dfrac{F}{m}$ a la dimension $\\mathrm{L\\cdot T^{-2}}$.", erreur: "dimension confondue" },
-          { t: "$a=\\dfrac{F}{m}+g\\sin\\beta\\cdot t$", fb: "$g\\sin\\beta\\cdot t$ est une vitesse, on ne l’ajoute pas à une accélération.", erreur: "dimension confondue" }], "les équations aux dimensions"));
+      Q.push(() => ({
+        q: qcm(h, "Quelle expression d’une accélération est homogène ($F$ force, $m$ masse, $\\beta$ angle) ?", "$a=\\dfrac{F}{m}+g\\sin\\beta$",
+          [{ t: "$a=F\\,m+g\\sin\\beta$", fb: "$F\\,m$ n’a pas la dimension d’une accélération : $\\dfrac{F}{m}$ a la dimension $\\mathrm{L\\cdot T^{-2}}$.", erreur: "dimension confondue" },
+            { t: "$a=\\dfrac{F}{m}+g\\sin\\beta\\cdot t$", fb: "$g\\sin\\beta\\cdot t$ est une vitesse, on ne l’ajoute pas à une accélération.", erreur: "dimension confondue" }], "les équations aux dimensions"),
+        c: { t: "Homogénéité : $\\dfrac{F}{m}$ et $g\\sin\\beta$ ont la dimension d’une accélération, $\\mathrm{L\\cdot T^{-2}}$ ; on peut les additionner." },
+      }));
       const choix = h.melange(Q).slice(0, 4).map((f) => f());
       return {
         enonce: "<p>Quelques questions sur les lois de Newton.</p>",
-        questions: choix,
-        correction: [
-          { t: "Sans force, la vitesse se conserve ; le principe d’inertie n’est vérifié que dans un référentiel galiléen." },
-          { t: "Les deux forces d’une paire réciproque agissent sur deux corps différents, avec la même intensité et des sens opposés." },
-          { t: "$\\Sigma\\vec F=m\\,\\vec a$ : à force donnée, l’accélération est inversement proportionnelle à la masse." },
-        ],
+        questions: choix.map((x) => x.q),
+        correction: choix.map((x) => x.c),
       };
     },
   },
@@ -255,11 +286,11 @@ export const EXERCICES = [
     titre: "Un solide sur un plan horizontal",
     niveau: 2,
     capacites: [...C1(8), ...PLAN_ID, ...MRUV_ID],
-    erreurs: ["(F + f)/m : frottement ajouté", "division par m·g", "R = R_N", "R = R_N + f", "R_N influençant a_x", "a = 0 après la coupure", "v_C − v_B au lieu des carrés"],
+    erreurs: ["(F + f)/m : frottement ajouté", "frottement oublié", "division par m·g", "R = R_N", "R = R_N + f", "R_N = F (force horizontale projetée sur Oy)", "a = 0 après la coupure", "v_C − v_B au lieu des carrés"],
     gen(h) {
       if (h.int(1, 4) === 1) {
         /* forme 2011 N 2-2 : f sans la durée */
-        const t = tire(() => ({ mm: h.pick([0.5, 1, 2, 4]), L: h.pick([1, 2, 3, 5]), vB: h.pick([3, 4, 5, 6]), vC: h.pick([1, 2]) }), (s) => s.vC < s.vB);
+        const t = tire(() => ({ mm: h.pick([0.5, 1, 2, 4]), L: h.pick([1, 2, 3, 5]), vB: h.pick([3, 4, 5, 6]), vC: h.pick([1, 2]) }), (s) => s.vC < s.vB && s.mm * (s.vB * s.vB - s.vC * s.vC) / (2 * s.L) <= 0.6 * s.mm * G);
         const { mm, L, vB, vC } = t;
         const f = mm * (vB * vB - vC * vC) / (2 * L);
         return {
@@ -278,9 +309,10 @@ export const EXERCICES = [
         };
       }
       const t = tire(() => {
-        const mm = h.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), f = h.pick([0.5, 1, 1.5, 2, 3, 4]), a = h.pick([1, 2, 3]);
+        /* le frottement vaut de 0,35 à 0,6 fois le poids : oublier f change R de plus de 5 % */
+        const mm = h.pick([0.5, 1, 1.5, 2, 2.5, 3]), f = Math.round(mm * G * h.pick([0.35, 0.4, 0.5, 0.6]) * 2) / 2, a = h.pick([1, 2, 3]);
         return { mm, f, F: mm * a + f, v0: h.pick([2, 3, 4, 5, 6]) };
-      }, (s) => s.F > s.f);
+      }, (s) => s.F > s.f && Math.hypot(s.mm * G, s.f) - s.mm * G > 0.05 * Math.hypot(s.mm * G, s.f));
       const { mm, f, F, v0 } = t;
       const a = (F - f) / mm, RN = mm * G, R = Math.hypot(RN, f), a2 = -f / mm, tarr = v0 / Math.abs(a2), d = v0 * tarr / 2;
       return {
@@ -290,10 +322,10 @@ export const EXERCICES = [
             pieges(a, TOL, [
               { v: (F + f) / mm, fb: "Tu as ajouté le frottement. Il s’oppose au mouvement : sa coordonnée sur $Ox$ est $-f$.", erreur: "(F + f)/m : frottement ajouté" },
               { v: (F - f) / (mm * G), fb: "Tu as divisé par $m\\,g$ au lieu de $m$ : $\\Sigma F_x=m\\,a_x$.", erreur: "division par m·g" },
-              { v: F / mm, fb: "Tu as oublié le frottement : il agit sur $Ox$, comme $\\vec F$.", erreur: "(F + f)/m : frottement ajouté" },
+              { v: F / mm, fb: "Tu as oublié le frottement : il agit sur $Ox$, comme $\\vec F$.", erreur: "frottement oublié" },
             ]), "la projection de la deuxième loi sur Ox"),
           nombre("Calculer l’intensité $R_N$ de la composante normale de l’action du plan.", RN, TOL, "N", "Sur $Oy$, la caisse ne bouge pas.",
-            pieges(RN, TOL, [{ v: F, fb: "$R_N$ ne dépend pas de la force horizontale $F$ : sur $Oy$, elle compense le poids.", erreur: "R_N influençant a_x" }]), "R_N sur un plan horizontal"),
+            pieges(RN, TOL, [{ v: F, fb: "$R_N$ ne dépend pas de la force horizontale $F$ : sur $Oy$, elle compense le poids.", erreur: "R_N = F (force horizontale projetée sur Oy)" }]), "R_N sur un plan horizontal"),
           nombre("Calculer l’intensité $R$ de l’action du plan, somme de $\\vec R_N$ et de $\\vec f$.", R, TOL, "N", "$\\vec R_N$ et $\\vec f$ sont perpendiculaires.",
             pieges(R, TOL, [
               { v: RN, fb: "Tu as oublié le frottement dans l’action du plan : $R=\\sqrt{R_N^2+f^2}$.", erreur: "R = R_N" },
@@ -322,11 +354,17 @@ export const EXERCICES = [
     erreurs: ["cos au lieu de sin", "signe de P_x sur un axe montant", "frottement ajouté", "R_N = m·g", "R = R_N + f", "½ oublié", "t² pris pour t"],
     gen(h) {
       const mont = h.int(0, 1) === 1;
-      const al = h.pick([10, 15, 17.5, 20, 30]);
+      /* pas d'angle sous 17,5° : cos α doit s'écarter de 1 de plus de 4 % (R_N = m·g reste une erreur visible) ;
+         le frottement vaut de 0,35 à 0,5 fois R_N : oublier f change R de plus de 5 % */
+      const al = h.pick(mont ? [17.5, 20, 25, 30] : [25, 30, 35]);
       const t = tire(() => {
-        const mm = h.pick([0.5, 1, 1.5, 2, 3]), f = h.pick([0.5, 1, 1.5, 2]), a = h.pick([1, 2, 3]);
+        const mm = h.pick([0.5, 1, 1.5, 2, 3]), a = h.pick([1, 2, 3]);
+        const f = Math.round(mm * G * cosD(al) * h.pick([0.35, 0.4, 0.5]) * 2) / 2;
         return { mm, f, a };
-      }, (s) => (mont ? true : s.mm * G * sinD(al) > s.f * 1.5));
+      }, (s) => {
+        const rn = s.mm * G * cosD(al), r = Math.hypot(rn, s.f);
+        return s.f > 0 && r - rn > 0.05 * r && (mont || s.mm * G * sinD(al) - s.f >= s.mm);
+      });
       const { mm, f } = t;
       const gs = G * sinD(al);
       const F = mont ? mm * (t.a + gs) + f : 0;
@@ -374,10 +412,10 @@ export const EXERCICES = [
   /* 6 : lire une pente (document), ou protocole */
   {
     id: "newton-graphe",
-    titre: "Lire l’accélération sur une courbe",
+    titre: "Mesurer et lire une accélération",
     niveau: 3,
     capacites: [...C1(6, 8), ...PLAN_ID, ...MRUV_ID, ...VT_ID],
-    erreurs: ["v₂/t₂ par l’origine", "Δv sans ÷Δt", "pente de x(t²) prise pour a", "pente divisée par 2", "signe de f", "F et m changés ensemble"],
+    erreurs: ["v₂/t₂ par l’origine", "Δv sans ÷Δt", "pente de x(t²) prise pour a", "pente divisée par 2", "signe de a dans f", "accélération oubliée", "signe de P_x", "P et f oubliés", "F et m changés ensemble", "mauvaise grandeur variée"],
     gen(h) {
       if (h.int(1, 4) === 1) {
         /* protocole : le TP de l'annexe, « Vérifier expérimentalement la deuxième loi de Newton » */
@@ -388,7 +426,7 @@ export const EXERCICES = [
             qcm(h, surM ? "Pour tester que l’accélération est inversement proportionnelle à la masse, on…" : "Pour tester que l’accélération est proportionnelle à la force, on…",
               surM ? "garde la force constante, change la masse et mesure l’accélération" : "garde la masse constante, change la force et mesure l’accélération",
               [{ t: "change la force et la masse en même temps et mesure l’accélération", fb: "Si deux grandeurs changent ensemble, on ne sait plus laquelle agit : il faut n’en changer qu’une.", erreur: "F et m changés ensemble" },
-                { t: surM ? "garde la masse constante, change la force et mesure l’accélération" : "garde la force constante, change la masse et mesure l’accélération", fb: surM ? "Garder la masse constante teste le rôle de la force. Ici, on veut celui de la masse : c’est elle qu’il faut changer." : "Garder la force constante teste le rôle de la masse. Ici, on veut celui de la force : c’est elle qu’il faut changer.", erreur: "F et m changés ensemble" }], "le protocole d’une vérification"),
+                { t: surM ? "garde la masse constante, change la force et mesure l’accélération" : "garde la force constante, change la masse et mesure l’accélération", fb: surM ? "Garder la masse constante teste le rôle de la force. Ici, on veut celui de la masse : c’est elle qu’il faut changer." : "Garder la force constante teste le rôle de la masse. Ici, on veut celui de la force : c’est elle qu’il faut changer.", erreur: "mauvaise grandeur variée" }], "le protocole d’une vérification"),
           ],
           correction: [{ t: "On change une seule grandeur à la fois, les autres restant fixes, et on mesure l’accélération par la pente de $v(t)$." }],
         };
@@ -402,7 +440,7 @@ export const EXERCICES = [
         }, (s) => s.a > 0 && s.v1 <= 6 * s.sv + 1e-9 && s.t1 <= 6 * s.st + 1e-9 && s.gs - s.a > 0.35 * s.a && s.f > 0.02);
         const { al, mm, st, sv, v0, t1, v1, a, gs, f } = t;
         const fig = svgDroite({ xmax: 6 * st, xs: st, ymax: 6 * sv, ys: sv, xl: { l: "t", u: "s" }, yl: { l: "V_x", u: "m·s⁻¹" }, pts: [[0, v0], [t1, v1]], ligne: [[0, v0], [6 * st, v0 + a * 6 * st]], aria: "Vitesse en fonction du temps : une droite qui ne part pas de zéro", sx: 1, sy: 1 });
-        const tolF = { abs: Math.max(0.12 * f, mm * 0.12 * a) };
+        const tolF = { rel: 0.04 };
         return {
           enonce: `<p>Un solide de masse $m=${fl(mm, 1)}\\ \\mathrm{kg}$ descend un plan incliné d’un angle $\\alpha=${al}^\\circ$, avec un frottement d’intensité constante $f$. La courbe donne sa vitesse en fonction du temps (deux points sur des nœuds du quadrillage). On prend $g=10\\ ${UA}$.</p>`,
           figure: fig,
@@ -414,8 +452,8 @@ export const EXERCICES = [
               ]), "lire a sur v(t) quand v₀ ≠ 0"),
             nombre("Calculer l’intensité $f$ de la force de frottement.", f, tolF, "N", "Projette la deuxième loi sur l’axe dirigé vers le bas : $m\\,g\\sin\\alpha-f=m\\,a_x$.",
               pieges(f, tolF, [
-                { v: mm * (gs + a), fb: "Tu as ajouté $a_x$ à $g\\sin\\alpha$ : $f=m\\,(g\\sin\\alpha-a_x)$.", erreur: "signe de f" },
-                { v: mm * gs, fb: "Tu as oublié que le solide accélère : une partie de $m\\,g\\sin\\alpha$ sert à l’accélérer.", erreur: "signe de f" },
+                { v: mm * (gs + a), fb: "Tu as ajouté $a_x$ à $g\\sin\\alpha$ : $f=m\\,(g\\sin\\alpha-a_x)$.", erreur: "signe de a dans f" },
+                { v: mm * gs, fb: "Tu as oublié que le solide accélère : une partie de $m\\,g\\sin\\alpha$ sert à l’accélérer.", erreur: "accélération oubliée" },
               ]), "f à partir de a"),
           ],
           correction: [
@@ -426,13 +464,13 @@ export const EXERCICES = [
       }
       /* x = f(t²), forme 2022 R : montée avec force motrice */
       const t = tire(() => {
-        const al = h.pick([15, 17.5, 20, 30]), mm = h.pick([1, 2, 3]), f = h.pick([1, 2]), T2 = h.pick([4, 6, 8]), X2 = h.pick([2, 3, 4, 6, 8]) / 2;
+        const al = h.pick([15, 17.5, 20, 30]), mm = h.pick([1, 2, 3]), f = h.pick([1, 2]), T2 = h.pick([4, 6, 8]), X2 = h.pick([2, 4, 6, 8]) / 2;
         const a = (2 * X2) / T2, gs = G * sinD(al), F = mm * (a + gs) + f;
         return { al, mm, f, T2, X2, a, gs, F };
       }, (s) => s.a >= 0.3 && s.a <= 3 && s.X2 <= 4 && s.F > 0);
       const { al, mm, f, T2, X2, a, gs, F } = t;
-      const fig = svgDroite({ xmax: T2, xs: T2 / 4, ymax: Math.max(4, Math.ceil(X2)), ys: Math.max(4, Math.ceil(X2)) / 4, xl: { l: "t²", u: "s²" }, yl: { l: "x", u: "m" }, pts: [[T2 / 2, X2 / 2], [T2, X2]], ligne: [[0, 0], [T2, X2]], aria: "Position en fonction du carré du temps : une droite qui passe par l’origine", sx: 1, sy: 1 });
-      const tolF = { abs: Math.max(0.12 * F, mm * 0.12 * a) };
+      const fig = svgDroite({ xmax: T2, xs: T2 / 4, ymax: Math.max(4, Math.ceil(X2)), ys: Math.max(4, Math.ceil(X2)) / 8, xl: { l: "t²", u: "s²" }, yl: { l: "x", u: "m" }, pts: [[T2 / 2, X2 / 2], [T2, X2]], ligne: [[0, 0], [T2, X2]], aria: "Position en fonction du carré du temps : une droite qui passe par l’origine", sx: 1, sy: 2 });
+      const tolF = { rel: 0.04 };
       return {
         enonce: `<p>Un solide de masse $m=${fl(mm, 1)}\\ \\mathrm{kg}$ part du repos et monte un plan incliné d’un angle $\\alpha=${fl(al, 1)}^\\circ$, tiré le long du plan par une force $\\vec F$, avec un frottement d’intensité $f=${fl(f, 1)}\\ \\mathrm{N}$. La courbe donne la position $x$ en fonction de $t^2$ (deux points sur des nœuds du quadrillage). On prend $g=10\\ ${UA}$.</p>`,
         figure: fig,
@@ -444,8 +482,8 @@ export const EXERCICES = [
             ]), "la pente de x = f(t²) vaut a/2"),
           nombre("Calculer l’intensité $F$ de la force qui tire le solide.", F, tolF, "N", "Sur l’axe dirigé vers le haut : $F-f-m\\,g\\sin\\alpha=m\\,a_x$.",
             pieges(F, tolF, [
-              { v: mm * (a - gs) + f, fb: "Tu as retranché le poids : $\\vec P$ descend alors que l’axe monte, $P_x=-m\\,g\\sin\\alpha$.", erreur: "signe de f" },
-              { v: mm * a, fb: "Tu as oublié le poids et le frottement : $F=m\\,a_x+f+m\\,g\\sin\\alpha$.", erreur: "signe de f" },
+              { v: mm * (a - gs) + f, fb: "Tu as retranché le poids : $\\vec P$ descend alors que l’axe monte, $P_x=-m\\,g\\sin\\alpha$.", erreur: "signe de P_x" },
+              { v: mm * a, fb: "Tu as oublié le poids et le frottement : $F=m\\,a_x+f+m\\,g\\sin\\alpha$.", erreur: "P et f oubliés" },
             ]), "F à partir de a"),
         ],
         correction: [
@@ -472,7 +510,7 @@ export const EXERCICES = [
       const { be, mm, st, sv, t1, v1, a, gs, F, AB } = t;
       const tB = Math.sqrt((2 * AB) / a), VB = a * tB, xt = 0.5 * a;
       const fig = svgDroite({ xmax: 6 * st, xs: st, ymax: 6 * sv, ys: sv, xl: { l: "t", u: "s" }, yl: { l: "V_G", u: "m·s⁻¹" }, pts: [[t1, v1]], ligne: [[0, 0], [6 * st, a * 6 * st]], aria: "Vitesse en fonction du temps : une droite qui passe par l’origine", sx: 1, sy: 1 });
-      const tolF = { abs: Math.max(0.12 * F, mm * 0.12 * a) };
+      const tolF = { rel: 0.05 };
       return {
         enonce: `<p>Un solide de masse $m=${fl(mm, 1)}\\ \\mathrm{kg}$ descend, à partir du repos en $A$, un plan incliné d’un angle $\\beta=${be}^\\circ$ par rapport à l’horizontale, entraîné par une force $\\vec F$ parallèle au plan, de même sens que le mouvement. Les frottements sont négligés. On prend $g=10\\ ${UA}$. La courbe donne la vitesse $V_G$ en fonction du temps (un point sur un nœud du quadrillage). Le solide arrive en $B$ après avoir parcouru $AB=${AB}\\ \\mathrm{m}$.</p>`,
         figure: fig,
