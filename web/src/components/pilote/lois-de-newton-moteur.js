@@ -129,7 +129,7 @@ return monterLecon(root, (ctx) => {
     { name: "La deuxième loi", court: "2ᵉ loi" },
     { name: "La troisième loi", court: "3ᵉ loi" },
     { name: "La méthode", court: "Méthode" },
-    { name: "Le plan incliné", court: "Plan incliné" },
+    { name: "Le plan incliné", court: "Plan" },
     { name: "Retour à l’énigme", court: "Retour" },
     { name: "Au bac", court: "Au bac" },
     { name: "Bilan", court: "Bilan" },
@@ -393,7 +393,8 @@ return monterLecon(root, (ctx) => {
     { cle: "horizontal", beat: 7, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.4, m: CAISSE.m, fv: CAISSE.f, Fv: CAISSE.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.07, nom: "caisse", tit: "Sur un plan horizontal", sub: `*m* = ${mcS} kg · *F* = ${FcS} N · *f* = ${fcS} N` }), sujet: "la projection de la deuxième loi sur Ox",
       text: ["Une caisse est tirée sur le sol avec frottement."],
       deriv: [
-        { tex: tx`\text{système : la caisse}\ ;\ \text{référentiel terrestre supposé galiléen}`, alt: "système : la caisse ; référentiel terrestre supposé galiléen", r: "la loi ne vaut que dans un référentiel galiléen" },
+        { tex: tx`\text{système : la caisse}`, alt: "système : la caisse", r: "on pose le système" },
+        { tex: tx`\text{référentiel terrestre supposé galiléen}`, alt: "référentiel terrestre supposé galiléen", r: "la loi ne vaut que dans un référentiel galiléen" },
         { tex: tx`\vec{P}+\vec{R}_N+\vec{f}+\vec{F}=m\,\vec{a}_G`, alt: "P⃗ + R⃗_N + f⃗ + F⃗ = m·a⃗_G", r: "le bilan des forces" },
         { tex: tx`\text{sur }Oy\ :\ R_N-m\,g=0`, alt: "sur Oy : R_N − m·g = 0", r: "a_y = 0 : la caisse reste sur le plan" },
       ],
@@ -439,7 +440,8 @@ return monterLecon(root, (ctx) => {
     { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.82, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
       text: ["Le solide descend, freiné par un frottement constant.", "Écris la deuxième loi, puis projette-la sur Ox."],
       deriv: [
-        { tex: tx`\text{système : le solide}\ ;\ \text{référentiel terrestre supposé galiléen}`, alt: "système : le solide ; référentiel terrestre supposé galiléen", r: "la loi ne vaut que dans un référentiel galiléen" },
+        { tex: tx`\text{système : le solide}`, alt: "système : le solide", r: "on pose le système" },
+        { tex: tx`\text{référentiel terrestre supposé galiléen}`, alt: "référentiel terrestre supposé galiléen", r: "la loi ne vaut que dans un référentiel galiléen" },
         { tex: tx`\vec{P}+\vec{R}_N+\vec{f}=m\,\vec{a}_G`, alt: "P⃗ + R⃗_N + f⃗ = m·a⃗_G", r: "le bilan des forces" },
       ],
       pari: {
@@ -536,7 +538,8 @@ return monterLecon(root, (ctx) => {
     { cle: "bac-ed", beat: 10, scene: "mobile", set: PL({ al: S24.al, sm: 1, x: 0.55, m: S24.m, fv: S24.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, sujet: "24r", nom: "(S)", tit: "Sujet 2024 R, Ex. 5, 1-1", sub: `rédaction · ${b24[0]} pt` }),
       text: ["La rédaction de 1-1, ligne par ligne."],
       deriv: [
-        { tex: tx`\text{système : le solide }(S)\ ;\ \text{référentiel terrestre supposé galiléen}`, alt: "système : le solide (S) ; référentiel terrestre supposé galiléen", r: "on commence par poser le cadre" },
+        { tex: tx`\text{système : le solide }(S)`, alt: "système : le solide (S)", r: "on pose le système" },
+        { tex: tx`\text{référentiel terrestre supposé galiléen}`, alt: "référentiel terrestre supposé galiléen", r: "on commence par poser le cadre" },
         { tex: tx`\vec{P}+\vec{R}_N+\vec{f}=m\,\vec{a}_G`, alt: "P⃗ + R⃗_N + f⃗ = m·a⃗_G", r: "f⃗ : une force de même direction, de sens opposé au mouvement et d’intensité constante f" },
         { tex: tx`\text{sur }(A,\vec{i}_1)\ :\ m\,g\sin\alpha+0-f=m\,a_{x1}`, alt: "sur (A, i⃗₁) : m·g·sin α + 0 − f = m·a_x1", r: "l’axe est orienté vers B ; R⃗_N est perpendiculaire à l’axe" },
         { tex: tx`a_{x1}=g\sin\alpha-\dfrac{f}{m}`, alt: "a_x1 = g·sin α − f/m", r: "on divise par m : c’est l’expression demandée" },
@@ -566,7 +569,8 @@ return monterLecon(root, (ctx) => {
       text: [`Question 1.1 (${b22[0]} pt) : « Montrer que l’équation différentielle du mouvement s’écrit ainsi : »`],
       tex: [[tx`\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}=`, "d²x/dt² ="], [tx`\dfrac{F-f}{m}-g\sin\alpha`, "(F − f)/m − g·sin α"]],
       deriv: [
-        { tex: tx`\text{système : le solide }(S)\ ;\ \text{référentiel terrestre supposé galiléen}`, alt: "système : le solide (S) ; référentiel terrestre supposé galiléen", r: "le cadre de la loi" },
+        { tex: tx`\text{système : le solide }(S)`, alt: "système : le solide (S)", r: "on pose le système" },
+        { tex: tx`\text{référentiel terrestre supposé galiléen}`, alt: "référentiel terrestre supposé galiléen", r: "le cadre de la loi" },
         { tex: tx`\vec{P}+\vec{R}_N+\vec{f}+\vec{F}=m\,\vec{a}_G`, alt: "P⃗ + R⃗_N + f⃗ + F⃗ = m·a⃗_G", r: "le bilan des forces" },
       ],
       pari: {
@@ -735,7 +739,8 @@ return monterLecon(root, (ctx) => {
     Fm: {
       html: () => `<div class="ctl"><div class="nw-cur">
 <label><span><i>F</i></span><input id="sl-F" type="range" min="0" max="${F_CURSEUR.length - 1}" step="1" value="${F_CURSEUR.indexOf(F_BANC)}" aria-label="Force F, en newtons"><output id="so-F" for="sl-F">${fr(F_BANC, 2)} N</output></label>
-<label><span><i>m</i></span><input id="sl-m" type="range" min="0" max="${M_CURSEUR.length - 1}" step="1" value="${M_CURSEUR.indexOf(M_BANC)}" aria-label="Masse m, en kilogrammes"><output id="so-m" for="sl-m">${fr(M_BANC, 2)} kg</output></label></div></div>`,
+<label><span><i>m</i></span><input id="sl-m" type="range" min="0" max="${M_CURSEUR.length - 1}" step="1" value="${M_CURSEUR.indexOf(M_BANC)}" aria-label="Masse m, en kilogrammes"><output id="so-m" for="sl-m">${fr(M_BANC, 2)} kg</output></label></div>
+<div class="ctl-btns"><button type="button" class="ctl-btn alt" id="pas-Fm">Essayer d’autres valeurs</button></div></div>`,
       init() {
         const sc = scenes.droite, iF = $("#sl-F"), im = $("#sl-m"), oF = $("#so-F"), om = $("#so-m");
         if (!iF || !im) return;
@@ -746,6 +751,8 @@ return monterLecon(root, (ctx) => {
         };
         iF.addEventListener("input", () => { ctx.stop(); S.fmF = true; maj(); ctx.majNav(); });
         im.addEventListener("input", () => { ctx.stop(); S.fmM = true; maj(); ctx.majNav(); });
+        const pas = (inp) => () => { inp.value = String((Number(inp.value) + 1) % (Number(inp.max) + 1)); inp.dispatchEvent(new Event("input", { bubbles: true })); };
+        $("#pas-Fm").addEventListener("click", () => { pas(iF)(); pas(im)(); });
         sc.p.Fv = F_CURSEUR[Number(iF.value)]; sc.p.mv = M_CURSEUR[Number(im.value)]; sc.render();
       },
     },

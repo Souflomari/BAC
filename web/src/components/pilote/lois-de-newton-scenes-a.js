@@ -264,7 +264,7 @@ function jeuPiste(ctx, O, D) {
       setT(t.ul, q.x + ux * 80 + 8, q.y + uy * 80 - 14);
       setT(t.nl, q.x + vers[0] * 80 - 18, q.y + vers[1] * 80 - 8);
       // a⃗ : aN vers le centre, aT le long de la piste
-      const aNv = (p.v * p.v) / p.R, aTv = p.aT;
+      const aNv = (p.v * p.v) / R_VIRAGE, aTv = p.aT;
       const accx = vers[0] * aNv * SC + ux * aTv * SC, accy = vers[1] * aNv * SC + uy * aTv * SC;
       const ao = ou(p.acc);
       t.a.set(q.x, q.y, q.x + accx * ao, q.y + accy * ao, 15);

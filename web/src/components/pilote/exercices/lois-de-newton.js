@@ -26,12 +26,12 @@ const VT_ID = ["pc-pc 1.4.2.8", "pc-sm 1.4.2.8", "pc-svt 1.4.2.4"];
 const TOL = { rel: 0.02 }, LU = { rel: 0.12 };
 
 function pieges(rep, tol, liste) {
-  const seuil = Math.abs(rep) * tol.rel;
+  const seuil = tol.abs !== undefined ? tol.abs : Math.abs(rep) * tol.rel;
   const garde = [];
   for (const p of liste) {
     if (!Number.isFinite(p.v)) continue;
     if (Math.abs(p.v - rep) <= Math.max(2 * seuil, Math.abs(rep) * 0.02, 1e-9)) continue;
-    if (garde.some((q) => Math.abs(q.v - p.v) <= Math.max(Math.abs(q.v) * tol.rel, Math.abs(q.v) * 0.02, 1e-9))) continue;
+    if (garde.some((q) => Math.abs(q.v - p.v) <= Math.max(seuil, Math.abs(q.v) * 0.02, 1e-9))) continue;
     garde.push(p);
   }
   return garde;

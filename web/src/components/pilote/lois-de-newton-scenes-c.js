@@ -58,11 +58,12 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       const C = this.C = E("g", {}, g);
       this.gC = grille(C, { xmax: XT2.t2, xs: 1, ymax: XT2.x, ys: 0.5, xl: (v) => virg(v, 0), yl: (v) => virg(v, v % 1 ? 1 : 0), xt: "*t*² (s²)", yt: "*x* (m)" });
       this.lC = dr(C); setLn(this.lC, this.gC.X(0), this.gC.Y(0), this.gC.X(XT2.t2), this.gC.Y(XT2.x));
-      this.pC = E("g", {}, C); pt(this.pC, this.gC.X(2), this.gC.Y(1)); pt(this.pC, this.gC.X(4), this.gC.Y(2));
+      const tm = XT2.t2 / 2, xm = XT2.x / 2;
+      this.pC = E("g", {}, C); pt(this.pC, this.gC.X(tm), this.gC.Y(xm)); pt(this.pC, this.gC.X(XT2.t2), this.gC.Y(XT2.x));
       this.tC = E("g", {}, C);
-      dash(this.tC, this.gC.X(2), this.gC.Y(1), this.gC.X(4), this.gC.Y(1)); dash(this.tC, this.gC.X(4), this.gC.Y(1), this.gC.X(4), this.gC.Y(2));
-      lab(this.tC, this.gC.X(3), this.gC.Y(1) + 40, "Δ(*t*²) = 2,0 s²", "nw-l s-ink", "middle", 24);
-      lab(this.tC, this.gC.X(4) - 16, this.gC.Y(1.5) + 8, "Δ*x* = 1,0 m", "nw-l s-ink", "end", 24);
+      dash(this.tC, this.gC.X(tm), this.gC.Y(xm), this.gC.X(XT2.t2), this.gC.Y(xm)); dash(this.tC, this.gC.X(XT2.t2), this.gC.Y(xm), this.gC.X(XT2.t2), this.gC.Y(XT2.x));
+      lab(this.tC, this.gC.X((tm + XT2.t2) / 2), this.gC.Y(xm) + 40, `Δ(*t*²) = ${virg(XT2.t2 - tm, 1)} s²`, "nw-l s-ink", "middle", 24);
+      lab(this.tC, this.gC.X(XT2.t2) - 16, this.gC.Y((xm + XT2.x) / 2) + 8, `Δ*x* = ${virg(XT2.x - xm, 1)} m`, "nw-l s-ink", "end", 24);
       /* sujet 2024 R, figure 2 : v(t), traits tous les 0,1 s et 0,1 m·s⁻¹, chiffrés 0,1 et 0,2 */
       const Dd = this.D = E("g", {}, g);
       this.gD = grille(Dd, { xmax: 0.6, xs: 0.1, ymax: 0.5, ys: 0.1, xl: (v) => (Math.abs(v - 0.1) < 1e-6 || Math.abs(v - 0.2) < 1e-6 ? virg(v, 1) : ""), yl: (v) => (Math.abs(v - 0.1) < 1e-6 || Math.abs(v - 0.2) < 1e-6 ? virg(v, 1) : ""), xt: "*t* (s)", yt: "*V*_{x} (m·s^{−1})" });

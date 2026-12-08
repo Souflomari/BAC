@@ -17,7 +17,7 @@
  *     x en fonction de t², droite de l'origine au coin (4 s² ; 4 m) (docs/sujets/_incoming/pc-spc-2022-r.md, l. 558-668).
  *  3. Choix d'auteur : la table à coussin d'air (τ = 60 ms, v₀ = 0,50 m·s⁻¹, a = 1,5 et 0,80 m·s⁻²), le banc
  *     (F = 0,60 N, m = 0,50 kg), le virage (R = 25 m, v = 20 m·s⁻¹ ; rayon sans source, plan §9.3 point 10), la caisse
- *     (m = 2,0 kg, F = 8,0 N, f = 3,0 N), le plan (α = 30°, m = 0,50 kg, f = 1,0 N), 13,5 m, la droite x = f(t²).
+ *     (m = 2,0 kg, F = 8,0 N, f = 3,0 N), le plan (α = 30°, m = 0,50 kg, f = 1,0 N), 24 m, la droite x = f(t²).
  *  4. [S] Galilée (une bille, deux plans) et Newton (le cheval, la loi III) : voir le plan §9.2 ; seul le fait est affiché.
  */
 import { NB, fr, ent, sig3, sciH, sciF, TN, TS, outilsScene } from "./radioactivite-outils.js";
@@ -124,8 +124,8 @@ export const R_PLAN = Math.hypot(RN_PLAN, PLAN.f);                              
 export const R_FAUX_SOMME = RN_PLAN + PLAN.f;                                           // 5,33
 export const MG_PLAN = PLAN.m * G;                                                      // 5,0
 export const X_COEF_PLAN = A_PLAN / 2;                                                  // 1,5 (x = 1,5·t²)
-export const D_HORAIRE = 13.5;                                                          // m
-export const T_HORAIRE = Math.sqrt((2 * D_HORAIRE) / A_PLAN);                           // 3,0 s
+export const D_HORAIRE = 24;                                                            // m
+export const T_HORAIRE = Math.sqrt((2 * D_HORAIRE) / A_PLAN);                           // 4,0 s
 export const V_HORAIRE = A_PLAN * T_HORAIRE;                                            // 9,0 m·s⁻¹
 export const T_FAUX_T2 = T_HORAIRE ** 2;                                                // 9,0 : t² pris pour t
 export const T_FAUX_DEMI = Math.sqrt(D_HORAIRE / A_PLAN);                               // 2,1 : x = a·t²
