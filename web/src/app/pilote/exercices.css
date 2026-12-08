@@ -81,6 +81,15 @@
 .exos-lignes li:last-child { border-left-color: var(--color-signal); }
 .exos-f { overflow-x: auto; }
 .exos-f .katex-display { margin: 0; text-align: left; }
+/* aucune transition dans une formule : avec « réduire les animations », la règle globale donne 0,01 ms à toute
+   transition, et tout changement de style devient asynchrone ; la mesure prise juste après (ajusterFormules)
+   lisait alors l'état d'avant, et la formule restait dépliée, ses morceaux les uns sur les autres */
+.exos-f, .exos-f * { transition: none !important; }
+/* une formule qui ne tient pas, même réduite au corps plancher : elle se plie aux signes de relation, les lignes
+   de suite en retrait (ExercicesPilote, ajusterFormules) */
+.exos-f.exos-f-plie .katex-display > .katex { white-space: normal; text-align: left; }
+.exos-f.exos-f-plie .katex-display > .katex > .katex-html { padding-left: 1.4em; text-indent: -1.4em; }
+.exos-f.exos-f-plie .katex-display > .katex > .katex-html > .base { text-indent: 0; margin: 0.2em 0; }
 .exos-t { font-size: 1.0625rem; line-height: 1.5; }
 .exos-r { font-size: 0.9375rem; line-height: 1.45; color: var(--color-text-secondary); }
 

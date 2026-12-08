@@ -206,6 +206,10 @@
 /* Le noyau règle la taille et la position des textes de scène (téléphone) et les relit aussitôt : sans
    transition, y compris sous « mouvement réduit » où le filet global laisse 0,01 ms à chaque propriété. */
 .pilote [data-pilote-scene] text { transition: none !important; }
+/* Même raison pour les formules : le lecteur réduit le corps d'une formule trop large puis la remesure
+   (noyau.js, ajusteMath). Sous « mouvement réduit », le corps remis à sa valeur passait par une transition de
+   0,01 ms, et la mesure prise aussitôt lisait encore le corps réduit. */
+.pilote .m, .pilote .m * { transition: none !important; }
 .pilote .s-ink { fill: var(--st-ink); } .pilote .s-dim { fill: var(--st-dim); } .pilote .s-a { fill: var(--st-a); }
 .pilote .s-b { fill: var(--st-b); } .pilote .s-c { fill: var(--st-c); } .pilote .s-bg { fill: var(--st-bg); }
 .pilote .k-ink { stroke: var(--st-ink); } .pilote .k-dim { stroke: var(--st-dim); } .pilote .k-a { stroke: var(--st-a); }

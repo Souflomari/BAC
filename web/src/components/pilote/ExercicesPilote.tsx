@@ -44,16 +44,27 @@ type EtatEx = {
   erreurs: string[];
 };
 
-/** Le corps le plus petit auquel une formule de correction se réduit pour tenir dans son bloc (celui des leçons). */
+/**
+ * Une formule de correction plus large que son bloc voyait sa fin cachée (le bloc défile, rien ne le montre).
+ * Elle se réduit d'abord pour tenir, jusqu'au corps plancher des leçons ; si elle ne tiendrait qu'en dessous,
+ * elle garde son corps et se plie aux signes de relation (la classe `exos-f-plie` lève le « nowrap » de KaTeX),
+ * puis se réduit encore si un seul de ses morceaux dépasse. Ce qui déborde après cela, le contrôle le signale.
+ */
 const FORMULE_MIN_PX = 12.75;
 function ajusterFormules() {
   document.querySelectorAll<HTMLElement>(".exos-f").forEach((f) => {
+    f.classList.remove("exos-f-plie");
     f.style.fontSize = "";
     const W = f.clientWidth;
     if (!W || f.scrollWidth <= W + 1) return;
     const t = parseFloat(getComputedStyle(f).fontSize);
-    const v = Math.max(Math.min(t, FORMULE_MIN_PX), (t * (W - 2)) / f.scrollWidth);
-    if (v < t - 0.01) f.style.fontSize = `${v}px`;
+    const tenir = () => (t * (W - 2)) / f.scrollWidth;
+    if (tenir() >= FORMULE_MIN_PX) {
+      f.style.fontSize = `${tenir()}px`;
+      return;
+    }
+    f.classList.add("exos-f-plie");
+    if (f.scrollWidth > W + 1) f.style.fontSize = `${Math.max(FORMULE_MIN_PX, tenir())}px`;
   });
 }
 
