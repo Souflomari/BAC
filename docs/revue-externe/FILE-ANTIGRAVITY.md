@@ -11,8 +11,8 @@
 > plan n'existe : tu écris le plan puis la leçon, comme le dit le flux. Les lignes 3 (évolution spontanée) et 9
 > (cinétique) sont écrites par Claude depuis le 8 décembre (branches `lecon/evolution-spontanee` et
 > `lecon/cinetique`) ; les lignes 8 (limites) et 4 (complexes 2) sont faites et en ligne sur la branche de
-> travail : ne commence aucune des quatre. La ligne 2 (lois de Newton) attend que le propriétaire confirme sa
-> scène nouvelle : ne la commence pas. 2° le lot 8, genre `relire` (une mesure). 3° le lot 7,
+> travail : ne commence aucune des quatre. La ligne 2 (lois de Newton) est écrite par Claude depuis le
+> 8 décembre : ne la commence pas. 2° le lot 8, genre `relire` (une mesure). 3° le lot 7,
 > genre `verifier-cles`.** Tu passes au suivant quand le précédent n'a plus de ligne « à faire ».
 > (Ordre changé le 2026-12-08.)
 >
@@ -55,7 +55,7 @@ leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour ver
 | # | Notion | Route | Fiche de la bible | Filières | État | PR | Bilan |
 |---|---|---|---|---|---|---|---|
 | 1 | `pc/ondes-em-modulation` (ondes électromagnétiques, modulation d'amplitude) | `modulation` | physique E5 | PC, SM | à faire | | |
-| 2 | `pc/lois-de-newton` | `lois-de-newton` | physique M1 | PC, SM, SVT | à faire : **plan déjà écrit et critiqué** (`docs/refonte/specs/lois-de-newton.md`), ne le refais pas ; il demande une scène nouvelle (`mobile`), à confirmer par le propriétaire avant d'écrire | | |
+| 2 | `pc/lois-de-newton` | `lois-de-newton` | physique M1 | PC, SM, SVT | prise par Claude le 2026-12-08 (branche `lecon/lois-de-newton`, payée par le crédit de l'API ; scène `mobile` confirmée par le propriétaire) : ne la commence pas | | |
 | 3 | `pc/evolution-spontanee` | `evolution-spontanee` | chimie C7 | PC, SM, SVT | prise par Claude le 2026-12-08 (branche `lecon/evolution-spontanee`, payée par le crédit de l'API) : ne la commence pas | | |
 | 4 | `maths/nombres-complexes-2` (forme trigonométrique, transformations) | `complexes-2` | maths B2 | PC, SVT, SM | faite par Claude (entrée dans la branche de travail le 2026-12-08) | | |
 | 5 | `maths/equations-differentielles` | `equations-differentielles` | maths A8 | SM, puis PC et SVT | à faire | | |

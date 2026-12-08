@@ -307,7 +307,10 @@ critique.
   processus) ; évolution spontanée 8,58 $ pour la reprise, plus le premier passage, coupé sans total (estimé de
   15 à 25 $) ; essais et solveur du jour, environ 2,50 $. Selon la console (le propriétaire, le 8 décembre au
   soir) : **81,25 $ ont été pris sur le crédit qui expire le 9 décembre** ; il en
-  restait environ 19 $ à employer le jour même. Le crédit du 6 janvier est intact.
+  restait environ 19 $ à employer le jour même. Le propriétaire a ensuite ouvert le crédit du 6 janvier pour une leçon de plus : **lois de Newton**,
+  lancée à 17 h 17 UTC dans une séance fille (branche `lecon/lois-de-newton`, rapport 39, plafond 55 $), et une
+  passe de finitions sur évolution spontanée et cinétique, lancée à 17 h 12 UTC ici (branche locale
+  `lecon/finitions`, plafond 13 $).
   **Deux pannes, corrigées** (ADR 0051) : une consigne donnée d'un bloc finissait avec son premier tour (deux
   lancements arrêtés à 0,13 $) ; un conteneur au repos est repris et tue le processus (évolution spontanée
   coupée à deux heures, reprise par une consigne de reprise). La file d'Antigravity donne maintenant à Neon la
@@ -334,8 +337,8 @@ critique.
    on les garde, on n'en produit plus avant de savoir si le format v3 les remplace.
 6. **`correct_feedback`** : 1 629 rétroactions écrites et jamais affichées. Défaut : les afficher
    dans le format v3, sinon arrêter d'en écrire.
-7. **Les lois de Newton demandent une scène d'un type nouveau** (`mobile` : un solide, ses forces, ses vecteurs
+7. **Tranchée le 8 décembre : scène `mobile` confirmée.** ~~**Les lois de Newton demandent une scène d'un type nouveau** (`mobile` : un solide, ses forces, ses vecteurs
    vitesse et accélération ; cinq jeux). Défaut pris par la séance principale : acceptée, parce qu'aucune leçon
    de mécanique n'existe sans elle et que les chapitres suivants la reprendront. À confirmer ou refuser avant
    l'écriture ; même chose pour les longueurs (40 étapes pour Newton, 38 pour les complexes 2, au-dessus des 35
-   du format allégé).
+   du format allégé).~~
