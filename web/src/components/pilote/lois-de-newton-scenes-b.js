@@ -53,8 +53,8 @@ export function jeuPlan(ctx, O, D) {
       /* les forces */
       t.Pa = fleche(g, "ink", 6); t.Pl = lab(g, 0, 0, "*P⃗*", "nw-g s-ink", "middle", 28);
       t.Na = fleche(g, "ink", 6); t.Nl = lab(g, 0, 0, "*R⃗*_{N}", "nw-g s-ink", "middle", 28);
-      t.fa = fleche(g, "ink", 6); t.fl = lab(g, 0, 0, "*f⃗*", "nw-g s-ink", "middle", 28);
-      t.Fa = fleche(g, "ink", 6); t.Fl = lab(g, 0, 0, "*F⃗*", "nw-g s-ink", "middle", 28);
+      t.fa = fleche(g, "ink", 4); t.fl = lab(g, 0, 0, "*f⃗*", "nw-g s-ink", "middle", 28);
+      t.Fa = fleche(g, "ink", 8.5); t.Fl = lab(g, 0, 0, "*F⃗*", "nw-g s-ink", "middle", 28);
       t.Ra = fleche(g, "a", 6.5); t.Rl = lab(g, 0, 0, "*R⃗*", "nw-g s-a", "middle", 30);
       t.par1 = L(g, "k-dim", 3, 0, 0, 0, 0, { "stroke-dasharray": "9 7" }); t.par2 = L(g, "k-dim", 3, 0, 0, 0, 0, { "stroke-dasharray": "9 7" });
       t.cx = fleche(g, "a", 5.5); t.cy = fleche(g, "a", 5.5);
@@ -104,7 +104,7 @@ export function jeuPlan(ctx, O, D) {
       t.fond.setAttribute("d", ptsPath([[PVX, PVY], top, [top[0], PVY]]) + "Z");
       t.surf.setAttribute("x1", PVX); t.surf.setAttribute("y1", PVY); t.surf.setAttribute("x2", top[0].toFixed(1)); t.surf.setAttribute("y2", top[1].toFixed(1));
       // l'angle α
-      const ar = al < 20 ? 64 : 96, arc = []; for (let k = 0; k <= 16; k++) { const th = (al * k) / 16; arc.push([PVX + sm * ar * cosD(th), PVY - ar * sinD(th)]); }
+      const ar = al < 20 ? 64 : 80, arc = []; for (let k = 0; k <= 16; k++) { const th = (al * k) / 16; arc.push([PVX + sm * ar * cosD(th), PVY - ar * sinD(th)]); }
       t.alpha.setAttribute("d", ptsPath(arc)); t.alpha.style.opacity = ou(al / 6);
       setT(t.alphaL, PVX + sm * (ar + 30) * cosD(al / 2), PVY - (ar + 30) * sinD(al / 2) + 9); t.alphaL.style.opacity = ou(al / 6);
       const pt = (fr_) => [PVX + fr_ * LP * u[0], PVY + fr_ * LP * u[1]];
@@ -132,14 +132,16 @@ export function jeuPlan(ctx, O, D) {
       t.Na.set(Gc[0], Gc[1], Gc[0] + nn[0] * RNv * na, Gc[1] + nn[1] * RNv * na); t.Na.g.style.opacity = na;
       setT(t.Nl, Gc[0] + nn[0] * RNv * na + nn[0] * 30 + 18, Gc[1] + nn[1] * RNv * na + nn[1] * 30); t.Nl.style.opacity = na > 0.97 ? 1 : 0;
       const fL = kf * p.fv * fa;
-      const f0 = [Gc[0], Gc[1]];   // f⃗ part de G ; F⃗, quand elle existe, est remontée de 18 px (sinon les deux ne font qu'une double flèche)
-      t.fa.set(f0[0], f0[1], f0[0] + dirf[0] * fL, f0[1] + dirf[1] * fL); t.fa.g.style.opacity = fa > 0 && p.fv > 0 ? fa : 0;
+      const f0 = [Gc[0], Gc[1]];   // toutes les forces partent de G ; f⃗ (fine, tête petite) et F⃗ (épaisse, grosse tête) se distinguent par le trait, pas par le point de départ
+      t.fa.set(f0[0], f0[1], f0[0] + dirf[0] * fL, f0[1] + dirf[1] * fL, 11); t.fa.g.style.opacity = fa > 0 && p.fv > 0 ? fa : 0;
       /* l'étiquette suit le bout de SA flèche, même courte : un peu au-delà de la pointe, sur la droite de la flèche */
       /* flèche courte : elle finit dans le solide, l'étiquette passe alors au-delà de son bord, du côté de f⃗ */
-      const dfl = Math.max(fL, BW / 2) + 26; setT(t.fl, f0[0] + dirf[0] * dfl, f0[1] + dirf[1] * dfl + 8); t.fl.style.opacity = fa > 0.97 && p.fv > 0 ? 1 : 0;
+      if (fL >= BW / 2 + 14) setT(t.fl, f0[0] + dirf[0] * (fL + 26), f0[1] + dirf[1] * (fL + 26) + 8);
+      else setT(t.fl, f0[0] + dirf[0] * (BW / 2 - 14) + nn[0] * (BH / 2 + 28), f0[1] + dirf[1] * (BW / 2 - 14) + nn[1] * (BH / 2 + 28) + 8);   // f⃗ finit dans le solide : son nom passe au-dessus du solide, du côté de f⃗, hors de la ligne des axes
+      t.fl.style.opacity = fa > 0.97 && p.fv > 0 ? 1 : 0;
       const FL = kf * p.Fv * Fa;
-      const FOFF = p.Fv > 0 ? 18 : 0, F0 = [Gc[0] + nn[0] * FOFF, Gc[1] + nn[1] * FOFF];
-      t.Fa.set(F0[0], F0[1], F0[0] + dirF[0] * FL, F0[1] + dirF[1] * FL); t.Fa.g.style.opacity = Fa > 0 && p.Fv > 0 ? Fa : 0;
+      const F0 = [Gc[0], Gc[1]];
+      t.Fa.set(F0[0], F0[1], F0[0] + dirF[0] * FL, F0[1] + dirF[1] * FL, 18); t.Fa.g.style.opacity = Fa > 0 && p.Fv > 0 ? Fa : 0;
       const dFl = Math.max(FL, BW / 2) + 26; setT(t.Fl, F0[0] + dirF[0] * dFl, F0[1] + dirF[1] * dFl + 8); t.Fl.style.opacity = Fa > 0.97 && p.Fv > 0 ? 1 : 0;
       // R⃗ = R⃗_N + f⃗ et son parallélogramme
       const ro = ou(p.R), Rx = nn[0] * RNv + dirf[0] * kf * p.fv, Ry = nn[1] * RNv + dirf[1] * kf * p.fv;
@@ -154,17 +156,19 @@ export function jeuPlan(ctx, O, D) {
       t.cx.set(Gc[0], Gc[1], Gc[0] - u[0] * kx, Gc[1] - u[1] * kx, 14); t.cx.g.style.opacity = co;
       t.cy.set(Gc[0], Gc[1], Gc[0] - nn[0] * ky, Gc[1] - nn[1] * ky, 14); t.cy.g.style.opacity = co;
             /* les noms des composantes ne se posent que sur un angle où ils restent lisibles (au-delà de 50°, les flèches se serrent contre P⃗) */
-      setT(t.cxl, clamp(Gc[0] - u[0] * kx + (sm < 0 ? 10 : -190), 20, 800), Gc[1] - u[1] * kx + 30); t.cxl.style.opacity = co > 0.97 && al > 8 && al < 50 ? 1 : 0;
+      t.cxl.setAttribute("text-anchor", sm < 0 ? "start" : "end");   // m·g·sin α : au bout de sa flèche, au-dessus du plan, au-delà du bord du solide
+      setT(t.cxl, clamp(Gc[0] - u[0] * kx + (sm < 0 ? 46 : -46), sm < 0 ? 20 : 180, sm < 0 ? 823 : 980), Gc[1] - u[1] * kx + 4); t.cxl.style.opacity = co > 0.97 && al > 8 && al < 50 ? 1 : 0;
       t.cyl.setAttribute("text-anchor", sm < 0 ? "end" : "start");
       setT(t.cyl, Gc[0] - nn[0] * ky + (sm < 0 ? -14 : 14), Gc[1] - nn[1] * ky - 12); t.cyl.style.opacity = co > 0.97 && al > 8 && al < 50 ? 1 : 0;
       // le repère, posé à part sur le plan
       /* sur une figure de sujet, le repère part du point marqué du plan (A ou O) ; ailleurs, il est posé un peu au-dessus */
-      const O0 = pt(p.xo), O1 = sj ? O0 : [O0[0] + nn[0] * 34, O0[1] + nn[1] * 34];
-      const AX = sj ? 96 : 72;   // hors sujet, un repère plus court : son nom reste loin des forces dessinées sur le solide
+      const O0 = pt(p.xo), surG = !sj && Math.abs(p.x - p.xo) < 0.02;   // le solide part de O : l'origine du repère est son centre G
+      const O1 = sj ? O0 : surG ? Gc : [O0[0] + nn[0] * 34, O0[1] + nn[1] * 34];
+      const AX = sj === "22r" ? 64 : sj ? 96 : surG ? 130 : 72;   // sujet 2022 : l'axe finit avant le solide ; solide en O : l'axe dépasse le solide   // hors sujet, un repère plus court : son nom reste loin des forces dessinées sur le solide
       t.ri.set(O1[0], O1[1], O1[0] + ox[0] * AX, O1[1] + ox[1] * AX, 14);
       t.rj.set(O1[0], O1[1], O1[0] + nn[0] * AX, O1[1] + nn[1] * AX, 14);
-      const ilp = sj ? -28 : 10;   // sur une figure de sujet, l'axe est sur le plan : son nom passe sous le plan, loin du solide et de ses forces
-      setT(t.ril, O1[0] + ox[0] * AX + ox[0] * 18 + nn[0] * ilp, O1[1] + ox[1] * AX + ox[1] * 18 + nn[1] * ilp + 8);
+      const ilp = sj === "22r" ? 26 : sj ? -28 : 10;   // sur une figure de sujet, l'axe est sur le plan : son nom passe sous le plan, loin du solide et de ses forces
+      setT(t.ril, O1[0] + ox[0] * AX + ox[0] * (sj === "22r" ? 10 : 18) + nn[0] * ilp, O1[1] + ox[1] * AX + ox[1] * (sj === "22r" ? 10 : 18) + nn[1] * ilp + 8);
       setT(t.rjl, O1[0] + nn[0] * (AX + 22) - sm * 16, O1[1] + nn[1] * (AX + 22) + 8);
       setC(t.rO, O1[0], O1[1]); setT(t.rOl, O1[0] - ox[0] * 22 - nn[0] * 16, O1[1] - ox[1] * 22 - nn[1] * 16 + 9);
       const un = sj === "24r";

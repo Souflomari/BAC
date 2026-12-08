@@ -114,7 +114,7 @@ function jeuTable(ctx, O, D) {
       // la force : une flèche sans nombre, dans le sens de a⃗
       const an = Math.hypot(p.ax, p.ay) || 1, ux = p.ax / an, uy = p.ay / an;
       t.F.set(pc[0] + ux * 16, pc[1] + uy * 16, pc[0] + ux * 66, pc[1] + uy * 66);
-      t.F.g.style.opacity = p.F * (an > 0 && (p.ax || p.ay) ? 1 : 0);
+      t.F.g.style.opacity = p.F * (an > 0 && (p.ax || p.ay) ? 1 : 0) * (1 - ou(n - 0.5));   // la force s'efface quand le palet part : elle ne couvre pas les points tracés
       setT(t.Fl, pc[0] + ux * (Math.abs(uy) > 0.5 ? 0 : 42) - (Math.abs(uy) > 0.5 ? 22 : 0) - (Math.abs(uy) > 0.5 ? 0 : 0), pc[1] + uy * 94 + (Math.abs(uy) > 0.5 ? 10 : 50));
       t.Fl.style.opacity = t.F.g.style.opacity;
 
@@ -151,9 +151,10 @@ function jeuTable(ctx, O, D) {
 
       // a⃗ : au point Mᵢ, à l'échelle
       const ka = PX / ECHELLE_A, [ax0, ay0] = P(p.ai), la = ou(p.ac);
-      t.aa.set(ax0, ay0, ax0 + p.ax * ka * la, ay0 + p.ay * ka * la, 15);
+      const dya = rect ? -50 : 0;   // sur la ligne des points, a⃗ se décale au-dessus : elle ne se superpose pas à v⃗₁
+      t.aa.set(ax0, ay0 + dya, ax0 + p.ax * ka * la, ay0 + dya + p.ay * ka * la, 15);
       t.aa.g.style.opacity = la;
-      if (rect) setT(t.al, ax0 + (p.ax * ka * la) / 2, ay0 - 52);   // force sur la ligne des points : le nom passe au-dessus des Mᵢ, pas sur eux
+      if (rect) setT(t.al, ax0 + (p.ax * ka * la) / 2, ay0 + dya - 22);   // au-dessus de sa flèche, qui court entre les noms Mᵢ et les noms v⃗ᵢ   // force sur la ligne des points : le nom passe au-dessus des Mᵢ, pas sur eux
       else setT(t.al, ax0 + p.ax * ka * la + (Math.abs(p.ax) > 0.01 ? Math.sign(p.ax) * 26 : 0), ay0 + p.ay * ka * la + (Math.abs(p.ay) > 0.01 ? Math.sign(p.ay) * 30 : -2));
       t.al.style.opacity = la > 0.97 ? 1 : 0;
 
@@ -271,7 +272,8 @@ function jeuPiste(ctx, O, D) {
       t.a.set(q.x, q.y, q.x + accx * ao, q.y + accy * ao, 15);
       t.a.g.style.opacity = ao;
       const la_ = Math.hypot(accx, accy) || 1;   // a⃗ : au-delà de SA pointe, dans sa direction
-      setT(t.al, q.x + accx * ao + (accx / la_) * 30 + ux * 24, q.y + accy * ao + (accy / la_) * 30 + uy * 24 + 6);
+      const dxa = la_ < 110 ? -34 : 24;   // a⃗ finit près de la pointe de n⃗ : son nom passe de l'autre côté de la flèche
+      setT(t.al, q.x + accx * ao + (accx / la_) * 30 + ux * dxa, q.y + accy * ao + (accy / la_) * 30 + uy * dxa + 6);
       t.al.style.opacity = ao > 0.97 ? 1 : 0;
       const co = ou(p.comp) * ao;
       t.aN.set(q.x, q.y, q.x + vers[0] * aNv * SC * ao, q.y + vers[1] * aNv * SC * ao, 13); t.aN.g.style.opacity = co;
@@ -384,10 +386,10 @@ function jeuPaire(ctx, O, D) {
       L(t.v, "k-dim", 3, 290, 470, 290, SOL); L(t.v, "k-dim", 3, 710, 470, 710, SOL);
       E("rect", { x: 380, y: 290, width: 240, height: 110, rx: 6, class: "cell k-ink", "stroke-width": 3.5 }, t.v);
       lab(t.v, 436, 350, "livre", "nw-g s-ink", "middle", 30);
-      E("circle", { cx: 493, cy: 345, r: 6, class: "s-ink" }, t.v); E("circle", { cx: 507, cy: 400, r: 6, class: "s-ink" }, t.v);   // G et le point de contact
-      t.P = fleche(t.v, "ink", 7); t.Pl = lab(t.v, 0, 0, "*P⃗*", "nw-g s-ink", "middle", 30);
-      t.R = fleche(t.v, "ink", 7); t.Rl = lab(t.v, 0, 0, "*R⃗*", "nw-g s-ink", "middle", 30);
-      t.Fv = fleche(t.v, "ink", 7); t.Fvl = lab(t.v, 0, 0, "*F⃗*_{livre→table}", "nw-l s-ink", "start", 26);
+      E("circle", { cx: 490, cy: 345, r: 6, class: "s-ink" }, t.v); E("circle", { cx: 496, cy: 400, r: 6, class: "s-ink" }, t.v);   // G et le point de contact
+      t.P = fleche(t.v, "ink", 4); t.Pl = lab(t.v, 0, 0, "*P⃗*", "nw-g s-ink", "middle", 30);
+      t.R = fleche(t.v, "ink", 4); t.Rl = lab(t.v, 0, 0, "*R⃗*", "nw-g s-ink", "middle", 30);
+      t.Fv = fleche(t.v, "ink", 4); t.Fvl = lab(t.v, 0, 0, "*F⃗*_{livre→table}", "nw-l s-ink", "start", 26);
     },
     render(s) {
       const p = s.p, t = s.pa;
@@ -401,9 +403,10 @@ function jeuPaire(ctx, O, D) {
       t.sol.set(700, SOL - 4, 700 + 130, SOL - 4, 18); setT(t.soll, 770, SOL + 36);
       t.sol.g.style.opacity = ou(p.sol); t.soll.style.opacity = ou(p.sol) > 0.97 ? 1 : 0;
       // le livre : P⃗ part de G, R⃗ du contact
-      t.P.set(493, 345, 493, 345 + 120, 18); setT(t.Pl, 525, 492); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
-      t.R.set(507, 400, 507, 400 - 120, 18); setT(t.Rl, 540, 292); t.R.g.style.opacity = 1;
-      t.Fv.set(580, 400, 580, 400 + 120, 18); setT(t.Fvl, 596, 548);
+      /* R⃗ et F⃗_livre→table : même point (le contact), même droite d'action ; P⃗ part de G, à 6 px de cette droite (un écart plus grand ferait un couple) */
+      t.P.set(490, 345, 490, 345 + 120, 18); setT(t.Pl, 458, 492); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
+      t.R.set(496, 400, 496, 400 - 120, 18); setT(t.Rl, 530, 292); t.R.g.style.opacity = 1;
+      t.Fv.set(496, 400, 496, 400 + 120, 18); setT(t.Fvl, 514, 548);
       t.Fv.g.style.opacity = ou(p.fab); t.Fvl.style.opacity = ou(p.fab) > 0.97 ? 1 : 0;
     },
   };

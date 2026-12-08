@@ -84,7 +84,8 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       const p = this.p, j = p.jeu;
       show(this.B1, 0); show(this.B2, 0); show(this.C, j === "xt2" ? 1 : 0); show(this.D, j === "bac24" ? 1 : 0); show(this.Ee, j === "bac22" ? 1 : 0);
       const banc = j === "banc";
-      const a = p.Fv / p.mv, vm = Math.max(a, p.ga) * T_BANC, gr = vm > 2.8 + 1e-9 ? this.gB2 : this.gB1;
+      const mq = Math.max(0.25, Math.round(p.mv * 4) / 4);   // la masse ne prend que des valeurs vraies (multiples de 0,25 kg) : la pente et la masse affichées vont toujours ensemble
+      const a = p.Fv / mq, vm = Math.max(a, p.ga) * T_BANC, gr = vm > 2.8 + 1e-9 ? this.gB2 : this.gB1;
       show(this.B1, banc && gr === this.gB1 ? 1 : 0); show(this.B2, banc && gr === this.gB2 ? 1 : 0);
       this.lB.style.opacity = banc ? 1 : 0; this.gh.style.opacity = banc && p.ga > 0.001 ? 1 : 0;
       if (banc) {
@@ -93,8 +94,9 @@ export function scenesC(ctx, O, QUIZ, FIN) {
         this.lpl.setAttribute("x", (gr.X(T_BANC) - 6).toFixed(1)); this.lpl.setAttribute("y", (gr.Y(a * T_BANC) - 22).toFixed(1));
         setFx(this.lpl, p.lp ? `pente : ${fr(a, a < 1 ? 2 : 1)} ${U.a}` : "");
         this.ghl.setAttribute("x", (gr.X(T_BANC) - 6).toFixed(1)); this.ghl.setAttribute("y", (gr.Y(p.ga * T_BANC) - 22).toFixed(1));
-        setFx(this.ghl, p.ga > 0.001 && p.lp ? `avant : ${fr(p.ga, p.ga < 1 ? 2 : 1)} ${U.a}` : "");
-        this.lpl.style.opacity = p.lp ? 1 : 0; this.ghl.style.opacity = p.ga > 0.001 && p.lp ? 1 : 0;
+        const separe = Math.abs(a - p.ga) > 0.04 * Math.max(a, p.ga);   // « avant » ne s'écrit qu'une fois les deux courbes séparées
+        setFx(this.ghl, p.ga > 0.001 && p.lp && separe ? `avant : ${fr(p.ga, p.ga < 1 ? 2 : 1)} ${U.a}` : "");
+        this.lpl.style.opacity = p.lp ? 1 : 0; this.ghl.style.opacity = p.ga > 0.001 && p.lp && separe ? 1 : 0;
       } else { this.lpl.style.opacity = 0; this.ghl.style.opacity = 0; }
       const tr = clamp(p.line, 0, 1);
       this.lC.style.strokeDashoffset = 1000 * (1 - tr); this.lE.style.strokeDashoffset = 1000 * (1 - tr);
@@ -102,8 +104,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       show(this.pC, p.pt); show(this.pD, p.pt); show(this.pE, p.pt); show(this.tC, p.tri); show(this.tD, p.tri);
       setFx(this.lect, p.lect || ""); this.lect.style.opacity = p.lect ? 1 : 0;
       /* la masse affichée ne passe jamais par une valeur intermédiaire : on la double, on ne la fait pas varier */
-      if (this.mAff == null || Math.abs(p.mv * 4 - Math.round(p.mv * 4)) < 0.02) this.mAff = p.mv;
-      this.ti.set(p.tit, String(p.sub).replace("{m}", fr(this.mAff, 2)));
+      this.ti.set(p.tit, String(p.sub).replace("{m}", fr(mq, 2)));
     },
   });
 

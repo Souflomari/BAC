@@ -433,7 +433,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 8. Le plan incliné (7 étapes) ===== */
-    { cle: "composante", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.4, m: PLAN.m, P: 1, rep: 1, sens: "desc", xo: 0.93, tit: "Le poids sur un plan incliné", sub: "α = {al}°" }), sujet: "P_x = m·g·sin α",
+    { cle: "composante", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, P: 1, rep: 1, sens: "desc", xo: 0.98, tit: "Le poids sur un plan incliné", sub: "α = {al}°" }), sujet: "P_x = m·g·sin α",
       text: ["Un solide est posé sur un plan incliné d’un angle α. Seul le poids *P⃗* est dessiné.", "On cherche sa coordonnée le long du plan, sur l’axe Ox."],
       pari: {
         label: "La coordonnée de *P⃗* sur Ox vaut…",
@@ -445,7 +445,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`P_x=m\,g\sin\alpha`, "P_x = m·g·sin α"], [tx`P_y=-m\,g\cos\alpha`, "P_y = −m·g·cos α"]] },
       } },
-    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.3, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
+    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.45, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
       text: ["Le solide descend, freiné par un frottement constant.", "Écris la deuxième loi, puis projette-la sur Ox."],
       deriv: [
         { tex: tx`\text{système : le solide}`, alt: "système : le solide", r: "on pose le système" },
@@ -487,8 +487,8 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`R=\sqrt{R_N^2+f^2}`, "R = √(R_N² + f²)"]], html: `<p>*R* = ${rpS} N : on additionne des vecteurs, pas des nombres.</p>` },
       } },
-    { cle: "horaire-x", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.38, rep: 1, sens: "desc", xo: 0.9, tit: "Où et quand", sub: `*a*_{x} = ${apS} ${sv(ua)}` }), sujet: "x(t) depuis le repos",
-      text: ["Le solide part du repos en O, à *t* = 0 (ici dessiné plus bas sur le plan).", "*x* est la fonction dont la dérivée vaut *v*_{G}, et *x*(0) = 0."],
+    { cle: "horaire-x", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.72, rep: 1, sens: "desc", xo: 0.72, tit: "Où et quand", sub: `*a*_{x} = ${apS} ${sv(ua)}` }), sujet: "x(t) depuis le repos",
+      text: ["Le solide part du repos en O, à *t* = 0.", "*x* est la fonction dont la dérivée vaut *v*_{G}, et *x*(0) = 0."],
       deriv: [
         { tex: tx`v_G(t)=b\,t+c\ ;\ b=a_x=${TN(A_PLAN, 1)}\ \mathrm{m\cdot s^{-2}}\ ;\ c=v_0=0`, alt: `v_G(t) = b·t + c, avec b = a_x = ${apS} ${ua} et c = v₀ = 0`, r: "la fonction dont la dérivée vaut l’accélération ; c’est la forme que demande le sujet 2017 N, question 1.2" },
       ],
