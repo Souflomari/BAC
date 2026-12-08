@@ -292,8 +292,25 @@ critique.
   ces leçons ont été posées au solveur sans capture ; les deux leçons de la nuit n'ont été lues par aucun humain.
   **L'usage** : la limite hebdomadaire est restée en alerte toute la nuit (remise à zéro le 12 décembre à
   20 h UTC) ; deux agents correcteurs seulement ont été lancés par la séance principale.
-- **Reste, dans l'ordre** : premier lancement de
-  Neon sur les lignes 3 et 9 de la file (évolution spontanée, cinétique), depuis le dossier du dépôt ; les lois
+  (8) **8 décembre, le crédit de l'API qui expire le 9 : deux leçons lancées dessus**
+  ([ADR 0051](decisions/0051-une-lecon-payee-par-le-credit-de-l-api.md), décidé par le propriétaire). Le
+  lanceur `scripts/lecon-par-credit-api.sh` fait tourner la chaîne `lecon` par le SDK d'agents, la clé passée au
+  seul processus, en mode de permission « auto », sous un plafond de 40 $ par leçon. **Évolution spontanée**
+  tourne depuis 9 h 55 UTC dans le conteneur de la séance principale (copie `/home/user/lecons/evolution-spontanee`,
+  branche locale `lecon/evolution-spontanee`, rapport 37) ; **cinétique** depuis 9 h 58 UTC dans une séance
+  fille (branche `lecon/cinetique`, rapport 38, PR brouillon à la fin). Arrêt au plus tard vers 20 h 55 UTC.
+  À 10 h 16 UTC les deux tournaient, la première payée par la clé (`apiKeySource : ANTHROPIC_API_KEY`).
+  Un premier lancement, à 9 h 33 UTC dans deux séances filles, s'était arrêté à 0,13 $ sans leçon : une
+  consigne donnée d'un bloc finit avec son premier tour, qui ne fait que lancer le workflow ; le lanceur garde
+  maintenant la séance ouverte jusqu'à la marque de fin. Dépense du jour avant ces deux leçons : environ 1,50 $
+  d'essais. **Non vérifié** : quel solde paie (la page du programme dit que ces crédits ne couvrent pas Claude
+  Code ; le lanceur passe par le SDK d'agents, que la page dit couvert ; seule la console du propriétaire le
+  montre) ; le plafond ne se vérifie qu'entre deux tours du processus. La file d'Antigravity donne maintenant à
+  Neon la dérivation puis les équations différentielles.
+- **Reste, dans l'ordre** : reprendre les deux leçons du crédit de l'API quand elles rendent (relire le diff,
+  contrôles, écrans à 390 px, fusion en un commit ; la première est une branche locale de ce conteneur, à
+  fusionner avant qu'il ne soit repris) ; premier lancement de
+  Neon sur les lignes 7 et 5 de la file (dérivation, équations différentielles), depuis le dossier du dépôt ; les lois
   de Newton après la décision 7 ; corriger `pilotes-captures` pour les trois leçons et reposer leurs questions
   d'étape au solveur ; lecture citée des PDF officiels par l'API sur le crédit de janvier ; plans de `tvi`, de
   `complexes-3`, de la dérivation et des ondes ; conception de la collecte anonyme et séance supervisée de
