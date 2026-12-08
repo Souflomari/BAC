@@ -54,6 +54,13 @@ export const EXERCICES = [
         q = h.int(1, 2);
       const N = a ** p * b ** q;
       const v = p * LN[a] + q * LN[b];
+      // les valeurs de l’énoncé sont arrondies à 3 décimales : le calcul avec elles peut tomber sur l’autre centième
+      const vDonnees = p * Number(LN[a].toFixed(3)) + q * Number(LN[b].toFixed(3));
+      const centiemeDonnees = Math.round(vDonnees * 100 + 1e-9) / 100;
+      const arrondiDonnees =
+        Math.abs(centiemeDonnees - Math.round(v * 100) / 100) > 1e-9
+          ? ` Avec les valeurs arrondies de l’énoncé on trouve $${frTex(vDonnees, 3)}$ : $${frTex(centiemeDonnees, 2)}$ est donc accepté aussi.`
+          : "";
       const lnb = q === 1 ? `\\ln ${b}` : `(\\ln ${b})^{${q}}`;
       const opts = h.melange([
         { t: `$${p}\\ln ${a} + ${coef(q)}\\ln ${b}$`, ok: true },
@@ -92,7 +99,7 @@ export const EXERCICES = [
           { tex: `${N} = ${puiss(a, p)} \\times ${puiss(b, q)}`, r: "On décompose en facteurs premiers." },
           { tex: `\\ln ${N} = \\ln ${puiss(a, p)} + \\ln ${puiss(b, q)}`, r: "Le logarithme d’un produit est la somme des logarithmes." },
           { tex: `\\ln ${N} = ${p}\\ln ${a} + ${coef(q)}\\ln ${b}`, r: "L’exposant descend : $\\ln(a^n) = n\\ln a$." },
-          { tex: `\\ln ${N} \\approx ${frTex(v, 2)}`, r: "On remplace par les valeurs données." },
+          { tex: `\\ln ${N} \\approx ${frTex(v, 2)}`, r: `On remplace par les valeurs données.${arrondiDonnees}` },
         ],
       };
     },
@@ -759,7 +766,7 @@ export const EXERCICES = [
           { type: "qcm", q: "Pour tout $x > 0$ :", options: qDer },
           {
             type: "nombre",
-            q: "En quelle valeur de $x$ la fonction $f$ atteint-elle son minimum ?",
+            q: "En quelle valeur de $x$ la fonction $f$ atteint-elle son minimum ? (une fraction, ou un décimal à $0{,}01$ près)",
             reponse: xm0,
             tol: { abs: 0.005 },
             indice: `$f'(x)$ a le signe de $${ax} - 1$ : cherche où cette expression s’annule et change de signe.`,
