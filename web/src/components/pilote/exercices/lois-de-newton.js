@@ -236,7 +236,7 @@ export const EXERCICES = [
         };
       });
       Q.push(() => ({
-        q: qcm(h, "Un passager est assis dans un train qui roule à vitesse constante. Par rapport au sol, il…", "se déplace à la vitesse du train, car la vitesse dépend du référentiel",
+        q: qcm(h, "Un passager est assis dans un train qui roule à vitesse constante. Par rapport au sol, il…", "se déplace avec le train, car il y est assis",
           [{ t: "est immobile, car il ne bouge pas dans le train", fb: "Le mouvement dépend du référentiel : immobile dans le train, il se déplace par rapport au sol.", erreur: "mouvement absolu" },
             { t: "a une vitesse nulle, car aucune force n’agit sur lui", fb: "Une absence de force ne rend pas immobile : elle conserve la vitesse. Il garde celle du train.", erreur: "le mouvement a besoin d’une force" }], "le choix du référentiel"),
         c: { t: "Passager : immobile par rapport au train, il se déplace à la vitesse du train par rapport au sol. Le mouvement dépend du référentiel." },

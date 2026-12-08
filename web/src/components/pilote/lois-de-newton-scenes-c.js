@@ -101,7 +101,9 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       this.lD.style.opacity = tr;
       show(this.pC, p.pt); show(this.pD, p.pt); show(this.pE, p.pt); show(this.tC, p.tri); show(this.tD, p.tri);
       setFx(this.lect, p.lect || ""); this.lect.style.opacity = p.lect ? 1 : 0;
-      this.ti.set(p.tit, String(p.sub).replace("{m}", fr(p.mv, 2)));
+      /* la masse affichée ne passe jamais par une valeur intermédiaire : on la double, on ne la fait pas varier */
+      if (this.mAff == null || Math.abs(p.mv * 4 - Math.round(p.mv * 4)) < 0.02) this.mAff = p.mv;
+      this.ti.set(p.tit, String(p.sub).replace("{m}", fr(this.mAff, 2)));
     },
   });
 

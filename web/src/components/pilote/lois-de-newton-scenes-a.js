@@ -120,7 +120,7 @@ function jeuTable(ctx, O, D) {
 
       // les vecteurs vitesse
       const ks = PX / ECHELLE_V;
-      const [p0x, p0y] = P(0), vo = ou(p.v0a);
+      const [p0x, p0y] = P(0), vo = ou(p.v0a) * (1 - ou(n - 1));   // v⃗₀ s'efface quand les points sont tracés : v⃗₁, v⃗₃… prennent le relais
       t.v0.set(p0x, p0y, p0x + p.v0x * ks * vo, p0y + p.v0y * ks * vo); t.v0.g.style.opacity = vo;
       setT(t.v0l, p0x + p.v0x * ks * vo + 8, p0y + p.v0y * ks * vo - 12); t.v0l.style.opacity = vo > 0.97 ? 1 : 0;
       const rect = Math.abs(p.v0y) + Math.abs(p.ay) < 0.01;                  // mouvement rectiligne : les constructions se décalent
@@ -129,7 +129,7 @@ function jeuTable(ctx, O, D) {
         const est = vsl.includes(i) && i >= 1, o = ou(p.vv) * ou(n - i);
         const [x, y] = P(i), v = est ? vCentree(m, i) : [0, 0];
         if (est && o > 0.01) { t.va[i].set(x, y, x + v[0] * ks * ou(p.vv), y + v[1] * ks * ou(p.vv)); t.va[i].g.style.opacity = o; } else t.va[i].g.style.opacity = 0;
-        setT(t.vl[i], x + v[0] * ks * ou(p.vv) + 8, y + v[1] * ks * ou(p.vv) - (rect ? 74 : 10));
+        setT(t.vl[i], x + v[0] * ks * ou(p.vv) + 8, y + v[1] * ks * ou(p.vv) - (rect ? 74 : 52));
         t.vl[i].style.opacity = est && ou(p.vv) > 0.97 && ou(n - i) > 0.97 ? 1 : 0;
         const dd = dsl.includes(i) && i >= 1, od = ou(p.dv) * ou(n - i - 1);
         if (dd && od > 0.01) {
@@ -146,14 +146,15 @@ function jeuTable(ctx, O, D) {
       if (dK.length && p.dv > 0.97) {
         const i = dK[dK.length - 1], [x, y] = P(i), vi = vCentree(m, i), vj = vCentree(m, i + 2);
         const mx = x + ((vi[0] + vj[0]) / 2) * ks, my = y + ((vi[1] + vj[1]) / 2) * ks;
-        setT(t.dvl, mx - 10, my + 74 + (rect ? 46 : 0)); t.dvl.style.opacity = 1;
+        setT(t.dvl, mx - 10, my + (rect ? 84 : 74)); t.dvl.style.opacity = 1;
       } else t.dvl.style.opacity = 0;
 
       // a⃗ : au point Mᵢ, à l'échelle
       const ka = PX / ECHELLE_A, [ax0, ay0] = P(p.ai), la = ou(p.ac);
       t.aa.set(ax0, ay0, ax0 + p.ax * ka * la, ay0 + p.ay * ka * la, 15);
       t.aa.g.style.opacity = la;
-      setT(t.al, ax0 + p.ax * ka * la + (Math.abs(p.ax) > 0.01 ? Math.sign(p.ax) * 26 : 0), ay0 + p.ay * ka * la + (Math.abs(p.ay) > 0.01 ? Math.sign(p.ay) * 30 : -2));
+      if (rect) setT(t.al, ax0 + (p.ax * ka * la) / 2, ay0 - 52);   // force sur la ligne des points : le nom passe au-dessus des Mᵢ, pas sur eux
+      else setT(t.al, ax0 + p.ax * ka * la + (Math.abs(p.ax) > 0.01 ? Math.sign(p.ax) * 26 : 0), ay0 + p.ay * ka * la + (Math.abs(p.ay) > 0.01 ? Math.sign(p.ay) * 30 : -2));
       t.al.style.opacity = la > 0.97 ? 1 : 0;
 
       // la cote M3M5, sous les points
@@ -270,13 +271,13 @@ function jeuPiste(ctx, O, D) {
       t.a.set(q.x, q.y, q.x + accx * ao, q.y + accy * ao, 15);
       t.a.g.style.opacity = ao;
       const la_ = Math.hypot(accx, accy) || 1;   // a⃗ : au-delà de SA pointe, dans sa direction
-      setT(t.al, q.x + accx * ao + (accx / la_) * 30, q.y + accy * ao + (accy / la_) * 30 + 6);
+      setT(t.al, q.x + accx * ao + (accx / la_) * 30 + ux * 24, q.y + accy * ao + (accy / la_) * 30 + uy * 24 + 6);
       t.al.style.opacity = ao > 0.97 ? 1 : 0;
       const co = ou(p.comp) * ao;
       t.aN.set(q.x, q.y, q.x + vers[0] * aNv * SC * ao, q.y + vers[1] * aNv * SC * ao, 13); t.aN.g.style.opacity = co;
       t.aT.set(q.x, q.y, q.x + ux * aTv * SC * ao, q.y + uy * aTv * SC * ao, 13); t.aT.g.style.opacity = co;
       setT(t.aNl, q.x + vers[0] * aNv * SC * ao + vers[0] * 14 + ux * 34, q.y + vers[1] * aNv * SC * ao + vers[1] * 14 + uy * 34 + 6); t.aNl.style.opacity = co > 0.97 ? 1 : 0;
-      if (aTv < 0) setT(t.aTl, q.x + ux * aTv * SC * ao - 10, q.y + uy * aTv * SC * ao - 8); else setT(t.aTl, q.x + ux * aTv * SC * ao - 10, q.y + uy * aTv * SC * ao + 28); t.aTl.style.opacity = co > 0.97 && Math.abs(aTv) > 0.01 ? 1 : 0;
+      if (aTv < 0) setT(t.aTl, q.x + ux * aTv * SC * ao - 20, q.y + uy * aTv * SC * ao - 40); else setT(t.aTl, q.x + ux * aTv * SC * ao - 10, q.y + uy * aTv * SC * ao + 28); t.aTl.style.opacity = co > 0.97 && Math.abs(aTv) > 0.01 ? 1 : 0;
       // ΣF⃗ : colinéaire à a⃗, de même sens (la masse est positive)
       const so = ou(p.sf);
       t.sf.set(q.x, q.y, q.x + accx * 1.0 * so, q.y + accy * 1.0 * so, 15);
@@ -383,6 +384,7 @@ function jeuPaire(ctx, O, D) {
       L(t.v, "k-dim", 3, 290, 470, 290, SOL); L(t.v, "k-dim", 3, 710, 470, 710, SOL);
       E("rect", { x: 380, y: 290, width: 240, height: 110, rx: 6, class: "cell k-ink", "stroke-width": 3.5 }, t.v);
       lab(t.v, 436, 350, "livre", "nw-g s-ink", "middle", 30);
+      E("circle", { cx: 493, cy: 345, r: 6, class: "s-ink" }, t.v); E("circle", { cx: 507, cy: 400, r: 6, class: "s-ink" }, t.v);   // G et le point de contact
       t.P = fleche(t.v, "ink", 7); t.Pl = lab(t.v, 0, 0, "*P⃗*", "nw-g s-ink", "middle", 30);
       t.R = fleche(t.v, "ink", 7); t.Rl = lab(t.v, 0, 0, "*R⃗*", "nw-g s-ink", "middle", 30);
       t.Fv = fleche(t.v, "ink", 7); t.Fvl = lab(t.v, 0, 0, "*F⃗*_{livre→table}", "nw-l s-ink", "start", 26);
@@ -399,8 +401,8 @@ function jeuPaire(ctx, O, D) {
       t.sol.set(700, SOL - 4, 700 + 130, SOL - 4, 18); setT(t.soll, 770, SOL + 36);
       t.sol.g.style.opacity = ou(p.sol); t.soll.style.opacity = ou(p.sol) > 0.97 ? 1 : 0;
       // le livre : P⃗ part de G, R⃗ du contact
-      t.P.set(500, 345, 500, 345 + 120, 18); setT(t.Pl, 530, 492); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
-      t.R.set(500, 400, 500, 400 - 120, 18); setT(t.Rl, 532, 292); t.R.g.style.opacity = 1;
+      t.P.set(493, 345, 493, 345 + 120, 18); setT(t.Pl, 525, 492); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
+      t.R.set(507, 400, 507, 400 - 120, 18); setT(t.Rl, 540, 292); t.R.g.style.opacity = 1;
       t.Fv.set(580, 400, 580, 400 + 120, 18); setT(t.Fvl, 596, 548);
       t.Fv.g.style.opacity = ou(p.fab); t.Fvl.style.opacity = ou(p.fab) > 0.97 ? 1 : 0;
     },

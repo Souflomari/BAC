@@ -315,7 +315,7 @@ return monterLecon(root, (ctx) => {
       text: ["Le mouvement est accéléré si *a⃗*·*v⃗* > 0, retardé si *a⃗*·*v⃗* < 0."],
       pari: {
         label: "*a⃗*·*v⃗* est…",
-        reveal: [{ p: { acc: 1, comp: 1 }, d: 900 }, { p: { lect: `‖*a⃗*‖ = ${nAS} ${sv(ua)}   *a⃗*·*v⃗* = ${avS} m²·s^{−3}` }, d: 1 }],
+        reveal: [{ p: { acc: 1, comp: 1 }, d: 900 }, { p: { lect: `‖*a⃗*‖ = ${nAS} ${sv(ua)} ; *a⃗*·*v⃗* = ${avS} m²·s^{−3}` }, d: 1 }],
         ...VF([
           ["négatif", true, `Oui : *a⃗*·*v⃗* = *a*_{T} × *v* = ${atS} × ${vVS} = ${avS} m²·s⁻³.`],
           ["positif", false, "Tu as pensé que la plus grande composante, *a*_{N}, décide du signe. Elle est perpendiculaire à *v⃗* : elle ne compte pas dans le produit.", "Que vaut le produit scalaire de deux vecteurs perpendiculaires ?"],
@@ -398,7 +398,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. La méthode (2 étapes) ===== */
-    { cle: "horizontal", beat: 7, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.4, m: CAISSE.m, fv: CAISSE.f, Fv: CAISSE.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.07, nom: "caisse", tit: "Sur un plan horizontal", sub: `*m* = ${mcS} kg · *F* = ${FcS} N · *f* = ${fcS} N` }), sujet: "la projection de la deuxième loi sur Ox",
+    { cle: "horizontal", beat: 7, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.5, m: CAISSE.m, fv: CAISSE.f, Fv: CAISSE.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.07, nom: "caisse", tit: "Sur un plan horizontal", sub: `*m* = ${mcS} kg · *F* = ${FcS} N · *f* = ${fcS} N` }), sujet: "la projection de la deuxième loi sur Ox",
       text: ["Une caisse est tirée sur le sol avec frottement."],
       deriv: [
         { tex: tx`\text{système : la caisse}`, alt: "système : la caisse", r: "on pose le système" },
@@ -433,7 +433,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 8. Le plan incliné (7 étapes) ===== */
-    { cle: "composante", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, P: 1, rep: 1, sens: "desc", xo: 0.93, tit: "Le poids sur un plan incliné", sub: "α = {al}°" }), sujet: "P_x = m·g·sin α",
+    { cle: "composante", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.4, m: PLAN.m, P: 1, rep: 1, sens: "desc", xo: 0.93, tit: "Le poids sur un plan incliné", sub: "α = {al}°" }), sujet: "P_x = m·g·sin α",
       text: ["Un solide est posé sur un plan incliné d’un angle α. Seul le poids *P⃗* est dessiné.", "On cherche sa coordonnée le long du plan, sur l’axe Ox."],
       pari: {
         label: "La coordonnée de *P⃗* sur Ox vaut…",
@@ -445,7 +445,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`P_x=m\,g\sin\alpha`, "P_x = m·g·sin α"], [tx`P_y=-m\,g\cos\alpha`, "P_y = −m·g·cos α"]] },
       } },
-    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.93, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
+    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.3, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
       text: ["Le solide descend, freiné par un frottement constant.", "Écris la deuxième loi, puis projette-la sur Ox."],
       deriv: [
         { tex: tx`\text{système : le solide}`, alt: "système : le solide", r: "on pose le système" },
@@ -487,8 +487,8 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`R=\sqrt{R_N^2+f^2}`, "R = √(R_N² + f²)"]], html: `<p>*R* = ${rpS} N : on additionne des vecteurs, pas des nombres.</p>` },
       } },
-    { cle: "horaire-x", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.45, rep: 1, sens: "desc", xo: 0.9, tit: "Où et quand", sub: `*a*_{x} = ${apS} ${sv(ua)}` }), sujet: "x(t) depuis le repos",
-      text: ["Le solide part du repos en O, à *t* = 0.", "*x* est la fonction dont la dérivée vaut *v*_{G}, et *x*(0) = 0."],
+    { cle: "horaire-x", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.38, rep: 1, sens: "desc", xo: 0.9, tit: "Où et quand", sub: `*a*_{x} = ${apS} ${sv(ua)}` }), sujet: "x(t) depuis le repos",
+      text: ["Le solide part du repos en O, à *t* = 0 (ici dessiné plus bas sur le plan).", "*x* est la fonction dont la dérivée vaut *v*_{G}, et *x*(0) = 0."],
       deriv: [
         { tex: tx`v_G(t)=b\,t+c\ ;\ b=a_x=${TN(A_PLAN, 1)}\ \mathrm{m\cdot s^{-2}}\ ;\ c=v_0=0`, alt: `v_G(t) = b·t + c, avec b = a_x = ${apS} ${ua} et c = v₀ = 0`, r: "la fonction dont la dérivée vaut l’accélération ; c’est la forme que demande le sujet 2017 N, question 1.2" },
       ],
@@ -543,7 +543,7 @@ return monterLecon(root, (ctx) => {
           ["écrire *a*_{x1} = *g*·sin *α* − *f*/*m*", false, "Tu pars du résultat à montrer. Il faut l’établir à partir de la deuxième loi, pas le recopier.", "Le résultat est donné : il faut l’établir, pas s’en servir."],
         ]),
       } },
-    { cle: "bac-ed", beat: 10, scene: "mobile", set: PL({ al: S24.al, sm: 1, x: 0.55, m: S24.m, fv: S24.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, sujet: "24r", nom: "(S)", tit: "Sujet 2024 R, Ex. 5, 1-1", sub: `rédaction · ${b24[0]} pt` }),
+    { cle: "bac-ed", beat: 10, scene: "mobile", set: PL({ al: S24.al, sm: 1, x: 0.45, m: S24.m, fv: S24.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, sujet: "24r", nom: "(S)", tit: "Sujet 2024 R, Ex. 5, 1-1", sub: `rédaction · ${b24[0]} pt` }),
       text: ["La rédaction de 1-1, ligne par ligne."],
       deriv: [
         { tex: tx`\text{système : le solide }(S)`, alt: "système : le solide (S)", r: "on pose le système" },
@@ -573,7 +573,7 @@ return monterLecon(root, (ctx) => {
           html: `<p>Les deux questions suivantes se rédigent avec ce résultat : 1-2-2 (${b24[2]} pt), « Déduire l’intensité *f*. », puis 1-3 (${b24[3]} pt), la vitesse en B. L’expression littérale vient avant le nombre.</p>`,
         },
       } },
-    { cle: "bac2-ed", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.76, m: S22.m, fv: S22.f, Fv: S22.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, partie 1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "R⃗_N est perpendiculaire à l’axe : absent de la projection",
+    { cle: "bac2-ed", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.45, m: S22.m, fv: S22.f, Fv: S22.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, partie 1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "R⃗_N est perpendiculaire à l’axe : absent de la projection",
       text: [`Question 1.1 (${b22[0]} pt) : « Montrer que l’équation différentielle du mouvement s’écrit ainsi : »`],
       tex: [[tx`\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}=`, "d²x/dt² ="], [tx`\dfrac{F-f}{m}-g\sin\alpha`, "(F − f)/m − g·sin α"]],
       deriv: [
@@ -730,11 +730,11 @@ return monterLecon(root, (ctx) => {
     const ligne = `« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${pv.length} faits.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
-    const a = bet("glisse-pari"); if (a != null) bets.push(a ? "tu savais que, sans force, le palet continue" : "tu pensais que le palet finirait par ralentir");
+    const a = bet("glisse-pari"); if (a != null) bets.push(a ? "tu savais que, sans force horizontale, le palet continue" : "tu pensais que le palet finirait par ralentir");
     const b = bet("cote-pari"); if (b != null) bets.push(b ? "tu avais vu que Δv⃗ suit la force" : "le sens de Δv⃗ t’avait surpris");
     const c = bet("virage-pari"); if (c != null) bets.push(c ? "tu avais prévu que a⃗ pointe vers le centre" : "l’accélération dans le virage t’avait surpris");
     const d = bet("masse-pari"); if (d != null) bets.push(d ? "tu savais que la masse double divise l’accélération par deux" : "le rôle de la masse t’avait surpris");
-    const e = bet("cheval"); if (e != null) bets.push(e ? "tu savais que les deux forces réciproques sont égales" : "les forces réciproques t’avaient surpris");
+    const e = bet("cheval"); if (e != null) bets.push(e ? "tu savais que les deux forces réciproques ont la même intensité, des sens opposés" : "les forces réciproques t’avaient surpris");
     const revoir = vko.map((x) => x.sujet).filter(Boolean);
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/lois-de-newton/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>*v⃗* et *a⃗* sur une chronophotographie, *a*_{x} = d²*x*/d*t*², nature du mouvement : exercice 1.</li><li>Le virage, *a*_{N} = *v*²/ρ : exercice 2.</li><li>Sans force, référentiel galiléen, troisième loi, dimensions : exercice 3.</li><li>Plan horizontal, force coupée, distance sans durée : exercice 4.</li><li>Plan incliné, *R*_{N}, *R*, *x*(*t*) : exercice 5.</li><li>Lire une pente, protocole : exercice 6.</li><li>Un sujet complet : exercice 7.</li></ol></div>')}</details>`;
