@@ -307,10 +307,15 @@ critique.
   processus) ; évolution spontanée 8,58 $ pour la reprise, plus le premier passage, coupé sans total (estimé de
   15 à 25 $) ; essais et solveur du jour, environ 2,50 $. Selon la console (le propriétaire, le 8 décembre au
   soir) : **81,25 $ ont été pris sur le crédit qui expire le 9 décembre** ; il en
-  restait environ 19 $ à employer le jour même. Le propriétaire a ensuite ouvert le crédit du 6 janvier pour une leçon de plus : **lois de Newton**,
-  lancée à 17 h 17 UTC dans une séance fille (branche `lecon/lois-de-newton`, rapport 39, plafond 55 $), et une
-  passe de finitions sur évolution spontanée et cinétique, lancée à 17 h 12 UTC ici (branche locale
-  `lecon/finitions`, plafond 13 $).
+  restait environ 19 $ à employer le jour même. Le propriétaire a ensuite ouvert le crédit du 6 janvier pour une leçon de plus. **Finitions** des deux leçons
+  (3,44 $, défauts restants des rapports 37 et 38 corrigés, revues et fusionnées le 8 au soir). **Lois de Newton**
+  (`/pilote/lois-de-newton`, 40 étapes, sept exercices, première leçon de mécanique, scène nouvelle `mobile`,
+  rapport 39, PR 29, 40,12 $), entrée le 9 décembre au matin : contrôles verts sur le build de la branche de
+  travail, les 40 écrans regardés à 390 px et les calculs refaits, solveur indépendant 138 accords sur 138 (0,34 $).
+  Défauts restants au rapport 39 (étiquettes serrées à 390 px : horaire-x, livre, frein, horizontal ; texte de
+  scène à 10,9 px aux étapes 8 et 9) ; le tour 3 n'a pas été relu par un relecteur neuf. Dépense des 8 et
+  9 décembre sur l'API : environ 81 $ du crédit de décembre, puis environ 46 $ (finitions, Newton, solveur) qui
+  ont fini le crédit de décembre et entamé celui de janvier ; la console donne le partage exact.
   **Deux pannes, corrigées** (ADR 0051) : une consigne donnée d'un bloc finissait avec son premier tour (deux
   lancements arrêtés à 0,13 $) ; un conteneur au repos est repris et tue le processus (évolution spontanée
   coupée à deux heures, reprise par une consigne de reprise). La file d'Antigravity donne maintenant à Neon la
@@ -320,7 +325,7 @@ critique.
   de Newton après la décision 7 ; corriger `pilotes-captures` pour les trois leçons et reposer leurs questions
   d'étape au solveur ; lecture citée des PDF officiels par l'API sur le crédit de janvier ; plans de `tvi`, de
   `complexes-3`, de la dérivation et des ondes ; conception de la collecte anonyme et séance supervisée de
-  production. Les PR 3, 4, 20, 23, 24, 25, 26, 27 et 28 sont déjà reprises dans la branche : à fermer par le
+  production. Les PR 3, 4, 20, 23, 24, 25, 26, 27, 28 et 29 sont déjà reprises dans la branche : à fermer par le
   propriétaire.
 
 ## Décisions attendues du propriétaire
