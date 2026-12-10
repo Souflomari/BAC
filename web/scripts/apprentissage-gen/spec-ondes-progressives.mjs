@@ -1,0 +1,82 @@
+import { entete } from "./entete.mjs";
+const C = (...r) => r.flatMap((x) => [`pc-pc 1.1.1.${x}`, `pc-sm 1.1.1.${x}`, `pc-svt 1.1.1.${x}`]);
+const L = (id) => `ondes.${id}`;
+const q = (caps, ...labs) => [caps, ...labs.map((x) => (x === "-" || x === "i" ? x : L(x)))];
+export default {
+  nom: "ONDES_PROGRESSIVES", matiere: "physique", entete: entete("ondes-progressives", 6, false),
+  nouvelles: [],
+  caps: {
+    "C_MILIEU": C(1),
+    "C_NATURE": C(2),
+    "C_CELERITE": [...C(1), ...C(6)],
+    "C_RETARD": C(5),
+    "C_RELATION": C(4),
+    "C_RELATION_DOC": [...C(4), ...C(6)],
+    "C_MONTAGE": C(7),
+    "C_OSCILLO": [...C(5), ...C(6)],
+    "C_DOC": C(6),
+  },
+  q: {
+    "sav-test": q("", "-", "translation-mal-lue", "translation-mal-lue"),
+    "ce-qui-voyage": q("C_MILIEU", "-", "onde-transporte-matiere", "onde-sans-energie"),
+    "son": q("C_NATURE", "-", "son-nature", "son-nature"),
+    "celerite": q("C_CELERITE", "-", "bornes-melees", "retard-relation-fausse"),
+    "deux-vitesses": q("C_MILIEU", "-", "celerite-est-vitesse-point", "cm-non-convertis"),
+    "tau": q("C_RETARD", "-", "retard-relation-fausse", "cm-non-convertis"),
+    "relation": q("C_RELATION", "-", "retard-relation-fausse", "retard-relation-fausse"),
+    "rappel": q("C_RETARD", "-", "celerite-depend-source", "retard-relation-fausse"),
+    "sens": q("C_RELATION_DOC", "-", "photo-film-confondus", "photo-film-confondus"),
+    "montage": q("C_MONTAGE", "-", "deux-trajets-un-seul", "capteurs-quelconques"),
+    "oscillo": q("C_OSCILLO", "-", "oscillogramme-mauvais-reperes", "oscillogramme-mauvais-reperes"),
+    "bac": q("C_DOC", "-", "oscillogramme-mauvais-reperes", "valeur-plus-loin"),
+    "bac2-tau": q("C_DOC", "-", "oscillogramme-mauvais-reperes", "oscillogramme-mauvais-reperes"),
+    "bac2-l": q("C_RETARD", "-", "retard-mauvais-sens", "deux-trajets-un-seul"),
+    "bac2-num": q("C_RETARD", "-", "isolation-fausse", "isolation-fausse"),
+    "q1": q("C_RETARD", "-", "deux-trajets-un-seul", "deux-trajets-un-seul"),
+    "q2": q("C_NATURE", "-", "confusion-transversale-longitudinale", "son-nature"),
+    "q3": q("C_RELATION", "-", "retard-relation-fausse", "retard-relation-fausse"),
+  },
+  g: {
+    "ondes-nature": {
+      "l’onde transporte la matière": L("onde-transporte-matiere"),
+      "l’onde ne transporte pas d’énergie": L("onde-sans-energie"),
+      "une onde mécanique dans le vide": L("onde-sans-milieu"),
+      "transversale et longitudinale mal classées": L("confusion-transversale-longitudinale"),
+      "le son transversal": L("son-nature"),
+      "la célérité dépend de la source": L("celerite-depend-source"),
+      "la célérité est la vitesse d’un point": L("celerite-est-vitesse-point"),
+      "cm non convertis": L("cm-non-convertis"),
+    },
+    "ondes-retard": {
+      "v/d et d·v au lieu de d/v": L("retard-relation-fausse"),
+      "cm, ms, µs non convertis": L("cm-non-convertis"),
+      "bornes mêlées : r₂/(t₂ − t₁)": L("bornes-melees"),
+      "le diamètre pris pour la distance parcourue": L("front-onde-dimension"),
+    },
+    "ondes-relation": {
+      "y_S(t + τ) et y_S(t) − τ": L("retard-relation-fausse"),
+      "τ en puissance de dix fausse": L("cm-non-convertis"),
+      "retard oublié": L("retard-relation-fausse"),
+      "τ lu à la fin du mouvement de M, ou v = τ/L": L("retard-relation-fausse"),
+    },
+    "ondes-photos": {
+      "(j − i + 1)/N : photos comptées au lieu des intervalles": "i",
+      "distance depuis la source au lieu du déplacement": L("bornes-melees"),
+      "photo recopiée du geste": L("photo-film-confondus"),
+      "montée sans longueur, t/v": L("retard-relation-fausse"),
+    },
+    "ondes-oscillo": {
+      "largeur de salve, début et fin, étalonnage pris pour une durée": L("oscillogramme-mauvais-reperes"),
+      "pente prise pour v": L("retard-relation-fausse"),
+      "ms et cm non convertis": L("cm-non-convertis"),
+      "capteurs de part et d’autre de l’émetteur": L("deux-trajets-un-seul"),
+      "capteurs à la même distance de la source": L("capteurs-quelconques"),
+    },
+    "ondes-deux-trajets": {
+      "durées additionnées au lieu d’être soustraites": L("deux-trajets-un-seul"),
+      "isolation fausse": L("isolation-fausse"),
+      "retard pris dans le mauvais sens": L("retard-mauvais-sens"),
+      "un seul trajet, facteur 2 oublié ou inversé": L("deux-trajets-un-seul"),
+    },
+  },
+};
