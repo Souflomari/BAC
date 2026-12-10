@@ -41,7 +41,7 @@ scenesC(ctx,O,COPIES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Des signes contraires',court:'Signes'},{name:'Le théorème',court:'Théorème'},{name:'Combien de solutions ?',court:'Combien'},{name:'L’image d’un intervalle',court:'Image'},{name:'Situer la solution',court:'Situer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'SM : la dichotomie',court:'Dichotomie'},{name:'Bilan',court:'Bilan'}
+  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Des signes contraires',court:'Signes'},{name:'Le théorème',court:'Théorème'},{name:'Combien de solutions ?',court:'Combien'},{name:'L’image d’un intervalle',court:'Image'},{name:'Situer la solution',court:'Situer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'SM : la dichotomie',court:'Coupes'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -58,7 +58,8 @@ const sup=(b,e)=>`${b}<sup>${e}</sup>`;
 const ENONCE=ls=>`<div class="tv-copie tv-sujet">${ls.map(l=>`<p>${l}</p>`).join('')}</div>`;
 const ADMIS=t=>`<div class="tv-admis"><p><b>Admis ici.</b> ${t}</p></div>`;
 const MD=(tex,alt)=>`<div class="formula"><span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span></div>`;
-const iv=(a,b)=>`[${a} ; ${b}]`;
+const nn=x=>typeof x==="number"?(Number.isInteger(x)?ent(x):fr(x,1)):x;
+const iv=(a,b)=>`[${nn(a)} ; ${nn(b)}]`;
 const IV04=iv(ent(T.A.x),ent(T.B.x));
 const fA=ent(T.A.y),fB=ent(T.B.y);
 const ZH=sup('e','2'+I('x'));   // e^{2x}
@@ -67,7 +68,8 @@ const TAB24=['\\begin{array}{c|ccccc} x & -\\infty & & 1 & & +\\infty \\\\ \\hli
 const TABF=['\\begin{array}{c|ccc} x & '+T.TAB.a+' & & '+T.TAB.b+' \\\\ \\hline f(x) & '+T.TAB.ya+' & \\searrow & '+T.TAB.yb+' \\end{array}',`tableau de variations de f : f décroît de ${ent(T.TAB.ya)} à ${ent(T.TAB.yb)}`];
 const ADM21=`Tu verras la fonction exponentielle plus tard. Ici, il suffit de : ${I('x')} ↦ e<sup>${I('x')}</sup> est continue sur ℝ ; e⁰ = 1 ; 0 &lt; e<sup>${I('x')}</sup> &lt; 1 si ${x_} &lt; 0 ; e<sup>2${I('x')}</sup> = (e<sup>${I('x')}</sup>)².`;
 const ENO21=()=>ENONCE([`2. (0,5) Montrer que l’équation ${M('e^{2x}+e^x+4x=0','e^{2x} + e^x + 4x = 0')} admet une solution dans l’intervalle ${M('[-1,0]','[−1, 0]')}`])+ADMIS(ADM21)+`<p class="tv-note">[a ; b] et [a, b] désignent le même intervalle ; le sujet écrit la virgule.</p>`;
-const ENO24=()=>ENONCE([`On considère la fonction numérique ${M('f','f')} définie par ${M('f(x)=x+1-\\ln\\left(e^x-x\\right)','f(x) = x + 1 − ln(e^x − x)')}.`,`b) (0,5) Etudier le signe de la fonction dérivée de ${M('f','f')}, puis déduire le tableau de variations de ${M('f','f')} sur ${M('\\mathbb{R}','ℝ')}`,`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']-1,0[',']−1, 0[')}`])+MD(TAB24[0],TAB24[1])+ADMIS(`ln 1 = 0 ; ln ${I('u')} &gt; 0 si ${I('u')} &gt; 1 (leçon logarithme). ${f_} est continue sur ℝ (somme et composée de fonctions continues, admis). Les questions 1-a, 3-a et 3-b sont supposées traitées ; le tableau de 3-b est calculé par la leçon, il n’est pas cité.`);
+const ENO24=()=>ENONCE([`On considère la fonction numérique ${M('f','f')} définie par ${M('f(x)=x+1-\\ln\\left(e^x-x\\right)','f(x) = x + 1 − ln(e^x − x)')}.`,`b) (0,5) Etudier le signe de la fonction dérivée de ${M('f','f')}, puis déduire le tableau de variations de ${M('f','f')} sur ${M('\\mathbb{R}','ℝ')}`,`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+MD(TAB24[0],TAB24[1])+ADMIS(`ln 1 = 0 ; ln ${I('u')} &gt; 0 si ${I('u')} &gt; 1 (leçon logarithme). ${f_} est continue sur ℝ (somme et composée de fonctions continues, admis). Les questions 1-a, 3-a et 3-b sont supposées traitées ; le tableau de 3-b est calculé par la leçon, il n’est pas cité.`);
+const ENO24c=()=>ENONCE([`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+MD(TAB24[0],TAB24[1]);
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
 {cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'la continuité en un point',
@@ -100,7 +102,7 @@ const STEPS=[
 {cle:'continue-nom',beat:2,scene:'courbe',set:Z('saut',{p1:1,p2:1,c1:1,c2:1,p3:1,p4:1,lab:1}),d:1,seq:[{p:{c1:0,c2:0,p3:0,p4:0,lab:0},d:700},{p:{c3:1},d:1200,w:200},{p:{lect:1},d:400}],sujet:'la continuité sur un intervalle',
   text:[`${f_} est [[continue-intervalle|continue sur un intervalle]] <i>I</i> quand elle est continue en chaque point de <i>I</i>.`,'Sa courbe se trace alors sans lever le crayon.',{t:'Continue sur un intervalle : une courbe d’un seul trait.',fort:true,a:2}]},
 {cle:'boite',beat:2,scene:'courbe',set:Z('boite',{bd:1}),d:1,sujet:'une fonction continue sur un segment',
-  text:['Admis : les polynômes sont continus ; les quotients de polynômes et √ , là où ils sont définis ; les sommes, produits, quotients (dénominateur non nul) et composées de fonctions continues.',{t:`Laquelle de ces trois fonctions est continue sur ${iv(T.BOITE.a,T.BOITE.b)} ?`,fort:true}],
+  text:['Admis : les polynômes sont continus ; les quotients de polynômes et √, là où ils sont définis ; les sommes, produits, quotients (dénominateur non nul) et composées de fonctions continues.',{t:`Laquelle de ces trois fonctions est continue sur ${iv(T.BOITE.a,T.BOITE.b)} ?`,fort:true}],
   pari:{...VF([
     [`<i>u</i>(${x_}) = (${x_} + 1)/(${x_} − ${T.BOITE.polU})`,false,`Tu as regardé la formule sans chercher où le dénominateur s’annule : ${x_} − ${T.BOITE.polU} = 0 en ${T.BOITE.polU}, qui est dans ${iv(T.BOITE.a,T.BOITE.b)}.`,`Où le dénominateur de <i>u</i> s’annule-t-il ? Ce point est-il dans ${iv(T.BOITE.a,T.BOITE.b)} ?`],
     [`<i>v</i>(${x_}) = (${x_} + 1)/(${x_} − ${T.BOITE.polV})`,true,`Oui : le dénominateur de <i>v</i> s’annule en ${T.BOITE.polV}, qui n’est pas dans ${iv(T.BOITE.a,T.BOITE.b)} : <i>v</i> est un quotient de polynômes défini sur tout ${iv(T.BOITE.a,T.BOITE.b)}.`],
@@ -193,7 +195,7 @@ const STEPS=[
 {cle:'auxiliaire',beat:6,scene:'courbe',set:Z('fx',{p1:1,p2:1}),d:1,sujet:'ramener f(x) = x à une fonction qui change de signe',
   text:[`${f_} est continue sur ${iv(T.FX.a,T.FX.b)}, ${f_}(${T.FX.a}) = ${fr(T.FX.fa,1)} et ${f_}(${T.FX.b}) = ${fr(T.FX.fb,1)}.`,`On veut montrer que l’équation ${f_}(${x_}) = ${x_} a une solution dans ${iv(T.FX.a,T.FX.b)}.`,{t:'On applique le théorème…',fort:true}],
   pari:{...VF([
-    [`à φ = ${f_} − ${x_} : φ(${T.FX.a}) = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.phiB,1)}`,true,`Oui : φ(${T.FX.a}) = ${fr(T.FX.fa,1)} − ${T.FX.a} = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.fb,1)} − ${T.FX.b} = ${fr(T.FX.phiB,1)}, de signes contraires.`],
+    [`à φ = ${f_} − ${x_} : φ(${T.FX.a}) = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.phiB,1)}`,true,`Oui : avec φ, φ(${T.FX.a}) = ${fr(T.FX.fa,1)} − ${T.FX.a} = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.fb,1)} − ${T.FX.b} = ${fr(T.FX.phiB,1)}, de signes contraires.`],
     [`à φ = ${f_} − ${x_} : φ(${T.FX.a}) = ${fr(T.FX.fa,1)} et φ(${T.FX.b}) = ${fr(T.FX.fb,1)}`,false,`Tu as recopié les valeurs de ${f_} pour celles de φ. φ(${T.FX.b}) = ${f_}(${T.FX.b}) − ${T.FX.b}, pas ${f_}(${T.FX.b}).`,`φ(${T.FX.b}) = ${f_}(${T.FX.b}) − ${T.FX.b}. Que vaut-il ?`],
     [`à ${f_}, avec ${I('k')} = ${x_} : ${f_}(${T.FX.a}) = ${fr(T.FX.fa,1)} et ${f_}(${T.FX.b}) = ${fr(T.FX.fb,1)}`,false,`Dans le théorème, ${I('k')} est un nombre fixé. Ici ${x_} change : on ramène tout d’un côté, φ(${x_}) = ${f_}(${x_}) − ${x_}.`,`Dans le théorème, ${I('k')} est un nombre fixé. Ici, ${x_} change : ramène tout d’un côté.`]]),
     reveal:[{p:{c1:1},d:1200},{p:{l1:1},d:700},{p:{p3:1},d:600}],
@@ -207,7 +209,8 @@ const STEPS=[
     reveal:[{p:{c1:1},d:1300},{p:{sgn:1},d:700}],
     apres:{tex:[['\\begin{array}{c|ccccc} x & -\\infty & & \\alpha & & +\\infty \\\\ \\hline s(x) & & + & 0 & - & \\end{array}','tableau de signe de s : + avant α, 0 en α, − après']],html:`<i>s</i>(${x_}) &gt; 0 équivaut à ${x_} &lt; α : une inéquation résolue sans connaître α.`}}},
 {cle:'encadrer',beat:6,scene:'courbe',set:Z('g3',{p1:1,p2:1,p3:1,p4:1}),d:1,sujet:'encadrer la solution entre deux décimales',
-  text:[`<i>g</i> est continue et strictement croissante sur ${iv(T.G3.a,T.G3.b)}, <i>g</i>(${T.G3.a}) = ${ent(T.G3.ga)} et <i>g</i>(${T.G3.b}) = ${ent(T.G3.gb)} : <i>g</i>(${x_}) = 0 a une solution unique α dans ]${T.G3.a} ; ${T.G3.b}[.`,`De plus <i>g</i>(${fr(T.G3.lo,1)}) = ${fr(T.G3.glo,3)} et <i>g</i>(${fr(T.G3.hi,1)}) = ${fr(T.G3.ghi,3)}.`,{t:'Donc…',fort:true}],
+  text:[`<i>g</i> est continue et strictement croissante sur ${iv(T.G3.a,T.G3.b)}, <i>g</i>(${T.G3.a}) = ${ent(T.G3.ga)} et <i>g</i>(${T.G3.b}) = ${ent(T.G3.gb)} : <i>g</i>(${x_}) = 0 a une solution unique α dans ]${T.G3.a} ; ${T.G3.b}[.`,'On calcule <i>g</i> en deux points voisins.',{t:'Que peut-on dire de α ?',fort:true}],
+  tex:[[`g(${TN0(T.G3.lo,1)})=${TN0(T.G3.glo,3)},\\quad g(${TN0(T.G3.hi,1)})=${TN0(T.G3.ghi,3)}`,`g(${fr(T.G3.lo,1)}) = ${fr(T.G3.glo,3)}, g(${fr(T.G3.hi,1)}) = ${fr(T.G3.ghi,3)}`]],
   pari:{...VF([
     [`${fr(T.G3.lo,1)} &lt; α &lt; ${fr(T.G3.hi,1)}`,true,`Oui : <i>g</i>(${fr(T.G3.lo,1)}) &lt; 0 &lt; <i>g</i>(${fr(T.G3.hi,1)}), et <i>g</i> est strictement croissante : α est entre ${fr(T.G3.lo,1)} et ${fr(T.G3.hi,1)}.`],
     [`${fr(T.G3.glo,3)} &lt; α &lt; ${fr(T.G3.ghi,3)}`,false,`Tu as encadré α par des valeurs de <i>g</i>. α est une abscisse : on l’encadre par des abscisses.`,`${fr(T.G3.glo,3)} et ${fr(T.G3.ghi,3)} sont des valeurs de <i>g</i>. α est une abscisse : entre quelles abscisses <i>g</i> change-t-elle de signe ?`],
@@ -248,7 +251,7 @@ const STEPS=[
 {cle:'bac-calc',beat:8,scene:'courbe',sujet:'les signes de h aux bornes',
   text:['Voici le début de la copie.'],
   deriv:[{tex:'h(x)=e^{2x}+e^x+4x',alt:'h(x) = e^{2x} + e^x + 4x',r:'On pose h : l’équation s’écrit h(x) = 0.'},
-    {tex:'h\\ \\text{continue sur}\\ [-1,0]',alt:'h est continue sur [−1, 0]',r:'x ↦ e^{2x} (composée de x ↦ 2x et de exp) et x ↦ eˣ sont continues, x ↦ 4x aussi ; une somme de fonctions continues est continue.'}],
+    {tex:'h\\ \\text{continue sur}\\ [-1,0]',alt:'h est continue sur [−1, 0]',r:'x ↦ e<sup>2x</sup> (composée de x ↦ 2x et de exp) et x ↦ e<sup>x</sup> sont continues, x ↦ 4x aussi ; une somme de fonctions continues est continue.'}],
   pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{c1:1},d:1400},{p:{p1:1},d:700}],opts:[
     {t:M('h(-1)=e^{-2}+e^{-1}-4<0','h(−1) = e^{−2} + e^{−1} − 4 < 0'),ok:true,fb:`Oui : e<sup>−2</sup> &lt; 1 et e<sup>−1</sup> &lt; 1, donc <i>h</i>(−1) &lt; 1 + 1 − 4 = −2 &lt; 0.`},
     {t:M('h(-1)=e^{-2}+e^{-1}+4>0','h(−1) = e^{−2} + e^{−1} + 4 > 0'),indice:`4${x_} en ${x_} = −1 vaut combien ?`,fb:`Tu as perdu un signe : 4${x_} en ${x_} = −1 vaut −4, pas +4.`},
@@ -267,7 +270,7 @@ const STEPS=[
 {cle:'bac-2-mono',beat:8,scene:'courbe',sujet:'la monotonie sur l’intervalle, lue sur le tableau',
   text:['Les trois premières lignes sont écrites. Le tableau de 3-b reste sous les yeux.'],
   deriv:[{tex:'f\\ \\text{continue sur}\\ [-1,0]',alt:'f est continue sur [−1, 0]',r:'Donnée.'},{tex:`f(-1)=-\\ln(1+e^{-1})<0`,alt:'f(−1) = −ln(1 + e^{−1}) < 0',r:'Car 1 + e⁻¹ > 1.'},{tex:'f(0)=1-\\ln 1=1>0',alt:'f(0) = 1 − ln 1 = 1 > 0',r:'ln 1 = 0.'}],
-  html:ENO24,
+  html:ENO24c,
   pari:{label:`La ligne de la monotonie${NNB}?`,opts:[
     {t:'f est strictement croissante sur ]−∞, 1] (3-b), donc sur [−1, 0]',ok:true,fb:'Oui : 3-b donne f′ &gt; 0 sur ]−∞, 1[ et f′(1) = 0, donc f strictement croissante sur ]−∞, 1], et [−1, 0] ⊂ ]−∞, 1].'},
     {t:'f est strictement croissante sur ℝ, donc sur [−1, 0]',indice:'Relis le tableau de 3-b : que fait f après 1 ?',fb:'Tu as lu la monotonie sur tout l’ensemble de définition. Après 1, f décroît : elle n’est pas strictement croissante sur ℝ.'},
@@ -276,11 +279,11 @@ const STEPS=[
 {cle:'bac-2-fin',beat:8,scene:'courbe',sujet:'conclure sur l’intervalle demandé',
   text:['Les quatre premières lignes sont écrites. Il reste à conclure.'],
   deriv:[{tex:'f\\ \\text{continue sur}\\ [-1,0]',alt:'f est continue sur [−1, 0]',r:'Donnée.'},{tex:`f(-1)<0`,alt:'f(−1) < 0',r:'Car 1 + e⁻¹ > 1.'},{tex:'f(0)=1>0',alt:'f(0) = 1 > 0',r:'ln 1 = 0.'},{tex:'f\\ \\text{strictement croissante sur}\\ [-1,0]',alt:'f est strictement croissante sur [−1, 0]',r:'3-b : ]−∞, 1] contient [−1, 0].'}],
-  html:ENO24,
+  html:ENO24c,
   pari:{label:`La conclusion${NNB}?`,reveal:[{p:{c1:1},d:1400},{p:{p1:1},d:600}],opts:[
     {t:`f(−1) ≠ 0 et f(0) ≠ 0 : la solution unique α est dans ]−1, 0[`,ok:true,fb:`Oui : f est continue et strictement croissante, f(−1) &lt; 0 &lt; f(0) : une solution unique, qui n’est ni −1 ni 0. Barème : 3-c, 0,75 point (barème imprimé du sujet).`},
-    {t:`f(x) = 0 a une solution unique α dans [−1, 0]`,indice:'La question demande ]−1, 0[. Que disent les lignes 2 et 3 de f(−1) et de f(0) ?',fb:'Ta conclusion vaut pour [−1, 0] ; la question demande ]−1, 0[. Ajoute : f(−1) ≠ 0 et f(0) ≠ 0, donc α n’est pas une borne.'},
-    {t:`la solution unique est α = ${fracTxt((-1+0)/2)}, le milieu de ]−1, 0[`,indice:'Le théorème dit-il où se trouve α dans l’intervalle ?',fb:`Le théorème donne l’existence, pas la place : le milieu n’est pas la solution, f(${fracTxt((-1+0)/2)}) n’est pas nul.`}],
+    {t:`f est continue et strictement croissante : f(x) = 0 a une solution unique α dans [−1, 0]`,indice:'La question demande ]−1, 0[. Que disent les lignes 2 et 3 de f(−1) et de f(0) ?',fb:'Ta conclusion vaut pour [−1, 0] ; la question demande ]−1, 0[. Ajoute : f(−1) ≠ 0 et f(0) ≠ 0, donc α n’est pas une borne.'},
+    {t:`la solution unique est α = ${fracTxt((-1+0)/2)} : c’est le milieu de ]−1, 0[`,indice:'Le théorème dit-il où se trouve α dans l’intervalle ?',fb:`Le théorème donne l’existence, pas la place : le milieu n’est pas la solution, f(${fracTxt((-1+0)/2)}) n’est pas nul.`}],
     apres:{html:'Une solution unique dans ]−1, 0[ : la question 3-c est démontrée.'}}},
 
 /* ===== 9. SM : la dichotomie ===== */
@@ -305,20 +308,20 @@ const STEPS=[
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},sujet:'l’unicité demande la stricte monotonie',
-  text:['Trois copies fautives, pour finir. La première : un théorème appliqué trop loin.',{t:'Quelle est son erreur ?',fort:true}],
+  text:[`Trois copies fautives, pour finir. Une copie : « ${I('f')} est continue sur [${Q1.a} ; ${Q1.b}], ${I('f')}(${Q1.a}) = ${ent(Q1.fa)} et ${I('f')}(${Q1.b}) = ${ent(Q1.fb)}, donc ${I('f')}(${x_}) = 0 a une solution unique dans ]${Q1.a} ; ${Q1.b}[. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     [`l’unicité demande que f soit strictement monotone sur [${Q1.a} ; ${Q1.b}]`,true,`Oui : des signes contraires et la continuité donnent au moins une solution. Pour une seule, il faut la stricte monotonie.`],
     ['aucune : des signes contraires donnent une solution unique',false,'Tu as lu l’existence comme l’unicité. Le théorème donne au moins une solution ; la courbe peut recouper l’axe.','Le théorème dit-il combien de fois la valeur est prise ?'],
     [`il faut aussi f(${Q1.a+1}), pour savoir où est la solution`,false,'Tu as cru qu’une valeur intérieure est nécessaire. Le théorème n’en demande pas : il donne l’existence sans la place.','Le théorème dit-il où est la solution ?']])}},
 {cle:'q2',beat:10,scene:'quiz',set:{qi:1,rv:0},sujet:'écrire la continuité avant d’appliquer le théorème',
-  text:['La deuxième copie.',{t:'Quelle est son erreur ?',fort:true}],
+  text:[`Une copie : « ${I('f')}(${x_}) = ${x_}³ − 3${x_} + 1 ; ${I('f')}(${Q2.a}) = ${ent(Q2.fa)} &gt; 0 et ${I('f')}(${Q2.b}) = ${ent(Q2.fb)} &lt; 0, donc, d’après le théorème des valeurs intermédiaires (TVI), ${I('f')}(${x_}) = 0 a une solution dans ]${Q2.a} ; ${Q2.b}[. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     ['elle ne dit pas que f est continue : le théorème l’exige',true,'Oui : sans la continuité de f sur [0 ; 1], le théorème ne s’applique pas.'],
     ['aucune : des signes contraires aux bornes suffisent',false,'Tu as oublié la continuité. Des signes contraires ne suffisent pas : la fonction qui saute avait les mêmes signes.','Des signes contraires suffisent-ils ? Repense à la fonction qui saute.'],
     ['elle doit donner la solution, pas seulement l’existence',false,'Tu as cherché la solution elle-même. Le théorème prouve qu’elle existe, et c’est ce qu’on demande.','La question demande-t-elle la valeur de la solution, ou son existence ?']]),
     apres:{html:'La conclusion est juste, mais la copie ne dit pas pourquoi le théorème s’applique : « <i>f</i> est continue sur [0 ; 1] (polynôme) ». La fonction qui saute avait les mêmes signes.'}}},
 {cle:'q3',beat:10,scene:'quiz',set:{qi:2,rv:0},sujet:'l’ordre des bornes de l’image',
-  text:['La troisième copie.',{t:'Quelle est son erreur ?',fort:true}],
+  text:[`Une copie : « ${I('f')} est continue et strictement décroissante sur [${Q3.a} ; ${Q3.b}], ${I('f')}(${Q3.a}) = ${ent(Q3.fa)} et ${I('f')}(${Q3.b}) = ${ent(Q3.fb)}, donc ${I('f')}([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fa)} ; ${ent(Q3.fb)}]. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     [`f décroît : f([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fb)} ; ${ent(Q3.fa)}]`,true,`Oui : f décroît de ${ent(Q3.fa)} à ${ent(Q3.fb)} ; l’intervalle s’écrit du plus petit au plus grand.`],
     [`aucune : on écrit f(${Q3.a}), puis f(${Q3.b})`,false,'Tu as recopié les bornes dans l’ordre de 2 et 5. Pour une fonction décroissante, l’ordre s’inverse.','Dans [u ; v], u est le plus petit. Lequel de 7 et 1 l’est ?'],

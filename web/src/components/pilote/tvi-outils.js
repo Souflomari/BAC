@@ -99,6 +99,8 @@ export const CUB = (() => {
 })();
 export const fCub = (x) => CUB.a * (x - CUB.r[0]) * (x - CUB.r[1]) * (x - CUB.r[2]);
 export const MILIEU_CUB = fCub((A.x + B.x) / 2);                   // ≈ −0,27 : le milieu n'est pas une racine
+export const K_TVI = 1;                                            // la valeur k de l'étape qui nomme le théorème, entre f(a) et f(b)
+if (!(K_TVI > A.y && K_TVI < B.y) || Math.abs(MILIEU_CUB) < 0.05) throw new Error("tvi : la cubique de Bolzano");
 /** tab : décroissante de (0 ; 4) à (3 ; −2) */
 export const TAB = { a: 0, b: 3, ya: 4, yb: -2, k: 1 };
 export const fTab = (x) => TAB.ya + (TAB.yb - TAB.ya) * (x / TAB.b) ** 1.3;
@@ -187,14 +189,14 @@ const dichoFen = (n) => {
   return { x0: c - w, x1: c + w, y0: Math.min(ya, yb) - pad, y1: Math.max(ya, yb) + pad };
 };
 export const FEN = {
-  sentier: () => ({ x0: 8, x1: 17, y0: 0, y1: SENT.km }),
-  dif: () => ({ x0: 8, x1: 17, y0: -SENT.km, y1: SENT.km }),
+  sentier: () => ({ x0: 8, x1: 17, y0: 0, y1: SENT.km, tmx: 9.5 }),     // une graduation par heure
+  dif: () => ({ x0: 7.6, x1: 17.4, y0: -1.12 * SENT.km, y1: 1.12 * SENT.km, tmx: 11 }),
   saut: () => ({ x0: -0.5, x1: 4.5, y0: -3, y1: 4 }),
   lisse: () => ({ x0: -0.5, x1: 4.5, y0: -3, y1: 4 }),
   cub: () => ({ x0: -0.5, x1: 4.5, y0: -3, y1: 4 }),
   mono: () => ({ x0: -0.5, x1: 4.5, y0: -3, y1: 4 }),
   tab: () => ({ x0: -0.5, x1: 3.5, y0: -3, y1: 5 }),
-  dec: () => ({ x0: 0, x1: 5, y0: -2, y1: 6 }),
+  dec: () => ({ x0: -1, x1: 5, y0: -2, y1: 6 }),
   parab: () => ({ x0: -4, x1: 3, y0: -1.5, y1: 10 }),
   ouv: () => ({ x0: -0.5, x1: 6, y0: -6, y1: 3 }),
   fx: () => ({ x0: -0.3, x1: 1.3, y0: -1, y1: 1 }),
