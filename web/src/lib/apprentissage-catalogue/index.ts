@@ -28,6 +28,7 @@ import { LIMITES } from "./limites";
 import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
 import { CINETIQUE } from "./cinetique";
 import { LOIS_DE_NEWTON } from "./lois-de-newton";
+import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -51,6 +52,7 @@ export const LECONS: CatalogueLecon[] = [
   EVOLUTION_SPONTANEE,
   CINETIQUE,
   LOIS_DE_NEWTON,
+  EQUATIONS_DIFFERENTIELLES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
