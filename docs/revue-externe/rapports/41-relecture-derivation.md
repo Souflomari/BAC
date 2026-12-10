@@ -89,3 +89,30 @@ Points de la relecture du tour 2, corrigés par-dessus a8f085d.
 - À discuter : signe-monotonie (prime fondu dans le f), bac-2-inflexion (option la plus longue), bac-2 (scène vide) : non touchés (lecteur commun interdit, ou choix de fond).
 
 Non vérifié : le geste réel du curseur h ; les exercices (`pilotes-exercices-captures` échoue ici sur l'attente de `.exos-suivi`, aussi pour une autre leçon : défaut d'environnement non élucidé) ; le thème sombre ; les infobulles ; les captures 390 de fermat et retour-bille ; les bandes de mouvement des étapes changées.
+
+## Vérification, tour 2 (commit 41e30ee)
+
+Relecteur neuf dans le navigateur, étapes changées et voisines, 1280 et 390 px, deux mauvaises réponses par question.
+Captures : `/tmp/lecon-derivation/verification-2/` (non versionnées). **Bloquants : 0. À corriger : 5** (la chaîne
+s'arrête après deux tours ; ils restent ouverts).
+
+### À corriger (reste ou nouveau)
+
+- **reunion** (nouveau) : seul le nouveau leurre écrit *h* en italique (`<i>h</i>`), les deux autres options en romain : la
+  typographie distingue le leurre (derivation-moteur.js l. 306-308). Écrire les trois options de la même façon.
+- **reunion** (nouveau, catalogue) : la rétroaction du nouveau leurre décrit l'erreur `der.reunion-intervalles`, mais
+  `web/scripts/apprentissage-gen/spec-derivation.mjs` l. 33 le marque « - » : le catalogue régénéré lui donne `e: "aucune"`.
+  Le marquer `reunion-intervalles` et régénérer.
+- **composee-puiss** (à moitié) : à 390 px la courbe traverse l'étiquette « (1/3 ; 0) » et « tangente horizontale » finit à
+  8 px du bord (derivation-scenes-a.js l. 123-124).
+- **composee-racine** (reste) : à 390 px la courbe traverse « pente 1/2 » (scenes-a l. 130) ; même défaut à retour-bille sur
+  « tangente en A ». Poser l'étiquette sous la tangente.
+- **composee-racine / composee-puiss** (à moitié) : `insec` (moteur l. 580) ne soude pas « × » : « 2/(2 × » | « 2) = 1/2 »
+  et « 4 × 3 × » | « (3x − 1)³ » se coupent à 1280 et 390. Ajouter `×` et `·` à la règle.
+
+### À discuter
+
+- **reunion** : les deux leurres impliquent h(−1) < h(1), la bonne option est la seule à dire h(−1) > h(1) ; un calcul
+  sur h(x) = −1/x tranche sans le théorème. Envisager un leurre qui ne se départage pas par h(±1).
+- **oblique-pari** : « +2 » bien placé, mais son halo mord les tirets de y = x à 390 px ; lisible.
+- **signe-monotonie, bac-2-inflexion, bac-2** : les trois points « à discuter » du tour 1 ne sont pas touchés.
