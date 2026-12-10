@@ -23,3 +23,5 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="derivation"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
 }
+
+.pilote[data-pilote="derivation"] .nw { white-space: nowrap; }

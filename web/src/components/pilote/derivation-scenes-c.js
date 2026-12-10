@@ -34,7 +34,7 @@ export function scenesC(ctx, O, PIEGES) {
         ["*f*′(*a*) est la pente de la tangente au point d’abscisse *a*.", "Dérivable entraîne continue ; la réciproque est fausse."],
         ["Règles : (*uv*)′ = *u*′*v* + *uv*′ ; (*u*/*v*)′ = (*u*′*v* − *uv*′)/*v*^{2}.", "Composée : (*u* ∘ *v*)′ = *v*′ · (*u*′ ∘ *v*), toujours avec *v*′."],
         ["Le signe de *f*′ donne la monotonie sur chaque intervalle.", "*f*′(*a*) = 0 ne suffit pas : un extremum exige un changement de signe."],
-        ["Un minimum positif prouve *f* > 0 sur tout l’intervalle.", "Graphiquement, *f*(*x*) ≤ *g*(*x*) se lit là où (*C*_{*f*}) est sous (*C*_{*g*})."],
+        ["Un minimum strictement positif prouve *f* > 0 sur tout l’intervalle.", "Graphiquement, *f*(*x*) ≤ *g*(*x*) se lit là où (*C*_{*f*}) est sous (*C*_{*g*})."],
         ["*f*″ > 0 : courbe convexe ; *f*″ < 0 : courbe concave.", "Point d’inflexion : *f*″ change de signe en un point du domaine."],
         ["Branches infinies : lim *f*(*x*)/*x* puis, si fini ≠ 0, lim (*f*(*x*) − *ax*).", "Fini → asymptote oblique ; infini → branche parabolique."],
       ];

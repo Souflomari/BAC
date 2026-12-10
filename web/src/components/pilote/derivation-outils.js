@@ -55,11 +55,16 @@ export const CRANS_H = [1, 0.5, 0.1, 0.01, 0.001];
 export const H_FIN = CRANS_H[CRANS_H.length - 1];                    // 0.001
 export const H_PARI = [0.1, 0.01, 0.001];
 const decH = (h) => (h >= 1 ? 0 : String(h).split(".")[1].length);
-export const lecBille = (h) => `*h* = ${fr(h, decH(h))} : pente = ${fr(TAUX_BILLE(h), Math.max(1, decH(h)))}`;
-export const lecCur = (h) => [
-  `*h* = ${fr(h, decH(h))} s : pente = ${fr(TAUX_BILLE(h), Math.max(1, decH(h)))} m/s`,
-  `écart à ${V_INST} : ${fr(TAUX_BILLE(h) - V_INST, Math.max(1, decH(h)))} m/s`,
-];
+// le cran de CRANS_H le plus proche : la lecture ne montre jamais un h interpolé en route
+const cranH = (h) => CRANS_H.reduce((m, v) => (Math.abs(v - h) < Math.abs(m - h) ? v : m), CRANS_H[0]);
+export const lecBille = (h) => `*h* = ${fr(h, decH(h))} s : pente = ${fr(TAUX_BILLE(h), decH(h))} m/s`;
+export const lecCur = (h0) => {
+  const h = cranH(h0);
+  return [
+    `*h* = ${fr(h, decH(h))} s : pente = ${fr(TAUX_BILLE(h), decH(h))} m/s`,
+    `écart à ${V_INST} : ${fr(TAUX_BILLE(h) - V_INST, decH(h))} m/s`,
+  ];
+};
 
 /* ---------- 2. tangente, non-dérivabilité, règles ---------- */
 export const TANG = { a: 3 };

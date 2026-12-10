@@ -62,6 +62,8 @@ export const EXERCICES = [
       "facteur (x − a) oublié dans l’équation de la tangente",
       "continuité prise pour une preuve de dérivabilité",
       "demi-tangente verticale confondue avec une asymptote",
+      "terme du premier degré oublié en dérivant",
+      "pente infinie confondue avec une pente nulle",
     ],
     gen(h) {
       const mode = h.pick(["tang", "deriv", "point"]);
@@ -86,7 +88,7 @@ export const EXERCICES = [
               reponse: fpa, unite: "", tol: { abs: 0.005 },
               pieges: distincts(fpa, [
                 { v: fa, fb: `Tu as calculé $f(${x0}) = ${fa}$ au lieu de la dérivée $f'(${x0}) = ${fpa}$.`, erreur: "valeur f(a) et nombre dérivé f′(a) confondus" },
-                { v: 2 * a * x0, fb: `Tu as oublié le terme constant $${b}$ dans $f'(x) = ${poly([2 * a, b])}$.`, erreur: "valeur f(a) et nombre dérivé f′(a) confondus" },
+                { v: 2 * a * x0, fb: `Tu as oublié le terme constant $${b}$ dans $f'(x) = ${poly([2 * a, b])}$.`, erreur: "terme du premier degré oublié en dérivant" },
               ]),
             }],
             correction: [
@@ -98,17 +100,16 @@ export const EXERCICES = [
           { t: `$${eqT(fpa, ord)}$`, ok: true },
           { t: `$${eqT(fa, ordSwap)}$`, fb: `Tu as échangé $f(${x0}) = ${fa}$ et $f'(${x0}) = ${fpa}$. La pente de la tangente est $f'(${x0})$.`, erreur: "valeur f(a) et nombre dérivé f′(a) confondus" },
           { t: `$${eqT(fpa, ordNoA)}$`, fb: `Tu as écrit $f'(${x0})x + f(${x0})$ en oubliant le décalage $(x ${x0 < 0 ? `+ ${-x0}` : `- ${x0}`})$.`, erreur: "facteur (x − a) oublié dans l’équation de la tangente" },
-          { t: `$${eqT(fpa, -ord)}$`, fb: `Erreur de signe sur l’ordonnée à l’origine : $f(${x0}) - f'(${x0})\\cdot ${x0} = ${ord}$.`, erreur: "facteur (x − a) oublié dans l’équation de la tangente" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${poly([a, b, c])}$, définie et dérivable sur $\\mathbb{R}$.</p>`,
           questions: [{
             type: "qcm", q: `Déterminer l’équation de la tangente $T$ à la courbe de $f$ au point d’abscisse $${x0}$.`, sujet: "équation de la tangente",
-            options: h.melange(opts.slice(0, 3)),
+            options: h.melange(opts),
           }],
           correction: [
             { tex: `f'(x) = ${poly([2 * a, b])},\\quad f'(${x0}) = ${fpa},\\quad f(${x0}) = ${fa}`, r: "On calcule le nombre dérivé et l’ordonnée du point." },
-            { tex: `y = ${fpa}(x ${x0 < 0 ? `+ ${-x0}` : `- ${x0}`}) ${fa < 0 ? `- ${-fa}` : `+ ${fa}`} \\iff ${eqT(fpa, ord)}`, r: "Équation de la tangente." },
+            { tex: `y = ${fpa === 1 ? "" : fpa === -1 ? "-" : fpa}(x ${x0 < 0 ? `+ ${-x0}` : `- ${x0}`}) ${fa < 0 ? `- ${-fa}` : `+ ${fa}`} \\iff ${eqT(fpa, ord)}`, r: "Équation de la tangente." },
           ],
         };
       }
@@ -117,14 +118,15 @@ export const EXERCICES = [
       if (absCase) {
         const expr = `|x ${a < 0 ? `+ ${-a}` : `- ${a}`}|`;
         const opts = h.melange([
-          { t: `non dérivable en $${a}$ : point anguleux (pentes $-1$ et $+1$)`, ok: true },
-          { t: `dérivable en $${a}$ : tangente horizontale car $f(${a}) = 0$`, fb: `Continue en $${a}$ n’entraîne pas dérivable : $f'_g(${a}) = -1 \\neq f'_d(${a}) = 1$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
+          { t: `non dérivable en $${a}$ : point anguleux`, ok: true },
+          { t: `dérivable en $${a}$ : tangente horizontale car $f$ est continue en $${a}$`, fb: `Continue en $${a}$ n’entraîne pas dérivable : $f'_g(${a}) = -1 \\neq f'_d(${a}) = 1$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
           { t: `non dérivable en $${a}$ : asymptote verticale $x = ${a}$`, fb: `$f(${a}) = 0$ existe et les pentes latérales sont finies ($-1$ et $1$) : pas d’asymptote.`, erreur: "demi-tangente verticale confondue avec une asymptote" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${expr}$, définie sur $\\mathbb{R}$.</p>`,
-          questions: [{ type: "qcm", q: `Etudier la dérivabilité de $f$ au point $${a}$ et son interprétation graphique.`, sujet: "point anguleux", options: opts }],
+          questions: [{ type: "qcm", q: `Étudier la dérivabilité de $f$ au point $${a}$ et son interprétation graphique.`, sujet: "point anguleux", options: opts }],
           correction: [
+            { tex: `\\lim_{x \\to ${a}^{-}} \\dfrac{|x ${a < 0 ? `+ ${-a}` : `- ${a}`}|}{x ${a < 0 ? `+ ${-a}` : `- ${a}`}} = -1,\\quad \\lim_{x \\to ${a}^{+}} \\dfrac{|x ${a < 0 ? `+ ${-a}` : `- ${a}`}|}{x ${a < 0 ? `+ ${-a}` : `- ${a}`}} = 1`, r: "Le taux d’accroissement a deux limites différentes à gauche et à droite." },
             { tex: `f'_g(${a}) = -1,\\quad f'_d(${a}) = 1`, r: "Les nombres dérivés à gauche et à droite diffèrent." },
             { t: `$f$ n’est pas dérivable en $${a}$ : la courbe admet un point anguleux.` },
           ],
@@ -134,11 +136,11 @@ export const EXERCICES = [
       const opts = h.melange([
         { t: `non dérivable à droite en $${a}$ : demi-tangente verticale`, ok: true },
         { t: `non dérivable à droite en $${a}$ : asymptote verticale $x = ${a}$`, fb: `$f(${a}) = 0$ est défini : c’est le taux d’accroissement qui tend vers $+\\infty$, pas $f(x)$.`, erreur: "demi-tangente verticale confondue avec une asymptote" },
-        { t: `dérivable à droite en $${a}$ : demi-tangente horizontale`, fb: `Le taux vaut $1/\\sqrt{x ${a < 0 ? `+ ${-a}` : `- ${a}`}} \\to +\\infty$, pas $0$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
+        { t: `dérivable à droite en $${a}$ : demi-tangente horizontale`, fb: `Le taux vaut $1/\\sqrt{x ${a < 0 ? `+ ${-a}` : `- ${a}`}} \\to +\\infty$, pas $0$.`, erreur: "pente infinie confondue avec une pente nulle" },
       ]);
       return {
         enonce: `<p>Soit $f(x) = ${expr}$, définie sur $[${a}, +\\infty[$.</p>`,
-        questions: [{ type: "qcm", q: `Etudier la dérivabilité de $f$ à droite au point $${a}$ et interpréter géométriquement.`, sujet: "demi-tangente verticale", options: opts }],
+        questions: [{ type: "qcm", q: `Étudier la dérivabilité de $f$ à droite au point $${a}$ et interpréter géométriquement.`, sujet: "demi-tangente verticale", options: opts }],
         correction: [
           { tex: `\\lim_{x \\to ${a}^{+}} \\dfrac{f(x)-f(${a})}{x ${a < 0 ? `+ ${-a}` : `- ${a}`}} = \\lim_{x \\to ${a}^{+}} \\dfrac{1}{\\sqrt{x ${a < 0 ? `+ ${-a}` : `- ${a}`}}} = +\\infty`, r: "Taux d’accroissement de limite infinie." },
           { t: `$f$ n’est pas dérivable à droite en $${a}$ : demi-tangente verticale.` },
@@ -157,6 +159,8 @@ export const EXERCICES = [
       "dérivée d’un produit prise pour u′v′",
       "signe plus au numérateur d’un quotient",
       "ordre uv′ − u′v inversé au quotient",
+      "signe moins dans la dérivée d’un produit",
+      "signe faux sur le terme constant du numérateur",
     ],
     gen(h) {
       const isProd = h.pick([true, false]);
@@ -180,7 +184,7 @@ export const EXERCICES = [
             reponse: rep, unite: "", tol: { abs: 0.005 },
             pieges: distincts(rep, [
               { v: uvp, fb: `Tu as calculé $u'(${x0})v'(${x0}) = ${uvp}$. La règle est $(uv)' = u'v + uv'$.`, erreur: "dérivée d’un produit prise pour u′v′" },
-              { v: moins, fb: `Tu as soustrait les deux termes ($u'v - uv' = ${moins}$) au lieu de les additionner.`, erreur: "ordre uv′ − u′v inversé au quotient" },
+              { v: moins, fb: `Tu as soustrait les deux termes ($u'v - uv' = ${moins}$) au lieu de les additionner.`, erreur: "signe moins dans la dérivée d’un produit" },
             ]),
           }],
           correction: [
@@ -197,17 +201,20 @@ export const EXERCICES = [
         num = -a * d - b;
       } while (num === 0 || Math.abs(num) > 15);
       const uStr = poly([a, b]), vStr = poly([1, -d]);
+      const aV = a === 1 ? `(${vStr})` : a === -1 ? `-(${vStr})` : `${a}(${vStr})`;
+      const numB = -a * d + b;
       const plusNum = poly([2 * a, b - a * d]);
       const opts = sansDoublon([
         { t: `$\\dfrac{${num}}{(${vStr})^2}$`, ok: true },
         { t: `$\\dfrac{${-num}}{(${vStr})^2}$`, fb: `Tu as inversé l’ordre au numérateur ($uv' - u'v$). On calcule toujours $u'v - uv'$.`, erreur: "ordre uv′ − u′v inversé au quotient" },
         { t: `$\\dfrac{${plusNum}}{(${vStr})^2}$`, fb: `Tu as mis un signe $+$ au numérateur ($u'v + uv'$). Pour un quotient, c’est $u'v - uv'$.`, erreur: "signe plus au numérateur d’un quotient" },
+        ...(numB !== 0 ? [{ t: `$\\dfrac{${numB}}{(${vStr})^2}$`, fb: `Le numérateur $${aV} - (${uStr})$ se réduit à $${num}$ : en retirant la parenthèse, le terme $${b}$ change de signe.`, erreur: "signe faux sur le terme constant du numérateur" }] : []),
       ]);
       return {
         enonce: `<p>Soit $f(x) = \\dfrac{${uStr}}{${vStr}}$, définie et dérivable sur $\\mathbb{R} \\setminus \\{${d}\\}$.</p>`,
         questions: [{ type: "qcm", q: "Déterminer l’expression de $f'(x)$.", sujet: "dérivée d’un quotient", options: h.melange(opts) }],
         correction: [
-          { tex: `f'(x) = \\dfrac{${a}(${vStr}) - (${uStr})\\cdot 1}{(${vStr})^2} = \\dfrac{${num}}{(${vStr})^2}`, r: "On applique (u/v)′ = (u′v − uv′)/v²." },
+          { tex: `f'(x) = \\dfrac{${aV} - (${uStr})\\cdot 1}{(${vStr})^2} = \\dfrac{${num}}{(${vStr})^2}`, r: "On applique (u/v)′ = (u′v − uv′)/v²." },
         ],
       };
     },
@@ -223,6 +230,7 @@ export const EXERCICES = [
       "facteur intérieur u′ oublié",
       "exposant non abaissé dans (uⁿ)′",
       "facteur 2 oublié dans (√u)′",
+      "racine oubliée au dénominateur de (√u)′",
     ],
     gen(h) {
       const mode = h.pick(["puiss", "rac"]);
@@ -236,6 +244,7 @@ export const EXERCICES = [
           { t: `$${coef}(${uStr})^{${n - 1}}$`, ok: true },
           { t: `$${n}(${uStr})^{${n - 1}}$`, fb: `Tu as oublié le facteur intérieur $u'(x) = ${a}$ dans $(u^n)' = n u' u^{n-1}$.`, erreur: "facteur intérieur u′ oublié" },
           { t: `$${coef}(${uStr})^{${n}}$`, fb: `L’exposant $${n}$ doit baisser d’une unité pour devenir $${n - 1}$.`, erreur: "exposant non abaissé dans (uⁿ)′" },
+          { t: `$${n}(${uStr})^{${n}}$`, fb: `Il manque à la fois le facteur intérieur $u'(x) = ${a}$ et l’abaissement de l’exposant : $(u^n)' = n u' u^{n-1}$.`, erreur: "facteur intérieur u′ oublié" },
         ]);
         return {
           enonce: `<p>Soit $g(x) = (${uStr})^{${n}}$, dérivable sur $\\mathbb{R}$.</p>`,
@@ -260,6 +269,7 @@ export const EXERCICES = [
         { t: `$${nb(rep)}$`, ok: true },
         { t: `$${nb(sansUp)}$`, fb: `Tu as oublié $u'(${cas.x0}) = ${2 * cas.x0}$ au numérateur : $(\\sqrt{u})' = u'/(2\\sqrt{u})$.`, erreur: "facteur intérieur u′ oublié" },
         { t: `$${nb(sans2)}$`, fb: `Tu as oublié le facteur $2$ au dénominateur de $u'/(2\\sqrt{u})$.`, erreur: "facteur 2 oublié dans (√u)′" },
+        { t: `$${nb(cas.x0 / (cas.s * cas.s))}$`, fb: `Tu as divisé par $2u(${cas.x0}) = ${2 * cas.s * cas.s}$ au lieu de $2\\sqrt{u(${cas.x0})} = ${2 * cas.s}$ : la racine a disparu du dénominateur.`, erreur: "racine oubliée au dénominateur de (√u)′" },
       ]);
       return {
         enonce: `<p>Soit $k(x) = \\sqrt{x^2 + ${cas.c}}$, dérivable sur $\\mathbb{R}$ car $x^2 + ${cas.c} > 0$.</p>`,

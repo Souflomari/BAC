@@ -87,6 +87,9 @@ export function monterPilote(root) {
     const I = (x) => `<i>${x}</i>`;
     const x_ = I("x");
     const fx_ = `<i>f</i>(${x_})`;
+    const CF = "(<i>C</i><sub>f</sub>)";
+    const E2 = "e<sup>x−2</sup>";
+    const E2i = `e<sup>${x_}−2</sup>`;
     const ENONCE = (ls) => `<div class="lg-copie lg-sujet">${ls.map((l) => `<p>${l}</p>`).join("")}</div>`;
     const ADMIS = (t) => `<div class="lg-admis"><p><b>Admis ici.</b> ${t}</p></div>`;
 
@@ -134,7 +137,7 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "bille-curseur", beat: 1, scene: "der", set: Z("bille", { cb: 1, pt: 1, sec: 1, h: T.CRANS_H[0], cur: 1 }), ctl: "h",
+        cle: "bille-curseur", beat: 1, scene: "der", set: Z("bille", { cb: 1, pt: 1, sec: 1, h: T.CRANS_H[0], cur: 1 }), d: 1, ctl: "h",
         need: () => !!(S.hOk || S.hMontre), needLabel: "Fais glisser la durée h d’abord", sujet: "sécante et tangente",
         text: [`Fais glisser la durée <i>h</i>, de ${ent(T.CRANS_H[0])} s jusqu’à ${fr(T.H_FIN, 3)} s.`, { t: `Deux questions restent ouvertes : comment prouver sans tableau que la limite vaut ${ent(T.V_INST)}, et comment trouver la vitesse à tout instant <i>t</i> ?`, fort: true }],
       },
@@ -195,8 +198,8 @@ export function monterPilote(root) {
         text: [`Pour un produit, (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′. Ici <i>u</i>(${x_}) = 2${x_} + 1 et <i>v</i>(${x_}) = ${x_}² − 3.`, { t: `Que vaut <i>f</i>′(${T.PROD.a}) ?`, fort: true }],
         pari: {
           ...VF([
-            [ent(T.PROD.rep), true, `Oui : <i>u</i>′(${T.PROD.a})<i>v</i>(${T.PROD.a}) + <i>u</i>(${T.PROD.a})<i>v</i>′(${T.PROD.a}) = 2 × 1 + 5 × 4 = ${ent(T.PROD.rep)}.`],
-            [ent(T.PROD.uvp), false, `Tu as calculé <i>u</i>′<i>v</i>′ = 2 × 4 = ${ent(T.PROD.uvp)}. La dérivée d’un produit n’est pas le produit des dérivées.`, `Calcule les deux termes de u′(${T.PROD.a})v(${T.PROD.a}) + u(${T.PROD.a})v′(${T.PROD.a}).`],
+            [ent(T.PROD.rep), true, `Oui : <i>u</i>′(${T.PROD.a})<i>v</i>(${T.PROD.a}) + <i>u</i>(${T.PROD.a})<i>v</i>′(${T.PROD.a}) = ${ent(T.PROD.up(T.PROD.a))} × ${ent(T.PROD.v(T.PROD.a))} + ${ent(T.PROD.u(T.PROD.a))} × ${ent(T.PROD.vp(T.PROD.a))} = ${ent(T.PROD.rep)}.`],
+            [ent(T.PROD.uvp), false, `Tu as calculé <i>u</i>′<i>v</i>′ = ${ent(T.PROD.up(T.PROD.a))} × ${ent(T.PROD.vp(T.PROD.a))} = ${ent(T.PROD.uvp)}. La dérivée d’un produit n’est pas le produit des dérivées.`, `Calcule les deux termes de u′(${T.PROD.a})v(${T.PROD.a}) + u(${T.PROD.a})v′(${T.PROD.a}).`],
             [ent(T.PROD.moins), false, `Tu as mis un signe moins entre les deux termes. Dans un produit, les deux contributions s’additionnent.`, `Dans (uv)′, quel signe sépare u′v et uv′ ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, tan: 1 }, d: 700 }],
@@ -248,7 +251,7 @@ export function monterPilote(root) {
         verifie: {
           ...VF([
             [`]${T.DOMD.a}, +∞[`, true, `Oui : ${x_} − ${T.DOMD.a} est dérivable et strictement positif sur ]${T.DOMD.a}, +∞[. En ${T.DOMD.a}, la racine n’est pas dérivable.`],
-            [`[${T.DOMD.a}, +∞[`, false, `Tu as donné le domaine de définition. En ${T.DOMD.a}, le dénominateur 2√(${x_} − ${T.DOMD.a}) s’annule : demi-tangente verticale.`, `La formule 1/(2√(x − ${T.DOMD.a})) existe-t-elle pour x = ${T.DOMD.a} ?`],
+            [`[${T.DOMD.a}, +∞[`, false, `Tu as donné le domaine de définition. En ${T.DOMD.a}, le taux (<i>f</i>(${x_}) − <i>f</i>(${T.DOMD.a}))/(${x_} − ${T.DOMD.a}) = 1/√(${x_} − ${T.DOMD.a}) tend vers +∞ : <i>f</i> n’est pas dérivable à droite en ${T.DOMD.a} (demi-tangente verticale).`, `Que devient le taux d’accroissement (f(x) − f(${T.DOMD.a}))/(x − ${T.DOMD.a}) quand x tend vers ${T.DOMD.a} par la droite ?`],
             ["]0, +∞[", false, `Tu as recopié le domaine de √${x_} sans tenir compte du décalage ${x_} − ${T.DOMD.a} &gt; 0.`, `Pour quelles valeurs de x a-t-on x − ${T.DOMD.a} > 0 ?`],
           ]),
           reveal: [{ p: { tan: 1 }, d: 800 }],
@@ -297,12 +300,12 @@ export function monterPilote(root) {
       },
       {
         cle: "reunion", beat: 4, scene: "der", set: Z("inv"), d: 1, sujet: "monotonie sur un intervalle",
-        text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0. Pourtant <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)}.`, { t: "Que peut-on conclure sur les variations de <i>h</i> ?", fort: true }],
+        text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0.`, { t: "Que peut-on conclure sur les variations de <i>h</i> ?", fort: true }],
         pari: {
           ...VF([
-            ["croissante sur chaque intervalle, pas sur leur réunion", true, `Oui : <i>h</i> croît sur ]−∞, 0[ et croît sur ]0, +∞[, mais la rupture en 0 empêche toute croissance sur la réunion.`],
-            ["croissante sur toute la réunion des deux intervalles", false, `Si <i>h</i> croissait sur la réunion, ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} entraînerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}), ce qui est faux.`, `Compare h(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et h(${ent(T.INV.b)}) = ${ent(T.INV.fb)} : est-ce compatible avec une fonction croissante ?`],
-            ["décroissante sur l’intervalle des réels négatifs", false, `Sur ]−∞, 0[, <i>h</i>′(${x_}) = 1/${x_}² est strictement positive : <i>h</i> y est bien croissante.`, `Quel est le signe de h′(x) = 1/x² quand x < 0 ?`],
+            ["croissante sur chaque intervalle ]−∞, 0[ et ]0, +∞[, pas sur leur réunion", true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
+            ["croissante sur ℝ* tout entier, car h′ > 0 en tout point de ℝ*", false, `Si <i>h</i> croissait sur ℝ*, ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} entraînerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}), or <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`, `Compare h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) : est-ce compatible avec une fonction croissante sur ℝ* ?`],
+            ["décroissante sur ]−∞, 0[ et croissante sur ]0, +∞[, car h change de signe en 0", false, `Tu as confondu le signe de <i>h</i> et celui de <i>h</i>′ : <i>h</i> change de signe en 0, mais <i>h</i>′(${x_}) = 1/${x_}² est strictement positive des deux côtés, donc <i>h</i> croît sur chaque intervalle.`, `Quel est le signe de h′(x) = 1/x² quand x < 0 ?`],
           ]),
           reveal: [{ p: { asy: 1 }, d: 400 }, { p: { cb: 1 }, d: 1100 }, { p: { pt: 1 }, d: 600 }],
           apres: { html: "<b>Le théorème de monotonie s’applique sur un intervalle, jamais sur une réunion d’intervalles.</b>" },
@@ -318,34 +321,34 @@ export function monterPilote(root) {
             [`f(x) reste négatif sur l’intervalle ]−∞, ${T.MIN0.x0}]`, false, `Tu as confondu décroissance et signe négatif. Une fonction peut décroître tout en restant au-dessus de ${ent(T.MIN0.val)}.`, `Si f décroît jusqu’à ${ent(T.MIN0.val)}, ses valeurs avant ${T.MIN0.x0} sont-elles plus grandes ou plus petites que ${ent(T.MIN0.val)} ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, asy: 1 }, d: 600 }],
-          apres: { html: "Un minimum positif prouve <i>f</i>(<i>x</i>) &gt; 0 partout : c’est la méthode du bac pour prouver une inégalité." },
+          apres: { html: "Un minimum strictement positif prouve <i>f</i>(<i>x</i>) &gt; 0 partout : c’est la méthode du bac pour prouver une inégalité." },
         },
       },
       {
         cle: "graphique-ineq", beat: 4, scene: "der", set: Z("ineq", { cb: 1, pt: 1 }), d: 1, sujet: "résolution graphique d’inéquation",
-        text: [`Les courbes de ${fx_} = ${x_}² − 2${x_} et de la droite <i>g</i>(${x_}) = ${x_} se coupent en ${ent(T.INEQ.r1)} et en ${ent(T.INEQ.r2)}.`, { t: `Sur quel ensemble lit-on ${fx_} ≤ <i>g</i>(${x_}) ?`, fort: true }],
+        text: [`Les courbes de ${fx_} = ${x_}² − 2${x_} et de la droite <i>g</i>(${x_}) = ${x_} se coupent en ${ent(T.INEQ.r1)} et en ${ent(T.INEQ.r2)}.`, { t: `Résous graphiquement l’inéquation ${fx_} ≤ <i>g</i>(${x_}) : quel est l’ensemble des solutions ?`, fort: true }],
         pari: {
           ...VF([
-            [`[${ent(T.INEQ.r1)}, ${ent(T.INEQ.r2)}]`, true, `Oui : entre ${ent(T.INEQ.r1)} et ${ent(T.INEQ.r2)}, la courbe (C_f) passe sous la droite (D).`],
-            [`[${ent(T.INEQ.r1)}, ${ent(T.INEQ.z2)}]`, false, `Tu as lu la zone où (C_f) est sous l’axe des abscisses (${fx_} ≤ 0), au lieu de comparer à la droite (D).`, `Regarde la droite en tirets (D), pas l’axe horizontal : où la courbe est-elle en dessous de (D) ?`],
-            [`]−∞, ${ent(T.INEQ.r1)}] ∪ [${ent(T.INEQ.r2)}, +∞[`, false, `Tu as lu la zone où (C_f) est au-dessus de (D), c’est-à-dire ${fx_} ≥ <i>g</i>(${x_}).`, `Pour f(x) ≤ g(x), la courbe de f doit-elle être au-dessus ou en dessous de la droite (D) ?`],
+            [`[${ent(T.INEQ.r1)}, ${ent(T.INEQ.r2)}]`, true, `Oui : entre ${ent(T.INEQ.r1)} et ${ent(T.INEQ.r2)}, la courbe ${CF} passe sous la droite (D).`],
+            [`[${ent(T.INEQ.r1)}, ${ent(T.INEQ.z2)}]`, false, `Tu as lu la zone où ${CF} est sous l’axe des abscisses (${fx_} ≤ 0), au lieu de comparer à la droite (D).`, `Regarde la droite en tirets (D), pas l’axe horizontal : où la courbe est-elle en dessous de (D) ?`],
+            [`]−∞, ${ent(T.INEQ.r1)}] ∪ [${ent(T.INEQ.r2)}, +∞[`, false, `Tu as lu la zone où ${CF} est au-dessus de (D), c’est-à-dire ${fx_} ≥ <i>g</i>(${x_}).`, `Pour f(x) ≤ g(x), la courbe de f doit-elle être au-dessus ou en dessous de la droite (D) ?`],
           ]),
           reveal: [{ p: { bd: 1 }, d: 900 }],
-          apres: { html: `On lit <i>f</i>(<i>x</i>) ≤ <i>g</i>(<i>x</i>) là où (C_f) est en dessous de (D) ; et <i>f</i>(<i>x</i>) ≤ 0 là où (C_f) est sous l’axe des abscisses.` },
+          apres: { html: `On lit <i>f</i>(<i>x</i>) ≤ <i>g</i>(<i>x</i>) là où ${CF} est en dessous de (D) ; et <i>f</i>(<i>x</i>) ≤ 0 là où ${CF} est sous l’axe des abscisses.` },
         },
       },
 
       /* ===== 5. concavité et extremum ===== */
       {
-        cle: "concavite", beat: 5, scene: "der", set: Z("cub2", { cb: 1 }), d: 1, sujet: "dérivée seconde et concavité",
+        cle: "concavite", beat: 5, scene: "der", set: Z("cub2"), d: 1, sujet: "dérivée seconde et concavité",
         text: [`La [[derivee-seconde|dérivée seconde]] <i>f</i>″ est la dérivée de <i>f</i>′ : si <i>f</i>″ &gt; 0, la courbe est [[convexe]] ; si <i>f</i>″ &lt; 0, elle est [[concave]].`, `Pour ${fx_} = ${x_}³ − 3${x_}, on a <i>f</i>′(${x_}) = 3${x_}² − 3.`, { t: "Sur quel intervalle la courbe est-elle convexe ?", fort: true }],
         pari: {
           ...VF([
             ["]0, +∞[", true, `Oui : <i>f</i>″(${x_}) = 6${x_} est strictement positive pour ${x_} &gt; 0, donc la courbe est convexe sur ]0, +∞[.`],
             ["]−∞, 0[", false, `Pour ${x_} &lt; 0, <i>f</i>″(${x_}) = 6${x_} est négative : la courbe est concave (tournée vers le bas), pas convexe.`, `Pour x < 0, quel est le signe de f″(x) = 6x ?`],
-            ["]1, +∞[", false, `Tu as utilisé la racine 1 de <i>f</i>′ au lieu de celle de <i>f</i>″(${x_}) = 6${x_}.`, `Calcule d’abord f″(x) en dérivant f′(x) = 3x² − 3.`],
+            [`]${ent(T.CUB.r1)}, ${ent(T.CUB.r2)}[`, false, `Tu as pris l’intervalle où <i>f</i>′ est négative (les racines ${ent(T.CUB.r1)} et ${ent(T.CUB.r2)} de <i>f</i>′), au lieu du signe de <i>f</i>″(${x_}) = 6${x_}.`, `Calcule d’abord f″(x) en dérivant f′(x) = 3x² − 3.`],
           ]),
-          reveal: [{ p: { pt: 1, tan: 1 }, d: 900 }],
+          reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, tan: 1 }, d: 900 }],
           apres: { tex: [[`f''(x)=6x`, "f″(x) = 6x"]], html: `En ${x_} = 0, <i>f</i>″ change de signe : la courbe traverse sa tangente, (0 ; 0) est un [[inflexion|point d’inflexion]].` },
         },
       },
@@ -359,17 +362,17 @@ export function monterPilote(root) {
             ["concave des deux côtés : pas d’inflexion en 0", false, `Un carré multiplié par 12 est positif, jamais négatif : la courbe est convexe des deux côtés.`, `Pour x = −1 et x = 1, quel est le signe de 12x² ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, tan: 1 }, d: 600 }],
-          apres: { html: "Un point d’inflexion exige que <i>f</i>″ change de signe <b>en un point du domaine</b> (pour 1/(<i>x</i> − 1), <i>f</i>″ change de signe en 1 ∉ D_f : pas d’inflexion)." },
+          apres: { html: "Un point d’inflexion exige que <i>f</i>″ change de signe <b>en un point du domaine</b> (pour 1/(<i>x</i> − 1), <i>f</i>″ change de signe en 1 ∉ <i>D</i><sub>f</sub> : pas d’inflexion)." },
         },
       },
       {
         cle: "optimisation", beat: 5, scene: "der", set: Z("boite"), d: 1, sujet: "problème d’optimisation",
-        text: [`On découpe un carré de côté ${x_} aux quatre coins d’un carton carré de ${T.BOITE.L} cm pour plier une boîte sans couvercle.`, `Son volume vaut <i>V</i>(${x_}) = 4${x_}³ − 48${x_}² + 144${x_} sur [0, ${T.BOITE.bordX}].`, { t: "Pour quel côté <i>x</i> le volume est-il maximal ?", fort: true }],
+        text: [`On découpe un carré de côté ${x_} aux quatre coins d’un carton carré de ${T.BOITE.L} cm pour plier une boîte sans couvercle.`, `Son volume vaut <i>V</i>(${x_}) = 4${x_}³ − ${4 * T.BOITE.L}${x_}² + ${T.BOITE.L ** 2}${x_} sur [0, ${T.BOITE.bordX}].`, { t: "Pour quel côté <i>x</i> le volume est-il maximal ?", fort: true }],
         pari: {
           ...VF([
             [`${ent(T.BOITE.maxX)} cm`, true, `Oui : <i>V</i>′(${x_}) = 12(${x_} − ${T.BOITE.maxX})(${x_} − ${T.BOITE.bordX}) passe de + à − en ${T.BOITE.maxX} cm, donnant ${ent(T.BOITE.maxV)} cm³.`],
             [`${ent(T.BOITE.bordX)} cm`, false, `En ${T.BOITE.bordX} cm, <i>V</i>′ s’annule aussi, mais la boîte est entièrement découpée : <i>V</i>(${T.BOITE.bordX}) = 0 est un minimum.`, `Que vaut le volume V(${T.BOITE.bordX}) quand on découpe ${T.BOITE.bordX} cm sur un carton de ${T.BOITE.L} cm ?`],
-            [`${ent(T.BOITE.milX)} cm`, false, `Tu as pris le milieu de [0, ${T.BOITE.bordX}] sans dériver : <i>V</i>(${T.BOITE.milX}) = ${ent(T.BOITE.milV)} cm³, moins que <i>V</i>(${T.BOITE.maxX}) = ${ent(T.BOITE.maxV)} cm³.`, `Calcule V′(x) = 12x² − 96x + 144 et cherche sa racine dans ]0, ${T.BOITE.bordX}[.`],
+            [`${ent(T.BOITE.milX)} cm`, false, `Tu as pris le milieu de [0, ${T.BOITE.bordX}] sans dériver : <i>V</i>(${T.BOITE.milX}) = ${ent(T.BOITE.milV)} cm³, moins que <i>V</i>(${T.BOITE.maxX}) = ${ent(T.BOITE.maxV)} cm³.`, `Calcule V′(x) = 12x² − ${8 * T.BOITE.L}x + ${T.BOITE.L ** 2} et cherche sa racine dans ]0, ${T.BOITE.bordX}[.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { pt: 1, tan: 1 }, d: 600 }],
           apres: { tex: [[`V'(x)=12(x-${T.BOITE.maxX})(x-${T.BOITE.bordX}),\\quad V(${T.BOITE.maxX})=${ent(T.BOITE.maxV)}\\text{ cm}^3`, `V′(x) = 12(x − ${T.BOITE.maxX})(x − ${T.BOITE.bordX}), V(${T.BOITE.maxX}) = ${ent(T.BOITE.maxV)} cm³`]] },
@@ -395,7 +398,7 @@ export function monterPilote(root) {
         text: [`Pour ${fx_} = ${x_} + √${x_}, quand ${x_} → +∞, on a ${fx_} → +∞ et ${fx_}/${x_} = 1 + 1/√${x_} → 1.`, { t: `Au voisinage de +∞, la courbe de <i>f</i> par rapport à la droite <i>y</i> = ${x_}…`, fort: true }],
         pari: {
           ...BET([
-            ["garde la pente 1 mais s’en écarte sans fin", `Les segments verticaux le montrent : <i>f</i>(<i>x</i>) − <i>x</i> = √<i>x</i> vaut ${T.BR2.ecarts.join(", ")} aux abscisses ${T.BR2.xs.join(", ")} et grandit sans borne.`],
+            ["garde la pente 1 mais s’en écarte sans fin", `Les segments verticaux le montrent : <i>f</i>(<i>x</i>) − <i>x</i> = √<i>x</i> vaut ${T.BR2.xs.map((x, i) => `${ent(T.BR2.ecarts[i])} en <i>x</i> = ${x}`).join(", ")} et grandit sans borne.`],
             ["se rapproche de y = x qui est asymptote oblique", `Un rapport <i>f</i>(<i>x</i>)/<i>x</i> → 1 ne suffit jamais : l’écart <i>f</i>(<i>x</i>) − <i>x</i> = √<i>x</i> tend vers +∞, la courbe ne rejoint pas la droite.`],
             ["finit par couper y = x puis passer en dessous", `Pour tout <i>x</i> &gt; 0, √<i>x</i> est positif : l’écart <i>f</i>(<i>x</i>) − <i>x</i> grandit sans jamais changer de signe.`],
           ]),
@@ -408,7 +411,7 @@ export function monterPilote(root) {
         text: [`Pour ${fx_} = ${x_} + 1/(${x_} − ${T.RAT.pole}), l’écart ${fx_} − ${x_} = 1/(${x_} − ${T.RAT.pole}) tend vers 0 en ±∞ : (Δ) : <i>y</i> = ${x_} est [[asymptote-oblique|asymptote oblique]].`, { t: "Sur quel intervalle la courbe est-elle au-dessus de (Δ) ?", fort: true }],
         pari: {
           ...VF([
-            [`]${T.RAT.pole}, +∞[`, true, `Oui : <i>f</i>(<i>x</i>) − <i>x</i> = 1/(<i>x</i> − ${T.RAT.pole}) est positif pour <i>x</i> &gt; ${T.RAT.pole}, donc (C_f) est au-dessus de (Δ).`],
+            [`]${T.RAT.pole}, +∞[`, true, `Oui : <i>f</i>(<i>x</i>) − <i>x</i> = 1/(<i>x</i> − ${T.RAT.pole}) est positif pour <i>x</i> &gt; ${T.RAT.pole}, donc ${CF} est au-dessus de (Δ).`],
             [`]−∞, ${T.RAT.pole}[`, false, `Pour <i>x</i> &lt; ${T.RAT.pole}, <i>x</i> − ${T.RAT.pole} est négatif : l’écart est négatif, la courbe est en dessous de (Δ).`, `Pour x < ${T.RAT.pole}, quel est le signe de 1/(x − ${T.RAT.pole}) ?`],
             ["]0, +∞[", false, `Tu as testé <i>x</i> &gt; 0 au lieu de <i>x</i> − ${T.RAT.pole} &gt; 0 : le dénominateur change de signe en ${T.RAT.pole}.`, `Pour quelle valeur de x le dénominateur x − ${T.RAT.pole} change-t-il de signe ?`],
           ]),
@@ -422,8 +425,8 @@ export function monterPilote(root) {
         pari: {
           ...BET([
             [`en x = ${T.FERMAT.x}, là où la tangente est horizontale`, `Oui : le quotient vaut ${T.FERMAT.a} − 2<i>x</i> − <i>e</i>, qui donne ${T.FERMAT.a} − 2<i>x</i> = 0 quand <i>e</i> = 0, soit <i>x</i> = ${T.FERMAT.x}.`],
-            [`en x = ${T.FERMAT.a}, là où le facteur x est maximal`, `En ${T.FERMAT.a}, le second facteur (${T.FERMAT.a} − <i>x</i>) vaut 0, donc le produit est nul. Le calcul de Fermat donne ${T.FERMAT.x}.`],
-            ["en x = 0, là où le produit s’annule", `Poser <i>e</i> = 0 après avoir divisé par <i>e</i> n’annule pas <i>x</i> : il reste ${T.FERMAT.a} − 2<i>x</i> = 0, donc <i>x</i> = ${T.FERMAT.x}.`],
+            [`en x = ${2 * T.FERMAT.a}, là où la tangente est horizontale`, `En posant <i>e</i> = 0, il reste ${T.FERMAT.a} − 2<i>x</i> = 0, donc 2<i>x</i> = ${T.FERMAT.a} et <i>x</i> = ${T.FERMAT.x} : tu as multiplié par 2 au lieu de diviser.`],
+            [`en aucun x : poser e = 0 donne 0 = 0 sans condition`, `Poser <i>e</i> = 0 avant de diviser donne bien 0 = 0, mais Fermat divise d’abord par <i>e</i> : il reste ${T.FERMAT.a} − 2<i>x</i> − <i>e</i>, puis <i>e</i> = 0 donne <i>x</i> = ${T.FERMAT.x}.`],
           ]),
           reveal: [{ p: { rv: 4 }, d: 3600 }],
           apres: { html: "Une génération avant Newton et Leibniz, Fermat retrouvait déjà la condition <i>f</i>′(<i>x</i>) = 0." },
@@ -465,7 +468,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             ["calculer la limite à gauche de (h(x) − h(0))/x avec x³ + 3x", true, "Oui : au point de raccord 0, on revient toujours à la limite du taux d’accroissement avec la branche <i>x</i> ≤ 0."],
-            ["calculer la dérivée 3x² + 3 sans revenir à la limite du taux", false, "Au point où la formule change, on applique la définition par la limite du taux d’accroissement.", "Au point de raccord 0, utilise-t-on une formule de dérivée ou la limite du taux ?"],
+            ["calculer la dérivée 3x² + 3 sans revenir à la limite du taux", false, "Ici le résultat 3 serait juste, car <i>h</i>(0) vient de la même formule <i>x</i>³ + 3<i>x</i> ; mais au point de raccord, on attend au bac la limite du taux d’accroissement.", "Au point de raccord 0, utilise-t-on une formule de dérivée ou la limite du taux ?"],
             ["calculer la limite à gauche de (h(x) − h(0))/x avec 2x ln x − 2x", false, "Tu as pris la formule de <i>x</i> &gt; 0. À gauche de 0 (<i>x</i> &lt; 0), <i>h</i>(<i>x</i>) vaut <i>x</i>³ + 3<i>x</i>.", "Quelle branche définit h(x) quand x ≤ 0 ?"],
           ]),
           apres: { html: "On calcule <i>h</i>(0) = 0, puis le taux d’accroissement pour <i>x</i> &lt; 0." },
@@ -476,7 +479,7 @@ export function monterPilote(root) {
         text: ["On déroule le calcul à gauche en 0, puis on répond aux deux questions."],
         deriv: [
           { tex: "h(0)=0^3+3\\times 0=0", alt: "h(0) = 0", r: "Branche x ≤ 0." },
-          { tex: "\\lim_{x\\to 0^{-}}\\dfrac{h(x)-h(0)}{x-0}=\\lim_{x\\to 0^{-}}(x^2+3)=3", alt: "lim_{0⁻} (h(x) − h(0))/x = 3", r: "Limite finie : h est dérivable à gauche en 0 et h′_g(0) = 3." },
+          { tex: "\\lim_{x\\to 0^{-}}\\dfrac{h(x)-h(0)}{x-0}=\\lim_{x\\to 0^{-}}(x^2+3)=3", alt: "lim_{0⁻} (h(x) − h(0))/x = 3", r: "Limite finie : h est dérivable à gauche en 0 et <i>h</i>′<sub>g</sub>(0) = 3." },
         ],
         html: () => ENONCE(["8. b) (0,5) Etudier la dérivabilité de la fonction h à gauche au point 0 puis interpréter géométriquement le résultat.", "c) (0,25) La fonction h est-elle dérivable au point 0 ? justifier."]),
         pari: {
@@ -485,7 +488,7 @@ export function monterPilote(root) {
           ...VF([
             ["demi-tangente à gauche de pente 3 ; non dérivable en 0 car la limite à droite est −∞", true, "Oui : à gauche la demi-tangente a pour pente 3, mais à droite le taux tend vers −∞ (non dérivable à droite, donc pas en 0). Barème imprimé : 0,5 + 0,25 pt."],
             ["tangente complète de pente 3 ; dérivable en 0 car la dérivée à gauche est finie", false, "Être dérivable à gauche ne suffit pas : il faut aussi la dérivabilité à droite avec le même nombre dérivé.", "La fonction h est-elle dérivable à droite en 0 d’après la question 3 a) ?"],
-            ["demi-tangente horizontale en 0 ; non dérivable en 0 car la formule change en 0", false, `La pente à gauche vaut ${T.BAC21.fg}, pas 0. Et un changement de formule seul n’empêche pas la dérivabilité.`, "Que vaut la pente h′_g(0) calculée juste au-dessus ?"],
+            ["demi-tangente à gauche de pente 3 ; non dérivable en 0 car h n’est pas continue en 0", false, "Tu as confondu non dérivable et non continue : <i>h</i> est continue en 0, puisque <i>h</i>(0) = 0 et que 2<i>x</i> ln <i>x</i> − 2<i>x</i> tend vers 0 quand <i>x</i> tend vers 0 par la droite. Elle n’est pas dérivable en 0 parce que le taux tend vers −∞ à droite.", "La fonction h est-elle continue en 0 ? Que valent h(0) et la limite de h(x) quand x tend vers 0 par la droite ?"],
           ]),
         },
       },
@@ -497,7 +500,7 @@ export function monterPilote(root) {
           `4. a) (0,5) Montrer que pour tout x de ℝ, ${M("f'(x)=-(e^{x-2}-1)^2", "f′(x) = −(e^{x−2} − 1)²")}`,
           "b) (0,25) Dresser le tableau de variations de la fonction f",
           "5. (0,75) Calculer f″(x) pour tout x de ℝ puis montrer que A(2, 2) est un point d’inflexion de (C)",
-        ]) + ADMIS("La fonction exponentielle est vue dans sa propre leçon : (e^{x−2})′ = e^{x−2}, (e^{2(x−2)})′ = 2e^{2(x−2)}, e^{x−2} > 0 sur ℝ et e⁰ = 1."),
+        ]) + ADMIS("La fonction exponentielle est vue dans sa propre leçon : (e<sup>x−2</sup>)′ = e<sup>x−2</sup>, (e<sup>2(x−2)</sup>)′ = 2e<sup>2(x−2)</sup>, e<sup>x−2</sup> > 0 sur ℝ et e⁰ = 1."),
         deriv: [
           { tex: "f(x)=-x+\\dfrac{5}{2}-\\dfrac{1}{2}e^{2(x-2)}+2e^{x-2}", alt: "f(x) = −x + 5/2 − (1/2)e^{2(x−2)} + 2e^{x−2}", r: "On développe pour dériver terme à terme." },
           { tex: "f'(x)=-1-e^{2(x-2)}+2e^{x-2}=-\\left(e^{x-2}-1\\right)^2", alt: "f′(x) = −(e^{x−2} − 1)²", r: "On reconnaît −(a − 1)²." },
@@ -506,23 +509,23 @@ export function monterPilote(root) {
           label: `Comment conclure sur les variations de f (question 4 b)${NNB}?`,
           ...VF([
             ["f′(x) ≤ 0 et s’annule seulement en 2 : f est strictement décroissante sur ℝ", true, "Oui : un carré précédé d’un signe moins est négatif ou nul, nul seulement en 2 (e⁰ = 1), donc <i>f</i> décroît strictement sur ℝ."],
-            ["f′(2) = 0 et change de sens en 2 : f admet un extremum au point 2", false, "Tu as cru que <i>f</i>′(2) = 0 crée un extremum. Ici −(e^{<i>x</i>−2} − 1)² reste négatif des deux côtés de 2.", "Le signe de −(e^{x−2} − 1)² change-t-il de part et d’autre de 2 ?"],
-            ["f′(x) ≥ 0 car un carré est positif : f est strictement croissante sur ℝ", false, "Tu as oublié le signe moins devant le carré : −(e^{<i>x</i>−2} − 1)² ≤ 0.", "Quel signe se trouve devant la parenthèse au carré ?"],
+            ["f′(2) = 0 et change de sens en 2 : f admet un extremum au point 2", false, `Tu as cru que <i>f</i>′(2) = 0 crée un extremum. Ici −(${E2i} − 1)² reste négatif des deux côtés de 2.`, `Le signe de −(${E2} − 1)² change-t-il de part et d’autre de 2 ?`],
+            ["f′(x) ≥ 0 car un carré est positif : f est strictement croissante sur ℝ", false, `Tu as oublié le signe moins devant le carré : −(${E2i} − 1)² ≤ 0.`, "Quel signe se trouve devant la parenthèse au carré ?"],
           ]),
           apres: { html: "Barème imprimé : 4 a) 0,5 pt ; 4 b) 0,25 pt." },
         },
       },
       {
         cle: "bac-2-inflexion", beat: 8, scene: "der", set: Z("bac20f"), sujet: "dérivée seconde et point d’inflexion au bac",
-        text: [`On a établi <i>f</i>′(${x_}) = −(e^{${x_}−2} − 1)². On dérive avec (<i>u</i>²)′ = 2<i>u</i>′<i>u</i> pour la question 5.`],
+        text: [`On a établi <i>f</i>′(${x_}) = −(${E2i} − 1)². On dérive avec (<i>u</i>²)′ = 2<i>u</i>′<i>u</i> pour la question 5.`],
         html: () => ENONCE(["5. (0,75) Calculer f″(x) pour tout x de ℝ puis montrer que A(2, 2) est un point d’inflexion de (C)"]),
         pari: {
           label: `Quelle est la ligne exacte pour f″(x) et le point A(2, 2)${NNB}?`,
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { pt: 1, tan: 1 }, d: 700 }],
           ...VF([
-            ["f″(x) = −2e^{x−2}(e^{x−2} − 1), qui change de signe en 2", true, `Oui : <i>u</i>′ = e^{${x_}−2}, donc <i>f</i>″(${x_}) = −2e^{${x_}−2}(e^{${x_}−2} − 1), positive avant 2 et négative après 2, avec <i>f</i>(2) = ${ent(T.BAC20.y0)}. Barème imprimé : 0,75 pt.`],
-            ["f″(x) = −2(e^{x−2} − 1), qui change de signe en 2", false, "Tu as oublié le facteur <i>u</i>′(${x_}) = e^{${x_}−2} de la dérivée de <i>u</i>².", "Dans (u²)′ = 2u′u, que vaut u′(x) pour u(x) = e^{x−2} − 1 ?"],
-            ["f″(x) = 2e^{x−2}(e^{x−2} − 1), qui reste positive sur ℝ", false, "Tu as perdu le signe moins devant (e^{${x_}−2} − 1)², et e^{${x_}−2} − 1 change de signe en 2.", "Reprends le signe moins devant le carré, puis le signe de e^{x−2} − 1."],
+            [`f″(x) = −2${E2}(${E2} − 1), qui change de signe en 2`, true, `Oui : <i>u</i>′ = ${E2i}, donc <i>f</i>″(${x_}) = −2${E2i}(${E2i} − 1), positive avant 2 et négative après 2, avec <i>f</i>(2) = ${ent(T.BAC20.y0)}. Barème imprimé : 0,75 pt.`],
+            [`f″(x) = −2(${E2} − 1), qui change de signe en 2`, false, `Tu as oublié le facteur <i>u</i>′(${x_}) = ${E2i} de la dérivée de <i>u</i>².`, `Dans (u²)′ = 2u′u, que vaut u′(x) pour u(x) = ${E2} − 1 ?`],
+            [`f″(x) = 2${E2}(${E2} − 1), qui change de signe en 2`, false, `Tu as perdu le signe moins devant (${E2i} − 1)² : <i>f</i>″ changerait de signe dans l’autre sens, et la convexité serait inversée.`, `Reprends le signe moins devant le carré dans f′(x), puis dérive.`],
           ]),
           apres: { tex: [[`f''(x)=-2e^{x-2}(e^{x-2}-1),\\quad f(2)=${ent(T.BAC20.y0)}`, `f″(x) = −2e^{x−2}(e^{x−2} − 1), f(2) = ${ent(T.BAC20.y0)}`]] },
         },
@@ -571,11 +574,17 @@ export function monterPilote(root) {
       },
     ];
 
-    const insec = (s) => (typeof s === "string" ? s.replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0") : s);
+    const insec = (s) => (typeof s === "string"
+      ? s.replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0")
+        .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1\u00a0")
+        .replace(/(<i>[^<]*<\/i>[′″]\((?:<i>[^<]*<\/i>|[^)<]){1,16}\))/g, '<span class="nw">$1</span>')
+        .replace(/(^|[\s(])([A-Za-z][′″]\([A-Za-z0-9+−]{1,8}\))/g, '$1<span class="nw">$2</span>')
+      : s);
     const insecT = (v) => (typeof v === "function" ? () => insecT(v()) : Array.isArray(v) ? v.map(insecT) : v && typeof v === "object" && "t" in v ? { ...v, t: insec(v.t) } : insec(v));
     STEPS.forEach((st) => {
       st.text = insecT(st.text);
       const P = st.pari || st.verifie;
+      if (P && P.label) P.label = insec(P.label);
       if (P) P.opts.forEach((o) => { o.t = insec(o.t); o.fb = insec(o.fb); if (o.indice) o.indice = insec(o.indice); });
       (st.deriv || []).forEach((x) => { x.r = insec(x.r); });
       if (P && P.apres && P.apres.html) P.apres.html = insec(P.apres.html);
@@ -590,7 +599,7 @@ export function monterPilote(root) {
       convexe: { t: "courbe convexe", d: "Sur un intervalle où <i>f</i>″ &gt; 0, la courbe se situe au-dessus de chacune de ses tangentes (tournée vers le haut)." },
       concave: { t: "courbe concave", d: "Sur un intervalle où <i>f</i>″ &lt; 0, la courbe se situe en dessous de chacune de ses tangentes (tournée vers le bas)." },
       inflexion: { t: "point d’inflexion", d: "Point (<i>a</i> ; <i>f</i>(<i>a</i>)) du domaine où <i>f</i>″ change de signe : la courbe bascule de convexe à concave (ou l’inverse) et traverse sa tangente." },
-      "asymptote-oblique": { t: "asymptote oblique", d: "La droite (Δ) : <i>y</i> = <i>ax</i> + <i>b</i> est asymptote oblique à (C_f) en +∞ (ou −∞) lorsque lim (<i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)) = 0." },
+      "asymptote-oblique": { t: "asymptote oblique", d: "La droite (Δ) : <i>y</i> = <i>ax</i> + <i>b</i> est asymptote oblique à (<i>C</i><sub>f</sub>) en +∞ (ou −∞) lorsque lim (<i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)) = 0." },
     };
     Object.values(mots).forEach((m) => { m.d = insec(m.d); });
 

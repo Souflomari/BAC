@@ -10,7 +10,7 @@
  * derivation-outils.js.
  */
 import {
-  fr, ent, FN, FIG, NICE, BILLE, D, D0, D1, V_INST, TAUX_BILLE, H_PARI, lecBille, lecCur,
+  fr, ent, fracTxt, COMP1, FN, FIG, NICE, BILLE, D, D0, D1, V_INST, TAUX_BILLE, H_PARI, lecBille, lecCur,
   TANG, eqDroite, ABS, PROD, COMP2, DOMD, CUB, INV, MIN0, INEQ, BOITE, BR2, RAT, BAC21, BAC20,
 } from "./derivation-outils";
 
@@ -42,8 +42,9 @@ export function scenesA(ctx, O) {
     render() {
       const p = this.p;
       show(this.qg, p.q); show(this.qm, 1 - p.qr); show(this.qa, p.qr);
-      this.qg.setAttribute("transform", `translate(0 ${(-p.r1 * 150).toFixed(1)})`);
-      [p.r1, p.r2, p.r3].forEach((v, i) => show(this.rs[i], v));
+      // la question remonte d'abord (première moitié de r1) ; la première règle n'apparaît qu'ensuite
+      this.qg.setAttribute("transform", `translate(0 ${(-clamp(p.r1 * 2, 0, 1) * 150).toFixed(1)})`);
+      [clamp(p.r1 * 2 - 1, 0, 1), p.r2, p.r3].forEach((v, i) => show(this.rs[i], v));
     },
   });
 
@@ -78,7 +79,7 @@ export function scenesA(ctx, O) {
       courbes: [COURBE(FN.bille, { dom: [0, Infinity] })],
       sec: { a: BILLE.t0, fn: D },
       tans: [{ x0: BILLE.t0, y0: D0, m: V_INST, dom: [0.5, 3.5], lab: "tangente en A" }],
-      pts: [{ x: BILLE.t0, y: D0, lab: "A(2 ; 4)" }],
+      pts: [{ x: BILLE.t0, y: D0, lab: `A(${BILLE.t0} ; ${ent(D0)})` }],
       lecPos: "tl",
       lec: () => H_PARI.map(lecBille),
       cur: lecCur,
@@ -86,7 +87,7 @@ export function scenesA(ctx, O) {
     tang: {
       titre: "Équation de la tangente", sous: "f(3) = 6 et f′(3) = 4", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.tang)],
-      pts: [{ x: TANG.a, y: TANG.fa, lab: "A(3 ; 6)" }],
+      pts: [{ x: TANG.a, y: TANG.fa, lab: `A(${TANG.a} ; ${ent(TANG.fa)})` }],
       tans: [{ x0: TANG.a, y0: TANG.fa, m: TANG.fpa, dom: [1.2, 4.8], lab: `T_{3} : ${eqDroite(TANG.fpa, TANG.b)}` }],
     },
     abs: {
@@ -108,7 +109,7 @@ export function scenesA(ctx, O) {
     prod: {
       titre: "Dériver un produit", sous: "*f*(*x*) = (2*x* + 1)(*x*^{2} − 3)", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.prod)],
-      pts: [{ x: PROD.a, y: FN.prod(PROD.a), lab: `(2 ; ${ent(FN.prod(PROD.a))})` }],
+      pts: [{ x: PROD.a, y: FN.prod(PROD.a), lab: `(${PROD.a} ; ${ent(FN.prod(PROD.a))})` }],
       tans: [{ x0: PROD.a, y0: FN.prod(PROD.a), m: PROD.rep, dom: [1.3, 2.7], lab: `pente ${ent(PROD.rep)}` }],
     },
     quot: {
@@ -119,14 +120,14 @@ export function scenesA(ctx, O) {
     comp1: {
       titre: "Dériver une composée", sous: "*g*(*x*) = (3*x* − 1)^{4}", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.comp1)],
-      pts: [{ x: 1 / 3, y: 0, lab: "(1/3 ; 0)" }],
-      tans: [{ x0: 1 / 3, y0: 0, m: 0, dom: [-0.4, 1.1], lab: "tangente horizontale" }],
+      pts: [{ x: -COMP1.c / COMP1.k, y: 0, lab: `(${fracTxt(-COMP1.c / COMP1.k)} ; 0)` }],
+      tans: [{ x0: -COMP1.c / COMP1.k, y0: 0, m: 0, dom: [-0.4, 1.1], lab: "tangente horizontale" }],
     },
     comp2: {
       titre: "Dériver une racine", sous: "*k*(*x*) = √(*x*^{2} + 3)", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.comp2)],
-      pts: [{ x: COMP2.a, y: COMP2.sq, lab: `(1 ; ${ent(COMP2.sq)})` }],
-      tans: [{ x0: COMP2.a, y0: COMP2.sq, m: COMP2.rep, dom: [-1.5, 3.2], lab: "pente 1/2" }],
+      pts: [{ x: COMP2.a, y: COMP2.sq, lab: `(${COMP2.a} ; ${ent(COMP2.sq)})` }],
+      tans: [{ x0: COMP2.a, y0: COMP2.sq, m: COMP2.rep, dom: [-1.5, 3.2], lab: `pente ${fracTxt(COMP2.rep)}` }],
     },
     domd: {
       titre: "Justifier avant de dériver", sous: "*f*(*x*) = √(*x* − 1) sur [1, +∞[", xl: "*x*", yl: "*y*",
@@ -137,7 +138,7 @@ export function scenesA(ctx, O) {
     cub: {
       titre: "Signe de *f*′ et variations", sous: "*f*(*x*) = *x*^{3} − 3*x*", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.cub)],
-      pts: [{ x: CUB.r1, y: CUB.max, lab: "(−1 ; 2)" }, { x: CUB.r2, y: CUB.min, lab: "(1 ; −2)" }],
+      pts: [{ x: CUB.r1, y: CUB.max, lab: `(${ent(CUB.r1)} ; ${ent(CUB.max)})` }, { x: CUB.r2, y: CUB.min, lab: `(${ent(CUB.r2)} ; ${ent(CUB.min)})`, bas: true }],
       tans: [
         { x0: CUB.r1, y0: CUB.max, m: 0, dom: [-1.7, -0.3], lab: "" },
         { x0: CUB.r2, y0: CUB.min, m: 0, dom: [0.3, 1.7], lab: "" },
@@ -159,7 +160,7 @@ export function scenesA(ctx, O) {
       tans: [{ x0: 0, y0: 0, m: 0, dom: [-0.9, 0.9], lab: "" }],
     },
     inv: {
-      titre: "Deux intervalles séparés", sous: "*h*(*x*) = −1/*x*, *x* ≠ 0", xl: "*x*", yl: "*y*",
+      titre: "Courbe de *h*", sous: "*h*(*x*) = −1/*x*, *x* ≠ 0", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.inv, { poles: [0] })],
       pts: [{ x: INV.a, y: INV.fa, lab: "(−1 ; 1)" }, { x: INV.b, y: INV.fb, lab: "(1 ; −1)" }],
       asys: [{ v: 0, lab: "" }],
@@ -183,7 +184,7 @@ export function scenesA(ctx, O) {
       titre: "Quand *f*″ s’annule", sous: "*k*(*x*) = *x*^{4} au point 0", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.x4)],
       pts: [{ x: 0, y: 0, lab: "(0 ; 0)" }],
-      tans: [{ x0: 0, y0: 0, m: 0, dom: [-1.1, 1.1], lab: "au-dessus des deux côtés" }],
+      tans: [{ x0: 0, y0: 0, m: 0, dom: [-1.1, 1.1], lab: "au-dessus des deux côtés", dy: 34 }],
     },
     boite: {
       titre: "Volume maximal", sous: "carton de 12 cm, découpe *x* ∈ [0, 6]", xl: "*x* (cm)", yl: "*V* (cm³)",
@@ -223,8 +224,8 @@ export function scenesA(ctx, O) {
     bac20f: {
       titre: "Bac 2020, session normale", sous: "Problème, questions 4 et 5", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.bac20f)],
-      pts: [{ x: BAC20.x0, y: BAC20.y0, lab: "A(2 ; 2)" }],
-      tans: [{ x0: BAC20.x0, y0: BAC20.y0, m: 0, dom: [0.8, 3.2], lab: "point d’inflexion" }],
+      pts: [{ x: BAC20.x0, y: BAC20.y0, lab: `A(${BAC20.x0} ; ${ent(BAC20.y0)})` }],
+      tans: [{ x0: BAC20.x0, y0: BAC20.y0, m: 0, dom: [0.8, 3.2], lab: "point d’inflexion", lx: 0.85, dy: 34, ancre: "start" }],
     },
   };
   FIG.cub2 = FIG.cub;
@@ -332,7 +333,7 @@ export function scenesA(ctx, O) {
           t.setAttribute("x", PL.x1 - 14); t.setAttribute("y", fi(Y(A.h) - 12)); t.setAttribute("text-anchor", "end");
         } else if (A.v != null) {
           el.setAttribute("y1", PL.y0); el.setAttribute("y2", PL.y1); el.setAttribute("x1", fi(X(A.v))); el.setAttribute("x2", fi(X(A.v)));
-          t.setAttribute("x", fi(X(A.v) + 12)); t.setAttribute("y", PL.y0 + 34); t.setAttribute("text-anchor", "start");
+          t.setAttribute("x", fi(X(A.v) - 12)); t.setAttribute("y", PL.y0 + 34); t.setAttribute("text-anchor", "end");
         } else if (A.ob) {
           const [m, b] = A.ob;
           el.setAttribute("x1", fi(X(W.x0))); el.setAttribute("y1", fi(Y(m * W.x0 + b)));
@@ -364,11 +365,11 @@ export function scenesA(ctx, O) {
           const [d0, d1] = T.dom;
           el.setAttribute("x1", fi(X(d0))); el.setAttribute("y1", fi(Y(T.y0 + T.m * (d0 - T.x0))));
           el.setAttribute("x2", fi(X(d1))); el.setAttribute("y2", fi(Y(T.y0 + T.m * (d1 - T.x0))));
-          const xm = i === 0 && (f.tans || []).length > 1 ? d0 + 0.2 * (d1 - d0) : d1 - 0.1 * (d1 - d0);
+          const xm = T.lx != null ? T.lx : i === 0 && (f.tans || []).length > 1 ? d0 + 0.2 * (d1 - d0) : d1 - 0.1 * (d1 - d0);
           const ym = T.y0 + T.m * (xm - T.x0);
           t.setAttribute("x", fi(Math.min(PL.x1 - 24, Math.max(PL.x0 + 24, X(xm)))));
-          t.setAttribute("y", fi(Math.max(PL.y0 + 34, Math.min(PL.y1 - 24, Y(ym) - 16))));
-          t.setAttribute("text-anchor", X(xm) > (PL.x0 + PL.x1) / 2 ? "end" : "start");
+          t.setAttribute("y", fi(Math.max(PL.y0 + 34, Math.min(PL.y1 - 24, Y(ym) + (T.dy != null ? T.dy : -16)))));
+          t.setAttribute("text-anchor", T.ancre || (X(xm) > (PL.x0 + PL.x1) / 2 ? "end" : "start"));
         }
         setFx(t, T.lab || ""); show(el, p.tan); show(t, T.lab ? p.tan : 0);
       });
@@ -379,8 +380,9 @@ export function scenesA(ctx, O) {
         const xx = fi(X(E0.x));
         el.setAttribute("x1", xx); el.setAttribute("x2", xx);
         el.setAttribute("y1", fi(Y(E0.y1))); el.setAttribute("y2", fi(Y(E0.y2)));
-        setFx(t, E0.lab); t.setAttribute("x", fi(X(E0.x) - 10)); t.setAttribute("y", fi(Y(E0.y2) - 14));
-        t.setAttribute("text-anchor", "end");
+        setFx(t, E0.lab);
+        if (X(E0.x) - 60 < PL.x0) { t.setAttribute("x", fi(X(E0.x) + 12)); t.setAttribute("y", fi(Y(E0.y1) + 28)); t.setAttribute("text-anchor", "start"); }
+        else { t.setAttribute("x", fi(X(E0.x) - 10)); t.setAttribute("y", fi(Y(E0.y2) - 14)); t.setAttribute("text-anchor", "end"); }
         show(el, p.ecart); show(t, p.ecart);
       });
       // points marqués
@@ -390,7 +392,7 @@ export function scenesA(ctx, O) {
         const cx = X(P.x), cy = Y(P.y);
         el.setAttribute("cx", fi(cx)); el.setAttribute("cy", fi(cy));
         const right = cx < PL.x1 - 160;
-        t.setAttribute("x", fi(cx + (right ? 14 : -14))); t.setAttribute("y", fi(Math.max(PL.y0 + 30, cy - 12)));
+        t.setAttribute("x", fi(cx + (right ? 14 : -14))); t.setAttribute("y", fi(P.bas ? cy + 36 : Math.max(PL.y0 + 30, cy - 12)));
         t.setAttribute("text-anchor", right ? "start" : "end");
         setFx(t, P.lab || ""); show(el, p.pt); show(t, P.lab ? p.pt : 0);
       });
