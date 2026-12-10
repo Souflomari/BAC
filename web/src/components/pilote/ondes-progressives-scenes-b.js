@@ -84,13 +84,15 @@ scene("courbe", {
     /* ----- la figure 2 de 2022 N ----- */
     const B1 = (this.gB1 = E("g", {}, g));
     this.b1S = ecran(B1, 200, 130, 60, 40);
-    const yA = this.b1S.Y(3), yB = this.b1S.Y(4);
-    lab(B1, 176, yA + 10, "(a)", "op-g s-ink", "end", 30); lab(B1, 176, yB + 10, "(b)", "op-g s-ink", "end", 30);
-    line(B1, 200, yA, 800, yA, "k-dim", 3); line(B1, 200, yB, 800, yB, "k-dim", 3);
-    E("path", { d: salveD(this.b1S.X(S22.a), yA, 60, 12), class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, B1);
-    E("path", { d: salveD(this.b1S.X(S22.b), yB, 60, 12), class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, B1);
-    this.b1E = dbl(B1, `${fr(S22.div * 1000, 1)} ms`, "k-ink", "droite");
-    this.b1E.set(200, 260, 494, null);
+    /* la figure du sujet : deux petits rectangles pleins d'une division de large, (a) sur le 2ᵉ trait vertical et le 2ᵉ trait
+       horizontal, (b) sur le 7ᵉ trait vertical et le 3ᵉ trait horizontal, leur nom dessous */
+    const rA = [this.b1S.X(S22.a), this.b1S.Y(1)], rB = [this.b1S.X(S22.b), this.b1S.Y(2)];
+    for (const [r, nom] of [[rA, "(a)"], [rB, "(b)"]]) {
+      E("rect", { x: r[0], y: r[1], width: 60, height: 22, class: "s-ink" }, B1);
+      lab(B1, r[0] + 30, r[1] + 52, nom, "op-g s-ink", "middle", 30);
+    }
+    this.b1E = dbl(B1, `${fr(S22.div * 1000, 1)} ms`, "k-ink", "haut");
+    this.b1E.set(this.b1S.X(8), this.b1S.X(9), this.b1S.Y(6.3), null);   // l'étalonnage : en bas à droite, une division
 
     /* ----- les figures 1 et 2 de 2024 R ----- */
     const B2 = (this.gB2 = E("g", {}, g));

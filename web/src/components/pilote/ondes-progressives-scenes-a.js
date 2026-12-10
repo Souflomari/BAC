@@ -25,7 +25,7 @@
  * Couleurs : des classes seulement. L'accent est réservé à ce que l'étape cherche.
  */
 import {
-  fr, V, LONG, EXAG, RALENTI, yCorde, debut, front, ys, ymaxJusque, FILM, V_AIR, V_EAU, H, SENS,
+  fr, V, LONG, EXAG, RALENTI, yCorde, debut, front, ys, ymaxJusque, FILM, V_AIR, V_EAU, H, SENS, T_MONTEE,
 } from "./ondes-progressives-outils";
 const SENS_X0 = SENS.arriere, SENS_X1 = SENS.front, SENS_T = SENS.t;
 
@@ -45,7 +45,7 @@ const KY = PXM * EXAG;                                     // pixels par mètre 
 const X = (m) => XS + m * PXM;
 const YR = YT + 56, YCOTE = YR + 62;                       // la règle, la cote du front
 const YP = 540, KP = KY / 2, YPC = 575;                    // la bande d'une photo plus ancienne, sa cote
-const XF0 = 120, PXS = 550, YF = 540, KF = 3000;           // le film : t en s, y en m
+const XF0 = 120, PXS = 550, YF = 560, KF = 3000;           // le film : t en s, y en m
 const TF = (t) => XF0 + t * PXS;
 const XC0 = 650, PXC = 410, YCN = 215, KC = 2300;          // le film en coin
 const TC = (t) => XC0 + t * PXC;
@@ -71,8 +71,8 @@ scene("corde", {
     }
     lab(this.reg, X(LONG) + 36, YR + 34, "m", "t-sous s-c", "start", 22);
     this.ghost = E("path", { class: "k-dim nofill", "stroke-width": 4, "stroke-dasharray": "10 8", "stroke-linejoin": "round" }, C);
-    this.pente = E("path", { class: "k-a nofill", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, C);
     this.cp = E("path", { class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, C);
+    this.pente = E("path", { class: "k-a nofill", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }, C);   // au-dessus de la corde : la montée se voit en accent
     this.main = E("circle", { r: 13, class: "s-ink" }, C);
     this.mainL = lab(C, XS - 30, YT, "S", "op-g s-ink", "end", 30);
     this.perle = E("circle", { r: 14, class: "s-a" }, C);
@@ -121,7 +121,7 @@ scene("corde", {
       line(F, TF(t), YF, TF(t), YF + (k % 2 ? 6 : 10), "k-dim", 2.5);
       if (k % 2 === 0) lab(F, TF(t), YF + 36, k === 0 ? "0" : fr(t, 1), "t-sous s-c", "middle", 22);
     }
-    lab(F, TF(1.4) + 20, YF + 36, "*t* (s)", "op-l s-c", "start", 26);
+    lab(F, TF(1.4) + 24, YF + 8, "*t* (s)", "op-l s-c", "start", 26);
     lab(F, XF0 + 12, YF - H * KF - 40, "*y* (cm)", "op-l s-c", "start", 26);
     line(F, XF0 - 8, YF - H * KF, XF0, YF - H * KF, "k-dim", 2.5);
     lab(F, XF0 - 14, YF - H * KF + 8, fr(H * 100, 0), "t-sous s-c", "end", 22);
@@ -130,8 +130,8 @@ scene("corde", {
     this.fYsL = lab(F, 0, 0, "*y*_{S}", "op-g s-ink", "middle", 30);
     this.fYmL = lab(F, 0, 0, "*y*_{M}", "op-g s-a", "middle", 30);
     this.dec = E("g", {}, F);
-    this.decG1 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" });
-    this.decG2 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" });
+    this.decG1 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 20" });   // 60 de long : un trait court sous l’axe, un blanc sur les nombres, un trait vers la flèche
+    this.decG2 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 20" });
     this.decD = dbl(this.dec, "", "k-a", "droite");
     /* le film en coin */
     const K = (this.K = E("g", {}, C));
@@ -146,7 +146,9 @@ scene("corde", {
     this.kYm = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linejoin": "round" }, K);
     this.kPt = E("circle", { r: 9, class: "s-a" }, K);
     this.kPtT = lab(K, 0, 0, "", "op-l s-a", "end", 26);
-    this.kLab = lab(K, XC0 + 4, YCN - H * KC - 30, "*y*_{S}", "op-s s-c", "start", 22);
+    this.kPtG = line(K, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" });
+    this.kLab = lab(K, XC0 + 4, YCN - H * KC - 30, "*y*_{S}", "op-s s-ink", "start", 22);
+    this.kLab2 = lab(K, 0, 0, "*y*_{M}", "op-s s-a", "middle", 22);
 
     /* ----- le ressort, et l'air devant un haut-parleur ----- */
     const R = (this.gR = E("g", {}, g));
@@ -221,7 +223,7 @@ scene("corde", {
     E("path", { d: "M160 190 L840 190 L790 232 L210 232 Z", class: "s-bg k-ink", "stroke-width": 4 }, Sd);
     line(Sd, 40, 200, 160, 200, "k-ink", 4); line(Sd, 840, 200, 960, 200, "k-ink", 4);
     E("rect", { x: this.sX - 26, y: 232, width: 52, height: 22, class: "s-ink" }, Sd);
-    lab(Sd, this.sX + 44, 252, "sonde", "op-s s-c", "start", 22);
+    lab(Sd, this.sX, 222, "sonde", "op-s s-c", "middle", 22);
     line(Sd, 40, 520, 960, 520, "k-ink", 5);
     for (let x = 60; x < 960; x += 40) line(Sd, x, 520, x - 24, 548, "k-dim", 2.5);
     lab(Sd, 130, 590, "fond", "op-s s-c", "middle", 22);
@@ -296,7 +298,7 @@ scene("corde", {
     /* les deux flèches de vitesse */
     if (p.fl) {
       const d = p.rub[0], x = X(d ? d.x : 1.2), y = yAt(d ? d.x : 1.2);
-      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x - 18, y - 50); this.flVt.setAttribute("text-anchor", "end"); setFx(this.flVt, `ruban : ${fr(H / 0.1, 2)} m·s^{−1}`);
+      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x - 18, y - 50); this.flVt.setAttribute("text-anchor", "end"); setFx(this.flVt, `ruban : ${fr(V_RUBAN, 2)} m·s^{−1}`);
       const xh = X(front(p.t, p.t0)) + 26;
       setL(this.flH, xh, YT - 36, xh + 120, YT - 36); setT(this.flHt, xh, YT - 54); setFx(this.flHt, `bosse : ${fr(V, 1)} m·s^{−1}`);
     }
@@ -336,11 +338,15 @@ scene("corde", {
         this.kYm.setAttribute("d", pathD(b));
         const tt = SENS_T, yy = yCorde(xm, tt, p.geste, p.t0);
         this.kPt.setAttribute("cx", TC(tt).toFixed(1)); this.kPt.setAttribute("cy", (YCN - yy * KC).toFixed(1));
-        setT(this.kPtT, TC(tt) - 16, YCN - yy * KC - 10); setFx(this.kPtT, `${fr(yy * 100, 1)} cm`);
+        this.kPtT.setAttribute("text-anchor", "start"); setT(this.kPtT, TC(0.5) + 16, YCN - yy * KC + 8); setFx(this.kPtT, `${fr(yy * 100, 1)} cm`);
+        setL(this.kPtG, TC(tt), YCN - yy * KC, TC(0.5) + 10, YCN - yy * KC);
+        const yTop = YCN - H * KC - 12;
+        setT(this.kLab, TC(p.t0 + 0.1), yTop); this.kLab.setAttribute("text-anchor", "middle");
+        setT(this.kLab2, TC(debut(xm, p.t0) + 0.1), yTop);
       }
       show(this.kYm, p.ym && xm ? 1 : 0); show(this.kPt, p.ym && p.pt && xm ? 1 : 0); show(this.kPtT, p.ym && p.pt && xm ? 1 : 0);
-      show(this.kLab, 1);
-      setFx(this.kLab, p.ym ? "*y*_{M}" : "*y*_{S}");
+      show(this.kLab, 1); show(this.kLab2, p.ym && xm ? 1 : 0); show(this.kPtG, p.ym && p.pt && xm ? 1 : 0);
+      if (!(p.ym && xm)) { setT(this.kLab, XC0 + 4, YCN - H * KC - 30); this.kLab.setAttribute("text-anchor", "start"); }
     }
   },
 
@@ -371,7 +377,7 @@ scene("corde", {
   renderCloche(p) {
     const air = clamp(p.air, 0, 1);
     this.kDots.forEach((d, k) => show(d, k / this.kDots.length < air ? 1 : 0));
-    this.kArcs.forEach((a) => { a.setAttribute("stroke-width", (1.5 + 5.5 * air).toFixed(2)); a.style.opacity = (0.25 + 0.75 * air).toFixed(2); });
+    this.kArcs.forEach((a) => { a.setAttribute("stroke-width", (1.5 + 5.5 * air).toFixed(2)); a.style.opacity = air.toFixed(2); });
     const ang = Math.sin(p.marteau * Math.PI * 16) * 0.7, hx = 500 + Math.sin(ang) * 40, hy = 326 + Math.cos(ang) * 40;
     setL(this.kHam, 500, 326, hx, hy);
   },
@@ -388,10 +394,11 @@ scene("corde", {
   /* ---------- le jeu `sonde` ---------- */
   renderSonde(p) {
     const t = p.ts, y = this.sY0 + 40 + (this.sY1 - this.sY0 - 40) * (t < 0.5 ? 2 * t : 2 - 2 * t);
-    const x = this.sX, q = []; for (let k = 0; k <= 10; k++) { const a = -0.7 + (1.4 * k) / 10; q.push([x + Math.sin(a) * 120, y + (1 - Math.cos(a)) * 40 - 20]); }
+    const x = this.sX, sg = t < 0.5 ? 1 : -1, q = [];   // à l’aller le front est en ∪ (le milieu en avant), au retour en ∩
+    for (let k = 0; k <= 10; k++) { const a = -0.7 + (1.4 * k) / 10; q.push([x + Math.sin(a) * 120, y + sg * (20 - (1 - Math.cos(a)) * 40)]); }
     this.sSal.setAttribute("d", pathD(q)); show(this.sSal, t > 0.01 && t < 0.99 ? 1 : 0);
-    setL(this.sAller, 400, this.sY0 + 50, 400, this.sY1 - 10); setT(this.sAllerT, 380, 380);
-    setL(this.sRetour, 600, this.sY1 - 10, 600, this.sY0 + 50); setT(this.sRetourT, 620, 380);
+    setL(this.sAller, 400, this.sY0 + 70, 400, this.sY1 - 10); setT(this.sAllerT, 380, 380);
+    setL(this.sRetour, 600, this.sY1 - 10, 600, this.sY0 + 70); setT(this.sRetourT, 620, 380);
     show(this.sAller, p.aller); show(this.sAllerT, p.aller); show(this.sRetour, p.retour); show(this.sRetourT, p.retour);
   },
 });

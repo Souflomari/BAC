@@ -126,7 +126,7 @@ SONDE.deux = SONDE.v * SONDE.dt;                      // 120 m : l'aller et le r
 SONDE.L = SONDE.deux / 2;                             // 60 m
 
 /* ---------- les sujets du bac ---------- */
-export const S22 = { L: 0.85, div: 0.5e-3, a: 2, b: 7 };      // (a) au 2ᵉ trait, (b) au 7ᵉ
+export const S22 = { L: 0.85, div: 0.5e-3, a: 1, b: 6 };      // (a) sur le 2ᵉ trait vertical (le cadre est le 1ᵉʳ), (b) sur le 7ᵉ : X(1) et X(6)
 S22.n = S22.b - S22.a;                                // 5 divisions
 S22.dt = S22.n * S22.div;                             // 2,5 ms
 S22.v = S22.L / S22.dt;                               // 340 m.s⁻¹
@@ -137,12 +137,13 @@ S24.fauxFin = (S24.n + 1) * S24.div;                  // 2,5 ms
 S24.fauxLarg = S24.div;                               // 0,5 ms
 S24.vtau = S24.v * S24.tau;                           // 0,68 m
 S24.fauxDv = S24.d / S24.v;                           // 8,4 ms
-/** deux chiffres significatifs, comme τ : 1,085 n'est jamais affiché */
+/** deux chiffres significatifs (une durée lue sur l’écran) */
 export const ar2 = (x) => Number((x * (1 + 1e-9)).toPrecision(2));
+export const ar3 = (x) => Number((x * (1 + 1e-9)).toPrecision(3));
 S24.l = (S24.d - S24.vtau) / 2;                       // 1,085 m
-S24.lAff = ar2(S24.l);                                // 1,1 m
-S24.fauxSigne = ar2((S24.d + S24.vtau) / 2);          // 1,8 m
-S24.fauxDemi = ar2(S24.d - S24.vtau);                 // 2,2 m
+S24.lAff = ar3(S24.l);    // 1,09 m : ℓ est une différence (2,85 − 0,68 = 2,17), il garde ses trois chiffres
+S24.fauxSigne = ar3((S24.d + S24.vtau) / 2);          // 1,77 m
+S24.fauxDemi = ar3(S24.d - S24.vtau);                 // 2,17 m
 S24.bareme = [0.25, 1, 0.5, 0.75];
 
 /* ---------- le bilan : trois copies ---------- */
@@ -153,7 +154,8 @@ COPIE_Q1.fauxDouble = 2 * COPIE_Q1.faux;              // 1,2 m
 
 /* ---------- ce qu'il faut savoir : g(t) = f(t − 2) ---------- */
 export const SAV = { t1: 1, t2: 3, h: 2, a: 2 };
-SAV.apres = SAV.t2 + SAV.a;                           // 5
+SAV.pic = (SAV.t1 + SAV.t2) / 2;                   // 2 : le sommet de la bosse de f
+SAV.apres = SAV.pic + SAV.a;                          // 4 : le sommet de g. g(4) = f(2) = 2, alors qu’un décalage à gauche donnerait f(6) = 0
 export const fSav = (t) => (t <= SAV.t1 || t >= SAV.t2 ? 0 : (SAV.h * (1 - Math.abs(t - (SAV.t1 + SAV.t2) / 2) / ((SAV.t2 - SAV.t1) / 2))));
 export const gSav = (t) => fSav(t - SAV.a);
 
