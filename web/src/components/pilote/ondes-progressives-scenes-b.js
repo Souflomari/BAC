@@ -138,6 +138,7 @@ scene("courbe", {
       [m1, m2].forEach((m, i) => {
         this.oM[i].g.setAttribute("transform", `translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`);
         setT(this.oM[i].l, m.x, m.y - 34); setT(this.oM[i].v, m.x, m.y + 48); show(this.oM[i].v, k);
+        show(this.oM[i].g, Math.min(1, k * 5)); show(this.oM[i].l, Math.min(1, k * 5));   // avant la réponse, aucun micro n’est posé : le dessin ne choisit pas la disposition
       });
       show(this.oSA, p.sal); show(this.oSB, p.sal);
       const xa = this.oS.X(1), xb = this.oS.X(7), yy = this.oS.Y(4);

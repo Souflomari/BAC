@@ -119,7 +119,7 @@ scene("corde", {
     for (let k = 0; k <= 14; k++) {
       const t = k / 10;
       line(F, TF(t), YF, TF(t), YF + (k % 2 ? 6 : 10), "k-dim", 2.5);
-      if (k % 2 === 0) lab(F, TF(t), YF + 36, k === 0 ? "0" : fr(t, 1), "t-sous s-c", "middle", 22);
+      if (k % 2 === 0) lab(F, TF(t), YF + 34, k === 0 ? "0" : fr(t, 1), "t-sous s-c", "middle", 22);
     }
     lab(F, TF(1.4) + 24, YF + 8, "*t* (s)", "op-l s-c", "start", 26);
     lab(F, XF0 + 12, YF - H * KF - 40, "*y* (cm)", "op-l s-c", "start", 26);
@@ -130,8 +130,8 @@ scene("corde", {
     this.fYsL = lab(F, 0, 0, "*y*_{S}", "op-g s-ink", "middle", 30);
     this.fYmL = lab(F, 0, 0, "*y*_{M}", "op-g s-a", "middle", 30);
     this.dec = E("g", {}, F);
-    this.decG1 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 14" });   // 60 de long : un trait court sous l’axe, un blanc sur les nombres, un trait vers la flèche
-    this.decG2 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 14" });
+    this.decG1 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "8 36 8" });   // 52 de long : un trait court sous l’axe, un blanc sur les nombres (jusqu’à 44), un trait vers la flèche
+    this.decG2 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "8 36 8" });
     this.decD = dbl(this.dec, "", "k-a", "droite");
     /* le film en coin */
     const K = (this.K = E("g", {}, C));
@@ -182,7 +182,9 @@ scene("corde", {
     this.kDots = [];
     for (let k = 0; k < 40; k++) {
       const a = ((k * 137.5) % 360) * (Math.PI / 180), r = 40 + ((k * 61) % 100);
-      this.kDots.push(E("circle", { cx: (500 + Math.cos(a) * r * 1.25).toFixed(1), cy: (330 + Math.sin(a) * r * 0.62).toFixed(1), r: 4.5, class: "s-dim" }, K2));
+      const cx = 500 + Math.cos(a) * r * 1.25, cy = 330 + Math.sin(a) * r * 0.62;
+      if (cx > 436 && cx < 564 && cy > 306 && cy < 474) continue;   // pas d’air sur le réveil (cadran, cloches, marteau)
+      this.kDots.push(E("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 4.5, class: "s-dim" }, K2));
     }
     E("circle", { cx: 500, cy: 420, r: 46, class: "nofill k-ink", "stroke-width": 5 }, K2);
     line(K2, 500, 420, 500, 392, "k-ink", 4); line(K2, 500, 420, 520, 426, "k-ink", 4);
@@ -278,6 +280,9 @@ scene("corde", {
     /* le front et sa cote */
     const f = Math.min(LONG, front(p.fant ? p.ft : p.t, p.t0));
     if (p.front && f > 0) { setL(this.fcL, XS, YCOTE, X(f), YCOTE); setT(this.fcT, X(f) + 14, YCOTE + 9); setFx(this.fcT, `${fr(f, 2)} m`); }
+    /* la cote de la petite bosse de référence (fantôme) : en encre pointillée, comme elle ; sinon, en accent */
+    this.fcL.setAttribute("class", p.fant ? "k-ink" : "k-a"); this.fcT.setAttribute("class", "op-l " + (p.fant ? "s-ink" : "s-a"));
+    if (p.fant) this.fcL.setAttribute("stroke-dasharray", "10 8"); else this.fcL.removeAttribute("stroke-dasharray");
     show(this.fc, p.front && f > 0 ? 1 : 0);
     /* une photo plus ancienne */
     const t2 = p.photo[0];
@@ -324,7 +329,7 @@ scene("corde", {
       show(this.fYm, p.ym && xm ? 1 : 0);
       if (!(p.ym && xm)) show(this.fYmL, 0);
       /* la double flèche de τ, du début de y_S au début de y_M */
-      const a0 = p.t0, a1 = debut(xm || FILM.x, p.t0), yy = YF + 54;
+      const a0 = p.t0, a1 = debut(xm || FILM.x, p.t0), yy = YF + 52;
       setL(this.decG1, TF(a0), YF, TF(a0), yy); setL(this.decG2, TF(a1), YF, TF(a1), yy);
       this.decD.set(TF(a0), TF(a1), yy, `τ = ${fr(a1 - a0, 2)} s`);
       show(this.dec, p.dec > 0.5 ? 1 : 0);
@@ -359,7 +364,8 @@ scene("corde", {
     show(this.rAxe, air ? 0 : 1); show(this.rAir, air ? 1 : 0); show(this.rHP, air ? 1 : 0);
     show(this.rPist, air ? 0 : 1);
     this.rSp.forEach((l, i) => { setL(l, xi(i), cy - 44, xi(i), cy + 44); show(l, air ? 0 : 1); });
-    this.rDots.forEach((d) => { d.c.setAttribute("cx", xi(d.i).toFixed(1)); d.c.setAttribute("cy", (cy - 80 + d.j * 40).toFixed(1)); });
+    this.rDots.forEach((d) => { d.c.setAttribute("cx", (xi(d.i) + 40).toFixed(1));   // les points d’air commencent après la membrane (140 + 9, qui avance de 24 au plus)
+      d.c.setAttribute("cy", (cy - 80 + d.j * 40).toFixed(1)); });
     const mem = Dm * bump(pos + 1, W);
     this.rMem.setAttribute("transform", `translate(${(mem * 0.8).toFixed(1)} 0)`);
     this.rPist.setAttribute("x", (x0 - 40 + mem).toFixed(1)); this.rPist.setAttribute("y", cy - 55);

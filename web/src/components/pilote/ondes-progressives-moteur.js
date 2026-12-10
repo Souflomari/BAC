@@ -87,13 +87,13 @@ return monterLecon(root, (ctx) => {
   const conv = (p) => p
     .replace(/\*([^*\s][^*]*)\*\/\*([^*\s][^*]*)\*/g, '<span class="nw"><i>$1</i>/<i>$2</i></span>')   // *d*/*τ* ne se coupe pas
     .replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
-    .replace(/<\/i>(?= )/g, "</i>\u200a")   // la lettre italique avale l’espace qui la suit : une espace très fine en plus
     .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
     .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>");
   const ix = (s) => (typeof s !== "string" ? s : s
     .split(/(<[^>]+>|\[\[[^\]]*\]\])/)
     .map((p, i) => (i % 2 ? p : conv(p)))
-    .join(""));
+    .join("")
+    .replace(/<\/i>(?= )/g, "</i>\u200a"));   // la lettre italique avale l’espace qui la suit (écrit en *x* ou en <i>x</i>) : une espace très fine en plus
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
   const saut = (cle, vers, oui, non) => ({
@@ -130,7 +130,7 @@ return monterLecon(root, (ctx) => {
   const STEPS = [
     /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
     { cle: "sav-test", beat: 0, scene: "courbe", set: CB({ jeu: "transl", tit: "Une courbe et sa translatée", sub: "", tr: 0 }), sujet: "le graphe de f(t − 2) est celui de f décalé vers la droite",
-      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `La bosse noire est la courbe de *f*. On trace *g*(*t*) = *f*(*t* − ${svA}).`],
+      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `La bosse noire est la courbe de *f*. On trace <span class="nw">*g*(*t*) = *f*(*t* − ${svA})</span>.`],
       verifie: {
         label: ix(`Le graphe de *g* est celui de *f* décalé de ${svA}…`),
         ...VF([
@@ -207,7 +207,7 @@ return monterLecon(root, (ctx) => {
         label: "Le son est une onde mécanique…",
         reveal: [{ p: { dir: 1 }, d: 600 }],
         ...VF([
-          ["longitudinale", true, "Oui : l’air se comprime et se dilate dans la direction où le son avance."],
+          ["longitudinale", true, "Oui : dans l’air, la compression et la dilatation se font dans la direction où le son avance."],
           ["transversale", false, "Tu transposes la corde au son. Sur la corde, les points se déplacent perpendiculairement à la propagation ; pour le son, l’air se comprime et se dilate dans la direction où le son avance.", "Dans quelle direction l’air se comprime-t-il, par rapport à celle où le son avance ?"],
           ["longitudinale dans l’eau, transversale dans l’air", false, "Dans l’air comme dans l’eau, le fluide se comprime dans la direction de propagation.", "La nature de l’onde change-t-elle avec le milieu qui la porte ?"],
         ]),
@@ -249,7 +249,7 @@ return monterLecon(root, (ctx) => {
           [`plus loin que ${f1S} m`, "Tu penses qu’un geste plus fort va plus vite. La corde fixe la vitesse, pas la main."],
           [`moins loin que ${f1S} m`, "Tu penses qu’un geste plus ample est plus lent. Là encore, la corde fixe la vitesse."],
         ]),
-        apres: { html: "<p><b>La célérité ne dépend pas de la source : ni de l’[[amplitude|amplitude]] du geste, ni de sa forme.</b></p>" },
+        apres: { html: "<p><b>La célérité ne dépend pas de la source : ni de <span class=\"nw\">l’[[amplitude|amplitude]]</span> du geste, ni de sa forme.</b></p>" },
       } },
     { cle: "deux-vitesses", beat: 4, scene: "corde", set: CO({ tit: "Deux vitesses", sub: subV, rub: [{ x: X_RUBAN, l: "" }], t: RUBAN_DEB + T_MONTEE / 2, trace: 1 }), sujet: "la vitesse d’un point du milieu n’est pas la célérité",
       text: [`Le ruban monte de ${hS} cm en ${tmS} s.`],
@@ -270,7 +270,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { eclair: 1 }, d: 400 }, { p: { onde: 1, eclair: 0 }, d: 3600 }],
         ...BET([
           ["moins vite", "Tu penses que l’eau freine l’onde. Ce qui compte, c’est la facilité avec laquelle le milieu se comprime : l’eau se laisse bien moins comprimer que l’air, et elle transmet la perturbation plus vite."],
-          ["plus vite", "Oui : l’eau se laisse bien moins comprimer que l’air, elle transmet la perturbation plus vite.", 1],
+          ["plus vite", "Oui : dans l’eau, la perturbation passe plus vite, car l’eau se laisse bien moins comprimer que l’air.", 1],
           ["aussi vite", "Tu penses que la célérité est propre à l’onde. Elle dépend du milieu : l’eau et l’air n’ont pas la même."],
         ]),
         apres: { html: `<p>Ils trouvent environ ${vEau} ${um} dans l’eau, plus de ${FOIS} fois la célérité dans l’air. La célérité dépend du milieu : de sa nature et de son état. L’eau, bien moins compressible que l’air, transmet le son plus vite.</p>` },
@@ -394,7 +394,7 @@ return monterLecon(root, (ctx) => {
           [`${bF} ms`, false, "Tu as pris le début de A et la fin de B : la salve B finit une division après son début. Compare deux débuts.", "Où commence la salve B, et où finit-elle ?"],
           [`${bL} ms`, false, "Tu as lu la largeur d’une salve, une division. Le décalage compte les divisions entre les deux débuts.", "Combien de divisions séparent le début de A du début de B ?"],
         ]),
-        apres: { html: `<p><i>τ</i> = ${bN} × ${bDiv} = ${bTau} ms. Les micros sont à <i>d</i> = ${bd} m : <i>v</i> = <i>d</i>/<i>τ</i> = ${bd} / (${bTau} × 10⁻³) = ${bV} ${um}.</p><p>On compare deux débuts, jamais un début et une fin. Au bac, l’échelle s’appelle la « sensibilité horizontale » : ici ${bDiv} ms par division.</p>` },
+        apres: { html: `<p><i>τ</i> = ${bN} × ${bDiv} = ${bTau} ms. Les micros sont à <i>d</i> = ${bd} m : <i>v</i> = <span class="nw"><i>d</i>/<i>τ</i></span> = <span class="nw">${bd} / (${bTau} × 10⁻³)</span> = ${bV} ${um}.</p><p>On compare deux débuts, jamais un début et une fin. Au bac, l’échelle s’appelle la « sensibilité horizontale » : ici ${bDiv} ms par division.</p>` },
       } },
     { cle: "echo-pari", beat: 8, scene: "corde", set: CO({ jeu: "sonde", tit: "Un sondeur", sub: `Δt = ${sDt} ms · v = ${sV} ${sv(um)}` }), sujet: "l’écho compte deux trajets",
       text: ["La sonde émet une salve vers le fond.", `Elle reçoit l’écho ${sDt} ms plus tard.`],
@@ -410,7 +410,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 9. Retour à l'énigme (1 étape) ===== */
-    { cle: "retour", beat: 9, scene: "corde", set: CO({ tit: "Retour à l’énigme", sub: `ruban à ${fr(X_RUBAN, 2)} m · τ = ${fr(X_RUBAN / V, 2)} s`, rub: [{ x: X_RUBAN, l: "" }], film: X_RUBAN, ys: "grand", ym: 1, trace: 1, t: 0 }),
+    { cle: "retour", beat: 9, scene: "corde", set: CO({ tit: "Retour à l’énigme", sub: `ruban à ${fr(X_RUBAN, 2)} m · τ = ${fr(X_RUBAN / V, 2)} s`, rub: [{ x: X_RUBAN, l: "M" }], film: X_RUBAN, ys: "grand", ym: 1, trace: 1, t: 0 }),
       seq: [{ p: { t: 1.0 }, d: 5000, w: 300 }, { p: { dec: 1 }, d: 700 }],
       text: ["La même course revient.", `Le film du ruban est celui de la main, décalé de ${tauS} s ; sa trace est restée verticale, à ${fr(X_RUBAN, 2)} m.`,
         { t: "Une onde transporte un geste et de l’énergie, pas de matière : chaque point refait le geste de la source, plus tard de *τ* = *d*/*v*.", fort: true }] },
@@ -498,7 +498,7 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
         ...VF([
-          [`les deux trajets : *L* = *v*·Δ*t*/2 = ${cq1J} m`, true, `Oui : l’onde fait l’aller et le retour, donc *L* = *v*·Δ*t*/2 = ${cq1J} m.`],
+          [`les deux trajets : *L* = *v*·Δ*t*/2 = ${cq1J} m`, true, `Oui : pendant l’écho, l’onde fait l’aller et le retour, donc *L* = *v*·Δ*t*/2 = ${cq1J} m.`],
           [`le facteur 2 : *L* = 2·*v*·Δ*t* = ${cq1D} m`, false, "Tu as multiplié par 2 au lieu de diviser. La distance parcourue est le double de la profondeur.", "La distance parcourue est-elle le double ou la moitié de la profondeur ?"],
           ["aucune : *L* = *v*·Δ*t* pour un écho", false, "Pour un écho, *v*·Δ*t* est la distance de l’aller et du retour, pas la profondeur.", "Combien de trajets la salve fait-elle entre l’émission et l’écho ?"],
         ]),
@@ -509,7 +509,7 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
         ...VF([
-          ["aucune : les deux directions coïncident", true, "Oui : c’est la définition d’une onde longitudinale, et le son en est un exemple."],
+          ["aucune : les deux directions coïncident", true, "Oui : dans une onde longitudinale, par définition, les deux directions coïncident ; le son en est un exemple."],
           ["les directions : elles sont perpendiculaires", false, "Perpendiculaires, c’est la définition d’une onde transversale. La copie dit bien « la même direction ».", "Dans une onde longitudinale, que dit-on de la direction de la perturbation ?"],
           ["l’exemple : le son dans l’air est transversal", false, "Le son est une onde longitudinale : l’air se comprime et se dilate dans la direction de propagation.", "Dans quelle direction l’air se comprime-t-il ?"],
         ]),
