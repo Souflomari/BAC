@@ -135,9 +135,9 @@ const LIST = {
         lines: [LN({ h: T.K_TVI }, "l1", { dash: "9 7" })],
         pts: [...AB(), ...T.CUB.r.map((r, i) => P(r, 0, "p3", { drop: "x" }))],
         tx: [TX("*f*(*a*)", "lect", { at: [T.A.x, T.A.y], dx: -14, dy: 6, anc: "end" }), TX("*f*(*b*)", "lect", { at: [T.B.x, T.B.y], dx: 16, dy: 6 }), TX("*k*", "l1", { px: [PL.x1 - 14, 0], anc: "end", ay: T.K_TVI, dy: -14 }),
-          TX("wenigstens eine reelle Wurzel", "rv1", { px: [500, 124], anc: "middle", cls: "t-lab2 s-ink" }),
-          TX("au moins une racine réelle", "rv2", { px: [500, 144], anc: "middle", cls: "t-lab2 s-a" }),
-          TX("3 solutions", "lab", { at: [(T.CUB.r[0] + T.CUB.r[1]) / 2 + 0.55, 2.4], anc: "middle" })],
+          TX("wenigstens eine reelle Wurzel", "rv1", { px: [440, PL.y0 + 36], anc: "middle", cls: "t-lab2 s-ink tv-halo" }),
+          TX("au moins une racine réelle", "rv2", { px: [440, PL.y0 + 72], anc: "middle", cls: "t-lab2 s-a tv-halo" }),
+          TX("3 solutions", "lab", { at: [(T.CUB.r[0] + T.CUB.r[1]) / 2 + 0.55, 1.6], anc: "middle" })],
       };
     } },
   mono: { titre: "Strictement croissante", sous: "*f* continue sur [0 ; 4]", xl: "*x*", yl: "*y*",
@@ -245,7 +245,9 @@ scene("courbe", {
   p: { f: "sentier", c1: 0, c2: 0, c3: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, pm: 0, l1: 0, l2: 0, sg: 0, bd: 0, sgn: 0, rv1: 0, rv2: 0, lab: 0, lect: 0, cx: 0, cur: 0, z: 0, r: 2, dt: 0, n: 0, zn: 0 },
   build(g) {
     this.ti = titre(g, "", "");
-    this.ti2 = fx(g, 500, 118, "", "t-sous", "middle");
+    // au téléphone, titre et sous-titre montent à 11 px réels et se touchent à 28 unités d'écart : un peu d'air entre les deux
+    this.ti.S.setAttribute("y", 116);
+    this.ti2 = fx(g, 500, 138, "", "t-sous", "middle");
     this.ax = E("g", {}, g);
     E("line", { x1: PL.x0, x2: PL.x1, y1: PL.y1, y2: PL.y1, class: "k-dim", "stroke-width": 1.6 }, this.ax);
     this.axL = E("line", { x1: PL.x0, x2: PL.x0, y1: PL.y0, y2: PL.y1, class: "k-dim", "stroke-width": 1.6 }, this.ax);
