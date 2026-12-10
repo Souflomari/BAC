@@ -252,11 +252,12 @@ export function scenesA(ctx, O) {
       this.curCv = E("path", { class: "k-a nofill", "stroke-width": 3.4, "stroke-linejoin": "round" }, this.cg);
       this.curDot = E("circle", { r: 8, class: "s-a" }, this.cg);
       this.pts = [0, 1, 2, 3].map(() => E("circle", { r: 7, class: "s-a" }, this.cg));
-      this.tPts = [0, 1, 2, 3].map(() => fx(g, 0, 0, "", "t-lab s-ink ed-halo", "start"));
-      this.tAsy = fx(g, 0, 0, "", "t-lab2 s-ink ed-halo", "end");
-      this.tLect = [0, 1].map(() => fx(g, PL.x0 + 18, PL.y0 + 30, "", "t-lab2 s-ink ed-halo", "start"));
-      // halo large : les tirets du champ ne traversent plus les étiquettes
-      [this.tAsy, ...this.tLect].forEach((t) => { t.style.strokeWidth = "16px"; });
+      // chaque étiquette a un fond uni (rectangle sous le texte) : le tracé et les tirets ne la traversent pas
+      // (un halo en contour se découpe par morceaux sur les lettres italiques)
+      const etiquette = (x, y, cls, anchor) => { const r = E("rect", { class: "ed-fond", rx: 3 }, g); r.style.opacity = 0; const t = fx(g, x, y, "", cls, anchor); t.__fond = r; return t; };
+      this.tPts = [0, 1, 2, 3].map(() => etiquette(0, 0, "t-lab s-ink", "start"));
+      this.tAsy = etiquette(0, 0, "t-lab2 s-ink", "end");
+      this.tLect = [0, 1].map(() => etiquette(PL.x0 + 18, PL.y0 + 30, "t-lab2 s-ink", "start"));
       this.tNote = fx(g, PL.x1 - 18, PL.y1 - 18, "", "t-lab2 s-ink ed-halo", "end");
     },
     chemin(fn, dom, W, X, Y) {
@@ -314,6 +315,7 @@ export function scenesA(ctx, O) {
             const seg = this.fldSegs[idx++];
             seg.setAttribute("x1", fi(cx - dx)); seg.setAttribute("y1", fi(cy - dy));
             seg.setAttribute("x2", fi(cx + dx)); seg.setAttribute("y2", fi(cy + dy));
+            seg.__box = [cx - Math.abs(dx), cy - Math.abs(dy), cx + Math.abs(dx), cy + Math.abs(dy)];
           }
         }
         show(this.fldG, p.field);
@@ -362,6 +364,22 @@ export function scenesA(ctx, O) {
         setFx(t, P.lab || ""); show(el, vis); show(t, P.lab ? vis : 0);
       });
       setFx(this.tNote, f.note || ""); show(this.tNote, f.note ? p.note : 0);
+      // le fond de chaque étiquette visible, et les tirets du champ qui passeraient dessous (effacés)
+      const sous = [];
+      [this.tAsy, ...this.tLect, ...this.tPts].forEach((t) => {
+        const r = t.__fond, o = +t.style.opacity || 0;
+        let b = null;
+        if (o > 0.01) { try { b = t.getBBox(); } catch (e) { /* pas encore mis en page */ } }
+        if (!b || !(b.width > 0)) { r.style.opacity = 0; return; }
+        r.setAttribute("x", fi(b.x - 4)); r.setAttribute("y", fi(b.y - 2)); r.setAttribute("width", fi(b.width + 8)); r.setAttribute("height", fi(b.height + 4));
+        r.style.opacity = o;
+        sous.push([b.x - 6, b.y - 4, b.x + b.width + 6, b.y + b.height + 4]);
+      });
+      this.fldSegs.forEach((seg) => {
+        const b = seg.__box;
+        const cache = b && sous.some((r) => b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]);
+        seg.setAttribute("opacity", cache ? 0 : 1);
+      });
     },
   });
 }

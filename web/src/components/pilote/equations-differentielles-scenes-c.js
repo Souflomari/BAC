@@ -9,7 +9,7 @@ export const ACQUIS = [
   ["*y*′ = *ay* a pour solutions *y*(*x*) = *C**e*^{*ax*} (*C* ∈ ℝ).", "Une équation différentielle donne une famille ; une condition fixe *C*."],
   ["*y*′ = *ay* + *b* (*a* ≠ 0) : solutions *y*(*x*) = *C**e*^{*ax*} − *b*/*a*.", "Le palier vaut −*b*/*a*, jamais *b* seul."],
   ["*y*″ + *ω*^{2}*y* = 0 (*ω* > 0) : *A* cos(*ωx*) + *B* sin(*ωx*).", "Deux conditions initiales : *A* = *y*(0) et *B* = *y*′(0)/*ω*."],
-  ["*y*″ + *ay*′ + *by* = 0 : équation caractéristique *r*^{2} + *ar* + *b* = 0.", "Δ > 0 : *Ae*^{*r*₁*x*} + *Be*^{*r*₂*x*} ; Δ = 0 : (*Ax* + *B*)*e*^{*r*₀*x*}."],
+  ["*y*″ + *ay*′ + *by* = 0 : équation caractéristique *r*^{2} + *ar* + *b* = 0.", "Δ > 0, racines *r* et *s* : *Ae*^{*rx*} + *Be*^{*sx*} ; Δ = 0, racine double *r* : (*Ax* + *B*)*e*^{*rx*}."],
   ["Δ < 0 (*r* = α ± *i*β) : *e*^{α*x*}(*A* cos β*x* + *B* sin β*x*).", "En *x* = 0 : *A* = *y*(0) et *y*′(0) = α*A* + β*B*."],
   ["En SM, un changement de fonction *z* = *y* − *g* ramène au cours.", "Et en physique, on reconnaît les équations RC, RL et LC."],
 ];

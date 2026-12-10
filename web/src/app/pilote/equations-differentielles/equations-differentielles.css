@@ -14,7 +14,7 @@
 .pilote[data-pilote="equations-differentielles"] .lg-copie p { margin: 0; }
 .dark .pilote[data-pilote="equations-differentielles"] .lg-copie { background: var(--color-surface-container-high); }
 
-.pilote[data-pilote="equations-differentielles"] [data-pilote-scene] .ed-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 6px; stroke-linejoin: round; }
+.pilote[data-pilote="equations-differentielles"] [data-pilote-scene] .ed-fond { fill: var(--st-bg); }
 
 @media (max-width: 639px) {
   .pilote[data-pilote="equations-differentielles"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
