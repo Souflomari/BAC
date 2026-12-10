@@ -60,12 +60,13 @@ leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour ver
 | 4 | `maths/nombres-complexes-2` (forme trigonométrique, transformations) | `complexes-2` | maths B2 | PC, SVT, SM | faite par Claude (entrée dans la branche de travail le 2026-12-08) | | |
 | 5 | `maths/equations-differentielles` | `equations-differentielles` | maths A8 | SM, puis PC et SVT | à faire | | |
 | 6 | RLC série en régime forcé (aucun dossier de contenu : partir de la fiche et du cadre `pc-sm`) | `rlc-force` | physique E4 | SM | à faire | | |
-| 7 | `maths/derivabilite-etude-fonctions` (dérivation et étude de fonctions) | `derivation` | maths A3, A4 | toutes | à faire | | |
+| 7 | `maths/derivabilite-etude-fonctions` (dérivation et étude de fonctions) | `derivation` | maths A3, A4 | toutes | fait | 30 | Plan et premier jet complet (fiche A4, 35 étapes, 7 gabarits ; parcours desktop/mobile, captures et contrôles locaux verts ; contrôles POSIX laissés à la CI). A3 et A5 coupés en ligne 13. |
 | 8 | `maths/limites-continuite` (limites, continuité en un point) | `limites` | maths A2 | toutes | faite par Claude (entrée dans la branche de travail le 2026-12-08) | | |
 | 9 | `pc/transformations-lentes-rapides` et `pc/suivi-temporel-vitesse` (cinétique) | `cinetique` | chimie C1, C2 | toutes | prise par Claude le 2026-12-08 (branche `lecon/cinetique`, payée par le crédit de l'API) : ne la commence pas | | |
 | 10 | `pc/ondes-mecaniques-progressives` | `ondes-progressives` | physique O1 | toutes | à faire | | |
 | 11 | `maths/limites-continuite`, seconde leçon : continuité sur un intervalle, théorème des valeurs intermédiaires, unicité ; dichotomie en SM (squelette au §1.5 du plan des limites) | `tvi` | maths A2 | toutes | à faire (plan à écrire) | | |
 | 12 | `maths/nombres-complexes-2`, seconde leçon : linéarisation, formules d'Euler, ensembles de points ; puis la partie SM (§10 point 1 du plan des complexes 2) | `complexes-3` | maths B2 | toutes, puis SM | à faire (plan à écrire) | | |
+| 13 | `maths/derivabilite-etude-fonctions`, seconde leçon : fonction réciproque (A3, toutes filières), puis théorème de Rolle, TAF et IAF (A5, SM ; squelette au §1.5 du plan de dérivation) | `reciproque` | maths A3, A5 | toutes, puis SM | à faire (plan à écrire) | | |
 
 Si un chapitre ne tient pas en 35 étapes, il se coupe en deux leçons : ajoute la seconde ici, à faire.
 
