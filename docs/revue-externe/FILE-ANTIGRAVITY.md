@@ -88,8 +88,8 @@ vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
 | 7 | exponentielle | `antigravity/cles-exponentielle` | fait | 45 | 150/150 accords (39 leçon, 111 exercices ; 6 écrans lus), 0 clé fausse, 8 ambiguës en accord (dont `X-exp-trinome-ineq-1-2` sur `2 × 0,69` vs `ln 4 ≈ 1,39`), 0 erreur propre, 0 sans réponse. |
 | 8 | suites | `antigravity/cles-suites` | fait | 46 | 133/133 accords (31 leçon, 102 exercices ; 1 écran lu), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
 | 9 | complexes | `antigravity/cles-complexes` | fait | 47 | 126/126 accords (42 leçon, 84 exercices ; 3 écrans lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
-| 10 | expression-genetique | `antigravity/cles-expression-genetique` | à faire | | |
-| 11 | meiose | `antigravity/cles-meiose` | à faire | | |
+| 10 | expression-genetique | `antigravity/cles-expression-genetique` | fait | 48 | 96/96 accords (18 leçon, 78 exercices ; 6 écrans et 3 figures lus), 0 clé fausse, 1 ambiguë en accord (`L-pari-brin`), 0 erreur propre, 0 sans réponse. |
+| 11 | meiose | `antigravity/cles-meiose` | fait | 49 | 131/131 accords (40 leçon, 91 exercices ; 9 écrans et 9 figures lus), 0 clé fausse, 2 ambiguës en accord (`X-meiose-document-1-3`, `X-meiose-document-2-3`), 0 erreur propre, 0 sans réponse. |
 | 12 | transmission | `antigravity/cles-transmission` | à faire | | |
 
 ## Lot 1 — corriger (fermé : repris par Claude le 2026-12-03)
