@@ -84,7 +84,7 @@ vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
 | 3 | radioactivite | `antigravity/cles-radioactivite` | fait | 39 | 122/122 accords (17 leçon, 105 exercices ; 6 écrans et 9 figures lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
 | 4 | noyaux | `antigravity/cles-noyaux` | fait | 42 | 132/132 accords (33 leçon, 99 exercices ; 6 écrans et 6 figures lus), 0 clé fausse, 3 ambiguës en accord (`L-rn-po`, `L-bilan-masse`, `L-deux-routes`), 0 erreur propre, 0 sans réponse. |
 | 5 | transformations-non-totales | `antigravity/cles-transformations-non-totales` | fait | 43 | 119/119 accords (38 leçon, 81 exercices ; 10 écrans lus), 0 clé fausse, 1 ambiguë en accord (`L-tau-formule`), 0 erreur propre, 0 sans réponse. |
-| 6 | logarithme | `antigravity/cles-logarithme` | à faire | | |
+| 6 | logarithme | `antigravity/cles-logarithme` | fait | 44 | 144/144 accords (25 leçon, 119 exercices ; 10 écrans lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
 | 7 | exponentielle | `antigravity/cles-exponentielle` | à faire | | |
 | 8 | suites | `antigravity/cles-suites` | à faire | | |
 | 9 | complexes | `antigravity/cles-complexes` | à faire | | |
