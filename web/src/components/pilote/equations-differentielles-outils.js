@@ -65,7 +65,8 @@ RAP.palier = -RAP.b / RAP.a;                                         // 5
 RAP.c = RAP.y0 - RAP.palier;                                         // 3
 
 /* ---------- 4. 2nd ordre ---------- */
-export const OSC9 = { om2: 9, om: 3 };
+export const OSC = { A: 2, om: 2 };                                  // y'' = -4y : 2 cos 2x
+export const OSC9 = { om2: 9, om: 3, A: 2 };
 export const OSC16 = { om2: 16, om: 4, y0: 3, yp0: 8 };
 OSC16.A = OSC16.y0;                                                  // 3
 OSC16.B = OSC16.yp0 / OSC16.om;                                      // 2
@@ -88,7 +89,11 @@ DNEG.B_SansAlpha = DNEG.yp0 / DNEG.beta;                             // −1/3
 DNEG.B_Sgn = (DNEG.yp0 + DNEG.alpha * DNEG.A) / DNEG.beta;           // −5/3
 
 /* ---------- 5. SM (1.3.20), bac et bilan ---------- */
-export const SM2 = { k: 2, rhs: 4 };
+export const SM1 = { a: 2, c: 4 };                                   // y' - a y = c x, z = y + p x + q
+SM1.p = SM1.c / SM1.a;                                               // 2
+SM1.q = SM1.p / SM1.a;                                               // 1
+export const SM2 = { k: 2, rhs: 4, A: 1, B: -0.5 };
+SM2.y0 = SM2.A + SM2.B + SM2.k;                                      // 2,5
 export const BAC22 = { r0: 1, y0: 1, yp0: 2 };
 BAC22.B = BAC22.y0;                                                  // 1
 BAC22.A = BAC22.yp0 - BAC22.r0 * BAC22.B;                            // 1
@@ -100,6 +105,7 @@ BAC2.B_SansAlpha = BAC2.yp0 / BAC2.beta;                             // 5/3
 BAC2.B_Sgn = (BAC2.yp0 + BAC2.alpha * BAC2.A) / BAC2.beta;           // 7/3
 
 /* ---------- 6. fonctions et fenêtres de la scène `ed` ---------- */
+export const RC_E = 6;
 export const FN = {
   cafe: T_CAFE,
   ay: (c) => (x) => c * Math.exp(2 * x),
@@ -108,20 +114,24 @@ export const FN = {
   ayb: (c) => (x) => c * Math.exp(-3 * x) + AYB.palier,
   ayb2: (c) => (x) => c * Math.exp(2 * x) + AYB2.palier,
   cix0: (x) => CIX0.y0 * Math.exp(CIX0.a * (x - CIX0.x0)),
-  rc: (t) => 6 * (1 - Math.exp(-t)),
-  osc: (x) => 2 * Math.cos(2 * x),
-  osc9: (x) => 2 * Math.cos(3 * x),
+  rap: (c) => (x) => c * Math.exp(RAP.a * x) + RAP.palier,
+  rc: (t) => RC_E * (1 - Math.exp(-t)),
+  osc: (x) => OSC.A * Math.cos(OSC.om * x),
+  osc9: (x) => OSC9.A * Math.cos(OSC9.om * x),
   osc16: (x) => OSC16.A * Math.cos(OSC16.om * x) + OSC16.B * Math.sin(OSC16.om * x),
   dpos: (x) => DPOS.A * Math.exp(x) + DPOS.B * Math.exp(2 * x),
   dnulFaux: (x) => Math.exp(-3 * x),
   dnul: (x) => (DNUL.A * x + DNUL.B) * Math.exp(-3 * x),
   dneg: (x) => Math.exp(-2 * x) * (DNEG.A * Math.cos(3 * x) + DNEG.B * Math.sin(3 * x)),
+  dneg0: (x) => Math.exp(DNEG.alpha * x) * Math.cos(DNEG.beta * x),
+  dneg0EnvP: (x) => Math.exp(DNEG.alpha * x),
+  dneg0EnvM: (x) => -Math.exp(DNEG.alpha * x),
   dnegEnvP: (x) => Math.sqrt(DNEG.A ** 2 + DNEG.B ** 2) * Math.exp(-2 * x),
   dnegEnvM: (x) => -Math.sqrt(DNEG.A ** 2 + DNEG.B ** 2) * Math.exp(-2 * x),
-  sm1: (x) => Math.exp(2 * x) - 2 * x - 1,
-  sm2: (x) => Math.exp(x) - 0.5 * Math.exp(2 * x) + SM2.k,
-  bac22: (x) => (x + 1) * Math.exp(x),
-  bac2: (x) => Math.exp(2 * x) * (Math.cos(3 * x) + Math.sin(3 * x)),
+  sm1: (x) => Math.exp(SM1.a * x) - SM1.p * x - SM1.q,
+  sm2: (x) => SM2.A * Math.exp(x) + SM2.B * Math.exp(2 * x) + SM2.k,
+  bac22: (x) => (BAC22.A * x + BAC22.B) * Math.exp(BAC22.r0 * x),
+  bac2: (x) => Math.exp(BAC2.alpha * x) * (BAC2.A * Math.cos(BAC2.beta * x) + BAC2.B * Math.sin(BAC2.beta * x)),
 };
 
 export const FIG = {
@@ -131,6 +141,8 @@ export const FIG = {
   ay3: { fen: () => ({ x0: -1.2, x1: 1.2, y0: -6, y1: 8 }) },
   aym: { fen: () => ({ x0: -0.5, x1: 2.5, y0: -4, y1: 6 }) },
   ayb: { fen: () => ({ x0: 0, x1: 2, y0: 0, y1: 10 }) },
+  ayb1: { fen: () => ({ x0: 0, x1: 2, y0: 0, y1: 10 }) },
+  rap: { fen: () => ({ x0: 0, x1: 2.5, y0: 0, y1: 10 }) },
   ayb2: { fen: () => ({ x0: -1.5, x1: 1.2, y0: -2, y1: 10 }) },
   cix0: { fen: () => ({ x0: 0, x1: 2.5, y0: 0, y1: 12 }) },
   rc: { fen: () => ({ x0: 0, x1: 5, y0: 0, y1: 7.5 }) },
@@ -140,6 +152,7 @@ export const FIG = {
   dpos: { fen: () => ({ x0: -1, x1: 1.2, y0: -4, y1: 3 }) },
   dnul: { fen: () => ({ x0: 0, x1: 2, y0: -1, y1: 2.5 }) },
   dneg: { fen: () => ({ x0: 0, x1: 2.5, y0: -2.5, y1: 3 }) },
+  dneg0: { fen: () => ({ x0: 0, x1: 2.5, y0: -2.5, y1: 3 }) },
   sm1: { fen: () => ({ x0: -1, x1: 1.2, y0: -2, y1: 6 }) },
   sm2: { fen: () => ({ x0: -1.2, x1: 1.2, y0: -1, y1: 6 }) },
   bac22: { fen: () => ({ x0: -2, x1: 1.2, y0: -1, y1: 6 }) },

@@ -14,7 +14,7 @@
 import { monterLecon } from "./noyau";
 import * as T from "./equations-differentielles-outils";
 import { scenesA } from "./equations-differentielles-scenes-a";
-import { scenesC } from "./equations-differentielles-scenes-c";
+import { scenesC, acquisHTML } from "./equations-differentielles-scenes-c";
 
 const { fr, ent, M, outilsScene, fracTxt } = T;
 const NNB = "\u00a0";
@@ -68,8 +68,8 @@ export function monterPilote(root) {
       { name: "Ce qu’il faut savoir", court: "Savoir" },
       { name: "L’énigme et le champ", court: "Énigme" },
       { name: "L’équation y′ = ay", court: "y′ = ay" },
-      { name: "Le palier : y′ = ay + b", court: "y′ = ay + b" },
-      { name: "Rappel et oscillateur", court: "Oscillateur" },
+      { name: "Le palier : y′ = ay + b", court: "ay + b" },
+      { name: "Rappel et oscillateur", court: "Oscill." },
       { name: "L’équation caractéristique", court: "2ⁿᵈ ordre" },
       { name: "Se ramener au cours (SM)", court: "Ramener" },
       { name: "Retour à l’énigme", court: "Retour" },
@@ -82,6 +82,8 @@ export function monterPilote(root) {
     const Z = (f, o = {}) => ({ f, cb: 0, gry: 1, field: 0, y0: 0, cur: 0, pt: 0, asy: 0, note: 0, ...o });
     const I = (x) => `<i>${x}</i>`;
     const x_ = I("x");
+    // un coefficient 1 ne s'écrit pas : « 1 » → « », un nombre sinon
+    const co = (n) => (n === 1 ? "" : String(n));
     const ENONCE = (ls) => `<div class="lg-copie lg-sujet">${ls.map((l) => `<p>${l}</p>`).join("")}</div>`;
 
     const STEPS = [
@@ -111,25 +113,25 @@ export function monterPilote(root) {
             [`${fr(T.CHUTE_5, 1)} °C/min`, false, `${fr(T.CHUTE_5, 1)} °C est la baisse totale sur 5 minutes : il faut diviser par 5 minutes.`, `Divise la baisse de ${fr(T.CHUTE_5, 1)} °C par la durée de 5 minutes.`],
           ]),
           reveal: [{ p: { gry: 1 }, d: 600 }, { p: { pt: 2 }, d: 700 }],
-          apres: { html: `Entre 5 et 10 minutes, la température passe de ${fr(T.T5, 1)} à ${fr(T.T10, 1)} °C : le rythme tombe à ${fr(T.VIT_5_10, 1)} °C/min.` },
+          apres: { html: `Entre 5 et 10 minutes, la température passe de ${fr(T.T5, 1)} à ${fr(T.T10, 1)} °C.` },
         },
       },
       {
         cle: "cafe-pari", beat: 1, scene: "ed", set: Z("cafe", { pt: 2 }), sujet: "modèle de refroidissement",
-        text: [`Le rythme de refroidissement a déjà diminué entre les deux intervalles. La pièce reste à ${ent(T.CAFE.ta)} °C.`, { t: "Au fil du temps, la température du café…", fort: true }],
+        text: ["Le café continue de refroidir dans la pièce.", { t: "Au fil du temps, la température du café…", fort: true }],
         pari: {
           ...BET([
-            [`ralentit vers ${ent(T.CAFE.ta)} °C sans l’atteindre`, PARI_NOTE],
-            [`baisse au même rythme jusqu’à ${ent(T.CAFE.ta)} °C`, PARI_NOTE],
-            ["descend sans arrêt jusqu’à 0 °C", PARI_NOTE],
+            [`ralentit de plus en plus, vers ${ent(T.CAFE.ta)} °C sans l’atteindre`, PARI_NOTE],
+            [`baisse à rythme constant jusqu’à ${ent(T.CAFE.ta)} °C, puis s’arrête`, PARI_NOTE],
+            ["continue de refroidir sans arrêt jusqu’à 0 °C", PARI_NOTE],
           ]),
           reveal: [{ p: { pt: 4 }, d: 700 }, { p: { cb: 1 }, d: 1400 }, { p: { asy: 1 }, d: 700 }],
-          apres: { html: `La courbe se couche vers ${ent(T.CAFE.ta)} °C sans franchir ce palier.` },
+          apres: { html: `La courbe se couche vers ${ent(T.CAFE.ta)} °C sans franchir ce palier : le rythme tombe de ${fr(T.VIT_0_5, 1)} °C/min (entre 0 et 5 min) à ${fr(T.VIT_5_10, 1)} °C/min (entre 5 et 10 min).` },
         },
       },
       {
         cle: "champ-curseur", beat: 1, scene: "ed", set: Z("champ", { field: 1, cur: 1, y0: T.CRANS_Y0[0], asy: 1 }), ctl: "y0",
-        need: () => !!(S.y0Ok || S.y0Montre), needLabel: "Fais glisser le départ y(0) d’abord", sujet: "le champ des pentes",
+        need: () => !!(S.y0Ok || S.y0Montre), needLabel: "Fais glisser y(0)", sujet: "le champ des pentes",
         text: ["Voici le [[champ-pentes|champ des pentes]] de <i>y</i>′ = −0,5<i>y</i> + 2 : chaque tiret donne la pente que reçoit une courbe en passant par ce point.", { t: `Fais glisser le départ <i>y</i>(0) de ${ent(T.CRANS_Y0[0])} jusqu’à ${ent(T.Y0_FIN)}.`, fort: true }],
       },
       {
@@ -157,17 +159,17 @@ export function monterPilote(root) {
             ["une seule fonction, la fonction e<sup>2x</sup>", false, "e<sup>2<i>x</i></sup> est solution, mais 5e<sup>2<i>x</i></sup> et −e<sup>2<i>x</i></sup> le sont aussi : il y a une infinité de solutions.", "La fonction 5e<sup>2x</sup> vérifie-t-elle aussi y′ = 2y ?"],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { note: 1 }, d: 500 }],
-          apres: { html: "<b>Une équation différentielle seule donne toujours une famille de fonctions.</b>" },
+          apres: { html: "<b>Les équations du programme (<i>y</i>′ = <i>ay</i> + <i>b</i>, <i>y</i>″ + <i>ay</i>′ + <i>by</i> = 0) ont toujours une famille infinie de solutions.</b>" },
         },
       },
       {
         cle: "famille-ay", beat: 2, scene: "ed", set: Z("ay3"), d: 1, sujet: "solutions de y′ = ay",
-        text: [`Pour tout réel <i>a</i> fixé, les fonctions <i>y</i>(${x_}) = <i>C</i>e<sup><i>a</i>${x_}</sup> (<i>C</i> ∈ ℝ) sont solutions de <i>y</i>′ = <i>ay</i>.`, { t: "Quelles sont les solutions de <i>y</i>′ = 3<i>y</i> sur ℝ ?", fort: true }],
+        text: ["On teste des fonctions candidates pour <i>y</i>′ = 3<i>y</i> : la dérivée de la fonction doit valoir trois fois la fonction, pour tout <i>x</i>.", { t: "Laquelle de ces fonctions vérifie <i>y</i>′ = 3<i>y</i> sur ℝ ?", fort: true }],
         pari: {
           ...VF([
-            ["y(x) = Ce<sup>3x</sup> (C ∈ ℝ)", true, "Oui : en dérivant, <i>y</i>′(<i>x</i>) = 3<i>C</i>e<sup>3<i>x</i></sup> = 3<i>y</i>(<i>x</i>)."],
-            ["y(x) = Ce<sup>−3x</sup> (C ∈ ℝ)", false, "Tu as inversé le signe de <i>a</i> : la dérivée de <i>C</i>e<sup>−3<i>x</i></sup> vaut −3<i>y</i>, pas 3<i>y</i>.", "Que vaut la dérivée de e<sup>−3x</sup> ?"],
-            ["y(x) = 3x + C (C ∈ ℝ)", false, "Tu as intégré la constante 3 comme si l’équation était <i>y</i>′ = 3 au lieu de <i>y</i>′ = 3<i>y</i>.", "La dérivée de 3x + C vaut 3 : est-ce égal à 3y(x) ?"],
+            ["y(x) = 5e<sup>3x</sup>", true, "Oui : <i>y</i>′(<i>x</i>) = 15e<sup>3<i>x</i></sup> = 3 × 5e<sup>3<i>x</i></sup> = 3<i>y</i>(<i>x</i>)."],
+            ["y(x) = 3e<sup>5x</sup>", false, "La dérivée de 3e<sup>5<i>x</i></sup> vaut 15e<sup>5<i>x</i></sup> = 5<i>y</i>, pas 3<i>y</i> : le facteur de la dérivée est celui de l’exposant.", "Que vaut la dérivée de 3e<sup>5x</sup> : 5y ou 3y ?"],
+            ["y(x) = 5e<sup>3x</sup> + 3", false, "La dérivée de 5e<sup>3<i>x</i></sup> + 3 vaut 15e<sup>3<i>x</i></sup>, mais 3<i>y</i> = 15e<sup>3<i>x</i></sup> + 9 : la constante ajoutée casse l’égalité.", "Calcule y′ et 3y pour y = 5e<sup>3x</sup> + 3, puis compare."],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { note: 1 }, d: 500 }],
           apres: { tex: [["y'=ay \\iff y(x)=Ce^{ax},\\quad C\\in\\mathbb{R}", "y′ = ay ⇔ y(x) = C e^{ax}, C ∈ ℝ"]] },
@@ -183,11 +185,11 @@ export function monterPilote(root) {
         pari: {
           label: `Que déduit-on de z′(x) = 0 pour tout x ∈ ℝ${NNB}?`,
           ...VF([
-            ["z est constante égale à C, donc y(x) = Ce<sup>ax</sup>", true, "Oui : sur l’intervalle ℝ, dérivée nulle entraîne fonction constante, donc <i>y</i>(<i>x</i>)e<sup>−<i>ax</i></sup> = <i>C</i>."],
-            ["z est nulle partout, donc y(x) = 0 seulement", false, "Une fonction de dérivée nulle peut valoir n’importe quelle constante <i>C</i>, pas seulement 0.", "Une fonction constante de dérivée nulle vaut-elle forcément 0 ?"],
-            ["y est constante égale à C, donc y(x) = C", false, "C’est <i>z</i>(<i>x</i>) = <i>y</i>(<i>x</i>)e<sup>−<i>ax</i></sup> qui a une dérivée nulle, pas <i>y</i>(<i>x</i>) directement.", "Quelle fonction a sa dérivée nulle : y ou z ?"],
+            ["z est constante sur ℝ", true, "Oui : sur l’intervalle ℝ, dérivée nulle entraîne fonction constante : <i>z</i>(<i>x</i>) = <i>C</i>, donc <i>y</i>(<i>x</i>)e<sup>−<i>ax</i></sup> = <i>C</i>."],
+            ["z est nulle sur ℝ", false, "Une fonction de dérivée nulle peut valoir n’importe quelle constante <i>C</i>, pas seulement 0.", "Une fonction constante de dérivée nulle vaut-elle forcément 0 ?"],
+            ["y′ est nulle sur ℝ", false, "C’est <i>z</i>′ qui est nulle, pas <i>y</i>′ : <i>y</i>′ = <i>ay</i> n’est nulle que pour <i>y</i> = 0.", "Quelle fonction a sa dérivée nulle : y ou z ?"],
           ]),
-          apres: { html: "L’équivalence est démontrée dans les deux sens : aucune solution ne manque." },
+          apres: { html: "Donc <i>y</i>(<i>x</i>) = <i>C</i>e<sup><i>ax</i></sup> : l’équivalence est démontrée dans les deux sens, aucune solution ne manque." },
         },
       },
       {
@@ -200,7 +202,7 @@ export function monterPilote(root) {
             ["elle reste constante égale à −2", false, "−2 est le taux dans l’exposant, pas la valeur de la fonction.", "e<sup>−2x</sup> est-elle constante quand x grandit ?"],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { note: 1 }, d: 500 }],
-          apres: { html: "<i>a</i> &lt; 0 : décroissance exponentielle vers 0 (radioactivité) ; <i>a</i> &gt; 0 : croissance sans borne." },
+          apres: { html: "<i>a</i> &lt; 0 : <i>y</i>(<i>x</i>) tend vers 0, |<i>y</i>| décroît (radioactivité) ; <i>a</i> &gt; 0 et <i>C</i> ≠ 0 : |<i>y</i>(<i>x</i>)| tend vers +∞." },
         },
       },
 
@@ -211,11 +213,11 @@ export function monterPilote(root) {
         pari: {
           ...BET([
             [`k = ${ent(T.AYB.palier)}`, `Oui : 0 = −3<i>k</i> + 12 donne <i>k</i> = ${ent(T.AYB.palier)}. C’est la ligne où les pentes du champ sont horizontales.`],
-            [`k = ${ent(T.AYB.b)}`, `Avec <i>k</i> = ${ent(T.AYB.b)}, −3 × ${ent(T.AYB.b)} + 12 = −24 ≠ 0. Le palier vaut −<i>b</i>/<i>a</i> = ${ent(T.AYB.palier)}, pas <i>b</i>.`],
+            [`k = ${ent(T.AYB.b)}`, `Avec <i>k</i> = ${ent(T.AYB.b)}, ${ent(T.AYB.a)} × ${ent(T.AYB.b)} + ${ent(T.AYB.b)} = ${ent(T.AYB.a * T.AYB.b + T.AYB.b)} ≠ 0. Le palier vaut −<i>b</i>/<i>a</i> = ${ent(T.AYB.palier)}, pas <i>b</i>.`],
             [`k = ${ent(T.AYB.palierFauxSgn)}`, `Attention au signe moins : −<i>b</i>/<i>a</i> = −12/(−3) = +${ent(T.AYB.palier)}.`],
           ]),
           reveal: [{ p: { field: 1 }, d: 600 }, { p: { asy: 1 }, d: 700 }, { p: { cb: 1 }, d: 1200 }],
-          apres: { tex: [["y'=ay+b\\ (a\\neq 0) \\iff y(x)=Ce^{ax}-\\dfrac{b}{a},\\quad C\\in\\mathbb{R}", "y′ = ay + b ⇔ y(x) = Ce^{ax} − b/a"]], html: "<b>Le palier est −b/a, jamais b seul.</b>" },
+          apres: { tex: [["y'=ay+b\\ (a\\neq 0)", "y′ = ay + b (a ≠ 0)"], ["\\iff y(x)=Ce^{ax}-\\dfrac{b}{a},\\ C\\in\\mathbb{R}", "⇔ y(x) = Ce^{ax} − b/a, C ∈ ℝ"]], html: "<b>Le palier est −b/a, jamais b seul.</b>" },
         },
       },
       {
@@ -224,14 +226,15 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`Ce<sup>${T.AYB2.a}x</sup> + ${ent(T.AYB2.palier)}`, true, `Oui : <i>a</i> = ${T.AYB2.a} et <i>b</i> = ${ent(T.AYB2.b)}, donc −<i>b</i>/<i>a</i> = −(${ent(T.AYB2.b)})/${T.AYB2.a} = +${ent(T.AYB2.palier)}.`],
-            [`Ce<sup>${T.AYB2.a}x</sup> − ${-T.AYB2.b}`, false, `Tu as recopié <i>b</i> = ${ent(T.AYB2.b)} au lieu de calculer le palier −<i>b</i>/<i>a</i>.`, `Calcule −b/a avec a = ${T.AYB2.a} et b = ${ent(T.AYB2.b)}.`],
+            [`Ce<sup>${T.AYB2.a}x</sup> − ${-T.AYB2.b}`, false, `Tu as recopié <i>b</i> = ${ent(T.AYB2.b)} au lieu de calculer −<i>b</i>/<i>a</i>.`, `Calcule −b/a avec a = ${T.AYB2.a} et b = ${ent(T.AYB2.b)}.`],
             [`Ce<sup>${T.AYB2.a}x</sup> − ${ent(T.AYB2.palier)}`, false, `Tu as calculé +<i>b</i>/<i>a</i> au lieu de −<i>b</i>/<i>a</i> : vérifie 2 × 3 − 6 = 0.`, `Pour y = k constante, résous 0 = ${T.AYB2.a}k − ${-T.AYB2.b}.`],
           ]),
           reveal: [{ p: { asy: 1 }, d: 600 }, { p: { cb: 1 }, d: 1100 }],
+          apres: { html: `Ici <i>a</i> &gt; 0 : la droite <i>y</i> = ${ent(T.AYB2.palier)} est la solution constante, et les autres courbes s’en éloignent.` },
         },
       },
       {
-        cle: "ci-zero", beat: 3, scene: "ed", set: Z("ayb", { field: 1, asy: 1, pt: 1 }), d: 1, sujet: "condition initiale en 0",
+        cle: "ci-zero", beat: 3, scene: "ed", set: Z("ayb1", { field: 1, asy: 1, pt: 1 }), d: 1, sujet: "condition initiale en 0",
         text: [`Reprends <i>y</i>′ = −3<i>y</i> + 12, de solutions générales <i>y</i>(${x_}) = <i>C</i>e<sup>−3${x_}</sup> + ${ent(T.AYB.palier)}. On impose la [[condition-initiale|condition initiale]] <i>y</i>(0) = ${ent(T.AYB.y0)}.`, { t: "Que vaut la constante <i>C</i> ?", fort: true }],
         pari: {
           ...VF([
@@ -257,39 +260,40 @@ export function monterPilote(root) {
       },
       {
         cle: "physique-rc", beat: 3, scene: "ed", set: Z("rc"), d: 1, sujet: "reconnaître y′ = ay + b en physique",
-        text: ["En physique, la charge d’un condensateur vérifie <i>RC</i>₀ <i>u</i><sub>C</sub>′ + <i>u</i><sub>C</sub> = <i>E</i>. En divisant par <i>RC</i>₀, on obtient <i>u</i><sub>C</sub>′ = −(1/<i>RC</i>₀)<i>u</i><sub>C</sub> + <i>E</i>/(<i>RC</i>₀).", { t: "Que vaut le palier −<i>b</i>/<i>a</i> de cette équation ?", fort: true }],
+        text: ["En physique, la charge d’un condensateur vérifie <i>RC</i><sub>0</sub> <i>u</i><sub>C</sub>′ + <i>u</i><sub>C</sub> = <i>E</i>. En divisant par <i>RC</i><sub>0</sub>, on obtient <i>u</i><sub>C</sub>′ = −(1/<i>RC</i><sub>0</sub>)<i>u</i><sub>C</sub> + <i>E</i>/(<i>RC</i><sub>0</sub>).", { t: "Que vaut le palier −<i>b</i>/<i>a</i> de cette équation ?", fort: true }],
         pari: {
           ...VF([
-            ["E", true, "Oui : −(<i>E</i>/(<i>RC</i>₀)) / (−1/(<i>RC</i>₀)) = <i>E</i> : la tension tend vers <i>E</i>."],
-            ["E / (RC₀)", false, "Tu as recopié le terme <i>b</i> sans diviser par −<i>a</i> = 1/(<i>RC</i>₀).", "Divise −b = −E/(RC₀) par a = −1/(RC₀)."],
+            ["E", true, "Oui : −(<i>E</i>/(<i>RC</i><sub>0</sub>)) / (−1/(<i>RC</i><sub>0</sub>)) = <i>E</i> : la tension tend vers <i>E</i>."],
+            ["E / (RC<sub>0</sub>)", false, "Tu as recopié le terme <i>b</i> sans diviser par −<i>a</i> = 1/(<i>RC</i><sub>0</sub>).", "Divise −b = −E/(RC<sub>0</sub>) par a = −1/(RC<sub>0</sub>)."],
             ["−E", false, "Attention au signe moins : <i>a</i> est négatif et <i>b</i> positif, donc −<i>b</i>/<i>a</i> est positif.", "Quel est le signe de −b/a quand a < 0 et b > 0 ?"],
           ]),
           reveal: [{ p: { asy: 1 }, d: 600 }, { p: { cb: 1 }, d: 1100 }],
-          apres: { html: "Avec <i>u</i><sub>C</sub>(0) = 0, on retrouve directement <i>u</i><sub>C</sub>(<i>t</i>) = <i>E</i>(1 − e<sup>−<i>t</i>/τ</sup>), τ = <i>RC</i>₀." },
+          apres: { html: "Avec <i>u</i><sub>C</sub>(0) = 0, on retrouve directement <i>u</i><sub>C</sub>(<i>t</i>) = <i>E</i>(1 − e<sup>−<i>t</i>/τ</sup>), τ = <i>RC</i><sub>0</sub>." },
         },
       },
 
       /* ===== 4. rappel et oscillateur ===== */
       {
-        cle: "rappel", beat: 4, scene: "ed", set: Z("ayb", { field: 1 }), d: 1, sujet: "rappel de mi-parcours",
+        cle: "rappel", beat: 4, scene: "ed", set: Z("rap", { pt: 1 }), d: 1, sujet: "rappel de mi-parcours",
         text: [`Mi-parcours : c’est le bon moment pour une pause, puis un rappel sur le premier ordre.`, { t: `Quelle fonction vérifie <i>y</i>′ = ${ent(T.RAP.a)}<i>y</i> + ${ent(T.RAP.b)} et <i>y</i>(0) = ${ent(T.RAP.y0)} ?`, fort: true }],
         verifie: {
           ...VF([
             [`${ent(T.RAP.c)}e<sup>${ent(T.RAP.a)}x</sup> + ${ent(T.RAP.palier)}`, true, `Oui : le palier vaut −${ent(T.RAP.b)}/(${ent(T.RAP.a)}) = ${ent(T.RAP.palier)}, et <i>C</i> + ${ent(T.RAP.palier)} = ${ent(T.RAP.y0)} donne <i>C</i> = ${ent(T.RAP.c)}.`],
-            [`${ent(T.RAP.y0)}e<sup>${ent(T.RAP.a)}x</sup> + ${ent(T.RAP.palier)}`, false, `Tu as posé <i>C</i> = ${ent(T.RAP.y0)} en oubliant le palier +${ent(T.RAP.palier)} dans <i>y</i>(0) = <i>C</i> + ${ent(T.RAP.palier)}.`, `Calcule y(0) pour Ce<sup>−2x</sup> + ${ent(T.RAP.palier)} et résous y(0) = ${ent(T.RAP.y0)}.`],
-            [`${ent(T.RAP.a)}e<sup>${ent(T.RAP.a)}x</sup> + ${ent(T.RAP.b)}`, false, `Tu as recopié <i>b</i> = ${ent(T.RAP.b)} au lieu du palier −<i>b</i>/<i>a</i> = ${ent(T.RAP.palier)}.`, `Que vaut le palier −b/a pour y′ = −2y + 10 ?`],
+            [`${ent(T.RAP.y0)}e<sup>${ent(T.RAP.a)}x</sup> + ${ent(T.RAP.palier)}`, false, `Tu as posé <i>C</i> = ${ent(T.RAP.y0)} en oubliant le palier +${ent(T.RAP.palier)} dans <i>y</i>(0) = <i>C</i> + ${ent(T.RAP.palier)}.`, `Calcule y(0) pour Ce<sup>${ent(T.RAP.a)}x</sup> + ${ent(T.RAP.palier)} et résous y(0) = ${ent(T.RAP.y0)}.`],
+            [`${ent(T.RAP.a)}e<sup>${ent(T.RAP.a)}x</sup> + ${ent(T.RAP.b)}`, false, `Tu as recopié <i>b</i> = ${ent(T.RAP.b)} au lieu du palier −<i>b</i>/<i>a</i> = ${ent(T.RAP.palier)}.`, `Que vaut le palier −b/a pour y′ = ${ent(T.RAP.a)}y + ${ent(T.RAP.b)} ?`],
           ]),
+          reveal: [{ p: { asy: 1 }, d: 600 }, { p: { cb: 1 }, d: 1100 }],
           apres: { tex: [[`y(x)=${ent(T.RAP.c)}e^{${ent(T.RAP.a)}x}+${ent(T.RAP.palier)}`, `y(x) = ${ent(T.RAP.c)}e^{${ent(T.RAP.a)}x} + ${ent(T.RAP.palier)}`]] },
         },
       },
       {
         cle: "osc-pari", beat: 4, scene: "ed", set: Z("osc", { pt: 1 }), d: 1, sujet: "effet du signe moins dans y″ = −ω²y",
-        text: ["On passe à la dérivée seconde : <i>y</i>″ = −4<i>y</i>. Quand <i>y</i> &gt; 0, <i>y</i>″ &lt; 0 (courbe rabattue vers l’axe) ; quand <i>y</i> &lt; 0, <i>y</i>″ &gt; 0 (relevée vers l’axe).", { t: "En partant de (0 ; 2) avec une tangente horizontale, la courbe…", fort: true }],
+        text: [`On passe à la dérivée seconde : <i>y</i>″ = −${T.OSC.om ** 2}<i>y</i>. Quand <i>y</i> &gt; 0, <i>y</i>″ &lt; 0 ; quand <i>y</i> &lt; 0, <i>y</i>″ &gt; 0.`, { t: `En partant de (0 ; ${T.OSC.A}) avec une tangente horizontale, la courbe…`, fort: true }],
         pari: {
           ...BET([
             ["oscille de part et d’autre de 0", "Oui : rappelée sans cesse vers l’axe, elle le traverse par élan puis repart dans l’autre sens."],
             ["tend vers 0 sans jamais le franchir", "Elle arrive sur l’axe avec une vitesse non nulle : rien ne la freine, elle traverse l’axe."],
-            ["grandit vers +∞ sans s’arrêter", "C’est <i>y</i>″ = +4<i>y</i> qui s’échappe vers +∞ ; ici le signe moins la rabat vers l’axe."],
+            ["grandit vers +∞ sans s’arrêter", `C’est <i>y</i>″ = +${T.OSC.om ** 2}<i>y</i> qui s’échappe vers +∞ ; ici le signe moins la rabat vers l’axe.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1400 }, { p: { note: 1 }, d: 500 }],
         },
@@ -300,7 +304,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`A cos(${T.OSC9.om}x) + B sin(${T.OSC9.om}x)`, true, `Oui : ω² = ${T.OSC9.om2} donne ω = √${T.OSC9.om2} = ${T.OSC9.om}, d’où <i>A</i> cos(${T.OSC9.om}<i>x</i>) + <i>B</i> sin(${T.OSC9.om}<i>x</i>).`],
-            [`A cos(${T.OSC9.om2}x) + B sin(${T.OSC9.om2}x)`, false, `Tu as pris ω² = ${T.OSC9.om2} pour ω : deux dérivations sortent ${T.OSC9.om2}² = 81, pas ${T.OSC9.om2}.`, `Si ω² = ${T.OSC9.om2}, que vaut ω > 0 ?`],
+            [`A cos(${T.OSC9.om2}x) + B sin(${T.OSC9.om2}x)`, false, `Tu as pris ω² = ${T.OSC9.om2} pour ω : deux dérivations sortent ${T.OSC9.om2}² = ${T.OSC9.om2 ** 2}, pas ${T.OSC9.om2}.`, `Si ω² = ${T.OSC9.om2}, que vaut ω > 0 ?`],
             [`Ae<sup>${T.OSC9.om}x</sup> + Be<sup>−${T.OSC9.om}x</sup>`, false, `Ce sont les solutions de <i>y</i>″ − ${T.OSC9.om2}<i>y</i> = 0 (signe moins), pas de <i>y</i>″ + ${T.OSC9.om2}<i>y</i> = 0.`, `La dérivée seconde de e<sup>3x</sup> vaut +9e<sup>3x</sup> : annule-t-elle y″ + 9y ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { note: 1 }, d: 500 }],
@@ -336,20 +340,20 @@ export function monterPilote(root) {
       },
       {
         cle: "delta-pos", beat: 5, scene: "ed", set: Z("dpos", { pt: 1 }), d: 1, sujet: "cas Δ > 0 avec conditions initiales",
-        text: [`Pour <i>y</i>(${x_}) = <i>A</i>e<sup>${x_}</sup> + <i>B</i>e<sup>2${x_}</sup>, on impose <i>y</i>(0) = ${T.DPOS.y0} et <i>y</i>′(0) = ${T.DPOS.yp0}. En 0, <i>A</i> + <i>B</i> = 1 et <i>A</i> + 2<i>B</i> = 0.`, { t: "Que valent les constantes <i>A</i> et <i>B</i> ?", fort: true }],
+        text: [`Pour <i>y</i>(${x_}) = <i>A</i>e<sup>${x_}</sup> + <i>B</i>e<sup>2${x_}</sup>, on impose <i>y</i>(0) = ${T.DPOS.y0} et <i>y</i>′(0) = ${T.DPOS.yp0}. En 0, <i>A</i> + <i>B</i> = ${T.DPOS.y0} et ${co(T.DPOS.r1)}<i>A</i> + ${co(T.DPOS.r2)}<i>B</i> = ${T.DPOS.yp0}.`, { t: "Que valent les constantes <i>A</i> et <i>B</i> ?", fort: true }],
         pari: {
           ...VF([
-            [`A = ${ent(T.DPOS.A)} et B = ${ent(T.DPOS.B)}`, true, `Oui : en soustrayant, <i>B</i> = −1, puis <i>A</i> = 1 − (−1) = 2.`],
-            ["A = 1 et B = 0", false, "Avec <i>A</i> = 1 et <i>B</i> = 0, on a <i>y</i>(0) = 1 mais <i>y</i>′(0) = 1 ≠ 0.", "Vérifie A + 2B = 0 avec A = 1 et B = 0."],
-            [`A = ${ent(T.DPOS.B)} et B = ${ent(T.DPOS.A)}`, false, "Tu as échangé <i>A</i> et <i>B</i> : −1 + 2 × 2 = 3 ≠ 0.", "Remplace dans A + 2B = 0 pour vérifier."],
+            [`A = ${ent(T.DPOS.A)} et B = ${ent(T.DPOS.B)}`, true, `Oui : en soustrayant, <i>B</i> = ${ent(T.DPOS.B)}, puis <i>A</i> = ${T.DPOS.y0} − (${ent(T.DPOS.B)}) = ${ent(T.DPOS.A)}.`],
+            [`A = ${T.DPOS.y0} et B = 0`, false, `Avec <i>A</i> = ${T.DPOS.y0} et <i>B</i> = 0, on a <i>y</i>(0) = ${T.DPOS.y0} mais <i>y</i>′(0) = ${T.DPOS.r1 * T.DPOS.y0} ≠ ${T.DPOS.yp0}.`, `Vérifie ${co(T.DPOS.r1)}A + ${co(T.DPOS.r2)}B = ${T.DPOS.yp0} avec A = ${T.DPOS.y0} et B = 0.`],
+            [`A = ${ent(T.DPOS.B)} et B = ${ent(T.DPOS.A)}`, false, `Tu as échangé <i>A</i> et <i>B</i> : ${ent(T.DPOS.B)} + ${T.DPOS.r2} × ${ent(T.DPOS.A)} = ${ent(T.DPOS.B + T.DPOS.r2 * T.DPOS.A)} ≠ ${T.DPOS.yp0}.`, `Remplace dans ${co(T.DPOS.r1)}A + ${co(T.DPOS.r2)}B = ${T.DPOS.yp0} pour vérifier.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
-          apres: { tex: [["y(x)=2e^{x}-e^{2x}", "y(x) = 2e^x − e^{2x}"]] },
+          apres: { tex: [[`y(x)=${T.DPOS.A}e^{x}-e^{2x}`, `y(x) = ${T.DPOS.A}e^x − e^{2x}`]] },
         },
       },
       {
         cle: "delta-nul-pari", beat: 5, scene: "ed", set: Z("dnul", { pt: 1 }), d: 1, sujet: "racine double Δ = 0",
-        text: ["Pour <i>y</i>″ + 6<i>y</i>′ + 9<i>y</i> = 0, l’équation caractéristique (<i>r</i> + 3)² = 0 a une seule racine double : <i>r</i>₀ = −3.", { t: "Dans la famille <i>y</i>(<i>x</i>) = <i>C</i>e<sup>−3<i>x</i></sup>, combien de solutions vérifient <i>y</i>(0) = 1 et <i>y</i>′(0) = −1 ?", fort: true }],
+        text: ["Pour <i>y</i>″ + 6<i>y</i>′ + 9<i>y</i> = 0, l’équation caractéristique (<i>r</i> + 3)² = 0 a une seule racine double : <i>r</i><sub>0</sub> = −3.", { t: "Dans la famille <i>y</i>(<i>x</i>) = <i>C</i>e<sup>−3<i>x</i></sup>, combien de solutions vérifient <i>y</i>(0) = 1 et <i>y</i>′(0) = −1 ?", fort: true }],
         pari: {
           ...BET([
             ["aucune solution dans cette famille", "Exact : <i>y</i>(0) = 1 fixe <i>C</i> = 1, ce qui impose <i>y</i>′(0) = −3 ≠ −1. On vérifie que <i>x</i>e<sup>−3<i>x</i></sup> est une seconde solution, d’où (<i>Ax</i> + <i>B</i>)e<sup>−3<i>x</i></sup>."],
@@ -365,16 +369,16 @@ export function monterPilote(root) {
         text: [`Pour <i>y</i>(${x_}) = (<i>A</i>${x_} + <i>B</i>)e<sup>−3${x_}</sup>, on a <i>y</i>(0) = <i>B</i> = ${T.DNUL.y0} et, en dérivant le produit, <i>y</i>′(0) = <i>A</i> − 3<i>B</i> = ${ent(T.DNUL.yp0)}.`, { t: "Que vaut la constante <i>A</i> ?", fort: true }],
         pari: {
           ...VF([
-            [`A = ${ent(T.DNUL.A)}`, true, `Oui : <i>A</i> − 3 × 1 = −1 donne <i>A</i> = −1 + 3 = ${ent(T.DNUL.A)}.`],
-            [`A = ${ent(T.DNUL.yp0)}`, false, `Tu as pris <i>A</i> = <i>y</i>′(0) en oubliant le terme −3<i>B</i> issu de la dérivée de e<sup>−3<i>x</i></sup>.`, "Résous A − 3 × 1 = −1."],
-            [`A = ${ent(T.DNUL.A_Sgn)}`, false, `Erreur de signe en passant −3 de l’autre côté : −1 + 3 = +${ent(T.DNUL.A)}.`, "Pour isoler A dans A − 3 = −1, ajoute 3 aux deux membres."],
+            [`A = ${ent(T.DNUL.A)}`, true, `Oui : <i>A</i> − ${-T.DNUL.r0} × ${T.DNUL.B} = ${ent(T.DNUL.yp0)} donne <i>A</i> = ${ent(T.DNUL.yp0)} + ${-T.DNUL.r0 * T.DNUL.B} = ${ent(T.DNUL.A)}.`],
+            [`A = ${ent(T.DNUL.yp0)}`, false, `Tu as pris <i>A</i> = <i>y</i>′(0) en oubliant le terme −3<i>B</i> issu de la dérivée de e<sup>−3<i>x</i></sup>.`, `Résous A − ${-T.DNUL.r0} × ${T.DNUL.B} = ${ent(T.DNUL.yp0)}.`],
+            [`A = ${ent(T.DNUL.A_Sgn)}`, false, `Erreur de signe en passant −${-T.DNUL.r0 * T.DNUL.B} de l’autre côté : ${ent(T.DNUL.yp0)} + ${-T.DNUL.r0 * T.DNUL.B} = +${ent(T.DNUL.A)}.`, `Pour isoler A dans A − ${-T.DNUL.r0 * T.DNUL.B} = ${ent(T.DNUL.yp0)}, ajoute ${-T.DNUL.r0 * T.DNUL.B} aux deux membres.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
           apres: { tex: [[`y(x)=(${T.DNUL.A}x+${T.DNUL.B})e^{-3x}`, `y(x) = (${T.DNUL.A}x + ${T.DNUL.B})e^{−3x}`]] },
         },
       },
       {
-        cle: "delta-neg", beat: 5, scene: "ed", set: Z("dneg"), d: 1, sujet: "cas Δ < 0 : racines complexes",
+        cle: "delta-neg", beat: 5, scene: "ed", set: Z("dneg0"), d: 1, sujet: "cas Δ < 0 : racines complexes",
         text: ["Pour <i>y</i>″ + 4<i>y</i>′ + 13<i>y</i> = 0, le discriminant vaut Δ = 16 − 52 = −36 &lt; 0 : les racines complexes sont <i>r</i> = −2 ± 3<i>i</i> (α = −2, β = 3).", { t: "Quelle est la forme des solutions réelles ?", fort: true }],
         pari: {
           ...VF([
@@ -388,12 +392,12 @@ export function monterPilote(root) {
       },
       {
         cle: "delta-neg-ci", beat: 5, scene: "ed", set: Z("dneg", { pt: 1 }), d: 1, sujet: "conditions initiales avec amortissement",
-        text: [`Avec <i>y</i>(${x_}) = e<sup>−2${x_}</sup>(<i>A</i> cos 3${x_} + <i>B</i> sin 3${x_}), on impose <i>y</i>(0) = ${T.DNEG.y0} et <i>y</i>′(0) = ${ent(T.DNEG.yp0)}. Alors <i>A</i> = ${T.DNEG.A} et, par dérivée du produit, <i>y</i>′(0) = −2<i>A</i> + 3<i>B</i>.`, { t: "Que vaut la constante <i>B</i> ?", fort: true }],
+        text: [`Avec <i>y</i>(${x_}) = e<sup>−2${x_}</sup>(<i>A</i> cos 3${x_} + <i>B</i> sin 3${x_}), on impose <i>y</i>(0) = ${T.DNEG.y0} et <i>y</i>′(0) = ${ent(T.DNEG.yp0)}. Alors <i>A</i> = ${T.DNEG.A} et, par dérivée du produit, <i>y</i>′(0) = ${ent(T.DNEG.alpha)}<i>A</i> + ${T.DNEG.beta}<i>B</i>.`, { t: "Que vaut la constante <i>B</i> ?", fort: true }],
         pari: {
           ...VF([
-            [`B = ${ent(T.DNEG.B)}`, true, `Oui : −2 × 2 + 3<i>B</i> = −1 donne 3<i>B</i> = 3, soit <i>B</i> = ${ent(T.DNEG.B)}.`],
-            [`B = ${fracTxt(T.DNEG.B_SansAlpha)}`, false, `Tu as appliqué <i>B</i> = <i>y</i>′(0)/β de l’oscillateur pur, en oubliant le terme α<i>A</i> = −4 de la dérivée de e<sup>−2<i>x</i></sup>.`, "Remplace A = 2 dans −2A + 3B = −1."],
-            [`B = ${fracTxt(T.DNEG.B_Sgn)}`, false, "Erreur de signe sur −2<i>A</i> : −4 passe en +4 de l’autre côté, donc 3<i>B</i> = −1 + 4 = 3.", "Dans −4 + 3B = −1, ajoute 4 aux deux membres."],
+            [`B = ${ent(T.DNEG.B)}`, true, `Oui : ${ent(T.DNEG.alpha)} × ${T.DNEG.A} + ${T.DNEG.beta}<i>B</i> = ${ent(T.DNEG.yp0)} donne ${T.DNEG.beta}<i>B</i> = ${T.DNEG.beta * T.DNEG.B}, soit <i>B</i> = ${ent(T.DNEG.B)}.`],
+            [`B = ${fracTxt(T.DNEG.B_SansAlpha)}`, false, `Tu as appliqué <i>B</i> = <i>y</i>′(0)/β de l’oscillateur pur, en oubliant le terme α<i>A</i> = ${ent(T.DNEG.alpha * T.DNEG.A)} de la dérivée de e<sup>−2<i>x</i></sup>.`, `Remplace A = ${T.DNEG.A} dans ${ent(T.DNEG.alpha)}A + ${T.DNEG.beta}B = ${ent(T.DNEG.yp0)}.`],
+            [`B = ${fracTxt(T.DNEG.B_Sgn)}`, false, `Erreur de signe sur α<i>A</i> : ${ent(T.DNEG.alpha * T.DNEG.A)} passe en +${-T.DNEG.alpha * T.DNEG.A} de l’autre côté, donc ${T.DNEG.beta}<i>B</i> = ${ent(T.DNEG.yp0)} + ${-T.DNEG.alpha * T.DNEG.A} = ${T.DNEG.beta * T.DNEG.B}.`, `Dans ${ent(T.DNEG.alpha * T.DNEG.A)} + ${T.DNEG.beta}B = ${ent(T.DNEG.yp0)}, ajoute ${-T.DNEG.alpha * T.DNEG.A} aux deux membres.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
           apres: { html: "Règle générale en 0 : <i>A</i> = <i>y</i>(0) et <i>y</i>′(0) = α<i>A</i> + β<i>B</i>." },
@@ -403,19 +407,21 @@ export function monterPilote(root) {
       /* ===== 6. se ramener au cours (SM) ===== */
       {
         cle: "sm-ramener", beat: 6, scene: "ed", set: Z("sm1"), d: 1, sujet: "se ramener à y′ = ay (SM)",
-        text: [`Programme SM (utile pour tous). On résout <i>y</i>′ − 2<i>y</i> = 4${x_} en posant <i>z</i>(${x_}) = <i>y</i>(${x_}) + 2${x_} + 1 : on obtient <i>z</i>′ = 2<i>z</i>, donc <i>z</i>(${x_}) = <i>C</i>e<sup>2${x_}</sup>.`, { t: `Quelles sont alors les solutions <i>y</i>(${x_}) ?`, fort: true }],
+        text: ["Filière SM. En PC et SVT, ce n’est pas à ton programme.", `On résout <i>y</i>′ − ${T.SM1.a}<i>y</i> = ${T.SM1.c}${x_} en posant <i>z</i>(${x_}) = <i>y</i>(${x_}) + ${co(T.SM1.p)}${x_} + ${T.SM1.q} : on obtient <i>z</i>′ = ${T.SM1.a}<i>z</i>, donc <i>z</i>(${x_}) = <i>C</i>e<sup>${T.SM1.a}${x_}</sup>.`, { t: `Quelles sont alors les solutions <i>y</i>(${x_}) ?`, fort: true }],
+        html: () => `<button type="button" class="lg-saut" data-aller="retour-cafe">Passer à la suite →</button>`,
         pari: {
           ...VF([
-            ["Ce<sup>2x</sup> − 2x − 1", true, "Oui : <i>y</i>(<i>x</i>) = <i>z</i>(<i>x</i>) − (2<i>x</i> + 1) = <i>C</i>e<sup>2<i>x</i></sup> − 2<i>x</i> − 1 (<i>C</i> ∈ ℝ)."],
-            ["Ce<sup>2x</sup> + 2x + 1", false, "Tu as gardé le signe + en isolant <i>y</i> dans <i>z</i> = <i>y</i> + 2<i>x</i> + 1.", "Isole y(x) à partir de z(x) = y(x) + 2x + 1."],
-            ["Ce<sup>−2x</sup> − 2x − 1", false, "De <i>z</i>′ = 2<i>z</i>, l’exposant est +2<i>x</i>, pas −2<i>x</i>.", "Quel est le signe de a dans z′ = 2z ?"],
+            [`Ce<sup>${T.SM1.a}x</sup> − ${co(T.SM1.p)}x − ${T.SM1.q}`, true, `Oui : <i>y</i>(<i>x</i>) = <i>z</i>(<i>x</i>) − (${co(T.SM1.p)}<i>x</i> + ${T.SM1.q}) = <i>C</i>e<sup>${T.SM1.a}<i>x</i></sup> − ${co(T.SM1.p)}<i>x</i> − ${T.SM1.q} (<i>C</i> ∈ ℝ).`],
+            [`Ce<sup>${T.SM1.a}x</sup> + ${co(T.SM1.p)}x + ${T.SM1.q}`, false, `Tu as gardé le signe + en isolant <i>y</i> dans <i>z</i> = <i>y</i> + ${co(T.SM1.p)}<i>x</i> + ${T.SM1.q}.`, `Isole y(x) à partir de z(x) = y(x) + ${co(T.SM1.p)}x + ${T.SM1.q}.`],
+            [`Ce<sup>−${T.SM1.a}x</sup> − ${co(T.SM1.p)}x − ${T.SM1.q}`, false, `De <i>z</i>′ = ${T.SM1.a}<i>z</i>, l’exposant est +${T.SM1.a}<i>x</i>, pas −${T.SM1.a}<i>x</i>.`, `Quel est le signe de a dans z′ = ${T.SM1.a}z ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
         },
       },
       {
         cle: "sm-changement", beat: 6, scene: "ed", set: Z("sm2"), d: 1, sujet: "second membre constant au 2nd ordre (SM)",
-        text: [`Programme SM. Pour <i>y</i>″ − 3<i>y</i>′ + 2<i>y</i> = ${T.SM2.rhs}, une constante <i>k</i> vérifie 2<i>k</i> = ${T.SM2.rhs}, soit <i>k</i> = ${T.SM2.k} ; puis <i>z</i> = <i>y</i> − ${T.SM2.k} vérifie <i>z</i>″ − 3<i>z</i>′ + 2<i>z</i> = 0.`, { t: `Quelles sont les solutions <i>y</i>(${x_}) ?`, fort: true }],
+        text: ["Filière SM. En PC et SVT, ce n’est pas à ton programme.", `Pour <i>y</i>″ − 3<i>y</i>′ + 2<i>y</i> = ${T.SM2.rhs}, une constante <i>k</i> vérifie 2<i>k</i> = ${T.SM2.rhs}, soit <i>k</i> = ${T.SM2.k} ; puis <i>z</i> = <i>y</i> − ${T.SM2.k} vérifie <i>z</i>″ − 3<i>z</i>′ + 2<i>z</i> = 0.`, { t: `Quelles sont les solutions <i>y</i>(${x_}) ?`, fort: true }],
+        html: () => `<button type="button" class="lg-saut" data-aller="retour-cafe">Passer à la suite →</button>`,
         pari: {
           ...VF([
             [`Ae<sup>x</sup> + Be<sup>2x</sup> + ${T.SM2.k}`, true, `Oui : <i>z</i>(<i>x</i>) = <i>Ae</i><sup><i>x</i></sup> + <i>Be</i><sup>2<i>x</i></sup>, donc <i>y</i>(<i>x</i>) = <i>z</i>(<i>x</i>) + ${T.SM2.k}.`],
@@ -432,7 +438,7 @@ export function monterPilote(root) {
         text: () => {
           const r = ctx.rep("cafe-pari");
           const mem = r === 0 ? "Tu avais parié que le refroidissement ralentit vers 20 °C sans l’atteindre." : r === 1 ? "Tu avais parié sur une chute à rythme constant jusqu’à 20 °C." : r === 2 ? "Tu avais parié que le café descendrait jusqu’à 0 °C." : "Reprenons la tasse de café de l’énigme.";
-          return [mem, `La loi de Newton donne <i>T</i>′(<i>t</i>) = −0,1(<i>T</i>(<i>t</i>) − ${ent(T.CAFE.ta)}), avec <i>T</i>(0) = ${ent(T.CAFE.t0)} °C.`];
+          return [mem, `La loi de Newton donne <i>T</i>′(<i>t</i>) = −0,1(<i>T</i>(<i>t</i>) − ${ent(T.CAFE.ta)}), avec <i>T</i>(0) = ${ent(T.CAFE.t0)} °C (<i>t</i> en minutes, <i>k</i> = 0,1 min⁻¹).`];
         },
         deriv: [
           { tex: `T'(t)=-0{,}1\\,T(t)+${ent(T.CAFE_B)}`, alt: `T′(t) = −0,1 T(t) + ${ent(T.CAFE_B)}`, r: "On développe pour lire a = −0,1 et b = 2." },
@@ -461,17 +467,18 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             ["écrire l’équation caractéristique r² − 2r + 1 = 0", true, "Oui : on identifie <i>a</i> = −2 et <i>b</i> = 1, puis on résout le trinôme <i>r</i>² − 2<i>r</i> + 1 = 0."],
-            ["intégrer deux fois de suite pour trouver y(x)", false, "On ne peut pas intégrer directement <i>y</i>″ − 2<i>y</i>′ + <i>y</i> = 0 : on passe par l’équation caractéristique.", "Quelle méthode résout y″ + ay′ + by = 0 ?"],
-            ["remplacer x par 0 dans l’équation (E)", false, "Les conditions en 0 ne s’utilisent qu’à la question 2 b), après avoir trouvé la solution générale.", "La question 2 a) demande-t-elle h(0) ou toutes les solutions de (E) ?"],
+            ["écrire l’équation r² + 2r + 1 = 0", false, "Les coefficients de (E) sont <i>a</i> = −2 et <i>b</i> = 1 : l’équation caractéristique est <i>r</i>² − 2<i>r</i> + 1 = 0, le signe de <i>a</i> se conserve.", "Quel est le coefficient de y′ dans (E) ?"],
+            ["chercher une solution constante y = k", false, "Une constante vérifie <i>y</i>′ = <i>y</i>″ = 0, donc <i>k</i> = 0 : on ne trouve que la solution nulle, pas toutes les solutions de (E).", "Que donne y = k dans y″ − 2y′ + y = 0 ?"],
           ]),
-          apres: { html: "(<i>r</i> − 1)² = 0 : discriminant nul, racine double <i>r</i>₀ = 1." },
+          apres: { html: "(<i>r</i> − 1)² = 0 : discriminant nul, racine double <i>r</i><sub>0</sub> = 1." },
         },
       },
       {
         cle: "bac-calc", beat: 8, scene: "ed", set: Z("bac22"), sujet: "racine double et conditions au bac",
         text: ["On déroule la rédaction des questions 2 a) et 2 b)."],
         deriv: [
-          { tex: "r^2-2r+1=(r-1)^2=0 \\implies y(x)=(Ax+B)e^x", alt: "(r − 1)² = 0 ⇒ y(x) = (Ax + B)e^x", r: "Racine double r₀ = 1 (question 2 a, 0,5 pt)." },
+          { tex: "r^2-2r+1=(r-1)^2=0", alt: "r² − 2r + 1 = (r − 1)² = 0", r: "Racine double r<sub>0</sub> = 1 (question 2 a, 0,5 pt)." },
+          { tex: "\\implies y(x)=(Ax+B)e^x", alt: "⇒ y(x) = (Ax + B)e^x", r: "Cas Δ = 0 : forme générale." },
         ],
         html: () => ENONCE(["2. b) (0,5) Montrer que la fonction h est la solution de (E) qui vérifie les conditions h(0) = 1 et h′(0) = 2"]),
         pari: {
@@ -499,20 +506,20 @@ export function monterPilote(root) {
             ["e<sup>−2x</sup>(A cos 3x + B sin 3x)", false, "Signe de −<i>a</i>/(2) : pour <i>r</i>² − 4<i>r</i> + 13 = 0, α = +4/2 = +2, pas −2.", "Que vaut −(−4)/2 pour les racines de r² − 4r + 13 = 0 ?"],
             ["A cos 3x + B sin 3x", false, "Tu as oublié le facteur e<sup>α<i>x</i></sup> = e<sup>2<i>x</i></sup> venu du terme −4<i>y</i>′.", "La partie réelle α = 2 est-elle nulle ?"],
           ]),
-          apres: { html: "Racines complexes 2 ± 3<i>i</i> : <i>g</i>(<i>x</i>) = e<sup>2<i>x</i></sup>(<i>A</i> cos 3<i>x</i> + <i>B</i> sin 3<i>x</i>)." },
+          apres: { html: "Racines complexes 2 ± 3<i>i</i> : <i>y</i>(<i>x</i>) = e<sup>2<i>x</i></sup>(<i>A</i> cos 3<i>x</i> + <i>B</i> sin 3<i>x</i>), <i>A</i>, <i>B</i> ∈ ℝ." },
         },
       },
       {
         cle: "bac-2-ci", beat: 8, scene: "ed", set: Z("bac2", { pt: 1 }), sujet: "constantes sur Δ < 0",
-        text: [`On a <i>g</i>(${x_}) = e<sup>2${x_}</sup>(<i>A</i> cos 3${x_} + <i>B</i> sin 3${x_}). Pour <i>g</i>(0) = ${T.BAC2.y0} et <i>g</i>′(0) = ${T.BAC2.yp0}, on utilise <i>A</i> = <i>g</i>(0) et <i>g</i>′(0) = 2<i>A</i> + 3<i>B</i>.`],
+        text: [`On a <i>g</i>(${x_}) = e<sup>2${x_}</sup>(<i>A</i> cos 3${x_} + <i>B</i> sin 3${x_}). Pour <i>g</i>(0) = ${T.BAC2.y0} et <i>g</i>′(0) = ${T.BAC2.yp0}, on utilise <i>A</i> = <i>g</i>(0) et <i>g</i>′(0) = ${T.BAC2.alpha}<i>A</i> + ${T.BAC2.beta}<i>B</i>.`],
         html: () => ENONCE(["2. (0,5 indicatif) Déterminer la solution g qui vérifie g(0) = 1 et g′(0) = 5."]),
         pari: {
           label: `Que valent A et B${NNB}?`,
           reveal: [{ p: { cb: 1 }, d: 1200 }],
           ...VF([
-            [`A = ${T.BAC2.A} et B = ${T.BAC2.B}`, true, `Oui : <i>A</i> = 1 et 2 × 1 + 3<i>B</i> = 5 donne 3<i>B</i> = 3, soit <i>B</i> = 1 : <i>g</i>(<i>x</i>) = e<sup>2<i>x</i></sup>(cos 3<i>x</i> + sin 3<i>x</i>).`],
-            [`A = ${T.BAC2.A} et B = ${fracTxt(T.BAC2.B_SansAlpha)}`, false, "Tu as divisé <i>g</i>′(0) = 5 par 3 sans retrancher 2<i>A</i> = 2.", "Dans 2A + 3B = 5 avec A = 1, retranche d’abord 2."],
-            [`A = ${T.BAC2.A} et B = ${fracTxt(T.BAC2.B_Sgn)}`, false, "Tu as ajouté 2 à 5 au lieu de le retrancher : 3<i>B</i> = 5 − 2 = 3.", "Isole 3B dans 2 + 3B = 5."],
+            [`A = ${T.BAC2.A} et B = ${T.BAC2.B}`, true, `Oui : <i>A</i> = ${T.BAC2.A} et ${T.BAC2.alpha} × ${T.BAC2.A} + ${T.BAC2.beta}<i>B</i> = ${T.BAC2.yp0} donne ${T.BAC2.beta}<i>B</i> = ${T.BAC2.beta * T.BAC2.B}, soit <i>B</i> = ${T.BAC2.B} : <i>g</i>(<i>x</i>) = e<sup>2<i>x</i></sup>(cos 3<i>x</i> + sin 3<i>x</i>).`],
+            [`A = ${T.BAC2.A} et B = ${fracTxt(T.BAC2.B_SansAlpha)}`, false, `Tu as divisé <i>g</i>′(0) = ${T.BAC2.yp0} par ${T.BAC2.beta} sans retrancher ${T.BAC2.alpha}<i>A</i> = ${T.BAC2.alpha * T.BAC2.A}.`, `Dans ${T.BAC2.alpha}A + ${T.BAC2.beta}B = ${T.BAC2.yp0} avec A = ${T.BAC2.A}, retranche d’abord ${T.BAC2.alpha * T.BAC2.A}.`],
+            [`A = ${T.BAC2.A} et B = ${fracTxt(T.BAC2.B_Sgn)}`, false, `Tu as ajouté ${T.BAC2.alpha * T.BAC2.A} à ${T.BAC2.yp0} au lieu de le retrancher : ${T.BAC2.beta}<i>B</i> = ${T.BAC2.yp0} − ${T.BAC2.alpha * T.BAC2.A} = ${T.BAC2.beta * T.BAC2.B}.`, `Isole ${T.BAC2.beta}B dans ${T.BAC2.alpha * T.BAC2.A} + ${T.BAC2.beta}B = ${T.BAC2.yp0}.`],
           ]),
           apres: { tex: [["g(x)=e^{2x}(\\cos 3x+\\sin 3x)", "g(x) = e^{2x}(cos 3x + sin 3x)"]] },
         },
@@ -526,7 +533,7 @@ export function monterPilote(root) {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
             [`le palier vaut +${ent(T.AYB.palier)} : la solution est Ce<sup>−3x</sup> + ${ent(T.AYB.palier)}`, true, `Oui : on ne recopie jamais <i>b</i> = 12 ; le palier vaut −12/(−3) = +${ent(T.AYB.palier)}.`],
-            ["aucune erreur : la solution reste Ce<sup>−3x</sup> + 12", false, "Si <i>y</i> = 12, alors −3 × 12 + 12 = −24 ≠ 0 : 12 n’est pas solution.", "Remplace y = 12 dans y′ = −3y + 12 : l’égalité tient-elle ?"],
+            ["aucune erreur : la solution reste Ce<sup>−3x</sup> + 12", false, `Si <i>y</i> = ${ent(T.AYB.b)}, alors ${ent(T.AYB.a)} × ${ent(T.AYB.b)} + ${ent(T.AYB.b)} = ${ent(T.AYB.a * T.AYB.b + T.AYB.b)} ≠ 0 : ${ent(T.AYB.b)} n’est pas solution.`, "Remplace y = 12 dans y′ = −3y + 12 : l’égalité tient-elle ?"],
             [`le palier vaut −${ent(T.AYB.palier)} : la solution est Ce<sup>−3x</sup> − ${ent(T.AYB.palier)}`, false, `Attention au signe moins : −<i>b</i>/<i>a</i> = −12/(−3) = +${ent(T.AYB.palier)}.`, "Quel est le signe de −12/(−3) ?"],
           ]),
         },
@@ -561,7 +568,8 @@ export function monterPilote(root) {
       },
     ];
 
-    const insec = (s) => (typeof s === "string" ? s.replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0") : s);
+    // espaces insécables autour des signes (= + − × ± ≠ ≈ ∈ ⇒ ⟺ < >), avant « °C », et entre ′ et ( : une formule courte ne se coupe pas en fin de ligne
+    const insec = (s) => (typeof s === "string" ? s.replace(/ (&lt;|&gt;|>|=|\+|−|×|±|≠|≈|∈|⇒|⟺) /g, "\u00a0$1\u00a0").replace(/ °C/g, "\u00a0°C").replace(/′\(/g, "′\u2060(") : s);
     const insecT = (v) => (typeof v === "function" ? () => insecT(v()) : Array.isArray(v) ? v.map(insecT) : v && typeof v === "object" && "t" in v ? { ...v, t: insec(v.t) } : insec(v));
     STEPS.forEach((st) => {
       st.text = insecT(st.text);
@@ -575,7 +583,7 @@ export function monterPilote(root) {
     const mots = {
       "champ-pentes": { t: "champ des pentes", d: "En chaque point (<i>x</i> ; <i>y</i>), on trace un petit segment de pente <i>y</i>′ donnée par l’équation différentielle : toute courbe solution reste tangente à ces segments." },
       "eq-diff": { t: "équation différentielle", d: "Équation dont l’inconnue est une fonction <i>y</i> et qui relie <i>y</i> à ses dérivées <i>y</i>′, <i>y</i>″…" },
-      "condition-initiale": { t: "condition initiale", d: "Valeur imposée en un point (par exemple <i>y</i>(0) = <i>y</i>₀, et <i>y</i>′(0) = <i>v</i>₀ au 2ⁿᵈ ordre) qui sélectionne une unique courbe dans la famille des solutions." },
+      "condition-initiale": { t: "condition initiale", d: "Valeur imposée en un point (par exemple <i>y</i>(0) = <i>y</i><sub>0</sub>, et <i>y</i>′(0) = <i>v</i><sub>0</sub> au 2ⁿᵈ ordre) qui sélectionne une unique courbe dans la famille des solutions." },
       "eq-carac": { t: "équation caractéristique", d: "Pour <i>y</i>″ + <i>ay</i>′ + <i>by</i> = 0, le trinôme <i>r</i>² + <i>ar</i> + <i>b</i> = 0 obtenu en testant <i>y</i>(<i>x</i>) = e<sup><i>rx</i></sup>." },
     };
     Object.values(mots).forEach((m) => { m.d = insec(m.d); });
@@ -583,7 +591,7 @@ export function monterPilote(root) {
     function profileHTML() {
       const Q = [
         ["q1", "palier −b/a de y′ = ay + b", "exercice 2"],
-        ["q2", "racine double (Ax + B)e<sup>r₀x</sup>", "exercice 4"],
+        ["q2", "racine double (Ax + B)e<sup>r<sub>0</sub>x</sup>", "exercice 4"],
         ["q3", "facteur e<sup>αx</sup> pour Δ < 0", "exercice 4"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
@@ -597,8 +605,9 @@ export function monterPilote(root) {
         + "<li>· équation y′ = ay et condition initiale : exercice 1</li>"
         + "<li>· oscillateur y″ + ω²y = 0 : exercice 3</li>"
         + "<li>· pont avec la physique (RC, RL, refroidissement) : exercice 5</li>"
-        + "<li>· changement de fonction (programme SM) : exercice 6</li>";
-      return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/equations-differentielles/exercices">Faire les exercices →</a>`
+        + "<li>· changement de fonction (filière SM seulement) : exercice 6</li>";
+      const tel = typeof matchMedia === "function" && matchMedia("(max-width: 639px)").matches;
+      return ty(`${tel ? acquisHTML() : ""}<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/equations-differentielles/exercices">Faire les exercices →</a>`
         + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul></details>`);
     }
 
@@ -622,7 +631,7 @@ export function monterPilote(root) {
             if (y0 >= T.Y0_FIN && !S.y0Ok && !S.y0Montre) { S.y0Ok = true; bt.disabled = true; bt.hidden = true; ctx.majNav(); }
             $("#y0fb").innerHTML = ty(y0 >= T.Y0_FIN
               ? `Quel que soit le départ, la courbe suit les pentes vers le palier <i>y</i> = ${ent(T.CHAMP.palier)} sans jamais le traverser.`
-              : "Fais glisser le point de départ y(0) vers la droite. Que fait la courbe en passant par y = 4 ?");
+              : "Fais glisser le point de départ y(0) vers la droite. Que fait la courbe quand y(0) atteint 4, puis le dépasse ?");
           };
           ry.addEventListener("input", () => { ctx.stop(); pose(+ry.value); sync(); });
           ry.addEventListener("change", () => { if (S.y0Ok || S.y0Montre) return; S.y0Essais++; if (S.y0Essais >= 2) dispo(); });

@@ -7,7 +7,7 @@
  */
 import {
   fr, ent, FN, FIG, NICE, CAFE, T5, T10, T20, CHAMP, champSol, champPente,
-  AYB, AYB2, CIX0, OSC16, DNUL, DNEG, SM2,
+  AYB, AYB2, CIX0, OSC, OSC9, OSC16, DPOS, DNUL, DNEG, SM1, SM2, BAC22, BAC2, RAP, RC_E,
 } from "./equations-differentielles-outils";
 
 export function scenesA(ctx, O) {
@@ -74,14 +74,14 @@ export function scenesA(ctx, O) {
         { x: 0, y: CAFE.t0, lab: `(0 ; ${ent(CAFE.t0)})` },
         { x: 5, y: T5, lab: `(5 ; ${fr(T5, 1)})` },
         { x: 10, y: T10, lab: `(10 ; ${fr(T10, 1)})` },
-        { x: 20, y: T20, lab: `(20 ; ${fr(T20, 1)})` },
+        { x: 20, y: T20, lab: `(20 ; ${fr(T20, 1)})`, side: "r" },
       ],
       asy: { h: CAFE.ta, lab: `pièce : *T* = ${ent(CAFE.ta)} °C`, below: true },
     },
     champ: {
       titre: "Le champ des pentes", sous: "*y*′ = −0,5*y* + 2", xl: "*x*", yl: "*y*",
       field: champPente,
-      asy: { h: CHAMP.palier, lab: "palier *y* = 4 (pente 0)" },
+      asy: { h: CHAMP.palier, lab: `palier *y* = ${ent(CHAMP.palier)} (pente 0)`, below: true, left: true },
       cur: (y0) => [
         `départ *y*(0) = ${ent(y0)}`,
         y0 === CHAMP.palier ? "pente nulle partout : solution constante" : `pente au départ : ${fr(champPente(y0), 1)}`,
@@ -115,7 +115,7 @@ export function scenesA(ctx, O) {
       note: "*a* < 0 : tend vers 0",
     },
     ayb: {
-      titre: "Le palier : y′ = ay + b", sous: "*y*′ = −3*y* + 12", xl: "*x*", yl: "*y*",
+      titre: "Le palier : y′ = ay + b", sous: `*y*′ = ${ent(AYB.a)}*y* + ${ent(AYB.b)}`, xl: "*x*", yl: "*y*",
       field: (y) => AYB.a * y + AYB.b,
       courbes: [
         COURBE(FN.ayb(AYB.c), { cls: "k-a" }),
@@ -123,15 +123,29 @@ export function scenesA(ctx, O) {
         COURBE(FN.ayb(-3), { cls: "k-dim", w: 2 }),
       ],
       pts: [{ x: 0, y: AYB.y0, lab: `(0 ; ${AYB.y0})` }],
-      asy: { h: AYB.palier, lab: "palier *y* = 4" },
+      asy: { h: AYB.palier, lab: `palier *y* = ${ent(AYB.palier)}` },
+    },
+    // une seule courbe : celle de la condition initiale y(0) = AYB.y0
+    ayb1: {
+      titre: "Le palier : y′ = ay + b", sous: `*y*′ = ${ent(AYB.a)}*y* + ${ent(AYB.b)}`, xl: "*x*", yl: "*y*",
+      field: (y) => AYB.a * y + AYB.b,
+      courbes: [COURBE(FN.ayb(AYB.c), { cls: "k-a" })],
+      pts: [{ x: 0, y: AYB.y0, lab: `(0 ; ${AYB.y0})` }],
+      asy: { h: AYB.palier, lab: `palier *y* = ${ent(AYB.palier)}` },
+    },
+    rap: {
+      titre: "Rappel : le premier ordre", sous: `*y*′ = ${ent(RAP.a)}*y* + ${ent(RAP.b)}, *y*(0) = ${ent(RAP.y0)}`, xl: "*x*", yl: "*y*",
+      courbes: [COURBE(FN.rap(RAP.c), { cls: "k-a" })],
+      pts: [{ x: 0, y: RAP.y0, lab: `(0 ; ${ent(RAP.y0)})` }],
+      asy: { h: RAP.palier, lab: `palier *y* = ${ent(RAP.palier)}` },
     },
     ayb2: {
-      titre: "Solutions de y′ = ay + b", sous: "*y*′ = 2*y* − 6", xl: "*x*", yl: "*y*",
+      titre: "Solutions de y′ = ay + b", sous: `*y*′ = ${AYB2.a}*y* − ${-AYB2.b}`, xl: "*x*", yl: "*y*",
       courbes: [
         COURBE(FN.ayb2(1), { cls: "k-a" }),
         COURBE(FN.ayb2(-1), { cls: "k-dim", w: 2 }),
       ],
-      asy: { h: AYB2.palier, lab: "palier *y* = 3" },
+      asy: { h: AYB2.palier, lab: `solution constante *y* = ${ent(AYB2.palier)}` },
     },
     cix0: {
       titre: "Condition initiale en x₀", sous: "*y*′ = 3*y* et *y*(2) = 5", xl: "*x*", yl: "*y*",
@@ -141,18 +155,18 @@ export function scenesA(ctx, O) {
     rc: {
       titre: "En physique : dipôle RC", sous: "*RC*_{0} *u*_{C}′ + *u*_{C} = *E*", xl: "*t* / τ", yl: "*u*_{C} (V)",
       courbes: [COURBE(FN.rc, { dom: [0, Infinity], cls: "k-a" })],
-      asy: { h: 6, lab: "palier *E*" },
+      asy: { h: RC_E, lab: "palier *E*" },
     },
     osc: {
-      titre: "Dérivée seconde", sous: "*y*″ = −4*y*", xl: "*x*", yl: "*y*",
+      titre: "Dérivée seconde", sous: `*y*″ = −${OSC.om ** 2}*y*`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.osc, { dom: [0, Infinity], cls: "k-a" })],
-      pts: [{ x: 0, y: 2, lab: "(0 ; 2)" }],
+      pts: [{ x: 0, y: OSC.A, lab: `(0 ; ${OSC.A})` }],
       note: "oscillation périodique",
     },
     osc9: {
-      titre: "L’oscillateur", sous: "*y*″ + 9*y* = 0", xl: "*x*", yl: "*y*",
+      titre: "L’oscillateur", sous: `*y*″ + ${OSC9.om2}*y* = 0`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.osc9, { dom: [0, Infinity], cls: "k-a" })],
-      note: "période 2π/3",
+      note: `période 2π/${OSC9.om}`,
     },
     osc16: {
       titre: "Deux conditions initiales", sous: "*y*″ + 16*y* = 0, *y*(0) = 3, *y*′(0) = 8", xl: "*x*", yl: "*y*",
@@ -160,47 +174,57 @@ export function scenesA(ctx, O) {
       pts: [{ x: 0, y: OSC16.y0, lab: `(0 ; ${OSC16.y0})` }],
     },
     dpos: {
-      titre: "Équation caractéristique (Δ > 0)", sous: "*y*″ − 3*y*′ + 2*y* = 0", xl: "*x*", yl: "*y*",
+      titre: "Équation caractéristique (Δ > 0)", sous: `*y*″ ${DPOS.a < 0 ? "−" : "+"} ${Math.abs(DPOS.a)}*y*′ + ${DPOS.b}*y* = 0`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.dpos, { cls: "k-a" })],
-      pts: [{ x: 0, y: 1, lab: "(0 ; 1)" }],
+      pts: [{ x: 0, y: DPOS.y0, lab: `(0 ; ${DPOS.y0})` }],
     },
     dnul: {
-      titre: "Racine double (Δ = 0)", sous: "*y*″ + 6*y*′ + 9*y* = 0", xl: "*x*", yl: "*y*",
+      titre: "Racine double (Δ = 0)", sous: `*y*″ + ${DNUL.a}*y*′ + ${DNUL.b}*y* = 0`, xl: "*x*", yl: "*y*",
       courbes: [
         COURBE(FN.dnul, { dom: [0, Infinity], cls: "k-a" }),
         COURBE(FN.dnulFaux, { dom: [0, Infinity], cls: "k-dim", w: 2.2, dash: "8 6" }),
       ],
-      pts: [{ x: 0, y: DNUL.y0, lab: "(0 ; 1)" }],
-      note: "tirets : *e*^{−3*x*} (pente −3)",
+      pts: [{ x: 0, y: DNUL.y0, lab: `(0 ; ${DNUL.y0})` }],
+      note: `tirets : *e*^{${ent(DNUL.r0)}*x*} (pente ${ent(DNUL.r0)})`,
+    },
+    // à la forme générale : seulement le facteur d'amortissement, sans constante A, B
+    dneg0: {
+      titre: "Racines complexes (Δ < 0)", sous: `*y*″ + ${DNEG.a}*y*′ + ${DNEG.b}*y* = 0`, xl: "*x*", yl: "*y*",
+      courbes: [
+        COURBE(FN.dneg0, { dom: [0, Infinity], cls: "k-a" }),
+        COURBE(FN.dneg0EnvP, { dom: [0, Infinity], cls: "k-dim", w: 1.8, dash: "7 6" }),
+        COURBE(FN.dneg0EnvM, { dom: [0, Infinity], cls: "k-dim", w: 1.8, dash: "7 6" }),
+      ],
+      note: `enveloppe ±*e*^{${ent(DNEG.alpha)}*x*}`,
     },
     dneg: {
-      titre: "Racines complexes (Δ < 0)", sous: "*y*″ + 4*y*′ + 13*y* = 0", xl: "*x*", yl: "*y*",
+      titre: "Racines complexes (Δ < 0)", sous: `*y*″ + ${DNEG.a}*y*′ + ${DNEG.b}*y* = 0`, xl: "*x*", yl: "*y*",
       courbes: [
         COURBE(FN.dneg, { dom: [0, Infinity], cls: "k-a" }),
         COURBE(FN.dnegEnvP, { dom: [0, Infinity], cls: "k-dim", w: 1.8, dash: "7 6" }),
         COURBE(FN.dnegEnvM, { dom: [0, Infinity], cls: "k-dim", w: 1.8, dash: "7 6" }),
       ],
-      pts: [{ x: 0, y: DNEG.y0, lab: "(0 ; 2)" }],
-      note: "enveloppe ±√5 · *e*^{−2*x*}",
+      pts: [{ x: 0, y: DNEG.y0, lab: `(0 ; ${DNEG.y0})` }],
+      note: `enveloppe ±√${DNEG.A ** 2 + DNEG.B ** 2} · *e*^{${ent(DNEG.alpha)}*x*}`,
     },
     sm1: {
-      titre: "Programme SM (utile pour tous)", sous: "*y*′ − 2*y* = 4*x*", xl: "*x*", yl: "*y*",
+      titre: "Changement de fonction (SM)", sous: `*y*′ − ${SM1.a}*y* = ${SM1.c}*x*`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.sm1, { cls: "k-a" })],
     },
     sm2: {
-      titre: "Second membre constant (SM)", sous: "*y*″ − 3*y*′ + 2*y* = 4", xl: "*x*", yl: "*y*",
+      titre: "Second membre constant (SM)", sous: `*y*″ − 3*y*′ + 2*y* = ${SM2.rhs}`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.sm2, { cls: "k-a" })],
-      asy: { h: SM2.k, lab: "palier *y* = 2" },
+      asy: { h: SM2.k, lab: `solution constante *y* = ${ent(SM2.k)}` },
     },
     bac22: {
       titre: "Bac 2022, session normale", sous: "Exercice 4, questions 2-a et 2-b", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.bac22, { cls: "k-a" })],
-      pts: [{ x: 0, y: 1, lab: "(0 ; 1)" }],
+      pts: [{ x: 0, y: BAC22.y0, lab: `(0 ; ${BAC22.y0})` }],
     },
     bac2: {
       titre: "Exercice type bac", sous: "*y*″ − 4*y*′ + 13*y* = 0 (barème indicatif)", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.bac2, { cls: "k-a" })],
-      pts: [{ x: 0, y: 1, lab: "(0 ; 1)" }],
+      pts: [{ x: 0, y: BAC2.y0, lab: `(0 ; ${BAC2.y0})` }],
     },
   };
   Object.keys(LIST).forEach((k) => { if (!FIG[k]) throw new Error("ed : pas de fenêtre pour " + k); });
@@ -231,6 +255,8 @@ export function scenesA(ctx, O) {
       this.tPts = [0, 1, 2, 3].map(() => fx(g, 0, 0, "", "t-lab s-ink ed-halo", "start"));
       this.tAsy = fx(g, 0, 0, "", "t-lab2 s-ink ed-halo", "end");
       this.tLect = [0, 1].map(() => fx(g, PL.x0 + 18, PL.y0 + 30, "", "t-lab2 s-ink ed-halo", "start"));
+      // halo large : les tirets du champ ne traversent plus les étiquettes
+      [this.tAsy, ...this.tLect].forEach((t) => { t.style.strokeWidth = "16px"; });
       this.tNote = fx(g, PL.x1 - 18, PL.y1 - 18, "", "t-lab2 s-ink ed-halo", "end");
     },
     chemin(fn, dom, W, X, Y) {
@@ -296,7 +322,9 @@ export function scenesA(ctx, O) {
       if (f.asy && p.asy > 0) {
         this.asyL.setAttribute("x1", PL.x0); this.asyL.setAttribute("x2", PL.x1);
         this.asyL.setAttribute("y1", fi(Y(f.asy.h))); this.asyL.setAttribute("y2", fi(Y(f.asy.h)));
-        setFx(this.tAsy, f.asy.lab); this.tAsy.setAttribute("x", PL.x1 - 14); this.tAsy.setAttribute("y", fi(Y(f.asy.h) + (f.asy.below ? 24 : -12)));
+        setFx(this.tAsy, f.asy.lab);
+        this.tAsy.setAttribute("x", f.asy.left ? PL.x0 + 16 : PL.x1 - 14); this.tAsy.setAttribute("text-anchor", f.asy.left ? "start" : "end");
+        this.tAsy.setAttribute("y", fi(Y(f.asy.h) + (f.asy.below ? 24 : -12)));
         show(this.asyL, p.asy); show(this.tAsy, p.asy);
       } else { show(this.asyL, 0); show(this.tAsy, 0); }
       // courbes
@@ -328,7 +356,7 @@ export function scenesA(ctx, O) {
         if (!P || vis <= 0) { show(el, 0); show(t, 0); return; }
         const cx = X(P.x), cy = Y(P.y);
         el.setAttribute("cx", fi(cx)); el.setAttribute("cy", fi(cy));
-        const right = cx < PL.x1 - 150;
+        const right = P.side === "r" || cx < PL.x1 - 150;
         t.setAttribute("x", fi(cx + (right ? 12 : -12))); t.setAttribute("y", fi(Math.max(PL.y0 + 28, cy - 10)));
         t.setAttribute("text-anchor", right ? "start" : "end");
         setFx(t, P.lab || ""); show(el, vis); show(t, P.lab ? vis : 0);

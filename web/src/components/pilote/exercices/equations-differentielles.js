@@ -19,6 +19,9 @@ const nb = (x) => {
 };
 const expT = (a) => (a === 1 ? "e^{x}" : a === -1 ? "e^{-x}" : `e^{${a}x}`);
 const sg = (v) => (v < 0 ? `- ${-v}` : `+ ${v}`);
+// coefficient : 1 ne s'écrit pas (« r », « y »), −1 se réduit au signe
+const co = (n) => (n === 1 ? "" : String(n));
+const sgc = (v) => (v < 0 ? `- ${co(-v)}` : `+ ${co(v)}`);
 const sansDoublon = (opts) => {
   const vus = new Set(opts.filter((o) => o.ok).map((o) => String(o.t)));
   return opts.filter((o) => (o.ok ? true : vus.has(String(o.t)) ? false : (vus.add(String(o.t)), true)));
@@ -44,6 +47,8 @@ export const EXERCICES = [
       "constante C oubliée",
       "équation traitée comme une primitive",
       "exposant mal décalé en x₀",
+      "condition initiale traitée en x = 0",
+      "décalage x₀ de signe faux",
     ],
     gen(h) {
       const mode = h.pick(["gen", "x0"]);
@@ -66,16 +71,20 @@ export const EXERCICES = [
       }
       const x0 = h.pick([1, 2, 3]);
       const y0 = h.pick([2, 3, 5, 7]);
+      const dist = h.melange([
+        { t: `$y(x) = ${y0}e^{${a}x - ${x0}}$`, fb: `En $x = ${x0}$, ton exposant ne vaut pas $0$ : le facteur $${a}$ multiplie toute la parenthèse $(x - ${x0})$.`, erreur: "exposant mal décalé en x₀" },
+        { t: `$y(x) = ${y0}${expT(a)}$`, fb: `Tu as posé $C = ${y0}$ comme si la condition était donnée en $x = 0$.`, erreur: "condition initiale traitée en x = 0" },
+        { t: `$y(x) = ${y0}e^{${a}(x + ${x0})}$`, fb: `Le décalage est $x - ${x0}$, pas $x + ${x0}$ : en $x = ${x0}$, ton exposant vaut $${2 * a * x0}$ au lieu de $0$.`, erreur: "décalage x₀ de signe faux" },
+      ]).slice(0, 2);
       const opts = sansDoublon([
         { t: `$y(x) = ${y0}e^{${a}(x - ${x0})}$`, ok: true },
-        { t: `$y(x) = ${y0}e^{${a}x - ${x0}}$`, fb: `En $x = ${x0}$, ton exposant ne vaut pas $0$ : le facteur $${a}$ multiplie toute la parenthèse $(x - ${x0})$.`, erreur: "exposant mal décalé en x₀" },
-        { t: `$y(x) = ${y0}${expT(a)}$`, fb: `Tu as posé $C = ${y0}$ comme si la condition était donnée en $x = 0$.`, erreur: "constante C oubliée" },
+        ...dist,
       ]);
       return {
         enonce: `<p>On considère $(E) : y' = ${a}y$ avec la condition initiale $y(${x0}) = ${y0}$.</p>`,
         questions: [{ type: "qcm", q: "Déterminer l’unique solution de $(E)$ vérifiant cette condition.", sujet: "condition initiale en x₀", options: h.melange(opts) }],
         correction: [
-          { tex: `y(${x0}) = Ce^{${a * x0}} = ${y0} \\implies C = ${y0}e^{${-a * x0}}`, r: "On remplace x par x₀ dans Ce^{ax}." },
+          { tex: `y(${x0}) = Ce^{${a * x0}} = ${y0} \\implies C = ${y0}e^{${-a * x0}}`, r: "On remplace $x$ par $x_0$ dans $Ce^{ax}$." },
           { tex: `y(x) = ${y0}e^{${a}(x - ${x0})}`, r: "On regroupe les exponentielles." },
         ],
       };
@@ -92,6 +101,7 @@ export const EXERCICES = [
       "terme b recopié comme palier",
       "signe du palier inversé (+b/a)",
       "palier oublié dans la condition initiale",
+      "signe faux en isolant C",
     ],
     gen(h) {
       let a, p, b, y0, c;
@@ -125,7 +135,7 @@ export const EXERCICES = [
           reponse: c, unite: "", tol: { abs: 0.005 },
           pieges: distincts(c, [
             { v: y0, fb: `Tu as posé $C = y(0) = ${y0}$ en oubliant le palier $${p}$ dans $y(0) = C ${sg(p)}$.`, erreur: "palier oublié dans la condition initiale" },
-            { v: y0 + p, fb: `Erreur de signe en isolant $C$ dans $C ${sg(p)} = ${y0}$.`, erreur: "signe du palier inversé (+b/a)" },
+            { v: y0 + p, fb: `Erreur de signe en isolant $C$ dans $C ${sg(p)} = ${y0}$.`, erreur: "signe faux en isolant C" },
           ]),
         }],
         correction: [
@@ -205,14 +215,14 @@ export const EXERCICES = [
         const eq = `y'' ${a === 0 ? "" : a === 1 ? "+ y'" : a === -1 ? "- y'" : `${sg(a)}y'`} ${sg(b)}y = 0`;
         const opts = sansDoublon([
           { t: `$A${expT(r1)} + B${expT(r2)}$`, ok: true },
-          { t: `$A${expT(-r1)} + B${expT(-r2)}$`, fb: `Tu as inversé les signes des racines de $r^2 ${a === 0 ? "" : `${sg(a)}r`} ${sg(b)} = 0$ : les racines sont $${r1}$ et $${r2}$.`, erreur: "signe des racines inversé" },
+          { t: `$A${expT(-r1)} + B${expT(-r2)}$`, fb: `Tu as inversé les signes des racines de $r^2 ${a === 0 ? "" : `${sgc(a)}r`} ${sg(b)} = 0$ : les racines sont $${r1}$ et $${r2}$.`, erreur: "signe des racines inversé" },
           { t: `$A${expT(-r1)} + B${expT(r2)}$`, fb: `Tu as inversé le signe de la première racine : $r_1 = ${r1}$, pas $${-r1}$.`, erreur: "signe des racines inversé" },
         ]);
         return {
           enonce: `<p>On considère l’équation différentielle $(E) : ${eq}$ sur $\\mathbb{R}$.</p>`,
           questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "équation caractéristique Δ > 0", options: h.melange(opts) }],
           correction: [
-            { tex: `r^2 ${a === 0 ? "" : `${sg(a)}r`} ${sg(b)} = 0 \\implies r_1 = ${r1},\\ r_2 = ${r2}`, r: "Racines de l’équation caractéristique." },
+            { tex: `r^2 ${a === 0 ? "" : `${sgc(a)}r`} ${sg(b)} = 0 \\implies r_1 = ${r1},\\ r_2 = ${r2}`, r: "Racines de l’équation caractéristique." },
             { tex: `y(x) = A${expT(r1)} + B${expT(r2)}`, r: "Cas Δ > 0." },
           ],
         };
@@ -221,12 +231,12 @@ export const EXERCICES = [
         const r0 = h.pick([-3, -2, -1, 1, 2, 3]);
         const a = -2 * r0, b = r0 * r0;
         const opts = sansDoublon([
-          { t: `$(Ax + B)${expT(r0)}`, ok: true },
+          { t: `$(Ax + B)${expT(r0)}$`, ok: true },
           { t: `$C${expT(r0)}$`, fb: `Une équation du second ordre a deux constantes : pour une racine double $r_0 = ${r0}$, il faut le facteur $x$.`, erreur: "facteur x oublié pour une racine double" },
-          { t: `$(Ax + B)${expT(-r0)}`, fb: `La racine double de $(r ${sg(-r0)})^2 = 0$ vaut $r_0 = ${r0}$, pas $${-r0}$.`, erreur: "signe des racines inversé" },
+          { t: `$(Ax + B)${expT(-r0)}$`, fb: `La racine double de $(r ${sg(-r0)})^2 = 0$ vaut $r_0 = ${r0}$, pas $${-r0}$.`, erreur: "signe des racines inversé" },
         ]);
         return {
-          enonce: `<p>On considère $(E) : y'' ${sg(a)}y' + ${b}y = 0$ sur $\\mathbb{R}$.</p>`,
+          enonce: `<p>On considère $(E) : y'' ${sg(a)}y' + ${co(b)}y = 0$ sur $\\mathbb{R}$.</p>`,
           questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$.", sujet: "racine double Δ = 0", options: h.melange(opts) }],
           correction: [
             { tex: `r^2 ${sg(a)}r + ${b} = (r ${sg(-r0)})^2 = 0 \\implies r_0 = ${r0}`, r: "Discriminant nul : racine double." },
@@ -240,7 +250,7 @@ export const EXERCICES = [
       const opts = sansDoublon([
         { t: `$${expT(alpha)}\\bigl(A\\cos(${beta}x) + B\\sin(${beta}x)\\bigr)$`, ok: true },
         { t: `$A\\cos(${beta}x) + B\\sin(${beta}x)$`, fb: `Tu as oublié le facteur $${expT(alpha)}$ porté par la partie réelle $\\alpha = ${alpha}$.`, erreur: "facteur e^{αx} oublié pour Δ < 0" },
-        { t: `$${expT(beta)}\\bigl(A\\cos(${Math.abs(alpha)}x) + B\\sin(${Math.abs(alpha)}x)\\bigr)$`, fb: `Tu as échangé $\\alpha = ${alpha}$ et $\\beta = ${beta}$ : $\\alpha$ va dans l’exponentielle, $\\beta$ dans cos et sin.`, erreur: "partie réelle et imaginaire inversées" },
+        { t: `$${expT(beta)}\\bigl(A\\cos(${co(Math.abs(alpha))}x) + B\\sin(${co(Math.abs(alpha))}x)\\bigr)$`, fb: `Tu as échangé $\\alpha = ${alpha}$ et $\\beta = ${beta}$ : $\\alpha$ va dans l’exponentielle, $\\beta$ dans cos et sin.`, erreur: "partie réelle et imaginaire inversées" },
       ]);
       return {
         enonce: `<p>On considère $(E) : y'' ${sg(a)}y' + ${b}y = 0$ sur $\\mathbb{R}$.</p>`,
@@ -263,6 +273,7 @@ export const EXERCICES = [
       "terme b recopié comme palier",
       "palier oublié dans la condition initiale",
       "constante de temps inversée",
+      "constante C confondue avec le palier",
     ],
     gen(h) {
       const tau = h.pick([2, 4, 5, 10]);
@@ -272,27 +283,27 @@ export const EXERCICES = [
       const mode = h.pick(["palier", "ci"]);
       if (mode === "palier") {
         const opts = sansDoublon([
-          { t: `$y(t) = Ce^{-t/${tau}} + ${E}$`, ok: true },
-          { t: `$y(t) = Ce^{-t/${tau}} + ${nb(E / tau)}$`, fb: `Tu as pris $b = ${nb(E / tau)}$ au lieu du palier $-b/a = ${E}$.`, erreur: "terme b recopié comme palier" },
-          { t: `$y(t) = Ce^{-${tau}t} + ${E}$`, fb: `En divisant par $${tau}$, le coefficient $a$ vaut $-1/${tau}$, pas $-${tau}$.`, erreur: "constante de temps inversée" },
+          { t: `$u(t) = Ce^{-t/${tau}} + ${E}$`, ok: true },
+          { t: `$u(t) = Ce^{-t/${tau}} + ${nb(E / tau)}$`, fb: `Tu as pris $b = ${nb(E / tau)}$ au lieu du palier $-b/a = ${E}$.`, erreur: "terme b recopié comme palier" },
+          { t: `$u(t) = Ce^{-${tau}t} + ${E}$`, fb: `En divisant par $${tau}$, le coefficient $a$ vaut $-1/${tau}$, pas $-${tau}$.`, erreur: "constante de temps inversée" },
         ]);
         return {
-          enonce: `<p>Une grandeur physique $y(t)$ vérifie l’équation $${tau}y'(t) + y(t) = ${E}$ pour $t \\ge 0$.</p>`,
-          questions: [{ type: "qcm", q: "Quelle est la forme générale des solutions $y(t)$ ($C \\in \\mathbb{R}$) ?", sujet: "équation physique de type RC/RL", options: h.melange(opts) }],
+          enonce: `<p>Une tension $u(t)$, en volts, vérifie l’équation $${tau}u'(t) + u(t) = ${E}$ pour $t \\ge 0$ ($t$ en secondes).</p>`,
+          questions: [{ type: "qcm", q: "Quelle est la forme générale des solutions $u(t)$ ($C \\in \\mathbb{R}$) ?", sujet: "équation physique de type RC/RL", options: h.melange(opts) }],
           correction: [
-            { tex: `y'(t) = -\\dfrac{1}{${tau}}y(t) + \\dfrac{${E}}{${tau}}`, r: "On divise par le coefficient de y′." },
-            { tex: `y(t) = Ce^{-t/${tau}} + ${E}`, r: "Le palier vaut −b/a = E." },
+            { tex: `u'(t) = -\\dfrac{1}{${tau}}u(t) + \\dfrac{${E}}{${tau}} = -\\dfrac{1}{${tau}}u(t) + ${nb(E / tau)}`, r: "On divise par le coefficient de u′." },
+            { tex: `u(t) = Ce^{-t/${tau}} + ${E}`, r: "Le palier vaut −b/a = E." },
           ],
         };
       }
       return {
-        enonce: `<p>Une tension vérifie $${tau}u'(t) + u(t) = ${E}$ (donc $u(t) = Ce^{-t/${tau}} + ${E}$) avec la condition initiale $u(0) = ${y0}$.</p>`,
+        enonce: `<p>Une tension (en V, avec $t$ en s) vérifie $${tau}u'(t) + u(t) = ${E}$ (donc $u(t) = Ce^{-t/${tau}} + ${E}$) avec la condition initiale $u(0) = ${y0}$.</p>`,
         questions: [{
           type: "nombre", q: "Calculer la constante $C$.", sujet: "condition initiale en physique",
-          reponse: C, unite: "", tol: { abs: 0.005 },
+          reponse: C, unite: "V", tol: { abs: 0.005 },
           pieges: distincts(C, [
             { v: y0, fb: `Tu as posé $C = u(0) = ${y0}$ en oubliant le palier $+${E}$.`, erreur: "palier oublié dans la condition initiale" },
-            { v: E, fb: `De $C + ${E} = ${y0}$, on obtient $C = ${C}$, pas $+${E}$.`, erreur: "terme b recopié comme palier" },
+            { v: E, fb: `$C$ est l’écart initial au palier : $C = u(0) - ${E} = ${C}$, pas le palier lui-même.`, erreur: "constante C confondue avec le palier" },
           ]),
         }],
         correction: [{ tex: `u(0) = C + ${E} = ${y0} \\implies C = ${C}`, r: "On isole C." }],
@@ -306,6 +317,7 @@ export const EXERCICES = [
     titre: "Se ramener au cours (SM)",
     niveau: 3,
     capacites: ["maths-sm 1.3.20"],
+    filieres: ["SM"],
     erreurs: [
       "terme b recopié comme palier",
       "signe perdu en isolant y",
@@ -319,7 +331,7 @@ export const EXERCICES = [
         { t: `$y(x) = Ae^{x} + Be^{2x} ${sg(-k)}$`, fb: `En posant $z = y ${sg(-k)}$, on retrouve $y = z ${sg(k)}$, pas $z ${sg(-k)}$.`, erreur: "signe perdu en isolant y" },
       ]);
       return {
-        enonce: `<p><em>Programme SM.</em> On considère l’équation $(E) : y'' - 3y' + 2y = ${rhs}$ sur $\\mathbb{R}$. On cherche une fonction constante $k$ solution, puis on pose $z = y - k$.</p>`,
+        enonce: `<p><em>Filière SM. En PC et SVT, ce n’est pas à ton programme.</em> On considère l’équation $(E) : y'' - 3y' + 2y = ${rhs}$ sur $\\mathbb{R}$. On cherche une fonction constante $k$ solution, puis on pose $z = y - k$.</p>`,
         questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "se ramener à y″ + ay′ + by = 0 (SM)", options: h.melange(opts) }],
         correction: [
           { tex: `2k = ${rhs} \\implies k = ${k}`, r: "Solution particulière constante." },
