@@ -33,6 +33,13 @@ L'état courant et le périmètre du lancement : [`docs/ETAT.md`](docs/ETAT.md).
    `scripts/verif-commit.sh` et `node web/scripts/liens-fichiers.mjs --porte`. Un contrôle rouge ne se pousse pas.
 4. Tu termines par : ce qui est fait, ce que tu n'as pas pu vérifier, ce qui reste.
 
+**Sur un poste Windows (hors WSL).** `scripts/verif-commit.sh` et les contrôles qui démarrent eux-mêmes leur
+serveur (`pilotes-parcours`, `pilotes-regles`, `typo-francaise`) ne tournent pas sous Windows natif : ils
+arrêtent le serveur par groupe de processus, ce que seul POSIX sait faire. **Ne les modifie pas pour les faire
+passer**, et n'écris pas « bloquée » pour cette seule raison : lance tous les autres, regarde la leçon sous
+`npx next dev`, et écris dans la PR « non lancés sous Windows : » suivi de leurs noms. La CI de la PR et la
+chaîne `lecon` de Claude les font tourner avant toute fusion.
+
 ## La règle qui coûte le plus cher quand on l'oublie
 
 **La réponse ne se lit nulle part avant la question.** Aucun contrôle automatique ne le voit ; trois
