@@ -52,7 +52,7 @@ const poly = (cs) => {
 const horner = (cs, x) => cs.reduce((a, c) => a * x + c, 0);
 const INF = "+\\infty", MINF = "-\\infty";
 /** une borne d'intervalle : −∞ s'écrit entre accolades, pour que KaTeX n'y voie pas une soustraction */
-const bn = (v) => (v === Infinity ? INF : v === -Infinity ? "{-\\infty}" : nb(v));
+const bn = (v) => (v === Infinity ? INF : v === -Infinity ? "{-\\infty}" : v < 0 ? `{${nb(v)}}` : nb(v));
 /** un intervalle ouvert ]p ; q[, avec +∞ et −∞ */
 const ouv = (p, q) => `]${bn(p)} ; ${bn(q)}[`;
 /** une borne négative à gauche d'un crochet ouvert : entre accolades, pour que KaTeX n'y voie pas une soustraction */
@@ -73,6 +73,10 @@ const racine = (fn, a, b) => {
 const px = (p) => (p === 1 ? "x" : `${p}x`);
 /** une valeur exacte : un entier tel quel, sinon trois décimales */
 const vl = (x) => (Number.isInteger(x) ? String(x) : frTex(x, 3));
+/** un décimal exact pour KaTeX, à la virgule, sans zéro final : 2{,}25 ; 0{,}75 ; 1 */
+const dc = (x) => frTex(x, 3).replace(/(\{,\}\d*?)0+$/, "$1").replace(/\{,\}$/, "");
+/** une valeur arrondie à trois chiffres significatifs, avec = si elle est exacte, \approx sinon */
+const sig3 = (x) => { const d = Math.max(0, 2 - Math.floor(Math.log10(x) + 1e-12)), r = Number(x.toFixed(d)); return `${Math.abs(r - x) < 1e-12 * Math.abs(x) ? "=" : "\\approx"} ${frTex(x, d)}`; };
 const ESSAIS = 400;
 const ECHEC = "tirage impossible";
 
@@ -83,7 +87,7 @@ export const EXERCICES = [
     titre: "Le théorème s’applique-t-il ?",
     niveau: 1,
     capacites: CAP_EX,
-    erreurs: ["des signes contraires jugés suffisants, continuité oubliée", "quotient jugé continu sans regarder son domaine", "k hors de [f(a) ; f(b)] accepté", "images et antécédents confondus", "théorème lu comme exigeant f(a) < f(b)", "unicité conclue du théorème", "une valeur intérieure jugée nécessaire"],
+    erreurs: ["des signes contraires jugés suffisants, continuité oubliée", "quotient jugé continu sans regarder son domaine", "k hors de [f(a) ; f(b)] accepté", "images et antécédents confondus", "théorème lu comme exigeant f(a) < f(b)", "unicité conclue du théorème", "une valeur intérieure jugée nécessaire", "stricte monotonie exigée pour l’existence"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const a = h.int(-3, 2), saut = h.int(0, 3) === 0, w = saut ? h.pick([2, 3]) : h.pick([1, 2, 3]), b = a + w;
@@ -120,31 +124,34 @@ export const EXERCICES = [
         if (Math.abs(k - fa) < 1e-9 || Math.abs(k - fb) < 1e-9) continue;
         const kEntreAB = k > a && k < b;
         const kTxt = nb(k), faT = nb(fa), fbT = nb(fb), I = `[${a} ; ${b}]`;
-        const q = `L’équation $f(x) = ${kTxt}$ admet-elle une solution dans $${I}$ ? On donne $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`;
+        const q = `On donne $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$. Que permet de conclure le théorème des valeurs intermédiaires pour l’équation $f(x) = ${kTxt}$ dans $${I}$ ?`;
+        const mono = { t: `on ne peut pas conclure avec le théorème : $f$ n’est pas strictement monotone sur $${I}$`, fb: "Tu as exigé la stricte monotonie pour l’existence. Elle sert à l’unicité ; le théorème n’en a pas besoin.", erreur: "stricte monotonie exigée pour l’existence" };
         let opts, corr;
         if (saut) {
           opts = sansDoublon([
             { t: `on ne peut pas conclure avec le théorème : $f$ n’est pas définie en $${c}$, donc pas continue sur $${I}$`, ok: true },
-            { t: `au moins une solution : $${kTxt}$ est entre $f(${a})$ et $f(${b})$`, fb: `Tu as oublié la continuité. $f$ n’est pas définie en $${c}$, qui est dans $${I}$ : le théorème ne s’applique pas, même avec des valeurs qui encadrent $${kTxt}$.`, erreur: "des signes contraires jugés suffisants, continuité oubliée" },
-            { t: `au moins une solution : un quotient de polynômes est continu`, fb: `Tu as dit le quotient continu sans regarder où il est défini : le dénominateur s’annule en $${c}$, qui est dans $${I}$.`, erreur: "quotient jugé continu sans regarder son domaine" },
+            { t: `le théorème donne au moins une solution : $${kTxt}$ est entre $f(${a})$ et $f(${b})$`, fb: `Tu as oublié la continuité. $f$ n’est pas définie en $${c}$, qui est dans $${I}$ : le théorème ne s’applique pas, même avec des valeurs qui encadrent $${kTxt}$.`, erreur: "des signes contraires jugés suffisants, continuité oubliée" },
+            { t: `le théorème donne au moins une solution : un quotient de polynômes est continu`, fb: `Tu as dit le quotient continu sans regarder où il est défini : le dénominateur s’annule en $${c}$, qui est dans $${I}$.`, erreur: "quotient jugé continu sans regarder son domaine" },
+            mono,
           ]);
           corr = [{ t: `$f$ est définie sur $${dom}$ : elle ne l’est pas en $${c}$, et $${c} \\in ${I}$.` }, { t: "Le théorème demande une fonction continue sur tout l’intervalle : on ne peut pas conclure avec lui." }];
         } else if (mode === "entre") {
           opts = sansDoublon([
-            { t: `au moins une solution : $f$ est continue sur $${I}$ et $${kTxt}$ est entre $f(${a})$ et $f(${b})$`, ok: true },
-            { t: `une seule solution : $f$ est continue sur $${I}$ et $${kTxt}$ est entre $f(${a})$ et $f(${b})$`, fb: "Tu as lu l’existence comme l’unicité. Le théorème donne au moins une solution ; pour une seule, il faut aussi la stricte monotonie.", erreur: "unicité conclue du théorème" },
-            fa > fb
-              ? { t: `le théorème ne s’applique pas : il faudrait $f(${a}) < f(${b})$`, fb: `Tu as supposé $f(a) < f(b)$. Le théorème vaut dans un ordre ou dans l’autre : $${kTxt}$ est entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "théorème lu comme exigeant f(a) < f(b)" }
+            { t: `le théorème donne au moins une solution : $f$ est continue sur $${I}$ et $${kTxt}$ est entre $f(${a})$ et $f(${b})$`, ok: true },
+            { t: `le théorème donne une seule solution : $f$ est continue sur $${I}$ et $${kTxt}$ est entre $f(${a})$ et $f(${b})$`, fb: "Tu as lu l’existence comme l’unicité. Le théorème donne au moins une solution ; pour une seule, il faut aussi la stricte monotonie.", erreur: "unicité conclue du théorème" },
+            kEntreAB || fa > fb
+              ? (fa > fb ? { t: `le théorème ne s’applique pas : il faudrait $f(${a}) < f(${b})$`, fb: `Tu as supposé $f(a) < f(b)$. Le théorème vaut dans un ordre ou dans l’autre : $${kTxt}$ est entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "théorème lu comme exigeant f(a) < f(b)" } : mono)
               : { t: `le théorème ne s’applique pas : $${kTxt}$ n’est pas entre $${a}$ et $${b}$`, fb: `Tu as comparé $${kTxt}$ aux abscisses $${a}$ et $${b}$. Une valeur de $f$ se compare à $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "images et antécédents confondus" },
-            { t: `aucune solution : $${kTxt}$ n’est ni $f(${a})$ ni $f(${b})$`, fb: `Tu as cru qu’il faut connaître $f$ en un point précis. Le théorème donne l’existence dès que $${kTxt}$ est entre $f(${a})$ et $f(${b})$.`, erreur: "une valeur intérieure jugée nécessaire" },
+            { t: `le théorème ne donne aucune solution : $${kTxt}$ n’est ni $f(${a})$ ni $f(${b})$`, fb: `Tu as cru qu’il faut connaître $f$ en un point précis. Le théorème donne l’existence dès que $${kTxt}$ est entre $f(${a})$ et $f(${b})$.`, erreur: "une valeur intérieure jugée nécessaire" },
           ]);
-          corr = [{ t: `$f$ est continue sur $${I}$ et $${kTxt}$ est entre $${faT}$ et $${fbT}$.` }, { t: "D’après le théorème des valeurs intermédiaires, l’équation $f(x) = k$ admet au moins une solution dans $" + I + "$ ; il ne dit pas combien." }];
+          corr = [{ t: `$f$ est continue sur $${I}$ et $${kTxt}$ est entre $${faT}$ et $${fbT}$.` }, { t: `D’après le théorème des valeurs intermédiaires, l’équation $f(x) = ${kTxt}$ admet au moins une solution dans $${I}$ ; il ne dit pas combien.` }];
         } else {
           opts = sansDoublon([
             { t: `on ne peut pas conclure avec le théorème : $${kTxt}$ n’est pas entre $f(${a})$ et $f(${b})$`, ok: true },
-            { t: `au moins une solution : $f$ est continue sur $${I}$`, fb: `Tu as oublié la valeur visée : $${kTxt}$ n’est pas entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$, le théorème ne la garantit pas.`, erreur: "k hors de [f(a) ; f(b)] accepté" },
-            { t: `une seule solution : $f$ est continue sur $${I}$`, fb: "Tu as lu l’existence comme l’unicité, et oublié que la valeur visée doit être entre $f(a)$ et $f(b)$.", erreur: "unicité conclue du théorème" },
-            ...(kEntreAB ? [{ t: `au moins une solution : $${kTxt}$ est entre $${a}$ et $${b}$`, fb: `Tu as comparé $${kTxt}$ aux abscisses $${a}$ et $${b}$. Une valeur de $f$ se compare à $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "images et antécédents confondus" }] : []),
+            { t: `le théorème donne au moins une solution : $f$ est continue sur $${I}$`, fb: `Tu as oublié la valeur visée : $${kTxt}$ n’est pas entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$, le théorème ne la garantit pas.`, erreur: "k hors de [f(a) ; f(b)] accepté" },
+            { t: `le théorème donne une seule solution : $f$ est continue sur $${I}$`, fb: "Tu as lu l’existence comme l’unicité, et oublié que la valeur visée doit être entre $f(a)$ et $f(b)$.", erreur: "unicité conclue du théorème" },
+            ...(kEntreAB ? [{ t: `le théorème donne au moins une solution : $${kTxt}$ est entre $${a}$ et $${b}$`, fb: `Tu as comparé $${kTxt}$ aux abscisses $${a}$ et $${b}$. Une valeur de $f$ se compare à $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "images et antécédents confondus" }] : []),
+            mono,
           ]);
           corr = [{ t: `$${kTxt}$ n’est pas entre $${faT}$ et $${fbT}$ : le théorème ne garantit rien pour cette valeur.` }, { t: "Cela ne veut pas dire qu’il n’y a pas de solution : on ne peut pas conclure avec lui." }];
         }
@@ -165,7 +172,7 @@ export const EXERCICES = [
     titre: "Une équation sur un intervalle ouvert",
     niveau: 2,
     capacites: CAP_UN,
-    erreurs: ["signe perdu en une borne", "monotonie lue sur deux valeurs seulement", "dérivée mal calculée", "au moins une, sans savoir combien", "conclusion arrêtée au segment", "milieu pris pour la solution", "monotonie lue sur tout l’ensemble de définition", "f′ jugée jamais nulle"],
+    erreurs: ["signe perdu en une borne", "valeurs des bornes échangées", "unicité sans monotonie", "monotonie lue sur deux valeurs seulement", "dérivée mal calculée", "au moins une, sans savoir combien", "conclusion arrêtée au segment", "milieu pris pour la solution", "monotonie lue sur tout l’ensemble de définition", "f′ jugée jamais nulle"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -184,7 +191,7 @@ export const EXERCICES = [
               { type: "qcm", q: `Ligne 1 : que valent $f(${m})$ et $f(${m + 1})$ ?`, sujet: "calculer la fonction aux deux bornes", options: h.melange(sansDoublon([
                 { t: `$${val(f0, f1)}$`, ok: true },
                 { t: `$${val(f0q, f1q)}$`, fb: `Tu as changé le signe du terme constant : $f(x)$ se termine par $${q < 0 ? "-" : "+"} ${Math.abs(q)}$, il ne faut pas l’inverser.`, erreur: "signe perdu en une borne" },
-                { t: `$${val(f(m + 1), f(m))}$`, fb: `Tu as échangé les deux valeurs : $f(${m}) = ${f0}$ d’abord, puis $f(${m + 1}) = ${f1}$.`, erreur: "signe perdu en une borne" },
+                { t: `$${val(f(m + 1), f(m))}$`, fb: `Tu as échangé les deux valeurs : $f(${m}) = ${f0}$ d’abord, puis $f(${m + 1}) = ${f1}$.`, erreur: "valeurs des bornes échangées" },
               ])) },
               { type: "qcm", q: "Ligne 2 : comment justifier que $f$ est strictement monotone sur $\\mathbb{R}$ ?", sujet: "la stricte monotonie d’un polynôme", options: h.melange(sansDoublon([
                 { t: `$f'(x) = 3x^{2} + ${p} > 0$ sur $\\mathbb{R}$, donc $f$ est strictement croissante`, ok: true },
@@ -193,9 +200,9 @@ export const EXERCICES = [
               ])) },
               { type: "qcm", q: "Ligne 3 : la conclusion ?", sujet: "conclure sur l’intervalle demandé", options: h.melange(sansDoublon([
                 { t: `$f$ est continue et strictement croissante, $f(${m})$ et $f(${m + 1})$ sont de signes contraires : une solution unique dans $${I}$`, ok: true },
-                { t: `$f(${m})$ et $f(${m + 1})$ sont de signes contraires : une solution dans $${I}$, sans savoir combien`, fb: "Tu as oublié la stricte monotonie : sans elle, le théorème ne donne que l’existence. Avec elle, la solution est unique.", erreur: "au moins une, sans savoir combien" },
-                { t: `$f$ est continue et strictement croissante : une solution unique dans $[${m} ; ${m + 1}]$`, fb: `Ta conclusion vaut pour $[${m} ; ${m + 1}]$ ; la question demande $${I}$. Ajoute : $f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$, donc la solution n’est pas une borne.`, erreur: "conclusion arrêtée au segment" },
-                { t: `la solution unique est $\\alpha = ${nb(mil)}$, le milieu de $${I}$`, fb: "Tu as pris le milieu pour la solution. Le théorème donne l’existence, pas la place : le milieu n’annule pas $f$.", erreur: "milieu pris pour la solution" },
+                { t: `$f$ est continue et $f(${m})$, $f(${m + 1})$ sont de signes contraires : le théorème donne une solution unique dans $${I}$`, fb: "Tu as oublié la stricte monotonie : sans elle, le théorème ne donne que l’existence. Avec elle, la solution est unique.", erreur: "unicité sans monotonie" },
+                { t: `$f$ est continue et strictement croissante, $f(${m})$ et $f(${m + 1})$ sont de signes contraires : une solution unique dans $[${m} ; ${m + 1}]$, qui peut être $${m}$ ou $${m + 1}$`, fb: `Ta conclusion vaut pour $[${m} ; ${m + 1}]$ ; la question demande $${I}$. Ajoute : $f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$, donc la solution n’est pas une borne.`, erreur: "conclusion arrêtée au segment" },
+                { t: `$f$ est continue et strictement croissante, $f(${m})$ et $f(${m + 1})$ sont de signes contraires : la solution unique est $\\alpha = ${nb(mil)}$, le milieu de $${I}$`, fb: "Tu as pris le milieu pour la solution. Le théorème donne l’existence, pas la place : le milieu n’annule pas $f$.", erreur: "milieu pris pour la solution" },
               ])) },
             ],
             correction: [
@@ -220,7 +227,7 @@ export const EXERCICES = [
             ])) },
             { type: "qcm", q: "Ligne 3 : la conclusion ?", sujet: "conclure sur l’intervalle demandé", options: h.melange(sansDoublon([
               { t: `$f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$ : la solution unique est dans $${I}$`, ok: true },
-              { t: `$f(x) = 0$ a une solution unique dans $[${m} ; ${m + 1}]$`, fb: `Ta conclusion vaut pour $[${m} ; ${m + 1}]$ ; la question demande $${I}$. Ajoute : $f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$.`, erreur: "conclusion arrêtée au segment" },
+              { t: `$f(x) = 0$ a une solution unique dans $[${m} ; ${m + 1}]$, qui peut être $${m}$ ou $${m + 1}$`, fb: `Ta conclusion vaut pour $[${m} ; ${m + 1}]$ ; la question demande $${I}$. Ajoute : $f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$.`, erreur: "conclusion arrêtée au segment" },
               { t: `au moins une solution dans $${I}$, sans savoir combien`, fb: "Tu as oublié la stricte monotonie de la ligne 2 : elle donne l’unicité.", erreur: "au moins une, sans savoir combien" },
             ])) },
           ],
@@ -240,7 +247,7 @@ export const EXERCICES = [
     titre: "L’image d’un intervalle",
     niveau: 1,
     capacites: CAP_IM,
-    erreurs: ["ordre des bornes recopié", "extremum intérieur oublié", "maximum lu à la borne de droite", "bornes de l’image exclues", "images et antécédents confondus", "limite prise pour une valeur atteinte"],
+    erreurs: ["ordre des bornes recopié", "extremum intérieur oublié", "maximum lu à la mauvaise borne", "bornes de l’image exclues", "images et antécédents confondus", "limite prise pour une valeur atteinte"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const kind = h.pick(["a", "a", "b", "c"]);
@@ -254,7 +261,7 @@ export const EXERCICES = [
               { t: `$[${lo} ; ${hi}]$`, ok: true },
               dec ? { t: `$[${fa} ; ${fb}]$`, fb: `Tu as recopié $f(${a})$ puis $f(${b})$. Un intervalle s’écrit du plus petit au plus grand : $f$ décroît, donc $f(${b})$ d’abord.`, erreur: "ordre des bornes recopié" } : { t: `$[${a} ; ${b}]$`, fb: `Tu as repris l’intervalle de départ. $f(${I})$ est un ensemble de valeurs de $f$, entre $f(${a}) = ${fa}$ et $f(${b}) = ${fb}$.`, erreur: "images et antécédents confondus" },
               { t: `$]${br(lo)} ; ${hi}[$`, fb: `Tu as exclu les bornes. $f(${a})$ et $f(${b})$ sont des valeurs prises : les crochets se ferment.`, erreur: "bornes de l’image exclues" },
-              dec ? { t: `$[${a} ; ${b}]$`, fb: `Tu as repris l’intervalle de départ. $f(${I})$ est un ensemble de valeurs de $f$, entre $f(${b}) = ${fb}$ et $f(${a}) = ${fa}$.`, erreur: "images et antécédents confondus" } : { t: `$[${hi} ; ${lo}]$`, fb: "Un intervalle s’écrit du plus petit au plus grand : $[u ; v]$ avec $u \\leq v$.", erreur: "ordre des bornes recopié" },
+              dec ? { t: `$[${a} ; ${b}]$`, fb: `Tu as repris l’intervalle de départ. $f(${I})$ est un ensemble de valeurs de $f$, entre $f(${b}) = ${fb}$ et $f(${a}) = ${fa}$.`, erreur: "images et antécédents confondus" } : { t: `$[${lo} ; ${hi}[$`, fb: `Tu as exclu la borne de droite. $f(${b}) = ${fb}$ est une valeur prise : le crochet se ferme.`, erreur: "bornes de l’image exclues" },
             ])) }],
             correction: [{ tex: `f(${I}) = [${dec ? `f(${b}) ; f(${a})` : `f(${a}) ; f(${b})`}] = [${lo} ; ${hi}]`, r: `$f$ est continue et strictement ${dec ? "décroissante" : "croissante"} : l’image est l’intervalle des valeurs entre $f(${a})$ et $f(${b})$.` }],
           };
@@ -265,13 +272,13 @@ export const EXERCICES = [
           const q = (x) => (x - s) ** 2 + t, qa = q(a), qb = q(b);
           if (Math.abs(qa - qb) < 1e-9) continue;
           const Mx = Math.max(qa, qb), mn_ = Math.min(qa, qb), I = `[${a} ; ${b}]`, qTex = s === 0 ? `x^{2} ${t < 0 ? "-" : "+"} ${Math.abs(t)}`.replace(/ [+-] 0$/, "") : `(x ${s < 0 ? "+" : "-"} ${nb(Math.abs(s))})^{2} ${t < 0 ? "-" : "+"} ${Math.abs(t)}`.replace(/ [+-] 0$/, "");
-          const ps = [{ v: [t, Mx], ok: true }, { v: [mn_, Mx], erreur: "extremum intérieur oublié", fb: `Tu as pris les valeurs aux bornes. Entre les deux, $q$ passe par son minimum $q(${nb(s)}) = ${t}$, et ${nb(s)} est dans $${I}$.` }, { v: [t, mn_], erreur: "maximum lu à la borne de droite", fb: `Tu as lu la borne de droite pour le maximum. Mais $q(${qa > qb ? a : b}) = ${Mx}$ est plus grand que $q(${qa > qb ? b : a}) = ${mn_}$.` }];
+          const ps = [{ v: [t, Mx], ok: true }, { v: [mn_, Mx], erreur: "extremum intérieur oublié", fb: `Tu as pris les valeurs aux bornes. Entre les deux, $q$ passe par son minimum $q(${nb(s)}) = ${t}$, et $${nb(s)}$ est dans $${I}$.` }, { v: [t, mn_], erreur: "maximum lu à la mauvaise borne", fb: `Tu as pris $q(${qa > qb ? b : a}) = ${dc(mn_)}$, la plus petite des deux valeurs aux bornes, pour le maximum. Mais $q(${qa > qb ? a : b}) = ${dc(Mx)}$ est plus grand.` }];
           const dist = new Set(ps.map((o) => o.v.join("|")));
           if (dist.size < 3) continue;
           return {
             enonce: `<p>Soit $q(x) = ${qTex}$ sur $${I}$.</p>`,
-            questions: [{ type: "qcm", q: `Déterminer $q(${I})$.`, sujet: "l’image d’un segment sans monotonie", options: h.melange(ps.map((o) => ({ t: `$[${o.v[0]} ; ${o.v[1]}]$`, ok: !!o.ok, ...(o.ok ? {} : { fb: o.fb, erreur: o.erreur }) }))) }],
-            correction: [{ t: `$q$ décroît sur $[${a} ; ${nb(s)}]$ puis croît sur $[${nb(s)} ; ${b}]$ : son minimum est $q(${nb(s)}) = ${t}$.` }, { tex: `q(${a}) = ${qa}, \\quad q(${b}) = ${qb}`, r: `Le maximum est la plus grande des deux valeurs aux bornes : ${Mx}.` }, { tex: `q(${I}) = [${t} ; ${Mx}]`, r: "L’image d’un segment par une fonction continue est un segment $[m ; M]$." }],
+            questions: [{ type: "qcm", q: `Déterminer $q(${I})$.`, sujet: "l’image d’un segment sans monotonie", options: h.melange(ps.map((o) => ({ t: `$[${dc(o.v[0])} ; ${dc(o.v[1])}]$`, ok: !!o.ok, ...(o.ok ? {} : { fb: o.fb, erreur: o.erreur }) }))) }],
+            correction: [{ t: `$q$ décroît sur $[${a} ; ${nb(s)}]$ puis croît sur $[${nb(s)} ; ${b}]$ : son minimum est $q(${nb(s)}) = ${t}$.` }, { tex: `q(${a}) = ${dc(qa)}, \\quad q(${b}) = ${dc(qb)}`, r: `Le maximum est la plus grande des deux valeurs aux bornes : $${dc(Mx)}$.` }, { tex: `q(${I}) = [${t} ; ${dc(Mx)}]`, r: "L’image d’un segment par une fonction continue est un segment $[m ; M]$." }],
           };
         }
         // (c) un intervalle ouvert, deux limites
@@ -280,7 +287,8 @@ export const EXERCICES = [
         const lo = Math.min(L1, L2), hi = Math.max(L1, L2), I = `]${br(a0)} ; +\\infty[`;
         const reponse = ouv(lo, hi);
         const ferme = lo === l ? `[${nb(l)} ; ${bn(hi)}[` : `]${bn(lo)} ; ${nb(l)}]`;
-        const bornesDep = lo === l ? `]${br(a0)} ; ${nb(l)}[` : `]${br(a0)} ; ${nb(l)}[`;
+        if (a0 === l) continue;
+        const bornesDep = ouv(Math.min(a0, l), Math.max(a0, l));
         if (new Set([reponse, ferme, bornesDep]).size < 3) continue;
         return {
           enonce: `<p>$f$ est continue et strictement ${L1 < L2 ? "croissante" : "décroissante"} sur $${I}$, avec $\\displaystyle\\lim_{x \\to ${a0}^{+}} f(x) = ${bn(L1)}$ et $\\displaystyle\\lim_{x \\to +\\infty} f(x) = ${bn(L2)}$.</p>`,
@@ -309,7 +317,8 @@ export const EXERCICES = [
         const f0 = (x) => x ** 3 + p * x + q, g = (x) => (neg ? -f0(x) : f0(x));
         const al = racine(f0, -6, 6), d = Math.floor(al * 10), lo = d / 10, hi = (d + 1) / 10;
         if (Math.abs(g(lo)) < 5e-3 || Math.abs(g(hi)) < 5e-3 || g(lo) * g(hi) >= 0) continue;
-        const gTex = neg ? `-x^{3} - ${px(p)} ${q < 0 ? "-" : "+"} ${Math.abs(q)}` : `x^{3} + ${px(p)} ${q < 0 ? "-" : "+"} ${Math.abs(q)}`;
+        if (Math.min(g(lo), g(hi)) < lo && Math.max(g(lo), g(hi)) > hi) continue;
+        const gTex = neg ? `-x^{3} - ${px(p)} ${q < 0 ? "+" : "-"} ${Math.abs(q)}` : `x^{3} + ${px(p)} ${q < 0 ? "-" : "+"} ${Math.abs(q)}`;
         const lT = frTex(lo, 1), hT = frTex(hi, 1), gl = frTex(g(lo), 3), gh = frTex(g(hi), 3), l2 = frTex(lo - 0.1, 1);
         const sens = neg ? "décroissante" : "croissante";
         const posGauche = neg; // g > 0 à gauche de α si g décroît
@@ -349,7 +358,7 @@ export const EXERCICES = [
     titre: "Une équation, un intervalle",
     niveau: 2,
     capacites: CAP_AU,
-    erreurs: ["valeurs de f recopiées pour celles de φ", "f(x) = x traité comme f(x) = k", "f(x) = x remplacé par f(x) = 0", "unicité sans monotonie", "conclusion arrêtée au segment", "au moins une, sans savoir combien", "théorème réservé aux segments", "limite prise pour une valeur atteinte"],
+    erreurs: ["valeurs de f recopiées pour celles de φ", "f(x) = x traité comme f(x) = k", "x ajouté au lieu d’être retranché dans φ", "unicité sans monotonie", "conclusion arrêtée au segment", "au moins une, sans savoir combien", "continuité jugée suffisante, valeur visée non comparée", "théorème réservé aux segments", "limite prise pour une valeur atteinte"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -372,12 +381,12 @@ export const EXERCICES = [
                 { t: `à $\\varphi$ : $\\varphi(${a}) = ${A}$ et $\\varphi(${b}) = ${B}$`, ok: true },
                 { t: `à $\\varphi$ : $\\varphi(${a}) = ${fa}$ et $\\varphi(${b}) = ${fb}$`, fb: `Tu as recopié les valeurs de $f$ pour celles de $\\varphi$. $\\varphi(${b}) = f(${b}) - ${b} = ${B}$, pas $f(${b})$.`, erreur: "valeurs de f recopiées pour celles de φ" },
                 { t: `à $f$, avec $k = x$ : $f(${a}) = ${fa}$ et $f(${b}) = ${fb}$`, fb: "Dans le théorème, $k$ est un nombre fixé. Ici $x$ change : on ramène tout d’un côté, $\\varphi(x) = f(x) - x$.", erreur: "f(x) = x traité comme f(x) = k" },
-                { t: `à $f$, pour l’équation $f(x) = 0$ : $f(${a}) = ${fa}$ et $f(${b}) = ${fb}$`, fb: "Tu as cherché les zéros de $f$. L’équation est $f(x) = x$, c’est-à-dire $\\varphi(x) = 0$ avec $\\varphi(x) = f(x) - x$.", erreur: "f(x) = x remplacé par f(x) = 0" },
+                { t: `à $\\varphi$ : $\\varphi(${a}) = ${nb(f(a) + a)}$ et $\\varphi(${b}) = ${nb(f(b) + b)}$`, fb: `Tu as ajouté $x$ au lieu de le retrancher : $\\varphi(${b}) = f(${b}) - ${b}$, pas $f(${b}) + ${b}$.`, erreur: "x ajouté au lieu d’être retranché dans φ" },
               ])) },
               { type: "qcm", q: "La conclusion ?", sujet: "conclure à l’existence et à l’unicité", options: h.melange(sansDoublon([
                 { t: `$\\varphi$ est continue et strictement décroissante sur $${I}$, $\\varphi(${a}) > 0 > \\varphi(${b})$ : une unique $\\alpha \\in ]${a} ; ${b}[$`, ok: true },
-                { t: `$\\varphi$ est continue sur $${I}$, $\\varphi(${a}) > 0 > \\varphi(${b})$ : une unique $\\alpha \\in ]${a} ; ${b}[$`, fb: "Tu as conclu à l’unicité sans la stricte monotonie. Le théorème donne l’existence ; l’unicité demande que $\\varphi$ soit strictement monotone.", erreur: "unicité sans monotonie" },
-                { t: `$\\varphi$ est continue et strictement décroissante sur $${I}$ : une unique $\\alpha \\in ${I}$`, fb: `Ta conclusion vaut pour $${I}$ ; la question demande $]${a} ; ${b}[$. Ajoute : $\\varphi(${a}) \\neq 0$ et $\\varphi(${b}) \\neq 0$.`, erreur: "conclusion arrêtée au segment" },
+                { t: `$\\varphi$ est continue sur $${I}$ et $\\varphi(${a}) > 0 > \\varphi(${b})$ : le théorème donne une unique $\\alpha \\in ]${a} ; ${b}[$`, fb: "Tu as conclu à l’unicité sans la stricte monotonie. Le théorème donne l’existence ; l’unicité demande que $\\varphi$ soit strictement monotone.", erreur: "unicité sans monotonie" },
+                { t: `$\\varphi$ est continue et strictement décroissante sur $${I}$, $\\varphi(${a}) > 0 > \\varphi(${b})$ : une unique $\\alpha \\in ${I}$, qui peut être $${a}$ ou $${b}$`, fb: `Ta conclusion vaut pour $${I}$ ; la question demande $]${a} ; ${b}[$. Ajoute : $\\varphi(${a}) \\neq 0$ et $\\varphi(${b}) \\neq 0$.`, erreur: "conclusion arrêtée au segment" },
               ])) },
             ],
             correction: [
@@ -398,12 +407,12 @@ export const EXERCICES = [
         const lT = nb(lam);
         const opts = dans ? sansDoublon([
           { t: `une solution unique : $${lT} \\in ${imag}$, et $f$ est continue et strictement ${croit ? "croissante" : "décroissante"}`, ok: true },
-          { t: `au moins une solution : $${lT} \\in ${imag}$, sans savoir combien`, fb: "Tu as oublié la stricte monotonie : une valeur de l’image est prise exactement une fois quand $f$ est strictement monotone.", erreur: "au moins une, sans savoir combien" },
-          { t: `le théorème ne s’applique pas : $${I}$ n’est pas un segment $[a ; b]$`, fb: `Tu as réservé le théorème aux segments. L’image $${imag}$ est connue par les limites : elle dit que $f$ prend la valeur $${lT}$, et la monotonie dit qu’une seule fois.`, erreur: "théorème réservé aux segments" },
+          { t: `au moins une solution : $f$ est continue et $${lT} \\in ${imag}$, sans savoir combien`, fb: "Tu as oublié la stricte monotonie : une valeur de l’image est prise exactement une fois quand $f$ est strictement monotone.", erreur: "au moins une, sans savoir combien" },
+          { t: `le théorème ne s’applique pas : $f$ est continue, mais $${I}$ n’est pas un segment $[a ; b]$`, fb: `Tu as réservé le théorème aux segments. L’image $${imag}$ est connue par les limites : elle dit que $f$ prend la valeur $${lT}$, et la monotonie dit qu’une seule fois.`, erreur: "théorème réservé aux segments" },
         ]) : sansDoublon([
           { t: `aucune solution : $${lT}$ est une limite de $f$, pas une valeur prise`, ok: true },
           { t: `une solution unique : $${lT}$ est une limite de $f$, et $f$ est strictement ${croit ? "croissante" : "décroissante"}`, fb: "Tu as pris une limite pour une valeur atteinte. $f$ s’approche de cette valeur sans jamais la prendre : l’image est un intervalle ouvert.", erreur: "limite prise pour une valeur atteinte" },
-          { t: `au moins une solution : $f$ est continue sur $${I}$`, fb: `Tu as oublié de comparer $${lT}$ à l’image $${imag}$. $${lT}$ n’en fait pas partie.`, erreur: "limite prise pour une valeur atteinte" },
+          { t: `au moins une solution : $f$ est continue sur $${I}$`, fb: `Tu as oublié de comparer $${lT}$ à l’image $${imag}$. $${lT}$ n’en fait pas partie.`, erreur: "continuité jugée suffisante, valeur visée non comparée" },
         ]);
         if (opts.length < 3) continue;
         return {
@@ -434,8 +443,8 @@ export const EXERCICES = [
         if (kind === "a") {
           const m = (a + b) / 2, fm = f(m);
           if (Math.abs(fm) < 1e-2) continue;
-          const garde = fm * f(a) < 0 ? [a, m] : [m, b], autre = fm * f(a) < 0 ? [m, b] : [a, m], mT = nb(m);
-          const I = (u) => `[${nb(u[0])} ; ${nb(u[1])}]`;
+          const garde = fm * f(a) < 0 ? [a, m] : [m, b], autre = fm * f(a) < 0 ? [m, b] : [a, m], mT = dc(m);
+          const I = (u) => `[${dc(u[0])} ; ${dc(u[1])}]`;
           return {
             enonce: `<p>Soit $g(x) = ${gTex}$, continue et strictement croissante sur $\\mathbb{R}$. On cherche une valeur approchée de l’unique solution $\\alpha$ de $g(x) = 0$ dans $[${a} ; ${b}]$ : $g(${a}) = ${f(a)}$, $g(${b}) = ${f(b)}$, et on calcule $g(${mT}) = ${vl(fm)}$.</p>`,
             questions: [{ type: "qcm", q: "On coupe $[" + a + " ; " + b + "]$ en deux. Que fait-on ?", sujet: "garder la moitié où le signe change", options: h.melange(sansDoublon([
@@ -457,7 +466,7 @@ export const EXERCICES = [
               { v: n1, fb: `Tu as compté la largeur de départ 1. Elle vaut $${B0} - ${A0} = ${w}$.`, erreur: "largeur de départ comptée 1" },
               { v: k, fb: "Tu as compté une coupe par décimale. Une coupe divise la largeur par 2, pas par 10.", erreur: "une coupe par décimale" },
             ] }],
-            correction: [{ tex: `\\dfrac{${w}}{2^{${n - 1}}} = ${frTex(w / 2 ** (n - 1), 4)} > 10^{-${k}}, \\quad \\dfrac{${w}}{2^{${n}}} = ${frTex(w / 2 ** n, 4)} \\leq 10^{-${k}}`, r: `Après $n$ coupes, la largeur est $${w}/2^{n}$ : il faut $n = ${n}$.` }],
+            correction: [{ tex: `\\dfrac{${w}}{2^{${n - 1}}} ${sig3(w / 2 ** (n - 1))} > 10^{-${k}}, \\quad \\dfrac{${w}}{2^{${n}}} ${sig3(w / 2 ** n)} \\leq 10^{-${k}}`, r: `Après $n$ coupes, la largeur est $${w}/2^{n}$ : il faut $n = ${n}$.` }],
           };
         }
         // (c) l'intervalle après n coupes
@@ -465,17 +474,17 @@ export const EXERCICES = [
         let u = a, v = b, dernierM = null, gardeGauche = false, mauvais = false;
         for (let i = 0; i < n; i++) { const m = (u + v) / 2, fm = f(m); if (Math.abs(fm) < 1e-2) { mauvais = true; break; } gardeGauche = fm * f(u) < 0; if (gardeGauche) v = m; else u = m; dernierM = m; }
         if (mauvais) continue;
-        const I = (x, y) => `[${nb(x)} ; ${nb(y)}]`, larg = (b - a) / 2 ** n;
+        const I = (x, y) => `[${dc(x)} ; ${dc(y)}]`, larg = (b - a) / 2 ** n;
         // l'autre moitié : celle qu'on a écartée à la dernière coupe, voisine de l'intervalle gardé
         const ecart = gardeGauche ? [v, v + larg] : [u - larg, u];
         return {
-          enonce: `<p>Soit $g(x) = ${gTex}$, continue et strictement croissante sur $\\mathbb{R}$ ; $g(${a}) = ${f(a)}$ et $g(${b}) = ${f(b)}$. On applique ${n} fois la dichotomie à partir de $[${a} ; ${b}]$, en gardant à chaque fois la moitié où le signe change.</p>`,
+          enonce: `<p>Soit $g(x) = ${gTex}$, continue et strictement croissante sur $\\mathbb{R}$ ; $g(${a}) = ${f(a)}$ et $g(${b}) = ${f(b)}$. On note $\\alpha$ l’unique solution de $g(x) = 0$ dans $[${a} ; ${b}]$. On applique ${n} fois la dichotomie à partir de $[${a} ; ${b}]$, en gardant à chaque fois la moitié où le signe change.</p>`,
           questions: [{ type: "qcm", q: `Après ${n} coupes, que peut-on affirmer ?`, sujet: "ce qu’on sait après plusieurs coupes", options: h.melange(sansDoublon([
             { t: `$\\alpha \\in ${I(u, v)}$`, ok: true },
-            { t: `$\\alpha = ${nb(dernierM)}$`, fb: `Tu as pris le dernier milieu pour $\\alpha$. $g(${nb(dernierM)}) \\neq 0$ : le milieu n’est qu’une borne de l’encadrement.`, erreur: "milieu pris pour la solution" },
+            { t: `$\\alpha = ${dc(dernierM)}$`, fb: `Tu as pris le dernier milieu pour $\\alpha$. $g(${dc(dernierM)}) \\neq 0$ : le milieu n’est qu’une borne de l’encadrement.`, erreur: "milieu pris pour la solution" },
             { t: `$\\alpha \\in ${I(ecart[0], ecart[1])}$`, fb: "Tu as gardé la moitié où le signe ne change pas. Il faut garder celle où $g$ change de signe.", erreur: "moitié de même signe" },
           ])) }],
-          correction: [{ t: `Après ${n} coupes, la largeur est $${nb(b - a)}/2^{${n}} = ${nb(larg)}$.` }, { tex: `\\alpha \\in ${I(u, v)}`, r: "À chaque coupe, on garde la moitié où le signe de $g$ change." }],
+          correction: [{ t: `Après ${n} coupes, la largeur est $${b - a}/2^{${n}} = ${dc(larg)}$.` }, { tex: `\\alpha \\in ${I(u, v)}`, r: "À chaque coupe, on garde la moitié où le signe de $g$ change." }],
         };
       }
       throw new Error(ECHEC);

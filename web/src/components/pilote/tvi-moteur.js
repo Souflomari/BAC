@@ -33,7 +33,7 @@ const {ty}=O;
 const Q1=T.BIL.q1,Q2=T.BIL.q2,Q3=T.BIL.q3;
 const COPIES=[
   {tag:'Copie 1 sur 3',copie:[`*f* continue sur [${Q1.a} ; ${Q1.b}], *f*(${Q1.a}) = ${ent(Q1.fa)}, *f*(${Q1.b}) = ${ent(Q1.fb)},`,`donc *f*(*x*) = 0 a une solution unique dans ]${Q1.a} ; ${Q1.b}[.`],lignes:['des signes contraires : au moins une solution','l’unicité : il faut *f* strictement monotone']},
-  {tag:'Copie 2 sur 3',copie:[`*f*(*x*) = ${Q2.tex} ; *f*(${Q2.a}) = ${ent(Q2.fa)} > 0 et *f*(${Q2.b}) = ${ent(Q2.fb)} < 0,`,`donc, d’après le TVI, *f*(*x*) = 0 a une solution dans ]${Q2.a} ; ${Q2.b}[.`],lignes:['la conclusion est juste','mais « *f* continue sur [0 ; 1] » n’est pas écrit']},
+  {tag:'Copie 2 sur 3',copie:[`*f*(*x*) = ${Q2.tex} ; *f*(${Q2.a}) = ${ent(Q2.fa)} > 0 et *f*(${Q2.b}) = ${ent(Q2.fb)} < 0,`,`donc, d’après le TVI, *f*(*x*) = 0 a une solution dans ]${Q2.a} ; ${Q2.b}[.`],lignes:['la conclusion est juste',`mais « *f* continue sur [${Q2.a} ; ${Q2.b}] » n’est pas écrit`]},
   {tag:'Copie 3 sur 3',copie:[`*f* continue et strictement décroissante sur [${Q3.a} ; ${Q3.b}],`,`*f*(${Q3.a}) = ${ent(Q3.fa)}, *f*(${Q3.b}) = ${ent(Q3.fb)}, donc *f*([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fa)} ; ${ent(Q3.fb)}].`],lignes:[`*f* décroît : *f*([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fb)} ; ${ent(Q3.fa)}]`,'le plus petit nombre d’abord']},
 ];
 scenesA(ctx,O);
@@ -97,7 +97,7 @@ const STEPS=[
     ['au moins une fois, quelle que soit f','Ce serait vrai si la courbe se traçait sans lever le crayon. Rien ne l’impose ici : regarde.'],
     ['une seule fois, quelle que soit f','Ici, f peut ne jamais s’annuler : regarde. Le nombre de solutions viendra plus loin.'],
     ['peut-être jamais, pour certaines f','Oui : une fonction peut sauter par-dessus 0. Il manque une hypothèse pour être sûr.']]),
-    reveal:[{p:{c1:1,p3:1},d:700},{p:{c2:1,p4:1},d:700},{p:{lab:1},d:400}],
+    reveal:[{p:{c1:1},d:700},{p:{p3:1},d:200},{p:{c2:1,p4:1},d:700},{p:{lab:1},d:400}],
     apres:{html:`${f_}(${x_}) = ${ent(T.SAUT.bas)} + ${x_}/4 si ${x_} &lt; ${T.SAUT.x0} ; ${f_}(${x_}) = ${ent(T.SAUT.haut)} + ${x_}/4 si ${x_} ≥ ${T.SAUT.x0}. À gauche de ${T.SAUT.x0}, ${f_} reste sous ${fr(T.SAUT.gauche,1)} ; à droite, elle vaut au moins ${fr(T.SAUT.droite,1)} : elle ne vaut jamais 0. Des signes contraires aux bornes ne suffisent pas.`}}},
 {cle:'continue-nom',beat:2,scene:'courbe',set:Z('saut',{p1:1,p2:1,c1:1,c2:1,p3:1,p4:1,lab:1}),d:1,seq:[{p:{c1:0,c2:0,p3:0,p4:0,lab:0},d:700},{p:{c3:1},d:1200,w:200},{p:{lect:1},d:400}],sujet:'la continuité sur un intervalle',
   text:[`${f_} est [[continue-intervalle|continue sur un intervalle]] <i>I</i> quand elle est continue en chaque point de <i>I</i>.`,'Sa courbe se trace alors sans lever le crayon.',{t:'Continue sur un intervalle : une courbe d’un seul trait.',fort:true,a:2}]},
@@ -129,17 +129,17 @@ const STEPS=[
     apres:{html:'Bolzano, Prague, 1817. Son titre se termine par « wenigstens eine reelle Wurzel » : au moins une racine réelle (d’après S. Russ, <i>The Mathematical Works of Bernard Bolzano</i>, 2004).'}}},
 {cle:'tvi-nom',beat:3,scene:'courbe',set:Z('cub',{p1:1,p2:1,c1:1,p3:1,lab:1,rv1:1,rv2:1}),d:1,seq:[{p:{lect:1,l1:1},d:700}],sujet:'l’énoncé du théorème',
   text:['C’est le [[tvi|théorème des valeurs intermédiaires]].',`${I('k')} doit être entre ${f_}(${I('a')}) et ${f_}(${I('b')}), dans un ordre ou dans l’autre.`,`Le cas ${I('k')} = 0 : si ${f_}(${I('a')}) × ${f_}(${I('b')}) &lt; 0, l’équation ${f_}(${x_}) = 0 a au moins une solution dans ]${I('a')} ; ${I('b')}[.`,{t:`Continue sur [${I('a')} ; ${I('b')}] : toute valeur entre ${f_}(${I('a')}) et ${f_}(${I('b')}) est prise au moins une fois.`,fort:true,a:0}],
-  tex:[['f\\ \\text{continue sur }[a\\,;\\,b],\\quad k\\ \\text{entre}\\ f(a)\\ \\text{et}\\ f(b)','f continue sur [a ; b], k entre f(a) et f(b)'],['\\Longrightarrow\\ \\exists\\,c\\in[a\\,;\\,b],\\ f(c)=k','il existe c dans [a ; b] tel que f(c) = k'],['f(a)\\times f(b)<0\\ \\Longrightarrow','f(a) × f(b) < 0 donne'],['f(x)=0\\ \\text{a une solution dans }]a\\,;\\,b[','f(x) = 0 a une solution dans ]a ; b[']]},
+  tex:[['f\\ \\text{continue sur }[a\\,;\\,b],\\quad k\\ \\text{entre}\\ f(a)\\ \\text{et}\\ f(b)','f continue sur [a ; b], k entre f(a) et f(b)'],['\\Longrightarrow\\ \\exists\\,c\\in[a\\,;\\,b],\\ f(c)=k','il existe c dans [a ; b] tel que f(c) = k'],['f\\ \\text{continue et}\\ f(a)\\times f(b)<0\\ \\Longrightarrow','f continue et f(a) × f(b) < 0 donne'],['f(x)=0\\ \\text{a au moins une solution dans }]a\\,;\\,b[','f(x) = 0 a au moins une solution dans ]a ; b[']]},
 
 /* ===== 4. combien de solutions ? ===== */
-{cle:'strict',beat:4,scene:'courbe',set:Z('mono',{p1:1,p2:1,c1:1}),d:1,sujet:'au plus une solution',
+{cle:'strict',beat:4,scene:'courbe',set:Z('mono',{p1:1,p2:1}),d:1,sujet:'au plus une solution',
   text:[`${f_} est continue et strictement croissante sur ${IV04} : si ${x_}₁ &lt; ${x_}₂, alors ${f_}(${x_}₁) &lt; ${f_}(${x_}₂).`,`${f_}(${T.A.x}) = ${fA} et ${f_}(${T.B.x}) = ${fB}.`,{t:`Sur ${IV04}, l’équation ${f_}(${x_}) = 0 a…`,fort:true}],
   pari:{...VF([
     ['exactement une solution',true,`Oui : ${fA} &lt; 0 &lt; ${fB} donne au moins une solution ; ${f_} ne prend jamais deux fois la même valeur, donc au plus une.`],
     ['au moins une solution, peut-être trois',false,`Tu as gardé « au moins une ». Une courbe strictement croissante ne redescend jamais : elle ne peut pas recouper l’axe.`,'Pour couper l’axe trois fois, la courbe devrait redescendre. Le peut-elle ?'],
     ['au moins une solution, peut-être une infinité (un palier)',false,`Tu as confondu croissante et strictement croissante : sur un palier, ${f_}(${x_}₁) = ${f_}(${x_}₂) avec ${x_}₁ &lt; ${x_}₂, ce que « strictement » interdit.`,`Sur un palier, ${f_}(${x_}₁) = ${f_}(${x_}₂) avec ${x_}₁ &lt; ${x_}₂. Est-ce permis ici ?`]]),
-    reveal:[{p:{c1:0},d:600},{p:{c2:1},d:1200},{p:{p3:1},d:500}],
-    apres:{tex:[[`x_1<x_2\\ \\Longrightarrow\\ f(x_1)<f(x_2)`,'x₁ < x₂ ⟹ f(x₁) < f(x₂)']],html:`${f_}(${x_}₁) et ${f_}(${x_}₂) ne valent pas 0 toutes les deux. <b>Le théorème donne au moins une solution ; la stricte monotonie, au plus une.</b> Dans un tableau de variations, une flèche se lit : ${f_} est strictement monotone sur cet intervalle.`}}},
+    reveal:[{p:{c2:1},d:1200},{p:{p3:1},d:500}],
+    apres:{tex:[[`x_1<x_2\\ \\Longrightarrow\\ f(x_1)<f(x_2)`,'x₁ < x₂ ⟹ f(x₁) < f(x₂)']],html:`${f_}(${x_}₁) et ${f_}(${x_}₂) ne valent pas 0 toutes les deux. <b>Le théorème donne au moins une solution ; la stricte monotonie, au plus une.</b>`}}},
 {cle:'unique-tab',beat:4,scene:'courbe',set:Z('tab',{p1:1,p2:1,l1:1}),d:1,sujet:'l’unicité lue sur un tableau de variations',
   text:[`${f_} est continue sur ${iv(T.TAB.a,T.TAB.b)}, et voici son tableau de variations.`,{t:`Dans ${iv(T.TAB.a,T.TAB.b)}, l’équation ${f_}(${x_}) = ${T.TAB.k} admet…`,fort:true}],
   tex:[TABF],
@@ -148,7 +148,7 @@ const STEPS=[
     [`au moins une solution : le tableau ne dit pas combien de fois`,false,`Tu as lu « au moins » au lieu de « exactement » : la flèche d’un tableau dit que ${f_} est strictement monotone, donc chaque valeur est prise une seule fois.`,`Que dit une flèche du tableau sur le sens de variation de ${f_} ?`],
     [`aucune solution : ${T.TAB.k} n’est pas une valeur écrite dans le tableau`,false,`Le théorème n’exige pas que ${T.TAB.k} soit écrit dans le tableau : il suffit qu’il soit entre ${ent(T.TAB.yb)} et ${ent(T.TAB.ya)}.`,`Le théorème demande-t-il que ${I('k')} soit écrit dans le tableau, ou seulement entre deux valeurs ?`]]),
     reveal:[{p:{c1:1},d:1200},{p:{p3:1},d:500}],
-    apres:{html:`${T.TAB.k} est entre ${ent(T.TAB.yb)} et ${ent(T.TAB.ya)} ; ${f_} est continue et strictement décroissante sur ${iv(T.TAB.a,T.TAB.b)} : une solution, et une seule.`}}},
+    apres:{html:`${T.TAB.k} est entre ${ent(T.TAB.yb)} et ${ent(T.TAB.ya)} ; ${f_} est continue et strictement décroissante sur ${iv(T.TAB.a,T.TAB.b)} : une solution, et une seule. Dans un tableau de variations, une flèche se lit : ${f_} est strictement monotone sur cet intervalle.`}}},
 
 /* ===== 5. l'image d'un intervalle ===== */
 {cle:'image-dec',beat:5,scene:'courbe',set:Z('dec',{p1:1,p2:1}),d:1,sujet:'l’image d’un segment par une fonction décroissante',
@@ -195,8 +195,8 @@ const STEPS=[
 {cle:'auxiliaire',beat:6,scene:'courbe',set:Z('fx',{p1:1,p2:1}),d:1,sujet:'ramener f(x) = x à une fonction qui change de signe',
   text:[`${f_} est continue sur ${iv(T.FX.a,T.FX.b)}, ${f_}(${T.FX.a}) = ${fr(T.FX.fa,1)} et ${f_}(${T.FX.b}) = ${fr(T.FX.fb,1)}.`,`On veut montrer que l’équation ${f_}(${x_}) = ${x_} a une solution dans ${iv(T.FX.a,T.FX.b)}.`,{t:'On applique le théorème…',fort:true}],
   pari:{...VF([
-    [`à φ = ${f_} − ${x_} : φ(${T.FX.a}) = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.phiB,1)}`,true,`Oui : avec φ, φ(${T.FX.a}) = ${fr(T.FX.fa,1)} − ${T.FX.a} = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.fb,1)} − ${T.FX.b} = ${fr(T.FX.phiB,1)}, de signes contraires.`],
-    [`à φ = ${f_} − ${x_} : φ(${T.FX.a}) = ${fr(T.FX.fa,1)} et φ(${T.FX.b}) = ${fr(T.FX.fb,1)}`,false,`Tu as recopié les valeurs de ${f_} pour celles de φ. φ(${T.FX.b}) = ${f_}(${T.FX.b}) − ${T.FX.b}, pas ${f_}(${T.FX.b}).`,`φ(${T.FX.b}) = ${f_}(${T.FX.b}) − ${T.FX.b}. Que vaut-il ?`],
+    [`à φ(${x_}) = ${fx_} − ${x_} : φ(${T.FX.a}) = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.phiB,1)}`,true,`Oui : avec φ, φ(${T.FX.a}) = ${fr(T.FX.fa,1)} − ${T.FX.a} = ${fr(T.FX.phiA,1)} et φ(${T.FX.b}) = ${fr(T.FX.fb,1)} − ${T.FX.b} = ${fr(T.FX.phiB,1)}, de signes contraires.`],
+    [`à φ(${x_}) = ${fx_} − ${x_} : φ(${T.FX.a}) = ${fr(T.FX.fa,1)} et φ(${T.FX.b}) = ${fr(T.FX.fb,1)}`,false,`Tu as recopié les valeurs de ${f_} pour celles de φ. φ(${T.FX.b}) = ${f_}(${T.FX.b}) − ${T.FX.b}, pas ${f_}(${T.FX.b}).`,`φ(${T.FX.b}) = ${f_}(${T.FX.b}) − ${T.FX.b}. Que vaut-il ?`],
     [`à ${f_}, avec ${I('k')} = ${x_} : ${f_}(${T.FX.a}) = ${fr(T.FX.fa,1)} et ${f_}(${T.FX.b}) = ${fr(T.FX.fb,1)}`,false,`Dans le théorème, ${I('k')} est un nombre fixé. Ici ${x_} change : on ramène tout d’un côté, φ(${x_}) = ${f_}(${x_}) − ${x_}.`,`Dans le théorème, ${I('k')} est un nombre fixé. Ici, ${x_} change : ramène tout d’un côté.`]]),
     reveal:[{p:{c1:1},d:1200},{p:{l1:1},d:700},{p:{p3:1},d:600}],
     apres:{tex:[['\\varphi(x)=f(x)-x','φ(x) = f(x) − x'],[`\\varphi(${T.FX.a})=${TN0(T.FX.phiA)}>0,\\quad\\varphi(${T.FX.b})=${TN0(T.FX.phiB)}<0`,`φ(${T.FX.a}) = ${fr(T.FX.phiA,1)} > 0, φ(${T.FX.b}) = ${fr(T.FX.phiB,1)} < 0`],['\\varphi(\\alpha)=0\\ \\text{donc}\\ f(\\alpha)=\\alpha','φ(α) = 0, donc f(α) = α']]}}},
@@ -226,7 +226,7 @@ const STEPS=[
     {tex:'d(t)=m(t)-n(t)',alt:'d(t) = m(t) − n(t)',r:'m(t) et n(t) : sa distance au village à l’heure t, le premier et le second jour.'},
     {tex:`d(${T.SENT.t0})=0-${T.SENT.km}<0\\quad\\text{et}\\quad d(${T.SENT.t1})=${T.SENT.km}-0>0`,alt:`d(${T.SENT.t0}) = 0 − ${T.SENT.km} < 0 et d(${T.SENT.t1}) = ${T.SENT.km} − 0 > 0`,r:`À ${T.SENT.t0} h, il part du village le premier jour, du refuge le second.`,p:{p1:1,p2:1},d:700},
     {tex:`d\\ \\text{continue sur}\\ [${T.SENT.t0}\\,;\\,${T.SENT.t1}]`,alt:`d est continue sur [${T.SENT.t0} ; ${T.SENT.t1}]`,r:'On ne se téléporte pas : m et n sont continues, leur différence aussi.'}],
-  pari:{label:`La conclusion${NNB}?`,reveal:[{p:{c1:1},d:1400},{p:{z:1},d:500},{p:{c2:1,c3:1},d:1200,w:200},{p:{cx:1},d:600}],opts:[
+  pari:{label:`La conclusion${NNB}?`,reveal:[{p:{c1:1,p1:1,p2:1},d:1400},{p:{z:1},d:500},{p:{c2:1,c3:1},d:1200,w:200},{p:{cx:1},d:600}],opts:[
     {t:`il existe <i>t</i> dans ]${T.SENT.t0} ; ${T.SENT.t1}[ tel que <i>d</i>(<i>t</i>) = 0 : ce jour-là, <i>m</i>(<i>t</i>) = <i>n</i>(<i>t</i>)`,ok:true,fb:`Oui : 0 est entre <i>d</i>(${T.SENT.t0}) et <i>d</i>(${T.SENT.t1}), et <i>d</i> est continue sur [${T.SENT.t0} ; ${T.SENT.t1}]. C’est le théorème des valeurs intermédiaires.`},
     {t:`il existe <i>t</i> tel que <i>m</i>(<i>t</i>) = <i>n</i>(<i>t</i>) = ${T.SENT.km/2} : ils se croisent à mi-chemin`,indice:'Le théorème donne-t-il la valeur de <i>m</i>(<i>t</i>), ou seulement l’existence de <i>t</i> ?',fb:'Le théorème dit qu’un instant existe, pas à quel endroit ils se croisent : regarde la révélation.'},
     {t:`il existe <i>t</i> dans ]${ent(T.D_PAS.a)} ; ${ent(T.D_PAS.b)}[, entre <i>d</i>(${T.SENT.t0}) et <i>d</i>(${T.SENT.t1}), tel que <i>d</i>(<i>t</i>) = 0`,indice:`Sur quel axe lit-on ${ent(T.D_PAS.a)} et ${ent(T.D_PAS.b)} : celui des heures, ou celui de <i>d</i> ?`,fb:`${ent(T.D_PAS.a)} et ${ent(T.D_PAS.b)} sont des valeurs de <i>d</i>, pas des heures. 0 est entre <i>d</i>(${T.SENT.t0}) et <i>d</i>(${T.SENT.t1}) ; <i>t</i>, lui, est entre ${T.SENT.t0} et ${T.SENT.t1}.`}],
@@ -265,7 +265,7 @@ const STEPS=[
   html:ENO24,
   pari:{...VF([
     [M('f(-1)=-\\ln(1+e^{-1})<0','f(−1) = −ln(1 + e^{−1}) < 0')+', car 1 + e<sup>−1</sup> &gt; 1',true,`Oui : f(−1) = −1 + 1 − ln(e<sup>−1</sup> + 1) = −ln(1 + e<sup>−1</sup>), négatif car 1 + e<sup>−1</sup> &gt; 1.`],
-    [M('f(-1)=-\\ln(e^{-1}-1)','f(−1) = −ln(e^{−1} − 1)')+' : f n’est pas définie en −1',false,`Tu as perdu un signe : eˣ − x en x = −1 vaut e<sup>−1</sup> + 1, pas e<sup>−1</sup> − 1.`,`Calcule eˣ − x pour x = −1 : −x vaut +1.`],
+    [M('f(-1)=-\\ln(1+e)<0','f(−1) = −ln(1 + e) < 0')+', car 1 + e &gt; 1',false,`Tu as lu e<sup>−1</sup> comme e : e<sup>−1</sup> = 1/e. Ici f(−1) = −1 + 1 − ln(e<sup>−1</sup> + 1) = −ln(1 + e<sup>−1</sup>).`,`Que vaut eˣ pour x = −1 : e, ou 1/e ?`],
     [M('f(-1)=-\\ln(1+e^{-1})>0','f(−1) = −ln(1 + e^{−1}) > 0')+', car 1 + e<sup>−1</sup> &gt; 0',false,`Tu as lu ln <i>u</i> &gt; 0 pour <i>u</i> &gt; 0. Le logarithme est positif quand <i>u</i> &gt; 1 : ici ln(1 + e<sup>−1</sup>) &gt; 0, donc son opposé est négatif.`,`ln <i>u</i> est positif pour quels <i>u</i> : ceux qui dépassent 0, ou ceux qui dépassent 1 ?`]]),
     apres:{tex:[[`f(0)=1-\\ln 1=${T.B24.f0}>0`,`f(0) = 1 − ln 1 = ${T.B24.f0} > 0`]],html:'La ligne 3 est donnée : f(0) &gt; 0.'}}},
 {cle:'bac-2-mono',beat:8,scene:'courbe',sujet:'la monotonie sur l’intervalle, lue sur le tableau',
@@ -302,7 +302,7 @@ const STEPS=[
 {cle:'dicho-etapes',beat:9,scene:'courbe',set:Z('p3',{c1:1,bd:1,pm:1,cur:1,n:T.N_DICHO,zn:T.N_DICHO}),d:1,sujet:'combien de coupes pour une précision donnée',
   text:[{t:`Sur ${iv(T.ETAPES.a,T.ETAPES.b)}, combien de coupes faut-il pour une largeur au plus égale à ${fr(T.SEUIL_DICHO,2)} ?`,fort:true}],
   pari:{...VF([
-    [ent(T.ETAPES.rep),true,`Oui : ${T.ETAPES.w}/2<sup>${T.ETAPES.rep}</sup> = ${fr(T.ETAPES.w/2**T.ETAPES.rep,4)} ≤ ${fr(T.SEUIL_DICHO,2)}, alors que ${T.ETAPES.w}/2<sup>${T.ETAPES.rep-1}</sup> = ${fr(T.ETAPES.w/2**(T.ETAPES.rep-1),4)} est trop large.`],
+    [ent(T.ETAPES.rep),true,`Oui : ${T.ETAPES.w}/2<sup>${T.ETAPES.rep}</sup> ≈ ${fr(T.ETAPES.w/2**T.ETAPES.rep,4)} ≤ ${fr(T.SEUIL_DICHO,2)}, alors que ${T.ETAPES.w}/2<sup>${T.ETAPES.rep-1}</sup> ≈ ${fr(T.ETAPES.w/2**(T.ETAPES.rep-1),4)} est trop large.`],
     [ent(T.ETAPES.faux),false,`Tu as compté la largeur de départ 1. Elle vaut ${T.ETAPES.b} − ${T.ETAPES.a} = ${T.ETAPES.w}.`,`La largeur de départ est ${T.ETAPES.b} − ${T.ETAPES.a} = ${T.ETAPES.w}, pas 1.`],
     [ent(T.ETAPES.petit),false,`Tu as compté une coupe par décimale. Une coupe divise la largeur par 2, pas par 10.`,`Une coupe divise la largeur par 2, pas par 10.`]]),
     apres:{tex:[[`\\dfrac{${T.ETAPES.w}}{2^{${T.ETAPES.rep-1}}}\\approx${TN0(T.ETAPES.w/2**(T.ETAPES.rep-1),4)}>${TN0(T.SEUIL_DICHO,2)}`,`${T.ETAPES.w}/2^${T.ETAPES.rep-1} ≈ ${fr(T.ETAPES.w/2**(T.ETAPES.rep-1),4)} > ${fr(T.SEUIL_DICHO,2)}`],[`\\dfrac{${T.ETAPES.w}}{2^{${T.ETAPES.rep}}}\\approx${TN0(T.ETAPES.w/2**T.ETAPES.rep,4)}\\le${TN0(T.SEUIL_DICHO,2)}`,`${T.ETAPES.w}/2^${T.ETAPES.rep} ≈ ${fr(T.ETAPES.w/2**T.ETAPES.rep,4)} ≤ ${fr(T.SEUIL_DICHO,2)}`]],html:`Une décimale de plus demande trois ou quatre coupes : 2³ = 8 &lt; 10 &lt; 16 = 2⁴.`}}},
@@ -311,22 +311,22 @@ const STEPS=[
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},sujet:'l’unicité demande la stricte monotonie',
   text:[`Trois copies fautives, pour finir. Une copie : « ${I('f')} est continue sur [${Q1.a} ; ${Q1.b}], ${I('f')}(${Q1.a}) = ${ent(Q1.fa)} et ${I('f')}(${Q1.b}) = ${ent(Q1.fb)}, donc ${I('f')}(${x_}) = 0 a une solution unique dans ]${Q1.a} ; ${Q1.b}[. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    [`l’unicité demande que f soit strictement monotone sur [${Q1.a} ; ${Q1.b}]`,true,`Oui : des signes contraires et la continuité donnent au moins une solution. Pour une seule, il faut la stricte monotonie.`],
-    ['aucune : des signes contraires donnent une solution unique',false,'Tu as lu l’existence comme l’unicité. Le théorème donne au moins une solution ; la courbe peut recouper l’axe.','Le théorème dit-il combien de fois la valeur est prise ?'],
-    [`il faut aussi f(${Q1.a+1}), pour savoir où est la solution`,false,'Tu as cru qu’une valeur intérieure est nécessaire. Le théorème n’en demande pas : il donne l’existence sans la place.','Le théorème dit-il où est la solution ?']])}},
+    [`l’unicité demande que ${f_} soit strictement monotone sur [${Q1.a} ; ${Q1.b}]`,true,`Oui : des signes contraires et la continuité donnent au moins une solution. Pour une seule, il faut la stricte monotonie.`],
+    [`il faut que ${f_} soit dérivable sur [${Q1.a} ; ${Q1.b}]`,false,'Tu as ajouté une hypothèse inutile : le théorème n’exige pas la dérivabilité, et elle ne donne pas l’unicité (une courbe dérivable peut recouper l’axe). Pour une seule solution, il faut la stricte monotonie.','Une courbe dérivable peut-elle recouper l’axe plusieurs fois ?'],
+    [`il faut aussi ${f_}(${Q1.a+1}), pour savoir où est la solution`,false,'Tu as cru qu’une valeur intérieure est nécessaire. Le théorème n’en demande pas : il donne l’existence sans la place.','Le théorème dit-il où est la solution ?']])}},
 {cle:'q2',beat:10,scene:'quiz',set:{qi:1,rv:0},sujet:'écrire la continuité avant d’appliquer le théorème',
   text:[`Une copie : « ${I('f')}(${x_}) = ${x_}³ − 3${x_} + 1 ; ${I('f')}(${Q2.a}) = ${ent(Q2.fa)} &gt; 0 et ${I('f')}(${Q2.b}) = ${ent(Q2.fb)} &lt; 0, donc, d’après le théorème des valeurs intermédiaires (TVI), ${I('f')}(${x_}) = 0 a une solution dans ]${Q2.a} ; ${Q2.b}[. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    ['elle ne dit pas que f est continue : le théorème l’exige',true,'Oui : sans la continuité de f sur [0 ; 1], le théorème ne s’applique pas.'],
-    ['aucune : des signes contraires aux bornes suffisent',false,'Tu as oublié la continuité. Des signes contraires ne suffisent pas : la fonction qui saute avait les mêmes signes.','Des signes contraires suffisent-ils ? Repense à la fonction qui saute.'],
-    ['elle doit donner la solution, pas seulement l’existence',false,'Tu as cherché la solution elle-même. Le théorème prouve qu’elle existe, et c’est ce qu’on demande.','La question demande-t-elle la valeur de la solution, ou son existence ?']]),
-    apres:{html:'La conclusion est juste, mais la copie ne dit pas pourquoi le théorème s’applique : « <i>f</i> est continue sur [0 ; 1] (polynôme) ». La fonction qui saute avait les mêmes signes.'}}},
+    [`elle ne dit pas que ${f_} est continue : le théorème l’exige`,true,`Oui : sans la continuité de ${f_} sur [${Q2.a} ; ${Q2.b}], le théorème ne s’applique pas.`],
+    [`elle doit dire que ${f_} est strictement monotone : le théorème l’exige`,false,'Tu as demandé la stricte monotonie pour l’existence. Elle sert à l’unicité ; ce que la copie omet, c’est la continuité.','La stricte monotonie donne-t-elle l’existence, ou l’unicité ?'],
+    [`elle doit donner la solution de ${f_}(${x_}) = 0, pas seulement l’existence`,false,'Tu as cherché la solution elle-même. Le théorème prouve qu’elle existe, et c’est ce qu’on demande.','La question demande-t-elle la valeur de la solution, ou son existence ?']]),
+    apres:{html:`La conclusion est juste, mais la copie ne dit pas pourquoi le théorème s’applique : « <i>f</i> est continue sur [${Q2.a} ; ${Q2.b}] (polynôme) ». La fonction qui saute avait les mêmes signes.`}}},
 {cle:'q3',beat:10,scene:'quiz',set:{qi:2,rv:0},sujet:'l’ordre des bornes de l’image',
   text:[`Une copie : « ${I('f')} est continue et strictement décroissante sur [${Q3.a} ; ${Q3.b}], ${I('f')}(${Q3.a}) = ${ent(Q3.fa)} et ${I('f')}(${Q3.b}) = ${ent(Q3.fb)}, donc ${I('f')}([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fa)} ; ${ent(Q3.fb)}]. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    [`f décroît : f([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fb)} ; ${ent(Q3.fa)}]`,true,`Oui : f décroît de ${ent(Q3.fa)} à ${ent(Q3.fb)} ; l’intervalle s’écrit du plus petit au plus grand.`],
-    [`aucune : on écrit f(${Q3.a}), puis f(${Q3.b})`,false,'Tu as recopié les bornes dans l’ordre de 2 et 5. Pour une fonction décroissante, l’ordre s’inverse.','Dans [u ; v], u est le plus petit. Lequel de 7 et 1 l’est ?'],
-    [`il faut ]${ent(Q3.fb)} ; ${ent(Q3.fa)}[ : les bornes ne sont pas prises`,false,`Tu as exclu les bornes. f(${Q3.a}) et f(${Q3.b}) sont des valeurs prises : les crochets se ferment.`,`f(${Q3.a}) = ${ent(Q3.fa)} : la valeur ${ent(Q3.fa)} est-elle prise ?`]])}},
+    [`${f_} décroît : ${f_}([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fb)} ; ${ent(Q3.fa)}]`,true,`Oui : ${f_} décroît de ${ent(Q3.fa)} à ${ent(Q3.fb)} ; l’intervalle s’écrit du plus petit au plus grand.`],
+    [`il faut chercher le minimum de ${f_} à l’intérieur de [${Q3.a} ; ${Q3.b}]`,false,`Tu as cherché un extremum à l’intérieur. Sur un intervalle où ${f_} est strictement monotone, le minimum et le maximum sont aux bornes ; ce qui manque à la copie, c’est l’ordre : ${f_} décroît, donc ${f_}(${Q3.b}) d’abord.`,`${f_} est strictement décroissante : où sont son plus grand et son plus petit nombre ?`],
+    [`il faut ]${ent(Q3.fb)} ; ${ent(Q3.fa)}[ : les bornes ne sont pas prises`,false,`Tu as exclu les bornes. ${f_}(${Q3.a}) et ${f_}(${Q3.b}) sont des valeurs prises : les crochets se ferment.`,`${f_}(${Q3.a}) = ${ent(Q3.fa)} : la valeur ${ent(Q3.fa)} est-elle prise ?`]])}},
 {cle:'fin',beat:10,scene:'end',set:{n:0},seq:[{p:{n:6},d:3200,w:300}],
   text:['Fin de la leçon « Le théorème des valeurs intermédiaires ».'],html:()=>profileHTML()}
 ];
