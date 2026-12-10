@@ -31,6 +31,7 @@ import { LOIS_DE_NEWTON } from "./lois-de-newton";
 import { DERIVATION } from "./derivation";
 import { TVI } from "./tvi";
 import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
+import { ONDES_PROGRESSIVES } from "./ondes-progressives";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -54,7 +55,7 @@ export const LECONS: CatalogueLecon[] = [
   EVOLUTION_SPONTANEE,
   CINETIQUE,
   LOIS_DE_NEWTON,
-  DERIVATION TVI EQUATIONS_DIFFERENTIELLES,
+  DERIVATION TVI EQUATIONS_DIFFERENTIELLES ONDES_PROGRESSIVES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

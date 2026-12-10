@@ -29,6 +29,7 @@ import { EXERCICES as loisDeNewton } from "./lois-de-newton.js";
 import { EXERCICES as derivation } from "./derivation.js";
 import { EXERCICES as tvi } from "./tvi.js";
 import { EXERCICES as equationsDifferentielles } from "./equations-differentielles.js";
+import { EXERCICES as ondesProgressives } from "./ondes-progressives.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -54,6 +55,7 @@ export const CATALOGUE = {
   "lois-de-newton": loisDeNewton,
   derivation tvi,
   "equations-differentielles": equationsDifferentielles,
+  "ondes-progressives": ondesProgressives,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
