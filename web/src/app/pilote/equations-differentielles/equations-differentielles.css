@@ -1,0 +1,29 @@
+/* Leçon « Équations différentielles » (V3) : styles propres scopés sous [data-pilote="equations-differentielles"].
+   Couleurs : jetons seulement. */
+
+.pilote[data-pilote="equations-differentielles"] sup { line-height: 0; font-size: 0.72em; }
+.pilote[data-pilote="equations-differentielles"] sub { line-height: 0; font-size: 0.72em; }
+
+.pilote[data-pilote="equations-differentielles"] .ctl-btn { font: 700 1rem var(--font-ui); min-height: 48px; margin-top: 12px; padding: 12px 18px; cursor: pointer; background: var(--color-text-primary); color: var(--color-surface-base); border: 1px solid var(--color-text-primary); }
+.pilote[data-pilote="equations-differentielles"] .ctl-btn.alt { background: transparent; color: var(--color-text-primary); }
+.pilote[data-pilote="equations-differentielles"] .ctl-btn:disabled { opacity: .35; cursor: default; }
+.pilote[data-pilote="equations-differentielles"] .ctl-btn:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.pilote[data-pilote="equations-differentielles"] .lg-cache { visibility: hidden; }
+
+.pilote[data-pilote="equations-differentielles"] .lg-copie { margin: 4px 0 12px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.45; }
+.pilote[data-pilote="equations-differentielles"] .lg-copie p { margin: 0; }
+.dark .pilote[data-pilote="equations-differentielles"] .lg-copie { background: var(--color-surface-container-high); }
+
+.pilote[data-pilote="equations-differentielles"] [data-pilote-scene] .ed-fond { fill: var(--st-bg); }
+
+@media (max-width: 639px) {
+  .pilote[data-pilote="equations-differentielles"] [data-pilote-scene].ed-vide { display: none; }
+  .pilote[data-pilote="equations-differentielles"] .pilote-main:has(.ed-vide) { grid-template-rows: auto auto; }
+  .pilote[data-pilote="equations-differentielles"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+}
+
+.pilote[data-pilote="equations-differentielles"] ol.acquis { list-style: decimal; }
+
+.pilote[data-pilote="equations-differentielles"] .lg-saut { margin-top: 10px; font: 700 1rem var(--font-ui); padding: 12px 16px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="equations-differentielles"] .lg-saut:hover { background: var(--color-surface-container-low); }
+.pilote[data-pilote="equations-differentielles"] .lg-saut:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }

@@ -28,6 +28,7 @@ import { EXERCICES as cinetique } from "./cinetique.js";
 import { EXERCICES as loisDeNewton } from "./lois-de-newton.js";
 import { EXERCICES as derivation } from "./derivation.js";
 import { EXERCICES as tvi } from "./tvi.js";
+import { EXERCICES as equationsDifferentielles } from "./equations-differentielles.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -52,6 +53,7 @@ export const CATALOGUE = {
   cinetique,
   "lois-de-newton": loisDeNewton,
   derivation tvi,
+  "equations-differentielles": equationsDifferentielles,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
