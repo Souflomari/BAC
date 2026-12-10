@@ -26,6 +26,7 @@ import { EXERCICES as limites } from "./limites.js";
 import { EXERCICES as evolutionSpontanee } from "./evolution-spontanee.js";
 import { EXERCICES as cinetique } from "./cinetique.js";
 import { EXERCICES as loisDeNewton } from "./lois-de-newton.js";
+import { EXERCICES as tvi } from "./tvi.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -49,6 +50,7 @@ export const CATALOGUE = {
   "evolution-spontanee": evolutionSpontanee,
   cinetique,
   "lois-de-newton": loisDeNewton,
+  tvi,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */

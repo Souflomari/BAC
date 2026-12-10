@@ -21,6 +21,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "evolution-spontanee": "Évolution spontanée d’un système chimique",
   cinetique: "La cinétique chimique",
   "lois-de-newton": "Les lois de Newton",
+  tvi: "Le théorème des valeurs intermédiaires",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
