@@ -121,12 +121,12 @@ export function scenesA(ctx, O) {
       titre: "Dériver une composée", sous: "*g*(*x*) = (3*x* − 1)^{4}", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.comp1)],
       pts: [{ x: -COMP1.c / COMP1.k, y: 0, lab: `(${fracTxt(-COMP1.c / COMP1.k)} ; 0)` }],
-      tans: [{ x0: -COMP1.c / COMP1.k, y0: 0, m: 0, dom: [-0.4, 1.1], lab: "tangente horizontale" }],
+      tans: [{ x0: -COMP1.c / COMP1.k, y0: 0, m: 0, dom: [-0.4, 1.1], lab: "tangente horizontale", lx: 0.8, ancre: "start" }],
     },
     comp2: {
       titre: "Dériver une racine", sous: "*k*(*x*) = √(*x*^{2} + 3)", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.comp2)],
-      pts: [{ x: COMP2.a, y: COMP2.sq, lab: `(${COMP2.a} ; ${ent(COMP2.sq)})` }],
+      pts: [{ x: COMP2.a, y: COMP2.sq, lab: `(${COMP2.a} ; ${ent(COMP2.sq)})`, bas: true }],
       tans: [{ x0: COMP2.a, y0: COMP2.sq, m: COMP2.rep, dom: [-1.5, 3.2], lab: `pente ${fracTxt(COMP2.rep)}` }],
     },
     domd: {
@@ -162,7 +162,7 @@ export function scenesA(ctx, O) {
     inv: {
       titre: "Courbe de *h*", sous: "*h*(*x*) = −1/*x*, *x* ≠ 0", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.inv, { poles: [0] })],
-      pts: [{ x: INV.a, y: INV.fa, lab: "(−1 ; 1)" }, { x: INV.b, y: INV.fb, lab: "(1 ; −1)" }],
+      pts: [{ x: INV.a, y: INV.fa, lab: "(−1 ; 1)", cote: "g" }, { x: INV.b, y: INV.fb, lab: "(1 ; −1)", bas: true }],
       asys: [{ v: 0, lab: "" }],
     },
     min0: {
@@ -381,7 +381,7 @@ export function scenesA(ctx, O) {
         el.setAttribute("x1", xx); el.setAttribute("x2", xx);
         el.setAttribute("y1", fi(Y(E0.y1))); el.setAttribute("y2", fi(Y(E0.y2)));
         setFx(t, E0.lab);
-        if (X(E0.x) - 60 < PL.x0) { t.setAttribute("x", fi(X(E0.x) + 12)); t.setAttribute("y", fi(Y(E0.y1) + 28)); t.setAttribute("text-anchor", "start"); }
+        if (X(E0.x) - 60 < PL.x0) { t.setAttribute("x", fi(X(E0.x) + 10)); t.setAttribute("y", fi((Y(E0.y1) + Y(E0.y2)) / 2)); t.setAttribute("text-anchor", "start"); }
         else { t.setAttribute("x", fi(X(E0.x) - 10)); t.setAttribute("y", fi(Y(E0.y2) - 14)); t.setAttribute("text-anchor", "end"); }
         show(el, p.ecart); show(t, p.ecart);
       });
@@ -391,7 +391,7 @@ export function scenesA(ctx, O) {
         if (!P || p.pt <= 0) { show(el, 0); show(t, 0); return; }
         const cx = X(P.x), cy = Y(P.y);
         el.setAttribute("cx", fi(cx)); el.setAttribute("cy", fi(cy));
-        const right = cx < PL.x1 - 160;
+        const right = P.cote === "g" ? false : cx < PL.x1 - 160;
         t.setAttribute("x", fi(cx + (right ? 14 : -14))); t.setAttribute("y", fi(P.bas ? cy + 36 : Math.max(PL.y0 + 30, cy - 12)));
         t.setAttribute("text-anchor", right ? "start" : "end");
         setFx(t, P.lab || ""); show(el, p.pt); show(t, P.lab ? p.pt : 0);

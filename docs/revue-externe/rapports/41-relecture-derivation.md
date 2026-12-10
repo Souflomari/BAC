@@ -76,3 +76,16 @@ Non vérifié : les captures 390 des autres étapes ; les bandes 390 ; les mauva
 Science : non vérifié : le rendu réel dans un navigateur (KaTeX des M() et des tex, emplacement des étiquettes des scènes) ; la fidélité des énoncés 2020 N et 2021 N aux scans (comparés à la transcription « vérifiée » de docs/sujets/maths) ; les dates historiques au-delà de la bible (Fermat vers 1636) ; les fichiers hors moteur et scènes (exercices/page.tsx, DerivationPilote.tsx, apprentissage-catalogue/derivation.ts, graphe-transversal.ts, spec-derivation.mjs, plan docs/refonte/specs/derivation.md).
 
 Exercices : 20 à 25 instances tirées par gabarit (6 pour l'exercice 5), calculs refaits sur au moins trois tirages par mode ; 500 tirages par gabarit balayés pour l'écriture brute ; `web/scripts/pilotes-exercices.mjs --tirages 400` ne signale aucun défaut ; 20 000 tirages : aucun QCM n'a d'option en double ni plus d'une bonne réponse. Non vérifié : le rendu KaTeX et SVG à l'écran (figure de l'exercice 5 lue en code seulement) ; la mise en page sur téléphone ; le comportement de l'interface face aux `pieges` et aux tolérances (proche()) ; la correspondance des `capacites` avec le référentiel au-delà du contrôle automatique ; le rattachement des étiquettes « erreur » des pièges (plusieurs semblent mal nommées). Aucun gabarit n'a d'`indice`.
+
+## Vérification, tour 1
+
+Points de la relecture du tour 2, corrigés par-dessus a8f085d.
+
+- oblique-pari (étiquette « +2 ») : corrigé. Dans le cas du bord gauche, l'étiquette est posée à droite du segment, à mi-hauteur (`derivation-scenes-a.js`), au-dessus de l'axe sans le toucher. Vu à 1280 et 390.
+- reunion (leurre contredit) : corrigé. Le leurre « décroissante … car h change de signe » est remplacé par « croissante sur ]−∞, 0[ et sur ]0, +∞[, donc h(−1) < h(1) », que l'énoncé ne réfute pas. La bonne option est raccourcie (« croissante sur chaque intervalle car h′ > 0, mais h(−1) > h(1) ») pour garder trois options de même forme et de longueurs proches (pilotes-fuites et pilotes-regles à zéro).
+- composee-puiss : corrigé. L'étiquette de la tangente est déplacée à droite du point (lx 0,8, ancrée au début) ; « (1/3 ; 0) » est lisible, à 1280 et 390.
+- reunion et composee-racine (courbe sous les étiquettes) : corrigé. Dans la scène inv, « (−1 ; 1) » est posée à gauche et « (1 ; −1) » en dessous (option `cote: "g"` du point, `bas: true`) ; l'étiquette de comp2 passe sous le point.
+- fermat, retour-bille, oblique-pari, bac-2-inflexion (coupures de ligne) : corrigé. `insec` soude les opérandes de + et − (« f(x) − x », « x + e »), le nombre et son unité (« 4 m/s »), « (2, 2) », et ajoute un joint insécable entre « ] » et « −∞ ». Vérifié à l'écran à bac-2-inflexion et reunion (390) ; fermat et retour-bille vus à 1280 sans coupure.
+- À discuter : signe-monotonie (prime fondu dans le f), bac-2-inflexion (option la plus longue), bac-2 (scène vide) : non touchés (lecteur commun interdit, ou choix de fond).
+
+Non vérifié : le geste réel du curseur h ; les exercices (`pilotes-exercices-captures` échoue ici sur l'attente de `.exos-suivi`, aussi pour une autre leçon : défaut d'environnement non élucidé) ; le thème sombre ; les infobulles ; les captures 390 de fermat et retour-bille ; les bandes de mouvement des étapes changées.

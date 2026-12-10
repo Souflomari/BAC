@@ -303,9 +303,9 @@ export function monterPilote(root) {
         text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0.`, { t: "Que peut-on conclure sur les variations de <i>h</i> ?", fort: true }],
         pari: {
           ...VF([
-            ["croissante sur chaque intervalle ]−∞, 0[ et ]0, +∞[ car h′ > 0, mais pas sur leur réunion", true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
+            [`croissante sur chaque intervalle car h′ > 0, mais h(${ent(T.INV.a)}) > h(${ent(T.INV.b)})`, true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
             ["croissante sur ℝ* tout entier, car h′ > 0 en tout point de ℝ*", false, `Si <i>h</i> croissait sur ℝ*, ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} entraînerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}), or <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`, `Compare h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) : est-ce compatible avec une fonction croissante sur ℝ* ?`],
-            ["décroissante sur ]−∞, 0[ et croissante sur ]0, +∞[, car h change de signe en 0", false, `Tu as confondu le signe de <i>h</i> et celui de <i>h</i>′ : <i>h</i> change de signe en 0, mais <i>h</i>′(${x_}) = 1/${x_}² est strictement positive des deux côtés, donc <i>h</i> croît sur chaque intervalle.`, `Quel est le signe de h′(x) = 1/x² quand x < 0 ?`],
+            [`croissante sur ]−∞, 0[ et sur ]0, +∞[, donc <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)})`, false, `Tu as étendu la croissance à la réunion : <i>h</i> croît sur chaque intervalle, mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, donc ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} ne donne pas <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}).`, `Peut-on comparer h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) avec le théorème de monotonie, alors que 0 est exclu ?`],
           ]),
           reveal: [{ p: { asy: 1 }, d: 400 }, { p: { cb: 1 }, d: 1100 }, { p: { pt: 1 }, d: 600 }],
           apres: { html: "<b>Le théorème de monotonie s’applique sur un intervalle, jamais sur une réunion d’intervalles.</b>" },
@@ -577,6 +577,10 @@ export function monterPilote(root) {
     const insec = (s) => (typeof s === "string"
       ? s.replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0")
         .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1\u00a0")
+        .replace(/(\S) ([+−]) (?=\S)/g, "$1\u00a0$2\u00a0")
+        .replace(/(\d) (m\/s²?|m|s|kg|N|J|W|cm)(?![\wÀ-ÿ])/g, "$1\u00a0$2")
+        .replace(/\]−/g, "]\u2060−")
+        .replace(/\((\d+), (\d+)\)/g, "($1,\u00a0$2)")
         .replace(/(<i>[^<]*<\/i>[′″]\((?:<i>[^<]*<\/i>|[^)<]){1,16}\))/g, '<span class="nw">$1</span>')
         .replace(/(^|[\s(])([A-Za-z][′″]\([A-Za-z0-9+−]{1,8}\))/g, '$1<span class="nw">$2</span>')
       : s);
