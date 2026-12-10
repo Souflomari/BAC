@@ -53,7 +53,8 @@ export const CATALOGUE = {
   "evolution-spontanee": evolutionSpontanee,
   cinetique,
   "lois-de-newton": loisDeNewton,
-  derivation tvi,
+  derivation,
+  tvi,
   "equations-differentielles": equationsDifferentielles,
   "ondes-progressives": ondesProgressives,
 };
