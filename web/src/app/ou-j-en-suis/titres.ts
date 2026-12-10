@@ -22,6 +22,7 @@ export const TITRES_LECONS: Record<string, string> = {
   cinetique: "La cinétique chimique",
   "lois-de-newton": "Les lois de Newton",
   derivation: "Dérivation et étude de fonctions",
+  tvi: "Le théorème des valeurs intermédiaires",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;

@@ -29,6 +29,7 @@ import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
 import { CINETIQUE } from "./cinetique";
 import { LOIS_DE_NEWTON } from "./lois-de-newton";
 import { DERIVATION } from "./derivation";
+import { TVI } from "./tvi";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -52,7 +53,7 @@ export const LECONS: CatalogueLecon[] = [
   EVOLUTION_SPONTANEE,
   CINETIQUE,
   LOIS_DE_NEWTON,
-  DERIVATION,
+  DERIVATION TVI,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
