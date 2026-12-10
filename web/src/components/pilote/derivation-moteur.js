@@ -73,7 +73,7 @@ export function monterPilote(root) {
       { name: "L’énigme", court: "Énigme" },
       { name: "Nombre dérivé et tangente", court: "Tangente" },
       { name: "Règles et composée", court: "Règles" },
-      { name: "Signe de f′ et variations", court: "Variations" },
+      { name: "Signe de f′ et variations", court: "Signe f′" },
       { name: "Concavité et extremum", court: "Concavité" },
       { name: "Branches infinies", court: "Branches" },
       { name: "Retour à l’énigme", court: "Retour" },
@@ -303,7 +303,7 @@ export function monterPilote(root) {
         text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0.`, { t: "Que peut-on conclure sur les variations de <i>h</i> ?", fort: true }],
         pari: {
           ...VF([
-            ["croissante sur chaque intervalle ]−∞, 0[ et ]0, +∞[, pas sur leur réunion", true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
+            ["croissante sur chaque intervalle ]−∞, 0[ et ]0, +∞[ car h′ > 0, mais pas sur leur réunion", true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
             ["croissante sur ℝ* tout entier, car h′ > 0 en tout point de ℝ*", false, `Si <i>h</i> croissait sur ℝ*, ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} entraînerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}), or <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`, `Compare h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) : est-ce compatible avec une fonction croissante sur ℝ* ?`],
             ["décroissante sur ]−∞, 0[ et croissante sur ]0, +∞[, car h change de signe en 0", false, `Tu as confondu le signe de <i>h</i> et celui de <i>h</i>′ : <i>h</i> change de signe en 0, mais <i>h</i>′(${x_}) = 1/${x_}² est strictement positive des deux côtés, donc <i>h</i> croît sur chaque intervalle.`, `Quel est le signe de h′(x) = 1/x² quand x < 0 ?`],
           ]),
@@ -517,7 +517,7 @@ export function monterPilote(root) {
       },
       {
         cle: "bac-2-inflexion", beat: 8, scene: "der", set: Z("bac20f"), sujet: "dérivée seconde et point d’inflexion au bac",
-        text: [`On a établi <i>f</i>′(${x_}) = −(${E2i} − 1)². On dérive avec (<i>u</i>²)′ = 2<i>u</i>′<i>u</i> pour la question 5.`],
+        text: [`On a établi <i>f</i>′(${x_}) = −(${E2i} − 1)². On dérive avec <span class="nw">(<i>u</i>²)′ = 2<i>u</i>′<i>u</i></span> pour la question 5.`],
         html: () => ENONCE(["5. (0,75) Calculer f″(x) pour tout x de ℝ puis montrer que A(2, 2) est un point d’inflexion de (C)"]),
         pari: {
           label: `Quelle est la ligne exacte pour f″(x) et le point A(2, 2)${NNB}?`,
