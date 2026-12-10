@@ -87,7 +87,7 @@ vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
 | 6 | logarithme | `antigravity/cles-logarithme` | fait | 44 | 144/144 accords (25 leçon, 119 exercices ; 10 écrans lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
 | 7 | exponentielle | `antigravity/cles-exponentielle` | fait | 45 | 150/150 accords (39 leçon, 111 exercices ; 6 écrans lus), 0 clé fausse, 8 ambiguës en accord (dont `X-exp-trinome-ineq-1-2` sur `2 × 0,69` vs `ln 4 ≈ 1,39`), 0 erreur propre, 0 sans réponse. |
 | 8 | suites | `antigravity/cles-suites` | fait | 46 | 133/133 accords (31 leçon, 102 exercices ; 1 écran lu), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
-| 9 | complexes | `antigravity/cles-complexes` | à faire | | |
+| 9 | complexes | `antigravity/cles-complexes` | fait | 47 | 126/126 accords (42 leçon, 84 exercices ; 3 écrans lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
 | 10 | expression-genetique | `antigravity/cles-expression-genetique` | à faire | | |
 | 11 | meiose | `antigravity/cles-meiose` | à faire | | |
 | 12 | transmission | `antigravity/cles-transmission` | à faire | | |
