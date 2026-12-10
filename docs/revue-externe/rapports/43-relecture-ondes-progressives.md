@@ -82,3 +82,33 @@
 **Science.** Non vérifiés : la mesure de 1738 (Académie des sciences, canon, 332 m·s⁻¹ à 0 °C ; seule source Wikipédia) ; ≈ 1435 m·s⁻¹ pour Colladon et Sturm (DOSITS) ; la formulation exacte des citations 2017 N (« coupe verticale ») et 2024 N (« l'aspect de la surface de l'eau ») ; exercices 1 à 6 exercés en partie ; pas de recalcul exhaustif des formes principales de l'exercice 2, de l'exercice 3 (formes 0, 1, 3), de l'exercice 4 (forme 1) ; figures non inspectées au pixel ; scènes animées lues dans le code seulement ; définition marocaine de « onde progressive » (« à vérifier » dans outils).
 
 **Exercices.** `pilotes-exercices.mjs` (300 tirages) : aucun défaut signalé. Non vérifiés : rendu réel des figures SVG, mise en page au téléphone, rendu KaTeX au-delà du vérificateur, cohérence avec OndesProgressivesPilote.tsx, correspondance des capacités C(…) avec le référentiel, valeurs physiques des matériaux (verre, PVC, polystyrène).
+
+## Vérification, tour 1
+
+> Relecture du tour 2 (base d5c1f5a), corrigée sur la branche `lecon/ondes-progressives`. Aucun bloquant.
+
+### À corriger
+
+- **sav-test** (coupure dans la parenthèse) — corrigé : la relation « g(t) = f(t − 2) » est dans un `<span class="nw">` ; elle ne se coupe plus, quelle que soit la largeur.
+- **photo-pari, sens** (italique en HTML brut) — corrigé : la règle « espace très fine après `</i>` » s'applique maintenant dans `ix()` après le recollage, donc aux apres écrits en `<i>t</i>` comme à ceux écrits en `*t*`. Vu : « à l'instant *t* (2024 N… » à photo-pari.
+- **oscillo** (fraction coupée) — corrigé : `<i>d</i>/<i>τ</i>` et `1,02 / (3,0 × 10⁻³)` sont chacun dans un `.nw`.
+- **film-pari, relation, glisse-M, retour** (pointillés de τ) — corrigé : nombres de l'axe remontés de 2 unités (YF + 34), pointillés « 8 36 8 » (blanc de 8 à 44, sous les nombres), flèche de τ à YF + 52. Vu à 1280 et à 390 sur film-pari et relation : plus de rouge sur les nombres ; l'étiquette « τ = 0,30 s » est à environ 8 unités de la légende. Glisse-M et retour : vus à 1280 (retour) ; glisse-M seulement à l'entrée et à la fin, à 1280 et 390.
+- **son** (membrane sur les points) — corrigé : les points d'air sont décalés de 40 unités vers la droite (membrane à 140 + 9, qui avance de 24 au plus). Vu, état posé.
+- **exercice 4** (b présuppose la pente) — corrigé : « Quelle longueur de corde la montée du geste occupe-t-elle, en mètres ? ». Vu à 390 (tirage 7207).
+- **exercice 1** (unités séparées de leur nombre) — corrigé dans l'énoncé, les options et les rétroactions de la question des 3 cm (espace insécable avant m·s⁻¹, cm, s, m) ; idem pour « (5 000 m·s⁻¹) » du tableau de l'exercice 5.
+
+### À discuter (lus comme des réponses lisibles ou corrigés parce que peu coûteux)
+
+- **exercice 5, montage** — corrigé : les deux leurres varient sur deux axes (« de part et d'autre, à des distances différentes » ; « du même côté, à la même distance de lui »). L'intrus de forme n'est plus la bonne réponse.
+- **exercice 6, deux milieux** — corrigé : le second liquide s'appelle V₃ (énoncé, indice, correction) ; le piège négatif V₁ − L/τ est remplacé par une erreur plausible (retard ajouté à la durée dans l'air).
+- **exercice 6, écho** — corrigé : acier à 5 900 m·s⁻¹ (ondes longitudinales).
+- **exercice 5, droite** — corrigé : options sans article (« aluminium », « PVC »).
+- **montage** — corrigé : aucun micro n'est dessiné avant la réponse ; ils apparaissent à la révélation. Vu avant et après.
+- **ample-pari** — corrigé : la cote du front de la petite bosse (fantôme) est en encre pointillée ; « l'amplitude » est dans un `.nw`. Vu avant.
+- **vide-pari** — corrigé : aucun point d'air sur le réveil (cadran, cloches, marteau). Vu avant.
+- **retour** — corrigé : le ruban est étiqueté « M » sur la corde.
+- **son** (minuscule après « La réponse : ») — corrigé dans le contenu : le noyau ne met pas de majuscule quand la rétroaction commence par « l’ », « c’ » ; elle commence maintenant par « Dans l’air, … » ; mêmes réécritures pour trois autres bonnes réponses qui commençaient ainsi (étapes colladon, echo, bac-ed). Vu : « La réponse : longitudinale. Dans l’air, … ».
+
+### Non corrigé
+
+- Rien de la liste.
