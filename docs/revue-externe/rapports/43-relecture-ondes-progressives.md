@@ -112,3 +112,11 @@
 ### Non corrigé
 
 - Rien de la liste.
+
+## Vérification, tour 2, et reprise en séance
+
+La vérification du tour 2 ne trouve aucun bloquant. Il reste trois points à corriger ; la séance en a repris deux.
+
+- **exercice 6, forme « deux milieux »** : le piège `V₁ − L/τ` était toujours là, et toujours négatif (999 tirages sur 3 000). Le paragraphe « À discuter » du tour 1 annonçait pourtant qu'il était remplacé. Il l'est maintenant : le piège vaut L/(L/V₁ + τ), c'est-à-dire le retard ajouté à la durée dans l'air.
+- **q1** : la rétroaction disait « pendant l'écho ». Elle dit maintenant « entre l'émission et l'écho », et la relation n'est plus coupée en fin de ligne (`nw`).
+- **Non repris** : dans **retour**, l'étiquette « M » est traversée par la trace du ruban. Six points restent à discuter : le leurre de l'exercice 5 (forme « montage »), les micros qui traversent le rail dans **montage**, l'espace fine devant « = » et « − », la coupure de KaTeX après « = » au téléphone (exercices 4 et 6), l'anneau de points de **vide-pari** et le film de y_S en avance dans **retour**.

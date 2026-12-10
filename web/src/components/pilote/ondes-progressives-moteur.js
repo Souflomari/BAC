@@ -498,7 +498,7 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
         ...VF([
-          [`les deux trajets : *L* = *v*·Δ*t*/2 = ${cq1J} m`, true, `Oui : pendant l’écho, l’onde fait l’aller et le retour, donc *L* = *v*·Δ*t*/2 = ${cq1J} m.`],
+          [`les deux trajets : *L* = *v*·Δ*t*/2 = ${cq1J} m`, true, `Oui : entre l’émission et l’écho, l’onde fait l’aller et le retour, donc <span class="nw">*L* = *v*·Δ*t*/2 = ${cq1J} m</span>.`],
           [`le facteur 2 : *L* = 2·*v*·Δ*t* = ${cq1D} m`, false, "Tu as multiplié par 2 au lieu de diviser. La distance parcourue est le double de la profondeur.", "La distance parcourue est-elle le double ou la moitié de la profondeur ?"],
           ["aucune : *L* = *v*·Δ*t* pour un écho", false, "Pour un écho, *v*·Δ*t* est la distance de l’aller et du retour, pas la profondeur.", "Combien de trajets la salve fait-elle entre l’émission et l’écho ?"],
         ]),
