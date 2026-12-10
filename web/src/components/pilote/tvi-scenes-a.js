@@ -90,7 +90,7 @@ const LIST = {
           P(T.DEMI_TOUR.redescend, T.mDt(T.DEMI_TOUR.redescend, p.dt), "lab", { hole: "dim" }),
           P(T.DEMI_TOUR.repart, T.mDt(T.DEMI_TOUR.repart, p.dt), "lab", { hole: "dim", lab: "demi-tour", dx: 0, dy: 46, anc: "middle" })],
         // chaque nom se pose dans l'espace qui sépare les deux courbes, à l'écart du croisement
-        tx: [TX("premier jour", "c1", { at: [16.8, (T.mDt(16, 0) + T.n1(16, p.r)) / 2], dx: 0, dy: 0, anc: "end" }),
+        tx: [TX("premier jour", "c1", { at: [16.8 - 3.9 * clamp(p.dt || 0, 0, 1), (T.mDt(16, 0) + T.n1(16, p.r)) / 2 + (1 - (T.mDt(16, 0) + T.n1(16, p.r)) / 2) * clamp(p.dt || 0, 0, 1)], dx: 0, dy: 0, anc: "end" }),
           TX("second jour", "c2", { at: [9.2, (T.mDt(9.8, 0) + T.n1(9.8, p.r)) / 2], dx: 0, dy: 0, anc: "start", cls: "t-lab2 s-a tv-halo" }),
           TX(`second jour : ${T.R_TXT[cranProche(p.r)]}`, "cur", { px: [560, PL.y1 + 56], anc: "middle", cls: "t-lab2 s-a tv-halo" })],
       };
@@ -100,12 +100,12 @@ const LIST = {
       const c = T.CROIS_PARI;
       return {
         courbes: [C(T.D_PAS.fn, "c1", { dom: [T.SENT.t0, T.SENT.t1] }), C(T.m1, "c2", { dom: [T.SENT.t0, T.SENT.t1], cls: "k-dim", w: 2.5 }), C((t) => T.n1(t, T.R_PARI), "c3", { dom: [T.SENT.t0, T.SENT.t1], cls: "k-dim", w: 2.5 })],
-        pts: [P(T.SENT.t0, T.D_PAS.a, "p1", { lab: `*d*(${ent(T.SENT.t0)}) = ${ent(T.D_PAS.a)}`, dx: 16, dy: -14, drop: "x" }),
+        pts: [P(T.SENT.t0, T.D_PAS.a, "p1", { lab: `*d*(${ent(T.SENT.t0)}) = ${ent(T.D_PAS.a)}`, dx: 8, dy: -38, drop: "x" }),
           P(T.SENT.t1, T.D_PAS.b, "p2", { lab: `*d*(${ent(T.SENT.t1)}) = ${ent(T.D_PAS.b)}`, dx: -16, dy: -14, anc: "end", drop: "x" }),
           P(c.t, 0, "z", { lab: T.heure(c.t), dx: 14, dy: 34, drop: "x" }),
-          P(c.t, c.y, "cx", { lab: `à ${fr(c.y, 1)}${T.NB}km du village`, dx: 14, ly: -57, drop: "x" })],
-        tx: [TX("1er jour", "c2", { at: [9.6, 5.5], dx: 0, dy: 0, anc: "start", cls: "t-lab s-dim tv-halo" }),
-          TX("2nd jour", "c3", { at: [16.5, 3.4], dx: 0, dy: 0, anc: "end", cls: "t-lab s-dim tv-halo" })],
+          P(c.t, c.y, "cx", { lab: `à ${fr(c.y, 1)}${T.NB}km du village`, dx: -56, dy: 5, anc: "end", drop: "x" })],
+        tx: [TX("1er jour", "c2", { at: [8.4, 3.2], dx: 0, dy: 0, anc: "start", cls: "t-lab s-dim tv-halo" }),
+          TX("2nd jour", "c3", { at: [17, 0], dx: -10, dy: 28, anc: "end", cls: "t-lab s-dim tv-halo" })],
       };
     } },
   saut: { titre: "Une fonction sur [0 ; 4]", sous: `*f*(0) = ${ent(T.A.y)} ; *f*(4) = ${ent(T.B.y)}`, xl: "*x*", yl: "*y*",
@@ -155,7 +155,7 @@ const LIST = {
       return {
         courbes: [C(T.fTab, "c1", { dom: [T.TAB.a, T.TAB.b] })],
         lines: [LN({ h: T.TAB.k }, "l1", { dash: "9 7" })],
-        pts: [P(T.TAB.a, T.TAB.ya, "p1", { lab: `(${ent(T.TAB.a)} ; ${ent(T.TAB.ya)})`, dx: 16, dy: -12, drop: "x" }), P(T.TAB.b, T.TAB.yb, "p2", { lab: `(${ent(T.TAB.b)} ; ${ent(T.TAB.yb)})`, dx: -14, dy: 6, anc: "end", drop: "x" }), P(T.C_TAB, T.TAB.k, "p3", { drop: "xy" })],
+        pts: [P(T.TAB.a, T.TAB.ya, "p1", { lab: `(${ent(T.TAB.a)} ; ${ent(T.TAB.ya)})`, dx: 16, dy: -12, drop: "x" }), P(T.TAB.b, T.TAB.yb, "p2", { lab: `(${ent(T.TAB.b)} ; ${ent(T.TAB.yb)})`, dx: -24, dy: 6, anc: "end", drop: "x" }), P(T.C_TAB, T.TAB.k, "p3", { drop: "xy" })],
         tx: [TX(`*y* = ${ent(T.TAB.k)}`, "l1", { px: [PL.x1 - 14, 0], anc: "end", ay: T.TAB.k, dy: -14 })],
       };
     } },
@@ -213,7 +213,7 @@ const LIST = {
         band: { a: T.G3.lo, b: T.G3.hi, vis: "bd" },
         pts: [P(T.G3.a, T.G3.ga, "p1", { lab: `*g*(${ent(T.G3.a)}) = ${ent(T.G3.ga)}`, dx: 16, dy: 34 }),
           P(T.G3.lo, T.G3.glo, "p2", { lab: `*g*(${fr(T.G3.lo, 1)}) = ${fr(T.G3.glo, 3)}`, dx: 16, dy: 70, anc: "start" }),
-          P(T.G3.hi, T.G3.ghi, "p3", { lab: `*g*(${fr(T.G3.hi, 1)}) = ${fr(T.G3.ghi, 3)}`, dx: 14, dy: -16 }),
+          P(T.G3.hi, T.G3.ghi, "p3", { lab: `*g*(${fr(T.G3.hi, 1)}) = ${fr(T.G3.ghi, 3)}`, dx: 14, dy: 30 }),
           P(T.G3.b, T.G3.gb, "p4", { lab: `*g*(${ent(T.G3.b)}) = ${ent(T.G3.gb)}`, dx: -16, dy: 8, anc: "end" }),
           P(T.ALPHA_G3, 0, "p5", { lab: "α", dx: 0, dy: 40, anc: "middle" })],
         tx: [],
@@ -223,7 +223,7 @@ const LIST = {
     draw(p) {
       const i = clamp(Math.round(p.n), 0, T.N_DICHO), D = T.DICHO[i], i0 = Math.floor(clamp(p.n, 0, T.N_DICHO)), i1 = Math.min(T.N_DICHO, i0 + 1), t = clamp(p.n, 0, T.N_DICHO) - i0;
       const a = T.DICHO[i0].a + (T.DICHO[i1].a - T.DICHO[i0].a) * t, b = T.DICHO[i0].b + (T.DICHO[i1].b - T.DICHO[i0].b) * t;
-      const lect = [`[${fr(D.a, 4)} ; ${fr(D.b, 4)}]`, `largeur 1/2^{${i}} = ${fr(T.dichoLarg(i), 4)}`, D.m == null ? "" : `*m* = ${fr(D.m, 4)} : *p*(*m*) ${D.pm < 0 ? "< 0" : "> 0"}`];
+      const lect = [`[${fr(D.a, 4)} ; ${fr(D.b, 4)}]`, `largeur 1/2^{${i}} ${i <= 4 ? "=" : "≈"} ${fr(T.dichoLarg(i), 4)}`, D.m == null ? "" : `*m* = ${fr(D.m, 4)} : *p*(*m*) ${D.pm < 0 ? "< 0" : "> 0"}`];
       return {
         courbes: [C(T.fP3, "c1")],
         band: { a, b, vis: "bd" },

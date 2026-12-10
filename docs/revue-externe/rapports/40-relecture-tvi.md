@@ -72,3 +72,24 @@ Fait : mauvaises réponses deux fois sur sept questions à 1280×800 seulement ;
 
 Non vérifié : second essai et révélation après deux erreurs au téléphone et sur les autres questions ; boutons « Montre-moi » ; le saut « Passer à la suite » de dicho-moitie à q1 ; fenêtres du glossaire ; mode voix, thème clair au téléphone, thème sombre au bureau ; les exercices non ouverts à l'écran ; si la perte de hampe des f et d italiques se produit hors Chromium headless ; l'exactitude scientifique et des citations du bac (PDF de Russ 2004 non lu ; citations comparées aux transcriptions de docs/sujets/maths, pas aux scans ; barème 0,5 point de 2022 7-a pris sur la transcription) ; docs/bible/01-maths.md lue par recherche ; docs/referentiel/maths-sm.yaml non lu ; capacités déclarées par gabarit.
 Recalculé avec node : croisements du sentier, variante avec retour, racines de la cubique, SAV, SAUT, BOITE, FX, G3, DICHO, ETAPES, valeurs bac, racine de q2. Exercices : échantillons des gabarits 1, 3, 4, 6 ; pilotes-exercices.mjs : 0 défaut sur 6 gabarits et 1800 tirages ; exercices 2 et 5 lus dans le code seulement ; rendu KaTeX testé seulement pour ']-2' contre ']{-2}' ; poids, niveaux, capacités et `filieres` non vérifiés ; indices lus jusqu'à l'exercice 6(b) seulement.
+
+## Vérification, tour 1
+
+Reprise à partir de 90e31ca. Chaque point du tour 2 : corrigé ou non, avec la raison.
+
+Bloquant
+- **exercice 1, leurre « mono » (« f n'est pas strictement monotone sur I »)** : corrigé. Le leurre n'existe plus qu'en mode « entre », où sa conclusion (« on ne peut pas conclure ») est fausse. En « saut » : « on ne peut pas conclure avec le théorème : k n'est pas entre f(a) et f(b) » (faux sur tous les tirages « saut », k y est toujours entre les deux). En « hors » : « … : f n'est pas continue sur I » (faux, f est continue dans ce mode). Libellés d'erreur ajoutés au spec ; catalogue régénéré.
+
+À corriger
+- **retour-sentier** : corrigé. « à 7,7 km du village » est posé à gauche du croisement gris, dans l'angle libre entre les deux courbes (dx/dy relatifs au point, plus de `ly`) ; « d(8) = −12 » au-dessus de sa courbe ; « 2nd jour » sous l'extrémité de sa courbe ; « 1er jour » au-dessus de la courbe croissante. Regardé à 1280 et 390.
+- **bac-2** : corrigé pour 1280×800 : les trois options sont visibles à la pose de la question. Changements : la ligne de référence (redondante avec le titre de la scène) est retirée, la ligne « Donnée » de la dérivation perd sa raison (déjà dans « Admis ici »), l'encadré de l'énoncé est plus compact. Même traitement pour `bac` (référence raccourcie) : trois options visibles. Énoncé cité inchangé. Au téléphone, les options sont sous le panneau, comme avant (le défilement les amène).
+- **dicho-etapes** : corrigé. La largeur de la scène s'écrit « = » jusqu'à 1/2⁴ (exact en 4 décimales) et « ≈ » ensuite.
+- **encadrer** : corrigé. « g(0,7) = 0,043 » sous le point, à droite ; « (3 ; −2) » reculé de dix unités. Regardé à 1280 et 390.
+
+À discuter (traités quand c'était un geste simple)
+- **bac-2, inégalité qui se coupe** : corrigé (`white-space: nowrap`).
+- **fin, item 2** : corrigé, la phrase est entière en gras.
+- **retour-combien, « premier jour » au téléphone** : corrigé, l'étiquette glisse sous la courbe quand le demi-tour apparaît.
+- **bac-2-mono / bac-2-fin / retour de bac-2, f droit** : corrigé (f en italique dans les options et rétroactions). Le « rappel » utilisait déjà l'italique dans le code.
+- **q3 (leurre « minimum à l'intérieur »)** : non traité, laissé tel quel (le rapport propose de le garder).
+- **rappel, figure du sentier** : non corrigé : il faudrait une scène neutre, hors du périmètre de ce tour.

@@ -32,7 +32,7 @@ scene("end", {
   build(g) {
     fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
     const I = [["Continue sur un intervalle : une courbe d’un seul trait.", "Les fonctions usuelles et leurs opérations le sont."],
-      ["*f* continue sur [*a* ; *b*] : toute valeur entre *f*(*a*) et *f*(*b*)", "est prise au moins une fois, dans un ordre ou dans l’autre."],
+      ["*f* continue sur [*a* ; *b*] : toute valeur entre *f*(*a*) et *f*(*b*) est prise", "au moins une fois, dans un ordre ou dans l’autre."],
       ["Hors de ces valeurs, le théorème ne dit rien.", "Elles peuvent être prises, rien ne l’impose."],
       ["Strictement monotone : une seule fois.", "Le théorème donne l’existence, la monotonie l’unicité."],
       ["L’image : [*f*(*a*) ; *f*(*b*)] ou [*f*(*b*) ; *f*(*a*)] selon le sens.", "Sans monotonie : minimum et maximum ; bornes ouvertes : limites."],

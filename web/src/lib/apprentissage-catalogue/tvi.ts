@@ -68,14 +68,16 @@ export const TVI: CatalogueLecon = {
     "tvi-existence": {
       capacites: ["maths-sexp 1.2.3", "maths-sm 1.2.2", "maths-sm 1.2.4"], niveau: 1, optionsQcm: 4,
       erreurs: {
-        "stricte monotonie exigée pour l’existence": "tvi.valeur-interieure-exigee",
+        "valeur visée jugée hors de [f(a) ; f(b)]": "tvi.valeur-hors-intervalle",
         "des signes contraires jugés suffisants, continuité oubliée": "tvi.signes-contraires-suffisent",
         "quotient jugé continu sans regarder son domaine": "tvi.quotient-continu-sans-domaine",
         "une valeur intérieure jugée nécessaire": "tvi.valeur-interieure-exigee",
         "images et antécédents confondus": "tvi.images-antecedents-confondus",
         "unicité conclue du théorème": "tvi.existence-lue-unicite",
+        "continuité jugée en défaut": "aucune",
         "k hors de [f(a) ; f(b)] accepté": "tvi.valeur-hors-intervalle",
         "théorème lu comme exigeant f(a) < f(b)": "tvi.theoreme-exige-croissance",
+        "stricte monotonie exigée pour l’existence": "tvi.valeur-interieure-exigee",
       },
     },
     "tvi-unicite": {

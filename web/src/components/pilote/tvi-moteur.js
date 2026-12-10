@@ -243,7 +243,7 @@ const STEPS=[
 
 /* ===== 8. au bac ===== */
 {cle:'bac',beat:8,scene:'courbe',set:Z('bac21e'),d:1,sujet:'le premier geste devant « montrer qu’une équation admet une solution »',
-  text:['Sciences expérimentales, session normale 2021, exercice 1.',{t:'Quel est le premier geste ?',fort:true}],
+  text:['Sciences expérimentales, 2021.',{t:'Quel est le premier geste ?',fort:true}],
   html:ENO21,
   pari:{...VF([
     [`poser <i>h</i>(${x_}) = ${ZH} + e<sup>${x_}</sup> + 4${x_}, puis justifier la continuité de <i>h</i>`,true,`Oui : on ramène l’équation à <i>h</i>(${x_}) = 0, puis on vérifie les hypothèses du théorème.`],
@@ -261,31 +261,31 @@ const STEPS=[
     apres:{tex:[['h(0)=1+1+0=2>0','h(0) = 1 + 1 + 0 = 2 > 0'],['h(-1)<0<h(0),\\ h\\ \\text{continue sur}\\ [-1,0]','h(−1) < 0 < h(0), h continue sur [−1, 0]']],
       html:`e⁰ = 1. D’après le théorème des valeurs intermédiaires (TVI), l’équation admet au moins une solution dans [−1, 0]. Barème de la question 2 : 0,5 point (barème imprimé du sujet).`}}},
 {cle:'bac-2',beat:8,scene:'courbe',set:Z('bac24'),d:1,sujet:'le signe de f au bord gauche',
-  text:['Sciences expérimentales, session normale 2024, problème, partie II.',`On cherche une solution de ${f_}(${x_}) = 0 dans ]−1, 0[.`,{t:`Quelle est la ligne de ${f_}(−1) ?`,fort:true}],
-  deriv:[{tex:'f\\ \\text{continue sur}\\ [-1,0]',alt:'f est continue sur [−1, 0]',r:'Donnée : f est continue sur ℝ (admis ici).'}],
+  text:[{t:`Quelle est la ligne de ${f_}(−1) ?`,fort:true}],
+  deriv:[{tex:'f\\ \\text{continue sur}\\ [-1,0]',alt:'f est continue sur [−1, 0]'}],
   html:ENO24,
   pari:{...VF([
-    [M('f(-1)=-\\ln(1+e^{-1})<0','f(−1) = −ln(1 + e^{−1}) < 0')+', car 1 + e<sup>−1</sup> &gt; 1',true,`Oui : f(−1) = −1 + 1 − ln(e<sup>−1</sup> + 1) = −ln(1 + e<sup>−1</sup>), négatif car 1 + e<sup>−1</sup> &gt; 1.`],
-    [M('f(-1)=-\\ln(1+e)<0','f(−1) = −ln(1 + e) < 0')+', car 1 + e &gt; 1',false,`Tu as lu e<sup>−1</sup> comme e : e<sup>−1</sup> = 1/e. Ici f(−1) = −1 + 1 − ln(e<sup>−1</sup> + 1) = −ln(1 + e<sup>−1</sup>).`,`Que vaut eˣ pour x = −1 : e, ou 1/e ?`],
-    [M('f(-1)=-\\ln(1+e^{-1})>0','f(−1) = −ln(1 + e^{−1}) > 0')+', car 1 + e<sup>−1</sup> &gt; 0',false,`Tu as lu ln <i>u</i> &gt; 0 pour <i>u</i> &gt; 0. Le logarithme est positif quand <i>u</i> &gt; 1 : ici ln(1 + e<sup>−1</sup>) &gt; 0, donc son opposé est négatif.`,`ln <i>u</i> est positif pour quels <i>u</i> : ceux qui dépassent 0, ou ceux qui dépassent 1 ?`]]),
-    apres:{tex:[[`f(0)=1-\\ln 1=${T.B24.f0}>0`,`f(0) = 1 − ln 1 = ${T.B24.f0} > 0`]],html:'La ligne 3 est donnée : f(0) &gt; 0.'}}},
+    [M('f(-1)=-\\ln(1+e^{-1})<0','f(−1) = −ln(1 + e^{−1}) < 0')+', <span style="white-space:nowrap">car 1 + e<sup>−1</sup> &gt; 1</span>',true,`Oui : ${f_}(−1) = −1 + 1 − ln(e<sup>−1</sup> + 1) = −ln(1 + e<sup>−1</sup>), négatif car 1 + e<sup>−1</sup> &gt; 1.`],
+    [M('f(-1)=-\\ln(1+e)<0','f(−1) = −ln(1 + e) < 0')+', <span style="white-space:nowrap">car 1 + e &gt; 1</span>',false,`Tu as lu e<sup>−1</sup> comme e : e<sup>−1</sup> = 1/e. Ici ${f_}(−1) = −1 + 1 − ln(e<sup>−1</sup> + 1) = −ln(1 + e<sup>−1</sup>).`,`Que vaut eˣ pour x = −1 : e, ou 1/e ?`],
+    [M('f(-1)=-\\ln(1+e^{-1})>0','f(−1) = −ln(1 + e^{−1}) > 0')+', <span style="white-space:nowrap">car 1 + e<sup>−1</sup> &gt; 0</span>',false,`Tu as lu ln <i>u</i> &gt; 0 pour <i>u</i> &gt; 0. Le logarithme est positif quand <i>u</i> &gt; 1 : ici ln(1 + e<sup>−1</sup>) &gt; 0, donc son opposé est négatif.`,`ln <i>u</i> est positif pour quels <i>u</i> : ceux qui dépassent 0, ou ceux qui dépassent 1 ?`]]),
+    apres:{tex:[[`f(0)=1-\\ln 1=${T.B24.f0}>0`,`f(0) = 1 − ln 1 = ${T.B24.f0} > 0`]],html:`La ligne 3 est donnée : ${f_}(0) &gt; 0.`}}},
 {cle:'bac-2-mono',beat:8,scene:'courbe',sujet:'la monotonie sur l’intervalle, lue sur le tableau',
   text:['Les trois premières lignes sont écrites. Le tableau de 3-b reste sous les yeux.'],
   deriv:[{tex:'f\\ \\text{continue sur}\\ [-1,0]',alt:'f est continue sur [−1, 0]',r:'Donnée.'},{tex:`f(-1)=-\\ln(1+e^{-1})<0`,alt:'f(−1) = −ln(1 + e^{−1}) < 0',r:'Car 1 + e⁻¹ > 1.'},{tex:'f(0)=1-\\ln 1=1>0',alt:'f(0) = 1 − ln 1 = 1 > 0',r:'ln 1 = 0.'}],
   html:ENO24c,
   pari:{label:`La ligne de la monotonie${NNB}?`,opts:[
-    {t:'f est strictement croissante sur ]−∞, 1] (3-b), donc sur [−1, 0]',ok:true,fb:'Oui : 3-b donne f′ &gt; 0 sur ]−∞, 1[ et f′(1) = 0, donc f strictement croissante sur ]−∞, 1], et [−1, 0] ⊂ ]−∞, 1].'},
-    {t:'f est strictement croissante sur ℝ, donc sur [−1, 0]',indice:'Relis le tableau de 3-b : que fait f après 1 ?',fb:'Tu as lu la monotonie sur tout l’ensemble de définition. Après 1, f décroît : elle n’est pas strictement croissante sur ℝ.'},
-    {t:'f′ ne s’annule pas sur ℝ, donc f est strictement croissante sur [−1, 0]',indice:'Que vaut f′(1) dans le tableau ? Et 1 est-il dans [−1, 0] ?',fb:'Tu as affirmé que f′ ne s’annule jamais : f′(1) = 0. Ce zéro est hors de [−1, 0], et c’est le signe de f′ sur [−1, 0] qui compte.'}],
-    apres:{html:'3-b : f′(x) &gt; 0 sur ]−∞, 1[ et f′(1) = 0 ; f est strictement croissante sur ]−∞, 1], et [−1, 0] ⊂ ]−∞, 1].'}}},
+    {t:`${f_} est strictement croissante sur ]−∞, 1] (3-b), donc sur [−1, 0]`,ok:true,fb:`Oui : 3-b donne ${f_}′ &gt; 0 sur ]−∞, 1[ et ${f_}′(1) = 0, donc ${f_} strictement croissante sur ]−∞, 1], et [−1, 0] ⊂ ]−∞, 1].`},
+    {t:`${f_} est strictement croissante sur ℝ, donc sur [−1, 0]`,indice:`Relis le tableau de 3-b : que fait ${f_} après 1 ?`,fb:`Tu as lu la monotonie sur tout l’ensemble de définition. Après 1, ${f_} décroît : elle n’est pas strictement croissante sur ℝ.`},
+    {t:`${f_}′ ne s’annule pas sur ℝ, donc ${f_} est strictement croissante sur [−1, 0]`,indice:`Que vaut ${f_}′(1) dans le tableau ? Et 1 est-il dans [−1, 0] ?`,fb:`Tu as affirmé que ${f_}′ ne s’annule jamais : ${f_}′(1) = 0. Ce zéro est hors de [−1, 0], et c’est le signe de ${f_}′ sur [−1, 0] qui compte.`}],
+    apres:{html:`3-b : ${f_}′(x) &gt; 0 sur ]−∞, 1[ et ${f_}′(1) = 0 ; ${f_} est strictement croissante sur ]−∞, 1], et [−1, 0] ⊂ ]−∞, 1].`}}},
 {cle:'bac-2-fin',beat:8,scene:'courbe',sujet:'conclure sur l’intervalle demandé',
   text:['Les quatre premières lignes sont écrites. Il reste à conclure.'],
   deriv:[{tex:'f\\ \\text{continue sur}\\ [-1,0]',alt:'f est continue sur [−1, 0]',r:'Donnée.'},{tex:`f(-1)<0`,alt:'f(−1) < 0',r:'Car 1 + e⁻¹ > 1.'},{tex:'f(0)=1>0',alt:'f(0) = 1 > 0',r:'ln 1 = 0.'},{tex:'f\\ \\text{strictement croissante sur}\\ [-1,0]',alt:'f est strictement croissante sur [−1, 0]',r:'3-b : ]−∞, 1] contient [−1, 0].'}],
   html:ENO24c,
   pari:{label:`La conclusion${NNB}?`,reveal:[{p:{c1:1},d:1400},{p:{p1:1},d:600}],opts:[
-    {t:`f(−1) ≠ 0 et f(0) ≠ 0 : la solution unique α est dans ]−1, 0[`,ok:true,fb:`Oui : f est continue et strictement croissante, f(−1) &lt; 0 &lt; f(0) : une solution unique, qui n’est ni −1 ni 0. Barème : 3-c, 0,75 point (barème imprimé du sujet).`},
-    {t:`f est continue et strictement croissante : f(x) = 0 a une solution unique α dans [−1, 0]`,indice:'La question demande ]−1, 0[. Que disent les lignes 2 et 3 de f(−1) et de f(0) ?',fb:'Ta conclusion vaut pour [−1, 0] ; la question demande ]−1, 0[. Ajoute : f(−1) ≠ 0 et f(0) ≠ 0, donc α n’est pas une borne.'},
-    {t:`la solution unique est α = ${fracTxt((-1+0)/2)} : c’est le milieu de ]−1, 0[`,indice:'Le théorème dit-il où se trouve α dans l’intervalle ?',fb:`Le théorème donne l’existence, pas la place : le milieu n’est pas la solution, f(${fracTxt((-1+0)/2)}) n’est pas nul.`}],
+    {t:`${f_}(−1) ≠ 0 et ${f_}(0) ≠ 0 : la solution unique α est dans ]−1, 0[`,ok:true,fb:`Oui : ${f_} est continue et strictement croissante, ${f_}(−1) &lt; 0 &lt; ${f_}(0) : une solution unique, qui n’est ni −1 ni 0. Barème : 3-c, 0,75 point (barème imprimé du sujet).`},
+    {t:`${f_} est continue et strictement croissante : ${f_}(x) = 0 a une solution unique α dans [−1, 0]`,indice:`La question demande ]−1, 0[. Que disent les lignes 2 et 3 de ${f_}(−1) et de ${f_}(0) ?`,fb:`Ta conclusion vaut pour [−1, 0] ; la question demande ]−1, 0[. Ajoute : ${f_}(−1) ≠ 0 et ${f_}(0) ≠ 0, donc α n’est pas une borne.`},
+    {t:`la solution unique est α = ${fracTxt((-1+0)/2)} : c’est le milieu de ]−1, 0[`,indice:'Le théorème dit-il où se trouve α dans l’intervalle ?',fb:`Le théorème donne l’existence, pas la place : le milieu n’est pas la solution, ${f_}(${fracTxt((-1+0)/2)}) n’est pas nul.`}],
     apres:{html:'Une solution unique dans ]−1, 0[ : la question 3-c est démontrée.'}}},
 
 /* ===== 9. SM : la dichotomie ===== */

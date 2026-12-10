@@ -51,6 +51,8 @@ export default {
       "unicité conclue du théorème": T("existence-lue-unicite"),
       "une valeur intérieure jugée nécessaire": T("valeur-interieure-exigee"),
       "stricte monotonie exigée pour l’existence": T("valeur-interieure-exigee"),
+      "valeur visée jugée hors de [f(a) ; f(b)]": T("valeur-hors-intervalle"),
+      "continuité jugée en défaut": "-",
     },
     "tvi-unicite": {
       "signe perdu en une borne": T("signe-perdu-borne"),

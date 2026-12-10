@@ -126,13 +126,15 @@ export const EXERCICES = [
         const kTxt = nb(k), faT = nb(fa), fbT = nb(fb), I = `[${a} ; ${b}]`;
         const q = `On donne $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$. Que permet de conclure le théorème des valeurs intermédiaires pour l’équation $f(x) = ${kTxt}$ dans $${I}$ ?`;
         const mono = { t: `on ne peut pas conclure avec le théorème : $f$ n’est pas strictement monotone sur $${I}$`, fb: "Tu as exigé la stricte monotonie pour l’existence. Elle sert à l’unicité ; le théorème n’en a pas besoin.", erreur: "stricte monotonie exigée pour l’existence" };
+        const horsSaut = { t: `on ne peut pas conclure avec le théorème : $${kTxt}$ n’est pas entre $f(${a})$ et $f(${b})$`, fb: `Tu as mal placé $${kTxt}$ : il est bien entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$. Ce qui manque est la continuité.`, erreur: "valeur visée jugée hors de [f(a) ; f(b)]" };
+        const horsCont = { t: `on ne peut pas conclure avec le théorème : $f$ n’est pas continue sur $${I}$`, fb: `Tu as cherché un défaut de continuité : $f$ est continue sur $${I}$. C’est $${kTxt}$ qui n’est pas entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "continuité jugée en défaut" };
         let opts, corr;
         if (saut) {
           opts = sansDoublon([
             { t: `on ne peut pas conclure avec le théorème : $f$ n’est pas définie en $${c}$, donc pas continue sur $${I}$`, ok: true },
             { t: `le théorème donne au moins une solution : $${kTxt}$ est entre $f(${a})$ et $f(${b})$`, fb: `Tu as oublié la continuité. $f$ n’est pas définie en $${c}$, qui est dans $${I}$ : le théorème ne s’applique pas, même avec des valeurs qui encadrent $${kTxt}$.`, erreur: "des signes contraires jugés suffisants, continuité oubliée" },
             { t: `le théorème donne au moins une solution : un quotient de polynômes est continu`, fb: `Tu as dit le quotient continu sans regarder où il est défini : le dénominateur s’annule en $${c}$, qui est dans $${I}$.`, erreur: "quotient jugé continu sans regarder son domaine" },
-            mono,
+            horsSaut,
           ]);
           corr = [{ t: `$f$ est définie sur $${dom}$ : elle ne l’est pas en $${c}$, et $${c} \\in ${I}$.` }, { t: "Le théorème demande une fonction continue sur tout l’intervalle : on ne peut pas conclure avec lui." }];
         } else if (mode === "entre") {
@@ -151,7 +153,7 @@ export const EXERCICES = [
             { t: `le théorème donne au moins une solution : $f$ est continue sur $${I}$`, fb: `Tu as oublié la valeur visée : $${kTxt}$ n’est pas entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$, le théorème ne la garantit pas.`, erreur: "k hors de [f(a) ; f(b)] accepté" },
             { t: `le théorème donne une seule solution : $f$ est continue sur $${I}$`, fb: "Tu as lu l’existence comme l’unicité, et oublié que la valeur visée doit être entre $f(a)$ et $f(b)$.", erreur: "unicité conclue du théorème" },
             ...(kEntreAB ? [{ t: `le théorème donne au moins une solution : $${kTxt}$ est entre $${a}$ et $${b}$`, fb: `Tu as comparé $${kTxt}$ aux abscisses $${a}$ et $${b}$. Une valeur de $f$ se compare à $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "images et antécédents confondus" }] : []),
-            mono,
+            horsCont,
           ]);
           corr = [{ t: `$${kTxt}$ n’est pas entre $${faT}$ et $${fbT}$ : le théorème ne garantit rien pour cette valeur.` }, { t: "Cela ne veut pas dire qu’il n’y a pas de solution : on ne peut pas conclure avec lui." }];
         }
