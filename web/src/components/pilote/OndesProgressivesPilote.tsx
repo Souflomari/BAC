@@ -22,7 +22,7 @@ export function OndesProgressivesPilote() {
       pourquoi={
         <>
           <li>
-            <b>Une énigme de ruban.</b> Un ruban est noué sur une corde. La main donne une secousse : tu paries où il sera
+            <b>Une énigme de ruban.</b> Un ruban est noué sur une corde. La main donne une secousse&#8239;: tu paries où il sera
             après le passage de la bosse, puis la leçon te dit ce qui voyage vraiment.
           </li>
           <li>

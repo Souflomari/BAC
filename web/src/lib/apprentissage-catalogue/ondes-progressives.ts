@@ -62,7 +62,7 @@ export const ONDES_PROGRESSIVES: CatalogueLecon = {
     "bac2-l": { capacites: C_RETARD, juste: 0, options: [{ t: "τ = (d − 2ℓ)/v", e: "aucune" }, { t: "τ = (2ℓ − d)/v", e: "ondes.retard-mauvais-sens" }, { t: "τ = d/v", e: "ondes.deux-trajets-un-seul" }] },
     "bac2-num": { capacites: C_RETARD, juste: 0, options: [{ t: "1,1 m", e: "aucune" }, { t: "1,8 m", e: "ondes.isolation-fausse" }, { t: "2,2 m", e: "ondes.isolation-fausse" }] },
     q1: { capacites: C_RETARD, juste: 0, options: [{ t: "les deux trajets : L = v·Δt/2 =", e: "aucune" }, { t: "le facteur 2 : L = 2·v·Δt = 1,2", e: "ondes.deux-trajets-un-seul" }, { t: "aucune : L = v·Δt pour un écho", e: "ondes.deux-trajets-un-seul" }] },
-    q2: { capacites: C_NATURE, juste: 0, options: [{ t: "aucune : perturbation et propaga", e: "aucune" }, { t: "les directions : elles sont perp", e: "ondes.confusion-transversale-longitudinale" }, { t: "l’exemple : le son dans l’air es", e: "ondes.son-nature" }] },
+    q2: { capacites: C_NATURE, juste: 0, options: [{ t: "aucune : les deux directions coï", e: "aucune" }, { t: "les directions : elles sont perp", e: "ondes.confusion-transversale-longitudinale" }, { t: "l’exemple : le son dans l’air es", e: "ondes.son-nature" }] },
     q3: { capacites: C_RELATION, juste: 0, options: [{ t: "le signe : yB(t) = yA(t − τ)", e: "aucune" }, { t: "la place de τ : yB(t) = yA(t) −", e: "ondes.retard-relation-fausse" }, { t: "aucune : B est en retard, on ajo", e: "ondes.retard-relation-fausse" }] },
   },
   gabarits: {

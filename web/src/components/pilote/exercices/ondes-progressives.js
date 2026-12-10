@@ -71,10 +71,10 @@ function svgPhotos({ i, j, xi, xj }) {
   let g = "";
   for (let k = 0; k <= 12; k++) { g += ln(X(k / 10), 24, X(k / 10), YR, 0.18, 1); g += ln(X(k / 10), YR, X(k / 10), YR + (k % 2 ? 6 : 10), 1, 1.2); if (k % 2 === 0) g += `<text x="${X(k / 10).toFixed(1)}" y="${YR + 28}" text-anchor="middle" font-size="17" fill="${GRIS}">${f1(k / 10)}</text>`; }
   const bosse = (y, xf) => `<polyline points="${X(0)},${y} ${X(xf - 0.12).toFixed(1)},${y} ${X(xf - 0.06).toFixed(1)},${y - 26} ${X(xf).toFixed(1)},${y} ${X(1.2)},${y}" fill="none" stroke="${ENCRE}" stroke-width="2.2"/>`;
-  return `<svg viewBox="0 0 450 240" width="100%" role="img" aria-label="Deux photos d’une corde, la règle graduée en mètres" style="max-width:450px;display:block;margin:8px 0">${g}
+  return `<svg viewBox="0 0 462 240" width="100%" role="img" aria-label="Deux photos d’une corde, la règle graduée en mètres" style="max-width:462px;display:block;margin:8px 0">${g}
     ${bosse(Y1, xi)}${bosse(Y2, xj)}
     <text x="30" y="${Y1 - 30}" font-size="17" fill="${ENCRE}">photo n° ${i}</text><text x="30" y="${Y2 - 30}" font-size="17" fill="${ENCRE}">photo n° ${j}</text>
-    <text x="${X(1.2) + 4}" y="${YR + 28}" font-size="17" fill="${GRIS}">m</text></svg>`;
+    <text x="${X(1.2) + 18}" y="${YR + 28}" font-size="17" fill="${GRIS}">m</text></svg>`;
 }
 /** le film d'un point M : une bosse de `deb` à `fin` (ms), 3 cm, axes gradués */
 function svgFilm({ deb, fin, tmax, pas }) {
@@ -83,9 +83,9 @@ function svgFilm({ deb, fin, tmax, pas }) {
   for (let t = 0; t <= tmax + 1e-9; t += pas) { g += ln(X(t), 20, X(t), Y0, 0.2, 1); g += ln(X(t), Y0, X(t), Y0 + 6, 1, 1.2); g += `<text x="${X(t).toFixed(1)}" y="${Y0 + 26}" text-anchor="middle" font-size="17" fill="${GRIS}">${f1(t)}</text>`; }
   g += ln(X0, Y0, X0 + W + 8, Y0, 1, 1.5) + ln(X0, Y0, X0, 14, 1, 1.5);
   const mid = (deb + fin) / 2;
-  return `<svg viewBox="0 0 460 190" width="100%" role="img" aria-label="Le film du point M : élongation en fonction du temps, en millisecondes" style="max-width:460px;display:block;margin:8px 0">${g}
+  return `<svg viewBox="0 0 460 200" width="100%" role="img" aria-label="Le film du point M : élongation en fonction du temps, en millisecondes" style="max-width:460px;display:block;margin:8px 0">${g}
     <polyline points="${X0},${Y0} ${X(deb).toFixed(1)},${Y0} ${X(mid).toFixed(1)},${Y0 - 70} ${X(fin).toFixed(1)},${Y0} ${X0 + W},${Y0}" fill="none" stroke="${SIGNAL}" stroke-width="2.6"/>
-    <text x="${X0 + W + 8}" y="${Y0 + 26}" text-anchor="end" font-size="17" fill="${ENCRE}">t (ms)</text><text x="${X0 + 8}" y="22" font-size="17" fill="${ENCRE}">y_M</text></svg>`;
+    <text x="${X0 + W + 8}" y="${Y0 + 48}" text-anchor="end" font-size="17" fill="${ENCRE}">t (ms)</text><text x="${X0 + 8}" y="22" font-size="17" fill="${ENCRE}">y_M</text></svg>`;
 }
 /** une droite Δt = f(d) par l'origine, deux nœuds marqués */
 function svgDroite({ dmax, ds, tmax, ts, p1, p2, pente }) {

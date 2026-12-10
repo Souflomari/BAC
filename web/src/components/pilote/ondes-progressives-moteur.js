@@ -72,10 +72,10 @@ return monterLecon(root, (ctx) => {
   ];
   const FIN = [
     ["Une onde mécanique progressive est la propagation", "de proche en proche d’une perturbation dans un", "milieu matériel, sans transport de matière,", "avec transport d’énergie."],
-    ["Transversale : la perturbation se fait", "perpendiculairement à la direction de propagation.", "Longitudinale : dans la même direction, comme le son."],
+    ["Transversale : la perturbation est perpendiculaire à la propagation ;", "longitudinale : dans la même direction, comme le son."],
     ["La célérité dépend du milieu, pas de la source.", "Ce n’est pas la vitesse d’un point du milieu."],
     ["*τ* = *d*/*v*", "le retard d’un point à la distance *d* de la source"],
-    ["*y*_{M}(*t*) = *y*_{S}(*t* − *τ*)", "le film de M est celui de S, décalé vers la droite", "la photo de la corde est le geste retourné"],
+    ["*y*_{M}(*t*) = *y*_{S}(*t* − *τ*)", "film de M : celui de S, décalé à droite ; photo : geste retourné"],
     ["Oscillogramme : on compare deux débuts de salve.", "Écho : la salve fait deux trajets, aller et retour."],
   ];
 
@@ -506,7 +506,7 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
         ...VF([
-          ["aucune : perturbation et propagation ont la même direction", true, "Oui : c’est la définition d’une onde longitudinale, et le son en est un exemple."],
+          ["aucune : les deux directions coïncident", true, "Oui : c’est la définition d’une onde longitudinale, et le son en est un exemple."],
           ["les directions : elles sont perpendiculaires", false, "Perpendiculaires, c’est la définition d’une onde transversale. La copie dit bien « la même direction ».", "Dans une onde longitudinale, que dit-on de la direction de la perturbation ?"],
           ["l’exemple : le son dans l’air est transversal", false, "Le son est une onde longitudinale : l’air se comprime et se dilate dans la direction de propagation.", "Dans quelle direction l’air se comprime-t-il ?"],
         ]),
