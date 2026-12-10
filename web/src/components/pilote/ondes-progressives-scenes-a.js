@@ -43,11 +43,11 @@ const { setFx, titre, lab, line, setL, setT, pathD, dbl } = O;
 const XS = 110, PXM = 190, YT = 290;                       // la main, pixels par mètre, la corde au repos
 const KY = PXM * EXAG;                                     // pixels par mètre d'élongation : l'exagération ×20
 const X = (m) => XS + m * PXM;
-const YR = YT + 44, YCOTE = YR + 62;                       // la règle, la cote du front
+const YR = YT + 56, YCOTE = YR + 62;                       // la règle, la cote du front
 const YP = 540, KP = KY / 2, YPC = 575;                    // la bande d'une photo plus ancienne, sa cote
 const XF0 = 120, PXS = 550, YF = 540, KF = 3000;           // le film : t en s, y en m
 const TF = (t) => XF0 + t * PXS;
-const XC0 = 690, PXC = 433, YCN = 215, KC = 2300;          // le film en coin
+const XC0 = 650, PXC = 410, YCN = 215, KC = 2300;          // le film en coin
 const TC = (t) => XC0 + t * PXC;
 
 const mkArrow = (parent, cls = "k-ink", w = 4.5) => {
@@ -111,7 +111,7 @@ scene("corde", {
     this.flHt = lab(this.fl, 0, 0, "", "op-l s-a", "start", 26);
     /* la lecture */
     this.lect = lab(C, 900, 150, "", "op-l s-ink", "end", 26);
-    this.note = lab(C, 40, 642, `échelle verticale dilatée ${EXAG} fois · temps ralenti ${RALENTI} fois`, "op-s s-c", "start", 22);
+    this.note = lab(C, 40, 646, `échelle verticale dilatée ${EXAG} fois · temps ralenti ${RALENTI} fois`, "op-s s-c", "start", 22);
     this.rel = lab(C, 900, 425, "*y*_{M}(*t*) = *y*_{S}(*t* − *τ*)", "op-g s-a", "end", 30);
     /* le film d'un point, en grand */
     const F = (this.F = E("g", {}, C));
@@ -141,7 +141,7 @@ scene("corde", {
       line(K, TC(t), YCN, TC(t), YCN + 7, "k-dim", 2.5);
       if (k % 2 === 0) lab(K, TC(t), YCN + 30, k === 0 ? "0" : fr(t, 1), "t-sous s-c", "middle", 22);
     }
-    lab(K, TC(0.6) + 12, YCN + 30, "*t* (s)", "op-s s-c", "start", 22);
+    lab(K, TC(0.6) + 30, YCN + 30, "*t* (s)", "op-s s-c", "start", 22);
     this.kYs = E("path", { class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round" }, K);
     this.kYm = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linejoin": "round" }, K);
     this.kPt = E("circle", { r: 9, class: "s-a" }, K);
@@ -211,7 +211,7 @@ scene("corde", {
     E("path", { d: `M${this.lX2 - 14} 500 L${this.lX2 + 26} 500 L${this.lX2 + 14} 470 L${this.lX2 - 2} 470 Z`, class: "s-ink" }, L);
     lab(L, this.lX2, 592, "cornet plongé dans l’eau", "op-s s-c", "middle", 22);
     this.lEau = line(L, 0, 0, 0, 0, "k-a", 6);
-    this.lEauT = lab(L, 0, 0, "son dans l’eau", "op-l s-a", "middle", 26);
+    this.lEauT = lab(L, 0, 0, "son dans l’eau", "op-l s-a", "end", 26);
     this.lAir = line(L, 0, 0, 0, 0, "k-ink", 4, { "stroke-dasharray": "12 9" });
     this.lAirT = lab(L, 0, 0, "son dans l’air (pour comparer)", "op-l s-ink", "start", 26);
 
@@ -271,7 +271,7 @@ scene("corde", {
       setT(r.l, x, y - 24); setFx(r.l, d.l || "");
       const st = p.t >= debut(d.x, p.t0) - 1e-9;
       show(r.ch, p.chrono && st ? 1 : 0); setT(r.ch, x, YT + 32); setFx(r.ch, `${d.l} : ${fr(debut(d.x, p.t0), 2)} s`);
-      if (d.c) { setL(r.cote, XS, YT + 40, x, YT + 40); setT(r.ct, (XS + x) / 2, YT + 76); setFx(r.ct, d.c); show(r.cote, 1); show(r.ct, 1); } else { show(r.cote, 0); show(r.ct, 0); }
+      if (d.c && !p.regle) { setL(r.cote, XS, YT + 40, x, YT + 40); setT(r.ct, (XS + x) / 2, YT + 76); setFx(r.ct, d.c); show(r.cote, 1); show(r.ct, 1); } else { show(r.cote, 0); show(r.ct, 0); }
     });
     /* le front et sa cote */
     const f = Math.min(LONG, front(p.fant ? p.ft : p.t, p.t0));
@@ -296,9 +296,9 @@ scene("corde", {
     /* les deux flèches de vitesse */
     if (p.fl) {
       const d = p.rub[0], x = X(d ? d.x : 1.2), y = yAt(d ? d.x : 1.2);
-      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x + 16, y - 52); setFx(this.flVt, `ruban : ${fr(H / 0.1, 2)} m·s^{−1}`);
-      const xh = X(front(p.t, p.t0) - 0.8);
-      setL(this.flH, xh, 130, xh + 120, 130); setT(this.flHt, xh + 134, 138); setFx(this.flHt, `bosse : ${fr(V, 1)} m·s^{−1}`);
+      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x - 18, y - 50); this.flVt.setAttribute("text-anchor", "end"); setFx(this.flVt, `ruban : ${fr(H / 0.1, 2)} m·s^{−1}`);
+      const xh = X(front(p.t, p.t0)) + 26;
+      setL(this.flH, xh, YT - 36, xh + 120, YT - 36); setT(this.flHt, xh, YT - 54); setFx(this.flHt, `bosse : ${fr(V, 1)} m·s^{−1}`);
     }
     show(this.fl, p.fl ? 1 : 0);
     setFx(this.lect, p.lect || ""); show(this.lect, p.lect ? 1 : 0);
@@ -310,19 +310,19 @@ scene("corde", {
     if (grand) {
       const a = []; for (let k = 0; k <= 280; k++) { const t = k * 0.005; a.push([TF(t), YF - ysf(t) * KF]); }
       this.fYs.setAttribute("d", pathD(a));
-      const top = p.t0 + 0.1; setT(this.fYsL, TF(top) - 6, YF - H * KF - 18);
+      const top = p.t0 + 0.1; setT(this.fYsL, TF(top) + 46, YF - H * KF + 2);
       show(this.fYsL, 1);
       const xm = p.film || 0;
       if (p.ym && xm) {
         const b = []; for (let k = 0; k <= 280; k++) { const t = k * 0.005; if (t > p.t + 1e-9) break; b.push([TF(t), YF - yCorde(xm, t, p.geste, p.t0) * KF]); }
         this.fYm.setAttribute("d", b.length > 1 ? pathD(b) : "");
-        const tm = debut(xm, p.t0) + 0.1; setT(this.fYmL, TF(tm) + 6, YF - H * KF - 18);
+        const tm = debut(xm, p.t0) + 0.1; setT(this.fYmL, TF(tm) + 46, YF - H * KF + 2);
         show(this.fYmL, p.t > tm - 1e-9 ? 1 : 0);
       }
       show(this.fYm, p.ym && xm ? 1 : 0);
       if (!(p.ym && xm)) show(this.fYmL, 0);
       /* la double flèche de τ, du début de y_S au début de y_M */
-      const a0 = p.t0, a1 = debut(xm || FILM.x, p.t0), yy = YF + 68;
+      const a0 = p.t0, a1 = debut(xm || FILM.x, p.t0), yy = YF + 60;
       setL(this.decG1, TF(a0), YF, TF(a0), yy); setL(this.decG2, TF(a1), YF, TF(a1), yy);
       this.decD.set(TF(a0), TF(a1), yy, `τ = ${fr(a1 - a0, 2)} s`);
       show(this.dec, p.dec > 0.5 ? 1 : 0);
@@ -380,7 +380,7 @@ scene("corde", {
   renderLac(p) {
     show(this.lFl, p.eclair);
     const d = this.lX2 - this.lX1, xw = this.lX1 + p.onde * d, xa = this.lX1 + p.onde * d * (V_AIR / V_EAU);
-    setL(this.lEau, xw, this.lWY + 30, xw, 530); setT(this.lEauT, clamp(xw, 130, 870), 562);
+    setL(this.lEau, xw, this.lWY + 30, xw, 530); setT(this.lEauT, clamp(xw - 12, 260, 860), 432);
     setL(this.lAir, xa, 200, xa, this.lWY - 14); setT(this.lAirT, xa + 14, 232);
     show(this.lEau, p.onde > 0 ? 1 : 0); show(this.lEauT, p.onde > 0 ? 1 : 0); show(this.lAir, p.onde > 0 ? 1 : 0); show(this.lAirT, p.onde > 0 ? 1 : 0);
   },

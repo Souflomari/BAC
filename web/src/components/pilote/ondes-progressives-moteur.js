@@ -72,7 +72,7 @@ return monterLecon(root, (ctx) => {
   ];
   const FIN = [
     ["Une onde mécanique progressive est la propagation", "de proche en proche d’une perturbation dans un", "milieu matériel, sans transport de matière,", "avec transport d’énergie."],
-    ["Transversale : la perturbation se fait perpendiculairement à la direction de propagation.", "Longitudinale : dans la même direction, comme le son."],
+    ["Transversale : la perturbation se fait", "perpendiculairement à la direction de propagation.", "Longitudinale : dans la même direction, comme le son."],
     ["La célérité dépend du milieu, pas de la source.", "Ce n’est pas la vitesse d’un point du milieu."],
     ["*τ* = *d*/*v*", "le retard d’un point à la distance *d* de la source"],
     ["*y*_{M}(*t*) = *y*_{S}(*t* − *τ*)", "le film de M est celui de S, décalé vers la droite", "la photo de la corde est le geste retourné"],
@@ -136,7 +136,7 @@ return monterLecon(root, (ctx) => {
           ["vers la gauche", false, `Tu as lu *t* − ${svA} comme une avance. *g*(*t*) prend la valeur que *f* avait ${svA} plus tôt : le graphe part plus tard.`, `Que vaut *g*(${svB}) ? À quelle valeur de *f* cela correspond-il ?`],
           ["vers le bas", false, `Tu as lu *f*(*t* − ${svA}) comme *f*(*t*) − ${svA}. Le ${svA} est dans la parenthèse : il décale l’axe des *t*, pas les valeurs.`, `Où est le ${svA} : dans la parenthèse ou après ?`],
         ]),
-        reveal: [{ tr: 1, d: 1300 }],
+        reveal: [{ p: { tr: 1 }, d: 1300 }],
         apres: {
           get html() {
             return `<p><b>Le graphe de *g* est celui de *f*, décalé de ${svA} vers la droite.</b></p>`
@@ -150,7 +150,7 @@ return monterLecon(root, (ctx) => {
       text: ["La main donne une seule secousse : elle monte, puis redescend.", "La bosse part le long de la corde."],
       pari: {
         label: "Après le passage de la bosse, le ruban…",
-        reveal: [{ trace: 1, t: 1.0, d: 5000 }],
+        reveal: [{ p: { trace: 1, t: 1.0 }, d: 5000 }],
         ...BET([
           ["est revenu à sa place de départ", "Oui : le ruban monte puis redescend sur place. Sa trace est verticale.", 1],
           ["est parti vers le bout de la corde", "Tu penses que la bosse emporte la corde devant elle. Regarde la trace du ruban : elle est verticale."],
@@ -164,7 +164,7 @@ return monterLecon(root, (ctx) => {
       text: ["La bosse est une [[perturbation|perturbation]] : une déformation passagère de la corde.", "Au bout de la corde, une perle se soulève quand la bosse arrive."],
       pari: {
         label: "De la main au bout, il a voyagé…",
-        reveal: [{ t: 1.3, d: 5200 }],
+        reveal: [{ p: { t: 1.3 }, d: 5200 }],
         ...VF([
           ["une perturbation, et de l’énergie", true, "Oui : la perturbation arrive au bout et soulève la perle, ce qui demande de l’énergie."],
           ["de la matière, et de l’énergie", false, "Tu penses que la corde se déplace jusqu’au bout. Le ruban est resté à sa place : la matière ne voyage pas.", "Qu’est devenu le ruban de l’énigme après le passage de la bosse ?"],
@@ -176,7 +176,7 @@ return monterLecon(root, (ctx) => {
       text: ["On pompe l’air de la cloche.", "Le marteau du réveil frappe toujours."],
       pari: {
         label: "Pendant le pompage, on l’entend…",
-        reveal: [{ air: 0, marteau: 1, d: 3600 }],
+        reveal: [{ p: { air: 0, marteau: 1 }, d: 3600 }],
         ...BET([
           ["aussi fort", "Tu penses que le son ne dépend pas de l’air qui entoure le réveil. Regarde les arcs : ils s’amincissent quand l’air part."],
           ["de plus en plus fort", "Tu penses que l’air freine le son et que, sans lui, il file librement. C’est l’inverse : sans air, plus rien ne le porte."],
@@ -190,7 +190,7 @@ return monterLecon(root, (ctx) => {
       text: ["On pousse brièvement l’extrémité vers l’avant.", "Une spire est peinte en couleur."],
       pari: {
         label: "La spire peinte va bouger…",
-        reveal: [{ pousse: 0.62, d: 3400 }, { dir: 1, d: 600 }],
+        reveal: [{ p: { pousse: 0.62 }, d: 3400 }, { p: { dir: 1 }, d: 600 }],
         ...BET([
           ["de haut en bas", "Tu transposes la corde au ressort. Ici, la poussée est le long du ressort : la spire va et vient dans cette direction."],
           ["d’avant en arrière", "Oui : la spire avance avec la compression, puis recule. Elle ne quitte pas sa place.", 1],
@@ -203,7 +203,7 @@ return monterLecon(root, (ctx) => {
       text: ["Un haut-parleur émet une impulsion.", "Les couches d’air se serrent, puis s’écartent."],
       pari: {
         label: "Le son est une onde mécanique…",
-        reveal: [{ dir: 1, d: 600 }],
+        reveal: [{ p: { dir: 1 }, d: 600 }],
         ...VF([
           ["longitudinale", true, "Oui : l’air se comprime et se dilate dans la direction où le son avance."],
           ["transversale", false, "Tu penses à la courbe de l’oscilloscope : elle montre l’élongation au fil du temps, pas la direction du mouvement de l’air.", "Dans quelle direction l’air se comprime-t-il, par rapport à celle où le son avance ?"],
@@ -217,7 +217,7 @@ return monterLecon(root, (ctx) => {
       text: [`La main a secoué à *t* = 0.`, `Voici la corde à *t* = ${o1} s : la main vient de finir son geste.`, "Le [[front|front]] est le point le plus avancé atteint par la perturbation.", `On photographiera de nouveau la corde à *t* = ${o2} s.`],
       pari: {
         label: `À *t* = ${o2} s, le front sera…`,
-        reveal: [{ t: OU.t2, d: 1000 }, { photo: [OU.t1], d: 1 }],
+        reveal: [{ p: { t: OU.t2 }, d: 1000 }, { p: { photo: [OU.t1] }, d: 1 }],
         ...BET([
           [`à ${f1S} m`, `Tu penses que la bosse s’arrête quand la main s’arrête. La main a fini à ${o1} s, mais la perturbation continue : chaque point la passe au suivant.`],
           [`à ${flS} m`, `Tu penses que la bosse ralentit en s’éloignant. Regarde la seconde photo : en ${dtS} s de plus, elle a encore fait ${fr(OU.f1, 2)} m.`],
@@ -229,7 +229,7 @@ return monterLecon(root, (ctx) => {
       text: ["La [[celerite|célérité]] *v* est la distance parcourue par la perturbation, divisée par la durée du parcours."],
       pari: {
         label: ix("*v* = ?"),
-        reveal: [{ dcote: 1, d: 600 }, { vlab: 1, d: 400 }],
+        reveal: [{ p: { dcote: 1 }, d: 600 }, { p: { vlab: 1 }, d: 400 }],
         ...VF([
           [`${vLue} ${um}`, true, `Oui : *v* = ${fr(OU.f2 - OU.f1, 2)} m / ${dtS} s.`],
           [`${vF1} ${um}`, false, `Tu as divisé ${f2S} m, la distance depuis *t* = 0, par ${dtS} s, la durée entre les photos.`, `${f2S} m, c’est depuis *t* = 0 ; ${dtS} s, c’est entre les photos. Prends les mêmes bornes.`],
@@ -241,7 +241,7 @@ return monterLecon(root, (ctx) => {
       text: [`Même corde. La main fait le même geste, deux fois plus haut.`, `En pointillés, la petite bosse à *t* = ${o1} s.`],
       pari: {
         label: `À *t* = ${o1} s, le front de la grande bosse sera…`,
-        reveal: [{ t: OU.t1, d: 1000 }],
+        reveal: [{ p: { t: OU.t1 }, d: 1000 }],
         ...BET([
           [`à ${f1S} m`, "Oui : le front est au même endroit. Seule la hauteur de la bosse a changé.", 1],
           [`plus loin que ${f1S} m`, "Tu penses qu’un geste plus fort va plus vite. La corde fixe la vitesse, pas la main."],
@@ -253,7 +253,7 @@ return monterLecon(root, (ctx) => {
       text: [`Le ruban monte de ${hS} cm en ${tmS} s.`],
       pari: {
         label: "Sa vitesse en montant :",
-        reveal: [{ fl: 1, d: 700 }],
+        reveal: [{ p: { fl: 1 }, d: 700 }],
         ...VF([
           [`${vrS} ${um}`, true, `Oui : ${fr(H, 3)} m / ${tmS} s.`],
           [`${vS} ${um}`, false, `${vS} ${um} est la vitesse de la bosse le long de la corde. Le ruban, lui, ne fait que ${hS} cm en ${tmS} s.`, `La bosse et le ruban vont-ils à la même vitesse ? Que fait le ruban en ${tmS} s ?`],
@@ -265,7 +265,7 @@ return monterLecon(root, (ctx) => {
       text: ["Sur le lac Léman, Colladon et Sturm frappent une cloche sous l’eau et allument de la poudre au même instant.", "Sur une barque éloignée, on mesure l’écart entre l’éclair et le son reçu dans l’eau.", "Dans l’eau, les molécules sont serrées les unes contre les autres."],
       pari: {
         label: "Comparé à l’air, dans l’eau du lac, le son va…",
-        reveal: [{ eclair: 1, d: 400 }, { onde: 1, eclair: 0, d: 3600 }],
+        reveal: [{ p: { eclair: 1 }, d: 400 }, { p: { onde: 1, eclair: 0 }, d: 3600 }],
         ...BET([
           ["moins vite", "Tu penses qu’un milieu plus dense freine l’onde. Les molécules serrées se passent la perturbation plus vite."],
           ["plus vite", "Oui : l’eau transmet la perturbation plus vite que l’air.", 1],
@@ -279,7 +279,7 @@ return monterLecon(root, (ctx) => {
       text: ["La main secoue à *t* = 0."],
       pari: {
         label: `A démarre à ${taS} s ; B démarre à…`,
-        reveal: [{ chrono: 1, t: 0.6, d: 3600 }],
+        reveal: [{ p: { chrono: 1, t: 0.6 }, d: 3600 }],
         ...BET([
           [`${tbS} s`, `Oui : B est trois fois plus loin que A, il démarre trois fois plus tard.`, 1],
           [`${tfS} s`, `Tu as compté le retard de B depuis A. Le retard se compte depuis la source : B est à ${bS} m de la main.`],
@@ -295,7 +295,7 @@ return monterLecon(root, (ctx) => {
       ],
       pari: {
         label: ix("*τ* pour C = ?"),
-        reveal: [{ regle: 1, d: 1 }, { chrono: 1, t: 0.7, d: 3500 }],
+        reveal: [{ p: { regle: 1 }, d: 1 }, { p: { chrono: 1, t: 0.7 }, d: 3500 }],
         ...VF([
           [`${cT} s`, true, `Oui : *τ* = ${cM} m / ${vS} ${um}.`],
           [`${cFi} s`, false, "Tu as divisé la célérité par la distance. Isole *τ* : *τ* = *d*/*v*, la distance au numérateur.", "Dans *τ* = *d*/*v*, qui est au numérateur ?"],
@@ -308,7 +308,7 @@ return monterLecon(root, (ctx) => {
       text: ["En bas, le film de la main : son [[elongation|élongation]], sa hauteur au-dessus du repos, au fil du temps.", `Cette fois, la main secoue à *t* = ${t0S} s.`, "On va filmer M de la même façon."],
       pari: {
         label: "Sur ces axes, la courbe de M sera…",
-        reveal: [{ ym: 1, t: 1.0, d: 5000 }, { dec: 1, d: 700 }],
+        reveal: [{ p: { ym: 1, t: 1.0 }, d: 5000 }, { p: { dec: 1 }, d: 700 }],
         ...BET([
           [`la même bosse, décalée de ${tauS} s vers la gauche`, `Tu as mis M en avance sur la main : ta courbe fait bouger M dès ${gDebS} s, alors que la main ne secoue qu’à ${t0S} s. M ne peut pas bouger avant elle.`],
           [`la même bosse décalée de ${tauS} s, puis répétée sans fin`, "Tu penses qu’une fois atteint, M continue d’osciller. La main n’a donné qu’une secousse : M n’en refait qu’une."],
@@ -320,7 +320,7 @@ return monterLecon(root, (ctx) => {
       text: ["À l’instant *t*, M fait ce que S faisait à un autre instant."],
       pari: {
         label: ix("*y*_{M}(*t*) = ?"),
-        reveal: [{ rel: 1, d: 600 }],
+        reveal: [{ p: { rel: 1 }, d: 600 }],
         ...VF([
           ["*y*_{S}(*t* − *τ*)", true, `Oui : à *t* = ${sommS} s, M est en haut ; la main y était à ${avS} s, soit ${sommS} − ${tauS} s.`],
           ["*y*_{S}(*t* + *τ*)", false, "Tu as pris M en avance sur la main. Le film de M est décalé vers la droite : il refait ce que la main faisait plus tôt.", `À *t* = ${sommS} s, M est en haut : que faisait la main à *t* − *τ* ?`],
@@ -335,7 +335,7 @@ return monterLecon(root, (ctx) => {
       text: ["Mi-parcours : une pause, puis un rappel."],
       verifie: {
         label: "Ce ruban commence à bouger à…",
-        reveal: [{ chrono: 1, t: 1.0, d: 5000 }],
+        reveal: [{ p: { chrono: 1, t: 1.0 }, d: 5000 }],
         ...VF([
           [`${rtS} s`, true, `Oui : *τ* = ${rdS} / ${vS} = ${rtS} s, quelle que soit la hauteur du geste.`],
           [`${rfV} s`, false, `Tu penses qu’un geste plus ample envoie l’onde plus vite. La célérité ne dépend pas de la source.`, "La célérité dépend-elle de la hauteur du geste ?"],
@@ -348,7 +348,7 @@ return monterLecon(root, (ctx) => {
       text: ["La main fait ce geste à partir de *t* = 0.", `On photographie la corde entière à *t* = ${phT} s.`, "Sur une photo, l’axe horizontal est une distance."],
       pari: {
         label: "La corde sera…",
-        reveal: [{ t: PHOTO.t, d: 1250 }, { front: 1, pente: 1, d: 600 }],
+        reveal: [{ p: { t: PHOTO.t }, d: 1250 }, { p: { front: 1, pente: 1 }, d: 600 }],
         ...BET([
           ["haute près de S, puis descendante jusqu’au front", "Oui : près de S, la main est déjà en haut ; vers le front, on lit des instants de plus en plus anciens du geste.", 1],
           ["montante près de S, puis haute jusqu’au front", "Tu as recopié le graphe du geste sur la corde. Sur la photo, l’axe est une distance : le début du geste est au front, à droite."],
@@ -360,7 +360,7 @@ return monterLecon(root, (ctx) => {
       text: ["La main a fait sa secousse à partir de *t* = 0.", `Voici la corde photographiée à *t* = ${seT} s.`],
       pari: {
         label: "À cet instant, M…",
-        reveal: [{ ym: 1, pt: 1, d: 700 }],
+        reveal: [{ p: { ym: 1, pt: 1 }, d: 700 }],
         ...VF([
           ["monte", true, `Oui : *τ* = ${seX}/${vS} = ${seTau} s, donc *y*_{M}(${seT}) = *y*_{S}(${seU}). À ${seU} s, la main montait.`],
           ["descend", false, `Tu as lu la pente de la photo comme un mouvement. L’axe de la photo est une distance : M refait le geste de la main avec ${seTau} s de retard.`, `*τ* = ${seTau} s pour M. Que faisait la main à ${seT} − ${seTau} s ?`],
@@ -374,7 +374,7 @@ return monterLecon(root, (ctx) => {
       text: ["On veut la célérité du son dans l’air par *v* = *d*/*τ*.", "*d* est la distance entre les deux micros ; *τ*, le décalage entre les deux [[salve|salves]] reçues.", "Une salve est un son très bref. M_{1} est relié à la voie A, M_{2} à la voie B."],
       pari: {
         label: "Pour que *v* = *d*/*τ* soit juste, on place les micros…",
-        reveal: [{ place: 1, d: 1400 }],
+        reveal: [{ p: { place: 1 }, d: 1400 }],
         ...VF([
           ["alignés avec l’émetteur, du même côté", true, "Oui : le son passe par M_{1} avant M_{2}, et le trajet en plus est *d*."],
           ["alignés avec l’émetteur, un de chaque côté", false, "Tu as placé l’émetteur entre les micros. Chaque micro a alors son propre trajet : *d*/*τ* ne donne pas *v*.", "Entre M_{1} et M_{2}, le son parcourt-il la distance *d* ?"],
@@ -386,7 +386,7 @@ return monterLecon(root, (ctx) => {
       text: ["Voici l’écran de l’oscilloscope : la salve (A) vient de M_{1}, la salve (B) de M_{2}."],
       pari: {
         label: ix("*τ* = ?"),
-        reveal: [{ rep: 1, cote: 1, d: 700 }],
+        reveal: [{ p: { rep: 1, cote: 1 }, d: 700 }],
         ...VF([
           [`${bTau} ms`, true, `Oui : ${bN} divisions de ${bDiv} ms séparent les deux débuts.`],
           [`${bF} ms`, false, "Tu as pris le début de A et la fin de B : la salve B finit une division après son début. Compare deux débuts.", "Où commence la salve B, et où finit-elle ?"],
@@ -398,7 +398,7 @@ return monterLecon(root, (ctx) => {
       text: ["La sonde émet une salve vers le fond.", `Elle reçoit l’écho ${sDt} ms plus tard.`],
       pari: {
         label: `Pendant ces ${sDt} ms, la salve parcourt…`,
-        reveal: [{ ts: 1, d: 3500 }, { aller: 1, retour: 1, d: 600 }],
+        reveal: [{ p: { ts: 1 }, d: 3500 }, { p: { aller: 1, retour: 1 }, d: 600 }],
         ...BET([
           ["une fois la profondeur", "Tu comptes un seul trajet. La salve descend jusqu’au fond, puis remonte : l’écho a fait l’aller et le retour."],
           ["deux fois la profondeur", "Oui : elle descend jusqu’au fond, puis remonte.", 1],
@@ -452,7 +452,7 @@ return monterLecon(root, (ctx) => {
       ),
       pari: {
         label: ix("*τ* = ?"),
-        reveal: [{ rep: 1, d: 700 }],
+        reveal: [{ p: { rep: 1 }, d: 700 }],
         ...VF([
           [`${s24tau} ms`, true, `Oui : ${s24n} divisions de ${bDiv} ms séparent les deux débuts.`],
           [`${s24F} ms`, false, "Tu as pris le début de A et la fin de B. Compare deux débuts.", "Où commence la salve B, et où finit-elle ?"],
@@ -493,35 +493,35 @@ return monterLecon(root, (ctx) => {
     { cle: "q1", beat: 11, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "l’écho : deux trajets",
       text: ["Lis la copie, puis réponds."],
       verifie: {
-        label: "Cette copie a-t-elle une erreur ?",
+        label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
         ...VF([
-          [`oui, deux trajets : *L* = *v*·Δ*t*/2 = ${cq1J} m`, true, `Oui : l’onde fait l’aller et le retour, donc *L* = *v*·Δ*t*/2 = ${cq1J} m.`],
-          [`oui, facteur 2 : *L* = 2·*v*·Δ*t* = ${cq1D} m`, false, "Tu as multiplié par 2 au lieu de diviser. La distance parcourue est le double de la profondeur.", "La distance parcourue est-elle le double ou la moitié de la profondeur ?"],
+          [`les deux trajets : *L* = *v*·Δ*t*/2 = ${cq1J} m`, true, `Oui : l’onde fait l’aller et le retour, donc *L* = *v*·Δ*t*/2 = ${cq1J} m.`],
+          [`le facteur 2 : *L* = 2·*v*·Δ*t* = ${cq1D} m`, false, "Tu as multiplié par 2 au lieu de diviser. La distance parcourue est le double de la profondeur.", "La distance parcourue est-elle le double ou la moitié de la profondeur ?"],
           ["aucune : *L* = *v*·Δ*t* pour un écho", false, "Pour un écho, *v*·Δ*t* est la distance de l’aller et du retour, pas la profondeur.", "Combien de trajets la salve fait-elle entre l’émission et l’écho ?"],
         ]),
-        reveal: [{ rv: 1, d: 900 }],
+        reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
     { cle: "q2", beat: 11, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "la définition d’une onde longitudinale",
       text: ["Lis la copie, puis réponds."],
       verifie: {
-        label: "Cette copie a-t-elle une erreur ?",
+        label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
         ...VF([
           ["aucune : perturbation et propagation ont la même direction", true, "Oui : c’est la définition d’une onde longitudinale, et le son en est un exemple."],
-          ["oui, les directions : elles sont perpendiculaires", false, "Perpendiculaires, c’est la définition d’une onde transversale. La copie dit bien « la même direction ».", "Dans une onde longitudinale, que dit-on de la direction de la perturbation ?"],
-          ["oui, l’exemple : le son dans l’air est transversal", false, "Le son est une onde longitudinale : l’air se comprime et se dilate dans la direction de propagation.", "Dans quelle direction l’air se comprime-t-il ?"],
+          ["les directions : elles sont perpendiculaires", false, "Perpendiculaires, c’est la définition d’une onde transversale. La copie dit bien « la même direction ».", "Dans une onde longitudinale, que dit-on de la direction de la perturbation ?"],
+          ["l’exemple : le son dans l’air est transversal", false, "Le son est une onde longitudinale : l’air se comprime et se dilate dans la direction de propagation.", "Dans quelle direction l’air se comprime-t-il ?"],
         ]),
-        reveal: [{ rv: 1, d: 900 }],
+        reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
     { cle: "q3", beat: 11, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "y_B(t) = y_A(t − τ)",
       text: ["Lis la copie, puis réponds."],
       verifie: {
-        label: "Cette copie a-t-elle une erreur ?",
+        label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
         ...VF([
-          ["oui, le signe : *y*_{B}(*t*) = *y*_{A}(*t* − *τ*)", true, "Oui : B refait le geste de A plus tard, donc *y*_{B}(*t*) = *y*_{A}(*t* − *τ*)."],
-          ["oui, la place de *τ* : *y*_{B}(*t*) = *y*_{A}(*t*) − *τ*", false, "Tu as retranché *τ* à l’élongation. *τ* est une durée : il se place dans la parenthèse, avec *t*.", "*τ* est-il une durée ou une hauteur ?"],
+          ["le signe : *y*_{B}(*t*) = *y*_{A}(*t* − *τ*)", true, "Oui : B refait le geste de A plus tard, donc *y*_{B}(*t*) = *y*_{A}(*t* − *τ*)."],
+          ["la place de *τ* : *y*_{B}(*t*) = *y*_{A}(*t*) − *τ*", false, "Tu as retranché *τ* à l’élongation. *τ* est une durée : il se place dans la parenthèse, avec *t*.", "*τ* est-il une durée ou une hauteur ?"],
           ["aucune : B est en retard, on ajoute *τ*", false, "Tu as lu « retard » comme « on ajoute ». B refait ce que A faisait plus tôt : on retranche *τ* à l’instant.", "À *t*, que faisait A, un temps *τ* plus tôt ?"],
         ]),
-        reveal: [{ rv: 1, d: 900 }],
+        reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
     { cle: "fin", beat: 11, scene: "end", seq: [{ p: { n: 6 }, d: 3600, w: 300 }],
       text: ["Fin de la séance."], html: () => profileHTML() },

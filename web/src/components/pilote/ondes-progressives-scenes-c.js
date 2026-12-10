@@ -31,11 +31,11 @@ scene("end", {
   p: { n: 0 },
   build(g) {
     titre(g, "Ce que tu as compris", "");
-    let y = 140;
-    this.items = FIN.map((lignes) => {
+    let y = 122;
+    this.items = FIN.map((lignes, i) => {
       const gg = E("g", {}, g);
-      lignes.forEach((l, k) => { lab(gg, 70, y + k * 29, l, k === 0 || lignes.length > 3 ? "op-l s-ink" : "op-s s-c", "start", k === 0 || lignes.length > 3 ? 26 : 22); });
-      y += lignes.length * 29 + 14;
+      lignes.forEach((l, k) => { const gros = k === 0 || i < 2; lab(gg, 70, y + k * 27, l, gros ? "op-l s-ink" : "op-s s-c", "start", gros ? 26 : 22); });
+      y += lignes.length * 27 + 10;
       return gg;
     });
   },

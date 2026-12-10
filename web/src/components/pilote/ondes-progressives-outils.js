@@ -179,7 +179,7 @@ export function outilsOnde(ctx) {
   /** une double flèche horizontale, étiquette au-dessus (ou à droite si `cote` vaut « d ») */
   function dbl(parent, txt, cls = "k-ink", pos = "haut") {
     const g = E("g", {}, parent);
-    const l = line(g, cls, 3.5, { "marker-start": "url(#oparw)", "marker-end": "url(#oparw)" });
+    const l = line(g, 0, 0, 0, 0, cls, 3.5, { "marker-start": "url(#oparw)", "marker-end": "url(#oparw)" });
     if (cls === "k-a") { l.setAttribute("marker-start", "url(#oparwA)"); l.setAttribute("marker-end", "url(#oparwA)"); }
     const t = lab(g, 0, 0, txt, "op-l " + (cls === "k-a" ? "s-a" : "s-ink"), pos === "droite" ? "start" : "middle", 26);
     return { g, l, t, set(x1, x2, y, tx) { setL(l, x1, y, x2, y); if (pos === "droite") setT(t, x2 + 14, y + 8); else setT(t, (x1 + x2) / 2, y - 14); if (tx != null) setFx(t, tx); } };

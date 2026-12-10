@@ -79,6 +79,7 @@ scene("courbe", {
       return { g: gg, l: lab(O2, 0, 0, `*M*_{${i + 1}}`, "op-g s-ink", "middle", 30), v: lab(O2, 0, 0, i ? "voie B" : "voie A", "op-s s-c", "middle", 22) };
     });
     this.oD = dbl(O2, "", "k-ink");
+    this.oDg1 = line(O2, 0, 0, 0, 0, "k-dim", 2.5, { "stroke-dasharray": "3 8" }); this.oDg2 = line(O2, 0, 0, 0, 0, "k-dim", 2.5, { "stroke-dasharray": "3 8" });
 
     /* ----- la figure 2 de 2022 N ----- */
     const B1 = (this.gB1 = E("g", {}, g));
@@ -99,7 +100,7 @@ scene("courbe", {
     line(F1, 200, 190, 800, 190, "k-ink", 5);
     this.b2X = { m1: 200, e: 380, m2: 800 };
     E("circle", { cx: 200, cy: 190, r: 15, class: "s-bg k-ink", "stroke-width": 5 }, F1); lab(F1, 200, 166, "*M*_{1}", "op-g s-ink", "middle", 30);
-    E("rect", { x: 380 - 22, y: 190 - 18, width: 44, height: 36, class: "s-ink" }, F1); lab(F1, 380, 166, "É", "op-g s-ink", "middle", 30);
+    E("rect", { x: 380 - 22, y: 190 - 18, width: 44, height: 36, class: "s-ink" }, F1); lab(F1, 380, 160, "émetteur", "op-l s-ink", "middle", 26);
     E("circle", { cx: 800, cy: 190, r: 15, class: "s-bg k-ink", "stroke-width": 5 }, F1); lab(F1, 800, 166, "*M*_{2}", "op-g s-ink", "middle", 30);
     const dl = dbl(F1, "ℓ", "k-ink"); dl.set(200, 380, 232, null);
     const dd = dbl(F1, "*d*", "k-ink"); dd.set(200, 800, 276, null);
@@ -112,7 +113,7 @@ scene("courbe", {
     E("path", { d: salveD(this.b2S.X(0), yA2, 60, 16), class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, F2);
     E("path", { d: salveD(this.b2S.X(S24.n), yB2, 60, 16), class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, F2);
     const ed = dbl(F2, "div", "k-ink", "droite"); ed.set(200, 260, 632, null);
-    this.b2Rep = dbl(F2, `${S24.n} divisions`, "k-a");
+    this.b2Rep = dbl(F2, `${S24.n} divisions`, "k-a", "droite");
     this.b2G1 = line(F2, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" }); this.b2G2 = line(F2, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" });
   },
   render() {
@@ -141,7 +142,8 @@ scene("courbe", {
       setL(this.oG1, xa, this.oYA, xa, yy); setL(this.oG2, xb, this.oYB, xb, yy);
       this.oRep.set(xa, xb, yy, `${xb > xa ? (xb - xa) / this.oS.cw : 0} divisions`);
       show(this.oRep.g, p.rep); show(this.oG1, p.rep); show(this.oG2, p.rep);
-      this.oD.set(m1.x, m2.x, 470, `*d* = ${fr(BANC.d, 2)} m`); show(this.oD.g, p.cote);
+      this.oD.set(m1.x, m2.x, 626, `*d* = ${fr(BANC.d, 2)} m`); show(this.oD.g, p.cote);
+      setL(this.oDg1, m1.x, m1.y + 60, m1.x, 626); setL(this.oDg2, m2.x, m2.y + 60, m2.x, 626); show(this.oDg1, p.cote); show(this.oDg2, p.cote);
     } else if (jeu === "bac22n") {
       show(this.b1E.g, p.etal);
     } else if (jeu === "bac24r") {
