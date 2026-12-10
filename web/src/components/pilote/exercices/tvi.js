@@ -55,6 +55,8 @@ const INF = "+\\infty", MINF = "-\\infty";
 const bn = (v) => (v === Infinity ? INF : v === -Infinity ? "{-\\infty}" : nb(v));
 /** un intervalle ouvert ]p ; q[, avec +∞ et −∞ */
 const ouv = (p, q) => `]${bn(p)} ; ${bn(q)}[`;
+/** une borne négative à gauche d'un crochet ouvert : entre accolades, pour que KaTeX n'y voie pas une soustraction */
+const br = (x) => (x < 0 ? `{${x}}` : `${x}`);
 const sansDoublon = (opts) => {
   const vus = new Set(opts.filter((o) => o.ok).map((o) => String(o.t)));
   return opts.filter((o) => (o.ok ? true : vus.has(String(o.t)) ? false : (vus.add(String(o.t)), true)));
@@ -160,7 +162,7 @@ export const EXERCICES = [
   /* 2 — l'unicité : trois lignes (une borne, la monotonie, la conclusion) */
   {
     id: "tvi-unicite",
-    titre: "Une solution unique",
+    titre: "Une équation sur un intervalle ouvert",
     niveau: 2,
     capacites: CAP_UN,
     erreurs: ["signe perdu en une borne", "monotonie lue sur deux valeurs seulement", "dérivée mal calculée", "au moins une, sans savoir combien", "conclusion arrêtée au segment", "milieu pris pour la solution", "monotonie lue sur tout l’ensemble de définition", "f′ jugée jamais nulle"],
@@ -173,7 +175,7 @@ export const EXERCICES = [
           if (m === 0 || Math.abs(al - m) < 0.05 || Math.abs(al - m - 1) < 0.05 || Math.abs(al - m - 0.5) < 0.05) continue;
           const f0 = f(m), f1 = f(m + 1), f0q = m ** 3 + p * m - q, f1q = (m + 1) ** 3 + p * (m + 1) - q;
           if (!(f0 * f1 < 0) || Math.abs(f0) < 1e-3 || Math.abs(f1) < 1e-3 || [f0q, f1q].some((v) => Math.abs(v) < 1e-9) || f0q === f0 || f1q === f1) continue;
-          const I = `]${m} ; ${m + 1}[`, mil = m + 0.5;
+          const I = `]${br(m)} ; ${m + 1}[`, mil = m + 0.5;
           const sg = (v) => (v < 0 ? "<" : ">");
           const val = (u, v) => `f(${m}) = ${u}$ et $f(${m + 1}) = ${v}`;
           return {
@@ -206,7 +208,7 @@ export const EXERCICES = [
         // (b) un tableau de variations : f croît sur ]−∞ ; s] puis décroît ; l'intervalle est dans la partie croissante
         const s = h.int(2, 4), m = s - h.pick([2, 3]) - 0, top = h.int(2, 8), f0 = -h.int(1, 6), f1 = h.int(1, top - 1);
         if (m + 1 > s - 0 || m + 1 >= s) continue;
-        const I = `]${m} ; ${m + 1}[`;
+        const I = `]${br(m)} ; ${m + 1}[`;
         const tab = `\\begin{array}{c|ccccc} x & -\\infty & & ${s} & & +\\infty \\\\ \\hline f'(x) & & + & 0 & - & \\\\ \\hline f(x) & & \\nearrow & ${top} & \\searrow & \\end{array}`;
         return {
           enonce: `<p>$f$ est continue sur $\\mathbb{R}$. On donne son tableau de variations, et $f(${m}) = ${f0}$, $f(${m + 1}) = ${f1}$.</p><p>$$${tab}$$</p><p>Montrer que l’équation $f(x) = 0$ admet une solution unique dans l’intervalle $${I}$.</p>`,
@@ -251,7 +253,7 @@ export const EXERCICES = [
             questions: [{ type: "qcm", q: `Déterminer $f(${I})$.`, sujet: "l’image d’un segment par une fonction monotone", options: h.melange(sansDoublon([
               { t: `$[${lo} ; ${hi}]$`, ok: true },
               dec ? { t: `$[${fa} ; ${fb}]$`, fb: `Tu as recopié $f(${a})$ puis $f(${b})$. Un intervalle s’écrit du plus petit au plus grand : $f$ décroît, donc $f(${b})$ d’abord.`, erreur: "ordre des bornes recopié" } : { t: `$[${a} ; ${b}]$`, fb: `Tu as repris l’intervalle de départ. $f(${I})$ est un ensemble de valeurs de $f$, entre $f(${a}) = ${fa}$ et $f(${b}) = ${fb}$.`, erreur: "images et antécédents confondus" },
-              { t: `$]${lo} ; ${hi}[$`, fb: `Tu as exclu les bornes. $f(${a})$ et $f(${b})$ sont des valeurs prises : les crochets se ferment.`, erreur: "bornes de l’image exclues" },
+              { t: `$]${br(lo)} ; ${hi}[$`, fb: `Tu as exclu les bornes. $f(${a})$ et $f(${b})$ sont des valeurs prises : les crochets se ferment.`, erreur: "bornes de l’image exclues" },
               dec ? { t: `$[${a} ; ${b}]$`, fb: `Tu as repris l’intervalle de départ. $f(${I})$ est un ensemble de valeurs de $f$, entre $f(${b}) = ${fb}$ et $f(${a}) = ${fa}$.`, erreur: "images et antécédents confondus" } : { t: `$[${hi} ; ${lo}]$`, fb: "Un intervalle s’écrit du plus petit au plus grand : $[u ; v]$ avec $u \\leq v$.", erreur: "ordre des bornes recopié" },
             ])) }],
             correction: [{ tex: `f(${I}) = [${dec ? `f(${b}) ; f(${a})` : `f(${a}) ; f(${b})`}] = [${lo} ; ${hi}]`, r: `$f$ est continue et strictement ${dec ? "décroissante" : "croissante"} : l’image est l’intervalle des valeurs entre $f(${a})$ et $f(${b})$.` }],
@@ -275,10 +277,10 @@ export const EXERCICES = [
         // (c) un intervalle ouvert, deux limites
         const a0 = h.pick([0, 1, -1, 2]), l = h.int(-3, 3), inf = h.pick([Infinity, -Infinity]), cote = h.pick([0, 1]);
         const L1 = cote === 0 ? inf : l, L2 = cote === 0 ? l : inf;
-        const lo = Math.min(L1, L2), hi = Math.max(L1, L2), I = `]${a0} ; +\\infty[`;
+        const lo = Math.min(L1, L2), hi = Math.max(L1, L2), I = `]${br(a0)} ; +\\infty[`;
         const reponse = ouv(lo, hi);
         const ferme = lo === l ? `[${nb(l)} ; ${bn(hi)}[` : `]${bn(lo)} ; ${nb(l)}]`;
-        const bornesDep = lo === l ? `]${nb(a0)} ; ${nb(l)}[` : `]${nb(a0)} ; ${nb(l)}[`;
+        const bornesDep = lo === l ? `]${br(a0)} ; ${nb(l)}[` : `]${br(a0)} ; ${nb(l)}[`;
         if (new Set([reponse, ferme, bornesDep]).size < 3) continue;
         return {
           enonce: `<p>$f$ est continue et strictement ${L1 < L2 ? "croissante" : "décroissante"} sur $${I}$, avec $\\displaystyle\\lim_{x \\to ${a0}^{+}} f(x) = ${bn(L1)}$ et $\\displaystyle\\lim_{x \\to +\\infty} f(x) = ${bn(L2)}$.</p>`,
@@ -314,20 +316,20 @@ export const EXERCICES = [
         return {
           enonce: `<p>Soit $g(x) = ${gTex}$ ; $g$ est continue et strictement ${sens} sur $\\mathbb{R}$. On note $\\alpha$ l’unique solution de $g(x) = 0$. On donne $g(${lT}) = ${gl}$ et $g(${hT}) = ${gh}$.</p>`,
           questions: [
-            { type: "qcm", q: "(a) Que peut-on affirmer sur $\\alpha$ ?", sujet: "encadrer la solution entre deux décimales", options: h.melange(sansDoublon([
+            { type: "qcm", q: "Que peut-on affirmer sur $\\alpha$ ?", sujet: "encadrer la solution entre deux décimales", options: h.melange(sansDoublon([
               { t: `$${lT} < \\alpha < ${hT}$`, ok: true },
               { t: `$${frTex(Math.min(g(lo), g(hi)), 3)} < \\alpha < ${frTex(Math.max(g(lo), g(hi)), 3)}$`, fb: "Tu as encadré $\\alpha$ par des valeurs de $g$. $\\alpha$ est une abscisse : on l’encadre par des abscisses.", erreur: "encadrement par les valeurs de g" },
               { t: `$${l2} < \\alpha < ${lT}$`, fb: `Tu as pris l’intervalle voisin : sur $[${l2} ; ${lT}]$, $g$ a le même signe aux deux bouts. Le signe change entre $${lT}$ et $${hT}$.`, erreur: "moitié de même signe" },
             ])) },
-            { type: "qcm", q: "(b) Pour $x < \\alpha$, le signe de $g(x)$ est…", sujet: "le signe de part et d’autre de la solution", options: h.melange(sansDoublon([
+            { type: "qcm", q: "Pour $x < \\alpha$, le signe de $g(x)$ est…", sujet: "le signe de part et d’autre de la solution", options: h.melange(sansDoublon([
               { t: posGauche ? "strictement positif" : "strictement négatif", ok: true },
               { t: posGauche ? "strictement négatif" : "strictement positif", fb: `Tu as pris le signe d’une fonction ${posGauche ? "croissante" : "décroissante"}. $g$ est ${sens} : à gauche de $\\alpha$, elle est ${posGauche ? "au-dessus" : "en dessous"} de $g(\\alpha) = 0$.`, erreur: "signe lu sans le sens de variation" },
               { t: "de signe inconnu sans la formule de $g$", fb: "La formule est inutile : la stricte monotonie compare $g(x)$ à $g(\\alpha) = 0$ dès qu’on compare $x$ à $\\alpha$.", erreur: "formule jugée nécessaire" },
             ])) },
-            { type: "qcm", q: "(c) L’ensemble des solutions de $g(x) > 0$ est…", sujet: "résoudre une inéquation avec la solution α", options: h.melange(sansDoublon([
+            { type: "qcm", q: "L’ensemble des solutions de $g(x) > 0$ est…", sujet: "résoudre une inéquation avec la solution α", options: h.melange(sansDoublon([
               { t: posGauche ? `$]{-\\infty} ; \\alpha[$` : `$]\\alpha ; +\\infty[$`, ok: true },
               { t: posGauche ? `$]\\alpha ; +\\infty[$` : `$]{-\\infty} ; \\alpha[$`, fb: `Tu as inversé le sens. $g$ est ${sens} : $g(x) > 0$ pour les $x$ ${posGauche ? "à gauche" : "à droite"} de $\\alpha$.`, erreur: "signe lu sans le sens de variation" },
-              { t: posGauche ? `$]{-\\infty} ; ${hT}[$` : `$]${hT} ; +\\infty[$`, fb: `Tu as pris une valeur approchée pour la solution exacte : $\\alpha$ n’est pas égal à $${hT}$, il est seulement entre $${lT}$ et $${hT}$.`, erreur: "valeur approchée prise pour la solution" },
+              { t: posGauche ? `$]{-\\infty} ; ${hT}[$` : `$]{${hT}} ; +\\infty[$`, fb: `Tu as pris une valeur approchée pour la solution exacte : $\\alpha$ n’est pas égal à $${hT}$, il est seulement entre $${lT}$ et $${hT}$.`, erreur: "valeur approchée prise pour la solution" },
             ])) },
           ],
           correction: [
@@ -344,7 +346,7 @@ export const EXERCICES = [
   /* 5 — f(x) = x par φ = f − x ; f(x) = λ sur un intervalle ouvert */
   {
     id: "equation-auxiliaire",
-    titre: "Une équation à ramener",
+    titre: "Une équation, un intervalle",
     niveau: 2,
     capacites: CAP_AU,
     erreurs: ["valeurs de f recopiées pour celles de φ", "f(x) = x traité comme f(x) = k", "f(x) = x remplacé par f(x) = 0", "unicité sans monotonie", "conclusion arrêtée au segment", "au moins une, sans savoir combien", "théorème réservé aux segments", "limite prise pour une valeur atteinte"],
@@ -387,7 +389,7 @@ export const EXERCICES = [
         // (b) f(x) = λ sur un intervalle ouvert, par les limites
         const a0 = h.pick([0, 1, -1]), l = h.int(-3, 3), inf = h.pick([Infinity, -Infinity]), cote = h.pick([0, 1]);
         const L1 = cote === 0 ? inf : l, L2 = cote === 0 ? l : inf;
-        const lo = Math.min(L1, L2), hi = Math.max(L1, L2), I = `]${a0} ; +\\infty[`, croit = L1 < L2;
+        const lo = Math.min(L1, L2), hi = Math.max(L1, L2), I = `]${br(a0)} ; +\\infty[`, croit = L1 < L2;
         const surLimite = h.int(0, 3) === 0;
         let lam;
         if (surLimite) lam = l;

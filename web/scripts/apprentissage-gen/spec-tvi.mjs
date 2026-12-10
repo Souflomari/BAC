@@ -28,7 +28,7 @@ export default {
     rappel: ["TVI_EX", "-", T("existence-lue-unicite"), T("theoreme-exige-croissance")],
     auxiliaire: ["TVI_SG", "-", T("fonction-auxiliaire"), T("fonction-auxiliaire")],
     signe: ["TVI_SG", "-", T("signe-sans-variation"), T("valeur-interieure-exigee")],
-    encadrer: ["TVI_SG", "-", T("images-antecedents-confondus"), T("moitie-meme-signe")],
+    encadrer: ["TVI_SG", "-", T("images-antecedents-confondus"), T("moitie-meme-signe"), T("moitie-meme-signe")],
     "retour-sentier": ["TVI_EX", "-", T("milieu-pris-pour-solution"), T("images-antecedents-confondus")],
     bac: ["TVI_EX", "-", T("solution-exacte-cherchee"), T("signes-contraires-suffisent")],
     "bac-calc": ["TVI_EX", "-", T("signe-perdu-borne"), T("signe-perdu-borne")],

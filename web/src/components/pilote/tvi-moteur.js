@@ -129,7 +129,7 @@ const STEPS=[
     apres:{html:'Bolzano, Prague, 1817. Son titre se termine par « wenigstens eine reelle Wurzel » : au moins une racine réelle (d’après S. Russ, <i>The Mathematical Works of Bernard Bolzano</i>, 2004).'}}},
 {cle:'tvi-nom',beat:3,scene:'courbe',set:Z('cub',{p1:1,p2:1,c1:1,p3:1,lab:1,rv1:1,rv2:1}),d:1,seq:[{p:{lect:1,l1:1},d:700}],sujet:'l’énoncé du théorème',
   text:['C’est le [[tvi|théorème des valeurs intermédiaires]].',`${I('k')} doit être entre ${f_}(${I('a')}) et ${f_}(${I('b')}), dans un ordre ou dans l’autre.`,`Le cas ${I('k')} = 0 : si ${f_}(${I('a')}) × ${f_}(${I('b')}) &lt; 0, l’équation ${f_}(${x_}) = 0 a au moins une solution dans ]${I('a')} ; ${I('b')}[.`,{t:`Continue sur [${I('a')} ; ${I('b')}] : toute valeur entre ${f_}(${I('a')}) et ${f_}(${I('b')}) est prise au moins une fois.`,fort:true,a:0}],
-  tex:[['f\\ \\text{continue sur }[a\\,;\\,b],\\quad k\\ \\text{entre}\\ f(a)\\ \\text{et}\\ f(b)','f continue sur [a ; b], k entre f(a) et f(b)'],['\\Longrightarrow\\ \\exists\\,c\\in[a\\,;\\,b],\\ f(c)=k','il existe c dans [a ; b] tel que f(c) = k'],['f(a)\\times f(b)<0\\ \\Longrightarrow\\ f(x)=0\\ \\text{a une solution dans }]a\\,;\\,b[','f(a) × f(b) < 0 : f(x) = 0 a une solution dans ]a ; b[']]},
+  tex:[['f\\ \\text{continue sur }[a\\,;\\,b],\\quad k\\ \\text{entre}\\ f(a)\\ \\text{et}\\ f(b)','f continue sur [a ; b], k entre f(a) et f(b)'],['\\Longrightarrow\\ \\exists\\,c\\in[a\\,;\\,b],\\ f(c)=k','il existe c dans [a ; b] tel que f(c) = k'],['f(a)\\times f(b)<0\\ \\Longrightarrow','f(a) × f(b) < 0 donne'],['f(x)=0\\ \\text{a une solution dans }]a\\,;\\,b[','f(x) = 0 a une solution dans ]a ; b[']]},
 
 /* ===== 4. combien de solutions ? ===== */
 {cle:'strict',beat:4,scene:'courbe',set:Z('mono',{p1:1,p2:1,c1:1}),d:1,sujet:'au plus une solution',
@@ -178,7 +178,7 @@ const STEPS=[
 {cle:'image-sol',beat:5,scene:'courbe',set:Z('ouv2',{sg:1,l2:1}),d:1,sujet:'une équation f(x) = λ avec λ dans l’image',
   text:[`${f_} est continue et strictement croissante sur ]0 ; +∞[, et ${f_}(]0 ; +∞[) = ]−∞ ; ${ent(T.OUV.l)}[.`,{t:`Dans ]0 ; +∞[, l’équation ${f_}(${x_}) = 0 a…`,fort:true}],
   pari:{...VF([
-    [`une seule solution : 0 est dans ]−∞ ; ${ent(T.OUV.l)}[, et ${f_} est strictement croissante`,true,`Oui : 0 est une valeur de l’image, donc prise ; ${f_} est strictement croissante, donc une seule fois.`],
+    [`une seule solution : 0 est dans ]−∞ ; ${ent(T.OUV.l)}[, et ${f_} ne reprend jamais une valeur`,true,`Oui : 0 est une valeur de l’image, donc prise ; ${f_} est strictement croissante, donc une seule fois.`],
     [`au moins une solution : 0 est dans ]−∞ ; ${ent(T.OUV.l)}[, sans savoir combien`,false,`Tu as oublié la stricte monotonie : une valeur de l’image est prise exactement une fois quand ${f_} est strictement monotone.`,`Que t’apprend « strictement croissante » sur le nombre de solutions ?`],
     [`rien de sûr : sans segment [<i>a</i> ; <i>b</i>], le théorème ne s’applique pas`,false,`Tu as réservé le théorème aux segments. L’image ]−∞ ; ${ent(T.OUV.l)}[ est connue : elle dit que ${f_} prend la valeur 0, et la monotonie dit qu’une seule fois.`,`Que dit l’image ${f_}(]0 ; +∞[) sur les valeurs que prend ${f_} ?`]]),
     reveal:[{p:{c1:1},d:1200},{p:{p2:1},d:500}],
@@ -214,7 +214,8 @@ const STEPS=[
   pari:{...VF([
     [`${fr(T.G3.lo,1)} &lt; α &lt; ${fr(T.G3.hi,1)}`,true,`Oui : <i>g</i>(${fr(T.G3.lo,1)}) &lt; 0 &lt; <i>g</i>(${fr(T.G3.hi,1)}), et <i>g</i> est strictement croissante : α est entre ${fr(T.G3.lo,1)} et ${fr(T.G3.hi,1)}.`],
     [`${fr(T.G3.glo,3)} &lt; α &lt; ${fr(T.G3.ghi,3)}`,false,`Tu as encadré α par des valeurs de <i>g</i>. α est une abscisse : on l’encadre par des abscisses.`,`${fr(T.G3.glo,3)} et ${fr(T.G3.ghi,3)} sont des valeurs de <i>g</i>. α est une abscisse : entre quelles abscisses <i>g</i> change-t-elle de signe ?`],
-    [`${T.G3.a} &lt; α &lt; ${fr(T.G3.lo,1)}`,false,`Tu as pris la moitié où le signe ne change pas : <i>g</i> est négative en ${T.G3.a} comme en ${fr(T.G3.lo,1)}.`,`<i>g</i>(${T.G3.a}) et <i>g</i>(${fr(T.G3.lo,1)}) sont tous deux négatifs. Où le signe change-t-il ?`]]),
+    [`${T.G3.a} &lt; α &lt; ${fr(T.G3.lo,1)}`,false,`Tu as pris la moitié où le signe ne change pas : <i>g</i> est négative en ${T.G3.a} comme en ${fr(T.G3.lo,1)}.`,`<i>g</i>(${T.G3.a}) et <i>g</i>(${fr(T.G3.lo,1)}) sont tous deux négatifs. Où le signe change-t-il ?`],
+    [`${fr(T.G3.hi,1)} &lt; α &lt; ${ent(T.G3.b)}`,false,`Tu as pris l’autre moitié où le signe ne change pas : <i>g</i> est positive en ${fr(T.G3.hi,1)} comme en ${T.G3.b}.`,`<i>g</i>(${fr(T.G3.hi,1)}) et <i>g</i>(${T.G3.b}) sont tous deux positifs. Où le signe change-t-il ?`]]),
     reveal:[{p:{c1:1},d:1300},{p:{bd:1},d:700},{p:{p5:1},d:500}],
     apres:{html:`<i>g</i>(${fr(T.G3.lo,1)}) &lt; 0 &lt; <i>g</i>(${fr(T.G3.hi,1)}), <i>g</i> continue et strictement croissante : ${fr(T.G3.lo,1)} &lt; α &lt; ${fr(T.G3.hi,1)}.<br>Bac 2020 (sciences expérimentales, session normale), problème, question 6 (0,5 point) : « Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique ${M('\\alpha','α')} telle que ${M('2+\\ln 3<\\alpha<2+\\ln 4','2 + ln 3 < α < 2 + ln 4')} ».`}}},
 
@@ -244,7 +245,7 @@ const STEPS=[
   text:['Sciences expérimentales, session normale 2021, exercice 1.',{t:'Quel est le premier geste ?',fort:true}],
   html:ENO21,
   pari:{...VF([
-    [`poser <i>h</i>(${x_}) = ${ZH} + e<sup>${x_}</sup> + 4${x_}, et dire que <i>h</i> est continue sur [−1, 0]`,true,`Oui : on ramène l’équation à <i>h</i>(${x_}) = 0, puis on vérifie les hypothèses du théorème.`],
+    [`poser <i>h</i>(${x_}) = ${ZH} + e<sup>${x_}</sup> + 4${x_}, puis justifier la continuité de <i>h</i>`,true,`Oui : on ramène l’équation à <i>h</i>(${x_}) = 0, puis on vérifie les hypothèses du théorème.`],
     [`poser <i>t</i> = e<sup>${x_}</sup>, puis résoudre en <i>t</i> l’équation <i>t</i>² + <i>t</i> + 4${x_} = 0`,false,`Tu as cherché la solution elle-même. La question demande qu’il en existe une, et le 4${x_} ne s’écrit pas avec <i>t</i>.`,`La question demande une solution, pas sa valeur. Et 4${x_} ne s’écrit pas avec <i>t</i>.`],
     [`calculer <i>h</i>(−1) et <i>h</i>(0) : des signes contraires suffisent`,false,`Tu as oublié la continuité. Des signes contraires ne suffisent pas : la fonction qui saute avait les mêmes signes.`,'Des signes contraires suffisent-ils ? Repense à la fonction qui saute.']]),
     apres:{html:`On ramène l’équation à <i>h</i>(${x_}) = 0, puis on vérifie les hypothèses du théorème.`}}},
