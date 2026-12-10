@@ -325,8 +325,8 @@ critique.
   de Newton après la décision 7 ; corriger `pilotes-captures` pour les trois leçons et reposer leurs questions
   d'étape au solveur ; lecture citée des PDF officiels par l'API sur le crédit de janvier ; plans de `tvi`, de
   `complexes-3`, de la dérivation et des ondes ; conception de la collecte anonyme et séance supervisée de
-  production. Les PR 3, 4, 20, 23, 24, 25, 26, 27, 28 et 29 sont déjà reprises dans la branche : à fermer par le
-  propriétaire.
+  production. Les PR 3, 4 et 23 à 29, reprises dans la branche, ont été
+  fermées le 10 décembre (la 20 l'était déjà).
 
 ## Décisions attendues du propriétaire
 
