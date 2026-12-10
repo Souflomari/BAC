@@ -26,6 +26,7 @@ scene("savoir", {
   p: { q: 0, qr: 0, r1: 0, r2: 0, r3: 0 },
   build(g) {
     this.ti = titre(g, "Ce qu’il faut savoir", "la continuité en un point");
+    this.ti.S.setAttribute("y", 108);
     this.qg = E("g", {}, g);
     fx(this.qg, 500, 300, `*f*(*x*) = ${T.SAV.tex.g} si *x* < ${T.SAV.a}`, "t-big2 s-ink", "middle");
     fx(this.qg, 500, 344, `*f*(*x*) = ${T.SAV.tex.d} si *x* ≥ ${T.SAV.a}`, "t-big2 s-ink", "middle");
@@ -72,7 +73,7 @@ const C = (fn, vis, o = {}) => ({ fn, vis, dom: [-Infinity, Infinity], cls: "k-i
 const P = (x, y, vis, o = {}) => ({ x, y, vis, ...o });
 const TX = (txt, vis, o = {}) => ({ txt, vis, ...o });
 const LN = (spec, vis, o = {}) => ({ ...spec, vis, ...o });
-const AB = (p) => [P(T.A.x, T.A.y, "p1", { lab: "A(0 ; −2)".replace("0 ; −2", `${ent(T.A.x)} ; ${ent(T.A.y)}`), dx: 16, dy: 34, drop: "x" }), P(T.B.x, T.B.y, "p2", { lab: `B(${ent(T.B.x)} ; ${ent(T.B.y)})`, dx: -16, dy: 34, anc: "end", drop: "x" })];
+const AB = (p) => [P(T.A.x, T.A.y, "p1", { lab: "A(0 ; −2)".replace("0 ; −2", `${ent(T.A.x)} ; ${ent(T.A.y)}`), dx: 16, dy: 34, drop: "x" }), P(T.B.x, T.B.y, "p2", { lab: `B(${ent(T.B.x)} ; ${ent(T.B.y)})`, dx: -14, dy: -16, anc: "end", drop: "x" })];
 const fnoms = { x: "*x*", y: "*y*" };
 /** les croisements des deux trajets du sentier à l'état p */
 const croisSentier = (p) => T.croisements((t) => T.mDt(t, p.dt), (t) => T.n1(t, p.r));
@@ -86,12 +87,12 @@ const LIST = {
         courbes: [C((t) => T.mDt(t, p.dt), "c1", { dom: [T.SENT.t0, T.SENT.t1] }), C((t) => T.n1(t, p.r), "c2", { dom: [T.SENT.t0, T.SENT.t1], cls: "k-a" })],
         // l'heure d'un croisement unique se lit au pied du pointillé, hors des courbes ; le demi-tour se marque à son creux
         pts: [...cr.map((c) => P(c.t, c.y, "cx", { drop: "xy", lab: cr.length === 1 ? T.heure(c.t) : "", lv: "lect", dx: 10, ly: -16 })),
-          P(T.DEMI_TOUR.redescend, T.mDt(T.DEMI_TOUR.redescend, p.dt), "lab"),
-          P(T.DEMI_TOUR.repart, T.mDt(T.DEMI_TOUR.repart, p.dt), "lab", { lab: "demi-tour", dx: 0, dy: 46, anc: "middle" })],
+          P(T.DEMI_TOUR.redescend, T.mDt(T.DEMI_TOUR.redescend, p.dt), "lab", { hole: "dim" }),
+          P(T.DEMI_TOUR.repart, T.mDt(T.DEMI_TOUR.repart, p.dt), "lab", { hole: "dim", lab: "demi-tour", dx: 0, dy: 46, anc: "middle" })],
         // chaque nom se pose dans l'espace qui sépare les deux courbes, à l'écart du croisement
         tx: [TX("premier jour", "c1", { at: [16.8, (T.mDt(16, 0) + T.n1(16, p.r)) / 2], dx: 0, dy: 0, anc: "end" }),
           TX("second jour", "c2", { at: [9.2, (T.mDt(9.8, 0) + T.n1(9.8, p.r)) / 2], dx: 0, dy: 0, anc: "start", cls: "t-lab2 s-a tv-halo" }),
-          TX(`second jour : ${T.R_TXT[cranProche(p.r)]}`, "cur", { px: [500, 122], anc: "middle", cls: "t-lab2 s-a tv-halo" })],
+          TX(`second jour : ${T.R_TXT[cranProche(p.r)]}`, "cur", { px: [560, PL.y1 + 56], anc: "middle", cls: "t-lab2 s-a tv-halo" })],
       };
     } },
   dif: { titre: "Retour au sentier", sous: "la différence des deux distances", xl: "*t* (h)", yl: "*d* (km)",
@@ -100,10 +101,11 @@ const LIST = {
       return {
         courbes: [C(T.D_PAS.fn, "c1", { dom: [T.SENT.t0, T.SENT.t1] }), C(T.m1, "c2", { dom: [T.SENT.t0, T.SENT.t1], cls: "k-dim", w: 2.5 }), C((t) => T.n1(t, T.R_PARI), "c3", { dom: [T.SENT.t0, T.SENT.t1], cls: "k-dim", w: 2.5 })],
         pts: [P(T.SENT.t0, T.D_PAS.a, "p1", { lab: `*d*(${ent(T.SENT.t0)}) = ${ent(T.D_PAS.a)}`, dx: 16, dy: -14, drop: "x" }),
-          P(T.SENT.t1, T.D_PAS.b, "p2", { lab: `*d*(${ent(T.SENT.t1)}) = ${ent(T.D_PAS.b)}`, dx: -16, dy: 34, anc: "end", drop: "x" }),
+          P(T.SENT.t1, T.D_PAS.b, "p2", { lab: `*d*(${ent(T.SENT.t1)}) = ${ent(T.D_PAS.b)}`, dx: -16, dy: -14, anc: "end", drop: "x" }),
           P(c.t, 0, "z", { lab: T.heure(c.t), dx: 14, dy: 34, drop: "x" }),
-          P(c.t, c.y, "cx", { lab: `${T.heure(c.t)}, à ${fr(c.y, 1)}${T.NB}km du village`, dx: 0, dy: -22, anc: "middle", drop: "x" })],
-        tx: [],
+          P(c.t, c.y, "cx", { lab: `à ${fr(c.y, 1)}${T.NB}km du village`, dx: 14, ly: -57, drop: "x" })],
+        tx: [TX("1er jour", "c2", { at: [9.6, 5.5], dx: 0, dy: 0, anc: "start", cls: "t-lab s-dim tv-halo" }),
+          TX("2nd jour", "c3", { at: [16.5, 3.4], dx: 0, dy: 0, anc: "end", cls: "t-lab s-dim tv-halo" })],
       };
     } },
   saut: { titre: "Une fonction sur [0 ; 4]", sous: `*f*(0) = ${ent(T.A.y)} ; *f*(4) = ${ent(T.B.y)}`, xl: "*x*", yl: "*y*",
@@ -128,7 +130,7 @@ const LIST = {
         tx: [TX(`*y* = ${ent(T.K_ENTRE)}`, "l1", { px: [PL.x1 - 14, 0], anc: "end", ay: T.K_ENTRE, dy: -14 })],
       };
     } },
-  cub: { titre: "1817 : Bolzano", sous: "un titre à compléter", xl: "*x*", yl: "*y*",
+  cub: { titre: "1817 : Bolzano", sous: (p) => (p.rv2 > 0.5 ? "le titre, complété" : "un titre à compléter"), xl: "*x*", yl: "*y*",
     draw() {
       return {
         courbes: [C(T.fCub, "c1", { dom: [T.A.x, T.B.x] })],
@@ -153,7 +155,7 @@ const LIST = {
       return {
         courbes: [C(T.fTab, "c1", { dom: [T.TAB.a, T.TAB.b] })],
         lines: [LN({ h: T.TAB.k }, "l1", { dash: "9 7" })],
-        pts: [P(T.TAB.a, T.TAB.ya, "p1", { lab: `(${ent(T.TAB.a)} ; ${ent(T.TAB.ya)})`, dx: 16, dy: -12, drop: "x" }), P(T.TAB.b, T.TAB.yb, "p2", { lab: `(${ent(T.TAB.b)} ; ${ent(T.TAB.yb)})`, dx: 0, dy: 40, anc: "middle", drop: "x" }), P(T.C_TAB, T.TAB.k, "p3", { drop: "xy" })],
+        pts: [P(T.TAB.a, T.TAB.ya, "p1", { lab: `(${ent(T.TAB.a)} ; ${ent(T.TAB.ya)})`, dx: 16, dy: -12, drop: "x" }), P(T.TAB.b, T.TAB.yb, "p2", { lab: `(${ent(T.TAB.b)} ; ${ent(T.TAB.yb)})`, dx: -14, dy: 6, anc: "end", drop: "x" }), P(T.C_TAB, T.TAB.k, "p3", { drop: "xy" })],
         tx: [TX(`*y* = ${ent(T.TAB.k)}`, "l1", { px: [PL.x1 - 14, 0], anc: "end", ay: T.TAB.k, dy: -14 })],
       };
     } },
@@ -191,7 +193,7 @@ const LIST = {
       return {
         courbes: [C(T.fFx, "c1", { dom: [T.FX.a, T.FX.b] })],
         lines: [LN({ a: 1, b: 0 }, "l1", { cls: "k-a", w: 2.5 })],
-        pts: [P(T.FX.a, T.FX.fa, "p1", { lab: `(${ent(T.FX.a)} ; ${fr(T.FX.fa, 1)})`, dx: 16, dy: -12, drop: "x" }), P(T.FX.b, T.FX.fb, "p2", { lab: `(${ent(T.FX.b)} ; ${fr(T.FX.fb, 1)})`, dx: 0, dy: 40, anc: "middle", drop: "x" }), P(T.ALPHA_FX, T.ALPHA_FX, "p3", { drop: "xy", lab: "(α ; α)", dx: 16, dy: 34 })],
+        pts: [P(T.FX.a, T.FX.fa, "p1", { lab: `(${ent(T.FX.a)} ; ${fr(T.FX.fa, 1)})`, dx: 16, dy: -12, drop: "x" }), P(T.FX.b, T.FX.fb, "p2", { lab: `(${ent(T.FX.b)} ; ${fr(T.FX.fb, 1)})`, dx: 16, dy: -8, anc: "start", drop: "x" }), P(T.ALPHA_FX, T.ALPHA_FX, "p3", { drop: "xy", lab: "(α ; α)", dx: 16, dy: 34 })],
         tx: [TX("*y* = *x*", "l1", { at: [1.02, 1.0], dx: 10, dy: 24, anc: "start" })],
       };
     } },
@@ -209,8 +211,8 @@ const LIST = {
       return {
         courbes: [C(T.fG3, "c1")],
         band: { a: T.G3.lo, b: T.G3.hi, vis: "bd" },
-        pts: [P(T.G3.a, T.G3.ga, "p1", { lab: `*g*(${ent(T.G3.a)}) = ${ent(T.G3.ga)}`, dx: 16, dy: 8 }),
-          P(T.G3.lo, T.G3.glo, "p2", { lab: `*g*(${fr(T.G3.lo, 1)}) = ${fr(T.G3.glo, 3)}`, dx: -16, dy: 46, anc: "end" }),
+        pts: [P(T.G3.a, T.G3.ga, "p1", { lab: `*g*(${ent(T.G3.a)}) = ${ent(T.G3.ga)}`, dx: 16, dy: 34 }),
+          P(T.G3.lo, T.G3.glo, "p2", { lab: `*g*(${fr(T.G3.lo, 1)}) = ${fr(T.G3.glo, 3)}`, dx: 16, dy: 70, anc: "start" }),
           P(T.G3.hi, T.G3.ghi, "p3", { lab: `*g*(${fr(T.G3.hi, 1)}) = ${fr(T.G3.ghi, 3)}`, dx: 14, dy: -16 }),
           P(T.G3.b, T.G3.gb, "p4", { lab: `*g*(${ent(T.G3.b)}) = ${ent(T.G3.gb)}`, dx: -16, dy: 8, anc: "end" }),
           P(T.ALPHA_G3, 0, "p5", { lab: "α", dx: 0, dy: 40, anc: "middle" })],
@@ -246,7 +248,7 @@ scene("courbe", {
   build(g) {
     this.ti = titre(g, "", "");
     // au téléphone, titre et sous-titre montent à 11 px réels et se touchent à 28 unités d'écart : un peu d'air entre les deux
-    this.ti.S.setAttribute("y", 116);
+    this.ti.S.setAttribute("y", 108);
     this.ti2 = fx(g, 500, 138, "", "t-sous", "middle");
     this.ax = E("g", {}, g);
     E("line", { x1: PL.x0, x2: PL.x1, y1: PL.y1, y2: PL.y1, class: "k-dim", "stroke-width": 1.6 }, this.ax);
@@ -290,7 +292,7 @@ scene("courbe", {
     const p = this.p, f = LIST[p.f] || LIST.sentier, W = FEN[p.f === "ouv2" ? "ouv" : p.f](p.f === "p3" ? { n: p.zn } : p), fi = (v) => v.toFixed(1);
     const X = (x) => PL.x0 + ((PL.x1 - PL.x0) * (x - W.x0)) / (W.x1 - W.x0), Y = (y) => PL.y1 - ((PL.y1 - PL.y0) * (y - W.y0)) / (W.y1 - W.y0);
     const D = f.draw(p), dedans = (x, y) => x >= W.x0 - 1e-9 && x <= W.x1 + 1e-9 && y >= W.y0 - 1e-9 && y <= W.y1 + 1e-9;
-    this.ti.set(f.titre, f.sous); setFx(this.ti2, f.sous2 || "");
+    this.ti.set(f.titre, typeof f.sous === "function" ? f.sous(p) : f.sous); setFx(this.ti2, f.sous2 || "");
     setFx(this.xl, f.xl); setFx(this.yl, f.yl); show(this.yl, 1);
     // graduations
     const tick = (pool, v, a, s, vert) => {
@@ -355,7 +357,7 @@ scene("courbe", {
       if (!pt || !dedans(pt.x, pt.y)) { show(q.gg, 0); show(t, 0); return; }
       const cx = X(pt.x), cy = Y(pt.y), v = p[pt.vis];
       q.d.setAttribute("cx", fi(cx)); q.d.setAttribute("cy", fi(cy));
-      q.d.setAttribute("class", pt.hole ? "s-bg k-a" : "s-a"); q.d.setAttribute("stroke-width", pt.hole ? 4 : 0);
+      q.d.setAttribute("class", pt.hole === "dim" ? "s-bg k-dim" : pt.hole ? "s-bg k-a" : "s-a"); q.d.setAttribute("stroke-width", pt.hole ? 4 : 0);
       const dr = pt.drop || "";
       q.h.setAttribute("x1", PL.x0); q.h.setAttribute("x2", fi(cx)); q.h.setAttribute("y1", fi(cy)); q.h.setAttribute("y2", fi(cy)); show(q.h, dr.includes("y") ? 1 : 0);
       q.v.setAttribute("x1", fi(cx)); q.v.setAttribute("x2", fi(cx)); q.v.setAttribute("y1", fi(cy)); q.v.setAttribute("y2", PL.y1); show(q.v, dr.includes("x") ? 1 : 0);

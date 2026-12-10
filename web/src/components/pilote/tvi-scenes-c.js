@@ -32,12 +32,13 @@ scene("end", {
   build(g) {
     fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
     const I = [["Continue sur un intervalle : une courbe d’un seul trait.", "Les fonctions usuelles et leurs opérations le sont."],
-      ["Toute valeur entre *f*(*a*) et *f*(*b*) est prise au moins une fois.", "Dans un ordre ou dans l’autre ; hors de ces valeurs, rien."],
+      ["*f* continue sur [*a* ; *b*] : toute valeur entre *f*(*a*) et *f*(*b*)", "est prise au moins une fois, dans un ordre ou dans l’autre."],
+      ["Hors de ces valeurs, le théorème ne dit rien.", "Elles peuvent être prises, rien ne l’impose."],
       ["Strictement monotone : une seule fois.", "Le théorème donne l’existence, la monotonie l’unicité."],
-      ["L’image : [*f*(*a*) ; *f*(*b*)] ou [*f*(*b*) ; *f*(*a*)] selon le sens.", "Sans monotonie, le minimum et le maximum ; aux bornes ouvertes, les limites."],
+      ["L’image : [*f*(*a*) ; *f*(*b*)] ou [*f*(*b*) ; *f*(*a*)] selon le sens.", "Sans monotonie : minimum et maximum ; aux bornes ouvertes : les limites."],
       ["*f*(*x*) = *x* : on étudie *f*(*x*) − *x*.", "Le signe de part et d’autre de α suit le sens de variation."],
       ["En SM, la dichotomie garde la moitié où le signe change.", "Chaque coupe divise la largeur par 2."]];
-    this.items = I.map((l, i) => { const gg = E("g", {}, g), y = 170 + i * 84; E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y, l[0], "t-lab2 s-ink"); fx(gg, 140, y + 30, l[1], "t-lab s-dim"); return gg; });
+    this.items = I.map((l, i) => { const gg = E("g", {}, g), y = 160 + i * 74; E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y, l[0], "t-lab2 s-ink"); fx(gg, 140, y + 30, l[1], "t-lab s-dim"); return gg; });
   },
   render() { this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },
 });

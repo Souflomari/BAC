@@ -37,3 +37,14 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="tvi"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
 }
+
+/* une formule en ligne ne se coupe pas : « lim f(x) = » ne finit pas une ligne dont « −∞ » commence la suivante */
+.pilote[data-pilote="tvi"] .m:not([data-display]) { display: inline-block; white-space: nowrap; max-width: 100%; }
+
+/* l'italique de la police condensée des figures perd la hampe du f et du d : les lettres en italique passent à la serif de lecture,
+   comme dans le panneau */
+.pilote[data-pilote="tvi"] [data-pilote-scene] tspan[font-style="italic"] { font-family: var(--font-reading-serif), Georgia, serif; font-variation-settings: normal; }
+
+/* l encadre admis ici est replie : le resume dit ce qu il contient, un clic l ouvre */
+.pilote[data-pilote="tvi"] .tv-admis summary { cursor: pointer; font-weight: 700; }
+.pilote[data-pilote="tvi"] .tv-admis p { margin: 8px 0 0; }

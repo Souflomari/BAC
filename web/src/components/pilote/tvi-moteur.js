@@ -41,7 +41,7 @@ scenesC(ctx,O,COPIES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Des signes contraires',court:'Signes'},{name:'Le théorème',court:'Théorème'},{name:'Combien de solutions ?',court:'Combien'},{name:'L’image d’un intervalle',court:'Image'},{name:'Situer la solution',court:'Situer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'SM : la dichotomie',court:'Coupes'},{name:'Bilan',court:'Bilan'}
+  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Des signes contraires',court:'Signes'},{name:'Le théorème',court:'Théorème'},{name:'Combien de solutions ?',court:'Combien'},{name:'L’image d’un intervalle',court:'Image'},{name:'Situer la solution',court:'Situer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'SM : la dichotomie',court:'SM'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -56,7 +56,8 @@ const fx_=`${f_}(${x_})`;
 const sup=(b,e)=>`${b}<sup>${e}</sup>`;
 // l'énoncé d'un sujet, cité mot pour mot, et ce que la leçon admet : deux blocs séparés
 const ENONCE=ls=>`<div class="tv-copie tv-sujet">${ls.map(l=>`<p>${l}</p>`).join('')}</div>`;
-const ADMIS=t=>`<div class="tv-admis"><p><b>Admis ici.</b> ${t}</p></div>`;
+// replié : l'énoncé, la question et les options tiennent dans le panneau ; le résumé dit ce que l'encadré contient
+const ADMIS=(t,r)=>`<details class="tv-admis"><summary>Admis ici${r?` : ${r}`:''}</summary><p>${t}</p></details>`;
 const MD=(tex,alt)=>`<div class="formula"><span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span></div>`;
 const nn=x=>typeof x==="number"?(Number.isInteger(x)?ent(x):fr(x,1)):x;
 const iv=(a,b)=>`[${nn(a)} ; ${nn(b)}]`;
@@ -67,9 +68,9 @@ const ZH=sup('e','2'+I('x'));   // e^{2x}
 const TAB24=['\\begin{array}{c|ccccc} x & -\\infty & & 1 & & +\\infty \\\\ \\hline f\'(x) & & + & 0 & - & \\\\ \\hline f(x) & & \\nearrow & f(1) & \\searrow & \\end{array}','tableau de variations de f : f′ > 0 sur ]−∞, 1[, f′(1) = 0, f′ < 0 sur ]1, +∞['];
 const TABF=['\\begin{array}{c|ccc} x & '+T.TAB.a+' & & '+T.TAB.b+' \\\\ \\hline f(x) & '+T.TAB.ya+' & \\searrow & '+T.TAB.yb+' \\end{array}',`tableau de variations de f : f décroît de ${ent(T.TAB.ya)} à ${ent(T.TAB.yb)}`];
 const ADM21=`Tu verras la fonction exponentielle plus tard. Ici, il suffit de : ${I('x')} ↦ e<sup>${I('x')}</sup> est continue sur ℝ ; e⁰ = 1 ; 0 &lt; e<sup>${I('x')}</sup> &lt; 1 si ${x_} &lt; 0 ; e<sup>2${I('x')}</sup> = (e<sup>${I('x')}</sup>)².`;
-const ENO21=()=>ENONCE([`2. (0,5) Montrer que l’équation ${M('e^{2x}+e^x+4x=0','e^{2x} + e^x + 4x = 0')} admet une solution dans l’intervalle ${M('[-1,0]','[−1, 0]')}`])+ADMIS(ADM21)+`<p class="tv-note">[a ; b] et [a, b] désignent le même intervalle ; le sujet écrit la virgule.</p>`;
-const ENO24=()=>ENONCE([`On considère la fonction numérique ${M('f','f')} définie par ${M('f(x)=x+1-\\ln\\left(e^x-x\\right)','f(x) = x + 1 − ln(e^x − x)')}.`,`b) (0,5) Etudier le signe de la fonction dérivée de ${M('f','f')}, puis déduire le tableau de variations de ${M('f','f')} sur ${M('\\mathbb{R}','ℝ')}`,`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+MD(TAB24[0],TAB24[1])+ADMIS(`ln 1 = 0 ; ln ${I('u')} &gt; 0 si ${I('u')} &gt; 1 (leçon logarithme). ${f_} est continue sur ℝ (somme et composée de fonctions continues, admis). Les questions 1-a, 3-a et 3-b sont supposées traitées ; le tableau de 3-b est calculé par la leçon, il n’est pas cité.`);
-const ENO24c=()=>ENONCE([`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+MD(TAB24[0],TAB24[1]);
+const ENO21=()=>ENONCE([`2. (0,5) Montrer que l’équation ${M('e^{2x}+e^x+4x=0','e^{2x} + e^x + 4x = 0')} admet une solution dans l’intervalle ${M('[-1,0]','[−1, 0]')}`])+ADMIS(ADM21,'e<sup>x</sup>, e⁰, e<sup>2x</sup>')+`<p class="tv-note">[a ; b] et [a, b] désignent le même intervalle ; le sujet écrit la virgule.</p>`;
+const ENO24=()=>ENONCE([`On considère la fonction numérique ${M('f','f')} définie par ${M('f(x)=x+1-\\ln\\left(e^x-x\\right)','f(x) = x + 1 − ln(e^x − x)')}.`,`[…]`,`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+ADMIS(`ln 1 = 0 ; ln ${I('u')} &gt; 0 si ${I('u')} &gt; 1 (leçon logarithme). ${f_} est continue sur ℝ (somme et composée de fonctions continues, admis). Les questions 1-a, 3-a et 3-b sont supposées traitées ; le tableau de 3-b, qui paraît aux étapes suivantes, est calculé par la leçon : il n’est pas cité.`,`ln 1, signe de ln, continuité de ${f_}`);
+const ENO24c=()=>ENONCE([`c) (0,75) Montrer que l’équation ${M('f(x)=0','f(x) = 0')} admet une solution unique dans l’intervalle ${M(']{-1},0[',']−1, 0[')}`])+MD(TAB24[0],TAB24[1])+`<p class="tv-note">Tableau de 3-b, calculé par la leçon : il n’est pas cité.</p>`;
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
 {cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'la continuité en un point',
@@ -145,8 +146,8 @@ const STEPS=[
   tex:[TABF],
   pari:{...VF([
     [`une seule solution : ${f_} décroît strictement, et ${ent(T.TAB.yb)} &lt; ${T.TAB.k} &lt; ${ent(T.TAB.ya)}`,true,`Oui : ${T.TAB.k} est entre ${ent(T.TAB.yb)} et ${ent(T.TAB.ya)}, et ${f_} est continue et strictement décroissante : une solution, et une seule.`],
-    [`au moins une solution : le tableau ne dit pas combien de fois`,false,`Tu as lu « au moins » au lieu de « exactement » : la flèche d’un tableau dit que ${f_} est strictement monotone, donc chaque valeur est prise une seule fois.`,`Que dit une flèche du tableau sur le sens de variation de ${f_} ?`],
-    [`aucune solution : ${T.TAB.k} n’est pas une valeur écrite dans le tableau`,false,`Le théorème n’exige pas que ${T.TAB.k} soit écrit dans le tableau : il suffit qu’il soit entre ${ent(T.TAB.yb)} et ${ent(T.TAB.ya)}.`,`Le théorème demande-t-il que ${I('k')} soit écrit dans le tableau, ou seulement entre deux valeurs ?`]]),
+    [`au moins une solution : ${ent(T.TAB.yb)} &lt; ${T.TAB.k} &lt; ${ent(T.TAB.ya)}, mais le tableau ne dit pas combien de fois`,false,`Tu as lu « au moins » au lieu de « exactement » : la flèche d’un tableau dit que ${f_} est strictement monotone, donc chaque valeur est prise une seule fois.`,`Que dit une flèche du tableau sur le sens de variation de ${f_} ?`],
+    [`aucune solution : ${T.TAB.k} n’est pas écrit dans le tableau, qui donne ${ent(T.TAB.ya)} et ${ent(T.TAB.yb)}`,false,`Le théorème n’exige pas que ${T.TAB.k} soit écrit dans le tableau : il suffit qu’il soit entre ${ent(T.TAB.yb)} et ${ent(T.TAB.ya)}.`,`Le théorème demande-t-il que ${I('k')} soit écrit dans le tableau, ou seulement entre deux valeurs ?`]]),
     reveal:[{p:{c1:1},d:1200},{p:{p3:1},d:500}],
     apres:{html:`${T.TAB.k} est entre ${ent(T.TAB.yb)} et ${ent(T.TAB.ya)} ; ${f_} est continue et strictement décroissante sur ${iv(T.TAB.a,T.TAB.b)} : une solution, et une seule. Dans un tableau de variations, une flèche se lit : ${f_} est strictement monotone sur cet intervalle.`}}},
 
@@ -209,7 +210,7 @@ const STEPS=[
     reveal:[{p:{c1:1},d:1300},{p:{sgn:1},d:700}],
     apres:{tex:[['\\begin{array}{c|ccccc} x & -\\infty & & \\alpha & & +\\infty \\\\ \\hline s(x) & & + & 0 & - & \\end{array}','tableau de signe de s : + avant α, 0 en α, − après']],html:`<i>s</i>(${x_}) &gt; 0 équivaut à ${x_} &lt; α : une inéquation résolue sans connaître α.`}}},
 {cle:'encadrer',beat:6,scene:'courbe',set:Z('g3',{p1:1,p2:1,p3:1,p4:1}),d:1,sujet:'encadrer la solution entre deux décimales',
-  text:[`<i>g</i> est continue et strictement croissante sur ${iv(T.G3.a,T.G3.b)}, <i>g</i>(${T.G3.a}) = ${ent(T.G3.ga)} et <i>g</i>(${T.G3.b}) = ${ent(T.G3.gb)} : <i>g</i>(${x_}) = 0 a une solution unique α dans ]${T.G3.a} ; ${T.G3.b}[.`,'On calcule <i>g</i> en deux points voisins.',{t:'Que peut-on dire de α ?',fort:true}],
+  text:[`<i>g</i> est continue et strictement croissante sur ${iv(T.G3.a,T.G3.b)}, <i>g</i>(${T.G3.a}) = ${ent(T.G3.ga)} et <i>g</i>(${T.G3.b}) = ${ent(T.G3.gb)} : <i>g</i>(${x_}) = 0 a une solution unique α dans ]${T.G3.a} ; ${T.G3.b}[. On calcule <i>g</i> en deux points voisins.`,{t:'Que peut-on dire de α ?',fort:true}],
   tex:[[`g(${TN0(T.G3.lo,1)})=${TN0(T.G3.glo,3)},\\quad g(${TN0(T.G3.hi,1)})=${TN0(T.G3.ghi,3)}`,`g(${fr(T.G3.lo,1)}) = ${fr(T.G3.glo,3)}, g(${fr(T.G3.hi,1)}) = ${fr(T.G3.ghi,3)}`]],
   pari:{...VF([
     [`${fr(T.G3.lo,1)} &lt; α &lt; ${fr(T.G3.hi,1)}`,true,`Oui : <i>g</i>(${fr(T.G3.lo,1)}) &lt; 0 &lt; <i>g</i>(${fr(T.G3.hi,1)}), et <i>g</i> est strictement croissante : α est entre ${fr(T.G3.lo,1)} et ${fr(T.G3.hi,1)}.`],
@@ -327,7 +328,7 @@ const STEPS=[
     [`${f_} décroît : ${f_}([${Q3.a} ; ${Q3.b}]) = [${ent(Q3.fb)} ; ${ent(Q3.fa)}]`,true,`Oui : ${f_} décroît de ${ent(Q3.fa)} à ${ent(Q3.fb)} ; l’intervalle s’écrit du plus petit au plus grand.`],
     [`il faut chercher le minimum de ${f_} à l’intérieur de [${Q3.a} ; ${Q3.b}]`,false,`Tu as cherché un extremum à l’intérieur. Sur un intervalle où ${f_} est strictement monotone, le minimum et le maximum sont aux bornes ; ce qui manque à la copie, c’est l’ordre : ${f_} décroît, donc ${f_}(${Q3.b}) d’abord.`,`${f_} est strictement décroissante : où sont son plus grand et son plus petit nombre ?`],
     [`il faut ]${ent(Q3.fb)} ; ${ent(Q3.fa)}[ : les bornes ne sont pas prises`,false,`Tu as exclu les bornes. ${f_}(${Q3.a}) et ${f_}(${Q3.b}) sont des valeurs prises : les crochets se ferment.`,`${f_}(${Q3.a}) = ${ent(Q3.fa)} : la valeur ${ent(Q3.fa)} est-elle prise ?`]])}},
-{cle:'fin',beat:10,scene:'end',set:{n:0},seq:[{p:{n:6},d:3200,w:300}],
+{cle:'fin',beat:10,scene:'end',set:{n:0},seq:[{p:{n:7},d:3600,w:300}],
   text:['Fin de la leçon « Le théorème des valeurs intermédiaires ».'],html:()=>profileHTML()}
 ];
 
