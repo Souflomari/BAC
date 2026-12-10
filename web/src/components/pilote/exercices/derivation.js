@@ -48,7 +48,6 @@ const distincts = (rep, pieges) => {
     return true;
   });
 };
-const mn = (v) => String(v).replace("-", "−");
 
 export const EXERCICES = [
   /* 1 — nombre dérivé, équation de tangente et dérivabilité en un point */
@@ -293,6 +292,7 @@ export const EXERCICES = [
       "f′(a) = 0 pris pour un extremum sans changement de signe",
       "décroissance confondue avec un signe négatif",
       "monotonie conclue sur une réunion d’intervalles",
+      "signe de f confondu avec signe de f′",
     ],
     gen(h) {
       const mode = h.pick(["cub", "min", "noext"]);
@@ -302,16 +302,17 @@ export const EXERCICES = [
         const [r1, r2] = h.pick(paires);
         const b = (-3 * (r1 + r2)) / 2, c = 3 * r1 * r2;
         const fStr = poly([1, b, c, 0]);
+        const fac = (r) => (r < 0 ? `(x + ${-r})` : r > 0 ? `(x - ${r})` : "x");
         const opts = h.melange([
           { t: `$[${r1}, ${r2}]$`, ok: true },
           { t: `$\\left]-\\infty, ${r1}\\right]$`, fb: `Le coefficient dominant de $f'(x)$ est $3 > 0$ : $f'$ est positive à l’extérieur des racines, négative entre $${r1}$ et $${r2}$.`, erreur: "signe du trinôme inversé" },
-          { t: `$[${r2}, +\\infty[$`, fb: `Pour $x > ${r2}$, les deux facteurs $(x - ${r1})$ et $(x - ${r2})$ sont positifs : $f$ y est croissante.`, erreur: "signe du trinôme inversé" },
+          { t: `$[${r2}, +\\infty[$`, fb: `Pour $x > ${r2}$, les deux facteurs $${fac(r1)}$ et $${fac(r2)}$ sont positifs : $f$ y est croissante.`, erreur: "signe du trinôme inversé" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${fStr}$, dérivable sur $\\mathbb{R}$.</p>`,
           questions: [{ type: "qcm", q: "Sur quel intervalle la fonction $f$ est-elle strictement décroissante ?", sujet: "signe de f′ et monotonie", options: opts }],
           correction: [
-            { tex: `f'(x) = 3x^2 ${b < 0 ? `- ${-2 * b}x` : b > 0 ? `+ ${2 * b}x` : ""} ${c < 0 ? `- ${-c}` : c > 0 ? `+ ${c}` : ""} = 3(x ${r1 < 0 ? `+ ${-r1}` : r1 > 0 ? `- ${r1}` : ""})(x ${r2 < 0 ? `+ ${-r2}` : r2 > 0 ? `- ${r2}` : ""})`, r: "On factorise f′(x)." },
+            { tex: `f'(x) = 3x^2 ${b < 0 ? `- ${-2 * b}x` : b > 0 ? `+ ${2 * b}x` : ""} ${c < 0 ? `- ${-c}` : c > 0 ? `+ ${c}` : ""} = 3${fac(r1)}${fac(r2)}`, r: "On factorise f′(x)." },
             { t: `$f'(x) \\le 0$ entre les racines $${r1}$ et $${r2}$, donc $f$ est strictement décroissante sur $[${r1}, ${r2}]$.` },
           ],
         };
@@ -323,7 +324,7 @@ export const EXERCICES = [
         const opts = h.melange([
           { t: `$f(x) \\ge ${m} > 0$ pour tout $x \\in \\mathbb{R}$`, ok: true },
           { t: `$f(x) \\le 0$ sur $\\left]-\\infty, ${a}\\right]$ car $f$ y décroît`, fb: `Décroître ne veut pas dire être négative : le minimum en $${a}$ vaut $${m} > 0$.`, erreur: "décroissance confondue avec un signe négatif" },
-          { t: `$f$ change de signe au point $x = ${a}$`, fb: `En $${a}$, c’est $f'$ qui change de signe ; $f(${a}) = ${m}$ reste strictement positif.`, erreur: "décroissance confondue avec un signe négatif" },
+          { t: `$f$ change de signe au point $x = ${a}$`, fb: `En $${a}$, c’est $f'$ qui change de signe ; $f(${a}) = ${m}$ reste strictement positif.`, erreur: "signe de f confondu avec signe de f′" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${poly([1, b, c])}$. Son tableau de variations indique qu’elle décroît sur $\\left]-\\infty, ${a}\\right]$ jusqu’à $f(${a}) = ${m}$, puis croît sur $[${a}, +\\infty[$.</p>`,
@@ -416,6 +417,7 @@ export const EXERCICES = [
       "convexe et concave inversés",
       "f″(a) = 0 pris pour un point d’inflexion sans changement de signe",
       "point hors du domaine pris pour un point d’inflexion",
+      "changement de signe de f″ non vu (inflexion manquée)",
     ],
     gen(h) {
       const mode = h.pick(["cub", "deg4", "pole"]);
@@ -427,7 +429,8 @@ export const EXERCICES = [
         const opts = h.melange([
           { t: `convexe sur $[${a}, +\\infty[$, point d’inflexion d’abscisse $${a}$`, ok: true },
           { t: `concave sur $[${a}, +\\infty[$, point d’inflexion d’abscisse $${a}$`, fb: `Pour $x > ${a}$, $f''(x) = 6(x ${a < 0 ? `+ ${-a}` : `- ${a}`}) > 0$ : la courbe est convexe, pas concave.`, erreur: "convexe et concave inversés" },
-          { t: `convexe sur $\\mathbb{R}$ tout entier, sans point d’inflexion`, fb: `$f''(x) = 6(x ${a < 0 ? `+ ${-a}` : `- ${a}`})$ change de signe en $${a}$ : il y a bien un point d’inflexion.`, erreur: "f″(a) = 0 pris pour un point d’inflexion sans changement de signe" },
+          { t: `convexe sur $\\mathbb{R}$ tout entier, sans point d’inflexion`, fb: `$f''(x) = 6(x ${a < 0 ? `+ ${-a}` : `- ${a}`})$ change de signe en $${a}$ : il y a bien un point d’inflexion.`, erreur: "changement de signe de f″ non vu (inflexion manquée)" },
+          { t: `concave sur $\\mathbb{R}$ tout entier, sans point d’inflexion`, fb: `$f''(x) = 6(x ${a < 0 ? `+ ${-a}` : `- ${a}`})$ est positif pour $x > ${a}$ : la courbe n’est pas concave partout, et elle change de concavité en $${a}$.`, erreur: "changement de signe de f″ non vu (inflexion manquée)" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${fStr}$, deux fois dérivable sur $\\mathbb{R}$.</p>`,
@@ -481,6 +484,8 @@ export const EXERCICES = [
       "directions asymptotiques (Ox) et (Oy) inversées",
       "lim f(x)/x confondue avec lim f(x)",
       "maximum placé au milieu sans dériver",
+      "point critique pris pour un maximum sans étudier le signe de V′",
+      "lim f(x)/x infinie lue comme une pente",
     ],
     gen(h) {
       const mode = h.pick(["br-ob", "br-axe", "optim"]);
@@ -523,8 +528,8 @@ export const EXERCICES = [
         }
         const opts = h.melange([
           { t: "branche parabolique de direction asymptotique l’axe $(Oy)$", ok: true },
-          { t: "branche parabolique de direction asymptotique l’axe $(Ox)$", fb: `Ici $f(x)/x = ${k}x \\to +\\infty$ : la courbe s’écrase contre la direction verticale $(Oy)$.`, erreur: "directions asymptotiques (Ox) et (Oy) inversées" },
-          { t: "asymptote verticale en $+\\infty$", fb: `Une asymptote verticale se produit près d’un réel fini, jamais en $+\\infty$.`, erreur: "lim f(x)/x confondue avec lim f(x)" },
+          { t: "branche parabolique de direction asymptotique l’axe $(Ox)$", fb: `Ici $f(x)/x = ${k}x - 1/x \\to +\\infty$ : la courbe s’écrase contre la direction verticale $(Oy)$.`, erreur: "directions asymptotiques (Ox) et (Oy) inversées" },
+          { t: `asymptote oblique d’équation $y = ${k}x$`, fb: `$f(x)/x = ${k}x - 1/x$ tend vers $+\\infty$ : ce n’est pas un coefficient directeur fini, donc pas d’asymptote oblique.`, erreur: "lim f(x)/x infinie lue comme une pente" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${k}x^2 - 1$ sur $\\mathbb{R}$.</p>`,
@@ -547,13 +552,13 @@ export const EXERCICES = [
           type: "nombre", q: "Pour quelle valeur de $x$ (en cm) le volume $V(x)$ est-il maximal ?", sujet: "problème d’optimisation",
           reponse: k, unite: "cm", tol: { abs: 0.005 },
           pieges: distincts(k, [
-            { v: mil, fb: `Tu as pris le milieu $${mn(mil)}$ de $[0, ${bord}]$ sans dériver. $V'(x) = 12(x - ${k})(x - ${bord})$ s’annule en $x = ${k}$.`, erreur: "maximum placé au milieu sans dériver" },
-            { v: bord, fb: `En $x = ${bord}$, la dérivée s’annule aussi, mais $V(${bord}) = 0$ est le minimum.`, erreur: "maximum placé au milieu sans dériver" },
+            { v: mil, fb: `Tu as pris le milieu $${Number.isInteger(mil) ? mil : frTex(mil, 1)}$ de $[0, ${bord}]$ sans dériver. $V'(x) = 12(x - ${k})(x - ${bord})$ s’annule en $x = ${k}$.`, erreur: "maximum placé au milieu sans dériver" },
+            { v: bord, fb: `En $x = ${bord}$, la dérivée s’annule aussi, mais $V(${bord}) = 0$ est le minimum.`, erreur: "point critique pris pour un maximum sans étudier le signe de V′" },
           ]),
         }],
         correction: [
           { tex: `V(x) = 4x^3 - ${4 * L}x^2 + ${L * L}x,\\quad V'(x) = 12(x - ${k})(x - ${bord})`, r: "On développe puis on dérive V." },
-          { t: `$V'(x) > 0$ sur $[0, ${k}[$ et $V'(x) < 0$ sur $]${k}, ${bord}]$ : le volume est maximal en $x = ${k}\\text{ cm}$ ($V(${k}) = ${vmax}\\text{ cm}^3$).` },
+          { t: `$V'(x) > 0$ sur $[0, ${k}[$ et $V'(x) < 0$ sur $]${k}, ${bord}[$ : le volume est maximal en $x = ${k}\\text{ cm}$ ($V(${k}) = ${vmax}\\text{ cm}^3$).` },
         ],
       };
     },
