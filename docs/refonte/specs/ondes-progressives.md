@@ -784,6 +784,9 @@ bible demande de le raconter avec retenue. Les ondes sismiques (Mohorovičić, L
    figure-clé se fait sur une `courbe` adaptée (photo et film comme courbes), et les quatre autres jeux deviennent
    des dessins fixes (§3.4). Un seul type à cinq jeux, ou `corde` seule nouvelle et le reste en dessins fixes ? La
    géométrie existe déjà dans l'autre moteur (`corde.ts`), ce qui réduit le coût.
+   **Tranchée le 2026-12-10 (le propriétaire a délégué la décision à la séance principale) : un seul type `corde` à
+   cinq jeux**, parce que les ondes périodiques et la propagation de la lumière le reprendront, comme `mobile`
+   pour la mécanique. Les autres points de ce §10 gardent le choix par défaut du plan.
 2. **Le découpage** : cette leçon, puis `/pilote/ondes-periodiques` (squelette au §1.5), qui prend aussi λ (SM) et
    l'état de vibration (SVT seulement ; « pour aller plus loin » en PC et SM). Une ligne à ajouter à la file.
 3. **Valeurs** : celles de `corde.ts` (v = 4,0 m·s⁻¹, bosse et rampe de 3,0 cm en 0,10 s, ralenti ×5, exagération
