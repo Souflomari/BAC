@@ -79,3 +79,16 @@ Commit relu : `df3ba7fb6b5ae8c6eaa81e98d7e9190e7d0a3832`. Décompte : 5 bloquant
 **Science.** Recalculé (node/jiti sur les outils) : toutes les étapes à clé, leurs leurres et leurs retours (café 62,457 → 62,5 ; 45,75 → 45,8 ; 29,47 → 29,5 ; 5,5 ; 3,3 ; paliers 4, 3, 5 ; C = 1 et 3 ; constantes A, B de osc-ci, delta-pos, delta-nul-ci, delta-neg-ci, bac-calc, bac-2-ci) ; courbes dpos, dnul, dneg, bac22, bac2, sm2, osc16 vérifiées par dérivation numérique. Six gabarits générés sur 3000 graines : jamais moins de trois options ni de deux pièges. Moteur non lancé (DOM requis). Non vérifiés : le tracé des tirets du champ, les graduations, le rendu KaTeX des options ; la source primaire (1701, publication anonyme de Newton, statut [S]) ; la transcription du sujet 2022 N comparée seulement à `docs/sujets` ; les étiquettes de conceptions du catalogue d'apprentissage ; l'existence d'un mécanisme du noyau pour masquer des étapes selon la filière.
 
 **Exercices.** 25 tirages par gabarit (graines 1 à 25). Lu en entier : graines 1, 7, 9 (ex. 1), 1, 3, 7 (ex. 2), 1, 5, 18 (ex. 3), 1, 2, 7, 11 (ex. 4), 1, 3, 14 (ex. 5), 1, 6 (ex. 6). `node scripts/pilotes-exercices.mjs --tirages 300` : aucun défaut signalé (il ne voit pas le `$` orphelin). Non vérifiés : la leçon elle-même, le rendu navigateur et la mise en page à 390 px, les graines au-delà de 25, `proche()` sur fractions et signes typographiques, la page `/pilote/equations-differentielles/exercices` compilée.
+
+## Vérification, tour 1
+
+- **sm-ramener, sm-changement (bloquant)** — corrigé : le moteur pose un écouteur `[data-aller]` sur la racine (retiré dans `demonter()`), et les trois règles `.lg-saut` sont dans la feuille de la leçon. Clic réel sur le bouton de sm-ramener : on passe à l’étape 27/35 « Retour à l’énigme ».
+- **osc-ci, bac-calc, bac-2-ci, sm-changement (à corriger)** — corrigé : les fonds d’étiquettes passent sous les courbes (groupe entre les tirets et les courbes) ; une étiquette de point se place sous le point quand la courbe monte ; le libellé « solution constante » de sm-changement passe sous la ligne, à gauche.
+- **fin (à corriger)** — corrigé : au téléphone, la scène de fin est masquée (classe `ed-vide`, rangée de grille réduite) et la liste `ol.acquis` porte ses numéros.
+- **fin, ligne 4 (à corriger)** — corrigé : r₁, r₂ et r₀ en indices Unicode, comme dans la leçon.
+- **bac (à corriger)** — corrigé : le leurre se lit « écrire l’équation caractéristique r² + 2r + 1 = 0 ».
+- **exercice 1 (à corriger)** — corrigé : le leurre « (x + x₀) » est toujours gardé, seul l’autre leurre est tiré au sort.
+- **eq-def (à corriger)** — corrigé : « Une fonction inconnue ».
+- **delta-pos (à corriger)** — corrigé : texte de delta-pos, delta-neg, delta-neg-ci, indice de q1 et sous-titres osc16 et cix0 construits depuis DPOS, DNEG, AYB, OSC16 et CIX0.
+- **cafe-pari (à discuter)** — non traité : T(10) donné au retour de l’étape cafe est un choix de pédagogie à trancher par le propriétaire.
+- Reste `ed-halo` : classe retirée de tNote.

@@ -17,5 +17,13 @@
 .pilote[data-pilote="equations-differentielles"] [data-pilote-scene] .ed-fond { fill: var(--st-bg); }
 
 @media (max-width: 639px) {
+  .pilote[data-pilote="equations-differentielles"] [data-pilote-scene].ed-vide { display: none; }
+  .pilote[data-pilote="equations-differentielles"] .pilote-main:has(.ed-vide) { grid-template-rows: auto auto; }
   .pilote[data-pilote="equations-differentielles"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
 }
+
+.pilote[data-pilote="equations-differentielles"] ol.acquis { list-style: decimal; }
+
+.pilote[data-pilote="equations-differentielles"] .lg-saut { margin-top: 10px; font: 700 1rem var(--font-ui); padding: 12px 16px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 2px solid var(--color-text-primary); }
+.pilote[data-pilote="equations-differentielles"] .lg-saut:hover { background: var(--color-surface-container-low); }
+.pilote[data-pilote="equations-differentielles"] .lg-saut:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }

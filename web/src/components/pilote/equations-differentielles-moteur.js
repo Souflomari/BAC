@@ -340,7 +340,7 @@ export function monterPilote(root) {
       },
       {
         cle: "delta-pos", beat: 5, scene: "ed", set: Z("dpos", { pt: 1 }), d: 1, sujet: "cas Δ > 0 avec conditions initiales",
-        text: [`Pour <i>y</i>(${x_}) = <i>A</i>e<sup>${x_}</sup> + <i>B</i>e<sup>2${x_}</sup>, on impose <i>y</i>(0) = ${T.DPOS.y0} et <i>y</i>′(0) = ${T.DPOS.yp0}. En 0, <i>A</i> + <i>B</i> = ${T.DPOS.y0} et ${co(T.DPOS.r1)}<i>A</i> + ${co(T.DPOS.r2)}<i>B</i> = ${T.DPOS.yp0}.`, { t: "Que valent les constantes <i>A</i> et <i>B</i> ?", fort: true }],
+        text: [`Pour <i>y</i>(${x_}) = <i>A</i>e<sup>${T.DPOS.r1 === 1 ? "" : T.DPOS.r1}${x_}</sup> + <i>B</i>e<sup>${T.DPOS.r2 === 1 ? "" : T.DPOS.r2}${x_}</sup>, on impose <i>y</i>(0) = ${T.DPOS.y0} et <i>y</i>′(0) = ${T.DPOS.yp0}. En 0, <i>A</i> + <i>B</i> = ${T.DPOS.y0} et ${co(T.DPOS.r1)}<i>A</i> + ${co(T.DPOS.r2)}<i>B</i> = ${T.DPOS.yp0}.`, { t: "Que valent les constantes <i>A</i> et <i>B</i> ?", fort: true }],
         pari: {
           ...VF([
             [`A = ${ent(T.DPOS.A)} et B = ${ent(T.DPOS.B)}`, true, `Oui : en soustrayant, <i>B</i> = ${ent(T.DPOS.B)}, puis <i>A</i> = ${T.DPOS.y0} − (${ent(T.DPOS.B)}) = ${ent(T.DPOS.A)}.`],
@@ -379,12 +379,12 @@ export function monterPilote(root) {
       },
       {
         cle: "delta-neg", beat: 5, scene: "ed", set: Z("dneg0"), d: 1, sujet: "cas Δ < 0 : racines complexes",
-        text: ["Pour <i>y</i>″ + 4<i>y</i>′ + 13<i>y</i> = 0, le discriminant vaut Δ = 16 − 52 = −36 &lt; 0 : les racines complexes sont <i>r</i> = −2 ± 3<i>i</i> (α = −2, β = 3).", { t: "Quelle est la forme des solutions réelles ?", fort: true }],
+        text: [`Pour <i>y</i>″ + ${T.DNEG.a}<i>y</i>′ + ${T.DNEG.b}<i>y</i> = 0, le discriminant vaut Δ = ${T.DNEG.a ** 2} − ${4 * T.DNEG.b} = ${ent(T.DNEG.a ** 2 - 4 * T.DNEG.b)} &lt; 0 : les racines complexes sont <i>r</i> = ${ent(T.DNEG.alpha)} ± ${T.DNEG.beta}<i>i</i> (α = ${ent(T.DNEG.alpha)}, β = ${T.DNEG.beta}).`, { t: "Quelle est la forme des solutions réelles ?", fort: true }],
         pari: {
           ...VF([
-            ["e<sup>−2x</sup>(A cos 3x + B sin 3x)", true, "Oui : la partie réelle α = −2 va dans l’exponentielle (amortissement) et β = 3 dans cos et sin."],
-            ["A cos 3x + B sin 3x", false, "Tu as perdu le facteur e<sup>α<i>x</i></sup> = e<sup>−2<i>x</i></sup> : sans lui, rien ne compense le terme +4<i>y</i>′.", "Où intervient la partie réelle α = −2 de la racine −2 ± 3i ?"],
-            ["e<sup>3x</sup>(A cos 2x + B sin 2x)", false, "Tu as échangé α = −2 et β = 3 : α va dans l’exponentielle, β dans cos et sin.", "Quelle est la partie réelle α et quelle est la partie imaginaire β de −2 ± 3i ?"],
+            [`e<sup>${ent(T.DNEG.alpha)}x</sup>(A cos ${T.DNEG.beta}x + B sin ${T.DNEG.beta}x)`, true, `Oui : la partie réelle α = ${ent(T.DNEG.alpha)} va dans l’exponentielle (amortissement) et β = ${T.DNEG.beta} dans cos et sin.`],
+            [`A cos ${T.DNEG.beta}x + B sin ${T.DNEG.beta}x`, false, `Tu as perdu le facteur e<sup>α<i>x</i></sup> = e<sup>${ent(T.DNEG.alpha)}<i>x</i></sup> : sans lui, rien ne compense le terme +${T.DNEG.a}<i>y</i>′.`, `Où intervient la partie réelle α = ${ent(T.DNEG.alpha)} de la racine ${ent(T.DNEG.alpha)} ± ${T.DNEG.beta}i ?`],
+            [`e<sup>${T.DNEG.beta}x</sup>(A cos ${-T.DNEG.alpha}x + B sin ${-T.DNEG.alpha}x)`, false, `Tu as échangé α = ${ent(T.DNEG.alpha)} et β = ${T.DNEG.beta} : α va dans l’exponentielle, β dans cos et sin.`, `Quelle est la partie réelle α et quelle est la partie imaginaire β de ${ent(T.DNEG.alpha)} ± ${T.DNEG.beta}i ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1300 }, { p: { note: 1 }, d: 600 }],
           apres: { tex: [["r=\\alpha\\pm i\\beta \\implies y(x)=e^{\\alpha x}\\bigl(A\\cos\\beta x+B\\sin\\beta x\\bigr)", "r = α ± iβ ⇒ y(x) = e^{αx}(A cos βx + B sin βx)"]] },
@@ -392,11 +392,11 @@ export function monterPilote(root) {
       },
       {
         cle: "delta-neg-ci", beat: 5, scene: "ed", set: Z("dneg", { pt: 1 }), d: 1, sujet: "conditions initiales avec amortissement",
-        text: [`Avec <i>y</i>(${x_}) = e<sup>−2${x_}</sup>(<i>A</i> cos 3${x_} + <i>B</i> sin 3${x_}), on impose <i>y</i>(0) = ${T.DNEG.y0} et <i>y</i>′(0) = ${ent(T.DNEG.yp0)}. Alors <i>A</i> = ${T.DNEG.A} et, par dérivée du produit, <i>y</i>′(0) = ${ent(T.DNEG.alpha)}<i>A</i> + ${T.DNEG.beta}<i>B</i>.`, { t: "Que vaut la constante <i>B</i> ?", fort: true }],
+        text: [`Avec <i>y</i>(${x_}) = e<sup>${ent(T.DNEG.alpha)}${x_}</sup>(<i>A</i> cos ${T.DNEG.beta}${x_} + <i>B</i> sin ${T.DNEG.beta}${x_}), on impose <i>y</i>(0) = ${T.DNEG.y0} et <i>y</i>′(0) = ${ent(T.DNEG.yp0)}. Alors <i>A</i> = ${T.DNEG.A} et, par dérivée du produit, <i>y</i>′(0) = ${ent(T.DNEG.alpha)}<i>A</i> + ${T.DNEG.beta}<i>B</i>.`, { t: "Que vaut la constante <i>B</i> ?", fort: true }],
         pari: {
           ...VF([
             [`B = ${ent(T.DNEG.B)}`, true, `Oui : ${ent(T.DNEG.alpha)} × ${T.DNEG.A} + ${T.DNEG.beta}<i>B</i> = ${ent(T.DNEG.yp0)} donne ${T.DNEG.beta}<i>B</i> = ${T.DNEG.beta * T.DNEG.B}, soit <i>B</i> = ${ent(T.DNEG.B)}.`],
-            [`B = ${fracTxt(T.DNEG.B_SansAlpha)}`, false, `Tu as appliqué <i>B</i> = <i>y</i>′(0)/β de l’oscillateur pur, en oubliant le terme α<i>A</i> = ${ent(T.DNEG.alpha * T.DNEG.A)} de la dérivée de e<sup>−2<i>x</i></sup>.`, `Remplace A = ${T.DNEG.A} dans ${ent(T.DNEG.alpha)}A + ${T.DNEG.beta}B = ${ent(T.DNEG.yp0)}.`],
+            [`B = ${fracTxt(T.DNEG.B_SansAlpha)}`, false, `Tu as appliqué <i>B</i> = <i>y</i>′(0)/β de l’oscillateur pur, en oubliant le terme α<i>A</i> = ${ent(T.DNEG.alpha * T.DNEG.A)} de la dérivée de e<sup>${ent(T.DNEG.alpha)}<i>x</i></sup>.`, `Remplace A = ${T.DNEG.A} dans ${ent(T.DNEG.alpha)}A + ${T.DNEG.beta}B = ${ent(T.DNEG.yp0)}.`],
             [`B = ${fracTxt(T.DNEG.B_Sgn)}`, false, `Erreur de signe sur α<i>A</i> : ${ent(T.DNEG.alpha * T.DNEG.A)} passe en +${-T.DNEG.alpha * T.DNEG.A} de l’autre côté, donc ${T.DNEG.beta}<i>B</i> = ${ent(T.DNEG.yp0)} + ${-T.DNEG.alpha * T.DNEG.A} = ${T.DNEG.beta * T.DNEG.B}.`, `Dans ${ent(T.DNEG.alpha * T.DNEG.A)} + ${T.DNEG.beta}B = ${ent(T.DNEG.yp0)}, ajoute ${-T.DNEG.alpha * T.DNEG.A} aux deux membres.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
@@ -467,7 +467,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             ["écrire l’équation caractéristique r² − 2r + 1 = 0", true, "Oui : on identifie <i>a</i> = −2 et <i>b</i> = 1, puis on résout le trinôme <i>r</i>² − 2<i>r</i> + 1 = 0."],
-            ["écrire l’équation r² + 2r + 1 = 0", false, "Les coefficients de (E) sont <i>a</i> = −2 et <i>b</i> = 1 : l’équation caractéristique est <i>r</i>² − 2<i>r</i> + 1 = 0, le signe de <i>a</i> se conserve.", "Quel est le coefficient de y′ dans (E) ?"],
+            ["écrire l’équation caractéristique r² + 2r + 1 = 0", false, "Les coefficients de (E) sont <i>a</i> = −2 et <i>b</i> = 1 : l’équation caractéristique est <i>r</i>² − 2<i>r</i> + 1 = 0, le signe de <i>a</i> se conserve.", "Quel est le coefficient de y′ dans (E) ?"],
             ["chercher une solution constante y = k", false, "Une constante vérifie <i>y</i>′ = <i>y</i>″ = 0, donc <i>k</i> = 0 : on ne trouve que la solution nulle, pas toutes les solutions de (E).", "Que donne y = k dans y″ − 2y′ + y = 0 ?"],
           ]),
           apres: { html: "(<i>r</i> − 1)² = 0 : discriminant nul, racine double <i>r</i><sub>0</sub> = 1." },
@@ -533,7 +533,7 @@ export function monterPilote(root) {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
             [`le palier vaut +${ent(T.AYB.palier)} : la solution est Ce<sup>−3x</sup> + ${ent(T.AYB.palier)}`, true, `Oui : on ne recopie jamais <i>b</i> = 12 ; le palier vaut −12/(−3) = +${ent(T.AYB.palier)}.`],
-            ["aucune erreur : la solution reste Ce<sup>−3x</sup> + 12", false, `Si <i>y</i> = ${ent(T.AYB.b)}, alors ${ent(T.AYB.a)} × ${ent(T.AYB.b)} + ${ent(T.AYB.b)} = ${ent(T.AYB.a * T.AYB.b + T.AYB.b)} ≠ 0 : ${ent(T.AYB.b)} n’est pas solution.`, "Remplace y = 12 dans y′ = −3y + 12 : l’égalité tient-elle ?"],
+            [`aucune erreur : la solution reste Ce<sup>${ent(T.AYB.a)}x</sup> + ${ent(T.AYB.b)}`, false, `Si <i>y</i> = ${ent(T.AYB.b)}, alors ${ent(T.AYB.a)} × ${ent(T.AYB.b)} + ${ent(T.AYB.b)} = ${ent(T.AYB.a * T.AYB.b + T.AYB.b)} ≠ 0 : ${ent(T.AYB.b)} n’est pas solution.`, `Remplace y = ${ent(T.AYB.b)} dans y′ = ${ent(T.AYB.a)}y + ${ent(T.AYB.b)} : l’égalité tient-elle ?`],
             [`le palier vaut −${ent(T.AYB.palier)} : la solution est Ce<sup>−3x</sup> − ${ent(T.AYB.palier)}`, false, `Attention au signe moins : −<i>b</i>/<i>a</i> = −12/(−3) = +${ent(T.AYB.palier)}.`, "Quel est le signe de −12/(−3) ?"],
           ]),
         },
@@ -655,11 +655,20 @@ export function monterPilote(root) {
       },
     };
 
+    // « Passer à la suite » (PC et SVT) : saute aux étapes communes
+    const surClic = (e) => {
+      const b = e.target.closest && e.target.closest("[data-aller]");
+      if (!b || !root.contains(b)) return;
+      const i = STEPS.findIndex((s) => s.cle === b.dataset.aller);
+      if (i >= 0) ctx.aller(i);
+    };
+    root.addEventListener("click", surClic);
+
     return {
       BEATS, STEPS, CTL, mots, profileHTML,
       reset() { resetS(); },
       plain: (s) => s.replace(/\+∞/g, " plus l’infini").replace(/−∞/g, " moins l’infini").replace(/≤/g, " inférieur ou égal à ").replace(/≥/g, " supérieur ou égal à ").replace(/≠/g, " différent de "),
-      demonter() { boucle++; clearTimeout(minuteur); },
+      demonter() { boucle++; clearTimeout(minuteur); root.removeEventListener("click", surClic); },
     };
   });
 }

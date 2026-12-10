@@ -36,6 +36,7 @@ export function scenesA(ctx, O) {
       });
     },
     render() {
+      if (this.g.ownerSVGElement) this.g.ownerSVGElement.classList.remove("ed-vide");
       const p = this.p;
       show(this.qg, p.q); show(this.qm, 1 - p.qr); show(this.qa, p.qr);
       this.qg.setAttribute("transform", `translate(0 ${(-p.r1 * 150).toFixed(1)})`);
@@ -88,7 +89,7 @@ export function scenesA(ctx, O) {
       ],
     },
     ay: {
-      titre: "Une inconnue fonction", sous: "*y*′ = 2*y* sur ℝ", xl: "*x*", yl: "*y*",
+      titre: "Une fonction inconnue", sous: "*y*′ = 2*y* sur ℝ", xl: "*x*", yl: "*y*",
       courbes: [
         COURBE(FN.ay(1), { cls: "k-a" }),
         COURBE(FN.ay(2), { cls: "k-ink", w: 2 }),
@@ -148,7 +149,7 @@ export function scenesA(ctx, O) {
       asy: { h: AYB2.palier, lab: `solution constante *y* = ${ent(AYB2.palier)}` },
     },
     cix0: {
-      titre: "Condition initiale en x₀", sous: "*y*′ = 3*y* et *y*(2) = 5", xl: "*x*", yl: "*y*",
+      titre: "Condition initiale en x₀", sous: `*y*′ = ${CIX0.a}*y* et *y*(${CIX0.x0}) = ${CIX0.y0}`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.cix0, { cls: "k-a" })],
       pts: [{ x: CIX0.x0, y: CIX0.y0, lab: `(${CIX0.x0} ; ${CIX0.y0})` }],
     },
@@ -169,7 +170,7 @@ export function scenesA(ctx, O) {
       note: `période 2π/${OSC9.om}`,
     },
     osc16: {
-      titre: "Deux conditions initiales", sous: "*y*″ + 16*y* = 0, *y*(0) = 3, *y*′(0) = 8", xl: "*x*", yl: "*y*",
+      titre: "Deux conditions initiales", sous: `*y*″ + ${OSC16.om2}*y* = 0, *y*(0) = ${OSC16.y0}, *y*′(0) = ${OSC16.yp0}`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.osc16, { dom: [0, Infinity], cls: "k-a" })],
       pts: [{ x: 0, y: OSC16.y0, lab: `(0 ; ${OSC16.y0})` }],
     },
@@ -214,7 +215,7 @@ export function scenesA(ctx, O) {
     sm2: {
       titre: "Second membre constant (SM)", sous: `*y*″ − 3*y*′ + 2*y* = ${SM2.rhs}`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.sm2, { cls: "k-a" })],
-      asy: { h: SM2.k, lab: `solution constante *y* = ${ent(SM2.k)}` },
+      asy: { h: SM2.k, lab: `solution constante *y* = ${ent(SM2.k)}`, below: true, left: true },
     },
     bac22: {
       titre: "Bac 2022, session normale", sous: "Exercice 4, questions 2-a et 2-b", xl: "*x*", yl: "*y*",
@@ -248,17 +249,19 @@ export function scenesA(ctx, O) {
       this.fldSegs = [];
       for (let i = 0; i < 70; i++) this.fldSegs.push(E("line", { class: "k-dim", "stroke-width": 1.8, "stroke-linecap": "round" }, this.fldG));
       this.asyL = E("line", { class: "k-ink", "stroke-dasharray": "9 7", "stroke-width": 2 }, this.cg);
+      // les fonds des étiquettes : au-dessus du champ et des tirets, sous les courbes
+      this.fondG = E("g", {}, this.cg);
       this.cv = [0, 1, 2].map(() => E("path", { class: "k-ink nofill", "stroke-width": 3, pathLength: 1000, "stroke-dasharray": "1000 1000", "stroke-linejoin": "round" }, this.cg));
       this.curCv = E("path", { class: "k-a nofill", "stroke-width": 3.4, "stroke-linejoin": "round" }, this.cg);
       this.curDot = E("circle", { r: 8, class: "s-a" }, this.cg);
       this.pts = [0, 1, 2, 3].map(() => E("circle", { r: 7, class: "s-a" }, this.cg));
       // chaque étiquette a un fond uni (rectangle sous le texte) : le tracé et les tirets ne la traversent pas
       // (un halo en contour se découpe par morceaux sur les lettres italiques)
-      const etiquette = (x, y, cls, anchor) => { const r = E("rect", { class: "ed-fond", rx: 3 }, g); r.style.opacity = 0; const t = fx(g, x, y, "", cls, anchor); t.__fond = r; return t; };
+      const etiquette = (x, y, cls, anchor) => { const r = E("rect", { class: "ed-fond", rx: 3 }, this.fondG); r.style.opacity = 0; const t = fx(g, x, y, "", cls, anchor); t.__fond = r; return t; };
       this.tPts = [0, 1, 2, 3].map(() => etiquette(0, 0, "t-lab s-ink", "start"));
       this.tAsy = etiquette(0, 0, "t-lab2 s-ink", "end");
       this.tLect = [0, 1].map(() => etiquette(PL.x0 + 18, PL.y0 + 30, "t-lab2 s-ink", "start"));
-      this.tNote = fx(g, PL.x1 - 18, PL.y1 - 18, "", "t-lab2 s-ink ed-halo", "end");
+      this.tNote = fx(g, PL.x1 - 18, PL.y1 - 18, "", "t-lab2 s-ink", "end");
     },
     chemin(fn, dom, W, X, Y) {
       const a = Math.max(dom[0], W.x0), b = Math.min(dom[1], W.x1);
@@ -275,6 +278,7 @@ export function scenesA(ctx, O) {
       return d;
     },
     render() {
+      if (this.g.ownerSVGElement) this.g.ownerSVGElement.classList.remove("ed-vide");
       const p = this.p, f = LIST[p.f] || LIST.cafe, W = FIG[p.f].fen(p), fi = (v) => v.toFixed(1);
       const X = (x) => PL.x0 + ((PL.x1 - PL.x0) * (x - W.x0)) / (W.x1 - W.x0);
       const Y = (y) => PL.y1 - ((PL.y1 - PL.y0) * (y - W.y0)) / (W.y1 - W.y0);
@@ -359,7 +363,11 @@ export function scenesA(ctx, O) {
         const cx = X(P.x), cy = Y(P.y);
         el.setAttribute("cx", fi(cx)); el.setAttribute("cy", fi(cy));
         const right = P.side === "r" || cx < PL.x1 - 150;
-        t.setAttribute("x", fi(cx + (right ? 12 : -12))); t.setAttribute("y", fi(Math.max(PL.y0 + 28, cy - 10)));
+        t.setAttribute("x", fi(cx + (right ? 12 : -12))); // côté où la courbe ne passe pas : sous le point si la courbe monte, au-dessus sinon
+        let monte = false;
+        const c0 = (f.courbes || [])[0];
+        if (c0 && P.x === 0) { try { monte = c0.fn(0.05) > c0.fn(0) + 1e-9; } catch (e) { /* sans objet */ } }
+        t.setAttribute("y", fi(monte ? Math.min(PL.y1 - 8, cy + 30) : Math.max(PL.y0 + 28, cy - 10)));
         t.setAttribute("text-anchor", right ? "start" : "end");
         setFx(t, P.lab || ""); show(el, vis); show(t, P.lab ? vis : 0);
       });

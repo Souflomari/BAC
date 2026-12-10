@@ -9,7 +9,7 @@ export const ACQUIS = [
   ["*y*′ = *ay* a pour solutions *y*(*x*) = *C**e*^{*ax*} (*C* ∈ ℝ).", "Une équation différentielle donne une famille ; une condition fixe *C*."],
   ["*y*′ = *ay* + *b* (*a* ≠ 0) : solutions *y*(*x*) = *C**e*^{*ax*} − *b*/*a*.", "Le palier vaut −*b*/*a*, jamais *b* seul."],
   ["*y*″ + *ω*^{2}*y* = 0 (*ω* > 0) : *A* cos(*ωx*) + *B* sin(*ωx*).", "Deux conditions initiales : *A* = *y*(0) et *B* = *y*′(0)/*ω*."],
-  ["*y*″ + *ay*′ + *by* = 0 : équation caractéristique *r*^{2} + *ar* + *b* = 0.", "Δ > 0, racines *r* et *s* : *Ae*^{*rx*} + *Be*^{*sx*} ; Δ = 0, racine double *r* : (*Ax* + *B*)*e*^{*rx*}."],
+  ["*y*″ + *ay*′ + *by* = 0 : équation caractéristique *r*^{2} + *ar* + *b* = 0.", "Δ > 0, racines *r*₁ et *r*₂ : *Ae*^{*r*₁*x*} + *Be*^{*r*₂*x*} ; Δ = 0, racine double *r*₀ : (*Ax* + *B*)*e*^{*r*₀*x*}."],
   ["Δ < 0 (*r* = α ± *i*β) : *e*^{α*x*}(*A* cos β*x* + *B* sin β*x*).", "En *x* = 0 : *A* = *y*(0) et *y*′(0) = α*A* + β*B*."],
   ["En SM, un changement de fonction *z* = *y* − *g* ramène au cours.", "Et en physique, on reconnaît les équations RC, RL et LC."],
 ];
@@ -37,6 +37,7 @@ export function scenesC(ctx, O, PIEGES) {
       this.ls = [0, 1, 2].map((i) => fx(g, 500, 390 + i * 50, "", i === 2 ? "t-lab s-dim" : "t-lab2 s-ink", "middle"));
     },
     render() {
+      if (this.g.ownerSVGElement) this.g.ownerSVGElement.classList.remove("ed-vide");
       const q = PIEGES[Math.round(this.p.qi)];
       setFx(this.tag, q.tag); setFx(this.big, q.big);
       this.ls.forEach((t, i) => {
@@ -61,7 +62,8 @@ export function scenesC(ctx, O, PIEGES) {
     },
     render() {
       const tel = typeof matchMedia === "function" && matchMedia("(max-width: 639px)").matches;
-      // au téléphone, les six acquis passent dans le panneau (texte lisible) : la scène les masque
+      // au téléphone, les six acquis passent dans le panneau (texte lisible) : la scène entière est masquée
+      if (this.g.ownerSVGElement) this.g.ownerSVGElement.classList.toggle("ed-vide", tel);
       this.items.forEach((g, i) => {
         const o = tel ? 0 : clamp(this.p.n - i, 0, 1);
         g.style.opacity = o;

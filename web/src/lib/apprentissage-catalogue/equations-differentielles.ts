@@ -56,7 +56,7 @@ export const EQUATIONS_DIFFERENTIELLES: CatalogueLecon = {
     "sm-ramener": { capacites: SM, juste: 0, options: [{ t: "Ce2x − 2x − 1", e: "aucune" }, { t: "Ce2x + 2x + 1", e: "inattention" }, { t: "Ce−2x − 2x − 1", e: "ed.signe-exposant" }] },
     "sm-changement": { capacites: SM, juste: 0, options: [{ t: "Aex + Be2x + 2", e: "aucune" }, { t: "Aex + Be2x + 4", e: "ed.palier-b" }, { t: "Aex + Be2x − 2", e: "ed.palier-signe" }] },
     "retour-cafe": { capacites: O1, juste: 0, options: [{ t: "70e−0,1t + 20", e: "aucune" }, { t: "90e−0,1t + 20", e: "ed.ci-sans-palier" }, { t: "110e−0,1t + 20", e: "inattention" }] },
-    bac: { capacites: O2, juste: 0, options: [{ t: "écrire l’équation caractéristiqu", e: "aucune" }, { t: "écrire l’équation r² + 2r + 1 =", e: "inattention" }, { t: "chercher une solution constante", e: "aucune" }] },
+    bac: { capacites: O2, juste: 0, options: [{ t: "écrire l’équation caractéristiqu", e: "aucune" }, { t: "écrire l’équation caractéristiqu", e: "inattention" }, { t: "chercher une solution constante", e: "aucune" }] },
     "bac-calc": { capacites: O2, juste: 0, options: [{ t: "B = 1 et A + B = 2", e: "aucune" }, { t: "B = 1 et A = 2", e: "inattention" }, { t: "A = 1 et A + B = 2", e: "ed.osc-a-b-echanges" }] },
     "bac-2": { capacites: O2, juste: 0, options: [{ t: "e2x(A cos 3x + B sin 3x)", e: "aucune" }, { t: "e−2x(A cos 3x + B sin 3x)", e: "inattention" }, { t: "A cos 3x + B sin 3x", e: "ed.complexe-sans-alpha" }] },
     "bac-2-ci": { capacites: O2, juste: 0, options: [{ t: "A = 1 et B = 1", e: "aucune" }, { t: "A = 1 et B = 5/3", e: "ed.osc-b-sans-omega" }, { t: "A = 1 et B = 7/3", e: "inattention" }] },
@@ -69,8 +69,8 @@ export const EQUATIONS_DIFFERENTIELLES: CatalogueLecon = {
       capacites: ["maths-sexp 1.2.23", "maths-sm 1.3.18"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "exposant mal décalé en x₀": "ed.ci-exposant-x0",
-        "condition initiale traitée en x = 0": "ed.ci-exposant-x0",
         "décalage x₀ de signe faux": "ed.ci-exposant-x0",
+        "condition initiale traitée en x = 0": "ed.ci-exposant-x0",
         "constante C oubliée": "ed.solution-unique",
         "signe de l’exposant inversé": "ed.signe-exposant",
         "équation traitée comme une primitive": "ed.comme-primitive",

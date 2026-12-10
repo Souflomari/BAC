@@ -71,11 +71,13 @@ export const EXERCICES = [
       }
       const x0 = h.pick([1, 2, 3]);
       const y0 = h.pick([2, 3, 5, 7]);
-      const dist = h.melange([
-        { t: `$y(x) = ${y0}e^{${a}x - ${x0}}$`, fb: `En $x = ${x0}$, ton exposant ne vaut pas $0$ : le facteur $${a}$ multiplie toute la parenthèse $(x - ${x0})$.`, erreur: "exposant mal décalé en x₀" },
-        { t: `$y(x) = ${y0}${expT(a)}$`, fb: `Tu as posé $C = ${y0}$ comme si la condition était donnée en $x = 0$.`, erreur: "condition initiale traitée en x = 0" },
+      const dist = [
         { t: `$y(x) = ${y0}e^{${a}(x + ${x0})}$`, fb: `Le décalage est $x - ${x0}$, pas $x + ${x0}$ : en $x = ${x0}$, ton exposant vaut $${2 * a * x0}$ au lieu de $0$.`, erreur: "décalage x₀ de signe faux" },
-      ]).slice(0, 2);
+        ...h.melange([
+          { t: `$y(x) = ${y0}e^{${a}x - ${x0}}$`, fb: `En $x = ${x0}$, ton exposant ne vaut pas $0$ : le facteur $${a}$ multiplie toute la parenthèse $(x - ${x0})$.`, erreur: "exposant mal décalé en x₀" },
+          { t: `$y(x) = ${y0}${expT(a)}$`, fb: `Tu as posé $C = ${y0}$ comme si la condition était donnée en $x = 0$.`, erreur: "condition initiale traitée en x = 0" },
+        ]).slice(0, 1),
+      ];
       const opts = sansDoublon([
         { t: `$y(x) = ${y0}e^{${a}(x - ${x0})}$`, ok: true },
         ...dist,
