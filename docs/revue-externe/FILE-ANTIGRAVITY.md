@@ -43,7 +43,7 @@ constat sur une ligne qui commence par la **clé exacte de l'étape entre accent
 | 1 | `tnt-1` | `transformations-non-totales` | `0d9fb972` | `antigravity/etalon-tnt-1` | fait | 34 | Relecture à l'aveugle en conversation neuve (51 étapes desktop/mobile + 10 gabarits d'exercices) : 10 bloquants, 21 à corriger, 7 à discuter (38 constats). |
 | 2 | `dosage-1` | `dosage` | `7756c06b` | `antigravity/etalon-dosage-1` | fait | 33 | Relecture à l'aveugle en conversation neuve (48 étapes desktop/mobile + 12 gabarits d'exercices) : 15 bloquants, 19 à corriger, 6 à discuter (40 constats). |
 | 3 | `acides-bases-1` | `acides-bases` | `d45bcc6f` | `antigravity/etalon-acides-bases-1` | fait | 32 | Relecture à l'aveugle en conversation neuve (51 étapes desktop/mobile + 12 gabarits d'exercices) : 11 bloquants, 17 à corriger, 7 à discuter (35 constats). |
-| 4 | `tnt-2` | `transformations-non-totales` | `735ba9ff` | `antigravity/etalon-tnt-2` | à faire | | |
+| 4 | `tnt-2` | `transformations-non-totales` | `735ba9ff` | `antigravity/etalon-tnt-2` | fait | 36 | Relecture à l'aveugle en conversation neuve (52 étapes desktop/mobile + 10 gabarits d'exercices) : 12 bloquants, 18 à corriger, 7 à discuter (37 constats). |
 
 ## Lot 6 — leçons complètes (flux [`lecon-complete`](../../.agents/skills/lecon-complete/SKILL.md), modèle : Neon)
 
