@@ -45,7 +45,7 @@ const KY = PXM * EXAG;                                     // pixels par mètre 
 const X = (m) => XS + m * PXM;
 const YR = YT + 56, YCOTE = YR + 62;                       // la règle, la cote du front
 const YP = 540, KP = KY / 2, YPC = 575;                    // la bande d'une photo plus ancienne, sa cote
-const XF0 = 120, PXS = 550, YF = 560, KF = 3000;           // le film : t en s, y en m
+const XF0 = 120, PXS = 550, YF = 550, KF = 3000;           // le film : t en s, y en m
 const TF = (t) => XF0 + t * PXS;
 const XC0 = 650, PXC = 410, YCN = 215, KC = 2300;          // le film en coin
 const TC = (t) => XC0 + t * PXC;
@@ -130,8 +130,8 @@ scene("corde", {
     this.fYsL = lab(F, 0, 0, "*y*_{S}", "op-g s-ink", "middle", 30);
     this.fYmL = lab(F, 0, 0, "*y*_{M}", "op-g s-a", "middle", 30);
     this.dec = E("g", {}, F);
-    this.decG1 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 20" });   // 60 de long : un trait court sous l’axe, un blanc sur les nombres, un trait vers la flèche
-    this.decG2 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 20" });
+    this.decG1 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 14" });   // 60 de long : un trait court sous l’axe, un blanc sur les nombres, un trait vers la flèche
+    this.decG2 = line(this.dec, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "12 28 14" });
     this.decD = dbl(this.dec, "", "k-a", "droite");
     /* le film en coin */
     const K = (this.K = E("g", {}, C));
@@ -298,7 +298,7 @@ scene("corde", {
     /* les deux flèches de vitesse */
     if (p.fl) {
       const d = p.rub[0], x = X(d ? d.x : 1.2), y = yAt(d ? d.x : 1.2);
-      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x - 18, y - 50); this.flVt.setAttribute("text-anchor", "end"); setFx(this.flVt, `ruban : ${fr(V_RUBAN, 2)} m·s^{−1}`);
+      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x - 56, y - 50); this.flVt.setAttribute("text-anchor", "end"); setFx(this.flVt, `ruban : ${fr(H / T_MONTEE, 2)} m·s^{−1}`);
       const xh = X(front(p.t, p.t0)) + 26;
       setL(this.flH, xh, YT - 36, xh + 120, YT - 36); setT(this.flHt, xh, YT - 54); setFx(this.flHt, `bosse : ${fr(V, 1)} m·s^{−1}`);
     }
@@ -324,7 +324,7 @@ scene("corde", {
       show(this.fYm, p.ym && xm ? 1 : 0);
       if (!(p.ym && xm)) show(this.fYmL, 0);
       /* la double flèche de τ, du début de y_S au début de y_M */
-      const a0 = p.t0, a1 = debut(xm || FILM.x, p.t0), yy = YF + 60;
+      const a0 = p.t0, a1 = debut(xm || FILM.x, p.t0), yy = YF + 54;
       setL(this.decG1, TF(a0), YF, TF(a0), yy); setL(this.decG2, TF(a1), YF, TF(a1), yy);
       this.decD.set(TF(a0), TF(a1), yy, `τ = ${fr(a1 - a0, 2)} s`);
       show(this.dec, p.dec > 0.5 ? 1 : 0);
