@@ -80,8 +80,8 @@ vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
 | # | Leçon | Branche | État | PR | Bilan |
 |---|---|---|---|---|---|
 | 1 | dipole-rc | `antigravity/cles-dipole-rc` | à faire | | |
-| 2 | dipole-rl | `antigravity/cles-dipole-rl` | à faire | | |
-| 3 | radioactivite | `antigravity/cles-radioactivite` | à faire | | |
+| 2 | dipole-rl | `antigravity/cles-dipole-rl` | fait | 40 | 152/152 accords (35 leçon, 117 exercices ; 14 écrans et 21 figures lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
+| 3 | radioactivite | `antigravity/cles-radioactivite` | fait | 39 | 122/122 accords (17 leçon, 105 exercices ; 6 écrans et 9 figures lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
 | 4 | noyaux | `antigravity/cles-noyaux` | à faire | | |
 | 5 | transformations-non-totales | `antigravity/cles-transformations-non-totales` | à faire | | |
 | 6 | logarithme | `antigravity/cles-logarithme` | à faire | | |
