@@ -57,7 +57,7 @@ export default {
       "toute répétition prise pour périodique": L("sinus-periodique"),
       "T et λ confondues": L("t-lambda-confondues"),
       "N et T confondues": L("n-t-confondues"),
-      "condition de diffraction trop restrictive": L("diff-condition-inversee"),
+      "amplitude prise pour la longueur d’onde": L("diff-condition-inversee"),
       "forme de l’onde diffractée mal décrite": L("diff-condition-inversee"),
       "période prise pour une grandeur qui change avec la distance": L("periode-varie-distance"),
       "N prise pour un nombre de crêtes par mètre": L("t-lambda-confondues"),

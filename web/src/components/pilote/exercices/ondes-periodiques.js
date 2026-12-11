@@ -54,7 +54,7 @@ const txt = (x, y, s, a = "middle", c = ENCRE, fs = 17) => `<text x="${x.toFixed
 const f1 = (x) => Number(x.toFixed(2)).toString().replace(".", ",");
 const svg = (w, h, aria, corps) => `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${aria}" style="max-width:${w}px;display:block;margin:8px 0">${corps}</svg>`;
 /** une double flèche horizontale cotée */
-const cote = (x1, x2, y, s, c = ENCRE) => `${ln(x1, y, x2, y, 1, 1.8, c)}${ln(x1, y - 6, x1, y + 6, 1, 1.8, c)}${ln(x2, y - 6, x2, y + 6, 1, 1.8, c)}${txt((x1 + x2) / 2, y - 9, s, "middle", c).replace("<text ", '<text style="stroke:var(--st-bg,#fff);stroke-width:4px;paint-order:stroke" ')}`;
+const cote = (x1, x2, y, s, c = ENCRE) => `${ln(x1, y, x2, y, 1, 1.8, c)}${ln(x1, y - 6, x1, y + 6, 1, 1.8, c)}${ln(x2, y - 6, x2, y + 6, 1, 1.8, c)}${txt((x1 + x2) / 2, y - 9, s, "middle", c).replace("<text ", '<text style="stroke:var(--color-surface-base,#fff);stroke-width:4px;paint-order:stroke" ')}`;
 
 /** une coupe verticale de la surface de l'eau : le front M est à m longueurs d'onde de S ; la cote couvre k intervalles entre crêtes */
 function svgCoupe({ m: mm, a, k, texte, ech }) {
@@ -127,7 +127,7 @@ export const EXERCICES = [
     titre: "Période, fréquence, onde sinusoïdale, diffraction, milieu dispersif",
     niveau: 1,
     capacites: C("1.1.2.1", "1.1.2.2", "1.1.2.4", "1.1.2.5", "1.1.2.6"),
-    erreurs: ["condition de diffraction inversée", "condition de diffraction trop restrictive", "forme de l’onde diffractée mal décrite", "la diffraction change λ, N ou v", "dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "toute onde périodique prise pour sinusoïdale", "toute répétition prise pour périodique", "T et λ confondues", "N et T confondues", "période prise pour une grandeur qui change avec la distance", "N prise pour un nombre de crêtes par mètre", "distance parcourue depuis la source prise pour λ"],
+    erreurs: ["condition de diffraction inversée", "amplitude prise pour la longueur d’onde", "forme de l’onde diffractée mal décrite", "la diffraction change λ, N ou v", "dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "toute onde périodique prise pour sinusoïdale", "toute répétition prise pour périodique", "T et λ confondues", "N et T confondues", "période prise pour une grandeur qui change avec la distance", "N prise pour un nombre de crêtes par mètre", "distance parcourue depuis la source prise pour λ"],
     gen(h) {
       const POOL = [
         { q: "Une onde progressive périodique est une onde dont la source…", ok: "répète le même mouvement à intervalles de temps égaux",
@@ -143,7 +143,7 @@ export const EXERCICES = [
         { q: "Lors de la diffraction d’une onde, la fréquence, la longueur d’onde et la célérité…", ok: "ne sont pas modifiées",
           faux: [{ t: "sont toutes modifiées", fb: "La diffraction change la forme de l’onde, pas ses grandeurs : $N$, $\\lambda$ et $v$ restent ce qu’elles étaient.", erreur: "la diffraction change λ, N ou v" }, { t: "ne changent pas, sauf la longueur d’onde", fb: "La longueur d’onde ne change pas non plus : $\\lambda = v/N$ avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }], sujet: "onde diffractée", g: "invariants" },
         { q: "Une onde de longueur d’onde $\\lambda$ rencontre une ouverture de largeur $a$. La diffraction est nette quand…", ok: "$a$ est inférieure ou égale à $\\lambda$",
-          faux: [{ t: "$a$ est supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit. La condition est $a \\leqslant \\lambda$.", erreur: "condition de diffraction inversée" }, { t: "$a$ est très inférieure à $\\lambda$", fb: "La condition est $a \\leqslant \\lambda$, pas seulement $a$ très inférieure à $\\lambda$ : à $a=\\lambda$, la diffraction est déjà nette.", erreur: "condition de diffraction trop restrictive" }], sujet: "condition de diffraction" },
+          faux: [{ t: "$a$ est supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit. La condition est $a \\leqslant \\lambda$.", erreur: "condition de diffraction inversée" }, { t: "$a$ est inférieure ou égale à l’amplitude de l’onde", fb: "Tu as comparé $a$ à l’amplitude. La diffraction dépend de la longueur d’onde : la condition est $a \\leqslant \\lambda$.", erreur: "amplitude prise pour la longueur d’onde" }], sujet: "condition de diffraction" },
         { q: "« Dans un même milieu, la diffraction modifie la longueur d’onde. » Cette affirmation est…", ok: "fausse : $\\lambda$ ne change pas",
           faux: [{ t: "vraie : l’onde ressort plus serrée de la fente", fb: "L’onde ne ressort pas plus serrée : ses crêtes restent espacées de $\\lambda = v/N$, avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }, { t: "vraie : la célérité augmente dans la fente", fb: "La célérité dépend du milieu, le même des deux côtés de la fente.", erreur: "la diffraction change λ, N ou v" }], sujet: "la diffraction ne change pas λ", g: "invariants" },
         { q: "Un milieu est dispersif si…", ok: "la célérité de l’onde y dépend de sa période",

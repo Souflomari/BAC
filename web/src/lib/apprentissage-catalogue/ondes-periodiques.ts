@@ -88,7 +88,7 @@ export const ONDES_PERIODIQUES: CatalogueLecon = {
         "forme de l’onde diffractée mal décrite": "ondes.diff-condition-inversee",
         "T et λ confondues": "ondes.t-lambda-confondues",
         "distance parcourue depuis la source prise pour λ": "ondes.t-lambda-confondues",
-        "condition de diffraction trop restrictive": "ondes.diff-condition-inversee",
+        "amplitude prise pour la longueur d’onde": "ondes.diff-condition-inversee",
         "condition de diffraction inversée": "ondes.diff-condition-inversee",
         "période prise pour une grandeur qui change avec la distance": "ondes.periode-varie-distance",
       },

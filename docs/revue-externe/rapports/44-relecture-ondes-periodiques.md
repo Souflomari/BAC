@@ -242,3 +242,9 @@ Quatre points « à corriger » traités, un « à discuter » traité, un laiss
 
 Contrôles (après la dernière modification) : build, parcours 1280 et 390 (31/31, 0 défaut), fuites (0, plafond 0), règles, exercices (2400 tirages), captures d'exercices 390 (0 défaut), token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue strict (0 écart), typo : tous verts.
 Non vérifié : thème sombre (halo `var(--st-bg)`), parcours SVT, mauvaises réponses, ex5 forme 3 dans la page avec KaTeX (rendu SVG isolé seulement).
+
+## Reprise en séance, après la vérification du tour 2
+
+- **exercice 1 (bloquant, corrigé)** : le piège « $a$ est très inférieure à $\lambda$ » était une phrase vraie. Il devient « $a$ est inférieure ou égale à l’amplitude de l’onde », de même forme que la bonne réponse ; erreur « amplitude prise pour la longueur d’onde ». Catalogue et spec mis à jour (`--strict` : 0 écart).
+- **halo des cotes (corrigé)** : `cote` prend `var(--color-surface-base)`, défini sur la page des exercices dans les deux thèmes, au lieu de `--st-bg`, absent de cette page (blanc en thème sombre).
+- Laissés à discuter : profil de la fente de 4 mm à `montage-us`, règle de gauche de `diffractee-pari`, étiquette « 0,5 cm » de l’exercice 5.
