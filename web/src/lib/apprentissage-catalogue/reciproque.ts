@@ -65,7 +65,7 @@ export const RECIPROQUE: CatalogueLecon = {
     "bac-sm-signe": { capacites: RO, juste: 0, options: [{ t: "f‴(x) = 4(3 − x)e−x > 0 sur [0,", e: "aucune" }, { t: "f‴(x) = 4(x − 1)e−x ≤ 0 sur [0,", e: "rec.signe-perdu" }, { t: "f‴(x) = −4e−x < 0 sur [0, 1]", e: "der.produit-uv" }] },
     "bac-sm-fin": { capacites: RO, juste: 0, options: [{ t: "f″(x) < 0 avant x0, > 0 après :", e: "aucune" }, { t: "f″(x) > 0 pour tout x ≠ x0 de [0", e: "rec.quotient-signe-denominateur" }, { t: "x0 n’est pas connu : on ne peut", e: "rec.c-calcule" }] },
     q1: { capacites: EX, juste: 0, options: [{ t: "fausse : f⁻¹(9) est le x tel que", e: "aucune" }, { t: "juste : f⁻¹ se lit « f puissance", e: "rec.inverse-prise-pour-reciproque" }, { t: "fausse : f⁻¹(9) vaut 1/9, pas 1/", e: "rec.inverse-prise-pour-reciproque" }] },
-    q2: { capacites: EX, juste: 0, options: [{ t: "fausse : J se calcule, f⁻¹ est d", e: "aucune" }, { t: "juste : f⁻¹ est définie là où f", e: "rec.j-recopie" }, { t: "fausse : il faut [3 ; −5], dans", e: "rec.bornes-j-ordre" }] },
+    q2: { capacites: EX, juste: 0, options: [{ t: "fausse : J se calcule, J = f([0", e: "aucune" }, { t: "juste : f⁻¹ est définie là où f", e: "rec.j-recopie" }, { t: "fausse : il faut [3 ; −5], dans", e: "rec.bornes-j-ordre" }] },
     q3: { capacites: DE, juste: 0, options: [{ t: "fausse : on dérive g en l’antécé", e: "aucune" }, { t: "juste : g′(1) = 0 donne une tang", e: "rec.derivee-au-mauvais-point" }, { t: "fausse : g′(1) = 0 donne (g⁻¹)′(", e: "rec.pente-gardee" }] },
   },
   gabarits: {

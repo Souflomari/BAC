@@ -211,7 +211,7 @@ export function monterPilote(root) {
       },
       {
         cle: "asymptote", beat: 3, scene: "reflet", set: Z("h2", { cb: 1, as: 1, diag: 1 }), d: 1, sujet: "l’asymptote dans le miroir",
-        text: [`<i>h</i> est continue et strictement croissante sur ]0 ; +∞[ ; elle admet une réciproque définie sur ]−∞ ; ${ent(T.H2.c)}[.`, `On a ${M("\\lim_{x\\to+\\infty}h(x)=2", "lim_{x→+∞} h(x) = 2")}.`, { t: `Sa symétrique, pour la courbe de <i>h</i>⁻¹ :`, fort: true }],
+        text: [`<i>h</i> est continue et strictement croissante sur ]0 ; +∞[ : elle admet une réciproque.`, `On a ${M("\\lim_{x\\to+\\infty}h(x)=2", "lim_{x→+∞} h(x) = 2")}.`, { t: `Sa symétrique, pour la courbe de <i>h</i>⁻¹ :`, fort: true }],
         pari: {
           ...VF([
             [`l’asymptote verticale <i>x</i> = ${ent(T.H2.c)}`, true, `Oui : l’asymptote <i>y</i> = ${ent(T.H2.c)} devient <i>x</i> = ${ent(T.H2.c)} dans la symétrie par rapport à la première bissectrice.`],
@@ -219,7 +219,7 @@ export function monterPilote(root) {
             [`l’asymptote verticale <i>x</i> = 0`, false, `<i>x</i> = 0 est déjà asymptote à la courbe de <i>h</i>. Le miroir ne laisse pas les axes en place.`, `Le miroir laisse-t-il les axes en place ?`],
           ]),
           reveal: [{ p: { rf: 1 }, d: 1500 }, { p: { as2: 1 }, d: 700 }],
-          apres: { html: `Dans la symétrie par rapport à la première bissectrice, l’asymptote <i>y</i> = ${ent(T.H2.c)} devient <i>x</i> = ${ent(T.H2.c)}.` },
+          apres: { html: `Dans la symétrie par rapport à la première bissectrice, l’asymptote <i>y</i> = ${ent(T.H2.c)} devient <i>x</i> = ${ent(T.H2.c)}. <i>h</i>⁻¹ est définie sur ]−∞ ; ${ent(T.H2.c)}[.` },
         },
       },
 
@@ -470,7 +470,7 @@ export function monterPilote(root) {
       },
       {
         cle: "iaf-borne", beat: 8, scene: "der", set: Z("rac9", { cb: 1, cd: 1, pa: 1, tn: 1 }), d: 1, sujet: "l’inégalité des accroissements finis",
-        text: [`Conséquence du théorème, l’[[iaf|inégalité des accroissements finis]] : si |<i>f</i>′(${x_})| ≤ <i>k</i> sur <i>I</i>, alors |<i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>)| ≤ <i>k</i>|<i>b</i> − <i>a</i>| pour <i>a</i> et <i>b</i> dans <i>I</i>.`, `Désormais <i>k</i> est une constante. Sur [${ent(T.IAF.x)} ; +∞[, <i>s</i>′(${x_}) = 1/(2√${x_}) ≤ ${inv(1 / T.IAF.k)}.`, { t: "Donc…", fort: true }],
+        text: [`Conséquence du théorème, l’[[iaf|inégalité des accroissements finis]] : si |<i>f</i>′(${x_})| ≤ <i>k</i> sur <i>I</i>, alors |<i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>)| ≤ <i>k</i>|<i>b</i> − <i>a</i>| pour <i>a</i> et <i>b</i> dans <i>I</i>.`, `Désormais <i>k</i> est une constante. Sur [${ent(T.IAF.x)} ; +∞[, <i>s</i>′(${x_}) = 1/(2√${x_}) ≤ ${inv(1 / T.IAF.k)}.`, { t: `Que donne l’inégalité pour √${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ?`, fort: true }],
         pari: {
           ...VF([
             [`√${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ≤ ${fr(T.IAF.borne, 2)}`, true, `Oui : ${inv(1 / T.IAF.k)} × ${fr(T.IAF.h, 1)} = ${fr(T.IAF.borne, 2)}. On borne sans calculer √${fr(T.IAF.x + T.IAF.h, 1)}.`],
@@ -498,7 +498,7 @@ export function monterPilote(root) {
         text: [`Pour <i>w</i>(${x_}) = √(${x_} + 2), la suite <i>u</i><sub><i>n</i>+1</sub> = <i>w</i>(<i>u</i><sub><i>n</i></sub>), <i>u</i><sub>0</sub> = ${T.SUITE.u0}, s’approche de α = ${ent(T.SUITE.al)}.`],
         deriv: [
           { tex: `\\alpha=w(\\alpha),\\ \\text{donc }u_{n+1}-\\alpha=w(u_n)-w(\\alpha)`, alt: "α = w(α), donc u_{n+1} − α = w(u_n) − w(α)", r: `<i>w</i>(${ent(T.SUITE.al)}) = √${ent(T.SUITE.al ** 2)} = ${ent(T.SUITE.al)}.` },
-          { tex: `u_n\\text{ et }\\alpha\\text{ sont dans }I=[0\\,;+\\infty[`, alt: "u_n et α sont dans I = [0 ; +∞[", r: "Que u_n soit dans I se montre par récurrence, admis ici." },
+          { tex: `u_n\\text{ et }\\alpha\\text{ sont dans }I=[0\\,;+\\infty[`, alt: "u_n et α sont dans I = [0 ; +∞[", r: `Que <i>u</i><sub><i>n</i></sub> soit dans <i>I</i> se montre par récurrence, admis ici.` },
           { tex: `\\text{sur }I,\\ |w'(x)|=\\dfrac{1}{2\\sqrt{x+2}}\\le\\dfrac{1}{2}`, alt: "sur I, |w′(x)| = 1/(2√(x + 2)) ≤ 1/2", r: "√(x + 2) ≥ √2 ≥ 1." },
         ],
         pari: {
@@ -565,7 +565,7 @@ export function monterPilote(root) {
         ]) + ADMIS("2-a supposée traitée. (e<sup>−x</sup>)′ = −e<sup>−x</sup> ; e<sup>−x</sup> &gt; 0 ; e⁰ = 1.", "dérivée de e<sup>−x</sup>, e⁰"),
         pari: {
           ...VF([
-            [`vérifier que <i>f</i>′ est continue sur [0, 1], dérivable sur ]0, 1[, et <i>f</i>′(0) = <i>f</i>′(1)`, true, `Oui : Rolle a trois hypothèses, à vérifier pour <i>f</i>′ : continuité sur [0, 1], dérivabilité sur ]0, 1[, mêmes valeurs aux bornes.`],
+            [`vérifier que <i>f</i>′ est continue sur [0, 1], dérivable en tout point de ]0, 1[, et <i>f</i>′(0) = <i>f</i>′(1)`, true, `Oui : Rolle a trois hypothèses, à vérifier pour <i>f</i>′ : continuité sur [0, 1], dérivabilité sur ]0, 1[, mêmes valeurs aux bornes.`],
             [`vérifier que <i>f</i>′(0) = <i>f</i>′(1) = 0, puis conclure que <i>f</i>″ s’annule dans ]0, 1[`, false, `Tu as oublié la continuité et la dérivabilité de <i>f</i>′ : sans elles, la copie perd des points, même si <i>f</i>′(0) = <i>f</i>′(1).`, "Rolle a trois hypothèses. Combien en vérifies-tu ?"],
             [`calculer <i>f</i>″ en dérivant <i>f</i>′, puis résoudre l’équation <i>f</i>″(${x_}) = 0 dans ]0, 1[`, false, `Tu as voulu calculer <i>x</i><sub>0</sub> : l’équation (x − 2)e<sup>−x</sup> + 1 = 0 ne se résout pas à la main, et le théorème ne le demande pas.`, "(x − 2)e^{−x} + 1 = 0 se résout-il à la main ?"],
           ]),
@@ -631,7 +631,7 @@ export function monterPilote(root) {
         verifie: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1500 }],
           ...VF([
-            [`fausse : <i>J</i> se calcule, ${FI} est définie sur ${f_}([${T.Q2.a} ; ${T.Q2.b}]) = [${ent(T.Q2.fb)} ; ${ent(T.Q2.fa)}]`, true, `Oui : ${f_} décroît de ${ent(T.Q2.fa)} à ${ent(T.Q2.fb)}, donc <i>J</i> = [${ent(T.Q2.fb)} ; ${ent(T.Q2.fa)}], du plus petit au plus grand.`],
+            [`fausse : <i>J</i> se calcule, <i>J</i> = ${f_}([${T.Q2.a} ; ${T.Q2.b}]) = [${ent(T.Q2.fb)} ; ${ent(T.Q2.fa)}]`, true, `Oui : ${f_} décroît de ${ent(T.Q2.fa)} à ${ent(T.Q2.fb)}, donc <i>J</i> = [${ent(T.Q2.fb)} ; ${ent(T.Q2.fa)}], du plus petit au plus grand.`],
             [`juste : ${FI} est définie là où ${f_} est définie`, false, `Tu as recopié <i>I</i> : ${FI} est définie sur l’ensemble des valeurs de ${f_}.`, `<i>J</i> est l’ensemble des valeurs de ${f_}. Que valent ${f_}(${T.Q2.a}) et ${f_}(${T.Q2.b}) ?`],
             [`fausse : il faut [${ent(T.Q2.fa)} ; ${ent(T.Q2.fb)}], dans l’ordre de ${T.Q2.a} puis ${T.Q2.b}`, false, `Tu as rangé les bornes dans l’ordre de ${T.Q2.a} puis ${T.Q2.b}. ${f_} décroît : l’intervalle s’écrit du plus petit au plus grand.`, `Dans [a ; b], lequel est le plus petit des deux nombres ?`],
           ]),

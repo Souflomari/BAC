@@ -50,3 +50,9 @@
 /* l encadre admis ici est replie : le resume dit ce qu il contient, un clic l ouvre */
 .pilote[data-pilote="reciproque"] .rc-admis summary { cursor: pointer; font-weight: 700; }
 .pilote[data-pilote="reciproque"] .rc-admis p { margin: 8px 0 0; }
+
+/* le titre de la leçon est long : au-dessus de 900 px, la barre des parties tient avant « Exercices » */
+@media (min-width: 900px) {
+  .pilote[data-pilote="reciproque"] .pilote-titre strong { font-size: 1.25rem; }
+  .pilote[data-pilote="reciproque"] .beats { gap: 5px; }
+}

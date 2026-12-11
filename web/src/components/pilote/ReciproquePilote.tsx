@@ -26,7 +26,7 @@ export function ReciproquePilote() {
             glisser le volume, et deux questions restent ouvertes jusqu’au retour de l’énigme.
           </li>
           <li>
-            <b>Défaire une fonction.</b> Une fonction continue et strictement monotone se défait : son intervalle image, sa
+            <b>Défaire une fonction.</b> Une fonction continue et strictement monotone se défait&#8239;: son intervalle image, sa
             courbe (le reflet dans la droite <i>y</i> = <i>x</i>), sa pente (<i>m</i> devient 1/<i>m</i>) et la formule de sa dérivée.
           </li>
           <li>

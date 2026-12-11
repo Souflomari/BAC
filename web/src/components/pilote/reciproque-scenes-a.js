@@ -271,7 +271,7 @@ const corde = (titre, sous) => ({
     { kind: "par", m: CORDE.m, from: [CORDE.a, CORDE.fa], to: [CORDE.c, CORDE.fc], key: "par", vis: "par", cls: "k-a", w: 3.4 },
     { kind: "v", x: CORDE.mil, vis: "mil", cls: "k-dim", dash: "7 6", w: 2.2, lab: "milieu", at: [CORDE.mil, 0.35], dx: 0, dy: 0, an: "middle" },
   ],
-  labs: [{ x: 2.45, y: 1.05, txt: "pente de la corde", vis: "tl", dx: 0, dy: 40, an: "start" }, { x: CORDE.c, y: CORDE.fc, txt: "*f*′(*c*)", vis: "tl", dx: -14, dy: -16, an: "end" }],
+  labs: [{ x: 2.6, y: 1.6, txt: "pente de la corde", vis: "tl", dx: 0, dy: 40, an: "start" }, { x: CORDE.c, y: CORDE.fc, txt: "*f*′(*c*)", vis: "tl", dx: -14, dy: -16, an: "end" }],
 });
 JEUX.corde = corde("Une corde", "*s*(*x*) = √*x* sur [1 ; 4]");
 JEUX.tafe = {

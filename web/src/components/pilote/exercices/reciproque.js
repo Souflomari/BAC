@@ -30,7 +30,7 @@ const pgcd = (x, y) => (y ? pgcd(y, x % y) : Math.abs(x));
 /** un entier, un décimal exact ou une fraction simplifiée, pour KaTeX */
 const nb = (x) => {
   if (Number.isInteger(x)) return String(x);
-  for (let d = 2; d <= 64; d++) {
+  for (let d = 2; d <= 720; d++) {
     const n = Math.round(x * d);
     if (Math.abs(x * d - n) < 1e-9) { const g = pgcd(Math.abs(n), d), N = n / g, D = d / g; return D === 1 ? String(N) : N < 0 ? `-\\dfrac{${-N}}{${D}}` : `\\dfrac{${N}}{${D}}`; }
   }
@@ -38,6 +38,8 @@ const nb = (x) => {
 };
 /** un entier relatif entre accolades quand il est négatif : pour une borne d'intervalle */
 const br = (x) => (x < 0 ? `{${nb(x)}}` : nb(x));
+/** un décimal à une décimale, à la virgule : 36{,}1 */
+const dec1 = (x) => frTex(x, 1);
 const INF = "+\\infty";
 const MINF = "{-\\infty}";
 /** un intervalle : ouvert ou fermé à chaque bout, avec les bornes réelles ou infinies */
@@ -378,6 +380,7 @@ export const EXERCICES = [
         const gb = gp(b);
         if (b < p || gb === 0 || Math.abs(1 / ga) === Math.abs(1 / gb)) continue;
         const gp0 = g(p);
+        if (gp0 === p) continue;
         const I = `[${p} ; +\\infty[`;
         const J = `[${gp0} ; +\\infty[`;
         const q1 = {
@@ -541,13 +544,13 @@ export const EXERCICES = [
         let enonce, qk, okk, fk, qi, oki, fi, corr;
         if (kind === "racine") {
           const n = h.int(2, 6), e = h.pick([1, 2, 3]) / 10, k = 1 / (2 * n);
-          enonce = `<p>Soit $f(x) = \\sqrt{x}$ sur $I = [${n * n} \\, ; +\\infty[$. On compare $f(${nb(n * n + e)})$ et $f(${n * n})$.</p>`;
+          enonce = `<p>Soit $f(x) = \\sqrt{x}$ sur $I = [${n * n} \\, ; +\\infty[$. On compare $f(${dec1(n * n + e)})$ et $f(${n * n})$.</p>`;
           qk = `Quel est le plus petit $k$ tel que $|f'(x)| \\leq k$ sur $I$ ?`; okk = `$${nb(k)}$`;
           fk = [{ t: `$${nb(1 / (2 * (n + 1)))}$`, fb: `Tu as pris $|f'|$ en un point à droite de ${n * n} : $|f'|$ y est plus petite que sur le reste de $I$. Elle est la plus grande en ${n * n}.`, erreur: "k pris égal au plus grand f′ d’une fonction décroissante" }, { t: `$${nb(1 / (2 * n * n))}$`, fb: `Tu as oublié la racine : $f'(x) = \\dfrac{1}{2\\sqrt{x}}$ vaut $\\dfrac{1}{${2 * n}}$ en $${n * n}$, pas $\\dfrac{1}{${2 * n * n}}$.`, erreur: "k oublié" }, { t: `$${nb(n)}$`, fb: "Tu as pris la valeur de la racine : $k$ majore $|f'|$, pas $f$.", erreur: "k oublié" }];
-          qi = `Que donne l’inégalité des accroissements finis pour $f(${nb(n * n + e)}) - f(${n * n})$ ?`;
-          oki = `$0 \\leq \\sqrt{${nb(n * n + e)}} - ${n} \\leq ${nb(k * e)}$`;
-          fi = [{ t: `$0 \\leq \\sqrt{${nb(n * n + e)}} - ${n} \\leq ${nb(e)}$`, fb: "Tu as oublié la borne $k$ : l’inégalité est $|f(b) - f(a)| \\leq k\\,|b - a|$.", erreur: "k oublié" }, { t: `$\\sqrt{${nb(n * n + e)}} - ${n} = ${nb(k * e)}$`, fb: "Le théorème donne une inégalité, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }, { t: `$0 \\leq \\sqrt{${nb(n * n + e)}} - ${n} \\leq ${nb(e / (2 * (n + 1)))}$`, fb: `Tu as pris un $k$ trop petit : $\\dfrac{1}{${2 * (n + 1)}}$ ne majore pas $|f'|$ sur $I$ (elle vaut $\\dfrac{1}{${2 * n}}$ en $${n * n}$).`, erreur: "k pris égal au plus grand f′ d’une fonction décroissante" }];
-          corr = [{ tex: `f'(x) = \\dfrac{1}{2\\sqrt{x}} \\leq \\dfrac{1}{${2 * n}}`, r: `sur $I$, $\\sqrt{x} \\geq ${n}$` }, { tex: `0 \\leq \\sqrt{${nb(n * n + e)}} - ${n} \\leq \\dfrac{1}{${2 * n}} \\times ${nb(e)} = ${nb(k * e)}`, r: "l’inégalité des accroissements finis" }];
+          qi = `Que donne l’inégalité des accroissements finis pour $f(${dec1(n * n + e)}) - f(${n * n})$ ?`;
+          oki = `$0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq ${nb(k * e)}$`;
+          fi = [{ t: `$0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq ${dec1(e)}$`, fb: "Tu as oublié la borne $k$ : l’inégalité est $|f(b) - f(a)| \\leq k\\,|b - a|$.", erreur: "k oublié" }, { t: `$\\sqrt{${dec1(n * n + e)}} - ${n} = ${nb(k * e)}$`, fb: "Le théorème donne une inégalité, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }, { t: `$0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq ${nb(e / (2 * (n + 1)))}$`, fb: `Tu as pris un $k$ trop petit : $\\dfrac{1}{${2 * (n + 1)}}$ ne majore pas $|f'|$ sur $I$ (elle vaut $\\dfrac{1}{${2 * n}}$ en $${n * n}$).`, erreur: "k pris égal au plus grand f′ d’une fonction décroissante" }];
+          corr = [{ tex: `f'(x) = \\dfrac{1}{2\\sqrt{x}} \\leq \\dfrac{1}{${2 * n}}`, r: `sur $I$, $\\sqrt{x} \\geq ${n}$` }, { tex: `0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq \\dfrac{1}{${2 * n}} \\times ${dec1(e)} = ${nb(k * e)}`, r: "l’inégalité des accroissements finis" }];
         } else if (kind === "inv") {
           const pp = h.int(1, 3), qq = pp + h.int(1, 3), k = 1 / (pp * pp);
           enonce = `<p>Soit $f(x) = \\dfrac{1}{x}$ sur $I = [${pp} \\, ; ${qq}]$. On compare $f(${qq})$ et $f(${pp})$.</p>`;
