@@ -214,3 +214,32 @@ Non vérifié :
 - Display at phone width ; the site was not built.
 - There are no `indice` fields in this file, so no hints were checked ; any generic hint added by ExercicesPilote.tsx was not reviewed.
 - Agreement of the capacity codes with docs/referentiel : left to the verifier, which reports nothing.
+
+## Vérification, tour 1
+
+Reprise des points de la relecture du tour 2 (commit de départ f20fce3). Chaque correction a été regardée sur capture à 1280×800 et à 390×844 après reconstruction.
+
+### À corriger
+- **euler-somme, e de e^{iπ/4} lu comme ϵ** : corrigé. Le halo passe de 7 à 4 px et les exposants et italiques (`tspan`) n'ont plus de contour propre (`.c3-halo tspan { stroke: none }`) : le trait de l'exposant ne mord plus sur le e.
+- **cercle-module** : corrigé. Ω(1 − 2i) est à droite et sous le centre (nouvelle position `dr`), hors de l'axe ; plus de halo sur le i (contour de 4 px, aucun contour sur les `tspan`). Le « 3 » est au milieu du rayon. Au téléphone, « axe des réels » passe au bord gauche, au-dessus de l'axe, hors du cercle. Reste vrai au téléphone : la fin de l'étiquette Ω touche le trait du cercle (le cercle est trop petit pour la contenir).
+- **euler-somme, O sur le segment** : corrigé. O revient à gauche de l'origine, sous l'axe.
+- **bac-2-b et bac-2, options sous le pli** : corrigé en partie. Les formules restent sur leur ligne, mais en style `\textstyle`, `\frac`, marges et espacements réduits : les trois options de bac-2-b sont visibles à 1280×800 ; sur bac-2, la troisième affleure le bord (lisible, sous la ligne des boutons).
+- **mediatrice** : corrigé. Les points sont posés dans l'ordre −1, 1, 3 (aucun sur le cercle de diamètre [AB]) ; M est sous l'axe, son nom à droite et sous le point, loin de l'étiquette « x = 1 ». A et B sont placés à gauche et à droite, hors des pointillés.
+- **exercice 4** : corrigé. Les leurres du rayon sont tirés par paire parmi « non divisé », « divisé deux fois » et « multiplié » : la bonne valeur est tantôt la plus petite, tantôt celle du milieu (60 tirages vérifiés : trois positions). Le centre est écrit avec le tirage (`z + 3 − 2i`) et « |k| = 2 » devient « par 2 ». Le retour « divisé deux fois » décrivait le bon calcul : il décrit maintenant l'erreur. Nouveau libellé « rayon multiplié par le facteur » ajouté au spec du catalogue.
+- **bac-b, formule coupée** : corrigé. `exStr(B20.sin)` est dans `NW(...)`.
+
+### À discuter, traités parce que lisibles ou sans risque
+- **bac-b, leurre /8** : remplacé par (√6 − √2)/16 (sinus pris pour cosinus, divisé par |a|² = 16). Retour et indice réécrits.
+- **fin** : le détail a trois titres (6 questions de contrôle, 3 questions du cœur, exercices) ; exposants du résumé à 0,75 em au téléphone.
+- **q4** : la lettre w devient u (étape q4 et résumé de la copie 4).
+- **retour-cube** : un échantillon de trait (plein, tireté, gras) devant chaque nom de la légende, pour toutes les courbes de la scène `onde`.
+- **onde-pari** : les options et la question disent « plus petite période ».
+- **rappel** : le texte après la réponse donne la forme générale e^{ikx} − e^{−ikx} = 2i sin kx.
+
+### Contrôles (depuis web/, après la dernière modification)
+Voir le message de livraison pour les sorties exactes.
+
+### Non vérifié
+- Largeurs intermédiaires (900, 1024 px), thème clair au téléphone, la voix, le bouton « Montre-moi », les cartes de mots.
+- Les citations du bac mot pour mot (aucun énoncé cité reformulé ; seul le style des formules change).
+- Le chevauchement de la fin de l'étiquette Ω et du cercle au téléphone n'est pas supprimé.

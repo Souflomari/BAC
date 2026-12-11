@@ -90,7 +90,9 @@
 
 /* la formule d'un énoncé cité reste d'un seul morceau : en bloc, sur sa propre ligne */
 .pilote[data-pilote="complexes-3"] .lg-enonce .m[data-display="1"] { display: block; margin: 0; overflow-x: auto; }
-.pilote[data-pilote="complexes-3"] .lg-enonce .katex-display { margin: 0.15em 0; }
+.pilote[data-pilote="complexes-3"] .lg-enonce .katex-display { margin: 0; }
+.pilote[data-pilote="complexes-3"] .lg-enonce .m[data-display="1"] .katex { font-size: 1.05em; }
+.pilote[data-pilote="complexes-3"] .lg-copie.lg-enonce { padding: 8px 14px; gap: 2px; line-height: 1.35; }
 
 /* téléphone : les noms des points de la figure (e^{iπ/4}, A(−1), Ω) un cran au-dessus du texte courant, exposants à 0,88 */
 @media (max-width: 639px) {
