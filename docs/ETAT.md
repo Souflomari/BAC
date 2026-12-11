@@ -347,6 +347,15 @@ critique.
   ces PR sont fusionnées d'un bloc par la PR 54 ([ADR 0052](decisions/0052-decisions-du-11-decembre.md)). Leçon apprise : une correction de mise en page en défait souvent une autre
   (halo réduit pour un exposant, graduations alors traversées) ; la vérification de chaque tour l'a vu à chaque
   fois. Un redémarrage du conteneur vers minuit a coupé deux chaînes, relancées de zéro.
+- **11 décembre au soir : en cours** (à reprendre tel quel dans une séance neuve). (a) **Neon relit** : la file
+  vivante (`antigravity/file`, commit `d34c09b2`) n'a plus que le lot 9, onze relectures à l'aveugle (limites,
+  dérivation, tvi, complexes 2 et 3, Newton, évolution spontanée, cinétique, ondes progressives et périodiques,
+  équations différentielles), un rapport `neon-<route>.md` par PR `antigravity/relecture-<route>` ; lancé sur le
+  poste du propriétaire, tâche planifiée « BAC Neon » toutes les cinq heures. Chaque rapport se vérifie à la main
+  avant correction (ADR 0052). (b) **Trois séances filles** écrivent plan puis leçon par les chaînes `plan-lecon` et
+  `lecon` : `reciproque` (rapport 46), `modulation` (47), `complexes-4` (48) ; chacune rend une PR brouillon et
+  écrit à la séance principale. Ensuite, si l'usage le permet (remise à zéro hebdomadaire le 12 décembre vers
+  20 h UTC) : RLC forcé, points mineurs des rapports 39 à 45, corrections des relectures de Neon.
 - **Reste, dans l'ordre** : faire relire par Neon les leçons de la nuit (ADR 0052) ; écrire `complexes-4` (partie
   SM) ; les points « à discuter » des rapports 43 à 45 ; la partie 6 des équations
   différentielles ; relancer Neon (tnt-2, puis le lot 7) ; Newton (restes du rapport 39) ; corriger
