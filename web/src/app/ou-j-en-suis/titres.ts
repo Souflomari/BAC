@@ -13,6 +13,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "genetique-humaine": "La génétique humaine",
   "complexes-2": "Nombres complexes : tourner et agrandir",
   "complexes-3": "Nombres complexes : Euler, linéarisation, ensembles de points",
+  "complexes-4": "Nombres complexes : compléments SM",
   complexes: "Nombres complexes : forme algébrique et équations",
   "acides-bases": "État d’équilibre, acides et bases",
   "expression-genetique": "Du gène à la protéine",
