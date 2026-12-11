@@ -70,6 +70,7 @@ export default {
       "ordre des bornes recopié": T("ordre-bornes-image"),
       "extremum intérieur oublié": T("extremum-interieur"),
       "maximum lu à la mauvaise borne": T("extremum-interieur"),
+      "signe du sommet perdu dans la parenthèse": "i",
       "bornes de l’image exclues": T("bornes-image-exclues"),
       "images et antécédents confondus": T("images-antecedents-confondus"),
       "limite prise pour une valeur atteinte": T("limite-prise-pour-valeur"),

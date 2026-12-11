@@ -93,3 +93,58 @@ Bloquant
 - **bac-2-mono / bac-2-fin / retour de bac-2, f droit** : corrigé (f en italique dans les options et rétroactions). Le « rappel » utilisait déjà l'italique dans le code.
 - **q3 (leurre « minimum à l'intérieur »)** : non traité, laissé tel quel (le rapport propose de le garder).
 - **rappel, figure du sentier** : non corrigé : il faudrait une scène neutre, hors du périmètre de ce tour.
+
+## Finitions du 11 décembre
+
+Correcteur dans sa copie (commit 7e447f5, sur 17f46d1), intégré par la séance de finitions sur `finitions/11-dec`. Diff relu ;
+captures avant question regardées par la séance à 390 px : rappel, q1, bac-2-fin.
+
+Le correcteur a repris chaque point du tour 1 dans le code de 17f46d1. Le décompte qui suit est le sien.
+
+**Déjà corrigés avant ce jour**, revérifiés sans être retouchés :
+- les 4 bloquants. Pour l'exercice 4, le rejet du leurre « encadrement par g » est en plus durci : un tirage est rejeté dès que α est entre min g et max g ;
+- les à corriger 1 à 10, 12, 13, 15 à 19, 22 à 24, 26 à 38.
+
+**Corrigés ce jour**
+- **fin (11, 20)** : « le théorème ne garantit rien » ; l'hypothèse était déjà écrite.
+- **exercice 1 (21, 25)** : la bonne réponse n'est plus la plus longue au-delà de 15 % (0 tirage sur 3 000, contre 74 % avant). Les leurres disent « f est continue sur I, mais… » ; la bonne réponse du cas « saut » est raccourcie.
+- **rappel** (à discuter 1) : nouvelle figure neutre, sans la courbe du sentier.
+  - Titre « Les hypothèses », les deux points (−1 ; 3) et (2 ; −4), aucune courbe.
+- **sav-test, image-sol, q1** (à discuter 2) : options de même forme et de longueurs proches.
+- **bac-2-fin** (à discuter 3) : le leurre devient « … α est dans [−1, 0], sans pouvoir exclure −1 ni 0 ».
+  - Le leurre du milieu commence aussi par « f(−1) ≠ 0 et f(0) ≠ 0 ».
+  - La bonne option n'est plus la seule à finir par ]−1, 0[. L'énoncé cité est inchangé.
+- **f droit** (à discuter 4) : les f de saut et les m, n, d de retour-combien sont maintenant en italique.
+- **copies du bilan à 9 px** (à discuter 5) : la copie s'écrit sur quatre lignes courtes, à environ 17 px au téléphone.
+- **exercice 2** (à discuter 9) :
+  - la variante (b) donne sa ligne 1 ;
+  - les trois formulations de la ligne 2 sont harmonisées : la bonne était la plus longue dans 100 % des tirages, elle l'est dans 0 sur 3 000.
+- **exercice 3(b)** (à discuter 9) : corrigé en partie. Un quatrième leurre « signe du sommet perdu dans la parenthèse » apparaît quand s ≠ 0 ; il est déclaré dans `erreurs` et au catalogue. La bonne réponse reste l'intervalle le plus large dans 74 % des tirages (100 % avant), et toujours quand s = 0.
+
+**Non corrigés**
+- **14** (« BilanExercices ») : non reproduit à 1280.
+- **tvi-nom** : la cible de mots est dépassée, 62 pour 60. Ajouter « sur [a ; b] » à la ligne de formule la ferait monter encore ; la ligne dit déjà « f continue ».
+- **bijection** (à discuter 8) : les référentiels SExp et SM n'emploient pas le mot. Ils ne contredisent pas le libellé « filière SM », et le libellé reste.
+- **q3** (leurre « minimum à l'intérieur ») : gardé, comme le proposait le rapport.
+- **retour-sentier** : d recroise la courbe de n vers 15 h. C'est un fait du tracé.
+
+**Défauts vus en plus, non traités**
+- bac-2-fin à 1280×800 : la troisième option passe en partie sous la barre d'action.
+- Exercice 6(c) : l'option « α = valeur » est plus courte que les deux intervalles.
+
+**Contrôles du correcteur sur 7e447f5**
+- `next build` vert.
+- pilotes-parcours à 1280 et à 390 : 33/33 étapes, 0 défaut.
+- pilotes-fuites 0 (plafond 0).
+- pilotes-regles vert (1 cible non atteinte, tvi-nom).
+- pilotes-exercices : 6 000 tirages, aucun défaut.
+- pilotes-exercices-captures : 0 défaut ; exercices 1 à 3 regardés à 390.
+- token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc : verts.
+- Catalogue `--strict` : 0 écart, après régénération de tvi.
+- Typographie : 0.
+
+**Non vérifié**
+- Les bandes de mouvement : les captures ont été lancées sans bandes.
+- Le second essai sur les étapes retouchées.
+- Le thème sombre.
+- Les exercices à 1280, et un tirage 3(b) en image.
