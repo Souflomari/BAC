@@ -52,6 +52,7 @@ export const MATIERES: Record<string, Matiere> = {
   "ondes-periodiques": "physique",
   "complexes-2": "maths",
   "complexes-3": "maths",
+  "complexes-4": "maths",
   "evolution-spontanee": "physique",
   "expression-genetique": "svt",
   meiose: "svt",
@@ -79,6 +80,7 @@ const TVI_DI = ["maths-sm 1.2.5"];
 const SRC_CX = "docs/refonte/specs/nombres-complexes-1.md §5";
 const SRC_CX2 = "docs/refonte/specs/nombres-complexes-2.md §6";
 const SRC_CX3 = "docs/refonte/specs/complexes-3.md";
+const SRC_CX4 = "docs/refonte/specs/complexes-4.md";
 const CX2_ALG = ["maths-sexp 2.4.1", "maths-sm 2.2.1"];
 const CX2_ARG = ["maths-sexp 2.4.2", "maths-sexp 2.4.1", "maths-sm 2.2.1"];
 const CX2_GEO = ["maths-sexp 2.4.4", "maths-sm 2.2.2", "maths-sm 2.2.3"];
@@ -88,6 +90,11 @@ const CX3_EUL = ["maths-sexp 2.4.1", "maths-sexp 2.4.3", "maths-sm 2.2.1", "math
 const CX3_LIN = ["maths-sexp 2.4.3", "maths-sm 2.2.4"];
 const CX3_GEO = ["maths-sexp 2.4.4", "maths-sexp 2.4.7", "maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"];
 const CX3_ARG = ["maths-sexp 2.4.1", "maths-sexp 2.4.2", "maths-sm 2.2.1", "maths-sm 2.2.4"];
+const CX4_RAC = ["maths-sm 2.2.7", "maths-sm 2.2.1", "maths-sm 2.2.3"];
+const CX4_TRI = ["maths-sm 2.2.4", "maths-sm 2.2.1", "maths-sm 2.2.3"];
+const CX4_CMP = ["maths-sm 2.2.8", "maths-sm 2.2.9"];
+const CX4_GEO = ["maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"];
+const CX4_BAC = ["maths-sm 2.2.1", "maths-sm 2.2.2", "maths-sm 2.2.9", "maths-sm 2.2.10"];
 const SRC_AB = "docs/refonte/specs/acides-bases.md §5";
 const AB_C4 = (r: number) => [`pc-pc 2.2.2.${r}`, `pc-sm 2.2.2.${r}`, `pc-svt 2.2.4.${r}`];
 const AB_C5 = (r: number) => [`pc-pc 2.2.3.${r}`, `pc-sm 2.2.3.${r}`, `pc-svt 2.2.5.${r}`];
@@ -544,6 +551,44 @@ export const CONCEPTIONS: Conception[] = [
   { id: "cx3.binome-faux", lecon: "complexes-3", libelle: "les coefficients du binôme faux : 1, 1, 1, 1 au lieu de 1, 3, 3, 1", capacites: CX3_LIN, exercices: [["complexes-3", "lineariser", "binôme 1, 1, 1, 1 au lieu de 1, 3, 3, 1"]], source: `${SRC_CX3} (exercices)` },
   { id: "cx3.conjugue-dans-module", lecon: "complexes-3", libelle: "le conjugué ignoré dans un module : |z̄ − w| lu comme |z − w|, le centre pris pour w au lieu de w̄", capacites: CX3_GEO, exercices: [["complexes-3", "cercle-module", "centre w au lieu de w barre"]], source: `${SRC_CX3} (exercices)` },
   { id: "cx3.centre-rayon-echanges", lecon: "complexes-3", libelle: "le centre et le rayon échangés dans l’écriture |z − ω| = r", capacites: CX3_GEO, exercices: [["complexes-3", "cercle-module", "centre et rayon échangés"]], source: `${SRC_CX3} (exercices)` },
+  // ── nombres complexes : compléments SM (catalogue : apprentissage-catalogue/complexes-4.ts) ──
+  { id: "cx4.moivre-faux", lecon: "complexes-4", libelle: "la formule de Moivre mal appliquée : la puissance prise pour un produit par n, ou l’argument divisé au lieu d’être multiplié", capacites: CX4_RAC, etapes: ["sav-test"], source: `${SRC_CX4} (I-moiv)` },
+  { id: "cx4.racines-reelles-seules", lecon: "complexes-4", libelle: "les solutions de zⁿ = a cherchées parmi les réels seulement : on oublie les points du cercle", capacites: CX4_RAC, etapes: ["polygone-pari", "rappel"], source: `${SRC_CX4} (I-cr)` },
+  { id: "cx4.racines-nombre", lecon: "complexes-4", libelle: "le nombre de solutions de zⁿ = a faux : on s’arrête trop tôt, ou on compte k = n en plus", capacites: CX4_RAC, etapes: ["racines-unite"], exercices: [["complexes-4", "racines-n", "nombre de solutions diminué de 1"], ["complexes-4", "racines-n", "nombre de solutions augmenté de 1"]], source: `${SRC_CX4} (I-nb)` },
+  { id: "cx4.racines-pas", lecon: "complexes-4", libelle: "l’écart entre deux solutions voisines pris égal à π/n au lieu de 2π/n", capacites: CX4_RAC, etapes: ["racines-unite", "rappel"], exercices: [["complexes-4", "racines-n", "écart π/n au lieu de 2π/n"]], source: `${SRC_CX4} (I-pas)` },
+  { id: "cx4.racines-module", lecon: "complexes-4", libelle: "le module des solutions de zⁿ = a gardé à R, divisé par n ou remplacé par une racine carrée au lieu de la racine n-ième", capacites: CX4_RAC, etapes: ["racines-a"], exercices: [["complexes-4", "racines-n", "module gardé à R au lieu de sa racine n-ième"], ["complexes-4", "racines-n", "module divisé par n au lieu de sa racine n-ième"], ["complexes-4", "racines-n", "racine carrée prise pour la racine n-ième"], ["complexes-4", "racines-n", "rayon du polygone pris égal à |a|"]], source: `${SRC_CX4} (I-mod)` },
+  { id: "cx4.racines-argument", lecon: "complexes-4", libelle: "l’argument de a non divisé par n : 3α ≡ π/2 lu comme α ≡ π/2", capacites: CX4_RAC, etapes: ["racines-a"], exercices: [["complexes-4", "racines-n", "argument non divisé par n"]], source: `${SRC_CX4} (+r1)` },
+  { id: "cx4.racines-centre-polygone", lecon: "complexes-4", libelle: "le centre du polygone des solutions de zⁿ = a pris en a au lieu de O", capacites: CX4_RAC, exercices: [["complexes-4", "racines-n", "centre du polygone pris en a"]], source: `${SRC_CX4} (gabarit 1)` },
+  { id: "cx4.cos-signe", lecon: "complexes-4", libelle: "cos(2π/3) pris pour +½ : le signe d’un cosinus au deuxième quadrant", capacites: CX4_RAC, etapes: ["racines-j"], source: `${SRC_CX4} (+t1)` },
+  { id: "cx4.somme-diff-conj", lecon: "complexes-4", libelle: "la somme et la différence d’un nombre et de son conjugué confondues, ou la différence traitée comme une somme", capacites: CX4_TRI, etapes: ["racines-j", "difference"], exercices: [["complexes-4", "developper-transformer", "différence traitée comme une somme"]], source: `${SRC_CX4} (+e1)` },
+  { id: "cx4.i-oublie-difference", lecon: "complexes-4", libelle: "le i oublié dans une différence : e^{ia} − e^{−ia} écrit 2 sin a", capacites: CX4_TRI, etapes: ["difference"], exercices: [["complexes-4", "developper-transformer", "i oublié dans une différence"]], source: `${SRC_CX4} (+e2)` },
+  { id: "cx4.i-carre-oublie", lecon: "complexes-4", libelle: "i² = −1 oublié en développant (cos x + i sin x)ⁿ", capacites: CX4_TRI, etapes: ["developper"], exercices: [["complexes-4", "developper-transformer", "i² oublié en développant"]], source: `${SRC_CX4} (+d1)` },
+  { id: "cx4.partie-reelle-cube", lecon: "complexes-4", libelle: "la partie réelle d’une puissance prise pour la puissance de la partie réelle : Re(z³) lu comme (Re z)³", capacites: CX4_TRI, etapes: ["developper"], exercices: [["complexes-4", "developper-transformer", "partie réelle d’un cube prise pour le cube de la partie réelle"], ["complexes-4", "developper-transformer", "partie imaginaire prise pour la partie réelle"]], source: `${SRC_CX4} (I-pc)` },
+  { id: "cx4.angle-moitie-perdu", lecon: "complexes-4", libelle: "l’angle moitié perdu : l’argument de 1 + e^{iθ} pris égal à θ, ou 2cos(x + y) pour 2cos((x + y)/2)", capacites: CX4_TRI, etapes: ["moitie", "transformation"], exercices: [["complexes-4", "developper-transformer", "angle moitié perdu"]], source: `${SRC_CX4} (I-mp)` },
+  { id: "cx4.somme-comme-produit", lecon: "complexes-4", libelle: "la règle du produit appliquée à une somme : modules et arguments additionnés", capacites: CX4_TRI, etapes: ["moitie", "q4"], exercices: [["complexes-4", "developper-transformer", "somme traitée comme un produit"]], source: `${SRC_CX4} (B-1, I-e)` },
+  { id: "cx4.signe-demi-angle", lecon: "complexes-4", libelle: "le signe de 2cos(θ/2) non vérifié : un module négatif, ou l’argument non corrigé", capacites: CX4_TRI, etapes: ["moitie-signe", "q4"], exercices: [["complexes-4", "developper-transformer", "signe de 2cos(θ/2) non corrigé"]], source: `${SRC_CX4} (I-sgn)` },
+  { id: "cx4.arg-oppose-conjugue", lecon: "complexes-4", libelle: "−z pris pour le conjugué de z : arg(−z) lu comme −arg z", capacites: CX4_TRI, etapes: ["moitie-signe"], exercices: [["complexes-4", "developper-transformer", "arg(−z) pris pour −arg z"]], source: `${SRC_CX4} (+m1)` },
+  { id: "cx4.cos-sin-echanges", lecon: "complexes-4", libelle: "le cosinus et le sinus échangés : la partie réelle prise pour la partie imaginaire", capacites: CX4_TRI, etapes: ["transformation"], exercices: [["complexes-4", "developper-transformer", "cos et sin intervertis"]], source: `${SRC_CX4} (I-d)` },
+  { id: "cx4.argument-modulo", lecon: "complexes-4", libelle: "un argument oublié modulo π : les n tels que uⁿ est réel positif pris pour tous les n alignés", capacites: CX4_BAC, etapes: ["retour"], source: `${SRC_CX4} (B-2)` },
+  { id: "cx4.composee-roles", lecon: "complexes-4", libelle: "les rôles du module et de l’argument intervertis dans une composée : les angles multipliés, les rapports additionnés", capacites: CX4_CMP, etapes: ["composee-regle"], source: `${SRC_CX4} (I-roles)` },
+  { id: "cx4.coefficients-additionnes", lecon: "complexes-4", libelle: "les coefficients additionnés au lieu d’être multipliés quand on compose", capacites: CX4_CMP, etapes: ["composee-regle", "composee-homo"], exercices: [["complexes-4", "composees", "coefficients additionnés"]], source: `${SRC_CX4} (I-e, +c3)` },
+  { id: "cx4.composee-sens", lecon: "complexes-4", libelle: "le sens d’une rotation inversé : e^{−iθ} calculé comme e^{iθ}", capacites: CX4_CMP, etapes: ["composee-rot", "bac-2"], exercices: [["complexes-4", "composees", "sens de la rotation inversé"]], source: `${SRC_CX4} (I-sens)` },
+  { id: "cx4.composee-centre-origine", lecon: "complexes-4", libelle: "la composée écrite centrée en O : les centres oubliés", capacites: CX4_CMP, etapes: ["composee-rot", "composee-trans", "q2"], exercices: [["complexes-4", "composees", "centre pris en O"]], source: `${SRC_CX4} (I-centre)` },
+  { id: "cx4.composee-derniere", lecon: "complexes-4", libelle: "une composée qui prend la nature de la dernière transformation", capacites: CX4_CMP, etapes: ["composee-trans"], exercices: [["complexes-4", "composees", "nature de la dernière transformation"]], source: `${SRC_CX4} (+c1)` },
+  { id: "cx4.rapport-signe-perdu", lecon: "complexes-4", libelle: "le signe d’un rapport négatif perdu en composant", capacites: CX4_CMP, etapes: ["composee-homo"], source: `${SRC_CX4} (+c2)` },
+  { id: "cx4.rapport-complexe", lecon: "complexes-4", libelle: "un nombre complexe pris tel quel pour le rapport d’une homothétie", capacites: CX4_CMP, etapes: ["q2"], source: `${SRC_CX4} (I-homc)` },
+  { id: "cx4.rotation-image-antecedent", lecon: "complexes-4", libelle: "l’image et l’antécédent échangés dans l’écriture d’une rotation", capacites: CX4_CMP, etapes: ["centre-deux-points"], exercices: [["complexes-4", "composees", "image et antécédent échangés"]], source: `${SRC_CX4} (+g1)` },
+  { id: "cx4.rotation-constante-oubliee", lecon: "complexes-4", libelle: "le centre oublié d’un côté de l’écriture z′ − ω = e^{iθ}(z − ω), ou le terme constant oublié en isolant z′", capacites: CX4_CMP, etapes: ["centre-deux-points", "bac-2"], exercices: [["complexes-4", "composees", "terme constant oublié"]], source: `${SRC_CX4} (I-const)` },
+  { id: "cx4.lieux-argument", lecon: "complexes-4", libelle: "les lieux définis par un argument confondus : un angle droit pris pour la médiatrice ou pour la droite (AB)", capacites: CX4_GEO, etapes: ["angle-droit", "q3"], exercices: [["complexes-4", "cercle-cocyclicite", "cercle et droite confondus"], ["complexes-4", "cercle-cocyclicite", "médiatrice confondue avec un lieu défini par un argument"]], source: `${SRC_CX4} (I-lieu)` },
+  { id: "cx4.reel-imaginaire-confondus", lecon: "complexes-4", libelle: "le réel et l’imaginaire pur confondus : aligné et perpendiculaire, cocyclique et angle droit", capacites: CX4_GEO, etapes: ["retour", "cocyclique", "bac-a-2", "bac-2-c", "q1"], exercices: [["complexes-4", "cercle-cocyclicite", "réel et imaginaire pur confondus"]], source: `${SRC_CX4} (+k1)` },
+  { id: "cx4.module-lu-argument", lecon: "complexes-4", libelle: "le module lu à la place de l’argument pour traduire la cocyclicité", capacites: CX4_GEO, etapes: ["cocyclique", "bac-2-c", "q1"], exercices: [["complexes-4", "cercle-cocyclicite", "module lu à la place de l’argument"]], source: `${SRC_CX4} (I-mlect)` },
+  { id: "cx4.deux-quotients-egaux", lecon: "complexes-4", libelle: "deux angles égaux traduits par deux quotients égaux : le module oublié", capacites: CX4_BAC, etapes: ["bac-a-2"], source: `${SRC_CX4} (+q1)` },
+  { id: "cx4.barycentre-poids-echanges", lecon: "complexes-4", libelle: "les poids échangés dans le calcul d’un barycentre", capacites: CX4_GEO, etapes: ["barycentre"], exercices: [["complexes-4", "barycentre", "poids échangés"]], source: `${SRC_CX4} (+b1)` },
+  { id: "cx4.barycentre-division", lecon: "complexes-4", libelle: "la somme pondérée divisée par le nombre de points au lieu de la somme des poids", capacites: CX4_GEO, etapes: ["barycentre"], exercices: [["complexes-4", "barycentre", "division par le nombre de points"]], source: `${SRC_CX4} (+b2)` },
+  { id: "cx4.attaque-de-front", lecon: "complexes-4", libelle: "ce que le sujet fait déduire attaqué de front : un argument cherché sur des expressions quelconques", capacites: CX4_BAC, etapes: ["bac"], source: `${SRC_CX4} (+e11)` },
+  { id: "cx4.cas-particulier-preuve", lecon: "complexes-4", libelle: "un cas particulier pris pour une preuve : les valeurs d’une question précédente remplacées dans une question générale", capacites: CX4_BAC, etapes: ["bac"], source: `${SRC_CX4} (+e15)` },
+  { id: "cx4.quotient-conjugue-module", lecon: "complexes-4", libelle: "un quotient multiplié par le conjugué sans diviser par le module au carré", capacites: CX4_BAC, etapes: ["bac-2-b"], source: `${SRC_CX4} (+n2)` },
+  { id: "cx4.fraction-renversee", lecon: "complexes-4", libelle: "une fraction renversée : le numérateur et le dénominateur échangés", capacites: CX4_BAC, etapes: ["bac-2-b"], source: `${SRC_CX4} (+f)` },
   // ── évolution spontanée (catalogue : apprentissage-catalogue/evolution-spontanee.ts) ──
   { id: "es.seuil-un", lecon: "evolution-spontanee", libelle: "le seuil du critère pris égal à 1 : Q_r,i comparé à 1 au lieu de K", capacites: ES_CRIT, etapes: ["critere", "rappel"], exercices: [["evolution-spontanee", "es-sens", "le seuil pris égal à 1"]], source: `${SRC_ES} §6` },
   { id: "es.critere-envers", lecon: "evolution-spontanee", libelle: "le critère lu à l’envers : Q_r,i < K lu comme sens inverse", capacites: ES_CRIT, etapes: ["rappel"], exercices: [["evolution-spontanee", "es-sens", "critère lu à l’envers"]], source: `${SRC_ES} §6` },
