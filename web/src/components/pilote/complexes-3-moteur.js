@@ -345,7 +345,7 @@ const CTL={
       const joue=()=>{ctx.stop();const mon=++jeton;sc.p.cb=0;sync(0);ctx.tween(sc,{cb:1},700).then(()=>{const st=ctx.etape();if(mon===jeton&&st&&st.cle==='onde-curseur'){sc.p.lect=1;sc.render();}});};
       rn.value=2;
       rn.addEventListener('input',joue);
-      const essai=()=>{if(ST.nOk||ST.nMontre)return;const n=+rn.value;if(!ST.nVus.includes(n))ST.nVus.push(n);ST.nEssais++;if(ST.nEssais>=2)dispo();if(ST.nVus.length>=3){ST.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();sync();}};
+      const essai=()=>{if(ST.nOk||ST.nMontre)return;const n=+rn.value;if(!ST.nVus.includes(n))ST.nVus.push(n);ST.nEssais++;if(ST.nEssais>=2)dispo();if(ST.nVus.length>=3){ST.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();sync(sc.p.lect);}};
       rn.addEventListener('change',essai);
       bt.addEventListener('click',()=>{if(ST.nOk||ST.nMontre)return;ST.nMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();rn.value=3;joue();});
       ST.nVus=[2];sync();
