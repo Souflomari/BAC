@@ -16,7 +16,7 @@
  */
 import {
   fr, ent, fracTxt, fracBig, FIG, CUBE, cote, fCube, lecV, PARAB, fParab, REX, fR, G, fG, PREF, H2, fH, K3, fK, fKp, RAP, fRap,
-  F20, B20, LN3, G21, B21, fP, fPp, ROLLE, fD, ROLD, fS, fSp, CORDE, TAFE, IAF, fV, VABS, B19, F19, F19s,
+  F20, B20, LN3, G21, B21, fP, fPp, ROLLE, fD, ROLD, fS, fSp, CORDE, TAFE, IAF, fV, VABS, B19, F19, F19s, F24,
 } from "./reciproque-outils";
 
 export const PL = { x0: 150, x1: 950, y0: 130, y1: 606 };
@@ -37,7 +37,7 @@ scene("savoir", {
     this.qm = fx(this.qg, 520, 330, "?", "t-big2 s-ink");
     this.qa = fx(this.qg, 520, 330, "(*y* − 3)/2", "t-big2 s-a");
     const L = [
-      ["*f* strictement croissante sur [*a* ; *b*] : *f*([*a* ; *b*]) = [*f*(*a*) ; *f*(*b*)]", "décroissante : [*f*(*b*) ; *f*(*a*)]"],
+      ["*f* continue et strictement croissante sur [*a* ; *b*] : *f*([*a* ; *b*]) = [*f*(*a*) ; *f*(*b*)]", "décroissante : [*f*(*b*) ; *f*(*a*)]"],
       ["le symétrique de (*a* ; *b*) par rapport à *y* = *x* est (*b* ; *a*)", "on échange les deux coordonnées"],
       ["(*u* ∘ *v*)′ = *v*′ × (*u*′ ∘ *v*)", "la dérivée d’une composée"],
     ];
@@ -238,7 +238,7 @@ JEUX.rolle = {
   segs: [{ x1: ROLLE.a, y1: 0, x2: ROLLE.b, y2: 0, vis: "cd", cls: "k-a", w: 4.4 }],
   pts: ROLLE.r.map((x) => ({ x, y: 0, vis: "rac", r: 8, cls: "s-ink" })),
   tans: [tangente(fP, ROLLE.c, [ROLLE.c - 0.8, ROLLE.c + 0.8], { m: 0, vis: "tn", cls: "k-a" })],
-  labs: [{ x: 2, y: 0, txt: "*f*(*a*) = *f*(*b*)", vis: "cd", dx: 0, dy: -16, an: "middle" }],
+  labs: [{ x: 2, y: 0, txt: `*P*(${ent(ROLLE.a)}) = *P*(${ent(ROLLE.b)})`, vis: "cd", dx: 0, dy: -16, an: "middle" }],
 };
 JEUX.abs1 = {
   win: FIG.abs1, ortho: false, titre: "*f*(*x*) = |*x*| sur [−1 ; 1]", sous: "entre −1 et 1", ...AX,
@@ -251,7 +251,7 @@ JEUX.abs1 = {
   ],
 };
 JEUX.cub = {
-  win: FIG.cub, ortho: false, titre: "Rolle pour f″", sous: "*d*(*x*) = *x*^{3} − 3*x*", ...AX,
+  win: FIG.cub, ortho: false, titre: "Rolle pour *d*″(*c*) = 0", sous: "*d*(*x*) = *x*^{3} − 3*x*", ...AX,
   courbes: [C(fD)],
   tans: [tangente(fD, ROLD.a, [-1.7, -0.3], { m: 0 }), tangente(fD, ROLD.b, [0.3, 1.7], { m: 0 })],
 };
@@ -271,7 +271,7 @@ const corde = (titre, sous) => ({
     { kind: "par", m: CORDE.m, from: [CORDE.a, CORDE.fa], to: [CORDE.c, CORDE.fc], key: "par", vis: "par", cls: "k-a", w: 3.4 },
     { kind: "v", x: CORDE.mil, vis: "mil", cls: "k-dim", dash: "7 6", w: 2.2, lab: "milieu", at: [CORDE.mil, 0.35], dx: 0, dy: 0, an: "middle" },
   ],
-  labs: [{ x: 2.6, y: 1.6, txt: "pente de la corde", vis: "tl", dx: 0, dy: 40, an: "start" }, { x: CORDE.c, y: CORDE.fc, txt: "*f*′(*c*)", vis: "tl", dx: -14, dy: -16, an: "end" }],
+  labs: [{ x: 2.6, y: 1.6, txt: "pente de la corde", vis: "tl", dx: 0, dy: 40, an: "start" }, { x: CORDE.c, y: CORDE.fc, txt: "*s*′(*c*)", vis: "tl", dx: -14, dy: -16, an: "end" }],
 });
 JEUX.corde = corde("Une corde", "*s*(*x*) = √*x* sur [1 ; 4]");
 JEUX.tafe = {
@@ -305,7 +305,7 @@ JEUX.inv24 = {
   ],
 };
 // le bac SM
-JEUX.bac24 = { win: FIG.bac24, ortho: false, titre: "Bac SM 2024, session normale", sous: "Exercice 1, question 8", ...AX };
+JEUX.bac24 = { win: FIG.bac24, ortho: false, step: { x: 1, y: 1 }, titre: "Bac SM 2024, session normale", sous: "Exercice 1, question 8", ...AX, courbes: [C(F24, { dom: [1, INF] })] };
 JEUX.bac19 = {
   win: FIG.bac19, ortho: false, step: { x: 0.2, y: 0.2 }, titre: "Bac SM 2019, session normale", sous: "Exercice 4, partie I, question 3", ...AX,
   courbes: [C(F19, { dom: [0, 1] })],

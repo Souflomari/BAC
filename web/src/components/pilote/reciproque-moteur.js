@@ -90,6 +90,8 @@ export function monterPilote(root) {
     const SAUT = `<button type="button" class="ctl-btn alt saut" data-aller="q1">Passer à la suite →</button>`;
     const VIRG = `<p class="rc-note">Les sujets écrivent la virgule dans les coordonnées et les intervalles.</p>`;
     const lim = (a, b) => `\\lim_{${a}}${b}`;
+    const OIJ = M("(O,\\vec{i}\\,,\\vec{j})", "(O, i, j)");
+    const OIJ2 = M("(O, \\vec{i}, \\vec{j})", "(O, i, j)");
 
     const STEPS = [
       /* ===== 0. ce qu'il faut savoir ===== */
@@ -299,7 +301,7 @@ export function monterPilote(root) {
             [inv(T.CUBE.fpV), false, `Tu as dérivé ${f_} au point d’arrivée : <i>f</i>′(${ent(T.CUBE.V0)}) = ${ent(T.CUBE.fpV)}. La formule demande <i>f</i>′(${FI}(${ent(T.CUBE.V0)})) = <i>f</i>′(${ent(T.CUBE.c0)}).`, `${ent(T.CUBE.V0)} est un volume. En quel côté dérive-t-on c³ ?`],
             [ent(T.CUBE.fp0), false, `${ent(T.CUBE.fp0)} est la pente de la courbe du volume. Celle du côté est son inverse.`, "Que fait le miroir y = x à une pente ?"],
           ]),
-          reveal: [{ p: { rf: 1, sw: 1, pa2: 1 }, d: 1300 }, { p: { rb: 1 }, d: 2000 }, { p: { hl2: 1 }, d: 800 }],
+          reveal: [{ p: { rf: 1, sw: 1, pa2: 1, cb: 0, pa: 0, tn: 0, hl: 0 }, d: 1300 }, { p: { rb: 1 }, d: 2000 }, { p: { hl2: 1 }, d: 800 }],
           apres: {
             tex: [[`f^{-1}(${ent(T.CUBE.V0)})=${ent(T.CUBE.c0)},\\quad f'(${ent(T.CUBE.c0)})=${ent(T.CUBE.fp0)}`, `f⁻¹(${ent(T.CUBE.V0)}) = ${ent(T.CUBE.c0)}, f′(${ent(T.CUBE.c0)}) = ${ent(T.CUBE.fp0)}`], [`\\bigl(f^{-1}\\bigr)'(${ent(T.CUBE.V0)})=\\dfrac{1}{f'(${ent(T.CUBE.c0)})}=${invTex(T.CUBE.fp0)}`, `(f⁻¹)′(${ent(T.CUBE.V0)}) = 1/f′(${ent(T.CUBE.c0)}) = ${inv(T.CUBE.fp0)}`]],
             html: `Une image : près de ${ent(T.CUBE.V0)} L, la courbe du côté suit presque sa tangente ; 1 L de plus, le côté grandit d’à peu près ${inv(T.CUBE.fp0)} dm, environ ${ent(T.CUBE.penteMm)} mm. <b>Le côté est la réciproque du volume : sa pente est l’inverse.</b>`,
@@ -314,7 +316,7 @@ export function monterPilote(root) {
         html: () => ENONCE([
           `On considère la fonction numérique ${I("f")} définie sur ℝ par ${M("f(x)=-x+\\dfrac{5}{2}-\\dfrac{1}{2}e^{x-2}\\left(e^{x-2}-4\\right)", "f(x) = −x + 5/2 − (1/2)e^{x−2}(e^{x−2} − 4)")}`,
           `8. a) (0,5) Montrer que la fonction ${I("f")} admet une fonction réciproque ${I("f")}<sup>−1</sup> définie sur ℝ`,
-          `b) (0,75) Construire dans le même repère la courbe représentative de la fonction ${I("f")}<sup>−1</sup> <i>(remarquer que la droite (Δ) est perpendiculaire à la première bissectrice du repère)</i>`,
+          `b) (0,75) Construire dans le même repère ${OIJ} la courbe représentative de la fonction ${I("f")}<sup>−1</sup> <i>(remarquer que la droite (Δ) est perpendiculaire à la première bissectrice du repère)</i>`,
           `c) (0,5) Calculer ${M("\\left(f^{-1}\\right)'(2-\\ln 3)", "(f⁻¹)′(2 − ln 3)")} <i>(Remarquer que ${M("f^{-1}(2-\\ln 3)=2+\\ln 3", "f⁻¹(2 − ln 3) = 2 + ln 3")})</i>`,
         ]) + ADMIS(`Questions 1, 2-a et 4-a, supposées traitées : ${M("\\lim_{-\\infty}f=+\\infty", "lim_{−∞} f = +∞")}, ${M("\\lim_{+\\infty}f=-\\infty", "lim_{+∞} f = −∞")} ; (Δ) : ${M("y=-x+\\dfrac{5}{2}", "y = −x + 5/2")} est asymptote à (C) en −∞ ; ${M("f'(x)=-\\left(e^{x-2}-1\\right)^2", "f′(x) = −(e^{x−2} − 1)²")}. Et e<sup>ln 3</sup> = 3, e<sup>−ln 3</sup> = 1/3.`, "limites, f′, e<sup>ln 3</sup>") + VIRG,
         pari: {
@@ -330,20 +332,20 @@ export function monterPilote(root) {
         cle: "bac-calc", beat: 6, scene: "reflet", set: Z("bac20", { cb: 1, as: 1, pa: 1 }), d: 1, sujet: "la dérivée de la réciproque au bac",
         text: [`Pour 8-b et 8-c, on revient à la courbe de ${f_} et à (Δ). Puis on choisit la ligne 4.`],
         html: () => ENONCE([
-          `8. b) (0,75) Construire dans le même repère la courbe représentative de ${I("f")}<sup>−1</sup>`,
+          `8. b) (0,75) Construire dans le même repère ${OIJ} la courbe représentative de la fonction ${I("f")}<sup>−1</sup> <i>(remarquer que la droite (Δ) est perpendiculaire à la première bissectrice du repère)</i>`,
           `c) (0,5) Calculer ${M("\\left(f^{-1}\\right)'(2-\\ln 3)", "(f⁻¹)′(2 − ln 3)")} <i>(Remarquer que ${M("f^{-1}(2-\\ln 3)=2+\\ln 3", "f⁻¹(2 − ln 3) = 2 + ln 3")})</i>`,
         ]),
         deriv: [
           { tex: "f'(x)=-\\left(e^{x-2}-1\\right)^2\\le 0,\\ \\text{nulle seulement en }2", alt: "f′(x) = −(e^{x−2} − 1)² ≤ 0, nulle seulement en 2", r: "f est dérivable, donc continue, sur ℝ. Un seul zéro de f′ n’empêche pas la stricte monotonie (leçon A) : f est strictement décroissante sur ℝ." },
           { tex: `${lim("-\\infty", "f=+\\infty")},\\quad ${lim("+\\infty", "f=-\\infty")},\\ \\text{donc }f(\\mathbb{R})=\\mathbb{R}`, alt: "lim_{−∞} f = +∞, lim_{+∞} f = −∞, donc f(ℝ) = ℝ", r: "8-a : f admet une réciproque f⁻¹ définie sur ℝ." },
-          { tex: "\\begin{aligned}&\\text{La courbe de }f^{-1}\\text{ est la symétrique de }(\\mathcal{C})\\\\&\\text{par rapport à la droite }y=x\\end{aligned}", alt: "la courbe de f⁻¹ est la symétrique de (C) par rapport à la première bissectrice, la droite y = x", r: "8-b : A(2,2) est sur y = x, donc sur les deux courbes, et f′(2) = 0 y donne à f⁻¹ une tangente verticale. (Δ) est perpendiculaire à y = x, donc sa propre symétrique : une droite perpendiculaire à y = x est sa propre symétrique.", p: { rf: 1, diag: 1 }, d: 1200 },
+          { tex: "\\begin{aligned}&\\text{La courbe de }f^{-1}\\text{ est la symétrique de }(\\mathcal{C})\\\\&\\text{par rapport à la droite }y=x\\end{aligned}", alt: "la courbe de f⁻¹ est la symétrique de (C) par rapport à la première bissectrice, la droite y = x", r: "8-b : A(2,2) est sur y = x, donc sur les deux courbes, et f′(2) = 0 y donne à f⁻¹ une tangente verticale. (Δ) est perpendiculaire à y = x, donc sa propre symétrique.", p: { rf: 1, diag: 1 }, d: 1200 },
         ],
         pari: {
           label: `8-c, ligne 4 : ${FI}(2 − ln 3) = 2 + ln 3 (remarque du sujet) et…`,
           ...VF([
             [`<i>f</i>′(2 + ln 3) = −(e<sup>ln 3</sup> − 1)² = −${ent(T.B20.eln3 - 1)}² = ${ent(T.B20.fp)} ≠ 0`, true, `Oui : on dérive ${f_} au point ${FI}(2 − ln 3) = 2 + ln 3, pas en 2 − ln 3.`],
             [`<i>f</i>′(2 − ln 3) = −(e<sup>−ln 3</sup> − 1)² = ${fracTxt(T.B20.fpMauvais)} ≠ 0`, false, `Tu as dérivé ${f_} au point 2 − ln 3, le point d’arrivée. La formule demande <i>f</i>′(${FI}(2 − ln 3)) = <i>f</i>′(2 + ln 3).`, "La remarque du sujet donne f⁻¹(2 − ln 3). À quoi sert-elle ?"],
-            [`<i>f</i>′(2 + ln 3) = (e<sup>ln 3</sup> − 1)² = ${ent(T.B20.fpSigne)} ≠ 0`, false, `Tu as perdu le signe moins : <i>f</i>′(${x_}) = −(e<sup>${x_}−2</sup> − 1)² est négatif ou nul.`, "f′(x) = −(e^{x−2} − 1)² : quel est son signe ?"],
+            [`<i>f</i>′(2 + ln 3) = (e<sup>ln 3</sup> − 1)² = ${ent(T.B20.fpSigne)} ≠ 0`, false, `Tu as perdu le signe moins : <i>f</i>′(${x_}) = −(e<sup>${x_}−2</sup> − 1)² est négatif ou nul.`, "<i>f</i>′(<i>x</i>) = −(e<sup><i>x</i>−2</sup> − 1)² : quel est son signe ?"],
           ]),
           reveal: [{ p: { rf: 1, diag: 1, tn: 1 }, d: 800 }, { p: { tn2: 1 }, d: 1200 }],
           apres: { tex: [[`\\bigl(f^{-1}\\bigr)'(2-\\ln 3)=\\dfrac{1}{f'(2+\\ln 3)}=${fracTex(T.B20.pente)}`, `(f⁻¹)′(2 − ln 3) = 1/f′(2 + ln 3) = ${fracTxt(T.B20.pente)}`]], html: "Barème imprimé du sujet : 8-a 0,5 ; 8-b 0,75 ; 8-c 0,5." },
@@ -356,9 +358,9 @@ export function monterPilote(root) {
           `Soit la fonction ${I("f")} définie sur [0, +∞[ par : ${I("f")}(0) = 0 et ${I("f")}(${x_}) = 2${x_} ln ${x_} − 2${x_} si ${x_} &gt; 0`,
           `7. Soit ${I("g")} la restriction de la fonction ${I("f")} à l’intervalle [1, +∞[`,
           `a) (0,5) Montrer que la fonction ${I("g")} admet une fonction réciproque ${I("g")}<sup>−1</sup> définie sur un intervalle ${I("J")} qu’on déterminera.`,
-          `b) (0,75) Construire dans le même repère la courbe représentative de la fonction ${I("g")}<sup>−1</sup>`,
+          `b) (0,75) Construire dans le même repère ${OIJ2} la courbe représentative de la fonction ${I("g")}<sup>−1</sup>`,
         ]) + ADMIS(`Questions 2-a et 3-b, supposées traitées : ${M("\\lim_{+\\infty}f=+\\infty", "lim_{+∞} f = +∞")} ; ${M("f'(x)=2\\ln x", "f′(x) = 2 ln x")} sur ]0, +∞[. Et ln 1 = 0, ln ${x_} &gt; 0 si ${x_} &gt; 1.`, "limite, f′, ln 1"),
-        deriv: [{ tex: "g'(x)=2\\ln x>0\\ \\text{pour }x>1,\\quad g'(1)=0", alt: "g′(x) = 2 ln x > 0 pour x > 1 et g′(1) = 0", r: "g est continue sur [1, +∞[, donc strictement croissante sur [1, +∞[." }],
+        deriv: [{ tex: "g'(x)=2\\ln x>0\\ \\text{pour }x>1,\\quad g'(1)=0", alt: "g′(x) = 2 ln x > 0 pour x > 1 et g′(1) = 0", r: "g′ > 0 sur ]1, +∞[ et g est continue sur [1, +∞[ : g est strictement croissante sur [1, +∞[." }],
         pari: {
           ...VF([
             [`<i>g</i>(1) = ${ent(T.B21.g1)} et lim<sub>+∞</sub> <i>g</i> = +∞, donc <i>J</i> = <i>g</i>([1, +∞[) = [${ent(T.B21.g1)}, +∞[`, true, `Oui : <i>g</i> croît, donc <i>J</i> va de <i>g</i>(1) = ${ent(T.B21.g1)}, valeur prise, à la limite +∞.`],
@@ -372,7 +374,7 @@ export function monterPilote(root) {
       {
         cle: "bac-2-trace", beat: 6, scene: "reflet", set: Z("bac21", { cb: 1, diag: 1 }), d: 1, sujet: "le départ de la courbe de la réciproque",
         text: ["Même sujet, question 7-b : on trace la courbe de g⁻¹. À toi de choisir la ligne 3.", { t: "Où commence la courbe de g⁻¹, et comment ?", fort: true }],
-        html: () => ENONCE([`7. b) (0,75) Construire dans le même repère la courbe représentative de la fonction ${I("g")}<sup>−1</sup>`]),
+        html: () => ENONCE([`7. b) (0,75) Construire dans le même repère ${OIJ2} la courbe représentative de la fonction ${I("g")}<sup>−1</sup>`]),
         deriv: [
           { tex: "g\\text{ est strictement croissante sur }[1,+\\infty[", alt: "g est strictement croissante sur [1, +∞[", r: "Ligne 1 : donnée à la question précédente." },
           { tex: `g(1)=${ent(T.B21.g1)}\\text{ et }\\lim_{+\\infty}g=+\\infty,\\ \\text{donc }J=[${ent(T.B21.g1)},+\\infty[`, alt: `g(1) = ${ent(T.B21.g1)} et lim_{+∞} g = +∞, donc J = [${ent(T.B21.g1)}, +∞[`, r: "Ligne 2 : J, la ligne que tu viens de choisir." },
@@ -380,7 +382,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`en (${ent(T.B21.g1)}, ${ent(T.B21.a)}), avec une tangente verticale, car <i>g</i>′(1) = 0`, true, `Oui : le point (1, ${ent(T.B21.g1)}) devient (${ent(T.B21.g1)}, 1), et la tangente horizontale devient verticale.`],
-            [`en (${ent(T.B21.a)}, ${ent(T.B21.g1)}), avec une tangente horizontale, car <i>g</i>′(1) = 0`, false, `Tu as gardé le point de ${f_} sans échanger les coordonnées : la courbe de ${FI} commence en (${ent(T.B21.g1)}, 1).`, `Le point (1, ${ent(T.B21.g1)}) est sur la courbe de <i>g</i>. Et son reflet ?`],
+            [`en (${ent(T.B21.a)}, ${ent(T.B21.g1)}), avec une tangente horizontale, car <i>g</i>′(1) = 0`, false, `Tu as gardé le point de ${I("g")} sans échanger les coordonnées : la courbe de ${I("g")}⁻¹ commence en (${ent(T.B21.g1)}, 1).`, `Le point (1, ${ent(T.B21.g1)}) est sur la courbe de <i>g</i>. Et son reflet ?`],
             [`en (${ent(T.B21.g1)}, ${ent(T.B21.a)}), avec une tangente horizontale, car <i>g</i>′(1) = 0`, false, `Le point est juste, mais tu as gardé la tangente horizontale : le miroir la rend verticale.`, "Que devient une droite horizontale dans la symétrie par rapport à la première bissectrice ?"],
           ]),
           reveal: [{ p: { rf: 1 }, d: 1400 }, { p: { pa2: 1, tn2: 1 }, d: 800 }],
@@ -400,21 +402,21 @@ export function monterPilote(root) {
             ["en un x de ]1 ; 2[", `P′(2) = ${ent(T.ROLLE.pMil)} : en 2, la courbe descend encore. Le creux vient après 2.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1400 }, { p: { tn: 1 }, d: 700 }, { p: { mil: 1 }, d: 600 }],
-          apres: { html: "Rolle l’énonce pour les polynômes : entre deux racines de P, il y a une racine de P′. Le théorème qui porte son nom vaut pour toute fonction dérivable." },
+          apres: { html: "Rolle l’énonce pour les polynômes : entre deux racines de P, il y a une racine de P′. Le théorème qui porte son nom vaut pour toute fonction continue sur [<i>a</i> ; <i>b</i>], dérivable sur ]<i>a</i> ; <i>b</i>[, avec <i>f</i>(<i>a</i>) = <i>f</i>(<i>b</i>)." },
         },
       },
       {
         cle: "rolle-nom", beat: 7, scene: "der", set: Z("rolle", { cb: 1, rac: 1, tn: 1 }), d: 1, seq: [{ p: { cd: 1 }, d: 1000, w: 200 }], sujet: "les hypothèses du théorème de Rolle",
-        text: [`Le [[rolle|théorème de Rolle]] (admis) s’énonce pour toute fonction.`, "Le théorème dit qu’un c existe, pas où il est.", { t: "Même hauteur aux deux bouts, dérivable entre : une tangente horizontale.", fort: true, a: 0 }],
+        text: [`Le [[rolle|théorème de Rolle]] (admis) s’énonce pour toute fonction qui vérifie trois hypothèses.`, "Le théorème dit qu’un c existe, pas où il est.", { t: "Même hauteur aux deux bouts, dérivable entre : une tangente horizontale.", fort: true, a: 0 }],
         tex: [["f\\text{ continue sur }[a\\,;b]\\text{ et dérivable sur }]a\\,;b[", "f continue sur [a ; b] et dérivable sur ]a ; b["], ["f(a)=f(b)\\ \\Longrightarrow\\ \\exists\\,c\\in]a\\,;b[,\\ f'(c)=0", "f(a) = f(b) ⟹ il existe c dans ]a ; b[ tel que f′(c) = 0"]],
       },
       {
         cle: "rolle-abs", beat: 7, scene: "der", set: Z("abs1", { pa: 1, cd: 1 }), d: 1, sujet: "Rolle sans la dérivabilité",
-        text: [`<i>f</i> est continue sur [−1 ; 1] et <i>f</i>(−1) = <i>f</i>(1).`, { t: `Sur ]−1 ; 1[, la dérivée de ${f_}…`, fort: true }],
+        text: [`<i>f</i>(${x_}) = |${x_}| est continue sur [−1 ; 1] et <i>f</i>(−1) = <i>f</i>(1).`, { t: `Sur ]−1 ; 1[, la dérivée de ${f_}…`, fort: true }],
         pari: {
           ...BET([
-            ["ne vaut jamais 0, faute d’être dérivable en 0", "Oui : au creux, deux demi-tangentes de pentes −1 et +1, et aucune n’est horizontale."],
-            ["vaut 0 en x = 0, au creux du V", "Au creux, deux demi-tangentes de pentes −1 et +1 : aucune n’est horizontale."],
+            ["ne vaut jamais 0 : elle vaut −1 puis +1, et f n’est pas dérivable en 0", "Oui : au creux, deux demi-tangentes de pentes −1 et +1, et aucune n’est horizontale."],
+            ["vaut 0 en x = 0, au creux du V, où la tangente est horizontale", "Au creux, deux demi-tangentes de pentes −1 et +1 : aucune n’est horizontale."],
             ["vaut 0 quelque part, puisque f(−1) = f(1)", "Les hauteurs égales ne suffisent pas : il manque la dérivabilité en 0."],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1000 }, { p: { tn: 1 }, d: 800 }],
@@ -470,7 +472,7 @@ export function monterPilote(root) {
       },
       {
         cle: "iaf-borne", beat: 8, scene: "der", set: Z("rac9", { cb: 1, cd: 1, pa: 1, tn: 1 }), d: 1, sujet: "l’inégalité des accroissements finis",
-        text: [`Conséquence du théorème, l’[[iaf|inégalité des accroissements finis]] : si |<i>f</i>′(${x_})| ≤ <i>k</i> sur <i>I</i>, alors |<i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>)| ≤ <i>k</i>|<i>b</i> − <i>a</i>| pour <i>a</i> et <i>b</i> dans <i>I</i>.`, `Désormais <i>k</i> est une constante. Sur [${ent(T.IAF.x)} ; +∞[, <i>s</i>′(${x_}) = 1/(2√${x_}) ≤ ${inv(1 / T.IAF.k)}.`, { t: `Que donne l’inégalité pour √${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ?`, fort: true }],
+        text: [`Conséquence du théorème, [[iaf|l’inégalité des accroissements finis]] : si |<i>f</i>′(${x_})| ≤ <i>k</i> sur <i>I</i>, alors |<i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>)| ≤ <i>k</i>|<i>b</i> − <i>a</i>| pour <i>a</i> et <i>b</i> dans <i>I</i>.`, `Désormais <i>k</i> est une constante. Sur [${ent(T.IAF.x)} ; +∞[, <i>s</i>′(${x_}) = 1/(2√${x_}) ≤ ${inv(1 / T.IAF.k)}.`, { t: `Avec <i>k</i> = ${inv(1 / T.IAF.k)}, quelle majoration l’inégalité donne-t-elle pour √${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ?`, fort: true }],
         pari: {
           ...VF([
             [`√${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ≤ ${fr(T.IAF.borne, 2)}`, true, `Oui : ${inv(1 / T.IAF.k)} × ${fr(T.IAF.h, 1)} = ${fr(T.IAF.borne, 2)}. On borne sans calculer √${fr(T.IAF.x + T.IAF.h, 1)}.`],
@@ -505,8 +507,8 @@ export function monterPilote(root) {
           label: `La ligne suivante${NNB}?`,
           ...VF([
             [`|<i>w</i>(<i>u</i><sub><i>n</i></sub>) − <i>w</i>(α)| ≤ ½|<i>u</i><sub><i>n</i></sub> − α|, par l’IAF sur <i>I</i>`, true, "Oui : l’IAF donne |w(a) − w(b)| ≤ k|a − b| avec k = 1/2, pour a et b dans I."],
-            [`<i>w</i>(<i>u</i><sub><i>n</i></sub>) − <i>w</i>(α) ≤ ½(<i>u</i><sub><i>n</i></sub> − α), par l’IAF sur <i>I</i>`, false, "Tu as oublié les valeurs absolues : l’IAF majore |w(a) − w(b)|. Ici u_n − α est négatif, et l’inégalité sans valeurs absolues est fausse.", "u₀ = 0 < 2 : quel est le signe de chaque membre ?"],
-            [`|<i>w</i>(<i>u</i><sub><i>n</i></sub>) − <i>w</i>(α)| = ½|<i>u</i><sub><i>n</i></sub> − α|, par le théorème des accroissements finis`, false, "Tu as pris c connu : le théorème donne un c inconnu, avec w′(c) ≤ 1/(2√2) < 1/2. L’égalité est fausse dès que u_n ≠ α.", "Le c du théorème est-il connu ? w′(c) vaut-il 1/2 ?"],
+            [`<i>w</i>(<i>u</i><sub><i>n</i></sub>) − <i>w</i>(α) ≤ ½(<i>u</i><sub><i>n</i></sub> − α), par l’IAF sur <i>I</i>`, false, "Tu as oublié les valeurs absolues : l’IAF majore |w(a) − w(b)|. Ici <i>u</i><sub><i>n</i></sub> − α est négatif, et l’inégalité sans valeurs absolues est fausse.", "u₀ = 0 < 2 : quel est le signe de chaque membre ?"],
+            [`|<i>w</i>(<i>u</i><sub><i>n</i></sub>) − <i>w</i>(α)| = ½|<i>u</i><sub><i>n</i></sub> − α|, par le théorème des accroissements finis`, false, "Tu as pris c connu : le théorème donne un c inconnu, avec w′(c) ≤ 1/(2√2) < 1/2. L’égalité est fausse dès que <i>u</i><sub><i>n</i></sub> ≠ α.", "Le c du théorème est-il connu ? w′(c) vaut-il 1/2 ?"],
           ]),
           apres: { tex: [[`(\\forall n\\in\\mathbb{N})\\ ;\\quad |u_{n+1}-2|\\le\\dfrac{1}{2}|u_n-2|`, "(∀ n ∈ ℕ) ; |u_{n+1} − 2| ≤ (1/2)|u_n − 2|"]], html: "C’est la forme que le bac demande, tous les ans." },
         },
@@ -527,7 +529,7 @@ export function monterPilote(root) {
 
       /* ===== 9. Programme SM : au bac ===== */
       {
-        cle: "bac-sm-suite", beat: 9, scene: "der", set: Z("bac24"), d: 1, sujet: "premier geste : l’inégalité des accroissements finis sur une suite",
+        cle: "bac-sm-suite", beat: 9, scene: "der", set: Z("bac24", { cb: 1 }), d: 1, sujet: "premier geste : l’inégalité des accroissements finis sur une suite",
         text: ["Bac SM 2024, session normale (exercice 1, question 8).", { t: "Quel est le premier geste pour 8-a ?", fort: true }],
         html: () => ENONCE([
           `Soit ${I("f")} la fonction numérique définie sur l’intervalle [1, +∞[ par : ${I("f")}(1) = 1/2 et pour tout ${x_} ∈ ]1, +∞[ , ${I("f")}(${x_}) = ${M("\\dfrac{\\ln(x)}{x^2-1}", "ln(x)/(x² − 1)")}`,
@@ -538,7 +540,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`écrire <i>a</i> = 1 + <i>f</i>(<i>a</i>), puis <i>a</i><sub><i>n</i>+1</sub> − <i>a</i> = <i>f</i>(<i>a</i><sub><i>n</i></sub>) − <i>f</i>(<i>a</i>)`, true, `Oui : le point fixe <i>a</i> vérifie <i>a</i> = 1 + <i>f</i>(<i>a</i>), donc la différence est <i>f</i>(<i>a</i><sub><i>n</i></sub>) − <i>f</i>(<i>a</i>), sur laquelle l’IAF s’applique.`],
-            [`écrire <i>a</i><sub><i>n</i>+1</sub> − <i>a</i> = <i>f</i>(<i>a</i><sub><i>n</i></sub> − <i>a</i>), puis majorer |<i>f</i>′|`, false, `Tu as écrit <i>f</i>(<i>a</i><sub><i>n</i></sub> − <i>a</i>) à la place de <i>f</i>(<i>a</i><sub><i>n</i></sub>) − <i>f</i>(<i>a</i>) : ce n’est pas la même chose, et l’IAF ne s’applique pas.`, "f(a_n) − f(a) et f(a_n − a), est-ce la même chose ? Essaie f(x) = x²."],
+            [`écrire <i>a</i><sub><i>n</i>+1</sub> − <i>a</i> = <i>f</i>(<i>a</i><sub><i>n</i></sub> − <i>a</i>), puis majorer |<i>f</i>′|`, false, `Tu as écrit <i>f</i>(<i>a</i><sub><i>n</i></sub> − <i>a</i>) à la place de <i>f</i>(<i>a</i><sub><i>n</i></sub>) − <i>f</i>(<i>a</i>) : ce n’est pas la même chose, et l’IAF ne s’applique pas.`, "<i>f</i>(<i>a</i><sub><i>n</i></sub>) − <i>f</i>(<i>a</i>) et <i>f</i>(<i>a</i><sub><i>n</i></sub> − <i>a</i>), est-ce la même chose ? Essaie <i>f</i>(<i>x</i>) = <i>x</i>²."],
             [`calculer <i>a</i>, puis comparer <i>a</i><sub><i>n</i>+1</sub> et <i>a</i>`, false, "Tu as cherché la valeur de a : l’équation f(x) = x − 1 ne se résout pas à la main, et la question 7 ne donne pas a.", "f(x) = x − 1 se résout-il à la main ? La question 7 donne-t-elle a ?"],
           ]),
           apres: {
@@ -549,7 +551,7 @@ export function monterPilote(root) {
               ["\\text{soit (8-a) }|a_{n+1}-a|\\le\\dfrac{1}{2}|a_n-a|", "soit (8-a) |a_{n+1} − a| ≤ ½|a_n − a|"],
               ["|a_n-a|\\le\\left(\\dfrac{1}{2}\\right)^{n}|a_0-a|\\ \\text{(8-b)}", "|a_n − a| ≤ (½)ⁿ|a_0 − a| (8-b, par récurrence)"],
             ],
-            html: "Ligne 3 : a_n et a doivent être dans l’intervalle où |f′| ≤ ½, avec f continue sur [1, +∞[ et dérivable sur ]1, +∞[. Barème imprimé du sujet : 8-a 0,5 ; 8-b 0,5.",
+            html: "Ligne 3 : <i>a</i><sub><i>n</i></sub> et <i>a</i> doivent être dans l’intervalle où |f′| ≤ ½, avec f continue sur [1, +∞[ et dérivable sur ]1, +∞[. Barème imprimé du sujet : 8-a 0,5 ; 8-b 0,5.",
           },
         },
       },
@@ -567,7 +569,7 @@ export function monterPilote(root) {
           ...VF([
             [`vérifier que <i>f</i>′ est continue sur [0, 1], dérivable en tout point de ]0, 1[, et <i>f</i>′(0) = <i>f</i>′(1)`, true, `Oui : Rolle a trois hypothèses, à vérifier pour <i>f</i>′ : continuité sur [0, 1], dérivabilité sur ]0, 1[, mêmes valeurs aux bornes.`],
             [`vérifier que <i>f</i>′(0) = <i>f</i>′(1) = 0, puis conclure que <i>f</i>″ s’annule dans ]0, 1[`, false, `Tu as oublié la continuité et la dérivabilité de <i>f</i>′ : sans elles, la copie perd des points, même si <i>f</i>′(0) = <i>f</i>′(1).`, "Rolle a trois hypothèses. Combien en vérifies-tu ?"],
-            [`calculer <i>f</i>″ en dérivant <i>f</i>′, puis résoudre l’équation <i>f</i>″(${x_}) = 0 dans ]0, 1[`, false, `Tu as voulu calculer <i>x</i><sub>0</sub> : l’équation (x − 2)e<sup>−x</sup> + 1 = 0 ne se résout pas à la main, et le théorème ne le demande pas.`, "(x − 2)e^{−x} + 1 = 0 se résout-il à la main ?"],
+            [`calculer <i>f</i>″ en dérivant <i>f</i>′, puis résoudre l’équation <i>f</i>″(${x_}) = 0 dans ]0, 1[`, false, `Tu as voulu calculer <i>x</i><sub>0</sub> : l’équation (x − 2)e<sup>−x</sup> + 1 = 0 ne se résout pas à la main, et le théorème ne le demande pas.`, "(<i>x</i> − 2)e<sup>−<i>x</i></sup> + 1 = 0 se résout-il à la main ?"],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
           apres: { tex: [[`f'(0)=4(1-1)(1)=${ent(T.F19p(0))}`, `f′(0) = 4(1 − 1)(1) = ${ent(T.F19p(0))}`], [`f'(1)=4(e^{-1}-1)(0)=${ent(T.F19p(1))}`, `f′(1) = 4(e^{−1} − 1)(0) = ${ent(T.F19p(1))}`]], html: "<i>f</i>′ est dérivable sur ℝ (produit de fonctions dérivables), donc continue sur [0, 1] et dérivable sur ]0, 1[ : Rolle à <i>f</i>′ sur [0, 1] donne <i>x</i><sub>0</sub>. Barème imprimé du sujet : 3-a 0,5." },
@@ -591,23 +593,22 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`<i>f</i>‴(${x_}) = 4(3 − ${x_})e<sup>−${x_}</sup> &gt; 0 sur [0, 1]`, true, `Oui : on dérive (${x_} − 2)e<sup>−${x_}</sup> en produit, ce qui donne (3 − ${x_})e<sup>−${x_}</sup>, positif sur [0, 1].`],
-            [`<i>f</i>‴(${x_}) = 4(${x_} − 1)e<sup>−${x_}</sup> ≤ 0 sur [0, 1]`, false, `Tu as perdu un signe en dérivant e<sup>−${x_}</sup> : sa dérivée est −e<sup>−${x_}</sup>, pas e<sup>−${x_}</sup>.`, "Quelle est la dérivée de e^{−x} ?"],
-            [`<i>f</i>‴(${x_}) = −4e<sup>−${x_}</sup> &lt; 0 sur [0, 1]`, false, `Tu as dérivé le produit en <i>u</i>′<i>v</i>′ : la dérivée de (${x_} − 2)e<sup>−${x_}</sup> est <i>u</i>′<i>v</i> + <i>uv</i>′.`, "(x − 2)e^{−x} est un produit : u′v + uv′."],
+            [`<i>f</i>‴(${x_}) = 4(${x_} − 1)e<sup>−${x_}</sup> ≤ 0 sur [0, 1]`, false, `Tu as perdu un signe en dérivant e<sup>−${x_}</sup> : sa dérivée est −e<sup>−${x_}</sup>, pas e<sup>−${x_}</sup>.`, "Quelle est la dérivée de e<sup>−<i>x</i></sup> ?"],
+            [`<i>f</i>‴(${x_}) = −4e<sup>−${x_}</sup> &lt; 0 sur [0, 1]`, false, `Tu as dérivé le produit en <i>u</i>′<i>v</i>′ : la dérivée de (${x_} − 2)e<sup>−${x_}</sup> est <i>u</i>′<i>v</i> + <i>uv</i>′.`, "(<i>x</i> − 2)e<sup>−<i>x</i></sup> est un produit : <i>u</i>′<i>v</i> + <i>uv</i>′."],
           ]),
-          reveal: [{ p: { f: "bac19s", cb: 1, ax0: 1 }, d: 900 }],
           apres: { html: `Ligne 3 : <i>f</i>″(<i>x</i><sub>0</sub>) = 0, donc <i>f</i>″(${x_})/(${x_} − <i>x</i><sub>0</sub>) = <i>f</i>‴(<i>c</i>) &gt; 0.` },
         },
       },
       {
-        cle: "bac-sm-fin", beat: 9, scene: "der", set: Z("bac19s", { cb: 1, ax0: 1 }), d: 1, sujet: "conclure à un point d’inflexion",
+        cle: "bac-sm-fin", beat: 9, scene: "der", set: Z("bac19", { cb: 1, pa: 1 }), d: 1, sujet: "conclure à un point d’inflexion",
         text: [`Ligne 3 écrite : <i>f</i>″(${x_})/(${x_} − <i>x</i><sub>0</sub>) &gt; 0 pour tout ${x_} ≠ <i>x</i><sub>0</sub> de [0, 1].`, { t: "Quelle est la conclusion de 3-c ?", fort: true }],
         pari: {
           ...VF([
             [`<i>f</i>″(${x_}) &lt; 0 avant <i>x</i><sub>0</sub>, &gt; 0 après : <i>f</i>″ change de signe en <i>x</i><sub>0</sub>, I est un point d’inflexion`, true, `Oui : le quotient est positif, donc <i>f</i>″(${x_}) a le signe de ${x_} − <i>x</i><sub>0</sub> : négatif avant <i>x</i><sub>0</sub>, positif après.`],
-            [`<i>f</i>″(${x_}) &gt; 0 pour tout ${x_} ≠ <i>x</i><sub>0</sub> de [0, 1] : (C) est convexe, sans inflexion`, false, `Tu as lu le quotient positif sans le signe du dénominateur : pour ${x_} &lt; <i>x</i><sub>0</sub>, ${x_} − <i>x</i><sub>0</sub> est négatif.`, `Si ${x_} &lt; x₀, quel est le signe de x − x₀ ?`],
-            [`<i>x</i><sub>0</sub> n’est pas connu : on ne peut rien conclure sur le point I`, false, `Tu as cru qu’il faut la valeur de <i>x</i><sub>0</sub> : pour un point d’inflexion, c’est le changement de signe de <i>f</i>″ qui compte, pas la valeur.`, "Pour conclure, faut-il la valeur de x₀ ou le signe de f″ ?"],
+            [`<i>f</i>″(<i>x</i><sub>0</sub>) = 0 : <i>f</i>″ s’annule en <i>x</i><sub>0</sub>, donc I est un point d’inflexion`, false, `Tu as pris l’annulation de <i>f</i>″ pour suffisante : <i>f</i>(${x_}) = ${x_}⁴ a <i>f</i>″(0) = 0 sans point d’inflexion. Il faut que <i>f</i>″ change de signe.`, `<i>f</i>(${x_}) = ${x_}⁴ : <i>f</i>″(0) = 0. Y a-t-il un point d’inflexion en 0 ?`],
+            [`<i>f</i>″(${x_}) &gt; 0 de part et d’autre de <i>x</i><sub>0</sub> : I est un point d’inflexion`, false, `Tu as lu le quotient positif comme le signe de <i>f</i>″ : pour ${x_} &lt; <i>x</i><sub>0</sub>, ${x_} − <i>x</i><sub>0</sub> est négatif, donc <i>f</i>″(${x_}) l’est aussi.`, `Si ${x_} &lt; x₀, quel est le signe de x − x₀ ? Et celui de f″(x) ?`],
           ]),
-          reveal: [{ p: { f: "bac19", cb: 1, pa: 1 }, d: 900 }],
+          reveal: [{ p: { f: "bac19s", cb: 1, ax0: 1 }, d: 900 }],
           apres: { html: "Barème imprimé du sujet : 3-a 0,5 ; 3-b 0,5 ; 3-c 0,25." },
         },
       },
@@ -640,13 +641,13 @@ export function monterPilote(root) {
       {
         cle: "q3", beat: 10, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "dériver f au point de départ",
         text: [`Une copie du sujet 2024 (problème, 5-b) : « ${I("g")}(${T.Q3.x}) = ${T.Q3.y} et ${I("g")}′(${T.Q3.y}) = ${ent(T.Q3.gp1)}, donc ${I("g")}⁻¹ n’est pas dérivable en ${T.Q3.y}. »`, { t: "Que penses-tu de cette copie ?", fort: true }],
-        html: () => ENONCE([`5. Soit ${I("g")} la restriction de ${f_} à ]−∞, 1]. b) (0,75) Vérifier que ${I("g")}<sup>−1</sup> est dérivable en 1 et calculer (${I("g")}<sup>−1</sup>)′(1)`]) + ADMIS(`${M("g'(x)=\\dfrac{1-x}{e^x-x}", "g′(x) = (1 − x)/(eˣ − x)")} (question 3-a, admise).`, "g′"),
+        html: () => ENONCE([`5. Soit ${I("g")} la restriction de la fonction ${f_} sur l’intervalle ${I("I")} = ]−∞, 1]. b) (0,75) Vérifier que ${I("g")}<sup>−1</sup> est dérivable en 1 et calculer (${I("g")}<sup>−1</sup>)′(1)`]) + ADMIS(`${M("g'(x)=\\dfrac{1-x}{e^x-x}", "g′(x) = (1 − x)/(eˣ − x)")} (question 3-a, admise).`, "g′"),
         verifie: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1500 }],
           ...VF([
-            [`fausse : on dérive <i>g</i> en l’antécédent ${T.Q3.x} de ${T.Q3.y} ; <i>g</i>′(${T.Q3.x}) = ${ent(T.Q3.gp0)}, donc (<i>g</i>⁻¹)′(${T.Q3.y}) = ${ent(1 / T.Q3.gp0)}`, true, `Oui : ${I("g")}⁻¹(${T.Q3.y}) = ${T.Q3.x} et <i>g</i>′(${T.Q3.x}) = ${ent(T.Q3.gp0)} ≠ 0, donc (<i>g</i>⁻¹)′(${T.Q3.y}) = 1/<i>g</i>′(${T.Q3.x}) = ${ent(1 / T.Q3.gp0)}.`],
-            [`juste : <i>g</i>′(${T.Q3.y}) = 0 donne une tangente verticale en ${T.Q3.y}`, false, `Tu as dérivé <i>g</i> au point ${T.Q3.y}, l’arrivée. La formule dérive <i>g</i> en ${I("g")}⁻¹(${T.Q3.y}) = ${T.Q3.x}.`, `En quel point la formule dérive-t-elle g : en 1 ou en g⁻¹(1) ?`],
-            [`fausse : <i>g</i>′(${T.Q3.y}) = 0 donne (<i>g</i>⁻¹)′(${T.Q3.y}) = 0, une tangente horizontale`, false, `Tu as gardé la pente : le miroir l’inverse, il ne la garde pas. Et <i>g</i>′ se calcule ici en ${T.Q3.x}.`, "Que devient la pente d’une tangente dans la symétrie par rapport à y = x ?"],
+            [`fausse : <i>g</i>′(${T.Q3.x}) = ${ent(T.Q3.gp0)}, donc (<i>g</i>⁻¹)′(${T.Q3.y}) = ${ent(1 / T.Q3.gp0)} : tangente de pente ${ent(1 / T.Q3.gp0)} en ${T.Q3.y}`, true, `Oui : ${I("g")}⁻¹(${T.Q3.y}) = ${T.Q3.x} et <i>g</i>′(${T.Q3.x}) = ${ent(T.Q3.gp0)} ≠ 0, donc (<i>g</i>⁻¹)′(${T.Q3.y}) = 1/<i>g</i>′(${T.Q3.x}) = ${ent(1 / T.Q3.gp0)}.`],
+            [`juste : <i>g</i>′(${T.Q3.y}) = 0, donc (<i>g</i>⁻¹)′(${T.Q3.y}) n’existe pas : tangente verticale en ${T.Q3.y}`, false, `Tu as dérivé <i>g</i> au point ${T.Q3.y}, l’arrivée. La formule dérive <i>g</i> en ${I("g")}⁻¹(${T.Q3.y}) = ${T.Q3.x}.`, `En quel point la formule dérive-t-elle g : en 1 ou en g⁻¹(1) ?`],
+            [`fausse : <i>g</i>′(${T.Q3.y}) = 0, donc (<i>g</i>⁻¹)′(${T.Q3.y}) = 0 : tangente horizontale en ${T.Q3.y}`, false, `Tu as gardé la pente : le miroir l’inverse, il ne la garde pas. Et <i>g</i>′ se calcule ici en ${T.Q3.x}.`, "Que devient la pente d’une tangente dans la symétrie par rapport à y = x ?"],
           ]),
           apres: { html: `<i>g</i>⁻¹(${T.Q3.y}) = ${T.Q3.x} et <i>g</i>′(${T.Q3.x}) = ${ent(T.Q3.gp0)} ≠ 0 : (<i>g</i>⁻¹)′(${T.Q3.y}) = ${ent(1 / T.Q3.gp0)}.` },
         },
