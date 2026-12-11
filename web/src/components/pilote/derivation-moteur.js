@@ -287,7 +287,7 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "rappel", beat: 4, scene: "der", set: Z("bille", { cb: 1, pt: 1 }), d: 1, sujet: "rappel de mi-parcours",
+        cle: "rappel", beat: 4, scene: "der", set: Z("rap"), d: 1, sujet: "rappel de mi-parcours",
         text: ["Mi-parcours : c’est le bon moment pour une pause, puis un rappel sur la dérivée d’une composée.", { t: `Quelle est la dérivée de <i>h</i>(${x_}) = (${T.RAP.k}${x_} + ${T.RAP.c})³ ?`, fort: true }],
         verifie: {
           ...VF([
@@ -303,9 +303,9 @@ export function monterPilote(root) {
         text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0.`, { t: "Que peut-on conclure sur les variations de <i>h</i> ?", fort: true }],
         pari: {
           ...VF([
-            [`croissante sur chaque intervalle car h′ > 0, mais h(${ent(T.INV.a)}) > h(${ent(T.INV.b)})`, true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
+            [`croissante sur chaque intervalle séparément, car h′ > 0, mais pas sur leur réunion`, true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
             ["croissante sur ℝ* tout entier, car h′ > 0 en tout point de ℝ*", false, `Si <i>h</i> croissait sur ℝ*, ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} entraînerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}), or <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`, `Compare h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) : est-ce compatible avec une fonction croissante sur ℝ* ?`],
-            [`croissante sur ]−∞, 0[ et sur ]0, +∞[, donc <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)})`, false, `Tu as étendu la croissance à la réunion : <i>h</i> croît sur chaque intervalle, mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, donc ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} ne donne pas <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}).`, `Peut-on comparer h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) avec le théorème de monotonie, alors que 0 est exclu ?`],
+            [`croissante sur ]−∞, 0[ et sur ]0, +∞[, donc sur leur réunion ℝ*`, false, `Tu as étendu la croissance à la réunion : <i>h</i> croît sur chaque intervalle, mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, donc ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} ne donne pas <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}).`, `Peut-on comparer h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) avec le théorème de monotonie, alors que 0 est exclu ?`],
           ]),
           reveal: [{ p: { asy: 1 }, d: 400 }, { p: { cb: 1 }, d: 1100 }, { p: { pt: 1 }, d: 600 }],
           apres: { html: "<b>Le théorème de monotonie s’applique sur un intervalle, jamais sur une réunion d’intervalles.</b>" },
@@ -320,7 +320,7 @@ export function monterPilote(root) {
             [`f(x) change de signe au point x = ${T.MIN0.x0}`, false, `En ${x_} = ${T.MIN0.x0}, c’est <i>f</i>′ qui change de signe, pas <i>f</i> : la valeur <i>f</i>(${T.MIN0.x0}) = ${ent(T.MIN0.val)} reste positive.`, `Que vaut f(${T.MIN0.x0}) : est-ce nul ou strictement positif ?`],
             [`f(x) reste négatif sur l’intervalle ]−∞, ${T.MIN0.x0}]`, false, `Tu as confondu décroissance et signe négatif. Une fonction peut décroître tout en restant au-dessus de ${ent(T.MIN0.val)}.`, `Si f décroît jusqu’à ${ent(T.MIN0.val)}, ses valeurs avant ${T.MIN0.x0} sont-elles plus grandes ou plus petites que ${ent(T.MIN0.val)} ?`],
           ]),
-          reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, asy: 1 }, d: 600 }],
+          reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, tan: 1 }, d: 600 }],
           apres: { html: "Un minimum strictement positif prouve <i>f</i>(<i>x</i>) &gt; 0 partout : c’est la méthode du bac pour prouver une inégalité." },
         },
       },
@@ -471,6 +471,7 @@ export function monterPilote(root) {
             ["calculer la dérivée 3x² + 3 sans revenir à la limite du taux", false, "Ici le résultat 3 serait juste, car <i>h</i>(0) vient de la même formule <i>x</i>³ + 3<i>x</i> ; mais au point de raccord, on attend au bac la limite du taux d’accroissement.", "Au point de raccord 0, utilise-t-on une formule de dérivée ou la limite du taux ?"],
             ["calculer la limite à gauche de (h(x) − h(0))/x avec 2x ln x − 2x", false, "Tu as pris la formule de <i>x</i> &gt; 0. À gauche de 0 (<i>x</i> &lt; 0), <i>h</i>(<i>x</i>) vaut <i>x</i>³ + 3<i>x</i>.", "Quelle branche définit h(x) quand x ≤ 0 ?"],
           ]),
+          reveal: [{ p: { cb: 1 }, d: 1200 }],
           apres: { html: "On calcule <i>h</i>(0) = 0, puis le taux d’accroissement pour <i>x</i> &lt; 0." },
         },
       },
@@ -512,6 +513,7 @@ export function monterPilote(root) {
             ["f′(2) = 0 et change de sens en 2 : f admet un extremum au point 2", false, `Tu as cru que <i>f</i>′(2) = 0 crée un extremum. Ici −(${E2i} − 1)² reste négatif des deux côtés de 2.`, `Le signe de −(${E2} − 1)² change-t-il de part et d’autre de 2 ?`],
             ["f′(x) ≥ 0 car un carré est positif : f est strictement croissante sur ℝ", false, `Tu as oublié le signe moins devant le carré : −(${E2i} − 1)² ≤ 0.`, "Quel signe se trouve devant la parenthèse au carré ?"],
           ]),
+          reveal: [{ p: { cb: 1 }, d: 1200 }],
           apres: { html: "Barème imprimé : 4 a) 0,5 pt ; 4 b) 0,25 pt." },
         },
       },
@@ -577,7 +579,7 @@ export function monterPilote(root) {
     const insec = (s) => (typeof s === "string"
       ? s.replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0")
         .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1\u00a0")
-        .replace(/(\S) ([+−]) (?=\S)/g, "$1\u00a0$2\u00a0")
+        .replace(/(\S) ([+−×·]) (?=\S)/g, "$1\u00a0$2\u00a0")
         .replace(/(\d) (m\/s²?|m|s|kg|N|J|W|cm)(?![\wÀ-ÿ])/g, "$1\u00a0$2")
         .replace(/\]−/g, "]\u2060−")
         .replace(/\((\d+), (\d+)\)/g, "($1,\u00a0$2)")

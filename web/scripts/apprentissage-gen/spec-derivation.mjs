@@ -30,7 +30,7 @@ export default {
     "domaine-deriv": q("DOM", "-", "domaine-confondu", "domaine-confondu"),
     "signe-monotonie": q("VAR", "-", "trinome-inverse", "trinome-inverse"),
     rappel: q("DER", "-", "composee-sans-u", "puissance-mal-derivee"),
-    reunion: q("VAR", "-", "reunion-intervalles", "-"),
+    reunion: q("VAR", "-", "reunion-intervalles", "reunion-intervalles"),
     "signe-tableau": q("SIG", "-", "decroissance-negative", "decroissance-negative"),
     "graphique-ineq": q("GR", "-", "ineq-confondue", "ineq-inversee"),
     concavite: q("INF", "-", "concavite-inversee", "inflexion-critere"),
@@ -71,6 +71,7 @@ export default {
     },
     "der-variations-signe": {
       "signe du trinôme inversé": D("trinome-inverse"),
+      "racines lues avec le signe opposé": "i",
       "f′(a) = 0 pris pour un extremum sans changement de signe": D("extremum-sans-signe"),
       "décroissance confondue avec un signe négatif": D("decroissance-negative"),
       "monotonie conclue sur une réunion d’intervalles": D("reunion-intervalles"),

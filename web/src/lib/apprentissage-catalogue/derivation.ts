@@ -51,7 +51,7 @@ export const DERIVATION: CatalogueLecon = {
     "signe-monotonie": { capacites: VAR, juste: 0, options: [{ t: "[−1, 1]", e: "aucune" }, { t: "]⁠−∞, −1]", e: "der.trinome-inverse" }, { t: "[1, +∞[", e: "der.trinome-inverse" }] },
     "extremum-pari": { capacites: [], juste: null, options: [{ t: "aucun extremum, elle continue de", e: "aucune" }, { t: "un minimum local, car la dérivée", e: "aucune" }, { t: "un maximum local, car la pente s", e: "aucune" }] },
     rappel: { capacites: DER, juste: 0, options: [{ t: "6(2x + 5)²", e: "aucune" }, { t: "3(2x + 5)²", e: "der.composee-sans-u" }, { t: "6(2x + 5)³", e: "der.puissance-mal-derivee" }] },
-    reunion: { capacites: VAR, juste: 0, options: [{ t: "croissante sur chaque intervalle", e: "aucune" }, { t: "croissante sur ℝ* tout entier, c", e: "der.reunion-intervalles" }, { t: "croissante sur ]⁠−∞, 0[ et sur ]", e: "aucune" }] },
+    reunion: { capacites: VAR, juste: 0, options: [{ t: "croissante sur chaque intervalle", e: "aucune" }, { t: "croissante sur ℝ* tout entier, c", e: "der.reunion-intervalles" }, { t: "croissante sur ]⁠−∞, 0[ et sur ]", e: "der.reunion-intervalles" }] },
     "signe-tableau": { capacites: SIG, juste: 0, options: [{ t: "f(x) reste supérieur ou égal à 1", e: "aucune" }, { t: "f(x) change de signe au point x", e: "der.decroissance-negative" }, { t: "f(x) reste négatif sur l’interva", e: "der.decroissance-negative" }] },
     "graphique-ineq": { capacites: GR, juste: 0, options: [{ t: "[0, 3]", e: "aucune" }, { t: "[0, 2]", e: "der.ineq-confondue" }, { t: "]⁠−∞, 0] ∪ [3, +∞[", e: "der.ineq-inversee" }] },
     concavite: { capacites: INF, juste: 0, options: [{ t: "]0, +∞[", e: "aucune" }, { t: "]⁠−∞, 0[", e: "der.concavite-inversee" }, { t: "]⁠−1, 1[", e: "der.inflexion-critere" }] },
@@ -109,6 +109,7 @@ export const DERIVATION: CatalogueLecon = {
         "monotonie conclue sur une réunion d’intervalles": "der.reunion-intervalles",
         "f′(a) = 0 pris pour un extremum sans changement de signe": "der.extremum-sans-signe",
         "signe du trinôme inversé": "der.trinome-inverse",
+        "racines lues avec le signe opposé": "inattention",
       },
     },
     "der-graphique": {

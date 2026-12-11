@@ -289,6 +289,7 @@ export const EXERCICES = [
     capacites: ["maths-sexp 1.2.7", "maths-sexp 1.2.8", "maths-sexp 1.2.13", "maths-sm 1.3.3", "maths-sm 1.3.4", "maths-sm 1.3.6"],
     erreurs: [
       "signe du trinôme inversé",
+      "racines lues avec le signe opposé",
       "f′(a) = 0 pris pour un extremum sans changement de signe",
       "décroissance confondue avec un signe négatif",
       "monotonie conclue sur une réunion d’intervalles",
@@ -298,7 +299,7 @@ export const EXERCICES = [
       const mode = h.pick(["cub", "min", "noext"]);
       if (mode === "cub") {
         // f'(x) = 3(x - r1)(x - r2) avec r1 < r2 entiers et r1 + r2 pair pour coefficients entiers : f(x) = x^3 - 3/2(r1+r2)x^2 + 3 r1 r2 x
-        const paires = [[-1, 1], [-2, 0], [0, 2], [-3, 1], [-1, 3], [1, 3]];
+        const paires = [[-2, 0], [0, 2], [-3, 1], [-1, 3], [1, 3]];
         const [r1, r2] = h.pick(paires);
         const b = (-3 * (r1 + r2)) / 2, c = 3 * r1 * r2;
         const fStr = poly([1, b, c, 0]);
@@ -306,7 +307,7 @@ export const EXERCICES = [
         const opts = h.melange([
           { t: `$[${r1}, ${r2}]$`, ok: true },
           { t: `$\\left]-\\infty, ${r1}\\right]$`, fb: `Le coefficient dominant de $f'(x)$ est $3 > 0$ : $f'$ est positive à l’extérieur des racines, négative entre $${r1}$ et $${r2}$.`, erreur: "signe du trinôme inversé" },
-          { t: `$[${r2}, +\\infty[$`, fb: `Pour $x > ${r2}$, les deux facteurs $${fac(r1)}$ et $${fac(r2)}$ sont positifs : $f$ y est croissante.`, erreur: "signe du trinôme inversé" },
+          { t: `$[${-r2}, ${-r1}]$`, fb: `Les racines de $f'$ sont $${r1}$ et $${r2}$ : un facteur $(x + p)$ s’annule en $-p$, pas en $p$. Il faut lire les racines dans les facteurs avec leur signe.`, erreur: "racines lues avec le signe opposé" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${fStr}$, dérivable sur $\\mathbb{R}$.</p>`,
@@ -397,7 +398,7 @@ export const EXERCICES = [
         { t: `$\\left]-\\infty, 0\\right] \\cup [${r}, +\\infty[$`, fb: `Sur cet ensemble, $(C_f)$ est au-dessus de $(D)$, donc $f(x) \\ge g(x)$.`, erreur: "sens de l’inéquation graphique inversé" },
       ]);
       return {
-        enonce: `<p>La figure ci-dessous représente $(C_f)$ (trait plein) et la droite $(D)$ de $g$ (tirets), qui se coupent aux abscisses $0$ et $${r}$. $(C_f)$ coupe l’axe des abscisses en $0$ et $${z}$.</p>`,
+        enonce: `<p>La figure ci-dessous représente $(C_f)$ (trait plein) et la droite $(D)$ de $g$ (tirets), qui se coupent aux points marqués (toutes leurs intersections sont visibles sur la figure). $(C_f)$ coupe l’axe des abscisses en $0$ et $${z}$.</p>`,
         figure: fig,
         questions: [{ type: "qcm", q: "Résoudre graphiquement l’inéquation $f(x) \\le g(x)$.", sujet: "résolution graphique d’inéquation", options: opts }],
         correction: [
