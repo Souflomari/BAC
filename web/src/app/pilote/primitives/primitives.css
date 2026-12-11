@@ -50,3 +50,7 @@
 /* l encadre admis ici est replie : le resume dit ce qu il contient, un clic l ouvre */
 .pilote[data-pilote="primitives"] .pr-admis summary { cursor: pointer; font-weight: 700; }
 .pilote[data-pilote="primitives"] .pr-admis p { margin: 8px 0 0; }
+
+/* une formule dans une option (∫ avec ses bornes) ne capte pas le clic : les boîtes invisibles de KaTeX (pstrut) débordent sur
+   l'option voisine et interceptaient le clic au centre d'une autre ligne */
+.pilote[data-pilote="primitives"] .opt .m, .pilote[data-pilote="primitives"] .opt .m * { pointer-events: none; }

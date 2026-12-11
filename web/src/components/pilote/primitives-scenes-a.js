@@ -104,8 +104,7 @@ const coteH = (xa, xb, y, vis) => [
 const vert = (x, y0, y1, vis, o = {}) => L({ at: (X, Y) => [X(x), Y(y0), X(x), Y(y1)] }, vis, { cls: "k-dim", w: 1.8, dash: "6 5", ...o });
 /** la tangente en (x0, y0) de pente m */
 const tang = (x0, y0, m, half, vis, o = {}) => L({ pt: [x0, y0], m, half }, vis, { cls: "k-a", w: 2.5, ...o });
-/** la première ligne d'une lecture : en haut à gauche du cadre */
-const LECT = [PL.x0 + 22, PL.y0 + 34];
+/** une lecture se pose en haut à gauche du cadre, à droite de l'axe des ordonnées quand il traverse la fenêtre ({ lect: true, row }) */
 const nb = (v) => z1(v);
 
 /* le segment de parabole d'Archimède, sur [0 ; 1] et sur [0 ; 2] */
@@ -127,8 +126,8 @@ const LIST = {
         polys: [PG([TRI1], "g1"), PG([TRI1], "g2", { cls: "reg f-a" }),
           ...[2, 3, 4, 5].map((k) => PG(T.etage(k), clamp(p.n - (k - 1), 0, 1) * p.ne, { cls: "f-b k-ink", w: 1.2 }))],
         pts: [P(0, 0, "p1", { lab: "O", dx: -12, dy: 30, anc: "end" }), P(1, 1, "p2", { lab: "B", dx: -14, dy: -4, anc: "end" }), P(T.M_ARCH.x, T.M_ARCH.y, "p3", { lab: "M", dx: 16, dy: 28 })],
-        tx: [TX(`étage ${n} : segment ≈ ${z3(T.CUMUL[n])} × triangle`, "x1", { px: LECT }),
-          TX(`segment : ${fracTxt(T.SEG)}`, "x2", { px: LECT }), TX(`triangle : ${fracTxt(T.T_ARCH)}`, "x3", { px: [LECT[0], LECT[1] + 34] })],
+        tx: [TX(`étage ${n} : segment ≈ ${z3(T.CUMUL[n])} × triangle`, "x1", { lect: true }),
+          TX(`segment : ${fracTxt(T.SEG)}`, "x2", { lect: true }), TX(`triangle : ${fracTxt(T.T_ARCH)}`, "x3", { lect: true, row: 1 })],
       };
     } },
   arch2: { titre: "Plus large", sous: "la corde de 0 à 2", xl: "*x*", yl: "*y*",
@@ -138,7 +137,7 @@ const LIST = {
         regs: [R((x) => 2 * x, T.fPar, 0, 2, "r3", { cls: "f-b" })],
         polys: [PG([TRI2], "g1"), PG([TRI2], "g2", { cls: "reg f-a" })],
         pts: [P(0, 0, "p1", { lab: "O", dx: -12, dy: 30, anc: "end" }), P(2, 4, "p2", { lab: "B", dx: -14, dy: 4, anc: "end" }), P(1, 1, "p3", { lab: "M", dx: 16, dy: 28 })],
-        tx: [TX(`triangle : aire ${fracTxt(T.LARGE.tri)}`, "x2", { px: LECT }), TX(`segment : ${fracTxt(T.LARGE.seg)}`, "x3", { px: [LECT[0], LECT[1] + 34] })],
+        tx: [TX(`triangle : aire ${fracTxt(T.LARGE.tri)}`, "x2", { lect: true }), TX(`segment : ${fracTxt(T.LARGE.seg)}`, "x3", { lect: true, row: 1 })],
       };
     } },
   para: { titre: (p) => p.t || "Sous la parabole", sous: (p) => p.s || "*y* = *x*², depuis 0", xl: "*x*", yl: "*y*",
@@ -148,32 +147,32 @@ const LIST = {
       const copie = [...Array.from({ length: 31 }, (_, i) => [(i / 30) * sx, ((i / 30) ** 2) * sy]), [sx, 0], [0, 0]];
       const cx = T.X_TG, tg = p.tgx;
       return {
-        courbes: [C(T.fPar, "c1"), C(T.A, "c2", { cls: "k-a" }),
+        courbes: [C(T.fPar, "c1", { dom: [p.t ? -Infinity : 0, Infinity] }), C(T.A, "c2", { cls: "k-a", dom: [p.t ? -Infinity : 0, Infinity] }),
           ...T.COPIES.map((c, i) => C((x) => T.A(x) + c * p.cp, "c" + (3 + i), { cls: "k-dim", w: 2.5 })),
           C((x) => T.A(x) + T.CB.k, "c6", { cls: "k-a", w: 2.5 })],
         regs: [R(T.fPar, null, 0, xb, "r1"), R(T.fPar, null, bx, bx + h, "r2", { cls: "f-b" }), R(T.fPar, null, T.INT.a, T.INT.b, "r3")],
         polys: [PG([[[bx, 0], [bx + h, 0], [bx + h, T.BANDE.haut], [bx, T.BANDE.haut]]], "g1", { dash: "6 5" }), PG([copie], "g2", { cls: "k-a nofill", w: 3, dash: "9 6" })],
-        pts: [P(1, T.A(1), "p1", { lab: p.pl ? `*A*(1) = ${fracTxt(T.A(1))}` : "", dx: 16, dy: 34, drop: "xy" }),
+        pts: [P(1, T.A(1), "p1", { lab: p.pl ? `*A*(1) = ${fracTxt(T.A(1))}` : "", dx: 16, dy: 58, drop: "xy" }),
           P(2, T.A(2), "p2", { lab: `*A*(2) = ${fracTxt(T.A(2))}`, dx: -14, dy: -12, anc: "end", drop: "xy" }),
           P(1, T.A(1) + T.CB.k, "p3", { drop: "xy" }), P(2, T.A(2) + T.CB.k, "p4", { drop: "xy" }),
           P(tg, T.A(tg), "p5")],
         lines: [vert(xb, 0, T.fPar(xb), "l1"),
           tang(tg, T.A(tg), tg * tg, 0.5, "l2"), vert(tg, 0, tg * tg, "l3", { cls: "k-ink" }),
           tang(cx, T.A(cx), 1, 0.5, "l4"), ...T.COPIES.map((c, i) => tang(cx, T.A(cx) + c * p.cp, 1, 0.5, "l" + (5 + i), { cls: "k-dim" })),
-          ...coteH(bx, bx + h, -0.45, "b1"), ...coteV(bx - 0.1, 0, T.BANDE.haut, "b2"),
+          ...coteH(bx, bx + h, -0.85, "b1"), ...coteV(bx - 0.1, 0, T.BANDE.haut, "b2"),
           ...coteV(-0.1, T.A(1), T.A(2), "b3"), ...coteV(0.3, T.A(1) + T.CB.k, T.A(2) + T.CB.k, "b4")],
-        tx: [TX(`*A*(1) ≈ ${z2(T.A(1))}`, "x1", { px: LECT }), TX(p.xb > 1.02 ? `*A*(${nb(xb)}) ≈ ${z2(T.A(xb))}` : "", "x1", { px: [LECT[0], LECT[1] + 34] }),
+        tx: [TX(`*A*(1) ≈ ${z2(T.A(1))}`, "x1", { lect: true }), TX(p.xb > 1.02 ? `*A*(${nb(xb)}) ≈ ${z2(T.A(xb))}` : "", "x1", { lect: true, row: 1 }),
           TX("aire × 8", "x3", { at: [1.72, 1.0], anc: "middle", cls: "t-big2 s-a pr-halo" }),
           TX(`*x* = ${nb(xb)}`, "x4", { at: [xb, 0], dy: 30, anc: "middle" }),
-          TX(`pente de *x*³/3 = hauteur de *x*² = ${z2(tg * tg)}`, "x5", { px: LECT }),
-          TX("largeur *h*", "x6", { at: [bx + h / 2, -0.45], dy: 32, anc: "middle" }),
+          TX(`pente de *x*³/3 = hauteur de *x*² = ${z2(tg * tg)}`, "x5", { lect: true }),
+          TX("largeur *h*", "x6", { at: [bx + h / 2, -0.85], dy: 34, anc: "middle" }),
           TX(p.hv > 0.5 ? "hauteur *x*²" : "hauteur", "x7", { at: [bx - 0.14, T.BANDE.haut / 2], anc: "end" }),
           TX(`${fracTxt(T.INT.v)}`, "x8", { at: [-0.14, (T.A(1) + T.A(2)) / 2], anc: "end", dy: 8 }),
           TX(`${fracTxt(T.CB.v)}`, "x9", { at: [0.36, (T.A(1) + T.A(2)) / 2 + T.CB.k], anc: "start", dy: 8 }),
           TX("pente 1", "x10", { at: [cx, T.A(cx) + T.COPIES[2] * p.cp], dx: 40, dy: -26, anc: "start" })],
       };
     } },
-  para1: { titre: "Descendre la parabole", sous: "*f*(*x*) = *x*² − 1 sur [0 ; 1]", xl: "*x*", yl: "*y*",
+  para1: { titre: (p) => p.t || "Descendre la parabole", sous: (p) => p.s || "*f*(*x*) = *x*² − 1 sur [0 ; 1]", xl: "*x*", yl: "*y*",
     draw(p) {
       const f = (x) => x * x + p.dy, F = (x) => x ** 3 / 3 + p.dy * x;
       return {
@@ -181,8 +180,8 @@ const LIST = {
         regs: [R(f, null, 0, 1, "rn", { cls: "f-b" }), R(f, null, 1, 2, "rp", { cls: "f-a" })],
         pts: [P(0, 0, "pf", { lab: "(0 ; 0)", dx: 16, dy: 34 }), P(1, T.SIG.Fb, "pf", { lab: `(1 ; ${fracTxt(T.SIG.Fb)})`, dx: 16, dy: 8, drop: "xy" })],
         lines: [vert(2, 0, f(2), "l1")],
-        tx: [TX("−", "sn", { at: [0.62, -0.34], anc: "middle", cls: "t-big2 s-a pr-halo" }), TX("+", "sp", { at: [1.62, 0.9], anc: "middle", cls: "t-big2 s-a pr-halo" }),
-          TX(`*F*(1) − *F*(0) = ${fracTxt(1 / 3)} − 1 = ${fracTxt(T.SIG.v)}`, "x1", { px: LECT }),
+        tx: [TX("−", "sn", { at: [0.3, -0.72], anc: "middle", cls: "t-big2 s-a pr-halo" }), TX("+", "sp", { at: [1.62, 0.9], anc: "middle", cls: "t-big2 s-a pr-halo" }),
+          TX(`*F*(1) − *F*(0) = ${fracTxt(1 / 3)} − 1 = ${fracTxt(T.SIG.v)}`, "x1", { br: true }),
           TX("*x* = 2", "x4", { at: [2, 0], dy: 30, anc: "middle" })],
       };
     } },
@@ -194,7 +193,7 @@ const LIST = {
         pts: [P(g, T.HLN(g), "p5")],
         lines: [tang(g, T.HLN(g), T.fLn(g), 0.7, "l2"), vert(g, 0, T.fLn(g), "l3", { cls: "k-ink" })],
         tx: [TX("*h*", "c1", { at: [3.4, T.fLn(3.4)], dy: 26, anc: "middle" }), TX("*H*", "c2", { at: [3.4, T.HLN(3.4)], dy: -16, anc: "middle", cls: "t-lab2 s-a pr-halo" }),
-          TX(`pente de *H* = hauteur de *h* = ${z2(T.fLn(g))}`, "x5", { px: LECT })],
+          TX(`pente de *H* = hauteur de *h* = ${z2(T.fLn(g))}`, "x5", { lect: true })],
       };
     } },
   cond: { titre: "Une condition", sous: "*f*(*x*) = 2*x* + 1 sur ℝ", xl: "*x*", yl: "*y*",
@@ -213,7 +212,7 @@ const LIST = {
         regs: [R(c.f, null, (c.reg || [0, 0])[0], (c.reg || [0, 0])[1], "r1")],
         pts: [P(g, c.F(g), "p5")],
         lines: [tang(g, c.F(g), c.f(g), half, "l2"), vert(g, 0, c.f(g), "l3", { cls: "k-ink" })],
-        tx: [TX("pente de *F* = hauteur de *f*", "x5", { px: LECT })],
+        tx: [TX("pente de *F* = hauteur de *f*", "x5", { lect: true })],
       };
     } },
   x3: { titre: "Entre deux courbes", sous: "*y* = *x* et *y* = *x*³ sur [0 ; 1]", xl: "*x*", yl: "*y*",
@@ -256,7 +255,7 @@ const LIST = {
         courbes: [C(Math.exp, "c1", { dom: [-0.3, 1.5] }), C((x) => x, "c2", { dom: [-0.3, 1.5], cls: "k-dim", w: 2.5 })],
         regs: [R(Math.exp, (x) => x, 0, 1, "r1")],
         tx: [TX("(*C*_{*u*})", "c1", { at: [0.86, Math.exp(0.86)], dx: -10, dy: -14, anc: "end" }), TX("(*C*_{*v*})", "c2", { at: [1.3, 1.3], dx: 14, dy: 22, anc: "start" }),
-          TX(`*e* − ${fracTxt(1.5)} ≈ ${z2(T.B24.aire)} unités d’aire`, "x2", { px: LECT })],
+          TX(`*e* − ${fracTxt(1.5)} ≈ ${z2(T.B24.aire)} unités d’aire`, "x2", { lect: true })],
       };
     } },
   bac20: { titre: "Bac 2020, session normale", sous: "Exercice 3, question 2", xl: "*x*", yl: "*y*",
@@ -264,7 +263,7 @@ const LIST = {
       return {
         courbes: [C(T.gB, "c1", { dom: [0.03, 5] })],
         regs: [R(T.gB, null, T.B20.a, T.B20.b, "r1")],
-        tx: [TX("*g*", "c1", { at: [0.3, T.gB(0.3)], dx: 16, dy: -8, anc: "start" }), TX(`≈ ${z2(T.B20.v)} unité d’aire`, "x2", { px: LECT })],
+        tx: [TX("*g*", "c1", { at: [0.3, T.gB(0.3)], dx: 16, dy: -8, anc: "start" }), TX(`≈ ${z2(T.B20.v)} unité d’aire`, "x2", { lect: true })],
       };
     } },
   ua: { titre: "En cm²", sous: "‖*i*‖ = 2 cm, ‖*j*‖ = 3 cm", xl: "", yl: "",
@@ -274,7 +273,7 @@ const LIST = {
         polys: [PG([r], "g1", { w: 2.5 }), PG([r], "g2", { cls: "reg f-a" })],
         lines: [...coteH(0, T.UA.i, -0.3, "b1"), ...coteV(-0.3, 0, T.UA.j, "b2")],
         tx: [TX(`‖*i*‖ = ${ent(T.UA.i)} cm`, "b1", { at: [T.UA.i / 2, -0.3], dy: 34, anc: "middle" }), TX(`‖*j*‖ = ${ent(T.UA.j)} cm`, "b2", { at: [-0.3, T.UA.j / 2], dx: -16, dy: 8, anc: "end" }),
-          TX(`1 u.a. = ${ent(T.UA.u)} cm²`, "x1", { at: [T.UA.i / 2, T.UA.j / 2], dy: 8, anc: "middle", cls: "t-big2 s-ink pr-halo" })],
+          TX("1 u.a.", "x1", { at: [T.UA.i / 2, T.UA.j / 2], dy: -6, anc: "middle", cls: "t-lab2 s-ink pr-halo" }), TX(`= ${ent(T.UA.u)} cm²`, "x1", { at: [T.UA.i / 2, T.UA.j / 2], dy: 26, anc: "middle", cls: "t-lab2 s-ink pr-halo" })],
       };
     } },
   rien: { titre: (p) => p.t || "", sous: (p) => p.s || "", xl: "", yl: "",
@@ -433,7 +432,10 @@ scene("aire", {
       setFx(t, e.txt); t.setAttribute("class", e.cls || "t-lab2 s-ink pr-halo");
       t.setAttribute("text-anchor", e.anc || "start");
       let x, y;
-      if (e.at) { x = X(e.at[0]) + (e.dx || 0); y = Y(e.at[1]) + (e.dy || 0); } else { x = e.px[0]; y = e.px[1]; }
+      if (e.at) { x = X(e.at[0]) + (e.dx || 0); y = Y(e.at[1]) + (e.dy || 0); }
+      else if (e.lect) { x = W.x0 < 0 && W.x1 > 0 ? X(0) + 22 : PL.x0 + 22; y = PL.y0 + 34 + (e.row || 0) * 34; }
+      else if (e.br) { x = PL.x1 - 22; y = PL.y1 - 22 - (e.row || 0) * 34; t.setAttribute("text-anchor", "end"); }
+      else { x = e.px[0]; y = e.px[1]; }
       t.setAttribute("x", fi(x)); t.setAttribute("y", fi(y));
       show(t, v);
     });

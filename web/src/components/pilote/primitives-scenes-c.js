@@ -31,13 +31,13 @@ scene("end", {
   p: { n: 0 },
   build(g) {
     fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
-    const I = [["Une primitive de *f* a pour dérivée *f* ; on la vérifie en la dérivant.", "Deux primitives sur un intervalle diffèrent d’une constante, qu’une condition fixe."],
-      ["Les formules : une dérivée lue à l’envers, la constante ajustée.", "*u*′*u*^{*n*}, *u*′/*u*, *u*′e^{*u*}, avec ln|*u*| sur un intervalle où *u* ne s’annule pas."],
-      ["∫_{*a*}^{*b*} *f* = *F*(*b*) − *F*(*a*), pour n’importe quelle primitive.", "La constante s’annule dans la différence."],
-      ["Sous l’axe, l’intégrale est négative ; l’aire est son opposée.", "On découpe là où *f* change de signe."],
-      ["Linéarité, Chasles, positivité et ordre, bornes dans le bon sens.", "Jamais de règle du produit : ∫*fg* ≠ ∫*f* × ∫*g*."],
-      ["Entre deux courbes : celle du dessus moins celle du dessous.", "L’aire se donne en unités d’aire, puis en cm² avec ‖*i*‖ × ‖*j*‖."],
-      ["Archimède : 4/3 pour tout segment, en deux lignes.", "Deux primitives remplacent une infinité de triangles."]];
+    const I = [["Une primitive de *f* a pour dérivée *f*.", "Deux primitives diffèrent d’une constante."],
+      ["Les formules : une dérivée lue à l’envers.", "On ajuste la constante, on vérifie en dérivant."],
+      ["∫_{*a*}^{*b*} *f* = *F*(*b*) − *F*(*a*).", "N’importe quelle primitive : la constante s’annule."],
+      ["Sous l’axe, l’intégrale est négative.", "L’aire est son opposée : on découpe où *f* change de signe."],
+      ["Linéarité, Chasles, positivité, ordre.", "Jamais de règle du produit : ∫*fg* ≠ ∫*f* × ∫*g*."],
+      ["Entre deux courbes : le dessus moins le dessous.", "En unités d’aire, puis en cm² avec ‖*i*‖ × ‖*j*‖."],
+      ["Archimède : 4/3 pour tout segment.", "Deux primitives remplacent une infinité de triangles."]];
     this.items = I.map((l, i) => { const gg = E("g", {}, g), y = 160 + i * 74; E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y, l[0], "t-lab2 s-ink"); fx(gg, 140, y + 30, l[1], "t-lab s-dim"); return gg; });
   },
   render() { this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },

@@ -261,6 +261,8 @@ export const Q2 = { g1: 1, g2: 4 / 3, vrai: 3 / 2 };
 verif(Q2.g1 * Q2.g2 !== Q2.vrai && proche(((1 + 1) ** 2) / 2 - 1 / 2, Q2.vrai), "q2 : le produit des intégrales (4/3) n'est pas 3/2");
 Q2.deux = (1 ** 3) / 3 + 1;                                                    // ∫₀¹ (x² + 1) dx = 4/3 (le leurre « 2 » est faux)
 verif(proche(Q2.deux, Q2.g2), "q2 : ∫₀¹ (x² + 1) dx = 4/3");
+Q2.faux = 2;                                                                  // le leurre : « ∫₀¹ (x² + 1) dx vaut 2 » est faux (il vaut 4/3)
+verif(Q2.faux !== Q2.deux, "q2 : le leurre « 2 » est faux");
 export const Q3 = { i: 2, j: 1 };
 Q3.u = Q3.i * Q3.j;                                                            // 2 cm² par unité d'aire
 Q3.aire = Q3.u * B24.aire;                                                     // 2e − 3 ≈ 2,44
@@ -279,7 +281,7 @@ export const FEN = {
   prod: () => ({ x0: -0.2, x1: 1.3, y0: -0.2, y1: 1.3 }),
   ordre: () => ({ x0: -0.2, x1: 1.3, y0: -0.2, y1: 1.3 }),
   x3: () => ({ x0: -0.3, x1: 1.4, y0: -0.3, y1: 1.3 }),
-  moy: () => ({ x0: -0.6, x1: 3.6, y0: -1.5, y1: 10.5 }),
+  moy: () => ({ x0: -0.6, x1: 3.6, y0: -1.5, y1: 10.5, tmx: 6 }),
   bac24: () => ({ x0: -0.4, x1: 1.5, y0: -0.5, y1: 3.2 }),
   bac20: () => ({ x0: -0.3, x1: 5, y0: -0.8, y1: 2.2 }),
   ua: () => ({ x0: -3.8, x1: 5.8, y0: -1.225, y1: 4.225, sans: true }),

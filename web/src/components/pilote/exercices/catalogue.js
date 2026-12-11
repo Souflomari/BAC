@@ -62,6 +62,7 @@ export const CATALOGUE = {
   "equations-differentielles": equationsDifferentielles,
   "ondes-progressives": ondesProgressives,
   "ondes-periodiques": ondesPeriodiques,
+  primitives,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */

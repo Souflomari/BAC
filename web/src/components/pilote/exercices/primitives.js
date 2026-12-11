@@ -82,7 +82,8 @@ const jug = (cands, f, pts) => {
   // la première est la bonne : elle doit être une primitive ; les autres ni primitives ni égales à une constante près
   const [ok, ...autres] = cands;
   if (!estPrimitive(ok.F, f, pts)) throw new Error("la bonne réponse n'est pas une primitive : " + ok.t);
-  return autres.filter((c) => !estPrimitive(c.F, f, pts) && !aUneConstante(c.F, ok.F, pts) && Number.isFinite(c.F(pts[0])));
+  // `nd` : une écriture qui n'existe pas sur l'intervalle (ln d'un nombre négatif) : jamais une primitive
+  return autres.filter((c) => c.nd || (!estPrimitive(c.F, f, pts) && !aUneConstante(c.F, ok.F, pts) && Number.isFinite(c.F(pts[0]))));
 };
 const distincts = (cs, pts = PTS) => cs.every((a, i) => cs.every((b, j) => j <= i || (a.t !== b.t && !aUneConstante(a.F, b.F, pts))));
 const opt = (c, i) => (i === 0 ? { t: `$${c.t}$`, ok: true } : { t: `$${c.t}$`, fb: c.fb, erreur: c.erreur });
@@ -229,7 +230,7 @@ export const EXERCICES = [
           const bonT = `${lamTex}\\ln\\left|${ut}\\right|`;
           c = [L(bonT, (x) => lam * Math.log(Math.abs(u(x)))),
             L(`-\\dfrac{${lamTex || 1}}{${ut}}`.replace("\\dfrac{1}", "\\dfrac{1}"), (x) => -lam / u(x), "Tu as pris $-\\dfrac{1}{u}$, la primitive de $\\dfrac{u'}{u^{2}}$. Ici le dénominateur n’est pas au carré : $f$ est de la forme $\\dfrac{u'}{u}$, de primitive $\\ln|u|$.", "primitive de u′/u prise pour −1/u, ou de u′/u² pour un logarithme"),
-            ...(uMoins ? [L(`${lamTex}\\ln\\left(${ut}\\right)`, (x) => lam * Math.log(u(x)), "Tu as écrit $\\ln(u)$ alors que $u$ est négatif sur l’intervalle : $\\ln(u)$ n’y existe pas, il faut $\\ln|u|$.", "ln u écrit quand u est négatif sur l’intervalle")] : []),
+            ...(uMoins ? [Object.assign(L(`${lamTex}\\ln\\left(${ut}\\right)`, (x) => lam * Math.log(u(x)), "Tu as écrit $\\ln(u)$ alors que $u$ est négatif sur l’intervalle : $\\ln(u)$ n’y existe pas, il faut $\\ln|u|$.", "ln u écrit quand u est négatif sur l’intervalle"), { nd: true })] : []),
             ...(quad ? [L(`${lamTex}\\ln\\left|2x\\right|`, (x) => lam * Math.log(Math.abs(2 * x)), "Tu as pris le logarithme de $u'$ au lieu de celui de $u$ : la primitive de $\\dfrac{u'}{u}$ est $\\ln|u|$.", "ln(u′) écrit à la place de ln(u)")] : []),
             ...(lam !== 1 ? [L(`\\ln\\left|${ut}\\right|`, (x) => Math.log(Math.abs(u(x))), aj, ER.fac)] : [])];
         } else if (kind === "inv2") {

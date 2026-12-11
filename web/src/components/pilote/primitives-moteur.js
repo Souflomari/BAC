@@ -54,7 +54,7 @@ scenesC(ctx,O,COPIES);
 
 /* ---------- le script ---------- */
 const BEATS=[
-  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’aire qui grandit',court:'Aire'},{name:'Les primitives de x²',court:'Primitives'},{name:'Les formules',court:'Formules'},{name:'L’intégrale',court:'Intégrale'},{name:'Les propriétés',court:'Propriétés'},{name:'Les aires',court:'Aires'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Programme SM',court:'SM'},{name:'Bilan',court:'Bilan'}
+  {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’aire qui grandit',court:'Aire'},{name:'Les primitives de x²',court:'Famille'},{name:'Les formules',court:'Formules'},{name:'L’intégrale',court:'Intégrale'},{name:'Les propriétés',court:'Règles'},{name:'Les aires',court:'Aires'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Programme SM',court:'SM'},{name:'Bilan',court:'Bilan'}
 ];
 const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
@@ -132,7 +132,7 @@ const STEPS=[
     apres:{html:`Monter une courbe ne change aucune de ses pentes : ${m('x^{3}/3+C','x³/3 + C')} a pour dérivée ${x2}, pour tout réel ${I('C')}. Multiplier par ${I('k')} les multiplie toutes : ${m(R`(k\cdot x^{3}/3)'=kx^{2}`,'(k · x³/3)′ = k x²')}.`}}},
 {cle:'famille-nom',beat:3,scene:'aire',set:Z('para',{c1:1,c2:1,c3:1,c4:1,c5:1,cp:1,l4:1,l5:1,l6:1,l7:1,x10:1,t:'*y* = *x*² et *y* = *x*³/3',s:'sur ℝ'}),d:1,
   seq:[{p:{c3:0,c4:0,c5:0,l5:0,l6:0,l7:0,x10:0},d:900},{p:{p1:1,pl:1},d:600,w:100}],sujet:'deux primitives diffèrent d’une constante',
-  text:[`Si ${F_} et ${I('G')} sont deux primitives de ${f_} sur un intervalle ${I('I')}, alors (${I('G')} − ${F_})′ = 0 sur ${I('I')} : ${I('G')} − ${F_} est constante.`,{t:'Deux primitives sur un intervalle diffèrent d’une constante.',fort:true,a:0},'Toute fonction continue sur un intervalle a des primitives (admis).',{t:`Le pourquoi, hors programme en PC et SVT : ${I('A')} est aussi une primitive de ${x2}, donc ${I('A')}(${x_}) = ${m('x^{3}/3+C','x³/3 + C')}, et ${I('A')}(0) = 0 donne ${I('C')} = 0.`,a:1}],
+  text:[`Si ${F_} et ${I('G')} sont deux primitives de ${f_} sur ${I('I')}, alors (${I('G')} − ${F_})′ = 0 : ${I('G')} − ${F_} est constante.`,{t:'Deux primitives sur un intervalle diffèrent d’une constante.',fort:true,a:0},'Toute fonction continue sur un intervalle a des primitives (admis).',{t:`Hors programme en PC et SVT : ${I('A')} est une primitive de ${x2}, donc ${I('A')}(${x_}) = ${m('x^{3}/3+C','x³/3 + C')} ; ${I('A')}(0) = 0 donne ${I('C')} = 0.`,a:1}],
   tex:[[R`\text{les primitives de }f\text{ sur }I\ :\ F+C,\ C\in\mathbb{R}`,'les primitives de f sur I : F + C, C ∈ ℝ']]},
 {cle:'condition',beat:3,scene:'aire',set:Z('cond',{c1:1,p1:1}),d:1,sujet:'choisir la primitive qui vérifie une condition',
   text:[`Les primitives de ${m('f(x)=2x+1','f(x) = 2x + 1')} sur ${CT} : ${m('x^{2}+x+C','x² + x + C')}.`,{t:`On veut celle qui vaut ${ent(T.COND.y0)} en ${ent(T.COND.x0)}. ${F_}(${x_}) = ?`,fort:true}],
@@ -164,7 +164,8 @@ const STEPS=[
   text:['Voici les primitives usuelles, chacune sur un intervalle où la fonction est définie.',`Sur ${CT}, sauf pour 1/${x_}, 1/√${x_} et ${sup(x_,I('n'))} avec ${I('n')} ≤ −2 : sur ]0 ; +∞[.`,{t:'Une primitive se vérifie en la dérivant.',fort:true}],
   tex:[[R`\begin{array}{ll} f(x) & \text{une primitive de }f\\ \hline a & ax\\ x^{n}\ (n\neq-1) & \dfrac{x^{n+1}}{n+1}\\ \dfrac1x & \ln x\\ \dfrac1{\sqrt{x}} & 2\sqrt{x}\\ e^{x} & e^{x}\\ \cos x & \sin x\\ \sin x & -\cos x \end{array}`,'a → ax ; xⁿ → xⁿ⁺¹/(n + 1) ; 1/x → ln x ; 1/√x → 2√x ; eˣ → eˣ ; cos x → sin x ; sin x → −cos x']]},
 {cle:'uprime-un',beat:4,scene:'aire',set:FAM('up3'),d:1,sujet:'la primitive de u′uⁿ',
-  text:[`${m(R`\left((x^{2}+1)^{4}\right)'=4\times2x\,(x^{2}+1)^{3}=8x(x^{2}+1)^{3}`,'((x² + 1)⁴)′ = 4 × 2x (x² + 1)³ = 8x(x² + 1)³')}.`,{t:`Une primitive de ${m('f(x)=2x(x^{2}+1)^{3}','f(x) = 2x(x² + 1)³')} ?`,fort:true}],
+  text:[{t:`Une primitive de ${m('f(x)=2x(x^{2}+1)^{3}','f(x) = 2x(x² + 1)³')} ? On sait déjà que :`,fort:true}],
+  tex:[[R`\left((x^{2}+1)^{4}\right)'=4\times2x\,(x^{2}+1)^{3}=8x(x^{2}+1)^{3}`,'((x² + 1)⁴)′ = 4 × 2x (x² + 1)³ = 8x(x² + 1)³']],
   pari:{...VF([
     [m(R`\dfrac{(x^{2}+1)^{4}}{4}`,'(x² + 1)⁴/4'),true,`Oui : ${m(R`\left(\dfrac{(x^{2}+1)^{4}}{4}\right)'=\dfrac{4\times2x\,(x^{2}+1)^{3}}{4}`,'((x² + 1)⁴/4)′ = 4 × 2x (x² + 1)³/4')}, c’est ${f_}.`],
     [m(R`\dfrac{x^{2}(x^{2}+1)^{4}}{4}`,'x²(x² + 1)⁴/4'),false,`Tu as primitivé facteur par facteur, puis multiplié. La dérivée d’un produit n’est pas le produit des dérivées : cette fonction n’a pas ${f_} pour dérivée.`,`Primitiver facteur par facteur, puis multiplier : la dérivée d’un produit marche-t-elle ainsi ?`],
@@ -208,13 +209,13 @@ const STEPS=[
     reveal:[{p:{p1:1,p2:1,pl:1},d:900},{p:{b3:1,x8:1},d:800,w:150}],
     apres:{html:`Voici le nom. ${f_} est continue sur un intervalle ${I('I')}, ${I('a')} et ${I('b')} sont dans ${I('I')}, ${F_} est une primitive de ${f_} sur ${I('I')} : l’[[integrale|intégrale]] de ${f_} de ${I('a')} à ${I('b')} est ${F_}(${I('b')}) − ${F_}(${I('a')}). Pour ${f_} positive sur [${I('a')} ; ${I('b')}] (${I('a')} ≤ ${I('b')}), c’est l’aire entre la courbe, l’axe des abscisses et les droites ${x_} = ${I('a')}, ${x_} = ${I('b')}, mesurée en [[unite-aire|unités d’aire]] (u.a.). Cette aire est admise ; la partie « L’aire qui grandit » en donne la raison. <b>Une aire sous une courbe : la différence de deux hauteurs de sa primitive.</b>`,
       tex:[[R`\displaystyle\int_a^b f(x)\,dx=F(b)-F(a)=\big[F(x)\big]_a^b`,'∫ₐᵇ f(x) dx = F(b) − F(a) = [F(x)]ₐᵇ'],[R`\displaystyle\int_1^2 x^{2}\,dx=\dfrac83-\dfrac13=\dfrac73\ \text{u.a.}`,`∫₁² x² dx = ${FR(T.A(2))} − ${FR(T.A(1))} = ${FR(T.INT.v)} u.a.`]]}}},
-{cle:'constante-bornes',beat:5,scene:'aire',set:Z('para',{c1:1,c2:1,r3:1,p1:1,p2:1,pl:1,b3:1,x8:1,t:'Sous la parabole',s:'de 1 à 2'}),d:1,sujet:'la constante s’annule dans la différence',
+{cle:'constante-bornes',beat:5,scene:'aire',set:Z('para',{c1:1,c2:1,r3:1,p1:1,p2:1,pl:1,t:'Sous la parabole',s:'de 1 à 2'}),d:1,sujet:'la constante s’annule dans la différence',
   text:[`Prends la primitive ${m('x^{3}/3+2','x³/3 + 2')} au lieu de ${m('x^{3}/3','x³/3')}.`,{t:`${m(R`\int_1^2 x^{2}\,dx`,'∫₁² x² dx')} devient…`,fort:true}],
   pari:{...VF([
     [m(R`\dfrac73`,FR(T.CB.v)),true,`Oui : ${m(R`\left(\dfrac83+2\right)-\left(\dfrac13+2\right)=\dfrac73`,`(${FR(T.A(2))} + 2) − (${FR(T.A(1))} + 2) = ${FR(T.CB.v)}`)} : le 2 s’annule dans la différence.`],
     [m(R`\dfrac{13}{3}`,FR(T.CB.ajoute)),false,`Tu as ajouté la constante au résultat. Elle s’ajoute dans ${F_}(2) et dans ${F_}(1) : elle disparaît dans la différence.`,`Écris F(2) + 2, puis F(1) + 2, puis leur différence, entre parenthèses.`],
     [m(R`\dfrac{19}{3}`,FR(T.CB.paren)),false,`Tu as écrit − 1/3 + 2 : le signe − porte sur toute la parenthèse ${F_}(1) + 2.`,`Écris F(2) + 2, puis F(1) + 2, puis leur différence, entre parenthèses.`]]),
-    reveal:[{p:{c6:1},d:1000},{p:{p3:1,p4:1},d:600},{p:{b4:1,x9:1},d:700}],
+    reveal:[{p:{c6:1},d:1000},{p:{p3:1,p4:1},d:600},{p:{b3:1,x8:1,b4:1,x9:1},d:800}],
     apres:{html:'N’importe quelle primitive convient : prends la plus simple.'}}},
 {cle:'calcul',beat:5,scene:'aire',set:FAM('aff'),d:1,sujet:'calculer une intégrale par une primitive',
   text:[`Une primitive de ${fx_} = 2${x_} + 1 : ${m('x^{2}+x','x² + x')}.`,{t:`${m(R`\int_1^2 (2x+1)\,dx`,'∫₁² (2x + 1) dx')} = ?`,fort:true}],
@@ -280,7 +281,7 @@ const STEPS=[
     [`${ent(T.UA.faux[1])} cm²`,false,`Tu as additionné les deux unités : ${ent(T.UA.i)} + ${ent(T.UA.j)}. L’aire d’un rectangle est le produit de ses côtés.`,`Combien de cm² dans le rectangle unité ?`]]),
     reveal:[{p:{g2:1,x1:1},d:900}],
     apres:{html:`On convertit à la toute fin. Avec « unité : 1 cm » sur les deux axes, 1 u.a. = 1 cm².`}}},
-{cle:'aire-signe',beat:7,scene:'aire',set:Z('para1',{c1:1,dy:-1,rn:1,sn:1,l1:1,x4:1}),d:1,sujet:'l’aire d’un domaine où f change de signe',
+{cle:'aire-signe',beat:7,scene:'aire',set:Z('para1',{c1:1,dy:-1,rn:1,sn:1,l1:1,x4:1,t:'Un domaine sur [0 ; 2]',s:'*f*(*x*) = *x*² − 1'}),d:1,sujet:'l’aire d’un domaine où f change de signe',
   text:[`${m('f(x)=x^{2}-1','f(x) = x² − 1')} ; une primitive : ${m(R`F(x)=\dfrac{x^{3}}{3}-x`,'F(x) = x³/3 − x')}.`,{t:`L’aire entre la courbe, l’axe des abscisses et les droites ${x_} = 0, ${x_} = 2 ?`,fort:true}],
   pari:{...VF([
     [`${ent(T.AS.aire)} u.a.`,true,`Oui : on découpe où ${f_} change de signe et on additionne les deux aires.`],
@@ -327,15 +328,15 @@ const STEPS=[
 /* ===== 9. au bac ===== */
 {cle:'bac',beat:9,scene:'aire',set:Z('bac24',{c1:1,c2:1}),d:1,sujet:'le premier geste devant une aire entre deux courbes',
   text:['Sciences expérimentales, 2024.',{t:'Quel est le premier geste ?',fort:true}],
-  html:()=>ENONCE([`<b>Partie I :</b> On considère les deux fonctions ${u_} et ${I('v')} définies sur ${CT} par : ${m('u(x)=e^{x}','u(x) = eˣ')} et ${m('v(x)=x','v(x) = x')}`,`2. (0,25) Justifier graphiquement que ${m('e^{x}-x>0','eˣ − x > 0')} pour tout ${x_} de ${CT}`,`3. (0,5) Calculer l’aire de la partie du plan délimitée par la courbe ${m(R`(\mathcal{C}_u)`,'(𝒞u)')}, la courbe ${m(R`(\mathcal{C}_v)`,'(𝒞v)')} et les droites d’équations ${m('x=0','x = 0')} et ${m('x=1','x = 1')}`])+ADMIS(`La question 2 est supposée traitée : eˣ − x &gt; 0 sur ${CT}. Le repère est orthonormé, sans unité donnée en cm : le résultat est en unités d’aire.`,'la question 2')+COMMA+`<p class="pr-note">Ici, ${u_} et ${I('v')} sont les lettres du sujet.</p>`,
+  html:()=>ENONCE([`<b>Partie I :</b> On considère les deux fonctions ${u_} et ${I('v')} définies sur ${CT} par : ${m('u(x)=e^{x}','u(x) = eˣ')} et ${m('v(x)=x','v(x) = x')}`,`2. (0,25) Justifier graphiquement que ${m(R`e^{x}-x\gt 0`,'eˣ − x > 0')} pour tout ${x_} de ${CT}`,`3. (0,5) Calculer l’aire de la partie du plan délimitée par la courbe ${m(R`(\mathcal{C}_u)`,'(𝒞u)')}, la courbe ${m(R`(\mathcal{C}_v)`,'(𝒞v)')} et les droites d’équations ${m('x=0','x = 0')} et ${m('x=1','x = 1')}`])+ADMIS(`La question 2 est supposée traitée : eˣ − x &gt; 0 sur ${CT}. Le repère est orthonormé, sans unité donnée en cm : le résultat est en unités d’aire.`,'la question 2')+COMMA+`<p class="pr-note">Ici, ${u_} et ${I('v')} sont les lettres du sujet.</p>`,
   pari:{...VF([
-    [`écrire l’aire ${m(R`\int_0^1 (e^{x}-x)\,dx`,'∫₀¹ (eˣ − x) dx')}, car ${m('e^{x}-x>0','eˣ − x > 0')} sur [0, 1]`,true,`Oui : l’aire entre deux courbes, c’est celle du dessus moins celle du dessous. La question 2 donne le signe.`],
-    [`écrire l’aire ${m(R`\int_0^1 (x-e^{x})\,dx`,'∫₀¹ (x − eˣ) dx')}, la droite moins la courbe, ${x_} d’abord`,false,`Tu as soustrait dans l’ordre où les courbes sont nommées, la droite d’abord. L’intégrale serait négative : on retranche la courbe du dessous.`,`Laquelle des deux courbes est au-dessus ? La question 2 le dit.`],
-    [`écrire l’aire ${m(R`\int_0^1 e^{x}\,dx`,'∫₀¹ eˣ dx')}, l’aire sous la courbe ${m(R`(\mathcal{C}_u)`,'(𝒞u)')}`,false,`Tu as pris l’aire sous la courbe, jusqu’à l’axe des abscisses. La région est limitée par ${m(R`(\mathcal{C}_v)`,'(𝒞v)')}, pas par l’axe.`,`La région est-elle limitée par l’axe des abscisses, ou par (𝒞v) ?`]]),
+    [`écrire l’aire ${m(R`\int_0^1 (e^{x}-x)\,dx`,'∫₀¹ (eˣ − x) dx')}, car ${m(R`(\mathcal{C}_u)`,'(𝒞u)')} est au-dessus de ${m(R`(\mathcal{C}_v)`,'(𝒞v)')}`,true,`Oui : l’aire entre deux courbes, c’est celle du dessus moins celle du dessous. La question 2 donne le signe de eˣ − x sur [0, 1].`],
+    [`écrire l’aire ${m(R`\int_0^1 (x-e^{x})\,dx`,'∫₀¹ (x − eˣ) dx')}, car ${x_} vient avant eˣ`,false,`Tu as soustrait dans l’ordre où les courbes sont nommées, la droite d’abord. L’intégrale serait négative : on retranche la courbe du dessous.`,`Laquelle des deux courbes est au-dessus ? La question 2 le dit.`],
+    [`écrire l’aire ${m(R`\int_0^1 e^{x}\,dx`,'∫₀¹ eˣ dx')}, car la région est sous ${m(R`(\mathcal{C}_u)`,'(𝒞u)')}`,false,`Tu as pris l’aire sous la courbe, jusqu’à l’axe des abscisses. La région est limitée par ${m(R`(\mathcal{C}_v)`,'(𝒞v)')}, pas par l’axe.`,`La région est-elle limitée par l’axe des abscisses, ou par (𝒞v) ?`]]),
     apres:{html:'On écrit l’aire entre deux courbes : celle du dessus moins celle du dessous, sur [0, 1].'}}},
 {cle:'bac-calc',beat:9,scene:'aire',set:Z('bac24',{c1:1,c2:1}),d:1,sujet:'calculer l’aire entre deux courbes avec une primitive',
   text:['Voici le début de la copie. Question 3 : 0,5 point (barème imprimé du sujet).'],
-  deriv:[{tex:R`\text{sur }[0,1],\ e^{x}-x>0`,alt:'sur [0, 1], eˣ − x > 0',r:'Question 2 : (𝒞u) est au-dessus de (𝒞v).'},
+  deriv:[{tex:R`\text{sur }[0,1],\ e^{x}-x\gt 0`,alt:'sur [0, 1], eˣ − x > 0',r:'Question 2 : (𝒞u) est au-dessus de (𝒞v).'},
     {tex:R`A=\displaystyle\int_0^1 (e^{x}-x)\,dx\ \text{unités d’aire}`,alt:'A = ∫₀¹ (eˣ − x) dx unités d’aire',r:'L’aire entre deux courbes : celle du dessus moins celle du dessous.'},
     {tex:R`x\mapsto e^{x}-\dfrac{x^{2}}{2}\ \text{est une primitive de}\ x\mapsto e^{x}-x`,alt:'x ↦ eˣ − x²/2 est une primitive de x ↦ eˣ − x',r:'Linéarité ; table des primitives.'}],
   pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{r1:1,x2:1},d:1300}],...VF([
@@ -352,7 +353,7 @@ const STEPS=[
     ['G′(x) = 1 × (−1 + (4/3)√x − ln x) + x × (2/(3√x) − 1/x)',true,`Oui : ${u_}′ = 1 et ${I('v')}′ = 2/(3√${x_}) − 1/${x_} ; (${u_}${I('v')})′ = ${u_}′${I('v')} + ${u_}${I('v')}′.`],
     ['G′(x) = 1 × (2/(3√x) − 1/x) + x × (−1 + (4/3)√x − ln x)',false,`Tu as échangé les dérivées : (${u_}${I('v')})′ = ${u_}′${I('v')} + ${u_}${I('v')}′, pas ${u_}′${I('v')}′ + ${u_}${I('v')}. Un seul facteur est dérivé dans chaque terme.`,`Dans chaque terme, un seul facteur est dérivé. Lequel ?`],
     ['G′(x) = 1 × (−1 + (4/3)√x − ln x) − x × (2/(3√x) − 1/x)',false,`Tu as mis le signe − du quotient. La dérivée d’un produit s’écrit avec un signe + entre les deux termes.`,`Le signe entre les deux termes : celui de la dérivée d’un produit, ou d’un quotient ?`]]),
-    apres:{html:`(${u_}${I('v')})′ = ${u_}′${I('v')} + ${u_}${I('v')}′.`,tex:[[R`G'(x)=-1+\tfrac43\sqrt{x}-\ln x+\tfrac23\sqrt{x}-1=2\sqrt{x}-2-\ln x=g(x)`,'G′(x) = −1 + (4/3)√x − ln x + (2/3)√x − 1 = 2√x − 2 − ln x = g(x)']]}}},
+    apres:{html:`(${u_}${I('v')})′ = ${u_}′${I('v')} + ${u_}${I('v')}′.`,tex:[[R`G'(x)=-1+\tfrac43\sqrt{x}-\ln x+\tfrac23\sqrt{x}-1`,'G′(x) = −1 + (4/3)√x − ln x + (2/3)√x − 1'],[R`=2\sqrt{x}-2-\ln x=g(x)`,'= 2√x − 2 − ln x = g(x)']]}}},
 {cle:'bac-2-calc',beat:9,scene:'aire',set:Z('bac20'),d:1,sujet:'calculer G en une borne sans erreur de valeur',
   text:['La question 2-a est démontrée. Place à la question 2-b.',{t:`La ligne de ${I('G')}(4) ?`,fort:true}],
   html:()=>ENONCE([`b) (0,75) Calculer l’intégrale ${m(R`\displaystyle\int_1^4 g(x)\,dx`,'∫₁⁴ g(x) dx')}`]),
@@ -399,15 +400,15 @@ const STEPS=[
 {cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'passer de l’intégrale à l’aire quand f est négative',
   text:[`Trois copies fautives, pour finir. Une copie : « ${f_}(${x_}) = ${x_} − 2. ∫₀² ${f_}(${x_}) d${x_} = ${ent(Q1.v)}, donc l’aire du domaine limité par la courbe, l’axe des abscisses et les droites ${x_} = 0 et ${x_} = 2 vaut ${ent(Q1.v)} u.a. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    [`${f_} ≤ 0 sur [0 ; 2] : l’aire est l’opposé, ${ent(Q1.aire)} u.a.`,true,`Oui : ${f_} ≤ 0 sur [0 ; 2], l’intégrale est négative, l’aire est son opposée.`],
-    [`aucune : l’aire est l’intégrale`,false,`Tu as pris l’intégrale pour l’aire. Sous l’axe, l’intégrale est négative ; l’aire est son opposée.`,`Une aire peut-elle être négative ?`],
-    [`l’intégrale vaut ${ent(-Q1.v)} : ${F_}(0) − ${F_}(2)`,false,`Tu as inversé les bornes : ${F_}(2) − ${F_}(0) = ${ent(Q1.v)} est juste. C’est le passage de l’intégrale à l’aire qui manque.`,`F(b) − F(a) donne bien −2. Que faut-il faire de ce signe pour une aire ?`]])}},
+    [`${f_} ≤ 0 sur [0 ; 2] : l’aire vaut ${ent(Q1.aire)} u.a.`,true,`Oui : ${f_} ≤ 0 sur [0 ; 2], l’intégrale est négative, l’aire est son opposée.`],
+    [`aucune : une aire est égale à l’intégrale`,false,`Tu as pris l’intégrale pour l’aire. Sous l’axe, l’intégrale est négative ; l’aire est son opposée.`,`Une aire peut-elle être négative ?`],
+    [`l’intégrale vaut ${ent(-Q1.v)} : c’est ${F_}(0) − ${F_}(2)`,false,`Tu as inversé les bornes : ${F_}(2) − ${F_}(0) = ${ent(Q1.v)} est juste. C’est le passage de l’intégrale à l’aire qui manque.`,`F(b) − F(a) donne bien −2. Que faut-il faire de ce signe pour une aire ?`]])}},
 {cle:'q2',beat:11,scene:'quiz',set:{qi:1,rv:0},sujet:'l’intégrale d’un produit n’est pas le produit des intégrales',
   text:[`Une copie : « ∫₀¹ 2${x_}(${x2} + 1) d${x_} = (∫₀¹ 2${x_} d${x_}) × (∫₀¹ (${x2} + 1) d${x_}) = ${ent(Q2.g1)} × ${FR(Q2.g2)} = ${FR(Q2.g1*Q2.g2)}. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:3},d:1800}],...VF([
-    ['l’intégrale d’un produit n’est pas le produit des intégrales',true,`Oui : la linéarité vaut pour les sommes et les coefficients, jamais pour un produit.`],
-    ['aucune : c’est la linéarité',false,`Tu as appliqué la linéarité à un produit. Elle vaut pour une somme et un coefficient constant, pas pour ${f_} × ${g_}.`,`La linéarité parle de sommes et de coefficients. Y a-t-il un produit de fonctions ?`],
-    [`∫₀¹ (${x2} + 1) d${x_} vaut ${ent(Q2.deux)}, pas ${FR(Q2.g2)}`,false,`Tu as recalculé une intégrale juste : ∫₀¹ (${x2} + 1) d${x_} = ${FR(Q2.g2)}. C’est la manière de les combiner qui est fausse.`,`Calcule ∫₀¹ (x² + 1) dx : 1/3 + 1.`]]),
+    ['un produit : la linéarité ne s’y applique pas',true,`Oui : la linéarité vaut pour les sommes et les coefficients, jamais pour un produit : l’intégrale d’un produit n’est pas le produit des intégrales.`],
+    ['aucune : la copie applique la linéarité',false,`Tu as appliqué la linéarité à un produit. Elle vaut pour une somme et un coefficient constant, pas pour ${f_} × ${g_}.`,`La linéarité parle de sommes et de coefficients. Y a-t-il un produit de fonctions ?`],
+    [`∫₀¹ (${x2} + 1) d${x_} est mal calculé : il vaut ${ent(Q2.faux)}`,false,`Tu as recalculé une intégrale juste : ∫₀¹ (${x2} + 1) d${x_} = ${FR(Q2.g2)}. C’est la manière de les combiner qui est fausse.`,`Calcule ∫₀¹ (x² + 1) dx : 1/3 + 1.`]]),
     apres:{html:`2${x_}(${x2} + 1) = ${u_}′${u_} : une primitive est (${x2} + 1)²/2, et l’intégrale vaut 2 − 1/2 = ${FR(Q2.vrai)}.`}}},
 {cle:'q3',beat:11,scene:'quiz',set:{qi:2,rv:0},sujet:'convertir une aire en cm² dans un repère orthogonal',
   text:[`Une copie : « Le repère est orthogonal : ‖${I('i')}‖ = ${ent(Q3.i)} cm, ‖${I('j')}‖ = ${ent(Q3.j)} cm. ∫₀¹ (e<sup>${x_}</sup> − ${x_}) d${x_} = e − ${FR(1.5)}, donc l’aire du domaine vaut (e − ${FR(1.5)}) cm². »`,{t:'Quelle est son erreur ?',fort:true}],
