@@ -138,8 +138,9 @@ function dessinerParoi(c, P, a, lam, tc, mur, o = {}) {
   const ry = y + h - 26, avR = incX.slice().sort((u, v) => v - u);
   c.rgOk = lP >= 40 && avR.length >= 2;
   if (c.rgOk) {
-    c.rg.setAttribute("x1", avR[1].toFixed(1)); c.rg.setAttribute("x2", avR[0].toFixed(1)); c.rg.setAttribute("y1", ry); c.rg.setAttribute("y2", ry);
-    c.rgT.setAttribute("x", ((avR[0] + avR[1]) / 2).toFixed(1)); c.rgT.setAttribute("y", ry - 14); c.rgT.setAttribute("text-anchor", "middle");
+    const k = avR.length >= 3 ? 1 : 0;   // une paire de crêtes qui ne touche pas la flèche de a, quand il y en a assez
+    c.rg.setAttribute("x1", avR[k + 1].toFixed(1)); c.rg.setAttribute("x2", avR[k].toFixed(1)); c.rg.setAttribute("y1", ry); c.rg.setAttribute("y2", ry);
+    c.rgT.setAttribute("x", ((avR[k] + avR[k + 1]) / 2).toFixed(1)); c.rgT.setAttribute("y", ry - 14); c.rgT.setAttribute("text-anchor", "middle");
   }
   const rh = [0, 1].map((j) => lam * (tc - j - 0.5)).filter((r) => r > 0).sort((u, v) => u - v);
   const ra = []; for (let j = 0; j < 12; j++) { const r = lam * (tc - j - 0.5); if (r > 0 && r * P < w - mur - 20) ra.push(r); } ra.sort((u, v) => u - v);

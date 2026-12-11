@@ -27,6 +27,10 @@
 /* un énoncé de sujet, cité tel quel, et une rédaction attendue */
 .pilote[data-pilote="ondes-periodiques"] .op-copie { margin: 4px 0 16px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 8px; font-size: 1rem; line-height: 1.4; }
 .pilote[data-pilote="ondes-periodiques"] .op-copie p { margin: 0; }
+/* l'énoncé d'une étape à question (« Au bac ») : plus serré, pour que la question et ses trois options restent à l'écran */
+.pilote[data-pilote="ondes-periodiques"] .op-copie.serre { padding: 8px 14px; gap: 4px; font-size: .9375rem; line-height: 1.35; margin-bottom: 10px; }
+.pilote[data-pilote="ondes-periodiques"] .op-copie .detail { margin: 2px 0 0; }
+.pilote[data-pilote="ondes-periodiques"] .op-copie .detail summary { cursor: pointer; font-weight: 600; }
 .dark .pilote[data-pilote="ondes-periodiques"] .op-copie { background: var(--color-surface-container-high); }
 
 /* scène SVG : tailles des étiquettes (lisibles à 390 px) */

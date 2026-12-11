@@ -106,6 +106,7 @@ return monterLecon(root, (ctx) => {
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
   const copie = (...l) => `<div class="op-copie">${l.map((x) => `<p>${x}</p>`).join("")}</div>`;
+  const copieS = (...l) => copie(...l).replace('class="op-copie"', 'class="op-copie serre"');   // le même, plus serré
   const mat = (tex, alt) => `<span class="m" data-tex="${String(tex).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">${alt}</span>`;
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
   const mot = (cle, t) => `<span class="nw"><button type="button" class="mot" data-mot="${cle}" aria-expanded="false">${t}</button></span>`;   // une fiche appelée depuis un bloc de HTML
@@ -419,7 +420,7 @@ return monterLecon(root, (ctx) => {
     /* ===== 11. Au bac (5 étapes) ===== */
     { cle: "bac", beat: 11, scene: "corde", set: CU({ cm: "bac", P: 100, tit: "Sujet 2020 N, Ex. II", sub: `v = ${s20v} ${sv(um)}` }), sujet: "la cote couvre deux intervalles : on la divise avant de parler de λ",
       text: ["Voici l’énoncé et les questions, cités tels quels."],
-      html: () => copie(
+      html: () => copieS(
         `II - La pointe S d’un vibreur crée une onde progressive sinusoïdale de fréquence N à la surface libre de l’eau d’une cuve à ondes. L’onde, ainsi créée, se propage sans amortissement ni réflexion avec une célérité ${mat(`v = ${TN(S20.v, 2)}\\ \\text{m.s}^{-1}`, `v = ${s20v} m.s⁻¹`)}.`,
         `La figure ci-contre reproduit l’aspect de la surface de l’eau à un instant ${mat("t_1", "t₁")}. Les lignes circulaires représentent les crêtes.`,
         `1. (${b20[1]}) En exploitant la figure ci-contre, déterminer la longueur d’onde ${mat("\\lambda", "λ")}.`,
@@ -539,7 +540,7 @@ return monterLecon(root, (ctx) => {
 
   // espace insécable entre nombre et unité
   const pct = (s) => (typeof s === "string"
-    ? s.replace(/<\/i> = /g, "</i>\u00A0=\u00A0").replace(/(\d) %/g, "$1 %").replace(/(\d|<\/sup>) (m·s⁻¹|m\.s⁻¹|kHz|Hz|kg|min|ms|cm|mm|N|m|s|pt|divisions|div)(?=[\s.,;:)<]|$)/g, "$1 $2")
+    ? s.replace(/<\/i>(\u200a?) = /g, "</i>$1\u00A0=\u00A0").replace(/(\d) %/g, "$1 %").replace(/(\d|<\/sup>) (m·s⁻¹|m\.s⁻¹|kHz|Hz|kg|min|ms|cm|mm|N|m|s|pt|divisions|div)(?=[\s.,;:)<]|$)/g, "$1 $2")
     : s);
   const pctP = (p) => (typeof p === "string" ? pct(ix(p)) : p && typeof p === "object" ? { ...p, t: pct(ix(p.t)) } : p);
   const pctOpts = (P) => {
