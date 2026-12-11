@@ -228,3 +228,17 @@ Science et exercices :
 - Les citations de sujets, confrontées aux transcriptions du dépôt, pas aux scans.
 - Les gabarits tirés sur 60 à 400 graines, pas de façon exhaustive.
 - noyau.js, le panneau, la navigation, la pondération par filière et le filtre SVT du gabarit 7.
+
+## Vérification, tour 1
+
+Quatre points « à corriger » traités, un « à discuter » traité, un laissé.
+
+- **glisse-a (corrigé)** : `a` s'écrit avec deux décimales quand il est inférieur à 1 (`fa` dans le moteur) : « λ = 0,50 cm · a = 0,50 cm, soit 1 λ », curseur « 0,50 cm ». Autres positions : 1,0 / 2,0 / 4,0 cm.
+- **diffractee-pari (corrigé)** : la mesure rouge de gauche est rétablie entre les deux crêtes incidentes (filtre `wx − 45` d'origine), posée plus bas (`yc + 90`, bornée au-dessus de la règle graduée), loin de la flèche de `a`. Vue à 1280 et 390 : deux mesures de 2,0 cm.
+- **exercice 2 (corrigé)** : la conversion `= … mi.lu` n'est écrite que si l'unité n'est pas le mètre ; plus de « 0,75 m = 0,75 m ».
+- **exercice 5, forme 3 (corrigé)** : la cote de derrière part du deuxième arc (j = 1), plus du premier qui se confond avec le bord de l'ouverture ; les étiquettes des cotes ont un halo (`paint-order: stroke`). Vérifié par un rendu isolé de trois tirages à 390 px.
+- **exercice 1 (corrigé, à discuter)** : le piège devient « $a$ est très inférieure à $\lambda$ » (plus de « et seulement alors »). Catalogue régénéré.
+- **doc-diffraction (non changé)** : décision de fond (garder la cloche et assumer le transfert, ou ne tracer que deux amplitudes) laissée au propriétaire.
+
+Contrôles (après la dernière modification) : build, parcours 1280 et 390 (31/31, 0 défaut), fuites (0, plafond 0), règles, exercices (2400 tirages), captures d'exercices 390 (0 défaut), token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue strict (0 écart), typo : tous verts.
+Non vérifié : thème sombre (halo `var(--st-bg)`), parcours SVT, mauvaises réponses, ex5 forme 3 dans la page avec KaTeX (rendu SVG isolé seulement).

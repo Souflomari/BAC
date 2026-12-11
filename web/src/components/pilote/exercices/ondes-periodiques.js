@@ -54,7 +54,7 @@ const txt = (x, y, s, a = "middle", c = ENCRE, fs = 17) => `<text x="${x.toFixed
 const f1 = (x) => Number(x.toFixed(2)).toString().replace(".", ",");
 const svg = (w, h, aria, corps) => `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${aria}" style="max-width:${w}px;display:block;margin:8px 0">${corps}</svg>`;
 /** une double flèche horizontale cotée */
-const cote = (x1, x2, y, s, c = ENCRE) => `${ln(x1, y, x2, y, 1, 1.8, c)}${ln(x1, y - 6, x1, y + 6, 1, 1.8, c)}${ln(x2, y - 6, x2, y + 6, 1, 1.8, c)}${txt((x1 + x2) / 2, y - 9, s, "middle", c)}`;
+const cote = (x1, x2, y, s, c = ENCRE) => `${ln(x1, y, x2, y, 1, 1.8, c)}${ln(x1, y - 6, x1, y + 6, 1, 1.8, c)}${ln(x2, y - 6, x2, y + 6, 1, 1.8, c)}${txt((x1 + x2) / 2, y - 9, s, "middle", c).replace("<text ", '<text style="stroke:var(--st-bg,#fff);stroke-width:4px;paint-order:stroke" ')}`;
 
 /** une coupe verticale de la surface de l'eau : le front M est à m longueurs d'onde de S ; la cote couvre k intervalles entre crêtes */
 function svgCoupe({ m: mm, a, k, texte, ech }) {
@@ -109,12 +109,12 @@ function svgParoi({ a, lam, k1, k2, texte1, texte2 }) {
   g += `<rect x="${wx - 6}" y="12" width="12" height="${yc - aP - 12}" fill="${ENCRE}"/><rect x="${wx - 6}" y="${yc + aP}" width="12" height="${188 - yc - aP}" fill="${ENCRE}"/>`;
   const av = []; for (let x = wx - 0.5 * LP; x > 16; x -= LP) av.push(x);
   av.forEach((x) => { g += ln(x, 14, x, 186, 1, 2, ENCRE); });
-  for (let j = 0; j < 4; j++) {
+  for (let j = 0; j < 5; j++) {
     const r = (j + 0.5) * LP; if (wx + r > W - 12) break;
     let d = ""; for (let t = -1.2; t <= 1.2; t += 0.08) d += `${d ? "L" : "M"}${(wx + r * Math.cos(t)).toFixed(1)} ${(yc + r * Math.sin(t)).toFixed(1)}`;
     g += `<path d="${d}" fill="none" stroke="${ENCRE}" stroke-width="2"/>`;
   }
-  const x1 = av[0], x2 = av[k1], xc = wx + 0.5 * LP, xd = wx + (k2 + 0.5) * LP;
+  const x1 = av[0], x2 = av[k1], xc = wx + 1.5 * LP, xd = wx + (k2 + 1.5) * LP;
   g += cote(x2, x1, 178, texte1);
   g += cote(xc, xd, yc - 0 + 0, texte2, SIGNAL);
   return svg(W, 200, "Cuve à ondes vue de dessus : des crêtes droites devant une paroi percée, des arcs derrière, avec une cote de chaque côté", g);
@@ -143,7 +143,7 @@ export const EXERCICES = [
         { q: "Lors de la diffraction d’une onde, la fréquence, la longueur d’onde et la célérité…", ok: "ne sont pas modifiées",
           faux: [{ t: "sont toutes modifiées", fb: "La diffraction change la forme de l’onde, pas ses grandeurs : $N$, $\\lambda$ et $v$ restent ce qu’elles étaient.", erreur: "la diffraction change λ, N ou v" }, { t: "ne changent pas, sauf la longueur d’onde", fb: "La longueur d’onde ne change pas non plus : $\\lambda = v/N$ avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }], sujet: "onde diffractée", g: "invariants" },
         { q: "Une onde de longueur d’onde $\\lambda$ rencontre une ouverture de largeur $a$. La diffraction est nette quand…", ok: "$a$ est inférieure ou égale à $\\lambda$",
-          faux: [{ t: "$a$ est supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit. La condition est $a \\leqslant \\lambda$.", erreur: "condition de diffraction inversée" }, { t: "$a$ est très inférieure à $\\lambda$, et seulement alors", fb: "La condition est $a \\leqslant \\lambda$, pas seulement $a$ très inférieure à $\\lambda$ : à $a=\\lambda$, la diffraction est déjà nette.", erreur: "condition de diffraction trop restrictive" }], sujet: "condition de diffraction" },
+          faux: [{ t: "$a$ est supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit. La condition est $a \\leqslant \\lambda$.", erreur: "condition de diffraction inversée" }, { t: "$a$ est très inférieure à $\\lambda$", fb: "La condition est $a \\leqslant \\lambda$, pas seulement $a$ très inférieure à $\\lambda$ : à $a=\\lambda$, la diffraction est déjà nette.", erreur: "condition de diffraction trop restrictive" }], sujet: "condition de diffraction" },
         { q: "« Dans un même milieu, la diffraction modifie la longueur d’onde. » Cette affirmation est…", ok: "fausse : $\\lambda$ ne change pas",
           faux: [{ t: "vraie : l’onde ressort plus serrée de la fente", fb: "L’onde ne ressort pas plus serrée : ses crêtes restent espacées de $\\lambda = v/N$, avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }, { t: "vraie : la célérité augmente dans la fente", fb: "La célérité dépend du milieu, le même des deux côtés de la fente.", erreur: "la diffraction change λ, N ou v" }], sujet: "la diffraction ne change pas λ", g: "invariants" },
         { q: "Un milieu est dispersif si…", ok: "la célérité de l’onde y dépend de sa période",
@@ -197,7 +197,7 @@ export const EXERCICES = [
         const lam2 = (mi.v * v2) / N * mi.fu;
         q2 = nombre(`La même source est maintenant plongée dans un autre milieu où la célérité est $${nb(v2, 1)}$ fois celle d’avant. Que vaut $\\lambda$, en ${mi.lu} ?`, lam2, TOL, mi.lu, "La fréquence est celle de la source : elle ne change pas d’un milieu à l’autre.",
           pieges(lam2, TOL, [{ v: lamU, fb: "Tu as gardé la longueur d’onde d’avant. Elle dépend du milieu : $\\lambda=v/N$ avec une autre célérité.", erreur: "λ inchangée d’un milieu à l’autre" }, { v: lamU / v2, fb: "Tu as divisé par le facteur au lieu de multiplier : $\\lambda$ est proportionnelle à $v$ à $N$ fixée.", erreur: "λ = v·N au lieu de v/N" }]), "λ change avec le milieu, N ne change pas");
-        corr2 = [{ tex: `\\lambda'=\\dfrac{v'}{N}=\\dfrac{${nb(mi.v * v2, 3)}}{${nb(N, 0)}}=${nb(lam2 / mi.fu, 6)}\\ ${m("m")}=${nb(lam2, 3)}\\ ${m(mi.lu)}`, r: "la fréquence est celle de la source, la célérité est celle du nouveau milieu" }];
+        corr2 = [{ tex: `\\lambda'=\\dfrac{v'}{N}=\\dfrac{${nb(mi.v * v2, 3)}}{${nb(N, 0)}}=${nb(lam2 / mi.fu, 6)}\\ ${m("m")}${mi.lu !== "m" ? `=${nb(lam2, 3)}\\ ${m(mi.lu)}` : ""}`, r: "la fréquence est celle de la source, la célérité est celle du nouveau milieu" }];
       } else if (forme === 1) {
         q2 = nombre("Quelle est la période $T$ de la source, en millisecondes ?", Tms, TOL, "ms", "$T=\\dfrac{1}{N}$, avec $N$ en hertz.",
           pieges(Tms, TOL, [{ v: T, fb: "Tu as laissé la période en secondes. La question demande des millisecondes.", erreur: "kHz, ms ou cm non convertis" }, { v: N, fb: "Tu as recopié la fréquence comme une période. La période est l’inverse de la fréquence.", erreur: "N et T confondues" }]), "T = 1/N");

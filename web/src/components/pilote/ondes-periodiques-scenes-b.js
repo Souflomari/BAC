@@ -131,9 +131,9 @@ function dessinerParoi(c, P, a, lam, tc, mur, o = {}) {
   bars.forEach(([b0, b1]) => { d.push(`M${b0} ${by}H${b1}`); for (let xx = b0; xx <= b1 + 1e-6; xx += P) d.push(`M${xx.toFixed(1)} ${by - 9}V${by + 9}`); });
   c.regs.setAttribute("d", o.regs ? d.join("") : ""); c.regs.style.opacity = o.regs ? 1 : 0;
   const av = [], q = Math.max(0, Math.ceil(tc - 0.5 - 1e-9));
-  for (let j = q; j < q + 8; j++) { const xx = wx - (j + 0.5 - tc) * lP; if (xx <= wx - 100 && xx >= x + 20) av.push(xx); }
+  for (let j = q; j < q + 8; j++) { const xx = wx - (j + 0.5 - tc) * lP; if (xx <= wx - 45 && xx >= x + 20) av.push(xx); }
   av.sort((u, v) => v - u);
-  if (av.length >= 2) c.mes[0].set(av[1], av[0], yc, `${fr(lam, 1)} cm`);
+  if (av.length >= 2) c.mes[0].set(av[1], av[0], Math.min(yc + 90, y + h - 70), `${fr(lam, 1)} cm`);
   /* la règle de λ : de la crête incidente à la suivante, en bas ; trop petite (moins de 40 unités), elle n'est pas dessinée */
   const ry = y + h - 26, avR = incX.slice().sort((u, v) => v - u);
   c.rgOk = lP >= 40 && avR.length >= 2;

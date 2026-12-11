@@ -49,6 +49,8 @@ return monterLecon(root, (ctx) => {
   /* ---------- les nombres du texte, tous calculés ---------- */
   const um = "m·s⁻¹";
   const vS = fr(V, 1);
+  /* a s'écrit avec les décimales de λ (0,50 cm) quand il est inférieur à 1 */
+  const fa = (a) => fr(a, a < 1 ? 2 : 1);
   const T1S = fr(T1, 2), N1S = fr(SERRE.N1, 1), N2S = fr(SERRE.N2, 1), N2E = ent(SERRE.N2), lam1S = fr(SERRE.lam1, 1), lam2S = fr(SERRE.lam2, 1), faux4S = fr(SERRE.fauxPlus, 1);
   const svV = fr(SAV.v, 1), svD = fr(SAV.d, 2), svT = fr(SAV.tau, 2), svF1 = fr(SAV.fauxDiv, 1), svF2 = fr(SAV.fauxProd, 1);
   const moT = fr(MOTIF.T, 2), moB = fr(MOTIF.bosse, 2), moR = fr(MOTIF.repos, 2);
@@ -626,7 +628,7 @@ return monterLecon(root, (ctx) => {
       },
     },
     a: {
-      html: () => `${curseur("a", "a", "Largeur de l’ouverture, en centimètres", GLISSE_A.as.length, `${fr(GLISSE_A.as[S.gai != null ? S.gai : 0], 1)} cm`, S.gai != null ? S.gai : 0)}
+      html: () => `${curseur("a", "a", "Largeur de l’ouverture, en centimètres", GLISSE_A.as.length, `${fa(GLISSE_A.as[S.gai != null ? S.gai : 0])} cm`, S.gai != null ? S.gai : 0)}
 <p class="say fort" id="op-conclu"${S.ga.has(3) ? "" : " hidden"}>${ix("Quand l’ouverture se rétrécit jusqu’à *λ*, l’onde s’étale derrière elle et contourne les bords : c’est la")} ${mot("diffraction", "diffraction")}. ${ix("Condition, au cadre : dimension de l’ouverture inférieure ou égale à la longueur d’onde.")}</p></div>`,
       init() {
         const sc = scenes.corde, inp = $("#sl-a"), out = $("#so-a");
@@ -634,8 +636,8 @@ return monterLecon(root, (ctx) => {
         const poser = (anim) => {
           const i = Number(inp.value), a = GLISSE_A.as[i];
           S.gai = i; S.ga.add(i);
-          out.textContent = `${fr(a, 1)} cm`;
-          sc.p.aC = a; sc.p.sub = `λ = ${paL} cm · a = ${fr(a, 1)} cm, soit ${ent(a / GLISSE_A.lam)} λ`; sc.p.tc = anim ? 0 : 8; sc.render();
+          out.textContent = `${fa(a)} cm`;
+          sc.p.aC = a; sc.p.sub = `λ = ${paL} cm · a = ${fa(a)} cm, soit ${ent(a / GLISSE_A.lam)} λ`; sc.p.tc = anim ? 0 : 8; sc.render();
           if (anim) ctx.tween(sc, { tc: 8 }, 5000);
           if (S.ga.has(3)) { const c = $("#op-conclu"); if (c) c.hidden = false; }
           ctx.majNav();
