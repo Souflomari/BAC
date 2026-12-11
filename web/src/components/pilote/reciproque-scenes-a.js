@@ -178,7 +178,7 @@ JEUX.k3 = {
     { x0: K3.a, y0: K3.fa, m: K3.m, d: [0.9, 2.6], cls: "k-ink", w: 3.4, vis: "tn", tri: kTri(K3.a) },
     { x0: K3.a, y0: K3.fa, m: K3.m, d: [0.9, 2.6], cls: "k-a", w: 3.4, vis: null, mir: "rb", tri: kTri(K3.a) },
     { x0: 1.8, y0: fK(1.8), m: fKp(1.8), d: [0.9, 2.5], cls: "k-ink", w: 3, vis: "pc", lab: "pente *m*", lt: 0, ldx: 14, ldy: 10 },
-    { x0: 1.8, y0: fK(1.8), m: fKp(1.8), d: [0.9, 2.5], cls: "k-a", w: 3, vis: "pc2", mir: 1, lab: "pente 1/*m*", lt: 0, ldx: -10, ldy: 6, lan: "end" },
+    { x0: 1.8, y0: fK(1.8), m: fKp(1.8), d: [0.9, 2.5], cls: "k-a", w: 3, vis: "pc2", mir: 1, lab: "pente 1/*m*", lt: 0, ldx: -10, ldy: 36, lan: "end" },
   ],
 };
 JEUX.k3v = {
@@ -219,7 +219,7 @@ JEUX.bac20 = {
   ],
   tans: [
     { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-ink", w: 3.2, vis: "tn" },
-    { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-a", w: 3.2, vis: "tn2", mir: 1, lab: `pente ${fracTxt(B20.pente)}`, lt: 0.5, ldx: 0, ldy: -24, lan: "middle" },
+    { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-a", w: 3.2, vis: "tn2", mir: 1, lab: `pente ${fracTxt(B20.pente)}`, lt: 0.65, ldx: 0, ldy: -26, lan: "middle" },
   ],
 };
 // le bac 2021 : g(x) = 2x ln x − 2x sur [1, +∞[
@@ -297,7 +297,7 @@ JEUX.rac9 = {
   courbes: [C(fS, { dom: [8, 10] })],
   segs: [{ x1: IAF.x, y1: fS(IAF.x), x2: IAF.x + IAF.h, y2: fS(IAF.x + IAF.h), vis: "cd", cls: "k-ink", w: 3 }],
   pts: [{ x: IAF.x, y: fS(IAF.x), lab: "(9 ; 3)", vis: "pa", dx: -12, dy: -14, an: "end" }, { x: IAF.x + IAF.h, y: fS(IAF.x + IAF.h), lab: `(${fr(IAF.x + IAF.h, 1)} ; √${fr(IAF.x + IAF.h, 1)})`, vis: "pa", dx: 12, dy: 34 }],
-  tans: [{ x0: IAF.x, y0: fS(IAF.x), m: IAF.k, d: [8.3, 9.9], cls: "k-a", w: 3.2, vis: "tn", lab: `pente ${fracTxt(IAF.k)}`, lt: 0.75, ldx: 0, ldy: 56, lan: "middle" }],
+  tans: [{ x0: IAF.x, y0: fS(IAF.x), m: IAF.k, d: [8.3, 9.9], cls: "k-a", w: 3.2, vis: "tn", lab: `pente ${fracTxt(IAF.k)}`, lt: 0.5, ldx: 0, ldy: -36, lan: "middle" }],
 };
 JEUX.inv24 = {
   win: FIG.inv24, ortho: false, step: { x: 1, y: 0.1 }, titre: "Une majoration", sous: "*v*(*x*) = 1/*x* sur [2 ; 4]", ...AX,
