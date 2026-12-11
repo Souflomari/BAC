@@ -266,7 +266,7 @@ export const VUES = {
   u: { x0: -2.1, x1: 2.4, y0: -1.7, y1: 1.8 },
   med: { x0: -3.5, x1: 5.5, y0: -3.2, y1: 3.4 },
   med2: { x0: -4.2, x1: 4.2, y0: -3.2, y1: 4.2 },
-  cm: { x0: -7, x1: 7, y0: -7, y1: 7 },          // symétrique autour de O : ne dépend pas de la réponse (aucune option n'en sort)
+  cm: { x0: -7, x1: 7, y0: -7, y1: 7, nomAudessus: true },          // symétrique autour de O : ne dépend pas de la réponse (aucune option n'en sort)
   bac20: { x0: -1.2, x1: 5.2, y0: -1.2, y1: 4.8 },
   bac23: { x0: -1.5, x1: 4.2, y0: -2.2, y1: 2.8 },
 };

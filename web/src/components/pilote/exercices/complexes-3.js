@@ -272,11 +272,11 @@ export const EXERCICES = [
             ? [
               { tex: `|${exprAff}| = |\\overline{${zc}}| = |${zc}|`, r: "Un nombre et son conjugué ont le même module : on conjugue l'intérieur." },
               { tex: `\\Omega(${T(cconj(w))}), \\quad r = ${r}`, r: `Le centre est le point d'affixe $${T(cconj(w))}$, le rayon est $${r}$.` },
-              { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega| = ${r0}$.` }]
+              { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega'| = ${r0}$, où $\\omega'$ est l'affixe de $\\Omega'$.` }]
             : [
               { tex: `${kztex} = ${k}\\left(z${moins(c0)}\\right)`, r: `On met $${k}$ en facteur : $${kztex}$ est $${k}$ fois $z$ moins l'affixe du centre.` },
               { tex: `|${k}|\\,|z${moins(c0)}| = ${r} \\iff |z${moins(c0)}| = ${rho}`, r: `Le module d'un produit est le produit des modules : on divise le rayon par $|k| = ${Math.abs(k)}$.` },
-              { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega| = ${r0}$.` }],
+              { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega'| = ${r0}$, où $\\omega'$ est l'affixe de $\\Omega'$.` }],
         };
       }, valide);
     },

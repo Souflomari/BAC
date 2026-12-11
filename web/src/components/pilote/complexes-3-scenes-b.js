@@ -64,11 +64,11 @@ scene("plan", {
     const cx = X(0), cy = Y(0);
     set(this.axX, { x1: X(x0), x2: X(x1), y1: cy, y2: cy });
     set(this.axY, { x1: cx, x2: cx, y1: Y(y0), y2: Y(y1) }); show(this.axY, p.axeI);
-    const pas = x1 - x0 > 16 ? 2 : 1, lo = Math.ceil(x0 / pas - 1e-9) * pas;
+    const pas = x1 - x0 > 12 ? 2 : 1, lo = Math.ceil(x0 / pas - 1e-9) * pas;
     this.txs.forEach((q, i) => { const v = lo + i * pas, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cy - 5, y2: cy + 5 }); if (v) { at(q.t, X(v), cy + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? p.lab : 0; });
     const pasY = y1 - y0 > 9 ? 2 : 1, jlo = Math.ceil(y0 / pasY - 1e-9) * pasY;
     this.tys.forEach((q, i) => { const v = jlo + i * pasY, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cx - 5, x2: cx + 5, y1: Y(v), y2: Y(v) }); at(q.t, cx - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
-    at(this.nomR, X(x1) - 6, cy + 62); show(this.nomR, p.lab);
+    at(this.nomR, X(x1) - 6, cy + ((VUES[p.vue] || {}).nomAudessus ? -14 : 62)); show(this.nomR, p.lab);
     at(this.nomI, cx + 14, PLOT.y0 - 6); this.nomI.setAttribute("text-anchor", "start"); show(this.nomI, p.axeI * p.lab);
     this.oT.setAttribute("text-anchor", "start"); at(this.oT, cx + 10, cy + 26);
     setFx(this.h2, p.sub || "");
