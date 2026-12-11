@@ -80,3 +80,10 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="complexes-3"] [data-pilote-scene] tspan[font-size] { font-size: 0.78em; }
 }
+
+/* une étiquette de figure (graduation, nom d'un point, d'un axe) porte un halo : le cercle, la droite ou l'axe qui passent
+   derrière ne la traversent pas (les tracés sont dessinés sous les étiquettes) */
+.pilote[data-pilote="complexes-3"] [data-pilote-scene] .c3-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 7px; stroke-linejoin: round; }
+
+/* la formule d'un énoncé cité reste d'un seul morceau : en bloc, sur sa propre ligne */
+.pilote[data-pilote="complexes-3"] .lg-enonce .m[data-display="1"] { display: block; margin: 2px 0 4px; overflow-x: auto; }

@@ -41,17 +41,20 @@ scene("plan", {
     this.h2 = fx(g, 60, 58, "", "t-sous");
     this.axX = E("line", { class: "k-dim", "stroke-width": 1.8 }, g);
     this.axY = E("line", { class: "k-dim", "stroke-width": 1.8 }, g);
-    this.txs = Array.from({ length: NTX }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim", "middle") }));
-    this.tys = Array.from({ length: NTY }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim", "end") }));
-    this.nomR = fx(g, 0, 0, "axe des réels", "t-lab s-dim", "end");
-    this.nomI = fx(g, 0, 0, "axe des imaginaires", "t-lab s-dim", "middle");
-    this.oT = fx(g, 0, 0, "O", "t-lab s-ink", "start");
+    // les tracés (cercles, droites, segments) passent SOUS les graduations et les étiquettes, qui portent un halo
     const cg = E("g", { "clip-path": "url(#c3-clip-plan)" }, g);
-    this.circs = [0, 1].map(() => E("circle", { class: "k-ink nofill", "stroke-width": 3.2, "stroke-linecap": "round" }, cg));
-    this.rays = [E("line", { class: "k-ink", "stroke-width": 2.6 }, cg), fx(g, 0, 0, "", "t-lab2 s-ink", "middle")];
-    this.lns = [0, 1].map(() => ({ l: E("line", { class: "k-a", "stroke-width": 4.4, "stroke-linecap": "round" }, cg), t: fx(g, 0, 0, "", "t-lab2 s-a", "start") }));
+    this.circs = [0, 1].map(() => E("path", { class: "k-ink nofill", "stroke-width": 3.2, "stroke-linecap": "round" }, cg));
+    this.rays = [E("line", { class: "k-ink", "stroke-width": 2.6 }, cg), null];
+    this.lns = [0, 1].map(() => ({ l: E("line", { class: "k-a", "stroke-width": 4.4, "stroke-linecap": "round" }, cg), t: null }));
     this.sgs = Array.from({ length: 8 }, () => E("line", { "stroke-width": 3 }, cg));
-    this.ps = Array.from({ length: 6 }, () => { const gg = E("g", {}, g); return { g: gg, c: E("circle", { r: 8, class: "s-ink" }, gg), t: fx(gg, 0, 0, "", "t-lab2 s-ink", "start") }; });
+    this.txs = Array.from({ length: NTX }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim c3-halo", "middle") }));
+    this.tys = Array.from({ length: NTY }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim c3-halo", "end") }));
+    this.nomR = fx(g, 0, 0, "axe des réels", "t-lab s-dim c3-halo", "end");
+    this.nomI = fx(g, 0, 0, "axe des imaginaires", "t-lab s-dim c3-halo", "middle");
+    this.oT = fx(g, 0, 0, "O", "t-lab s-ink c3-halo", "start");
+    this.rays[1] = fx(g, 0, 0, "", "t-lab2 s-ink c3-halo", "middle");
+    this.lns.forEach((o) => { o.t = fx(g, 0, 0, "", "t-lab2 s-a c3-halo", "start"); });
+    this.ps = Array.from({ length: 6 }, () => { const gg = E("g", {}, g); return { g: gg, c: E("circle", { r: 8, class: "s-ink" }, gg), t: fx(gg, 0, 0, "", "t-lab2 s-ink c3-halo", "start") }; });
   },
   render() {
     const p = this.p, R = this.repere(), { X, Y, x0, x1, y0, y1, U } = R;
@@ -74,8 +77,10 @@ scene("plan", {
     const CI = CIRCS[p.circ] || [];
     this.circs.forEach((el, k) => {
       const c = CI[k]; if (!c) { show(el, 0); return; }
-      const q = cnum(c.c), rr = c.r * U, len = 2 * Math.PI * rr, fr = f(c.g);
-      set(el, { cx: X(q.x), cy: Y(q.y), r: rr, "stroke-dasharray": `${fix(len)} ${fix(len)}`, "stroke-dashoffset": fix(len * (1 - fr)) }); show(el, fr > 0 ? 1 : 0);
+      const q = cnum(c.c), rr = c.r * U, [a0, a1] = c.arc || [0, 2 * Math.PI], len = rr * (a1 - a0), fr = f(c.g);
+      let d = ""; const n = 120;
+      for (let i = 0; i <= n; i++) { const t = a0 + ((a1 - a0) * i) / n; d += (i ? "L" : "M") + fix(X(q.x + c.r * Math.cos(t))) + " " + fix(Y(q.y + c.r * Math.sin(t))); }
+      set(el, { d, "stroke-dasharray": `${fix(len)} ${fix(len)}`, "stroke-dashoffset": fix(len * (1 - fr)) }); show(el, fr > 0 ? 1 : 0);
     });
     // le rayon du cercle-module, avec son étiquette
     const RY = CI.length && RAYS[p.circ];
@@ -86,7 +91,7 @@ scene("plan", {
     this.lns.forEach((o, k) => {
       const d = LN[k]; if (!d) { show(o.l, 0); show(o.t, 0); return; }
       const a = d.l.a[0] / d.l.a[1], b = d.l.b[0] / d.l.b[1], c = d.l.c[0] / d.l.c[1], fr = f(d.g);
-      if (Math.abs(b) < 1e-12) { const x = c / a; set(o.l, { x1: X(x), x2: X(x), y1: Y(y0 - 1), y2: Y(y1 + 1) }); at(o.t, X(x) + 14, PLOT.y0 + 34); o.t.setAttribute("text-anchor", "start"); }
+      if (Math.abs(b) < 1e-12) { const x = c / a; set(o.l, { x1: X(x), x2: X(x), y1: Y(y0 - 1), y2: Math.max(Y(y1 + 1), PLOT.y0 + 14) }); at(o.t, X(x) + 14, PLOT.y0 + 44); o.t.setAttribute("text-anchor", "start"); }
       else { const ya = (c - a * (x0 - 1)) / b, yb = (c - a * (x1 + 1)) / b; set(o.l, { x1: X(x0 - 1), y1: Y(ya), x2: X(x1 + 1), y2: Y(yb) }); const xe = x1 - 0.3, ye = (c - a * xe) / b; at(o.t, X(xe), Y(ye) - 16); o.t.setAttribute("text-anchor", "end"); }
       setFx(o.t, d.tag); show(o.l, fr); show(o.t, fr >= 1 ? 1 : 0);
     });

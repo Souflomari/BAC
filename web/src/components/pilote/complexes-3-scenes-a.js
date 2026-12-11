@@ -79,7 +79,9 @@ scene("onde", {
   render() {
     const p = this.p, kA = p.n > 0 ? POW[Math.round(p.n) - 1] : p.f;
     this.ti.set(p.ti, p.sub);
-    const sl = [[kA, p.cb, p.dim.includes("A")], [p.f2, p.cb2, p.dim.includes("B")], [p.f3, p.cb2, true], [p.fs, p.sup, false]];
+    // à n = 1 la courbe A est cos x, la même que la référence B : on ne trace ni ne nomme la référence deux fois
+    const doublon = p.n === 1 && p.f2 === kA;
+    const sl = [[kA, p.cb, p.dim.includes("A")], [p.f2, doublon ? 0 : p.cb2, p.dim.includes("B")], [p.f3, p.cb2, true], [p.fs, p.sup, false]];
     sl.forEach(([k, f, dim], i) => {
       const fn = FN[k], c = this.cv[i];
       if (!fn || !(f > 0.002)) { c.setAttribute("d", ""); return; }

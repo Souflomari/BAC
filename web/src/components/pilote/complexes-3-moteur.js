@@ -33,7 +33,7 @@ const {ty}=O;
 /* ---------- petits morceaux de texte ---------- */
 const I='<i>i</i>', Z='<i>z</i>', X='<i>x</i>';
 const sup=(b,e)=>`${b}<sup>${e}</sup>`;
-const EI=a=>a.startsWith('−')?sup('<i>e</i>',`−<i>i</i>${a.slice(1)}`):sup('<i>e</i>',`<i>i</i>${a}`);                              // e^{ia}, l'exposant écrit en html
+const EI=a=>{const m=a.match(/^(−?)(\d)<i>x<\/i>$/);if(m)return sup('<i>e</i>',`${m[1]}${m[2]}<i>ix</i>`);return a.startsWith('−')?sup('<i>e</i>',`−<i>i</i>${a.slice(1)}`):sup('<i>e</i>',`<i>i</i>${a}`);};                              // e^{ia} (et e^{2ix} quand l'angle est un entier fois x), l'exposant écrit en html
 const NW=s=>`<span class="nw">${s}</span>`;
 const C2=`cos²${X}`, S2=`sin²${X}`, C3=`cos³${X}`;
 const sv=h=>h.replace(/<i>(.*?)<\/i>/g,'*$1*').replace(/<sup>(.*?)<\/sup>/g,'^{$1}');   // html → balisage de scène
@@ -44,7 +44,7 @@ const COPIES=[
   {tag:'Copie 1 sur 4',big:`|${sv(Q1.exp)}| = ${Q1.r}`,r1:`${sv(Q1.exp)} = ${Q1.k}(*z* − (${S(Q1.c.centre)}))`,r2:`|*z* − (${S(Q1.c.centre)})| = ${Q1.c.r1}`},
   {tag:'Copie 2 sur 4',big:`|*z* − 1| = |*z* + *i*|`,r1:`|*z* + *i*| = |*z* − (−*i*)| = *BM*`,r2:`la copie est juste`},
   {tag:'Copie 3 sur 4',big:`sin^{2}*x* = ½cos 2*x* − ½`,r1:`en *x* = π/2, la copie donne ${fr(Q3.val,0)}`,r2:`sin^{2}(π/2) = ${fr(Q3.vrai,0)}`},
-  {tag:'Copie 4 sur 4',big:`cos(${AS(1)}) = ${exStr(Q4.re)}`,r1:`la partie réelle de *a* vaut 2cos(${AS(1)})`,r2:`cos(${AS(1)}) = ${exStr(Q4.cos)}`}];
+  {tag:'Copie 4 sur 4',big:`cos(${AS(1)}) = ${exStr(Q4.re)}`,r1:`la partie réelle de *w* vaut 2cos(${AS(1)})`,r2:`cos(${AS(1)}) = ${exStr(Q4.cos)}`}];
 scenesA(ctx,O);
 scenesB(ctx,O);
 scenesC(ctx,O,COPIES);
@@ -124,7 +124,7 @@ const STEPS=[
   pari:{label:LAB_LIGNE,...VF([
     [M(String.raw`=\dfrac{2+2\cos 2x}{4}`,`= (2 + 2cos 2${X})/4`),true,`Oui : ${EI('2'+X)} + ${EI('−2'+X)} = 2cos 2${X}, et ${EI(X)}${EI('−'+X)} = ${EI('(<i>x</i> − <i>x</i>)')} = 1 donne 2 × 1 = 2.`],
     [M(String.raw`=\dfrac{2+\cos 2x}{4}`,`= (2 + cos 2${X})/4`),false,`Tu as regroupé ${EI('2'+X)} + ${EI('−2'+X)} en cos 2${X} : c’est 2cos 2${X}. En ${X} = 0, ta ligne vaut ${fr(CARRE.f1(0),2)}, et cos²0 = 1.`,`${EI('2'+X)} + ${EI('−2'+X)} = ? Relis la formule d’Euler.`],
-    [M(String.raw`=\dfrac{2\cos 2x}{4}`,`= (2cos 2${X})/4`),false,`Tu as pris ${EI(X)}${EI('−'+X)} pour 0 : il vaut ${EI('(<i>x</i> − <i>x</i>)')} = <i>e</i><sup>0</sup> = 1. En ${X} = 0, ta ligne vaut ${fr(CARRE.f2(0),2)}, et cos²0 = 1.`,`${EI(X)} × ${EI('−'+X)} = ${EI('(<i>x</i> − <i>x</i>)')} = ?`]]),
+    [M(String.raw`=\dfrac{2\cos 2x}{4}`,`= (2cos 2${X})/4`),false,`Tu as pris ${EI(X)}${EI('−'+X)} pour 0 : il vaut ${EI('(<i>x</i> − <i>x</i>)')} = <i>e</i><sup>0</sup> = 1. En ${X} = 0, ta ligne vaut ${fr(CARRE.f2(0),1)}, et cos²0 = 1.`,`${EI(X)} × ${EI('−'+X)} = ${EI('(<i>x</i> − <i>x</i>)')} = ?`]]),
     reveal:[{p:{sup:1},d:1600},{p:{asy:1},d:600}],
     apres:{tex:[[String.raw`\cos^2x=${linStr(L2,'tex')}`,`${C2} = ${linStr(L2)}`]],html:`<b>${C2} = ${linStr(L2)}.</b> Une onde de ${PER.lin2.tPer}, autour de ${linStr({c0:L2.c0,cos:[],sin:[]})}, qui monte et descend de ${linStr({c0:L2.cos[0][0],cos:[],sin:[]})}. Reprends ton pari du début sur la période : la courbe le tranche.`}}},
 {cle:'sin-carre',beat:3,scene:'onde',d:1,set:OD({f:'sin2',cb:0,fs:'lin2s',sup:0,ti:'Une puissance de sinus',sub:'sin^{2}*x*'}),sujet:'linéariser sin²x',
@@ -141,13 +141,13 @@ const STEPS=[
   text:[`[[lineariser|Linéariser]], c’est écrire une puissance de cos ${X} ou de sin ${X} comme une somme de termes <i>a</i> cos(<i>kx</i>) ou <i>a</i> sin(<i>kx</i>), constante comprise (le ½ de ${C2} : <i>k</i> = 0).`,'Trois gestes : remplacer (Euler), développer (le binôme), regrouper (un nombre et son miroir).','Pour vérifier, teste en une valeur où les deux membres se calculent.']},
 
 /* ===== 4. retour à l'énigme ===== */
-{cle:'rappel',beat:4,scene:'plan',d:1,set:PL({vue:'u',sub:''}),sujet:'un nombre et son miroir, pour l’angle 2x',
-  text:['Mi-parcours : une pause, puis un rappel.',{t:`${EI('2'+X)} + ${EI('−2'+X)} = ?`,fort:true}],
+{cle:'rappel',beat:4,scene:'plan',d:1,set:PL({vue:'u',sub:''}),sujet:'la différence d’un nombre et de son miroir, pour l’angle 3x',
+  text:['Mi-parcours : une pause, puis un rappel.',{t:`${EI('3'+X)} − ${EI('−3'+X)} = ?`,fort:true}],
   verifie:{...VF([
-    [`2cos 2${X}`,true,`Oui : un nombre et son miroir, pour l’angle 2${X}, ont pour somme 2cos 2${X}.`],
-    [`2cos²${X}`,false,`Tu as lu l’angle doublé comme un carré : cos 2${X} et cos²${X} sont deux fonctions différentes.`,`${EI('2'+X)} = ${EI('(2<i>x</i>)')} : l’angle est 2${X}. Un nombre et son miroir pour l’angle 2${X} donnent ?`],
-    [`cos²${X}`,false,`Deux erreurs : l’angle doublé lu comme un carré, et le 2 d’Euler oublié.`,`Un nombre et son miroir pour l’angle ${X} donnent 2cos ${X}. Et pour l’angle 2${X} ?`]]),
-    apres:{html:`Un nombre et son miroir, pour l’angle 2${X} : la somme est 2cos 2${X}.`}}},
+    [`2${I} sin 3${X}`,true,`Oui : un nombre et son miroir, pour l’angle 3${X}, ont pour différence 2${I} sin 3${X}.`],
+    [`2${I} sin³${X}`,false,`Tu as lu l’angle triple comme un cube : sin 3${X} et sin³${X} sont deux fonctions différentes.`,`${EI('3'+X)} = ${EI('(3<i>x</i>)')} : l’angle est 3${X}. La différence d’un nombre et de son miroir, pour l’angle 3${X}, donne ?`],
+    [`2 sin 3${X}`,false,`Tu as perdu le ${I} : la différence d’un nombre et de son miroir est imaginaire pure.`,`La différence d’un nombre et de son miroir est-elle un nombre réel ?`]]),
+    apres:{html:`Un nombre et son miroir, pour l’angle 3${X} : la différence est 2${I} sin 3${X}.`}}},
 {cle:'retour-cube',beat:4,scene:'onde',d:1,set:OD({f:'cos3',cb:1,f2:'c3a',f3:'c3b',cb2:0,fs:'lin3',sup:0,ti:'Retour à l’énigme',sub:'la courbe de cos^{3}*x*'}),sujet:'linéariser cos³x',
   text:[`Deux questions restaient : ${C2} est une onde, tu l’as vu. Et ${C3} ?`],
   deriv:[{tex:String.raw`\cos^3x=\dfrac{(e^{ix}+e^{-ix})^3}{8}`,alt:`${C3} = (${EI(X)} + ${EI('−'+X)})³/8`,r:'Les formules d’Euler, et 2³ = 8.'},
@@ -161,15 +161,15 @@ const STEPS=[
 
 /* ===== 5. le module et les ensembles de points ===== */
 {cle:'mediatrice',beat:5,scene:'plan',d:1,set:PL({vue:'med',pts:'med',pv:1,segs:'med',lines:'med',sub:'Deux points, A et B'}),sujet:'|z − a| = |z − b| : la médiatrice',
-  text:['Les complexes ont fait le calcul trigonométrique. Le module, lui, mesure des distances.',`Dans la première partie, |${Z} − <i>a</i>| est la distance AM. On cherche les points M d’affixe ${Z} tels que |${Z} + 1| = |${Z} − ${H(MED.b)}|.`,{t:'Ces points M forment…',fort:true}],
+  text:['Les complexes ont fait le calcul trigonométrique. Le module, lui, mesure des distances.',`Dans la première leçon sur les complexes, |${Z} − <i>a</i>| est la distance AM. On cherche les points M d’affixe ${Z} tels que |${Z} + 1| = |${Z} − ${H(MED.b)}|.`,{t:'Ces points M forment…',fort:true}],
   pari:{...VF([
-    ['le cercle de diamètre [AB]',false,`Tu as pris le cercle de diamètre [AB] : ses points ne sont pas à égale distance de A et de B. Ici, c’est l’égalité des distances qui décide.`,'Le milieu de [AB] est-il à égale distance de A et de B ? Et un point très loin au-dessus de lui ?'],
+    ['le cercle de diamètre [AB]',false,`Tu as pris le cercle de diamètre [AB] : ses points ne sont pas tous à égale distance de A et de B. Ici, c’est l’égalité des distances qui décide.`,'Le milieu de [AB] est-il à égale distance de A et de B ? Et un point très loin au-dessus de lui ?'],
     ['la médiatrice de [AB]',true,`Oui : |${Z} + 1| est AM, |${Z} − ${H(MED.b)}| est BM, et AM = BM décrit la médiatrice de [AB].`],
     ['la droite (AB)',false,`Tu as pris la droite (AB) : sur (AB), hors du milieu, M est plus près d’un point que de l’autre.`,'Sur (AB), hors du milieu, AM = BM ?']]),
     reveal:[{p:{pv:2},d:600},{p:{pv:3},d:600},{p:{pv:4},d:600},{p:{pv:5},d:900}],
     apres:{html:`|${Z} + 1| = |${Z} − (${H(MED.a)})| = AM et |${Z} − ${H(MED.b)}| = BM : AM = BM, la [[mediatrice|médiatrice]] de [AB], ici la droite d’équation ${eqDroite(MED.l)}. Pour aller plus loin : [[ensemble-argument|un ensemble défini par un argument]].`}}},
 {cle:'mediatrice-calc',beat:5,scene:'plan',d:1,set:PL({vue:'med2',pts:'med2',pv:1,lines:'med2',sub:''}),sujet:'la médiatrice dans un calcul',
-  text:[`Cherche l’ensemble des points M d’affixe ${Z} tels que :`,{t:'L’ensemble des points M est…',fort:true}],tex:[[String.raw`|z-2i|=|z+2|`,`|${Z} − 2${I}| = |${Z} + 2|`]],
+  text:[`Cherche l’ensemble des points M d’affixe ${Z} tels que ${M(String.raw`|z-2i|=|z+2|`,`|${Z} − 2${I}| = |${Z} + 2|`)}.`,{t:'L’ensemble des points M est…',fort:true}],
   pari:{...VF([
     [`la droite d’équation ${eqDroite(MED2.lf)}`,false,`Tu as lu |${Z} + 2| comme la distance au point 2 : |${Z} + 2| = |${Z} − (−2)|, c’est la distance au point d’affixe −2.`,`Écris |${Z} + 2| sous la forme |${Z} − <i>b</i>| : que vaut <i>b</i> ?`],
     [`la droite d’équation ${eqDroite(MED2.l)}`,true,`Oui : A(${H(MED2.a)}) et B(${H(MED2.b)}), et la médiatrice de [AB] passe par O et par le milieu ${H(MED2.milieu)} : ${eqDroite(MED2.l)}.`],
@@ -179,7 +179,7 @@ const STEPS=[
 {cle:'cercle-module',beat:5,scene:'plan',d:1,set:PL({vue:'cm',pts:'cm',pv:1,circ:'cm',sub:''}),sujet:'|kz − w| = r : mettre k en facteur',
   text:[`|${kz(CM.k,CM.w)}| = ${CM.r}.`,`Mets ${CM.k} en facteur dans le module.`,{t:`L’ensemble des points M d’affixe ${Z} est…`,fort:true}],
   pari:{...VF([
-    [`le cercle de centre le point d’affixe ${H(CM.centre)} et de rayon ${CM.r}`,false,`Tu as sorti le facteur ${CM.k} sans diviser le rayon : ${CM.k}|<i>w</i>| = ${CM.r} donne |<i>w</i>| = ${CM.r1}.`,`|${CM.k}<i>w</i>| = ${CM.k}|<i>w</i>| = ${CM.r} : que vaut |<i>w</i>| ?`],
+    [`le cercle de centre le point d’affixe ${H(CM.centre)} et de rayon ${CM.r}`,false,`Tu as sorti le facteur ${CM.k} sans diviser le rayon : ${CM.k}|${Z} − (${H(CM.centre)})| = ${CM.r} donne |${Z} − (${H(CM.centre)})| = ${CM.r1}.`,`|${CM.k}(${Z} − (${H(CM.centre)}))| = ${CM.k}|${Z} − (${H(CM.centre)})| = ${CM.r} : que vaut |${Z} − (${H(CM.centre)})| ?`],
     [`le cercle de centre le point d’affixe ${H(CM.centre)} et de rayon ${CM.r1}`,true,`Oui : ${kz(CM.k,CM.w)} = ${CM.k}(${Z} − (${H(CM.centre)})), donc le rayon est ${CM.r}/${CM.k} = ${CM.r1}.`],
     [`le cercle de centre le point d’affixe ${H(CM.faux.centreOppose)} et de rayon ${CM.r}`,false,`Deux erreurs : le facteur n’est pas divisé, et le centre a le mauvais signe. Dans |${Z} − ω|, le centre est le point d’affixe ω.`,`Dans |${Z} − ω| = <i>r</i>, le centre est le point d’affixe ω. Que vaut ω pour ${kz(CM.k,CM.w)} = ${CM.k}(${Z} − ω) ?`]]),
     reveal:[{p:{pv:2},d:600},{p:{pv:3},d:1500}],
@@ -187,11 +187,11 @@ const STEPS=[
 
 /* ===== 6. au bac ===== */
 {cle:'bac',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac1',pv:1,sub:'Sujet SExp 2020'}),sujet:'le premier geste d’un exercice de bac',
-  text:['Sujet SExp 2020, session normale, exercice 2, question 2 (0,5 + 0,5).',`2)a) est supposée faite : on a <i>ac</i> = 4<i>b</i>.`,{t:'Pour 2)c), premier geste ?',fort:true}],
+  text:['Sujet SExp 2020, session normale, exercice 2, questions 2 b) et 2 c) (0,5 + 0,5).',`2)a) est supposée faite : on a <i>ac</i> = 4<i>b</i>.`,{t:'Pour 2)c), premier geste ?',fort:true}],
   html:()=>enonce20(),
   pari:{...VF([
     [`écrire <i>a</i> = 4<i>b</i>/<i>c</i>, puis prendre les formes trigonométriques de <i>b</i> et <i>c</i>`,true,`Oui : 2)a) donne <i>ac</i> = 4<i>b</i>, donc <i>a</i> = 4<i>b</i>/<i>c</i> (<i>c</i> ≠ 0), et les formes de <i>b</i> et de <i>c</i> font le reste.`],
-    [`chercher le module et un argument de <i>a</i> sur ${A20}`,false,`Tu attaques de front ce que le sujet te fait déduire : cet argument n’est pas une valeur remarquable qu’on lit directement.`,`arctan((${exStr(B20.a.im)})/(${exStr(B20.a.re)})) est-il une valeur remarquable ? Que donne 2)a) ?`],
+    [`chercher le module et un argument de <i>a</i> sur ${A20}`,false,`Tu attaques de front ce que le sujet te fait déduire : cet argument n’est pas une valeur remarquable qu’on lit directement.`,`(${exStr(B20.a.im)})/(${exStr(B20.a.re)}) est-il la tangente d’un angle que tu connais ? Que donne 2)a) ?`],
     [`développer 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}) et comparer à <i>a</i>`,false,`Tu montres en développant ce que tu ne connais pas encore : cos ${AH(B20.ka)} et sin ${AH(B20.ka)} ne sont pas encore connus.`,`Connais-tu cos ${AH(B20.ka)} avant d’avoir fini ?`]]),
     apres:{html:`<i>a</i> = 4<i>b</i>/<i>c</i> : <i>c</i> ≠ 0, et la question dit « en déduire ». Le sujet te donne la route : 2)a) fournit <i>ac</i> = 4<i>b</i>, 2)b) les formes de <i>b</i> et <i>c</i>. Lire les sous-questions précédentes avant d’attaquer est le geste.`}}},
 {cle:'bac-a',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac2',pv:1,circ:'bac2',segs:'bac2',sub:'Questions 2 b) et 2 c)'}),sujet:'les formes de b et c, puis le quotient',
@@ -204,18 +204,19 @@ const STEPS=[
 {cle:'bac-b',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac2',pv:2,circ:'bac2',segs:'bac2',sub:'Une ligne de la leçon'}),sujet:'cos(π/12) par identification',
   text:[`Le sujet s’arrête à 2)c). Ligne de la leçon : <i>a</i> s’écrit aussi ${A20}.`,{t:`Donc cos ${AH(B20.ka)} = ?`,fort:true}],
   pari:{...VF([
-    [M(exStr(B20.a.re,'tex'),exStr(B20.a.re)),false,`Tu as oublié le module 4 : la partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}, pas cos ${AH(B20.ka)}.`,'Un cosinus peut-il dépasser 1 ?'],
+    [M(exStr(B20.leurre.huit,'tex'),exStr(B20.leurre.huit)),false,`Tu as divisé par 8 : le module de <i>a</i> est 4, la partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`|<i>a</i>| = 4 : dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), par quoi divise-t-on la partie réelle ?`],
     [M(exStr(B20.cos,'tex'),exStr(B20.cos)),true,`Oui : ${A20} = 4cos ${AH(B20.ka)} + 4${I} sin ${AH(B20.ka)}, donc 4cos ${AH(B20.ka)} = ${exStr(B20.a.re)}.`],
-    [M(exStr(B20.a.im,'tex'),exStr(B20.a.im)),false,`Deux erreurs : cos et sin sont intervertis, et le module 4 est oublié. La partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`Dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), lequel est la partie réelle ? Et que devient le 4 ?`]]),
+    [M(exStr(B20.leurre.inverse,'tex'),exStr(B20.leurre.inverse)),false,`Tu as pris la partie imaginaire de <i>a</i> : ${exStr(B20.leurre.inverse)} est sin ${AH(B20.ka)}. La partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`Dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), lequel est la partie réelle ?`]]),
     apres:{html:`Deux écritures d’un même nombre : on égale les parties réelles, puis les parties imaginaires. sin ${AH(B20.ka)} = ${exStr(B20.sin)}.`}}},
 {cle:'bac-copie',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac2',pv:2,circ:'bac2',segs:'bac2',sub:'La rédaction'}),sujet:'rédiger 2)b) et 2)c)',
   text:['La rédaction attendue pour 2)b) et 2)c).','Barème du sujet : 2)b) 0,5 ; 2)c) 0,5.'],
   html:()=>`<div class="lg-copie">${[
-    `<b>2 b)</b> ${NW(`<i>b</i> = ${H(B20.b)} = ${polStr(Q(4,1),B20.kb)}`)} et ${NW(`<i>c</i> = ${H(B20.c)} = ${polStr(Q(4,1),B20.kc)}`)}.`,
+    `<b>2 b)</b> ${NW(`<i>b</i> = ${H(B20.b)} = ${B20.rb}(cos ${AH(B20.kb)} + ${I} sin ${AH(B20.kb)})`)} et ${NW(`<i>c</i> = ${H(B20.c)} = ${B20.rc}(cos ${AH(B20.kc)} + ${I} sin ${AH(B20.kc)})`)}.`,
+    `Soit, en exponentielles : ${NW(`<i>b</i> = ${polStr(Q(4,1),B20.kb)}`)} et ${NW(`<i>c</i> = ${polStr(Q(4,1),B20.kc)}`)}.`,
     `<b>2 c)</b> D’après 2)a), ${NW('<i>ac</i> = 4<i>b</i>')} et <i>c</i> ≠ 0, donc ${NW('<i>a</i> = 4<i>b</i>/<i>c</i>')}.`,
     `${NW(`<i>a</i> = 4 × ${B20.rb}/${B20.rc} × ${EI(`(${AH(B20.kb)} − ${AH(B20.kc)})`)} = 4${EK(B20.k0)}`)} : ${NW(`<i>a</i> = 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)})`)}.`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`},
 {cle:'bac-2',beat:6,scene:'plan',d:1,set:PL({vue:'bac23',pts:'b23',pv:1,segs:'b23',sub:'Sujet SM 2023'}),sujet:'la forme exponentielle de 1 − i',
-  text:['Sujet SM 2023, session normale, exercice 3, question 1 (0,5 + 0,25 + 0,25).','Sujet de la filière SM : ces trois questions n’emploient que des outils de ton programme.',{t:`1)a), premier nombre : 1 − ${I} = ?`,fort:true}],
+  text:['Sujet SM 2023, session normale, exercice 3, question 1 (0,5 + 0,25 + 0,25).','Sujet SM, à la portée des trois filières : ces trois questions n’emploient que des outils de ton programme.',{t:`1)a), premier nombre : 1 − ${I} = ?`,fort:true}],
   html:()=>enonce23a(),
   pari:{...VF([
     [polStr(Q(2,1),T.B23.ku,'html'),true,`Oui : |1 − ${I}| = √(1² + (−1)²) = ${modStr(Q(2,1))}, et le point est sous l’axe des réels : 1 − ${I} = ${polStr(Q(2,1),B23.ku)}.`],
@@ -238,8 +239,8 @@ const STEPS=[
   text:[`Une copie : « |${Q1.exp}| = ${Q1.r}, donc M est sur le cercle de centre le point d’affixe ${H(Q1.c.centre)} et de rayon ${Q1.r}. »`,{t:'Son erreur ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`le centre est le point d’affixe ${H(Q1.faux.centre)} : ${Q1.exp} = ${Q1.k}(${Z} − (${H(Q1.faux.centre)}))`,false,`Le centre était juste : ${Q1.exp} = ${Q1.k}(${Z} − (${H(Q1.c.centre)})). Le signe se lit à l’envers dans la correction proposée.`,`${Q1.exp} = ${Q1.k}(${Z} − ?)`],
-    [`le rayon est ${Q1.c.r1} : ${Q1.k}|${Z} − (${H(Q1.c.centre)})| = ${Q1.r}`,true,`Oui : ${Q1.k}|<i>w</i>| = ${Q1.r} donne |<i>w</i>| = ${Q1.r}/${Q1.k} = ${Q1.c.r1}.`],
-    [`le rayon est ${Q1.faux.rayon} : on multiplie ${Q1.r} par ${Q1.k}`,false,`Tu as passé le facteur du mauvais côté : ${Q1.k}|<i>w</i>| = ${Q1.r} donne |<i>w</i>| = ${Q1.r}/${Q1.k}.`,`${Q1.k}|<i>w</i>| = ${Q1.r} : que vaut |<i>w</i>| ?`]]),
+    [`le rayon est ${Q1.c.r1} : ${Q1.k}|${Z} − (${H(Q1.c.centre)})| = ${Q1.r}`,true,`Oui : ${Q1.k}|${Z} − (${H(Q1.c.centre)})| = ${Q1.r} donne |${Z} − (${H(Q1.c.centre)})| = ${Q1.r}/${Q1.k} = ${Q1.c.r1}.`],
+    [`le rayon est ${Q1.faux.rayon} : on multiplie ${Q1.r} par ${Q1.k}`,false,`Tu as passé le facteur du mauvais côté : ${Q1.k}|${Z} − (${H(Q1.c.centre)})| = ${Q1.r} donne |${Z} − (${H(Q1.c.centre)})| = ${Q1.r}/${Q1.k}.`,`${Q1.k}|${Z} − (${H(Q1.c.centre)})| = ${Q1.r} : que vaut |${Z} − (${H(Q1.c.centre)})| ?`]]),
     apres:{html:`${Q1.exp} = ${Q1.k}(${Z} − (${H(Q1.c.centre)})), donc |${Z} − (${H(Q1.c.centre)})| = ${Q1.c.r1}. Le centre était juste.`}}},
 {cle:'q2',beat:7,scene:'quiz',set:{qi:1,rv:0},sujet:'la médiatrice dans une copie',
   text:[`Une copie : « |${Z} − 1| = |${Z} + ${I}|, avec A(1) et B(−${I}) : AM = BM, M est sur la médiatrice de [AB]. »`,{t:'Son erreur ?',fort:true}],
@@ -256,11 +257,11 @@ const STEPS=[
     [`${EI('2'+X)} + ${EI('−2'+X)} vaut cos 2${X} : ${S2} = ${linStr(Q3.faux.cos)}`,false,`${EI('2'+X)} + ${EI('−2'+X)} vaut 2cos 2${X} : la copie l’a bien regroupé. Son erreur est ailleurs.`,`${EI('<i>kx</i>')} + ${EI('−<i>kx</i>')} = ?`]]),
     apres:{html:`En ${X} = π/2, la copie donne ${fr(Q3.val,0)} ; sin²(π/2) = ${fr(Q3.vrai,0)}.`}}},
 {cle:'q4',beat:7,scene:'quiz',set:{qi:3,rv:0},sujet:'le module oublié à l’identification',
-  text:[`Une copie : « <i>a</i> = 2${EK(1)} = ${exStr(Q4.re)} + ${I}(${exStr(Q4.im)}), donc cos ${AH(1)} = ${exStr(Q4.re)}. »`,{t:'Son erreur ?',fort:true}],
+  text:[`Une copie : « <i>w</i> = 2${EK(1)} = ${exStr(Q4.re)} + ${I}(${exStr(Q4.im)}), donc cos ${AH(1)} = ${exStr(Q4.re)}. »`,{t:'Son erreur ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`cos et sin sont intervertis : cos ${AH(1)} = ${exStr(Q4.im)}`,false,`La copie a bien lu la partie réelle. Dans <i>r</i>${EI('θ')}, la partie réelle est <i>r</i>cos θ : elle vaut 2cos ${AH(1)}.`,`Dans <i>r</i>(cos θ + ${I} sin θ), la partie réelle est <i>r</i>cos θ ou <i>r</i>sin θ ?`],
-    [`il faut diviser par le module 2 : cos ${AH(1)} = ${exStr(Q4.cos)}`,true,`Oui : la partie réelle de <i>a</i> est <i>r</i> cos ${AH(1)} avec <i>r</i> = 2 : il faut la diviser par 2.`],
-    [`il faut diviser par 4 : cos ${AH(1)} = ${exStr(Q4.faux.huit)}`,false,`Le module est 2 : diviser par 4 compte le module deux fois. ${exStr(Q4.re)} est la partie réelle de <i>a</i>, qui vaut 2cos ${AH(1)}.`,`${exStr(Q4.re)} est la partie réelle de <i>a</i>, qui vaut 2cos ${AH(1)}. Divise par 2 seulement.`]]),
+    [`il faut diviser par le module 2 : cos ${AH(1)} = ${exStr(Q4.cos)}`,true,`Oui : la partie réelle de <i>w</i> est <i>r</i> cos ${AH(1)} avec <i>r</i> = 2 : il faut la diviser par 2.`],
+    [`il faut diviser par 4 : cos ${AH(1)} = ${exStr(Q4.faux.huit)}`,false,`Le module est 2 : diviser par 4 compte le module deux fois. ${exStr(Q4.re)} est la partie réelle de <i>w</i>, qui vaut 2cos ${AH(1)}.`,`${exStr(Q4.re)} est la partie réelle de <i>w</i>, qui vaut 2cos ${AH(1)}. Divise par 2 seulement.`]]),
     apres:{html:`2cos ${AH(1)} = ${exStr(Q4.re)}, donc cos ${AH(1)} = ${exStr(Q4.cos)}.`}}},
 {cle:'fin',beat:7,scene:'end',set:{n:0},seq:[{p:{n:5},d:3000,w:300}],
   text:['Fin de la leçon « Euler, linéarisation, ensembles de points ».'],html:()=>profileHTML()}
@@ -276,17 +277,20 @@ function enonce20(){
     `<b>b)</b> (0,5) Ecrire les nombres complexes <i>b</i> et <i>c</i> sous forme trigonométrique.`,
     `<b>c)</b> (0,5) En déduire que ${a2}`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`;
 }
+// une formule de l'énoncé en bloc (display) : KaTeX ne la coupe pas au milieu
+const MB=(tex,alt)=>`<span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span>`;
+const enBloc=l=>l.startsWith('<span class="m"')?l:`<p>${ctx.ty(l)}</p>`;
 function enonce23a(){
-  const u=M(String.raw`u=1+(2-\sqrt{3})\,i`,`<i>u</i> = 1 + (2 − √3) <i>i</i>`), n1=M('1-i','1 − <i>i</i>'), n2=M(String.raw`1+\sqrt{3}\,i`,'1 + √3 <i>i</i>');
+  const u=MB(String.raw`u=1+(2-\sqrt{3})\,i`,`<i>u</i> = 1 + (2 − √3) <i>i</i>`), n1=M('1-i','1 − <i>i</i>'), n2=M(String.raw`1+\sqrt{3}\,i`,'1 + √3 <i>i</i>');
   return `<div class="lg-copie lg-enonce">${[
-    `On considère le nombre complexe : ${u}`,
-    `<b>1)</b> <b>a)</b> (0,5) Écrire sous forme exponentielle les nombres complexes : ${n1} et ${n2}`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`;
+    `On considère le nombre complexe :`,u,
+    `<b>1)</b> <b>a)</b> (0,5) Écrire sous forme exponentielle les nombres complexes : ${n1} et ${n2}`].map(enBloc).join('')}</div>`;
 }
 function enonce23b(){
-  const e=M(String.raw`\dfrac{(1-i)(1+\sqrt{3}\,i)}{2\sqrt{2}}=e^{i\frac{\pi}{12}}`,`(1 − <i>i</i>)(1 + √3 <i>i</i>)/(2√2) = <i>e</i><sup><i>i</i>π/12</sup>`), t=M(String.raw`\tan\!\left(\dfrac{\pi}{12}\right)=2-\sqrt{3}`,`tan(π/12) = 2 − √3`);
+  const e=MB(String.raw`\dfrac{(1-i)(1+\sqrt{3}\,i)}{2\sqrt{2}}=e^{i\frac{\pi}{12}}`,`(1 − <i>i</i>)(1 + √3 <i>i</i>)/(2√2) = <i>e</i><sup><i>i</i>π/12</sup>`), t=MB(String.raw`\tan\!\left(\dfrac{\pi}{12}\right)=2-\sqrt{3}`,`tan(π/12) = 2 − √3`);
   return `<div class="lg-copie lg-enonce">${[
-    `<b>b)</b> (0,25) Montrer que : ${e}`,
-    `<b>c)</b> (0,25) En déduire que : ${t}`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`;
+    `<b>b)</b> (0,25) Montrer que :`,e,
+    `<b>c)</b> (0,25) En déduire que :`,t].map(enBloc).join('')}</div>`;
 }
 // une inégalité ne commence jamais une ligne : espace insécable devant < et > (le noyau soude déjà =, ≤, ≥…, mais pas < et >)
 const insec=s=>typeof s==='string'?s.replace(/ (&lt;|&gt;|>) (?=\S)/g,' $1 '):s;
@@ -311,9 +315,11 @@ function profileHTML(){
   const Q3s=[['euler-somme','un nombre et son conjugué : la somme'],['carre','la ligne qui regroupe, pour cos²x'],['retour-cube','la ligne qui regroupe, pour cos³x']];
   const res=Q3s.map(([k])=>ctx.juste(k));
   const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}. Tes trois questions de la figure : ${res.filter(x=>x===true).length} réussie(s) du premier coup sur ${Q3s.length}.`;
-  const rows=Q3s.map(([,t],i)=>`<li class="${res[i]===true?'ok':res[i]===false?'ko':''}">${res[i]===true?'✓':res[i]===false?'✗':'·'} ${t}</li>`).join('')
-    +`<li>· ${EI(X)}, son conjugué, la somme et la différence : exercice 1</li><li>· linéariser cos²x, sin²x, cos³x, sin³x : exercice 2</li><li>· |z − a| = |z − b| : la médiatrice : exercice 3</li><li>· |kz − w| = r : le cercle, le facteur dans un module : exercice 4</li><li>· cos, sin ou tan de π/12, 5π/12, 7π/12 : exercice 5</li>`;
+  const ligne=`Questions de contrôle réussies du premier coup : ${vok} sur ${Vs.length}. Tes trois questions du cœur de la leçon : ${res.filter(x=>x===true).length} réussie(s) du premier coup sur ${Q3s.length}.`;
+  const mark=r=>r===true?'✓':r===false?'✗':'·', cls=r=>r===true?'ok':r===false?'ko':'';
+  const rows=Vs.map(s=>{const r=ctx.juste(s.k);return `<li class="${cls(r)}">${mark(r)} ${s.sujet}</li>`;}).join('')
+    +Q3s.map(([,t],i)=>`<li class="${cls(res[i])}">${mark(res[i])} ${t}</li>`).join('')
+    +`<li>· ${EI(X)}, son conjugué, la somme et la différence : exercice 1</li><li>· linéariser cos²x, sin²x, cos³x, sin³x : exercice 2</li><li>· |z − a| = |z − b| : la médiatrice : exercice 3</li><li>· |kz − w| = r : le cercle, le facteur dans un module : exercice 4</li><li>· cos, sin ou tan d’un angle ±π/12, ±5π/12 ou ±7π/12 : exercice 5</li>`;
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/complexes-3/exercices">Faire les exercices →</a>`
     +`<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul></details>`);
 }
@@ -332,9 +338,11 @@ const CTL={
     init(){const sc=scenes.onde,rn=$('#rn'),bt=$('#montre');
       const dispo=()=>{if(ST.nOk||ST.nMontre)return;ST.nDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
       const FINAL=`Les puissances paires se répètent tous les π et ne descendent jamais sous 0. ${C2} a l’allure d’une onde : laquelle exactement ? Et ${C3} ?`;
-      const sync=()=>{const n=+rn.value;$('#onn').innerHTML=String(n);sc.p.n=n;sc.p.lect=1;sc.render();
+      const sync=(lect=1)=>{const n=+rn.value;$('#onn').innerHTML=String(n);sc.p.n=n;sc.p.lect=lect;sc.render();
         $('#nfb').innerHTML=ty(ST.nOk||ST.nMontre?FINAL:'Fais glisser la puissance. Quelle est la période, et entre quelles valeurs la courbe reste-t-elle ?');};
-      const joue=()=>{ctx.stop();sc.p.cb=0;sync();ctx.tween(sc,{cb:1},700);};
+      let jeton=0;
+      // la lecture (période, valeurs) n'apparaît qu'une fois la courbe tracée
+      const joue=()=>{ctx.stop();const mon=++jeton;sc.p.cb=0;sync(0);ctx.tween(sc,{cb:1},700).then(()=>{const st=ctx.etape();if(mon===jeton&&st&&st.cle==='onde-curseur'){sc.p.lect=1;sc.render();}});};
       rn.value=2;
       rn.addEventListener('input',joue);
       const essai=()=>{if(ST.nOk||ST.nMontre)return;const n=+rn.value;if(!ST.nVus.includes(n))ST.nVus.push(n);ST.nEssais++;if(ST.nEssais>=2)dispo();if(ST.nVus.length>=3){ST.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();sync();}};

@@ -142,17 +142,17 @@ CUBE.ctl = { cos3: Q(1, 8), a: qmul(L.c3.cos.find(([, k]) => k === 3)[0], Q(-1))
 CUBE.ctl.somme = qadd(CUBE.ctl.a, CUBE.ctl.b);
 check(presque(Math.cos(PI / 3) ** 3, 1 / 8) && CUBE.ctl.somme[0] === 1 && CUBE.ctl.somme[1] === 8 && presque(linVal(L.c3, PI / 3), 1 / 8), "retour-cube : contrôle en π/3");
 export const frQ = (q) => (q[1] === 1 ? String(q[0]).replace("-", "−") : `${q[0] < 0 ? "−" : ""}${Math.abs(q[0])}/${q[1]}`);
-// le rappel : e^{2ix} + e^{−2ix} = 2cos 2x ; 2cos²x et cos²x en x = π/4, 0 : 1, ½ ; 2, 1
-export const RAPP = { ok: (x) => 2 * Math.cos(2 * x), f1: (x) => 2 * Math.cos(x) ** 2, f2: (x) => Math.cos(x) ** 2 };
-check(presque(RAPP.ok(PI / 4), 0) && presque(RAPP.f1(PI / 4), 1) && presque(RAPP.f2(PI / 4), 0.5), "rappel : en π/4");
-check([0.2, 0.9, 1.6].every((x) => !presque(RAPP.ok(x), RAPP.f1(x)) && !presque(RAPP.ok(x), RAPP.f2(x)) && !presque(RAPP.f1(x), RAPP.f2(x))), "rappel : trois fonctions distinctes");
+// le rappel : e^{3ix} − e^{−3ix} = 2i sin 3x ; les leurres 2i sin³x et 2 sin 3x (nombres complexes [re, im])
+export const RAPP = { ok: (x) => [0, 2 * Math.sin(3 * x)], f1: (x) => [0, 2 * Math.sin(x) ** 3], f2: (x) => [2 * Math.sin(3 * x), 0] };
+const memeC = (a, b) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9;
+check([0.2, 0.9, 1.6].every((x) => !memeC(RAPP.ok(x), RAPP.f1(x)) && !memeC(RAPP.ok(x), RAPP.f2(x)) && !memeC(RAPP.f1(x), RAPP.f2(x))), "rappel : trois valeurs distinctes");
 
 /* ---------- partie 5 : le module et les ensembles de points ---------- */
 export const surDroite = (l, y) => C(qdiv(qadd(l.c, qmul(-1, qmul(l.b, y))), l.a), y);       // le point d'ordonnée y de la droite (a ≠ 0)
 const dist2 = (m, p) => mod2Q(csub(m, p));
 export const MED = { a: C(-1), b: C(3) };                                     // |z + 1| = |z − 3|
 MED.l = mediatrice(MED.a, MED.b);                                              // x = 1
-MED.ys = [Q(2), Q(-2), Q(1)];
+MED.ys = [Q(3), Q(-1), Q(1)];                                                   // aucun des trois points n'est sur le cercle de diamètre [AB] (centre 1, rayon 2)
 MED.ms = MED.ys.map((y) => surDroite(MED.l, y));
 MED.milieu = cscal(Q(1, 2), cadd(MED.a, MED.b));
 MED.ab = droiteAB(MED.a, MED.b);                                               // y = 0 : (AB)
@@ -204,9 +204,9 @@ check(ceq(cmul(B20.b, cconj(B20.c)), B20.a) && ceq(cmul(B20.a, B20.c), cscal(4, 
 check(B20.kb === 4 && B20.kc === 3 && B20.ka === 1 && B20.k0 === B20.ka && B20.rb === 2 && B20.rc === 2 && B20.ra === 4, "bac 2020 : b = 2e^{iπ/3}, c = 2e^{iπ/4}, a = 4e^{iπ/12}");
 check(ceq(B20.a, fromPolar(16, 1)) && ceq(cdiv(cscal(4, B20.b), B20.c), B20.a), "bac 2020 : a = 4b/c = 4e^{iπ/12}");
 check(presque(cre(B20.a) / 4, Math.cos(PI12)) && presque(cim(B20.a) / 4, Math.sin(PI12)), "bac 2020 : cos et sin de π/12 par identification");
-B20.leurre = { sans: B20.a.re, inverse: B20.a.im };                            // √6 + √2 et √6 − √2 : plus grands que 1
-check(rnumGt1(B20.leurre.sans) && rnumGt1(B20.leurre.inverse), "bac 2020 : les leurres ne sont pas des cosinus (> 1)");
-function rnumGt1(r) { return cmodNum(C(r)) > 1; }
+B20.leurre = { inverse: B20.sin, huit: cscal(Q(1, 2), C(B20.cos)).re };       // (√6 − √2)/4 : cos et sin intervertis ; (√6 + √2)/8 : divisé par 8 au lieu de 4
+check(exStr(B20.leurre.inverse) === "(√6 − √2)/4" && exStr(B20.leurre.huit) === "(√6 + √2)/8", "bac 2020 : les leurres de bac-b s'écrivent comme la bonne réponse, avec une barre de fraction");
+check([B20.leurre.inverse, B20.leurre.huit].every((r) => cmodNum(C(r)) < 1 && Math.abs(cmodNum(C(r)) - Math.cos(PI12)) > 1e-6), "bac 2020 : les leurres de bac-b sont des valeurs possibles d'un cosinus (< 1), et ne sont pas cos π/12");
 B20.lignes = { moduleB: MOD(B20.b), cosB: rStr(B20.b.re, "html"), sinB: rStr(B20.b.im, "html") };
 /** SM 2023, exercice 3, question 1 : (1 − i)(1 + √3 i)/(2√2) = e^{iπ/12} ; tan(π/12) = 2 − √3 */
 export const B23 = { u: C(1, -1), v: C(1, R(0, 0, 1)) };
@@ -266,7 +266,7 @@ export const VUES = {
   u: { x0: -2.1, x1: 2.4, y0: -1.7, y1: 1.8 },
   med: { x0: -3.5, x1: 5.5, y0: -3.2, y1: 3.4 },
   med2: { x0: -4.2, x1: 4.2, y0: -3.2, y1: 4.2 },
-  cm: { x0: -3.6, x1: 5.6, y0: -5.6, y1: 1.8 },
+  cm: { x0: -7, x1: 7, y0: -8, y1: 8 },          // symétrique autour de O : ne dépend pas de la réponse (aucune option n'en sort)
   bac20: { x0: -1.2, x1: 5.2, y0: -1.2, y1: 4.8 },
   bac23: { x0: -1.5, x1: 4.2, y0: -2.2, y1: 2.8 },
 };
@@ -276,11 +276,11 @@ export const PTS = {
   eul: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 3, pos: "r" }],
   eul2: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 1, pos: "r" },
     { z: EUL.moinsMiroir, nom: `−${e(-EUL.k)}`, g: 2, pos: "l" }, { z: EUL.diff, nom: S(EUL.diff), g: 4, pos: "r" }],
-  eul3: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: "2cos *x*", g: 1, pos: "r" }, { z: EUL.diff, nom: "2*i* sin *x*", g: 1, pos: "r" }],
+  eul3: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 1, pos: "r" }, { z: EUL.diff, nom: `2*i* sin(${AS(EUL.k)})`, g: 1, pos: "r" }],
   med: [{ z: MED.a, nom: `A(${S(MED.a)})`, g: 1, pos: "u" }, { z: MED.b, nom: `B(${S(MED.b)})`, g: 1, pos: "u" },
     ...MED.ms.map((m, i) => ({ z: m, nom: i === 0 ? "M" : "", g: 2 + i, pos: "r" }))],
   med2: [{ z: MED2.a, nom: `A(${S(MED2.a)})`, g: 2, pos: "r" }, { z: MED2.b, nom: `B(${S(MED2.b)})`, g: 2, pos: "u" }, { z: MED2.milieu, nom: "", g: 3 }],
-  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "l" }],
+  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "u" }],
   bac1: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }],
   bac2: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }, { z: B20.a, nom: "*a*", g: 2, pos: "u" }],
   b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 2, pos: "u" }],
@@ -304,7 +304,7 @@ export const LINES = {
 export const CIRCS = {
   u1: [{ c: C(0), r: 1, g: 0 }],
   cm: [{ c: CM.centre, r: CM.rayon[0] / CM.rayon[1], g: 3 }],
-  bac2: [{ c: C(0), r: B20.ra, g: 2 }],
+  bac2: [{ c: C(0), r: B20.ra, g: 2, arc: [0, Math.PI / 2] }],      // le quart de cercle du premier quadrant : a, b et c y sont
 };
 /** les segments de rayon avec étiquette (cercle-module) */
 export const RAYS = { cm: { a: CM.centre, b: cadd(CM.centre, C(CM.rayon[0] / CM.rayon[1])), g: 3, nom: ent(CM.rayon[0] / CM.rayon[1]) } };
