@@ -68,8 +68,8 @@ scene("courbe", {
       const x0 = 70 + i * 300, w = 270, y0 = 170, h = 300, yb = y0 + h;
       line(P, x0, yb, x0 + w, yb, "k-dim", 2.5); line(P, x0, yb, x0, y0 - 6, "k-dim", 2.5);
       lab(P, x0 + w / 2, y0 - 22, `(${"ABC"[i]})`, "op-g s-ink", "middle", 30);
-      lab(P, x0 + 6, y0 - 6, "amplitude", "op-s s-c", "start", 22);
-      [-90, 0, 90].forEach((d) => { const x = x0 + (w * (d + 90)) / 180; line(P, x, yb, x, yb + 8, "k-dim", 2.5); lab(P, x, yb + 36, `${d}°`, "t-sous s-c", "middle", 22); });
+      lab(P, x0 + 10, y0 + 14, "amplitude", "op-s s-c", "start", 22);
+      [-90, 0, 90].forEach((d) => { const x = x0 + (w * (d + 90)) / 180; line(P, x, yb, x, yb + 8, "k-dim", 2.5); lab(P, x, yb + 36, `${d < 0 ? "−" : ""}${Math.abs(d)}°`, "t-sous s-c", d < 0 ? "start" : d > 0 ? "end" : "middle", 22); });
       const q = []; for (let d = -90; d <= 90; d += 1.5) q.push([x0 + (w * (d + 90)) / 180, yb - enveloppe(DOC.as[iF], DOC.lam, d * (Math.PI / 180)) * h * 0.92]);
       E("path", { d: pathD(q), class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round" }, P);
       const nm = lab(P, x0 + w / 2, yb + 82, `fente de ${fr(DOC.as[iF] * 1000, 0)} mm`, "op-l s-a", "middle", 26);

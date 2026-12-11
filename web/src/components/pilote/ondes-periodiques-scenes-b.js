@@ -103,15 +103,15 @@ function arcs(wx, yc, a, lam, rho, P, niv) {
 /** le champ d'une cuve à paroi : l'incident, la paroi, l'ouverture, les crêtes derrière */
 function dessinerParoi(c, P, a, lam, tc, mur, o = {}) {
   const { x, y, w, h } = c, yc = y + h / 2, wx = x + mur, wx7 = wx + 7, aP = (a * P) / 2, lP = lam * P;
-  const incid = [];
-  for (let j = Math.max(0, Math.ceil(tc - 0.5 - 1e-9)); ; j++) {
+  const incid = [], okL = lP > 2;                  // une longueur d'onde de moins de 2 px (un état de passage d'un fondu) ne se dessine pas
+  for (let j = Math.max(0, Math.ceil(tc - 0.5 - 1e-9)); okL && j < 400; j++) {
     const xx = wx - (j + 0.5 - tc) * lP;
     if (xx < x - 4) break;
     if (xx <= wx - 7) incid.push(`M${xx.toFixed(1)} ${y}V${y + h}`);
   }
   c.inc.setAttribute("d", incid.join(""));
   const niv = [[], [], [], []];
-  for (let j = 0; ; j++) {
+  for (let j = 0; okL && j < 400; j++) {
     const rho = lam * (tc - j - 0.5);
     if (rho <= 0) break;
     if (rho * P > w + h) break;
@@ -127,14 +127,14 @@ function dessinerParoi(c, P, a, lam, tc, mur, o = {}) {
   c.cro.setAttribute("x1", cx); c.cro.setAttribute("x2", cx); c.cro.setAttribute("y1", (yc - aP).toFixed(1)); c.cro.setAttribute("y2", (yc + aP).toFixed(1));
   c.croT.setAttribute("x", cx - 22); c.croT.setAttribute("y", yc + 10); c.croT.setAttribute("text-anchor", "end");
   const ry = y + h - 26;
-  c.rg.setAttribute("x1", x + 30); c.rg.setAttribute("x2", (x + 30 + lP).toFixed(1)); c.rg.setAttribute("y1", ry); c.rg.setAttribute("y2", ry);
-  c.rgT.setAttribute("x", (x + 30 + lP + 12).toFixed(1)); c.rgT.setAttribute("y", ry + 10);
+  c.rg.setAttribute("x1", x + 14); c.rg.setAttribute("x2", (x + 14 + lP).toFixed(1)); c.rg.setAttribute("y1", ry); c.rg.setAttribute("y2", ry);
+  c.rgT.setAttribute("x", (x + 14 + lP / 2).toFixed(1)); c.rgT.setAttribute("y", ry - 14); c.rgT.setAttribute("text-anchor", "middle");
   /* deux règles graduées au centimètre, de part et d'autre de la paroi, et ce qu'on y lit (étape `diffractee-pari`) */
   const bars = [[x + 30, wx - 60], [wx + 60, x + w - 30]], by = y + h - 30, d = [];
   bars.forEach(([b0, b1]) => { d.push(`M${b0} ${by}H${b1}`); for (let xx = b0; xx <= b1 + 1e-6; xx += P) d.push(`M${xx.toFixed(1)} ${by - 9}V${by + 9}`); });
   c.regs.setAttribute("d", o.regs ? d.join("") : ""); c.regs.style.opacity = o.regs ? 1 : 0;
   const av = [], q = Math.max(0, Math.ceil(tc - 0.5 - 1e-9));
-  for (let j = q; j < q + 8; j++) { const xx = wx - (j + 0.5 - tc) * lP; if (xx <= wx - 70 && xx >= x + 20) av.push(xx); }
+  for (let j = q; j < q + 8; j++) { const xx = wx - (j + 0.5 - tc) * lP; if (xx <= wx - 45 && xx >= x + 20) av.push(xx); }
   av.sort((u, v) => v - u);
   if (av.length >= 2) c.mes[0].set(av[1], av[0], yc, `${fr(lam, 1)} cm`);
   const rh = [0, 1].map((j) => lam * (tc - j - 0.5)).filter((r) => r > 0).sort((u, v) => u - v);
@@ -189,7 +189,7 @@ export function renderCuve(S, p) {
   } else if (m === "bandes") {
     [[p.lam1C, p.b1], [p.lam2C, p.b2]].forEach(([lam, tx], i) => {
       const b = S.bB[i], lp = lam * p.P, d = [];
-      for (let xx = 60 + 0.4 * lp; xx < 960; xx += lp) d.push(`M${xx.toFixed(1)} ${b.y}V${b.y + b.h}`);
+      for (let xx = 60 + 0.4 * lp; lp > 2 && xx < 960; xx += lp) d.push(`M${xx.toFixed(1)} ${b.y}V${b.y + b.h}`);
       b.p.setAttribute("d", d.join(""));
       S.setFx(b.l, tx || "");
       b.r.setAttribute("x1", 60 + 0.4 * lp); b.r.setAttribute("x2", (60 + 1.4 * lp).toFixed(1)); b.r.setAttribute("y1", b.y + 56); b.r.setAttribute("y2", b.y + 56);

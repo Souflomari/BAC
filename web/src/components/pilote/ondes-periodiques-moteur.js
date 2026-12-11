@@ -275,7 +275,7 @@ return monterLecon(root, (ctx) => {
           ["en bas", "Oui : à une demi-longueur d’onde, B est à l’extrême opposé de A.", 1],
           ["au repos", "Tu as pris le quart de longueur d’onde pour la demie. À une demi-longueur d’onde, B est à l’extrême opposé de A, pas au repos."],
         ]),
-        apres: { html: "<p>À <i>λ</i>/2 l’un de l’autre, deux points bougent toujours en sens contraires : ils vibrent [[opposition|en opposition de phase]]. À <i>λ</i>, ils vibrent [[enphase|en phase]].</p>" },
+        apres: { html: "<p>À <i>λ</i>/2 l’un de l’autre, deux points bougent toujours en sens contraires : c’est l’[[opposition|opposition de phase]]. À <i>λ</i>, ils bougent toujours ensemble : ils sont [[enphase|en phase]].</p>" },
       } },
     { cle: "phase-q", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: 1.0, tit: "L’état de vibration", sub: `λ = ${pLam} m · d = ${pdS} m`, rub: [{ x: 0.5, l: "A" }, { x: 0.5 + PHASEQ.d, l: "B" }] }), sujet: "en phase si d = kλ, en opposition si d = (2k + 1)λ/2",
       text: [`Deux points de la corde sont à ${pdS} m l’un de l’autre.`],
@@ -428,7 +428,7 @@ return monterLecon(root, (ctx) => {
         label: "Pour la question 1, le premier geste est…",
         reveal: [{ p: { rep: 1 }, d: 700 }],
         ...VF([
-          ["compter les intervalles sous la cote", true, "Oui : la cote couvre un nombre d’intervalles qu’il faut compter avant de la diviser."],
+          ["compter les intervalles", true, "Oui : la cote couvre un nombre d’intervalles qu’il faut compter avant de la diviser."],
           ["prendre la cote pour *λ*", false, "Tu as pris la cote pour *λ*. La cote va de la crête 2 à la crête 4 : elle couvre deux intervalles.", "Combien de longueurs d’onde la cote couvre-t-elle ?"],
           ["écrire *λ* = *v*/*N*", false, "Tu te sers de *N*, que la question 2 demande de trouver. Pour la question 1, il faut d’abord lire *λ* sur la figure.", "*N* est demandé à la question 2 : est-il donné ?"],
         ]),

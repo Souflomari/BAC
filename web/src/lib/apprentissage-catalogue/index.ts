@@ -32,6 +32,7 @@ import { DERIVATION } from "./derivation";
 import { TVI } from "./tvi";
 import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
 import { ONDES_PROGRESSIVES } from "./ondes-progressives";
+import { ONDES_PERIODIQUES } from "./ondes-periodiques";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -59,6 +60,7 @@ export const LECONS: CatalogueLecon[] = [
   TVI,
   EQUATIONS_DIFFERENTIELLES,
   ONDES_PROGRESSIVES,
+  ONDES_PERIODIQUES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

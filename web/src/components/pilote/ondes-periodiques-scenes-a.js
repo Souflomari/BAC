@@ -72,7 +72,7 @@ scene("corde", {
       b.cote = dbl(gr, "", "k-ink");
       b.pt = E("circle", { r: 14, class: "s-a" }, gr);
       b.ptr = E("circle", { r: 20, class: "k-a nofill", "stroke-width": 3 }, gr);
-      b.arr = dbl(gr, "", "k-a");
+      b.arr = dbl(gr, "", "k-a", "bas");
       b.vt = lab(gr, 0, 0, "", "op-g s-a", "middle", 30);
       return b;
     });
@@ -123,9 +123,9 @@ scene("corde", {
   renderCorde(p) {
     const L = p.Lc, pxm = WPX / L, X = (m) => XS + m * pxm, KY = pxm * EXAG, v = p.v;
     const deux = p.b2 > 0.5, avecFilm = p.fv > 0.5, corde = p.str > 0.5;
-    const YT = [deux ? 200 : 215, 420], YR = YT[0] + 78, YCOTE = YT[0] + 148;
-    const filmY = corde ? 480 : 440;
-    setFx(this.note, corde || avecFilm ? `échelle verticale dilatée ${EXAG} fois · temps ralenti ${RALENTI} fois` : "");
+    const YT = [214, 430], YR = YT[0] + 78, YCOTE = YT[0] + 168;
+    const filmY = corde ? 480 : 400;
+    setFx(this.note, corde ? `échelle verticale dilatée ${EXAG} fois · temps ralenti ${RALENTI} fois` : "");
     setFx(this.lect, p.lect || "");
 
     /* la règle graduée */
@@ -164,7 +164,7 @@ scene("corde", {
       const cs = geste === "sinus" ? cretes(tAff, T, v, L) : [];
       b.dots.forEach((d, k) => { if (cr > 0.5 && cs[k] != null) { d.setAttribute("cx", X(cs[k]).toFixed(1)); d.setAttribute("cy", (yT - H * KY).toFixed(1)); show(d, 1); } else show(d, 0); });
       if (lam > 0.5 && cs.length >= 2) {
-        const yy = i === 0 ? (deux ? yT + 90 : YCOTE) : yT + 90;
+        const yy = i === 0 ? (deux ? yT + 104 : YCOTE) : yT + 104;
         b.cote.set(X(cs[0]), X(cs[1]), yy, `${lamNom > 0.5 ? "λ = " : ""}${fr(cs[1] - cs[0], 1)} m`);
         show(b.cote.g, 1);
       } else show(b.cote.g, 0);
@@ -176,10 +176,10 @@ scene("corde", {
       b.ptr.setAttribute("cx", vis ? X(xp).toFixed(1) : 0); b.ptr.setAttribute("cy", (yT - H * KY).toFixed(1)); show(b.ptr, vis ? 1 : 0);
       /* la flèche « d m en T s » de la crête peinte */
       if (suivi > 0.01 && x0 != null && xp != null && xp > x0 + 1e-6) {
-        const yy = i === 0 && !deux ? yT + 110 : yT + 100, fini = Math.abs(t - tp) >= 0 && suivi > 0.99;
+        const yy = i === 0 && !deux ? YCOTE + 58 : yT + 104, fini = Math.abs(t - tp) >= 0 && suivi > 0.99;
         b.arr.set(X(x0), X(xp), yy, fini ? `${fr(xp - x0, 1)} m en ${fr(t - tp, 2)} s` : "");
         show(b.arr.g, suivi);
-        setT(b.vt, (X(x0) + X(xp)) / 2, yy - 38); setFx(b.vt, p.vt > 0.5 && i === 0 ? "λ = *v*·*T*" : ""); show(b.vt, p.vt > 0.5 && i === 0 ? 1 : 0);
+        setT(b.vt, (X(x0) + X(xp)) / 2, yy - 20); setFx(b.vt, p.vt > 0.5 && i === 0 ? "λ = *v*·*T*" : ""); show(b.vt, p.vt > 0.5 && i === 0 ? 1 : 0);
       } else { show(b.arr.g, 0); show(b.vt, 0); }
     });
     const yS = YT[0] - ysGeste(p.geste, (p.ne > 0 ? Math.floor(p.t * p.ne + 1e-9) / p.ne : p.t), p.T) * KY;
@@ -215,7 +215,7 @@ scene("corde", {
     if (avecFilm) {
       setL(this.fAx, XF0, YF, TF(TMAXF) + 10, YF); setL(this.fAy, XF0, YF + H * KF + 14, XF0, YF - H * KF - 24);
       this.fTk.forEach((k, j) => { const x = TF(j / 10); setL(k.t, x, YF, x, YF + (j % 2 ? 6 : 10)); if (k.l) setT(k.l, x, YF + H * KF + 38); });
-      setT(this.fTu, TF(TMAXF) + 14, YF + H * KF + 38); setT(this.fYu, XF0 + 12, YF - H * KF - 30);
+      setT(this.fTu, TF(TMAXF) + 14, YF + H * KF + 38); setT(this.fYu, XF0 - 14, YF - H * KF - 30); this.fYu.setAttribute("text-anchor", "end");
       setL(this.fY3[0], XF0 - 8, YF - H * KF, XF0, YF - H * KF); setT(this.fY3[1], XF0 - 14, YF - H * KF + 8); setFx(this.fY3[1], fr(H * 100, 0));
       setL(this.fY3[2], XF0 - 8, YF + H * KF, XF0, YF + H * KF); setT(this.fY3[3], XF0 - 14, YF + H * KF + 8); setFx(this.fY3[3], "−" + fr(H * 100, 0));
       const sg = ["train", "bosse", "irreg"].includes(p.geste); for (const k of [2, 3]) show(this.fY3[k], sg ? 0 : 1);

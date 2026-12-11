@@ -60,7 +60,10 @@ export const front = (t, v = V) => Math.max(0, v * t);
 /** les abscisses des crêtes d'une onde sinusoïdale à l'instant t, de S vers le front (m), jusqu'à xmax */
 export function cretes(t, T, v = V, xmax = LONG) {
   const r = [];
-  for (let k = 0; ; k++) {
+  // Le noyau interpole les paramètres d'une scène d'un état à l'autre ; au premier cliché d'un fondu de 1 ms, sa progression peut être
+  // négative et sortir une période ou une célérité nulle ou négative : la boucle ne finirait jamais. Aucune crête alors, et jamais plus de 400.
+  if (!(T > 1e-6) || !(v > 1e-6)) return r;
+  for (let k = 0; k < 400; k++) {
     const x = v * (t - T / 4 - k * T);
     if (x < -1e-9) break;
     if (x <= xmax + 1e-9 && x <= v * t + 1e-9) r.push(x);

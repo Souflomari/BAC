@@ -12,10 +12,13 @@
 .pilote[data-pilote="ondes-periodiques"] .apres .small { margin: 0 0 6px; }
 .pilote[data-pilote="ondes-periodiques"] sup, .pilote[data-pilote="ondes-periodiques"] sub { line-height: 0; }
 
-/* treize parties dans la barre du haut : des noms courts, jamais tronqués */
+/* treize parties dans la barre du haut : des noms courts, jamais tronqués ; le titre est long, la filière se tait avant la largeur 1500 */
 .pilote[data-pilote="ondes-periodiques"] .beats { gap: 6px; }
 @media (max-width: 1500px) and (min-width: 900px) {
-  .pilote[data-pilote="ondes-periodiques"] .pilote-barre { gap: 20px; }
+  .pilote[data-pilote="ondes-periodiques"] .pilote-barre { gap: 14px; }
+  .pilote[data-pilote="ondes-periodiques"] .pilote-titre strong { font-size: 1.0625rem; }
+  .pilote[data-pilote="ondes-periodiques"] .pilote-filieres { display: none; }
+  .pilote[data-pilote="ondes-periodiques"] .beats { gap: 4px; }
 }
 
 /* un mot à trait d'union ou à fiche ne se coupe pas à la ligne */
@@ -25,9 +28,6 @@
 .pilote[data-pilote="ondes-periodiques"] .op-copie { margin: 4px 0 16px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 8px; font-size: 1rem; line-height: 1.4; }
 .pilote[data-pilote="ondes-periodiques"] .op-copie p { margin: 0; }
 .dark .pilote[data-pilote="ondes-periodiques"] .op-copie { background: var(--color-surface-container-high); }
-
-/* l'étiquette de l'étape d'enrichissement, hors de tout programme */
-.pilote[data-pilote="ondes-periodiques"] .op-plus { margin: 0 0 8px; font: 700 .8125rem var(--font-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-secondary); }
 
 /* scène SVG : tailles des étiquettes (lisibles à 390 px) */
 .pilote[data-pilote="ondes-periodiques"] [data-pilote-scene] .op-t { font-size: 26px; font-weight: 700; }
