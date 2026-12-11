@@ -96,8 +96,8 @@ export const PARI = [
   { per: PER.cos2.per, v: PER.cos2.tVal, lo: PER.cos2.lo },                   // période π, entre 0 et 1 : la juste
   { per: PER.cos.per, v: PER.cos.tVal, lo: PER.cos.lo },                      // période 2π, entre −1 et 1
 ];
-PARI.forEach((o) => { o.t = `période ${o.per}, ${o.v}`; });
-check(new Set(PARI.map((o) => o.t)).size === 4 && PARI[2].t === `période ${PER.cos2.per}, ${PER.cos2.tVal}`, "onde-pari : quatre options distinctes");
+PARI.forEach((o) => { o.t = `plus petite période ${o.per}, ${o.v}`; });
+check(new Set(PARI.map((o) => o.t)).size === 4 && PARI[2].t === `plus petite période ${PER.cos2.per}, ${PER.cos2.tVal}`, "onde-pari : quatre options distinctes");
 /** la constante de cos²x : la droite en pointillés de `carre` */
 export const ASY = { v: qnum(L.c2.c0), txt: `*y* = ${linStr({ c0: L.c2.c0, cos: [], sin: [] }, "svg")}` };
 export const NCRAN = 4;
@@ -152,7 +152,7 @@ export const surDroite = (l, y) => C(qdiv(qadd(l.c, qmul(-1, qmul(l.b, y))), l.a
 const dist2 = (m, p) => mod2Q(csub(m, p));
 export const MED = { a: C(-1), b: C(3) };                                     // |z + 1| = |z − 3|
 MED.l = mediatrice(MED.a, MED.b);                                              // x = 1
-MED.ys = [Q(3), Q(-1), Q(1)];                                                   // aucun des trois points n'est sur le cercle de diamètre [AB] (centre 1, rayon 2)
+MED.ys = [Q(-1), Q(1), Q(3)];                                                   // aucun des trois points n'est sur le cercle de diamètre [AB] (centre 1, rayon 2)
 MED.ms = MED.ys.map((y) => surDroite(MED.l, y));
 MED.milieu = cscal(Q(1, 2), cadd(MED.a, MED.b));
 MED.ab = droiteAB(MED.a, MED.b);                                               // y = 0 : (AB)
@@ -204,8 +204,8 @@ check(ceq(cmul(B20.b, cconj(B20.c)), B20.a) && ceq(cmul(B20.a, B20.c), cscal(4, 
 check(B20.kb === 4 && B20.kc === 3 && B20.ka === 1 && B20.k0 === B20.ka && B20.rb === 2 && B20.rc === 2 && B20.ra === 4, "bac 2020 : b = 2e^{iπ/3}, c = 2e^{iπ/4}, a = 4e^{iπ/12}");
 check(ceq(B20.a, fromPolar(16, 1)) && ceq(cdiv(cscal(4, B20.b), B20.c), B20.a), "bac 2020 : a = 4b/c = 4e^{iπ/12}");
 check(presque(cre(B20.a) / 4, Math.cos(PI12)) && presque(cim(B20.a) / 4, Math.sin(PI12)), "bac 2020 : cos et sin de π/12 par identification");
-B20.leurre = { inverse: B20.sin, huit: cscal(Q(1, 2), C(B20.cos)).re };       // (√6 − √2)/4 : cos et sin intervertis ; (√6 + √2)/8 : divisé par 8 au lieu de 4
-check(exStr(B20.leurre.inverse) === "(√6 − √2)/4" && exStr(B20.leurre.huit) === "(√6 + √2)/8", "bac 2020 : les leurres de bac-b s'écrivent comme la bonne réponse, avec une barre de fraction");
+B20.leurre = { inverse: B20.sin, huit: cscal(Q(1, 4), C(B20.sin)).re };       // (√6 − √2)/4 : cos et sin intervertis ; (√6 − √2)/16 : sin pris pour cos, puis divisé par |a|² = 16 au lieu de |a| = 4
+check(exStr(B20.leurre.inverse) === "(√6 − √2)/4" && exStr(B20.leurre.huit) === "(√6 − √2)/16", "bac 2020 : les leurres de bac-b s'écrivent comme la bonne réponse, avec une barre de fraction");
 check([B20.leurre.inverse, B20.leurre.huit].every((r) => cmodNum(C(r)) < 1 && Math.abs(cmodNum(C(r)) - Math.cos(PI12)) > 1e-6), "bac 2020 : les leurres de bac-b sont des valeurs possibles d'un cosinus (< 1), et ne sont pas cos π/12");
 B20.lignes = { moduleB: MOD(B20.b), cosB: rStr(B20.b.re, "html"), sinB: rStr(B20.b.im, "html") };
 /** SM 2023, exercice 3, question 1 : (1 − i)(1 + √3 i)/(2√2) = e^{iπ/12} ; tan(π/12) = 2 − √3 */
@@ -280,7 +280,7 @@ export const PTS = {
   med: [{ z: MED.a, nom: `A(${S(MED.a)})`, g: 1, pos: "u" }, { z: MED.b, nom: `B(${S(MED.b)})`, g: 1, pos: "u" },
     ...MED.ms.map((m, i) => ({ z: m, nom: i === 0 ? "M" : "", g: 2 + i, pos: "r" }))],
   med2: [{ z: MED2.a, nom: `A(${S(MED2.a)})`, g: 2, pos: "r" }, { z: MED2.b, nom: `B(${S(MED2.b)})`, g: 2, pos: "u" }, { z: MED2.milieu, nom: "", g: 3 }],
-  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "d" }],
+  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "dr" }],
   bac1: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }],
   bac2: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }, { z: B20.a, nom: "*a*", g: 2, pos: "u" }],
   b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 2, pos: "u" }],

@@ -70,6 +70,7 @@ scene("onde", {
       fx(g, X((k * Math.PI) / 2), Y(0) + 32, AS(6 * k), "t-tick s-dim", "middle");
     }
     fx(g, PL.x1, Y(0) - 12, "*x*", "t-lab s-dim", "end");
+    this.lgl = [0, 1, 2, 3].map(() => E("line", { y1: 196, y2: 196, class: "k-ink", "stroke-linecap": "round" }, g));   // l'échantillon de trait, devant le nom
     this.leg = [0, 1, 2, 3].map(() => fx(g, 0, 204, "", "t-lab2 s-ink", "start"));
     const cg = E("g", { "clip-path": "url(#c3-clip-onde)" }, g);
     this.asyL = E("line", { x1: PL.x0, x2: PL.x1, y1: Y(ASY.v), y2: Y(ASY.v), class: "k-ink", "stroke-width": 2.4, "stroke-dasharray": "9 8" }, cg);
@@ -96,8 +97,11 @@ scene("onde", {
     sl.forEach(([k, f, dim], i) => {
       const fn = FN[k], on = fn && f > 0.5, t = this.leg[i];
       setFx(t, on ? fn.nom : ""); t.setAttribute("class", `t-lab2 ${i === 3 ? "s-a" : dim || (fn && fn.dim) ? "s-dim" : "s-ink"}`);
-      t.setAttribute("x", fix(x)); show(t, on ? 1 : 0);
-      if (on) x += sans(fn.nom).length * 14.5 + 64;
+      const ln = this.lgl[i], cv = this.cv[i];
+      ln.setAttribute("class", cv.getAttribute("class").replace(" nofill", "")); ln.setAttribute("stroke-width", cv.getAttribute("stroke-width")); ln.setAttribute("stroke-dasharray", cv.getAttribute("stroke-dasharray") || "");
+      ln.setAttribute("x1", fix(x)); ln.setAttribute("x2", fix(x + 40)); show(ln, on ? 1 : 0);
+      t.setAttribute("x", fix(x + 52)); show(t, on ? 1 : 0);
+      if (on) x += 52 + sans(fn.nom).length * 14.5 + 50;
     });
     // les lectures
     const lk = p.n > 0 ? kA : p.lk, L = PER[lk];

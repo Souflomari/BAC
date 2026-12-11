@@ -44,7 +44,7 @@ const COPIES=[
   {tag:'Copie 1 sur 4',big:`|${sv(Q1.exp)}| = ${Q1.r}`,r1:`${sv(Q1.exp)} = ${Q1.k}(*z* − (${S(Q1.c.centre)}))`,r2:`|*z* − (${S(Q1.c.centre)})| = ${Q1.c.r1}`},
   {tag:'Copie 2 sur 4',big:`|*z* − 1| = |*z* + *i*|`,r1:`|*z* + *i*| = |*z* − (−*i*)| = *BM*`,r2:`la copie est juste`},
   {tag:'Copie 3 sur 4',big:`sin^{2}*x* = ½cos 2*x* − ½`,r1:`en *x* = π/2, la copie donne ${fr(Q3.val,0)}`,r2:`sin^{2}(π/2) = ${fr(Q3.vrai,0)}`},
-  {tag:'Copie 4 sur 4',big:`cos(${AS(1)}) = ${exStr(Q4.re)}`,r1:`la partie réelle de *w* vaut 2cos(${AS(1)})`,r2:`cos(${AS(1)}) = ${exStr(Q4.cos)}`}];
+  {tag:'Copie 4 sur 4',big:`cos(${AS(1)}) = ${exStr(Q4.re)}`,r1:`la partie réelle de *u* vaut 2cos(${AS(1)})`,r2:`cos(${AS(1)}) = ${exStr(Q4.cos)}`}];
 scenesA(ctx,O);
 scenesB(ctx,O);
 scenesC(ctx,O,COPIES);
@@ -83,7 +83,7 @@ const STEPS=[
 
 /* ===== 1. l'énigme ===== */
 {cle:'onde-pari',beat:1,scene:'onde',d:1,set:OD({f:'cos',dim:'A',cb:1,f2:'cos2',cb2:0,lk:'cos2',ti:'Une onde',sub:'la courbe de cos *x*'}),sujet:'la période et les bornes de cos²x',
-  text:[`Voici la courbe de cos ${X} : une onde de période ${PER.cos.per}, entre ${fr(PER.cos.lo,0)} et ${fr(PER.cos.hi,0)}.`,'Élève chaque valeur au carré.',{t:`À quoi ressemble la courbe de ${C2} ?`,fort:true}],
+  text:[`Voici la courbe de cos ${X} : une onde de période ${PER.cos.per}, entre ${fr(PER.cos.lo,0)} et ${fr(PER.cos.hi,0)}.`,'Élève chaque valeur au carré.',{t:`À quoi ressemble la courbe de ${C2} : sa plus petite période, ses bornes ?`,fort:true}],
   pari:{...BET([
     [PARI[0].t,`Les bornes, oui. Mais cos(${X} + π) = −cos ${X}, et le carré efface le signe : la courbe se répète dès π. Regarde.`],
     [PARI[1].t,`La période, oui : c’est celle de cos(2${X}). Mais ${C2} n’est jamais négatif ; ${C2} et cos(2${X}) sont deux fonctions différentes. Regarde.`],
@@ -147,7 +147,7 @@ const STEPS=[
     [`2${I} sin 3${X}`,true,`Oui : un nombre et son miroir, pour l’angle 3${X}, ont pour différence 2${I} sin 3${X}.`],
     [`2${I} sin³${X}`,false,`Tu as lu l’angle triple comme un cube : sin 3${X} et sin³${X} sont deux fonctions différentes.`,`${EI('3'+X)} = ${EI('(3<i>x</i>)')} : l’angle est 3${X}. La différence d’un nombre et de son miroir, pour l’angle 3${X}, donne ?`],
     [`2 sin 3${X}`,false,`Tu as perdu le ${I} : la différence d’un nombre et de son miroir est imaginaire pure.`,`La différence d’un nombre et de son miroir est-elle un nombre réel ?`]]),
-    apres:{html:`Un nombre et son miroir, pour l’angle 3${X} : la différence est 2${I} sin 3${X}.`}}},
+    apres:{html:`Pour tout angle <i>kx</i>, la même règle : ${EI('<i>k</i>'+X)} − ${EI('−<i>k</i>'+X)} = 2${I} sin <i>k</i>${X}.`}}},
 {cle:'retour-cube',beat:4,scene:'onde',d:1,set:OD({f:'cos3',cb:1,f2:'c3a',f3:'c3b',cb2:0,fs:'lin3',sup:0,ti:'Retour à l’énigme',sub:'la courbe de cos^{3}*x*'}),sujet:'linéariser cos³x',
   text:[`Deux questions restaient : ${C2} est une onde, tu l’as vu. Et ${C3} ?`],
   deriv:[{tex:String.raw`\cos^3x=\dfrac{(e^{ix}+e^{-ix})^3}{8}`,alt:`${C3} = (${EI(X)} + ${EI('−'+X)})³/8`,r:'Les formules d’Euler, et 2³ = 8.'},
@@ -204,10 +204,10 @@ const STEPS=[
 {cle:'bac-b',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac2',pv:2,circ:'bac2',segs:'bac2',sub:'Une ligne de la leçon'}),sujet:'cos(π/12) par identification',
   text:[`Le sujet s’arrête à 2)c). Ligne de la leçon : <i>a</i> s’écrit aussi ${A20}.`,{t:`Donc cos ${AH(B20.ka)} = ?`,fort:true}],
   pari:{...VF([
-    [M(exStr(B20.leurre.huit,'tex'),exStr(B20.leurre.huit)),false,`Tu as divisé par 8 : le module de <i>a</i> est 4, la partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`|<i>a</i>| = 4 : dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), par quoi divise-t-on la partie réelle ?`],
+    [M(exStr(B20.leurre.huit,'tex'),exStr(B20.leurre.huit)),false,`Tu as pris la partie imaginaire de <i>a</i>, puis divisé par 16, le carré du module : le module de <i>a</i> est 4, et la partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`|<i>a</i>| = 4 : dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), quelle est la partie réelle, et par quoi la divise-t-on ?`],
     [M(exStr(B20.cos,'tex'),exStr(B20.cos)),true,`Oui : ${A20} = 4cos ${AH(B20.ka)} + 4${I} sin ${AH(B20.ka)}, donc 4cos ${AH(B20.ka)} = ${exStr(B20.a.re)}.`],
     [M(exStr(B20.leurre.inverse,'tex'),exStr(B20.leurre.inverse)),false,`Tu as pris la partie imaginaire de <i>a</i> : ${exStr(B20.leurre.inverse)} est sin ${AH(B20.ka)}. La partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`Dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), lequel est la partie réelle ?`]]),
-    apres:{html:`Deux écritures d’un même nombre : on égale les parties réelles, puis les parties imaginaires. sin ${AH(B20.ka)} = ${exStr(B20.sin)}.`}}},
+    apres:{html:`Deux écritures d’un même nombre : on égale les parties réelles, puis les parties imaginaires. sin ${AH(B20.ka)} = ${NW(exStr(B20.sin))}.`}}},
 {cle:'bac-copie',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac2',pv:2,circ:'bac2',segs:'bac2',sub:'La rédaction'}),sujet:'rédiger 2)b) et 2)c)',
   text:['La rédaction attendue pour 2)b) et 2)c).','Barème du sujet : 2)b) 0,5 ; 2)c) 0,5.'],
   html:()=>`<div class="lg-copie">${[
@@ -257,11 +257,11 @@ const STEPS=[
     [`${EI('2'+X)} + ${EI('−2'+X)} vaut cos 2${X} : ${S2} = ${linStr(Q3.faux.cos)}`,false,`${EI('2'+X)} + ${EI('−2'+X)} vaut 2cos 2${X} : la copie l’a bien regroupé. Son erreur est ailleurs.`,`${EI('<i>kx</i>')} + ${EI('−<i>kx</i>')} = ?`]]),
     apres:{html:`En ${X} = π/2, la copie donne ${fr(Q3.val,0)} ; sin²(π/2) = ${fr(Q3.vrai,0)}.`}}},
 {cle:'q4',beat:7,scene:'quiz',set:{qi:3,rv:0},sujet:'le module oublié à l’identification',
-  text:[`Une copie : « <i>w</i> = 2${EK(1)} = ${exStr(Q4.re)} + ${I}(${exStr(Q4.im)}), donc cos ${AH(1)} = ${exStr(Q4.re)}. »`,{t:'Son erreur ?',fort:true}],
+  text:[`Une copie : « <i>u</i> = 2${EK(1)} = ${exStr(Q4.re)} + ${I}(${exStr(Q4.im)}), donc cos ${AH(1)} = ${exStr(Q4.re)}. »`,{t:'Son erreur ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`cos et sin sont intervertis : cos ${AH(1)} = ${exStr(Q4.im)}`,false,`La copie a bien lu la partie réelle. Dans <i>r</i>${EI('θ')}, la partie réelle est <i>r</i>cos θ : elle vaut 2cos ${AH(1)}.`,`Dans <i>r</i>(cos θ + ${I} sin θ), la partie réelle est <i>r</i>cos θ ou <i>r</i>sin θ ?`],
-    [`il faut diviser par le module 2 : cos ${AH(1)} = ${exStr(Q4.cos)}`,true,`Oui : la partie réelle de <i>w</i> est <i>r</i> cos ${AH(1)} avec <i>r</i> = 2 : il faut la diviser par 2.`],
-    [`il faut diviser par 4 : cos ${AH(1)} = ${exStr(Q4.faux.huit)}`,false,`Le module est 2 : diviser par 4 compte le module deux fois. ${exStr(Q4.re)} est la partie réelle de <i>w</i>, qui vaut 2cos ${AH(1)}.`,`${exStr(Q4.re)} est la partie réelle de <i>w</i>, qui vaut 2cos ${AH(1)}. Divise par 2 seulement.`]]),
+    [`il faut diviser par le module 2 : cos ${AH(1)} = ${exStr(Q4.cos)}`,true,`Oui : la partie réelle de <i>u</i> est <i>r</i> cos ${AH(1)} avec <i>r</i> = 2 : il faut la diviser par 2.`],
+    [`il faut diviser par 4 : cos ${AH(1)} = ${exStr(Q4.faux.huit)}`,false,`Le module est 2 : diviser par 4 compte le module deux fois. ${exStr(Q4.re)} est la partie réelle de <i>u</i>, qui vaut 2cos ${AH(1)}.`,`${exStr(Q4.re)} est la partie réelle de <i>u</i>, qui vaut 2cos ${AH(1)}. Divise par 2 seulement.`]]),
     apres:{html:`2cos ${AH(1)} = ${exStr(Q4.re)}, donc cos ${AH(1)} = ${exStr(Q4.cos)}.`}}},
 {cle:'fin',beat:7,scene:'end',set:{n:0},seq:[{p:{n:5},d:3000,w:300}],
   text:['Fin de la leçon « Euler, linéarisation, ensembles de points ».'],html:()=>profileHTML()}
@@ -287,7 +287,7 @@ function enonce23a(){
     `<b>1)</b> <b>a)</b> (0,5) Écrire sous forme exponentielle les nombres complexes : ${n1} et ${n2}`].map(enBloc).join('')}</div>`;
 }
 function enonce23b(){
-  const e=MB(String.raw`\dfrac{(1-i)(1+\sqrt{3}\,i)}{2\sqrt{2}}=e^{i\frac{\pi}{12}}`,`(1 − <i>i</i>)(1 + √3 <i>i</i>)/(2√2) = <i>e</i><sup><i>i</i>π/12</sup>`), t=MB(String.raw`\tan\!\left(\dfrac{\pi}{12}\right)=2-\sqrt{3}`,`tan(π/12) = 2 − √3`);
+  const e=MB(String.raw`\textstyle\frac{(1-i)(1+\sqrt{3}\,i)}{2\sqrt{2}}=e^{i\frac{\pi}{12}}`,`(1 − <i>i</i>)(1 + √3 <i>i</i>)/(2√2) = <i>e</i><sup><i>i</i>π/12</sup>`), t=MB(String.raw`\textstyle\tan\!\left(\frac{\pi}{12}\right)=2-\sqrt{3}`,`tan(π/12) = 2 − √3`);
   return `<div class="lg-copie lg-enonce">${[
     `<b>b)</b> (0,25) Montrer que :`,e,
     `<b>c)</b> (0,25) En déduire que :`,t].map(enBloc).join('')}</div>`;
@@ -317,9 +317,10 @@ function profileHTML(){
   const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
   const ligne=`Questions de contrôle réussies du premier coup : ${vok} sur ${Vs.length}. Tes trois questions du cœur de la leçon : ${res.filter(x=>x===true).length} réussie(s) du premier coup sur ${Q3s.length}.`;
   const mark=r=>r===true?'✓':r===false?'✗':'·', cls=r=>r===true?'ok':r===false?'ko':'';
-  const rows=Vs.map(s=>{const r=ctx.juste(s.k);return `<li class="${cls(r)}">${mark(r)} ${s.sujet}</li>`;}).join('')
-    +Q3s.map(([,t],i)=>`<li class="${cls(res[i])}">${mark(res[i])} ${t}</li>`).join('')
-    +`<li>· ${EI(X)}, son conjugué, la somme et la différence : exercice 1</li><li>· linéariser cos²x, sin²x, cos³x, sin³x : exercice 2</li><li>· |z − a| = |z − b| : la médiatrice : exercice 3</li><li>· |kz − w| = r : le cercle, le facteur dans un module : exercice 4</li><li>· cos, sin ou tan d’un angle ±π/12, ±5π/12 ou ±7π/12 : exercice 5</li>`;
+  const tete=t=>`<li class="tete">${t}</li>`;
+  const rows=tete(`Les ${Vs.length} questions de contrôle`)+Vs.map(s=>{const r=ctx.juste(s.k);return `<li class="${cls(r)}">${mark(r)} ${s.sujet}</li>`;}).join('')
+    +tete(`Les ${Q3s.length} questions du cœur`)+Q3s.map(([,t],i)=>`<li class="${cls(res[i])}">${mark(res[i])} ${t}</li>`).join('')
+    +tete('À faire : les exercices')+`<li>· ${EI(X)}, son conjugué, la somme et la différence : exercice 1</li><li>· linéariser cos²x, sin²x, cos³x, sin³x : exercice 2</li><li>· |z − a| = |z − b| : la médiatrice : exercice 3</li><li>· |kz − w| = r : le cercle, le facteur dans un module : exercice 4</li><li>· cos, sin ou tan d’un angle ±π/12, ±5π/12 ou ±7π/12 : exercice 5</li>`;
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/complexes-3/exercices">Faire les exercices →</a>`
     +`<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul></details>`);
 }

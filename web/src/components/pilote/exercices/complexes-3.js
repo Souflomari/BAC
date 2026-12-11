@@ -259,9 +259,15 @@ export const EXERCICES = [
           ? qcm(h, "Quel est le rayon de ce cercle ?", D(String(rho)), [
             faute(D(String(rho * rho)), `Tu as pris le carré : le rayon est $${rho}$, le second membre de l'égalité, pas son carré.`, "rayon pris pour son carré"),
             faute(D(modW), `Tu as calculé le module de $${T(w)}$ : le rayon est le second membre de l'égalité, ici $${rho}$.`, "rayon confondu avec |w|")])
-          : qcm(h, "Quel est le rayon de ce cercle ?", D(String(rho)), [
-            faute(D(String(r)), `Tu as sorti le facteur ${Math.abs(k)} sans diviser le rayon : $|${k}|\\,|z - c| = ${r}$ donne $|z - c| = ${rho}$.`, "rayon non divisé par le facteur"),
-            faute(D(deuxFoisTex), `Tu as divisé deux fois par ${Math.abs(k)} : $|${k}|\\,|z - c| = ${r}$ donne $|z - c| = ${r}/${Math.abs(k)} = ${rho}$.`, "facteur divisé deux fois")]);
+          : (() => {
+            const ak = Math.abs(k), zc0 = `z${moins(c0)}`;
+            const sansDiviser = faute(D(String(r)), `Tu as sorti le facteur ${ak} sans diviser le rayon : $|${k}|\\,|${zc0}| = ${r}$ donne $|${zc0}| = ${rho}$.`, "rayon non divisé par le facteur");
+            const deuxF = faute(D(deuxFoisTex), `Tu as divisé deux fois par ${ak} : $|${k}|\\,|${zc0}| = ${r}$ donne déjà $|${zc0}| = ${rho}$, et ${rho} ne se divise plus.`, "facteur divisé deux fois");
+            const multiplie = faute(D(String(r * ak)), `Tu as multiplié par ${ak} au lieu de diviser : $|${k}|\\,|${zc0}| = ${r}$ donne $|${zc0}| = ${rho}$.`, "rayon multiplié par le facteur");
+            // le bon rayon est tantôt le plus petit, tantôt celui du milieu : sa place ne le désigne pas
+            const paires = [[sansDiviser, multiplie], [deuxF, sansDiviser], [deuxF, multiplie]];
+            return qcm(h, "Quel est le rayon de ce cercle ?", D(String(rho)), paires[h.int(0, 2)]);
+          })();
         const q3 = qcm(h, `Le cercle de centre $\\Omega'$ d'affixe $${T(om)}$ et de rayon $${r0}$ s'écrit…`, D(`|z${moins(om)}| = ${r0}`), [
           faute(D(`|z${moins(cneg(om))}| = ${r0}`), "Tu as lu le signe à l'envers : $|z - \\omega|$ est la distance de $M$ au point d'affixe $\\omega$.", "centre de signe faux"),
           faute(D(`|z - ${r0}| = ${modStr(mod2Q(om), "tex")}`), "Tu as échangé le centre et le rayon : dans $|z - \\omega| = r$, $\\omega$ est le centre et $r$ le rayon.", "centre et rayon échangés")]);
@@ -275,7 +281,7 @@ export const EXERCICES = [
               { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega'| = ${r0}$, où $\\omega'$ est l'affixe de $\\Omega'$.` }]
             : [
               { tex: `${kztex} = ${k}\\left(z${moins(c0)}\\right)`, r: `On met $${k}$ en facteur : $${kztex}$ est $${k}$ fois $z$ moins l'affixe du centre.` },
-              { tex: `|${k}|\\,|z${moins(c0)}| = ${r} \\iff |z${moins(c0)}| = ${rho}`, r: `Le module d'un produit est le produit des modules : on divise le rayon par $|k| = ${Math.abs(k)}$.` },
+              { tex: `|${k}|\\,|z${moins(c0)}| = ${r} \\iff |z${moins(c0)}| = ${rho}`, r: `Le module d'un produit est le produit des modules : on divise le rayon par ${Math.abs(k)}.` },
               { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega'| = ${r0}$, où $\\omega'$ est l'affixe de $\\Omega'$.` }],
         };
       }, valide);

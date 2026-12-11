@@ -32,7 +32,7 @@ export const COMPLEXES_3: CatalogueLecon = {
     "sav-test,sav-rappel,onde-pari,onde-curseur,euler-somme,euler-diff,euler-nom,carre,sin-carre,lin-nom,rappel,retour-cube,mediatrice,mediatrice-calc,cercle-module,bac,bac-a,bac-b,bac-copie,bac-2,bac-2-b,q1,q2,q3,q4,fin",
   questions: {
     "sav-test": { capacites: [], juste: 0, options: [{ t: "e−iπ/3", e: "aucune" }, { t: "−eiπ/3", e: "cx2.conj-oppose-arg" }, { t: "ei2π/3", e: "cx2.conj-oppose-arg" }] },
-    "onde-pari": { capacites: [], juste: null, options: [{ t: "période 2π, valeurs entre 0 et 1", e: "aucune" }, { t: "période π, valeurs entre −1 et 1", e: "aucune" }, { t: "période π, valeurs entre 0 et 1", e: "aucune" }, { t: "période 2π, valeurs entre −1 et", e: "aucune" }] },
+    "onde-pari": { capacites: [], juste: null, options: [{ t: "plus petite période 2π, valeurs", e: "aucune" }, { t: "plus petite période π, valeurs e", e: "aucune" }, { t: "plus petite période π, valeurs e", e: "aucune" }, { t: "plus petite période 2π, valeurs", e: "aucune" }] },
     "euler-somme": { capacites: EUL, juste: 1, options: [{ t: "1", e: "cx3.somme-produit-exp" }, { t: "√2", e: "aucune" }, { t: "i√2", e: "cx3.somme-diff-confondues" }] },
     "euler-diff": { capacites: EUL, juste: 1, options: [{ t: "2 sin x", e: "cx3.i-perdu" }, { t: "2i sin x", e: "aucune" }, { t: "−2i sin x", e: "cx3.difference-ordre" }] },
     carre: { capacites: LIN, juste: 0, options: [{ t: "= (2 + 2cos 2x)/4", e: "aucune" }, { t: "= (2 + cos 2x)/4", e: "cx3.deux-euler-oublie" }, { t: "= (2cos 2x)/4", e: "cx3.produit-exp-nul" }] },
@@ -43,7 +43,7 @@ export const COMPLEXES_3: CatalogueLecon = {
     "mediatrice-calc": { capacites: GEO, juste: 1, options: [{ t: "la droite d’équation y = x", e: "cx3.module-signe-lu" }, { t: "la droite d’équation y = −x", e: "aucune" }, { t: "la droite d’équation y = x + 2", e: "cx3.lieux-confondus" }] },
     "cercle-module": { capacites: GEO, juste: 1, options: [{ t: "le cercle de centre le point d’a", e: "cx3.facteur-rayon" }, { t: "le cercle de centre le point d’a", e: "aucune" }, { t: "le cercle de centre le point d’a", e: "cx3.facteur-rayon" }] },
     bac: { capacites: ARG, juste: 0, options: [{ t: "écrire a = 4b/c, puis prendre le", e: "aucune" }, { t: "chercher le module et un argumen", e: "cx3.attaque-de-front" }, { t: "développer 4(cos π/12 + i sin π/", e: "cx2.montrer-par-le-resultat" }] },
-    "bac-b": { capacites: ARG, juste: 1, options: [{ t: "(√6 + √2)/8", e: "cx3.identification-module" }, { t: "(√6 + √2)/4", e: "aucune" }, { t: "(√6 − √2)/4", e: "cx2.cos-sin-inverses" }] },
+    "bac-b": { capacites: ARG, juste: 1, options: [{ t: "(√6 − √2)/16", e: "cx3.identification-module" }, { t: "(√6 + √2)/4", e: "aucune" }, { t: "(√6 − √2)/4", e: "cx2.cos-sin-inverses" }] },
     "bac-2": { capacites: ARG, juste: 0, options: [{ t: "√2e−iπ/4", e: "aucune" }, { t: "√2eiπ/4", e: "cx2.arg-operation-fausse" }, { t: "2eiπ/4", e: "cx3.module-somme-parties" }] },
     "bac-2-b": { capacites: ARG, juste: 1, options: [{ t: "(√3 + 1)/(√3 − 1)", e: "cx2.cos-sin-inverses" }, { t: "(√3 − 1)/(√3 + 1)", e: "aucune" }, { t: "(√3 + 1)/(2√2)", e: "cx3.identification-module" }] },
     q1: { capacites: GEO, juste: 1, options: [{ t: "le centre est le point d’affixe", e: "cx3.module-signe-lu" }, { t: "le rayon est 4 : 2|z − (−2 + i)|", e: "aucune" }, { t: "le rayon est 16 : on multiplie 8", e: "cx3.facteur-rayon" }] },
@@ -101,6 +101,7 @@ export const COMPLEXES_3: CatalogueLecon = {
         "facteur non divisé dans le centre": "cx3.facteur-rayon",
         "facteur divisé deux fois": "cx3.facteur-rayon",
         "rayon non divisé par le facteur": "cx3.facteur-rayon",
+        "rayon multiplié par le facteur": "cx3.facteur-rayon",
       },
     },
     "valeur-exacte": {
