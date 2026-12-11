@@ -55,7 +55,7 @@ export const PRIMITIVES: CatalogueLecon = {
     linearite: { capacites: PRO, juste: 0, options: [{ t: "1", e: "aucune" }, { t: "−1", e: "prim.linearite-coefficient" }, { t: "−2", e: "prim.linearite-coefficient" }] },
     produit: { capacites: PRO, juste: 0, options: [{ t: "1/3", e: "aucune" }, { t: "1/4", e: "prim.linearite-produit" }, { t: "1", e: "inattention" }] },
     chasles: { capacites: PRO, juste: 0, options: [{ t: "7", e: "aucune" }, { t: "17", e: "prim.chasles-addition" }, { t: "−7", e: "prim.chasles-addition" }] },
-    positivite: { capacites: PRO, juste: 0, options: [{ t: "négatif ou nul : ∫₃¹ f = −∫₁³ f", e: "aucune" }, { t: "positif ou nul : f est positive", e: "prim.ordre-bornes-oublie" }, { t: "nul : les bornes sont dans le dé", e: "prim.chasles-addition" }] },
+    positivite: { capacites: PRO, juste: 0, options: [{ t: "négatif ou nul : F(1) − F(3) = −", e: "aucune" }, { t: "positif ou nul : f ≥ 0 sur [1 ;", e: "prim.ordre-bornes-oublie" }, { t: "nul : 3 et 1 sont dans le désord", e: "prim.chasles-addition" }] },
     ordre: { capacites: PRO, juste: 0, options: [{ t: "∫₀¹ x³ dx ≤ 1/3, car x³ ≤ x² sur", e: "aucune" }, { t: "∫₀¹ x³ dx ≥ 1/3, car x³ ≥ x² sur", e: "prim.ordre-puissances-envers" }, { t: "∫₀¹ x³ dx = 1/6, car x³ = x² × x", e: "prim.linearite-produit" }] },
     "aire-ua": { capacites: AIRE, juste: 0, options: [{ t: "30 cm²", e: "aucune" }, { t: "10 cm²", e: "prim.unite-aire" }, { t: "25 cm²", e: "prim.unite-aire" }] },
     "aire-signe": { capacites: AIRE, juste: 0, options: [{ t: "2 u.a.", e: "aucune" }, { t: "2/3 u.a.", e: "prim.integrale-aire-signee" }, { t: "4/3 u.a.", e: "prim.aire-morceaux" }] },

@@ -26,7 +26,7 @@ export function PrimitivesPilote() {
             sur son aire, tu ajoutes des étages, et deux questions restent ouvertes jusqu’au retour de l’énigme.
           </li>
           <li>
-            <b>Intégrer, c’est défaire une dérivée.</b> L’aire sous une courbe grandit à la vitesse de sa hauteur : une
+            <b>Intégrer, c’est défaire une dérivée.</b> L’aire sous une courbe grandit à la vitesse de sa hauteur&#8239;: une
             primitive est l’outil qui la calcule. Deux primitives d’une même fonction diffèrent d’une constante.
           </li>
           <li>

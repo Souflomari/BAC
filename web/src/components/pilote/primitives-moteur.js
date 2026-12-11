@@ -259,9 +259,9 @@ const STEPS=[
 {cle:'positivite',beat:6,scene:'aire',set:Z('rien',{k:'pos',t:'Le signe',s:'*f* continue et positive sur [1 ; 3]',x1:1}),d:1,sujet:'la positivité de l’intégrale et les bornes dans le bon sens',
   text:[`Si ${I('a')} ≤ ${I('b')} et ${f_} ≥ 0 sur [${I('a')} ; ${I('b')}], alors ∫ₐᵇ ${f_} ≥ 0 : ${F_} croît, puisque ${F_}′ = ${f_} ≥ 0.`,{t:`Le signe de ${m(R`\int_3^1 f(x)\,dx`,'∫₃¹ f(x) dx')} ?`,fort:true}],
   pari:{...VF([
-    [m(R`\text{négatif ou nul : }\int_3^1 f=-\int_1^3 f`,'négatif ou nul : ∫₃¹ f = −∫₁³ f'),true,`Oui : ${F_}(1) − ${F_}(3) = −(${F_}(3) − ${F_}(1)), l’opposé de ∫₁³ ${f_}.`],
-    [m(R`\text{positif ou nul : }f\text{ est positive}`,'positif ou nul : f est positive'),false,`Tu as appliqué la positivité sans regarder l’ordre des bornes : elle demande ${I('a')} ≤ ${I('b')}, et ici 3 > 1.`,`La propriété demande a ≤ b. Est-ce le cas ici ?`],
-    [m(R`\text{nul : les bornes sont dans le désordre}`,'nul : les bornes sont dans le désordre'),false,`Les bornes inversées ne rendent pas l’intégrale nulle : elles en changent le signe.`,`∫₃¹ et ∫₁³ : quel lien ?`]]),
+    [m(R`\text{négatif ou nul : }F(1)-F(3)=-\left(F(3)-F(1)\right)`,'négatif ou nul : F(1) − F(3) = −(F(3) − F(1))'),true,`Oui : ${F_}(1) − ${F_}(3) = −(${F_}(3) − ${F_}(1)), l’opposé de ∫₁³ ${f_}.`],
+    [m(R`\text{positif ou nul : }f\geq0\text{ sur }[1\,;3]`,'positif ou nul : f ≥ 0 sur [1 ; 3]'),false,`Tu as appliqué la positivité sans regarder l’ordre des bornes : elle demande ${I('a')} ≤ ${I('b')}, et ici 3 > 1.`,`La propriété demande a ≤ b. Est-ce le cas ici ?`],
+    [m(R`\text{nul : 3 et 1 sont dans le désordre}`,'nul : 3 et 1 sont dans le désordre'),false,`Les bornes inversées ne rendent pas l’intégrale nulle : elles en changent le signe.`,`∫₃¹ et ∫₁³ : quel lien ?`]]),
     apres:{tex:[[R`\int_3^1 f=F(1)-F(3)=-\int_1^3 f\le0`,'∫₃¹ f = F(1) − F(3) = −∫₁³ f ≤ 0']],html:'Par définition, les bornes inversées changent le signe : ∫ᵦᵃ f = −∫ₐᵇ f.'}}},
 {cle:'ordre',beat:6,scene:'aire',set:Z('ordre',{c1:1,c2:1}),d:1,sujet:'comparer deux intégrales par l’ordre des fonctions',
   text:[`Si ${I('a')} ≤ ${I('b')} et ${f_} ≤ ${g_} sur [${I('a')} ; ${I('b')}], alors ∫ₐᵇ ${f_} ≤ ∫ₐᵇ ${g_} (la positivité appliquée à ${g_} − ${f_}).`,`Et ${m(R`\int_0^1 x^{2}\,dx=\dfrac13`,`∫₀¹ x² dx = ${FR(T.ORD.v2)}`)}.`,{t:`Que dire de ${m(R`\int_0^1 x^{3}\,dx`,'∫₀¹ x³ dx')} ?`,fort:true}],
@@ -433,7 +433,7 @@ STEPS.forEach(st=>{st.text=insecT(st.text);const P=st.pari||st.verifie;
 const mots={
   primitive:{t:'primitive',d:'Une primitive de <i>f</i> sur un intervalle <i>I</i> est une fonction <i>F</i>, dérivable sur <i>I</i>, dont la dérivée est <i>f</i> : <i>F</i>′ = <i>f</i>. Une fonction continue sur un intervalle en a une infinité, qui diffèrent d’une constante.'},
   integrale:{t:'intégrale',d:'Pour une fonction <i>f</i> continue sur un intervalle <i>I</i>, <i>a</i> et <i>b</i> dans <i>I</i>, et <i>F</i> une primitive de <i>f</i> sur <i>I</i>, l’intégrale de <i>f</i> de <i>a</i> à <i>b</i> est <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>). Elle ne dépend pas de la primitive choisie.'},
-  'unite-aire':{t:'unité d’aire',d:'L’unité d’aire (u.a.) est l’aire du rectangle construit sur les unités des deux axes. Si ‖<i>i</i>‖ = 2 cm et ‖<i>j</i>‖ = 3 cm, 1 u.a. = 2 × 3 = 6 cm².'},
+  'unite-aire':{t:'unité d’aire',d:'L’unité d’aire (u.a.) est l’aire du rectangle construit sur les unités des deux axes. Si ‖<i>i</i>‖ = <i>p</i> cm et ‖<i>j</i>‖ = <i>q</i> cm, 1 u.a. = <i>p</i> × <i>q</i> cm².'},
   'valeur-moyenne':{t:'valeur moyenne (pour aller plus loin)',d:'La valeur moyenne de <i>f</i> sur [<i>a</i> ; <i>b</i>] (<i>a</i> &lt; <i>b</i>) est le nombre μ = (1/(<i>b</i> − <i>a</i>) ∫ₐᵇ <i>f</i>(<i>x</i>) d<i>x</i> : la hauteur du rectangle de base [<i>a</i> ; <i>b</i>] qui a la même aire que la région sous la courbe.'}
 };
 Object.values(mots).forEach(mm=>{mm.d=insec(mm.d);});
