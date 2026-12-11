@@ -13,6 +13,7 @@ import { DEFAULT_SUBJECT_ORDER } from "@/lib/curriculum";
 import { SITE_URL } from "@/lib/site";
 
 const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives"];
+const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [

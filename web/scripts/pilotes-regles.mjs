@@ -29,6 +29,7 @@ const porte = args.includes("--porte");
 const PORT = Number(val("--port") ?? 3800 + (process.pid % 150));
 const BASE = val("--base") ?? `http://127.0.0.1:${PORT}`;
 const PILOTES = val("--pilote") ? [val("--pilote")] : ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives"];
+const PILOTES = val("--pilote") ? [val("--pilote")] : ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton"];
 
 /** Les seuils. Chacun est tenu par les trois pilotes au jour où il est armé. */
 export const SEUILS = {

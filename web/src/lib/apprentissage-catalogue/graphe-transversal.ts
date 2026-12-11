@@ -50,6 +50,7 @@ export const MATIERES: Record<string, Matiere> = {
   tvi: "maths",
   "ondes-progressives": "physique",
   "complexes-2": "maths",
+  "complexes-3": "maths",
   "evolution-spontanee": "physique",
   "expression-genetique": "svt",
   meiose: "svt",
@@ -76,11 +77,16 @@ const TVI_AU = ["maths-sexp 1.2.2", "maths-sexp 1.2.3", "maths-sexp 1.2.4", "mat
 const TVI_DI = ["maths-sm 1.2.5"];
 const SRC_CX = "docs/refonte/specs/nombres-complexes-1.md §5";
 const SRC_CX2 = "docs/refonte/specs/nombres-complexes-2.md §6";
+const SRC_CX3 = "docs/refonte/specs/complexes-3.md";
 const CX2_ALG = ["maths-sexp 2.4.1", "maths-sm 2.2.1"];
 const CX2_ARG = ["maths-sexp 2.4.2", "maths-sexp 2.4.1", "maths-sm 2.2.1"];
 const CX2_GEO = ["maths-sexp 2.4.4", "maths-sm 2.2.2", "maths-sm 2.2.3"];
 const CX2_TRF = ["maths-sexp 2.4.5", "maths-sexp 2.4.6", "maths-sm 2.2.8", "maths-sm 2.2.9"];
 const CX2_PB = ["maths-sexp 2.4.7", "maths-sm 2.2.10"];
+const CX3_EUL = ["maths-sexp 2.4.1", "maths-sexp 2.4.3", "maths-sm 2.2.1", "maths-sm 2.2.4"];
+const CX3_LIN = ["maths-sexp 2.4.3", "maths-sm 2.2.4"];
+const CX3_GEO = ["maths-sexp 2.4.4", "maths-sexp 2.4.7", "maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"];
+const CX3_ARG = ["maths-sexp 2.4.1", "maths-sexp 2.4.2", "maths-sm 2.2.1", "maths-sm 2.2.4"];
 const SRC_AB = "docs/refonte/specs/acides-bases.md §5";
 const AB_C4 = (r: number) => [`pc-pc 2.2.2.${r}`, `pc-sm 2.2.2.${r}`, `pc-svt 2.2.4.${r}`];
 const AB_C5 = (r: number) => [`pc-pc 2.2.3.${r}`, `pc-sm 2.2.3.${r}`, `pc-svt 2.2.5.${r}`];
@@ -515,6 +521,26 @@ export const CONCEPTIONS: Conception[] = [
   { id: "cx2.arg-reel-signe", lecon: "complexes-2", libelle: "l’argument d’un produit par un réel : un réel positif qui ajoute π, un réel négatif sans effet, ou l’argument changé de signe", capacites: CX2_ALG, exercices: [["complexes-2", "proprietes-argument", "réel positif qui ajoute π"], ["complexes-2", "proprietes-argument", "réel négatif sans effet"], ["complexes-2", "proprietes-argument", "argument changé de signe pour un produit par un réel"]], source: `${SRC_CX2} (I-r, gabarit 7)` },
   { id: "cx2.isocele-equilateral", lecon: "complexes-2", libelle: "un triangle isocèle d’angle au sommet π/3 pris pour non équilatéral, ou l’inverse", capacites: CX2_PB, exercices: [["complexes-2", "probleme-rotation", "triangle isocèle pris pour équilatéral"]], source: `${SRC_CX2} (gabarit 6)` },
   { id: "cx2.arg-image-oublie", lecon: "complexes-2", libelle: "l’argument de a oublié quand on compose avec une rotation : a′ = e^{iθ}a a pour argument α + θ", capacites: CX2_ARG, exercices: [["complexes-2", "probleme-rotation", "argument de a oublié"]], source: `${SRC_CX2} (gabarit 6)` },
+  // ── nombres complexes, troisième partie : Euler, linéarisation, ensembles de points (catalogue : apprentissage-catalogue/complexes-3.ts) ──
+  { id: "cx3.puissance-angle-multiple", lecon: "complexes-3", libelle: "une puissance de cosinus lue comme le cosinus d’un angle multiplié : cos²x pris pour cos 2x, ou l’inverse", capacites: CX3_LIN, etapes: ["onde-pari", "rappel"], exercices: [["complexes-3", "lineariser", "puissance lue comme un angle multiplié"]], source: `${SRC_CX3} (I-pc) ; items.yaml` },
+  { id: "cx3.linearisation-facteur", lecon: "complexes-3", libelle: "le facteur de la linéarisation faux : le 1/2ⁿ oublié, ou (2i)ⁿ mal calculé pour le sinus", capacites: CX3_LIN, etapes: ["sin-carre", "retour-cube", "q3"], exercices: [["complexes-3", "lineariser", "$(2i)^n$ pris pour $2^n$ dans un sinus"], ["complexes-3", "lineariser", "dénominateur $2^n$ oublié"], ["complexes-3", "lineariser", "signe de (2i)³ perdu"]], source: `${SRC_CX3} (I-lin) ; items.yaml` },
+  { id: "cx3.lieux-confondus", lecon: "complexes-3", libelle: "les lieux confondus : la médiatrice prise pour le cercle de diamètre [AB] ou pour la droite (AB)", capacites: CX3_GEO, etapes: ["mediatrice", "mediatrice-calc", "q2"], exercices: [["complexes-3", "mediatrice", "cercle de diamètre confondu avec la médiatrice"], ["complexes-3", "mediatrice", "droite (AB) confondue avec la médiatrice"]], source: `${SRC_CX3} (I-lieu) ; items.yaml` },
+  { id: "cx3.somme-produit-exp", lecon: "complexes-3", libelle: "la règle du produit appliquée à une somme : e^{ia} + e^{ib} pris pour e^{i(a+b)}", capacites: CX3_EUL, etapes: ["euler-somme"], exercices: [["complexes-3", "euler", "règle du produit appliquée à la somme"]], source: `${SRC_CX3} (B-1) ; bible B2` },
+  { id: "cx3.somme-diff-confondues", lecon: "complexes-3", libelle: "la somme et la différence de e^{ix} et de e^{−ix} confondues : le réel et l’imaginaire pur échangés", capacites: CX3_EUL, etapes: ["euler-somme"], exercices: [["complexes-3", "euler", "somme et différence échangées"]], source: `${SRC_CX3} (+e1)` },
+  { id: "cx3.i-perdu", lecon: "complexes-3", libelle: "le i perdu : e^{ix} − e^{−ix} écrit 2 sin x, ou e^{ikx} − e^{−ikx} regroupé sans son i", capacites: CX3_EUL, etapes: ["euler-diff"], exercices: [["complexes-3", "euler", "i perdu dans la différence"], ["complexes-3", "lineariser", "i perdu dans 2i sin kx"]], source: `${SRC_CX3} (+e2)` },
+  { id: "cx3.difference-ordre", lecon: "complexes-3", libelle: "la différence de e^{ix} et de e^{−ix} prise dans l’autre ordre : le signe de 2i sin x perdu", capacites: CX3_EUL, etapes: ["euler-diff"], exercices: [["complexes-3", "euler", "différence prise dans l’autre ordre"]], source: `${SRC_CX3} (+e3)` },
+  { id: "cx3.deux-euler-oublie", lecon: "complexes-3", libelle: "le 2 d’Euler oublié : e^{ikx} + e^{−ikx} regroupé en cos kx au lieu de 2cos kx", capacites: CX3_LIN, etapes: ["carre", "retour-cube", "q3"], exercices: [["complexes-3", "euler", "2 d’Euler oublié"], ["complexes-3", "lineariser", "2 d’Euler oublié en regroupant"]], source: `${SRC_CX3} (+e4)` },
+  { id: "cx3.produit-exp-nul", lecon: "complexes-3", libelle: "le produit e^{ix} × e^{−ix} pris pour 0 au lieu de e^0 = 1", capacites: CX3_LIN, etapes: ["carre"], exercices: [["complexes-3", "lineariser", "$e^{ix}e^{-ix}$ pris pour 0"]], source: `${SRC_CX3} (+e5)` },
+  { id: "cx3.cos-recopie-sin", lecon: "complexes-3", libelle: "la linéarisation de cos²x recopiée pour sin²x : le signe du terme du milieu", capacites: CX3_LIN, etapes: ["sin-carre", "q3"], exercices: [["complexes-3", "lineariser", "formule de cos² recopiée pour sin²"]], source: `${SRC_CX3} (+e6)` },
+  { id: "cx3.module-signe-lu", lecon: "complexes-3", libelle: "|z + b| lu comme la distance au point d’affixe b : le signe d’une affixe lu à l’envers dans un module", capacites: CX3_GEO, etapes: ["mediatrice-calc", "q1", "q2"], exercices: [["complexes-3", "mediatrice", "signe de l’affixe lu à l’envers"], ["complexes-3", "mediatrice", "médiatrice du segment aux affixes de signe changé"], ["complexes-3", "cercle-module", "centre de signe faux"]], source: `${SRC_CX3} (+e7)` },
+  { id: "cx3.facteur-rayon", lecon: "complexes-3", libelle: "un facteur sorti du module sans diviser le rayon, ou divisé deux fois", capacites: CX3_GEO, etapes: ["cercle-module", "q1"], exercices: [["complexes-3", "cercle-module", "rayon non divisé par le facteur"], ["complexes-3", "cercle-module", "facteur divisé deux fois"], ["complexes-3", "cercle-module", "facteur non divisé dans le centre"]], source: `${SRC_CX3} (+e9)` },
+  { id: "cx3.attaque-de-front", lecon: "complexes-3", libelle: "ce que le sujet fait déduire attaqué de front, sans lire les sous-questions précédentes", capacites: CX3_ARG, etapes: ["bac"], source: `${SRC_CX3} (+e11)` },
+  { id: "cx3.identification-module", lecon: "complexes-3", libelle: "à l’identification de deux écritures d’un même nombre, le module oublié ou compté deux fois, ou le cosinus seul pris pour la tangente", capacites: CX3_ARG, etapes: ["bac-b", "bac-2-b", "q4"], exercices: [["complexes-3", "valeur-exacte", "module oublié à l’identification"], ["complexes-3", "valeur-exacte", "cos seul pris pour tan"]], source: `${SRC_CX3} (+e12)` },
+  { id: "cx3.module-somme-parties", lecon: "complexes-3", libelle: "le module de a + ib pris pour |a| + |b|", capacites: CX3_ARG, etapes: ["bac-2"], exercices: [["complexes-3", "valeur-exacte", "module de a + ib pris pour |a| + |b|"]], source: `${SRC_CX3} (+e13)` },
+  { id: "cx3.formules-euler-confondues", lecon: "complexes-3", libelle: "les deux formules d’Euler confondues : le dénominateur 2 ou 2i échangé, ou la somme prise pour la différence", capacites: CX3_EUL, exercices: [["complexes-3", "euler", "dénominateur 2i de sin utilisé pour cos"], ["complexes-3", "euler", "2i oublié dans la formule du sinus"], ["complexes-3", "euler", "signe plus pris pour le signe moins dans sin"]], source: `${SRC_CX3} (exercices)` },
+  { id: "cx3.binome-faux", lecon: "complexes-3", libelle: "les coefficients du binôme faux : 1, 1, 1, 1 au lieu de 1, 3, 3, 1", capacites: CX3_LIN, exercices: [["complexes-3", "lineariser", "binôme 1, 1, 1, 1 au lieu de 1, 3, 3, 1"]], source: `${SRC_CX3} (exercices)` },
+  { id: "cx3.conjugue-dans-module", lecon: "complexes-3", libelle: "le conjugué ignoré dans un module : |z̄ − w| lu comme |z − w|, le centre pris pour w au lieu de w̄", capacites: CX3_GEO, exercices: [["complexes-3", "cercle-module", "centre w au lieu de w barre"]], source: `${SRC_CX3} (exercices)` },
+  { id: "cx3.centre-rayon-echanges", lecon: "complexes-3", libelle: "le centre et le rayon échangés dans l’écriture |z − ω| = r", capacites: CX3_GEO, exercices: [["complexes-3", "cercle-module", "centre et rayon échangés"]], source: `${SRC_CX3} (exercices)` },
   // ── évolution spontanée (catalogue : apprentissage-catalogue/evolution-spontanee.ts) ──
   { id: "es.seuil-un", lecon: "evolution-spontanee", libelle: "le seuil du critère pris égal à 1 : Q_r,i comparé à 1 au lieu de K", capacites: ES_CRIT, etapes: ["critere", "rappel"], exercices: [["evolution-spontanee", "es-sens", "le seuil pris égal à 1"]], source: `${SRC_ES} §6` },
   { id: "es.critere-envers", lecon: "evolution-spontanee", libelle: "le critère lu à l’envers : Q_r,i < K lu comme sens inverse", capacites: ES_CRIT, etapes: ["rappel"], exercices: [["evolution-spontanee", "es-sens", "critère lu à l’envers"]], source: `${SRC_ES} §6` },
