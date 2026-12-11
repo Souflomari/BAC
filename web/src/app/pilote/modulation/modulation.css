@@ -22,49 +22,17 @@
 .pilote[data-pilote="modulation"] .rd-fort { font-size: 18px; font-weight: 700; }
 .pilote[data-pilote="modulation"] .rd-ind { font-size: 16px; }
 
-/* seize parties dans la barre du haut : des noms courts, jamais tronqués */
-.pilote[data-pilote="modulation"] .beats { gap: 6px; }
-@media (max-width: 1500px) and (min-width: 900px) {
-  .pilote[data-pilote="modulation"] .pilote-barre { gap: 20px; }
-}
-
-/* la rédaction attendue au bac : une copie, ligne à ligne */
-.pilote[data-pilote="modulation"] .mo-copie { margin: 4px 0 16px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 8px; font-size: 1.0625rem; line-height: 1.45; }
-.pilote[data-pilote="modulation"] .mo-copie p { margin: 0; }
-.dark .pilote[data-pilote="modulation"] .mo-copie { background: var(--color-surface-container-high); }
-.pilote[data-pilote="modulation"] .mot-carte svg text { font-family: var(--font-ui); }
-
-/* un mot à trait d'union ou à fiche ne se coupe pas à la ligne */
-.pilote[data-pilote="modulation"] .nw { white-space: nowrap; }
-
-/* scène SVG : tailles des étiquettes du schéma et des courbes (lisibles à 390 px) */
-.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-t { font-size: 26px; font-weight: 700; }
-.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-s { font-size: 22px; }
-.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-l { font-size: 26px; }
-.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-g { font-size: 36px; font-weight: 700; }
-.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-tt { font-size: 32px; }
-.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 7px; stroke-linejoin: round; }   /* le repère vertical passe derrière le mot, pas dedans */   /* les repères τ, 2τ… : la lettre grecque est basse, elle reste lisible à 11 px */
-.pilote[data-pilote="modulation"] [data-pilote-scene] .t-sous { font-size: 22px; }
-.pilote[data-pilote="modulation"] [data-pilote-scene] .t-tick { font-size: 22px; }
-.pilote[data-pilote="modulation"] .band { fill: var(--st-fa); }
-
-/* au téléphone (390 px, la toile mesure 1 000 unités) : 28 unités font 11 px réels. Le noyau remonte déjà chaque texte à 11 px,
-   mais en rabat un dès que deux se touchent : avec une taille d'origine à 28, aucun ne redescend sous 11 px. */
-@media (max-width: 639px) {
-  .pilote[data-pilote="modulation"] [data-pilote-scene] :is(.rl-s, .t-sous, .t-tick) { font-size: 28.4px; }
-  .pilote[data-pilote="modulation"] [data-pilote-scene] :is(.rl-t, .rl-l) { font-size: 30px; }
-}
-
-/* les trois curseurs de la figure-clé : L, R, r et E, à crans */
-.pilote[data-pilote="modulation"] .rl-cur { display: grid; gap: 4px; margin: 8px 0 4px; }
-.pilote[data-pilote="modulation"] .rl-cur label { display: grid; grid-template-columns: 2.4rem 1fr 5.4rem; align-items: center; gap: 10px; font-size: 1.0625rem; }
-.pilote[data-pilote="modulation"] .rl-cur input[type="range"] { min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
-.pilote[data-pilote="modulation"] .rl-tctl[hidden] { display: none; }
-.pilote[data-pilote="modulation"] .rl-cur output { font: 700 1.0625rem var(--font-ui); text-align: right; font-variant-numeric: tabular-nums; }
-
-/* seize parties dans la barre du haut : des noms courts, jamais tronqués ; le titre est long, la filière se tait avant la largeur 1500 */
+/* seize parties dans la barre du haut : des noms courts, jamais tronqués. De 1280 à 1500 px la barre tient sur une ligne, titre et
+   noms resserrés (le panneau garde sa hauteur) ; de 900 à 1279 px elle passe sur deux lignes, noms entiers. */
 .pilote[data-pilote="modulation"] .beats { gap: 4px; }
-@media (max-width: 1500px) and (min-width: 900px) {
+@media (max-width: 1500px) and (min-width: 1280px) {
+  .pilote[data-pilote="modulation"] .pilote-barre { gap: 10px; }
+  .pilote[data-pilote="modulation"] .pilote-titre strong { font-size: 0.9375rem; }
+  .pilote[data-pilote="modulation"] .pilote-filieres { display: none; }
+  .pilote[data-pilote="modulation"] .beats { gap: 2px; }
+  .pilote[data-pilote="modulation"] .beat { font-size: 0.6875rem; }
+}
+@media (max-width: 1279px) and (min-width: 900px) {
   .pilote[data-pilote="modulation"] .pilote-barre { gap: 14px; flex-wrap: wrap; row-gap: 8px; }
   .pilote[data-pilote="modulation"] .pilote-titre strong { font-size: 1.0625rem; }
   .pilote[data-pilote="modulation"] .pilote-filieres { display: none; }
