@@ -416,6 +416,7 @@ ok("une seule erreur en aval", "une erreur d'aval isolée ne fait remonter aucun
 const NEUF = [];
 for (const f of ["logarithme", "exponentielle", "suites", "radioactivite", "noyaux", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "acides-bases", "complexes", "complexes-2", "dosage", "genetique-humaine", "expression-genetique", "meiose", "transmission", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives"]) {
 for (const f of ["logarithme", "exponentielle", "suites", "radioactivite", "noyaux", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "acides-bases", "complexes", "complexes-2", "complexes-3", "dosage", "genetique-humaine", "expression-genetique", "meiose", "transmission", "limites", "evolution-spontanee", "cinetique", "lois-de-newton"]) {
+for (const f of ["logarithme", "exponentielle", "suites", "radioactivite", "noyaux", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "acides-bases", "complexes", "complexes-2", "dosage", "genetique-humaine", "expression-genetique", "meiose", "transmission", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques"]) {
   NEUF.push(...Object.values(await import(path.join(WEB, `src/lib/apprentissage-catalogue/${f}.ts`))));
 }
 const CAT9 = A.composerCatalogue(NEUF, GRAPHE);
