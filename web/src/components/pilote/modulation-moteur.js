@@ -48,7 +48,7 @@ const iA='<i>A</i>', im='<i>m</i>', ik='<i>k</i>';
 /* ---------- les copies du bilan qui se jouent sur la scène « quiz » ---------- */
 const QUIZ=[
   {titre:'',tag:'',big:`*U*_{max} = ${d1(Q1.Umax)} V et *U*_{min} = ${d1(Q1.Umin)} V`,sub:`*m* = (${d1(Q1.Umax)} − ${d1(Q1.Umin)})/${d1(Q1.Umax)} = ${d2(Q1.copie)}`,r1:'le dénominateur est *U*_{max} + *U*_{min}',r2:`*m* = ${d1(Q1.Umax-Q1.Umin)}/${d1(Q1.Umax+Q1.Umin)} = ${d2(Q1.m)}`},
-  {titre:'',tag:'',big:`*f*_{p} = 1/(5 × 0,2 ms) = ${d1(Q2.fs/1e3)} kHz`,sub:`*f*_{s} = 1/(0,5 × 0,2 ms) = ${fr(Q2.fp/1e3,0)} kHz`,r1:'l’enveloppe se répète en 5 divisions : c’est le signal modulant',r2:`*f*_{s} = ${d1(Q2.fs/1e3)} kHz et *f*_{p} = ${fr(Q2.fp/1e3,0)} kHz`},
+  {titre:'',tag:'',big:`*f*_{p} = 1/(${fr(Q2.nEnv,0)} × ${d1(Q2.base*1e3)} ms)`,sub:`*f*_{s} = 1/(${fr(Q2.nOsc,1)} × ${d1(Q2.base*1e3)} ms)`,r1:'l’enveloppe se répète en 5 divisions : c’est le signal modulant',r2:`*f*_{s} = ${d1(Q2.fs/1e3)} kHz et *f*_{p} = ${fr(Q2.fp/1e3,0)} kHz`},
   {titre:'',tag:'',big:`*C* = 1/(4π²*L f*_{p}) = ${sciH(Q3.copie,1).replace(/<sup>(.*?)<\/sup>/,'^{$1}')} F`,sub:`*L* = ${d1(Q3.L*1e3)} mH ; *f*_{p} = ${fr(Q3.fp/1e3,0)} kHz`,r1:'la fréquence est au carré dans la formule',r2:`*C* = 1/(4π²*L f*_{p}^{2}) = ${sciH(Q3.C,1).replace(/<sup>(.*?)<\/sup>/,'^{$1}')} F`},
   {titre:'',tag:'',big:`*T*_{p} = ${d1(Q4.Tp*1e6)} µs ; *T*_{s} = ${d2(Q4.Ts*1e3)} ms ; *RC* = ${d2(Q4.RC*1e3)} ms`,sub:'*T*_{p} ≪ *RC* < *T*_{s} : détection de bonne qualité',r1:`*RC* vaut ${fr(Q4.rapportTp,0)} *T*_{p} et reste sous *T*_{s}`,r2:'la copie est juste'},
 ];
@@ -60,7 +60,7 @@ scenesC(ctx,O,QUIZ);
 const sb=(a,b)=>`<i>${a}</i><sub>${b}</sub>`;
 const IX={'F_p1':sb('F','p1'),'F_p2':sb('F','p2'),'F_p':sb('F','p'),'f_p':sb('f','p'),'f_s':sb('f','s'),'T_p':sb('T','p'),'T_s':sb('T','s'),'S_m':sb('S','m'),'P_m':sb('P','m'),'U_m':sb('U','m'),
   'U_max':sb('U','max'),'U_min':sb('U','min'),'u_s':sb('u','s'),'u_C':sb('u','C'),'U₀':sb('U','0'),'N₀':sb('N','0'),'T₀':sb('T','0'),'C₀':sb('C','0'),'R₀':sb('R','0'),'C₁':sb('C','1'),
-  'C₂':sb('C','2'),'R₂':sb('R','2'),'C₃':sb('C','3'),'R₃':sb('R','3'),'p(t)':'<i>p</i>(<i>t</i>)','u(t)':'<i>u</i>(<i>t</i>)','s(t)':'<i>s</i>(<i>t</i>)','τ':'<i>τ</i>','ν':'<i>ν</i>','φ':'<i>φ</i>'};
+  'C₂':sb('C','2'),'R₂':sb('R','2'),'C₃':sb('C','3'),'R₃':sb('R','3'),'p(t)':'<i>p</i>(<i>t</i>)','u(t)':'<i>u</i>(<i>t</i>)','s(t)':'<i>s</i>(<i>t</i>)','τ':'<i>τ</i>','ν':'<i>ν</i>','φ':'<i>φ</i>','k·':'<i>k</i>·','A·m':'<i>A</i>·<i>m</i>'};
 const KEYS=Object.keys(IX).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&'));
 const IXRE=new RegExp(KEYS.join('|'),'g');
 const ix=s=>typeof s!=='string'?s:s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p.replace(IXRE,m=>IX[m]).replace(/²/g,'<sup>2</sup>').replace(/<\/i><sup>2<\/sup>/g,'</i><sup style="margin-left:.12em">2</sup>')).join('');
@@ -79,7 +79,7 @@ const sx=s=>typeof s!=='string'?s:s.replace(IXRE,m=>IXF[m]||m);
 const CI=o=>({jeu:'poste',tit:'',sub:'',station:0,freq:0,cad:0,son:0,ouv:0,sigs:0,ch:0,chn:0,et:0,ea:0,air:1,appel:0,snd:0,relais:0,dur:0,noms:0,etg:0,...o,tit:sx(o.tit||''),sub:sx(o.sub||'')});
 const CB=o=>({...COURBE0,...o,tit:sx(o.tit||''),sub:sx(o.sub||'')});
 const AM=o=>CB({jeu:'am',voie:'S',...o});
-const DT=o=>CB({jeu:'detect',R:R_PARI,...o});
+const DT=o=>CB({jeu:'detect',R:R_PARI,capa:1,...o});
 const SP=o=>CB({jeu:'spectre',...o});
 const BAC=o=>CB({jeu:'bac23n',...o});
 const SUBF=`F_p = ${Fpk} kHz · f_s = ${fsH} Hz`;
@@ -89,7 +89,7 @@ const pts=(arr)=>arr; // (lisibilité)
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’anneau de Hertz',court:'Hertz'},{name:'Sans air',court:'Vide'},
   {name:'Une tension sinusoïdale',court:'Sinus'},{name:'Envoyer une voix',court:'Voix'},{name:'Le message et la porteuse',court:'Porteuse'},{name:'Lire l’écran',court:'Lecture'},
-  {name:'On change les réglages',court:'Réglages'},{name:'Les fréquences du signal',court:'Spectre'},{name:'Choisir la station',court:'Accord'},{name:'Retrouver le message',court:'Démodulation'},
+  {name:'On change les réglages',court:'Réglages'},{name:'Les fréquences du signal',court:'Spectre'},{name:'Choisir la station',court:'Accord'},{name:'Retrouver le message',court:'Message'},
   {name:'Le récepteur entier',court:'Récepteur'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 
 /* ---------- le retour de ce que l'élève avait parié sur le cadran ---------- */
@@ -279,12 +279,12 @@ const STEPS=[
     ['suit s(t), avec des creux sous zéro','Tu penses qu’une amplitude peut être négative. Une amplitude ne passe pas sous zéro : arrivée à zéro, l’enveloppe se replie.'],
     ['suit s(t) jusqu’à zéro, puis se replie','Oui : U₀ + s(t) devient négative pendant une partie de la période, et l’enveloppe remonte au lieu de descendre.',1]])}},
 {cle:'conditions',beat:8,scene:'courbe',set:AM({U0:U0_SURMOD,env:1,gh:1,ghS:1,tit:'Éviter le repli',sub:`S_m = ${Smv} V · U₀ = ${d1(U0_SURMOD)} V`}),sujet:'la condition pour éviter la surmodulation',
-  text:['Le repli vient de U₀ + s(t), qui devient négative pendant une partie de la période.',`Une autre station module une voix d’amplitude S_m = ${d1(SM_COND)} V, avec le même multiplieur.`],
+  text:['Le repli vient de U₀ + s(t), qui devient négative pendant une partie de la période.',`Une autre station module une voix dont les extrema de s(t) sont séparés de ${d1(U0_COND_FAUX2)} V, avec le même multiplieur.`],
   pari:{label:'Pour cette station, la plus petite valeur de U₀ sans repli :',reveal:[{p:{U0:U0_FRONTIERE},d:1300},{p:{zero:1},d:600},{p:{U0:U0,zero:0},d:1300}],
     apres:{html:'<p>Sans repli : U₀ ≥ S_m, soit m = S_m/U₀ ≤ 1. À m = 1, l’enveloppe touche zéro ; la condition d’une modulation de bonne qualité s’écrit <b>m &lt; 1</b>.</p>'},
     ...VF([
     [`${d1(SM_COND)} V`,true,`Oui : U₀ + s(t) reste positive tant que U₀ ≥ S_m. Pour cette station, U₀ = ${d1(SM_COND)} V est la limite.`],
-    [`${d1(U0_COND_FAUX2)} V`,false,'Tu as couvert l’écart crête à crête, 2·S_m. Il suffit que U₀ compense la plus grande valeur négative de s(t), soit S_m.','Quelle est la plus grande valeur négative de s(t) ?'],
+    [`${d1(U0_COND_FAUX2)} V`,false,'Tu as pris l’écart donné, crête à crête, pour S_m. S_m en est la moitié : U₀ doit compenser la plus grande valeur négative de s(t), soit S_m.','Les extrema de s(t) sont séparés de 2·S_m : que vaut S_m ?'],
     [`${d2(U0_COND_FAUX3)} V`,false,'Tu as comparé U₀ à k·P_m·S_m, une grandeur de sortie. La condition porte sur les entrées : U₀ et S_m.','U₀ et S_m sont-elles des tensions d’entrée ou de sortie du multiplieur ?']])}},
 {cle:'F-grand-pari',beat:8,scene:'courbe',set:AM({gh:1,tit:'Une porteuse lente',sub:`f_s = ${fsH} Hz · F_p : ${Fpk} → ${d1(FP_LENT/1e3)} kHz`}),
   text:[`On garde le message et on ralentit la porteuse : ${d1(FP_LENT/1e3)} kHz.`],
@@ -300,7 +300,7 @@ const STEPS=[
   text:['Le [[spectre|spectre de fréquences]] d’un signal montre les sinusoïdes qui le composent : leur fréquence et leur amplitude.','Outil de maths : cos a · cos b = ½[cos(a − b) + cos(a + b)].'],
   deriv:[{tex:tx`u_s=A\cos(2\pi F_p t)+A\,m\cos(2\pi f_s t)\cos(2\pi F_p t)`,alt:'u_s = A cos(2πF_p t) + A m cos(2πf_s t) cos(2πF_p t)',r:'on développe'}],
   pari:{label:'Les fréquences présentes dans u_s :',reveal:[{p:{raies:1},d:1200},{p:{noms:1},d:700}],
-    apres:{tex:[[tx`A\,m\cos(2\pi f_s t)\cos(2\pi F_p t)=\dfrac{A\,m}{2}\Bigl[\cos 2\pi(F_p-f_s)t+\cos 2\pi(F_p+f_s)t\Bigr]`,'A m cos(2πf_s t) cos(2πF_p t) = (A m/2)[cos 2π(F_p − f_s)t + cos 2π(F_p + f_s)t]']],
+    apres:{tex:[[tx`A\,m\cos(2\pi f_s t)\cos(2\pi F_p t)`,'A m cos(2πf_s t) cos(2πF_p t)'],[tx`=\dfrac{A\,m}{2}\cos 2\pi(F_p-f_s)t`,'= (A m/2) cos 2π(F_p − f_s)t'],[tx`\quad+\dfrac{A\,m}{2}\cos 2\pi(F_p+f_s)t`,'+ (A m/2) cos 2π(F_p + f_s)t']],
       html:'<p>Hauteur A au centre, A·m/2 de chaque côté. Au bac : « Représenter l’allure du spectre de fréquences » (2023 N, 3-3).</p>'},
     ...VF([
     ['F_p − f_s, F_p et F_p + f_s',true,'Oui : u_s contient la porteuse et deux raies latérales, à F_p − f_s et F_p + f_s.'],
@@ -343,7 +343,7 @@ const STEPS=[
     ['1/(2π·L·N₀²)',false,'Tu as gardé 2π au lieu de 4π² : en élevant au carré, 2π devient 4π², et N₀ devient N₀².','Quand on élève 1/(2π√(LC)) au carré, que devient 2π ?']])}},
 
 /* ===== 11. retrouver le message ===== */
-{cle:'diode',beat:11,scene:'courbe',set:DT({tit:'La diode',sub:''}),sujet:'ce que fait une diode à la tension modulée',
+{cle:'diode',beat:11,scene:'courbe',set:DT({capa:0,tit:'La diode',sub:''}),sujet:'ce que fait une diode à la tension modulée',
   text:['[[demod|Démoduler]], c’est retrouver s(t) à partir de u_s.','Une [[diode|diode]] ne laisse passer le courant que dans le sens de sa pointe.'],
   pari:{label:'Aux bornes de R, on voit…',reveal:[{p:{diode:1},d:1400}],
     apres:{html:'<p>La diode garde les alternances positives : leurs sommets dessinent l’enveloppe du haut.</p>'},
@@ -410,12 +410,12 @@ const STEPS=[
 
 /* ===== 14. au bac ===== */
 {cle:'bac',beat:14,scene:'courbe',set:BAC({tit:'Sujet 2023 N, Ex. 3, §3',sub:'figure 5'}),sujet:'le premier geste devant un oscillogramme sans valeurs chiffrées',
-  text:['Bac PC 2023, session normale, exercice 3, §3 : la figure 5 montre un signal modulé en amplitude.','Question 3-1 (0,5 pt) : choisir la bonne proposition parmi quatre, sur les fréquences du signal modulant et de la porteuse.'],
+  text:['Bac PC 2023, session normale, exercice 3, §3 : la question 3-1 (0,5 pt) porte sur la figure 5.'],
   html:()=>copie('« La courbe de la figure 5 représente l’évolution temporelle de la tension u(t) associée à un signal modulé en amplitude. L’expression mathématique de u(t) est de la forme : u(t) = <i>A</i>(1 + <i>m</i>.cos(2π f_s.<i>t</i>)).cos(2π f_p.<i>t</i>) avec <i>A</i> est une constante, <i>m</i> est le taux de modulation, f_s et f_p sont respectivement les fréquences du signal modulant et de la porteuse. »','« 3-1. (0,5) Choisir la bonne proposition : »'),
   pari:{label:'Pour 3-1, premier geste :',reveal:[{p:{etal:1},d:900}],
     apres:{html:'<p>Chaque flèche du repère couvre une division : 1 division = 1 ms en temps, 2 V en tension.</p>'},
     ...VF([
-    ['lire l’échelle : 1 ms et 2 V par division',true,'Oui : les flèches « 2V » et « 1 ms » couvrent chacune une division. Elles donnent l’échelle, pas une période.'],
+    ['lire l’échelle du repère, 1 ms et 2 V par division',true,'Oui : les flèches « 2V » et « 1 ms » couvrent chacune une division. Elles donnent l’échelle, pas une période.'],
     ['lire T_s = 1 ms sur la flèche « 1 ms »',false,'Tu as pris l’étalonnage pour une période. La flèche ne couvre qu’une division : elle donne l’échelle.','La flèche couvre une seule division : elle donne l’échelle.'],
     ['lire f_s et f_p dans l’expression de u(t)',false,'Tu as cherché dans l’énoncé ce qui se lit sur la figure. L’expression ne contient aucune valeur : tout se lit sur la figure.','L’expression de u(t) contient-elle des valeurs numériques ?']])}},
 {cle:'bac-ed',beat:14,scene:'courbe',set:BAC({etal:1,tit:'Sujet 2023 N, Ex. 3, §3',sub:'figure 5'}),
@@ -428,8 +428,8 @@ const STEPS=[
     {tex:tx`m=\dfrac{${S23.Umax}-${S23.Umin}}{${S23.Umax}+${S23.Umin}}=${TN(S23.m,1)}`,alt:`m = (${S23.Umax} − ${S23.Umin})/(${S23.Umax} + ${S23.Umin}) = ${fr(S23.m,1)}`,r:'3-2-a : U_max = 3 × 2 V et U_min = 1 × 2 V ; m n’est pas 0,4 : faux',p:{bext:1}},
     {tex:tx`A=\dfrac{${S23.Umax}+${S23.Umin}}{2}=${S23.A}\ \text{V}\ ;\ \dfrac{A\,m}{2}=${S23.lat}\ \text{V}`,alt:`A = ${S23.A} V ; A·m/2 = ${S23.lat} V`,r:`3-3 : trois raies à ${fr((S23.fp-S23.fs)/1e3,1)}, ${fr(S23.fp/1e3,1)} et ${fr((S23.fp+S23.fs)/1e3,1)} kHz, A au centre`,p:{braies:1}}]},
 {cle:'bac2-role',beat:14,scene:'circuit',set:CI({jeu:'bac25n',etg:2,tit:'Sujet 2025 N, Ex. 3, partie 3',sub:`f_p = ${fr(S25.fp/1e3,0)} kHz · L = ${fr(S25.L*1e3,0)} mH`}),sujet:'le rôle de l’étage 2 d’une chaîne de réception',
-  text:['Bac PC 2025, session normale, exercice 3, partie 3.','Question 3-1 (0,25 pt) : « Quel est le rôle de l’étage 2 ? »'],
-  html:()=>copie('« On utilise une chaine électronique simplifiée représentée sur la figure 4 pour sélectionner et démoduler une onde électromagnétique modulée en amplitude. »','« Dans cette chaine on utilise une diode D considérée idéale, la bobine (b) (supposée aussi idéale) et le condensateur de capacité C₀ précédemment utilisé. »'),
+  text:['Bac PC 2025, session normale, exercice 3, partie 3. Question 3-1 (0,25 pt) : « Quel est le rôle de l’étage 2 ? »'],
+  html:()=>copie('« On utilise une chaine électronique simplifiée représentée sur la figure 4 pour sélectionner et démoduler une onde électromagnétique modulée en amplitude. »'),
   pari:{label:'3-1, rôle de l’étage 2 :',
     apres:{html:'<p>Barème imprimé : 0,25 point.</p>'},
     ...VF([
@@ -438,9 +438,10 @@ const STEPS=[
     ['moduler : multiplier le signal par la porteuse',false,'Tu as pris la réception pour l’émission. Il n’y a pas de multiplieur ici : la diode et les condensateurs démodulent.','Un multiplieur « X » figure-t-il dans le schéma de l’étage 2 ?']])}},
 {cle:'bac2-c1',beat:14,scene:'circuit',set:CI({jeu:'bac25n',etg:1,tit:'Sujet 2025 N, Ex. 3, partie 3',sub:`f_p = ${fr(S25.fp/1e3,0)} kHz · L = ${fr(S25.L*1e3,0)} mH`}),sujet:'la capacité qui accorde le circuit de l’étage 1',
   text:['Question 3-2 (0,75 pt) : « Trouver la valeur C₁ à laquelle il faut ajuster la capacité C pour capter le signal modulé de fréquence f_p = 162 kHz sachant que L = 2 mH (on prend π² = 10). »'],
+  html:()=>copie('« Dans cette chaine on utilise une diode D considérée idéale, la bobine (b) (supposée aussi idéale) et le condensateur de capacité C₀ précédemment utilisé. »'),
   deriv:[{tex:tx`C_1=\dfrac{1}{4\pi^{2}L\,f_p^{2}}`,alt:'C₁ = 1/(4π² L f_p²)',r:'l’accord : N₀ = f_p, comme pour le circuit bouchon'}],
   pari:{label:'C₁ = ?',
-    apres:{tex:[[tx`C_1=\dfrac{1}{40\times ${TN(S25.L*1e3,0)}\times10^{-3}\times(${ts(S25.fp,2)})^{2}}\approx ${ts(S25.C1,1)}\ \text{F}`,`C₁ ≈ ${sciR(S25.C1,1)} F`]]},
+    apres:{tex:[[tx`C_1=\dfrac{1}{40\times ${TN(S25.L*1e3,0)}\times10^{-3}\times(${ts(S25.fp,2)})^{2}}`,'C₁ = 1/(40 × 2 × 10⁻³ × (1,62 × 10⁵)²)'],[tx`C_1\approx ${ts(S25.C1,1)}\ \text{F}`,`C₁ ≈ ${sciR(S25.C1,1)} F`]]},
     ...VF([
     [`${sciR(S25.C1,1)} F`,true,'Oui : C₁ = 1/(4π²L·f_p²), avec π² = 10, L = 2 mH et f_p = 162 kHz.'],
     [`${sciR(S25.C1Faux1,1)} F`,false,'Tu as oublié 4π² dans le dénominateur : avec π² = 10, c’est un facteur 40.','Le dénominateur de C₁ contient-il 4π² ?'],
@@ -458,32 +459,32 @@ const STEPS=[
 
 /* ===== 15. bilan ===== */
 {cle:'q1',beat:15,scene:'quiz',set:{qi:0,rv:0},sujet:'le taux de modulation calculé avec les extrema',
-  text:['Cette copie a-t-elle une erreur ?'],
+  text:['Quelle erreur contient cette copie ?'],
   verifie:{...VF([
-    [`oui, le dénominateur : m = ${d1(Q1.Umax-Q1.Umin)}/${d1(Q1.Umax+Q1.Umin)} = ${d2(Q1.m)}`,true,'Oui : m = (U_max − U_min)/(U_max + U_min). Le dénominateur est la somme des extrema.'],
-    [`oui : m = U_min/U_max = ${d2(Q1.faux)}`,false,'Tu as pris le rapport des extrema. m compare l’écart des extrema à leur somme, pas l’un à l’autre.','m est-il le rapport des deux extrema, ou celui de leur écart à leur somme ?'],
+    [`le dénominateur : m = ${d1(Q1.Umax-Q1.Umin)}/${d1(Q1.Umax+Q1.Umin)} = ${d2(Q1.m)}`,true,'Oui : m = (U_max − U_min)/(U_max + U_min). Le dénominateur est la somme des extrema.'],
+    [`le rapport : m = U_min/U_max = ${d2(Q1.faux)}`,false,'Tu as pris le rapport des extrema. m compare l’écart des extrema à leur somme, pas l’un à l’autre.','m est-il le rapport des deux extrema, ou celui de leur écart à leur somme ?'],
     ['aucune : m compare l’écart à U_max',false,'Tu as laissé U_max seul au dénominateur. Il faut U_max + U_min, qui vaut 2A.','Que vaut U_max + U_min, en fonction de A ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'q2',beat:15,scene:'quiz',set:{qi:1,rv:0},sujet:'la porteuse et le signal modulant lus sur un écran',
-  text:[`Écran à 0,2 ms par division : l’enveloppe se répète en ${fr(Q2.nEnv,0)} divisions, une oscillation rapide dure ${fr(Q2.nOsc,1)} division. Cette copie a-t-elle une erreur ?`],
+  text:[`Écran à 0,2 ms par division : l’enveloppe se répète en ${fr(Q2.nEnv,0)} divisions, une oscillation rapide dure ${fr(Q2.nOsc,1)} division. Quelle erreur contient cette copie ?`],
   verifie:{...VF([
-    [`oui : rôles échangés, f_p = ${fr(Q2.fp/1e3,0)} kHz et f_s = ${d1(Q2.fs/1e3)} kHz`,true,'Oui : la porteuse est l’oscillation rapide, le signal modulant l’enveloppe. Les deux rôles étaient échangés.'],
-    [`oui : ${fr(Q2.nEnv,0)} divisions font une demi-période, f_s = ${d1(Q2.demi/1e3)} kHz`,false,`Tu as lu une demi-période. L’enveloppe se répète en ${fr(Q2.nEnv,0)} divisions : c’est la période entière du signal modulant.`,'D’un renflement au suivant, est-ce une période entière ?'],
+    [`les rôles : f_p = ${fr(Q2.fp/1e3,0)} kHz et f_s = ${d1(Q2.fs/1e3)} kHz`,true,'Oui : la porteuse est l’oscillation rapide, le signal modulant l’enveloppe. Les deux rôles étaient échangés.'],
+    [`la période : ${fr(Q2.nEnv,0)} divisions font une demi-période, f_s = ${d1(Q2.demi/1e3)} kHz`,false,`Tu as lu une demi-période. L’enveloppe se répète en ${fr(Q2.nEnv,0)} divisions : c’est la période entière du signal modulant.`,'D’un renflement au suivant, est-ce une période entière ?'],
     ['aucune : la porteuse se lit sur l’enveloppe',false,'Tu as pris l’enveloppe pour la porteuse. La porteuse est l’oscillation rapide ; l’enveloppe est le message.','Quelle courbe porte le message : l’oscillation rapide ou l’enveloppe ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'q3',beat:15,scene:'quiz',set:{qi:2,rv:0},sujet:'la capacité d’accord d’un circuit bouchon',
-  text:[`L = ${d1(Q3.L*1e3)} mH ; capter f_p = ${fr(Q3.fp/1e3,0)} kHz (π² = ${fr(PI2,0)}). Cette copie a-t-elle une erreur ?`],
+  text:[`L = ${d1(Q3.L*1e3)} mH ; capter f_p = ${fr(Q3.fp/1e3,0)} kHz (π² = ${fr(PI2,0)}). Quelle erreur contient cette copie ?`],
   verifie:{...VF([
-    [`oui : f_p doit être au carré, C = ${sciR(Q3.C,1)} F`,true,'Oui : N₀² = 1/(4π²LC) donne C = 1/(4π²L·f_p²). La fréquence est au carré.'],
-    [`oui : 4π² est en trop, C = ${sciR(Q3.sans4pi2,1)} F`,false,'Tu as retiré 4π², qui est bien dans la formule. L’erreur est que f_p n’est pas au carré.','La formule de C contient-elle 4π² ?'],
+    [`le carré : f_p manque, C = ${sciR(Q3.C,1)} F`,true,'Oui : N₀² = 1/(4π²LC) donne C = 1/(4π²L·f_p²). La fréquence est au carré.'],
+    [`4π² : il est en trop, C = ${sciR(Q3.sans4pi2,1)} F`,false,'Tu as retiré 4π², qui est bien dans la formule. L’erreur est que f_p n’est pas au carré.','La formule de C contient-elle 4π² ?'],
     ['aucune : c’est la formule de l’accord',false,'Tu as validé la formule sans vérifier le carré. C = 1/(4π²L·f_p²) : la copie n’a mis f_p qu’à la puissance 1.','La fréquence est-elle au carré dans la copie ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'q4',beat:15,scene:'quiz',set:{qi:3,rv:0},sujet:'la qualité d’un détecteur d’enveloppe',
-  text:['Cette copie a-t-elle une erreur ?'],
+  text:['Quelle erreur contient cette copie ?'],
   verifie:{...VF([
     [`aucune : RC vaut ${fr(Q4.rapportTp,0)} T_p et reste sous T_s`,true,'Oui : la copie est juste. RC est bien plus grand que T_p et plus petit que T_s.'],
-    ['oui : RC doit dépasser T_s',false,'Tu penses que plus grand est mieux. Un RC plus long que T_s rate les creux de l’enveloppe.','Un RC plus long que T_s laisse-t-il u_C descendre avec l’enveloppe ?'],
-    ['oui : RC doit rester sous T_p',false,'Tu as inversé la condition. Un RC sous T_p suivrait la porteuse, pas l’enveloppe.','Un condensateur qui se décharge en moins de T_p suit-il la porteuse ?']]),
+    [`le sens : RC doit dépasser T_s = ${d2(Q4.Ts*1e3)} ms`,false,'Tu penses que plus grand est mieux. Un RC plus long que T_s rate les creux de l’enveloppe.','Un RC plus long que T_s laisse-t-il u_C descendre avec l’enveloppe ?'],
+    [`la condition : RC doit rester sous T_p = ${d1(Q4.Tp*1e6)} µs`,false,'Tu as inversé la condition. Un RC sous T_p suivrait la porteuse, pas l’enveloppe.','Un condensateur qui se décharge en moins de T_p suit-il la porteuse ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'fin',beat:15,scene:'end',seq:[{p:{n:6},d:3800,w:300}],
   text:['Fin de la séance.'],html:()=>profileHTML()}
@@ -555,7 +556,7 @@ function profileHTML(){
 /* ---------- contrôles par étape : le curseur R du détecteur ---------- */
 S.moVus=[];S.moPos=null;
 const CTL={
-  R:{html:()=>`<div class="ctl"><div class="rl-cur"><label><span><i>R</i></span><input id="sl-R" type="range" min="0" max="${CRANS_R.length-1}" step="1" value="3" aria-label="R"><output id="so-R" for="sl-R"></output></label></div></div><p class="ctl-note" id="rnote"></p>`,
+  R:{html:()=>`<div class="ctl"><div class="rl-cur"><label><span><i>R</i></span><input id="sl-R" type="range" min="0" max="${CRANS_R.length-1}" step="1" value="3" aria-label="R"><output id="so-R" for="sl-R"></output></label></div><div class="ctl-btns"><button type="button" class="ctl-btn alt" id="rauto">Montre-moi les trois réglages</button></div></div><p class="ctl-note" id="rnote"></p>`,
     init(st){const sc=scenes.courbe,I=$('#sl-R'),Oo=$('#so-R'),note=$('#rnote');
       const dig=R=>R<10000?1:0;
       const lab=()=>{const R=CRANS_R[+I.value];Oo.textContent=`${fr(R/1e3,dig(R))} kΩ`;};
@@ -564,7 +565,10 @@ const CTL={
         note.innerHTML=ix(`R = ${fr(R/1e3,dig(R))} kΩ ; τ = RC = ${ms(tau,tau<1e-3?2:1)}.<br>${diag}${fait?'<br><b>τ trop petit : u_C suit la porteuse. τ trop grand : u_C rate les creux. Entre les deux, u_C suit l’enveloppe.</b>':''}`);};
       const poser=(v,marquer,anim)=>{I.value=v;sc.p.R=CRANS_R[v];if(anim){sc.p.uc=0;sc.render();ctx.tween(sc,{uc:1},700);}else{sc.p.uc=1;sc.render();}lab();S.moPos=+v;
         if(marquer&&!S.moVus.includes(+v))S.moVus.push(+v);dire();ctx.majNav();};
-      I.addEventListener('input',()=>{ctx.stop();poser(+I.value,true,true);});
+      let seq=0,enCours=false;
+      I.addEventListener('input',()=>{seq++;enCours=false;ctx.stop();poser(+I.value,true,true);});
+      // l'exemple : le cran le plus petit, le plus grand, puis un cran du milieu, un à la fois
+      $('#rauto').addEventListener('click',()=>{if(enCours)return;ctx.stop();enCours=true;const mon=++seq;[0,CRANS_R.length-1,I_CRAN_CONT].forEach((v,j)=>setTimeout(()=>{if(mon===seq&&ctx.etape()===st)poser(v,true,true);if(j===2)enCours=false;},j*900));});
       if(S.moPos!=null)setTimeout(()=>{if(ctx.etape()===st)poser(S.moPos,false,false);},900);
       else{lab();dire();}}}
 };

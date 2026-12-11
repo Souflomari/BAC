@@ -128,7 +128,7 @@ scene("circuit", {
     this.cSnd = E("g", {}, Cl);
     [70, 105].forEach((r) => path(this.cSnd, `M${450 - r * 0.6} ${400 - r * 0.8} A ${r} ${r} 0 0 1 ${450 + r * 0.6} ${400 - r * 0.8}`, "k-ink nofill", 3.5));
     this.cArcs = E("g", {}, Cl);
-    [140, 250, 360, 470].forEach((r) => path(this.cArcs, `M${900 - r * Math.cos(0.5)} ${400 - r * Math.sin(0.5)} A ${r} ${r} 0 0 0 ${900 - r * Math.cos(0.5)} ${400 + r * Math.sin(0.5)}`, "k-a nofill", 4.5));
+    [140, 250, 360, 470].forEach((r) => path(this.cArcs, `M${900 - r * Math.cos(0.26)} ${400 - r * Math.sin(0.26)} A ${r} ${r} 0 0 0 ${900 - r * Math.cos(0.26)} ${400 + r * Math.sin(0.26)}`, "k-a nofill", 4.5));
     this.cRel = E("g", {}, Cl); antenne(this.cRel, 900, 470, 200); lab(this.cRel, 900, 520, "relais", "rl-s s-c", "middle", 22);
     this.cDur = E("g", {}, Cl); w(this.cDur, 520, 678, 880, 678, "k-ink", 3.5, { "marker-start": "url(#moarw)", "marker-end": "url(#moarw)" });
     this.cDurT = lab(this.cDur, 700, 664, "", "rl-l rl-halo s-ink", "middle", 26);
@@ -146,28 +146,28 @@ scene("circuit", {
     w(G, 175, y0, 310, y0); noeud(G, 185, y0); noeud(G, 265, y0);
     w(G, 185, y0, 185, 395); bobine(G, 185, 395, 110, 4, true); w(G, 185, 505, 185, yg);
     w(G, 265, y0, 265, 432); cond(G, 265, 448, true, 22, 8); w(G, 265, 456, 265, yg); w(G, 238, 470, 292, 424, "k-ink", 3.5, { "marker-end": "url(#moarw)" });
-    lab(G, 160, 460, mode === "2010" ? "L" : "(b)", "rl-s s-c", "end", 22); lab(G, 296, 482, "C", "rl-s s-c", "start", 22);
+    lab(G, 160, 460, mode === "2010" ? "L" : "(b)", "rl-s s-c", "end", 22); lab(G, 304, 490, "C", "rl-s s-c", "start", 22);
     // amplificateur 1
     w(G, 310, y0, 330, y0); E("rect", { x: 330, y: 325, width: 86, height: 70, class: "nofill k-ink", "stroke-width": 4 }, G); lab(G, 373, 368, "ampli", "rl-s s-ink", "middle", 22); w(G, 416, y0, 450, y0);
     // étages suivants
     if (mode === "2010") {
-      R.f2 = E("rect", { x: 440, y: 285, width: 190, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
-      R.f3 = E("rect", { x: 640, y: 285, width: 155, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
+      R.f2 = E("rect", { x: 440, y: 285, width: 204, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
+      R.f3 = E("rect", { x: 654, y: 285, width: 141, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
       w(G, 450, y0, 462, y0); diode(G, 462, y0); w(G, 500, y0, 800, y0);
       noeud(G, 548, y0); w(G, 548, y0, 548, 430); cond(G, 548, 446, true, 22, 8); w(G, 548, 454, 548, yg);
       noeud(G, 592, y0); w(G, 592, y0, 592, 420); resis(G, 592, 480, true, 120 - 60, 12); w(G, 592, 510, 592, yg);
       cond(G, 676, y0, false, 20, 8); noeud(G, 750, y0); w(G, 750, y0, 750, 440); resis(G, 750, 480, true, 80, 12); w(G, 750, 520, 750, yg);
-      lab(G, 482, 336, "D", "rl-s s-c", "middle", 22); lab(G, 566, 458, "C₀", "rl-s s-c", "start", 22); lab(G, 608, 500, "R₀", "rl-s s-c", "start", 22); lab(G, 676, 336, "C₃", "rl-s s-c", "middle", 22); lab(G, 768, 484, "R₃", "rl-s s-c", "start", 22);
-      lab(G, 217, 262, "étage X", "rl-l s-ink", "middle", 26); lab(G, 535, 262, "étage Y", "rl-l s-ink", "middle", 26); lab(G, 717, 262, "étage Z", "rl-l s-ink", "middle", 26);
+      lab(G, 482, 336, "D", "rl-s s-c", "middle", 22); lab(G, 522, 470, "C₀", "rl-s s-c", "end", 22); lab(G, 608, 500, "R₀", "rl-s s-c", "start", 22); lab(G, 676, 336, "C₃", "rl-s s-c", "middle", 22); lab(G, 768, 484, "R₃", "rl-s s-c", "start", 22);
+      lab(G, 217, 262, "étage X", "rl-l s-ink", "middle", 26); lab(G, 542, 262, "étage Y", "rl-l s-ink", "middle", 26); lab(G, 724, 262, "étage Z", "rl-l s-ink", "middle", 26);
       R.noms = E("g", {}, G);
-      [[217, "sélection", ""], [535, "détection", "d’enveloppe"], [717, "composante", "continue ôtée"]].forEach(([x, a, b]) => { lab(R.noms, x, 616, a, "rl-s s-c", "middle", 22); if (b) lab(R.noms, x, 644, b, "rl-s s-c", "middle", 22); });
+      [[217, "sélection", ""], [542, "détection", "d’enveloppe"], [724, "composante", "continue ôtée"]].forEach(([x, a, b]) => { lab(R.noms, x, 616, a, "rl-s s-c", "middle", 22); if (b) lab(R.noms, x, 644, b, "rl-s s-c", "middle", 22); });
     } else {
       R.f2 = E("rect", { x: 440, y: 285, width: 355, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
       w(G, 450, y0, 462, y0); diode(G, 462, y0); w(G, 500, y0, 800, y0);
       noeud(G, 548, y0); w(G, 548, y0, 548, 420); resis(G, 548, 480, true, 120 - 60, 12); w(G, 548, 510, 548, yg); w(G, 520, 500, 576, 456, "k-ink", 3.5, { "marker-end": "url(#moarw)" });
       noeud(G, 618, y0); w(G, 618, y0, 618, 430); cond(G, 618, 446, true, 22, 8); w(G, 618, 454, 618, yg);
       cond(G, 676, y0, false, 20, 8); noeud(G, 740, y0); w(G, 740, y0, 740, 440); resis(G, 740, 480, true, 80, 12); w(G, 740, 520, 740, yg);
-      lab(G, 482, 336, "D", "rl-s s-c", "middle", 22); lab(G, 548, 336, "B", "rl-s s-c", "middle", 22); lab(G, 566, 530, "R", "rl-s s-c", "start", 22); lab(G, 618, 336, "N", "rl-s s-c", "middle", 22); lab(G, 636, 456, "C₀", "rl-s s-c", "start", 22); lab(G, 676, 336, "C₂", "rl-s s-c", "middle", 22); lab(G, 758, 484, "R₂", "rl-s s-c", "start", 22);
+      lab(G, 482, 336, "D", "rl-s s-c", "middle", 22); lab(G, 548, 336, "B", "rl-s s-c", "middle", 22); lab(G, 580, 540, "R", "rl-s s-c", "start", 22); lab(G, 618, 336, "N", "rl-s s-c", "middle", 22); lab(G, 646, 470, "C₀", "rl-s s-c", "start", 22); lab(G, 676, 336, "C₂", "rl-s s-c", "middle", 22); lab(G, 758, 484, "R₂", "rl-s s-c", "start", 22);
       lab(G, 217, 262, "étage 1", "rl-l s-ink", "middle", 26); lab(G, 617, 262, "étage 2", "rl-l s-ink", "middle", 26);
     }
     w(G, 185, yg, 800, yg, "k-dim", 3); masse(G, 548, yg);

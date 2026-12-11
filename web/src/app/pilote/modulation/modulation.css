@@ -65,10 +65,17 @@
 /* seize parties dans la barre du haut : des noms courts, jamais tronqués ; le titre est long, la filière se tait avant la largeur 1500 */
 .pilote[data-pilote="modulation"] .beats { gap: 4px; }
 @media (max-width: 1500px) and (min-width: 900px) {
-  .pilote[data-pilote="modulation"] .pilote-barre { gap: 14px; }
+  .pilote[data-pilote="modulation"] .pilote-barre { gap: 14px; flex-wrap: wrap; row-gap: 8px; }
   .pilote[data-pilote="modulation"] .pilote-titre strong { font-size: 1.0625rem; }
   .pilote[data-pilote="modulation"] .pilote-filieres { display: none; }
-  .pilote[data-pilote="modulation"] .beats { gap: 3px; }
+  .pilote[data-pilote="modulation"] .beats { gap: 6px; order: 3; flex-basis: 100%; }
 }
 /* un énoncé de sujet, cité tel quel : plus serré, pour que la question et ses trois options restent à l'écran */
 .pilote[data-pilote="modulation"] .mo-copie { padding: 8px 12px; font-size: 1rem; line-height: 1.4; gap: 6px; margin: 2px 0 12px; }
+
+/* téléphone : le titre est la seule ligne de la barre à ne pas passer à la ligne (white-space: nowrap dans pilote.css,
+   feuille PARTAGÉE) ; il fait déborder la page. On le laisse passer à la ligne ici seulement. */
+@media (max-width: 899px) {
+  .pilote[data-pilote="modulation"] .pilote-titre { white-space: normal; flex-wrap: wrap; min-width: 0; }
+  .pilote[data-pilote="modulation"] .pilote-barre { min-width: 0; }
+}

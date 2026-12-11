@@ -137,7 +137,7 @@ scene("courbe", {
 
     /* ----- le détecteur ----- */
     const D0 = this.D = E("g", {}, g);
-    this.dBand = E("g", {}, D0);
+    this.dBand = E("g", { transform: "translate(0 16)" }, D0);
     this.dGr = E("g", {}, D0);
     this.dClip = E("g", { "clip-path": "url(#moclip-ecran)" }, D0);
     this.dEnv = E("path", { class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "9 9" }, this.dClip);
@@ -156,19 +156,20 @@ scene("courbe", {
     const fil = (x1, y1, x2, y2) => line(B, "k-ink", 4, { x1, y1, x2, y2 });
     E("circle", { cx: 90, cy: 168, r: 24, class: "nofill k-ink", "stroke-width": 4 }, B);
     E("path", { d: "M76 168 q7 -14 14 0 t14 0", class: "nofill k-ink", "stroke-width": 3.5 }, B);
-    fil(90, 144, 90, 128); fil(90, 128, 150, 128); fil(90, 192, 90, 218); fil(90, 218, 720, 218);
+    fil(90, 144, 90, 128); fil(90, 128, 150, 128); fil(90, 192, 90, 218); fil(90, 218, 420, 218);
     E("path", { d: "M150 112 L150 144 L184 128 Z", class: "s-ink" }, B); fil(188, 112, 188, 144); fil(184, 128, 330, 128);
     lab(B, 168, 106, "D", "rl-l s-ink", "middle", 26);
     // R
     fil(300, 128, 300, 150); E("rect", { x: 288, y: 150, width: 24, height: 44, class: "nofill k-ink", "stroke-width": 4 }, B); fil(300, 194, 300, 218);
     lab(B, 330, 178, "R", "rl-l s-ink", "start", 26);
     // C en parallèle
-    fil(380, 128, 380, 164); fil(360, 164, 400, 164); fil(360, 180, 400, 180); fil(380, 180, 380, 218);
-    lab(B, 412, 178, "C", "rl-l s-ink", "start", 26);
-    fil(300, 128, 380, 128); fil(380, 128, 440, 128);
+    this.dCap = E("g", {}, B);
+    line(this.dCap, "k-ink", 4, { x1: 380, y1: 128, x2: 380, y2: 164 }); line(this.dCap, "k-ink", 4, { x1: 360, y1: 164, x2: 400, y2: 164 }); line(this.dCap, "k-ink", 4, { x1: 360, y1: 180, x2: 400, y2: 180 }); line(this.dCap, "k-ink", 4, { x1: 380, y1: 180, x2: 380, y2: 218 });
+    lab(this.dCap, 412, 178, "C", "rl-l s-ink", "start", 26);
+    fil(300, 128, 380, 128);
     this.dHp = E("g", {}, B);
     const H = this.dHp;
-    line(H, "k-ink", 4, { x1: 440, y1: 128, x2: 480, y2: 128 }); line(H, "k-ink", 4, { x1: 480, y1: 108, x2: 480, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 108, x2: 496, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 128, x2: 620, y2: 128 });
+    line(H, "k-ink", 4, { x1: 420, y1: 218, x2: 720, y2: 218 }); line(H, "k-ink", 4, { x1: 380, y1: 128, x2: 480, y2: 128 }); line(H, "k-ink", 4, { x1: 480, y1: 108, x2: 480, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 108, x2: 496, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 128, x2: 620, y2: 128 });
     lab(H, 488, 98, "C_{2}", "rl-l s-ink", "middle", 26);
     line(H, "k-ink", 4, { x1: 590, y1: 128, x2: 590, y2: 150 }); E("rect", { x: 578, y: 150, width: 24, height: 44, class: "nofill k-ink", "stroke-width": 4 }, H); line(H, "k-ink", 4, { x1: 590, y1: 194, x2: 590, y2: 218 });
     lab(H, 620, 178, "R_{2}", "rl-l s-ink", "start", 26);
@@ -265,8 +266,8 @@ scene("courbe", {
       show(this.aP, AB && !noir ? 1 : 0);
       this.aU.setAttribute("d", AB || Av ? courbe((t) => uMsg(t, p.U0, p.Sm, p.fs), 0, tmax, X, YA, 400) : ""); this.aU.style.strokeDashoffset = 0; show(this.aU, (AB || Av) && !noir ? 1 : 0);
       show(this.aZ0, Av && !noir ? 1 : 0); setT(this.aZ0, SX0 - 10, YC + 8);
-      setT(this.aLp, X(2.0 * BASE_T), YB0 + 1.0 * DYD + 4); show(this.aLp, AB && !noir ? 1 : 0);
-      setT(this.aLu, X(2.0 * BASE_T), YA(uMsg(2.5 * BASE_T, p.U0, p.Sm, p.fs)) + 34); show(this.aLu, AB && !noir ? 1 : 0);
+      setT(this.aLp, X(tmax) + 14, YB0 + 8); show(this.aLp, AB && !noir ? 1 : 0);
+      setT(this.aLu, X(tmax) + 14, YA(uMsg(0, p.U0, p.Sm, p.fs)) + 8); show(this.aLu, AB && !noir ? 1 : 0);
       // l'enveloppe (haut et bas), le fantôme de départ, u_s pour U₀ = 0, la forme de s(t)
       const up = (u0, sm) => (t) => Math.abs(ampS(t, u0, sm, p.fs)), dn = (u0, sm) => (t) => -Math.abs(ampS(t, u0, sm, p.fs));
       this.aEnv[0].setAttribute("d", courbe(up(p.U0, p.Sm), 0, tmax, X, YS, 360)); this.aEnv[1].setAttribute("d", courbe(dn(p.U0, p.Sm), 0, tmax, X, YS, 360));
@@ -289,7 +290,7 @@ scene("courbe", {
       setFx(this.aVextT[1], `${d1(umin)} V`); setT(this.aVextT[1], X(1.5 * TS_), YS(umin) - 12); show(this.aVext, S && !noir ? clamp(p.vext, 0, 1) : 0);
       setL(this.aAlL, X(0), YS(Am), X(tmax), YS(Am)); setFx(this.aAlT, `*A* = ${d1(Am)} V`); setT(this.aAlT, X(1.5 * TS_), YS(Am) - 12); show(this.aAl, S && !noir ? clamp(p.aline, 0, 1) : 0);
       // les cotes de la voie A : le niveau moyen U₀ et l'excursion S_m
-      setL(this.aCotU, X(0), YA(p.U0), X(tmax), YA(p.U0)); setFx(this.aCotUt, `*U*_{0} = ${d1(p.U0)} V`); setT(this.aCotUt, X(tmax) - 10, YA(p.U0) - 12);
+      setL(this.aCotU, X(0), YA(p.U0), X(tmax), YA(p.U0)); setFx(this.aCotUt, `*U*_{0} = ${d1(p.U0)} V`); setT(this.aCotUt, X(TS_ / 2), YA(p.U0) - 12); this.aCotUt.setAttribute("text-anchor", "middle");
       this.aCotS.set(X(TS_), YA(p.U0), X(TS_), YA(p.U0 + p.Sm), X(TS_) + 16, (YA(p.U0) + YA(p.U0 + p.Sm)) / 2 + 8, `*S*_{m} = ${d1(p.Sm)} V`);
       this.aCotS.l.setAttribute("marker-start", "url(#moarwA)"); this.aCotS.l.setAttribute("marker-end", "url(#moarwA)");
       show(this.aCot, Av && !noir ? clamp(p.cotes, 0, 1) : 0);
@@ -319,7 +320,7 @@ scene("courbe", {
       this.dUc.style.strokeDashoffset = 1000 * (1 - clamp(p.uc, 0, 1)); this.dOut.style.strokeDashoffset = 1000 * (1 - clamp(p.sortie, 0, 1));
       const sor = clamp(p.sortie, 0, 1);
       show(this.dUs, 1 - 0.7 * clamp(p.diode + p.uc, 0, 1)); show(this.dVr, clamp(p.diode, 0, 1) * (1 - sor)); this.dUc.style.opacity = 1 - 0.7 * sor;
-      show(this.dHp, clamp(p.hp, 0, 1)); show(this.dRup, p.rup);
+      show(this.dHp, clamp(p.hp, 0, 1)); show(this.dRup, p.rup); show(this.dCap, p.capa);
       setFx(this.dRupR, `*R* = ${fr(p.R / 1e3, p.R < 1000 ? 1 : p.R < 10000 ? 1 : 0)} kΩ`); setFx(this.dRupC, `*C* = ${fr(C_DET * 1e9, 0)} nF`);
       setFx(this.dLect, `*τ* = *RC* = ${fr(tauDe(p.R) * MS, tauDe(p.R) < 1e-3 ? 2 : 1)} ms`); show(this.dLect, p.lect);
       a = p.tit || "Retrouver le message";
@@ -344,12 +345,12 @@ scene("courbe", {
       this.bU.setAttribute("d", courbe((ms) => S23.uMsg(ms * 1e-3) * Math.cos((2 * Math.PI * ms * 1e-3) / S23.Tp), 0, S23.nx, X, Y, 1400));
       const px = X(7), py = yc - 2 * dy;
       setL(this.bLv, px, py, px, py - dy + 4); setL(this.bLh, px, py, px + dx - 4, py);
-      setT(this.bLvT, px - 12, py - dy / 2 + 8); setT(this.bLhT, px + dx / 2, py + 34);
+      setT(this.bLvT, px - 12, py - dy / 2 + 8); setT(this.bLhT, px + 12, py - 12); this.bLhT.setAttribute("text-anchor", "start");
       setR(this.bEt, px - 52, py - dy - 22, 52 + dx + 26, dy + 70); show(this.bEt, p.etal);
       const yT = yc + 3.55 * dy;
       this.bTs.set(X(0), yT, X(5), yT, X(2.5), yT - 12, "*T*_{s}"); show(this.bTs.g, clamp(p.rep, 0, 1));
-      const yP = yc - 2.45 * dy;
-      this.bTp.set(X(2), yP, X(3), yP, X(2.5), yP - 12, "1 division : 4 oscillations"); show(this.bTp.g, clamp(p.rep - 1, 0, 1));
+      const yP = yc - 1.9 * dy;
+      this.bTp.set(X(2), yP, X(3), yP, X(2.5), yP - 12, "4 oscillations"); show(this.bTp.g, clamp(p.rep - 1, 0, 1));
       setL(this.bExtL[0], X(0), Y(S23.Umax), X(S23.nx), Y(S23.Umax)); setL(this.bExtL[1], X(0), Y(S23.Umin), X(S23.nx), Y(S23.Umin));
       setFx(this.bExtT[0], `${fr(S23.Umax, 0)} V`); setT(this.bExtT[0], x0 - 10, Y(S23.Umax) + 8); setFx(this.bExtT[1], `${fr(S23.Umin, 0)} V`); setT(this.bExtT[1], x0 - 10, Y(S23.Umin) + 8);
       show(this.bExt, p.bext);
@@ -398,8 +399,8 @@ scene("courbe", {
     if (mode === "am") {
       const k = clamp(p.raies, 0, 1), hu = 120;                          // 120 px par volt
       const lst = [[p.Fa - p.fa, RAIE_LAT, "*F*_{p} − *f*_{s}"], [p.Fa, A_AM, "*F*_{p}"], [p.Fa + p.fa, RAIE_LAT, "*F*_{p} + *f*_{s}"]];
-      this.pR.forEach((r, j) => { const [f, v, nom] = lst[j]; raie(r, f, hu * v * k, hu, nom); show(r.l, 1); show(r.t, clamp(p.noms, 0, 1) * (k > 0.99 ? 1 : 0)); });
-    } else if (mode === "stations") {
+      this.pR.forEach((r, j) => { const [f, v, nom] = lst[j]; raie(r, f, hu * v * k, hu, nom); show(r.l, k > 0.001 ? 1 : 0); show(r.t, clamp(p.noms, 0, 1) * (k > 0.99 ? 1 : 0)); });
+    } else if (mode === "stations" || mode === "accord") {
       const k = clamp(p.raies, 0, 1), hu = 150, bo = clamp(p.bouchon, 0, 1);
       this.pR.forEach((r, j) => { const st = STATIONS[j], f = bo * (st.F === N0_BOUCHON ? 0 : 1 - RESTE_BOUCHON) ; const h = hu * st.h * k * (1 - f); raie(r, st.F, h, hu, `${fr(st.F / 1e3, 0)} kHz`); show(r.l, 1); show(r.t, 1); });
     } else if (mode === "voix") {

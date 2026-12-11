@@ -83,10 +83,10 @@ function ecran({ L, f, sensV, baseMs, aria, n = 900 }) {
     const px = x0 + 7 * dx, py = yc - 2 * dy;
     g += ln(px, py, px, py - dy + 3, 1, 2.2, ENCRE) + ln(px, py, px + dx - 3, py, 1, 2.2, ENCRE);
     g += `<path d="M${px - 4} ${py - dy + 11} L${px} ${py - dy + 2} L${px + 4} ${py - dy + 11}" fill="none" stroke="${ENCRE}" stroke-width="2"/><path d="M${px + dx - 11} ${py - 4} L${px + dx - 2} ${py} L${px + dx - 11} ${py + 4}" fill="none" stroke="${ENCRE}" stroke-width="2"/>`;
-    g += txt(px - 6, py - dy / 2 + 5, `${f1(sensV)} V`, "end", ENCRE, 14) + txt(px + dx / 2, py + 18, `${f1(baseMs)} ms`, "middle", ENCRE, 14);
-    g += txt(x0 - 4, yc + 5, "0", "end", ENCRE, 13);
-  } else g += txt(x0 + nx * dx, y0 + ny * dy + 20, `${f1(sensV)} V par division · ${f1(baseMs)} ms par division`, "end", ENCRE, 14);
-  return svg(x0 + nx * dx + 8, y0 + ny * dy + 28, aria, g);
+    g += txt(px - 6, py - dy / 2 + 6, `${f1(sensV)} V`, "end", ENCRE, 19) + txt(px + 4, py - 8, `${f1(baseMs)} ms`, "start", ENCRE, 19);
+    g += txt(x0 - 4, yc + 6, "0", "end", ENCRE, 18);
+  } else g += txt(x0 + nx * dx, y0 + ny * dy + 24, `${f1(sensV)} V · ${f1(baseMs)} ms par division`, "end", ENCRE, 19);
+  return svg(x0 + nx * dx + 8, y0 + ny * dy + 34, aria, g);
 }
 
 /* =====================================================================================================
@@ -192,13 +192,13 @@ export const EXERCICES = [
       qs.push(nombre("Calculer le taux de modulation $m$.", mm, TOL, "", "$m=\\dfrac{S_m}{U_0}$.",
         pieges(mm, TOL, [{ v: U0 / Sm, fb: "Tu as renversé le rapport. Le taux est $m=S_m/U_0$, pas $U_0/S_m$.", erreur: "m = U₀/S_m" }, { v: Sm / Pm, fb: "Tu as divisé par l’amplitude de la porteuse. Le taux compare $S_m$ à $U_0$, les deux grandeurs de $u(t)$.", erreur: "m = S_m/P_m" }, { v: Sm, fb: "Tu as oublié de diviser $S_m$ par $U_0$ : $m=S_m/U_0$.", erreur: "S_m non divisé par U₀" }]), "m = S_m/U₀"));
       const bonne = mm < 1 && Fp / fs >= 10, sourcem = mm >= 1;
-      const rep = bonne ? "oui : $m<1$ et la porteuse est très rapide devant le message" : sourcem ? "non : $m>1$, l’enveloppe se replie" : "non : la porteuse n’est pas assez rapide devant le message";
+      const rep = bonne ? "de bonne qualité : $m<1$ et la porteuse est très rapide devant le message" : sourcem ? "surmodulée : $m>1$, l’enveloppe se replie" : "de mauvaise qualité : la porteuse n’est pas assez rapide devant le message";
       const autres = [
-        { t: "oui : $m<1$ et la porteuse est très rapide devant le message", fb: sourcem ? "Ici $m>1$ : $U_0+s(t)$ devient négative et l’enveloppe se replie." : "Ici la fréquence de la porteuse n’est pas très grande devant celle du message : les sommets ne dessinent plus l’enveloppe.", erreur: sourcem ? "surmodulation jugée bonne ou réparable" : "fréquence de la porteuse et du message confondues" },
-        { t: "non : $m>1$, l’enveloppe se replie", fb: sourcem ? "" : `Ici $m=${nb(mm, 2)}<1$ : $U_0+s(t)$ reste positive, l’enveloppe ne se replie pas.`, erreur: "surmodulation jugée bonne ou réparable" },
-        { t: "non : la porteuse n’est pas assez rapide devant le message", fb: `Ici $${N.Fp}/${N.fs}=${nb(Fp / fs, 0)}$ : la porteuse est très rapide devant le message.`, erreur: "fréquence de la porteuse et du message confondues" },
+        { t: "de bonne qualité : $m<1$ et la porteuse est très rapide devant le message", fb: sourcem ? "Ici $m>1$ : $U_0+s(t)$ devient négative et l’enveloppe se replie." : "Ici la fréquence de la porteuse n’est pas très grande devant celle du message : les sommets ne dessinent plus l’enveloppe.", erreur: sourcem ? "surmodulation jugée bonne ou réparable" : "fréquence de la porteuse et du message confondues" },
+        { t: "surmodulée : $m>1$, l’enveloppe se replie", fb: sourcem ? "" : `Ici $m=${nb(mm, 2)}<1$ : $U_0+s(t)$ reste positive, l’enveloppe ne se replie pas.`, erreur: "surmodulation jugée bonne ou réparable" },
+        { t: "de mauvaise qualité : la porteuse n’est pas assez rapide devant le message", fb: `Ici $${N.Fp}/${N.fs}=${nb(Fp / fs, 0)}$ : la porteuse est très rapide devant le message.`, erreur: "fréquence de la porteuse et du message confondues" },
       ].filter((o) => o.t !== rep);
-      qs.push(qcm(h, "La modulation est-elle de bonne qualité ?", rep, autres, "les conditions d’une modulation de bonne qualité"));
+      qs.push(qcm(h, "La modulation est…", rep, autres, "les conditions d’une modulation de bonne qualité"));
       corr.push({ tex: `A=k\\,P_m\\,U_0=${nb(k, 2)}\\times${nb(Pm, 1)}\\times${nb(U0, 1)}=${nb(A, 3)}\\ ${m("V")}`, r: "la mise en facteur" }, { tex: `m=\\dfrac{S_m}{U_0}=\\dfrac{${nb(Sm, 1)}}{${nb(U0, 1)}}=${nb(mm, 3)}`, r: "le taux de modulation" }, { t: `${N.Fp}/${N.fs} = ${nb(Fp / fs, 0)}. La réponse : ${rep.replace(/\$/g, "")}.` });
       return { enonce, questions: qs, correction: corr };
     },
@@ -219,9 +219,9 @@ export const EXERCICES = [
         const t = tire(() => { const U0 = h.pick([1, 1.5, 2, 2.5, 3]) * sU, Sm = h.pick([0.5, 1, 1.5, 2, 2.5]) * sU, Pm = h.pick([0.5, 1, 1.5]) * sP; return { U0, Sm, Pm }; }, (x) => x.Sm < x.U0 && x.U0 + x.Sm <= 3.5 * sU);
         const { U0, Sm, Pm } = t, dtp = (Ts * base) / ratio, Tsms = Ts * base, fsH = 1000 / Tsms, FpH = 1000 / dtp;
         const nx = 10, dx = 56, dy = 26, x0 = 14, y0 = 12, h2 = 4 * dy;
-        const fig = `<g>${grille(x0, y0, nx, 4, dx, dy)}${trace(x0, y0 + 2 * dy, dx, dy, nx, (x) => (Pm / sP) * Math.cos(2 * Math.PI * x * (ratio / Ts)), 800)}${grille(x0, y0 + h2 + 24, nx, 4, dx, dy, false)}${ln(x0, y0 + 2 * h2 + 24, x0 + nx * dx, y0 + 2 * h2 + 24, 1, 1.8, GRIS)}${trace(x0, y0 + 2 * h2 + 24, dx, dy, nx, (x) => (U0 + Sm * Math.cos((2 * Math.PI * x) / Ts)) / sU, 400)}${txt(x0 + nx * dx, y0 + 2 * h2 + 48 + 14, `entrée 1 : ${f1(sP)} V par division · entrée 2 : ${f1(sU)} V par division · ${f1(base)} ms par division`, "end", ENCRE, 13)}${txt(x0 - 2, y0 + 2 * dy + 5, "0", "end", ENCRE, 12)}${txt(x0 - 2, y0 + 2 * h2 + 24 + 5, "0", "end", ENCRE, 12)}${txt(x0 + 6, y0 + 14, "entrée 1", "start", ENCRE, 13)}${txt(x0 + 6, y0 + h2 + 24 + 14, "entrée 2", "start", ENCRE, 13)}</g>`;
+        const fig = `<g>${grille(x0, y0, nx, 4, dx, dy)}${trace(x0, y0 + 2 * dy, dx, dy, nx, (x) => (Pm / sP) * Math.cos(2 * Math.PI * x * (ratio / Ts)), 800)}${grille(x0, y0 + h2 + 24, nx, 4, dx, dy, false)}${ln(x0, y0 + 2 * h2 + 24, x0 + nx * dx, y0 + 2 * h2 + 24, 1, 1.8, GRIS)}${trace(x0, y0 + 2 * h2 + 24, dx, dy, nx, (x) => (U0 + Sm * Math.cos((2 * Math.PI * x) / Ts)) / sU, 400)}${txt(x0 - 2, y0 + 2 * dy + 6, "0", "end", ENCRE, 17)}${txt(x0 - 2, y0 + 2 * h2 + 24 + 6, "0", "end", ENCRE, 17)}${txt(x0 + 8, y0 + 20, "entrée 1", "start", ENCRE, 18)}${txt(x0 + 8, y0 + h2 + 44, "entrée 2", "start", ENCRE, 18)}</g>`;
         // la deuxième trace est posée de façon que son zéro soit sur la ligne médiane de sa grille
-        const figure = svg(x0 + nx * dx + 8, y0 + 2 * h2 + 70, "Deux entrées du multiplieur, chacune sur son écran", fig);
+        const figure = svg(x0 + nx * dx + 8, y0 + 2 * h2 + 34, "Deux entrées du multiplieur, chacune sur son écran", fig);
         const mm = Sm / U0;
         const qs = [
           nombre("Quelle est la fréquence $F_p$ de la porteuse, en kilohertz ?", FpH, LU, "kHz", "Combien d’oscillations de l’entrée 1 tiennent dans une division, et quelle est la durée d’une division ?",
@@ -233,8 +233,8 @@ export const EXERCICES = [
           nombre("Quelle est la valeur de $U_0$, en volts ?", U0, LU, "V", "$U_0$ est le niveau moyen de l’entrée 2, au-dessus de son zéro.",
             pieges(U0, LU, [{ v: U0 + Sm, fb: "Tu as lu le maximum de l’entrée 2. $U_0$ est son niveau moyen.", erreur: "écart crête à crête pris pour l’amplitude" }, { v: U0 / sU, fb: "Tu as oublié la sensibilité de l’entrée : " + f1(sU) + " V par division.", erreur: "sensibilité verticale ou base de temps oubliée" }]), "U₀ lue sur l’entrée 2"),
         ];
-        const rep = mm < 1 ? "oui : $m<1$" : "non";
-        return { enonce: `<p>L’oscilloscope montre les deux tensions envoyées sur le multiplieur : la porteuse $p(t)$ sur l’entrée 1, et $u(t)=U_0+S_m\\cos(2\\pi f_s t)$ sur l’entrée 2. Chaque entrée a son zéro.</p>${figure}`,
+        const rep = mm < 1 ? "de bonne qualité : $m<1$" : "surmodulée : $m>1$";
+        return { enonce: `<p>L’oscilloscope montre les deux tensions envoyées sur le multiplieur : la porteuse $p(t)$ sur l’entrée 1, et $u(t)=U_0+S_m\\cos(2\\pi f_s t)$ sur l’entrée 2. Chaque entrée a son zéro. Sensibilités verticales : ${f1(sP)} V par division sur l’entrée 1 et ${f1(sU)} V par division sur l’entrée 2 ; base de temps : ${f1(base)} ms par division.</p>${figure}`,
           questions: [...qs.slice(0, 3), qs[3], nombre("Calculer le taux de modulation $m$.", mm, LU, "", "$m=\\dfrac{S_m}{U_0}$.", pieges(mm, LU, [{ v: U0 / Sm, fb: "Tu as renversé le rapport : $m=S_m/U_0$.", erreur: "m inversé ou rapport des extrema" }, { v: Sm / (U0 + Sm), fb: "Tu as divisé par le maximum de l’entrée 2. Le taux est $S_m/U_0$.", erreur: "m avec U_max seul au dénominateur" }]), "m = S_m/U₀")],
           correction: [{ t: `Entrée 1 : $T_p=${nb(dtp, 4)}\\ \\mathrm{ms}$, donc $F_p=${nb(FpH, 2)}\\ \\mathrm{kHz}$. Entrée 2 : $T_s=${nb(Tsms, 3)}\\ \\mathrm{ms}$, donc $f_s=${nb(fsH, 1)}\\ \\mathrm{Hz}$.` }, { tex: `U_0=${nb(U0, 2)}\\ ${m("V")}\\ ;\\ S_m=${nb(Sm, 2)}\\ ${m("V")}`, r: "niveau moyen et hauteur au-dessus de ce niveau, avec la sensibilité" }, { tex: `m=\\dfrac{S_m}{U_0}=${nb(mm, 3)}`, r: "le taux de modulation" }, { t: `Réponse : ${rep.replace(/\$/g, "")}.` }] };
       }
@@ -262,8 +262,8 @@ export const EXERCICES = [
       if (sur) {
         qs.push(nombre("Quelle est la valeur de $U_{\\max}$, en volts ?", Umax, LU, "V", "$U_{\\max}$ est la hauteur des renflements.",
           pieges(Umax, LU, [{ v: t.Umax, fb: "Tu as oublié la sensibilité verticale.", erreur: "sensibilité verticale ou base de temps oubliée" }, { v: 2 * Umax, fb: "Tu as lu l’écart crête à crête.", erreur: "écart crête à crête pris pour l’amplitude" }]), "U_max lue sur la figure"));
-        qs.push(qcm(h, "La modulation est-elle de bonne qualité ?", "non : surmodulation, l’enveloppe se replie sur elle-même",
-          [{ t: "oui : l’enveloppe a bien la forme du message", fb: "Regarde les resserrements : l’enveloppe touche zéro puis remonte, elle se replie. Elle ne reproduit plus le message.", erreur: "enveloppe repliée lue comme une enveloppe juste" }, { t: "oui : $m$ calculé par les extrema est inférieur à 1", fb: "Avec une enveloppe repliée, les extrema ne donnent plus le taux : il dépasse 1, et la modulation est surmodulée.", erreur: "enveloppe repliée lue comme une enveloppe juste" }], "la surmodulation lue sur un écran"));
+        qs.push(qcm(h, "La modulation est…", "surmodulée : l’enveloppe se replie sur elle-même",
+          [{ t: "de bonne qualité : l’enveloppe a bien la forme du message", fb: "Regarde les resserrements : l’enveloppe touche zéro puis remonte, elle se replie. Elle ne reproduit plus le message.", erreur: "enveloppe repliée lue comme une enveloppe juste" }, { t: "de bonne qualité : $m$ calculé par les extrema est inférieur à 1", fb: "Avec une enveloppe repliée, les extrema ne donnent plus le taux : il dépasse 1, et la modulation est surmodulée.", erreur: "enveloppe repliée lue comme une enveloppe juste" }], "la surmodulation lue sur un écran"));
         return { enonce: `<p>L’écran d’un oscilloscope montre la tension modulée $u_s(t)$ à la sortie d’un multiplieur.</p>${fig}`, questions: qs,
           correction: [{ t: `$T_s=${nb(Tsms, 3)}\\ \\mathrm{ms}$ donc $f_s=${nb(fsH, 1)}\\ \\mathrm{Hz}$ ; $${nb(ratio, 0)}$ oscillations par période de l’enveloppe, donc $F_p=${nb(FpH, 2)}\\ \\mathrm{kHz}$.` }, { t: `Les renflements montent à $${nb(Umax, 2)}\\ \\mathrm{V}$. Les resserrements touchent zéro puis remontent : l’enveloppe est repliée, c’est la surmodulation ($m>1$).` }] };
       }
@@ -271,7 +271,7 @@ export const EXERCICES = [
         pieges(mm, LU, [{ v: (Umax - Umin) / Umax, fb: "Tu as divisé par $U_{\\max}$ seul. Le dénominateur est $U_{\\max}+U_{\\min}$.", erreur: "m avec U_max seul au dénominateur" }, { v: Umin / Umax, fb: "Tu as pris le rapport des extrema. Le taux compare l’écart des extrema à leur somme, pas l’un à l’autre.", erreur: "m inversé ou rapport des extrema" }]), "m par les extrema"));
       const Aval = (Umax + Umin) / 2;
       // la dernière question n'a de sens qu'avec deux options au moins : on garde « oui » et deux « non »
-      qs.push(qcm(h, "La modulation est-elle de bonne qualité ?", "oui : $m<1$ et la porteuse est très rapide devant le message", [{ t: "non : $m>1$, l’enveloppe se replie", fb: `Ici $m=${nb(mm, 2)}<1$ : l’enveloppe ne se replie pas.`, erreur: "enveloppe repliée lue comme une enveloppe juste" }, { t: "non : la porteuse n’est pas assez rapide devant le message", fb: `Ici $F_p/f_s=${nb(ratio, 0)}$ : la porteuse est rapide devant le message.`, erreur: "fréquence de la porteuse et du message échangées" }], "les conditions de qualité de la modulation"));
+      qs.push(qcm(h, "La modulation est…", "de bonne qualité : $m<1$ et la porteuse est très rapide devant le message", [{ t: "surmodulée : $m>1$, l’enveloppe se replie", fb: `Ici $m=${nb(mm, 2)}<1$ : l’enveloppe ne se replie pas.`, erreur: "enveloppe repliée lue comme une enveloppe juste" }, { t: "de mauvaise qualité : la porteuse n’est pas assez rapide devant le message", fb: `Ici $F_p/f_s=${nb(ratio, 0)}$ : la porteuse est rapide devant le message.`, erreur: "fréquence de la porteuse et du message échangées" }], "les conditions de qualité de la modulation"));
       return { enonce: `<p>L’écran d’un oscilloscope montre la tension modulée $u_s(t)$ à la sortie d’un multiplieur${L ? " ; le repère en L donne la valeur d’une division, en volts et en millisecondes" : ""}.</p>${fig}`, questions: qs,
         correction: [{ t: `$T_s=${nb(Ts, 0)}$ divisions $\\times ${nb(base, 1)}\\ \\mathrm{ms}=${nb(Tsms, 3)}\\ \\mathrm{ms}$, donc $f_s=${nb(fsH, 1)}\\ \\mathrm{Hz}$ ; $${nb(ratio, 0)}$ oscillations par période de l’enveloppe, donc $F_p=${nb(FpH, 2)}\\ \\mathrm{kHz}$.` }, { tex: `m=\\dfrac{U_{\\max}-U_{\\min}}{U_{\\max}+U_{\\min}}=\\dfrac{${nb(Umax, 2)}-${nb(Umin, 2)}}{${nb(Umax, 2)}+${nb(Umin, 2)}}=${nb(mm, 3)}`, r: `$U_{\\max}=${nb(t.Umax, 1)}\\times${nb(sens, 1)}$ V et $U_{\\min}=${nb(t.Umin, 1)}\\times${nb(sens, 1)}$ V` }, { t: `Ici $m<1$ et $F_p/f_s=${nb(ratio, 0)}$ : la modulation est de bonne qualité. (Pour information, $A=${nb(Aval, 2)}\\ \\mathrm{V}$.)` }] };
     },
@@ -368,12 +368,12 @@ export const EXERCICES = [
       /* forme 2010 N : la bobine et la plage de capacité sont données ; la station est-elle captée ? */
       const { L, Ca, Cb, F } = tire(() => { const L = h.pick([2, 5, 10]) * 1e-3, Ca = h.pick([20, 50, 100]) * 1e-12, Cb = Ca * h.pick([3, 4]); const F = h.pick([300, 400, 540, 700, 900, 1200]) * 1e3; return { L, Ca, Cb, F }; }, (x) => { const c = Cc(x.L, x.F); return c > 0 && !prox(c, x.Ca, 0.06) && !prox(c, x.Cb, 0.06) && c >= 5e-12 && c <= 5e-9; });
       const Creq = Cc(L, F), dedans = Creq >= Ca && Creq <= Cb, cu = Creq >= 1e-9 ? ["nF", 1e9] : ["pF", 1e12];
-      const rep = dedans ? "captée : $C$ est dans la plage" : Creq > Cb ? "non captée : $C$ est au-dessus de la plage" : "non captée : $C$ est au-dessous de la plage";
-      const tous = ["captée : $C$ est dans la plage", "non captée : $C$ est au-dessus de la plage", "non captée : $C$ est au-dessous de la plage"];
+      const rep = dedans ? "captée : $C$ est dans la plage" : Creq > Cb ? "manquée : $C$ est au-dessus de la plage" : "manquée : $C$ est au-dessous de la plage";
+      const tous = ["captée : $C$ est dans la plage", "manquée : $C$ est au-dessus de la plage", "manquée : $C$ est au-dessous de la plage"];
       const fbs = { 0: "La capacité nécessaire n’est pas dans la plage du condensateur variable : la station n’est pas captée.", 1: `Ici la capacité nécessaire est ${tx(Creq * cu[1], 3)} ${cu[0]} : elle est ${Creq > Cb ? "au-dessus" : "au-dessous"} de la plage, pas ${Creq > Cb ? "au-dessous" : "au-dessus"}.`, 2: `Ici la capacité nécessaire est ${tx(Creq * cu[1], 3)} ${cu[0]} : elle est ${Creq > Cb ? "au-dessus" : "au-dessous"} de la plage, pas ${Creq > Cb ? "au-dessous" : "au-dessus"}.` };
       const q1 = nombre(`Quelle capacité $C$ faut-il pour capter la station de porteuse $F=${fU(F)}$, en ${cu[0]} ?`, Creq * cu[1], TOL, cu[0], "$C=\\dfrac{1}{4\\pi^2LF^2}$.",
         pieges(Creq * cu[1], TOL, [{ v: (1 / (L * F * F)) * cu[1], fb: "Tu as oublié $4\\pi^2$ : $C=\\dfrac{1}{4\\pi^2LF^2}$.", erreur: "4π² oublié dans la formule de l’accord" }, { v: (1 / (4 * pi2 * L * F)) * cu[1], fb: "Tu as laissé la fréquence à la puissance 1 : elle est au carré.", erreur: "fréquence non élevée au carré" }]), "C d’accord pour une station");
-      const q2 = qcm(h, "La station est-elle captée ?", rep, tous.filter((x) => x !== rep).map((t, i) => ({ t, fb: fbs[dedans ? 0 : (i + 1)], erreur: "C₁ et C₂ échangés" })), "la station captée ou non par le circuit bouchon");
+      const q2 = qcm(h, "La station est…", rep, tous.filter((x) => x !== rep).map((t, i) => ({ t, fb: fbs[dedans ? 0 : (i + 1)], erreur: "C₁ et C₂ échangés" })), "la station captée ou non par le circuit bouchon");
       return { enonce: `<p>Le circuit bouchon d’un récepteur a une bobine $L=${lU(L)}$ et un condensateur variable, réglable de $${cU(Ca)}$ à $${cU(Cb)}$.${note}</p>`, questions: [q1, q2],
         correction: [{ tex: `C=\\dfrac{1}{4\\pi^{2}L\\,F^{2}}=${sci(Creq, 3)}\\ ${m("F")}`, r: "la capacité d’accord" }, { t: `Plage : de ${tx(Ca * cu[1], 3)} à ${tx(Cb * cu[1], 3)} ${cu[0]}. Réponse : ${rep.replace(/\$/g, "")}.` }] };
     },
@@ -382,7 +382,7 @@ export const EXERCICES = [
   /* 6 : le détecteur d'enveloppe (P, niveau 3) : forme 2025 N, choix de R, tracés de u_C */
   {
     id: "detection",
-    titre: "Le détecteur d’enveloppe : τ, T_p et T_s",
+    titre: "Le détecteur d’enveloppe : constante de temps et périodes",
     niveau: 3,
     capacites: C("1.3.4.17", "1.3.4.19", "1.3.4.16", "1.3.4.12"),
     erreurs: ["demi-condition : τ ≫ T_p seul", "condition inversée : τ ≪ T_p", "plus grand, c’est mieux : τ ≥ T_s", "T_p et T_s échangés", "kΩ, nF, kHz ou µF non convertis", "tracé de u_C associé au mauvais τ"],
@@ -399,9 +399,9 @@ export const EXERCICES = [
           return { fp, fs: fsr, Cc, R, Tp, Ts };
         }, (x) => { const R = Math.round(x.R / (10 ** Math.floor(Math.log10(x.R) - 1))) * 10 ** Math.floor(Math.log10(x.R) - 1), tau = R * x.Cc; x.R = R; const ok = cas === "bonne" ? tau >= 10 * x.Tp && tau <= x.Ts / 3 : cas === "grand" ? tau >= x.Ts : tau <= x.Tp; return ok && x.R >= 50 && x.R <= 5e6 && x.Ts >= 30 * x.Tp; });
         const { fp, fs, Cc, R, Tp, Ts } = t, tau = R * Cc;
-        const rep = cas === "bonne" ? "oui : $T_p\\ll\\tau<T_s$" : cas === "grand" ? "non : $\\tau$ dépasse $T_s$" : "non : $\\tau$ n’est pas assez grand devant $T_p$";
-        const tous = [["oui : $T_p\\ll\\tau<T_s$", "Ici $\\tau$ ne remplit pas toute la condition : regarde sa valeur par rapport à $T_p$ et à $T_s$.", cas === "grand" ? "plus grand, c’est mieux : τ ≥ T_s" : "demi-condition : τ ≫ T_p seul"], ["non : $\\tau$ dépasse $T_s$", `Ici $\\tau=${tU(tau)}$ ne dépasse pas $T_s=${tU(Ts)}$.`, "plus grand, c’est mieux : τ ≥ T_s"], ["non : $\\tau$ n’est pas assez grand devant $T_p$", `Ici $\\tau=${tU(tau)}$ est bien plus grand que $T_p=${tU(Tp)}$.`, "condition inversée : τ ≪ T_p"]];
-        const qv = qcm(h, "Aura-t-on une démodulation de bonne qualité ? Justifier.", rep, tous.filter((x) => x[0] !== rep).map(([t0, fb, erreur]) => ({ t: t0, fb, erreur })), "la qualité du détecteur d’enveloppe");
+        const rep = cas === "bonne" ? "de bonne qualité : $T_p\\ll\\tau<T_s$" : cas === "grand" ? "de mauvaise qualité : $\\tau$ dépasse $T_s$" : "de mauvaise qualité : $\\tau$ n’est pas assez grand devant $T_p$";
+        const tous = [["de bonne qualité : $T_p\\ll\\tau<T_s$", "Ici $\\tau$ ne remplit pas toute la condition : regarde sa valeur par rapport à $T_p$ et à $T_s$.", cas === "grand" ? "plus grand, c’est mieux : τ ≥ T_s" : "demi-condition : τ ≫ T_p seul"], ["de mauvaise qualité : $\\tau$ dépasse $T_s$", `Ici $\\tau=${tU(tau)}$ ne dépasse pas $T_s=${tU(Ts)}$.`, "plus grand, c’est mieux : τ ≥ T_s"], ["de mauvaise qualité : $\\tau$ n’est pas assez grand devant $T_p$", `Ici $\\tau=${tU(tau)}$ est bien plus grand que $T_p=${tU(Tp)}$.`, "condition inversée : τ ≪ T_p"]];
+        const qv = qcm(h, "La démodulation est… Justifier.", rep, tous.filter((x) => x[0] !== rep).map(([t0, fb, erreur]) => ({ t: t0, fb, erreur })), "la qualité du détecteur d’enveloppe");
         const qs = [
           nombre("Calculer la constante de temps $\\tau=RC$, en millisecondes.", tau * 1e3, TOL, "ms", "$R$ en ohms, $C$ en farads, $\\tau$ en secondes.",
             pieges(tau * 1e3, TOL, [{ v: tau * 1e6, fb: "Tu as gardé $\\tau$ en microsecondes : la question demande des millisecondes.", erreur: "kΩ, nF, kHz ou µF non convertis" }, { v: tau, fb: "Tu as laissé $\\tau$ en secondes : la question demande des millisecondes.", erreur: "kΩ, nF, kHz ou µF non convertis" }, { v: (R / 1e3) * Cc * 1e3, fb: "Tu as gardé $R$ en kilohms dans le produit : convertis-la en ohms.", erreur: "kΩ, nF, kHz ou µF non convertis" }]), "τ = RC"),

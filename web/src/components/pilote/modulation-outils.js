@@ -233,7 +233,7 @@ export const COURBE0 = {
   // am
   voie: "S", U0, Sm: SM, Fp: FP, fs: FS, tr: 1, att: 0, zero: 0, env: 0, gh: 0, g0: 0, ghS: 0, crochet: 0, ts: 0, cotes: 0, ext: 0, vext: 0, aline: 0, som: 0, lab: 0, noir: 0, plein: 1,
   // detect
-  diode: 0, uc: 0, R: R_PARI, hp: 0, sortie: 0, lect: 0, denv: 0, rup: 0,
+  diode: 0, capa: 1, uc: 0, R: R_PARI, hp: 0, sortie: 0, lect: 0, denv: 0, rup: 0,
   // spectre
   mode: "am", Fa: FP, fa: FS, noms: 0, raies: 0, bande: 0, bouchon: 0, coin: 0, lien: 0,
   // domaines
