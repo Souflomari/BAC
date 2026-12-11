@@ -19,6 +19,7 @@ import { EXERCICES as rlcLibre } from "./rlc-libre.js";
 import { EXERCICES as transformationsNonTotales } from "./transformations-non-totales.js";
 import { EXERCICES as complexes } from "./complexes.js";
 import { EXERCICES as complexes2 } from "./complexes-2.js";
+import { EXERCICES as complexes3 } from "./complexes-3.js";
 import { EXERCICES as acidesBases } from "./acides-bases.js";
 import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
@@ -42,6 +43,7 @@ export const CATALOGUE = {
   "transformations-non-totales": transformationsNonTotales,
   complexes,
   "complexes-2": complexes2,
+  "complexes-3": complexes3,
   "acides-bases": acidesBases,
   dosage,
   "genetique-humaine": genetiqueHumaine,
