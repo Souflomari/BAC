@@ -671,7 +671,7 @@ La passerelle du Millénaire (bible E4 ③) est une résonance mécanique : leç
 12. **Page de l'annexe** : `pc-sm.yaml` se contredit lui-même : l. 528 écrit p. 22, sa note de lecture l. 596 écrit
     « (p. 23) », comme la bible (l. 888) et `verification-pc.md`. L'écart est dans le référentiel, pas dans le plan : à
     trancher sur le scan et à corriger dans la modification séparée qui remplira aussi `notions_app` (§10 point 10).
-13. **Le fichier de format** cité par la demande, `docs/refonte/02-format-lecon-v3.md`, n'existe pas : le format v3
+13. **Le fichier de format** cité par la demande, « 02-format-lecon-v3 », n'existe pas : le format v3
     est dans `02-comprendre-en-profondeur.md` §4.
 14. **Notations des sujets SM** (U_eff, R_T, « Z = R » à la résonance selon la bible l. 902) : non vérifiables, aucun
     sujet ni corrigé SM du régime forcé dans `docs/sujets/` ; §3.3 marqué [À VÉRIFIER sur SM 2026 N].
