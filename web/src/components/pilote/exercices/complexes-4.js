@@ -27,7 +27,7 @@ const D = (s) => `$${s}$`;
 const T = (z) => zStr(z, "tex");
 const dz = (z) => D(T(z));
 const K = (k) => angRed(k);
-const A = (k) => angStr(K(k), "tex");
+const A = (k) => piK(K(k));
 const tirer = (h, f, bon) => {
   for (let i = 0; i < 600; i++) { let r = null; try { r = f(); } catch (e) { r = null; if (typeof process !== "undefined" && process.env && process.env.DEBUG_TIRER) console.error(String(e.message).slice(0, 120)); } if (r && bon(r)) return r; }
   throw new Error("complexes-4 : aucun tirage valide");
@@ -53,7 +53,7 @@ const piQ = (q) => {
   return `${neg ? "-" : ""}${d === 1 ? `${N === 1 ? "" : N}\\pi` : `\\dfrac{${N === 1 ? "" : N}\\pi}{${d}}`}`;
 };
 const piK = (k) => piQ([k, 12]);
-const eK = (k) => `e^{${k < 0 ? "-" : ""}i${piK(Math.abs(k))}}`;
+const eK = (k) => `e^{${k < 0 ? "-" : ""}i${piK(Math.abs(k)).replace(/\\dfrac/g, "\\frac")}}`;
 /** un module quelconque k√m sous forme tex */
 const racMod = (r2) => { const [f, m] = sqrtInt(r2); return m === 1 ? String(f) : `${f === 1 ? "" : f}\\sqrt{${m}}`; };
 const POS = { 1: 0, 2: 1, 3: 2, 6: 3 };
@@ -80,7 +80,7 @@ export const EXERCICES = [
         const pasQ = Q(2, n), Phin = Q(Phi, 12 * n), PhiQ = Q(Phi, 12);
         const dist = (k) => `\\alpha_k = ${piQ(Phin)} + \\dfrac{${k}k\\pi}{${n}}`;
         const ok = dist("2"), f1 = `\\alpha_k = ${piQ(PhiQ)} + \\dfrac{2k\\pi}{${n}}`, f2 = `\\alpha_k = ${piQ(Phin)} + \\dfrac{k\\pi}{${n}}`;
-        const mauvaisMod = n === 2 ? `\\dfrac{${Rr}}{${n}}` : `\\sqrt{${Rr}}`;
+        const mauvaisMod = n === 2 ? `\\dfrac{${Rr}}{${n}}` : racMod(Rr);
         if (n === 2 && Rr / 2 === rho) throw new Error("R/2 = ρ");
         const lst = Array.from({ length: n }, (_, k) => cscal(rho, fromPolar(1, (Phi + 24 * k) / n)));
         if (lst.some((z, k) => !ceq(cpow(z, n), polaireVers(Rr, Phi)))) throw new Error("une solution fausse");
@@ -134,10 +134,10 @@ export const EXERCICES = [
           if (egalesR(T0.f1[1], cible) || egalesR(T0.f2[1], cible) || egalesR(T0.f1[1], T0.f2[1])) throw new Error("un leurre égale la bonne réponse");
           return {
             enonce: `<p>Pour tout réel $x$, la formule de Moivre donne $\\cos ${f === "cos2" ? 2 : 3}x + i\\sin ${f === "cos2" ? 2 : 3}x = ${T0.exp}$.</p>`,
-            questions: [qcm(h, `En développant, quelle est l’expression de $${T0.nom}$ ? (La partie ${T0.part} du développement.)`, D(T0.ok[0]), [faute(D(T0.f1[0]), T0.f1[2], T0.f1[3]), faute(D(T0.f2[0]), T0.f2[2], T0.f2[3])])],
+            questions: [qcm(h, `En développant, quelle est l’expression de $${T0.nom}$ ?`, D(T0.ok[0]), [faute(D(T0.f1[0]), T0.f1[2], T0.f1[3]), faute(D(T0.f2[0]), T0.f2[2], T0.f2[3])])],
             correction: [
               { tex: `${T0.exp} = ${T0.ligne}`, r: "On développe avec le binôme." },
-              { tex: `${T0.nom} = ${T0.ok[0]}`, r: `On garde la partie ${T0.part}, avec $i^2 = -1$ et $i^3 = -i$.` },
+              { tex: `${T0.nom} = ${T0.ok[0]}`, r: `On garde la partie ${T0.part} du développement, avec $i^2 = -1$ et $i^3 = -i$.` },
             ],
           };
         }
@@ -170,11 +170,12 @@ export const EXERCICES = [
               [fmt(mod(modOk), dm), "Tu as oublié le facteur $-i$ de $1 - e^{i\\theta} = -2i\\sin\\dfrac{\\theta}{2}\\,e^{i\\theta/2}$ : il ajoute $-\\dfrac{\\pi}{2}$ à l’argument.", "i oublié dans une différence"],
               [fmt(mod(rscal(2, cdm)), argOk), "Tu as pris le cosinus pour le sinus : la différence donne $2\\sin\\dfrac{\\theta}{2}$, la somme $2\\cos\\dfrac{\\theta}{2}$.", "différence traitée comme une somme"],
             ];
+          if (!som && rzero(rscal(2, cdm))) throw new Error("module nul");
           const textes = [ok, ...faux.map((f) => f[0])];
           if (new Set(textes).size < 3) throw new Error("options égales");
           const nom = som ? "1 + e^{i\\theta}" : "1 - e^{i\\theta}";
           return {
-            enonce: `<p>On pose $\\theta = ${A(th)}$ et $z = ${nom}$. On écrit $z$ sous forme exponentielle.</p>`,
+            enonce: `<p>On pose $\\theta = ${piK(th)}$ et $z = ${nom}$. On écrit $z$ sous forme exponentielle.</p>`,
             questions: [qcm(h, `Quels sont le module et l’argument de $z$ (l’argument dans $]-\\pi\\,;\\pi]$) ?`, D(ok), faux.map(([t, fb, e]) => faute(D(t), fb, e)))],
             correction: som
               ? [
@@ -228,7 +229,7 @@ export const EXERCICES = [
     titre: "Composer des transformations, trouver un centre",
     niveau: 2,
     capacites: ["maths-sm 2.2.8", "maths-sm 2.2.9"],
-    erreurs: ["centre pris en O", "sens de la rotation inversé", "nature de la dernière transformation", "signe du rapport perdu", "coefficients additionnés", "rôles du module et de l’argument intervertis", "image et antécédent échangés", "terme constant oublié"],
+    erreurs: ["centre d’une des transformations pris pour celui de la composée", "sens de la rotation inversé", "nature de la dernière transformation", "signe du rapport perdu", "coefficients additionnés", "rôles du module et de l’argument intervertis", "image et antécédent échangés", "terme constant oublié"],
     gen(h) {
       return tirer(h, () => {
         const type = h.pick(["compo", "compo", "centre"]);
@@ -262,61 +263,65 @@ export const EXERCICES = [
             ],
           };
         }
-        // deux transformations à la suite : f puis g
+        // deux transformations à la suite : f puis g (rotations d'angle ±π/2 ou π, homothéties de rapport entier, translations : tout reste dans les entiers de Gauss)
+        const isRe = (z) => rzero(z.im), isIm = (z) => rzero(z.re);
+        const entier = (q) => q[1] === 1;
+        const gaussEntier = (z) => entier(z.re[0]) && entier(z.im[0]);
+        const cz = (A) => ceq(A, C(1)) ? "z" : ceq(A, C(-1)) ? "-z" : ceq(A, ci) ? "iz" : ceq(A, cneg(ci)) ? "-iz" : isRe(A) ? `${A.re[0][0]}z` : isIm(A) ? `${A.im[0][0]}iz` : `(${T(A)})z`;
+        const tb = (B) => ceq(B, C(0)) ? "" : !gaussEntier(B) ? ` + (${T(B)})` : isRe(B) ? (B.re[0][0] > 0 ? ` + ${B.re[0][0]}` : ` - ${-B.re[0][0]}`) : isIm(B) ? ` ${B.im[0][0] > 0 ? "+" : "-"} ${Math.abs(B.im[0][0]) === 1 ? "" : Math.abs(B.im[0][0])}i` : ` + (${T(B)})`;
+        const aff = (A, B) => `${cz(A)}${tb(B)}`;
+        const angTex = (k) => (k < 0 ? `\\left(${piK(k)}\\right)` : piK(k));
         const rot = (w, k) => ({ kind: "rot", w, k });
         const homo = (w, r) => ({ kind: "homo", w, r });
         const trans = (v) => ({ kind: "trans", v });
         const coefOf = (t) => (t.kind === "rot" ? fromPolar(1, t.k) : t.kind === "homo" ? C(t.r) : C(1));
         const constOf = (t) => (t.kind === "trans" ? t.v : cmul(csub(C(1), coefOf(t)), t.w));
-        const mk = () => { const w = gauss(h, 2); const kind = h.pick(["rot", "rot", "homo", "trans"]); return kind === "rot" ? rot(w, h.pick([6, -6, 12, 4, -4, 8, -8])) : kind === "homo" ? homo(w, h.pick([-3, -2, 2, 3])) : trans(gaussNonNul(h, 3)); };
+        const mk = () => { const w = gauss(h, 2), kind = h.pick(["rot", "rot", "homo", "trans"]); return kind === "rot" ? rot(w, h.pick([6, -6, 12])) : kind === "homo" ? homo(w, h.pick([-3, -2, 2, 3])) : trans(gaussNonNul(h, 3)); };
         const f = mk(), g = mk();
         if (f.kind === "trans" && g.kind === "trans") throw new Error("deux translations");
+        const mixte = f.kind === "trans" || g.kind === "trans";
         const A1 = coefOf(f), B1 = constOf(f), A2 = coefOf(g), B2 = constOf(g);
         const Ac = cmul(A2, A1), Bc = cadd(cmul(A2, B1), B2);
-        // la nature et ses éléments
-        const dcr = (t) => (t.kind === "rot" ? `la rotation de centre le point d’affixe $${T(t.w)}$ et d’angle $${angStr(K(t.k), "tex")}$` : t.kind === "homo" ? `l’homothétie de centre le point d’affixe $${T(t.w)}$ et de rapport $${t.r}$` : `la translation de vecteur d’affixe $${T(t.v)}$`).replace(/\$\\dfrac\{-/, "$-\\dfrac{");
-        const dfin = (Aa, Bb) => {
-          if (ceq(Aa, C(1))) { if (ceq(Bb, C(0))) return null; return `la translation de vecteur d’affixe $${T(Bb)}$`; }
-          const one = csub(C(1), Aa), m2 = one.re.concat(one.im);
-          let om; try { om = cdiv(Bb, one); } catch { return null; }
-          const kk = argK(Aa), mm = mod2Q(Aa);
-          if (kk == null) return null;
-          const rr = qnum(mm);
-          if (Math.abs(rr - 1) < 1e-12) return { s: `la rotation de centre le point d’affixe $${T(om)}$ et d’angle $${angStr(kk, "tex")}$`, om, kk, rr: 1 };
-          if (kk === 0 || kk === 12) return { s: `l’homothétie de centre le point d’affixe $${T(om)}$ et de rapport $${kk === 0 ? Math.sqrt(rr) : -Math.sqrt(rr)}$`, om, kk, rr };
-          if (!Number.isInteger(Math.sqrt(rr))) return null;
-          return { s: `la composée de la rotation de centre le point d’affixe $${T(om)}$ et d’angle $${angStr(kk, "tex")}$ et de l’homothétie de même centre et de rapport $${Math.sqrt(rr)}$`, om, kk, rr };
-        };
-        const ans = dfin(Ac, Bc);
-        if (!ans) throw new Error("composée non traitée");
-        const txt = typeof ans === "string" ? ans : ans.s;
-        // leurres : la nature de la dernière transformation ; le centre pris en O (ou le centre de f)
-        const derniere = dcr(g);
-        let centre0;
-        if (typeof ans === "string") {
-          centre0 = `la translation de vecteur d’affixe $${T(cneg(Bc))}$`;
+        const dcr = (t) => (t.kind === "rot" ? `la rotation de centre le point d’affixe $${T(t.w)}$ et d’angle $${angTex(t.k)}$` : t.kind === "homo" ? `l’homothétie de centre le point d’affixe $${T(t.w)}$ et de rapport $${t.r}$` : `la translation de vecteur d’affixe $${T(t.v)}$`);
+        // la nature de h = g ∘ f : une translation si le coefficient vaut 1, sinon un point fixe ω = β/(1 − α)
+        let txt, centreFaux, om = null;
+        if (ceq(Ac, C(1))) {
+          if (ceq(Bc, C(0))) throw new Error("identité");
+          txt = `la translation de vecteur d’affixe $${T(Bc)}$`;
+          centreFaux = `la translation de vecteur d’affixe $${T(cneg(Bc))}$`;
         } else {
-          const AA = Ac, ok0 = cdiv(Bc, csub(C(1), AA));
+          om = cdiv(Bc, csub(C(1), Ac));
+          if (![om.re[0], om.im[0]].every(([, d]) => d <= 5)) throw new Error("centre trop compliqué");
+          const kk = argK(Ac), rr = mod2Q(Ac)[0] / mod2Q(Ac)[1];
+          if (kk == null) throw new Error("argument hors du corps");
+          if (rr === 1) txt = `la rotation de centre le point d’affixe $${T(om)}$ et d’angle $${angTex(kk)}$`;
+          else if (isRe(Ac)) txt = `l’homothétie de centre le point d’affixe $${T(om)}$ et de rapport $${Ac.re[0][0]}$`;
+          else txt = `la composée de la rotation de centre le point d’affixe $${T(om)}$ et d’angle $${angTex(kk)}$ et de l’homothétie de même centre et de rapport $${Math.sqrt(rr)}$`;
           const alt = f.kind === "trans" ? C(0) : f.w;
-          if (ceq(alt, ok0)) throw new Error("centre confondu");
-          centre0 = txt.replace(`$${T(ok0)}$`, `$${T(alt)}$`);
+          if (ceq(alt, om)) throw new Error("centre confondu");
+          centreFaux = txt.replace(`$${T(om)}$`, `$${T(alt)}$`);
         }
-        const leurres = [[derniere, typeof ans === "string" ? "Tu as pris la nature de la dernière transformation : la composée a un coefficient $a'a$, pas celui de $g$." : "Tu as pris la dernière transformation seule : la composée a un coefficient $a'a$ et un terme constant $a'b + b'$.", "nature de la dernière transformation"], [centre0, typeof ans === "string" ? "Tu as pris le vecteur de signe opposé : le terme constant de $z'' = a'(az + b) + b'$ est $a'b + b'$." : "Tu as pris le centre d’une des deux transformations : le centre de la composée est le point fixe $\\omega = \\dfrac{b''}{1 - a''}$.", typeof ans === "string" ? "sens de la rotation inversé" : "centre pris en O"]];
-        const options = [txt, ...leurres.map((l) => l[0])];
-        if (new Set(options).size < 3) throw new Error("options égales");
-        const [fz, gz] = [f, g].map((t) => (t.kind === "rot" ? `la rotation de centre $${T(t.w)}$ et d’angle $${angStr(K(t.k), "tex")}$` : t.kind === "homo" ? `l’homothétie de centre $${T(t.w)}$ et de rapport $${t.r}$` : `la translation de vecteur $${T(t.v)}$`));
+        const derniere = dcr(g);
+        const leurres = [
+          [derniere, "Tu as pris la dernière transformation seule : la composée a un coefficient $a'a$ et un terme constant $a'b + b'$.", "nature de la dernière transformation"],
+          [centreFaux, om ? "Tu as pris le centre d’une des deux transformations : le centre de la composée est le point fixe $\\omega = \\dfrac{\\beta}{1 - \\alpha}$." : "Tu as pris le vecteur opposé : le terme constant de $z'' = a'(az + b) + b'$ est $a'b + b'$.", om ? "centre d’une des transformations pris pour celui de la composée" : "sens de la rotation inversé"],
+        ];
+        if (new Set([txt, ...leurres.map((l) => l[0])]).size < 3) throw new Error("options égales");
+        const questions = [qcm(h, "Quelle est la nature de $h$ ?", txt, leurres.map(([t, fb, e]) => faute(t, fb, e)))];
+        if (!mixte) {
+          const somme = cadd(A1, A2);
+          if (ceq(somme, Ac) || ceq(A2, Ac) || ceq(somme, A2)) throw new Error("options égales (α)");
+          questions.unshift(qcm(h, "Quelle est l’écriture complexe de $h$ : $z'' = \\alpha z + \\beta$, avec $\\alpha$ égal à…", dz(Ac), [
+            faute(dz(somme), "Tu as additionné les coefficients : composer, c’est remplacer $z'$ de $f$ dans $g$, donc multiplier.", "coefficients additionnés"),
+            faute(dz(A2), "Tu as pris le coefficient de $g$ seul : il faut aussi celui de $f$, $\\alpha = a'a$.", "nature de la dernière transformation")]));
+        }
         return {
-          enonce: `<p>Soit $f$ ${fz.replace("la ", "la ").replace(/^/, ": ")} et $g$ ${gz.replace(/^/, ": ")}. On note $h = g \\circ f$ : $h(M)$ s’obtient en appliquant $f$, puis $g$.</p>`,
-          questions: [
-            qcm(h, "Quelle est l’écriture complexe de $h$ : $z'' = \\alpha z + \\beta$, avec $\\alpha$ égal à…", D(T(Ac)), [
-              faute(D(T(cadd(A1, A2))), "Tu as additionné les coefficients : composer, c’est remplacer $z'$ de $f$ dans $g$, donc multiplier.", "coefficients additionnés"),
-              faute(D(T(A2)), "Tu as pris le coefficient de $g$ seul : il faut aussi celui de $f$, $\\alpha = a'a$.", "nature de la dernière transformation")].filter((x) => x.t !== D(T(Ac)))),
-            qcm(h, "Quelle est la nature de $h$ ?", txt, leurres.map(([t, fb, e]) => faute(t, fb, e))),
-          ],
+          enonce: `<p>Soit $f$ : ${dcr(f)}, et $g$ : ${dcr(g)}. On note $h = g \\circ f$ : $h(M)$ s’obtient en appliquant $f$, puis $g$.</p>`,
+          questions,
           correction: [
-            { tex: `z' = ${T(A1)}\\,z + ${T(B1)}`, r: "L’écriture complexe de $f$." },
-            { tex: `z'' = ${T(A2)}\\,z' + ${T(B2)} = ${T(Ac)}\\,z + ${T(Bc)}`, r: "On remplace $z'$ dans l’écriture de $g$." },
-            { t: ceq(Ac, C(1)) ? `Le coefficient vaut $1$ : $h$ est une translation.` : `Le coefficient $${T(Ac)}$ n’est pas $1$ : $h$ a un point fixe, $\\omega = \\dfrac{${T(Bc)}}{1 - ${T(Ac)}}$.` },
+            { tex: `z' = ${aff(A1, B1)}`, r: "L’écriture complexe de $f$." },
+            { tex: `z'' = ${aff(A2, B2).replace(/z/g, "z'")} = ${aff(Ac, Bc)}`, r: "On remplace $z'$ dans l’écriture de $g$." },
+            { t: ceq(Ac, C(1)) ? "Le coefficient vaut $1$ : $h$ est une translation." : `Le coefficient $${T(Ac)}$ n’est pas $1$ : $h$ a un point fixe, $\\omega = \\dfrac{\\beta}{1 - \\alpha} = ${T(om)}$.` },
             { t: `Nature de $h$ : ${txt}.` },
           ],
         };
@@ -330,13 +335,13 @@ export const EXERCICES = [
     titre: "Un angle droit, quatre points cocycliques",
     niveau: 3,
     capacites: ["maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"],
-    erreurs: ["cercle et droite confondus", "médiatrice confondue avec un lieu défini par un argument", "réel et imaginaire pur confondus", "module lu à la place de l’argument", "quotient renversé", "différence au lieu du quotient"],
+    erreurs: ["cercle et droite confondus", "module lu à la place de l’argument", "réel et imaginaire pur confondus", "conclusion inversée", "quotient renversé", "différence au lieu du quotient"],
     gen(h) {
       return tirer(h, () => {
         const a = gauss(h, 3), b = gauss(h, 3);
         if (ceq(a, b)) throw new Error("A = B");
         const reel = h.pick([false, true]);
-        const lieu = reel ? "la droite $(AB)$, privée de $A$ et de $B$" : "le cercle de diamètre $[AB]$, privé de $A$ et de $B$";
+        const lieu = reel ? "la droite $(UV)$, privée de $U$ et de $V$" : "le cercle de diamètre $[UV]$, privé de $U$ et de $V$";
         // quatre points entiers sur un cercle de centre entier : rayon² 5 ou 25
         const O1 = gauss(h, 2), r2 = h.pick([5, 25]);
         const pts = r2 === 5 ? [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]] : [[3, 4], [4, 3], [-3, 4], [-4, 3], [3, -4], [4, -3], [-3, -4], [-4, -3], [5, 0], [-5, 0], [0, 5], [0, -5]];
@@ -362,13 +367,13 @@ export const EXERCICES = [
         const fb = [null, "Tu as lu le résultat à l’envers : ce nombre est réel, donc les quatre points sont cocycliques (les trois premiers ne sont pas alignés).", "Tu as confondu réel et imaginaire pur : deux angles égaux à $\\pi$ près donnent un quotient réel, un angle droit un imaginaire pur."];
         const fb2 = ["Tu as conclu à la cocyclicité : ce nombre n’est pas réel, donc les angles ne sont pas égaux à $\\pi$ près.", null, "Ce nombre n’est pas un imaginaire pur, et ce n’est pas le critère : la cocyclicité demande un nombre réel."];
         const fbs = reelNum ? fb : fb2;
-        const e1 = [null, "quotient renversé", "réel et imaginaire pur confondus"], e2 = ["module lu à la place de l’argument", null, "réel et imaginaire pur confondus"];
+        const e1 = [null, "conclusion inversée", "réel et imaginaire pur confondus"], e2 = ["conclusion inversée", null, "réel et imaginaire pur confondus"];
         const es = reelNum ? e1 : e2;
         const lieuQ = qcm(h, `Les points $M$ d’affixe $z$ tels que $\\dfrac{${diffZ(a)}}{${diffZ(b)}}$ soit ${reel ? "un réel non nul" : "un imaginaire pur non nul"} forment…`.replace(/\(([^()]*)\)/g, "($1)"), lieu, [
-          faute(reel ? "le cercle de diamètre $[AB]$, privé de $A$ et de $B$" : "la droite $(AB)$, privée de $A$ et de $B$", reel ? "Tu as pris un angle droit : un quotient réel donne un angle nul ou plat, $M$ est alors sur la droite $(AB)$." : "Tu as pris un angle nul : un imaginaire pur donne un angle droit en $M$, donc le cercle de diamètre $[AB]$.", "cercle et droite confondus"),
-          faute("la médiatrice de $[AB]$", "Tu as lu le module à la place de l’argument : l’égalité $AM = BM$ donne la médiatrice, pas un argument.", "médiatrice confondue avec un lieu défini par un argument")]);
+          faute(reel ? "le cercle de diamètre $[UV]$, privé de $U$ et de $V$" : "la droite $(UV)$, privée de $U$ et de $V$", reel ? "Tu as pris un angle droit : un quotient réel donne un angle nul ou plat, $M$ est alors sur la droite $(UV)$." : "Tu as pris un angle nul : un imaginaire pur donne un angle droit en $M$, donc le cercle de diamètre $[UV]$.", "cercle et droite confondus"),
+          faute("la médiatrice de $[UV]$", "Tu as lu le module à la place de l’argument : l’égalité $UM = VM$ donne la médiatrice, pas un argument.", "module lu à la place de l’argument")]);
         return {
-          enonce: `<p>Le plan est rapporté à un repère orthonormé direct. On donne $A(${T(a)})$ et $B(${T(b)})$ pour la première question. Pour les suivantes : $A(${T(A_)})$, $B(${T(B_)})$, $C(${T(C_)})$ et $D(${T(D_)})$, avec $A$, $B$, $C$ non alignés.</p>`,
+          enonce: `<p>Le plan est rapporté à un repère orthonormé direct. On donne $U(${T(a)})$ et $V(${T(b)})$ pour la première question. Pour les suivantes : $A(${T(A_)})$, $B(${T(B_)})$, $C(${T(C_)})$ et $D(${T(D_)})$, avec $A$, $B$, $C$ non alignés.</p>`,
           questions: [
             lieuQ,
             qcm(h, `Quelle est la valeur de $\\dfrac{a - d}{b - d} \\div \\dfrac{a - c}{b - c}$ ?`, dz(num), [
@@ -377,7 +382,7 @@ export const EXERCICES = [
             qcm(h, "Que peut-on conclure ?", opts[bon][0], opts.map((o, i) => [o, i]).filter(([, i]) => i !== bon).map(([[t], i]) => faute(t, fbs[i], es[i]))),
           ],
           correction: [
-            { tex: `\\dfrac{${diffZ(a)}}{${diffZ(b)}} ${reel ? "\\in \\mathbb{R}^*" : "\\in i\\mathbb{R}^*"} \\iff (\\overrightarrow{MB}, \\overrightarrow{MA}) \\equiv ${reel ? "0" : "\\dfrac{\\pi}{2}"}\\ [\\pi]`, r: "L’argument du quotient mesure l’angle $(\\overrightarrow{MB}, \\overrightarrow{MA})$." },
+            { tex: `\\dfrac{${diffZ(a)}}{${diffZ(b)}} ${reel ? "\\in \\mathbb{R}^*" : "\\in i\\mathbb{R}^*"} \\iff (\\overrightarrow{MV}, \\overrightarrow{MU}) \\equiv ${reel ? "0" : "\\dfrac{\\pi}{2}"}\\ [\\pi]`, r: "L’argument du quotient mesure l’angle $(\\overrightarrow{MV}, \\overrightarrow{MU})$." },
             { t: `Les points $M$ forment ${lieu}.` },
             { tex: `\\dfrac{a - d}{b - d} \\div \\dfrac{a - c}{b - c} = \\dfrac{${T(qt(D_))}}{${T(qt(C_))}} = ${T(num)}`, r: "Deux angles égaux à $\\pi$ près : ce quotient de quotients est réel." },
             { t: reelNum ? "Ce nombre est réel : les quatre points sont cocycliques." : "Ce nombre n’est pas réel : les quatre points ne sont pas cocycliques." },
@@ -393,7 +398,7 @@ export const EXERCICES = [
     titre: "Le barycentre de points pondérés",
     niveau: 1,
     capacites: ["maths-sm 2.2.2"],
-    erreurs: ["poids échangés", "division par le nombre de points", "signe d’un poids négatif perdu"],
+    erreurs: ["poids échangés", "division par le nombre de points", "signe d’un poids négatif perdu", "poids oublié"],
     gen(h) {
       return tirer(h, () => {
         const m = h.pick([2, 2, 3]);
@@ -412,22 +417,29 @@ export const EXERCICES = [
         const neg = w.some((x) => x < 0);
         const autres = [[echange, "Tu as échangé les poids : chaque poids est celui du point dont il porte le nom.", "poids échangés"], [parM, `Tu as divisé par ${m}, le nombre de points : on divise par la somme des poids, $${S}$.`, "division par le nombre de points"], ...(neg ? [[absG, "Tu as perdu le signe d’un poids négatif : le poids compte avec son signe.", "signe d’un poids négatif perdu"]] : [])];
         const bons = [g.re.concat(g.im)];
-        const fautes = autres.filter(([z]) => !ceq(z, g)).filter((x, i, t) => t.findIndex((y) => ceq(y[0], x[0])) === i).slice(0, 2);
-        if (fautes.length < 2) throw new Error("moins de deux leurres");
+        const fautes = autres.filter(([z]) => !ceq(z, g)).filter((x, i, t) => t.findIndex((y) => ceq(y[0], x[0])) === i);
+        const choix = h.melange(fautes).slice(0, 2);
+        if (choix.length < 2) throw new Error("moins de deux leurres");
+        const nom = (i) => `${L[i]}`;
+        const coefTxt = (x, t) => (Math.abs(x) === 1 ? t : `${Math.abs(x)}${t}`);
+        const somme = (f) => w.map((x, i) => `${i === 0 ? (x < 0 ? "-" : "") : x < 0 ? " - " : " + "}${coefTxt(x, f(i))}`).join("");
         const poids = L.map((l, i) => `(${l}, ${w[i]})`).join(", ");
-        const aff = L.map((l, i) => `${l}(${T(pts[i])})`).join(", ");
-        const vect = L.map((l, i) => `${w[i] < 0 ? "-" : i ? "+" : ""}${Math.abs(w[i]) === 1 ? "" : (i && w[i] > 0 ? "" : "") + Math.abs(w[i])}\\overrightarrow{G${l}}`.replace(/^\+/, "+ ").replace(/^-/, "- ")).join(" ");
+        const aff = L.map((l, i) => `$${l}(${T(pts[i])})$`).join(", ");
+        const vect = somme((i) => `\\overrightarrow{G${L[i]}}`);
+        const egal0 = w.map((x, i) => `${i === 0 ? (x < 0 ? "-" : "") : x < 0 ? " - " : " + "}${Math.abs(x) === 1 ? "" : Math.abs(x)}(${L[i].toLowerCase()} - g)`).join("");
+        const denom = w.map((x, i) => `${i === 0 ? (x < 0 ? "-" : "") : x < 0 ? " - " : " + "}${Math.abs(x)}`).join("");
+        const oublie = S - w[0];
         return {
-          enonce: `<p>Soient ${aff}. Soit $G$ le barycentre des points pondérés $${poids.replace(/\(/g, "(").replace(/\)/g, ")")}$ : $${vect.replace(/^\+ /, "")} = \\overrightarrow{0}$.</p>`,
+          enonce: `<p>Soient ${aff}. Soit $G$ le barycentre des points pondérés $${poids}$ : $${vect} = \\overrightarrow{0}$.</p>`,
           questions: [
-            qcm(h, "Quelle est l’affixe de $G$ ?", dz(g), fautes.map(([z, fb, e]) => faute(dz(z), fb, e))),
+            qcm(h, "Quelle est l’affixe de $G$ ?", dz(g), choix.map(([z, fb, e]) => faute(dz(z), fb, e))),
             qcm(h, "Par quel nombre divise-t-on la somme pondérée des affixes ?", D(String(S)), [
               faute(D(String(m)), `Tu as divisé par le nombre de points, $${m}$ : on divise par la somme des poids.`, "division par le nombre de points"),
-              faute(D(String(SA === S ? S + 1 : SA)), `Tu as additionné les poids en valeur absolue : le poids compte avec son signe.`, "signe d’un poids négatif perdu")].filter((x) => x.t !== D(String(S)))),
+              faute(D(String(oublie)), `Tu as oublié le poids du premier point : la somme des poids les compte tous.`, "poids oublié")]),
           ],
           correction: [
-            { tex: `${vect.replace(/^\+ /, "")} = \\overrightarrow{0} \\iff ${L.map((l, i) => `${w[i]}(${l.toLowerCase()} - g)`).join(" + ")} = 0`, r: "L’affixe d’un vecteur est l’extrémité moins l’origine." },
-            { tex: `g = \\dfrac{${L.map((l, i) => `${w[i]}\\,${l.toLowerCase()}`).join(" + ")}}{${w.join(" + ")}} = \\dfrac{${T(num)}}{${S}} = ${T(g)}`, r: "La somme des poids n’est pas nulle." },
+            { tex: `${vect} = \\overrightarrow{0} \\iff ${egal0} = 0`, r: "L’affixe d’un vecteur est l’extrémité moins l’origine." },
+            { tex: `g = \\dfrac{${somme((i) => L[i].toLowerCase())}}{${denom}} = \\dfrac{${T(num)}}{${S}} = ${T(g)}`, r: "La somme des poids n’est pas nulle." },
           ],
         };
       }, valide);
