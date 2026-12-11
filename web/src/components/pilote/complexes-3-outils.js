@@ -82,7 +82,7 @@ check(FN.cos3.f(0) === 1 && presque(FN.c3a.f(0) + FN.c3b.f(0), 1), "onde : cos³
 /** la lecture d'une courbe de la liste : période et bornes, calculées */
 export const lecture = (k) => {
   const f = FN[k], per = perStr(f.per);
-  return { per, lo: f.lo, hi: f.hi, tPer: `période ${per}`, tVal: `valeurs entre ${fr(f.lo, 0)} et ${fr(f.hi, 0)}`, hPer: `période ${per}`, hVal: `valeurs entre ${fr(f.lo, 0)} et ${fr(f.hi, 0)}` };
+  return { per, lo: f.lo, hi: f.hi, tPer: `période ${per}`, tLect: `plus petite période ${per}`, tVal: `valeurs entre ${fr(f.lo, 0)} et ${fr(f.hi, 0)}`, hPer: `période ${per}`, hVal: `valeurs entre ${fr(f.lo, 0)} et ${fr(f.hi, 0)}` };
 };
 export const POW = ["cos", "cos2", "cos3", "cos4"];                           // le curseur : n de 1 à 4
 export const PER = Object.fromEntries(Object.keys(FN).map((k) => [k, lecture(k)]));
@@ -152,7 +152,7 @@ export const surDroite = (l, y) => C(qdiv(qadd(l.c, qmul(-1, qmul(l.b, y))), l.a
 const dist2 = (m, p) => mod2Q(csub(m, p));
 export const MED = { a: C(-1), b: C(3) };                                     // |z + 1| = |z − 3|
 MED.l = mediatrice(MED.a, MED.b);                                              // x = 1
-MED.ys = [Q(-1), Q(1), Q(3)];                                                   // aucun des trois points n'est sur le cercle de diamètre [AB] (centre 1, rayon 2)
+MED.ys = [Q(-1), Q(1), Q(5, 2)];                                                 // aucun des trois points n'est sur le cercle de diamètre [AB] (centre 1, rayon 2)
 MED.ms = MED.ys.map((y) => surDroite(MED.l, y));
 MED.milieu = cscal(Q(1, 2), cadd(MED.a, MED.b));
 MED.ab = droiteAB(MED.a, MED.b);                                               // y = 0 : (AB)
@@ -280,7 +280,7 @@ export const PTS = {
   med: [{ z: MED.a, nom: `A(${S(MED.a)})`, g: 1, pos: "l" }, { z: MED.b, nom: `B(${S(MED.b)})`, g: 1, pos: "r" },
     ...MED.ms.map((m, i) => ({ z: m, nom: i === 0 ? "M" : "", g: 2 + i, pos: "dr" }))],
   med2: [{ z: MED2.a, nom: `A(${S(MED2.a)})`, g: 2, pos: "r" }, { z: MED2.b, nom: `B(${S(MED2.b)})`, g: 2, pos: "u" }, { z: MED2.milieu, nom: "", g: 3 }],
-  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "dr" }],
+  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "d" }],
   bac1: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }],
   bac2: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }, { z: B20.a, nom: "*a*", g: 2, pos: "u" }],
   b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 2, pos: "u" }],

@@ -243,3 +243,21 @@ Voir le message de livraison pour les sorties exactes.
 - Largeurs intermédiaires (900, 1024 px), thème clair au téléphone, la voix, le bouton « Montre-moi », les cartes de mots.
 - Les citations du bac mot pour mot (aucun énoncé cité reformulé ; seul le style des formules change).
 - Le chevauchement de la fin de l'étiquette Ω et du cercle au téléphone n'est pas supprimé.
+
+## Tour 3
+
+Reprise des points laissés par la vérification du tour 2 (commit de départ 49643b3). Captures sous /tmp/lecon-complexes-3/tour3/ (avant : /tmp/lecon-complexes-3/verification-2/), vues à 1280×800 et à 390×844, en mouvement pour les figures (planches `*-planche-*.png`).
+
+1. **Halo des étiquettes** : corrigé. Cause réelle : chaque texte de figure est écrit dans un `tspan`, et la règle `.c3-halo tspan { stroke: none }` supprimait donc le halo de toutes les graduations. Elle ne vise plus que les `tspan` décalés, réduits ou en italique (exposants, i) ; graduations, O et noms d'axes portent `c3-halo7` (7 px). Le cercle et la droite x = 1 ne traversent plus ±1, « 1 », −2, −4.
+2. **mediatrice** : corrigé. O au-dessus de l'axe, à gauche (hors des segments au téléphone). Une graduation placée sous un point de l'axe s'efface (A(−1) et B(3) disent déjà la valeur) : les points ne touchent plus « −1 » et « 3 ». Le troisième point passe de 1 + 3i à 1 + 5/2 i (`MED.ys`), à l'écart du haut de la fenêtre et de l'étiquette « x = 1 ».
+3. **cercle-module** : corrigé. Ω(1 − 2i) est sous le centre, centré, dans le cercle ; le rayon part à droite. Plus de contact avec le cercle à 390 px.
+4. **Formules coupées** : corrigé. Cause : `complexes-3.css` n'avait aucune règle `.nw` ; `NW(...)` ne faisait rien. Règle ajoutée ; égalités de `rappel`, de `bac-b` (retour et texte après) et de `cercle-module` (retours, indices, texte après) enveloppées une à une.
+5. **bac-2** : corrigé. L'introduction « Sujet SM, à la portée des trois filières… » (non citée) passe après la réponse. Avant la réponse à 1280×800 : scrollHeight 690 = clientHeight 690, dernière option à 636 px.
+6. **onde-pari** : corrigé. La lecture de scène dit « plus petite période π » (`tLect`).
+7. **Exercice 4** : corrigé. Trois paires de leurres : deux au-dessus, un au-dessus et un en dessous, deux en dessous (nouveau leurre r/|k|³, « facteur divisé trois fois », non naturel comme erreur : à juger). Sur 200 tirages, position du bon rayon : plus petit 38, milieu 42, plus grand 43. Étiquettes « rayon multiplié par le facteur » et « facteur divisé trois fois » ajoutées à `erreurs` et au spec du catalogue.
+8. **CI « texte »** : corrigé. Apostrophes droites remplacées par ’ dans tout ce qu'affiche exercices/complexes-3.js, et dans les libellés correspondants (spec, catalogue, graphe transversal).
+
+### Non vérifié
+- Largeurs intermédiaires, voix, thème clair au téléphone, cartes de mots.
+- Le tirage d'exercice 4 à 390 px où le rayon est le plus grand n'a pas été regardé sur capture (vérifié par code, 200 tirages).
+- Le sous-titre « e^{iπ/4} et son conjugué » (titre de scène, hors halo) se lit encore un peu comme ϵ ; non touché.

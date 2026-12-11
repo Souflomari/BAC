@@ -144,10 +144,10 @@ const STEPS=[
 {cle:'rappel',beat:4,scene:'plan',d:1,set:PL({vue:'u',sub:''}),sujet:'la différence d’un nombre et de son miroir, pour l’angle 3x',
   text:['Mi-parcours : une pause, puis un rappel.',{t:`${EI('3'+X)} − ${EI('−3'+X)} = ?`,fort:true}],
   verifie:{...VF([
-    [`2${I} sin 3${X}`,true,`Oui : un nombre et son miroir, pour l’angle 3${X}, ont pour différence 2${I} sin 3${X}.`],
+    [`2${I} sin 3${X}`,true,`Oui : un nombre et son miroir, pour l’angle 3${X}, ont pour différence ${NW(`2${I} sin 3${X}`)}.`],
     [`2${I} sin³${X}`,false,`Tu as lu l’angle triple comme un cube : sin 3${X} et sin³${X} sont deux fonctions différentes.`,`${EI('3'+X)} = ${EI('(3<i>x</i>)')} : l’angle est 3${X}. La différence d’un nombre et de son miroir, pour l’angle 3${X}, donne ?`],
     [`2 sin 3${X}`,false,`Tu as perdu le ${I} : la différence d’un nombre et de son miroir est imaginaire pure.`,`La différence d’un nombre et de son miroir est-elle un nombre réel ?`]]),
-    apres:{html:`Pour tout angle <i>kx</i>, la même règle : ${EI('<i>k</i>'+X)} − ${EI('−<i>k</i>'+X)} = 2${I} sin <i>k</i>${X}.`}}},
+    apres:{html:`Pour tout angle <i>kx</i>, la même règle : ${NW(`${EI('<i>k</i>'+X)} − ${EI('−<i>k</i>'+X)} = 2${I} sin <i>k</i>${X}`)}.`}}},
 {cle:'retour-cube',beat:4,scene:'onde',d:1,set:OD({f:'cos3',cb:1,f2:'c3a',f3:'c3b',cb2:0,fs:'lin3',sup:0,ti:'Retour à l’énigme',sub:'la courbe de cos^{3}*x*'}),sujet:'linéariser cos³x',
   text:[`Deux questions restaient : ${C2} est une onde, tu l’as vu. Et ${C3} ?`],
   deriv:[{tex:String.raw`\cos^3x=\dfrac{(e^{ix}+e^{-ix})^3}{8}`,alt:`${C3} = (${EI(X)} + ${EI('−'+X)})³/8`,r:'Les formules d’Euler, et 2³ = 8.'},
@@ -179,11 +179,11 @@ const STEPS=[
 {cle:'cercle-module',beat:5,scene:'plan',d:1,set:PL({vue:'cm',pts:'cm',pv:1,circ:'cm',sub:''}),sujet:'|kz − w| = r : mettre k en facteur',
   text:[`|${kz(CM.k,CM.w)}| = ${CM.r}.`,`Mets ${CM.k} en facteur dans le module.`,{t:`L’ensemble des points M d’affixe ${Z} est…`,fort:true}],
   pari:{...VF([
-    [`le cercle de centre le point d’affixe ${H(CM.centre)} et de rayon ${CM.r}`,false,`Tu as sorti le facteur ${CM.k} sans diviser le rayon : ${CM.k}|${Z} − (${H(CM.centre)})| = ${CM.r} donne |${Z} − (${H(CM.centre)})| = ${CM.r1}.`,`|${CM.k}(${Z} − (${H(CM.centre)}))| = ${CM.k}|${Z} − (${H(CM.centre)})| = ${CM.r} : que vaut |${Z} − (${H(CM.centre)})| ?`],
-    [`le cercle de centre le point d’affixe ${H(CM.centre)} et de rayon ${CM.r1}`,true,`Oui : ${kz(CM.k,CM.w)} = ${CM.k}(${Z} − (${H(CM.centre)})), donc le rayon est ${CM.r}/${CM.k} = ${CM.r1}.`],
-    [`le cercle de centre le point d’affixe ${H(CM.faux.centreOppose)} et de rayon ${CM.r}`,false,`Deux erreurs : le facteur n’est pas divisé, et le centre a le mauvais signe. Dans |${Z} − ω|, le centre est le point d’affixe ω.`,`Dans |${Z} − ω| = <i>r</i>, le centre est le point d’affixe ω. Que vaut ω pour ${kz(CM.k,CM.w)} = ${CM.k}(${Z} − ω) ?`]]),
+    [`le cercle de centre le point d’affixe ${H(CM.centre)} et de rayon ${CM.r}`,false,`Tu as sorti le facteur ${CM.k} sans diviser le rayon : ${NW(`${CM.k}|${Z} − (${H(CM.centre)})| = ${CM.r}`)} donne ${NW(`|${Z} − (${H(CM.centre)})| = ${CM.r1}`)}.`,`${NW(`|${CM.k}(${Z} − (${H(CM.centre)}))|`)} = ${NW(`${CM.k}|${Z} − (${H(CM.centre)})|`)} = ${CM.r} : que vaut ${NW(`|${Z} − (${H(CM.centre)})|`)} ?`],
+    [`le cercle de centre le point d’affixe ${H(CM.centre)} et de rayon ${CM.r1}`,true,`Oui : ${NW(`${kz(CM.k,CM.w)} = ${CM.k}(${Z} − (${H(CM.centre)}))`)}, donc le rayon est ${NW(`${CM.r}/${CM.k} = ${CM.r1}`)}.`],
+    [`le cercle de centre le point d’affixe ${H(CM.faux.centreOppose)} et de rayon ${CM.r}`,false,`Deux erreurs : le facteur n’est pas divisé, et le centre a le mauvais signe. Dans ${NW(`|${Z} − ω|`)}, le centre est le point d’affixe ω.`,`Dans ${NW(`|${Z} − ω| = <i>r</i>`)}, le centre est le point d’affixe ω. Que vaut ω pour ${NW(`${kz(CM.k,CM.w)} = ${CM.k}(${Z} − ω)`)} ?`]]),
     reveal:[{p:{pv:2},d:600},{p:{pv:3},d:1500}],
-    apres:{html:`${kz(CM.k,CM.w)} = ${CM.k}(${Z} − (${H(CM.centre)})), donc ${CM.k}|${Z} − (${H(CM.centre)})| = ${CM.r} : |${Z} − (${H(CM.centre)})| = ${CM.r1}.`}}},
+    apres:{html:`${NW(`${kz(CM.k,CM.w)} = ${CM.k}(${Z} − (${H(CM.centre)}))`)}, donc ${NW(`${CM.k}|${Z} − (${H(CM.centre)})| = ${CM.r}`)} : ${NW(`|${Z} − (${H(CM.centre)})| = ${CM.r1}`)}.`}}},
 
 /* ===== 6. au bac ===== */
 {cle:'bac',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac1',pv:1,sub:'Sujet SExp 2020'}),sujet:'le premier geste d’un exercice de bac',
@@ -205,9 +205,9 @@ const STEPS=[
   text:[`Le sujet s’arrête à 2)c). Ligne de la leçon : <i>a</i> s’écrit aussi ${A20}.`,{t:`Donc cos ${AH(B20.ka)} = ?`,fort:true}],
   pari:{...VF([
     [M(exStr(B20.leurre.huit,'tex'),exStr(B20.leurre.huit)),false,`Tu as pris la partie imaginaire de <i>a</i>, puis divisé par 16, le carré du module : le module de <i>a</i> est 4, et la partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`|<i>a</i>| = 4 : dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), quelle est la partie réelle, et par quoi la divise-t-on ?`],
-    [M(exStr(B20.cos,'tex'),exStr(B20.cos)),true,`Oui : ${A20} = 4cos ${AH(B20.ka)} + 4${I} sin ${AH(B20.ka)}, donc 4cos ${AH(B20.ka)} = ${exStr(B20.a.re)}.`],
+    [M(exStr(B20.cos,'tex'),exStr(B20.cos)),true,`Oui : ${NW(A20)} = ${NW(`4cos ${AH(B20.ka)} + 4${I} sin ${AH(B20.ka)}`)}, donc ${NW(`4cos ${AH(B20.ka)} = ${exStr(B20.a.re)}`)}.`],
     [M(exStr(B20.leurre.inverse,'tex'),exStr(B20.leurre.inverse)),false,`Tu as pris la partie imaginaire de <i>a</i> : ${exStr(B20.leurre.inverse)} est sin ${AH(B20.ka)}. La partie réelle de <i>a</i> est 4cos ${AH(B20.ka)}.`,`Dans 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)}), lequel est la partie réelle ?`]]),
-    apres:{html:`Deux écritures d’un même nombre : on égale les parties réelles, puis les parties imaginaires. sin ${AH(B20.ka)} = ${NW(exStr(B20.sin))}.`}}},
+    apres:{html:`Deux écritures d’un même nombre : on égale les parties réelles, puis les parties imaginaires. ${NW(`sin ${AH(B20.ka)} = ${exStr(B20.sin)}`)}.`}}},
 {cle:'bac-copie',beat:6,scene:'plan',d:1,set:PL({vue:'bac20',pts:'bac2',pv:2,circ:'bac2',segs:'bac2',sub:'La rédaction'}),sujet:'rédiger 2)b) et 2)c)',
   text:['La rédaction attendue pour 2)b) et 2)c).','Barème du sujet : 2)b) 0,5 ; 2)c) 0,5.'],
   html:()=>`<div class="lg-copie">${[
@@ -216,14 +216,14 @@ const STEPS=[
     `<b>2 c)</b> D’après 2)a), ${NW('<i>ac</i> = 4<i>b</i>')} et <i>c</i> ≠ 0, donc ${NW('<i>a</i> = 4<i>b</i>/<i>c</i>')}.`,
     `${NW(`<i>a</i> = 4 × ${B20.rb}/${B20.rc} × ${EI(`(${AH(B20.kb)} − ${AH(B20.kc)})`)} = 4${EK(B20.k0)}`)} : ${NW(`<i>a</i> = 4(cos ${AH(B20.ka)} + ${I} sin ${AH(B20.ka)})`)}.`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`},
 {cle:'bac-2',beat:6,scene:'plan',d:1,set:PL({vue:'bac23',pts:'b23',pv:1,segs:'b23',sub:'Sujet SM 2023'}),sujet:'la forme exponentielle de 1 − i',
-  text:['Sujet SM 2023, session normale, exercice 3, question 1 (0,5 + 0,25 + 0,25).','Sujet SM, à la portée des trois filières : ces trois questions n’emploient que des outils de ton programme.',{t:`1)a), premier nombre : 1 − ${I} = ?`,fort:true}],
+  text:['Sujet SM 2023, session normale, exercice 3, question 1 (0,5 + 0,25 + 0,25).',{t:`1)a), premier nombre : 1 − ${I} = ?`,fort:true}],
   html:()=>enonce23a(),
   pari:{...VF([
     [polStr(Q(2,1),T.B23.ku,'html'),true,`Oui : |1 − ${I}| = √(1² + (−1)²) = ${modStr(Q(2,1))}, et le point est sous l’axe des réels : 1 − ${I} = ${polStr(Q(2,1),B23.ku)}.`],
     [polStr(Q(2,1),-B23.ku,'html'),false,`Tu as perdu le signe de l’argument : 1 − ${I} est au-dessous de l’axe des réels, son argument est négatif.`,`Le point 1 − ${I} est-il au-dessus ou au-dessous de l’axe des réels ?`],
     [polStr(Q(4,1),-B23.ku,'html'),false,`Deux erreurs : le module est √(1² + 1²) = ${modStr(Q(2,1))} et non 1 + 1, et l’argument est négatif.`,`|1 − ${I}|² = 1² + (−1)² = ? Et le point est-il au-dessus de l’axe ?`]]),
     reveal:[{p:{pv:2},d:1100}],
-    apres:{html:`1 + √3 ${I} = ${polStr(Q(4,1),B23.kv)}. Le produit vaut ${modStr(Q(2,1))} × 2 ${EI(`(${AH(B23.kv)} − ${AH(-B23.ku)})`)} = ${polStr(Q(8,1),B23.kp)} ; divisé par ${B23.den} : ${EK(B23.kp)}, la cible de 1)b). Retrouver la cible d’un « montrer que » est le bon contrôle de ta ligne.`}}},
+    apres:{html:`1 + √3 ${I} = ${polStr(Q(4,1),B23.kv)}. Le produit vaut ${modStr(Q(2,1))} × 2 ${EI(`(${AH(B23.kv)} − ${AH(-B23.ku)})`)} = ${polStr(Q(8,1),B23.kp)} ; divisé par ${B23.den} : ${EK(B23.kp)}, la cible de 1)b). Retrouver la cible d’un « montrer que » est le bon contrôle de ta ligne. Sujet SM, à la portée des trois filières : ces trois questions n’emploient que des outils de ton programme.`}}},
 {cle:'bac-2-b',beat:6,scene:'plan',d:1,set:PL({vue:'bac23',pts:'b23b',pv:1,sub:'Sujet SM 2023'}),sujet:'la tangente par identification',
   text:[`Développé, le produit vaut (${exStr(B23.p.re)}) + ${I}(${exStr(B23.p.im)}).`,{t:`tan ${AH(B23.kp)} = ?`,fort:true}],
   html:()=>enonce23b(),

@@ -105,7 +105,7 @@ scene("onde", {
     });
     // les lectures
     const lk = p.n > 0 ? kA : p.lk, L = PER[lk];
-    setFx(this.l1, L ? L.tPer : ""); setFx(this.l2, L ? L.tVal : ""); show(this.l1, p.lect); show(this.l2, p.lect);
+    setFx(this.l1, L ? L.tLect : ""); setFx(this.l2, L ? L.tVal : ""); show(this.l1, p.lect); show(this.l2, p.lect);
     show(this.asyL, p.asy); show(this.asyT, p.asy);
   },
 });

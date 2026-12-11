@@ -85,8 +85,10 @@
 /* une étiquette de figure (graduation, nom d'un point, d'un axe) porte un halo : le cercle, la droite ou l'axe qui passent
    derrière ne la traversent pas (les tracés sont dessinés sous les étiquettes) */
 .pilote[data-pilote="complexes-3"] [data-pilote-scene] .c3-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 4px; stroke-linejoin: round; }
-/* l'exposant (e^{iπ/4}) et l'italique (i) n'ont pas de halo propre : celui d'un glyphe voisin effaçait le bas du e et le point du i */
-.pilote[data-pilote="complexes-3"] [data-pilote-scene] .c3-halo tspan { stroke: none; }
+/* graduations, O et noms d'axes : pas d'exposant, donc un halo plus large, que le cercle et la droite ne traversent pas */
+.pilote[data-pilote="complexes-3"] [data-pilote-scene] .c3-halo.c3-halo7 { stroke-width: 7px; }
+/* l’exposant (e^{iπ/4}) et l’italique (i), qui sont des tspan décalés ou réduits, n’ont pas de halo propre : celui d’un glyphe voisin effaçait le bas du e et le point du i. Les tspan ordinaires (graduations, noms) gardent celui de leur texte. */
+.pilote[data-pilote="complexes-3"] [data-pilote-scene] .c3-halo tspan[font-size], .pilote[data-pilote="complexes-3"] [data-pilote-scene] .c3-halo tspan[font-style], .pilote[data-pilote="complexes-3"] [data-pilote-scene] .c3-halo tspan[dy] { stroke: none; }
 
 /* la formule d'un énoncé cité reste d'un seul morceau : en bloc, sur sa propre ligne */
 .pilote[data-pilote="complexes-3"] .lg-enonce .m[data-display="1"] { display: block; margin: 0; overflow-x: auto; }
@@ -103,3 +105,6 @@
 /* le détail de la fin : trois groupes, chacun avec son titre */
 .pilote[data-pilote="complexes-3"] .prof li.tete { list-style: none; font-weight: 700; margin-top: 12px; }
 .pilote[data-pilote="complexes-3"] .prof li.tete:first-child { margin-top: 0; }
+
+/* une égalité écrite dans le texte (NW(...)) tient d'un seul morceau : jamais coupée entre deux lignes */
+.pilote[data-pilote="complexes-3"] .nw { white-space: nowrap; }

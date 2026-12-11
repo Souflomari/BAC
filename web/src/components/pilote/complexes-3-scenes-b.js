@@ -47,11 +47,11 @@ scene("plan", {
     this.rays = [E("line", { class: "k-ink", "stroke-width": 2.6 }, cg), null];
     this.lns = [0, 1].map(() => ({ l: E("line", { class: "k-a", "stroke-width": 4.4, "stroke-linecap": "round" }, cg), t: null }));
     this.sgs = Array.from({ length: 8 }, () => E("line", { "stroke-width": 3 }, cg));
-    this.txs = Array.from({ length: NTX }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim c3-halo", "middle") }));
-    this.tys = Array.from({ length: NTY }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim c3-halo", "end") }));
-    this.nomR = fx(g, 0, 0, "axe des réels", "t-lab s-dim c3-halo", "end");
-    this.nomI = fx(g, 0, 0, "axe des imaginaires", "t-lab s-dim c3-halo", "middle");
-    this.oT = fx(g, 0, 0, "O", "t-lab s-ink c3-halo", "start");
+    this.txs = Array.from({ length: NTX }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim c3-halo c3-halo7", "middle") }));
+    this.tys = Array.from({ length: NTY }, () => ({ l: E("line", { class: "k-dim" }, g), t: fx(g, 0, 0, "", "t-tick s-dim c3-halo c3-halo7", "end") }));
+    this.nomR = fx(g, 0, 0, "axe des réels", "t-lab s-dim c3-halo c3-halo7", "end");
+    this.nomI = fx(g, 0, 0, "axe des imaginaires", "t-lab s-dim c3-halo c3-halo7", "middle");
+    this.oT = fx(g, 0, 0, "O", "t-lab s-ink c3-halo c3-halo7", "start");
     this.rays[1] = fx(g, 0, 0, "", "t-lab2 s-ink c3-halo", "middle");
     this.lns.forEach((o) => { o.t = fx(g, 0, 0, "", "t-lab2 s-a c3-halo", "start"); });
     this.ps = Array.from({ length: 6 }, () => { const gg = E("g", {}, g); return { g: gg, c: E("circle", { r: 8, class: "s-ink" }, gg), t: fx(gg, 0, 0, "", "t-lab2 s-ink c3-halo", "start") }; });
@@ -64,15 +64,18 @@ scene("plan", {
     const cx = X(0), cy = Y(0);
     set(this.axX, { x1: X(x0), x2: X(x1), y1: cy, y2: cy });
     set(this.axY, { x1: cx, x2: cx, y1: Y(y0), y2: Y(y1) }); show(this.axY, p.axeI);
+    // une graduation sous un point posé sur l'axe s'efface : le nom du point (A(−1)) dit déjà la valeur, et le point ne touche plus le chiffre
+    const surAxe = (PTS[p.pts] || []).map((e) => ({ q: cnum(e.z), a: f(e.g) }));
+    const masque = (cle, v) => surAxe.reduce((m, o) => (Math.abs(o.q[cle === "x" ? "y" : "x"]) < 1e-9 && Math.abs(o.q[cle] - v) < 1e-9 ? Math.max(m, o.a) : m), 0);
     const pas = x1 - x0 > 12 ? 2 : 1, lo = Math.ceil(x0 / pas - 1e-9) * pas;
-    this.txs.forEach((q, i) => { const v = lo + i * pas, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cy - 5, y2: cy + 5 }); if (v) { at(q.t, X(v), cy + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? p.lab : 0; });
+    this.txs.forEach((q, i) => { const v = lo + i * pas, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cy - 5, y2: cy + 5 }); if (v) { at(q.t, X(v), cy + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? p.lab * (1 - masque("x", v)) : 0; });
     const pasY = y1 - y0 > 9 ? 2 : 1, jlo = Math.ceil(y0 / pasY - 1e-9) * pasY;
-    this.tys.forEach((q, i) => { const v = jlo + i * pasY, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cx - 5, x2: cx + 5, y1: Y(v), y2: Y(v) }); at(q.t, cx - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
+    this.tys.forEach((q, i) => { const v = jlo + i * pasY, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cx - 5, x2: cx + 5, y1: Y(v), y2: Y(v) }); at(q.t, cx - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab * (1 - masque("y", v)) : 0; });
     if (p.vue === "cm") { this.nomR.setAttribute("text-anchor", "start"); at(this.nomR, X(x0) + 6, cy - 14); }
     else { this.nomR.setAttribute("text-anchor", "end"); at(this.nomR, X(x1) - 6, cy + 62); }
     show(this.nomR, p.lab);
     at(this.nomI, cx + 14, PLOT.y0 - 6); this.nomI.setAttribute("text-anchor", "start"); show(this.nomI, p.axeI * p.lab);
-    this.oT.setAttribute("text-anchor", "end"); at(this.oT, cx - 10, cy + 26);
+    this.oT.setAttribute("text-anchor", "end"); at(this.oT, cx - 10, p.vue === "med" ? cy - 10 : cy + 26);
     setFx(this.h2, p.sub || "");
 
     // les cercles : tracés par leur groupe (le trait se dessine entre g − 1 et g)
