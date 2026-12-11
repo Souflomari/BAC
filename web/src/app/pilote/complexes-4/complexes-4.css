@@ -111,3 +111,6 @@
 
 /* la mention « figure tracée pour… » sous un énoncé cité : une note, pas une ligne du sujet */
 .pilote[data-pilote="complexes-4"] .note-fig { font-size: 0.9375rem; color: var(--color-text-secondary); }
+
+/* une graduation que la courbe traverse : un halo de la couleur du fond la garde lisible */
+.pilote[data-pilote="complexes-4"] [data-pilote-scene] .c4-halo { paint-order: stroke; stroke: var(--color-surface-base); stroke-width: 12px; stroke-linejoin: round; }

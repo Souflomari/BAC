@@ -174,7 +174,7 @@ scene("plan", {
       o.p.setAttribute("class", "k-a nofill"); o.p.setAttribute("stroke-width", 3.6);
       const n = 40; let d = ""; for (let i = 0; i <= n; i++) { const t = a.a0 + ((a.a1 - a.a0) * i * fr) / n; d += (i ? "L" : "M") + fix(cx0 + a.r * U * Math.cos(t)) + " " + fix(cy0 - a.r * U * Math.sin(t)); }
       set(o.p, { d }); o.p.setAttribute("marker-end", a.fl && fr >= 0.999 ? "url(#c4-arw)" : ""); show(o.p, fr > 0 ? 1 : 0);
-      const mid = (a.a0 + a.a1) / 2;
+      const mid = (a.a0 + a.a1) / 2 + (a.la || 0);
       setFx(o.t, a.l || ""); at(o.t, cx0 + a.lr * U * Math.cos(mid), cy0 - a.lr * U * Math.sin(mid) + 6); show(o.t, fr >= 0.999 && a.l ? 1 : 0);
     });
 

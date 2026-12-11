@@ -68,7 +68,7 @@ export const EXERCICES = [
     titre: "Résoudre une équation zⁿ = a",
     niveau: 1,
     capacites: ["maths-sm 2.2.7", "maths-sm 2.2.1", "maths-sm 2.2.3"],
-    erreurs: ["module gardé à R au lieu de sa racine n-ième", "module divisé par n au lieu de sa racine n-ième", "racine carrée prise pour la racine n-ième", "argument non divisé par n", "écart π/n au lieu de 2π/n", "nombre de solutions diminué de 1", "nombre de solutions augmenté de 1", "rayon du polygone pris égal à |a|", "centre du polygone pris en a"],
+    erreurs: ["module gardé à R au lieu de sa racine n-ième", "module divisé par n au lieu de sa racine n-ième", "racine carrée prise pour la racine n-ième", "argument non divisé par n", "écart π/n au lieu de 2π/n", "nombre de solutions diminué de 1", "nombre de solutions augmenté de 1", "nombre de solutions doublé", "une seule solution comptée", "rayon du polygone pris égal à |a|", "centre du polygone pris en a"],
     gen(h) {
       return tirer(h, () => {
         const n = h.pick([2, 3, 4, 6]);
@@ -76,35 +76,41 @@ export const EXERCICES = [
         const q = h.pick([1, 2, 3, 4, 5, 6, -1, -2, -3, -4, -5, -6]);
         const Phi = angRed(n * q);
         if (Phi === 0) throw new Error("Φ = 0 : le leurre « argument non divisé » égale la bonne réponse");
+        if (angRed((n - 1) * Phi) === 0) throw new Error("(n − 1)Φ ≡ 0 : le leurre « argument non divisé » donne les mêmes arguments que la bonne réponse");
         const a = polStr(Q(Rr * Rr), Phi, "tex");
         const pasQ = Q(2, n), Phin = Q(Phi, 12 * n), PhiQ = Q(Phi, 12);
-        const dist = (k) => `\\alpha_k = ${piQ(Phin)} + \\dfrac{${k}k\\pi}{${n}}`;
-        const ok = dist("2"), f1 = `\\alpha_k = ${piQ(PhiQ)} + \\dfrac{2k\\pi}{${n}}`, f2 = `\\alpha_k = ${piQ(Phin)} + \\dfrac{k\\pi}{${n}}`;
-        const mauvaisMod = n === 2 ? `\\dfrac{${Rr}}{${n}}` : racMod(Rr);
+        const gcd = (u, v) => (v ? gcd(v, u % v) : u);
+        const pas = (m) => { const g0 = gcd(m, n), nu = m / g0, de = n / g0, t = `${nu === 1 ? "" : nu}k\\pi`; return de === 1 ? t : `\\dfrac{${t}}{${de}}`; };
+        const ok = `\\alpha_k = ${piQ(Phin)} + ${pas(2)}`, f1 = `\\alpha_k = ${piQ(PhiQ)} + ${pas(2)}`, f2 = `\\alpha_k = ${piQ(Phin)} + ${pas(1)}`;
+        const mauvaisMod = n === 2 ? (Rr % 2 === 0 ? String(Rr / 2) : `\\dfrac{${Rr}}{${n}}`) : racMod(Rr);
+        const polyTxt = (centre, rayon) => (n === 2 ? `deux points diamétralement opposés du cercle de centre ${centre} et de rayon $${rayon}$` : `les sommets d’un polygone régulier, inscrit dans le cercle de centre ${centre} et de rayon $${rayon}$`);
+        const nbPaires = [[n - 1, n + 1], [n + 1, 2 * n], [1, 2 * n], [1, n - 1]];
+        const nbFaux = h.pick(nbPaires);
+        const nbFb = { [n - 1]: [`Tu t’es arrêté trop tôt : $k$ va de $0$ à $${n - 1}$, soit ${n} valeurs distinctes.`, "nombre de solutions diminué de 1"], [n + 1]: [`Tu as compté $k = ${n}$ en plus : il redonne $k = 0$, et il y a ${n} solutions.`, "nombre de solutions augmenté de 1"], [2 * n]: [`Tu as compté chaque solution deux fois : $\\alpha$ n’est défini qu’à $2\\pi$ près, il y a ${n} solutions, pas $${2 * n}$.`, "nombre de solutions doublé"], 1: [`Tu as compté une seule solution : $\\rho$ est unique, mais $\\alpha$ prend ${n} valeurs distinctes modulo $2\\pi$.`, "une seule solution comptée"] };
+        if (new Set([n, ...nbFaux]).size < 3) throw new Error("nombres de solutions égaux");
         if (n === 2 && Rr / 2 === rho) throw new Error("R/2 = ρ");
         const lst = Array.from({ length: n }, (_, k) => cscal(rho, fromPolar(1, (Phi + 24 * k) / n)));
         if (lst.some((z, k) => !ceq(cpow(z, n), polaireVers(Rr, Phi)))) throw new Error("une solution fausse");
         return {
-          enonce: `<p>On considère dans $\\mathbb{C}$ l’équation $z^{${n}} = ${a}$.</p>`,
+          enonce: `<p>On pose $a = ${a}$ et on considère dans $\\mathbb{C}$ l’équation $z^{${n}} = a$.</p>`,
           questions: [
             qcm(h, `On cherche les solutions sous la forme $z = \\rho e^{i\\alpha}$, avec $\\rho > 0$. Quelle est la valeur de $\\rho$ ?`, D(String(rho)), [
               faute(D(String(Rr)), `Tu as gardé le module de $a$ : $\\rho^{${n}} = ${Rr}$ donne $\\rho = ${rho}$, la racine ${n}-ième de ${Rr}.`, "module gardé à R au lieu de sa racine n-ième"),
               faute(D(mauvaisMod), n === 2 ? `Tu as divisé par ${n} au lieu de prendre une racine : $\\rho^{${n}} = ${Rr}$ donne $\\rho = ${rho}$.` : `Tu as pris la racine carrée : il faut la racine ${n}-ième, $\\rho^{${n}} = ${Rr}$ donne $\\rho = ${rho}$.`, n === 2 ? "module divisé par n au lieu de sa racine n-ième" : "racine carrée prise pour la racine n-ième")]),
             qcm(h, `Combien l’équation a-t-elle de solutions dans $\\mathbb{C}$ ?`, D(String(n)), [
-              faute(D(String(n - 1)), `Tu t’es arrêté trop tôt : $k$ va de $0$ à $${n - 1}$, soit ${n} valeurs distinctes.`, "nombre de solutions diminué de 1"),
-              faute(D(String(n + 1)), `Tu as compté $k = ${n}$ en plus : il redonne $k = 0$, et il y a ${n} solutions.`, "nombre de solutions augmenté de 1")]),
-            qcm(h, `Quels sont les arguments $\\alpha_k$ des solutions, pour $k \\in \\{0, \\dots, ${n - 1}\\}$ ?`, D(ok), [
-              faute(D(f1), `Tu n’as pas divisé l’argument de $a$ par ${n} : $${n}\\alpha \\equiv ${piQ(PhiQ)}\\ [2\\pi]$ donne $\\alpha = ${piQ(Phin)} + \\dfrac{2k\\pi}{${n}}$.`, "argument non divisé par n"),
+              ...nbFaux.map((v) => faute(D(String(v)), nbFb[v][0], nbFb[v][1]))]),
+            qcm(h, `Quels sont les arguments $\\alpha_k$ des solutions ($k$ entier) ?`, D(ok), [
+              faute(D(f1), `Tu n’as pas divisé l’argument de $a$ par ${n} : $${n}\\alpha \\equiv ${piQ(PhiQ)}\\ [2\\pi]$ donne $\\alpha = ${piQ(Phin)} + ${pas(2)}$.`, "argument non divisé par n"),
               faute(D(f2), `Tu as pris l’écart $\\dfrac{\\pi}{${n}}$ : l’écart entre deux solutions voisines est $\\dfrac{2\\pi}{${n}}$.`, "écart π/n au lieu de 2π/n")]),
-            qcm(h, "Les points dont les affixes sont les solutions sont…", `les sommets d’un polygone régulier à ${n} côtés, inscrit dans le cercle de centre $O$ et de rayon $${rho}$`, [
-              faute(`les sommets d’un polygone régulier à ${n} côtés, inscrit dans le cercle de centre $O$ et de rayon $${Rr}$`, `Tu as pris le module de $a$ pour le rayon : le rayon est $\\rho = ${rho}$.`, "rayon du polygone pris égal à |a|"),
-              faute(`les sommets d’un polygone régulier à ${n} côtés, inscrit dans le cercle de centre le point d’affixe $a$ et de rayon $${rho}$`, "Tu as pris $a$ pour le centre : toutes les solutions sont à la même distance de $O$.", "centre du polygone pris en a")]),
+            qcm(h, "Les points dont les affixes sont les solutions sont…", polyTxt("$O$", rho), [
+              faute(polyTxt("$O$", Rr), `Tu as pris le module de $a$ pour le rayon : le rayon est $\\rho = ${rho}$.`, "rayon du polygone pris égal à |a|"),
+              faute(polyTxt("le point d’affixe $a$", rho), "Tu as pris $a$ pour le centre : toutes les solutions sont à la même distance de $O$.", "centre du polygone pris en a")]),
           ],
           correction: [
             { tex: `z = \\rho e^{i\\alpha} \\Rightarrow z^{${n}} = \\rho^{${n}} e^{i${n}\\alpha}`, r: "La formule de Moivre." },
             { tex: `\\rho^{${n}} = ${Rr} \\Rightarrow \\rho = ${rho}, \\qquad ${n}\\alpha \\equiv ${piQ(PhiQ)}\\ [2\\pi]`, r: "Deux complexes non nuls égaux ont même module et même argument, à $2\\pi$ près." },
             { tex: ok, r: `On divise par ${n} : l’écart entre deux solutions est $${piQ(pasQ)}$ et $k$ va de $0$ à $${n - 1}$.` },
-            { tex: `S = \\left\\{ ${lst.map((z) => T(z)).join(", \\; ")} \\right\\}`, r: `${n} solutions, les sommets d’un polygone régulier de centre $O$ et de rayon $${rho}$.` },
+            { tex: `S = \\left\\{ ${lst.map((z) => T(z)).join(", \\; ")} \\right\\}`, r: `${n} solutions : ${n === 2 ? `deux points diamétralement opposés du cercle de centre $O$ et de rayon $${rho}$` : `les sommets d’un polygone régulier de centre $O$ et de rayon $${rho}$`}.` },
           ],
         };
       }, valide);
@@ -117,7 +123,7 @@ export const EXERCICES = [
     titre: "Développer, ou transformer une somme ou une différence",
     niveau: 2,
     capacites: ["maths-sm 2.2.4", "maths-sm 2.2.1", "maths-sm 2.2.3"],
-    erreurs: ["i² oublié en développant", "partie réelle d’un cube prise pour le cube de la partie réelle", "partie imaginaire prise pour la partie réelle", "angle moitié perdu", "signe de 2cos(θ/2) non corrigé", "arg(−z) pris pour −arg z", "somme traitée comme un produit", "cos et sin intervertis", "i oublié dans une différence", "différence traitée comme une somme"],
+    erreurs: ["i² oublié en développant", "partie réelle d’une puissance prise pour la puissance de la partie réelle", "i³ pris pour i", "terme en i³ oublié", "partie réelle prise pour la partie imaginaire", "différence prise dans l’autre ordre", "angle moitié perdu", "signe de 2cos(θ/2) non corrigé", "arg(−z) pris pour −arg z", "somme traitée comme un produit", "cos et sin intervertis", "i oublié dans une différence", "différence traitée comme une somme"],
     gen(h) {
       return tirer(h, () => {
         const type = h.pick(["dev", "dev", "somme", "difference", "produit"]);
@@ -125,9 +131,9 @@ export const EXERCICES = [
           const f = h.pick(["cos2", "cos3", "sin3"]);
           const c = (x) => Math.cos(x), s = (x) => Math.sin(x);
           const T0 = {
-            cos2: { nom: "\\cos 2x", ok: ["\\cos^2 x - \\sin^2 x", (x) => c(x) ** 2 - s(x) ** 2], f1: ["\\cos^2 x + \\sin^2 x", (x) => c(x) ** 2 + s(x) ** 2, "Tu as oublié que $i^2 = -1$ : le terme $i^2\\sin^2 x$ vaut $-\\sin^2 x$.", "i² oublié en développant"], f2: ["\\cos^2 x", (x) => c(x) ** 2, "Tu as pris la partie réelle d’un carré pour le carré de la partie réelle : le terme en $i^2$ est réel aussi.", "partie réelle d’un cube prise pour le cube de la partie réelle"], exp: "(\\cos x + i\\sin x)^2", ligne: "\\cos^2 x + 2i\\cos x\\sin x + i^2\\sin^2 x", part: "réelle", p: "Re" },
-            cos3: { nom: "\\cos 3x", ok: ["\\cos^3 x - 3\\cos x\\sin^2 x", (x) => c(x) ** 3 - 3 * c(x) * s(x) ** 2], f1: ["\\cos^3 x + 3\\cos x\\sin^2 x", (x) => c(x) ** 3 + 3 * c(x) * s(x) ** 2, "Tu as oublié que $i^2 = -1$ : le terme $3i^2\\cos x\\sin^2 x$ vaut $-3\\cos x\\sin^2 x$.", "i² oublié en développant"], f2: ["\\cos^3 x", (x) => c(x) ** 3, "Tu as pris la partie réelle d’un cube pour le cube de la partie réelle : le terme en $i^2$ est réel aussi.", "partie réelle d’un cube prise pour le cube de la partie réelle"], exp: "(\\cos x + i\\sin x)^3", ligne: "\\cos^3 x + 3i\\cos^2 x\\sin x + 3i^2\\cos x\\sin^2 x + i^3\\sin^3 x", part: "réelle", p: "Re" },
-            sin3: { nom: "\\sin 3x", ok: ["3\\cos^2 x\\sin x - \\sin^3 x", (x) => 3 * c(x) ** 2 * s(x) - s(x) ** 3], f1: ["3\\cos^2 x\\sin x + \\sin^3 x", (x) => 3 * c(x) ** 2 * s(x) + s(x) ** 3, "Tu as oublié que $i^3 = -i$ : le terme $i^3\\sin^3 x$ vaut $-i\\sin^3 x$.", "i² oublié en développant"], f2: ["3\\cos^2 x\\sin x", (x) => 3 * c(x) ** 2 * s(x), "Tu as gardé un seul terme de la partie imaginaire : le terme en $i^3$ est imaginaire aussi.", "partie imaginaire prise pour la partie réelle"], exp: "(\\cos x + i\\sin x)^3", ligne: "\\cos^3 x + 3i\\cos^2 x\\sin x + 3i^2\\cos x\\sin^2 x + i^3\\sin^3 x", part: "imaginaire", p: "Im" },
+            cos2: { nom: "\\cos 2x", ok: ["\\cos^2 x - \\sin^2 x", (x) => c(x) ** 2 - s(x) ** 2], f1: ["\\cos^2 x + \\sin^2 x", (x) => c(x) ** 2 + s(x) ** 2, "Tu as oublié que $i^2 = -1$ : le terme $i^2\\sin^2 x$ vaut $-\\sin^2 x$.", "i² oublié en développant"], f2: ["\\cos^2 x", (x) => c(x) ** 2, "Tu as pris la partie réelle d’un carré pour le carré de la partie réelle : le terme en $i^2$ est réel aussi.", "partie réelle d’une puissance prise pour la puissance de la partie réelle"], exp: "(\\cos x + i\\sin x)^2", ligne: "\\cos^2 x + 2i\\cos x\\sin x + i^2\\sin^2 x", part: "réelle", p: "Re" },
+            cos3: { nom: "\\cos 3x", ok: ["\\cos^3 x - 3\\cos x\\sin^2 x", (x) => c(x) ** 3 - 3 * c(x) * s(x) ** 2], f1: ["\\cos^3 x + 3\\cos x\\sin^2 x", (x) => c(x) ** 3 + 3 * c(x) * s(x) ** 2, "Tu as oublié que $i^2 = -1$ : le terme $3i^2\\cos x\\sin^2 x$ vaut $-3\\cos x\\sin^2 x$.", "i² oublié en développant"], f2: ["\\cos^3 x", (x) => c(x) ** 3, "Tu as pris la partie réelle d’un cube pour le cube de la partie réelle : le terme en $i^2$ est réel aussi.", "partie réelle d’une puissance prise pour la puissance de la partie réelle"], exp: "(\\cos x + i\\sin x)^3", ligne: "\\cos^3 x + 3i\\cos^2 x\\sin x + 3i^2\\cos x\\sin^2 x + i^3\\sin^3 x", part: "réelle", p: "Re" },
+            sin3: { nom: "\\sin 3x", ok: ["3\\cos^2 x\\sin x - \\sin^3 x", (x) => 3 * c(x) ** 2 * s(x) - s(x) ** 3], f1: ["3\\cos^2 x\\sin x + \\sin^3 x", (x) => 3 * c(x) ** 2 * s(x) + s(x) ** 3, "Tu as oublié que $i^3 = -i$ : le terme $i^3\\sin^3 x$ vaut $-i\\sin^3 x$.", "i³ pris pour i"], f2: ["3\\cos^2 x\\sin x", (x) => 3 * c(x) ** 2 * s(x), "Tu as gardé un seul terme de la partie imaginaire : le terme en $i^3$ est imaginaire aussi.", "terme en i³ oublié"], exp: "(\\cos x + i\\sin x)^3", ligne: "\\cos^3 x + 3i\\cos^2 x\\sin x + 3i^2\\cos x\\sin^2 x + i^3\\sin^3 x", part: "imaginaire", p: "Im" },
           }[f];
           const cible = f === "cos2" ? (x) => Math.cos(2 * x) : f === "cos3" ? (x) => Math.cos(3 * x) : (x) => Math.sin(3 * x);
           if (!egalesR(T0.ok[1], cible)) throw new Error("développement faux");
@@ -168,7 +174,7 @@ export const EXERCICES = [
             ]
             : [
               [fmt(mod(modOk), dm), "Tu as oublié le facteur $-i$ de $1 - e^{i\\theta} = -2i\\sin\\dfrac{\\theta}{2}\\,e^{i\\theta/2}$ : il ajoute $-\\dfrac{\\pi}{2}$ à l’argument.", "i oublié dans une différence"],
-              [fmt(mod(rscal(2, cdm)), argOk), "Tu as pris le cosinus pour le sinus : la différence donne $2\\sin\\dfrac{\\theta}{2}$, la somme $2\\cos\\dfrac{\\theta}{2}$.", "différence traitée comme une somme"],
+              [fmt(mod(rnum(rscal(2, cdm)) < 0 ? rneg(rscal(2, cdm)) : rscal(2, cdm)), argOk), "Tu as pris le cosinus pour le sinus : la différence donne $2\\sin\\dfrac{\\theta}{2}$, la somme $2\\cos\\dfrac{\\theta}{2}$.", "différence traitée comme une somme"],
             ];
           if (!som && rzero(rscal(2, cdm))) throw new Error("module nul");
           const textes = [ok, ...faux.map((f) => f[0])];
@@ -181,12 +187,12 @@ export const EXERCICES = [
               ? [
                 { tex: "1 + e^{i\\theta} = e^{i\\theta/2}\\left(e^{-i\\theta/2} + e^{i\\theta/2}\\right) = 2\\cos\\dfrac{\\theta}{2}\\, e^{i\\theta/2}", r: "On met $e^{i\\theta/2}$ en facteur, puis Euler à l’angle $\\theta/2$." },
                 { tex: `2\\cos ${A(dm)} = ${rStr(vraiMod, "tex")}`, r: neg ? "Ce nombre est négatif : ce n’est pas le module, le demi-tour ajoute $\\pi$ à l’argument." : "Ce nombre est positif : c’est le module." },
-                { tex: `z = ${mod(modOk)}\\, ${eK(argOk)}`, r: "Module et argument." },
+                { tex: `z = ${mod(modOk)}\\, ${eK(K(argOk))}`, r: "Module et argument." },
               ]
               : [
                 { tex: "1 - e^{i\\theta} = e^{i\\theta/2}\\left(e^{-i\\theta/2} - e^{i\\theta/2}\\right) = -2i\\sin\\dfrac{\\theta}{2}\\, e^{i\\theta/2}", r: "$e^{ia} - e^{-ia} = 2i\\sin a$, donc $e^{-ia} - e^{ia} = -2i\\sin a$." },
                 { tex: `-i = e^{-i\\pi/2}, \\quad 2\\sin ${A(dm)} = ${rStr(vraiMod, "tex")} > 0`, r: "Le facteur $-i$ ajoute $-\\dfrac{\\pi}{2}$ à l’argument, et le sinus est positif." },
-                { tex: `z = ${mod(modOk)}\\, ${eK(argOk)}`, r: "Module et argument." },
+                { tex: `z = ${mod(modOk)}\\, ${eK(K(argOk))}`, r: "Module et argument." },
               ],
           };
         }
@@ -204,14 +210,14 @@ export const EXERCICES = [
           "cos+": [[`2\\cos (x + y)\\cos (x - y)`, 2 * Math.cos(g(x + y)) * Math.cos(g(x - y)), "Tu as perdu l’angle moitié : le facteur commun est $e^{i(x+y)/2}$.", "angle moitié perdu"], [`2\\sin ${a}\\cos ${b}`, 2 * Math.sin(g(S1)) * Math.cos(g(S2)), "Tu as pris la partie imaginaire : la partie réelle de $e^{i(x+y)/2}$ est un cosinus.", "cos et sin intervertis"]],
           "cos-": [[`2\\sin ${a}\\sin ${b}`, 2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as perdu le signe : la partie réelle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, à cause du facteur $i$.", "i oublié dans une différence"], [`-2\\cos ${a}\\cos ${b}`, -2 * Math.cos(g(S1)) * Math.cos(g(S2)), "Tu as traité la différence comme la somme : la différence porte le facteur $2i\\sin b$, pas $2\\cos b$.", "différence traitée comme une somme"]],
           "sin+": [[`2\\cos ${a}\\cos ${b}`, 2 * Math.cos(g(S1)) * Math.cos(g(S2)), "Tu as pris la partie réelle : la partie imaginaire de $e^{i(x+y)/2}$ est un sinus.", "cos et sin intervertis"], [`2\\sin (x + y)\\cos (x - y)`, 2 * Math.sin(g(x + y)) * Math.cos(g(x - y)), "Tu as perdu l’angle moitié : le facteur commun est $e^{i(x+y)/2}$.", "angle moitié perdu"]],
-          "sin-": [[`2\\sin ${a}\\sin ${b}`, 2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as pris la partie réelle : la partie imaginaire de $2i\\sin b\\,e^{ia}$ est $2\\sin b\\cos a$.", "cos et sin intervertis"], [`-2\\cos ${a}\\sin ${b}`, -2 * Math.cos(g(S1)) * Math.sin(g(S2)), "Tu as perdu le signe de la différence : l’ordre $x - y$ compte.", "différence prise dans l’autre ordre"]],
+          "sin-": [[`-2\\sin ${a}\\sin ${b}`, -2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as pris la partie réelle : celle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, alors qu’on demande la partie imaginaire, $2\\sin b\\cos a$.", "partie réelle prise pour la partie imaginaire"], [`-2\\cos ${a}\\sin ${b}`, -2 * Math.cos(g(S1)) * Math.sin(g(S2)), "Tu as perdu le signe de la différence : l’ordre $x - y$ compte.", "différence prise dans l’autre ordre"]],
         }[forme];
         const [bonne, bv] = bonnes[forme];
         if (Math.abs(bv - val) > 1e-9) throw new Error("formule fausse");
         if (fautes.some(([, v]) => Math.abs(v - val) < 1e-9) || Math.abs(fautes[0][1] - fautes[1][1]) < 1e-9) throw new Error("un leurre égale la bonne réponse");
         const nomF = `\\${fn} x ${sg === "+" ? "+" : "-"} \\${fn} y`;
         return {
-          enonce: `<p>Pour tous réels $x$ et $y$, on écrit $e^{ix} ${sg === "+" ? "+" : "-"} e^{iy}$ en mettant en facteur l’angle moyen $e^{i(x+y)/2}$.</p>`,
+          enonce: `<p>Pour tous réels $x$ et $y$, on pose $a = ${a}$ et $b = ${b}$, et on écrit $e^{ix} ${sg === "+" ? "+" : "-"} e^{iy}$ en mettant en facteur l’angle moyen $e^{ia}$.</p>`,
           questions: [qcm(h, `En prenant la partie ${fn === "cos" ? "réelle" : "imaginaire"}, que vaut $${nomF}$ ?`, D(bonne), fautes.map(([t, , fb, e]) => faute(D(t), fb, e)))],
           correction: [
             { tex: `e^{ix} ${sg === "+" ? "+" : "-"} e^{iy} = e^{i\\frac{x+y}{2}}\\left(e^{i\\frac{x-y}{2}} ${sg === "+" ? "+" : "-"} e^{-i\\frac{x-y}{2}}\\right) = ${sg === "+" ? "2\\cos" : "2i\\sin"}\\dfrac{x-y}{2}\\, e^{i\\frac{x+y}{2}}`, r: "On met l’angle moyen en facteur, puis Euler." },
@@ -229,7 +235,7 @@ export const EXERCICES = [
     titre: "Composer des transformations, trouver un centre",
     niveau: 2,
     capacites: ["maths-sm 2.2.8", "maths-sm 2.2.9"],
-    erreurs: ["centre d’une des transformations pris pour celui de la composée", "sens de la rotation inversé", "nature de la dernière transformation", "signe du rapport perdu", "coefficients additionnés", "rôles du module et de l’argument intervertis", "image et antécédent échangés", "terme constant oublié"],
+    erreurs: ["centre d’une des transformations pris pour celui de la composée", "nature de la dernière transformation", "signe du rapport perdu", "coefficients additionnés", "rôles du module et de l’argument intervertis", "image et antécédent échangés", "terme constant oublié", "signe du terme constant inversé", "vecteur de la translation opposé"],
     gen(h) {
       return tirer(h, () => {
         const type = h.pick(["compo", "compo", "centre"]);
@@ -244,7 +250,7 @@ export const EXERCICES = [
           // la rotation d’angle opposé donne le même centre que « image et antécédent échangés » : a − p = −i(b − p) équivaut à b − p = i(a − p)
           const centres = [p, pg1, pconst];
           if (new Set(centres.map((z) => zStr(z))).size < 3 || ceq(p, a) || ceq(p, b)) throw new Error("centres confondus");
-          const ang = sg === 6 ? "\\dfrac{\\pi}{2}" : "\\left(-\\dfrac{\\pi}{2}\\right)", ei = sg === 6 ? "i" : "(-i)";
+          const ang = sg === 6 ? "\\dfrac{\\pi}{2}" : "-\\dfrac{\\pi}{2}", ei = sg === 6 ? "i" : "(-i)";
           const rel = (x, y, z) => `${x} - p = ${ei}(${y} - p)`;
           return {
             enonce: `<p>Soient $A(${T(a)})$ et $B(${T(b)})$. Soit $P(p)$ le centre de la rotation d’angle $${ang}$ qui transforme $B$ en $A$.</p>`,
@@ -253,8 +259,8 @@ export const EXERCICES = [
                 faute(D(rel("b", "a")), "Tu as échangé l’image et l’antécédent : la rotation transforme $B$ en $A$, donc $A$ est l’image.", "image et antécédent échangés"),
                 faute(D(`a = ${ei}(b - p)`), "Tu as oublié le centre dans le membre de gauche : l’écriture est $z' - \\omega = e^{i\\theta}(z - \\omega)$.", "terme constant oublié")]),
               qcm(h, "Quelle est l’affixe de $P$ ?", dz(p), [
-                faute(dz(pg1), "Tu as échangé l’image et l’antécédent : tu as résolu $b - p = i(a - p)$.", "image et antécédent échangés"),
-                faute(dz(pconst), "Tu as oublié le centre dans le membre de gauche : $a = i(b - p)$ donne $p = b + ia$, pas le centre.", "terme constant oublié")]),
+                faute(dz(pg1), `Tu as échangé l’image et l’antécédent : tu as résolu $b - p = ${ei}(a - p)$.`, "image et antécédent échangés"),
+                faute(dz(pconst), `Tu as oublié le centre dans le membre de gauche : $a = ${ei}(b - p)$ donne $p = b - \\dfrac{a}{${ei}} = ${T(pconst)}$, pas le centre.`, "terme constant oublié")]),
             ],
             correction: [
               { tex: rel("a", "b"), r: "$A$ est l’image de $B$ : $z' - \\omega = e^{i\\theta}(z - \\omega)$ avec $\\omega = p$." },
@@ -270,7 +276,7 @@ export const EXERCICES = [
         const cz = (A) => ceq(A, C(1)) ? "z" : ceq(A, C(-1)) ? "-z" : ceq(A, ci) ? "iz" : ceq(A, cneg(ci)) ? "-iz" : isRe(A) ? `${A.re[0][0]}z` : isIm(A) ? `${A.im[0][0]}iz` : `(${T(A)})z`;
         const tb = (B) => ceq(B, C(0)) ? "" : !gaussEntier(B) ? ` + (${T(B)})` : isRe(B) ? (B.re[0][0] > 0 ? ` + ${B.re[0][0]}` : ` - ${-B.re[0][0]}`) : isIm(B) ? ` ${B.im[0][0] > 0 ? "+" : "-"} ${Math.abs(B.im[0][0]) === 1 ? "" : Math.abs(B.im[0][0])}i` : ` + (${T(B)})`;
         const aff = (A, B) => `${cz(A)}${tb(B)}`;
-        const angTex = (k) => (k < 0 ? `\\left(${piK(k)}\\right)` : piK(k));
+        const angTex = (k) => piK(k);
         const rot = (w, k) => ({ kind: "rot", w, k });
         const homo = (w, r) => ({ kind: "homo", w, r });
         const trans = (v) => ({ kind: "trans", v });
@@ -284,7 +290,7 @@ export const EXERCICES = [
         const Ac = cmul(A2, A1), Bc = cadd(cmul(A2, B1), B2);
         const dcr = (t) => (t.kind === "rot" ? `la rotation de centre le point d’affixe $${T(t.w)}$ et d’angle $${angTex(t.k)}$` : t.kind === "homo" ? `l’homothétie de centre le point d’affixe $${T(t.w)}$ et de rapport $${t.r}$` : `la translation de vecteur d’affixe $${T(t.v)}$`);
         // la nature de h = g ∘ f : une translation si le coefficient vaut 1, sinon un point fixe ω = β/(1 − α)
-        let txt, centreFaux, om = null;
+        let txt, centreFaux, om = null, centreTrans = false;
         if (ceq(Ac, C(1))) {
           if (ceq(Bc, C(0))) throw new Error("identité");
           txt = `la translation de vecteur d’affixe $${T(Bc)}$`;
@@ -297,14 +303,15 @@ export const EXERCICES = [
           if (rr === 1) txt = `la rotation de centre le point d’affixe $${T(om)}$ et d’angle $${angTex(kk)}$`;
           else if (isRe(Ac)) txt = `l’homothétie de centre le point d’affixe $${T(om)}$ et de rapport $${Ac.re[0][0]}$`;
           else txt = `la composée de la rotation de centre le point d’affixe $${T(om)}$ et d’angle $${angTex(kk)}$ et de l’homothétie de même centre et de rapport $${Math.sqrt(rr)}$`;
-          const alt = f.kind === "trans" ? C(0) : f.w;
+          const alt = f.kind === "trans" ? cneg(om) : f.w;
           if (ceq(alt, om)) throw new Error("centre confondu");
           centreFaux = txt.replace(`$${T(om)}$`, `$${T(alt)}$`);
+          centreTrans = f.kind === "trans";
         }
         const derniere = dcr(g);
         const leurres = [
           [derniere, "Tu as pris la dernière transformation seule : la composée a un coefficient $a'a$ et un terme constant $a'b + b'$.", "nature de la dernière transformation"],
-          [centreFaux, om ? "Tu as pris le centre d’une des deux transformations : le centre de la composée est le point fixe $\\omega = \\dfrac{\\beta}{1 - \\alpha}$." : "Tu as pris le vecteur opposé : le terme constant de $z'' = a'(az + b) + b'$ est $a'b + b'$.", om ? "centre d’une des transformations pris pour celui de la composée" : "sens de la rotation inversé"],
+          [centreFaux, om ? (centreTrans ? "Tu as changé le signe du terme constant : le centre de la composée est le point fixe $\\omega = \\dfrac{\\beta}{1 - \\alpha}$, avec $\\beta = a'b + b'$." : "Tu as pris le centre d’une des deux transformations : le centre de la composée est le point fixe $\\omega = \\dfrac{\\beta}{1 - \\alpha}$.") : "Tu as pris le vecteur opposé : le terme constant de $z'' = a'(az + b) + b'$ est $a'b + b'$.", om ? (centreTrans ? "signe du terme constant inversé" : "centre d’une des transformations pris pour celui de la composée") : "vecteur de la translation opposé"],
         ];
         if (new Set([txt, ...leurres.map((l) => l[0])]).size < 3) throw new Error("options égales");
         const questions = [qcm(h, "Quelle est la nature de $h$ ?", txt, leurres.map(([t, fb, e]) => faute(t, fb, e)))];
@@ -332,7 +339,7 @@ export const EXERCICES = [
   /* 4 — un lieu défini par un argument, puis quatre points cocycliques */
   {
     id: "cercle-cocyclicite",
-    titre: "Un angle droit, quatre points cocycliques",
+    titre: "Un lieu, quatre points",
     niveau: 3,
     capacites: ["maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"],
     erreurs: ["cercle et droite confondus", "module lu à la place de l’argument", "réel et imaginaire pur confondus", "conclusion inversée", "quotient renversé", "différence au lieu du quotient"],
@@ -384,7 +391,7 @@ export const EXERCICES = [
           correction: [
             { tex: `\\dfrac{${diffZ(a)}}{${diffZ(b)}} ${reel ? "\\in \\mathbb{R}^*" : "\\in i\\mathbb{R}^*"} \\iff (\\overrightarrow{MV}, \\overrightarrow{MU}) \\equiv ${reel ? "0" : "\\dfrac{\\pi}{2}"}\\ [\\pi]`, r: "L’argument du quotient mesure l’angle $(\\overrightarrow{MV}, \\overrightarrow{MU})$." },
             { t: `Les points $M$ forment ${lieu}.` },
-            { tex: `\\dfrac{a - d}{b - d} \\div \\dfrac{a - c}{b - c} = \\dfrac{${T(qt(D_))}}{${T(qt(C_))}} = ${T(num)}`, r: "Deux angles égaux à $\\pi$ près : ce quotient de quotients est réel." },
+            { tex: `\\dfrac{a - d}{b - d} \\div \\dfrac{a - c}{b - c} = \\dfrac{${T(qt(D_))}}{${T(qt(C_))}} = ${T(num)}`, r: "Quatre points $A$, $B$, $C$, $D$, avec $A$, $B$, $C$ non alignés, sont cocycliques si et seulement si ce nombre est réel." },
             { t: reelNum ? "Ce nombre est réel : les quatre points sont cocycliques." : "Ce nombre n’est pas réel : les quatre points ne sont pas cocycliques." },
           ],
         };
@@ -405,6 +412,7 @@ export const EXERCICES = [
         const pts = Array.from({ length: m }, () => gauss(h, 4));
         const w = Array.from({ length: m }, () => h.pick([1, 2, 3, 4, -1, -2]));
         if (w.reduce((s, x) => s + x, 0) <= 0) throw new Error("somme nulle ou négative");
+        if (pts.some((z, i) => pts.some((u, j) => j > i && ceq(z, u)))) throw new Error("deux points confondus");
         const L = ["A", "B", "C"].slice(0, m), S = w.reduce((s, x) => s + x, 0);
         const num = pts.reduce((acc, z, i) => cadd(acc, cscal(w[i], z)), C(0));
         const g = cscal(Q(1, S), num);
@@ -415,7 +423,7 @@ export const EXERCICES = [
         const absW = w.map(Math.abs), SA = absW.reduce((s, x) => s + x, 0);
         const absG = cscal(Q(1, SA), pts.reduce((acc, z, i) => cadd(acc, cscal(absW[i], z)), C(0)));
         const neg = w.some((x) => x < 0);
-        const autres = [[echange, "Tu as échangé les poids : chaque poids est celui du point dont il porte le nom.", "poids échangés"], [parM, `Tu as divisé par ${m}, le nombre de points : on divise par la somme des poids, $${S}$.`, "division par le nombre de points"], ...(neg ? [[absG, "Tu as perdu le signe d’un poids négatif : le poids compte avec son signe.", "signe d’un poids négatif perdu"]] : [])];
+        const autres = [[echange, "Tu as échangé les poids : chaque poids est celui du point dont il porte le nom.", "poids échangés"], [parM, `Tu as divisé par ${m}, le nombre de points : c’est la règle de l’isobarycentre, pas celle de poids quelconques.`, "division par le nombre de points"], ...(neg ? [[absG, "Tu as perdu le signe d’un poids négatif : le poids compte avec son signe.", "signe d’un poids négatif perdu"]] : [])];
         const bons = [g.re.concat(g.im)];
         const fautes = autres.filter(([z]) => !ceq(z, g)).filter((x, i, t) => t.findIndex((y) => ceq(y[0], x[0])) === i);
         const choix = h.melange(fautes).slice(0, 2);

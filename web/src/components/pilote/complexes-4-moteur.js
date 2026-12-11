@@ -53,14 +53,14 @@ const QR=`*u*^{*n*}`;
 const COPIES=[
   {tag:'Copie 1 sur 4',big:`((*a* − *d*)/(*b* − *d*)) ÷ ((*a* − *c*)/(*b* − *c*)) = ${T.Q1.rap}`,r1:`quatre points alignés donnent aussi un réel`,r2:`*A*(0), *B*(1), *C*(2), *D*(3) : le quotient vaut ${fracC(Q4.alignes.rap,'svg')}`},
   {tag:'Copie 2 sur 4',big:`*z*′ − *i* = ${Q2.k}*i*(*z* − *i*)`,r1:`pour *z* = *i*, *z*′ = *i* : Ω est fixe`,r2:`${Q2.k}*i* = ${Q2.k}${T.expStr(6,'svg')} : rotation et homothétie`},
-  {tag:'Copie 3 sur 4',big:`(*z* − *a*)/(*z* − *b*) imaginaire pur`,r1:`angle droit en *M* : le cercle de diamètre [*AB*]`,r2:`le module 1 donnait la médiatrice`},
+  {tag:'Copie 3 sur 4',big:`(*z* − *a*)/(*z* − *b*) imaginaire pur non nul`,r1:`angle droit en *M* : le cercle de diamètre [*AB*]`,r2:`le module 1 donnait la médiatrice`},
   {tag:'Copie 4 sur 4',big:`1 + ${T.expStr(Q4.k,'svg')} = 2cos(${AS(Q4.demi)})${T.expStr(Q4.demi,'svg')}`,r1:`2cos(${AS(Q4.demi)}) = ${exStr(T.R(0,-1)).replace('-','−')} < 0`,r2:`1 + ${T.expStr(Q4.k,'svg')} = ${S(Q4.z)}`}];
 const FIN=[
   [`${ZN.svg} = *a*, *a* ≠ 0 : *n* solutions.`,['Les sommets d’un polygone régulier, de rayon |*a*|^{1/*n*}.']],
   [`cos 3*x* = 4cos^{3}*x* − 3cos *x*.`,['La formule de Moivre lue à l’envers : développer.']],
   [`1 + *e*^{*iθ*} = 2cos(*θ*/2)*e*^{*iθ*/2}, signe compris.`,['*e*^{*ix*} − *e*^{*iy*} porte le facteur 2*i*.']],
   [`Composer : les angles s’ajoutent, les rapports se multiplient.`,[]],
-  [`(*z* − *a*)/(*z* − *b*) imaginaire pur : un cercle de diamètre [*AB*].`,[]],
+  [`(*z* − *a*)/(*z* − *b*) imaginaire pur non nul : le cercle de diamètre [*AB*], privé de *A* et de *B*.`,[]],
   [`Cocycliques : un quotient de quotients réel.`,['Et *A*, *B*, *C* non alignés.']]];
 scenesA(ctx,O);
 scenesB(ctx,O);
@@ -70,6 +70,7 @@ scenesC(ctx,O,COPIES,FIN);
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Résoudre zⁿ = a',court:'zⁿ = a'},{name:'Le calcul trigonométrique',court:'Trigo'},{name:'Retour à l’énigme',court:'Retour'},{name:'Composer des transformations',court:'Composées'},{name:'Angles et barycentre',court:'Géométrie'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 ];
+const HB=z=>H(z).replace('½','(1/2)');
 const LAB_LIGNE=`La ligne suivante${NNB}?`;
 const xy=`(${X} + ${Y})/2`, xmy=`(${X} − ${Y})/2`;
 const EXY=ex(xy);
@@ -85,7 +86,7 @@ const STEPS=[
     reveal:[{p:{qr:1},d:700}],
     apres:{tex:[[String.raw`(re^{i\theta})^n=r^ne^{in\theta}`,`(<i>r</i>${ex('θ')})<sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup>${ex('<i>n</i>θ')}`]]}}},
 {cle:'sav-rappel',beat:0,scene:'savoir',set:SD({}),seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
-  text:['Trois faits serviront dans toute la leçon.',{t:'La formule de Moivre.',a:0},{t:'Les formules d’Euler, de la leçon précédente.',a:1},{t:'Le demi-tour autour de O.',a:2}]},
+  text:['Trois faits serviront dans toute la leçon.',{t:`La formule de Moivre : ${NW(`(<i>r</i>${ex('θ')})<sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup>${ex('<i>n</i>θ')}`)}.`,a:0},{t:`Les formules d’Euler, de la leçon précédente : ${NW(`${ex('<i>a</i>')} + ${sup('<i>e</i>','−<i>ia</i>')} = 2cos <i>a</i>`)}.`,a:1},{t:`Le demi-tour autour de O : ${NW(`−${ex('α')} = ${ex('(α + π)')}`)}.`,a:2}]},
 
 /* ===== 1. l'énigme ===== */
 {cle:'polygone-pari',beat:1,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'z3',pv:1,segs:'z3',arcs:'z3',ar:0,sub:SUBS.z3}),sujet:'les solutions de z³ = 1',
@@ -107,8 +108,8 @@ const STEPS=[
     {tex:String.raw`z^n=1\iff\rho=1\ \text{et}\ n\alpha\equiv0\ [2\pi]`,alt:`${Zn} = 1 ⇔ ρ = 1 et ${N}α ≡ 0 [2π]`,r:`Deux complexes non nuls égaux ont même module et même argument, à 2π près. Et ρ${sup('',N)} = 1 avec ρ > 0 donne ρ = 1.`}],
   pari:{label:LAB_SOL,...VF([
     [UNITE.opts[0],true,`Oui : ${NW(`${N}α = 2${K}π`)} donne α = 2${K}π/${N}, et ${K} de 0 à ${N} − 1 donne ${N} valeurs distinctes.`],
-    [UNITE.opts[1],false,`Tu as lu ${NW(`${N}α ≡ 0`)} à π près : ${ex(`${K}π/${N}`)} ne ramène à 1 qu’en ${K} = 0. Le pas est 2π/${N}.`,`Pour ${N} = ${UNITE.t.n} et ${K} = ${UNITE.t.k} : ${NW(`(${expQ([UNITE.t.k,UNITE.t.n])})${sup('',UNITE.t.n)}`)} = ? Vaut-il 1 ?`],
-    [UNITE.opts[2],false,`Deux erreurs : le pas est 2π/${N}, et ${K} = ${N} redonne ${K} = 0 : il y a ${N} solutions, pas ${N} + 1.`,`Teste ${N} = ${UNITE.t.n}, ${K} = ${UNITE.t.k} : ${NW(`(${expQ([UNITE.t.k,UNITE.t.n])})${sup('',UNITE.t.n)}`)} vaut-il 1 ? Puis compte les valeurs de ${K} dans {0, …, ${N}}.`]]),
+    [UNITE.opts[1],false,`Tu as lu ${NW(`${N}α ≡ 0`)} à π près : ${NW(`(${ex(`${K}π/${N}`)})${sup('',N)} = ${ex(`${K}π`)}`)} vaut −1 pour ${K} impair. Un point sur deux n’est pas solution, et il en manque la moitié. Le pas est 2π/${N}.`,`Pour ${N} = ${UNITE.t.n} et ${K} = ${UNITE.t.k} : ${NW(`(${expQ([UNITE.t.k,UNITE.t.n])})${sup('',UNITE.t.n)}`)} = ? Vaut-il 1 ?`],
+    [UNITE.opts[2],false,`Deux erreurs : le pas est 2π/${N}, et avec le bon pas ${K} = ${N} redonne ${K} = 0 ; il y a ${N} solutions, pas ${N} + 1.`,`Teste ${N} = ${UNITE.t.n}, ${K} = ${UNITE.t.k} : ${NW(`(${expQ([UNITE.t.k,UNITE.t.n])})${sup('',UNITE.t.n)}`)} vaut-il 1 ? Puis compte les valeurs de ${K} dans {0, …, ${N}}.`]]),
     reveal:[{p:{pv:6},d:2600},{p:{pv:7},d:900},{p:{pv:8},d:900}],
     apres:{tex:[[String.raw`z_k=e^{i\frac{2k\pi}{n}},\quad k\in\{0,1,\dots,n-1\}`,`${V('z')}<sub>${K}</sub> = ${ex(`2${K}π/${N}`)}, ${K} ∈ {0, 1, …, ${N} − 1}`]],html:`Chaque pas de ${K} ajoute 2π/${N} ; ${K} = ${N} fait un tour complet et revient à 1. Ce sont les [[racine-n|racines ${N}-ièmes de l’unité]] : les sommets d’un polygone régulier à ${N} côtés, inscrit dans le cercle de centre O et de rayon 1. <b>${Zn} = 1 a exactement ${N} solutions.</b>`}}},
 {cle:'racines-j',beat:2,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'j',pv:1,segs:'j',sub:`${ZN.svg.replace('*n*',POLY.n)} = 1`}),sujet:'la somme 1 + j + j²',
@@ -207,7 +208,7 @@ const STEPS=[
     reveal:[{p:{u:1},d:1200},{p:{pv:2},d:500},{p:{u:2},d:1200},{p:{pv:3},d:500},{p:{ar:1},d:900}],
     apres:{tex:[[String.raw`z''=(a'a)z+(a'b+b')`,`${V('z')}″ = (<i>a</i>′<i>a</i>)${V('z')} + (<i>a</i>′<i>b</i> + <i>b</i>′)`]],html:`Ici ${NW(`${V('z')}′ = ${H(CR.a)}${V('z')}`)} puis ${NW(`${V('z')}″ = ${H(CR.a2)}${V('z')}′`)} : ${NW(`${V('z')}″ = ${H(T.cmul(CR.a2,CR.a))}${V('z')}`)}, d’angle ${pi2} et de rapport 2.`}}},
 {cle:'composee-rot',beat:5,scene:'plan',d:1,set:PL({vue:'cr',pts:'rr',pv:1,rot:'rr',u:0,segs:'cr',sub:'Deux rotations'}),sujet:'la composée de deux rotations d’angles opposés',
-  text:[`${NW('<i>r</i><sub>1</sub>')} : rotation de centre O, d’angle ${AH(RR.k1)}.`,`${NW('<i>r</i><sub>2</sub>')} : rotation de centre A, d’angle ${M(String.raw`\left(${T.angStr(RR.k2,'tex')}\right)`,`(${AH(RR.k2)})`)}.`],
+  text:[`${NW('<i>r</i><sub>1</sub>')} : rotation de centre O, d’angle ${AH(RR.k1)}.`,`${NW('<i>r</i><sub>2</sub>')} : rotation de centre A, d’angle ${`(${AH(RR.k2)})`}.`],
   deriv:[{tex:String.raw`r_1:z'=e^{i\frac{\pi}{3}}z\qquad r_2:z''-2=e^{-i\frac{\pi}{3}}(z'-2)`,alt:`<i>r</i><sub>1</sub> : ${V('z')}′ = ${EK(RR.k1)}${V('z')} ; <i>r</i><sub>2</sub> : ${V('z')}″ − ${H(RR.A)} = ${EK(RR.k2)}(${V('z')}′ − ${H(RR.A)})`,r:'L’écriture d’une rotation.'},
     {tex:String.raw`z''=e^{-i\frac{\pi}{3}}e^{i\frac{\pi}{3}}z+2-2e^{-i\frac{\pi}{3}}`,alt:`${V('z')}″ = ${EK(RR.k2)}${EK(RR.k1)}${V('z')} + 2 − 2${EK(RR.k2)}`,r:`On remplace ${V('z')}′.`}],
   pari:{label:`<i>r</i><sub>2</sub> ∘ <i>r</i><sub>1</sub> est…`,...VF([
@@ -252,7 +253,7 @@ const STEPS=[
     ['la médiatrice de [AB], passant par son milieu',false,`Tu as lu le module à la place de l’argument : l’égalité AM = BM donne la médiatrice. Ici l’angle en M est droit.`,`Au milieu de [AB], le quotient vaut ${fr(AD.q(T.C(1)).x,0)} : est-ce un imaginaire pur ?`],
     ['la droite (AB), privée de A et de B',false,`Tu as pris un quotient réel : sur (AB), l’angle en M vaut 0 ou π, pas ${pi2}.`,`Sur (AB), l’angle en M vaut 0 ou π : est-ce un angle droit ?`]]),
     reveal:[{p:{pv:2},d:900},{p:{pv:3},d:900},{p:{pv:4},d:900},{p:{pv:5},d:1300}],
-    apres:{html:`Le triangle AMB est rectangle en M : M est sur le cercle de diamètre [AB]. En A le quotient vaut 0, en B il n’existe pas : on les retire. Le module égal à 1 donnait la médiatrice ; un quotient réel donne la droite (AB) privée de A et de B.`}}},
+    apres:{html:`Le triangle AMB est rectangle en M : M est sur le cercle de diamètre [AB]. En A le quotient vaut 0, en B il n’existe pas : on les retire. Le module égal à 1 donnait la médiatrice ; un quotient réel non nul donne la droite (AB) privée de A et de B.`}}},
 {cle:'cocyclique',beat:6,scene:'plan',d:1,set:PL({vue:'med',pts:'cc',pv:1,segs:'cc',arcs:'cc',circ:'cc',sub:'Quatre points'}),sujet:'quatre points cocycliques',
   text:['Rappel de géométrie : quatre points A, B, C, D, avec A, B, C non alignés, sont [[cocycliques|cocycliques]] si et seulement si C et D voient [AB] sous des angles égaux, à π près.'],
   deriv:[{tex:String.raw`\begin{aligned}(\overrightarrow{CB},\overrightarrow{CA})&\equiv\arg\dfrac{a-c}{b-c}\\(\overrightarrow{DB},\overrightarrow{DA})&\equiv\arg\dfrac{a-d}{b-d}\end{aligned}\quad[2\pi]`,alt:`(CB, CA) ≡ arg((<i>a</i> − <i>c</i>)/(<i>b</i> − <i>c</i>)) et (DB, DA) ≡ arg((<i>a</i> − <i>d</i>)/(<i>b</i> − <i>d</i>)) [2π]`,r:'Le quotient lu au sommet.'},
@@ -264,12 +265,12 @@ const STEPS=[
     reveal:[{p:{pv:2},d:1100},{p:{pv:3},d:1100}],
     apres:{html:`Ici ${NW(`(<i>a</i> − <i>c</i>)/(<i>b</i> − <i>c</i>) = ${H(CC.qc)}`)} et ${NW(`(<i>a</i> − <i>d</i>)/(<i>b</i> − <i>d</i>) = ${fracC(CC.qd)}`)} : le quotient vaut ${NW(fracC(CC.rap))}, réel. Un réel non nul : cocycliques, ou alignés ; A, B, C ne l’étant pas, les quatre points sont sur un cercle. <b>Cocycliques ⇔ ${NW('((<i>a</i> − <i>d</i>)/(<i>b</i> − <i>d</i>)) ÷ ((<i>a</i> − <i>c</i>)/(<i>b</i> − <i>c</i>)) réel')}, A, B, C non alignés.</b>`}}},
 {cle:'barycentre',beat:6,scene:'plan',d:1,set:PL({vue:'bar',pts:'bar',pv:1,segs:'bar',sub:'Des points pondérés'}),sujet:'l’affixe d’un barycentre',
-  text:[`G est le [[barycentre|barycentre]] des points pondérés (A, ${BA.pa}) et (B, ${BA.pb}) : ${M(String.raw`\overrightarrow{GA}+${BA.pb}\overrightarrow{GB}=\overrightarrow{0}`,`GA + ${BA.pb}GB = 0`)}.`],
+  text:[`G est le [[barycentre|barycentre]] des points pondérés ${NW(`(A, ${BA.pa})`)} et ${NW(`(B, ${BA.pb})`)} : ${M(String.raw`\overrightarrow{GA}+${BA.pb}\overrightarrow{GB}=\overrightarrow{0}`,`GA + ${BA.pb}GB = 0`)}.`],
   deriv:[{tex:String.raw`(a-g)+3(b-g)=0`,alt:`(<i>a</i> − <i>g</i>) + ${BA.pb}(<i>b</i> − <i>g</i>) = 0`,r:'L’affixe d’un vecteur : l’extrémité moins l’origine.'}],
   pari:{label:`<i>g</i> = ?`,...VF([
-    [H(BA.g),true,`Oui : ${NW(`${BA.somme}<i>g</i> = <i>a</i> + ${BA.pb}<i>b</i>`)}, donc ${NW(`<i>g</i> = (${H(BA.A)} + ${BA.pb} × ${H(BA.B)})/${BA.somme}`)}.`],
-    [H(BA.faux.echange),false,`Tu as échangé les poids : le poids ${BA.pb} est celui de B, donc c’est <i>b</i> qui est multiplié par ${BA.pb}.`,`Le poids ${BA.pb} est celui de B : quelle affixe est multipliée par ${BA.pb} ?`],
-    [H(BA.faux.moitie),false,`Tu as divisé par 2, comme pour un milieu : la somme des poids est ${BA.pa} + ${BA.pb} = ${BA.somme}.`,`${NW(`${BA.somme}<i>g</i> = <i>a</i> + ${BA.pb}<i>b</i>`)} : par quoi divise-t-on ?`]]),
+    [HB(BA.g),true,`Oui : ${NW(`${BA.somme}<i>g</i> = <i>a</i> + ${BA.pb}<i>b</i>`)}, donc ${NW(`<i>g</i> = (${H(BA.A)} + ${BA.pb} × ${H(BA.B)})/${BA.somme}`)}.`],
+    [HB(BA.faux.echange),false,`Tu as échangé les poids : le poids ${BA.pb} est celui de B, donc c’est <i>b</i> qui est multiplié par ${BA.pb}.`,`Le poids ${BA.pb} est celui de B : quelle affixe est multipliée par ${BA.pb} ?`],
+    [HB(BA.faux.moitie),false,`Tu as divisé par 2, comme pour un milieu : la somme des poids est ${BA.pa} + ${BA.pb} = ${BA.somme}.`,`${NW(`${BA.somme}<i>g</i> = <i>a</i> + ${BA.pb}<i>b</i>`)} : par quoi divise-t-on ?`]]),
     reveal:[{p:{pv:2},d:900}],
     apres:{tex:[[String.raw`g=\dfrac{\alpha a+\beta b}{\alpha+\beta}\ ,\quad\alpha+\beta\neq0`,`<i>g</i> = (α<i>a</i> + β<i>b</i>)/(α + β), α + β ≠ 0`]],html:`Pour trois points de même poids, ${NW('<i>g</i> = (<i>a</i> + <i>b</i> + <i>c</i>)/3')} : le centre du triangle des racines cubiques de l’unité est ${NW('(1 + <i>j</i> + <i>j</i>²)/3 = 0')}, le point O.`}}},
 
@@ -278,9 +279,9 @@ const STEPS=[
   text:['Sujet SM 2021, session normale, exercice 2, questions 2 et 3 (4 points pour l’exercice).','2)a) et 3)a) sont supposées faites.',{t:'Pour 2)b), premier geste ?',fort:true}],
   html:()=>enonce21(),
   pari:{...VF([
-    [`2(<i>p</i> − <i>d</i>) et 2(<i>q</i> − <i>d</i>) par 2)a), avec 2<i>d</i> = <i>b</i> + <i>c</i>`,true,`Oui : le sujet donne 2<i>p</i> et 2<i>q</i>, et D est le milieu de [BC] : tout s’écrit avec <i>a</i>, <i>b</i>, <i>c</i>.`],
+    [`2(<i>p</i> − <i>d</i>) et 2(<i>q</i> − <i>d</i>) par 2)a), avec ${NW('2<i>d</i> = <i>b</i> + <i>c</i>')}`,true,`Oui : le sujet donne 2<i>p</i> et 2<i>q</i>, et D est le milieu de [BC] : tout s’écrit avec <i>a</i>, <i>b</i>, <i>c</i>.`],
     [`module et argument de <i>p</i> − <i>d</i>, puis de <i>q</i> − <i>d</i>`,false,`Tu attaques de front ce que le sujet fait déduire : <i>p</i> − <i>d</i> s’écrit avec <i>a</i>, <i>b</i>, <i>c</i> quelconques, il n’a pas d’argument à lire.`,`<i>p</i> − <i>d</i> s’écrit avec <i>a</i>, <i>b</i>, <i>c</i> quelconques : peut-on lire son argument ?`],
-    [`<i>a</i>, <i>b</i>, <i>c</i> remplacés par les valeurs de 1)b)`,false,`Tu prends un cas particulier pour une preuve : 2) porte sur trois points non alignés quelconques.`,`La question 2 porte sur trois points non alignés quelconques : un exemple suffit-il ?`]]),
+    [`<i>a</i>, <i>b</i>, <i>c</i> remplacés par les valeurs de la figure`,false,`Tu prends un cas particulier pour une preuve : 2) porte sur trois points non alignés quelconques.`,`La question 2 porte sur trois points non alignés quelconques : un exemple suffit-il ?`]]),
     apres:{html:`2)a) donne 2<i>p</i> et 2<i>q</i> ; D est le milieu de [BC], donc 2<i>d</i> = <i>b</i> + <i>c</i>. On écrit les deux différences, puis on les compare : c’est le geste.`}}},
 {cle:'bac-a',beat:7,scene:'plan',d:1,set:PL({vue:'b21',pts:'b21b',pv:1,segs:'b21b',arcs:'b21',sub:'Questions 2)b) et 2)c)'}),sujet:'les différences p − d et q − d, puis leur quotient',
   text:['Voici 2)b) et 2)c), commentés.'],
@@ -290,14 +291,14 @@ const STEPS=[
     {tex:String.raw`\dfrac{p-d}{q-d}=i`,alt:`(<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>) = ${I}`,r:'Réponse de 2)b).'},
     {tex:String.raw`DP=DQ\ \text{et}\ (\overrightarrow{DQ},\overrightarrow{DP})\equiv\dfrac{\pi}{2}\ [2\pi]`,alt:`DP = DQ et (DQ, DP) ≡ ${pi2} [2π]`,r:`|${I}| = 1 et ${NW(`arg ${I} ≡ ${pi2} [2π]`)} : PDQ est rectangle et isocèle en D (2)c).`,p:{pv:3},d:900}]},
 {cle:'bac-a-2',beat:7,scene:'plan',d:1,set:PL({vue:'b21',pts:'b21c',pv:2,segs:'b21c',arcs:'b21d',circ:'b21',sub:'Question 3)b)'}),sujet:'les quatre points K, P, Q, D cocycliques',
-  text:['3)b) (0,5) : « Montrer que les points K, P, Q et D sont cocycliques. »','K et D sont vus depuis [PQ].'],
+  text:['3)b) (0,5) : « Montrer que les points K, P, Q et D sont cocycliques. »','K et D voient [PQ] : on compare les angles en K et en D.'],
   deriv:[{tex:String.raw`\begin{aligned}2(p-k)&=(b-a)+i(a-c)\\2(q-k)&=(c-a)+i(b-a)=i\times2(p-k)\end{aligned}`,alt:`2(<i>p</i> − <i>k</i>) = (<i>b</i> − <i>a</i>) + ${I}(<i>a</i> − <i>c</i>) et 2(<i>q</i> − <i>k</i>) = (<i>c</i> − <i>a</i>) + ${I}(<i>b</i> − <i>a</i>) = ${I} × 2(<i>p</i> − <i>k</i>)`,r:`2<i>k</i> = 2<i>a</i> + ${I}(<i>c</i> − <i>b</i>), de 3)a).`}],
-  pari:{label:'Ligne 7 : quel nombre, et que doit-il être ?',...VF([
+  pari:{label:'La ligne qui conclut : quel nombre, et que doit-il être ?',...VF([
     ['((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)), réel',true,`Oui : deux angles égaux à π près donnent un quotient de quotients réel.`],
     ['((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)), imaginaire pur',false,`Tu as confondu angles égaux et angle droit : leur différence vaut 0 ou π, pas ${pi2}.`,`Deux angles égaux à π près : leur différence a pour mesure 0 ou π. Quel nombre a cet argument ?`],
-    ['(<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>) − (<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>), nul',false,`Tu as traduit deux angles égaux par deux quotients égaux : ils ont le même argument, pas le même module. Ici la différence vaut ${H(B21.mal)}.`,`Deux quotients égaux ont même argument et même module : ici, compare-t-on aussi des longueurs ?`]]),
+    ['(<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>) − (<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>), nul',false,`Deux angles égaux à π près ne donnent pas deux quotients égaux : leurs arguments diffèrent de 0 ou π, et leurs modules peuvent différer. Ici les quotients valent ${NW(H(B21.qk))} et ${NW(H(B21.qd))} : leur différence vaut ${H(B21.mal)}, leur quotient ${H(B21.rap)}, réel.`,`Deux quotients égaux ont même argument et même module : ici, compare-t-on aussi des longueurs ?`]]),
     reveal:[{p:{pv:3},d:1300}],
-    apres:{tex:[[String.raw`\dfrac{p-k}{q-k}\div\dfrac{p-d}{q-d}=\dfrac{-i}{i}=-1`,`((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)) = (${H(B21.qk)})/${I} = ${H(B21.rap)}`]],html:`Ligne 7, réel. Ligne 8 : P, D, Q ne sont pas alignés (triangle rectangle) : K, P, Q, D sont cocycliques. K et D voient [PQ] sous un angle droit : le cercle de diamètre [PQ], comme pour l’angle droit, plus haut dans la leçon.`}}},
+    apres:{tex:[[String.raw`\dfrac{p-k}{q-k}\div\dfrac{p-d}{q-d}=\dfrac{-i}{i}=-1`,`((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)) = (${H(B21.qk)})/${I} = ${H(B21.rap)}`]],html:`Cette ligne conclut : le nombre est réel. La suivante : P, D, Q ne sont pas alignés (triangle rectangle) : K, P, Q, D sont cocycliques. K et D voient [PQ] sous un angle droit : le cercle de diamètre [PQ], comme pour l’angle droit, plus haut dans la leçon.`}}},
 {cle:'bac-copie',beat:7,scene:'plan',d:1,set:PL({vue:'b21',pts:'b21c',pv:3,segs:'b21c',arcs:'b21d',circ:'b21',sub:'La rédaction'}),sujet:'rédiger 2)b), 2)c) et 3)b)',
   text:['La rédaction attendue pour 2)b), 2)c) et 3)b).','Barème du sujet : 2)b) 0,5 ; 2)c) 0,5 ; 3)b) 0,5.'],
   html:()=>`<div class="lg-copie">${[
@@ -315,7 +316,7 @@ const STEPS=[
     reveal:[{p:{u:1},d:1400}],
     apres:{html:`${NW(`${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub> = ${H(T.fromPolar(1,-6))}(0 − ${V('z')}<sub>2</sub>) = ${I}${V('z')}<sub>2</sub>`)}, donc ${NW(`${V('z')}<sub>3</sub> = (1 + ${I})${V('z')}<sub>2</sub> = (1 + ${I})²<i>m</i> = ${coefM(B24.coef.ok)}`)}. Et ${NW(`${V('z')}<sub>4</sub> = <i>km</i>`)}.`}}},
 {cle:'bac-2-b',beat:7,scene:'plan',d:1,set:PL({vue:'b24',pts:'b24b',pv:1,segs:'b24b',sub:`Figure tracée pour *m* = ${T.cn(B24.mR).x}`}),sujet:'un quotient sous forme algébrique',
-  text:[`Le second facteur : ${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub>) = (${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))})`)}.`],
+  text:[`Le second facteur : ${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub>) = (2<i>im</i> − <i>m</i>)/(2<i>im</i> − <i>m</i> − <i>im</i>) = (${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))})`)}, en simplifiant par <i>m</i> (<i>m</i> ≠ 0).`],
   tex:[[String.raw`\dfrac{z_4-z_2}{z_4-z_1}=\dfrac{km-m-im}{km-m}=\dfrac{k-1-i}{k-1}`,`(${V('z')}<sub>4</sub> − ${V('z')}<sub>2</sub>)/(${V('z')}<sub>4</sub> − ${V('z')}<sub>1</sub>) = (<i>km</i> − <i>m</i> − <i>im</i>)/(<i>km</i> − <i>m</i>) = (<i>k</i> − 1 − ${I})/(<i>k</i> − 1)`]],
   html:()=>enonce24('2'),
   pari:{label:`${NW(`(${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))}) = ?`)}`,...VF([
@@ -328,9 +329,9 @@ const STEPS=[
   tex:[[String.raw`R=\dfrac{(3k-4)-i(k+2)}{2(k-1)}`,`<i>R</i> = ((3<i>k</i> − 4) − ${I}(<i>k</i> + 2))/(2(<i>k</i> − 1))`]],
   html:()=>enonce24('3'),
   pari:{label:'Que doit vérifier R ?',...VF([
-    [`<i>R</i> réel : <i>k</i> + 2 = 0`,true,`Oui : cocycliques ⇔ <i>R</i> réel, donc sa partie imaginaire, de numérateur −(<i>k</i> + 2), est nulle.`],
-    [`<i>R</i> imaginaire pur : 3<i>k</i> − 4 = 0`,false,`Tu as confondu réel et imaginaire pur : deux angles égaux à π près donnent un quotient réel.`,`Cocycliques : deux angles égaux à π près. Quel nombre a pour argument 0 ou π ?`],
-    [`|<i>R</i>| = 1 : 6<i>k</i>² − 12<i>k</i> + 16 = 0`,false,`Tu as lu le module à la place de l’argument : la cocyclicité se joue sur l’argument de <i>R</i>.`,`Le module compare des longueurs. Ici, on compare des angles : qui les porte ?`]]),
+    [`<i>R</i> réel`,true,`Oui : cocycliques ⇔ <i>R</i> réel, donc sa partie imaginaire, de numérateur −(<i>k</i> + 2), est nulle.`],
+    [`<i>R</i> imaginaire pur`,false,`Tu as confondu réel et imaginaire pur : deux angles égaux à π près donnent un quotient réel.`,`Cocycliques : deux angles égaux à π près. Quel nombre a pour argument 0 ou π ?`],
+    [`|<i>R</i>| = 1`,false,`Tu as lu le module à la place de l’argument : la cocyclicité se joue sur l’argument de <i>R</i>.`,`Le module compare des longueurs. Ici, on compare des angles : qui les porte ?`]]),
     reveal:[{p:{pv:2},d:900},{p:{pv:3},d:1300}],
     apres:{html:`<i>R</i> réel ⇔ <i>k</i> + 2 = 0 ⇔ <i>k</i> = ${fr(B24.k,0)} : c’est la valeur du sujet. Alors ${NW(`<i>R</i> = ${fracC(T.C(Q5(T.Rk(B24.k).x)))}`)}. Barème du sujet : 0,75.`}}},
 
@@ -360,7 +361,7 @@ const STEPS=[
   text:[`Une copie : « ${NW(`1 + ${EK(Q4.k)} = 2cos(${AH(Q4.demi)})${EK(Q4.demi)}`)}, de module ${NW(`2cos ${AH(Q4.demi)}`)} et d’argument ${AH(Q4.demi)}. »`,{t:'La bonne réponse ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`module ${exStr(T.R(0,1))}, argument ${AH(Q4.ok)}`,true,`Oui : ${NW(`2cos ${AH(Q4.demi)} = −${exStr(T.R(0,1))}`)} < 0 : le module est ${exStr(T.R(0,1))} et l’argument ${AH(Q4.demi)} + π, soit ${AH(Q4.ok)}.`],
-    [`module ${exStr(T.R(0,1))}, argument ${AH(Q4.demi)}`,false,`Tu as corrigé le module, pas l’argument : −${exStr(T.R(0,1))}${EK(Q4.demi)} est un module négatif, le demi-tour ajoute π à l’argument.`,`−${exStr(T.R(0,1))}${EK(Q4.demi)} : le demi-tour ajoute π à l’argument. Le point ${H(Q4.z)} est-il au-dessus de l’axe des réels ?`],
+    [`module ${exStr(T.R(0,1))}, argument ${AH(Q4.demi)}`,false,`Tu as corrigé le module, pas l’argument : dans −${exStr(T.R(0,1))}${EK(Q4.demi)}, le coefficient −${exStr(T.R(0,1))} est négatif : ce n’est pas une forme exponentielle, le demi-tour ajoute π à l’argument.`,`−${exStr(T.R(0,1))}${EK(Q4.demi)} : le demi-tour ajoute π à l’argument. Le point ${H(Q4.z)} est-il au-dessus de l’axe des réels ?`],
     [`module 2, argument ${AH(Q4.demi)}`,false,`Tu as pris la somme des modules, |1| + |${EK(Q4.k)}|, et gardé l’argument : le module d’une somme n’est pas la somme des modules.`,`Le module d’une somme est-il la somme des modules ? Calcule |2cos ${AH(Q4.demi)}|.`]]),
     apres:{html:`${NW(`2cos ${AH(Q4.demi)} = −${exStr(T.R(0,1))} < 0`)} : ${NW(`1 + ${EK(Q4.k)} = −${exStr(T.R(0,1))}${EK(Q4.demi)} = ${exStr(T.R(0,1))}${ex(`(${AH(Q4.demi)} + π)`)} = ${exStr(T.R(0,1))}${EK(Q4.ok)}`)}. Contrôle : ${NW(`1 + ${EK(Q4.k)} = ${H(Q4.z)}`)}.`}}},
 {cle:'fin',beat:8,scene:'end',set:{n:0},seq:[{p:{n:6},d:3200,w:300}],
@@ -375,23 +376,24 @@ function coefM(c){return (c.re[0][0]!==0&&c.im[0][0]!==0?`(${H(c)})`:H(c))+'<i>m
 /* l'énoncé cité du sujet SM 2021 (exercice 2, questions 2 et 3) et celui du sujet SM 2024 rattrapage : mot pour mot */
 const MB=(tex,alt)=>`<span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span>`;
 const enBloc=l=>l.startsWith('<span class="m"')?l:`<p>${ctx.ty(l)}</p>`;
+const Mn=(t,a)=>NW(M(t,a));
 function enonce21(){
   return `<div class="lg-copie lg-enonce">${[
-    `Soient <i>a</i>, <i>b</i> et <i>c</i> trois nombres complexes non nuls tels que : ${M('a+b\\neq c','<i>a</i> + <i>b</i> ≠ <i>c</i>')}`,
-    `<b>2)</b> Le plan complexe est rapporté à un repère orthonormé direct. On considère les trois points A(<i>a</i>), B(<i>b</i>) et C(<i>c</i>) qu’on suppose non alignés. Soient P(<i>p</i>) le centre de la rotation d’angle ${M('\\dfrac{\\pi}{2}','π/2')} qui transforme B en A, Q(<i>q</i>) le centre de la rotation d’angle ${M('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')} qui transforme C en A, et D(<i>d</i>) le milieu du segment [BC]`,
-    `<b>a)</b> (1) Montrer que : ${M('2p=b+a+(a-b)i','2<i>p</i> = <i>b</i> + <i>a</i> + (<i>a</i> − <i>b</i>)<i>i</i>')} et ${M('2q=c+a+(c-a)i','2<i>q</i> = <i>c</i> + <i>a</i> + (<i>c</i> − <i>a</i>)<i>i</i>')}`,
-    `<b>b)</b> (0,5) Calculer : ${M('\\dfrac{p-d}{q-d}','(<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)')}`,
+    `Soient <i>a</i>, <i>b</i> et <i>c</i> trois nombres complexes non nuls tels que : ${Mn('a+b\\neq c','<i>a</i> + <i>b</i> ≠ <i>c</i>')}`,
+    `<b>2)</b> Le plan complexe est rapporté à un repère orthonormé direct. On considère les trois points A(<i>a</i>), B(<i>b</i>) et C(<i>c</i>) qu’on suppose non alignés. Soient P(<i>p</i>) le centre de la rotation d’angle ${Mn('\\dfrac{\\pi}{2}','π/2')} qui transforme B en A, Q(<i>q</i>) le centre de la rotation d’angle ${Mn('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')} qui transforme C en A, et D(<i>d</i>) le milieu du segment [BC]`,
+    `<b>a)</b> (1) Montrer que : ${Mn('2p=b+a+(a-b)i','2<i>p</i> = <i>b</i> + <i>a</i> + (<i>a</i> − <i>b</i>)<i>i</i>')} et ${Mn('2q=c+a+(c-a)i','2<i>q</i> = <i>c</i> + <i>a</i> + (<i>c</i> − <i>a</i>)<i>i</i>')}`,
+    `<b>b)</b> (0,5) Calculer : ${Mn('\\dfrac{p-d}{q-d}','(<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)')}`,
     `<b>c)</b> (0,5) En déduire la nature du triangle PDQ`,
     `<b>3)</b> Soient E le symétrique de B par rapport à P, F le symétrique de C par rapport à Q, et K le milieu du segment [EF]`,
-    `<b>a)</b> (0,5) Montrer que l’affixe de K est ${M('k=a+\\dfrac{i}{2}(c-b)','<i>k</i> = <i>a</i> + (<i>i</i>/2)(<i>c</i> − <i>b</i>)')}`,
+    `<b>a)</b> (0,5) Montrer que l’affixe de K est ${Mn('k=a+\\dfrac{i}{2}(c-b)','<i>k</i> = <i>a</i> + (<i>i</i>/2)(<i>c</i> − <i>b</i>)')}`,
     `<b>b)</b> (0,5) Montrer que les points K, P, Q et D sont cocycliques.`,
     `<span class="note-fig">Figure : tracée pour ${NW(`<i>a</i> = ${H(B21.a)}`)}, ${NW(`<i>b</i> = ${H(B21.b)}`)}, ${NW(`<i>c</i> = ${H(B21.c)}`)} ; le sujet n’en donne pas.</span>`].map(enBloc).join('')}</div>`;
 }
 function enonce24(q){
-  const tete=[`<b>Partie II</b> — <i>m</i> ∈ ℂ*. On pose ${M('z_1=m','<i>z</i><sub>1</sub> = <i>m</i>')} et ${M('z_2=m(1+i)','<i>z</i><sub>2</sub> = <i>m</i>(1 + <i>i</i>)')}. Soit M<sub>1</sub> le point d’affixe <i>z</i><sub>1</sub>, M<sub>2</sub> le point d’affixe <i>z</i><sub>2</sub>, M<sub>3</sub>(<i>z</i><sub>3</sub>) l’image du point O par la rotation de centre M<sub>2</sub> et d’angle ${M('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')}, et M<sub>4</sub>(<i>z</i><sub>4</sub>) l’image du point M<sub>1</sub> par l’homothétie de centre O et de rapport <i>k</i> ${M('\\left(k\\in\\mathbb{R}^*-\\{1\\}\\right)','(<i>k</i> ∈ ℝ* − {1})')}`];
+  const tete=[`<b>Partie II</b> — <i>m</i> ∈ ℂ*. On pose ${Mn('z_1=m','<i>z</i><sub>1</sub> = <i>m</i>')} et ${Mn('z_2=m(1+i)','<i>z</i><sub>2</sub> = <i>m</i>(1 + <i>i</i>)')}. Soit M<sub>1</sub> le point d’affixe <i>z</i><sub>1</sub>, M<sub>2</sub> le point d’affixe <i>z</i><sub>2</sub>, M<sub>3</sub>(<i>z</i><sub>3</sub>) l’image du point O par la rotation de centre M<sub>2</sub> et d’angle ${Mn('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')}, et M<sub>4</sub>(<i>z</i><sub>4</sub>) l’image du point M<sub>1</sub> par l’homothétie de centre O et de rapport <i>k</i> ${Mn('\\left(k\\in\\mathbb{R}^*-\\{1\\}\\right)','(<i>k</i> ∈ ℝ* − {1})')}`];
   const Qs={1:`<b>1)</b> (0,75) Calculer <i>z</i><sub>3</sub> en fonction de <i>m</i> et <i>z</i><sub>4</sub> en fonction de <i>m</i> et <i>k</i>`,
-    2:`<b>2)</b> (0,75) Donner la forme algébrique de ${M('\\dfrac{z_4-z_2}{z_4-z_1}\\times\\dfrac{z_3-z_1}{z_3-z_2}','(<i>z</i><sub>4</sub> − <i>z</i><sub>2</sub>)/(<i>z</i><sub>4</sub> − <i>z</i><sub>1</sub>) × (<i>z</i><sub>3</sub> − <i>z</i><sub>1</sub>)/(<i>z</i><sub>3</sub> − <i>z</i><sub>2</sub>)')}`,
-    3:`<b>3)</b> (0,75) En déduire que les points M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub> et M<sub>4</sub> sont cocycliques si et seulement si ${M('k=-2','<i>k</i> = −2')}`};
+    2:`<b>2)</b> (0,75) Donner la forme algébrique de ${Mn('\\dfrac{z_4-z_2}{z_4-z_1}\\times\\dfrac{z_3-z_1}{z_3-z_2}','(<i>z</i><sub>4</sub> − <i>z</i><sub>2</sub>)/(<i>z</i><sub>4</sub> − <i>z</i><sub>1</sub>) × (<i>z</i><sub>3</sub> − <i>z</i><sub>1</sub>)/(<i>z</i><sub>3</sub> − <i>z</i><sub>2</sub>)')}`,
+    3:`<b>3)</b> (0,75) En déduire que les points M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub> et M<sub>4</sub> sont cocycliques si et seulement si ${Mn('k=-2','<i>k</i> = −2')}`};
   const note=`<span class="note-fig">Figure : tracée pour ${NW(`<i>m</i> = ${T.cn(B24.mR).x}`)} ; le sujet n’en donne pas.</span>`;
   return `<div class="lg-copie lg-enonce">${[...tete,Qs[q],note].map(enBloc).join('')}</div>`;
 }
@@ -442,7 +444,7 @@ const CTL={
   n:{html:()=>`<div class="ctl"><label class="sl"><span>Valeur de <i>n</i> : <output id="onn"></output></span><input id="rn" type="range" min="0" max="${NCRAN-1}" step="1" aria-label="Valeur de n"></label></div><p class="ctl-note" id="nfb"></p><button type="button" class="ctl-btn alt${ST.nDispo&&!ST.nOk&&!ST.nMontre?'':' lg-cache'}" id="montre"${ST.nMontre||ST.nOk?' disabled hidden':''}>Montre-moi</button>`,
     init(){const sc=scenes.plan,rn=$('#rn'),bt=$('#montre');
       const dispo=()=>{if(ST.nOk||ST.nMontre)return;ST.nDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
-      const FINAL=`Toujours ${N} points sur le cercle de rayon 1, les sommets d’un polygone à ${N} côtés. Pourquoi ${N}, et à quels angles ?`;
+      const FINAL=`Toujours ${N} points sur le cercle de rayon 1, régulièrement espacés (un polygone régulier dès ${N} ≥ 3). Pourquoi ${N}, et à quels angles ?`;
       const sync=()=>{const n=NS[+rn.value];$('#onn').innerHTML=String(n);sc.p.pts='r'+n;sc.p.segs='r'+n;sc.p.sub=LECT[n];sc.render();
         $('#nfb').innerHTML=ty(ST.nOk||ST.nMontre?FINAL:'Fais glisser n. Combien de points, et où sont-ils ?');};
       rn.value=NS.indexOf(3);

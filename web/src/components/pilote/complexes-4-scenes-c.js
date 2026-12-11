@@ -31,8 +31,11 @@ scene("end", {
   build(g) {
     g = E("g", { class: "c4-fin" }, g);
     fx(g, 90, 92, "Ce que tu as compris", "t-titre s-ink");
+    // un texte SVG ne revient pas à la ligne : on coupe chaque item en lignes d'au plus 50 signes (balisage *x* exclu)
+    const long = (t) => t.replace(/[*_^{}]/g, "").length;
+    const coupe = (t) => { const out = []; let cur = ""; t.split(" ").forEach((w) => { if (cur && long(cur + " " + w) > 50) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; }); if (cur) out.push(cur); return out; };
     let y = 150;
-    this.items = FIN.map((l, i) => { const gg = E("g", {}, g), y0 = y; y += 82 + 30 * (l[1].length - 1); E("text", { x: 90, y: y0 + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y0, l[0], "t-lab2 s-ink"); l[1].forEach((t, j) => fx(gg, 140, y0 + 38 + j * 30, t, "t-lab s-dim")); return gg; });
+    this.items = FIN.map((l, i) => { const gg = E("g", {}, g), y0 = y, tl = coupe(l[0]); y += 82 + 34 * (tl.length - 1) + 30 * (l[1].length - 1); E("text", { x: 90, y: y0 + 8, class: "t-cle s-a", text: String(i + 1) }, gg); tl.forEach((t, j) => fx(gg, 140, y0 + j * 34, t, "t-lab2 s-ink")); l[1].forEach((t, j) => fx(gg, 140, y0 + 38 + 34 * (tl.length - 1) + j * 30, t, "t-lab s-dim")); return gg; });
   },
   render() { this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },
 });
