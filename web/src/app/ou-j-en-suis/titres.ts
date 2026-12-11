@@ -27,6 +27,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "equations-differentielles": "Équations différentielles",
   "ondes-progressives": "Les ondes mécaniques progressives",
   "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
+  modulation: "Ondes électromagnétiques et modulation d’amplitude",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
