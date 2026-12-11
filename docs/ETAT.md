@@ -343,12 +343,12 @@ critique.
   plus 35 constats hors liste, nettement au-dessus de notre relecteur seul sur le texte, la science et les
   exercices. La PR 54 (`integration/lecons-10-dec`) réunit 35, 37, 38, 51, 52 et 53 en un commit chacune,
   CI verte ; la PR 58 vise cette branche. Plans écrits et critiqués : `ondes-periodiques` (PR 55, 33 étapes,
-  10 bloquants traités) et `complexes-3` (PR 56, 26 étapes, 3 bloquants traités). Toutes ces PR sont en
-  brouillon ; rien n'est fusionné. Leçon apprise : une correction de mise en page en défait souvent une autre
+  10 bloquants traités) et `complexes-3` (PR 56, 26 étapes, 3 bloquants traités). Le 11 décembre au matin, toutes
+  ces PR sont fusionnées d'un bloc par la PR 54 ([ADR 0052](decisions/0052-decisions-du-11-decembre.md)). Leçon apprise : une correction de mise en page en défait souvent une autre
   (halo réduit pour un exposant, graduations alors traversées) ; la vérification de chaque tour l'a vu à chaque
   fois. Un redémarrage du conteneur vers minuit a coupé deux chaînes, relancées de zéro.
-- **Reste, dans l'ordre** : décider de fusionner la PR 54 d'un coup ou PR par PR (puis fermer 35, 37, 38, 51,
-  52, 53, 30 et 31) ; puis 55 à 58 ; les points « à discuter » des rapports 43 à 45 ; la partie 6 des équations
+- **Reste, dans l'ordre** : faire relire par Neon les leçons de la nuit (ADR 0052) ; écrire `complexes-4` (partie
+  SM) ; les points « à discuter » des rapports 43 à 45 ; la partie 6 des équations
   différentielles ; relancer Neon (tnt-2, puis le lot 7) ; Newton (restes du rapport 39) ; corriger
   `pilotes-captures` pour radioactivité, méiose et transmission ; plan de la modulation ; lecture citée des PDF
   officiels par l'API ; conception de la collecte anonyme et séance supervisée de production (proposée vers le
