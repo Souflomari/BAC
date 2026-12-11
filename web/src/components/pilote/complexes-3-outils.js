@@ -277,14 +277,14 @@ export const PTS = {
   eul2: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 1, pos: "r" },
     { z: EUL.moinsMiroir, nom: `−${e(-EUL.k)}`, g: 2, pos: "l" }, { z: EUL.diff, nom: S(EUL.diff), g: 4, pos: "r" }],
   eul3: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: "2cos *x*", g: 1, pos: "r" }, { z: EUL.diff, nom: "2*i* sin *x*", g: 1, pos: "r" }],
-  med: [{ z: MED.a, nom: `A(${S(MED.a)})`, g: 1, pos: "d" }, { z: MED.b, nom: `B(${S(MED.b)})`, g: 1, pos: "d" },
+  med: [{ z: MED.a, nom: `A(${S(MED.a)})`, g: 1, pos: "u" }, { z: MED.b, nom: `B(${S(MED.b)})`, g: 1, pos: "u" },
     ...MED.ms.map((m, i) => ({ z: m, nom: i === 0 ? "M" : "", g: 2 + i, pos: "r" }))],
   med2: [{ z: MED2.a, nom: `A(${S(MED2.a)})`, g: 2, pos: "r" }, { z: MED2.b, nom: `B(${S(MED2.b)})`, g: 2, pos: "u" }, { z: MED2.milieu, nom: "", g: 3 }],
   cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "l" }],
   bac1: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }],
   bac2: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }, { z: B20.a, nom: "*a*", g: 2, pos: "u" }],
-  b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: S(B23.v), g: 2, pos: "u" }],
-  b23b: [{ z: B23.p, nom: S(B23.p), g: 2, pos: "u" }],
+  b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 2, pos: "u" }],
+  b23b: [{ z: B23.u, nom: S(B23.u), g: 1, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 1, pos: "u" }, { z: B23.p, nom: `(${exStr(B23.p.re)}) + (${exStr(B23.p.im)})\u2009*i*`, g: 2, pos: "u" }],
 };
 /** les segments : { a, b, g, cls, dash } */
 const rayon = (z, g, o = {}) => ({ a: C(0), b: z, g, cls: "k-dim", ...o });

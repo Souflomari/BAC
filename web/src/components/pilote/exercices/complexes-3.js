@@ -55,6 +55,14 @@ const tests = [0, PI / 5, (2 * PI) / 7];
 /** deux fonctions à valeurs complexes ([re, im]) sont égales en trois points */
 const egales = (f, g) => tests.every((x) => { const a = f(x), b = g(x); return Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9; });
 const reel = (f) => (x) => [f(x), 0];
+/** a + bi, chaque partie écrite comme dans les sujets : (\sqrt{3} - 1) - (\sqrt{3} + 1)i */
+const zex = (z) => {
+  const par1 = (t) => (/[+-]/.test(t.replace(/^-/, "")) && !t.includes("\\dfrac") ? `(${t})` : t);
+  const re = exStr(z.re, "tex"), neg = rnum(z.im) < 0, im = exStr(neg ? rneg(z.im) : z.im, "tex");
+  if (rzero(z.im)) return re;
+  if (rzero(z.re)) return `${neg ? "-" : ""}${im === "1" ? "" : par1(im)}i`;
+  return `${par1(re)} ${neg ? "-" : "+"} ${im === "1" ? "" : par1(im)}i`;
+};
 const cosK = (k) => { const [c, s] = cosSin(k); return { c: rStr(c, "tex"), s: rStr(s, "tex") }; };
 
 export const EXERCICES = [
@@ -86,7 +94,7 @@ export const EXERCICES = [
             qcm(h, "Quel est le conjugué de $e^{ix}$ ?", dz(zb), [
               faute(dz(cneg(z)), "Tu as pris l'opposé : $-z$ est le demi-tour autour de $O$. Le conjugué garde la partie réelle et change le signe de la partie imaginaire.", "opposé pris pour le conjugué"),
               faute(dz(cneg(zb)), "Tu as pris l'opposé du conjugué : $-\\bar z$ a pour argument $\\pi - x$. Le conjugué de $e^{ix}$ est $e^{-ix}$.", "opposé du conjugué pris pour le conjugué")]),
-            qcm(h, `Quelle expression de $\\${fn} x$ donnent les formules d'Euler ?`, D(eul.bon), eul.f.map(([t, fb, e]) => faute(D(t), fb, e))),
+            qcm(h, `Quelle est l'expression de $\\${fn} x$ donnée par les formules d'Euler ?`, D(eul.bon), eul.f.map(([t, fb, e]) => faute(D(t), fb, e))),
           ],
           correction: [
             { tex: `e^{ix} = ${T(z)}, \\quad e^{-ix} = ${T(zb)}`, r: "Un nombre et son conjugué : même partie réelle, parties imaginaires opposées." },
@@ -181,7 +189,7 @@ export const EXERCICES = [
   /* 3 — |z − a| = |z − b| : la médiatrice */
   {
     id: "mediatrice",
-    titre: "Une égalité de deux modules : la médiatrice",
+    titre: "Une égalité de deux modules et son ensemble de points",
     niveau: 2,
     capacites: ["maths-sexp 2.4.4", "maths-sexp 2.4.7", "maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"],
     erreurs: ["signe de l'affixe lu à l'envers", "cercle de diamètre confondu avec la médiatrice", "droite (AB) confondue avec la médiatrice", "médiatrice du segment aux affixes de signe changé"],
@@ -312,7 +320,7 @@ export const EXERCICES = [
         if (new Set([argOk, argF1, argF2]).size < 3) throw new Error("arguments confondus");
         const sgn = prod ? "+" : "-", op = prod ? "z_1 z_2" : "\\dfrac{z_1}{z_2}", nom = fn === "tan" ? "\\tan" : fn === "cos" ? "\\cos" : "\\sin";
         return {
-          enonce: `<p>On pose $z_1 = ${T(za)}$ et $z_2 = ${T(zb)}$, et $z = ${op}$. On trouve $z = ${T(z)}$. On veut la valeur exacte de $${nom}\\theta$, où $\\theta$ est un argument de $z$.</p>`,
+          enonce: `<p>On pose $z_1 = ${T(za)}$ et $z_2 = ${T(zb)}$, et $z = ${op}$. On trouve $z = ${zex(z)}$. On veut la valeur exacte de $${nom}\\theta$, où $\\theta$ est un argument de $z$.</p>`,
           questions: [
             qcm(h, "Quel est le module de $z$ ?", modOk, [
               faute(modF1, prod ? "Tu as additionné les modules : dans un produit, ils se multiplient." : "Tu as retranché les modules : dans un quotient, ils se divisent.", prod ? "modules additionnés dans un produit" : "modules retranchés dans un quotient"),
@@ -325,7 +333,7 @@ export const EXERCICES = [
           correction: [
             { tex: `|z| = ${prod ? "|z_1||z_2|" : "\\dfrac{|z_1|}{|z_2|}"} = ${modStr(r2z, "tex")}`, r: prod ? "Dans un produit, les modules se multiplient." : "Dans un quotient, les modules se divisent." },
             { tex: `\\arg z \\equiv \\arg z_1 ${sgn} \\arg z_2 \\equiv ${angStr(kz, "tex")}\\ [2\\pi]`, r: prod ? "Dans un produit, les arguments s'ajoutent." : "Dans un quotient, on retranche l'argument du dénominateur." },
-            { tex: `z = ${modStr(r2z, "tex")}\\left(\\cos\\theta + i\\sin\\theta\\right) = ${T(z)}`, r: "Deux écritures d'un même nombre : on identifie les parties réelles, puis les parties imaginaires." },
+            { tex: `z = ${modStr(r2z, "tex")}\\left(\\cos\\theta + i\\sin\\theta\\right) = ${zex(z)}`, r: "Deux écritures d'un même nombre : on identifie les parties réelles, puis les parties imaginaires." },
             { tex: `${nom}\\theta = ${bonne}`, r: fn === "tan" ? "La tangente est le quotient de la partie imaginaire par la partie réelle : le module se simplifie." : fn === "cos" ? "La partie réelle est $|z|\\cos\\theta$ : on divise par le module." : "La partie imaginaire est $|z|\\sin\\theta$ : on divise par le module." },
           ],
         };

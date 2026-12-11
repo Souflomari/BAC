@@ -63,7 +63,7 @@ scene("onde", {
     // le repère : les axes, les graduations en π/2, les repères y = ±1
     E("line", { x1: PL.x0, x2: PL.x1, y1: Y(0), y2: Y(0), class: "k-dim", "stroke-width": 1.8 }, g);
     E("line", { x1: X(0), x2: X(0), y1: PL.y0, y2: PL.y1, class: "k-dim", "stroke-width": 1.8 }, g);
-    [-1, 1].forEach((v) => { E("line", { x1: PL.x0, x2: PL.x1, y1: Y(v), y2: Y(v), class: "k-dim", "stroke-width": 1.2, "stroke-dasharray": "3 8" }, g); fx(g, X(0) - 12, Y(v) + 6, v < 0 ? "−1" : "1", "t-tick s-dim", "end"); });
+    [-1, 1].forEach((v) => { E("line", { x1: PL.x0, x2: PL.x1, y1: Y(v), y2: Y(v), class: "k-dim", "stroke-width": 1.2, "stroke-dasharray": "3 8" }, g); fx(g, PL.x0 - 10, Y(v) + 6, v < 0 ? "−1" : "1", "t-tick s-dim", "end"); });
     for (let k = -2; k <= 4; k++) {
       if (k === 0) continue;
       E("line", { x1: X((k * Math.PI) / 2), x2: X((k * Math.PI) / 2), y1: Y(0) - 6, y2: Y(0) + 6, class: "k-dim", "stroke-width": 1.8 }, g);
