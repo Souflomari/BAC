@@ -1,4 +1,4 @@
-<#
+﻿<#
 neon.ps1 — lance Neon (Antigravity en ligne de commande, `agy`) sur la file, sans personne devant l'écran.
 
 Le poste du propriétaire n'est pas relié à la session Claude : GitHub est le seul lien. Claude écrit la
@@ -37,6 +37,11 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# La file est en UTF-8 : sans ces deux lignes, `git show` est lu dans la page de codes de la console et le
+# motif « à faire » ne trouve rien (vu au premier lancement, 2026-12-10). Le fichier est enregistré avec BOM
+# pour que Windows PowerShell 5.1 lise lui-même ses accents en UTF-8.
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+$OutputEncoding = [Console]::OutputEncoding
 $racine = Split-Path -Parent $PSScriptRoot
 Set-Location $racine
 $journal = Join-Path $racine ".neon-journal.txt"

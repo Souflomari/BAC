@@ -12,6 +12,7 @@ export const TITRES_LECONS: Record<string, string> = {
   dosage: "Le dosage acido-basique",
   "genetique-humaine": "La génétique humaine",
   "complexes-2": "Nombres complexes : tourner et agrandir",
+  "complexes-3": "Nombres complexes : Euler, linéarisation, ensembles de points",
   complexes: "Nombres complexes : forme algébrique et équations",
   "acides-bases": "État d’équilibre, acides et bases",
   "expression-genetique": "Du gène à la protéine",
@@ -21,6 +22,11 @@ export const TITRES_LECONS: Record<string, string> = {
   "evolution-spontanee": "Évolution spontanée d’un système chimique",
   cinetique: "La cinétique chimique",
   "lois-de-newton": "Les lois de Newton",
+  derivation: "Dérivation et étude de fonctions",
+  tvi: "Le théorème des valeurs intermédiaires",
+  "equations-differentielles": "Équations différentielles",
+  "ondes-progressives": "Les ondes mécaniques progressives",
+  "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;

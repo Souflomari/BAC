@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04 ; dernière mise à jour : nuit du 6 au 7 décembre 2026.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04 ; dernière mise à jour : 11 décembre 2026.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -320,13 +320,39 @@ critique.
   lancements arrêtés à 0,13 $) ; un conteneur au repos est repris et tue le processus (évolution spontanée
   coupée à deux heures, reprise par une consigne de reprise). La file d'Antigravity donne maintenant à Neon la
   dérivation puis les équations différentielles.
-- **Reste, dans l'ordre** : premier lancement de
-  Neon sur les lignes 7 et 5 de la file (dérivation, équations différentielles), depuis le dossier du dépôt ; les lois
-  de Newton après la décision 7 ; corriger `pilotes-captures` pour les trois leçons et reposer leurs questions
-  d'étape au solveur ; lecture citée des PDF officiels par l'API sur le crédit de janvier ; plans de `tvi`, de
-  `complexes-3`, de la dérivation et des ondes ; conception de la collecte anonyme et séance supervisée de
-  production. Les PR 3, 4 et 23 à 29, reprises dans la branche, ont été
-  fermées le 10 décembre (la 20 l'était déjà).
+  (9) **10 décembre : Neon a tourné, cinq leçons en route.** Premier lancement de Neon sur le poste Windows du
+  propriétaire (une séance Claude Code locale l'a installé ; le Remote Control depuis le cloud est refusé par ce
+  poste). Deux pannes vues et corrigées : `neon.ps1` lisait la file dans la page de codes de la console (commit
+  `eaf302e`, UTF-8 forcé et BOM) ; sous Windows natif, la plupart des contrôles qui démarrent un serveur ou lisent
+  `new URL().pathname` ne tournent pas : `AGENTS.md` dit à Neon de les nommer dans sa PR, la CI et la chaîne `lecon`
+  les font tourner. En 85 minutes, Neon a rendu les PR 30 (dérivation, 35 étapes, 7 gabarits) et 31 (équations
+  différentielles, 35 étapes, 6 gabarits), plan et leçon, job `rendu` rouge sur les deux ; et trois relectures à
+  l'aveugle du lot 8 (PR 32 à 34, tnt-2 coupé). Une commande lui a été refusée (laquelle : à lire dans son journal).
+  Plans écrits et critiqués ici : `tvi` (33 étapes, 4 bloquants traités) et `ondes-progressives` (32 étapes, 7
+  bloquants traités ; scène nouvelle `corde` à cinq jeux, décision déléguée par le propriétaire). Trois séances
+  filles tournent la chaîne `lecon` : `tvi` (écriture), `derivation` et `equations-differentielles` (`depart` = le
+  jet de Neon) ; chacune rendra une PR `lecon/<nom>` à relire avant fusion. Les PR 30 et 31 se ferment après.
+  (10) **Nuit du 10 au 11 décembre : six PR de leçons, une d'intégration, deux plans.** Une séance fille a fini
+  par la chaîne `lecon` (écrire, mesurer, relire dans le navigateur et pour la science et les exercices, corriger,
+  vérifier) : `equations-differentielles` (PR 38), `ondes-progressives` (PR 52, 2 tours, 11 bloquants ramenés à 0,
+  rapport 43), `complexes-3` (PR 57, 3 tours, rapport 45) et `ondes-periodiques` (PR 58, 2 tours et une reprise
+  en séance, 5 bloquants ramenés à 0, rapport 44) ; `derivation` (PR 35) et `tvi` (PR 37) venaient des autres
+  séances filles. Les clés de toutes les questions ont été vérifiées (1 597 questions, 0 clé fausse ; corrections
+  de Neon en PR 51). La relecture de Neon est mesurée sur le jeu d'étalonnage (PR 53,
+  [`revue-externe/etalon/`](revue-externe/etalon/README.md)) : 73 % des bloquants et 71 % de tous les défauts,
+  plus 35 constats hors liste, nettement au-dessus de notre relecteur seul sur le texte, la science et les
+  exercices. La PR 54 (`integration/lecons-10-dec`) réunit 35, 37, 38, 51, 52 et 53 en un commit chacune,
+  CI verte ; la PR 58 vise cette branche. Plans écrits et critiqués : `ondes-periodiques` (PR 55, 33 étapes,
+  10 bloquants traités) et `complexes-3` (PR 56, 26 étapes, 3 bloquants traités). Le 11 décembre au matin, toutes
+  ces PR sont fusionnées d'un bloc par la PR 54 ([ADR 0052](decisions/0052-decisions-du-11-decembre.md)). Leçon apprise : une correction de mise en page en défait souvent une autre
+  (halo réduit pour un exposant, graduations alors traversées) ; la vérification de chaque tour l'a vu à chaque
+  fois. Un redémarrage du conteneur vers minuit a coupé deux chaînes, relancées de zéro.
+- **Reste, dans l'ordre** : faire relire par Neon les leçons de la nuit (ADR 0052) ; écrire `complexes-4` (partie
+  SM) ; les points « à discuter » des rapports 43 à 45 ; la partie 6 des équations
+  différentielles ; relancer Neon (tnt-2, puis le lot 7) ; Newton (restes du rapport 39) ; corriger
+  `pilotes-captures` pour radioactivité, méiose et transmission ; plan de la modulation ; lecture citée des PDF
+  officiels par l'API ; conception de la collecte anonyme et séance supervisée de production (proposée vers le
+  18 décembre). Les PR 3, 4 et 23 à 29 sont fermées.
 
 ## Décisions attendues du propriétaire
 
@@ -347,3 +373,6 @@ critique.
    de mécanique n'existe sans elle et que les chapitres suivants la reprendront. À confirmer ou refuser avant
    l'écriture ; même chose pour les longueurs (40 étapes pour Newton, 38 pour les complexes 2, au-dessus des 35
    du format allégé).~~
+8. **Tranchées le 11 décembre** (délégation du propriétaire, [ADR 0052](decisions/0052-decisions-du-11-decembre.md)) :
+   la fusion d'un bloc des leçons de la nuit, les décisions des plans 55 et 56, la partie 6 des équations
+   différentielles, et le rôle de Neon (il relit, Claude écrit).

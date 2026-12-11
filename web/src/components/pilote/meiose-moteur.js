@@ -210,7 +210,7 @@ const STEPS = [
 { cle: "courbe", beat: 4, scene: "adn", set: { seg: 0, mit: 0, hl: 0, pal: 0, fec: 0, lab2: 0 }, seq: [{ p: { seg: 3 }, d: 3000, w: 300 }, { p: { seg: 5 }, d: 2200, w: 300 }], sujet: "la courbe de l’ADN",
   text: [{ t: `La quantité d’ADN double en phase S, puis la division I la partage : ${ADN_G1}<i>q</i>, ${ADN_S}<i>q</i>, ${ADN_DIV1}<i>q</i>.`, a: 0 }, { t: "Elle descend encore une fois.", a: 1 }, { t: `Que représente la chute de ${ADN_DIV1}<i>q</i> à <i>q</i> ?`, a: 1, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: 1, lab2: 1 }, d: 900 }], ...VF([
-    ["la division II, qui sépare les chromatides sœurs", true, "Oui : la seconde chute est la division II, où les chromatides sœurs se séparent et se partagent entre deux cellules."],
+    ["la division II, qui sépare les chromatides sœurs", true, "Oui : la seconde chute est la fin de la division II, quand les chromatides sœurs, séparées, se partagent entre deux cellules."],
     ["la réduction du nombre de chromosomes", false, "Tu as confondu quantité d’ADN et nombre de chromosomes. La réduction a eu lieu à la première chute, à la division I.", "Combien de chromosomes avant et après cette seconde chute ?"],
     ["la phase S, qui copie l’ADN", false, `La phase S fait monter la courbe, de ${ADN_G1}<i>q</i> à ${ADN_S}<i>q</i>. Une chute est un partage de l’ADN entre deux cellules.`, "La phase S fait-elle monter ou descendre la quantité d’ADN ?"]]) } },
 { cle: "schema-phases", beat: 4, scene: "schema", set: { on: 1, pl: 0 }, ctl: "schema", need: () => S.schema >= REPERES.length, needLabel: "Place les légendes", sujet: "légender les phases",
@@ -366,7 +366,7 @@ const STEPS = [
 { cle: "bac-courbe", beat: 9, scene: "bac", set: { doc: 1, e1: 1, e2: 0, foc: 2 }, sujet: "situer une cellule sur la courbe",
   text: ["Question 2 : situe les cellules sur la courbe (barème indicatif : 0,75).", { t: "Où placer la cellule c ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { e2: 1 }, d: 1200 }], ...VF([
-    [`sur le palier à ${ADN_DIV1}<i>q</i>, entre les deux chutes`, true, `Oui : ${etat(6).chrom} chromosomes à 2 chromatides, c’est ${etat(6).chromatides} chromatides, soit ${etat(6).adn}<i>q</i>. La cellule a fini la division I et pas encore la II.`],
+    [`sur le palier à ${ADN_DIV1}<i>q</i>, entre les deux chutes`, true, `Oui : ${etat(6).chrom} chromosomes à 2 chromatides, c’est ${etat(6).chromatides} chromatides, soit ${etat(6).adn}<i>q</i>. La cellule a fini la division I et n’a pas encore achevé la II : ses chromatides ne sont pas séparées.`],
     ["sur le palier à <i>q</i>, car elle est haploïde", false, `Tu as cru que haploïde vaut <i>q</i>. Ses chromatides ne sont pas encore séparées : ${etat(6).chromatides} chromatides, ${etat(6).adn}<i>q</i>.`, "Combien de chromatides a la cellule c ? Un gamète en a combien ?"],
     [`sur le palier à ${ADN_S}<i>q</i>, avant la division I`, false, `${ADN_S}<i>q</i>, c’est avant la division I, quand la cellule a encore ses paires. Ici, ${etat(6).chrom} chromosomes à 2 chromatides : ${etat(6).adn}<i>q</i>.`, "La cellule c a-t-elle encore ses paires ?"]]) } },
 { cle: "bac-copie", beat: 9, scene: "bac", set: { doc: 1, e1: 0, e2: 0, foc: 0 }, ctl: "lignes", sujet: "rédiger la réponse",
