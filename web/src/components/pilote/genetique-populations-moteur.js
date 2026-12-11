@@ -43,7 +43,7 @@ const SRC_SM = "SM-A 2026, session normale, exercice II-3";
 const PAR = ENIG.parMalade;
 const PC = (x) => `${Math.round(x * 100)} %`;
 // la fraction « a sur b » de `cachette` : un malade porte deux a, un porteur un seul
-const F_PORT = surN(ENIG.exaPorteurs, ENIG.exa), F_MAL23 = surN(ENIG.exaMalade, ENIG.exaMalade + 1), F_MOIT = surN(1, 2);
+const F_PORT = surN(ENIG.exaPorteurs, ENIG.exa), F_MAL23 = surN(ENIG.exaMalade, ENIG.exaMalade + 1), F_IND = surN(ENIG.porteurs, ENIG.porteurs + ENIG.malades);
 // les trois fréquences de la population de `equilibre-def`, écrites à deux décimales
 const trip = (e) => e.f.map((x) => fr(x, 2)).join(" ; ");
 const EQa = EQ[0], EQb = EQ[1], EQc = EQ[2];
@@ -74,7 +74,7 @@ const STEPS = [
   verifie: { reveal: [{ p: { fill: 4 }, d: 2200 }, { p: { wl: 1 }, d: 500 }], apres: { html: `Chaque gamète vaut ½ : ½ × ½ = ${fLab(1, 4)}. Cette leçon applique le même calcul à toute une population.` }, ...VF([
     [`${fLab(1, 4)} : b doit venir des deux parents`, true, `Oui : il faut b du père et b de la mère, soit ½ × ½ = ${fLab(1, 4)}.`],
     [`${fLab(1, 2)} : le père donne b une fois sur deux`, false, "Tu as raisonné sur un seul parent. Un petit reçoit un gamète de chacun : il faut b des deux.", "Combien de parents doivent donner b pour qu’un petit soit b//b ?"],
-    [`${fLab(3, 4)} : trois cases sur quatre portent B`, false, "Tu as pris la part des bruns pour celle des b//b. Seule la case où b rencontre b est b//b.", "Quelles cases de l’échiquier contiennent deux allèles b ?"]]) } },
+    [`${fLab(3, 4)} : trois cases sur quatre portent B`, false, "Tu as pris la part des [B] pour celle des b//b. Seule la case où b rencontre b est b//b.", "Quelles cases de l’échiquier contiennent deux allèles b ?"]]) } },
 
 /* ===== 1. l'énigme ===== */
 { cle: "enigme", beat: 1, scene: "effectifs", sujet: "les porteurs sains d’une maladie récessive rare",
@@ -120,9 +120,9 @@ const STEPS = [
 
 /* ===== 4. l'échiquier de la population (la figure-clé) ===== */
 { cle: "gametes-pool", beat: 4, scene: "rencontre", sujet: "les gamètes d’une population",
-  set: RC({ h0: 1, h1: 0 }), d: 1,
+  set: RC({ h0: 0, h1: 0, hq: 1 }), d: 1,
   text: ["Toute la population produit des gamètes.", { t: `Quelle part de ces gamètes porte b ?`, fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { h0: 0, h1: 1 }, d: 900 }], apres: { html: "Le [[pool-genique|pool génique]] fait des gamètes dans les proportions <i>p</i> et <i>q</i>." }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { hq: 0, h1: 1 }, d: 900 }], apres: { html: "Le [[pool-genique|pool génique]] fait des gamètes dans les proportions <i>p</i> et <i>q</i>." }, ...VF([
     [`${Q} : chaque escargot partage ses deux allèles`, true, `Oui : les gamètes portent b dans la proportion où b existe dans la population, <i>q</i> = ${Q}.`],
     [`${fl(ESC.f[2])} : seuls les b//b font des gamètes b`, false, "Tu as oublié que les hétérozygotes aussi donnent des gamètes b. Chaque escargot donne un de ses deux allèles à chaque gamète.", "Un B//b peut-il donner un gamète b ?"],
     [`${fl(0.5)} : un gamète sur deux, comme chez un B//b`, false, `Tu as repris l’échiquier d’un seul parent B//b. Ici le pool réunit tous les escargots : la part de b est celle de l’allèle b.`, "Les escargots de la population sont-ils tous des B//b ?"]]) } },
@@ -141,8 +141,8 @@ const STEPS = [
     [`${PQ} : une seule case, ${P} × ${Q}`, false, "Tu as compté une seule case. Les B//b se trouvent dans deux cases, selon le parent qui donne b.", "Dans l’échiquier, combien de cases contiennent un B et un b ?"],
     [`${fl(0.5)} : la moitié, comme dans B//b × B//b`, false, `Tu as repris l’échiquier d’un seul couple B//b. Ici les en-têtes valent ${P} et ${Q}, pas ½.`, "Les en-têtes valent-ils ½ dans l’échiquier de la population ?"]]) } },
 { cle: "somme", beat: 4, scene: "rencontre", sujet: "la somme des quatre cases",
-  set: RC({ ["c" + Ia]: 1, ["c" + Ib]: 1, ["c" + IBB]: 1, man: 1, wl: 1 }), ctl: "case", need: () => S.cases.size >= 1, needLabel: "Touche la case vide",
-  text: ["Trois cases sont remplies. Les quatre ensemble couvrent toute la population : c’est l’idée de la [[loi-hardy-weinberg|loi de Hardy-Weinberg]].", { t: "Touche la case qui manque.", fort: true }] },
+  set: RC({ ["c" + Ia]: 1, ["c" + Ib]: 1, ["c" + IBB]: 1, man: 1, wl: 1 }), ctl: "case", need: () => !!S.fini, needLabel: "Touche la case vide",
+  text: ["Trois cases sont remplies. Les quatre cases, tirées du pool, donnent les génotypes de la génération suivante : c’est l’idée de la [[loi-hardy-weinberg|loi de Hardy-Weinberg]].", { t: "Touche la case qui manque.", fort: true }] },
 
 /* ===== 5. la génération suivante ===== */
 { cle: "yule", beat: 5, scene: "rencontre", tag: "1902 · Yule", sujet: "la fréquence d’un allèle d’une génération à l’autre",
@@ -156,9 +156,8 @@ const STEPS = [
     [`Elle se rapproche de ${fl(0.5)} : les deux allèles s’équilibrent`, "Rien ne pousse les fréquences vers ½ : l’équilibre de Hardy-Weinberg n’est pas l’égalité de p et q."]]) } },
 { cle: "p-prime", beat: 5, scene: "rencontre", sujet: "la preuve que p ne change pas",
   set: RC({ cas: "gen1", phe: 1, su: "génération 1 → génération 2" }),
-  deriv: [{ tex: "p'=f(\\mathrm{B//B})+\\tfrac12\\,f(\\mathrm{B//b})", alt: "p' = f(B//B) + ½ f(B//b)", r: "Le B d’un gamète vient d’un B//B, ou d’un B//b une fois sur deux." }],
-  text: ["Les parents ont les fréquences p², 2pq et q².", { t: "Quelle est la ligne 2 : p' écrit avec p et q ?", fort: true }],
-  pari: { label: "Ligne 2 ?", apres: { tex: [["p'=p^2+pq=p\\,(p+q)=p", "p' = p² + pq = p (p + q) = p"]], html: `car <i>p</i> + <i>q</i> = 1 : la preuve du ${P} de l’étape précédente.` }, ...VF([
+  text: ["Les parents ont les fréquences p², 2pq et q².", { t: "Comment s’écrit p', la fréquence de B chez leurs gamètes, avec p et q ?", fort: true }],
+  pari: { label: "Réponds", apres: { tex: [["p'=f(\\mathrm{B//B})+\\tfrac12\\,f(\\mathrm{B//b})=p^2+\\tfrac12\\times 2pq", "p' = f(B//B) + ½ f(B//b) = p² + ½ × 2pq"], ["p'=p^2+pq=p\\,(p+q)=p", "p' = p² + pq = p (p + q) = p"]], html: `car <i>p</i> + <i>q</i> = 1 : la preuve du ${P} de l’étape précédente.` }, ...VF([
     ["p' = p² + ½ × 2pq", true, "Oui : les B//B donnent B toujours (p²), les B//b une fois sur deux (½ × 2pq)."],
     ["p' = p² + 2pq", false, "Tu as compté les hétérozygotes comme des B//B. Un B//b donne B une fois sur deux.", "Combien de gamètes B donne un B//b sur deux ?"],
     ["p' = p²", false, "Tu as oublié les hétérozygotes. Ils transmettent aussi B, à la moitié de leurs gamètes.", "Un B//b donne-t-il des gamètes B ?"]]) } },
@@ -168,7 +167,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { ph2: 1 }, d: 800 }], apres: { html: `Une fréquence de phénotype n’est pas une fréquence d’allèle : <i>p</i> = ${P}, mais [B] = <i>p</i>² + 2<i>pq</i> = ${fl(PHENO.B)}.` }, ...VF([
     [`${fl(PHENO.B)} : les B//B et les B//b`, true, "Oui : B est dominant, donc les B//B et les B//b ont le même phénotype [B]."],
     [`${P} : la fréquence de l’allèle B`, false, "Tu as pris la fréquence de l’allèle pour celle du phénotype. [B] regroupe des génotypes entiers, B//B et B//b.", "[B] correspond-il à un allèle, ou à des génotypes ?"],
-    [`${fl(B0)} : les B//B seulement`, false, "Tu as oublié les hétérozygotes. Sous la dominance, B//b montre aussi le phénotype [B].", "Un B//b est-il brun ?"]]) } },
+    [`${fl(B0)} : les B//B seulement`, false, "Tu as oublié les hétérozygotes. Sous la dominance, B//b montre aussi le phénotype [B].", "Un B//b montre-t-il le phénotype [B] ?"]]) } },
 { cle: "une-generation", beat: 5, scene: "generations", sujet: "l’équilibre atteint en une génération",
   set: GE({ su: `${PC(UNE.f0[0])} de B//B, ${PC(UNE.f0[2])} de b//b, aucun B//b` }),
   text: [`Une autre population d’étude : ${PC(UNE.f0[0])} de B//B, ${PC(UNE.f0[2])} de b//b, aucun B//b. Les unions se font au hasard.`, { t: "Que vaut f(b//b) à la génération 1 ? à la génération 10 ?", fort: true }],
@@ -190,8 +189,8 @@ const STEPS = [
   text: ["Hardy-Weinberg suppose : une très grande population ; des unions au hasard ; ni mutation, ni migration, ni sélection.", { t: "Que veut dire « ni sélection » ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "<b>Cinq conditions.</b> Grande population : le hasard ne déplace pas les fréquences. Unions au hasard. Aucun allèle nouveau : pas de mutation. Aucun allèle qui entre ou sort : pas de migration. Aucun génotype favorisé : pas de sélection. Quand l’une manque, c’est la leçon suivante." }, ...VF([
     ["chaque génotype laisse autant de descendants", true, "Oui : aucun génotype ne survit ni ne se reproduit mieux qu’un autre."],
-    ["les unions se font au hasard, sans choix", false, "Tu as repris la panmixie. Les unions au hasard concernent le choix du partenaire ; la sélection, le nombre de descendants de chaque génotype.", "Le choix du partenaire change-t-il le nombre de descendants d’un génotype ?"],
-    ["aucun nouvel allèle n’apparaît", false, "Tu as repris la mutation. Un nouvel allèle apparaît par mutation ; la sélection trie des génotypes qui existent déjà.", "Une mutation trie-t-elle des génotypes, ou crée-t-elle des allèles ?"]]) } },
+    ["les parents ne sont pas choisis selon leur phénotype", false, "Tu as pensé à un éleveur qui choisit ses reproducteurs. Ici, la sélection est le fait qu’un génotype laisse plus de descendants qu’un autre, quelle qu’en soit la cause.", "Que change la sélection : le choix des parents, ou le nombre de descendants de chaque génotype ?"],
+    ["les fréquences des allèles ne changent pas par hasard", false, "Tu as décrit l’effet du hasard dans une petite population, déjà écarté par la grande taille. La sélection concerne le nombre de descendants de chaque génotype.", "Le hasard d’un petit effectif trie-t-il des génotypes selon leurs descendants ?"]]) } },
 { cle: "rappel", beat: 6, scene: "effectifs", sujet: "la fréquence d’un allèle, comptée sur 2N",
   set: EF("rap", ["eff"], { ti: "Une autre population d’étude", su: `${ent(RAP.N)} escargots génotypés`, src: SRC }), d: 1,
   text: ["Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.", { t: "Quelle est la fréquence p de l’allèle B ?", fort: true }],
@@ -264,11 +263,11 @@ const STEPS = [
     [ent(Math.round((ENIG.p * ENIG.q) / ENIG.f)), false, "Tu as divisé une seule case pq par q². Les porteurs occupent deux cases : 2pq ÷ q².", "Combien de cases de l’échiquier sont A//a ?"]]) } },
 { cle: "cachette", beat: 8, scene: "effectifs", sujet: "où se cachent les allèles récessifs rares",
   set: EF("nais", ["n", "exa"], { vis: 1, rows: 2, ti: `${ent(ENIG.N)} naissances`, su: "", src: SRC }), d: 1,
-  text: [`Sur ${ent(ENIG.N)} naissances : ${ent(ENIG.malades)} malade, ${ent(ENIG.porteurs)} porteurs.`, { t: "Où sont surtout les allèles a, et quelle part en ont-ils ?", fort: true }],
+  text: [`Sur ${ent(ENIG.N)} naissances : ${ent(ENIG.malades)} malade, ${ent(ENIG.porteurs)} porteurs.`, { t: "Quelle part des exemplaires de l’allèle a se trouve chez les porteurs ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { vis: 2, rows: 3 }, d: 900 }], apres: { html: "Un allèle récessif rare se cache chez les porteurs. La sélection peut-elle agir sur eux ? C’est la leçon suivante." }, ...VF([
-    [`${F_PORT} : chez les porteurs`, true, `Oui : ${ent(ENIG.exaMalade)} exemplaires de a chez le malade, ${ent(ENIG.exaPorteurs)} chez les porteurs : ${ent(ENIG.exaPorteurs)} sur ${ent(ENIG.exa)}, soit ${F_PORT}.`],
-    [`${F_MAL23} : chez les malades`, false, `Tu as comparé un malade à un porteur : deux a contre un seul. Il y a ${ent(PAR)} porteurs pour un malade : leurs a pèsent bien plus.`, "Combien de porteurs y a-t-il pour un seul malade ?"],
-    [`${F_MOIT} : chez les malades`, false, "Tu as supposé moitié-moitié. Compte les exemplaires de a : deux chez le malade, un par porteur.", "Combien d’exemplaires de a porte un porteur ? un malade ?"]]) } },
+    [F_PORT, true, `Oui : ${ent(ENIG.exaMalade)} exemplaires de a chez le malade, ${ent(ENIG.exaPorteurs)} chez les porteurs : ${ent(ENIG.exaPorteurs)} sur ${ent(ENIG.exa)}, soit ${F_PORT}.`],
+    [F_MAL23, false, `Tu as comparé un malade à un seul porteur : deux a contre un. Il y a ${ent(PAR)} porteurs pour un malade : leurs a pèsent bien plus.`, "Combien de porteurs y a-t-il pour un seul malade ?"],
+    [F_IND, false, "Tu as compté des individus au lieu des exemplaires de a. Un malade porte deux a : il y en a 2 + un par porteur.", "Combien d’exemplaires de a porte un malade ?"]]) } },
 
 /* ===== 9. au bac ===== */
 { cle: "bac-geste", beat: 9, scene: "effectifs", sujet: "le premier geste d’un calcul de fréquences au bac",
@@ -295,7 +294,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { rows: 5 }, d: 700 }], apres: { html: `Le corrigé écrit : « f(Mm) = 2pq = 2 × ${frk(SV26.q, SV26.k)} × ${frk(SV26.p, SV26.k)} = ${frk(SV26.dpq, SV26.k)} » (0,5 pt).` }, ...VF([
     [frk(SV26.dpq, SV26.k), true, `Oui : les porteurs sains sont les hétérozygotes, dans deux cases : 2 × ${frk(SV26.p, SV26.k)} × ${frk(SV26.q, SV26.k)} = ${frk(SV26.dpq, SV26.k)}.`],
     [frk(SV26.pq, SV26.k), false, "Tu as compté une seule case pq. Les hétérozygotes occupent deux cases de l’échiquier : 2pq.", "Combien de cases de l’échiquier sont M//m ?"],
-    [frk(SV26.q2, SV26.k), false, "Tu as pris p pour 1 : 2q ne donne qu’une valeur approchée, qui n’a pas les cinq chiffres demandés. Calcule 2pq avec p.", "Combien vaut p : exactement 1, ou un peu moins ?"]]) } },
+    [frk(SV26.q2, SV26.k), false, `Tu as pris p pour 1 : 2q = ${frk(SV26.q2, SV26.k)} n’est pas 2pq = ${frk(SV26.dpq, SV26.k)}. À cinq chiffres, p = ${frk(SV26.p, SV26.k)} compte. Calcule 2 × p × q.`, "Combien vaut p : exactement 1, ou un peu moins ?"]]) } },
 { cle: "bac2-p", beat: 9, scene: "effectifs", sujet: "la fréquence d’un allèle au bac, sur 2N",
   set: EF("sm26", ["obs", "theo"], { vis: 1, ti: "Drépanocytose, 5 000 enfants", su: "effectifs observés", src: SRC_SM }), d: 1,
   text: ["SM-A, question 3 (1,75 pt) : « En vous référant à la loi de Hardy-Weinberg, calculez l’effectif théorique de chaque génotype dans cette population, puis vérifiez son état d’équilibre. »", { t: "Premier calcul : quelle est la fréquence de l’allèle HbA ?", fort: true }],
@@ -315,8 +314,8 @@ const STEPS = [
   text: ["Dernière ligne de la copie : vérifier l’état d’équilibre. Le sujet précise : « La population est considérée en équilibre lorsque les différences entre les effectifs théoriques et les effectifs observés ne sont pas significatives (très faibles). »", { t: "Que conclut la copie, avec quelle raison ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hot: [0, 1, 2], hl: 1 }, d: 700 }], apres: { html: `Observés ${SM26.n.map(ent).join(", ")}, théoriques ${SM26.th.map(ent).join(", ")} : le corrigé conclut que les effectifs théoriques sont très différents des observés, donc la population n’est pas en équilibre. Pourquoi plus d’hétérozygotes qu’attendu, en Afrique équatoriale ? La leçon suivante.` }, ...VF([
     ["Pas d’équilibre : plus d’hétérozygotes que prévu", true, "Oui : les effectifs théoriques et observés diffèrent nettement, surtout pour les hétérozygotes et les HbS//HbS."],
-    [`Équilibre : p + q = ${fl(SM26.p)} + ${fl(SM26.q)} = 1`, false, "p + q vaut 1 dans toute population à deux allèles. Le test compare les effectifs observés et théoriques.", "Existe-t-il une population à deux allèles où p + q ne vaudrait pas 1 ?"],
-    ["Pas d’équilibre : p et q ne sont pas égaux", false, "La conclusion est juste, la raison ne l’est pas : une population à l’équilibre peut avoir p différent de q. Le test compare observés et théoriques.", "Une population où p diffère de q peut-elle être à l’équilibre ?"]]) } },
+    ["Équilibre : les écarts entre observés et théoriques sont faibles", false, "Tu as lu les écarts comme faibles. Le sujet demande des différences très faibles pour parler d’équilibre : ici, les effectifs observés et théoriques sont très différents.", "Compare l’effectif observé et l’effectif théorique des hétérozygotes : l’écart est-il très faible ?"],
+    ["Pas d’équilibre : moins d’hétérozygotes que prévu", false, "La conclusion est juste, mais tu as lu l’écart à l’envers. Compare l’effectif observé des hétérozygotes à l’effectif théorique : lequel est le plus grand ?", "Quel effectif est le plus grand pour les HbA//HbS : l’observé, ou le théorique ?"]]) } },
 
 /* ===== 10. bilan ===== */
 { cle: "fin", beat: 10, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],
@@ -375,8 +374,8 @@ scenesB(ctx, O);
 scenesC(ctx, O);
 
 /* ---------- contrôles par étape ---------- */
-S.cases = new Set();
-const resetS = () => { S.cases = new Set(); };
+S.cases = new Set(); S.fini = false;
+const resetS = () => { S.cases = new Set(); S.fini = false; };
 let jeton = 0;
 const CTL = {
   // case : l'élève touche la case qui manque (bouton, ou un toucher sur la case) ; la case se remplit, puis la barre
@@ -387,7 +386,7 @@ const CTL = {
       // le texte suit l'animation : rien n'est écrit avant que la case ne soit née, ni la somme avant que la barre ne soit pleine
       const sync = (etat) => {
         root.querySelectorAll("[data-case]").forEach((b) => { const fait = S.cases.has(+b.dataset.case); b.disabled = fait; b.classList.toggle("fait", fait); });
-        const somme = `Les quatre cases : <i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = ${fl(tot[0])} + ${fl(tot[1])} + ${fl(tot[2])} = ${fl(tot[0] + tot[1] + tot[2])}, soit (<i>p</i> + <i>q</i>)<sup>2</sup> = 1.`;
+        const somme = `Les quatre cases : <i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = ${fl(tot[0])} + ${fl(tot[1])} + ${fl(tot[2])} = ${fl(tot[0] + tot[1] + tot[2])}, soit (<i>p</i> + <i>q</i>)<sup>2</sup> = 1, comme pour toute répartition.`;
         const el = $("#casefb");
         if (!el) return;
         el.innerHTML = ty(etat === 0 ? "Touche la case vide, ou le bouton." : etat === 1 ? "Les deux gamètes se rencontrent." : etat === 2 ? `Case remplie : ${c.geno}, ${c.wl}.` : `Case remplie : ${c.geno}, ${c.wl}. ${somme}`);
@@ -396,12 +395,13 @@ const CTL = {
         if (S.cases.has(IHOMO)) return;
         S.cases.add(IHOMO); sync(1); ctx.stop();
         const mon = ++jeton, ici = () => mon === jeton && ctx.etape() && ctx.etape().cle === "somme";
-        ctx.tween(sc, { ["c" + IHOMO]: 1 }, 1700).then(() => { sc.manual.add(IHOMO); if (!ici()) { sc.render(); return null; } sc.render(); sync(2); return ctx.tween(sc, { phe: 1 }, 900); }).then(() => { if (ici()) { sync(3); ctx.majNav(); } });
+        ctx.tween(sc, { ["c" + IHOMO]: 1 }, 1700).then(() => { sc.manual.add(IHOMO); if (!ici()) { sc.render(); return null; } sc.render(); sync(2); return ctx.tween(sc, { phe: 1 }, 900); }).then(() => { if (ici()) { S.fini = true; sync(3); ctx.majNav(); } });
         ctx.majNav();
       };
       root.querySelectorAll("[data-case]").forEach((b) => b.addEventListener("click", remplir));
       sc.onCell = (i) => { if (i === IHOMO && ctx.etape() && ctx.etape().cle === "somme") remplir(); };
       if (S.cases.size) { sc.p.phe = 1; sc.manual.add(IHOMO); sc.render(); }
+      if (S.cases.size) S.fini = true;
       sync(S.cases.size ? 3 : 0);
     } },
 };

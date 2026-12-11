@@ -58,8 +58,8 @@ const ex1 = {
     }, (t) => Number.isInteger(t.n0) && t.n0 >= 0.05 * t.N && t.n2 >= 0.05 * t.N);
     const { N, n0, n1, n2, eff } = T, f0 = n0 / N, f1 = n1 / N, f2 = n2 / N, p = (2 * n0 + n1) / (2 * N), q = 1 - p;
     const enonce = eff
-      ? `<p>Dans une population d’étude d’escargots, on a génotypé ${sc(N)} individus pour un gène à deux allèles, B (dominant) et b : ${sc(n0)} sont B//B, ${sc(n1)} sont B//b et ${sc(n2)} sont b//b. Donner les fréquences à trois décimales près au plus.</p>`
-      : `<p>Dans une population d’étude d’escargots, on étudie un gène à deux allèles, B (dominant) et b. Les fréquences des génotypes sont : f(B//B) = ${fl(f0)}, f(B//b) = ${fl(f1)} et f(b//b) = ${fl(f2)}. Donner les fréquences à trois décimales près au plus.</p>`;
+      ? `<p>Dans une population d’étude d’escargots, on a génotypé ${sc(N)} individus pour un gène à deux allèles, B (dominant) et b : ${sc(n0)} sont B//B, ${sc(n1)} sont B//b et ${sc(n2)} sont b//b. Donner les fréquences arrondies au millième.</p>`
+      : `<p>Dans une population d’étude d’escargots, on étudie un gène à deux allèles, B (dominant) et b. Les fréquences des génotypes sont : f(B//B) = ${fl(f0)}, f(B//b) = ${fl(f1)} et f(b//b) = ${fl(f2)}. Donner les fréquences arrondies au millième.</p>`;
     const qs = [
       nombre(`Quelle est la fréquence ${I("q")} de l’allèle b ?`, q, TOL, eff ? "Chaque individu porte deux exemplaires du gène : compte les exemplaires de b." : "Un hétérozygote porte un b sur deux allèles : il compte pour la moitié.",
         pieges(q, TOL, [
@@ -95,7 +95,7 @@ const ex1 = {
 const ex2 = {
   id: "test-equilibre", titre: "Tester l’équilibre de Hardy-Weinberg", niveau: 2,
   capacites: [...CAP("4.1.2")],
-  erreurs: ["supposer l’équilibre pour le tester", "p + q = 1 pris pour un test", "équilibre pris pour p = q", "effectif observé recopié", "une seule case pq", "q × N pris pour un effectif de génotype", "p × N pris pour un effectif de génotype"],
+  erreurs: ["supposer l’équilibre pour le tester", "p + q = 1 pris pour un test", "équilibre pris pour p = q", "effectif observé recopié", "une seule case pq", "q × N pris pour un effectif de génotype", "p × N pris pour un effectif de génotype", "sens de l’écart lu à l’envers", "fréquence d’un allèle prise pour celle d’un génotype"],
   gen(h) {
     const T = tire(() => {
       const N = h.pick([1000, 2000, 2500, 4000, 5000, 8000, 10000]), k = h.pick([2, 3, 4, 6, 7, 8, 9]), eq = h.r() < 0.5, sens = h.pick([-1, 1]), m = h.int(2, 8);
@@ -113,18 +113,26 @@ const ex2 = {
     const G = ["B//B", "B//b", "b//b"], NOM = ["homozygotes B//B", "hétérozygotes B//b", "homozygotes b//b"];
     const enonce = `<p>Dans une population d’étude d’escargots, on a génotypé ${sc(N)} individus pour un gène à deux allèles, B et b : ${sc(obs[0])} sont B//B, ${sc(obs[1])} sont B//b et ${sc(obs[2])} sont b//b. On veut savoir si cette population est à l’équilibre de Hardy-Weinberg.</p>`;
     const concl = eq
-      ? [opt("Équilibre : les effectifs observés sont égaux aux effectifs théoriques", true),
+      ? [opt("Équilibre : observés = théoriques", true),
         opt(`Équilibre : la somme ${I("p")} + ${I("q")} vaut bien 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
         opt(`Pas d’équilibre : ${I("p")} et ${I("q")} ne sont pas égaux`, false, `Tu as cru que l’équilibre demande p = q. Une population à l’équilibre peut avoir p = ${fl(p)} : le test compare observés et théoriques.`, "équilibre pris pour p = q")]
       : [opt(`Pas d’équilibre : ${sens < 0 ? "moins" : "plus"} d’hétérozygotes que prévu`, true),
         opt(`Équilibre : la somme ${I("p")} + ${I("q")} vaut bien 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
-        opt(`Pas d’équilibre : ${I("p")} et ${I("q")} ne sont pas égaux`, false, `La conclusion est juste, la raison ne l’est pas : une population à l’équilibre peut avoir p = ${fl(p)}. Le test compare observés et théoriques.`, "équilibre pris pour p = q")];
+        opt(`Pas d’équilibre : ${I("p")} et ${I("q")} ne sont pas égaux`, false, `La conclusion est juste, la raison ne l’est pas : une population à l’équilibre peut avoir p = ${fl(p)}. Le test compare observés et théoriques.`, "équilibre pris pour p = q"),
+        opt(`Pas d’équilibre : ${sens < 0 ? "plus" : "moins"} d’hétérozygotes que prévu`, false, "La conclusion est juste, mais tu as lu l’écart à l’envers. Compare l’effectif observé des hétérozygotes à l’effectif théorique : lequel est le plus grand ?", "sens de l’écart lu à l’envers")];
     const tolE = { abs: 0.5 };
     const pg = [];
     if (cls === 1) pg.push({ v: th[1] / 2, fb: "Tu as compté une seule case pq. Les hétérozygotes se trouvent dans deux cases de l’échiquier : l’effectif théorique est 2pq × N.", erreur: "une seule case pq" }, { v: Math.round(q * N), fb: "Tu as calculé q × N. Un effectif de génotype se calcule avec un produit de fréquences : 2pq × N.", erreur: "q × N pris pour un effectif de génotype" });
-    if (cls === 0) pg.push({ v: Math.round(p * N), fb: "Tu as calculé p × N. C’est un nombre d’exemplaires de l’allèle, pas l’effectif d’un génotype : p² × N.", erreur: "p × N pris pour un effectif de génotype" });
-    if (cls === 2) pg.push({ v: Math.round(q * N), fb: "Tu as calculé q × N. C’est un nombre d’exemplaires de l’allèle, pas l’effectif d’un génotype : q² × N.", erreur: "q × N pris pour un effectif de génotype" });
-    pg.push({ v: obs[cls], fb: "Tu as recopié l’effectif observé. L’effectif théorique se calcule avec p et q, pas avec les observés.", erreur: "effectif observé recopié" });
+    if (cls === 0) pg.push({ v: Math.round(p * N), fb: "Tu as calculé p × N : c’est la moitié du nombre d’exemplaires de B (2pN), pas l’effectif d’un génotype. Un B//B reçoit B deux fois : p² × N.", erreur: "p × N pris pour un effectif de génotype" });
+    if (cls === 2) pg.push({ v: Math.round(q * N), fb: "Tu as calculé q × N : c’est la moitié du nombre d’exemplaires de b (2qN), pas l’effectif d’un génotype. Un b//b reçoit b deux fois : q² × N.", erreur: "q × N pris pour un effectif de génotype" });
+    if (!eq) pg.push({ v: obs[cls], fb: "Tu as recopié l’effectif observé. L’effectif théorique se calcule avec p et q, pas avec les observés.", erreur: "effectif observé recopié" });
+    // en équilibre, l'effectif théorique est celui de l'énoncé : on demande alors la fréquence théorique, qui ne s'y lit pas
+    const fth = [p * p, 2 * p * q, q * q], R8 = (x) => Number(x.toFixed(8));
+    const pgf = [
+      [{ v: p, fb: "Tu as pris la fréquence de l’allèle B pour celle du génotype B//B. Un B//B reçoit B deux fois : p².", erreur: "fréquence d’un allèle prise pour celle d’un génotype" }],
+      [{ v: R8(p * q), fb: "Tu as compté une seule case pq. Les hétérozygotes se trouvent dans deux cases de l’échiquier : 2pq.", erreur: "une seule case pq" }, { v: R8(q), fb: "Tu as pris la fréquence de l’allèle b pour celle du génotype B//b. Un génotype se calcule avec un produit de fréquences : 2pq.", erreur: "fréquence d’un allèle prise pour celle d’un génotype" }],
+      [{ v: R8(q), fb: "Tu as pris la fréquence de l’allèle b pour celle du génotype b//b. Un b//b reçoit b deux fois : q².", erreur: "fréquence d’un allèle prise pour celle d’un génotype" }],
+    ][cls];
     const qs = [
       qcm(h, "Quel est le premier geste du test ?", "calculer p et q depuis les effectifs observés", [
         { t: `vérifier que ${I("p")} + ${I("q")} est bien égal à 1`, fb: "Tu as vérifié une égalité vraie dans toute population à deux allèles : elle ne teste rien.", erreur: "p + q = 1 pris pour un test" },
@@ -132,16 +140,19 @@ const ex2 = {
       ], "le premier geste d’un test"),
       nombre(`Quelle est la fréquence ${I("p")} de l’allèle B ?`, p, { abs: 0.0006 }, "Compte les exemplaires de B sur 2 N.",
         pieges(p, { abs: 0.0006 }, [{ v: obs[0] / N, fb: "Tu as pris la fréquence des seuls homozygotes B//B. Les hétérozygotes portent aussi un B.", erreur: "homozygotes seuls" }, { v: (obs[0] + obs[1]) / N, fb: "Tu as compté chaque hétérozygote comme un B//B entier. Un B//b ne porte qu’un B.", erreur: "hétérozygote compté pour un exemplaire entier" }]), "p depuis les observés"),
-      nombre(`Quel est l’effectif théorique des ${NOM[cls]} ?`, th[cls], tolE, "Les effectifs théoriques sont N × p², N × 2pq et N × q².", pieges(th[cls], tolE, pg), "un effectif théorique"),
-      qcm(h, "Que conclut la copie, avec quelle raison ?", ...(() => { const o = concl.find((x) => x.ok); return [o.t, concl.filter((x) => !x.ok).map((x) => ({ t: x.t, fb: x.fb, erreur: x.erreur }))]; })(), "conclure sur l’équilibre"),
+      eq
+        ? nombre(`Quelle est la fréquence théorique des ${NOM[cls]} ?`, fth[cls], TOL, "Les fréquences théoriques sont p², 2pq et q².", pieges(fth[cls], TOL, pgf), "une fréquence théorique")
+        : nombre(`Quel est l’effectif théorique des ${NOM[cls]} ?`, th[cls], tolE, "Les effectifs théoriques sont N × p², N × 2pq et N × q².", pieges(th[cls], tolE, pg), "un effectif théorique"),
+      qcm(h, "Que conclure, et pour quelle raison ?", ...(() => { const o = concl.find((x) => x.ok); return [o.t, concl.filter((x) => !x.ok).map((x) => ({ t: x.t, fb: x.fb, erreur: x.erreur }))]; })(), "conclure sur l’équilibre"),
     ];
     return {
       enonce,
       questions: qs,
       correction: [
         { t: `${I("p")} = (2 × ${sc(obs[0])} + ${sc(obs[1])}) ÷ ${sc(2 * N)} = ${fl(p)}, donc ${I("q")} = ${fl(q)}.` },
+        ...(eq ? [{ t: `Fréquences théoriques : ${I("p")}² = ${fl(fth[0])} ; 2${I("pq")} = ${fl(fth[1])} ; ${I("q")}² = ${fl(fth[2])}.` }] : []),
         { t: `Effectifs théoriques : ${G.map((g, i) => `${g} : ${sc(th[i])}`).join(" ; ")}.` },
-        { t: eq ? `Les effectifs observés (${obs.map(sc).join(", ")}) sont égaux aux effectifs théoriques (${th.map(sc).join(", ")}) : la population est à l’équilibre.` : `Les effectifs observés (${obs.map(sc).join(", ")}) diffèrent nettement des effectifs théoriques (${th.map(sc).join(", ")}), surtout pour les hétérozygotes : la population n’est pas à l’équilibre.` },
+        { t: eq ? `Les effectifs observés (${obs.map(sc).join(", ")}) sont égaux aux effectifs théoriques (${th.map(sc).join(", ")}) : la population est à l’équilibre.` : `Les effectifs observés (${obs.map(sc).join(", ")}) diffèrent nettement des effectifs théoriques (${th.map(sc).join(", ")}), surtout pour les hétérozygotes : ${sc(obs[1])} observés contre ${sc(th[1])} attendus, soit ${sens < 0 ? "moins" : "plus"} que prévu. La population n’est pas à l’équilibre.` },
       ],
     };
   },
@@ -163,7 +174,9 @@ const ex3 = {
     const tol = { abs: 0.4 * u }, F = (x) => fr(x, k);
     const pq = (rep, liste) => pieges(rep, tol, liste);
     // une quatrième question : les porteurs pour un malade, si le quotient est entier ; sinon les porteurs sur M naissances, si les deux chemins s'accordent
-    const parMalade = 2 * (1 - qe) / qe, entier = Math.abs(parMalade - Math.round(parMalade)) < 1e-6;
+    const parMalade = 2 * (1 - qe) / qe, rM = Math.round(parMalade);
+    // la copie part des valeurs affichées : tous les chemins doivent donner le même entier
+    const entier = Math.abs(parMalade - rM) < 1e-6 && Math.round(dpq / (q * q)) === rM && Math.round((2 * p) / q) === rM && Math.round(dpq * n) === rM;
     const surM = Math.round(2 * (1 - qe) * qe * M), surMk = Math.round(dpq * M), okM = surM === surMk && Math.abs(Math.abs(2 * (1 - qe) * qe * M - Math.floor(2 * (1 - qe) * qe * M)) - 0.5) > 0.15 && surM >= 5;
     const qs = [
       nombre(`Quelle est la fréquence ${I("q")} de l’allèle responsable de la maladie ?`, q, tol, "Un malade est a//a : sa fréquence vaut q × q.",
@@ -191,7 +204,7 @@ const ex3 = {
         { t: `Les malades sont a//a : f(a//a) = ${I("q")}² = 1/${sc(n)}, donc ${I("q")} = √(1/${sc(n)}) = ${F(q)}.` },
         { t: `${I("p")} = 1 − ${I("q")} = 1 − ${F(q)} = ${F(p)}.` },
         { t: `Les porteurs sont les hétérozygotes : f(A//a) = 2${I("pq")} = 2 × ${F(p)} × ${F(q)} = ${F(dpq)}.` },
-        ...(q4 ? [{ t: entier ? `Pour un malade : 2${I("pq")} ÷ ${I("q")}² = ${sc(Math.round(parMalade))} porteurs.` : `Sur ${sc(M)} naissances : 2${I("pq")} × ${sc(M)} ≈ ${sc(surM)} porteurs.` }] : []),
+        ...(q4 ? [{ t: entier ? `Pour un malade : 2${I("pq")} ÷ ${I("q")}² = ${F(dpq)} ÷ (1/${sc(n)}) ≈ ${sc(rM)} porteurs. On prend ${I("q")}² = 1/${sc(n)}, la donnée exacte, et non ${F(q)}².` : `Sur ${sc(M)} naissances : 2${I("pq")} × ${sc(M)} ≈ ${sc(surM)} porteurs.` }] : []),
       ],
     };
   },
@@ -201,7 +214,7 @@ const ex3 = {
 const ex4 = {
   id: "generations", titre: "Les fréquences de génération en génération", niveau: 3,
   capacites: [...CAP("4.1.3")],
-  erreurs: ["la génération suivante garde les fréquences génotypiques", "équilibre atteint lentement", "¼ de Mendel appliqué à une population", "fréquence d’un allèle prise pour celle d’un génotype", "fréquence du phénotype prise pour celle de l’allèle", "[B] pris pour p", "[B] pris pour p²", "génotypes de la génération précédente", "le dominant qui monte", "une seule case pq", "p des parents recopié pour un génotype"],
+  erreurs: ["la génération suivante garde les fréquences génotypiques", "équilibre atteint lentement", "¼ de Mendel appliqué à une population", "½ de Mendel appliqué à une population", "fréquence d’un allèle prise pour celle d’un génotype", "fréquence du phénotype prise pour celle de l’allèle", "[B] pris pour p", "[B] pris pour p²", "génotypes de la génération précédente", "le dominant qui monte", "le plus fréquent qui monte", "une seule case pq", "p des parents recopié pour un génotype"],
   gen(h) {
     const T = tire(() => {
       const k = h.int(25, 75), p = k / 100, q = 1 - p, het = h.int(2, 60) / 100, gen = h.pick([2, 5, 10]), type = h.pick(["dom", "dom", "codom"]);
@@ -210,7 +223,7 @@ const ex4 = {
     const { gen, type } = T, R0 = (x) => Number(x.toFixed(8)), p = R0(T.p), q = R0(T.q), f0 = T.f0.map(R0), N = 1000, e0 = f0.map((x) => Math.round(x * N));
     const tol = TOL, dom = type === "dom";
     const R = (x) => Number(x.toFixed(8)), q2 = R(q * q), dpq = R(2 * p * q), pheB = R(1 - q2);
-    const enonce = `<p>Dans une population d’étude, un gène a deux allèles, B et b. À la génération 0, sur ${sc(N)} individus, ${sc(e0[0])} sont B//B, ${sc(e0[1])} sont B//b et ${sc(e0[2])} sont b//b. ${dom ? "L’allèle B est dominant sur b." : "Les trois génotypes ont trois phénotypes distincts."} La population est très grande, les unions se font au hasard, et il n’y a ni mutation, ni migration, ni sélection. Donner les fréquences à trois décimales près au plus.</p>`;
+    const enonce = `<p>Dans une population d’étude, un gène a deux allèles, B et b. À la génération 0, sur ${sc(N)} individus, ${sc(e0[0])} sont B//B, ${sc(e0[1])} sont B//b et ${sc(e0[2])} sont b//b. ${dom ? "L’allèle B est dominant sur b." : "Les trois génotypes ont trois phénotypes distincts."} La population est très grande, les unions se font au hasard, et il n’y a ni mutation, ni migration, ni sélection. Donner les fréquences arrondies au millième.</p>`;
     const qs = [
       nombre("Quelle est la fréquence de b//b à la génération 1 ?", q2, tol, "Les unions se font au hasard, dans tout le pool : q × q.",
         pieges(q2, tol, [
@@ -219,7 +232,13 @@ const ex4 = {
           { v: 0.25, fb: "Tu as repris le ¼ de l’échiquier B//b × B//b. Ici les en-têtes valent p et q, pas ½ : f(b//b) = q².", erreur: "¼ de Mendel appliqué à une population" },
           { v: q, fb: "Tu as pris la fréquence de l’allèle b pour celle du génotype b//b. Un b//b reçoit b deux fois : q × q.", erreur: "fréquence d’un allèle prise pour celle d’un génotype" },
         ]), "la fréquence de b//b à la génération 1"),
-      nombre(`Quelle est la fréquence de l’allèle B à la génération ${gen} ?`, p, tol, "Elle se calcule sur la génération 0, puis elle ne change plus.",
+      qcm(h, `Entre la génération 1 et la génération ${gen}, que devient la fréquence de l’allèle B ?`, "elle ne change pas : les conditions sont posées", [
+        dom
+          ? { t: "elle augmente : l’allèle B est dominant", fb: "Tu as cru qu’un allèle dominant devient plus fréquent. La dominance règle le phénotype d’un hétérozygote, pas le nombre d’allèles B transmis : p ne change pas.", erreur: "le dominant qui monte" }
+          : { t: "elle augmente : le génotype le plus fréquent s’impose", fb: "Tu as cru que le génotype le plus fréquent gagne du terrain. Sans sélection, aucun génotype n’est avantagé : p ne change pas.", erreur: "le plus fréquent qui monte" },
+        { t: "elle se rapproche de ½ : les deux allèles s’équilibrent", fb: "Tu as pris l’équilibre pour l’égalité de p et q. Rien ne pousse les fréquences vers ½ : p garde sa valeur.", erreur: "équilibre pris pour p = q" },
+      ], "p d’une génération à l’autre"),
+      nombre(`Quelle est la fréquence de l’allèle B à la génération ${gen} ?`, p, tol, "Compte les exemplaires de B à la génération 0.",
         pieges(p, tol, [
           { v: dom ? pheB : f0[0] + f0[1], fb: dom ? "Tu as pris la fréquence du phénotype [B] pour celle de l’allèle B. [B] regroupe des génotypes entiers, B//B et B//b." : "Tu as compté les hétérozygotes comme des B//B entiers. Un B//b ne porte qu’un B sur deux allèles.", erreur: dom ? "fréquence du phénotype prise pour celle de l’allèle" : "hétérozygote compté pour un exemplaire entier" },
           { v: f0[0], fb: "Tu as pris la fréquence du génotype B//B de la génération 0 pour celle de l’allèle. Les B//b portent aussi un B : leur moitié s’ajoute.", erreur: "fréquence d’un allèle prise pour celle d’un génotype" },
@@ -235,12 +254,8 @@ const ex4 = {
           pieges(dpq, tol, [
             { v: f0[1], fb: "Tu as gardé la fréquence de la génération 0. Les génotypes de la génération " + gen + " sont p², 2pq et q².", erreur: "génotypes de la génération précédente" },
             { v: p * q, fb: "Tu as compté une seule case pq. Les B//b se trouvent dans deux cases : 2pq.", erreur: "une seule case pq" },
-            { v: 0.5, fb: "Tu as repris le ½ de l’échiquier B//b × B//b. Ici les en-têtes valent p et q : f(B//b) = 2pq.", erreur: "¼ de Mendel appliqué à une population" },
+            { v: 0.5, fb: "Tu as repris le ½ de l’échiquier B//b × B//b. Ici les en-têtes valent p et q : f(B//b) = 2pq.", erreur: "½ de Mendel appliqué à une population" },
           ]), "la fréquence des hétérozygotes"),
-      qcm(h, `Entre la génération 1 et la génération ${gen}, que devient la fréquence de l’allèle B ?`, "elle ne change pas : les conditions sont posées", [
-        { t: "elle augmente : l’allèle B est dominant", fb: "Tu as cru qu’un allèle dominant devient plus fréquent. La dominance règle le phénotype d’un hétérozygote, pas le nombre d’allèles B transmis : p ne change pas.", erreur: "le dominant qui monte" },
-        { t: "elle se rapproche de ½ : les deux allèles s’équilibrent", fb: "Tu as pris l’équilibre pour l’égalité de p et q. Rien ne pousse les fréquences vers ½ : p garde sa valeur.", erreur: "équilibre pris pour p = q" },
-      ], "p d’une génération à l’autre"),
     ];
     return {
       enonce,
@@ -258,19 +273,19 @@ const ex4 = {
 /* ---------- 5 : les conditions de l'équilibre (restitution) ---------- */
 const NOTIONS = {
   population: { q: "Qu’est-ce qu’une population ?", ok: "des individus d’une même espèce, dans un même lieu, qui se croisent entre eux",
-    faux: [{ t: "des individus d’un même lieu, de n’importe quelle espèce", fb: "Tu as retenu le lieu et oublié l’espèce. Des individus d’espèces différentes ne se croisent pas : ils ne forment pas une population.", erreur: "une population prise pour un lieu" }, { t: "des individus d’une même espèce, où qu’ils vivent", fb: "Tu as oublié le lieu. Des individus qui ne se rencontrent jamais ne se croisent pas : ils ne forment pas une seule population.", erreur: "lieu oublié" }] },
+    faux: [{ t: "des individus de plusieurs espèces, dans un même lieu, qui se croisent entre eux", fb: "Tu as oublié l’espèce. Des individus d’espèces différentes ne se croisent pas : ils ne forment pas une population.", erreur: "une population prise pour un lieu" }, { t: "des individus d’une même espèce, dans des lieux éloignés, qui se croisent entre eux", fb: "Tu as oublié le lieu. Des individus qui ne se rencontrent jamais ne se croisent pas : ils ne forment pas une seule population.", erreur: "lieu oublié" }] },
   pool: { q: "Qu’est-ce que le pool génique d’une population ?", ok: "l’ensemble des allèles de tous les individus de la population",
     faux: [{ t: "l’ensemble des individus qui vivent dans un même lieu", fb: "Tu as confondu le pool génique avec la population. Le pool génique est l’ensemble des allèles, pas des individus.", erreur: "pool génique pris pour la population" }, { t: "l’ensemble des gènes d’un seul individu", fb: "Le pool génique ne concerne pas un seul individu : c’est l’ensemble des allèles de toute la population.", erreur: "pool génique d’un seul individu" }] },
   panmixie: { q: "Que signifie « unions au hasard » (la panmixie) ?", ok: "les couples se forment sans choix du partenaire",
     faux: [{ t: "les deux allèles ont la même fréquence", fb: "Tu as confondu panmixie et p = q. Les unions au hasard disent comment les couples se forment, pas la valeur de p.", erreur: "équilibre pris pour p = q" }, { t: "tous les individus ont le même génotype", fb: "Tu as confondu panmixie et uniformité. Les unions au hasard laissent exister tous les génotypes.", erreur: "condition inventée" }] },
   selection: { q: "Que signifie « pas de sélection » ?", ok: "chaque génotype laisse autant de descendants",
-    faux: [{ t: "les unions se font au hasard, sans choix", fb: "Tu as repris la panmixie. La sélection concerne le nombre de descendants de chaque génotype, pas le choix du partenaire.", erreur: "conditions confondues" }, { t: "aucun nouvel allèle n’apparaît", fb: "Tu as repris la mutation. La sélection trie des génotypes qui existent déjà.", erreur: "conditions confondues" }] },
+    faux: [{ t: "les parents ne sont pas choisis selon leur phénotype", fb: "Tu as pensé à un éleveur qui choisit ses reproducteurs. Ici, la sélection est le fait qu’un génotype laisse plus de descendants qu’un autre, quelle qu’en soit la cause.", erreur: "conditions confondues" }, { t: "les fréquences des allèles ne changent pas par hasard", fb: "Tu as décrit l’effet du hasard dans une petite population. La sélection concerne le nombre de descendants de chaque génotype.", erreur: "conditions confondues" }] },
   mutation: { q: "Que signifie « pas de mutation » ?", ok: "aucun nouvel allèle n’apparaît",
-    faux: [{ t: "chaque génotype laisse autant de descendants", fb: "Tu as repris la sélection. La mutation crée un allèle ; la sélection trie des génotypes déjà présents.", erreur: "conditions confondues" }, { t: "les unions se font au hasard, sans choix", fb: "Tu as repris la panmixie. La mutation concerne les allèles, pas le choix des partenaires.", erreur: "conditions confondues" }] },
+    faux: [{ t: "les allèles existants se transmettent tous à la génération suivante", fb: "Tu as décrit la transmission des allèles. La mutation est l’apparition d’un allèle nouveau, qui n’existait pas dans la population.", erreur: "condition inventée" }, { t: "les allèles ne sont jamais recombinés dans les gamètes", fb: "Tu as confondu mutation et brassage. Un allèle recombiné existait déjà ; une mutation crée un allèle nouveau.", erreur: "condition inventée" }] },
   migration: { q: "Que signifie « pas de migration » ?", ok: "aucun allèle n’entre dans la population ni n’en sort",
-    faux: [{ t: "aucun nouvel allèle n’apparaît", fb: "Tu as repris la mutation. La migration déplace des allèles qui existent déjà d’une population à une autre.", erreur: "conditions confondues" }, { t: "les unions se font au hasard, sans choix", fb: "Tu as repris la panmixie. La migration concerne les allèles qui arrivent ou partent, pas le choix des partenaires.", erreur: "conditions confondues" }] },
-  identite: { q: "Que prouve l’égalité p² + 2pq + q² = 1 ?", ok: "rien sur l’équilibre : elle est vraie pour toutes les valeurs de p et q",
-    faux: [{ t: "que la population est à l’équilibre de Hardy-Weinberg", fb: "Tu as pris une identité pour un test. Elle est vraie pour toutes les valeurs de p et q (avec p + q = 1) : elle ne dit rien sur la population.", erreur: "formule toujours vraie prise pour un test" }, { t: "que les deux allèles ont la même fréquence", fb: "Tu as confondu l’égalité avec p = q. Elle est vraie pour toutes les valeurs de p et q.", erreur: "équilibre pris pour p = q" }] },
+    faux: [{ t: "la population garde toujours le même nombre d’individus", fb: "Tu as décrit un effectif constant. La migration concerne l’arrivée ou le départ d’allèles, que l’effectif reste constant ou non.", erreur: "condition inventée" }, { t: "chaque individu garde le même génotype toute sa vie", fb: "Un génotype ne change pas au cours d’une vie : ce n’est pas une condition. La migration fait arriver ou partir des allèles d’une autre population.", erreur: "condition inventée" }] },
+  identite: { q: "Que prouve l’égalité p² + 2pq + q² = 1 ?", ok: "rien sur l’équilibre : elle est vraie dès que p + q = 1",
+    faux: [{ t: "que la population est à l’équilibre : la somme des fréquences vaut 1", fb: "Tu as pris une identité pour un test. Elle est vraie dès que p + q = 1, quelle que soit la population : elle ne dit rien sur l’équilibre.", erreur: "formule toujours vraie prise pour un test" }, { t: "que p = q : les deux allèles ont la même fréquence", fb: "Tu as confondu l’égalité avec p = q. Elle est vraie dès que p + q = 1, pour toute valeur de p.", erreur: "équilibre pris pour p = q" }] },
 };
 const ex5 = {
   id: "conditions", titre: "Les conditions de l’équilibre", niveau: 1,
@@ -279,7 +294,7 @@ const ex5 = {
   gen(h) {
     const cles = h.melange(Object.keys(NOTIONS)).slice(0, 3);
     return {
-      enonce: "<p>Une population d’étude est étudiée pour un gène à deux allèles. Pour qu’elle soit à l’équilibre de Hardy-Weinberg, les cinq conditions suivantes sont posées : une très grande population ; des unions au hasard ; ni mutation, ni migration, ni sélection.</p>",
+      enonce: "<p>Une population d’étude est étudiée pour un gène à deux allèles. On s’intéresse au vocabulaire de l’équilibre de Hardy-Weinberg et aux conditions qui le rendent possible.</p>",
       questions: cles.map((c) => qcm(h, NOTIONS[c].q, NOTIONS[c].ok, NOTIONS[c].faux, "le vocabulaire de l’équilibre")),
       correction: cles.map((c) => ({ t: `${NOTIONS[c].q} ${NOTIONS[c].ok[0].toUpperCase()}${NOTIONS[c].ok.slice(1)}.` })),
     };
