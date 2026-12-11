@@ -62,8 +62,11 @@ const MALFACONS = [
   ["parenthèses vides", /\(\s*\)/],
   ["carré d'un négatif sans parenthèses", new RegExp(`[+×(=]\\s*${MOINS}\\d+(?:,\\d+)?\\s*(?:\\^\\{?2|²)`)],
   ["valeur non calculée", /NaN|undefined|Infinity|\[object/],
+  // `rendre()` ne lève rien sur un « $ » orphelin : le texte s'affiche brut, « $(Ax + B)e^{-3x} » (leçon « équations différentielles », 2026-12)
+  ["« $ » sans fermeture", { test: (t) => (String(t).replace(/\\\$/g, "").replace(/\$\$/g, "").match(/\$/g) || []).length % 2 === 1 }],
 ];
 const aPlat = (s) => String(s).replace(/\\[;,! ]/g, " ").replace(/\s+/g, " ").trim();
+const dollars = (s) => malfacons(s).filter((m) => m.startsWith("« $ »"));
 export function malfacons(s) {
   const t = aPlat(s);
   return MALFACONS.filter(([, re]) => re.test(t)).map(([nom]) => `${nom} (« ${t.slice(0, 80)} »)`);
@@ -91,6 +94,7 @@ export function defautsTirage(ex, t, { capacitesConnues, rendre, formule }) {
     essai(`${n} (intitulé)`, () => rendre(q.q, true));
     if (q.q) malfacons(q.q).forEach((m) => d.push(`${n} (intitulé) : ${m}`));
     if (q.indice) essai(`${n} (indice)`, () => rendre(q.indice, true));
+    if (q.indice) dollars(q.indice).forEach((m) => d.push(`${n} (indice) : ${m}`));
     if (q.type === "qcm") {
       const o = q.options || [];
       if (o.length < 2) d.push(`${n} : moins de deux options`);
@@ -107,6 +111,7 @@ export function defautsTirage(ex, t, { capacitesConnues, rendre, formule }) {
         malfacons(x.t).forEach((m) => d.push(`${n} option ${j + 1} : ${m}`));
         if (!x.ok && !x.fb) d.push(`${n} option ${j + 1} : mauvaise réponse sans explication`);
         if (x.fb) essai(`${n} option ${j + 1} (explication)`, () => rendre(x.fb, true));
+        if (x.fb) dollars(x.fb).forEach((m) => d.push(`${n} option ${j + 1} (explication) : ${m}`));
       });
     } else if (q.type === "nombre") {
       if (!Number.isFinite(q.reponse)) d.push(`${n} : réponse non finie (${q.reponse})`);
@@ -121,6 +126,7 @@ export function defautsTirage(ex, t, { capacitesConnues, rendre, formule }) {
         if (ecart <= seuil) d.push(`${n} piège ${j + 1} : se confond avec la bonne réponse`);
         else if (proche(p.v, q.reponse, tol)) d.push(`${n} piège ${j + 1} : accepté par proche() comme bonne réponse`);
         essai(`${n} piège ${j + 1}`, () => rendre(p.fb, true));
+        dollars(p.fb).forEach((m) => d.push(`${n} piège ${j + 1} : ${m}`));
       });
     } else if (q.type === "texte") {
       const r = normaliser(q.reponse);
@@ -140,6 +146,7 @@ export function defautsTirage(ex, t, { capacitesConnues, rendre, formule }) {
   (t.correction || []).forEach((l, i) => {
     if (l.tex) essai(`correction ligne ${i + 1}`, () => formule(l.tex, true));
     if (l.r) essai(`correction ligne ${i + 1} (raison)`, () => rendre(l.r, true));
+    if (l.r) dollars(l.r).forEach((m) => d.push(`correction ligne ${i + 1} (raison) : ${m}`));
     if (l.t) essai(`correction ligne ${i + 1} (texte)`, () => rendre(l.t, true));
     if (!l.tex && !l.t) d.push(`correction ligne ${i + 1} vide`);
   });

@@ -69,10 +69,21 @@ export function brut(s) {
     .replace(/\s+/g, " ")
     .trim();
 }
-/** Le texte d'une étape (les paragraphes de `text`). */
+/**
+ * Ce que l'élève lit d'une étape avant de répondre : les paragraphes de `text`, les formules `tex` (texte de
+ * repli), toutes les lignes de `deriv` (la question reste cachée tant qu'elles ne sont pas montrées, noyau.js) et
+ * le libellé de la question. Jamais `apres`, qui ne s'affiche qu'une fois la question résolue. Avant le
+ * 2026-12-10, seul `text` sortait : 85 des 400 questions d'étape des douze leçons relues par Neon perdaient leur
+ * équation ou leurs données (rapports de clés, PR 39 à 50).
+ */
 export function texteEtape(st) {
   const raw = typeof st.text === "function" ? st.text() : st.text;
-  return (Array.isArray(raw) ? raw : [raw]).map((x) => (x && typeof x === "object" ? x.t : x)).filter(Boolean).map(brut).join("\n");
+  const lignes = (Array.isArray(raw) ? raw : [raw]).map((x) => (x && typeof x === "object" ? x.t : x)).filter(Boolean).map(brut);
+  for (const x of st.tex || []) lignes.push(brut(Array.isArray(x) ? x[1] || x[0] : x));
+  for (const x of st.deriv || []) lignes.push([brut(x.alt || x.tex), brut(x.r)].filter(Boolean).join(" — "));
+  const P = st.verifie || st.pari;
+  if (P && P.label) lignes.push(brut(P.label));
+  return lignes.filter(Boolean).join("\n");
 }
 /** Une étape à question à réponse unique connue : { opts:[{t,ok}] } ou null. */
 export function questionDe(st) {

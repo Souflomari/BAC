@@ -21,6 +21,7 @@ import { DOSAGE } from "./dosage";
 import { GENETIQUE_HUMAINE } from "./genetique-humaine";
 import { COMPLEXES } from "./complexes";
 import { COMPLEXES_2 } from "./complexes-2";
+import { COMPLEXES_3 } from "./complexes-3";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
 import { TRANSMISSION } from "./transmission";
@@ -28,6 +29,11 @@ import { LIMITES } from "./limites";
 import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
 import { CINETIQUE } from "./cinetique";
 import { LOIS_DE_NEWTON } from "./lois-de-newton";
+import { DERIVATION } from "./derivation";
+import { TVI } from "./tvi";
+import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
+import { ONDES_PROGRESSIVES } from "./ondes-progressives";
+import { ONDES_PERIODIQUES } from "./ondes-periodiques";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -44,6 +50,7 @@ export const LECONS: CatalogueLecon[] = [
   GENETIQUE_HUMAINE,
   COMPLEXES,
   COMPLEXES_2,
+  COMPLEXES_3,
   EXPRESSION_GENETIQUE,
   MEIOSE,
   TRANSMISSION,
@@ -51,6 +58,11 @@ export const LECONS: CatalogueLecon[] = [
   EVOLUTION_SPONTANEE,
   CINETIQUE,
   LOIS_DE_NEWTON,
+  DERIVATION,
+  TVI,
+  EQUATIONS_DIFFERENTIELLES,
+  ONDES_PROGRESSIVES,
+  ONDES_PERIODIQUES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

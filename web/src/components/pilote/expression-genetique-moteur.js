@@ -238,7 +238,7 @@ const STEPS=[
     {t:'… et construit l’ARNm de 5′ vers 3′.',a:1,fort:true},
     {t:'Repère les U : chacun est en face d’un A.',a:1}]},
 {cle:'pari-brin',beat:3,scene:'trans',set:{rd:0},
-  text:['L’ARNm est terminé. Compare-le aux deux brins d’ADN.','Ses bases sont celles…'],
+  text:['L’ARNm est terminé. Compare-le aux deux brins d’ADN.','En lisant U comme T, ses bases sont celles…'],
   pari:{reveal:[{p:{cmp:1},d:2000}],opts:[
     {t:'du brin transcrit',fb:'C’est le piège le plus courant. L’ARNm est complémentaire du brin transcrit : il a donc les bases de l’autre brin, avec U à la place de T.',indice:'L’ARNm est complémentaire du brin transcrit. Et le complémentaire du brin transcrit, c’est… ?'},
     {t:'du brin non transcrit',ok:true,fb:'Exactement : complémentaire du brin transcrit, donc identique au brin non transcrit, U à la place de T. Au bac, c’est le premier réflexe.'},

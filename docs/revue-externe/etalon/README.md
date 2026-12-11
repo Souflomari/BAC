@@ -127,3 +127,45 @@ Décision : les deux lecteurs entrent dans la chaîne `lecon` à côté du relec
 ligne. La science reste le point faible (8 sur 14) : c'est là que le regard d'une autre famille de modèles
 (lot 7 et lot 8 de la file d'Antigravity, solveur par l'API) est attendu.
 
+
+## Troisième mesure : Neon (famille Gemini, dans Antigravity), le 10 décembre 2026
+
+Neon a relu à l'aveugle les quatre cas de mesure, comme `relecteur-navigateur` dans la première mesure : une passe par cas, le navigateur et le code à disposition. Ses rapports bruts sont dans [`mesures/2026-12-10-neon/`](mesures/2026-12-10-neon/). On les compte avec `etalon-score.mjs`, avec le même appariement par clé que les deux premières mesures ; les chiffres sont donc encore des **plafonds**.
+
+| Cas | Bloquants retrouvés | Tous défauts retrouvés | Hors liste (à arbitrer) |
+|---|---|---|---|
+| `tnt-1` | 6 / 13 | 27 / 46 | 9 |
+| `tnt-2` | 5 / 7 | 11 / 17 | 21 |
+| `acides-bases-1` | 13 / 17 | 37 / 48 | 4 |
+| `dosage-1` | 20 / 23 | 65 / 85 | 1 |
+| **Ensemble** | **44 / 60 (73 %)** | **140 / 196 (71 %)** | 35 |
+
+Le même découpage par type de défaut, sur les quatre cas ; entre parenthèses, notre relecteur seul (première mesure) :
+
+| Type de défaut | Neon | Notre relecteur seul |
+|---|---|---|
+| réponse lisible avant la question | 18 / 32 | (20) |
+| forme des options | 13 / 18 | (11) |
+| mise en page | 30 / 36 | (23) |
+| texte | 38 / 50 | (16) |
+| **science** | **13 / 17** | **(4)** |
+| **exercices** | **13 / 20** | **(1)** |
+| visible seulement en mouvement | 2 / 5 | (1) |
+| visible à la révélation | 5 / 10 | (4) |
+
+Ce que cela dit :
+
+- **En une passe, Neon trouve plus que notre relecteur seul** : 73 % des bloquants contre 50 %. L'écart est le plus net sur la science et les exercices, nos deux points faibles.
+- Sur `tnt-1` et `dosage-1`, les seuls cas mesurés avec les trois lecteurs, l'écart disparaît. Les trois lecteurs ensemble retrouvent 27 bloquants sur 36 ; Neon seul en retrouve 26 sur 36.
+- Neon ne fait pas mieux sur les réponses lisibles avant la question (18 sur 32) ni sur ce qui ne se voit qu'en mouvement (2 sur 5). Pourtant, Neon lit la vidéo, et pas seulement des images fixes.
+- Sur `tnt-2`, Neon rend 21 constats hors liste, contre 8 pour notre relecteur. Ce sont surtout des points de forme et de cohérence. Ils restent à arbitrer, et aucun n'est encore vérifié à la main.
+
+Limites :
+
+- Quatre cas, une seule passe.
+- Les listes de défauts connus viennent de relecteurs Claude. Un constat juste que Claude n'avait pas vu compte donc comme « hors liste », pas comme « retrouvé ».
+- Neon tourne seulement sur le poste du propriétaire.
+
+Ce que l'on retient, en attendant la décision du propriétaire : Neon devient un **relecteur indépendant de plus**, à côté des trois lecteurs Claude, et ne les remplace pas. Ses forces recouvrent les leurs (science, exercices), et ce sont deux familles de modèles différentes : ses erreurs ne sont pas celles de nos lecteurs. Le faire tourner depuis le conteneur demande une clé d'API Gemini payante.
+
+Sur les clés (lots 7 et 8 de la file d'Antigravity, PR 39 à 50), Neon a refait 1 597 questions et n'a trouvé **aucune clé fausse**. Sur les ambiguïtés qu'il a signalées, deux étaient de vrais défauts d'énoncé, en méiose et en expression génétique ; ils sont corrigés dans la PR 51. Les autres venaient de l'export du questionnaire, qui perdait la formule, la dérivation et la consigne de 85 étapes sur 400 ; l'export est réparé dans la même PR.

@@ -13,11 +13,17 @@
   "transformations-non-totales": 0,
   "complexes": 0,
   "complexes-2": 0,
+  "complexes-3": 0,
   "acides-bases": 0,
   "dosage": 2,
   "genetique-humaine": 0,
   "limites": 0,
   "evolution-spontanee": 0,
   "cinetique": 0,
-  "lois-de-newton": 0
+  "lois-de-newton": 0,
+  "derivation": 0,
+  "tvi": 0,
+  "equations-differentielles": 0,
+  "ondes-progressives": 0,
+  "ondes-periodiques": 0
 }
