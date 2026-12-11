@@ -168,7 +168,7 @@ export const EXERCICES = [
     titre: "Longueur d’onde, célérité, fréquence",
     niveau: 1,
     capacites: C("1.1.2.3", "1.1.2.2"),
-    erreurs: ["λ = v·N au lieu de v/N", "λ = v/T au lieu de v·T", "kHz, ms ou cm non convertis", "λ inchangée d’un milieu à l’autre", "T et λ confondues"],
+    erreurs: ["λ = v·N au lieu de v/N", "λ = v/T au lieu de v·T", "kHz, ms ou cm non convertis", "λ inchangée d’un milieu à l’autre", "N et T confondues"],
     gen(h) {
       const MILIEUX = [
         { n: "à la surface de l’eau d’une cuve à ondes", v: 0.25, Ns: [10, 25, 50], lu: "cm", fu: 100 },
