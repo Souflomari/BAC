@@ -84,7 +84,7 @@ scene("plan", {
     });
     // le rayon du cercle-module, avec son étiquette
     const RY = CI.length && RAYS[p.circ];
-    if (RY) { const a = cnum(RY.a), b = cnum(RY.b), fr = f(RY.g); set(this.rays[0], { x1: X(a.x), y1: Y(a.y), x2: X(a.x + fr * (b.x - a.x)), y2: Y(a.y) }); at(this.rays[1], (X(a.x) + X(b.x)) / 2, Y(a.y) - 14); setFx(this.rays[1], RY.nom); show(this.rays[0], fr > 0 ? 1 : 0); show(this.rays[1], fr >= 1 ? 1 : 0); }
+    if (RY) { const a = cnum(RY.a), b = cnum(RY.b), fr = f(RY.g); set(this.rays[0], { x1: X(a.x), y1: Y(a.y), x2: X(a.x + fr * (b.x - a.x)), y2: Y(a.y) }); at(this.rays[1], 0.62 * X(a.x) + 0.38 * X(b.x), Y(a.y) - 14); setFx(this.rays[1], RY.nom); show(this.rays[0], fr > 0 ? 1 : 0); show(this.rays[1], fr >= 1 ? 1 : 0); }
     else { show(this.rays[0], 0); show(this.rays[1], 0); }
     // les droites, de bord à bord (le clip coupe au cadre)
     const LN = LINES[p.lines] || [];
