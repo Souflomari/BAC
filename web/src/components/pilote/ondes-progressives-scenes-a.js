@@ -12,7 +12,8 @@
  *        trace    0 → 1 : la trace verticale de chaque ruban ; perle : 0/1 une perle au bout de la corde
  *        regle    0/1 : la règle (masquée à `tau`) ; photo : les instants figés, en bandes sous la corde
  *        front    0/1 : la cote du front de la corde ; pente : 0 → 1 la montée du geste, en accent
- *        film     l'abscisse du point filmé (0 : aucun) ; ys : 0, 'grand' (le film y_S(t) sous la corde) ou 'coin'
+ *        film     l'abscisse du point filmé (0 : aucun) ; ys : 0, 'grand' (le film y_S(t) sous la corde) ou 'coin' ;
+ *                 ysp : 0/1 le film y_S se trace avec le temps t (il n'est pas donné d'avance)
  *        ym       0/1 : y_M(t), en accent ; dec : 0 → 1 la double flèche de τ ; chrono : 0/1 l'instant où chaque ruban démarre
  *        fant     0/1 : la bosse de référence en fantôme ; fl : 0/1 les deux flèches de vitesse
  *        dcote    0/1 la cote entre deux fronts ; vlab : 0/1 « v = … » ; sens : 0/1 la flèche de propagation
@@ -25,13 +26,13 @@
  * Couleurs : des classes seulement. L'accent est réservé à ce que l'étape cherche.
  */
 import {
-  fr, V, LONG, EXAG, RALENTI, yCorde, debut, front, ys, ymaxJusque, FILM, V_AIR, V_EAU, H, SENS, T_MONTEE,
+  fr, V, LONG, EXAG, RALENTI, yCorde, debut, front, ys, ymaxJusque, FILM, V_AIR, V_EAU, H, SENS, T_MONTEE, V_RUBAN,
 } from "./ondes-progressives-outils";
 const SENS_X0 = SENS.arriere, SENS_X1 = SENS.front, SENS_T = SENS.t;
 
 export const DEF = {
   jeu: "corde", tit: "", sub: "", t: 0, t0: 0, geste: "bosse", rub: [], trace: 0, perle: 0, regle: 1, photo: [], front: 0, pente: 0,
-  film: 0, ys: 0, ym: 0, dec: 0, chrono: 0, fant: 0, ft: 0, rel: 0, fl: 0, dcote: 0, vlab: 0, sens: 0, pt: 0, lect: "",
+  film: 0, ys: 0, ysp: 0, ym: 0, dec: 0, chrono: 0, fant: 0, ft: 0, rel: 0, fl: 0, dcote: 0, vlab: 0, sens: 0, pt: 0, lect: "",
   pousse: 0, marq: 1, dir: 0, air: 0, marteau: 0, eclair: 0, onde: 0, ts: 0, aller: 0, retour: 0,
 };
 
@@ -272,7 +273,7 @@ scene("corde", {
       const x = X(d.x), y = yAt(d.x), ym = ymaxJusque(d.x, p.t, p.geste, p.t0) * KY;
       r.sq.setAttribute("x", (x - 10).toFixed(1)); r.sq.setAttribute("y", (y - 10).toFixed(1));
       setL(r.tr, x, YT, x, YT - ym); show(r.tr, p.trace ? 1 : 0);
-      setT(r.l, x, y - 24); setFx(r.l, d.l || "");
+      setT(r.l, x, (p.trace ? Math.min(y, YT - ym) : y) - 24); setFx(r.l, d.l || "");   // avec la trace, l’étiquette reste au-dessus de son sommet : la trace ne la traverse jamais
       const st = p.t >= debut(d.x, p.t0) - 1e-9;
       show(r.ch, p.chrono && st ? 1 : 0); setT(r.ch, x, YT + 32); setFx(r.ch, `${d.l} : ${fr(debut(d.x, p.t0), 2)} s`);
       if (d.c && !p.regle) { setL(r.cote, XS, YT + 40, x, YT + 40); setT(r.ct, (XS + x) / 2, YT + 76); setFx(r.ct, d.c); show(r.cote, 1); show(r.ct, 1); } else { show(r.cote, 0); show(r.ct, 0); }
@@ -303,7 +304,7 @@ scene("corde", {
     /* les deux flèches de vitesse */
     if (p.fl) {
       const d = p.rub[0], x = X(d ? d.x : 1.2), y = yAt(d ? d.x : 1.2);
-      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x - 56, y - 50); this.flVt.setAttribute("text-anchor", "end"); setFx(this.flVt, `ruban : ${fr(H / T_MONTEE, 2)} m·s^{−1}`);
+      setL(this.flV, x, y - 22, x, y - 76); setT(this.flVt, x - 56, y - 50); this.flVt.setAttribute("text-anchor", "end"); setFx(this.flVt, `ruban : ${fr(V_RUBAN, 2)} m·s^{−1}`);
       const xh = X(front(p.t, p.t0)) + 26;
       setL(this.flH, xh, YT - 36, xh + 120, YT - 36); setT(this.flHt, xh, YT - 54); setFx(this.flHt, `bosse : ${fr(V, 1)} m·s^{−1}`);
     }
@@ -315,10 +316,10 @@ scene("corde", {
     show(this.F, grand ? 1 : 0); show(this.K, coin ? 1 : 0);
     const ysf = (t) => ys(p.geste, t - p.t0);
     if (grand) {
-      const a = []; for (let k = 0; k <= 280; k++) { const t = k * 0.005; a.push([TF(t), YF - ysf(t) * KF]); }
-      this.fYs.setAttribute("d", pathD(a));
+      const a = []; for (let k = 0; k <= 280; k++) { const t = k * 0.005; if (p.ysp && t > p.t + 1e-9) break; a.push([TF(t), YF - ysf(t) * KF]); }
+      this.fYs.setAttribute("d", a.length > 1 ? pathD(a) : "");
       const top = p.t0 + 0.1; setT(this.fYsL, TF(top) + 46, YF - H * KF + 2);
-      show(this.fYsL, 1);
+      show(this.fYsL, p.ysp && p.t < top - 1e-9 ? 0 : 1);   // une étiquette n’apparaît pas avant ce qu’elle nomme
       const xm = p.film || 0;
       if (p.ym && xm) {
         const b = []; for (let k = 0; k <= 280; k++) { const t = k * 0.005; if (t > p.t + 1e-9) break; b.push([TF(t), YF - yCorde(xm, t, p.geste, p.t0) * KF]); }
