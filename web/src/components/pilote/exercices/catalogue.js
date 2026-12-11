@@ -30,6 +30,7 @@ import { EXERCICES as derivation } from "./derivation.js";
 import { EXERCICES as tvi } from "./tvi.js";
 import { EXERCICES as equationsDifferentielles } from "./equations-differentielles.js";
 import { EXERCICES as ondesProgressives } from "./ondes-progressives.js";
+import { EXERCICES as ondesPeriodiques } from "./ondes-periodiques.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -57,6 +58,7 @@ export const CATALOGUE = {
   tvi,
   "equations-differentielles": equationsDifferentielles,
   "ondes-progressives": ondesProgressives,
+  "ondes-periodiques": ondesPeriodiques,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */

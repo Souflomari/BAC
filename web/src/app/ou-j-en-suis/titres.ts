@@ -25,6 +25,7 @@ export const TITRES_LECONS: Record<string, string> = {
   tvi: "Le théorème des valeurs intermédiaires",
   "equations-differentielles": "Équations différentielles",
   "ondes-progressives": "Les ondes mécaniques progressives",
+  "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
