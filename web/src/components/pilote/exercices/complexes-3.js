@@ -323,14 +323,17 @@ export const EXERCICES = [
         const argOk = A(kz), argF1 = A(prod ? ka - kb : ka + kb), argF2 = A(12 - kz);                                            // π − θ : l'argument de −z̄ (le quadrant voisin)
         if (new Set([argOk, argF1, argF2]).size < 3) throw new Error("arguments confondus");
         const sgn = prod ? "+" : "-", op = prod ? "z_1 z_2" : "\\dfrac{z_1}{z_2}", nom = fn === "tan" ? "\\tan" : fn === "cos" ? "\\cos" : "\\sin";
-        // la ligne de calcul : cos θ = Re z / |z|, sin θ = Im z / |z|, tan θ = Im z / Re z puis le dénominateur rationalisé
+        // la ligne de calcul : cos θ = Re z / |z|, sin θ = Im z / |z| ; tan θ = Im z / Re z, mis sur un dénominateur commun entier puis rationalisé
         const conj3 = (r) => r.map((q, i) => (i === 2 ? Q(-q[0], q[1]) : q));
+        const pgcd2 = (x, y) => (y ? pgcd2(y, x % y) : Math.abs(x));
+        const dcom = [...z.re, ...z.im].reduce((m, q) => (m * q[1]) / pgcd2(m, q[1]), 1);
+        const ent = (r) => rmul(r, R(dcom));
         let ligne;
         if (fn === "tan") {
-          const num = rmul(z.im, conj3(z.re)), den = rmul(z.re, conj3(z.re));
-          ligne = `\\tan\\theta = \\dfrac{\\operatorname{Im} z}{\\operatorname{Re} z} = \\dfrac{${exv(z.im)}}{${exv(z.re)}} = \\dfrac{${exv(num)}}{${exv(den)}} = ${bonne}`;
+          const N = ent(z.im), Dn = ent(z.re), num = rmul(N, conj3(Dn)), den = rmul(Dn, conj3(Dn));
+          ligne = `\\tan\\theta = \\dfrac{\\operatorname{Im} z}{\\operatorname{Re} z} = \\dfrac{${exv(N)}}{${exv(Dn)}} = \\dfrac{${exv(num)}}{${exv(den)}}`;
         } else {
-          ligne = `${nom}\\theta = \\dfrac{\\operatorname{${fn === "cos" ? "Re" : "Im"}} z}{|z|} = \\dfrac{${exv(fn === "cos" ? z.re : z.im)}}{${modStr(r2z, "tex")}} = ${bonne}`;
+          ligne = `${nom}\\theta = \\dfrac{\\operatorname{${fn === "cos" ? "Re" : "Im"}} z}{|z|} = \\dfrac{${exv(fn === "cos" ? z.re : z.im)}}{${modStr(r2z, "tex")}}`;
         }
         return {
           enonce: `<p>On pose $z_1 = ${T(za)}$ et $z_2 = ${T(zb)}$, et $z = ${op}$. On trouve $z = ${zex(z)}$. On veut la valeur exacte de $${nom}\\theta$, où $\\theta$ est un argument de $z$.</p>`,
@@ -347,8 +350,8 @@ export const EXERCICES = [
             { tex: `|z| = ${prod ? "|z_1||z_2|" : "\\dfrac{|z_1|}{|z_2|}"} = ${modStr(r2z, "tex")}`, r: prod ? "Dans un produit, les modules se multiplient." : "Dans un quotient, les modules se divisent." },
             { tex: `\\arg z \\equiv \\arg z_1 ${sgn} \\arg z_2 \\equiv ${angStr(kz, "tex")}\\ [2\\pi]`, r: prod ? "Dans un produit, les arguments s'ajoutent." : "Dans un quotient, on retranche l'argument du dénominateur." },
             { tex: `z = ${modStr(r2z, "tex")}\\left(\\cos\\theta + i\\sin\\theta\\right) = ${zex(z)}`, r: "Deux écritures d'un même nombre : on identifie les parties réelles, puis les parties imaginaires." },
-            { tex: ligne, r: fn === "tan" ? "On forme le quotient de la partie imaginaire par la partie réelle, puis on multiplie en haut et en bas par le conjugué du dénominateur : il devient rationnel." : "On divise par le module, puis on rend le dénominateur rationnel." },
-            { tex: `${nom}\\theta = ${bonne}`, r: fn === "tan" ? "La tangente est le quotient de la partie imaginaire par la partie réelle : le module se simplifie." : fn === "cos" ? "La partie réelle est $|z|\\cos\\theta$ : on divise par le module." : "La partie imaginaire est $|z|\\sin\\theta$ : on divise par le module." },
+            { tex: ligne, r: fn === "tan" ? "Le quotient de la partie imaginaire par la partie réelle ; on multiplie en haut et en bas par le conjugué du dénominateur : il devient rationnel." : "On divise la partie par le module." },
+            { tex: `${nom}\\theta = ${bonne}`, r: fn === "tan" ? "On simplifie le quotient : le module se simplifie dans la tangente." : fn === "cos" ? "La partie réelle est $|z|\\cos\\theta$ : on divise par le module, et on rend le dénominateur rationnel." : "La partie imaginaire est $|z|\\sin\\theta$ : on divise par le module, et on rend le dénominateur rationnel." },
           ],
         };
       }, valide);
