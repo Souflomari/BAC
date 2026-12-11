@@ -59,6 +59,7 @@ export function scenesA(ctx, O) {
       // la barre du bilan : trois segments ; le contour par-dessus ; deux lignes d'étiquette sous chaque segment
       this.bar = E("g", {}, g);
       this.seg = [0, 1, 2].map((k) => E("rect", { y: BY, height: BH, class: CLR[k] }, this.bar));
+      this.sep = [0, 1].map(() => E("line", { y1: BY, y2: BY + BH, class: "k-ink", "stroke-width": 1.5 }, this.bar));
       E("rect", { x: BX, y: BY, width: BW, height: BH, class: "k-ink nofill", "stroke-width": 2 }, this.bar);
       this.cl = [0, 1, 2].map(() => ({ a: fx(this.bar, 0, BY + BH + 36, "", "t-lab2 s-ink", "middle", 28), b: fx(this.bar, 0, BY + BH + 70, "", "t-lab2 s-ink", "middle", 28) }));
       // les gamètes en route, par-dessus tout : celui de la colonne, celui de la ligne
@@ -108,6 +109,8 @@ export function scenesA(ctx, O) {
         r.setAttribute("x", f1(x)); r.setAttribute("width", f1(w[k])); x += w[k];
         r.setAttribute("class", deux && k === 1 ? CLR[0] : CLR[k]);
       });
+      // les traits qui séparent les classes (celui qui sépare B//B de B//b disparaît quand les deux ne font plus qu'[B])
+      this.sep.forEach((l, k) => { const xk = BX + w.slice(0, k + 1).reduce((a, b) => a + b, 0); l.setAttribute("x1", f1(xk)); l.setAttribute("x2", f1(xk)); show(l, (k === 0 && deux ? 0 : 1) * (w[k] > 1 && w[k + 1] > 1 ? 1 : 0)); });
       show(this.bar, ph);
       const lab = deux
         ? [{ k0: 0, k1: 1, a: "[B]", v: part[0] + part[1], ok: ok[0] && ok[1], hl: "B//B" }, null, { k0: 2, k1: 2, a: "[b]", v: part[2], ok: ok[2], hl: "b//b" }]

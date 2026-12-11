@@ -135,14 +135,14 @@ const STEPS = [
     [`${fl(0.25)} : un quart, comme dans l’échiquier`, false, `Tu as repris l’échiquier B//b × B//b, où chaque gamète vaut ½. Ici, la colonne b vaut ${Q}.`, "Que vaut l’en-tête de la colonne b, ici ?"]]) } },
 { cle: "deux-pq", beat: 4, scene: "rencontre", sujet: "les hétérozygotes, 2pq",
   set: RC({ ["c" + IBB]: 1, wl: 1 }),
-  text: [`La case b//b est remplie, avec son poids. Restent les cases où B rencontre b.`, { t: "Quelle fraction des descendants est B//b ?", fort: true }],
+  text: [`La case b//b est remplie, avec son poids.`, { t: "Quelle fraction des descendants est B//b ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ["c" + Ia]: 1, ["c" + Ib]: 1 }, d: 1800 }], apres: { tex: [[`f(\\mathrm{B//b})=2pq=2\\times${td(ESC.p)}\\times${td(ESC.q)}=${td(2 * ESC.p * ESC.q)}`, `f(B//b) = 2pq = 2 × ${P} × ${Q} = ${DPQ}`]] }, ...VF([
     [`${DPQ} : deux cases, ${P} × ${Q} chacune`, true, `Oui : B du père et b de la mère, ou b du père et B de la mère. Deux cases de ${PQ}.`],
     [`${PQ} : une seule case, ${P} × ${Q}`, false, "Tu as compté une seule case. Les B//b se trouvent dans deux cases, selon le parent qui donne b.", "Dans l’échiquier, combien de cases contiennent un B et un b ?"],
     [`${fl(0.5)} : la moitié, comme dans B//b × B//b`, false, `Tu as repris l’échiquier d’un seul couple B//b. Ici les en-têtes valent ${P} et ${Q}, pas ½.`, "Les en-têtes valent-ils ½ dans l’échiquier de la population ?"]]) } },
 { cle: "somme", beat: 4, scene: "rencontre", sujet: "la somme des quatre cases",
   set: RC({ ["c" + Ia]: 1, ["c" + Ib]: 1, ["c" + IBB]: 1, man: 1, wl: 1 }), ctl: "case", need: () => S.cases.size >= 1, needLabel: "Touche la case vide",
-  text: [`Cette répartition, p², 2pq, q², est celle de la [[loi-hardy-weinberg|loi de Hardy-Weinberg]].`, "Trois cases sont remplies.", { t: "Touche la case qui manque.", fort: true }] },
+  text: ["Trois cases sont remplies. Les quatre ensemble couvrent toute la population : c’est l’idée de la [[loi-hardy-weinberg|loi de Hardy-Weinberg]].", { t: "Touche la case qui manque.", fort: true }] },
 
 /* ===== 5. la génération suivante ===== */
 { cle: "yule", beat: 5, scene: "rencontre", tag: "1902 · Yule", sujet: "la fréquence d’un allèle d’une génération à l’autre",
@@ -263,7 +263,7 @@ const STEPS = [
     [ent(2), false, "Tu as cru que chaque malade a deux parents porteurs. Cela dit d’où il vient, pas combien de porteurs la population compte.", "Les parents d’un malade sont-ils les seuls porteurs de la population ?"],
     [ent(Math.round((ENIG.p * ENIG.q) / ENIG.f)), false, "Tu as divisé une seule case pq par q². Les porteurs occupent deux cases : 2pq ÷ q².", "Combien de cases de l’échiquier sont A//a ?"]]) } },
 { cle: "cachette", beat: 8, scene: "effectifs", sujet: "où se cachent les allèles récessifs rares",
-  set: EF("nais", ["n", "exa"], { vis: 1, rows: 2, ti: `${ent(ENIG.N)} naissances`, su: "la population d’étude", src: SRC }), d: 1,
+  set: EF("nais", ["n", "exa"], { vis: 1, rows: 2, ti: `${ent(ENIG.N)} naissances`, su: "", src: SRC }), d: 1,
   text: [`Sur ${ent(ENIG.N)} naissances : ${ent(ENIG.malades)} malade, ${ent(ENIG.porteurs)} porteurs.`, { t: "Où sont surtout les allèles a, et quelle part en ont-ils ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { vis: 2, rows: 3 }, d: 900 }], apres: { html: "Un allèle récessif rare se cache chez les porteurs. La sélection peut-elle agir sur eux ? C’est la leçon suivante." }, ...VF([
     [`${F_PORT} : chez les porteurs`, true, `Oui : ${ent(ENIG.exaMalade)} exemplaires de a chez le malade, ${ent(ENIG.exaPorteurs)} chez les porteurs : ${ent(ENIG.exaPorteurs)} sur ${ent(ENIG.exa)}, soit ${F_PORT}.`],
@@ -325,9 +325,9 @@ const STEPS = [
 
 /* ---------- les parties ---------- */
 const BEATS = [
-  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Une population", court: "Population" },
-  { name: "Compter les allèles", court: "Allèles" }, { name: "L’échiquier de la population", court: "Échiquier" }, { name: "La génération suivante", court: "Générations" },
-  { name: "Les conditions", court: "Conditions" }, { name: "Tester l’équilibre", court: "Test" }, { name: "Des malades aux porteurs", court: "Porteurs" },
+  { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Une population", court: "Groupe" },
+  { name: "Compter les allèles", court: "Allèles" }, { name: "L’échiquier de la population", court: "Échiquier" }, { name: "La génération suivante", court: "Suivante" },
+  { name: "Les conditions", court: "Critères" }, { name: "Tester l’équilibre", court: "Test" }, { name: "Des malades aux porteurs", court: "Porteurs" },
   { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
 
@@ -384,22 +384,25 @@ const CTL = {
     init() {
       const sc = scenes.rencontre, c = ECH.pop.cells[IHOMO], tot = ECH.gen1.barre;
       sc.manual = new Set(S.cases);
-      const sync = (fini) => {
+      // le texte suit l'animation : rien n'est écrit avant que la case ne soit née, ni la somme avant que la barre ne soit pleine
+      const sync = (etat) => {
         root.querySelectorAll("[data-case]").forEach((b) => { const fait = S.cases.has(+b.dataset.case); b.disabled = fait; b.classList.toggle("fait", fait); });
-        $("#casefb").innerHTML = ty(!S.cases.size ? "Touche la case vide, ou le bouton."
-          : `Case remplie : ${c.geno}, ${c.wl}.${fini ? ` Les quatre cases : <i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = ${fl(tot[0])} + ${fl(tot[1])} + ${fl(tot[2])} = ${fl(tot[0] + tot[1] + tot[2])}, soit (<i>p</i> + <i>q</i>)<sup>2</sup> = 1.` : ""}`);
+        const somme = `Les quatre cases : <i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = ${fl(tot[0])} + ${fl(tot[1])} + ${fl(tot[2])} = ${fl(tot[0] + tot[1] + tot[2])}, soit (<i>p</i> + <i>q</i>)<sup>2</sup> = 1.`;
+        const el = $("#casefb");
+        if (!el) return;
+        el.innerHTML = ty(etat === 0 ? "Touche la case vide, ou le bouton." : etat === 1 ? "Les deux gamètes se rencontrent." : etat === 2 ? `Case remplie : ${c.geno}, ${c.wl}.` : `Case remplie : ${c.geno}, ${c.wl}. ${somme}`);
       };
       const remplir = () => {
         if (S.cases.has(IHOMO)) return;
-        S.cases.add(IHOMO); sync(false); ctx.stop();
-        const mon = ++jeton;
-        ctx.tween(sc, { ["c" + IHOMO]: 1 }, 1700).then(() => { sc.manual.add(IHOMO); sc.render(); return mon === jeton && ctx.tween(sc, { phe: 1 }, 900); }).then(() => { if (mon === jeton) { sync(true); ctx.majNav(); } });
+        S.cases.add(IHOMO); sync(1); ctx.stop();
+        const mon = ++jeton, ici = () => mon === jeton && ctx.etape() && ctx.etape().cle === "somme";
+        ctx.tween(sc, { ["c" + IHOMO]: 1 }, 1700).then(() => { sc.manual.add(IHOMO); if (!ici()) { sc.render(); return null; } sc.render(); sync(2); return ctx.tween(sc, { phe: 1 }, 900); }).then(() => { if (ici()) { sync(3); ctx.majNav(); } });
         ctx.majNav();
       };
       root.querySelectorAll("[data-case]").forEach((b) => b.addEventListener("click", remplir));
       sc.onCell = (i) => { if (i === IHOMO && ctx.etape() && ctx.etape().cle === "somme") remplir(); };
-      if (S.cases.size) { sc.p.phe = 1; sc.render(); }
-      sync(S.cases.size > 0);
+      if (S.cases.size) { sc.p.phe = 1; sc.manual.add(IHOMO); sc.render(); }
+      sync(S.cases.size ? 3 : 0);
     } },
 };
 

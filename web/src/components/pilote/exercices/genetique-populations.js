@@ -114,10 +114,10 @@ const ex2 = {
     const enonce = `<p>Dans une population d’étude d’escargots, on a génotypé ${sc(N)} individus pour un gène à deux allèles, B et b : ${sc(obs[0])} sont B//B, ${sc(obs[1])} sont B//b et ${sc(obs[2])} sont b//b. On veut savoir si cette population est à l’équilibre de Hardy-Weinberg.</p>`;
     const concl = eq
       ? [opt("Équilibre : les effectifs observés sont égaux aux effectifs théoriques", true),
-        opt(`Équilibre : ${I("p")} + ${I("q")} = ${fl(p)} + ${fl(q)} = 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
+        opt(`Équilibre : la somme ${I("p")} + ${I("q")} vaut bien 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
         opt(`Pas d’équilibre : ${I("p")} et ${I("q")} ne sont pas égaux`, false, `Tu as cru que l’équilibre demande p = q. Une population à l’équilibre peut avoir p = ${fl(p)} : le test compare observés et théoriques.`, "équilibre pris pour p = q")]
       : [opt(`Pas d’équilibre : ${sens < 0 ? "moins" : "plus"} d’hétérozygotes que prévu`, true),
-        opt(`Équilibre : ${I("p")} + ${I("q")} = ${fl(p)} + ${fl(q)} = 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
+        opt(`Équilibre : la somme ${I("p")} + ${I("q")} vaut bien 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
         opt(`Pas d’équilibre : ${I("p")} et ${I("q")} ne sont pas égaux`, false, `La conclusion est juste, la raison ne l’est pas : une population à l’équilibre peut avoir p = ${fl(p)}. Le test compare observés et théoriques.`, "équilibre pris pour p = q")];
     const tolE = { abs: 0.5 };
     const pg = [];
