@@ -373,8 +373,6 @@ critique.
    de mécanique n'existe sans elle et que les chapitres suivants la reprendront. À confirmer ou refuser avant
    l'écriture ; même chose pour les longueurs (40 étapes pour Newton, 38 pour les complexes 2, au-dessus des 35
    du format allégé).~~
-8. **Plans des PR 55 et 56** (défauts proposés dans chaque plan) : stroboscopie ; état de vibration réservé à la
-   SVT, sans masquage par filière dans le moteur ; correction de la bible O2 l. 318 (ondes périodiques) ; partie
-   SM coupée dans une leçon `complexes-4`, scène `onde`, sujet SM 2023 montré à tous, angle moitié et ensembles
-   par argument en « pour aller plus loin » (complexes 3).
-9. **Fusion de la nuit du 11 décembre** : la PR 54 d'un coup, ou les PR une à une.
+8. **Tranchées le 11 décembre** (délégation du propriétaire, [ADR 0052](decisions/0052-decisions-du-11-decembre.md)) :
+   la fusion d'un bloc des leçons de la nuit, les décisions des plans 55 et 56, la partie 6 des équations
+   différentielles, et le rôle de Neon (il relit, Claude écrit).
