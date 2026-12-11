@@ -71,7 +71,7 @@ return monterLecon(root, (ctx) => {
   const b20 = S20.bareme.map((b) => fr(b, b === 0.5 ? 1 : 2));
   const s22L = fr(S22.L * 100, 1), s22T = ent(S22.T), s22N = ent(S22.N), s22tau = ent(S22.tau), s22v = fr(S22.v, 1), s22lam = ent(S22.lam * 100), s22lam2 = fr(S22.lam, 3);
   const s22F1 = ent(S22.fauxN1), s22F2 = ent(S22.fauxN2), s22Fv = fr(S22.fauxV, 2), s22Fi = fr(S22.fauxVInv, 1), s22Fl = fr(S22.fauxLamL, 1), s22Fm = fr(S22.fauxLamMs, 1);
-  const s22L2 = fr(S22.L, 3), s22t2 = fr(S22.tau * 1e-3, 3);
+  const s22L2 = fr(S22.L, 3), s22t2 = fr(S22.tau * 1e-3, 3), s22Lmm = ent(S22.L * 1000);
   const cq1c = fr(COPIE_Q1.cote, 1), cq1n = ent(COPIE_Q1.ncretes), cq1F = fr(COPIE_Q1.lamFaux, 2), cq1J = fr(COPIE_Q1.lamJuste, 2), cq1i = ent(COPIE_Q1.n);
 
   /* ---------- les copies du bilan (scène `quiz`) et la fin (scène `end`) ---------- */
@@ -134,7 +134,7 @@ return monterLecon(root, (ctx) => {
 
   const TOUTES = [
     /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "corde", set: corde({ geste: "bosse", tit: "Une autre corde", sub: `v = ${svV} ${sv(um)}`, v: SAV.v, rub: [{ x: SAV.d, l: "M" }] }), sujet: "τ = d/v : le retard d’un point",
+    { cle: "sav-test", beat: 0, scene: "corde", set: corde({ geste: "bosse", dy: 24, tit: "Une autre corde", sub: `v = ${svV} ${sv(um)}`, v: SAV.v, rub: [{ x: SAV.d, l: "M" }] }), sujet: "τ = d/v : le retard d’un point",
       text: ["La main donne une secousse à *t* = 0.", `Un ruban M est noué à ${svD} m de la main.`],
       verifie: {
         label: "Le ruban démarre à…",
@@ -197,7 +197,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`N=\dfrac{1}{T}=\dfrac{1}{${TN(FREQ.Tms / 1000, 3)}\ \mathrm{s}}=${TN(FREQ.N, 1)}\ \mathrm{Hz}`, `N = 1/T = 1/${frT} = ${frN} Hz`]], html: "<p>Au bac, la fréquence s’écrit <i>N</i> (2020 N, 2022 R).</p>" },
       } },
-    { cle: "heritage-pari", beat: 2, scene: "corde", set: corde({ T: T1, t: 0, tit: "Le rythme d’un point", sub: `M à ${heX} m · T = ${T1S} s`, rub: [{ x: HERITAGE.x, l: "M" }], film: HERITAGE.x, fv: 1 }), sujet: "chaque point bat au rythme de la source",
+    { cle: "heritage-pari", beat: 2, scene: "corde", set: corde({ T: T1, t: 0, dy: 24, tit: "Le rythme d’un point", sub: `M à ${heX} m · T = ${T1S} s`, rub: [{ x: HERITAGE.x, l: "M" }], film: HERITAGE.x, fv: 1 }), sujet: "chaque point bat au rythme de la source",
       text: ["La main bat sans arrêt.", "L’onde finit par atteindre M."],
       pari: {
         label: "Une fois atteint, M battra avec une période…",
@@ -265,7 +265,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`\tau=\dfrac{d}{v}=\dfrac{d}{\lambda}\,T`, "τ = d/v = (d/λ)·T"]], html: `<p>${reX}/${reLam} = ${reEnT} : <i>τ</i> = ${reEnT} <i>T</i> = ${reTau} s.</p>` },
       } },
-    { cle: "phase-pari", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: PHASE.t1, tit: "Deux rubans", sub: `λ = ${pLam} m · A à ${pA} m · B à ${pB} m`, rub: [{ x: PHASE.a, l: "A" }, { x: PHASE.b, l: "B" }], cache: 1 }), sujet: "deux points à λ/2 vibrent en opposition de phase",
+    { cle: "phase-pari", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: PHASE.t1, dy: 44, tit: "Deux rubans", sub: `λ = ${pLam} m · A à ${pA} m · B à ${pB} m`, rub: [{ x: PHASE.a, l: "A" }, { x: PHASE.b, l: "B" }], cache: 1 }), sujet: "deux points à λ/2 vibrent en opposition de phase",
       text: ["A et B sont à une demi-longueur d’onde l’un de l’autre.", "L’onde les a atteints tous les deux."],
       pari: {
         label: "Quand A est en haut, B est…",
@@ -277,11 +277,11 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>À <i>λ</i>/2 l’un de l’autre, deux points bougent toujours en sens contraires : c’est l’[[opposition|opposition de phase]]. À <i>λ</i>, ils bougent toujours ensemble : ils sont [[enphase|en phase]].</p>" },
       } },
-    { cle: "phase-q", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: 1.0, tit: "L’état de vibration", sub: `λ = ${pLam} m · d = ${pdS} m`, rub: [{ x: 0.5, l: "A" }, { x: 0.5 + PHASEQ.d, l: "B" }] }), sujet: "en phase si d = kλ, en opposition si d = (2k + 1)λ/2",
+    { cle: "phase-q", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: PHASEQ.t, dy: 44, tit: "L’état de vibration", sub: `λ = ${pLam} m · d = ${pdS} m`, rub: [{ x: PHASEQ.xA, l: "A" }, { x: PHASEQ.xA + PHASEQ.d, l: "B" }] }), sujet: "en phase si d = kλ, en opposition si d = (2k + 1)λ/2",
       text: [`Deux points de la corde sont à ${pdS} m l’un de l’autre.`],
       verifie: {
         label: "Les deux points vibrent…",
-        reveal: [{ p: { t: 1.5 }, d: 2500 }],
+        reveal: [{ p: { t: PHASEQ.t2 }, d: (PHASEQ.t2 - PHASEQ.t) * RALENTI * 1000 }],
         ...VF([
           ["en opposition de phase", true, `Oui : ${pdS} m font ${pdL} longueur d’onde, soit un nombre entier de *λ* plus une moitié.`],
           ["en phase", false, "Tu as pris un entier plus une demie pour une concordance. En phase, *d* est un nombre entier de *λ*.", `*d*/*λ* = ${pdL} : un nombre entier de *λ*, plus une moitié.`],
@@ -420,9 +420,9 @@ return monterLecon(root, (ctx) => {
     { cle: "bac", beat: 11, scene: "corde", set: CU({ cm: "bac", P: 100, tit: "Sujet 2020 N, Ex. II", sub: `v = ${s20v} ${sv(um)}` }), sujet: "la cote couvre deux intervalles : on la divise avant de parler de λ",
       text: ["Voici l’énoncé et les questions, cités tels quels."],
       html: () => copie(
-        `II - La pointe S d’un vibreur crée une onde progressive sinusoïdale de fréquence N à la surface libre de l’eau d’une cuve à ondes. L’onde, ainsi créée, se propage sans amortissement ni réflexion avec une célérité ${mat("v = 0{,}25\\ \\text{m.s}^{-1}", `v = ${s20v} m.s⁻¹`)}.`,
+        `II - La pointe S d’un vibreur crée une onde progressive sinusoïdale de fréquence N à la surface libre de l’eau d’une cuve à ondes. L’onde, ainsi créée, se propage sans amortissement ni réflexion avec une célérité ${mat(`v = ${TN(S20.v, 2)}\\ \\text{m.s}^{-1}`, `v = ${s20v} m.s⁻¹`)}.`,
         `La figure ci-contre reproduit l’aspect de la surface de l’eau à un instant ${mat("t_1", "t₁")}. Les lignes circulaires représentent les crêtes.`,
-        `1. (${b20[1]}) En exploitant la figure ci-contre, déterminer la longueur d’onde ${mat("\\lambda", "λ")}.<br>2. (${b20[2]}) Trouver la fréquence N de l’onde.<br>3. (${b20[3]}) On considère un point M de la surface de l’eau situé à une distance ${mat("d = 5\\ \\text{cm}", `d = ${s20d} cm`)} de la source S. Calculer le retard temporel ${mat("\\tau", "τ")} du mouvement de M par rapport à celui de la source S.`,
+        `1. (${b20[1]}) En exploitant la figure ci-contre, déterminer la longueur d’onde ${mat("\\lambda", "λ")}.<br>2. (${b20[2]}) Trouver la fréquence N de l’onde.<br>3. (${b20[3]}) On considère un point M de la surface de l’eau situé à une distance ${mat(`d = ${TN(S20.d * 100, 0)}\\ \\text{cm}`, `d = ${s20d} cm`)} de la source S. Calculer le retard temporel ${mat("\\tau", "τ")} du mouvement de M par rapport à celui de la source S.`,
       ),
       pari: {
         label: "Pour la question 1, le premier geste est…",
@@ -447,20 +447,20 @@ return monterLecon(root, (ctx) => {
     { cle: "bac2-n", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22L} cm` }), sujet: "T se lit d’un maximum au maximum suivant",
       text: ["Sujet de la session de rattrapage 2022. Voici l’énoncé et la question 1."],
       html: () => copie(
-        `On crée, à un instant choisi comme origine des dates ${mat("t = 0", "t = 0")}, en un point S de la surface de l’eau une onde mécanique progressive sinusoïdale de fréquence N. La courbe de la figure ci-contre représente les variations en fonction du temps de l’élongation ${mat("y_M", "y_M")} d’un point M du milieu de propagation situé à la distance ${mat("L = 2{,}5\\ \\text{cm}", `L = ${s22L} cm`)} du point S.`,
+        `On crée, à un instant choisi comme origine des dates ${mat("t = 0", "t = 0")}, en un point S de la surface de l’eau une onde mécanique progressive sinusoïdale de fréquence N. La courbe de la figure ci-contre représente les variations en fonction du temps de l’élongation ${mat("y_M", "y_M")} d’un point M du milieu de propagation situé à la distance ${mat(`L = ${TN(S22.L * 100, 1)}\\ \\text{cm}`, `L = ${s22L} cm`)} du point S.`,
         `1. (${fr(S22.bareme[0], 1)}) La fréquence de l’onde est :`,
       ),
       verifie: {
         label: ix("*N* = ?"),
         reveal: [{ p: { rep: 1 }, d: 700 }],
         ...VF([
-          [`${s22N} Hz`, true, `Oui : *T* = 35 − 15 = ${s22T} ms, d’un maximum au suivant.`],
+          [`${s22N} Hz`, true, `Oui : *T* = ${S22.max2} − ${S22.max1} = ${s22T} ms, d’un maximum au suivant.`],
           [`${s22F1} Hz`, false, "Tu as pris la durée d’un maximum au minimum, une demi-période, pour *T*. *T* va d’un maximum au maximum suivant.", "Cherche deux points de la courbe dans le même état."],
           [`${s22F2} Hz`, false, "Tu as pris deux périodes pour une. Une période va d’un maximum au maximum suivant.", "Compte les maximums consécutifs avant de lire la durée."],
         ]),
-        apres: { html: `<p>La période se lit d’un maximum au suivant : 15 ms, puis 35 ms. <i>T</i> = ${s22T} ms, donc <i>N</i> = 1/(${s22T} × 10⁻³) = ${s22N} Hz.</p>` },
+        apres: { html: `<p>La période se lit d’un maximum au suivant : ${S22.max1} ms, puis ${S22.max2} ms. <i>T</i> = ${s22T} ms, donc <i>N</i> = 1/(${s22T} × 10⁻³) = ${s22N} Hz.</p>` },
       } },
-    { cle: "bac2-v", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22L} cm`, rep: 1 }), sujet: "v = L/τ, avec L en mètres",
+    { cle: "bac2-v", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22Lmm} mm`, rep: 1 }), sujet: "v = L/τ, avec L en mètres",
       text: ["Les questions 2 et 3, citées."],
       html: () => copie(
         `2. (${fr(S22.bareme[1], 1)}) Le point M reprend le même mouvement de S avec un retard temporel ${mat("\\tau", "τ")} de valeur :`,
@@ -474,7 +474,7 @@ return monterLecon(root, (ctx) => {
         label: ix("*v* = ?"),
         ...VF([
           [`${s22v} ${um}`, true, `Oui : *v* = ${s22L2} / ${s22t2} = ${s22v} ${um}.`],
-          [`${s22Fv} ${um}`, false, `Tu as écrit ${s22L} cm comme 0,0025 m. ${s22L} cm font ${s22L2} m : convertis avec soin.`, "Combien de mètres font 2,5 cm ?"],
+          [`${s22Fv} ${um}`, false, `Tu as écrit ${s22Lmm} mm comme ${fr(S22.fauxM, 4)} m. ${s22Lmm} mm font ${s22L2} m : convertis avec soin.`, `Combien de mètres font ${s22Lmm} mm ?`],
           [`${s22Fi} ${um}`, false, "Tu as divisé *τ* par *L*. Une célérité est une distance divisée par une durée.", "Une célérité s’exprime en m·s⁻¹ : quelle grandeur est au numérateur ?"],
         ]),
         apres: { html: `<p><i>v</i> = ${s22L2} / ${s22t2} = ${s22v} ${um} (Q3, A).</p>` },
@@ -487,7 +487,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${s22lam} cm`, true, `Oui : *λ* = *v*·*T* = ${s22v} × ${fr(S22.T * 1e-3, 3)} = ${s22lam2} m.`],
           [`${s22Fl} cm`, false, "Tu as pris la distance SM pour *λ*. *λ* est la distance parcourue pendant une période : *v*·*T*.", "Quelle distance l’onde parcourt-elle pendant une période ?"],
-          [`${s22Fm} m`, false, `Tu as écrit ${s22T} ms comme 0,2 s. ${s22T} ms font ${fr(S22.T * 1e-3, 3)} s : *λ* = ${s22v} × ${fr(S22.T * 1e-3, 3)}.`, `Combien de secondes font ${s22T} ms ?`],
+          [`${s22Fm} m`, false, `Tu as écrit ${s22T} ms comme ${fr(S22.T * 1e-2, 1)} s. ${s22T} ms font ${fr(S22.T * 1e-3, 3)} s : *λ* = ${s22v} × ${fr(S22.T * 1e-3, 3)}.`, `Combien de secondes font ${s22T} ms ?`],
         ]),
         apres: { tex: [[tx`\lambda=v\,T=${TN(S22.v, 1)}\times${TN(S22.T * 1e-3, 3)}=${TN(S22.lam, 3)}\ \mathrm{m}`, `λ = v·T = ${s22v} × ${fr(S22.T * 1e-3, 3)} = ${s22lam2} m`]], html: `<p><i>λ</i> = ${s22lam} cm (Q4, A).</p>` },
       } },

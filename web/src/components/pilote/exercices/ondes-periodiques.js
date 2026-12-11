@@ -71,7 +71,7 @@ function svgCoupe({ m: mm, a, k, texte, ech }) {
 }
 /** l'aspect de la surface de l'eau vue de dessus : n crêtes circulaires autour de S ; la cote part de la crête a et couvre k intervalles */
 function svgCuve({ n, a, k, texte, ech }) {
-  const CX = 130, CY = 100, LP = 36, W = 470;
+  const CX = 150, CY = 96, LP = 22, W = 470;
   const xa = CX + a * LP, xb = CX + (a + k) * LP;
   return svg(W, 235, "Aspect de la surface de l’eau vue de dessus : des crêtes circulaires autour de S, avec une cote tracée sous deux crêtes",
     `${Array.from({ length: n }, (_, j) => `<circle cx="${CX}" cy="${CY}" r="${(j + 1) * LP}" fill="none" stroke="${ENCRE}" stroke-width="2.2"/>`).join("")}
@@ -97,7 +97,7 @@ function svgProfils({ as, lam, noms }) {
     const x0 = 24 + i * 150, q = [];
     for (let d = -90; d <= 90; d += 3) q.push(`${(x0 + (w * (d + 90)) / 180).toFixed(1)},${(yb - enveloppe(a, lam, (d * Math.PI) / 180) * h * 0.92).toFixed(1)}`);
     g += ln(x0, yb, x0 + w, yb, 1, 1.5) + ln(x0, yb, x0, y0 - 6, 1, 1.5) + `<polyline points="${q.join(" ")}" fill="none" stroke="${SIGNAL}" stroke-width="2.4"/>`;
-    g += txt(x0 + w / 2, 16, `(${"ABC"[i]})`, "middle", ENCRE, 18) + txt(x0, yb + 20, "−90°", "middle", GRIS, 15) + txt(x0 + w / 2, yb + 20, "0°", "middle", GRIS, 15) + txt(x0 + w, yb + 20, "90°", "middle", GRIS, 15);
+    g += txt(x0 + w / 2, 16, `(${"ABC"[i]})`, "middle", ENCRE, 18) + txt(x0, yb + 20, "−90°", "start", GRIS, 15) + txt(x0 + w / 2, yb + 20, "0°", "middle", GRIS, 15) + txt(x0 + w, yb + 20, "90°", "end", GRIS, 15);
     if (noms) g += txt(x0 + w / 2, yb + 44, noms[i], "middle", ENCRE, 16);
   });
   return svg(W, noms ? 205 : 185, "Trois profils d’amplitude reçue en fonction de l’angle, pour trois fentes", g);
@@ -163,7 +163,7 @@ export const EXERCICES = [
   /* 2 : λ = v·T = v/N, avec les unités */
   {
     id: "per-lambda",
-    titre: "λ = v·T = v/N : longueur d’onde, célérité, fréquence",
+    titre: "Longueur d’onde, célérité, fréquence",
     niveau: 1,
     capacites: C("1.1.2.3", "1.1.2.2"),
     erreurs: ["λ = v·N au lieu de v/N", "λ = v/T au lieu de v·T", "kHz, ms ou cm non convertis", "λ inchangée d’un milieu à l’autre", "T et λ confondues"],
@@ -352,7 +352,7 @@ export const EXERCICES = [
       }
       if (forme === 3) {
         /* un document : la cuve, la longueur d'onde avant et après la paroi */
-        const lam = h.pick([0.5, 1.0, 1.5]), a = lam * h.pick([0.5, 1.0]), k1 = h.int(2, 3), k2 = h.int(1, 2);
+        const lam = h.pick([0.5, 1.0, 1.5]), a = lam * h.pick([0.5, 1.0]), k1 = lam >= 1.5 ? 2 : h.int(2, 3), k2 = h.int(1, 2);
         const t1 = `${nb(k1 * lam, 2).replace("{,}", ",")} cm`, t2 = `${nb(k2 * lam, 2).replace("{,}", ",")} cm`;
         const l1 = (k1 * lam) / k1, l2 = (k2 * lam) / k2;
         return {
@@ -387,13 +387,13 @@ export const EXERCICES = [
   /* 6 : milieu dispersif */
   {
     id: "per-dispersif",
-    titre: "Milieu dispersif : deux fréquences, deux célérités ?",
+    titre: "Un milieu, deux fréquences",
     niveau: 1,
     capacites: C("1.1.2.6"),
     erreurs: ["dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "v constante du milieu, quelle que soit N", "longueur d’onde qui change prise pour dispersion"],
     gen(h) {
-      const disp = h.int(0, 1) === 1, N1 = h.pick([10, 20]), N2 = N1 * h.pick([2, 3]);
-      const v1 = h.pick([0.20, 0.25]), v2 = disp ? Number((v1 * h.pick([1.2, 1.5])).toFixed(3)) : v1;
+      const disp = h.int(0, 1) === 1, c = h.pick([[10, 20], [10, 40], [20, 40]]), N1 = c[0], N2 = c[1];
+      const v1 = 0.20, v2 = disp ? Number((v1 * h.pick([1.2, 1.5])).toFixed(3)) : v1;
       const l1 = (v1 / N1) * 100, l2 = (v2 / N2) * 100;
       const qa = nombre(`Calculer la célérité $v_1$ à $${nb(N1, 0)}\\ ${m("Hz")}$, en $${UV}$.`, v1, TOL, "m·s⁻¹", "$v=\\lambda\\,N$, avec $\\lambda$ en mètres.", pieges(v1, TOL, [{ v: l1 * N1, fb: "Tu as gardé la longueur d’onde en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$.", erreur: "v constante du milieu, quelle que soit N" }]), "v = λ·N");
       const qb = nombre(`Calculer la célérité $v_2$ à $${nb(N2, 0)}\\ ${m("Hz")}$, en $${UV}$.`, v2, TOL, "m·s⁻¹", "Même relation, avec la seconde mesure.", pieges(v2, TOL, [{ v: l2 * N2, fb: "Tu as gardé la longueur d’onde en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$.", erreur: "v constante du milieu, quelle que soit N" }, ...(disp ? [{ v: v1, fb: "Tu as recopié la célérité de la première mesure. Calcule-la avec la seconde longueur d’onde.", erreur: "v constante du milieu, quelle que soit N" }] : [])]), "v = λ·N");
@@ -446,7 +446,7 @@ export const EXERCICES = [
   /* 8 : un problème sur la diffraction */
   {
     id: "per-probleme",
-    titre: "Problème : la fréquence la plus haute qui donne une diffraction",
+    titre: "Problème : ultrasons et fente",
     niveau: 3,
     capacites: C("1.1.2.3", "1.1.2.4"),
     erreurs: ["inégalité retournée", "v·a au lieu de v/a", "kHz, ms ou cm non convertis"],

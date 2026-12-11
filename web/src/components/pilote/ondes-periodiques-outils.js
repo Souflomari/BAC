@@ -138,7 +138,7 @@ PHASE.d = PHASE.b - PHASE.a;                                // 1,0 m
 PHASE.dLam = PHASE.d / PHASE.lam;                           // 0,5
 PHASE.yA1 = yCorde(PHASE.a, PHASE.t1, "sinus", PHASE.T); PHASE.yB1 = yCorde(PHASE.b, PHASE.t1, "sinus", PHASE.T);
 PHASE.yA2 = yCorde(PHASE.a, PHASE.t2, "sinus", PHASE.T); PHASE.yB2 = yCorde(PHASE.b, PHASE.t2, "sinus", PHASE.T);
-export const PHASEQ = { d: 3.0, lam: PHASE.lam };
+export const PHASEQ = { d: 3.0, lam: PHASE.lam, xA: 0.5, t: 1.0, t2: 1.5 };   // A à 0,50 m, B à 3,50 m ; la photo à 1,0 s, la course jusqu'à 1,5 s
 PHASEQ.dLam = PHASEQ.d / PHASEQ.lam;                        // 1,5
 PHASEQ.k = Math.floor(PHASEQ.dLam);                         // 1 : d = (2k + 1)·λ/2
 
@@ -203,7 +203,8 @@ S22.v = S22.L / (S22.tau * 1e-3);                           // 2,5 m·s⁻¹
 S22.lam = S22.v * (S22.T * 1e-3);                           // 0,050 m
 S22.fauxN1 = 1000 / (S22.T / 2);                            // 100 Hz : d'un maximum au minimum
 S22.fauxN2 = 1000 / (S22.T * 2);                            // 25 Hz : deux périodes pour une
-S22.fauxV = 0.0025 / (S22.tau * 1e-3);                      // 0,25 : 2,5 cm écrits 0,0025 m
+S22.fauxM = S22.L / 10;                                     // 0,0025 m : 2,5 cm écrits avec un zéro de trop
+S22.fauxV = S22.fauxM / (S22.tau * 1e-3);                   // 0,25 : 2,5 cm écrits 0,0025 m
 S22.fauxVInv = (S22.tau * 1e-3) / S22.L;                    // 0,4 : τ/L
 S22.fauxLamL = S22.L * 100;                                 // 2,5 cm : la distance SM prise pour λ
 S22.fauxLamMs = S22.v * (S22.T * 1e-3 * 10);                // 0,5 m : 20 ms écrites 0,2 s

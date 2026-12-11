@@ -51,9 +51,9 @@ scene("courbe", {
     E("rect", { x: this.bX0, y: this.bY0, width: this.bW, height: this.bH, class: "s-bg k-ink", "stroke-width": 4 }, B);
     for (let ms = 5; ms < S22.tmax; ms += 5) line(B, bx(ms), this.bY0, bx(ms), this.bY0 + this.bH, "k-line", 1.5);
     [-6, -3, 0, 3, 6].forEach((mm) => line(B, this.bX0, by(mm), this.bX0 + this.bW, by(mm), mm === 0 ? "k-dim" : "k-line", mm === 0 ? 2.5 : 1.5));
-    [[10, "10"], [25, "25"], [35, "35"], [45, "45"]].forEach(([ms, s]) => lab(B, bx(ms), this.bY0 + this.bH + 34, s, "t-sous s-ink", "middle", 22));
+    [S22.T0, S22.max1 + S22.T / 2, S22.max2, S22.max2 + S22.T / 2].forEach((ms) => lab(B, bx(ms), this.bY0 + this.bH + 34, String(ms), "t-sous s-ink", "middle", 22));
     [[3, "3"], [0, "0"], [-3, "−3"], [-6, "−6"]].forEach(([mm, s]) => lab(B, this.bX0 - 12, by(mm) + 8, s, "t-sous s-ink", "end", 22));
-    lab(B, this.bX0 + this.bW + 6, this.bY0 + this.bH + 34, "*t* (ms)", "op-s s-c", "end", 22);
+    lab(B, 996, this.bY0 + this.bH + 34, "*t* (ms)", "op-s s-c", "end", 22);
     lab(B, this.bX0 + 14, this.bY0 + 30, "*y*_{M} (mm)", "op-s s-c", "start", 22);
     const m = []; for (let k = 0; k <= 400; k++) { const ms = (k * S22.tmax) / 400; m.push([bx(ms), by(ms <= S22.T0 ? 0 : S22.amp * Math.sin((2 * Math.PI * (ms - S22.T0)) / S22.T))]); }
     E("path", { d: pathD(m), class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round" }, B);

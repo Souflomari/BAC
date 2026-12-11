@@ -11,7 +11,7 @@
  *   jeu 'corde'  la corde, la main S, une règle graduée ; dessous, un film
  *        geste     sinus, train (la bosse de 0,20 s répétée), bosse (une seule), irreg (trois bosses) ; T : la période (s) ;
  *                  v : la célérité (m·s⁻¹) ; Lc : la longueur de la corde dessinée (m)
- *        t         l'instant de la corde (la course) ; str 0/1 : la corde est dessinée (sinon, le film seul)
+ *        t         l'instant de la corde (la course) ; str 0/1 : la corde est dessinée (sinon, le film seul) ; dy : un décalage vers le bas, en unités
  *        cretes    0/1 : les crêtes marquées ; lam 0/1 : la cote entre deux crêtes voisines ; lamNom 0/1 : « λ = » devant
  *        tp, cp    l'instant où une crête est peinte (accent), et 0/1 : elle est peinte ; suivi 0 → 1 : la flèche qu'elle parcourt ;
  *        vt        0/1 : l'étiquette « λ = v·T » sur la flèche
@@ -32,7 +32,7 @@ import { DEFB, buildCuve, renderCuve, buildUs, renderUs } from "./ondes-periodiq
 
 export const DEF = {
   jeu: "corde", tit: "", sub: "", lect: "",
-  geste: "sinus", T: T1, v: V, Lc: LONG, t: 0, str: 1,
+  geste: "sinus", T: T1, v: V, Lc: LONG, t: 0, str: 1, dy: 0,
   cretes: 0, lam: 0, lamNom: 0, tp: 0, cp: 0, suivi: 0, vt: 0,
   b2: 0, T2, t2: 0, cretes2: 0, lam2: 0, lamNom2: 0, tp2: 0, cp2: 0, suivi2: 0,
   regle: 0, rub: [], trace: 0, chrono: 0, film: 0, fv: 0, ym: 0, fm: 0, tfl: 0, dec: 0, deb: 0, ne: 0, flou: 0, cache: 0,
@@ -123,7 +123,7 @@ scene("corde", {
   renderCorde(p) {
     const L = p.Lc, pxm = WPX / L, X = (m) => XS + m * pxm, KY = pxm * EXAG, v = p.v;
     const deux = p.b2 > 0.5, avecFilm = p.fv > 0.5, corde = p.str > 0.5;
-    const YT = [214, 430], YR = YT[0] + 78, YCOTE = YT[0] + 168;
+    const dy = p.dy || 0, YT = [214 + dy, 430 + dy], YR = YT[0] + 78, YCOTE = YT[0] + 168;
     const filmY = corde ? 480 : 400;
     setFx(this.note, corde ? `échelle verticale dilatée ${EXAG} fois · temps ralenti ${RALENTI} fois` : "");
     setFx(this.lect, p.lect || "");
@@ -187,7 +187,7 @@ scene("corde", {
     show(this.main, corde ? 1 : 0); show(this.mainL, corde ? 1 : 0);
     /* l'éclair : une étoile en haut à droite, vive au moment de l'éclair */
     if (p.ne > 0) {
-      const ph = (p.t * p.ne) % 1, vive = ph < 0.18 ? 1 - ph / 0.18 : 0, cx = 900, cy = 150, a = [];
+      const ph = (p.t * p.ne) % 1, vive = ph < 0.18 ? 1 - ph / 0.18 : 0, cx = 925, cy = 215, a = [];
       for (let k = 0; k < 16; k++) { const an = (k * Math.PI) / 8, rr = k % 2 ? 12 : 30; a.push([cx + Math.cos(an) * rr, cy + Math.sin(an) * rr]); }
       this.flash.setAttribute("d", pathD(a) + "Z"); show(this.flash, vive);
     } else show(this.flash, 0);

@@ -250,7 +250,7 @@ export function buildUs(ctx, O, g, S) {
 
 export function renderUs(S, p) {
   const sh = (el, o) => { el.style.opacity = o; };
-  const th0 = 40, deg = p.bal > 0 ? -80 + 160 * p.bal : th0, a = deg * (Math.PI / 180);
+  const deg = -80 + 160 * Math.max(0, p.bal), a = deg * (Math.PI / 180);   // R se pose au début de l'arc, puis le balaie
   const x = S.uCx + S.uR * Math.cos(a), y = S.uCy + S.uR * Math.sin(a);
   S.uR_.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
   S.uRL.setAttribute("x", (S.uCx + (S.uR - 34) * Math.cos(a)).toFixed(1)); S.uRL.setAttribute("y", (S.uCy + (S.uR - 34) * Math.sin(a) + 10).toFixed(1));
