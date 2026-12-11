@@ -35,7 +35,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 
 | # | Leçon | Route | Branche | État | PR | Bilan |
 |---|---|---|---|---|---|---|
-| 1 | Limites et continuité en un point | `limites` | `antigravity/relecture-limites` | à faire | | |
+| 1 | Limites et continuité en un point | `limites` | `antigravity/relecture-limites` | fait | 60 | Relecture à l'aveugle sur `17f46d1a` (33 étapes bureau/mobile + 8 gabarits d'exercices) : 3 bloquants, 14 à corriger, 5 à discuter (22 constats). |
 | 2 | Dérivation et étude de fonctions | `derivation` | `antigravity/relecture-derivation` | à faire | | |
 | 3 | Le théorème des valeurs intermédiaires | `tvi` | `antigravity/relecture-tvi` | à faire | | |
 | 4 | Nombres complexes, deuxième partie | `complexes-2` | `antigravity/relecture-complexes-2` | à faire | | |
