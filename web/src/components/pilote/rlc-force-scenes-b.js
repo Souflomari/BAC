@@ -39,9 +39,9 @@ const lerp = (a, b, t) => a + (b - a) * t;
 /** une double flèche horizontale, avec son étiquette au-dessus */
 function dbl(parent, cls = "k-ink", sz = 26) {
   const g = E("g", {}, parent);
-  const l = line(g, cls, 3.5, { "marker-start": "url(#rlarw)", "marker-end": "url(#rlarw)" });
+  const l = line(g, cls, 3.5), k1 = line(g, cls, 3.5), k2 = line(g, cls, 3.5);   // une cote : un trait et deux repères aux extrémités
   const t = lab(g, 0, 0, "", "rl-l rl-halo s-ink", "middle", sz);
-  return { g, l, t, set(x1, x2, y, tx, dy = -14) { setL(l, x1, y, x2, y); setT(t, (x1 + x2) / 2, y + dy); if (tx != null) setFx(t, tx); } };
+  return { g, l, t, set(x1, x2, y, tx, dy = -14) { setL(l, x1, y, x2, y); setL(k1, x1, y - 9, x1, y + 9); setL(k2, x2, y - 9, x2, y + 9); setT(t, (x1 + x2) / 2, y + dy); if (tx != null) setFx(t, tx); } };
 }
 const pointe = (parent, cls = "s-a", r = 8) => E("circle", { r, class: cls }, parent);
 const dash = (parent, cls = "k-dim") => line(parent, cls, 2.5, { "stroke-dasharray": "6 7" });
@@ -59,7 +59,7 @@ scene("courbe", {
     jeu: "resonance", tit: "", sub: "",
     N: ECRAN.N, Rt: RT, perT: 0, dec: 0,
     np: 0, c1: 0, c2: 0, em1: 1, em2: 1, pk2: 0, ghL: 0, nrm: 0, sm: 0, bp: 0, bq: 0, q: 0, qr: 0, lecN: 0, pw: 0, vo: 0, mk: 0, lc: 0, Nm: N0, Rm: RT,
-    pp: 0, moy: 0, b2a: 0, b2b: 0, mk2: 0,
+    pp: 0, moy: 0, b2a: 0, b2b: 0, mk2: 0, bpd: 0,
   },
   build(g) {
     this.ti = titre(g, "", "");
@@ -91,8 +91,8 @@ scene("courbe", {
     this.rPk2t = lab(this.rPk2, 0, 0, "", "rl-l rl-halo s-ink", "start", 26);
     this.rSm = E("g", {}, R0);
     this.rSmL = dash(this.rSm); this.rSmT = lab(this.rSm, 0, 0, "*N*_{0}", "rl-l rl-halo s-ink", "middle", 26);
-    const bande_ = (cls) => { const b = E("g", {}, R0); return { g: b, h: line(b, "k-a", 3, { "stroke-dasharray": "8 7" }), v1: dash(b), v2: dash(b), d: dbl(b, "k-a"), th: lab(b, 0, 0, "", "rl-l rl-halo s-ink", "start", 26), t1: lab(b, 0, 0, "*N*_{1}", "rl-l rl-halo s-ink", "middle", 26), t2: lab(b, 0, 0, "*N*_{2}", "rl-l rl-halo s-ink", "middle", 26) }; };
-    this.rB1 = bande_(); this.rB2 = bande_();
+    const bande_ = (parent) => { const b = E("g", {}, parent); return { g: b, h: line(b, "k-a", 3, { "stroke-dasharray": "8 7" }), v1: dash(b), v2: dash(b), d: dbl(b, "k-a"), th: lab(b, 0, 0, "", "rl-l rl-halo s-ink", "start", 26), t1: lab(b, 0, 0, "*N*_{1}", "rl-l rl-halo s-ink", "middle", 26), t2: lab(b, 0, 0, "*N*_{2}", "rl-l rl-halo s-ink", "middle", 26) }; };
+    this.rB1 = bande_(R0); this.rB2 = bande_(R0);
     this.rQ1 = lab(R0, 0, 0, "", "rl-g rl-halo s-ink", "start", 32);
     this.rQ2 = lab(R0, 0, 0, "", "rl-g rl-halo s-ink", "start", 32);
     this.rLec = [0, 1].map(() => lab(R0, 905, 0, "", "rl-l s-ink", "end", 26));
@@ -133,7 +133,7 @@ scene("courbe", {
     this.bMk = E("g", {}, B);
     this.bMkL = dash(this.bMk); this.bMkD = pointe(this.bMk, "s-a", 9);
     this.bMkT = lab(this.bMk, 0, 0, "", "rl-l rl-halo s-ink", "start", 26);
-    this.bBp = bande_();
+    this.bBp = bande_(B);
     this.bMk2 = E("g", {}, B);
     this.bMk2L = dash(this.bMk2); this.bMk2D = pointe(this.bMk2, "s-a", 9);
     this.bMk2T = lab(this.bMk2, 0, 0, "*N*_{0}", "rl-l rl-halo s-ink", "start", 26);
@@ -214,7 +214,7 @@ scene("courbe", {
         B.d.set(x1, x2, yl + 30, null); setFx(B.d.t, ""); setT(B.t1, x1, YB + 62); setT(B.t2, x2, YB + 62);
         setT(B.th, x2 + 20, yl - 14); setFx(B.th, `*ΔN* = ${fr(dN, 0)} Hz`);
       };
-      bandeDe(this.rB1, BP1, I_DEMI, RT, 0, DN1, 1); show(this.rB1.g, p.bp);
+      bandeDe(this.rB1, BP1, I_DEMI, RT, 0, DN1, 1); show(this.rB1.g, p.bp); show(this.rB1.th, p.bpd); show(this.rB1.d.g, p.bpd);
       bandeDe(this.rB2, BP2, I_DEMI_2, RT2, 0, DN2, g2); show(this.rB2.g, p.bq); show(this.rB2.th, 0); show(this.rB2.d.g, 0);
       // les deux Q
       setT(this.rQ1, XR_(N0) + 30, YR(I0 * 1e3) + 4); setFx(this.rQ1, `*Q* = ${fr(Q1, 1)}`); show(this.rQ1, p.q);
@@ -283,12 +283,13 @@ scene("courbe", {
       setL(B.h, XA, yl, x2 + 12, yl); setL(B.v1, x1, yl, x1, YB); setL(B.v2, x2, yl, x2, YB);
       B.d.set(x1, x2, yl + 30, null); setFx(B.d.t, ""); setT(B.t1, x1, YB + 62); setT(B.t2, x2, YB + 62);
       setFx(B.t1, `${fr(BAC.N1lu, 1)}`); setFx(B.t2, `${fr(BAC.N2lu, 1)}`); setT(B.th, x2 + 20, yl - 14); setFx(B.th, `*ΔN* = ${fr(BAC.dNlu, 1)} kHz`);
-      show(B.g, p.bp);
+      show(B.g, 1); [B.v1, B.v2, B.t1, B.t2, B.th, B.d.g].forEach((e) => show(e, p.bpd)); show(B.h, p.bp);
       // le second exemple : N₁ donné, puis N₂ et ΔN
       const y2 = Y(BAC.I02 * 1e3 / Math.SQRT2), z1 = X(BAC.b2.N1), z2 = X(BAC.b2.N2);
       setL(this.bB2v1, z1, y2, z1, YB); setT(this.bB2t1, z1, YB + 62); setFx(this.bB2t1, `*N*_{1}`);
       setL(this.bB2v2, z2, y2, z2, YB); setT(this.bB2t2, z2, YB + 62); setFx(this.bB2t2, `*N*_{2}`);
       this.bB2d.set(z1, z2, y2 + 34, "*ΔN*"); show(this.bB2a, p.b2a); show(this.bB2b, p.b2b);
+      setC(this.bMk2D, X(BAC.N0), Y(BAC.I02 * 1e3)); setL(this.bMk2L, X(BAC.N0), Y(BAC.I02 * 1e3), X(BAC.N0), YB); setT(this.bMk2T, X(BAC.N0) + 18, Y(BAC.I02 * 1e3) - 14); show(this.bMk2, p.mk2);
       a = p.tit || "Le document"; b = p.sub;
     }
     this.ti.set(a, b);

@@ -70,14 +70,15 @@ scenesD(ctx,O);
 /* ---------- des écritures pour le panneau : indices, exposants, lettres en italique ---------- */
 const LETTRES='A-Za-zφτΔ', SUBS={'₀':'0','₁':'1','₂':'2','₃':'3'};
 const SINGLES=['N','I','U','Z','P','Q','R','r','L','C','T','u','i','p','t','k','φ','τ','G'];
-const SINGRE=new RegExp(`(^|[^\\p{L}\\p{N}_])(${SINGLES.join('|')})(?![\\p{L}\\p{N}_’'])`,'gu');
+const SINGRE=new RegExp(`(^|[^\\p{L}_])(${SINGLES.join('|')})(?![\\p{L}_’'0-9₀-₉])`,'gu');
 const ixTexte=s=>s
   .replace(SINGRE,(m,pre,l)=>`${pre}<i>${l}</i>`)
   .replace(new RegExp(`([${LETTRES}])_\\{?([A-Za-z0-9]+)\\}?`,'g'),'<i>$1</i><sub>$2</sub>')
   .replace(new RegExp(`([${LETTRES}])([₀₁₂₃])`,'g'),(m,a,b)=>`<i>${a}</i><sub>${SUBS[b]}</sub>`)
   .replace(/ΔN/g,'Δ<i>N</i>')
   .replace(/πN/g,'π<i>N</i>')
-  .replace(/²/g,'<sup>2</sup>');
+  .replace(/²/g,'<sup>2</sup>')
+  .replace(/<\/i><sup>2<\/sup>/g,'</i><sup style="margin-left:.12em">2</sup>');
 const ix=s=>typeof s!=='string'?s:s.split(/(<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:ixTexte(p)).join('');
 
 // un pari : neutre à l'écran ; `juste` (3ᵉ case) ne sert qu'au profil de fin
@@ -90,7 +91,7 @@ const boutonSaut=(cle,vers,oui,non)=>ctx.juste(cle)?`<button type="button" class
 /* les états de scène : chaque étape les donne en entier, rien ne se hérite à l'aveugle */
 const CI=o=>({jeu:'gbf',Nt:'',amp:0,vol:0,vc:0,lec:0,lecV:'',lecA:'',lecC:'',osc:0,cur:0,tit:'',sub:'',...o});
 const CF=o=>({N:N_ENIGME,Rt:RT,tmax:60,reg:'perm',uo:1,ii:0,per:0,dec:0,trm:0,Nt:'',lectT:'',lect:0,tit:'',sub:'',...o});
-const CB=o=>({jeu:'resonance',tit:'',sub:'',N:N_ECRAN,Rt:RT,perT:0,dec:0,np:0,c1:0,c2:0,em1:1,em2:1,pk2:0,ghL:0,nrm:0,sm:0,bp:0,bq:0,q:0,qr:0,lecN:0,pw:0,vo:0,mk:0,lc:0,Nm:N0,Rm:RT,pp:0,moy:0,b2a:0,b2b:0,mk2:0,...o});
+const CB=o=>({jeu:'resonance',bpd:0,tit:'',sub:'',N:N_ECRAN,Rt:RT,perT:0,dec:0,np:0,c1:0,c2:0,em1:1,em2:1,pk2:0,ghL:0,nrm:0,sm:0,bp:0,bq:0,q:0,qr:0,lecN:0,pw:0,vo:0,mk:0,lc:0,Nm:N0,Rm:RT,pp:0,moy:0,b2a:0,b2b:0,mk2:0,...o});
 const RES=o=>CB({jeu:'resonance',c1:1,...o});
 const BACD=o=>CB({jeu:'bac26',c1:1,...o});
 const SUBLC=`*L* = ${Lv} H · *C* = ${Cv} µF`;
@@ -101,7 +102,7 @@ const RETIRE=n=>({lec:0,...n});
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Libres, entretenues, forcées',court:'Régimes'},
   {name:'Deux courbes',court:'Courbes'},{name:'Au rythme propre',court:'Propre'},{name:'Balayer',court:'Balayer'},
-  {name:'La résistance',court:'Résistance'},{name:'Aux bornes du condensateur',court:'Condensateur'},{name:'La puissance',court:'Puissance'},
+  {name:'La résistance',court:'Rôle de R'},{name:'Aux bornes du condensateur',court:'Tension C'},{name:'La puissance',court:'Puissance'},
   {name:'Mesurer',court:'Mesurer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 
 /* ---------- le retour de ce que l'élève avait parié sur le GBF ---------- */
@@ -244,8 +245,8 @@ const STEPS=[
     [`${dn1} Hz`,true,`Oui : I₀/√2 = ${Idemi} mA ; la courbe le coupe en N₁ = ${d0(BP1.N1)} Hz et N₂ = ${d0(BP1.N2)} Hz.`],
     [`${d0(DN_FAUX)} Hz`,false,`Tu as tracé la droite à I₀/2 = ${d0(I0*1e3/2)} mA au lieu de I₀/√2 = ${Idemi} mA. La bande est plus étroite.`,`I₀/√2 = ${Idemi} mA, pas ${d0(I0*1e3/2)} mA.`],
     [`${d0(DN_DEMI)} Hz`,false,'Tu as mesuré la demi-bande, de N₀ à N₂. ΔN va de N₁ à N₂.','ΔN va de N₁ à N₂, pas de N₀ à N₂.']]),
-    reveal:[{p:{bp:1},d:1000}]}},
-{cle:'facteur-q',beat:6,scene:'courbe',set:RES({sm:1,c2:1,em2:0.25,bp:1,tit:'Le facteur de qualité',sub:`*N*_{0} ≈ ${N0v} Hz · Δ*N* = ${dn1} Hz`}),sujet:'le facteur de qualité Q = N₀/ΔN',
+    reveal:[{p:{bp:1,bpd:1},d:1000}]}},
+{cle:'facteur-q',beat:6,scene:'courbe',set:RES({sm:1,c2:1,em2:0.25,bp:1,bpd:1,tit:'Le facteur de qualité',sub:`*N*_{0} ≈ ${N0v} Hz · Δ*N* = ${dn1} Hz`}),sujet:'le facteur de qualité Q = N₀/ΔN',
   text:['Le [[facteurqualite|facteur de qualité]] : Q = N₀/ΔN.','Q = ?'],
   verifie:{...VF([
     [q1,true,`Oui : ${N0v}/${dn1} ≈ ${q1}, sans unité.`],
@@ -346,8 +347,8 @@ const STEPS=[
     {tex:tx`\begin{aligned}N_0&=\dfrac{1}{2\pi\sqrt{LC}}\\&=\dfrac{1}{2\pi\sqrt{${TN(BAC.L*1e3,1)}\times10^{-3}\times${TN(BAC.C*1e9,0)}\times10^{-9}}}\\&\approx${TN(BAC.N0/1e3,2)}\times10^{3}\ \mathrm{Hz}\end{aligned}`,alt:`N₀ = 1/(2π√(LC)) ≈ ${fr(BAC.N0/1e3,2)} × 10³ Hz`,r:'L et C seuls ; R n’y entre pas. Je convertis mH et nF avant tout.'},
     {p:{mk:1},d:800,tex:tx`I_0=${TN(BAC.I0*1e3,0)}\ \mathrm{mA}\ \text{vers}\ ${TN(BAC.N0/1e3,1)}\ \mathrm{kHz}`,alt:`I₀ = ${d0(BAC.I0*1e3)} mA vers ${kHz(BAC.N0)} kHz`,r:'contrôle : le sommet tombe bien à N₀.'},
     {tex:tx`\begin{aligned}R+r&=Z_0=\dfrac{U}{I_0}\\&=\dfrac{${TN(BAC.U,1)}}{${TN(BAC.I0,3)}}=${TN(BAC.Rt,0)}\ \Omega\end{aligned}`,alt:`R + r = Z₀ = U/I₀ = ${d1(BAC.U)}/${fr(BAC.I0,3)} = ${d0(BAC.Rt)} Ω`,r:'à la résonance seulement, comme avec la puissance. L’expression littérale d’abord.'},
-    {p:{bp:1},d:900,tex:tx`\dfrac{I_0}{\sqrt{2}}=${TN(BAC.Idemi*1e3,1)}\ \mathrm{mA}`,alt:`I₀/√2 = ${d1(BAC.Idemi*1e3)} mA`,r:'−3 dB, c’est I₀/√2, pas I₀/2.'},
-    {tex:tx`N_1\approx${TN(BAC.N1lu,1)}\ \mathrm{kHz},\ N_2\approx${TN(BAC.N2lu,1)}\ \mathrm{kHz},\ \Delta N\approx${TN(BAC.dNlu,1)}\ \mathrm{kHz}`,alt:`N₁ ≈ ${d1(BAC.N1lu)} kHz, N₂ ≈ ${d1(BAC.N2lu)} kHz, ΔN ≈ ${d1(BAC.dNlu)} kHz`,r:'deux intersections, de part et d’autre de N₀.'},
+    {p:{bp:1,bpd:0},d:900,tex:tx`\dfrac{I_0}{\sqrt{2}}=${TN(BAC.Idemi*1e3,1)}\ \mathrm{mA}`,alt:`I₀/√2 = ${d1(BAC.Idemi*1e3)} mA`,r:'−3 dB, c’est I₀/√2, pas I₀/2.'},
+    {p:{bp:1,bpd:1},d:900,tex:tx`N_1\approx${TN(BAC.N1lu,1)}\ \mathrm{kHz},\ N_2\approx${TN(BAC.N2lu,1)}\ \mathrm{kHz},\ \Delta N\approx${TN(BAC.dNlu,1)}\ \mathrm{kHz}`,alt:`N₁ ≈ ${d1(BAC.N1lu)} kHz, N₂ ≈ ${d1(BAC.N2lu)} kHz, ΔN ≈ ${d1(BAC.dNlu)} kHz`,r:'deux intersections, de part et d’autre de N₀.'},
     {tex:tx`Q=\dfrac{N_0}{\Delta N}\approx\dfrac{${TN(BAC.N0/1e3,2)}}{${TN(BAC.dNlu,1)}}\approx${TN(BAC.Qlu,1)}`,alt:`Q = N₀/ΔN ≈ ${fr(BAC.N0/1e3,2)}/${d1(BAC.dNlu)} ≈ ${d1(BAC.Qlu)}`,r:'contrôle : Q > 1, le pic est visible ; il serait plus aigu avec moins de R.'}]},
 {cle:'bac2-n0',beat:11,scene:'courbe',set:BACD({c2:0,tit:'À toi',sub:`même *L*, même *C* · *R* + *r* = ${d0(BAC.Rt2)} Ω`}),sujet:'N₀ ne dépend pas de R',
   text:[`Même circuit, avec R + r = ${d0(BAC.Rt2)} Ω et la même tension U = ${d1(BAC.U)} V.`,'La nouvelle courbe a son sommet à N₀ = ?'],

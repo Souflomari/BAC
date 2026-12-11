@@ -26,7 +26,7 @@ const { setFx, titre, lab } = O;
 
 /* ---------- la géométrie : tout est calculé ici, rien n'est posé à l'œil ---------- */
 const XL = 190, XR = 830, YT = 215, YB = 530;            // la boucle : rails gauche et droit, fil du haut, fil du bas
-const GR = 40, GY = (YT + YB) / 2 - 10;                  // le GBF : rayon et centre
+const GR = 44, GY = (YT + YB) / 2 - 10;                  // le GBF : rayon et centre
 const CA = 520, CB = 544, CH = 70;                       // le condensateur : armature A, armature B, hauteur
 const RX0 = 340, RX1 = 440, RH = 40;                     // le conducteur ohmique, sur le fil du bas, près du GBF
 const MX = 270;                                          // la masse : entre le GBF et R
@@ -78,9 +78,9 @@ scene("circuit", {
     poly(L, [[XL, YT], [CA, YT]]);
     // le générateur : un cercle, une sinusoïde et « GBF » dedans ; en entretien, un « G »
     E("circle", { cx: XL, cy: GY, r: GR, class: "s-bg k-ink", "stroke-width": 3.5 }, L);
-    const sin = []; for (let k = 0; k <= 24; k++) { const x = -22 + (44 * k) / 24; sin.push([XL + x, GY - 14 - 8 * Math.sin((2 * Math.PI * k) / 24)]); }
+    const sin = []; for (let k = 0; k <= 24; k++) { const x = -22 + (44 * k) / 24; sin.push([XL + x, GY - 12 - 8 * Math.sin((2 * Math.PI * k) / 24)]); }
     this.gSin = poly(L, sin, "k-ink", 3);
-    this.gNom = lab(L, XL, GY + 20, "GBF", "rl-g s-ink", "middle", 24);
+    this.gNom = lab(L, XL, GY + 22, "GBF", "rl-s s-ink", "middle", 22);
     this.gG = lab(L, XL, GY + 13, "G", "rl-g s-ink", "middle", 36);
     this.aU = fleche(L, XL - 62, GY + 40, XL - 62, GY - 40);
     this.aUt = lab(L, XL - 78, GY + 10, "*u*(*t*)", "rl-g s-ink", "end", 36);
@@ -98,8 +98,7 @@ scene("circuit", {
     poly(L, [[XL, YB], [RX0, YB]]);
     E("rect", { x: RX0, y: YB - RH / 2, width: RX1 - RX0, height: RH, class: "s-bg k-ink", "stroke-width": 3.5 }, L);
     lab(L, (RX0 + RX1) / 2, YB + 64, "*R*", "rl-g s-ink", "middle", 36);
-    poly(L, [[RX1, YB], [AX - AR, YB]]);
-    poly(L, [[AX + AR, YB], [XR, YB]]);
+    poly(L, [[RX1, YB], [XR, YB]]);
     // l'ampèremètre
     this.am = E("g", {}, L);
     appareil(this.am, AX, YB, AR, "A");
@@ -129,7 +128,7 @@ scene("circuit", {
     E("circle", { cx: MX, cy: YB, r: 7.5, class: "s-ink" }, this.os);
     line(this.os, MX, YB, MX, YB + 40, "k-ink", 3);
     [[44, 0], [30, 11], [16, 22]].forEach(([w, dy]) => line(this.os, MX - w / 2, YB + 40 + dy, MX + w / 2, YB + 40 + dy, "k-ink", 3));
-    lab(this.os, MX + 30, YB + 68, "masse", "rl-l s-ink", "start", 26);
+    lab(this.os, MX - 36, YB + 66, "masse", "rl-l s-ink", "end", 26);
     E("circle", { cx: RX1, cy: YB, r: 7.5, class: "s-a" }, this.os);
     line(this.os, RX1, YB, RX1 + 60, YB - 72, "k-a", 4.5, { "stroke-dasharray": "2 9", "marker-end": "url(#rlarwA)" });
     lab(this.os, RX1 + 74, YB - 78, "*Y*_{2}", "rl-g s-ink", "start", 36);
@@ -175,7 +174,8 @@ scene("circuit", {
     if (!lodge) {
       const ent = jeu === "entretien";
       show(this.gSin, ent ? 0 : 1); show(this.gNom, ent ? 0 : 1); show(this.gG, ent ? 1 : 0);
-      show(this.aUt, ent ? 0 : 1); show(this.aUG, ent ? 1 : 0);
+      const gen = ent || p.Nt;   // le GBF éteint ne délivre aucune tension : pas de flèche u(t)
+      show(this.aU, gen ? 1 : 0); show(this.aUt, !ent && p.Nt ? 1 : 0); show(this.aUG, ent ? 1 : 0);
       setFx(this.nT, p.Nt || ""); show(this.nT, p.Nt ? 1 : 0);
       show(this.am, p.amp); show(this.vo, p.vol); show(this.vcg, p.vc); show(this.os, p.osc);
       setFx(this.amT, p.lecA || ""); show(this.amT, p.amp * p.lec);

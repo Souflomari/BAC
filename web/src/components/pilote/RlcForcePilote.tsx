@@ -15,7 +15,7 @@ export function RlcForcePilote() {
     <PiloteCoquille
       nom="rlc-force"
       matiere="Physique-chimie · 2ᵉ Bac"
-      titre="Le circuit RLC série en régime forcé"
+      titre="Circuit RLC en régime forcé"
       filieres="SM"
       exercices="/pilote/rlc-force/exercices"
       monter={monterPilote}

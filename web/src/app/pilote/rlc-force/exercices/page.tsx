@@ -37,7 +37,7 @@ export default function ExercicesRlcForcePage() {
         <ExercicesPilote
           nom="rlc-force"
           matiere="Physique-chimie · 2ᵉ Bac"
-          titre="Le circuit RLC série en régime forcé"
+          titre="Circuit RLC en régime forcé"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/rlc-force"
         />

@@ -30,7 +30,7 @@ const { setFx, titre, lab, courbe } = O;
 const X0 = 150, X1 = 920;
 const UT = 345, UB = 485, UC = (UT + UB) / 2, UA = 58;        // le graphique de u : haut, bas, centre, demi-hauteur
 const IT = 535, IB = 650, IC = (IT + IB) / 2, IA = 50;        // le graphique de i
-const XL = 110, XR = 560, TOP = 150, YB = 305, GY = (TOP + YB) / 2, GR = 30;   // la boucle, en haut à gauche
+const XL = 140, XR = 560, TOP = 150, YB = 305, GY = (TOP + YB) / 2, GR = 30;   // la boucle, en haut à gauche
 const CA = 300, CB = 320, CH = 46;
 const RX0 = 390, RX1 = 470, RH = 30;
 const BY0 = 180, BT = 5, BP = 20, BY1 = BY0 + BT * BP;
@@ -53,6 +53,11 @@ const setL = (l, x1, y1, x2, y2) => { l.setAttribute("x1", x1.toFixed(1)); l.set
 const setX = (t, x) => t.setAttribute("x", x.toFixed(1));
 const setY = (t, y) => t.setAttribute("y", y.toFixed(1));
 const TICKS = [0, 10, 20, 30, 40, 50, 60];
+/** une cote : un trait et deux repères aux extrémités */
+function cote(parent, cls = "k-ink") {
+  const g = E("g", {}, parent), l = line(g, 0, 0, 0, 0, cls, 3.5), k1 = line(g, 0, 0, 0, 0, cls, 3.5), k2 = line(g, 0, 0, 0, 0, cls, 3.5);
+  return { g, set(x1, x2, y) { setL(l, x1, y, x2, y); setL(k1, x1, y - 9, x1, y + 9); setL(k2, x2, y - 9, x2, y + 9); } };
+}
 
 scene("couple", {
   p: { N: 50, Rt: RT, tmax: 60, reg: "perm", uo: 1, ii: 0, per: 0, dec: 0, trm: 0, Nt: "", lectT: "", lect: 0, tit: "", sub: "" },
@@ -67,7 +72,7 @@ scene("couple", {
     E("circle", { cx: XL, cy: GY, r: GR, class: "s-bg k-ink", "stroke-width": 3.5 }, L);
     const sin = []; for (let k = 0; k <= 24; k++) sin.push([XL - 16 + (32 * k) / 24, GY - 8 * Math.sin((2 * Math.PI * k) / 24)]);
     poly(L, sin, "k-ink", 3);
-    lab(L, XL, GY + GR + 36, "GBF", "rl-l s-ink", "middle", 26);
+    lab(L, XL - GR - 10, GY + 8, "GBF", "rl-l s-ink", "end", 26);
     line(L, CA, TOP - CH / 2, CA, TOP + CH / 2, "k-ink", 4.5);
     line(L, CB, TOP - CH / 2, CB, TOP + CH / 2, "k-ink", 4.5);
     lab(L, (CA + CB) / 2, TOP + 56, "*C*", "rl-l s-ink", "middle", 26);
@@ -91,7 +96,7 @@ scene("couple", {
     this.iCv = E("path", { class: "k-a nofill", "stroke-width": 4.5, "stroke-linejoin": "round", pathLength: 1000, "stroke-dasharray": "1000 1000" }, Gc);
     // la double flèche de la période, entre deux maxima voisins de i
     this.pG = E("g", {}, Gc);
-    this.pL = line(this.pG, 0, 0, 0, 0, "k-ink", 3.5, { "marker-start": "url(#rlarw)", "marker-end": "url(#rlarw)" });
+    this.pL = cote(this.pG);
     this.pV = [0, 1].map(() => line(this.pG, 0, 0, 0, 0, "k-dim", 2.5, { "stroke-dasharray": "5 7" }));
     this.pT = lab(this.pG, 0, 0, "", "rl-l rl-halo s-ink", "middle", 26);
     // les repères de deux maxima voisins, et le décalage horaire τ
@@ -99,12 +104,12 @@ scene("couple", {
     this.dVi = line(this.dG, 0, 0, 0, 0, "k-a", 3, { "stroke-dasharray": "6 6" });
     this.dVu = line(this.dG, 0, 0, 0, 0, "k-ink", 3, { "stroke-dasharray": "6 6" });
     this.dA = E("g", {}, this.dG);
-    this.dL = line(this.dA, 0, 0, 0, 0, "k-ink", 3.5, { "marker-start": "url(#rlarw)", "marker-end": "url(#rlarw)" });
+    this.dL = cote(this.dA);
     this.dT = lab(this.dA, 0, 0, "*τ*", "rl-g rl-halo s-ink", "start", 32);
     // le régime transitoire
     this.tG = E("g", {}, Gc);
     this.tL = line(this.tG, 0, 0, 0, 0, "k-dim", 3, { "stroke-dasharray": "5 7" });
-    this.tD = line(this.tG, 0, 0, 0, 0, "k-ink", 3.5, { "marker-start": "url(#rlarw)", "marker-end": "url(#rlarw)" });
+    this.tD = cote(this.tG);
     this.tT = lab(this.tG, 0, 0, "régime transitoire", "rl-l rl-halo s-ink", "middle", 26);
   },
 
@@ -139,7 +144,7 @@ scene("couple", {
     /* la période T, entre deux maxima voisins de i */
     const kT = Math.max(1, Math.round(tmax * 1e-3 * N * 0.4));
     const a1 = tMaxI(kT, N, Rt) * t0, a2 = tMaxI(kT + 1, N, Rt) * t0, yP = IT - 4;
-    setL(this.pL, X(a1), yP, X(a2), yP); setX(this.pT, (X(a1) + X(a2)) / 2); setY(this.pT, yP - 14); setFx(this.pT, `*T* = ${fr(t0 / N, 0)} ms`);
+    this.pL.set(X(a1), X(a2), yP); setX(this.pT, (X(a1) + X(a2)) / 2); setY(this.pT, yP - 14); setFx(this.pT, `*T* = ${fr(t0 / N, 0)} ms`);
     this.pV.forEach((v, j) => { const x = X(j ? a2 : a1); setL(v, x, yP, x, Yi(Im)); });
     show(this.pG, p.per * clamp(p.ii * 4, 0, 1));
 
@@ -148,14 +153,14 @@ scene("couple", {
     const ecart = Math.abs(tu - ti) > 0.02;
     setL(this.dVi, X(ti), UT - 6, X(ti), IB); setL(this.dVu, X(tu), UT - 6, X(tu), IB);
     const yD = (UB + IT) / 2 + 2;
-    setL(this.dL, X(Math.min(ti, tu)), yD, X(Math.max(ti, tu)), yD);
+    this.dL.set(X(Math.min(ti, tu)), X(Math.max(ti, tu)), yD);
     setX(this.dT, X(Math.max(ti, tu)) + 14); setY(this.dT, yD + 10);
     show(this.dVu, ecart ? p.dec : 0); show(this.dA, ecart ? p.dec : 0);
     show(this.dVi, p.dec * clamp(p.ii * 4, 0, 1));
     show(this.dG, 1);
 
     /* le régime transitoire : les 40 premières ms */
-    setL(this.tL, X(40), IT - 12, X(40), IB); setL(this.tD, X(0), IT - 6, X(40), IT - 6);
+    setL(this.tL, X(40), IT - 12, X(40), IB); this.tD.set(X(0), X(40), IT - 6);
     setX(this.tT, X(20)); setY(this.tT, IT - 22);
     show(this.tG, p.trm);
 
