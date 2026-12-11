@@ -326,12 +326,12 @@ $(E') : y'' - 4y' + 13y = 0$, $g(0) = 1$, $g'(0) = 5 \implies g(x) = e^{2x}(\cos
 
 | # | id | Niveau | Tirage, réponse | Capacités |
 |---|---|---|---|---|
-| 1 | `ed-ordre1-homogene` | H1 | $y' = ay$ ($a \in \{-4\dots 4\}\setminus\{0\}$) : forme générale et condition initiale $y(0) = y_0$ ou $y(x_0) = y_0$ | `sexp 1.2.23`, `sm 1.3.18` |
+| 1 | `ed-ordre1-homogene` | H1 | $y' = ay$ ($a \in \{\pm 2, \pm 3, \pm 4\}$) : forme générale, ou condition initiale $y(x_0) = y_0$ avec $x_0 \in \{1, 2, 3\}$ (la condition en $0$ se travaille à `ci-zero` et au gabarit 2) | `sexp 1.2.23`, `sm 1.3.18` |
 | 2 | `ed-ordre1-palier` | H1 | $y' = ay + b$ avec $-b/a$ entier, condition initiale $y(0) = y_0$ : palier puis constante $C$ | `sexp 1.2.23`, `sm 1.3.18` |
 | 3 | `ed-oscillateur` | H2 | $y'' + \omega^2 y = 0$ ($\omega \in \{2, 3, 4, 5\}$), $y(0) = A$, $y'(0) = \omega B$ : solution générale puis $A$ et $B$ | `sexp 1.2.24`, `sm 1.3.19` |
-| 4 | `ed-ordre2-carac` | H2 | $y'' + ay' + by = 0$ dans les trois cas ($\Delta > 0$ racines entières distinctes, $\Delta = 0$ racine double, $\Delta < 0$ racines $\alpha \pm i\beta$ entières) + conditions initiales en $0$ | `sexp 1.2.24`, `sm 1.3.19` |
+| 4 | `ed-ordre2-carac` | H2 | $y'' + ay' + by = 0$ dans les trois cas ($\Delta > 0$ racines entières distinctes, $\Delta = 0$ racine double, $\Delta < 0$ racines $\alpha \pm i\beta$ entières) : forme générale seulement (les conditions initiales en $0$ se travaillent au gabarit 3 et dans la leçon) | `sexp 1.2.24`, `sm 1.3.19` |
 | 5 | `ed-physique-modele` | H2 | équation issue de RC/RL ou refroidissement ($k y' + y = E$, $y(0) = y_0$) : palier et constante $C$ | `sexp 1.2.23`, `sm 1.3.18` |
-| 6 | `ed-sm-changement` | H3 | (SM) se ramener à $y' = ay + b$ ou $y'' + ay' + by = 0$ par changement de fonction affine ou constante | `sm 1.3.20` |
+| 6 | `ed-sm-changement` | H3 | (SM) se ramener à $y' = ay + b$ ou $y'' + ay' + by = 0$ par changement de fonction constant ($y'' - 3y' + 2y = 2k$) ou affine ($y' - ay = cx$, $z = y + px + q$) | `sm 1.3.20` |
 
 ---
 
