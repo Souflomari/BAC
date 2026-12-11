@@ -37,7 +37,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 |---|---|---|---|---|---|---|
 | 1 | Limites et continuité en un point | `limites` | `antigravity/relecture-limites` | fait | 60 | Relecture à l'aveugle sur `17f46d1a` (33 étapes bureau/mobile + 8 gabarits d'exercices) : 3 bloquants, 14 à corriger, 5 à discuter (22 constats). |
 | 2 | Dérivation et étude de fonctions | `derivation` | `antigravity/relecture-derivation` | fait | 61 | Relecture à l'aveugle sur `17f46d1a` (35 étapes bureau/mobile + 7 gabarits d'exercices) : 3 bloquants, 9 à corriger, 4 à discuter (16 constats). |
-| 3 | Le théorème des valeurs intermédiaires | `tvi` | `antigravity/relecture-tvi` | à faire | | |
+| 3 | Le théorème des valeurs intermédiaires | `tvi` | `antigravity/relecture-tvi` | fait | 62 | Relecture à l'aveugle sur `17f46d1a` (33 étapes bureau/mobile + 6 gabarits d'exercices) : 6 bloquants, 5 à corriger, 2 à discuter (13 constats). |
 | 4 | Nombres complexes, deuxième partie | `complexes-2` | `antigravity/relecture-complexes-2` | à faire | | |
 | 5 | Nombres complexes, troisième partie | `complexes-3` | `antigravity/relecture-complexes-3` | à faire | | |
 | 6 | Lois de Newton | `lois-de-newton` | `antigravity/relecture-lois-de-newton` | à faire | | |
