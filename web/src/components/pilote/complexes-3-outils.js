@@ -266,7 +266,7 @@ export const VUES = {
   u: { x0: -2.1, x1: 2.4, y0: -1.7, y1: 1.8 },
   med: { x0: -3.5, x1: 5.5, y0: -3.2, y1: 3.4 },
   med2: { x0: -4.2, x1: 4.2, y0: -3.2, y1: 4.2 },
-  cm: { x0: -7, x1: 7, y0: -7, y1: 7, nomAudessus: true },          // symétrique autour de O : ne dépend pas de la réponse (aucune option n'en sort)
+  cm: { x0: -7, x1: 7, y0: -7, y1: 7 },          // symétrique autour de O : ne dépend pas de la réponse (aucune option n'en sort)
   bac20: { x0: -1.2, x1: 5.2, y0: -1.2, y1: 4.8 },
   bac23: { x0: -1.5, x1: 4.2, y0: -2.2, y1: 2.8 },
 };
@@ -280,7 +280,7 @@ export const PTS = {
   med: [{ z: MED.a, nom: `A(${S(MED.a)})`, g: 1, pos: "u" }, { z: MED.b, nom: `B(${S(MED.b)})`, g: 1, pos: "u" },
     ...MED.ms.map((m, i) => ({ z: m, nom: i === 0 ? "M" : "", g: 2 + i, pos: "r" }))],
   med2: [{ z: MED2.a, nom: `A(${S(MED2.a)})`, g: 2, pos: "r" }, { z: MED2.b, nom: `B(${S(MED2.b)})`, g: 2, pos: "u" }, { z: MED2.milieu, nom: "", g: 3 }],
-  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "u" }],
+  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "d" }],
   bac1: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }],
   bac2: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }, { z: B20.a, nom: "*a*", g: 2, pos: "u" }],
   b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 2, pos: "u" }],

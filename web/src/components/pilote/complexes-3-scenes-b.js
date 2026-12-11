@@ -68,7 +68,7 @@ scene("plan", {
     this.txs.forEach((q, i) => { const v = lo + i * pas, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cy - 5, y2: cy + 5 }); if (v) { at(q.t, X(v), cy + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? p.lab : 0; });
     const pasY = y1 - y0 > 9 ? 2 : 1, jlo = Math.ceil(y0 / pasY - 1e-9) * pasY;
     this.tys.forEach((q, i) => { const v = jlo + i * pasY, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cx - 5, x2: cx + 5, y1: Y(v), y2: Y(v) }); at(q.t, cx - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
-    at(this.nomR, X(x1) - 6, cy + ((VUES[p.vue] || {}).nomAudessus ? -14 : 62)); show(this.nomR, p.lab);
+    at(this.nomR, X(x1) - 6, cy + 62); show(this.nomR, p.lab);
     at(this.nomI, cx + 14, PLOT.y0 - 6); this.nomI.setAttribute("text-anchor", "start"); show(this.nomI, p.axeI * p.lab);
     this.oT.setAttribute("text-anchor", "start"); at(this.oT, cx + 10, cy + 26);
     setFx(this.h2, p.sub || "");
@@ -84,7 +84,7 @@ scene("plan", {
     });
     // le rayon du cercle-module, avec son étiquette
     const RY = CI.length && RAYS[p.circ];
-    if (RY) { const a = cnum(RY.a), b = cnum(RY.b), fr = f(RY.g); set(this.rays[0], { x1: X(a.x), y1: Y(a.y), x2: X(a.x + fr * (b.x - a.x)), y2: Y(a.y) }); at(this.rays[1], (X(a.x) + X(b.x)) / 2, Y(a.y) + 34); setFx(this.rays[1], RY.nom); show(this.rays[0], fr > 0 ? 1 : 0); show(this.rays[1], fr >= 1 ? 1 : 0); }
+    if (RY) { const a = cnum(RY.a), b = cnum(RY.b), fr = f(RY.g); set(this.rays[0], { x1: X(a.x), y1: Y(a.y), x2: X(a.x + fr * (b.x - a.x)), y2: Y(a.y) }); at(this.rays[1], (X(a.x) + X(b.x)) / 2, Y(a.y) - 14); setFx(this.rays[1], RY.nom); show(this.rays[0], fr > 0 ? 1 : 0); show(this.rays[1], fr >= 1 ? 1 : 0); }
     else { show(this.rays[0], 0); show(this.rays[1], 0); }
     // les droites, de bord à bord (le clip coupe au cadre)
     const LN = LINES[p.lines] || [];
