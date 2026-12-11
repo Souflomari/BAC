@@ -175,11 +175,11 @@ export function enveloppe(a, lam, theta) {
 }
 
 /* ---------- le montage à ultrasons ---------- */
-export const US = { N: 40e3, v: 340, a: 5e-3 };            // Hz, m·s⁻¹, m
+export const US = { N: 40e3, v: 340, a: 4e-3 };            // Hz, m·s⁻¹, m : la fente du montage (4 mm) n'est pas l'une des trois du document (5, 10, 20 mm)
 US.lam = US.v / US.N;                                       // 8,5 mm
 US.rapport = US.a / US.lam;                                 // 0,59
-US.profil90 = enveloppe(US.a, US.lam, Math.PI / 2);         // ≈ 0,52 : l'amplitude reçue à 90°
-export const DOC = { lam: US.lam, as: [5e-3, 10e-3, 20e-3] };   // les trois fentes du document
+US.profil90 = enveloppe(US.a, US.lam, Math.PI / 2);         // ≈ 0,67 : l'amplitude reçue à 90°
+export const DOC = { lam: US.lam, as: [5e-3, 10e-3, 20e-3] };   // les trois fentes du document : le profil de la plus étroite n'est pas celui que le montage vient de tracer
 DOC.ordre = [1, 2, 0];                                      // (A), (B), (C) : les fentes de 10, 20 et 5 mm, dans un ordre mêlé
 DOC.rapports = DOC.as.map((a) => a / DOC.lam);              // 0,59 ; 1,18 ; 2,35
 

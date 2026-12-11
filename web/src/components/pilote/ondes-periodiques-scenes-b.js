@@ -47,7 +47,7 @@ export function buildCuve(ctx, O, g, S) {
       mur: [E("rect", { class: "s-ink" }, cl), E("rect", { class: "s-ink" }, cl)],
       vib: line(cl, 0, 0, 0, 0, "k-dim", 9),
       cro: line(cl, 0, 0, 0, 0, "k-ink", 3, { "marker-start": "url(#oparw)", "marker-end": "url(#oparw)" }),
-      croT: lab(cl, 0, 0, "*a*", "op-g s-ink", "start", 30),
+      croT: lab(cl, 0, 0, "*a*", "op-g s-ink op-halo", "start", 30),
       rg: line(cl, 0, 0, 0, 0, "k-ink", 3, { "marker-start": "url(#oparw)", "marker-end": "url(#oparw)" }),
       rgT: lab(cl, 0, 0, "*λ*", "op-g s-ink", "start", 30),
       regs: E("path", { class: "k-dim nofill", "stroke-width": 2.5 }, cl),
@@ -65,7 +65,7 @@ export function buildCuve(ctx, O, g, S) {
   S.mSL = lab(S.cuM, 0, 0, "S", "op-g s-ink", "end", 30);
   S.mCote = dbl(S.cuM, "", "k-ink");
   S.mG = [line(S.cuM, 0, 0, 0, 0, "k-dim", 2.5, { "stroke-dasharray": "3 8" }), line(S.cuM, 0, 0, 0, 0, "k-dim", 2.5, { "stroke-dasharray": "3 8" })];
-  S.mCnt = []; for (let k = 0; k < 8; k++) S.mCnt.push({ b: line(S.cuM, 0, 0, 0, 0, "k-a", 5), n: lab(S.cuM, 0, 0, String(k + 1), "op-g s-a", "middle", 28) });
+  S.mCnt = []; for (let k = 0; k < 8; k++) S.mCnt.push({ b: line(S.cuM, 0, 0, 0, 0, "k-a", 5), n: lab(S.cuM, 0, 0, String(k + 1), "op-g s-a op-halo", "middle", 28) });
   S.mEch = lab(S.cuM, 500, 628, "", "op-s s-c", "middle", 22);
   /* les deux bandes (milieu dispersif) */
   S.cuB = E("g", {}, g);
@@ -103,11 +103,11 @@ function arcs(wx, yc, a, lam, rho, P, niv) {
 /** le champ d'une cuve à paroi : l'incident, la paroi, l'ouverture, les crêtes derrière */
 function dessinerParoi(c, P, a, lam, tc, mur, o = {}) {
   const { x, y, w, h } = c, yc = y + h / 2, wx = x + mur, wx7 = wx + 7, aP = (a * P) / 2, lP = lam * P;
-  const incid = [], okL = lP > 2;                  // une longueur d'onde de moins de 2 px (un état de passage d'un fondu) ne se dessine pas
+  const incid = [], incX = [], okL = lP > 2;                  // une longueur d'onde de moins de 2 px (un état de passage d'un fondu) ne se dessine pas
   for (let j = Math.max(0, Math.ceil(tc - 0.5 - 1e-9)); okL && j < 400; j++) {
     const xx = wx - (j + 0.5 - tc) * lP;
     if (xx < x - 4) break;
-    if (xx <= wx - 7) incid.push(`M${xx.toFixed(1)} ${y}V${y + h}`);
+    if (xx <= wx - 7) { incid.push(`M${xx.toFixed(1)} ${y}V${y + h}`); incX.push(xx); }
   }
   c.inc.setAttribute("d", incid.join(""));
   const niv = [[], [], [], []];
@@ -126,17 +126,21 @@ function dessinerParoi(c, P, a, lam, tc, mur, o = {}) {
   const cx = wx - 34;
   c.cro.setAttribute("x1", cx); c.cro.setAttribute("x2", cx); c.cro.setAttribute("y1", (yc - aP).toFixed(1)); c.cro.setAttribute("y2", (yc + aP).toFixed(1));
   c.croT.setAttribute("x", cx - 22); c.croT.setAttribute("y", yc + 10); c.croT.setAttribute("text-anchor", "end");
-  const ry = y + h - 26;
-  c.rg.setAttribute("x1", x + 14); c.rg.setAttribute("x2", (x + 14 + lP).toFixed(1)); c.rg.setAttribute("y1", ry); c.rg.setAttribute("y2", ry);
-  c.rgT.setAttribute("x", (x + 14 + lP / 2).toFixed(1)); c.rgT.setAttribute("y", ry - 14); c.rgT.setAttribute("text-anchor", "middle");
   /* deux règles graduées au centimètre, de part et d'autre de la paroi, et ce qu'on y lit (étape `diffractee-pari`) */
   const bars = [[x + 30, wx - 60], [wx + 60, x + w - 30]], by = y + h - 30, d = [];
   bars.forEach(([b0, b1]) => { d.push(`M${b0} ${by}H${b1}`); for (let xx = b0; xx <= b1 + 1e-6; xx += P) d.push(`M${xx.toFixed(1)} ${by - 9}V${by + 9}`); });
   c.regs.setAttribute("d", o.regs ? d.join("") : ""); c.regs.style.opacity = o.regs ? 1 : 0;
   const av = [], q = Math.max(0, Math.ceil(tc - 0.5 - 1e-9));
-  for (let j = q; j < q + 8; j++) { const xx = wx - (j + 0.5 - tc) * lP; if (xx <= wx - 45 && xx >= x + 20) av.push(xx); }
+  for (let j = q; j < q + 8; j++) { const xx = wx - (j + 0.5 - tc) * lP; if (xx <= wx - 100 && xx >= x + 20) av.push(xx); }
   av.sort((u, v) => v - u);
   if (av.length >= 2) c.mes[0].set(av[1], av[0], yc, `${fr(lam, 1)} cm`);
+  /* la règle de λ : de la crête incidente à la suivante, en bas ; trop petite (moins de 40 unités), elle n'est pas dessinée */
+  const ry = y + h - 26, avR = incX.slice().sort((u, v) => v - u);
+  c.rgOk = lP >= 40 && avR.length >= 2;
+  if (c.rgOk) {
+    c.rg.setAttribute("x1", avR[1].toFixed(1)); c.rg.setAttribute("x2", avR[0].toFixed(1)); c.rg.setAttribute("y1", ry); c.rg.setAttribute("y2", ry);
+    c.rgT.setAttribute("x", ((avR[0] + avR[1]) / 2).toFixed(1)); c.rgT.setAttribute("y", ry - 14); c.rgT.setAttribute("text-anchor", "middle");
+  }
   const rh = [0, 1].map((j) => lam * (tc - j - 0.5)).filter((r) => r > 0).sort((u, v) => u - v);
   const ra = []; for (let j = 0; j < 12; j++) { const r = lam * (tc - j - 0.5); if (r > 0 && r * P < w - mur - 20) ra.push(r); } ra.sort((u, v) => u - v);
   if (ra.length >= 2) c.mes[1].set(wx7 + ra[ra.length - 2] * P, wx7 + ra[ra.length - 1] * P, yc, `${fr(lam, 1)} cm`);
@@ -161,12 +165,12 @@ export function renderCuve(S, p) {
     if (deux) { cadrer(L, 20, 125, 470, 440); cadrer(R, 510, 125, 470, 440); } else cadrer(R, 40, 125, 920, 470);
     dessinerParoi(R, p.P, p.aC, p.lamC, p.tc, deux ? 130 : 300, { regs: p.regs > 0.5, mes: p.mes > 0.5 });
     S.setFx(R.lec, p.ld || ""); sh(R.lec, deux ? 1 : 0);
-    sh(R.croT, p.crochet); sh(R.cro, p.crochet); sh(R.rg, p.rl); sh(R.rgT, p.rl);
+    sh(R.croT, p.crochet); sh(R.cro, p.crochet); sh(R.rg, R.rgOk ? p.rl : 0); sh(R.rgT, R.rgOk ? p.rl : 0);
     sh(L.gr, deux ? 1 : 0);
     if (deux) {
       dessinerParoi(L, p.P, p.aC, p.ref, 11, 130);
       S.setFx(L.lec, p.lg || ""); sh(L.lec, 1);
-      sh(L.croT, p.crochet); sh(L.cro, p.crochet); sh(L.rg, p.rl); sh(L.rgT, p.rl);
+      sh(L.croT, p.crochet); sh(L.cro, p.crochet); sh(L.rg, L.rgOk ? p.rl : 0); sh(L.rgT, L.rgOk ? p.rl : 0);
     }
   } else if (m === "mesure") {
     const P = p.P, lp = p.lamF * P, cx = 380, cy = 360;
@@ -189,7 +193,7 @@ export function renderCuve(S, p) {
   } else if (m === "bandes") {
     [[p.lam1C, p.b1], [p.lam2C, p.b2]].forEach(([lam, tx], i) => {
       const b = S.bB[i], lp = lam * p.P, d = [];
-      for (let xx = 60 + 0.4 * lp; lp > 2 && xx < 960; xx += lp) d.push(`M${xx.toFixed(1)} ${b.y}V${b.y + b.h}`);
+      for (let xx = 60 + 0.4 * lp; lp > 2 && xx < 960; xx += lp) d.push(`M${xx.toFixed(1)} ${b.y}V${b.y + b.h - 52}`);   // le bas de la bande est réservé à l'étiquette
       b.p.setAttribute("d", d.join(""));
       S.setFx(b.l, tx || "");
       b.r.setAttribute("x1", 60 + 0.4 * lp); b.r.setAttribute("x2", (60 + 1.4 * lp).toFixed(1)); b.r.setAttribute("y1", b.y + 56); b.r.setAttribute("y2", b.y + 56);
@@ -220,12 +224,14 @@ export function buildUs(ctx, O, g, S) {
   E("rect", { x: S.uCx - 9, y: 140, width: 18, height: S.uCy - gap / 2 - 140, class: "s-ink" }, g);
   E("rect", { x: S.uCx - 9, y: S.uCy + gap / 2, width: 18, height: 560 - (S.uCy + gap / 2), class: "s-ink" }, g);
   lab(g, S.uCx, 126, `plaque à fente de ${fr(US.a * 1000, 0)} mm`, "op-s s-c", "middle", 22);
+  /* l'arc gradué et le profil ne se dessinent qu'avec la révélation : les montrer avant, c'est donner la réponse */
+  S.uGArc = E("g", {}, g);
   const arc = []; for (let k = 0; k <= 40; k++) { const a = (-80 + (160 * k) / 40) * (Math.PI / 180); arc.push([S.uCx + S.uR * Math.cos(a), S.uCy + S.uR * Math.sin(a)]); }
-  E("path", { d: pathD(arc), class: "k-dim nofill", "stroke-width": 3 }, g);
+  E("path", { d: pathD(arc), class: "k-dim nofill", "stroke-width": 3 }, S.uGArc);
   [-60, -30, 0, 30, 60].forEach((d) => {
     const a = d * (Math.PI / 180), x1 = S.uCx + (S.uR - 8) * Math.cos(a), y1 = S.uCy + (S.uR - 8) * Math.sin(a), x2 = S.uCx + (S.uR + 8) * Math.cos(a), y2 = S.uCy + (S.uR + 8) * Math.sin(a);
-    line(g, x1, y1, x2, y2, "k-dim", 2.5);
-    lab(g, S.uCx + (S.uR + 34) * Math.cos(a), S.uCy + (S.uR + 34) * Math.sin(a) + 8, `${d}°`, "t-sous s-c", "middle", 22);
+    line(S.uGArc, x1, y1, x2, y2, "k-dim", 2.5);
+    lab(S.uGArc, S.uCx + (S.uR + 34) * Math.cos(a), S.uCy + (S.uR + 34) * Math.sin(a) + 8, `${d}°`, "t-sous s-c", "middle", 22);
   });
   S.uR_ = E("g", {}, g);
   E("circle", { r: 15, class: "s-bg k-ink", "stroke-width": 5 }, S.uR_);
@@ -240,9 +246,10 @@ export function buildUs(ctx, O, g, S) {
   S.uOsc = E("path", { class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round" }, g);
   S.uOx = ox; S.uOy = oy; S.uOw = ow; S.uOh = oh;
   const px = 590, py = 380, pw = 370, ph = 190;
-  line(g, px, py + ph, px + pw, py + ph, "k-dim", 2.5); line(g, px, py + ph, px, py, "k-dim", 2.5);
-  lab(g, px + 4, py - 12, "amplitude reçue", "op-s s-c", "start", 22);
-  [-90, -60, -30, 0, 30, 60, 90].forEach((d) => { const x = px + (pw * (d + 90)) / 180; line(g, x, py + ph, x, py + ph + 8, "k-dim", 2.5); if (d % 60 === 0 || d === 0) lab(g, x, py + ph + 34, `${d}°`, "t-sous s-c", "middle", 22); });
+  S.uGPro = E("g", {}, g);
+  line(S.uGPro, px, py + ph, px + pw, py + ph, "k-dim", 2.5); line(S.uGPro, px, py + ph, px, py, "k-dim", 2.5);
+  lab(S.uGPro, px + 4, py - 12, "amplitude reçue", "op-s s-c", "start", 22);
+  [-90, -60, -30, 0, 30, 60, 90].forEach((d) => { const x = px + (pw * (d + 90)) / 180; line(S.uGPro, x, py + ph, x, py + ph + 8, "k-dim", 2.5); if (d % 60 === 0 || d === 0) lab(S.uGPro, x, py + ph + 34, `${d}°`, "t-sous s-c", "middle", 22); });
   S.uPr = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linejoin": "round" }, g);
   S.uPx = px; S.uPy = py; S.uPw = pw; S.uPh = ph;
   S.uPt = E("circle", { r: 8, class: "s-a" }, g);
@@ -254,7 +261,7 @@ export function renderUs(S, p) {
   const x = S.uCx + S.uR * Math.cos(a), y = S.uCy + S.uR * Math.sin(a);
   S.uR_.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
   S.uRL.setAttribute("x", (S.uCx + (S.uR - 34) * Math.cos(a)).toFixed(1)); S.uRL.setAttribute("y", (S.uCy + (S.uR - 34) * Math.sin(a) + 10).toFixed(1));
-  sh(S.uR_, p.place); sh(S.uRL, p.place);
+  sh(S.uR_, p.place); sh(S.uRL, p.place); sh(S.uGArc, p.place); sh(S.uGPro, p.place);
   const amp = (d) => enveloppe(US.a, US.lam, d * (Math.PI / 180));
   /* le signal : une sinusoïde dont l'amplitude suit celle reçue en R */
   const A = p.place > 0.01 ? amp(deg) * (S.uOh / 2 - 22) : 0, q = [];

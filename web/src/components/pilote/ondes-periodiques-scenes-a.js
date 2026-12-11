@@ -163,9 +163,9 @@ scene("corde", {
       /* les crêtes marquées, la cote entre deux crêtes voisines */
       const cs = geste === "sinus" ? cretes(tAff, T, v, L) : [];
       b.dots.forEach((d, k) => { if (cr > 0.5 && cs[k] != null) { d.setAttribute("cx", X(cs[k]).toFixed(1)); d.setAttribute("cy", (yT - H * KY).toFixed(1)); show(d, 1); } else show(d, 0); });
-      if (lam > 0.5 && cs.length >= 2) {
-        const yy = i === 0 ? (deux ? yT + 104 : YCOTE) : yT + 104;
-        b.cote.set(X(cs[0]), X(cs[1]), yy, `${lamNom > 0.5 ? "λ = " : ""}${fr(cs[1] - cs[0], 1)} m`);
+      if (lam > 0.5 && cs.length >= 2 && !(avecFilm && i === 0)) {   // le film occupe la place de la cote : la cote de λ s'efface quand il paraît
+        const yy = i === 0 ? (deux ? yT + 104 : YCOTE) : yT + 104, dl = cs[1] - cs[0];
+        b.cote.set(X(cs[0]), X(cs[1]), yy, `${lamNom > 0.5 ? "λ = " : ""}${fr(dl, dl < 0.95 ? 2 : 1)} m`);
         show(b.cote.g, 1);
       } else show(b.cote.g, 0);
       /* la crête peinte : elle suit l'onde depuis l'instant tp */
@@ -176,7 +176,7 @@ scene("corde", {
       b.ptr.setAttribute("cx", vis ? X(xp).toFixed(1) : 0); b.ptr.setAttribute("cy", (yT - H * KY).toFixed(1)); show(b.ptr, vis ? 1 : 0);
       /* la flèche « d m en T s » de la crête peinte */
       if (suivi > 0.01 && x0 != null && xp != null && xp > x0 + 1e-6) {
-        const yy = i === 0 && !deux ? YCOTE + 58 : yT + 104, fini = Math.abs(t - tp) >= 0 && suivi > 0.99;
+        const yy = i === 0 && !deux ? YCOTE + 58 : yT + (i === 0 ? 84 : 104), fini = Math.abs(t - tp) >= 0 && suivi > 0.99;
         b.arr.set(X(x0), X(xp), yy, fini ? `${fr(xp - x0, 1)} m en ${fr(t - tp, 2)} s` : "");
         show(b.arr.g, suivi);
         setT(b.vt, (X(x0) + X(xp)) / 2, yy - 20); setFx(b.vt, p.vt > 0.5 && i === 0 ? "λ = *v*·*T*" : ""); show(b.vt, p.vt > 0.5 && i === 0 ? 1 : 0);

@@ -57,7 +57,7 @@ scene("courbe", {
     lab(B, this.bX0 + 14, this.bY0 + 30, "*y*_{M} (mm)", "op-s s-c", "start", 22);
     const m = []; for (let k = 0; k <= 400; k++) { const ms = (k * S22.tmax) / 400; m.push([bx(ms), by(ms <= S22.T0 ? 0 : S22.amp * Math.sin((2 * Math.PI * (ms - S22.T0)) / S22.T))]); }
     E("path", { d: pathD(m), class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round" }, B);
-    this.bRep = dbl(B, `*T* = ${fr(S22.T, 0)} ms`, "k-a");
+    this.bRep = dbl(B, `*T* = ${fr(S22.T, 0)} ms`, "k-a", "bas");
     this.bG = [line(B, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" }), line(B, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" })];
     this.bTau = dbl(B, `*τ* = ${fr(S22.tau, 0)} ms`, "k-a");
     this.bTg = line(B, 0, 0, 0, 0, "k-a", 2.5, { "stroke-dasharray": "3 8" });
@@ -82,7 +82,7 @@ scene("courbe", {
     show(this.gT, p.jeu === "trois" ? 1 : 0); show(this.gB, p.jeu === "bac22r" ? 1 : 0); show(this.gP, p.jeu === "profil" ? 1 : 0);
     if (p.jeu === "trois") { this.tCer.forEach((c, i) => show(c, i < 2 ? p.ok : 0)); }
     else if (p.jeu === "bac22r") {
-      const bx = this.bx, by = this.by, yy = by(-6) + 40;
+      const bx = this.bx, by = this.by, yy = by(S22.amp) - 16;   // la flèche de T au-dessus des deux maximums, dans le cadre, loin des graduations
       const m1 = S22.max1, m2 = S22.max2;
       setL(this.bG[0], bx(m1), by(S22.amp), bx(m1), yy); setL(this.bG[1], bx(m2), by(S22.amp), bx(m2), yy);
       this.bRep.set(bx(m1), bx(m2), yy, null); show(this.bRep.g, p.rep); show(this.bG[0], p.rep); show(this.bG[1], p.rep);

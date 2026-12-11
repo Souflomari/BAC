@@ -52,3 +52,13 @@
 
 /* Au changement de scène : coupe franche, sans fondu (deux figures superposées sinon). */
 .pilote[data-pilote="ondes-periodiques"] .scene { transition: none; }
+
+/* une étiquette posée sur des traits (crêtes) : un halo de la couleur du fond la garde lisible */
+.pilote[data-pilote="ondes-periodiques"] [data-pilote-scene] .op-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 9px; stroke-linejoin: round; }
+
+/* téléphone : le titre est la seule ligne de la barre à ne pas passer à la ligne (white-space: nowrap dans pilote.css,
+   feuille PARTAGÉE) ; il faisait déborder la page de 28 px. On le laisse passer à la ligne ici seulement. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="ondes-periodiques"] .pilote-titre { white-space: normal; flex-wrap: wrap; min-width: 0; }
+  .pilote[data-pilote="ondes-periodiques"] .pilote-barre { min-width: 0; }
+}

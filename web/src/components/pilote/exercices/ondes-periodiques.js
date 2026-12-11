@@ -127,31 +127,33 @@ export const EXERCICES = [
     titre: "Période, fréquence, onde sinusoïdale, diffraction, milieu dispersif",
     niveau: 1,
     capacites: C("1.1.2.1", "1.1.2.2", "1.1.2.4", "1.1.2.5", "1.1.2.6"),
-    erreurs: ["condition de diffraction inversée", "la diffraction change λ, N ou v", "dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "toute onde périodique prise pour sinusoïdale", "toute répétition prise pour périodique", "T et λ confondues", "N et T confondues"],
+    erreurs: ["condition de diffraction inversée", "condition de diffraction trop restrictive", "forme de l’onde diffractée mal décrite", "la diffraction change λ, N ou v", "dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "toute onde périodique prise pour sinusoïdale", "toute répétition prise pour périodique", "T et λ confondues", "N et T confondues", "période prise pour une grandeur qui change avec la distance", "N prise pour un nombre de crêtes par mètre", "distance parcourue depuis la source prise pour λ"],
     gen(h) {
       const POOL = [
         { q: "Une onde progressive périodique est une onde dont la source…", ok: "répète le même mouvement à intervalles de temps égaux",
-          faux: [{ t: "a une élongation sinusoïdale en fonction du temps", fb: "Tu as pris périodique pour sinusoïdal. Une source qui répète une bosse à intervalles égaux donne aussi une onde périodique.", erreur: "toute onde périodique prise pour sinusoïdale" }, { t: "répète un mouvement quelconque, même irrégulier", fb: "Tu as pris toute répétition pour périodique. Les durées entre deux répétitions doivent être égales.", erreur: "toute répétition prise pour périodique" }], sujet: "onde périodique" },
-        { q: "Une onde progressive sinusoïdale est…", ok: "une onde périodique dont la source a une élongation sinusoïdale du temps",
-          faux: [{ t: "toute onde dont la source répète un mouvement", fb: "Tu as pris toute onde périodique pour sinusoïdale. Il faut de plus que l’élongation de la source soit sinusoïdale.", erreur: "toute onde périodique prise pour sinusoïdale" }, { t: "une onde dont la période change avec la distance", fb: "La période est celle de la source : elle ne change pas avec la distance.", erreur: "T et λ confondues" }], sujet: "onde sinusoïdale" },
-        { q: "La période $T$ d’une onde est…", ok: "la durée au bout de laquelle le mouvement de la source se répète",
-          faux: [{ t: "la distance entre deux crêtes consécutives", fb: "Tu as décrit la longueur d’onde $\\lambda$. La période est une durée.", erreur: "T et λ confondues" }, { t: "le nombre de répétitions du mouvement par seconde", fb: "Tu as décrit la fréquence $N$. La période est l’inverse : une durée.", erreur: "N et T confondues" }], sujet: "période" },
+          faux: [{ t: "a une élongation sinusoïdale en fonction du temps", fb: "Tu as pris périodique pour sinusoïdal. Une source qui répète une bosse à intervalles égaux donne aussi une onde périodique.", erreur: "toute onde périodique prise pour sinusoïdale" }, { t: "répète un mouvement quelconque, même irrégulier", fb: "Tu as pris toute répétition pour périodique. Les durées entre deux répétitions doivent être égales.", erreur: "toute répétition prise pour périodique" }], sujet: "onde périodique", g: "definition" },
+        { q: "Une onde progressive sinusoïdale est…", ok: "une onde dont la source a une élongation sinusoïdale",
+          faux: [{ t: "toute onde dont la source répète un mouvement", fb: "Tu as pris toute onde périodique pour sinusoïdale. Il faut de plus que l’élongation de la source soit sinusoïdale.", erreur: "toute onde périodique prise pour sinusoïdale" }, { t: "une onde dont la période change avec la distance", fb: "La période est celle de la source : elle ne change pas avec la distance.", erreur: "période prise pour une grandeur qui change avec la distance" }], sujet: "onde sinusoïdale", g: "definition" },
+        { q: "La période $T$ d’une onde est…", ok: "la plus petite durée au bout de laquelle le mouvement de la source se répète",
+          faux: [{ t: "la distance entre deux crêtes consécutives", fb: "Tu as décrit la longueur d’onde $\\lambda$. La période est une durée.", erreur: "T et λ confondues" }, { t: "le nombre de répétitions du mouvement par seconde", fb: "Tu as décrit la fréquence $N$. La période est l’inverse : une durée.", erreur: "N et T confondues" }], sujet: "période", g: "TN" },
         { q: "La fréquence $N$ d’une onde périodique est…", ok: "le nombre de périodes par seconde, en hertz",
-          faux: [{ t: "la durée d’une période, en secondes", fb: "Tu as décrit la période $T$. La fréquence est son inverse.", erreur: "N et T confondues" }, { t: "le nombre de crêtes par mètre, en hertz", fb: "Un nombre de crêtes par mètre est l’inverse d’une longueur d’onde, pas une fréquence.", erreur: "T et λ confondues" }], sujet: "fréquence" },
+          faux: [{ t: "la durée d’une période, en secondes", fb: "Tu as décrit la période $T$. La fréquence est son inverse.", erreur: "N et T confondues" }, { t: "le nombre de crêtes par mètre, en hertz", fb: "Un nombre de crêtes par mètre est l’inverse d’une longueur d’onde, pas une fréquence.", erreur: "N prise pour un nombre de crêtes par mètre" }], sujet: "fréquence", g: "TN" },
         { q: "La longueur d’onde est…", ok: "la distance parcourue par l’onde pendant une période",
-          faux: [{ t: "la durée entre deux crêtes consécutives en un point", fb: "Tu as décrit la période $T$. La longueur d’onde est une distance.", erreur: "T et λ confondues" }, { t: "la distance parcourue par l’onde depuis la source", fb: "Tu as pris la distance déjà parcourue pour la longueur d’onde. Elle se mesure pendant une seule période.", erreur: "T et λ confondues" }], sujet: "longueur d’onde" },
+          faux: [{ t: "la durée entre deux crêtes consécutives en un point", fb: "Tu as décrit la période $T$. La longueur d’onde est une distance.", erreur: "T et λ confondues" }, { t: "la distance parcourue par l’onde depuis la source", fb: "Tu as pris la distance déjà parcourue pour la longueur d’onde. Elle se mesure pendant une seule période.", erreur: "distance parcourue depuis la source prise pour λ" }], sujet: "longueur d’onde" },
         { q: "Lors de la diffraction d’une onde, la fréquence, la longueur d’onde et la célérité…", ok: "ne sont pas modifiées",
-          faux: [{ t: "sont toutes modifiées", fb: "La diffraction change la forme de l’onde, pas ses grandeurs : $N$, $\\lambda$ et $v$ restent ce qu’elles étaient.", erreur: "la diffraction change λ, N ou v" }, { t: "ne changent pas, sauf la longueur d’onde", fb: "La longueur d’onde ne change pas non plus : $\\lambda = v/N$ avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }], sujet: "onde diffractée" },
+          faux: [{ t: "sont toutes modifiées", fb: "La diffraction change la forme de l’onde, pas ses grandeurs : $N$, $\\lambda$ et $v$ restent ce qu’elles étaient.", erreur: "la diffraction change λ, N ou v" }, { t: "ne changent pas, sauf la longueur d’onde", fb: "La longueur d’onde ne change pas non plus : $\\lambda = v/N$ avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }], sujet: "onde diffractée", g: "invariants" },
         { q: "Une onde de longueur d’onde $\\lambda$ rencontre une ouverture de largeur $a$. La diffraction est nette quand…", ok: "$a$ est inférieure ou égale à $\\lambda$",
-          faux: [{ t: "$a$ est très supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit.", erreur: "condition de diffraction inversée" }, { t: "$a$ est supérieure à $\\lambda$", fb: "La condition est $a \\leqslant \\lambda$ : une ouverture plus large que $\\lambda$ laisse passer l’onde sans l’étaler beaucoup.", erreur: "condition de diffraction inversée" }], sujet: "condition de diffraction" },
+          faux: [{ t: "$a$ est supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit. La condition est $a \\leqslant \\lambda$.", erreur: "condition de diffraction inversée" }, { t: "$a$ est très inférieure à $\\lambda$, et seulement alors", fb: "La condition est $a \\leqslant \\lambda$, pas seulement $a$ très inférieure à $\\lambda$ : à $a=\\lambda$, la diffraction est déjà nette.", erreur: "condition de diffraction trop restrictive" }], sujet: "condition de diffraction" },
         { q: "« Dans un même milieu, la diffraction modifie la longueur d’onde. » Cette affirmation est…", ok: "fausse : $\\lambda$ ne change pas",
-          faux: [{ t: "vraie : l’onde ressort plus serrée de la fente", fb: "L’onde ne ressort pas plus serrée : ses crêtes restent espacées de $\\lambda = v/N$, avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }, { t: "vraie : la célérité augmente dans la fente", fb: "La célérité dépend du milieu, le même des deux côtés de la fente.", erreur: "la diffraction change λ, N ou v" }], sujet: "la diffraction ne change pas λ" },
+          faux: [{ t: "vraie : l’onde ressort plus serrée de la fente", fb: "L’onde ne ressort pas plus serrée : ses crêtes restent espacées de $\\lambda = v/N$, avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }, { t: "vraie : la célérité augmente dans la fente", fb: "La célérité dépend du milieu, le même des deux côtés de la fente.", erreur: "la diffraction change λ, N ou v" }], sujet: "la diffraction ne change pas λ", g: "invariants" },
         { q: "Un milieu est dispersif si…", ok: "la célérité de l’onde y dépend de sa période",
           faux: [{ t: "l’onde y est amortie au cours de sa propagation", fb: "Tu confonds dispersif et amortissant. Dispersif parle de la célérité, pas de l’amplitude.", erreur: "dispersif pris pour amortissant" }, { t: "la fréquence de l’onde y change en chemin", fb: "La fréquence est fixée par la source : elle ne change pas en chemin, même dans un milieu dispersif.", erreur: "la fréquence change dans un milieu dispersif" }], sujet: "milieu dispersif" },
         { q: "Derrière une ouverture étroite, les crêtes de l’onde diffractée sont…", ok: "des arcs de cercle centrés sur l’ouverture",
-          faux: [{ t: "des droites parallèles à la paroi", fb: "Tu as gardé la forme de l’onde incidente. Derrière une ouverture étroite, l’onde diffractée est circulaire.", erreur: "condition de diffraction inversée" }, { t: "des arcs de cercle centrés sur la source", fb: "Les arcs sont centrés sur l’ouverture, qui joue le rôle d’une nouvelle source.", erreur: "condition de diffraction inversée" }], sujet: "onde diffractée circulaire" },
+          faux: [{ t: "des droites parallèles à la paroi", fb: "Tu as gardé la forme de l’onde incidente. Derrière une ouverture étroite, l’onde diffractée est circulaire.", erreur: "forme de l’onde diffractée mal décrite" }, { t: "des arcs de cercle centrés sur la source", fb: "Les arcs sont centrés sur l’ouverture, qui joue le rôle d’une nouvelle source.", erreur: "forme de l’onde diffractée mal décrite" }], sujet: "onde diffractée circulaire" },
       ];
-      const ch = h.melange(POOL).slice(0, 3);
+      /* une seule question par groupe de notions : l'une ne doit pas donner la réponse de l'autre */
+      const ch = [], vus = new Set();
+      for (const c of h.melange(POOL)) { if (c.g && vus.has(c.g)) continue; if (c.g) vus.add(c.g); ch.push(c); if (ch.length === 3) break; }
       return {
         enonce: "<p>Trois questions de cours sur les ondes progressives périodiques.</p>",
         questions: ch.map((c) => qcm(h, c.q, c.ok, c.faux, c.sujet)),
@@ -187,19 +189,23 @@ export const EXERCICES = [
           { v: parT ? mi.v * Tms * mi.fu : lamU * (N >= 1000 ? 1000 : 1), fb: parT ? "Tu as gardé la période en millisecondes : convertis-la en secondes." : "Tu as gardé la fréquence en kilohertz : convertis-la en hertz.", erreur: "kHz, ms ou cm non convertis" },
         ]), "λ = v/N");
       const v2 = h.pick([0.5, 2, 4]);
-      const forme = h.int(0, 2);
-      let q2;
+      /* la question 2 ne redemande ni la grandeur donnée, ni la longueur d'onde de la question 1 */
+      const forme = parT ? h.pick([0, 2]) : h.pick([0, 1]);
+      let q2, corr2;
       if (forme === 0) {
         /* la même source dans un autre milieu */
         const lam2 = (mi.v * v2) / N * mi.fu;
         q2 = nombre(`La même source est maintenant plongée dans un autre milieu où la célérité est $${nb(v2, 1)}$ fois celle d’avant. Que vaut $\\lambda$, en ${mi.lu} ?`, lam2, TOL, mi.lu, "La fréquence est celle de la source : elle ne change pas d’un milieu à l’autre.",
           pieges(lam2, TOL, [{ v: lamU, fb: "Tu as gardé la longueur d’onde d’avant. Elle dépend du milieu : $\\lambda=v/N$ avec une autre célérité.", erreur: "λ inchangée d’un milieu à l’autre" }, { v: lamU / v2, fb: "Tu as divisé par le facteur au lieu de multiplier : $\\lambda$ est proportionnelle à $v$ à $N$ fixée.", erreur: "λ = v·N au lieu de v/N" }]), "λ change avec le milieu, N ne change pas");
+        corr2 = [{ tex: `\\lambda'=\\dfrac{v'}{N}=\\dfrac{${nb(mi.v * v2, 3)}}{${nb(N, 0)}}=${nb(lam2 / mi.fu, 6)}\\ ${m("m")}=${nb(lam2, 3)}\\ ${m(mi.lu)}`, r: "la fréquence est celle de la source, la célérité est celle du nouveau milieu" }];
       } else if (forme === 1) {
-        q2 = nombre(`Une longueur d’onde de $${nb(lamU, 3)}\\ ${m(mi.lu)}$ correspond à une célérité $v$. Quelle est la période $T$, en millisecondes, de la source ?`, Tms, TOL, "ms", "$T=\\dfrac{\\lambda}{v}$, avec $\\lambda$ en mètres.",
-          pieges(Tms, TOL, [{ v: 1 / Tms, fb: "Tu as donné l’inverse de la période en millisecondes. $T=\\lambda/v$ : une longueur sur une célérité.", erreur: "T et λ confondues" }, { v: Tms / 1000, fb: "Tu as laissé la période en secondes. La question demande des millisecondes.", erreur: "kHz, ms ou cm non convertis" }]), "T = λ/v");
+        q2 = nombre("Quelle est la période $T$ de la source, en millisecondes ?", Tms, TOL, "ms", "$T=\\dfrac{1}{N}$, avec $N$ en hertz.",
+          pieges(Tms, TOL, [{ v: T, fb: "Tu as laissé la période en secondes. La question demande des millisecondes.", erreur: "kHz, ms ou cm non convertis" }, { v: N, fb: "Tu as recopié la fréquence comme une période. La période est l’inverse de la fréquence.", erreur: "N et T confondues" }]), "T = 1/N");
+        corr2 = [{ tex: `T=\\dfrac{1}{N}=\\dfrac{1}{${nb(N, 0)}}=${nb(T, 6)}\\ ${m("s")}=${nb(Tms, 3)}\\ ${m("ms")}`, r: "$N$ en hertz, puis des millisecondes" }];
       } else {
-        q2 = nombre(`Pour la même longueur d’onde de $${nb(lamU, 3)}\\ ${m(mi.lu)}$, quelle est la fréquence $N$, en hertz ?`, N, TOL, "Hz", "$N=\\dfrac{v}{\\lambda}$, avec $\\lambda$ en mètres.",
-          pieges(N, TOL, [{ v: mi.v * lamU, fb: "Tu as multiplié la célérité par la longueur d’onde. La fréquence est la célérité divisée par la longueur d’onde.", erreur: "λ = v·N au lieu de v/N" }, { v: N / 1000, fb: "Tu as donné la fréquence en kilohertz alors que la question demande des hertz.", erreur: "kHz, ms ou cm non convertis" }]), "N = v/λ");
+        q2 = nombre("Quelle est la fréquence $N$ de la source, en hertz ?", N, TOL, "Hz", "$N=\\dfrac{1}{T}$, avec $T$ en secondes.",
+          pieges(N, TOL, [{ v: 1 / Tms, fb: "Tu as pris l’inverse de la période en millisecondes sans convertir. $T$ doit être en secondes.", erreur: "kHz, ms ou cm non convertis" }, { v: T, fb: "Tu as recopié la période en secondes comme une fréquence. La fréquence est l’inverse de la période.", erreur: "N et T confondues" }]), "N = 1/T");
+        corr2 = [{ tex: `N=\\dfrac{1}{T}=\\dfrac{1}{${nb(T, 6)}}=${nb(N, 0)}\\ ${m("Hz")}`, r: "$T$ en secondes" }];
       }
       return {
         enonce: `<p>Une source émet une onde progressive sinusoïdale ${mi.n}, de célérité $v=${nb(mi.v, 3)}\\ ${UV}$, avec ${don}.</p>`,
@@ -207,6 +213,7 @@ export const EXERCICES = [
         correction: [
           parT ? { tex: `\\lambda=v\\,T=${nb(mi.v, 3)}\\times${nb(T, 6)}=${nb(lam, 6)}\\ ${m("m")}`, r: "pendant une période, l’onde avance d’une longueur d’onde" } : { tex: `\\lambda=\\dfrac{v}{N}=\\dfrac{${nb(mi.v, 3)}}{${nb(N, 0)}}=${nb(lam, 6)}\\ ${m("m")}`, r: "avec $N$ en hertz" },
           { t: `Soit $\\lambda=${nb(lamU, 3)}\\ ${m(mi.lu)}$.` },
+          ...corr2,
         ],
       };
     },
@@ -218,7 +225,7 @@ export const EXERCICES = [
     titre: "Lire une photo de l’onde : λ, v, retard",
     niveau: 3,
     capacites: [...C("1.1.2.2", "1.1.2.3"), ...C("1.1.1.6")],
-    erreurs: ["crêtes comptées au lieu des intervalles", "cote non divisée", "échelle oubliée", "τ/T pris pour τ", "d/T au lieu de d/λ", "kHz, ms ou cm non convertis"],
+    erreurs: ["crêtes comptées au lieu des intervalles", "cote non divisée", "échelle oubliée", "τ/T pris pour τ", "d/T au lieu de d/λ", "kHz, ms ou cm non convertis", "v = λ/N au lieu de λ·N", "v/d au lieu de d/v"],
     gen(h) {
       const forme = h.int(0, 1);   // 0 : coupe verticale (2017 N, 2019 N) ; 1 : aspect de la cuve (2020 N)
       const t = tire(() => {
@@ -239,24 +246,24 @@ export const EXERCICES = [
           ...(fe === 1 ? [] : [{ v: figc / kk, fb: "Tu as oublié l’échelle de la figure : ce que tu lis sur la figure n’est pas la longueur réelle.", erreur: "échelle oubliée" }]),
         ]), "λ sur plusieurs intervalles, puis échelle");
       const q2 = nombre(`En déduire la célérité $v$ de l’onde, en $${UV}$.`, v, LU, "m·s⁻¹", "$v=\\lambda\\,N$, avec $\\lambda$ en mètres.",
-        pieges(v, LU, [{ v: (lam / 100) / N, fb: "Tu as divisé la longueur d’onde par la fréquence. La célérité est $\\lambda\\times N$.", erreur: "d/T au lieu de d/λ" }, { v: lam * N, fb: "Tu as gardé $\\lambda$ en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$. Convertis en mètres.", erreur: "kHz, ms ou cm non convertis" }]), "v = λ·N");
+        pieges(v, LU, [{ v: (lam / 100) / N, fb: "Tu as divisé la longueur d’onde par la fréquence. La célérité est $\\lambda\\times N$.", erreur: "v = λ/N au lieu de λ·N" }, { v: lam * N, fb: "Tu as gardé $\\lambda$ en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$. Convertis en mètres.", erreur: "kHz, ms ou cm non convertis" }]), "v = λ·N");
       let q3, q4, corr;
       if (forme === 0) {
         /* M est le front de l'onde : τ en fonction de T, puis en millisecondes */
-        q3 = nombre("Le point M est le front de l’onde. Exprimer le retard $\\tau$ de M sur S sous la forme $\\tau=x\\,T$ : que vaut $x$ ?", mm, LU, "", "Combien de longueurs d’onde y a-t-il entre S et M ? Chaque longueur d’onde représente une période de retard.",
-          pieges(mm, LU, [{ v: mm * lam / 100 / (1 / N), fb: "Tu as calculé la distance SM divisée par la période : il faut la diviser par la longueur d’onde.", erreur: "d/T au lieu de d/λ" }, { v: mm / N * 1000, fb: "Tu as donné le retard en millisecondes à la place du nombre de périodes.", erreur: "τ/T pris pour τ" }]), "τ = (d/λ)·T");
-        q4 = nombre("Calculer ce retard $\\tau$, en millisecondes.", (mm / N) * 1000, LU, "ms", "$\\tau=x\\,T$, avec $T=1/N$.",
-          pieges((mm / N) * 1000, LU, [{ v: mm * 1000 / N / 1000, fb: "Tu as laissé le retard en secondes : la question demande des millisecondes.", erreur: "kHz, ms ou cm non convertis" }, { v: (1000 / N), fb: "Tu as donné une seule période. Le retard vaut $x$ périodes.", erreur: "τ/T pris pour τ" }]), "τ en millisecondes");
+        q3 = nombre("Le point M est le front de l’onde. Exprimer le retard $\\tau$ de M sur S sous la forme $\\tau=x\\,T$ : que vaut $x$ ?", mm, { abs: 0.1 }, "", "Combien de longueurs d’onde y a-t-il entre S et M ? Chaque longueur d’onde représente une période de retard.",
+          pieges(mm, { abs: 0.1 }, [{ v: mm * lam / 100 / (1 / N), fb: "Tu as calculé la distance SM divisée par la période : il faut la diviser par la longueur d’onde.", erreur: "d/T au lieu de d/λ" }, { v: mm / N * 1000, fb: "Tu as donné le retard en millisecondes à la place du nombre de périodes.", erreur: "τ/T pris pour τ" }]), "τ = (d/λ)·T");
+        q4 = nombre("Calculer ce retard $\\tau$, en millisecondes.", (mm / N) * 1000, { rel: 0.04 }, "ms", "$\\tau=x\\,T$, avec $T=1/N$.",
+          pieges((mm / N) * 1000, { rel: 0.04 }, [{ v: mm * 1000 / N / 1000, fb: "Tu as laissé le retard en secondes : la question demande des millisecondes.", erreur: "kHz, ms ou cm non convertis" }, { v: (1000 / N), fb: "Tu as donné une seule période. Le retard vaut $x$ périodes.", erreur: "τ/T pris pour τ" }]), "τ en millisecondes");
         corr = [{ tex: `\\lambda=\\dfrac{${nb(fig, 2)}\\times${nb(fe, 1)}}{${nb(k, 0)}}=${nb(lam, 2)}\\ ${m("cm")}`, r: "la cote couvre $k$ intervalles ; on applique l’échelle" }, { tex: `v=\\lambda\\,N=${nb(lam / 100, 4)}\\times${nb(N, 0)}=${nb(v, 3)}\\ ${UV}`, r: "$\\lambda$ en mètres" }, { tex: `\\tau=\\dfrac{SM}{v}=\\dfrac{SM}{\\lambda}\\,T=${nb(mm, 2)}\\,T=${nb((mm / N) * 1000, 1)}\\ ${m("ms")}`, r: "M est à $SM/\\lambda$ longueurs d’onde de S" }];
-        return { enonce: `<p>On crée en un point S de la surface de l’eau une onde progressive sinusoïdale de fréquence $N=${nb(N, 0)}\\ ${m("Hz")}$. La figure représente une coupe verticale de la surface de l’eau à un instant $t$ ; le point M est le front de l’onde.</p>`, figure: svgf, questions: [q1, q2, q3, q4], correction: corr };
+        return { enonce: `<p>On crée en un point S de la surface de l’eau une onde progressive sinusoïdale de fréquence $N=${nb(N, 0)}\\ ${m("Hz")}$. La figure représente une coupe verticale de la surface de l’eau à un instant $t$ ; le point M est le front de l’onde.${fe === 1 ? "" : " La cote indique la longueur mesurée sur la figure."}</p>`, figure: svgf, questions: [q1, q2, q3, q4], correction: corr };
       }
       const d = h.pick([2, 3, 4, 5]), vv = v, tau = d / 100 / vv, enT = (d / lam);
       q3 = nombre(`On considère un point M à la distance $d=${nb(d, 0)}\\ ${m("cm")}$ de S. Calculer le retard $\\tau$ de M sur S, en secondes.`, tau, LU, "s", "$\\tau=\\dfrac{d}{v}$, avec $d$ en mètres.",
-        pieges(tau, LU, [{ v: d / vv, fb: "Tu as gardé $d$ en centimètres : convertis-le en mètres.", erreur: "kHz, ms ou cm non convertis" }, { v: vv / (d / 100), fb: "Tu as divisé la célérité par la distance. Un retard est la distance divisée par la célérité.", erreur: "d/T au lieu de d/λ" }]), "τ = d/v");
+        pieges(tau, LU, [{ v: d / vv, fb: "Tu as gardé $d$ en centimètres : convertis-le en mètres.", erreur: "kHz, ms ou cm non convertis" }, { v: vv / (d / 100), fb: "Tu as divisé la célérité par la distance. Un retard est la distance divisée par la célérité.", erreur: "v/d au lieu de d/v" }]), "τ = d/v");
       q4 = nombre("Exprimer ce retard en nombre de périodes : $\\tau=x\\,T$. Que vaut $x$ ?", enT, LU, "", "$x=\\dfrac{\\tau}{T}=\\dfrac{d}{\\lambda}$.",
         pieges(enT, LU, [{ v: tau, fb: "Tu as redonné le retard en secondes. Il faut le diviser par la période.", erreur: "τ/T pris pour τ" }, { v: d / 100 * N, fb: "Tu as multiplié $d$ par la fréquence sans diviser par la célérité. Pense à $d/\\lambda$.", erreur: "d/T au lieu de d/λ" }]), "τ en périodes");
       corr = [{ tex: `\\lambda=\\dfrac{${nb(figc, 2)}\\times${nb(fe, 1)}}{${nb(kk, 0)}}=${nb(lam, 2)}\\ ${m("cm")}`, r: "la cote couvre $k$ intervalles ; on applique l’échelle" }, { tex: `v=\\lambda\\,N=${nb(lam / 100, 4)}\\times${nb(N, 0)}=${nb(v, 3)}\\ ${UV}`, r: "$\\lambda$ en mètres" }, { tex: `\\tau=\\dfrac{d}{v}=\\dfrac{${nb(d / 100, 3)}}{${nb(v, 3)}}=${nb(tau, 4)}\\ ${m("s")}`, r: "$d$ en mètres" }, { tex: `x=\\dfrac{d}{\\lambda}=\\dfrac{${nb(d, 0)}}{${nb(lam, 2)}}=${nb(enT, 2)}`, r: "le retard en périodes" }];
-      return { enonce: `<p>Une pointe S crée à la surface de l’eau une onde progressive sinusoïdale de fréquence $N=${nb(N, 0)}\\ ${m("Hz")}$. La figure reproduit l’aspect de la surface de l’eau à un instant $t_1$ ; les lignes circulaires représentent les crêtes.</p>`, figure: svgf, questions: [q1, q2, q3, q4], correction: corr };
+      return { enonce: `<p>Une pointe S crée à la surface de l’eau une onde progressive sinusoïdale de fréquence $N=${nb(N, 0)}\\ ${m("Hz")}$. La figure reproduit l’aspect de la surface de l’eau à un instant $t_1$ ; les lignes circulaires représentent les crêtes.${fe === 1 ? "" : " La cote indique la longueur mesurée sur la figure."}</p>`, figure: svgf, questions: [q1, q2, q3, q4], correction: corr };
     },
   },
 
@@ -266,13 +273,13 @@ export const EXERCICES = [
     titre: "Le film d’un point : T, N, retard, célérité, longueur d’onde",
     niveau: 3,
     capacites: C("1.1.2.1", "1.1.2.3", "1.1.1.5"),
-    erreurs: ["demi-période prise pour la période", "deux périodes prises pour une", "retard lu au premier maximum", "distance L prise pour λ", "kHz, ms ou cm non convertis"],
+    erreurs: ["demi-période prise pour la période", "deux périodes prises pour une", "retard lu au premier maximum", "distance L prise pour λ", "kHz, ms ou cm non convertis", "rapport inversé"],
     gen(h) {
       const t = tire(() => {
         const T = h.pick([10, 20, 20, 40]), tau = h.pick([5, 10, 15]), L = h.pick([1.5, 2.0, 2.5, 3.0, 5.0]);
         return { T, tau, L };
       }, (s) => { const v = (s.L / 100) / (s.tau / 1000); return v <= 6 && v >= 0.2 && Math.abs(v * 4 - Math.round(v * 4)) < 1e-9; });
-      const { T, tau, L } = t, tmax = tau + 2 * T > 60 ? 60 : Math.max(50, Math.ceil((tau + 2 * T) / 10) * 10);
+      const { T, tau, L } = t, tmax = Math.max(50, Math.ceil((tau + 1.25 * T + 5) / 10) * 10);   // le second maximum (τ + 5T/4) tient dans le cadre, avec une marge
       const N = 1000 / T, v = (L / 100) / (tau / 1000), lam = v * (T / 1000) * 100;
       const q1 = nombre("Déterminer la période $T$ de l’onde, en millisecondes.", T, LU, "ms", "Compare deux instants où M est dans le même état, par exemple deux maximums consécutifs.",
         pieges(T, LU, [{ v: T / 2, fb: "Tu as pris la durée d’un maximum au minimum, une demi-période. $T$ va d’un maximum au maximum suivant.", erreur: "demi-période prise pour la période" }, { v: 2 * T, fb: "Tu as pris deux périodes pour une. Une période va d’un maximum au maximum suivant.", erreur: "deux périodes prises pour une" }]), "T lue d’un maximum au suivant");
@@ -281,7 +288,7 @@ export const EXERCICES = [
       const q3 = nombre("Lire sur la courbe le retard temporel $\\tau$ de M par rapport à S, en millisecondes.", tau, LU, "ms", "Le retard est la durée pendant laquelle M reste immobile avant de bouger.",
         pieges(tau, LU, [{ v: tau + T / 4, fb: "Tu as lu l’instant du premier maximum. Le retard est l’instant où M se met à bouger, le début du mouvement.", erreur: "retard lu au premier maximum" }]), "τ lu au début du mouvement");
       const q4 = nombre(`$L=${nb(L, 1)}\\ ${m("cm")}$ est la distance de M à la source. Calculer la célérité $v$, en $${UV}$.`, v, LU, "m·s⁻¹", "$v=\\dfrac{L}{\\tau}$, avec $L$ en mètres et $\\tau$ en secondes.",
-        pieges(v, LU, [{ v: (L / 100) / (tau / 1000) / 100, fb: "Tu as écrit $L$ en centimètres divisés par des millisecondes sans convertir. Convertis en mètres et en secondes.", erreur: "kHz, ms ou cm non convertis" }, { v: (tau / 1000) / (L / 100), fb: "Tu as divisé le retard par la distance. Une célérité est une distance divisée par une durée.", erreur: "kHz, ms ou cm non convertis" }]), "v = L/τ");
+        pieges(v, LU, [{ v: L / tau, fb: "Tu as écrit $L$ en centimètres divisés par des millisecondes sans convertir. Convertis en mètres et en secondes.", erreur: "kHz, ms ou cm non convertis" }, { v: (tau / 1000) / (L / 100), fb: "Tu as divisé le retard par la distance. Une célérité est une distance divisée par une durée.", erreur: "rapport inversé" }]), "v = L/τ");
       const q5 = nombre("Calculer la longueur d’onde $\\lambda$, en centimètres.", lam, LU, "cm", "$\\lambda=v\\,T$ : la distance parcourue pendant une période.",
         pieges(lam, LU, [{ v: L, fb: "Tu as pris la distance de M à la source pour la longueur d’onde. $\\lambda$ est la distance parcourue pendant une période : $v\\,T$.", erreur: "distance L prise pour λ" }, { v: lam * 10, fb: "Tu as écrit la période avec une puissance de dix fausse. Convertis $T$ en secondes avec soin.", erreur: "kHz, ms ou cm non convertis" }]), "λ = v·T");
       return {
@@ -305,7 +312,7 @@ export const EXERCICES = [
     titre: "Diffraction : condition, document, montage",
     niveau: 2,
     capacites: C("1.1.2.4", "1.1.2.5", "1.1.2.7", "1.1.2.8"),
-    erreurs: ["condition de diffraction inversée", "petite ouverture, faisceau fin", "l’ouverture décide seule", "la diffraction change λ, N ou v", "récepteur sur l’axe ou devant l’ouverture", "étalement maximal quand a est proche de λ"],
+    erreurs: ["condition de diffraction inversée", "petite ouverture, faisceau fin", "l’ouverture décide seule", "la diffraction change λ, N ou v", "récepteur sur l’axe ou devant l’ouverture", "étalement maximal quand a est proche de λ", "crêtes comptées au lieu des intervalles"],
     gen(h) {
       const forme = h.int(0, 4);
       if (forme === 0) {
@@ -327,7 +334,8 @@ export const EXERCICES = [
       }
       if (forme === 1) {
         /* la même ouverture, deux longueurs d'onde */
-        const a = h.pick([1.0, 2.0, 3.0]), l1 = h.pick([0.5, 1.0]), l2 = h.pick([2.0, 3.0, 4.0]);
+        /* a ≠ λ2 : sinon « devient égale à la largeur de l'ouverture » serait aussi vrai que « reste égale à λ2 » */
+        const { a, l1, l2 } = tire(() => ({ a: h.pick([1.0, 2.0, 3.0]), l1: h.pick([0.5, 1.0]), l2: h.pick([2.0, 3.0, 4.0]) }), (u) => u.a !== u.l2);
         return {
           enonce: `<p>Une même ouverture de largeur $a=${nb(a, 1)}\\ ${m("cm")}$ est éclairée successivement par deux ondes à la surface de l’eau : la première a des crêtes espacées de $${nb(l1, 2)}\\ ${m("cm")}$, la seconde de $${nb(l2, 2)}\\ ${m("cm")}$.</p>`,
           questions: [qcm(h, "Quelle onde est la plus diffractée par cette ouverture ?", "la seconde, de longueur d’onde $" + nb(l2, 2) + "\\ " + m("cm") + "$",
@@ -356,10 +364,10 @@ export const EXERCICES = [
         const t1 = `${nb(k1 * lam, 2).replace("{,}", ",")} cm`, t2 = `${nb(k2 * lam, 2).replace("{,}", ",")} cm`;
         const l1 = (k1 * lam) / k1, l2 = (k2 * lam) / k2;
         return {
-          enonce: `<p>La photo montre une cuve à ondes vue de dessus : des crêtes droites arrivent sur une paroi percée d’une ouverture de largeur $a=${nb(a, 2)}\\ ${m("cm")}$. Une cote est tracée sur ${k1} intervalles devant la paroi, une autre sur ${k2} intervalle${k2 > 1 ? "s" : ""} derrière.</p>`,
+          enonce: `<p>La photo montre une cuve à ondes vue de dessus : des crêtes droites arrivent sur une paroi percée d’une ouverture de largeur $a=${nb(a, 2)}\\ ${m("cm")}$. Une cote est tracée devant la paroi, une autre derrière.</p>`,
           figure: svgParoi({ a, lam, k1, k2, texte1: t1, texte2: t2 }),
           questions: [
-            nombre("Déterminer la longueur d’onde $\\lambda_1$ avant la paroi, en centimètres.", l1, TOL, "cm", "Divise la cote par le nombre d’intervalles qu’elle couvre.", pieges(l1, TOL, [{ v: k1 * lam / (k1 + 1), fb: "Tu as compté les crêtes au lieu des intervalles.", erreur: "condition de diffraction inversée" }]), "λ avant la paroi"),
+            nombre("Déterminer la longueur d’onde $\\lambda_1$ avant la paroi, en centimètres.", l1, TOL, "cm", "Divise la cote par le nombre d’intervalles qu’elle couvre.", pieges(l1, TOL, [{ v: k1 * lam / (k1 + 1), fb: "Tu as compté les crêtes au lieu des intervalles.", erreur: "crêtes comptées au lieu des intervalles" }]), "λ avant la paroi"),
             nombre("Déterminer la longueur d’onde $\\lambda_2$ derrière la paroi, en centimètres.", l2, TOL, "cm", "Même geste, avec la cote de derrière, mesurée le long de l’axe.", pieges(l2, TOL, [{ v: a, fb: "Tu as pris la largeur de l’ouverture pour la longueur d’onde derrière la paroi.", erreur: "l’ouverture décide seule" }]), "λ après la paroi"),
             qcm(h, "En comparant $\\lambda_1$ et $\\lambda_2$ :", "la diffraction n’a pas modifié la longueur d’onde",
               [{ t: "la diffraction a diminué la longueur d’onde", fb: "Les deux longueurs d’onde sont égales : la diffraction ne change pas $\\lambda$.", erreur: "la diffraction change λ, N ou v" }, { t: "la diffraction a augmenté la longueur d’onde", fb: "Les deux longueurs d’onde sont égales : la diffraction ne change pas $\\lambda$.", erreur: "la diffraction change λ, N ou v" }], "l’onde diffractée garde λ")],
@@ -390,13 +398,13 @@ export const EXERCICES = [
     titre: "Un milieu, deux fréquences",
     niveau: 1,
     capacites: C("1.1.2.6"),
-    erreurs: ["dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "v constante du milieu, quelle que soit N", "longueur d’onde qui change prise pour dispersion"],
+    erreurs: ["dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "v constante du milieu, quelle que soit N", "longueur d’onde qui change prise pour dispersion", "kHz, ms ou cm non convertis"],
     gen(h) {
       const disp = h.int(0, 1) === 1, c = h.pick([[10, 20], [10, 40], [20, 40]]), N1 = c[0], N2 = c[1];
       const v1 = 0.20, v2 = disp ? Number((v1 * h.pick([1.2, 1.5])).toFixed(3)) : v1;
       const l1 = (v1 / N1) * 100, l2 = (v2 / N2) * 100;
-      const qa = nombre(`Calculer la célérité $v_1$ à $${nb(N1, 0)}\\ ${m("Hz")}$, en $${UV}$.`, v1, TOL, "m·s⁻¹", "$v=\\lambda\\,N$, avec $\\lambda$ en mètres.", pieges(v1, TOL, [{ v: l1 * N1, fb: "Tu as gardé la longueur d’onde en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$.", erreur: "v constante du milieu, quelle que soit N" }]), "v = λ·N");
-      const qb = nombre(`Calculer la célérité $v_2$ à $${nb(N2, 0)}\\ ${m("Hz")}$, en $${UV}$.`, v2, TOL, "m·s⁻¹", "Même relation, avec la seconde mesure.", pieges(v2, TOL, [{ v: l2 * N2, fb: "Tu as gardé la longueur d’onde en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$.", erreur: "v constante du milieu, quelle que soit N" }, ...(disp ? [{ v: v1, fb: "Tu as recopié la célérité de la première mesure. Calcule-la avec la seconde longueur d’onde.", erreur: "v constante du milieu, quelle que soit N" }] : [])]), "v = λ·N");
+      const qa = nombre(`Calculer la célérité $v_1$ à $${nb(N1, 0)}\\ ${m("Hz")}$, en $${UV}$.`, v1, TOL, "m·s⁻¹", "$v=\\lambda\\,N$, avec $\\lambda$ en mètres.", pieges(v1, TOL, [{ v: l1 * N1, fb: "Tu as gardé la longueur d’onde en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$.", erreur: "kHz, ms ou cm non convertis" }]), "v = λ·N");
+      const qb = nombre(`Calculer la célérité $v_2$ à $${nb(N2, 0)}\\ ${m("Hz")}$, en $${UV}$.`, v2, TOL, "m·s⁻¹", "Même relation, avec la seconde mesure.", pieges(v2, TOL, [{ v: l2 * N2, fb: "Tu as gardé la longueur d’onde en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$.", erreur: "kHz, ms ou cm non convertis" }, ...(disp ? [{ v: v1, fb: "Tu as recopié la célérité de la première mesure. Calcule-la avec la seconde longueur d’onde.", erreur: "v constante du milieu, quelle que soit N" }] : [])]), "v = λ·N");
       const q3 = disp
         ? qcm(h, "Ce milieu est…", "dispersif : la célérité dépend de la fréquence",
           [{ t: "non dispersif : la célérité est la même", fb: "Les deux célérités sont différentes : la célérité dépend de la fréquence, le milieu est dispersif.", erreur: "v constante du milieu, quelle que soit N" }, { t: "dispersif : l’onde s’y amortit", fb: "Tu confonds dispersif et amortissant. Dispersif parle de la célérité, pas de l’amplitude.", erreur: "dispersif pris pour amortissant" }], "reconnaître un milieu dispersif")
@@ -417,15 +425,16 @@ export const EXERCICES = [
     niveau: 1,
     filieres: ["SVT"],
     capacites: ["pc-svt 1.1.1.6"],
-    erreurs: ["entier plus demi pris pour la concordance", "aucun cas particulier", "quart de longueur d’onde pris pour l’opposition"],
+    erreurs: ["entier plus demi pris pour la concordance", "aucun cas particulier", "quart de longueur d’onde pris pour l’opposition", "nombre entier de λ pris pour l’opposition", "quart de longueur d’onde pris pour la concordance"],
     gen(h) {
+      const parTau = h.int(0, 1) === 1, v = 4.0;
       const t = tire(() => {
         const lam = h.pick([0.5, 1.0, 1.5, 2.0, 4.0]), type = h.int(0, 2), k = h.int(1, 4);
         const d = type === 0 ? k * lam : type === 1 ? (2 * k + 1) * lam / 2 : (k + 0.25) * lam;
         return { lam, type, k, d };
-      }, (s) => s.d <= 12 && (s.d * 100) % 1 === 0);
-      const { lam, type, d } = t, parTau = h.int(0, 1) === 1, v = 4.0;
-      const don = parTau ? `La célérité est $v=${nb(v, 1)}\\ ${UV}$ et les deux points sont atteints par l’onde à $${nb(d / v, 3)}\\ ${m("s")}$ d’écart ; la longueur d’onde est $\\lambda=${nb(lam, 2)}\\ ${m("m")}$.` : `Deux points de la corde sont distants de $d=${nb(d, 2)}\\ ${m("m")}$ ; la longueur d’onde est $\\lambda=${nb(lam, 2)}\\ ${m("m")}$.`;
+      }, (s) => s.d <= 12 && (s.d * 100) % 1 === 0 && (!parTau || Math.abs((s.d / v) * 10000 - Math.round((s.d / v) * 10000)) < 1e-6));   // τ s'affiche en quatre décimales au plus : d = v·τ exactement
+      const { lam, type, d } = t;
+      const don = parTau ? `Une onde progressive sinusoïdale se propage le long d’une corde, à la célérité $v=${nb(v, 1)}\\ ${UV}$ ; sa longueur d’onde est $\\lambda=${nb(lam, 2)}\\ ${m("m")}$. Deux points M et N de la corde sont atteints par l’onde à $${nb(d / v, 4)}\\ ${m("s")}$ d’écart.` : `Une onde progressive sinusoïdale se propage le long d’une corde ; sa longueur d’onde est $\\lambda=${nb(lam, 2)}\\ ${m("m")}$. Deux points M et N de la corde sont distants de $d=${nb(d, 2)}\\ ${m("m")}$.`;
       const ok = type === 0 ? "en phase" : type === 1 ? "en opposition de phase" : "ni en phase, ni en opposition de phase";
       const faux = ["en phase", "en opposition de phase", "ni en phase, ni en opposition de phase"].filter((x) => x !== ok).map((x) => ({
         t: x,
@@ -433,12 +442,14 @@ export const EXERCICES = [
           : type === 0 && x === "en opposition de phase" ? "Tu as pris un nombre entier de $\\lambda$ pour une opposition. En opposition, $d=(2k+1)\\lambda/2$."
           : type === 2 ? "Ici $d/\\lambda$ n’est ni un entier, ni un entier plus une demie : aucun des deux cas particuliers."
             : "Un cas particulier s’applique : calcule $d/\\lambda$ et compare-le à un entier, puis à un entier plus une demie.",
-        erreur: type === 2 && x === "en opposition de phase" ? "quart de longueur d’onde pris pour l’opposition" : type === 1 ? "entier plus demi pris pour la concordance" : "aucun cas particulier",
+        erreur: type === 2 ? (x === "en phase" ? "quart de longueur d’onde pris pour la concordance" : "quart de longueur d’onde pris pour l’opposition")
+          : x === "ni en phase, ni en opposition de phase" ? "aucun cas particulier"
+            : type === 1 ? "entier plus demi pris pour la concordance" : "nombre entier de λ pris pour l’opposition",
       }));
       return {
         enonce: `<p>${don}</p>`,
-        questions: [qcm(h, "Les deux points vibrent…", ok, faux, "en phase ou en opposition de phase")],
-        correction: [{ tex: `\\dfrac{d}{\\lambda}=\\dfrac{${nb(d, 2)}}{${nb(lam, 2)}}=${nb(d / lam, 2)}`, r: parTau ? "la distance est $d=v\\,\\tau$ ; on la compare à $\\lambda$" : "on compare la distance à $\\lambda$" }, { t: `Donc les deux points vibrent ${ok}.` }],
+        questions: [qcm(h, "Les points M et N vibrent…", ok, faux, "en phase ou en opposition de phase")],
+        correction: [...(parTau ? [{ tex: `d=v\\,\\tau=${nb(v, 1)}\\times${nb(d / v, 4)}=${nb(d, 2)}\\ ${m("m")}`, r: "la distance se déduit du retard" }] : []), { tex: `\\dfrac{d}{\\lambda}=\\dfrac{${nb(d, 2)}}{${nb(lam, 2)}}=${nb(d / lam, 2)}`, r: "on compare la distance à $\\lambda$" }, { t: `Donc les points M et N vibrent ${ok}.` }],
       };
     },
   },
@@ -449,16 +460,16 @@ export const EXERCICES = [
     titre: "Problème : ultrasons et fente",
     niveau: 3,
     capacites: C("1.1.2.3", "1.1.2.4"),
-    erreurs: ["inégalité retournée", "v·a au lieu de v/a", "kHz, ms ou cm non convertis"],
+    erreurs: ["inégalité retournée", "v·a au lieu de v/a", "kHz, ms ou cm non convertis", "τ/T pris pour τ"],
     gen(h) {
       const a = h.pick([4, 5, 8, 10]), v = 340, Nmax = v / (a / 1000), Nrf = h.pick([20000, 40000]), d = h.pick([0.17, 0.34, 0.51]);
       const lam = v / Nrf, enT = d / lam;
       const q1 = qcm(h, "La diffraction est nette si $a \\leqslant \\lambda$. En écrivant $\\lambda=v/N$, la fréquence $N$ doit vérifier…", "$N \\leqslant \\dfrac{v}{a}$",
         [{ t: "$N \\geqslant \\dfrac{v}{a}$", fb: "Tu as retourné l’inégalité : $\\lambda=v/N$ grandit quand $N$ diminue, donc $a \\leqslant v/N$ donne $N \\leqslant v/a$.", erreur: "inégalité retournée" }, { t: "$N \\leqslant v \\times a$", fb: "Tu as multiplié $v$ par $a$. De $a \\leqslant v/N$, on tire $N \\leqslant v/a$.", erreur: "v·a au lieu de v/a" }], "condition sur la fréquence");
-      const q2 = nombre(`Calculer la fréquence maximale, en kilohertz, pour une fente de largeur $a=${nb(a, 0)}\\ ${m("mm")}$ et $v=${nb(v, 0)}\\ ${UV}$.`, Nmax / 1000, TOL, "kHz", "$N_{\\max}=\\dfrac{v}{a}$, avec $a$ en mètres.",
+      const q2 = nombre(`Calculer la valeur limite de $N$, en kilohertz, pour une fente de largeur $a=${nb(a, 0)}\\ ${m("mm")}$ et $v=${nb(v, 0)}\\ ${UV}$.`, Nmax / 1000, TOL, "kHz", "Utilise la condition trouvée, avec $a$ en mètres.",
         pieges(Nmax / 1000, TOL, [{ v: Nmax, fb: "Tu as gardé la fréquence en hertz : la question demande des kilohertz.", erreur: "kHz, ms ou cm non convertis" }, { v: (v * a / 1000) / 1000, fb: "Tu as multiplié la célérité par la largeur. La fréquence maximale est $v/a$.", erreur: "v·a au lieu de v/a" }, { v: v / a / 1000, fb: "Tu as gardé $a$ en millimètres. Convertis-la en mètres.", erreur: "kHz, ms ou cm non convertis" }]), "N max = v/a");
       const q3 = nombre(`Un récepteur est placé à $d=${nb(d, 2)}\\ ${m("m")}$ de l’émetteur, qui émet à $N=${nb(Nrf / 1000, 0)}\\ ${m("kHz")}$. Quel est le retard $\\tau$ du récepteur, en nombre de périodes ?`, enT, TOL, "", "$\\tau=\\dfrac{d}{\\lambda}\\,T$ : combien de longueurs d’onde entre l’émetteur et le récepteur ?",
-        pieges(enT, TOL, [{ v: d / v, fb: "Tu as donné le retard en secondes. La question demande un nombre de périodes : $d/\\lambda$.", erreur: "kHz, ms ou cm non convertis" }, { v: d * Nrf / 1000 / v, fb: "Tu as gardé la fréquence en kilohertz dans $d\\,N/v$. Convertis-la en hertz.", erreur: "kHz, ms ou cm non convertis" }]), "τ en périodes");
+        pieges(enT, TOL, [{ v: d / v, fb: "Tu as donné le retard en secondes. La question demande un nombre de périodes : $d/\\lambda$.", erreur: "τ/T pris pour τ" }, { v: d * Nrf / 1000 / v, fb: "Tu as gardé la fréquence en kilohertz dans $d\\,N/v$. Convertis-la en hertz.", erreur: "kHz, ms ou cm non convertis" }]), "τ en périodes");
       return {
         enonce: `<p>Un émetteur d’ultrasons éclaire une fente de largeur $a=${nb(a, 0)}\\ ${m("mm")}$. La célérité des ultrasons dans l’air est $v=${nb(v, 0)}\\ ${UV}$.</p>`,
         questions: [q1, q2, q3],
