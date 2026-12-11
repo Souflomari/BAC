@@ -100,7 +100,7 @@ JEUX.cube0 = {
   lines: [
     { kind: "h", y: (p) => p.v, vis: "hl", cls: "k-ink", dash: "7 6", w: 2.2 },
     { kind: "h", y: (p) => p.v, vis: "hl2", mir: 1, cls: "k-ink", dash: "7 6", w: 2.2 },
-    DIAG,
+    { ...DIAG, dx: -14, dy: -8, an: "end" },
   ],
   segs: [
     { x1: (p) => cote(p.v), y1: (p) => p.v, x2: (p) => cote(p.v), y2: 0, vis: "hl", cls: "k-dim", dash: "5 5", w: 2 },
@@ -108,7 +108,7 @@ JEUX.cube0 = {
   ],
   pts: [
     { x: CUBE.c0, y: CUBE.V0, lab: `(${ent(CUBE.c0)} ; ${ent(CUBE.V0)})`, vis: "pa", dx: 14, dy: -14 },
-    { x: CUBE.c0, y: CUBE.V0, lab: `(${ent(CUBE.V0)} ; ${ent(CUBE.c0)})`, vis: "pa2", mir: 1, dx: 14, dy: -14 },
+    { x: CUBE.c0, y: CUBE.V0, lab: `(${ent(CUBE.V0)} ; ${ent(CUBE.c0)})`, vis: "pa2", mir: 1, dx: -14, dy: -14, an: "end" },
     { x: (p) => cote(p.v), y: (p) => p.v, vis: "hl", r: 8, cls: "s-ink" },
     { x: (p) => cote(p.v), y: (p) => p.v, vis: "hl2", mir: 1, r: 8, cls: "s-ink" },
   ],
@@ -136,7 +136,7 @@ JEUX.cube = {
 const g_ = (titre, sous) => ({
   win: FIG.homo, titre, sous, ...AX,
   courbes: [C(fG, { dom: [G.a, G.b], refine: [G.a] }), R(fG, { dom: [G.a, G.b], refine: [G.a] })],
-  lines: [{ kind: "v", x: G.a, vis: "as", cls: "k-ink", dash: "9 7", w: 2, lab: `*x* = ${ent(G.a)}`, at: [G.a, 7.6], dx: -12, dy: 0, an: "end" }, DIAG],
+  lines: [{ kind: "v", x: G.a, vis: "as", cls: "k-ink", dash: "9 7", w: 2, lab: `*x* = ${ent(G.a)}`, at: [G.a, 1], dx: 12, dy: 0, an: "start" }, DIAG],
   pts: [{ x: G.b, y: G.gb, lab: `(${ent(G.b)} ; ${ent(G.gb)})`, vis: "pa", dx: 14, dy: -14 }],
   bands: [{ a: G.gb, b: INF, vis: "j", lab: "*J*" }],
 });
@@ -177,8 +177,8 @@ JEUX.k3 = {
   tans: [
     { x0: K3.a, y0: K3.fa, m: K3.m, d: [0.9, 2.6], cls: "k-ink", w: 3.4, vis: "tn", tri: kTri(K3.a) },
     { x0: K3.a, y0: K3.fa, m: K3.m, d: [0.9, 2.6], cls: "k-a", w: 3.4, vis: null, mir: "rb", tri: kTri(K3.a) },
-    { x0: 1.8, y0: fK(1.8), m: fKp(1.8), d: [0.9, 2.5], cls: "k-ink", w: 3, vis: "pc", lab: "pente *m*", ldx: 10, ldy: 30 },
-    { x0: 1.8, y0: fK(1.8), m: fKp(1.8), d: [0.9, 2.5], cls: "k-a", w: 3, vis: "pc2", mir: 1, lab: "pente 1/*m*", ldx: 12, ldy: 28 },
+    { x0: 1.8, y0: fK(1.8), m: fKp(1.8), d: [0.9, 2.5], cls: "k-ink", w: 3, vis: "pc", lab: "pente *m*", lt: 0, ldx: 14, ldy: 10 },
+    { x0: 1.8, y0: fK(1.8), m: fKp(1.8), d: [0.9, 2.5], cls: "k-a", w: 3, vis: "pc2", mir: 1, lab: "pente 1/*m*", lt: 0, ldx: -10, ldy: 6, lan: "end" },
   ],
 };
 JEUX.k3v = {
@@ -212,17 +212,21 @@ JEUX.bac20 = {
     { kind: "ob", m: -1, b: 2.5, vis: "as", cls: "k-ink", dash: "9 7", w: 2, lab: "(Δ)", at: [-3.6, 6.1], dx: 14, dy: 0, an: "start" },
     DIAG,
   ],
-  pts: [{ x: 2, y: F20(2), lab: "A(2,2)", vis: "pa", dx: 14, dy: -14 }],
+  pts: [
+    { x: 2, y: F20(2), lab: "A(2,2)", vis: "pa", dx: 8, dy: -40 },
+    { x: B20.a, y: B20.fa, vis: "tn", r: 6.5, cls: "s-ink" },
+    { x: B20.a, y: B20.fa, vis: "tn2", mir: 1, r: 6.5, cls: "s-a" },
+  ],
   tans: [
     { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-ink", w: 3.2, vis: "tn" },
-    { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-a", w: 3.2, vis: "tn2", mir: 1, lab: `pente ${fracTxt(B20.pente)}`, ldx: -10, ldy: -18, lan: "end" },
+    { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-a", w: 3.2, vis: "tn2", mir: 1, lab: `pente ${fracTxt(B20.pente)}`, lt: 0.5, ldx: 0, ldy: -24, lan: "middle" },
   ],
 };
 // le bac 2021 : g(x) = 2x ln x − 2x sur [1, +∞[
 JEUX.bac21 = {
   win: FIG.bac21, titre: "Bac 2021, session normale", sous: "Problème, question 7", ...AX,
   courbes: [C(G21, { dom: [1, INF] }), R(G21, { dom: [1, INF] })],
-  lines: [DIAG],
+  lines: [{ ...DIAG, atEnd: false, at: [-2, -2], dx: 14, dy: 30 }],
   pts: [{ x: B21.a, y: B21.g1, lab: `(${ent(B21.a)}, ${ent(B21.g1)})`, vis: "pa", dx: 12, dy: 30 }, { x: B21.a, y: B21.g1, lab: `(${ent(B21.g1)}, ${ent(B21.a)})`, vis: "pa2", mir: 1, dx: 12, dy: -12 }],
   tans: [
     { x0: B21.a, y0: B21.g1, m: 0, d: [0.2, 2.2], cls: "k-ink", w: 3.2, vis: "tn" },
@@ -293,7 +297,7 @@ JEUX.rac9 = {
   courbes: [C(fS, { dom: [8, 10] })],
   segs: [{ x1: IAF.x, y1: fS(IAF.x), x2: IAF.x + IAF.h, y2: fS(IAF.x + IAF.h), vis: "cd", cls: "k-ink", w: 3 }],
   pts: [{ x: IAF.x, y: fS(IAF.x), lab: "(9 ; 3)", vis: "pa", dx: -12, dy: -14, an: "end" }, { x: IAF.x + IAF.h, y: fS(IAF.x + IAF.h), lab: `(${fr(IAF.x + IAF.h, 1)} ; √${fr(IAF.x + IAF.h, 1)})`, vis: "pa", dx: 12, dy: 34 }],
-  tans: [{ x0: IAF.x, y0: fS(IAF.x), m: IAF.k, d: [8.3, 9.9], cls: "k-a", w: 3.2, vis: "tn", lab: `pente ${fracTxt(IAF.k)}`, ldx: -10, ldy: 34, lan: "end" }],
+  tans: [{ x0: IAF.x, y0: fS(IAF.x), m: IAF.k, d: [8.3, 9.9], cls: "k-a", w: 3.2, vis: "tn", lab: `pente ${fracTxt(IAF.k)}`, lt: 0.75, ldx: 0, ldy: 56, lan: "middle" }],
 };
 JEUX.inv24 = {
   win: FIG.inv24, ortho: false, step: { x: 1, y: 0.1 }, titre: "Une majoration", sous: "*v*(*x*) = 1/*x* sur [2 ; 4]", ...AX,

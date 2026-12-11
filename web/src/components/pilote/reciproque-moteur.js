@@ -60,6 +60,9 @@ export function monterPilote(root) {
       ["Programme SM : accroissements finis, *f*(*b*) − *f*(*a*) = *f*′(*c*)(*b* − *a*).", "Le *c* reste inconnu : on ne le calcule pas, il suffit pour encadrer."],
       ["Programme SM : l’inégalité des accroissements finis majore avec |*f*′|.", "Une suite contractante : |*u*_{*n*+1} − α| ≤ *k*|*u*_{*n*} − α|."],
     ];
+    // le bilan sur téléphone : les six lignes passent dans le panneau (la scène les écrirait en 8 px, rognées)
+    const md = (s) => s.replace(/\*([^*]+)\*/g, "<i>$1</i>").replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>").replace(/_\{([^}]+)\}/g, "<sub>$1</sub>");
+    const FIN_TEL = `<div class="rc-fin-tel">${FIN.map(([a, b]) => `<p class="rc-res"><b>${md(a)}</b> ${md(b)}</p>`).join("")}</div>`;
     scenesA(ctx, O);
     scenesB(ctx, O);
     scenesC(ctx, O, COPIES, FIN);
@@ -213,7 +216,7 @@ export function monterPilote(root) {
       },
       {
         cle: "asymptote", beat: 3, scene: "reflet", set: Z("h2", { cb: 1, as: 1, diag: 1 }), d: 1, sujet: "l’asymptote dans le miroir",
-        text: [`<i>h</i> est continue et strictement croissante sur ]0 ; +∞[ : elle admet une réciproque.`, `On a ${M("\\lim_{x\\to+\\infty}h(x)=2", "lim_{x→+∞} h(x) = 2")}.`, { t: `Sa symétrique, pour la courbe de <i>h</i>⁻¹ :`, fort: true }],
+        text: [`<i>h</i> est continue et strictement croissante sur ]0 ; +∞[ : elle admet une réciproque.`, `On a ${M("\\lim_{x\\to+\\infty}h(x)=2", "lim_{x→+∞} h(x) = 2")} : la droite <i>y</i> = ${ent(T.H2.c)} est asymptote à la courbe de <i>h</i>.`, { t: `Sa symétrique, pour la courbe de <i>h</i>⁻¹ :`, fort: true }],
         pari: {
           ...VF([
             [`l’asymptote verticale <i>x</i> = ${ent(T.H2.c)}`, true, `Oui : l’asymptote <i>y</i> = ${ent(T.H2.c)} devient <i>x</i> = ${ent(T.H2.c)} dans la symétrie par rapport à la première bissectrice.`],
@@ -654,7 +657,7 @@ export function monterPilote(root) {
       },
       {
         cle: "fin", beat: 10, scene: "end", set: { n: 0 }, seq: [{ p: { n: 6 }, d: 3600, w: 300 }],
-        text: ["Fin de la leçon « Fonction réciproque, Rolle et accroissements finis »."], html: () => profileHTML(),
+        text: ["Fin de la leçon « Fonction réciproque, Rolle et accroissements finis »."], html: () => FIN_TEL + profileHTML(),
       },
     ];
 

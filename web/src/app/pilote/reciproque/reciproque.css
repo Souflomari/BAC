@@ -66,3 +66,10 @@
   .pilote[data-pilote="reciproque"] .pilote-titre { white-space: normal; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
   .pilote[data-pilote="reciproque"] .pilote-barre { min-width: 0; }
 }
+
+/* le résumé de la fin : dans la scène au-dessus de 640 px, dans le panneau sur téléphone */
+.pilote[data-pilote="reciproque"] .rc-fin-tel { display: none; }
+@media (max-width: 639px) {
+  .pilote[data-pilote="reciproque"] .rc-fin-tel { display: block; }
+  .pilote[data-pilote="reciproque"] [data-pilote-scene] .rc-fin-item { display: none; }
+}

@@ -29,7 +29,7 @@ scene("end", {
   build(g) {
     fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
     this.items = FIN.map((l, i) => {
-      const gg = E("g", {}, g), y = 170 + i * 84;
+      const gg = E("g", { class: "rc-fin-item" }, g), y = 170 + i * 84;
       E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg);
       fx(gg, 140, y, l[0], "t-lab2 s-ink");
       fx(gg, 140, y + 30, l[1], "t-lab s-dim");
