@@ -116,9 +116,9 @@ const STEPS=[
   pari:{...VF([
     [H(J.somme),true,`Oui : la somme d’un nombre et de son conjugué est réelle, et ici elle vaut ${H(J.jj2)}.`],
     [H(J.mal),false,`Tu as pris cos ${AH(J.k)} pour +½ : le point <i>j</i> est à gauche de l’axe des imaginaires, donc cos ${AH(J.k)} = −½.`,`cos ${AH(J.k)} : le point <i>j</i> est-il à droite ou à gauche de l’axe des imaginaires ?`],
-    [H(J.diff),false,`Tu as pris la différence <i>j</i> − <i>j</i>̄ au lieu de la somme : <i>j</i> + <i>j</i>̄ est réel.`,`Un nombre et son conjugué : leur somme est réelle. Que vaut <i>j</i> + <i>j</i>̄ ?`]]),
+    [H(J.diff),false,`Tu as pris la différence <i>j</i> − <span class="ov"><i>j</i></span> au lieu de la somme : <i>j</i> + <span class="ov"><i>j</i></span> est réel.`,`Un nombre et son conjugué : leur somme est réelle. Que vaut <i>j</i> + <span class="ov"><i>j</i></span> ?`]]),
     reveal:[{p:{pv:2},d:1200},{p:{pv:3},d:600}],
-    apres:{html:`${NW(`<i>j</i> + <i>j</i>² = <i>j</i> + <i>j</i>̄ = 2cos ${AH(J.k)} = ${H(J.jj2)}`)}, donc ${NW('1 + <i>j</i> + <i>j</i>² = 0')}. C’est la question 1 du sujet SM 2022 : « Vérifier que : ${NW(`<i>j</i>${sup('',UNITE.t.n)} = 1`)} et ${NW('1 + <i>j</i> + <i>j</i>² = 0')} » (0,5).`}}},
+    apres:{html:`${NW(`<i>j</i> + <i>j</i>² = <i>j</i> + <span class="ov"><i>j</i></span> = 2cos ${AH(J.k)} = ${H(J.jj2)}`)}, donc ${NW('1 + <i>j</i> + <i>j</i>² = 0')}. C’est la question 1 du sujet SM 2022 : « Vérifier que : ${NW(`<i>j</i>${sup('',UNITE.t.n)} = 1`)} et ${NW('1 + <i>j</i> + <i>j</i>² = 0')} » (0,5).`}}},
 {cle:'racines-a',beat:2,scene:'plan',d:1,set:PL({vue:'r2',circ:'r2',pts:'a',pv:1,segs:'a',sub:SUBS.ra}),sujet:'les solutions de z³ = 8i',
   text:['Même méthode, avec un second membre qui n’est pas 1.'],
   deriv:[{tex:String.raw`8i=8e^{i\frac{\pi}{2}}`,alt:`${RA.R}${I} = ${RA.R}${ex(pi2)}`,r:`|${RA.R}${I}| = ${RA.R}, et ${RA.R}${I} est sur la demi-droite des imaginaires positifs.`},
@@ -133,13 +133,13 @@ const STEPS=[
 /* ===== 3. le calcul trigonométrique ===== */
 {cle:'developper',beat:3,scene:'onde',d:1,set:OD({f:'c3x',cb:1,fs:'dev3',sup:0,ti:`Cosinus de ${DEV.n}*x*`,sub:`la courbe de cos ${DEV.n}*x*`}),sujet:'développer cos 3x',
   text:[`Moivre se lit aussi dans l’autre sens : ${NW(`cos ${DEV.n}${X} + ${I} sin ${DEV.n}${X} = (cos ${X} + ${I} sin ${X})${sup('',DEV.n)}`)}.`,'Développe, puis garde la partie réelle.'],
-  deriv:[{tex:String.raw`(\cos x+i\sin x)^3=\cos^3x+3i\cos^2x\sin x+3i^2\cos x\sin^2x+i^3\sin^3x`,alt:`(cos ${X} + ${I} sin ${X})³ = cos³${X} + 3${I} cos²${X} sin ${X} + 3${I}² cos ${X} sin²${X} + ${I}³ sin³${X}`,r:'Le cube d’une somme : (<i>a</i> + <i>b</i>)³ = <i>a</i>³ + 3<i>a</i>²<i>b</i> + 3<i>ab</i>² + <i>b</i>³.'}],
+  deriv:[{tex:String.raw`\begin{aligned}(\cos x+i\sin x)^3&=\cos^3x+3i\cos^2x\sin x\\&\quad+3i^2\cos x\sin^2x+i^3\sin^3x\end{aligned}`,alt:`(cos ${X} + ${I} sin ${X})³ = cos³${X} + 3${I} cos²${X} sin ${X} + 3${I}² cos ${X} sin²${X} + ${I}³ sin³${X}`,r:'Le cube d’une somme : (<i>a</i> + <i>b</i>)³ = <i>a</i>³ + 3<i>a</i>²<i>b</i> + 3<i>ab</i>² + <i>b</i>³.'}],
   pari:{label:`La partie réelle, donc cos ${DEV.n}${X} = ?`,...VF([
     [`cos³${X} − 3cos ${X} sin²${X}`,true,`Oui : ${I}² = −1 donne 3${I}²cos ${X} sin²${X} = −3cos ${X} sin²${X}, et ${I}³ = −${I} est imaginaire.`],
     [`cos³${X} + 3cos ${X} sin²${X}`,false,`Tu as oublié que ${I}² = −1 : le terme 3${I}²cos ${X} sin²${X} vaut −3cos ${X} sin²${X}.`,`${I}² = ? Que devient 3${I}²cos ${X} sin²${X} ?`],
     [`cos³${X}`,false,`Tu as pris la partie réelle d’un cube pour le cube de la partie réelle : les termes en ${I}² sont réels aussi.`,`Teste en ${X} = π/3 : cos π = −1. Et cos³(π/3) = ${DEV.val.pc} ?`]]),
     reveal:[{p:{sup:1},d:1400}],
-    apres:{tex:[[String.raw`\cos 3x=\cos^3x-3\cos x(1-\cos^2x)=4\cos^3x-3\cos x`,`cos 3${X} = cos³${X} − 3cos ${X}(1 − cos²${X}) = 4cos³${X} − 3cos ${X}`],[String.raw`\sin 3x=3\cos^2x\sin x-\sin^3x=3\sin x-4\sin^3x`,`sin 3${X} = 3cos²${X} sin ${X} − sin³${X} = 3 sin ${X} − 4 sin³${X}`]],html:`<b>cos 3${X} = 4cos³${X} − 3cos ${X}.</b> [[developper|Développer]] : écrire cos(${N}${X}) ou sin(${N}${X}) avec des puissances de cos ${X} et de sin ${X}, le chemin inverse de la linéarisation. Au degré 4, le même geste donne cos 4${X} = 8cos⁴${X} − 8cos²${X} + 1.`}}},
+    apres:{tex:[[String.raw`\begin{aligned}\cos 3x&=\cos^3x-3\cos x(1-\cos^2x)\\&=4\cos^3x-3\cos x\end{aligned}`,`cos 3${X} = cos³${X} − 3cos ${X}(1 − cos²${X}) = 4cos³${X} − 3cos ${X}`],[String.raw`\begin{aligned}\sin 3x&=3\cos^2x\sin x-\sin^3x\\&=3\sin x-4\sin^3x\end{aligned}`,`sin 3${X} = 3cos²${X} sin ${X} − sin³${X} = 3 sin ${X} − 4 sin³${X}`]],html:`<b>cos 3${X} = 4cos³${X} − 3cos ${X}.</b> [[developper|Développer]] : écrire cos(${N}${X}) ou sin(${N}${X}) avec des puissances de cos ${X} et de sin ${X}, le chemin inverse de la linéarisation. Au degré 4, le même geste donne cos 4${X} = 8cos⁴${X} − 8cos²${X} + 1.`}}},
 {cle:'moitie',beat:3,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'mo1',pv:1,segs:'mo1',arcs:'mo1',ar:0,sub:SUBS.mo}),sujet:'le module et l’argument de 1 + e^{i2π/3}',
   text:[`Une somme, cette fois : ${NW(`1 + ${EK(MO.k)}`)}.`,'Les deux points sont sur le cercle de rayon 1.'],
   pari:{label:`Module et argument de ${NW(`1 + ${EK(MO.k)}`)} ?`,...VF([
@@ -149,7 +149,7 @@ const STEPS=[
     reveal:[{p:{pv:2},d:1100},{p:{ar:1},d:1100}],
     apres:{tex:[[String.raw`1+e^{i\theta}=e^{i\theta/2}\left(e^{-i\theta/2}+e^{i\theta/2}\right)=2\cos\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 + ${ex('θ')} = ${ex('θ/2')}(${ex('−θ/2')} + ${ex('θ/2')}) = 2cos(θ/2)${ex('θ/2')}`]],html:`[[angle-moitie|L’angle moitié]] : ${ex('θ/2')} en facteur, puis Euler à l’angle θ/2, et le losange devient un calcul valable pour tout θ. Ici ${NW(`1 + <i>j</i> = ${EK(MO.arg)}`)}, le coefficient de ${NW(`${V('z')}′ = (1 + <i>j</i>)${V('z')}`)} du sujet SM 2022 : une rotation de centre O et d’angle ${AH(MO.arg)}. <b>${NW(`1 + ${ex('θ')} = 2cos(θ/2)${ex('θ/2')}.`)}</b>`}}},
 {cle:'moitie-signe',beat:3,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'ms1',pv:1,segs:'ms1',sub:SUBS.ms}),sujet:'le signe de 2cos(θ/2)',
-  text:[`Même geste pour ${NW(`θ = ${AH(MS.k)}`)} : ${NW(`1 + ${EK(MS.k)} = 2cos ${AH(MS.k/2)}${EK(MS.k/2)}`)}.`],
+  text:[`Même geste pour ${NW(`θ = ${AH(MS.k)}`)} : ${NW(`1 + ${EK(MS.k)} = 2cos(${AH(MS.k/2)})${EK(MS.k/2)}`)}.`],
   pari:{label:`Module et argument de ${NW(`1 + ${EK(MS.k)}`)} ?`,...VF([
     [`module 1, argument ${AH(MS.arg)}`,true,`Oui : ${NW(`2cos ${AH(MS.k/2)} = ${fr(MS.coef,0)}`)} < 0, donc la somme est ${NW(`−${EK(MS.k/2)}`)} : module 1, argument ${AH(MS.k/2)} + π, soit ${AH(MS.arg)}.`],
     [`module ${fr(MS.coef,0)}, argument ${AH(MS.k/2)}`,false,`Tu as pris ${NW(`2cos ${AH(MS.k/2)} = ${fr(MS.coef,0)}`)} pour le module : un module est positif. Le signe passe dans l’argument, par un demi-tour.`,`Un module peut-il être négatif ? Que vaut 2cos ${AH(MS.k/2)} ?`],
@@ -159,22 +159,22 @@ const STEPS=[
 {cle:'transformation',beat:3,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'tr1',pv:1,segs:'tr1',arcs:'tr1',ar:0,sub:`*e*^{*ix*} + *e*^{*iy*}`}),sujet:'cos x + cos y',
   text:[`Deux points du cercle, cette fois : ${NW(`${ex(X)} + ${ex(Y)}`)}.`,'Mets en facteur l’angle moyen.'],
   deriv:[{tex:String.raw`e^{ix}+e^{iy}=e^{i\frac{x+y}{2}}\left(e^{i\frac{x-y}{2}}+e^{-i\frac{x-y}{2}}\right)`,alt:`${ex(X)} + ${ex(Y)} = ${EXY}(${ex(xmy)} + ${ex('−'+xmy)})`,r:`${NW(`${EXY} × ${ex(xmy)} = ${ex(X)}`)}.`},
-    {tex:String.raw`=2\cos\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,alt:`= 2cos${xmy}${EXY}`,r:'Euler, à l’angle (<i>x</i> − <i>y</i>)/2.'}],
+    {tex:String.raw`=2\cos\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,alt:`= 2cos(${xmy})${EXY}`,r:'Euler, à l’angle (<i>x</i> − <i>y</i>)/2.'}],
   pari:{label:`Les parties réelles : ${NW(`cos ${X} + cos ${Y} = ?`)}`,...VF([
-    [`2cos(${xy})cos(${xmy})`,true,`Oui : la partie réelle de ${NW(`2cos${xmy}${EXY}`)} est 2cos${xmy} × cos${xy}.`],
-    [`2cos(${X} + ${Y})cos(${X} − ${Y})`,false,`Tu as perdu l’angle moitié : le facteur commun est ${EXY}, donc cos${xy}.`,`Teste ${X} = ${AH(TR.x)}, ${Y} = ${AH(TR.y)} : cos ${X} + cos ${Y} = ${rS(T.radd(T.cosSin(TR.x)[0],T.cosSin(TR.y)[0]))}. Et 2cos(${AH(TR.x+TR.y)})cos(${AH(TR.x-TR.y)}) = ${rS(T.rmul(T.R(2),T.rmul(T.cosSin(TR.x+TR.y)[0],T.cosSin(TR.x-TR.y)[0])))} ?`],
-    [`2sin(${xy})cos(${xmy})`,false,`Tu as pris la partie imaginaire : la partie réelle de ${EXY} est cos${xy}.`,`La partie réelle de ${EXY} : cos ou sin de ${xy} ?`]]),
+    [`2cos(${xy})cos(${xmy})`,true,`Oui : la partie réelle de ${NW(`2cos(${xmy})${EXY}`)} est 2cos(${xmy}) × cos(${xy}).`],
+    [`2cos(${X} + ${Y})cos(${X} − ${Y})`,false,`Tu as perdu l’angle moitié : le facteur commun est ${EXY}, donc cos(${xy}).`,`Teste ${X} = ${AH(TR.x)}, ${Y} = ${AH(TR.y)} : cos ${X} + cos ${Y} = ${rS(T.radd(T.cosSin(TR.x)[0],T.cosSin(TR.y)[0]))}. Et 2cos(${AH(TR.x+TR.y)})cos(${AH(TR.x-TR.y)}) = ${rS(T.rmul(T.R(2),T.rmul(T.cosSin(TR.x+TR.y)[0],T.cosSin(TR.x-TR.y)[0])))} ?`],
+    [`2sin(${xy})cos(${xmy})`,false,`Tu as pris la partie imaginaire : la partie réelle de ${EXY} est cos(${xy}).`,`La partie réelle de ${EXY} : cos ou sin de ${xy} ?`]]),
     reveal:[{p:{pv:2},d:1300},{p:{ar:1},d:900}],
-    apres:{tex:[[String.raw`\cos x+\cos y=2\cos\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`cos ${X} + cos ${Y} = 2cos${xy}cos${xmy}`],[String.raw`\sin x+\sin y=2\sin\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`sin ${X} + sin ${Y} = 2sin${xy}cos${xmy}`]],html:`Une somme devient un produit : ce sont des [[formules-transformation|formules de transformation]]. Ici, ${NW(`cos ${AH(TR.x)} + cos ${AH(TR.y)} = 2cos ${AH(TR.m)} cos ${AH(TR.d)} = ${rS(TR.cos)}`)}.`}}},
+    apres:{tex:[[String.raw`\cos x+\cos y=2\cos\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`cos ${X} + cos ${Y} = 2cos(${xy})cos(${xmy})`],[String.raw`\sin x+\sin y=2\sin\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`sin ${X} + sin ${Y} = 2sin(${xy})cos(${xmy})`]],html:`Une somme devient un produit : ce sont des [[formules-transformation|formules de transformation]]. Ici, ${NW(`cos ${AH(TR.x)} + cos ${AH(TR.y)} = 2cos ${AH(TR.m)} cos ${AH(TR.d)} = ${rS(TR.cos)}`)}.`}}},
 {cle:'difference',beat:3,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'di1',pv:1,segs:'di1',arcs:'di1',sub:`*e*^{*ix*} − *e*^{*iy*}`}),sujet:'e^{ix} − e^{iy}',
   text:['Une différence, maintenant.','Même geste : l’angle moyen en facteur.'],
   deriv:[{tex:String.raw`e^{ix}-e^{iy}=e^{i\frac{x+y}{2}}\left(e^{i\frac{x-y}{2}}-e^{-i\frac{x-y}{2}}\right)`,alt:`${ex(X)} − ${ex(Y)} = ${EXY}(${ex(xmy)} − ${ex('−'+xmy)})`,r:'Le même facteur qu’à l’étape précédente.'}],
   pari:{label:`Ligne 2 : ${NW(`${ex(X)} − ${ex(Y)} = ?`)}`,...VF([
-    [`2${I} sin${xmy}${EXY}`,true,`Oui : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')} = 2${I} sin <i>a</i>`)}, avec <i>a</i> = ${xmy}.`],
-    [`2 sin${xmy}${EXY}`,false,`Tu as perdu le ${I} : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')}`)} est imaginaire pur, 2${I} sin <i>a</i>.`,`Euler : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')} = ?`)} Teste <i>a</i> = ${pi2} : ${NW(`${EK(6)} − ${EK(-6)} = ${H(T.csub(T.fromPolar(1,6),T.fromPolar(1,-6)))}`)}.`],
-    [`2cos${xmy}${EXY}`,false,`Tu as traité la différence comme la somme : ${NW(`${ex('<i>a</i>')} + ${ex('−<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`,`${NW(`${ex('<i>a</i>')} + ${ex('−<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`]]),
+    [`2${I} sin(${xmy})${EXY}`,true,`Oui : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')} = 2${I} sin <i>a</i>`)}, avec <i>a</i> = ${xmy}.`],
+    [`2 sin(${xmy})${EXY}`,false,`Tu as perdu le ${I} : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')}`)} est imaginaire pur, 2${I} sin <i>a</i>.`,`Euler : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')} = ?`)} Teste <i>a</i> = ${pi2} : ${NW(`${EK(6)} − ${EK(-6)} = ${H(T.csub(T.fromPolar(1,6),T.fromPolar(1,-6)))}`)}.`],
+    [`2cos(${xmy})${EXY}`,false,`Tu as traité la différence comme la somme : ${NW(`${ex('<i>a</i>')} + ${ex('−<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`,`${NW(`${ex('<i>a</i>')} + ${ex('−<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`]]),
     reveal:[{p:{pv:2},d:1000},{p:{pv:3},d:1100},{p:{pv:4},d:1100}],
-    apres:{tex:[[String.raw`e^{ix}-e^{iy}=2i\sin\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,`${ex(X)} − ${ex(Y)} = 2${I} sin${xmy}${EXY}`],[String.raw`\cos x-\cos y=-2\sin\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`cos ${X} − cos ${Y} = −2sin${xy}sin${xmy}`],[String.raw`\sin x-\sin y=2\cos\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`sin ${X} − sin ${Y} = 2cos${xy}sin${xmy}`],[String.raw`1-e^{i\theta}=-2i\sin\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 − ${ex('θ')} = −2${I} sin(θ/2)${ex('θ/2')}`]],html:`<b>${NW(`${ex(X)} − ${ex(Y)} = 2${I} sin${xmy}${EXY}.`)}</b> La différence est l’autre diagonale du losange, perpendiculaire à la première : c’est le facteur ${I}. C’est la question 1)b) du sujet SM 2021 : ${NW(`${I} − ${EK(DI.y)} = 2${I} sin(${AH(DI.d)})${EK(DI.m)} = 2sin(${AH(DI.d)})${EK(11)}`)}.`}}},
+    apres:{tex:[[String.raw`e^{ix}-e^{iy}=2i\sin\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}`],[String.raw`\cos x-\cos y=-2\sin\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`cos ${X} − cos ${Y} = −2sin(${xy})sin(${xmy})`],[String.raw`\sin x-\sin y=2\cos\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`sin ${X} − sin ${Y} = 2cos(${xy})sin(${xmy})`],[String.raw`1-e^{i\theta}=-2i\sin\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 − ${ex('θ')} = −2${I} sin(θ/2)${ex('θ/2')}`]],html:`<b>${NW(`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}.`)}</b> La différence est l’autre diagonale du losange, perpendiculaire à la première : c’est le facteur ${I}. C’est la question 1)b) du sujet SM 2021 : ${NW(`${I} − ${EK(DI.y)} = 2${I} sin(${AH(DI.d)})${EK(DI.m)} = 2sin(${AH(DI.d)})${EK(11)}`)}.`}}},
 
 /* ===== 4. retour à l'énigme ===== */
 {cle:'rappel',beat:4,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'z8',pv:1,segs:'z8'}),sujet:'les solutions de z⁸ = 1',
@@ -211,15 +211,15 @@ const STEPS=[
   deriv:[{tex:String.raw`r_1:z'=e^{i\frac{\pi}{3}}z\qquad r_2:z''-2=e^{-i\frac{\pi}{3}}(z'-2)`,alt:`<i>r</i><sub>1</sub> : ${V('z')}′ = ${EK(RR.k1)}${V('z')} ; <i>r</i><sub>2</sub> : ${V('z')}″ − ${H(RR.A)} = ${EK(RR.k2)}(${V('z')}′ − ${H(RR.A)})`,r:'L’écriture d’une rotation.'},
     {tex:String.raw`z''=e^{-i\frac{\pi}{3}}e^{i\frac{\pi}{3}}z+2-2e^{-i\frac{\pi}{3}}`,alt:`${V('z')}″ = ${EK(RR.k2)}${EK(RR.k1)}${V('z')} + 2 − 2${EK(RR.k2)}`,r:`On remplace ${V('z')}′.`}],
   pari:{label:`<i>r</i><sub>2</sub> ∘ <i>r</i><sub>1</sub> est…`,...VF([
-    [`la translation de vecteur d’affixe ${H(RR.v)}`,true,`Oui : les deux rotations ont des angles opposés, le coefficient vaut 1, et le terme constant est le vecteur.`],
-    [`la translation de vecteur d’affixe ${H(RR.faux.sens)}`,false,`Tu as calculé ${EK(RR.k2)} comme ${EK(RR.k1)} : le sens de <i>r</i><sub>2</sub> est inverse. ${NW(`2${EK(RR.k2)} = ${H(T.cscal(2,T.fromPolar(1,RR.k2)))}`)}.`,`${NW(`${EK(RR.k2)} = cos ${AH(RR.k1)} − ${I} sin ${AH(RR.k1)} = ${H(T.fromPolar(1,RR.k2))}`)}. Calcule ${NW(`2 − 2${EK(RR.k2)}`)}.`],
+    [`la translation de vecteur d’affixe ${NW(H(RR.v))}`,true,`Oui : les deux rotations ont des angles opposés, le coefficient vaut 1, et le terme constant est le vecteur.`],
+    [`la translation de vecteur d’affixe ${NW(H(RR.faux.sens))}`,false,`Tu as calculé ${EK(RR.k2)} comme ${EK(RR.k1)} : le sens de <i>r</i><sub>2</sub> est inverse. ${NW(`2${EK(RR.k2)} = ${H(T.cscal(2,T.fromPolar(1,RR.k2)))}`)}.`,`${NW(`${EK(RR.k2)} = cos ${AH(RR.k1)} − ${I} sin ${AH(RR.k1)} = ${H(T.fromPolar(1,RR.k2))}`)}. Calcule ${NW(`2 − 2${EK(RR.k2)}`)}.`],
     [`la translation de vecteur d’affixe ${H(RR.faux.nul)}`,false,`Tu as pris les deux centres en O : ${NW(`${V('z')}″ = ${V('z')}`)}. Le terme ${NW(`2 − 2${EK(RR.k2)}`)} n’est pas nul.`,`Le coefficient vaut 1, mais le terme ${NW(`2 − 2${EK(RR.k2)}`)} est-il nul ?`]]),
     reveal:[{p:{u:1},d:1100},{p:{u:2},d:1300},{p:{pv:2},d:800}],
     apres:{html:`${NW(`${EK(RR.k2)}${EK(RR.k1)} = 1`)} : il reste ${NW(`${V('z')}″ = ${V('z')} + 2 − 2${EK(RR.k2)} = ${V('z')} + ${H(RR.v)}`)}. Deux rotations d’angles θ et θ′ : une rotation d’angle θ + θ′ si ${NW('θ + θ′ ≢ 0 [2π]')}, une translation sinon. <b>Les angles s’annulent : une translation.</b>`}}},
 {cle:'composee-trans',beat:5,scene:'plan',d:1,set:PL({vue:'ct',pts:'ct',pv:1,rot:'ct',u:0,sub:'Une rotation, puis une translation'}),sujet:'une rotation suivie d’une translation',
   text:[`<i>r</i> : rotation de centre O, d’angle ${pi2}. <i>t</i> : translation de vecteur d’affixe ${H(CT.b)}.`,`${NW(`<i>t</i> ∘ <i>r</i> : ${V('z')}″ = ${H(CT.a)}${V('z')} + ${H(CT.b)}`)}.`],
   pari:{label:`<i>t</i> ∘ <i>r</i> est…`,...VF([
-    [`la rotation d’angle ${pi2} et de centre le point d’affixe ${H(CT.w)}`,true,`Oui : le point fixe vérifie ${NW(`ω = ${H(CT.a)}ω + ${H(CT.b)}`)}, et le coefficient ${H(CT.a)} donne l’angle.`],
+    [`la rotation d’angle ${pi2} et de centre le point d’affixe ${NW(H(CT.w))}`,true,`Oui : le point fixe vérifie ${NW(`ω = ${H(CT.a)}ω + ${H(CT.b)}`)}, et le coefficient ${H(CT.a)} donne l’angle.`],
     [`la rotation d’angle ${pi2} et de centre le point d’affixe ${H(T.C(0))}`,false,`Tu as gardé le centre de <i>r</i> : O n’est plus fixe, car ${NW(`${H(CT.a)} × 0 + ${H(CT.b)} = ${H(CT.b)}`)}.`,`O est-il fixe ? ${NW(`${H(CT.a)} × 0 + ${H(CT.b)} = ?`)}`],
     [`la translation de vecteur d’affixe ${H(CT.b)}`,false,`Tu as pris la nature de la dernière transformation : le coefficient de ${V('z')} est ${H(CT.a)}, pas 1.`,`Le coefficient de ${V('z')} est ${H(CT.a)}, pas 1 : la composée a-t-elle un point fixe ?`]]),
     reveal:[{p:{pv:2},d:700},{p:{u:1},d:1400}],
@@ -240,7 +240,7 @@ const STEPS=[
     [`<i>b</i> − <i>p</i> = ${I}(<i>a</i> − <i>p</i>)`,false,`Tu as échangé l’image et l’antécédent : la rotation transforme B en A, donc A est l’image.`,`La rotation transforme B en A : lequel joue le rôle de ${V('z')}′, l’image ?`],
     [`<i>a</i> = ${I}(<i>b</i> − <i>p</i>)`,false,`Tu as oublié le centre dans le membre de gauche : l’écriture est ${NW(`${V('z')}′ − ω`)}, pas ${V('z')}′ seul.`,`${NW(`${V('z')}′ − ω = ${EK(CP.th)}(${V('z')} − ω)`)} : où est le centre, à gauche ?`]]),
     reveal:[{p:{pv:2},d:700},{p:{u:1},d:1400},{p:{nv:1},d:500}],
-    apres:{tex:[[String.raw`a-p=i(b-p)\iff a-ib=p(1-i)\iff p=\dfrac{a-ib}{1-i}`,`<i>a</i> − <i>p</i> = ${I}(<i>b</i> − <i>p</i>) ⇔ <i>a</i> − ${I}<i>b</i> = <i>p</i>(1 − ${I}) ⇔ <i>p</i> = (<i>a</i> − ${I}<i>b</i>)/(1 − ${I})`]],html:`A est l’image : il est à gauche, comme ${V('z')}′. Ici ${NW(`<i>p</i> = ${H(T.csub(CP.A,T.cmul(CP.i,CP.B)))}/(1 − ${I}) = ${H(CP.P)}`)}. Le sujet SM 2021 écrit ce résultat « ${NW(`2<i>p</i> = <i>b</i> + <i>a</i> + (<i>a</i> − <i>b</i>)${I}`)} ».`}}},
+    apres:{tex:[[String.raw`\begin{aligned}a-p&=i(b-p)\\&\iff a-ib=p(1-i)\\&\iff p=\dfrac{a-ib}{1-i}\end{aligned}`,`<i>a</i> − <i>p</i> = ${I}(<i>b</i> − <i>p</i>) ⇔ <i>a</i> − ${I}<i>b</i> = <i>p</i>(1 − ${I}) ⇔ <i>p</i> = (<i>a</i> − ${I}<i>b</i>)/(1 − ${I})`]],html:`A est l’image : il est à gauche, comme ${V('z')}′. Ici ${NW(`<i>p</i> = ${H(T.csub(CP.A,T.cmul(CP.i,CP.B)))}/(1 − ${I}) = ${H(CP.P)}`)}. Le sujet SM 2021 écrit ce résultat « ${NW(`2<i>p</i> = <i>b</i> + <i>a</i> + (<i>a</i> − <i>b</i>)${I}`)} ».`}}},
 
 /* ===== 6. angles et barycentre ===== */
 {cle:'angle-droit',beat:6,scene:'plan',d:1,set:PL({vue:'med',pts:'ad',pv:1,segs:'ad',arcs:'ad',circ:'ad',sub:`(*z* + ${-T.cn(AD.A).x}) / (*z* − ${T.cn(AD.B).x}) imaginaire pur`.replace(' / ','/')}),sujet:'les points M tels que (z − a)/(z − b) soit imaginaire pur',
@@ -274,7 +274,7 @@ const STEPS=[
     apres:{tex:[[String.raw`g=\dfrac{\alpha a+\beta b}{\alpha+\beta}\ ,\quad\alpha+\beta\neq0`,`<i>g</i> = (α<i>a</i> + β<i>b</i>)/(α + β), α + β ≠ 0`]],html:`Pour trois points de même poids, ${NW('<i>g</i> = (<i>a</i> + <i>b</i> + <i>c</i>)/3')} : le centre du triangle des racines cubiques de l’unité est ${NW('(1 + <i>j</i> + <i>j</i>²)/3 = 0')}, le point O.`}}},
 
 /* ===== 7. au bac ===== */
-{cle:'bac',beat:7,scene:'plan',d:1,set:PL({vue:'b21',pts:'b21a',pv:1,segs:'b21a',sub:'Sujet SM 2021'}),sujet:'le premier geste d’un exercice de bac',
+{cle:'bac',beat:7,scene:'plan',d:1,set:PL({vue:'b21',pts:'b21a',pv:1,segs:'b21a',sub:`Figure tracée pour *a* = ${S(B21.a)}, *b* = ${S(B21.b)}, *c* = ${S(B21.c)}`}),sujet:'le premier geste d’un exercice de bac',
   text:['Sujet SM 2021, session normale, exercice 2, questions 2 et 3 (4 points pour l’exercice).','2)a) et 3)a) sont supposées faites.',{t:'Pour 2)b), premier geste ?',fort:true}],
   html:()=>enonce21(),
   pari:{...VF([
@@ -297,7 +297,7 @@ const STEPS=[
     ['((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)), imaginaire pur',false,`Tu as confondu angles égaux et angle droit : leur différence vaut 0 ou π, pas ${pi2}.`,`Deux angles égaux à π près : leur différence a pour mesure 0 ou π. Quel nombre a cet argument ?`],
     ['(<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>) − (<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>), nul',false,`Tu as traduit deux angles égaux par deux quotients égaux : ils ont le même argument, pas le même module. Ici la différence vaut ${H(B21.mal)}.`,`Deux quotients égaux ont même argument et même module : ici, compare-t-on aussi des longueurs ?`]]),
     reveal:[{p:{pv:3},d:1300}],
-    apres:{tex:[[String.raw`\dfrac{p-k}{q-k}\div\dfrac{p-d}{q-d}=\dfrac{-i}{i}=-1`,`((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)) = (${H(B21.qk)})/${I} = ${H(B21.rap)}`]],html:`Ligne 7, réel. Ligne 8 : P, D, Q ne sont pas alignés (triangle rectangle) : K, P, Q, D sont cocycliques. K et D voient [PQ] sous un angle droit : le cercle de diamètre [PQ], comme à <i>angle-droit</i>.`}}},
+    apres:{tex:[[String.raw`\dfrac{p-k}{q-k}\div\dfrac{p-d}{q-d}=\dfrac{-i}{i}=-1`,`((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)) = (${H(B21.qk)})/${I} = ${H(B21.rap)}`]],html:`Ligne 7, réel. Ligne 8 : P, D, Q ne sont pas alignés (triangle rectangle) : K, P, Q, D sont cocycliques. K et D voient [PQ] sous un angle droit : le cercle de diamètre [PQ], comme pour l’angle droit, plus haut dans la leçon.`}}},
 {cle:'bac-copie',beat:7,scene:'plan',d:1,set:PL({vue:'b21',pts:'b21c',pv:3,segs:'b21c',arcs:'b21d',circ:'b21',sub:'La rédaction'}),sujet:'rédiger 2)b), 2)c) et 3)b)',
   text:['La rédaction attendue pour 2)b), 2)c) et 3)b).','Barème du sujet : 2)b) 0,5 ; 2)c) 0,5 ; 3)b) 0,5.'],
   html:()=>`<div class="lg-copie">${[
@@ -341,7 +341,7 @@ const STEPS=[
     ['la condition « A, B, C non alignés » manque',true,`Oui : un quotient de quotients réel donne des points cocycliques ou alignés, il faut exclure l’alignement de A, B, C.`],
     ['le nombre devait être imaginaire pur',false,`Réel est le bon critère : la différence de deux angles égaux vaut 0 ou π, pas ${pi2}.`,`Deux angles égaux à π près : leur différence a pour mesure 0 ou π. Quel nombre a cet argument ?`],
     ['le nombre devait être de module 1',false,`Le critère porte sur l’argument : le module compare des longueurs, pas des angles.`,`Le module compare des longueurs ; ici, on compare des angles.`]]),
-    apres:{html:`Un quotient de quotients réel : les quatre points sont cocycliques ou alignés. On vérifie d’abord que A, B, C ne sont pas alignés, comme à <i>bac-2-c</i> (${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>2</sub> − ${V('z')}<sub>1</sub>) = ${H(B24.NA)}`)}).`}}},
+    apres:{html:`Un quotient de quotients réel : les quatre points sont cocycliques ou alignés. On vérifie d’abord que A, B, C ne sont pas alignés, comme dans l’exemple du bac 2024 (${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>2</sub> − ${V('z')}<sub>1</sub>) = ${H(B24.NA)}`)}).`}}},
 {cle:'q2',beat:8,scene:'quiz',set:{qi:1,rv:0},sujet:'un rapport d’homothétie complexe',
   text:[`Une copie : « ${NW(`${V('z')}′ − ${H(Q2.w)} = ${H(Q2.coef)}(${V('z')} − ${H(Q2.w)})`)} : c’est l’homothétie de centre ${NW(`Ω(${H(Q2.w)})`)} et de rapport ${H(Q2.coef)}. »`,{t:'Son erreur ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
@@ -357,7 +357,7 @@ const STEPS=[
     ['c’est le cercle de centre A et de rayon AB',false,`Un cercle centré en A demanderait AM = AB, une égalité de distances. Ici l’angle en M est droit.`,`Un angle droit en M : quel théorème place M sur un cercle ?`]]),
     apres:{html:`Imaginaire pur : un angle droit en M. Le module égal à 1, lui, donnerait la médiatrice.`}}},
 {cle:'q4',beat:8,scene:'quiz',set:{qi:3,rv:0},sujet:'le signe de 2cos(θ/2) pour θ = 3π/2',
-  text:[`Une copie : « ${NW(`1 + ${EK(Q4.k)} = 2cos ${AH(Q4.demi)}${EK(Q4.demi)}`)}, de module ${NW(`2cos ${AH(Q4.demi)}`)} et d’argument ${AH(Q4.demi)}. »`,{t:'La bonne réponse ?',fort:true}],
+  text:[`Une copie : « ${NW(`1 + ${EK(Q4.k)} = 2cos(${AH(Q4.demi)})${EK(Q4.demi)}`)}, de module ${NW(`2cos ${AH(Q4.demi)}`)} et d’argument ${AH(Q4.demi)}. »`,{t:'La bonne réponse ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`module ${exStr(T.R(0,1))}, argument ${AH(Q4.ok)}`,true,`Oui : ${NW(`2cos ${AH(Q4.demi)} = −${exStr(T.R(0,1))}`)} < 0 : le module est ${exStr(T.R(0,1))} et l’argument ${AH(Q4.demi)} + π, soit ${AH(Q4.ok)}.`],
     [`module ${exStr(T.R(0,1))}, argument ${AH(Q4.demi)}`,false,`Tu as corrigé le module, pas l’argument : −${exStr(T.R(0,1))}${EK(Q4.demi)} est un module négatif, le demi-tour ajoute π à l’argument.`,`−${exStr(T.R(0,1))}${EK(Q4.demi)} : le demi-tour ajoute π à l’argument. Le point ${H(Q4.z)} est-il au-dessus de l’axe des réels ?`],

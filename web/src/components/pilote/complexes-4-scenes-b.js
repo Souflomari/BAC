@@ -142,7 +142,7 @@ scene("plan", {
       const at_ = (jj, tt) => { const s = m.seq[jj], a = m.P[jj], th = s.th * tt, kk = Math.pow(s.k, tt), vx = a.x - s.w.x, vy = a.y - s.w.y; return { x: s.w.x + kk * (Math.cos(th) * vx - Math.sin(th) * vy), y: s.w.y + kk * (Math.sin(th) * vx + Math.cos(th) * vy) }; };
       const pos = at_(j, t);
       set(o.c, { cx: X(pos.x), cy: Y(pos.y) }); setFx(o.t, m.l1 || "");
-      at(o.t, X(pos.x) + 16, Y(pos.y) + 40); o.t.setAttribute("text-anchor", "start");
+      { const [dx, dy, an] = POS[m.lp || "dr"]; at(o.t, X(pos.x) + dx, Y(pos.y) + dy); o.t.setAttribute("text-anchor", an); }
       show(o.g, u > 0.001 ? 1 : 0); show(o.t, u >= len - 0.001 && m.l1 ? 1 : 0);
       let d = ""; for (let jj = 0; jj <= j; jj++) { const n = 40, fin = jj === j ? t : 1; for (let k = 0; k <= n; k++) { const q = at_(jj, (fin * k) / n); d += (jj === 0 && k === 0 ? "M" : "L") + fix(X(q.x)) + " " + fix(Y(q.y)); } }
       set(this.tr[i], { d: u > 0.001 ? d : "" }); show(this.tr[i], u > 0.001 ? 1 : 0);
@@ -185,7 +185,7 @@ scene("plan", {
       set(o.c, { cx: px, cy: py });
       let nom = e.nom || ""; (e.noms || []).forEach(([g, n]) => { if (p.pv >= g - 1e-9) nom = n; });
       setFx(o.t, nom);
-      let pos = e.pos || "r"; if (MIROIR[pos] && px > PLOT.x1 - 190) pos = MIROIR[pos];
+      let pos = e.pos || "r"; if (MIROIR[pos] && px > PLOT.x1 - 120) pos = MIROIR[pos];
       const [dx, dy, an] = POS[pos]; at(o.t, px + dx, py + dy); o.t.setAttribute("text-anchor", an);
       show(o.g, f(e.g));
     });

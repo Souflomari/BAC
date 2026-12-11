@@ -427,9 +427,9 @@ export const PTS = {
   b21a: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur")],
   b21b: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 2, "ur"), P(B21.p, "*P*", 2, "ul"), P(B21.q, "*Q*", 2, "ur")],
   b21c: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 1, "ur"), P(B21.p, "*P*", 1, "ul"), P(B21.q, "*Q*", 1, "ur"), P(B21.k, "*K*", 2, "ur")],
-  b24a: [P(B24.z1, "*M*_{1}", 1, "dr"), P(B24.z2, "*M*_{2}", 1, "ur")],
-  b24b: [P(B24.z1, "*M*_{1}", 1, "dr"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur")],
-  b24c: [P(B24.z1, "*M*_{1}", 1, "dr"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur"), P(B24.z4, "*M*_{4}", 2, "dl")],
+  b24a: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur")],
+  b24b: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur")],
+  b24c: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur"), P(B24.z4, "*M*_{4}", 2, "dl")],
 };
 NS.forEach((n) => { PTS[`r${n}`] = polyPts(n); });
 /** les segments : { a, b, g, cls, dash, fl } */
@@ -474,7 +474,7 @@ export const CIRCS = {
  */
 const arcTo = (c, a0, a1, o = {}) => ({ c, a0, a1, ...o });
 export const ARCS = {
-  z3: [0, 1, 2].map((k) => arcTo(C(0), (2 * k * PI) / POLY.n, (2 * (k + 1) * PI) / POLY.n, { r: 0.8, l: `× ${e(POLY.k1)}`, lr: 1.3, fl: 1 })),
+  z3: [0, 1, 2].map((k) => arcTo(C(0), (2 * k * PI) / POLY.n, (2 * (k + 1) * PI) / POLY.n, { r: 0.8, l: `× ${e(POLY.k1)}`, lr: 1.28, fl: 1 })),
   mo1: [arcTo(C(0), 0, PI / 3, { r: 0.42, l: "θ/2", lr: 0.62 }), arcTo(C(0), PI / 3, (2 * PI) / 3, { r: 0.42, l: "θ/2", lr: 0.62 })],
   tr1: [arcTo(C(0), (TR.y * PI) / 12, (TR.m * PI) / 12, { r: 0.55, l: "(*x* − *y*)/2", lr: 0.84 })],
   di1: [arcTo(C(0), (DI.m * PI) / 12, (DI.m * PI) / 12 + PI / 2, { eq: 1, g: 4 })],
@@ -493,11 +493,11 @@ const suite = (m0, seq) => { const P = [cn(m0)]; seq.forEach(({ w, th, k }) => {
 const mover = (m0, seq, o = {}) => ({ m0: cn(m0), seq, P: suite(m0, seq), ...o });
 export const ROTS = {
   cr0: { rad: true, movers: [mover(CR.M, [geste(C(0), PI / 2), geste(C(0), 0, 2)], { l1: "", cls: "s-a" })] },
-  rr: { rad: false, movers: [mover(C(0), [geste(C(0), PI / 3), geste(RR.A, -PI / 3)], { l1: "*O*″" }), mover(RR.A, [geste(C(0), PI / 3), geste(RR.A, -PI / 3)], { l1: "*A*″" })] },
+  rr: { rad: false, movers: [mover(C(0), [geste(C(0), PI / 3), geste(RR.A, -PI / 3)], { l1: "*O*″", lp: "ul" }), mover(RR.A, [geste(C(0), PI / 3), geste(RR.A, -PI / 3)], { l1: "*A*″", lp: "ur" })] },
   ct: { rad: true, movers: [mover(C(0), [geste(CT.w, PI / 2)], { l1: "*O*′" })] },
   ch: { rad: true, movers: [mover(CH.Mz, [geste(CH.w, CH.arg * PI / 12, CH.rap)], { l1: "" })] },
   cp: { rad: true, movers: [mover(CP.B, [geste(CP.P, PI / 2)], { l1: "" })] },
-  b24: { rad: true, movers: [mover(C(0), [geste(B24.z2, -PI / 2)], { l1: "*M*_{3}" })] },
+  b24: { rad: true, movers: [mover(C(0), [geste(B24.z2, -PI / 2)], { l1: "*M*_{3}", lp: "u" })] },
 };
 check(cpres(ROTS.rr.movers[0].P[1], C(0)) && cpres(ROTS.rr.movers[0].P[2], RR.v) && cpres(ROTS.rr.movers[1].P[1], RR.A1) && cpres(ROTS.rr.movers[1].P[2], RR.A2), "scène : O → O → 1 + √3 i ; A → 1 + √3 i → 3 + √3 i");
 check(cpres(ROTS.cr0.movers[0].P[1], CR.M1) && cpres(ROTS.cr0.movers[0].P[2], CR.M2), "scène : M → 2i → 4i");

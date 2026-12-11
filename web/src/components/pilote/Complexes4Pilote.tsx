@@ -16,15 +16,15 @@ export function Complexes4Pilote() {
     <PiloteCoquille
       nom="complexes-4"
       matiere="Maths · 2ᵉ Bac"
-      titre="Nombres complexes : compléments SM"
+      titre="Nombres complexes : compléments SM"
       filieres="SM-A · SM-B"
       exercices="/pilote/complexes-4/exercices"
       monter={monterPilote}
       pourquoi={
         <>
           <li>
-            <b>Une énigme d’abord.</b> Dans ℝ, <i>x</i>³ = 1 n’a qu’une solution. Dans ℂ ? Tu paries, puis un point du cercle tourne
-            trois fois et revient à 1 : de là viennent toutes les solutions de <i>z</i>
+            <b>Une énigme d’abord.</b> Dans ℝ, <i>x</i>³ = 1 n’a qu’une solution. Dans ℂ ? Tu paries, puis un point du cercle tourne
+            trois fois et revient à 1 : de là viennent toutes les solutions de <i>z</i>
             <sup>
               <i>n</i>
             </sup>{" "}
@@ -32,7 +32,7 @@ export function Complexes4Pilote() {
           </li>
           <li>
             <b>Le calcul trigonométrique.</b> La formule de Moivre lue à l’envers donne cos 3<i>x</i>, et la somme de deux
-            exponentielles est la diagonale d’un losange : l’angle moitié, son signe, les formules de transformation.
+            exponentielles est la diagonale d’un losange : l’angle moitié, son signe, les formules de transformation.
           </li>
           <li>
             <b>Des transformations, des angles, des cercles.</b> Composer deux rotations, trouver un centre, lire un angle droit
