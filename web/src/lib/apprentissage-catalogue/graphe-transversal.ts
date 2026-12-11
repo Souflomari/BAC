@@ -50,6 +50,7 @@ export const MATIERES: Record<string, Matiere> = {
   tvi: "maths",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
+  "rlc-force": "physique",
   "complexes-2": "maths",
   "complexes-3": "maths",
   "evolution-spontanee": "physique",
@@ -101,6 +102,8 @@ const OND = (...r: number[]) => r.flatMap((x) => [`pc-pc 1.1.1.${x}`, `pc-sm 1.1
 const SRC_OND = "docs/refonte/specs/ondes-progressives.md §6";
 const OP = (...r: number[]) => r.flatMap((x) => [`pc-pc 1.1.2.${x}`, `pc-sm 1.1.2.${x}`, `pc-svt 1.1.2.${x}`]);
 const SRC_OP = "docs/refonte/specs/ondes-periodiques.md §6";
+const RF = (...r: number[]) => r.map((x) => `pc-sm 1.3.3.${x}`);
+const SRC_RF = "docs/refonte/specs/rlc-force.md §6";
 
 export const CONCEPTIONS: Conception[] = [
   // ── logarithme (catalogue complet : apprentissage-catalogue/logarithme.ts) ──
@@ -754,6 +757,39 @@ export const CONCEPTIONS: Conception[] = [
   { id: "ondes.cote-prise-pour-lambda", lecon: "ondes-periodiques", libelle: "une cote sur plusieurs intervalles prise pour la longueur d’onde, sans la diviser", capacites: OP(2, 3), etapes: ["bac", "q1"], exercices: [["ondes-periodiques", "per-photo", "cote non divisée"]], source: SRC_OP },
   { id: "ondes.echelle-oubliee", lecon: "ondes-periodiques", libelle: "l’échelle de la figure oubliée : la longueur lue sur la figure prise pour la longueur réelle", capacites: OP(2), etapes: ["cuve"], exercices: [["ondes-periodiques", "per-photo", "échelle oubliée"]], source: SRC_OP },
   { id: "ondes.demi-longueur", lecon: "ondes-periodiques", libelle: "une demi-longueur d’onde prise pour la longueur d’onde : la distance d’une crête à un creux", capacites: OP(2, 3), etapes: ["photo-periodique"], source: SRC_OP },
+  // ── le régime sinusoïdal forcé (leçon « rlc-force », plan : docs/refonte/specs/rlc-force.md §6) ──
+  { id: "rlcf.freq-propre-courant", lecon: "rlc-force", libelle: "le courant d’un circuit branché sur un GBF supposé garder la fréquence propre, seule ou mêlée à celle du GBF : en régime permanent, il prend celle du GBF", capacites: RF(15, 16), etapes: ["gbf-pari"], exercices: [["rlc-force", "force-resonance", "fréquence propre prise pour celle du courant"], ["rlc-force", "force-resonance", "les deux fréquences mêlées"]], source: SRC_RF },
+  { id: "rlcf.pas-de-sommet", lecon: "rlc-force", libelle: "la réponse du circuit supposée croître avec la fréquence ou rester au plus haut après N₀, sans sommet", capacites: RF(20), etapes: ["balayage-pari"], source: SRC_RF },
+  { id: "rlcf.excitation-forte", lecon: "rlc-force", libelle: "une excitation assez forte supposée faire toujours répondre le résonateur, sans accord de fréquence", capacites: RF(16), etapes: ["lodge-pari"], source: SRC_RF },
+  { id: "rlcf.entretien-regime-force", lecon: "rlc-force", libelle: "le générateur d’entretien u_G = k·i pris pour un régime forcé : il rend l’énergie dissipée sans imposer de fréquence", capacites: RF(15), etapes: ["libre-force"], source: SRC_RF },
+  { id: "rlcf.efficace-maximum", lecon: "rlc-force", libelle: "la valeur efficace prise pour le maximum, ou pour sa moitié : U = U_m/√2", capacites: RF(18), etapes: ["efficace"], exercices: [["rlc-force", "force-impedance", "valeur efficace prise pour le maximum"]], source: SRC_RF },
+  { id: "rlcf.u-i-en-phase", lecon: "rlc-force", libelle: "la tension et l’intensité supposées toujours en phase, ou en opposition, alors qu’elles sont décalées de moins d’une demi-période", capacites: RF(17), etapes: ["decalage-pari"], source: SRC_RF },
+  { id: "rlcf.tau-constante-temps", lecon: "rlc-force", libelle: "le décalage horaire τ de |φ| = 2πτ/T pris pour la constante de temps de RC ou de RL", capacites: RF(17), etapes: ["phase"], exercices: [["rlc-force", "force-phase", "constante de temps prise pour le décalage horaire"]], source: SRC_RF },
+  { id: "rlcf.deux-pi-oublie", lecon: "rlc-force", libelle: "le facteur 2π oublié dans |φ| = 2πτ/T, ou le rapport τ/T pris pour le déphasage", capacites: RF(17), etapes: [], exercices: [["rlc-force", "force-phase", "2π oublié"]], source: SRC_RF },
+  { id: "rlcf.z-egale-rt", lecon: "rlc-force", libelle: "l’impédance supposée égale à R + r à toute fréquence : Z = R + r n’est vraie qu’à la résonance", capacites: RF(18), etapes: ["impedance", "q3"], exercices: [["rlc-force", "force-impedance", "Z = R + r hors résonance"], ["rlc-force", "force-probleme", "Z = R + r lue hors résonance"]], source: SRC_RF },
+  { id: "rlcf.max-efficace-meles", lecon: "rlc-force", libelle: "une valeur maximale et une valeur efficace mêlées : U_m avec I, ou U_m·I_m pour une puissance moyenne", capacites: RF(18, 25), etapes: ["impedance", "bac2-p", "q3"], exercices: [["rlc-force", "force-impedance", "valeurs maximale et efficace mêlées"], ["rlc-force", "force-puissance", "valeurs maximales mêlées"], ["rlc-force", "force-probleme", "valeurs maximales mêlées"]], source: SRC_RF },
+  { id: "rlcf.z-independante-n", lecon: "rlc-force", libelle: "l’impédance supposée la même à toutes les fréquences : Z dépend de N", capacites: RF(18), etapes: ["rappel"], source: SRC_RF },
+  { id: "rlcf.intensite-infinie", lecon: "rlc-force", libelle: "l’impédance supposée nulle à la résonance, donc une intensité infinie : R et r limitent le courant", capacites: RF(18, 20), etapes: ["rappel", "z-r", "q2"], exercices: [["rlc-force", "force-resonance", "intensité infinie à la résonance"], ["rlc-force", "force-impedance", "impédance nulle à la résonance"]], source: SRC_RF },
+  { id: "rlcf.n0-mal-formee", lecon: "rlc-force", libelle: "la fréquence propre mal liée à L et C : divisée par L, croissante avec L, ou indépendante de L", capacites: RF(20), etapes: ["resonance"], exercices: [["rlc-force", "force-n0", "N₀ prise proportionnelle à 1/L"], ["rlc-force", "force-n0", "N₀ croissante avec L"], ["rlc-force", "force-n0", "N₀ ne dépend pas de L"], ["rlc-force", "force-n0", "N₀ prise proportionnelle à 1/(LC)"]], source: SRC_RF },
+  { id: "rlcf.n0-depend-r", lecon: "rlc-force", libelle: "la fréquence de résonance supposée dépendre de R : N₀ ne dépend que de L et C", capacites: RF(20), etapes: ["r-pari", "bac", "bac2-n0"], exercices: [["rlc-force", "force-resonance", "N₀ prise pour dépendante de R"], ["rlc-force", "force-n0", "N₀ calculée avec R"]], source: SRC_RF },
+  { id: "rlcf.r-grande-aigue", lecon: "rlc-force", libelle: "la résonance supposée plus aiguë quand la résistance est plus grande : elle s’étale", capacites: RF(22), etapes: ["aigu-pari"], exercices: [["rlc-force", "force-bande", "résistance forte prise pour une résonance aiguë"]], source: SRC_RF },
+  { id: "rlcf.bande-i0-sur-2", lecon: "rlc-force", libelle: "la bande passante à −3 dB lue à I₀/2 au lieu de I₀/√2, ou −3 dB pris pour la moitié de I", capacites: RF(22), etapes: ["bande", "demi-puissance", "q1"], exercices: [["rlc-force", "force-bande", "bande lue à I₀/2"], ["rlc-force", "force-probleme", "bande lue à I₀/2"]], source: SRC_RF },
+  { id: "rlcf.demi-bande", lecon: "rlc-force", libelle: "la demi-bande, de N₀ à N₂, prise pour la largeur ΔN de la bande passante", capacites: RF(22), etapes: ["bande", "q1"], exercices: [["rlc-force", "force-bande", "demi-bande prise pour ΔN"]], source: SRC_RF },
+  { id: "rlcf.demi-puissance-mal-appliquee", lecon: "rlc-force", libelle: "la puissance à N₁ et N₂ calculée en divisant P₀ par √2 au lieu de 2", capacites: RF(22, 25), etapes: ["demi-puissance"], source: SRC_RF },
+  { id: "rlcf.q-inverse", lecon: "rlc-force", libelle: "le facteur de qualité écrit à l’envers : ΔN/N₀ au lieu de N₀/ΔN", capacites: RF(21), etapes: ["facteur-q", "q-r"], exercices: [["rlc-force", "force-bande", "Q = ΔN/N₀"], ["rlc-force", "force-probleme", "Q = ΔN/N₀"], ["rlc-force", "force-bobine", "Q = ΔN/N₀"]], source: SRC_RF },
+  { id: "rlcf.deux-pi-q", lecon: "rlc-force", libelle: "un 2π de trop : 2πN₀ ou la pulsation prise pour la fréquence propre, par exemple dans Q", capacites: RF(20, 21), etapes: ["facteur-q"], exercices: [["rlc-force", "force-n0", "ω₀ pris pour N₀"]], source: SRC_RF },
+  { id: "rlcf.q-independant-r", lecon: "rlc-force", libelle: "le facteur de qualité supposé indépendant de R : la résistance change aussi la largeur du pic", capacites: RF(21, 22), etapes: ["q-r"], exercices: [["rlc-force", "force-bande", "Q prise indépendante de R"], ["rlc-force", "force-bobine", "Q prise indépendante de R"]], source: SRC_RF },
+  { id: "rlcf.tensions-additionnees", lecon: "rlc-force", libelle: "les tensions efficaces supposées s’additionner : la tension aux bornes du condensateur ne peut pas dépasser celle du GBF", capacites: RF(23), etapes: ["surtension-pari"], exercices: [["rlc-force", "force-resonance", "tensions efficaces additionnées"]], source: SRC_RF },
+  { id: "rlcf.p-instantanee-joule", lecon: "rlc-force", libelle: "la puissance instantanée prise égale à (R + r)·i² : l’échange de C et L oublié", capacites: RF(24), etapes: ["p-inst"], exercices: [["rlc-force", "force-puissance", "p(t) prise égale à (R + r)·i²"]], source: SRC_RF },
+  { id: "rlcf.demi-oublie", lecon: "rlc-force", libelle: "le ½ du produit de deux cosinus oublié dans le calcul de la puissance moyenne", capacites: RF(25), etapes: ["p-moy"], exercices: [["rlc-force", "force-puissance", "½ du produit des cosinus oublié"]], source: SRC_RF },
+  { id: "rlcf.cos-phi-oublie", lecon: "rlc-force", libelle: "cos φ oublié : la puissance prise égale à U·I, sans le facteur de puissance", capacites: RF(24, 25, 26), etapes: ["p-inst", "p-moy", "facteur-puissance"], exercices: [["rlc-force", "force-puissance", "cos φ oublié"], ["rlc-force", "force-puissance", "p(t) prise égale à U·I"]], source: SRC_RF },
+  { id: "rlcf.degres-radians", lecon: "rlc-force", libelle: "un angle en degrés dans un cosinus calculé en radians : une puissance moyenne négative", capacites: RF(25), etapes: ["facteur-puissance"], exercices: [["rlc-force", "force-puissance", "degrés et radians confondus"]], source: SRC_RF },
+  { id: "rlcf.cos-phi-racine2", lecon: "rlc-force", libelle: "cos φ = 1/√2, propre à la bande passante, pris à la résonance où φ = 0", capacites: RF(25), etapes: ["bac2-p"], exercices: [["rlc-force", "force-puissance", "cos φ = 1/√2 pris à la résonance"], ["rlc-force", "force-probleme", "cos φ = 1/√2 pris à la résonance"]], source: SRC_RF },
+  { id: "rlcf.u-gbf-derive", lecon: "rlc-force", libelle: "la tension du GBF laissée dériver pendant le balayage : le bouton du GBF pris pour U, ou I lue sans contrôler U", capacites: RF(22), etapes: ["montage"], source: SRC_RF },
+  { id: "rlcf.calculer-lu", lecon: "rlc-force", libelle: "une grandeur à calculer lue sur le document : l’expression et le calcul sautés", capacites: RF(20), etapes: ["bac"], source: SRC_RF },
+  { id: "rlcf.n2-pris-pour-dn", lecon: "rlc-force", libelle: "N₂ confondue avec la largeur ΔN, ou N₀ prise pour N₁ : N₂ = N₁ + ΔN", capacites: RF(21), etapes: ["bac2-n2"], exercices: [["rlc-force", "force-probleme", "N₂ prise égale à ΔN"], ["rlc-force", "force-probleme", "N₀ prise pour N₁"]], source: SRC_RF },
+  { id: "rlcf.quadrature-resonance", lecon: "rlc-force", libelle: "u et i supposées en quadrature à la résonance, par transfert des oscillations libres où u_C et i le sont", capacites: RF(20), etapes: ["phase-pari"], exercices: [["rlc-force", "force-resonance", "u et i en quadrature à la résonance"], ["rlc-force", "force-bobine", "u et i en quadrature à la résonance"]], source: SRC_RF },
+  { id: "rlcf.forcees-amorties", lecon: "rlc-force", libelle: "les oscillations forcées supposées s’amortir comme les oscillations libres", capacites: RF(20), etapes: ["i0-pari"], source: SRC_RF },
 ];
 
 const P = "proposition à relire" as const;
@@ -889,6 +925,18 @@ export const ARETES: Arete[] = [
     raison: "Écrire [AH]_éq = C − [H₃O⁺]_éq ou C(1 − τ) au dénominateur de K_A repose sur la ligne finale C·V − x_f du tableau d’avancement.",
     exemple: "Dans Q_r,éq = [H₃O⁺]²_éq / (C − [H₃O⁺]_éq), oublier − x_f remplace [AH]_éq par C.",
     source: "docs/refonte/specs/acides-bases.md partie 0 (sav-eq) et §5 (AB-CHAIN-1)",
+  },
+  {
+    amont: { conception: "rlc.t0-depend-r" }, aval: "rlcf.n0-depend-r", statut: P,
+    raison: "Savoir que la période propre T₀ = 2π√(LC) ne dépend pas de la résistance est ce qui permet de dire que la fréquence de résonance N₀ = 1/T₀ ne s’en déplace pas non plus.",
+    exemple: "Passer de R = 10 Ω à R = 40 Ω abaisse le sommet de la courbe I(N) sans le déplacer : N₀ reste 1/(2π√(LC)).",
+    source: "leçon rlc-libre, étape q1 ; leçon rlc-force, étapes r-pari et bac2-n0",
+  },
+  {
+    amont: { conception: "rlc.courant-u-confondus" }, aval: "rlcf.quadrature-resonance", statut: P,
+    raison: "Se rappeler que u_C et i sont en quadrature en oscillations libres pousse à transférer cette quadrature à u et i, qui sont en phase à la résonance en régime forcé.",
+    exemple: "En libre, i est nul quand u_C est extrémale ; à N₀ en forcé, les maxima de u et de i coïncident.",
+    source: "leçon rlc-libre, étape demi ; leçon rlc-force, étape phase-pari",
   },
 ];
 
