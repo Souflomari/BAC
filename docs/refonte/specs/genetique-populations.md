@@ -404,6 +404,23 @@ allèles », « se ressembler = même espèce ») sont pour `facteurs-variation`
 
 ## 6. Au bac (B6)
 
+> **Mise à jour du 2026-12-11 (décision 3 exécutée).** Les deux exercices et leurs corrigés sont transcrits dans
+> [`docs/sujets/svt/genetique-populations.md`](../../sujets/svt/genetique-populations.md) (premier lecteur, lu sur
+> l'image de scans sans couche texte ; `Statut: transcrit, à vérifier par un second lecteur`). La partie 9 s'écrit
+> **depuis ce fichier** : l'énoncé y est cité sans reformulation, les points imprimés au corrigé repris. Ce qu'il
+> établit : SVT 2026 N, Donnée 5 « Les épidermolyses bulleuses touchent environ une personne parmi 20000 dans le
+> monde. Sachant que cette population obéit à la loi de Hardy-Weinberg (population équilibrée) : NB : Utiliser
+> cinq (5) chiffres après la virgule. » ; 7.a « Calculez la fréquence de l'allèle anormal (muté) et celle de
+> l'allèle normal (sauvage). (1 pt) » ; 7.b « Calculez la fréquence des individus sains porteurs de l'allèle
+> responsable de la maladie dans la population. (0.5 pt) » ; corrigé q = 0.00707, p = 0.99293, 2pq = 0,01404.
+> L'équilibre est **donné** par l'énoncé (le geste `bac-geste` cite donc « Sachant que… », il ne le fait pas
+> supposer). SM-A 2026 N, Q3 (1.75 pt) : l'élève **calcule** les effectifs théoriques ; aucune règle d'arrondi ;
+> critère imprimé : « La population est considérée en équilibre lorsque les différences entre les effectifs
+> théoriques et les effectifs observés ne sont pas significatives (très faibles). » ; corrigé p = 0.81, q = 0.19,
+> 3280 / 1539 / 181, pas d'équilibre (les deux demi-unités 3280,5 et 180,5 ne sont pas arrondies dans le même
+> sens : d'où `bac2-theo` sur 1 539 seulement, et la décision 7 inchangée). Les paragraphes ci-dessous qui disent
+> « après transcription » se lisent « depuis ce fichier ».
+
 **Aucun des deux sujets n'est transcrit.** Ce qui suit vient du résumé de `verification-svt.md` §6 et de la
 bible P1 ; seule citation connue mot pour mot : « cinq chiffres après la virgule ». Les étapes de la partie 9
 **ne s'écrivent qu'après transcription** des sujets NS 32F 2026 et NS 36F 2026 et de leurs corrigés (RB 32F,
@@ -577,7 +594,9 @@ fausse et distincte (§3.4). Les nombres des sujets ne sont affichés qu'en part
 
 ### 9.3 Ce qui n'est pas vérifié (rien de ceci ne s'affiche avant vérification)
 
-- **Les deux énoncés ne sont ni transcrits ni relus par un second lecteur.** Ils ne sont connus que par le
+- **Les deux énoncés sont transcrits (2026-12-11, premier lecteur, sur scans), pas relus par un second lecteur**
+  (`docs/sujets/svt/genetique-populations.md` : corrigé SM-A en basse résolution, Doc. 5 et Doc. 6 b de SVT
+  marqués incertains). Ce qui suit date d'avant la transcription : Ils ne sont connus que par le
   résumé de `verification-svt.md` §6 (une ligne par exercice) et par la bible P1, P2. En particulier :
   - SVT 2026 N, II-2 : la formulation des questions de Hardy-Weinberg, ce qui est demandé (q, p, 2pq, un
     risque ?), la place de « cinq chiffres après la virgule » (consigne générale ou d'une question), le barème
@@ -619,7 +638,9 @@ fausse et distincte (§3.4). Les nombres des sujets ne sont affichés qu'en part
    bac (précédent : décision 8 de `genetique-humaine`).
 3. **La partie 9 attend la transcription.** *Par défaut : transcrire NS 32F 2026 (II-2) et NS 36F 2026 (II-3), et
    leurs corrigés, dans `docs/sujets/svt/` avant d'écrire les six étapes du bac* ; les parties 0 à 8 s'écrivent
-   dès maintenant. Raison : une citation ne se reformule pas ; un barème cite son sujet (B6).
+   dès maintenant. Raison : une citation ne se reformule pas ; un barème cite son sujet (B6). **Exécuté le
+   2026-12-11** (premier lecteur, `docs/sujets/svt/genetique-populations.md`, voir l'encadré du §6) : la partie 9
+   s'écrit avec la leçon ; le second lecteur reste à passer avant de montrer la leçon aux élèves (§9.3).
 4. **Le carré p², 2pq, q² aux aires proportionnelles** (option `prop` de `rencontre`). *Par défaut : non en v1.*
    Raison : un changement par étape ; avec un allèle rare la colonne q devient invisible ; l'identité est
    montrée en formule à `somme`.
