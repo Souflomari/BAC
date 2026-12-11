@@ -13,7 +13,7 @@
  *        lamF, ncr, cote, cnt, echelle     (mesure) λ sur la figure (cm), nombre de crêtes, la cote, les intervalles comptés (0 → 1), le texte d'échelle
  *        lamC, aC, tc       (paroi) la longueur d'onde (cm), l'ouverture (cm), la course, en périodes (0 : champ plat)
  *        ref, avant, lg, ld (paroi) λ de l'ancien réglage (0 : aucune image), 0/1 : son image figée à gauche, les lectures sous chaque image
- *        crochet, rl        0/1 : le crochet de a, la règle de λ ; regs 0/1 : deux règles graduées de part et d'autre de la paroi ; mes 0/1 : ce qu'on y lit
+ *        crochet, rl        0/1 : le crochet de a, la règle de λ ; regs 0/1 : deux règles graduées de part et d'autre de la paroi (tcf : la course finale, sur laquelle la règle de gauche s'aligne) ; mes 0/1 : ce qu'on y lit
  *        b1, b2, lam1C, lam2C   (bandes) les deux étiquettes, les deux longueurs d'onde (cm)
  *        rep      (bac) 0 → 1 : les intervalles sous la cote
  * jeu 'ultrasons'   place : 0 → 1 R se pose ; bal : 0 → 1 R balaie l'arc, le profil se trace
@@ -24,7 +24,7 @@ export const DEFB = {
   cm: "mesure", P: 70, lamF: 0.6, ncr: 6, cote: 0, cnt: 0, echelle: "",
   lamC: 0.5, aC: 4, tc: 0, ref: 0, avant: 0, lg: "", ld: "", crochet: 1, rl: 1,
   b1: "", b2: "", lam1C: 2, lam2C: 1.2, rep: 0,
-  regs: 0, mes: 0,
+  regs: 0, mes: 0, tcf: 0,
   place: 0, bal: 0,
 };
 
@@ -127,7 +127,11 @@ function dessinerParoi(c, P, a, lam, tc, mur, o = {}) {
   c.cro.setAttribute("x1", cx); c.cro.setAttribute("x2", cx); c.cro.setAttribute("y1", (yc - aP).toFixed(1)); c.cro.setAttribute("y2", (yc + aP).toFixed(1));
   c.croT.setAttribute("x", cx - 22); c.croT.setAttribute("y", yc + 10); c.croT.setAttribute("text-anchor", "end");
   /* deux règles graduées au centimètre, de part et d'autre de la paroi, et ce qu'on y lit (étape `diffractee-pari`) */
-  const bars = [[x + 30, wx - 60], [wx + 60, x + w - 30]], by = y + h - 30, d = [];
+  /* la règle de gauche part d'une crête incidente de l'état final (tcf) : ses graduations tombent sur les deux crêtes que la mesure rouge relie */
+  const tf = o.tcf > 0 ? o.tcf : tc, qf = Math.max(0, Math.ceil(tf - 0.5 - 1e-9)), fin = [];
+  for (let j = qf; j < qf + 8; j++) { const xx = wx - (j + 0.5 - tf) * lP; if (xx <= wx - 45 && xx >= x + 20) fin.push(xx); }
+  fin.sort((u, v) => v - u);
+  const bars = [fin.length >= 2 ? [fin[1], fin[0]] : [x + 30, wx - 60], [wx + 60, x + w - 30]], by = y + h - 30, d = [];
   bars.forEach(([b0, b1]) => { d.push(`M${b0} ${by}H${b1}`); for (let xx = b0; xx <= b1 + 1e-6; xx += P) d.push(`M${xx.toFixed(1)} ${by - 9}V${by + 9}`); });
   c.regs.setAttribute("d", o.regs ? d.join("") : ""); c.regs.style.opacity = o.regs ? 1 : 0;
   const av = [], q = Math.max(0, Math.ceil(tc - 0.5 - 1e-9));
@@ -164,7 +168,7 @@ export function renderCuve(S, p) {
     const deux = p.avant > 0.5, R = S.cuR, L = S.cuL;
     /* une cuve seule : toute la largeur ; deux cuves : l'image figée à gauche, la cuve à droite, à la même échelle */
     if (deux) { cadrer(L, 20, 125, 470, 440); cadrer(R, 510, 125, 470, 440); } else cadrer(R, 40, 125, 920, 470);
-    dessinerParoi(R, p.P, p.aC, p.lamC, p.tc, deux ? 130 : 300, { regs: p.regs > 0.5, mes: p.mes > 0.5 });
+    dessinerParoi(R, p.P, p.aC, p.lamC, p.tc, deux ? 130 : 300, { regs: p.regs > 0.5, mes: p.mes > 0.5, tcf: p.tcf });
     S.setFx(R.lec, p.ld || ""); sh(R.lec, deux ? 1 : 0);
     sh(R.croT, p.crochet); sh(R.cro, p.crochet); sh(R.rg, R.rgOk ? p.rl : 0); sh(R.rgT, R.rgOk ? p.rl : 0);
     sh(L.gr, deux ? 1 : 0);
