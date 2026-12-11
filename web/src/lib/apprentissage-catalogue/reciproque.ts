@@ -51,7 +51,7 @@ export const RECIPROQUE: CatalogueLecon = {
     "bac-2": { capacites: EX, juste: 0, options: [{ t: "g(1) = −2 et lim+∞ g = +∞, donc", e: "aucune" }, { t: "g est définie sur [1, +∞[, donc", e: "rec.j-recopie" }, { t: "g(1) = −2 et lim+∞ g = +∞, donc", e: "rec.borne-prise-ouverte" }] },
     "bac-2-trace": { capacites: EX, juste: 0, options: [{ t: "en (−2, 1), avec une tangente ve", e: "aucune" }, { t: "en (1, −2), avec une tangente ho", e: "rec.autre-symetrie" }, { t: "en (−2, 1), avec une tangente ho", e: "rec.tangente-verticale-oubliee" }] },
     "rolle-1691": { capacites: [], juste: null, options: [{ t: "en un x de ]2 ; 3[", e: "aucune" }, { t: "en x = 2, au milieu des racines", e: "aucune" }, { t: "en un x de ]1 ; 2[", e: "aucune" }] },
-    "rolle-abs": { capacites: [], juste: null, options: [{ t: "ne vaut jamais 0, faute d’être d", e: "aucune" }, { t: "vaut 0 en x = 0, au creux du V", e: "aucune" }, { t: "vaut 0 quelque part, puisque f(−", e: "aucune" }] },
+    "rolle-abs": { capacites: [], juste: null, options: [{ t: "ne vaut jamais 0 : elle vaut −1", e: "aucune" }, { t: "vaut 0 en x = 0, au creux du V,", e: "aucune" }, { t: "vaut 0 quelque part, puisque f(−", e: "aucune" }] },
     "rolle-fprime": { capacites: RO, juste: 0, options: [{ t: "Rolle à d′ sur [−1 ; 1]", e: "aucune" }, { t: "Rolle à d sur [−1 ; 1]", e: "rec.rolle-mauvaise-fonction" }, { t: "Rolle à d″ sur [−1 ; 1]", e: "rec.rolle-mauvaise-fonction" }] },
     "corde-pari": { capacites: [], juste: null, options: [{ t: "en x = 5/2, le milieu", e: "aucune" }, { t: "en un x de ]1 ; 5/2[", e: "aucune" }, { t: "en un x de ]5/2 ; 4[", e: "aucune" }] },
     "taf-encadre": { capacites: RO, juste: 0, options: [{ t: "t/(2√(1 + t)) < √(1 + t) − 1 < t", e: "aucune" }, { t: "t/2 < √(1 + t) − 1 < t/(2√(1 + t", e: "rec.bornes-inversees" }, { t: "√(1 + t) − 1 = t/(2√(1 + t/2))", e: "rec.c-au-milieu" }] },
@@ -63,10 +63,10 @@ export const RECIPROQUE: CatalogueLecon = {
     "bac-sm": { capacites: RO, juste: 0, options: [{ t: "vérifier que f′ est continue sur", e: "aucune" }, { t: "vérifier que f′(0) = f′(1) = 0,", e: "rec.rolle-sans-derivabilite" }, { t: "calculer f″ en dérivant f′, puis", e: "rec.c-calcule" }] },
     "bac-sm-taf": { capacites: RO, juste: 0, options: [{ t: "il existe c entre x et x0 tel qu", e: "aucune" }, { t: "il existe c entre x et x0 tel qu", e: "rec.rolle-mauvaise-fonction" }, { t: "il existe c entre x et x0 tel qu", e: "rec.c-calcule" }] },
     "bac-sm-signe": { capacites: RO, juste: 0, options: [{ t: "f‴(x) = 4(3 − x)e−x > 0 sur [0,", e: "aucune" }, { t: "f‴(x) = 4(x − 1)e−x ≤ 0 sur [0,", e: "rec.signe-perdu" }, { t: "f‴(x) = −4e−x < 0 sur [0, 1]", e: "der.produit-uv" }] },
-    "bac-sm-fin": { capacites: RO, juste: 0, options: [{ t: "f″(x) < 0 avant x0, > 0 après :", e: "aucune" }, { t: "f″(x) > 0 pour tout x ≠ x0 de [0", e: "rec.quotient-signe-denominateur" }, { t: "x0 n’est pas connu : on ne peut", e: "rec.c-calcule" }] },
+    "bac-sm-fin": { capacites: RO, juste: 0, options: [{ t: "f″(x) < 0 avant x0, > 0 après :", e: "aucune" }, { t: "f″(x0) = 0 : f″ s’annule en x0,", e: "aucune" }, { t: "f″(x) > 0 de part et d’autre de", e: "rec.quotient-signe-denominateur" }] },
     q1: { capacites: EX, juste: 0, options: [{ t: "fausse : f⁻¹(9) est le x tel que", e: "aucune" }, { t: "juste : f⁻¹ se lit « f puissance", e: "rec.inverse-prise-pour-reciproque" }, { t: "fausse : f⁻¹(9) vaut 1/9, pas 1/", e: "rec.inverse-prise-pour-reciproque" }] },
     q2: { capacites: EX, juste: 0, options: [{ t: "fausse : J se calcule, J = f([0", e: "aucune" }, { t: "juste : f⁻¹ est définie là où f", e: "rec.j-recopie" }, { t: "fausse : il faut [3 ; −5], dans", e: "rec.bornes-j-ordre" }] },
-    q3: { capacites: DE, juste: 0, options: [{ t: "fausse : on dérive g en l’antécé", e: "aucune" }, { t: "juste : g′(1) = 0 donne une tang", e: "rec.derivee-au-mauvais-point" }, { t: "fausse : g′(1) = 0 donne (g⁻¹)′(", e: "rec.pente-gardee" }] },
+    q3: { capacites: DE, juste: 0, options: [{ t: "fausse : g′(0) = 1, donc (g⁻¹)′(", e: "aucune" }, { t: "juste : g′(1) = 0, donc (g⁻¹)′(1", e: "rec.derivee-au-mauvais-point" }, { t: "fausse : g′(1) = 0, donc (g⁻¹)′(", e: "rec.pente-gardee" }] },
   },
   gabarits: {
     "rec-intervalle-j": {
@@ -74,6 +74,7 @@ export const RECIPROQUE: CatalogueLecon = {
       erreurs: {
         "borne atteinte prise pour ouverte": "rec.borne-prise-ouverte",
         "J recopié depuis I": "rec.j-recopie",
+        "borne de I prise pour borne de J": "rec.j-recopie",
         "limite prise pour valeur atteinte": "tvi.limite-prise-pour-valeur",
         "bornes de J rangées dans l’ordre de I": "rec.bornes-j-ordre",
       },
@@ -84,7 +85,9 @@ export const RECIPROQUE: CatalogueLecon = {
         "mauvaise branche de la racine": "rec.restriction-oubliee",
         "f⁻¹ confondue avec 1/f": "rec.inverse-prise-pour-reciproque",
         "signes changés": "inattention",
+        "bornes de J mal calculées": "rec.bornes-j-ordre",
         "domaine I recopié": "rec.j-recopie",
+        "multiplié au lieu de diviser": "inattention",
       },
     },
     "rec-derivee-point": {
@@ -102,6 +105,7 @@ export const RECIPROQUE: CatalogueLecon = {
         "mauvaise symétrie": "rec.autre-symetrie",
         "asymptote gardée": "rec.asymptote-gardee",
         "sens de variation renversé": "rec.miroir-renverse-sens",
+        "signe de la pente changé": "rec.signe-perdu",
         "pente gardée": "rec.pente-gardee",
         "tangente horizontale gardée": "rec.tangente-verticale-oubliee",
       },
@@ -123,6 +127,7 @@ export const RECIPROQUE: CatalogueLecon = {
         "c pris au milieu": "rec.c-au-milieu",
         "Rolle sans la dérivabilité": "rec.rolle-sans-derivabilite",
         "Rolle sans f(a) = f(b)": "rec.rolle-sans-derivabilite",
+        "dérivabilité d’un polynôme mise en doute": "inattention",
         "Rolle refusé car f(a) = 0": "rec.rolle-valeurs-nulles",
       },
     },
@@ -137,10 +142,13 @@ export const RECIPROQUE: CatalogueLecon = {
     "iaf-encadrer": {
       capacites: ["maths-sm 1.3.17"], niveau: 2, optionsQcm: 4,
       erreurs: {
-        "k pris égal au plus grand f′ d’une fonction décroissante": "rec.borne-abs",
-        "k oublié": "rec.k-oublie",
+        "|f′| prise au mauvais bout": "rec.borne-abs",
+        "f prise pour f′": "rec.borne-abs",
+        "k divisé au lieu de multiplié": "rec.k-oublie",
         "égalité au lieu d’inégalité": "rec.c-calcule",
         "bornes m et M échangées": "rec.bornes-inversees",
+        "f′ mal dérivée": "inattention",
+        "k pris égal au plus grand f′ d’une fonction décroissante": "rec.borne-abs",
       },
     },
     "iaf-suite": {
@@ -150,7 +158,9 @@ export const RECIPROQUE: CatalogueLecon = {
         "égalité au lieu d’inégalité": "rec.c-calcule",
         "exposant décalé": "rec.exposant-decale",
         "k·n au lieu de kⁿ": "rec.k-fois-n",
+        "premier terme pris pour la limite": "aucune",
         "limite de la majoration prise pour celle de la suite": "aucune",
+        "tendre vers 0 confondu avec s’annuler": "aucune",
       },
     },
     "taf-encadrer-expression": {

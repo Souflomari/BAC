@@ -186,7 +186,6 @@ SUITE.pow = 2 ** SUITE.n;                                            // 1 024
 export const F19 = (x) => 4 * x * (Math.exp(-x) + x / 2 - 1);
 export const F19p = (x) => 4 * (Math.exp(-x) - 1) * (1 - x);
 export const F19s = (x) => 4 * ((x - 2) * Math.exp(-x) + 1);
-export const F24 = (x) => (Math.abs(x - 1) < 1e-9 ? 0.5 : Math.log(x) / (x * x - 1));   // sujet SM 2024 : f(1) = 1/2
 export const F19t = (x) => 4 * (3 - x) * Math.exp(-x);
 export const B19 = { a: 0, b: 1 };
 B19.x0 = racine(F19s, 0, 1);                                         // 0,443 : jamais affiché

@@ -567,7 +567,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["SM"],
     capacites: CAP_RO,
-    erreurs: ["k pris égal au plus grand f′ d’une fonction décroissante", "k oublié", "f′ mal dérivée", "f prise pour f′", "|f′| prise au mauvais bout", "k divisé au lieu de multiplié", "égalité au lieu d’inégalité", "bornes m et M échangées", "multiplication par b − a oubliée", "b − a remplacé par b"],
+    erreurs: ["k pris égal au plus grand f′ d’une fonction décroissante", "f′ mal dérivée", "f prise pour f′", "|f′| prise au mauvais bout", "k divisé au lieu de multiplié", "égalité au lieu d’inégalité", "bornes m et M échangées"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const kind = h.pick(["racine", "inv", "cube", "deux"]);
@@ -611,7 +611,7 @@ export const EXERCICES = [
           enonce = `<p>Soit $f(x) = ${gg === "inv" ? "\\dfrac{1}{x}" : "x^{3}"}$ sur $[${aa} \\, ; ${bb}]$. On sait que $${nb(mm)} \\leq f'(x) \\leq ${nb(MM)}$ sur cet intervalle.</p>`;
           qk = `Que donne l’inégalité des accroissements finis pour $f(${bb}) - f(${aa})$ ?`; okk = `$${nb(mm * (bb - aa))} \\leq f(${bb}) - f(${aa}) \\leq ${nb(MM * (bb - aa))}$`;
           dv = d;
-          fk = [{ t: `$${nb(MM * (bb - aa))} \\leq f(${bb}) - f(${aa}) \\leq ${nb(mm * (bb - aa))}$`, lo: MM * (bb - aa), hi: mm * (bb - aa), fb: "Tu as échangé les bornes : le plus petit nombre s’écrit à gauche. Ici $m(b - a)$ est la borne inférieure et $M(b - a)$ la borne supérieure.", erreur: "bornes m et M échangées" }, { t: `$${nb(mm)} \\leq f(${bb}) - f(${aa}) \\leq ${nb(MM)}$`, lo: mm, hi: MM, fb: `Tu as oublié de multiplier par $b - a = ${bb - aa}$ : l’inégalité est $m(b - a) \\leq f(b) - f(a) \\leq M(b - a)$.`, erreur: "multiplication par b − a oubliée" }, { t: `$${nb(mm * bb)} \\leq f(${bb}) - f(${aa}) \\leq ${nb(MM * bb)}$`, lo: mm * bb, hi: MM * bb, fb: `Tu as multiplié par $b = ${bb}$ au lieu de $b - a = ${bb - aa}$.`, erreur: "b − a remplacé par b" }, { t: `$f(${bb}) - f(${aa}) = ${nb(MM * (bb - aa))}$`, eq: MM * (bb - aa), fb: "Le théorème donne un encadrement, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }];
+          fk = [{ t: `$${nb(MM * (bb - aa))} \\leq f(${bb}) - f(${aa}) \\leq ${nb(mm * (bb - aa))}$`, lo: MM * (bb - aa), hi: mm * (bb - aa), fb: "Tu as échangé les bornes : le plus petit nombre s’écrit à gauche. Ici $m(b - a)$ est la borne inférieure et $M(b - a)$ la borne supérieure.", erreur: "bornes m et M échangées" }, { t: `$f(${bb}) - f(${aa}) = ${nb(MM * (bb - aa))}$`, eq: MM * (bb - aa), fb: "Le théorème donne un encadrement, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }];
           qi = null;
           corr = [{ tex: `${nb(mm)} \\times ${bb - aa} \\leq f(${bb}) - f(${aa}) \\leq ${nb(MM)} \\times ${bb - aa}`, r: "$m \\leq f' \\leq M$ donne $m(b - a) \\leq f(b) - f(a) \\leq M(b - a)$" }, { t: `Vérification : $f(${bb}) - f(${aa}) = ${nb(d)}$ est bien dans l’encadrement.` }];
         }

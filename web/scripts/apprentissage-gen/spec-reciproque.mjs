@@ -36,7 +36,7 @@ export default {
     "bac-sm": ["RO", "-", R("rolle-sans-derivabilite"), R("c-calcule")],
     "bac-sm-taf": ["RO", "-", R("rolle-mauvaise-fonction"), R("c-calcule")],
     "bac-sm-signe": ["RO", "-", R("signe-perdu"), "der.produit-uv"],
-    "bac-sm-fin": ["RO", "-", R("quotient-signe-denominateur"), R("c-calcule")],
+    "bac-sm-fin": ["RO", "-", "-", R("quotient-signe-denominateur")],
     q1: ["EX", "-", R("inverse-prise-pour-reciproque"), R("inverse-prise-pour-reciproque")],
     q2: ["EX", "-", R("j-recopie"), R("bornes-j-ordre")],
     q3: ["DE", "-", R("derivee-au-mauvais-point"), R("pente-gardee")],
@@ -47,12 +47,15 @@ export default {
       "bornes de J rangées dans l’ordre de I": R("bornes-j-ordre"),
       "limite prise pour valeur atteinte": "tvi.limite-prise-pour-valeur",
       "borne atteinte prise pour ouverte": R("borne-prise-ouverte"),
+      "borne de I prise pour borne de J": R("j-recopie"),
     },
     "rec-expression": {
       "f⁻¹ confondue avec 1/f": R("inverse-prise-pour-reciproque"),
       "mauvaise branche de la racine": R("restriction-oubliee"),
       "signes changés": "i",
       "domaine I recopié": R("j-recopie"),
+      "multiplié au lieu de diviser": "i",
+      "bornes de J mal calculées": R("bornes-j-ordre"),
     },
     "rec-derivee-point": {
       "1/f′(b) au lieu de 1/f′(a)": R("derivee-au-mauvais-point"),
@@ -63,6 +66,7 @@ export default {
     "rec-courbe": {
       "mauvaise symétrie": R("autre-symetrie"),
       "pente gardée": R("pente-gardee"),
+      "signe de la pente changé": R("signe-perdu"),
       "tangente horizontale gardée": R("tangente-verticale-oubliee"),
       "asymptote gardée": R("asymptote-gardee"),
       "sens de variation renversé": R("miroir-renverse-sens"),
@@ -78,6 +82,7 @@ export default {
     "rolle-hypotheses": {
       "Rolle sans la dérivabilité": R("rolle-sans-derivabilite"),
       "Rolle refusé car f(a) = 0": R("rolle-valeurs-nulles"),
+      "dérivabilité d’un polynôme mise en doute": "i",
       "c pris au milieu": R("c-au-milieu"),
       "Rolle sans f(a) = f(b)": R("rolle-sans-derivabilite"),
     },
@@ -88,7 +93,10 @@ export default {
     },
     "iaf-encadrer": {
       "k pris égal au plus grand f′ d’une fonction décroissante": R("borne-abs"),
-      "k oublié": R("k-oublie"),
+      "f′ mal dérivée": "i",
+      "f prise pour f′": R("borne-abs"),
+      "|f′| prise au mauvais bout": R("borne-abs"),
+      "k divisé au lieu de multiplié": R("k-oublie"),
       "égalité au lieu d’inégalité": R("c-calcule"),
       "bornes m et M échangées": R("bornes-inversees"),
     },
@@ -98,6 +106,8 @@ export default {
       "k·n au lieu de kⁿ": R("k-fois-n"),
       "exposant décalé": R("exposant-decale"),
       "limite de la majoration prise pour celle de la suite": "-",
+      "premier terme pris pour la limite": "-",
+      "tendre vers 0 confondu avec s’annuler": "-",
     },
     "taf-encadrer-expression": {
       "bornes inversées": R("bornes-inversees"),
