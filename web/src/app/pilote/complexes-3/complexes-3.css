@@ -74,3 +74,9 @@
   .pilote[data-pilote="complexes-3"] .c3-fin .t-lab2 { font-size: 30px; }
   .pilote[data-pilote="complexes-3"] .c3-fin .t-lab { font-size: 26px; }
 }
+
+/* au téléphone, les exposants et les indices des étiquettes de la scène (e^{iπ/4}, cos²x) mesuraient 0,7 × 20 unités, soit 5 px réels :
+   on les cale sur la taille de l'étiquette (28 unités remontées à 11 px), à 0,78 de sa hauteur. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="complexes-3"] [data-pilote-scene] tspan[font-size] { font-size: 0.78em; }
+}

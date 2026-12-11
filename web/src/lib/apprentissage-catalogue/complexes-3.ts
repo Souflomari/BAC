@@ -48,7 +48,7 @@ export const COMPLEXES_3: CatalogueLecon = {
     "bac-2-b": { capacites: ARG, juste: 1, options: [{ t: "(√3 + 1)/(√3 − 1)", e: "cx2.cos-sin-inverses" }, { t: "(√3 − 1)/(√3 + 1)", e: "aucune" }, { t: "(√3 + 1)/(2√2)", e: "cx3.identification-module" }] },
     q1: { capacites: GEO, juste: 1, options: [{ t: "le centre est le point d’affixe", e: "cx3.module-signe-lu" }, { t: "le rayon est 4 : 2|z − (−2 + i)|", e: "aucune" }, { t: "le rayon est 16 : on multiplie 8", e: "cx3.facteur-rayon" }] },
     q2: { capacites: GEO, juste: 1, options: [{ t: "B a pour affixe i : |z + i| s’éc", e: "cx3.module-signe-lu" }, { t: "aucune erreur : |z + i| = |z − (", e: "aucune" }, { t: "le lieu est le cercle de diamètr", e: "cx3.lieux-confondus" }] },
-    q3: { capacites: LIN, juste: 1, options: [{ t: "le −2 devait être +2 : sin²x = ½", e: "cx3.cos-recopie-sin" }, { t: "(2i)² vaut -4 : sin²x = ½ − ½cos", e: "aucune" }, { t: "ei2x + e−i2x vaut cos 2x : sin²x", e: "cx3.deux-euler-oublie" }] },
+    q3: { capacites: LIN, juste: 1, options: [{ t: "le −2 devait être +2 : sin²x = ½", e: "cx3.cos-recopie-sin" }, { t: "(2i)² vaut −4 : sin²x = ½ − ½cos", e: "aucune" }, { t: "ei2x + e−i2x vaut cos 2x : sin²x", e: "cx3.deux-euler-oublie" }] },
     q4: { capacites: ARG, juste: 1, options: [{ t: "cos et sin sont intervertis : co", e: "cx2.cos-sin-inverses" }, { t: "il faut diviser par le module 2", e: "aucune" }, { t: "il faut diviser par 4 : cos π/12", e: "cx3.identification-module" }] },
   },
   gabarits: {

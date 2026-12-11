@@ -132,11 +132,11 @@ const STEPS=[
   deriv:[{tex:String.raw`\sin^2x=\left(\dfrac{e^{ix}-e^{-ix}}{2i}\right)^2`,alt:`${S2} = ((${EI(X)} − ${EI('−'+X)})/(2${I}))²`,r:'La formule d’Euler du sinus.'},
     {tex:String.raw`=\dfrac{e^{2ix}-2+e^{-2ix}}{(2i)^2}`,alt:`= (${EI('2'+X)} − 2 + ${EI('−2'+X)})/(2${I})²`,r:`Le carré d’une différence, (<i>a</i> − <i>b</i>)², et ${EI(X)}${EI('−'+X)} = 1.`}],
   pari:{label:LAB_LIGNE,...VF([
-    [M(String.raw`=\dfrac{2\cos 2x-2}{-4}`,`= (2cos 2${X} − 2)/(−4)`),true,`Oui : ${EI('2'+X)} + ${EI('−2'+X)} = 2cos 2${X}, et (2${I})² = 4${I}² = ${SINC.dnum}.`],
-    [M(String.raw`=\dfrac{2\cos 2x-2}{4}`,`= (2cos 2${X} − 2)/4`),false,`Tu as pris (2${I})² pour 4 : ${I}² = −1, donc (2${I})² = ${SINC.dnum}. En ${X} = π/2, ta ligne vaut ${fr(SINC.f1(Math.PI/2),0)}, et sin²(π/2) = 1.`,`(2${I})² = 4${I}² = ? Teste en ${X} = π/2 : sin²(π/2) = 1.`],
+    [M(String.raw`=\dfrac{2\cos 2x-2}{-4}`,`= (2cos 2${X} − 2)/(−4)`),true,`Oui : ${EI('2'+X)} + ${EI('−2'+X)} = 2cos 2${X}, et (2${I})² = 4${I}² = ${fr(SINC.dnum,0)}.`],
+    [M(String.raw`=\dfrac{2\cos 2x-2}{4}`,`= (2cos 2${X} − 2)/4`),false,`Tu as pris (2${I})² pour 4 : ${I}² = −1, donc (2${I})² = ${fr(SINC.dnum,0)}. En ${X} = π/2, ta ligne vaut ${fr(SINC.f1(Math.PI/2),0)}, et sin²(π/2) = 1.`,`(2${I})² = 4${I}² = ? Teste en ${X} = π/2 : sin²(π/2) = 1.`],
     [M(String.raw`=\dfrac{2\cos 2x+2}{4}`,`= (2cos 2${X} + 2)/4`),false,`Tu as recopié la ligne de cos²${X} : ici le terme du milieu est −2${EI(X)}${EI('−'+X)} = −2, pas +2. En ${X} = 0, ta ligne vaut ${fr(SINC.f2(0),0)}, et sin²0 = 0.`,`Teste en ${X} = 0 : sin²0 = ? Et ta ligne ?`]]),
     reveal:[{p:{cb:1},d:1200},{p:{sup:1},d:1400}],
-    apres:{tex:[[String.raw`(2i)^2=4i^2=${SINC.dnum}`,`(2${I})² = 4${I}² = ${SINC.dnum}`],[String.raw`\sin^2x=\dfrac{2\cos 2x-2}{-4}=${linStr(L2s,'tex')}`,`${S2} = (2cos 2${X} − 2)/(${SINC.dnum}) = ${linStr(L2s)}`]]}}},
+    apres:{tex:[[String.raw`(2i)^2=4i^2=${SINC.dnum}`,`(2${I})² = 4${I}² = ${fr(SINC.dnum,0)}`],[String.raw`\sin^2x=\dfrac{2\cos 2x-2}{-4}=${linStr(L2s,'tex')}`,`${S2} = (2cos 2${X} − 2)/(${fr(SINC.dnum,0)}) = ${linStr(L2s)}`]]}}},
 {cle:'lin-nom',beat:3,scene:'onde',d:1,set:OD({f:'sin2',cb:1,fs:'lin2s',sup:1,ti:'Une puissance de sinus',sub:'sin^{2}*x*'}),sujet:'ce que veut dire linéariser',
   text:[`[[lineariser|Linéariser]], c’est écrire une puissance de cos ${X} ou de sin ${X} comme une somme de termes <i>a</i> cos(<i>kx</i>) ou <i>a</i> sin(<i>kx</i>), constante comprise (le ½ de ${C2} : <i>k</i> = 0).`,'Trois gestes : remplacer (Euler), développer (le binôme), regrouper (un nombre et son miroir).','Pour vérifier, teste en une valeur où les deux membres se calculent.']},
 
@@ -252,7 +252,7 @@ const STEPS=[
   text:[`Une copie : « ${S2} = (${EI('2'+X)} − 2 + ${EI('−2'+X)})/4 = ½cos 2${X} − ½. »`,{t:'Son erreur ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`le −2 devait être +2 : ${S2} = ${linStr(Q3.faux.plus)}`,false,`Le terme du milieu est bien −2 : ${EI(X)}${EI('−'+X)} = 1, et le carré d’une différence donne −2<i>ab</i>.`,`(<i>a</i> − <i>b</i>)² : quel signe devant 2<i>ab</i> ?`],
-    [`(2${I})² vaut ${SINC.dnum} : ${S2} = ${linStr(L2s)}`,true,`Oui : le dénominateur est (2${I})² = ${SINC.dnum}, pas 4.`],
+    [`(2${I})² vaut ${fr(SINC.dnum,0)} : ${S2} = ${linStr(L2s)}`,true,`Oui : le dénominateur est (2${I})² = ${fr(SINC.dnum,0)}, pas 4.`],
     [`${EI('2'+X)} + ${EI('−2'+X)} vaut cos 2${X} : ${S2} = ${linStr(Q3.faux.cos)}`,false,`${EI('2'+X)} + ${EI('−2'+X)} vaut 2cos 2${X} : la copie l’a bien regroupé. Son erreur est ailleurs.`,`${EI('<i>kx</i>')} + ${EI('−<i>kx</i>')} = ?`]]),
     apres:{html:`En ${X} = π/2, la copie donne ${fr(Q3.val,0)} ; sin²(π/2) = ${fr(Q3.vrai,0)}.`}}},
 {cle:'q4',beat:7,scene:'quiz',set:{qi:3,rv:0},sujet:'le module oublié à l’identification',
