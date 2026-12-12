@@ -71,7 +71,7 @@ function buildBanc(g) {
   b.screenL = lab(b.g, 0, 0, "écran", "op-s s-c", "middle", 22);
   b.tache = line(b.g, 0, 0, 0, 0, "k-a", 13);
   b.br = [0, 1, 2].map(() => line(b.g, 0, 0, 0, 0, "k-a", 3.5));
-  b.brL = lab(b.g, 0, 0, "", "op-l s-a op-halo", "middle", 26);
+  b.brL = lab(b.g, 0, 0, "", "op-l s-a op-halo", "end", 26);
   b.arc = E("path", { class: "k-a nofill", "stroke-width": 3.5 }, b.g);
   b.thL = lab(b.g, 0, 0, "", "op-l s-a op-halo", "start", 26);
   b.halfL = lab(b.g, 0, 0, "*L*/2", "op-l s-ink op-halo", "start", 26);
@@ -156,12 +156,12 @@ function renderBanc(b, o) {
   setL(b.br[0], xb, zy - h, xb, zy + h); setL(b.br[1], xb - 8, zy - h, xb + 8, zy - h); setL(b.br[2], xb - 8, zy + h, xb + 8, zy + h);
   const lc = plein ? o.Lc : 0;
   b.br.forEach((l) => show(l, lc));
-  setT(b.brL, xb, zy - h - 16); setFx(b.brL, o.sym ? "*L*" : `${o.Lnom || "*L*"} = ${fr(cm(L), 1)} cm`); show(b.brL, lc * (o.Lv == null ? 1 : o.Lv));
+  setT(b.brL, XE - 14, zy - h - 18); setFx(b.brL, o.sym ? "*L*" : `${o.Lnom || "*L*"} = ${fr(cm(L), 1)} cm`); show(b.brL, lc * (o.Lv == null ? 1 : o.Lv));
   /* l'arc de θ et sa valeur */
   const hh = Math.atan2(h, XE - XF), R = 300;
   const arc = []; for (let k = 0; k <= 12; k++) { const q = (hh * k) / 12; arc.push([XF + R * Math.cos(q), zy - R * Math.sin(q)]); }
   b.arc.setAttribute("d", pathD(arc)); show(b.arc, plein ? o.th : 0);
-  attr(b.thL, { x: XF + R + 16, y: zy - 34 }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);
+  attr(b.thL, { x: XF + R + 16, y: zy - h * Math.min(1, (R + 220) / (XE - XF)) - 16 }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);
   /* le triangle axe-bord, et « L/2 » */
   poly(b.tri, [[XF, zy], [XE, zy], [XE, zy - h]]); show(b.tri, o.tri === 2 ? 1 : 0);
   setT(b.halfL, XE - 130, zy - h / 2 + 8); show(b.halfL, o.tri === 2 ? o.moitie : 0);
@@ -222,7 +222,9 @@ function renderMilieu(b, p) {
   const YT = deux ? 170 : film ? 165 : 250;
   attr(b.eau, { x: X(x0), y: YT, width: 4 * PXM + XS - X(x0), height: deux ? 340 : film ? 150 : 170 });
   attr(b.itf, { x1: X(x0), y1: YT - 10, x2: X(x0), y2: YT + (deux ? 350 : film ? 160 : 180) });
-  setT(b.airL, X(x0) / 2 + XS / 2, YT - 18); setT(b.eauL, (X(x0) + X(4)) / 2, YT - 18); setFx(b.eauL, p.milieu);
+  const HB = deux ? 340 : film ? 150 : 170;
+  const yl = film && !deux ? YT + HB + 34 : YT - 18;   // avec les films, les noms des milieux passent sous le cadre (le haut est pris par la légende)
+  setT(b.airL, X(x0) / 2 + XS / 2, yl); setT(b.eauL, (X(x0) + X(4)) / 2, yl); setFx(b.eauL, p.milieu);
   setFx(b.note, "longueur d’onde agrandie, temps ralenti : ni l’une ni l’autre à l’échelle");
   const ws = [[p.T, p.v2, p.nom1], [p.T2, p.v22, p.nom2]];
   const V1 = 4.0;                                                   // la célérité dans l'air du dessin, m·s⁻¹ (le dessin n'est pas à l'échelle)
@@ -327,6 +329,7 @@ scene("corde", {
     show(A.sv, sav ? 1 : 0); show(A.tb, tab ? 1 : 0);
     show(A.g, !sav && !tab ? 1 : 0); show(B.g, !sav && !tab && p.dbl > 0.5 ? 1 : 0);
     show(A.fc, 0); show(B.fc, 0); show(A.vg, !sav && !tab ? p.vign : 0);
+    show(B.sv, 0); show(B.tb, 0); show(B.vg, 0);              // le second banc ne porte jamais ces calques
     if (tab) {
       A.tbR.forEach((r) => r.forEach((e, j) => show(e, j < 2 ? 1 : p.tabP)));
       show(A.tbH[2], p.tabP); show(A.tbC, p.tabP);
@@ -338,7 +341,7 @@ scene("corde", {
       setL(A.svAx, x0, y0, x1, y0); setL(A.svRay, x0, y0, x1, yh); setL(A.svScr, x1, y0 - 150, x1, y0 + 150);
       const arc = []; for (let k = 0; k <= 10; k++) { const q = (dr * k) / 10; arc.push([x0 + 260 * Math.cos(q), y0 - 260 * Math.sin(q)]); }
       A.svArc.setAttribute("d", pathD(arc));
-      setT(A.svTh, x0 + 280, y0 - 26); setFx(A.svTh, `*θ* = ${fr(SAV.theta, 3)} rad`);
+      setT(A.svTh, x0 + 290, y0 + 40); setFx(A.svTh, `*θ* = ${fr(SAV.theta, 3)} rad`);
       A.svD.set(x0, x1, y0 + 62, `*D* = ${fr(SAV.D, 1)} m`);
       setL(A.svSeg, x1 + 18, y0, x1 + 18, yh); show(A.svSeg, p.sg);
       setT(A.svSegL, x1 - 40, (y0 + yh) / 2 - 90); setFx(A.svSegL, `${fr(cm(SAV.dist), 1)} cm`); show(A.svSegL, p.sg);

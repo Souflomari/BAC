@@ -67,12 +67,12 @@ export const LUMIERE: CatalogueLecon = {
     "newton-pari": { capacites: [], juste: null, options: [{ t: "un nouveau spectre", e: "aucune" }, { t: "du rouge seul, dévié", e: "aucune" }, { t: "de la lumière blanche", e: "aucune" }] },
     "indice-nu": { capacites: C_INDICE_NU, juste: 0, options: [{ t: "1,5", e: "aucune" }, { t: "0,67", e: "lumiere.indice" }, { t: "2,0·108", e: "lumiere.indice" }] },
     bac: { capacites: C_BAC, juste: 0, options: [{ t: "égaler la pente à 2λ/a", e: "aucune" }, { t: "égaler la pente à λ/a", e: "lumiere.demi-largeur" }, { t: "égaler la pente à 2a/λ", e: "lumiere.calcul-relations" }] },
-    "bac2-L": { capacites: C_THETA, juste: 0, options: [{ t: "L/(2D)", e: "aucune" }, { t: "L/D", e: "lumiere.demi-largeur" }, { t: "D/L", e: "lumiere.calcul-relations" }] },
+    "bac2-L": { capacites: C_THETA, juste: 0, options: [{ t: "L/(2D)", e: "aucune" }, { t: "L/D", e: "lumiere.demi-largeur" }, { t: "2D/L", e: "lumiere.calcul-relations" }] },
     "bac2-n": { capacites: C_BAC_N, juste: 0, options: [{ t: "λa/nL", e: "aucune" }, { t: "nL·λa", e: "lumiere.nu-milieu" }, { t: "λa, inchangée", e: "lumiere.nu-milieu" }] },
     "bac2-v": { capacites: C_INDICE, juste: 0, options: [{ t: "2,25·108 m·s⁻¹", e: "aucune" }, { t: "4,0·108 m·s⁻¹", e: "lumiere.indice" }, { t: "3,0·108 m·s⁻¹", e: "lumiere.indice" }] },
-    q1: { capacites: C_THETA, juste: 0, options: [{ t: "oui : en mètres, θ = 6,0·10−3 ra", e: "aucune" }, { t: "aucune", e: "lumiere.unites" }, { t: "oui : θ = a/λ = 1,7·102 rad", e: "lumiere.calcul-relations" }] },
-    q2: { capacites: C_NU, juste: 0, options: [{ t: "aucune : ν ne change pas", e: "aucune" }, { t: "oui : ν diminue avec v", e: "lumiere.nu-milieu" }, { t: "oui : λ ne change pas non plus", e: "lumiere.nu-milieu" }] },
-    q3: { capacites: C_THETA, juste: 0, options: [{ t: "oui : tan θ = L/(2D), λ = a·L/(2", e: "aucune" }, { t: "aucune", e: "lumiere.demi-largeur" }, { t: "oui : θ = a/λ, donc λ = a·D/L", e: "lumiere.calcul-relations" }] },
+    q1: { capacites: C_THETA, juste: 0, options: [{ t: "les unités : en mètres, θ = 6,0·", e: "aucune" }, { t: "aucune : λ/a est la bonne formul", e: "lumiere.unites" }, { t: "la formule : θ = a/λ = 1,7·102 r", e: "lumiere.calcul-relations" }] },
+    q2: { capacites: C_NU, juste: 0, options: [{ t: "aucune : ν ne change pas", e: "aucune" }, { t: "la fréquence : ν diminue avec v", e: "lumiere.nu-milieu" }, { t: "la longueur d’onde : λ ne change", e: "lumiere.nu-milieu" }] },
+    q3: { capacites: C_THETA, juste: 0, options: [{ t: "le côté opposé : λ = a·L/(2D)", e: "aucune" }, { t: "aucune : λ = a·L/D est exact", e: "lumiere.demi-largeur" }, { t: "la formule : θ = a/λ, donc λ = a", e: "lumiere.calcul-relations" }] },
   },
   gabarits: {
     "lum-definitions": {

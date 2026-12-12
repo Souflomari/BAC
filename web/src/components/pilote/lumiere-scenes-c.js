@@ -28,7 +28,7 @@ scene("droite", {
     line(V, X0, Y0, X0 + 540, Y0, "k-ink", 4); line(V, X0, Y0, X0, Y0 - 410, "k-ink", 4);
     for (let u = 0; u <= 15000; u += 5000) { line(V, X(u), Y0, X(u), Y0 + 9, "k-dim", 2.5); lab(V, X(u), Y0 + 38, fr(u / 1000, 0), "t-sous s-c", "middle", 22); }
     for (let l = 1; l <= 4; l++) { line(V, X0 - 9, Y(l), X0, Y(l), "k-dim", 2.5); lab(V, X0 - 16, Y(l) + 8, String(l), "t-sous s-c", "end", 22); }
-    lab(V, X0 + 540, Y0 + 38, "1/*a* (10^{3} m^{−1})", "op-s s-c", "end", 22);
+    lab(V, X0 + 540, Y0 + 76, "1/*a* (10^{3} m^{−1})", "op-s s-c", "end", 22);
     lab(V, X0 + 12, Y0 - 418, "*L* (cm)", "op-s s-c", "start", 22);
     this.vLine = line(V, X(0), Y(0), X(16700), Y(100 * DROITE.pente * 16700), "k-a", 4);
     DROITE.as.forEach((a, i) => E("circle", { cx: X(DROITE.invA[i]).toFixed(1), cy: Y(DROITE.Ls[i] * 100).toFixed(1), r: 10, class: "s-ink" }, V));
@@ -36,7 +36,7 @@ scene("droite", {
     const i1 = 4, i2 = 0, x1 = X(DROITE.invA[i1]), x2 = X(DROITE.invA[i2]), y1 = Y(DROITE.Ls[i1] * 100), y2 = Y(DROITE.Ls[i2] * 100);
     this.vT = E("g", {}, V);
     E("polyline", { points: `${x1},${y1} ${x2},${y1} ${x2},${y2}`, class: "k-ink nofill", "stroke-width": 3.5, "stroke-dasharray": "9 7", "stroke-linejoin": "round" }, this.vT);
-    this.vTL = lab(this.vT, x1 + 12, y1 - 130, `pente = ${sc(DROITE.pente, 1)} m^{2}`, "op-l s-a op-halo", "start", 26);
+    this.vTL = lab(this.vT, (x1 + x2) / 2, y1 + 46, `pente = ${sc(DROITE.pente, 1)} m^{2}`, "op-l s-a op-halo", "middle", 26);
     /* le tableau des cinq fentes et de leurs largeurs */
     const T = (this.gT = E("g", {}, g));
     lab(T, 790, 150, "*a* (mm)", "op-s s-ink", "middle", 22); lab(T, 910, 150, "*L* (cm)", "op-s s-ink", "middle", 22);
