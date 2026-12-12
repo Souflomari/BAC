@@ -233,6 +233,15 @@ const LIST = {
         tx: lect.map((s, k) => TX(s, "cur", { px: [PL.x0 + 18, PL.y0 + 32 + k * 30], k })),
       };
     } },
+  rappel: { titre: "Les hypothèses", sous: `*f* continue sur [${ent(T.RAPPEL.a)} ; ${ent(T.RAPPEL.b)}]`, xl: "*x*", yl: "*y*",
+    draw() {
+      // deux valeurs, aucune courbe : la figure ne dit pas ce que fait *f* entre les deux
+      return {
+        courbes: [],
+        pts: [P(T.RAPPEL.a, T.RAPPEL.fa, "p1", { lab: `(${ent(T.RAPPEL.a)} ; ${ent(T.RAPPEL.fa)})`, dx: 16, dy: -12, drop: "x" }), P(T.RAPPEL.b, T.RAPPEL.fb, "p2", { lab: `(${ent(T.RAPPEL.b)} ; ${ent(T.RAPPEL.fb)})`, dx: -16, dy: 34, anc: "end", drop: "x" })],
+        tx: [],
+      };
+    } },
   bac21e: { titre: "Bac 2021, session normale", sous: "Exercice 1, question 2", xl: "*x*", yl: "*y*",
     draw() { return { courbes: [C(T.fH, "c1", { dom: [-1, 0] })], pts: [P(T.Z_H, 0, "p1", { drop: "x" })], tx: [] }; } },
   bac24: { titre: "Bac 2024, session normale", sous: "Problème, partie II, question 3-c", xl: "*x*", yl: "*y*",

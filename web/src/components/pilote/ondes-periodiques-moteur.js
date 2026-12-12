@@ -6,8 +6,8 @@
  * Treize parties, 33 étapes en SVT et 31 en PC et SM (deux étapes réservées à la SVT, `phase-pari` et `phase-q`, que le
  * moteur retire quand la filière choisie n'est pas SVT) : ce qu'il faut savoir (τ = d/v sur une autre corde), l'énigme de
  * la main qui bat plus vite, la main qui se répète (période, onde sinusoïdale, fréquence, le rythme d'un point), la photo
- * et le film (longueur d'onde, λ = v·T, le curseur de N), deux points de la corde (le retard en périodes, l'état de
- * vibration en SVT), une étape pour aller plus loin (figer l'onde) et le rappel, la cuve vue de dessus, la paroi percée
+ * et le film (longueur d'onde, λ = v·T, le curseur de N, une autre corde), deux points de la corde (le retard en périodes, l'état de
+ * vibration en SVT), une étape pour aller plus loin (figer l'onde), la cuve vue de dessus, la paroi percée
  * (diffraction), le montage à ultrasons et un document, le retour à l'énigme, le milieu dispersif, le bac (2020 N
  * commenté, 2022 R à compléter), le bilan.
  *
@@ -68,7 +68,7 @@ return monterLecon(root, (ctx) => {
   const diA = fr(DIFF.a, 2), diL = fr(DIFF.lam, 1);
   const usN = fr(US.N / 1000, 0), usV = ent(US.v), usLam = fr(US.lam * 1000, 1), usA = fr(US.a * 1000, 0);
   const dcLam = fr(DOC.lam * 1000, 1), dcAs = DOC.as.map((a) => fr(a * 1000, 0));
-  const dsF1 = ent(DISP.f1), dsF2 = ent(DISP.f2), dsL1 = fr(DISP.lam1 * 100, 1), dsL2 = fr(DISP.lam2 * 100, 1), dsV1 = fr(DISP.v1, 2), dsV2 = fr(DISP.v2, 2), dsLs = fr(DISP.lamSiMemeV * 100, 1);
+  const dsF1 = ent(DISP.f1), dsF2 = ent(DISP.f2), dsL1 = fr(DISP.lam1 * 100, 1), dsL2 = fr(DISP.lam2 * 100, 1), dsV1 = fr(DISP.v1, 2), dsV2 = fr(DISP.v2, 2), dsEc = ent(((DISP.v2 - DISP.v1) / DISP.v1) * 100);
   const s20v = fr(S20.v, 2), s20d = ent(S20.d * 100), s20c = ent(S20.cote * 100), s20l = fr(S20.lam * 100, 1), s20N = ent(S20.N), s20tau = fr(S20.tau, 1), s20T = fr(S20.T, 3), s20nT = ent(S20.enT);
   const b20 = S20.bareme.map((b) => fr(b, b === 0.5 ? 1 : 2));
   const s22L = fr(S22.L * 100, 1), s22T = ent(S22.T), s22N = ent(S22.N), s22tau = ent(S22.tau), s22v = fr(S22.v, 1), s22lam = ent(S22.lam * 100), s22lam2 = fr(S22.lam, 3);
@@ -189,7 +189,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>(a) et (b) se répètent à intervalles égaux : leurs ondes sont périodiques. (c) n’a aucune durée qui la répète. Seule (b) a une élongation fonction sinusoïdale du temps : elle donne une onde progressive [[sinus|sinusoïdale]].</p>" },
       } },
-    { cle: "frequence", beat: 2, scene: "corde", set: corde({ T: T1, str: 0, fv: 1, film: 1, tit: "La fréquence", sub: `T = ${frMs} ms` }), sujet: "N = 1/T, avec T en secondes",
+    { cle: "frequence", beat: 2, scene: "corde", set: corde({ T: T1, str: 0, fv: 1, film: 1, msFilm: 1, tit: "La fréquence", sub: `T = ${frMs} ms` }), sujet: "N = 1/T, avec T en secondes",
       text: ["La [[frequence|fréquence]] *N* est le nombre de périodes par seconde : *N* = 1/*T*, en hertz (Hz)."],
       verifie: {
         label: ix("*N* = ?"),
@@ -255,6 +255,18 @@ return monterLecon(root, (ctx) => {
       need: () => S.gn.size >= 3, needLabel: "Essaie trois positions d’abord", sujet: "λ suit N : λ = v/N",
       text: ["Change le rythme de la main et relance."] },
 
+    { cle: "rappel", beat: 3, scene: "corde", set: corde({ T: 1 / RAPPEL.N, v: RAPPEL.v, Lc: RAPPEL.lon, t: 0, regle: 1, tit: "Une autre corde", sub: `N = ${raN} Hz · v = ${raV} ${sv(um)}` }), sujet: "λ = v/N : la source donne N, le milieu donne v",
+      text: ["Une autre corde, où l’onde va plus vite."],
+      verifie: {
+        label: "Deux crêtes voisines sont à…",
+        reveal: [{ p: { t: 1.0 }, d: 5000 }, { p: { cretes: 1, lam: 1, lamNom: 1 }, d: 500 }],
+        ...VF([
+          [`${raLam} m`, true, `Oui : *λ* = *v*/*N* = ${raV} / ${raN} = ${raLam} m.`],
+          [`${raF1} m`, false, "Tu as gardé la longueur d’onde de la première corde. La source bat au même rythme, mais la célérité n’est plus la même : *λ* change.", "Même rythme, mais la célérité a changé : écris *λ* = *v*·*T*."],
+          [`${raF2} m`, false, "Tu as multiplié la célérité par la fréquence. Une longueur d’onde, c’est la célérité divisée par la fréquence.", "Vérifie les unités : (m·s⁻¹) × Hz ne donne pas des mètres."],
+        ]),
+      } },
+
     /* ===== 4. Deux points de la corde (3 étapes en SVT, 1 sinon) ===== */
     { cle: "retard-T", beat: 4, scene: "corde", set: corde({ T: RETARD.T, t: RETARD.t, regle: 0.5, cretes: 1, lam: 1, lamNom: 1, rub: [{ x: RETARD.x, l: "M" }], film: RETARD.x, tit: "Le retard compté en périodes", sub: `λ = ${reLam} m · M à ${reX} m` }), sujet: "τ = (d/λ)·T : le retard en périodes",
       text: ["Au bac : « Exprimer le retard temporel τ du mouvement de M par rapport au mouvement de S, en fonction de la période T de l’onde. » (2019 N, Q4)"],
@@ -293,7 +305,7 @@ return monterLecon(root, (ctx) => {
         apres: { tex: [[tx`d=(2k+1)\,\dfrac{\lambda}{2},\quad k=${PHASEQ.k}`, `d = (2k + 1)·λ/2, k = ${PHASEQ.k}`]], html: "<p>En phase si <i>d</i> = <i>k</i><i>λ</i> ; en opposition de phase si <i>d</i> = (2<i>k</i> + 1)<i>λ</i>/2.</p>" },
       } },
 
-    /* ===== 5. Figer l'onde (pour aller plus loin), puis le rappel (2 étapes) ===== */
+    /* ===== 5. Figer l'onde (pour aller plus loin) (1 étape) ===== */
     { cle: "strobo-pari", beat: 5, scene: "corde", set: corde({ T: T1, t: 1.0, flou: 1, tit: "Pour aller plus loin · Figer l’onde", sub: "", lect: `main : ${stN} Hz` }), sujet: "un stroboscope fige l’onde quand les éclairs sont à la fréquence de la main",
       text: ["Un [[stroboscope|stroboscope]] éclaire la corde par des éclairs très brefs.", `On le règle sur ${stNe} éclairs par seconde.`],
       pari: {
@@ -305,17 +317,6 @@ return monterLecon(root, (ctx) => {
           ["avancer comme sans éclairs", "Tu penses que les éclairs ne changent pas ce qu’on voit. Ils ne montrent la corde qu’à des instants précis, séparés d’une période."],
         ]),
         apres: { html: "<p>Entre deux éclairs, chaque point a fait exactement une période : on le revoit au même endroit. C’est une méthode pour obtenir une image figée de l’onde, et y mesurer <i>λ</i>.</p>" },
-      } },
-    { cle: "rappel", beat: 5, scene: "corde", set: corde({ T: 1 / RAPPEL.N, v: RAPPEL.v, Lc: RAPPEL.lon, t: 0, regle: 1, tit: "Rappel", sub: `N = ${raN} Hz · une autre corde, v = ${raV} ${sv(um)}` }), sujet: "λ = v/N : la source donne N, le milieu donne v",
-      text: ["Mi-parcours : une pause, puis un rappel."],
-      verifie: {
-        label: "Deux crêtes voisines sont à…",
-        reveal: [{ p: { t: 1.0 }, d: 5000 }, { p: { cretes: 1, lam: 1, lamNom: 1 }, d: 500 }],
-        ...VF([
-          [`${raLam} m`, true, `Oui : *λ* = *v*/*N* = ${raV} / ${raN} = ${raLam} m.`],
-          [`${raF1} m`, false, "Tu as gardé la longueur d’onde de la première corde. La source bat au même rythme, mais la célérité n’est plus la même : *λ* change.", "Même rythme, mais la célérité a changé : écris *λ* = *v*·*T*."],
-          [`${raF2} m`, false, "Tu as multiplié la célérité par la fréquence. Une longueur d’onde, c’est la célérité divisée par la fréquence.", "Vérifie les unités : (m·s⁻¹) × Hz ne donne pas des mètres."],
-        ]),
       } },
 
     /* ===== 6. Vue de dessus (1 étape) ===== */
@@ -333,7 +334,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. Une paroi percée (4 étapes) ===== */
-    { cle: "fente-large-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 100, aC: PAROI.a, lamC: PAROI.lam, tc: 0, tit: "Une large ouverture", sub: `a = ${paA} cm · λ = ${paL} cm` }), sujet: "une ouverture large devant λ laisse passer l’onde presque tout droit",
+    { cle: "fente-large-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 80, aC: PAROI.a, lamC: PAROI.lam, tc: 0, tit: "Une large ouverture", sub: `a = ${paA} cm · λ = ${paL} cm` }), sujet: "une ouverture large devant λ laisse passer l’onde presque tout droit",
       text: ["Des crêtes droites arrivent sur une paroi percée d’une ouverture de largeur *a*."],
       pari: {
         label: "Derrière l’ouverture, l’onde…",
@@ -345,7 +346,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>${paR} longueurs d’onde tiennent dans l’ouverture : l’onde la traverse presque tout droit.</p>` },
       } },
-    { cle: "glisse-a", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 100, aC: GLISSE_A.as[0], lamC: GLISSE_A.lam, tc: 8, tit: "Rétrécis l’ouverture", sub: `λ = ${paL} cm · a = ${fr(GLISSE_A.as[0], 1)} cm, soit ${ent(GLISSE_A.as[0] / GLISSE_A.lam)} λ` }), ctl: "a",
+    { cle: "glisse-a", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 80, aC: GLISSE_A.as[0], lamC: GLISSE_A.lam, tc: 8, tit: "Rétrécis l’ouverture", sub: `λ = ${paL} cm · a = ${fr(GLISSE_A.as[0], 1)} cm, soit ${ent(GLISSE_A.as[0] / GLISSE_A.lam)} λ` }), ctl: "a",
       need: () => S.ga.has(3), needLabel: "Va jusqu’à a = λ d’abord", sujet: "la diffraction : l’ouverture inférieure ou égale à la longueur d’onde",
       text: ["Rétrécis l’ouverture et relance."] },
     { cle: "meme-fente-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 50, aC: MEME.a, lamC: MEME.lamApres, ref: MEME.lamAvant, avant: 1, tc: 0, tit: "La même ouverture", sub: `a = ${meA} cm · λ : ${meL1} cm, puis ${meL2} cm` }), sujet: "la condition compare a et λ : on la fait basculer en changeant λ",
@@ -360,7 +361,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>La condition compare deux longueurs : <i>a</i> et <i>λ</i>. On la fait basculer en ne touchant qu’à l’une.</p>" },
       } },
-    { cle: "diffractee-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 100, aC: DIFF.a, lamC: DIFF.lam, tc: 0, rl: 0, regs: 1, tit: "Derrière la paroi", sub: `a = ${diA} cm · λ = ${diL} cm` }), sujet: "l’onde diffractée garde la même fréquence, la même longueur d’onde et la même célérité",
+    { cle: "diffractee-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 100, aC: DIFF.a, lamC: DIFF.lam, tc: 0, tcf: 3.2, rl: 0, regs: 1, tit: "Derrière la paroi", sub: `a = ${diA} cm · λ = ${diL} cm` }), sujet: "l’onde diffractée garde la même fréquence, la même longueur d’onde et la même célérité",
       text: ["L’onde va s’étaler.", `Avant la paroi, deux crêtes voisines sont à ${diL} cm.`],
       pari: {
         label: "Derrière la paroi, deux crêtes voisines seront…",
@@ -408,13 +409,13 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 10. Deux rythmes, une eau (1 étape) ===== */
     { cle: "dispersif", beat: 10, scene: "corde", set: CU({ cm: "bandes", P: 100, lam1C: DISP.lam1 * 100, lam2C: DISP.lam2 * 100, b1: `${dsF1} Hz`, b2: `${dsF2} Hz`, tit: "Deux rythmes, une eau", sub: `${dsF1} Hz : λ = ${dsL1} cm · ${dsF2} Hz : λ = ${dsL2} cm` }), sujet: "un milieu dispersif : la célérité dépend de la fréquence",
-      text: ["Même cuve, même eau, deux réglages du vibreur.", `Si la célérité était la même, à ${dsF2} Hz on aurait <span class="nw">*λ* = ${dsLs} cm</span>.`],
+      text: ["Même cuve, même eau, deux réglages du vibreur."],
       verifie: {
         label: "On en conclut que…",
         ...VF([
           ["*v* dépend de la fréquence", true, "Oui : deux fréquences, deux célérités."],
           ["la mesure est fausse", false, "Tu penses que *v* ne dépend que du milieu. C’est vrai pour une fréquence donnée ; ici, deux fréquences, deux célérités.", "Calcule la célérité *v* = *λ*·*N* pour chaque réglage."],
-          ["l’eau atténue l’onde", false, "Tu as pensé à l’amplitude. Ici, c’est la célérité qui change avec la fréquence.", "Calcule la célérité *v* = *λ*·*N* pour chaque réglage."],
+          ["*v* est à peu près la même", false, `Tu as rapproché deux célérités qui ne le sont pas : ${dsV1} et ${dsV2} ${um}, soit ${dsEc} % d’écart, bien plus qu’une erreur de mesure à la règle.`, "Calcule la célérité *v* = *λ*·*N* pour chaque réglage."],
         ]),
         apres: { tex: [[tx`v=\lambda\,N`, "v = λ·N"]], html: `<p>${dsV1} ${um} à ${dsF1} Hz, ${dsV2} ${um} à ${dsF2} Hz. Un milieu où la célérité dépend de la fréquence est [[dispersif|dispersif]]. Au bac : « Un milieu est dispersif si la célérité de l’onde dépend de sa période T. » (2024 N, Q1, B)</p>` },
       } },
@@ -629,7 +630,7 @@ return monterLecon(root, (ctx) => {
     },
     a: {
       html: () => `${curseur("a", "a", "Largeur de l’ouverture, en centimètres", GLISSE_A.as.length, `${fa(GLISSE_A.as[S.gai != null ? S.gai : 0])} cm`, S.gai != null ? S.gai : 0)}
-<p class="say fort" id="op-conclu"${S.ga.has(3) ? "" : " hidden"}>${ix("Quand l’ouverture se rétrécit jusqu’à *λ*, l’onde s’étale derrière elle et contourne les bords : c’est la")} ${mot("diffraction", "diffraction")}. ${ix("Condition, au cadre : dimension de l’ouverture inférieure ou égale à la longueur d’onde.")}</p></div>`,
+<p class="say fort" id="op-conclu"${S.ga.has(3) ? "" : " hidden"}>${ix("L’étalement grandit à mesure que *a* se rapproche de *λ* : l’onde contourne les bords, c’est la")} ${mot("diffraction", "diffraction")}. ${ix("Le cadre retient comme condition : dimension de l’ouverture inférieure ou égale à la longueur d’onde.")}</p></div>`,
       init() {
         const sc = scenes.corde, inp = $("#sl-a"), out = $("#so-a");
         if (!inp) return;

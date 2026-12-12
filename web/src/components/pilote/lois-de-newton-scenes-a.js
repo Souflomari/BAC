@@ -48,7 +48,7 @@ function jeuTable(ctx, O, D) {
       s.tb = {};
       const t = s.tb;
       t.dots = []; t.labs = [];
-      for (let i = 0; i <= NMAX; i++) { t.dots.push(E("circle", { r: 5.5, class: "s-ink" }, g)); t.labs.push(lab(g, 0, 0, `M_{${i}}`, "nw-l s-ink", "middle", 22)); }
+      for (let i = 0; i <= NMAX; i++) { t.dots.push(E("circle", { r: 5.5, class: "s-ink" }, g)); t.labs.push(lab(g, 0, 0, `M_{${i}}`, "nw-l s-ink", "middle", 34)); }
       // cote M3M5
       t.cote = E("g", {}, g);
       t.cL = L(t.cote, "k-ink", 2.5, 0, 0, 0, 0); t.cA = L(t.cote, "k-ink", 2.5, 0, 0, 0, 0); t.cB = L(t.cote, "k-ink", 2.5, 0, 0, 0, 0);
@@ -64,12 +64,12 @@ function jeuTable(ctx, O, D) {
       t.va = []; t.vr = []; t.dva = []; t.vl = [];
       for (let i = 0; i <= NMAX; i++) {
         t.va.push(fleche(g, "ink", 3.6)); t.vr.push(fleche(g, "dim", 3, "9 7")); t.dva.push(fleche(g, "a", 5.5));
-        t.vl.push(lab(g, 0, 0, `*v⃗*_{${i}}`, "nw-l s-ink", "start", 24));
+        t.vl.push(lab(g, 0, 0, `*v⃗*_{${i}}`, "nw-l s-ink", "start", 34));
       }
-      t.dvl = lab(g, 0, 0, "Δ*v⃗*", "nw-g s-a", "start", 28);
-      t.v0 = fleche(g, "ink", 3.6); t.v0l = lab(g, 0, 0, "*v⃗*_{0}", "nw-l s-ink", "start", 24);
+      t.dvl = lab(g, 0, 0, "Δ*v⃗*", "nw-g s-a", "start", 30);
+      t.v0 = fleche(g, "ink", 3.6); t.v0l = lab(g, 0, 0, "*v⃗*_{0}", "nw-l s-ink", "start", 30);
       t.F = fleche(g, "ink", 6.5);
-      t.Fl = lab(g, 0, 0, "*F⃗*", "nw-g s-ink", "middle", 28);
+      t.Fl = lab(g, 0, 0, "*F⃗*", "nw-g s-ink", "middle", 30);
       t.aa = fleche(g, "a", 6.5);
       t.al = lab(g, 0, 0, "*a⃗*", "nw-g s-a", "middle", 30);
       // le repère (O, i⃗)
@@ -91,15 +91,21 @@ function jeuTable(ctx, O, D) {
       const Pt = (tt) => { const c = m.pos(tt).map((x) => x * 100); return [OX + c[0] * PX, oy + c[1] * PX]; };
       const lanc = clamp(p.lanc, 0, 1), n = p.n;
 
-      // les points, et leurs noms (un nom sur deux au besoin : jamais deux noms l'un sur l'autre)
-      let dernier = -1, xd = -1e9, yd = -1e9;
+      // les points, et leurs noms : sur deux rangées (la seconde, sous la première) quand les points se serrent ;
+      // un nom qui ne tient sur aucune rangée, ou qui tomberait sous le palet (M₈ à M₁₀ du palet freiné, à moins de 20 unités l'un de l'autre), n'est pas écrit
+      const pcx = lanc < 1 ? [1e9, 1e9] : Pt(Math.max(0, n) * TAU);
+      const rang = [-1e9, -1e9, -1e9, -1e9];   // dernier point nommé par rangée : [x0, y0, x1, y1]
       for (let i = 0; i <= NMAX; i++) {
         const [x, y] = P(i);
         const vis = i === 0 ? ou((lanc - 0.97) * 40) : ou((n - i) * 12 + 1);
         setC(t.dots[i], x, y); t.dots[i].style.opacity = vis;
-        let nom = false;
-        if (i === 0 || Math.hypot(x - xd, y - yd) >= 52) { nom = true; xd = x; yd = y; dernier = i; }
-        setT(t.labs[i], x, y - 22); t.labs[i].style.opacity = nom ? vis : 0;
+        let r = -1;
+        const sous = lanc >= 1 && n - i >= 1 && Math.hypot(x - pcx[0], y - pcx[1]) < 34;   // le palet couvre le nom
+        if (sous) r = -1;
+        else if (i === 0 || Math.hypot(x - rang[0], y - rang[1]) >= 44) r = 0;
+        else if (Math.hypot(x - rang[2], y - rang[3]) >= 44) r = 1;
+        if (r >= 0) { rang[2 * r] = x; rang[2 * r + 1] = y; }
+        setT(t.labs[i], x, r === 1 ? y + 46 : y - 22); t.labs[i].style.opacity = r >= 0 ? vis : 0;
       }
       // le palet : en cours de poussée, puis sur sa trajectoire
       let pc;
@@ -386,10 +392,10 @@ function jeuPaire(ctx, O, D) {
       L(t.v, "k-dim", 3, 290, 470, 290, SOL); L(t.v, "k-dim", 3, 710, 470, 710, SOL);
       E("rect", { x: 380, y: 290, width: 240, height: 110, rx: 6, class: "cell k-ink", "stroke-width": 3.5 }, t.v);
       lab(t.v, 436, 350, "livre", "nw-g s-ink", "middle", 30);
-      E("circle", { cx: 490, cy: 345, r: 6, class: "s-ink" }, t.v); E("circle", { cx: 496, cy: 400, r: 6, class: "s-ink" }, t.v);   // G et le point de contact
-      t.P = fleche(t.v, "ink", 4); t.Pl = lab(t.v, 0, 0, "*P⃗*", "nw-g s-ink", "middle", 30);
-      t.R = fleche(t.v, "ink", 4); t.Rl = lab(t.v, 0, 0, "*R⃗*", "nw-g s-ink", "middle", 30);
-      t.Fv = fleche(t.v, "ink", 4); t.Fvl = lab(t.v, 0, 0, "*F⃗*_{livre→table}", "nw-l s-ink", "start", 26);
+      E("circle", { cx: 488, cy: 345, r: 6, class: "s-ink" }, t.v); E("circle", { cx: 500, cy: 400, r: 6, class: "s-a" }, t.v);   // G et le point de contact
+      t.P = fleche(t.v, "ink", 5); t.Pl = lab(t.v, 0, 0, "*P⃗*", "nw-g s-ink", "middle", 30);
+      t.R = fleche(t.v, "a", 5); t.Rl = lab(t.v, 0, 0, "*R⃗*", "nw-g s-a", "middle", 30);
+      t.Fv = fleche(t.v, "a", 5); t.Fvl = lab(t.v, 0, 0, "*F⃗*_{livre→table}", "nw-l s-a", "start", 30);
     },
     render(s) {
       const p = s.p, t = s.pa;
@@ -403,10 +409,12 @@ function jeuPaire(ctx, O, D) {
       t.sol.set(700, SOL - 4, 700 + 130, SOL - 4, 18); setT(t.soll, 770, SOL + 36);
       t.sol.g.style.opacity = ou(p.sol); t.soll.style.opacity = ou(p.sol) > 0.97 ? 1 : 0;
       // le livre : P⃗ part de G, R⃗ du contact
-      /* R⃗ et F⃗_livre→table : même point (le contact), même droite d'action ; P⃗ part de G, à 6 px de cette droite (un écart plus grand ferait un couple) */
-      t.P.set(490, 345, 490, 345 + 120, 18); setT(t.Pl, 458, 492); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
-      t.R.set(496, 400, 496, 400 - 120, 18); setT(t.Rl, 530, 292); t.R.g.style.opacity = 1;
-      t.Fv.set(496, 400, 496, 400 + 120, 18); setT(t.Fvl, 514, 548);
+      /* R⃗ et F⃗_livre→table : même point (le contact), même droite d'action. P⃗ part de G (vers le bas) et R⃗ du contact (vers le haut) : deux flèches
+         sur une même droite se recouvriraient entre G et le contact ; elles sont donc écartées de 12 unités seulement (un écart plus grand ferait un couple)
+         et se distinguent par la couleur : P⃗ en encre ; R⃗ et F⃗_livre→table, la paire, en accent. */
+      t.P.set(488, 345, 488, 345 + 120, 18); setT(t.Pl, 456, 492); t.Pl.style.opacity = 1; t.P.g.style.opacity = 1;
+      t.R.set(500, 400, 500, 400 - 120, 18); setT(t.Rl, 536, 292); t.R.g.style.opacity = 1;
+      t.Fv.set(500, 400, 500, 400 + 120, 18); setT(t.Fvl, 520, 548);
       t.Fv.g.style.opacity = ou(p.fab); t.Fvl.style.opacity = ou(p.fab) > 0.97 ? 1 : 0;
     },
   };

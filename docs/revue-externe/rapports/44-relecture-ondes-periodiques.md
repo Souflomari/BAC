@@ -248,3 +248,42 @@ Non vérifié : thème sombre (halo `var(--st-bg)`), parcours SVT, mauvaises ré
 - **exercice 1 (bloquant, corrigé)** : le piège « $a$ est très inférieure à $\lambda$ » était une phrase vraie. Il devient « $a$ est inférieure ou égale à l’amplitude de l’onde », de même forme que la bonne réponse ; erreur « amplitude prise pour la longueur d’onde ». Catalogue et spec mis à jour (`--strict` : 0 écart).
 - **halo des cotes (corrigé)** : `cote` prend `var(--color-surface-base)`, défini sur la page des exercices dans les deux thèmes, au lieu de `--st-bg`, absent de cette page (blanc en thème sombre).
 - Laissés à discuter : profil de la fente de 4 mm à `montage-us`, règle de gauche de `diffractee-pari`, étiquette « 0,5 cm » de l’exercice 5.
+
+## Finitions du 11 décembre
+
+Le correcteur a travaillé dans sa copie (commits 54c8de8 et d394a56, sur 17f46d1). La séance de finitions a relu le diff, puis l'a intégré sur `finitions/11-dec`. Elle a regardé à 390 px les captures de rappel (avant la question) et de glisse-N (à la fin de l'étape).
+
+**Bloquants et « à corriger » du tour 1** : le correcteur les a revérifiés dans le code ; tous étaient corrigés avant ce jour. Pour l'exercice 4, le second maximum tient dans le film sur 2 000 tirages. Une seule nuance : les numéros d'intervalle de la cuve ont un halo mais n'ont pas été déplacés ; ils restent lisibles.
+
+**À discuter**
+- **diffractee-pari, règle de gauche** : corrigé. La règle part de la crête de l'état final, et ses graduations tombent sur les deux crêtes de la mesure.
+- **fente-large-pari, glisse-a** : corrigé en partie. L'ouverture dessinée est réduite, avec des talons de 75 unités au lieu de 35. « Presque tout droit » et « en éventail » restent proches à l'œil.
+- **glisse-a, conclusion** : corrigé. Elle dit maintenant que l'étalement grandit à mesure que a se rapproche de λ, et que le cadre retient a ≤ λ comme condition.
+- **frequence** : corrigé. Le film est gradué en ms, ce qui rend opérant le leurre 0,0020 Hz.
+- **dispersif** : corrigé.
+  - Le raisonnement fait à la place de l'élève est retiré.
+  - Le leurre « l'eau atténue l'onde » devient « v est à peu près la même », avec l'écart de 20 % calculé dans la rétroaction.
+  - Le catalogue est régénéré.
+- **rappel** : déplacé hors de la partie « Figer l'onde », juste après glisse-N (partie « La photo et le film »), sous le titre « Une autre corde ». Réserve de la séance : glisse-N vient de conclure « λ = v/N ». La réponse n'est pas lisible (il faut calculer 8,0/2,0), mais l'étape n'est plus un rappel espacé : c'est une application immédiate. Une meilleure place serait l'ouverture de la partie suivante.
+- **exercice 5, forme 0** : corrigé. Le cas « non nette » n'est tiré que pour a/λ ≥ 4 ; sur 3 000 tirages, aucun non net sous 4.
+- **exercice 5, formes 4 et 2** : corrigé. Les trois options sont parallèles (« sur un arc de cercle derrière la fente », etc.), et `cible` est supprimée.
+- **exercice 1** : corrigé. Chaque entrée du pool a sa phrase de correction ; sur 2 000 tirages, aucune correction absente.
+- **montage-us, profil de 4 mm** : regardé, aucun défaut propre trouvé.
+- **exercice 5, étiquette « 0,5 cm »** (forme 3) : non corrigé et non regardé. La cote fait environ 20 px pour une étiquette d'environ 50 px.
+- **doc-diffraction** : laissé au propriétaire, qui doit choisir entre la cloche et les deux amplitudes.
+
+**Vu en plus, non vérifié** : les fiches « stroboscope » (1833) et « diffraction » (Grimaldi, 1665) affichent des dates que `-outils.js` marque « à vérifier ».
+
+**Contrôles du correcteur sur d394a56**
+- `next build` vert.
+- pilotes-parcours à 1280 et à 390 : 31/31 étapes, 0 défaut.
+- pilotes-fuites : 0 (plafond 0).
+- pilotes-regles : 0 écart, et 1 cible non atteinte déjà présente (bac-ed).
+- pilotes-exercices : 2 400 tirages, aucun défaut.
+- pilotes-exercices-captures : 8/8, 0 défaut.
+- token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue `--strict`, typographie : verts.
+
+**Non vérifié**
+- Thème sombre, parcours SVT, mauvaises réponses.
+- L'étiquette « 0,5 cm ».
+- Le fondu d'entrée de diffractee-pari image par image.

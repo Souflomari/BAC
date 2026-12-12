@@ -18,7 +18,7 @@
  * valeur-exacte donnent la route d’un sujet sans la nommer (niveau 2).
  */
 import {
-  Q, R, C, cadd, csub, cneg, cconj, cmul, cscal, cdiv, ceq, cnum, mod2Q, fromPolar, argK, angStr, angRed,
+  Q, R, C, cadd, csub, cneg, cconj, cmul, cscal, cdiv, ceq, cnum, mod2Q, fromPolar, argK, angStr, angRed, qadd, qmul, qdiv,
   zStr, rStr, modStr, polStr, rneg, radd, rnum, rmul, cosSin, rzero, sqrtInt, qnum,
 } from "../complexes-2-corps.js";
 import { lin, linVal, linStr, combi, exStr, mediatrice, droiteAB, eqDroite, qre, qim } from "../complexes-3-corps.js";
@@ -79,6 +79,9 @@ export const EXERCICES = [
         const z = fromPolar(1, k), zb = cconj(z), S = cadd(z, zb), Df = csub(z, zb), im2s = C(Df.im);
         const fn = h.pick(["cos", "sin"]);
         const cosF = fn === "cos";
+        const leurreSomme = h.pick([true, false])
+          ? faute(dz(Df), "Tu as calculé la différence : la somme d’un nombre et de son conjugué est réelle, la différence est imaginaire pure.", "somme et différence échangées")
+          : faute(dz(cscal(Q(1, 2), S)), "Tu as donné $\\cos x$ : la somme $e^{ix} + e^{-ix}$ vaut $2\\cos x$, le double de la partie réelle.", "2 d’Euler oublié");
         const eul = cosF
           ? { bon: "\\dfrac{e^{ix} + e^{-ix}}{2}", f: [["\\dfrac{e^{ix} + e^{-ix}}{2i}", "Tu as pris le dénominateur $2i$ du sinus pour le cosinus : $\\cos x = \\dfrac{e^{ix} + e^{-ix}}{2}$.", "dénominateur 2i de sin utilisé pour cos"], ["e^{ix} + e^{-ix}", "Tu as oublié le 2 : $e^{ix} + e^{-ix} = 2\\cos x$, donc $\\cos x$ est la moitié de la somme.", "2 d’Euler oublié"]] }
           : { bon: "\\dfrac{e^{ix} - e^{-ix}}{2i}", f: [["\\dfrac{e^{ix} - e^{-ix}}{2}", "Tu as oublié le $i$ du dénominateur : $e^{ix} - e^{-ix} = 2i\\sin x$, donc $\\sin x = \\dfrac{e^{ix} - e^{-ix}}{2i}$.", "2i oublié dans la formule du sinus"], ["\\dfrac{e^{ix} + e^{-ix}}{2i}", "Tu as pris la somme pour la différence : la somme $e^{ix} + e^{-ix}$ est réelle, elle donne le cosinus.", "signe plus pris pour le signe moins dans sin"]] };
@@ -87,7 +90,8 @@ export const EXERCICES = [
           questions: [
             qcm(h, "Que vaut $e^{ix} + e^{-ix}$ ?", dz(S), [
               faute(dz(C(1)), "Tu as appliqué la règle du produit à une somme : $e^{ia} \\times e^{ib} = e^{i(a+b)}$, mais $e^{ix} + e^{-ix}$ n’est pas $e^{i(x - x)} = 1$.", "règle du produit appliquée à la somme"),
-              faute(dz(Df), "Tu as calculé la différence : la somme d’un nombre et de son conjugué est réelle, la différence est imaginaire pure.", "somme et différence échangées")]),
+              // le deuxième leurre varie : tantôt la différence (la bonne réponse de la question suivante), tantôt le cosinus seul
+              leurreSomme]),
             qcm(h, "Que vaut $e^{ix} - e^{-ix}$ ?", dz(Df), [
               faute(dz(im2s), "Tu as perdu le $i$ : la différence d’un nombre et de son conjugué est imaginaire pure, $2i\\sin x$.", "i perdu dans la différence"),
               faute(dz(cneg(Df)), "Tu as retranché dans l’autre ordre : la différence est $e^{ix} - e^{-ix}$, pas $e^{-ix} - e^{ix}$.", "différence prise dans l’autre ordre")]),
@@ -202,6 +206,23 @@ export const EXERCICES = [
         const e = (x) => eqDroite(x, "tex"), eq = e(l), ef = e(lf), eab = e(lab);
         if (new Set([eq, ef, eab]).size < 3) throw new Error("deux droites égales");
         const m = cscal(Q(1, 2), cadd(a, b));
+        // la démarche, avec les valeurs du tirage : coefficient directeur de (AB), celui de la perpendiculaire, passage par le milieu I
+        const xa = qre(a), ya = qim(a), xb = qre(b), yb = qim(b), xi = qre(m), yi = qim(m);
+        const dx = qadd(xb, qmul(-1, xa)), dy = qadd(yb, qmul(-1, ya));
+        const fq = (q) => (q[1] === 1 ? String(q[0]) : `${q[0] < 0 ? "-" : ""}\\dfrac{${Math.abs(q[0])}}{${q[1]}}`);
+        const pq = (q) => (q[0] < 0 ? `(${fq(q)})` : fq(q));
+        const sous = (v, q) => (q[0] === 0 ? v : `${v} - ${pq(q)}`);
+        const derive = [];
+        if (dx[0] === 0) derive.push({ tex: `x_A = x_B = ${fq(xa)}`, r: "$A$ et $B$ ont la même abscisse : $(AB)$ est verticale, donc $E$, perpendiculaire à $(AB)$, est horizontale." }, { tex: `y_I = ${fq(yi)} \\implies y = ${fq(yi)}`, r: "$E$ passe par le milieu $I$ de $[AB]$." });
+        else if (dy[0] === 0) derive.push({ tex: `y_A = y_B = ${fq(ya)}`, r: "$A$ et $B$ ont la même ordonnée : $(AB)$ est horizontale, donc $E$, perpendiculaire à $(AB)$, est verticale." }, { tex: `x_I = ${fq(xi)} \\implies x = ${fq(xi)}`, r: "$E$ passe par le milieu $I$ de $[AB]$." });
+        else {
+          const mab = qdiv(dy, dx), mp = qdiv(qmul(-1, dx), dy);
+          derive.push(
+            { tex: `m_{(AB)} = \\dfrac{y_B - y_A}{x_B - x_A} = \\dfrac{${fq(yb)} - ${pq(ya)}}{${fq(xb)} - ${pq(xa)}} = ${fq(mab)}`, r: "Le coefficient directeur de $(AB)$." },
+            { tex: `m_E = -\\dfrac{1}{m_{(AB)}} = ${fq(mp)}`, r: "Deux droites perpendiculaires ont des coefficients directeurs opposés et inverses." },
+            { tex: `${sous("y", yi)} = ${pq(mp)}\\left(${sous("x", xi)}\\right)`, r: `$E$ passe par le milieu $I(${T(m)})$ de $[AB]$.` },
+          );
+        }
         return {
           enonce: `<p>Soit $E$ l’ensemble des points $M$ d’affixe $z$ tels que $|${diffZ(a)}| = |${diffZ(b)}|$.</p>`,
           questions: [
@@ -217,7 +238,8 @@ export const EXERCICES = [
           correction: [
             { tex: `|${diffZ(a)}| = |${ceq(a, C(0)) ? "z" : `z - (${T(a)})`}| = AM, \\quad |${diffZ(b)}| = |${ceq(b, C(0)) ? "z" : `z - (${T(b)})`}| = BM`, r: "$|z - p|$ est la distance de $M$ au point d’affixe $p$." },
             { t: `$E$ est la médiatrice de $[AB]$, avec $A(${T(a)})$ et $B(${T(b)})$ : la droite des points tels que $AM = BM$.` },
-            { tex: `E : ${eq}`, r: `Elle passe par le milieu $I(${T(m)})$ de $[AB]$ et lui est perpendiculaire.` },
+            ...derive,
+            { tex: `E : ${eq}`, r: `Elle passe par le milieu $I(${T(m)})$ de $[AB]$ et lui est perpendiculaire à $(AB)$.` },
           ],
         };
       }, valide);
@@ -232,6 +254,7 @@ export const EXERCICES = [
     capacites: ["maths-sexp 2.4.4", "maths-sexp 2.4.7", "maths-sm 2.2.3", "maths-sm 2.2.10"],
     erreurs: ["rayon non divisé par le facteur", "facteur divisé deux fois", "facteur divisé trois fois", "rayon multiplié par le facteur", "centre de signe faux", "facteur non divisé dans le centre", "centre w au lieu de w barre", "centre et rayon échangés", "rayon pris pour son carré", "rayon confondu avec |w|"],
     gen(h) {
+      const cible = h.int(0, 2);                                                   // combien de leurres du rayon sont plus petits que le bon : 0, 1 ou 2
       return tirer(h, () => {
         const conj = h.pick([false, true]);
         const k = h.pick([2, 3, -2]), c0 = gaussNonNul(h, 3), rho = h.int(1, 4), w = conj ? gaussNonNul(h, 3) : cscal(k, c0), r = conj ? rho : Math.abs(k) * rho;
@@ -265,10 +288,22 @@ export const EXERCICES = [
             const sansDiviser = faute(D(String(r)), `Tu as sorti le facteur ${ak} sans diviser le rayon : $|${k}|\\,|${zc0}| = ${r}$ donne $|${zc0}| = ${rho}$.`, "rayon non divisé par le facteur");
             const deuxF = faute(D(deuxFoisTex), `Tu as divisé deux fois par ${ak} : $|${k}|\\,|${zc0}| = ${r}$ donne déjà $|${zc0}| = ${rho}$, et ${rho} ne se divise plus.`, "facteur divisé deux fois");
             const multiplie = faute(D(String(r * ak)), `Tu as multiplié par ${ak} au lieu de diviser : $|${k}|\\,|${zc0}| = ${r}$ donne $|${zc0}| = ${rho}$.`, "rayon multiplié par le facteur");
-            const troisF = faute(D(frTex(Q(rho, ak * ak))), `Tu as divisé trois fois par ${ak} : $|${k}|\\,|${zc0}| = ${r}$ donne déjà $|${zc0}| = ${rho}$, et ${rho} ne se divise plus.`, "facteur divisé trois fois");
+            // une coordonnée du centre prise pour le rayon : centre et rayon confondus (la partie réelle ou la partie imaginaire de l’affixe du centre)
+            const coord = (v, nom) => faute(D(String(v)), `Tu as pris ${nom} du centre $${T(c0)}$ pour le rayon : le centre est le point d’affixe $${T(c0)}$, et le rayon est le second membre divisé par ${ak}, ici $${rho}$.`, "rayon pris dans l’affixe du centre");
+            const cr = Math.abs(c0.re[0][0]), ci = Math.abs(c0.im[0][0]);
+            const pool = [[sansDiviser, r], [multiplie, r * ak], [deuxF, rho / ak]];
+            if (cr > 0) pool.push([coord(cr, "la partie réelle"), cr]);
+            if (ci > 0) pool.push([coord(ci, "la partie imaginaire"), ci]);
             // le bon rayon est tantôt le plus petit (deux leurres au-dessus), tantôt celui du milieu, tantôt le plus grand (deux leurres au-dessous) : sa place ne le désigne pas
-            const paires = [[sansDiviser, multiplie], [deuxF, sansDiviser], [deuxF, troisF]];
-            return qcm(h, "Quel est le rayon de ce cercle ?", D(String(rho)), paires[h.int(0, 2)]);
+            const paires = [];
+            for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) {
+              const [u, v] = [pool[i], pool[j]];
+              if ([u[1], v[1]].some((x) => Math.abs(x - rho) < 1e-9) || Math.abs(u[1] - v[1]) < 1e-9) continue;
+              if (u[0].erreur === v[0].erreur && u[0].erreur === "rayon pris dans l’affixe du centre") continue;
+              if (((u[1] < rho) + (v[1] < rho)) === cible) paires.push([u[0], v[0]]);
+            }
+            if (!paires.length) throw new Error("aucune paire de leurres à cette place");
+            return qcm(h, "Quel est le rayon de ce cercle ?", D(String(rho)), h.pick(paires));
           })();
         const q3 = qcm(h, `Le cercle de centre $\\Omega'$ d’affixe $${T(om)}$ et de rayon $${r0}$ s’écrit…`, D(`|z${moins(om)}| = ${r0}`), [
           faute(D(`|z${moins(cneg(om))}| = ${r0}`), "Tu as lu le signe à l’envers : $|z - \\omega|$ est la distance de $M$ au point d’affixe $\\omega$.", "centre de signe faux"),
@@ -293,7 +328,7 @@ export const EXERCICES = [
   /* 5 — la valeur exacte de cos, sin ou tan de π/12, 5π/12 ou 7π/12, par deux écritures d’un même nombre */
   {
     id: "valeur-exacte",
-    titre: "Une valeur exacte : cosinus, sinus ou tangente d’un angle ±π/12, ±5π/12 ou ±7π/12",
+    titre: "Une valeur exacte tirée de deux écritures d’un même nombre",
     niveau: 2,
     capacites: ["maths-sexp 2.4.1", "maths-sexp 2.4.2", "maths-sm 2.2.1", "maths-sm 2.2.4"],
     erreurs: ["modules additionnés dans un produit", "modules retranchés dans un quotient", "module de a + ib pris pour |a| + |b|", "opération fausse sur les arguments", "quadrant confondu avec son symétrique (π − θ)", "module oublié à l’identification", "cos et sin intervertis", "cos seul pris pour tan", "tangente prise à l’envers"],

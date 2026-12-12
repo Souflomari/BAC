@@ -91,6 +91,8 @@ export function monterPilote(root) {
     const E2 = "e<sup>x−2</sup>";
     const E2i = `e<sup>${x_}−2</sup>`;
     const ENONCE = (ls) => `<div class="lg-copie lg-sujet">${ls.map((l) => `<p>${l}</p>`).join("")}</div>`;
+    const H_DEF = `8. On considère la fonction h définie sur ℝ par ${M("h(x)=\\begin{cases}x^3+3x&;\\ x\\le 0\\\\2x\\ln x-2x&;\\ x>0\\end{cases}", "h(x) = x³ + 3x ; x ≤ 0 et h(x) = 2x ln x − 2x ; x > 0")}`;
+    const ADMIS_H = "La question 3 a) du même sujet établit lim (h(x) − h(0))/x = −∞ quand x → 0⁺ (leçon logarithme).";
     const ADMIS = (t) => `<div class="lg-admis"><p><b>Admis ici.</b> ${t}</p></div>`;
 
     const STEPS = [
@@ -287,7 +289,7 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "rappel", beat: 4, scene: "der", set: Z("bille", { cb: 1, pt: 1 }), d: 1, sujet: "rappel de mi-parcours",
+        cle: "rappel", beat: 4, scene: "der", set: Z("rap"), d: 1, sujet: "rappel de mi-parcours",
         text: ["Mi-parcours : c’est le bon moment pour une pause, puis un rappel sur la dérivée d’une composée.", { t: `Quelle est la dérivée de <i>h</i>(${x_}) = (${T.RAP.k}${x_} + ${T.RAP.c})³ ?`, fort: true }],
         verifie: {
           ...VF([
@@ -303,9 +305,9 @@ export function monterPilote(root) {
         text: [`Pour <i>h</i>(${x_}) = −1/${x_}, on a <i>h</i>′(${x_}) = 1/${x_}² &gt; 0 pour tout ${x_} ≠ 0.`, { t: "Que peut-on conclure sur les variations de <i>h</i> ?", fort: true }],
         pari: {
           ...VF([
-            [`croissante sur chaque intervalle car h′ > 0, mais h(${ent(T.INV.a)}) > h(${ent(T.INV.b)})`, true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
+            [`croissante sur chaque intervalle séparément, car h′ > 0, mais pas sur leur réunion`, true, `Oui : <i>h</i> croît sur ]−∞, 0[ et sur ]0, +∞[. Mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, avec ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} : la rupture en 0 empêche toute croissance sur la réunion.`],
             ["croissante sur ℝ* tout entier, car h′ > 0 en tout point de ℝ*", false, `Si <i>h</i> croissait sur ℝ*, ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} entraînerait <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}), or <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}.`, `Compare h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) : est-ce compatible avec une fonction croissante sur ℝ* ?`],
-            [`croissante sur ]−∞, 0[ et sur ]0, +∞[, donc <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)})`, false, `Tu as étendu la croissance à la réunion : <i>h</i> croît sur chaque intervalle, mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, donc ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} ne donne pas <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}).`, `Peut-on comparer h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) avec le théorème de monotonie, alors que 0 est exclu ?`],
+            [`croissante sur ]−∞, 0[ et sur ]0, +∞[, donc sur leur réunion ℝ*`, false, `Tu as étendu la croissance à la réunion : <i>h</i> croît sur chaque intervalle, mais <i>h</i>(${ent(T.INV.a)}) = ${ent(T.INV.fa)} et <i>h</i>(${ent(T.INV.b)}) = ${ent(T.INV.fb)}, donc ${ent(T.INV.a)} &lt; ${ent(T.INV.b)} ne donne pas <i>h</i>(${ent(T.INV.a)}) &lt; <i>h</i>(${ent(T.INV.b)}).`, `Peut-on comparer h(${ent(T.INV.a)}) et h(${ent(T.INV.b)}) avec le théorème de monotonie, alors que 0 est exclu ?`],
           ]),
           reveal: [{ p: { asy: 1 }, d: 400 }, { p: { cb: 1 }, d: 1100 }, { p: { pt: 1 }, d: 600 }],
           apres: { html: "<b>Le théorème de monotonie s’applique sur un intervalle, jamais sur une réunion d’intervalles.</b>" },
@@ -320,7 +322,7 @@ export function monterPilote(root) {
             [`f(x) change de signe au point x = ${T.MIN0.x0}`, false, `En ${x_} = ${T.MIN0.x0}, c’est <i>f</i>′ qui change de signe, pas <i>f</i> : la valeur <i>f</i>(${T.MIN0.x0}) = ${ent(T.MIN0.val)} reste positive.`, `Que vaut f(${T.MIN0.x0}) : est-ce nul ou strictement positif ?`],
             [`f(x) reste négatif sur l’intervalle ]−∞, ${T.MIN0.x0}]`, false, `Tu as confondu décroissance et signe négatif. Une fonction peut décroître tout en restant au-dessus de ${ent(T.MIN0.val)}.`, `Si f décroît jusqu’à ${ent(T.MIN0.val)}, ses valeurs avant ${T.MIN0.x0} sont-elles plus grandes ou plus petites que ${ent(T.MIN0.val)} ?`],
           ]),
-          reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, asy: 1 }, d: 600 }],
+          reveal: [{ p: { cb: 1 }, d: 1100 }, { p: { pt: 1, tan: 1 }, d: 600 }],
           apres: { html: "Un minimum strictement positif prouve <i>f</i>(<i>x</i>) &gt; 0 partout : c’est la méthode du bac pour prouver une inégalité." },
         },
       },
@@ -461,16 +463,17 @@ export function monterPilote(root) {
         cle: "bac", beat: 8, scene: "der", set: Z("bac21h"), d: 1, sujet: "premier geste : dérivabilité à gauche",
         text: ["Bac Sciences expérimentales 2021, session normale (problème, 9 points).", { t: "Pour la question 8 b), quel est le premier geste ?", fort: true }],
         html: () => ENONCE([
-          `8. On considère la fonction h définie sur ℝ par ${M("h(x)=\\begin{cases}x^3+3x&;\\ x\\le 0\\\\2x\\ln x-2x&;\\ x>0\\end{cases}", "h(x) = x³ + 3x ; x ≤ 0 et h(x) = 2x ln x − 2x ; x > 0")}`,
+          H_DEF,
           "b) (0,5) Etudier la dérivabilité de la fonction h à gauche au point 0 puis interpréter géométriquement le résultat.",
           "c) (0,25) La fonction h est-elle dérivable au point 0 ? justifier.",
-        ]) + ADMIS("La question 3 a) du même sujet établit lim (h(x) − h(0))/x = −∞ quand x → 0⁺ (leçon logarithme)."),
+        ]) + ADMIS(ADMIS_H),
         pari: {
           ...VF([
             ["calculer la limite à gauche de (h(x) − h(0))/x avec x³ + 3x", true, "Oui : au point de raccord 0, on revient toujours à la limite du taux d’accroissement avec la branche <i>x</i> ≤ 0."],
-            ["calculer la dérivée 3x² + 3 sans revenir à la limite du taux", false, "Ici le résultat 3 serait juste, car <i>h</i>(0) vient de la même formule <i>x</i>³ + 3<i>x</i> ; mais au point de raccord, on attend au bac la limite du taux d’accroissement.", "Au point de raccord 0, utilise-t-on une formule de dérivée ou la limite du taux ?"],
+            ["dériver x³ + 3x en 3x² + 3, puis évaluer en 0", false, "Ici le résultat 3 serait juste, car <i>h</i>(0) vient de la même formule <i>x</i>³ + 3<i>x</i> ; mais au point de raccord, on attend au bac la limite du taux d’accroissement.", "Au point de raccord 0, utilise-t-on une formule de dérivée ou la limite du taux ?"],
             ["calculer la limite à gauche de (h(x) − h(0))/x avec 2x ln x − 2x", false, "Tu as pris la formule de <i>x</i> &gt; 0. À gauche de 0 (<i>x</i> &lt; 0), <i>h</i>(<i>x</i>) vaut <i>x</i>³ + 3<i>x</i>.", "Quelle branche définit h(x) quand x ≤ 0 ?"],
           ]),
+          reveal: [{ p: { cb: 1 }, d: 1200 }],
           apres: { html: "On calcule <i>h</i>(0) = 0, puis le taux d’accroissement pour <i>x</i> &lt; 0." },
         },
       },
@@ -481,7 +484,7 @@ export function monterPilote(root) {
           { tex: "h(0)=0^3+3\\times 0=0", alt: "h(0) = 0", r: "Branche x ≤ 0." },
           { tex: "\\lim_{x\\to 0^{-}}\\dfrac{h(x)-h(0)}{x-0}=\\lim_{x\\to 0^{-}}(x^2+3)=3", alt: "lim_{0⁻} (h(x) − h(0))/x = 3", r: "Limite finie : h est dérivable à gauche en 0 et <i>h</i>′<sub>g</sub>(0) = 3." },
         ],
-        html: () => ENONCE(["8. b) (0,5) Etudier la dérivabilité de la fonction h à gauche au point 0 puis interpréter géométriquement le résultat.", "c) (0,25) La fonction h est-elle dérivable au point 0 ? justifier."]),
+        html: () => ENONCE([H_DEF, "b) (0,5) Etudier la dérivabilité de la fonction h à gauche au point 0 puis interpréter géométriquement le résultat.", "c) (0,25) La fonction h est-elle dérivable au point 0 ? justifier."]) + ADMIS(ADMIS_H),
         pari: {
           label: `Quelle est la conclusion exacte pour 8 b) et 8 c)${NNB}?`,
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { pt: 1, tan: 1 }, d: 700 }],
@@ -509,9 +512,10 @@ export function monterPilote(root) {
           label: `Comment conclure sur les variations de f (question 4 b)${NNB}?`,
           ...VF([
             ["f′(x) ≤ 0 et s’annule seulement en 2 : f est strictement décroissante sur ℝ", true, "Oui : un carré précédé d’un signe moins est négatif ou nul, nul seulement en 2 (e⁰ = 1), donc <i>f</i> décroît strictement sur ℝ."],
-            ["f′(2) = 0 et change de sens en 2 : f admet un extremum au point 2", false, `Tu as cru que <i>f</i>′(2) = 0 crée un extremum. Ici −(${E2i} − 1)² reste négatif des deux côtés de 2.`, `Le signe de −(${E2} − 1)² change-t-il de part et d’autre de 2 ?`],
+            ["f′(2) = 0 et change de signe en 2 : f admet un extremum au point 2", false, `Tu as cru que <i>f</i>′(2) = 0 crée un extremum. Ici −(${E2i} − 1)² reste négatif des deux côtés de 2.`, `Le signe de −(${E2} − 1)² change-t-il de part et d’autre de 2 ?`],
             ["f′(x) ≥ 0 car un carré est positif : f est strictement croissante sur ℝ", false, `Tu as oublié le signe moins devant le carré : −(${E2i} − 1)² ≤ 0.`, "Quel signe se trouve devant la parenthèse au carré ?"],
           ]),
+          reveal: [{ p: { cb: 1 }, d: 1200 }],
           apres: { html: "Barème imprimé : 4 a) 0,5 pt ; 4 b) 0,25 pt." },
         },
       },
@@ -534,7 +538,7 @@ export function monterPilote(root) {
       /* ===== 9. bilan ===== */
       {
         cle: "q1", beat: 9, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "facteur intérieur d’une composée",
-        text: ["Trois copies fautives, pour finir. La première : une composée.", { t: "Quelle est son erreur ?", fort: true }],
+        text: ["Trois copies d’élèves, pour finir. La première : une composée.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
@@ -546,7 +550,7 @@ export function monterPilote(root) {
       },
       {
         cle: "q2", beat: 9, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "condition d’extremum",
-        text: ["Deuxième copie : un extremum conclu trop vite.", { t: "Quelle est son erreur ?", fort: true }],
+        text: ["Deuxième copie : un extremum.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
@@ -558,7 +562,7 @@ export function monterPilote(root) {
       },
       {
         cle: "q3", beat: 9, scene: "quiz", set: { qi: 3, rv: 0 }, sujet: "second calcul pour l’asymptote oblique",
-        text: ["Troisième copie : une branche infinie conclue trop vite.", { t: "Quelle est son erreur ?", fort: true }],
+        text: ["Troisième copie : une branche infinie.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
@@ -577,7 +581,7 @@ export function monterPilote(root) {
     const insec = (s) => (typeof s === "string"
       ? s.replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0")
         .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1\u00a0")
-        .replace(/(\S) ([+−]) (?=\S)/g, "$1\u00a0$2\u00a0")
+        .replace(/(\S) ([+−×·]) (?=\S)/g, "$1\u00a0$2\u00a0")
         .replace(/(\d) (m\/s²?|m|s|kg|N|J|W|cm)(?![\wÀ-ÿ])/g, "$1\u00a0$2")
         .replace(/\]−/g, "]\u2060−")
         .replace(/\((\d+), (\d+)\)/g, "($1,\u00a0$2)")
@@ -640,8 +644,8 @@ export function monterPilote(root) {
     }
 
     /* ---------- contrôles par étape ---------- */
-    S.hOk = false; S.hMontre = false; S.hEssais = 0; S.hDispo = false;
-    const resetS = () => { S.hOk = false; S.hMontre = false; S.hEssais = 0; S.hDispo = false; };
+    S.hOk = false; S.hMontre = false; S.hLance = false; S.hEssais = 0; S.hDispo = false;
+    const resetS = () => { S.hOk = false; S.hMontre = false; S.hLance = false; S.hEssais = 0; S.hDispo = false; };
     let minuteur = null;
     let boucle = 0;
     const CTL = {
@@ -650,23 +654,23 @@ export function monterPilote(root) {
         init() {
           const sc = scenes.der, rh = $("#rh"), bt = $("#montre");
           const idx = () => T.CRANS_H.reduce((m, v, i) => (Math.abs(v - sc.p.h) < Math.abs(T.CRANS_H[m] - sc.p.h) ? i : m), 0);
-          const dispo = () => { if (S.hOk || S.hMontre) return; S.hDispo = true; const b = $("#montre"); if (b) b.classList.remove("lg-cache"); };
+          const dispo = () => { if (S.hOk || S.hMontre || S.hLance) return; S.hDispo = true; const b = $("#montre"); if (b) b.classList.remove("lg-cache"); };
           const pose = (i) => { sc.p.h = T.CRANS_H[i]; sc.p.cur = 1; sc.p.sec = 1; sc.render(); };
           const sync = () => {
             if (!$("#oh")) return;
             const i = idx(), h = T.CRANS_H[i];
             rh.value = i;
             $("#oh").textContent = h >= 1 ? ent(h) : fr(h, String(h).split(".")[1].length);
-            if (h <= T.H_FIN + 1e-9 && !S.hOk && !S.hMontre) { S.hOk = true; bt.disabled = true; bt.hidden = true; ctx.majNav(); }
+            if (h <= T.H_FIN + 1e-9 && !S.hOk && !S.hMontre && !S.hLance) { S.hOk = true; bt.disabled = true; bt.hidden = true; ctx.majNav(); }
             $("#hfb").innerHTML = ty(h <= T.H_FIN + 1e-9
               ? `À <i>h</i> = ${fr(T.H_FIN, 3)} s, la sécante se confond presque avec la tangente et la pente vaut ${fr(T.TAUX_BILLE(T.H_FIN), 3)} m/s.`
               : "Fais glisser la durée h vers la droite. Que devient la pente de la sécante ?");
           };
           rh.addEventListener("input", () => { ctx.stop(); pose(+rh.value); sync(); });
-          rh.addEventListener("change", () => { if (S.hOk || S.hMontre) return; S.hEssais++; if (S.hEssais >= 2) dispo(); });
+          rh.addEventListener("change", () => { if (S.hOk || S.hMontre || S.hLance) return; S.hEssais++; if (S.hEssais >= 2) dispo(); });
           bt.addEventListener("click", () => {
-            if (S.hOk || S.hMontre) return;
-            S.hMontre = true; bt.disabled = true; bt.hidden = true; ctx.majNav(); ctx.stop();
+            if (S.hOk || S.hMontre || S.hLance) return;
+            S.hLance = true; bt.disabled = true; bt.hidden = true; ctx.stop();
             const mon = ++boucle;
             (async () => {
               for (let i = idx(); i < T.CRANS_H.length; i++) {
@@ -674,6 +678,7 @@ export function monterPilote(root) {
                 pose(i); sync(); await ctx.wait(550);
               }
               sync();
+              if (mon === boucle && $("#rh")) { S.hMontre = true; ctx.majNav(); }
             })();
           });
           pose(idx()); sync();

@@ -160,9 +160,12 @@ export const fSav = (t) => (t <= SAV.t1 || t >= SAV.t2 ? 0 : (SAV.h * (1 - Math.
 export const gSav = (t) => fSav(t - SAV.a);
 
 /* ---------- les outils de scène ---------- */
+/** devant « = » et « − » (suivis d’une espace), une espace insécable : le signe ne passe pas seul au début d’une ligne. L’espace très fine de la lettre italique (U+200A) est gardée : l’espace fine insécable U+202F seule collait « v= » */
+export const esp = (s) => (typeof s === "string" ? s.replace(/(\u200a?)\u0020(?=[=−] )/g, "$1\u00a0") : s);
 export function outilsOnde(ctx) {
   const O = outilsScene(ctx);
-  const { fx, setFx } = O;
+  const { fx } = O;
+  const setFx = (t, str) => O.setFx(t, esp(str));
   const { E } = ctx;
   function lab(parent, x, y, str, cls, anchor, fs = 26) {
     const t = fx(parent, x, y, "", cls, anchor);
@@ -186,5 +189,5 @@ export function outilsOnde(ctx) {
     const t = lab(g, 0, 0, txt, "op-l " + (cls === "k-a" ? "s-a" : "s-ink"), pos === "droite" ? "start" : "middle", 26);
     return { g, l, t, set(x1, x2, y, tx) { setL(l, x1, y, x2, y); if (pos === "droite") setT(t, x2 + 14, y + 8); else setT(t, (x1 + x2) / 2, y - 14); if (tx != null) setFx(t, tx); } };
   }
-  return { ...O, lab, titre, line, setL, setT, pathD, dbl };
+  return { ...O, setFx, lab, titre, line, setL, setT, pathD, dbl };
 }

@@ -65,7 +65,7 @@ export const EXERCICES = [
         ]);
         return {
           enonce: `<p>On considère l’équation différentielle $(E) : y' = ${a}y$ sur $\\mathbb{R}$.</p>`,
-          questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$ sur $\\mathbb{R}$.", sujet: "solutions de y′ = ay", options: h.melange(opts) }],
+          questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$ sur $\\mathbb{R}$.", sujet: "solutions de y′ = ay", indice: "Quelle est la formule du cours pour les solutions de $y' = ay$ ?", options: h.melange(opts) }],
           correction: [{ tex: `y(x) = C${expT(a)},\\quad C \\in \\mathbb{R}`, r: "Formule du cours pour y′ = ay." }],
         };
       }
@@ -84,7 +84,7 @@ export const EXERCICES = [
       ]);
       return {
         enonce: `<p>On considère $(E) : y' = ${a}y$ avec la condition initiale $y(${x0}) = ${y0}$.</p>`,
-        questions: [{ type: "qcm", q: "Déterminer l’unique solution de $(E)$ vérifiant cette condition.", sujet: "condition initiale en x₀", options: h.melange(opts) }],
+        questions: [{ type: "qcm", q: "Déterminer l’unique solution de $(E)$ vérifiant cette condition.", sujet: "condition initiale en x₀", indice: "Écris $y(x) = Ce^{ax}$, remplace $x$ par $x_0$ dans la condition $y(x_0) = y_0$ et isole $C$. Que doit valoir l’exposant en $x = x_0$ ?", options: h.melange(opts) }],
         correction: [
           { tex: `y(${x0}) = Ce^{${a * x0}} = ${y0} \\implies C = ${y0}e^{${-a * x0}}`, r: "On remplace $x$ par $x_0$ dans $Ce^{ax}$." },
           { tex: `y(x) = ${y0}e^{${a}(x - ${x0})}`, r: "On regroupe les exponentielles." },
@@ -123,7 +123,7 @@ export const EXERCICES = [
         ]);
         return {
           enonce: `<p>On considère l’équation différentielle $(E) : y' = ${a}y ${sg(b)}$ sur $\\mathbb{R}$.</p>`,
-          questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$ sur $\\mathbb{R}$.", sujet: "solutions de y′ = ay + b", options: h.melange(opts) }],
+          questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$ sur $\\mathbb{R}$.", sujet: "solutions de y′ = ay + b", indice: "Une solution constante $y = k$ a une dérivée nulle : résous $0 = ak + b$.", options: h.melange(opts) }],
           correction: [
             { tex: `-\\dfrac{b}{a} = -\\dfrac{${b}}{${a}} = ${p}`, r: "On calcule le palier constant." },
             { tex: `y(x) = C${expT(a)} ${sg(p)},\\quad C \\in \\mathbb{R}`, r: "Formule générale." },
@@ -133,7 +133,7 @@ export const EXERCICES = [
       return {
         enonce: `<p>Les solutions de $y' = ${a}y ${sg(b)}$ s’écrivent $y(x) = C${expT(a)} ${sg(p)}$. On impose $y(0) = ${y0}$.</p>`,
         questions: [{
-          type: "nombre", q: "Calculer la valeur de la constante $C$.", sujet: "condition initiale avec palier",
+          type: "nombre", q: "Calculer la valeur de la constante $C$.", sujet: "condition initiale avec palier", indice: "Remplace $x$ par $0$ dans l’expression de $y(x)$ : que vaut $e^0$ ?",
           reponse: c, unite: "", tol: { abs: 0.005 },
           pieges: distincts(c, [
             { v: y0, fb: `Tu as posé $C = y(0) = ${y0}$ en oubliant le palier $${p}$ dans $y(0) = C ${sg(p)}$.`, erreur: "palier oublié dans la condition initiale" },
@@ -171,7 +171,7 @@ export const EXERCICES = [
         ]);
         return {
           enonce: `<p>On considère l’équation différentielle $(E) : y'' + ${om2}y = 0$ sur $\\mathbb{R}$.</p>`,
-          questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "oscillateur harmonique", options: h.melange(opts) }],
+          questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "oscillateur harmonique", indice: "Dans $y'' + \\omega^2 y = 0$, que représente le coefficient de $y$ ?", options: h.melange(opts) }],
           correction: [{ tex: `\\omega = \\sqrt{${om2}} = ${om} \\implies y(x) = A\\cos(${om}x) + B\\sin(${om}x)`, r: "Formule de l’oscillateur." }],
         };
       }
@@ -181,7 +181,7 @@ export const EXERCICES = [
       return {
         enonce: `<p>Soit $y$ la solution de $y'' + ${om2}y = 0$ (de la forme $A\\cos(${om}x) + B\\sin(${om}x)$) vérifiant $y(0) = ${A}$ et $y'(0) = ${yp0}$.</p>`,
         questions: [{
-          type: "nombre", q: "Calculer la valeur de la constante $B$.", sujet: "constante B de l’oscillateur",
+          type: "nombre", q: "Calculer la valeur de la constante $B$.", sujet: "constante B de l’oscillateur", indice: "Dérive $y(x) = A\\cos(\\omega x) + B\\sin(\\omega x)$, puis remplace $x$ par $0$ dans $y'$.",
           reponse: B, unite: "", tol: { abs: 0.005 },
           pieges: distincts(B, [
             { v: yp0, fb: `Tu as oublié de diviser $y'(0) = ${yp0}$ par $\\omega = ${om}$ : $y'(0) = ${om}B$.`, erreur: "division par ω oubliée pour B" },
@@ -222,7 +222,7 @@ export const EXERCICES = [
         ]);
         return {
           enonce: `<p>On considère l’équation différentielle $(E) : ${eq}$ sur $\\mathbb{R}$.</p>`,
-          questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "équation caractéristique Δ > 0", options: h.melange(opts) }],
+          questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "équation caractéristique Δ > 0", indice: "Remplace $y$ par $e^{rx}$ dans $(E)$ : tu obtiens une équation du second degré en $r$.", options: h.melange(opts) }],
           correction: [
             { tex: `r^2 ${a === 0 ? "" : `${sgc(a)}r`} ${sg(b)} = 0 \\implies r_1 = ${r1},\\ r_2 = ${r2}`, r: "Racines de l’équation caractéristique." },
             { tex: `y(x) = A${expT(r1)} + B${expT(r2)}`, r: "Cas Δ > 0." },
@@ -239,7 +239,7 @@ export const EXERCICES = [
         ]);
         return {
           enonce: `<p>On considère $(E) : y'' ${sg(a)}y' + ${co(b)}y = 0$ sur $\\mathbb{R}$.</p>`,
-          questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$.", sujet: "racine double Δ = 0", options: h.melange(opts) }],
+          questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions de $(E)$.", sujet: "racine double Δ = 0", indice: "Écris l’équation caractéristique et calcule son discriminant : que dit-il du nombre de racines ?", options: h.melange(opts) }],
           correction: [
             { tex: `r^2 ${sg(a)}r + ${b} = (r ${sg(-r0)})^2 = 0 \\implies r_0 = ${r0}`, r: "Discriminant nul : racine double." },
             { tex: `y(x) = (Ax + B)${expT(r0)},\\quad A,B \\in \\mathbb{R}`, r: "Cas Δ = 0." },
@@ -256,7 +256,7 @@ export const EXERCICES = [
       ]);
       return {
         enonce: `<p>On considère $(E) : y'' ${sg(a)}y' + ${b}y = 0$ sur $\\mathbb{R}$.</p>`,
-        questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions réelles de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "racines complexes Δ < 0", options: h.melange(opts) }],
+        questions: [{ type: "qcm", q: "Déterminer la forme générale des solutions réelles de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "racines complexes Δ < 0", indice: "Écris l’équation caractéristique et calcule son discriminant : son signe commande la forme des solutions.", options: h.melange(opts) }],
         correction: [
           { tex: `\\Delta = ${a * a - 4 * b} < 0 \\implies r = ${alpha} \\pm ${beta}i`, r: "Deux racines complexes conjuguées." },
           { tex: `y(x) = ${expT(alpha)}\\bigl(A\\cos(${beta}x) + B\\sin(${beta}x)\\bigr)`, r: "Cas Δ < 0." },
@@ -291,7 +291,7 @@ export const EXERCICES = [
         ]);
         return {
           enonce: `<p>Une tension $u(t)$, en volts, vérifie l’équation $${tau}u'(t) + u(t) = ${E}$ pour $t \\ge 0$ ($t$ en secondes).</p>`,
-          questions: [{ type: "qcm", q: "Quelle est la forme générale des solutions $u(t)$ ($C \\in \\mathbb{R}$) ?", sujet: "équation physique de type RC/RL", options: h.melange(opts) }],
+          questions: [{ type: "qcm", q: "Quelle est la forme générale des solutions $u(t)$ ($C \\in \\mathbb{R}$) ?", sujet: "équation physique de type RC/RL", indice: "Divise l’équation par le coefficient de $u'$ pour la mettre sous la forme $u' = au + b$.", options: h.melange(opts) }],
           correction: [
             { tex: `u'(t) = -\\dfrac{1}{${tau}}u(t) + \\dfrac{${E}}{${tau}} = -\\dfrac{1}{${tau}}u(t) + ${nb(E / tau)}`, r: "On divise par le coefficient de u′." },
             { tex: `u(t) = Ce^{-t/${tau}} + ${E}`, r: "Le palier vaut −b/a = E." },
@@ -301,7 +301,7 @@ export const EXERCICES = [
       return {
         enonce: `<p>Une tension (en V, avec $t$ en s) vérifie $${tau}u'(t) + u(t) = ${E}$ (donc $u(t) = Ce^{-t/${tau}} + ${E}$) avec la condition initiale $u(0) = ${y0}$.</p>`,
         questions: [{
-          type: "nombre", q: "Calculer la constante $C$.", sujet: "condition initiale en physique",
+          type: "nombre", q: "Calculer la constante $C$.", sujet: "condition initiale en physique", indice: "Remplace $t$ par $0$ dans l’expression de $u(t)$ : que vaut $e^0$ ?",
           reponse: C, unite: "V", tol: { abs: 0.005 },
           pieges: distincts(C, [
             { v: y0, fb: `Tu as posé $C = u(0) = ${y0}$ en oubliant le palier $+${E}$.`, erreur: "palier oublié dans la condition initiale" },
@@ -323,8 +323,31 @@ export const EXERCICES = [
     erreurs: [
       "terme b recopié comme palier",
       "signe perdu en isolant y",
+      "signe de l’exposant inversé",
     ],
     gen(h) {
+      const SM = "<em>Filière SM. En PC et SVT, ce n’est pas à ton programme.</em>";
+      if (h.pick(["const", "affine"]) === "affine") {
+        // y' − a y = c x : z = y + p x + q avec a p = c et a q = p, donc y = C e^{ax} − p x − q
+        const a = h.pick([2, 3]);
+        const m = h.pick([-2, -1, 1, 2]);
+        const p = a * m, q = m, c = a * p;
+        const lin = (u, v) => `${u < 0 ? "-" : "+"} ${co(Math.abs(u))}x ${sg(v)}`;
+        const opts = sansDoublon([
+          { t: `$y(x) = Ce^{${a}x} ${lin(-p, -q)}\\ (C \\in \\mathbb{R})$`, ok: true },
+          { t: `$y(x) = Ce^{${a}x} ${lin(p, q)}\\ (C \\in \\mathbb{R})$`, fb: `De $z = y ${sg(p)}x ${sg(q)}$, on tire $y = z ${sg(-p)}x ${sg(-q)}$ : les signes de $px + q$ changent en isolant $y$.`, erreur: "signe perdu en isolant y" },
+          { t: `$y(x) = Ce^{-${a}x} ${lin(-p, -q)}\\ (C \\in \\mathbb{R})$`, fb: `De $z' = ${a}z$, l’exposant est $+${a}x$, pas $-${a}x$.`, erreur: "signe de l’exposant inversé" },
+        ]);
+        return {
+          enonce: `<p>${SM} On considère l’équation $(E) : y' - ${a}y = ${c}x$ sur $\\mathbb{R}$. On pose $z(x) = y(x) + px + q$, où les constantes $p$ et $q$ sont choisies pour que $z' = ${a}z$.</p>`,
+          questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$.", sujet: "se ramener à y′ = ay par un changement affine (SM)", indice: `Remplace $y'$ par $${a}y + ${c}x$ dans $z' - ${a}z$, puis annule les termes en $x$ et les termes constants pour trouver $p$ puis $q$.`, options: h.melange(opts) }],
+          correction: [
+            { tex: `z' - ${a}z = (${c} - ${a}p)x + (p - ${a}q) \\implies p = ${p},\\ q = ${q}`, r: "On annule les termes en $x$ puis les constantes." },
+            { tex: `z' = ${a}z \\implies z(x) = Ce^{${a}x}`, r: "Cas de $y' = ay$." },
+            { tex: `y(x) = Ce^{${a}x} ${lin(-p, -q)},\\quad C \\in \\mathbb{R}`, r: "On revient à $y = z - px - q$." },
+          ],
+        };
+      }
       const k = h.pick([2, 3, 4, -2, -3]);
       const rhs = 2 * k;
       const opts = sansDoublon([
@@ -333,8 +356,8 @@ export const EXERCICES = [
         { t: `$y(x) = Ae^{x} + Be^{2x} ${sg(-k)}$`, fb: `En posant $z = y ${sg(-k)}$, on retrouve $y = z ${sg(k)}$, pas $z ${sg(-k)}$.`, erreur: "signe perdu en isolant y" },
       ]);
       return {
-        enonce: `<p><em>Filière SM. En PC et SVT, ce n’est pas à ton programme.</em> On considère l’équation $(E) : y'' - 3y' + 2y = ${rhs}$ sur $\\mathbb{R}$. On cherche une fonction constante $k$ solution, puis on pose $z = y - k$.</p>`,
-        questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "se ramener à y″ + ay′ + by = 0 (SM)", options: h.melange(opts) }],
+        enonce: `<p>${SM} On considère l’équation $(E) : y'' - 3y' + 2y = ${rhs}$ sur $\\mathbb{R}$. On cherche une fonction constante $k$ solution, puis on pose $z = y - k$.</p>`,
+        questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$ ($A, B \\in \\mathbb{R}$).", sujet: "se ramener à y″ + ay′ + by = 0 (SM)", indice: "Une fonction constante $k$ a des dérivées nulles : que devient $(E)$ pour $y = k$ ?", options: h.melange(opts) }],
         correction: [
           { tex: `2k = ${rhs} \\implies k = ${k}`, r: "Solution particulière constante." },
           { tex: `z = y ${sg(-k)} \\text{ vérifie } z'' - 3z' + 2z = 0 \\implies z(x) = Ae^x + Be^{2x}`, r: "Racines 1 et 2 de r² − 3r + 2 = 0." },

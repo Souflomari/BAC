@@ -38,10 +38,10 @@ export function monterPilote(root) {
       },
       {
         tag: "Copie 1 sur 3",
-        big: "*y*′ = −3*y* + 12, donc *y*(*x*) = *C**e*^{−3*x*} + 12",
+        big: `*y*′ = ${ent(T.Q1.a)}*y* + ${ent(T.Q1.b)}, donc *y*(*x*) = *C**e*^{${ent(T.Q1.a)}*x*} + ${ent(T.Q1.b)}`,
         lignes: [
-          `le palier vaut −*b*/*a* = −12/(−3) = ${ent(T.AYB.palier)}`,
-          `solution générale : *y*(*x*) = *C**e*^{−3*x*} + ${ent(T.AYB.palier)}`,
+          `le palier vaut −*b*/*a* = −${ent(T.Q1.b)}/(${ent(T.Q1.a)}) = ${ent(T.Q1.palier)}`,
+          `solution générale : *y*(*x*) = *C**e*^{${ent(T.Q1.a)}*x*} + ${ent(T.Q1.palier)}`,
         ],
       },
       {
@@ -105,7 +105,7 @@ export function monterPilote(root) {
       /* ===== 1. énigme et champ des pentes ===== */
       {
         cle: "cafe", beat: 1, scene: "ed", set: Z("cafe", { gry: 0 }), d: 1, sujet: "rythme moyen de refroidissement",
-        text: [`Un café est posé à ${ent(T.CAFE.t0)} °C dans une pièce à ${ent(T.CAFE.ta)} °C. Au bout de 5 minutes, il est à ${fr(T.T5, 1)} °C.`, { t: "Sur ces 5 premières minutes, il a baissé en moyenne de…", fort: true }],
+        text: [`Un café est posé à ${ent(T.CAFE.t0)} °C dans une pièce à ${ent(T.CAFE.ta)} °C. Au bout de 5 minutes, il est à ${fr(T.T5, 1)} °C (modèle idéalisé : tasse très exposée, valeurs arrondies).`, { t: "Sur ces 5 premières minutes, il a baissé en moyenne de…", fort: true }],
         pari: {
           ...VF([
             [`${fr(T.VIT_0_5, 1)} °C/min`, true, `Oui : une baisse de ${ent(T.CAFE.t0)} − ${fr(T.T5, 1)} = ${fr(T.CHUTE_5, 1)} °C en 5 minutes, soit ${fr(T.VIT_0_5, 1)} °C/min.`],
@@ -138,6 +138,7 @@ export function monterPilote(root) {
         cle: "newton", beat: 1, scene: "quiz", tag: "1701", set: { qi: 0, rv: 0 }, sujet: "loi de refroidissement de Newton",
         text: ["En 1701, Isaac Newton publie sa loi du refroidissement pour un corps chaud dans une pièce à température <i>T</i><sub>a</sub>.", { t: "D’après cette loi, la vitesse de refroidissement <i>T</i>′(<i>t</i>) est…", fort: true }],
         pari: {
+          label: "Réponds",
           ...BET([
             ["proportionnelle à l’écart T − T<sub>a</sub>", "Oui : plus l’écart avec la pièce est grand, plus ça refroidit vite ; à <i>T</i> = <i>T</i><sub>a</sub>, le refroidissement s’arrête."],
             ["proportionnelle à la température T seule", "Si elle ne dépendait que de <i>T</i>, le café refroidirait jusqu’à 0 °C quelle que soit la pièce."],
@@ -209,12 +210,13 @@ export function monterPilote(root) {
       /* ===== 3. y' = ay + b et condition initiale ===== */
       {
         cle: "palier-pari", beat: 3, scene: "ed", set: Z("ayb"), d: 1, sujet: "palier d’une équation y′ = ay + b",
-        text: ["On ajoute un terme constant : <i>y</i>′ = −3<i>y</i> + 12. Une fonction constante <i>y</i>(<i>x</i>) = <i>k</i> a une dérivée nulle (<i>y</i>′ = 0).", { t: "Quelle constante <i>k</i> est solution de <i>y</i>′ = −3<i>y</i> + 12 ?", fort: true }],
+        text: [`On ajoute un terme constant : <i>y</i>′ = ${ent(T.AYB.a)}<i>y</i> + ${ent(T.AYB.b)}. Une fonction constante <i>y</i>(<i>x</i>) = <i>k</i> a une dérivée nulle (<i>y</i>′ = 0).`, { t: `Quelle constante <i>k</i> est solution de <i>y</i>′ = ${ent(T.AYB.a)}<i>y</i> + ${ent(T.AYB.b)} ?`, fort: true }],
         pari: {
+          label: "Réponds",
           ...BET([
-            [`k = ${ent(T.AYB.palier)}`, `Oui : 0 = −3<i>k</i> + 12 donne <i>k</i> = ${ent(T.AYB.palier)}. C’est la ligne où les pentes du champ sont horizontales.`],
+            [`k = ${ent(T.AYB.palier)}`, `Oui : 0 = ${ent(T.AYB.a)}<i>k</i> + ${ent(T.AYB.b)} donne <i>k</i> = ${ent(T.AYB.palier)}. C’est la ligne où les pentes du champ sont horizontales.`],
             [`k = ${ent(T.AYB.b)}`, `Avec <i>k</i> = ${ent(T.AYB.b)}, ${ent(T.AYB.a)} × ${ent(T.AYB.b)} + ${ent(T.AYB.b)} = ${ent(T.AYB.a * T.AYB.b + T.AYB.b)} ≠ 0. Le palier vaut −<i>b</i>/<i>a</i> = ${ent(T.AYB.palier)}, pas <i>b</i>.`],
-            [`k = ${ent(T.AYB.palierFauxSgn)}`, `Attention au signe moins : −<i>b</i>/<i>a</i> = −12/(−3) = +${ent(T.AYB.palier)}.`],
+            [`k = ${ent(T.AYB.palierFauxSgn)}`, `Attention au signe moins : −<i>b</i>/<i>a</i> = −${ent(T.AYB.b)}/(${ent(T.AYB.a)}) = +${ent(T.AYB.palier)}.`],
           ]),
           reveal: [{ p: { field: 1 }, d: 600 }, { p: { asy: 1 }, d: 700 }, { p: { cb: 1 }, d: 1200 }],
           apres: { tex: [["y'=ay+b\\ (a\\neq 0)", "y′ = ay + b (a ≠ 0)"], ["\\iff y(x)=Ce^{ax}-\\dfrac{b}{a},\\ C\\in\\mathbb{R}", "⇔ y(x) = Ce^{ax} − b/a, C ∈ ℝ"]], html: "<b>Le palier est −b/a, jamais b seul.</b>" },
@@ -235,11 +237,11 @@ export function monterPilote(root) {
       },
       {
         cle: "ci-zero", beat: 3, scene: "ed", set: Z("ayb1", { field: 1, asy: 1, pt: 1 }), d: 1, sujet: "condition initiale en 0",
-        text: [`Reprends <i>y</i>′ = −3<i>y</i> + 12, de solutions générales <i>y</i>(${x_}) = <i>C</i>e<sup>−3${x_}</sup> + ${ent(T.AYB.palier)}. On impose la [[condition-initiale|condition initiale]] <i>y</i>(0) = ${ent(T.AYB.y0)}.`, { t: "Que vaut la constante <i>C</i> ?", fort: true }],
+        text: [`Reprends <i>y</i>′ = ${ent(T.AYB.a)}<i>y</i> + ${ent(T.AYB.b)}, de solutions générales <i>y</i>(${x_}) = <i>C</i>e<sup>${ent(T.AYB.a)}${x_}</sup> + ${ent(T.AYB.palier)}. On impose la [[condition-initiale|condition initiale]] <i>y</i>(0) = ${ent(T.AYB.y0)}.`, { t: "Que vaut la constante <i>C</i> ?", fort: true }],
         pari: {
           ...VF([
             [`C = ${ent(T.AYB.c)}`, true, `Oui : <i>y</i>(0) = <i>C</i>e⁰ + ${ent(T.AYB.palier)} = <i>C</i> + ${ent(T.AYB.palier)} = ${ent(T.AYB.y0)}, donc <i>C</i> = ${ent(T.AYB.c)}.`],
-            [`C = ${ent(T.AYB.y0)}`, false, `Tu as posé <i>C</i> = <i>y</i>(0) en oubliant le palier +${ent(T.AYB.palier)} : avec <i>C</i> = ${ent(T.AYB.y0)}, <i>y</i>(0) vaudrait ${ent(T.AYB.cSomme)}.`, `Remplace x par 0 dans Ce<sup>−3x</sup> + ${ent(T.AYB.palier)} : que vaut y(0) en fonction de C ?`],
+            [`C = ${ent(T.AYB.y0)}`, false, `Tu as posé <i>C</i> = <i>y</i>(0) en oubliant le palier +${ent(T.AYB.palier)} : avec <i>C</i> = ${ent(T.AYB.y0)}, <i>y</i>(0) vaudrait ${ent(T.AYB.cSomme)}.`, `Remplace x par 0 dans Ce<sup>${ent(T.AYB.a)}x</sup> + ${ent(T.AYB.palier)} : que vaut y(0) en fonction de C ?`],
             [`C = ${ent(T.AYB.cSomme)}`, false, `Tu as ajouté ${ent(T.AYB.palier)} au lieu de le retrancher : <i>C</i> + ${ent(T.AYB.palier)} = ${ent(T.AYB.y0)}.`, `Résous C + ${ent(T.AYB.palier)} = ${ent(T.AYB.y0)}.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
@@ -260,7 +262,7 @@ export function monterPilote(root) {
       },
       {
         cle: "physique-rc", beat: 3, scene: "ed", set: Z("rc"), d: 1, sujet: "reconnaître y′ = ay + b en physique",
-        text: ["En physique, la charge d’un condensateur vérifie <i>RC</i><sub>0</sub> <i>u</i><sub>C</sub>′ + <i>u</i><sub>C</sub> = <i>E</i>. En divisant par <i>RC</i><sub>0</sub>, on obtient <i>u</i><sub>C</sub>′ = −(1/<i>RC</i><sub>0</sub>)<i>u</i><sub>C</sub> + <i>E</i>/(<i>RC</i><sub>0</sub>).", { t: "Que vaut le palier −<i>b</i>/<i>a</i> de cette équation ?", fort: true }],
+        text: [`En physique, la charge d’un condensateur vérifie <i>RC</i><sub>0</sub> <i>u</i><sub>C</sub>′ + <i>u</i><sub>C</sub> = <i>E</i>, avec <i>E</i> = ${T.RC_E} V la tension du générateur et <i>C</i><sub>0</sub> la capacité du condensateur (l’indice 0 la distingue de la constante <i>C</i> des solutions). En divisant par <i>RC</i><sub>0</sub>, on obtient <i>u</i><sub>C</sub>′ = −(1/<i>RC</i><sub>0</sub>)<i>u</i><sub>C</sub> + <i>E</i>/(<i>RC</i><sub>0</sub>).`, { t: "Que vaut le palier −<i>b</i>/<i>a</i> de cette équation ?", fort: true }],
         pari: {
           ...VF([
             ["E", true, "Oui : −(<i>E</i>/(<i>RC</i><sub>0</sub>)) / (−1/(<i>RC</i><sub>0</sub>)) = <i>E</i> : la tension tend vers <i>E</i>."],
@@ -353,12 +355,13 @@ export function monterPilote(root) {
       },
       {
         cle: "delta-nul-pari", beat: 5, scene: "ed", set: Z("dnul", { pt: 1 }), d: 1, sujet: "racine double Δ = 0",
-        text: ["Pour <i>y</i>″ + 6<i>y</i>′ + 9<i>y</i> = 0, l’équation caractéristique (<i>r</i> + 3)² = 0 a une seule racine double : <i>r</i><sub>0</sub> = −3.", { t: "Dans la famille <i>y</i>(<i>x</i>) = <i>C</i>e<sup>−3<i>x</i></sup>, combien de solutions vérifient <i>y</i>(0) = 1 et <i>y</i>′(0) = −1 ?", fort: true }],
+        text: [`Pour <i>y</i>″ + ${T.DNUL.a}<i>y</i>′ + ${T.DNUL.b}<i>y</i> = 0, l’équation caractéristique (<i>r</i> + ${-T.DNUL.r0})² = 0 a une seule racine double : <i>r</i><sub>0</sub> = ${ent(T.DNUL.r0)}.`, { t: `Dans la famille <i>y</i>(<i>x</i>) = <i>C</i>e<sup>${ent(T.DNUL.r0)}<i>x</i></sup>, combien de solutions vérifient <i>y</i>(0) = ${T.DNUL.y0} et <i>y</i>′(0) = ${ent(T.DNUL.yp0)} ?`, fort: true }],
         pari: {
+          label: "Réponds",
           ...BET([
-            ["aucune solution dans cette famille", "Exact : <i>y</i>(0) = 1 fixe <i>C</i> = 1, ce qui impose <i>y</i>′(0) = −3 ≠ −1. On vérifie que <i>x</i>e<sup>−3<i>x</i></sup> est une seconde solution, d’où (<i>Ax</i> + <i>B</i>)e<sup>−3<i>x</i></sup>."],
-            ["une unique solution (pour C = 1)", "Avec <i>C</i> = 1, <i>y</i>(<i>x</i>) = e<sup>−3<i>x</i></sup> vérifie <i>y</i>(0) = 1, mais <i>y</i>′(0) = −3 ≠ −1 : une constante ne suffit pas."],
-            ["une infinité de solutions (en écrivant Ae<sup>−3x</sup> + Be<sup>−3x</sup>)", "<i>Ae</i><sup>−3<i>x</i></sup> + <i>Be</i><sup>−3<i>x</i></sup> = (<i>A</i> + <i>B</i>)e<sup>−3<i>x</i></sup> ne fait toujours qu’une constante. C’est le facteur <i>x</i> qui en apporte une deuxième."],
+            ["aucune solution dans cette famille", `Exact : <i>y</i>(0) = ${T.DNUL.y0} fixe <i>C</i> = ${T.DNUL.y0}, ce qui impose <i>y</i>′(0) = ${ent(T.DNUL.r0 * T.DNUL.y0)} ≠ ${ent(T.DNUL.yp0)}. On vérifie que <i>x</i>e<sup>${ent(T.DNUL.r0)}<i>x</i></sup> est une seconde solution, d’où (<i>Ax</i> + <i>B</i>)e<sup>${ent(T.DNUL.r0)}<i>x</i></sup>.`],
+            [`une unique solution (pour C = ${T.DNUL.y0})`, `Avec <i>C</i> = ${T.DNUL.y0}, <i>y</i>(<i>x</i>) = e<sup>${ent(T.DNUL.r0)}<i>x</i></sup> vérifie <i>y</i>(0) = ${T.DNUL.y0}, mais <i>y</i>′(0) = ${ent(T.DNUL.r0 * T.DNUL.y0)} ≠ ${ent(T.DNUL.yp0)} : une constante ne suffit pas.`],
+            [`une infinité de solutions (en écrivant Ae<sup>${ent(T.DNUL.r0)}x</sup> + Be<sup>${ent(T.DNUL.r0)}x</sup>)`, `<i>Ae</i><sup>${ent(T.DNUL.r0)}<i>x</i></sup> + <i>Be</i><sup>${ent(T.DNUL.r0)}<i>x</i></sup> = (<i>A</i> + <i>B</i>)e<sup>${ent(T.DNUL.r0)}<i>x</i></sup> ne fait toujours qu’une constante. C’est le facteur <i>x</i> qui en apporte une deuxième.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1300 }, { p: { note: 1 }, d: 600 }],
           apres: { tex: [["\\Delta=0 \\implies y(x)=(Ax+B)e^{r_0 x},\\quad A,B\\in\\mathbb{R}", "Δ = 0 ⇒ y(x) = (Ax + B)e^{r₀ x}"]] },
@@ -366,15 +369,15 @@ export function monterPilote(root) {
       },
       {
         cle: "delta-nul-ci", beat: 5, scene: "ed", set: Z("dnul", { pt: 1 }), d: 1, sujet: "constantes dans le cas Δ = 0",
-        text: [`Pour <i>y</i>(${x_}) = (<i>A</i>${x_} + <i>B</i>)e<sup>−3${x_}</sup>, on a <i>y</i>(0) = <i>B</i> = ${T.DNUL.y0} et, en dérivant le produit, <i>y</i>′(0) = <i>A</i> − 3<i>B</i> = ${ent(T.DNUL.yp0)}.`, { t: "Que vaut la constante <i>A</i> ?", fort: true }],
+        text: [`Pour <i>y</i>(${x_}) = (<i>A</i>${x_} + <i>B</i>)e<sup>${ent(T.DNUL.r0)}${x_}</sup>, on a <i>y</i>(0) = <i>B</i> = ${T.DNUL.y0} et, en dérivant le produit, <i>y</i>′(0) = <i>A</i> − ${-T.DNUL.r0}<i>B</i> = ${ent(T.DNUL.yp0)}.`, { t: "Que vaut la constante <i>A</i> ?", fort: true }],
         pari: {
           ...VF([
             [`A = ${ent(T.DNUL.A)}`, true, `Oui : <i>A</i> − ${-T.DNUL.r0} × ${T.DNUL.B} = ${ent(T.DNUL.yp0)} donne <i>A</i> = ${ent(T.DNUL.yp0)} + ${-T.DNUL.r0 * T.DNUL.B} = ${ent(T.DNUL.A)}.`],
-            [`A = ${ent(T.DNUL.yp0)}`, false, `Tu as pris <i>A</i> = <i>y</i>′(0) en oubliant le terme −3<i>B</i> issu de la dérivée de e<sup>−3<i>x</i></sup>.`, `Résous A − ${-T.DNUL.r0} × ${T.DNUL.B} = ${ent(T.DNUL.yp0)}.`],
+            [`A = ${ent(T.DNUL.yp0)}`, false, `Tu as pris <i>A</i> = <i>y</i>′(0) en oubliant le terme −${-T.DNUL.r0}<i>B</i> issu de la dérivée de e<sup>${ent(T.DNUL.r0)}<i>x</i></sup>.`, `Résous A − ${-T.DNUL.r0} × ${T.DNUL.B} = ${ent(T.DNUL.yp0)}.`],
             [`A = ${ent(T.DNUL.A_Sgn)}`, false, `Erreur de signe en passant −${-T.DNUL.r0 * T.DNUL.B} de l’autre côté : ${ent(T.DNUL.yp0)} + ${-T.DNUL.r0 * T.DNUL.B} = +${ent(T.DNUL.A)}.`, `Pour isoler A dans A − ${-T.DNUL.r0 * T.DNUL.B} = ${ent(T.DNUL.yp0)}, ajoute ${-T.DNUL.r0 * T.DNUL.B} aux deux membres.`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
-          apres: { tex: [[`y(x)=(${T.DNUL.A}x+${T.DNUL.B})e^{-3x}`, `y(x) = (${T.DNUL.A}x + ${T.DNUL.B})e^{−3x}`]] },
+          apres: { tex: [[`y(x)=(${T.DNUL.A}x+${T.DNUL.B})e^{${T.DNUL.r0}x}`, `y(x) = (${T.DNUL.A}x + ${T.DNUL.B})e^{${ent(T.DNUL.r0)}x}`]] },
         },
       },
       {
@@ -383,7 +386,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`e<sup>${ent(T.DNEG.alpha)}x</sup>(A cos ${T.DNEG.beta}x + B sin ${T.DNEG.beta}x)`, true, `Oui : la partie réelle α = ${ent(T.DNEG.alpha)} va dans l’exponentielle (amortissement) et β = ${T.DNEG.beta} dans cos et sin.`],
-            [`A cos ${T.DNEG.beta}x + B sin ${T.DNEG.beta}x`, false, `Tu as perdu le facteur e<sup>α<i>x</i></sup> = e<sup>${ent(T.DNEG.alpha)}<i>x</i></sup> : sans lui, rien ne compense le terme +${T.DNEG.a}<i>y</i>′.`, `Où intervient la partie réelle α = ${ent(T.DNEG.alpha)} de la racine ${ent(T.DNEG.alpha)} ± ${T.DNEG.beta}i ?`],
+            [`e<sup>${ent(T.DNEG.alpha)}x</sup>(Ae<sup>${T.DNEG.beta}x</sup> + Be<sup>${ent(-T.DNEG.beta)}x</sup>)`, false, `Tu as traité ±${T.DNEG.beta}<i>i</i> comme des racines réelles ±${T.DNEG.beta} : ${T.DNEG.beta}<i>i</i> est imaginaire, donc la partie ${T.DNEG.beta} passe dans cos et sin, pas dans une exponentielle réelle.`, `La partie imaginaire ${T.DNEG.beta}<i>i</i> donne-t-elle une exponentielle réelle ou des cos et sin ?`],
             [`e<sup>${T.DNEG.beta}x</sup>(A cos ${-T.DNEG.alpha}x + B sin ${-T.DNEG.alpha}x)`, false, `Tu as échangé α = ${ent(T.DNEG.alpha)} et β = ${T.DNEG.beta} : α va dans l’exponentielle, β dans cos et sin.`, `Quelle est la partie réelle α et quelle est la partie imaginaire β de ${ent(T.DNEG.alpha)} ± ${T.DNEG.beta}i ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1300 }, { p: { note: 1 }, d: 600 }],
@@ -532,9 +535,9 @@ export function monterPilote(root) {
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
-            [`le palier vaut +${ent(T.AYB.palier)} : la solution est Ce<sup>−3x</sup> + ${ent(T.AYB.palier)}`, true, `Oui : on ne recopie jamais <i>b</i> = 12 ; le palier vaut −12/(−3) = +${ent(T.AYB.palier)}.`],
-            [`aucune erreur : la solution reste Ce<sup>${ent(T.AYB.a)}x</sup> + ${ent(T.AYB.b)}`, false, `Si <i>y</i> = ${ent(T.AYB.b)}, alors ${ent(T.AYB.a)} × ${ent(T.AYB.b)} + ${ent(T.AYB.b)} = ${ent(T.AYB.a * T.AYB.b + T.AYB.b)} ≠ 0 : ${ent(T.AYB.b)} n’est pas solution.`, `Remplace y = ${ent(T.AYB.b)} dans y′ = ${ent(T.AYB.a)}y + ${ent(T.AYB.b)} : l’égalité tient-elle ?`],
-            [`le palier vaut −${ent(T.AYB.palier)} : la solution est Ce<sup>−3x</sup> − ${ent(T.AYB.palier)}`, false, `Attention au signe moins : −<i>b</i>/<i>a</i> = −12/(−3) = +${ent(T.AYB.palier)}.`, "Quel est le signe de −12/(−3) ?"],
+            [`le palier vaut +${ent(T.Q1.palier)} : la solution est Ce<sup>${ent(T.Q1.a)}x</sup> + ${ent(T.Q1.palier)}`, true, `Oui : on ne recopie jamais <i>b</i> = ${ent(T.Q1.b)} ; le palier vaut −${ent(T.Q1.b)}/(${ent(T.Q1.a)}) = +${ent(T.Q1.palier)}.`],
+            [`aucune erreur : la solution reste Ce<sup>${ent(T.Q1.a)}x</sup> + ${ent(T.Q1.b)}`, false, `Si <i>y</i> = ${ent(T.Q1.b)}, alors ${ent(T.Q1.a)} × ${ent(T.Q1.b)} + ${ent(T.Q1.b)} = ${ent(T.Q1.a * T.Q1.b + T.Q1.b)} ≠ 0 : ${ent(T.Q1.b)} n’est pas solution.`, `Remplace y = ${ent(T.Q1.b)} dans y′ = ${ent(T.Q1.a)}y + ${ent(T.Q1.b)} : l’égalité tient-elle ?`],
+            [`le palier vaut −${ent(T.Q1.palier)} : la solution est Ce<sup>${ent(T.Q1.a)}x</sup> − ${ent(T.Q1.palier)}`, false, `Attention au signe moins : −<i>b</i>/<i>a</i> = −${ent(T.Q1.b)}/(${ent(T.Q1.a)}) = +${ent(T.Q1.palier)}.`, `Quel est le signe de −${ent(T.Q1.b)}/(${ent(T.Q1.a)}) ?`],
           ]),
         },
       },

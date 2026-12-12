@@ -19,7 +19,7 @@ import { monterLecon } from "./noyau";
 import {
   fr, TN, outilsOnde, V, H, T_MONTEE, DUREE_BOSSE, LONGUEUR_BOSSE, RALENTI, EXAG, X_RUBAN, RUBAN_DEB, RUBAN_FIN,
   OU, V_LUE, V_FAUX_BORNES, V_FAUX_INVERSE, V_RUBAN, V_RUBAN_CM, PREM, TAU_C, FILM, GLISSE, RAPPEL, PHOTO, SENS,
-  LONG, V_EAU, V_AIR, FOIS, BANC, SONDE, S22, S24, COPIE_Q1, SAV, debut,
+  LONG, V_EAU, V_AIR, FOIS, esp, BANC, SONDE, S22, S24, COPIE_Q1, SAV, debut,
 } from "./ondes-progressives-outils";
 import { scenesA, DEF } from "./ondes-progressives-scenes-a";
 import { scenesB, DEFB } from "./ondes-progressives-scenes-b";
@@ -410,7 +410,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 9. Retour à l'énigme (1 étape) ===== */
-    { cle: "retour", beat: 9, scene: "corde", set: CO({ tit: "Retour à l’énigme", sub: `ruban à ${fr(X_RUBAN, 2)} m · τ = ${fr(X_RUBAN / V, 2)} s`, rub: [{ x: X_RUBAN, l: "M" }], film: X_RUBAN, ys: "grand", ym: 1, trace: 1, t: 0 }),
+    { cle: "retour", beat: 9, scene: "corde", set: CO({ tit: "Retour à l’énigme", sub: `ruban à ${fr(X_RUBAN, 2)} m · τ = ${fr(X_RUBAN / V, 2)} s`, rub: [{ x: X_RUBAN, l: "M" }], film: X_RUBAN, ys: "grand", ysp: 1, ym: 1, trace: 1, t: 0 }),
       seq: [{ p: { t: 1.0 }, d: 5000, w: 300 }, { p: { dec: 1 }, d: 700 }],
       text: ["La même course revient.", `Le film du ruban est celui de la main, décalé de ${tauS} s ; sa trace est restée verticale, à ${fr(X_RUBAN, 2)} m.`,
         { t: "Une onde transporte un geste et de l’énergie, pas de matière : chaque point refait le geste de la source, plus tard de *τ* = *d*/*v*.", fort: true }] },
@@ -538,6 +538,7 @@ return monterLecon(root, (ctx) => {
   // espace insécable entre nombre et unité
   const pct = (s) => (typeof s === "string"
     ? s.replace(/(\d) %/g, "$1\u00a0%").replace(/(\d|<\/sup>) (m·s⁻¹|m\.s⁻¹|kg|min|ms|cm|N|m|s|pt|divisions|div)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2")
+      .split(/(<[^>]+>)/).map((x, i) => (i % 2 ? x : esp(x))).join("")   // espace fine devant « = » et « − », hors balises
     : s);
   const pctP = (p) => (typeof p === "string" ? pct(ix(p)) : p && typeof p === "object" ? { ...p, t: pct(ix(p.t)) } : p);
   const pctOpts = (P) => {

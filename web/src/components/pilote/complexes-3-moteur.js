@@ -95,7 +95,7 @@ const STEPS=[
   text:['Fais glisser la puissance <i>n</i> de 1 à 4.',{t:'Regarde la période et les valeurs de chaque courbe.',fort:true}]},
 
 /* ===== 2. un nombre et son miroir ===== */
-{cle:'euler-somme',beat:2,scene:'plan',d:1,tag:'1748',set:PL({vue:'u',circ:'u1',pts:'eul',pv:1,segs:'eul',sub:`${EK(EUL.k,'svg')} et son conjugué`}),sujet:'la somme d’un nombre et de son conjugué',
+{cle:'euler-somme',beat:2,scene:'plan',d:1,tag:'1748',set:PL({vue:'u',circ:'u1',pts:'eul',pv:1,segs:'eul',sub:`le point d’argument ${AS(EUL.k)} et son conjugué`}),sujet:'la somme d’un nombre et de son conjugué',
   text:[`En 1748, Euler additionne ${EI(X)} et son miroir. Il note √−1 ce que nous notons ${I}.`,{t:`Additionne ${EK(EUL.k)} et son conjugué : que trouve-t-il ?`,fort:true}],
   pari:{...VF([
     [H(EUL.bug),false,`Tu as appliqué la règle du produit à une somme : ${EI('<i>a</i>')} × ${EI('<i>b</i>')} = ${EI('(<i>a</i> + <i>b</i>)')}, mais ${EI('<i>a</i>')} + ${EI('<i>b</i>')} n’est pas ${EI('(<i>a</i> + <i>b</i>)')}.`,`Écris ${EK(EUL.k)} = ${H(EUL.z)} et son conjugué, puis additionne.`],
@@ -103,7 +103,7 @@ const STEPS=[
     [H(EUL.diff),false,`Tu as annulé les parties réelles. Un nombre et son miroir ont la même partie réelle.`,`${rStr(EUL.z.re)} + ${rStr(EUL.z.re)} = ?`]]),
     reveal:[{p:{pv:2},d:1000},{p:{pv:3},d:600}],
     apres:{tex:[EULER_LIGNE],html:`Euler y lit le cosinus. <i>Introductio in analysin infinitorum</i> (1748), § 138 : cos <i>v</i> = (<i>e</i><sup>+<i>v</i>√−1</sup> + <i>e</i><sup>−<i>v</i>√−1</sup>)/2.`}}},
-{cle:'euler-diff',beat:2,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'eul2',pv:1,segs:'eul2',sub:`${EK(EUL.k,'svg')} et son conjugué`}),sujet:'la différence d’un nombre et de son conjugué',
+{cle:'euler-diff',beat:2,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'eul2',pv:1,segs:'eul2',sub:`le point d’argument ${AS(EUL.k)} et son conjugué`}),sujet:'la différence d’un nombre et de son conjugué',
   text:['Et la différence ? Écris-la pour tout <i>x</i>, sur le modèle de la somme.',{t:`${EI(X)} − ${EI('−'+X)} = ?`,fort:true}],tex:[EULER_LIGNE],
   pari:{...VF([
     [DIFF.e2,false,`Tu as perdu le ${I} : la partie imaginaire de ${EI(X)} est sin ${X}, et la différence de deux nombres conjugués est imaginaire pure.`,'Pour x = π/4, le point d’arrivée est-il sur l’axe des réels ?'],

@@ -200,3 +200,32 @@ ont été confiés à un seul agent `correcteur-lecon` ; son commit dfd84e8 entr
 - bac-ed, coupe-pari, normale et reaction à 390 px après le tour 3.
 - Les images d'exercices `exNN-t1-*.png` : le contrôle automatique passe, elles n'ont pas été regardées au tour 3 (aucun exercice touché).
 - Le thème sombre à 1280, les largeurs 900 et 1024, un téléphone réel.
+
+## Finitions du 11 décembre
+
+Correcteur dans sa copie (commit 7e5c728, sur 17f46d1), intégré par la séance de finitions sur `finitions/11-dec`.
+Diff relu ; captures regardées par la séance à 390 px (livre, frein, horaire-x, horizontal) et à 1280 px (horizontal).
+
+- **horaire-x** (« O » dans le contour du solide à 390) : corrigé. Quand le solide est en O, le nom se pose au-delà du bord du solide, du côté opposé à Ox.
+- **livre** (P⃗ et R⃗ confondus à 390) : corrigé en partie. Écart porté de 6 à 12 unités (≈ 4 px à 390). La distinction passe surtout par la couleur : P⃗ est en encre, R⃗ et F⃗_livre→table (la paire) sont en accent, et le point de contact est rouge. Une droite strictement commune ferait recouvrir P⃗ et R⃗ entre G et le contact ; un écart plus grand dessinerait un couple. À trancher si on juge 12 unités déjà trop.
+- **frein** (noms ≈ 8 px, M₄ et M₆ sans nom) : corrigé en partie.
+  - Les noms sont à 34 unités (≈ 12 px à 390), sur deux rangées ; M₀ à M₇ et M₁₀ sont nommés.
+  - M₈ et M₉ ne sont pas écrits : ils sont trop serrés et sous le palet au repos.
+- **horizontal** (f⃗ réduite à un crochet) : corrigé. f⃗ a une longueur minimale de dessin (46 unités).
+  - Effet de bord : à 3,0 N contre 8,0 N, f⃗ paraît environ 0,6 fois F⃗ au lieu de 0,375. Les valeurs restent dans le sous-titre.
+  - Même minimum sur normale, reaction, plan-ed et bac-ed.
+- **bac-ed, coupe-pari, normale, reaction à 390** (non vérifiés au tour 3) : regardés par le correcteur. Un défaut trouvé et corrigé : le nom « caisse » / « chariot » était coupé par la droite de P⃗ et R⃗_N ; il est maintenant sous le solide. « (S) » reste dans le solide.
+- **retour** (`transition: none`) et **bac-2a** (61 mots) : non touchés, choix assumés au tour 3.
+
+Contrôles du correcteur sur 7e5c728 :
+- `next build` vert.
+- pilotes-parcours 1280 et 390×844 : 40/40 étapes, aucun défaut.
+- pilotes-fuites 0 (plafond 0) ; pilotes-fuites-ecran 0.
+- pilotes-regles vert, avec une cible non atteinte sur bac-ed : « dérivation de 5 lignes lue sans ligne choisie », étape non modifiée.
+- pilotes-exercices et exercices-captures : 7/7, 0 défaut.
+- token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue `--strict` et typographie : verts.
+
+Non vérifié :
+- Les bandes de mouvement à 1280.
+- Composante, virage-pari et an-calc après le changement commun du nom du solide (captures prises, non regardées une à une).
+- Le thème sombre et un vrai téléphone.
