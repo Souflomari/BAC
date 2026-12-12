@@ -148,3 +148,5 @@ Le correcteur a repris chaque point du tour 1 dans le code de 17f46d1. Le décom
 - Le second essai sur les étapes retouchées.
 - Le thème sombre.
 - Les exercices à 1280, et un tirage 3(b) en image.
+
+Reprise après la CI du 12 décembre (job `rendu`, `pilotes-fuites-ecran`). La bonne option d'**image-sol**, réécrite le 11, finissait par « et f est strictement croissante ». Ces mots figurent dans l'énoncé de l'étape, et le contrôle des fuites à l'écran l'a signalé (E2). L'option dit maintenant « … et f ne reprend aucune valeur ». Sur 1 leçon, pilotes-fuites-ecran donne 0 signalement, et le catalogue `--strict` 0 écart.

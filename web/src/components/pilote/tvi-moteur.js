@@ -179,7 +179,7 @@ const STEPS=[
 {cle:'image-sol',beat:5,scene:'courbe',set:Z('ouv2',{sg:1,l2:1}),d:1,sujet:'une équation f(x) = λ avec λ dans l’image',
   text:[`${f_} est continue et strictement croissante sur ]0 ; +∞[, et ${f_}(]0 ; +∞[) = ]−∞ ; ${ent(T.OUV.l)}[.`,{t:`Dans ]0 ; +∞[, l’équation ${f_}(${x_}) = 0 a…`,fort:true}],
   pari:{...VF([
-    [`une seule solution : 0 est dans ]−∞ ; ${ent(T.OUV.l)}[, et ${f_} est strictement croissante`,true,`Oui : 0 est une valeur de l’image, donc prise ; ${f_} est strictement croissante, donc une seule fois.`],
+    [`une seule solution : 0 est dans ]−∞ ; ${ent(T.OUV.l)}[, et ${f_} ne reprend aucune valeur`,true,`Oui : 0 est une valeur de l’image, donc prise ; ${f_} est strictement croissante, donc une seule fois.`],
     [`au moins une solution : 0 est dans ]−∞ ; ${ent(T.OUV.l)}[, sans savoir combien`,false,`Tu as oublié la stricte monotonie : une valeur de l’image est prise exactement une fois quand ${f_} est strictement monotone.`,`Que t’apprend « strictement croissante » sur le nombre de solutions ?`],
     [`rien de sûr : ]0 ; +∞[ n’est pas un segment, le théorème ne s’applique pas`,false,`Tu as réservé le théorème aux segments. L’image ]−∞ ; ${ent(T.OUV.l)}[ est connue : elle dit que ${f_} prend la valeur 0, et la monotonie dit qu’une seule fois.`,`Que dit l’image ${f_}(]0 ; +∞[) sur les valeurs que prend ${f_} ?`]]),
     reveal:[{p:{c1:1},d:1200},{p:{p2:1},d:500}],
