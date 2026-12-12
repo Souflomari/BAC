@@ -34,6 +34,7 @@ export function scenesA(ctx, O) {
     return pts[pts.length - 1];
   };
   const ROUTE_A = [[410, 215], [410, 470], [700, 470]], ROUTE_B = [[285, 370], [600, 335]], ROUTE_C = [[230, 370], [500, 370]];
+  const PLACES = [[95, -65], [125, 15], [75, 85], [-30, 95], [-125, 65], [-135, -75]];   // les mitochondries d'une levure, loin du noyau
   const mitoOvale = (parent, cx, cy, rx, ry, k) => {
     const gg = E("g", {}, parent);
     E("ellipse", { cx, cy, rx, ry, class: "s-bg k-ink", "stroke-width": 3 }, gg);
@@ -67,7 +68,7 @@ export function scenesA(ctx, O) {
       const lev = (cx, cle, n, r, txt) => {
         E("ellipse", { cx, cy: 350, rx: 215, ry: 160, class: "cell" }, D);
         E("circle", { cx: cx - 40, cy: 330, r: 52, class: "s-bg k-dim", "stroke-width": 3 }, D);
-        for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + 0.6, x = cx + 20 + Math.cos(a) * 110, y = 350 + Math.sin(a) * 85; mitoOvale(D, x, y, r * 1.5, r * 0.8); }
+        PLACES.slice(0, n).forEach(([dx, dy]) => mitoOvale(D, cx + dx, 350 + dy, r * 1.5, r * 0.8));
         fx(D, cx, 560, txt, "t-lab2 s-ink", "middle");
       };
       lev(280, "aero", LEVURES.aero.n, LEVURES.aero.r, "avec O₂");
@@ -104,8 +105,8 @@ export function scenesA(ctx, O) {
         const N = f === 0 ? PASTEUR.avec : PASTEUR.sans;
         const pts = Array.from({ length: N }, () => [cx - 100 + R() * 200, 350 + R() * 120]);
         const ds = pts.map(([x, y]) => E("circle", { cx: f1(x), cy: f1(y), r: 6.5, class: "s-ink" }, g));
-        fx(g, cx, 530, f === 0 ? "avec air" : "sans air", "t-lab2 s-ink", "middle");
-        fx(g, cx, 304, "bouillon sucré", "t-lab s-ink", "middle");
+        fx(g, cx, 528, f === 0 ? "avec air" : "sans air", "t-lab2 s-ink", "middle");
+        fx(g, cx, 553, "bouillon sucré", "t-lab s-dim", "middle");
         return ds;
       });
       // l'arrivée d'air et les bulles : seulement dans le premier flacon
@@ -114,8 +115,8 @@ export function scenesA(ctx, O) {
       fx(this.air, 290, 128, "air", "t-lab s-ink", "start");
       [[236, 380], [300, 340], [250, 440], [292, 410], [230, 340], [306, 455]].forEach(([x, y]) => E("circle", { cx: x, cy: y, r: 7, class: "k-dim nofill", "stroke-width": 2.5 }, this.air));
       this.cp = E("g", {}, g);
-      fx(this.cp, 270, 580, `${R1.atp} ATP par glucose`, "t-lab2 s-ink", "middle");
-      fx(this.cp, 730, 580, `${F1.atp} ATP par glucose`, "t-lab2 s-ink", "middle");
+      fx(this.cp, 270, 590, `${R1.atp} ATP par glucose`, "t-lab2 s-ink", "middle");
+      fx(this.cp, 730, 590, `${F1.atp} ATP par glucose`, "t-lab2 s-ink", "middle");
       fx(this.cp, 500, 400, `×${NB}${RAPPORT}`, "t-big2 s-a", "middle");
       this.legT = fx(g, 500, 622, "", "t-lab2 s-a", "middle");
       fx(g, 40, 630, "schéma, pas une mesure", "t-tick s-dim", "start");
@@ -198,7 +199,7 @@ export function scenesA(ctx, O) {
         tc = tmax;
         this.s.o2.setAttribute("points", serie(O2_ANAER, 0, tmax, tc)); show(this.s.o2, 1); this.s.co2.setAttribute("points", serie(CO2_ANAER, 0, tmax, tc)); show(this.s.co2, 1);
         lab("o2", 0.5, O2_ANAER, 10, -12); lab("co2", tmax, CO2_ANAER, -70, -12);
-        const e = clamp(p.et, 0, 1); this.s.et.setAttribute("points", serie(ET_ANAER, 0, tmax, lerp(0, tmax, e))); show(this.s.et, e > 0 ? 1 : 0); this.lab.et.setAttribute("x", X(tmax) - 80); this.lab.et.setAttribute("y", Y(ET_ANAER(tmax)) + 28); show(this.lab.et, e > 0.95 ? 1 : 0);
+        const e = clamp(p.et, 0, 1); this.s.et.setAttribute("points", serie(ET_ANAER, 0, tmax, lerp(0, tmax, e))); show(this.s.et, e > 0 ? 1 : 0); this.lab.et.setAttribute("x", X(tmax) - 70); this.lab.et.setAttribute("y", Y(ET_ANAER(tmax)) - 30); show(this.lab.et, e > 0.95 ? 1 : 0);
         setFx(this.note, "Bioréacteur fermé : aucun apport d’O₂"); show(this.note, 1);
       } else if (p.jeu === "mito") {
         tc = lerp(MITO.t_glu, tmax, clamp(p.curve, 0, 1));

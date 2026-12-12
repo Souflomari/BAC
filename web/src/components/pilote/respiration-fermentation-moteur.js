@@ -148,7 +148,7 @@ const STEPS = [
     { tex: `\\text{pyruvate (3 C)} \\to \\text{acétyl-CoA (2 C)} + \\text{CO}_2 + \\text{RH}_2`, alt: "pyruvate (3 C) → acétyl-CoA (2 C) + CO₂ + RH₂", r: "décarboxylation oxydative : un carbone part en CO₂", p: { rv: 1 } },
     { tex: `\\text{un tour : } ${P1.cycle.co2}\\ \\text{CO}_2,\\ ${P1.cycle.atp}\\ \\text{ATP},\\ ${P1.cycle.nadh + P1.cycle.fadh}\\ \\text{RH}_2`, alt: `un tour : ${P1.cycle.co2} CO₂, ${P1.cycle.atp} ATP, ${P1.cycle.nadh + P1.cycle.fadh} RH₂`, r: `${P1.cycle.nadh} ${NADH} et ${P1.cycle.fadh} FADH₂ font ${P1.cycle.nadh + P1.cycle.fadh} RH₂ par tour`, p: { rv: 2 } }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 3 }, d: 700 }],
-    apres: { html: `${R1.g.pyr * 3} carbones entrés, ${M1.co2} CO₂ sortis : l’oxydation est complète. Les ${M1.rh2} RH₂ : ${M1.nadh} ${NADH} et ${M1.fadh} FADH₂. Presque pas d’ATP : des RH₂. Fiches : [[matrice]], [[cycle-de-krebs|cycle de Krebs]], [[rh2|RH₂]].` }, ...VF([
+    apres: { html: `${R1.g.pyr * 3} carbones entrés, ${M1.co2} CO₂ sortis : l’oxydation est complète. Les ${M1.rh2} RH₂ : ${M1.nadh} ${NADH} et ${M1.fadh} FADH₂. Presque pas d’ATP : des RH₂. Fiches : [[matrice]], [[cycle-de-krebs|cycle de Krebs]], [[rh2|RH₂]] ; enzymes repères des documents : [[citrate-synthase|citrate synthase]], [[mdh|MDH]], [[sdh|SDH]].` }, ...VF([
     [`${M1.co2} CO₂, ${M1.atp} ATP, ${M1.rh2} RH₂`, true, `Oui : par pyruvate, ${P1.co2} CO₂, ${P1.atp} ATP et ${P1.rh2} RH₂ ; il y a ${M1.pyr} pyruvates.`],
     [`${P1.co2} CO₂, ${P1.atp} ATP, ${P1.rh2} RH₂`, false, "Tu n’as compté qu’un pyruvate. Un glucose en donne deux : tout est à doubler.", "Combien de pyruvates la glycolyse a-t-elle donnés ?"],
     [`${M1.cycle.co2} CO₂, ${M1.cycle.atp} ATP, ${M1.cycle.nadh + M1.cycle.fadh} RH₂`, false, `Tu as oublié la décarboxylation oxydative, qui précède le cycle : elle libère déjà ${P1.decarb.co2} CO₂ et ${P1.decarb.nadh} RH₂ par pyruvate.`, "Que se passe-t-il entre le pyruvate et l’entrée dans le cycle ?"]]) } },
@@ -174,7 +174,7 @@ const STEPS = [
     ["dans les deux sens, autant de chaque côté", false, "Une pompe ne rend pas ce qu’elle prend : la membrane interne ne laisse pas repasser les H⁺, ils vont dans un seul sens et s’entassent.", "Si les H⁺ passaient autant dans les deux sens, pourraient-ils s’entasser d’un côté ?"]]),
     apres: { html: "Au bac, cela s’écrit en une ligne de copie : « du fonctionnement de la chaîne respiratoire : de la matrice vers l’espace intermembranaire »." } } },
 { cle: "ph-espace", beat: 5, scene: "barrage", sujet: "le pH de l’espace intermembranaire",
-  text: ["Les H⁺ pompés s’entassent dans l’espace intermembranaire.", { t: "Quel est son pH, quand la chaîne fonctionne ?", fort: true }],
+  text: ["Les H⁺ pompés s’entassent dans l’[[espace-intermembranaire|espace intermembranaire]].", { t: "Quel est son pH, quand la chaîne fonctionne ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ph: 1 }, d: 600 }],
     apres: { html: "La membrane interne ne laisse pas repasser les H⁺ : ils s’accumulent. Cette différence entre les deux côtés est un [[gradient]] de H⁺." }, ...VF([
     ["il baisse : plus de H⁺, pH plus bas", true, "Oui : plus de H⁺ signifie plus d’acidité, donc un pH plus bas que dans la matrice."],
@@ -186,7 +186,7 @@ const STEPS = [
     "Une expérience plus tardive : des vésicules de membrane interne, sans chaîne active, reçoivent un gradient de H⁺ et de l’ADP.",
     { t: "Que font-elles ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { sk: 1 }, d: 300 }, { p: { syn: 1, stock: 1 }, d: 2200 }],
-    apres: { html: `${vesiculesHTML()}Les sphères pédonculées sont des ATP synthases. <i>Pour aller plus loin, hors programme</i> : proposition peu acceptée en 1961, prix Nobel de chimie en 1978.` }, ...VF([
+    apres: { html: `${vesiculesHTML()}Les [[sphere-pedonculee|sphères pédonculées]] sont des ATP synthases. <i>Pour aller plus loin, hors programme</i> : proposition peu acceptée en 1961, prix Nobel de chimie en 1978.` }, ...VF([
     ["de l’ATP, par les sphères pédonculées", true, "Oui : le retour des H⁺ par les sphères pédonculées fait tourner la turbine et forme l’ATP, même sans chaîne active."],
     ["rien : sans électrons, pas d’ATP", false, "Tu as cru que la chaîne fabrique elle-même l’ATP. Ici elle est arrêtée, et l’ATP se forme pourtant : c’est le retour des H⁺ qui le fait.", "La chaîne est arrêtée dans l’expérience : l’ATP pourrait-il venir d’elle ?"],
     ["de l’ATP, en tout point de la membrane", false, "Tu as cru que le gradient suffit, sans ATP synthase. Le retour des H⁺ ne fait l’ATP qu’en passant par les sphères pédonculées.", "Par où les H⁺ peuvent-ils repasser dans la membrane interne ?"]]) } },
@@ -318,7 +318,7 @@ const STEPS = [
 /* ===== 12. au bac ===== */
 { cle: "bac-doc", beat: 12, scene: "bac", sujet: "le premier geste sur un document de bilan (SVT 2024 N)",
   set: BC({ jeu: "s24", mit: 0, cp: [], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "hyaloplasme et mitochondrie" }),
-  text: [`SVT, filière SVT, 2024, session normale (${ANTERIEUR}), exercice 1, question 1 (0,75 pt).`,
+  text: [`SVT, filière SVT, 2024, session normale, exercice 1, question 1 (0,75 pt). Sujet antérieur au cadre 2025 : aujourd’hui, l’énergie est soit en Partie I, soit en Partie II.`,
     "« En vous basant sur le document 1, déterminez les produits de dégradation du glucose au niveau de l’hyaloplasme, puis calculez le bilan énergétique (le nombre de molécules d’ATP) de l’oxydation complète des deux molécules de pyruvate au niveau de la mitochondrie. »",
     { t: "Premier geste ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { mit: 1 }, d: 600 }], apres: { html: "Un bilan se fait zone par zone : la question distingue le hyaloplasme de la mitochondrie." }, ...VF([
@@ -337,9 +337,9 @@ const STEPS = [
     [`${M1.cycle.nadh} (NADH, H⁺) ; ${M1.fadh} FADH₂ ; ${M1.atp} ATP`, false, "Tu as pris le cycle seul. Chaque pyruvate libère déjà un (NADH, H⁺) en devenant acétyl-CoA.", "Regarde le document entre les pyruvates et l’acétyl-CoA : que s’y forme-t-il ?"],
     [`${M1.nadh + G1.nadh} (NADH, H⁺) ; ${M1.fadh} FADH₂ ; ${M1.atp + G1.atp} ATP`, false, "Tu as compté le hyaloplasme. La question porte sur les deux pyruvates, dans la mitochondrie seulement.", `Les ${G1.nadh} (NADH, H⁺) et les ${G1.atp} ATP de la première ligne : où sont-ils produits ?`]]) } },
 { cle: "bac-q3", beat: 12, scene: "bac", sujet: "expliquer l’effet d’un inhibiteur par une chaîne (SVT 2024 N)",
-  set: BC({ jeu: "s24", mit: 0, cp: [], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "l’hexokinase agit dans le hyaloplasme" }),
+  set: BC({ jeu: "s24", mit: 0, cp: [], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "hyaloplasme et mitochondrie" }),
   text: ["Même exercice, question 3 (1,25 pt). « A partir du document 4, comparez l’activité de l’enzyme Hexokinase en présence et en absence du 2-désoxy-glucose, et en vous basant sur les données précédentes expliquez l’utilisation de la molécule 2-DG dans le traitement du cancer, puis vérifiez l’hypothèse déjà proposée. »",
-    "Document 4 : activité de l’hexokinase, 1.1 UA sans 2-DG, 0.37 UA avec 2-DG.", { t: "La chaîne d’explication ?", fort: true }],
+    "Document 4 : activité de l’[[hexokinase]], 1.1 UA sans 2-DG, 0.37 UA avec 2-DG.", { t: "La chaîne d’explication ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { cp: [["2-DG → hexokinase inhibée → peu d’acide pyruvique → peu d’ATP → moins de divisions", true]], n: 1 }, d: 600 }],
     apres: { html: "Corrigé NR 32F, explication : « Traitement par 2-DG → Inhibition de l’enzyme Hexokinase → Faible transformation du glucose en Glucose-P → Faible quantité de l’acide pyruvique au niveau mitochondrial → Faible synthèse d’ATP → Réduction du nombre des divisions cellulaires → Régression du cancer » (0,75 pt). Puis la comparaison (0,25 pt) et la vérification de l’hypothèse (0,25 pt)." }, ...VF([
     ["2-DG → hexokinase inhibée → peu d’acide pyruvique → peu d’ATP → moins de divisions", true, "Oui : l’hexokinase inhibée transforme peu de glucose, d’où peu d’acide pyruvique, peu d’ATP et moins de divisions."],
@@ -376,11 +376,11 @@ const STEPS = [
     ["a : de la matrice vers l’espace intermembranaire ; b : de la matrice vers l’espace intermembranaire", false, "Tu as pris la sphère pédonculée pour une pompe. Elle laisse revenir les H⁺ vers la matrice, et c’est ce retour qui fait l’ATP.", "La sphère pédonculée est-elle une pompe, ou une turbine ?"]]) } },
 
 /* ===== 13. et le muscle ? ===== */
-{ cle: "vers-muscle", beat: 13, scene: "end", set: { n: 0 },
+{ cle: "vers-muscle", beat: 13, scene: "end", set: { n: 0, pont: 1 },
   text: ["Une fibre musculaire qui se contracte consomme de l’ATP sans arrêt.", "Comment le refait-elle, et lequel des deux chemins de cette leçon prend-elle selon l’effort ? C’est la leçon suivante."] },
 
 /* ===== 14. bilan ===== */
-{ cle: "fin", beat: 14, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],
+{ cle: "fin", beat: 14, scene: "end", set: { n: 0, pont: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],
   text: ["Fin de la leçon « Respiration cellulaire et fermentation »."], html: () => finHTML() },
 ];
 
@@ -411,6 +411,12 @@ const mots = {
   "fermentation-lactique": { t: "fermentation lactique", d: "Une définition acceptée au bac (corrigé de la session de rattrapage 2024, filière PC) : dégradation incomplète du glucose dans le hyaloplasme en absence du dioxygène (en anaérobiose) avec production de l’acide lactique et d’une faible quantité d’énergie." },
   ldh: { t: "LDH", d: "Lactate déshydrogénase, l’enzyme qui catalyse la production d’acide lactique à partir du pyruvate. Dans un document, sa présence repère la fermentation lactique." },
   rendement: { t: "rendement", d: "Le rapport de l’énergie utile, ici celle qui se retrouve dans l’ATP, à l’énergie libérée par l’oxydation du glucose, en pourcentage." },
+  "espace-intermembranaire": { t: "espace intermembranaire", d: "L’espace étroit entre la membrane externe et la membrane interne de la mitochondrie. Les sujets l’écrivent « espace intermembranaire » ou « espace inter-membranaire » : c’est le même." },
+  "sphere-pedonculee": { t: "sphère pédonculée", d: "Une particule en forme de sphère portée par une tige, fixée à la membrane interne de la mitochondrie. C’est l’ATP synthase : le retour des H⁺ par elle forme l’ATP." },
+  "citrate-synthase": { t: "citrate synthase", d: "Une enzyme du cycle de Krebs, que les documents des sujets utilisent comme repère de ce cycle." },
+  mdh: { t: "MDH", d: "La malate déshydrogénase, une enzyme du cycle de Krebs, que les documents des sujets utilisent comme repère de ce cycle." },
+  sdh: { t: "SDH", d: "La succinate déshydrogénase, une enzyme du cycle de Krebs, que les documents des sujets utilisent comme repère de ce cycle." },
+  hexokinase: { t: "hexokinase", d: "L’enzyme qui catalyse la transformation du glucose en glucose-phosphate, au début de la glycolyse, dans le hyaloplasme." },
   dinitrophenol: { t: "dinitrophénol", d: "Histoire, hors programme : une molécule qui rend la membrane interne perméable aux H⁺. Utilisée comme médicament amaigrissant dans les années 1930, elle a été interdite à la consommation humaine par une loi de 1938. Au bac, un document la décrit comme « une molécule X »." },
 };
 

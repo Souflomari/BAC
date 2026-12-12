@@ -43,3 +43,10 @@
 @media (prefers-reduced-motion: reduce) {
   .pilote[data-pilote="respiration-fermentation"] [data-pilote-scene] .rf-flow, .pilote[data-pilote="respiration-fermentation"] [data-pilote-scene] .rf-spin { animation: none; }
 }
+
+/* quinze parties : leurs noms ne tiennent pas à côté du titre et des outils jusqu'à 1500 px (le plafond des onze noms
+   du style commun) : la barre passe sur sa propre ligne, comme sous 1100 px */
+@media (min-width: 900px) and (max-width: 1500px) {
+  .pilote[data-pilote="respiration-fermentation"] .pilote-barre { flex-wrap: wrap; row-gap: 8px; }
+  .pilote[data-pilote="respiration-fermentation"] .beats { order: 3; flex-basis: 100%; }
+}

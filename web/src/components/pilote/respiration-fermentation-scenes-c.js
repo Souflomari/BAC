@@ -9,7 +9,7 @@
  *   · `end` : le bilan (copie de la scène de `genetique-humaine`).
  * Les citations sont celles de docs/sujets/svt/energie.md ; les nombres viennent de `outils`.
  */
-import { DOC1, DOC3, FIN, NB } from "./respiration-fermentation-outils.js";
+import { DOC1, DOC3, FIN, NB, R1, F1 } from "./respiration-fermentation-outils.js";
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const f1 = (v) => Number(v).toFixed(1);
@@ -101,8 +101,18 @@ export function scenesC(ctx, O) {
   });
 
   scene("end", {
-    p: { n: 0 },
+    p: { n: 0, pont: 0 },
     build(g) {
+      // le pont vers la leçon du muscle : les deux chemins de la leçon, et la question
+      this.pont = E("g", {}, g);
+      fx(this.pont, 500, 120, "Deux chemins pour refaire l’ATP", "t-titre s-ink", "middle");
+      [[270, `avec O_{2} : ${R1.atp} ATP par glucose`, "respiration"], [730, `sans O_{2} : ${F1.atp} ATP par glucose`, "fermentation"]].forEach(([x, t, n]) => {
+        E("rect", { x: x - 190, y: 190, width: 380, height: 150, rx: 10, class: "cell" }, this.pont);
+        fx(this.pont, x, 250, n, "t-big2 s-ink", "middle", 30); fx(this.pont, x, 300, t, "t-lab2 s-ink", "middle", 22);
+      });
+      fleche(this.pont, 270, 346, 430, 456); fleche(this.pont, 730, 346, 570, 456);
+      E("rect", { x: 310, y: 460, width: 380, height: 110, rx: 10, class: "s-bg k-a", "stroke-width": 3.5 }, this.pont);
+      fx(this.pont, 500, 510, "Une fibre musculaire qui se contracte", "t-lab2 s-ink", "middle", 21); fx(this.pont, 500, 545, "lequel des deux chemins prend-elle ?", "t-lab2 s-a", "middle", 21);
       this.tt = fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink", "start");
       this.items = FIN.map((l, i) => {
         const gg = E("g", {}, g), y = 170 + i * 100;
@@ -111,6 +121,6 @@ export function scenesC(ctx, O) {
         return gg;
       });
     },
-    render() { show(this.tt, clamp(this.p.n * 2, 0, 1)); this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },
+    render() { show(this.pont, clamp(this.p.pont, 0, 1)); show(this.tt, clamp(this.p.n * 2, 0, 1)); this.items.forEach((g, i) => { const o = clamp(this.p.n - i, 0, 1); g.style.opacity = o; g.setAttribute("transform", `translate(${((1 - o) * -16).toFixed(1)} 0)`); }); },
   });
 }
