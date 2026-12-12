@@ -1,0 +1,70 @@
+/**
+ * Le catalogue complet : toutes les leçons étiquetées et le graphe transversal, assemblés.
+ * C'est le seul point d'entrée de l'interface (la page « où j'en suis ») ; une leçon nouvellement
+ * étiquetée s'ajoute à la liste `LECONS`, rien d'autre ne change. Le contrôle
+ * `web/scripts/apprentissage-catalogue.mjs` lit cette même liste (et signale une leçon du graphe
+ * qui n'y serait pas).
+ */
+import { composerCatalogue, type CatalogueLecon } from "../apprentissage";
+import { GRAPHE } from "./graphe-transversal";
+import { LOGARITHME } from "./logarithme";
+import { EXPONENTIELLE } from "./exponentielle";
+import { SUITES } from "./suites";
+import { RADIOACTIVITE } from "./radioactivite";
+import { NOYAUX } from "./noyaux";
+import { DIPOLE_RC } from "./dipole-rc";
+import { DIPOLE_RL } from "./dipole-rl";
+import { RLC_LIBRE } from "./rlc-libre";
+import { TRANSFORMATIONS_NON_TOTALES } from "./transformations-non-totales";
+import { ACIDES_BASES } from "./acides-bases";
+import { DOSAGE } from "./dosage";
+import { GENETIQUE_HUMAINE } from "./genetique-humaine";
+import { COMPLEXES } from "./complexes";
+import { COMPLEXES_2 } from "./complexes-2";
+import { COMPLEXES_3 } from "./complexes-3";
+import { EXPRESSION_GENETIQUE } from "./expression-genetique";
+import { MEIOSE } from "./meiose";
+import { TRANSMISSION } from "./transmission";
+import { LIMITES } from "./limites";
+import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
+import { CINETIQUE } from "./cinetique";
+import { LOIS_DE_NEWTON } from "./lois-de-newton";
+import { DERIVATION } from "./derivation";
+import { TVI } from "./tvi";
+import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
+import { ONDES_PROGRESSIVES } from "./ondes-progressives";
+import { ONDES_PERIODIQUES } from "./ondes-periodiques";
+import { RECIPROQUE } from "./reciproque";
+
+export const LECONS: CatalogueLecon[] = [
+  LOGARITHME,
+  EXPONENTIELLE,
+  SUITES,
+  RADIOACTIVITE,
+  NOYAUX,
+  DIPOLE_RC,
+  DIPOLE_RL,
+  RLC_LIBRE,
+  TRANSFORMATIONS_NON_TOTALES,
+  ACIDES_BASES,
+  DOSAGE,
+  GENETIQUE_HUMAINE,
+  COMPLEXES,
+  COMPLEXES_2,
+  COMPLEXES_3,
+  EXPRESSION_GENETIQUE,
+  MEIOSE,
+  TRANSMISSION,
+  LIMITES,
+  EVOLUTION_SPONTANEE,
+  CINETIQUE,
+  LOIS_DE_NEWTON,
+  DERIVATION,
+  TVI,
+  EQUATIONS_DIFFERENTIELLES,
+  ONDES_PROGRESSIVES,
+  ONDES_PERIODIQUES,
+  RECIPROQUE,
+];
+
+export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
