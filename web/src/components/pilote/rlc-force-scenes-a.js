@@ -35,7 +35,7 @@ const VX = XL + 100, VR = 26;                            // le voltmètre aux bo
 const TAP = GR + 14;                                     // les prises du voltmètre, au-dessus et au-dessous du GBF
 const BY0 = 300, BTURNS = 6, BPITCH = 26, BRX = 36, BRY = 10;
 const BY1 = BY0 + BTURNS * BPITCH;
-const CUR_ACCORD = 0.62, CUR_LARGEUR = 0.06;             // la position accordée du curseur de Lodge, et la tolérance de l'étincelle
+const CUR_ACCORD = 0.62, CUR_LARGEUR = 0.09;             // la position accordée du curseur de Lodge, et la tolérance de l'étincelle
 
 const line = (parent, x1, y1, x2, y2, cls = "k-ink", w = 3.5, extra = {}) => E("line", { x1, y1, x2, y2, class: cls, "stroke-width": w, "stroke-linecap": "round", ...extra }, parent);
 const poly = (parent, pts, cls = "k-ink", w = 3.5) => E("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" "), class: cls + " nofill", "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round" }, parent);

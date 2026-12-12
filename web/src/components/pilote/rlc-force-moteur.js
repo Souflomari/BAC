@@ -128,9 +128,9 @@ const STEPS=[
     [`à ${N0v} Hz`,'Tu penses que le circuit garde son rythme. Seul, oui ; ici le GBF impose le sien.'],
     [`à ${Nv} Hz`,'Oui : en régime permanent, le courant a la fréquence du GBF.',1],
     [`à ${Nv} Hz et à ${N0v} Hz mêlés`,'Tu as supposé que les deux rythmes se superposent. En régime permanent, il ne reste que celui du GBF.']])}},
-{cle:'lodge-pari',beat:1,scene:'circuit',tag:'années 1890 · pour aller plus loin · hors examen',set:CI({jeu:'lodge',cur:0,tit:'Deux bouteilles',sub:'dessin illustratif'}),
+{cle:'lodge-pari',beat:1,scene:'circuit',tag:'années 1890 · hors examen',set:CI({jeu:'lodge',cur:0,tit:'Deux bouteilles',sub:'dessin illustratif'}),
   text:['Oliver Lodge décharge une bouteille de Leyde dans son circuit : c’est l’excitateur.','Plus loin, une seconde bouteille a son propre circuit, qu’un curseur modifie : c’est le résonateur.','On fait glisser le curseur de bout en bout. La seconde bouteille déborde d’une étincelle…'],
-  pari:{reveal:[{p:{cur:1},d:2800}],
+  pari:{reveal:[{p:{cur:1},d:2800},{p:{cur:0.62},d:1100}],   // le curseur finit sur la position accordée (CUR_ACCORD de la scène), étincelle allumée
     apres:{html:'<p>Lodge écrit qu’un récepteur mal accordé « ne résonne pas, ou mal ».</p><p>Pour le circuit RLC, la question reste ouverte : répond-il aussi fort à tous les rythmes imposés, ou fait-il comme la seconde bouteille ?</p><p class="small">Enrichissement, non demandé au bac. Source : Oliver Lodge, conférence de 1894 (Project Gutenberg).</p>'},
     ...BET([
     ['pour toutes les positions du curseur','Tu as pensé qu’une excitation assez forte fait toujours répondre le résonateur. Ici le curseur décide : une seule position convient.'],
@@ -467,7 +467,7 @@ const CTL={
       +`<label><span><i>N</i></span><input id="sl-N" type="range" min="0" max="${CRANS_N.length-1}" step="1" value="3" aria-label="N"><output id="so-N" for="sl-N"></output></label>`
       +`<label><span><i>R</i></span><input id="sl-R" type="range" min="0" max="${CRANS_R.length-1}" step="1" value="0" aria-label="R"><output id="so-R" for="sl-R"></output></label>`
       +`</div><div class="ctl-btns"><button type="button" class="ctl-btn alt" id="nrauto">Montre-moi un exemple</button></div></div><p class="ctl-note" id="nrfb"></p>`,
-    init(st){const sc=scenes.courbe,fb=$('#nrfb'),SN=$('#sl-N'),SR=$('#sl-R'),oN=$('#so-N'),oR=$('#so-R');
+    init(st){const sc=scenes.courbe,fb=$('#nrfb'),fige=()=>{ctx.stop();Object.assign(sc.p,st.pre||st.base);},SN=$('#sl-N'),SR=$('#sl-R'),oN=$('#so-N'),oR=$('#so-R');
       const val=()=>({n:+SN.value,r:+SR.value});
       const lab=()=>{const {n,r}=val();oN.textContent=`${fr(CRANS_N[n],0)} Hz`;oR.textContent=`${fr(CRANS_R[r],0)} Ω`;};
       const note=()=>{const {n,r}=val(),Nm=CRANS_N[n],Rt=CRANS_R[r]+R_BOB,fait=S.nrN0R.length>=2&&S.nrCrans.length>=3;
@@ -478,9 +478,9 @@ const CTL={
         if(marquer){if(k==='N'&&!S.nrCrans.includes(n))S.nrCrans.push(n);if(n===I_N0&&!S.nrN0R.includes(r))S.nrN0R.push(r);if(k==='R'&&n===I_N0&&!S.nrN0R.includes(r))S.nrN0R.push(r);}
         note();ctx.majNav();};
       let seq=0,enCours=false;
-      [['N',SN],['R',SR]].forEach(([k,el])=>el.addEventListener('input',()=>{seq++;enCours=false;ctx.stop();poser(k,el.value,true);}));
+      [['N',SN],['R',SR]].forEach(([k,el])=>el.addEventListener('input',()=>{seq++;enCours=false;fige();poser(k,el.value,true);}));
       // l'exemple : N₀ avec chaque résistance, puis deux autres valeurs de N, un geste à la fois
-      $('#nrauto').addEventListener('click',()=>{if(enCours)return;ctx.stop();enCours=true;const mon=++seq;
+      $('#nrauto').addEventListener('click',()=>{if(enCours)return;fige();enCours=true;const mon=++seq;
         const gestes=[['N',I_N0],['R',1],['R',0],['N',2],['N',9]];
         gestes.forEach(([k,v],j)=>setTimeout(()=>{if(mon!==seq||ctx.etape()!==st)return;poser(k,v,true);if(j===gestes.length-1)enCours=false;},j*800));});
       if(S.nrPos)setTimeout(()=>{if(ctx.etape()===st){poser('N',S.nrPos.n,false);poser('R',S.nrPos.r,false);}},900);

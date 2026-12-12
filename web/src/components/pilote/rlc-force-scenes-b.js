@@ -75,8 +75,8 @@ scene("courbe", {
     this.sCoin = E("g", {}, S);
     E("rect", { x: 110, y: 606, width: 780, height: 58, class: "s-bg k-dim", "stroke-width": 2 }, this.sCoin);
     lab(this.sCoin, 128, 644, "1 ms/div", "rl-g s-ink", "start", 30);
-    lab(this.sCoin, 400, 644, "*Y*_{1} : 1 V/div", "rl-l s-ink", "start", 26);
-    lab(this.sCoin, 640, 644, "*Y*_{2} : 0,2 V/div", "rl-l s-a", "start", 26);
+    lab(this.sCoin, 290, 644, "*Y*_{1} : *u*, 1 V/div", "rl-l s-ink", "start", 26);
+    lab(this.sCoin, 520, 644, "*Y*_{2} : *u*_{R} = *R*·*i*, 0,2 V/div", "rl-l s-a", "start", 26);
 
     /* ----- la figure-clé : I(N) ----- */
     const R0 = this.R = E("g", {}, g);
@@ -90,7 +90,9 @@ scene("courbe", {
     this.rPk2d = pointe(this.rPk2, "s-a", 9);
     this.rPk2t = lab(this.rPk2, 0, 0, "", "rl-l rl-halo s-ink", "start", 26);
     this.rSm = E("g", {}, R0);
-    this.rSmL = dash(this.rSm); this.rSmT = lab(this.rSm, 0, 0, "*N*_{0}", "rl-l rl-halo s-ink", "middle", 26);
+    this.rSmL = dash(this.rSm); this.rSmT = lab(this.rSm, 0, 0, "*N*_{0}", "rl-l rl-halo s-ink", "start", 26);
+    this.rNom1 = lab(R0, 0, 0, "20\u00a0Ω", "rl-l rl-halo s-ink", "start", 26);
+    this.rNom2 = lab(R0, 0, 0, "50\u00a0Ω", "rl-l rl-halo s-a", "start", 26);
     const bande_ = (parent) => { const b = E("g", {}, parent); return { g: b, h: line(b, "k-a", 3, { "stroke-dasharray": "8 7" }), v1: dash(b), v2: dash(b), d: dbl(b, "k-a"), th: lab(b, 0, 0, "", "rl-l rl-halo s-ink", "start", 26), t1: lab(b, 0, 0, "*N*_{1}", "rl-l rl-halo s-ink", "middle", 26), t2: lab(b, 0, 0, "*N*_{2}", "rl-l rl-halo s-ink", "middle", 26) }; };
     this.rB1 = bande_(R0); this.rB2 = bande_(R0);
     this.rQ1 = lab(R0, 0, 0, "", "rl-g rl-halo s-ink", "start", 32);
@@ -122,8 +124,8 @@ scene("courbe", {
     this.pM = E("g", {}, P);
     this.pML = line(this.pM, "k-a", 3.5, { "stroke-dasharray": "10 8" });
     this.pMT = lab(this.pM, 0, 0, "moyenne", "rl-l rl-halo s-ink", "end", 26);
-    lab(P, XA + 14, 168, "*u*(*t*), *i*(*t*)", "rl-l s-c", "start", 26);
-    this.pLp = lab(P, XA + 14, 438, "*p*(*t*) = *u*·*i*", "rl-l rl-halo s-c", "start", 26);
+    lab(P, 162, 168, "*u*(*t*), *i*(*t*)", "rl-l s-c", "start", 26);
+    this.pLp = lab(P, 162, 438, "*p*(*t*) = *u*·*i*", "rl-l rl-halo s-c", "start", 26);
 
     /* ----- le document du bac ----- */
     const B = this.B = E("g", {}, g);
@@ -179,7 +181,7 @@ scene("courbe", {
             lab(ax, XA + 14, YR(I_AXE) - 22, "*I* (mA)", "rl-l s-c", "start", 26);
           } else {
             [[0, "0"], [50, "0,5"], [100, "1"]].forEach(([v, s]) => { E("line", { x1: XA - 7, x2: XA, y1: YR(v), y2: YR(v), class: "k-dim", "stroke-width": 2 }, ax); lab(ax, XA - 12, YR(v) + 7, s, "t-sous s-c", "end", 22); if (v > 0) E("line", { x1: XA, x2: XA + XW, y1: YR(v), y2: YR(v), class: "k-dim", "stroke-width": 1, "stroke-dasharray": "2 9" }, ax); });
-            lab(ax, XA + 14, YR(I_AXE) - 22, "*I*/*I*_{0}", "rl-l s-c", "start", 26);
+            lab(ax, XA + 14, YR(I_AXE) - 22, "*I* / *I*_{0}", "rl-l s-c", "start", 26);
           }
         };
         mk(this.rAxM, true); mk(this.rAxN, false);
@@ -189,7 +191,9 @@ scene("courbe", {
         for (let n = 0; n <= N_AXE; n += 10) { const gros = n % 50 === 0; E("line", { x1: XR_(n), x2: XR_(n), y1: YB, y2: YB + (gros ? 8 : 4), class: "k-dim", "stroke-width": 2 }, ax); if (gros) { lab(ax, XR_(n), YB + 32, fr(n, 0), "t-sous s-c", "middle", 22); if (n > 0) E("line", { x1: XR_(n), x2: XR_(n), y1: YB, y2: YR(I_AXE), class: "k-dim", "stroke-width": 1, "stroke-dasharray": "2 9" }, ax); } }
         lab(ax, XA + XW + 14, YB + 60, "*N* (Hz)", "rl-l s-c", "end", 26);
       }
-      show(this.rAxM, 1 - nrm); show(this.rAxN, nrm);
+      // la mise à l'échelle : l'axe en mA disparaît avant que les courbes bougent, l'axe I/I₀ n'apparaît qu'à la fin (jamais deux axes, jamais une courbe sur le mauvais axe)
+      const fM = clamp(1 - 6 * nrm, 0, 1), fN = clamp((nrm - 0.8) * 5, 0, 1);
+      show(this.rAxM, fM); show(this.rAxN, fN);
       const g1 = 1, g2 = lerp(1, (I0 * 1e3) / (I0_2 * 1e3), nrm);
       this.rC1.setAttribute("d", cheminI(RT, g1)); this.rC1.style.strokeDashoffset = 1000 * (1 - clamp(p.c1, 0, 1)); show(this.rC1, p.c1 > 0.001 ? p.em1 : 0);
       this.rC2.setAttribute("d", cheminI(RT2, g2)); this.rC2.style.strokeDashoffset = 1000 * (1 - clamp(p.c2, 0, 1)); show(this.rC2, p.c2 > 0.001 ? p.em2 : 0);
@@ -199,13 +203,17 @@ scene("courbe", {
       const lectP = [`${fr(I50, 1)} mA`, `${fr(I125, 0)} mA`, `${fr(I0 * 1e3, 0)} mA`];
       this.rP.forEach((q, j) => {
         const n = PTS_TOUS[j], v = iMA(n);
-        setC(q.d, XR_(n), YR(v)); show(q.d, clamp(p.np - j, 0, 1) * (1 - nrm));
-        if (q.t) { setFx(q.t, lectP[j]); setT(q.t, XR_(n) - 14, YR(v) - (j === 0 ? 14 : 8)); show(q.t, clamp(p.np - j, 0, 1) * (1 - nrm)); }
+        setC(q.d, XR_(n), YR(v)); show(q.d, clamp(p.np - j, 0, 1) * fM);
+        if (q.t) { setFx(q.t, lectP[j]); setT(q.t, XR_(n) - 14, YR(v) - (j === 0 ? 14 : 8)); show(q.t, clamp(p.np - j, 0, 1) * fM); }
       });
       setC(this.rPk2d, XR_(N0), YR(I0_2 * 1e3 * g2)); setT(this.rPk2t, XR_(N0) + 16, YR(I0_2 * 1e3 * g2) + 8); setFx(this.rPk2t, `${fr(I0_2 * 1e3, 0)} mA`);
-      show(this.rPk2, p.pk2 * (1 - nrm));
+      show(this.rPk2, p.pk2 * fM);
+      // le nom de chaque courbe, au-dessus de la courbe de 20 Ω et sous celle de 50 Ω (au-dessus d'elle une fois rapportée à sa hauteur), dans sa couleur
+      const deux = p.c2 > 0.001 || p.pk2 > 0.001;
+      setT(this.rNom1, XR_(205) + 12, YR(iMA(205, RT)) - 12); show(this.rNom1, deux && p.c1 > 0.001 ? p.em1 * clamp(p.c1, 0, 1) : 0);
+      setT(this.rNom2, XR_(212) + 12, YR(iMA(212, RT2) * g2) + lerp(40, -16, nrm)); show(this.rNom2, p.c2 > 0.001 ? p.em2 * clamp(p.c2, 0, 1) : 0);
       // le repère N₀ au sommet
-      setL(this.rSmL, XR_(N0), YR(I0 * 1e3) + 4, XR_(N0), YB); setT(this.rSmT, XR_(N0), YR(I0 * 1e3) - 20); show(this.rSm, p.sm);
+      setL(this.rSmL, XR_(N0), YR(I0 * 1e3) + 4, XR_(N0), YB); setT(this.rSmT, XR_(N0) + 16, YR(I0 * 1e3) - 34); show(this.rSm, p.sm);
       // la bande passante : la droite I₀/√2, N₁, N₂ et ΔN
       const bandeDe = (B, bp, im, Rt, y0, dN, g) => {
         const yl = YR(im * 1e3 * g), x1 = XR_(bp.N1), x2 = XR_(bp.N2);
@@ -258,7 +266,7 @@ scene("courbe", {
       this.pI.setAttribute("d", courbe((ms) => iPerm(ms * 1e-3, N, RT), 0, tmax * 1e3, X, Yi, 300));
       this.pP.setAttribute("d", courbe((ms) => pInst(ms * 1e-3, N, RT), 0, tmax * 1e3, X, Yp, 300)); this.pP.style.strokeDashoffset = 1000 * (1 - clamp(p.pp, 0, 1));
       show(this.pP, p.pp > 0.001 ? 1 : 0); show(this.pLp, p.pp);
-      setL(this.pML, 150, Yp(Pmoy(N, RT)), 900, Yp(Pmoy(N, RT))); setT(this.pMT, 896, Yp(Pmoy(N, RT)) - 14); show(this.pM, p.moy);
+      setL(this.pML, 150, Yp(Pmoy(N, RT)), 900, Yp(Pmoy(N, RT))); setT(this.pMT, 896, Yp(pmax) - 14); show(this.pM, p.moy);
       a = p.tit || "La puissance reçue"; b = p.sub;
     } else if (jeu === "bac26") {
       const NK = 20e3, X = (n) => XA + (XW * n) / NK, IM = 220, Y = (mA) => YB - (YH * mA) / IM;

@@ -23,7 +23,8 @@
  *     U = 5,0 V, R + r = 50 Ω puis 25 Ω : choix d'auteur. Aucun sujet n'est cité.
  *  5. à vérifier (non affiché) : la notation des sujets SM (U_eff, R_T, « Z = R » à la résonance) ; la classe où
  *     cos a·cos b est vu ; la formule générale de Z (dans ce fichier pour calculer les courbes, jamais affichée) ;
- *     la baisse de la tension du GBF près de N₀ (1,7 V, illustrative : une résistance interne d'environ 3,5 Ω).
+ *     (la baisse de la tension du GBF près de N₀ n'est plus à vérifier : elle se calcule avec la résistance de sortie
+ *     usuelle d'un GBF de TP, 50 Ω, en série avec R + r.)
  */
 import { NB, fr, ent, sig3, sciH, sciF, TN, TS, outilsScene } from "./radioactivite-outils.js";
 import { outilsRlc } from "./rlc-libre-outils.js";
@@ -48,7 +49,8 @@ export const N_ENIGME = 50;                            // Hz : le GBF de l'énig
 export const N_ECRAN = 125;                            // Hz : l'écran, l'impédance, la puissance
 export const N_AXE = 300;                              // Hz : la fin de l'axe de la figure-clé
 export const I_AXE = 120;                              // mA : la fin de l'axe des intensités
-export const U_GBF_CHUTE = 1.7;                        // V : la tension du GBF près de N₀ (illustrative, source 5)
+export const R_GBF = 50;                               // Ω : la résistance de sortie usuelle d'un GBF de TP
+export const U_GBF_CHUTE = U_EFF * RT / (RT + R_GBF);  // V : la tension aux bornes du GBF près de N₀, 0,57
 
 /* ---------- la loi du circuit (la formule générale de Z : JAMAIS affichée, source 5) ---------- */
 export const reactance = (N, L = L_H, C = C_F) => 2 * Math.PI * N * L - 1 / (2 * Math.PI * N * C);
