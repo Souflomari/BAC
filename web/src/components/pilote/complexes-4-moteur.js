@@ -198,7 +198,7 @@ const STEPS=[
 
 /* ===== 5. composer des transformations ===== */
 {cle:'composee-regle',beat:5,scene:'plan',d:1,set:PL({vue:'tr',pts:'cr0',pv:1,rot:'cr0',u:0,arcs:'cr0',ar:0,sub:'Deux transformations à la suite'}),sujet:'le coefficient d’une composée',
-  text:[`${NW(`<i>f</i> : ${V('z')}′ = <i>az</i> + <i>b</i>`)}, puis ${NW(`<i>g</i> : ${V('z')}″ = <i>a</i>′${V('z')}′ + <i>b</i>′`)}.`,'La [[composee|composée]] <i>g</i> ∘ <i>f</i> envoie M sur M″.'],
+  text:[`${NW(`<i>f</i> : ${V('z')}′ = <i>az</i> + <i>b</i>`)}, puis ${NW(`<i>g</i> : ${V('z')}″ = <i>a</i>′${V('z')}′ + <i>b</i>′`)}.`,`La [[composee|composée]] ${NW('<i>g</i> ∘ <i>f</i>')} envoie M sur M″.`],
   deriv:[{tex:String.raw`z''=a'(az+b)+b'`,alt:`${V('z')}″ = <i>a</i>′(<i>az</i> + <i>b</i>) + <i>b</i>′`,r:`On remplace ${V('z')}′.`},
     {tex:String.raw`=(a'a)z+(a'b+b')`,alt:`= (<i>a</i>′<i>a</i>)${V('z')} + (<i>a</i>′<i>b</i> + <i>b</i>′)`,r:'On développe.'}],
   pari:{label:`Le coefficient est <i>a</i>′<i>a</i>. Pour la composée, les angles et les rapports…`,...VF([
@@ -233,7 +233,7 @@ const STEPS=[
     [H(CH.faux.signe),false,`Tu as perdu le signe du rapport : ${NW(`${H(CH.a1)} × (${fr(CH.k,0)}) = ${H(CH.a)}`)}.`,`${NW(`${H(CH.a1)} × (${fr(CH.k,0)}) = ?`)}`],
     [H(CH.faux.somme),false,`Tu as additionné les coefficients : composer, c’est remplacer, donc multiplier.`,`Composer, c’est remplacer ${NW(`${V('z')}′ − ${H(CH.w)}`)} dans <i>r</i> : on multiplie ou on additionne ?`]]),
     reveal:[{p:{u:1},d:1500},{p:{pv:3},d:600}],
-    apres:{tex:[[String.raw`z''=-2iz+1+2i`,`${V('z')}″ = ${H(CH.a)}${V('z')} + ${H(CH.b)}`]],html:`<b>Même centre Ω : ${NW(`${V('z')}″ − ω = <i>k</i>${ex('θ')}(${V('z')} − ω)`)}.</b> ${NW(`${H(CH.a)} = ${CH.rap}${EK(CH.arg)}`)} : <i>r</i> ∘ <i>h</i> est aussi la composée de la rotation de centre Ω d’angle (${AH(CH.arg)}) et de l’homothétie de centre Ω de rapport ${CH.rap}. Centres différents : on se ramène à ${NW(`${V('z')}″ = <i>az</i> + <i>b</i>`)}. Homothétie de centre O de rapport ${H(CH.ex.h)}, puis rotation de centre ${H(CH.ex.w)} d’angle ${pi2} : ${NW(`${V('z')}″ = ${H(CH.ex.A)}${V('z')} + ${H(CH.ex.B)}`)}, de centre ${NW(`ω = <i>b</i>/(1 − <i>a</i>) = ${fracC(CH.ex.om)}`)}, d’angle ${NW(`arg <i>a</i> = ${pi2}`)}, de rapport ${NW(`|<i>a</i>| = ${T.cmodNum(CH.ex.A)}`)}.`}}},
+    apres:{tex:[[String.raw`z''=-2iz+1+2i`,`${V('z')}″ = ${H(CH.a)}${V('z')} + ${H(CH.b)}`]],html:`<b>Même centre Ω : ${NW(`${V('z')}″ − ω = <i>k</i>${ex('θ')}(${V('z')} − ω)`)}.</b> ${NW(`${H(CH.a)} = ${CH.rap}${EK(CH.arg)}`)} : ${NW('<i>r</i> ∘ <i>h</i>')} est aussi la composée de la rotation de centre Ω d’angle (${AH(CH.arg)}) et de l’homothétie de centre Ω de rapport ${CH.rap}. Centres différents : on se ramène à ${NW(`${V('z')}″ = <i>az</i> + <i>b</i>`)}. Homothétie de centre O de rapport ${H(CH.ex.h)}, puis rotation de centre ${H(CH.ex.w)} d’angle ${pi2} : ${NW(`${V('z')}″ = ${H(CH.ex.A)}${V('z')} + ${H(CH.ex.B)}`)}, de centre ${NW(`ω = <i>b</i>/(1 − <i>a</i>) = ${fracC(CH.ex.om)}`)}, d’angle ${NW(`arg <i>a</i> = ${pi2}`)}, de rapport ${NW(`|<i>a</i>| = ${T.cmodNum(CH.ex.A)}`)}.`}}},
 {cle:'centre-deux-points',beat:5,scene:'plan',d:1,set:PL({vue:'cp',pts:'cp',pv:1,rot:'cp',u:0,note:'cp',nv:0,sub:'Le centre d’une rotation'}),sujet:'le centre d’une rotation qui envoie B sur A',
   text:[`${NW(`P(<i>p</i>)`)} est le centre de la rotation d’angle ${pi2} qui transforme B en A.`,`Rappel : ${NW(`${V('z')}′ − ω = ${EK(CP.th)}(${V('z')} − ω)`)}.`],
   pari:{label:`L’égalité qui traduit la rotation ?`,...VF([
@@ -380,7 +380,7 @@ const Mn=(t,a)=>NW(M(t,a));
 function enonce21(){
   return `<div class="lg-copie lg-enonce">${[
     `Soient <i>a</i>, <i>b</i> et <i>c</i> trois nombres complexes non nuls tel que : ${Mn('a+b\\neq c','<i>a</i> + <i>b</i> ≠ <i>c</i>')}`,
-    `<b>2)</b> Le plan complexe est rapporté à un repère orthonormé direct. On considère les trois points A(<i>a</i>), B(<i>b</i>) et C(<i>c</i>) qu’on suppose non alignés. Soient P(<i>p</i>) le centre de la rotation d’angle ${Mn('\\dfrac{\\pi}{2}','π/2')} qui transforme B en A, Q(<i>q</i>) le centre de la rotation d’angle ${Mn('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')} qui transforme C en A, et D(<i>d</i>) le milieu du segment [BC]`,
+    `<b>2)</b> Le plan complexe est rapporté à un repère orthonormé direct ${Mn('(O,\\vec{u},\\vec{v})','(O, <i>u</i>, <i>v</i>)')}. On considère les trois points A(<i>a</i>), B(<i>b</i>) et C(<i>c</i>) qu’on suppose non alignés. Soient P(<i>p</i>) le centre de la rotation d’angle ${Mn('\\dfrac{\\pi}{2}','π/2')} qui transforme B en A et Q(<i>q</i>) le centre de la rotation d’angle ${Mn('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')} qui transforme C en A et D(<i>d</i>) le milieu du segment [BC]`,
     `<b>a)</b> (1) Montrer que : ${Mn('2p=b+a+(a-b)i','2<i>p</i> = <i>b</i> + <i>a</i> + (<i>a</i> − <i>b</i>)<i>i</i>')} et ${Mn('2q=c+a+(c-a)i','2<i>q</i> = <i>c</i> + <i>a</i> + (<i>c</i> − <i>a</i>)<i>i</i>')}`,
     `<b>b)</b> (0,5) Calculer : ${Mn('\\dfrac{p-d}{q-d}','(<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)')}`,
     `<b>c)</b> (0,5) En déduire la nature du triangle PDQ`,

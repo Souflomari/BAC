@@ -166,7 +166,7 @@ export const EXERCICES = [
           const faux = som
             ? [
               neg
-                ? [fmt(mod(vraiMod), dm), "Tu as pris $2\\cos\\dfrac{\\theta}{2}$ pour le module sans regarder son signe : un module est positif, le demi-tour passe dans l’argument.", "signe de 2cos(θ/2) non corrigé"]
+                ? [fmt(mod(modOk), dm), "Tu as pris la valeur absolue pour le module, mais tu as gardé l’argument $\\dfrac{\\theta}{2}$ : le signe négatif de $2\\cos\\dfrac{\\theta}{2}$ est un demi-tour, il ajoute $\\pi$ à l’argument.", "signe de 2cos(θ/2) non corrigé"]
                 : [fmt("2", th), "Tu as additionné les modules et les arguments, comme si une somme suivait la règle du produit : la somme est la diagonale d’un losange.", "somme traitée comme un produit"],
               neg
                 ? [fmt(mod(modOk), -dm), "Tu as pris $-z$ pour le conjugué : $\\arg(-z) = \\arg z + \\pi$, et non $-\\arg z$.", "arg(−z) pris pour −arg z"]
