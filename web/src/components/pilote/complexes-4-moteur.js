@@ -316,7 +316,7 @@ const STEPS=[
     reveal:[{p:{u:1},d:1400}],
     apres:{html:`${NW(`${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub> = ${H(T.fromPolar(1,-6))}(0 − ${V('z')}<sub>2</sub>) = ${I}${V('z')}<sub>2</sub>`)}, donc ${NW(`${V('z')}<sub>3</sub> = (1 + ${I})${V('z')}<sub>2</sub> = (1 + ${I})²<i>m</i> = ${coefM(B24.coef.ok)}`)}. Et ${NW(`${V('z')}<sub>4</sub> = <i>km</i>`)}.`}}},
 {cle:'bac-2-b',beat:7,scene:'plan',d:1,set:PL({vue:'b24',pts:'b24b',pv:1,segs:'b24b',sub:`Figure tracée pour *m* = ${T.cn(B24.mR).x}`}),sujet:'un quotient sous forme algébrique',
-  text:[`Le second facteur : ${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub>) = (2<i>im</i> − <i>m</i>)/(2<i>im</i> − <i>m</i> − <i>im</i>) = (${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))})`)}, en simplifiant par <i>m</i> (<i>m</i> ≠ 0).`],
+  text:[`Le second facteur : ${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub>)`)} = ${NW('(2<i>im</i> − <i>m</i>)/(2<i>im</i> − <i>m</i> − <i>im</i>)')}.`,`On simplifie par <i>m</i> (<i>m</i> ≠ 0) : ${NW(`(${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))})`)}.`],
   tex:[[String.raw`\dfrac{z_4-z_2}{z_4-z_1}=\dfrac{km-m-im}{km-m}=\dfrac{k-1-i}{k-1}`,`(${V('z')}<sub>4</sub> − ${V('z')}<sub>2</sub>)/(${V('z')}<sub>4</sub> − ${V('z')}<sub>1</sub>) = (<i>km</i> − <i>m</i> − <i>im</i>)/(<i>km</i> − <i>m</i>) = (<i>k</i> − 1 − ${I})/(<i>k</i> − 1)`]],
   html:()=>enonce24('2'),
   pari:{label:`${NW(`(${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))}) = ?`)}`,...VF([

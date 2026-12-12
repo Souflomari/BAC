@@ -59,13 +59,14 @@ scene("onde", {
     for (let k = -2; k <= 4; k++) {
       if (k === 0) continue;
       E("line", { x1: X((k * Math.PI) / 2), x2: X((k * Math.PI) / 2), y1: Y(0) - 6, y2: Y(0) + 6, class: "k-dim", "stroke-width": 1.8 }, g);
-      fx(g, X((k * Math.PI) / 2), Y(0) + 32, AS(6 * k), "t-tick s-dim c4-halo", "middle");
     }
     fx(g, PL.x1, Y(0) - 12, "*x*", "t-lab s-dim", "end");
     this.lgl = [0, 1].map(() => E("line", { y1: 196, y2: 196, class: "k-ink", "stroke-linecap": "round" }, g));
     this.leg = [0, 1].map(() => fx(g, 0, 204, "", "t-lab2 s-ink", "start"));
     const cg = E("g", { "clip-path": "url(#c4-clip-onde)" }, g);
     this.cv = [0, 1].map(() => E("path", { class: "k-ink nofill", "stroke-width": 3.4, "stroke-linejoin": "round", "stroke-linecap": "round" }, cg));
+    // les graduations en π/2 sont posées après les courbes : la courbe traverse l'axe là où elles sont, leur halo les garde lisibles
+    for (let k = -2; k <= 4; k++) if (k !== 0) fx(g, X((k * Math.PI) / 2), Y(0) + 32, AS(6 * k), "t-tick s-dim c4-halo", "middle");
   },
   render() {
     const p = this.p;
