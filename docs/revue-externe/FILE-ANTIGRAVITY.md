@@ -46,7 +46,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 9 | Ondes mécaniques progressives | `ondes-progressives` | `antigravity/relecture-ondes-progressives` | à faire | | |
 | 10 | Ondes mécaniques progressives périodiques | `ondes-periodiques` | `antigravity/relecture-ondes-periodiques` | à faire | | |
 | 11 | Équations différentielles | `equations-differentielles` | `antigravity/relecture-equations-differentielles` | à faire | | |
-| 12 | Fonction réciproque, Rolle et accroissements finis — **pas encore sur la branche de travail : relis-la depuis la branche `lecon/reciproque`** (crée ta branche depuis elle, note son commit) | `reciproque` | `antigravity/relecture-reciproque` | à faire | | |
+| 12 | Fonction réciproque, Rolle et accroissements finis | `reciproque` | `antigravity/relecture-reciproque` | à faire | | |
 
 ## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
