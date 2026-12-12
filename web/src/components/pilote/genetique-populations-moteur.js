@@ -43,7 +43,7 @@ const SRC_SM = "SM-A 2026, session normale, exercice II-3";
 const PAR = ENIG.parMalade;
 const PC = (x) => `${Math.round(x * 100)} %`;
 // la fraction « a sur b » de `cachette` : un malade porte deux a, un porteur un seul
-const F_PORT = surN(ENIG.exaPorteurs, ENIG.exa), F_MAL23 = surN(ENIG.exaMalade, ENIG.exaMalade + 1), F_IND = surN(ENIG.porteurs, ENIG.porteurs + ENIG.malades);
+const F_PORT = surN(ENIG.exaPorteurs, ENIG.exa), F_MAL23 = surN(1, ENIG.exaMalade + 1), F_IND = surN(ENIG.porteurs, ENIG.porteurs + ENIG.malades);
 // les trois fréquences de la population de `equilibre-def`, écrites à deux décimales
 const trip = (e) => e.f.map((x) => fr(x, 2)).join(" ; ");
 const EQa = EQ[0], EQb = EQ[1], EQc = EQ[2];
@@ -189,8 +189,8 @@ const STEPS = [
   text: ["Hardy-Weinberg suppose : une très grande population ; des unions au hasard ; ni mutation, ni migration, ni sélection.", { t: "Que veut dire « ni sélection » ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "<b>Cinq conditions.</b> Grande population : le hasard ne déplace pas les fréquences. Unions au hasard. Aucun allèle nouveau : pas de mutation. Aucun allèle qui entre ou sort : pas de migration. Aucun génotype favorisé : pas de sélection. Quand l’une manque, c’est la leçon suivante." }, ...VF([
     ["chaque génotype laisse autant de descendants", true, "Oui : aucun génotype ne survit ni ne se reproduit mieux qu’un autre."],
-    ["les parents ne sont pas choisis selon leur phénotype", false, "Tu as pensé à un éleveur qui choisit ses reproducteurs. Ici, la sélection est le fait qu’un génotype laisse plus de descendants qu’un autre, quelle qu’en soit la cause.", "Que change la sélection : le choix des parents, ou le nombre de descendants de chaque génotype ?"],
-    ["les fréquences des allèles ne changent pas par hasard", false, "Tu as décrit l’effet du hasard dans une petite population, déjà écarté par la grande taille. La sélection concerne le nombre de descendants de chaque génotype.", "Le hasard d’un petit effectif trie-t-il des génotypes selon leurs descendants ?"]]) } },
+    ["aucun individu ne meurt avant de se reproduire", false, "Tu as confondu absence de sélection et absence de mortalité. Des individus peuvent mourir : il suffit que chaque génotype laisse autant de descendants qu’un autre.", "Faut-il que personne ne meure, ou que chaque génotype laisse autant de descendants ?"],
+    ["les génotypes restent dans les mêmes proportions dès la génération 0", false, "Tu as décrit un résultat de l’équilibre, pas la sélection. Les proportions des génotypes ne se stabilisent d’ailleurs qu’à partir de la génération 1.", "Ce que dit « ni sélection », est-ce une proportion de génotypes ou un nombre de descendants ?"]]) } },
 { cle: "rappel", beat: 6, scene: "effectifs", sujet: "la fréquence d’un allèle, comptée sur 2N",
   set: EF("rap", ["eff"], { ti: "Une autre population d’étude", su: `${ent(RAP.N)} escargots génotypés`, src: SRC }), d: 1,
   text: ["Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.", { t: "Quelle est la fréquence p de l’allèle B ?", fort: true }],
