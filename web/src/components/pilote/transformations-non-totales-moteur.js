@@ -428,11 +428,11 @@ const STEPS=[
 
 /* ===== 9. bilan ===== */
 {cle:'q1',beat:9,scene:'quiz',set:{qi:0,rv:0},sujet:'τ inversé dans une copie',
-  text:[`Une copie écrit : τ = C / [H₃O⁺] = ${sciH(S22.Ca,0)} / ${hS22s} ≈ ${tauInv22}. Son erreur ?`],
+  text:[`Une copie écrit : τ = C / [H₃O⁺] = ${sciH(S22.Ca,0)} / ${hS22s} ≈ ${tauInv22}.`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{...VF([
     ['le rapport est inversé',true,`Oui : τ ≤ 1 aurait dû alerter. τ = [H₃O⁺]_f / C ≈ ${tauS22}.`],
     ['le volume V est oublié',false,'Tu as cru que V manque. V se simplifie : τ = [H₃O⁺]_f / C.','V figure-t-il encore dans τ = [H₃O⁺]_f / C ?'],
-    ['aucune : le calcul est juste',false,'Tu as lu un grand τ comme une réaction totale. τ ne dépasse jamais 1.','Un taux d’avancement peut-il dépasser 1 ?']]),
+    ['aucune erreur : le calcul est juste',false,'Tu as lu un grand τ comme une réaction totale. τ ne dépasse jamais 1.','Un taux d’avancement peut-il dépasser 1 ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'q2',beat:9,scene:'quiz',set:{qi:1,rv:0},sujet:'une base selon Brønsted',
   text:['Parmi CH₃COO⁻ et H₃O⁺, laquelle est une base selon Brønsted ?'],

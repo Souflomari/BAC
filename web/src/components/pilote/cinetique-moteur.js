@@ -584,22 +584,22 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 12. Bilan (3 étapes) ===== */
     { cle: "q1", beat: 12, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "t_{1/2} se lit à x_f/2",
-      text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
+      text: ["Une copie : voici sa phrase.", { t: "Que penses-tu de cette copie ?", fort: true }],
       verifie: {
         ...VF([
           ["t_{1/2} se lit à x_f/2, pas à la moitié de la durée", true, "Oui : la première moitié de x se forme vite, la seconde lentement."],
-          ["aucune : t_{1/2} est la moitié de la durée", false, "La moitié de la durée n’est pas l’instant où x vaut x_f/2 : sur la courbe de la leçon, x y vaut déjà bien plus que la moitié.", "À la moitié de la durée, x a-t-il déjà dépassé x_f/2 ?"],
+          ["aucune erreur : t_{1/2} est la moitié de la durée", false, "La moitié de la durée n’est pas l’instant où x vaut x_f/2 : sur la courbe de la leçon, x y vaut déjà bien plus que la moitié.", "À la moitié de la durée, x a-t-il déjà dépassé x_f/2 ?"],
           ["t_{1/2} se lit quand chaque réactif a perdu la moitié de sa quantité", false, "Un réactif en excès n’a pas perdu la moitié de sa quantité à t_{1/2}. On compare x à x_f.", "t_{1/2} se définit-il avec la quantité d’un réactif ou avec x ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
     { cle: "q2", beat: 12, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "v = (1/V)·dx/dt",
-      text: ["Une copie : voici son calcul. Quelle est son erreur ?"],
+      text: ["Une copie : voici son calcul.", { t: "Que penses-tu de cette copie ?", fort: true }],
       verifie: {
         ...VF([
           ["il manque la division par V", true, `Oui : v = (1/V)·${dxdt}, donc v = ${vQ2} mmol·L⁻¹·min⁻¹.`],
           [`il fallait prendre x(${tQ2} min), pas la pente`, false, "La vitesse est une pente, pas une hauteur : la pente de la tangente est bien ce qu’il faut.", "La vitesse à un instant est-elle une hauteur de la courbe ou une pente ?"],
-          ["aucune : v est la pente de x(t)", false, "v est la pente de x(t) divisée par V : sans cette division, l’unité n’est plus mmol·L⁻¹·min⁻¹.", "Dans v = (1/V)·dx/dt, que fait-on après avoir lu la pente ?"],
+          ["aucune erreur : v est la pente de x(t)", false, "v est la pente de x(t) divisée par V : sans cette division, l’unité n’est plus mmol·L⁻¹·min⁻¹.", "Dans v = (1/V)·dx/dt, que fait-on après avoir lu la pente ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },

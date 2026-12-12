@@ -57,8 +57,8 @@ export const COMPLEXES_2: CatalogueLecon = {
     "bac-c": { capacites: PB, juste: 0, options: [{ t: "OA = OC et (OA⃗, OC⃗) ≡ π/3 [2π]", e: "aucune" }, { t: "OA = OC et (OC⃗, OA⃗) ≡ π/3 [2π]", e: "cx2.arg-operation-fausse" }, { t: "OA = OC et (OC⃗, OA⃗) ≡ π/6 [2π]", e: "cx2.cos-sin-inverses" }] },
     "bac-2": { capacites: TRF, juste: 0, options: [{ t: "z′ = e−iπ/3z", e: "aucune" }, { t: "z′ = eiπ/3z", e: "cx2.angle-signe-rotation" }, { t: "z′ = (−π/3)z", e: "cx2.angle-pris-coefficient" }] },
     "bac-2-b": { capacites: TRF, juste: 0, options: [{ t: "h = ½ab", e: "aucune" }, { t: "h = ½a + b", e: "cx2.mult-translation" }, { t: "h = eiπ/3b", e: "cx2.angle-signe-rotation" }] },
-    q1: { capacites: PB, juste: 0, options: [{ t: "le sommet : l’angle droit est en", e: "aucune" }, { t: "rien : le mot « rectangle » suff", e: "cx2.rectangle-sans-sommet" }, { t: "« isocèle » : |2i| donne AB = AC", e: "cx2.quotient-lecture" }] },
-    q2: { capacites: TRF, juste: 0, options: [{ t: "le centre : c’est le point d’aff", e: "aucune" }, { t: "le centre : c’est le point d’aff", e: "cx2.centre-lu-sur-b" }, { t: "aucune : z′ = iz + 4 tourne auto", e: "cx2.rotation-centre-o" }] },
+    q1: { capacites: PB, juste: 0, options: [{ t: "il manque le sommet : l’angle dr", e: "aucune" }, { t: "rien ne manque : le mot « rectan", e: "cx2.rectangle-sans-sommet" }, { t: "il manque « isocèle » : |2i| don", e: "cx2.quotient-lecture" }] },
+    q2: { capacites: TRF, juste: 0, options: [{ t: "le centre : c’est le point d’aff", e: "aucune" }, { t: "le centre : c’est le point d’aff", e: "cx2.centre-lu-sur-b" }, { t: "aucune erreur : z′ = iz + 4 tour", e: "cx2.rotation-centre-o" }] },
     q3: { capacites: ARG, juste: 0, options: [{ t: "le module est 2, et un argument", e: "aucune" }, { t: "aucune erreur, r peut être négat", e: "cx2.module-negatif" }, { t: "le module est 2, et un argument", e: "cx2.conj-oppose-arg" }] },
   },
   gabarits: {

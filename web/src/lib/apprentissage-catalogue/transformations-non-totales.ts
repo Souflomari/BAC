@@ -75,7 +75,7 @@ export const TRANSFORMATIONS_NON_TOTALES: CatalogueLecon = {
     "bac-conclure": { capacites: TAU, juste: 0, options: [{ t: "τ < 1 : la transformation est li", e: "aucune" }, { t: "τ ≈ 0 : l’acide ne réagit pas av", e: "tnt.limitee-rien" }, { t: "la réaction est lente, puisque τ", e: "tnt.vitesse-avancement" }] },
     "bac-2a": { capacites: XF, juste: 0, options: [{ t: "CA V − xf", e: "aucune" }, { t: "xf", e: "tnt.x-colonne-acide" }, { t: "CA V", e: "aucune" }] },
     "bac-2b": { capacites: TAU, juste: 0, options: [{ t: "0,982", e: "aucune" }, { t: "0,018", e: "aucune" }, { t: "0,999", e: "tnt.tau-c-oubliee" }] },
-    q1: { capacites: TAU, juste: 0, options: [{ t: "le rapport est inversé", e: "aucune" }, { t: "le volume V est oublié", e: "tnt.il-manque-v" }, { t: "aucune : le calcul est juste", e: "tnt.limitee-rien" }] },
+    q1: { capacites: TAU, juste: 0, options: [{ t: "le rapport est inversé", e: "aucune" }, { t: "le volume V est oublié", e: "tnt.il-manque-v" }, { t: "aucune erreur : le calcul est ju", e: "tnt.limitee-rien" }] },
     q2: { capacites: BRON, juste: 0, options: [{ t: "CH₃COO⁻ : il peut capter un prot", e: "aucune" }, { t: "H₃O⁺ : il peut capter un proton", e: "aucune" }, { t: "aucune des deux, faute d’ion HO⁻", e: "tnt.base-ho" }] },
     q3: { capacites: TAU, juste: 0, options: [{ t: "une valeur identique, écrite aut", e: "aucune" }, { t: "une valeur cent fois trop petite", e: "tnt.tau-pourcentage" }, { t: "une valeur fausse : τ s’exprime", e: "aucune" }] },
   },

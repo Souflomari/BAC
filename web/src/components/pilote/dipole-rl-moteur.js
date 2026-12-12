@@ -484,11 +484,11 @@ const STEPS=[
 
 /* ===== 12. bilan ===== */
 {cle:'q1',beat:12,scene:'quiz',set:{qi:0,rv:0},sujet:'r oubliée dans τ',
-  text:[`Une copie écrit τ = L/R = ${Lv}/${Rv} = ${d1(L_H/R_OHM*1e3)} ms. Son erreur ?`],
+  text:[`Une copie écrit τ = L/R = ${Lv}/${Rv} = ${d1(L_H/R_OHM*1e3)} ms.`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{...VF([
     [`elle a oublié r : τ = L/(R + r) = ${tauS} ms`,true,`Oui : r est dans la maille, la résistance totale est R + r : τ = ${Lv}/${RTv} = ${tauS} ms.`],
     [`elle a inversé τ : τ = R/L = ${rSurL} s⁻¹`,false,'Tu as inversé τ. R/L est en s⁻¹ : τ = L/(R + r) est une durée.','Quelle unité a R/L ?'],
-    [`aucune : τ = L/R = ${d1(L_H/R_OHM*1e3)} ms, car r ne compte qu’en régime permanent`,false,'Tu as cru que r n’intervient qu’à la fin. r est dans l’équation à tout instant : L di/dt + (R + r) i = E.','Où figure r dans l’équation différentielle ?']]),
+    [`aucune erreur : τ = L/R = ${d1(L_H/R_OHM*1e3)} ms, car r ne compte qu’en régime permanent`,false,'Tu as cru que r n’intervient qu’à la fin. r est dans l’équation à tout instant : L di/dt + (R + r) i = E.','Où figure r dans l’équation différentielle ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'q2',beat:12,scene:'quiz',set:{qi:1,rv:0},sujet:'la bobine en régime permanent',
   text:['En régime permanent, une bobine réelle se comporte comme…'],
