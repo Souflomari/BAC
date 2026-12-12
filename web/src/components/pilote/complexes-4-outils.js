@@ -187,14 +187,14 @@ export const TR = { x: 6, y: 2 };                                               
 TR.m = (TR.x + TR.y) / 2; TR.d = (TR.x - TR.y) / 2;                             // π/3, π/6
 TR.z = cadd(fromPolar(1, TR.x), fromPolar(1, TR.y));
 TR.ok = (x, y) => Math.cos(x) + Math.cos(y) === 0 ? 0 : 2 * Math.cos((x + y) / 2) * Math.cos((x - y) / 2);
-TR.mp = (x, y) => 2 * Math.cos(x + y) * Math.cos(x - y);
+TR.mp = (x, y) => 2 * Math.cos((x + y) / 2) * Math.sin((x - y) / 2);          // le leurre : le sinus pris au second facteur
 TR.sin = (x, y) => 2 * Math.sin((x + y) / 2) * Math.cos((x - y) / 2);
 {
   const xs = [[PI / 2, PI / 6], [0.7, 1.9], [2.3, 0.4]];
   check(xs.every(([x, y]) => presque(TR.ok(x, y), Math.cos(x) + Math.cos(y)) && presque(TR.sin(x, y), Math.sin(x) + Math.sin(y))), "transformation : les deux formules de somme");
   check(xs.every(([x, y]) => !presque(TR.mp(x, y), Math.cos(x) + Math.cos(y)) && !presque(TR.sin(x, y), Math.cos(x) + Math.cos(y))), "transformation : les leurres sont faux");
   const [x, y] = [PI / 2, PI / 6];
-  check(presque(TR.ok(x, y), Math.sqrt(3) / 2) && presque(TR.sin(x, y), 1.5) && presque(TR.mp(x, y), -0.5), "transformation : √3/2, 3/2, −1/2");
+  check(presque(TR.ok(x, y), Math.sqrt(3) / 2) && presque(TR.sin(x, y), 1.5) && presque(TR.mp(x, y), 0.5), "transformation : √3/2, 3/2, 1/2");
 }
 {
   const z = TR.z, m = fromPolar(3, TR.m);

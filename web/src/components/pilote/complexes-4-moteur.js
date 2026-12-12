@@ -163,7 +163,7 @@ const STEPS=[
     {tex:String.raw`=2\cos\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,alt:`= 2cos(${xmy})${EXY}`,r:'Euler, à l’angle (<i>x</i> − <i>y</i>)/2.'}],
   pari:{label:`Les parties réelles : ${NW(`cos ${X} + cos ${Y} = ?`)}`,...VF([
     [`2cos(${xy})cos(${xmy})`,true,`Oui : la partie réelle de ${NW(`2cos(${xmy})${EXY}`)} est 2cos(${xmy}) × cos(${xy}).`],
-    [`2cos(${X} + ${Y})cos(${X} − ${Y})`,false,`Tu as perdu l’angle moitié : le facteur commun est ${EXY}, donc cos(${xy}).`,`Teste ${X} = ${AH(TR.x)}, ${Y} = ${AH(TR.y)} : cos ${X} + cos ${Y} = ${rS(T.radd(T.cosSin(TR.x)[0],T.cosSin(TR.y)[0]))}. Et 2cos(${AH(TR.x+TR.y)})cos(${AH(TR.x-TR.y)}) = ${rS(T.rmul(T.R(2),T.rmul(T.cosSin(TR.x+TR.y)[0],T.cosSin(TR.x-TR.y)[0])))} ?`],
+    [`2cos(${xy})sin(${xmy})`,false,`Tu as pris le sinus du premier facteur : 2cos(${xmy}) est déjà réel, la partie réelle ne le change pas. Seul ${EXY} a une partie réelle, cos(${xy}).`,`Dans ${NW(`2cos(${xmy})${EXY}`)}, quel facteur est réel ? Teste ${X} = ${AH(TR.x)}, ${Y} = ${AH(TR.y)} : cos ${X} + cos ${Y} = ${rS(T.radd(T.cosSin(TR.x)[0],T.cosSin(TR.y)[0]))}. Et 2cos ${AH(TR.m)} sin ${AH(TR.d)} = ${rS(T.rmul(T.R(2),T.rmul(T.cosSin(TR.m)[0],T.cosSin(TR.d)[1])))} ?`],
     [`2sin(${xy})cos(${xmy})`,false,`Tu as pris la partie imaginaire : la partie réelle de ${EXY} est cos(${xy}).`,`La partie réelle de ${EXY} : cos ou sin de ${xy} ?`]]),
     reveal:[{p:{pv:2},d:1300},{p:{ar:1},d:900}],
     apres:{tex:[[String.raw`\cos x+\cos y=2\cos\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`cos ${X} + cos ${Y} = 2cos(${xy})cos(${xmy})`],[String.raw`\sin x+\sin y=2\sin\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`sin ${X} + sin ${Y} = 2sin(${xy})cos(${xmy})`]],html:`Une somme devient un produit : ce sont des [[formules-transformation|formules de transformation]]. Ici, ${NW(`cos ${AH(TR.x)} + cos ${AH(TR.y)} = 2cos ${AH(TR.m)} cos ${AH(TR.d)} = ${rS(TR.cos)}`)}.`}}},
@@ -190,7 +190,7 @@ const STEPS=[
   text:[`Dans l’énigme, tourner ${POLY.n} fois de ${piS([2,POLY.n])} ramenait à 1.`,`Sujet SM 2023, exercice 3 : on a montré en 1)d) que ${NW(`<i>u</i> = (${exStr(T.R(0,-1,0,1))})${EK(U.arg)}`)}, et A<sub><i>n</i></sub> est le point d’affixe <i>u</i><sup><i>n</i></sup>.`],
   html:()=>`<div class="lg-copie lg-enonce"><p>${ty(`<b>3) a)</b> (0,5) Déterminer les entiers <i>n</i> pour lesquels les points O, A<sub>0</sub> et A<sub><i>n</i></sub> sont alignés.`)}</p></div>`,
   pari:{...VF([
-    [`${N} = ${U.mult.demi}${K}`,false,`Tu as cherché ${sup('<i>u</i>',N)} réel positif : le retour sur la demi-droite [OA<sub>0</sub>). Aligné permet aussi l’autre côté de O : l’argument vaut 0 ou π.`,`${U.mult.bon} × π/${U.mult.bon} = π : où est A<sub>${U.mult.bon}</sub> ? Sur la droite (OA<sub>0</sub>) ?`],
+    [`${N} = ${U.mult.demi}${K}`,false,`Tu as cherché ${sup('<i>u</i>',N)} réel positif : le retour sur la demi-droite [OA<sub>0</sub>). Aligné permet aussi l’autre côté de O : l’argument vaut 0 ou π.`,`Cherche le plus petit ${N} > 0 pour lequel ${NW(`${N}π/${U.pas}`)} vaut π : où est alors A<sub>${N}</sub> ? Sur la droite (OA<sub>0</sub>) ?`],
     [`${N} = ${U.mult.bon}${K}`,true,`Oui : ${sup('<i>u</i>',N)} a pour argument ${N}π/${U.pas} ; O, A<sub>0</sub>, A<sub><i>n</i></sub> alignés ⇔ ${sup('<i>u</i>',N)} réel ⇔ ${NW(`${N}π/${U.pas} ≡ 0 [π]`)}.`],
     [`${N} = ${U.mult.bon}${K} + ${U.mult.tiers}`,false,`Pour ${N} = ${U.mult.tiers}, ${sup('<i>u</i>',U.mult.tiers)} est un imaginaire pur : (OA<sub>${U.mult.tiers}</sub>) est perpendiculaire à (OA<sub>0</sub>). Aligné demande ${sup('<i>u</i>',N)} réel.`,`${U.mult.tiers} × π/${U.pas} = ${pi2} : A<sub>${U.mult.tiers}</sub> est-il sur l’axe des réels ?`]]),
     reveal:[{p:{spir:12},d:2200},{p:{pv:2},d:900}],
@@ -349,9 +349,9 @@ const STEPS=[
     [`le rapport ${H(Q2.coef)} n’est pas réel : rotation et homothétie`,true,`Oui : le rapport d’une homothétie est réel, et ${NW(`${H(Q2.coef)} = ${Q2.k}${EK(6)}`)} porte une rotation.`],
     [`le centre est O : l’écriture est ${NW(`${V('z')}′ = ${H(Q2.coef)}${V('z')}`)}`,false,`Le centre est bien Ω : pour ${NW(`${V('z')} = ${H(Q2.w)}`)}, ${NW(`${V('z')}′ = ${H(Q2.w)}`)}. Un centre en O enverrait ${H(Q2.w)} sur ${H(T.cmul(Q2.coef,Q2.w))}.`,`${V('z')} = ${H(Q2.w)} donne ${V('z')}′ = ?`],
     [`le rapport est −${H(Q2.coef)} : seul le signe est faux`,false,`Un rapport d’homothétie est réel : ${H(Q2.coef)} et −${H(Q2.coef)} sont tous deux imaginaires purs.`,`Un rapport d’homothétie peut-il être un imaginaire pur ?`]]),
-    apres:{html:`Le rapport d’une homothétie est réel. ${NW(`${H(Q2.coef)} = ${Q2.k}${EK(6)}`)} : la rotation de centre Ω d’angle ${pi2}, composée avec l’homothétie de centre Ω de rapport ${Q2.k}.`}}},
+    apres:{html:`${NW(`${H(Q2.coef)} = ${Q2.k}${EK(6)}`)} : la rotation de centre Ω d’angle ${pi2}, composée avec l’homothétie de centre Ω de rapport ${Q2.k}.`}}},
 {cle:'q3',beat:8,scene:'quiz',set:{qi:2,rv:0},sujet:'un lieu défini par un argument',
-  text:[`Une copie : « ${NW(`(${V('z')} − <i>a</i>)/(${V('z')} − <i>b</i>)`)} est imaginaire pur, donc M est sur la médiatrice de [AB]. »`,{t:'Son erreur ?',fort:true}],
+  text:[`Une copie : « ${NW(`(${V('z')} − <i>a</i>)/(${V('z')} − <i>b</i>)`)} est imaginaire pur non nul, donc M est sur la médiatrice de [AB]. »`,{t:'Quel est le bon lieu ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     ['c’est le cercle de diamètre [AB], privé de A et de B',true,`Oui : un imaginaire pur non nul donne un angle droit en M.`],
     ['c’est la droite (AB), privée de A et de B',false,`Tu as pris un quotient réel : sur (AB), l’angle en M vaut 0 ou π, pas ${pi2}.`,`Sur (AB), l’angle en M est-il droit ?`],
@@ -379,7 +379,7 @@ const enBloc=l=>l.startsWith('<span class="m"')?l:`<p>${ctx.ty(l)}</p>`;
 const Mn=(t,a)=>NW(M(t,a));
 function enonce21(){
   return `<div class="lg-copie lg-enonce">${[
-    `Soient <i>a</i>, <i>b</i> et <i>c</i> trois nombres complexes non nuls tels que : ${Mn('a+b\\neq c','<i>a</i> + <i>b</i> ≠ <i>c</i>')}`,
+    `Soient <i>a</i>, <i>b</i> et <i>c</i> trois nombres complexes non nuls tel que : ${Mn('a+b\\neq c','<i>a</i> + <i>b</i> ≠ <i>c</i>')}`,
     `<b>2)</b> Le plan complexe est rapporté à un repère orthonormé direct. On considère les trois points A(<i>a</i>), B(<i>b</i>) et C(<i>c</i>) qu’on suppose non alignés. Soient P(<i>p</i>) le centre de la rotation d’angle ${Mn('\\dfrac{\\pi}{2}','π/2')} qui transforme B en A, Q(<i>q</i>) le centre de la rotation d’angle ${Mn('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')} qui transforme C en A, et D(<i>d</i>) le milieu du segment [BC]`,
     `<b>a)</b> (1) Montrer que : ${Mn('2p=b+a+(a-b)i','2<i>p</i> = <i>b</i> + <i>a</i> + (<i>a</i> − <i>b</i>)<i>i</i>')} et ${Mn('2q=c+a+(c-a)i','2<i>q</i> = <i>c</i> + <i>a</i> + (<i>c</i> − <i>a</i>)<i>i</i>')}`,
     `<b>b)</b> (0,5) Calculer : ${Mn('\\dfrac{p-d}{q-d}','(<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)')}`,
