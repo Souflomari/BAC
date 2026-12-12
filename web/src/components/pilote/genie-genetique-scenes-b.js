@@ -30,10 +30,16 @@ export function scenesB(ctx) {
       R.push(c.h && c.b && !dots ? E("line", { x1: X(j), x2: X(j), y1: YT + 16, y2: YB - 34, class: "k-line", "stroke-width": 2 }, g) : null);
     });
     const ext = fins ? [txt(g, x0 - 40, YT, "5′", "t-sous", "middle"), txt(g, X(n - 1) + 40, YT, "3′", "t-sous", "middle"), txt(g, x0 - 40, YB, "3′", "t-sous", "middle"), txt(g, X(n - 1) + 40, YB, "5′", "t-sous", "middle")] : [];
+    const dernier = (cle) => Math.max(...spec.cols.map((c) => (c[cle] == null ? 0 : c[cle])));
     return {
       g, n, X, esp,
       // off(k) -> [dx, dy] du morceau k ; cross(j) -> opacité du barreau qui relie deux morceaux ; libre(j) -> lettre colorée ; ink(c, haut) -> classe
       pose({ off, cross, libre, ink, pairesFausses }) {
+        // les étiquettes des bouts suivent le morceau qui les porte
+        if (ext.length) {
+          const oL = off(0), oTR = off(dernier("tp")), oBR = off(dernier("bp"));
+          [[ext[0], oL, x0 - 40, YT], [ext[1], oTR, X(n - 1) + 40, YT], [ext[2], oL, x0 - 40, YB], [ext[3], oBR, X(n - 1) + 40, YB]].forEach(([t, o, x, y]) => { t.setAttribute("x", x + o[0]); t.setAttribute("y", y + o[1]); });
+        }
         spec.cols.forEach((c, j) => {
           const oh = c.h ? off(c.tp) : [0, 0], ob = c.b ? off(c.bp) : [0, 0], fr = libre(j, c);
           if (T[j]) { T[j].setAttribute("x", X(j) + oh[0]); T[j].setAttribute("y", YT + oh[1]); T[j].setAttribute("class", "mono t-mid " + ink(c, true, fr)); }
@@ -125,7 +131,7 @@ export function scenesB(ctx) {
       show(this.vj.B.g, vue === "J" ? 1 : 0); show(this.vr.B.g, vue === "R" ? 1 : 0);
       // --- A et G : la coupure par EcoRI
       const v = this.vu[vue === "G" ? "G" : "A"], cut = clamp(p.cut, 0, 1), near = clamp(p.near, 0, 1), sep = cut * (1 - near);
-      const D = vue === "G" ? 100 : 120;
+      const D = vue === "G" ? 56 : 120;
       if (vue === "A" || vue === "G") {
         const off = (k) => [(k - (v.K - 1) / 2) * D * sep, v.K === 3 && k === 1 ? -46 * sep : 0];
         v.B.pose({

@@ -294,7 +294,7 @@ export const EXERCICES = [
           enonce: `<p>Avant le génie génétique, l’insuline des malades était extraite du pancréas d’animaux. Document : trois insulines comparées à l’insuline humaine (la bactérie porte le gène humain de l’insuline et lit le code génétique, commun à tous les êtres vivants).</p>${tableau(["insuline", "différence avec l’insuline humaine"], lignes)}`,
           questions: [
             { type: "qcm", q: "En vous basant sur le document, quelle insuline est la plus proche de l’insuline humaine ? (1 pt, indicatif)", options: h.melange([
-              opt("celle de la bactérie : elle suit le gène humain, avec le même code", true),
+              opt("celle de la bactérie : gène humain, même code", true),
               opt("celle de bœuf : trois, c’est le plus grand nombre", false, "Plus la différence est grande, plus l’insuline est éloignée de l’humaine : lecture inversée du tableau.", "lecture inversée du tableau"),
               opt("celle de porc : une seule différence", false, "Une différence d’un acide aminé est petite, mais la ligne de la bactérie donne mieux : un gène humain, lu avec le même code.", "données non exploitées")]) },
             { type: "qcm", q: "Déduisez l’importance du génie génétique pour les malades. (1 pt, indicatif)", options: h.melange([

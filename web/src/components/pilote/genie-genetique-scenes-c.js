@@ -88,7 +88,7 @@ export function scenesC(ctx) {
     render() {
       const p = this.p, mode = p.mode;
       Object.entries(this.m).forEach(([k, g]) => show(g, k === mode ? 1 : 0));
-      this.titre.textContent = ty({ ins: "Trois insulines", cry: "Une protéine, trois animaux", lots: "Document 2", plus: "Pour aller plus loin" }[mode]);
+      this.titre.textContent = ty({ ins: "Trois insulines", cry: "Une protéine, trois animaux", lots: "Document 2", plus: "" }[mode]);
       this.sous.textContent = ty({ ins: "comparées à l’insuline humaine", cry: "tableau construit à partir d’une règle établie", lots: "exercice construit, sur la forme des sujets", plus: "" }[mode]);
       const R = this.rows[mode];
       if (R) R.forEach((g, i) => show(g, i === 0 ? 1 : clamp(p.n - (i - 1), 0, 1)));

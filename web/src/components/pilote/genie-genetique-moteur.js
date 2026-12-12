@@ -218,7 +218,7 @@ export function monterPilote(root) {
           label: "Ta réponse", reveal: [{ p: { gap: 1 }, d: 1100 }],
           apres: { html: "À chaque jonction, il reste une coupure par brin : aucune base ne manque, deux nucléotides voisins ne sont pas reliés." },
           ...VF([
-            ["sur chaque brin, deux nucléotides voisins restent à relier", true, "Oui : l’appariement tient les deux brins ensemble, mais ne relie pas les nucléotides voisins d’un même brin."],
+            ["des liaisons : sur chaque brin, deux nucléotides voisins restent à relier", true, "Oui : l’appariement tient les deux brins ensemble, mais ne relie pas les nucléotides voisins d’un même brin."],
             ["rien : l’appariement des bases suffit à tenir le gène", false, "Les bases appariées tiennent mal : sur chaque brin, deux nucléotides voisins restent séparés à chaque jonction.", "L’appariement tient les deux brins ensemble. Et sur un même brin, deux nucléotides voisins sont-ils reliés ?"],
             ["des bases : la coupure en a enlevé, il faut les remettre", false, "Une coupure ne retire aucune base : elle sépare deux nucléotides voisins. Rien ne manque, tout est à relier.", "Compte les bases avant et après la coupure : en manque-t-il une ?"]]),
         } },
@@ -278,7 +278,7 @@ export function monterPilote(root) {
           label: "Ta réponse",
           apres: { html: "Le gène est humain et le code est commun : la bactérie fabrique la même suite d’acides aminés que l’insuline humaine. Les insulines de porc et de bœuf diffèrent d’un et de trois acides aminés. Une insuline humaine, sans prélever de pancréas d’animal." },
           ...VF([
-            ["celle de la bactérie : elle suit le gène humain, avec le même code", true, "Oui : son gène est humain, et le code est commun. Sa suite d’acides aminés est celle de l’insuline humaine."],
+            ["celle de la bactérie : gène humain, même code", true, "Oui : son gène est humain, et le code est commun. Sa suite d’acides aminés est celle de l’insuline humaine."],
             ["celle de bœuf : trois, c’est le plus grand nombre", false, "Plus la différence est grande, plus l’insuline est éloignée de l’humaine : trois est la plus grande des différences du tableau.", "Une différence de trois acides aminés rapproche-t-elle de l’insuline humaine, ou en éloigne-t-elle ?"],
             ["celle de porc : une seule différence", false, "Une différence d’un acide aminé est petite, mais la troisième ligne du tableau donne mieux : un gène humain, lu avec le même code.", "Relis les trois lignes du tableau, sans t’arrêter à celles qui portent un nombre."]]),
         } },
@@ -375,7 +375,7 @@ export function monterPilote(root) {
           { tex: "", alt: "EcoRI coupe deux fois, de part et d’autre de la partie codante", h: "<b>EcoRI</b> coupe deux fois, de part et d’autre de la partie codante", r: "Elle la laisse entière. (0,25 pt, indicatif)" },
           { tex: "", alt: "BamHI coupe à l’intérieur de la partie codante : écartée", h: "<b>BamHI</b> coupe à l’intérieur de la partie codante : écartée", r: "Elle la couperait en deux. (0,25 pt, indicatif)", p: { e2: 1 } }],
         pari: {
-          label: "Ligne 3", reveal: [{ p: { e3: 1 }, d: 1000 }],
+          label: "Ligne 3", reveal: [{ p: { e2: 1, e3: 1 }, d: 1000 }],
           apres: { html: `<p>3. <b>Le plasmide porte un site EcoRI</b> : la même enzyme l’ouvre, et les bouts sont complémentaires. (0,25 pt, indicatif)</p><p>4. <b>Une ligase</b> relie le gène et le plasmide : ADN recombiné. (0,25 pt, indicatif)</p>` },
           ...VF([
             ["Le plasmide a un site EcoRI : on l’ouvre avec EcoRI, les bouts s’apparient", true, "Oui : la même enzyme des deux côtés donne des bouts qui s’apparient."],
@@ -389,8 +389,8 @@ export function monterPilote(root) {
           apres: { html: "Une comparaison s’appuie sur le document : avec l’antibiotique, les lots 1 et 2 poussent, le lot 3 non. (0,5 pt, indicatif)" },
           ...VF([
             ["Seuls les lots 1 et 2 poussent : ils portent le plasmide, donc la résistance", true, "Oui : avec l’antibiotique, seuls poussent les lots dont le plasmide porte le gène de résistance."],
-            ["Les trois lots poussent : l’antibiotique rend les bactéries résistantes", false, "Le lot 3 ne pousse pas avec l’antibiotique : il n’a pas de plasmide, donc pas de gène de résistance. L’antibiotique ne rend personne résistant.", "Dans le document, le lot sans plasmide pousse-t-il avec l’antibiotique ?"],
-            ["Aucun lot ne pousse : l’antibiotique tue toutes les bactéries", false, "Les lots 1 et 2 poussent avec l’antibiotique : leur plasmide porte le gène de résistance.", "Relis la colonne « avec antibiotique » : tous les lots y ont-ils le même sort ?"]]),
+            ["Les lots 1, 2 et 3 poussent : l’antibiotique rend les bactéries résistantes", false, "Le lot 3 ne pousse pas avec l’antibiotique : il n’a pas de plasmide, donc pas de gène de résistance. L’antibiotique ne rend personne résistant.", "Dans le document, le lot sans plasmide pousse-t-il avec l’antibiotique ?"],
+            ["Aucun des lots 1, 2 et 3 ne pousse : l’antibiotique tue toutes les bactéries", false, "Les lots 1 et 2 poussent avec l’antibiotique : leur plasmide porte le gène de résistance.", "Relis la colonne « avec antibiotique » : tous les lots y ont-ils le même sort ?"]]),
         } },
       { cle: "bac-2-prot", beat: 9, scene: "table", set: tb({ mode: "lots", n: 3 }), sujet: "expliquer la présence de la protéine humaine",
         text: ["Même document 2.", { t: "La ligne de l’explication ?", fort: true }],
@@ -409,8 +409,8 @@ export function monterPilote(root) {
           apres: { html: "La déduction nomme la modification génétique, avec ses trois éléments : un gène étranger, exprimé, transmis. (0,5 pt, indicatif)" },
           ...VF([
             ["Le lot 1 a reçu un gène étranger et l’exprime : c’est une modification génétique", true, "Oui : un gène étranger est exprimé, et ses cellules filles le porteront."],
-            ["Les lots 1 et 2 ont subi une modification génétique de même effet", false, "Le lot 2 ne fabrique pas la protéine : il a un plasmide, pas le gène. Seul le lot 1 a reçu un gène étranger.", "Les lots 1 et 2 fabriquent-ils la même protéine ?"],
-            ["L’antibiotique a provoqué la fabrication de la protéine", false, "L’antibiotique trie les bactéries, il ne fait rien fabriquer. La protéine vient du gène du plasmide.", "L’antibiotique crée-t-il quelque chose, ou sert-il à trier ?"]]),
+            ["Les lots 1 et 2 ont subi une modification génétique : ils ont tous deux un plasmide", false, "Le lot 2 ne fabrique pas la protéine : il a un plasmide, pas le gène. Seul le lot 1 a reçu un gène étranger.", "Les lots 1 et 2 fabriquent-ils la même protéine ?"],
+            ["L’antibiotique a provoqué la fabrication de la protéine : elle apparaît avec lui", false, "L’antibiotique trie les bactéries, il ne fait rien fabriquer. La protéine vient du gène du plasmide.", "L’antibiotique crée-t-il quelque chose, ou sert-il à trier ?"]]),
         } },
       { cle: "bac-p1-vf", beat: 9, scene: "bac", set: bc({ c: 1 }), sujet: "le plasmide, une définition de la Partie I",
         text: ["Une question réelle de la Partie I : session de rattrapage 2024, question III, proposition d.", "« Le plasmide est une molécule d’ADN circulaire indépendante du chromosome bactérien. »", { t: "Écris :", fort: true }],

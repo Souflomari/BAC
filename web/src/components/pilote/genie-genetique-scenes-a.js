@@ -94,7 +94,7 @@ export function scenesA(ctx) {
         E("circle", { cx: 500 + dx, cy: 320 + dy, r: 25, class: "cell" }, p2); E("circle", { cx: 500 + dx, cy: 320 + dy, r: 7, class: "s-ink" }, p2); });
       const p3 = E("g", {}, this.gal);
       this.segG = cellule(p3, 830, 320, 112);
-      txt(p3, 830, 262, "noyau", "t-sous", "middle");
+      txt(p3, 830, 240, "noyau", "t-sous", "middle");
       [[208, 432, 360, 400], [640, 320, 690, 320]].forEach(([a, b, c, d]) => E("line", { x1: a, y1: b, x2: c, y2: d, class: "k-dim", "stroke-dasharray": "5 6", "stroke-width": 1.6 }, this.gal));
       [["la plante", 170], ["les cellules de la galle", 500], ["une cellule de la galle", 830]].forEach(([t, cx]) => txt(this.gal, cx, 546, t, "t-sous", "middle"));
       this.chil = txt(g, 500, 640, "1977 · Mary-Dell Chilton", "t-titre s-a", "middle");
@@ -105,7 +105,7 @@ export function scenesA(ctx) {
       const q2 = E("g", {}, this.reg);
       E("line", { x1: 380, x2: 620, y1: 470, y2: 470, class: "k-line", "stroke-width": 2 }, q2);
       E("rect", { x: 488, y: 250, width: 24, height: 220, class: "reg f-c" }, q2);
-      [[-54, 280], [54, 330], [-54, 380]].forEach(([dx, y]) => E("ellipse", { cx: 500 + dx, cy: y, rx: 52, ry: 20, class: "reg f-c" }, q2));
+      [[-54, 290], [54, 380], [-54, 400]].forEach(([dx, y]) => E("ellipse", { cx: 500 + dx, cy: y, rx: 52, ry: 20, class: "reg f-c" }, q2));
       const q3 = E("g", {}, this.reg);
       this.nuc = [];
       for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
@@ -145,7 +145,7 @@ export function scenesA(ctx) {
       this.qm = txt(this.mere, 220, 412, "?", "t-cle s-a", "middle");
       // les deux cellules filles
       this.filles = E("g", {}, P);
-      [[40, 330], [345, 335]].forEach(([x, w]) => {
+      [[40, 310], [370, 310]].forEach(([x, w]) => {
         E("rect", { x, y: 250, width: w, height: 360, rx: 30, class: "reg f-c" }, this.filles); E("rect", { x, y: 250, width: w, height: 360, rx: 30, class: "k-ink nofill", "stroke-width": 5 }, this.filles);
         const cx = x + w / 2;
         E("circle", { cx, cy: 430, r: 80, class: "reg f-b" }, this.filles); ring(this.filles, cx, 430, 80, "k-ink", 2.5).setAttribute("stroke-dasharray", "26 7");
@@ -179,15 +179,15 @@ export function scenesA(ctx) {
       this.mereB = bact(this.ba, BX, BY, 1, []);
       this.plas = [[-140, 78], [190, -66]].map(([x, y]) => ring(this.mereB, x, y, 24, "k-ink", 3));
       this.mereBL = E("g", {}, this.ba);
-      txt(this.mereBL, 500, 556, "une bactérie : pas de noyau", "t-sous", "middle");
-      txt(this.mereBL, 380, 262, "chromosome", "t-titre s-ink", "middle");
-      this.plL = txt(this.mereBL, 355, 470, "plasmide", "t-titre s-ink", "middle");
+      txt(this.mereBL, 500, 590, "une bactérie : pas de noyau", "t-sous", "middle");
+      txt(this.mereBL, 400, 392, "chromosome", "t-titre s-ink", "middle");
+      this.plL = txt(this.mereBL, 724, 306, "plasmide", "t-titre s-ink");
       // la division : deux bactéries filles, chacune avec son chromosome et ses plasmides
       this.fillesB = E("g", {}, this.ba);
       [[290, 0], [710, 0]].forEach(([cx]) => {
         const gg = bact(this.fillesB, cx, BY, 0.56, [[-130, 76], [160, -62]]);
       });
-      txt(this.fillesB, 500, 556, "deux bactéries : chacune a ses plasmides", "t-sous", "middle");
+      txt(this.fillesB, 500, 590, "deux bactéries : chacune a ses plasmides", "t-sous", "middle");
       // le virus, son ADN, les ciseaux
       this.vi = E("g", {}, this.ba);
       const vx = 100, vy = 220;
@@ -209,13 +209,13 @@ export function scenesA(ctx) {
       // les ribosomes et la chaîne qui en sort
       this.rb = E("g", {}, this.ba);
       [[330, 420], [560, 430], [640, 330], [450, 310]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
-      txt(this.rb, 450, 540, "ribosomes", "t-sous", "middle");
+      txt(this.rb, 450, 530, "ribosomes", "t-sous", "middle");
       this.ch = E("g", {}, this.ba);
       this.chb = [];
-      const pts = [[690, 300], [725, 270], [760, 300], [795, 270], [830, 300], [865, 270]];
+      const pts = [[610, 350], [650, 380], [690, 350], [730, 380], [770, 350], [810, 380]];
       pts.forEach(([x, y], i) => { if (i) E("line", { x1: pts[i - 1][0], y1: pts[i - 1][1], x2: x, y2: y, class: "k-ink", "stroke-width": 2.5 }, this.ch); });
       pts.forEach(([x, y]) => this.chb.push(E("circle", { cx: x, cy: y, r: 14, class: "gg-bd gg-bd-x" }, this.ch)));
-      this.chT = txt(this.ch, 780, 236, "insuline humaine", "t-titre s-a", "middle");
+      this.chT = txt(this.ch, 710, 430, "insuline humaine", "t-titre s-a", "middle");
 
       // ============ l'anneau agrandi : plasmide de la bactérie (m = 1) ou plasmide Ti (m = 0)
       this.zg = E("g", {}, g);
@@ -238,18 +238,16 @@ export function scenesA(ctx) {
       txt(this.zb, rx, ry, "gène de résistance", "t-sous", "middle");
       txt(this.zb, rx, ry + 26, "à un antibiotique", "t-sous", "middle");
       const B = bouts("EcoRI");
-      this.bG = txt(this.zb, ...pt(fe, 0), `5′-${B}`, "mono t-mid s-a", "end");
-      this.bD = txt(this.zb, ...pt(fe, 0), `${B}-5′`, "mono t-mid s-a", "start");
+      this.bG = txt(this.zb, ...pt(fe, 0), B, "mono t-mid s-a", "end");
+      this.bD = txt(this.zb, ...pt(fe, 0), B, "mono t-mid s-a", "start");
       // plasmide Ti
       this.zt = E("g", {}, this.zg);
       this.adnT = E("path", { d: arc(cx, cy, R, PLASMIDE_TI.adnT[0], PLASMIDE_TI.adnT[1]), class: "k-line nofill", "stroke-width": 18 }, this.zt);
       this.galle = E("path", { d: arc(cx, cy, R, PLASMIDE_TI.galle[0], PLASMIDE_TI.galle[1]), class: "k-ink nofill", "stroke-width": 18 }, this.zt);
       this.utile = E("path", { d: arc(cx, cy, R, PLASMIDE_TI.galle[0] + 0.04, PLASMIDE_TI.galle[1] - 0.04), class: "k-a nofill", "stroke-width": 18 }, this.zt);
-      const [tx, ty_] = pt(0.71, 74);
-      this.tiT = txt(this.zt, tx + 40, ty_ - 14, "segment ADN-T", "t-titre s-ink", "middle");
-      const [gx, gy] = pt(0.58, 62);
-      this.galT = txt(this.zt, gx - 10, gy + 6, "gènes de la galle", "t-titre s-ink", "end");
-      this.utT = txt(this.zt, gx - 10, gy + 6, "gène utile", "t-titre s-a", "end");
+      this.tiT = txt(this.zt, 330, 222, "segment ADN-T", "t-titre s-ink", "end");
+      this.galT = txt(this.zt, 330, 372, "gènes de la galle", "t-titre s-ink", "end");
+      this.utT = txt(this.zt, 330, 372, "gène utile", "t-titre s-a", "end");
       txt(this.zg, cx, cy + 6, "plasmide", "t-titre s-ink", "middle");
       this.zNom = txt(this.zg, cx, cy + 38, "", "t-sous", "middle");
     },
