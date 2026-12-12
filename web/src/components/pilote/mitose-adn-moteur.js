@@ -52,7 +52,7 @@ scenesD(ctx, O, FIN);
 /* ---------- le script ---------- */
 const BEATS = [
   { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "La division", court: "Division" },
-  { name: "Qui commande ?", court: "Commande" }, { name: "De quoi est faite l’information", court: "Molécule" }, { name: "Le chromosome", court: "Chromosome" },
+  { name: "Qui commande ?", court: "Commande" }, { name: "De quoi est faite l’information", court: "Molécule" }, { name: "Le chromosome", court: "Contenu" },
   { name: "La vie d’une cellule", court: "Cycle" }, { name: "La molécule d’ADN", court: "ADN" }, { name: "La copie", court: "Copie" },
   { name: "Retour à l’énigme", court: "Retour" }, { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
@@ -141,9 +141,9 @@ const STEPS = [
   pari: { label: "Réponds",
     apres: { html: "Un noyau ajouté, sans cytoplasme de l’autre espèce, suffit à changer la forme : l’information qui commande la forme est dans le noyau." },
     ...VF([
-      ["ce qui commande la forme est dans le noyau de la cellule", true, "Oui : ajouter un noyau seul change la forme du chapeau. Le noyau porte l’information qui commande la forme."],
-      ["ce qui commande la forme est dans le pied, sans distinguer ses parties", false, "Tu as conclu au-delà de l’échange de chapeaux : il montre que ça se passe dans le pied, pas que c’est le noyau plutôt que le cytoplasme. Cette ligne les distingue.", "L’échange de chapeaux sépare-t-il le noyau du cytoplasme du pied ?"],
-      ["ce qui commande la forme est dans le cytoplasme de la cellule", false, "Tu as pris la taille pour le rôle : le cytoplasme est la plus grande partie, mais ici c’est l’ajout d’un noyau qui change la forme.", "Qu’a-t-on ajouté à l’algue entière : du cytoplasme ou un noyau ?"]]) } },
+      ["ce qui commande la forme est dans le noyau", true, "Oui : ajouter un noyau seul change la forme du chapeau. Le noyau porte l’information qui commande la forme."],
+      ["ce qui commande la forme est dans le noyau et le cytoplasme réunis", false, "Tu as conclu comme avec l’échange de chapeaux seul, qui garde le noyau et le cytoplasme du pied ensemble. Cette ligne ajoute un noyau sans cytoplasme de l’autre espèce : il suffit à changer la forme.", "L’échange de chapeaux sépare-t-il le noyau du cytoplasme du pied ?"],
+      ["ce qui commande la forme est dans le cytoplasme", false, "Tu as pris la taille pour le rôle : le cytoplasme est la plus grande partie, mais ici c’est l’ajout d’un noyau qui change la forme.", "Qu’a-t-on ajouté à l’algue entière : du cytoplasme ou un noyau ?"]]) } },
 { cle: "chromosomes-role", beat: 3, scene: "table", set: TB("caryo", 0, 0), sujet: "le rôle des chromosomes",
   text: ["Voici, côte à côte, les chromosomes d’une cellule de pointe de racine avant sa division, et ceux de ses deux cellules filles.", "Document type : les formes sont celles d’un schéma.", { t: "Dans le noyau, qu’est-ce qui désigne les chromosomes comme porteurs de l’information ?", fort: true }],
   pari: { label: "Réponds",
@@ -192,8 +192,8 @@ const STEPS = [
     apres: { html: "<b>L’information génétique est portée par l’ADN.</b>" },
     ...VF([
       ["l’ADN, seul à entrer dans la bactérie", true, "Oui : l’ADN entre, les protéines restent dehors, et la bactérie fabrique de nouveaux virus."],
-      ["les protéines, plus variées, donc plus aptes", false, "Tu as suivi l’idée de l’époque. Mais ce sont les protéines qui restent dehors : elles ne portent pas l’information.", "Qu’est-ce qui entre dans la bactérie : les protéines ou l’ADN ?"],
-      ["les deux, puisque le virus a besoin des deux", false, "Le virus a besoin de ses deux molécules, mais seule l’ADN entre dans la bactérie : c’est lui qui porte l’information.", "Les protéines entrent-elles dans la bactérie ?"]]) } },
+      ["les protéines, plus variées que l’ADN", false, "Tu as suivi l’idée de l’époque. Mais ce sont les protéines qui restent dehors : elles ne portent pas l’information.", "Qu’est-ce qui entre dans la bactérie : les protéines ou l’ADN ?"],
+      ["les deux, que le virus utilise tout entier", false, "Le virus a besoin de ses deux molécules, mais seule l’ADN entre dans la bactérie : c’est lui qui porte l’information.", "Les protéines entrent-elles dans la bactérie ?"]]) } },
 
 /* ===== 5. le chromosome ===== */
 { cle: "coloration", beat: 5, scene: "table", set: TB("feulgen", 3, 3), sujet: "ADN et chromosomes",
@@ -224,12 +224,12 @@ const STEPS = [
 { cle: "phase-s", beat: 6, scene: "cycle", sujet: "la phase S double l’ADN", set: CY({ u: 0, chr: 1, vis: 0, lab: 1 }),
   text: ["La cellule ne se divise pas : elle est en [[interphase]].",
     `On suit la quantité d’ADN de la cellule au fil du temps. Au départ, ${q(ADN_G1)}.`,
-    { t: "D’ici la fin de la prochaine division, cette quantité double-t-elle à un moment ? Si oui, quand ?", fort: true }],
+    { t: "D’ici la fin de la prochaine division, quand cette quantité double-t-elle, s’il y a lieu ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { u: 1, lab: 2 }, d: 2400 }],
     ...BET([
-      ["non, elle ne double à aucun moment", `Tu as pris l’interphase pour un repos : la mesure double en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}. La cellule y copie son ADN.`],
-      ["oui, elle double pendant l’interphase", `Oui : de ${q(ADN_G1)} à ${q(ADN_S)}, avant toute division. Regarde le chromosome : il se copie par morceaux, puis il a deux chromatides.`],
-      ["oui, elle double pendant la division", `Tu as attribué la copie à la division : la mesure double avant elle, en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}.`]]),
+      ["à aucun moment", `Tu as pris l’interphase pour un repos : la mesure double en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}. La cellule y copie son ADN.`],
+      ["pendant l’interphase", `Oui, pendant l’interphase : de ${q(ADN_G1)} à ${q(ADN_S)}, avant toute division. Regarde le chromosome : il se copie par morceaux, puis il a deux chromatides.`],
+      ["pendant la division", `Tu as attribué la copie à la division : la mesure double avant elle, en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}.`]]),
     apres: { html: "Cette montée est la [[phase-s|phase S]] : l’ADN est copié. Avant elle, la phase G₁ ; après, la phase G₂. Les bulles sur le chromosome sont des [[oeil-de-replication|yeux de réplication]]." } } },
 { cle: "g2-compte", beat: 6, scene: "cycle", set: CY({ u: 1, chr: 1, vis: 0, lab: 2 }), seq: [{ p: { u: 2 }, d: 1400, w: 300 }], sujet: "les chromosomes en G₂",
   text: ["La cellule est maintenant en G₂ : la phase S est finie.", { t: "Combien a-t-elle de chromosomes, et de chromatides par chromosome ?", fort: true }],
@@ -334,8 +334,8 @@ const STEPS = [
     apres: { html: "Même ADN, mais elles n’en utilisent pas les mêmes parties. <i>(Pour aller plus loin.)</i>" },
     ...VF([
       ["le même : toutes deux viennent de l’œuf, par mitoses", true, "Oui : la mitose donne des filles identiques, de l’œuf jusqu’à chaque cellule du corps."],
-      ["différent, puisqu’elles font des choses différentes", false, "Tu as cru que des cellules différentes ont des ADN différents. Toutes viennent de l’œuf par mitoses, qui copient l’ADN à l’identique.", "La mitose donne-t-elle des filles identiques à la mère ?"],
-      ["le même nombre de chromosomes, mais pas le même ADN", false, "Tu as séparé le nombre et le contenu : des chromosomes copiés puis partagés par mitose gardent le même contenu.", "Les chromosomes d’une fille sont-ils des copies de ceux de la mère ?"]]) } },
+      ["différent : elles font des choses différentes", false, "Tu as cru que des cellules différentes ont des ADN différents. Toutes viennent de l’œuf par mitoses, qui copient l’ADN à l’identique.", "La mitose donne-t-elle des filles identiques à la mère ?"],
+      ["le même nombre de chromosomes : un ADN différent", false, "Tu as séparé le nombre et le contenu : des chromosomes copiés puis partagés par mitose gardent le même contenu.", "Les chromosomes d’une fille sont-ils des copies de ceux de la mère ?"]]) } },
 
 /* ===== 10. au bac ===== */
 { cle: "bac-qcm-g1", beat: 10, scene: "cycle", set: CY({ u: 0, chr: 0, vis: 1, lab: 3, hl: 0 }), sujet: "le chromosome en G₁",
@@ -358,11 +358,11 @@ const STEPS = [
       ["(4, b)", false, "Tu as pris la fin de la phase S pour son début : la copie est finie, donc deux chromatides par chromosome.", "À la fin de la copie, un chromosome a-t-il encore une seule chromatide ?"],
       ["(4, c)", false, "Tu as cru que les yeux de réplication persistent après la phase S. À la fin de la copie, les yeux se sont rejoints.", "Que deviennent les yeux de réplication quand la copie s’achève ?"],
       ["(4, d)", false, "Tu as cru que la phase S n’avait rien copié. À sa fin, chaque chromosome a deux chromatides.", "Que fait la phase S de l’ADN ?"]]) } },
-{ cle: "bac-qcm-mitose", beat: 10, scene: "mitose", set: MI({ u: 7, cnt: 1 }), sujet: "ce que permet la mitose",
+{ cle: "bac-qcm-mitose", beat: 10, scene: "mitose", set: MI({ u: 0, nm: 0 }), sujet: "ce que permet la mitose",
   text: ["Un vrai item du bac : SVT, rattrapage 2020, première partie, II (0,5 pt par couple).",
     "« 4. La mitose est une division qui permet : a. le brassage intrachromosomique suite au phénomène d'enjambement chromosomique ; b. la conservation du nombre des chromosomes chez les cellules filles en comparaison avec la cellule mère ; c. le passage d'une cellule mère diploïde à deux cellules filles haploïdes ; d. la séparation des chromosomes homologues lors de l'anaphase. »",
     { t: "Quel couple écris-tu ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "Corrigé officiel (RR 32F) : (4, b), 0,5 pt." },
+  pari: { label: "Réponds", reveal: [{ p: { fd: 1, nm: 1 }, d: 1500 }, { p: { cnt: 1 }, d: 600 }], apres: { html: "Corrigé officiel (RR 32F) : (4, b), 0,5 pt." },
     ...VF([
       ["(4, a)", false, "Tu as pris la méiose pour la mitose : l’enjambement et le brassage sont propres à la méiose. En mitose, les filles sont identiques à la mère.", "Les deux filles sont-elles différentes de la mère en mitose ?"],
       ["(4, b)", true, `Oui : chaque fille garde les ${N2} chromosomes de la mère.`],

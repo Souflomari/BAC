@@ -71,3 +71,12 @@
 .pilote[data-pilote="mitose-adn"] .ma-trna { fill: var(--st-cell); stroke: var(--st-ink); stroke-width: 1.5; }
 .pilote[data-pilote="mitose-adn"] .ma-enz { fill: var(--st-fa); stroke: var(--st-a); stroke-width: 2.5; }
 .pilote[data-pilote="mitose-adn"] [data-pilote-scene] .cell.ma-paroi { stroke: var(--st-ink); stroke-width: 6; }
+
+/* douze parties et un titre long dans la barre du haut : la filière se tait avant la largeur 1500, les noms restent entiers */
+.pilote[data-pilote="mitose-adn"] .beats { gap: 6px; }
+@media (max-width: 1500px) and (min-width: 900px) {
+  .pilote[data-pilote="mitose-adn"] .pilote-barre { gap: 14px; }
+  .pilote[data-pilote="mitose-adn"] .pilote-titre strong { font-size: 1.0625rem; }
+  .pilote[data-pilote="mitose-adn"] .pilote-filieres { display: none; }
+  .pilote[data-pilote="mitose-adn"] .beats { gap: 4px; }
+}

@@ -137,7 +137,7 @@ export function scenesC(ctx, O) {
       this.Bg = E("g", {}, g);
       this.mods = ["conservatif", "semi", "dispersif"].map((m) => { const mg = E("g", {}, this.Bg); dessinerModele(E, mg, m, { x: 70, y: 380, w: 260, ecartF: 140 }); return mg; });
       this.arrows = [[340, 372, 462, 262], [340, 388, 462, 498]].map(([x1, y1, x2, y2]) => E("line", { x1, y1, x2, y2, class: "k-dim", "stroke-width": 2.5, "marker-end": "url(#arw)" }, this.Bg));
-      this.noms = ["conservatif", "semi-conservatif", "dispersif"].map((n) => fx(this.Bg, 500, 190, `modèle ${n}`, "t-cle s-ink", "middle"));
+      this.noms = ["conservatif", "semi-conservatif", "dispersif"].map((n) => fx(this.Bg, 500, 160, `modèle ${n}`, "t-cle s-ink", "middle"));
       fx(this.Bg, 70, 450, "molécule mère", "t-sous", "start");
       E("rect", { x: 70, y: 600, width: 34, height: 12, rx: 3, class: "s-ink" }, this.Bg); fx(this.Bg, 114, 612, "brin ancien", "t-sous", "start");
       E("rect", { x: 330, y: 600, width: 34, height: 12, rx: 3, class: "s-a" }, this.Bg); fx(this.Bg, 374, 612, "brin neuf", "t-sous", "start");

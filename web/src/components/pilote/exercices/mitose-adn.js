@@ -183,11 +183,11 @@ export const EXERCICES = [
       const dit = { G1: "la quantité est stable, la copie n’a pas commencé", S: "la quantité monte : l’ADN est copié", G2: `la copie est finie, la cellule n’entre en mitose qu’à ${T.t3} h`, M: `la cellule est en mitose, de ${T.t3} h jusqu’au partage` };
       const opts = h.melange([hl, ...AUTRES].map((k) => (k === hl ? { t: nom[k], ok: true } : { t: nom[k], fb: `Tu as choisi ${nom[k]}. Le segment surligné est ${nom[hl]} : ${dit[hl]}.`, erreur: errSeg(k) })));
       const C = h.pick([
-        ["une cellule en phase S, au milieu de la copie", mont, "la copie est en cours : l’ADN monte de " + g1 + " à " + g2 + " UA", [["phase S placée au palier haut dès le début", haut, "Tu as fait doubler l’ADN d’un coup. En pleine phase S, la copie est à moitié faite : la courbe monte."], ["phase S confondue avec G₁", bas, "Tu as oublié la copie. En phase S, la quantité d’ADN est en train de monter."]]],
-        ["une cellule en métaphase", haut, "la copie est faite et la cellule n’est pas encore partagée : " + g2 + " UA", [["la mitose double l’ADN", mont, "Tu as fait doubler l’ADN par la mitose : la copie a eu lieu avant, en phase S. En métaphase, l’ADN est déjà à " + g2 + " UA."], ["métaphase placée après le partage", bas, "Tu as placé la métaphase après le partage. En métaphase, la cellule n’est pas encore partagée : l’ADN vaut encore " + g2 + " UA."]]],
-        ["une cellule en G₂", haut, "la copie est faite, la mitose n’a pas commencé : " + g2 + " UA", [["phase S confondue avec un palier", mont, "En G₂, la copie est finie : la courbe est plate, à " + g2 + " UA."], ["G₁ et G₂ confondues", bas, "Tu as oublié la copie. En G₂, l’ADN est déjà doublé : " + g2 + " UA."]]],
-        ["une cellule fille, juste après sa naissance", bas, "elle a la même quantité d’ADN que la cellule mère avant la copie : " + g1 + " UA", [["cellule fille gardant l’ADN de la mère", haut, "Tu as donné à la cellule fille l’ADN de la mère en G₂. La mitose a partagé les deux copies : chaque fille revient à " + g1 + " UA."], ["la mitose double l’ADN", mont, "La fille est née après la mitose : la copie, en phase S, est plus tard. Juste après sa naissance, elle est à " + g1 + " UA."]]],
-      ]);
+        ["une cellule en phase S, au milieu de la copie", mont, "la copie est en cours : l’ADN monte de " + g1 + " à " + g2 + " UA", [["phase S placée au palier haut dès le début", haut, "Tu as fait doubler l’ADN d’un coup. En pleine phase S, la copie est à moitié faite : la courbe monte."], ["phase S confondue avec G₁", bas, "Tu as oublié la copie. En phase S, la quantité d’ADN est en train de monter."]], "S"],
+        ["une cellule en métaphase", haut, "la copie est faite et la cellule n’est pas encore partagée : " + g2 + " UA", [["la mitose double l’ADN", mont, "Tu as fait doubler l’ADN par la mitose : la copie a eu lieu avant, en phase S. En métaphase, l’ADN est déjà à " + g2 + " UA."], ["métaphase placée après le partage", bas, "Tu as placé la métaphase après le partage. En métaphase, la cellule n’est pas encore partagée : l’ADN vaut encore " + g2 + " UA."]], "M"],
+        ["une cellule en G₂", haut, "la copie est faite, la mitose n’a pas commencé : " + g2 + " UA", [["phase S confondue avec un palier", mont, "En G₂, la copie est finie : la courbe est plate, à " + g2 + " UA."], ["G₁ et G₂ confondues", bas, "Tu as oublié la copie. En G₂, l’ADN est déjà doublé : " + g2 + " UA."]], "G2"],
+        ["une cellule fille, juste après sa naissance", bas, "elle a la même quantité d’ADN que la cellule mère avant la copie : " + g1 + " UA", [["cellule fille gardant l’ADN de la mère", haut, "Tu as donné à la cellule fille l’ADN de la mère en G₂. La mitose a partagé les deux copies : chaque fille revient à " + g1 + " UA."], ["la mitose double l’ADN", mont, "La fille est née après la mitose : la copie, en phase S, est plus tard. Juste après sa naissance, elle est à " + g1 + " UA."]], "G1"],
+      ].filter((c) => c[4] !== hl));
       const q2 = h.melange([{ t: C[1], ok: true }, ...C[3].map(([erreur, t, fb]) => ({ t, fb, erreur }))]);
       return {
         enonce: `<p>La courbe donne la quantité d’ADN d’une cellule au cours d’un cycle, de sa naissance à la naissance de ses cellules filles (UA : unités arbitraires). La cellule entre en mitose à $t = ${T.t3}$ h.</p>`,
@@ -233,7 +233,7 @@ export const EXERCICES = [
     titre: "Exploiter une expérience sur la nature du matériel génétique",
     niveau: 3,
     capacites: CAP(1, 5),
-    erreurs: ["le cytoplasme est la plus grande partie, donc il commande", "le pied pris pour le noyau", "les protéines, plus variées, portent l’hérédité", "isotope du surnageant pris pour l’information", "ce qui est mort ne transmet rien", "souches R et S confondues", "la partie qui montre la forme la porte", "mélange des deux espèces", "protocole : répéter l’expérience", "protocole : observer au lieu d’éprouver", "protocole : changer deux facteurs à la fois"],
+    erreurs: ["le cytoplasme est la plus grande partie, donc il commande", "le pied pris pour le noyau", "les protéines, plus variées, portent l’hérédité", "isotope du surnageant pris pour l’information", "culot et surnageant confondus", "ce qui est mort ne transmet rien", "souches R et S confondues", "la partie qui montre la forme la porte", "mélange des deux espèces", "protocole : répéter l’expérience", "protocole : observer au lieu d’éprouver", "protocole : changer deux facteurs à la fois"],
     gen(h) {
       const doc = h.pick(["greffe", "griffith", "avery", "marquage", "protocole"]);
       const tab = (ha, hb, rows) => `<table class="exos-tab"><thead><tr><th scope="col">${ha}</th><th scope="col">${hb}</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table>`;
@@ -244,7 +244,7 @@ export const EXERCICES = [
           questions: [
             { type: "qcm", q: "Que conclure de la troisième ligne, comparée aux deux premières ?", options: h.melange([
               { t: "ce qui commande la forme est dans le noyau", ok: true },
-              { t: "ce qui commande la forme est dans le pied, sans distinguer ses parties", fb: "Tu as conclu comme avec l’échange de chapeaux seul : il montre que ça se passe dans le pied, pas que c’est le noyau. La troisième ligne ajoute un noyau seul.", erreur: "le pied pris pour le noyau" },
+              { t: "ce qui commande la forme est dans le noyau et le cytoplasme réunis", fb: "Tu as conclu comme avec l’échange de chapeaux seul, qui garde le noyau et le cytoplasme du pied ensemble. La troisième ligne ajoute un noyau seul : il suffit à changer la forme.", erreur: "le pied pris pour le noyau" },
               { t: "ce qui commande la forme est dans le cytoplasme", fb: "Tu as pris la taille pour le rôle : le cytoplasme est la plus grande partie, mais ici, c’est l’ajout d’un noyau qui change la forme.", erreur: "le cytoplasme est la plus grande partie, donc il commande" },
             ]) },
             { type: "qcm", q: "Quelle forme a le chapeau de la deuxième ligne ?", options: h.melange([
@@ -298,7 +298,7 @@ export const EXERCICES = [
         return {
           enonce: `<p>Un virus de bactérie se fixe sur une bactérie ; peu après, la bactérie fabrique de nouveaux virus. Deux lots de virus sont marqués : l’un, ses protéines, au ³⁵S ; l’autre, son ADN, au ³²P. Après infection, un mixeur détache les enveloppes, puis la centrifugation sépare le culot (les bactéries) du surnageant (les enveloppes). Valeur illustrative : ${culot} % du ³²P est dans le culot.</p>`,
           questions: [
-            { type: "nombre", q: "Quel pourcentage du ³²P est dans le surnageant ?", reponse: 100 - culot, tol: { abs: 0.5 }, unite: "%", indice: "Le culot et le surnageant se partagent tout le ³²P.", pieges: [{ v: culot, fb: "Tu as donné la part du culot. Le surnageant contient le reste du ³²P.", erreur: "isotope du surnageant pris pour l’information" }] },
+            { type: "nombre", q: "Quel pourcentage du ³²P est dans le surnageant ?", reponse: 100 - culot, tol: { abs: 0.5 }, unite: "%", indice: "Le culot et le surnageant se partagent tout le ³²P.", pieges: [{ v: culot, fb: "Tu as donné la part du culot. Le surnageant contient le reste du ³²P.", erreur: "culot et surnageant confondus" }] },
             { type: "qcm", q: "Que conclure sur la molécule qui porte l’information génétique ?", options: h.melange([
               { t: "l’ADN, seul à entrer dans la bactérie", ok: true },
               { t: "les protéines, qui restent avec le ³⁵S dans le surnageant", fb: "Le ³⁵S, qui marque les protéines, reste dehors : les protéines n’entrent pas dans la bactérie. Tu as pris ce qui reste dehors pour l’information.", erreur: "isotope du surnageant pris pour l’information" },
@@ -368,7 +368,7 @@ export const EXERCICES = [
       } else if (mod === "conservatif") {
         const ancien = 100 / 2 ** n;
         questions.push({ type: "nombre", q: `Quelle part des molécules est de la densité d’origine à la génération ${n}, en % ?`, reponse: ancien, tol: { abs: 0.5 }, unite: "%", indice: "Dans ce modèle, la molécule d’origine reste entière : elle est une seule parmi les 2ⁿ molécules.",
-          pieges: [{ v: 50, fb: "Tu as supposé la moitié à toute génération. Une seule molécule d’origine reste, parmi 2ⁿ molécules.", erreur: "½ et ½ à toute génération" }, { v: 200 / 2 ** n, fb: `Tu as compté deux molécules d’origine. Dans le modèle conservatif, la molécule mère reste entière : une seule, parmi ${2 ** n}.`, erreur: "part d’origine comptée deux fois" }].filter((p) => Math.abs(p.v - ancien) > 0.5) });
+          pieges: [{ v: 50, fb: "Tu as supposé la moitié à toute génération. Une seule molécule d’origine reste, parmi 2ⁿ molécules.", erreur: "½ et ½ à toute génération" }, { v: 200 / 2 ** n, fb: `Tu as compté deux molécules d’origine. Dans le modèle conservatif, la molécule mère reste entière : une seule, parmi ${2 ** n}.`, erreur: "part d’origine comptée deux fois" }].filter((p, i, l) => Math.abs(p.v - ancien) > 0.5 && l.findIndex((x) => x.v === p.v) === i) });
       } else {
         questions.push({ type: "qcm", q: `Que devient la bande unique d’une génération à la suivante, en passant de ${de} à ${vers} ?`, options: h.melange([
           { t: sens === "lourd" ? "elle se rapproche de la position légère" : "elle se rapproche de la position lourde", ok: true },
@@ -376,7 +376,7 @@ export const EXERCICES = [
           { t: "elle se partage en deux bandes", fb: "Tu as séparé l’ancien et le neuf. Dans le modèle dispersif, chaque brin mêle les deux : il n’y a qu’une bande.", erreur: "dispersif à deux bandes" },
         ]) });
       }
-      questions.push({ type: "qcm", q: "À la génération 1, on observe une seule bande, intermédiaire ; à la génération 2, deux bandes. Quel est le seul modèle compatible avec ces deux observations ?", options: h.melange([
+      if (mod === "semi") questions.push({ type: "qcm", q: "À la génération 1, on observe une seule bande, intermédiaire ; à la génération 2, deux bandes. Quel est le seul modèle compatible avec ces deux observations ?", options: h.melange([
         { t: "le modèle semi-conservatif", ok: true },
         { t: "le modèle dispersif", fb: "Tu as retenu la génération 1, qui ne tranche pas entre semi-conservatif et dispersif. La génération 2 écarte le dispersif : il donnerait une seule bande.", erreur: "génération 1 crue décisive" },
         { t: "le modèle conservatif", fb: "Tu as pris deux bandes pour la signature du conservatif. Il donnerait déjà deux bandes à la génération 1, dont une de l’ancienne densité.", erreur: "conservatif à une bande" },
@@ -421,7 +421,7 @@ export const EXERCICES = [
     titre: "L’état d’un chromosome au cours du cycle (forme de la première partie)",
     niveau: 1,
     capacites: CAP(2, 3, 6),
-    erreurs: ["un chromosome toujours en X", "yeux de réplication après la phase S", "copie de l’ADN oubliée", "condensation oubliée"],
+    erreurs: ["un chromosome toujours en X", "chromosome condensé hors division", "yeux de réplication après la phase S", "copie de l’ADN oubliée", "condensation oubliée"],
     gen(h) {
       const M = [
         { nom: "au cours de la phase G₁ de l’interphase", bi: false, cond: false, axe: "cond" },
@@ -440,7 +440,7 @@ export const EXERCICES = [
           return verite.bi ? "copie de l’ADN oubliée" : "un chromosome toujours en X";
         }
         if (m.axe === "yeux") return "yeux de réplication après la phase S";
-        return verite.x ? "condensation oubliée" : "un chromosome toujours en X";
+        return verite.x ? "condensation oubliée" : "chromosome condensé hors division";
       };
       const fb = (c) => {
         if (c.bi !== verite.bi) return verite.bi ? "Tu as oublié la copie de l’ADN : à ce moment, chaque chromosome a deux chromatides." : "Tu as gardé les deux chromatides. À ce moment, le chromosome n’en a qu’une : l’ADN n’est pas encore copié, ou les chromatides sont séparées.";
@@ -449,7 +449,7 @@ export const EXERCICES = [
       };
       const opts = combos.map((c) => (c.bi === verite.bi && c.x === verite.x ? { t: texte(c), ok: true } : { t: texte(c), fb: fb(c), erreur: erreur(c) }));
       return {
-        enonce: "<p>Pour chaque proposition, choisis la suggestion juste.</p>",
+        enonce: "<p>Un item de la forme de la première partie du bac : choisis la suggestion juste.</p>",
         questions: [{ type: "qcm", q: `${maj(m.nom)}, les chromosomes sont :`, options: h.melange(opts) }],
         correction: [{ t: `${maj(m.nom)} : chromosomes ${texte(verite)}.`, r: m.axe === "yeux" ? "La copie est finie : deux chromatides, et plus d’yeux de réplication." : "Une chromatide avant la copie, deux après ; condensés seulement en division." }],
       };

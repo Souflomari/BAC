@@ -20,7 +20,7 @@ export const REPERES = [
   { phase: "metaphase", t: "métaphase", i: "Les chromosomes ont-ils encore deux chromatides ? Où sont-ils dans la cellule ?" },
 ];
 /** l'anneau : les quatre arcs dans l'ordre du temps (sens des aiguilles d'une montre, à partir du haut), puis l'ordre des numéros */
-const ARCS = [{ nom: "G₁", deg: 140 }, { nom: "phase S", deg: 90 }, { nom: "G₂", deg: 70 }, { nom: "mitose", deg: 50 }];
+const ARCS = [{ nom: "G₁", deg: 150 }, { nom: "phase S", deg: 90 }, { nom: "G₂", deg: 70 }, { nom: "mitose", deg: 50 }];
 export const REPERES_CYCLE = [
   { arc: 3, t: "mitose", i: "À la fin de cet arc, la cellule se partage en deux : quelle étape du cycle ?" },
   { arc: 0, t: "G₁", i: "Cet arc suit le partage de la cellule, avant la copie de l'ADN : quelle phase ?" },
@@ -46,7 +46,7 @@ export function scenesB(ctx, O) {
   const { fx, setFx, titre } = O;
 
   /* ---------- le cycle : la courbe d'ADN et le chromosome au-dessus du point ---------- */
-  const CHY = 236, CHH = 92;                                          // centre et demi-hauteur du chromosome
+  const CHY = 246, CHH = 74;                                          // centre et demi-hauteur du chromosome
   scene("cycle", {
     p: { u: 0, chr: 0, vis: 0, lab: 0, hl: 0 },
     build(g) {
@@ -94,15 +94,15 @@ export function scenesB(ctx, O) {
       const sp = clamp(u, 0, 1);                                                      // la phase S : 0 à 1
       const cd = lisse(clamp((u - 2.4) / 0.6, 0, 1)) * (1 - lisse(clamp((u - 6.2) / 0.8, 0, 1)));   // condensation
       const sep = lisse(clamp((u - 4.5) / 0.5, 0, 1));                                // anaphase : les chromatides s'écartent
-      const w = lerp(3.5, 11, cd), ang = lerp(0.03, 0.22, cd) * (u >= 1 ? 1 : sp) * (1 - sep);
+      const w = lerp(5, 12, cd), ang = lerp(0, 0.2, cd) * (u >= 1 ? 1 : sp) * (1 - sep);
       const apres = lisse(clamp(u - 5, 0, 1));                                        // elles se répartissent : une par fille
       const dep = (sg) => (sg < 0 ? -1 : 1) * 60 * sep + (sg < 0 ? 60 * sep * apres : 70 * apres);   // la chromatide 0 vers le centre, la 1 vers la sortie
       // la phase S : des yeux de réplication, qui s'agrandissent et se rejoignent
       const R = 0.3 * h * sp / 0.85, EYES = [-0.5 * h, 0, 0.5 * h];
       const dsepEn = (y) => {
-        const e = Math.max(...EYES.map((c) => { const t = (y - c) / Math.max(R, 1e-6); return Math.abs(t) < 1 ? 7 * Math.sqrt(1 - t * t) : 0; }));
+        const e = Math.max(...EYES.map((c) => { const t = (y - c) / Math.max(R, 1e-6); return Math.abs(t) < 1 ? 9 * Math.sqrt(1 - t * t) : 0; }));
         const plein = lisse(clamp((sp - 0.85) / 0.15, 0, 1));
-        return u >= 1 ? 7 * (1 - cd * 1) : sp < 0.02 ? 0 : Math.max(e, 7 * plein);
+        return u >= 1 ? 9 * (1 - cd * 1) : sp < 0.02 ? 0 : Math.max(e, 9 * plein);
       };
       const NP = 28;
       const op1 = u < 4.5 ? clamp(sp * 4, 0, 1) : 1 - clamp((u - 5) * 2.5, 0, 1);

@@ -131,7 +131,7 @@ export function scenesA(ctx, O) {
     K.nuc = E("circle", { class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "8 6" }, h);
     K.nucD = [0, 1].map(() => E("circle", { class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "8 6" }, h));
     K.pl = ln(h, "k-dim", 1.8, { "stroke-dasharray": "7 6" });
-    K.plT = fx(h, 500, 160, "plaque équatoriale", "t-sous", "middle");
+    K.plT = fx(h, 500, 124, "plaque équatoriale", "t-sous", "middle");
     K.pol = [0, 1].map(() => E("circle", { r: 7, class: "s-ink" }, h));
     K.ch = CHR.map((c) => {
       const k = c.pat ? "k-a" : "k-ink";
