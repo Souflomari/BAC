@@ -131,8 +131,8 @@ export const EXERCICES = [
         } else if (kind === "sqrt") {
           I = "]0 ; +\\infty["; f = (x) => k / Math.sqrt(x); ftex = `\\dfrac{${k}}{\\sqrt{x}}`;
           c = [L(`${2 * k}\\sqrt{x}`, (x) => 2 * k * Math.sqrt(x)),
-            L(`\\dfrac{${k}\\sqrt{x}}{2}`, (x) => k * Math.sqrt(x) / 2, "Tu as divisé par 2 au lieu de multiplier : $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$, donc une primitive de $\\dfrac{1}{\\sqrt{x}}$ est $2\\sqrt{x}$.", ER.fac),
-            L(`-\\dfrac{${k}}{2x\\sqrt{x}}`, (x) => -k / (2 * x * Math.sqrt(x)), "Tu as dérivé $f$ au lieu de chercher une primitive.", ER.pd)];
+            L(k % 2 === 0 ? `${cf(Q(k / 2))}\\sqrt{x}` : `\\dfrac{${k}\\sqrt{x}}{2}`, (x) => k * Math.sqrt(x) / 2, "Tu as divisé par 2 au lieu de multiplier : $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$, donc une primitive de $\\dfrac{1}{\\sqrt{x}}$ est $2\\sqrt{x}$.", ER.fac),
+            L(k % 2 === 0 ? `-\\dfrac{${k / 2}}{x\\sqrt{x}}` : `-\\dfrac{${k}}{2x\\sqrt{x}}`, (x) => -k / (2 * x * Math.sqrt(x)), "Tu as dérivé $f$ au lieu de chercher une primitive.", ER.pd)];
         } else if (kind === "exp") {
           f = (x) => k * Math.exp(x); ftex = `${k}\\mathrm{e}^{x}`;
           c = [L(`${k}\\mathrm{e}^{x}`, (x) => k * Math.exp(x)),
@@ -199,10 +199,12 @@ export const EXERCICES = [
           // droite = true : l'intervalle est ]z ; +∞[, sinon ]−∞ ; z[
           const side = kind === "sqrt" ? pos(1) : (kind === "ln" ? droite : h.int(0, 1) === 1);
           if (Number.isInteger(z)) { /* le zéro est entier */ }
-          I = side ? `]${sg(Number.isInteger(z) ? z : `${-q0}/${p}`)} ; +\\infty[` : `]{-\\infty} ; ${Number.isInteger(z) ? z : `${-q0}/${p}`}[`;
+          I = side ? `]{${Number.isInteger(z) ? z : `${-q0}/${p}`}} ; +\\infty[` : `]{-\\infty} ; ${Number.isInteger(z) ? z : `${-q0}/${p}`}[`;
           const t0 = side ? z + 0.9 : z - 0.9;
           ptsI = [t0, t0 + (side ? 0.8 : -0.8), t0 + (side ? 1.7 : -1.7)];
         } else { I = "\\mathbb{R}"; ptsI = [0.7, 1.3, 2.1]; }
+        // f est définie sur ℝ pour une puissance, une exponentielle ou une fonction trigonométrique de u affine : pas de demi-droite sans raison
+        if (kind === "pow" || kind === "exp" || trig) I = "\\mathbb{R}";
         if (!quad && Number.isInteger(-q0 / p) === false) continue;
         const uMoins = !quad && ptsI.every((x) => u(x) < 0);
         const lam = trig ? h.int(1, 6) : h.pick([1, 1, 2, 3, 4, 5, 6]);
@@ -237,7 +239,8 @@ export const EXERCICES = [
           f = (x) => lam * du(x) / u(x) ** 2; ftex = `\\dfrac{${quad ? `${2 * lam}x` : `${lam * p}`}}{\\left(${ut}\\right)^{2}}`;
           c = [L(`-\\dfrac{${lamTex || ""}${lamTex ? "" : ""}}{${ut}}`.replace("\\dfrac{}", "\\dfrac{1}"), (x) => -lam / u(x)),
             L(`${lamTex}\\ln\\left|${ut}\\right|`, (x) => lam * Math.log(Math.abs(u(x))), "Tu as pris un logarithme : $\\ln|u|$ est la primitive de $\\dfrac{u'}{u}$. Ici le dénominateur est au carré : une primitive de $\\dfrac{u'}{u^{2}}$ est $-\\dfrac{1}{u}$.", "primitive de u′/u prise pour −1/u, ou de u′/u² pour un logarithme"),
-            L(`-\\dfrac{${2 * lam}${quad ? "x" : ""}}{\\left(${ut}\\right)^{3}}`.replace(quad ? /x$/ : /$^/, quad ? "x" : ""), (x) => -2 * lam * (quad ? x : 1) / u(x) ** 3 * (quad ? 1 : du(x)) * (quad ? 1 : 1), "Tu as dérivé au lieu de chercher une primitive.", ER.pd),
+            // la vraie dérivée de f : −2λp²/u³ (u affine) ; 2λ(c − 3x²)/u³ (u = x² + c)
+            L(quad ? `\\dfrac{${2 * lam}\\left(${c0} - 3x^{2}\\right)}{\\left(${ut}\\right)^{3}}` : `-\\dfrac{${2 * lam * p * p}}{\\left(${ut}\\right)^{3}}`, (x) => (quad ? 2 * lam * (c0 - 3 * x * x) : -2 * lam * p * p) / u(x) ** 3, "Tu as dérivé au lieu de chercher une primitive.", ER.pd),
             ...(lam !== 1 ? [L(`-\\dfrac{1}{${ut}}`, (x) => -1 / u(x), aj, ER.fac)] : [])];
         } else if (kind === "sqrt") {
           f = (x) => lam * du(x) / Math.sqrt(u(x)); ftex = `\\dfrac{${quad ? `${2 * lam}x` : `${lam * p}`}}{\\sqrt{${ut}}}`;
@@ -251,17 +254,17 @@ export const EXERCICES = [
             L(`${coefF}\\mathrm{e}^{${ut}}`, (x) => lam * du(x) * Math.exp(u(x)), "Tu as recopié $f$ : la dérivée de $\\mathrm{e}^{u}$ est $u'\\mathrm{e}^{u}$, ce qui change le facteur.", ER.recopie),
             ...(lam !== 1 ? [L(`\\mathrm{e}^{${ut}}`, (x) => Math.exp(u(x)), aj, ER.fac)] : [])];
         } else if (kind === "cos") {
-          f = (x) => lam * Math.cos(p * x + q0); ftex = `${lam}\\cos\\left(${ut}\\right)`;
-          const cf = Q(lam, p);
-          c = [L(`${cf.tex()}\\sin\\left(${ut}\\right)`, (x) => (lam / p) * Math.sin(p * x + q0)),
-            L(`${lam}\\sin\\left(${ut}\\right)`, (x) => lam * Math.sin(p * x + q0), "Tu as oublié de diviser par $p$ : $\\left(\\sin(px+q)\\right)' = p\\cos(px+q)$.", ER.trig),
-            L(`${cf.neg().tex()}\\sin\\left(${ut}\\right)`, (x) => -(lam / p) * Math.sin(p * x + q0), "Tu as ajouté un signe − : la dérivée de $\\sin$ est $\\cos$, sans signe.", ER.trig)];
+          f = (x) => lam * Math.cos(p * x + q0); ftex = `${lamTex}\\cos\\left(${ut}\\right)`;
+          const kc = Q(lam, p);
+          c = [L(`${cf(kc)}\\sin\\left(${ut}\\right)`, (x) => (lam / p) * Math.sin(p * x + q0)),
+            L(`${lamTex}\\sin\\left(${ut}\\right)`, (x) => lam * Math.sin(p * x + q0), "Tu as oublié de diviser par $p$ : $\\left(\\sin(px+q)\\right)' = p\\cos(px+q)$.", ER.trig),
+            L(`${cf(kc.neg())}\\sin\\left(${ut}\\right)`, (x) => -(lam / p) * Math.sin(p * x + q0), "Tu as pris le facteur $-\\dfrac{1}{p}$ au lieu de $\\dfrac{1}{p}$ : $\\left(\\sin(px+q)\\right)' = p\\cos(px+q)$, donc on divise par $p$ en gardant son signe.", ER.trig)];
         } else {
-          f = (x) => lam * Math.sin(p * x + q0); ftex = `${lam}\\sin\\left(${ut}\\right)`;
-          const cf = Q(-lam, p);
-          c = [L(`${cf.tex()}\\cos\\left(${ut}\\right)`, (x) => -(lam / p) * Math.cos(p * x + q0)),
-            L(`${cf.neg().tex()}\\cos\\left(${ut}\\right)`, (x) => (lam / p) * Math.cos(p * x + q0), "Tu as oublié le signe − : la dérivée de $\\cos$ est $-\\sin$, donc une primitive de $\\sin$ est $-\\cos$.", ER.trig),
-            L(`-${lam}\\cos\\left(${ut}\\right)`, (x) => -lam * Math.cos(p * x + q0), "Tu as oublié de diviser par $p$ : $\\left(\\cos(px+q)\\right)' = -p\\sin(px+q)$.", ER.trig)];
+          f = (x) => lam * Math.sin(p * x + q0); ftex = `${lamTex}\\sin\\left(${ut}\\right)`;
+          const kc = Q(-lam, p);
+          c = [L(`${cf(kc)}\\cos\\left(${ut}\\right)`, (x) => -(lam / p) * Math.cos(p * x + q0)),
+            L(`${cf(kc.neg())}\\cos\\left(${ut}\\right)`, (x) => (lam / p) * Math.cos(p * x + q0), "Tu as pris le facteur $\\dfrac{1}{p}$ au lieu de $-\\dfrac{1}{p}$ : $\\left(\\cos(px+q)\\right)' = -p\\sin(px+q)$, donc une primitive de $\\sin$ s’écrit avec $-\\cos$.", ER.trig),
+            L(`-${lamTex}\\cos\\left(${ut}\\right)`, (x) => -lam * Math.cos(p * x + q0), "Tu as oublié de diviser par $p$ : $\\left(\\cos(px+q)\\right)' = -p\\sin(px+q)$.", ER.trig)];
         }
         if (trig && Math.abs(p) === 1) continue;
         // un leurre ne s'annonce pas, et ne vaut pas une primitive
@@ -291,7 +294,7 @@ export const EXERCICES = [
     titre: "Montrer que F est une primitive de f",
     niveau: 1,
     capacites: CAP_COMP,
-    erreurs: ["dérivée d’un produit mal écrite : u′v′ à la place de u′v + uv′", "dérivée d’un produit mal écrite : un terme oublié", "primitive vérifiée en dérivant f au lieu de F", "primitive vérifiée par des valeurs en un point"],
+    erreurs: ["dérivée d’un produit mal écrite : signe − entre les deux termes", "dérivée d’un produit mal écrite : u′ à la place de u dans le second terme", "primitive vérifiée en dérivant f au lieu de F", "primitive vérifiée par des valeurs en un point"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const kind = h.pick(["exp", "exp", "xlnx", "axb", "racine"]);
@@ -303,16 +306,16 @@ export const EXERCICES = [
           const e = s === 1 ? "\\mathrm{e}^{x}" : "\\mathrm{e}^{-x}";
           Ft = `\\left(${polyTex(P)}\\right)${e}`; ft = `\\left(${polyTex(R)}\\right)${e}`;
           Fn = (x) => polyEval(P, x) * Math.exp(s * x); fn = (x) => polyEval(R, x) * Math.exp(s * x);
-          const sgn = s === 1 ? "" : "-";
-          ligne = `F'(x) = \\left(${polyTex(dP)}\\right)${e} + \\left(${polyTex(P)}\\right)\\times ${sgn}${e}`;
-          fausse1 = `F'(x) = \\left(${polyTex(dP)}\\right)\\times ${sgn}${e}`;
-          fausse2 = `F'(x) = \\left(${polyTex(dP)}\\right)${e}`;
-          const v1 = (x) => polyEval(dP, x) * s * Math.exp(s * x), v2 = (x) => polyEval(dP, x) * Math.exp(s * x);
-          if ([v1, v2].some((g) => [0.5, 1.5].every((x) => Math.abs(g(x) - fn(x)) < 1e-6))) continue;
+          const ev = s === 1 ? e : `\\left(-${e}\\right)`;                // la dérivée de v = e^{sx}, entre parenthèses
+          ligne = `F'(x) = \\left(${polyTex(dP)}\\right)${e} + \\left(${polyTex(P)}\\right)\\times ${ev}`;
+          fausse1 = `F'(x) = \\left(${polyTex(dP)}\\right)${e} - \\left(${polyTex(P)}\\right)\\times ${ev}`;
+          fausse2 = `F'(x) = \\left(${polyTex(dP)}\\right)${e} + \\left(${polyTex(dP)}\\right)\\times ${ev}`;
+          const v1 = (x) => (polyEval(dP, x) - polyEval(P, x) * s) * Math.exp(s * x), v2 = (x) => polyEval(dP, x) * (1 + s) * Math.exp(s * x);
+          if ([v1, v2].some((g) => [0.5, 1.5].every((x) => Math.abs(g(x) - fn(x)) < 1e-6)) || [0.5, 1.5].every((x) => Math.abs(v1(x) - v2(x)) < 1e-6)) continue;
           simpl = true;
         } else if (kind === "xlnx") {
           I = "]0 ; +\\infty["; Ft = "x\\ln x - x"; ft = "\\ln x"; Fn = (x) => x * Math.log(x) - x; fn = (x) => Math.log(x);
-          ligne = "F'(x) = \\ln x + x\\times\\dfrac{1}{x} - 1"; fausse1 = "F'(x) = 1\\times\\dfrac{1}{x} - 1"; fausse2 = "F'(x) = \\ln x - 1";
+          ligne = "F'(x) = \\ln x + x\\times\\dfrac{1}{x} - 1"; fausse1 = "F'(x) = \\ln x - x\\times\\dfrac{1}{x} - 1"; fausse2 = "F'(x) = \\ln x + 1\\times\\dfrac{1}{x} - 1";
         } else if (kind === "axb") {
           I = "]0 ; +\\infty["; const a = h.pick([1, 2, 3, -1, -2]), b = h.pick([-3, -2, -1, 1, 2, 3]);
           Ft = `\\left(${polyTex([Q(b), Q(a)])}\\right)\\ln x`; Fn = (x) => (a * x + b) * Math.log(x);
@@ -321,7 +324,7 @@ export const EXERCICES = [
           fn = (x) => a * Math.log(x) + a + b / x;
           ft = `${a === 1 ? "" : a === -1 ? "-" : a}\\ln x ${plus(Q(a))} ${b < 0 ? `- \\dfrac{${-b}}{x}` : `+ \\dfrac{${b}}{x}`}`;
           ligne = `F'(x) = ${a === 1 ? "" : a === -1 ? "-" : a}\\ln x + \\left(${polyTex([Q(b), Q(a)])}\\right)\\times\\dfrac{1}{x}`;
-          fausse1 = `F'(x) = ${a}\\times\\dfrac{1}{x}`; fausse2 = `F'(x) = ${a === 1 ? "" : a === -1 ? "-" : a}\\ln x`;
+          fausse1 = `F'(x) = ${a === 1 ? "" : a === -1 ? "-" : a}\\ln x - \\left(${polyTex([Q(b), Q(a)])}\\right)\\times\\dfrac{1}{x}`; fausse2 = `F'(x) = ${a === 1 ? "" : a === -1 ? "-" : a}\\ln x ${a < 0 ? "-" : "+"} ${Math.abs(a)}\\times\\dfrac{1}{x}`;
         } else {
           I = "]0 ; +\\infty["; const al = h.pick([-2, -1, 1, 2, 3]), be = h.pick([2, 4]);
           Ft = `x\\left(${al} + ${be}\\sqrt{x} - \\ln x\\right)`; Fn = (x) => x * (al + be * Math.sqrt(x) - Math.log(x));
@@ -329,7 +332,7 @@ export const EXERCICES = [
           const cc = al - 1;
           ft = `${cc === 0 ? "" : cc} ${cc === 0 ? "" : "+"} ${1.5 * be}\\sqrt{x} - \\ln x`.trim().replace(/^\+ /, "");
           ligne = `F'(x) = 1\\times\\left(${al} + ${be}\\sqrt{x} - \\ln x\\right) + x\\times\\left(\\dfrac{${be}}{2\\sqrt{x}} - \\dfrac{1}{x}\\right)`;
-          fausse1 = `F'(x) = 1\\times\\left(\\dfrac{${be}}{2\\sqrt{x}} - \\dfrac{1}{x}\\right)`; fausse2 = `F'(x) = \\left(${al} + ${be}\\sqrt{x} - \\ln x\\right)`;
+          fausse1 = `F'(x) = 1\\times\\left(${al} + ${be}\\sqrt{x} - \\ln x\\right) - x\\times\\left(\\dfrac{${be}}{2\\sqrt{x}} - \\dfrac{1}{x}\\right)`; fausse2 = `F'(x) = 1\\times\\left(${al} + ${be}\\sqrt{x} - \\ln x\\right) + 1\\times\\left(\\dfrac{${be}}{2\\sqrt{x}} - \\dfrac{1}{x}\\right)`;
         }
         if (!estPrimitive(Fn, fn, kind === "exp" || kind === "xlnx" ? [0.6, 1.4, 2.2] : [0.6, 1.4, 2.2])) throw new Error("verifier-primitive : F n'est pas une primitive de f (" + kind + ")");
         const chaine = (u) => ({ t: u });
@@ -339,8 +342,8 @@ export const EXERCICES = [
           questions: [
             { type: "qcm", q: "Ligne 1 : que vaut $F'(x)$ ?", sujet: "dériver un produit pour vérifier une primitive", options: h.melange([
               { t: `$${ligne}$`, ok: true },
-              { t: `$${fausse1}$`, fb: "Tu as dérivé chaque facteur sans garder l’autre : la dérivée d’un produit n’est pas le produit des dérivées, c’est $u'v + uv'$.", erreur: "dérivée d’un produit mal écrite : u′v′ à la place de u′v + uv′" },
-              { t: `$${fausse2}$`, fb: "Tu as oublié le terme $uv'$ : dans $u'v + uv'$, les deux termes comptent.", erreur: "dérivée d’un produit mal écrite : un terme oublié" },
+              { t: `$${fausse1}$`, fb: "Tu as mis un signe − entre les deux termes : la dérivée d’un produit s’écrit avec un signe +, $(uv)' = u'v + uv'$.", erreur: "dérivée d’un produit mal écrite : signe − entre les deux termes" },
+              { t: `$${fausse2}$`, fb: "Dans le second terme, tu as dérivé $u$ en plus de $v$ : la formule est $(uv)' = u'v + uv'$, où $u$ reste intact devant $v'$.", erreur: "dérivée d’un produit mal écrite : u′ à la place de u dans le second terme" },
             ]) },
             { type: "qcm", q: "Ligne 2 : la conclusion ?", sujet: "ce qu’il faut vérifier pour une primitive", options: h.melange([
               { t: "on dérive $F$ et l’on retrouve $f$ sur l’intervalle", ok: true },
@@ -374,7 +377,8 @@ export const EXERCICES = [
           if (cs[deg].n === 0) continue;
           const F0 = polyInt(cs);
           const f0 = polyEvalFr(cs, Q(x0)), F0x = polyEvalFr(F0, Q(x0)), C = Q(y0).sub(F0x), Cf = Q(y0).sub(f0);
-          if (F0x.n === 0 || F0x.eq(f0) || C.n === 0 || Cf.eq(C) || Cf.n === 0 || Q(y0).eq(C) || Q(y0).eq(Cf)) continue;
+          // la bonne constante n'est jamais la seule fractionnaire : les leurres y₀ et y₀ − f(x₀) sont entiers
+          if (F0x.n === 0 || F0x.eq(f0) || C.n === 0 || C.d !== 1 || Cf.eq(C) || Cf.n === 0 || Q(y0).eq(C) || Q(y0).eq(Cf)) continue;
           const fm = (c) => `${polyTex(F0)} ${plus(c)}`;
           const rep = (c) => `$${polyTex(F0)} ${c.n === 0 ? "" : plus(c)}$`;
           return {
@@ -395,9 +399,9 @@ export const EXERCICES = [
         // f(x) = k e^{px}
         const k = h.int(1, 6), p = h.pick([-2, -1, 2, 3]);
         const F0x = (k / p) * Math.exp(p * x0), fx0 = k * Math.exp(p * x0);
-        const cfe = Q(k, p), ex0 = `\\mathrm{e}^{${p * x0}}`;
+        const cfe = Q(k, p), ex0 = p * x0 === 1 ? "\\mathrm{e}" : `\\mathrm{e}^{${p * x0}}`, ep = polyTex([Q(0), Q(p)]);
         if (x0 === 0 || Math.abs(F0x - fx0) < 1e-9) continue;
-        const Ft = `${cf(cfe)}\\mathrm{e}^{${p}x}`, fT = `${k === 1 ? "" : k}\\mathrm{e}^{${p}x}`;
+        const Ft = `${cf(cfe)}\\mathrm{e}^{${ep}}`, fT = `${k === 1 ? "" : k}\\mathrm{e}^{${ep}}`;
         const aF = cfe.n < 0 ? cfe.neg() : cfe, aFt = cf(aF);
         // C = y₀ − F₀(x₀) : le signe de F₀(x₀) décide du « + » ou du « − »
         const exacte = `${plus(Q(y0))} ${cfe.n < 0 ? "+" : "-"} ${aFt}${ex0}`;
@@ -406,7 +410,7 @@ export const EXERCICES = [
           enonce: `<p>Soit $f(x) = ${fT}$, définie sur $\\mathbb{R}$.</p>`,
           questions: [{ type: "qcm", q: `Déterminer la primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(${x0}) = ${y0}$.`, sujet: "choisir la primitive qui vérifie une condition", options: h.melange([
             { t: `$F(x) = ${Ft} ${exacte}$`, ok: true },
-            { t: `$F(x) = ${Ft} ${plus(Q(y0))}$`, fb: `Tu as pris $C = ${y0}$, la valeur voulue. $C$ n’est pas $F(${x0})$ : la partie $${Ft}$ vaut déjà $${cfe.tex()}${ex0}$ en $${x0}$.`, erreur: "constante prise égale à la valeur voulue : C = y₀" },
+            { t: `$F(x) = ${Ft} ${plus(Q(y0))}$`, fb: `Tu as pris $C = ${y0}$, la valeur voulue. $C$ n’est pas $F(${x0})$ : la partie $${Ft}$ vaut déjà $${cf(cfe)}${ex0}$ en $${x0}$.`, erreur: "constante prise égale à la valeur voulue : C = y₀" },
             { t: `$F(x) = ${Ft} ${mauvaise}$`, fb: `Tu as retranché $f(${x0}) = ${k === 1 ? "" : k}${ex0}$ à $${y0}$. La condition porte sur $F$, pas sur $f$.`, erreur: "f évaluée là où il faut F : C = y₀ − f(x₀)" },
             { t: `$F(x) = ${Ft}$`, fb: `Tu as oublié la constante : une primitive est définie à une constante près, et c’est la condition qui la fixe.`, erreur: "constante oubliée : la primitive sans C" },
           ]) }],
@@ -427,7 +431,7 @@ export const EXERCICES = [
     titre: "Calculer une intégrale",
     niveau: 2,
     capacites: CAP_INT,
-    erreurs: ["bornes inversées : F(a) − F(b)", "F(b) seul : F(a) oublié", "f évaluée aux bornes au lieu de F : f(b) − f(a)", "constante ajoutée au résultat"],
+    erreurs: ["bornes inversées : F(a) − F(b)", "F(b) seul : F(a) oublié", "f évaluée aux bornes au lieu de F : f(b) − f(a)", "constante ajoutée au résultat", ER.fac, "F(b) + F(a) au lieu de F(b) − F(a)"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const a = h.int(-2, 2), b = a + h.int(1, 3);
@@ -451,7 +455,7 @@ export const EXERCICES = [
           const kT = k === 1 ? "" : String(k);
           const par = (t) => (k === 1 ? t : `${kT}\\left(${t}\\right)`);
           ans = L(par(`${eb} - 1`), k * (Math.exp(b1) - 1));
-          const oth = [L(par(`1 - ${eb}`), k * (1 - Math.exp(b1))), L(`${kT}${eb}`, k * Math.exp(b1)), L(`${par(`${eb} - 1`)} + ${cst}`, k * (Math.exp(b1) - 1) + cst)];
+          const oth = [L(par(`1 - ${eb}`), k * (1 - Math.exp(b1))), L(`${kT}${eb}`, k * Math.exp(b1)), L(par(`${eb} + 1`), k * (Math.exp(b1) + 1))];
           // f(b) − f(a) = F(b) − F(a) pour eˣ : on remplace ce leurre par une constante ajoutée seulement
           return {
             enonce: `<p>Calculer l’intégrale $I = \\displaystyle\\int_{0}^{${b1}} ${fT}\\,\\mathrm{d}x$.</p>`,
@@ -459,7 +463,7 @@ export const EXERCICES = [
               { t: `$${ans.t}$`, ok: true },
               { t: `$${oth[0].t}$`, fb: "Tu as écrit $F(a) - F(b)$ : la borne du haut vient en premier, $F(b) - F(a)$.", erreur: "bornes inversées : F(a) − F(b)" },
               { t: `$${oth[1].t}$`, fb: "Tu as oublié de retrancher $F(a)$, qui vaut ici $" + k + "$ et non $0$.", erreur: "F(b) seul : F(a) oublié" },
-              { t: `$${oth[2].t}$`, fb: "Tu as ajouté la constante de la primitive au résultat : elle s’annule dans $F(b) - F(a)$.", erreur: "constante ajoutée au résultat" },
+              { t: `$${oth[2].t}$`, fb: "Tu as additionné $F(b)$ et $F(a)$ au lieu de les soustraire : c’est $F(b) - F(a)$.", erreur: "F(b) + F(a) au lieu de F(b) − F(a)" },
             ])) }],
             correction: [
               { tex: `F(x) = ${kT}\\mathrm{e}^{x}`, r: "Une primitive de $f$." },
@@ -519,7 +523,7 @@ export const EXERCICES = [
             questions: [{ type: "qcm", q: "Que vaut $I$ ?", sujet: "calculer une intégrale avec une primitive", options: h.melange(sansDoublonT([
               { t: `$${res}$`, ok: true },
               { t: `$\\dfrac{${eT(a2)} - ${eT(b2)}}{2}$`, fb: "Tu as écrit $F(a) - F(b)$ : la borne du haut vient en premier, $F(b) - F(a)$.", erreur: "bornes inversées : F(a) − F(b)" },
-              { t: `$${eT(b2)} - ${eT(a2)}$`, fb: "Tu as oublié le facteur $\\dfrac{1}{2}$ : une primitive de $x\\mathrm{e}^{x^{2}}$ est $\\dfrac{\\mathrm{e}^{x^{2}}}{2}$.", erreur: "constante ajoutée au résultat" },
+              { t: `$${eT(b2)} - ${eT(a2)}$`, fb: "Tu as oublié le facteur $\\dfrac{1}{2}$ : une primitive de $x\\mathrm{e}^{x^{2}}$ est $\\dfrac{\\mathrm{e}^{x^{2}}}{2}$.", erreur: ER.fac },
               { t: `$\\dfrac{${eT(b2)}}{2}$`, fb: `Tu as oublié de retrancher $F(${a})$.`, erreur: "F(b) seul : F(a) oublié" },
             ])) }],
             correction: [
@@ -553,7 +557,7 @@ export const EXERCICES = [
     titre: "Les propriétés de l’intégrale",
     niveau: 2,
     capacites: CAP_PRO,
-    erreurs: ["Chasles lue comme une addition", "Chasles : orientation des bornes inversée", "coefficient ignoré dans une combinaison linéaire", "coefficient mis sur toute la combinaison", "intégrale d’un produit prise pour le produit des intégrales", "positivité appliquée sans vérifier a ≤ b", "positivité lue à l’envers", "ordre jugé inutilisable quand les bornes sont inversées", "bornes inversées prises pour une intégrale nulle", "coefficient de f oublié en déduisant ∫ g"],
+    erreurs: ["Chasles lue comme une addition", "Chasles : orientation des bornes inversée", "coefficient ignoré dans une combinaison linéaire", "coefficient mis sur toute la combinaison", "intégrale d’un produit prise pour le produit des intégrales", "intégrale d’un produit prise pour la somme des intégrales", "positivité appliquée sans vérifier a ≤ b", "ordre appliqué sans vérifier a ≤ b", "positivité lue à l’envers", "ordre jugé inutilisable quand les bornes sont inversées", "bornes inversées prises pour une intégrale nulle", "intégrale d’une fonction positive prise pour nulle", "coefficient de f oublié en déduisant ∫ g", "signe de la soustraction inversé"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const mode = h.pick(["chasles", "lineaire", "signe", "ordre", "deduire", "produit"]);
@@ -571,6 +575,7 @@ export const EXERCICES = [
         }
         if (mode === "lineaire") {
           const al = h.pick([2, 3, -2, -3]), be = h.pick([-3, -2, -1, 1, 2, 3]), F = v(), G = v();
+          if (be === al) continue;
           const ans = al * F + be * G, f1 = F + be * G, f2 = al * (F + be * G);
           if (new Set([ans, f1, f2]).size < 3) continue;
           const lc = `${al === 1 ? "" : al === -1 ? "-" : al}f ${be < 0 ? "-" : "+"} ${Math.abs(be) === 1 ? "" : Math.abs(be)}g`;
@@ -581,7 +586,7 @@ export const EXERCICES = [
         if (mode === "produit") {
           const F = h.int(2, 5), G = h.int(2, 5);
           if (F === G) continue;
-          const ops = [{ t: "on ne peut pas conclure avec ces deux valeurs seulement", ok: true }, { t: `$${F * G}$ : le produit des deux intégrales`, fb: "Tu as multiplié les intégrales : l’intégrale d’un produit n’est pas le produit des intégrales.", erreur: "intégrale d’un produit prise pour le produit des intégrales" }, { t: `$${F + G}$ : la somme des deux intégrales`, fb: "Tu as ajouté les intégrales : c’est la somme $f + g$ qui s’intègre terme à terme, pas le produit $fg$.", erreur: "intégrale d’un produit prise pour le produit des intégrales" }];
+          const ops = [{ t: "on ne peut pas conclure avec ces deux valeurs seulement", ok: true }, { t: `$${F * G}$ : le produit des deux intégrales`, fb: "Tu as multiplié les intégrales : l’intégrale d’un produit n’est pas le produit des intégrales.", erreur: "intégrale d’un produit prise pour le produit des intégrales" }, { t: `$${F + G}$ : la somme des deux intégrales`, fb: "Tu as ajouté les intégrales : c’est la somme $f + g$ qui s’intègre terme à terme, pas le produit $fg$.", erreur: "intégrale d’un produit prise pour la somme des intégrales" }];
           return { enonce: `<p>$f$ et $g$ sont continues sur $[0 ; 1]$. On donne $\\displaystyle\\int_{0}^{1} f(x)\\,\\mathrm{d}x = ${F}$ et $\\displaystyle\\int_{0}^{1} g(x)\\,\\mathrm{d}x = ${G}$.</p>`,
             questions: [{ type: "qcm", q: "Que dire de $\\displaystyle\\int_{0}^{1} f(x)\\,g(x)\\,\\mathrm{d}x$ ?", sujet: "l’intégrale d’un produit n’est pas le produit des intégrales", options: h.melange(ops) }],
             correction: [{ t: "L’intégrale est linéaire : elle se comporte bien avec les sommes et les coefficients constants, pas avec les produits." }, { t: "Avec $f(x) = g(x) = x$, on a $\\displaystyle\\int_{0}^{1} x\\cdot x\\,\\mathrm{d}x = \\dfrac{1}{3}$, alors que le produit des intégrales vaut $\\dfrac{1}{4}$." }] };
@@ -593,14 +598,14 @@ export const EXERCICES = [
           const ko = inv ? "positif ou nul" : "négatif ou nul";
           const ops = inv
             ? [Op(`${ok}`, true), Op(`${ko}`, false, "Tu as appliqué la positivité sans regarder l’ordre des bornes : elle demande $a \\leq b$, et ici les bornes sont dans le désordre.", "positivité appliquée sans vérifier a ≤ b"), Op("nul", false, "Les bornes inversées ne rendent pas l’intégrale nulle : elles en changent le signe.", "bornes inversées prises pour une intégrale nulle")]
-            : [Op(`${ok}`, true), Op(`${ko}`, false, "Tu as lu la positivité à l’envers : si $f \\geq 0$ et $a \\leq b$, l’intégrale est positive ou nulle.", "positivité lue à l’envers"), Op("nul", false, "Une fonction positive peut avoir une intégrale non nulle : seule $f = 0$ donne $0$.", "bornes inversées prises pour une intégrale nulle")];
+            : [Op(`${ok}`, true), Op(`${ko}`, false, "Tu as lu la positivité à l’envers : si $f \\geq 0$ et $a \\leq b$, l’intégrale est positive ou nulle.", "positivité lue à l’envers"), Op("nul", false, "Une fonction positive peut avoir une intégrale non nulle : seule $f = 0$ donne $0$.", "intégrale d’une fonction positive prise pour nulle")];
           return { enonce: `<p>$f$ est continue et positive sur $[${a} ; ${b}]$.</p>`,
             questions: [{ type: "qcm", q: `Quel est le signe de $\\displaystyle\\int_{${lo}}^{${hi}} f(x)\\,\\mathrm{d}x$ ?`, sujet: "la positivité de l’intégrale et les bornes dans le bon sens", options: h.melange(ops.map((o) => ({ ...o, t: o.t }))) }],
             correction: inv ? [{ t: `Les bornes sont dans le désordre : $\\displaystyle\\int_{${b}}^{${a}} f = -\\int_{${a}}^{${b}} f$.` }, { t: `Comme $${a} \\leq ${b}$ et $f \\geq 0$, $\\displaystyle\\int_{${a}}^{${b}} f \\geq 0$ : l’intégrale demandée est négative ou nulle.` }] : [{ t: `$${a} \\leq ${b}$ et $f \\geq 0$ sur $[${a} ; ${b}]$ : l’intégrale est positive ou nulle.` }] };
         }
         if (mode === "ordre") {
           const a = h.int(-2, 1), b = a + h.int(1, 3);
-          const ops = [Op("$\\displaystyle\\int_{" + b + "}^{" + a + "} f \\geq \\int_{" + b + "}^{" + a + "} g$", true), Op("$\\displaystyle\\int_{" + b + "}^{" + a + "} f \\leq \\int_{" + b + "}^{" + a + "} g$", false, "Tu as appliqué l’ordre sans regarder les bornes : il demande $a \\leq b$. Ici les bornes sont inversées, ce qui renverse l’inégalité.", "positivité appliquée sans vérifier a ≤ b"), Op("on ne peut pas comparer ces deux intégrales", false, "On peut comparer : $f \\leq g$ sur $[" + a + " ; " + b + "]$ donne $\\displaystyle\\int_{" + a + "}^{" + b + "} f \\leq \\int_{" + a + "}^{" + b + "} g$, puis on inverse les bornes.", "ordre jugé inutilisable quand les bornes sont inversées")];
+          const ops = [Op("$\\displaystyle\\int_{" + b + "}^{" + a + "} f \\geq \\int_{" + b + "}^{" + a + "} g$", true), Op("$\\displaystyle\\int_{" + b + "}^{" + a + "} f \\leq \\int_{" + b + "}^{" + a + "} g$", false, "Tu as appliqué l’ordre sans regarder les bornes : il demande $a \\leq b$. Ici les bornes sont inversées, ce qui renverse l’inégalité.", "ordre appliqué sans vérifier a ≤ b"), Op("on ne peut pas comparer ces deux intégrales", false, "On peut comparer : $f \\leq g$ sur $[" + a + " ; " + b + "]$ donne $\\displaystyle\\int_{" + a + "}^{" + b + "} f \\leq \\int_{" + a + "}^{" + b + "} g$, puis on inverse les bornes.", "ordre jugé inutilisable quand les bornes sont inversées")];
           return { enonce: `<p>$f$ et $g$ sont continues sur $[${a} ; ${b}]$, et $f(x) \\leq g(x)$ pour tout $x$ de $[${a} ; ${b}]$.</p>`,
             questions: [{ type: "qcm", q: `Comment comparer $\\displaystyle\\int_{${b}}^{${a}} f(x)\\,\\mathrm{d}x$ et $\\displaystyle\\int_{${b}}^{${a}} g(x)\\,\\mathrm{d}x$ ?`, sujet: "comparer deux intégrales par l’ordre des fonctions", options: h.melange(ops) }],
             correction: [{ tex: `\\int_{${a}}^{${b}} f \\leq \\int_{${a}}^{${b}} g`, r: `L’ordre, avec $${a} \\leq ${b}$.` }, { t: "Inverser les bornes change le signe des deux intégrales : l’inégalité se renverse." }] };
@@ -611,8 +616,8 @@ export const EXERCICES = [
         if (new Set([ans, w1, w2]).size < 3) continue;
         const lc = `${al}f + g`;
         return { enonce: `<p>$f$ et $g$ sont continues sur $[0 ; 1]$. On donne $\\displaystyle\\int_{0}^{1} \\left(${lc}\\right)(x)\\,\\mathrm{d}x = ${S}$ et $\\displaystyle\\int_{0}^{1} f(x)\\,\\mathrm{d}x = ${Fv}$.</p>`,
-          questions: [{ type: "qcm", q: "En déduire $\\displaystyle\\int_{0}^{1} g(x)\\,\\mathrm{d}x$.", sujet: "déduire une intégrale de la linéarité", options: h.melange([Op(String(ans), true), Op(String(w1), false, `Tu as oublié le coefficient $${al}$ de $f$ : $\\int ${al}f = ${al}\\int f = ${al * Fv}$.`, "coefficient de f oublié en déduisant ∫ g"), Op(String(w2), false, "Tu as ajouté $" + al * Fv + "$ au lieu de le retrancher : $\\int g = \\int (" + lc + ") - " + al + "\\int f$.", "coefficient mis sur toute la combinaison")].map((o) => ({ ...o, t: `$${o.t}$` }))) }],
-          correction: [{ tex: `\\int_{0}^{1} g = \\int_{0}^{1} \\left(${lc}\\right) - ${al}\\int_{0}^{1} f`, r: "La linéarité, dans l’autre sens." }, { tex: `= ${S} - ${al}\\times${sg(Fv)} = ${ans}`, r: "On remplace par les valeurs données." }] };
+          questions: [{ type: "qcm", q: "En déduire $\\displaystyle\\int_{0}^{1} g(x)\\,\\mathrm{d}x$.", sujet: "déduire une intégrale de la linéarité", options: h.melange([Op(String(ans), true), Op(String(w1), false, `Tu as oublié le coefficient $${al}$ de $f$ : $\\int ${al}f = ${al}\\int f = ${al * Fv}$.`, "coefficient de f oublié en déduisant ∫ g"), Op(String(w2), false, "Tu as ajouté $" + al * Fv + "$ au lieu de le retrancher : $\\int g = \\int (" + lc + ") " + (al < 0 ? "+ " + (-al) : "- " + al) + "\\int f$.", "signe de la soustraction inversé")].map((o) => ({ ...o, t: `$${o.t}$` }))) }],
+          correction: [{ tex: `\\int_{0}^{1} g = \\int_{0}^{1} \\left(${lc}\\right) ${al < 0 ? `+ ${-al}` : `- ${al}`}\\int_{0}^{1} f`, r: "La linéarité, dans l’autre sens." }, { tex: `= ${S} ${al < 0 ? "+" : "-"} ${Math.abs(al)}\\times${sg(Fv)} = ${ans}`, r: "On remplace par les valeurs données." }] };
       }
       throw new Error(ECHEC);
     },
@@ -624,12 +629,12 @@ export const EXERCICES = [
     titre: "L’aire d’un domaine",
     niveau: 3,
     capacites: CAP_AIRE,
-    erreurs: ["intégrale signée prise pour l’aire", "valeur absolue de l’intégrale globale, sans découper", "morceau du domaine oublié", "ordre des courbes inversé", "aire entre deux courbes prise pour la somme des aires", "courbe du dessous oubliée", "aire laissée en unités d’aire", "une seule unité de longueur utilisée", "somme des unités à la place du produit", "morceau admis pris avec son signe", "Chasles lue comme une addition"],
+    erreurs: ["intégrale signée prise pour l’aire", "valeur absolue de l’intégrale globale, sans découper", "morceau du domaine oublié", "aire entre deux courbes prise pour la somme des aires", "courbe du dessous oubliée", "borne inférieure remplacée par 0", "aire laissée en unités d’aire", "une seule unité de longueur utilisée", "somme des unités à la place du produit", "morceau admis pris avec son signe", "Chasles lue comme une addition"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const mode = h.pick(["signe", "signe", "courbes", "courbes", "cm", "cm", "synthese"]);
         const Op = (t, ok, fb, erreur) => (ok ? { t, ok: true } : { t, fb, erreur });
-        const ua = (q) => `$${q.tex()}$ unités d’aire`;
+        const ua = (q) => `$${q.tex()}$ u.a.`;
         if (mode === "signe" || mode === "courbes") {
           // f − g = k(x − r)(x − s), une seule racine r dans ]a ; b[ (signe) ou aucune (courbes, deux fois sur trois)
           const a = h.int(-3, 0), b = a + h.int(3, 5), changement = mode === "signe" ? true : h.int(0, 2) === 0;
@@ -637,7 +642,8 @@ export const EXERCICES = [
           const rr = changement ? Q(Math.round(r * 2), 2) : Q(r), s = changement ? (h.int(0, 1) ? Q(b + h.int(1, 2)) : Q(a - h.int(1, 2))) : Q(b + 1 + h.int(0, 1));
           const k = h.pick([-3, -2, -1, 1, 2, 3]);
           if (changement && (rr.v <= a || rr.v >= b)) continue;
-          const kf = Q(k), rb = changement ? frTex(rr.v, 1).replace(/\{,\}0$/, "") : "";
+          const kf = Q(k), rb = changement ? rr.tex() : "";
+          const fact = (r) => (r.n === 0 ? "x" : `x ${plus(r.neg())}`);
           const dif = polyMul([rr.neg(), Q(1)], [s.neg(), Q(1)]).map((c) => c.mul(kf));      // f − g
           const Dif = polyInt(dif);
           const I = (u, w) => polyEvalFr(Dif, w).sub(polyEvalFr(Dif, u));
@@ -651,7 +657,7 @@ export const EXERCICES = [
             enonce = `<p>Soit $f(x) = ${polyTex(dif)}$. On note $\\mathcal{D}$ le domaine limité par la courbe de $f$, l’axe des abscisses et les droites $x = ${a}$ et $x = ${b}$. Le repère est orthonormé.</p>`;
             qtxt = "Quelle est l’aire de $\\mathcal{D}$ ?";
             const ab = (x) => (x.n < 0 ? x.neg() : x);
-            ops = [Op(ua(aire), true), Op(`$${total.tex()}$ unités d’aire`, false, `Tu as donné l’intégrale $\\int_{${a}}^{${b}} f$, qui compte en négatif le morceau où $f \\leq 0$. Une aire se compte en positif : on découpe où $f$ change de signe.`, "intégrale signée prise pour l’aire"), Op(`$${ab(total).tex()}$ unités d’aire`, false, `Tu as pris la valeur absolue de l’intégrale globale : les deux morceaux se compensent en partie. Il faut découper en $${rr.tex()}$ et compter chaque morceau en positif.`, "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ unités d’aire`, false, "Tu as oublié un morceau : le domaine a deux parties, de part et d’autre de la racine.", "morceau du domaine oublié")];
+            ops = [Op(ua(aire), true), Op(`$${total.tex()}$ u.a.`, false, `Tu as donné l’intégrale $\\int_{${a}}^{${b}} f$, qui compte en négatif le morceau où $f \\leq 0$. Une aire se compte en positif : on découpe où $f$ change de signe.`, "intégrale signée prise pour l’aire"), Op(`$${ab(total).tex()}$ u.a.`, false, `Tu as pris la valeur absolue de l’intégrale globale : les deux morceaux se compensent en partie. Il faut découper en $${rr.tex()}$ et compter chaque morceau en positif.`, "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié un morceau : le domaine a deux parties, de part et d’autre de la racine.", "morceau du domaine oublié")];
             corr = [{ tex: `\\int_{${a}}^{${rb}} f = ${p1.tex()},\\quad \\int_{${rb}}^{${b}} f = ${p2.tex()}`, r: `$f$ change de signe en $${rb}$ : on découpe.` }, { tex: `\\mathcal{A} = \\left|${p1.tex()}\\right| + \\left|${p2.tex()}\\right| = ${aire.tex()}`, r: "Chaque morceau compte en positif." }];
           } else {
             // courbes : f(x) = g(x) + k(x − r)(x − s) avec g droite
@@ -664,13 +670,14 @@ export const EXERCICES = [
             const somme = polyEvalFr(polyInt(fpol.map((c, i) => c.add(g[i] || Q(0)))), Q(b)).sub(polyEvalFr(polyInt(fpol.map((c, i) => c.add(g[i] || Q(0)))), Q(a)));
             const sousF = polyEvalFr(polyInt(fpol), Q(b)).sub(polyEvalFr(polyInt(fpol), Q(a))), sousG = polyEvalFr(polyInt(g), Q(b)).sub(polyEvalFr(polyInt(g), Q(a)));
             if (changement) {
-              ops = [Op(ua(aire), true), Op(`$${total.tex()}$ unités d’aire`, false, "Tu as donné l’intégrale de $f - g$ sur tout l’intervalle : les deux courbes se croisent dans l’intervalle, et la différence change de signe. Il faut découper au point d’intersection.", "intégrale signée prise pour l’aire"), Op(`$${ab(total).tex()}$ unités d’aire`, false, "Tu as pris la valeur absolue de l’intégrale globale sans découper : les deux morceaux se compensent en partie.", "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ unités d’aire`, false, "Tu as oublié un morceau : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié")];
-              corr = [{ tex: `f(x) - g(x) = ${polyTex(dif)} = ${k}\\left(x - ${rr.tex()}\\right)\\left(x - ${s.tex()}\\right)`, r: `Les courbes se croisent en $x = ${rr.tex()}$ dans $[${a} ; ${b}]$.` }, { tex: `\\mathcal{A} = \\left|${p1.tex()}\\right| + \\left|${p2.tex()}\\right| = ${aire.tex()}`, r: "On découpe au point d’intersection, chaque morceau en positif." }];
+              ops = [Op(ua(aire), true), Op(`$${total.tex()}$ u.a.`, false, "Tu as donné l’intégrale de $f - g$ sur tout l’intervalle : les deux courbes se croisent dans l’intervalle, et la différence change de signe. Il faut découper au point d’intersection.", "intégrale signée prise pour l’aire"), Op(`$${ab(total).tex()}$ u.a.`, false, "Tu as pris la valeur absolue de l’intégrale globale sans découper : les deux morceaux se compensent en partie.", "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié un morceau : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié")];
+              corr = [{ tex: `f(x) - g(x) = ${polyTex(dif)} = ${cf(kf)}\\left(${fact(rr)}\\right)\\left(${fact(s)}\\right)`, r: `Les courbes se croisent en $x = ${rr.tex()}$ dans $[${a} ; ${b}]$.` }, { tex: `\\mathcal{A} = \\left|${p1.tex()}\\right| + \\left|${p2.tex()}\\right| = ${aire.tex()}`, r: "On découpe au point d’intersection, chaque morceau en positif." }];
             } else {
               const dessus = total.n > 0;
               const wrong = (d) => ({ ...d });
-              const sensInv = total.neg();
-              ops = [Op(ua(aire), true), Op(`$${sensInv.tex()}$ unités d’aire`, false, "Tu as retranché la courbe du dessus à celle du dessous : une aire ne peut pas être négative. Il faut la courbe du dessus moins celle du dessous.", "ordre des courbes inversé"), Op(`$${somme.tex()}$ unités d’aire`, false, "Tu as additionné les deux courbes : l’aire entre deux courbes est une différence, pas une somme.", "aire entre deux courbes prise pour la somme des aires"), Op(`$${(dessus ? sousF : sousG).tex()}$ unités d’aire`, false, "Tu as pris l’aire sous la courbe du dessus seulement : il faut retrancher celle de la courbe du dessous.", "courbe du dessous oubliée")];
+              const partiel = (() => { const v = I(Q(0), Q(b)); return v.n < 0 ? v.neg() : v; })();
+              if (a === 0 || partiel.eq(aire) || partiel.n === 0) continue;
+              ops = [Op(ua(aire), true), Op(`$${partiel.tex()}$ u.a.`, false, `Tu as pris $0$ pour borne inférieure au lieu de $${a}$ : le domaine est limité par la droite $x = ${a}$.`, "borne inférieure remplacée par 0"), Op(`$${somme.tex()}$ u.a.`, false, "Tu as additionné les deux courbes : l’aire entre deux courbes est une différence, pas une somme.", "aire entre deux courbes prise pour la somme des aires"), Op(`$${(dessus ? sousF : sousG).tex()}$ u.a.`, false, "Tu as pris l’aire sous la courbe du dessus seulement : il faut retrancher celle de la courbe du dessous.", "courbe du dessous oubliée", "borne inférieure remplacée par 0")];
               corr = [{ tex: `f(x) - g(x) = ${polyTex(dif)}`, r: `Elle garde le même signe sur $[${a} ; ${b}]$ : ${dessus ? "la courbe de $f$ est au-dessus" : "la courbe de $g$ est au-dessus"}.` }, { tex: `\\mathcal{A} = \\left|\\int_{${a}}^{${b}} \\left(f(x) - g(x)\\right)\\mathrm{d}x\\right| = ${aire.tex()}`, r: "Le dessus moins le dessous." }];
             }
             if (!changement && (sousF.eq(sousG))) continue;
@@ -685,7 +692,7 @@ export const EXERCICES = [
           const u = i * j, ans = I0.mul(Q(u)), sans = I0, seul = I0.mul(Q(i)), somme = I0.mul(Q(i + j));
           const toutes = [ans, sans, seul, somme];
           if (new Set(toutes.map((x) => `${x.n}/${x.d}`)).size < 4) continue;
-          return { enonce: `<p>Le plan est rapporté à un repère ${i === j ? "orthonormé" : "orthogonal"} $(O ; \\vec{\\imath}, \\vec{\\jmath})$ avec $\\|\\vec{\\imath}\\| = ${i}$ cm et $\\|\\vec{\\jmath}\\| = ${j}$ cm. $\\mathcal{D}$ est le domaine limité par la courbe $(C)$, la droite $(\\Delta)$ et les droites $x = 0$ et $x = 1$. On a établi que $\\displaystyle\\int_{0}^{1} \\left(f(x) - g(x)\\right)\\mathrm{d}x = ${I0.tex()}$, avec $f(x) \\geq g(x)$ sur $[0 ; 1]$.</p>`,
+          return { enonce: `<p>Le plan est rapporté à un repère ${i === j ? "orthonormé" : "orthogonal"} $(O ; \\vec{\\imath}, \\vec{\\jmath})$ avec $\\|\\vec{\\imath}\\| = ${i}$ cm et $\\|\\vec{\\jmath}\\| = ${j}$ cm. $\\mathcal{D}$ est le domaine limité par la courbe $(C)$ de $f$, la droite $(\\Delta)$ d’équation $y = g(x)$ et les droites $x = 0$ et $x = 1$. On a établi que $\\displaystyle\\int_{0}^{1} \\left(f(x) - g(x)\\right)\\mathrm{d}x = ${I0.tex()}$, avec $f(x) \\geq g(x)$ sur $[0 ; 1]$.</p>`,
             questions: [{ type: "qcm", q: "Calculer en $\\mathrm{cm}^{2}$ l’aire du domaine $\\mathcal{D}$.", sujet: "convertir une aire en cm²", options: h.melange([Op(`$${ans.tex()}\\ \\mathrm{cm}^{2}$`, true), Op(`$${sans.tex()}\\ \\mathrm{cm}^{2}$`, false, "Tu as laissé l’aire en unités d’aire : l’intégrale donne des unités d’aire, qu’il faut convertir en $\\mathrm{cm}^{2}$.", "aire laissée en unités d’aire"), Op(`$${seul.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as multiplié par une seule unité, ${i} cm. Une unité d’aire est un rectangle de ${i} cm sur ${j} cm.`, "une seule unité de longueur utilisée"), Op(`$${somme.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as additionné les deux unités : ${i} + ${j}. L’aire d’un rectangle est le produit de ses côtés.`, "somme des unités à la place du produit")]) }],
             correction: [{ t: `$f(x) \\geq g(x)$ sur $[0 ; 1]$ : l’aire est $\\displaystyle\\int_{0}^{1} \\left(f(x) - g(x)\\right)\\mathrm{d}x = ${I0.tex()}$ unités d’aire.` }, { tex: `1\\ \\text{u.a.} = ${i}\\times${j} = ${u}\\ \\mathrm{cm}^{2}`, r: "L’unité d’aire est celle du rectangle construit sur les deux unités." }, { tex: `\\mathcal{A} = ${I0.tex()}\\times${u} = ${ans.tex()}\\ \\mathrm{cm}^{2}`, r: "On convertit à la toute fin." }] };
         }
@@ -694,10 +701,11 @@ export const EXERCICES = [
         const a = h.int(-1, 1), c = a + h.int(1, 2), b = c + h.int(1, 2), i = h.int(1, 3), j = h.int(1, 3);
         if (i * j === 1 || Sv.v >= P.v || Sv.v === P.v - 1) continue;
         const u = i * j, rest = Sv.sub(P), aire = P.sub(rest), ans = aire.mul(Q(u));
-        const faux1 = Sv.mul(Q(u)), faux2 = P.add(rest.n < 0 ? rest.neg() : rest).mul(Q(u)), faux3 = P.add(Sv).mul(Q(u)), faux4 = aire;
+        const abs = (x) => (x.n < 0 ? x.neg() : x);
+        const faux1 = abs(Sv).mul(Q(u)), faux2 = P.add(rest.n < 0 ? rest.neg() : rest).mul(Q(u)), faux3 = P.add(abs(P.add(Sv))).mul(Q(u)), faux4 = aire;
         const tout = [ans, faux1, faux3, faux4];
         if (new Set(tout.map((x) => `${x.n}/${x.d}`)).size < 4 || aire.n <= 0) continue;
-        return { enonce: `<p>Le plan est rapporté à un repère orthogonal $(O ; \\vec{\\imath}, \\vec{\\jmath})$ avec $\\|\\vec{\\imath}\\| = ${i}$ cm et $\\|\\vec{\\jmath}\\| = ${j}$ cm. $f$ est continue sur $[${a} ; ${b}]$ ; on lit sur sa courbe que $f \\geq 0$ sur $[${a} ; ${c}]$ et $f \\leq 0$ sur $[${c} ; ${b}]$. On a établi que $\\displaystyle\\int_{${a}}^{${c}} f(x)\\,\\mathrm{d}x = ${P.tex()}$ et $\\displaystyle\\int_{${a}}^{${b}} f(x)\\,\\mathrm{d}x = ${Sv.tex()}$.</p>`,
+        return { enonce: `<p>Le plan est rapporté à un repère ${i === j ? "orthonormé" : "orthogonal"} $(O ; \\vec{\\imath}, \\vec{\\jmath})$ avec $\\|\\vec{\\imath}\\| = ${i}$ cm et $\\|\\vec{\\jmath}\\| = ${j}$ cm. $f$ est continue sur $[${a} ; ${b}]$ ; on lit sur sa courbe que $f \\geq 0$ sur $[${a} ; ${c}]$ et $f \\leq 0$ sur $[${c} ; ${b}]$. On a établi que $\\displaystyle\\int_{${a}}^{${c}} f(x)\\,\\mathrm{d}x = ${P.tex()}$ et $\\displaystyle\\int_{${a}}^{${b}} f(x)\\,\\mathrm{d}x = ${Sv.tex()}$.</p>`,
           questions: [{ type: "qcm", q: `Calculer en $\\mathrm{cm}^{2}$ l’aire du domaine limité par la courbe de $f$, l’axe des abscisses et les droites $x = ${a}$ et $x = ${b}$.`, sujet: "une aire en cm² quand f change de signe", options: h.melange([Op(`$${ans.tex()}\\ \\mathrm{cm}^{2}$`, true), Op(`$${faux1.tex()}\\ \\mathrm{cm}^{2}$`, false, "Tu as converti l’intégrale sur tout l’intervalle, qui compte en négatif le morceau où $f \\leq 0$. Une aire se compte en positif : on découpe en $" + c + "$.", "intégrale signée prise pour l’aire"), Op(`$${faux3.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as calculé $\\int_{${c}}^{${b}} f$ comme une somme : par Chasles, $\\int_{${c}}^{${b}} f = \\int_{${a}}^{${b}} f - \\int_{${a}}^{${c}} f$, une différence.`, "Chasles lue comme une addition"), Op(`$${faux4.tex()}\\ \\mathrm{cm}^{2}$`, false, "Tu as laissé l’aire en unités d’aire : il reste à convertir avec $\\|\\vec{\\imath}\\| \\times \\|\\vec{\\jmath}\\|$.", "aire laissée en unités d’aire")]) }],
           correction: [{ tex: `\\int_{${c}}^{${b}} f = \\int_{${a}}^{${b}} f - \\int_{${a}}^{${c}} f = ${Sv.tex()} - ${P.tex()} = ${rest.tex()}`, r: "Chasles, pour le morceau où $f \\leq 0$." }, { tex: `\\mathcal{A} = ${P.tex()} + \\left|${rest.tex()}\\right| = ${aire.tex()}\\ \\text{u.a.}`, r: "Chaque morceau compte en positif." }, { tex: `1\\ \\text{u.a.} = ${i}\\times${j} = ${u}\\ \\mathrm{cm}^{2},\\quad \\mathcal{A} = ${ans.tex()}\\ \\mathrm{cm}^{2}`, r: "On convertit à la toute fin." }] };
       }
@@ -736,7 +744,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["SM"],
     capacites: CAP_SM,
-    erreurs: ["la dérivée de f écrite à la place d’une primitive", "division par r au lieu de r + 1", "exposant monté sans diviser par r + 1", "logarithme forcé : ln(1 + x²) pour 1/(1 + x²)", "f évaluée aux bornes au lieu de la primitive", "arctan c lu comme c"],
+    erreurs: ["division par r au lieu de r + 1", "exposant monté sans diviser par r + 1", "logarithme forcé : ln(1 + x²) pour 1/(1 + x²)", "autre angle usuel pris pour arctan c", "arctan c lu comme c"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const Op = (t, ok, fb, erreur) => (ok ? { t, ok: true } : { t, fb, erreur });
@@ -754,11 +762,10 @@ export const EXERCICES = [
           const ops = [Op(`$${F}$`, true),
             Op(`$${coT(Q(1).div(r))}${pw(R)}$`, false, `Tu as divisé par $r = ${r.tex()}$ au lieu de $r + 1 = ${R.tex()}$ : la primitive de $x^{r}$ est $\\dfrac{x^{r+1}}{r+1}$.`, "division par r au lieu de r + 1"),
             Op(`$${pw(R)}$`, false, `Tu as monté l’exposant sans diviser par $r + 1 = ${R.tex()}$ : $\\left(x^{r+1}\\right)' = (r+1)x^{r}$.`, "exposant monté sans diviser par r + 1")];
-          if (f1) ops.push(Op(`$${coT(r)}${pw(r.sub(Q(1)))}$`, false, "Tu as dérivé $f$ au lieu de chercher une primitive.", "la dérivée de f écrite à la place d’une primitive"));
           if (new Set(ops.map((o) => o.t)).size !== ops.length) continue;
           const Idom = f1 ? "]0 ; +\\infty[" : "\\mathbb{R}";
           return { enonce: `<p>Soit $f$ la fonction définie sur $${Idom}$ par $f(x) = ${fT}$.</p>`,
-            questions: [{ type: "qcm", q: `Déterminer une primitive de $f$ sur $${Idom}$.`, sujet: "la primitive de x^r", options: h.melange(ops.slice(0, 3)) }],
+            questions: [{ type: "qcm", q: `Déterminer une primitive de $f$ sur $${Idom}$.`, sujet: "la primitive de x^r", options: h.melange(ops) }],
             correction: [{ tex: `F(x) = ${F}`, r: f1 ? "Une primitive de $x^{r}$ est $\\dfrac{x^{r+1}}{r+1}$, pour $r \\neq -1$." : "$f = u'u^{r}$ avec $u = x^{2} + 1 > 0$ : une primitive est $\\dfrac{u^{r+1}}{r+1}$." }, { tex: `F'(x) = ${fT} = f(x)`, r: "On vérifie en dérivant." }] };
         }
         // (b) ∫₀^c k/(1 + x²) dx = k arctan c
@@ -766,8 +773,8 @@ export const EXERCICES = [
         const cT = ["\\dfrac{1}{\\sqrt{3}}", "1", "\\sqrt{3}"][cc], c2 = [Q(1, 3), Q(1), Q(3)][cc], at = [Q(1, 6), Q(1, 4), Q(1, 3)][cc];
         const kT = k === 1 ? "" : String(k), kpi = (q) => { const m = q.mul(Q(k)); return m.d === 1 ? `${m.n === 1 ? "" : m.n}\\pi` : `${m.n === 1 ? "" : m.n}\\dfrac{\\pi}{${m.d}}`.replace(/^\\dfrac/, "\\dfrac"); };
         const piT = (q) => { const m = q.mul(Q(k)); return m.d === 1 ? `${m.n === 1 ? "" : m.n}\\pi` : `\\dfrac{${m.n === 1 ? "" : m.n}\\pi}{${m.d}}`; };
-        const ans = piT(at), ln = `${kT}\\ln ${c2.add(Q(1)).tex()}`, fb = Q(1).div(c2.add(Q(1))).sub(Q(1)).mul(Q(k)), valc = cc === 0 ? `${kT}\\dfrac{1}{\\sqrt{3}}` : cc === 1 ? `${k}` : `${kT}\\sqrt{3}`;
-        const ops = [Op(`$${ans}$`, true), Op(`$${ln}$`, false, "Tu as forcé la forme $\\dfrac{u'}{u}$ : pour obtenir $\\ln(1 + x^{2})$, il faudrait $2x$ au numérateur. Ici la primitive est $k\\arctan x$.", "logarithme forcé : ln(1 + x²) pour 1/(1 + x²)"), Op(`$${fb.tex()}$`, false, "Tu as évalué $f$ aux bornes : $f(c) - f(0)$. Il faut évaluer la primitive $k\\arctan x$.", "f évaluée aux bornes au lieu de la primitive"), Op(`$${valc}$`, false, `Tu as lu $\\arctan ${cT}$ comme $${cT}$ : c’est un angle, celui dont la tangente vaut $${cT}$.`, "arctan c lu comme c")];
+        const ans = piT(at), ln = `${kT}\\ln ${c2.add(Q(1)).tex()}`, autre = [Q(1, 3), Q(1, 2), Q(1, 6)][cc], valc = cc === 0 ? `\\dfrac{${k}}{\\sqrt{3}}` : cc === 1 ? `${k}` : `${kT}\\sqrt{3}`;
+        const ops = [Op(`$${ans}$`, true), Op(`$${ln}$`, false, "Tu as forcé la forme $\\dfrac{u'}{u}$ : pour obtenir $\\ln(1 + x^{2})$, il faudrait $2x$ au numérateur. Ici la primitive est $k\\arctan x$.", "logarithme forcé : ln(1 + x²) pour 1/(1 + x²)"), Op(`$${piT(autre)}$`, false, `Tu as pris un autre angle usuel : $\\arctan ${cT}$ est l’angle dont la tangente vaut $${cT}$, et ce n’est pas celui-là.`, "autre angle usuel pris pour arctan c"), Op(`$${valc}$`, false, `Tu as lu $\\arctan ${cT}$ comme $${cT}$ : c’est un angle, celui dont la tangente vaut $${cT}$.`, "arctan c lu comme c")];
         if (new Set(ops.map((o) => o.t)).size !== ops.length) continue;
         return { enonce: `<p>On rappelle que $\\arctan'(x) = \\dfrac{1}{1 + x^{2}}$. Calculer $\\displaystyle\\int_{0}^{${cT}} \\dfrac{${k}}{1 + x^{2}}\\,\\mathrm{d}x$.</p>`,
           questions: [{ type: "qcm", q: "Que vaut cette intégrale ?", sujet: "la primitive de 1/(1 + x²) : arctan", options: h.melange(ops) }],
