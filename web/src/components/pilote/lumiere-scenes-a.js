@@ -336,7 +336,7 @@ scene("corde", {
       return;
     }
     if (sav) {
-      /* l'angle est agrandi pour qu'on le voie : 0,010 rad se dessine à 0,12 rad */
+      /* l'angle est agrandi pour qu'on le voie : 0,015 rad se dessine à 0,12 rad */
       const x0 = 130, x1 = 850, y0 = 330, dr = 0.12, yh = y0 - (x1 - x0) * Math.tan(dr);
       setL(A.svAx, x0, y0, x1, y0); setL(A.svRay, x0, y0, x1, yh); setL(A.svScr, x1, y0 - 150, x1, y0 + 150);
       const arc = []; for (let k = 0; k <= 10; k++) { const q = (dr * k) / 10; arc.push([x0 + 260 * Math.cos(q), y0 - 260 * Math.sin(q)]); }

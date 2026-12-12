@@ -44,10 +44,10 @@ export const indiceDe = (v) => C / v;
 export const vDe = (n) => C / n;
 
 /* ---------- ce qu'il faut savoir : tan θ ≈ θ ---------- */
-export const SAV = { D: 2.0, theta: 0.010 };
-SAV.dist = SAV.D * SAV.theta;                              // 0,020 m = 2,0 cm
-SAV.fauxDeg = SAV.D * Math.tan((SAV.theta * Math.PI) / 180);   // 3,5·10⁻⁴ m : θ lu en degrés, 0,035 cm
-SAV.fauxDiv = SAV.D / SAV.theta;                           // 200 m
+export const SAV = { D: 2.0, theta: 0.015 };
+SAV.dist = SAV.D * SAV.theta;                              // 0,030 m = 3,0 cm
+SAV.fauxDeg = SAV.D * Math.tan((SAV.theta * Math.PI) / 180);   // 5,2·10⁻⁴ m : θ lu en degrés, 0,052 cm
+SAV.fauxDiv = SAV.D / SAV.theta;                           // 133 m
 
 /* ---------- l'énigme : la fente qu'on referme ---------- */
 export const LAM = 600e-9, LAM_B = 450e-9;

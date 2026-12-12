@@ -131,7 +131,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { sg: 1 }, d: 900 }],
         ...VF([
           [`${svDist} cm`, true, `Oui : *D*·*θ* = ${svD} × ${svTh} = ${svDist3} m.`],
-          [`${svFD} cm`, false, "Tu as lu 0,010 comme des degrés : la calculatrice était en mode degrés. Ici, *θ* est en radians.", "Multiplie *D* par *θ* ; vérifie le mode de la calculatrice."],
+          [`${svFD} cm`, false, `Tu as lu ${svTh} comme des degrés : la calculatrice était en mode degrés. Ici, *θ* est en radians.`, "Multiplie *D* par *θ* ; vérifie le mode de la calculatrice."],
           [`${svFV} m`, false, "Tu as divisé *D* par *θ*. La distance à l’axe est *D* multiplié par *θ*.", "Multiplie *D* par *θ* ; vérifie le mode de la calculatrice."],
         ]),
         apres: { html: `<p><i>D</i>·<i>θ</i> = ${svD} × ${svTh} = ${svDist3} m. Calculatrice en radians.</p>` },
@@ -208,7 +208,6 @@ return monterLecon(root, (ctx) => {
       text: [],
       deriv: [
         { tex: tx`\text{visible : }${spB}\ \mathrm{nm}\ \text{(violet) à }${spH}\ \mathrm{nm}\ \text{(rouge)}`, alt: `visible : ${spB} nm (violet) à ${spH} nm (rouge)`, r: "le [[spectre|spectre visible]] : chaque radiation a sa longueur d’onde dans le vide, *λ*_{0}" },
-        { tex: tx`\begin{aligned}\lambda_0<${spB}\ \mathrm{nm}&:\ \text{ultraviolet}\\ \lambda_0>${spH}\ \mathrm{nm}&:\ \text{infrarouge}\end{aligned}`, alt: `λ₀ < ${spB} nm : ultraviolet ; λ₀ > ${spH} nm : infrarouge`, r: "en deçà, l’ultraviolet ; au-delà, l’infrarouge" },
       ],
       verifie: {
         label: `Une radiation de *λ*_{0} = ${spT} nm est…`,
@@ -218,7 +217,7 @@ return monterLecon(root, (ctx) => {
           ["ultraviolet", false, "Tu as lu « ultra » comme « au-delà » en longueur d’onde. L’ultraviolet est en deçà du violet : *λ*_{0} plus petite.", `Compare ${spT} nm à la borne du rouge.`],
           ["visible", false, "Tu as pris toute longueur d’onde de quelques centaines de nanomètres pour du visible. Le visible a ses bornes.", `Compare ${spT} nm à la borne du rouge.`],
         ]),
-        apres: { html: `<p>${spT} nm est au-delà de ${spH} nm : infrarouge, invisible. La couleur d’une radiation se repère par <i>λ</i><sub>0</sub>, dans le vide.</p>` },
+        apres: { tex: [[tx`\begin{aligned}\lambda_0<${spB}\ \mathrm{nm}&:\ \text{ultraviolet}\\ \lambda_0>${spH}\ \mathrm{nm}&:\ \text{infrarouge}\end{aligned}`, `λ₀ < ${spB} nm : ultraviolet ; λ₀ > ${spH} nm : infrarouge`]], html: `<p>${spT} nm est au-delà de ${spH} nm : infrarouge, invisible. La couleur d’une radiation se repère par <i>λ</i><sub>0</sub>, dans le vide.</p>` },
       } },
 
     /* ===== 4. L'éventail derrière la fente (5 étapes) ===== */
