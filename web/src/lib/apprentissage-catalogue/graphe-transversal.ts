@@ -49,6 +49,7 @@ export const MATIERES: Record<string, Matiere> = {
   "lois-de-newton": "physique",
   tvi: "maths",
   reciproque: "maths",
+  "ln-fonction": "maths",
   "ondes-progressives": "physique",
   "ondes-periodiques": "physique",
   "complexes-2": "maths",
