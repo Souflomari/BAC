@@ -7,7 +7,7 @@
  * freine), ce que fait une force (chronophotographie : la vitesse change dans le sens de la force), le virage (a⃗ ≠ 0⃗ à vitesse
  * constante), la deuxième loi (la masse, un banc, les dimensions, un rappel), la troisième loi, la méthode (plan
  * horizontal, force coupée), le plan incliné (composantes, équation, R, x(t), pente de x = f(t²)), retour à l'énigme,
- * deux sujets du bac (2024 R commenté, 2022 R à compléter), le bilan (quatre copies fautives).
+ * deux sujets du bac (2024 R commenté, 2022 R à compléter), le bilan (quatre copies d’élèves).
  *
  * Les scènes vivent dans lois-de-newton-scenes-{a,b,c}.js, les données sourcées et les calculs dans
  * lois-de-newton-outils.js : AUCUN nombre affiché n'est écrit à la main ici. Le déroulé, les paris et les dérivations
@@ -634,42 +634,42 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 11. Bilan (5 étapes) ===== */
     { cle: "q1", beat: 11, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "le signe de P_x sur un axe montant",
-      text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
+      text: ["Une copie : voici sa phrase.", { t: "Que penses-tu de cette copie ?", fort: true }],
       verifie: {
         ...VF([
           ["le signe : *P*_{x} = −*m*·*g*·sin *α*", true, "Oui : *P⃗* descend, l’axe monte, la coordonnée est négative."],
           ["la fonction : *P*_{x} = *m*·*g*·cos *α*", false, "Le long du plan, c’est bien sin α : la fonction est juste. C’est le signe qui change sur un axe montant.", "À α = 0, le poids tire-t-il le long du plan ?"],
-          ["aucune : *P*_{x} vaut toujours *m*·*g*·sin *α*", false, "Le signe dépend du sens de l’axe. Sur un axe qui monte, *P⃗* descend : sa coordonnée est négative.", "*P⃗* et l’axe ont-ils le même sens ?"],
+          ["aucune erreur : *P*_{x} vaut toujours *m*·*g*·sin *α*", false, "Le signe dépend du sens de l’axe. Sur un axe qui monte, *P⃗* descend : sa coordonnée est négative.", "*P⃗* et l’axe ont-ils le même sens ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
     { cle: "q2", beat: 11, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "la pente de x = f(t²)",
-      text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
+      text: ["Une copie : voici sa phrase.", { t: "Que penses-tu de cette copie ?", fort: true }],
       verifie: {
         ...VF([
           [`la pente vaut *a*/2 : *a* = ${cq2a} ${ua}`, true, `Oui : *x* = ½·*a*·*t*², donc *a* = 2 × ${cq2} = ${cq2a} ${ua}.`],
           [`la pente vaut 2*a* : *a* = ${cq2f} ${ua}`, false, "Tu as divisé la pente par 2 ; il fallait la doubler. La pente de *x* en fonction de *t*² est *a*/2.", "Dans x = ½·a·t², quel est le coefficient de t² ?"],
-          ["aucune : la pente est l’accélération", false, "La pente vaut *a*/2, pas *a* : *x* = ½·*a*·*t*² donne un coefficient ½.", "Quel est le coefficient de t² dans x = ½·a·t² ?"],
+          ["aucune erreur : la pente est l’accélération", false, "La pente vaut *a*/2, pas *a* : *x* = ½·*a*·*t*² donne un coefficient ½.", "Quel est le coefficient de t² dans x = ½·a·t² ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
     { cle: "q3", beat: 11, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "R_N sur un plan incliné",
-      text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
+      text: ["Une copie : voici sa phrase.", { t: "Que penses-tu de cette copie ?", fort: true }],
       verifie: {
         ...VF([
           ["il faut *R*_{N} = *m*·*g*·cos *α*", true, "Oui : sur Oy, *R*_{N} compense la composante perpendiculaire, *m*·*g*·cos *α*."],
           ["il faut *R*_{N} = *m*·*g*·sin *α*", false, "sin α est la composante le long du plan. *R*_{N} compense la composante perpendiculaire, en cos α.", "Quelle composante du poids est perpendiculaire au plan ?"],
-          ["aucune : *R*_{N} compense le poids", false, "*R*_{N} compense le poids seulement sur un plan horizontal. Sur un plan incliné, elle compense la composante perpendiculaire.", "À α ≠ 0, le poids est-il perpendiculaire au plan ?"],
+          ["aucune erreur : *R*_{N} compense le poids", false, "*R*_{N} compense le poids seulement sur un plan horizontal. Sur un plan incliné, elle compense la composante perpendiculaire.", "À α ≠ 0, le poids est-il perpendiculaire au plan ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
     { cle: "q4", beat: 11, scene: "quiz", set: { qi: 3, rv: 0 }, sujet: "x = ½·a·t² depuis le repos",
-      text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
+      text: ["Une copie : voici sa phrase.", { t: "Que penses-tu de cette copie ?", fort: true }],
       verifie: {
         ...VF([
           [`il faut *x* = ½·*a*·*t*² : ${cq4x} m`, true, `Oui : *x* = ½ × ${cq4a} × ${cq4t}² = ${cq4x} m.`],
           [`il faut *x* = *a*·*t* : ${cq4v} m`, false, "*a*·*t* est la vitesse, pas la position. La position s’obtient en dérivant à l’envers : ½·*a*·*t*².", "Quelle est l’unité de a·t ?"],
-          ["aucune : *x* = *a*·*t*² depuis le repos", false, "Il manque le ½ : la dérivée de *a*·*t*² vaut 2*a*·*t*, pas *a*·*t*.", "Dérive a·t² : retrouves-tu la vitesse a·t ?"],
+          ["aucune erreur : *x* = *a*·*t*² depuis le repos", false, "Il manque le ½ : la dérivée de *a*·*t*² vaut 2*a*·*t*, pas *a*·*t*.", "Dérive a·t² : retrouves-tu la vitesse a·t ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },

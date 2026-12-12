@@ -72,7 +72,7 @@ export const TRANSMISSION: CatalogueLecon = {
     "bac-q1": { capacites: DEUX, juste: 0, options: [{ t: "les deux gènes sont sur le même", e: "aucune" }, { t: "F1 homogène : les gènes sont ind", e: "aucune" }, { t: "il faut un test-cross pour le sa", e: "aucune" }] },
     "bac-q2": { capacites: DEUX, juste: 0, options: [{ t: "vg⁺ b⁺ // vg b", e: "aucune" }, { t: "vg⁺ b⁺ // vg⁺ b⁺", e: "trans.phenotype-genotype" }, { t: "vg⁺//vg b⁺//b", e: "aucune" }] },
     "bac-gametes": { capacites: CARTE, juste: 0, options: [{ t: "9,5 %", e: "aucune" }, { t: "19 %", e: "trans.recombines-moitie" }, { t: "48 %", e: "aucune" }] },
-    "bac-erreur": { capacites: DEUX, juste: 0, options: [{ t: "les gènes sont liés : les parent", e: "aucune" }, { t: "il fallait ½ et ½ : deux gamètes", e: "aucune" }, { t: "aucune, si l’échiquier est bien", e: "aucune" }] },
+    "bac-erreur": { capacites: DEUX, juste: 0, options: [{ t: "les gènes sont liés : les parent", e: "aucune" }, { t: "il fallait ½ et ½ : deux gamètes", e: "aucune" }, { t: "aucune erreur, si l’échiquier es", e: "aucune" }] },
     "bac-2": { capacites: DEUX, juste: 0, options: [{ t: "¼ R/ D/ ; ¼ R/ d/ ; ¼ r/ D/ ; ¼", e: "aucune" }, { t: "½ R/ D/ ; ½ r/ d/ (gènes liés)", e: "aucune" }, { t: "½ R/ ; ½ r/ ; ½ D/ ; ½ d/", e: "aucune" }] },
     "bac-2-cases": { capacites: UN, juste: 0, options: [{ t: "les 4 cases D//D", e: "aucune" }, { t: "les 4 cases d//d", e: "aucune" }, { t: "la seule case R//R D//D", e: "aucune" }] },
     "bac-2-suite": { capacites: DEUX, juste: 0, options: [{ t: "6/12 [R, D] ; 3/12 [R, d] ; 2/12", e: "aucune" }, { t: "9/16 [R, D] ; 3/16 [R, d] ; 3/16", e: "aucune" }, { t: "6/16 [R, D] ; 3/16 [R, d] ; 2/16", e: "inattention" }] },

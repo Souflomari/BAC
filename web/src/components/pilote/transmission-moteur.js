@@ -393,11 +393,11 @@ const STEPS = [
     [pc(SV22_D, 0), false, `Tu as donné la part des deux gamètes recombinés ensemble. Chacun en a la moitié : ${fr(SV22_REC, 1)} %.`, "Combien de gamètes recombinés se partagent ce pourcentage ?"],
     [pc(SV22.corps, 0), false, `Tu as lu la position d’un locus comme une distance. La distance est l’écart des deux positions : ${SV22.ailes} − ${SV22.corps}.`, "La distance est-elle une position ou un écart ?"]]) } },
 { cle: "bac-erreur", beat: 8, scene: "bac", set: { doc: 1, e1: 1, ex2: 0 }, sujet: "ne pas écrire quatre gamètes à ¼ pour des gènes liés",
-  text: ["Une copie écrit : « Gamètes de B : ¼ vg⁺ b⁺, ¼ vg⁺ b, ¼ vg b⁺, ¼ vg b. »", { t: "Où est l’erreur ?", fort: true }],
+  text: ["Une copie écrit : « Gamètes de B : ¼ vg⁺ b⁺, ¼ vg⁺ b, ¼ vg b⁺, ¼ vg b. »", { t: "Que penses-tu de cette copie ?", fort: true }],
   verifie: { apres: { html: `La mise en page du corrigé : parents, phénotypes, génotypes, gamètes, échiquier (0,5 pt), puis la conclusion (0,25 pt).${copieHTML()}` }, ...VF([
     ["les gènes sont liés : les parentaux sont majoritaires", true, `Oui : avec des gènes liés, les gamètes parentaux sont les plus nombreux, ${fr(SV22_PAR, 1)} % chacun. Quatre gamètes à ¼, c’est le cas de gènes indépendants.`],
     ["il fallait ½ et ½ : deux gamètes seulement", false, "Deux gamètes seulement voudraient dire aucun crossing-over. Le croisement 2 donne quatre phénotypes : il y a des recombinés.", "Le croisement 2 donne-t-il des recombinés ?"],
-    ["aucune, si l’échiquier est bien rempli", false, "Un échiquier juste sur des gamètes faux donne des proportions fausses. Les gamètes d’abord.", "Que devient l’échiquier si les gamètes sont faux ?"]]) } },
+    ["aucune erreur, si l’échiquier est bien rempli", false, "Un échiquier juste sur des gamètes faux donne des proportions fausses. Les gamètes d’abord.", "Que devient l’échiquier si les gamètes sont faux ?"]]) } },
 { cle: "bac-2", beat: 8, scene: "bac", set: { doc: 1, e1: 0, ex2: 1 }, ctl: "lignes", sujet: "écrire les gamètes de deux gènes indépendants",
   text: [`À toi : ${REF.svt24n}, question 3 (1,25 pt).`, "Réponses 1 et 2, données : les Dexter, pattes courtes, sont D//d (les D//D ne naissent pas) ; la F1 sans cornes est R//r.", "Troisième croisement : F1 sans cornes et Dexter, entre elles ; les deux gènes sont indépendants."],
   deriv: [{ tex: "", alt: "Ligne 1 : R//r D//d × R//r D//d.", h: "<b>Ligne 1</b>, les génotypes : R//r D//d × R//r D//d. (0,25 pt)", r: "Deux gènes indépendants : deux génotypes côte à côte." }],
