@@ -479,7 +479,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`√${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ≤ ${fr(T.IAF.borne, 2)}`, true, `Oui : ${inv(1 / T.IAF.k)} × ${fr(T.IAF.h, 1)} = ${fr(T.IAF.borne, 2)}. On borne sans calculer √${fr(T.IAF.x + T.IAF.h, 1)}.`],
-            [`√${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ≤ ${fr(T.IAF.h, 1)}`, false, `Tu as oublié la borne <i>k</i> : l’inégalité est |<i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>)| ≤ <i>k</i>|<i>b</i> − <i>a</i>|, avec <i>k</i> = ${inv(1 / T.IAF.k)}.`, "Où intervient la borne 1/6 de s′ ?"],
+            [`√${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} ≤ ${fr(T.IAF.borne * T.IAF.k, 3)}`, false, `Tu as multiplié deux fois par <i>k</i> : l’inégalité est |<i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>)| ≤ <i>k</i>|<i>b</i> − <i>a</i>|, avec <i>k</i> = ${inv(1 / T.IAF.k)} une seule fois. Et ${fr(T.IAF.borne * T.IAF.k, 3)} est plus petit que l’écart réel.`, "Combien de fois la borne k entre-t-elle dans l’inégalité ?"],
             [`√${fr(T.IAF.x + T.IAF.h, 1)} − ${ent(Math.sqrt(T.IAF.x))} = ${fr(T.IAF.borne, 2)}`, false, "Le théorème donne une inégalité, pas une égalité : c n’est pas connu, et la pente de la tangente en 9 est seulement un majorant.", "Le théorème donne une inégalité : c est-il connu ?"],
           ]),
           apres: { tex: [[`0\\le\\sqrt{${TN(T.IAF.x + T.IAF.h, 1)}}-3\\le\\dfrac{1}{6}\\times ${TN(T.IAF.h, 1)}=${TN(T.IAF.borne, 2)}`, `0 ≤ √${fr(T.IAF.x + T.IAF.h, 1)} − 3 ≤ (1/6) × ${fr(T.IAF.h, 1)} = ${fr(T.IAF.borne, 2)}`]], html: `On borne sans calculer √${fr(T.IAF.x + T.IAF.h, 1)}.` },

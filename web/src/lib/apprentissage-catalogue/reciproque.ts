@@ -55,7 +55,7 @@ export const RECIPROQUE: CatalogueLecon = {
     "rolle-fprime": { capacites: RO, juste: 0, options: [{ t: "Rolle à d′ sur [−1 ; 1]", e: "aucune" }, { t: "Rolle à d sur [−1 ; 1]", e: "rec.rolle-mauvaise-fonction" }, { t: "Rolle à d″ sur [−1 ; 1]", e: "rec.rolle-mauvaise-fonction" }] },
     "corde-pari": { capacites: [], juste: null, options: [{ t: "en x = 5/2, le milieu", e: "aucune" }, { t: "en un x de ]1 ; 5/2[", e: "aucune" }, { t: "en un x de ]5/2 ; 4[", e: "aucune" }] },
     "taf-encadre": { capacites: RO, juste: 0, options: [{ t: "t/(2√(1 + t)) < √(1 + t) − 1 < t", e: "aucune" }, { t: "t/2 < √(1 + t) − 1 < t/(2√(1 + t", e: "rec.bornes-inversees" }, { t: "√(1 + t) − 1 = t/(2√(1 + t/2))", e: "rec.c-au-milieu" }] },
-    "iaf-borne": { capacites: RO, juste: 0, options: [{ t: "√9,3 − 3 ≤ 0,05", e: "aucune" }, { t: "√9,3 − 3 ≤ 0,3", e: "rec.k-oublie" }, { t: "√9,3 − 3 = 0,05", e: "rec.c-calcule" }] },
+    "iaf-borne": { capacites: RO, juste: 0, options: [{ t: "√9,3 − 3 ≤ 0,05", e: "aucune" }, { t: "√9,3 − 3 ≤ 0,008", e: "rec.k-oublie" }, { t: "√9,3 − 3 = 0,05", e: "rec.c-calcule" }] },
     "valeur-abs": { capacites: RO, juste: 0, options: [{ t: "1/4", e: "aucune" }, { t: "1/16", e: "rec.borne-abs" }, { t: "−1/16", e: "rec.borne-abs" }] },
     "iaf-ecart": { capacites: RO, juste: 0, options: [{ t: "|w(un) − w(α)| ≤ ½|un − α|, par", e: "aucune" }, { t: "w(un) − w(α) ≤ ½(un − α), par l’", e: "rec.borne-abs" }, { t: "|w(un) − w(α)| = ½|un − α|, par", e: "rec.c-calcule" }] },
     "contraction-pari": { capacites: [], juste: null, options: [{ t: "au plus 1/512", e: "aucune" }, { t: "au plus 1/10", e: "aucune" }, { t: "au plus 1", e: "aucune" }] },
