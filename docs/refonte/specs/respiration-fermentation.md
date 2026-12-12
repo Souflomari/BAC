@@ -16,6 +16,7 @@
 > `docs/sujets/svt/energie.md` et relus par un second lecteur **avant d'écrire une ligne** de la partie 12 ou de
 > ces deux fiches (§10, q. 7). Les PDF des sujets SVT 2024 N et PC 2024 R sont ceux déjà cités dans
 > `meiose-fecondation-brassages.md` (l. 137-144, 216-223, 301) : il suffit d'y transcrire l'exercice énergie.
+> **Levée le 2026-12-12 (q. 7 appliquée) :** les exercices énergie de NS 32F 2024, NS 34F 2024 et RS 34F 2024, avec leurs corrigés et leurs blocs de Première partie, sont transcrits dans `docs/sujets/svt/energie.md` et vérifiés par un second lecteur (re-fetch indépendant, diff, figures mesurées). **Toute citation de la partie 12 et des deux fiches se recopie depuis ce fichier**, pas depuis ce plan. RA 34F 2026 et NS 32F 2026 : non trouvés (q. 11 reste ouverte). Doc. 5 de RS 34F : les 2 RH₂ de la glycolyse et de l'acétyl-CoA rejoignent la flèche du cycle ; « 12RH₂ » est le total.
 > **Partie 10** : bloquée à la mise en ligne tant que 2 860 kJ n'est pas lu dans une source d'examen (§9.3, B9).
 
 ---
