@@ -169,7 +169,7 @@ const LIST = {
           TX(p.hv > 0.5 ? "hauteur *x*²" : "hauteur", "x7", { at: [bx - 0.14, T.BANDE.haut / 2], anc: "end" }),
           TX(`${fracTxt(T.INT.v)}`, "x8", { at: [-0.14, (T.A(1) + T.A(2)) / 2], anc: "end", dy: 8 }),
           TX(`${fracTxt(T.CB.v)}`, "x9", { at: [0.36, (T.A(1) + T.A(2)) / 2 + T.CB.k], anc: "start", dy: 8 }),
-          TX("pente 1", "x10", { at: [cx, T.A(cx) + T.COPIES[2] * p.cp], dx: 30, dy: 46, anc: "start" })],
+          TX("pente 1", "x10", { at: [0.3, 3.2], anc: "start" })],
       };
     } },
   para1: { titre: (p) => p.t || "Descendre la parabole", sous: (p) => p.s || (p.dy < -0.98 ? "*f*(*x*) = *x*² − 1 sur [0 ; 1]" : "la parabole *y* = *x*²"), xl: "*x*", yl: "*y*",

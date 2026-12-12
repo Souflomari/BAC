@@ -41,6 +41,8 @@ const m=(tex,alt)=>M(tex,alt);
 const MD=(tex,alt)=>`<div class="formula"><span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span></div>`;
 const FR=x=>fracTxt(x);          // 7/3 ; −2/3
 const FT=x=>fracTex(x);          // \dfrac{7}{3}
+// « unité d’aire » au singulier sous 2, comme le français l’écrit ; l’option ne finit pas par « u.a. » : le lecteur ajoute son point
+const UAL=v=>Math.abs(v)>=2?'unités d’aire':'unité d’aire';
 const TF=x=>fracTex(x).replace('dfrac','tfrac');
 
 // le bilan : trois copies fautives
@@ -163,7 +165,7 @@ const STEPS=[
     apres:{tex:[[R`\left(-\dfrac1x\right)'=\dfrac1{x^{2}}`,'(−1/x)′ = 1/x²']],html:`(ln ${x2})′ = 2/${x_}, pas 1/${x2}.`}}},
 {cle:'table-nom',beat:4,scene:'aire',set:FAMFIN('inv2'),d:1,sujet:'la table des primitives usuelles',
   text:['Voici les primitives usuelles, chacune sur un intervalle où la fonction est définie.',`Sur ${CT}, sauf pour 1/${x_}, 1/√${x_} et ${sup(x_,I('n'))} avec ${I('n')} ≤ −2 : sur ]0 ; +∞[ ou sur ]−∞ ; 0[.`,{t:'Une primitive se vérifie en la dérivant.',fort:true}],
-  tex:[[R`\def\arraystretch{1.7}\begin{array}{ll} f(x) & \text{une primitive de }f\\ \hline a & ax\\ x^{n}\ (n\neq-1) & \dfrac{x^{n+1}}{n+1}\\ \dfrac1x & \ln x\\ \dfrac1{\sqrt{x}} & 2\sqrt{x}\\ e^{x} & e^{x}\\ \cos x & \sin x\\ \sin x & -\cos x \end{array}`,'a → ax ; xⁿ → xⁿ⁺¹/(n + 1) ; 1/x → ln x ; 1/√x → 2√x ; eˣ → eˣ ; cos x → sin x ; sin x → −cos x']]},
+  tex:[[R`\def\arraystretch{2.2}\begin{array}{ll} f(x) & \text{une primitive de }f\\ \hline a & ax\\ x^{n}\ (n\neq-1) & \dfrac{x^{n+1}}{n+1}\\ \dfrac1x & \ln x\\ \dfrac1{\sqrt{x}} & 2\sqrt{x}\\ e^{x} & e^{x}\\ \cos x & \sin x\\ \sin x & -\cos x \end{array}`,'a → ax ; xⁿ → xⁿ⁺¹/(n + 1) ; 1/x → ln x ; 1/√x → 2√x ; eˣ → eˣ ; cos x → sin x ; sin x → −cos x']]},
 {cle:'uprime-un',beat:4,scene:'aire',set:FAM('up3'),d:1,sujet:'la primitive de u′uⁿ',
   text:[{t:`Une primitive de ${m('f(x)=2x(x^{2}+1)^{3}','f(x) = 2x(x² + 1)³')} ? On pose :`,fort:true}],
   tex:[[R`u(x)=x^{2}+1`,'u(x) = x² + 1']],
@@ -175,7 +177,7 @@ const STEPS=[
     apres:{html:`2${x_} est ${u_}′, avec ${u_} = ${x2} + 1 : ${f_} = ${u_}′${u_}³.`}}},
 {cle:'formules-nom',beat:4,scene:'aire',set:FAMFIN('up3'),d:1,sujet:'les formules de primitives lues à l’envers',
   text:['Chaque ligne est une dérivée de la table du début, lue à l’envers.',`Sur un intervalle où ${u_} ne s’annule pas (${u_} > 0 pour √${u_}).`,{t:`Repère ${u_}, vérifie que ${u_}′ est là, ajuste la constante.`,fort:true}],
-  tex:[[R`\def\arraystretch{1.7}\begin{array}{ll} u'u^{n}\ (n\neq-1) & \dfrac{u^{n+1}}{n+1}\\ \dfrac{u'}{u^{2}} & -\dfrac1u\\ \dfrac{u'}{u} & \ln|u|\\ \dfrac{u'}{\sqrt{u}} & 2\sqrt{u}\\ u'e^{u} & e^{u}\\ u'\cos u & \sin u\\ u'\sin u & -\cos u \end{array}`,'u′uⁿ → uⁿ⁺¹/(n + 1) ; u′/u² → −1/u ; u′/u → ln|u| ; u′/√u → 2√u ; u′eᵘ → eᵘ ; u′ cos u → sin u ; u′ sin u → −cos u']]},
+  tex:[[R`\def\arraystretch{2.2}\begin{array}{ll} u'u^{n}\ (n\neq-1) & \dfrac{u^{n+1}}{n+1}\\ \dfrac{u'}{u^{2}} & -\dfrac1u\\ \dfrac{u'}{u} & \ln|u|\\ \dfrac{u'}{\sqrt{u}} & 2\sqrt{u}\\ u'e^{u} & e^{u}\\ u'\cos u & \sin u\\ u'\sin u & -\cos u \end{array}`,'u′uⁿ → uⁿ⁺¹/(n + 1) ; u′/u² → −1/u ; u′/u → ln|u| ; u′/√u → 2√u ; u′eᵘ → eᵘ ; u′ cos u → sin u ; u′ sin u → −cos u']]},
 {cle:'uprime-u',beat:4,scene:'aire',set:FAM('inv3'),d:1,sujet:'la primitive de u′/u et le domaine',
   text:[{t:`Une primitive de ${fx_} = 1/(${x_} − 3) sur ]−∞ ; 3[ ?`,fort:true}],
   pari:{...VF([
@@ -275,7 +277,7 @@ const STEPS=[
 
 /* ===== 7. les aires ===== */
 {cle:'aire-ua',beat:7,scene:'aire',set:Z('ua',{g1:1,b1:1,b2:1}),d:1,sujet:'convertir des unités d’aire en cm²',
-  text:[`Le repère est orthogonal : ${m(R`\|\vec{\imath}\|=${T.UA.i}\text{ cm},\ \|\vec{\jmath}\|=${T.UA.j}\text{ cm}`,`‖i‖ = ${ent(T.UA.i)} cm, ‖j‖ = ${ent(T.UA.j)} cm`)}.`,{t:`Une aire de ${ent(T.UA.n)} u.a. vaut…`,fort:true}],
+  text:[`Le repère est orthogonal : ${m(R`\|i\|=${T.UA.i}\text{ cm},\ \|j\|=${T.UA.j}\text{ cm}`,`‖i‖ = ${ent(T.UA.i)} cm, ‖j‖ = ${ent(T.UA.j)} cm`)}.`,{t:`Une aire de ${ent(T.UA.n)} u.a. vaut…`,fort:true}],
   pari:{...VF([
     [`${ent(T.UA.v)} cm²`,true,`Oui : 1 u.a. = ${ent(T.UA.i)} × ${ent(T.UA.j)} = ${ent(T.UA.u)} cm², donc ${ent(T.UA.n)} u.a. = ${ent(T.UA.v)} cm².`],
     [`${ent(T.UA.faux[0])} cm²`,false,`Tu as multiplié par une seule unité, ${ent(T.UA.i)} cm. Une unité d’aire est un rectangle de ${ent(T.UA.i)} cm sur ${ent(T.UA.j)} cm.`,`Combien de cm² dans le rectangle unité ?`],
@@ -285,17 +287,17 @@ const STEPS=[
 {cle:'aire-signe',beat:7,scene:'aire',set:Z('para1',{c1:1,dy:-1,l1:1,x4:1,t:'Un domaine sur [0 ; 2]',s:'*f*(*x*) = *x*² − 1'}),d:1,sujet:'l’aire d’un domaine où f change de signe',
   text:[`${m('f(x)=x^{2}-1','f(x) = x² − 1')} ; une primitive : ${m(R`F(x)=\dfrac{x^{3}}{3}-x`,'F(x) = x³/3 − x')}.`,{t:`L’aire entre la courbe, l’axe des abscisses et les droites ${x_} = 0, ${x_} = 2 ?`,fort:true}],
   pari:{...VF([
-    [`${ent(T.AS.aire)} u.a.`,true,`Oui : on découpe où ${f_} change de signe et on additionne les deux aires.`],
-    [`${FR(T.AS.globale)} u.a.`,false,`${FR(T.AS.globale)}, c’est ∫₀² ${f_} = ${F_}(2) − ${F_}(0) : le morceau sous l’axe a retranché son aire au lieu de l’ajouter. (C’est aussi l’aire du seul morceau sous l’axe : si c’est ton calcul, tu as oublié le morceau au-dessus.)`,`∫₀² f compte-t-il le morceau sous l’axe en positif ? Où f change-t-elle de signe ?`],
-    [`${FR(T.AS.oublie)} u.a.`,false,`Tu as compté la partie au-dessus de l’axe seulement. Il y a deux morceaux, et chacun compte en positif.`,`Il y a deux morceaux. Les as-tu comptés tous les deux, en positif ?`]]),
+    [`${ent(T.AS.aire)} ${UAL(T.AS.aire)}`,true,`Oui : on découpe où ${f_} change de signe et on additionne les deux aires.`],
+    [`${FR(T.AS.globale)} ${UAL(T.AS.globale)}`,false,`${FR(T.AS.globale)}, c’est ∫₀² ${f_} = ${F_}(2) − ${F_}(0) : le morceau sous l’axe a retranché son aire au lieu de l’ajouter. (C’est aussi l’aire du seul morceau sous l’axe : si c’est ton calcul, tu as oublié le morceau au-dessus.)`,`∫₀² f compte-t-il le morceau sous l’axe en positif ? Où f change-t-elle de signe ?`],
+    [`${FR(T.AS.oublie)} ${UAL(T.AS.oublie)}`,false,`Tu as compté la partie au-dessus de l’axe seulement. Il y a deux morceaux, et chacun compte en positif.`,`Il y a deux morceaux. Les as-tu comptés tous les deux, en positif ?`]]),
     reveal:[{p:{rn:1,sn:1},d:900},{p:{rp:1,sp:1},d:1200}],
     apres:{tex:[[R`${FT(-T.AS.neg)}+\left(${FT(T.FSIG(2))}-\left(${FT(T.FSIG(1))}\right)\right)=${FT(-T.AS.neg)}+${FT(T.AS.pos)}=${T.AS.aire}`,`${FR(-T.AS.neg)} + (${FR(T.FSIG(2))} − (${FR(T.FSIG(1))})) = ${FR(-T.AS.neg)} + ${FR(T.AS.pos)} = ${ent(T.AS.aire)}`]],html:'Une aire se compte en positif : on découpe où <i>f</i> change de signe et on prend l’opposé des morceaux sous l’axe.'}}},
 {cle:'entre-courbes',beat:7,scene:'aire',set:Z('x3',{c1:1,c2:1}),d:1,sujet:'l’aire entre deux courbes : le dessus moins le dessous',
   text:[`L’aire entre deux courbes et les droites ${x_}\u00a0=\u00a0${I('a')}, ${x_}\u00a0=\u00a0${I('b')} (${I('a')}\u00a0≤\u00a0${I('b')}) vaut ∫ₐᵇ (courbe du dessus − courbe du dessous) d${x_}, sur un intervalle où elles ne se croisent pas.`,{t:`Laquelle est au-dessus sur [0 ; 1] ? Quelle est l’aire ?`,fort:true}],
   pari:{...VF([
-    [`${FR(T.ENT.v)} u.a.`,true,`Oui : ${m(R`x-x^{3}=x(1-x^{2})\ge0`,'x − x³ = x(1 − x²) ≥ 0')} sur [0 ; 1], la droite est au-dessus.`],
-    [`${FR(T.ENT.faux[0])} u.a.`,false,`Tu as pris la courbe du dessous moins celle du dessus : une aire négative. Pour ${x_} = 1/2, ${x_} vaut 1/2 et ${sup(x_,3)} vaut 1/8.`,`Pour x = 1/2, compare x et x³.`],
-    [`${FR(T.ENT.faux[1])} u.a.`,false,`Tu as additionné les deux aires sous les courbes, ${FR(0.5)} et ${FR(0.25)} : l’aire entre deux courbes est une différence.`,`La région est-elle sous les deux courbes à la fois ?`]]),
+    [`${FR(T.ENT.v)} ${UAL(T.ENT.v)}`,true,`Oui : ${m(R`x-x^{3}=x(1-x^{2})\ge0`,'x − x³ = x(1 − x²) ≥ 0')} sur [0 ; 1], la droite est au-dessus.`],
+    [`${FR(T.ENT.faux[0])} ${UAL(T.ENT.faux[0])}`,false,`Tu as pris la courbe du dessous moins celle du dessus : une aire négative. Pour ${x_} = 1/2, ${x_} vaut 1/2 et ${sup(x_,3)} vaut 1/8.`,`Pour x = 1/2, compare x et x³.`],
+    [`${FR(T.ENT.faux[1])} ${UAL(T.ENT.faux[1])}`,false,`Tu as additionné les deux aires sous les courbes, ${FR(0.5)} et ${FR(0.25)} : l’aire entre deux courbes est une différence.`,`La région est-elle sous les deux courbes à la fois ?`]]),
     reveal:[{p:{r1:1},d:1200}],
     apres:{tex:[[R`\left[\dfrac{x^{2}}{2}-\dfrac{x^{4}}{4}\right]_0^1=${FT(0.5)}-${FT(0.25)}=${FT(T.ENT.v)}`,`[x²/2 − x⁴/4]₀¹ = ${FR(0.5)} − ${FR(0.25)} = ${FR(T.ENT.v)}`]]}}},
 {cle:'moyenne',beat:7,scene:'aire',set:Z('moy',{c1:1,r1:1}),d:1,sujet:'la valeur moyenne d’une fonction (pour aller plus loin)',
@@ -401,7 +403,7 @@ const STEPS=[
 {cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'passer de l’intégrale à l’aire quand f est négative',
   text:[`Trois copies fautives, pour finir. Une copie : « ${f_}(${x_}) = ${x_} − 2. ∫₀² ${f_}(${x_}) d${x_} = ${ent(Q1.v)}, donc l’aire du domaine limité par la courbe, l’axe des abscisses et les droites ${x_} = 0 et ${x_} = 2 vaut ${ent(Q1.v)} u.a. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    [`${f_} ≤ 0 sur [0 ; 2] : l’aire vaut ${ent(Q1.aire)} u.a.`,true,`Oui : ${f_} ≤ 0 sur [0 ; 2], l’intégrale est négative, l’aire est son opposée.`],
+    [`${f_} ≤ 0 sur [0 ; 2] : l’aire vaut ${ent(Q1.aire)} ${UAL(Q1.aire)}`,true,`Oui : ${f_} ≤ 0 sur [0 ; 2], l’intégrale est négative, l’aire est son opposée.`],
     [`aucune : une aire est égale à l’intégrale`,false,`Tu as pris l’intégrale pour l’aire. Sous l’axe, l’intégrale est négative ; l’aire est son opposée.`,`Une aire peut-elle être négative ?`],
     [`l’intégrale vaut ${ent(-Q1.v)} : c’est ${F_}(0) − ${F_}(2)`,false,`Tu as inversé les bornes : ${F_}(2) − ${F_}(0) = ${ent(Q1.v)} est juste. C’est le passage de l’intégrale à l’aire qui manque.`,`F(b) − F(a) donne bien −2. Que faut-il faire de ce signe pour une aire ?`]])}},
 {cle:'q2',beat:11,scene:'quiz',set:{qi:1,rv:0},sujet:'l’intégrale d’un produit n’est pas le produit des intégrales',
@@ -412,7 +414,7 @@ const STEPS=[
     [`∫₀¹ (${x2} + 1) d${x_} est mal calculé : il vaut ${ent(Q2.faux)}`,false,`Tu as recalculé une intégrale juste : ∫₀¹ (${x2} + 1) d${x_} = ${FR(Q2.g2)}. C’est la manière de les combiner qui est fausse.`,`Calcule ∫₀¹ (x² + 1) dx : 1/3 + 1.`]]),
     apres:{html:`2${x_}(${x2} + 1) = ${u_}′${u_} : une primitive est (${x2} + 1)²/2, et l’intégrale vaut 2 − 1/2 = ${FR(Q2.vrai)}.`}}},
 {cle:'q3',beat:11,scene:'quiz',set:{qi:2,rv:0},sujet:'convertir une aire en cm² dans un repère orthogonal',
-  text:[`Une copie : « Le repère est orthogonal : ${m(R`\|\vec{\imath}\|`,'‖i‖')} = ${ent(Q3.i)} cm, ${m(R`\|\vec{\jmath}\|`,'‖j‖')} = ${ent(Q3.j)} cm. ∫₀¹ (e<sup>${x_}</sup> − ${x_}) d${x_} = e − ${FR(1.5)}, donc l’aire du domaine vaut (e − ${FR(1.5)}) cm². »`,{t:'Quelle est son erreur ?',fort:true}],
+  text:[`Une copie : « Le repère est orthogonal : ${m(R`\|i\|`,'‖i‖')} = ${ent(Q3.i)} cm, ${m(R`\|j\|`,'‖j‖')} = ${ent(Q3.j)} cm. ∫₀¹ (e<sup>${x_}</sup> − ${x_}) d${x_} = e − ${FR(1.5)}, donc l’aire du domaine vaut (e − ${FR(1.5)}) cm². »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     [`1 u.a. vaut ${ent(Q3.i)} × ${ent(Q3.j)} = ${ent(Q3.u)} cm² : l’aire vaut (${ent(Q3.u)}e − ${ent(Q3.u*1.5)}) cm²`,true,`Oui : 1 u.a. = ${ent(Q3.i)} cm × ${ent(Q3.j)} cm = ${ent(Q3.u)} cm², donc l’aire vaut ${ent(Q3.u)}(e − ${FR(1.5)}) ≈ ${z2(Q3.aire)} cm².`],
     [`aucune : une intégrale donne directement des cm²`,false,`Tu as pris l’unité d’aire pour le cm². Ici 1 u.a. = ${ent(Q3.u)} cm², pas 1 cm².`,`Une unité d’aire est le rectangle construit sur les deux unités des axes. Combien de cm² ?`],

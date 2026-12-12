@@ -194,8 +194,8 @@ ORD.faux = ORD.v2 * 0.5;                                                     // 
 verif(ORD.v3 < ORD.v2 && !proche(ORD.faux, ORD.v3) && Array.from({ length: 101 }, (_, i) => i / 100).every((x) => x ** 3 <= x ** 2 + 1e-12), "ordre : 1/4 ≤ 1/3 et x³ ≤ x² sur [0 ; 1]");
 
 /* ---------- 5. les aires ---------- */
-/** la norme d'un vecteur de base, dans le texte des scènes : barres, espace fine, lettre avec flèche */
-export const NI = "‖\u2009*ı⃗*\u2009‖", NJ = "‖\u2009*ȷ⃗*\u2009‖";
+/** la norme d'un vecteur de base, dans le texte des scènes : barres, espace fine, lettre en italique */
+export const NI = "‖\u2009*i*\u2009‖", NJ = "‖\u2009*j*\u2009‖";
 export const UA = { i: 2, j: 3, n: 5 };
 UA.u = UA.i * UA.j;                                                          // 6 cm² par unité d'aire
 UA.v = UA.n * UA.u;                                                          // 30
