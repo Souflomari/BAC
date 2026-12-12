@@ -42,7 +42,7 @@ function jeuTir(ctx, O, D) {
       case "table": return { k: 380, x0: 200, y0: 150 };
       case "19n": return { k: 30, x0: 130, y0: 380 };
       case "23r": return { k: 42, x0: 70, y0: 500 };
-      default: return p.h > 0.01 ? { k: 56, x0: 120, y0: 595 } : { k: 78, x0: 120, y0: 545 };
+      default: return p.h > 0.01 ? { k: 52, x0: 120, y0: 560 } : { k: 78, x0: 120, y0: 545 };
     }
   }
   const poly = (m, v, t0, t1, n = 64) => { const pts = []; for (let i = 0; i <= n; i++) { const [x, y] = m.pos(t0 + ((t1 - t0) * i) / n); pts.push([v.x0 + v.k * x, v.y0 - v.k * y]); } return ptsPath(pts); };
@@ -86,10 +86,10 @@ function jeuTir(ctx, O, D) {
         L(t.g23, "k-ink", 3, X0 - 20, Y0, 950, Y0);
         fleche(t.g23, "ink", 3).set(X0, Y0, X0, 300, 14); fleche(t.g23, "ink", 3).set(900, Y0, 956, Y0, 14);
         fleche(t.g23, "ink", 5).set(X0, Y0, X0 + 40, Y0, 11); fleche(t.g23, "ink", 5).set(X0, Y0, X0, Y0 - 40, 11);
-        lab(t.g23, X0 + 12, Y0 + 30, "*i⃗*", "nw-l s-ink", "start", 22); lab(t.g23, X0 - 14, Y0 - 30, "*j⃗*", "nw-l s-ink", "end", 22);
+        lab(t.g23, X0 + 12, Y0 + 30, "*i⃗*", "nw-l s-ink", "start", 22); lab(t.g23, X0 + 14, Y0 - 24, "*j⃗*", "nw-l s-ink", "start", 22);
         lab(t.g23, 964, Y0 - 10, "*x*", "nw-l s-ink", "end", 24); lab(t.g23, X0 + 12, 308, "*y*", "nw-l s-ink", "start", 24);
         lab(t.g23, X0 - 22, Y0 + 28, "O", "nw-l s-ink", "end", 24);
-        E("circle", { cx: X0, cy: Ya, r: 8, class: "s-ink" }, t.g23); lab(t.g23, X0 + 16, Ya - 12, "A", "nw-g s-ink", "start", 28);
+        E("circle", { cx: X0, cy: Ya, r: 8, class: "s-ink" }, t.g23); lab(t.g23, X0 + 16, Ya + 36, "A", "nw-g s-ink", "start", 28);
         L(t.g23, "k-dim", 3, X0, Ya, X0 + 150, Ya, { "stroke-dasharray": "9 8" });
         fleche(t.g23, "dim", 3).set(X0 - 30, Y0, X0 - 30, Ya, 11); fleche(t.g23, "dim", 3).set(X0 - 30, Ya, X0 - 30, Y0, 11);
         lab(t.g23, X0 - 42, (Y0 + Ya) / 2 + 8, "*h*", "nw-l s-ink", "end", 24);
@@ -98,7 +98,7 @@ function jeuTir(ctx, O, D) {
         fleche(t.g23, "dim", 3).set(Xf + 26, Y0, Xf + 26, Y0 - S23.Hf * k, 11); fleche(t.g23, "dim", 3).set(Xf + 26, Y0 - S23.Hf * k, Xf + 26, Y0, 11);
         lab(t.g23, Xf + 38, Y0 - 40, "*H*_{f}", "nw-l s-ink", "start", 24);
         [Xc, Xe].forEach((x) => L(t.g23, "k-ink", 4, x - 8, Y0 + 10, x + 8, Y0 - 10));
-        lab(t.g23, Xc + 4, Y0 + 32, "C", "nw-l s-ink", "start", 24); lab(t.g23, Xe, Y0 + 32, "E", "nw-l s-ink", "middle", 24);
+        lab(t.g23, Xc + 10, Y0 - 16, "C", "nw-l s-ink", "start", 24); lab(t.g23, Xe, Y0 - 18, "E", "nw-l s-ink", "middle", 24);
         const yd = Y0 + 80, yd2 = Y0 + 46;
         L(t.g23, "k-dim", 2.5, X0, Y0, X0, yd + 8, { "stroke-dasharray": "6 6" }); L(t.g23, "k-dim", 2.5, Xf, Y0, Xf, yd + 8, { "stroke-dasharray": "6 6" }); L(t.g23, "k-dim", 2.5, Xe, Y0, Xe, yd2 + 8, { "stroke-dasharray": "6 6" });
         fleche(t.g23, "dim", 3).set(X0, yd, Xf, yd, 11); fleche(t.g23, "dim", 3).set(Xf, yd, X0, yd, 11);
@@ -213,7 +213,7 @@ function jeuTir(ctx, O, D) {
       /* le point de départ A (O au sol) */
       const dep = [X(0), Y(p.h)];
       t.A.style.display = p.h > 0.01 && dc === "champ" ? "" : "none";
-      if (p.h > 0.01) { t.A.setAttribute("transform", `translate(${dep[0]} ${dep[1]})`); setT(t.Al, 16, -12); }
+      if (p.h > 0.01) { t.A.setAttribute("transform", `translate(${dep[0]} ${dep[1]})`); setT(t.Al, 14, 36); }
       t.g19.P.setAttribute("cx", X(m.portee).toFixed(1)); t.g19.P.setAttribute("cy", v.y0); setT(t.g19.Pl, X(m.portee), v.y0 + 32);
 
       /* trajectoires */
@@ -280,7 +280,9 @@ function jeuTir(ctx, O, D) {
           const [wx, wy, vv] = pos(ch), x = X(wx), y = Y(wy), ex = x + vv[0] * kv * ou(p.vv), ey = y - vv[1] * kv * ou(p.vv);
           t.va[i].set(x, y, ex, ey, 12); t.va[i].g.style.opacity = o;
           setFx(t.vl[i], i === NP ? "*v⃗*" : `*v⃗*_{${i}}`);
-          setT(t.vl[i], ex + 8, ey + (tab ? 6 : -10)); t.vl[i].style.opacity = ou(p.vv) > 0.97 ? 1 : 0;
+          t.vl[i].setAttribute("text-anchor", tab ? "end" : "start");
+          if (tab) setT(t.vl[i], (x + ex) / 2 - 12, (y + ey) / 2 + 34); else setT(t.vl[i], ex + 8, ey - 10);
+          t.vl[i].style.opacity = ou(p.vv) > 0.97 ? 1 : 0;
         } else { t.va[i].g.style.opacity = 0; t.vl[i].style.opacity = 0; }
         const dd = i < NP && dsl.includes(i) && i + 2 <= NT, od = dd ? ou(p.dv) * ou((nn - i - 2) * 12 + 1) : 0;
         if (dd && od > 0.01) {
@@ -352,8 +354,8 @@ function jeuTir(ctx, O, D) {
         setFx(t.ech.t, `échelle : ${txt} m·s^{−1}`); setT(t.ech.t, x1, yy - 22);
       }
       t.ech.style.opacity = sv ? 1 : 0;
-      setFx(t.sub, p.lect || ""); t.sub.style.opacity = p.lect ? 1 : 0;
-      setFx(t.chr, p.chrono || ""); setT(t.chr, tab ? 440 : 500, tab ? 560 : 168); t.chr.style.opacity = p.chrono ? 1 : 0;
+      setFx(t.sub, p.lect || ""); setT(t.sub, 500, tab ? 118 : 126); t.sub.style.opacity = p.lect ? 1 : 0;
+      setFx(t.chr, p.chrono || ""); setT(t.chr, tab ? 770 : 500, tab ? 330 : 168); t.chr.style.opacity = p.chrono ? 1 : 0;
     },
   };
 }

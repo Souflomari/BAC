@@ -61,10 +61,10 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les pièges du bilan (scène `quiz`) ---------- */
   const QUIZ = [
-    { titre: "Une copie", tag: "le signe de l’accélération", big: "Axe (O, *j⃗*) vers le haut. *a*_{y} = *g*,", sub: "donc *v*_{y} = *g*·*t* + *v*_{0}·sin α", r1: "*g⃗* pointe vers le bas, l’axe monte : *a*_{y} = −*g*", r2: "*v*_{y} = −*g*·*t* + *v*_{0}·sin α" },
-    { titre: "Une copie", tag: "le sommet", big: `Tir à *v*_{0} = ${c2v} m·s^{−1}, α = ${c2a}°. Au sommet,`, sub: "la vitesse est nulle : *v*_{x} = *v*_{y} = 0", r1: "seule *v*_{y} s’annule", r2: `*v* = *v*_{x} = *v*_{0}·cos α = ${c2x} m·s^{−1}` },
-    { titre: "Une copie", tag: "la portée et v₀", big: `On passe de *v*_{0} = ${cpV0} à ${cpV1} m·s^{−1}, même angle :`, sub: "la portée double", r1: "la portée varie comme *v*_{0}²", r2: `elle est multipliée par ${COPIE_Q3.k ** 2}` },
-    { titre: "Une copie", tag: "O au sol", big: `O au sol, départ en A à *h* = ${c4h} m.`, sub: "*y* = −½·*g*·*x*²/(*v*_{0}·cos α)² + *x*·tan α", r1: "en *x* = 0, *y* doit valoir *h*", r2: "il faut ajouter + *h*" },
+    { titre: "Une copie", tag: "", big: "Axe (O, *j⃗*) vers le haut. *a*_{y} = *g*,", sub: "donc *v*_{y} = *g*·*t* + *v*_{0}·sin α", r1: "*g⃗* pointe vers le bas, l’axe monte : *a*_{y} = −*g*", r2: "*v*_{y} = −*g*·*t* + *v*_{0}·sin α" },
+    { titre: "Une copie", tag: "", big: `Tir à *v*_{0} = ${c2v} m·s^{−1}, α = ${c2a}°. Au sommet,`, sub: "la vitesse est nulle : *v*_{x} = *v*_{y} = 0", r1: "seule *v*_{y} s’annule", r2: `*v* = *v*_{x} = *v*_{0}·cos α = ${c2x} m·s^{−1}` },
+    { titre: "Une copie", tag: "", big: `On passe de *v*_{0} = ${cpV0} à ${cpV1} m·s^{−1}, même angle :`, sub: "la portée double", r1: "la portée varie comme *v*_{0}²", r2: `elle est multipliée par ${COPIE_Q3.k ** 2}` },
+    { titre: "Une copie", tag: "", big: `O au sol, départ en A à *h* = ${c4h} m.`, sub: "*y* = −½·*g*·*x*²/(*v*_{0}·cos α)² + *x*·tan α", r1: "au départ, *y* doit valoir *h*", r2: "il faut ajouter + *h*" },
   ];
   const FIN = [
     ["Le poids ne change que la vitesse verticale.", "à l’horizontale, aucune force : la vitesse se conserve"],
@@ -161,7 +161,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { lien: 1 }, d: 1 }, { p: { n: N_ENIG }, d: 3400 }, { p: { chrono: `les deux touchent le sol à ${tChS} s` }, d: 1 }],
         ...BET([
           ["la balle lâchée", "Tu penses que la vitesse horizontale soutient la balle. Rien ne la porte : seul le poids agit, sur les deux."],
-          ["les deux en même temps", "À chaque éclair, les deux balles sont à la même hauteur : la vitesse horizontale ne change pas la chute.", 1],
+          ["les deux en même temps", "Elles touchent le sol ensemble : la vitesse horizontale ne change pas la chute.", 1],
           ["la balle lancée", "Tu penses que plus de vitesse fait tomber plus vite. Sa vitesse en plus est horizontale : elle ne touche pas à la chute."],
         ]),
         apres: { html: "<p>À chaque éclair, les deux balles sont à la même hauteur. Pourquoi ? C’est l’énigme de la leçon.</p>" },
@@ -193,10 +193,11 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Comme le palet poussé de côté : Δ*v⃗* a le sens de la force, ici le poids.</p>" },
       } },
     { cle: "chute-libre", beat: 2, scene: "mobile", set: TB({ tit: "La chute libre", sub: subTable, b2: 0, n: N_ENIG, vv: 1, vs: "24" }), sujet: "en chute libre, a⃗ = g⃗ : la masse ne joue pas",
-      text: ["Les sujets disent d’une telle balle qu’elle est en [[chutelibre|chute libre]].", "Une balle dix fois plus lourde est lancée de même."],
+      text: ["Dans les sujets, on dit d’un corps soumis à son seul poids qu’il est en [[chutelibre|chute libre]].", "Une balle dix fois plus lourde est lancée de même."],
       deriv: [
-        { tex: tx`\text{système : la balle ; référentiel terrestre supposé galiléen}`, alt: "système : la balle ; référentiel terrestre supposé galiléen", r: "la deuxième loi y vaut" },
-        { tex: tx`\text{l'air est négligé : la balle est en chute libre}`, alt: "l’air est négligé : la balle est en chute libre", r: "le mot des sujets : chute libre, soumise à son seul poids" },
+        { tex: tx`\text{système : la balle}`, alt: "système : la balle", r: "on pose le système" },
+        { tex: tx`\text{référentiel terrestre supposé galiléen}`, alt: "référentiel terrestre supposé galiléen", r: "la deuxième loi y vaut" },
+        { tex: tx`\text{l'air est négligé : la balle est en chute libre}`, alt: "l’air est négligé : la balle est en chute libre", r: "seul le poids reste" },
         { tex: tx`\sum\vec{F}=\vec{P}`, alt: "ΣF⃗ = P⃗", r: "une seule force" },
       ],
       pari: {
@@ -426,7 +427,7 @@ return monterLecon(root, (ctx) => {
     /* ===== 9. Au bac (7 étapes) ===== */
     { cle: "bac", beat: 9, scene: "mobile", set: TQ({ decor: "19n", v0: S19.V, al: S19.al, par: 1, v0a: 1, ang: 1, vlab: "*V⃗*_{C}", tit: "Sujet 2019 N, Ex. IV, partie II", sub: `α = ${s19a}° · *g* = ${fr(G, 0)} m·s^{−2}` }), sujet: "le premier geste : définir le système et le référentiel",
       text: ["« A un instant choisi comme nouvelle origine des dates (t = 0), le système (S) quitte le tremplin lors du passage de G par le point C avec une vitesse V_C formant un angle α = 18° avec l’horizontale. (S) retombe en une position où le point G se confond avec le point P. On suppose que le système n’est soumis qu’à son poids au cours de cette phase. »"],
-      html: () => `<blockquote class="cite"><p>Question 1 (${b19[0]} pt) : « En appliquant la deuxième loi de Newton, montrer que les équations différentielles vérifiées par les coordonnées x_G(t) et y_G(t) du centre d’inertie G dans le repère (C, i⃗₁, j⃗₁) s’écrivent ainsi : dx_G/dt = V_C.cosα et dy_G/dt = −g.t + V_C.sinα »</p></blockquote>`,
+      html: () => `<blockquote class="cite"><p>${ix(`Question 1 (${b19[0]} pt) : « En appliquant la deuxième loi de Newton, montrer que les équations différentielles vérifiées par les coordonnées x_G(t) et y_G(t) du centre d’inertie G dans le repère (C, `)}${mathe("\\vec{i_1}", "i₁")}, ${mathe("\\vec{j_1}", "j₁")}${ix(`) s’écrivent ainsi : dx_G/dt = V_C.cosα et dy_G/dt = −g.t + V_C.sinα »`)}</p></blockquote>`,
       pari: {
         label: "Question 1, premier geste ?",
         ...VF([
@@ -474,7 +475,8 @@ return monterLecon(root, (ctx) => {
     { cle: "bac2-ed", beat: 9, scene: "mobile", set: TQ({ decor: "23r", v0: S23.V0, al: S23.al, h: S23.h, v0a: 1, ang: 1, vlab: "*V⃗*_{0}", tit: "Sujet 2023 R, Ex. 4, partie I", sub: `*V*₀ = ${s23V} m·s^{−1} · α = ${s23a}° · *h* = ${s23h} m` }), sujet: "y(t) avec O au sol : + h",
       text: [`Question 1 (${b23[0]} pt) : « En appliquant la deuxième loi de Newton, établir les équations horaires x(t) et y(t) du mouvement de G. »`],
       deriv: [
-        { tex: tx`\text{système : le ballon ; référentiel terrestre considéré galiléen}`, alt: "système : le ballon ; référentiel terrestre considéré galiléen", r: "on pose le cadre" },
+        { tex: tx`\text{système : le ballon}`, alt: "système : le ballon", r: "on pose le système" },
+        { tex: tx`\text{référentiel terrestre considéré galiléen}`, alt: "référentiel terrestre considéré galiléen", r: "le cadre de la loi" },
         { tex: tx`\vec{a}_G=\vec{g}`, alt: "a⃗_G = g⃗", r: "le ballon est en chute libre" },
         { tex: tx`a_x=0\ ;\ a_y=-g`, alt: "a_x = 0 ; a_y = −g", r: "*g⃗* vers le bas, *j⃗* vers le haut" },
         { tex: tx`v_x=V_0\cos\alpha\ ;\ v_y=-g\,t+V_0\sin\alpha`, alt: "v_x = V₀·cos α ; v_y = −g·t + V₀·sin α", r: "les primitives, avec la vitesse à *t* = 0" },
@@ -551,7 +553,7 @@ return monterLecon(root, (ctx) => {
       text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
       verifie: {
         ...VF([
-          ["le + *h* manque : en *x* = 0, *y* doit valoir *h*", true, "Oui : O est au sol, le départ est à la hauteur *h*."],
+          ["le + *h* manque : au départ, *y* doit valoir *h*", true, "Oui : O est au sol, le départ est à la hauteur *h* : en *x* = 0, *y* vaut *h*."],
           ["le cos² est en trop : il faut *x*²/*v*_{0}²", false, "Le cos² est juste : la vitesse horizontale est *v*_{0}·cos α, élevée au carré.", "Quelle vitesse porte la balle à l’horizontale ?"],
           ["aucune : *h* ne compte qu’au départ", false, "Au départ, *x* = 0 : l’équation doit donner *y* = *h*, donc *h* y figure.", "Que vaut *y* en *x* = 0 dans la copie ?"],
         ]),

@@ -239,7 +239,7 @@ export const EXERCICES = [
       const forme = h.int(0, 3);
       if (forme === 0) {
         /* protocole : les facteurs de la trajectoire (TP 3) */
-        const qa = qcm(h, "Pour mettre en évidence l’influence de la vitesse initiale sur la portée, on fait varier…", "$v_0$ seulement, l’angle et la masse restant fixes",
+        const qa = qcm(h, "Pour mettre en évidence l’influence de la vitesse initiale sur la portée, on fait varier…", "$v_0$ seulement, le reste fixe",
           [{ t: "$v_0$ et $\\alpha$ ensemble", fb: "Deux facteurs changés ensemble ne permettent pas d’attribuer l’effet : on en fait varier un seul.", erreur: "deux facteurs changés ensemble" },
             { t: "la masse, qui fixe la portée", fb: "En chute libre, la masse ne change pas la trajectoire : elle se simplifie dans $m\\,\\vec a=m\\,\\vec g$.", erreur: "la masse change la trajectoire" }], "faire varier un seul facteur");
         const qb = qcm(h, "On remplace la balle par une balle dix fois plus lourde, lancée de même. La trajectoire…", "ne change pas",
