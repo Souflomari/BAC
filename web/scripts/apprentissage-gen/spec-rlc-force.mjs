@@ -41,16 +41,17 @@ export default {
     },
     "force-phase": {
       "2π oublié": "rlcf.deux-pi-oublie", "τ/T inversé": "-", "constante de temps prise pour le décalage horaire": "rlcf.tau-constante-temps",
-      "période lue sur une demi-période": "i", "avance et retard confondus": "-",
+      "période lue sur une demi-période": "i", "avance et retard confondus": "-", "période non convertie": "i", "décalage ignoré": "-",
     },
     "force-impedance": {
-      "valeurs maximale et efficace mêlées": "rlcf.max-efficace-meles", "Z = R + r hors résonance": "rlcf.z-egale-rt", "valeur efficace prise pour le maximum": "rlcf.efficace-maximum",
+      "valeurs maximale et efficace mêlées": "rlcf.max-efficace-meles", "Z = R + r hors résonance": "rlcf.z-egale-rt", "tension donnée pour l’impédance": "rlcf.efficace-maximum", "Z hors résonance reprise à la résonance": "rlcf.z-independante-n",
       "unité de l’impédance": "-", "résistance de la bobine oubliée": "rl.r-oubliee", "impédance nulle à la résonance": "rlcf.intensite-infinie",
     },
     "force-resonance": {
       "fréquence propre prise pour celle du courant": "rlcf.freq-propre-courant", "les deux fréquences mêlées": "rlcf.freq-propre-courant", "excitateur et résonateur échangés": "-",
       "N₀ prise pour dépendante de R": "rlcf.n0-depend-r", "u et i en quadrature à la résonance": "rlcf.quadrature-resonance", "intensité infinie à la résonance": "rlcf.intensite-infinie",
       "tensions efficaces additionnées": "rlcf.tensions-additionnees",
+      "opposition de phase à la résonance": "rlcf.quadrature-resonance", "intensité nulle à la résonance": "-", "surtension prise pour une erreur de mesure": "rlcf.tensions-additionnees",
     },
     "force-bande": {
       "I₀ lue au mauvais endroit": "i", "bande lue à I₀/2": "rlcf.bande-i0-sur-2", "demi-bande prise pour ΔN": "rlcf.demi-bande", "Q = ΔN/N₀": "rlcf.q-inverse",
@@ -68,7 +69,7 @@ export default {
     },
     "force-bobine": {
       "préfixe non converti": "i", "π² oublié": "i", "résistance de la bobine oubliée": "rl.r-oubliee", "u et i en quadrature à la résonance": "rlcf.quadrature-resonance",
-      "Q = ΔN/N₀": "rlcf.q-inverse", "Q prise indépendante de R": "rlcf.q-independant-r",
+      "Q = ΔN/N₀": "rlcf.q-inverse", "Q prise indépendante de R": "rlcf.q-independant-r", "I₀ lue au mauvais endroit": "i",
     },
   },
 };
