@@ -607,7 +607,7 @@ export function monterPilote(root) {
         text: [`Ligne 3 écrite : <i>f</i>″(${x_})/(${x_} − <i>x</i><sub>0</sub>) &gt; 0 pour tout ${x_} ≠ <i>x</i><sub>0</sub> de [0, 1].`, { t: "Quelle est la conclusion de 3-c ?", fort: true }],
         pari: {
           ...VF([
-            [`<i>f</i>″(${x_}) &lt; 0 avant <i>x</i><sub>0</sub>, &gt; 0 après : <i>f</i>″ change de signe en <i>x</i><sub>0</sub>, I est un point d’inflexion`, true, `Oui : le quotient est positif, donc <i>f</i>″(${x_}) a le signe de ${x_} − <i>x</i><sub>0</sub> : négatif avant <i>x</i><sub>0</sub>, positif après.`],
+            [`<i>f</i>″ &lt; 0 avant <i>x</i><sub>0</sub>, <i>f</i>″ &gt; 0 après : I est un point d’inflexion`, true, `Oui : le quotient est positif, donc <i>f</i>″(${x_}) a le signe de ${x_} − <i>x</i><sub>0</sub> : négatif avant <i>x</i><sub>0</sub>, positif après.`],
             [`<i>f</i>″(<i>x</i><sub>0</sub>) = 0 : <i>f</i>″ s’annule en <i>x</i><sub>0</sub>, donc I est un point d’inflexion`, false, `Tu as pris l’annulation de <i>f</i>″ pour suffisante : <i>f</i>(${x_}) = ${x_}⁴ a <i>f</i>″(0) = 0 sans point d’inflexion. Il faut que <i>f</i>″ change de signe.`, `<i>f</i>(${x_}) = ${x_}⁴ : <i>f</i>″(0) = 0. Y a-t-il un point d’inflexion en 0 ?`],
             [`<i>f</i>″(${x_}) &gt; 0 de part et d’autre de <i>x</i><sub>0</sub> : I est un point d’inflexion`, false, `Tu as lu le quotient positif comme le signe de <i>f</i>″ : pour ${x_} &lt; <i>x</i><sub>0</sub>, ${x_} − <i>x</i><sub>0</sub> est négatif, donc <i>f</i>″(${x_}) l’est aussi.`, `Si ${x_} &lt; x₀, quel est le signe de x − x₀ ? Et celui de f″(x) ?`],
           ]),
