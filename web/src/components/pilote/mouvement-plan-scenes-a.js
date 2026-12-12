@@ -355,7 +355,7 @@ function jeuTir(ctx, O, D) {
       }
       t.ech.style.opacity = sv ? 1 : 0;
       setFx(t.sub, p.lect || ""); setT(t.sub, 500, tab ? 118 : 126); t.sub.style.opacity = p.lect ? 1 : 0;
-      setFx(t.chr, p.chrono || ""); setT(t.chr, tab ? 770 : 500, tab ? 330 : 168); t.chr.style.opacity = p.chrono ? 1 : 0;
+      setFx(t.chr, p.chrono || ""); setT(t.chr, tab ? 930 : 500, tab ? 330 : 168); t.chr.setAttribute("text-anchor", tab ? "end" : "middle"); t.chr.style.opacity = p.chrono ? 1 : 0;
     },
   };
 }

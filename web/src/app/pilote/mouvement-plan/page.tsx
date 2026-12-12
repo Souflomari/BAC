@@ -1,5 +1,5 @@
 /**
- * /pilote/mouvement-plan : la leçon pilote de physique « Mouvement plan : le projectile » (format v3).
+ * /pilote/mouvement-plan : la leçon pilote de physique « Mouvement plan : le projectile » (format v3).
  */
 
 import type { Metadata } from "next";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pilote/mouvement-plan" },
-  title: "Mouvement plan : la leçon",
+  title: "Mouvement plan : la leçon",
   description:
     "Le poids ne change que la vitesse verticale. Chute libre, équations horaires, trajectoire, flèche et portée, lancer d’une hauteur, et sujets du bac.",
 };

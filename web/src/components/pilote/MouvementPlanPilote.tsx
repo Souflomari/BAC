@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MouvementPlanPilote : la leçon « Mouvement plan : le projectile » (format v3), sur le squelette commun.
+ * MouvementPlanPilote : la leçon « Mouvement plan : le projectile » (format v3), sur le squelette commun.
  * Le moteur vit dans `mouvement-plan-moteur.js` (scènes : `mouvement-plan-scenes-{a,b,c}.js`, données sourcées
  * et calculs : `mouvement-plan-outils.js`), sur `noyau.js`.
  */
@@ -14,7 +14,7 @@ export function MouvementPlanPilote() {
     <PiloteCoquille
       nom="mouvement-plan"
       matiere="Physique-chimie · 2ᵉ Bac"
-      titre="Mouvement plan : le projectile"
+      titre="Mouvement plan : le projectile"
       filieres="SM · PC · SVT"
       exercices="/pilote/mouvement-plan/exercices"
       monter={monterPilote}

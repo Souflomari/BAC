@@ -36,7 +36,7 @@ export default function ExercicesMouvementPlanPage() {
         <ExercicesPilote
           nom="mouvement-plan"
           matiere="Physique · 2ᵉ Bac"
-          titre="Mouvement plan : le projectile"
+          titre="Mouvement plan : le projectile"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/mouvement-plan"
         />

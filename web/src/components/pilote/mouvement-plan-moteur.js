@@ -158,7 +158,7 @@ return monterLecon(root, (ctx) => {
       text: [`À *t* = 0, une balle est lâchée, l’autre lancée à l’horizontale à ${eV0} ${uv}.`, `On néglige l’air. On photographie les balles toutes les ${eTau} s.`],
       pari: {
         label: "La première au sol est…",
-        reveal: [{ p: { lien: 1 }, d: 1 }, { p: { n: N_ENIG }, d: 3400 }, { p: { chrono: `les deux touchent le sol à ${tChS} s` }, d: 1 }],
+        reveal: [{ p: { lien: 1 }, d: 1 }, { p: { n: N_ENIG }, d: 3400 }, { p: { chrono: `au sol à ${tChS} s` }, d: 1 }],
         ...BET([
           ["la balle lâchée", "Tu penses que la vitesse horizontale soutient la balle. Rien ne la porte : seul le poids agit, sur les deux."],
           ["les deux en même temps", "Elles touchent le sol ensemble : la vitesse horizontale ne change pas la chute.", 1],
@@ -173,7 +173,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { lache: 1 }, d: 2800 }],
         ...BET([
           ["un peu derrière le mât", "Tu penses que la vitesse prise avec le navire s’use en tombant."],
-          ["au pied du mât", "Elle touche le pont au pied du mât, comme si le navire était à quai.", 1],
+          ["au pied du mât", "C’est ce qu’on observe sur un navire en marche.", 1],
           ["loin derrière le mât", "Tu penses que, lâchée, la pierre perd d’un coup la vitesse du navire."],
         ]),
         apres: { html: "<p>Elle touche le pied du mât, comme si le navire était à quai. Pourquoi ? On y revient.</p>" },
