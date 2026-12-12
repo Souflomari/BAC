@@ -103,11 +103,11 @@ GLISSE_A.Ls = GLISSE_A.as.map((a) => largeur(LAM, a, GLISSE_A.D));    // 0,80 ; 
 GLISSE_A.produit = mm(GLISSE_A.as[0]) * cm(GLISSE_A.Ls[0]);          // 0,240 mm·cm
 
 /* ---------- un fil, un cheveu ---------- */
-export const CHEVEU = { lam: LAM, D: 2.00, aRef: 0.080e-3, d: 0.040e-3 };
+export const CHEVEU = { lam: LAM, D: 2.00, aRef: 0.080e-3, d: 0.080e-3 };
 CHEVEU.LRef = largeur(LAM, CHEVEU.aRef, CHEVEU.D);         // 3,0 cm : la fente de 0,080 mm, en fantôme
-CHEVEU.L = largeur(LAM, CHEVEU.d, CHEVEU.D);               // 6,0 cm : le fil de 0,040 mm
-CHEVEU.fauxMoins = CHEVEU.L / 2;                           // 3,0 cm : un obstacle diffracterait moins
-CHEVEU.fauxOmbre = CHEVEU.d;                               // 4,0·10⁻⁵ m : l'ombre du fil
+CHEVEU.L = largeur(LAM, CHEVEU.d, CHEVEU.D);               // 3,0 cm : le fil de 0,080 mm, même figure
+CHEVEU.fauxMoins = CHEVEU.L / 2;                           // 1,5 cm : un obstacle diffracterait moins
+CHEVEU.fauxOmbre = CHEVEU.d;                               // 8,0·10⁻² mm : l'ombre du fil, sa largeur
 
 /* ---------- les mesures du TP : L en fonction de 1/a ---------- */
 export const DROITE = { lam: LAM, D: 2.00, as: [0.060e-3, 0.080e-3, 0.100e-3, 0.150e-3, 0.200e-3] };

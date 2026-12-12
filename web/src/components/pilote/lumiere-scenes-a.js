@@ -33,7 +33,7 @@ export const DEF = {
   jeu: "banc", tit: "", sub: "", lect: "",
   /* banc */
   lam: 600e-9, a: 0.3e-3, D: 2.0, ray: 0, Lc: 0, Lv: 1, th: 0, sym: 0, fant: 0, gl: 600e-9, ga: 0.1e-3, gD: 2.0, gtxt: "",
-  tri: 0, moitie: 0, sg: 0, obj: "fente", ori: "", face: 0, taches: 0, regle: 0, note: 0, dbl: 0, a2: 0.1e-3, tab: 0, tabP: 0, vign: 0, nlab: 1,
+  tri: 0, moitie: 0, sg: 0, obj: "fente", ori: "", face: 0, taches: 0, regle: 0, note: 0, dbl: 0, a2: 0.1e-3, tab: 0, tabP: 0, vign: 0, nlab: 1, Lnom: "*L*",
   /* milieu */
   T: 0.5, t: 0, x0: 2.0, v2: 0.75, film: 0, fB: 0, tfl: 0, masque: 0, lamA: 0, lamB: 0, lamAt: "", lamBt: "", tr2: 0, T2: 0.36, v22: 0.74,
   nom1: "", nom2: "", vl: 0, vt1: "", vt2: "", milieu: "eau", ph: 1,
@@ -156,7 +156,7 @@ function renderBanc(b, o) {
   setL(b.br[0], xb, zy - h, xb, zy + h); setL(b.br[1], xb - 8, zy - h, xb + 8, zy - h); setL(b.br[2], xb - 8, zy + h, xb + 8, zy + h);
   const lc = plein ? o.Lc : 0;
   b.br.forEach((l) => show(l, lc));
-  setT(b.brL, xb, zy - h - 16); setFx(b.brL, o.sym ? "*L*" : `*L* = ${fr(cm(L), 1)} cm`); show(b.brL, lc * (o.Lv == null ? 1 : o.Lv));
+  setT(b.brL, xb, zy - h - 16); setFx(b.brL, o.sym ? "*L*" : `${o.Lnom || "*L*"} = ${fr(cm(L), 1)} cm`); show(b.brL, lc * (o.Lv == null ? 1 : o.Lv));
   /* l'arc de θ et sa valeur */
   const hh = Math.atan2(h, XE - XF), R = 300;
   const arc = []; for (let k = 0; k <= 12; k++) { const q = (hh * k) / 12; arc.push([XF + R * Math.cos(q), zy - R * Math.sin(q)]); }
@@ -345,7 +345,7 @@ scene("corde", {
       setL(A.svSeg, x1 + 18, y0, x1 + 18, y0 + (yh - y0) * p.sg);
       return;
     }
-    const base = { lam: p.lam, a: p.a, D: p.D, ray: p.ray, Lc: p.Lc, Lv: p.Lv, th: p.th, tri: p.tri, moitie: p.moitie, fant: p.fant, ghost: { lam: p.gl, a: p.ga, D: p.gD }, gtxt: p.gtxt, obj: p.obj, regle: p.regle, sym: p.sym, nlab: p.nlab };
+    const base = { lam: p.lam, a: p.a, D: p.D, ray: p.ray, Lc: p.Lc, Lv: p.Lv, th: p.th, tri: p.tri, moitie: p.moitie, fant: p.fant, ghost: { lam: p.gl, a: p.ga, D: p.gD }, gtxt: p.gtxt, obj: p.obj, regle: p.regle, sym: p.sym, nlab: p.nlab, Lnom: p.Lnom };
     const dbl2 = p.dbl > 0.5;
     renderBanc(A, { ...base, y0: dbl2 ? 215 : 265, kt: dbl2 ? KT * 0.7 : KT, demi: dbl2 });
     if (dbl2) renderBanc(B, { ...base, a: p.a2, y0: 450, kt: KT * 0.7, demi: true, nlab: 0, fant: 0 });
