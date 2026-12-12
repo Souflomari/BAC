@@ -8,7 +8,7 @@
 > `docs/sujets/svt/` ; ceux qu'utilise ce plan ont été lus sur des copies relayées (§9.3).
 > **Verrou des sujets (§10 q. 1).** Toute citation d'un sujet ou d'un corrigé, **où qu'elle soit** dans ce plan
 > (notation du §3.3, `MILIEUX`, `DOC26`, `TAB24R`, détail `2 + 2 + 34`, `apres` des parties 5 à 9, §6, barèmes
-> des gabarits 3 et 7), est **[À VÉRIFIER]** tant que `docs/sujets/svt/energie-muscle.md` n'est pas transcrit et
+> des gabarits 3 et 7), est **[À VÉRIFIER]** tant que le fichier `energie-muscle.md` (à créer sous `docs/sujets/svt/`) n'est pas transcrit et
 > relu par un second lecteur. D'ici là, l'auteur n'écrit à l'écran aucune de ces formulations ni aucun de ces
 > nombres ; il écrit la forme neutre donnée à côté, ou rien.
 > L'auteur suit ce plan ; il rédige les textes, il ne décide ni l'ordre, ni les paris, ni les leurres. Toute
@@ -758,7 +758,7 @@ n'est affichée.
 ## 10. Questions ouvertes (chacune a un défaut : la chaîne le prend)
 
 1. **Transcrire les sujets, et que faire en attendant ?** Les sujets du §6 ne sont pas dans `docs/sujets/svt/`.
-   **Défaut : un fichier `docs/sujets/svt/energie-muscle.md`** (2025 R Ex. 1, 2026 N Ex. 1, 2024 R PC Partie I IV
+   **Défaut : un fichier `energie-muscle.md` à créer sous `docs/sujets/svt/`** (2025 R Ex. 1, 2026 N Ex. 1, 2024 R PC Partie I IV
    et Ex. 1, 2019 N Ex. 1), relu par un second lecteur. **Le verrou couvre toute citation de sujet ou de corrigé,
    où qu'elle soit** (en-tête) : notation du §3.3, `MILIEUX`, `DOC26`, `PLUS26`, `TAB24R`, le détail
    `2 + 2 + 34`, les mentions de corrigés dans les `apres` des parties 5 à 9 (`sans-hydrolyse`, `relachement`,
