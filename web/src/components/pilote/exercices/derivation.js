@@ -118,7 +118,7 @@ export const EXERCICES = [
         const expr = `|x ${a < 0 ? `+ ${-a}` : `- ${a}`}|`;
         const opts = h.melange([
           { t: `non dérivable en $${a}$ : point anguleux`, ok: true },
-          { t: `dérivable en $${a}$ : tangente horizontale car $f$ est continue en $${a}$`, fb: `Continue en $${a}$ n’entraîne pas dérivable : $f'_g(${a}) = -1 \\neq f'_d(${a}) = 1$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
+          { t: `dérivable en $${a}$ : tangente horizontale`, fb: `Continue en $${a}$ n’entraîne pas dérivable : $f'_g(${a}) = -1 \\neq f'_d(${a}) = 1$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
           { t: `non dérivable en $${a}$ : asymptote verticale $x = ${a}$`, fb: `$f(${a}) = 0$ existe et les pentes latérales sont finies ($-1$ et $1$) : pas d’asymptote.`, erreur: "demi-tangente verticale confondue avec une asymptote" },
         ]);
         return {
@@ -292,7 +292,7 @@ export const EXERCICES = [
       "racines lues avec le signe opposé",
       "f′(a) = 0 pris pour un extremum sans changement de signe",
       "décroissance confondue avec un signe négatif",
-      "monotonie conclue sur une réunion d’intervalles",
+      "monotonie refusée là où f′ s’annule",
       "signe de f confondu avec signe de f′",
     ],
     gen(h) {
@@ -339,7 +339,7 @@ export const EXERCICES = [
       const opts = h.melange([
         { t: `aucun extremum : $f'$ reste positive des deux côtés de $${a}$`, ok: true },
         { t: `un extremum local en $${a}$ car $f'(${a}) = 0$`, fb: `$f'(${a}) = 0$ ne suffit pas : $f'(x) = 3(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2 \\ge 0$ ne change pas de signe.`, erreur: "f′(a) = 0 pris pour un extremum sans changement de signe" },
-        { t: `croissante sur $\\left]-\\infty, ${a}\\right[ \\cup \\left]${a}, +\\infty\\right[$ mais pas sur $\\mathbb{R}$`, fb: `$f$ est continue et dérivable en $${a}$ : $f$ est strictement croissante sur $\\mathbb{R}$ tout entier.`, erreur: "monotonie conclue sur une réunion d’intervalles" },
+        { t: `croissante sur $\\left]-\\infty, ${a}\\right[ \\cup \\left]${a}, +\\infty\\right[$ mais pas sur $\\mathbb{R}$`, fb: `$f$ est continue et dérivable en $${a}$ : $f$ est strictement croissante sur $\\mathbb{R}$ tout entier.`, erreur: "monotonie refusée là où f′ s’annule" },
       ]);
       return {
         enonce: `<p>Soit $f(x) = (x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3$, de dérivée $f'(x) = 3(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$.</p>`,
@@ -445,13 +445,13 @@ export const EXERCICES = [
       if (mode === "deg4") {
         const a = h.pick([-2, -1, 1, 2]);
         const opts = h.melange([
-          { t: `pas de point d’inflexion en $${a}$ : $f''(x) \\ge 0$ des deux côtés`, ok: true },
-          { t: `point d’inflexion en $${a}$ car $f''(${a}) = 0$`, fb: `$f''(${a}) = 0$ ne suffit pas : $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$ reste positif de part et d’autre de $${a}$.`, erreur: "f″(a) = 0 pris pour un point d’inflexion sans changement de signe" },
-          { t: `courbe concave des deux côtés de $${a}$`, fb: `Un carré multiplié par $12$ est positif : la courbe est convexe des deux côtés.`, erreur: "convexe et concave inversés" },
+          { t: `$f''$ garde son signe : pas d’inflexion en $${a}$`, ok: true },
+          { t: `$f''(${a}) = 0$ : un point d’inflexion en $${a}$`, fb: `$f''(${a}) = 0$ ne suffit pas : $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$ reste positif de part et d’autre de $${a}$.`, erreur: "f″(a) = 0 pris pour un point d’inflexion sans changement de signe" },
+          { t: `$f''$ reste négative : courbe concave en $${a}$`, fb: `Un carré multiplié par $12$ est positif : la courbe est convexe des deux côtés.`, erreur: "convexe et concave inversés" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = (x ${a < 0 ? `+ ${-a}` : `- ${a}`})^4$, de dérivée seconde $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$.</p>`,
-          questions: [{ type: "qcm", q: `La courbe de $f$ admet-elle un point d’inflexion en $${a}$ ?`, sujet: "piège f″(a) = 0", options: opts }],
+          questions: [{ type: "qcm", q: `Que conclure en $${a}$ ?`, sujet: "piège f″(a) = 0", options: opts }],
           correction: [
             { tex: `f''(${a}) = 0 \\text{ mais } f''(x) \\ge 0 \\text{ sur } \\mathbb{R}`, r: "Aucun changement de signe de f″." },
             { t: `Pas de point d’inflexion en $${a}$ : la courbe reste convexe sur $\\mathbb{R}$.` },
@@ -496,7 +496,7 @@ export const EXERCICES = [
         const aTxt = a === 1 ? "x" : `${a}x`;
         const kTxt = k === 1 ? "\\sqrt{x}" : `${k}\\sqrt{x}`;
         const opts = h.melange([
-          { t: `branche parabolique de direction asymptotique la droite $y = ${aTxt}$`, ok: true },
+          { t: `branche parabolique de direction $y = ${aTxt}$`, ok: true },
           { t: `asymptote oblique d’équation $y = ${aTxt}$`, fb: `$\\lim f(x)/x = ${a}$ ne suffit pas : $\\lim (f(x) - ${aTxt}) = \\lim ${kTxt} = +\\infty$, donc ce n’est pas une asymptote.`, erreur: "asymptote oblique conclue sans le second calcul" },
           { t: `asymptote horizontale d’équation $y = ${a}$`, fb: `Tu as confondu $\\lim f(x)/x = ${a}$ avec $\\lim f(x) = ${a}$. Ici $f(x) \\to +\\infty$.`, erreur: "lim f(x)/x confondue avec lim f(x)" },
         ]);

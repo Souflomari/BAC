@@ -74,7 +74,7 @@ export default {
       "racines lues avec le signe opposé": "i",
       "f′(a) = 0 pris pour un extremum sans changement de signe": D("extremum-sans-signe"),
       "décroissance confondue avec un signe négatif": D("decroissance-negative"),
-      "monotonie conclue sur une réunion d’intervalles": D("reunion-intervalles"),
+      "monotonie refusée là où f′ s’annule": D("monotonie-refusee"),
       "signe de f confondu avec signe de f′": D("signe-f-signe-fp"),
     },
     "der-graphique": {
