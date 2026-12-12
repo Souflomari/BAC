@@ -78,3 +78,21 @@ Commit relu : 99ea098. Décompte : 8 bloquants (formule, bac-calc, bac-2-trace, 
 Écran : pilotes-fuites et pilotes-fuites-ecran ne relèvent aucun signalement. Les dix gabarits d'exercices ne sont pas regardés à l'écran ; gestes de cube-curseur et de pliage non essayés au serveur ; seules quatre bandes d'animation regardées (sens-pari, pente-pari, retour-cube révélation, bac-calc entrée) ; téléphone : seulement formule, bac-calc, fin et les mesures de débordement ; thème sombre non regardé à 1280 ; voix, fiches de mots, profil de fin avec erreurs, bouton « Passer à la suite » de rolle-1691 non vérifiés.
 
 Science : scans originaux des sujets non consultés (comparaison aux transcriptions de docs/sujets/ seulement) ; imprimé de Rolle (1691) non lu ; page non rendue dans un navigateur par ce lecteur ; ReciproquePilote.tsx, noyau.js, le plan docs/refonte/specs/reciproque.md et les catalogues non relus. Exercices 2, 3, 5, 9, 10 vérifiés par lecture et calcul à la main sans échantillon complet ; 1, 4, 6, 8 échantillonnés sous node. Notations de la leçon (fractions ou décimaux, intervalles, noms des théorèmes) et spec §8 non confrontées ; rendu KaTeX vérifié seulement par pilotes-exercices.mjs (300 graines par gabarit, aucun défaut) ; pas de test à largeur de téléphone ; site non construit.
+
+## Vérification, tour 1
+
+Reprise de fadd9e3, un commit par-dessus. Points bloquants et à corriger :
+
+- fin (bloquant) : corrigé. La règle serif s'applique désormais à tout `<i>` du panneau de la leçon (reciproque.css), plus à une liste de conteneurs : le résumé téléphone `.rc-res`, la case « Admis ici » (`.rc-admis`), le profil de fin et la note du pliage sont couverts.
+- bac-sm-suite (bloquant) : corrigé par la même règle (`.rc-admis`).
+- iaf-ecart : corrigé, le `padding-right: .12em` est supprimé (la serif seule ne cache plus le prime).
+- bac-sm-taf : corrigé, l'expression régulière de insec accepte `<sub>` dans les parenthèses (f″(x₀) ne se coupe plus).
+- bac-sm-fin : corrigé, le leurre devient « f″ > 0 avant x₀, f″ < 0 après : I est un point d'inflexion », même rétroaction.
+- retour-cube : corrigé, la tangente reflétée apparaît en fondu à (8 ; 2) (clé `tm`, miroir fixe) au lieu de pivoter depuis son ancienne place.
+- bac-calc : corrigé dans le code (étiquette A(2,2) placée sous et à droite du point). Non corrigé : « pente −1/4 » à 390 px, non déplacée (pas de capture pour choisir le côté).
+- sens-pari : corrigé, l'étiquette « x = 1 » est ancrée à y = 5.
+- fin, téléphone : corrigé, le titre de la scène porte la classe `rc-fin-item` et se masque sous 640 px avec les six lignes.
+- pliage : corrigé par la règle sur tout le panneau.
+- exercice 1 : corrigé, le leurre à bornes inversées devient un intervalle mêlant une borne de I et une borne de J (ordonné).
+- exercice 5 : corrigé, la virgule « , donc » est remise dans la bonne option.
+- À discuter : non touchés (bac : les remarques en italique citées restent en serif ; exercice 4 b = −a ; rolle-1691).
