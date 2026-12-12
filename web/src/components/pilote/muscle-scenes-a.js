@@ -57,7 +57,8 @@ export function scenesA(ctx, O) {
       this.ten = fx(g, X0 + 8, 0, "tension", "t-tick s-dim", "start");
     },
     render() {
-      const p = this.p, J = JEU[p.jeu] || JEU.secousse, T = J.T;
+      const p = this.p, J = { ...(JEU[p.jeu] || JEU.secousse) }, T = J.T;
+      if (p.jeu === "freq" && p.tri > 0.5) J.vmax = 3.7;       // trois petits cadres : de la place au-dessus du plateau pour le nom du tracé
       this.ti.set(p.tit, p.sub);
       // la disposition des cadres
       let lay;
@@ -135,7 +136,7 @@ export function scenesA(ctx, O) {
           E("line", { x1: 2, y1: 60, x2: 10, y2: 60, "stroke-width": 3 }, art); E("line", { x1: 90, y1: 60, x2: 98, y2: 60, "stroke-width": 3 }, art);
         } else if (i === 1) {    // un faisceau : des fibres en coupe, dans une gaine
           E("ellipse", { cx: 50, cy: 60, rx: 42, ry: 40, "stroke-width": 2.4 }, art);
-          for (let l = 0; l < 4; l++) for (let c = 0; c < (l % 2 ? 3 : 4); c++) E("circle", { cx: 50 + (c - ((l % 2 ? 3 : 4) - 1) / 2) * 18, cy: 28 + l * 21, r: 8, class: "f-b k-dim", "stroke-width": 1.4 }, art);
+          [[32, 2], [52, 3], [72, 3], [92, 2]].forEach(([y, n]) => { for (let c = 0; c < n; c++) E("circle", { cx: 50 + (c - (n - 1) / 2) * 20, cy: y, r: 8, class: "f-b k-dim", "stroke-width": 1.4 }, art); });
         } else if (i === 2) {    // une fibre : une longue cellule à nombreux noyaux, en périphérie
           E("rect", { x: 5, y: 38, width: 90, height: 44, rx: 12, class: "f-a k-ink", "stroke-width": 2 }, art);
           [46, 53, 60, 67, 74].forEach((y) => E("line", { x1: 12, y1: y, x2: 88, y2: y, class: "k-dim", "stroke-width": 1 }, art));

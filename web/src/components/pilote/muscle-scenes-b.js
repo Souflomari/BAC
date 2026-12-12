@@ -89,7 +89,7 @@ export function scenesB(ctx, O) {
       const p = this.p, cmp = clamp(p.cmp, 0, 1), rep = p.rep > 0.5;
       this.ti.set(p.tit, p.sub);
       // la disposition : un sarcomère seul, ou deux l'un sous l'autre
-      const cy0 = lerp(270, 190, cmp), cy1 = 395, vs = lerp(1, 0.62, cmp);
+      const cy0 = lerp(270, 208, cmp), cy1 = 410, vs = lerp(1, 0.62, cmp);
       const lab = clamp(p.lab, 0, 1), la = Math.max(lab, clamp(p.la, 0, 1));
       const dessiner = (o, c, cy, nom, premier) => {
         const s = sarcomere(c), X = (g) => CX + g * S, Y = (y) => cy + y * vs;
@@ -117,7 +117,8 @@ export function scenesB(ctx, O) {
         const acc = (a, b, y) => `M${f1(X(a) + 2)} ${f1(y - 7)}V${f1(y)}H${f1(X(b) - 2)}V${f1(y - 7)}`;
         o.br.forEach((e, j) => {
           const k = ["A", "Il", "Ir", "H"][j], on = (p.hl === "A" && k === "A") || (p.hl === "I" && k[0] === "I") || (p.hl === "H" && k === "H");
-          show(e, mes); e.setAttribute("d", acc(B[k][0], B[k][1], yb + (k === "A" || k === "H" ? 12 : 0))); e.setAttribute("class", on ? "k-a nofill" : "k-ink nofill");
+          const nomme = !haut && premier ? (k === "A" ? Math.max(lab, la) : lab) : 0;      // une accolade accompagne le nom qu'elle porte
+          show(e, Math.max(mes, nomme)); e.setAttribute("d", acc(B[k][0], B[k][1], yb + (k === "A" || k === "H" ? 12 : 0))); e.setAttribute("class", on ? "k-a nofill" : "k-ink nofill");
         });
         setFx(o.sum, `A ${num(s.A)} · I ${num(s.I)} · H ${num(s.H)} · L ${num(s.L)}`); o.sum.setAttribute("y", f1(yb + (haut ? 38 : 76))); show(o.sum, mes);
         setFx(o.tag, nom); o.tag.setAttribute("y", f1(cy + 6)); show(o.tag, cmp * vis);
@@ -176,13 +177,13 @@ export function scenesB(ctx, O) {
     build(g) {
       this.ti = titre(g, "", "");
       const defs = E("defs", {}, g), cp = E("clipPath", { id: "mu-cycle-clip" }, defs);
-      E("rect", { x: 40, y: 200, width: 920, height: 160 }, cp);
+      E("rect", { x: 40, y: 200, width: 960, height: 160 }, cp);
       // l'actine : une chaîne de molécules, les sites, la tropomyosine, la troponine ; tout dans un groupe qui se translate
       this.act = E("g", { "clip-path": "url(#mu-cycle-clip)" }, g);
       this.chaine = E("g", {}, this.act);
       this.tropo = E("path", { class: "k-dim nofill", "stroke-width": 7, "stroke-linecap": "round" }, this.chaine);
       this.billes = Array.from({ length: NB_BILLES }, (_, j) => E("circle", { cx: 17 + 34 * j, cy: Y_CH, r: 14, class: "f-b k-ink", "stroke-width": 2.2 }, this.chaine));
-      this.sites = Array.from({ length: NB_SITES }, (_, m) => E("circle", { cx: 51 + PAS * m, cy: Y_CH + 22, r: 5.5, class: "nofill k-a", "stroke-width": 2.6 }, this.chaine));
+      this.sites = Array.from({ length: NB_SITES }, (_, m) => E("circle", { cx: 51 + PAS * m, cy: Y_CH + 22, r: 5.5, class: "nofill k-ink", "stroke-width": 2.4 }, this.chaine));
       this.trop = Array.from({ length: 5 }, (_, i) => E("rect", { x: 17 + 34 * (3 + 7 * i) - 11, y: Y_CH - 38, width: 22, height: 20, rx: 6, class: "f-c k-ink", "stroke-width": 2 }, this.chaine));
       this.caI = Array.from({ length: 5 }, (_, i) => E("circle", { cx: 17 + 34 * (3 + 7 * i) + 24, cy: Y_CH - 44, r: 7, class: "s-a" }, this.chaine));
       this.zl = E("line", { x1: 0, x2: 0, y1: Y_CH - 40, y2: Y_CH + 44, class: "k-ink", "stroke-width": 7, "stroke-linecap": "round" }, this.chaine);
@@ -210,7 +211,7 @@ export function scenesB(ctx, O) {
       this.rp = LEG_MYOF.map((_, i) => { const r = E("g", {}, g), ld = E("line", { class: "k-dim", "stroke-width": 1.6, "stroke-dasharray": "3 3" }, r), ring = E("circle", { r: 17, class: "mu-rep" }, r), n = E("text", { class: "t-lab2 s-ink", "text-anchor": "middle", text: String(i + 1) }, r); return { g: r, ld, ring, n }; });
       this.key = LEG_MYOF.map((l, i) => fx(g, 90 + (i % 2) * 450, 592 + Math.floor(i / 2) * 0, `${i + 1} · ${l.t}`, "t-lab s-ink", "start"));
       // les quatre cases de `cycle-ordre`
-      this.cases = ORDRE.map((o, i) => { const c = E("g", {}, g); E("rect", { x: 60 + i * 225, y: 124, width: 210, height: 46, rx: 6, class: "cell" }, c); const n = fx(c, 74 + i * 225, 154, `${i + 1} ·`, "t-lab2 s-dim", "start"); const t = fx(c, 108 + i * 225, 154, "", "t-lab s-ink", "start"); return { g: c, t, n }; });
+      this.cases = ORDRE.map((o, i) => { const c = E("g", {}, g); E("rect", { x: 60 + i * 225, y: 124, width: 210, height: 46, rx: 6, class: "cell" }, c); const n = fx(c, 74 + i * 225, 154, `${i + 1}`, "t-lab2 s-dim", "start"); const t = fx(c, 100 + i * 225, 154, "", "t-lab s-ink", "start"); return { g: c, t, n }; });
     },
     render() {
       const p = this.p, k = clamp(p.k, 0, 4), ca = clamp(p.ca, 0, 1), tel = p.tete > 0.5;
@@ -224,7 +225,7 @@ export function scenesB(ctx, O) {
       for (let x = 0; x <= 28 * 34 + 20; x += 8) d += `${x > 0 ? "L" : "M"}${x} ${f1(yt + 3 * Math.sin(x / 17))}`;
       this.tropo.setAttribute("d", d); this.tropo.setAttribute("stroke-width", f1(lerp(7, 4, ca)));
       this.sites.forEach((s) => show(s, lerp(0.35, 1, ca)));
-      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 3) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 && p.lab > 0.5 ? 1 : 0);
+      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 3) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 ? 1 : 0);
       // la tête : inclinaison, hauteur du bout, selon k
       const tilt = k <= 1 ? -1 : k <= 2 ? lerp(-1, 1, k - 1) : k <= 3 ? 1 : lerp(1, -1, k - 3);
       const ecart = k <= 0 ? 1 : k <= 1 ? 1 - k : k <= 2 ? 0 : k <= 3 ? k - 2 : 1;
@@ -241,11 +242,11 @@ export function scenesB(ctx, O) {
       const adp = k <= 1 ? 1 : k <= 2 ? 2 - k : k <= 3 ? 0 : k - 3;
       this.adpC[0].setAttribute("cx", f1(Jx - 30)); this.adpC[0].setAttribute("cy", 416); this.adpC[1].setAttribute("cx", f1(Jx - 44)); this.adpC[1].setAttribute("cy", 432);
       this.adpT.setAttribute("x", f1(Jx - 58)); this.adpT.setAttribute("y", 424);
-      show(this.adpG, tel ? adp : 0);
+      show(this.adpG, tel && p.rep < 0.5 ? adp : 0);
       // les noms
       const ln = (i, tx, ty, x2, y2, dy) => { const o = this.noms[i]; o.t.setAttribute("x", f1(tx)); o.t.setAttribute("y", f1(ty)); o.l.setAttribute("x1", f1(tx)); o.l.setAttribute("y1", f1(ty + dy)); o.l.setAttribute("x2", f1(x2)); o.l.setAttribute("y2", f1(y2)); show(o.t, p.lab); show(o.l, p.lab); };
       const sx = (m) => ZX0 + decal + 51 + PAS * m, tx = (j) => ZX0 + decal + 17 + 34 * j;
-      ln(0, tx(3 + 14) + 20, 238, tx(3 + 14) + 12, Y_CH - 38, 6);
+      ln(0, tx(3 + 14) - 36, 238, tx(3 + 14) - 4, Y_CH - 38, 6);
       ln(1, 210, 392, 250, Y_CH + 24, -18);
       ln(2, 800, 392, sx(11), Y_CH + 27, -18);
       ln(3, 700, 470, (tel ? Jx : XB) + 14, 446, -22);

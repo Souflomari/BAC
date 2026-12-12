@@ -49,8 +49,8 @@ const ex1 = {
       enonce: `<p>On enregistre la tension d’un muscle (myogramme). (a) : une seule stimulation. (b) : des stimulations répétées, de même intensité. Sur (a), un carreau horizontal représente une durée fixe ; le trait sous le cadre marque la stimulation.</p>`,
       figure: rang(figSecousse("a", tl, tp), figRepete("b", f)),
       questions: [
-        { type: "nombre", q: "Sur (a), combien de carreaux séparent le trait de stimulation du début de la montée ?", reponse: tl, tol: { abs: 0.6 }, unite: "carreaux", indice: "Le début de la montée est l’endroit où le tracé quitte la ligne de base.", pieges: [{ v: tl + tp, fb: "Tu as lu jusqu’au sommet de la courbe : tu as confondu la latence et la phase de contraction. La latence s’arrête quand la tension commence à monter.", erreur: "latence et contraction confondues" }] },
-        { type: "qcm", q: "Que montre le tracé (b) ?", options: optsRegime(h, reg) },
+        { type: "nombre", q: h.pick(["Sur (a), combien de carreaux séparent le trait de stimulation du début de la montée ?", "Sur (a), quel est le temps de latence, en carreaux ?"]), reponse: tl, tol: { abs: 0.6 }, unite: "carreaux", indice: "Le début de la montée est l’endroit où le tracé quitte la ligne de base.", pieges: [{ v: tl + tp, fb: "Tu as lu jusqu’au sommet de la courbe : tu as confondu la latence et la phase de contraction. La latence s’arrête quand la tension commence à monter.", erreur: "latence et contraction confondues" }] },
+        { type: "qcm", q: h.pick(["Que montre le tracé (b) ?", "Comment nomme-t-on le tracé (b) ?"]), options: optsRegime(h, reg) },
         { type: "qcm", q: "Pourquoi le tracé (b) a-t-il cette forme ?", options: h.melange(pourquoi[reg]) },
       ],
       correction: [
@@ -69,7 +69,7 @@ const ex2 = {
   erreurs: ["bandes claire et sombre inversées", "raccourcissement des filaments (ressorts)", "mesure multipliée au lieu d’être divisée par l’échelle", "mesure de l’image prise pour la grandeur réelle", "2 ΔL pour la zone H", "ΔL / 2 pour la zone H"],
   gen(h) {
     // valeurs d'exercice : la leçon travaille en graduations ; ici une échelle tirée donne des micromètres
-    const u = h.pick([0.05, 0.06, 0.08]), bg = h.pick([5, 10]), cm = h.pick([0.2, 0.25, 0.3]), c = h.pick([0.2, 0.3, 0.4, 0.5]);
+    const u = h.pick([0.05, 0.06, 0.08]), bg = h.pick([6, 8, 10]), cm = h.pick([0.2, 0.25, 0.3]), c = h.pick([0.2, 0.4, 0.6, 0.8]);
     const R = REPOS, K = sarcomere(c), barreVal = Number((bg * u).toFixed(2)), barreCm = Number((bg * cm).toFixed(2));
     const Acm = Number((R.A * cm).toFixed(2)), E = echelle(Acm, barreCm, barreVal), mh = mesureH(K.dL);
     const Lcm = Number((R.L * cm).toFixed(2)), L2cm = Number((K.L * cm).toFixed(2)), dH = Number((mh.juste * u).toFixed(3));
@@ -263,7 +263,7 @@ const ex7 = {
   capacites: [...CAP("1.2.8")],
   erreurs: ["types I et II inversés", "type II pris pour une fibre faible", "LDH lue comme la marque de la respiration", "pourcentage de I lu pour celui de II", "conclusion sans « d’après ces données »"],
   gen(h) {
-    const pI = h.int(30, 70) / 100, K = coupe(h, pI), I = K.nI, II = K.nII, N = K.N;
+    const pI = h.pick([...Array.from({ length: 17 }, (_, i) => 30 + i), ...Array.from({ length: 17 }, (_, i) => 54 + i)]) / 100, K = coupe(h, pI), I = K.nI, II = K.nII, N = K.N;
     const maj = I > II ? "I" : "II", lignes = h.melange(LIG7).slice(0, 4);
     const delta = h.pick([-0.25, -0.2, 0.2, 0.25]), K2 = coupe(h, Math.min(0.85, Math.max(0.15, pI + delta))), plusI = K2.nI > I;
     const tab = tableHTML(["fibres de type I", "fibres de type II"], lignes);

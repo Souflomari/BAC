@@ -36,7 +36,7 @@ export function scenesC(ctx, O, FIN) {
       this.gx = [0, 5, 10, 15, 20].map((s) => { const x = PX0 + (s / DUREE_RES) * PXW; return { l: E("line", { x1: x, x2: x, y1: PY0, y2: PY0 + 10, class: "k-ink", "stroke-width": 1.8 }, g), t: fx(g, x, PY0 + 32, String(s), "t-tick s-dim", "middle") }; });
       this.base = E("line", { x1: PX0, x2: PX0 + PXW, y1: PY0, y2: PY0, class: "k-ink", "stroke-width": 2.4 }, g);
       this.axT = fx(g, PX0 + PXW, PY0 + 62, "temps (s)", "t-tick s-dim", "end");
-      this.ayT = fx(g, PX0 - 12, PY0 - PYH - 18, "% de la valeur de repos", "t-tick s-dim", "end");
+      this.ayT = fx(g, 30, PY0 - PYH - 22, "% de la valeur de repos", "t-tick s-dim", "start");
       this.cA = E("path", { class: "k-ink nofill", "stroke-width": 4.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       this.cP = E("path", { class: "k-a nofill", "stroke-width": 4.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       this.c1 = E("path", { class: "k-a nofill", "stroke-width": 4.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
@@ -65,7 +65,7 @@ export function scenesC(ctx, O, FIN) {
       this.c2.setAttribute("d", recup ? trace((t) => recuperation(t, false), p.r2) : "");
       const fin = (frac) => tmax * clamp(frac, 0, 1);
       setFx(this.lA, "ATP"); this.lA.setAttribute("x", f1(X(tmax) - 70)); this.lA.setAttribute("y", f1(Y(reserves(tmax * 0.75).atp) - 14)); show(this.lA, jeu === "sprint" && p.a > 0.95 ? 1 : 0);
-      this.lP.setAttribute("x", f1(X(5) + 14)); this.lP.setAttribute("y", f1(Y(reserves(6).pcr) - 6)); show(this.lP, jeu === "sprint" && p.b > 0.95 ? 1 : 0);
+      this.lP.setAttribute("x", f1(X(6.4))); this.lP.setAttribute("y", f1(Y(74))); show(this.lP, jeu === "sprint" && p.b > 0.95 ? 1 : 0);
       this.l1.setAttribute("x", f1(X(tmax) - 10)); this.l1.setAttribute("y", f1(Y(recuperation(tmax, true)) - 14)); show(this.l1, recup && p.r1 > 0.95 ? 1 : 0);
       this.l2.setAttribute("x", f1(X(tmax) - 10)); this.l2.setAttribute("y", f1(Y(0) - 14)); show(this.l2, recup && p.r2 > 0.95 ? 1 : 0);
       // la ligne de contractions : sous l'axe du temps, sans nombre ; elle ne dit rien d'une suite au-delà de ce qui est dessiné
@@ -78,7 +78,7 @@ export function scenesC(ctx, O, FIN) {
   });
 
   /* ---------- les voies et le type d'effort : l'axe des durées ---------- */
-  const VX0 = 90, VXW = 820, VYA = 280;
+  const VX0 = 90, VXW = 820, VYA = 330;
   scene("voies", {
     p: { zones: 0, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: "", tit: "", sub: "" },
     build(g) {
@@ -87,24 +87,29 @@ export function scenesC(ctx, O, FIN) {
         const gz = E("g", {}, g), x = VX0 + t.de * VXW, w = (t.a - t.de) * VXW;
         const r = E("rect", { x, y: VYA + 34, width: w, height: 92, class: i === 1 ? "cell" : i === 0 ? "reg f-a" : "reg f-b" }, gz);
         const nm = t.nom.map((l, j) => fx(gz, x + w / 2, VYA + 70 + j * 26, l, "t-lab2 s-ink", "middle"));
-        const vl = t.voie.split(", ").map((l, j, a) => fx(gz, x + w / 2, VYA + 168 + j * 26, l, "t-lab s-a", "middle"));
+        const vl = t.voie.split(", ").map((l, j, a) => fx(gz, x + w / 2, VYA + 214 + j * 26, l, "t-lab s-a", "middle"));
         return { g: gz, r, nm, vl };
       });
       this.axe = E("line", { x1: VX0, x2: VX0 + VXW, y1: VYA, y2: VYA, class: "k-ink", "stroke-width": 2.6 }, g);
       this.tk = AXE_DUREES.map(([s, l]) => { const x = VX0 + logPos(s) * VXW; return { l: E("line", { x1: x, x2: x, y1: VYA - 8, y2: VYA + 8, class: "k-ink", "stroke-width": 2 }, g), t: fx(g, x, VYA - 16, l, "t-tick s-dim", "middle") }; });
-      this.titAxe = fx(g, VX0 + VXW, VYA + 240, "durée de l’effort, échelle logarithmique", "t-tick s-dim", "end");
+      this.titAxe = fx(g, VX0 + VXW, VYA + 286, "durée de l’effort, échelle logarithmique", "t-tick s-dim", "end");
       // le curseur
       this.cur = E("g", {}, g);
       E("line", { x1: 0, x2: 0, y1: -36, y2: 12, class: "k-a", "stroke-width": 4 }, this.cur);
       this.curT = fx(this.cur, 0, -44, "", "t-lab2 s-a", "middle");
       // les deux marques « pour aller plus loin »
-      const marque = (s, lignes, ancre, dx, hh) => { const gm = E("g", {}, g), x = VX0 + logPos(s) * VXW; E("line", { x1: x, x2: x, y1: VYA - 62, y2: VYA - 28, class: "k-dim", "stroke-width": 2.4 }, gm); E("line", { x1: x, x2: x, y1: VYA - 62, y2: VYA - 28, class: "k-dim", "stroke-width": 2.4 }, gm); const t = lignes.map((l, j) => fx(gm, x + dx, VYA - 188 + hh + j * 24, l, j === lignes.length - 1 ? "t-sous s-dim" : "t-lab s-ink", ancre)); E("line", { x1: x, x2: x + dx * 0.2, y1: VYA - 62, y2: VYA - 188 + hh + 8 + (lignes.length - 1) * 24, class: "k-dim", "stroke-width": 1.6 }, gm); return gm; };
-      this.g15 = marque(T_PCR, ["réserve de phosphocréatine :", `environ ${T_PCR} s`, "pour aller plus loin"], "start", -40, 0);
-      this.g75 = marque(T_EGAL, ["voies aérobie et anaérobie à parts égales", `(effort maximal) : environ ${T_EGAL} s`, "pour aller plus loin"], "start", 20, 0);
+      const marque = (s, lignes, ancre, dx, hh) => {
+        const gm = E("g", {}, g), x = VX0 + logPos(s) * VXW, y0 = VYA - 188 + hh, yb = y0 + (lignes.length - 1) * 24 + 10;
+        E("line", { x1: x, x2: x, y1: yb, y2: VYA - 8, class: "k-dim", "stroke-width": 2.4 }, gm);
+        lignes.forEach((l, j) => fx(gm, x + dx, y0 + j * 24, l, j === lignes.length - 1 ? "t-sous s-dim" : "t-lab s-ink", ancre));
+        return gm;
+      };
+      this.g15 = marque(T_PCR, ["réserve de phosphocréatine :", `environ ${T_PCR} s`, "pour aller plus loin"], "start", VX0 - (VX0 + logPos(T_PCR) * VXW), 24);
+      this.g75 = marque(T_EGAL, ["voies aérobie et anaérobie", "à parts égales (effort maximal) :", `environ ${T_EGAL} s`, "pour aller plus loin"], "start", 20, 0);
       // l'icône d'un effort
       this.icG = E("g", {}, g);
-      E("path", { d: "M-10 -34L10 -34L0 -16Z", class: "s-a" }, this.icG);
-      this.icT = fx(this.icG, 0, -46, "", "t-lab2 s-a", "middle");
+      E("path", { d: "M-11 18L11 18L0 0Z", class: "s-a" }, this.icG);
+      this.icT = fx(this.icG, 0, 46, "", "t-lab2 s-a", "middle");
     },
     render() {
       const p = this.p;
@@ -117,7 +122,7 @@ export function scenesC(ctx, O, FIN) {
       show(this.g15, clamp(p.m15, 0, 1)); show(this.g75, clamp(p.m75, 0, 1));
       const t = TYPES_EFFORT.find((x) => x.id === p.ic);
       show(this.icG, t ? 1 : 0);
-      if (t) { this.icG.setAttribute("transform", `translate(${f1(VX0 + ((t.de + t.a) / 2) * VXW)} ${VYA + 30})`); setFx(this.icT, EFFORTS[t.id][0]); }
+      if (t) { this.icG.setAttribute("transform", `translate(${f1(VX0 + ((t.de + t.a) / 2) * VXW)} ${VYA + 134})`); setFx(this.icT, EFFORTS[t.id][0]); }
     },
   });
 
@@ -135,7 +140,7 @@ export function scenesC(ctx, O, FIN) {
       const p = this.p, T = TABLES[p.mode] || TABLES.chaleur, nv = T.cols.length;
       this.ti.set(p.tit, p.sub);
       const x0 = nv === 1 ? [830] : p.mode === "fibres" ? [560, 800] : [620, 830];
-      this.cols.forEach((c, j) => { setFx(c, T.cols[j] || ""); c.setAttribute("x", x0[j]); show(c, j < nv ? 1 : 0); });
+      this.cols.forEach((c, j) => { setFx(c, T.cols[j] || ""); c.setAttribute("x", x0[j] ?? 0); show(c, j < nv ? 1 : 0); });
       const rows = T.rows.filter((r) => r[2] !== "vf" || p.vf > 0.001), pas = Math.min(74, 330 / T.rows.length);
       this.rows.forEach((r, i) => {
         const ligne = T.rows[i];
@@ -144,10 +149,10 @@ export function scenesC(ctx, O, FIN) {
         if (!ligne) return;
         const idx = rows.indexOf(ligne), y = 262 + (idx < 0 ? T.rows.filter((q) => q[2] !== "vf").length : idx) * pas;
         r.g.setAttribute("transform", `translate(0 ${f1(y)})`);
-        setFx(r.lab, ligne[0]); r.l.setAttribute("y1", f1(pas / 2 + 10)); r.l.setAttribute("y2", f1(pas / 2 + 10));
-        r.v.forEach((t, j) => { setFx(t, j < nv ? (typeof ligne[1][j] === "string" ? ligne[1][j] : plus(ligne[1][j])) : ""); t.setAttribute("x", x0[j]); show(t, j < nv ? clamp(p.v - j, 0, 1) : 0); });
+        setFx(r.lab, ligne[0]); r.l.setAttribute("y1", 16); r.l.setAttribute("y2", 16);
+        r.v.forEach((t, j) => { setFx(t, j < nv ? (typeof ligne[1][j] === "string" ? ligne[1][j] : plus(ligne[1][j])) : ""); t.setAttribute("x", x0[j] ?? 0); show(t, j < nv ? clamp(p.v - j, 0, 1) : 0); });
       });
-      setFx(this.key, p.mode === "milieux" ? "" : "plus il y a de « + », plus la valeur est élevée"); show(this.key, 1);
+      setFx(this.key, p.mode === "milieux" || /\+/.test(p.sub) ? "" : "plus il y a de « + », plus la valeur est élevée"); show(this.key, 1);
     },
   });
 

@@ -506,9 +506,10 @@ const CTL = {
       const sc = scenes.sarcomere;
       const sync = () => {
         const c = S.dg.c; sc.p.c = c; sc.render();
-        $("#mu-dc").disabled = c >= 1 - 1e-9; $("#mu-dr").disabled = c <= 1e-9;
         if (c >= 1 - 1e-9) S.dg.max = 1;
         if (S.dg.max >= 1 && c <= 1e-9) S.dg.fini = true;
+        // une fois la limite du modèle atteinte, il ne reste qu'à relâcher ; ensuite les deux sens sont libres
+        $("#mu-dc").disabled = c >= 1 - 1e-9 || (S.dg.max >= 1 && !S.dg.fini); $("#mu-dr").disabled = c <= 1e-9;
         const H = Math.round(Math.max(0, REPOS.L - 2 * 13 - c * DLMAX) * 100) / 100;
         $("#mu-dfb").textContent = ty(S.dg.fini ? "A ne bouge jamais. Dans ce modèle, on s’arrête quand H vaut 0." : S.dg.max >= 1 ? "La zone H vaut 0 : dans ce modèle, on ne peut pas aller plus loin. Relâche." : "Contracte jusqu’à la limite du modèle.");
         ctx.majNav();
