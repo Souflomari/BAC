@@ -96,3 +96,16 @@ Reprise de fadd9e3, un commit par-dessus. Points bloquants et à corriger :
 - exercice 1 : corrigé, le leurre à bornes inversées devient un intervalle mêlant une borne de I et une borne de J (ordonné).
 - exercice 5 : corrigé, la virgule « , donc » est remise dans la bonne option.
 - À discuter : non touchés (bac : les remarques en italique citées restent en serif ; exercice 4 b = −a ; rolle-1691).
+
+## Reprise par la séance, après le tour 2 (2026-12-12)
+
+La vérification du tour 2 laissait 3 bloquants et 6 points à corriger. Repris à la main :
+
+- **Prime caché sous le *f* italique (bloquant, régression du tour 2 ; formule, bac-calc, bac-sm, bac-sm-taf, bac-sm-signe, bac-sm-fin, bac-sm-suite, fin)** : `insec` pose `class="pr"` sur une lettre italique suivie de ′ ″ ‴ ⁻, et seule `.pr` reçoit la correction italique (0,15 em). Vérifié sur 38 captures à 3x, à 1280 px, en maigre et en gras : tous les primes se lisent.
+- **Coupure avant « = »** : espace insécable posée aussi devant =, ≠, ≤, ≥.
+- **image-j, sens-pari** : « x = 1 » sous l'axe des abscisses, à droite de l'asymptote (ni la bande J, ni l'axe, ni la courbe, ni y = x). Vu à 1280 et 390 px.
+- **bac-calc** : « A(2,2) » sous A, à gauche ; « pente −1/4 » à droite de la tangente rouge, hors de l'axe. Vu à 1280 et 390 px.
+- **fin (téléphone)** : la scène vide est masquée, le résumé ouvre l'écran. Vu à 390 px.
+- **exercice 1 (affine)** : le leurre garde f(p) et prend la borne q de I au lieu de f(q), étiqueté « borne de I prise pour borne de J », avec un retour général ; nouveau tirage s'il vaut I ou si la question n'a pas quatre options (2 000 tirages : 0 cas).
+
+Non vérifié : les points « à discuter » ; les animations de ces étapes en mouvement (captures fixes seulement) ; le thème sombre.

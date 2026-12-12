@@ -60,6 +60,8 @@
 /* l'italique d'Archivo cache sous le crochet du f ou du g le ′ ou le ⁻ qui suit : options, énoncés cités, indices passent à la serif de lecture,
    avec une correction italique, comme dans le panneau (et comme complexes.css) */
 .pilote[data-pilote="reciproque"] i { font-family: var(--font-reading-serif), Georgia, serif; font-variation-settings: normal; }
+/* correction italique, seulement devant un prime ou un ⁻ (posée par insec, reciproque-moteur.js) : u_n et x₀ restent serrés */
+.pilote[data-pilote="reciproque"] i.pr { padding-right: .15em; }
 
 /* le titre (nowrap dans pilote.css, partagé) déborde de 390 px : il passe à la ligne sous 900 px, ici seulement */
 @media (max-width: 899px) {
@@ -72,4 +74,7 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="reciproque"] .rc-fin-tel { display: block; }
   .pilote[data-pilote="reciproque"] [data-pilote-scene] .rc-fin-item { display: none; }
+  /* à la fin, la scène vide disparaît (comme equations-differentielles.css) : le résumé monte dans le premier écran */
+  .pilote[data-pilote="reciproque"] .pilote-main:has(.rc-fin-tel) [data-pilote-scene] { display: none; }
+  .pilote[data-pilote="reciproque"] .pilote-main:has(.rc-fin-tel) { grid-template-rows: auto auto; }
 }

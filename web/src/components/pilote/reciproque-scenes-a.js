@@ -136,7 +136,7 @@ JEUX.cube = {
 const g_ = (titre, sous) => ({
   win: FIG.homo, titre, sous, ...AX,
   courbes: [C(fG, { dom: [G.a, G.b], refine: [G.a] }), R(fG, { dom: [G.a, G.b], refine: [G.a] })],
-  lines: [{ kind: "v", x: G.a, vis: "as", cls: "k-ink", dash: "9 7", w: 2, lab: `*x* = ${ent(G.a)}`, at: [G.a, 5], dx: -12, dy: 0, an: "end" }, DIAG],
+  lines: [{ kind: "v", x: G.a, vis: "as", cls: "k-ink", dash: "9 7", w: 2, lab: `*x* = ${ent(G.a)}`, at: [G.a, -0.45], dx: 8, dy: 5, an: "start" }, DIAG],
   pts: [{ x: G.b, y: G.gb, lab: `(${ent(G.b)} ; ${ent(G.gb)})`, vis: "pa", dx: 14, dy: -14 }],
   bands: [{ a: G.gb, b: INF, vis: "j", lab: "*J*" }],
 });
@@ -213,13 +213,13 @@ JEUX.bac20 = {
     DIAG,
   ],
   pts: [
-    { x: 2, y: F20(2), lab: "A(2,2)", vis: "pa", dx: 62, dy: 8, an: "start" },
+    { x: 2, y: F20(2), lab: "A(2,2)", vis: "pa", dx: -10, dy: 26, an: "end" },
     { x: B20.a, y: B20.fa, vis: "tn", r: 6.5, cls: "s-ink" },
     { x: B20.a, y: B20.fa, vis: "tn2", mir: 1, r: 6.5, cls: "s-a" },
   ],
   tans: [
     { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-ink", w: 3.2, vis: "tn" },
-    { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-a", w: 3.2, vis: "tn2", mir: 1, lab: `pente ${fracTxt(B20.pente)}`, lt: 0.65, ldx: 0, ldy: -26, lan: "middle" },
+    { x0: B20.a, y0: B20.fa, m: B20.fp, d: [B20.a - 0.55, B20.a + 0.45], cls: "k-a", w: 3.2, vis: "tn2", mir: 1, lab: `pente ${fracTxt(B20.pente)}`, lt: 0.65, ldx: 16, ldy: -6, lan: "start" },
   ],
 };
 // le bac 2021 : g(x) = 2x ln x − 2x sur [1, +∞[

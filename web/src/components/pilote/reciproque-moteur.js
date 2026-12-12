@@ -663,12 +663,14 @@ export function monterPilote(root) {
 
     // une inégalité ne commence jamais une ligne : espace insécable devant < et >, le signe devant un chiffre
     const insec = (s) => (typeof s === "string"
-      ? s.replace(/ (&lt;|&gt;|>) /g, " $1 ")
+      ? s.replace(/<i>([A-Za-z])<\/i>(?=[′″‴⁻])/g, '<i class="pr">$1</i>')
+        .replace(/ (&lt;|&gt;|>) /g, " $1 ")
         .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1 ")
+        .replace(/(\S) (=|≠|≤|≥)(?= )/g, "$1 $2")
         .replace(/(\S) ([+−]) (?=\S)/g, "$1 $2 ")
         .replace(/(\d) (L|dm|mm|cm|km\/h)(?![\wÀ-ÿ])/g, "$1 $2")
         .replace(/\]−/g, "]⁠−")
-        .replace(/(<i>[^<]*<\/i>[′″]\((?:<i>[^<]*<\/i>|<sub>[^<]*<\/sub>|[^)<]){1,24}\))/g, '<span class="nw">$1</span>')
+        .replace(/(<i[^>]*>[^<]*<\/i>[′″‴]\((?:<i>[^<]*<\/i>|<sub>[^<]*<\/sub>|[^)<]){1,24}\))/g, '<span class="nw">$1</span>')
         .replace(/(^|[\s(])([A-Za-z][′″]\([A-Za-z0-9+−]{1,8}\))/g, '$1<span class="nw">$2</span>')
       : s);
     const insecT = (v) => (typeof v === "function" ? () => insecT(v()) : Array.isArray(v) ? v.map(insecT) : v && typeof v === "object" && "t" in v ? { ...v, t: insec(v.t) } : insec(v));

@@ -103,8 +103,12 @@ export const EXERCICES = [
           sens = a > 0 ? "croissante" : "décroissante";
           const lo = Math.min(fp, fq), hi = Math.max(fp, fq);
           calc = `$f(${br(p)}) = ${fp}$ et $f(${q}) = ${fq}$.`;
-          if (ferme) { J = itv(lo, false, hi, false); Jfaux = [{ t: itv(Math.min(p, hi), false, Math.max(p, hi), false), e: "ord" }, { t: itv(lo, true, hi, true), e: "ouv" }]; }
-          else { J = a > 0 ? itv(fp, false, fq, true) : itv(fq, true, fp, false); Jfaux = [{ t: a > 0 ? itv(fp, false, fq, false) : itv(fq, false, fp, false), e: "lim" }, { t: a > 0 ? itv(Math.min(p, fq), false, Math.max(p, fq), true) : itv(Math.min(q, fq), true, Math.max(q, fq), false), e: "ord" }]; }
+          // leurre « bi » : f(p) juste, mais la borne q de I gardée à la place de f(q)
+          if (fp === q) continue;
+          const bi = ferme ? itv(Math.min(fp, q), false, Math.max(fp, q), false) : itv(Math.min(fp, q), fp > q, Math.max(fp, q), fp < q);
+          if (bi === I) continue;
+          if (ferme) { J = itv(lo, false, hi, false); Jfaux = [{ t: bi, e: "bi" }, { t: itv(lo, true, hi, true), e: "ouv" }]; }
+          else { J = a > 0 ? itv(fp, false, fq, true) : itv(fq, true, fp, false); Jfaux = [{ t: a > 0 ? itv(fp, false, fq, false) : itv(fq, false, fp, false), e: "lim" }, { t: bi, e: "bi" }]; }
           Jfaux.push({ t: I, e: "rec" });
         } else if (kind === "carre") {
           const c = h.int(-4, 5), dec = h.int(0, 1) === 1;
@@ -133,10 +137,11 @@ export const EXERCICES = [
           { t: `$${J}$`, ok: true },
           ...Jfaux.map((x) => ({
             t: `$${x.t}$`,
-            fb: x.e === "rec" ? "Tu as recopié $I$ : $J$ est l’ensemble des valeurs de $f$, pas celui de ses antécédents." : x.e === "ord" ? "Tu as rangé les bornes dans l’ordre de $I$, ou pris une autre borne : $J$ se lit sur les valeurs de $f$, du plus petit au plus grand." : x.e === "lim" ? "Tu as fermé une borne que $f$ n’atteint pas : $f$ tend vers cette valeur sans la prendre, la borne est ouverte." : x.e === "bi" ? "$1$ est la borne de $I$, ou l’asymptote $y = 1$ : ce n’est pas une valeur de $f$. $J$ se lit sur les valeurs de $f$ : elle commence à la valeur de $f$ à l’autre borne de $I$." : "Tu as pris une valeur atteinte pour une borne ouverte : $f$ prend la valeur de sa borne fermée.",
+            fb: x.e === "rec" ? "Tu as recopié $I$ : $J$ est l’ensemble des valeurs de $f$, pas celui de ses antécédents." : x.e === "ord" ? "Tu as rangé les bornes dans l’ordre de $I$, ou pris une autre borne : $J$ se lit sur les valeurs de $f$, du plus petit au plus grand." : x.e === "lim" ? "Tu as fermé une borne que $f$ n’atteint pas : $f$ tend vers cette valeur sans la prendre, la borne est ouverte." : x.e === "bi" ? "Tu as gardé une borne de $I$ comme borne de $J$ : ce n’est pas une valeur de $f$. $J$ se lit sur les valeurs de $f$, aux deux bouts de $I$." : "Tu as pris une valeur atteinte pour une borne ouverte : $f$ prend la valeur de sa borne fermée.",
             erreur: x.e === "rec" ? "J recopié depuis I" : x.e === "ord" ? "bornes de J rangées dans l’ordre de I" : x.e === "lim" ? "limite prise pour valeur atteinte" : x.e === "bi" ? "borne de I prise pour borne de J" : "borne atteinte prise pour ouverte",
           })),
         ]);
+        if (kind === "affine" && opts.length < 4) continue;
         if (opts.length < 3 || opts.some((o) => !o.ok && o.t === `$${I}$` && `$${J}$` === o.t)) continue;
         if (`$${J}$` === `$${I}$`) continue;
         return {
