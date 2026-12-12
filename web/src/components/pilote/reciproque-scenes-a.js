@@ -114,7 +114,7 @@ JEUX.cube0 = {
   ],
   tans: [
     tangente(fCube, CUBE.c0, [1.62, 2.2], { m: CUBE.fp0 }),
-    tangente(fCube, CUBE.c0, [1.62, 2.2], { m: CUBE.fp0, mir: "rb", vis: null, cls: "k-a", lab: null }),
+    tangente(fCube, CUBE.c0, [1.62, 2.2], { m: CUBE.fp0, mir: 1, vis: "tm", cls: "k-a", lab: null }),
   ],
   lec: (p) => [lecV(p.v)],
   lecPos: "br",
@@ -136,7 +136,7 @@ JEUX.cube = {
 const g_ = (titre, sous) => ({
   win: FIG.homo, titre, sous, ...AX,
   courbes: [C(fG, { dom: [G.a, G.b], refine: [G.a] }), R(fG, { dom: [G.a, G.b], refine: [G.a] })],
-  lines: [{ kind: "v", x: G.a, vis: "as", cls: "k-ink", dash: "9 7", w: 2, lab: `*x* = ${ent(G.a)}`, at: [G.a, 1], dx: 12, dy: 0, an: "start" }, DIAG],
+  lines: [{ kind: "v", x: G.a, vis: "as", cls: "k-ink", dash: "9 7", w: 2, lab: `*x* = ${ent(G.a)}`, at: [G.a, 5], dx: 12, dy: 0, an: "start" }, DIAG],
   pts: [{ x: G.b, y: G.gb, lab: `(${ent(G.b)} ; ${ent(G.gb)})`, vis: "pa", dx: 14, dy: -14 }],
   bands: [{ a: G.gb, b: INF, vis: "j", lab: "*J*" }],
 });
@@ -213,7 +213,7 @@ JEUX.bac20 = {
     DIAG,
   ],
   pts: [
-    { x: 2, y: F20(2), lab: "A(2,2)", vis: "pa", dx: 8, dy: -40 },
+    { x: 2, y: F20(2), lab: "A(2,2)", vis: "pa", dx: 10, dy: 34 },
     { x: B20.a, y: B20.fa, vis: "tn", r: 6.5, cls: "s-ink" },
     { x: B20.a, y: B20.fa, vis: "tn2", mir: 1, r: 6.5, cls: "s-a" },
   ],

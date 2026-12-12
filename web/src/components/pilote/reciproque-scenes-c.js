@@ -27,7 +27,7 @@ scene("quiz", {
 scene("end", {
   p: { n: 0 },
   build(g) {
-    fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
+    fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink rc-fin-item");
     this.items = FIN.map((l, i) => {
       const gg = E("g", { class: "rc-fin-item" }, g), y = 170 + i * 84;
       E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg);

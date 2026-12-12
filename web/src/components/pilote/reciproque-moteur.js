@@ -304,7 +304,7 @@ export function monterPilote(root) {
             [inv(T.CUBE.fpV), false, `Tu as dérivé ${f_} au point d’arrivée : <i>f</i>′(${ent(T.CUBE.V0)}) = ${ent(T.CUBE.fpV)}. La formule demande <i>f</i>′(${FI}(${ent(T.CUBE.V0)})) = <i>f</i>′(${ent(T.CUBE.c0)}).`, `${ent(T.CUBE.V0)} est un volume. En quel côté dérive-t-on c³ ?`],
             [ent(T.CUBE.fp0), false, `${ent(T.CUBE.fp0)} est la pente de la courbe du volume. Celle du côté est son inverse.`, "Que fait le miroir y = x à une pente ?"],
           ]),
-          reveal: [{ p: { rf: 1, sw: 1, pa2: 1, cb: 0, pa: 0, tn: 0, hl: 0 }, d: 1300 }, { p: { rb: 1 }, d: 2000 }, { p: { hl2: 1 }, d: 800 }],
+          reveal: [{ p: { rf: 1, sw: 1, pa2: 1, cb: 0, pa: 0, tn: 0, hl: 0 }, d: 1300 }, { p: { tm: 1 }, d: 900 }, { p: { hl2: 1 }, d: 800 }],
           apres: {
             tex: [[`f^{-1}(${ent(T.CUBE.V0)})=${ent(T.CUBE.c0)},\\quad f'(${ent(T.CUBE.c0)})=${ent(T.CUBE.fp0)}`, `f⁻¹(${ent(T.CUBE.V0)}) = ${ent(T.CUBE.c0)}, f′(${ent(T.CUBE.c0)}) = ${ent(T.CUBE.fp0)}`], [`\\bigl(f^{-1}\\bigr)'(${ent(T.CUBE.V0)})=\\dfrac{1}{f'(${ent(T.CUBE.c0)})}=${invTex(T.CUBE.fp0)}`, `(f⁻¹)′(${ent(T.CUBE.V0)}) = 1/f′(${ent(T.CUBE.c0)}) = ${inv(T.CUBE.fp0)}`]],
             html: `Une image : près de ${ent(T.CUBE.V0)} L, la courbe du côté suit presque sa tangente ; 1 L de plus, le côté grandit d’à peu près ${inv(T.CUBE.fp0)} dm, environ ${ent(T.CUBE.penteMm)} mm. <b>Le côté est la réciproque du volume : sa pente est l’inverse.</b>`,
@@ -609,7 +609,7 @@ export function monterPilote(root) {
           ...VF([
             [`<i>f</i>″ &lt; 0 avant <i>x</i><sub>0</sub>, <i>f</i>″ &gt; 0 après : I est un point d’inflexion`, true, `Oui : le quotient est positif, donc <i>f</i>″(${x_}) a le signe de ${x_} − <i>x</i><sub>0</sub> : négatif avant <i>x</i><sub>0</sub>, positif après.`],
             [`<i>f</i>″(<i>x</i><sub>0</sub>) = 0 : <i>f</i>″ s’annule en <i>x</i><sub>0</sub>, donc I est un point d’inflexion`, false, `Tu as pris l’annulation de <i>f</i>″ pour suffisante : <i>f</i>(${x_}) = ${x_}⁴ a <i>f</i>″(0) = 0 sans point d’inflexion. Il faut que <i>f</i>″ change de signe.`, `<i>f</i>(${x_}) = ${x_}⁴ : <i>f</i>″(0) = 0. Y a-t-il un point d’inflexion en 0 ?`],
-            [`<i>f</i>″(${x_}) &gt; 0 de part et d’autre de <i>x</i><sub>0</sub> : I est un point d’inflexion`, false, `Tu as lu le quotient positif comme le signe de <i>f</i>″ : pour ${x_} &lt; <i>x</i><sub>0</sub>, ${x_} − <i>x</i><sub>0</sub> est négatif, donc <i>f</i>″(${x_}) l’est aussi.`, `Si ${x_} &lt; x₀, quel est le signe de x − x₀ ? Et celui de f″(x) ?`],
+            [`<i>f</i>″ &gt; 0 avant <i>x</i><sub>0</sub>, <i>f</i>″ &lt; 0 après : I est un point d’inflexion`, false, `Tu as lu le quotient positif comme le signe de <i>f</i>″ : pour ${x_} &lt; <i>x</i><sub>0</sub>, ${x_} − <i>x</i><sub>0</sub> est négatif, donc <i>f</i>″(${x_}) l’est aussi.`, `Si ${x_} &lt; x₀, quel est le signe de x − x₀ ? Et celui de f″(x) ?`],
           ]),
           reveal: [{ p: { f: "bac19s", cb: 1, ax0: 1 }, d: 900 }],
           apres: { html: "Barème imprimé du sujet : 3-a 0,5 ; 3-b 0,5 ; 3-c 0,25." },
@@ -668,7 +668,7 @@ export function monterPilote(root) {
         .replace(/(\S) ([+−]) (?=\S)/g, "$1 $2 ")
         .replace(/(\d) (L|dm|mm|cm|km\/h)(?![\wÀ-ÿ])/g, "$1 $2")
         .replace(/\]−/g, "]⁠−")
-        .replace(/(<i>[^<]*<\/i>[′″]\((?:<i>[^<]*<\/i>|[^)<]){1,16}\))/g, '<span class="nw">$1</span>')
+        .replace(/(<i>[^<]*<\/i>[′″]\((?:<i>[^<]*<\/i>|<sub>[^<]*<\/sub>|[^)<]){1,24}\))/g, '<span class="nw">$1</span>')
         .replace(/(^|[\s(])([A-Za-z][′″]\([A-Za-z0-9+−]{1,8}\))/g, '$1<span class="nw">$2</span>')
       : s);
     const insecT = (v) => (typeof v === "function" ? () => insecT(v()) : Array.isArray(v) ? v.map(insecT) : v && typeof v === "object" && "t" in v ? { ...v, t: insec(v.t) } : insec(v));

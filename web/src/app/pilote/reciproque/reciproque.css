@@ -59,7 +59,7 @@
 
 /* l'italique d'Archivo cache sous le crochet du f ou du g le ′ ou le ⁻ qui suit : options, énoncés cités, indices passent à la serif de lecture,
    avec une correction italique, comme dans le panneau (et comme complexes.css) */
-.pilote[data-pilote="reciproque"] :is(.opt, .deriv, .apres, .ctl, .pari-k, .formula, .mot-carte, .rc-copie, .fb-lead) i { font-family: var(--font-reading-serif), Georgia, serif; font-variation-settings: normal; padding-right: .12em; }
+.pilote[data-pilote="reciproque"] i { font-family: var(--font-reading-serif), Georgia, serif; font-variation-settings: normal; }
 
 /* le titre (nowrap dans pilote.css, partagé) déborde de 390 px : il passe à la ligne sous 900 px, ici seulement */
 @media (max-width: 899px) {

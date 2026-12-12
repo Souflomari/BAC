@@ -103,8 +103,8 @@ export const EXERCICES = [
           sens = a > 0 ? "croissante" : "décroissante";
           const lo = Math.min(fp, fq), hi = Math.max(fp, fq);
           calc = `$f(${br(p)}) = ${fp}$ et $f(${q}) = ${fq}$.`;
-          if (ferme) { J = itv(lo, false, hi, false); Jfaux = [{ t: itv(hi, false, lo, false), e: "ord" }, { t: itv(lo, true, hi, true), e: "ouv" }]; }
-          else { J = a > 0 ? itv(fp, false, fq, true) : itv(fq, true, fp, false); Jfaux = [{ t: a > 0 ? itv(fp, false, fq, false) : itv(fq, false, fp, false), e: "lim" }, { t: a > 0 ? itv(fq, true, fp, false) : itv(fp, false, fq, true), e: "ord" }]; }
+          if (ferme) { J = itv(lo, false, hi, false); Jfaux = [{ t: itv(Math.min(p, hi), false, Math.max(p, hi), false), e: "ord" }, { t: itv(lo, true, hi, true), e: "ouv" }]; }
+          else { J = a > 0 ? itv(fp, false, fq, true) : itv(fq, true, fp, false); Jfaux = [{ t: a > 0 ? itv(fp, false, fq, false) : itv(fq, false, fp, false), e: "lim" }, { t: a > 0 ? itv(Math.min(p, fq), false, Math.max(p, fq), true) : itv(Math.min(q, fq), true, Math.max(q, fq), false), e: "ord" }]; }
           Jfaux.push({ t: I, e: "rec" });
         } else if (kind === "carre") {
           const c = h.int(-4, 5), dec = h.int(0, 1) === 1;
@@ -412,7 +412,7 @@ export const EXERCICES = [
         const q1 = {
           type: "qcm", q: "Pour montrer que $g$ admet une réciproque définie sur un intervalle $J$ :", sujet: "l’existence de la réciproque et son intervalle",
           options: h.melange(sansDoublon([
-            { t: `$g$ est continue et strictement croissante sur $${I}$ donc $J = ${J}$`, ok: true },
+            { t: `$g$ est continue et strictement croissante sur $${I}$, donc $J = ${J}$`, ok: true },
             { t: `$g'(${p}) = 0$ : $g$ n’est pas strictement monotone sur $${I}$, donc pas de réciproque`, fb: `Tu as pris $g'(${p}) = 0$ pour un défaut de monotonie : $g'$ ne s’annule qu’en un point et reste positive ailleurs, donc $g$ est strictement croissante.`, erreur: "f′ nulle à la borne prise pour un défaut de monotonie" },
             { t: `$g$ est continue et strictement croissante sur $${I}$, donc $J = ${I}$`, fb: `Tu as recopié $I$ : $J$ est l’ensemble des valeurs de $g$, il commence en $g(${p}) = ${gp0}$.`, erreur: "J recopié depuis I" },
           ])),
