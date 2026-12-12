@@ -207,7 +207,7 @@ return monterLecon(root, (ctx) => {
     { cle: "spectre", beat: 3, scene: "corde", set: P({ axe: 1, axeR: 0, tit: "Le spectre visible", sub: "" }), sujet: "le visible : de 400 nm à 800 nm dans le vide, du violet au rouge",
       text: [],
       deriv: [
-        { tex: tx`\text{visible : de }${spB}\ \mathrm{nm}\ \text{(violet) à }${spH}\ \mathrm{nm}\ \text{(rouge)}`, alt: `visible : de ${spB} nm (violet) à ${spH} nm (rouge)`, r: "chaque radiation a sa longueur d’onde dans le vide, *λ*_{0}" },
+        { tex: tx`\text{visible : }${spB}\ \mathrm{nm}\ \text{(violet) à }${spH}\ \mathrm{nm}\ \text{(rouge)}`, alt: `visible : ${spB} nm (violet) à ${spH} nm (rouge)`, r: "chaque radiation a sa longueur d’onde dans le vide, *λ*_{0}" },
         { tex: tx`\begin{aligned}\lambda_0<${spB}\ \mathrm{nm}&:\ \text{ultraviolet}\\ \lambda_0>${spH}\ \mathrm{nm}&:\ \text{infrarouge}\end{aligned}`, alt: `λ₀ < ${spB} nm : ultraviolet ; λ₀ > ${spH} nm : infrarouge`, r: "en deçà, l’ultraviolet ; au-delà, l’infrarouge" },
       ],
       verifie: {
@@ -225,7 +225,7 @@ return monterLecon(root, (ctx) => {
     { cle: "theta", beat: 4, scene: "corde", set: B({ a: THETA.a, lam: THETA.lam, D: ENIGME.D, ray: 1, Lc: 0, th: 0, note: 2, tit: "L’écart angulaire", sub: `a = ${thA} mm · λ = ${lamS} nm` }), sujet: "θ = λ/a, en radians : a et λ dans la même unité",
       text: [],
       deriv: [
-        { tex: tx`\text{(1)}\ \theta=\text{l’angle entre l’axe et le bord de la tache centrale}`, alt: "(1) θ : l’angle entre l’axe et le bord de la tache centrale", r: "l’[[theta|écart angulaire]], d’après la figure" },
+        { tex: tx`\text{(1)}\ \theta=\text{angle de l’axe au bord}`, alt: "(1) θ = angle de l’axe au bord", r: "l’[[theta|écart angulaire]] : l’angle entre l’axe et le bord de la tache centrale, d’après la figure" },
         { tex: tx`\text{(2)}\ \theta=\dfrac{\lambda}{a}`, alt: "(2) θ = λ/a", r: "*θ* en radians ; *λ* et *a* dans la même unité" },
       ],
       verifie: {
@@ -485,7 +485,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p><i>λ</i><sub>L</sub> = <i>λ</i><sub>a</sub>/<i>n</i><sub>L</sub>, donc <i>L</i>′ = 2<i>λ</i><sub>a</sub><i>D</i>/(<i>n</i><sub>L</sub><i>a</i>) et <i>L</i>/<i>L</i>′ = <i>n</i><sub>L</sub> = ${s25L}/${s25Lp} = ${s25n}.</p>` },
       } },
-    { cle: "bac2-v", beat: 10, scene: "corde", set: B({ a: ENIGME.a2, lam: S25.Lp / S25.L * LAM, D: ENIGME.D, ray: 1, Lc: 1, th: 0, note: 0, Lnom: "*L*′", tit: "Sujet 2025 R, Ex. 2", sub: `n_L = ${s25n}` }), sujet: "v_L = c/n_L",
+    { cle: "bac2-v", beat: 10, scene: "corde", set: B({ a: ENIGME.a2, lam: S25.Lp / S25.L * LAM, D: ENIGME.D, ray: 1, Lc: 1, th: 0, note: 0, Lnom: "*L*′", tit: "Sujet 2025 R, Ex. 2", sub: `*n*_{L} = ${s25n}` }), sujet: "v_L = c/n_L",
       text: ["La question 3-2."],
       html: () => copie(`3-2. (${b25[4]}) Déduire ${mat("v_L", "v_L")} la vitesse de propagation de la lumière du laser dans ce liquide.`),
       verifie: {

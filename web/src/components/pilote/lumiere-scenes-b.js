@@ -66,7 +66,7 @@ export function buildPrisme(ctx, O, g, sc) {
   b.xU = lab(b.X, 500, 410, "longueur d’onde dans le vide, *λ*_{0} (nm)", "op-s s-c", "middle", 22);
   b.xR = E("g", {}, b.X);
   b.xB = [SPECTRE.bas, SPECTRE.haut].map(() => ({ l: line(b.xR, 0, 0, 0, 0, "k-a", 4, { "stroke-dasharray": "8 6" }), t: lab(b.xR, 0, 0, "", "op-l s-a op-halo", "middle", 26) }));
-  b.xC = SPECTRE.couleurs.map((c) => lab(b.xR, 0, 0, c, "op-s s-ink", "middle", 22));
+  b.xC = lab(b.xR, 0, 0, "", "op-s s-ink", "middle", 22);   // l'ordre des couleurs, en une ligne : aucune frontière chiffrée
   b.xUV = lab(b.xR, 0, 0, "ultraviolet", "op-s s-c", "middle", 22);
   b.xIR = lab(b.xR, 0, 0, "infrarouge", "op-s s-c", "middle", 22);
   b.xJ = [SPECTRE.jaune21, SPECTRE.jaune23].map((x, i) => ({ m: E("circle", { r: 8, class: "s-ink" }, b.xR), t: lab(b.xR, 0, 0, `jaune, ${fr(nm(x), 0)} nm (${i ? "2023 R" : "2021 N"})`, "op-s s-ink", "start", 22) }));
@@ -77,14 +77,14 @@ export function renderPrisme(sc, p) {
   const O = sc.O, setL = O.setL, setT = O.setT, setFx = O.setFx, pathD = O.pathD;
   const sh = (e, o) => { e.style.opacity = o; };
   const axe = p.axe > 0.5;
+  sh(b.N, 0);                                                   // la planche de Newton : jamais dans la bande des longueurs d'onde
   sh(b.g, axe ? 0 : 1); sh(b.X, axe ? 1 : 0);
   if (axe) {
     const X = (lam) => 100 + ((lam - SPECTRE.axeMin) / (SPECTRE.axeMax - SPECTRE.axeMin)) * 800, yb = 330;
     b.xT.forEach(([t, l], k) => { const x = X(SPECTRE.axeMin + k * 100e-9); setL(t, x, yb - 9, x, yb + 9); setT(l, x, yb + 40); });
     const r = p.axeR; sh(b.xR, r);
     b.xB.forEach((q, i) => { const x = X(i ? SPECTRE.haut : SPECTRE.bas); setL(q.l, x, yb - 70, x, yb + 6); setT(q.t, x, yb - 84); setFx(q.t, `${fr(nm(i ? SPECTRE.haut : SPECTRE.bas), 0)} nm`); });
-    const w = X(SPECTRE.haut) - X(SPECTRE.bas);
-    b.xC.forEach((c, k) => { setT(c, X(SPECTRE.bas) + ((k + 0.5) * w) / 6, yb - 28 - (k % 2) * 0); });
+    setT(b.xC, (X(SPECTRE.bas) + X(SPECTRE.haut)) / 2, yb - 122); setFx(b.xC, "ordre des couleurs : " + SPECTRE.couleurs.join(", "));
     setT(b.xUV, (X(SPECTRE.axeMin) + X(SPECTRE.bas)) / 2, yb + 78); setT(b.xIR, (X(SPECTRE.haut) + X(SPECTRE.axeMax)) / 2 + 6, yb + 78);
     b.xJ.forEach((q, i) => { const x = X(i ? SPECTRE.jaune23 : SPECTRE.jaune21); q.m.setAttribute("cx", x.toFixed(1)); q.m.setAttribute("cy", yb); setT(q.t, x - 4, yb + 130 + i * 36); });
     return;

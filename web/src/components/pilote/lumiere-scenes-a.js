@@ -218,8 +218,8 @@ function buildMilieu(g) {
 }
 function renderMilieu(b, p) {
   const X = (m) => XS + m * PXM, x0 = p.x0, AMP = 40, deux = p.tr2 > 0.5, film = p.film > 0.5 || p.fB > 0;
-  const YC = deux ? [235, 420] : [film ? 235 : 330, 0];
-  const YT = deux ? 170 : film ? 165 : 250;
+  const YC = deux ? [255, 440] : [film ? 235 : 330, 0];
+  const YT = deux ? 190 : film ? 165 : 250;
   attr(b.eau, { x: X(x0), y: YT, width: 4 * PXM + XS - X(x0), height: deux ? 340 : film ? 150 : 170 });
   attr(b.itf, { x1: X(x0), y1: YT - 10, x2: X(x0), y2: YT + (deux ? 350 : film ? 160 : 180) });
   const HB = deux ? 340 : film ? 150 : 170;
@@ -264,10 +264,10 @@ function renderMilieu(b, p) {
   /* les films */
   show(b.F, film ? 1 : 0);
   if (film) {
-    const T = p.T, r = p.v2, AF = 38, rows = [[500, "A", 1.0, p.film, TMAXF], [590, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]];
+    const T = p.T, r = p.v2, AF = 30, rows = [[455, "A", 1.0, p.film, TMAXF], [570, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]];
     rows.forEach(([yb, nom, xp, on, tmax], i) => {
       const f = b.fR[i]; show(f.ax, 1); setL(f.ax, XF0, yb, TFm(TMAXF) + 10, yb);
-      const q = []; for (let k = 0; k <= 300; k++) { const t = k * 0.005; if (t > tmax + 1e-9) break; q.push([TFm(t), yb - yw(T, r, xp, t)]); }
+      const q = []; for (let k = 0; k <= 300; k++) { const t = k * 0.005; if (t > tmax + 1e-9) break; q.push([TFm(t), yb - (yw(T, r, xp, t) * AF) / AMP]); }
       f.p.setAttribute("d", q.length > 1 ? pathD(q) : ""); show(f.p, on);
       setT(f.nm, TFm(TMAXF) + 14, yb + 10); setFx(f.nm, "*y*_{" + nom + "}"); show(f.nm, on);
       /* « T » de maximum à maximum */
@@ -278,8 +278,8 @@ function renderMilieu(b, p) {
       const ok = p.tfl > 0.5 && tm + T <= tmax + 1e-9 && on > 0;
       show(f.T.g, ok ? 1 : 0); show(f.g1, ok ? 1 : 0); show(f.g2, ok ? 1 : 0);
     });
-    b.fTk.forEach((k, j) => { const x = TFm(j / 10); setL(k.t, x, 590, x, 590 + (j % 5 ? 6 : 10)); if (k.l) setT(k.l, x, 590 + 36); });
-    setT(b.fTu, TFm(TMAXF) + 14, 590 + 36);
+    b.fTk.forEach((k, j) => { const x = TFm(j / 10); setL(k.t, x, 570, x, 570 + (j % 5 ? 6 : 10)); if (k.l) setT(k.l, x, 570 + 40); });
+    setT(b.fTu, TFm(TMAXF) + 14, 570 + 40);
   }
 }
 
