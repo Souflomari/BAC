@@ -173,11 +173,11 @@ export function scenesC(ctx) {
       const bx = XA(F.sites.BamHI[0], F.long);
       txt(this.sx, bx, 366, "écartée", "t-titre s-a", "middle");
       // le plasmide
-      txt(D, 100, 430, "plasmide", "t-sous");
+      txt(D, 100, 392, "plasmide", "t-sous");
       E("rect", { x: 100, y: 470, width: 800, height: 12, class: "cell" }, D);
       const rs = XA(P.resistance[0], P.long), re = XA(P.resistance[1], P.long);
       E("rect", { x: rs, y: 456, width: re - rs, height: 40, class: "reg f-c" }, D); E("rect", { x: rs, y: 456, width: re - rs, height: 40, class: "k-line nofill", "stroke-width": 2 }, D);
-      txt(D, (rs + re) / 2, 482, "gène de résistance", "t-sous", "middle");
+      txt(D, (rs + re) / 2, 528, "gène de résistance", "t-sous", "middle");
       this.pe = [];
       Object.entries(P.sites).forEach(([enz, ps]) => ps.forEach((x) => {
         const eco = enz === "EcoRI", cx = XA(x, P.long);

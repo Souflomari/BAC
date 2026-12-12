@@ -19,7 +19,7 @@
 /* ce qui suit la réponse d'un pari : un paragraphe à part */
 .pilote[data-pilote="genie-genetique"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
 .pilote[data-pilote="genie-genetique"] .apres p { margin: 0 0 6px; }
-.pilote .gg-liste { margin: 6px 0 0; padding-left: 1.25rem; }
+.pilote .gg-liste { margin: 6px 0 0; padding-left: 1.5rem; list-style: decimal; }
 .pilote .gg-liste li { margin-bottom: 4px; }
 .pilote .gg-lien { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .pilote .mot-zone { scroll-margin-bottom: 96px; }

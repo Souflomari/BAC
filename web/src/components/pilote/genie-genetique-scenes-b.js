@@ -19,14 +19,14 @@ export function scenesB(ctx) {
 
   /* Deux brins de lettres. `spec` : colonnes { h, b, tp, bp } (lettre du haut, lettre du bas, morceau de chacune),
      `esp` : l'espacement. Le dessin rend les lettres, les barreaux, et sait se décaler morceau par morceau. */
-  function brins(parent, spec, esp, { fins = true } = {}) {
+  function brins(parent, spec, esp, { fins = true, cls = "t-mid" } = {}) {
     const n = spec.cols.length, x0 = 500 - ((n - 1) * esp) / 2, X = (j) => x0 + j * esp;
     const g = E("g", {}, parent);
     const T = [], B = [], R = [];
     spec.cols.forEach((c, j) => {
       const dots = c.h === "…";
-      T.push(c.h ? E("text", { x: X(j), y: YT, class: "mono t-mid s-ink", "text-anchor": "middle", text: c.h }, g) : null);
-      B.push(c.b ? E("text", { x: X(j), y: YB, class: "mono t-mid s-ink", "text-anchor": "middle", text: c.b }, g) : null);
+      T.push(c.h ? E("text", { x: X(j), y: YT, class: "mono " + cls + " s-ink", "text-anchor": "middle", text: c.h }, g) : null);
+      B.push(c.b ? E("text", { x: X(j), y: YB, class: "mono " + cls + " s-ink", "text-anchor": "middle", text: c.b }, g) : null);
       R.push(c.h && c.b && !dots ? E("line", { x1: X(j), x2: X(j), y1: YT + 16, y2: YB - 34, class: "k-line", "stroke-width": 2 }, g) : null);
     });
     const ext = fins ? [txt(g, x0 - 40, YT, "5′", "t-sous", "middle"), txt(g, X(n - 1) + 40, YT, "3′", "t-sous", "middle"), txt(g, x0 - 40, YB, "3′", "t-sous", "middle"), txt(g, X(n - 1) + 40, YB, "5′", "t-sous", "middle")] : [];
@@ -42,8 +42,8 @@ export function scenesB(ctx) {
         }
         spec.cols.forEach((c, j) => {
           const oh = c.h ? off(c.tp) : [0, 0], ob = c.b ? off(c.bp) : [0, 0], fr = libre(j, c);
-          if (T[j]) { T[j].setAttribute("x", X(j) + oh[0]); T[j].setAttribute("y", YT + oh[1]); T[j].setAttribute("class", "mono t-mid " + ink(c, true, fr)); }
-          if (B[j]) { B[j].setAttribute("x", X(j) + ob[0]); B[j].setAttribute("y", YB + ob[1]); B[j].setAttribute("class", "mono t-mid " + ink(c, false, fr)); }
+          if (T[j]) { T[j].setAttribute("x", X(j) + oh[0]); T[j].setAttribute("y", YT + oh[1]); T[j].setAttribute("class", "mono " + cls + " " + ink(c, true, fr)); }
+          if (B[j]) { B[j].setAttribute("x", X(j) + ob[0]); B[j].setAttribute("y", YB + ob[1]); B[j].setAttribute("class", "mono " + cls + " " + ink(c, false, fr)); }
           if (R[j]) {
             const same = c.tp === c.bp;
             R[j].setAttribute("x1", X(j) + (oh[0] + ob[0]) / 2); R[j].setAttribute("x2", X(j) + (oh[0] + ob[0]) / 2);
@@ -66,8 +66,8 @@ export function scenesB(ctx) {
         const F = FRAGMENTS[f], co = coupures(f, "EcoRI");
         const nb = (b, j) => b.filter((x) => x <= j).length;
         const cols = F.cols.map((c, j) => ({ ...c, tp: nb(co.tb, j), bp: nb(co.bb, j) }));
-        const esp = f === "A" ? 46 : 32;
-        const B = brins(g, { cols }, esp);
+        const esp = f === "A" ? 48 : 32;
+        const B = brins(g, { cols }, esp, { cls: f === "A" ? "t-big" : "t-mid" });
         const K = co.tb.length + 1;
         // le cadre d'un site, sur le brin du haut puis sur celui du bas
         const cadre = (y, i, h, cls) => E("rect", { x: B.X(i) - esp / 2, y, width: esp * 6, height: h, rx: 3, class: cls + " nofill", "stroke-width": 2.5 }, B.g);
@@ -101,7 +101,7 @@ export function scenesB(ctx) {
       // --- la jonction de deux bouts (autre-enzyme) : un morceau de gène coupé par EcoRI, un bout de plasmide coupé par BamHI
       const J = jonction("EcoRI", "BamHI");
       this.J = J;
-      this.vj = { B: brins(g, { cols: J.cols }, 50), J };
+      this.vj = { B: brins(g, { cols: J.cols }, 58, { cls: "t-big" }), J };
       this.jm = [];
       for (let k = J.libres[0]; k <= J.libres[1]; k++) {
         const x = this.vj.B.X(k), m = E("g", {}, this.vj.B.g);
@@ -131,7 +131,7 @@ export function scenesB(ctx) {
       show(this.vj.B.g, vue === "J" ? 1 : 0); show(this.vr.B.g, vue === "R" ? 1 : 0);
       // --- A et G : la coupure par EcoRI
       const v = this.vu[vue === "G" ? "G" : "A"], cut = clamp(p.cut, 0, 1), near = clamp(p.near, 0, 1), sep = cut * (1 - near);
-      const D = vue === "G" ? 56 : 120;
+      const D = vue === "G" ? 56 : 104;
       if (vue === "A" || vue === "G") {
         const off = (k) => [(k - (v.K - 1) / 2) * D * sep, v.K === 3 && k === 1 ? -46 * sep : 0];
         v.B.pose({
@@ -149,7 +149,7 @@ export function scenesB(ctx) {
       if (vue === "J") {
         const J = this.J, ap = 1 - near;
         this.vj.B.pose({
-          off: (k) => [(k ? 1 : -1) * 70 * ap, 0],
+          off: (k) => [(k ? 1 : -1) * 80 * ap, 0],
           cross: (j) => (J.paires[j - J.libres[0]] && J.paires[j - J.libres[0]].ok ? near : near * 0),
           libre: (j, c) => (c.h && c.b && c.tp !== c.bp ? 1 : 0),
           ink: (c, haut, fr) => (fr ? "s-a" : "s-ink"),

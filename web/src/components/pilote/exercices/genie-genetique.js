@@ -37,32 +37,32 @@ const arc = (cx, cy, R, f0, f1) => { const [x0, y0] = pol(cx, cy, R, f0), [x1, y
 function svgBrins(top, enzs) {
   const n = top.length, E = 34, w = 100 + n * E, x = (i) => 56 + i * E + E / 2;
   let g = T(24, 62, "5′", { size: 18, fill: GRIS }) + T(w - 24, 62, "3′", { size: 18, fill: GRIS }) + T(24, 128, "3′", { size: 18, fill: GRIS }) + T(w - 24, 128, "5′", { size: 18, fill: GRIS });
-  [...top].forEach((c, i) => { g += T(x(i), 66, c, { bold: 1 }) + T(x(i), 132, compl(c), { bold: 1 }) + `<line x1="${x(i)}" x2="${x(i)}" y1="76" y2="104" stroke="${GRIS}" stroke-width="2"/>`; });
+  [...top].forEach((c, i) => { g += T(x(i), 66, c, { bold: 1, size: 26 }) + T(x(i), 132, compl(c), { bold: 1, size: 26 }) + `<line x1="${x(i)}" x2="${x(i)}" y1="76" y2="104" stroke="${GRIS}" stroke-width="2"/>`; });
   enzs.forEach((enz, k) => {
     const S = SITES[enz]; let i = -1;
-    while ((i = top.indexOf(S.seq, i + 1)) >= 0) g += `<rect x="${x(i) - E / 2}" y="34" width="${S.seq.length * E}" height="116" rx="4" fill="none" stroke="${k ? GRIS : ACC}" stroke-width="2.5"/>` + T(x(i) + (S.seq.length * E) / 2 - E / 2, 24, enz, { size: 18, bold: 1, fill: k ? ENC : ACC });
+    while ((i = top.indexOf(S.seq, i + 1)) >= 0) g += `<rect x="${x(i) - E / 2}" y="34" width="${S.seq.length * E}" height="116" rx="4" fill="none" stroke="${k ? GRIS : ACC}" stroke-width="2.5"/>` + T(x(i) + (S.seq.length * E) / 2 - E / 2, 22, enz, { size: 24, bold: 1, fill: k ? ENC : ACC });
   });
   return sv(w, 168, "Un fragment d’ADN, deux brins, le site encadré", g);
 }
 /** La carte d'un fragment (partie codante, sites) et d'un plasmide (gène de résistance, sites). */
 function svgCarte(c) {
   const X = (v, L) => 70 + (v / L) * 860, F = c.fragment, P = c.plasmide;
-  let g = T(70, 30, "fragment d’ADN portant la partie codante d’un gène", { size: 17, fill: GRIS, anchor: "start" });
-  g += `<rect x="70" y="86" width="860" height="10" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${X(F.codante[0], F.long)}" y="72" width="${X(F.codante[1], F.long) - X(F.codante[0], F.long)}" height="38" fill="none" stroke="${ACC}" stroke-width="3"/>`
-    + T((X(F.codante[0], F.long) + X(F.codante[1], F.long)) / 2, 98, "partie codante", { size: 17 });
-  Object.entries(F.sites).forEach(([enz, ps]) => ps.forEach((p) => { const eco = enz === Object.keys(F.sites)[0]; g += `<line x1="${X(p, F.long)}" x2="${X(p, F.long)}" y1="${eco ? 54 : 114}" y2="${eco ? 70 : 134}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, F.long), eco ? 48 : 158, enz, { size: 18, bold: 1 }); }));
-  g += T(70, 218, "plasmide (mis à plat)", { size: 17, fill: GRIS, anchor: "start" });
-  g += `<rect x="70" y="256" width="860" height="10" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${X(P.resistance[0], P.long)}" y="242" width="${X(P.resistance[1], P.long) - X(P.resistance[0], P.long)}" height="38" fill="none" stroke="${GRIS}" stroke-width="3" stroke-dasharray="6 4"/>`
-    + T((X(P.resistance[0], P.long) + X(P.resistance[1], P.long)) / 2, 268, "gène de résistance", { size: 17 });
-  Object.entries(P.sites).forEach(([enz, ps]) => ps.forEach((p, i) => { const eco = enz === Object.keys(P.sites)[0]; g += `<line x1="${X(p, P.long)}" x2="${X(p, P.long)}" y1="${eco ? 224 : 284}" y2="${eco ? 240 : 304}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, P.long), eco ? 218 : 328, enz, { size: 18, bold: 1 }); }));
-  return sv(1000, 350, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", g);
+  const kf = Object.keys(F.sites), kp = Object.keys(P.sites);
+  let g = T(70, 32, "fragment d’ADN portant la partie codante d’un gène", { size: 27, fill: GRIS, anchor: "start" });
+  const a0 = X(F.codante[0], F.long), a1 = X(F.codante[1], F.long);
+  g += `<rect x="70" y="118" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${a0}" y="104" width="${a1 - a0}" height="40" fill="none" stroke="${ACC}" stroke-width="3"/>` + T((a0 + a1) / 2, 132, "partie codante", { size: 27 });
+  Object.entries(F.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kf[0]; g += `<line x1="${X(p, F.long)}" x2="${X(p, F.long)}" y1="${haut ? 92 : 146}" y2="${haut ? 108 : 166}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, F.long), haut ? 82 : 198, enz, { size: 28, bold: 1 }); }));
+  g += T(70, 262, "plasmide (mis à plat)", { size: 27, fill: GRIS, anchor: "start" });
+  const r0 = X(P.resistance[0], P.long), r1 = X(P.resistance[1], P.long);
+  g += `<rect x="70" y="352" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${r0}" y="338" width="${r1 - r0}" height="40" fill="none" stroke="${GRIS}" stroke-width="3" stroke-dasharray="6 4"/>` + T((r0 + r1) / 2, 432, "gène de résistance", { size: 27 });
+  Object.entries(P.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kp[0]; g += `<line x1="${X(p, P.long)}" x2="${X(p, P.long)}" y1="${haut ? 326 : 380}" y2="${haut ? 342 : 400}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, P.long), haut ? 316 : 432, enz, { size: 28, bold: 1 }); }));
+  return sv(1000, 470, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", g);
 }
 /** Un plasmide : un anneau, des sites numérotés, un gène de résistance. */
 function svgAnneau(sites, res) {
   const cx = 250, cy = 170, R = 100;
   let g = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${ENC}" stroke-width="5"/><path d="${arc(cx, cy, R, res[0], res[1])}" fill="none" stroke="${ACC}" stroke-width="14"/>`;
-  const [rx, ry] = pol(cx, cy, R, (res[0] + res[1]) / 2, 40);
-  g += T(rx, ry, "gène de résistance", { size: 17, fill: ACC });
+  g += T(cx, cy + 8, "gène de résistance", { size: 21, fill: ACC });
   sites.forEach((f, i) => { const [a, b] = pol(cx, cy, R, f, -16), [c, d] = pol(cx, cy, R, f, 16), [t, u] = pol(cx, cy, R, f, 36); g += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${ENC}" stroke-width="4"/>` + T(t, u + 6, `site ${i + 1}`, { size: 18, bold: 1 }); });
   return sv(500, 340, "Un plasmide circulaire, ses sites et son gène de résistance", g);
 }
@@ -108,11 +108,11 @@ export const EXERCICES = [
     erreurs: ["l’enzyme qui coupe dans la partie codante", "celle qui coupe le plus", "deux enzymes différentes", "les enzymes coupent n’importe où"],
     gen(h) {
       const bonne = h.pick(["EcoRI", "BamHI"]), autre = bonne === "EcoRI" ? "BamHI" : "EcoRI";
-      const L = h.int(10, 14) * 100, a = h.int(3, 4) * 100, b = a + h.int(3, 4) * 100;
+      const L = h.int(12, 14) * 100, a = h.int(3, 4) * 100, b = a + h.int(4, 5) * 100;
       const lp = 3000, r0 = h.int(14, 18) * 100, r1 = r0 + 600;
       const sBon = [a - h.int(1, 2) * 50, b + h.int(1, 2) * 50], sAut = [h.int(a / 50 + 1, b / 50 - 1) * 50];
       if (h.r() < 0.5) sAut.push(b + h.int(3, 5) * 50);
-      const pBon = h.pick([h.int(2, 5) * 100, h.int(2, 5) * 100 + 1000].filter((x) => x < r0 || x > r1)), pAut = h.int(7, 11) * 100;
+      const pBon = h.pick([h.int(2, 4) * 100, h.int(13, 14) * 100].filter((x) => x < r0 || x > r1)), pAut = h.int(8, 10) * 100;
       const carte = { fragment: { long: L, codante: [a, b], sites: { [bonne]: sBon, [autre]: sAut.sort((x, y) => x - y) } }, plasmide: { long: lp, resistance: [r0, r1], sites: { [bonne]: [pBon], [autre]: [pAut] } } };
       const inT = (e) => carte.fragment.sites[e].some((p) => p >= a && p <= b);
       return {
@@ -217,7 +217,7 @@ export const EXERCICES = [
         const ok = [0, 1, 2, 3, 4, 5];
         const mal1 = ok.map((x) => (x === 3 ? 4 : x === 4 ? 3 : x)), mal2 = ok.map((x) => (x === 1 ? 2 : x === 2 ? 1 : x));
         return {
-          enonce: `<p>Pour faire fabriquer une protéine humaine par une bactérie, on suit six étapes. Remettez-les dans l’ordre (restitution, comme en Partie I).</p><ol>${h.melange(ETAPES_LONGUES).map((e) => `<li>${e}</li>`).join("")}</ol>`,
+          enonce: `<p>Pour faire fabriquer une protéine humaine par une bactérie, on suit six étapes. Remettez-les dans l’ordre (restitution, comme en Partie I).</p><ul>${h.melange(ETAPES).map((e) => `<li>${e}</li>`).join("")}</ul>`,
           questions: [{ type: "qcm", q: "Quel est le bon ordre ? (1 pt, indicatif)", options: h.melange([
             opt(suite(ok), true),
             opt(suite(mal1), false, "Le tri vient après l’entrée du plasmide : il faut d’abord que des bactéries aient reçu un plasmide.", "tri avant l’entrée du plasmide"),
@@ -356,7 +356,7 @@ export const EXERCICES = [
             it.estVrai ? opt("Vrai", true) : opt("Vrai", false, it.f[2], it.f[1]),
             it.estVrai ? opt("Faux", false, `La proposition est exacte : c’est la définition du cours pour « ${it.b.terme} ».`, "énoncé exact refusé") : opt("Faux", true)]),
         })),
-        correction: items.map((it, i) => ({ t: `${L[i]}. ${it.estVrai ? "Vrai" : "Faux"} : ${it.estVrai ? it.texte : it.f[2]}` })),
+        correction: items.map((it, i) => ({ t: `${L[i]}. ${it.estVrai ? `Vrai : c’est la définition du cours pour « ${it.b.terme} ».` : `Faux : ${it.f[2][0].toLowerCase()}${it.f[2].slice(1)}`}` })),
       };
     },
   },

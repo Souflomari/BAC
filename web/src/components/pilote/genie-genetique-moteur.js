@@ -256,7 +256,7 @@ export function monterPilote(root) {
       { cle: "rappel", beat: 6, scene: "boites", set: { pl: 1, ab: 1 }, sujet: "les bouts d’un gène et d’un plasmide coupés par la même enzyme",
         text: ["Mi-parcours, le bon moment pour une pause.", { t: "Un gène et un plasmide sont coupés tous deux par EcoRI. Quels sont leurs bouts ?", fort: true }],
         verifie: {
-          apres: { html: `Face à face : ${sq(`5′-${HAUT}-3′`)} au-dessus de ${sq(`3′-${BASLG}-5′`)}, apparié base à base. Les bouts du gène et du plasmide s’apparient : voir l’étape « bouts collants ».` },
+          apres: { html: `Face à face : ${sq(`5′-${HAUT}-3′`)} au-dessus de ${sq(`3′-${BASLG}-5′`)}, apparié base à base. Les bouts du gène et du plasmide s’apparient : relis la partie « Couper ».` },
           ...VF([
             [`deux bouts ${sq(B)}, qui s’apparient l’un à l’autre`, true, `Oui : EcoRI laisse ${sq(B)} de chaque côté, et deux bouts de même enzyme s’apparient.`],
             [`deux bouts ${sq(B)} : la même séquence, ils ne s’apparient pas`, false, `Deux bouts qui se font face sont de sens opposés : ${sq(B)} s’apparie à ${sq(B)}.`, "Deux bouts qui se font face se lisent en sens opposés : compare-les base à base."],
@@ -269,7 +269,7 @@ export function monterPilote(root) {
           apres: { html: "<b>Un gène ne se lit pas autrement ailleurs.</b> 1978 : une bactérie fabrique l’insuline humaine." },
           ...VF([
             ["une insuline humaine : avec la même suite d’acides aminés que chez nous", true, "Oui : le code est le même, la bactérie lit les codons comme nous. Un gène humain donne la même suite d’acides aminés."],
-            ["une autre protéine : la bactérie lit les gènes avec son propre code", false, "Le code génétique est le même chez presque tous les êtres vivants : la bactérie lit les codons comme nous.", "Le code est le même chez presque tous les êtres vivants : revois l’étape « lire-table » de la leçon précédente."],
+            ["une autre protéine : la bactérie lit les gènes avec son propre code", false, "Le code génétique est le même chez presque tous les êtres vivants : la bactérie lit les codons comme nous.", "Le code est le même chez presque tous les êtres vivants : revois, dans la leçon précédente, la lecture du tableau du code."],
             ["une insuline différente : elle utilise d’autres acides aminés que les nôtres", false, "Chaque codon désigne le même acide aminé chez la bactérie et chez nous : la suite d’acides aminés est la même.", "Un même codon désigne-t-il le même acide aminé chez la bactérie et chez nous ?"]]),
         } },
       { cle: "trois-insulines", beat: 6, scene: "table", set: tb({ mode: "ins" }), seq: [{ p: { n: 3 }, d: 1500, w: 200 }], sujet: "lire un tableau : l’insuline de la bactérie",
@@ -363,7 +363,7 @@ export function monterPilote(root) {
         text: ["Exercice construit, sur la forme des sujets. Document 1 : un fragment d’ADN portant la partie codante d’un gène, et un plasmide.", "En vous basant sur le document 1, déterminez l’enzyme de restriction à utiliser pour insérer la partie codante de ce gène dans le plasmide, et justifiez votre réponse. (1 pt, indicatif)", { t: "Ton premier geste ?", fort: true }],
         pari: {
           label: "Ta réponse", reveal: [{ p: { hl: 1 }, d: 1200 }],
-          apres: { html: "Les sites hors de la partie codante se surlignent. Ce geste a été construit à l’étape « sortir-gene »." },
+          apres: { html: "Les sites hors de la partie codante se surlignent. Ce geste a été construit quand tu as sorti la partie codante du gène." },
           ...VF([
             ["Repérer les sites qui encadrent la partie codante sans la couper", true, "Oui : une enzyme qui coupe dans la partie codante la détruirait, il faut des sites autour d’elle."],
             ["Écrire l’ARNm de la partie codante, comme dans la leçon précédente", false, "Ce geste servait à lire un gène. Ici on veut l’insérer : il faut choisir où couper.", "Veut-on lire le gène, ou le sortir et l’insérer dans un plasmide ?"],
