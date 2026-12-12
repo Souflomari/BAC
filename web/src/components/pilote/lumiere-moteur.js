@@ -207,7 +207,7 @@ return monterLecon(root, (ctx) => {
     { cle: "spectre", beat: 3, scene: "corde", set: P({ axe: 1, axeR: 0, tit: "Le spectre visible", sub: "" }), sujet: "le visible : de 400 nm à 800 nm dans le vide, du violet au rouge",
       text: [],
       deriv: [
-        { tex: tx`\text{visible : }${spB}\ \mathrm{nm}\ \text{(violet) à }${spH}\ \mathrm{nm}\ \text{(rouge)}`, alt: `visible : ${spB} nm (violet) à ${spH} nm (rouge)`, r: "chaque radiation a sa longueur d’onde dans le vide, *λ*_{0}" },
+        { tex: tx`\text{visible : }${spB}\ \mathrm{nm}\ \text{(violet) à }${spH}\ \mathrm{nm}\ \text{(rouge)}`, alt: `visible : ${spB} nm (violet) à ${spH} nm (rouge)`, r: "le [[spectre|spectre visible]] : chaque radiation a sa longueur d’onde dans le vide, *λ*_{0}" },
         { tex: tx`\begin{aligned}\lambda_0<${spB}\ \mathrm{nm}&:\ \text{ultraviolet}\\ \lambda_0>${spH}\ \mathrm{nm}&:\ \text{infrarouge}\end{aligned}`, alt: `λ₀ < ${spB} nm : ultraviolet ; λ₀ > ${spH} nm : infrarouge`, r: "en deçà, l’ultraviolet ; au-delà, l’infrarouge" },
       ],
       verifie: {
@@ -416,7 +416,7 @@ return monterLecon(root, (ctx) => {
           [inuF1, false, "Tu as divisé *v* par *c*. Un indice est *c*/*v*, plus grand que 1.", "Calcule d’abord *v* dans le verre : *v* = *λ*·*ν*."],
           [inuV, false, "Tu as donné la célérité à la place de l’indice. L’indice est le rapport *c*/*v*, sans unité.", "Calcule d’abord *v* dans le verre : *v* = *λ*·*ν*."],
         ]),
-        apres: { tex: [[tx`v=\lambda\,\nu=${TS(INDICE_NU.lam, 2)}\times${TS(INDICE_NU.nu, 1)}=${TS(INDICE_NU.v, 1)}\ \mathrm{m\cdot s^{-1}}`, `v = λ·ν = ${fr(INDICE_NU.v / 1e8, 1)}·10⁸ m·s⁻¹`], [tx`n=\dfrac{c}{v}=${TN(INDICE_NU.n, 1)}`, `n = c/v = ${inuN}`]], html: "<p>Pour cette fréquence, <i>n</i> vaut ce nombre. Pour une autre, <i>n</i> serait un peu différent.</p>" },
+        apres: { tex: [[tx`\begin{aligned}v&=\lambda\,\nu\\&=${TS(INDICE_NU.lam, 2)}\times${TS(INDICE_NU.nu, 1)}\\&=${TS(INDICE_NU.v, 1)}\ \mathrm{m\cdot s^{-1}}\end{aligned}`, `v = λ·ν = ${fr(INDICE_NU.v / 1e8, 1)}·10⁸ m·s⁻¹`], [tx`n=\dfrac{c}{v}=${TN(INDICE_NU.n, 1)}`, `n = c/v = ${inuN}`]], html: "<p>Pour cette fréquence, <i>n</i> vaut ce nombre. Pour une autre, <i>n</i> serait un peu différent.</p>" },
       } },
 
     /* ===== 9. Retour à l'énigme (1 étape) ===== */

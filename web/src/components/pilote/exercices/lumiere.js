@@ -57,8 +57,8 @@ function svgDroite({ pts, p, xmax, ymax, px, py, xl, yl }) {
   const xe = Math.min(xmax, ymax / p);
   g += ln(X(0), Y(0), X(xe), Y(p * xe), 0.9, 2, SIGNAL);
   g += pts.map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5" fill="${ENCRE}"/>`).join("");
-  g += txt(X0 + W, Y0 + 46, xl, "end", ENCRE, 16) + txt(X0 + 4, 14, yl, "start", ENCRE, 16);
-  return svg(470, 262, "Graphe de la largeur L de la tache centrale, avec cinq points de mesure et la droite qui passe par l’origine", g);
+  g += txt(X0 + W, Y0 + 48, xl, "end", ENCRE, 16) + txt(X0 + 4, 14, yl, "start", ENCRE, 16);
+  return svg(470, 276, "Graphe de la largeur L de la tache centrale, avec cinq points de mesure et la droite qui passe par l’origine", g);
 }
 
 export const EXERCICES = [
@@ -220,7 +220,8 @@ export const EXERCICES = [
         corr = [{ tex: `\\lambda_2=\\lambda_1\\dfrac{L_2}{L_1}=${nb(lam * 1e9, 0)}\\times\\dfrac{${nb(L2 * 100, 2)}}{${lc}}=${nb(lam2, 0)}\\ ${m("nm")}`, r: "$a$ et $D$ ne changent pas : $L\\propto\\lambda$" }];
       }
       const hor = h.int(0, 1) === 0;
-      const q3 = qcm(h, `La fente est ${hor ? "horizontale" : "verticale"}. Sur l’écran, les taches s’alignent…`, hor ? "verticalement" : "horizontalement",
+      const sujetObj = forme === "fil" ? `Le fil est ${hor ? "horizontal" : "vertical"}` : `La fente est ${hor ? "horizontale" : "verticale"}`;
+      const q3 = qcm(h, `${sujetObj}. Sur l’écran, les taches s’alignent…`, hor ? "verticalement" : "horizontalement",
         [{ t: hor ? "horizontalement" : "verticalement", fb: "Tu fais suivre la tache à la fente. La lumière s’étale perpendiculairement à la fente, dans la direction où elle est étroite.", erreur: "fente verticale lue horizontale" }, { t: "en anneaux autour de l’axe", fb: "Les anneaux sont ceux d’un trou rond. Une fente est étroite dans une seule direction : la lumière ne s’étale que dans celle-là.", erreur: "une fente donnerait des anneaux" }], "direction des taches");
       return {
         enonce,
@@ -228,7 +229,7 @@ export const EXERCICES = [
         correction: [
           { tex: "\\tan\\theta=\\dfrac{L/2}{D}\\approx\\theta=\\dfrac{\\lambda}{a}\\ \\Rightarrow\\ L=\\dfrac{2\\lambda D}{a}", r: "$\\theta$ va de l’axe au bord : le côté opposé est la demi-largeur" },
           ...corr,
-          { t: `La fente est ${hor ? "horizontale" : "verticale"} : la lumière s’étale ${hor ? "verticalement" : "horizontalement"}, perpendiculairement à la fente.` },
+          { t: `${sujetObj} : la lumière s’étale ${hor ? "verticalement" : "horizontalement"}, perpendiculairement à ${forme === "fil" ? "lui" : "la fente"}.` },
         ],
       };
     },
