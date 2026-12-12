@@ -32,11 +32,11 @@
 .pilote[data-pilote="modulation"] [data-pilote-scene] .t-sous { font-size: 22px; }
 /* téléphone : la scène est réduite à 39 % de sa largeur ; les étiquettes grossissent d'autant pour rester lisibles */
 @media (max-width: 639px) {
-  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-t { font-size: 34px; }
-  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-s { font-size: 30px; }
-  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-l { font-size: 34px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-t { font-size: 36px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-s { font-size: 33px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-l { font-size: 36px; }
   .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-g { font-size: 46px; }
-  .pilote[data-pilote="modulation"] [data-pilote-scene] .t-sous { font-size: 30px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .t-sous { font-size: 33px; }
 }
 
 /* seize parties dans la barre du haut : des noms courts, jamais tronqués. De 1280 à 1500 px la barre tient sur une ligne, titre et
@@ -70,3 +70,10 @@
 .pilote[data-pilote="modulation"] .rl-cur label { display: grid; grid-template-columns: 2.4rem 1fr 5.4rem; align-items: center; gap: 10px; font-size: 1.0625rem; }
 .pilote[data-pilote="modulation"] .rl-cur input[type="range"] { min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
 .pilote[data-pilote="modulation"] .rl-cur output { font: 700 1.0625rem var(--font-ui); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* écran de 800 px de haut : la question, sa citation, sa dérivation et les trois options doivent tenir sans défiler (bac2-c1) */
+@media (min-width: 900px) and (max-height: 860px) {
+  .pilote[data-pilote="modulation"] .opt { padding-top: 11px; padding-bottom: 11px; }
+  .pilote[data-pilote="modulation"] .deriv { margin-bottom: 10px; }
+  .pilote[data-pilote="modulation"] .mo-copie { font-size: 0.9375rem; padding: 6px 10px; margin-bottom: 8px; line-height: 1.35; }
+}

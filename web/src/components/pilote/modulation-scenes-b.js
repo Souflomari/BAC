@@ -291,7 +291,7 @@ scene("courbe", {
       setL(this.aAlL, X(0), YS(Am), X(tmax), YS(Am)); setFx(this.aAlT, `*A* = ${d1(Am)} V`); setT(this.aAlT, X(1.5 * TS_), YS(Am) - 12); show(this.aAl, S && !noir ? clamp(p.aline, 0, 1) : 0);
       // les cotes de la voie A : le niveau moyen U₀ et l'excursion S_m
       setL(this.aCotU, X(0), YA(p.U0), X(tmax), YA(p.U0)); setFx(this.aCotUt, `*U*_{0} = ${d1(p.U0)} V`); setT(this.aCotUt, X(TS_ / 2), YA(p.U0) - 12); this.aCotUt.setAttribute("text-anchor", "middle");
-      this.aCotS.set(X(TS_), YA(p.U0), X(TS_), YA(p.U0 + p.Sm), X(TS_) + 16, (YA(p.U0) + YA(p.U0 + p.Sm)) / 2 + 8, `*S*_{m} = ${d1(p.Sm)} V`);
+      this.aCotS.set(X(TS_), YA(p.U0), X(TS_), YA(p.U0 + p.Sm), X(TS_) + 52, (YA(p.U0) + YA(p.U0 + p.Sm)) / 2 + 8, `*S*_{m} = ${d1(p.Sm)} V`);
       this.aCotS.l.setAttribute("marker-start", "url(#moarwA)"); this.aCotS.l.setAttribute("marker-end", "url(#moarwA)");
       show(this.aCot, Av && !noir ? clamp(p.cotes, 0, 1) : 0);
       // le crochet de l'écran entier, puis la double flèche de T_s
