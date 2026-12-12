@@ -6,7 +6,7 @@
  * et le jeu `lodge`, dédoublé du jeu `savary`). Le générateur E et l'interrupteur K cèdent la place à un GBF.
  *
  * Paramètres :
- *   jeu    'gbf' (la boucle sur un GBF) | 'entretien' (le générateur d'entretien u_G = k·i de la leçon précédente)
+ *   jeu    'gbf' (la boucle sur un GBF) | 'seul' (la même boucle sans générateur) | 'entretien' (le générateur d'entretien u_G = k·i de la leçon précédente)
  *          | 'lodge' (deux bouteilles de Leyde, chacune dans sa boucle, dessin illustratif sans cote)
  *   Nt     le texte de la fréquence sous le GBF (« N = 50 Hz »), '' : GBF éteint, rien d'écrit (une chaîne : elle ne
  *          passe jamais par une valeur intermédiaire)
@@ -77,7 +77,8 @@ scene("circuit", {
     poly(L, [[XL, GY + GR], [XL, YB]]);
     poly(L, [[XL, YT], [CA, YT]]);
     // le générateur : un cercle, une sinusoïde et « GBF » dedans ; en entretien, un « G »
-    E("circle", { cx: XL, cy: GY, r: GR, class: "s-bg k-ink", "stroke-width": 3.5 }, L);
+    this.gFil = poly(L, [[XL, GY - GR], [XL, GY + GR]]);   // le fil continu quand le circuit est dessiné sans générateur
+    this.gCer = E("circle", { cx: XL, cy: GY, r: GR, class: "s-bg k-ink", "stroke-width": 3.5 }, L);
     const sin = []; for (let k = 0; k <= 24; k++) { const x = -22 + (44 * k) / 24; sin.push([XL + x, GY - 12 - 8 * Math.sin((2 * Math.PI * k) / 24)]); }
     this.gSin = poly(L, sin, "k-ink", 3);
     this.gNom = lab(L, XL, GY + 22, "GBF", "rl-s s-ink", "middle", 22);
@@ -172,10 +173,11 @@ scene("circuit", {
     const lodge = jeu === "lodge";
     show(this.L, lodge ? 0 : 1); show(this.J, lodge ? 1 : 0);
     if (!lodge) {
-      const ent = jeu === "entretien";
-      show(this.gSin, ent ? 0 : 1); show(this.gNom, ent ? 0 : 1); show(this.gG, ent ? 1 : 0);
-      const gen = ent || p.Nt;   // le GBF éteint ne délivre aucune tension : pas de flèche u(t)
-      show(this.aU, gen ? 1 : 0); show(this.aUt, !ent && p.Nt ? 1 : 0); show(this.aUG, ent ? 1 : 0);
+      const ent = jeu === "entretien", seul = jeu === "seul";
+      show(this.gCer, seul ? 0 : 1); show(this.gFil, seul ? 1 : 0);
+      show(this.gSin, ent || seul ? 0 : 1); show(this.gNom, ent || seul ? 0 : 1); show(this.gG, ent ? 1 : 0);
+      const gen = !seul && (ent || p.Nt);   // le GBF éteint ne délivre aucune tension : pas de flèche u(t)
+      show(this.aU, gen ? 1 : 0); show(this.aUt, !ent && !seul && p.Nt ? 1 : 0); show(this.aUG, ent ? 1 : 0);
       setFx(this.nT, p.Nt || ""); show(this.nT, p.Nt ? 1 : 0);
       show(this.am, p.amp); show(this.vo, p.vol); show(this.vcg, p.vc); show(this.os, p.osc);
       setFx(this.amT, p.lecA || ""); show(this.amT, p.amp * p.lec);
@@ -188,6 +190,7 @@ scene("circuit", {
     }
     const T = {
       gbf: ["Le circuit RLC série", "un GBF, un condensateur, une bobine, un conducteur ohmique"],
+      seul: ["Un circuit RLC série", "une bobine, un condensateur, un conducteur ohmique"],
       entretien: ["Entretenir les oscillations", "un générateur G en série dans la maille"],
       lodge: ["Deux bouteilles de Leyde", "dessin illustratif"],
     }[jeu] || ["", ""];

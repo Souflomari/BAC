@@ -65,3 +65,13 @@ Non vérifié : les 8 gabarits d'exercices (côté écran) ; la justesse scienti
 Science, non vérifié : source Lodge (Gutenberg 69253, 1er juin 1894, citation, « syntonic jars ») ; valeurs L = 2,5 mH, C = 120 nF, R ≈ 50 Ω de SM 2026 N ; rendu réel des scènes (géométrie relue dans le code) ; noyau.js ; `scripts/pilotes-exercices.mjs` non lancé pour la science ; tirages en masse des gabarits 1, 3, 4, 7, 8 non rejoués statistiquement ; tolérances jugées à la main ; forme du transitoire de `i0-pari`.
 
 Exercices : rendu réel (KaTeX, SVG, téléphone) non regardé ; leçon non relue en entier pour notations et chiffres significatifs ; capacités pc-sm citées non comparées au référentiel ; ordre interne de rlc-force-outils.js non vérifié au-delà de Q() et frequencePropre(). Fait : `node scripts/pilotes-exercices.mjs --tirages 300` vert (2400 tirages) ; lecture de 2 à 4 tirages par gabarit ; balayages de 2000 à 3000 graines.
+
+## Vérification, tour 1
+
+- q-r : corrigé. « 20 Ω » (rNom1) est masqué dès que qr > 0 ; « Q = 2,0 » se lit seul, à 1280 et 390 px.
+- sav-test : corrigé. Nouveau jeu `seul` de la scène circuit : le circuit est dessiné sans GBF (fil continu), le texte « laissé seul » devient vrai ; gbf-pari « On branche un GBF » est alors la première apparition du GBF.
+- p-moy : corrigé. « moyenne » est posée à Yp(Pmoy) − 10, au-dessus du pointillé rouge.
+- exercices 3 et 4 (catalogue) : corrigé. « tension donnée pour l’impédance », « opposition de phase à la résonance » et « surtension prise pour une erreur de mesure » sont associées à « - » ; catalogue régénéré.
+- aigu-pari : corrigé. « 50 Ω » est masqué pendant la mise à l’échelle (0,1 < nrm < 0,9) : plus de recouvrement avec « 20 Ω ».
+- montage (à discuter) : traité. Le leurre « je lis I telle quelle » devient « je corrige I par le calcul, sans régler le GBF », avec sa rétroaction.
+- facteur-q (à discuter) : non traité (empilement N₀ / Q = 5,0 ; P₀), laissé au propriétaire.

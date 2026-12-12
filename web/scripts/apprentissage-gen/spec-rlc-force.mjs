@@ -44,14 +44,14 @@ export default {
       "période lue sur une demi-période": "i", "avance et retard confondus": "-", "période non convertie": "i", "décalage ignoré": "-",
     },
     "force-impedance": {
-      "valeurs maximale et efficace mêlées": "rlcf.max-efficace-meles", "Z = R + r hors résonance": "rlcf.z-egale-rt", "tension donnée pour l’impédance": "rlcf.efficace-maximum", "Z hors résonance reprise à la résonance": "rlcf.z-independante-n",
+      "valeurs maximale et efficace mêlées": "rlcf.max-efficace-meles", "Z = R + r hors résonance": "rlcf.z-egale-rt", "tension donnée pour l’impédance": "-", "Z hors résonance reprise à la résonance": "rlcf.z-independante-n",
       "unité de l’impédance": "-", "résistance de la bobine oubliée": "rl.r-oubliee", "impédance nulle à la résonance": "rlcf.intensite-infinie",
     },
     "force-resonance": {
       "fréquence propre prise pour celle du courant": "rlcf.freq-propre-courant", "les deux fréquences mêlées": "rlcf.freq-propre-courant", "excitateur et résonateur échangés": "-",
       "N₀ prise pour dépendante de R": "rlcf.n0-depend-r", "u et i en quadrature à la résonance": "rlcf.quadrature-resonance", "intensité infinie à la résonance": "rlcf.intensite-infinie",
       "tensions efficaces additionnées": "rlcf.tensions-additionnees",
-      "opposition de phase à la résonance": "rlcf.quadrature-resonance", "intensité nulle à la résonance": "-", "surtension prise pour une erreur de mesure": "rlcf.tensions-additionnees",
+      "opposition de phase à la résonance": "-", "intensité nulle à la résonance": "-", "surtension prise pour une erreur de mesure": "-",
     },
     "force-bande": {
       "I₀ lue au mauvais endroit": "i", "bande lue à I₀/2": "rlcf.bande-i0-sur-2", "demi-bande prise pour ΔN": "rlcf.demi-bande", "Q = ΔN/N₀": "rlcf.q-inverse",

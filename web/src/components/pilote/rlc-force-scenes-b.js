@@ -210,8 +210,8 @@ scene("courbe", {
       show(this.rPk2, p.pk2 * fM);
       // le nom de chaque courbe, au-dessus de la courbe de 20 Ω et sous celle de 50 Ω (au-dessus d'elle une fois rapportée à sa hauteur), dans sa couleur
       const deux = p.c2 > 0.001 || p.pk2 > 0.001;
-      setT(this.rNom1, XR_(205) + 12, YR(iMA(205, RT)) - 12); show(this.rNom1, deux && p.c1 > 0.001 ? p.em1 * clamp(p.c1, 0, 1) : 0);
-      setT(this.rNom2, XR_(212) + 12, YR(iMA(212, RT2) * g2) + lerp(40, -16, nrm)); show(this.rNom2, p.c2 > 0.001 ? p.em2 * clamp(p.c2, 0, 1) : 0);
+      setT(this.rNom1, XR_(205) + 12, YR(iMA(205, RT)) - 12); show(this.rNom1, deux && !(p.qr > 0.001) && p.c1 > 0.001 ? p.em1 * clamp(p.c1, 0, 1) : 0);
+      setT(this.rNom2, XR_(212) + 12, YR(iMA(212, RT2) * g2) + lerp(40, -16, nrm)); show(this.rNom2, p.c2 > 0.001 && (nrm < 0.1 || nrm > 0.9) ? p.em2 * clamp(p.c2, 0, 1) : 0);
       // le repère N₀ au sommet
       setL(this.rSmL, XR_(N0), YR(I0 * 1e3) + 4, XR_(N0), YB); setT(this.rSmT, XR_(N0) + 16, YR(I0 * 1e3) - 34); show(this.rSm, p.sm);
       // la bande passante : la droite I₀/√2, N₁, N₂ et ΔN
@@ -266,7 +266,7 @@ scene("courbe", {
       this.pI.setAttribute("d", courbe((ms) => iPerm(ms * 1e-3, N, RT), 0, tmax * 1e3, X, Yi, 300));
       this.pP.setAttribute("d", courbe((ms) => pInst(ms * 1e-3, N, RT), 0, tmax * 1e3, X, Yp, 300)); this.pP.style.strokeDashoffset = 1000 * (1 - clamp(p.pp, 0, 1));
       show(this.pP, p.pp > 0.001 ? 1 : 0); show(this.pLp, p.pp);
-      setL(this.pML, 150, Yp(Pmoy(N, RT)), 900, Yp(Pmoy(N, RT))); setT(this.pMT, 896, Yp(pmax) - 14); show(this.pM, p.moy);
+      setL(this.pML, 150, Yp(Pmoy(N, RT)), 900, Yp(Pmoy(N, RT))); setT(this.pMT, 896, Yp(Pmoy(N, RT)) - 10); show(this.pM, p.moy);
       a = p.tit || "La puissance reçue"; b = p.sub;
     } else if (jeu === "bac26") {
       const NK = 20e3, X = (n) => XA + (XW * n) / NK, IM = 220, Y = (mA) => YB - (YH * mA) / IM;

@@ -111,7 +111,7 @@ function rappelGBF(){const j=S.first['gbf-pari'];if(j==null)return '';
 
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'circuit',set:CI({tit:'Un circuit RLC série',sub:SUBLC}),sujet:'la période propre T₀ = 2π√(LC)',
+{cle:'sav-test',beat:0,scene:'circuit',set:CI({jeu:'seul',tit:'Un circuit RLC série',sub:SUBLC}),sujet:'la période propre T₀ = 2π√(LC)',
   text:['Ce qu’il faut savoir : juste du premier coup, tu passes à l’énigme.','Dans la leçon précédente, ce circuit, laissé seul, oscillait avec sa période propre.','La période propre T₀ est…'],
   verifie:{...VF([
     [`${T0v} ms`,true,`Oui : T₀ = 2π√(LC) = 2π√(${Lv} × ${Cv} × 10<sup>−6</sup>), avec C en farads.`],
@@ -326,7 +326,7 @@ const STEPS=[
   verifie:{...VF([
     ['je ramène U à sa valeur de départ',true,`Oui : on règle le GBF à chaque fréquence pour que U reste à ${Uv} V.`],
     ['je garde le bouton du GBF au même cran',false,'Tu as supposé que le bouton du GBF fixe U. Près de N₀, U baisse malgré le même réglage : contrôle-la au voltmètre.','Que lit le voltmètre quand N approche de N₀ ?'],
-    ['je lis I telle quelle',false,'Tu as jugé la baisse négligeable. Elle fausse la comparaison des points : U doit rester la même.','Si U change d’un point à l’autre, qu’est-ce qui change aussi ?']]),
+    ['je corrige I par le calcul, sans régler le GBF',false,'Tu as voulu corriger après coup. Le calcul ne remplace pas le réglage : U doit rester la même à chaque point.','Si U change d’un point à l’autre, qu’est-ce qui change aussi ?']]),
     apres:{html:'<p>Près de N₀, le circuit appelle plus de courant et la tension du GBF baisse. Si U changeait avec N, I changerait aussi pour cette raison, et la courbe ne dirait plus rien du circuit.</p>'}}},
 
 /* ===== 10. retour à l'énigme ===== */
