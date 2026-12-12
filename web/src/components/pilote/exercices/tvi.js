@@ -87,7 +87,7 @@ export const EXERCICES = [
     titre: "Le théorème s’applique-t-il ?",
     niveau: 1,
     capacites: CAP_EX,
-    erreurs: ["des signes contraires jugés suffisants, continuité oubliée", "quotient jugé continu sans regarder son domaine", "k hors de [f(a) ; f(b)] accepté", "images et antécédents confondus", "théorème lu comme exigeant f(a) < f(b)", "unicité conclue du théorème", "une valeur intérieure jugée nécessaire", "stricte monotonie exigée pour l’existence"],
+    erreurs: ["des signes contraires jugés suffisants, continuité oubliée", "quotient jugé continu sans regarder son domaine", "k hors de [f(a) ; f(b)] accepté", "images et antécédents confondus", "théorème lu comme exigeant f(a) < f(b)", "unicité conclue du théorème", "une valeur intérieure jugée nécessaire", "stricte monotonie exigée pour l’existence", "valeur visée jugée hors de [f(a) ; f(b)]", "continuité jugée en défaut"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const a = h.int(-3, 2), saut = h.int(0, 3) === 0, w = saut ? h.pick([2, 3]) : h.pick([1, 2, 3]), b = a + w;
@@ -150,8 +150,8 @@ export const EXERCICES = [
         } else {
           opts = sansDoublon([
             { t: `on ne peut pas conclure avec le théorème : $${kTxt}$ n’est pas entre $f(${a})$ et $f(${b})$`, ok: true },
-            { t: `le théorème donne au moins une solution : $f$ est continue sur $${I}$ et $f(${a}) \neq f(${b})$`, fb: `Tu as oublié la valeur visée : $${kTxt}$ n’est pas entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$, le théorème ne la garantit pas.`, erreur: "k hors de [f(a) ; f(b)] accepté" },
-            { t: `le théorème donne une seule solution : $f$ est continue sur $${I}$ et $f(${a}) \neq f(${b})$`, fb: "Tu as lu l’existence comme l’unicité, et oublié que la valeur visée doit être entre $f(a)$ et $f(b)$.", erreur: "unicité conclue du théorème" },
+            { t: `le théorème donne au moins une solution : $f$ est continue sur $${I}$ et $f(${a}) \\neq f(${b})$`, fb: `Tu as oublié la valeur visée : $${kTxt}$ n’est pas entre $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$, le théorème ne la garantit pas.`, erreur: "k hors de [f(a) ; f(b)] accepté" },
+            { t: `le théorème donne une seule solution : $f$ est continue sur $${I}$ et $f(${a}) \\neq f(${b})$`, fb: "Tu as lu l’existence comme l’unicité, et oublié que la valeur visée doit être entre $f(a)$ et $f(b)$.", erreur: "unicité conclue du théorème" },
             ...(kEntreAB ? [{ t: `le théorème donne au moins une solution : $f$ est continue sur $${I}$ et $${kTxt}$ est entre $${a}$ et $${b}$`, fb: `Tu as comparé $${kTxt}$ aux abscisses $${a}$ et $${b}$. Une valeur de $f$ se compare à $f(${a}) = ${faT}$ et $f(${b}) = ${fbT}$.`, erreur: "images et antécédents confondus" }] : []),
             horsCont,
           ]);
@@ -174,7 +174,7 @@ export const EXERCICES = [
     titre: "Une équation sur un intervalle ouvert",
     niveau: 2,
     capacites: CAP_UN,
-    erreurs: ["signe perdu en une borne", "valeurs des bornes échangées", "unicité sans monotonie", "monotonie lue sur deux valeurs seulement", "dérivée mal calculée", "au moins une, sans savoir combien", "conclusion arrêtée au segment", "milieu pris pour la solution", "monotonie lue sur tout l’ensemble de définition", "f′ jugée jamais nulle"],
+    erreurs: ["signe perdu en une borne", "valeurs des bornes échangées", "unicité sans monotonie", "continuité prise pour de la monotonie", "dérivée mal calculée", "au moins une, sans savoir combien", "conclusion arrêtée au segment", "milieu pris pour la solution", "monotonie lue sur tout l’ensemble de définition", "f′ jugée jamais nulle"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -196,15 +196,15 @@ export const EXERCICES = [
                 { t: `$${val(f(m + 1), f(m))}$`, fb: `Tu as échangé les deux valeurs : $f(${m}) = ${f0}$ d’abord, puis $f(${m + 1}) = ${f1}$.`, erreur: "valeurs des bornes échangées" },
               ])) },
               { type: "qcm", q: "Ligne 2 : comment justifier que $f$ est strictement monotone sur $\\mathbb{R}$ ?", sujet: "la stricte monotonie d’un polynôme", options: h.melange(sansDoublon([
-                { t: `$f'(x) = 3x^{2} + ${p} > 0$ sur $\\mathbb{R}$, donc $f$ est strictement croissante sur $\\mathbb{R}$`, ok: true },
-                { t: `$f(${m}) ${sg(f0)} f(${m + 1})$, donc $f$ est strictement croissante sur $\\mathbb{R}$`, fb: "Tu as comparé deux valeurs seulement. La monotonie se lit sur le signe de $f'$ sur tout l’intervalle, pas sur deux points.", erreur: "monotonie lue sur deux valeurs seulement" },
-                { t: `$f'(x) = x^{2} + ${p} > 0$ sur $\\mathbb{R}$, donc $f$ est strictement croissante sur $\\mathbb{R}$`, fb: `Tu as mal dérivé : la dérivée de $x^{3}$ est $3x^{2}$, pas $x^{2}$.`, erreur: "dérivée mal calculée" },
+                { t: `$f'(x) = 3x^{2} + ${p} > 0$ sur $\\mathbb{R}$, donc $f$ est strictement monotone sur $\\mathbb{R}$`, ok: true },
+                { t: `$f$ est continue sur $\\mathbb{R}$, donc $f$ est strictement monotone sur $\\mathbb{R}$`, fb: "Tu as pris la continuité pour de la monotonie. Une fonction continue peut monter puis descendre : la monotonie se lit sur le signe de $f'$.", erreur: "continuité prise pour de la monotonie" },
+                { t: `$f'(x) = x^{2} + ${p} > 0$ sur $\\mathbb{R}$, donc $f$ est strictement monotone sur $\\mathbb{R}$`, fb: `Tu as mal dérivé : la dérivée de $x^{3}$ est $3x^{2}$, pas $x^{2}$.`, erreur: "dérivée mal calculée" },
               ])) },
               { type: "qcm", q: "Ligne 3 : la conclusion ?", sujet: "conclure sur l’intervalle demandé", options: h.melange(sansDoublon([
-                { t: `$f$ est continue et strictement croissante, $f(${m})$ et $f(${m + 1})$ sont de signes contraires : une solution unique dans $${I}$`, ok: true },
-                { t: `$f$ est continue et $f(${m})$, $f(${m + 1})$ sont de signes contraires : le théorème donne une solution unique dans $${I}$`, fb: "Tu as oublié la stricte monotonie : sans elle, le théorème ne donne que l’existence. Avec elle, la solution est unique.", erreur: "unicité sans monotonie" },
-                { t: `$f$ est continue et strictement croissante, $f(${m})$ et $f(${m + 1})$ sont de signes contraires : une solution unique dans $[${m} ; ${m + 1}]$, qui peut être $${m}$ ou $${m + 1}$`, fb: `Ta conclusion vaut pour $[${m} ; ${m + 1}]$ ; la question demande $${I}$. Ajoute : $f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$, donc la solution n’est pas une borne.`, erreur: "conclusion arrêtée au segment" },
-                { t: `$f$ est continue et strictement croissante, $f(${m})$ et $f(${m + 1})$ sont de signes contraires : la solution unique est $\\alpha = ${nb(mil)}$, le milieu de $${I}$`, fb: "Tu as pris le milieu pour la solution. Le théorème donne l’existence, pas la place : le milieu n’annule pas $f$.", erreur: "milieu pris pour la solution" },
+                { t: `$f$ est continue et strictement monotone : une solution unique dans $${I}$`, ok: true },
+                { t: `$f$ est continue : le théorème donne une solution unique dans $${I}$`, fb: "Tu as oublié la stricte monotonie : sans elle, le théorème ne donne que l’existence. Avec elle, la solution est unique.", erreur: "unicité sans monotonie" },
+                { t: `$f$ est continue et strictement monotone : une solution unique dans $[${m} ; ${m + 1}]$, qui peut être $${m}$ ou $${m + 1}$`, fb: `Ta conclusion vaut pour $[${m} ; ${m + 1}]$ ; la question demande $${I}$. Ajoute : $f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$, donc la solution n’est pas une borne.`, erreur: "conclusion arrêtée au segment" },
+                { t: `$f$ est continue et strictement monotone : la solution unique est $\\alpha = ${nb(mil)}$, le milieu de $${I}$`, fb: "Tu as pris le milieu pour la solution. Le théorème donne l’existence, pas la place : le milieu n’annule pas $f$.", erreur: "milieu pris pour la solution" },
               ])) },
             ],
             correction: [
@@ -315,7 +315,7 @@ export const EXERCICES = [
     titre: "Encadrer la solution, en lire le signe",
     niveau: 2,
     capacites: CAP_SG,
-    erreurs: ["encadrement par les valeurs de g", "moitié de même signe", "signe lu sans le sens de variation", "formule jugée nécessaire", "valeur approchée prise pour la solution"],
+    erreurs: ["encadrement par les valeurs de g", "moitié de même signe", "signe lu sans le sens de variation", "annulation en α étendue à x < α", "valeur approchée prise pour la solution"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const p = h.int(1, 5), q = h.pick([-9, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 9]), neg = h.int(0, 1) === 1;
@@ -338,7 +338,7 @@ export const EXERCICES = [
             { type: "qcm", q: "Pour $x < \\alpha$, le signe de $g(x)$ est…", sujet: "le signe de part et d’autre de la solution", options: h.melange(sansDoublon([
               { t: posGauche ? "strictement positif" : "strictement négatif", ok: true },
               { t: posGauche ? "strictement négatif" : "strictement positif", fb: `Tu as pris le signe d’une fonction ${posGauche ? "croissante" : "décroissante"}. $g$ est ${sens} : à gauche de $\\alpha$, elle est ${posGauche ? "au-dessus" : "en dessous"} de $g(\\alpha) = 0$.`, erreur: "signe lu sans le sens de variation" },
-              { t: "de signe inconnu sans la formule de $g$", fb: "La formule est inutile : la stricte monotonie compare $g(x)$ à $g(\\alpha) = 0$ dès qu’on compare $x$ à $\\alpha$.", erreur: "formule jugée nécessaire" },
+              { t: "nul", fb: "Tu as prolongé $g(\\alpha) = 0$ à tout $x < \\alpha$. $g$ est strictement monotone : elle ne s’annule qu’en $\\alpha$, et pour $x \\neq \\alpha$ elle est strictement positive ou strictement négative.", erreur: "annulation en α étendue à x < α" },
             ])) },
             { type: "qcm", q: "L’ensemble des solutions de $g(x) > 0$ est…", sujet: "résoudre une inéquation avec la solution α", options: h.melange(sansDoublon([
               { t: posGauche ? `$]{-\\infty} ; \\alpha[$` : `$]\\alpha ; +\\infty[$`, ok: true },
@@ -389,9 +389,9 @@ export const EXERCICES = [
                 { t: `à $\\varphi$ : $\\varphi(${a}) = ${nb(f(a) + a)}$ et $\\varphi(${b}) = ${nb(f(b) + b)}$`, fb: `Tu as ajouté $x$ au lieu de le retrancher : $\\varphi(${b}) = f(${b}) - ${b}$, pas $f(${b}) + ${b}$.`, erreur: "x ajouté au lieu d’être retranché dans φ" },
               ])) },
               { type: "qcm", q: "La conclusion ?", sujet: "conclure à l’existence et à l’unicité", options: h.melange(sansDoublon([
-                { t: `$\\varphi$ est continue et strictement décroissante sur $${I}$, $\\varphi(${a}) > 0 > \\varphi(${b})$ : une unique $\\alpha \\in ]${a} ; ${b}[$`, ok: true },
-                { t: `$\\varphi$ est continue sur $${I}$ et $\\varphi(${a}) > 0 > \\varphi(${b})$ : le théorème donne une unique $\\alpha \\in ]${a} ; ${b}[$`, fb: "Tu as conclu à l’unicité sans la stricte monotonie. Le théorème donne l’existence ; l’unicité demande que $\\varphi$ soit strictement monotone.", erreur: "unicité sans monotonie" },
-                { t: `$\\varphi$ est continue et strictement décroissante sur $${I}$, $\\varphi(${a}) > 0 > \\varphi(${b})$ : une unique $\\alpha \\in ${I}$, qui peut être $${a}$ ou $${b}$`, fb: `Ta conclusion vaut pour $${I}$ ; la question demande $]${a} ; ${b}[$. Ajoute : $\\varphi(${a}) \\neq 0$ et $\\varphi(${b}) \\neq 0$.`, erreur: "conclusion arrêtée au segment" },
+                { t: `$\\varphi$ est continue et strictement décroissante sur $${I}$, donc une unique $\\alpha \\in ]${a} ; ${b}[$`, ok: true },
+                { t: `$\\varphi$ est continue sur $${I}$ : le théorème donne une unique $\\alpha \\in ]${a} ; ${b}[$`, fb: "Tu as conclu à l’unicité sans la stricte monotonie. Le théorème donne l’existence ; l’unicité demande que $\\varphi$ soit strictement monotone.", erreur: "unicité sans monotonie" },
+                { t: `$\\varphi$ est continue et strictement décroissante sur $${I}$, donc une unique $\\alpha \\in ${I}$, qui peut être $${a}$ ou $${b}$`, fb: `Ta conclusion vaut pour $${I}$ ; la question demande $]${a} ; ${b}[$. Ajoute : $\\varphi(${a}) \\neq 0$ et $\\varphi(${b}) \\neq 0$.`, erreur: "conclusion arrêtée au segment" },
               ])) },
             ],
             correction: [

@@ -228,7 +228,7 @@ const STEPS=[
     {tex:`d(${T.SENT.t0})=0-${T.SENT.km}<0\\quad\\text{et}\\quad d(${T.SENT.t1})=${T.SENT.km}-0>0`,alt:`d(${T.SENT.t0}) = 0 − ${T.SENT.km} < 0 et d(${T.SENT.t1}) = ${T.SENT.km} − 0 > 0`,r:`À ${T.SENT.t0} h, il part du village le premier jour, du refuge le second.`,p:{p1:1,p2:1},d:700},
     {tex:`d\\ \\text{continue sur}\\ [${T.SENT.t0}\\,;\\,${T.SENT.t1}]`,alt:`d est continue sur [${T.SENT.t0} ; ${T.SENT.t1}]`,r:'On ne se téléporte pas : m et n sont continues, leur différence aussi.'}],
   pari:{label:`La conclusion${NNB}?`,reveal:[{p:{c1:1,p1:1,p2:1},d:1400},{p:{z:1},d:500},{p:{c2:1,c3:1},d:1200,w:200},{p:{cx:1},d:600}],opts:[
-    {t:`il existe <i>t</i> dans ]${T.SENT.t0} ; ${T.SENT.t1}[ tel que <i>d</i>(<i>t</i>) = 0 : ce jour-là, <i>m</i>(<i>t</i>) = <i>n</i>(<i>t</i>)`,ok:true,fb:`Oui : 0 est entre <i>d</i>(${T.SENT.t0}) et <i>d</i>(${T.SENT.t1}), et <i>d</i> est continue sur [${T.SENT.t0} ; ${T.SENT.t1}]. C’est le théorème des valeurs intermédiaires.`},
+    {t:`il existe <i>t</i> dans ]${T.SENT.t0} ; ${T.SENT.t1}[ tel que <i>d</i>(<i>t</i>) = 0 : à cette heure-là, <i>m</i>(<i>t</i>) = <i>n</i>(<i>t</i>)`,ok:true,fb:`Oui : 0 est entre <i>d</i>(${T.SENT.t0}) et <i>d</i>(${T.SENT.t1}), et <i>d</i> est continue sur [${T.SENT.t0} ; ${T.SENT.t1}]. C’est le théorème des valeurs intermédiaires.`},
     {t:`il existe <i>t</i> tel que <i>m</i>(<i>t</i>) = <i>n</i>(<i>t</i>) = ${T.SENT.km/2} : ils se croisent à mi-chemin`,indice:'Le théorème donne-t-il la valeur de <i>m</i>(<i>t</i>), ou seulement l’existence de <i>t</i> ?',fb:'Le théorème dit qu’un instant existe, pas à quel endroit ils se croisent : regarde la révélation.'},
     {t:`il existe <i>t</i> dans ]${ent(T.D_PAS.a)} ; ${ent(T.D_PAS.b)}[, entre <i>d</i>(${T.SENT.t0}) et <i>d</i>(${T.SENT.t1}), tel que <i>d</i>(<i>t</i>) = 0`,indice:`Sur quel axe lit-on ${ent(T.D_PAS.a)} et ${ent(T.D_PAS.b)} : celui des heures, ou celui de <i>d</i> ?`,fb:`${ent(T.D_PAS.a)} et ${ent(T.D_PAS.b)} sont des valeurs de <i>d</i>, pas des heures. 0 est entre <i>d</i>(${T.SENT.t0}) et <i>d</i>(${T.SENT.t1}) ; <i>t</i>, lui, est entre ${T.SENT.t0} et ${T.SENT.t1}.`}],
     apres:{html:`<b>Quel que soit son rythme : un instant où il est au même endroit les deux jours.</b>`}}},
@@ -255,9 +255,9 @@ const STEPS=[
   deriv:[{tex:'h(x)=e^{2x}+e^x+4x',alt:'h(x) = e^{2x} + e^x + 4x',r:'On pose h : l’équation s’écrit h(x) = 0.'},
     {tex:'h\\ \\text{continue sur}\\ [-1,0]',alt:'h est continue sur [−1, 0]',r:'x ↦ e<sup>2x</sup> (composée de x ↦ 2x et de exp) et x ↦ e<sup>x</sup> sont continues, x ↦ 4x aussi ; une somme de fonctions continues est continue.'}],
   pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{c1:1},d:1400},{p:{p1:1},d:700}],opts:[
-    {t:M('h(-1)=e^{-2}+e^{-1}-4<0','h(−1) = e^{−2} + e^{−1} − 4 < 0'),ok:true,fb:`Oui : e<sup>−2</sup> &lt; 1 et e<sup>−1</sup> &lt; 1, donc <i>h</i>(−1) &lt; 1 + 1 − 4 = −2 &lt; 0.`},
-    {t:M('h(-1)=e^{-2}+e^{-1}+4>0','h(−1) = e^{−2} + e^{−1} + 4 > 0'),indice:`4${x_} en ${x_} = −1 vaut combien ?`,fb:`Tu as perdu un signe : 4${x_} en ${x_} = −1 vaut −4, pas +4.`},
-    {t:M('h(-1)=e^{2}+e-4>0','h(−1) = e² + e − 4 > 0'),indice:`e<sup>2${x_}</sup> en ${x_} = −1, c’est e à quelle puissance ?`,fb:`Tu as lu e<sup>−2</sup> comme e<sup>2</sup> : un exposant négatif donne un inverse, e<sup>−2</sup> = 1/e² &lt; 1.`}],
+    {t:M('h(-1)=e^{-2}+e^{-1}-4','h(−1) = e^{−2} + e^{−1} − 4'),ok:true,fb:`Oui : e<sup>−2</sup> &lt; 1 et e<sup>−1</sup> &lt; 1, donc <i>h</i>(−1) &lt; 1 + 1 − 4 = −2 &lt; 0.`},
+    {t:M('h(-1)=e^{-2}+e^{-1}+4','h(−1) = e^{−2} + e^{−1} + 4'),indice:`4${x_} en ${x_} = −1 vaut combien ?`,fb:`Tu as perdu un signe : 4${x_} en ${x_} = −1 vaut −4, pas +4.`},
+    {t:M('h(-1)=e^{2}+e-4','h(−1) = e² + e − 4'),indice:`e<sup>2${x_}</sup> en ${x_} = −1, c’est e à quelle puissance ?`,fb:`Tu as lu e<sup>−2</sup> comme e<sup>2</sup> : un exposant négatif donne un inverse, e<sup>−2</sup> = 1/e² &lt; 1.`}],
     apres:{tex:[['h(0)=1+1+0=2>0','h(0) = 1 + 1 + 0 = 2 > 0'],['h(-1)<0<h(0),\\ h\\ \\text{continue sur}\\ [-1,0]','h(−1) < 0 < h(0), h continue sur [−1, 0]']],
       html:`e⁰ = 1. D’après le théorème des valeurs intermédiaires (TVI), l’équation admet au moins une solution dans [−1, 0]. Barème de la question 2 : 0,5 point (barème imprimé du sujet).`}}},
 {cle:'bac-2',beat:8,scene:'courbe',set:Z('bac24'),d:1,sujet:'le signe de f au bord gauche',
@@ -304,8 +304,8 @@ const STEPS=[
   text:[{t:`Sur ${iv(T.ETAPES.a,T.ETAPES.b)}, combien de coupes faut-il pour une largeur au plus égale à ${fr(T.SEUIL_DICHO,2)} ?`,fort:true}],
   pari:{...VF([
     [ent(T.ETAPES.rep),true,`Oui : ${T.ETAPES.w}/2<sup>${T.ETAPES.rep}</sup> ≈ ${fr(T.ETAPES.w/2**T.ETAPES.rep,4)} ≤ ${fr(T.SEUIL_DICHO,2)}, alors que ${T.ETAPES.w}/2<sup>${T.ETAPES.rep-1}</sup> ≈ ${fr(T.ETAPES.w/2**(T.ETAPES.rep-1),4)} est trop large.`],
-    [ent(T.ETAPES.faux),false,`Tu as compté la largeur de départ 1. Elle vaut ${T.ETAPES.b} − ${T.ETAPES.a} = ${T.ETAPES.w}.`,`La largeur de départ est ${T.ETAPES.b} − ${T.ETAPES.a} = ${T.ETAPES.w}, pas 1.`],
-    [ent(T.ETAPES.petit),false,`Tu as compté une coupe par décimale. Une coupe divise la largeur par 2, pas par 10.`,`Une coupe divise la largeur par 2, pas par 10.`]]),
+    [ent(T.ETAPES.faux),false,`Tu as compté la largeur de départ 1. Elle vaut ${T.ETAPES.b} − ${T.ETAPES.a} = ${T.ETAPES.w}.`,'Quelle est la largeur de l’intervalle de départ ?'],
+    [ent(T.ETAPES.petit),false,`Tu as compté une coupe par décimale. Une coupe divise la largeur par 2, pas par 10.`,'Par quel nombre une coupe divise-t-elle la largeur ?']]),
     apres:{tex:[[`\\dfrac{${T.ETAPES.w}}{2^{${T.ETAPES.rep-1}}}\\approx${TN0(T.ETAPES.w/2**(T.ETAPES.rep-1),4)}>${TN0(T.SEUIL_DICHO,2)}`,`${T.ETAPES.w}/2^${T.ETAPES.rep-1} ≈ ${fr(T.ETAPES.w/2**(T.ETAPES.rep-1),4)} > ${fr(T.SEUIL_DICHO,2)}`],[`\\dfrac{${T.ETAPES.w}}{2^{${T.ETAPES.rep}}}\\approx${TN0(T.ETAPES.w/2**T.ETAPES.rep,4)}\\le${TN0(T.SEUIL_DICHO,2)}`,`${T.ETAPES.w}/2^${T.ETAPES.rep} ≈ ${fr(T.ETAPES.w/2**T.ETAPES.rep,4)} ≤ ${fr(T.SEUIL_DICHO,2)}`]],html:`Une décimale de plus demande trois ou quatre coupes : 2³ = 8 &lt; 10 &lt; 16 = 2⁴.`}}},
 
 /* ===== 10. bilan ===== */
@@ -369,38 +369,38 @@ function profileHTML(){
 }
 
 /* ---------- contrôles par étape ---------- */
-const resetS=()=>{S.rVus=[T.CRANS_R.indexOf(T.R_PARI)];S.rOk=false;S.rMontre=false;S.rEssais=0;S.rDispo=false;S.nOk=false;S.nMontre=false;S.nEssais=0;S.nDispo=false;};
+const resetS=()=>{S.rVus=[T.CRANS_R.indexOf(T.R_PARI)];S.rOk=false;S.rMontre=false;S.rAnim=false;S.rEssais=0;S.rDispo=false;S.nOk=false;S.nMontre=false;S.nAnim=false;S.nEssais=0;S.nDispo=false;};
 resetS();
 let minuteurR=null,minuteurN=null;
 let boucle=0;
 const CTL={
   // r : le rythme du second jour, à trois crans ; « Montre-moi » après deux essais ou vingt secondes ; l'étape attend les trois crans
-  r:{html:()=>`<div class="ctl"><label class="sl"><span>Rythme du second jour : <output id="orr"></output></span><input id="rr" type="range" min="0" max="${T.CRANS_R.length-1}" step="1" value="${T.CRANS_R.indexOf(T.R_PARI)}"></label></div><p class="ctl-note" id="rfb"></p><button type="button" class="ctl-btn alt${S.rDispo&&!S.rOk&&!S.rMontre?'':' tv-cache'}" id="rmontre"${S.rMontre||S.rOk?' disabled hidden':''}>Montre-moi</button>`,
+  r:{html:()=>`<div class="ctl"><label class="sl"><span>Rythme du second jour : <output id="orr"></output></span><input id="rr" type="range" min="0" max="${T.CRANS_R.length-1}" step="1" value="${T.CRANS_R.indexOf(T.R_PARI)}"></label></div><p class="ctl-note" id="rfb"></p><button type="button" class="ctl-btn alt${S.rDispo&&!S.rOk&&!S.rMontre&&!S.rAnim?'':' tv-cache'}" id="rmontre"${S.rMontre||S.rOk||S.rAnim?' disabled hidden':''}>Montre-moi</button>`,
     init(){const sc=scenes.courbe,rr=$('#rr'),bt=$('#rmontre');
       const dispo=()=>{if(S.rOk||S.rMontre)return;S.rDispo=true;const b=$('#rmontre');if(b)b.classList.remove('tv-cache');};
       const pose=i=>{sc.p.r=T.CRANS_R[i];sc.p.cx=1;sc.p.lect=1;sc.p.cur=1;sc.render();};
       const sync=()=>{if(!$('#orr'))return;const i=+rr.value;$('#orr').textContent=T.R_TXT[i];
         if(!S.rVus.includes(i))S.rVus.push(i);
-        if(S.rVus.length>=T.CRANS_R.length&&!S.rOk&&!S.rMontre){S.rOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
-        $('#rfb').innerHTML=ty(S.rOk||S.rMontre?'<b>Quel que soit son rythme, les deux courbes se croisent.</b>':`Il reste ${T.CRANS_R.length-S.rVus.length} rythme${T.CRANS_R.length-S.rVus.length>1?'s':''} à essayer.`);};
+        if(S.rVus.length>=T.CRANS_R.length&&!S.rOk&&!S.rMontre&&!S.rAnim){S.rOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
+        $('#rfb').innerHTML=ty(S.rOk||S.rMontre?'<b>Quel que soit son rythme, les deux courbes se croisent.</b>':S.rAnim?'Voici chaque rythme, l’un après l’autre.':`Il reste ${T.CRANS_R.length-S.rVus.length} rythme${T.CRANS_R.length-S.rVus.length>1?'s':''} à essayer.`);};
       rr.addEventListener('input',()=>{ctx.stop();pose(+rr.value);sync();});
       rr.addEventListener('change',()=>{if(S.rOk||S.rMontre)return;S.rEssais++;if(S.rEssais>=2)dispo();});
-      bt.addEventListener('click',()=>{if(S.rOk||S.rMontre)return;S.rMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();ctx.stop();
-        const mon=++boucle;(async()=>{for(let i=0;i<T.CRANS_R.length;i++){if(mon!==boucle||!$('#rr'))return;if(S.rVus.includes(i)&&i===+rr.value)continue;rr.value=i;pose(i);sync();await ctx.wait(900);}sync();})();});
+      bt.addEventListener('click',()=>{if(S.rOk||S.rMontre||S.rAnim)return;S.rAnim=true;bt.disabled=true;bt.hidden=true;ctx.stop();
+        const mon=++boucle;(async()=>{for(let i=0;i<T.CRANS_R.length;i++){if(mon!==boucle||!$('#rr')){S.rAnim=false;return;}if(S.rVus.includes(i)&&i===+rr.value)continue;rr.value=i;pose(i);sync();await ctx.wait(900);}if(mon!==boucle||!$('#rr')){S.rAnim=false;return;}S.rMontre=true;S.rAnim=false;sync();ctx.majNav();})();});
       pose(+rr.value);sync();
       clearTimeout(minuteurR);minuteurR=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='sentier-curseur')dispo();},20000);}},
   // n : l'étape de la dichotomie, de 1 à 7 ; l'étape attend n = 7
-  n:{html:()=>`<div class="ctl"><label class="sl"><span>Étape <i>n</i> = <output id="on"></output></span><input id="rn" type="range" min="1" max="${T.N_DICHO}" step="1" value="1"></label></div><p class="ctl-note" id="nfb"></p><button type="button" class="ctl-btn alt${S.nDispo&&!S.nOk&&!S.nMontre?'':' tv-cache'}" id="nmontre"${S.nMontre||S.nOk?' disabled hidden':''}>Montre-moi</button>`,
+  n:{html:()=>`<div class="ctl"><label class="sl"><span>Étape <i>n</i> = <output id="on"></output></span><input id="rn" type="range" min="1" max="${T.N_DICHO}" step="1" value="1"></label></div><p class="ctl-note" id="nfb"></p><button type="button" class="ctl-btn alt${S.nDispo&&!S.nOk&&!S.nMontre&&!S.nAnim?'':' tv-cache'}" id="nmontre"${S.nMontre||S.nOk||S.nAnim?' disabled hidden':''}>Montre-moi</button>`,
     init(){const sc=scenes.courbe,rn=$('#rn'),bt=$('#nmontre');
       const dispo=()=>{if(S.nOk||S.nMontre)return;S.nDispo=true;const b=$('#nmontre');if(b)b.classList.remove('tv-cache');};
       const pose=n=>{sc.p.n=n;sc.p.zn=n;sc.p.pm=1;sc.p.cur=1;sc.render();};
       const sync=()=>{if(!$('#on'))return;const n=+rn.value,D=T.DICHO[n];$('#on').textContent=n;
-        if(n>=T.N_DICHO&&!S.nOk&&!S.nMontre){S.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
+        if(n>=T.N_DICHO&&!S.nOk&&!S.nMontre&&!S.nAnim){S.nOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
         $('#nfb').innerHTML=ty(n>=T.N_DICHO?`<b>Chaque coupe divise la largeur par 2.</b> Après ${n} coupes : ${fr(D.a,4)} &lt; α &lt; ${fr(D.b,4)}, largeur ${fr(T.dichoLarg(n),4)}.`:`Largeur ${fr(T.dichoLarg(n),4)} : encore trop large. Fais glisser vers la droite.`);};
       rn.addEventListener('input',()=>{ctx.stop();pose(+rn.value);sync();});
       rn.addEventListener('change',()=>{if(S.nOk||S.nMontre)return;S.nEssais++;if(S.nEssais>=2)dispo();});
-      bt.addEventListener('click',()=>{if(S.nOk||S.nMontre)return;S.nMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();ctx.stop();
-        const mon=++boucle;(async()=>{for(let n=+rn.value;n<=T.N_DICHO;n++){if(mon!==boucle||!$('#rn'))return;rn.value=n;pose(n);sync();await ctx.wait(700);}sync();})();});
+      bt.addEventListener('click',()=>{if(S.nOk||S.nMontre||S.nAnim)return;S.nAnim=true;bt.disabled=true;bt.hidden=true;ctx.stop();
+        const mon=++boucle;(async()=>{for(let n=+rn.value;n<=T.N_DICHO;n++){if(mon!==boucle||!$('#rn')){S.nAnim=false;return;}rn.value=n;pose(n);sync();await ctx.wait(700);}if(mon!==boucle||!$('#rn')){S.nAnim=false;return;}S.nMontre=true;S.nAnim=false;sync();ctx.majNav();})();});
       pose(+rn.value);sync();
       clearTimeout(minuteurN);minuteurN=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='dicho-curseur')dispo();},20000);}},
 };

@@ -58,7 +58,7 @@ export default {
       "signe perdu en une borne": T("signe-perdu-borne"),
       "valeurs des bornes échangées": "i",
       "unicité sans monotonie": T("existence-lue-unicite"),
-      "monotonie lue sur deux valeurs seulement": "-",
+      "continuité prise pour de la monotonie": T("monotonie-mal-lue"),
       "dérivée mal calculée": "i",
       "au moins une, sans savoir combien": T("stricte-monotonie-oubliee"),
       "conclusion arrêtée au segment": T("conclusion-segment"),
@@ -79,7 +79,7 @@ export default {
       "encadrement par les valeurs de g": T("images-antecedents-confondus"),
       "moitié de même signe": T("moitie-meme-signe"),
       "signe lu sans le sens de variation": T("signe-sans-variation"),
-      "formule jugée nécessaire": T("valeur-interieure-exigee"),
+      "annulation en α étendue à x < α": "-",
       "valeur approchée prise pour la solution": T("images-antecedents-confondus"),
     },
     "equation-auxiliaire": {
