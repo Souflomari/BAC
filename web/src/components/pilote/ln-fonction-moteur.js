@@ -92,12 +92,12 @@ const STEPS=[
 
 /* ===== 2. aux deux bouts ===== */
 {cle:'sans-fin',beat:2,scene:'etude',set:Z('ln',{tt:'sf',cb:1}),d:1,sujet:'lim ln x = +∞ en +∞',
-  text:[`Sur la feuille, ${T.H_PARI} cm a fini par être atteint.`,{t:`Existe-t-il un réel ${x_} tel que ln ${x_} &gt; ${ent(1000)} ?`,fort:true}],
+  text:[`Sur la feuille, ${T.H_PARI} cm a fini par être atteint.`,{t:`Quel réel ${x_} donne ln ${x_} &gt; ${ent(1000)} ?`,fort:true}],
   tex:[["\\ln\\left(2^{n}\\right)=n\\ln 2","ln(2ⁿ) = n ln 2"]],
   pari:{...VF([
-    [`oui : ${x_} = ${sup(2,ent(T.N_1000))}`,true,`Oui : ln(2<sup>${ent(T.N_1000)}</sup>) = ${ent(T.N_1000)} ln 2 ≈ ${fr(T.LN2_1500,1)}, au-delà de ${ent(1000)}.`],
-    [`oui : ${x_} = ${ent(1001)}`,false,`Tu as confondu la distance et la hauteur : ln ${ent(1001)} ≈ ${fr(T.LN_1001,1)}, très loin de ${ent(1000)}. La hauteur est ln ${x_}, pas ${x_}.`,`ln ${ent(1001)} ≈ ${fr(T.LN_1001,1)}. Est-ce plus que ${ent(1000)} ?`],
-    ['non : la pente tend vers 0',false,`Tu as pris « ralentir » pour « plafonner ». La pente diminue mais reste positive : ln continue de monter, et ln(2<sup>n</sup>) = n ln 2 grandit avec n.`,'Que vaut ln(2ⁿ) quand n grandit ?']]),
+    [`${x_} = ${sup(2,ent(T.N_1000))}`,true,`Oui : ln(2<sup>${ent(T.N_1000)}</sup>) = ${ent(T.N_1000)} ln 2 ≈ ${fr(T.LN2_1500,1)}, au-delà de ${ent(1000)}.`],
+    [`${x_} = ${ent(1001)}`,false,`Tu as confondu la distance et la hauteur : ln ${ent(1001)} ≈ ${fr(T.LN_1001,1)}, très loin de ${ent(1000)}. La hauteur est ln ${x_}, pas ${x_}.`,`ln ${ent(1001)} ≈ ${fr(T.LN_1001,1)}. Est-ce plus que ${ent(1000)} ?`],
+    ['aucun : la pente tend vers 0',false,`Tu as pris « ralentir » pour « plafonner ». La pente diminue mais reste positive : ln continue de monter, et ln(2<sup>n</sup>) = n ln 2 grandit avec n.`,'Que vaut ln(2ⁿ) quand n grandit ?']]),
     reveal:[{p:{pt:1},d:900},{p:{fl:1},d:700}],
     apres:{tex:[[`${T.N_1000}\\times\\ln 2\\approx${T.TN(T.LN2_1500,1)}`,`${T.N_1000} × ln 2 ≈ ${fr(T.LN2_1500,1)}`],[limI+'\\ln x=+\\infty','lim ln x = +∞']],html:`ln(2<sup>${ent(T.N_1000)}</sup>) &gt; ${ent(1000)}, et ln est croissante : au-delà, plus haut encore. Aucune hauteur ne l’arrête.`}}},
 {cle:'zero-plus',beat:2,scene:'etude',set:Z('ln',{tt:'zero',cb:1}),d:1,sujet:'lim ln x = −∞ en 0⁺',
@@ -284,9 +284,9 @@ const STEPS=[
   text:[`1/e ≈ ${fr(T.F_MAX.y,2)}.`,{t:`${f_}(${x_}) = 1/4 a, sur ]0,+∞[…`,fort:true}],
   tex:[TAB_F],
   pari:{...VF([
-    ['deux solutions, une de chaque côté de e',true,`Oui : 1/4 est entre 0 et 1/e, valeurs prises par ${f_} sur ]0, e] comme sur [e, +∞[.`],
+    ['deux solutions : 1/4 est dans l’image de chaque flèche',true,`Oui : 1/4 est entre 0 et 1/e, valeurs prises par ${f_} sur ]0, e] comme sur [e, +∞[.`],
     ['une solution : 1/4 est entre −∞ et 1/e',false,`Tu as compté sur ]0, e] seulement. ${f_} n’est pas monotone sur ]0,+∞[ : on compte flèche par flèche.`,`${f_} est-elle monotone sur ]0,+∞[ ? Compte flèche par flèche.`],
-    ['aucune : 1/4 n’est pas dans le tableau',false,`Une valeur n’a pas besoin d’être écrite dans le tableau : il suffit qu’elle soit entre deux valeurs d’une même flèche.`,`1/4 est-il entre 0 et 1/e ?`]]),
+    ['aucune : 1/4 n’est pas écrit dans le tableau',false,`Une valeur n’a pas besoin d’être écrite dans le tableau : il suffit qu’elle soit entre deux valeurs d’une même flèche.`,`1/4 est-il entre 0 et 1/e ?`]]),
     reveal:[{p:{cb:1},d:1300},{p:{dr:1},d:600},{p:{pt:1},d:600}],
     apres:{html:`Sur ]0, e], ${f_} est continue et strictement croissante : son image est ]−∞, 1/e], chaque valeur une fois. Sur [e, +∞[, strictement décroissante, de 1/e vers 0 sans l’atteindre : image ]0, 1/e]. 1/4 est dans les deux : une solution sur chacun.<br><b>Chaque flèche du tableau compte ses solutions.</b>`}}},
 
@@ -304,9 +304,9 @@ const STEPS=[
   html:ENO21(Q21['1']),
   deriv:[{tex:'\\text{pour }x>0,\\ f(x)=2x\\ln x-2x\\ ;\\ \\ f(0)=0',alt:'pour x > 0, f(x) = 2x ln x − 2x ; f(0) = 0',r:'L’énoncé.'}],
   pari:{...VF([
-    ['0',true,`Oui : en 0⁺, ${x_} l’emporte sur ln ${x_} : ${x_} ln ${x_} → 0, donc 2${x_} ln ${x_} → 0.`],
-    ['−∞',false,`Tu as fait l’emporter ln ${x_}. En 0⁺, c’est ${x_} qui l’emporte : ${x_} ln ${x_} → 0.`,`Qui l’emporte en 0⁺, ${x_} ou ln ${x_} ? Revois la limite de ${x_} ln ${x_}.`],
-    ['elle n’existe pas',false,`0 × ∞ est une forme indéterminée, pas une absence de limite : on la lève avec ${x_} ln ${x_} → 0.`,`0 × ∞ est une forme indéterminée, pas une absence de limite. Que vaut lim ${x_} ln ${x_} ?`]]),
+    [`0 : ${x_} l’emporte sur ln ${x_}`,true,`Oui : en 0⁺, ${x_} l’emporte sur ln ${x_} : ${x_} ln ${x_} → 0, donc 2${x_} ln ${x_} → 0.`],
+    [`−∞ : ln ${x_} l’emporte sur ${x_}`,false,`Tu as fait l’emporter ln ${x_}. En 0⁺, c’est ${x_} qui l’emporte : ${x_} ln ${x_} → 0.`,`Qui l’emporte en 0⁺, ${x_} ou ln ${x_} ? Revois la limite de ${x_} ln ${x_}.`],
+    ['aucune limite : forme 0 × ∞',false,`0 × ∞ est une forme indéterminée, pas une absence de limite : on la lève avec ${x_} ln ${x_} → 0.`,`0 × ∞ est une forme indéterminée, pas une absence de limite. Que vaut lim ${x_} ln ${x_} ?`]]),
     reveal:[{p:{pt:1},d:600}],
     apres:{tex:[[lim0+'f(x)=0-0=0=f(0)','lim f(x) = 0 − 0 = 0 = f(0)']],html:`Donc ${f_} est continue à droite en 0. Barème : question 1, 0,5 point (barème imprimé du sujet).`}}},
 {cle:'bac-lim',beat:8,scene:'etude',set:Z('bac21',{tt:'q2a'}),d:1,sujet:'lever +∞ − ∞ par factorisation',
@@ -345,15 +345,14 @@ const STEPS=[
     [`2(${t_} ln ${t_})²`,false,`Tu as mal développé le carré : (2 ln ${t_})² = 4(ln ${t_})², pas 2(ln ${t_})².`,`(2 ln ${t_})² = 4(ln ${t_})².`],
     [`4${t_} ln ${t_}`,false,`Tu as oublié ${x_} = ${t_}² : ${x_}(ln ${x_})² = ${t_}² × 4(ln ${t_})² = 4(${t_} ln ${t_})², pas 4${t_} ln ${t_}.`,`Où est passé ${x_} = ${t_}² ?`]]),
     apres:{tex:[["x(\\ln x)^{2}=4(t\\ln t)^{2}\\to0\\ \\text{quand}\\ t\\to0^{+}","x(ln x)² = 4(t ln t)² → 0 quand t → 0⁺"]]}}},
-{cle:'bac-2-inf',beat:8,scene:'etude',set:Z('bac23',{tt:'q1b'}),d:1,sujet:'lim (ln x)²/x = 0 avec t = √x',
-  text:[`Avec ${t_} = √${x_}, la première limite est démontrée.`,{t:`Que vaut ${M(limI+'\\dfrac{(\\ln x)^2}{x}','lim (ln x)²/x')} ?`,fort:true}],
+{cle:'bac-2-inf',beat:8,scene:'etude',set:Z('bac23',{tt:'q1b'}),d:1,sujet:'écrire (ln x)²/x avec t = √x',
+  text:[`La première limite est démontrée : même changement de variable pour la seconde.`,{t:`Avec ${t_} = √${x_}, (ln ${x_})²/${x_} s’écrit…`,fort:true}],
   html:ENO23([`b) (0,5) Montrer que ${M(lim0+'x(\\ln x)^2=0','lim x(ln x)² = 0')} et que ${M(limI+'\\dfrac{(\\ln x)^2}{x}=0','lim (ln x)²/x = 0')} <em>(On peut poser : ${M('t=\\sqrt x','t = √x')})</em>`]),
-  deriv:[{tex:'x(\\ln x)^{2}=4(t\\ln t)^{2}\\to0\\ \\text{quand}\\ t\\to0^{+}',alt:'x(ln x)² = 4(t ln t)² → 0 quand t → 0⁺',r:'La première limite.'}],
   pari:{...VF([
-    ['0',true,`Oui : (ln ${x_})²/${x_} = 4(ln ${t_} / ${t_})², et ln ${t_} / ${t_} → 0 quand ${t_} → +∞.`],
-    ['+∞',false,`Tu as fait l’emporter (ln ${x_})². Avec ${t_} = √${x_}, on écrit 4(ln ${t_} / ${t_})² et ln ${t_} / ${t_} → 0.`,`Avec ${t_} = √${x_}, écris (ln ${x_})²/${x_} en fonction de ln ${t_} / ${t_}. Qui l’emporte, ${t_} ou ln ${t_} ?`],
-    ['1',false,`Tu as lu ∞/∞ comme 1. C’est une forme indéterminée : ici, la limite vaut 0.`,`Pose ${t_} = √${x_}. ∞/∞ est une forme indéterminée, pas 1.`]]),
-    apres:{tex:[["\\dfrac{(\\ln x)^{2}}{x}=4\\left(\\dfrac{\\ln t}{t}\\right)^{2}\\to0","(ln x)²/x = 4(ln t / t)² → 0"]],html:'Barème : question 1-b, 0,5 point (barème imprimé du sujet).'}}},
+    [`4(ln ${t_} / ${t_})²`,true,`Oui : (ln ${x_})²/${x_} = (2 ln ${t_})²/${t_}² = 4(ln ${t_} / ${t_})², et ln ${t_} / ${t_} → 0 quand ${t_} → +∞.`],
+    [`4(${t_} ln ${t_})²`,false,`Tu as repris la ligne de la première limite, où ${x_} est au numérateur. Ici ${x_} est au dénominateur : (2 ln ${t_})²/${t_}².`,`Dans (ln x)²/x, x est au dénominateur. Que devient-il avec x = t² ?`],
+    [`4${t_}(ln ${t_})²`,false,`Tu as mis ${t_} au numérateur : ${x_} = ${t_}² est au dénominateur, donc ${t_}² en bas, pas ${t_} en haut.`,`x = t² est au dénominateur de (ln x)²/x.`]]),
+    apres:{tex:[["\\dfrac{(\\ln x)^{2}}{x}=4\\left(\\dfrac{\\ln t}{t}\\right)^{2}\\to0\\ \\text{quand}\\ t\\to+\\infty","(ln x)²/x = 4(ln t / t)² → 0 quand t → +∞"]],html:'Barème : question 1-b, 0,5 point (barème imprimé du sujet).'}}},
 {cle:'bac-2-fin',beat:8,scene:'etude',set:Z('bac23',{tt:'q1c',asy:1}),d:1,sujet:'lim f(x)/x par développement du carré',
   text:['La ligne 1-c est donnée : le numérateur de 1-a tend vers −2 en 0⁺, donc f tend vers −∞.',{t:`Que vaut ${M(limI+'\\dfrac{(1-\\ln x)^2}{x}','lim (1 − ln x)²/x')} ?`,fort:true}],
   html:ENO23([`c) (0,5) Déduire que ${M(lim0+'f(x)=-\\infty','lim f(x) = −∞')}, puis donner une interprétation géométrique du résultat.`]),
@@ -393,8 +392,8 @@ const STEPS=[
   text:[`Trois copies fautives, pour finir. Une copie : « ln ${x_} et ${x_} tendent vers +∞, donc lim ln ${x_} / ${x_} = 1. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     ['forme indéterminée : la limite vaut 0',true,`Oui : ∞/∞ est une forme indéterminée ; ici, ${x_} l’emporte sur ln ${x_} (croissance comparée) et la limite vaut 0.`],
-    ['aucune : deux infinis se simplifient',false,`Tu as lu ∞/∞ comme 1. Deux infinis ne se simplifient pas : le quotient dépend de leur vitesse, et ${x_} grandit plus vite que ln ${x_}.`,`∞/∞ est-il toujours 1 ? Compare la vitesse de ${x_} et de ln ${x_}.`],
-    ['la limite vaut +∞, car ln x l’emporte',false,`Tu as inversé la croissance comparée : c’est ${x_} qui l’emporte sur ln ${x_}, et la limite vaut 0.`,`Qui l’emporte en +∞, ${x_} ou ln ${x_} ?`]])}},
+    ['aucune : deux infinis donnent 1',false,`Tu as lu ∞/∞ comme 1. Deux infinis ne se simplifient pas : le quotient dépend de leur vitesse, et ${x_} grandit plus vite que ln ${x_}.`,`∞/∞ est-il toujours 1 ? Compare la vitesse de ${x_} et de ln ${x_}.`],
+    ['la limite vaut +∞ : ln x l’emporte sur x',false,`Tu as inversé la croissance comparée : c’est ${x_} qui l’emporte sur ln ${x_}, et la limite vaut 0.`,`Qui l’emporte en +∞, ${x_} ou ln ${x_} ?`]])}},
 {cle:'q2',beat:10,scene:'quiz',set:{qi:1,rv:0},sujet:'(ln u)′ = u′/u',
   text:[`Une copie : « (ln(${T.Q2.a}${x_} + ${T.Q2.b}))′ = 1/(${T.Q2.a}${x_} + ${T.Q2.b}). »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
@@ -405,7 +404,7 @@ const STEPS=[
 {cle:'q3',beat:10,scene:'quiz',set:{qi:2,rv:0},sujet:'une croissance comparée sans forme indéterminée',
   text:[`Une copie : « lim ln ${x_} / ${x_} = 0 en 0⁺, par croissance comparée. »`,{t:'Quelle est son erreur ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
-    ['pas de forme indéterminée : −∞',true,`Oui : en 0⁺, ln ${x_} → −∞ et 1/${x_} → +∞ : le produit tend vers −∞.`],
+    [`pas de forme indéterminée : ln ${x_} → −∞ et 1/${x_} → +∞`,true,`Oui : en 0⁺, ln ${x_} → −∞ et 1/${x_} → +∞ : le produit tend vers −∞.`],
     ['aucune : ln x / x → 0 est une limite du cours',false,`Tu as appliqué une limite du cours en 0⁺. Elle vaut en +∞, pas en 0⁺ : ici, ni ln ${x_} ni ${x_} ne tendent vers l’infini ensemble.`,`ln x / x → 0 vaut quand x tend vers quoi ?`],
     [`la limite vaut +∞, car 1/${x_} → +∞`,false,`Tu as oublié le signe de ln ${x_} près de 0 : il est négatif. Le produit tend vers −∞.`,`ln ${x_} est négatif sur ]0, 1[. Que devient le signe du produit ?`]])}},
 {cle:'fin',beat:10,scene:'end',set:{n:0},seq:[{p:{n:6},d:3400,w:300}],

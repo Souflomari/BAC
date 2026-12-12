@@ -52,7 +52,7 @@ const LIST = {
     tis: { t1: ["La tangente en 1", "*y* = *f*′(*a*)(*x* − *a*) + *f*(*a*)"], pos: ["La courbe et sa tangente", "en (1 ; 0)"] },
     fen: (p) => lerpFen(W_LN, W_TAN, p.zm), xl: "*x*", yl: "*y*",
     courbes: [COURBE(LN, { dom: lnDom })],
-    tans: [{ x0: 1, y0: 0, m: 1, dom: "fen", lab: "*y* = *x* − 1", lx: (p) => (p.zm > 0.5 ? 1.55 : 7.2), dy: -16 }],
+    tans: [{ x0: 1, y0: 0, m: 1, dom: "fen", lab: "*y* = *x* − 1", lx: (p) => (p.zm > 0.5 ? 1.5 : 3.4), dy: -12 }],
     pts: [{ x: 1, y: 0, lab: "(1 ; 0)", bas: true }],
     ecarts: T.ECARTS_X.map((x) => ({ x, y1: LN(x), y2: x - 1, lab: fr(T.ecartTan(x), 2) })),
     note: "au-dessous, sauf en (1 ; 0)",
@@ -70,7 +70,7 @@ const LIST = {
     tis: { t: ["1668 : Mercator", "la courbe et sa tangente"] },
     fen: () => W_TAN, xl: "*x*", yl: "*y*",
     courbes: [COURBE(LN)],
-    tans: [{ x0: 1, y0: 0, m: 1, dom: "fen", lab: "*y* = *t* − 1", lx: () => 1.55, dy: -16 }],
+    tans: [{ x0: 1, y0: 0, m: 1, dom: "fen", lab: "*y* = *t* − 1", lx: () => 1.5, dy: -12 }],
     pts: [{ x: T.MERC_PT.x, y: T.MERC_PT.y, lab: "1 + *x*", bas: true }],
     lecPos: "br", lec: () => [T.MERC_LECT],
     serie: ["ln(1 + *x*) = *x* − *x*^{2}/2 + *x*^{3}/3 − …", "(la suite est hors programme)"],
@@ -261,7 +261,7 @@ scene("etude", {
         this.tans[0].setAttribute("x1", fi(X(d0))); this.tans[0].setAttribute("y1", fi(Y(Tn.y0 + Tn.m * (d0 - Tn.x0))));
         this.tans[0].setAttribute("x2", fi(X(d1))); this.tans[0].setAttribute("y2", fi(Y(Tn.y0 + Tn.m * (d1 - Tn.x0))));
         const xm = Tn.lx(p), ym = Tn.y0 + Tn.m * (xm - Tn.x0);
-        t.setAttribute("x", fi(Math.min(PL.x1 - 24, Math.max(PL.x0 + 24, X(xm))))); t.setAttribute("y", fi(Math.max(PL.y0 + 34, Math.min(PL.y1 - 24, Y(ym) + Tn.dy))));
+        t.setAttribute("x", fi(Math.min(PL.x1 - 24, Math.max(PL.x0 + 24, X(xm) - 12)))); t.setAttribute("y", fi(Math.max(PL.y0 + 34, Math.min(PL.y1 - 24, Y(ym) + Tn.dy))));
         t.setAttribute("text-anchor", "end");
         setFx(t, Tn.lab); show(this.tans[0], p.tan); show(t, p.tan);
       }
@@ -272,7 +272,7 @@ scene("etude", {
       if (!E0 || p.ec <= 0) { show(el, 0); show(t, 0); return; }
       const xx = fi(X(E0.x));
       el.setAttribute("x1", xx); el.setAttribute("x2", xx); el.setAttribute("y1", fi(Y(E0.y1))); el.setAttribute("y2", fi(Y(E0.y2)));
-      setFx(t, E0.lab); t.setAttribute("x", fi(X(E0.x) + 10)); t.setAttribute("y", fi((Y(E0.y1) + Y(E0.y2)) / 2 + 6)); t.setAttribute("text-anchor", "start");
+      setFx(t, E0.lab); t.setAttribute("x", fi(X(E0.x) + 10)); t.setAttribute("y", fi(Math.max(PL.y0 + 24, Math.min(PL.y1 - 10, (Y(E0.y1) + Y(E0.y2)) / 2 + 6)))); t.setAttribute("text-anchor", "start");
       show(el, p.ec); show(t, p.ec);
     });
     // points marqués

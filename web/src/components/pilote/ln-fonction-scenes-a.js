@@ -98,9 +98,9 @@ scene("course", {
     if (e.s !== txt) { e.s = txt; setFx(e.t, txt); }
     show(e.l, a); show(e.t, a);
   },
-  ticks(pool, lo, hi, vert, X, Y, txtOf) {
+  ticks(pool, lo, hi, vert, X, Y, txtOf, nmin, nmax) {
     const vus = new Set();
-    T.graduations(lo, hi).forEach(({ v, a, s }) => { vus.add(v); this.tick(pool, v, a, s, vert, X, Y, txtOf(v, s)); });
+    T.graduations(lo, hi, nmin, nmax).forEach(({ v, a, s }) => { vus.add(v); this.tick(pool, v, a, s, vert, X, Y, txtOf(v, s)); });
     pool.forEach((e, k) => { if (!vus.has(k)) { show(e.l, 0); show(e.t, 0); } });
     if (pool.size > 60) pool.forEach((e, k) => { if (!vus.has(k)) { e.l.remove(); e.t.remove(); pool.delete(k); } });
   },
@@ -115,7 +115,7 @@ scene("course", {
       X = (v) => X0 + (W * v) / xMax; Y = (v) => Y0 - (H * v) / yMax;
       this.ti.set("Une feuille", "unité : 1 cm");
       setFx(this.xl, `distance *x* (${un})`); setFx(this.yl, "hauteur *H* (cm)");
-      this.ticks(this.gx, 0, xMax / uni, false, (v) => X(v * uni), Y, (v, s) => (v >= 1e6 ? puis(v) : T.etiq(v, s)));
+      this.ticks(this.gx, 0, xMax / uni, false, (v) => X(v * uni), Y, (v, s) => (v >= 1e6 ? puis(v) : T.etiq(v, s)), 1.5, 3.6);
       this.ticks(this.gy, 0, yMax, true, X, Y, (v, s) => T.etiq(v, s));
       // la courbe de ln, de 0,6 au bord : pas géométrique, pour garder la forme près de l'origine
       let d = ""; const N = 220, a = 0.6;
@@ -146,7 +146,7 @@ scene("course", {
       this.ti.set("ln *x* et *x*, dans la même fenêtre", x < 3.5 ? `la fenêtre va de 0 à ${fr(xMax, 1)}` : "ln *x* se colle à l’axe");
       setFx(this.xl, "*x*"); setFx(this.yl, "");
       const nb = (v, s) => (v >= 1e5 ? puis(v) : T.etiq(v, s));
-      this.ticks(this.gx, 0, xMax, false, X, Y, nb);
+      this.ticks(this.gx, 0, xMax, false, X, Y, nb, 1.5, 3.6);
       this.ticks(this.gy, 0, yMax, true, X, Y, nb);
       let d = ""; const N = 200, a = 1;
       for (let i = 0; i <= N; i++) { const xx = a * (xMax / a) ** (i / N); d += (i ? "L" : "M") + f1(X(xx)) + " " + f1(Y(Math.log(xx))); }
@@ -165,7 +165,7 @@ scene("course", {
       setFx(this.vq, T.fRatio(T.ratioLn(x)));
       this.jau.setAttribute("width", f1(250 * clamp(Math.log10(T.ratioLn(x) / T.ratioLn(3)) / Math.log10(T.ratioLn(1e6) / T.ratioLn(3)), 0, 1)));
       [this.vx, this.ve, this.vq, this.cap, this.sep, this.cell, this.jau].forEach((e) => show(e, c));
-      this.rowsC.forEach((r) => show(r.t, clamp((p.lx - Math.log10(r.x) + 0.04) / 0.08, 0, 1) * c));
+      this.rowsC.forEach((r) => show(r.t, clamp((p.lx - Math.log10(r.x) + 0.04) / 0.04, 0, 1) * c));
       this.rowsF.forEach((r) => show(r.t, 0)); show(this.capF, 0);
     }
   },

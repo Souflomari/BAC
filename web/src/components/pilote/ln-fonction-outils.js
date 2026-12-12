@@ -56,7 +56,7 @@ export const FOIS_LUNE = KM_25 / LUNE_KM;                         // ≈ 1,87
 if (!(FOIS_LUNE > 1.8 && FOIS_LUNE < 2)) throw new Error("ln-fonction : « presque deux fois la distance Terre-Lune »");
 export const H_DOUBLE = 50;
 export const KM_50 = distCm(H_DOUBLE) / 1e5;                     // (e^25)² cm ≈ 5,2 × 10^16 km
-if (Math.abs(KM_50 / (KM_25 * 1e5 * 1e5) - 1) > 1e-9) throw new Error("ln-fonction : e^50 = (e^25)²");
+if (Math.abs(KM_50 / (KM_25 * KM_25 * 1e5) - 1) > 1e-9) throw new Error("ln-fonction : e^50 = (e^25)²");
 export const N_36 = H_PARI / Math.LN2;                            // 36,07 : le raisonnement du pari
 /** la fenêtre horizontale de la feuille : 12 cm au départ, puis un peu plus que la distance de la hauteur h */
 export const xMaxFeuille = (h) => Math.max(12, 1.12 * distCm(h));
@@ -142,11 +142,11 @@ export const Q2 = { a: 2, b: 1 };                                 // (ln(2x + 1)
 const PAS = []; for (let e = -4; e <= 18; e++) NICE.forEach((m) => PAS.push(+(m * 10 ** e).toPrecision(6)));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 /** le pas le plus lisible de [lo ; hi] : de 3 à 9 graduations */
-export function graduations(lo, hi) {
+export function graduations(lo, hi, nmin = 3, nmax = 9) {
   const span = hi - lo;
   let best = null, bestA = -1;
   for (const s of PAS) {
-    const n = span / s, a = clamp((n - 3) / 0.6, 0, 1) * clamp((9 - n) / 1.5, 0, 1);
+    const n = span / s, a = clamp((n - nmin) / 0.6, 0, 1) * clamp((nmax - n) / 1.5, 0, 1);
     if (a > bestA) { bestA = a; best = s; }
   }
   if (!best) return [];
