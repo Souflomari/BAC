@@ -32,6 +32,7 @@ import { EXERCICES as tvi } from "./tvi.js";
 import { EXERCICES as equationsDifferentielles } from "./equations-differentielles.js";
 import { EXERCICES as ondesProgressives } from "./ondes-progressives.js";
 import { EXERCICES as ondesPeriodiques } from "./ondes-periodiques.js";
+import { EXERCICES as respirationFermentation } from "./respiration-fermentation.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -61,6 +62,7 @@ export const CATALOGUE = {
   "equations-differentielles": equationsDifferentielles,
   "ondes-progressives": ondesProgressives,
   "ondes-periodiques": ondesPeriodiques,
+  "respiration-fermentation": respirationFermentation,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */

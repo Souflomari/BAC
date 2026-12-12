@@ -34,6 +34,7 @@ import { TVI } from "./tvi";
 import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
 import { ONDES_PROGRESSIVES } from "./ondes-progressives";
 import { ONDES_PERIODIQUES } from "./ondes-periodiques";
+import { RESPIRATION_FERMENTATION } from "./respiration-fermentation";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -63,6 +64,7 @@ export const LECONS: CatalogueLecon[] = [
   EQUATIONS_DIFFERENTIELLES,
   ONDES_PROGRESSIVES,
   ONDES_PERIODIQUES,
+  RESPIRATION_FERMENTATION,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
