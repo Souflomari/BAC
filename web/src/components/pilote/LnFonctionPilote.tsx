@@ -15,7 +15,7 @@ export function LnFonctionPilote() {
     <PiloteCoquille
       nom="ln-fonction"
       matiere="Maths · 2ᵉ Bac"
-      titre="La fonction logarithme népérien : étude et limites"
+      titre={"La fonction logarithme népérien\u202f: étude et limites"}
       filieres="SM · PC · SVT"
       exercices="/pilote/ln-fonction/exercices"
       monter={monterPilote}
