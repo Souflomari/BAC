@@ -220,7 +220,26 @@ const optionsActives = (page) =>
  * capturer (null = toutes). Rend { vues, blocages }.
  */
 const ETAPE_MAX_MS = 120000;
-const IMMOBILE_MAX_MS = 15000;
+// au-delà des vingt secondes après lesquelles plusieurs leçons offrent « Montre-moi » (dérivation, méiose, TVI…)
+const IMMOBILE_MAX_MS = 35000;
+
+/**
+ * Un curseur (input range) visible et actif dans le panneau : on le pousse comme un élève, à un extrême, puis à
+ * l'autre, puis au milieu (un essai par appel ; `essais` compte ce qui a été fait à cette étape). Rend vrai si un
+ * curseur a été bougé. Les événements `input` puis `change` sont ceux que la main déclenche.
+ */
+const pousserCurseur = (page, essai) =>
+  page.evaluate((essai) => {
+    const rs = [...document.querySelectorAll('#body input[type="range"]:not([disabled])')].filter((r) => r.getClientRects().length > 0);
+    if (!rs.length || essai >= 3 * rs.length) return false;
+    const r = rs[essai % rs.length];
+    const min = Number(r.min || 0), max = Number(r.max || 100);
+    const cible = [max, min, (min + max) / 2][Math.floor(essai / rs.length)];
+    r.value = String(cible);
+    r.dispatchEvent(new Event("input", { bubbles: true }));
+    r.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, essai);
 
 export async function parcourir(page, hooks = {}, selection = null) {
   const st = await structure(page);
@@ -247,6 +266,7 @@ export async function parcourir(page, hooks = {}, selection = null) {
     const echeance = Date.now() + ETAPE_MAX_MS;
     let immobileDepuis = null; // « Suivant » désactivé et aucun geste actif : un geste qui joue, ou un vrai blocage
     let complete = false;
+    let curseurs = 0;
     while (Date.now() < echeance) {
       await page.waitForTimeout(40);
       const e = await etatLeger(page);
@@ -276,10 +296,20 @@ export async function parcourir(page, hooks = {}, selection = null) {
           immobileDepuis = null;
           await page.locator("#body .ctl-btn:not([disabled]):visible").first().click();
           derniere = "geste";
+          // en mouvement réel, laisser le geste jouer comme un élève le regarde : un second clic pendant le glissement
+          // l'interrompt (expression-genetique, « Avance d'un codon » : 700 ms, jamais compté si on reclique avant)
+          if (hooks.mouvement && ctx.capturer) await page.waitForTimeout(900);
           continue;
         }
         // Les boutons d'un geste se désactivent pendant qu'il joue (les dés roulent, la paire se retourne) : attendre
         // qu'ils reviennent ; c'est un blocage seulement si rien ne revient pendant IMMOBILE_MAX_MS.
+        // un curseur à pousser (dérivation, suites, exponentielle, limites…) : l'extrême, puis l'autre, puis le milieu
+        if (await pousserCurseur(page, curseurs)) {
+          curseurs++;
+          derniere = "geste";
+          await page.waitForTimeout(300);
+          continue;
+        }
         immobileDepuis ??= Date.now();
         if (Date.now() - immobileDepuis < IMMOBILE_MAX_MS) continue;
         blocages.push(`${info.cle} (étape ${i}) : « Suivant » bloqué sans geste possible (${e.lab.trim()})`);
