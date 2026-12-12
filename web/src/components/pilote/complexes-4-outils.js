@@ -413,7 +413,7 @@ export const PTS = {
   mo1: [P(C(1), "1", 1, "dr"), P(fromPolar(1, MO.k), e(MO.k), 1, "ul"), P(MO.z, e(MO.arg), 2, "ur")],
   ms1: [P(C(1), "1", 1, "ur"), P(fromPolar(1, MS.k), e(MS.k), 1, "dl"), P(MS.z, e(MS.arg), 2, "dr"), P(MS.demi, e(MS.k / 2), 3, "ul")],
   tr1: [P(fromPolar(1, TR.x), e(TR.x), 1, "ul"), P(fromPolar(1, TR.y), e(TR.y), 1, "dr"), P(TR.z, `√3${e(TR.m)}`, 2, "ur")],
-  di1: [P(fromPolar(1, DI.x), e(DI.x), 1, "ul"), P(fromPolar(1, DI.y), e(DI.y), 1, "r"), P(DI.z, "*i* − " + e(DI.y), 3, "u"), P(fromPolar(1, DI.m), e(DI.m), 4, "u")],
+  di1: [P(fromPolar(1, DI.x), e(DI.x), 1, "ul"), P(fromPolar(1, DI.y), e(DI.y), 1, "dr"), P(DI.z, "*i* − " + e(DI.y), 3, "u"), P(fromPolar(1, DI.m), e(DI.m), 4, "ur")],
   z8: RP.r.map((z) => P(z, "", 2, "r")),
   a0: [P(C(1), "A_{0}", 1, "dr")],
   cr0: [P(CR.M, "*M*(2)", 1, "dr"), P(CR.M1, "*M*′(2*i*)", 2, "ul"), P(CR.M2, "*M*″(4*i*)", 3, "ul")],
