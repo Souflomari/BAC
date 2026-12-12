@@ -17,6 +17,11 @@ const CAP = (...ids) => ids.flatMap((id) => [`svt-svt 2.1.${id}`, `svt-pc 2.1.${
 const maj = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const uniq = (l) => l.filter((x, i) => l.findIndex((y) => y.v === x.v) === i);
 const BASES = ["A", "T", "G", "C"];
+/* un tableau de document : bordures et marges en jetons, posées en ligne (la feuille des exercices ne style pas les tableaux) */
+const CELL = "padding:6px 12px 6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--color-border-soft)";
+const td = (x, extra = "") => `<td style="${CELL};${extra}">${x}</td>`;
+const th = (x, scope = "col") => `<th scope="${scope}" style="${CELL};font-weight:600">${x}</th>`;
+const tableau = (tete, lignes) => `<table style="border-collapse:collapse;width:100%;margin:8px 0 0;font-size:1rem;line-height:1.35"><thead><tr>${tete}</tr></thead><tbody>${lignes}</tbody></table>`;
 const pc = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
 
 /* ---------- les phases ---------- */
@@ -46,7 +51,7 @@ function courbeUA({ g1, g2, T, hl }) {
 const svgCourbe = (o, aria) => `<svg viewBox="0 0 600 290" role="img" aria-label="${aria}">${courbeUA(o)}</svg>`;
 /** les durées d'un cycle (h) : tirées, croissantes ; la chute est brève */
 function durees(h) {
-  const t1 = h.int(4, 8), s = h.int(3, 6), g2 = h.int(2, 4), m = h.int(1, 2), chute = 1, fin = 2 * Math.ceil((t1 + s + g2 + m + chute + 2) / 2);
+  const t1 = h.int(4, 8), s = 2 * h.int(2, 3), g2 = h.int(2, 4), m = h.int(1, 2), chute = 1, fin = 2 * Math.ceil((t1 + s + g2 + m + chute + 2) / 2);
   return { t1, t2: t1 + s, t3: t1 + s + g2, t4: t1 + s + g2 + m, t5: t1 + s + g2 + m + chute, fin };
 }
 
@@ -159,10 +164,10 @@ export const EXERCICES = [
       const nom = { G1: "la phase G₁", S: "la phase S", G2: "la phase G₂", M: "la mitose" };
       const bas = `le palier à ${g1} UA`, haut = `le palier à ${g2} UA`, mont = `la montée de ${g1} à ${g2} UA`;
       if (construire) {
-        const ts = [0, T.t1, Math.round((T.t1 + T.t2) / 2), T.t2, T.t3, T.t5, T.fin];
+        const ts = [0, T.t1, (T.t1 + T.t2) / 2, T.t2, T.t3, T.t5, T.fin];
         const tm = ts[2], mid = g1 + ((g2 - g1) * (tm - T.t1)) / (T.t2 - T.t1);
         const lignes = [[0, g1], [T.t1, g1], [T.t2, g2], [T.t3, g2], [T.t5, g1], [T.fin, g1]];
-        const tab = `<table class="exos-tab"><thead><tr><th scope="col">temps (h)</th>${lignes.map(([t]) => `<td>${t}</td>`).join("")}</tr></thead><tbody><tr><th scope="row">ADN (UA)</th>${lignes.map(([, v]) => `<td>${v}</td>`).join("")}</tr></tbody></table>`;
+        const tab = tableau(th("temps (h)") + lignes.map(([t]) => td(t, "text-align:right;padding-left:8px")).join(""), `<tr>${th("ADN (UA)", "row")}${lignes.map(([, v]) => td(v, "text-align:right;padding-left:8px")).join("")}</tr>`);
         return {
           enonce: `<p>On a mesuré la quantité d’ADN d’une cellule au cours d’un cycle, de sa naissance à la naissance de ses cellules filles. La phase S commence à $t = ${T.t1}$ h et se termine à $t = ${T.t2}$ h ; la quantité y varie régulièrement. Tu traces la courbe point à point.</p>${tab}`,
           questions: [
@@ -236,7 +241,7 @@ export const EXERCICES = [
     erreurs: ["le cytoplasme est la plus grande partie, donc il commande", "le pied pris pour le noyau", "les protéines, plus variées, portent l’hérédité", "isotope du surnageant pris pour l’information", "culot et surnageant confondus", "ce qui est mort ne transmet rien", "souches R et S confondues", "la partie qui montre la forme la porte", "mélange des deux espèces", "protocole : répéter l’expérience", "protocole : observer au lieu d’éprouver", "protocole : changer deux facteurs à la fois"],
     gen(h) {
       const doc = h.pick(["greffe", "griffith", "avery", "marquage", "protocole"]);
-      const tab = (ha, hb, rows) => `<table class="exos-tab"><thead><tr><th scope="col">${ha}</th><th scope="col">${hb}</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table>`;
+      const tab = (ha, hb, rows) => tableau(th(ha) + th(hb), rows.map(([a, b]) => `<tr>${td(a)}${td(b)}</tr>`).join(""));
       if (doc === "greffe") {
         const A = h.pick([["1", "en disque"], ["2", "découpé"]]), B = A[0] === "1" ? ["2", "découpé"] : ["1", "en disque"];
         return {
