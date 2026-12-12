@@ -279,7 +279,7 @@ const STEPS=[
   text:['Sujet SM 2021, session normale, exercice 2, questions 2 et 3 (4 points pour l’exercice).','2)a) et 3)a) sont supposées faites.',{t:'Pour 2)b), premier geste ?',fort:true}],
   html:()=>enonce21(),
   pari:{...VF([
-    [`2(<i>p</i> − <i>d</i>) et 2(<i>q</i> − <i>d</i>) par 2)a), avec ${NW('2<i>d</i> = <i>b</i> + <i>c</i>')}`,true,`Oui : le sujet donne 2<i>p</i> et 2<i>q</i>, et D est le milieu de [BC] : tout s’écrit avec <i>a</i>, <i>b</i>, <i>c</i>.`],
+    [`<i>p</i> − <i>d</i> et <i>q</i> − <i>d</i> écrits avec <i>a</i>, <i>b</i>, <i>c</i>, grâce à la question a)`,true,`Oui : le sujet donne 2<i>p</i> et 2<i>q</i>, et D est le milieu de [BC] : tout s’écrit avec <i>a</i>, <i>b</i>, <i>c</i>.`],
     [`module et argument de <i>p</i> − <i>d</i>, puis de <i>q</i> − <i>d</i>`,false,`Tu attaques de front ce que le sujet fait déduire : <i>p</i> − <i>d</i> s’écrit avec <i>a</i>, <i>b</i>, <i>c</i> quelconques, il n’a pas d’argument à lire.`,`<i>p</i> − <i>d</i> s’écrit avec <i>a</i>, <i>b</i>, <i>c</i> quelconques : peut-on lire son argument ?`],
     [`<i>a</i>, <i>b</i>, <i>c</i> remplacés par les valeurs de la figure`,false,`Tu prends un cas particulier pour une preuve : 2) porte sur trois points non alignés quelconques.`,`La question 2 porte sur trois points non alignés quelconques : un exemple suffit-il ?`]]),
     apres:{html:`2)a) donne 2<i>p</i> et 2<i>q</i> ; D est le milieu de [BC], donc 2<i>d</i> = <i>b</i> + <i>c</i>. On écrit les deux différences, puis on les compare : c’est le geste.`}}},
