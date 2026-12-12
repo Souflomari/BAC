@@ -199,7 +199,9 @@ const etatLeger = (page) =>
       opts: document.querySelectorAll("#body .opt:not([disabled])").length,
       attend: !!document.querySelector("#body .pari.attend"),
       repondu: !!document.querySelector("#body .opt.sel, #body .opt.ok, #body .opt.ko"),
-      gestes: document.querySelectorAll("#body .ctl-btn:not([disabled])").length,
+      // un bouton de geste caché (display:none, `hidden`, classe qui le masque) n'est pas un geste possible : méiose et
+      // transmission gardent « Montre-moi » actif mais caché pendant vingt secondes
+      gestes: [...document.querySelectorAll("#body .ctl-btn:not([disabled])")].filter((b) => b.getClientRects().length > 0 && getComputedStyle(b).visibility !== "hidden").length,
     };
   });
 
@@ -217,6 +219,9 @@ const optionsActives = (page) =>
  * Parcourt la leçon ouverte de l'étape courante à la dernière. `selection` : ensemble de clés d'étapes à
  * capturer (null = toutes). Rend { vues, blocages }.
  */
+const ETAPE_MAX_MS = 120000;
+const IMMOBILE_MAX_MS = 15000;
+
 export async function parcourir(page, hooks = {}, selection = null) {
   const st = await structure(page);
   const total = st.length;
@@ -236,10 +241,16 @@ export async function parcourir(page, hooks = {}, selection = null) {
     let avantFait = false;
     let derniere = null;
     let bloque = false;
-    for (let t = 0; t < 80; t++) {
+    // Le budget d'une étape se compte en temps, pas en tours : en mouvement réel, un geste dure (vingt lancers de dés,
+    // deux orientations de méiose à 5,7 s chacune). Un ancien budget de 80 tours de 40 ms (≈ 3 s) laissait l'étape à
+    // moitié faite, puis cliquait un « Suivant » désactivé (radioactivité, méiose, transmission : décembre 2026).
+    const echeance = Date.now() + ETAPE_MAX_MS;
+    let immobileDepuis = null; // « Suivant » désactivé et aucun geste actif : un geste qui joue, ou un vrai blocage
+    let complete = false;
+    while (Date.now() < echeance) {
       await page.waitForTimeout(40);
       const e = await etatLeger(page);
-      if (e.i !== i) break; // ne devrait pas arriver : on avance seulement par #next ci-dessous
+      if (e.i !== i) { blocages.push(`${info.cle} (étape ${i}) : la leçon a changé d'étape d'elle-même (étape ${e.i})`); bloque = true; break; }
       if (e.opts && !e.attend && (!e.repondu || e.lab.startsWith("Essaie"))) {
         if (!avantFait) {
           avantFait = true;
@@ -262,20 +273,31 @@ export async function parcourir(page, hooks = {}, selection = null) {
       }
       if (e.dis) {
         if (e.gestes) {
-          await page.click("#body .ctl-btn:not([disabled])");
+          immobileDepuis = null;
+          await page.locator("#body .ctl-btn:not([disabled]):visible").first().click();
           derniere = "geste";
           continue;
         }
+        // Les boutons d'un geste se désactivent pendant qu'il joue (les dés roulent, la paire se retourne) : attendre
+        // qu'ils reviennent ; c'est un blocage seulement si rien ne revient pendant IMMOBILE_MAX_MS.
+        immobileDepuis ??= Date.now();
+        if (Date.now() - immobileDepuis < IMMOBILE_MAX_MS) continue;
         blocages.push(`${info.cle} (étape ${i}) : « Suivant » bloqué sans geste possible (${e.lab.trim()})`);
         bloque = true;
         break;
       }
+      immobileDepuis = null;
       if (e.lab.startsWith("Ligne suivante")) {
         await page.click("#next");
         derniere = "ligne";
         continue;
       }
+      complete = true;
       break; // l'étape est complète
+    }
+    if (!bloque && !complete) {
+      blocages.push(`${info.cle} (étape ${i}) : étape inachevée après ${ETAPE_MAX_MS / 1000} s`);
+      bloque = true;
     }
     if (bloque) break;
     await finAnimation(page);
