@@ -23,6 +23,7 @@ import { EXERCICES as complexes3 } from "./complexes-3.js";
 import { EXERCICES as acidesBases } from "./acides-bases.js";
 import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
+import { EXERCICES as muscle } from "./muscle.js";
 import { EXERCICES as limites } from "./limites.js";
 import { EXERCICES as evolutionSpontanee } from "./evolution-spontanee.js";
 import { EXERCICES as cinetique } from "./cinetique.js";
@@ -61,6 +62,7 @@ export const CATALOGUE = {
   "equations-differentielles": equationsDifferentielles,
   "ondes-progressives": ondesProgressives,
   "ondes-periodiques": ondesPeriodiques,
+  muscle,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */

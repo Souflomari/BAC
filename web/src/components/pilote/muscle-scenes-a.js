@@ -14,12 +14,14 @@
  *   f     la fréquence du tracé unique de `freq` (modèle, sans unité)
  *   fat   0 → 1 : la part de la série de `fatigue` déjà tracée ; tit, sub : titre et sous-titre
  * `fibre` : cinq cadres emboîtés (muscle, faisceau, fibre, myofibrille, sarcomère) ; `n` : le nombre de cadres
- *   montrés (3 à 5, le passage de 3 à 5 est continu) ; `nm` : le nombre de noms écrits.
+ *   montrés (3 à 5, le passage de 3 à 5 est continu) ; `nm` : le nombre de noms écrits ; `cp` : 0 → 1, à la place
+ *   des cadres, une coupe transversale de fibres (type I et type II, tirée par `coupe()` sur une graine fixe).
  * Couleurs : des classes seulement. Mouvement : des tracés qui se dessinent, des fondus.
  */
 import {
-  DUREE_MYO, F3, T0, TL, TP, DECALAGE_DEUX, phases, secousse, tension, stimulations, regime, fatigue, N_FATIGUE, F_FATIGUE, MODELE, sarcomere,
+  DUREE_MYO, F3, T0, TL, TP, DECALAGE_DEUX, phases, secousse, tension, stimulations, regime, fatigue, N_FATIGUE, F_FATIGUE, MODELE, sarcomere, coupe,
 } from "./muscle-outils.js";
+import { hasard } from "./exercices/hasard.js";
 
 export function scenesA(ctx, O) {
   const { E, scene, show, lerp, clamp } = ctx;
@@ -112,9 +114,16 @@ export function scenesA(ctx, O) {
   const NOYAUX = 7;
   const NOMS = ["muscle", "faisceau de fibres", "fibre musculaire", "myofibrille", "sarcomère"];
   scene("fibre", {
-    p: { n: 3, nm: 2, tit: "Du muscle à la fibre", sub: "chaque cadre agrandit une partie du précédent" },
+    p: { n: 3, nm: 2, cp: 0, tit: "Du muscle à la fibre", sub: "chaque cadre agrandit une partie du précédent" },
     build(g) {
       this.ti = titre(g, "", "");
+      // une coupe transversale : des polygones sans chevauchement, deux types, mise à l'échelle de la scène
+      const K = coupe(hasard(7), 0.3), sc = 78, ox = (1000 - K.largeur * sc) / 2, oy = 130;
+      this.cpG = E("g", {}, g);
+      K.fibres.forEach((f) => E("polygon", { points: f.pts.map(([x, y]) => `${f1(ox + x * sc)},${f1(oy + y * sc)}`).join(" "), class: f.type === "I" ? "s-ink k-ink" : "f-b k-ink", "stroke-width": 2 }, this.cpG));
+      const yl = oy + K.hauteur * sc + 44;
+      E("rect", { x: 330, y: yl - 16, width: 26, height: 20, class: "s-ink k-ink", "stroke-width": 2 }, this.cpG); fx(this.cpG, 366, yl, "fibres de type I", "t-lab s-ink", "start");
+      E("rect", { x: 580, y: yl - 16, width: 26, height: 20, class: "f-b k-ink", "stroke-width": 2 }, this.cpG); fx(this.cpG, 616, yl, "fibres de type II", "t-lab s-ink", "start");
       this.C = NOMS.map((nom, i) => {
         const cg = E("g", {}, g), inner = E("g", {}, cg);
         E("rect", { x: 0, y: 0, width: 100, height: 120, rx: 6, class: "cell" }, inner);
@@ -141,19 +150,19 @@ export function scenesA(ctx, O) {
           yt.forEach((y) => { E("line", { x1: cx + r.zg * s, x2: cx + r.ag * s, y1: 60 + y, y2: 60 + y, "stroke-width": 1.2, class: "k-dim" }, art); E("line", { x1: cx + r.zd * s, x2: cx + r.ad * s, y1: 60 + y, y2: 60 + y, "stroke-width": 1.2, class: "k-dim" }, art); });
           [r.zg, r.zd].forEach((z) => E("line", { x1: cx + z * s, x2: cx + z * s, y1: 26, y2: 94, "stroke-width": 2.6, class: "k-ink" }, art));
         }
-        const nom = fx(g, 0, 0, nom_(nom), "t-lab s-ink", "middle");
-        return { cg, inner, nom };
+        const nomT = fx(g, 0, 0, nom, "t-lab s-ink", "middle");
+        return { cg, inner, nom: nomT };
       });
       this.fl = [0, 1, 2, 3].map(() => E("path", { class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "6 6" }, g));
     },
     render() {
-      const p = this.p, t5 = clamp((p.n - 3) / 2, 0, 1);
-      this.ti.set(p.tit, p.sub);
+      const p = this.p, t5 = clamp((p.n - 3) / 2, 0, 1), cp = clamp(p.cp, 0, 1);
+      this.ti.set(p.tit, p.sub); show(this.cpG, cp);
       const L3 = (i) => ({ x: 40 + i * 335, y: 180, s: 2.5 }), L5 = (i) => ({ x: 22 + i * 190, y: 240, s: 1.7 });
       this.C.forEach((c, i) => {
         const a = L3(Math.min(i, 2)), b = L5(i), x = lerp(a.x, b.x, t5), y = lerp(a.y, b.y, t5), s = lerp(a.s, b.s, t5);
         c.cg.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(3)})`);
-        const vis = i < 3 ? 1 : clamp(p.n - i, 0, 1);
+        const vis = (i < 3 ? 1 : clamp(p.n - i, 0, 1)) * (1 - cp);
         show(c.cg, vis);
         c.nom.setAttribute("x", f1(x + 50 * s)); c.nom.setAttribute("y", f1(y + 120 * s + 30));
         show(c.nom, vis * (i < p.nm ? 1 : 0));
@@ -161,11 +170,10 @@ export function scenesA(ctx, O) {
       this.fl.forEach((e, i) => {
         const a = L3(Math.min(i, 2)), b = L5(i), x = lerp(a.x, b.x, t5) + 100 * lerp(a.s, b.s, t5);
         const x2 = i < 2 ? lerp(L3(i + 1).x, L5(i + 1).x, t5) : lerp(L3(2).x, L5(3).x, t5);
-        show(e, i < 2 ? 1 : clamp(p.n - i, 0, 1) * (i === 2 ? 1 : 1));
+        show(e, (i < 2 ? 1 : clamp(p.n - i, 0, 1)) * (1 - cp));
         const yy = lerp(180, 240, t5) + 60 * lerp(2.5, 1.7, t5);
         e.setAttribute("d", `M${f1(x + 4)} ${f1(yy)}H${f1(x2 - 6)}`);
       });
     },
   });
-  function nom_(s) { return s; }
 }

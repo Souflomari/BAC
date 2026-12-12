@@ -70,6 +70,8 @@ export function secousse(t) {
   const u = t - TL;
   return u <= 0 ? 0 : (u / TP) * Math.exp(1 - u / TP);
 }
+/** une secousse de latence `tl` et de durée de montée `tp` tirées (exercices), amplitude 1 : mêmes formes que `secousse` */
+export const secouseP = (t, tl, tp) => { const u = t - tl; return u <= 0 ? 0 : (u / tp) * Math.exp(1 - u / tp); };
 /** la tension au temps t pour des stimulations aux instants ts (somme des secousses, puis saturation douce) */
 export const tension = (t, ts, amp = null) => NORME * SATUR * (1 - Math.exp(-ts.reduce((a, s, k) => a + (amp ? amp[k] : 1) * secousse(t - s), 0) / SATUR));
 /** les instants de stimulation à la fréquence f (modèle, sans unité) sur une durée */
@@ -138,6 +140,8 @@ export const plus = (n) => "+".repeat(n);
 export const TABLES = {
   chaleur: { cols: ["repos", "contraction"], rows: [["chaleur dégagée", [1, 3]]] },
   consommation: { cols: ["repos", "contraction"], rows: [["O₂ consommé", [1, 3]], ["glucose consommé", [1, 3]]] },
+  // une expérience écrite pour la leçon (partie « Au bac ») : trois milieux, la tension de myofibrilles isolées
+  milieux: { cols: ["tension"], rows: [["ATP et Ca²⁺", ["présente"]], ["ATP, Ca²⁺ et poison de l’hydrolyse", ["nulle"]], ["ATP, Ca²⁺ et substance qui fixe le Ca²⁺", ["nulle"]]] },
   fibres: {
     cols: ["fibres de type I", "fibres de type II"],
     rows: [
@@ -193,13 +197,27 @@ export const LEG_BILAN = [
   { t: "contraction", i: "Ce que fait la tête de myosine en consommant de l’ATP." },
 ];
 // les quatre temps du cycle, dans l'ordre vrai ; la manipulation les présente dans un autre ordre
+// `c` : la forme courte, écrite dans les cases de la scène
 export const ORDRE = [
-  { t: "la tête s’accroche à l’actine", i: "La tête commence le cycle armée, au bord de l’actine." },
-  { t: "la tête pivote : l’actine avance d’un cran", i: "Une fois accrochée, la tête change d’angle." },
-  { t: "un ATP se fixe : la tête lâche l’actine", i: "Après le pivot, la tête est encore accrochée." },
-  { t: "l’ATP est hydrolysé : la tête se redresse", i: "La tête a lâché l’actine et n’est pas encore prête à repartir." },
+  { t: "la tête s’accroche à l’actine", c: "accrochage", i: "La tête commence le cycle armée, au bord de l’actine." },
+  { t: "la tête pivote : l’actine avance d’un cran", c: "pivot", i: "Une fois accrochée, la tête change d’angle." },
+  { t: "un ATP se fixe : la tête lâche l’actine", c: "fixation d’un ATP", i: "Après le pivot, la tête est encore accrochée." },
+  { t: "l’ATP est hydrolysé : la tête se redresse", c: "hydrolyse", i: "La tête a lâché l’actine et n’est pas encore prête à repartir." },
 ];
 export const ORDRE_AFFICHE = [2, 0, 3, 1];     // l'ordre des boutons (indices dans ORDRE), figé
+
+/** où le cycle de la tête de myosine s'arrête, parti de l'état k0 (0 armée et détachée, 1 accrochée, 2 pivot, 3 ATP fixé : détachée, 4 réarmée) :
+ *  sans Ca²⁺ les sites restent couverts (arrêt en 0) ; sans ATP la tête reste accrochée (2) ; sans hydrolyse elle reste détachée (3) */
+export function arretCycle({ ca, atp, hyd }, k0 = 0) {
+  let k = k0;
+  while (k < 4) {
+    if (k === 0 && !ca) return 0;
+    if (k === 2 && !atp) return 2;
+    if (k === 3 && !hyd) return 3;
+    k++;
+  }
+  return 4;
+}
 
 /** les durées d'effort d'un exercice : trois catégories qualitatives, chacune décrite par un exemple (jamais par une durée) */
 export const EFFORTS = {
