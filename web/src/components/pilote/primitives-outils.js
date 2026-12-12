@@ -123,17 +123,18 @@ verif(COND.courbes.every((c) => ![COND.c, ...COND.faux].includes(c) && FAFF(1) +
 /** usuelles, inverse-carre, formules : les fonctions des figures de la partie 4 (liste fermée) */
 export const CAS = {
   x4: { f: (x) => x ** 4, F: (x) => x ** 5 / 5, dom: [-Infinity, Infinity], fen: { x0: -2, x1: 2, y0: -3, y1: 12 }, titre: "*f*(*x*) = *x*^{4}", sous: "sur ℝ", tg: [-1.6, 1.6] },
-  inv2: { f: (x) => 1 / (x * x), F: (x) => -1 / x, dom: [0, Infinity], fen: { x0: -0.5, x1: 4, y0: -3, y1: 6 }, titre: "*f*(*x*) = 1/*x*^{2}", sous: "sur ]0 ; +∞[", tg: [0.6, 3.5] },
+  inv2: { f: (x) => 1 / (x * x), F: (x) => -1 / x, dom: [0, Infinity], fen: { x0: -0.5, x1: 4, y0: -3, y1: 6 }, titre: "*f*(*x*) = 1/*x*^{2}", sous: "sur ]0 ; +∞[", tg: [0.6, 1] },
   up3: { f: (x) => 2 * x * (x * x + 1) ** 3, F: (x) => (x * x + 1) ** 4 / 4, dom: [-Infinity, Infinity], fen: { x0: -1.1, x1: 1.1, y0: -20, y1: 20 }, titre: "*f*(*x*) = 2*x*(*x*^{2} + 1)^{3}", sous: "sur ℝ", tg: [-0.9, 0.9] },
   inv3: { f: (x) => 1 / (x - 3), F: (x) => Math.log(3 - x), dom: [-Infinity, 3], fen: { x0: -3, x1: 3.6, y0: -3, y1: 3 }, titre: "*f*(*x*) = 1/(*x* − 3)", sous: "sur ]−∞ ; 3[", tg: [-2.6, 2.4] },
   xex: { f: (x) => x * Math.exp(x * x), F: (x) => Math.exp(x * x) / 2, dom: [-Infinity, Infinity], fen: { x0: -1.4, x1: 1.4, y0: -6, y1: 6 }, titre: "*f*(*x*) = *x* e^{*x*²}", sous: "sur ℝ", tg: [-1.1, 1.1] },
   aff: { f: fAff, F: FAFF, dom: [-Infinity, Infinity], fen: { x0: -0.5, x1: 3, y0: -1.5, y1: 8 }, reg: [1, 2], titre: "*f*(*x*) = 2*x* + 1", sous: "sur [1 ; 2]", tg: [0, 2.6] },
   cbrt: { f: (x) => Math.cbrt(x), F: (x) => 0.75 * x ** (4 / 3), dom: [0, Infinity], fen: { x0: -0.5, x1: 4, y0: -1, y1: 4 }, titre: "*f*(*x*) = *x*^{1/3}", sous: "sur ]0 ; +∞[", tg: [0.3, 3.5] },
+  rap: { f: (x) => 3 * x * x - 1, F: (x) => x ** 3 - x, dom: [-Infinity, Infinity], fen: { x0: -2, x1: 2, y0: -4, y1: 6 }, titre: "*F*(*x*) = *x*³ − *x*", sous: "sur ℝ", tg: [-1.4, 1.4] },
   atan: { f: (x) => 1 / (1 + x * x), F: Math.atan, dom: [-Infinity, Infinity], fen: { x0: -0.5, x1: 1.5, y0: -0.3, y1: 1.3 }, reg: [0, 1], titre: "*f*(*x*) = 1/(1 + *x*²)", sous: "sur [0 ; 1]", tg: [-0.3, 1.3] },
 };
 /** les dérivées des primitives annoncées (contrôles) */
 const dnum = (F, x) => (F(x + 1e-6) - F(x - 1e-6)) / 2e-6;
-[["x4", 1.3], ["inv2", 1.7], ["up3", 0.6], ["inv3", -1.2], ["xex", 0.8], ["aff", 1.4], ["cbrt", 2.2], ["atan", 0.5]].forEach(([k, x]) => verif(Math.abs(dnum(CAS[k].F, x) - CAS[k].f(x)) < 1e-4 * Math.max(1, Math.abs(CAS[k].f(x))), `F′ = f pour ${k}`));
+[["x4", 1.3], ["inv2", 1.7], ["up3", 0.6], ["inv3", -1.2], ["xex", 0.8], ["aff", 1.4], ["cbrt", 2.2], ["atan", 0.5], ["rap", 0.9]].forEach(([k, x]) => verif(Math.abs(dnum(CAS[k].F, x) - CAS[k].f(x)) < 1e-4 * Math.max(1, Math.abs(CAS[k].f(x))), `F′ = f pour ${k}`));
 /** les leurres de la partie 4 : leur dérivée n'est pas f */
 verif(Math.abs(dnum((x) => x ** 4, 1.3) - CAS.x4.f(1.3)) > 1e-2 && Math.abs(dnum((x) => x ** 5, 1.3) - CAS.x4.f(1.3)) > 1e-2, "usuelles : 4x³ et x⁵ ne sont pas des primitives de x⁴");
 verif(Math.abs(dnum((x) => Math.log(x * x), 1.7) - CAS.inv2.f(1.7)) > 1e-2 && Math.abs(-2 / 1.7 ** 3 - CAS.inv2.f(1.7)) > 1e-2, "inverse-carre : ln(x²) et −2/x³ ne sont pas des primitives de 1/x²");
@@ -193,6 +194,8 @@ ORD.faux = ORD.v2 * 0.5;                                                     // 
 verif(ORD.v3 < ORD.v2 && !proche(ORD.faux, ORD.v3) && Array.from({ length: 101 }, (_, i) => i / 100).every((x) => x ** 3 <= x ** 2 + 1e-12), "ordre : 1/4 ≤ 1/3 et x³ ≤ x² sur [0 ; 1]");
 
 /* ---------- 5. les aires ---------- */
+/** la norme d'un vecteur de base, dans le texte des scènes : barres, espace fine, lettre avec flèche */
+export const NI = "‖\u2009*ı⃗*\u2009‖", NJ = "‖\u2009*ȷ⃗*\u2009‖";
 export const UA = { i: 2, j: 3, n: 5 };
 UA.u = UA.i * UA.j;                                                          // 6 cm² par unité d'aire
 UA.v = UA.n * UA.u;                                                          // 30
@@ -271,7 +274,7 @@ verif(proche(Q3.aire, 2 * Math.E - 3) && proche(Q3.faux[1], 3 * Math.E - 4.5), "
 
 /* ---------- 9. les fenêtres de la scène `aire` ---------- */
 export const FEN = {
-  arch: () => ({ x0: -0.12, x1: 1.18, y0: -0.12, y1: 1.15, tmx: 6 }),
+  arch: () => ({ x0: -0.12, x1: 1.18, y0: -0.12, y1: 1.15 }),
   arch2: () => ({ x0: -0.25, x1: 2.4, y0: -0.4, y1: 4.5 }),
   para: () => ({ x0: -0.3, x1: 2.4, y0: -1.5, y1: 5 }),
   para1: () => ({ x0: -0.3, x1: 2.4, y0: -1.5, y1: 3.5 }),

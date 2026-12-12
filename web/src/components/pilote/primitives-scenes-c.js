@@ -35,8 +35,8 @@ scene("end", {
       ["Les formules : une dérivée lue à l’envers.", "On ajuste la constante, on vérifie en dérivant."],
       ["∫_{*a*}^{*b*} *f* = *F*(*b*) − *F*(*a*).", "N’importe quelle primitive : la constante s’annule."],
       ["Sous l’axe, l’intégrale est négative.", "L’aire est son opposée : on découpe où *f* change de signe."],
-      ["Linéarité, Chasles, positivité, ordre.", "Jamais de règle du produit : ∫*fg* ≠ ∫*f* × ∫*g*."],
-      ["Entre deux courbes : le dessus moins le dessous.", "En unités d’aire, puis en cm² avec ‖*i*‖ × ‖*j*‖."],
+      ["Linéarité, Chasles, positivité, ordre.", "Pas de règle du produit : en général, ∫*fg* n’est pas ∫*f* × ∫*g*."],
+      ["Entre deux courbes : le dessus moins le dessous.", "En unités d’aire, puis en cm² avec ‖\u2009*ı⃗*\u2009‖ × ‖\u2009*ȷ⃗*\u2009‖."],
       ["Archimède : 4/3 pour tout segment.", "Deux primitives remplacent une infinité de triangles."]];
     this.items = I.map((l, i) => { const gg = E("g", {}, g), y = 160 + i * 74; E("text", { x: 90, y: y + 8, class: "t-cle s-a", text: String(i + 1) }, gg); fx(gg, 140, y, l[0], "t-lab2 s-ink"); fx(gg, 140, y + 30, l[1], "t-lab s-dim"); return gg; });
   },
