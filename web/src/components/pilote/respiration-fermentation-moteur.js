@@ -267,7 +267,7 @@ const STEPS = [
   text: ["Ces bactéries cèdent les électrons de leurs RH₂ au pyruvate lui-même : il devient acide lactique.", { t: "Combien de CO₂ par pyruvate ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 700 }],
     apres: { tex: [["\\text{CH}_3\\text{COCOOH} + \\text{RH}_2 \\to \\text{CH}_3\\text{CHOHCOOH} + \\text{R}", "CH₃COCOOH + RH₂ → CH₃CHOHCOOH + R"]], html: "Des cellules humaines, les cellules musculaires, la pratiquent aussi. Fiches : [[fermentation-lactique|fermentation lactique]], [[ldh|LDH]]." }, ...VF([
-    ["aucun CO₂ : les 3 carbones restent dans le lactate", true, "Oui : le pyruvate (CH₃COCOOH) et l’acide lactique (CH₃CHOHCOOH) ont 3 carbones chacun : aucun CO₂ n’est libéré."],
+    ["aucun CO₂ : les trois carbones restent dans le lactate", true, "Oui : le pyruvate (CH₃COCOOH) et l’acide lactique (CH₃CHOHCOOH) ont 3 carbones chacun : aucun CO₂ n’est libéré."],
     ["un CO₂ : comme chez la levure", false, "Tu as appliqué la fermentation alcoolique. Ici, le pyruvate garde ses 3 C dans le lactate : aucun carbone ne part.", "Compte les carbones du pyruvate et de l’acide lactique : combien en manque-t-il ?"],
     ["trois CO₂ : le pyruvate est oxydé en entier", false, "Tu as confondu fermentation et respiration. Oxyder le pyruvate en entier donnerait 3 CO₂ ; ici il est seulement réduit.", "Le pyruvate est-il oxydé ici, ou reçoit-il des électrons ?"]]) } },
 { cle: "bilan-2", beat: 8, scene: "table", set: TB({ T: "ferm3", rv: 0 }), sujet: "le bilan en ATP de la fermentation",
