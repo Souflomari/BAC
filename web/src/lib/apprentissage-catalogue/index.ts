@@ -35,6 +35,7 @@ import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
 import { ONDES_PROGRESSIVES } from "./ondes-progressives";
 import { ONDES_PERIODIQUES } from "./ondes-periodiques";
 import { RECIPROQUE } from "./reciproque";
+import { MOUVEMENT_PLAN } from "./mouvement-plan";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -65,6 +66,7 @@ export const LECONS: CatalogueLecon[] = [
   ONDES_PROGRESSIVES,
   ONDES_PERIODIQUES,
   RECIPROQUE,
+  MOUVEMENT_PLAN,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

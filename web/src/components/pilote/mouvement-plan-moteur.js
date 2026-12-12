@@ -125,8 +125,8 @@ return monterLecon(root, (ctx) => {
     { name: "Une seule force", court: "Une force" },
     { name: "Les deux ombres", court: "Ombres" },
     { name: "Les équations horaires", court: "Équations" },
-    { name: "La trajectoire", court: "Trajectoire" },
-    { name: "Flèche et portée", court: "Flèche, portée" },
+    { name: "La trajectoire", court: "Courbe" },
+    { name: "Flèche et portée", court: "Portée" },
     { name: "Lancé d’une hauteur", court: "Hauteur" },
     { name: "Retour à l’énigme", court: "Retour" },
     { name: "Au bac", court: "Au bac" },
@@ -193,10 +193,10 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Comme le palet poussé de côté : Δ*v⃗* a le sens de la force, ici le poids.</p>" },
       } },
     { cle: "chute-libre", beat: 2, scene: "mobile", set: TB({ tit: "La chute libre", sub: subTable, b2: 0, n: N_ENIG, vv: 1, vs: "24" }), sujet: "en chute libre, a⃗ = g⃗ : la masse ne joue pas",
-      text: ["Une balle dix fois plus lourde est lancée de même."],
+      text: ["Les sujets disent d’une telle balle qu’elle est en [[chutelibre|chute libre]].", "Une balle dix fois plus lourde est lancée de même."],
       deriv: [
         { tex: tx`\text{système : la balle ; référentiel terrestre supposé galiléen}`, alt: "système : la balle ; référentiel terrestre supposé galiléen", r: "la deuxième loi y vaut" },
-        { tex: tx`\text{l'air est négligé : la balle est en chute libre}`, alt: "l’air est négligé : la balle est en chute libre", r: "le mot des sujets : [[chutelibre|chute libre]], soumise à son seul poids" },
+        { tex: tx`\text{l'air est négligé : la balle est en chute libre}`, alt: "l’air est négligé : la balle est en chute libre", r: "le mot des sujets : chute libre, soumise à son seul poids" },
         { tex: tx`\sum\vec{F}=\vec{P}`, alt: "ΣF⃗ = P⃗", r: "une seule force" },
       ],
       pari: {

@@ -136,42 +136,38 @@ export const EXERCICES = [
       }, (s) => s.xN >= 2 && s.tir.y(s.xN) > 0.3);
       const { v0, al, hh, bas, tir, xN } = t;
       const k2 = G / (2 * v0 * v0 * cosD(al) ** 2), sgn = bas ? 1 : -1;
-      const yN = bas ? -tir.y(xN) + 2 * 0 : tir.y(xN);
       /* repère de 2024 R : i dans le sens du tir, j vers le bas, départ vers le bas : y = +k·x² + x·tan α */
-      const yBas = k2 * xN * xN + xN * tanD(al);
-      const rep = bas ? yBas : yN;
-      const q1 = nombre(`Calculer le coefficient numérique de $x^2$ dans l’équation de la trajectoire $y(x)$.`, sgn * k2, { rel: 0.02 }, "m⁻¹", "$y=\\mp\\dfrac{g\\,x^2}{2\\,v_0^2\\cos^2\\alpha}+\\dots$ : le signe dépend du sens de l’axe $Oy$.",
+      const rep = bas ? k2 * xN * xN + xN * tanD(al) : tir.y(xN);
+      const q1 = nombre("Calculer le coefficient numérique de $x^2$ dans l’équation de la trajectoire $y(x)$.", sgn * k2, { rel: 0.02 }, "m⁻¹", "$y=\\mp\\dfrac{g\\,x^2}{2\\,v_0^2\\cos^2\\alpha}+\\dots$ : le signe dépend du sens de l’axe $Oy$.",
         pieges(sgn * k2, { rel: 0.02 }, [
           { v: sgn * 2 * k2, fb: "Tu as oublié le ½ de $\\tfrac12 g\\,t^2$ : le dénominateur est $2\\,v_0^2\\cos^2\\alpha$.", erreur: "½ oublié" },
           { v: sgn * G / (2 * v0 * v0), fb: "Tu as élevé $v_0$ au carré, pas $v_0\\cos\\alpha$ : le $\\cos^2\\alpha$ reste.", erreur: "cos² oublié" },
           { v: -sgn * k2, fb: bas ? "Le signe : l’axe $Oy$ est vers le bas, le terme en $x^2$ est positif." : "Le signe : l’axe $Oy$ est vers le haut, la parabole est tournée vers le bas, le terme en $x^2$ est négatif.", erreur: "signe du terme en x²" },
         ]), "y(x) = ∓g·x²/(2·v₀²·cos²α) + x·tan α");
-      const sup = hh > 0 ? `${hh}` : "0";
-      const q2 = nombre(`Calculer l’ordonnée $y$ du point de la trajectoire d’abscisse $x=${xN}\\ \\mathrm{m}$.`, rep, TOL, "m", bas ? "$y=+\\dfrac{g\\,x^2}{2\\,v_0^2\\cos^2\\alpha}+x\\tan\\alpha$ avec $Oy$ vers le bas." : `$y=-\\dfrac{g\\,x^2}{2\\,v_0^2\\cos^2\\alpha}+x\\tan\\alpha${hh > 0 ? "+h" : ""}$.`,
-        pieges(rep, TOL, bas ? [
-          { v: -(rep - 2 * 0) + 0, fb: "Le signe : l’axe $Oy$ est vers le bas, l’ordonnée est positive.", erreur: "signe du terme en x²" },
-          { v: k2 * xN * xN + xN * sinD(al), fb: "Tu as remplacé $\\tan\\alpha$ par $\\sin\\alpha$ : le terme en $x$ est $x\\tan\\alpha$.", erreur: "tan α remplacé par sin α" },
-        ] : [
-          { v: yN - hh, fb: "Tu as oublié la hauteur du départ : l’origine est au sol, $y(0)=h$.", erreur: "h oublié ou soustrait" },
-          { v: yN - 2 * hh, fb: "Tu as retranché $h$ : l’origine est au sol, le départ est au-dessus, $y(0)=+h$.", erreur: "h oublié ou soustrait" },
-          { v: -k2 * 0 + (k2 * xN * xN + xN * tanD(al) + hh), fb: "Le signe du terme en $x^2$ : la parabole est tournée vers le bas.", erreur: "signe du terme en x²" },
-          { v: -k2 * xN * xN + xN * sinD(al) + hh, fb: "Tu as remplacé $\\tan\\alpha$ par $\\sin\\alpha$ : le terme en $x$ est $x\\tan\\alpha$.", erreur: "tan α remplacé par sin α" },
-        ].filter((p) => hh > 0 || p.erreur !== "h oublié ou soustrait")), "y(x_N)");
+      const pgY = bas
+        ? [{ v: -rep, fb: "Le signe : l’axe $Oy$ est vers le bas, l’ordonnée est positive.", erreur: "signe du terme en x²" },
+          { v: k2 * xN * xN + xN * sinD(al), fb: "Tu as remplacé $\\tan\\alpha$ par $\\sin\\alpha$ : le terme en $x$ est $x\\tan\\alpha$.", erreur: "tan α remplacé par sin α" }]
+        : [{ v: rep - hh, fb: "Tu as oublié la hauteur du départ : l’origine est au sol, $y(0)=h$.", erreur: "h oublié ou soustrait" },
+          { v: rep - 2 * hh, fb: "Tu as retranché $h$ : l’origine est au sol, le départ est au-dessus, $y(0)=+h$.", erreur: "h oublié ou soustrait" },
+          { v: k2 * xN * xN + xN * tanD(al) + hh, fb: "Le signe du terme en $x^2$ : la parabole est tournée vers le bas.", erreur: "signe du terme en x²" },
+          { v: -k2 * xN * xN + xN * sinD(al) + hh, fb: "Tu as remplacé $\\tan\\alpha$ par $\\sin\\alpha$ : le terme en $x$ est $x\\tan\\alpha$.", erreur: "tan α remplacé par sin α" }].filter((p) => hh > 0 || p.erreur !== "h oublié ou soustrait");
+      const q2 = nombre(`Calculer l’ordonnée $y$ du point de la trajectoire d’abscisse $x=${xN}\\ \\mathrm{m}$.`, rep, TOL, "m",
+        bas ? "$y=+\\dfrac{g\\,x^2}{2\\,v_0^2\\cos^2\\alpha}+x\\tan\\alpha$ avec $Oy$ vers le bas." : `$y=-\\dfrac{g\\,x^2}{2\\,v_0^2\\cos^2\\alpha}+x\\tan\\alpha${hh > 0 ? "+h" : ""}$.`,
+        pieges(rep, TOL, pgY), "y(x_N)");
       const dec = h.pick([-1, 1]) * h.pick([0.4, 0.6, 0.8]);
-      const yP = rep + (bas ? -dec : dec) * 1;
+      const yP = rep + dec;
+      /* « plus haut » sur la figure : une ordonnée plus petite quand l'axe est descendant */
+      const haut = bas ? rep < yP : rep > yP;
       const q3 = qcm(h, `Le point $N(${xN}\\ \\mathrm{m}\\ ;\\ ${fl(yP, 2)}\\ \\mathrm{m})$ est repéré dans le même repère. La trajectoire passe…`,
-        bas ? (yP > rep ? "au-dessus de N, côté haut de la figure" : "au-dessous de N, côté bas de la figure") : (rep > yP ? "au-dessus de N" : "au-dessous de N"),
-        bas ? [{ t: yP > rep ? "au-dessous de N, côté bas de la figure" : "au-dessus de N, côté haut de la figure", fb: "Sur un axe $Oy$ descendant, une ordonnée plus grande est plus bas sur la figure : compare $y(x_N)$ à $y_N$.", erreur: "signe du terme en x²" },
-          { t: "exactement par N", fb: `$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ diffère de $${fl(yP, 2)}\\ \\mathrm{m}$ : N n’est pas sur la trajectoire.`, erreur: "signe du terme en x²" }]
-          : [{ t: rep > yP ? "au-dessous de N" : "au-dessus de N", fb: `$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ : compare cette valeur à l’ordonnée de N.`, erreur: "signe du terme en x²" },
-            { t: "exactement par N", fb: `$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ diffère de $${fl(yP, 2)}\\ \\mathrm{m}$ : N n’est pas sur la trajectoire.`, erreur: "h oublié ou soustrait" }], "passer par un point de la trajectoire");
+        haut ? "au-dessus de N" : "au-dessous de N",
+        [{ t: haut ? "au-dessous de N" : "au-dessus de N", fb: `${bas ? "L’axe $Oy$ descend : une ordonnée plus grande est plus bas sur la figure. " : ""}$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ : compare cette valeur à l’ordonnée de $N$.`, erreur: "signe du terme en x²" },
+          { t: "exactement par N", fb: `$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ diffère de $${fl(yP, 2)}\\ \\mathrm{m}$ : $N$ n’est pas sur la trajectoire.`, erreur: hh > 0 ? "h oublié ou soustrait" : "signe du terme en x²" }], "passer par un point de la trajectoire");
       const qs = [q1, q2, q3];
       if (hh > 0) {
         qs.push(qcm(h, "Que vaut l’ordonnée $y$ du projectile à $t=0$, l’origine $O$ étant au sol sous le point de départ ?", `$y(0)=${hh}\\ \\mathrm{m}$`,
           [{ t: "$y(0)=0$", fb: "Le départ est à la hauteur $h$ au-dessus de $O$ : $y(0)=h$, pas 0.", erreur: "h oublié ou soustrait" },
             { t: `$y(0)=-${hh}\\ \\mathrm{m}$`, fb: "Le départ est au-dessus de $O$ : $y(0)=+h$.", erreur: "h oublié ou soustrait" }], "O au sol : + h"));
       }
-      void sup;
       return {
         enonce: `<p>${bas
           ? `Un projectile est lancé du point $O$ vers le bas, avec $V_0=${v0}\\ ${UV}$ sous l’horizontale ($\\alpha=${al}^\\circ$). Le repère $(O,\\vec i,\\vec j)$ a $\\vec i$ dans le sens du tir et $\\vec j$ vers le bas.`
@@ -238,7 +234,7 @@ export const EXERCICES = [
     titre: "Exploiter un document : graphes de vitesse, chronophotographie, protocole",
     niveau: 3,
     capacites: CAP(["1.4.2.11", "1.4.2.8", "1.4.2.12"], ["1.4.2.7", "1.4.2.4", "1.4.2.8"]),
-    erreurs: ["v₀ = v_0x + v_0y", "v_y(0) pris pour v₀", "α = arctan(v_0x/v_0y)", "g lue avec son signe", "Δt = τ au lieu de 2τ", "cm non convertis", "deux facteurs changés ensemble", "la masse change la trajectoire", "vitesse sans sa coordonnée horizontale"],
+    erreurs: ["v₀ = v_0x + v_0y", "v_y(0) pris pour v₀", "α = arctan(v_0x/v_0y)", "g lue avec son signe", "Δt = τ au lieu de 2τ", "cm non convertis", "deux facteurs changés ensemble", "la masse change la trajectoire", "vitesse sans sa coordonnée horizontale", "portée proportionnelle à l’angle", "portée indépendante de l’angle"],
     gen(h) {
       const forme = h.int(0, 3);
       if (forme === 0) {
@@ -250,8 +246,8 @@ export const EXERCICES = [
           [{ t: "est plus courte", fb: "Tu penses qu’une masse plus grande ralentit. Le poids croît avec la masse comme l’inertie : $\\vec a=\\vec g$ ne dépend pas de $m$.", erreur: "la masse change la trajectoire" },
             { t: "est plus longue", fb: "Tu penses que plus lourd va plus loin. $\\vec a=\\vec g$ ne dépend pas de $m$ : la trajectoire est la même.", erreur: "la masse change la trajectoire" }], "la masse ne change pas la trajectoire");
         const qc = qcm(h, "On double l’angle de tir de $20^\\circ$ à $40^\\circ$, à $v_0$ fixée. La portée est…", "multipliée par $\\dfrac{\\sin 80^\\circ}{\\sin 40^\\circ}$",
-          [{ t: "doublée", fb: "Tu as supposé la portée proportionnelle à l’angle. Elle varie comme $\\sin 2\\alpha$.", erreur: "angle optimal le plus grand" },
-            { t: "inchangée", fb: "La portée dépend de l’angle par $\\sin 2\\alpha$ : $\\sin 40^\\circ\\neq\\sin 80^\\circ$.", erreur: "deux facteurs changés ensemble" }], "la portée dépend de sin 2α");
+          [{ t: "doublée", fb: "Tu as supposé la portée proportionnelle à l’angle. Elle varie comme $\\sin 2\\alpha$.", erreur: "portée proportionnelle à l’angle" },
+            { t: "inchangée", fb: "La portée dépend de l’angle par $\\sin 2\\alpha$ : $\\sin 40^\\circ\\neq\\sin 80^\\circ$.", erreur: "portée indépendante de l’angle" }], "la portée dépend de sin 2α");
         return {
           enonce: "<p>On étudie la trajectoire d’un projectile lancé dans le champ de pesanteur uniforme, en négligeant l’air. On souhaite mettre en évidence les facteurs qui influencent la trajectoire.</p>",
           questions: [qa, qb, qc],

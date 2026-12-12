@@ -42,7 +42,7 @@ function jeuTir(ctx, O, D) {
       case "table": return { k: 380, x0: 200, y0: 150 };
       case "19n": return { k: 30, x0: 130, y0: 380 };
       case "23r": return { k: 42, x0: 70, y0: 500 };
-      default: return p.h > 0.01 ? { k: 56, x0: 95, y0: 595 } : { k: 78, x0: 95, y0: 545 };
+      default: return p.h > 0.01 ? { k: 56, x0: 120, y0: 595 } : { k: 78, x0: 120, y0: 545 };
     }
   }
   const poly = (m, v, t0, t1, n = 64) => { const pts = []; for (let i = 0; i <= n; i++) { const [x, y] = m.pos(t0 + ((t1 - t0) * i) / n); pts.push([v.x0 + v.k * x, v.y0 - v.k * y]); } return ptsPath(pts); };
@@ -166,7 +166,7 @@ function jeuTir(ctx, O, D) {
       t.cF = cote(); t.cFg = cote(); t.cP = cote(); t.cPg = cote();
       /* échelle des vitesses, textes */
       t.ech = E("g", {}, D1); t.ech.l = L(t.ech, "k-ink", 3, 0, 0, 0, 0); t.ech.a = L(t.ech, "k-ink", 3, 0, 0, 0, 0); t.ech.b = L(t.ech, "k-ink", 3, 0, 0, 0, 0);
-      t.ech.t = lab(t.ech, 940, 640, "", "nw-s s-c", "end", 22);
+      t.ech.t = lab(t.ech, 940, 612, "", "nw-s s-c", "end", 22);
       t.sub = lab(D1, 500, 126, "", "nw-g s-ink", "middle", 30);
       t.chr = lab(D1, 500, 168, "", "nw-g s-ink", "middle", 28);
       t.axV = E("g", {}, D1); t.axVl = lab(t.axV, 0, 0, "ombres sur un axe vertical", "nw-s s-c", "middle", 22);
@@ -193,7 +193,7 @@ function jeuTir(ctx, O, D) {
       const tab = dc === "table", kv = KV[dc] || 10;
       const nm = Math.floor(m.tS / tau + 1e-9), nt = Math.floor(m.tVol / tau + 1e-9);
       const cap = p.nmax > 0 ? p.nmax : 1e9, nn = Math.min(p.n, cap);
-      const NT = Math.min(nt, NP - 1);
+      const NT = tab ? N_ENIG : Math.min(nt, NP - 1);
 
       /* le quadrillage */
       t.gr.textContent = "";
@@ -231,7 +231,7 @@ function jeuTir(ctx, O, D) {
       const kM = (i) => { const [x, y] = m.pos(i * tau); return [X(x), Y(y)]; };
       for (let i = 0; i < NP; i++) {
         const ok = i <= NT;
-        const pf = p.pts >= 1 ? 1 : i <= nm ? ou((p.pts * (nm + 1) - i) * 12 + 1) : 0;
+        const pf = p.pts >= 1 ? 1 : i <= nm ? ou((p.pts * (nm + 1) - i) * 12) : 0;
         const vis = ok ? ou((nn - i) * 12 + 1) * pf : 0;
         const [x, y] = kM(i);
         setC(t.dots[i], x, y); t.dots[i].style.opacity = vis;
@@ -244,13 +244,13 @@ function jeuTir(ctx, O, D) {
         t.lien[i].style.opacity = tab && p.b2 ? p.lien * vis * (i > 0 ? 1 : 0) : 0;
         /* les ombres : horizontale sur l'axe des x, verticale sur l'axe des y (ou sur l'axe d'ombres du retour) */
         const dm = i <= nm;
-        const fox = dm ? ou((p.ox * (nm + 1) - i) * 12 + 1) : p.ox >= 1 ? ou((p.n - i) * 12 + 1) : 0;
-        const foy = dm ? ou((p.oy * (nm + 1) - i) * 12 + 1) : p.oy >= 1 ? ou((p.n - i) * 12 + 1) : 0;
+        const fox = dm ? ou((p.ox * (nm + 1) - i) * 12) : p.ox >= 1 ? ou((p.n - i) * 12 + 1) : 0;
+        const foy = dm ? ou((p.oy * (nm + 1) - i) * 12) : p.oy >= 1 ? ou((p.n - i) * 12 + 1) : 0;
         const okS = ok && !tab;
         t.shX[i].setAttribute("x", (x - 7).toFixed(1)); t.shX[i].setAttribute("y", (v.y0 - 7).toFixed(1)); t.shX[i].style.opacity = okS ? fox : 0;
         t.lkX[i].setAttribute("x1", x); t.lkX[i].setAttribute("x2", x); t.lkX[i].setAttribute("y1", y); t.lkX[i].setAttribute("y2", v.y0); t.lkX[i].style.opacity = okS ? fox * ou(vis * 2) * (y < v.y0 - 8 ? 1 : 0) : 0;
         const ax = tab ? 820 : v.x0;
-        t.shY[i].setAttribute("x", (ax - 7).toFixed(1)); t.shY[i].setAttribute("y", (y - 7).toFixed(1)); t.shY[i].style.opacity = ok && (tab ? p.oy * vis : foy);
+        t.shY[i].setAttribute("x", (ax - 7).toFixed(1)); t.shY[i].setAttribute("y", (y - 7).toFixed(1)); t.shY[i].style.opacity = ok ? (tab ? p.oy * vis : foy) : 0;
         t.lkY[i].setAttribute("x1", ax); t.lkY[i].setAttribute("x2", tab ? X(0) : x); t.lkY[i].setAttribute("y1", y); t.lkY[i].setAttribute("y2", y);
         t.lkY[i].style.opacity = ok ? (tab ? p.oy * vis * (i > 0 ? 1 : 0) : foy * ou(vis * 2) * (x > v.x0 + 8 ? 1 : 0)) : 0;
         /* le reflet de la montée : les points de la montée, de l'autre côté de S */
@@ -345,15 +345,15 @@ function jeuTir(ctx, O, D) {
       /* l'échelle des vitesses : dès qu'un vecteur paraît */
       const sv = (ou(p.vv) > 0.01 || ou(p.v0a) > 0.01 || ou(p.dv) > 0.01) && ECH[dc];
       if (sv) {
-        const [val, txt] = ECH[dc], len = val * kv, x1 = 940, x0 = x1 - len, yy = 608;
+        const [val, txt] = ECH[dc], len = val * kv, x1 = 940, x0 = x1 - len, yy = 634;
         t.ech.l.setAttribute("x1", x0); t.ech.l.setAttribute("x2", x1); t.ech.l.setAttribute("y1", yy); t.ech.l.setAttribute("y2", yy);
         t.ech.a.setAttribute("x1", x0); t.ech.a.setAttribute("x2", x0); t.ech.a.setAttribute("y1", yy - 8); t.ech.a.setAttribute("y2", yy + 8);
         t.ech.b.setAttribute("x1", x1); t.ech.b.setAttribute("x2", x1); t.ech.b.setAttribute("y1", yy - 8); t.ech.b.setAttribute("y2", yy + 8);
-        setFx(t.ech.t, `échelle des vitesses : ${txt} m·s^{−1}`);
+        setFx(t.ech.t, `échelle : ${txt} m·s^{−1}`); setT(t.ech.t, x1, yy - 22);
       }
       t.ech.style.opacity = sv ? 1 : 0;
       setFx(t.sub, p.lect || ""); t.sub.style.opacity = p.lect ? 1 : 0;
-      setFx(t.chr, p.chrono || ""); t.chr.style.opacity = p.chrono ? 1 : 0;
+      setFx(t.chr, p.chrono || ""); setT(t.chr, tab ? 440 : 500, tab ? 560 : 168); t.chr.style.opacity = p.chrono ? 1 : 0;
     },
   };
 }
