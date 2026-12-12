@@ -37,7 +37,7 @@ export default function ExercicesMitoseAdnPage() {
         <ExercicesPilote
           nom="mitose-adn"
           matiere="SVT · 2ᵉ Bac"
-          titre="L’information génétique : mitose, ADN, réplication"
+          titre="L’information génétique : mitose, ADN, réplication"
           libelles={libellesLisibles(ids)}
           lecon="/pilote/mitose-adn"
         />
