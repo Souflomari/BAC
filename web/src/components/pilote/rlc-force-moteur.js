@@ -111,7 +111,7 @@ function rappelGBF(){const j=S.first['gbf-pari'];if(j==null)return '';
 
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
-{cle:'sav-test',beat:0,scene:'circuit',set:CI({tit:'Le circuit de la leçon précédente',sub:SUBLC}),sujet:'la période propre T₀ = 2π√(LC)',
+{cle:'sav-test',beat:0,scene:'circuit',set:CI({tit:'Un circuit RLC série',sub:SUBLC}),sujet:'la période propre T₀ = 2π√(LC)',
   text:['Ce qu’il faut savoir : juste du premier coup, tu passes à l’énigme.','Dans la leçon précédente, ce circuit, laissé seul, oscillait avec sa période propre.','La période propre T₀ est…'],
   verifie:{...VF([
     [`${T0v} ms`,true,`Oui : T₀ = 2π√(LC) = 2π√(${Lv} × ${Cv} × 10<sup>−6</sup>), avec C en farads.`],
@@ -121,7 +121,7 @@ const STEPS=[
 
 /* ===== 1. l'énigme ===== */
 {cle:'gbf-pari',beat:1,scene:'couple',set:CF({N:N_ENIGME,Nt:NT(N_ENIGME),tmax:60,uo:1,ii:0,tit:'Un GBF dans le circuit',sub:`*N*_{0} ≈ ${N0v} Hz · GBF à ${Nv} Hz`}),
-  text:[`On remplace l’interrupteur par un [[gbf|GBF]] : il délivre une tension sinusoïdale de fréquence ${Nv} Hz.`,'En régime permanent, le courant oscille…'],
+  text:[`On branche un [[gbf|GBF]] dans le circuit : il délivre une tension sinusoïdale de fréquence ${Nv} Hz.`,'En régime permanent, le courant oscille…'],
   pari:{reveal:[{p:{uo:0},d:700},{p:{ii:1},d:2200},{p:{per:1},d:600}],
     apres:{html:'<p>Le circuit oscille au rythme du GBF : ce sont des [[forcees|oscillations forcées]]. Le GBF est l’[[excitateur|excitateur]], le circuit le [[resonateur|résonateur]].</p>'},
     ...BET([
@@ -142,7 +142,7 @@ const STEPS=[
   text:['Dans la leçon précédente, un générateur de tension u_G = k·i compensait l’effet Joule.','Avec u_G = k·i, le circuit oscille…'],
   verifie:{...VF([
     ['à sa fréquence propre N₀',true,'Oui : G rend l’énergie dissipée sans fixer de rythme. Les oscillations gardent N₀.'],
-    ['à la fréquence de u_G',false,'Tu as pris u_G = k·i pour un GBF. Elle suit le courant : elle n’a pas de fréquence à imposer.','u_G = k·i suit le courant : de quelle fréquence disposerait-elle ?'],
+    ['à une fréquence que le générateur G impose',false,'Tu as pris u_G = k·i pour un GBF. Elle suit le courant : elle n’a pas de fréquence à imposer.','u_G = k·i suit le courant : de quelle fréquence disposerait-elle ?'],
     ['à une fréquence fixée par k',false,'Tu as pris k pour un réglage de rythme. Il règle l’énergie rendue à chaque instant.','k règle l’énergie apportée, pas le rythme.']]),
     apres:{html:'<p>Libres et entretenues, elles gardent la fréquence propre. Forcées, elles prennent celle de l’excitateur.</p>'}}},
 {cle:'efficace',beat:2,scene:'circuit',set:CI({jeu:'gbf',Nt:NT(N_ENIGME),amp:1,vol:1,lec:0,lecV:`${Uv} V`,lecA:`${I50v} mA`,tit:'Courant alternatif',sub:`*U*_{m} = ${Umv} V (lue à l’oscilloscope)`}),sujet:'la valeur efficace U = U_m/√2',
@@ -223,7 +223,7 @@ const STEPS=[
     reveal:[{p:{lec:1},d:700}]}},
 
 /* ===== 6. la résistance ===== */
-{cle:'r-pari',beat:6,scene:'courbe',set:RES({sm:1,tit:'Une autre résistance',sub:`*R* + *r* = ${RT2v} Ω · *U* = ${Uv} V`}),
+{cle:'r-pari',beat:6,scene:'courbe',set:RES({sm:1,tit:'Une autre résistance',sub:`*R* + *r* : ${RTv} Ω → ${RT2v} Ω · *U* = ${Uv} V`}),
   text:[`On remplace R = ${Rv} Ω par R = ${R2v} Ω.`,'Le sommet de la nouvelle courbe sera…'],
   pari:{reveal:[{p:{pk2:1},d:900}],
     apres:{html:`<p>N₀ ne dépend que de L et C. R abaisse le sommet : I₀ = ${I02v} mA.</p>`},
@@ -341,13 +341,13 @@ const STEPS=[
     ['les valeurs de L, de C et de R + r',false,'Tu as mis R + r dans N₀. La résistance baisse le sommet ; elle ne déplace pas N₀.','Dans la leçon sur les oscillations libres, T₀ dépendait-elle de R ?'],
     ['la position du sommet du document',false,'Tu as lu N₀ sur le document. Calculer demande l’expression de N₀ et les valeurs de L et C ; la lecture ne sert qu’à contrôler.','« Calculer » demande l’expression et les valeurs ; la lecture ne vient qu’en contrôle.']]),
     apres:{html:'<p>N₀ ne dépend que de L et C : on la calcule, le document sert à contrôler. R + r servira en b.</p>'}}},
-{cle:'bac-ed',beat:11,scene:'courbe',set:BACD({tit:'Exercice sur les valeurs de SM 2026 N',sub:`*R* + *r* = ${d0(BAC.Rt)} Ω · *U* = ${d1(BAC.U)} V`}),sujet:'la rédaction des questions a, b et c',
+{cle:'bac-ed',beat:11,scene:'courbe',set:BACD({tit:'Exercice sur les valeurs de SM 2026 N',sub:`*L* = ${fr(BAC.L*1e3,1)} mH · *C* = ${fr(BAC.C*1e9,0)} nF · *U* = ${d1(BAC.U)} V`}),sujet:'la rédaction des questions a, b et c',
   text:['Voici comment on rédige ces trois questions, ligne après ligne.'],
   deriv:[
     {tex:tx`\begin{aligned}N_0&=\dfrac{1}{2\pi\sqrt{LC}}\\&=\dfrac{1}{2\pi\sqrt{${TN(BAC.L*1e3,1)}\times10^{-3}\times${TN(BAC.C*1e9,0)}\times10^{-9}}}\\&\approx${TN(BAC.N0/1e3,2)}\times10^{3}\ \mathrm{Hz}\end{aligned}`,alt:`N₀ = 1/(2π√(LC)) ≈ ${fr(BAC.N0/1e3,2)} × 10³ Hz`,r:'L et C seuls ; R n’y entre pas. Je convertis mH et nF avant tout.'},
     {p:{mk:1},d:800,tex:tx`I_0=${TN(BAC.I0*1e3,0)}\ \mathrm{mA}\ \text{vers}\ ${TN(BAC.N0/1e3,1)}\ \mathrm{kHz}`,alt:`I₀ = ${d0(BAC.I0*1e3)} mA vers ${kHz(BAC.N0)} kHz`,r:'contrôle : le sommet tombe bien à N₀.'},
     {tex:tx`\begin{aligned}R+r&=Z_0=\dfrac{U}{I_0}\\&=\dfrac{${TN(BAC.U,1)}}{${TN(BAC.I0,3)}}=${TN(BAC.Rt,0)}\ \Omega\end{aligned}`,alt:`R + r = Z₀ = U/I₀ = ${d1(BAC.U)}/${fr(BAC.I0,3)} = ${d0(BAC.Rt)} Ω`,r:'à la résonance seulement, comme avec la puissance. L’expression littérale d’abord.'},
-    {p:{bp:1,bpd:0},d:900,tex:tx`\dfrac{I_0}{\sqrt{2}}=${TN(BAC.Idemi*1e3,1)}\ \mathrm{mA}`,alt:`I₀/√2 = ${d1(BAC.Idemi*1e3)} mA`,r:'−3 dB, c’est I₀/√2, pas I₀/2.'},
+    {p:{bp:1,bpd:0},d:900,tex:tx`\dfrac{I_0}{\sqrt{2}}=${TN(BAC.Idemi*1e3,1)}\ \mathrm{mA}`,alt:`I₀/√2 = ${d1(BAC.Idemi*1e3)} mA`,r:'je trace la droite à I₀/√2 et je lis les deux intersections.'},
     {p:{bp:1,bpd:1},d:900,tex:tx`N_1\approx${TN(BAC.N1lu,1)}\ \mathrm{kHz},\ N_2\approx${TN(BAC.N2lu,1)}\ \mathrm{kHz},\ \Delta N\approx${TN(BAC.dNlu,1)}\ \mathrm{kHz}`,alt:`N₁ ≈ ${d1(BAC.N1lu)} kHz, N₂ ≈ ${d1(BAC.N2lu)} kHz, ΔN ≈ ${d1(BAC.dNlu)} kHz`,r:'deux intersections, de part et d’autre de N₀.'},
     {tex:tx`Q=\dfrac{N_0}{\Delta N}\approx\dfrac{${TN(BAC.N0/1e3,2)}}{${TN(BAC.dNlu,1)}}\approx${TN(BAC.Qlu,1)}`,alt:`Q = N₀/ΔN ≈ ${fr(BAC.N0/1e3,2)}/${d1(BAC.dNlu)} ≈ ${d1(BAC.Qlu)}`,r:'contrôle : Q > 1, le pic est visible ; il serait plus aigu avec moins de R.'}]},
 {cle:'bac2-n0',beat:11,scene:'courbe',set:BACD({c2:0,tit:'À toi',sub:`même *L*, même *C* · *R* + *r* = ${d0(BAC.Rt2)} Ω`}),sujet:'N₀ ne dépend pas de R',
@@ -401,7 +401,7 @@ const STEPS=[
 STEPS.forEach(st=>{if(st.ctl==='nr')st.need=()=>S.nrN0R.length>=2&&S.nrCrans.length>=3;});
 
 // une espace insécable avant « % » ; un nombre ne se sépare pas de son unité
-const pct=s=>typeof s==='string'?s.replace(/(\d) %/g,'$1 %').replace(/(\d) (µJ|µF|mH|nF|ms|mA|mW|kΩ|Ω|µs|mJ|kHz|Hz|V|H|A|J|F|W|s)(?=[\s.,;:)<]|$)/g,'$1 $2'):s;
+const pct=s=>typeof s==='string'?s.replace(/(\d) %/g,'$1\u202f%').replace(/(\d) (µJ|µF|mH|nF|ms|mA|mW|kΩ|Ω|µs|mJ|kHz|Hz|V|H|A|J|F|W|s)(?=[\s.,;:)<]|$)/g,'$1\u00a0$2'):s;
 const pctP=p=>typeof p==='string'?pct(ix(p)):p&&typeof p==='object'?{...p,t:pct(ix(p.t))}:p;
 const pctOpts=P=>{if(!P)return;if(typeof P.label==='string')P.label=pct(ix(P.label));if(P.opts)P.opts.forEach(o=>{o.t=pct(o.t);o.fb=pct(o.fb);o.indice=pct(o.indice);});
   if(P.apres){const d=Object.getOwnPropertyDescriptor(P.apres,'html');if(d&&!d.get&&typeof P.apres.html==='string')P.apres.html=pct(ix(P.apres.html));
@@ -493,7 +493,7 @@ root.addEventListener('click',surSaut);
 
 return {BEATS,STEPS,CTL,mots,
   reset(){S.nrN0R=[];S.nrCrans=[];S.nrPos=null;},
-  plain:s=>s.replace(/ ?%/g,' pour cent').replace(/Ω/g,' ohms').replace(/µ/g,'micro').replace(/π/g,' pi ').replace(/φ/g,' phi ').replace(/τ/g,' tau ').replace(/Δ/g,' delta '),
+  plain:s=>s.replace(/[ \u00a0\u202f]?%/g,' pour cent').replace(/Ω/g,' ohms').replace(/µ/g,'micro').replace(/π/g,' pi ').replace(/φ/g,' phi ').replace(/τ/g,' tau ').replace(/Δ/g,' delta '),
   demonter(){root.removeEventListener('click',surSaut);}};
 });
 }

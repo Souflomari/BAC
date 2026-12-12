@@ -43,6 +43,9 @@ const num = (x, n = 3) => {
   const e = Math.floor(Math.log10(a || 1));
   return frTex(x, Math.max(0, n - 1 - e));
 };
+/** l'axe des fréquences d'une figureI est gradué en kHz dès que N₀ ≥ 1 kHz ; l'énoncé et les réponses suivent le même test */
+const axeKHz = (N0) => N0 >= 1000;
+const QUAD = "en abscisse, chaque petite division vaut un cinquième de la graduation principale ; en ordonnée, elle en vaut la moitié";
 const nb = (x) => String(Number(x.toPrecision(3))).replace(".", "{,}");
 const hzU = (x) => (Math.abs(x) >= 1000 ? ["kHz", 1e3] : ["Hz", 1]);
 const hzTex = (x, n = 3) => { const [u, f] = hzU(x); return `${num(x / f, n)}\\ \\text{${u}}`; };
@@ -82,7 +85,7 @@ function figureI({ N0, courbes, aria }) {
   const W = 640, L = 62, R = 622, T = 20, B = 270, H = B - T;
   const Imax = Math.max(...courbes.map((c) => c.I0));
   const pas = [50, 100, 200, 250, 500, 1000, 2000, 5000].find((s) => { const a = Math.floor((0.5 * N0) / s) * s, b = Math.ceil((1.5 * N0) / s) * s; const n = (b - a) / s; return n >= 4 && n <= 8; }) || 1000;
-  const a = Math.floor((0.5 * N0) / pas) * pas, b = Math.ceil((1.5 * N0) / pas) * pas, kHz = b >= 2000;
+  const a = Math.floor((0.5 * N0) / pas) * pas, b = Math.ceil((1.5 * N0) / pas) * pas, kHz = axeKHz(N0);
   const X = (n) => L + ((n - a) / (b - a)) * (R - L), Y = (i) => B - (i / (Imax * 1.1)) * H;
   let g = "";
   const mineur = pas / 5;
@@ -157,24 +160,24 @@ export const EXERCICES = [
   {
     id: "force-phase", titre: "Le déphasage lu à l’oscilloscope", niveau: 2, cadre: "E", filieres: ["SM"],
     capacites: CAP("1.3.3.17"),
-    erreurs: ["2π oublié", "τ/T inversé", "constante de temps prise pour le décalage horaire", "période lue sur une demi-période", "avance et retard confondus"],
+    erreurs: ["2π oublié", "τ/T inversé", "constante de temps prise pour le décalage horaire", "période lue sur une demi-période", "avance et retard confondus", "période non convertie", "décalage ignoré"],
     gen(h) {
-      const sens = h.pick([0.1, 0.2, 0.5, 1, 2]), nT = h.pick([4, 5, 6]), tau = h.pick([0.5, 1, 1.5].filter((t) => t < nT / 2)), meneuse = h.pick([1, 2]), deg = h.r() < 0.5;
+      const sens = h.pick([0.1, 0.2, 0.5, 1, 2]), nT = h.pick([4, 5, 6]), tau = h.pick([0.5, 1, 1.5].filter((t) => t / nT < 0.25)), meneuse = h.pick([1, 2]), deg = h.r() < 0.5;
       const T = nT * sens * 1e-3, N = 1 / T, phi = (2 * Math.PI * tau) / nT, [uN, fN] = hzU(N);
       const Tcons = h.pick([3.5, 4.5, 6.5, 7.5]) * sens * 1e-3;
       const sortie = deg ? (phi * 180) / Math.PI : phi, usort = deg ? "°" : "rad";
       const pP = (v) => (deg ? (v * 180) / Math.PI : v);
-      const yEnonce = (Tcons * 1e3).toFixed(2).replace(".", ",");
+      const yEnonce = (Tcons * 1e3).toFixed(2).replace(".", "{,}");
       return {
         enonce: `<p>Un GBF alimente un circuit RLC série. Sur l’écran d’un oscilloscope, la voie $Y_1$ (en noir) donne la tension $u(t)$ du GBF ; la voie $Y_2$ (en rouge) donne la tension $u_R(t) = R\\,i(t)$, image de l’intensité. La sensibilité horizontale est de $${nb(sens)}\\ \\text{ms}$ par division. On donne aussi la constante de temps $L/(R + r) = ${yEnonce}\\ \\text{ms}$.</p>`,
         figure: figureEcran({ nT, tau, meneuse, sens }),
         questions: [
           nombre(`Détermine la fréquence $N$ du GBF, en ${uN}.`, N / fN, TOL, uN, "Mesure la période $T$ entre deux maxima voisins d’une même voie, en divisions, puis convertis en millisecondes.",
-            pieges(N / fN, TOL, [{ v: (2 * N) / fN, fb: "Tu as lu la période sur une demi-période : entre un maximum et un minimum voisins. $T$ va d’un maximum au maximum suivant.", erreur: "période lue sur une demi-période" }, { v: 1 / (nT * sens) / fN, fb: "Tu as gardé la période en divisions, sans la convertir. Multiplie par la sensibilité, en secondes.", erreur: "période lue sur une demi-période" }]), "la fréquence lue sur l’écran"),
+            pieges(N / fN, TOL, [{ v: (2 * N) / fN, fb: "Tu as lu la période sur une demi-période : entre un maximum et un minimum voisins. $T$ va d’un maximum au maximum suivant.", erreur: "période lue sur une demi-période" }, { v: 1 / (nT * sens) / fN, fb: "Tu as gardé $T$ en millisecondes : convertis-la en secondes avant de calculer $1/T$.", erreur: "période non convertie" }]), "la fréquence lue sur l’écran"),
           nombre(`Détermine la valeur absolue du déphasage, $|\\varphi|$, en ${deg ? "degrés" : "radians"}.`, sortie, TOL, usort, "$|\\varphi| = 2\\pi\\,\\dfrac{\\tau}{T}$, avec $\\tau$ le décalage horaire entre deux maxima voisins des deux voies.",
-            pieges(sortie, TOL, [{ v: pP(tau / nT), fb: "Tu as calculé $\\tau/T$. Le rapport donne une fraction de tour : multiplie par $2\\pi$.", erreur: "2π oublié" }, { v: pP((2 * Math.PI * nT) / tau), fb: "Tu as inversé le rapport : c’est $\\tau/T$, le décalage divisé par la période.", erreur: "τ/T inversé" }, { v: pP((2 * Math.PI * Tcons) / T), fb: "Tu as pris pour $\\tau$ la constante de temps $L/(R + r)$. Ici $\\tau$ est un décalage horaire lu sur l’écran.", erreur: "constante de temps prise pour le décalage horaire" }]), "le déphasage |φ| = 2πτ/T"),
+            pieges(sortie, TOL, [{ v: tau / nT, fb: "Tu as calculé $\\tau/T$. Le rapport donne une fraction de tour : multiplie par $2\\pi$.", erreur: "2π oublié" }, { v: pP((2 * Math.PI * nT) / tau), fb: "Tu as inversé le rapport : c’est $\\tau/T$, le décalage divisé par la période.", erreur: "τ/T inversé" }, { v: pP((2 * Math.PI * Tcons) / T), fb: "Tu as pris pour $\\tau$ la constante de temps $L/(R + r)$. Ici $\\tau$ est un décalage horaire lu sur l’écran.", erreur: "constante de temps prise pour le décalage horaire" }]), "le déphasage |φ| = 2πτ/T"),
           qcm(h, "L’intensité $i(t)$ est…", meneuse === 2 ? "en avance sur $u(t)$" : "en retard sur $u(t)$",
-            [[meneuse === 2 ? "en retard sur $u(t)$" : "en avance sur $u(t)$", "Tu as confondu avance et retard. La voie dont le maximum arrive la première est en avance.", "avance et retard confondus"], ["en phase avec $u(t)$", "Les maxima des deux voies ne coïncident pas : les deux grandeurs sont décalées.", "avance et retard confondus"]], "qui passe la première par son maximum")],
+            [[meneuse === 2 ? "en retard sur $u(t)$" : "en avance sur $u(t)$", "Tu as confondu avance et retard. La voie dont le maximum arrive la première est en avance.", "avance et retard confondus"], ["en phase avec $u(t)$", "Les maxima des deux voies ne coïncident pas : les deux grandeurs sont décalées.", "décalage ignoré"]], "qui passe la première par son maximum")],
         correction: [
           { tex: `T = ${num(nT)}\\times ${nb(sens)}\\ \\text{ms} = ${num(T * 1e3, 3)}\\ \\text{ms}\\qquad N = \\dfrac{1}{T} = ${hzTex(N)}`, r: "On lit la période entre deux maxima voisins d’une même voie." },
           { tex: `|\\varphi| = 2\\pi\\,\\dfrac{\\tau}{T} = 2\\pi\\times\\dfrac{${num(tau, 2)}}{${num(nT)}} = ${num(sortie, 3)}\\ \\text{${deg ? "°" : "rad"}}`, r: `$\\tau = ${num(tau, 2)}$ division, $T = ${num(nT)}$ divisions.` },
@@ -187,7 +190,7 @@ export const EXERCICES = [
   {
     id: "force-impedance", titre: "L’impédance d’un circuit RLC", niveau: 1, cadre: "R", filieres: ["SM"],
     capacites: CAP("1.3.3.18", "1.3.3.19"),
-    erreurs: ["valeurs maximale et efficace mêlées", "Z = R + r hors résonance", "impédance nulle à la résonance", "résistance de la bobine oubliée", "unité de l’impédance", "valeur efficace prise pour le maximum"],
+    erreurs: ["valeurs maximale et efficace mêlées", "Z = R + r hors résonance", "impédance nulle à la résonance", "résistance de la bobine oubliée", "unité de l’impédance", "tension donnée pour l’impédance", "Z hors résonance reprise à la résonance"],
     gen(h) {
       const mode = h.pick(["Um", "Im"]);
       const { U, Ieff, R, r } = tire(() => ({ U: h.pick(US), Ieff: h.pick([10, 12, 15, 20, 25, 40, 50]) * 1e-3, R: h.pick([10, 20, 40, 50]), r: h.pick([5, 10, 20]) }), (x) => { const z = x.U / x.Ieff, rt = x.R + x.r; return z > 1.4 * rt && z < 8 * rt; });
@@ -202,11 +205,11 @@ export const EXERCICES = [
         enonce: `<p>Un GBF alimente un circuit RLC série, de conducteur ohmique $R = ${nb(R)}\\ \\Omega$ et de bobine de résistance $r = ${nb(r)}\\ \\Omega$. À une fréquence donnée, ${donnee}.</p>`,
         questions: [
           nombre("Calcule l’impédance $Z$ du circuit, en Ω.", Z, TOL, "Ω", mode === "Um" ? "Passe de l’amplitude $U_m$ à la valeur efficace $U = U_m/\\sqrt{2}$ avant de diviser." : "Passe de l’amplitude $I_m$ à la valeur efficace $I = I_m/\\sqrt{2}$ avant de diviser.",
-            pieges(Z, TOL, [...piegesZ, { v: Rt, fb: "Tu as pris $Z = R + r$. Cette égalité n’est vraie qu’à la résonance : à une autre fréquence, $Z$ se mesure avec $U/I$.", erreur: "Z = R + r hors résonance" }, ...(mode === "Um" ? [{ v: Um, fb: "Tu as donné l’amplitude de la tension : l’impédance est un rapport $U/I$.", erreur: "valeur efficace prise pour le maximum" }] : [])]), "l’impédance Z = U/I avec deux valeurs efficaces"),
+            pieges(Z, TOL, [...piegesZ, { v: Rt, fb: "Tu as pris $Z = R + r$. Ici, à la fréquence donnée, $Z$ se mesure avec $U/I$.", erreur: "Z = R + r hors résonance" }, ...(mode === "Um" ? [{ v: Um, fb: "Tu as donné l’amplitude de la tension : l’impédance est un rapport $U/I$.", erreur: "tension donnée pour l’impédance" }] : [])]), "l’impédance Z = U/I avec deux valeurs efficaces"),
           qcm(h, "L’unité de l’impédance est…", "l’ohm", [["le siemens", "Le siemens est l’unité de l’inverse d’une impédance. $Z = U/I$ est en volts par ampère : des ohms.", "unité de l’impédance"], ["le volt-ampère", "Le volt-ampère est une unité de puissance. $Z = U/I$ est en volts par ampère, c’est-à-dire des ohms.", "unité de l’impédance"]], "l’unité de l’impédance"),
-          nombre(`À la résonance, la tension efficace du GBF est $U = ${nb(U)}\\ \\text{V}$. Calcule l’intensité efficace $I_0$, en mA.`, I0 * 1e3, TOL, "mA", "À la résonance, l’impédance vaut $Z_0 = R + r$ : toute la résistance de la maille compte.",
-            pieges(I0 * 1e3, TOL, [{ v: (U / R) * 1e3, fb: "Tu as oublié la résistance de la bobine. À la résonance, $Z_0 = R + r$.", erreur: "résistance de la bobine oubliée" }, { v: (U / Z) * 1e3, fb: "Tu as gardé l’impédance de la question précédente. $Z$ change avec la fréquence : à la résonance, $Z_0 = R + r$.", erreur: "Z = R + r hors résonance" }]), "l’impédance à la résonance, Z₀ = R + r"),
-          qcm(h, "À la résonance, l’impédance $Z_0$ du circuit est…", "égale à $R + r$", [["nulle : $L$ et $C$ se compensent", "Tu as pensé que $L$ et $C$ se compensent et que plus rien ne s’oppose au courant. $R$ et $r$ restent : $Z_0 = R + r$, et $I_0$ est finie.", "impédance nulle à la résonance"], ["égale à $R$ seule", "Tu as oublié la résistance de la bobine, en série avec $R$.", "résistance de la bobine oubliée"]], "pourquoi l’impédance n’est pas nulle à la résonance")],
+          qcm(h, "À la résonance, l’impédance $Z_0$ du circuit est…", "égale à $R + r$", [["nulle : $L$ et $C$ se compensent", "Tu as pensé que $L$ et $C$ se compensent et que plus rien ne s’oppose au courant. $R$ et $r$ restent : $Z_0 = R + r$, et $I_0$ est finie.", "impédance nulle à la résonance"], ["égale à $R$ seule", "Tu as oublié la résistance de la bobine, en série avec $R$.", "résistance de la bobine oubliée"]], "pourquoi l’impédance n’est pas nulle à la résonance"),
+          nombre(`À la résonance, la tension efficace du GBF est $U = ${nb(U)}\\ \\text{V}$. Calcule l’intensité efficace $I_0$, en mA.`, I0 * 1e3, TOL, "mA", "Que devient l’impédance du circuit à la résonance ? Utilise-la dans $I_0 = U/Z_0$.",
+            pieges(I0 * 1e3, TOL, [{ v: (U / R) * 1e3, fb: "Tu as oublié la résistance de la bobine, en série avec $R$.", erreur: "résistance de la bobine oubliée" }, { v: (U / Z) * 1e3, fb: "Tu as gardé l’impédance de la question précédente. $Z$ change avec la fréquence : à la résonance, elle n’a plus la même valeur.", erreur: "Z hors résonance reprise à la résonance" }]), "l’impédance à la résonance, Z₀ = R + r")],
         correction: [
           { tex: mode === "Um" ? `U = \\dfrac{U_m}{\\sqrt{2}} = ${nb(U)}\\ \\text{V}\\qquad Z = \\dfrac{U}{I} = ${num(Z, 3)}\\ \\Omega` : `I = \\dfrac{I_m}{\\sqrt{2}} = ${mA(Ieff)}\\qquad Z = \\dfrac{U}{I} = ${num(Z, 3)}\\ \\Omega`, r: "Deux valeurs efficaces." },
           { t: "L’impédance se mesure en ohms : $Z = U/I$, en volts par ampère." },
@@ -217,9 +220,9 @@ export const EXERCICES = [
 
   /* 4 : vrai ou faux et QCM : libres, forcées, résonance, surtension */
   {
-    id: "force-resonance", titre: "Oscillations forcées, résonance et surtension", niveau: 1, cadre: "R", filieres: ["SM"],
+    id: "force-resonance", titre: "Le régime forcé et la résonance", niveau: 1, cadre: "R", filieres: ["SM"],
     capacites: CAP("1.3.3.15", "1.3.3.16", "1.3.3.20", "1.3.3.23"),
-    erreurs: ["fréquence propre prise pour celle du courant", "les deux fréquences mêlées", "N₀ prise pour dépendante de R", "u et i en quadrature à la résonance", "intensité infinie à la résonance", "entretien pris pour un régime forcé", "tensions efficaces additionnées", "excitateur et résonateur échangés"],
+    erreurs: ["fréquence propre prise pour celle du courant", "les deux fréquences mêlées", "N₀ prise pour dépendante de R", "u et i en quadrature à la résonance", "intensité infinie à la résonance", "entretien pris pour un régime forcé", "tensions efficaces additionnées", "excitateur et résonateur échangés", "opposition de phase à la résonance", "intensité nulle à la résonance", "surtension prise pour une erreur de mesure"],
     gen(h) {
       const N = h.pick([50, 100, 200, 400, 1000]), N0 = N * h.pick([2, 3, 4]) + h.pick([0, 10, 20]), U = h.pick(US), k = h.pick([3, 4, 5, 6]), UC = U * k;
       return {
@@ -228,9 +231,9 @@ export const EXERCICES = [
           qcm(h, "Le courant oscille à la fréquence…", `$${hzTex(N)}$`, [[`$${hzTex(N0)}$`, "Tu as pris la fréquence propre. Seul, le circuit oscille à $N_0$ ; en régime forcé, il prend la fréquence de l’excitateur.", "fréquence propre prise pour celle du courant"], [`$${hzTex(N)}$ et $${hzTex(N0)}$ mêlées`, "Tu as supposé que les deux rythmes se superposent. En régime permanent, il ne reste que celui du GBF.", "les deux fréquences mêlées"]], "la fréquence du courant en régime forcé"),
           qcm(h, "Dans cette expérience, l’excitateur est…", "le GBF", [["le circuit RLC", "Tu as échangé les rôles. L’excitateur impose ses oscillations ; le résonateur, ici le circuit, les reçoit.", "excitateur et résonateur échangés"], ["la bobine seule", "La bobine n’impose aucune fréquence : elle fait partie du résonateur.", "excitateur et résonateur échangés"]], "le rôle de l’excitateur et du résonateur"),
           qcm(h, "On double la résistance totale $R + r$ du circuit. La fréquence de résonance $N_0$…", "ne change pas", [["double", "Tu as supposé que $N_0$ dépend de $R$. Elle ne dépend que de $L$ et de $C$.", "N₀ prise pour dépendante de R"], ["est divisée par $2$", "Tu as supposé que $N_0$ dépend de $R$. Elle ne dépend que de $L$ et de $C$ ; la résistance abaisse le sommet.", "N₀ prise pour dépendante de R"]], "N₀ ne dépend pas de R"),
-          qcm(h, "À la résonance, $u(t)$ et $i(t)$ sont…", "en phase", [["en quadrature", "Tu as repris la quadrature de $u_C$ et $i$ en oscillations libres. Ici ce sont $u$ et $i$ : elles sont en phase.", "u et i en quadrature à la résonance"], ["en opposition", "Une opposition de phase est un décalage d’une demi-période. À la résonance, il n’y a aucun décalage.", "u et i en quadrature à la résonance"]], "le déphasage à la résonance"),
-          qcm(h, "À la résonance, l’intensité efficace du circuit est…", "finie : seules $R$ et $r$ la limitent", [["infinie : $L$ et $C$ se compensent", "Tu as pensé que $L$ et $C$ se compensent et que rien ne limite le courant. $R$ et $r$ le limitent : $I_0 = U/(R + r)$.", "intensité infinie à la résonance"], ["nulle : le circuit ne répond pas", "À la résonance, le circuit répond le plus fort : l’intensité est maximale, pas nulle.", "intensité infinie à la résonance"]], "l’intensité à la résonance est finie"),
-          qcm(h, `À la résonance, on mesure aux bornes du condensateur $U_C = ${num(UC, 3)}\\ \\text{V}$, soit plus que $U$. Ce résultat est…`, "une surtension, possible", [["impossible : une tension partielle ne dépasse pas $U$", "Tu as additionné les tensions efficaces comme si elles s’ajoutaient. À la résonance, $u_C$ et $u_L$ se compensent à chaque instant, et chacune peut dépasser $U$.", "tensions efficaces additionnées"], ["une erreur de mesure du GBF", "La mesure est correcte : c’est le phénomène de surtension, propre à la résonance.", "tensions efficaces additionnées"]], "la surtension aux bornes du condensateur")],
+          qcm(h, "À la résonance, $u(t)$ et $i(t)$ sont…", "en phase", [["en quadrature", "Tu as repris la quadrature de $u_C$ et $i$ en oscillations libres. Ici ce sont $u$ et $i$ : elles sont en phase.", "u et i en quadrature à la résonance"], ["en opposition", "Une opposition de phase est un décalage d’une demi-période. À la résonance, il n’y a aucun décalage.", "opposition de phase à la résonance"]], "le déphasage à la résonance"),
+          qcm(h, "À la résonance, l’intensité efficace du circuit est…", "finie : seules $R$ et $r$ la limitent", [["infinie : $L$ et $C$ se compensent", "Tu as pensé que $L$ et $C$ se compensent et que rien ne limite le courant. $R$ et $r$ le limitent : $I_0 = U/(R + r)$.", "intensité infinie à la résonance"], ["nulle : le circuit ne répond pas", "À la résonance, le circuit répond le plus fort : l’intensité est maximale, pas nulle.", "intensité nulle à la résonance"]], "l’intensité à la résonance est finie"),
+          qcm(h, `À la résonance, on mesure aux bornes du condensateur $U_C = ${num(UC, 3)}\\ \\text{V}$, soit plus que $U$. Ce résultat est…`, "une surtension, possible", [["impossible : une tension partielle ne dépasse pas $U$", "Tu as additionné les tensions efficaces comme si elles s’ajoutaient. À la résonance, $u_C$ et $u_L$ se compensent à chaque instant, et chacune peut dépasser $U$.", "tensions efficaces additionnées"], ["une erreur de mesure du GBF", "La mesure est correcte : c’est le phénomène de surtension, propre à la résonance.", "surtension prise pour une erreur de mesure"]], "la surtension aux bornes du condensateur")],
         correction: [
           { t: `En régime forcé permanent, le courant a la fréquence de l’excitateur : $N = ${hzTex(N)}$, et non la fréquence propre $N_0 = ${hzTex(N0)}$.` },
           { t: "Le GBF est l’excitateur ; le circuit RLC est le résonateur." },
@@ -267,12 +270,12 @@ export const EXERCICES = [
           pieges(Qlu, { rel: 0.15 }, [{ v: dN / N0, fb: "Tu as inversé le rapport. $Q = N_0/\\Delta N$ : la fréquence propre au numérateur.", erreur: "Q = ΔN/N₀" }, { v: N0 / dNf, fb: "Tu as calculé $Q$ avec la bande tracée à $I_0/2$. Le critère est $I_0/\\sqrt{2}$.", erreur: "bande lue à I₀/2" }]), "le facteur de qualité Q = N₀/ΔN")];
       if (deux) qs.push(qcm(h, "Laquelle des deux courbes correspond à la plus grande résistance totale ?", "la courbe (b), la moins aiguë", [["la courbe (a), la plus aiguë", "Tu as pensé que plus de résistance rend la résonance plus aiguë. Elle l’étale : la courbe la plus large a la plus grande résistance.", "résistance forte prise pour une résonance aiguë"], ["aucune : seule la hauteur change", "Tu as pensé que $R$ ne change que la hauteur. Le facteur de qualité baisse aussi quand $R$ augmente.", "Q prise indépendante de R"]], "l’influence de la résistance sur la résonance"));
       return {
-        enonce: `<p>On trace la courbe $I(N)$ d’un circuit RLC série alimenté par un GBF de tension efficace constante $U = ${nb(U)}\\ \\text{V}$${deux ? ", pour deux valeurs de la résistance totale, (a) et (b)" : ""}. L’abscisse est la fréquence $N$ en ${N0 >= 1000 ? "kHz" : "Hz"} ; chaque petit carré vaut un cinquième de la graduation principale.</p>`,
+        enonce: `<p>On trace la courbe $I(N)$ d’un circuit RLC série alimenté par un GBF de tension efficace constante $U = ${nb(U)}\\ \\text{V}$${deux ? ", pour deux valeurs de la résistance totale, (a) et (b)" : ""}. L’abscisse est la fréquence $N$ en ${axeKHz(N0) ? "kHz" : "Hz"} ; ${QUAD}.</p>`,
         figure: figureI({ N0, courbes, aria: `La courbe de résonance de l’intensité en fonction de la fréquence, sur un quadrillage${deux ? ", deux courbes (a) et (b)" : ""}` }),
         questions: qs,
         correction: [
           { tex: `N_0 = ${hzTex(N0)}`, r: "L’abscisse du sommet de la courbe." },
-          { tex: `R + r = \\dfrac{U}{I_0} = \\dfrac{${nb(U)}}{${mA(I0)}} = ${nb(Rt)}\\ \\Omega`, r: "À la résonance, $Z_0 = U/I_0$." },
+          { tex: `R + r = \\dfrac{U}{I_0} = \\dfrac{${nb(U)}\\ \\text{V}}{${nb(I0)}\\ \\text{A}} = ${nb(Rt)}\\ \\Omega`, r: "À la résonance, $Z_0 = U/I_0$." },
           { tex: `\\dfrac{I_0}{\\sqrt{2}} = ${mA(I0 / Math.SQRT2)}\\qquad \\Delta N = N_2 - N_1 \\approx ${hzTex(dN)}`, r: "On lit $N_1$ et $N_2$ où la courbe coupe la droite $I_0/\\sqrt{2}$." },
           { tex: `Q = \\dfrac{N_0}{\\Delta N} \\approx ${num(Qlu, 2)}`, r: "Sans unité : un rapport de deux fréquences." },
           ...(deux ? [{ t: "La courbe (b), plus large et plus basse, a la plus grande résistance : plus $R$ est grande, plus $Q$ est petit et plus la résonance est floue." }] : [])],
@@ -286,9 +289,11 @@ export const EXERCICES = [
     capacites: CAP("1.3.3.24", "1.3.3.25", "1.3.3.26"),
     erreurs: ["cos φ oublié", "degrés et radians confondus", "valeurs maximales mêlées", "p(t) prise égale à (R + r)·i²", "p(t) prise égale à U·I", "½ du produit des cosinus oublié", "puissance moyenne prise pour nulle", "cos φ = 1/√2 pris à la résonance", "intensité d’une autre fréquence reprise"],
     gen(h) {
-      const U = h.pick(US), I = h.pick([20, 40, 50, 80, 100, 150, 200]) * 1e-3, deg = h.pick([30, 45, 60, 36.9, 53.1]), rad = h.r() < 0.5, phi = (deg * Math.PI) / 180;
+      // un seul circuit : cos φ = (R + r)·I/U, donc I = U·cos φ/(R + r) (3 chiffres significatifs, comme la figure l'affiche)
+      const { U, deg, Rt } = tire(() => ({ U: h.pick(US), deg: h.pick([30, 45, 60, 36.9, 53.1]), Rt: h.pick([10, 20, 25, 40, 50]) }), (x) => { const i = (x.U * Math.cos((x.deg * Math.PI) / 180)) / x.Rt; return i >= 0.01 && i <= 0.5; });
+      const rad = h.r() < 0.5, phi = (deg * Math.PI) / 180, I = Number(((U * Math.cos(phi)) / Rt).toPrecision(3));
       const P = U * I * Math.cos(phi), [uP, fP] = P >= 1 ? ["W", 1] : ["mW", 1e-3];
-      const Rt = h.pick([10, 20, 25, 40, 50]), P0 = (U * U) / Rt;
+      const P0 = (U * U) / Rt;
       const angle = rad ? `${num(phi, 3)}\\ \\text{rad}` : `${num(deg, 3)}^\\circ`;
       const fauxAngle = rad ? U * I * Math.cos((phi * Math.PI) / 180) : U * I * Math.cos(deg);   // la calculatrice dans l'autre unité
       return {
@@ -316,14 +321,15 @@ export const EXERCICES = [
     erreurs: ["√(L/C) pris pour √(LC)", "Z = R + r lue hors résonance", "valeurs maximales mêlées", "bande lue à I₀/2", "Q = ΔN/N₀", "N₂ prise égale à ΔN", "N₀ prise pour N₁", "cos φ = 1/√2 pris à la résonance"],
     gen(h) {
       const { pi2, note } = PIV(h);
-      const t = tire(() => { const T = circuit(h, pi2); const Q = Math.sqrt(T.L / T.C) / T.Rt; return { ...T, Q, U: h.pick([2, 5, 6, 10]) }; }, (x) => x.Q >= 2 && x.Q <= 5);
+      const t = tire(() => { const T = circuit(h, pi2); const Q = Math.sqrt(T.L / T.C) / T.Rt; return { ...T, Q, U: h.pick([2, 5, 6, 10]) }; }, (x) => x.Q >= 2 && x.Q <= 5 && x.N0 >= 150);
       const { L, C, N0, Rt, Q, U } = t, I0 = U / Rt, I0m = I0 * 1e3, [uN, fN] = hzU(N0);
       const { x1, x2 } = bandeRel(Q), N1 = x1 * N0, N2 = x2 * N0, dN = N2 - N1, N1a = Math.round(N1 / (fN === 1e3 ? 1e1 : 1)) * (fN === 1e3 ? 1e1 : 1);
       const Qlu = N0 / dN, P0 = U * I0, ptHors = 0.8 * N0, Zhors = U / (I0 * rap(Q, 0.8));
       const { x1: y1, x2: y2 } = bandeRel(Q, 2);
       const N2deQ = N1a + N0 / Qlu;
+      const tolN2 = { rel: Math.max(0.06, (0.2 * dN) / N2deQ) };   // Q est accepté à ±15 % : ΔN = N₀/Q varie de ±18 %, et N₂ en hérite
       return {
-        enonce: `<p>On étudie un circuit RLC série alimenté par un GBF de tension efficace constante $U = ${nb(U)}\\ \\text{V}$, avec un condensateur $C = ${cTex(C)}$ et une bobine $L = ${lTex(L)}$. La figure donne l’intensité efficace $I$ en fonction de la fréquence $N$ ; chaque petit carré vaut un cinquième de la graduation principale. ${note}</p>`,
+        enonce: `<p>On étudie un circuit RLC série alimenté par un GBF de tension efficace constante $U = ${nb(U)}\\ \\text{V}$, avec un condensateur $C = ${cTex(C)}$ et une bobine $L = ${lTex(L)}$. La figure donne l’intensité efficace $I$ en fonction de la fréquence $N$ ; ${QUAD}. ${note}</p>`,
         figure: figureI({ N0, courbes: [{ I0: I0, Q, nom: "" }], aria: "La courbe de résonance de l’intensité en fonction de la fréquence, sur un quadrillage" }),
         questions: [
           nombre(`Calcule la fréquence de résonance $N_0$, en ${uN}.`, N0 / fN, TOL, uN, "$N_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}$ : $L$ en henrys, $C$ en farads. Le document sert à contrôler.",
@@ -334,13 +340,13 @@ export const EXERCICES = [
             pieges(dN / fN, LU, [{ v: ((y2 - y1) * N0) / fN, fb: "Tu as tracé la droite à $I_0/2$ au lieu de $I_0/\\sqrt{2}$. Le critère de la bande à $-3\\ \\text{dB}$ est $I \\ge I_0/\\sqrt{2}$.", erreur: "bande lue à I₀/2" }]), "la largeur de la bande passante"),
           nombre("Calcule le facteur de qualité $Q$ du circuit.", Qlu, { rel: 0.15 }, "", "$Q = \\dfrac{N_0}{\\Delta N}$.",
             pieges(Qlu, { rel: 0.15 }, [{ v: dN / N0, fb: "Tu as inversé le rapport. $Q = N_0/\\Delta N$.", erreur: "Q = ΔN/N₀" }]), "le facteur de qualité Q = N₀/ΔN"),
-          nombre(`Sur la figure, la bande commence en $N_1 \\approx ${hzTex(N1a)}$. Calcule $N_2$, en ${uN}, à partir de $Q$.`, N2deQ / fN, { rel: 0.06 }, uN, "$\\Delta N = N_0/Q$ et $N_2 = N_1 + \\Delta N$.",
-            pieges(N2deQ / fN, { rel: 0.06 }, [{ v: (N0 / Qlu) / fN, fb: "Tu as pris $\\Delta N = N_0/Q$ pour $N_2$. $N_2 = N_1 + \\Delta N$.", erreur: "N₂ prise égale à ΔN" }, { v: (N0 + N0 / Qlu) / fN, fb: "Tu as ajouté $\\Delta N$ à $N_0$ au lieu de $N_1$. La bande commence en $N_1$.", erreur: "N₀ prise pour N₁" }]), "N₂ à partir de Q et N₁"),
+          nombre(`Sur la figure, la bande commence en $N_1 \\approx ${hzTex(N1a)}$. Calcule $N_2$, en ${uN}, à partir de $Q$.`, N2deQ / fN, tolN2, uN, "$\\Delta N = N_0/Q$ et $N_2 = N_1 + \\Delta N$.",
+            pieges(N2deQ / fN, tolN2, [{ v: (N0 / Qlu) / fN, fb: "Tu as pris $\\Delta N = N_0/Q$ pour $N_2$. $N_2 = N_1 + \\Delta N$.", erreur: "N₂ prise égale à ΔN" }, { v: (N0 + N0 / Qlu) / fN, fb: "Tu as ajouté $\\Delta N$ à $N_0$ au lieu de $N_1$. La bande commence en $N_1$.", erreur: "N₀ prise pour N₁" }]), "N₂ à partir de Q et N₁"),
           nombre("À la résonance, calcule la puissance moyenne $P_0$ reçue par le circuit, en W.", P0, LU, "W", "À la résonance, $\\cos\\varphi = 1$ : $P_0 = U\\,I_0$.",
             pieges(P0, LU, [{ v: 2 * P0, fb: "Tu as multiplié les valeurs maximales $U_m$ et $I_m$ : $P = U\\,I\\cos\\varphi$ prend des valeurs efficaces.", erreur: "valeurs maximales mêlées" }, { v: P0 * Math.SQRT1_2, fb: "Tu as pris $\\cos\\varphi = 1/\\sqrt{2}$. À la résonance, $\\varphi = 0$.", erreur: "cos φ = 1/√2 pris à la résonance" }]), "la puissance moyenne à la résonance")],
         correction: [
           { tex: `N_0 = \\dfrac{1}{2\\pi\\sqrt{LC}} = ${hzTex(N0)}`, r: "$L$ en henrys, $C$ en farads ; le sommet de la courbe le confirme." },
-          { tex: `R + r = Z_0 = \\dfrac{U}{I_0} = \\dfrac{${nb(U)}}{${mA(I0)}} = ${nb(Rt)}\\ \\Omega`, r: "À la résonance seulement." },
+          { tex: `R + r = Z_0 = \\dfrac{U}{I_0} = \\dfrac{${nb(U)}\\ \\text{V}}{${nb(I0)}\\ \\text{A}} = ${nb(Rt)}\\ \\Omega`, r: "À la résonance seulement." },
           { tex: `\\dfrac{I_0}{\\sqrt{2}} = ${mA(I0 / Math.SQRT2)}\\qquad \\Delta N = N_2 - N_1 \\approx ${hzTex(dN)}`, r: "La droite coupe la courbe en $N_1$ et $N_2$." },
           { tex: `Q = \\dfrac{N_0}{\\Delta N} \\approx ${num(Qlu, 2)}`, r: "Sans unité." },
           { tex: `N_2 = N_1 + \\dfrac{N_0}{Q} \\approx ${hzTex(N2deQ)}`, r: "$\\Delta N = N_0/Q$." },
@@ -353,20 +359,21 @@ export const EXERCICES = [
   {
     id: "force-bobine", titre: "Les caractéristiques d’une bobine par la résonance", niveau: 3, cadre: "P", filieres: ["SM"],
     capacites: CAP("1.3.3.17", "1.3.3.18", "1.3.3.20", "1.3.3.21"),
-    erreurs: ["résistance de la bobine oubliée", "préfixe non converti", "π² oublié", "u et i en quadrature à la résonance", "Q = ΔN/N₀", "Q prise indépendante de R"],
+    erreurs: ["résistance de la bobine oubliée", "préfixe non converti", "π² oublié", "u et i en quadrature à la résonance", "Q = ΔN/N₀", "Q prise indépendante de R", "I₀ lue au mauvais endroit"],
     gen(h) {
       const { pi2, note } = PIV(h);
       const t = tire(() => { const L = h.pick([0.01, 0.02, 0.05, 0.1, 0.2, 0.5]), C = h.pick([0.1e-6, 0.22e-6, 0.47e-6, 1e-6, 2.2e-6, 4.7e-6]), r = h.pick([5, 10, 15, 20]), N0 = N0de(L, C, pi2), Z = Math.sqrt(L / C); const cand = [5, 10, 20, 25, 40, 50, 80, 100, 200, 400].filter((R) => Z / (R + r) >= 2 && Z / (R + r) <= 5); return { L, C, N0, R: cand.length ? h.pick(cand) : NaN, r, U: h.pick([2, 5, 6, 10]) }; }, (x) => Number.isFinite(x.R) && x.N0 >= 150 && x.N0 <= 20000);
       const { L, C, N0, R, r, U } = t, Rt = R + r, I0 = U / Rt, Q = Math.sqrt(L / C) / Rt, [uN, fN] = hzU(N0);
+      const tolR = { abs: Math.min(Math.max(0.03 * Rt, 1), r / 2) };   // I₀ est l’étiquette de la ligne du haut : R + r se lit à ±1 % ; la tolérance reste sous r/2, donc r = 0 est refusé
       const { x1, x2 } = bandeRel(Q), dN = (x2 - x1) * N0, Qlu = N0 / dN, [fC, uC] = C >= 1e-6 ? [1e-6, "µF"] : [1e-9, "nF"];
       return {
-        enonce: `<p>Pour déterminer les caractéristiques d’une bobine $(L, r)$, on la monte en série avec un condensateur de capacité $C = ${cTex(C)}$ et un conducteur ohmique $R = ${nb(R)}\\ \\Omega$. Un GBF de tension efficace constante $U = ${nb(U)}\\ \\text{V}$ alimente le montage. On trace $I(N)$ : la figure donne la courbe, sur un quadrillage dont chaque petit carré vaut un cinquième de la graduation principale. ${note}</p>`,
+        enonce: `<p>Pour déterminer les caractéristiques d’une bobine $(L, r)$, on la monte en série avec un condensateur de capacité $C = ${cTex(C)}$ et un conducteur ohmique $R = ${nb(R)}\\ \\Omega$. Un GBF de tension efficace constante $U = ${nb(U)}\\ \\text{V}$ alimente le montage. On trace $I(N)$ : la figure donne la courbe, sur un quadrillage où ${QUAD}. ${note}</p>`,
         figure: figureI({ N0, courbes: [{ I0, Q, nom: "" }], aria: "La courbe de résonance de l’intensité en fonction de la fréquence, sur un quadrillage" }),
         questions: [
           nombre("Déduis de la figure l’inductance $L$ de la bobine, en mH.", L * 1e3, { rel: 0.15 }, "mH", "Lis $N_0$ au sommet, puis isole $L$ dans $N_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}$ : $L = \\dfrac{1}{4\\pi^2 N_0^2\\,C}$, avec $C$ en farads.",
             pieges(L * 1e3, { rel: 0.15 }, [{ v: (1 / (4 * pi2 * N0 * N0 * (C / fC))) * 1e3, fb: `Tu as utilisé la valeur de $C$ en ${uC} comme si elle était en farads. Convertis $C$ en farads avant de calculer.`, erreur: "préfixe non converti" }, { v: (1 / (4 * N0 * N0 * C)) * 1e3, fb: "Tu as oublié le carré de $\\pi$ : dans $L = 1/(4\\pi^2 N_0^2 C)$, le facteur est $4\\pi^2$.", erreur: "π² oublié" }]), "l’inductance déduite de N₀"),
-          nombre("Déduis de la figure la résistance $r$ de la bobine, en Ω.", r, { abs: Math.max(0.15 * Rt, 1) }, "Ω", "À la résonance, $Z_0 = U/I_0 = R + r$ : retranche $R$.",
-            pieges(r, { abs: Math.max(0.15 * Rt, 1) }, [{ v: Rt, fb: "Tu as pris $U/I_0$ pour $r$. À la résonance, $U/I_0 = R + r$ : il faut retrancher $R$.", erreur: "résistance de la bobine oubliée" }, { v: U / I0 / 2, fb: "Tu as lu $I_0$ à la mauvaise hauteur : $I_0$ est l’intensité du sommet de la courbe.", erreur: "résistance de la bobine oubliée" }]), "la résistance de la bobine, r = U/I₀ − R"),
+          nombre("Déduis de la figure la résistance $r$ de la bobine, en Ω.", r, tolR, "Ω", "À la résonance, $Z_0 = U/I_0 = R + r$ : retranche $R$.",
+            pieges(r, tolR, [{ v: Rt, fb: "Tu as pris $U/I_0$ pour $r$. À la résonance, $U/I_0 = R + r$ : il faut retrancher $R$.", erreur: "résistance de la bobine oubliée" }, { v: 2 * Rt - R, fb: "Tu as lu $I_0$ à la mauvaise hauteur : $I_0$ est l’intensité du sommet de la courbe.", erreur: "I₀ lue au mauvais endroit" }]), "la résistance de la bobine, r = U/I₀ − R"),
           qcm(h, "Sur l’écran d’un oscilloscope, à la fréquence $N_0$, la voie $Y_1$ (tension du GBF) et la voie $Y_2$ (image de l’intensité) sont…", "en phase", [["en quadrature", "Tu as repris la quadrature de $u_C$ et $i$ en oscillations libres. À la résonance, $u$ et $i$ sont en phase.", "u et i en quadrature à la résonance"], ["décalées de l’angle $|\\varphi|$ le plus grand", "À la résonance, le décalage est nul, pas maximal.", "u et i en quadrature à la résonance"]], "u et i en phase à N₀"),
           nombre("Détermine la largeur $\\Delta N$ de la bande passante à $-3\\ \\text{dB}$, en " + uN + ".", dN / fN, LU, uN, "Trace la droite $I = I_0/\\sqrt{2}$ sur la figure.", pieges(dN / fN, LU, []), "la largeur de la bande passante"),
           nombre("Calcule le facteur de qualité $Q$.", Qlu, { rel: 0.15 }, "", "$Q = \\dfrac{N_0}{\\Delta N}$.", pieges(Qlu, { rel: 0.15 }, [{ v: dN / N0, fb: "Tu as inversé le rapport. $Q = N_0/\\Delta N$.", erreur: "Q = ΔN/N₀" }]), "le facteur de qualité Q = N₀/ΔN"),
