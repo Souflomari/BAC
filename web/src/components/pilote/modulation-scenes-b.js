@@ -312,8 +312,14 @@ scene("courbe", {
       this.dEnv.setAttribute("d", courbe((t) => ampS(t), 0, tmax, X, Y, 300)); show(this.dEnv, p.denv);
       this.dVr.setAttribute("d", courbe((t) => Math.max(0, uS(t)), 0, tmax, X, Y, 1000)); this.dVr.style.strokeDashoffset = 1000 * (1 - clamp(p.diode, 0, 1));
       // u_C : un détecteur de crête, calculé pour ce R
-      if (this._kuc !== p.R) { this._kuc = p.R; this._sim = simulerUc(p.R); }
-      const sim = this._sim, A = A_AM, n = sim.ts.length;
+      if (this._kuc !== p.R) {
+        this._kuc = p.R; this._sim = simulerUc(p.R);
+        // la moyenne de u_C sur un nombre entier de périodes T_s : ce que C₂ ôte (≈ A, un peu moins : la diode et R font descendre u_C sous la crête)
+        const sm = this._sim, nT = Math.floor(sm.ts[sm.ts.length - 1] / TS_ + 1e-9) || 1; let somme = 0, cnt = 0;
+        for (let i = 0; i < sm.ts.length - 1 && sm.ts[i] < nT * TS_ - 1e-12; i++) { somme += sm.uc[i]; cnt++; }
+        this._moy = cnt ? somme / cnt : A_AM;
+      }
+      const sim = this._sim, A = this._moy, n = sim.ts.length;
       let dUc = "", dOut = "";
       for (let i = 0; i < n; i += 2) { const x = X(sim.ts[i]).toFixed(1); dUc += (i ? "L" : "M") + x + " " + Y(sim.uc[i]).toFixed(1); dOut += (i ? "L" : "M") + x + " " + Y(sim.uc[i] - A).toFixed(1); }
       this.dUc.setAttribute("d", dUc); this.dOut.setAttribute("d", dOut);

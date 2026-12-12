@@ -160,6 +160,17 @@ export function simulerUc(R, tmax = DUREE_ECRAN, opts = {}) {
 }
 /** la hauteur de u_C aux creux de l'enveloppe, pour un R : sert au contrôle « reste à plus de 2 V » */
 export const UC_AU_CREUX = (R) => { const { ts, uc } = simulerUc(R); const i = ts.findIndex((t) => t >= TS_ / 2); return uc[i]; };
+/** ce que fait u_C pour un R, mesuré sur la simulation : la chute entre deux sommets de la porteuse près du maximum de l'enveloppe, et la hauteur aux creux */
+export const DENTS_SEUIL = 0.3;                                // chute > 30 % du maximum : u_C suit la porteuse
+export const CREUX_SEUIL = 0.3;                                // V : u_C finit à moins de 0,3 V de U_min aux creux
+export function diagnosticUc(R) {
+  const { ts, uc } = simulerUc(R);
+  let mn = Infinity, mx = -Infinity;
+  for (let j = 0; j < ts.length; j++) if (ts[j] >= TS_ - TP && ts[j] <= TS_) { mn = Math.min(mn, uc[j]); mx = Math.max(mx, uc[j]); }
+  const creux = uc[ts.findIndex((t) => t >= TS_ / 2)];
+  const chute = mx - mn, dents = chute > DENTS_SEUIL * mx;
+  return { chute, dents, creux, rate: !dents && creux > UMIN + CREUX_SEUIL };
+}
 // continue-pari : u_C entre U_min et U_max, de moyenne A ; la sortie du passe-haut, centrée, d'amplitude A·m
 export const SORTIE_AMP = A_AM * M_AM;                         // 1,5 V
 export const MOYENNE_UC = A_AM;                                // 2,0 V

@@ -22,6 +22,23 @@
 .pilote[data-pilote="modulation"] .rd-fort { font-size: 18px; font-weight: 700; }
 .pilote[data-pilote="modulation"] .rd-ind { font-size: 16px; }
 
+/* scène SVG : les tailles des étiquettes (même échelle que dipole-rl.css). Sans elles, le texte de base reste à la taille par défaut
+   et les indices (0,7 × la taille demandée par `lab`) sortent plus gros que lui. */
+.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-t { font-size: 26px; font-weight: 700; }
+.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-s { font-size: 22px; }
+.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-l { font-size: 26px; }
+.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-g { font-size: 36px; font-weight: 700; }
+.pilote[data-pilote="modulation"] [data-pilote-scene] .rl-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 7px; stroke-linejoin: round; }
+.pilote[data-pilote="modulation"] [data-pilote-scene] .t-sous { font-size: 22px; }
+/* téléphone : la scène est réduite à 39 % de sa largeur ; les étiquettes grossissent d'autant pour rester lisibles */
+@media (max-width: 639px) {
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-t { font-size: 34px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-s { font-size: 30px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-l { font-size: 34px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-g { font-size: 46px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .t-sous { font-size: 30px; }
+}
+
 /* seize parties dans la barre du haut : des noms courts, jamais tronqués. De 1280 à 1500 px la barre tient sur une ligne, titre et
    noms resserrés (le panneau garde sa hauteur) ; de 900 à 1279 px elle passe sur deux lignes, noms entiers. */
 .pilote[data-pilote="modulation"] .beats { gap: 4px; }
@@ -47,3 +64,9 @@
   .pilote[data-pilote="modulation"] .pilote-titre { white-space: normal; flex-wrap: wrap; min-width: 0; }
   .pilote[data-pilote="modulation"] .pilote-barre { min-width: 0; }
 }
+
+/* le curseur R du détecteur (mêmes règles que le curseur de la leçon voisine) */
+.pilote[data-pilote="modulation"] .rl-cur { display: grid; gap: 4px; margin: 8px 0 4px; }
+.pilote[data-pilote="modulation"] .rl-cur label { display: grid; grid-template-columns: 2.4rem 1fr 5.4rem; align-items: center; gap: 10px; font-size: 1.0625rem; }
+.pilote[data-pilote="modulation"] .rl-cur input[type="range"] { min-width: 0; height: 44px; accent-color: var(--color-text-primary); }
+.pilote[data-pilote="modulation"] .rl-cur output { font: 700 1.0625rem var(--font-ui); text-align: right; font-variant-numeric: tabular-nums; }
