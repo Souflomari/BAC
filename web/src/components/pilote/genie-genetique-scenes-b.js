@@ -108,7 +108,7 @@ export function scenesB(ctx) {
         E("line", { x1: x - 12, x2: x + 12, y1: (YT + YB) / 2 - 12, y2: (YT + YB) / 2 + 12, class: "k-a", "stroke-width": 4 }, m); E("line", { x1: x + 12, x2: x - 12, y1: (YT + YB) / 2 - 12, y2: (YT + YB) / 2 + 12, class: "k-a", "stroke-width": 4 }, m);
         this.jm.push(m);
       }
-      this.jt = [txt(this.vj.B.g, 500 - 150, 250, "bout du gène : EcoRI", "t-titre s-ink", "middle"), txt(this.vj.B.g, 500 + 150, 250, "bout de plasmide : BamHI", "t-titre s-ink", "middle")];
+      this.jt = [txt(this.vj.B.g, 500 - 215, 250, "gène (EcoRI)", "t-titre s-ink", "middle"), txt(this.vj.B.g, 500 + 215, 250, "plasmide (BamHI)", "t-titre s-ink", "middle")];
       // --- la molécule recombinée (appariement, ligase)
       const Rc = recombine("EcoRI");
       this.Rc = Rc;

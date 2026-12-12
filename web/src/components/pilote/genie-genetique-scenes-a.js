@@ -208,14 +208,14 @@ export function scenesA(ctx) {
       this.recT = txt(this.rec, 20, -48, "plasmide recombiné", "t-sous", "end");
       // les ribosomes et la chaîne qui en sort
       this.rb = E("g", {}, this.ba);
-      [[300, 330], [520, 320], [600, 395], [660, 335]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
+      [[250, 322], [565, 330], [610, 395], [660, 335]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
       txt(this.rb, 450, 530, "ribosomes", "t-sous", "middle");
       this.ch = E("g", {}, this.ba);
       this.chb = [];
       const pts = [[705, 330], [740, 360], [775, 330], [810, 360]];
       pts.forEach(([x, y], i) => { if (i) E("line", { x1: pts[i - 1][0], y1: pts[i - 1][1], x2: x, y2: y, class: "k-ink", "stroke-width": 2.5 }, this.ch); });
       pts.forEach(([x, y]) => this.chb.push(E("circle", { cx: x, cy: y, r: 14, class: "gg-bd gg-bd-x" }, this.ch)));
-      this.chT = txt(this.ch, 740, 304, "insuline humaine", "t-titre s-a", "middle");
+      this.chT = txt(this.ch, 760, 304, "insuline", "t-titre s-a", "middle");
 
       // ============ l'anneau agrandi : plasmide de la bactérie (m = 1) ou plasmide Ti (m = 0)
       this.zg = E("g", {}, g);
