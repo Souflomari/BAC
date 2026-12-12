@@ -214,3 +214,19 @@ Rapport enregistré tel quel (commit relu : 977fb12). Les passages longs de la r
 ## Ce qui n'a pas été vérifié
 
 Non vérifié par la relecture : bandes d'entrée et de révélation des étapes effectifs et toutes les bandes à 390 px ; révélation après deux erreurs sur rappel et retour ; fiches de vocabulaire, voix, « Rejouer l'étape », largeurs 900 et 1024 px, thème sombre à 1280 et clair à 390 ; exercices 2 à 5 à l'écran et sur plusieurs tirages ; la science, la fidélité des citations du bac et les corrigés ; captures 390 pleine page non confirmées sur un vrai téléphone ; rendu des scènes et états intermédiaires des tweens, KaTeX non affiché ; dates Hardy et Weinberg 1908 et rôle de Punnett sur source primaire ; content/svt/genetique-populations/items.yaml et checkpoints.yaml non lus ; affichage des exercices dans ExercicesPilote.tsx ; capacités du référentiel et corrigé officiel. Recalculé par node : toutes les valeurs des étapes et des tableaux ; pilotes-exercices --tirages 500 sans défaut sur les 5 gabarits.
+
+## Vérification, tour 1
+
+Corrigé :
+
+- **conditions et exercice 5 « sélection » (bloquant)** : le leurre « les parents ne sont pas choisis selon leur phénotype » est remplacé par « aucun individu ne meurt avant de se reproduire » (absence de sélection confondue avec absence de mortalité).
+- **conditions (second leurre)** : « les fréquences des allèles ne changent pas par hasard » (déjà écarté par la liste) est remplacé par « les génotypes restent dans les mêmes proportions dès la génération 0 », hors de la liste du texte. Même leurre dans l'exercice 5.
+- **cachette** : F_MAL23 devient « 1 sur 3 » (un seul a du porteur contre deux du malade), l'erreur réelle de la question posée.
+- **exercice 2, cas d'équilibre** : les observés s'écartent des théoriques de quelques unités (1 à 3) ; la question demande toujours l'effectif théorique, plus de fréquence qui se tire de l'énoncé par une division. Le piège « effectif observé recopié » vaut aussi à l'équilibre.
+- **exercice 2, conclusion à l'équilibre** : bonne option « Équilibre : observés proches des théoriques » ; leurre ajouté « Pas d'équilibre : moins/plus d'hétérozygotes que prévu » (étiquette « petit écart pris pour une rupture », reliée à gp.ecart-faible).
+- **exercice 5, étiquettes** : « mutation mal définie » et « migration mal définie », reliées à gp.conditions-confondues (spec, catalogue, graphe transversal).
+- **exercice 5 (à discuter)** : leurres de mutation (« aucun allèle ne disparaît par hasard ») et de migration (« les individus ne se déplacent jamais à l'intérieur de la population ») remplacés par des confusions réelles.
+
+Non traité, avec sa raison :
+
+- somme (libellé du bouton pendant l'animation), cachette (« 198 sur 200 »), gametes-pool/yule (fondu « 0?7 ») et les points « à discuter » restants : hors du périmètre demandé (réponse lisible avant la question) ; à décider par le propriétaire.
