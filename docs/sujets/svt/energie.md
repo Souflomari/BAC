@@ -3,7 +3,8 @@
 > Annales examen national, **SVT** 2ème Bac (option française / BIOF), filières
 > SVT et Sciences Physiques.
 > Transcriptions nées `Statut: transcrit, à vérifier par un second lecteur` (un
-> seul lecteur, 2026-12-12). Le protocole de vérification est celui de la banque
+> seul lecteur, 2026-12-12) ; second lecteur passé le 2026-12-12 (voir la ligne
+> `Statut` de chaque bloc). Le protocole de vérification est celui de la banque
 > PC / Maths (`docs/sujets/pc/README.md` §3) : re-fetch indépendant de la
 > source, rendu des pages, diff caractère par caractère, figures re-décrites
 > depuis l'image.
@@ -58,7 +59,7 @@
 
 ## 2024 — session normale — Exercice 1 *(filière SVT)*
 Source: https://www.alloschool.com/element/145877 (PDF : https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2024-normale-sujet.pdf), pages 2-3 sur 6
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 : source re-téléchargée indépendamment dans un dossier neuf (element/145877 → `course-398/…-2024-normale-sujet.pdf` re-dérivé de la page, 6 pages, couche texte native) ; `pdftotext -layout` p. 1-3, pages 1-3 rendues à 110 dpi, p. 2 à 300 dpi avec zooms sur Doc. 1 et Doc. 2-3 ; diff caractère par caractère de l'énoncé, des Données 1-3, du NB (gras italique), des questions et du barème (0,75 + 0,5 + 0,5 + 1,25 = 3), de l'en-tête (NS 32F, coefficient 7, sans « المسالك الدولية ») : conforme. Doc. 1 re-décrit sur l'image : conforme. Doc. 2 mesuré au pixel (axes étalonnés sur les graduations) : **corrigé** — la courbe « En absence de 2-DG » s'arrête au jour 3 (≈ 23,9), pas « vers 3,2 jours » ; jour 1 ≈ 8,3 (et non 8,5) ; la courbe en tirets s'arrête vers 3,1 jours à ≈ 17,6 ; autres lectures confirmées (≈ 6,1 au jour 1, ≈ 6,4 vers 1,3 jour, ≈ 10,7 au jour 2). Doc. 3 mesuré au pixel : 5 mM ≈ 43,2, 10 mM ≈ 29,6, concordant avec le « 30 UA » du corrigé. Doc. 4 (1.1 / 0.37) : conforme. Reste `incertain: true` par nature : les valeurs intermédiaires du Doc. 2 et la barre 5 mM du Doc. 3 (aucune n'est sur une graduation).
 
 - Filière / épreuve : Sciences Expérimentales, filière Sciences de la Vie et de la Terre — شعبة العلوم التجريبية مسلك علوم الحياة والأرض (خيار فرنسية) — SVT, durée 3h, coefficient 7 [OFF-sujet, en-tête p. 1]
 - Session : الدورة العادية 2024 (session normale 2024) ; l'en-tête du sujet ne porte pas « المسالك الدولية » (celui du corrigé, si)
@@ -82,8 +83,8 @@ Dans le cadre de l'étude des réactions métaboliques aérobies responsables de
 ● **Donnée 2** : Les divisions des cellules normales se font d'une manière régulée, par contre chez les cellules cancéreuses les divisions se font d'une façon anarchique et continue. Pour déterminer l'effet du 2-DG sur les divisions des cellules cancéreuses, on cultive dans un milieu convenable des cellules issues d'un cancer du sein, en présence et en absence du 2-DG, puis on suit le nombre de cellules en culture au cours du temps. Le document 2 présente les résultats obtenus. On mesure par la suite, la quantité d'ATP libérée par la cellule cancéreuse en présence de différentes concentrations du 2-DG, les résultats obtenus sont présentés par le document 3.
 
 *Document 2 (courbes, lu à 250 dpi) :* ordonnée « Nombre de cellules x10⁴ », graduée 5, 10, 15, 20, 25 ; abscisse « Jours », graduée 0, 1, 2, 3 (avec une graduation intermédiaire entre chaque jour). Deux courbes partant du même point (5 au jour 0) :
-- « En absence de 2-DG » (trait plein) : ≈ 8,5 au jour 1, ≈ 13,5 au jour 2, puis forte montée jusqu'à ≈ 24 un peu après le jour 3 (fin de la courbe vers 3,2 jours) ;
-- « En présence de 2-DG » (tirets) : ≈ 6 au jour 1, ≈ 6,5 vers 1,3 jour, ≈ 11 au jour 2, ≈ 17,5 en fin de courbe (vers 3,2 jours).
+- « En absence de 2-DG » (trait plein) : ≈ 8,3 au jour 1, ≈ 13,5 au jour 2, puis forte montée jusqu'à ≈ 24 au jour 3, où la courbe s'arrête (droit au-dessus de la graduation 3) ;
+- « En présence de 2-DG » (tirets) : ≈ 6 au jour 1, ≈ 6,5 vers 1,3 jour, ≈ 11 au jour 2, ≈ 17,5 en fin de courbe (vers 3,1 jours, un peu au-delà de la graduation 3).
 Valeurs intermédiaires lues sur l'image, approximatives `incertain: true` ; seule l'origine commune (5) est sur une graduation.
 
 *Document 3 (histogramme) :* ordonnée « Quantité d'ATP libérée (UA) », graduée 0, 25, 50, 75, 100 ; abscisse « Concentration en 2-DG (mM) », trois barres grises : 0 mM → 100 ; 5 mM → ≈ 43 (`incertain: true`, entre 25 et 50, plus près de 50) ; 10 mM → ≈ 30 (le corrigé officiel écrit « de 100 UA à 30 UA »).
@@ -107,7 +108,7 @@ Valeurs intermédiaires lues sur l'image, approximatives `incertain: true` ; seu
 Total imprimé : 0,75 + 0,5 + 0,5 + 1,25 = 3 points (conforme à l'en-tête).
 
 ### Corrigé officiel — 2024 normale, Exercice 1 (NR 32F, p. 1-2 sur 5, « Eléments de réponses »)
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 : corrigé re-téléchargé indépendamment (element/145878 → `course-398/…-2024-normale-corrige.pdf` re-dérivé, 5 pages) ; couche texte p. 1-2 et rendu à 200 dpi comparés ligne par ligne : texte, points par ligne et notes de colonne (0,75 / 0,5 / 0,5 / 1,25), absence de point imprimé en bout de ligne de 2.b, « Chaine » : conformes. Bilan re-dérivé du Doc. 1 : 2 (NADH, H⁺) de la formation des 2 acétyl-CoA + 6 (NADH, H⁺) du cycle de Krebs = 8 ; 8 × 3 + 2 FADH₂ × 2 + 2 ATP = 24 + 4 + 2 = 30 ATP, avec le NB du sujet (3 ATP par NADH, 2 par FADH₂) : le « (8x3) + (2x2) +2=30 ATP » imprimé est exact. **Corrigé** dans la remarque de lecture : seules les **deux** premières flèches de l'explication sont épaisses (Wingdings), pas trois ; la troisième (« Glucose-P → Faible quantité ») est fine, présente dans la couche texte.
 
 **Question 1 — Note : 0,75 pt**
 - ● **Produits de dégradation du glucose :**
@@ -134,19 +135,19 @@ Statut: transcrit, à vérifier par un second lecteur
 - ● **Vérification de l'hypothèse :**
   Accepter toute vérification logique……………………………………..……**0,25 pt**
 
-*(Remarque de lecture, non officielle : les trois premières flèches de l'explication sont imprimées « → » épaisses (symbole Wingdings, absentes de la couche texte), les suivantes « → » fines ; rendues ici toutes « → ». Le bilan 30 ATP du corrigé compte 8 (NADH, H⁺) = 2 issus de la décarboxylation oxydative du pyruvate + 6 du cycle de Krebs, d'après le Doc. 1.)*
+*(Remarque de lecture, non officielle : les deux premières flèches de l'explication (après « Traitement par 2-DG » et après « Hexokinase ») sont imprimées « → » épaisses (symbole Wingdings, absentes de la couche texte), les quatre suivantes « → » fines ; rendues ici toutes « → ». Le bilan 30 ATP du corrigé compte 8 (NADH, H⁺) = 2 issus de la décarboxylation oxydative du pyruvate + 6 du cycle de Krebs, d'après le Doc. 1.)*
 
 ---
 
 ## 2024 — session normale — Exercice 1 *(filière Sciences Physiques)*
-Source: https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-sujet.pdf (page `element/` AlloSchool non relevée), pages 2-3 sur 6
-Statut: transcrit, à vérifier par un second lecteur
+Source: https://www.alloschool.com/element/145837 (PDF : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-sujet.pdf), pages 2-3 sur 6
+Statut: vérifié — second lecteur, 2026-12-12 : source re-téléchargée indépendamment (`course-399/…-2024-normale-sujet.pdf`, 6 pages) ; page `element/145837` relevée (elle pointe sur ce PDF) et **ajoutée** à la ligne Source, ainsi que `element/145838` pour le corrigé ; `pdftotext -layout` p. 1-3, pages rendues à 110 dpi, p. 2-3 à 300 dpi avec zooms sur Doc. 1, 2, 3 et 4 ; diff de l'énoncé, des Données, des questions, du barème (1,5 + 1 + 2 + 0,5 = 5), du sic « Cox-6 A », de l'en-tête (NS 34F, coefficient 5) : conforme. Doc. 1 mesuré au pixel : WT ≈ 25,4 · 28,2 · 32,6 · 35,9 · 40,5 · 44,8 ; Cox6A ≈ 20,6 · 21,7 · 22,6 · 23,4 · 24,3 · 24,8 — **corrigé** le 3e point WT (≈ 33 → ≈ 32,5), le reste concorde. Doc. 2 mesuré au pixel : C_I ≈ 0,33 / 0,33 ; C_II ≈ 0,95 / 0,95 ; C_III ≈ 0,43 / 0,43 ; C_IV ≈ 0,51 (Cox6A) / 4,0 (WT) : conforme. Doc. 3 (38 / 37 °C ; 6 / 2 UA) et Doc. 4 (schéma, trajets pointillé / tirets, légende) re-décrits sur l'image : conformes. Reste `incertain: true` : les valeurs intermédiaires du Doc. 1 et les barres C_I à C_III du Doc. 2 (hors graduation).
 
 - Filière / épreuve : filière **Sciences Physiques** — شعبة العلوم التجريبية مسلك العلوم الفيزيائية (خيار فرنسية) — SVT, durée 3h, coefficient 5 [OFF-sujet, en-tête p. 1]
 - Session : الدورة العادية 2024 (session normale 2024)
 - Code sujet : NS 34F · Barème de l'exercice : 5 pts (imprimé « Exercice 1 (5pts) »)
 - Pages du PDF : 2 (énoncé, Donnée 1, Doc. 1-2, question 1, Donnée 2, Doc. 3) et 3 (question 2, Donnée 3, Doc. 4, questions 3-4) — sur 6
-- Corrigé officiel : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-corrige.pdf, code NR 34F, pages 1-2 sur 4
+- Corrigé officiel : https://www.alloschool.com/element/145838 (PDF : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-corrige.pdf), code NR 34F, pages 1-2 sur 4
 - Lien moutamadris fourni (`https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-svt2024-normal-SPC-BIOF.pdf`) : HTML, non utilisé.
 
 **Exercice 1 (5pts)**
@@ -156,7 +157,7 @@ L'obésité est une maladie caractérisée par un excès de poids résultant d'u
 ●**Donnée 1 :** Des recherches ont été réalisées chez deux souches de souris, des souris WT saines et des souris Cox6A atteintes d'une maladie mitochondriale. Le document 1 présente les résultats de mesures du poids du corps effectuées chaque semaine, chez les deux souches de souris nourries avec un régime riche en graisses (HFD) à partir de l'âge de 6 semaines. Le document 2 présente les résultats des mesures de l'activité enzymatique des complexes de la chaîne respiratoire mitochondriale dans les muscles des jambes de ces deux souches de souris.
 
 *Document 1 (courbes, lu à 220 dpi) :* ordonnée « Poids du corps (g) », graduée 0, 5, 10 … 45 par pas de 5 ; abscisse « Temps (Semaines) », coupée (//) après l'origine puis graduée 6, 8, 10, 12, 14, 16 ; sous l'axe, une double flèche de 6 à 16 légendée « Régime HFD ». Deux courbes à points relevés aux semaines 6, 8, 10, 12, 14, 16 :
-- « Souris WT » (trait plein, losanges) : ≈ 25,5 · 28 · 33 · 36 · 40,5 · 45 ; en bout de courbe, flèche vers le dessin d'une souris légendée « Obèse » ;
+- « Souris WT » (trait plein, losanges) : ≈ 25,5 · 28 · 32,5 · 36 · 40,5 · 45 ; en bout de courbe, flèche vers le dessin d'une souris légendée « Obèse » ;
 - « Souris Cox6A » (pointillés, ronds) : ≈ 20,5 · 22 · 22,5 · 23,5 · 24,5 · 25 ; flèche vers le dessin d'une souris légendée « Non obèse ».
 Valeurs intermédiaires approximatives `incertain: true` (le corrigé officiel donne « de 25g à 45g » et « de 20g à 25g »).
 Encadré en pointillés : « **Remarque :** Les dessins représentent les phénotypes des deux souches de souris après 10 semaines de régime HFD. »
@@ -187,7 +188,7 @@ Pour expliquer la protection contre l'obésité chez les souris Cox6A malgré le
 Total imprimé : 1,5 + 1 + 2 + 0,5 = 5 pts (conforme à l'en-tête).
 
 ### Corrigé officiel — 2024 normale filière PC, Exercice 1 (NR 34F, p. 1-2 sur 4, « Eléments de réponse »)
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 : corrigé re-téléchargé indépendamment (element/145838 → `course-399/…-2024-normale-corrige.pdf`, 4 pages) ; couche texte p. 1-2 et rendu à 200 dpi comparés ligne par ligne : texte, points (0.25pt × 4 + 0.5pt ; 0.25 + 0.25 + 0.5 ; 1.5 + 0.5 ; 0.5), soulignements (« Comparaison », « Proposition d'hypothèse », « Les différences observées », « Déduction de l'effet », « Explication », « Proposition de solution »), passage de Q4 en haut de la p. 2 : conformes. Rien d'incertain.
 
 **Question 1** (barème imprimé par ligne : 0.25pt × 4 + 0.5pt)
 - __Comparaison :__
@@ -222,7 +223,7 @@ Statut: transcrit, à vérifier par un second lecteur
 
 ## 2024 — session rattrapage — Exercice 1 *(filière Sciences Physiques)*
 Source: https://www.alloschool.com/element/145839 (PDF : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-rattrapage-sujet.pdf), pages 2-3 sur 6
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 : source re-téléchargée indépendamment (element/145839 → `course-399/…-2024-rattrapage-sujet.pdf` re-dérivé, 6 pages) ; `pdftotext -layout` p. 1-3, pages rendues à 110 dpi, p. 2-3 à 300 dpi, Doc. 5 à 600 dpi ; diff de l'énoncé, des Données, des tableaux Doc. 1 et Doc. 3 (avec l'encadré), des questions, du barème (1,25 + 1,5 + 1,25 + 1 = 5), de l'en-tête (RS 34F, coefficient 5) : conforme. Doc. 4 mesuré au pixel : CS ≈ 2,9 / 4,0 ; SDH ≈ 2,0 / 4,1 ; MDH ≈ 8,9 / 11,1 ; Fig. (b) ≈ 24,9 / 55,1 : conforme (graduations secondaires de 1 UA confirmées, jusqu'à 11). **Corrigé** Doc. 5 : les deux « 2RH₂ » (glycolyse, formation de l'acétyl CoA) ne gagnent pas le cadre directement, leurs flèches se rejoignent et aboutissent à « 12RH₂ », où aboutit aussi la flèche du cycle (12RH₂ = total) ; « 12RH₂ » → « 12R » le long du cadre ; l'acétyl CoA est relié au cycle par un trait sans pointe ; CS / MDH / SDH écrits autour du cercle. **Corrigé** Doc. 2 : les sections de fibres ne sont pas jointives, elles sont séparées par de minces espaces clairs. Reste `incertain: true` : les valeurs non entières du Doc. 4 ; le Doc. 2 ne donne aucun effectif (proportions seulement qualitatives).
 
 - Filière / épreuve : filière **Sciences Physiques** — شعبة العلوم التجريبية مسلك العلوم الفيزيائية (خيار فرنسية) — SVT, durée 3h, coefficient 5 [OFF-sujet, en-tête p. 1]
 - Session : الدورة الاستدراكية 2024 (session de rattrapage 2024)
@@ -248,7 +249,7 @@ L'endurance est définie comme la capacité d'un sportif à résister à la fati
 
 ● **Donnée 2 :** L'observation microscopique d'un muscle strié montre la présence de deux types de fibres musculaires chez l'Homme. Le document 2 représente deux schémas montrant la proportion des fibres de type I et des fibres de type II dans un muscle strié chez une personne avant l'entraînement (Figure a) et après une période d'entraînement d'endurance (Figure b). Le document 3 présente certaines caractéristiques structurales et fonctionnelles de ces deux types de fibres.
 
-*Document 2 (deux schémas de coupe transversale, lus à 300 dpi) :* deux cadres juxtaposés, « Figure (a) » à gauche et « Figure (b) » à droite, montrant des sections de fibres jointives aux contours arrondis. Légende : motif à carrés noirs serrés = « Fibre de type I » ; motif à points clairsemés = « Fibre de type II ». Sur la figure (a), les fibres de type II (pointillées), plus grandes, occupent une part importante de la surface ; sur la figure (b), les fibres de type I (carrés noirs) sont nettement plus nombreuses et occupent la majeure partie de la surface. Aucun effectif ni pourcentage n'est imprimé.
+*Document 2 (deux schémas de coupe transversale, lus à 300 dpi) :* deux cadres juxtaposés, « Figure (a) » à gauche et « Figure (b) » à droite, montrant des sections de fibres aux contours arrondis, séparées par de minces espaces clairs. Légende : motif à carrés noirs serrés = « Fibre de type I » ; motif à points clairsemés = « Fibre de type II ». Sur la figure (a), les fibres de type II (pointillées), plus grandes, occupent une part importante de la surface ; sur la figure (b), les fibres de type I (carrés noirs) sont nettement plus nombreuses et occupent la majeure partie de la surface. Aucun effectif ni pourcentage n'est imprimé.
 
 *Document 3 (tableau, avec encadré de notes en pointillés à droite) :*
 
@@ -271,7 +272,7 @@ Encadré : « - Le nombre de signes (+) indique l'importance de la caractéristi
 - *Figure (a)* : ordonnée « Activités des enzymes du cycle de Krebs en (UA) », graduée 0, 2, 4, 6, 8, 10 (graduations secondaires toutes les 1 UA) ; abscisse : CS, SDH, MDH. Lectures : CS ≈ 2,9 avant / 4 après ; SDH 2 avant / ≈ 4,1 après ; MDH ≈ 8,9 avant / ≈ 11 après. Valeurs non entières `incertain: true`.
 - *Figure (b)* : ordonnée « Vitesse de production d'ATP en (UA) », graduée 0, 20, 40, 60 ; barre blanche ≈ 25, barre noire ≈ 55 (`incertain: true`).
 
-*Document 5 (schéma) :* « Glucose » → (accolade « Glycolyse ») « 2 Acide pyruvique » avec production de « 2ATP » et « 2RH₂ ». De « 2 Acide pyruvique » : vers le haut, par « LDH », « 2 Acide lactique » ; vers le bas, « 2 Acétyl CoA » avec libération de « 2CO₂ » et production de « 2RH₂ ». « 2 Acétyl CoA » entre dans un cercle « Cycle de Krebs » (enzymes « CS », « MDH », « SDH » placées sur le cercle) qui libère « 4CO₂ », « 2ATP » et « 12RH₂ ». Les RH₂ (2RH₂ de la glycolyse et 12RH₂) gagnent un cadre « Chaine respiratoire + ATP synthase », qui reçoit « ½ O₂ » → « H₂O », rend « 12R » et produit « 34 ATP ». Légende : « RH₂ : Transporteur d'hydrogène ».
+*Document 5 (schéma, relu à 300 et 600 dpi) :* « Glucose » → (flèche vers la gauche, surmontée de l'accolade « Glycolyse ») « 2 Acide pyruvique », la flèche émettant « 2ATP » vers le haut et « 2RH₂ » vers le bas. De « 2 Acide pyruvique » : vers le haut, par « LDH », « 2 Acide lactique » ; vers le bas, « 2 Acétyl CoA », la flèche émettant « 2CO₂ » à gauche et « 2RH₂ » à droite. « 2 Acétyl CoA » est relié par un trait (sans pointe) à un cercle fléché « Cycle de Krebs », autour duquel sont écrits « CS » (en haut à droite), « MDH » (à gauche) et « SDH » (en bas à gauche) ; du cycle partent « 4CO₂ » (en bas à gauche), « 2ATP » (en bas) et une flèche vers « 12RH₂ » (à droite). Les deux flèches issues des deux « 2RH₂ » (glycolyse et formation de l'acétyl CoA) se rejoignent en une seule flèche qui aboutit elle aussi à « 12RH₂ » : « 12RH₂ » est donc le total des transporteurs réduits (2 + 2 + ceux du cycle). De « 12RH₂ », une flèche courbe longe le bord gauche d'un cadre « Chaine respiratoire + ATP synthase » et revient en « 12R » ; au-dessus du cadre, « ½ O₂ » → « H₂O » ; sous le cadre, une flèche vers « 34 ATP ». Légende : « RH₂ : Transporteur d'hydrogène ».
 
 **3.** En **exploitant** le document 4 et en vous **aidant** du document 5, **expliquer** l'effet de l'entraînement sur la vitesse de production de l'ATP. **(1.25pt)**
 
@@ -280,7 +281,7 @@ Encadré : « - Le nombre de signes (+) indique l'importance de la caractéristi
 Total imprimé : 1,25 + 1,5 + 1,25 + 1 = 5 pts (conforme à l'en-tête).
 
 ### Corrigé officiel — 2024 rattrapage filière PC, Exercice 1 (RR 34F, p. 1-2 sur 4, « Eléments de réponse »)
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 : corrigé re-téléchargé indépendamment (element/145840 → `course-399/…-2024-rattrapage-corrige.pdf` re-dérivé, 4 pages) ; couche texte p. 1-2 et rendu à 130 dpi comparés ligne par ligne : texte, points par ligne (Q1 = 1,25 ; Q2 = 1,5 ; Q3 = 1,25 ; Q4 = 1), passage de Q2 de la p. 1 à la p. 2, sics (« myoglobines », « fibres de types II », « entraine », « enzymes de cycle de Krebs », « tel que ») : conformes. Rien d'incertain.
 
 **Question 1**
 - ● **Comparaison :**
@@ -332,7 +333,7 @@ Statut: transcrit, à vérifier par un second lecteur
 
 ### 2024 — session normale — Partie I, question I (définitions) *(filière SVT)*
 Source: https://www.alloschool.com/element/145877 (PDF : https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2024-normale-sujet.pdf), page 1 sur 6
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 : sujet (element/145877) et corrigé (element/145878) re-téléchargés indépendamment ; p. 1 du sujet et du corrigé, couche texte et rendu (110 / 200 dpi) comparés : consigne, notions a et b, barème (1 pt ; 0,5 + 0,5), « Chaine » sans accent sur le corrigé : conformes.
 
 - Filière / épreuve : filière Sciences de la Vie et de la Terre — NS 32F, durée 3h, coefficient 7 [OFF-sujet, en-tête p. 1]
 - Barème du bloc I : (1 pt), deux notions ; seule la notion **b** porte sur la respiration (a : réponse allergique). Le bloc est transcrit en entier.
@@ -348,15 +349,15 @@ Accepter toute définition correcte telle que :
 - **b- Chaine respiratoire :** ensemble de transporteurs d'électrons au niveau de la membrane mitochondriale interne responsables des réactions d'oxydoréduction ………………………………………………………….… **0,5 pt**
 
 *(« Chaine » sans accent : sic sur le corrigé.)*
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 (voir la ligne Statut en tête du bloc).
 
 ### 2024 — session normale — Première partie, question II (QCM) *(filière Sciences Physiques)*
-Source: https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-sujet.pdf, page 1 sur 6
-Statut: transcrit, à vérifier par un second lecteur
+Source: https://www.alloschool.com/element/145837 (PDF : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-sujet.pdf), page 1 sur 6
+Statut: vérifié — second lecteur, 2026-12-12 : sujet (element/145837) et corrigé (element/145838) re-téléchargés indépendamment ; p. 1 du sujet et du corrigé, couche texte et rendu (110 / 200 dpi) comparés : consigne, les seize suggestions, gras, barème (2pts ; 0.5 x 4), réponses (1, a) ; (2, a) ; (3, c) ; (4, a), sic « dans le hyaloplasme » : conformes. Liens element/ **ajoutés** aux lignes Source et Corrigé.
 
 - Filière / épreuve : filière **Sciences Physiques** — NS 34F, durée 3h, coefficient 5 [OFF-sujet, en-tête p. 1]
 - Barème du bloc : (2pts) — Première partie : Restitution des connaissances (5 points) ; propositions 1-3 = glycolyse / fermentation ; proposition 4 = contraction musculaire (transcrite pour garder le bloc entier).
-- Corrigé officiel : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-corrige.pdf, code NR 34F, page 1 sur 4
+- Corrigé officiel : https://www.alloschool.com/element/145838 (PDF : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-corrige.pdf), code NR 34F, page 1 sur 4
 
 **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte.
 **Recopier** les couples (1,…) ; (2,…) ; (3,…) ; (4,…) et **adresser** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2pts)**
@@ -388,11 +389,11 @@ Statut: transcrit, à vérifier par un second lecteur
 *(« dans le hyaloplasme » : sic.)*
 
 **Corrigé officiel (NR 34F, p. 1, ligne « II ») :** (1, a) ; (2, a) ; (3, c) ; (4, a) — Note : 0.5 x 4
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 (voir la ligne Statut en tête du bloc).
 
 ### 2024 — session rattrapage — Première partie, question I *(filière Sciences Physiques)*
 Source: https://www.alloschool.com/element/145839 (PDF : https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-rattrapage-sujet.pdf), page 1 sur 6
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 : sujet (element/145839) et corrigé (element/145840) re-téléchargés indépendamment ; p. 1 du sujet et du corrigé, couche texte et rendu (110 / 130 dpi) comparés : consigne, questions 1, 2a, 2b, barème (0.5 + 0.25 + 0.25), réponses et sics (« tel que », « dans le hyaloplasme ») : conformes.
 
 - Filière / épreuve : filière **Sciences Physiques** — RS 34F, durée 3h, coefficient 5 [OFF-sujet, en-tête p. 1]
 - Barème du bloc I : 0.5 + 0.25 + 0.25 = 1 pt — Première partie : Restitution des connaissances (5 points)
@@ -412,4 +413,4 @@ Statut: transcrit, à vérifier par un second lecteur
   - **b.** du fonctionnement de la sphère pédonculée : de l'espace intermembranaire vers la matrice……………………………………………………………………….. **0.25**
 
 *(« tel que », « dans le hyaloplasme » : sic.)*
-Statut: transcrit, à vérifier par un second lecteur
+Statut: vérifié — second lecteur, 2026-12-12 (voir la ligne Statut en tête du bloc).
