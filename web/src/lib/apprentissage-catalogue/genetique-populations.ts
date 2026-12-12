@@ -86,7 +86,7 @@ export const GENETIQUE_POPULATIONS: CatalogueLecon = {
         "effectif observé recopié": "gp.observe-recopie",
         "sens de l’écart lu à l’envers": "gp.sens-ecart-inverse",
         "équilibre pris pour p = q": "gp.equilibre-p-q-egaux",
-        "petit écart pris pour une rupture": "gp.ecart-faible",
+        "petit écart pris pour une rupture": "gp.ecart-surinterprete",
         "p × N pris pour un effectif de génotype": "gp.qn-effectif",
       },
     },

@@ -101,7 +101,11 @@ const ex2 = {
       const N = h.pick([1000, 2000, 2500, 4000, 5000, 8000, 10000]), k = h.pick([2, 3, 4, 6, 7, 8, 9]), eq = h.r() < 0.5, sens = h.pick([-1, 1]), m = h.int(2, 8), u = h.int(1, 3);
       return { N, k, eq, sens, m, u, cls: h.pick([0, 1, 1, 2]) };
     }, (t) => {
-      if (t.eq) return true;
+      if (t.eq) {
+        // à l'équilibre, un écart de quelques unités qui reste sous 5 % de chaque effectif théorique (cas net)
+        const p = t.k / 10, th = [t.N * p * p, 2 * p * (1 - p) * t.N, t.N * (1 - p) * (1 - p)];
+        return t.u / th[0] < 0.05 && (2 * t.u) / th[1] < 0.05 && t.u / th[2] < 0.05;
+      }
       // un écart net : au moins 20 % de l'effectif théorique des hétérozygotes, sans effectif négatif ou nul
       const p = t.k / 10, th = [t.N * p * p, 2 * p * (1 - p) * t.N, t.N * (1 - p) * (1 - p)], d = t.sens * t.m * (t.N / 100);
       return th[1] + 2 * d > 0 && th[0] - d > 0 && th[2] - d > 0 && Math.abs(2 * d) / th[1] >= 0.2;
@@ -116,7 +120,7 @@ const ex2 = {
     const concl = eq
       ? [opt("Équilibre : observés proches des théoriques", true),
         opt(`Équilibre : la somme ${I("p")} + ${I("q")} vaut bien 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
-        opt(`Pas d’équilibre : ${sens < 0 ? "moins" : "plus"} d’hétérozygotes que prévu`, false, "Tu as pris un écart de quelques unités pour une rupture de l’équilibre. Sur plusieurs milliers d’individus, un si petit écart ne change rien à la conclusion.", "petit écart pris pour une rupture"),
+        opt(`Pas d’équilibre : ${sens < 0 ? "moins" : "plus"} d’hétérozygotes que prévu`, false, `Tu as pris un écart de quelques unités pour une rupture de l’équilibre. Sur ${sc(N)} individus, un écart de quelques unités sur chaque classe est très faible : la conclusion reste l’équilibre.`, "petit écart pris pour une rupture"),
         opt(`Pas d’équilibre : ${I("p")} et ${I("q")} ne sont pas égaux`, false, `Tu as cru que l’équilibre demande p = q. Une population à l’équilibre peut avoir p = ${fl(p)} : le test compare observés et théoriques.`, "équilibre pris pour p = q")]
       : [opt(`Pas d’équilibre : ${sens < 0 ? "moins" : "plus"} d’hétérozygotes que prévu`, true),
         opt(`Équilibre : la somme ${I("p")} + ${I("q")} vaut bien 1`, false, "Tu as pris p + q = 1 pour un test. Cette égalité est vraie dans toute population à deux allèles, à l’équilibre ou non.", "p + q = 1 pris pour un test"),
