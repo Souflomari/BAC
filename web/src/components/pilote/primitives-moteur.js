@@ -165,7 +165,7 @@ const STEPS=[
     apres:{tex:[[R`\left(-\dfrac1x\right)'=\dfrac1{x^{2}}`,'(−1/x)′ = 1/x²']],html:`(ln ${x2})′ = 2/${x_}, pas 1/${x2}.`}}},
 {cle:'table-nom',beat:4,scene:'aire',set:FAMFIN('inv2'),d:1,sujet:'la table des primitives usuelles',
   text:['Voici les primitives usuelles, chacune sur un intervalle où la fonction est définie.',`Sur ${CT}, sauf pour 1/${x_}, 1/√${x_} et ${sup(x_,I('n'))} avec ${I('n')} ≤ −2 : sur ]0 ; +∞[ ou sur ]−∞ ; 0[.`,{t:'Une primitive se vérifie en la dérivant.',fort:true}],
-  tex:[[R`\def\arraystretch{2.2}\begin{array}{ll} f(x) & \text{une primitive de }f\\ \hline a & ax\\ x^{n}\ (n\neq-1) & \dfrac{x^{n+1}}{n+1}\\ \dfrac1x & \ln x\\ \dfrac1{\sqrt{x}} & 2\sqrt{x}\\ e^{x} & e^{x}\\ \cos x & \sin x\\ \sin x & -\cos x \end{array}`,'a → ax ; xⁿ → xⁿ⁺¹/(n + 1) ; 1/x → ln x ; 1/√x → 2√x ; eˣ → eˣ ; cos x → sin x ; sin x → −cos x']]},
+  tex:[[R`\begin{array}{ll} f(x) & \text{une primitive de }f\\[13pt]\hline a & ax\\[13pt] x^{n}\ (n\neq-1) & \dfrac{x^{n+1}}{n+1}\\[13pt] \dfrac1x & \ln x\\[13pt] \dfrac1{\sqrt{x}} & 2\sqrt{x}\\[13pt] e^{x} & e^{x}\\[13pt] \cos x & \sin x\\[13pt] \sin x & -\cos x \end{array}`,'a → ax ; xⁿ → xⁿ⁺¹/(n + 1) ; 1/x → ln x ; 1/√x → 2√x ; eˣ → eˣ ; cos x → sin x ; sin x → −cos x']]},
 {cle:'uprime-un',beat:4,scene:'aire',set:FAM('up3'),d:1,sujet:'la primitive de u′uⁿ',
   text:[{t:`Une primitive de ${m('f(x)=2x(x^{2}+1)^{3}','f(x) = 2x(x² + 1)³')} ? On pose :`,fort:true}],
   tex:[[R`u(x)=x^{2}+1`,'u(x) = x² + 1']],
@@ -177,7 +177,7 @@ const STEPS=[
     apres:{html:`2${x_} est ${u_}′, avec ${u_} = ${x2} + 1 : ${f_} = ${u_}′${u_}³.`}}},
 {cle:'formules-nom',beat:4,scene:'aire',set:FAMFIN('up3'),d:1,sujet:'les formules de primitives lues à l’envers',
   text:['Chaque ligne est une dérivée de la table du début, lue à l’envers.',`Sur un intervalle où ${u_} ne s’annule pas (${u_} > 0 pour √${u_}).`,{t:`Repère ${u_}, vérifie que ${u_}′ est là, ajuste la constante.`,fort:true}],
-  tex:[[R`\def\arraystretch{2.2}\begin{array}{ll} u'u^{n}\ (n\neq-1) & \dfrac{u^{n+1}}{n+1}\\ \dfrac{u'}{u^{2}} & -\dfrac1u\\ \dfrac{u'}{u} & \ln|u|\\ \dfrac{u'}{\sqrt{u}} & 2\sqrt{u}\\ u'e^{u} & e^{u}\\ u'\cos u & \sin u\\ u'\sin u & -\cos u \end{array}`,'u′uⁿ → uⁿ⁺¹/(n + 1) ; u′/u² → −1/u ; u′/u → ln|u| ; u′/√u → 2√u ; u′eᵘ → eᵘ ; u′ cos u → sin u ; u′ sin u → −cos u']]},
+  tex:[[R`\begin{array}{ll} u'u^{n}\ (n\neq-1) & \dfrac{u^{n+1}}{n+1}\\[13pt] \dfrac{u'}{u^{2}} & -\dfrac1u\\[13pt] \dfrac{u'}{u} & \ln|u|\\[13pt] \dfrac{u'}{\sqrt{u}} & 2\sqrt{u}\\[13pt] u'e^{u} & e^{u}\\[13pt] u'\cos u & \sin u\\[13pt] u'\sin u & -\cos u \end{array}`,'u′uⁿ → uⁿ⁺¹/(n + 1) ; u′/u² → −1/u ; u′/u → ln|u| ; u′/√u → 2√u ; u′eᵘ → eᵘ ; u′ cos u → sin u ; u′ sin u → −cos u']]},
 {cle:'uprime-u',beat:4,scene:'aire',set:FAM('inv3'),d:1,sujet:'la primitive de u′/u et le domaine',
   text:[{t:`Une primitive de ${fx_} = 1/(${x_} − 3) sur ]−∞ ; 3[ ?`,fort:true}],
   pari:{...VF([

@@ -266,7 +266,7 @@ const LIST = {
         tx: [TX("*g*", "c1", { at: [0.3, T.gB(0.3)], dx: 16, dy: -8, anc: "start" }), TX(`∫_{1}^{4} *g*(*x*) d*x* ≈ ${z2(T.B20.v)}`, "x2", { lect: true })],
       };
     } },
-  ua: { titre: "En cm²", sous: `${NI} = ${ent(T.UA.i)} cm, ${NJ} = ${ent(T.UA.j)} cm`, xl: "", yl: "",
+  ua: { titre: "En cm²", sous: "un repère orthogonal", xl: "", yl: "",
     draw() {
       const r = [[0, 0], [T.UA.i, 0], [T.UA.i, T.UA.j], [0, T.UA.j]];
       return {
