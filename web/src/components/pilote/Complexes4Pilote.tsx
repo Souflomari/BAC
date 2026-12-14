@@ -39,7 +39,7 @@ export function Complexes4Pilote() {
             ou la cocyclicité de quatre points dans un quotient.
           </li>
           <li>
-            <b>Au bac.</b> SM 2021 commenté, SM 2024 en rattrapage à compléter, et la question de SM 2023 qui ferme l’énigme.
+            <b>Au bac.</b> SM 2021 commenté, SM 2017 à compléter, et la question de SM 2023 qui ferme l’énigme.
             Suite de la leçon sur Euler et la linéarisation.
           </li>
         </>

@@ -62,12 +62,12 @@ l. 109-118), pages 4 et 5 (champ `page`).
 | `sm 2.2.4` (**partiel** : formules de transformations et développement ; la linéarisation est à `complexes-3`) | 4 | « Utiliser les nombres complexes dans le calcul trigonométrique (formules de transformations, linéarisation et développement). » | `developper`, `moitie`, `transformation`, `difference` ; G2 |
 | `sm 2.2.7` | 4 | « Résoudre des équations du type z^n = a et reconnaitre l'interprétation géométrique de l'ensemble de ses solutions. » | `polygone-pari`, `polygone-curseur`, `racines-unite`, `racines-j`, `racines-a`, `rappel` ; G1 |
 | `sm 2.2.8` | 5 | « Déterminer les expressions complexes des transformations usuelles et de leurs composées (composée de deux rotations, composée d'une rotation et d'une translation, composée d'une homothétie et d'une translation et composée d'une rotation et d'une homothétie). » | `composee-regle`, `composee-rot`, `composee-trans`, `composee-homo`, `q2` ; G3 |
-| `sm 2.2.9` | 5 | « Utiliser les expressions complexes des transformations usuelles pour l'étude de situations géométriques. » | `centre-deux-points`, `bac`, `bac-a`, `bac-2` ; G3 |
+| `sm 2.2.9` | 5 | « Utiliser les expressions complexes des transformations usuelles pour l'étude de situations géométriques. » | `centre-deux-points`, `bac`, `bac-a`, `bac-2`, `bac-2-b` ; G3 |
 | `sm 2.2.10` | 5 | « Utiliser les nombres complexes dans la résolution de problèmes géométriques. » | `retour`, `angle-droit`, `cocyclique`, `bac-a-2`, `bac-2-c`, `q1` ; G4 |
 
 **`retour` n'est pas étiqueté `sm 2.2.7`** : SM 2023, 3)a) ne résout aucune équation zⁿ = a ; on y lit l'argument de uⁿ
-(Moivre, `2.2.1`) et un alignement (`2.2.2`), dans un problème géométrique (`2.2.10`). **`bac-2-b` est du calcul
-algébrique** (`2.2.1`) ; la cocyclicité (`2.2.2`) se joue à `bac-2-c`.
+(Moivre, `2.2.1`) et un alignement (`2.2.2`), dans un problème géométrique (`2.2.10`). **`bac-2` et `bac-2-b` portent
+`2.2.9`** (le centre et l'écriture d'une rotation) ; l'alignement et le cercle de diamètre (`2.2.2`, `2.2.10`) se jouent à `bac-2-c`.
 
 **Les quatre composées du cadre** sont toutes montrées : deux rotations (`composee-rot`), une rotation et une
 translation (`composee-trans`), une homothétie et une translation (l'`apres` de `composee-trans`, avec un
@@ -115,7 +115,7 @@ dit dans le texte), le barycentre vectoriel (`barycentre`, dit dans le texte).
 | `complexes-4` | **jamais affichée** (route SM) | les 34 étapes |
 | Capacités | aucune | `sm 2.2.1` (partiel), `2.2.2` (partiel), `2.2.3`, `2.2.4` (partiel), `2.2.7` à `2.2.10` |
 | Étapes réservées | sans objet | aucune : toute la leçon est SM |
-| Bac affiché | sans objet | SM 2021 (§7.1) ; SM 2024 rattrapage (§7.2) ; SM 2023, 3)a), au retour |
+| Bac affiché | sans objet | SM 2021 (§7.1) ; SM 2017 (§7.2) ; SM 2023, 3)a), au retour |
 | Gabarits | aucun | les cinq, `filieres: ['SM']` |
 
 **Ce que voit un élève de PC ou de SVT** : rien de cette leçon, si la liste du tableau de bord ne la propose qu'en
@@ -162,7 +162,7 @@ puis une translation : une homothétie de même rapport → 14. une rotation et 
 z′ − ω = ke^{iθ}(z − ω) ; de centres différents : z″ = az + b, centre b/(1 − a) → 15. le centre d'une rotation qui envoie B sur A → 16. (z − a)/(z − b) imaginaire
 pur : le cercle de diamètre [AB] → 17. quatre points cocycliques : un quotient de deux quotients réel → 18. le
 barycentre : g = (αa + βb)/(α + β) → 19. au bac : deux centres de rotation et un cercle (SM 2021), une rotation,
-une homothétie et quatre points cocycliques (SM 2024 rattrapage).
+un point fixe, une rotation et un alignement qui donne un cercle (SM 2017).
 
 **Une lettre par objet** : z = ρe^{iα} l'inconnue de zⁿ = a, et a = Re^{iΦ} son second membre (comme `lesson.md`
 R4) ; θ l'angle de 1 + e^{iθ} ; x et y les angles des formules de transformation (pas p et q, qui sont des affixes
@@ -191,7 +191,7 @@ la droite ?). Le pari de l'énigme revient deux fois : à `racines-unite` (le co
 0 à n − 1) et à `rappel` (les seules réelles).
 
 **Hors figure** : `developper` sur `onde` ; les parties 5 et 6 sur `plan`, d'autres configurations ; le bac sur
-`plan`, vues `b21` et `b24`.
+`plan`, vues `b21` et `b17`.
 
 ### 3.2 Les parties (`BEATS`)
 
@@ -247,10 +247,10 @@ partagée, seul l'élément caractéristique décide).
   5π/3) ; l'`apres` dit l'équivalence quand elle sert (« e^{−iπ/3} = e^{i5π/3} »).
 - Le module de a est écrit R^{1/n} dans la formule, ∛8 = 2 dans l'exemple (puissances réelles : `sm 1.3.15`).
 - Un angle négatif : `-\dfrac{\pi}{3}` dans KaTeX, et entre parenthèses après « d'angle » :
-  « d'angle $\left(-\dfrac{\pi}{3}\right)$ », comme les sujets (SM 2021 l. 249, SM 2024 rattrapage l. 169 du fichier du sas ; SM 2018 l. 320, source retypée, écrit
+  « d'angle $\left(-\dfrac{\pi}{3}\right)$ », comme les sujets (SM 2021 l. 249 ; SM 2018 l. 320, source retypée, écrit
   « d'angle $-\dfrac{\pi}{2}$ » sans parenthèses) ;
   `e^{-i\frac{\pi}{3}}` en exposant, U+2212 dans le SVG. Concerne `composee-rot`, `composee-homo` (`apres`),
-  `bac-2` (cité) et G3.
+  et G3 (SM 2017 n'en contient pas).
 - Vecteurs : AB⃗ en html, `\overrightarrow{AB}` en KaTeX. L'angle vu de M s'écrit (MB⃗, MA⃗), dans l'ordre du quotient
   (z − a)/(z − b).
 - 390 px : les dérivations longues (`bac-a`, 5 lignes ; `bac-a-2`, une ligne et la question) en lignes courtes ; les énoncés en `html` ; les options de
@@ -271,12 +271,12 @@ et cercles de listes fermées, chacun avec son groupe `g` (il paraît quand `pv 
 halo des étiquettes, le masquage d'une graduation sous un point posé sur l'axe. **Ce qui s'ajoute, copié de
 `complexes-2-scenes-b.js`** : (1) le geste `rot` (paramètres `rc`, `rth`, `rk`, `u`, `mlab`, `seg`, `eq` : un point
 tourne autour d'un centre, d'un angle et d'un rapport donnés, avec sa trace en pointillés et l'équerre pour ±π/2),
-pour `centre-deux-points`, `composee-homo`, `composee-trans` et `bac-2` ; (2) les arcs d'angle (`arcs`, `ar`, avec leur
+pour `centre-deux-points`, `composee-homo`, `composee-trans` et `bac-2-b` ; (2) les arcs d'angle (`arcs`, `ar`, avec leur
 étiquette), pour l'énigme, `moitie`, `transformation`, `difference` (l'équerre), `cocyclique` ; (3) la spirale des puissances (`spir`, de −1 à
 12), dont la liste `SPIR` devient u^k, k de 0 à 12, pour `retour`. **Ce qui change de taille** : 13 emplacements de
 points au lieu de 6 (le polygone à 12 côtés et son point 1 ; les sept points du bac 2021), 12 segments au lieu
 de 8 (ses côtés). **Vues** : `u` (cercle de rayon 1), `r2` (rayon 2, `racines-a`), `sp` (spirale, rayon 1,6),
-`tr` (composées), `med` (`angle-droit`, `cocyclique`), `bar`, `b21`, `b24` (§9.1).
+`tr` (composées), `med` (`angle-droit`, `cocyclique`), `bar`, `b21`, `b17` (§9.1 : x de −0,8 à 1,8, y de −0,5 à 1,5).
 
 **Le curseur de `polygone-curseur`** : le contrôle `n` de `complexes-3-moteur.js` (l. 335-353), copié ; ses crans
 deviennent la liste {2, 3, 4, 6, 8, 12} et il règle `pts` et `segs` de la scène `plan` (clés `r2` à `r12`), au lieu
@@ -288,8 +288,8 @@ ni le cercle de rayon 2 ni les solutions ; `moitie`, `moitie-signe`, `transforma
 ni arc ; `difference` n'a ni corde ni équerre ; `polygone-curseur` affiche le nombre de points, jamais un angle ni
 une formule ; `rappel` vide le cercle ; `retour` n'a ni spirale ni droite ; `composee-rot` ne place pas les images ;
 `composee-trans` ne marque pas le centre ; `centre-deux-points` ne place pas P ; `angle-droit` n'a ni M ni cercle ;
-`cocyclique` n'a ni arc ni cercle ; `barycentre` ne place pas G ; `bac-2` ne place pas M₃ ; `bac-2-c` ne place pas
-M₄ et ne trace pas le cercle. Règles 08 §3 : positions calculées, 11 px au moins à 390 px, un seul accent.
+`cocyclique` n'a ni arc ni cercle ; `barycentre` ne place pas G ; `bac-2` ne trace aucun rayon ; `bac-2-b` ne fait pas
+tourner M₂ ; `bac-2-c` ne trace ni le cercle ni l'angle droit. Règles 08 §3 : positions calculées, 11 px au moins à 390 px, un seul accent.
 
 ---
 
@@ -357,7 +357,7 @@ Capacités entre parenthèses (toutes `sm`).
 | 21 `cocyclique` · D puis Q (2.2.2, 2.2.10) | vue `med` ; A(−1), B(1 + 2i), C(3), D(1 − 2i), **ni arc ni cercle** ; sous-titre « Quatre points ». Texte : « Rappel de géométrie : quatre points A, B, C, D, avec A, B, C non alignés, sont [[cocycliques\|cocycliques]] si et seulement si C et D voient [AB] sous des angles égaux, à π près. » `deriv` : 1. (CB⃗, CA⃗) ≡ arg((a − c)/(b − c)) et (DB⃗, DA⃗) ≡ arg((a − d)/(b − d)) [2π] · r : le quotient lu au sommet ; 2. (DB⃗, DA⃗) − (CB⃗, CA⃗) ≡ arg[((a − d)/(b − d)) ÷ ((a − c)/(b − c))] [2π] · r : la règle du quotient | `reveal` : les arcs en C et en D, π/4 tous deux, puis le cercle de centre 1 et de rayon 2 ; `apres` : « Ici (a − c)/(b − c) = 1 + i et (a − d)/(b − d) = (1 + i)/2 : le quotient vaut ½, réel. Un réel non nul : cocycliques, ou alignés ; A, B, C ne l'étant pas, les quatre points sont sur un cercle. » ; `fort` : « Cocycliques ⇔ ((a − d)/(b − d)) ÷ ((a − c)/(b − c)) réel, A, B, C non alignés. » | « A, B, C, D cocycliques ⇔ ce nombre est… » ✓ « un réel non nul » · ✗ « un imaginaire pur non nul » (+k1 : angle nul et angle droit confondus) · ✗ « de module 1 » (I-mlect : le module lu à la place de l'argument). Indices : (imaginaire pur) « Deux angles égaux à π près : leur différence vaut 0 ou π. Quel nombre a pour argument 0 ou π ? » ; (module 1) « Le module d'un quotient compare des longueurs. Ici, on compare des angles : qui les porte ? » |
 | 22 `barycentre` · D puis Q (2.2.2) | vue `bar` ; A(2i), B(4) ; sous-titre « Des points pondérés ». Texte : « G est le [[barycentre\|barycentre]] des points pondérés (A, 1) et (B, 3) : GA⃗ + 3GB⃗ = 0⃗. » `deriv` : 1. (a − g) + 3(b − g) = 0 · r : l'affixe d'un vecteur, l'extrémité moins l'origine | `reveal` : G sur [AB], aux trois quarts depuis A ; `apres.tex` : g = (αa + βb)/(α + β), α + β ≠ 0 ; `html` : « Pour trois points de même poids, g = (a + b + c)/3 : le centre du triangle des racines cubiques de l'unité est (1 + j + j²)/3 = 0, le point O. » | « g = ? » ✓ 3 + ½i · ✗ 1 + (3/2)i (+b1 : les poids échangés) · ✗ 6 + i (+b2 : divisé par 2, comme pour un milieu). Indices : (1 + (3/2)i) « Le poids 3 est celui de B : quelle affixe est multipliée par 3 ? » ; (6 + i) « 4g = a + 3b : par quoi divise-t-on ? » |
 
-### Partie 7 · Au bac (§7 ; scène `plan`, vues `b21` puis `b24` ; l'énoncé dans le panneau)
+### Partie 7 · Au bac (§7 ; scène `plan`, vues `b21` puis `b17` ; l'énoncé dans le panneau)
 
 | Clé | Avant | Après | Options |
 |---|---|---|---|
@@ -365,9 +365,9 @@ Capacités entre parenthèses (toutes `sm`).
 | 24 `bac-a` · D commenté (2.2.2, 2.2.9) | les lignes 1 à 5 du §7.1 (2)b) et 2)c)) ; D, P, Q paraissent avec elles | | (sans action) |
 | 25 `bac-a-2` · D puis Q (2.2.2, 2.2.10) | 3)b) citée ; la ligne 6 du §7.1 (2(q − k) = i × 2(p − k)) ; K paraît. Texte : « Pour 3)b), quatre points : K et D, vus depuis [PQ]. » | `reveal` : le cercle de diamètre [PQ] ; `apres` : les lignes 7 et 8 du §7.1 | « Ligne 7 : quel nombre, et que doit-il être ? » ✓ « ((p − k)/(q − k)) ÷ ((p − d)/(q − d)), réel » · ✗ « ((p − k)/(q − k)) ÷ ((p − d)/(q − d)), imaginaire pur » (+k1, principal) · ✗ « (p − k)/(q − k) − (p − d)/(q − d), nul » (+q1 : deux angles égaux traduits par deux quotients égaux ; ici −2i ≠ 0, la copie conclurait à tort). Vote : le quotient de quotients deux fois, aucune propriété deux fois : « réel » décide. Indices : (+k1) « Deux angles égaux à π près : leur différence a pour mesure 0 ou π. Quel nombre a cet argument ? » ; (+q1) « Deux quotients égaux ont même argument et même module : ici, compare-t-on aussi des longueurs ? » |
 | 26 `bac-copie` · `html` | la rédaction de 2)b), 2)c), 3)b) ; « Barème du sujet : 2)b) 0,5 ; 2)c) 0,5 ; 3)b) 0,5. » | | (sans action) |
-| 27 `bac-2` · Q (2.2.9) | « Sujet SM 2024, session de rattrapage, exercice 3, partie II » ; énoncé cité (§7.2) ; scène vue `b24`, M₁ et M₂, « figure tracée pour m = 1 » ; texte « 1), premier nombre. » | `reveal` : M₃(2i) et l'équerre en M₂ ; `apres` : « z₃ − z₂ = −i(0 − z₂) = iz₂, donc z₃ = (1 + i)z₂ = (1 + i)²m = 2im. Et z₄ = km. » | « z₃ = ? » ✓ 2im · ✗ 2m (I-sens, principal : l'angle (−π/2) pris dans l'autre sens) · ✗ (−1 + i)m (I-const : z₂ oublié en isolant z₃, z₃ = iz₂). Indices : (2m) « e^{−iπ/2} = cos(π/2) − i sin(π/2) = ? » ; ((−1 + i)m) « La rotation donne z₃ − z₂ : que vaut z₃ ? » |
-| 28 `bac-2-b` · Q (2.2.1) | 2) citée ; la ligne écrite : (z₄ − z₂)/(z₄ − z₁) = (km − m − im)/(km − m) = (k − 1 − i)/(k − 1). Texte : « Le second facteur : (z₃ − z₁)/(z₃ − z₂) = (2i − 1)/(i − 1). » | `apres.tex` : produit = (k − 1 − i)(3 − i)/(2(k − 1)) = ((3k − 4) − i(k + 2))/(2(k − 1)) ; « Barème du sujet : 0,75. » | « (2i − 1)/(i − 1) = ? » ✓ (3 − i)/2 · ✗ 3 − i (+n2 : multiplié par le conjugué sans diviser par \|i − 1\|² = 2) · ✗ (3 + i)/5 (+f : la fraction renversée). Indices : (3 − i) « Après avoir multiplié par le conjugué, par quoi divise-t-on ? » ; ((3 + i)/5) « Quel nombre est au dénominateur : i − 1 ou 2i − 1 ? » |
-| 29 `bac-2-c` · Q (2.2.2, 2.2.10) | 3) citée (elle contient « k = −2 » : la question porte donc sur le geste, que l'énoncé ne donne pas, et non sur la valeur) ; la ligne R = ((3k − 4) − i(k + 2))/(2(k − 1)). Texte : « M₁, M₂, M₃ ne sont pas alignés : (z₃ − z₁)/(z₂ − z₁) = 2 + i n'est pas réel. » | `reveal` : pour k = −2, M₄(−2), puis le cercle par les quatre points ; `apres` : « R réel ⇔ k + 2 = 0 ⇔ k = −2 : c'est la valeur du sujet. Alors R = 5/3. Barème du sujet : 0,75. » | « Que doit vérifier R ? » ✓ « R réel : k + 2 = 0 » · ✗ « R imaginaire pur : 3k − 4 = 0 » (+k1, principal) · ✗ « \|R\| = 1 » (I-mlect : le module lu à la place de l'argument). Remplacer k par −2 dans chaque option est un contrôle légitime, qui demande de connaître R ; il ne lit pas la réponse sur l'écran. Indices : (+k1) « Cocycliques : deux angles égaux à π près. Quel nombre a pour argument 0 ou π ? » ; (I-mlect) « Le module compare des longueurs. Ici, on compare des angles : qui les porte ? » |
+| 27 `bac-2` · Q (2.2.9) | « Sujet SM 2017, session normale, exercice 2, partie 2 : 1)a) et 1)b) (0,25 + 0,5) » ; énoncé cité (§7.2) ; scène vue `b17`, Ω, M₁ et M₂, « figure tracée pour m = −0,2 + 0,6 i ». Texte : « 1)a) est supposée faite. Pour 1)b), on commence par ω. » | `reveal` : les segments ΩM₂ et ΩM₁ (aucun angle) ; `apres` : « ω = iω + 1 ⇔ ω(1 − i) = 1, donc ω = 1/(1 − i) = (1 + i)/2 : c'est le ω du sujet, le point fixe de z ↦ iz + 1. » | « Que vérifie ω ? » ✓ ω(1 − i) = 1 · ✗ ω(1 + i) = 1 (I-sens, principal : l'angle pris dans l'autre sens, point fixe de z ↦ −iz + 1 ; pour ω = (1 + i)/2, ω(1 + i) = i) · ✗ ω(1 − i) = −1 (signe du terme constant inversé, `cx4.composee-terme-constant` : ω = iω − 1). Les trois options sont des égalités chiffrées de même forme, aucune ne copie « z₁ = iz₂ + 1 » de l'énoncé : le point fixe s'obtient en résolvant. Indices : (sens) « Le coefficient de z₂ dans 1)a) est i : quel coefficient multiplie ω dans l'égalité du point fixe ? » ; (signe) « ω = iω + 1 : quel signe prend le terme constant en passant iω de l'autre côté ? » |
+| 28 `bac-2-b` · Q (2.2.9) | mêmes questions citées ; scène : les segments déjà posés, le geste prêt (u = 0). Texte : « On a ω = iω + 1. Pour 1)b) : M₁ est l'image de M₂ par la rotation de centre Ω. » | `reveal` : M₂ tourne autour de Ω jusqu'à M₁, l'équerre en Ω ; `apres.tex` : z₁ − ω = (iz₂ + 1) − (iω + 1) = i(z₂ − ω) ; « Le coefficient est i = e^{iπ/2} : M₁ est l'image de M₂ par la rotation de centre Ω et d'angle π/2. Barème du sujet : 0,5. » | « L'égalité qui traduit 1)b) ? » ✓ z₁ − ω = i(z₂ − ω) · ✗ z₂ − ω = i(z₁ − ω) (+g1, `cx4.rotation-image-antecedent` : image et antécédent échangés) · ✗ z₁ − ω = −i(z₂ − ω) (I-sens, `cx4.composee-sens`). Le texte ne donne ni le rôle de z′ ni le coefficient. Indices : (+g1) « M₁ est l'image de M₂ : lequel joue le rôle de z′, l'image ? » ; (sens) « e^{iπ/2} = cos(π/2) + i sin(π/2) = ? » |
+| 29 `bac-2-c` · Q (2.2.2, 2.2.10) | 2) citée (2.a et 2.b) ; scène : A, B, M, M₁, M₂ et le segment [MM₂] (qui passe par M₁), « figure tracée pour m = −0,2 + 0,6 i », note de l'énoncé « pour lequel M, M₁ et M₂ sont alignés ». Texte : « 2)a) est supposée faite. Pour 2)b), on traduit d'abord l'alignement de M, M₁ et M₂ sur le quotient de 2)a). » Ni le cercle, ni l'angle droit, ni les segments MA et MB. | `reveal` : MA, MB, l'équerre en M, puis le cercle (Γ) ; `apres` : « i(m − 1)/(m − i) réel, donc (m − 1)/(m − i) imaginaire pur, non nul car m ≠ 1. Or (m − 1)/(m − i) = (m − a)/(m − b) avec a = 1 et b = i : l'angle en M est droit, et M est sur le cercle de diamètre [AB]. Ici (m − 1)/(m − i) = −3i, et le quotient de 2)a) vaut 3. Barème du sujet : 0,5. » | « L'alignement de M, M₁ et M₂ se traduit par : » ✓ i(m − 1)/(m − i) réel · ✗ i(m − 1)/(m − i) imaginaire pur (+k1, principal : alignés et perpendiculaires confondus ; la conclusion du sujet, un cercle de diamètre, l'appelle : c'est le piège voulu) · ✗ i(m − 1)/(m − i) de module 1 (I-mlect). Indices : (+k1) « Alignés : l'angle en M entre MM₁ et MM₂ vaut 0 ou π. Quel nombre a cet argument ? » ; (I-mlect) « Le module compare des longueurs. Ici, on compare des directions : qui les porte ? » |
 
 ### Partie 8 · Bilan (scènes `quiz`, `end`)
 
@@ -501,12 +501,12 @@ la leçon.**
 | I-mp | l'angle moitié perdu : l'argument redevient θ | items `angle-moitie-perdu` | `moitie` (3), `transformation` (2cos(x + y)cos(x − y), principal) ; G2 |
 | I-pc | une puissance confondue avec un angle multiple (Re(z³) pris pour (Re z)³) | items `puissance-confondue-angle-multiple` | `developper` (cos³x) ; G2 |
 | I-centre | la transformation écrite centrée en O | items `transformation-centre-oublie` | `composee-rot` (vecteur d'affixe 0), `composee-trans` (centre O, principal), `q2` (centre O) ; G3 |
-| I-sens | e^{−iθ} pris pour e^{iθ} | items `rotation-sens-inverse` | `composee-rot` (1 − √3 i, principal), `bac-2` (2m, principal) ; G3 |
-| I-const | en isolant z′, le terme constant oublié | items `ecriture-complexe-oubli-constante` | `centre-deux-points` (a = i(b − p)), `bac-2` ((−1 + i)m, soit z₃ = iz₂) ; G3 |
+| I-sens | e^{−iθ} pris pour e^{iθ} | items `rotation-sens-inverse` | `composee-rot` (1 − √3 i, principal), `bac-2` (ω(1 + i) = 1, principal), `bac-2-b` (−i) ; G3 |
+| I-const | en isolant z′, le terme constant oublié | items `ecriture-complexe-oubli-constante` | `centre-deux-points` (a = i(b − p)), `bac-2` (ω(1 − i) = −1 : signe du terme constant inversé) ; G3 |
 | I-roles | rôles du module et de l'argument intervertis | items `similitude-module-argument-roles` ; bible B-3 | `composee-regle` (angles multipliés) ; G3 |
 | I-homc | le complexe pris tel quel comme rapport d'homothétie | items `homothetie-rapport-complexe` ; bible B-3 | `q2` (l'erreur de la copie, principal) ; G3 |
 | I-lieu | les lieux confondus : médiatrice, cercle, droite | items `ensemble-points-locus-confondu` | `angle-droit` (deux faces, principal), `q3` (deux faces, principal) ; G4 |
-| I-mlect | le module lu à la place de l'argument | items `lecture-w-module-argument` | `cocyclique` (module 1), `bac-2-c` (\|R\| = 1), `q1` (module 1) ; G4 |
+| I-mlect | le module lu à la place de l'argument | items `lecture-w-module-argument` | `cocyclique` (module 1), `bac-2-c` (module 1), `q1` (module 1) ; G4 |
 | I-e | les modules additionnés | items `produit-modules-additionnes` | `composee-regle` (rapports additionnés, principal), `moitie` (module 2), `q4` (module 2) ; G2, G3 |
 | I-d | cos et sin intervertis (partie réelle et partie imaginaire) | items, via `complexes-2` | `transformation` (2sin…cos) ; G2 |
 | I-moiv | Moivre mal appliqué (module multiplié, argument divisé) | items `moivre-module-multiplie`, `moivre-argument-mal-transforme` | `sav-test` (deux faces) ; G1 |
@@ -525,21 +525,21 @@ la leçon.**
 | +c2 | le signe d'un rapport négatif perdu en composant | ajoutée | `composee-homo` (2i, principal) ; G3 |
 | +c3 | composer pris pour additionner les coefficients | ajoutée ; voisine de I-e | `composee-homo` (−2 + i) ; G3 |
 | +g1 | image et antécédent échangés dans l'écriture d'une rotation | ajoutée (forme SM 2021 2)a), SM 2020 II.2.a) | `centre-deux-points` (principal) ; G3 |
-| +k1 | réel et imaginaire pur confondus (aligné et perpendiculaire, cocyclique et angle droit) | ajoutée | `retour` (6), `cocyclique` (principal), `bac-a-2` (principal), `bac-2-c` (R imaginaire pur, principal), `q1` ; G4 |
+| +k1 | réel et imaginaire pur confondus (aligné et perpendiculaire, cocyclique et angle droit) | ajoutée | `retour` (6), `cocyclique` (principal), `bac-a-2` (principal), `bac-2-c` (i(m − 1)/(m − i) imaginaire pur, principal), `q1` ; G4 |
 | +k4 | cocycliques conclu sans exclure l'alignement | ajoutée | `q1` (l'erreur de la copie, principal) ; dit aussi dans le texte de `bac-2-c` et la ligne 8 de `bac-a-2` ; G4 |
 | +q1 | deux angles égaux traduits par deux quotients égaux (le module oublié) | ajoutée | `bac-a-2` |
 | +b1 | les poids échangés | ajoutée | `barycentre` (principal) ; G5 |
 | +b2 | division par 2 (ou par le nombre de points) au lieu de la somme des poids | ajoutée | `barycentre` (6 + i) ; G5 |
 | +e11 | attaquer de front ce que le sujet fait déduire | `complexes-3` | `bac` (principal) |
 | +e15 | un cas particulier pris pour une preuve | ajoutée (les valeurs de 1)b) du même sujet tentent) | `bac` |
-| +n2 | un quotient multiplié par le conjugué sans diviser par le module au carré | `complexes-2` (`nature`, leurre « faux2 ») | `bac-2-b` (principal) ; G4 |
-| +f | la fraction renversée | `complexes-2` (`nature`, leurre « faux1 ») | `bac-2-b` |
+| +n2 | un quotient multiplié par le conjugué sans diviser par le module au carré | `complexes-2` (`nature`, leurre « faux2 ») | `bac-2-b` (retiré avec l'exemple SM 2024 r, §7.2 bis) ; G4 |
+| +f | la fraction renversée | `complexes-2` (`nature`, leurre « faux1 ») | `bac-2-b` (retiré, §7.2 bis) |
 
 **Un leurre principal par question** : `sav-test` I-moiv, `racines-unite` I-pas, `racines-j` +t1, `racines-a` +r1,
 `developper` +d1, `moitie` B-1, `moitie-signe` I-sgn, `transformation` I-mp, `difference` +e2, `rappel` I-pas,
 `retour` B-2, `composee-regle` I-e, `composee-rot` I-sens, `composee-trans` I-centre, `composee-homo` +c2,
 `centre-deux-points` +g1, `angle-droit` I-lieu, `cocyclique` +k1, `barycentre` +b1, `bac` +e11, `bac-a-2` +k1,
-`bac-2` I-sens, `bac-2-b` +n2, `bac-2-c` +k1, `q1` +k4, `q2` I-homc, `q3` I-lieu, `q4` I-sgn. Le pari de prédiction
+`bac-2` I-sens, `bac-2-b` I-sens (+g1 en second), `bac-2-c` +k1, `q1` +k4, `q2` I-homc, `q3` I-lieu, `q4` I-sgn. Le pari de prédiction
 `polygone-pari` : I-cr. (+k1 est principal quatre fois : c'est la confusion que la cocyclicité, cinq sessions sur
 neuf, rend coûteuse.)
 
@@ -561,7 +561,7 @@ de transformation n'est demandée **comme formule**, mais le geste l'est : SM 20
 forme exponentielle des solutions c = i − e^{iπ/3} et a + b = i + e^{iπ/3}, soit 2sin(π/12)e^{i11π/12} (la
 différence, avec le facteur 2i) et 2cos(π/12)e^{i5π/12} (la somme) [DÉDUIT par le calcul, §9.1] ; SM 2020, II.2.b
 (l. 82, 0,5) fait montrer q = m√2 sin(7π/12), du même geste [DÉDUIT]. **Ce qu'on trouve** : des centres de rotation
-(SM 2020 II, SM 2021 2)a)), des rotations et une homothétie appliquées à des points (SM 2024 rattrapage II), la
+(SM 2020 II, SM 2021 2)a)), des rotations et une homothétie appliquées à des points (SM 2017 partie 2, SM 2024 rattrapage II), la
 cocyclicité (SM 2017 2.c, SM 2018 II.2.b, SM 2021 3)b), SM 2024 rattrapage II.3, SM 2025 II.2.c), l'angle moitié et
 sa différence (SM 2020 I.2.b ; SM 2019 I.2.a, §9.3 point 7 ; SM 2021 1)b), fichier vérifié ; SM 2018 I.2, l. 314,
 m = i√2, **source retypée**, dont le corrigé cité au statut l. 296 donne 2√2cos(3π/8)e^{i3π/8}). Le bac de cette
@@ -607,7 +607,46 @@ l. 241 et l. 247-255 :
 - **La figure** n'est pas dans le sujet : tracée pour a = 1 + 3i, b = −2, c = 2 (trois complexes non nuls, a + b ≠ c,
   A, B, C non alignés), et l'écran le dit (décision 4).
 
-### 7.2 Le second exemple, que l'élève complète : SM 2024, session de rattrapage, exercice 3, partie II (0,75 + 0,75 + 0,75)
+### 7.2 Le second exemple, que l'élève complète : SM 2017, session normale, exercice 2, partie 2 (0,25 + 0,5 + 0,5 + 0,5)
+
+`docs/sujets/maths/nombres-complexes-2.md` l. 259-290, fichier **vérifié** (« Statut: vérifié — agent-vérificateur-adversarial,
+2026-08-06 », glyphes adjugés au zoom : Ω, π, Γ, ℂ ; formules re-dérivées). C'est le repli que ce paragraphe prévoyait :
+la branche de la leçon est publiée sur l'aperçu, et un sujet du sas (SM 2024 rattrapage) ne doit pas l'être avant la passe
+du 27 août (§9.3, point 1 ; décision 3). Texte affiché, copié de l. 272-290 (partie 1 omise : une équation du second degré,
+qui relève de `complexes`) ; chaque étape n'en montre que les questions qu'elle porte :
+
+> Soit $m$ un nombre complexe **non nul**.
+>
+> **Partie 2 :** Le plan complexe est rapporté à un repère orthonormé direct $(O,\vec{e_1},\vec{e_2})$
+>
+> On suppose que : $m \in \mathbb{C} \setminus \{0,1,i\}$ et on pose : $z_1 = \dfrac{1+i}{2}(m+1)$ et $z_2 = \dfrac{1-i}{2}(m+i)$
+>
+> On considère les points $A$, $B$, $M$, $M_1$ et $M_2$ d'affixes respectifs $1$, $i$, $m$, $z_1$ et $z_2$
+>
+> 1. a) (0,25) Vérifier que : $z_1 = iz_2 + 1$
+>    b) (0,5) Montrer que $M_1$ est l'image de $M_2$ par la rotation de centre le point $\Omega$ d'affixe $\omega = \dfrac{1+i}{2}$ et d'angle de mesure $\dfrac{\pi}{2}$
+> 2. a) (0,5) Vérifier que : $\dfrac{z_2-m}{z_1-m} = i\,\dfrac{m-1}{m-i}$
+>    b) (0,5) Montrer que si les points $M$, $M_1$ et $M_2$ sont alignés alors $M$ appartient au cercle $(\Gamma)$ de diamètre $[AB]$
+>
+> (2.c, 0,75, cocyclicité avec Ω : non citée ; le fichier la porte.)
+
+**Les trois lignes que l'élève choisit** (a) et 2.a) sont « supposées faites ») : (`bac-2`) la ligne du point fixe, 1)b) :
+Ω est fixe, ω = iω + 1, donc ω(1 − i) = 1 ; (`bac-2-b`) la ligne de l'angle, 1)b) : z₁ − ω = i(z₂ − ω), dont le
+coefficient i = e^{iπ/2} porte l'angle ; (`bac-2-c`) 2)b) : ce que traduit l'alignement de M, M₁, M₂ sur le quotient de
+2)a), c'est-à-dire i(m − 1)/(m − i) réel, d'où (m − 1)/(m − i) imaginaire pur, un angle droit en M, le cercle de
+diamètre [AB]. Le sujet donne ω et le résultat de chaque question (« Montrer que… ») : aucune question ne demande une
+valeur que l'écran affiche ; chacune demande la ligne qui mène au résultat, et les leurres sont les erreurs de cette
+ligne. **La figure** (scène `plan`, vue `b17`, aucun type nouveau) est tracée pour **m = −0,2 + 0,6 i** (hors de
+{0, 1, i} ; M, M₁, M₂ non confondus) : z₁ = 0,1 + 0,7 i, z₂ = 0,7 + 0,9 i, ω = ½ + ½ i. Pour ce m, M, M₁, M₂ sont
+alignés et M est sur le cercle de diamètre [AB] (§9.1) : l'écran dit « Figure tracée pour m = −0,2 + 0,6 i » dans la
+figure, et la note de l'énoncé ajoute, à `bac-2-c`, « pour lequel M, M₁ et M₂ sont alignés ; le sujet n'en donne pas ».
+M, A, B ne paraissent qu'à `bac-2-c` ; le cercle (Γ) et l'angle droit en M n'y paraissent qu'au `reveal`.
+
+### 7.2 bis. Pour après la passe du 27 août : SM 2024 rattrapage, partie II (note gardée, non affichée)
+
+Version écrite au premier jet, à reprendre si la passe de la règle du 2026-08-27 est faite et le fichier déplacé vers
+`docs/sujets/maths/` (décision 3). Telle qu'elle était au §7.2 :
+
 
 `docs/sujets/_incoming/maths-sm-2024-r.md` l. 145-173, « Statut: vérifié — re-fetch indépendant + re-dérivation
 (vérificateur adversarial, 2026-08-23) », converti dans la banque (`bk-2024-r-x3`) ; statut exact et réserve au
@@ -766,7 +805,19 @@ barycentre → G5.
   (p − k)/(q − k) − (p − d)/(q − d) = −i − i = −2i ≠ 0 (conclurait à tort « non cocycliques »). Cas général : i × 2(q − d) =
   i(a − b) + (a − c) = 2(p − d) ✓ et i × 2(p − k) = i(b − a) − (a − c) = 2(q − k) ✓. Vue `b21` : x de −3 à 4,5,
   y de −1 à 6,5.
-- **Bac 2024 rattrapage** : z₃ − z₂ = e^{−iπ/2}(0 − z₂) = iz₂ ; z₃ = (1 + i)z₂ = (1 + i)²m = 2im ✓. Leurres : sens
+- **Bac 2017, partie 2** (§7.2) : ω = iω + 1 ⇔ ω(1 − i) = 1 ⇔ ω = 1/(1 − i) = (1 + i)/2 ✓. Pour ω = (1 + i)/2 :
+  ω(1 − i) = (1 + i)(1 − i)/2 = 1 ✓ ; ω(1 + i) = (1 + i)²/2 = i ≠ 1 (leurre du sens) ; ω(1 − i) = 1 ≠ −1 (leurre du
+  signe). 1)a) : i(1 − i) = 1 + i, donc iz₂ + 1 = ((1 + i)m + (1 + i)i + 2)/2 = ((1 + i)m + 1 + i)/2 = (1 + i)(m + 1)/2 = z₁ ✓.
+  Rotation :
+  z₁ − ω = (iz₂ + 1) − (iω + 1) = i(z₂ − ω) ✓. Figure m = −0,2 + 0,6 i : z₁ = (1 + i)(0,8 + 0,6 i)/2 = (0,2 + 1,4 i)/2 =
+  0,1 + 0,7 i ; z₂ = (1 − i)(−0,2 + 1,6 i)/2 = (1,4 + 1,8 i)/2 = 0,7 + 0,9 i ; z₁ − ω = −0,4 + 0,2 i = i(0,2 + 0,4 i) =
+  i(z₂ − ω) ✓ ; leurres : i(z₁ − ω) = −0,2 − 0,4 i ≠ z₂ − ω ; −i(z₂ − ω) = 0,4 − 0,2 i ≠ z₁ − ω. 2)a) :
+  (z₂ − m)/(z₁ − m) = (0,9 + 0,3 i)/(0,3 + 0,1 i) = 3 ; (m − 1)/(m − i) = (−1,2 + 0,6 i)/(−0,2 − 0,4 i) = −3i, et
+  i × (−3i) = 3 ✓ : le quotient est réel (M, M₁, M₂ alignés : la pente de la droite vaut 1/3, −x + 3y = 2), et
+  (m − 1)/(m − i) est imaginaire pur, de module 3 ≠ 1 (leurre du module). M est sur le cercle de diamètre [AB] : centre
+  ½ + ½ i, rayon √2/2 ; |m − ω| = |−0,7 + 0,1 i| = √0,5 ✓ ; (A − M)·(B − M) = (1,2, −0,6)·(0,2, 0,4) = 0,24 − 0,24 = 0 ✓.
+  Vue `b17` : x de −0,8 à 1,8, y de −0,5 à 1,5.
+- **Bac 2024 rattrapage** (note du §7.2 bis, non affiché) : z₃ − z₂ = e^{−iπ/2}(0 − z₂) = iz₂ ; z₃ = (1 + i)z₂ = (1 + i)²m = 2im ✓. Leurres : sens
   inverse, z₃ − z₂ = i(0 − z₂), z₃ = (1 − i)(1 + i)m = 2m ; z₂ oublié (I-const seul), z₃ = iz₂ = i(1 + i)m =
   (−1 + i)m. (L'ancien leurre (1 − i)m = −iz₂ cumulait I-sens et I-const.) z₄ = km.
   (z₄ − z₂)/(z₄ − z₁) = (k − 1 − i)/(k − 1). (2i − 1)/(i − 1) = (2i − 1)(−1 − i)/2 = (3 − i)/2 ✓ ((3 − i)(i − 1)/2 =
@@ -817,7 +868,8 @@ divergent (18 ou 19).
    zⁿ = a, des composées, du barycentre ou de la cocyclicité n'y est. **Avis du relecteur de fidélité** : le texte
    cité (l. 156, 166-173) est conforme au fichier mot pour mot ; il recommande de garder le repli SM 2017 tant que
    la passe de la règle du 2026-08-27 n'est pas faite et le fichier pas déplacé vers `docs/sujets/maths/`. La
-   décision 3 en tient compte.
+   décision 3 en tient compte. **Mise à jour (la branche est publiée sur l'aperçu)** : le sas n'est plus affiché ; la leçon
+   cite SM 2017, partie 2 (§7.2), fichier vérifié. La version SM 2024 rattrapage est gardée en note (§7.2 bis).
 2. **Gauss, 1796** : journal et *Disquisitiones* (article 365) non lus ; seulement deux sources secondaires. La
    fiche ne s'affiche pas avant.
 3. **SM 2023, 3)a)**, citée à `retour` : la note de lecture du fichier (l. 201, l. 208) signale ℕ « (glyphe à
@@ -883,12 +935,12 @@ divergent (18 ou 19).
 2. **La scène `onde` pour la seule étape `developper`.** **Par défaut** : oui, copie de `complexes-3-scenes-a.js`, liste
    `FN` changée ; la courbe posée sur cos 3x montre que l'identité vaut pour tout x. Alternative : rester sur `plan`
    et contrôler en x = π/3 dans l'`apres`.
-3. **L'exemple que l'élève complète vient du sas (SM 2024 rattrapage, partie II).** **Par défaut** : oui, c'est le
-   seul sujet lu qui réunit une rotation, une homothétie et la cocyclicité, **à une condition** : avant la mise en
-   ligne, la passe de la règle du 2026-08-27 (MD5, double téléchargement) est faite et le fichier déplacé vers
-   `docs/sujets/maths/`, puis cité de là. Tant que ce n'est pas fait, la leçon ne s'affiche pas avec cet exemple :
-   on écrit `bac-2` à `bac-2-c` sur SM 2024 r, et le repli du §7.2 (SM 2017, partie 2, 1)a)-b)), fichier vérifié,
-   sans cocyclicité, est prêt à le remplacer. Alternative : le repli d'emblée.
+3. **L'exemple que l'élève complète : le repli est appliqué, SM 2017, partie 2 (§7.2).** La première version venait du
+   sas (SM 2024 rattrapage, partie II), le seul sujet lu qui réunisse une rotation, une homothétie et la cocyclicité,
+   **à une condition** : la passe de la règle du 2026-08-27 (MD5, double téléchargement) faite et le fichier déplacé vers
+   `docs/sujets/maths/`. Elle ne l'est pas, et la branche de la leçon est publiée sur l'aperçu : le repli s'applique, la
+   leçon cite un fichier vérifié (SM 2017, 1)b) et 2)b), sans la cocyclicité de 2)c)). La version SM 2024 r est gardée
+   en note (§7.2 bis) pour être reprise après la passe.
 4. **L'exemple commenté : SM 2021, 2)b), 2)c), 3)b)**, au lieu de SM 2017 proposé par l'esquisse (§9.3 point 8),
    avec une figure tracée pour a = 1 + 3i, b = −2, c = 2. **Par défaut** : oui, la figure annoncée « tracée pour… ;
    le sujet n'en donne pas ». Alternative : pas de figure (l'énoncé seul).
@@ -938,7 +990,8 @@ divergent (18 ou 19).
 - **Ordre** : l'angle moitié vient avant les formules de transformation, qui en sont la généralisation (même
   losange) ; le rappel suit la partie trigonométrique, sur les racines, pour rester entre 30 et 70 %.
 - **Le bac** : SM 2021 devient l'exemple commenté (au lieu de SM 2017, §9.3 point 8) ; SM 2024 rattrapage, lu dans le
-  sas, devient l'exemple complété (décision 3).
+  sas, devenait l'exemple complété (décision 3) ; remplacé par SM 2017, partie 2, par le repli du §7.2, la branche étant
+  publiée sur l'aperçu.
 - **Leurres de l'esquisse changés** : `composee-rot` n'oppose plus « centre O » à un cas général, il porte sur des
   angles opposés (la translation) ; `composee-homo` porte sur le signe du rapport et l'addition des coefficients ;
   B-3 passe en `composee-regle` et `q2`.
