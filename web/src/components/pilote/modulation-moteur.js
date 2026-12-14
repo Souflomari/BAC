@@ -370,8 +370,8 @@ const STEPS=[
 {cle:'rc-glisse',beat:11,scene:'courbe',set:DT({diode:1,uc:1,R:CRANS_R[I_CRAN_CONT],denv:1,rup:1,lect:1,tit:'Choisir R',sub:`C = ${fr(C_DET*1e9,0)} nF`}),ctl:'R',sujet:'l’effet de R sur le détecteur d’enveloppe',
   text:['Change R et regarde u_C.'],needLabel:'Essaie les extrêmes'},
 {cle:'rc-condition',beat:11,scene:'courbe',set:DT({diode:1,uc:1,R:R_COND,denv:1,rup:1,lect:0,tit:'La condition',sub:''}),sujet:'la condition d’un détecteur d’enveloppe de bonne qualité',
-  text:['Au cran retenu, u_C suit l’enveloppe.'],
-  pari:{label:'Une détection de bonne qualité demande :',reveal:[{p:{lect:1,sub:`T_p = ${Tpms} ms · T_s = ${Tsms} ms`},d:900}],
+  text:[`Au cran ${fr(R_COND/1e3,1)} kΩ, u_C suit l’enveloppe.`],
+  pari:{label:'Une détection de bonne qualité demande :',reveal:[{p:{lect:1,sub:sx(`T_p = ${Tpms} ms · T_s = ${Tsms} ms`)},d:900}],
     apres:{tex:[[tx`T_p\ll\tau=RC<T_s`,'T_p ≪ τ = RC < T_s']],html:`<p>On écrit aussi T_p ≪ <i>τ</i> ≪ T_s. Ici ${Tpms} ms &lt; ${ms(TAU_COND,2)} &lt; ${Tsms} ms : un facteur ${fr(RAPPORT_TP,0)} d’un côté, ${fr(RAPPORT_TS,0)} de l’autre. C’est une concession de l’écran : avec F_p/f_s réduit à ${rFpFs}, la fenêtre est trop étroite pour un vrai « ≪ ». À la radio, T_s dépasse T_p plus de cent fois, et <i>τ</i> peut dépasser T_p de beaucoup en restant sous T_s : cette fenêtre n’existe que si F_p ≫ f_s.</p>`},
     ...VF([
     ['T_p ≪ τ < T_s',true,'Oui : τ assez long pour ne pas suivre la porteuse, assez court pour suivre l’enveloppe.'],
@@ -423,7 +423,7 @@ const STEPS=[
   deriv:[
     {tex:tx`1\ \text{division}=${TN(S23.divT*1e3,0)}\ \text{ms}=${S23.divV}\ \text{V}`,alt:`1 division = ${fr(S23.divT*1e3,0)} ms = ${S23.divV} V`,r:'le repère couvre une division, ce n’est pas une période',p:{etal:1}},
     {tex:tx`T_s=${S23.Ts/S23.divT}\times 1\ \text{ms}=${TN(S23.Ts*1e3,0)}\ \text{ms}\ ;\ f_s=\dfrac{1}{T_s}=${TN(S23.fs,0)}\ \text{Hz}`,alt:`T_s = ${fr(S23.Ts*1e3,0)} ms ; f_s = ${fr(S23.fs,0)} Hz`,r:'d’un renflement au suivant : d’un renflement au resserrement, ce n’est qu’une demi-période',p:{rep:1}},
-    {tex:tx`T_p=\dfrac{1\ \text{ms}}{${S23.nOscDiv}}=${TN(S23.Tp*1e3,2)}\ \text{ms}\ ;\ f_p=${TN(S23.fp/1e3,0)}\ \text{kHz}`,alt:`T_p = ${fr(S23.Tp*1e3,2)} ms ; f_p = ${fr(S23.fp/1e3,0)} kHz`,r:`${fr(S23.nOscDiv,0)} oscillations rapides sur une division : f_p = ${fr(S23.fp/1e3,0)} kHz pour la porteuse, f_s = ${fr(S23.fs,0)} Hz pour le signal modulant`,p:{rep:2}},
+    {tex:tx`T_p=\dfrac{1\ \text{ms}}{${S23.nOscDiv}}=${TN(S23.Tp*1e3,2)}\ \text{ms}\ ;\ f_p=${TN(S23.fp/1e3,0)}\ \text{kHz}`,alt:`T_p = ${fr(S23.Tp*1e3,2)} ms ; f_p = ${fr(S23.fp/1e3,0)} kHz`,r:`3-1 : ${fr(S23.nOscDiv,0)} oscillations rapides sur une division : f_p = ${fr(S23.fp/1e3,0)} kHz pour la porteuse, f_s = ${fr(S23.fs,0)} Hz pour le signal modulant`,p:{rep:2}},
     {tex:tx`m=\dfrac{${S23.Umax}-${S23.Umin}}{${S23.Umax}+${S23.Umin}}=${TN(S23.m,1)}`,alt:`m = (${S23.Umax} − ${S23.Umin})/(${S23.Umax} + ${S23.Umin}) = ${fr(S23.m,1)}`,r:`3-2-a : U_max = ${fr(S23.Umax/S23.divV,0)} × ${fr(S23.divV,0)} V et U_min = ${fr(S23.Umin/S23.divV,0)} × ${fr(S23.divV,0)} V ; m n’est pas 0,4 : faux`,p:{bext:1}},
     {tex:tx`A=\dfrac{${S23.Umax}+${S23.Umin}}{2}=${S23.A}\ \text{V}\ ;\ \dfrac{A\,m}{2}=${S23.lat}\ \text{V}`,alt:`A = ${S23.A} V ; A·m/2 = ${S23.lat} V`,r:`3-3 : trois raies à ${fr((S23.fp-S23.fs)/1e3,1)}, ${fr(S23.fp/1e3,1)} et ${fr((S23.fp+S23.fs)/1e3,1)} kHz, A au centre`,p:{braies:1}}]},
 {cle:'bac2-role',beat:14,scene:'circuit',set:CI({jeu:'bac25n',etg:2,tit:'Sujet 2025 N, Ex. 3, partie 3',sub:`f_p = ${fr(S25.fp/1e3,0)} kHz · L = ${fr(S25.L*1e3,0)} mH`}),sujet:'le rôle de l’étage 2 d’une chaîne de réception',

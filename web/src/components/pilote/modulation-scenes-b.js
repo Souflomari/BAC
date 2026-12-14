@@ -88,9 +88,9 @@ scene("courbe", {
     /* ----- la figure-clé : le montage, l'écran, les traces ----- */
     const A0 = this.A = E("g", {}, g);
     this.aBand = E("g", {}, A0);
-    E("rect", { x: 440, y: 118, width: 120, height: 70, class: "nofill k-ink", "stroke-width": 4 }, this.aBand);
+    E("rect", { x: 440, y: 118, width: 120, height: 76, class: "nofill k-ink", "stroke-width": 4 }, this.aBand);
     lab(this.aBand, 500, 160, "X", "rl-g s-ink", "middle", 36);
-    lab(this.aBand, 452, 143, "E_{1}", "rl-s sch s-c", "start", 22, 27); lab(this.aBand, 452, 171, "E_{2}", "rl-s sch s-c", "start", 22, 27);
+    lab(this.aBand, 446, 141, "E_{1}", "rl-s sch s-c", "start", 22, 27); lab(this.aBand, 446, 169, "E_{2}", "rl-s sch s-c", "start", 22, 27);
     line(this.aBand, "k-ink", 4, { x1: 340, y1: 132, x2: 440, y2: 132 }); line(this.aBand, "k-ink", 4, { x1: 340, y1: 160, x2: 440, y2: 160 });
     lab(this.aBand, 330, 140, "*p*(*t*)", "rl-l sch2 s-ink", "end", 26, 28); lab(this.aBand, 330, 170, "*u*(*t*)", "rl-l sch2 s-ink", "end", 26, 28);
     line(this.aBand, "k-ink", 4, { x1: 560, y1: 147, x2: 640, y2: 147 });

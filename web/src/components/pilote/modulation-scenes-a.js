@@ -100,7 +100,7 @@ scene("circuit", {
       const x = 50 + (i % 3) * 300, y = i < 3 ? 250 : 440, gg = E("g", {}, Ch);
       E("rect", { x, y, width: 260, height: 90, class: "nofill k-ink", "stroke-width": 4 }, gg);
       const num = lab(gg, x + 20, y + 58, String(i + 1), "rl-l s-c", "start", 26);
-      const txt = lab(gg, x + 130, y + 58, ["micro", "modulation", "antenne", "accord", "détection", "haut-parleur"][i], "rl-g s-ink", "middle", 30);
+      const txt = lab(gg, x + 130, y + 58, ["micro", "modulation", "antenne", "accord", "détection", "haut-parleur"][i], "rl-g ch-n s-ink", "middle", 30, 34);
       if (i % 3 < 2) fleche(gg, x + 266, y + 45, x + 294, y + 45);
       return { num, txt, gg };
     });
@@ -157,7 +157,7 @@ scene("circuit", {
       noeud(G, 548, y0); w(G, 548, y0, 548, 438); cond(G, 548, 446, true, 22, 8); w(G, 548, 454, 548, yg);
       noeud(G, 592, y0); w(G, 592, y0, 592, 450); resis(G, 592, 480, true, 120 - 60, 12); w(G, 592, 510, 592, yg);
       cond(G, 676, y0, false, 20, 8); noeud(G, 750, y0); w(G, 750, y0, 750, 440); resis(G, 750, 480, true, 80, 12); w(G, 750, 520, 750, yg);
-      lab(G, 482, 336, "D", "rl-s sch s-c", "middle", 22, 27); lab(G, 522, 470, "C₀", "rl-s sch s-c", "end", 22, 27); lab(G, 608, 500, "R₀", "rl-s sch s-c", "start", 22, 27); lab(G, 676, 336, "C₃", "rl-s sch s-c", "middle", 22, 27); lab(G, 736, 484, "R₃", "rl-s sch s-c", "end", 22, 27);
+      lab(G, 482, 336, "D", "rl-s sch s-c", "middle", 22, 27); lab(G, 522, 470, "C₀", "rl-s sch s-c", "end", 22, 27); lab(G, 608, 500, "R₀", "rl-s sch s-c", "start", 22, 27); lab(G, 676, 336, "C₃", "rl-s sch s-c", "middle", 22, 27); lab(G, 724, 484, "R₃", "rl-s sch s-c", "end", 22, 27);
       lab(G, 217, 262, "étage X", "rl-l s-ink", "middle", 26); lab(G, 542, 262, "étage Y", "rl-l s-ink", "middle", 26); lab(G, 724, 262, "étage Z", "rl-l s-ink", "middle", 26);
       R.noms = E("g", {}, G);
       [[217, "sélection", ""], [542, "détection", "d’enveloppe"], [724, "composante", "continue ôtée"]].forEach(([x, a, b]) => { lab(R.noms, x, 616, a, "rl-s sch s-c", "middle", 22, 27); if (b) lab(R.noms, x, 644, b, "rl-s sch s-c", "middle", 22, 27); });

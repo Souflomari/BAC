@@ -40,6 +40,8 @@
   /* le bilan de fin : des lignes longues, plus petites que le reste pour tenir dans la scène */
   /* les schémas de circuit : des étiquettes de composants plus petites, pour ne pas toucher les cadres ni les armatures */
   .pilote[data-pilote="modulation"] [data-pilote-scene] .sch { font-size: 27px; }
+  /* les noms des étages de la chaîne : une case de 260 unités, « haut-parleur » doit y tenir */
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .ch-n { font-size: 34px; }
   .pilote[data-pilote="modulation"] [data-pilote-scene] .sch2 { font-size: 28px; }
   .pilote[data-pilote="modulation"] [data-pilote-scene] .fin-l { font-size: 28px; }
   .pilote[data-pilote="modulation"] [data-pilote-scene] .fin-s { font-size: 25px; }
