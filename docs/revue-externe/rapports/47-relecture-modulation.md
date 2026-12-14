@@ -286,3 +286,27 @@ Science : I did not check the following.
 Everything else in moteur, outils, scenes a/b/c and the exercice templates was recomputed with node : lesson calculations (SAVF, SAVLC, T_RELAIS, NU, SIN, A, m, U_max/U_min, FP_LU_FAUX, C_ACCORD, S23, S25, Q1-Q4), the detector simulation at each cran of R, and 3000 draws per exercise template.
 
 Exercices : I did not read the lesson, so I did not check that notation, significant figures and quality criteria (thresholds 10 T_p, T_s/3, F_p/f_s ≥ 10) agree with it. I did not check exam quotations against the papers (2015 N, 2017 N, 2021 N, 2023 N/R, 2025 N/R). I did not check the referentiel capacities. I did not check KaTeX rendering in the application : I only rendered the SVGs of seeds 1/13 (ex. 3), 7 (ex. 3), 1 (ex. 4), 4 (ex. 6) and 7 (ex. 7) in headless Chrome. I did not check phone-width layout. I did not check every L/sur/π² branch on twenty draws one by one ; that coverage comes from the checker pass (`node scripts/pilotes-exercices.mjs --tirages 300`, no defects reported), and from targeted scans of the sur&&lent case (ex. 2) and the captée case (ex. 5).
+
+## Vérification, tour 1
+
+Relecture du tour 2 (commit de départ b6af8cc). Point par point.
+
+### Bloquant
+
+- **rc-condition** : corrigé. Le sous-titre « T_p = … · T_s = … » et la légende « τ = RC » ne s'affichent plus avant la réponse (`lect:0`, sous-titre vide) ; ils arrivent à la révélation. Le texte ne donne plus ni le cran en kΩ ni l'invitation à comparer les trois durées (« Au cran retenu, u_C suit l'enveloppe. »). Les options sont inchangées.
+
+### À corriger
+
+- **rc-glisse, bouton Retour** : corrigé. Libellé d'attente « Essaie les extrêmes » (plus court que l'ancien « Essaie les trois réglages »).
+- **bac-ed** : corrigé. La justification de 3-1 ne renvoie plus à des lettres de propositions absentes : elle se comprend seule (« 4 oscillations rapides sur une division : f_p = 4 kHz pour la porteuse, f_s = 200 Hz pour le signal modulant »), nombres tirés de S23.
+- **fin au téléphone** : corrigé. Le bilan a ses propres tailles à moins de 640 px (28 et 25 px, avec `lab` qui prend une taille de téléphone explicite) et la ligne 5 est raccourcie (« Aussi T_p ≪ RC ≪ T_s. … »). Captures lues à 390×844 : tout tient dans la scène.
+- **étages au téléphone** : corrigé. Étiquettes de schéma plus petites au téléphone (classe `sch`, 27 px) ; « (b) » et « L » décalés hors du pointillé ; R₃ passé à gauche de sa résistance ; « 0 (voie A) » posé dans l'écran sous la ligne de zéro (il sortait de la scène) ; boîte du multiplieur agrandie de 6 unités, E₁ et E₂ repositionnés, p(t) et u(t) à 28 px.
+- **étages, fils des condensateurs** : corrigé. Les fils des condensateurs verticaux (étage X / étage 1, C₀ des schémas 2010 et 2025) montent jusqu'à l'armature (440 et 438).
+- **entrees, cote S_m** : corrigé. L'étiquette est posée au-dessus de la ligne U₀, à droite de la flèche, là où la courbe est en dessous (entre deux passages par U₀).
+- **exercice 5** : corrigé. Les « Soit » des formes directes et de la forme 2023 R, et la plage de la forme 2010 N, s'écrivent avec trois chiffres significatifs (`sg`) ; dans une formule, la virgule décimale est `{,}` (`sgM`).
+- **exercice 3** : corrigé. T_p s'écrit avec trois chiffres significatifs (1,67 ms au lieu de 1,6667 ms).
+
+### À discuter
+
+- **rc-glisse, dents à 5 kΩ** : corrigé. Quand la chute dépasse 0,3 V sans dépasser le seuil de diagnosticUc, la note ajoute « Elle a de petites dents (… V entre deux sommets), mais elle suit l'enveloppe. ».
+- **Nombres écrits à la main** : corrigé. La rétroaction de bac2-c1 (π², L, f_p) et les justifications de bac-ed (U_max, U_min, nombre d'oscillations) viennent de PI2, S25 et S23.

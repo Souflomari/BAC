@@ -37,6 +37,12 @@
   .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-l { font-size: 36px; }
   .pilote[data-pilote="modulation"] [data-pilote-scene] .rl-g { font-size: 46px; }
   .pilote[data-pilote="modulation"] [data-pilote-scene] .t-sous { font-size: 33px; }
+  /* le bilan de fin : des lignes longues, plus petites que le reste pour tenir dans la scène */
+  /* les schémas de circuit : des étiquettes de composants plus petites, pour ne pas toucher les cadres ni les armatures */
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .sch { font-size: 27px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .sch2 { font-size: 28px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .fin-l { font-size: 28px; }
+  .pilote[data-pilote="modulation"] [data-pilote-scene] .fin-s { font-size: 25px; }
 }
 
 /* seize parties dans la barre du haut : des noms courts, jamais tronqués. De 1280 à 1500 px la barre tient sur une ligne, titre et

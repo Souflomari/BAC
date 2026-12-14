@@ -88,11 +88,11 @@ scene("courbe", {
     /* ----- la figure-clé : le montage, l'écran, les traces ----- */
     const A0 = this.A = E("g", {}, g);
     this.aBand = E("g", {}, A0);
-    E("rect", { x: 440, y: 118, width: 120, height: 58, class: "nofill k-ink", "stroke-width": 4 }, this.aBand);
+    E("rect", { x: 440, y: 118, width: 120, height: 70, class: "nofill k-ink", "stroke-width": 4 }, this.aBand);
     lab(this.aBand, 500, 160, "X", "rl-g s-ink", "middle", 36);
-    lab(this.aBand, 448, 142, "E_{1}", "rl-s s-c", "start", 22); lab(this.aBand, 448, 168, "E_{2}", "rl-s s-c", "start", 22);
+    lab(this.aBand, 452, 143, "E_{1}", "rl-s sch s-c", "start", 22, 27); lab(this.aBand, 452, 171, "E_{2}", "rl-s sch s-c", "start", 22, 27);
     line(this.aBand, "k-ink", 4, { x1: 340, y1: 132, x2: 440, y2: 132 }); line(this.aBand, "k-ink", 4, { x1: 340, y1: 160, x2: 440, y2: 160 });
-    lab(this.aBand, 330, 140, "*p*(*t*)", "rl-l s-ink", "end", 26); lab(this.aBand, 330, 168, "*u*(*t*)", "rl-l s-ink", "end", 26);
+    lab(this.aBand, 330, 140, "*p*(*t*)", "rl-l sch2 s-ink", "end", 26, 28); lab(this.aBand, 330, 170, "*u*(*t*)", "rl-l sch2 s-ink", "end", 26, 28);
     line(this.aBand, "k-ink", 4, { x1: 560, y1: 147, x2: 640, y2: 147 });
     lab(this.aBand, 600, 134, "S", "rl-s s-c", "middle", 22);
     this.aLab = lab(this.aBand, 650, 156, "*u*_{s} = *k*·*p*(*t*)·*u*(*t*)", "rl-l s-a", "start", 26);
@@ -123,7 +123,7 @@ scene("courbe", {
     this.aCotU = line(this.aCot, "k-a", 3.5, { "stroke-dasharray": "10 8" });
     this.aCotUt = lab(this.aCot, 0, 0, "", "rl-l rl-halo s-ink", "end", 26);
     this.aCotS = dbl(this.aCot, "", "k-a", "start");
-    this.aZ0 = lab(this.aEc, SX0 - 10, YC + 8, "0 (voie A)", "rl-l s-c", "end", 26);
+    this.aZ0 = lab(this.aEc, SX0 + 12, YC + 34, "0 (voie A)", "rl-l rl-halo s-c", "start", 26);
     this.aLb = lab(this.aEc, 0, 0, "", "rl-l rl-halo s-ink", "middle", 26);
     this.aLp = lab(this.aEc, 0, 0, "*p*(*t*)", "rl-l rl-halo s-c", "start", 26);
     this.aLu = lab(this.aEc, 0, 0, "*u*(*t*)", "rl-l rl-halo s-ink", "start", 26);
@@ -265,7 +265,7 @@ scene("courbe", {
       this.aP.setAttribute("d", AB ? courbe((t) => pP(t, p.Fp), 0, tmax, X, YP, nt) : "");
       show(this.aP, AB && !noir ? 1 : 0);
       this.aU.setAttribute("d", AB || Av ? courbe((t) => uMsg(t, p.U0, p.Sm, p.fs), 0, tmax, X, YA, 400) : ""); this.aU.style.strokeDashoffset = 0; show(this.aU, (AB || Av) && !noir ? 1 : 0);
-      show(this.aZ0, Av && !noir ? 1 : 0); setT(this.aZ0, SX0 - 10, YC + 8);
+      show(this.aZ0, Av && !noir ? 1 : 0); setT(this.aZ0, SX0 + 12, YC + 34);
       setT(this.aLp, X(tmax) + 14, YB0 + 8); show(this.aLp, AB && !noir ? 1 : 0);
       setT(this.aLu, X(tmax) + 14, YA(uMsg(0, p.U0, p.Sm, p.fs)) + 8); show(this.aLu, AB && !noir ? 1 : 0);
       // l'enveloppe (haut et bas), le fantôme de départ, u_s pour U₀ = 0, la forme de s(t)
@@ -291,7 +291,7 @@ scene("courbe", {
       setL(this.aAlL, X(0), YS(Am), X(tmax), YS(Am)); setFx(this.aAlT, `*A* = ${d1(Am)} V`); setT(this.aAlT, X(1.5 * TS_), YS(Am) - 12); show(this.aAl, S && !noir ? clamp(p.aline, 0, 1) : 0);
       // les cotes de la voie A : le niveau moyen U₀ et l'excursion S_m
       setL(this.aCotU, X(0), YA(p.U0), X(tmax), YA(p.U0)); setFx(this.aCotUt, `*U*_{0} = ${d1(p.U0)} V`); setT(this.aCotUt, X(TS_ / 2), YA(p.U0) - 12); this.aCotUt.setAttribute("text-anchor", "middle");
-      this.aCotS.set(X(TS_), YA(p.U0), X(TS_), YA(p.U0 + p.Sm), X(TS_) + 52, (YA(p.U0) + YA(p.U0 + p.Sm)) / 2 + 8, `*S*_{m} = ${d1(p.Sm)} V`);
+      this.aCotS.set(X(TS_), YA(p.U0), X(TS_), YA(p.U0 + p.Sm), X(1.25 * TS_) + 14, YA(p.U0) - 12, `*S*_{m} = ${d1(p.Sm)} V`);
       this.aCotS.l.setAttribute("marker-start", "url(#moarwA)"); this.aCotS.l.setAttribute("marker-end", "url(#moarwA)");
       show(this.aCot, Av && !noir ? clamp(p.cotes, 0, 1) : 0);
       // le crochet de l'écran entier, puis la double flèche de T_s

@@ -223,10 +223,10 @@ export const volt = (u, d = 1) => `${fr(u, d)} V`;
 export function outilsModulation(ctx) {
   const O = outilsScene(ctx);
   const { fx, setFx } = O;
-  function lab(parent, x, y, str, cls, anchor, fs = 26) {
+  function lab(parent, x, y, str, cls, anchor, fs = 26, fsTel = null) {
     const t = fx(parent, x, y, "", cls, anchor);
     // au téléphone, les indices et exposants (0,7 × fs) partent d'environ 8 px réels au lieu de 6 : fs monte de 40 %
-    t.__fs = typeof matchMedia === "function" && matchMedia("(max-width: 639px)").matches ? fs * 1.4 : fs; t.__s = null; setFx(t, str);
+    t.__fs = typeof matchMedia === "function" && matchMedia("(max-width: 639px)").matches ? (fsTel ?? fs * 1.4) : fs; t.__s = null; setFx(t, str);
     return t;
   }
   function titre(g, t, s, x = 500) {
