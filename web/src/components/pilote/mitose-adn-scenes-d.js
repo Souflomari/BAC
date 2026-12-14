@@ -28,8 +28,8 @@ export function scenesD(ctx, O, FIN) {
     build(g) {
       this.ti = titre(g, "Exercice type : ce n’est pas un sujet du bac", `animal à 2*n* = ${BAC_N2} : la quantité d’ADN, puis trois cellules`);
       this.d = E("g", {}, g);
-      fx(this.d, 60, 126, "Document 1 : quantité d’ADN par cellule (UA)", "t-lab2 s-ink", "start");
-      E("line", { x1: 100, x2: 100, y1: 140, y2: 330, class: "k-ink", "stroke-width": 2 }, this.d);
+      fx(this.d, 60, 140, "Document 1 : quantité d’ADN par cellule (UA)", "t-lab2 s-ink", "start");
+      E("line", { x1: 100, x2: 100, y1: 154, y2: 330, class: "k-ink", "stroke-width": 2 }, this.d);
       E("line", { x1: 100, x2: 900, y1: 330, y2: 330, class: "k-ink", "stroke-width": 2 }, this.d);
       [UA_G1, UA_G2].forEach((v) => { E("line", { x1: 100, x2: 900, y1: Yb(v), y2: Yb(v), class: "k-line", "stroke-width": 1.5, "stroke-dasharray": "3 6" }, this.d); fx(this.d, 90, Yb(v) + 7, String(v), "t-lab2 s-ink", "end"); });
       fx(this.d, 900, 356, "temps", "t-sous", "end");
