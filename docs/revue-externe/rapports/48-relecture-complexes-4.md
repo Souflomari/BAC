@@ -385,3 +385,25 @@ Non faits ou à moitié : à corriger 5, 10, 13 (masqués par le bloquant 1), 4 
 ### Non vérifié par ce relecteur
 
 Thème sombre à 1280 et clair à 390, clavier ; curseur de polygone-curseur à la main ; certaines rétroactions d'exercices vues seulement dans les tirages ; fin des révélations longues (composee-regle) ; angle-droit en mouvement à 390, composee-homo image par image ; citations de sujets au texte officiel.
+
+## Correction du tour 2 : ce qui est fait
+
+Base : e382b1f. Commits : 2e35136 (texte de la vérification) et celui de la correction (voir la fin du compte-rendu).
+
+1. **Bloquant 1, halo de 12 px** : fait. La règle générale `.c4-halo` de 12 px (complexes-4.css, fin de fichier) est retirée ; le halo large n'existe plus que sous `.c4-halo.c4-halo-onde`, classe posée sur les graduations de la scène onde (complexes-4-scenes-a.js l.69). Les noms de points gardent le halo de 4 px. Vérifié par capture à 1280 clair et 390 sombre : A(2i), B(4), O″, M′(2i), M″(4i), A(1 + 3i), P(1 + i), B(3 + i) lisibles (barycentre, composee-trans, composee-regle, centre-deux-points ; composee-rot, composee-homo et angle-droit regardés aussi). Restant : le P italique de « P(1 + i) » est très légèrement rogné par le halo de 4 px de la parenthèse ; lisible, laissé.
+2. **difference, e^{iπ/3} barré par le cercle** : fait. Étiquette en position `r`, et celle de e^{i5π/12} remontée (position `uur`, nouvelle entrée de POS) pour qu'elles ne se touchent pas à 390 px.
+3. **difference, e^{i−a}** : fait. Un helper `exm` écrit e^{−ia} ; remplacé aussi aux autres endroits où `ex('−…')` produisait e^{i−…} (moitie, transformation, difference).
+4. **transformation, leurre réfuté par l'écran** : fait. Le leurre devient « cos((x + y)/2)cos((x − y)/2) » (facteur 2 perdu), rétroaction et indice recalculés ; étiquette `inattention` dans le spec ; `cx4.angle-moitie-perdu` ne cite plus l'étape transformation. Limite : le 2 est affiché dans la ligne de calcul au-dessus ; l'erreur est une étourderie, pas une erreur de méthode.
+5. **polygone-curseur** : fait. `NW('n ≥ 3')`.
+6. **polygone-pari, arc de gauche à 390 px** : fait. Rayon d'étiquette 1,5 au lieu de 1,28 pour k = 1.
+7. **Exercices 2, 4, 5, formules coupées** : fait. Toute formule en ligne de 40 caractères ou moins est enveloppée dans un groupe `{…}` (KaTeX ne coupe pas dans un groupe) par `insecable` en fin de complexes-4.js ; les formules longues restent coupables. Vérifié sur les captures 390 px (affixes de l'exercice 4, énoncé de l'exercice 5).
+8. **Exercice 2, sin x − sin y, bonne option seule sans moins** : fait. Le leurre « −2cos a sin b » devient « 2 sin a cos b » (formule de la somme employée pour une différence). 3000 tirages : aucun cas où la bonne option est la seule sans (ou avec) signe moins ; aucun doublon, une seule bonne option par question.
+9. **retour, indice « le plus petit n > 0… »** : laissé, à discuter ; un indice de second essai qui oriente est son rôle, et le retirer demande de repenser la question.
+10. **« 1 e^{−iπ/3} »** : fait. Le module 1 n'est plus écrit (3000 tirages, aucune occurrence).
+11. **Étiquettes du catalogue** : fait. « terme en i³ oublié » passe à `aucune` ; « signe du terme constant inversé » et « vecteur de la translation opposé » vont sous une entrée neuve `cx4.composee-terme-constant`, `cx4.composee-sens` gardant les deux étapes. Catalogue régénéré.
+12. **q3, bonne option la plus longue** : laissé, à discuter ; c'est l'énoncé du sujet, qui fixe les formulations.
+13. **bac-a-2, « La suivante »** : fait. « Comme P, D, Q ne sont pas alignés (triangle rectangle), K, P, Q, D sont cocycliques. »
+
+Contrôles (build refait, port 4823) : pilotes-parcours 1280 et 390 : aucun défaut ; pilotes-fuites 0 (plafond 0) ; pilotes-regles tenues ; pilotes-exercices (1000 tirages par gabarit) 0 défaut ; pilotes-exercices-captures 390 : 0 défaut mesuré ; token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue --strict (0 écart), typo-française : verts.
+
+Non vérifié : thème sombre à 1280 et clair à 390 ; mouvement image par image ; rétroactions des leurres vues seulement dans le code.
