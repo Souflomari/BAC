@@ -75,6 +75,7 @@ export default {
       "ms et cm non convertis": L("cm-non-convertis"),
       "capteurs de part et d’autre de l’émetteur": L("deux-trajets-un-seul"),
       "capteurs à la même distance de la source": L("capteurs-quelconques"),
+      "distance prise depuis l’émetteur": L("capteurs-quelconques"),
     },
     "ondes-deux-trajets": {
       "durées additionnées au lieu d’être soustraites": L("deux-trajets-un-seul"),

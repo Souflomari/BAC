@@ -35,6 +35,8 @@ import { TVI } from "./tvi";
 import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
 import { ONDES_PROGRESSIVES } from "./ondes-progressives";
 import { ONDES_PERIODIQUES } from "./ondes-periodiques";
+import { RECIPROQUE } from "./reciproque";
+import { GENETIQUE_POPULATIONS } from "./genetique-populations";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -65,6 +67,8 @@ export const LECONS: CatalogueLecon[] = [
   EQUATIONS_DIFFERENTIELLES,
   ONDES_PROGRESSIVES,
   ONDES_PERIODIQUES,
+  RECIPROQUE,
+  GENETIQUE_POPULATIONS,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
