@@ -162,7 +162,7 @@ function renderBanc(b, o) {
   const hh = Math.atan2(h, XE - XF), R = 300;
   const arc = []; for (let k = 0; k <= 12; k++) { const q = (hh * k) / 12; arc.push([XF + R * Math.cos(q), zy - R * Math.sin(q)]); }
   b.arc.setAttribute("d", pathD(arc)); show(b.arc, plein ? o.th : 0);
-  attr(b.thL, { x: XF + R + 16, y: zy + 46 });   // sous l'axe : jamais sur le « L = … » du haut de l'écran setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);
+  attr(b.thL, { x: XF + R + 16, y: zy + 46 }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);   // sous l'axe : jamais sur le « L = … » du haut de l'écran
   /* le triangle axe-bord, et « L/2 » */
   poly(b.tri, [[XF, zy], [XE, zy], [XE, zy - h]]); show(b.tri, o.tri === 2 ? 1 : 0);
   const xh = XE - 16, mh = o.tri === 2 ? o.moitie : 0;              // « L/2 » sur l'écran : un crochet entre l'axe et le bord de la tache
