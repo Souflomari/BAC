@@ -133,7 +133,7 @@ const ex2 = {
     if (cls === 2) pg.push({ v: Math.round(q * N), fb: "Tu as calculé q × N : c’est la moitié du nombre d’exemplaires de b (2qN), pas l’effectif d’un génotype. Un b//b reçoit b deux fois : q² × N.", erreur: "q × N pris pour un effectif de génotype" });
     pg.push({ v: obs[cls], fb: "Tu as recopié l’effectif observé. L’effectif théorique se calcule avec p et q, pas avec les observés.", erreur: "effectif observé recopié" });
     const qs = [
-      qcm(h, "Quel est le premier geste du test ?", "calculer p et q depuis les effectifs observés", [
+      qcm(h, "Quel est le premier geste du test ?", `calculer ${I("p")} et ${I("q")} depuis les effectifs observés`, [
         { t: `vérifier que ${I("p")} + ${I("q")} est bien égal à 1`, fb: "Tu as vérifié une égalité vraie dans toute population à deux allèles : elle ne teste rien.", erreur: "p + q = 1 pris pour un test" },
         { t: `supposer f(b//b) = ${I("q")}² et en tirer ${I("q")}`, fb: "Tu as supposé ce que tu voulais tester. Ici les trois génotypes sont comptés : on calcule q depuis les données.", erreur: "supposer l’équilibre pour le tester" },
       ], "le premier geste d’un test"),
