@@ -55,7 +55,7 @@ export function scenesA(ctx, O) {
   const { fx, setFx, titre, axes } = O;
 
   const GEO = {
-    un: [{ x0: 110, x1: 900, yb: 545, yt: 225 }],
+    un: [{ x0: 110, x1: 900, yb: 545, yt: 250 }],
     deux: [{ x0: 85, x1: 470, yb: 520, yt: 250 }, { x0: 560, x1: 945, yb: 520, yt: 250 }],
   };
 
@@ -169,7 +169,7 @@ export function scenesA(ctx, O) {
         pn.key = key;
         axes(pn.ax, X, Y, R.v1, R.ymax, duo && J.fam === "M" ? 2 * R.ts : R.ts, R.ys, (v) => ent(v), (v) => String(v), null, null, R.v0);
         fx(pn.ax, (G.x0 + G.x1) / 2, G.yb + 54, R.xt, "t-lab s-c", "middle");
-        fx(pn.ax, G.x0, G.yt - 16, R.yt, "t-lab s-c", "start");
+        fx(pn.ax, G.x0, G.yt - 16, duo ? "effectif" : R.yt, "t-lab s-c", "start");
       }
       const gris = p.gris, vals_ = vals(jeu), larg = J.larg || 1, pxu = (G.x1 - G.x0) / (R.v1 - R.v0);
       const dansSig = p.sig > 0.5 ? S.dans : [], somm = p.som > 0.5 ? sommets(jeu) : [], sel = LISTE(p.sel);
@@ -224,7 +224,7 @@ export function scenesA(ctx, O) {
       const cible = sups.length && gris > 0.5 && sel.length ? sups[0] : null;
       if (cible && JEU[cible].f[sel[0]] != null) { pn.dotSel.setAttribute("cx", X(sel[0]).toFixed(1)); pn.dotSel.setAttribute("cy", Y(JEU[cible].f[sel[0]]).toFixed(1)); show(pn.dotSel, 1); } else show(pn.dotSel, 0);
       // ---- les repères de moyenne : posés sur des lignes, les étiquettes sur trois rangées sans se toucher
-      const rangs = [[], [], []], ys = [124, 150, 176];
+      const rangs = [[], [], []], ys = [148, 172, 196];
       const tri = moys.map((k) => ({ k, x: X(MOY[k]) })).sort((a, b) => a.x - b.x);
       pn.mk.forEach((m, i) => {
         const o = tri[i];

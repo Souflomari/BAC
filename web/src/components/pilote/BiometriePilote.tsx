@@ -29,11 +29,11 @@ export function BiometriePilote() {
             sommets, puis tu superposes les polygones de deux générations pour voir si une sélection a marché.
           </li>
           <li>
-            <b>Des calculs ligne à ligne.</b> Moyenne, variance, écart-type, intervalle : chaque ligne a sa raison, et tu
+            <b>Des calculs ligne à ligne.</b> Moyenne, variance, écart-type, intervalle : chaque ligne a sa raison, et tu
             choisis la bonne avant de la voir.
           </li>
           <li>
-            <b>La forme du bac.</b> Un exemple commenté et un second que tu complètes, sur des données inventées : aucun
+            <b>La forme du bac.</b> Un exemple commenté et un second que tu complètes, sur des données inventées : aucun
             sujet de biométrie n’est encore transcrit.
           </li>
         </>

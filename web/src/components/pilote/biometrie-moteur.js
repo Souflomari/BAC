@@ -324,7 +324,7 @@ const STEPS = [
 /* ---------- les parties ---------- */
 const BEATS = [
   { name: "Ce qu’il faut savoir", court: "Savoir" }, { name: "L’énigme", court: "Énigme" }, { name: "Deux sortes de variation", court: "Variation" },
-  { name: "Représenter un lot", court: "Graphe" }, { name: "Le centre", court: "Moyenne" }, { name: "L’étalement", court: "Écart-type" },
+  { name: "Représenter un lot", court: "Graphe" }, { name: "Le centre", court: "Moyenne" }, { name: "L’étalement", court: "Étalement" },
   { name: "Un lot, deux sommets", court: "Sommets" }, { name: "Sélectionner", court: "Sélection" }, { name: "Le rendement", court: "Rendement" },
   { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
@@ -377,8 +377,8 @@ scenesB(ctx, O);
 scenesC(ctx, O);
 
 /* ---------- contrôles par étape ---------- */
-S.bp = 0;                                      // les points du polygone déjà posés (hors le premier)
-const resetS = () => { S.bp = 0; };
+S.bp = 0; S.rot = 0;                           // les points du polygone déjà posés (hors le premier)
+const resetS = () => { S.bp = 0; S.rot = 0; };
 let minuteur = null;
 const BTN = (t, i) => `<button type="button" class="ctl-btn alt" data-bp="${i}">${t}</button>`;
 const CTL = {
@@ -397,7 +397,7 @@ const CTL = {
           return;
         }
         const x = autres[S.bp], [a0, b0] = T.classe("M", x), vals = [a0, x, b0];
-        for (let i = vals.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [vals[i], vals[j]] = [vals[j], vals[i]]; }
+        for (let r = (S.bp + S.rot) % 3; r > 0; r--) vals.push(vals.shift());   // l'ordre tourne : à chaque point, et après un essai manqué
         z.innerHTML = vals.map((v) => BTN(`${fr(v, 0)}${NNB}cg`, v)).join("");
         z.setAttribute("role", "group"); z.setAttribute("aria-label", `Classe ${T.classeTxt("M", x)} : à quelle masse poser le point ?`);
         z.querySelectorAll("[data-bp]").forEach((b) => b.addEventListener("click", () => {
@@ -408,7 +408,7 @@ const CTL = {
             rendre(); ctx.majNav();
           } else {
             sc.p.ghost = x; sc.render(); clearTimeout(minuteur); minuteur = setTimeout(() => { sc.p.ghost = 0; sc.render(); }, 1600);
-            q.innerHTML = ty("Le point d’une classe va au milieu de la classe : regarde le cercle creux.");
+            S.rot++; rendre("Le point d’une classe va au milieu de la classe : regarde le cercle creux.");
           }
         }));
         q.innerHTML = ty(msg || `Classe ${T.classeTxt("M", x)} : à quelle masse poses-tu son point ? (${S.bp + 1} sur ${autres.length})`);

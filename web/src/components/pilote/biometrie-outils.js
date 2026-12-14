@@ -110,7 +110,7 @@ export const calcSemBornes = () => calcSem((c) => c + JEU.M.larg / 2);
 /* ---------- les échelles du papier millimétré ---------- */
 export const ECH = { D: { k: 2, uni: "gousses" }, F: { k: 2, uni: "plants" }, E: { k: 2, uni: "plants" } };
 export const echTxt = (jeu) => `1 cm ↔ ${ECH[jeu].k} ${ECH[jeu].uni}`;
-export const echPhrase = (jeu) => `1 cm pour ${ECH[jeu].k} ${ECH[jeu].uni.replace(/s$/, "s")}`;
+export const echPhrase = (jeu) => `1\u00a0cm pour ${ECH[jeu].k}\u00a0${ECH[jeu].uni}`;
 export const cm = (jeu, e) => e / ECH[jeu].k;
 
 /* ---------- le prérequis : la moyenne pondérée ---------- */
