@@ -91,3 +91,31 @@ Corrigés (vus à l'écran à 390×844 ; 1280×800 pour ln-u) :
 - **À discuter, lisibles avant leur question** : habille (X en italique dans le retour), tangente1 et croissances-nom (x, a, f en italique), course-preuve (xCol écrit 10⁶ quand x = 10⁶).
 
 Non traités : erreur console NaN/Infinity de course-pari (origine non établie), tableau-ln (double barre en 0, à confirmer par la relecture sciences), bac-2-fin / bac-lim (titre « 1-c », option démarche), l'indice de bac-2-fin (aucune chaîne romaine trouvée : « (ln x)²/x » y est déjà en x_).
+
+## Vérification, tour 2 (commit 0dfa54a), puis correction par la séance (4c39337)
+
+Vérifié dans le navigateur à 1280×800 et 390×844, en mouvement (20 étapes autour des changements, mauvaises
+réponses données sur six questions, second essai et révélation).
+
+**Bloquants : 0.**
+
+**À corriger : 1, corrigé en 4c39337.** Au téléphone, la borne posée sur la montée des exposants
+(`ln-fonction-outils.js`, `regle()`) laissait la redescente non bornée : le texte après chaque exposant retombait
+de 1,3 px sous sa ligne de base, en escalier (mercator, fin ligne 4, retour-carre, course-preuve, croissances-nom).
+Correction : un seul facteur par texte, min(k, HAUT / montée maximale), appliqué à tous les décalages. Mesuré au
+DOM à 390 px : le texte après l'exposant revient à la ligne de base (mercator 154,1 / 154,1 ; fin 285,6 / 285,6 ;
+retour-carre 252 / 252 ; course-preuve 277,3 / 277,3) ; capture de mercator après la réponse regardée.
+
+**À discuter, laissés en l'état :**
+- graduations de l'axe des x au téléphone (retour-carre, course-preuve) : l'exposant touche le trait de l'axe ;
+  proposition : descendre les étiquettes `.t-tick` de 3 à 4 unités au téléphone ;
+- sous-titre de ln-u : l'exposant de x² à pleine taille ne monte que de 2,6 px (« x2 » presque sur la ligne) ;
+- course-pari → course-preuve : erreurs console « Infinity » / « NaN » (`ln-fonction-scenes-a.js` l. 145-167,
+  `10 ** p.lx` sans garde), rien de visible ;
+- italiques restantes en romain : bilan de fin, indices l. 108, 320, 354-355, option l. 396, bac-2-fin l. 358, 360 ;
+- exercice 5 (mode morc) : le leurre « k est constante » reçoit un retour qui répond à une autre option ;
+- tableau-ln (−∞ sous x = 0 sans double barre), introduction de bac-2-fin, bac-lim : non traités.
+
+**Non vérifié :** thème sombre ; page d'exercices au navigateur (sauf exercices 5 et 7 à 390 px), modes morc et
+quot de l'exercice 5 vus seulement par tirage node ; parcours du dépôt à 1280 ; « Montre-moi », voix, glossaire,
+reprise, curseur au toucher ; étapes éloignées des changements.
