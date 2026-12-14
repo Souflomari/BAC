@@ -134,7 +134,8 @@ scene("courbe", {
       show(this.tA.g, p.tr > 0.01 ? 1 : 0);
     } else if (jeu === "oscillo") {
       const k = clamp(p.place, 0, 1), L = (a, b) => a + (b - a) * k;
-      const m1 = { x: L(330, 500), y: L(612, 518) }, m2 = { x: L(470, 780), y: L(612, 518) };
+      const YM = 520;   // posés sur le rail (dessus à 542 ; le micro, rayon 19 et trait 5, finit à 541,5) : ils glissent sur lui sans jamais le traverser
+      const m1 = { x: L(330, 500), y: YM }, m2 = { x: L(470, 780), y: YM };
       [m1, m2].forEach((m, i) => {
         this.oM[i].g.setAttribute("transform", `translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`);
         setT(this.oM[i].l, m.x, m.y - 34); setT(this.oM[i].v, m.x, m.y + 48); show(this.oM[i].v, k);

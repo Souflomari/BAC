@@ -2,7 +2,7 @@
 // @ts-nocheck
 /**
  * Scènes de « Dérivation et étude de fonctions », deuxième partie : `quiz` (Fermat vers 1636, puis
- * trois copies fautives du bilan) et `end` (ce que tu as compris). Copie adaptée de limites-scenes-c.js.
+ * trois copies du bilan) et `end` (ce que tu as compris). Copie adaptée de limites-scenes-c.js.
  * Aucune couleur écrite en dur : les classes de pilote.css seulement.
  */
 export function scenesC(ctx, O, PIEGES) {

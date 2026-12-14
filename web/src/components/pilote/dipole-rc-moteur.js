@@ -514,11 +514,11 @@ const STEPS=[
 
 /* ===== 12. bilan ===== */
 {cle:'q1',beat:12,scene:'courbe',set:CV({jeu:'bac22',curve:1,rep:3}),sujet:'63 % sur une courbe qui descend',
-  text:[`Sur la courbe (<i>C</i><sub>2</sub>) du sujet 2022, une copie lit ${th_} là où ${ih} = 63 % de ${i22} mA, soit ${d1(S22.i63*1e3)} mA. Elle trouve ${th_} ≈ ${t37} ms, puis ${Ch} ≈ ${t37} µF. Son erreur ?`],
+  text:[`Sur la courbe (<i>C</i><sub>2</sub>) du sujet 2022, une copie lit ${th_} là où ${ih} = 63 % de ${i22} mA, soit ${d1(S22.i63*1e3)} mA. Elle trouve ${th_} ≈ ${t37} ms, puis ${Ch} ≈ ${t37} µF.`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{...VF([
     [`elle a lu 63 % sur une courbe qui descend : il faut 37 %, soit ${d1(S22.i37*1e3)} mA`,true,`Oui : sur une courbe qui descend, ${th_} se lit là où il reste 37 %. On trouve ${th_} = ${tau22} ms.`],
     [`elle aurait dû lire à la moitié de <i>i</i><sub>0</sub>, soit ${dn(S22.iMoitie*1e3)} mA, pas à 63 %`,false,`Tu as pris la moitié pour le repère de ${th_} : c’est τ ln 2. Sur une descente, on lit où il reste 37 %.`,'La moitié de i₀ est-elle le repère de τ ?'],
-    ['aucune : le repère 63 % vaut pour toutes les courbes',false,'Tu as cru que 63 % vaut partout. 63 % est ce qui est atteint par une courbe qui monte ; sur une descente, il reste 37 %.','La courbe de i monte-t-elle ou descend-elle ?']]),
+    ['aucune erreur : le repère 63 % vaut pour toutes les courbes',false,'Tu as cru que 63 % vaut partout. 63 % est ce qui est atteint par une courbe qui monte ; sur une descente, il reste 37 %.','La courbe de i monte-t-elle ou descend-elle ?']]),
     reveal:[{p:{rep:4},d:900}]}},
 {cle:'q2',beat:12,scene:'quiz',set:{qi:0,rv:0},sujet:'la capacité équivalente',
   text:['Deux condensateurs de 10 µF sont montés en série. Que vaut <i>C</i><sub>éq</sub> ?'],
