@@ -316,3 +316,25 @@ J'ai lu au moins trois tirages complets de chaque gabarit et fait des contrôles
 - je n'ai pas vérifié la mise en page sur téléphone ;
 - je n'ai pas relu la leçon au-delà des étapes télophase, chute et g1-fille.
 L'exactitude des expériences historiques (Acetabularia, valeurs Hershey-Chase) n'a été contrôlée que contre les sources citées dans mitose-adn-outils.js. Fichier relu : web/src/components/pilote/exercices/mitose-adn.js, au commit c3da19f8.
+
+## Vérification, tour 1
+
+Points repris du tour 2 de relecture (commit 924dbb82). Les captures regardées sont à 1280×800 et 390×844.
+
+**Bloquant**
+- adn-support : corrigé. Les rétroactions de pari de hershey-chase ne parlent plus que du lieu (« le ³²P est surtout dans le culot, avec les bactéries » ; « c'est le ³⁵S qui reste dans le surnageant »), sans rien dire de l'hérédité ni de « entrer ». La bonne option d'adn-support devient « l'ADN, formé de deux brins de nucléotides » (plus de « entre / injecte ») ; la déduction « ce qui entre porte l'information » passe dans sa rétroaction.
+
+**À corriger**
+- deux-filles : corrigé. L'étape reprend la copie à son début (n = 0, polymérases en place, aucun brin neuf) ; la question devient « Quand la copie sera finie, que dira-t-on… » ; la révélation fait avancer la copie puis sépare les deux molécules.
+- bac-qcm-mitose : corrigé. Le paragraphe d'introduction est fondu dans la question ; les quatre options tiennent dans le panneau à 1280×800 (citation intacte).
+- bac-lignes : corrigé. La phrase « Voici les lignes de la copie » est retirée, la raison d'une ligne validée se retire (CSS de la leçon) ; capture finale regardée après le dernier build (voir « non vérifié »).
+- telophase (compteur) : corrigé. « cellule fille » ne s'affiche qu'à partir de u = 5,65, le seuil du partage (`palier` dans mitose-adn-outils.js).
+- exercice 3 : corrigé. L'indice et les rétroactions de Q1 ne disent plus « phase S » ni « copie » ; ces mots restent pour Q2.
+- exercice 5, Avery : corrigé. La case cachée est « l'extrait entier » (cache = 0), connue depuis Griffith ; la rétroaction du leurre est réécrite.
+- adn-support, accord : corrigé (« seul l'ADN entre »).
+
+**À discuter**
+- telophase : texte écrit dans l'ordre de la scène (arrivée, partage, puis décondensation et noyaux) ; animation raccourcie de 3,2 s à 2,6 s. La scène n'est pas modifiée.
+- exercice 5, greffe : corrigé. La question sur la ligne cachée vient avant la conclusion.
+- bac-doc : corrigé. L'en-tête « Document 1 » est abaissé de 14 unités.
+- trois-modeles, chute : non traités (aucune réponse lisible avant la question ; chute attend un corrigé transcrit).
