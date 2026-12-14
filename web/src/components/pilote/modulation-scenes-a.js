@@ -145,7 +145,7 @@ scene("circuit", {
     R.f1 = E("rect", { x: 125, y: 285, width: 185, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
     w(G, 175, y0, 310, y0); noeud(G, 185, y0); noeud(G, 265, y0);
     w(G, 185, y0, 185, 395); bobine(G, 185, 395, 110, 4, true); w(G, 185, 505, 185, yg);
-    w(G, 265, y0, 265, 432); cond(G, 265, 448, true, 22, 8); w(G, 265, 456, 265, yg); w(G, 238, 470, 292, 424, "k-ink", 3.5, { "marker-end": "url(#moarw)" });
+    w(G, 265, y0, 265, 440); cond(G, 265, 448, true, 22, 8); w(G, 265, 456, 265, yg); w(G, 238, 470, 292, 424, "k-ink", 3.5, { "marker-end": "url(#moarw)" });
     lab(G, 160, 460, mode === "2010" ? "L" : "(b)", "rl-s s-c", "end", 22); lab(G, 280, 508, "C", "rl-s s-c", "start", 22);
     // amplificateur 1
     w(G, 310, y0, 330, y0); E("rect", { x: 330, y: 325, width: 86, height: 70, class: "nofill k-ink", "stroke-width": 4 }, G); lab(G, 373, 368, "ampli", "rl-s s-ink", "middle", 22); w(G, 416, y0, 450, y0);
@@ -154,7 +154,7 @@ scene("circuit", {
       R.f2 = E("rect", { x: 440, y: 285, width: 204, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
       R.f3 = E("rect", { x: 654, y: 285, width: 141, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
       w(G, 450, y0, 462, y0); diode(G, 462, y0); w(G, 500, y0, 800, y0);
-      noeud(G, 548, y0); w(G, 548, y0, 548, 430); cond(G, 548, 446, true, 22, 8); w(G, 548, 454, 548, yg);
+      noeud(G, 548, y0); w(G, 548, y0, 548, 438); cond(G, 548, 446, true, 22, 8); w(G, 548, 454, 548, yg);
       noeud(G, 592, y0); w(G, 592, y0, 592, 450); resis(G, 592, 480, true, 120 - 60, 12); w(G, 592, 510, 592, yg);
       cond(G, 676, y0, false, 20, 8); noeud(G, 750, y0); w(G, 750, y0, 750, 440); resis(G, 750, 480, true, 80, 12); w(G, 750, 520, 750, yg);
       lab(G, 482, 336, "D", "rl-s s-c", "middle", 22); lab(G, 522, 470, "C₀", "rl-s s-c", "end", 22); lab(G, 608, 500, "R₀", "rl-s s-c", "start", 22); lab(G, 676, 336, "C₃", "rl-s s-c", "middle", 22); lab(G, 768, 484, "R₃", "rl-s s-c", "start", 22);
@@ -165,7 +165,7 @@ scene("circuit", {
       R.f2 = E("rect", { x: 440, y: 285, width: 355, height: 290, class: "nofill k-dim", "stroke-width": 3, "stroke-dasharray": "10 8" }, G);
       w(G, 450, y0, 462, y0); diode(G, 462, y0); w(G, 500, y0, 800, y0);
       noeud(G, 548, y0); w(G, 548, y0, 548, 450); resis(G, 548, 480, true, 120 - 60, 12); w(G, 548, 510, 548, yg); w(G, 520, 500, 576, 456, "k-ink", 3.5, { "marker-end": "url(#moarw)" });
-      noeud(G, 618, y0); w(G, 618, y0, 618, 430); cond(G, 618, 446, true, 22, 8); w(G, 618, 454, 618, yg);
+      noeud(G, 618, y0); w(G, 618, y0, 618, 438); cond(G, 618, 446, true, 22, 8); w(G, 618, 454, 618, yg);
       cond(G, 676, y0, false, 20, 8); noeud(G, 740, y0); w(G, 740, y0, 740, 440); resis(G, 740, 480, true, 80, 12); w(G, 740, 520, 740, yg);
       lab(G, 482, 336, "D", "rl-s s-c", "middle", 22); lab(G, 548, 336, "B", "rl-s s-c", "middle", 22); lab(G, 580, 540, "R", "rl-s s-c", "start", 22); lab(G, 618, 336, "N", "rl-s s-c", "middle", 22); lab(G, 646, 470, "C₀", "rl-s s-c", "start", 22); lab(G, 676, 336, "C₂", "rl-s s-c", "middle", 22); lab(G, 758, 484, "R₂", "rl-s s-c", "start", 22);
       lab(G, 217, 262, "étage 1", "rl-l s-ink", "middle", 26); lab(G, 617, 262, "étage 2", "rl-l s-ink", "middle", 26);

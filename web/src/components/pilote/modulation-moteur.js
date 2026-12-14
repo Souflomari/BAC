@@ -368,10 +368,10 @@ const STEPS=[
     ['suit chaque oscillation rapide','Tu as pris le condensateur pour trop rapide. Avec cette résistance, il se décharge lentement : il ne suit pas la porteuse.'],
     ['reste haute et rate les creux','Oui : τ est aussi grand que T_s, donc C n’a pas le temps de se décharger jusqu’aux creux de l’enveloppe.',1]])}},
 {cle:'rc-glisse',beat:11,scene:'courbe',set:DT({diode:1,uc:1,R:CRANS_R[I_CRAN_CONT],denv:1,rup:1,lect:1,tit:'Choisir R',sub:`C = ${fr(C_DET*1e9,0)} nF`}),ctl:'R',sujet:'l’effet de R sur le détecteur d’enveloppe',
-  text:['Change R et regarde u_C.'],needLabel:'Essaie les deux réglages extrêmes'},
-{cle:'rc-condition',beat:11,scene:'courbe',set:DT({diode:1,uc:1,R:R_COND,denv:1,rup:1,lect:1,tit:'La condition',sub:`T_p = ${Tpms} ms · T_s = ${Tsms} ms`}),sujet:'la condition d’un détecteur d’enveloppe de bonne qualité',
-  text:[`Au cran ${fr(R_COND/1e3,1)} kΩ, u_C suit l’enveloppe. Compare les trois durées.`],
-  pari:{label:'Une détection de bonne qualité demande :',
+  text:['Change R et regarde u_C.'],needLabel:'Essaie les extrêmes'},
+{cle:'rc-condition',beat:11,scene:'courbe',set:DT({diode:1,uc:1,R:R_COND,denv:1,rup:1,lect:0,tit:'La condition',sub:''}),sujet:'la condition d’un détecteur d’enveloppe de bonne qualité',
+  text:['Au cran retenu, u_C suit l’enveloppe.'],
+  pari:{label:'Une détection de bonne qualité demande :',reveal:[{p:{lect:1,sub:`T_p = ${Tpms} ms · T_s = ${Tsms} ms`},d:900}],
     apres:{tex:[[tx`T_p\ll\tau=RC<T_s`,'T_p ≪ τ = RC < T_s']],html:`<p>On écrit aussi T_p ≪ <i>τ</i> ≪ T_s. Ici ${Tpms} ms &lt; ${ms(TAU_COND,2)} &lt; ${Tsms} ms : un facteur ${fr(RAPPORT_TP,0)} d’un côté, ${fr(RAPPORT_TS,0)} de l’autre. C’est une concession de l’écran : avec F_p/f_s réduit à ${rFpFs}, la fenêtre est trop étroite pour un vrai « ≪ ». À la radio, T_s dépasse T_p plus de cent fois, et <i>τ</i> peut dépasser T_p de beaucoup en restant sous T_s : cette fenêtre n’existe que si F_p ≫ f_s.</p>`},
     ...VF([
     ['T_p ≪ τ < T_s',true,'Oui : τ assez long pour ne pas suivre la porteuse, assez court pour suivre l’enveloppe.'],
@@ -423,8 +423,8 @@ const STEPS=[
   deriv:[
     {tex:tx`1\ \text{division}=${TN(S23.divT*1e3,0)}\ \text{ms}=${S23.divV}\ \text{V}`,alt:`1 division = ${fr(S23.divT*1e3,0)} ms = ${S23.divV} V`,r:'le repère couvre une division, ce n’est pas une période',p:{etal:1}},
     {tex:tx`T_s=${S23.Ts/S23.divT}\times 1\ \text{ms}=${TN(S23.Ts*1e3,0)}\ \text{ms}\ ;\ f_s=\dfrac{1}{T_s}=${TN(S23.fs,0)}\ \text{Hz}`,alt:`T_s = ${fr(S23.Ts*1e3,0)} ms ; f_s = ${fr(S23.fs,0)} Hz`,r:'d’un renflement au suivant : d’un renflement au resserrement, ce n’est qu’une demi-période',p:{rep:1}},
-    {tex:tx`T_p=\dfrac{1\ \text{ms}}{${S23.nOscDiv}}=${TN(S23.Tp*1e3,2)}\ \text{ms}\ ;\ f_p=${TN(S23.fp/1e3,0)}\ \text{kHz}`,alt:`T_p = ${fr(S23.Tp*1e3,2)} ms ; f_p = ${fr(S23.fp/1e3,0)} kHz`,r:'quatre oscillations rapides sur une division : la proposition B est la bonne ; A et D échangent porteuse et signal modulant, C donne au signal modulant une fréquence deux fois trop petite',p:{rep:2}},
-    {tex:tx`m=\dfrac{${S23.Umax}-${S23.Umin}}{${S23.Umax}+${S23.Umin}}=${TN(S23.m,1)}`,alt:`m = (${S23.Umax} − ${S23.Umin})/(${S23.Umax} + ${S23.Umin}) = ${fr(S23.m,1)}`,r:'3-2-a : U_max = 3 × 2 V et U_min = 1 × 2 V ; m n’est pas 0,4 : faux',p:{bext:1}},
+    {tex:tx`T_p=\dfrac{1\ \text{ms}}{${S23.nOscDiv}}=${TN(S23.Tp*1e3,2)}\ \text{ms}\ ;\ f_p=${TN(S23.fp/1e3,0)}\ \text{kHz}`,alt:`T_p = ${fr(S23.Tp*1e3,2)} ms ; f_p = ${fr(S23.fp/1e3,0)} kHz`,r:`${fr(S23.nOscDiv,0)} oscillations rapides sur une division : f_p = ${fr(S23.fp/1e3,0)} kHz pour la porteuse, f_s = ${fr(S23.fs,0)} Hz pour le signal modulant`,p:{rep:2}},
+    {tex:tx`m=\dfrac{${S23.Umax}-${S23.Umin}}{${S23.Umax}+${S23.Umin}}=${TN(S23.m,1)}`,alt:`m = (${S23.Umax} − ${S23.Umin})/(${S23.Umax} + ${S23.Umin}) = ${fr(S23.m,1)}`,r:`3-2-a : U_max = ${fr(S23.Umax/S23.divV,0)} × ${fr(S23.divV,0)} V et U_min = ${fr(S23.Umin/S23.divV,0)} × ${fr(S23.divV,0)} V ; m n’est pas 0,4 : faux`,p:{bext:1}},
     {tex:tx`A=\dfrac{${S23.Umax}+${S23.Umin}}{2}=${S23.A}\ \text{V}\ ;\ \dfrac{A\,m}{2}=${S23.lat}\ \text{V}`,alt:`A = ${S23.A} V ; A·m/2 = ${S23.lat} V`,r:`3-3 : trois raies à ${fr((S23.fp-S23.fs)/1e3,1)}, ${fr(S23.fp/1e3,1)} et ${fr((S23.fp+S23.fs)/1e3,1)} kHz, A au centre`,p:{braies:1}}]},
 {cle:'bac2-role',beat:14,scene:'circuit',set:CI({jeu:'bac25n',etg:2,tit:'Sujet 2025 N, Ex. 3, partie 3',sub:`f_p = ${fr(S25.fp/1e3,0)} kHz · L = ${fr(S25.L*1e3,0)} mH`}),sujet:'le rôle de l’étage 2 d’une chaîne de réception',
   text:['Bac PC 2025, session normale, exercice 3, partie 3. Question 3-1 (0,25 pt) : « Quel est le rôle de l’étage 2 ? »'],
@@ -442,7 +442,7 @@ const STEPS=[
   pari:{label:'C₁ = ?',
     apres:{tex:[[tx`C_1=\dfrac{1}{40\times ${TN(S25.L*1e3,0)}\times10^{-3}\times(${ts(S25.fp,2)})^{2}}`,`C₁ = 1/(40 × ${fr(S25.L*1e3,0)} × 10⁻³ × (${sciR(S25.fp,2)})²)`],[tx`C_1\approx ${ts(S25.C1,1)}\ \text{F}`,`C₁ ≈ ${sciR(S25.C1,1)} F`]]},
     ...VF([
-    [`${sciR(S25.C1,1)} F`,true,'Oui : C₁ = 1/(4π²L·f_p²), avec π² = 10, L = 2 mH et f_p = 162 kHz.'],
+    [`${sciR(S25.C1,1)} F`,true,`Oui : C₁ = 1/(4π²L·f_p²), avec π² = ${fr(PI2,0)}, L = ${fr(S25.L*1e3,0)} mH et f_p = ${fr(S25.fp/1e3,0)} kHz.`],
     [`${sciR(S25.C1Faux1,1)} F`,false,'Tu as oublié 4π² dans le dénominateur : avec π² = 10, c’est un facteur 40.','Le dénominateur de C₁ contient-il 4π² ?'],
     [`${sciR(S25.C1Faux2,1)} F`,false,'Tu as laissé f_p à la puissance 1. Dans N₀² = 1/(4π²LC), la fréquence est au carré.','La fréquence est-elle au carré dans la formule de C ?']])}},
 {cle:'bac2-rc',beat:14,scene:'circuit',set:CI({jeu:'bac25n',etg:2,tit:'Sujet 2025 N, Ex. 3, partie 3',sub:`f_p = ${fr(S25.fp/1e3,0)} kHz · f_s = ${fr(S25.fs/1e3,0)} kHz · R₀ = ${fr(S25.R0/1e3,1)} kΩ · C₀ = ${fr(S25.C0*1e6,0)} µF`}),sujet:'la qualité du détecteur d’enveloppe du sujet 2025',
@@ -563,7 +563,7 @@ const CTL={
       const dire=()=>{const R=CRANS_R[+I.value],tau=tauDe(R),dg=diagnosticUc(R);
         const diag=dg.dents?`u_C retombe de ${d1(dg.chute)} V entre deux sommets de la porteuse : elle dessine des dents.`
           :dg.rate?`Aux creux de l’enveloppe, u_C reste à ${d1(dg.creux)} V : elle ne descend pas jusqu’à l’enveloppe (${d1(UMIN)} V).`
-          :`Aux creux de l’enveloppe, u_C descend à ${d1(dg.creux)} V, tout près de l’enveloppe (${d1(UMIN)} V).`;
+          :`Aux creux de l’enveloppe, u_C descend à ${d1(dg.creux)} V, tout près de l’enveloppe (${d1(UMIN)} V).${dg.chute>0.3?` Elle a de petites dents (${d1(dg.chute)} V entre deux sommets), mais elle suit l’enveloppe.`:''}`;
         note.innerHTML=ix(`R = ${fr(R/1e3,dig(R))} kΩ ; τ = RC = ${ms(tau,tau<1e-3?2:1)}.<br>${diag}`);};
       const poser=(v,marquer,anim)=>{I.value=v;sc.p.R=CRANS_R[v];if(anim){sc.p.uc=0;sc.render();ctx.tween(sc,{uc:1},700);}else{sc.p.uc=1;sc.render();}lab();S.moPos=+v;
         if(marquer&&!S.moVus.includes(+v))S.moVus.push(+v);dire();ctx.majNav();};

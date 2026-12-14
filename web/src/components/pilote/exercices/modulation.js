@@ -46,6 +46,7 @@ const qcm = (h, q, ok, faux, sujet) => ({ type: "qcm", q, sujet, options: h.mela
 const nombre = (q, reponse, tol, unite, indice, pg, sujet) => ({ type: "nombre", q, reponse, tol, unite, indice, pieges: pg, sujet });
 /** n chiffres significatifs, hors formule */
 const sg = (x, n = 3) => String(Number(x.toPrecision(n))).replace(".", ",");
+const sgM = (x, n = 3) => sg(x, n).replace(",", "{,}");   // dans une formule : la virgule décimale sans espace de KaTeX
 const prox = (a, b, rel = 0.03) => Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b));
 /** une valeur avec son préfixe : [valeur, unité] pour des hertz */
 const fU = (x) => (x >= 1e6 ? `${nb(x / 1e6, 3)}\\ ${m("MHz")}` : x >= 1e3 ? `${nb(x / 1e3, 3)}\\ ${m("kHz")}` : `${nb(x, 3)}\\ ${m("Hz")}`);
@@ -237,7 +238,7 @@ export const EXERCICES = [
         ];
         return { enonce: `<p>L’oscilloscope montre les deux tensions envoyées sur le multiplieur : la porteuse $p(t)$ sur l’entrée 1, et $u(t)=U_0+S_m\\cos(2\\pi f_s t)$ sur l’entrée 2. Chaque entrée a son zéro. Sensibilités verticales : ${f1(sP)} V par division sur l’entrée 1 et ${f1(sU)} V par division sur l’entrée 2 ; base de temps : ${f1(base)} ms par division.</p>${figure}`,
           questions: [...qs.slice(0, 3), qs[3], nombre("Calculer le taux de modulation $m$.", mm, LU, "", "$m=\\dfrac{S_m}{U_0}$.", pieges(mm, LU, [{ v: U0 / Sm, fb: "Tu as renversé le rapport : $m=S_m/U_0$.", erreur: "m inversé ou rapport des extrema" }, { v: Sm / (U0 + Sm), fb: "Tu as divisé par le maximum de l’entrée 2. Le taux est $S_m/U_0$.", erreur: "m avec U_max seul au dénominateur" }]), "le taux de modulation, d’après les tensions d’entrée")],
-          correction: [{ t: `Entrée 1 : $T_p=${nb(dtp, 4)}\\ \\mathrm{ms}$, donc $F_p=${nb(FpK, 2)}\\ \\mathrm{kHz}$. Entrée 2 : $T_s=${nb(Tsms, 3)}\\ \\mathrm{ms}$, donc $f_s=${nb(fsH, 1)}\\ \\mathrm{Hz}$.` }, { tex: `U_0=${nb(U0, 2)}\\ ${m("V")}\\ ;\\ S_m=${nb(Sm, 2)}\\ ${m("V")}`, r: "niveau moyen et hauteur au-dessus de ce niveau, avec la sensibilité" }, { tex: `m=\\dfrac{S_m}{U_0}=${nb(mm, 3)}`, r: "le taux de modulation" }] };
+          correction: [{ t: `Entrée 1 : $T_p=${sgM(dtp, 3)}\\ \\mathrm{ms}$, donc $F_p=${nb(FpK, 2)}\\ \\mathrm{kHz}$. Entrée 2 : $T_s=${nb(Tsms, 3)}\\ \\mathrm{ms}$, donc $f_s=${nb(fsH, 1)}\\ \\mathrm{Hz}$.` }, { tex: `U_0=${nb(U0, 2)}\\ ${m("V")}\\ ;\\ S_m=${nb(Sm, 2)}\\ ${m("V")}`, r: "niveau moyen et hauteur au-dessus de ce niveau, avec la sensibilité" }, { tex: `m=\\dfrac{S_m}{U_0}=${nb(mm, 3)}`, r: "le taux de modulation" }] };
       }
       /* la sortie u_s sur un écran : forme 2023 N (12 × 8, repère en L) ou écran à coin d'étalonnage (10 × 8) */
       const L = h.r() < 0.5, sur = h.r() < 0.2;
@@ -349,10 +350,10 @@ export const EXERCICES = [
           ? nombre(`Quelle valeur faut-il donner à la capacité $C$ pour capter la station, en ${cu[0]} ?`, C0 * cu[1], TOL, cu[0], "$F=\\dfrac{1}{2\\pi\\sqrt{LC}}$, donc $C=\\dots$ ; $L$ en henrys, $F$ en hertz.",
             pieges(C0 * cu[1], TOL, [{ v: (1 / (L * F * F)) * cu[1], fb: "Tu as oublié $4\\pi^2$ : $C=\\dfrac{1}{4\\pi^2LF^2}$.", erreur: "4π² oublié dans la formule de l’accord" }, { v: (1 / (4 * pi2 * L * F)) * cu[1], fb: "Tu as laissé la fréquence à la puissance 1. Elle est au carré : $N_0^2=\\dfrac{1}{4\\pi^2LC}$.", erreur: "fréquence non élevée au carré" }, { v: 4 * pi2 * L * F * F * cu[1], fb: "Tu as multiplié au lieu d’inverser : $C$ est dans le dénominateur de $N_0^2$, donc $C=\\dfrac{1}{4\\pi^2LN_0^2}$.", erreur: "C et L multipliés au lieu d’être inversés" }, { v: C0 * cu[1] * 1000, fb: "Tu as une puissance de dix de trop : convertis $L$ en henrys et $F$ en hertz.", erreur: "pF, nF, kHz ou mH non convertis" }]), "C d’accord")
           : null;
-        if (direct) return { enonce: `<p>Un circuit bouchon de bobine $L=${lU(L)}$ doit capter la station de porteuse $F=${fU(F)}$.${note}</p>`, questions: [q, bouchon("Le rôle du circuit bouchon est de…")], correction: [{ tex: `C=\\dfrac{1}{4\\pi^{2}L\\,F^{2}}=${sci(C0, 3)}\\ ${m("F")}`, r: `avec $F$ en hertz et $L$ en henrys${pi2 === PI2_LECON ? ", $\\pi^2=10$" : ""}` }, { t: `Soit ${tx(C0 * cu[1], 3)} ${cu[0]}.` }] };
+        if (direct) return { enonce: `<p>Un circuit bouchon de bobine $L=${lU(L)}$ doit capter la station de porteuse $F=${fU(F)}$.${note}</p>`, questions: [q, bouchon("Le rôle du circuit bouchon est de…")], correction: [{ tex: `C=\\dfrac{1}{4\\pi^{2}L\\,F^{2}}=${sci(C0, 3)}\\ ${m("F")}`, r: `avec $F$ en hertz et $L$ en henrys${pi2 === PI2_LECON ? ", $\\pi^2=10$" : ""}` }, { t: `Soit ${sg(C0 * cu[1], 3)} ${cu[0]}.` }] };
         const Cf = C0, qL = nombre(`On règle la capacité sur $C=${cU(Cf)}$ pour capter la station de porteuse $F=${fU(F)}$. Quelle est la valeur de la bobine $L$, en millihenrys ?`, L * 1e3, TOL, "mH", "$L=\\dfrac{1}{4\\pi^2C\\,F^2}$.",
           pieges(L * 1e3, TOL, [{ v: (1 / (Cf * F * F)) * 1e3, fb: "Tu as oublié $4\\pi^2$ : $L=\\dfrac{1}{4\\pi^2CF^2}$.", erreur: "4π² oublié dans la formule de l’accord" }, { v: (1 / (4 * pi2 * Cf * F)) * 1e3, fb: "Tu as laissé la fréquence à la puissance 1 : elle est au carré.", erreur: "fréquence non élevée au carré" }, { v: L, fb: "Tu as gardé $L$ en henrys. La question demande des millihenrys.", erreur: "pF, nF, kHz ou mH non convertis" }]), "L d’accord");
-        return { enonce: `<p>Un circuit bouchon doit capter une station.${note}</p>`, questions: [qL, bouchon("Le rôle du circuit bouchon est de…")], correction: [{ tex: `L=\\dfrac{1}{4\\pi^{2}C\\,F^{2}}=${sci(L, 3)}\\ ${m("H")}`, r: "avec $F$ en hertz et $C$ en farads" }, { t: `Soit ${tx(L * 1e3, 3)} mH.` }] };
+        return { enonce: `<p>Un circuit bouchon doit capter une station.${note}</p>`, questions: [qL, bouchon("Le rôle du circuit bouchon est de…")], correction: [{ tex: `L=\\dfrac{1}{4\\pi^{2}C\\,F^{2}}=${sci(L, 3)}\\ ${m("H")}`, r: "avec $F$ en hertz et $C$ en farads" }, { t: `Soit ${sg(L * 1e3, 3)} mH.` }] };
       }
       if (forme < 0.8) {
         /* forme 2023 R : les deux valeurs limites de la capacité pour une plage de fréquences */
@@ -364,7 +365,7 @@ export const EXERCICES = [
         const qb = nombre(`Quelle valeur minimale de la capacité capte la fréquence la plus haute, en ${cu2[0]} ?`, Cmin * cu2[1], TOL, cu2[0], "La plus grande fréquence demande la plus petite capacité.",
           pieges(Cmin * cu2[1], TOL, [{ v: Cmax * cu2[1], fb: "Tu as échangé les deux capacités : la plus grande fréquence demande la plus petite capacité.", erreur: "C₁ et C₂ échangés" }, { v: (1 / (4 * pi2 * L * f2)) * cu2[1], fb: "Tu as laissé la fréquence à la puissance 1 : elle est au carré.", erreur: "fréquence non élevée au carré" }]), "C₂ pour la plus grande fréquence");
         return { enonce: `<p>Un circuit bouchon de bobine $L=${lU(L)}$ doit balayer la plage de fréquences de $f_1=${fU(f1)}$ à $f_2=${fU(f2)}$ en modulation d’amplitude, en réglant sa capacité.${note}</p>`, questions: [qa, qb],
-          correction: [{ tex: `C_{\\max}=\\dfrac{1}{4\\pi^{2}L\\,f_1^{2}}=${sci(Cmax, 3)}\\ ${m("F")}`, r: "la plus petite fréquence" }, { tex: `C_{\\min}=\\dfrac{1}{4\\pi^{2}L\\,f_2^{2}}=${sci(Cmin, 3)}\\ ${m("F")}`, r: "la plus grande fréquence" }, { t: `Soit $C_{\\max}=${tx(Cmax * cu[1], 3)}\\ \\mathrm{${cu[0]}}$ et $C_{\\min}=${tx(Cmin * cu2[1], 3)}\\ \\mathrm{${cu2[0]}}$.` }] };
+          correction: [{ tex: `C_{\\max}=\\dfrac{1}{4\\pi^{2}L\\,f_1^{2}}=${sci(Cmax, 3)}\\ ${m("F")}`, r: "la plus petite fréquence" }, { tex: `C_{\\min}=\\dfrac{1}{4\\pi^{2}L\\,f_2^{2}}=${sci(Cmin, 3)}\\ ${m("F")}`, r: "la plus grande fréquence" }, { t: `Soit $C_{\\max}=${sgM(Cmax * cu[1], 3)}\\ \\mathrm{${cu[0]}}$ et $C_{\\min}=${sgM(Cmin * cu2[1], 3)}\\ \\mathrm{${cu2[0]}}$.` }] };
       }
       /* forme 2010 N : la bobine et la plage de capacité sont données ; la station est-elle captée ? */
       const cible = h.int(0, 2);   // la station captée, ou manquée au-dessus, ou au-dessous de la plage : le cas est tiré d’abord
@@ -372,7 +373,7 @@ export const EXERCICES = [
       const Creq = Cc(L, F), dedans = Creq >= Ca && Creq <= Cb, cu = Creq >= 1e-9 ? ["nF", 1e9] : ["pF", 1e12];
       const rep = dedans ? "captée : $C$ est dans la plage" : Creq > Cb ? "manquée : $C$ est au-dessus de la plage" : "manquée : $C$ est au-dessous de la plage";
       const tous = ["captée : $C$ est dans la plage", "manquée : $C$ est au-dessus de la plage", "manquée : $C$ est au-dessous de la plage"];
-      const Cs = `${sg(Creq * cu[1], 3)} ${cu[0]}`, plage = `[${tx(Ca * cu[1], 3)} ; ${tx(Cb * cu[1], 3)}] ${cu[0]}`;
+      const Cs = `${sg(Creq * cu[1], 3)} ${cu[0]}`, plage = `[${sg(Ca * cu[1], 3)} ; ${sg(Cb * cu[1], 3)}] ${cu[0]}`;
       // un retour par option, écrit d'après les valeurs tirées
       const fbDe = (t) => t === tous[0] ? { fb: `Ici C = ${Cs} est hors de la plage ${plage} : la station n’est pas captée.`, erreur: "capacité nécessaire non comparée à la plage" }
         : dedans ? { fb: `Ici C = ${Cs} est dans la plage ${plage} : la station est captée.`, erreur: "comparaison à la plage inversée" }
@@ -381,7 +382,7 @@ export const EXERCICES = [
         pieges(Creq * cu[1], TOL, [{ v: (1 / (L * F * F)) * cu[1], fb: "Tu as oublié $4\\pi^2$ : $C=\\dfrac{1}{4\\pi^2LF^2}$.", erreur: "4π² oublié dans la formule de l’accord" }, { v: (1 / (4 * pi2 * L * F)) * cu[1], fb: "Tu as laissé la fréquence à la puissance 1 : elle est au carré.", erreur: "fréquence non élevée au carré" }]), "C d’accord pour une station");
       const q2 = qcm(h, "La station est…", rep, tous.filter((x) => x !== rep).map((t) => ({ t, ...fbDe(t) })), "la station captée ou non par le circuit bouchon");
       return { enonce: `<p>Le circuit bouchon d’un récepteur a une bobine $L=${lU(L)}$ et un condensateur variable, réglable de $${cU(Ca)}$ à $${cU(Cb)}$.${note}</p>`, questions: [q1, q2],
-        correction: [{ tex: `C=\\dfrac{1}{4\\pi^{2}L\\,F^{2}}=${sci(Creq, 3)}\\ ${m("F")}`, r: "la capacité d’accord" }, { t: `Plage : de ${tx(Ca * cu[1], 3)} à ${tx(Cb * cu[1], 3)} ${cu[0]}. Réponse : ${rep}.` }] };
+        correction: [{ tex: `C=\\dfrac{1}{4\\pi^{2}L\\,F^{2}}=${sci(Creq, 3)}\\ ${m("F")}`, r: "la capacité d’accord" }, { t: `Plage : de ${sg(Ca * cu[1], 3)} à ${sg(Cb * cu[1], 3)} ${cu[0]}. Réponse : ${rep}.` }] };
     },
   },
 
