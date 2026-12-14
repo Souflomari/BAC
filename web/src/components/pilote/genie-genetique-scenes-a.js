@@ -41,9 +41,9 @@ export function scenesA(ctx) {
       let b = boite(40, 120, 440, 230);
       const X = (i) => 140 + i * 56;
       txt(b, 60, 196, "5′", "t-sous"); txt(b, 420, 196, "3′", "t-sous");
-      txt(b, 60, 296, "3′", "t-sous"); txt(b, 420, 296, "5′", "t-sous");
       [...SAV].forEach((c, i) => E("text", { x: X(i), y: 206, class: "mono t-mid s-ink", "text-anchor": "middle", text: c }, b));
       this.sb = E("g", {}, b);
+      txt(this.sb, 60, 296, "3′", "t-sous"); txt(this.sb, 420, 296, "5′", "t-sous");
       [...SAV].forEach((c, i) => { E("line", { x1: X(i), x2: X(i), y1: 218, y2: 266, class: "k-line", "stroke-width": 2 }, this.sb); E("text", { x: X(i), y: 306, class: "mono t-mid s-a", "text-anchor": "middle", text: compl(c) }, this.sb); });
       lab(b, 260, 336, "ADN : deux brins");
       // 2. le gène : un segment d'ADN
@@ -126,6 +126,34 @@ export function scenesA(ctx) {
     },
   });
 
+  /* ---------- 1 bis. Bt et le maïs : deux objets, le gène n'est dessiné qu'à la révélation ---------- */
+  scene("bt", {
+    p: { g: 0 },
+    build(g) {
+      titre(g, "Une bactérie du sol et un plant de maïs", "schéma, pas à l’échelle");
+      // la bactérie Bt et son chromosome
+      E("rect", { x: 60, y: 300, width: 380, height: 130, rx: 65, class: "cell" }, g);
+      E("rect", { x: 60, y: 300, width: 380, height: 130, rx: 65, class: "k-ink nofill", "stroke-width": 3.5 }, g);
+      E("path", { d: "M100 365C100 330 160 322 230 324C310 326 390 332 390 365C390 400 310 408 230 406C160 404 100 400 100 365Z", class: "k-ink nofill", "stroke-width": 3 }, g);
+      txt(g, 250, 490, "bactérie Bt", "t-titre s-ink", "middle");
+      // le maïs : une tige, des feuilles, une cellule
+      E("line", { x1: 620, x2: 920, y1: 600, y2: 600, class: "k-line", "stroke-width": 2 }, g);
+      E("rect", { x: 758, y: 230, width: 24, height: 370, class: "reg f-c" }, g);
+      [[-70, 300, -18], [70, 360, 18], [-70, 430, -18], [70, 490, 18]].forEach(([dx, y, r]) => E("ellipse", { cx: 770 + dx, cy: y, rx: 62, ry: 16, class: "reg f-c", transform: `rotate(${r} ${770 + dx} ${y})` }, g));
+      E("circle", { cx: 770, cy: 400, r: 30, class: "cell" }, g);
+      E("circle", { cx: 770, cy: 400, r: 13, class: "reg f-b" }, g);
+      E("line", { x1: 761, x2: 779, y1: 400, y2: 400, class: "k-ink", "stroke-width": 2 }, g);
+      txt(g, 770, 650, "plant de maïs", "t-titre s-ink", "middle");
+      // à la révélation : le gène de la bactérie, et la même marque dans la cellule du maïs
+      this.gn = E("g", {}, g);
+      E("path", { d: "M170 405C210 408 270 408 310 405", class: "k-a nofill", "stroke-width": 9 }, this.gn);
+      txt(this.gn, 240, 452, "un gène", "t-sous s-a", "middle");
+      E("line", { x1: 770 - 7, x2: 770 + 9, y1: 400, y2: 400, class: "k-a", "stroke-width": 5 }, this.gn);
+      E("path", { d: "M440 365C520 365 600 385 730 396", class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "5 6", "marker-end": "url(#arw)" }, this.gn);
+    },
+    render() { show(this.gn, this.p.g); },
+  });
+
   /* ---------- 2. la cellule de plante (m = 0) et la bactérie (m = 1) ---------- */
   const BX = 500, BY = 365;
   scene("cellule", {
@@ -190,16 +218,16 @@ export function scenesA(ctx) {
       txt(this.fillesB, 500, 590, "deux bactéries : chacune a ses plasmides", "t-sous", "middle");
       // le virus, son ADN, les ciseaux
       this.vi = E("g", {}, this.ba);
-      const vx = 100, vy = 220;
+      const vx = 900, vy = 220;
       E("path", { d: `M${vx} ${vy - 34}l30 17v34l-30 17l-30-17v-34z`, class: "cell" }, this.vi);
       E("path", { d: `M${vx} ${vy - 34}l30 17v34l-30 17l-30-17v-34z`, class: "k-ink nofill", "stroke-width": 2.5 }, this.vi);
-      E("line", { x1: vx + 14, y1: vy + 30, x2: 170, y2: 330, class: "k-ink", "stroke-width": 3 }, this.vi);
+      E("line", { x1: vx - 14, y1: vy + 30, x2: 812, y2: 330, class: "k-ink", "stroke-width": 3 }, this.vi);
       txt(this.vi, vx - 4, vy - 54, "virus", "t-titre s-ink", "middle");
       this.dnaV = E("g", {}, this.ba);
       this.vseg = [];
-      const cuts = [170, 230, 290, 350, 410];
+      const cuts = [650, 690, 730, 770, 810];
       for (let i = 0; i < 4; i++) this.vseg.push(E("path", { d: wav(cuts[i] + 4, cuts[i + 1] - 4, 330, 7, 11), class: "k-a nofill", "stroke-width": 4 }, this.dnaV));
-      this.enz = [230, 290, 350].map((x) => E("ellipse", { cx: x, cy: 330, rx: 15, ry: 22, class: "gg-enz" }, this.ba));
+      this.enz = [690, 730, 770].map((x) => E("ellipse", { cx: x, cy: 330, rx: 15, ry: 22, class: "gg-enz" }, this.ba));
       this.nobT = txt(this.ba, 500, 640, "1978 · prix Nobel · Arber, Nathans, Smith", "t-titre s-ink", "middle");
       // le plasmide recombiné, qui entre dans la bactérie
       this.rec = E("g", {}, this.ba);
@@ -209,7 +237,8 @@ export function scenesA(ctx) {
       // les ribosomes et la chaîne qui en sort
       this.rb = E("g", {}, this.ba);
       [[250, 322], [565, 330], [610, 395], [660, 335]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
-      txt(this.rb, 450, 530, "ribosomes", "t-sous", "middle");
+      txt(this.rb, 655, 458, "ribosomes", "t-sous", "end");
+      E("line", { x1: 628, y1: 444, x2: 612, y2: 414, class: "k-dim", "stroke-width": 1.6 }, this.rb);
       this.ch = E("g", {}, this.ba);
       this.chb = [];
       const pts = [[705, 330], [740, 360], [775, 330], [810, 360]];
@@ -245,9 +274,13 @@ export function scenesA(ctx) {
       this.adnT = E("path", { d: arc(cx, cy, R, PLASMIDE_TI.adnT[0], PLASMIDE_TI.adnT[1]), class: "k-line nofill", "stroke-width": 18 }, this.zt);
       this.galle = E("path", { d: arc(cx, cy, R, PLASMIDE_TI.galle[0], PLASMIDE_TI.galle[1]), class: "k-ink nofill", "stroke-width": 18 }, this.zt);
       this.utile = E("path", { d: arc(cx, cy, R, PLASMIDE_TI.galle[0] + 0.04, PLASMIDE_TI.galle[1] - 0.04), class: "k-a nofill", "stroke-width": 18 }, this.zt);
-      this.tiT = txt(this.zt, 270, 190, "segment ADN-T", "t-titre s-ink", "end");
-      this.galT = txt(this.zt, 266, 410, "gènes de la galle", "t-titre s-ink", "end");
-      this.utT = txt(this.zt, 266, 410, "gène utile", "t-titre s-a", "end");
+      // une accolade, à l'extérieur de l'anneau, sur tout le segment ADN-T (ses bords, les gènes de la galle, puis le gène utile)
+      const aR = R + 34, ap = (f, k) => [cx + (aR + k) * Math.sin(2 * Math.PI * f), cy - (aR + k) * Math.cos(2 * Math.PI * f)];
+      E("path", { d: arc(cx, cy, aR, PLASMIDE_TI.adnT[0], PLASMIDE_TI.adnT[1]), class: "k-ink nofill", "stroke-width": 3 }, this.zt);
+      [PLASMIDE_TI.adnT[0], PLASMIDE_TI.adnT[1]].forEach((f) => { const [a1, b1] = ap(f, -8), [a2, b2] = ap(f, 8); E("line", { x1: a1, y1: b1, x2: a2, y2: b2, class: "k-ink", "stroke-width": 3 }, this.zt); });
+      this.tiT = txt(this.zt, 222, 350, "segment ADN-T", "t-titre s-ink", "end");
+      this.galT = txt(this.zt, 322, 296, "gènes de la galle", "t-titre s-ink", "start");
+      this.utT = txt(this.zt, 322, 296, "gène utile", "t-titre s-a", "start");
       txt(this.zg, cx, cy + 6, "plasmide", "t-titre s-ink", "middle");
       this.zNom = txt(this.zg, cx, cy + 38, "", "t-sous", "middle");
     },
@@ -285,7 +318,7 @@ export function scenesA(ctx) {
       const fe = PLASMIDE.sites.EcoRI, w = 0.012 + 0.03 * o;
       this.ringP.setAttribute("d", bact ? arc(cx, cy, R, fe + w, fe + 1 - w) : arc(cx, cy, R, 0.0, 0.9999));
       show(this.siteE, 1 - o);
-      show(this.bG, o); show(this.bD, o); show(this.siteET, 1 - o);
+      show(this.bG, clamp((o - 0.5) * 2, 0, 1)); show(this.bD, clamp((o - 0.5) * 2, 0, 1)); show(this.siteET, clamp(1 - o * 2, 0, 1));
       const pt = (f, k) => [cx + (R + k) * Math.sin(2 * Math.PI * f), cy - (R + k) * Math.cos(2 * Math.PI * f)];
       const [gx, gy] = pt(fe - w, 20), [dx, dy] = pt(fe + w, 20);
       this.bG.setAttribute("x", gx - 6); this.bG.setAttribute("y", gy - 10); this.bD.setAttribute("x", dx + 6); this.bD.setAttribute("y", dy - 10);

@@ -45,7 +45,7 @@ export function scenesC(ctx) {
       });
       gs.push(g);
     };
-    ligne(head, y0, headH, "t-sous", true);
+    ligne(head, y0, headH, "t-sous sans-halo", true);
     rows.forEach((r, i) => ligne(r, y0 + headH + i * rowH, rowH, "t-titre s-ink"));
     return gs;
   }
@@ -63,7 +63,7 @@ export function scenesC(ctx) {
       this.rows = {
         ins: tableau(this.m.ins, {
           cols: [330, 550], head: [["insuline"], ["différence avec l’insuline humaine"]],
-          rows: INSULINES.map((x) => [[x.cle === "bacterie" ? "produite par la bactérie" : `insuline de ${x.nom}`], x.diff == null ? ["gène humain"] : [diff(x.diff), "de différence"]]), rowH: 110,
+          rows: INSULINES.map((x) => [[x.cle === "bacterie" ? "produite par la bactérie" : `insuline de ${x.nom}`], x.diff === 0 ? ["aucun acide aminé", "de différence"] : [diff(x.diff), "de différence"]]), rowH: 110,
         }),
         cry: tableau(this.m.cry, {
           cols: [330, 300, 250], head: [["animal"], ["récepteur", "dans l’intestin"], ["effet de", "la protéine"]],
@@ -173,7 +173,7 @@ export function scenesC(ctx) {
       const bx = XA(F.sites.BamHI[0], F.long);
       txt(this.sx, bx, 366, "écartée", "t-titre s-a", "middle");
       // le plasmide
-      txt(D, 100, 392, "plasmide", "t-sous");
+      txt(D, 100, 392, "plasmide (mis à plat)", "t-sous");
       E("rect", { x: 100, y: 470, width: 800, height: 12, class: "cell" }, D);
       const rs = XA(P.resistance[0], P.long), re = XA(P.resistance[1], P.long);
       E("rect", { x: rs, y: 456, width: re - rs, height: 40, class: "reg f-c" }, D); E("rect", { x: rs, y: 456, width: re - rs, height: 40, class: "k-line nofill", "stroke-width": 2 }, D);
@@ -196,7 +196,7 @@ export function scenesC(ctx) {
       E("rect", { x: 60, y: 130, width: 880, height: 330, rx: 6, class: "cell" }, this.cg);
       txt(this.cg, 500, 66, "Partie I : une question du bac", "t-titre s-ink", "middle");
       txt(this.cg, 500, 96, "session de rattrapage 2024, question III", "t-sous", "middle");
-      ["« Recopiez, sur votre feuille de rédaction, la lettre", "correspondante à chaque proposition, puis écrivez", "devant chaque lettre « Vrai » ou « Faux ». »", "(1 pt, quatre propositions a à d)"].forEach((l, i) => txt(this.cg, 500, 220 + i * 56, l, i < 3 ? "t-titre s-ink" : "t-sous", "middle"));
+      ["« Recopiez, sur votre feuille de rédaction, la lettre", "correspondante à chaque proposition parmi les propositions", "suivantes, puis écrivez devant chaque lettre « Vrai » ou « Faux ». »", "(1 pt, quatre propositions a à d)"].forEach((l, i) => txt(this.cg, 500, 220 + i * 56, l, i < 3 ? "t-titre s-ink" : "t-sous", "middle"));
     },
     render() {
       const p = this.p;

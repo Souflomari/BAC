@@ -141,6 +141,8 @@ export const recombine = (enz = "EcoRI") => {
 export const PLASMIDE = { sites: { EcoRI: 0.08, BamHI: 0.58 }, resistance: [0.66, 0.9] };
 /** Le plasmide Ti de la galle : l'ADN-T, et dedans les gènes de la galle. */
 export const PLASMIDE_TI = { adnT: [0.5, 0.92], galle: [0.58, 0.84], bordG: 0.5, bordD: 0.92 };
+/** Combien de sites d'une enzyme sur le plasmide dessiné ? */
+export const nbSitesPlasmide = (enz) => (PLASMIDE.sites[enz] != null ? 1 : 0);
 export const nbMorceaux = (nSites) => (nSites === 0 ? 1 : nSites);          // un anneau coupé n fois, n >= 1 : n morceaux
 
 /* ---------- les bactéries de la scène « boîtes » : une grille, et celles qui portent le plasmide ---------- */
@@ -157,7 +159,7 @@ export const BOITES = (() => {
 export const INSULINES = [
   { cle: "boeuf", nom: "bœuf", diff: 3 },
   { cle: "porc", nom: "porc", diff: 1 },
-  { cle: "bacterie", nom: "bactérie", diff: null },
+  { cle: "bacterie", nom: "bactérie", diff: 0 },
 ];
 const MOTS_NB = { 1: "un", 2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six" };
 export const nbMot = (n) => MOTS_NB[n] ?? String(n);

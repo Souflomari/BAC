@@ -126,7 +126,7 @@ export function scenesB(ctx) {
     render() {
       const p = this.p, G = p.frag === "G", pv = Math.round(p.pieces);
       const vue = pv === 2 ? "J" : pv === 3 ? "R" : p.frag;
-      this.sous.textContent = ty(vue === "R" ? "les trois morceaux, appariés" : vue === "J" ? "deux bouts face à face" : G ? "un gène : la partie codante entre deux sites" : "un fragment, deux brins");
+      this.sous.textContent = ty(vue === "R" ? "les trois morceaux, appariés" : vue === "J" ? "deux bouts face à face" : G ? "un gène et ses sites de coupure" : "un fragment, deux brins");
       ["A", "G"].forEach((f) => show(this.vu[f].B.g, vue === f ? 1 : 0));
       show(this.vj.B.g, vue === "J" ? 1 : 0); show(this.vr.B.g, vue === "R" ? 1 : 0);
       // --- A et G : la coupure par EcoRI
