@@ -38,10 +38,10 @@ const P1 = matrice(1);                                             // la matrice
 const ATP = R1.atp, ATPF = F1.atp;
 const sc1 = (x) => fr(x, 1);
 // les options de `rendement-resp` et `rendement-ferm`
-const RR = { juste: `${R1.atp} × ${fr(ATP_KJ)} / ${ent(GLUCOSE_KJ)} × 100 ≈ ${fr(R_RESP)} %`,
+const RR = { juste: `${R1.atp} × ${fr(ATP_KJ)} / ${ent(GLUCOSE_KJ)} × 100 ≈ ${fr(R_RESP)}${NB}%`,
   oubli: `${R1.atp} / ${ent(GLUCOSE_KJ)} × 100 ≈ ${fr(R1.atp / GLUCOSE_KJ * 100)} %`,
   inverse: `${ent(GLUCOSE_KJ)} / (${R1.atp} × ${fr(ATP_KJ)}) × 100 ≈ ${Math.round(GLUCOSE_KJ / (R1.atp * ATP_KJ) * 100)} %` };
-const RF = { juste: `${F1.atp} × ${fr(ATP_KJ)} / ${ent(GLUCOSE_KJ)} × 100 ≈ ${fr(R_FERM)} %`,
+const RF = { juste: `${F1.atp} × ${fr(ATP_KJ)} / ${ent(GLUCOSE_KJ)} × 100 ≈ ${fr(R_FERM)}${NB}%`,
   ref: `${F1.atp} × ${fr(ATP_KJ)} / (${R1.atp} × ${fr(ATP_KJ)}) × 100 ≈ ${fr(F1.atp / R1.atp * 100)} %`,
   cent: `${F1.atp} × ${fr(ATP_KJ)} / ${ent(GLUCOSE_KJ)} ≈ ${fr(F1.atp * ATP_KJ / GLUCOSE_KJ, 2)} %` };
 const T3 = (a, b) => `${a}${NB}ATP`;
@@ -191,9 +191,9 @@ const STEPS = [
     ["rien : sans électrons, pas d’ATP", false, "Tu as cru que la chaîne fabrique elle-même l’ATP. Ici elle est arrêtée, et l’ATP se forme pourtant : c’est le retour des H⁺ qui le fait.", "La chaîne est arrêtée dans l’expérience : l’ATP pourrait-il venir d’elle ?"],
     ["de l’ATP, en tout point de la membrane", false, "Tu as cru que le gradient suffit, sans ATP synthase. Le retour des H⁺ ne fait l’ATP qu’en passant par les sphères pédonculées.", "Par où les H⁺ peuvent-ils repasser dans la membrane interne ?"]]) } },
 { cle: "rappel", beat: 5, scene: "barrage", sujet: "où se passent la glycolyse et le cycle de Krebs",
-  set: BR({ ...BARRAGE_REF, nm: 0, ti: TI_BARRAGE, su: "schéma : les noms sont effacés" }),
+  set: BR({ ...BARRAGE_REF, nm: 0, ph: 0, ti: TI_BARRAGE, su: "schéma : les noms sont effacés" }),
   text: ["La mitochondrie entière, en marche.", "Mi-parcours, le bon moment pour une pause.", { t: "Où se passent la glycolyse et le cycle de Krebs ?", fort: true }],
-  verifie: { reveal: [{ p: { nm: 1 }, d: 600 }], apres: { html: lieuxHTML() }, ...VF([
+  verifie: { reveal: [{ p: { nm: 1, ph: 1 }, d: 600 }], apres: { html: lieuxHTML() }, ...VF([
     ["glycolyse : hyaloplasme ; cycle de Krebs : matrice", true, "Oui : la glycolyse se fait dans le hyaloplasme, le cycle de Krebs dans la matrice de la mitochondrie."],
     ["glycolyse : hyaloplasme ; cycle de Krebs : hyaloplasme", false, "Tu as placé le cycle de Krebs dans le hyaloplasme. Il se déroule dans la mitochondrie, dans la matrice.", "Où va le pyruvate après la glycolyse : reste-t-il dans le hyaloplasme ?"],
     ["glycolyse : matrice ; cycle de Krebs : membrane interne", false, "Tu as placé la glycolyse dans la mitochondrie. Elle se fait avant, dans le hyaloplasme ; le cycle n’est pas non plus dans la membrane.", "Dans le glucose marqué, dans quelle colonne P apparaissait-il d’abord ?"]]) } },
@@ -220,7 +220,7 @@ const STEPS = [
 { cle: "pari-cyanure", beat: 6, scene: "barrage", sujet: "le blocage du complexe IV : O₂ et ATP",
   set: BR({ ...BARRAGE_REF, ti: TI_BARRAGE, su: SU_BARRAGE }),
   text: ["On referme la fuite.", "Le cyanure se fixe sur le complexe IV, le dernier de la chaîne.", { t: "Que deviennent la consommation d’O₂ et l’ATP de la cellule ?", fort: true }],
-  pari: { label: "Je parie", reveal: [{ p: { cn: 1, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0 }, d: 1500 }, { p: { syn: 0, stock: 0 }, d: 1500 }],
+  pari: { label: "Je parie", reveal: [{ p: { cn: 1, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0 }, d: 1500 }, { p: { syn: 0, stock: 0, ph: 0 }, d: 1500 }],
     apres: { html: "L’ATP n’est pas une réserve : chaque molécule est refaite 1 000 à 1 500 fois par jour. Fiche : [[atp|ATP]]." },
     ...BET([
     ["O₂ non consommé ; ATP de la cellule vite épuisé", "Tu avais vu juste : sans le complexe IV, les électrons ne passent plus, l’O₂ n’est plus consommé et l’ATP de la cellule s’épuise vite."],
@@ -229,7 +229,7 @@ const STEPS = [
 { cle: "pari-sans-o2", beat: 6, scene: "barrage", sujet: "la chaîne et la glycolyse quand l’O₂ manque",
   set: BR({ ...BARRAGE_REF, ti: TI_BARRAGE, su: SU_BARRAGE }),
   text: ["On retire le cyanure.", "On coupe l’arrivée d’O₂.", { t: "Que deviennent la chaîne et la glycolyse ?", fort: true }],
-  pari: { label: "Je parie", reveal: [{ p: { o2: 0, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0.3, syn: 0.2, r: 0 }, d: 2200 }, { p: { gly: 0 }, d: 300 }],
+  pari: { label: "Je parie", reveal: [{ p: { o2: 0, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0.3, syn: 0.2, r: 0, ph: 0 }, d: 2200 }, { p: { gly: 0 }, d: 300 }],
     apres: { html: "<b>Sans O₂, plus rien ne refait les R : la glycolyse s’arrête aussi.</b> Pourtant, la levure du bioréacteur continuait sans O₂. Comment ? La suite répond." },
     ...BET([
     ["la chaîne s’arrête ; la glycolyse s’arrête, faute de R", "Tu avais vu juste : sans O₂, plus rien ne refait les R, et la glycolyse s’arrête faute de R."],
@@ -294,18 +294,18 @@ const STEPS = [
     { tex: `\\text{1 mol de glucose oxydée libère } ${ent(GLUCOSE_KJ).replace(" ", "\\,")}\\ \\text{kJ}`, alt: `1 mol de glucose oxydée libère ${ent(GLUCOSE_KJ)} kJ`, r: "donnée de l’énoncé" },
     { tex: `\\text{1 mol d’ATP hydrolysée libère } ${String(ATP_KJ).replace(".", "{,}")}\\ \\text{kJ}`, alt: `1 mol d’ATP hydrolysée libère ${fr(ATP_KJ)} kJ`, r: "donnée de l’énoncé" }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 700 }],
-    apres: { html: `Dans l’ATP : ${R1.atp} × ${fr(ATP_KJ)} = ${ent(KJ_ATP_RESP)} kJ. Le reste, environ ${fr(R_RESTE)} %, part en chaleur. Fiche : [[rendement]].` }, ...VF([
-    [RR.juste, true, `Oui : ${R1.atp} × ${fr(ATP_KJ)} kJ dans l’ATP, rapportés aux ${ent(GLUCOSE_KJ)} kJ du glucose : ${fr(R_RESP)} %.`],
+    apres: { html: `Dans l’ATP : ${R1.atp} × ${fr(ATP_KJ)} = ${ent(KJ_ATP_RESP)} kJ. Le reste, environ ${fr(R_RESTE)}${NB}%, part en chaleur. Fiche : [[rendement]].` }, ...VF([
+    [RR.juste, true, `Oui : ${R1.atp} × ${fr(ATP_KJ)} kJ dans l’ATP, rapportés aux ${ent(GLUCOSE_KJ)} kJ du glucose : ${fr(R_RESP)}${NB}%.`],
     [RR.oubli, false, `Tu as oublié les ${fr(ATP_KJ)} kJ par ATP : ${R1.atp} est un nombre de molécules, pas une énergie.`, `${R1.atp} ATP, c’est des molécules : quelle énergie portent-elles ?`],
     [RR.inverse, false, "Tu as inversé le rapport. Le rendement est l’énergie utile, dans l’ATP, divisée par l’énergie du glucose, jamais l’inverse.", "Un rendement peut-il dépasser 100 % ?"]]) } },
 { cle: "rendement-ferm", beat: 10, scene: "table", set: TB({ T: "rend2", rv: 0 }), sujet: "le rendement énergétique de la fermentation",
   text: [`Même calcul pour la fermentation : ${ATPF} ATP par glucose.`, { t: "Quel est son rendement ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 700 }], apres: { html: `${fr(R_RESP)} % contre ${fr(R_FERM)} %.` }, ...VF([
-    [RF.juste, true, `Oui : ${F1.atp} × ${fr(ATP_KJ)} kJ dans l’ATP, rapportés aux ${ent(GLUCOSE_KJ)} kJ du glucose : ${fr(R_FERM)} %.`],
+  pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 700 }], apres: { html: `${fr(R_RESP)}${NB}% contre ${fr(R_FERM)}${NB}%.` }, ...VF([
+    [RF.juste, true, `Oui : ${F1.atp} × ${fr(ATP_KJ)} kJ dans l’ATP, rapportés aux ${ent(GLUCOSE_KJ)} kJ du glucose : ${fr(R_FERM)}${NB}%.`],
     [RF.ref, false, "Tu as pris la respiration pour référence. Le rendement se rapporte toujours à l’énergie du glucose, pas à celle de l’autre voie.", "À quoi rapporte-t-on l’énergie de l’ATP dans un rendement ?"],
     [RF.cent, false, "Tu as oublié de multiplier par 100 : un rendement s’écrit en pourcentage.", "Le résultat est-il écrit en pourcentage ?"]]) } },
 { cle: "ou-energie", beat: 10, scene: "table", set: TB({ T: "rend3", rv: 0 }), sujet: "où reste l’énergie de la fermentation",
-  text: [`Fermentation : ${fr(R_FERM)} % de l’énergie du glucose dans l’ATP.`, { t: "Où est l’essentiel du reste ?", fort: true }],
+  text: [`Fermentation : ${fr(R_FERM)}${NB}% de l’énergie du glucose dans l’ATP.`, { t: "Où est l’essentiel du reste ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Une oxydation incomplète : les déchets organiques gardent l’énergie. Le CO₂ et l’eau n’en contiennent plus." }, ...VF([
     ["dans l’éthanol ou le lactate, riches en énergie", true, "Oui : l’éthanol et le lactate sont des molécules organiques, encore riches en énergie : l’oxydation du glucose est incomplète."],
     ["en chaleur, comme pour la respiration", false, "Tu as appliqué ce qui est vrai de la respiration. Ici l’essentiel n’est pas perdu en chaleur : il reste dans les produits.", "Quels produits la fermentation laisse-t-elle, à la différence de la respiration ?"],
@@ -330,7 +330,7 @@ const STEPS = [
   text: [`SVT, filière SVT, 2024, session normale (${ANTERIEUR}), exercice 1, question 1 (0,75 pt).`,
     `Le NB du sujet : 1 (${NADH.replace(",", ", ")}) libère ${TAUX.NADH} ATP ; 1 FADH₂ libère ${TAUX.FADH2} ATP.`,
     { t: "Ligne 2 de la copie : dans la mitochondrie, pour les deux pyruvates ?", fort: true }],
-  deriv: [{ tex: `\\text{hyaloplasme : ${G1.pyr} acide pyruvique, ${G1.nadh} (NADH, H}^+\\text{), ${G1.atp} ATP}`, alt: BAC_Q1.l1, r: "première ligne du corrigé, 0,25 pt", p: { n: 1 } }],
+  deriv: [{ tex: `\\begin{aligned}\\text{hyaloplasme : }&${G1.pyr}\\ \\text{acide pyruvique,}\\\\&${G1.nadh}\\ \\text{(NADH, H}^+\\text{), }${G1.atp}\\ \\text{ATP}\\end{aligned}`, alt: BAC_Q1.l1, r: "première ligne du corrigé, 0,25 pt", p: { n: 1 } }],
   pari: { label: "Réponds", reveal: [{ p: { n: 2 }, d: 600 }, { p: { n: 3 }, d: 600 }],
     apres: { html: `Puis le calcul, avec le NB : (${M1.nadh} × ${TAUX.NADH}) + (${M1.fadh} × ${TAUX.FADH2}) + ${M1.atp} = ${BAC_Q1.total} ATP. Corrigé NR 32F : « Les molécules énergétiques issues de l’oxydation complète de deux molécules d’acide pyruvique au niveau de la mitochondrie sont : ${M1.nadh} (NADH, H⁺) ; ${M1.fadh}FADH₂ ; ${M1.atp}ATP Donc le bilan est (${M1.nadh}x${TAUX.NADH}) + (${M1.fadh}x${TAUX.FADH2}) +${M1.atp}=${BAC_Q1.total} ATP » (0,5 pt).` }, ...VF([
     [`${M1.nadh} (NADH, H⁺) ; ${M1.fadh} FADH₂ ; ${M1.atp} ATP`, true, `Oui : ${M1.decarb.nadh} (NADH, H⁺) de la décarboxylation des deux pyruvates, puis ${M1.cycle.nadh} du cycle ; ${M1.fadh} FADH₂ et ${M1.atp} ATP du cycle.`],
@@ -540,31 +540,27 @@ const CTL = {
       const INDICE = { gly: "Cette zone est dans le hyaloplasme, au début : le glucose y est coupé en deux.", pyr: "Au milieu du hyaloplasme : le produit de la glycolyse, que la mitochondrie reçoit.", fer: "Cette zone est dans le hyaloplasme, hors de la mitochondrie : c’est la voie sans O₂.",
         kre: "Cette zone est dans la matrice, au début de la mitochondrie.", rh2: "Dans la mitochondrie, entre les réactions de la matrice et la chaîne.", cha: "Dans la membrane interne, au milieu de la mitochondrie.", syn: "Tout en bas de la mitochondrie, sur la membrane interne.", o2: "Au bout de la chaîne, à côté d’elle." };
       const phase = () => (T.n < 8 ? 1 : T.lk.length < LIENS.length ? 2 : !T.at ? 3 : 4);
-      const redessine = () => { sc.p.pl = ordre.map((_, i) => i < T.n); sc.p.cur = T.n < 8 ? T.n : -1; sc.p.lk = T.lk.slice(); sc.p.at = T.at || {}; sc.render(); };
+      const suivant = () => LIENS.findIndex((_, i) => !T.lk.includes(i));
+      const redessine = () => { sc.p.pl = ordre.map((_, i) => i < T.n); sc.p.cur = T.n < 8 ? T.n : phase() === 2 ? ordre.indexOf(LIENS[suivant()][0]) : -1; sc.p.lk = T.lk.slice(); sc.p.at = T.at || {}; sc.render(); };
       const retourLien = (a, b) => {
         if (LIENS.some(([x, y]) => x === b && y === a)) return "Tu as inversé le sens de la flèche : elle va du bloc qui produit vers celui qui utilise.";
         if (b === "gly" || a === "syn") return "Une flèche ne revient pas vers le début : la glycolyse précède tout le reste.";
-        if (a === "kre" && b === "fer" || a === "fer" && b === "kre") return "La fermentation et le cycle de Krebs sont deux voies parallèles, qui partent toutes deux du pyruvate.";
+        if ((a === "kre" && b === "fer") || (a === "fer" && b === "kre")) return "La fermentation et le cycle de Krebs sont deux voies parallèles, qui partent toutes deux du pyruvate.";
         if (a === "fer" || b === "fer") return "La fermentation se fait dans le hyaloplasme, à partir du pyruvate.";
         return "Ces deux blocs ne s’enchaînent pas directement : relis l’ordre des étapes.";
       };
       const sync = (msg) => {
-        const ph = phase(), cur = T.n;
+        const ph = phase(), cur = T.n, src = ph === 2 ? LIENS[suivant()][0] : null;
         $("#sy-b").hidden = ph === 3 || ph === 4; $("#sy-at").hidden = ph !== 3;
         const bl = $("#sy-b"); bl.innerHTML = "";
         (ph === 1 ? perm.map((i) => ordre[i]) : ordre).forEach((id) => {
           const j = ordre.indexOf(id), b = document.createElement("button"); b.type = "button"; b.className = "ctl-btn alt"; b.textContent = NOMS[j]; b.dataset.id = id;
           if (ph === 1) b.disabled = ordre.slice(0, cur).includes(id) || T.ban[cur].includes(j);
-          if (ph > 2) b.disabled = true;
-          if (ph === 2) {
-            const fait = (a, c) => LIENS.some(([x, y], i) => x === a && y === c && T.lk.includes(i)) || T.banLk.includes(`${a}>${c}`);
-            if (T.from) b.disabled = id === T.from || fait(T.from, id);
-            else b.disabled = ordre.every((o) => o === id || fait(id, o));
-            if (T.from === id) b.classList.add("choisi");
-          }
+          else if (ph === 2) b.disabled = id === src || T.banLk.includes(`${src}>${id}`) || LIENS.some(([x, y], i) => x === src && y === id && T.lk.includes(i));
+          else b.disabled = true;
           bl.appendChild(b);
         });
-        $("#sy-q").textContent = ph === 1 ? `1. Quel bloc va dans la zone en surbrillance ? (${cur + 1} sur 8)` : ph === 2 ? `2. Relie : choisis le bloc de départ, puis le bloc d’arrivée. (${T.lk.length} sur ${LIENS.length})` : ph === 3 ? "3. Écris l’ATP de chaque voie, pour un glucose." : "Le schéma est complet.";
+        $("#sy-q").textContent = ph === 1 ? `1. Quel bloc va dans la zone en surbrillance ? (${cur + 1} sur 8)` : ph === 2 ? `2. Une flèche part de « ${NOMS[ordre.indexOf(src)]} » : vers quel bloc ? (${T.lk.length} sur ${LIENS.length} flèches)` : ph === 3 ? "3. Écris l’ATP de chaque voie, pour un glucose." : "Le schéma est complet.";
         $("#sy-fb").innerHTML = ty(msg || (ph === 4 ? `Respiration : ${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp} ATP ; fermentation : ${F1.atp} ATP. Au bac, tu le dessines à la main : mêmes blocs, mêmes flèches.` : ""));
         redessine();
         bl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => clic(b.dataset.id)));
@@ -576,11 +572,9 @@ const CTL = {
           if (id === ordre[cur]) { T.n++; sync(); }
           else { T.ban[cur].push(j); flash(sc, cur); sync(INDICE[ordre[cur]]); }
         } else if (ph === 2) {
-          if (!T.from) { T.from = id; sync(); return; }
-          const a = T.from, b = id; T.from = null;
-          const i = LIENS.findIndex(([x, y]) => x === a && y === b);
-          if (i >= 0 && !T.lk.includes(i)) { T.lk.push(i); sync(); }
-          else { T.banLk.push(`${a}>${b}`); sync(retourLien(a, b)); }
+          const a = LIENS[suivant()][0], i = LIENS.findIndex(([x, y], k) => x === a && y === id && !T.lk.includes(k));
+          if (i >= 0) { T.lk.push(i); sync(); }
+          else { T.banLk.push(`${a}>${id}`); sync(retourLien(a, id)); }
         }
         ctx.majNav();
       };
