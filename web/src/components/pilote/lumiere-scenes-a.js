@@ -270,7 +270,7 @@ function renderMilieu(b, p) {
   /* les films */
   show(b.F, film ? 1 : 0);
   if (film) {
-    const T = p.T, r = p.v2, AF = 30, rows = [[455, "A", 1.0, p.film, Math.min(p.fA, TMAXF)], [555, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]], YAX = 612;
+    const T = p.T, r = p.v2, AF = 30, rows = [[450, "A", 1.0, p.film, Math.min(p.fA, TMAXF)], [572, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]], YAX = 628;
     rows.forEach(([yb, nom, xp, on, tmax], i) => {
       const f = b.fR[i]; show(f.ax, 1); setL(f.ax, XF0, yb, TFm(TMAXF) + 10, yb);
       const q = []; for (let k = 0; k <= 300; k++) { const t = k * 0.005; if (t > tmax + 1e-9) break; q.push([TFm(t), yb - (yw(T, r, xp, t) * AF) / AMP]); }

@@ -129,7 +129,7 @@ export function renderPrisme(sc, p) {
     setT(b.plL, XE, yr - 164);
     const dir = g1.sortie(nDe(NEWTON.lam)), dr = rad(dir);
     const E2 = [XE + 120 * Math.cos(dr), yr - 120 * Math.sin(dr)];
-    const g2 = prismeGeom(E2, dir, A, 50, 50, true);
+    const g2 = prismeGeom(E2, dir, A, 50, 50, true, true);
     b.P2.setAttribute("points", g2.poly.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" "));
     setT(b.n2, E2[0] + 20, E2[1] - 100);
     setL(b.r1, XE, yr, g2.Q[0], g2.Q[1]);
