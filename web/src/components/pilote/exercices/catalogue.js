@@ -32,6 +32,7 @@ import { EXERCICES as tvi } from "./tvi.js";
 import { EXERCICES as equationsDifferentielles } from "./equations-differentielles.js";
 import { EXERCICES as ondesProgressives } from "./ondes-progressives.js";
 import { EXERCICES as ondesPeriodiques } from "./ondes-periodiques.js";
+import { EXERCICES as modulation } from "./modulation.js";
 import { EXERCICES as reciproque } from "./reciproque.js";
 import { EXERCICES as genetiquePopulations } from "./genetique-populations.js";
 
@@ -63,6 +64,7 @@ export const CATALOGUE = {
   "equations-differentielles": equationsDifferentielles,
   "ondes-progressives": ondesProgressives,
   "ondes-periodiques": ondesPeriodiques,
+  modulation,
   reciproque,
   "genetique-populations": genetiquePopulations,
 };
