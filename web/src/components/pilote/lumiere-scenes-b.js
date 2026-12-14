@@ -20,24 +20,10 @@ const rad = (d) => (d * Math.PI) / 180;
 /** un prisme d'angle au sommet A, la lumière entrant perpendiculairement à sa première face, au point E, selon l'angle phi
  *  (degrés, ày vers le haut) ; flip : le prisme à l'envers. Rend le polygone (pixels), le point de sortie Q et, pour un indice
  *  n, la direction de sortie (degrés) */
-export function prismeGeom(E0, phi, A, t, sb, flip = false, iso = false) {
+export function prismeGeom(E0, phi, A, t, sb, flip = false) {
   const s = flip ? -1 : 1, cp = Math.cos(rad(phi)), sp = Math.sin(rad(phi));
   const W = (u, v) => [E0[0] + u * cp - s * v * sp, E0[1] - (u * sp + s * v * cp)];   // repère local → pixels (y vers le bas)
-  // iso : le dessin du prisme à l'envers pose l'arête (le sommet entre la face d'entrée et la face de sortie) en bas et la base en
-  // haut, horizontale à l'écran. La face d'entrée et la face de sortie, donc la marche des rayons, sont les mêmes ; seul le
-  // troisième côté change : il est horizontal et passe par B1.
-  const len = (t + sb) / Math.cos(rad(A)), P = [0, t], B1 = [0, -sb];
-  let B2 = [len * Math.sin(rad(A)), -sb];
-  if (iso) {
-    const Pp = W(P[0], P[1]), Bp = W(B1[0], B1[1]), Qp = W(t * Math.tan(rad(A)), 0);
-    const k = (Bp[1] - Pp[1]) / (Qp[1] - Pp[1]);                       // le point de la face de sortie à la hauteur de B1
-    const X = [Pp[0] + k * (Qp[0] - Pp[0]), Bp[1]];
-    return {
-      poly: [Pp, Bp, X],
-      Q: Qp,
-      sortie: (n) => phi + s * (A - (Math.asin(n * Math.sin(rad(A))) * 180) / Math.PI),
-    };
-  }
+  const len = (t + sb) / Math.cos(rad(A)), P = [0, t], B1 = [0, -sb], B2 = [len * Math.sin(rad(A)), -sb];
   return {
     poly: [P, B1, B2].map((q) => W(q[0], q[1])),
     Q: W(t * Math.tan(rad(A)), 0),
@@ -67,7 +53,7 @@ export function buildPrisme(ctx, O, g, sc) {
   b.pl = [0, 1].map(() => E("rect", { width: 12, class: "s-ink" }, b.N));
   b.plL = lab(b.N, 0, 0, "planche percée", "op-s s-c", "middle", 22);
   b.P2 = E("polygon", { class: "k-ink s-bg", "stroke-width": 4.5, "stroke-linejoin": "round" }, b.N); b.P2.style.fillOpacity = ".0";
-  b.r1 = line(b.N, 0, 0, 0, 0, "k-a", 4.5); b.r2 = line(b.N, 0, 0, 0, 0, "k-a", 4.5);
+  b.r1 = line(b.N, 0, 0, 0, 0, "k-a", 4.5); b.r1b = line(b.N, 0, 0, 0, 0, "k-a", 4.5); b.r2 = line(b.N, 0, 0, 0, 0, "k-a", 4.5);
   b.s2 = line(b.N, 0, 0, 0, 0, "k-ink", 8);
   b.s2L = lab(b.N, 0, 0, "second écran", "op-s s-c", "middle", 22);
   b.sp = E("circle", { r: 13, class: "s-a" }, b.N);
@@ -141,13 +127,24 @@ export function renderPrisme(sc, p) {
     setT(b.plL, XE, yr - 164);
     const dir = g1.sortie(nDe(NEWTON.lam)), dr = rad(dir);
     const E2 = [XE + 120 * Math.cos(dr), yr - 120 * Math.sin(dr)];
-    const g2 = prismeGeom(E2, dir, A, 50, 50, true, true);
-    b.P2.setAttribute("points", g2.poly.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" "));
-    setT(b.n2, E2[0] + 20, E2[1] - 100);
-    setL(b.r1, XE, yr, g2.Q[0], g2.Q[1]);
-    const d2 = rad(g2.sortie(nDe(NEWTON.lam))), X2 = 880, y2 = g2.Q[1] - (X2 - g2.Q[0]) * Math.tan(d2);
+    /* le second prisme, à l'envers, traversé au minimum de déviation : le rayon rouge y court parallèle à la base, la base est en
+       haut, l'arête (sommet entre les deux faces) est nettement le point le plus bas. Angles en degrés, y vers le haut. */
+    const n2 = nDe(NEWTON.lam), ang = (d) => [Math.cos(rad(d)), Math.sin(rad(d))];
+    const iMin = (Math.asin(n2 * Math.sin(rad(A / 2))) * 180) / Math.PI, devMin = 2 * iMin - A;
+    const base = dir + (iMin - A / 2);                       // direction de la base = celle du rayon dans le verre
+    const phiF = base + 90, u1 = ang(phiF + A / 2), u2 = ang(phiF - A / 2), Lf = 130;
+    const Ep = [E2[0], -E2[1]], P0 = [Ep[0] - 0.5 * Lf * u1[0], Ep[1] - 0.5 * Lf * u1[1]];   // y vers le haut
+    const w = ang(base);                                     // le rayon dans le verre, de E à la face de sortie
+    const den = u2[0] * w[1] - u2[1] * w[0], sq = ((Ep[0] - P0[0]) * w[1] - (Ep[1] - P0[1]) * w[0]) / den;
+    const Qp = [P0[0] + sq * u2[0], P0[1] + sq * u2[1]];
+    const px = (q) => [q[0], -q[1]];
+    const Pp = px(P0), Bp = px([P0[0] + Lf * u1[0], P0[1] + Lf * u1[1]]), Xp = px([P0[0] + Lf * u2[0], P0[1] + Lf * u2[1]]), Q2 = px(Qp);
+    b.P2.setAttribute("points", [Pp, Bp, Xp].map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" "));
+    setT(b.n2, E2[0] + 20, E2[1] - 110);
+    setL(b.r1, XE, yr, E2[0], E2[1]); setL(b.r1b, E2[0], E2[1], Q2[0], Q2[1]);
+    const d2 = rad(dir + devMin), X2 = 880, y2 = Q2[1] - (X2 - Q2[0]) * Math.tan(d2);
     const f = p.ecr;
-    setL(b.r2, g2.Q[0], g2.Q[1], g2.Q[0] + (X2 - g2.Q[0]) * f, g2.Q[1] + (y2 - g2.Q[1]) * f);
+    setL(b.r2, Q2[0], Q2[1], Q2[0] + (X2 - Q2[0]) * f, Q2[1] + (y2 - Q2[1]) * f);
     setL(b.s2, X2, y2 - 90, X2, y2 + 90); setT(b.s2L, X2 - 30, y2 - 106);
     b.sp.setAttribute("cx", X2); b.sp.setAttribute("cy", y2.toFixed(1)); setT(b.spL, X2 - 24, y2 + 44);
     sh(b.r2, f > 0.001 ? 1 : 0); sh(b.sp, f > 0.99 ? 1 : 0); sh(b.spL, f > 0.99 ? 1 : 0);

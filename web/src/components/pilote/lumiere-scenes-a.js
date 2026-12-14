@@ -263,7 +263,7 @@ function renderMilieu(b, p) {
     setT(w.la, X(xa), yc - AMP - 26); setT(w.lb, X(xb), yc - AMP - 26);
     [w.pa, w.la, w.pb, w.lb].forEach((e) => show(e, showAB && i === 0 ? 1 : 0));
     setT(w.nm, XS + 8, yc - AMP - 34); setFx(w.nm, nom || ""); show(w.nm, nom ? 1 : 0);
-    setT(w.vt, X(3.0), deux ? yc + AMP + 38 : yc - AMP - 34);   // deux radiations : sous la courbe, le nom du milieu est au-dessus setFx(w.vt, i ? p.vt2 : p.vt1); show(w.vt, p.vl);
+    setT(w.vt, X(3.0), deux ? yc + AMP + 38 : yc - AMP - 34); setFx(w.vt, i ? p.vt2 : p.vt1); show(w.vt, p.vl);   // deux radiations : sous la courbe, le nom du milieu est au-dessus
   });
   /* le cache posé sur le second milieu */
   attr(b.cache, { x: X(x0) + 4, y: YT + 4, width: 4 * PXM + XS - X(x0) - 8, height: (film ? 150 : 170) - 8 }); show(b.cache, p.masque);
