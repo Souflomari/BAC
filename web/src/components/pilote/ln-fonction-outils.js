@@ -97,7 +97,7 @@ export const COURSE_ROWS = [10, 100, 1000, 1e6];
 export const fRatio = (v) => (v >= 0.1 ? fr(v, 2) : v >= 0.01 ? fr(v, 3) : v >= 0.001 ? fr(v, 4) : sciF(v, 1));
 export const XL = (v) => (v >= 1e6 ? "10^{6}" : fr(v, 0));
 /** x dans la colonne de la course : entier jusqu'à 10^4, puis notation scientifique (jamais 10^6 pour un x plus petit) */
-export const xCol = (x) => (x < 1e5 ? fr(x, x < 10 ? 1 : 0) : sciF(x, 1));
+export const xCol = (x) => (x < 1e5 ? fr(x, x < 10 ? 1 : 0) : x === 1e6 ? XL(x) : sciF(x, 1));
 export const racineX = (x) => Math.sqrt(x);
 export const PREUVE_X = 100;                                      // un x pour illustrer : ln x < 2√x
 if (!(LN(PREUVE_X) < 2 * Math.sqrt(PREUVE_X))) throw new Error("ln-fonction : ln x < 2√x");
@@ -175,13 +175,18 @@ export function exposantsTel(O) {
   const PETIT = typeof matchMedia === "function" ? matchMedia("(max-width: 639px)") : null;
   const FLOOR_U = 11 / 0.39;                                      // 11 px réels, sur une toile de 1 000 unités à 390 px
   const vus = new Set();
-  const regle = (t) => {
+  // le décalage vers le haut est borné à 0,3 de la taille réelle (11 px) : plus haut, l'exposant d'une graduation barre l'axe,
+  // celui d'un titre monte dans le sous-titre. Un titre (titre = true) garde son décalage d'origine.
+  const HAUT = 0.3 * FLOOR_U;
+  const regle = (t, titre) => {
     if (!t || !t.querySelectorAll) return;
     vus.add(t);
-    const k = PETIT && PETIT.matches ? Math.max(1, FLOOR_U / (t.__fs || 18)) : 1;
+    if (titre) t.__titre = true;
+    const k = PETIT && PETIT.matches && !t.__titre ? Math.max(1, FLOOR_U / (t.__fs || 18)) : 1;
     t.querySelectorAll("tspan[dy]").forEach((sp) => {
       if (sp.dataset.d0 == null) sp.dataset.d0 = sp.getAttribute("dy");
-      sp.setAttribute("dy", (+sp.dataset.d0 * k).toFixed(1));
+      const v = +sp.dataset.d0 * k;
+      sp.setAttribute("dy", (v < 0 && k > 1 ? Math.max(v, -HAUT) : v).toFixed(1));
     });
   };
   if (PETIT && PETIT.addEventListener) PETIT.addEventListener("change", () => vus.forEach((t) => { if (t.isConnected) regle(t); else vus.delete(t); }));
@@ -189,8 +194,8 @@ export function exposantsTel(O) {
   const setFx = (t, s) => { const avant = t.__s; O.setFx(t, s); if (t.__s !== avant) regle(t); };
   const titre = (...a) => {
     const r = O.titre(...a), set = r.set;
-    regle(r.T); regle(r.S);
-    r.set = (x, y) => { set(x, y); regle(r.T); regle(r.S); };
+    regle(r.T, true); regle(r.S, true);
+    r.set = (x, y) => { set(x, y); regle(r.T, true); regle(r.S, true); };
     return r;
   };
   return { ...O, fx, setFx, titre };

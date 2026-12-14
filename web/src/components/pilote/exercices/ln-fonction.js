@@ -295,7 +295,7 @@ export const EXERCICES = [
       }
       if (mode === "quot") {
         return {
-          enonce: "<p>Soit $h(x) = \\ln x - \\dfrac{x-1}{x}$ pour $x > 0$. On veut prouver que $\\ln x \\geqslant \\dfrac{x-1}{x}$ pour tout $x > 0$ (forme du bac 2021, 6-b).</p>",
+          enonce: "<p>Soit $h(x) = \\ln x - \\dfrac{x-1}{x}$ pour $x > 0$. Étudie le signe de $h$ (forme du bac 2021, 6-b).</p>",
           questions: [
             qcm(h, "Quelle est la dérivée $h'(x)$ ?", "la dérivée de ln x − (x − 1)/x", "$\\dfrac{x-1}{x^{2}}$", [
               { t: "$\\dfrac{x+1}{x^{2}}$", fb: "Tu as perdu un signe : $\\left(\\frac{x-1}{x}\\right)' = \\frac{1}{x^{2}}$, et $h'(x) = \\frac1x - \\frac{1}{x^{2}}$.", erreur: "signe perdu en dérivant (x − 1)/x" },
@@ -311,15 +311,15 @@ export const EXERCICES = [
       }
       const c = h.pick([1, 2, 3]), cx = c === 1 ? "x - 1" : `${c}(x - 1)`;
       return {
-        enonce: `<p>Soit $k(x) = ${cx} + \\ln x$ pour $x > 0$ (forme du bac 2019, 3-a). On veut prouver que $k(x) \\leqslant 0$ sur $]0, 1]$.</p>`,
+        enonce: `<p>Soit $k(x) = ${cx} + \\ln x$ pour $x > 0$ (forme du bac 2019, 3-a). Étudie le signe de $k$ sur $]0, 1]$.</p>`,
         questions: [
           qcm(h, "Quel est le signe de $k'(x) = " + c + " + \\dfrac1x$ ?", "le signe de la dérivée de k", "positif sur $]0,+\\infty[$ : $k$ est strictement croissante", [
             { t: "négatif sur $]0, 1[$ : $x - 1 < 0$", fb: "Tu as lu le signe de $k(x)$ pour celui de $k'$. $k'(x) = " + c + " + \\frac1x$ est une somme de deux nombres positifs.", erreur: "signe de k pris pour celui de k′" },
             { t: "nul en $x = 1$ : $k(1) = 0$", fb: "Tu as pris la valeur de $k$ pour le signe de $k'$. $k(1) = 0$, mais $k'(1) = " + (c + 1) + "$.", erreur: "la valeur de g prise pour le signe de g′" },
           ]),
-          qcm(h, "Pourquoi a-t-on $k(x) \\leqslant k(1)$ pour $x \\leqslant 1$ ?", "conclure sur un intervalle par la monotonie", "$k$ est strictement croissante : elle conserve l’ordre", [
-            { t: "$k$ est strictement décroissante : elle renverse l’ordre", fb: "Tu as inversé le sens de variation : $k'(x) > 0$, donc $k$ est croissante et conserve l’ordre.", erreur: "sens de variation lu à l’envers" },
-            { t: "$k(1) = 0$ : $k$ est nulle sur $]0, 1]$", fb: "Tu as confondu $k(1) = 0$ et $k = 0$. $k$ est strictement croissante : elle ne s’annule qu’en 1.", erreur: "la valeur de g prise pour le signe de g′" },
+          qcm(h, "Pour $x \\leqslant 1$, on compare $k(x)$ et $k(1)$. Que donne la monotonie de $k$ ?", "conclure sur un intervalle par la monotonie", "$k(x) \\leqslant k(1)$ : l’ordre est conservé", [
+            { t: "$k(x) \\geqslant k(1)$ : l’ordre est renversé", fb: "Tu as inversé le sens de variation : $k'(x) > 0$, donc $k$ est croissante et conserve l’ordre.", erreur: "sens de variation lu à l’envers" },
+            { t: "$k(x) = k(1)$ : $k$ est constante sur $]0, 1]$", fb: "Tu as confondu $k(1) = 0$ et $k = 0$. $k$ est strictement croissante : elle ne s’annule qu’en 1.", erreur: "la valeur de g prise pour le signe de g′" },
           ]),
         ],
         correction: [{ tex: `k'(x)=${c}+\\dfrac1x>0`, r: "$x > 0$." }, { t: "$k$ est strictement croissante sur $]0,+\\infty[$, et $k(1) = 0$." }, { tex: "x\\leqslant1\\Longrightarrow k(x)\\leqslant k(1)=0", r: "$k$ est croissante : elle conserve l’ordre. Donc $k(x) \\leqslant 0$ sur $]0, 1]$." }],
@@ -420,13 +420,13 @@ export const EXERCICES = [
               { t: "$]0,+\\infty[$", fb: `Tu as oublié le zéro de $f'$ : $f'$ s’annule en $${iaf}$ et change de signe, donc $f$ n’est pas monotone sur tout $]0,+\\infty[$.`, erreur: "une seule flèche comptée pour toute la courbe" },
             ]),
             { type: "nombre", q: "Donne le minimum de $f$ à $0{,}01$ près.", sujet: "le minimum d’une fonction avec ln", reponse: m, tol: { abs: 0.015 }, indice: "Le minimum est atteint là où $f'$ s’annule : calcule $f$ en ce point.",
-              pieges: [{ v: Math.log(a), fb: `Tu as oublié le 1 : $${a} \\times ${iaf} = 1$, puis $-\\ln ${iaf} = +\\ln ${a}$.`, erreur: "1 oublié dans f(1/a)" }, { v: 1 - Math.log(a), fb: `Tu as perdu le signe de $-\\ln ${iaf}$ : $\\ln ${iaf} = -\\ln ${a}$, donc $-\\ln ${iaf} = +\\ln ${a}$.`, erreur: "signe de ln(1/a) perdu" }].filter((p) => Math.abs(p.v - m) > 0.02) },
+              pieges: [{ v: Math.log(a), fb: a === 1 ? "Le minimum est $f(1) = 1 - \\ln 1 = 1$ : tu as pris $\\ln 1$ pour le minimum, en oubliant le terme $x = 1$." : `Tu as oublié le 1 : $${a} \\times ${iaf} = 1$, puis $-\\ln ${iaf} = +\\ln ${a}$.`, erreur: "1 oublié dans f(1/a)" }, { v: 1 - Math.log(a), fb: `Tu as perdu le signe de $-\\ln ${iaf}$ : $\\ln ${iaf} = -\\ln ${a}$, donc $-\\ln ${iaf} = +\\ln ${a}$.`, erreur: "signe de ln(1/a) perdu" }].filter((p) => Math.abs(p.v - m) > 0.02) },
             qcm(h, `Combien de solutions l’équation $f(x) = ${kt}$ a-t-elle sur $]0,+\\infty[$ ?`, "le nombre de solutions d’après le tableau", nbSol === 2 ? "deux solutions" : "aucune solution", [
               nbSol === 2 ? { t: "une solution", fb: "Tu as compté une seule flèche. $f$ décroît puis croît : chaque valeur au-dessus du minimum est prise deux fois.", erreur: "une seule flèche comptée pour toute la courbe" } : { t: "une solution", fb: `Tu as cru qu’une valeur est toujours prise. Ici $${kt}$ est sous le minimum de $f$ : $f(x) \\geqslant \\min f$.`, erreur: "valeur sous le minimum crue atteinte" },
               nbSol === 2 ? { t: "aucune solution", fb: `Une valeur n’a pas besoin d’être écrite dans le tableau : $${kt}$ est au-dessus du minimum, donc prise sur chaque flèche.`, erreur: "une valeur oubliée parce qu’elle n’est pas écrite dans le tableau" } : { t: "deux solutions", fb: "Tu as compté une solution par flèche. Mais la valeur est sous le minimum de $f$ : aucune des deux flèches ne l’atteint.", erreur: "une solution comptée par flèche" },
             ]),
           ],
-          correction: [{ tex: `f'(x)=${a === 1 ? "1" : a}-\\dfrac1x=\\dfrac{${ax}x-1}{x}`, r: "$\\ln'(x) = \\frac1x$." }, { t: `$f'$ est négative sur $]0, ${iaf}[$, nulle en $${iaf}$, positive sur $]${iaf}, +\\infty[$ : $f$ décroît sur $]0, ${iaf}]$ puis croît. Son minimum est $f(${iaf}) = 1 + \\ln ${a} \\approx ${frTex(m, 2)}$.` }, { t: nbSol === 2 ? `$${kt}$ est au-dessus du minimum : une solution sur chaque flèche, donc deux.` : `$${kt}$ est sous le minimum : aucune solution.` }],
+          correction: [{ tex: `f'(x)=${a === 1 ? "1" : a}-\\dfrac1x=\\dfrac{${ax}x-1}{x}`, r: "$\\ln'(x) = \\frac1x$." }, { t: `$f'$ est négative sur $]0, ${iaf}[$, nulle en $${iaf}$, positive sur $]${iaf}, +\\infty[$ : $f$ décroît sur $]0, ${iaf}]$ puis croît. Son minimum est ${a === 1 ? "$f(1) = 1 - \\ln 1 = 1$" : `$f(${iaf}) = 1 + \\ln ${a} \\approx ${frTex(m, 2)}$`}.` }, { t: nbSol === 2 ? `$${kt}$ est au-dessus du minimum : une solution sur chaque flèche, donc deux.` : `$${kt}$ est sous le minimum : aucune solution.` }],
         };
       }
       // f(x) = (ln x)/x

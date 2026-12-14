@@ -115,7 +115,7 @@ const STEPS=[
 
 /* ===== 3. près de 1 ===== */
 {cle:'tangente1',beat:3,scene:'etude',set:Z('lntan',{tt:'t1',zm:1,pt:1,lo:T.LO_FIN}),d:1,sujet:'la tangente à ln en 1',
-  text:['Rappel de la leçon dérivation : la tangente en a est y = f′(a)(x − a) + f(a).',{t:'Quelle est la tangente à la courbe de ln en x = 1 ?',fort:true}],
+  text:[`Rappel de la leçon dérivation : la tangente en ${I('a')} est ${I('y')} = ${f_}′(${I('a')})(${x_} − ${I('a')}) + ${f_}(${I('a')}).`,{t:`Quelle est la tangente à la courbe de ln en ${x_} = 1 ?`,fort:true}],
   pari:{...VF([
     [`${I('y')} = ${x_} − 1`,true,`Oui : ln′(1) = 1 et ln 1 = 0, donc ${I('y')} = 1 × (${x_} − 1) + 0.`],
     [`${I('y')} = ${x_}`,false,`Tu as oublié le point de contact : la droite ${I('y')} = ${x_} ne passe pas par (1 ; 0). La tangente est ${I('y')} = ln′(1)(${x_} − 1) + ln 1.`,`La droite ${I('y')} = ${x_} passe-t-elle par (1 ; 0) ?`],
@@ -148,7 +148,7 @@ const STEPS=[
   text:[`ln(1 + 3${x_})/${x_} : même forme, avec un 3.`,{t:`Que vaut ${M('\\lim_{x\\to0}\\dfrac{\\ln(1+3x)}{x}','lim ln(1 + 3x)/x')} ?`,fort:true}],
   pari:{...VF([
     ['3',true,`Oui : ln(1 + 3${x_})/${x_} = 3 × ln(1 + 3${x_})/(3${x_}), et ln(1 + ${X_})/${X_} → 1 quand ${X_} → 0 : la limite vaut 3 × 1.`],
-    ['1',false,`Tu as oublié le facteur 3 : le taux ln(1 + X)/X → 1 demande X = 3${x_} en bas, pas seulement ${x_}.`,`Le 3 est dans le ln, pas au dénominateur. Fais-le apparaître en bas.`],
+    ['1',false,`Tu as oublié le facteur 3 : le taux ln(1 + ${X_})/${X_} → 1 demande ${X_} = 3${x_} en bas, pas seulement ${x_}.`,`Le 3 est dans le ln, pas au dénominateur. Fais-le apparaître en bas.`],
     ['1/3',false,`Tu as divisé par 3 au lieu de multiplier : ${x_} = (3${x_})/3, donc il faut un facteur 3 devant.`,`Fais apparaître 3${x_} au dénominateur. Que faut-il compenser ?`]]),
     apres:{tex:[["\\dfrac{\\ln(1+3x)}{x}=3\\times\\dfrac{\\ln(1+3x)}{3x}\\to3\\times1","ln(1 + 3x)/x = 3 × ln(1 + 3x)/(3x) → 3 × 1"]]}}},
 {cle:'mercator',beat:3,scene:'etude',set:Z('merc',{tt:'t',zm:1,cb:1}),d:1,tag:'1668',sujet:'la série de Mercator et son premier terme',
@@ -173,7 +173,7 @@ const STEPS=[
     apres:{tex:[["\\ln\\sqrt x=\\tfrac12\\ln x<\\sqrt x\\ \\Longrightarrow\\ \\ln x<2\\sqrt x","ln √x = ½ ln x < √x, donc ln x < 2√x"],["\\text{pour }x>1,\\quad 0<\\dfrac{\\ln x}{x}<\\dfrac{2}{\\sqrt x}\\to0","pour x > 1, 0 < ln x / x < 2/√x → 0"],[limI+'\\dfrac{\\ln x}{x}=0','lim ln x / x = 0']],
       html:`Le bac 2020 (sciences expérimentales, exercice 3, 1-c) fait montrer « ${M('0\\le\\ln x\\le2\\sqrt x','0 ≤ ln x ≤ 2√x')} » sur ${M('[1,+\\infty[','[1, +∞[')}.`}}},
 {cle:'croissances-nom',beat:4,scene:'course',set:ZC({mode:'course',lx:6,col:1}),d:1,sujet:'les croissances comparées',
-  text:['Ce sont des [[croissances-comparees|croissances comparées]] : toute puissance de x l’emporte sur ln x.',{t:'En +∞, x l’emporte sur ln x.',fort:true}],
+  text:[`Ce sont des [[croissances-comparees|croissances comparées]] : toute puissance de ${x_} l’emporte sur ln ${x_}.`,{t:`En +∞, ${x_} l’emporte sur ln ${x_}.`,fort:true}],
   tex:[[limI+'\\dfrac{\\ln x}{x}=0','lim ln x / x = 0'],[limI+'\\dfrac{\\ln x}{x^{n}}=0\\quad(n\\ge1)','lim ln x / xⁿ = 0 (n entier, n ≥ 1)']]},
 {cle:'x-ln-x',beat:4,scene:'etude',set:Z('xlnx'),d:1,sujet:'lim x ln x = 0 en 0⁺ par le changement de variable X = 1/x',
   text:[`En 0⁺, ${x_} → 0 et ln ${x_} → −∞ : forme 0 × ∞.`,`Pose ${X_} = 1/${x_} : ${X_} → +∞ quand ${x_} → 0⁺.`,{t:`Avec ${X_} = 1/${x_}, ${x_} ln ${x_} = ?`,fort:true}],

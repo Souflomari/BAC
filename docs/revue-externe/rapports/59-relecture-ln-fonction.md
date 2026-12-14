@@ -79,3 +79,15 @@ Rapport enregistré tel quel (traduit en liste, sans retouche de fond). Chaque p
 Science : non vérifié — aucun rendu navigateur (KaTeX, insec(), images intermédiaires d'animation) ; le vérificateur d'exercices non lancé, 400 tirages des exercices 2 et 4 échantillonnés avec un h maison, autres gabarits recalculés à la main ; citations du bac (2021, 2023, 2020 ex. 3) comparées aux transcriptions `docs/sujets/maths/*.md` seulement ; Mercator 1668 et la distance Terre-Lune 384 400 km non vérifiés ; codes de capacité vérifiés pour les ids listés ; étiquettes d'erreur des exercices non relues une à une ; correspondance q3 → exercice 2 non jugée.
 
 Exercices : non vérifié — rendu KaTeX et mise en page (le vérificateur `--tirages 500` ne signale rien sur 4000 tirages) ; concordance de notation avec les scènes ; renvois « bac 2019 3-a », « 2021 6-b », « 2020 N », « 2023 N » ; capacités citées ; classement en niveaux ; affichage des étiquettes dans le bilan (`ExercicesPilote.tsx` l. 361-385). Tirages lus : 20 à 40 par gabarit, 2 à 5 graines lues en entier ; balayage automatique de 2000 graines (« +- », décimales à point, \frac{1}{1}, x^{1}, (n)x, 0{,}0), sans la chaîne « 1\frac ».
+
+## Vérification, tour 1
+
+Corrigés (vus à l'écran à 390×844 ; 1280×800 pour ln-u) :
+
+- **ln-u, ln-u-signe, ln-u-nom** : `exposantsTel` ne multiplie plus le décalage de l'exposant des titres (T et S) ; le titre ne touche plus le sous-titre, le signalement « 7 px » du parcours à 390 px a disparu.
+- **course-pari, course-preuve, croissances-nom, retour-carre** : le relèvement d'un exposant agrandi est borné à 0,3 de la taille réelle (11 px) ; les exposants des graduations ne barrent plus l'axe.
+- **exercice 7, a = 1** : retour propre pour le piège v = 0 (« tu as pris ln 1 pour le minimum ») et correction « f(1) = 1 − ln 1 = 1 ».
+- **exercice 5** : en `morc`, la question 2 demande ce que donne la monotonie (trois inégalités) sans écrire la conclusion ; en `quot` et `morc`, « On veut prouver que … » est retiré de l'énoncé (« Étudie le signe de … »).
+- **À discuter, lisibles avant leur question** : habille (X en italique dans le retour), tangente1 et croissances-nom (x, a, f en italique), course-preuve (xCol écrit 10⁶ quand x = 10⁶).
+
+Non traités : erreur console NaN/Infinity de course-pari (origine non établie), tableau-ln (double barre en 0, à confirmer par la relecture sciences), bac-2-fin / bac-lim (titre « 1-c », option démarche), l'indice de bac-2-fin (aucune chaîne romaine trouvée : « (ln x)²/x » y est déjà en x_).
