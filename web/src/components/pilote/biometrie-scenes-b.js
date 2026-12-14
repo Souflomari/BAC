@@ -27,9 +27,10 @@ export function scenesB(ctx, O) {
     build(g) {
       this.ti = titre(g, "", "");
       this.cols = [];
+      this.tg = E("g", {}, g);
       const tete = ["*x*_{i}", "*f*_{i}", "*f*_{i}*x*_{i}", "(*x*_{i} − *x̄*)^{2}", "*f*_{i}(*x*_{i} − *x̄*)^{2}"];
       for (let c = 0; c < 5; c++) {
-        const gg = E("g", {}, g);
+        const gg = E("g", {}, this.tg);
         E("rect", { x: BORD[c], y: Y0, width: BORD[c + 1] - BORD[c], height: HH, class: "cell" }, gg);
         fx(gg, CX[c], Y0 + 34, tete[c], "t-lab2 s-ink", "middle");
         const cel = [];
@@ -46,6 +47,9 @@ export function scenesB(ctx, O) {
     render() {
       const p = this.p, J = JEU[p.jeu], S = ST[p.jeu], n = J.P.length;
       this.ti.set(p.tit, p.sub);
+      // le tableau reste centré : ses colonnes visibles se partagent la largeur, la bordure droite suit `cols`
+      const nc = clamp(p.cols, 0, 5), k = Math.min(4, Math.floor(nc)), droite = BORD[k] + (nc - k) * (BORD[k + 1] - BORD[k]), dx = 500 - (BORD[0] + Math.max(droite, BORD[1])) / 2;
+      this.tg.setAttribute("transform", `translate(${dx.toFixed(1)} 0)`);
       const yS = Y0 + HH + n * RH;
       const cellule = (c, [x, e]) => [ent(x), ent(e), ent(x * e), frT((x - S.xbar) ** 2), frT(e * (x - S.xbar) ** 2)][c];
       const sigma = [null, ent(S.N), ent(S.S1), null, frT(S.SC)], rang = [-1, 0, 1, -1, 2];
@@ -66,7 +70,7 @@ export function scenesB(ctx, O) {
         `*V* = ${frT(S.SC)} / ${ent(S.N)} = ${vr(p.jeu)}`,
         `σ = √*V* ≈ ${sg(p.jeu)}`,
       ];
-      this.res.forEach((t, i) => { setFx(t, L[i]); t.setAttribute("y", yS + RH + 38 + i * 36); show(t, clamp(p.res - i, 0, 1)); });
+      this.res.forEach((t, i) => { setFx(t, L[i]); t.setAttribute("x", (BORD[0] + dx).toFixed(1)); t.setAttribute("y", yS + RH + 38 + i * 36); show(t, clamp(p.res - i, 0, 1)); });
       setFx(this.srcT, p.src || ""); show(this.srcT, p.src ? 1 : 0);
     },
   });

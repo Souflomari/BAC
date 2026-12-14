@@ -183,6 +183,7 @@ export function scenesA(ctx, O) {
       const lab = SELLAB[J.fam] || "";
       if (sel.length && lab) { setFx(pn.bandL, lab); pn.bandL.setAttribute("x", X(sel.reduce((a, c) => a + c, 0) / sel.length)); pn.bandL.setAttribute("y", G.yt + 18); show(pn.bandL, 1); } else show(pn.bandL, 0);
       // ---- les bâtons ou l'histogramme du jeu principal
+      const poses = LISTE(p.pts), aPts = poses.length ? poses : p.poly > 0.5 && p.mode === "aucun" ? vals_ : [];
       const barres = p.mode !== "aucun";
       pn.bars.forEach((r, i) => {
         const v = vals_[i];
@@ -190,7 +191,7 @@ export function scenesA(ctx, O) {
         const e = J.f[v], wd = p.mode === "histo" ? larg * pxu - 3 : 12, hl = sel.includes(v) || dansSig.includes(v) || v === p.cur;
         r.setAttribute("x", (X(v) - wd / 2).toFixed(1)); r.setAttribute("width", wd.toFixed(1)); r.setAttribute("y", Y(e).toFixed(1)); r.setAttribute("height", Math.max(0, Y(0) - Y(e)).toFixed(1));
         r.setAttribute("class", `bi-bar${hl ? " hl" : ""}`); show(r, 1 - 0.75 * gris);
-        setFx(pn.barT[i], String(e)); pn.barT[i].setAttribute("x", X(v)); pn.barT[i].setAttribute("y", (Y(e) - 9).toFixed(1)); show(pn.barT[i], 1 - 0.8 * gris);
+        setFx(pn.barT[i], String(e)); pn.barT[i].setAttribute("x", X(v)); pn.barT[i].setAttribute("y", (Y(e) - (aPts.includes(v) ? 17 : 9)).toFixed(1)); show(pn.barT[i], 1 - 0.8 * gris);
       });
       // ---- les écarts à la moyenne : un segment par bâton
       pn.ecs.forEach((l, i) => {
@@ -201,10 +202,8 @@ export function scenesA(ctx, O) {
       });
       // ---- le polygone du jeu principal : tous les points, ou ceux que l'élève a posés
       const pol = (k, ptsK) => { const q = JEU[k]; return q.P.filter(([x]) => !ptsK || ptsK.includes(x)).map(([x, e], i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${Y(e).toFixed(1)}`).join(""); };
-      const poses = LISTE(p.pts);
       pn.main.setAttribute("d", pol(jeu)); pn.main.style.strokeDashoffset = 1000 * (1 - p.poly); show(pn.main, (1 - 0.8 * gris) * (p.poly > 0.001 ? 1 : 0));
       pn.main.setAttribute("class", `nofill ${(STY[jeu] || STY.M).k}`); pn.main.setAttribute("stroke-width", (STY[jeu] || STY.M).w);
-      const aPts = poses.length ? poses : p.poly > 0.5 && p.mode === "aucun" ? vals_ : [];
       pn.pts.forEach((c, i) => {
         const v = aPts[i];
         if (v == null || J.f[v] == null) { show(c, 0); return; }
@@ -244,7 +243,7 @@ export function scenesA(ctx, O) {
       pn.som.forEach((t, i) => {
         const v = somm[i];
         if (v == null) { show(t, 0); return; }
-        setFx(t, `${ent(v)} ${J.uni}`); t.setAttribute("x", X(v)); t.setAttribute("y", (Y(J.f[v]) - 36).toFixed(1)); show(t, 1);
+        setFx(t, `${ent(v)} ${J.uni}`); t.setAttribute("x", X(v)); t.setAttribute("y", (Y(J.f[v]) - 42).toFixed(1)); show(t, 1);
       });
       // ---- l'accolade [x̄ − σ ; x̄ + σ] sous l'axe
       const a = X(S.lo), b = X(S.hi), ysg = G.yb + 72;

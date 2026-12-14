@@ -30,7 +30,7 @@ return monterLecon(root, (ctx) => {
 const { scenes, S } = ctx;
 const $ = ctx.$;
 const O = outilsScene(ctx);
-const { ty } = O;
+const ty = ctx.ty;
 
 /* ---------- ce que le script calcule ---------- */
 const I = (x) => `<i>${x}</i>`;
