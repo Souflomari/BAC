@@ -90,7 +90,7 @@ export function scenesC(ctx, O) {
       E("line", { x1: 252, x2: 282, y1: 270, y2: 270, class: "k-ink", "stroke-width": 2.5 }, this.nuG);
       E("rect", { x: 282, y: 236, width: 84, height: 68, rx: 4, class: "cell" }, this.nuG); E("rect", { x: 282, y: 236, width: 84, height: 68, rx: 4, class: "k-ink nofill", "stroke-width": 2 }, this.nuG);
       E("text", { x: 324, y: 280, class: "t-cle s-ink", "text-anchor": "middle", text: "A" }, this.nuG);
-      txt(this.nuG, 112, 342, "phosphate", "t-sous", "middle"); txt(this.nuG, 212, 342, "sucre", "t-sous", "middle"); txt(this.nuG, 324, 342, "base", "t-sous", "middle");
+      txt(this.nuG, 112, 342, "phosphate", "t-sous", "middle"); txt(this.nuG, 212, 376, "sucre", "t-sous", "middle"); txt(this.nuG, 324, 342, "base", "t-sous", "middle");
       E("path", { d: "M76 410v10H384v-10", class: "k-a nofill", "stroke-width": 2.5 }, this.nuG);
       txt(this.nuG, 230, 452, "un nucléotide", "t-titre s-a", "middle");
       const T = [["A", "adénine", 500], ["T", "thymine", 620], ["G", "guanine", 740], ["C", "cytosine", 860]];
@@ -131,8 +131,8 @@ export function scenesC(ctx, O) {
       this.enz = [0, 1].map(() => { const eg = E("g", {}, this.L); const r = E("rect", { x: -44, width: 88, rx: 30, class: "ma-enz" }, eg); return { eg, r }; });
       this.enzT = [fx(this.L, 0, 0, "ADN polymérase", "t-lab s-a", "middle"), fx(this.L, 0, 0, "ADN polymérase", "t-lab s-a", "middle")];
       this.leg = E("g", {}, this.L);
-      E("rect", { x: 700, y: 112, width: 34, height: 12, rx: 3, class: "s-ink" }, this.leg); fx(this.leg, 744, 124, "brin ancien", "t-sous", "start");
-      E("rect", { x: 700, y: 142, width: 34, height: 12, rx: 3, class: "s-a" }, this.leg); fx(this.leg, 744, 154, "brin neuf", "t-sous", "start");
+      E("rect", { x: 520, y: 108, width: 34, height: 12, rx: 3, class: "s-ink" }, this.leg); fx(this.leg, 564, 120, "brin ancien", "t-sous", "start");
+      E("rect", { x: 730, y: 108, width: 34, height: 12, rx: 3, class: "s-a" }, this.leg); fx(this.leg, 774, 120, "brin neuf", "t-sous", "start");
       /* les trois modèles, en barres */
       this.Bg = E("g", {}, g);
       this.mods = ["conservatif", "semi", "dispersif"].map((m) => { const mg = E("g", {}, this.Bg); dessinerModele(E, mg, m, { x: 70, y: 380, w: 260, ecartF: 140 }); return mg; });
@@ -145,7 +145,7 @@ export function scenesC(ctx, O) {
     render() {
       const p = this.p, o = clamp(p.open, 0, 1), two = clamp(p.two, 0, 1), bars = clamp(p.bars, 0, 1);
       show(this.L, 1 - bars); show(this.Bg, bars);
-      this.ti.set(bars > 0.5 ? "Comment copier une molécule ?" : o > 0.5 ? "La copie de l’ADN" : "Une molécule d’ADN", bars > 0.5 ? "trois modèles possibles" : "");
+      this.ti.set(bars > 0.5 ? "Comment copier une molécule ?" : o > 0.5 ? "La copie de l’ADN" : p.cmp > 0.5 ? "Une molécule d’ADN" : "Un brin d’ADN", bars > 0.5 ? "trois modèles possibles" : "");
       /* les modèles : un seul visible à la fois, fondu entre deux */
       this.mods.forEach((mg, k) => (mg.style.opacity = clamp(1 - Math.abs(p.mod - k) * 2, 0, 1)));
       this.noms.forEach((t, k) => (t.style.opacity = clamp(1 - Math.abs(p.mod - k) * 2, 0, 1)));
@@ -170,7 +170,7 @@ export function scenesC(ctx, O) {
       /* les enzymes : une par molécule fille, au front de la copie */
       const front = X(Math.min(NSEQ - 1, Math.max(0, p.n - 0.5))), eo = clamp(o * 2 - 1, 0, 1) * (1 - two) * clamp(1 - (p.n - NSEQ + 0.5) * 2, 0, 1);
       [[yT, yN1], [yN2, yB]].forEach(([ya, yb], j) => {
-        const e = this.enz[j], c = (ya + yb) / 2, h = (yb - ya) * 0.78;
+        const e = this.enz[j], c = (ya + yb) / 2, h = (yb - ya) * 0.6;
         e.r.setAttribute("y", f1(c - h / 2)); e.r.setAttribute("height", f1(h)); e.eg.setAttribute("transform", `translate(${f1(front)} 0)`); e.eg.style.opacity = eo;
         const t = this.enzT[j]; t.setAttribute("x", f1(Math.max(160, Math.min(840, front)))); t.setAttribute("y", f1(j ? yb + 54 : ya - 36)); t.style.opacity = eo;
       });

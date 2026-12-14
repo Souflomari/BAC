@@ -150,7 +150,7 @@ export function scenesA(ctx, O) {
   const dessiner = (K, u, p) => {
     u = clamp(u, 0, 7);
     const veg = p.veg > 0.5;
-    const rep = clamp(u, 0, 1);                                   // 0 : une chromatide ; 1 : deux
+    const rep = clamp((u - 0.5) / 0.5, 0, 1);                      // 0 : une chromatide ; 1 : deux (la seconde naît quand le sous-titre passe de G₁ à « fin de la phase S »)
     const cd = lisse(clamp((u - 2.4) / 0.6, 0, 1)) * (1 - lisse(clamp((u - 6.2) / 0.8, 0, 1)));   // condensation
     const s1 = lisse(clamp((u - 5.65) / 0.35, 0, 1));              // le partage de la cellule
     /* les cellules : une, puis deux (l'animale s'étrangle, la végétale se cloisonne) */
@@ -196,7 +196,9 @@ export function scenesA(ctx, O) {
         ob.cen2[j].setAttribute("cx", f1(x)); ob.cen2[j].setAttribute("cy", f1(y)); ob.cen2[j].setAttribute("r", f1(lerp(4.5, 7.5, cd)));
         ob.cen2[j].style.opacity = sepOp * (j ? clamp(rep * 4, 0, 1) : 1);
         // une fibre par chromatide : de son pôle à son centre
-        setL(ob.fib[j], pI[j], CY, x, y); ob.fib[j].style.opacity = of;
+        // avant le clivage, les deux fibres aboutissent au centromère commun ; elles ne se partagent les chromatides qu'avec lui
+        const fs = clamp((u - 4.5) * 2, 0, 1);
+        setL(ob.fib[j], pI[j], CY, lerp(cx0, x, fs), lerp(cy0, y, fs)); ob.fib[j].style.opacity = of;
       });
       ob.cen.setAttribute("cx", f1(cx0)); ob.cen.setAttribute("cy", f1(cy0)); ob.cen.setAttribute("r", f1(lerp(4.5, 7.5, cd))); ob.cen.style.opacity = cenOp;
     });

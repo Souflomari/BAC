@@ -113,12 +113,12 @@ export const mot = (arr) => arr.join("");
 /* ---------- les documents de la scène `table`, en lignes courtes : a = ce qu'on fait, b = ce qu'on voit ---------- */
 const P32 = "^{32}P", S35 = "^{35}S";
 export const DOCS = {
-  acet: { titre: "Une algue d’une seule cellule", sous: "un seul noyau, dans le pied", ha: "on prend", hb: "le chapeau",
+  acet: { titre: "Une algue d’une seule cellule", sous: "un seul noyau, dans le pied", ha: "on prend", hb: "le chapeau qui repousse",
     rows: [
       { a: ["espèce 1 entière"], b: ["en disque"] },
       { a: ["espèce 2 entière"], b: ["découpé"] },
-      { a: ["pied de l’espèce 1,", "chapeau de l’espèce 2"], b: ["forme de l’espèce 1", "(disque)"] },
-      { a: ["pied de l’espèce 2,", "chapeau de l’espèce 1"], b: ["forme de l’espèce 2", "(découpé)"] },
+      { a: ["pied de l’espèce 1,", "tige de l’espèce 2"], b: ["forme de l’espèce 1", "(disque)"] },
+      { a: ["pied de l’espèce 2,", "tige de l’espèce 1"], b: ["forme de l’espèce 2", "(découpé)"] },
       { a: ["algue entière 1 + un", "noyau de l’espèce 2"], b: ["caractères des", "deux espèces"] },
     ] },
   griffith: { titre: "Souris et bactéries", sous: "deux souches, R et S", ha: "on injecte", hb: "la souris",
@@ -134,7 +134,7 @@ export const DOCS = {
       { a: ["l’extrait, sans", "ses protéines"], b: ["transformées en S"] },
       { a: ["l’extrait, sans", "son ADN"], b: ["restent R"] },
     ] },
-  hc: { titre: "Un virus et une bactérie", sous: "après mixeur et centrifugation", ha: "lot marqué", hb: "radioactivité",
+  hc: { titre: "Un virus et une bactérie", sous: "après mixeur et centrifugation · valeurs illustratives", ha: "lot marqué", hb: "radioactivité",
     rows: [
       { a: [`protéines : ${S35}`], b: ["dans le", "surnageant"] },
       { a: [`ADN : ${P32}`], b: [`surtout dans le`, `culot (${HC_P32_CULOT} %)`] },
@@ -142,7 +142,7 @@ export const DOCS = {
   feulgen: { titre: "Le réactif de Feulgen", sous: "il ne colore que l’ADN", ha: "dans la racine", hb: "après coloration",
     rows: [
       { a: ["cellule en division"], b: ["chromosomes colorés"] },
-      { a: ["cellule au repos"], b: ["noyau coloré"] },
+      { a: ["cellule qui", "ne se divise pas"], b: ["noyau coloré"] },
       { a: ["le cytoplasme"], b: ["incolore"] },
     ] },
 };

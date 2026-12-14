@@ -89,7 +89,7 @@ const STEPS = [
       ["cela dépend du hasard du partage", `Pas de hasard dans ce résultat : chaque fille reçoit exactement ${N2} chromosomes, comme la mère.`]]) } },
 
 /* ===== 2. la division ===== */
-{ cle: "prophase", beat: 2, scene: "mitose", set: MI({ u: 2 }), seq: [{ p: { u: 3 }, d: 2400, w: 300 }], sujet: "les deux bâtonnets d’un chromosome",
+{ cle: "prophase", beat: 2, scene: "mitose", set: MI({ u: 2 }), d: 1, seq: [{ p: { u: 3 }, d: 2400, w: 300 }], sujet: "les deux bâtonnets d’un chromosome",
   text: ["Les chromosomes deviennent visibles et l’enveloppe du noyau s’efface.", "Chaque chromosome est fait de deux bâtonnets.", { t: "Que sont ces deux bâtonnets ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { cnt: 1 }, d: 600 }],
     apres: { html: `Ce sont deux [[chromatide|chromatides]] sœurs, reliées par le [[centromere|centromère]] : le chromosome est [[bichromatidien]]. La cellule garde ${N2} chromosomes, soit ${etatMitose(3).chromatides} chromatides.` },
@@ -102,7 +102,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { u: 4, nm: 1 }, d: 2200 }],
     apres: { html: "Les chromosomes s’alignent sur la [[plaque-equatoriale|plaque équatoriale]], tirés par les fibres du [[fuseau]] : c’est la métaphase." },
     ...BET([
-      ["un par un, sur une même ligne", "Oui : alignés un par un, centromère sur la plaque. Chaque chromatide est reliée à un pôle par sa fibre."],
+      ["un par un, sur une même ligne", "Oui : alignés un par un, centromère sur la plaque."],
       ["par paires, les deux de même taille côte à côte", "Tu as apparié les deux chromosomes de même taille : en mitose, ils restent séparés, chacun sur la ligne."],
       ["en désordre", "Pas de désordre : à ce moment, ils sont alignés un par un sur la plaque."]]) } },
 { cle: "anaphase", beat: 2, scene: "mitose", set: MI({ u: 4, nm: 0 }), sujet: "ce que sépare l’anaphase",
@@ -114,7 +114,7 @@ const STEPS = [
       ["les deux chromosomes de chaque paire", false, `Tu as cru que diviser, c’est prendre la moitié : chaque fille n’aurait que ${N2 / 2} chromosomes. La mitose sépare les deux chromatides de chacun.`, "Chaque fille doit-elle recevoir tous les chromosomes, ou la moitié ?"],
       ["les chromosomes, partis au hasard vers un pôle ou l’autre", false, "Pas de hasard : chaque chromatide est tirée vers un pôle par sa fibre, l’une vers chaque pôle.", "Combien de fibres tirent un même chromosome, et vers quels pôles ?"]]) } },
 { cle: "telophase", beat: 2, scene: "mitose", set: MI({ u: 5, cnt: 1 }), seq: [{ p: { u: 7 }, d: 3200, w: 300 }], sujet: "la fin de la mitose",
-  text: ["Les chromosomes arrivent aux pôles, l’enveloppe du noyau se reforme, la cellule se partage en deux.",
+  text: ["Les chromosomes arrivent aux pôles et se décondensent, l’enveloppe du noyau se reforme, la cellule se partage en deux.",
     `Chaque cellule fille a ${N2} chromosomes, [[monochromatidien|monochromatidiens]] : une seule chromatide chacun.`, { t: "La mitose partage.", fort: true }] },
 { cle: "ordre-phases", beat: 2, scene: "schema", set: { mod: 0, on: 1, pl: 0 }, ctl: "schema", mode: "phases", need: () => S.sch.phases >= REPERES.length, needLabel: "Légende les quatre cellules", sujet: "reconnaître une phase",
   text: ["Quatre cellules en division, dessinées dans le désordre.", { t: "Choisis la légende de chaque cellule, l’une après l’autre.", fort: true }] },
@@ -129,23 +129,23 @@ const STEPS = [
 
 /* ===== 3. qui commande ===== */
 { cle: "acetabulaire", beat: 3, scene: "table", set: TB("acet", 4, 2), sujet: "qui commande la forme",
-  text: ["Une algue géante est faite d’une seule cellule, avec un seul noyau, dans le pied.", "On échange les chapeaux de deux individus d’espèces différentes.", { t: "Peu à peu, chaque chapeau prend la forme…", fort: true }],
+  text: ["Une algue géante est faite d’une seule cellule, avec un seul noyau, dans le pied.", "On coupe le chapeau de deux individus d’espèces différentes, puis on greffe sur le pied de chacun la tige de l’autre espèce.", { t: "Le chapeau qui repousse prend la forme…", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { rv: 4 }, d: 1400 }],
     apres: { html: "Ce qui commande la forme est dans le pied. Mais le pied contient le noyau <b>et</b> du cytoplasme." },
     ...BET([
-      ["celle de l’espèce du pied", "Oui : chaque chapeau prend la forme de l’espèce du pied, quelle que soit l’origine du chapeau."],
-      ["celle de l’espèce du chapeau", "Tu as cru que la partie qui montre la forme la porte : le chapeau garde ici non pas sa forme, mais celle du pied."],
-      ["un mélange des deux", "Pas de mélange : chaque chapeau prend la forme de l’espèce du pied."]]) } },
+      ["celle de l’espèce du pied", "Oui : le chapeau qui repousse prend la forme de l’espèce du pied, quelle que soit l’origine de la tige."],
+      ["celle de l’espèce de la tige greffée", "Tu as cru que la partie qui montre la forme la porte : la tige greffée vient de l’autre espèce, mais le chapeau qui repousse prend la forme de l’espèce du pied."],
+      ["un mélange des deux", "À terme, pas de mélange : le chapeau qui repousse prend la forme de l’espèce du pied."]]) } },
 { cle: "noyau-conclusion", beat: 3, scene: "table", set: TB("acet", 5, 5), sujet: "isoler le noyau",
-  text: ["On ajoute un noyau de l’espèce 2 à une algue entière de l’espèce 1, qui garde son noyau et son cytoplasme.", "Le chapeau qui pousse porte des caractères des deux espèces.", { t: "Qu’ajoute cette ligne à l’échange de chapeaux ?", fort: true }],
+  text: ["On ajoute un noyau de l’espèce 2 à une algue entière de l’espèce 1, qui garde son noyau et son cytoplasme.", "Le chapeau qui pousse porte des caractères des deux espèces.", { t: "Qu’ajoute cette ligne à la greffe de tiges ?", fort: true }],
   pari: { label: "Réponds",
     apres: { html: "Un noyau ajouté, sans cytoplasme de l’autre espèce, suffit à changer la forme : l’information qui commande la forme est dans le noyau." },
     ...VF([
       ["ce qui commande la forme est dans le noyau", true, "Oui : ajouter un noyau seul change la forme du chapeau. Le noyau porte l’information qui commande la forme."],
-      ["ce qui commande la forme est dans le noyau et le cytoplasme réunis", false, "Tu as conclu comme avec l’échange de chapeaux seul, qui garde le noyau et le cytoplasme du pied ensemble. Cette ligne ajoute un noyau sans cytoplasme de l’autre espèce : il suffit à changer la forme.", "L’échange de chapeaux sépare-t-il le noyau du cytoplasme du pied ?"],
+      ["ce qui commande la forme est dans le noyau et le cytoplasme réunis", false, "Tu as conclu comme avec la greffe seule, qui garde le noyau et le cytoplasme du pied ensemble. Cette ligne ajoute un noyau sans cytoplasme de l’autre espèce : il suffit à changer la forme.", "La greffe d’une tige sépare-t-elle le noyau du cytoplasme du pied ?"],
       ["ce qui commande la forme est dans le cytoplasme", false, "Tu as pris la taille pour le rôle : le cytoplasme est la plus grande partie, mais ici c’est l’ajout d’un noyau qui change la forme.", "Qu’a-t-on ajouté à l’algue entière : du cytoplasme ou un noyau ?"]]) } },
 { cle: "chromosomes-role", beat: 3, scene: "table", set: TB("caryo", 0, 0), sujet: "le rôle des chromosomes",
-  text: ["Voici, côte à côte, les chromosomes d’une cellule de pointe de racine avant sa division, et ceux de ses deux cellules filles.", "Document type : les formes sont celles d’un schéma.", { t: "Dans le noyau, qu’est-ce qui désigne les chromosomes comme porteurs de l’information ?", fort: true }],
+  text: ["Voici, côte à côte, les chromosomes d’une cellule de pointe de racine avant sa division, et ceux de ses deux cellules filles.", "Document type : les formes sont celles d’un schéma.", { t: "Qu’est-ce qui désigne les chromosomes comme porteurs de l’information ?", fort: true }],
   pari: { label: "Réponds",
     apres: { html: "Les chromosomes transmettent l’information d’une cellule à ses filles." },
     ...VF([
@@ -178,7 +178,7 @@ const STEPS = [
       ["l’ADN", "Oui : sans ADN, plus de transformation ; sans protéines, elle reste."],
       ["les deux : il faut les deux", "Sans protéines seulement, la transformation reste : il n’en faut donc pas les deux."]]) } },
 { cle: "hershey-chase", beat: 4, scene: "table", tag: "1952 · Hershey et Chase", set: TB("hc", 2, 0), sujet: "l’expérience de Hershey et Chase",
-  text: ["Un [[bacteriophage|virus de bactérie]] se fixe sur une bactérie ; peu après, la bactérie fabrique de nouveaux virus. Ce qui entre dans la bactérie porte donc l’information.",
+  text: ["Un [[bacteriophage|virus de bactérie]] se fixe sur une bactérie ; peu après, la bactérie fabrique de nouveaux virus.",
     `On marque les protéines au ${S35}, l’ADN au ${P32}, deux [[isotope|isotopes]] radioactifs. Un mixeur détache les enveloppes ; la centrifugation sépare le culot (les bactéries) du surnageant (les enveloppes).`,
     { t: `Où est le ${P32} ?`, fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { rv: 2 }, d: 1200 }],
@@ -191,7 +191,7 @@ const STEPS = [
   pari: { label: "Réponds",
     apres: { html: "<b>L’information génétique est portée par l’ADN.</b>" },
     ...VF([
-      ["l’ADN, seul à entrer dans la bactérie", true, "Oui : l’ADN entre, les protéines restent dehors, et la bactérie fabrique de nouveaux virus."],
+      ["l’ADN, la seule molécule du virus qui passe dans la bactérie", true, "Oui : l’ADN entre, les protéines restent dehors, et la bactérie fabrique de nouveaux virus : ce qui entre porte l’information."],
       ["les protéines, plus variées que l’ADN", false, "Tu as suivi l’idée de l’époque. Mais ce sont les protéines qui restent dehors : elles ne portent pas l’information.", "Qu’est-ce qui entre dans la bactérie : les protéines ou l’ADN ?"],
       ["les deux, que le virus utilise tout entier", false, "Le virus a besoin de ses deux molécules, mais seule l’ADN entre dans la bactérie : c’est lui qui porte l’information.", "Les protéines entrent-elles dans la bactérie ?"]]) } },
 
@@ -203,7 +203,7 @@ const STEPS = [
     ...VF([
       ["les chromosomes contiennent de l’ADN", true, "Oui : la coloration montre de l’ADN dans les chromosomes, et dans le noyau des cellules qui ne se divisent pas."],
       ["les chromosomes ne sont faits que d’ADN", false, "La coloration montre ce qu’elle colore, pas l’absence d’autre chose : elle prouve de l’ADN, rien de plus.", "Le colorant dit-il ce qu’il ne colore pas ?"],
-      ["l’ADN se trouve partout dans la cellule", false, "Le cytoplasme reste incolore : l’ADN n’y est pas.", "Que devient le cytoplasme après coloration ?"]]) } },
+      ["l’ADN se trouve partout dans la cellule", false, "Le cytoplasme reste incolore : on n’y détecte pas d’ADN, qui est dans le noyau.", "Que devient le cytoplasme après coloration ?"]]) } },
 { cle: "une-molecule", beat: 5, scene: "zoom", set: { z: 2 }, sujet: "une chromatide, une molécule",
   text: ["Un chromosome non copié n’a qu’une chromatide.", { t: "Une chromatide contient combien de molécules d’ADN ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { z: 3 }, d: 1400 }],
@@ -217,6 +217,7 @@ const STEPS = [
 { cle: "g1", beat: 6, scene: "cycle", set: CY({ u: 0, chr: 0, vis: 0, lab: 1 }), sujet: "le chromosome en G₁",
   text: [`Une cellule vient de naître d’une mitose, et elle est en G₁. On note <i>q</i> la quantité d’ADN d’un spermatozoïde ou d’un ovule : cette cellule en a ${q(ADN_G1)}.`, { t: "Que contient un de ses chromosomes ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }],
+    apres: { html: `Un sujet peut noter <i>Q</i> la quantité d’ADN de G₁ : ce qui compte, c’est qu’elle double en phase S.` },
     ...VF([
       ["une chromatide, en long filament", true, "Oui : en G₁, l’ADN n’est pas encore copié. Le chromosome n’a qu’une chromatide, déroulée en long filament."],
       ["deux chromatides, en X", false, "Tu as cru qu’un chromosome a toujours la forme d’un X. Il ne l’a qu’après la copie de l’ADN, et condensé : en G₁, ni l’un ni l’autre.", "Le chromosome est-il déjà copié, et déjà replié ?"],
@@ -231,9 +232,9 @@ const STEPS = [
       ["pendant l’interphase", `Oui, pendant l’interphase : de ${q(ADN_G1)} à ${q(ADN_S)}, avant toute division. Regarde le chromosome : il se copie par morceaux, puis il a deux chromatides.`],
       ["pendant la division", `Tu as attribué la copie à la division : la mesure double avant elle, en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}.`]]),
     apres: { html: "Cette montée est la [[phase-s|phase S]] : l’ADN est copié. Avant elle, la phase G₁ ; après, la phase G₂. Les bulles sur le chromosome sont des [[oeil-de-replication|yeux de réplication]]." } } },
-{ cle: "g2-compte", beat: 6, scene: "cycle", set: CY({ u: 1, chr: 1, vis: 0, lab: 2 }), seq: [{ p: { u: 2 }, d: 1400, w: 300 }], sujet: "les chromosomes en G₂",
+{ cle: "g2-compte", beat: 6, scene: "cycle", set: CY({ u: 1, chr: 0, vis: 0, lab: 2 }), seq: [{ p: { u: 2 }, d: 1400, w: 300 }], sujet: "les chromosomes en G₂",
   text: ["La cellule est maintenant en G₂ : la phase S est finie.", { t: "Combien a-t-elle de chromosomes, et de chromatides par chromosome ?", fort: true }],
-  pari: { label: "Réponds",
+  pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }],
     apres: { html: "L’ADN double, le nombre de chromosomes ne change pas." },
     ...VF([
       [`${N2}, chacun à deux chromatides`, true, `Oui : ${N2} chromosomes, ${CHROMATIDES_G2} chromatides. C’est l’ADN qui a doublé, pas le nombre de chromosomes.`],
@@ -260,15 +261,15 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }],
     ...VF([
       [`${N2} chromosomes à une chromatide, ${q(ADN_FILLE)}`, true, `Oui : ${N2} chromosomes à une chromatide, soit ${ADN_FILLE}<i>q</i>, comme une cellule en G₁.`],
-      [`${N2 / 2} chromosomes à deux chromatides, ${q(ADN_FILLE)}`, false, `Tu as partagé les chromosomes en deux moitiés : chaque fille en reçoit ${N2}, comme la mère. Et ${ADN_FILLE}<i>q</i> correspond à ${CHROMATIDES_G1} chromatides.`, "Chaque fille reçoit-elle la moitié des chromosomes, ou un exemplaire de chacun ?"],
-      [`${N2} chromosomes à deux chromatides, ${q(ADN_FILLE)}`, false, `Tu as gardé les deux chromatides. Mais ${ADN_FILLE}<i>q</i> correspond à ${CHROMATIDES_G1} chromatides pour ${N2} chromosomes : une chacun.`, "Combien de chromatides correspondent à 2q ?"]]) } },
+      [`${N2 / 2} chromosomes à deux chromatides, ${q(ADN_FILLE)}`, false, `Tu as partagé les chromosomes en deux moitiés : chaque fille en reçoit ${N2}, comme la mère. La quantité, ${ADN_FILLE}<i>q</i>, est juste ; c’est le nombre de chromosomes qui ne l’est pas.`, "Chaque fille reçoit-elle la moitié des chromosomes, ou un exemplaire de chacun ?"],
+      [`${N2} chromosomes à deux chromatides, ${q(ADN_FILLE)}`, false, `Tu as gardé les deux chromatides. Mais ${ADN_FILLE}<i>q</i> correspond à ${CHROMATIDES_G1} chromatides pour ${N2} chromosomes : une chacun.`, `Combien de chromatides correspondent à ${q(ADN_FILLE)} ?`]]) } },
 { cle: "g1-fille", beat: 6, scene: "cycle", set: CY({ u: 6, chr: 1, vis: 1, lab: 3, hl: 1 }), seq: [{ p: { u: 7 }, d: 1800, w: 300 }],
-  text: ["Les chromosomes se décondensent : la cellule fille est en G₁.", { t: "Chaque fille a autant de chromosomes et d’ADN que la mère en G₁ : l’information est stable.", fort: true }] },
+  text: ["La cellule fille est en G₁ : ses chromosomes sont décondensés.", { t: "Chaque fille a autant de chromosomes et d’ADN que la mère en G₁ : l’information est stable.", fort: true }] },
 { cle: "cycle-roue", beat: 6, scene: "schema", set: { mod: 1, on: 1, pl: 0 }, ctl: "schema", mode: "cycle", need: () => S.sch.cycle >= REPERES_CYCLE.length, needLabel: "Légende les quatre arcs", sujet: "le cycle cellulaire",
   text: ["Voici le [[cycle-cellulaire|cycle d’une cellule]] : la suite de ses étapes, dans le sens des flèches.", { t: "Légende les quatre arcs, l’un après l’autre.", fort: true }] },
-{ cle: "rappel", beat: 6, scene: "cycle", set: CY({ u: 4, chr: 0, vis: 1, lab: 3, hl: 0 }), sujet: "une cellule en métaphase",
+{ cle: "rappel", beat: 6, scene: "schema", set: { mod: 1, on: 0, pl: 0 }, sujet: "une cellule en métaphase",
   text: ["Mi-parcours : c’est le bon moment pour une pause.", { t: `Une cellule à 2<i>n</i> = ${N2}, en métaphase, contient…`, fort: true }],
-  verifie: { reveal: [{ p: { chr: 1 }, d: 700 }], ...VF([
+  verifie: { ...VF([
     [`${N2} chromosomes à deux chromatides, ${q(etatMitose(4).adn)}`, true, `Oui : ${N2} chromosomes, ${etatMitose(4).chromatides} chromatides, soit ${etatMitose(4).adn}<i>q</i>.`],
     [`${etatMitose(4).chromatides} chromosomes à une chromatide, ${q(etatMitose(4).adn)}`, false, `Tu as compté les chromatides comme des chromosomes. La cellule a ${N2} chromosomes, de deux chromatides chacun.`, "Un chromosome à deux chromatides compte-t-il pour un chromosome, ou pour deux ?"],
     [`${N2} chromosomes à une chromatide, ${q(ADN_G1)}`, false, `Tu as oublié la copie : en métaphase, chaque chromosome a deux chromatides, soit ${etatMitose(4).adn}<i>q</i>.`, "La copie de l’ADN a-t-elle eu lieu avant ou après la métaphase ?"]]) } },
@@ -378,15 +379,15 @@ const STEPS = [
       ["Réciter les quatre phases dans l’ordre", "Réciter le cours ne répond pas à la question : il faut exploiter le document. Compte d’abord ce que montre chaque cellule."],
       ["Lire d’abord la courbe, puis les cellules", "La courbe ne distingue pas la prophase et la métaphase : toutes deux sont sur le palier haut. Les cellules, si. Commence par elles."]]) } },
 { cle: "bac-lignes", beat: 10, scene: "bac", set: { doc: 1, e1: 1, e2: 0, ex2: 0 }, ctl: "lignes", sujet: "nommer une phase et situer une cellule",
-  text: [`Question 1 : nomme la phase de chaque cellule, en justifiant (barème indicatif : ${bar(0.25)} par cellule).`, "Voici les lignes de la copie."],
+  text: [`Question 1 : nomme la phase de chaque cellule, en justifiant (barème indicatif : ${bar(BAREME[0] / 3)} par cellule).`, "Voici les lignes de la copie."],
   deriv: [
-    { tex: "", alt: `a : ${2 * BAC_N} chromosomes à 2 chromatides, épars dans la cellule : prophase`, h: `<b>a</b> : ${2 * BAC_N} chromosomes à 2 chromatides, épars dans la cellule : <b>prophase</b>`, r: `Les chromosomes sont visibles, mais pas encore alignés : prophase. (${bar(0.25)} indicatif)` },
-    { tex: "", alt: `b : ${2 * BAC_N} chromosomes à 2 chromatides, centromère sur la plaque : métaphase`, h: `<b>b</b> : ${2 * BAC_N} chromosomes à 2 chromatides, centromère sur la plaque : <b>métaphase</b>`, r: `Des chromosomes à deux chromatides alignés sur la plaque : métaphase. (${bar(0.25)} indicatif)` },
-    { tex: "", alt: `c : ${2 * BAC_N} chromosomes à 1 chromatide vers chaque pôle : anaphase`, h: `<b>c</b> : ${2 * BAC_N} chromosomes à 1 chromatide vers chaque pôle : <b>anaphase</b>`, r: `Les chromatides se sont séparées, une chromatide de chaque chromosome part vers chaque pôle : anaphase. (${bar(0.25)} indicatif)` }],
+    { tex: "", alt: `a : ${2 * BAC_N} chromosomes à 2 chromatides, épars dans la cellule : prophase`, h: `<b>a</b> : ${2 * BAC_N} chromosomes à 2 chromatides, épars dans la cellule : <b>prophase</b>`, r: `Les chromosomes sont visibles, mais pas encore alignés : prophase. (${bar(BAREME[0] / 3)} indicatif)` },
+    { tex: "", alt: `b : ${2 * BAC_N} chromosomes à 2 chromatides, centromère sur la plaque : métaphase`, h: `<b>b</b> : ${2 * BAC_N} chromosomes à 2 chromatides, centromère sur la plaque : <b>métaphase</b>`, r: `Des chromosomes à deux chromatides alignés sur la plaque : métaphase. (${bar(BAREME[0] / 3)} indicatif)` },
+    { tex: "", alt: `c : ${2 * BAC_N} chromosomes à 1 chromatide vers chaque pôle : anaphase`, h: `<b>c</b> : ${2 * BAC_N} chromosomes à 1 chromatide vers chaque pôle : <b>anaphase</b>`, r: `Les chromatides se sont séparées, une chromatide de chaque chromosome part vers chaque pôle : anaphase. (${bar(BAREME[0] / 3)} indicatif)` }],
   pari: { label: "Ligne 4 : où sont a et b sur la courbe ?", reveal: [{ p: { e2: 1 }, d: 1200 }],
-    apres: { html: `Question 3 : la phase S double l’ADN, de ${UA_G1} à ${UA_G2} UA ; à l’anaphase, une chromatide de chaque chromosome part vers chaque pôle ; chaque fille reçoit ${2 * BAC_N} chromosomes et ${UA_G1} UA. (${bar(0.75)} indicatif)` },
+    apres: { html: `Question 3 : la phase S double l’ADN, de ${UA_G1} à ${UA_G2} UA ; à l’anaphase, une chromatide de chaque chromosome part vers chaque pôle ; chaque fille reçoit ${2 * BAC_N} chromosomes et ${UA_G1} UA. (${bar(BAREME[2])} indicatif)` },
     ...VF([
-      [`a et b sur le palier à ${UA_G2} UA`, true, `Oui : en prophase et en métaphase, la copie est faite et la cellule n’est pas encore divisée : ${UA_G2} UA. (${bar(0.5)} indicatif)`],
+      [`a et b sur le palier à ${UA_G2} UA`, true, `Oui : en prophase et en métaphase, la copie est faite et la cellule n’est pas encore divisée : ${UA_G2} UA. (${bar(BAREME[1])} indicatif)`],
       [`a sur la montée, b sur le palier à ${UA_G2} UA`, false, `Tu as fait copier l’ADN par la prophase : la copie a lieu avant, en phase S. En prophase, l’ADN est déjà à ${UA_G2} UA.`, "La copie est-elle déjà faite quand les chromosomes ont deux chromatides ?"],
       [`a sur le palier à ${UA_G2} UA, b sur le palier à ${UA_G1} UA`, false, `Tu as placé la métaphase après le partage. En métaphase, la cellule n’est pas encore divisée : l’ADN est encore à ${UA_G2} UA.`, "La cellule est-elle déjà partagée en métaphase ?"]]) } },
 { cle: "bac-2", beat: 10, scene: "bac", set: { doc: 0, e1: 0, e2: 0, ex2: 1 }, sujet: "écarter le modèle conservatif",
@@ -416,26 +417,27 @@ const mots = {
   bichromatidien: { t: "bichromatidien", d: "Un chromosome bichromatidien a deux chromatides : il a été copié, et ses chromatides ne sont pas encore séparées." },
   monochromatidien: { t: "monochromatidien", d: "Un chromosome monochromatidien n’a qu’une chromatide : il n’a pas été copié, ou ses chromatides sont déjà séparées." },
   "plaque-equatoriale": { t: "plaque équatoriale", d: "Le plan, au milieu de la cellule, où les chromosomes s’alignent en métaphase." },
-  fuseau: { t: "fuseau", d: "Des fibres tendues entre les deux pôles de la cellule : chacune tire une chromatide vers son pôle." },
+  fuseau: { t: "fuseau", d: "Des fibres tendues entre les deux pôles de la cellule : certaines s’accrochent aux chromosomes et les déplacent." },
   interphase: { t: "interphase", d: "Tout ce qui sépare deux divisions : les phases G₁, S et G₂. La cellule n’y est pas au repos : elle grandit et copie son ADN." },
   "phase-s": { t: "phase S", d: "La phase de l’interphase où l’ADN est copié : la quantité d’ADN double, le nombre de chromosomes ne change pas." },
   "oeil-de-replication": { t: "œil de réplication", d: "Une bulle, le long de l’ADN, là où la copie est en cours : les deux brins sont ouverts et chacun sert de modèle. Les yeux s’agrandissent et se rejoignent." },
   chromatine: { t: "chromatine", d: "L’ADN déroulé et ses protéines, tel qu’il est dans le noyau d’une cellule qui ne se divise pas." },
-  mitose: { t: "mitose", d: "La division d’une cellule en deux cellules filles qui ont les mêmes chromosomes qu’elle. Du grec « fil » : Flemming, 1882, vit des fils dans le noyau." },
+  mitose: { t: "mitose", d: "La division d’une cellule en deux cellules filles qui ont les mêmes chromosomes qu’elle. Du grec « fil » : Flemming, qui voyait des fils dans le noyau en division, la nomme ainsi en 1882." },
   "cycle-cellulaire": { t: "cycle cellulaire", d: "La suite des étapes d’une cellule, de sa naissance à sa division : G₁, phase S, G₂, mitose. Les durées ne sont pas égales." },
   "double-helice": { t: "double hélice", d: "La forme de l’ADN : deux brins enroulés l’un autour de l’autre, reliés par les paires de bases A-T et G-C. Watson et Crick, 1953." },
   "semi-conservative": { t: "semi-conservative", d: "Une réplication où chaque molécule fille garde un brin de la molécule mère et fabrique l’autre : la moitié est conservée." },
   "principe-transformant": { t: "principe transformant", d: "Le nom que Griffith donne à ce qui, dans les bactéries S tuées, transforme les R en S." },
-  bacteriophage: { t: "bactériophage", d: "Un virus qui infecte les bactéries : il fixe son ADN dans la bactérie, qui fabrique alors de nouveaux virus." },
+  bacteriophage: { t: "bactériophage", d: "Un virus qui infecte les bactéries : il se fixe sur la bactérie, qui fabrique alors de nouveaux virus." },
   isotope: { t: "isotope", d: "Des atomes d’un même élément, de masses différentes. Un isotope radioactif, comme le ³²P ou le ³⁵S, permet de suivre une molécule." },
   nucleotide: { t: "nucléotide", d: "Le maillon de l’ADN : un phosphate, un sucre (le désoxyribose) et l’une des quatre bases A, T, G, C." },
 };
 
 /* ---------- la fin : une ligne de résultat, les paris, les exercices, le détail replié ---------- */
 function finHTML() {
-  const P = [["g2-compte", "chromatide et chromosome", "l’exercice 2 (les comptes à chaque moment du cycle)"], ["condensation", "la mitose double l’ADN", "l’exercice 3 (la courbe d’ADN d’un cycle)"],
-    ["anaphase", "nommer une phase", "l’exercice 1 (reconnaître une phase)"], ["complementaire", "complémentaire n’est pas identique", "l’exercice 6 (le brin complémentaire)"],
-    ["meselson-2", "les bandes de Meselson et Stahl", "l’exercice 7 (prédire les bandes)"], ["avery-protocole", "éprouver une hypothèse", "l’exercice 5 (la nature de l’ADN)"]];
+  // [étape, ce qui est acquis (un énoncé juste), l'exercice, le piège]
+  const P = [["g2-compte", "chromatide et chromosome", "l’exercice 2 (les comptes à chaque moment du cycle)", "chromatide et chromosome"], ["condensation", "la condensation ne double pas l’ADN", "l’exercice 3 (la courbe d’ADN d’un cycle)", "la mitose double l’ADN"],
+    ["anaphase", "l’anaphase sépare les chromatides", "l’exercice 1 (reconnaître une phase)", "ce que sépare l’anaphase"], ["complementaire", "complémentaire n’est pas identique", "l’exercice 6 (le brin complémentaire)", "complémentaire n’est pas identique"],
+    ["meselson-2", "les bandes de Meselson et Stahl", "l’exercice 7 (prédire les bandes)", "les bandes de Meselson et Stahl"], ["avery-protocole", "éprouver une hypothèse", "l’exercice 5 (la nature de l’ADN)", "éprouver une hypothèse"]];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
   const V = STEPS.filter((s) => s.verifie), vu = V.filter((s) => ctx.juste(s.k) != null), vok = V.filter((s) => ctx.juste(s.k) === true).length;
@@ -446,7 +448,7 @@ function finHTML() {
   if (r("meselson-1") != null) paris.push(r("meselson-1") === 1 ? "tu avais prévu la bande intermédiaire" : "la bande intermédiaire t’a surpris");
   const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || V.length}</b>.`;
   const liste = paris.length ? `<div class="pari-k">Tes paris</div><ul class="ma-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
-  const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
+  const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][3]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const suite = ["la leçon sur l’expression de l’information génétique : comment l’ADN commande la fabrication des protéines", "puis la leçon sur la méiose : la division qui fabrique les gamètes"];
   return ty(`<p class="ma-res">${ligne}</p>${liste}<a class="lien-exos" href="/pilote/mitose-adn/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`

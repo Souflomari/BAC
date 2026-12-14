@@ -20,7 +20,7 @@ export function scenesD(ctx, O, FIN) {
   /* ---------- l'exercice type : la courbe d'ADN et trois cellules ---------- */
   const PTS = [[120, UA_G1], [240, UA_G1], [310, UA_G2], [470, UA_G2], [500, UA_G1], [640, UA_G1]];
   const Yb = (v) => 330 - 8 * v;
-  const CELS = [{ l: "a", phase: "prophase", x: 60 }, { l: "b", phase: "metaphase", x: 360 }, { l: "c", phase: "anaphase", x: 660 }];
+  const CELS = [{ l: "a", phase: "prophase", x: 80 }, { l: "b", phase: "metaphase", x: 380 }, { l: "c", phase: "anaphase", x: 680 }];
   const MARQ = { a: [380, UA_G2], b: [440, UA_G2] };
   const X0 = 270, WS = 670;
   scene("bac", {
@@ -36,15 +36,15 @@ export function scenesD(ctx, O, FIN) {
       E("path", { d: PTS.map(([x, v], i) => (i ? "L" : "M") + x + " " + Yb(v)).join(""), class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, this.d);
       fx(this.d, 60, 392, `Document 2 : trois cellules d’un animal à 2*n* = ${BAC_N2}`, "t-lab2 s-ink", "start");
       this.lt = CELS.map(({ l, phase, x }) => {
-        poser(E, this.d, dessinCellule(phase, BAC_N, { W: 280, H: 170 }), x, 404, 1);
-        return fx(this.d, x + 18, 440, l, "t-cle s-ink", "start");
+        poser(E, this.d, dessinCellule(phase, BAC_N, { W: 270, H: 170 }), x, 404, 1);
+        return fx(this.d, x - 12, 498, l, "t-cle s-ink", "end");
       });
       // les marques sur la courbe (révélées avec la réponse)
       this.m = E("g", {}, g);
       Object.entries(MARQ).forEach(([l, [x, v]]) => { E("circle", { cx: x, cy: Yb(v), r: 9, class: "s-a" }, this.m); fx(this.m, x, Yb(v) - 18, l, "t-lab s-a", "middle"); });
       // la grille sous chaque cellule : nombre, position, chromatides
       this.e = E("g", {}, g);
-      CELS.forEach(({ phase, x }) => { const D = decrit(phase, BAC_N); [D.nb, D.pos, D.chromatides].forEach((t, j) => fx(this.e, x + 140, 614 + 32 * j, t, "t-lab s-ink", "middle")); });
+      CELS.forEach(({ phase, x }) => { const D = decrit(phase, BAC_N); [D.nb, D.pos, D.chromatides].forEach((t, j) => fx(this.e, x + 135, 614 + 32 * j, t, "t-lab s-ink", "middle")); });
       /* le second exemple : trois modèles, puis les bandes observées */
       this.x2 = E("g", {}, g);
       [["conservatif", 100], ["semi-conservatif", 400], ["dispersif", 700]].forEach(([nom, x], i) => {

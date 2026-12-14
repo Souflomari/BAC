@@ -33,6 +33,7 @@ const Yv = (v) => AX.y0 - AX.h * v;
 const PTS = [[150, 2], [270, 2], [350, 4], [450, 4], [590, 4], [620, 2], [780, 2]];
 const PX = [210, 350, 400, 470, 520, 570, 620, 700];             // l'abscisse du point à chaque palier
 const XFIN = 780;
+const U_S = (270 - PX[0]) / (PX[1] - PX[0]);                       // le point atteint le pied de la montée (≈ 0,43)
 const valeurEn = (x) => {
   for (let i = 1; i < PTS.length; i++) if (x <= PTS[i][0]) { const [xa, va] = PTS[i - 1], [xb, vb] = PTS[i]; return va + (vb - va) * (x - xa) / (xb - xa); }
   return PTS[PTS.length - 1][1];
@@ -56,10 +57,10 @@ export function scenesB(ctx, O) {
       [2, 4].forEach((v) => { E("line", { x1: 130, x2: 830, y1: Yv(v), y2: Yv(v), class: "k-line", "stroke-width": 1.5, "stroke-dasharray": "3 6" }, g); fx(g, 116, Yv(v) + 7, `${v}*q*`, "t-lab2 s-ink", "end"); });
       fx(g, 830, AX.y0 + 62, "temps", "t-sous", "end");
       this.courbe = E("path", { class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
-      this.hlL = E("line", { x1: 450, x2: 592, y1: Yv(4), y2: Yv(4), class: "k-a", "stroke-width": 10, "stroke-linecap": "round" }, g);
+      this.hlL = E("path", { d: `M450 ${Yv(4)}L590 ${Yv(4)}L620 ${Yv(2)}`, class: "k-a nofill", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       // les étiquettes de phase, sous l'axe : (texte, abscisse, seuil de `lab`)
-      this.labs = [["G₁", 210, 1], ["phase S", 310, 2], ["G₂", 400, 2], ["mitose", 520, 3], ["G₁", 700, 3]].map(([t, x, k]) => ({ k, x, t: fx(g, x, AX.y0 + 30, t, "t-sous", "middle") }));
-      this.seps = [270, 350, 450, 590, 620].map((x, i) => ({ k: [2, 2, 3, 3, 3][i], l: E("line", { x1: x, x2: x, y1: AX.y0, y2: AX.y0 + 40, class: "k-line", "stroke-width": 1.5 }, g) }));
+      this.labs = [["G₁", 210, 1], ["phase S", 310, 2], ["G₂", 400, 2], ["mitose", 535, 3], ["G₁", 700, 3]].map(([t, x, k]) => ({ k, x, nom: t, t: fx(g, x, AX.y0 + 30, t, "t-sous", "middle") }));
+      this.seps = [270, 350, 450, 620].map((x, i) => ({ k: [2, 2, 3, 3][i], l: E("line", { x1: x, x2: x, y1: AX.y0, y2: AX.y0 + 40, class: "k-line", "stroke-width": 1.5 }, g) }));
       // le point, et le fil qui le relie au chromosome
       this.fil = E("line", { class: "k-dim", "stroke-width": 1.5, "stroke-dasharray": "4 5" }, g);
       this.pt = E("circle", { r: 12, class: "s-a" }, g);
@@ -83,15 +84,18 @@ export function scenesB(ctx, O) {
       }
       this.courbe.setAttribute("d", d || "M150 " + Yv(2));
       show(this.hlL, p.hl);
-      this.labs.forEach(({ k: kk, t }) => (t.style.opacity = clamp(p.lab - kk + 1, 0, 1)));
-      this.seps.forEach(({ k: kk, l }) => (l.style.opacity = clamp(p.lab - kk + 1, 0, 1)));
+      // « phase S » et son trait n'apparaissent que quand le point quitte le palier bas ; « G₂ » et son trait, quand il l'a quitté (sauf courbe tracée en entier)
+      const gS = Math.max(clamp(p.vis, 0, 1), clamp((u - U_S) / 0.1, 0, 1)), gG2 = Math.max(clamp(p.vis, 0, 1), clamp((u - 0.9) / 0.1, 0, 1));
+      const garde = (nom, x) => (nom === "phase S" || x === 270 ? gS : nom === "G₂" || x === 350 ? gG2 : 1);
+      this.labs.forEach(({ k: kk, x, nom, t }) => (t.style.opacity = clamp(p.lab - kk + 1, 0, 1) * garde(nom, x)));
+      this.seps.forEach(({ k: kk, x, l }) => (l.style.opacity = clamp(p.lab - kk + 1, 0, 1) * garde("", x)));
       this.pt.setAttribute("cx", f1(px)); this.pt.setAttribute("cy", f1(py));
       /* le chromosome */
       const cx = px, cy = CHY, h = CHH;
       this.fil.setAttribute("x1", f1(px)); this.fil.setAttribute("x2", f1(px)); this.fil.setAttribute("y1", f1(cy + h + 14)); this.fil.setAttribute("y2", f1(py - 14));
       this.fil.style.opacity = p.chr * 0.9;
       show(this.cg, p.chr);
-      const sp = clamp(u, 0, 1);                                                      // la phase S : 0 à 1
+      const sp = clamp((u - U_S) / (1 - U_S), 0, 1);                                  // la phase S : 0 à 1, de l'abscisse 270 (début de la montée) à 350
       const cd = lisse(clamp((u - 2.4) / 0.6, 0, 1)) * (1 - lisse(clamp((u - 6.2) / 0.8, 0, 1)));   // condensation
       const sep = lisse(clamp((u - 4.5) / 0.5, 0, 1));                                // anaphase : les chromatides s'écartent
       const w = lerp(5, 12, cd), ang = lerp(0, 0.2, cd) * (u >= 1 ? 1 : sp) * (1 - sep);

@@ -80,3 +80,10 @@
   .pilote[data-pilote="mitose-adn"] .pilote-filieres { display: none; }
   .pilote[data-pilote="mitose-adn"] .beats { gap: 4px; }
 }
+
+/* téléphone : le titre de la leçon est long ; white-space: nowrap (pilote.css, feuille PARTAGÉE) faisait défiler
+   toute la page de côté. On le laisse passer à la ligne ici seulement. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="mitose-adn"] .pilote-titre { white-space: normal; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
+  .pilote[data-pilote="mitose-adn"] .pilote-barre { min-width: 0; }
+}
