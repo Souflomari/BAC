@@ -71,7 +71,7 @@ export const RLC_FORCE: CatalogueLecon = {
     "facteur-puissance": { capacites: FACTEUR, juste: 0, options: [{ t: "29 mW", e: "aucune" }, { t: "76 mW", e: "rlcf.cos-phi-oublie" }, { t: "−3,4 mW", e: "rlcf.degres-radians" }] },
     "z-r": { capacites: ZR, juste: 0, options: [{ t: "(R + r)·I2", e: "aucune" }, { t: "R·I2", e: "rl.r-oubliee" }, { t: "0", e: "rlcf.intensite-infinie" }] },
     "demi-puissance": { capacites: DEMI, juste: 0, options: [{ t: "0,10 W", e: "aucune" }, { t: "0,14 W", e: "rlcf.demi-puissance-mal-appliquee" }, { t: "0,050 W", e: "rlcf.bande-i0-sur-2" }] },
-    montage: { capacites: MONTAGE, juste: 0, options: [{ t: "je ramène U à sa valeur de dépar", e: "aucune" }, { t: "je garde le bouton du GBF au mêm", e: "rlcf.u-gbf-derive" }, { t: "je corrige I par le calcul, sans", e: "rlcf.u-gbf-derive" }] },
+    montage: { capacites: MONTAGE, juste: 0, options: [{ t: "je ramène U à sa valeur de dépar", e: "aucune" }, { t: "je garde le bouton du GBF au mêm", e: "rlcf.u-gbf-derive" }, { t: "je lis I et je note U = 2,0 V", e: "rlcf.u-gbf-derive" }] },
     bac: { capacites: BAC_N0, juste: 0, options: [{ t: "les valeurs de L et de C", e: "aucune" }, { t: "les valeurs de L, de C et de R +", e: "rlcf.n0-depend-r" }, { t: "la position du sommet du documen", e: "rlcf.calculer-lu" }] },
     "bac2-n0": { capacites: BAC_N0, juste: 0, options: [{ t: "9,2 kHz", e: "aucune" }, { t: "4,6 kHz", e: "rlcf.n0-depend-r" }, { t: "18 kHz", e: "rlcf.n0-depend-r" }] },
     "bac2-n2": { capacites: BAC_N2, juste: 0, options: [{ t: "10,0 kHz", e: "aucune" }, { t: "1,6 kHz", e: "rlcf.n2-pris-pour-dn" }, { t: "10,8 kHz", e: "rlcf.n2-pris-pour-dn" }] },

@@ -326,7 +326,7 @@ const STEPS=[
   verifie:{...VF([
     ['je ramène U à sa valeur de départ',true,`Oui : on règle le GBF à chaque fréquence pour que U reste à ${Uv} V.`],
     ['je garde le bouton du GBF au même cran',false,'Tu as supposé que le bouton du GBF fixe U. Près de N₀, U baisse malgré le même réglage : contrôle-la au voltmètre.','Que lit le voltmètre quand N approche de N₀ ?'],
-    ['je corrige I par le calcul, sans régler le GBF',false,'Tu as voulu corriger après coup. Le calcul ne remplace pas le réglage : U doit rester la même à chaque point.','Si U change d’un point à l’autre, qu’est-ce qui change aussi ?']]),
+    [`je lis I et je note U = ${Uv} V`,false,`Tu as noté la tension de départ, pas celle que lit le voltmètre. Ce point est mesuré sous ${fr(U_GBF_CHUTE,1)} V : son I est trop bas, et le sommet de la courbe s’aplatit.`,'Sous quelle tension ce point a-t-il réellement été mesuré ?']]),
     apres:{html:'<p>Près de N₀, le circuit appelle plus de courant et la tension du GBF baisse. Si U changeait avec N, I changerait aussi pour cette raison, et la courbe ne dirait plus rien du circuit.</p>'}}},
 
 /* ===== 10. retour à l'énigme ===== */

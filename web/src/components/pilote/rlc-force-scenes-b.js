@@ -210,7 +210,7 @@ scene("courbe", {
       show(this.rPk2, p.pk2 * fM);
       // le nom de chaque courbe, au-dessus de la courbe de 20 Ω et sous celle de 50 Ω (au-dessus d'elle une fois rapportée à sa hauteur), dans sa couleur
       const deux = p.c2 > 0.001 || p.pk2 > 0.001;
-      setT(this.rNom1, XR_(205) + 12, YR(iMA(205, RT)) - 12); show(this.rNom1, deux && !(p.qr > 0.001) && p.c1 > 0.001 ? p.em1 * clamp(p.c1, 0, 1) : 0);
+      setT(this.rNom1, XR_(205) + 12, YR(iMA(205, RT)) - 12); show(this.rNom1, deux && !(p.qr > 0.001) && p.c1 > 0.001 && (nrm < 0.1 || nrm > 0.9) ? p.em1 * clamp(p.c1, 0, 1) : 0);
       setT(this.rNom2, XR_(212) + 12, YR(iMA(212, RT2) * g2) + lerp(40, -16, nrm)); show(this.rNom2, p.c2 > 0.001 && (nrm < 0.1 || nrm > 0.9) ? p.em2 * clamp(p.c2, 0, 1) : 0);
       // le repère N₀ au sommet
       setL(this.rSmL, XR_(N0), YR(I0 * 1e3) + 4, XR_(N0), YB); setT(this.rSmT, XR_(N0) + 16, YR(I0 * 1e3) - 34); show(this.rSm, p.sm);
@@ -225,14 +225,14 @@ scene("courbe", {
       bandeDe(this.rB1, BP1, I_DEMI, RT, 0, DN1, 1); show(this.rB1.g, p.bp); show(this.rB1.th, p.bpd); show(this.rB1.d.g, p.bpd);
       bandeDe(this.rB2, BP2, I_DEMI_2, RT2, 0, DN2, g2); show(this.rB2.g, p.bq); show(this.rB2.th, 0); show(this.rB2.d.g, 0);
       // les deux Q
-      setT(this.rQ1, XR_(N0) + 30, YR(I0 * 1e3) + 4); setFx(this.rQ1, `*Q* = ${fr(Q1, 1)}`); show(this.rQ1, p.q);
+      setT(this.rQ1, XR_(N0) + 30, YR(I0 * 1e3) + 24); setFx(this.rQ1, `*Q* = ${fr(Q1, 1)}`); show(this.rQ1, p.q);
       setT(this.rQ2, XR_(N0) + 30, YR(I0_2 * 1e3 * g2) - 8); setFx(this.rQ2, `*Q* = ${fr(Q2_, 1)}`); show(this.rQ2, p.qr);
       // les lectures de N₁ et N₂ de la courbe de 50 Ω
       setFx(this.rLec[0], `*N*_{1} = ${fr(N1_2L, 0)} Hz`); setT(this.rLec[0], 905, 330);
       setFx(this.rLec[1], `*N*_{2} = ${fr(N2_2L, 0)} Hz`); setT(this.rLec[1], 905, 366);
       this.rLec.forEach((l) => show(l, p.lecN));
       // la puissance : P₀ au sommet, P à N₁ et N₂ (RT : 20 Ω)
-      setT(this.rPw0, XR_(N0) + 30, YR(I0 * 1e3) + 4); setFx(this.rPw0, `*P*_{0} = ${fr(P0, 2)} W`);
+      setT(this.rPw0, XR_(N0) + 30, YR(I0 * 1e3) + 24); setFx(this.rPw0, `*P*_{0} = ${fr(P0, 2)} W`);
       setT(this.rPw1, XR_(BP1.N1) - 14, YR(I_DEMI * 1e3) - 12); setFx(this.rPw1, `${fr(P_N1, 2)} W`);
       setT(this.rPw2, XR_(BP1.N2) + 14, YR(I_DEMI * 1e3) - 12); setFx(this.rPw2, `${fr(P_N1, 2)} W`);
       setC(this.rPwd[0], XR_(BP1.N1), YR(I_DEMI * 1e3)); setC(this.rPwd[1], XR_(BP1.N2), YR(I_DEMI * 1e3));
@@ -266,7 +266,7 @@ scene("courbe", {
       this.pI.setAttribute("d", courbe((ms) => iPerm(ms * 1e-3, N, RT), 0, tmax * 1e3, X, Yi, 300));
       this.pP.setAttribute("d", courbe((ms) => pInst(ms * 1e-3, N, RT), 0, tmax * 1e3, X, Yp, 300)); this.pP.style.strokeDashoffset = 1000 * (1 - clamp(p.pp, 0, 1));
       show(this.pP, p.pp > 0.001 ? 1 : 0); show(this.pLp, p.pp);
-      setL(this.pML, 150, Yp(Pmoy(N, RT)), 900, Yp(Pmoy(N, RT))); setT(this.pMT, 896, Yp(Pmoy(N, RT)) - 10); show(this.pM, p.moy);
+      setL(this.pML, 150, Yp(Pmoy(N, RT)), 900, Yp(Pmoy(N, RT))); setT(this.pMT, 138, Yp(Pmoy(N, RT)) + 8); show(this.pM, p.moy);
       a = p.tit || "La puissance reçue"; b = p.sub;
     } else if (jeu === "bac26") {
       const NK = 20e3, X = (n) => XA + (XW * n) / NK, IM = 220, Y = (mA) => YB - (YH * mA) / IM;
