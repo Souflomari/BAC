@@ -125,7 +125,7 @@ scene("course", {
       // la droite y = H : 25 cm tant qu'aucune hauteur n'est choisie
       const yh = h > 0 ? h : T.H_PARI;
       this.cible.setAttribute("x1", X0); this.cible.setAttribute("x2", X0 + W + 14); this.cible.setAttribute("y1", f1(Y(yh))); this.cible.setAttribute("y2", f1(Y(yh))); show(this.cible, 1);
-      setFx(this.lH, `${yh}${NB}cm`); this.lH.setAttribute("y", f1(Y(yh) - 10)); show(this.lH, 1);
+      setFx(this.lH, `${fr(yh, 0)}${NB}cm`); this.lH.setAttribute("y", f1(Y(yh) - 10)); show(this.lH, 1);
       // les trois points de départ, tant que la fenêtre est celle de la feuille
       const vis = clamp((60 - xMax) / 40, 0, 1);
       this.fp.forEach((c, i) => { const q = T.FEUILLE_PTS[i]; c.setAttribute("cx", f1(X(q.x))); c.setAttribute("cy", f1(Y(q.y))); show(c, vis); const t = this.fpl[i]; t.setAttribute("x", f1(X(q.x) + 12)); t.setAttribute("y", f1(Y(q.y) + (i === 0 ? 30 : -14))); show(t, vis); });
@@ -160,10 +160,11 @@ scene("course", {
       this.fp.forEach((c) => show(c, 0)); this.fpl.forEach((t) => show(t, 0));
       // la colonne de droite : n'est écrite qu'après le pari
       const c = p.col;
-      setFx(this.vx, `*x* = ${x < 1e5 ? fr(x, x < 10 ? 1 : 0) : "10^{6}"}`);
+      setFx(this.vx, `*x* = ${T.xCol(x)}`);
       setFx(this.ve, `ln *x* = ${fr(ln, ln < 10 ? 2 : 1)}`);
       setFx(this.vq, T.fRatio(T.ratioLn(x)));
-      this.jau.setAttribute("width", f1(250 * clamp(Math.log10(T.ratioLn(x) / T.ratioLn(3)) / Math.log10(T.ratioLn(1e6) / T.ratioLn(3)), 0, 1)));
+      // la jauge suit le rapport ln x / x lui-même (échelle logarithmique) : pleine à 0,37, vide à 1,4 × 10^{−5}
+      this.jau.setAttribute("width", f1(250 * (1 - clamp(Math.log10(T.ratioLn(x) / T.ratioLn(3)) / Math.log10(T.ratioLn(1e6) / T.ratioLn(3)), 0, 1))));
       [this.vx, this.ve, this.vq, this.cap, this.sep, this.cell, this.jau].forEach((e) => show(e, c));
       this.rowsC.forEach((r) => show(r.t, clamp((p.lx - Math.log10(r.x) + 0.04) / 0.04, 0, 1) * c));
       this.rowsF.forEach((r) => show(r.t, 0)); show(this.capF, 0);

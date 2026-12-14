@@ -38,6 +38,16 @@
    le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent. */
 @media (max-width: 639px) {
   .pilote[data-pilote="ln-fonction"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+  /* l'exposant d'un texte de scène : un tspan en taille absolue (0,7 × la taille d'origine), 4 à 5 px réels. Au téléphone il prend
+     la taille de son texte (déjà remontée à 11 px) ; son décalage est réglé par exposantsTel (ln-fonction-outils.js). */
+  .pilote[data-pilote="ln-fonction"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2, .t-titre, .t-cle) tspan[font-size] { font-size: 1em; }
+}
+
+/* téléphone : le titre de la barre est la seule ligne à ne pas passer à la ligne (white-space: nowrap dans pilote.css, feuille partagée) ;
+   il poussait la page à 415 px pour 390. On le laisse passer à la ligne ici seulement. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="ln-fonction"] .pilote-titre { white-space: normal; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
+  .pilote[data-pilote="ln-fonction"] .pilote-barre { min-width: 0; }
 }
 
 /* une formule en ligne ne se coupe pas : « lim f(x) = » ne finit pas une ligne dont « −∞ » commence la suivante */

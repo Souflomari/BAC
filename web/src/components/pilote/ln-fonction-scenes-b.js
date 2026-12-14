@@ -34,6 +34,8 @@ const lerpFen = (a, b, t) => FEN(a.x0 + (b.x0 - a.x0) * t, a.x1 + (b.x1 - a.x1) 
 /** un cadre à échelle égale sur les deux axes, centré en cx, de y0 à y1 */
 const serre = (cx, y0, y1) => { const xs = ((y1 - y0) * (PL.x1 - PL.x0)) / (PL.y1 - PL.y0); return FEN(cx - xs / 2, cx + xs / 2, y0, y1); };
 const W_LN = FEN(-0.5, 9, -3.5, 3), W_TAN = serre(1, -0.8, 0.6);
+// la série de Mercator se pose à droite de l'axe des y du cadre serré (x = 0), pour qu'il ne la traverse pas
+const SER_X = PL.x0 + ((PL.x1 - PL.x0) * (0 - W_TAN.x0)) / (W_TAN.x1 - W_TAN.x0) + 18;
 
 const COURBE = (fn, o = {}) => ({ fn, dom: [-Infinity, Infinity], vis: "cb", cls: "k-ink", w: 3, ...o });
 const lnDom = (p) => [Math.max(1e-6, p.lo), Infinity];
@@ -44,7 +46,7 @@ const LIST = {
     tis: { sf: ["Plus haut que 1000 ?", "ln est strictement croissante"], zero: ["Quand *x* tend vers 0⁺", "ln *x* = −ln(1/*x*)"], tab: ["La courbe de ln", "continue, strictement croissante"], rap: ["Un rappel", "la courbe de ln"] },
     fen: () => W_LN, xl: "*x*", yl: "*y*",
     courbes: [COURBE(LN, { dom: lnDom })],
-    pts: T.PTS_SF.map((q) => ({ x: q.x, y: q.y, lab: `(${q.x} ; ${fr(q.y, 2)})` })),
+    pts: T.PTS_SF.map((q) => ({ x: q.x, y: q.y, lab: `(${q.x} ; ${fr(q.y, 2)})`, bas: q.n < 3 })),
     asys: [{ v: 0, lab: "*x* = 0", vis: "asy" }],
     fleches: [FLE(7.4, LN(7.4) + 0.12, 8.9, LN(8.9) + 0.12, "+∞", { vis: "fl", lx: -30, ly: -26, ancre: "end" }), FLE(0.1, LN(0.1) + 0.25, 0.045, LN(0.045) + 0.1, "−∞", { vis: "fm", lx: 26, ly: 10, ancre: "start" })],
   },
@@ -59,7 +61,7 @@ const LIST = {
   },
   taux1: {
     tis: { t: ["Le taux d’accroissement de ln", "entre 1 et 1 + *x*"] },
-    fen: () => W_TAN, xl: "*x*", yl: "*y*",
+    fen: () => W_TAN, xl: "*t*", yl: "*y*",
     courbes: [COURBE(LN)],
     sec: { a: 1, fn: LN },
     pts: [{ x: 1, y: 0, lab: "(1 ; 0)", bas: true }],
@@ -68,10 +70,10 @@ const LIST = {
   },
   merc: {
     tis: { t: ["1668 : Mercator", "la courbe et sa tangente"] },
-    fen: () => W_TAN, xl: "*x*", yl: "*y*",
+    fen: () => W_TAN, xl: "*t*", yl: "*y*",
     courbes: [COURBE(LN)],
-    tans: [{ x0: 1, y0: 0, m: 1, dom: "fen", lab: "*y* = *t* − 1", lx: () => 1.5, dy: -12 }],
-    pts: [{ x: T.MERC_PT.x, y: T.MERC_PT.y, lab: "1 + *x*", bas: true }],
+    tans: [{ x0: 1, y0: 0, m: 1, dom: "fen", lab: "*y* = *t* − 1", lx: () => 0.6, dy: -12 }],
+    pts: [{ x: T.MERC_PT.x, y: T.MERC_PT.y, lab: "1 + *x*", dy: 64 }],
     lecPos: "br", lec: () => [T.MERC_LECT],
     serie: ["ln(1 + *x*) = *x* − *x*^{2}/2 + *x*^{3}/3 − …", "(la suite est hors programme)"],
   },
@@ -87,7 +89,7 @@ const LIST = {
     tis: { t: ["En 0⁺", "*x* ln *x*"] },
     fen: () => FEN(-0.1, 1.5, -0.5, 0.7), xl: "*x*", yl: "*y*",
     courbes: [COURBE((x) => x * LN(x), { dom: [1e-6, Infinity] })],
-    pts: [{ x: 0, y: 0, lab: "(0 ; 0)", bas: true }],
+    pts: [{ x: 0, y: 0, lab: "(0 ; 0)", bas: true, creux: true }],
   },
   lnu1: { tis: { t: ["ln d’une fonction", "*f*(*x*) = ln(*x*^{2} + 1)"] }, fen: () => FEN(-4, 4, -1, 3), xl: "*x*", yl: "*y*", courbes: [COURBE(T.FN_U1)] },
   lnu2: {
@@ -101,9 +103,9 @@ const LIST = {
     tis: { t: ["Une étude complète", "*f*(*x*) = (ln *x*)/*x* sur ]0,+∞["] },
     fen: () => FEN(-0.5, 10, -3, 1), xl: "*x*", yl: "*y*",
     courbes: [COURBE(T.F_ET, { dom: [1e-6, Infinity] })],
-    asys: [{ v: 0, lab: "*x* = 0", vis: "asy" }, { h: 0, lab: "*y* = 0", vis: "asy2" }],
+    asys: [{ v: 0, lab: "*x* = 0", vis: "asy" }, { h: 0, lab: "*y* = 0", vis: "asy2", dy: 34 }],
     droites: [{ m: 0, b: T.K_ET, lab: `*y* = ${fr(T.K_ET, 2)}`, lx: 9.4, dy: -12 }],
-    pts: T.SOLS_ET.map((x) => ({ x, y: T.K_ET, lab: fr(x, 2), bas: true })),
+    pts: T.SOLS_ET.map((x) => ({ x, y: T.K_ET, lab: fr(x, 2), dy: 66 })),
   },
   bac21: {
     tis: { q1: ["Bac 2021, session normale", "Problème, question 1"], q2a: ["Bac 2021, session normale", "Problème, question 2-a"], q2b: ["Bac 2021, session normale", "Problème, question 2-b"] },
@@ -165,7 +167,7 @@ scene("etude", {
     this.tFls = [0, 1].map(() => fx(g, 0, 0, "", "t-lab2 s-a lnf-halo", "start"));
     this.tLect = [0, 1, 2, 3].map(() => fx(g, 0, 0, "", "t-lab2 s-ink lnf-halo", "start"));
     this.tNote = fx(g, PL.x1 - 18, PL.y1 - 18, "", "t-lab2 s-ink lnf-halo", "end");
-    this.tSer = [0, 1].map((i) => fx(g, PL.x0 + 22, PL.y0 + 34 + i * 34, "", i ? "t-lab s-dim lnf-halo" : "t-lab2 s-ink lnf-halo", "start"));
+    this.tSer = [0, 1].map((i) => fx(g, SER_X, PL.y0 + 34 + i * 34, "", i ? "t-lab s-dim lnf-halo" : "t-lab2 s-ink lnf-halo", "start"));
     this.tL2 = [0, 1].map(() => fx(g, 0, 0, "", "t-lab2 s-ink lnf-halo", "start"));
   },
   chemin(c, p, W, X, Y) {
@@ -227,7 +229,7 @@ scene("etude", {
       if (!A || v <= 0) { show(el, 0); show(t, 0); return; }
       if (A.h != null) {
         el.setAttribute("x1", PL.x0); el.setAttribute("x2", PL.x1); el.setAttribute("y1", fi(Y(A.h))); el.setAttribute("y2", fi(Y(A.h)));
-        t.setAttribute("x", PL.x1 - 14); t.setAttribute("y", fi(Y(A.h) - 12)); t.setAttribute("text-anchor", "end");
+        t.setAttribute("x", PL.x1 - 14); t.setAttribute("y", fi(Y(A.h) + (A.dy != null ? A.dy : -12))); t.setAttribute("text-anchor", "end");
       } else {
         el.setAttribute("y1", PL.y0); el.setAttribute("y2", PL.y1); el.setAttribute("x1", fi(X(A.v))); el.setAttribute("x2", fi(X(A.v)));
         t.setAttribute("x", fi(X(A.v) + 12)); t.setAttribute("y", PL.y0 + 64); t.setAttribute("text-anchor", "start");
@@ -281,7 +283,9 @@ scene("etude", {
       if (!P || p.pt <= 0) { show(el, 0); show(t, 0); return; }
       const cx = X(P.x), cy = Y(P.y), right = cx < PL.x1 - 160;
       el.setAttribute("cx", fi(cx)); el.setAttribute("cy", fi(cy));
-      t.setAttribute("x", fi(cx + (right ? 14 : -14))); t.setAttribute("y", fi(P.bas ? cy + 36 : Math.max(PL.y0 + 30, cy - 12)));
+      // un point creux : la courbe tend vers lui sans le contenir
+      el.setAttribute("class", P.creux ? "s-bg k-a" : "s-a"); el.setAttribute("stroke-width", P.creux ? 3.2 : 0);
+      t.setAttribute("x", fi(cx + (right ? 14 : -14))); t.setAttribute("y", fi(P.dy != null ? cy + P.dy : P.bas ? cy + 36 : Math.max(PL.y0 + 30, cy - 12)));
       t.setAttribute("text-anchor", right ? "start" : "end");
       setFx(t, P.lab || ""); show(el, p.pt); show(t, P.lab ? p.pt : 0);
     });

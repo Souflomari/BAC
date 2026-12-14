@@ -55,6 +55,8 @@ export const KM_25 = distCm(25) / 1e5;                            // ≈ 720 049
 export const FOIS_LUNE = KM_25 / LUNE_KM;                         // ≈ 1,87
 if (!(FOIS_LUNE > 1.8 && FOIS_LUNE < 2)) throw new Error("ln-fonction : « presque deux fois la distance Terre-Lune »");
 export const H_DOUBLE = 50;
+export const CM_25 = distCm(H_PARI);                              // e^25 cm ≈ 7,2 × 10^{10} cm
+export const CM_50 = distCm(H_DOUBLE);                            // (e^25)² cm ≈ 5,2 × 10^{21} cm
 export const KM_50 = distCm(H_DOUBLE) / 1e5;                     // (e^25)² cm ≈ 5,2 × 10^16 km
 if (Math.abs(KM_50 / (KM_25 * KM_25 * 1e5) - 1) > 1e-9) throw new Error("ln-fonction : e^50 = (e^25)²");
 export const N_36 = H_PARI / Math.LN2;                            // 36,07 : le raisonnement du pari
@@ -75,12 +77,12 @@ if (!(LN_LO_DEBUT > -0.52 && LN_LO_DEBUT < -0.5)) throw new Error("ln-fonction :
 
 /* ---------- 3. près de 1 ---------- */
 export const ecartTan = (x) => x - 1 - LN(x);                     // g(x) = (x − 1) − ln x ≥ 0
-export const ECARTS_X = [0.4, 2.5, 6];
+export const ECARTS_X = [0.4, 2.5, 3.5];                          // le dernier : sa tangente (y = 2,5) reste dans le cadre de ln
 export const G_MIN = ecartTan(1);                                 // 0
 export const tauxLn = (h) => LN(1 + h) / h;                       // ln(1 + h)/h
 export const H_DEBUT = 1, H_FIN = 0.05;
 export const H_ROWS = [1, 0.5, 0.1, 0.05];
-export const tauxTxt = (h) => `*h* = ${fr(h, h >= 0.1 ? 1 : 2)} : ${fr(tauxLn(h), 3)}`;
+export const tauxTxt = (h) => `*h* = ${fr(h, h >= 1 ? 0 : h >= 0.1 ? 1 : 2)} : ${fr(tauxLn(h), 3)}`;
 export const T_TROIS = { x: 0.05, lim: 3 };                       // ln(1 + 3x)/x en x = 0,05 : 2,79
 export const MERC_X = 0.1;
 export const MERC_PT = { x: 1 + MERC_X, y: LN(1 + MERC_X) };      // (1,1 ; 0,0953)
@@ -94,6 +96,8 @@ export const COURSE_ROWS = [10, 100, 1000, 1e6];
 /** ln x / x, à lire : 0,23 ; 0,046 ; 0,0069 ; 1,4 × 10^{−5} */
 export const fRatio = (v) => (v >= 0.1 ? fr(v, 2) : v >= 0.01 ? fr(v, 3) : v >= 0.001 ? fr(v, 4) : sciF(v, 1));
 export const XL = (v) => (v >= 1e6 ? "10^{6}" : fr(v, 0));
+/** x dans la colonne de la course : entier jusqu'à 10^4, puis notation scientifique (jamais 10^6 pour un x plus petit) */
+export const xCol = (x) => (x < 1e5 ? fr(x, x < 10 ? 1 : 0) : sciF(x, 1));
 export const racineX = (x) => Math.sqrt(x);
 export const PREUVE_X = 100;                                      // un x pour illustrer : ln x < 2√x
 if (!(LN(PREUVE_X) < 2 * Math.sqrt(PREUVE_X))) throw new Error("ln-fonction : ln x < 2√x");
@@ -144,14 +148,50 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 /** le pas le plus lisible de [lo ; hi] : de 3 à 9 graduations */
 export function graduations(lo, hi, nmin = 3, nmax = 9) {
   const span = hi - lo;
-  let best = null, bestA = -1;
+  if (!(span > 0) || !Number.isFinite(span)) return [];
+  let best = null, bestA = 0, near = null, nearD = Infinity;
   for (const s of PAS) {
     const n = span / s, a = clamp((n - nmin) / 0.6, 0, 1) * clamp((nmax - n) / 1.5, 0, 1);
     if (a > bestA) { bestA = a; best = s; }
+    // repli : le pas dont le nombre de graduations est le plus proche de [nmin ; nmax] (jamais le plus fin de la liste)
+    const d = n < nmin ? nmin - n : n > nmax ? n - nmax : 0;
+    if (d < nearD) { nearD = d; near = s; }
   }
+  if (!best) best = near;
   if (!best) return [];
   const out = [];
-  for (let k = Math.ceil(lo / best - 1e-9), k1 = Math.floor(hi / best + 1e-9); k <= k1; k++) out.push({ v: +(k * best).toPrecision(10), a: 1, s: best });
+  for (let k = Math.ceil(lo / best - 1e-9), k1 = Math.floor(hi / best + 1e-9); k <= k1 && out.length < 40; k++) out.push({ v: +(k * best).toPrecision(10), a: 1, s: best });
   return out;
 }
 export const etiq = (v, s) => (v === 0 ? "0" : fr(v, Math.max(0, -Math.floor(Math.log10(s) + 1e-9))));
+
+/**
+ * Les exposants des textes de scène au téléphone. Le noyau remonte chaque texte à 11 px réels, mais l'exposant
+ * (un tspan en taille absolue, 0,7 × la taille d'origine) restait à 4 ou 5 px. Au téléphone, l'exposant prend la
+ * taille du texte (la feuille ln-fonction.css) et son décalage est multiplié du même rapport que le texte, pour qu'il
+ * reste un exposant. Rend un jeu d'outils de scène dont `fx`, `setFx` et `titre` font ce réglage.
+ */
+export function exposantsTel(O) {
+  const PETIT = typeof matchMedia === "function" ? matchMedia("(max-width: 639px)") : null;
+  const FLOOR_U = 11 / 0.39;                                      // 11 px réels, sur une toile de 1 000 unités à 390 px
+  const vus = new Set();
+  const regle = (t) => {
+    if (!t || !t.querySelectorAll) return;
+    vus.add(t);
+    const k = PETIT && PETIT.matches ? Math.max(1, FLOOR_U / (t.__fs || 18)) : 1;
+    t.querySelectorAll("tspan[dy]").forEach((sp) => {
+      if (sp.dataset.d0 == null) sp.dataset.d0 = sp.getAttribute("dy");
+      sp.setAttribute("dy", (+sp.dataset.d0 * k).toFixed(1));
+    });
+  };
+  if (PETIT && PETIT.addEventListener) PETIT.addEventListener("change", () => vus.forEach((t) => { if (t.isConnected) regle(t); else vus.delete(t); }));
+  const fx = (...a) => { const t = O.fx(...a); regle(t); return t; };
+  const setFx = (t, s) => { const avant = t.__s; O.setFx(t, s); if (t.__s !== avant) regle(t); };
+  const titre = (...a) => {
+    const r = O.titre(...a), set = r.set;
+    regle(r.T); regle(r.S);
+    r.set = (x, y) => { set(x, y); regle(r.T); regle(r.S); };
+    return r;
+  };
+  return { ...O, fx, setFx, titre };
+}

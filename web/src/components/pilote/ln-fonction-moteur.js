@@ -27,12 +27,14 @@ export function monterPilote(root) {
 return monterLecon(root, ctx => {
 const {clamp,scenes,S}=ctx;
 const $=ctx.$;
-const O=outilsScene(ctx);
+const O=T.exposantsTel(outilsScene(ctx));
 const {ty}=O;
 
 const I=x=>`<i>${x}</i>`;
 const x_=I('x'),f_=I('f'),g_=I('g'),X_=I('X'),t_=I('t'),u_=I('u');
 const sup=(b,e)=>`${b}<sup>${e}</sup>`;
+// un texte de scène (…^{16}) dit dans le panneau : l'exposant devient un <sup>
+const supTxt=s=>String(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>');
 // ce que la scène `etude` montre au début de chaque étape : tout est redit, rien n'est hérité de la figure d'avant
 const Z=(f,o={})=>({f,tt:'t',cb:0,cb2:0,lo:T.LO_DEBUT,zm:0,tan:0,pt:0,asy:0,asy2:0,ec:0,sec:0,h:T.H_DEBUT,lect:0,note:0,fl:0,fm:0,dr:0,rv:0,...o});
 // ce que la scène `course` montre
@@ -42,7 +44,7 @@ const MD=(tex,alt)=>`<div class="formula"><span class="m" data-display="1" data-
 // le bilan : trois copies fautives
 const COPIES=[
   {tag:'Copie 1 sur 3',copie:['« ln *x* et *x* tendent vers +∞,','donc lim ln *x* / *x* = 1. »'],lignes:['∞/∞ est une forme indéterminée','la limite vaut 0 : *x* l’emporte sur ln *x*']},
-  {tag:'Copie 2 sur 3',copie:[`« (ln(${T.Q2.a}*x* + ${T.Q2.b}))′ = 1/(${T.Q2.a}*x* + ${T.Q2.b}). »`],lignes:['il manque *u*′, la dérivée de *u* = 2*x* + 1','(ln *u*)′ = *u*′/*u* = 2/(2*x* + 1)']},
+  {tag:'Copie 2 sur 3',copie:[`« (ln(${T.Q2.a}*x* + ${T.Q2.b}))′ = 1/(${T.Q2.a}*x* + ${T.Q2.b}). »`],lignes:[`il manque *u*′, la dérivée de *u* = ${T.Q2.a}*x* + ${T.Q2.b}`,`(ln *u*)′ = *u*′/*u* = ${T.Q2.a}/(${T.Q2.a}*x* + ${T.Q2.b})`]},
   {tag:'Copie 3 sur 3',copie:['« lim (ln *x*)/*x* = 0 en 0⁺,','par croissance comparée. »'],lignes:['pas de forme indéterminée : ln *x* → −∞ et 1/*x* → +∞','le produit tend vers −∞']},
 ];
 scenesA(ctx,O);
@@ -113,7 +115,7 @@ const STEPS=[
   tex:[TAB_LN]},
 
 /* ===== 3. près de 1 ===== */
-{cle:'tangente1',beat:3,scene:'etude',set:Z('lntan',{tt:'t1',zm:1,pt:1}),d:1,sujet:'la tangente à ln en 1',
+{cle:'tangente1',beat:3,scene:'etude',set:Z('lntan',{tt:'t1',zm:1,pt:1,lo:T.LO_FIN}),d:1,sujet:'la tangente à ln en 1',
   text:['Rappel de la leçon dérivation : la tangente en a est y = f′(a)(x − a) + f(a).',{t:'Quelle est la tangente à la courbe de ln en x = 1 ?',fort:true}],
   pari:{...VF([
     [`${I('y')} = ${x_} − 1`,true,`Oui : ln′(1) = 1 et ln 1 = 0, donc ${I('y')} = 1 × (${x_} − 1) + 0.`],
@@ -121,12 +123,12 @@ const STEPS=[
     [`${I('y')} = 0`,false,`Tu as pris ln 1 = 0 pour la pente. La pente est ln′(1) = 1/1 = 1.`,'La pente est ln′(1), pas ln 1. Que vaut 1/1 ?']]),
     reveal:[{p:{tan:1},d:900}],
     apres:{tex:[["\\ln'(1)=1,\\quad\\ln 1=0\\ :\\quad y=1\\times(x-1)+0","ln′(1) = 1, ln 1 = 0 : y = 1 × (x − 1) + 0"]]}}},
-{cle:'position-pari',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',zm:1,tan:1,pt:1}),d:1,sujet:'la position de la courbe par rapport à sa tangente',
+{cle:'position-pari',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',zm:1,tan:1,pt:1,lo:T.LO_FIN}),d:1,sujet:'la position de la courbe par rapport à sa tangente',
   text:['Tu connais la pente de ln en chaque point : 1/x.','Elle vaut 1 en x = 1, plus de 1 avant, moins de 1 après.',{t:'Près de (1 ; 0), puis loin, la courbe de ln est…',fort:true}],
   pari:{...BET([['au-dessous de sa tangente',PARI_NOTE],['au-dessus de sa tangente',PARI_NOTE],['de part et d’autre, elle la traverse en 1',PARI_NOTE]]),
     reveal:[{p:{cb:1},d:1200},{p:{zm:0},d:2400},{p:{note:1},d:500}],
     apres:{html:`Avant 1, la pente de ln dépasse 1 : en reculant vers la gauche, la courbe descend plus vite que la droite. Après 1, elle monte moins vite. Des deux côtés, elle reste dessous.`}}},
-{cle:'preuve-tangente',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',cb:1,tan:1,pt:1,ec:1,note:1}),d:1,sujet:'prouver ln x ≤ x − 1 par le signe de la dérivée',
+{cle:'preuve-tangente',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',cb:1,tan:1,pt:1,ec:1,note:1,lo:T.LO_FIN}),d:1,sujet:'prouver ln x ≤ x − 1 par le signe de la dérivée',
   text:['Pour le prouver, mesure l’écart.',{t:'La courbe de ln est sous sa tangente en 1.',fort:true}],
   deriv:[{tex:'g(x)=(x-1)-\\ln x,\\quad x>0',alt:'g(x) = (x − 1) − ln x, x > 0',r:'L’écart entre la tangente et la courbe.'},
     {tex:"g'(x)=1-\\dfrac1x=\\dfrac{x-1}{x}",alt:'g′(x) = 1 − 1/x = (x − 1)/x',r:'ln′(x) = 1/x.'}],
@@ -181,7 +183,7 @@ const STEPS=[
     [`(ln ${X_})/${X_}`,false,`Tu as perdu un signe : ln(1/${X_}) = −ln ${X_}, donc x ln x = −(ln ${X_})/${X_}.`,`ln(1/${X_}) = −ln ${X_} (séance 1). Où est passé le signe ?`],
     [`${X_} ln ${X_}`,false,`Tu as remplacé ${x_} par ${X_} au lieu de 1/${X_}.`,`${x_} = 1/${X_}, pas ${X_}. Remplace ${x_} par 1/${X_} dans les deux facteurs.`]]),
     reveal:[{p:{cb:1},d:1300},{p:{pt:1},d:400}],
-    apres:{tex:[["x\\ln x=\\dfrac1X\\ln\\dfrac1X=-\\dfrac{\\ln X}{X}","x ln x = (1/X) ln(1/X) = −(ln X)/X"],["-\\dfrac{\\ln X}{X}\\to0\\ \\text{quand}\\ X\\to+\\infty","−(ln X)/X → 0 quand X → +∞"],[lim0+'x\\ln x=0','lim x ln x = 0']],html:`Donc ${x_}<sup>n</sup> ln ${x_} → 0 en 0⁺ aussi. La courbe de ${x_} ln ${x_} part de l’origine.`}}},
+    apres:{tex:[["x\\ln x=\\dfrac1X\\ln\\dfrac1X=-\\dfrac{\\ln X}{X}","x ln x = (1/X) ln(1/X) = −(ln X)/X"],["-\\dfrac{\\ln X}{X}\\to0\\ \\text{quand}\\ X\\to+\\infty","−(ln X)/X → 0 quand X → +∞"],[lim0+'x\\ln x=0','lim x ln x = 0']],html:`Donc ${x_}<sup>n</sup> ln ${x_} → 0 en 0⁺ aussi. La courbe de ${x_} ln ${x_} tend vers l’origine, sans la contenir : ${x_} ln ${x_} n’est pas défini en 0.`}}},
 {cle:'branche',beat:4,scene:'etude',set:Z('ln60',{tt:'branche',cb:1}),d:1,sujet:'la branche parabolique de ln',
   text:[`${M(limI+'\\ln x=+\\infty','lim ln x = +∞')} et ${M(limI+'\\dfrac{\\ln x}{x}=0','lim ln x / x = 0')}.`,'Rappel de la leçon dérivation : quand f tend vers l’infini, la limite de f(x)/x donne la direction.',{t:'Au voisinage de +∞, la courbe de ln admet…',fort:true}],
   pari:{...VF([
@@ -202,11 +204,11 @@ const STEPS=[
 {cle:'retour-carre',beat:5,scene:'course',set:ZC({h:T.H_PARI,pt:1,lect:1}),d:1,sujet:'doubler la hauteur : élever la distance au carré',
   text:()=>[`Retour à la feuille : ${T.H_PARI} cm, à ${T.lenTxt(T.distCm(T.H_PARI))}.`,(r=>r===0?'Tu avais parié « à quelques mètres ».':r===1?'Tu avais parié « plus loin que la Lune ».':r===2?'Tu avais parié qu’elle plafonne.':'')(ctx.rep('feuille-pari')),{t:`Pour doubler la hauteur, de ${T.H_PARI} à ${T.H_DOUBLE} cm, il faut…`,fort:true}].filter(Boolean),
   pari:{...VF([
-    ['élever la distance au carré',true,`Oui : ln(${x_}²) = 2 ln ${x_}. Une distance au carré donne une hauteur double.`],
+    ['élever la distance au carré',true,`Oui : ln(${x_}²) = 2 ln ${x_}, où ${x_} est le nombre de centimètres de la distance. Élever ce nombre au carré donne une hauteur double.`],
     ['doubler la distance',false,`Tu as lu ln(2${x_}) comme 2 ln ${x_}. Mais ln(2${x_}) = ln 2 + ln ${x_} : doubler la distance ajoute ${fr(Math.LN2,2)} cm, pas ${T.H_PARI}.`,`ln(2${x_}) = ln 2 + ln ${x_} : combien de cm gagne-t-on ?`],
     ['multiplier la distance par e',false,`Tu as lu ln(e${x_}) comme 2 ln ${x_}. Mais ln(e${x_}) = 1 + ln ${x_} : multiplier par e ajoute 1 cm.`,`ln(e${x_}) = 1 + ln ${x_} : un cm de plus. Quelle règle double un ln ?`]]),
     reveal:[{p:{h:T.H_DOUBLE},d:2600}],
-    apres:{tex:[["\\ln\\left(x^{2}\\right)=2\\ln x","ln(x²) = 2 ln x"]],html:`${T.H_DOUBLE} cm : ${x_} ≈ ${T.lenTxt(T.distCm(T.H_DOUBLE))}.`}}},
+    apres:{tex:[["\\ln\\left(x^{2}\\right)=2\\ln x","ln(x²) = 2 ln x"]],html:supTxt(`${T.H_DOUBLE} cm : on élève au carré le nombre de centimètres, ${T.sciF(T.CM_25,1)} cm. Cela donne ${x_} ≈ ${T.sciF(T.CM_50,1)} cm, soit ${T.lenTxt(T.distCm(T.H_DOUBLE))}.`)}}},
 {cle:'retour-direction',beat:5,scene:'etude',set:Z('ln60',{tt:'retour',cb:1}),d:1,seq:[{p:{dr:1},d:900,w:200},{p:{pt:1},d:700}],sujet:'la courbe de ln passe sous toute droite',
   text:[{t:`Toute droite ${I('y')} = ${I('m')}${x_}, avec ${I('m')} &gt; 0, finit au-dessus de la courbe : c’est ln ${x_} / ${x_} → 0, la [[branche-parabolique|branche parabolique]] de tout à l’heure.`,a:0},{t:'Elle monte sans fin, plus lentement que n’importe quelle droite.',fort:true,a:1}]},
 
@@ -338,7 +340,7 @@ const STEPS=[
     `Branche parabolique de direction l’axe des ordonnées.`])+`<p class="lf-note">Pour la question 3-b, « calculer ${M("f'(x)","f′(x)")} pour tout ${M('x','x')} de ${M(']0,+\\infty[',']0, +∞[')} », une ligne suffit : ${M("f'(x)=2\\ln x+2x\\times\\dfrac1x-2=2\\ln x","f′(x) = 2 ln x + 2x × (1/x) − 2 = 2 ln x")}. La question 7-a (la réciproque) est dans la leçon réciproque.</p>`},
 {cle:'bac-2',beat:8,scene:'etude',set:Z('bac23',{tt:'q1b'}),d:1,sujet:'poser t = √x dans x(ln x)²',
   text:['Sciences expérimentales, 2023.',{t:`Avec ${t_} = √${x_}, ${x_}(ln ${x_})² s’écrit…`,fort:true}],
-  html:ENO23([`b) (0,5) Montrer que ${M(lim0+'x(\\ln x)^2=0','lim x(ln x)² = 0')} et que ${M(limI+'\\dfrac{(\\ln x)^2}{x}=0','lim (ln x)²/x = 0')} <em>(On peut poser : ${M('t=\\sqrt x','t = √x')})</em>`]),
+  html:ENO23([`b) (0,5) Montrer que ${M(lim0+'x(\\ln x)^2=0','lim x(ln x)² = 0')} et que ${M(limI+'\\dfrac{(\\ln x)^2}{x}=0','lim (ln x)²/x = 0')} <em>(On peut poser\u202f: ${M('t=\\sqrt x','t = √x')})</em>`]),
   deriv:[{tex:'t=\\sqrt x,\\quad x=t^{2},\\quad\\ln x=2\\ln t',alt:'t = √x, x = t², ln x = 2 ln t',r:'L’indication du sujet.'}],
   pari:{...VF([
     [`4(${t_} ln ${t_})²`,true,`Oui : ${x_} = ${t_}² et ln ${x_} = 2 ln ${t_}, donc ${x_}(ln ${x_})² = ${t_}² × 4(ln ${t_})² = 4(${t_} ln ${t_})².`],
@@ -347,28 +349,28 @@ const STEPS=[
     apres:{tex:[["x(\\ln x)^{2}=4(t\\ln t)^{2}\\to0\\ \\text{quand}\\ t\\to0^{+}","x(ln x)² = 4(t ln t)² → 0 quand t → 0⁺"]]}}},
 {cle:'bac-2-inf',beat:8,scene:'etude',set:Z('bac23',{tt:'q1b'}),d:1,sujet:'écrire (ln x)²/x avec t = √x',
   text:[`La première limite est démontrée : même changement de variable pour la seconde.`,{t:`Avec ${t_} = √${x_}, (ln ${x_})²/${x_} s’écrit…`,fort:true}],
-  html:ENO23([`b) (0,5) Montrer que ${M(lim0+'x(\\ln x)^2=0','lim x(ln x)² = 0')} et que ${M(limI+'\\dfrac{(\\ln x)^2}{x}=0','lim (ln x)²/x = 0')} <em>(On peut poser : ${M('t=\\sqrt x','t = √x')})</em>`]),
+  html:ENO23([`b) (0,5) Montrer que ${M(lim0+'x(\\ln x)^2=0','lim x(ln x)² = 0')} et que ${M(limI+'\\dfrac{(\\ln x)^2}{x}=0','lim (ln x)²/x = 0')} <em>(On peut poser\u202f: ${M('t=\\sqrt x','t = √x')})</em>`]),
   pari:{...VF([
     [`4(ln ${t_} / ${t_})²`,true,`Oui : (ln ${x_})²/${x_} = (2 ln ${t_})²/${t_}² = 4(ln ${t_} / ${t_})², et ln ${t_} / ${t_} → 0 quand ${t_} → +∞.`],
     [`4(${t_} ln ${t_})²`,false,`Tu as repris la ligne de la première limite, où ${x_} est au numérateur. Ici ${x_} est au dénominateur : (2 ln ${t_})²/${t_}².`,`Dans (ln x)²/x, x est au dénominateur. Que devient-il avec x = t² ?`],
     [`4${t_}(ln ${t_})²`,false,`Tu as mis ${t_} au numérateur : ${x_} = ${t_}² est au dénominateur, donc ${t_}² en bas, pas ${t_} en haut.`,`x = t² est au dénominateur de (ln x)²/x.`]]),
     apres:{tex:[["\\dfrac{(\\ln x)^{2}}{x}=4\\left(\\dfrac{\\ln t}{t}\\right)^{2}\\to0\\ \\text{quand}\\ t\\to+\\infty","(ln x)²/x = 4(ln t / t)² → 0 quand t → +∞"]],html:'Barème : question 1-b, 0,5 point (barème imprimé du sujet).'}}},
 {cle:'bac-2-fin',beat:8,scene:'etude',set:Z('bac23',{tt:'q1c',asy:1}),d:1,sujet:'lim f(x)/x par développement du carré',
-  text:['La ligne 1-c est donnée : le numérateur de 1-a tend vers −2 en 0⁺, donc f tend vers −∞.',{t:`Que vaut ${M(limI+'\\dfrac{(1-\\ln x)^2}{x}','lim (1 − ln x)²/x')} ?`,fort:true}],
+  text:['La question 1-c donne la limite en 0⁺ : f tend vers −∞.',{t:`Que vaut ${M(limI+'\\dfrac{(1-\\ln x)^2}{x}','lim (1 − ln x)²/x')} ?`,fort:true}],
   html:ENO23([`c) (0,5) Déduire que ${M(lim0+'f(x)=-\\infty','lim f(x) = −∞')}, puis donner une interprétation géométrique du résultat.`]),
   deriv:[{tex:lim0+'f(x)=-\\infty',alt:'lim f(x) = −∞',r:'1-c : la droite x = 0 est asymptote verticale.'},
     {tex:'\\dfrac{f(x)}{x}=\\dfrac{(1-\\ln x)^{2}}{x}+\\dfrac2x-\\dfrac{2}{x^{2}}',alt:'f(x)/x = (1 − ln x)²/x + 2/x − 2/x²',r:'Pour x > 0.'}],
   pari:{...VF([
     ['0',true,`Oui : (1 − ln ${x_})²/${x_} = 1/${x_} − 2(ln ${x_})/${x_} + (ln ${x_})²/${x_}, et chaque terme tend vers 0.`],
     ['+∞',false,`Tu as fait l’emporter (1 − ln ${x_})². Développe le carré : chaque terme est un quotient qui tend vers 0.`,`Développe : 1/${x_} − 2(ln ${x_})/${x_} + (ln ${x_})²/${x_}. Que vaut chaque terme ?`],
-    ['1',false,`Tu as lu ∞/∞ comme 1. C’est une forme indéterminée : on développe le carré, puis on utilise la ligne précédente.`,`∞/∞ n’est pas 1. Développe le carré, puis utilise la ligne 2.`]]),
+    ['1',false,`Tu as lu ∞/∞ comme 1. C’est une forme indéterminée : on développe le carré, puis on utilise 1-b, (ln ${x_})²/${x_} → 0, et ln ${x_} / ${x_} → 0.`,`∞/∞ n’est pas 1. Développe le carré, puis utilise 1-b : (ln ${x_})²/${x_} → 0, et ln ${x_} / ${x_} → 0.`]]),
     reveal:[{p:{cb:1},d:1300},{p:{fl:1},d:700}],
     apres:{tex:[["\\dfrac{(1-\\ln x)^{2}}{x}=\\dfrac1x-\\dfrac{2\\ln x}{x}+\\dfrac{(\\ln x)^{2}}{x}\\to0","(1 − ln x)²/x = 1/x − 2(ln x)/x + (ln x)²/x → 0"],["\\lim_{x\\to+\\infty}\\dfrac{f(x)}{x}=0,\\quad\\lim_{x\\to+\\infty}f(x)=+\\infty","lim f(x)/x = 0 et lim f(x) = +∞"]],
       html:`1-d (0,75) : « Calculer ${M(limI+'f(x)','lim f(x)')}, puis montrer que la courbe ${M('(C_f)','(C_f)')} admet une branche parabolique de direction l’axe des abscisses au voisinage de ${M('+\\infty','+∞')} ». Barème : 1-c, 0,5 point ; 1-d, 0,75 point (barèmes imprimés du sujet).`}}},
 
 /* ===== 9. le logarithme décimal ===== */
 {cle:'log-nom',beat:9,scene:'etude',set:Z('log2',{cb:1,cb2:1}),d:1,sujet:'le logarithme décimal',
-  text:['Au programme de maths PC et SVT.','En SM, le cadre de maths ne le demande pas ; la chimie SM s’en sert (pH, pKA = −log KA).','Le [[log-decimal|logarithme décimal]] compte les puissances de 10.'],
+  text:['Au programme de maths PC et SVT.','En SM, le cadre de maths ne le demande pas ; la chimie SM s’en sert (pH, pK<sub>A</sub> = −log K<sub>A</sub>).','Le [[log-decimal|logarithme décimal]] compte les puissances de 10.'],
   tex:[["\\log x=\\dfrac{\\ln x}{\\ln 10}","log x = ln x / ln 10"],["\\log 10=1,\\quad\\log\\left(10^{n}\\right)=n","log 10 = 1, log(10ⁿ) = n"]],
   html:()=>`<button type="button" class="ctl-btn alt saut" data-aller="q1">Filière SM : passer à la suite →</button>`},
 {cle:'log-calc',beat:9,scene:'etude',set:Z('log2',{cb:1,cb2:1}),d:1,sujet:'log(m × 10^k) = k + log m',
@@ -478,11 +480,13 @@ const CTL={
       pose(+rh.value);sync();
       clearTimeout(minuteurH);minuteurH=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='feuille-curseur')dispo();},20000);}},
 };
-const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
-root.addEventListener('click',surSaut);
+// « Passer à l'énigme » ; après un choix (clic ou touche), le noyau a rendu la réponse : on relit la réussite
+const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(b&&root.contains(b)){const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}return;}setTimeout(majSaut,0);};
+const surToucheL=()=>setTimeout(majSaut,0);
+root.addEventListener('click',surSaut);window.addEventListener('keydown',surToucheL);
 return {BEATS,STEPS,CTL,mots,profileHTML,
   reset(){resetS();},
   plain:s=>s.replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à ').replace(/≠/g,' différent de ').replace(/⟹/g,' donc ').replace(/√/g,' racine de ').replace(/→/g,' tend vers '),
-  demonter(){boucle++;clearTimeout(minuteurH);root.removeEventListener('click',surSaut);}};
+  demonter(){boucle++;clearTimeout(minuteurH);root.removeEventListener('click',surSaut);window.removeEventListener('keydown',surToucheL);}};
 });
 }
