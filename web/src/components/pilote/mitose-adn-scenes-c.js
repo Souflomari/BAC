@@ -90,7 +90,7 @@ export function scenesC(ctx, O) {
       E("line", { x1: 252, x2: 282, y1: 270, y2: 270, class: "k-ink", "stroke-width": 2.5 }, this.nuG);
       E("rect", { x: 282, y: 236, width: 84, height: 68, rx: 4, class: "cell" }, this.nuG); E("rect", { x: 282, y: 236, width: 84, height: 68, rx: 4, class: "k-ink nofill", "stroke-width": 2 }, this.nuG);
       E("text", { x: 324, y: 280, class: "t-cle s-ink", "text-anchor": "middle", text: "A" }, this.nuG);
-      txt(this.nuG, 112, 342, "phosphate", "t-sous", "middle"); txt(this.nuG, 212, 376, "sucre", "t-sous", "middle"); txt(this.nuG, 324, 342, "base", "t-sous", "middle");
+      txt(this.nuG, 128, 342, "phosphate", "t-sous", "middle"); txt(this.nuG, 212, 376, "sucre", "t-sous", "middle"); txt(this.nuG, 324, 342, "base", "t-sous", "middle");
       E("path", { d: "M76 410v10H384v-10", class: "k-a nofill", "stroke-width": 2.5 }, this.nuG);
       txt(this.nuG, 230, 452, "un nucléotide", "t-titre s-a", "middle");
       const T = [["A", "adénine", 500], ["T", "thymine", 620], ["G", "guanine", 740], ["C", "cytosine", 860]];

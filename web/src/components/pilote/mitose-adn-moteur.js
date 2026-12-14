@@ -191,7 +191,7 @@ const STEPS = [
   pari: { label: "Réponds",
     apres: { html: "<b>L’information génétique est portée par l’ADN.</b>" },
     ...VF([
-      ["l’ADN, la seule molécule du virus qui passe dans la bactérie", true, "Oui : l’ADN entre, les protéines restent dehors, et la bactérie fabrique de nouveaux virus : ce qui entre porte l’information."],
+      ["l’ADN, que le virus injecte dans la cellule", true, "Oui : l’ADN entre, les protéines restent dehors, et la bactérie fabrique de nouveaux virus : ce qui entre porte l’information."],
       ["les protéines, plus variées que l’ADN", false, "Tu as suivi l’idée de l’époque. Mais ce sont les protéines qui restent dehors : elles ne portent pas l’information.", "Qu’est-ce qui entre dans la bactérie : les protéines ou l’ADN ?"],
       ["les deux, que le virus utilise tout entier", false, "Le virus a besoin de ses deux molécules, mais seule l’ADN entre dans la bactérie : c’est lui qui porte l’information.", "Les protéines entrent-elles dans la bactérie ?"]]) } },
 
