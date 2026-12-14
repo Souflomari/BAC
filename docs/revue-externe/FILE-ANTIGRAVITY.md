@@ -39,7 +39,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 2 | Dérivation et étude de fonctions | `derivation` | `antigravity/relecture-derivation` | fait | 61 | Relecture à l'aveugle sur `17f46d1a` (35 étapes bureau/mobile + 7 gabarits d'exercices) : 3 bloquants, 9 à corriger, 4 à discuter (16 constats). |
 | 3 | Le théorème des valeurs intermédiaires | `tvi` | `antigravity/relecture-tvi` | fait | 62 | Relecture à l'aveugle sur `17f46d1a` (33 étapes bureau/mobile + 6 gabarits d'exercices) : 6 bloquants, 5 à corriger, 2 à discuter (13 constats). |
 | 4 | Nombres complexes, deuxième partie | `complexes-2` | `antigravity/relecture-complexes-2` | fait | 67 | Relecture à l'aveugle sur `ffa2053e` (38 étapes bureau/mobile + 7 gabarits d'exercices) : 5 bloquants, 10 à corriger, 5 à discuter (20 constats). |
-| 5 | Nombres complexes, troisième partie | `complexes-3` | `antigravity/relecture-complexes-3` | à faire | | |
+| 5 | Nombres complexes, troisième partie | `complexes-3` | `antigravity/relecture-complexes-3` | fait | 68 | Relecture à l'aveugle sur `ffa2053e` (26 étapes bureau/mobile + 5 gabarits d'exercices) : 4 bloquants, 11 à corriger, 5 à discuter (20 constats). |
 | 6 | Lois de Newton | `lois-de-newton` | `antigravity/relecture-lois-de-newton` | à faire | | |
 | 7 | Évolution spontanée d'un système chimique | `evolution-spontanee` | `antigravity/relecture-evolution-spontanee` | à faire | | |
 | 8 | Cinétique chimique | `cinetique` | `antigravity/relecture-cinetique` | à faire | | |
