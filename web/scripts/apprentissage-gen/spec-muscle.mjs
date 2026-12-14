@@ -27,7 +27,7 @@ export default {
     "protocole": ["RAI3", "-", "mu.observer-eprouver", "mu.eprouver-sans-mesurer"],
     "phosphocreatine": ["VOI", "-", "mu.pcr-carburant", "mu.pcr-myoglobine"],
     "rappel-e1": ["VOI", "-", "mu.rendement-vitesse", "mu.voies-inversees"],
-    "type-effort": ["VOI", "-", "mu.pcr-oubliee", "mu.respiration-externe"],
+    "type-effort": ["VOI", "-", "mu.pcr-oubliee", "mu.rendement-vitesse"],
     "recuperation": ["VOI", "-", "mu.respiration-refroidit", "mu.o2-mouvement"],
     "fibres-tableau": ["FIB", "-", "mu.ldh-respiration", "mu.plus-vitesse"],
     "type-ii": ["FIB", "-", "mu.type2-faible", "mu.vitesse-voie"],
