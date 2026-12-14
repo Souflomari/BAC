@@ -61,7 +61,7 @@ return monterLecon(root, (ctx) => {
   const inuNu = sci(INDICE_NU.nu), inuL = nmS(INDICE_NU.lam), inuV = e8(INDICE_NU.v, 1), inuN = fr(INDICE_NU.n, 1), inuF1 = fr(INDICE_NU.fauxInv, 2);
   const b21 = S21.bareme.map((b) => fr(b, b === 0.5 ? 1 : 2)), b25 = S25.bareme.map((b) => fr(b, 1));
   const s21nuJ = sci(S21.nuJ, 2), s21vJ = sci(S21.vJ, 2), s21vR = sci(S21.vR, 2), s21d = sci(S21.d, 1);
-  const s25L = cmS(S25.L), s25Lp = cmS(S25.Lp), s25n = fr(S25.n, 2), s25v = e8(S25.v, 2), s25F1 = e8(S25.fauxNC, 1), s25F2 = e8(S25.fauxC, 1);
+  const s25L = cmS(S25.L), s25Lp = cmS(S25.Lp), s25n = fr(S25.n, 2), s25v = e8(S25.v, 2), s25F1 = e8(S25.fauxNC, 2), s25F2 = e8(S25.fauxC, 2);
   const cq = COPIE_Q1, cqF = sci(cq.faux), cqJ = sci(cq.juste), cqI = sci(cq.inv);
   const hD = (x) => fr(x, 0);
 
@@ -88,7 +88,9 @@ return monterLecon(root, (ctx) => {
     .replace(/\*([^*\s][^*]*)\*\/\*([^*\s][^*]*)\*/g, '<span class="nw"><i>$1</i>/<i>$2</i></span>')   // *d*/*τ* ne se coupe pas
     .replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
-    .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>");
+    .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
+    // ν (nu) : dans la police du panneau, en italique, il se confond avec v ; on le pose dans la police des formules (.nu)
+    .replace(/<i>ν<\/i>/g, "\u0001").replace(/ν/g, "\u0001").replace(/\u0001/g, '<i class="nu">ν</i>');
   const ix = (s) => (typeof s !== "string" ? s : s
     .split(/(<[^>]+>|\[\[[^\]]*\]\])/)
     .map((p, i) => (i % 2 ? p : conv(p)))
@@ -160,9 +162,9 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["de la diffraction, comme dans la cuve", true, "Oui : la lumière s’étale derrière la fente comme l’onde de la cuve."],
           ["l’ombre floue de la fente", false, "Tu prends la tache pour une ombre. Une ombre rétrécirait avec la fente.", "Une ombre rétrécirait avec la fente. Or la tache a grandi."],
-          ["un faisceau trop large pour diffracter", false, `Tu appliques la condition de la cuve : diffraction nette quand *a* est de l’ordre de *λ* ou plus petite. Elle reste vraie : plus *a* s’approche de *λ*, plus l’étalement est fort. Mais la lumière a une longueur d’onde de quelques centaines de nanomètres ; une fente de quelques centaines de *λ* l’étale déjà, et un écran à deux mètres rend visible un angle de quelques millièmes de radian.`, "Une ombre rétrécirait avec la fente. Or la tache a grandi."],
+          ["un faisceau trop large pour diffracter", false, `Tu fais de la condition de la cuve une limite stricte. Mais la lumière a une longueur d’onde de quelques centaines de nanomètres ; une fente de quelques centaines de *λ* l’étale déjà, et un écran à deux mètres rend visible un angle de quelques millièmes de radian.`, "Une ombre rétrécirait avec la fente. Or la tache a grandi."],
         ]),
-        apres: { html: `<p>La lumière se [[diffraction|diffracte]] : elle a un aspect ondulatoire. Le laser de l’énigme émet une lumière de [[lambda-lum|longueur d’onde]] <i>λ</i> = ${lamS} nm ; la fente de ${enA2} mm en vaut environ ${onR}. La diffraction est d’autant plus marquée que <i>a</i> s’approche de <i>λ</i> ; ici, l’écran lointain la rend déjà visible.</p>` },
+        apres: { html: `<p>La lumière se [[diffraction|diffracte]] : elle a un aspect ondulatoire. Le laser de l’énigme émet une lumière de [[lambda-lum|longueur d’onde]] <i>λ</i> = ${lamS} nm ; la fente de ${enA2} mm en vaut environ ${onR}. Ici, l’écran lointain rend déjà visible l’étalement, pour une fente de quelques centaines de <i>λ</i>.</p>` },
       } },
     { cle: "bleu-pari", beat: 2, scene: "corde", set: B({ a: BLEU.a, D: BLEU.D, lam: LAM, ray: 1, Lc: 1, note: 2, gl: LAM, ga: BLEU.a, gD: BLEU.D, gtxt: `éventail à ${lamS} nm`, tit: "Une autre lumière", sub: `a = ${enA2} mm · D = ${enD} m` }), sujet: "θ dépend de λ : une lumière de plus courte longueur d’onde s’étale moins",
       text: ["Même fente, même écran.", `On prend un laser bleu, <i>λ</i> = ${lamBS} nm.`],
@@ -174,7 +176,7 @@ return monterLecon(root, (ctx) => {
           ["aussi large", "Tu penses que seule la fente compte. Dans la cuve, la même ouverture étalait davantage l’onde la plus longue."],
           ["plus large", "Tu penses qu’une longueur d’onde courte passe mieux. Dans la cuve, c’est l’onde la plus longue que la même ouverture étalait le plus."],
         ]),
-        apres: { html: "<p>Une lumière de plus courte longueur d’onde s’étale moins derrière la même fente, comme l’onde plus courte dans la cuve.</p>" },
+        apres: { html: "<p>Une lumière de plus courte longueur d’onde s’étale moins derrière la même fente, comme l’onde plus courte dans la cuve. La diffraction est d’autant plus marquée que <i>a</i> s’approche de <i>λ</i> : ici <i>λ</i> diminue, la fente est plus large devant la longueur d’onde, l’étalement diminue.</p>" },
       } },
     { cle: "vide", beat: 2, scene: "corde", set: K({ tit: "Le réveil sous cloche", sub: "" }), sujet: "la lumière se propage dans le vide : ce n’est pas une onde mécanique",
       text: ["Tu as vu le marteau frapper dans le vide."],
@@ -232,7 +234,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { th: 1 }, d: 900 }],
         ...VF([
           [`${thV} rad`, true, "Oui : *λ* et *a* en mètres, *θ* sort en radians."],
-          [`${thF1} rad`, false, "Tu as divisé 600 par 0,10 : les nanomètres et les millimètres n’ont pas été convertis.", "Écris *λ* et *a* en mètres : *θ* sort directement en radians, sans conversion."],
+          [`${thF1} rad`, false, `Tu as divisé ${lamS} par ${thA} : les nanomètres et les millimètres n’ont pas été convertis.`, "Écris *λ* et *a* en mètres : *θ* sort directement en radians, sans conversion."],
           [`${thF2} rad`, false, `Tu as pris ${thV} pour des degrés et tu l’as converti. *θ* = *λ*/*a* est déjà en radians.`, "Écris *λ* et *a* en mètres : *θ* sort directement en radians, sans conversion."],
         ]),
         apres: { tex: [[tx`\theta=\dfrac{\lambda}{a}=\dfrac{${TS(LAM, 2)}}{${TS(THETA.a, 1)}}=${TS(THETA.theta, 1)}\ \mathrm{rad}`, `θ = λ/a = ${thV} rad`]], html: "<p><i>a</i> au dénominateur : la fente plus fine de l’énigme donne un angle plus grand. <i>λ</i> au numérateur : la lumière bleue donne un angle plus petit.</p>" },
@@ -266,14 +268,14 @@ return monterLecon(root, (ctx) => {
       need: () => S.ga.size >= 3, needLabel: "Essaie trois positions d’abord", sujet: "L est inversement proportionnelle à a",
       text: ["Change la fente et lis la tache."] },
     { cle: "produit", beat: 4, scene: "corde", set: B({ tab: 1, tabP: 0, tit: "Ce qui ne change pas", sub: `λ = ${lamS} nm · D = ${ecD2} m` }), sujet: "a·L reste constant : L inversement proportionnelle à a",
-      text: ["Voici tes cinq lectures."],
+      text: ["Voici les cinq lectures."],
       verifie: {
         label: "Quand *a* change, reste constant…",
         reveal: [{ p: { tabP: 1 }, d: 700 }],
         ...VF([
           ["le produit *a*·*L*", true, `Oui : *a*·*L* vaut ${gaP} mm·cm à chaque ligne.`],
-          ["le rapport *L*/*a*", false, "Tu penses que la tache suit la fente. Quand la fente se resserre, la tache s’élargit : le rapport ne reste pas constant.", "Compare les lignes 0,300 mm et 0,150 mm : *a* est divisée par deux ; que devient *L* ?"],
-          ["la différence *L* − *a*", false, "Une différence ne reste pas constante quand une grandeur double et l’autre est divisée par deux.", "Compare les lignes 0,300 mm et 0,150 mm : *a* est divisée par deux ; que devient *L* ?"],
+          ["le rapport *L*/*a*", false, "Tu penses que la tache suit la fente. Quand la fente se resserre, la tache s’élargit : le rapport ne reste pas constant.", `Compare les lignes ${gaA[0]} mm et ${gaA[2]} mm : *a* est divisée par deux ; que devient *L* ?`],
+          ["la différence *L* − *a*", false, "Une différence ne reste pas constante quand une grandeur double et l’autre est divisée par deux.", `Compare les lignes ${gaA[0]} mm et ${gaA[2]} mm : *a* est divisée par deux ; que devient *L* ?`],
         ]),
         apres: { html: "<p><i>L</i> est inversement proportionnelle à <i>a</i>, comme <i>θ</i> = <i>λ</i>/<i>a</i> le disait.</p>" },
       } },
@@ -355,7 +357,7 @@ return monterLecon(root, (ctx) => {
     { cle: "lambda-milieu", beat: 7, scene: "corde", set: M({ T: 0.25, x0: 2.0, v2: EAU.v2, t: 1.5, milieu: "eau", masque: 1, lamA: 1, lamAt: `*λ*_{0} = ${miL0} nm`, lamBt: `*λ* = ${miL} nm`, tit: "La longueur d’onde dans l’eau", sub: `λ₀ = ${miL0} nm · n = ${eaN}` }), sujet: "λ = λ₀/n : la fréquence ne change pas, la célérité diminue",
       text: [],
       deriv: [
-        { tex: tx`\lambda=\dfrac{v}{\nu}`, alt: "λ = v/ν", r: "la leçon précédente, avec *ν* pour la lumière" },
+        { tex: tx`\lambda=\dfrac{v}{\nu}`, alt: "λ = v/ν", r: "la leçon précédente, avec la fréquence *ν* pour la lumière" },
         { tex: tx`v=\dfrac{c}{n}\quad\text{et}\quad\nu\ \text{inchangée}`, alt: "v = c/n et ν inchangée", r: "l’indice, et le rythme qui ne change pas" },
       ],
       verifie: {
@@ -363,12 +365,12 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { masque: 0, lamB: 1 }, d: 1 }],
         ...VF([
           [`${miL} nm`, true, `Oui : *λ* = *λ*_{0}/*n* = ${miL0}/${eaN} = ${miL} nm.`],
-          [`${miF1} nm`, false, "Tu as multiplié par *n*. La célérité diminue, la fréquence reste : *λ* diminue.", "*ν* ne change pas, *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
-          [`${miL0} nm`, false, "Tu as gardé la longueur d’onde du vide. La fréquence ne change pas, mais la célérité diminue : *λ* aussi.", "*ν* ne change pas, *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
+          [`${miF1} nm`, false, "Tu as multiplié par *n*. La célérité diminue, la fréquence reste : *λ* diminue.", "La fréquence *ν* ne change pas, la célérité *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
+          [`${miL0} nm`, false, "Tu as gardé la longueur d’onde du vide. La fréquence ne change pas, mais la célérité diminue : *λ* aussi.", "La fréquence *ν* ne change pas, la célérité *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
         ]),
         apres: { tex: [[tx`\lambda=\dfrac{\lambda_0}{n}`, "λ = λ₀/n"]], html: `<p>${miL0}/${eaN} = ${miL} nm. La radiation reste la même : elle est caractérisée par sa fréquence (2023 R, Q1, C). Sa couleur se repère par <i>λ</i><sub>0</sub>, dans le vide.</p>` },
       } },
-    { cle: "dispersion", beat: 7, scene: "corde", set: M({ T: 0.5, T2: 0.36, x0: 2.0, v2: 1 / DISP.nR, v22: 1 / DISP.nV, t: 1.5, milieu: "verre", tr2: 1, nom1: "rouge", nom2: "violet", vl: 0, vt1: `*v* = ${sv(e8(DISP.vR))}`, vt2: `*v* = ${sv(e8(DISP.vV))}`, tit: "Deux radiations, un verre", sub: `rouge : n = ${dsNR} · violet : n = ${dsNV}` }), sujet: "un milieu dispersif : la célérité dépend de la fréquence",
+    { cle: "dispersion", beat: 7, scene: "corde", set: M({ T: 0.5, T2: 0.36, x0: 2.0, v2: 1 / DISP.nR, v22: 1 / DISP.nV, t: 1.5, milieu: "verre", tr2: 1, nom1: "rouge", nom2: "violet", vl: 0, vt1: `*v* = ${sv(e8(DISP.vR))} ${sv(um)}`, vt2: `*v* = ${sv(e8(DISP.vV))} ${sv(um)}`, tit: "Deux radiations, un verre", sub: `rouge : n = ${dsNR} · violet : n = ${dsNV}` }), sujet: "un milieu dispersif : la célérité dépend de la fréquence",
       text: ["Le même verre, deux radiations."],
       verifie: {
         label: "Dans ce verre, va le moins vite…",
@@ -411,7 +413,7 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: ix("*n* = ?"),
         ...VF([
-          [inuN, true, `Oui : *v* = *λ*·*ν* = ${inuV}, puis *n* = *c*/*v* = ${inuN}.`],
+          [inuN, true, `Oui : *v* = *λ*·*ν* = ${inuV} ${um}, puis *n* = *c*/*v* = ${inuN}.`],
           [inuF1, false, "Tu as divisé *v* par *c*. Un indice est *c*/*v*, plus grand que 1.", "Calcule d’abord *v* dans le verre : *v* = *λ*·*ν*."],
           [inuV, false, "Tu as donné la célérité à la place de l’indice. L’indice est le rapport *c*/*v*, sans unité.", "Calcule d’abord *v* dans le verre : *v* = *λ*·*ν*."],
         ]),
@@ -446,17 +448,16 @@ return monterLecon(root, (ctx) => {
       text: ["Voici la rédaction attendue, ligne à ligne.", `Barème imprimé du sujet 2021 N, exercice II : ${b21.join(" + ")} = 3 points.`],
       deriv: [
         { tex: tx`\text{1)}\ \text{C : la lumière blanche est polychromatique}`, alt: "1) C : la lumière blanche est polychromatique", r: "le prisme la sépare en plusieurs radiations : la lettre de Newton" },
-        { tex: tx`\text{2.1)}\ \nu_j=\dfrac{c}{\lambda_{0j}}=\dfrac{3\times10^{8}}{589\times10^{-9}}=${TS(S21.nuJ, 2)}\ \mathrm{Hz}`, alt: `2.1) ν_j = c/λ_0j = ${s21nuJ} Hz`, r: "l’expression littérale d’abord ; *λ*_{0j} dans le vide, en mètres" },
-        { tex: tx`\text{2.2)}\ \begin{aligned}v_j&=\lambda_j\,\nu_j\\&=355\times10^{-9}\times${TS(S21.nuJ, 2)}\\&=${TS(S21.vJ, 2)}\ \mathrm{m\cdot s^{-1}}\\ v_r&=\lambda_r\,\nu_r\\&=474\times10^{-9}\times3{,}91\times10^{14}\\&=${TS(S21.vR, 2)}\ \mathrm{m\cdot s^{-1}}\end{aligned}`, alt: `2.2) v_j = ${s21vJ} m·s⁻¹ ; v_r = ${s21vR} m·s⁻¹`, r: "dans le prisme, *v* = *λ*·*ν*" },
+        { tex: tx`\text{2.1)}\ \nu_j=\dfrac{c}{\lambda_{0j}}=\dfrac{${TS(C, 0)}}{${TN(nm(S21.lam0J), 0)}\times10^{-9}}=${TS(S21.nuJ, 2)}\ \mathrm{Hz}`, alt: `2.1) ν_j = c/λ_0j = ${s21nuJ} Hz`, r: "l’expression littérale d’abord ; *λ*_{0j} dans le vide, en mètres" },
+        { tex: tx`\text{2.2)}\ \begin{aligned}v_j&=\lambda_j\,\nu_j\\&=${TN(nm(S21.lamJ), 0)}\times10^{-9}\times${TS(S21.nuJ, 2)}\\&=${TS(S21.vJ, 2)}\ \mathrm{m\cdot s^{-1}}\\ v_r&=\lambda_r\,\nu_r\\&=${TN(nm(S21.lamR), 0)}\times10^{-9}\times${TS(S21.nuR, 2)}\\&=${TS(S21.vR, 2)}\ \mathrm{m\cdot s^{-1}}\end{aligned}`, alt: `2.2) v_j = ${s21vJ} m·s⁻¹ ; v_r = ${s21vR} m·s⁻¹`, r: "dans le prisme, *v* = *λ*·*ν*" },
         { tex: tx`\text{2.3)}\ v\ \text{dépend de}\ \nu\ :\ \text{prisme dispersif}`, alt: "2.3) v dépend de ν : le prisme est dispersif", r: "deux radiations, deux célérités : le prisme est dispersif" },
-        { tex: tx`\text{3.1)}\ L=\dfrac{2\lambda D}{a}`, alt: "3.1) L = 2λD/a", r: "tan *θ* = (*L*/2)/*D* ≈ *θ* = *λ*/*a*" },
+        { tex: tx`\text{3.1)}\ L=\dfrac{2\lambda D}{a}`, alt: "3.1) L = 2λD/a", r: "*θ* est l’angle de l’axe au bord de la tache ; petit angle, donc tan *θ* ≈ *θ*" },
         { tex: tx`\text{3.2)}\ p=\dfrac{2\lambda}{a}\ \Rightarrow\ \lambda=\dfrac{p\,a}{2}`, alt: "3.2) p = 2λ/a, donc λ = p·a/2", r: "on lit la pente *p* de la droite passant par l’origine" },
-        { tex: tx`\text{3.3)}\ d=\dfrac{2\lambda D_i}{L_i}=\dfrac{2\times6\times10^{-7}\times2}{3\times10^{-2}}=${TS(S21.d, 1)}\ \mathrm{m}`, alt: `3.3) d = 2λD_i/L_i = ${s21d} m`, r: "le cheveu diffracte comme une fente de largeur *d*" },
+        { tex: tx`\text{3.3)}\ d=\dfrac{2\lambda D_i}{L_i}=\dfrac{2\times${TS(S21.lam, 0)}\times${TN(S21.Di, 0)}}{${TS(S21.Li, 0)}}=${TS(S21.d, 1)}\ \mathrm{m}`, alt: `3.3) d = 2λD_i/L_i = ${s21d} m`, r: "le cheveu diffracte comme une fente de largeur *d*" },
       ] },
     { cle: "bac2-L", beat: 10, scene: "corde", set: B({ sym: 1, a: ENIGME.a2, lam: LAM, D: ENIGME.D, ray: 1, Lc: 1, th: 1, note: 0, tit: "Sujet 2025 R, Ex. 2", sub: `L = ${s25L} cm` }), sujet: "tan θ = L/(2D) : la demi-largeur de la tache",
       text: ["Sujet de la session de rattrapage 2025. Voici l’énoncé, avec les premières réponses."],
       html: () => copieS(
-        `1- (${b25[0]}) La fréquence d’une lumière monochromatique ne dépend pas du milieu de propagation : proposition D.`,
         `2-1. (${b25[1]}) Nommer le phénomène observé : la diffraction. L’aspect de la lumière mis en évidence : ondulatoire.`,
         `2-2. (${b25[2]}) Montrer que l’expression de la largeur ${mat("L", "L")} est : ${mat("L = \\dfrac{2.\\lambda_a.D}{a}", "L = 2.λ_a.D/a")}, sachant que l’écart angulaire ${mat("\\theta", "θ")} est suffisamment petit pour prendre ${mat("\\tan\\theta \\approx \\theta", "tan θ ≈ θ")}, avec ${mat("\\theta", "θ")} en radian.`,
       ),
@@ -479,8 +480,8 @@ return monterLecon(root, (ctx) => {
         label: "Dans le liquide, la longueur d’onde devient…",
         ...VF([
           ["*λ*_{a}/*n*_{L}", true, "Oui : la fréquence ne change pas, la célérité est divisée par *n*_{L}, donc *λ* aussi."],
-          ["*n*_{L}·*λ*_{a}", false, "Tu as multiplié par l’indice. La célérité diminue, la fréquence reste : la longueur d’onde diminue.", "*ν* ne change pas, *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
-          ["*λ*_{a}, inchangée", false, "Tu as gardé la longueur d’onde de l’air. Seule la fréquence ne change pas ; la célérité, donc *λ*, change.", "*ν* ne change pas, *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
+          ["*n*_{L}·*λ*_{a}", false, "Tu as multiplié par l’indice. La célérité diminue, la fréquence reste : la longueur d’onde diminue.", "La fréquence *ν* ne change pas, la célérité *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
+          ["*λ*_{a}, inchangée", false, "Tu as gardé la longueur d’onde de l’air. Seule la fréquence ne change pas ; la célérité, donc *λ*, change.", "La fréquence *ν* ne change pas, la célérité *v* diminue : *λ* = *v*/*ν* augmente-t-elle ou diminue-t-elle ?"],
         ]),
         apres: { html: `<p><i>λ</i><sub>L</sub> = <i>λ</i><sub>a</sub>/<i>n</i><sub>L</sub>, donc <i>L</i>′ = 2<i>λ</i><sub>a</sub><i>D</i>/(<i>n</i><sub>L</sub><i>a</i>) et <i>L</i>/<i>L</i>′ = <i>n</i><sub>L</sub> = ${s25L}/${s25Lp} = ${s25n}.</p>` },
       } },
@@ -490,11 +491,11 @@ return monterLecon(root, (ctx) => {
       verifie: {
         label: ix("*v*_{L} = ?"),
         ...VF([
-          [`${s25v} ${um}`, true, `Oui : *v*_{L} = *c*/*n*_{L} = 3·10^{8} / ${s25n} = ${s25v} ${um}.`],
+          [`${s25v} ${um}`, true, `Oui : *v*_{L} = *c*/*n*_{L} = ${cS}·10^{8} / ${s25n} = ${s25v} ${um}.`],
           [`${s25F1} ${um}`, false, "Tu as multiplié *c* par l’indice. Dans un milieu matériel, la lumière va moins vite que dans le vide.", "L’indice est *n* = *c*/*v* : isole *v*."],
           [`${s25F2} ${um}`, false, "Tu as gardé la célérité du vide. Dans le liquide, la lumière va moins vite.", "L’indice est *n* = *c*/*v* : isole *v*."],
         ]),
-        apres: { html: `<p><i>v</i><sub>L</sub> = <i>c</i>/<i>n</i><sub>L</sub> = 3·10<sup>8</sup>/${s25n} = ${s25v} m.s<sup>−1</sup>.</p>` },
+        apres: { html: `<p><i>v</i><sub>L</sub> = <i>c</i>/<i>n</i><sub>L</sub> = ${cS}·10<sup>8</sup>/${s25n} = ${s25v} m.s<sup>−1</sup>.</p>` },
       } },
 
     /* ===== 11. Bilan (4 étapes) ===== */
@@ -528,7 +529,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["le côté opposé : *λ* = *a*·*L*/(2*D*)", true, "Oui : *θ* va de l’axe au bord, le côté opposé est *L*/2."],
           ["aucune : *λ* = *a*·*L*/*D* est exact", false, "La copie a pris la tache entière : le côté opposé à *θ* est la demi-largeur *L*/2.", "Où finit le côté opposé à *θ* : au centre ou au bord de la tache ?"],
-          ["la formule : *θ* = *a*/*λ*, donc *λ* = *a*·*D*/(2*L*)", false, "Tu as inversé *λ* et *a* : *θ* = *λ*/*a*.", "Où finit le côté opposé à *θ* : au centre ou au bord de la tache ?"],
+          ["la formule : *θ* = *a*/*λ*, donc *λ* = 2*a*·*D*/*L*", false, "Tu as inversé *λ* et *a* : *θ* = *λ*/*a*.", "Où finit le côté opposé à *θ* : au centre ou au bord de la tache ?"],
         ]),
       } },
     { cle: "fin", beat: 11, scene: "end", seq: [{ p: { n: FIN.length }, d: 3600, w: 300 }],
@@ -567,7 +568,7 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- fiches de mots ---------- */
   const mots = {
-    diffraction: { t: "diffraction", d: "Le phénomène que subit une onde qui rencontre une ouverture ou un obstacle de dimension inférieure ou égale à sa longueur d’onde : elle s’étale derrière lui. Grimaldi observe la diffraction de la lumière et forge le mot, dans un livre publié en 1665." },
+    diffraction: { t: "diffraction", d: "Le phénomène que subit une onde qui rencontre une ouverture ou un obstacle : elle s’étale derrière lui, d’autant plus que sa dimension est proche de la longueur d’onde. Grimaldi observe la diffraction de la lumière et forge le mot, dans un livre publié en 1665." },
     "lambda-lum": { t: "longueur d’onde de la lumière", d: "La longueur d’onde <i>λ</i> d’une lumière se mesure en nanomètres : 1 nm = 10<sup>−9</sup> m. Pour la lumière visible, elle vaut quelques centaines de nanomètres." },
     c: { t: "célérité de la lumière", d: `Dans le vide, la lumière se propage à <i>c</i> = ${cS}·10<sup>8</sup> m·s⁻¹, quelle que soit la radiation. Fizeau la mesure dans l’air avec une roue dentée en 1848-1849, sur environ 8,6 km jusqu’à Montmartre ; il trouve environ 313 000 km/s, à peu près 4,5 % trop.` },
     mono: { t: "lumière monochromatique", d: "Une lumière monochromatique est faite d’une seule radiation : elle est caractérisée par sa fréquence." },

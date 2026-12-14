@@ -35,7 +35,7 @@ export const DEF = {
   lam: 600e-9, a: 0.3e-3, D: 2.0, ray: 0, Lc: 0, Lv: 1, th: 0, sym: 0, fant: 0, gl: 600e-9, ga: 0.1e-3, gD: 2.0, gtxt: "",
   tri: 0, moitie: 0, sg: 0, obj: "fente", ori: "", face: 0, taches: 0, regle: 0, note: 0, dbl: 0, a2: 0.1e-3, tab: 0, tabP: 0, vign: 0, nlab: 1, Lnom: "*L*",
   /* milieu */
-  T: 0.5, t: 0, x0: 2.0, v2: 0.75, film: 0, fB: 0, tfl: 0, masque: 0, lamA: 0, lamB: 0, lamAt: "", lamBt: "", tr2: 0, T2: 0.36, v22: 0.74,
+  T: 0.5, t: 0, x0: 2.0, v2: 0.75, film: 0, fA: 1.5, fB: 0, tfl: 0, masque: 0, lamA: 0, lamB: 0, lamAt: "", lamBt: "", tr2: 0, T2: 0.36, v22: 0.74,
   nom1: "", nom2: "", vl: 0, vt1: "", vt2: "", milieu: "eau", ph: 1,
   ...DEFP,
 };
@@ -74,7 +74,8 @@ function buildBanc(g) {
   b.brL = lab(b.g, 0, 0, "", "op-l s-a op-halo", "end", 26);
   b.arc = E("path", { class: "k-a nofill", "stroke-width": 3.5 }, b.g);
   b.thL = lab(b.g, 0, 0, "", "op-l s-a op-halo", "start", 26);
-  b.halfL = lab(b.g, 0, 0, "*L*/2", "op-l s-ink op-halo", "start", 26);
+  b.hk = [0, 1, 2].map(() => line(b.g, 0, 0, 0, 0, "k-ink", 3.5));
+  b.halfL = lab(b.g, 0, 0, "*L*/2", "op-l s-ink op-halo", "end", 26);
   b.rg = E("g", {}, b.g);
   b.rgL = line(b.rg, XF, 0, XF + 2 * PXD, 0, "k-dim", 2.5);
   b.rgT = []; for (let k = 0; k <= 20; k++) b.rgT.push({ t: line(b.rg, 0, 0, 0, 0, "k-dim", 2.5), l: k % 5 === 0 ? lab(b.rg, 0, 0, "", "t-sous s-c", "middle", 22) : null });
@@ -161,16 +162,19 @@ function renderBanc(b, o) {
   const hh = Math.atan2(h, XE - XF), R = 300;
   const arc = []; for (let k = 0; k <= 12; k++) { const q = (hh * k) / 12; arc.push([XF + R * Math.cos(q), zy - R * Math.sin(q)]); }
   b.arc.setAttribute("d", pathD(arc)); show(b.arc, plein ? o.th : 0);
-  attr(b.thL, { x: XF + R + 16, y: zy - h * Math.min(1, (R + 220) / (XE - XF)) - 16 }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);
+  attr(b.thL, { x: XF + R + 16, y: zy + 46 });   // sous l'axe : jamais sur le « L = … » du haut de l'écran setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);
   /* le triangle axe-bord, et « L/2 » */
   poly(b.tri, [[XF, zy], [XE, zy], [XE, zy - h]]); show(b.tri, o.tri === 2 ? 1 : 0);
-  setT(b.halfL, XE - 130, zy - h / 2 + 8); show(b.halfL, o.tri === 2 ? o.moitie : 0);
+  const xh = XE - 16, mh = o.tri === 2 ? o.moitie : 0;              // « L/2 » sur l'écran : un crochet entre l'axe et le bord de la tache
+  setL(b.hk[0], xh, zy, xh, zy - h); setL(b.hk[1], xh - 8, zy, xh + 8, zy); setL(b.hk[2], xh - 8, zy - h, xh + 8, zy - h);
+  b.hk.forEach((l) => show(l, mh));
+  setT(b.halfL, xh - 14, zy - h / 2 + 9); show(b.halfL, mh);
   /* la graduation du banc */
   const rg = o.regle > 0.5, ry = zy + 128 * demi;
   show(b.rg, rg ? 1 : 0);
   if (rg) {
     setL(b.rgL, XF, ry, XF + 2 * PXD, ry);
-    b.rgT.forEach((r, k) => { const x = XF + (k / 10) * PXD; setL(r.t, x, ry, x, ry + (k % 5 ? 8 : 14)); if (r.l) { setT(r.l, x, ry + 40); setFx(r.l, k === 0 ? "0" : fr(k / 10, k % 10 ? 2 : 1)); } });
+    b.rgT.forEach((r, k) => { const x = XF + (k / 10) * PXD; setL(r.t, x, ry, x, ry + (k % 5 ? 8 : 14)); if (r.l) { setT(r.l, x, ry + 40); setFx(r.l, k === 0 ? "0" : fr(k / 10, 1)); } });
     setT(b.rgU, XF + 2 * PXD + 22, ry + 40);
   }
   /* D et a, lettres seules (les figures des sujets) */
@@ -212,6 +216,7 @@ function buildMilieu(g) {
     f.T = dbl(b.F, "*T*", "k-a"); f.g1 = line(b.F, 0, 0, 0, 0, "k-a", 2.5, dash); f.g2 = line(b.F, 0, 0, 0, 0, "k-a", 2.5, dash);
     return f;
   });
+  b.fAx = line(b.F, XF0, 0, TFm(TMAXF) + 10, 0, "k-ink", 3);   // l'axe des temps, sous les deux films
   b.fTk = []; for (let k = 0; k <= 15; k++) b.fTk.push({ t: line(b.F, 0, 0, 0, 0, "k-dim", 2.5), l: k % 5 === 0 ? lab(b.F, 0, 0, k === 0 ? "0" : fr(k / 10, 1), "t-sous s-c", "middle", 22) : null });
   b.fTu = lab(b.F, 0, 0, "*t* (s)", "op-s s-c", "start", 22);
   return b;
@@ -228,6 +233,7 @@ function renderMilieu(b, p) {
   setFx(b.note, "longueur d’onde agrandie, temps ralenti : ni l’une ni l’autre à l’échelle");
   const ws = [[p.T, p.v2, p.nom1], [p.T2, p.v22, p.nom2]];
   const V1 = 4.0;                                                   // la célérité dans l'air du dessin, m·s⁻¹ (le dessin n'est pas à l'échelle)
+  const tw = film && !deux ? (p.fB > 0 ? p.fB : p.fA) : p.t;     // pendant qu'on filme, l'onde avance avec les traces
   const yw = (T, r, x, t) => {
     const tt = x <= x0 ? t - x / V1 : t - x0 / V1 - (x - x0) / (V1 * r);
     return tt > 0 ? AMP * Math.sin((2 * Math.PI * tt) / T) : 0;
@@ -244,16 +250,16 @@ function renderMilieu(b, p) {
     const on = i === 0 || deux; show(w.g, on ? 1 : 0); if (!on) return;
     const [T, r, nom] = ws[i], yc = YC[i];
     setL(w.ax, XS, yc, X(4), yc);
-    const pts = []; for (let k = 0; k <= 320; k++) { const x = (4 * k) / 320; pts.push([X(x), yc - yw(T, r, x, p.t)]); }
+    const pts = []; for (let k = 0; k <= 320; k++) { const x = (4 * k) / 320; pts.push([X(x), yc - yw(T, r, x, tw)]); }
     w.p.setAttribute("d", pathD(pts));
-    const cr = crestes(T, r, p.t);
+    const cr = crestes(T, r, tw);
     const yy = yc + AMP + 46;
     if (p.lamA > 0.5 && cr.air.length >= 2) { const n = cr.air.length; w.c.set(X(cr.air[n - 2]), X(cr.air[n - 1]), yy, p.lamAt); show(w.c.g, 1); } else show(w.c.g, 0);
     if (p.lamB > 0.5 && cr.eau.length >= 2) { w.c2.set(X(cr.eau[0]), X(cr.eau[1]), yy, p.lamBt); show(w.c2.g, 1); } else show(w.c2.g, 0);
     /* les points A (dans l'air) et B (dans le second milieu) */
     const showAB = p.film > 0.5 || p.fB > 0;
     const xa = 1.0, xb = 3.0;
-    attr(w.pa, { cx: X(xa), cy: yc - yw(T, r, xa, p.t) }); attr(w.pb, { cx: X(xb), cy: yc - yw(T, r, xb, p.t) });
+    attr(w.pa, { cx: X(xa), cy: yc - yw(T, r, xa, tw) }); attr(w.pb, { cx: X(xb), cy: yc - yw(T, r, xb, tw) });
     setT(w.la, X(xa), yc - AMP - 26); setT(w.lb, X(xb), yc - AMP - 26);
     [w.pa, w.la, w.pb, w.lb].forEach((e) => show(e, showAB && i === 0 ? 1 : 0));
     setT(w.nm, XS + 8, yc - AMP - 34); setFx(w.nm, nom || ""); show(w.nm, nom ? 1 : 0);
@@ -264,7 +270,7 @@ function renderMilieu(b, p) {
   /* les films */
   show(b.F, film ? 1 : 0);
   if (film) {
-    const T = p.T, r = p.v2, AF = 30, rows = [[455, "A", 1.0, p.film, TMAXF], [570, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]];
+    const T = p.T, r = p.v2, AF = 30, rows = [[455, "A", 1.0, p.film, Math.min(p.fA, TMAXF)], [555, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]], YAX = 612;
     rows.forEach(([yb, nom, xp, on, tmax], i) => {
       const f = b.fR[i]; show(f.ax, 1); setL(f.ax, XF0, yb, TFm(TMAXF) + 10, yb);
       const q = []; for (let k = 0; k <= 300; k++) { const t = k * 0.005; if (t > tmax + 1e-9) break; q.push([TFm(t), yb - (yw(T, r, xp, t) * AF) / AMP]); }
@@ -278,8 +284,9 @@ function renderMilieu(b, p) {
       const ok = p.tfl > 0.5 && tm + T <= tmax + 1e-9 && on > 0;
       show(f.T.g, ok ? 1 : 0); show(f.g1, ok ? 1 : 0); show(f.g2, ok ? 1 : 0);
     });
-    b.fTk.forEach((k, j) => { const x = TFm(j / 10); setL(k.t, x, 570, x, 570 + (j % 5 ? 6 : 10)); if (k.l) setT(k.l, x, 570 + 40); });
-    setT(b.fTu, TFm(TMAXF) + 14, 570 + 40);
+    setL(b.fAx, XF0, YAX, TFm(TMAXF) + 10, YAX);
+    b.fTk.forEach((k, j) => { const x = TFm(j / 10); setL(k.t, x, YAX, x, YAX + (j % 5 ? 6 : 10)); if (k.l) setT(k.l, x, YAX + 40); });
+    setT(b.fTu, TFm(TMAXF) + 14, YAX + 40);
   }
 }
 

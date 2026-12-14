@@ -66,3 +66,6 @@
   .pilote[data-pilote="lumiere"] .pilote-titre { white-space: normal; flex-wrap: wrap; min-width: 0; }
   .pilote[data-pilote="lumiere"] .pilote-barre { min-width: 0; }
 }
+
+/* ν (nu) se confond avec v en italique dans la police du panneau et des scènes : il prend la police des formules (KaTeX_Math) */
+.pilote[data-pilote="lumiere"] .nu { font-family: KaTeX_Math, "Times New Roman", serif; font-style: italic; }

@@ -7,7 +7,7 @@
  *
  *   jeu 'prisme'
  *        ray   0 → 1 : les rayons émergents s'étalent jusqu'à l'écran (ou à la planche)
- *        ecr   0 → 1 : le spectre sur l'écran, « rouge » et « violet » nommés (le violet à l'accent)
+ *        ecr   0 → 1 : le spectre sur l'écran, « rouge » (à l'accent) et « violet » (en noir, plus épais) nommés
  *        p2    0 → 1 : la planche percée qui ne laisse passer que le rouge, le second prisme (inversé), le second écran
  *        axe   0/1 : la bande de 300 à 900 nm graduée tous les 100 nm, sans couleur ; axeR 0 → 1 : les bornes, l'ordre des
  *              couleurs et les repères sourcés
@@ -20,10 +20,13 @@ const rad = (d) => (d * Math.PI) / 180;
 /** un prisme d'angle au sommet A, la lumière entrant perpendiculairement à sa première face, au point E, selon l'angle phi
  *  (degrés, ày vers le haut) ; flip : le prisme à l'envers. Rend le polygone (pixels), le point de sortie Q et, pour un indice
  *  n, la direction de sortie (degrés) */
-export function prismeGeom(E0, phi, A, t, sb, flip = false) {
+export function prismeGeom(E0, phi, A, t, sb, flip = false, iso = false) {
   const s = flip ? -1 : 1, cp = Math.cos(rad(phi)), sp = Math.sin(rad(phi));
   const W = (u, v) => [E0[0] + u * cp - s * v * sp, E0[1] - (u * sp + s * v * cp)];   // repère local → pixels (y vers le bas)
-  const len = (t + sb) / Math.cos(rad(A)), P = [0, t], B1 = [0, -sb], B2 = [len * Math.sin(rad(A)), -sb];
+  // iso : le dessin est isocèle (deux côtés égaux de part et d'autre du sommet) ; la face d'entrée et la face de sortie, donc la
+  // marche des rayons, sont les mêmes que dans le triangle rectangle : seul le troisième côté (la base) change.
+  const len = iso ? t + sb : (t + sb) / Math.cos(rad(A)), P = [0, t], B1 = [0, -sb];
+  const B2 = iso ? [len * Math.sin(rad(A)), t - len * Math.cos(rad(A))] : [len * Math.sin(rad(A)), -sb];
   return {
     poly: [P, B1, B2].map((q) => W(q[0], q[1])),
     Q: W(t * Math.tan(rad(A)), 0),
@@ -46,8 +49,8 @@ export function buildPrisme(ctx, O, g, sc) {
   b.band = line(b.g, 0, 0, 0, 0, "k-ink", 14); b.band.style.strokeOpacity = ".45";
   b.scr = line(b.g, 0, 0, 0, 0, "k-ink", 8);
   b.scrL = lab(b.g, 0, 0, "écran", "op-s s-c", "middle", 22);
-  b.lR = lab(b.g, 0, 0, "rouge", "op-l s-ink op-halo", "start", 26);
-  b.lV = lab(b.g, 0, 0, "violet", "op-l s-a op-halo", "start", 26);
+  b.lR = lab(b.g, 0, 0, "rouge", "op-l s-a op-halo", "start", 26);
+  b.lV = lab(b.g, 0, 0, "violet", "op-l s-ink op-halo", "start", 26);
   /* Newton : la planche percée, le second prisme, le second écran */
   b.N = E("g", {}, g);
   b.pl = [0, 1].map(() => E("rect", { width: 12, class: "s-ink" }, b.N));
@@ -108,7 +111,9 @@ export function renderPrisme(sc, p) {
     const f = N2 && k > 0 ? Math.min(p.ray, 1) : p.ray;
     setL(r, g1.Q[0], g1.Q[1], g1.Q[0] + (hit[k][0] - g1.Q[0]) * f, g1.Q[1] + (hit[k][1] - g1.Q[1]) * f);
     sh(r, p.ray > 0.001 ? 1 : 0);
-    r.setAttribute("class", k === 6 && p.ecr > 0.5 && !N2 ? "k-a" : k === 0 && N2 ? "k-a" : "k-dim"); r.setAttribute("stroke-width", k === 6 && p.ecr > 0.5 && !N2 ? 5 : k === 0 && N2 ? 5 : 3.2);
+    /* le code de couleur est le même d'une étape à l'autre : l'accent (rouge) désigne le rouge, jamais le violet */
+    const rouge = k === 0 && (N2 || p.ecr > 0.5), violet = k === 6 && p.ecr > 0.5 && !N2;
+    r.setAttribute("class", rouge ? "k-a" : violet ? "k-ink" : "k-dim"); r.setAttribute("stroke-width", rouge || violet ? 5 : 3.2);
   });
   if (!N2) {
     setL(b.scr, XE, 440, XE, 635); sh(b.scr, 1); setT(b.scrL, XE, 424); sh(b.scrL, 1);

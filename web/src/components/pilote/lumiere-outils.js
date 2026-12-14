@@ -170,9 +170,10 @@ S21.d = (2 * S21.lam * S21.Di) / S21.Li;                   // 8,0·10⁻⁵ m
 S21.pente = (2 * S21.lam) / S21.a;                         // 2,0·10⁻² (L en fonction de D : sans unité)
 export const S25 = { L: 2.4e-2, Lp: 1.8e-2, bareme: [0.5, 0.5, 0.5, 0.5, 0.5] };
 S25.n = S25.L / S25.Lp;                                    // 1,33
-S25.v = C / S25.n;                                         // 2,25·10⁸ m·s⁻¹
-S25.fauxNC = C * S25.n;                                    // 4,0·10⁸
-S25.fauxC = C;                                             // 3,0·10⁸
+S25.nAff = Number(S25.n.toFixed(2));                       // 1,33 : l'indice tel que le sujet et la leçon l'écrivent
+S25.v = C / S25.nAff;                                      // 2,26·10⁸ m·s⁻¹ : le calcul qu'on peut refaire avec 1,33
+S25.fauxNC = C * S25.nAff;                                 // 3,99·10⁸
+S25.fauxC = C;                                             // 3,00·10⁸
 
 /* ---------- les copies du bilan ---------- */
 export const COPIE_Q1 = { lam: 600, a: 0.10 };             // nm, mm : écrits tels quels dans la copie
@@ -185,9 +186,15 @@ export const LIGNE = { fauxLD: "L/D", bon: "L/(2D)", inv: "D/L" };
 
 /* ---------- les outils de scène ---------- */
 export function outilsLum(ctx) {
-  const O = outilsScene(ctx);
-  const { fx, setFx } = O;
+  const O0 = outilsScene(ctx);
   const { E } = ctx;
+  // ν (nu) en italique, dans la police des scènes, se confond avec v : on le pose seul, dans un tspan qui prend la police des
+  // formules (KaTeX_Math), où les deux lettres se distinguent (voir .nu dans lumiere.css).
+  const nuStr = (s) => (typeof s === "string" ? s.replace(/\*?ν\*?/g, "*ν*") : s);
+  const marqueNu = (t) => { t.querySelectorAll("tspan").forEach((q) => { if (q.textContent === "ν") q.setAttribute("class", "nu"); }); return t; };
+  const fx = (parent, x, y, str, cls, anchor) => marqueNu(O0.fx(parent, x, y, nuStr(str), cls, anchor));
+  const setFx = (t, str) => { O0.setFx(t, nuStr(str)); marqueNu(t); };
+  const O = { ...O0, fx, setFx };
   function lab(parent, x, y, str, cls, anchor, fs = 26) {
     const t = fx(parent, x, y, "", cls, anchor);
     // au téléphone, les indices et exposants (0,7 × fs) partent de 9 px réels au lieu de 7 : fs monte d'un quart
