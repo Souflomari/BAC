@@ -531,7 +531,7 @@ export function monterPilote(root) {
       /* ===== 9. bilan ===== */
       {
         cle: "q1", beat: 9, scene: "quiz", set: { qi: 1, rv: 0 }, sujet: "palier −b/a",
-        text: ["Trois copies fautives, pour finir. La première : un premier ordre avec second membre.", { t: "Quelle est son erreur ?", fort: true }],
+        text: ["Trois copies d’élèves, pour finir. La première : un premier ordre avec second membre.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
@@ -543,7 +543,7 @@ export function monterPilote(root) {
       },
       {
         cle: "q2", beat: 9, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "racine double au 2nd ordre",
-        text: ["Deuxième copie : une équation du second ordre à racine double.", { t: "Quelle est son erreur ?", fort: true }],
+        text: ["Deuxième copie : une équation du second ordre à racine double.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
@@ -555,7 +555,7 @@ export function monterPilote(root) {
       },
       {
         cle: "q3", beat: 9, scene: "quiz", set: { qi: 3, rv: 0 }, sujet: "facteur e^{αx} pour Δ < 0",
-        text: ["Troisième copie : des racines complexes conjuguées.", { t: "Quelle est son erreur ?", fort: true }],
+        text: ["Troisième copie : des racines complexes conjuguées.", { t: "Que penses-tu de cette copie ?", fort: true }],
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
