@@ -154,7 +154,7 @@ export const EXERCICES = [
         enonce: "<p>On admet que, pour tout $x \\geqslant 1$, $0 \\leqslant \\ln x \\leqslant 2\\sqrt{x}$. On veut calculer $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{(\\ln x)^{3}}{x^{2}}$.</p>",
         questions: [
           qcm(h, "En élevant l’encadrement admis au cube, puis en divisant par $x^{2}$, on obtient, pour $x \\geqslant 1$ : $\\dfrac{(\\ln x)^{3}}{x^{2}} \\leqslant$ …", "l’encadrement par la majoration de ln x", "$\\dfrac{8}{\\sqrt{x}}$", [
-            { t: "$\\dfrac{2}{\\sqrt{x}}$", fb: "Tu as oublié le cube sur le 2 : $(2\\sqrt{x})^{3} = 8x\\sqrt{x}$, donc la borne obtenue est $\\frac{8}{\\sqrt{x}}$ (et $\\frac{2}{\\sqrt{x}}$ ne sort pas de l’encadrement admis).", erreur: "2 au lieu de 2ᵏ dans la majoration" },
+            { t: "$\\dfrac{2}{\\sqrt{x}}$", fb: "Tu as oublié le cube sur le 2 : $(2\\sqrt{x})^{3} = 8x\\sqrt{x}$, donc la borne obtenue est $\\frac{8}{\\sqrt{x}}$ (et $\\frac{2}{\\sqrt{x}}$ n’est pas ce que donne l’encadrement admis).", erreur: "2 au lieu de 2ᵏ dans la majoration" },
             { t: "$8\\sqrt{x}$", fb: "Tu as divisé par $x$ au lieu de $x^{2}$ : $\\frac{8x\\sqrt{x}}{x^{2}} = \\frac{8}{\\sqrt{x}}$. $8\\sqrt{x}$ est un majorant vrai, mais il tend vers $+\\infty$ : il ne permet pas de conclure.", erreur: "mauvaise puissance de x au dénominateur" },
           ]),
           qcm(h, "Que vaut la limite quand $x \\to +\\infty$ ?", "l’encadrement et le théorème des gendarmes", "$0$", [
