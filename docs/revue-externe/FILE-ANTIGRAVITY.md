@@ -47,6 +47,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 10 | Ondes mécaniques progressives périodiques | `ondes-periodiques` | `antigravity/relecture-ondes-periodiques` | fait | 73 | Relecture à l'aveugle sur `ffa2053e` (31 étapes bureau/mobile + 2 étapes SVT relues dans le code + 8 gabarits d'exercices) : 5 bloquants, 8 à corriger, 3 à discuter (16 constats). |
 | 11 | Équations différentielles | `equations-differentielles` | `antigravity/relecture-equations-differentielles` | fait | 74 | Relecture à l'aveugle sur `ffa2053e` (35 étapes bureau/mobile + 6 gabarits d'exercices) : 5 bloquants, 6 à corriger, 3 à discuter (14 constats). |
 | 12 | Fonction réciproque, Rolle et accroissements finis | `reciproque` | `antigravity/relecture-reciproque` | fait | 75 | Relecture à l'aveugle sur `ffa2053e` (40 étapes bureau/mobile + 10 gabarits d'exercices) : 5 bloquants, 9 à corriger, 4 à discuter (18 constats). |
+| 13 | Génétique des populations | `genetique-populations` | `antigravity/relecture-genetique-populations` | à faire | | |
 
 ## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
