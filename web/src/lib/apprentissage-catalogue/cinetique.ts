@@ -78,8 +78,8 @@ export const CINETIQUE: CatalogueLecon = {
     "bac-2a": { capacites: C_TABLEAU, juste: 0, options: [{ t: "1,0 × 10−3 mol", e: "aucune" }, { t: "1,0 × 10−2 mol", e: "cin.concentration-quantite" }, { t: "2,0 × 10−3 mol", e: "cin.coefficient-oublie" }] },
     "bac-2b": { capacites: C_DEF, juste: 0, options: [{ t: "la durée au bout de laquelle x a", e: "aucune" }, { t: "la durée totale de la transforma", e: "cin.demi-moitie-duree" }, { t: "la durée où chaque réactif est d", e: "cin.demi-demivie" }] },
     "bac-2c": { capacites: C_SIGMA, juste: 0, options: [{ t: "0,17 S.m⁻¹", e: "aucune" }, { t: "0,125 S.m⁻¹", e: "cin.g0-sur-2" }, { t: "0,08 S.m⁻¹", e: "cin.variation-seule" }] },
-    q1: { capacites: C_DEF, juste: 0, options: [{ t: "t1/2 se lit à xf/2, pas à la moi", e: "aucune" }, { t: "aucune : t1/2 est la moitié de l", e: "cin.demi-moitie-duree" }, { t: "t1/2 se lit quand chaque réactif", e: "cin.demi-demivie" }] },
-    q2: { capacites: C_VDEF, juste: 0, options: [{ t: "il manque la division par V", e: "aucune" }, { t: "il fallait prendre x(20 min), pa", e: "cin.vitesse-hauteur" }, { t: "aucune : v est la pente de x(t)", e: "cin.vitesse-sans-volume" }] },
+    q1: { capacites: C_DEF, juste: 0, options: [{ t: "t1/2 se lit à xf/2, pas à la moi", e: "aucune" }, { t: "aucune erreur : t1/2 est la moit", e: "cin.demi-moitie-duree" }, { t: "t1/2 se lit quand chaque réactif", e: "cin.demi-demivie" }] },
+    q2: { capacites: C_VDEF, juste: 0, options: [{ t: "il manque la division par V", e: "aucune" }, { t: "il fallait prendre x(20 min), pa", e: "cin.vitesse-hauteur" }, { t: "aucune erreur : v est la pente d", e: "cin.vitesse-sans-volume" }] },
   },
   gabarits: {
     "cin-redox": {
