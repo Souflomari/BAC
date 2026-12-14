@@ -357,8 +357,7 @@ const STEPS=[
 {cle:'bac-2-fin',beat:8,scene:'etude',set:Z('bac23',{tt:'q1c',asy:1}),d:1,sujet:'lim f(x)/x par développement du carré',
   text:['La question 1-c donne la limite en 0⁺ : f tend vers −∞.',{t:`Que vaut ${M(limI+'\\dfrac{(1-\\ln x)^2}{x}','lim (1 − ln x)²/x')} ?`,fort:true}],
   html:ENO23([`c) (0,5) Déduire que ${M(lim0+'f(x)=-\\infty','lim f(x) = −∞')}, puis donner une interprétation géométrique du résultat.`]),
-  deriv:[{tex:lim0+'f(x)=-\\infty',alt:'lim f(x) = −∞',r:'1-c : la droite x = 0 est asymptote verticale.'},
-    {tex:'\\dfrac{f(x)}{x}=\\dfrac{(1-\\ln x)^{2}}{x}+\\dfrac2x-\\dfrac{2}{x^{2}}',alt:'f(x)/x = (1 − ln x)²/x + 2/x − 2/x²',r:'Pour x > 0.'}],
+  deriv:[{tex:'\\dfrac{f(x)}{x}=\\dfrac{(1-\\ln x)^{2}}{x}+\\dfrac2x-\\dfrac{2}{x^{2}}',alt:'f(x)/x = (1 − ln x)²/x + 2/x − 2/x²',r:'Pour x > 0.'}],
   pari:{...VF([
     ['0',true,`Oui : (1 − ln ${x_})²/${x_} = 1/${x_} − 2(ln ${x_})/${x_} + (ln ${x_})²/${x_}, et chaque terme tend vers 0.`],
     ['+∞',false,`Tu as fait l’emporter (1 − ln ${x_})². Développe le carré : chaque terme est un quotient qui tend vers 0.`,`Développe : 1/${x_} − 2(ln ${x_})/${x_} + (ln ${x_})²/${x_}. Que vaut chaque terme ?`],

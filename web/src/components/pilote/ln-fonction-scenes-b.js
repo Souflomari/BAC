@@ -46,7 +46,7 @@ const LIST = {
     tis: { sf: ["Plus haut que 1000 ?", "ln est strictement croissante"], zero: ["Quand *x* tend vers 0⁺", "ln *x* = −ln(1/*x*)"], tab: ["La courbe de ln", "continue, strictement croissante"], rap: ["Un rappel", "la courbe de ln"] },
     fen: () => W_LN, xl: "*x*", yl: "*y*",
     courbes: [COURBE(LN, { dom: lnDom })],
-    pts: T.PTS_SF.map((q) => ({ x: q.x, y: q.y, lab: `(${q.x} ; ${fr(q.y, 2)})`, bas: q.n < 3 })),
+    pts: T.PTS_SF.map((q) => ({ x: q.x, y: q.y, lab: `(${q.x} ; ${fr(q.y, 2)})`, bas: true })),
     asys: [{ v: 0, lab: "*x* = 0", vis: "asy" }],
     fleches: [FLE(7.4, LN(7.4) + 0.12, 8.9, LN(8.9) + 0.12, "+∞", { vis: "fl", lx: -30, ly: -26, ancre: "end" }), FLE(0.1, LN(0.1) + 0.25, 0.045, LN(0.045) + 0.1, "−∞", { vis: "fm", lx: 26, ly: 10, ancre: "start" })],
   },
@@ -89,7 +89,7 @@ const LIST = {
     tis: { t: ["En 0⁺", "*x* ln *x*"] },
     fen: () => FEN(-0.1, 1.5, -0.5, 0.7), xl: "*x*", yl: "*y*",
     courbes: [COURBE((x) => x * LN(x), { dom: [1e-6, Infinity] })],
-    pts: [{ x: 0, y: 0, lab: "(0 ; 0)", bas: true, creux: true }],
+    pts: [{ x: 0, y: 0, lab: "(0 ; 0)", creux: true }],
   },
   lnu1: { tis: { t: ["ln d’une fonction", "*f*(*x*) = ln(*x*^{2} + 1)"] }, fen: () => FEN(-4, 4, -1, 3), xl: "*x*", yl: "*y*", courbes: [COURBE(T.FN_U1)] },
   lnu2: {
