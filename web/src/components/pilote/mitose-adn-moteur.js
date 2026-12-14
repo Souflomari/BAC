@@ -378,7 +378,7 @@ const STEPS = [
       ["Réciter les quatre phases dans l’ordre", "Réciter le cours ne répond pas à la question : il faut exploiter le document. Compte d’abord ce que montre chaque cellule."],
       ["Lire d’abord la courbe, puis les cellules", "La courbe ne distingue pas la prophase et la métaphase : toutes deux sont sur le palier haut. Les cellules, si. Commence par elles."]]) } },
 { cle: "bac-lignes", beat: 10, scene: "bac", set: { doc: 1, e1: 1, e2: 0, ex2: 0 }, ctl: "lignes", sujet: "nommer une phase et situer une cellule",
-  text: [`Question 1 : nomme la phase de chaque cellule, en justifiant (barème indicatif : ${bar(BAREME[0] / 3)} par cellule).`, "Voici les lignes de la copie."],
+  text: [`Question 1 : nomme la phase de chaque cellule, en justifiant (barème indicatif : ${bar(BAREME[0] / 3)} par cellule).`],
   deriv: [
     { tex: "", alt: `a : ${2 * BAC_N} chromosomes à 2 chromatides, épars dans la cellule : prophase`, h: `<b>a</b> : ${2 * BAC_N} chromosomes à 2 chromatides, épars dans la cellule : <b>prophase</b>`, r: `Les chromosomes sont visibles, mais pas encore alignés : prophase. (${bar(BAREME[0] / 3)} indicatif)` },
     { tex: "", alt: `b : ${2 * BAC_N} chromosomes à 2 chromatides, centromère sur la plaque : métaphase`, h: `<b>b</b> : ${2 * BAC_N} chromosomes à 2 chromatides, centromère sur la plaque : <b>métaphase</b>`, r: `Des chromosomes à deux chromatides alignés sur la plaque : métaphase. (${bar(BAREME[0] / 3)} indicatif)` },
