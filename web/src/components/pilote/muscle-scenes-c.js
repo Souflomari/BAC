@@ -78,7 +78,7 @@ export function scenesC(ctx, O, FIN) {
   });
 
   /* ---------- les voies et le type d'effort : l'axe des durées ---------- */
-  const VX0 = 90, VXW = 820, VYA = 330;
+  const VX0 = 90, VXW = 820, VYA = 345;
   scene("voies", {
     p: { zones: 0, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: "", tit: "", sub: "" },
     build(g) {
@@ -86,22 +86,22 @@ export function scenesC(ctx, O, FIN) {
       this.zs = TYPES_EFFORT.map((t, i) => {
         const gz = E("g", {}, g), x = VX0 + t.de * VXW, w = (t.a - t.de) * VXW;
         const r = E("rect", { x, y: VYA + 34, width: w, height: 92, class: i === 1 ? "cell" : i === 0 ? "reg f-a" : "reg f-b" }, gz);
-        const nm = t.nom.map((l, j) => fx(gz, x + w / 2, VYA + 70 + j * 26, l, "t-lab2 s-ink", "middle"));
-        const vl = t.voie.split(", ").map((l, j, a) => fx(gz, x + w / 2, VYA + 214 + j * 26, l, "t-lab s-a", "middle"));
+        const nm = t.nom.map((l, j) => fx(gz, x + w / 2, VYA + 70 + j * 32, l, "t-lab2 s-ink", "middle"));
+        const vl = t.voie.split(", ").map((l, j, a) => fx(gz, x + w / 2, VYA + 214 + j * 32, l, "t-lab s-a", "middle"));
         return { g: gz, r, nm, vl };
       });
       this.axe = E("line", { x1: VX0, x2: VX0 + VXW, y1: VYA, y2: VYA, class: "k-ink", "stroke-width": 2.6 }, g);
       this.tk = AXE_DUREES.map(([s, l]) => { const x = VX0 + logPos(s) * VXW; return { l: E("line", { x1: x, x2: x, y1: VYA - 8, y2: VYA + 8, class: "k-ink", "stroke-width": 2 }, g), t: fx(g, x, VYA - 16, l, "t-tick s-dim", "middle") }; });
-      this.titAxe = fx(g, VX0 + VXW, VYA + 286, "durée de l’effort, échelle logarithmique", "t-tick s-dim", "end");
+      this.titAxe = fx(g, VX0 + VXW, VYA + 300, "durée de l’effort, échelle logarithmique", "t-tick s-dim", "end");
       // le curseur
       this.cur = E("g", {}, g);
       E("line", { x1: 0, x2: 0, y1: -36, y2: 12, class: "k-a", "stroke-width": 4 }, this.cur);
       this.curT = fx(this.cur, 0, -44, "", "t-lab2 s-a", "middle");
       // les deux marques « pour aller plus loin »
       const marque = (s, lignes, ancre, dx, hh) => {
-        const gm = E("g", {}, g), x = VX0 + logPos(s) * VXW, y0 = VYA - 188 + hh, yb = y0 + (lignes.length - 1) * 24 + 10;
+        const gm = E("g", {}, g), x = VX0 + logPos(s) * VXW, y0 = VYA - 215 + hh, yb = y0 + (lignes.length - 1) * 32 + 10;
         E("line", { x1: x, x2: x, y1: yb, y2: VYA - 8, class: "k-dim", "stroke-width": 2.4 }, gm);
-        lignes.forEach((l, j) => fx(gm, x + dx, y0 + j * 24, l, j === lignes.length - 1 ? "t-sous s-dim" : "t-lab s-ink", ancre));
+        lignes.forEach((l, j) => fx(gm, x + dx, y0 + j * 32, l, j === lignes.length - 1 ? "t-sous s-dim" : "t-lab s-ink", ancre));
         return gm;
       };
       this.g15 = marque(T_PCR, ["réserve de phosphocréatine :", `environ ${T_PCR} s`, "pour aller plus loin"], "start", VX0 - (VX0 + logPos(T_PCR) * VXW), 24);
@@ -163,7 +163,7 @@ export function scenesC(ctx, O, FIN) {
     { x: 300, y: 410, w: 230, h: 84, l: ["respiration", "cellulaire"] },
     { x: 640, y: 290, w: 130, h: 78, l: ["ATP"] },
     { x: 590, y: 130, w: 230, h: 78, l: ["phosphocréatine"] },
-    { x: 830, y: 290, w: 150, h: 78, l: ["contraction"] },
+    { x: 820, y: 290, w: 170, h: 78, l: ["contraction"] },
   ];
   const ctr = (b) => [b.x + b.w / 2, b.y + b.h / 2];
   scene("bilan", {
@@ -177,7 +177,7 @@ export function scenesC(ctx, O, FIN) {
         { e: fl("M226 329L300 230"), need: 2 }, { e: fl("M226 329L300 450"), need: 3 },
         { e: fl("M530 212L640 312"), need: 4 }, { e: fl("M530 452L640 346"), need: 4 },
         { e: E("path", { d: "M705 208V290", class: "k-ink nofill", "stroke-width": 3, "marker-end": "url(#arw)", "marker-start": "url(#arw)" }, g), need: 5 },
-        { e: fl("M770 329H830"), need: 6 },
+        { e: fl("M770 329H820"), need: 6 },
       ];
       this.o2 = { e: fl("M300 522L300 500", "k-dim"), t: fx(g, 190, 548, "O₂", "t-lab2 s-ink", "start") };
       this.ch = { e: fl("M905 368V430", "k-dim"), t: fx(g, 905, 462, "chaleur", "t-lab s-ink", "middle") };

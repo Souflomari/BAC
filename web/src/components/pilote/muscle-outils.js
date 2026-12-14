@@ -128,9 +128,9 @@ export const D_MAX = 10800, D_MIN = 1;
 export const logPos = (s) => Math.log10(Math.max(D_MIN, s)) / Math.log10(D_MAX);       // 0 à 1 le long de l'axe
 // les trois types d'effort : QUALITATIFS. Les bornes (en position le long de l'axe) servent au dessin seul : aucun seuil n'est affiché.
 export const TYPES_EFFORT = [
-  { id: "bref", nom: ["effort bref", "et intense"], voie: "phosphocréatine", de: 0, a: 0.27 },
-  { id: "moyen", nom: ["effort intense", "de durée moyenne"], voie: "plusieurs voies, aux parts qui changent", de: 0.27, a: 0.57 },
-  { id: "long", nom: ["effort modéré", "et prolongé"], voie: "respiration", de: 0.57, a: 1 },
+  { id: "bref", nom: ["effort bref", "et intense"], voie: "phosphocréatine", de: 0, a: 0.25 },
+  { id: "moyen", nom: ["effort intense", "de durée moyenne"], voie: "plusieurs voies, aux parts qui changent", de: 0.25, a: 0.58 },
+  { id: "long", nom: ["effort modéré", "et prolongé"], voie: "respiration", de: 0.58, a: 1 },
 ];
 // la voie dominante de la catégorie « moyen » n'est pas sourcée (plan §9.3) : aucun gabarit ne la tire comme réponse.
 export const DOMINANTE_TIREE = TYPES_EFFORT.filter((t) => t.id !== "moyen");

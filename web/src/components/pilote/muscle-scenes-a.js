@@ -65,7 +65,7 @@ export function scenesA(ctx, O) {
       if (p.jeu === "freq" && p.tri > 0.5) lay = [[118, 100], [268, 100], [418, 100]];
       else if (p.jeu === "fatigue") lay = [[125, 150], [325, 150]];
       else lay = [[130, 330]];
-      const marge = p.jeu === "secousse" ? 78 : 12;
+      const marge = p.jeu === "secousse" ? 92 : 12;
       const noms = p.jeu === "fatigue" ? ["muscle rouge", "muscle pâle"] : ["a", "b", "c"].map((x) => `(${x})`);
       this.cad.forEach((c, i) => {
         const L = lay[i]; show(c.g, L ? 1 : 0); if (!L) return;
@@ -94,8 +94,8 @@ export function scenesA(ctx, O) {
         const ph = phases(), ok = p.jeu === "secousse" && p.ph > 0.01;
         const segs = [[T0, ph.debut], [ph.debut, ph.pic], [ph.pic, ph.fin]];
         c.ph.forEach((e, j) => { show(e, ok ? p.ph : 0); if (ok) { const [a, b] = segs[j]; let d = ""; for (let q = 0; q <= 24; q++) { const t = a + ((b - a) * q) / 24; d += `${q ? "L" : "M"}${f1(X(t))} ${f1(Y(tension(t, [T0])))}`; } e.setAttribute("d", d); } });
-        c.br.forEach((e, j) => { show(e, ok ? p.ph : 0); if (ok) { const [a, b] = segs[j], y = yb + 14 + (j === 1 ? 24 : 0); e.setAttribute("d", `M${f1(X(a) + 2)} ${y - 6}V${y}H${f1(X(b) - 2)}V${y - 6}`); } });
-        c.phT.forEach((e, j) => { show(e, ok ? p.ph : 0); if (ok) { const [a, b] = segs[j], y = yb + 38 + (j === 1 ? 24 : 0); e.setAttribute("x", f1(j === 0 ? X(a) + 22 : (X(a) + X(b)) / 2)); e.setAttribute("y", f1(y)); } });
+        c.br.forEach((e, j) => { show(e, ok ? p.ph : 0); if (ok) { const [a, b] = segs[j], y = yb + 14 + (j === 1 ? 32 : 0); e.setAttribute("d", `M${f1(X(a) + 2)} ${y - 6}V${y}H${f1(X(b) - 2)}V${y - 6}`); } });
+        c.phT.forEach((e, j) => { show(e, ok ? p.ph : 0); if (ok) { const [a, b] = segs[j], y = yb + 42 + (j === 1 ? 34 : 0); e.setAttribute("x", f1(j === 0 ? X(a) + 22 : (X(a) + X(b)) / 2)); e.setAttribute("y", f1(y)); } });
         // le nom du régime (tri) ou du muscle (fatigue) ; (a) (b) (c)
         const rg = { isolées: "secousses isolées", imparfait: "tétanos imparfait", parfait: "tétanos parfait" };
         const tri = p.jeu === "freq" && p.tri > 0.5;

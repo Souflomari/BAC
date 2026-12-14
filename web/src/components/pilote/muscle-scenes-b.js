@@ -50,7 +50,7 @@ export function scenesB(ctx, O) {
     // accolades et longueurs
     o.br = ["A", "Il", "Ir", "H"].map(() => E("path", { class: "k-ink nofill", "stroke-width": 2.6, "stroke-linejoin": "round" }, G));
     o.sum = fx(G, CX, 0, "", "t-lab2 s-ink", "middle");
-    o.tag = fx(G, 30, 0, "", "t-lab s-dim", "start");
+    o.tag = fx(G, 8, 0, "", "t-lab s-dim", "start");
     o.zN = [0, 1].map(() => fx(G, 0, 0, "strie Z", "t-lab s-ink", "middle"));
     o.nI = fx(G, 0, 0, "bande claire (I)", "t-lab s-ink", "middle");
     o.nA = fx(G, 0, 0, "bande sombre (A)", "t-lab s-ink", "middle");
@@ -74,7 +74,7 @@ export function scenesB(ctx, O) {
       this.rgBase = E("line", { class: "k-ink", "stroke-width": 2.4 }, this.rg);
       this.rgT = Array.from({ length: MODELE.L0 + 1 }, () => E("line", { class: "k-ink", "stroke-width": 1.6 }, this.rg));
       this.rgN = Array.from({ length: Math.floor(MODELE.L0 / 4) + 1 }, () => fx(this.rg, 0, 0, "", "t-tick s-dim", "middle"));
-      this.rgU = fx(this.rg, 0, 0, "graduations", "t-tick s-dim", "start");
+      this.rgU = fx(this.rg, 0, 0, "graduations", "t-tick s-dim", "end");
       // les repères à légender
       this.rp = LEG_SARC.map((_, i) => {
         const r = E("g", {}, g);
@@ -89,7 +89,7 @@ export function scenesB(ctx, O) {
       const p = this.p, cmp = clamp(p.cmp, 0, 1), rep = p.rep > 0.5;
       this.ti.set(p.tit, p.sub);
       // la disposition : un sarcomère seul, ou deux l'un sous l'autre
-      const cy0 = lerp(270, 208, cmp), cy1 = 410, vs = lerp(1, 0.62, cmp);
+      const cy0 = lerp(270, 208, cmp), cy1 = 428, vs = lerp(1, 0.62, cmp);
       const lab = clamp(p.lab, 0, 1), la = Math.max(lab, clamp(p.la, 0, 1));
       const dessiner = (o, c, cy, nom, premier) => {
         const s = sarcomere(c), X = (g) => CX + g * S, Y = (y) => cy + y * vs;
@@ -138,7 +138,7 @@ export function scenesB(ctx, O) {
       this.rgBase.setAttribute("x1", f1(rs.X(rs.s.zg))); this.rgBase.setAttribute("x2", f1(rs.X(rs.s.zd))); this.rgBase.setAttribute("y1", f1(ryb)); this.rgBase.setAttribute("y2", f1(ryb));
       this.rgT.forEach((e, j) => { const ok = j <= rs.s.L + 1e-6; show(e, ok ? 1 : 0); if (ok) { const x = rs.X(rs.s.zg + j), h = j % 4 === 0 ? 14 : 7; e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(ryb)); e.setAttribute("y2", f1(ryb + h)); } });
       this.rgN.forEach((t, j) => { const ok = j * 4 <= rs.s.L + 1e-6; show(t, ok ? 1 : 0); if (ok) { setFx(t, String(j * 4)); t.setAttribute("x", f1(rs.X(rs.s.zg + j * 4))); t.setAttribute("y", f1(ryb + 34)); } });
-      this.rgU.setAttribute("x", f1(rs.X(rs.s.zd) + 14)); this.rgU.setAttribute("y", f1(ryb + 6));
+      this.rgU.setAttribute("x", f1(rs.X(rs.s.zd))); this.rgU.setAttribute("y", f1(ryb - 12));
       // les bords de la bande sombre, à travers les deux sarcomères
       const g0 = r0.s, mes2 = clamp(p.mes, 0, 1) * cmp;
       this.guides.forEach((e, j) => { const x = r0.X(j ? g0.md : g0.mg); e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(r0.Y(-ZH) - 6)); e.setAttribute("y2", f1(r1.Y(ZH) + 6)); show(e, mes2); });
@@ -209,9 +209,9 @@ export function scenesB(ctx, O) {
       this.cT = fx(g, 940, 196, "centre du sarcomère →", "t-lab s-ink", "end");
       // les repères de `myofilaments`
       this.rp = LEG_MYOF.map((_, i) => { const r = E("g", {}, g), ld = E("line", { class: "k-dim", "stroke-width": 1.6, "stroke-dasharray": "3 3" }, r), ring = E("circle", { r: 17, class: "mu-rep" }, r), n = E("text", { class: "t-lab2 s-ink", "text-anchor": "middle", text: String(i + 1) }, r); return { g: r, ld, ring, n }; });
-      this.key = LEG_MYOF.map((l, i) => fx(g, 90 + (i % 2) * 450, 592 + Math.floor(i / 2) * 0, `${i + 1} · ${l.t}`, "t-lab s-ink", "start"));
+      this.key = LEG_MYOF.map((l, i) => fx(g, i < 3 ? 70 : 520, 582 + (i < 3 ? i : i - 3) * 31, `${i + 1} · ${l.t}`, "t-lab s-ink", "start"));
       // les quatre cases de `cycle-ordre`
-      this.cases = ORDRE.map((o, i) => { const c = E("g", {}, g); E("rect", { x: 60 + i * 225, y: 124, width: 210, height: 46, rx: 6, class: "cell" }, c); const n = fx(c, 74 + i * 225, 154, `${i + 1}`, "t-lab2 s-dim", "start"); const t = fx(c, 100 + i * 225, 154, "", "t-lab s-ink", "start"); return { g: c, t, n }; });
+      this.cases = ORDRE.map((o, i) => { const c = E("g", {}, g); const bx = 60 + (i % 2) * 450, by = 116 + Math.floor(i / 2) * 50; E("rect", { x: bx, y: by, width: 430, height: 42, rx: 6, class: "cell" }, c); const n = fx(c, bx + 14, by + 29, `${i + 1}`, "t-lab2 s-dim", "start"); const t = fx(c, bx + 44, by + 29, "", "t-lab s-ink", "start"); return { g: c, t, n }; });
     },
     render() {
       const p = this.p, k = clamp(p.k, 0, 4), ca = clamp(p.ca, 0, 1), tel = p.tete > 0.5;
@@ -225,7 +225,7 @@ export function scenesB(ctx, O) {
       for (let x = 0; x <= 28 * 34 + 20; x += 8) d += `${x > 0 ? "L" : "M"}${x} ${f1(yt + 3 * Math.sin(x / 17))}`;
       this.tropo.setAttribute("d", d); this.tropo.setAttribute("stroke-width", f1(lerp(7, 4, ca)));
       this.sites.forEach((s) => show(s, lerp(0.35, 1, ca)));
-      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 3) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 ? 1 : 0);
+      this.caT.setAttribute("x", 17 + 34 * (3 + 7 * 2) + 24); this.caT.setAttribute("y", Y_CH - 58); show(this.caT, ca > 0.5 ? 1 : 0);
       // la tête : inclinaison, hauteur du bout, selon k
       const tilt = k <= 1 ? -1 : k <= 2 ? lerp(-1, 1, k - 1) : k <= 3 ? 1 : lerp(1, -1, k - 3);
       const ecart = k <= 0 ? 1 : k <= 1 ? 1 - k : k <= 2 ? 0 : k <= 3 ? k - 2 : 1;
@@ -246,7 +246,7 @@ export function scenesB(ctx, O) {
       // les noms
       const ln = (i, tx, ty, x2, y2, dy) => { const o = this.noms[i]; o.t.setAttribute("x", f1(tx)); o.t.setAttribute("y", f1(ty)); o.l.setAttribute("x1", f1(tx)); o.l.setAttribute("y1", f1(ty + dy)); o.l.setAttribute("x2", f1(x2)); o.l.setAttribute("y2", f1(y2)); show(o.t, p.lab); show(o.l, p.lab); };
       const sx = (m) => ZX0 + decal + 51 + PAS * m, tx = (j) => ZX0 + decal + 17 + 34 * j;
-      ln(0, tx(3 + 14) - 36, 238, tx(3 + 14) - 4, Y_CH - 38, 6);
+      ln(0, tx(3 + 7) - 40, 238, tx(3 + 7) - 4, Y_CH - 38, 6);
       ln(1, 210, 392, 250, Y_CH + 24, -18);
       ln(2, 800, 392, sx(11), Y_CH + 27, -18);
       ln(3, 700, 470, (tel ? Jx : XB) + 14, 446, -22);

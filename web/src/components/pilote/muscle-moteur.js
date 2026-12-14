@@ -62,7 +62,7 @@ const INDICATIF = "(barème indicatif)";
 /* ---------- les étapes ---------- */
 const STEPS = [
 /* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "cycle", set: CY({ tete: 0, ca: 1, tit: "Ce qu’on sait déjà", sub: "un filament d’actine, un filament de myosine" }), sujet: "la réaction qui libère l’énergie qu’une cellule utilise",
+{ cle: "v-savoir", beat: 0, scene: "cycle", set: CY({ tete: 0, ca: 0, tit: "Ce qu’on sait déjà", sub: "un filament d’actine, un filament de myosine" }), sujet: "la réaction qui libère l’énergie qu’une cellule utilise",
   text: ["Une cellule musculaire se contracte : elle utilise pour cela l’énergie d’une réaction chimique.", { t: "Quelle réaction libère l’énergie qu’une cellule utilise directement ?", fort: true }],
   verifie: { reveal: [{ p: { eq: 1 }, d: 900 }], apres: { html: "Si cette réaction t’a échappé, la leçon sur la respiration et la fermentation la reprend pas à pas." }, ...VF([
     ["l’hydrolyse de l’ATP en ADP + Pi", true, "Oui : l’hydrolyse de l’ATP libère l’énergie que la cellule utilise directement ; la respiration, elle, sert à refaire l’ATP."],
@@ -70,7 +70,7 @@ const STEPS = [
     ["la synthèse de l’ATP à partir d’ADP + Pi", false, "Tu as inversé le sens de la réaction. La synthèse de l’ATP demande de l’énergie ; c’est son hydrolyse qui en libère.", "Dans quel sens la réaction libère-t-elle de l’énergie : de l’ATP vers ADP + Pi, ou l’inverse ?"]]) } },
 
 /* ===== 1. l'énigme ===== */
-{ cle: "rigidite", beat: 1, scene: "cycle", set: CY({ tete: 0, ca: 1, atp: 0, tit: "L’énigme", sub: "après la mort" }), sujet: "ce que devient un muscle privé d’ATP",
+{ cle: "rigidite", beat: 1, scene: "cycle", set: CY({ tete: 0, ca: 0, atp: 0, tit: "L’énigme", sub: "après la mort" }), sujet: "ce que devient un muscle privé d’ATP",
   text: ["Après la mort, les cellules ne régénèrent plus leur ATP.", { t: "Que deviennent les muscles ?", fort: true }],
   pari: { label: "Ton pari",
     apres: { html: "Les muscles deviennent raides : c’est la [[rigidite|rigidité cadavérique]]. <b>Trois questions restent ouvertes : qu’est-ce qui raccourcit dans un muscle ? pourquoi un muscle sans ATP se bloque-t-il au lieu de se relâcher ? comment un muscle vivant ne manque-t-il jamais d’ATP ?</b>" },
@@ -451,7 +451,7 @@ S.regVus = new Set(); S.fi = 0; S.dg = { c: 0, max: 0, fini: false };
 const resetS = () => { S.sch = { sarc: 0, myof: 0, bilan: 0, ordre: 0 }; S.ko = { sarc: new Set(), myof: new Set(), bilan: new Set(), ordre: new Set() }; S.regVus = new Set(); S.fi = 0; S.dg = { c: 0, max: 0, fini: false }; };
 let minuteur = 0;
 // les manipulations « légender » et « ranger » : un repère à la fois, l'élève choisit sa légende ; une légende fausse reçoit un indice et se grise
-function repere(id, scene, LEG, { ordre = false, fini, vide }) {
+function repere(id, scene, LEG, { ordre = false, fini, prop = "pl" }) {
   const items = () => (ordre ? ORDRE_AFFICHE.map((i) => LEG[i]) : [...LEG].sort((a, b) => a.t.localeCompare(b.t, "fr")));
   return {
     html: () => `<div class="ctl mu-ctl"><div class="mu-chips" role="group" aria-label="${ordre ? "Les quatre temps" : "Les légendes"}">${items().map((l) => `<button type="button" class="ctl-btn mu-chip" data-leg="${esc(l.t)}">${ty(l.t)}</button>`).join("")}</div></div><p class="ctl-note" id="${id}-fb" aria-live="polite"></p>`,
@@ -459,7 +459,7 @@ function repere(id, scene, LEG, { ordre = false, fini, vide }) {
       const sc = scenes[scene];
       const sync = (msg) => {
         const n = S.sch[id], f = n >= LEG.length;
-        sc.p.pl = n; sc.render();
+        sc.p[prop] = n; sc.render();
         root.querySelectorAll("[data-leg]").forEach((b) => { const t = b.dataset.leg, place = LEG.findIndex((l) => l.t === t) < n; b.disabled = f || place || S.ko[id].has(t); b.classList.toggle("mu-place", place); });
         $(`#${id}-fb`).innerHTML = ty((msg ? msg + "<br>" : "") + (f ? fini : `${ordre ? "Temps" : "Repère"} ${n + 1} sur ${LEG.length} : ${ordre ? "lequel vient ensuite ?" : "quelle légende ?"}`));
       };
@@ -483,7 +483,7 @@ async function rejouer() {
 const CTL = {
   sarc: repere("sarc", "sarcomere", LEG_SARC, { fini: "Les six repères sont légendés : c’est le schéma demandé au bac." }),
   myof: repere("myof", "cycle", LEG_MYOF, { fini: "Le filament fin : actine, tropomyosine, troponine. Le filament épais : des molécules de myosine, dont les têtes dépassent." }),
-  bilan: repere("bilan", "bilan", LEG_BILAN, { fini: "La partie muscle du schéma de synthèse est légendée." }),
+  bilan: repere("bilan", "bilan", LEG_BILAN, { prop: "nm", fini: "La partie muscle du schéma de synthèse est légendée." }),
   ordre: repere("ordre", "cycle", ORDRE, { ordre: true, fini: "Ce cycle est le schéma du mécanisme demandé au bac." }),
   // freq : l'élève augmente la fréquence, par boutons ou par le curseur ; le nom du régime n'est jamais écrit ici
   freq: { html: () => `<div class="ctl mu-ctl"><label class="mu-cur" for="mu-fcur">Fréquence des stimulations<input id="mu-fcur" type="range" min="0" max="${FREQS.length - 1}" step="1" value="0"></label><button type="button" class="ctl-btn" id="mu-fup">Fréquence plus haute</button><button type="button" class="ctl-btn alt" id="mu-fdown">Plus basse</button></div><p class="ctl-note" id="mu-ffb" aria-live="polite"></p>`,
