@@ -46,7 +46,7 @@ export function jeuPlan(ctx, O, D) {
       /* le solide */
       t.bloc = E("g", {}, t.plan);
       E("rect", { x: -BW / 2, y: -BH / 2, width: BW, height: BH, rx: 5, class: "cell k-ink", "stroke-width": 3.5 }, t.bloc);
-      t.nom = lab(t.bloc, -BW / 2 + 10, BH / 2 - 14, "", "nw-l s-ink", "start", 22); t.nom.style.fontSize = "24px"; t.nom.__fs = 24;
+      t.nom = lab(t.bloc, -14, BH / 2 + 28, "", "nw-l s-ink", "end", 24); t.nom.style.fontSize = "24px"; t.nom.__fs = 24;   // le nom du solide : sous son bord, à gauche de la droite de P⃗ (dans le solide, il touchait cette droite)
       /* la chronophotographie */
       t.chr = E("g", {}, t.plan);
       t.cd = []; for (let i = 0; i <= 10; i++) t.cd.push(E("circle", { r: 6, class: "s-ink" }, t.chr));
@@ -114,6 +114,9 @@ export function jeuPlan(ctx, O, D) {
       const C0 = pt(sFrac), Gc = [C0[0] + nn[0] * BH / 2, C0[1] + nn[1] * BH / 2];
       t.bloc.setAttribute("transform", `translate(${Gc[0].toFixed(1)} ${Gc[1].toFixed(1)}) rotate(${(-sm * al).toFixed(2)})`);
       setFx(t.nom, p.nom || "");
+      const court = String(p.nom || "").length <= 3;   // « (S) » tient dans le solide, en bas à gauche ; un nom long se pose sous le solide
+      t.nom.setAttribute("text-anchor", court ? "start" : sm > 0 ? "start" : "end");   // sous le solide, du côté où la droite de P⃗ ne passe pas (elle s'incline vers le bas du plan)
+      if (court) setT(t.nom, -BW / 2 + 10, BH / 2 - 14); else setT(t.nom, sm > 0 ? 14 : -14, BH / 2 + 28);
       // les repères imprimés d'un sujet
       const sj = p.sujet;
       Object.values(t.ptsL).forEach((o) => { o.tick.style.opacity = 0; o.txt.style.opacity = 0; });
@@ -131,7 +134,7 @@ export function jeuPlan(ctx, O, D) {
       const RNv = mg * cosD(al) * kf;
       t.Na.set(Gc[0], Gc[1], Gc[0] + nn[0] * RNv * na, Gc[1] + nn[1] * RNv * na); t.Na.g.style.opacity = na;
       setT(t.Nl, Gc[0] + nn[0] * RNv * na + nn[0] * 30 + 18, Gc[1] + nn[1] * RNv * na + nn[1] * 30); t.Nl.style.opacity = na > 0.97 ? 1 : 0;
-      const fL = kf * p.fv * fa;
+      const fL = p.fv > 0 ? Math.max(kf * p.fv * fa, 46 * fa) : 0;   // longueur minimale : une f⃗ très courte reste une flèche lisible (la valeur est écrite dans le sous-titre ; seule la longueur est relevée)
       const f0 = [Gc[0], Gc[1]];   // toutes les forces partent de G ; f⃗ (fine, tête petite) et F⃗ (épaisse, grosse tête) se distinguent par le trait, pas par le point de départ
       t.fa.set(f0[0], f0[1], f0[0] + dirf[0] * fL, f0[1] + dirf[1] * fL, 11); t.fa.g.style.opacity = fa > 0 && p.fv > 0 ? fa : 0;
       /* l'étiquette suit le bout de SA flèche, même courte : un peu au-delà de la pointe, sur la droite de la flèche */
@@ -170,7 +173,8 @@ export function jeuPlan(ctx, O, D) {
       const ilp = sj === "22r" ? 26 : sj ? -28 : 10;   // sur une figure de sujet, l'axe est sur le plan : son nom passe sous le plan, loin du solide et de ses forces
       setT(t.ril, O1[0] + ox[0] * AX + ox[0] * (sj === "22r" ? 10 : 18) + nn[0] * ilp, O1[1] + ox[1] * AX + ox[1] * (sj === "22r" ? 10 : 18) + nn[1] * ilp + 8);
       setT(t.rjl, O1[0] + nn[0] * (AX + 22) - sm * 16, O1[1] + nn[1] * (AX + 22) + 8);
-      setC(t.rO, O1[0], O1[1]); setT(t.rOl, O1[0] - ox[0] * 22 - nn[0] * 16, O1[1] - ox[1] * 22 - nn[1] * 16 + 9);
+      setC(t.rO, O1[0], O1[1]); const oO = surG ? BW / 2 + 26 : 22, oN = surG ? 12 : 16;   // solide en O : le nom se pose hors du solide, au-delà de son bord, du côté opposé à Ox
+      setT(t.rOl, O1[0] - ox[0] * oO - nn[0] * oN * (surG ? -1 : 1), O1[1] - ox[1] * oO - nn[1] * oN * (surG ? -1 : 1) + 9);
       const un = sj === "24r";
       setFx(t.ril, un ? "*i⃗*_{1}" : "*i⃗*"); setFx(t.rjl, un ? "*j⃗*_{1}" : "*j⃗*");
       setFx(t.rOl, sj ? "" : "O");

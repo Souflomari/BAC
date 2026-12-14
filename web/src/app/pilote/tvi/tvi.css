@@ -50,3 +50,11 @@
 /* l encadre admis ici est replie : le resume dit ce qu il contient, un clic l ouvre */
 .pilote[data-pilote="tvi"] .tv-admis summary { cursor: pointer; font-weight: 700; }
 .pilote[data-pilote="tvi"] .tv-admis p { margin: 8px 0 0; }
+
+/* téléphone : la copie du bilan est une scène de texte sur un écran presque vide ; le plancher de 11 px la laissait à 9 px.
+   Quatre lignes courtes (tvi-scenes-c.js) tiennent à 44 unités, soit 17 px réels. */
+@media (max-width: 639px) {
+  .pilote[data-pilote="tvi"] .tv-quiz .t-big2 { font-size: 44px; }
+  .pilote[data-pilote="tvi"] .tv-quiz .t-lab2 { font-size: 34px; }
+  .pilote[data-pilote="tvi"] .tv-quiz .t-sous { font-size: 32px; }
+}

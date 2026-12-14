@@ -28,8 +28,9 @@ scene("savoir", {
     this.qa = fx(this.qg, 520, 330, "+∞", "t-big2 s-a");
     const L = [["lim_{*x*→±∞} 1/*x*^{*n*} = 0", "pour un entier *n* ≥ 1"],
       ["lim_{*x*→+∞} *x*^{*n*} = +∞", "et en −∞ : +∞ si *n* est pair, −∞ si *n* est impair"],
-      ["lim_{*x*→0⁺} 1/*x* = +∞ ; lim_{*x*→0⁻} 1/*x* = −∞", "lim_{*x*→+∞} √*x* = +∞"]];
-    this.rs = L.map(([a, b], i) => { const rg = E("g", {}, g), y = 250 + i * 120; fx(rg, 500, y, a, "t-big2 s-ink", "middle"); fx(rg, 500, y + 38, b, "t-lab s-dim", "middle"); return rg; });
+      ["lim_{*x*→0⁺} 1/*x* = +∞ ; lim_{*x*→0⁻} 1/*x* = −∞", "lim_{*x*→+∞} √*x* = +∞", true]];
+    // la dernière ligne porte un indice : elle prend la taille des autres formules, pas celle d'une légende
+    this.rs = L.map(([a, b, grand], i) => { const rg = E("g", {}, g), y = 250 + i * 120 - (grand ? 20 : 0); fx(rg, 500, y, a, "t-big2 s-ink", "middle"); fx(rg, 500, y + (grand ? 54 : 38), b, grand ? "t-big2 s-ink" : "t-lab s-dim", "middle"); return rg; });
   },
   render() {
     const p = this.p;
@@ -96,6 +97,8 @@ const LIST = {
     courbes: [COURBE(FN.dom)], lec: null },
   quot: { titre: "Un quotient d’infinis", sous: "f(*x*) = (12*x*^{2} − *x*) / (4*x*^{2} + 5), en +∞", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.quot)], lec: null, asy: { h: QUOT.lim, tag: "", long: `asymptote horizontale *y* = ${ent(QUOT.lim)}` } },
+  rap: { titre: "Un rappel", sous: "f(*x*) = (10*x* + 7) / (2*x*^{2} − 3), en +∞", xl: "*x*", yl: "*y*",
+    courbes: [COURBE(FN.rap, { dom: [2, Infinity] })], lec: null },
   trou: { titre: "f(2) n’existe pas", sous: "f(*x*) = (*x*^{2} + *x* − 6) / (*x* − 2)", xl: "*x*", yl: "*y*",
     courbes: [COURBE(FN.trou)], lec: (x) => `f(${fr(x, 2)}) = ${fr(FN.trou(x), 2)}`, lecPos: "tr",
     hole: { x: TROU.a, y: TROU.lim, lab: "f(2) n’existe pas : un trou" }, eq: "f(*x*) = *x* + 3 pour *x* ≠ 2", eqPos: "br", lecSansEq: true },
@@ -126,7 +129,7 @@ const LIST = {
 Object.keys(LIST).forEach((k) => { if (!FIG[k]) throw new Error("lim : pas de fenêtre pour " + k); });
 
 /** l'encart de `trois` : √(x² + 4x) − x, gradué de 0 à 3, avec la droite y = 2 */
-const EB = { x0: 290, x1: 590, y0: 164, y1: 266, xmax: 1000, ymax: 3 };
+const EB = { x0: 236, x1: 490, y0: 196, y1: 300, xmax: 1000, ymax: 2.6 };
 
 scene("lim", {
   p: { f: "cuve", dz: 45, yz: 60, cb: 0, bd: 0, rp: 0, multi: 0, a: 0, gry: 1, np: 0, x1: 1, x2: 3, x3: 5, lect: 0, cur: 0, tt: 10, trou: 0, pt: 0, asy: 0, asyL: 0, ecart: 0, eq: 0, ll: 0 },
@@ -172,13 +175,14 @@ scene("lim", {
     E("rect", { x: EB.x0, y: EB.y0, width: EB.x1 - EB.x0, height: EB.y1 - EB.y0, class: "s-bg k-dim", "stroke-width": 1.6 }, this.en);
     const ex = (x) => EB.x0 + (EB.x1 - EB.x0) * x / EB.xmax, ey = (y) => EB.y1 - (EB.y1 - EB.y0) * y / EB.ymax;
     this.ex = ex; this.ey = ey;
-    [0, 1, 2, 3].forEach((v) => { E("line", { x1: EB.x0 - 5, x2: EB.x0, y1: ey(v), y2: ey(v), class: "k-dim" }, this.en); fx(this.en, EB.x0 - 9, ey(v) + 5, String(v), "t-tick s-dim", "end"); });
+    [0, 1, 2].forEach((v) => { E("line", { x1: EB.x0 - 5, x2: EB.x0, y1: ey(v), y2: ey(v), class: "k-dim" }, this.en); fx(this.en, EB.x0 - 9, ey(v) + 5, String(v), "t-tick s-dim", "end"); });
     fx(this.en, EB.x0, EB.y1 + 22, "0", "t-tick s-dim", "middle"); fx(this.en, EB.x1, EB.y1 + 22, ent(EB.xmax), "t-tick s-dim", "middle");
     let d = ""; for (let i = 0; i <= 120; i++) { const x = (EB.xmax * i) / 120; d += (i ? "L" : "M") + ex(x).toFixed(1) + " " + ey(FN.fi3(x)).toFixed(1); }
     this.enC = E("path", { d, class: "k-ink nofill", "stroke-width": 3 }, this.en);
     E("line", { x1: EB.x0, x2: EB.x1, y1: ey(2), y2: ey(2), class: "k-ink", "stroke-dasharray": "9 7", "stroke-width": 2 }, this.en);
-    fx(this.en, EB.x1 - 6, ey(2) - 10, "*y* = 2", "t-lab s-dim", "end");
-    fx(this.en, EB.x0, EB.y0 - 12, "*u*(*x*) = √(*x*^{2} + 4*x*) − *x*  (+∞ − ∞)", "t-lab2 s-ink lim-halo");
+    fx(this.en, EB.x1 + 10, ey(2) + 6, "*y* = 2", "t-lab s-dim", "start");
+    fx(this.en, EB.x0, EB.y0 - 46, "*u*(*x*) = √(*x*^{2} + 4*x*) − *x*", "t-lab2 s-ink lim-halo");
+    fx(this.en, EB.x0, EB.y0 - 20, "forme « +∞ − ∞ »", "t-lab s-dim lim-halo");
     this.enL = LECT.fi3.map((s, i) => fx(this.en, EB.x1 - 10, EB.y1 - 34 + i * 24, s, "t-lab s-ink", "end"));
   },
   /** le chemin de la courbe c dans la fenêtre W : une ligne par morceau, jamais à travers un pôle */

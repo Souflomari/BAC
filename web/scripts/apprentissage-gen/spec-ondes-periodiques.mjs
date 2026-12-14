@@ -38,7 +38,7 @@ export default {
     "cuve": q("C_CUVE", "-", "echelle-oubliee", "calcul-relations"),
     "montage-us": q("C_MONTAGE", "-", "recepteur-axe", "recepteur-axe"),
     "doc-diffraction": q("C_DOC", "-", "diff-faisceau-fin", "etalement-proche-lambda"),
-    "dispersif": q("C_DISP", "-", "disp-v-constante", "disp-attenue"),
+    "dispersif": q("C_DISP", "-", "disp-v-constante", "disp-v-constante"),
     "bac": q("C_BAC", "-", "cote-prise-pour-lambda", "valeur-plus-loin"),
     "bac2-n": q("C_BAC_N", "-", "demi-periode", "calcul-relations"),
     "bac2-v": q("C_BAC_V", "-", "mauvaise-conversion", "calcul-relations"),

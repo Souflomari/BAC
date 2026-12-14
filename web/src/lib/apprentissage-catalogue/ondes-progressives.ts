@@ -118,6 +118,7 @@ export const ONDES_PROGRESSIVES: CatalogueLecon = {
         "pente prise pour v": "ondes.retard-relation-fausse",
         "capteurs de part et d’autre de l’émetteur": "ondes.deux-trajets-un-seul",
         "capteurs à la même distance de la source": "ondes.capteurs-quelconques",
+        "distance prise depuis l’émetteur": "ondes.capteurs-quelconques",
       },
     },
     "ondes-deux-trajets": {

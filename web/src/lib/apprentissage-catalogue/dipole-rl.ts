@@ -86,7 +86,7 @@ export const DIPOLE_RL: CatalogueLecon = {
     "bac-2a": { capacites: ED, juste: 0, options: [{ t: "R1 i + r i + L di/dt = E", e: "aucune" }, { t: "R1 i + L di/dt = E", e: "rl.r-oubliee" }, { t: "R1 i + r i − L di/dt = E", e: "aucune" }] },
     "bac-2b": { capacites: CARAC, juste: 0, options: [{ t: "6/(3 × 103) = 2 × 10−3 H", e: "aucune" }, { t: "3 × 103/6 = 5 × 102 H", e: "aucune" }, { t: "1/(3 × 103) = 3,3 × 10−4 H", e: "aucune" }] },
     "bac-2c": { capacites: TAU, juste: 0, options: [{ t: "2 × 10−6 s : 1/|pente|", e: "aucune" }, { t: "5 × 105 s : la valeur de la pent", e: "aucune" }, { t: "2 × 10−3 s : 6 divisé par 3 × 10", e: "aucune" }] },
-    q1: { capacites: TAU, juste: 0, options: [{ t: "elle a oublié r : τ = L/(R + r)", e: "aucune" }, { t: "elle a inversé τ : τ = R/L = 167", e: "aucune" }, { t: "aucune : τ = L/R = 6,0 ms, car r", e: "aucune" }] },
+    q1: { capacites: TAU, juste: 0, options: [{ t: "elle a oublié r : τ = L/(R + r)", e: "aucune" }, { t: "elle a inversé τ : τ = R/L = 167", e: "aucune" }, { t: "aucune erreur : τ = L/R = 6,0 ms", e: "aucune" }] },
     q2: { capacites: CONT, juste: 0, options: [{ t: "un conducteur ohmique de résista", e: "aucune" }, { t: "un fil, sans aucune résistance é", e: "rl.r-oubliee" }, { t: "un interrupteur ouvert : il bloq", e: "aucune" }] },
     q3: { capacites: TAU, juste: 0, options: [{ t: "0,20 ms", e: "aucune" }, { t: "0,22 ms", e: "rl.r-oubliee" }, { t: "0,20 s", e: "inattention" }] },
   },
