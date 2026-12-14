@@ -341,7 +341,7 @@ const STEPS = [
 /* ===== 10. au bac ===== */
 { cle: "bac-qcm-g1", beat: 10, scene: "cycle", set: CY({ u: 0, chr: 0, vis: 1, lab: 3, hl: 0 }), sujet: "le chromosome en G₁",
   text: ["Un vrai item du bac : Sciences Physiques, rattrapage 2024, première partie, II (0,5 pt par couple).",
-    "« 2. Au cours de la phase G₁ de l'interphase, chaque chromosome est : a. monochromatidien condensé. b. monochromatidien non condensé. c. bichromatidien non condensé. d. bichromatidien condensé. »",
+    "<span class=\"ma-citation\">« 2. Au cours de la phase G₁ de l'interphase, chaque chromosome est : a. monochromatidien condensé. b. monochromatidien non condensé. c. bichromatidien non condensé. d. bichromatidien condensé. »</span>",
     { t: "Quel couple écris-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }], apres: { html: "Corrigé officiel (RR 34F) : (2, b), 0,5 pt." },
     ...VF([
@@ -351,7 +351,7 @@ const STEPS = [
       ["(2, d)", false, "Tu as pris le chromosome de G₁ pour celui de la métaphase, copié et condensé ; en G₁, il n’est ni l’un ni l’autre.", "Le X, c’est un chromosome à quel moment ?"]]) } },
 { cle: "bac-qcm-s", beat: 10, scene: "cycle", set: CY({ u: 1, chr: 0, vis: 1, lab: 3, hl: 0 }), sujet: "la fin de la phase S",
   text: ["Un autre item du même bloc : Sciences Physiques, rattrapage 2024, première partie, II (0,5 pt par couple).",
-    "« 4. A la fin de la phase S de l'interphase, les chromosomes sont : a. bichromatidiens et ne présentent pas des yeux de réplication. b. monochromatidiens et présentent des yeux de réplication. c. bichromatidiens et présentent des yeux de réplication. d. monochromatidiens et ne présentent pas des yeux de réplication. »",
+    "<span class=\"ma-citation\">« 4. A la fin de la phase S de l'interphase, les chromosomes sont : a. bichromatidiens et ne présentent pas des yeux de réplication. b. monochromatidiens et présentent des yeux de réplication. c. bichromatidiens et présentent des yeux de réplication. d. monochromatidiens et ne présentent pas des yeux de réplication. »</span>",
     { t: "Quel couple écris-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }], apres: { html: "Corrigé officiel (RR 34F) : (4, a), 0,5 pt." },
     ...VF([
@@ -361,7 +361,7 @@ const STEPS = [
       ["(4, d)", false, "Tu as cru que la phase S n’avait rien copié. À sa fin, chaque chromosome a deux chromatides.", "Que fait la phase S de l’ADN ?"]]) } },
 { cle: "bac-qcm-mitose", beat: 10, scene: "mitose", set: MI({ u: 0, nm: 0 }), sujet: "ce que permet la mitose",
   text: ["Un vrai item du bac : SVT, rattrapage 2020, première partie, II (0,5 pt par couple).",
-    "« 4. La mitose est une division qui permet : a. le brassage intrachromosomique suite au phénomène d'enjambement chromosomique ; b. la conservation du nombre des chromosomes chez les cellules filles en comparaison avec la cellule mère ; c. le passage d'une cellule mère diploïde à deux cellules filles haploïdes ; d. la séparation des chromosomes homologues lors de l'anaphase. »",
+    "<span class=\"ma-citation\">« 4. La mitose est une division qui permet : a. le brassage intrachromosomique suite au phénomène d'enjambement chromosomique ; b. la conservation du nombre des chromosomes chez les cellules filles en comparaison avec la cellule mère ; c. le passage d'une cellule mère diploïde à deux cellules filles haploïdes ; d. la séparation des chromosomes homologues lors de l'anaphase. »</span>",
     { t: "Quel couple écris-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { fd: 1, nm: 1 }, d: 1500 }, { p: { cnt: 1 }, d: 600 }], apres: { html: "Corrigé officiel (RR 32F) : (4, b), 0,5 pt." },
     ...VF([

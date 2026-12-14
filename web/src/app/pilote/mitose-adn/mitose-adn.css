@@ -87,3 +87,6 @@
   .pilote[data-pilote="mitose-adn"] .pilote-titre { white-space: normal; flex-wrap: wrap; row-gap: 2px; min-width: 0; }
   .pilote[data-pilote="mitose-adn"] .pilote-barre { min-width: 0; }
 }
+
+/* une question du bac citée en entier : plus compacte, pour que les options tiennent sous l'énoncé à 1280 × 800 */
+.pilote[data-pilote="mitose-adn"] .say:has(.ma-citation) { font-size: 0.9375rem; line-height: 1.32; margin-block: 6px; }
