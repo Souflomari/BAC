@@ -224,7 +224,7 @@ export function scenesA(ctx, O) {
       const cible = sups.length && gris > 0.5 && sel.length ? sups[0] : null;
       if (cible && JEU[cible].f[sel[0]] != null) { pn.dotSel.setAttribute("cx", X(sel[0]).toFixed(1)); pn.dotSel.setAttribute("cy", Y(JEU[cible].f[sel[0]]).toFixed(1)); show(pn.dotSel, 1); } else show(pn.dotSel, 0);
       // ---- les repères de moyenne : posés sur des lignes, les étiquettes sur trois rangées sans se toucher
-      const rangs = [[], [], []], ys = [148, 172, 196];
+      const rangs = [[], [], []], ys = [142, 174, 206];
       const tri = moys.map((k) => ({ k, x: X(MOY[k]) })).sort((a, b) => a.x - b.x);
       pn.mk.forEach((m, i) => {
         const o = tri[i];

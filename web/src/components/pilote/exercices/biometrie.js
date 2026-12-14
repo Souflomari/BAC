@@ -276,7 +276,7 @@ function polyTire(h, deux) {
   throw new Error("aucun polygone tiré");
 }
 const ex5 = {
-  id: "homogeneite", titre: "Homogène ou hétérogène", niveau: 2,
+  id: "homogeneite", titre: "La forme d’une courbe", niveau: 2,
   capacites: CAP(1, 2),
   erreurs: ["deux sommets lus comme un grand écart-type", "le milieu crée deux sommets", "toute variation prise pour un mélange", "un sommet pris pour une lignée pure prouvée", "effectif d’un sommet pris pour sa valeur"],
   gen(h) {

@@ -352,7 +352,7 @@ function finHTML() {
     ["histo-M", "le point d’une classe posé sur une borne", "l’exercice « Représenter une variation »"],
     ["moyenne-D", "la division par le nombre de valeurs", "l’exercice « Les paramètres de position »"],
     ["variance-D", "la variance prise pour l’écart-type", "l’exercice « Les paramètres de dispersion »"],
-    ["sommets", "deux sommets lus comme un grand écart-type", "l’exercice « Homogène ou hétérogène »"],
+    ["sommets", "deux sommets lus comme un grand écart-type", "l’exercice « La forme d’une courbe »"],
     ["efficace", "toute hausse prise pour une sélection efficace", "l’exercice « La sélection artificielle »"],
   ];
   const res = P3.map(([k]) => ctx.juste(k));
