@@ -116,6 +116,8 @@ scene("plan", {
       let pos = e.pos || "r"; if (pos === "r" && px > PLOT.x1 - 190) pos = "l";
       if (pos === "u") { at(o.t, px, py - 22); o.t.setAttribute("text-anchor", "middle"); }
       else if (pos === "d") { at(o.t, px, py + 40); o.t.setAttribute("text-anchor", "middle"); }
+      else if (pos === "ds") { at(o.t, px - 31, py + 40); o.t.setAttribute("text-anchor", "start"); }
+      else if (pos === "ur") { at(o.t, px + 14, py - 22); o.t.setAttribute("text-anchor", "start"); }
       else if (pos === "dr") { at(o.t, px + 12, py + 40); o.t.setAttribute("text-anchor", "start"); }
       else if (pos === "l") { at(o.t, px - 14, py - 12); o.t.setAttribute("text-anchor", "end"); }
       else { at(o.t, px + 14, py - 12); o.t.setAttribute("text-anchor", "start"); }
