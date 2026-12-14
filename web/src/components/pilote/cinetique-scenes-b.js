@@ -20,7 +20,7 @@
  */
 import {
   XMAX, X_AXE, T_FIN, TAU, TAU_CHAUD, T_DEMI, T_DEMI_CHAUD, X_DEMI, T1, TG0, TG1, T_TG1_PALIER, X4_MMOL, PROL_PENTE, POINTS,
-  T_PARI, xt, dxt, nH, nI, N_I, NI_DEMI, S10, S24, fr, V_ML,
+  T_PARI, xt, dxt, nH, nI, N_I, NI_DEMI, S10, S24, fr, V_ML, T_FROID, T_CHAUD,
 } from "./cinetique-outils";
 
 export function scenesB(ctx, O) {
@@ -63,25 +63,32 @@ export function scenesB(ctx, O) {
       lab(A, X1 + 8, Y0 + 56, "*t* (min)", "ci-l s-c", "end", 24);
       lab(A, X0 + 10, Y1 - 24, "*x* (mmol)", "ci-l s-c", "start", 24);
 
-      /* l'encart n(I⁻) : sous le palier, aligné sur l'axe des temps principal */
+      /* l'encart n(I⁻) : sous le palier, dans son cadre, avec sa propre échelle de temps (de 0 à T_FIN) ; la courbe x(t)
+         passe au-dessus de son bord haut (x = 1,5 mmol à 14 min) */
       const I = this.I = E("g", {}, A);
-      const IX0 = X(14), IX1 = X1, IY0 = 530, IY1 = 400;
+      const BX0 = X(14), BX1 = X1 + 10, BY0 = 362, BY1 = 548;
+      const IX0 = BX0 + 52, IX1 = BX1 - 110, IY0 = 516, IY1 = 408;
+      const Xi = this.Xi = (t) => IX0 + (t / T_FIN) * (IX1 - IX0);
       const Yi = this.Yi = (n) => IY0 - ((n - 35) / 5) * (IY0 - IY1);
-      E("rect", { x: IX0 - 6, y: IY1 - 44, width: IX1 - IX0 + 12, height: IY0 - IY1 + 62, class: "s-bg k-dim", "stroke-width": 1.5 }, I);
-      lab(I, IX0 + 4, IY1 - 18, "*n*(I^{−}) (mmol)", "ci-l s-ink", "start", 24);
-      L(I, "k-dim", 2, IX0, IY0, IX1, IY0); L(I, "k-dim", 2, IX0, IY0, IX0, IY1);
-      for (let n = 35; n <= 40; n++) { L(I, "k-dim", 1.5, IX0 - 5, Yi(n), IX0, Yi(n)); lab(I, IX0 - 9, Yi(n) + 6, fr(n, 0), "t-sous s-c", "end", 20); }
-      E("path", { d: chemin((t) => nI(t), 0, T_FIN, X, Yi), class: "k-ink nofill", "stroke-width": 3.5 }, I);
-      this.iL = L(I, "k-a", 2.5, IX0, Yi(NI_DEMI), X(T_DEMI), Yi(NI_DEMI), { "stroke-dasharray": "7 6" });
-      this.iT = lab(I, IX1 - 6, Yi(NI_DEMI) - 12, `*n*(I^{−}) = ${fr(NI_DEMI, 0)} mmol`, "ci-l s-a", "end", 24);
+      E("rect", { x: BX0, y: BY0, width: BX1 - BX0, height: BY1 - BY0, class: "s-bg k-dim", "stroke-width": 1.5 }, I);
+      lab(I, BX0 + 14, BY0 + 28, "*n*(I^{−}) (mmol)", "ci-l s-ink", "start", 24);
+      L(I, "k-dim", 2, IX0, IY0, IX1 + 10, IY0); L(I, "k-dim", 2, IX0, IY0, IX0, IY1 - 6);
+      for (let n = 35; n <= 40; n++) { L(I, "k-dim", 1.5, IX0 - 6, Yi(n), IX0, Yi(n)); if (n % 2 === 0) lab(I, IX0 - 12, Yi(n) + 7, fr(n, 0), "t-sous s-c", "end", 22); }
+      for (let t = 0; t <= T_FIN + 1e-9; t += 10) { L(I, "k-dim", 1.5, Xi(t), IY0, Xi(t), IY0 + 6); lab(I, Xi(t), IY0 + 26, fr(t, 0), "t-sous s-c", "middle", 22); }
+      lab(I, IX1 + 22, IY0 + 26, "*t* (min)", "ci-l s-c", "start", 22);
+      E("path", { d: chemin((t) => nI(t), 0, T_FIN, Xi, Yi), class: "k-ink nofill", "stroke-width": 3.5 }, I);
+      this.iL = E("g", {}, I);
+      L(this.iL, "k-a", 2.5, IX0, Yi(NI_DEMI), Xi(T_DEMI), Yi(NI_DEMI), { "stroke-dasharray": "7 6" });
+      L(this.iL, "k-a", 2.5, Xi(T_DEMI), Yi(NI_DEMI), Xi(T_DEMI), IY0, { "stroke-dasharray": "7 6" });
+      this.iT = lab(I, IX1, Yi(NI_DEMI) - 12, `*n*(I^{−}) = ${fr(NI_DEMI, 0)} mmol`, "ci-l s-a", "end", 24);
 
       /* la courbe à 40 °C et ses étiquettes (sous les autres tracés, pour que la verticale passe dessus) */
       this.cvG = E("path", { d: chemin((t) => xt(t, TAU_CHAUD), 0, T_FIN, X, Y, 200), class: "k-ink nofill", "stroke-width": 3.5, pathLength: 1000, "stroke-dasharray": "0 1000" }, A);
       this.cvH = E("path", { d: chemin(nH, 0, T_FIN, X, Y), class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "3 7", "stroke-linecap": "round" }, A);
       this.nhT = lab(A, X(1.2), Y(1.85), "*n*(H_{2}O_{2})", "ci-l s-ink", "start", 24);
       this.cv = E("path", { d: chemin((t) => xt(t), 0, T_FIN, X, Y, 200), class: "k-ink nofill", "stroke-width": 4, pathLength: 1000, "stroke-dasharray": "0 1000" }, A);
-      this.l20 = lab(A, X(14.5), Y(1.1), "20 °C", "ci-l s-ink", "start", 24);
-      this.l40 = lab(A, X(4.7), Y(1.6), "40 °C", "ci-l s-ink", "end", 24);
+      this.l20 = lab(A, X(14.5), Y(1.1), `${fr(T_FROID, 0)} °C`, "ci-l s-ink", "start", 24);
+      this.l40 = lab(A, X(4.7), Y(1.6), `${fr(T_CHAUD, 0)} °C`, "ci-l s-ink", "end", 24);
 
       this.pr = L(A, "k-dim", 2.5, X(0), Y(0), X(1), Y(1), { "stroke-dasharray": "8 7" });
       this.v8 = L(A, "k-dim", 2, X(T_PARI), Y0, X(T_PARI), Y1 + 20);
@@ -105,7 +112,7 @@ export function scenesB(ctx, O) {
       this.dxf = lab(A, X(T_DEMI) + 16, Y(X_DEMI) + 30, "*x*_{f}/2", "ci-l s-a", "start", 24);
       this.dt = lab(A, X(T_DEMI) + 10, Y0 - 14, "*t*_{1/2}", "ci-g s-a", "start", 30);
       this.d2 = L(A, "k-a", 3, X(T_DEMI_CHAUD), Y(X_DEMI), X(T_DEMI_CHAUD), Y0, { "stroke-dasharray": "9 6" });
-      this.d2t = lab(A, X(T_DEMI_CHAUD) + 10, Y0 - 14, "*t*_{1/2} à 40 °C", "ci-g s-a", "start", 28);
+      this.d2t = lab(A, X(T_DEMI_CHAUD) + 10, Y0 - 14, `*t*_{1/2} à ${fr(T_CHAUD, 0)} °C`, "ci-g s-a", "start", 28);
 
       /* ================= jeu g10 ================= */
       const G = this.G = E("g", {}, g);

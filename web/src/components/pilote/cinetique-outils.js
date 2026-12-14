@@ -37,6 +37,9 @@ export const N_I = 40;                   // mmol (excès)
 export const XMAX = N_H2O2;              // mmol
 export const TAU = 10;                   // min
 export const TAU_CHAUD = TAU / 3;        // min (à 40 °C, choix du modèle)
+export const T_FROID = 20;               // °C, la température du mélange de la leçon
+export const T_CHAUD = 40;               // °C, la température « plus chaud »
+export const T_PROMENADE = 20;           // min : l'instant à dépasser avec le curseur de `ralentit`
 export const T_FIN = 40;                 // min, la fenêtre de la figure
 export const X_AXE = 3.0;                // mmol, le haut de l'axe
 
@@ -80,10 +83,10 @@ export const INTERV_MAX = Math.max(...INTERV);
 
 /* ---------- les quatre béchers (premier bleu) ---------- */
 export const BECHERS = {
-  A: { T: 20, c: 1, i: 1, n0: N_H2O2, tau: TAU },
-  B: { T: 20, c: 2, i: 1, n0: 2 * N_H2O2, tau: TAU },
-  C: { T: 40, c: 2, i: 1, n0: 2 * N_H2O2, tau: TAU_CHAUD },
-  D: { T: 20, c: 1, i: 2, n0: N_H2O2, tau: TAU / 2 },
+  A: { T: T_FROID, c: 1, i: 1, n0: N_H2O2, tau: TAU },
+  B: { T: T_FROID, c: 2, i: 1, n0: 2 * N_H2O2, tau: TAU },
+  C: { T: T_CHAUD, c: 2, i: 1, n0: 2 * N_H2O2, tau: TAU_CHAUD },
+  D: { T: T_FROID, c: 1, i: 2, n0: N_H2O2, tau: TAU / 2 },
 };
 export const dureeBleu = (b) => bleu(1, b.n0, b.tau) * 60;   // s
 export const DUREE = Object.fromEntries(Object.entries(BECHERS).map(([k, b]) => [k, dureeBleu(b)]));
@@ -110,7 +113,7 @@ export const X_8 = xt(T_PARI);                           // 1,10 mmol
 export const T_SORTIE = X_AXE / PROL_PENTE;              // 18,2 min : le prolongement sort du cadre
 
 /* ---------- les chocs (nombres d'illustration) ---------- */
-export const CHOCS = { froid: { T: 20, chocs: 30, eff: 3 }, chaud: { T: 40, chocs: 31, eff: 12 } };
+export const CHOCS = { froid: { T: T_FROID, chocs: 30, eff: 3 }, chaud: { T: T_CHAUD, chocs: 31, eff: 12 } };
 export const N_TICS = 10;
 export const N_PAIRES = 17;                              // paires de voisins dans une loupe de 4 × 3 entités
 function repartir(total, n, max, rng, ordre) {

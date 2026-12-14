@@ -56,7 +56,7 @@ export const CINETIQUE: CatalogueLecon = {
     "exces-pari": { capacites: [], juste: null, options: [{ t: "au même instant que dans A", e: "aucune" }, { t: "plus tôt que dans A", e: "aucune" }, { t: "plus tard que dans A", e: "aucune" }] },
     chocs: { capacites: [], juste: null, options: [{ t: "aussi nombreux", e: "aucune" }, { t: "plus nombreux", e: "aucune" }, { t: "moins nombreux", e: "aucune" }] },
     "chocs-chaud": { capacites: C_CHOCS, juste: 0, options: [{ t: "plus de chocs, la même part effi", e: "aucune" }, { t: "autant de chocs, une plus grande", e: "cin.temperature-concentration-confondues" }, { t: "plus de chocs, une plus grande p", e: "cin.temperature-concentration-confondues" }] },
-    trempe: { capacites: C_TREMPE, juste: 0, options: [{ t: "pour ralentir assez la réaction", e: "aucune" }, { t: "pour détruire l’eau oxygénée qui", e: "cin.froid-detruit" }, { t: "pour arrêter définitivement la r", e: "cin.lente-arretee" }] },
+    trempe: { capacites: C_TREMPE, juste: 0, options: [{ t: "pour ralentir la réaction pendan", e: "aucune" }, { t: "pour détruire l’eau oxygénée enc", e: "cin.froid-detruit" }, { t: "pour arrêter la réaction de faço", e: "cin.lente-arretee" }] },
     tableau: { capacites: C_TABLEAU, juste: 0, options: [{ t: "x = 1·n(I₂)", e: "aucune" }, { t: "x = n(I₂)/2", e: "cin.coefficient-oublie" }, { t: "x = 2·n(I₂)", e: "cin.coefficient-oublie" }] },
     equivalence: { capacites: C_EQUIV, juste: 0, options: [{ t: "3,3 × 10−5 mol", e: "aucune" }, { t: "6,6 × 10−5 mol", e: "cin.demi-thiosulfate-oublie" }, { t: "1,3 × 10−4 mol", e: "cin.demi-thiosulfate-inverse" }] },
     points: { capacites: [], juste: null, options: [{ t: "sur le prolongement", e: "aucune" }, { t: "sous le prolongement", e: "aucune" }, { t: "au-dessus du prolongement", e: "aucune" }] },
@@ -72,8 +72,8 @@ export const CINETIQUE: CatalogueLecon = {
     methode: { capacites: C_METHODE, juste: 0, options: [{ t: "la conductance du mélange", e: "aucune" }, { t: "le volume de gaz dégagé", e: "cin.methode-inadaptee" }, { t: "la pression dans le récipient", e: "cin.methode-inadaptee" }] },
     sigma: { capacites: C_SIGMA, juste: 0, options: [{ t: "1,78 mS", e: "aucune" }, { t: "1,25 mS", e: "cin.g0-sur-2" }, { t: "1,06 mS", e: "cin.xf-non-divise" }] },
     bac: { capacites: C_LIRE, juste: 0, options: [{ t: "lire xf sur le palier", e: "aucune" }, { t: "lire x au point marqué de (T)", e: "cin.point-tangence" }, { t: "relever le milieu de l’axe des t", e: "cin.demi-moitie-duree" }] },
-    "bac-vf": { capacites: C_VF, juste: 0, options: [{ t: "faux : à 2 t1/2, x n’a pas encor", e: "aucune" }, { t: "faux : x atteint xf à 2 t1/2, ma", e: "cin.deux-demi-termine" }, { t: "vrai : la seconde moitié dure t1", e: "cin.deux-demi-termine" }] },
-    "bac-demi": { capacites: C_LIRE, juste: 0, options: [{ t: "24 h", e: "aucune" }, { t: "6 h", e: "cin.echelle-carreau" }, { t: "120 h", e: "cin.demi-moitie-duree" }] },
+    "bac-vf": { capacites: C_VF, juste: 0, options: [{ t: "x ralentit : à 2 t1/2, il n’a pa", e: "aucune" }, { t: "x vaut xf/2 à t1/2 : il vaut don", e: "cin.deux-demi-termine" }, { t: "la seconde moitié de x dure t1/2", e: "cin.deux-demi-termine" }] },
+    "bac-demi": { capacites: C_LIRE, juste: 1, options: [{ t: "6 h", e: "cin.echelle-carreau" }, { t: "24 h", e: "aucune" }, { t: "120 h", e: "cin.demi-moitie-duree" }] },
     "bac-v": { capacites: C_VT, juste: 0, options: [{ t: "1,3 × 10−2 mmol.L⁻¹.h⁻¹", e: "aucune" }, { t: "2,5 × 10−3 mmol.L⁻¹.h⁻¹", e: "cin.vitesse-sans-volume" }, { t: "3,4 × 10−2 mmol.L⁻¹.h⁻¹", e: "cin.vitesse-moyenne" }] },
     "bac-2a": { capacites: C_TABLEAU, juste: 0, options: [{ t: "1,0 × 10−3 mol", e: "aucune" }, { t: "1,0 × 10−2 mol", e: "cin.concentration-quantite" }, { t: "2,0 × 10−3 mol", e: "cin.coefficient-oublie" }] },
     "bac-2b": { capacites: C_DEF, juste: 0, options: [{ t: "la durée au bout de laquelle x a", e: "aucune" }, { t: "la durée totale de la transforma", e: "cin.demi-moitie-duree" }, { t: "la durée où chaque réactif est d", e: "cin.demi-demivie" }] },
@@ -94,7 +94,7 @@ export const CINETIQUE: CatalogueLecon = {
       },
     },
     "cin-facteurs": {
-      capacites: ["pc-pc 2.1.1.2", "pc-sm 2.1.1.2", "pc-svt 2.1.1.2", "pc-pc 2.1.2.6", "pc-sm 2.1.2.6", "pc-svt 2.1.2.7", "pc-svt 2.1.2.6", "pc-svt 2.1.2.12"], niveau: 1, optionsQcm: 4,
+      capacites: ["pc-pc 2.1.1.2", "pc-sm 2.1.1.2", "pc-svt 2.1.1.2", "pc-pc 2.1.2.6", "pc-sm 2.1.2.6", "pc-svt 2.1.2.7", "pc-svt 2.1.2.6", "pc-svt 2.1.2.12"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "variable non isolée": "cin.variable-non-isolee",
         "facteur confondu": "cin.facteur-confondu",

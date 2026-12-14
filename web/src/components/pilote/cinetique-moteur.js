@@ -16,6 +16,7 @@
 import { monterLecon } from "./noyau";
 import {
   fr, sciH, sciF, TN, TS, outilsCin,
+  T_FROID, T_CHAUD, T_PROMENADE, N_TICS,
   V_ML, V_L, N_H2O2, N_I, XMAX, T_FIN, T_DEMI, T_DEMI_CHAUD, T_MOITIE_AXE, T_MOITIE_FENETRE, T_TRIPLE, X_DEMI, TAU, TAU_CHAUD,
   NI_DEMI, NI_FIN, NI_FAUX_ZERO, NI_FAUX_COEF, NI_ZERO_A, xt, T1, TG0, TG1, T_TG1_PALIER, V0, V1, V1_SANS_V, V1_CORDE, RAPPORT_V,
   T_Q2, Q2, DUREE, T_PRELEV, V_PRELEV, C_THIO, VE_DOS, N_I2_PREL, FACTEUR_PREL, X4_MOL, N_I2_FAUX_1, N_I2_FAUX_2, X4_MMOL,
@@ -34,6 +35,7 @@ return monterLecon(root, (ctx) => {
 
   /* ---------- les nombres du texte, tous calculés ---------- */
   const vS = fr(V_ML, 0), v2S = fr(2 * V_ML, 0), vLS = fr(V_L, 3), xmS = fr(XMAX, 1), nIS = fr(N_I, 0), nHS = fr(N_H2O2, 1);
+  const degF = fr(T_FROID, 0), degC = fr(T_CHAUD, 0), nTics = fr(N_TICS, 0), tProm = fr(T_PROMENADE, 0);
   const tFin = fr(T_FIN, 0), tF2 = fr(T_MOITIE_FENETRE, 0);
   const td = fr(T_DEMI, 0), xd = fr(X_DEMI, 1), xAxe = fr(xt(T_MOITIE_AXE), 1), tAxe = fr(T_MOITIE_AXE, 0), tTri = fr(T_TRIPLE, 0), tCh = fr(T_DEMI_CHAUD, 0);
   const rapCh = fr(TAU / TAU_CHAUD, 0);
@@ -46,6 +48,7 @@ return monterLecon(root, (ctx) => {
   const tQ2 = fr(T_Q2, 0), pQ2 = sciH(Q2.pente, 1), vQ2 = fr(Q2.v, 2);
   // sujets
   const g0S = fr(S10.G0, 1), gfS = fr(S10.Gf, 2), gdS = fr(S10.Gdemi, 2), gfausS = fr(S10.faux0, 2), aS = fr(-S10.a, 2), bS = sciH(S10.b, 1);
+  const gdSi = sciH(S10.Gdemi * 1e-3, 2);
   const xfS10 = sciH(S10.xf, 1), xdS10 = sciH(S10.xf / 2, 1);
   const n0S = sciH(S21.n0, 1), v0S21 = fr(S21.V0, 0), xfS21 = sciH(S21.xf, 1), xfFaux1 = sciH(S21.fauxConc, 1), xfFaux2 = sciH(S21.fauxIons, 1);
   const sdS = fr(S21.sdemi, 2), sfS = fr(S21.sf, 2), s0S = fr(S21.s0, 2), s0hS = fr(S21.faux0, 3), svS = fr(S21.fauxVar, 2), kS = fr(S21.k, 0);
@@ -226,16 +229,15 @@ return monterLecon(root, (ctx) => {
       text: ["Trois béchers, la même goutte : on mesure la durée avant le premier bleu.", "Tu veux voir l’effet de la température, sans celui de la concentration."],
       verifie: {
         label: ix("Pour voir l’effet de la température seule, compare…"),
-        fixe: true,
         ...VF([
-          ["B et C", true, "Oui : B et C ont la même concentration, 2C ; seule la température change, de 20 °C à 40 °C."],
+          ["B et C", true, `Oui : B et C ont la même concentration, 2C ; seule la température change, de ${degF} °C à ${degC} °C.`],
           ["A et C", false, "A et C diffèrent par la température et par la concentration : tu ne sais pas lequel des deux agit. Il faut ne changer qu’un facteur.", "Dans A et C, combien de grandeurs changent ?"],
           ["A et B", false, "A et B ont la même température : c’est la concentration qui change, pas la température.", "Quelle grandeur reste la même entre A et B ?"],
         ]),
         apres: { html: `<p>De A à B, plus concentré : ${dA} s → ${dB} s. De B à C, plus chaud : ${dB} s → ${dC} s.</p><p><b>Plus chaud ou plus concentré : la transformation va plus vite.</b> C’est un [[facteur|facteur cinétique]].</p>` },
       } },
     { cle: "exces-pari", beat: 3, scene: "solution", set: SO({ jeu: "quatre", d: 1 }),
-      text: ["Le bécher D paraît : 20 °C, [H₂O₂]₀ = C, mais deux fois plus d’ions I⁻. Sa durée est masquée.", "I⁻ est déjà en large excès dans A."],
+      text: [`Le bécher D paraît : ${degF} °C, [H₂O₂]₀ = C, mais deux fois plus d’ions I⁻. Sa durée est masquée.`, "I⁻ est déjà en large excès dans A."],
       pari: {
         label: "Le premier bleu paraît dans D…",
         reveal: [{ p: { d: 2 }, d: 900 }],
@@ -252,19 +254,19 @@ return monterLecon(root, (ctx) => {
       text: ["Filières PC et SM. En SVT, ce n’est pas à ton programme.", "Une réaction se fait par chocs entre entités. Un choc ne fait réagir que s’il a assez d’énergie : c’est un [[chocefficace|choc efficace]]."],
       html: () => passer("trempe"),
       pari: {
-        label: "En 10 tics, à 40 °C, les chocs efficaces sont…",
-        reveal: [{ p: { tic: 10, cp: 1 }, d: 4200 }],
+        label: `En ${nTics} tics, à ${degC} °C, les chocs efficaces sont…`,
+        reveal: [{ p: { tic: N_TICS, cp: 1 }, d: 4200 }],
         ...BET([
-          ["aussi nombreux", "Tu as pensé que seul le nombre d’entités compte. À 40 °C, elles ont aussi plus d’énergie : une plus grande part des chocs est efficace."],
+          ["aussi nombreux", `Tu as pensé que seul le nombre d’entités compte. À ${degC} °C, elles ont aussi plus d’énergie : une plus grande part des chocs est efficace.`],
           ["plus nombreux", "Oui : un peu plus de chocs, et surtout une plus grande part de chocs assez énergétiques.", 1],
           ["moins nombreux", "Tu as pensé que, trop rapides, les entités ne réagiraient plus. Plus d’énergie, c’est plus de chocs efficaces, pas moins."],
         ]),
-        apres: { html: "<p><b>À 40 °C, un peu plus de chocs, et surtout une plus grande part assez énergétique.</b></p>" },
+        apres: { html: `<p><b>À ${degC} °C, un peu plus de chocs, et surtout une plus grande part assez énergétique.</b></p>` },
       } },
-    { cle: "chocs-chaud", beat: 4, scene: "solution", set: SO({ jeu: "chocs", tic: 10, cp: 1 }), sujet: "concentration et chocs efficaces",
-      text: ["Les compteurs de l’étape précédente restent à l’écran.", "Revenons à 20 °C, avec deux fois plus d’entités par litre."],
+    { cle: "chocs-chaud", beat: 4, scene: "solution", set: SO({ jeu: "chocs", tic: N_TICS, cp: 1 }), sujet: "concentration et chocs efficaces",
+      text: ["Les compteurs de l’étape précédente restent à l’écran.", `Revenons à ${degF} °C, avec deux fois plus d’entités par litre.`],
       verifie: {
-        label: "À 20 °C, deux fois plus d’entités par litre : …",
+        label: `À ${degF} °C, deux fois plus d’entités par litre : …`,
         ...VF([
           ["plus de chocs, la même part efficace", true, "Oui : les entités se rencontrent plus souvent, mais chaque choc n’a pas plus d’énergie."],
           ["autant de chocs, une plus grande part efficace", false, "Tu as donné à la concentration le rôle de la température. Plus d’entités par litre ne change pas l’énergie de chaque choc.", "Plus d’entités par litre change-t-il le nombre de rencontres ?"],
@@ -274,19 +276,19 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 5. Suivre la transformation (4 étapes) ===== */
-    { cle: "trempe", beat: 5, scene: "dosage", set: DO({ ch: "trempe", sub: `le mélange de la leçon · V = ${vS} mL · 20 °C` }), sujet: "le rôle de la trempe",
+    { cle: "trempe", beat: 5, scene: "dosage", set: DO({ ch: "trempe", sub: `le mélange de la leçon · *V* = ${vS} mL · ${degF} °C` }), sujet: "le rôle de la trempe",
       text: [`À t = ${tP} min, la pipette prélève ${vP} mL du mélange et les verse dans l’eau glacée.`, "On dosera ensuite le diiode du prélèvement."],
       verifie: {
         label: "Pourquoi verser le prélèvement dans l’eau glacée ?",
         ...VF([
-          ["pour ralentir assez la réaction pendant le dosage", true, "Oui : le froid et la dilution baissent la vitesse, assez pour que n(I₂) ne bouge pas pendant le dosage."],
-          ["pour détruire l’eau oxygénée qui reste", false, "Le froid ne détruit pas les réactifs : il ralentit seulement la réaction.", "Le froid change-t-il la nature des espèces, ou seulement leur vitesse ?"],
-          ["pour arrêter définitivement la réaction", false, "Une réaction lente n’est pas arrêtée : elle continue, mais assez lentement pour qu’on puisse doser.", "Une transformation très lente est-elle pour autant terminée ?"],
+          ["pour ralentir la réaction pendant le dosage", true, "Oui : le froid et la dilution baissent la vitesse, assez pour que n(I₂) ne bouge pas pendant le dosage."],
+          ["pour détruire l’eau oxygénée encore présente", false, "Le froid ne détruit pas les réactifs : il ralentit seulement la réaction.", "Le froid change-t-il la nature des espèces, ou seulement leur vitesse ?"],
+          ["pour arrêter la réaction de façon définitive", false, "Une réaction lente n’est pas arrêtée : elle continue, mais assez lentement pour qu’on puisse doser.", "Une transformation très lente est-elle pour autant terminée ?"],
         ]),
         apres: { html: "<p>Froid et dilution : les deux facteurs baissent ensemble ; la réaction devient assez lente, elle ne s’arrête pas. C’est la [[trempe|trempe]].</p>" },
       } },
     { cle: "tableau", beat: 5, scene: "table", set: TB({ det: 0, cache: 1, lig: 2, rv: 0 }), sujet: "x = n(I₂) dans le tableau d’avancement",
-      text: ["Voici le tableau d’avancement du mélange, ligne par ligne."],
+      text: ["Voici le tableau d’avancement du mélange."],
       deriv: [
         { tex: tx`n(\mathrm{H_2O_2})=${TN(N_H2O2, 1)}-x`, alt: `n(H₂O₂) = ${nHS} − x`, r: "un H₂O₂ consommé par unité d’avancement", p: { det: 1 } },
         { tex: tx`n(\mathrm{I^-})=${TN(N_I, 0)}-2x`, alt: `n(I⁻) = ${nIS} − 2x`, r: "coefficient 2 : deux I⁻ consommés par unité d’avancement", p: { det: 2 } },
@@ -317,7 +319,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Le prélèvement est le vingtième du mélange : x(${tP} min) = ${f20} × ${nI2} = ${x4} mol. C’est le point de l’[[equivalence|équivalence]].</p>` },
       } },
-    { cle: "points", beat: 5, scene: "courbe", set: CO({ tit: "x(t) du mélange", sub: "un point par prélèvement", pts: 1, prol: 1, v8: 1 }), sujet: "x(t) s’infléchit vers x_max",
+    { cle: "points", beat: 5, scene: "courbe", set: CO({ tit: "*x*(*t*) du mélange", sub: "un point par prélèvement", pts: 1, prol: 1, v8: 1 }), sujet: "x(t) s’infléchit vers x_max",
       text: [`Chaque prélèvement, trempé puis dosé, donne un point. Le point à ${tP} min vient de ton dosage.`],
       pari: {
         label: `Le point à ${t8} min sera…`,
@@ -331,7 +333,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 6. La vitesse (5 étapes) ===== */
-    { cle: "rappel", beat: 6, scene: "courbe", set: CO({ tit: "x(t) du mélange", sub: "mi-parcours", pts: 1, np: 7, xmax: 1, curve: 1 }), sujet: "une réaction de dosage est rapide",
+    { cle: "rappel", beat: 6, scene: "courbe", set: CO({ tit: "*x*(*t*) du mélange", sub: "mi-parcours", pts: 1, np: 7, xmax: 1, curve: 1 }), sujet: "une réaction de dosage est rapide",
       text: ["Mi-parcours : une pause, puis un rappel sur ce qui précède."],
       verifie: {
         label: "Pour doser le diiode, la réaction avec le thiosulfate doit être…",
@@ -342,7 +344,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Une réaction de dosage doit être rapide : chaque goutte réagit aussitôt, l’équivalence se lit à la goutte près.</p>" },
       } },
-    { cle: "v-def", beat: 6, scene: "courbe", set: CO({ tit: "x(t) du mélange", sub: `V = ${vS} mL`, ...CX, xmax: 1 }), sujet: "la vitesse volumique ne dépend pas du volume",
+    { cle: "v-def", beat: 6, scene: "courbe", set: CO({ tit: "*x*(*t*) du mélange", sub: `*V* = ${vS} mL`, ...CX, xmax: 1 }), sujet: "la vitesse volumique ne dépend pas du volume",
       text: [`Un second bécher de ${v2S} mL a les mêmes concentrations, à la même température : à chaque instant, x y est double.`],
       deriv: [
         { tex: tx`v=\dfrac{1}{V}\,\dfrac{\mathrm{d}x}{\mathrm{d}t}`, alt: "v = (1/V)·dx/dt", r: "la [[vitesse|vitesse volumique]] de réaction, définition du programme" },
@@ -358,7 +360,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>${dxdt} double, V double : v ne dépend que des concentrations et de la température.</p>` },
       } },
-    { cle: "tangente-0", beat: 6, scene: "courbe", set: CO({ tit: "x(t) du mélange", sub: `V = ${vS} mL`, ...CX, xmax: 1 }), sujet: "la vitesse est une pente, pas une hauteur",
+    { cle: "tangente-0", beat: 6, scene: "courbe", set: CO({ tit: "*x*(*t*) du mélange", sub: `*V* = ${vS} mL`, ...CX, xmax: 1 }), sujet: "la vitesse est une pente, pas une hauteur",
       text: ["Tu veux la vitesse volumique de réaction à t = 0, sur la courbe x(t)."],
       verifie: {
         label: "La vitesse volumique à t = 0 se calcule avec…",
@@ -370,23 +372,23 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { tg0: 1 }, d: 900 }],
         apres: { html: `<p>Pente de la tangente : ${pente0} mmol·min⁻¹ ; v(0) = ${v0S} mmol·L⁻¹·min⁻¹.</p>` },
       } },
-    { cle: "tangente-t1", beat: 6, scene: "courbe", set: CO({ tit: "x(t) du mélange", sub: `V = ${vS} mL`, ...CX, xmax: 1, tg1: 1 }), sujet: "v à un instant : pente de la tangente divisée par V",
-      text: [`Calcule la vitesse volumique à t₁ = ${t1S} min. Lis deux points de la tangente.`],
+    { cle: "tangente-t1", beat: 6, scene: "courbe", set: CO({ tit: "*x*(*t*) du mélange", sub: `*V* = ${vS} mL`, ...CX, xmax: 1, tg1: 1 }), sujet: "v à un instant : pente de la tangente divisée par V",
+      text: [`Calcule la vitesse volumique à t_1 = ${t1S} min. Lis deux points de la tangente.`],
       verifie: {
         label: `v(${t1S} min) = ?`,
         ...VF([
           [`${v1S} mmol·L⁻¹·min⁻¹`, true, `Oui : la tangente passe par (0 ; ${b1} mmol) et (${tPal} min ; ${xmS} mmol), pente ${pente1} mmol·min⁻¹, divisée par ${vLS} L.`],
           [`${pente1} mmol·L⁻¹·min⁻¹`, false, "C’est la pente dx/dt : il manque la division par V.", "v = (1/V)·dx/dt : que vaut V en litres ?"],
-          [`${v1c} mmol·L⁻¹·min⁻¹`, false, `Tu as divisé x(${t1S} min) par ${t1S} min : c’est la vitesse moyenne depuis le début, pas la pente en t₁.`, "La vitesse à un instant est la pente de la tangente en cet instant, pas de la droite qui part de l’origine."],
+          [`${v1c} mmol·L⁻¹·min⁻¹`, false, `Tu as divisé x(${t1S} min) par ${t1S} min : c’est la vitesse moyenne depuis le début, pas la pente en t_1.`, "La vitesse à un instant est la pente de la tangente en cet instant, pas de la droite qui part de l’origine."],
         ]),
         apres: {
           tex: [[tx`v(t_1)=\dfrac{1}{V}\left(\dfrac{\mathrm{d}x}{\mathrm{d}t}\right)_{t_1}`, "v(t₁) = (1/V)·(dx/dt) en t₁"]],
           html: `<p>Plus tard, la pente est plus faible : v(${t1S} min) est ${rapV} fois plus petite que v(0).</p>`,
         },
       } },
-    { cle: "ralentit", beat: 6, scene: "courbe", set: CO({ tit: "x(t) du mélange", sub: `V = ${vS} mL`, ...CX, xmax: 1, cto: 1, ct: 0 }), sujet: "pourquoi la vitesse baisse",
+    { cle: "ralentit", beat: 6, scene: "courbe", set: CO({ tit: "*x*(*t*) du mélange", sub: `*V* = ${vS} mL`, ...CX, xmax: 1, cto: 1, ct: 0 }), sujet: "pourquoi la vitesse baisse",
       text: ["Promène l’instant : regarde la pente."],
-      ctl: "t", need: () => (S.ctMax || 0) >= 20, needLabel: "Promène l’instant au-delà de 20 min",
+      ctl: "t", need: () => (S.ctMax || 0) >= T_PROMENADE, needLabel: `Promène l’instant au-delà de ${tProm} min`,
       pari: {
         label: "La pente diminue, parce que…",
         reveal: [{ p: { nh: 1 }, d: 900 }],
@@ -399,11 +401,10 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. Le temps de demi-réaction (2 étapes) ===== */
-    { cle: "demi", beat: 7, scene: "courbe", set: CO({ tit: "À mi-chemin", sub: "x(t) du mélange", ...CX, xmax: 1 }), sujet: "t_{1/2} se lit à x_f/2",
+    { cle: "demi", beat: 7, scene: "courbe", set: CO({ tit: "À mi-chemin", sub: "*x*(*t*) du mélange", ...CX, xmax: 1 }), sujet: "t_{1/2} se lit à x_f/2",
       text: [`La transformation paraît finie vers ${tFin} min. Elle est totale : sa valeur finale x_f est x_max.`],
       verifie: {
         label: "x atteint la moitié de sa valeur finale vers…",
-        fixe: true,
         ...VF([
           [`${td} min`, true, `Oui : x_f/2 = ${xd} mmol est atteint vers ${td} min.`],
           [`${tAxe} min`, false, `À ${tAxe} min, x vaut ${xAxe} mmol : la moitié de l’axe, pas la moitié de x_f.`, "Que vaut x_f ? Prends-en la moitié, puis cherche le point de la courbe à cette hauteur."],
@@ -412,7 +413,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { demi: 1 }, d: 1500 }],
         apres: { html: "<p>Cette durée a un nom : le [[demireaction|temps de demi-réaction]] t_{1/2}, la durée au bout de laquelle x atteint la moitié de sa valeur finale, x(t_{1/2}) = x_f/2. Bien avant la moitié de la durée : c’est le retour de l’horloge.</p>" },
       } },
-    { cle: "demi-n", beat: 7, scene: "courbe", set: CO({ tit: "À mi-chemin", sub: "x(t) du mélange", ...CX, xmax: 1, demi: 1, ni: 0 }), sujet: "t_{1/2} est un instant de la transformation, pas d’une espèce",
+    { cle: "demi-n", beat: 7, scene: "courbe", set: CO({ tit: "À mi-chemin", sub: "*x*(*t*) du mélange", ...CX, xmax: 1, demi: 1, ni: 0 }), sujet: "t_{1/2} est un instant de la transformation, pas d’une espèce",
       text: [`On suit maintenant les ions iodure. n(I⁻) part de ${nIS} mmol.`],
       verifie: {
         label: "À t_{1/2}, n(I⁻) vaut…",
@@ -426,10 +427,10 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 8. Plus chaud (2 étapes) ===== */
-    { cle: "chaud-pari", beat: 8, scene: "courbe", set: CO({ tit: "Plus chaud", sub: "mêmes quantités · 40 °C", ...CX, xmax: 1, demi: 0, ni: 0 }),
-      text: ["Même mélange, mêmes quantités de réactifs, mais à 40 °C."],
+    { cle: "chaud-pari", beat: 8, scene: "courbe", set: CO({ tit: "Plus chaud", sub: `mêmes quantités · ${degC} °C`, ...CX, xmax: 1, demi: 0, ni: 0 }),
+      text: [`Même mélange, mêmes quantités de réactifs, mais à ${degC} °C.`],
       pari: {
-        label: "À 40 °C, le palier est…",
+        label: `À ${degC} °C, le palier est…`,
         reveal: [{ p: { gh: 1 }, d: 1800 }],
         ...BET([
           ["plus haut", "Tu as pensé que chauffer forme plus de diiode. La quantité maximale dépend du réactif limitant, pas de la vitesse."],
@@ -439,12 +440,11 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p><b>Pour une transformation totale, chauffer change la vitesse, pas la valeur finale <i>x</i><sub>f</sub> = <i>x</i><sub>max</sub>, fixée par le réactif limitant.</b></p><p>Une question voisine au bac : 2025 N, 2-3, en fin d’année (sous-domaine 4).</p>" },
       } },
     { cle: "chaud-demi", beat: 8, scene: "courbe", set: CO({ tit: "Plus chaud", sub: "courbes de la leçon (modèle)", ...CX, xmax: 1, gh: 1, demi: 0.5, demi2: 0 }), sujet: "t_{1/2} diminue quand la température monte",
-      text: ["Lis t_{1/2} sur la courbe à 40 °C."],
+      text: [`Lis t_{1/2} sur la courbe à ${degC} °C.`],
       verifie: {
-        label: "À 40 °C, t_{1/2} vaut…",
-        fixe: true,
+        label: `À ${degC} °C, t_{1/2} vaut…`,
         ...VF([
-          [`environ ${tCh} min`, true, `Oui : la courbe à 40 °C coupe la droite x_f/2 vers ${tCh} min.`],
+          [`environ ${tCh} min`, true, `Oui : la courbe à ${degC} °C coupe la droite x_f/2 vers ${tCh} min.`],
           [`environ ${td} min`, false, "Le palier ne change pas, mais t_{1/2} change : la courbe monte plus vite, elle atteint x_f/2 plus tôt.", "Plus chaud, plus vite : la courbe atteint-elle x_f/2 plus tôt ou plus tard ?"],
           [`environ ${tTri} min`, false, "Tu as appliqué le facteur dans le mauvais sens : plus chaud, la transformation va plus vite, t_{1/2} diminue.", "Plus chaud, t_{1/2} augmente-t-il ou diminue-t-il ?"],
         ]),
@@ -465,7 +465,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>Si un gaz se formait, la pression ou le volume conviendraient (bac 2011 N : la pression).</p>" },
       } },
-    { cle: "sigma", beat: 9, scene: "courbe", set: CO({ jeu: "g10", tit: "Bac PC 2010, session normale", sub: "saponification d’un ester", gf: 0 }), sujet: "t_{1/2} se lit à mi-chemin entre G₀ et G_f",
+    { cle: "sigma", beat: 9, scene: "courbe", set: CO({ jeu: "g10", tit: "Bac PC 2010, session normale", sub: "saponification d’un ester", gf: 0 }), sujet: "t_{1/2} se lit à mi-chemin entre G_0 et G_f",
       text: ["Une autre réaction, suivie par conductance : la saponification d’un ester, au sujet 2010."],
       deriv: [
         { tex: tx`G=-${TN(-S10.a, 2)}\,x+${TS(S10.b, 1)}`, alt: `G = −${aS}·x + ${bS}`, r: "question 3 du sujet, G en S et x en mol" },
@@ -476,11 +476,11 @@ return monterLecon(root, (ctx) => {
         label: "À t_{1/2}, G vaut…",
         reveal: [{ p: { gf: 1 }, d: 900 }],
         ...VF([
-          [`${gdS} mS`, true, `Oui : à t_{1/2}, x = x_f/2, donc G = −${aS} × ${xdS10} + ${bS} = ${gdS} mS.`],
-          [`${gfausS} mS`, false, "Tu as pris G₀/2. G ne tombe pas à zéro : t_{1/2} se lit à mi-chemin entre G₀ et G_f.", "À t_{1/2}, que vaut x : x_f/2 ou x_f ?"],
+          [`${gdS} mS`, true, `Oui : à t_{1/2}, x = x_f/2, donc G = −${aS} × ${xdS10} mol + ${bS} S = ${gdSi} S = ${gdS} mS.`],
+          [`${gfausS} mS`, false, "Tu as pris G_0/2. G ne tombe pas à zéro : t_{1/2} se lit à mi-chemin entre G_0 et G_f.", "À t_{1/2}, que vaut x : x_f/2 ou x_f ?"],
           [`${gfS} mS`, false, "Tu as mis x_f dans la formule. À t_{1/2}, x vaut seulement x_f/2.", "Que vaut x à t_{1/2} ?"],
         ]),
-        apres: { html: "<p>t_{1/2} se lit à mi-chemin entre G₀ et G_f, pas à G₀/2 : G ne tombe pas à zéro.</p>" },
+        apres: { html: "<p>t_{1/2} se lit à mi-chemin entre G_0 et G_f, pas à G_0/2 : G ne tombe pas à zéro.</p>" },
       } },
 
     /* ===== 10. Retour à l'énigme (1 étape) ===== */
@@ -494,12 +494,12 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 11. Au bac (7 étapes : 2024 commenté, puis 2021 à l'élève) ===== */
     { cle: "bac", beat: 11, scene: "courbe", set: CO({ jeu: "s24", xf: 0, dm: 0 }), sujet: "premier geste : lire x_f sur le palier",
-      text: [`Bac PC 2024, session normale, exercice 1, partie 1 (${bar24Tot} pt) : vitamine C d’un jus d’orange, V = ${vS} mL.`, `La droite (T) est la tangente à la courbe en t = t₁ = ${t124} h.`, `Question 2 (${bar24[1]} pt) : « Déterminer graphiquement t_{1/2} le temps de demi-réaction. »`],
+      text: [`Bac PC 2024, session normale, exercice 1, partie 1 (${bar24Tot} pt) : vitamine C d’un jus d’orange, V = ${vS} mL.`, `La droite (T) est la tangente à la courbe en t = t_1 = ${t124} h.`, `Question 2 (${bar24[1]} pt) : « Déterminer graphiquement t_{1/2} le temps de demi-réaction. »`],
       verifie: {
         label: "Pour la question 2, premier geste ?",
         ...VF([
           ["lire x_f sur le palier", true, "Oui : x_f se lit sur le palier, puis on cherche l’instant où x vaut x_f/2."],
-          ["lire x au point marqué de (T)", false, `Le point marqué est celui de la tangente, en t₁ = ${t124} h : ce n’est pas la valeur finale.`, "Le point marqué de (T) est-il sur le palier ?"],
+          ["lire x au point marqué de (T)", false, `Le point marqué est celui de la tangente, en t_1 = ${t124} h : ce n’est pas la valeur finale.`, "Le point marqué de (T) est-il sur le palier ?"],
           ["relever le milieu de l’axe des temps", false, "Le milieu de l’axe des temps n’a aucun rapport avec x_f/2 : t_{1/2} se lit sur la courbe, à la moitié de x_f.", "Quelle grandeur faut-il connaître d’abord pour trouver sa moitié ?"],
         ]),
         reveal: [{ p: { xf: 1 }, d: 800 }],
@@ -508,11 +508,11 @@ return monterLecon(root, (ctx) => {
     { cle: "bac-vf", beat: 11, scene: "courbe", set: CO({ jeu: "s24", xf: 0, dm: 0 }), sujet: "t_{1/2} : la transformation n’est pas terminée à 2 t_{1/2}",
       text: [`Question 1 (${bar24[0]} pt), vrai ou faux :`, "a- La concentration initiale des réactifs est un facteur cinétique.", "b- L’évolution d’un système chimique est toujours considérée comme terminée au bout d’une durée égale à deux fois le temps de demi-réaction.", "c- Plus les chocs entre les espèces réactives sont nombreux et efficaces, plus la réaction chimique est rapide."],
       verifie: {
-        label: "L’affirmation b- est…",
+        label: "Pour l’affirmation b-, le bon raisonnement est…",
         ...VF([
-          ["faux : à 2 t_{1/2}, x n’a pas encore atteint x_f", true, `Oui : la vitesse diminue, donc la seconde moitié de x se forme plus lentement que la première. Sur la figure 1, à 2 t_{1/2} = ${t2d24} h, x ≈ ${x2t24} mmol, soit ${pct2} % de x_f : la transformation n’est pas terminée.`],
-          ["faux : x atteint x_f à 2 t_{1/2}, mais pas toujours", false, `Tu admets que x atteint x_f à 2 t_{1/2} dans certains cas. Sur la figure 1, à 2 t_{1/2}, x ne vaut que ${pct2} % de x_f ; la vitesse diminue, x n’atteint pas x_f si tôt.`, "Que vaut x à 2 t_{1/2} par rapport à x_f ?"],
-          ["vrai : la seconde moitié dure t_{1/2}, comme la première", false, `Après t_{1/2}, il reste x_f/2 à former, et la vitesse diminue : sur cette courbe, il en reste encore ${fr(100 - Number(pct2), 0)} % de x_f après 2 t_{1/2}. La transformation n’est pas terminée.`, "Après t_{1/2}, la transformation est-elle déjà terminée ?"],
+          ["x ralentit : à 2 t_{1/2}, il n’a pas encore atteint x_f", true, `Oui : la vitesse diminue, donc la seconde moitié de x se forme plus lentement que la première. Sur la figure 1, à 2 t_{1/2} = ${t2d24} h, x ≈ ${x2t24} mmol, soit ${pct2} % de x_f : l’affirmation b est fausse, la transformation n’est pas terminée.`],
+          ["x vaut x_f/2 à t_{1/2} : il vaut donc x_f à 2 t_{1/2}", false, `Tu as doublé x en même temps que la durée. La vitesse diminue : sur la figure 1, à 2 t_{1/2}, x ne vaut que ${pct2} % de x_f, pas 100 %.`, "Que vaut x à 2 t_{1/2} par rapport à x_f ?"],
+          ["la seconde moitié de x dure t_{1/2}, comme la première", false, `Après t_{1/2}, il reste x_f/2 à former, et la vitesse diminue : sur cette courbe, il en reste encore ${fr(100 - Number(pct2), 0)} % de x_f après 2 t_{1/2}. La transformation n’est pas terminée.`, "Après t_{1/2}, la transformation est-elle déjà terminée ?"],
         ]),
         apres: { html: copie("a : vrai.", "b : faux.", "c : vrai (PC, SM ; hors programme en SVT).") },
       } },
@@ -522,34 +522,33 @@ return monterLecon(root, (ctx) => {
         label: "t_{1/2} = ?",
         fixe: true,
         ...VF([
-          [`${td24} h`, true, `Oui : x = ${x24d} mmol à ${td24} h, soit ${fr(S24.tdemi / S24.carre, 0)} carreaux de ${carre24} h.`],
           [`${car24} h`, false, `Tu as lu ${fr(S24.tdemi / S24.carre, 0)} carreaux, mais un carreau vaut ${carre24} h, pas 1 h : une division fait 10 carreaux.`, "Combien d’heures vaut une division de l’axe des temps, et combien de carreaux contient-elle ?"],
+          [`${td24} h`, true, `Oui : x = ${x24d} mmol à ${td24} h, soit ${fr(S24.tdemi / S24.carre, 0)} carreaux de ${carre24} h.`],
           [`${win24} h`, false, `${win24} h est la moitié de l’axe des temps, pas l’instant où x = x_f/2.`, "Tu cherches l’abscisse où x vaut x_f/2 : où est cette hauteur ?"],
         ]),
         reveal: [{ p: { dm: 1 }, d: 1300 }],
         apres: { html: copie(`x_f ≈ ${x24} mmol`, `x_f/2 = ${x24d} mmol`, `atteint à t_{1/2} ≈ ${td24} h`) },
       } },
     { cle: "bac-v", beat: 11, scene: "courbe", set: CO({ jeu: "s24", xf: 0, dm: 0 }), sujet: "v à un instant : pente de (T) divisée par V",
-      text: [`Question 3 (${bar24[2]} pt) : « Déterminer, en unité mmol.L⁻¹.h⁻¹, la vitesse volumique de la réaction à l’instant t₁. »`, `V = ${vS} mL.`],
+      text: [`Question 3 (${bar24[2]} pt) : « Déterminer, en unité mmol.L⁻¹.h⁻¹, la vitesse volumique de la réaction à l’instant t_1. »`, `V = ${vS} mL.`],
       deriv: [
         { tex: tx`v=\dfrac{1}{V}\,\dfrac{\mathrm{d}x}{\mathrm{d}t}`, alt: "v = (1/V)·dx/dt", r: "définition de la vitesse volumique" },
-        { tex: tx`\left(\dfrac{\mathrm{d}x}{\mathrm{d}t}\right)_{t_1}=\text{pente de }(T)`, alt: "(dx/dt) en t₁ = pente de (T)", r: "(T) est la tangente à la courbe en t₁" },
+        { tex: tx`\left(\dfrac{\mathrm{d}x}{\mathrm{d}t}\right)_{t_1}=\text{pente de }(T)`, alt: "(dx/dt) en t₁ = pente de (T)", r: "(T) est la tangente à la courbe en t_1" },
         { tex: tx`(0\ ;\ ${TN(S24.p0, 2)}\ \text{mmol})\ \text{et}\ (${TN(S24.t1, 0)}\ \text{h}\ ;\ ${TN(S24.p1, 2)}\ \text{mmol})`, alt: `(0 ; ${p0S} mmol) et (${t124} h ; ${p1S} mmol)`, r: "deux points de (T), lus sur la figure" },
       ],
       pari: {
-        label: "v(t₁) = ?",
+        label: "v(t_1) = ?",
         ...VF([
           [`${v24} mmol.L⁻¹.h⁻¹`, true, `Oui : pente = (${p1S} − ${p0S}) / ${t124} = ${pt24} mmol.h⁻¹ ; v = ${pt24} / ${vLS} = ${v24} mmol.L⁻¹.h⁻¹.`],
           [`${v24a} mmol.L⁻¹.h⁻¹`, false, "C’est la pente dx/dt : il manque la division par V.", "v = (1/V)·dx/dt : que vaut V en litres ?"],
-          [`${v24b} mmol.L⁻¹.h⁻¹`, false, `Tu as divisé x(t₁) par t₁ : c’est une vitesse moyenne depuis le début, pas la pente de (T).`, "La vitesse à t₁ est-elle la pente de (T) ou le rapport x/t ?"],
+          [`${v24b} mmol.L⁻¹.h⁻¹`, false, `Tu as divisé x(t_1) par t_1 : c’est une vitesse moyenne depuis le début, pas la pente de (T).`, "La vitesse à t_1 est-elle la pente de (T) ou le rapport x/t ?"],
         ]),
-        apres: { html: copie(`v = (1/V)·(${dxdt})(t₁)`, `pente de (T) : (${p1S} − ${p0S}) / ${t124} = ${pt24} mmol.h⁻¹`, `v = ${v24} mmol.L⁻¹.h⁻¹`) + "<p class=\"small\">L’expression littérale vient avant le nombre.</p>" },
+        apres: { html: copie(`v = (1/V)·(${dxdt})(t_1)`, `pente de (T) : (${p1S} − ${p0S}) / ${t124} = ${pt24} mmol.h⁻¹`, `v = ${v24} mmol.L⁻¹.h⁻¹`) + "<p class=\"small\">L’expression littérale vient avant le nombre.</p>" },
       } },
     { cle: "bac-2a", beat: 11, scene: "bac", set: BC({ jeu: "s21", q: 1, n: 0 }), sujet: "x_f est la quantité du réactif limitant",
       text: [`Bac PC 2021, session normale, exercice I, partie 1 : de l’éthanoate d’éthyle en excès réagit avec de l’hydroxyde de sodium. Données : n_0(HO⁻) = ${sciH(S21.n0, 0).replace(/ /g, "\u00a0")}\u00a0mol, V_0 = ${v0S21} mL.`, `Question 1 (${bar21[0]} pt) : « Dresser le tableau d’avancement de cette réaction et déterminer la valeur de l’avancement final x_f sachant que cette réaction est totale. »`],
       verifie: {
         label: "x_f = ?",
-        fixe: true,
         ...VF([
           [`${xfS21} mol`, true, `Oui : HO⁻ est limitant, il disparaît : x_f = n_0(HO⁻) = ${xfS21} mol.`],
           [`${xfFaux1} mol`, false, "Tu as divisé n_0 par V_0 : c’est une concentration, en mol·L⁻¹, pas un avancement.", "Un avancement s’exprime-t-il en mol ou en mol·L⁻¹ ?"],
@@ -568,15 +567,15 @@ return monterLecon(root, (ctx) => {
         ]),
         reveal: [{ p: { n: 2 }, d: 900 }],
       } },
-    { cle: "bac-2c", beat: 11, scene: "bac", set: BC({ jeu: "s21", q: 3, n: 2 }), sujet: "σ(t_{1/2}) se lit à mi-chemin entre σ₀ et σ_f",
+    { cle: "bac-2c", beat: 11, scene: "bac", set: BC({ jeu: "s21", q: 3, n: 2 }), sujet: "σ(t_{1/2}) se lit à mi-chemin entre σ_0 et σ_f",
       text: [`Filières PC et SM. Question 2.2 (${bar21[2]} pt) : « À l’aide de l’expression σ = f(x) et de la courbe de la figure 1, déterminer la valeur de t_{1/2}. »`, `Ici x_f = ${xfS21} mol, et σ = ${s0S} − ${kS} x.`],
       html: () => passer("q1"),
       verifie: {
         label: "σ(t_{1/2}) = ?",
         ...VF([
           [`${sdS} S.m⁻¹`, true, `Oui : on calcule σ(t_{1/2}) = ${s0S} − ${kS} × ${sciH(S21.xf / 2, 1)} = ${sdS} S.m⁻¹.`],
-          [`${s0hS} S.m⁻¹`, false, "Tu as pris σ₀/2. σ ne tombe pas à zéro : t_{1/2} se lit à mi-chemin entre σ₀ et σ_f.", "À t_{1/2}, que vaut x : x_f/2 ou x_f ?"],
-          [`${svS} S.m⁻¹`, false, "Tu as calculé 160·x seulement : c’est la variation de σ, pas σ.", "σ vaut-il la variation 160·x, ou σ₀ moins cette variation ?"],
+          [`${s0hS} S.m⁻¹`, false, "Tu as pris σ_0/2. σ ne tombe pas à zéro : t_{1/2} se lit à mi-chemin entre σ_0 et σ_f.", "À t_{1/2}, que vaut x : x_f/2 ou x_f ?"],
+          [`${svS} S.m⁻¹`, false, `Tu as calculé ${kS}·x seulement : c’est la variation de σ, pas σ.`, `σ vaut-il la variation ${kS}·x, ou σ_0 moins cette variation ?`],
         ]),
         reveal: [{ p: { n: 3 }, d: 900 }],
         apres: { html: `<p>Puis on lit t_{1/2} sur la courbe, à σ = ${sdS} S.m⁻¹.</p>` },
