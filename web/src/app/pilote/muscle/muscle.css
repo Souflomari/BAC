@@ -37,8 +37,8 @@
 .pilote[data-pilote="muscle"] .mot-zone { scroll-margin-bottom: 96px; }
 
 /* un appariement : deux listes, l'une numérotée, l'autre lettrée */
-.pilote[data-pilote="muscle"] .mu-app { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0; font-size: 1rem; line-height: 1.4; }
+.pilote[data-pilote="muscle"] .mu-app { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 12px; margin: 4px 0; font-size: 0.9rem; line-height: 1.3; }
 .pilote[data-pilote="muscle"] .mu-app ol { margin: 0; padding-left: 1.4em; list-style: decimal; }
 .pilote[data-pilote="muscle"] .mu-app ul { margin: 0; padding-left: 1.6em; list-style: lower-alpha; }
-.pilote[data-pilote="muscle"] .mu-app li { margin-bottom: 6px; }
+.pilote[data-pilote="muscle"] .mu-app li { margin-bottom: 3px; }
 @media (max-width: 480px) { .pilote[data-pilote="muscle"] .mu-app { grid-template-columns: 1fr; } }

@@ -90,7 +90,7 @@ export function scenesB(ctx, O) {
       const p = this.p, cmp = clamp(p.cmp, 0, 1), rep = p.rep > 0.5;
       this.ti.set(p.tit, p.sub);
       // la disposition : un sarcomère seul, ou deux l'un sous l'autre
-      const cy0 = lerp(270, 208, cmp), cy1 = 428, vs = lerp(1, 0.62, cmp);
+      const cy0 = lerp(270, 234, cmp), cy1 = 438, vs = lerp(1, 0.62, cmp);
       const lab = clamp(p.lab, 0, 1), la = Math.max(lab, clamp(p.la, 0, 1));
       const dessiner = (o, c, cy, nom, premier) => {
         const s = sarcomere(c), X = (g) => CX + g * S, Y = (y) => cy + y * vs;

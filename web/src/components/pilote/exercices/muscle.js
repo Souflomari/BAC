@@ -155,7 +155,7 @@ const VRAI_FAUX = [
 const ex4 = {
   id: "cycle-mecanisme", titre: "Le mécanisme de la contraction", niveau: 2,
   capacites: [...CAP("1.2.4", "1.2.9")],
-  erreurs: ["fixation et hydrolyse de l’ATP confondues", "Ca²⁺ pris pour une source d’énergie", "pivot et accrochage confondus", "ATP pris pour un déclencheur", "troponine et tropomyosine inversées", "définition de la secousse prise pour celle du tétanos", "fibre et myofibrille confondues", "tétanos imparfait et parfait confondus", "secousse et myofibrille confondues", "sarcomère et myofibrille confondus", "ressorts : filaments raccourcis", "étapes dans le désordre", "actine et troponine confondues", "actine et tête de myosine confondues", "actine et tropomyosine confondues", "troponine et tête de myosine confondues", "tête et molécule de myosine confondues", "troponine et molécule de myosine confondues", "tropomyosine et tête de myosine confondues"],
+  erreurs: ["fixation et hydrolyse de l’ATP confondues", "Ca²⁺ pris pour une source d’énergie", "pivot et accrochage confondus", "troponine et tropomyosine inversées", "définition de la secousse prise pour celle du tétanos", "fibre et myofibrille confondues", "tétanos imparfait et parfait confondus", "secousse et myofibrille confondues", "sarcomère et myofibrille confondus", "ressorts : filaments raccourcis", "étapes dans le désordre", "actine et troponine confondues", "actine et tête de myosine confondues", "actine et tropomyosine confondues", "troponine et tête de myosine confondues", "tête et molécule de myosine confondues", "troponine et molécule de myosine confondues", "tropomyosine et tête de myosine confondues"],
   gen(h) {
     const formes = h.melange(["ordre", "appariement", "legende", "definir", "vf"]).slice(0, 3), qs = [], corr = [];
     for (const forme of formes) {
@@ -207,7 +207,7 @@ const ex4 = {
 const ex5 = {
   id: "voies-atp", titre: "Les voies de régénération de l’ATP", niveau: 2,
   capacites: [...CAP("1.2.5", "1.2.7", "1.2.8", "1.3.1")],
-  erreurs: ["ATP non refait pendant l’effort", "phosphocréatine oubliée", "relais strict des voies", "phosphocréatine prise pour un carburant direct", "consommation de O₂ liée au mouvement seul", "respiration externe et respiration cellulaire confondues", "voies inversées", "observer au lieu d’éprouver", "poison pris pour une source d’énergie", "réserve prise pour une voie"],
+  erreurs: ["ATP non refait pendant l’effort", "phosphocréatine oubliée", "relais strict des voies", "phosphocréatine prise pour un carburant direct", "consommation de O₂ liée au mouvement seul", "respiration externe et respiration cellulaire confondues", "observer au lieu d’éprouver", "poison pris pour une source d’énergie"],
   gen(h) {
     const variantes = h.melange(["sprint", "iodo", "effort", "bilan", "recup"]).slice(0, 2), qs = [], corr = [];
     const figures = [];
@@ -233,8 +233,8 @@ const ex5 = {
       } else if (v === "bilan") {
         const cache = h.pick(["ferm", "resp", "atp", "contr"]), NOMS = { ferm: "la fermentation lactique", resp: "la respiration cellulaire", atp: "l’ATP", contr: "la contraction" };
         // les leurres sont pris hors du schéma : aucun n'est écrit dans une autre case
-        const HORS = { pcr: ["la phosphocréatine", "phosphocréatine prise pour un carburant direct"], gly: ["le glycogène", "réserve prise pour une voie"], ext: ["la respiration externe", "respiration externe et respiration cellulaire confondues"] };
-        const leurres = { ferm: ["pcr", "gly"], resp: ["ext", "gly"], atp: ["pcr", "gly"], contr: ["pcr", "ext"] }[cache].map((k) => HORS[k]);
+        const HORS = { pcr: ["la phosphocréatine", "phosphocréatine prise pour un carburant direct"], ext: ["la respiration externe", "respiration externe et respiration cellulaire confondues"] };
+        const leurres = ["pcr", "ext"].map((k) => HORS[k]);
         enonce += `<p>Un schéma de synthèse, partie muscle (${fr(ATP_GLUCOSE.fermentation)} ATP et ${fr(ATP_GLUCOSE.respiration)} ATP par glucose).</p>`; figures.push(svgBilan(cache));
         qs.push({ type: "qcm", q: "Quelle est la légende du repère « ? » ?", options: h.melange([opt(NOMS[cache], true), ...leurres.map(([nomL, e]) => opt(nomL, false, `Tu as nommé un élément qui n’est pas sur le schéma. Relis les flèches : « ? » est ${NOMS[cache]}.`, e))]) });
         corr.push({ t: `Le repère « ? » est ${NOMS[cache]}.` });
