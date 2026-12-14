@@ -81,13 +81,12 @@ const STEPS=[
     [fr(T.SAV.x,1),false,`Tu as pris l’abscisse pour la pente. La pente en ${x_} vaut 1/${x_} : en ${fr(T.SAV.x,1)}, elle vaut ${fr(T.SAV.pente,0)}.`,`La pente en ${x_} vaut 1/${x_}. Que vaut 1/${fr(T.SAV.x,1)} ?`],
     [fr(T.SAV.hauteur,2),false,`Tu as pris la hauteur de la courbe, ln ${fr(T.SAV.x,1)} ≈ ${fr(T.SAV.hauteur,2)}. La pente est ln′(${fr(T.SAV.x,1)}) = 1/${fr(T.SAV.x,1)} = ${fr(T.SAV.pente,0)}.`,`${fr(T.SAV.hauteur,2)} est la hauteur de la courbe. Que dit ln′ ?`]]),reveal:[{p:{qr:1},d:700}]}},
 {cle:'sav-rappel',beat:0,scene:'savoir',set:{q:0,qr:0},seq:[{p:{r1:1},d:700,w:200},{p:{r2:1},d:700,w:600},{p:{r3:1},d:700,w:600}],
-  text:['Trois faits sur ln serviront dans toute la leçon.',{t:'La pente de ln en x vaut 1/x.',a:0},{t:'ln 1 = 0, ln e = 1, et ln est strictement croissante.',a:1},{t:'Une puissance sort devant : ln(aⁿ) = n ln a.',a:2}],
+  text:['Trois faits sur ln serviront dans toute la leçon.',{t:`La pente de ln en ${x_} vaut 1/${x_}.`,a:0},{t:'ln 1 = 0, ln e = 1, et ln est strictement croissante.',a:1},{t:`Une puissance sort devant : ln(${I('a')}<sup>${I('n')}</sup>) = ${I('n')} ln ${I('a')}.`,a:2}],
   tex:[["\\ln'(x)=\\dfrac1x","ln′(x) = 1/x"],["\\ln\\left(2^{n}\\right)=n\\ln 2","ln(2ⁿ) = n ln 2"]]},
 
 /* ===== 1. l'énigme ===== */
 {cle:'feuille-pari',beat:1,scene:'course',set:ZC(),d:1,sujet:'jusqu’où il faut aller pour atteindre une hauteur',
   text:[`Trace la courbe de ln sur une feuille, 1 cm par unité. À ${x_} = 10 cm, elle n’est qu’à ${fr(T.LN_10,1)} cm de l’axe, et sa pente 1/${x_} ne cesse de diminuer.`,'Tu prolonges l’axe vers la droite, autant qu’il faut.',{t:`La hauteur de ${T.H_PARI} cm, la courbe…`,fort:true}],
-  tex:[["\\ln\\left(2^{n}\\right)=n\\ln 2","ln(2ⁿ) = n ln 2"]],
   pari:BET([['l’atteint, à quelques mètres','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.'],['l’atteint, plus loin que la Lune','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.'],['ne l’atteint jamais, elle plafonne','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.']])},
 {cle:'feuille-curseur',beat:1,scene:'course',set:ZC({h:T.H_CRANS[0],pt:1,lect:1}),d:1,ctl:'h',need:()=>!!(S.hOk||S.hMontre),needLabel:`Atteins ${T.H_PARI} cm`,sujet:'la distance qui donne une hauteur',
   text:['Choisis la hauteur visée avec le curseur : la scène dit jusqu’où il faut aller.','Deux questions restent ouvertes : monte-t-elle sans fin ? Et pourquoi si lentement, plus lentement que quoi ?']},
@@ -124,7 +123,7 @@ const STEPS=[
     reveal:[{p:{tan:1},d:900}],
     apres:{tex:[["\\ln'(1)=1,\\quad\\ln 1=0\\ :\\quad y=1\\times(x-1)+0","ln′(1) = 1, ln 1 = 0 : y = 1 × (x − 1) + 0"]]}}},
 {cle:'position-pari',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',zm:1,tan:1,pt:1,lo:T.LO_FIN}),d:1,sujet:'la position de la courbe par rapport à sa tangente',
-  text:['Tu connais la pente de ln en chaque point : 1/x.','Elle vaut 1 en x = 1, plus de 1 avant, moins de 1 après.',{t:'Près de (1 ; 0), puis loin, la courbe de ln est…',fort:true}],
+  text:[`Tu connais la pente de ln en chaque point : 1/${x_}.`,{t:'Près de (1 ; 0), puis loin, la courbe de ln est…',fort:true}],
   pari:{...BET([['au-dessous de sa tangente',PARI_NOTE],['au-dessus de sa tangente',PARI_NOTE],['de part et d’autre, elle la traverse en 1',PARI_NOTE]]),
     reveal:[{p:{cb:1},d:1200},{p:{zm:0},d:2400},{p:{note:1},d:500}],
     apres:{html:`Avant 1, la pente de ln dépasse 1 : en reculant vers la gauche, la courbe descend plus vite que la droite. Après 1, elle monte moins vite. Des deux côtés, elle reste dessous.`}}},
@@ -149,7 +148,7 @@ const STEPS=[
   text:[`ln(1 + 3${x_})/${x_} : même forme, avec un 3.`,{t:`Que vaut ${M('\\lim_{x\\to0}\\dfrac{\\ln(1+3x)}{x}','lim ln(1 + 3x)/x')} ?`,fort:true}],
   pari:{...VF([
     ['3',true,`Oui : ln(1 + 3${x_})/${x_} = 3 × ln(1 + 3${x_})/(3${x_}), et ln(1 + ${X_})/${X_} → 1 quand ${X_} → 0 : la limite vaut 3 × 1.`],
-    ['1',false,`Tu as oublié le facteur 3 : le dénominateur du taux serait 3${x_}, pas ${x_}.`,`Le 3 est dans le ln, pas au dénominateur. Fais-le apparaître en bas.`],
+    ['1',false,`Tu as oublié le facteur 3 : le taux ln(1 + X)/X → 1 demande X = 3${x_} en bas, pas seulement ${x_}.`,`Le 3 est dans le ln, pas au dénominateur. Fais-le apparaître en bas.`],
     ['1/3',false,`Tu as divisé par 3 au lieu de multiplier : ${x_} = (3${x_})/3, donc il faut un facteur 3 devant.`,`Fais apparaître 3${x_} au dénominateur. Que faut-il compenser ?`]]),
     apres:{tex:[["\\dfrac{\\ln(1+3x)}{x}=3\\times\\dfrac{\\ln(1+3x)}{3x}\\to3\\times1","ln(1 + 3x)/x = 3 × ln(1 + 3x)/(3x) → 3 × 1"]]}}},
 {cle:'mercator',beat:3,scene:'etude',set:Z('merc',{tt:'t',zm:1,cb:1}),d:1,tag:'1668',sujet:'la série de Mercator et son premier terme',

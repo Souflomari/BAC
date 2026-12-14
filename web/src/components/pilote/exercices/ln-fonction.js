@@ -42,7 +42,7 @@ const unPlus = (a) => `1 ${a > 0 ? "+" : "-"} ${Math.abs(a) === 1 ? "" : Math.ab
 /** ax, écrit -3x quand a < 0 */
 const aX = (a) => `${a === 1 ? "" : a === -1 ? "-" : a}x`;
 /** 1/a pour le texte : 1 quand a = 1, sinon \frac{1}{a} */
-const inv = (a) => (a === 1 ? "1" : `\frac{1}{${a}}`);
+const inv = (a) => (a === 1 ? "1" : `\\frac{1}{${a}}`);
 
 export const EXERCICES = [
   /* 1 — les limites aux bornes du domaine, et l'asymptote verticale */
@@ -119,7 +119,7 @@ export const EXERCICES = [
           corr = [{ tex: `\\ln x-${AL(Math.abs(a))}x=x\\left(\\dfrac{\\ln x}{x}-${Math.abs(a)}\\right)`, r: "On factorise le terme dominant." }, { tex: `\\lim_{x\\to+\\infty}\\left(\\ln x-${AL(Math.abs(a))}x\\right)=-\\infty`, r: "$\\frac{\\ln x}{x} \\to 0$, la parenthèse tend vers $-" + Math.abs(a) + "$, et $x \\to +\\infty$." }];
         } else if (m === "ln1p") {
           lim = `\\lim_{x\\to0}\\dfrac{\\ln(${unPlus(a)})}{x}`; rep = String(a);
-          faux = [{ t: "$1$", fb: `Tu as oublié le facteur ${a} : $\\frac{\\ln(${unPlus(a)})}{x} = ${a} \\times \\frac{\\ln(${unPlus(a)})}{${aX(a)}}$.`, erreur: "facteur oublié dans ln(1 + ax)/x" }, { t: a > 0 ? `$\\dfrac{1}{${a}}$` : `$-\\dfrac{1}{${-a}}$`, fb: `Tu as divisé au lieu de multiplier : on fait apparaître $${aX(a)}$ au dénominateur, donc un facteur ${a} devant.`, erreur: "facteur oublié dans ln(1 + ax)/x" }];
+          faux = [{ t: "$1$", fb: `Tu as oublié le facteur $${a}$ : $\\frac{\\ln(${unPlus(a)})}{x} = ${a} \\times \\frac{\\ln(${unPlus(a)})}{${aX(a)}}$.`, erreur: "facteur oublié dans ln(1 + ax)/x" }, { t: a > 0 ? `$\\dfrac{1}{${a}}$` : `$-\\dfrac{1}{${-a}}$`, fb: `Tu as divisé au lieu de multiplier : on fait apparaître $${aX(a)}$ au dénominateur, donc un facteur $${a}$ devant.`, erreur: "facteur oublié dans ln(1 + ax)/x" }];
           corr = [{ tex: `\\dfrac{\\ln(${unPlus(a)})}{x}=${a}\\times\\dfrac{\\ln(${unPlus(a)})}{${aX(a)}}`, r: `On fait apparaître $${aX(a)}$ au dénominateur.` }, { tex: `\\lim_{x\\to0}\\dfrac{\\ln(${unPlus(a)})}{x}=${a}\\times1=${a}`, r: "$\\frac{\\ln(1+X)}{X} \\to 1$ quand $X \\to 0$." }];
         } else if (m === "lnx1") {
           lim = "\\lim_{x\\to1}\\dfrac{\\ln x}{x-1}"; rep = "1";
@@ -314,7 +314,7 @@ export const EXERCICES = [
         enonce: `<p>Soit $k(x) = ${cx} + \\ln x$ pour $x > 0$ (forme du bac 2019, 3-a). On veut prouver que $k(x) \\leqslant 0$ sur $]0, 1]$.</p>`,
         questions: [
           qcm(h, "Quel est le signe de $k'(x) = " + c + " + \\dfrac1x$ ?", "le signe de la dérivée de k", "positif sur $]0,+\\infty[$ : $k$ est strictement croissante", [
-            { t: "négatif sur $]0, 1[$ : $x - 1 < 0$", fb: "Tu as lu le signe de $k(x)$ pour celui de $k'$. $k'(x) = " + c + " + \\frac1x$ est une somme de deux nombres positifs.", erreur: "signe de k pris pour celui de k'" },
+            { t: "négatif sur $]0, 1[$ : $x - 1 < 0$", fb: "Tu as lu le signe de $k(x)$ pour celui de $k'$. $k'(x) = " + c + " + \\frac1x$ est une somme de deux nombres positifs.", erreur: "signe de k pris pour celui de k′" },
             { t: "nul en $x = 1$ : $k(1) = 0$", fb: "Tu as pris la valeur de $k$ pour le signe de $k'$. $k(1) = 0$, mais $k'(1) = " + (c + 1) + "$.", erreur: "la valeur de g prise pour le signe de g′" },
           ]),
           qcm(h, "Pourquoi a-t-on $k(x) \\leqslant k(1)$ pour $x \\leqslant 1$ ?", "conclure sur un intervalle par la monotonie", "$k$ est strictement croissante : elle conserve l’ordre", [
