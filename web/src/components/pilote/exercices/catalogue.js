@@ -33,6 +33,7 @@ import { EXERCICES as equationsDifferentielles } from "./equations-differentiell
 import { EXERCICES as ondesProgressives } from "./ondes-progressives.js";
 import { EXERCICES as ondesPeriodiques } from "./ondes-periodiques.js";
 import { EXERCICES as reciproque } from "./reciproque.js";
+import { EXERCICES as genetiquePopulations } from "./genetique-populations.js";
 import { EXERCICES as lnFonction } from "./ln-fonction.js";
 
 export const CATALOGUE = {
@@ -64,6 +65,7 @@ export const CATALOGUE = {
   "ondes-progressives": ondesProgressives,
   "ondes-periodiques": ondesPeriodiques,
   reciproque,
+  "genetique-populations": genetiquePopulations,
   "ln-fonction": lnFonction,
 };
 

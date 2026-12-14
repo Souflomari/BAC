@@ -92,3 +92,45 @@ Commit relu : `df3ba7fb6b5ae8c6eaa81e98d7e9190e7d0a3832`. Décompte : 5 bloquant
 - **delta-pos (à corriger)** — corrigé : texte de delta-pos, delta-neg, delta-neg-ci, indice de q1 et sous-titres osc16 et cix0 construits depuis DPOS, DNEG, AYB, OSC16 et CIX0.
 - **cafe-pari (à discuter)** — non traité : T(10) donné au retour de l’étape cafe est un choix de pédagogie à trancher par le propriétaire.
 - Reste `ed-halo` : classe retirée de tNote.
+
+## Finitions du 11 décembre
+
+Le correcteur a travaillé dans sa copie (commits c283ea0 et d8b2240, sur 17f46d1). La séance de finitions a intégré son travail sur `finitions/11-dec`, après avoir relu le diff et regardé à 390 px les captures avant la question de delta-neg, physique-rc et q1.
+
+Le correcteur a revérifié dans le code chaque point du tour 1.
+
+**Déjà corrigés avant ce jour**
+- Les 5 bloquants.
+- Les points « à corriger » 4 à 13, 16 à 25, 27 et 29 à 36.
+- Exercice 6 : `filieres: ["SM"]` était déjà posé, et la mention de filière est dans l'énoncé et dans le bilan (points 3, 14 et 28).
+
+**Corrigés ce jour**
+- **26** (nombres écrits à la main) : corrigé en partie. Les textes, retours et formules de palier-pari, ci-zero, q1, delta-nul-pari et delta-nul-ci sont construits depuis les outils. Quelques chaînes de bilan et de scènes peuvent encore contenir des littéraux.
+- **palier-pari, delta-nul-pari, newton** (à discuter 2) : libellé « Réponds ». Ces étapes restent non notées.
+- **delta-neg** (à discuter 3) : le leurre « oubli de e^{αx} » est remplacé par e^{−2x}(Ae^{3x} + Be^{−3x}). L'erreur visée : ±3i traité comme des racines réelles. Ce leurre reprend aussi −2 et 3.
+- **q1** (à discuter 4) : la copie fautive porte maintenant sur y′ = −2y + 6, tirée des outils (`Q1`), et non plus sur l'équation de palier-pari.
+- **physique-rc** (à discuter 6) : « E = 6 V la tension du générateur » ; C₀ est expliquée comme la capacité du condensateur, l'indice la distinguant de la constante C. Cette explication est à valider contre la notation de la leçon de physique.
+- **cafe** (à discuter 7) : la question précise « modèle idéalisé : tasse très exposée, valeurs arrondies ». Les nombres ne changent pas.
+- **exercice 6** (à discuter 8) : mode affine ajouté, y′ − ay = cx. Le correcteur l'a vérifié par calcul sur 3 000 tirages : aucune bonne réponse fausse.
+- **exercices 1 et 4** (à discuter 9) : le plan §8 est aligné sur le code.
+- **indices** (à discuter 10) : chaque question des six gabarits a un indice qui ne donne pas la réponse.
+
+**Non corrigés, décisions du propriétaire**
+- La place de la partie SM pour PC et SVT (à corriger 1, 2, 15 ; à discuter 1).
+- cafe-pari : T(10) est donné au retour de cafe.
+
+**Déjà corrigé avant ce jour** : osc-pari (à discuter 5).
+
+**Contrôles du correcteur sur d8b2240**
+- `next build` : vert.
+- pilotes-parcours à 1280 et à 390 : 35/35 étapes, 0 défaut.
+- pilotes-fuites : 0 (plafond 0).
+- pilotes-regles : 0 écart.
+- pilotes-exercices, 1 000 et 3 000 tirages : aucun défaut dans cette leçon. Un défaut hors leçon apparaît, dans transmission `test-cross-deux-genes` à 3 000 tirages.
+- pilotes-exercices-captures : 0 défaut.
+- token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue `--strict` (après régénération) et typographie : verts.
+
+**Non vérifié**
+- Les bandes de révélation de newton, ci-zero, delta-nul-ci, delta-neg et q1.
+- Un tirage affine de l'exercice 6 rendu dans le navigateur.
+- Le thème sombre.

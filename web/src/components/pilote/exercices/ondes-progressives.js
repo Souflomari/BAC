@@ -352,7 +352,7 @@ export const EXERCICES = [
     titre: "Lire un oscillogramme, proposer un montage",
     niveau: 2,
     capacites: C(5, 6, 7),
-    erreurs: ["largeur de salve, début et fin, étalonnage pris pour une durée", "pente prise pour v", "ms et cm non convertis", "capteurs de part et d’autre de l’émetteur", "capteurs à la même distance de la source"],
+    erreurs: ["largeur de salve, début et fin, étalonnage pris pour une durée", "pente prise pour v", "ms et cm non convertis", "capteurs de part et d’autre de l’émetteur", "capteurs à la même distance de la source", "distance prise depuis l’émetteur"],
     gen(h) {
       const forme = h.int(0, 5);
       if (forme === 0) {
@@ -376,11 +376,11 @@ export const EXERCICES = [
       if (forme === 1) {
         /* le montage : où placer les deux récepteurs ? */
         const q = qcm(h, "On veut mesurer la célérité du son dans l’air avec un émetteur, deux microphones et un oscilloscope à deux voies. Les microphones sont placés…", "alignés avec l’émetteur, du même côté, à des distances différentes",
-          [{ t: "alignés avec l’émetteur, de part et d’autre, à des distances différentes", fb: "Chaque microphone aurait alors son propre trajet : la distance entre eux ne donne pas le trajet en plus.", erreur: "capteurs de part et d’autre de l’émetteur" },
+          [{ t: "alignés avec l’émetteur, de chaque côté, à des distances différentes", fb: "Chaque microphone aurait alors son propre trajet : la distance entre eux ne donne pas le trajet en plus.", erreur: "capteurs de part et d’autre de l’émetteur" },
             { t: "alignés avec l’émetteur, du même côté, à la même distance de lui", fb: "À la même distance, le son arrive en même temps : le retard est nul.", erreur: "capteurs à la même distance de la source" }], "le schéma du montage");
-        const q2 = qcm(h, "On mesure alors…", "la distance $d$ entre les microphones, et le décalage $\\tau$ entre les débuts des deux salves",
-          [{ t: "la distance $d$ entre l’émetteur et le premier microphone, et la durée $\\tau$ d’une salve", fb: "La célérité se déduit du trajet en plus et du décalage entre les deux salves, pas de la durée d’une salve.", erreur: "largeur de salve, début et fin, étalonnage pris pour une durée" },
-            { t: "la distance $d$ entre les microphones, et le décalage $\\tau$ entre le début d’une salve et la fin de l’autre", fb: "On compare deux débuts, jamais un début et une fin.", erreur: "largeur de salve, début et fin, étalonnage pris pour une durée" }], "quoi mesurer");
+        const q2 = qcm(h, "On mesure alors…", "la distance $d$ entre le premier et le second microphone, et le décalage $\\tau$ entre le début d’une salve et le début de l’autre",
+          [{ t: "la distance $d$ entre l’émetteur et le premier microphone, et le décalage $\\tau$ entre le début d’une salve et le début de l’autre", fb: "Le trajet en plus du son est la distance entre les deux microphones : celle de l’émetteur au premier ne le donne pas.", erreur: "distance prise depuis l’émetteur" },
+            { t: "la distance $d$ entre le premier et le second microphone, et le décalage $\\tau$ entre le début d’une salve et la fin de l’autre", fb: "On compare deux débuts, jamais un début et une fin.", erreur: "largeur de salve, début et fin, étalonnage pris pour une durée" }], "quoi mesurer");
         return {
           enonce: "<p>Un émetteur produit des salves de son. Deux microphones, M₁ et M₂, sont reliés aux voies A et B d’un oscilloscope.</p>",
           questions: [q, q2],
@@ -489,3 +489,9 @@ export const EXERCICES = [
 ];
 
 function fr0(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
+
+/* Une formule en ligne courte ($t_1=0{,}15\ \mathrm{s}$) ne se coupe pas après « = » au téléphone : KaTeX coupe aux signes
+   de relation du niveau supérieur, et l’accolade en fait un seul bloc. Les formules longues (une fraction à parenthèses, dans une
+   option) gardent leurs coupures. */
+const insecable = (x) => (typeof x === "string" ? x.replace(/\$([^$]+)\$/g, (m0, t) => (t.length <= 48 && !t.startsWith("{") ? "$" + "{" + t + "}" + "$" : m0)) : Array.isArray(x) ? x.map(insecable) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, insecable(v)])) : x);
+EXERCICES.forEach((ex) => { const gen = ex.gen; ex.gen = (h) => insecable(gen(h)); });

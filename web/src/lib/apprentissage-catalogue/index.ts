@@ -35,6 +35,7 @@ import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
 import { ONDES_PROGRESSIVES } from "./ondes-progressives";
 import { ONDES_PERIODIQUES } from "./ondes-periodiques";
 import { RECIPROQUE } from "./reciproque";
+import { GENETIQUE_POPULATIONS } from "./genetique-populations";
 import { LN_FONCTION } from "./ln-fonction";
 
 export const LECONS: CatalogueLecon[] = [
@@ -66,6 +67,7 @@ export const LECONS: CatalogueLecon[] = [
   ONDES_PROGRESSIVES,
   ONDES_PERIODIQUES,
   RECIPROQUE,
+  GENETIQUE_POPULATIONS,
   LN_FONCTION,
 ];
 

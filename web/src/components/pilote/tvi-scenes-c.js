@@ -14,9 +14,11 @@ const { fx, setFx } = O;
 scene("quiz", {
   p: { qi: 0, rv: 0 },
   build(g) {
-    this.tag = fx(g, 500, 190, "", "t-sous", "middle");
-    this.big = [0, 1, 2].map((i) => fx(g, 500, 262 + i * 46, "", "t-big2 s-ink", "middle"));
-    this.ls = [0, 1, 2].map((i) => fx(g, 500, 440 + i * 46, "", "t-lab2 s-a", "middle"));
+    // quatre lignes courtes pour la copie : au téléphone, la copie se lit à 17 px (tvi.css, .tv-quiz)
+    g = E("g", { class: "tv-quiz" }, g);
+    this.tag = fx(g, 500, 180, "", "t-sous", "middle");
+    this.big = [0, 1, 2, 3].map((i) => fx(g, 500, 250 + i * 56, "", "t-big2 s-ink", "middle"));
+    this.ls = [0, 1, 2].map((i) => fx(g, 500, 490 + i * 54, "", "t-lab2 s-a", "middle"));
   },
   render() {
     const q = COPIES[Math.round(this.p.qi)];
@@ -33,7 +35,7 @@ scene("end", {
     fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink");
     const I = [["Continue sur un intervalle : une courbe d’un seul trait.", "Les fonctions usuelles et leurs opérations le sont."],
       ["*f* continue sur [*a* ; *b*] : toute valeur entre *f*(*a*) et *f*(*b*) est prise", "au moins une fois, dans un ordre ou dans l’autre."],
-      ["Hors de ces valeurs, le théorème ne dit rien.", "Elles peuvent être prises, rien ne l’impose."],
+      ["Hors de ces valeurs, le théorème ne garantit rien.", "Elles peuvent être prises, rien ne l’impose."],
       ["Strictement monotone : une seule fois.", "Le théorème donne l’existence, la monotonie l’unicité."],
       ["L’image : [*f*(*a*) ; *f*(*b*)] ou [*f*(*b*) ; *f*(*a*)] selon le sens.", "Sans monotonie : minimum et maximum ; bornes ouvertes : limites."],
       ["*f*(*x*) = *x* : on étudie *f*(*x*) − *x*.", "Le signe de part et d’autre de α suit le sens de variation."],

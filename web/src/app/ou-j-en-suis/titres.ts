@@ -28,6 +28,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "ondes-progressives": "Les ondes mécaniques progressives",
   "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
   reciproque: "Fonction réciproque, Rolle et accroissements finis",
+  "genetique-populations": "Génétique des populations",
   "ln-fonction": "La fonction logarithme népérien : étude et limites",
 };
 

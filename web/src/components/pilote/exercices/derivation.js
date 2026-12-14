@@ -118,7 +118,7 @@ export const EXERCICES = [
         const expr = `|x ${a < 0 ? `+ ${-a}` : `- ${a}`}|`;
         const opts = h.melange([
           { t: `non dérivable en $${a}$ : point anguleux`, ok: true },
-          { t: `dérivable en $${a}$ : tangente horizontale car $f$ est continue en $${a}$`, fb: `Continue en $${a}$ n’entraîne pas dérivable : $f'_g(${a}) = -1 \\neq f'_d(${a}) = 1$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
+          { t: `dérivable en $${a}$ : tangente horizontale`, fb: `Continue en $${a}$ n’entraîne pas dérivable : $f'_g(${a}) = -1 \\neq f'_d(${a}) = 1$.`, erreur: "continuité prise pour une preuve de dérivabilité" },
           { t: `non dérivable en $${a}$ : asymptote verticale $x = ${a}$`, fb: `$f(${a}) = 0$ existe et les pentes latérales sont finies ($-1$ et $1$) : pas d’asymptote.`, erreur: "demi-tangente verticale confondue avec une asymptote" },
         ]);
         return {
@@ -289,16 +289,17 @@ export const EXERCICES = [
     capacites: ["maths-sexp 1.2.7", "maths-sexp 1.2.8", "maths-sexp 1.2.13", "maths-sm 1.3.3", "maths-sm 1.3.4", "maths-sm 1.3.6"],
     erreurs: [
       "signe du trinôme inversé",
+      "racines lues avec le signe opposé",
       "f′(a) = 0 pris pour un extremum sans changement de signe",
       "décroissance confondue avec un signe négatif",
-      "monotonie conclue sur une réunion d’intervalles",
+      "monotonie refusée là où f′ s’annule",
       "signe de f confondu avec signe de f′",
     ],
     gen(h) {
       const mode = h.pick(["cub", "min", "noext"]);
       if (mode === "cub") {
         // f'(x) = 3(x - r1)(x - r2) avec r1 < r2 entiers et r1 + r2 pair pour coefficients entiers : f(x) = x^3 - 3/2(r1+r2)x^2 + 3 r1 r2 x
-        const paires = [[-1, 1], [-2, 0], [0, 2], [-3, 1], [-1, 3], [1, 3]];
+        const paires = [[-2, 0], [0, 2], [-3, 1], [-1, 3], [1, 3]];
         const [r1, r2] = h.pick(paires);
         const b = (-3 * (r1 + r2)) / 2, c = 3 * r1 * r2;
         const fStr = poly([1, b, c, 0]);
@@ -306,7 +307,7 @@ export const EXERCICES = [
         const opts = h.melange([
           { t: `$[${r1}, ${r2}]$`, ok: true },
           { t: `$\\left]-\\infty, ${r1}\\right]$`, fb: `Le coefficient dominant de $f'(x)$ est $3 > 0$ : $f'$ est positive à l’extérieur des racines, négative entre $${r1}$ et $${r2}$.`, erreur: "signe du trinôme inversé" },
-          { t: `$[${r2}, +\\infty[$`, fb: `Pour $x > ${r2}$, les deux facteurs $${fac(r1)}$ et $${fac(r2)}$ sont positifs : $f$ y est croissante.`, erreur: "signe du trinôme inversé" },
+          { t: `$[${-r2}, ${-r1}]$`, fb: `Les racines de $f'$ sont $${r1}$ et $${r2}$ : un facteur $(x + p)$ s’annule en $-p$, pas en $p$. Il faut lire les racines dans les facteurs avec leur signe.`, erreur: "racines lues avec le signe opposé" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = ${fStr}$, dérivable sur $\\mathbb{R}$.</p>`,
@@ -338,7 +339,7 @@ export const EXERCICES = [
       const opts = h.melange([
         { t: `aucun extremum : $f'$ reste positive des deux côtés de $${a}$`, ok: true },
         { t: `un extremum local en $${a}$ car $f'(${a}) = 0$`, fb: `$f'(${a}) = 0$ ne suffit pas : $f'(x) = 3(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2 \\ge 0$ ne change pas de signe.`, erreur: "f′(a) = 0 pris pour un extremum sans changement de signe" },
-        { t: `croissante sur $\\left]-\\infty, ${a}\\right[ \\cup \\left]${a}, +\\infty\\right[$ mais pas sur $\\mathbb{R}$`, fb: `$f$ est continue et dérivable en $${a}$ : $f$ est strictement croissante sur $\\mathbb{R}$ tout entier.`, erreur: "monotonie conclue sur une réunion d’intervalles" },
+        { t: `croissante sur $\\left]-\\infty, ${a}\\right[ \\cup \\left]${a}, +\\infty\\right[$ mais pas sur $\\mathbb{R}$`, fb: `$f$ est continue et dérivable en $${a}$ : $f$ est strictement croissante sur $\\mathbb{R}$ tout entier.`, erreur: "monotonie refusée là où f′ s’annule" },
       ]);
       return {
         enonce: `<p>Soit $f(x) = (x ${a < 0 ? `+ ${-a}` : `- ${a}`})^3$, de dérivée $f'(x) = 3(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$.</p>`,
@@ -397,7 +398,7 @@ export const EXERCICES = [
         { t: `$\\left]-\\infty, 0\\right] \\cup [${r}, +\\infty[$`, fb: `Sur cet ensemble, $(C_f)$ est au-dessus de $(D)$, donc $f(x) \\ge g(x)$.`, erreur: "sens de l’inéquation graphique inversé" },
       ]);
       return {
-        enonce: `<p>La figure ci-dessous représente $(C_f)$ (trait plein) et la droite $(D)$ de $g$ (tirets), qui se coupent aux abscisses $0$ et $${r}$. $(C_f)$ coupe l’axe des abscisses en $0$ et $${z}$.</p>`,
+        enonce: `<p>La figure ci-dessous représente $(C_f)$ (trait plein) et la droite $(D)$ de $g$ (tirets), qui se coupent aux points marqués (toutes leurs intersections sont visibles sur la figure). $(C_f)$ coupe l’axe des abscisses en $0$ et $${z}$.</p>`,
         figure: fig,
         questions: [{ type: "qcm", q: "Résoudre graphiquement l’inéquation $f(x) \\le g(x)$.", sujet: "résolution graphique d’inéquation", options: opts }],
         correction: [
@@ -444,13 +445,13 @@ export const EXERCICES = [
       if (mode === "deg4") {
         const a = h.pick([-2, -1, 1, 2]);
         const opts = h.melange([
-          { t: `pas de point d’inflexion en $${a}$ : $f''(x) \\ge 0$ des deux côtés`, ok: true },
-          { t: `point d’inflexion en $${a}$ car $f''(${a}) = 0$`, fb: `$f''(${a}) = 0$ ne suffit pas : $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$ reste positif de part et d’autre de $${a}$.`, erreur: "f″(a) = 0 pris pour un point d’inflexion sans changement de signe" },
-          { t: `courbe concave des deux côtés de $${a}$`, fb: `Un carré multiplié par $12$ est positif : la courbe est convexe des deux côtés.`, erreur: "convexe et concave inversés" },
+          { t: `$f''$ garde son signe : pas d’inflexion en $${a}$`, ok: true },
+          { t: `$f''(${a}) = 0$ : un point d’inflexion en $${a}$`, fb: `$f''(${a}) = 0$ ne suffit pas : $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$ reste positif de part et d’autre de $${a}$.`, erreur: "f″(a) = 0 pris pour un point d’inflexion sans changement de signe" },
+          { t: `$f''$ reste négative : courbe concave en $${a}$`, fb: `Un carré multiplié par $12$ est positif : la courbe est convexe des deux côtés.`, erreur: "convexe et concave inversés" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = (x ${a < 0 ? `+ ${-a}` : `- ${a}`})^4$, de dérivée seconde $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$.</p>`,
-          questions: [{ type: "qcm", q: `La courbe de $f$ admet-elle un point d’inflexion en $${a}$ ?`, sujet: "piège f″(a) = 0", options: opts }],
+          questions: [{ type: "qcm", q: `Que conclure en $${a}$ ?`, sujet: "piège f″(a) = 0", options: opts }],
           correction: [
             { tex: `f''(${a}) = 0 \\text{ mais } f''(x) \\ge 0 \\text{ sur } \\mathbb{R}`, r: "Aucun changement de signe de f″." },
             { t: `Pas de point d’inflexion en $${a}$ : la courbe reste convexe sur $\\mathbb{R}$.` },
@@ -495,7 +496,7 @@ export const EXERCICES = [
         const aTxt = a === 1 ? "x" : `${a}x`;
         const kTxt = k === 1 ? "\\sqrt{x}" : `${k}\\sqrt{x}`;
         const opts = h.melange([
-          { t: `branche parabolique de direction asymptotique la droite $y = ${aTxt}$`, ok: true },
+          { t: `branche parabolique de direction $y = ${aTxt}$`, ok: true },
           { t: `asymptote oblique d’équation $y = ${aTxt}$`, fb: `$\\lim f(x)/x = ${a}$ ne suffit pas : $\\lim (f(x) - ${aTxt}) = \\lim ${kTxt} = +\\infty$, donc ce n’est pas une asymptote.`, erreur: "asymptote oblique conclue sans le second calcul" },
           { t: `asymptote horizontale d’équation $y = ${a}$`, fb: `Tu as confondu $\\lim f(x)/x = ${a}$ avec $\\lim f(x) = ${a}$. Ici $f(x) \\to +\\infty$.`, erreur: "lim f(x)/x confondue avec lim f(x)" },
         ]);
