@@ -3,7 +3,7 @@
 /**
  * Leçon « Les lois de Newton », V3 (plan : docs/refonte/specs/lois-de-newton.md).
  *
- * Douze parties, 40 étapes : ce qu'il faut savoir (sautable), l'énigme du palet (qui glisse seul), le cadre (un bus qui
+ * Douze parties, 40 étapes : ce qu'il faut savoir (une étape de rappel), l'énigme du palet (qui glisse seul), le cadre (un bus qui
  * freine), ce que fait une force (chronophotographie : la vitesse change dans le sens de la force), le virage (a⃗ ≠ 0⃗ à vitesse
  * constante), la deuxième loi (la masse, un banc, les dimensions, un rappel), la troisième loi, la méthode (plan
  * horizontal, force coupée), le plan incliné (composantes, équation, R, x(t), pente de x = f(t²)), retour à l'énigme,
@@ -108,13 +108,6 @@ return monterLecon(root, (ctx) => {
 
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
-  const saut = (cle, vers, oui, non) => ({
-    get html() {
-      return ctx.juste(cle)
-        ? `<button type="button" class="ctl-btn alt saut" data-aller="${vers}">${oui} →</button>`
-        : `<p class="small">${non}</p>`;
-    },
-  });
   const copie = (...l) => `<div class="nw-copie">${l.map((x) => `<p>${x}</p>`).join("")}</div>`;
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
 
@@ -146,18 +139,18 @@ return monterLecon(root, (ctx) => {
   const STEPS = [
     /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
     { cle: "sav-test", beat: 0, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.4, rep: 1, sens: "mont", xo: 0.1, nom: "chariot", tit: "Un chariot sur un rail", sub: "" }), sujet: "la vitesse est la dérivée de la position",
-      text: ["Réponds juste du premier coup : tu passes directement à l’énigme.", `La position du chariot est *x*(*t*) = ${SAV.a}*t*² + ${SAV.b}*t* (*x* en m, *t* en s). La vitesse est la dérivée de la position.`],
+      text: [`La position du chariot est *x*(*t*) = ${SAV.a}*t*² + ${SAV.b}*t* (*x* en m, *t* en s). La vitesse est la dérivée de la position.`],
       verifie: {
         label: ix("*v*(*t*) = ?"),
         ...VF([
           [`${2 * SAV.a}*t* + ${SAV.b}`, true, `Oui : la dérivée de ${SAV.a}*t*² est ${2 * SAV.a}*t* et celle de ${SAV.b}*t* est ${SAV.b}.`],
           [`${SAV.a}*t* + ${SAV.b}`, false, `Tu as dérivé ${SAV.a}*t*² en ${SAV.a}*t*. La dérivée de *t*² est 2*t* : celle de ${SAV.a}*t*² est ${2 * SAV.a}*t*.`, "Quelle est la dérivée de *t*² ?"],
-          [`${2 * SAV.a}*t*`, false, `Tu as oublié le terme en *t* : la dérivée de ${SAV.b}*t* vaut ${SAV.b}.`, `Que devient ${SAV.b}*t* quand on le dérive ?`],
+          [`${SAV.a}*t*² + ${SAV.b}`, false, `Tu as dérivé ${SAV.b}*t* mais pas ${SAV.a}*t*². Chaque terme se dérive : celle de ${SAV.a}*t*² est ${2 * SAV.a}*t*.`, `Que devient ${SAV.a}*t*² quand on le dérive ?`],
         ]),
         apres: {
           get html() {
             return `<p><b>*v*(*t*) = ${2 * SAV.a}*t* + ${SAV.b}</b> : la vitesse est la dérivée de la position.</p>`
-              + (ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="glisse-pari">Je le sais : passer à l’énigme →</button>` : `<p class="small">La suite te le rappelle.</p>`);
+              + (ctx.juste("sav-test") === false ? "<p class=\"small\">Rappel : la dérivée de *t*² est 2*t*, celle de *t* est 1.</p>" : "");
           },
         },
       } },
@@ -243,7 +236,7 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p><b>Le changement de vitesse a le sens de la force, pas celui du mouvement.</b></p>" },
       } },
     { cle: "delta", beat: 3, scene: "mobile", set: TB({ tit: "Mesurer le changement", sub: subTau, ay: A_COTE, n: 8, vs: "35", vv: 1, ds: "3", dv: 1, lect: `‖Δ*v⃗*‖ = ${dvS} ${sv(uv)}` }), sujet: "a⃗ ≈ Δv⃗/Δt",
-      text: ["L’accélération moyenne vaut Δ*v⃗*/Δ*t*."],
+      text: ["Entre M_{3} et M_{5}, l’accélération moyenne vaut Δ*v⃗*/Δ*t*."],
       pari: {
         label: ix("*a* = ?"),
         reveal: [{ p: { ac: 1, ai: 4 }, d: 900 }, { p: { lect: `*a* = ${aS} ${sv(ua)}` }, d: 1 }],
@@ -296,7 +289,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: {
           tex: [[tx`a_T=\dfrac{\mathrm{d}v}{\mathrm{d}t}`, "a_T = dv/dt"], [tx`a_N=\dfrac{v^2}{\rho}`, "a_N = v²/ρ"]],
-          html: "<p>Dans la [[freinet|base de Freinet]], *u⃗* est tangent et *n⃗* pointe vers le centre : *a⃗* = *a*_{T} *u⃗* + *a*_{N} *n⃗*. Ici la valeur de la vitesse est constante : *a*_{T} = 0.</p>",
+          html: "<p>Dans la [[freinet|base de Freinet]], *u⃗* est tangent et *n⃗* pointe vers le centre : *a⃗* = *a*_{T} *u⃗* + *a*_{N} *n⃗*. Ici la valeur de la vitesse est constante : *a*_{T} = 0. Le rayon de courbure ρ est celui du virage : ici ρ = *R*.</p>",
         },
       } },
     { cle: "an-calc", beat: 4, scene: "mobile", set: PI({ tit: "*a*_{N} et la vitesse", sub: `R = ${rS} m`, v: V_VIRAGE_2, s: S_MILIEU_ARC, base: 1, cen: 1 }), sujet: "a_N = v²/ρ",
@@ -352,7 +345,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["M·L·T⁻²", true, "Oui : [*F*] = [*m*] [*a*] = M·L·T⁻². C’est la dimension du newton."],
           ["M·L·T⁻¹", false, "Tu as pris la dimension d’une quantité de mouvement. Une accélération est en L·T⁻² : [*F*] = M·L·T⁻².", "Quelle est la dimension de l’accélération ? Combien de T⁻¹ ?"],
-          ["L·T⁻²", false, "Tu as oublié la masse : *F* = *m*·*a*, pas *a*.", "ΣF = m·a : que manque-t-il à L·T⁻² ?"],
+          ["L·T⁻¹", false, "Tu as pris la dimension d’une vitesse, sans la masse : *F* = *m*·*a*, avec *a* en L·T⁻².", "Une vitesse est en L·T⁻¹ : et une accélération ? Que faut-il multiplier par *a* pour avoir *F* ?"],
         ]),
         apres: { tex: [[tx`\left[\dfrac{v^2}{\rho}\right]=\dfrac{(\mathrm{L\cdot T^{-1}})^2}{\mathrm{L}}=\mathrm{L\cdot T^{-2}}`, "[v²/ρ] = L·T⁻²"]], html: "<p>*a*_{N} est bien une accélération. Une relation est homogène si ses deux membres ont la même [[dimension|dimension]].</p>" },
       } },
@@ -398,7 +391,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. La méthode (2 étapes) ===== */
-    { cle: "horizontal", beat: 7, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.5, m: CAISSE.m, fv: CAISSE.f, Fv: CAISSE.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.07, nom: "caisse", tit: "Sur un plan horizontal", sub: `*m* = ${mcS} kg · *F* = ${FcS} N · *f* = ${fcS} N` }), sujet: "la projection de la deuxième loi sur Ox",
+    { cle: "horizontal", beat: 7, scene: "mobile", set: PL({ al: 0, sm: 1, x: 0.5, m: CAISSE.m, fv: CAISSE.f, Fv: CAISSE.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.07, nom: "caisse", tit: "Sur un plan horizontal", sub: `*m* = ${mcS} kg · *F* = ${FcS} N · *f* = ${fcS} N · *g* = ${fr(G, 0)} ${sv(ua)}` }), sujet: "la projection de la deuxième loi sur Ox",
       text: ["Une caisse est tirée sur le sol avec frottement."],
       deriv: [
         { tex: tx`\text{système : la caisse}`, alt: "système : la caisse", r: "on pose le système" },
@@ -445,7 +438,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`P_x=m\,g\sin\alpha`, "P_x = m·g·sin α"], [tx`P_y=-m\,g\cos\alpha`, "P_y = −m·g·cos α"]] },
       } },
-    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.45, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
+    { cle: "plan-ed", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.45, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, rep: 1, sens: "desc", xo: 0.97, tit: "L’équation du mouvement", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N · *g* = ${fr(G, 0)} ${sv(ua)}` }), sujet: "la projection sur Ox : m·g·sin α − f = m·a_x",
       text: ["Le solide descend, freiné par un frottement constant.", "Écris la deuxième loi, puis projette-la sur Ox."],
       deriv: [
         { tex: tx`\text{système : le solide}`, alt: "système : le solide", r: "on pose le système" },
@@ -457,14 +450,14 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["*m*·*g*·sin *α* − *f* = *m*·*a*_{x}", true, "Oui : *R⃗*_{N} est perpendiculaire à Ox, *f⃗* remonte la pente."],
           ["*m*·*g*·sin *α* + *f* = *m*·*a*_{x}", false, "Tu as compté le frottement dans le sens de la descente. Il s’oppose au mouvement : sa coordonnée est −*f*.", "Sur Ox orienté vers le bas, *f⃗* remonte : quel signe ?"],
-          ["*m*·*g*·cos *α* − *f* = *m*·*a*_{x}", false, "*m*·*g*·cos *α* est la composante perpendiculaire au plan. Le long du plan, c’est *m*·*g*·sin *α*.", "À α = 0, le poids ne tire pas le long du plan : quelle fonction s’annule en 0 ?"],
+          ["*m*·*g*·cos *α* + *f* = *m*·*a*_{x}", false, "*m*·*g*·cos *α* est la composante perpendiculaire au plan : le long du plan, c’est *m*·*g*·sin *α*. Et *f⃗* remonte la pente : sa coordonnée est −*f*.", "À α = 0, le poids ne tire pas le long du plan : quelle fonction s’annule en 0 ?"],
         ]),
         apres: {
           tex: [[tx`\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}=`, "d²x/dt² ="], [tx`g\sin\alpha-\dfrac{f}{m}`, "g·sin α − f/m"]],
           html: `<p>Même équation pour la vitesse : d*v*_{G}/d*t* = *g*·sin *α* − *f*/*m*. Ici *a*_{x} = ${gsS} − ${fmS} = ${apS} ${ua}, constante : le mouvement est rectiligne uniformément varié.</p>`,
         },
       } },
-    { cle: "normale", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, tit: "La réaction du plan", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N` }), sujet: "R_N = m·g·cos α",
+    { cle: "normale", beat: 8, scene: "mobile", set: PL({ al: PLAN.al, sm: -1, x: 0.5, m: PLAN.m, fv: PLAN.f, P: 1, RN: 1, f: 1, tit: "La réaction du plan", sub: `*m* = ${mpS} kg · α = ${alS}° · *f* = ${fpS} N · *g* = ${fr(G, 0)} ${sv(ua)}` }), sujet: "R_N = m·g·cos α",
       text: ["Sur Oy, *a*_{y} = 0 : le solide reste sur le plan."],
       pari: {
         label: ix("*R*_{N} = ?"),
@@ -497,7 +490,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${xcpS}·*t*²`, true, `Oui : la dérivée de ${xcpS}·*t*² est ${apS}·*t* = *v*_{G}, et *x*(0) = 0.`],
           [`${apS}·*t*²`, false, `Tu as oublié le ½ : la dérivée de ${apS}·*t*² vaut ${fr(2 * A_PLAN, 1)}·*t*, pas ${apS}·*t*.`, `Dérive ta proposition : retrouves-tu *v*_{G} = ${apS}·*t* ?`],
-          [`${xcpS}·*t*`, false, `Cette fonction a une dérivée constante, ${xcpS}. Or *v*_{G} croît avec *t*.`, `Quelle fonction a pour dérivée ${apS}·*t* ?`],
+          [`${apS}·*t*`, false, `Tu as écrit la vitesse *v*_{G} = ${apS}·*t*, pas la position : la dérivée de ${apS}·*t* est constante, ${apS}.`, `Quelle fonction a pour dérivée ${apS}·*t* ?`],
         ]),
         apres: { tex: [[tx`x=${TN(X_COEF_PLAN, 1)}\,t^2`, `x = ${xcpS}·t²`]] },
       } },
@@ -520,7 +513,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${a2S} ${ua}`, true, `Oui : *x* = ½·*a*_{x}·*t*², la pente vaut *a*_{x}/2 = ${pt2S} ${ua}.`],
           [`${pt2S} ${ua}`, false, "C’est la pente. Mais *x* = ½·*a*_{x}·*t*² : la pente vaut *a*_{x}/2.", `Plus haut, *x* = ${xcpS}·*t*² pour *a*_{x} = ${apS} : quel lien entre le coefficient de *t*² et *a*_{x} ?`],
-          [`${a2F} ${ua}`, false, "Tu as divisé la pente par 2 ; il fallait la doubler.", `Pente = *a*_{x}/2, donc *a*_{x} = 2 × pente.`],
+          [`${a2F} ${ua}`, false, "Tu as divisé la pente par 2 ; il fallait la doubler.", `Dans *x* = ½·*a*_{x}·*t*², que vaut le coefficient de *t*² ?`],
         ]),
         apres: { html: "<p><b>Sur *x* = f(*t*²), la pente vaut *a*/2 : double-la.</b></p>" },
       } },
@@ -531,7 +524,7 @@ return monterLecon(root, (ctx) => {
       text: ["Le palet du début revient, sans force horizontale : ses écarts restent égaux, donc *a⃗* = 0⃗.", "Une force ajoute à la vitesse, à chaque instant, un Δ*v⃗* dans son sens à elle. Sans force horizontale, rien ne change, et le palet continue.", { t: "Une force ne fait pas avancer : elle change la vitesse.", fort: true }] },
 
     /* ===== 10. Au bac (6 étapes) ===== */
-    { cle: "bac", beat: 10, scene: "mobile", set: PL({ al: S24.al, sm: 1, x: 0.22, m: S24.m, sujet: "24r", sens: "desc", nom: "(S)", tit: "Sujet 2024 R, Ex. 5, partie 1", sub: `α = ${al24}° · *m* = ${fr(S24.m * 1000, 0)} g` }), sujet: "le premier geste : définir le système et le référentiel",
+    { cle: "bac", beat: 10, scene: "mobile", set: PL({ al: S24.al, sm: 1, x: 0.22, m: S24.m, sujet: "24r", sens: "desc", nom: "(S)", tit: "Sujet 2024 R, Ex. 5, partie 1", sub: `α = ${al24}° · *m* = ${fr(S24.m * 1000, 0)} g · *g* = ${fr(G, 0)} ${sv(ua)}` }), sujet: "le premier geste : définir le système et le référentiel",
       text: [`Question 1-1 (${b24[0]} pt) : « En appliquant la deuxième loi de Newton, montrer que l’expression de l’accélération *a*_{x1} du mouvement de *G* s’écrit : »`],
       tex: [[tx`a_{x1}=g.\sin\alpha-\dfrac{f}{m}`, "a_x1 = g.sinα − f/m"]],
       pari: {
@@ -552,7 +545,7 @@ return monterLecon(root, (ctx) => {
         { tex: tx`\text{sur }(A,\vec{i}_1)\ :\ m\,g\sin\alpha+0-f=m\,a_{x1}`, alt: "sur (A, i⃗₁) : m·g·sin α + 0 − f = m·a_x1", r: "l’axe est orienté vers B ; la composante normale est perpendiculaire à l’axe" },
         { tex: tx`a_{x1}=g\sin\alpha-\dfrac{f}{m}`, alt: "a_x1 = g·sin α − f/m", r: "on divise par m : c’est l’expression demandée" },
       ] },
-    { cle: "bac-a", beat: 10, scene: "droite", set: DR({ jeu: "bac24", tit: "Sujet 2024 R, figure 2", sub: "*V*_{x} en fonction de *t*", line: 1, pt: 0, tri: 0 }), sujet: "lire a_x1 sur v(t) quand v₀ ≠ 0",
+    { cle: "bac-a", beat: 10, scene: "droite", set: DR({ jeu: "bac24", tit: "Sujet 2024 R, figure 2", sub: `*V*_{x} en fonction de *t* · *g* = ${fr(G, 0)} ${sv(ua)}`, line: 1, pt: 0, tri: 0 }), sujet: "lire a_x1 sur v(t) quand v₀ ≠ 0",
       text: [`Question 1-2-1 (${b24[1]} pt) : « Déterminer graphiquement la valeur de l’accélération *a*_{x1} de *G*. »`],
       pari: {
         label: ix("*a*_{x1} ≈ ?"),
@@ -573,7 +566,7 @@ return monterLecon(root, (ctx) => {
           html: `<p>Les deux questions suivantes se rédigent avec ce résultat : 1-2-2 (${b24[2]} pt), « Déduire l’intensité *f*. », puis 1-3 (${b24[3]} pt), la vitesse en B. L’expression littérale vient avant le nombre.</p>`,
         },
       } },
-    { cle: "bac2-ed", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.45, m: S22.m, fv: S22.f, Fv: S22.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, partie 1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "R⃗_N est perpendiculaire à l’axe : absent de la projection",
+    { cle: "bac2-ed", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.45, m: S22.m, fv: S22.f, Fv: S22.F, P: 1, RN: 1, f: 1, F: 1, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, partie 1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N · *g* = ${fr(G, 0)} ${sv(ua)}` }), sujet: "R⃗_N est perpendiculaire à l’axe : absent de la projection",
       text: [`Question 1.1 (${b22[0]} pt) : « Montrer que l’équation différentielle du mouvement s’écrit ainsi : »`],
       tex: [[tx`\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}=`, "d²x/dt² ="], [tx`\dfrac{F-f}{m}-g\sin\alpha`, "(F − f)/m − g·sin α"]],
       deriv: [
@@ -593,7 +586,7 @@ return monterLecon(root, (ctx) => {
           html: "<p>*P⃗* descend, l’axe monte : *P*_{x} est négative. On divise par *m* pour retrouver l’équation de 1.1.</p>",
         },
       } },
-    { cle: "bac2-a", beat: 10, scene: "droite", set: DR({ jeu: "bac22", tit: "Sujet 2022 R, figure 2", sub: "*x* en fonction de *t*²", line: 1, pt: 0, tri: 0 }), sujet: "a lue sur x = f(t²)",
+    { cle: "bac2-a", beat: 10, scene: "droite", set: DR({ jeu: "bac22", tit: "Sujet 2022 R, figure 2", sub: `*x* en fonction de *t*² · *g* = ${fr(G, 0)} ${sv(ua)}`, line: 1, pt: 0, tri: 0 }), sujet: "a lue sur x = f(t²)",
       text: [`Question 1.2.1 (${b22[1]} pt) : « En exploitant la courbe de la figure 2, déterminer l’accélération *a*_{1x} du centre d’inertie *G*. »`],
       pari: {
         label: ix("*a*_{1x} = ?"),
@@ -601,7 +594,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${a1S} ${ua}`, true, `Oui : *x* = ½·*a*_{1x}·*t*², la pente vaut *a*_{1x}/2 = ${pente22}, donc *a*_{1x} = ${a1S} ${ua}.`],
           [`${pente22} ${ua}`, false, "C’est la pente. Mais *x* = ½·*a*·*t*² : la pente de *x* en fonction de *t*² vaut *a*/2.", "Quel lien entre la pente de x = f(t²) et a ?"],
-          [`${demi22} ${ua}`, false, "Tu as divisé la pente par 2 ; il fallait la doubler.", "Pente = a/2, donc a = 2 × pente."],
+          [`${demi22} ${ua}`, false, "Tu as divisé la pente par 2 ; il fallait la doubler.", "Dans x = ½·a·t², que vaut le coefficient de t² ?"],
         ]),
         apres: {
           tex: [
@@ -613,8 +606,8 @@ return monterLecon(root, (ctx) => {
           html: `<p>1.2.2 (${b22[2]} pt) et 1.2.3 (${b22[3]} pt) se rédigent avec ce résultat : la force, puis la vitesse en A.</p>`,
         },
       } },
-    { cle: "bac2-b", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.04 + (S22.OA + S22.AB / 2) * (0.84 / (S22.OA + S22.AB)), m: S22.m, fv: S22.f, P: 1, RN: 1, f: 1, F: 0, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, 2.1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N` }), sujet: "a_2x sans la force motrice",
-      text: [`Question 2.1 (${b22[4]} pt) : « Déterminer l’accélération *a*_{2x} de *G* sur la portion AB. »`],
+    { cle: "bac2-b", beat: 10, scene: "mobile", set: PL({ al: S22.al, sm: 1, x: 0.04 + (S22.OA + S22.AB / 2) * (0.84 / (S22.OA + S22.AB)), m: S22.m, fv: S22.f, P: 1, RN: 1, f: 1, F: 0, rep: 1, sens: "mont", xo: 0.04, sujet: "22r", nom: "(S)", tit: "Sujet 2022 R, Ex. 4, 2.1", sub: `α = ${al22}° · *m* = ${fr(S22.m, 0)} kg · *f* = ${fr(S22.f, 0)} N · *g* = ${fr(G, 0)} ${sv(ua)}` }), sujet: "a_2x sans la force motrice",
+      text: ["On élimine la force motrice *F⃗* quand *G* passe en A : sur la portion AB, elle n’agit plus.", `Question 2.1 (${b22[4]} pt) : « Déterminer l’accélération *a*_{2x} de *G* sur la portion AB. »`],
       pari: {
         label: ix("*a*_{2x} = ?"),
         ...VF([
@@ -766,19 +759,11 @@ return monterLecon(root, (ctx) => {
     },
   };
 
-  const surSaut = (e) => {
-    const b = e.target.closest && e.target.closest("[data-aller]");
-    if (!b || !root.contains(b)) return;
-    const i = STEPS.findIndex((s) => s.cle === b.dataset.aller);
-    if (i >= 0) { e.preventDefault(); ctx.aller(i); }
-  };
-  root.addEventListener("click", surSaut);
-
   return {
     BEATS, STEPS, CTL, mots,
     reset() { S.fmF = false; S.fmM = false; },
     plain: (s) => s.replace(/⃗/g, "").replace(/τ/g, " tau ").replace(/→/g, " vers ").replace(/m·s⁻²/g, " mètres par seconde carrée ").replace(/m·s⁻¹/g, " mètres par seconde "),
-    demonter() { root.removeEventListener("click", surSaut); },
+    demonter() {},
   };
 });
 }

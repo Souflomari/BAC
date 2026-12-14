@@ -123,11 +123,12 @@ export default {
     },
     "newton-probleme": {
       "cos au lieu de sin": L("projection-plan"),
-      "F/m − g·sin β": L("projection-plan"),
+      "signe de P_x sur un axe descendant": L("projection-plan"),
+      "poids ajouté au lieu d’être retranché": L("projection-plan"),
       "F = m·a : composante du poids oubliée": L("bilan-incorrect"),
       "x = a·t²": L("erreur-cinematique"),
       "t_B = 2·AB/a": L("erreur-cinematique"),
-      "v₂/t₂ par l’origine": L("pente-mal-lue"),
+      "pente doublée": L("pente-mal-lue"),
     },
   },
 };

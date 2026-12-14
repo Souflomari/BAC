@@ -79,9 +79,9 @@ function jeuTable(ctx, O, D) {
       t.rO = lab(t.rep, 0, 0, "O", "nw-l s-ink", "middle", 24);
       t.rIl = lab(t.rep, 0, 0, "*i⃗*", "nw-l s-ink", "middle", 24);
       t.rX = lab(t.rep, 0, 0, "*x*", "nw-l s-ink", "middle", 24);
-      t.lect = lab(g, 500, 616, "", "nw-g s-ink", "middle", 30);
+      t.lect = lab(g, 500, 596, "", "nw-g s-ink", "middle", 30);
       t.sc1 = lab(g, TX1 - 10, TY0 + 28, "", "nw-s s-c", "end", 20);
-      t.sc2 = lab(g, TX1 - 10, TY0 + 54, "", "nw-s s-c", "end", 20);
+      t.sc2 = lab(g, TX1 - 10, TY0 + 64, "", "nw-s s-c", "end", 20);
     },
     render(s) {
       const p = s.p, t = s.tb;
