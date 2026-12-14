@@ -110,7 +110,7 @@ export const EXERCICES = [
             { tex: `z = \\rho e^{i\\alpha} \\Rightarrow z^{${n}} = \\rho^{${n}} e^{i${n}\\alpha}`, r: "La formule de Moivre." },
             { tex: `\\rho^{${n}} = ${Rr} \\Rightarrow \\rho = ${rho}, \\qquad ${n}\\alpha \\equiv ${piQ(PhiQ)}\\ [2\\pi]`, r: "Deux complexes non nuls égaux ont même module et même argument, à $2\\pi$ près." },
             { tex: ok, r: `On divise par ${n} : l’écart entre deux solutions est $${piQ(pasQ)}$ et $k$ va de $0$ à $${n - 1}$.` },
-            { tex: `\\begin{aligned} S = \\{ & ${lst.map((z) => T(z)).reduce((acc, z, i) => acc + (i === 0 ? "" : i % 2 === 0 ? ", \\\\ & " : ", \\; ") + z, "")} \\} \\end{aligned}`, r: `${n} solutions : ${n === 2 ? `deux points diamétralement opposés du cercle de centre $O$ et de rayon $${rho}$` : `les sommets d’un polygone régulier de centre $O$ et de rayon $${rho}$`}.` },
+            { tex: `\\begin{aligned} S = \\{ & ${lst.map((z) => T(z)).reduce((acc, z, i) => acc + (i === 0 ? "" : i % (lst.some((z) => T(z).length > 22) ? 1 : 2) === 0 ? ", \\\\ & " : ", \\; ") + z, "")} \\} \\end{aligned}`, r: `${n} solutions : ${n === 2 ? `deux points diamétralement opposés du cercle de centre $O$ et de rayon $${rho}$` : `les sommets d’un polygone régulier de centre $O$ et de rayon $${rho}$`}.` },
           ],
         };
       }, valide);
