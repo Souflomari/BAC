@@ -39,8 +39,11 @@ export function scenesA(ctx, O) {
       if (this.g.ownerSVGElement) this.g.ownerSVGElement.classList.remove("ed-vide");
       const p = this.p;
       show(this.qg, p.q); show(this.qm, 1 - p.qr); show(this.qa, p.qr);
-      this.qg.setAttribute("transform", `translate(0 ${(-p.r1 * 150).toFixed(1)})`);
-      [p.r1, p.r2, p.r3].forEach((v, i) => show(this.rs[i], v));
+      // deux temps : la dérivée de e^{3x} monte d'abord (première moitié de r1), puis la première règle paraît à sa place
+      // (seconde moitié) ; les deux mouvements ne se superposent jamais
+      this.qg.setAttribute("transform", `translate(0 ${(-clamp(p.r1 * 2, 0, 1) * 150).toFixed(1)})`);
+      show(this.rs[0], clamp(p.r1 * 2 - 1, 0, 1));
+      [p.r2, p.r3].forEach((v, i) => show(this.rs[i + 1], v));
     },
   });
 
@@ -223,7 +226,7 @@ export function scenesA(ctx, O) {
       pts: [{ x: 0, y: BAC22.y0, lab: `(0 ; ${BAC22.y0})` }],
     },
     bac2: {
-      titre: "Exercice type bac", sous: "*y*″ − 4*y*′ + 13*y* = 0 (barème indicatif)", xl: "*x*", yl: "*y*",
+      titre: "Exercice type bac", sous: `*y*″ ${BAC2.a < 0 ? "−" : "+"} ${Math.abs(BAC2.a)}*y*′ + ${BAC2.b}*y* = 0 (barème indicatif)`, xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.bac2, { cls: "k-a" })],
       pts: [{ x: 0, y: BAC2.y0, lab: `(0 ; ${BAC2.y0})` }],
     },
