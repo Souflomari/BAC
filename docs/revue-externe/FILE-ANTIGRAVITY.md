@@ -46,7 +46,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 9 | Ondes mécaniques progressives | `ondes-progressives` | `antigravity/relecture-ondes-progressives` | fait | 72 | Relecture à l'aveugle sur `ffa2053e` (32 étapes bureau/mobile + 6 gabarits d'exercices) : 4 bloquants, 7 à corriger, 3 à discuter (14 constats). |
 | 10 | Ondes mécaniques progressives périodiques | `ondes-periodiques` | `antigravity/relecture-ondes-periodiques` | fait | 73 | Relecture à l'aveugle sur `ffa2053e` (31 étapes bureau/mobile + 2 étapes SVT relues dans le code + 8 gabarits d'exercices) : 5 bloquants, 8 à corriger, 3 à discuter (16 constats). |
 | 11 | Équations différentielles | `equations-differentielles` | `antigravity/relecture-equations-differentielles` | fait | 74 | Relecture à l'aveugle sur `ffa2053e` (35 étapes bureau/mobile + 6 gabarits d'exercices) : 5 bloquants, 6 à corriger, 3 à discuter (14 constats). |
-| 12 | Fonction réciproque, Rolle et accroissements finis | `reciproque` | `antigravity/relecture-reciproque` | à faire | | |
+| 12 | Fonction réciproque, Rolle et accroissements finis | `reciproque` | `antigravity/relecture-reciproque` | fait | 75 | Relecture à l'aveugle sur `ffa2053e` (40 étapes bureau/mobile + 10 gabarits d'exercices) : 5 bloquants, 9 à corriger, 4 à discuter (18 constats). |
 
 ## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
