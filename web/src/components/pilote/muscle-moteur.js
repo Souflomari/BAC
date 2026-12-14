@@ -359,7 +359,7 @@ const STEPS = [
   set: TA({ mode: "fibres", v: 2, vf: 1, tit: "Document : les deux types de fibres", sub: "plus il y a de « + », plus la valeur est élevée" }),
   text: ["Consigne : « Comparez les deux types de fibres et déduisez la voie dominante de chacun. » (1 pt, indicatif)", { t: "Quelle est la ligne de déduction ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Une bonne copie compare d’abord, ligne à ligne, puis déduit une voie par type : 0,5 pt pour chaque partie (indicatif)." }, ...VF([
-    ["type I : voie aérobie, car riche en enzymes du cycle de Krebs ; type II : voie anaérobie, car riche en LDH", true, "Oui : la ligne déduit une voie par type et la justifie par une donnée du tableau."],
+    ["type I : voie aérobie, car riche en enzymes de Krebs ; type II : voie anaérobie, car riche en LDH", true, "Oui : la ligne déduit une voie par type et la justifie par une donnée du tableau."],
     ["type I : voie anaérobie, car pauvre en LDH ; type II : voie aérobie, car riche en LDH", false, "Tu as lu la LDH comme la marque de la respiration. La LDH est une enzyme de la fermentation lactique : forte dans le type II, qui fermente.", "La LDH intervient dans quelle voie ?"],
     ["type I : voie aérobie, car pauvre en LDH ; type II : voie aérobie aussi, mais plus lente", false, "Tu as lu « + » comme une lenteur. Dans le type II, les enzymes du cycle de Krebs n’ont qu’un « + » : la respiration n’y domine pas.", "Que dit la ligne des enzymes du cycle de Krebs pour le type II ?"]]) } },
 { cle: "bac2-q2", beat: 10, scene: "fibre", sujet: "montrer qu’un muscle n’est pas adapté à un effort",
