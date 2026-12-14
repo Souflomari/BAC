@@ -48,8 +48,8 @@
 /* la rédaction attendue au bac, ligne à ligne : la police de l'interface, pas celle des maths */
 .pilote[data-pilote="mitose-adn"] .deriv .m.ma-ligne { font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.4; overflow: visible; white-space: normal; }
 .pilote[data-pilote="mitose-adn"] .deriv li.ancien .m.ma-ligne { font-size: 0.9375rem; }
-/* les lignes déjà validées se replient : leur raison tient sur une ligne, pour que la question reste dans le panneau */
-.pilote[data-pilote="mitose-adn"] .deriv li:not(.der) .raison { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+/* les lignes déjà validées se replient : leur raison se retire, pour que la question reste dans le panneau */
+.pilote[data-pilote="mitose-adn"] .deriv li:not(.der) .raison { display: none; }
 .pilote[data-pilote="mitose-adn"] .ma-res { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.5; }
 /* ce qui suit la réponse d'un pari : un paragraphe à part */
 .pilote[data-pilote="mitose-adn"] .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
