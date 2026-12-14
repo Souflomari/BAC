@@ -30,11 +30,11 @@ export function MusclePilote() {
             contractes toi-même le sarcomère. Les longueurs sont calculées, jamais recopiées.
           </li>
           <li>
-            <b>Un moteur à quatre temps.</b> Le Ca²⁺ découvre, l’ATP décroche, l’hydrolyse réarme : tu ranges les temps du
+            <b>Un moteur à quatre temps.</b> Le Ca²⁺ découvre, l’ATP décroche, l’hydrolyse réarme : tu ranges les temps du
             cycle d’une tête de myosine.
           </li>
           <li>
-            <b>Trois robinets d’ATP.</b> La phosphocréatine, la fermentation et la respiration travaillent ensemble ; le
+            <b>Trois robinets d’ATP.</b> La phosphocréatine, la fermentation et la respiration travaillent ensemble ; le
             type d’effort décide de celle qui domine.
           </li>
         </>
