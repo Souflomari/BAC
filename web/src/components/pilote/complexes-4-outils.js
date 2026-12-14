@@ -413,7 +413,7 @@ export const PTS = {
   mo1: [P(C(1), "1", 1, "dr"), P(fromPolar(1, MO.k), e(MO.k), 1, "ul"), P(MO.z, e(MO.arg), 2, "ur")],
   ms1: [P(C(1), "1", 1, "ur"), P(fromPolar(1, MS.k), e(MS.k), 1, "dl"), P(MS.z, e(MS.arg), 2, "dr"), P(MS.demi, e(MS.k / 2), 3, "ul")],
   tr1: [P(fromPolar(1, TR.x), e(TR.x), 1, "ul"), P(fromPolar(1, TR.y), e(TR.y), 1, "dr"), P(TR.z, `√3${e(TR.m)}`, 2, "ur")],
-  di1: [P(fromPolar(1, DI.x), e(DI.x), 1, "ul"), P(fromPolar(1, DI.y), e(DI.y), 1, "dr"), P(DI.z, "*i* − " + e(DI.y), 3, "u"), P(fromPolar(1, DI.m), e(DI.m), 4, "ur")],
+  di1: [P(fromPolar(1, DI.x), e(DI.x), 1, "ul"), P(fromPolar(1, DI.y), e(DI.y), 1, "r"), P(DI.z, "*i* − " + e(DI.y), 3, "u"), P(fromPolar(1, DI.m), e(DI.m), 4, "uur")],
   z8: RP.r.map((z) => P(z, "", 2, "r")),
   a0: [P(C(1), "A_{0}", 1, "dr")],
   cr0: [P(CR.M, "*M*(2)", 1, "dr"), P(CR.M1, "*M*′(2*i*)", 2, "ul"), P(CR.M2, "*M*″(4*i*)", 3, "ul")],
@@ -474,7 +474,7 @@ export const CIRCS = {
  */
 const arcTo = (c, a0, a1, o = {}) => ({ c, a0, a1, ...o });
 export const ARCS = {
-  z3: [0, 1, 2].map((k) => arcTo(C(0), (2 * k * PI) / POLY.n, (2 * (k + 1) * PI) / POLY.n, { r: 0.8, l: `× ${e(POLY.k1)}`, lr: 1.28, fl: 1, la: k === 1 ? -0.3 : 0 })),
+  z3: [0, 1, 2].map((k) => arcTo(C(0), (2 * k * PI) / POLY.n, (2 * (k + 1) * PI) / POLY.n, { r: 0.8, l: `× ${e(POLY.k1)}`, lr: k === 1 ? 1.5 : 1.28, fl: 1, la: k === 1 ? -0.3 : 0 })),
   mo1: [arcTo(C(0), 0, PI / 3, { r: 0.42, l: "θ/2", lr: 0.62 }), arcTo(C(0), PI / 3, (2 * PI) / 3, { r: 0.42, l: "θ/2", lr: 0.62 })],
   tr1: [arcTo(C(0), (TR.y * PI) / 12, (TR.m * PI) / 12, { r: 0.55, l: "(*x* − *y*)/2", lr: 0.84 })],
   di1: [arcTo(C(0), (DI.m * PI) / 12, (DI.m * PI) / 12 + PI / 2, { eq: 1, g: 4 })],

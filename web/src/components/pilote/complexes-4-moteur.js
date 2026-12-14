@@ -34,6 +34,7 @@ const {ty}=O;
 const I='<i>i</i>', Z='<i>z</i>', X='<i>x</i>', Y='<i>y</i>', N='<i>n</i>', K='<i>k</i>', Zn=ZN.html;
 const sup=(b,e)=>`${b}<sup>${e}</sup>`;
 const ex=a=>sup('<i>e</i>',`<i>i</i>${a}`);                         // e^{ia}, l'argument a écrit en html
+const exm=a=>sup('<i>e</i>',`−<i>i</i>${a}`);                      // e^{−ia}
 const NW=s=>`<span class="nw">${s}</span>`;
 const sv=h=>h.replace(/<i>(.*?)<\/i>/g,'*$1*').replace(/<sup>(.*?)<\/sup>/g,'^{$1}');   // html → balisage de scène
 const V=(a,b)=>`<i>${a}</i>${b||''}`;
@@ -148,7 +149,7 @@ const STEPS=[
     [`module ${MO.mod}, argument ${AH(MO.arg)}`,true,`Oui : le losange a deux côtés de 1 et un angle de ${AH(MO.k)} ; sa diagonale partage cet angle en deux.`],
     [`module ${MO.mod}, argument ${AH(MO.k)}`,false,`Le module, oui. La diagonale d’un losange partage l’angle en deux : ${AH(MO.arg)}, pas ${AH(MO.k)}.`,`Dans un losange, quel angle la diagonale fait-elle avec le côté [O1] ?`]]),
     reveal:[{p:{pv:2},d:1100},{p:{ar:1},d:1100}],
-    apres:{tex:[[String.raw`1+e^{i\theta}=e^{i\theta/2}\left(e^{-i\theta/2}+e^{i\theta/2}\right)=2\cos\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 + ${ex('θ')} = ${ex('θ/2')}(${ex('−θ/2')} + ${ex('θ/2')}) = 2cos(θ/2)${ex('θ/2')}`]],html:`[[angle-moitie|L’angle moitié]] : ${ex('θ/2')} en facteur, puis Euler à l’angle θ/2, et le losange devient un calcul valable pour tout θ. Ici ${NW(`1 + <i>j</i> = ${EK(MO.arg)}`)}, le coefficient de ${NW(`${V('z')}′ = (1 + <i>j</i>)${V('z')}`)} du sujet SM 2022 : une rotation de centre O et d’angle ${AH(MO.arg)}. <b>${NW(`1 + ${ex('θ')} = 2cos(θ/2)${ex('θ/2')}.`)}</b>`}}},
+    apres:{tex:[[String.raw`1+e^{i\theta}=e^{i\theta/2}\left(e^{-i\theta/2}+e^{i\theta/2}\right)=2\cos\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 + ${ex('θ')} = ${ex('θ/2')}(${exm('θ/2')} + ${ex('θ/2')}) = 2cos(θ/2)${ex('θ/2')}`]],html:`[[angle-moitie|L’angle moitié]] : ${ex('θ/2')} en facteur, puis Euler à l’angle θ/2, et le losange devient un calcul valable pour tout θ. Ici ${NW(`1 + <i>j</i> = ${EK(MO.arg)}`)}, le coefficient de ${NW(`${V('z')}′ = (1 + <i>j</i>)${V('z')}`)} du sujet SM 2022 : une rotation de centre O et d’angle ${AH(MO.arg)}. <b>${NW(`1 + ${ex('θ')} = 2cos(θ/2)${ex('θ/2')}.`)}</b>`}}},
 {cle:'moitie-signe',beat:3,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'ms1',pv:1,segs:'ms1',sub:SUBS.ms}),sujet:'le signe de 2cos(θ/2)',
   text:[`Même geste pour ${NW(`θ = ${AH(MS.k)}`)} : ${NW(`1 + ${EK(MS.k)} = 2cos(${AH(MS.k/2)})${EK(MS.k/2)}`)}.`],
   pari:{label:`Module et argument de ${NW(`1 + ${EK(MS.k)}`)} ?`,...VF([
@@ -159,21 +160,21 @@ const STEPS=[
     apres:{html:`${NW(`2cos ${AH(MS.k/2)} = ${fr(MS.coef,0)}`)} : ${NW(`1 + ${EK(MS.k)} = −${EK(MS.k/2)} = ${ex(`(${AH(MS.k/2)} + π)`)} = ${EK(MS.arg)}`)}. Avant de lire module et argument, regarde le signe de 2cos(θ/2). <b>2cos(θ/2) < 0 : module −2cos(θ/2), argument θ/2 + π.</b>`}}},
 {cle:'transformation',beat:3,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'tr1',pv:1,segs:'tr1',arcs:'tr1',ar:0,sub:`*e*^{*ix*} + *e*^{*iy*}`}),sujet:'cos x + cos y',
   text:[`Deux points du cercle, cette fois : ${NW(`${ex(X)} + ${ex(Y)}`)}.`,'Mets en facteur l’angle moyen.'],
-  deriv:[{tex:String.raw`e^{ix}+e^{iy}=e^{i\frac{x+y}{2}}\left(e^{i\frac{x-y}{2}}+e^{-i\frac{x-y}{2}}\right)`,alt:`${ex(X)} + ${ex(Y)} = ${EXY}(${ex(xmy)} + ${ex('−'+xmy)})`,r:`${NW(`${EXY} × ${ex(xmy)} = ${ex(X)}`)}.`},
+  deriv:[{tex:String.raw`e^{ix}+e^{iy}=e^{i\frac{x+y}{2}}\left(e^{i\frac{x-y}{2}}+e^{-i\frac{x-y}{2}}\right)`,alt:`${ex(X)} + ${ex(Y)} = ${EXY}(${ex(xmy)} + ${exm(xmy)})`,r:`${NW(`${EXY} × ${ex(xmy)} = ${ex(X)}`)}.`},
     {tex:String.raw`=2\cos\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,alt:`= 2cos(${xmy})${EXY}`,r:'Euler, à l’angle (<i>x</i> − <i>y</i>)/2.'}],
   pari:{label:`Les parties réelles : ${NW(`cos ${X} + cos ${Y} = ?`)}`,...VF([
     [`2cos(${xy})cos(${xmy})`,true,`Oui : la partie réelle de ${NW(`2cos(${xmy})${EXY}`)} est 2cos(${xmy}) × cos(${xy}).`],
-    [`2cos(${xy})sin(${xmy})`,false,`Tu as pris le sinus du premier facteur : 2cos(${xmy}) est déjà réel, la partie réelle ne le change pas. Seul ${EXY} a une partie réelle, cos(${xy}).`,`Dans ${NW(`2cos(${xmy})${EXY}`)}, quel facteur est réel ? Teste ${X} = ${AH(TR.x)}, ${Y} = ${AH(TR.y)} : cos ${X} + cos ${Y} = ${rS(T.radd(T.cosSin(TR.x)[0],T.cosSin(TR.y)[0]))}. Et 2cos ${AH(TR.m)} sin ${AH(TR.d)} = ${rS(T.rmul(T.R(2),T.rmul(T.cosSin(TR.m)[0],T.cosSin(TR.d)[1])))} ?`],
+    [`cos(${xy})cos(${xmy})`,false,`Tu as perdu le facteur 2 : la partie réelle de ${NW(`2cos(${xmy})${EXY}`)} est 2cos(${xmy}) × cos(${xy}).`,`Teste ${X} = ${AH(TR.x)}, ${Y} = ${AH(TR.y)} : cos ${X} + cos ${Y} = ${rS(T.radd(T.cosSin(TR.x)[0],T.cosSin(TR.y)[0]))}. Et cos ${AH(TR.m)} cos ${AH(TR.d)} = ${rS(T.rmul(T.cosSin(TR.m)[0],T.cosSin(TR.d)[0]))} ?`],
     [`2sin(${xy})cos(${xmy})`,false,`Tu as pris la partie imaginaire : la partie réelle de ${EXY} est cos(${xy}).`,`La partie réelle de ${EXY} : cos ou sin de ${xy} ?`]]),
     reveal:[{p:{pv:2},d:1300},{p:{ar:1},d:900}],
     apres:{tex:[[String.raw`\cos x+\cos y=2\cos\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`cos ${X} + cos ${Y} = 2cos(${xy})cos(${xmy})`],[String.raw`\sin x+\sin y=2\sin\dfrac{x+y}{2}\cos\dfrac{x-y}{2}`,`sin ${X} + sin ${Y} = 2sin(${xy})cos(${xmy})`]],html:`Une somme devient un produit : ce sont des [[formules-transformation|formules de transformation]]. Ici, ${NW(`cos ${AH(TR.x)} + cos ${AH(TR.y)} = 2cos ${AH(TR.m)} cos ${AH(TR.d)} = ${rS(TR.cos)}`)}.`}}},
 {cle:'difference',beat:3,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'di1',pv:1,segs:'di1',arcs:'di1',sub:`*e*^{*ix*} − *e*^{*iy*}`}),sujet:'e^{ix} − e^{iy}',
   text:['Une différence, maintenant.','Même geste : l’angle moyen en facteur.'],
-  deriv:[{tex:String.raw`e^{ix}-e^{iy}=e^{i\frac{x+y}{2}}\left(e^{i\frac{x-y}{2}}-e^{-i\frac{x-y}{2}}\right)`,alt:`${ex(X)} − ${ex(Y)} = ${EXY}(${ex(xmy)} − ${ex('−'+xmy)})`,r:'Le même facteur qu’à l’étape précédente.'}],
+  deriv:[{tex:String.raw`e^{ix}-e^{iy}=e^{i\frac{x+y}{2}}\left(e^{i\frac{x-y}{2}}-e^{-i\frac{x-y}{2}}\right)`,alt:`${ex(X)} − ${ex(Y)} = ${EXY}(${ex(xmy)} − ${exm(xmy)})`,r:'Le même facteur qu’à l’étape précédente.'}],
   pari:{label:`Ligne 2 : ${NW(`${ex(X)} − ${ex(Y)} = ?`)}`,...VF([
-    [`2${I} sin(${xmy})${EXY}`,true,`Oui : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')} = 2${I} sin <i>a</i>`)}, avec <i>a</i> = ${xmy}.`],
-    [`2 sin(${xmy})${EXY}`,false,`Tu as perdu le ${I} : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')}`)} est imaginaire pur, 2${I} sin <i>a</i>.`,`Euler : ${NW(`${ex('<i>a</i>')} − ${ex('−<i>a</i>')} = ?`)} Teste <i>a</i> = ${pi2} : ${NW(`${EK(6)} − ${EK(-6)} = ${H(T.csub(T.fromPolar(1,6),T.fromPolar(1,-6)))}`)}.`],
-    [`2cos(${xmy})${EXY}`,false,`Tu as traité la différence comme la somme : ${NW(`${ex('<i>a</i>')} + ${ex('−<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`,`${NW(`${ex('<i>a</i>')} + ${ex('−<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`]]),
+    [`2${I} sin(${xmy})${EXY}`,true,`Oui : ${NW(`${ex('<i>a</i>')} − ${exm('<i>a</i>')} = 2${I} sin <i>a</i>`)}, avec <i>a</i> = ${xmy}.`],
+    [`2 sin(${xmy})${EXY}`,false,`Tu as perdu le ${I} : ${NW(`${ex('<i>a</i>')} − ${exm('<i>a</i>')}`)} est imaginaire pur, 2${I} sin <i>a</i>.`,`Euler : ${NW(`${ex('<i>a</i>')} − ${exm('<i>a</i>')} = ?`)} Teste <i>a</i> = ${pi2} : ${NW(`${EK(6)} − ${EK(-6)} = ${H(T.csub(T.fromPolar(1,6),T.fromPolar(1,-6)))}`)}.`],
+    [`2cos(${xmy})${EXY}`,false,`Tu as traité la différence comme la somme : ${NW(`${ex('<i>a</i>')} + ${exm('<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`,`${NW(`${ex('<i>a</i>')} + ${exm('<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`]]),
     reveal:[{p:{pv:2},d:1000},{p:{pv:3},d:1100},{p:{pv:4},d:1100}],
     apres:{tex:[[String.raw`e^{ix}-e^{iy}=2i\sin\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}`],[String.raw`\cos x-\cos y=-2\sin\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`cos ${X} − cos ${Y} = −2sin(${xy})sin(${xmy})`],[String.raw`\sin x-\sin y=2\cos\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`sin ${X} − sin ${Y} = 2cos(${xy})sin(${xmy})`],[String.raw`1-e^{i\theta}=-2i\sin\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 − ${ex('θ')} = −2${I} sin(θ/2)${ex('θ/2')}`]],html:`<b>${NW(`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}.`)}</b> La différence est l’autre diagonale du losange, perpendiculaire à la première : c’est le facteur ${I}. C’est la question 1)b) du sujet SM 2021 : ${NW(`${I} − ${EK(DI.y)} = 2${I} sin(${AH(DI.d)})${EK(DI.m)} = 2sin(${AH(DI.d)})${EK(11)}`)}.`}}},
 
@@ -298,7 +299,7 @@ const STEPS=[
     ['((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)), imaginaire pur',false,`Tu as confondu angles égaux et angle droit : leur différence vaut 0 ou π, pas ${pi2}.`,`Deux angles égaux à π près : leur différence a pour mesure 0 ou π. Quel nombre a cet argument ?`],
     ['(<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>) − (<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>), nul',false,`Deux angles égaux à π près ne donnent pas deux quotients égaux : leurs arguments diffèrent de 0 ou π, et leurs modules peuvent différer. Ici les quotients valent ${NW(H(B21.qk))} et ${NW(H(B21.qd))} : leur différence vaut ${H(B21.mal)}, leur quotient ${H(B21.rap)}, réel.`,`Deux quotients égaux ont même argument et même module : ici, compare-t-on aussi des longueurs ?`]]),
     reveal:[{p:{pv:3},d:1300}],
-    apres:{tex:[[String.raw`\dfrac{p-k}{q-k}\div\dfrac{p-d}{q-d}=\dfrac{-i}{i}=-1`,`((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)) = (${H(B21.qk)})/${I} = ${H(B21.rap)}`]],html:`Cette ligne conclut : le nombre est réel. La suivante : P, D, Q ne sont pas alignés (triangle rectangle) : K, P, Q, D sont cocycliques. K et D voient [PQ] sous un angle droit : le cercle de diamètre [PQ], comme pour l’angle droit, plus haut dans la leçon.`}}},
+    apres:{tex:[[String.raw`\dfrac{p-k}{q-k}\div\dfrac{p-d}{q-d}=\dfrac{-i}{i}=-1`,`((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)) = (${H(B21.qk)})/${I} = ${H(B21.rap)}`]],html:`Cette ligne conclut : le nombre est réel. Comme P, D, Q ne sont pas alignés (triangle rectangle), K, P, Q, D sont cocycliques. K et D voient [PQ] sous un angle droit : le cercle de diamètre [PQ], comme pour l’angle droit, plus haut dans la leçon.`}}},
 {cle:'bac-copie',beat:7,scene:'plan',d:1,set:PL({vue:'b21',pts:'b21c',pv:3,segs:'b21c',arcs:'b21d',circ:'b21',sub:'La rédaction'}),sujet:'rédiger 2)b), 2)c) et 3)b)',
   text:['La rédaction attendue pour 2)b), 2)c) et 3)b).','Barème du sujet : 2)b) 0,5 ; 2)c) 0,5 ; 3)b) 0,5.'],
   html:()=>`<div class="lg-copie">${[
@@ -444,7 +445,7 @@ const CTL={
   n:{html:()=>`<div class="ctl"><label class="sl"><span>Valeur de <i>n</i> : <output id="onn"></output></span><input id="rn" type="range" min="0" max="${NCRAN-1}" step="1" aria-label="Valeur de n"></label></div><p class="ctl-note" id="nfb"></p><button type="button" class="ctl-btn alt${ST.nDispo&&!ST.nOk&&!ST.nMontre?'':' lg-cache'}" id="montre"${ST.nMontre||ST.nOk?' disabled hidden':''}>Montre-moi</button>`,
     init(){const sc=scenes.plan,rn=$('#rn'),bt=$('#montre');
       const dispo=()=>{if(ST.nOk||ST.nMontre)return;ST.nDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
-      const FINAL=`Toujours ${N} points sur le cercle de rayon 1, régulièrement espacés (un polygone régulier dès ${N} ≥ 3). Pourquoi ${N}, et à quels angles ?`;
+      const FINAL=`Toujours ${N} points sur le cercle de rayon 1, régulièrement espacés (un polygone régulier dès ${NW(`${N} ≥ 3`)}). Pourquoi ${N}, et à quels angles ?`;
       const sync=()=>{const n=NS[+rn.value];$('#onn').innerHTML=String(n);sc.p.pts='r'+n;sc.p.segs='r'+n;sc.p.sub=LECT[n];sc.render();
         $('#nfb').innerHTML=ty(ST.nOk||ST.nMontre?FINAL:'Fais glisser n. Combien de points, et où sont-ils ?');};
       rn.value=NS.indexOf(3);

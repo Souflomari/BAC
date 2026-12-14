@@ -123,7 +123,7 @@ export const EXERCICES = [
     titre: "Développer, ou transformer une somme ou une différence",
     niveau: 2,
     capacites: ["maths-sm 2.2.4", "maths-sm 2.2.1", "maths-sm 2.2.3"],
-    erreurs: ["i² oublié en développant", "partie réelle d’une puissance prise pour la puissance de la partie réelle", "i³ pris pour i", "terme en i³ oublié", "partie réelle prise pour la partie imaginaire", "différence prise dans l’autre ordre", "angle moitié perdu", "signe de 2cos(θ/2) non corrigé", "arg(−z) pris pour −arg z", "somme traitée comme un produit", "cos et sin intervertis", "i oublié dans une différence", "différence traitée comme une somme"],
+    erreurs: ["i² oublié en développant", "partie réelle d’une puissance prise pour la puissance de la partie réelle", "i³ pris pour i", "terme en i³ oublié", "partie réelle prise pour la partie imaginaire", "angle moitié perdu", "signe de 2cos(θ/2) non corrigé", "arg(−z) pris pour −arg z", "somme traitée comme un produit", "cos et sin intervertis", "i oublié dans une différence", "différence traitée comme une somme"],
     gen(h) {
       return tirer(h, () => {
         const type = h.pick(["dev", "dev", "somme", "difference", "produit"]);
@@ -187,12 +187,12 @@ export const EXERCICES = [
               ? [
                 { tex: "1 + e^{i\\theta} = e^{i\\theta/2}\\left(e^{-i\\theta/2} + e^{i\\theta/2}\\right) = 2\\cos\\dfrac{\\theta}{2}\\, e^{i\\theta/2}", r: "On met $e^{i\\theta/2}$ en facteur, puis Euler à l’angle $\\theta/2$." },
                 { tex: `2\\cos ${A(dm)} = ${rStr(vraiMod, "tex")}`, r: neg ? "Ce nombre est négatif : ce n’est pas le module, le demi-tour ajoute $\\pi$ à l’argument." : "Ce nombre est positif : c’est le module." },
-                { tex: `z = ${mod(modOk)}\\, ${eK(K(argOk))}`, r: "Module et argument." },
+                { tex: `z = ${mod(modOk) === "1" ? "" : `${mod(modOk)}\\, `}${eK(K(argOk))}`, r: "Module et argument." },
               ]
               : [
                 { tex: "1 - e^{i\\theta} = e^{i\\theta/2}\\left(e^{-i\\theta/2} - e^{i\\theta/2}\\right) = -2i\\sin\\dfrac{\\theta}{2}\\, e^{i\\theta/2}", r: "$e^{ia} - e^{-ia} = 2i\\sin a$, donc $e^{-ia} - e^{ia} = -2i\\sin a$." },
                 { tex: `-i = e^{-i\\pi/2}, \\quad 2\\sin ${A(dm)} = ${rStr(vraiMod, "tex")} > 0`, r: "Le facteur $-i$ ajoute $-\\dfrac{\\pi}{2}$ à l’argument, et le sinus est positif." },
-                { tex: `z = ${mod(modOk)}\\, ${eK(K(argOk))}`, r: "Module et argument." },
+                { tex: `z = ${mod(modOk) === "1" ? "" : `${mod(modOk)}\\, `}${eK(K(argOk))}`, r: "Module et argument." },
               ],
           };
         }
@@ -210,7 +210,7 @@ export const EXERCICES = [
           "cos+": [[`2\\cos (x + y)\\cos (x - y)`, 2 * Math.cos(g(x + y)) * Math.cos(g(x - y)), "Tu as perdu l’angle moitié : le facteur commun est $e^{i(x+y)/2}$.", "angle moitié perdu"], [`2\\sin ${a}\\cos ${b}`, 2 * Math.sin(g(S1)) * Math.cos(g(S2)), "Tu as pris la partie imaginaire : la partie réelle de $e^{i(x+y)/2}$ est un cosinus.", "cos et sin intervertis"]],
           "cos-": [[`2\\sin ${a}\\sin ${b}`, 2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as perdu le signe : la partie réelle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, à cause du facteur $i$.", "i oublié dans une différence"], [`-2\\cos ${a}\\cos ${b}`, -2 * Math.cos(g(S1)) * Math.cos(g(S2)), "Tu as traité la différence comme la somme : la différence porte le facteur $2i\\sin b$, pas $2\\cos b$.", "différence traitée comme une somme"]],
           "sin+": [[`2\\cos ${a}\\cos ${b}`, 2 * Math.cos(g(S1)) * Math.cos(g(S2)), "Tu as pris la partie réelle : la partie imaginaire de $e^{i(x+y)/2}$ est un sinus.", "cos et sin intervertis"], [`2\\sin (x + y)\\cos (x - y)`, 2 * Math.sin(g(x + y)) * Math.cos(g(x - y)), "Tu as perdu l’angle moitié : le facteur commun est $e^{i(x+y)/2}$.", "angle moitié perdu"]],
-          "sin-": [[`-2\\sin ${a}\\sin ${b}`, -2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as pris la partie réelle : celle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, alors qu’on demande la partie imaginaire, $2\\sin b\\cos a$.", "partie réelle prise pour la partie imaginaire"], [`-2\\cos ${a}\\sin ${b}`, -2 * Math.cos(g(S1)) * Math.sin(g(S2)), "Tu as perdu le signe de la différence : l’ordre $x - y$ compte.", "différence prise dans l’autre ordre"]],
+          "sin-": [[`-2\\sin ${a}\\sin ${b}`, -2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as pris la partie réelle : celle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, alors qu’on demande la partie imaginaire, $2\\sin b\\cos a$.", "partie réelle prise pour la partie imaginaire"], [`2\\sin ${a}\\cos ${b}`, 2 * Math.sin(g(S1)) * Math.cos(g(S2)), "Tu as pris la formule de la somme : pour une différence, le facteur est $2i\\sin b$, et sa partie imaginaire $2\\sin b\\cos a$.", "différence traitée comme une somme"]],
         }[forme];
         const [bonne, bv] = bonnes[forme];
         if (Math.abs(bv - val) > 1e-9) throw new Error("formule fausse");
@@ -457,3 +457,15 @@ export const EXERCICES = [
 
 function polaireVers(Rr, Phi) { return cscal(Rr, fromPolar(1, Phi)); }
 function rStrFloat(v) { return String(Math.round(v * 1000) / 1000).replace(".", "{,}").replace("-", "-"); }
+
+/**
+ * Une formule courte, dans une phrase, ne se coupe pas entre deux lignes : KaTeX coupe après un signe d'égalité ou d'opération
+ * au niveau supérieur, alors on met la formule dans un groupe `{…}`. Les formules longues (plus de 40 caractères) restent coupables.
+ */
+const insecable = (v, cle) => {
+  if (typeof v === "string") return cle === "tex" ? v : v.replace(/\$([^$]{1,40})\$/g, (_, f) => `\${${f}}$`);
+  if (Array.isArray(v)) return v.map((x) => insecable(x, cle));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, insecable(x, k)]));
+  return v;
+};
+for (const ex of EXERCICES) { const gen = ex.gen; ex.gen = (h) => insecable(gen(h)); }

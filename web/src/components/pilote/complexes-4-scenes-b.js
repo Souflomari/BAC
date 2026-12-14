@@ -28,7 +28,7 @@ export const PLOT = { x0: 70, x1: 930, y0: 104, y1: 648 };
 const NTX = 28, NTY = 16;
 const cn = (z) => (z && z.re ? cnum(z) : z);
 // les décalages d'une étiquette par rapport à son point : dx, dy, ancre
-const POS = { r: [14, -12, "start"], l: [-14, -12, "end"], u: [0, -22, "middle"], d: [0, 40, "middle"], dr: [12, 40, "start"], dl: [-12, 40, "end"], ur: [14, -20, "start"], ul: [-14, -20, "end"] };
+const POS = { r: [14, -12, "start"], l: [-14, -12, "end"], u: [0, -22, "middle"], d: [0, 40, "middle"], dr: [12, 40, "start"], dl: [-12, 40, "end"], ur: [14, -20, "start"], uur: [14, -46, "start"], ul: [-14, -20, "end"] };
 const MIROIR = { r: "l", ur: "ul", dr: "dl" };
 
 export function scenesB(ctx, O) {
