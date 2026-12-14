@@ -78,7 +78,7 @@ export function scenesA(ctx, O) {
       titre: "La bille sur la rampe", sous: "situation modèle", xl: "*t* (s)", yl: "*d* (m)",
       courbes: [COURBE(FN.bille, { dom: [0, Infinity] })],
       sec: { a: BILLE.t0, fn: D },
-      tans: [{ x0: BILLE.t0, y0: D0, m: V_INST, dom: [0.5, 3.5], lab: "tangente en A" }],
+      tans: [{ x0: BILLE.t0, y0: D0, m: V_INST, dom: [0.5, 3.5], lab: "tangente en A", lx: 2.6, dy: 32, ancre: "start" }],
       pts: [{ x: BILLE.t0, y: D0, lab: `A(${BILLE.t0} ; ${ent(D0)})` }],
       lecPos: "tl",
       lec: () => H_PARI.map(lecBille),
@@ -120,14 +120,14 @@ export function scenesA(ctx, O) {
     comp1: {
       titre: "Dériver une composée", sous: "*g*(*x*) = (3*x* − 1)^{4}", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.comp1)],
-      pts: [{ x: -COMP1.c / COMP1.k, y: 0, lab: `(${fracTxt(-COMP1.c / COMP1.k)} ; 0)` }],
-      tans: [{ x0: -COMP1.c / COMP1.k, y0: 0, m: 0, dom: [-0.4, 1.1], lab: "tangente horizontale", lx: 0.8, ancre: "start" }],
+      pts: [{ x: -COMP1.c / COMP1.k, y: 0, lab: `(${fracTxt(-COMP1.c / COMP1.k)} ; 0)`, haut: true }],
+      tans: [{ x0: -COMP1.c / COMP1.k, y0: 0, m: 0, dom: [-0.4, 1.1], lab: "tangente horizontale", lx: 0.45, dy: 26, ancre: "start" }],
     },
     comp2: {
       titre: "Dériver une racine", sous: "*k*(*x*) = √(*x*^{2} + 3)", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.comp2)],
       pts: [{ x: COMP2.a, y: COMP2.sq, lab: `(${COMP2.a} ; ${ent(COMP2.sq)})`, bas: true }],
-      tans: [{ x0: COMP2.a, y0: COMP2.sq, m: COMP2.rep, dom: [-1.5, 3.2], lab: `pente ${fracTxt(COMP2.rep)}` }],
+      tans: [{ x0: COMP2.a, y0: COMP2.sq, m: COMP2.rep, dom: [-1.5, 3.2], lab: `pente ${fracTxt(COMP2.rep)}`, lx: 2.0, dy: 32, ancre: "start" }],
     },
     domd: {
       titre: "Justifier avant de dériver", sous: "*f*(*x*) = √(*x* − 1) sur [1, +∞[", xl: "*x*", yl: "*y*",
@@ -143,6 +143,10 @@ export function scenesA(ctx, O) {
         { x0: CUB.r1, y0: CUB.max, m: 0, dom: [-1.7, -0.3], lab: "" },
         { x0: CUB.r2, y0: CUB.min, m: 0, dom: [0.3, 1.7], lab: "" },
       ],
+    },
+    rap: {
+      titre: "Pause de mi-parcours", sous: "un rappel avant de continuer", xl: "*x*", yl: "*y*",
+      courbes: [],
     },
     cub2: {
       titre: "Comment la pente évolue", sous: "*f*(*x*) = *x*^{3} − 3*x*", xl: "*x*", yl: "*y*",
@@ -168,8 +172,8 @@ export function scenesA(ctx, O) {
     min0: {
       titre: "Signe par les variations", sous: "*f*(*x*) = *x*^{2} − 4*x* + 5", xl: "*x*", yl: "*y*",
       courbes: [COURBE(FN.min0)],
-      pts: [{ x: MIN0.x0, y: MIN0.val, lab: "minimum (2 ; 1)" }],
-      asys: [{ h: MIN0.val, lab: "*y* = 1" }],
+      pts: [{ x: MIN0.x0, y: MIN0.val, lab: "minimum (2 ; 1)", haut: true }],
+      tans: [{ x0: MIN0.x0, y0: MIN0.val, m: 0, dom: [-0.6, 4.6], lab: "" }],
     },
     ineq: {
       titre: "Lire une inéquation", sous: "(*C*_{*f*}) trait plein, droite (*D*) tirets", xl: "*x*", yl: "*y*",
@@ -392,8 +396,8 @@ export function scenesA(ctx, O) {
         const cx = X(P.x), cy = Y(P.y);
         el.setAttribute("cx", fi(cx)); el.setAttribute("cy", fi(cy));
         const right = P.cote === "g" ? false : cx < PL.x1 - 160;
-        t.setAttribute("x", fi(cx + (right ? 14 : -14))); t.setAttribute("y", fi(P.bas ? cy + 36 : Math.max(PL.y0 + 30, cy - 12)));
-        t.setAttribute("text-anchor", right ? "start" : "end");
+        t.setAttribute("x", fi(P.haut ? cx : cx + (right ? 14 : -14))); t.setAttribute("y", fi(P.bas ? cy + 36 : P.haut ? Math.max(PL.y0 + 30, cy - 44) : Math.max(PL.y0 + 30, cy - 12)));
+        t.setAttribute("text-anchor", P.haut ? "middle" : right ? "start" : "end");
         setFx(t, P.lab || ""); show(el, p.pt); show(t, P.lab ? p.pt : 0);
       });
       // lectures (énigme)

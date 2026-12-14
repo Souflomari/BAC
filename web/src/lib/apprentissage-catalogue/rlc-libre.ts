@@ -69,8 +69,8 @@ export const RLC_LIBRE: CatalogueLecon = {
     "bac-2a": { capacites: DOCS, juste: 0, options: [{ t: "2,8 × 10−4 s", e: "aucune" }, { t: "7,0 × 10−5 s", e: "inattention" }, { t: "1,4 × 10−4 s", e: "inattention" }] },
     "bac-2b": { capacites: EDAMORT, juste: 0, options: [{ t: "uC + L·di/dt = −r·i", e: "aucune" }, { t: "uC + L·di/dt = 0", e: "rl.r-oubliee" }, { t: "uC + L·di/dt = r·i", e: "inattention" }] },
     "bac-2c": { capacites: ETOT, juste: 0, options: [{ t: "½·C0·U02 − ½·C0·uA2", e: "aucune" }, { t: "½·C0·(U0 − uA)2", e: "rlc.energie-ecart-tensions" }, { t: "½·C0·U02 − ½·C0·uA2 − ½·L·Im2", e: "aucune" }] },
-    q1: { capacites: PERIODE, juste: 0, options: [{ t: "R n’est pas dans T0 : T0 = 2π√(L", e: "aucune" }, { t: "il fallait 2π√(L/C)", e: "rlc.t0-lc" }, { t: "aucune : R freine, donc elle ent", e: "rlc.t0-depend-r" }] },
-    q2: { capacites: ETOT, juste: 0, options: [{ t: "il fallait l’écart des carrés de", e: "aucune" }, { t: "aucune : l’énergie suit l’écart", e: "rlc.energie-ecart-tensions" }, { t: "il manque ½·L·i2 aux deux maxima", e: "aucune" }] },
+    q1: { capacites: PERIODE, juste: 0, options: [{ t: "R n’est pas dans T0 : T0 = 2π√(L", e: "aucune" }, { t: "il fallait 2π√(L/C)", e: "rlc.t0-lc" }, { t: "aucune erreur : R freine, donc e", e: "rlc.t0-depend-r" }] },
+    q2: { capacites: ETOT, juste: 0, options: [{ t: "il fallait l’écart des carrés de", e: "aucune" }, { t: "aucune erreur : l’énergie suit l", e: "rlc.energie-ecart-tensions" }, { t: "il manque ½·L·i2 aux deux maxima", e: "aucune" }] },
   },
   gabarits: {
     "rlc-periode": {

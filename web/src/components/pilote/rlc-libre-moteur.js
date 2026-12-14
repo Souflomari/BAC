@@ -360,17 +360,17 @@ const STEPS=[
 
 /* ===== 11. bilan ===== */
 {cle:'q1',beat:11,scene:'quiz',set:{qi:0,rv:0},sujet:'R mise à tort dans la période propre',
-  text:['Une copie : T₀ = 2π√((R + r)·C). Son erreur ?'],
+  text:['Une copie : T₀ = 2π√((R + r)·C).',{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{...VF([
     ['R n’est pas dans T₀ : T₀ = 2π√(LC)',true,'Oui : seules L et C fixent la période propre. R freine l’amplitude, pas la période.'],
     ['il fallait 2π√(L/C)',false,'Tu as pris le rapport L/C. √(L/C) n’est pas une durée ; T₀ = 2π√(L·C) : c’est un produit.','La période propre contient-elle un produit L·C, ou un rapport ?'],
-    ['aucune : R freine, donc elle entre dans T₀',false,'Tu as cru que freiner change la période propre. R ne change pas T₀ ; elle amortit l’amplitude.','Que devient T₀ dans le circuit sans résistance, puis avec ?']]),
+    ['aucune erreur : R freine, donc elle entre dans T₀',false,'Tu as cru que freiner change la période propre. R ne change pas T₀ ; elle amortit l’amplitude.','Que devient T₀ dans le circuit sans résistance, puis avec ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'q2',beat:11,scene:'quiz',set:{qi:1,rv:0},sujet:'l’énergie dissipée entre deux maxima',
-  text:[`Une copie : « Entre deux maxima successifs de u_C, ${d1(Q2.Ua)} V puis ${d1(Q2.Ub)} V, avec C = ${Cv} µF : énergie dissipée = ½·C·(${d1(Q2.Ua)} − ${d1(Q2.Ub)})² = ${fr(Q2.faux*1e6,0)} µJ. » Son erreur ?`],
+  text:[`Une copie : « Entre deux maxima successifs de u_C, ${d1(Q2.Ua)} V puis ${d1(Q2.Ub)} V, avec C = ${Cv} µF : énergie dissipée = ½·C·(${d1(Q2.Ua)} − ${d1(Q2.Ub)})² = ${fr(Q2.faux*1e6,0)} µJ. »`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{...VF([
     ['il fallait l’écart des carrés des tensions',true,`Oui : l’énergie suit le carré, donc ½·C·(U₁² − U₂²) = ${sciH(Q2.juste,2)} J.`],
-    ['aucune : l’énergie suit l’écart des tensions',false,'Tu as pris l’énergie proportionnelle à la tension. Elle suit le carré : on fait l’écart des énergies.','L’énergie du condensateur est-elle proportionnelle à u_C, ou à son carré ?'],
+    ['aucune erreur : l’énergie suit l’écart des tensions',false,'Tu as pris l’énergie proportionnelle à la tension. Elle suit le carré : on fait l’écart des énergies.','L’énergie du condensateur est-elle proportionnelle à u_C, ou à son carré ?'],
     ['il manque ½·L·i² aux deux maxima',false,'Aux maxima de u_C, i = 0 : ½·L·i² est nulle. Rien ne manque de ce côté.','Que vaut i à un maximum de u_C ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
 {cle:'fin',beat:11,scene:'end',seq:[{p:{n:6},d:3600,w:300}],

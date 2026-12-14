@@ -120,3 +120,35 @@ La vérification du tour 2 ne trouve aucun bloquant. Il reste trois points à co
 - **exercice 6, forme « deux milieux »** : le piège `V₁ − L/τ` était toujours là, et toujours négatif (999 tirages sur 3 000). Le paragraphe « À discuter » du tour 1 annonçait pourtant qu'il était remplacé. Il l'est maintenant : le piège vaut L/(L/V₁ + τ), c'est-à-dire le retard ajouté à la durée dans l'air.
 - **q1** : la rétroaction disait « pendant l'écho ». Elle dit maintenant « entre l'émission et l'écho », et la relation n'est plus coupée en fin de ligne (`nw`).
 - **Non repris** : dans **retour**, l'étiquette « M » est traversée par la trace du ruban. Six points restent à discuter : le leurre de l'exercice 5 (forme « montage »), les micros qui traversent le rail dans **montage**, l'espace fine devant « = » et « − », la coupure de KaTeX après « = » au téléphone (exercices 4 et 6), l'anneau de points de **vide-pari** et le film de y_S en avance dans **retour**.
+
+## Finitions du 11 décembre
+
+Le correcteur a travaillé dans sa copie : commit 7a820d9, posé sur 17f46d1. La séance de finitions a intégré ce commit sur `finitions/11-dec` après avoir relu le diff. Elle a aussi regardé les captures à 390 px : bande d'entrée de retour, montage après la réponse, énoncé de l'exercice 6.
+
+- **retour, « M » traversé par la trace** : corrigé. L'étiquette est posée au-dessus du sommet de la trace.
+- **retour, film de y_S en avance** : corrigé. y_S se trace au fil du temps, et son étiquette n'apparaît qu'une fois le sommet atteint.
+- **exercice 5, forme « montage »** : corrigé. Les trois options de b) ont la même charpente.
+  - Nouveau leurre : « d entre l'émetteur et le premier microphone », étiqueté « distance prise depuis l'émetteur » et déclaré au catalogue.
+  - Sur 3 000 tirages, les longueurs des trois options diffèrent de 4 caractères au plus, et la bonne n'est jamais la plus longue ni la plus courte.
+- **montage, micros qui traversent le rail** : corrigé. Les micros sont posés sur le rail et glissent dessus.
+- **espace devant « = » et « − »** : corrigé autrement que demandé. Une espace insécable normale (U+00A0) remplace l'espace fine, qui collait « v= » aux lettres italiques. Elle s'applique au texte du panneau et aux étiquettes de scène, par la fonction `esp` de `-outils.js`.
+- **exercices 4 et 6, coupure de KaTeX après « = »** : corrigé. Les formules en ligne de 48 caractères ou moins sont insécables. Sur 1 000 tirages par exercice, aucune formule courte ne reste sans protection.
+- **vide-pari, anneau de points** : rien à corriger. Les points ne couvrent ni le réveil ni les parois, et ils ne donnent pas la réponse.
+- **À discuter du tour 1** (sous-titre de retour, figure du bac 2017 au 2ᵉ et au 7ᵉ trait, colladon-pari, exercice 6 forme 1, étiquettes de l'exercice 1) : déjà corrigés avant ce jour, revérifiés dans le code.
+- **Bloquants et à corriger du tour 1** : déjà corrigés. Une seule trace restait : la vitesse du ruban, dans `deux-vitesses`, est maintenant importée de `V_RUBAN`.
+
+**Vu en plus par la séance, non corrigé.** À l'exercice 6 a), « le retard τ de la seconde sur la première » nomme comme retardée l'onde du liquide, qui arrive en premier. La formule attendue, L(1/V₁ − 1/V₂), est le retard de l'air sur le liquide. Formulation à reprendre : « le décalage τ entre les deux arrivées ».
+
+**Contrôles du correcteur sur 7a820d9**
+- next build : vert.
+- pilotes-parcours 1280 et 390 : 32/32 étapes, 0 défaut.
+- pilotes-fuites : 0 (plafond 0).
+- pilotes-regles : vert.
+- pilotes-exercices : 1 800 tirages, aucun défaut.
+- pilotes-exercices-captures : 0 défaut.
+- token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue `--strict`, typographie : verts.
+
+**Non vérifié**
+- Le thème sombre.
+- Les bandes de retour et de montage après le dernier changement d'espace : le mouvement est identique.
+- Les exercices 1 et 3 à l'écran.
