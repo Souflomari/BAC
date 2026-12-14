@@ -33,6 +33,7 @@ import { EXERCICES as equationsDifferentielles } from "./equations-differentiell
 import { EXERCICES as ondesProgressives } from "./ondes-progressives.js";
 import { EXERCICES as ondesPeriodiques } from "./ondes-periodiques.js";
 import { EXERCICES as reciproque } from "./reciproque.js";
+import { EXERCICES as genetiquePopulations } from "./genetique-populations.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -63,6 +64,7 @@ export const CATALOGUE = {
   "ondes-progressives": ondesProgressives,
   "ondes-periodiques": ondesPeriodiques,
   reciproque,
+  "genetique-populations": genetiquePopulations,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
