@@ -52,8 +52,10 @@ export const PALIERS = ["G₁", "fin de la phase S", "G₂", "prophase", "métap
  * pôle) ; `par` : chromatides par chromosome ; `chromatides` : celles de la cellule entière ; `adn` : en q, un
  * gamète = N chromatides = q (convention de la leçon `meiose`).
  */
+/** palier du compteur : « cellule fille » seulement quand le partage a commencé (u ≥ 5,65, comme s1 de la scène) */
+const palier = (u) => { const k = clamp(Math.round(u), 0, 7); return k === 6 && u < 5.65 ? 5 : k; };
 export function etatMitose(u, n2 = N2) {
-  const k = clamp(Math.round(u), 0, 7), n = n2 / 2;
+  const k = palier(u), n = n2 / 2;
   const par = [1, 2, 2, 2, 2, 1, 1, 1][k];
   const chrom = n2;
   const chromatides = [1, 2, 2, 2, 2, 2, 1, 1][k] * n2;
@@ -62,7 +64,7 @@ export function etatMitose(u, n2 = N2) {
 const s = (x, mot) => `${x} ${mot}${x > 1 ? "s" : ""}`;
 /** les quatre lignes du compteur de la scène `mitose` : titre, chromosomes, chromatides, ADN (mini-balisage de scène) */
 export function lignesCompteur(u, n2 = N2) {
-  const k = clamp(Math.round(u), 0, 7), e = etatMitose(u, n2);
+  const k = palier(u), e = etatMitose(u, n2);
   if (k === 5) return ["vers chaque pôle", s(e.chrom, "chromosome"), "à 1 chromatide", `ADN de la cellule : ${e.adn}*q*`];
   return [k >= 6 ? "dans chaque cellule" : "dans la cellule", s(e.chrom, "chromosome"), s(e.chromatides, "chromatide"), `ADN : ${e.adn}*q*`];
 }

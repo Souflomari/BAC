@@ -172,8 +172,8 @@ export const EXERCICES = [
         return {
           enonce: `<p>On a mesuré la quantité d’ADN d’une cellule au cours d’un cycle, de sa naissance à la naissance de ses cellules filles. Entre $t = ${T.t1}$ h et $t = ${T.t2}$ h, la quantité varie régulièrement. Tu traces la courbe point à point.</p>${tab}`,
           questions: [
-            { type: "nombre", q: `Quelle valeur places-tu à $t = ${tm}$ h ?`, reponse: mid, tol: { abs: 0.01 }, unite: "UA", indice: "Entre le début et la fin de la phase S, la quantité monte régulièrement d’une valeur à l’autre.",
-              pieges: [{ v: g2, fb: `Tu as fait doubler l’ADN d’un coup, dès le début de la phase S. La copie dure de ${T.t1} h à ${T.t2} h : à ${tm} h, elle est en cours.`, erreur: "phase S placée au palier haut dès le début" }, { v: g1, fb: `Tu as gardé la valeur d’avant la copie. À ${tm} h, la phase S a commencé : la quantité a déjà monté.`, erreur: "phase S confondue avec G₁" }] },
+            { type: "nombre", q: `Quelle valeur places-tu à $t = ${tm}$ h ?`, reponse: mid, tol: { abs: 0.01 }, unite: "UA", indice: `Entre $t = ${T.t1}$ h et $t = ${T.t2}$ h, la quantité monte régulièrement d’une valeur à l’autre.`,
+              pieges: [{ v: g2, fb: `Tu as fait doubler l’ADN d’un coup, dès $t = ${T.t1}$ h. La quantité monte régulièrement jusqu’à $t = ${T.t2}$ h : à ${tm} h, elle est à mi-chemin.`, erreur: "phase S placée au palier haut dès le début" }, { v: g1, fb: `Tu as gardé la valeur du début. À ${tm} h, on est entre $t = ${T.t1}$ h et $t = ${T.t2}$ h : la quantité a déjà monté.`, erreur: "phase S confondue avec G₁" }] },
             { type: "qcm", q: `Quelle étape du cycle occupe le segment de $t = ${T.t1}$ h à $t = ${T.t2}$ h ?`, options: h.melange([
               { t: nom.S, ok: true },
               { t: nom.M, fb: "Tu as fait doubler l’ADN par la mitose : la montée est la phase S, qui précède la mitose.", erreur: "la mitose sur la montée" },
@@ -248,15 +248,15 @@ export const EXERCICES = [
         return {
           enonce: `<p>Une algue géante est faite d’une seule cellule, avec un seul noyau, dans le pied. Il existe deux espèces : l’espèce ${A[0]} (chapeau ${A[1]}) et l’espèce ${B[0]} (chapeau ${B[1]}). Dans les deux premières lignes, on coupe le chapeau et on greffe sur le pied la tige de l’autre espèce ; dans la troisième, on ajoute un noyau à une algue entière. À chaque fois, on observe le chapeau qui repousse.</p>${tab("on prend", "le chapeau qui repousse", [[`pied de l’espèce ${A[0]}, tige de l’espèce ${B[0]}`, `forme de l’espèce ${A[0]} (${A[1]})`], [`pied de l’espèce ${B[0]}, tige de l’espèce ${A[0]}`, "?"], [`algue entière de l’espèce ${A[0]} + un noyau de l’espèce ${B[0]}`, "caractères des deux espèces"]])}`,
           questions: [
-            { type: "qcm", q: "Que conclure de la troisième ligne, comparée aux deux premières ?", options: h.melange([
-              { t: "ce qui commande la forme est dans le noyau", ok: true },
-              { t: "ce qui commande la forme est dans le noyau et le cytoplasme réunis", fb: "Tu as conclu comme avec la greffe seule, qui garde le noyau et le cytoplasme du pied ensemble. La troisième ligne ajoute un noyau seul : il suffit à changer la forme.", erreur: "le pied pris pour le noyau" },
-              { t: "ce qui commande la forme est dans le cytoplasme", fb: "Tu as pris la taille pour le rôle : le cytoplasme est la plus grande partie, mais ici, c’est l’ajout d’un noyau qui change la forme.", erreur: "le cytoplasme est la plus grande partie, donc il commande" },
-            ]) },
             { type: "qcm", q: "Quelle forme a le chapeau qui repousse à la deuxième ligne ?", options: h.melange([
               { t: `celle de l’espèce ${B[0]} (${B[1]})`, ok: true },
               { t: `celle de l’espèce ${A[0]} (${A[1]})`, fb: "Tu as cru que la partie greffée porte la forme : ici, la tige vient de l’autre espèce, mais le chapeau qui repousse prend la forme de l’espèce du pied.", erreur: "la partie qui montre la forme la porte" },
               { t: "un mélange des deux", fb: "À terme, pas de mélange : un seul noyau, celui du pied, commande la forme du chapeau qui repousse.", erreur: "mélange des deux espèces" },
+            ]) },
+            { type: "qcm", q: "Que conclure de la troisième ligne, comparée aux deux premières ?", options: h.melange([
+              { t: "ce qui commande la forme est dans le noyau", ok: true },
+              { t: "ce qui commande la forme est dans le noyau et le cytoplasme réunis", fb: "Tu as conclu comme avec la greffe seule, qui garde le noyau et le cytoplasme du pied ensemble. La troisième ligne ajoute un noyau seul : il suffit à changer la forme.", erreur: "le pied pris pour le noyau" },
+              { t: "ce qui commande la forme est dans le cytoplasme", fb: "Tu as pris la taille pour le rôle : le cytoplasme est la plus grande partie, mais ici, c’est l’ajout d’un noyau qui change la forme.", erreur: "le cytoplasme est la plus grande partie, donc il commande" },
             ]) },
           ],
           correction: [{ t: "Les deux premières lignes : la forme est celle de l’espèce du pied, quelle que soit l’origine de la tige greffée." }, { t: "Troisième ligne : un noyau ajouté change la forme, sans cytoplasme de l’autre espèce.", r: "L’information qui commande la forme est dans le noyau." }],
@@ -283,13 +283,13 @@ export const EXERCICES = [
         };
       }
       if (doc === "avery") {
-        const cache = 1;
+        const cache = 0;                                                     // l'extrait entier : connu depuis Griffith, jamais le résultat décisif
         const L = [["l’extrait entier", "R transformées en S"], ["l’extrait sans ses protéines", "R transformées en S"], ["l’extrait sans son ADN", "R non transformées"]];
         const rows = L.map(([a, b], i) => [a, i === cache ? "?" : b]);
         return {
           enonce: `<p>On mélange à des bactéries R vivantes un extrait de bactéries S tuées, dont on détruit une sorte de molécule (une case est cachée).</p>${tab("on mélange aux R", "résultat", rows)}`,
           questions: [
-            { type: "qcm", q: `Quel résultat pour la ligne « ${L[cache][0]} » ?`, options: h.melange([{ t: L[cache][1], ok: true }, { t: cache === 1 ? "R non transformées" : "R transformées en S", fb: cache === 1 ? "Tu as cru que les protéines, plus variées, portent l’information. Sans elles, la transformation reste : ce ne sont pas elles qui agissent." : "Sans ADN, la transformation disparaît. Tu as supposé qu’elle venait d’ailleurs, par exemple des protéines.", erreur: "les protéines, plus variées, portent l’hérédité" }, { t: "R mortes", fb: "Rien dans le tableau ne tue les R : elles sont transformées ou non.", erreur: "souches R et S confondues" }]) },
+            { type: "qcm", q: `Quel résultat pour la ligne « ${L[cache][0]} » ?`, options: h.melange([{ t: L[cache][1], ok: true }, { t: "R non transformées", fb: "Tu as cru que des bactéries tuées ne transmettent rien. Pourtant, l’extrait entier garde toutes ses molécules, ADN compris : il transforme les R, comme depuis l’expérience de Griffith.", erreur: "ce qui est mort ne transmet rien" }, { t: "R mortes", fb: "Rien dans le tableau ne tue les R : elles sont transformées ou non.", erreur: "souches R et S confondues" }]) },
             { type: "qcm", q: "Que conclure ?", options: h.melange([
               { t: "l’ADN est la molécule qui transforme les R", ok: true },
               { t: "les protéines sont la molécule qui transforme les R", fb: "Détruire les protéines ne supprime pas la transformation : elles ne sont pas en cause. Détruire l’ADN la supprime.", erreur: "les protéines, plus variées, portent l’hérédité" },

@@ -183,17 +183,17 @@ const STEPS = [
     { t: `Où est le ${P32} ?`, fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { rv: 2 }, d: 1200 }],
     ...BET([
-      ["surtout dans le culot, avec les bactéries", `Oui : environ ${HC_P32_CULOT} % du ${P32} est dans le culot (valeur illustrative) : l’ADN est entré dans les bactéries, les protéines sont restées dehors.`],
-      ["surtout dans le surnageant, avec les enveloppes", `Tu as cru que les protéines portent l’hérédité : ce sont elles qui restent dehors, avec le ${S35}. Le ${P32}, lui, entre avec l’ADN.`],
+      ["surtout dans le culot, avec les bactéries", `Oui : environ ${HC_P32_CULOT} % du ${P32} est dans le culot, avec les bactéries (valeur illustrative).`],
+      ["surtout dans le surnageant, avec les enveloppes", `Pas tout à fait : le ${P32} est surtout dans le culot, avec les bactéries ; c’est le ${S35} qui reste dans le surnageant.`],
       ["à moitié dans chacun", `Pas à égalité : le ${P32} est surtout dans le culot, avec les bactéries.`]]) } },
 { cle: "adn-support", beat: 4, scene: "table", set: TB("hc", 2, 2), sujet: "la molécule de l’hérédité",
   text: ["Les bactéries ont fabriqué de nouveaux virus.", { t: "Quelle molécule porte l’information génétique ?", fort: true }],
   pari: { label: "Réponds",
     apres: { html: "<b>L’information génétique est portée par l’ADN.</b>" },
     ...VF([
-      ["l’ADN, que le virus injecte dans la cellule", true, "Oui : l’ADN entre, les protéines restent dehors, et la bactérie fabrique de nouveaux virus : ce qui entre porte l’information."],
+      ["l’ADN, formé de deux brins de nucléotides", true, `Oui : le ${P32} est entré dans les bactéries, le ${S35} est resté dehors, et la bactérie fabrique de nouveaux virus : ce qui entre porte l’information.`],
       ["les protéines, plus variées que l’ADN", false, "Tu as suivi l’idée de l’époque. Mais ce sont les protéines qui restent dehors : elles ne portent pas l’information.", "Qu’est-ce qui entre dans la bactérie : les protéines ou l’ADN ?"],
-      ["les deux, que le virus utilise tout entier", false, "Le virus a besoin de ses deux molécules, mais seule l’ADN entre dans la bactérie : c’est lui qui porte l’information.", "Les protéines entrent-elles dans la bactérie ?"]]) } },
+      ["les deux, que le virus utilise tout entier", false, "Le virus a besoin de ses deux molécules, mais seul l’ADN entre dans la bactérie : c’est lui qui porte l’information.", "Les protéines entrent-elles dans la bactérie ?"]]) } },
 
 /* ===== 5. le chromosome ===== */
 { cle: "coloration", beat: 5, scene: "table", set: TB("feulgen", 3, 3), sujet: "ADN et chromosomes",
