@@ -26,15 +26,15 @@ export function RespirationFermentationPilote() {
             puis tu le comprends dans la cellule.
           </li>
           <li>
-            <b>Un barrage à protons.</b> Une seule mitochondrie, vue en coupe : tu paries ce qui se passe quand on
+            <b>Un barrage à protons.</b> Une seule mitochondrie, vue en coupe&#8239;: tu paries ce qui se passe quand on
             perce la membrane, quand on bloque la chaîne, quand on coupe l’air.
           </li>
           <li>
             <b>Des ATP qu’on compte.</b> Le bilan de la respiration et celui de la fermentation sont calculés, jamais
-            recopiés : tu choisis les lignes du calcul.
+            recopiés&#8239;: tu choisis les lignes du calcul.
           </li>
           <li>
-            <b>La rigueur du bac.</b> Deux exercices de vrais sujets, avec le barème imprimé du corrigé : un exemple
+            <b>La rigueur du bac.</b> Deux exercices de vrais sujets, avec le barème imprimé du corrigé&#8239;: un exemple
             commenté, puis un que tu complètes.
           </li>
         </>
