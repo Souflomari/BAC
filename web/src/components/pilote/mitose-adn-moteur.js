@@ -191,7 +191,7 @@ const STEPS = [
   pari: { label: "Réponds",
     apres: { html: "<b>L’information génétique est portée par l’ADN.</b>" },
     ...VF([
-      ["l’ADN, formé de deux brins de nucléotides", true, `Oui : le ${P32} est entré dans les bactéries, le ${S35} est resté dehors, et la bactérie fabrique de nouveaux virus : ce qui entre porte l’information.`],
+      ["l’ADN du virus", true, `Oui : le ${P32} est entré dans les bactéries, le ${S35} est resté dehors, et la bactérie fabrique de nouveaux virus : ce qui entre porte l’information.`],
       ["les protéines, plus variées que l’ADN", false, "Tu as suivi l’idée de l’époque. Mais ce sont les protéines qui restent dehors : elles ne portent pas l’information.", "Qu’est-ce qui entre dans la bactérie : les protéines ou l’ADN ?"],
       ["les deux, que le virus utilise tout entier", false, "Le virus a besoin de ses deux molécules, mais seul l’ADN entre dans la bactérie : c’est lui qui porte l’information.", "Les protéines entrent-elles dans la bactérie ?"]]) } },
 
@@ -307,18 +307,18 @@ const STEPS = [
       ["deux bandes, intermédiaire et légère, égales", true, "Oui : chaque molécule hybride donne une hybride et une légère. C’est ce que Meselson et Stahl observent."],
       [`deux bandes, intermédiaire et légère, ${fracTxt(1, 4)} et ${fracTxt(3, 4)}`, false, `Tu as compté 1/2ⁿ de molécules hybrides : il y a deux brins lourds au départ, donc 2 hybrides sur 4 molécules, ${partHybrideTxt(2)} et ${partLegereTxt(2)}.`, "Combien de brins lourds au départ ? Combien de molécules après deux copies ?"],
       ["une seule bande, entre intermédiaire et légère", false, "Tu as appliqué le modèle dispersif, où l’ancien ADN se répartit partout. En semi-conservatif, chaque brin reste entier.", "Une molécule hybride a un brin lourd entier. Après sa copie, dans combien de molécules est-il ?"]]) } },
-{ cle: "replication", beat: 8, scene: "replic", set: RP({ nb: 12, cmp: 1, open: 0, n: 0 }), seq: [{ p: { open: 1 }, d: 1200 }, { p: { n: 12 }, d: 4200, w: 300 }], sujet: "les ADN polymérases",
-  text: ["Pour copier, la double hélice s’ouvre et deux ADN polymérases fabriquent chacune un brin neuf.",
-    { t: "Chaque brin ancien sert de modèle : en face de lui, le brin neuf est construit base par base.", a: 1 },
-    { t: "Dans la cellule, la copie commence en de nombreux points : les [[oeil-de-replication|yeux de réplication]] s’agrandissent et se rejoignent.", a: 1 }] },
 { cle: "deux-filles", beat: 8, scene: "replic", set: RP({ nb: 12, cmp: 1, open: 1, n: 0, two: 0 }), sujet: "deux molécules filles",
-  text: ["Reprenons la copie à son début : la molécule est ouverte, les deux polymérases attendent de fabriquer les brins neufs.", { t: "Quand la copie sera finie, que dira-t-on des deux molécules filles ?", fort: true }],
+  text: ["Avant de se diviser, la cellule copie cette molécule : la double hélice s’ouvre, et chaque brin ancien va servir de modèle.", { t: "Quand la copie sera finie, que dira-t-on des deux molécules filles ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { n: 12 }, d: 3600, w: 300 }, { p: { two: 1 }, d: 1200 }],
     apres: { html: "Deux molécules identiques à la molécule mère : chacune garde un brin ancien et un brin neuf." },
     ...VF([
       ["identiques entre elles et à la molécule mère", true, "Oui : chaque brin sert de modèle, les deux filles ont la même séquence que la mère."],
       ["complémentaires l’une de l’autre", false, "Tu as pris le brin complémentaire pour la molécule complémentaire : chaque fille est une molécule entière, et les deux ont la même séquence.", "Chaque fille est-elle un brin seul, ou une molécule à deux brins ?"],
       ["l’une ancienne, l’autre neuve", false, "Ce serait le modèle conservatif, déjà écarté : ici, chaque fille garde un brin ancien.", "Chaque fille reçoit-elle un brin ancien ?"]]) } },
+{ cle: "replication", beat: 8, scene: "replic", set: RP({ nb: 12, cmp: 1, open: 0, n: 0, two: 0 }), d: 1, seq: [{ p: { open: 1 }, d: 1200 }, { p: { n: 12 }, d: 4200, w: 300 }], sujet: "les ADN polymérases",
+  text: ["Regardons la copie de plus près : la double hélice s’ouvre et deux ADN polymérases fabriquent chacune un brin neuf.",
+    { t: "Chaque brin ancien sert de modèle : en face de lui, le brin neuf est construit base par base.", a: 1 },
+    { t: "Dans la cellule, la copie commence en de nombreux points : les [[oeil-de-replication|yeux de réplication]] s’agrandissent et se rejoignent.", a: 1 }] },
 
 /* ===== 9. retour à l'énigme ===== */
 { cle: "retour-enigme", beat: 9, scene: "mitose", set: MI({ u: 0, nm: 1, cnt: 0 }), sujet: "comment une fille reçoit tout",

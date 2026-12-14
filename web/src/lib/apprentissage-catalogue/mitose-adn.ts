@@ -32,7 +32,7 @@ export const MITOSE_ADN: CatalogueLecon = {
   lecon: "mitose-adn",
   matiere: "svt",
   signature:
-    "v-savoir,enigme,prophase,metaphase,anaphase,telophase,ordre-phases,vegetale,acetabulaire,noyau-conclusion,chromosomes-role,griffith,avery-protocole,avery,hershey-chase,adn-support,coloration,une-molecule,g1,phase-s,g2-compte,ou-mitose,condensation,chute,g1-fille,cycle-roue,rappel,nucleotide,complementaire,trois-modeles,meselson-1,meselson-2,replication,deux-filles,retour-enigme,memes-adn,bac-qcm-g1,bac-qcm-s,bac-qcm-mitose,bac-doc,bac-lignes,bac-2,bac-2-suite,fin",
+    "v-savoir,enigme,prophase,metaphase,anaphase,telophase,ordre-phases,vegetale,acetabulaire,noyau-conclusion,chromosomes-role,griffith,avery-protocole,avery,hershey-chase,adn-support,coloration,une-molecule,g1,phase-s,g2-compte,ou-mitose,condensation,chute,g1-fille,cycle-roue,rappel,nucleotide,complementaire,trois-modeles,meselson-1,meselson-2,deux-filles,replication,retour-enigme,memes-adn,bac-qcm-g1,bac-qcm-s,bac-qcm-mitose,bac-doc,bac-lignes,bac-2,bac-2-suite,fin",
   questions: {
     "v-savoir": { capacites: LOC, juste: 0, options: [{ t: "dans le noyau, 46", e: "aucune" }, { t: "dans le cytoplasme, 46", e: "mitose.cytoplasme-commande" }, { t: "dans le noyau, 23", e: "aucune" }] },
     enigme: { capacites: [], juste: null, options: [{ t: "2 : chacune reçoit la moitié", e: "aucune" }, { t: "4 : chacune autant que la mère", e: "aucune" }, { t: "cela dépend du hasard du partage", e: "aucune" }] },
@@ -47,7 +47,7 @@ export const MITOSE_ADN: CatalogueLecon = {
     "avery-protocole": { capacites: NATURE, juste: 0, options: [{ t: "détruire un type de molécule de", e: "aucune" }, { t: "injecter l’extrait entier à beau", e: "mitose.eprouver-sans-varier" }, { t: "observer l’extrait entier au mic", e: "mitose.eprouver-sans-varier" }] },
     avery: { capacites: [], juste: null, options: [{ t: "les protéines", e: "aucune" }, { t: "l’ADN", e: "aucune" }, { t: "les deux : il faut les deux", e: "aucune" }] },
     "hershey-chase": { capacites: [], juste: null, options: [{ t: "surtout dans le culot, avec les", e: "aucune" }, { t: "surtout dans le surnageant, avec", e: "aucune" }, { t: "à moitié dans chacun", e: "aucune" }] },
-    "adn-support": { capacites: NATURE, juste: 0, options: [{ t: "l’ADN, formé de deux brins de nu", e: "aucune" }, { t: "les protéines, plus variées que", e: "mitose.proteines-heredite" }, { t: "les deux, que le virus utilise t", e: "aucune" }] },
+    "adn-support": { capacites: NATURE, juste: 0, options: [{ t: "l’ADN du virus", e: "aucune" }, { t: "les protéines, plus variées que", e: "mitose.proteines-heredite" }, { t: "les deux, que le virus utilise t", e: "aucune" }] },
     coloration: { capacites: CHROMO, juste: 0, options: [{ t: "les chromosomes contiennent de l", e: "aucune" }, { t: "les chromosomes ne sont faits qu", e: "mitose.coloration-composition" }, { t: "l’ADN se trouve partout dans la", e: "mitose.cytoplasme-commande" }] },
     "une-molecule": { capacites: CHROMO, juste: 0, options: [{ t: "une seule, très longue, repliée", e: "aucune" }, { t: "plusieurs, mises bout à bout", e: "mitose.chromatide-plusieurs-molecules" }, { t: "deux, une du père et une de la m", e: "meiose.soeurs-homologues" }] },
     g1: { capacites: CYCLE, juste: 0, options: [{ t: "une chromatide, en long filament", e: "aucune" }, { t: "deux chromatides, en X", e: "mitose.toujours-en-x" }, { t: "deux chromatides, en filament", e: "aucune" }] },

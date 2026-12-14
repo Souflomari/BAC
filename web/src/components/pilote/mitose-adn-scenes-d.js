@@ -41,7 +41,7 @@ export function scenesD(ctx, O, FIN) {
       });
       // les marques sur la courbe (révélées avec la réponse)
       this.m = E("g", {}, g);
-      Object.entries(MARQ).forEach(([l, [x, v]]) => { E("circle", { cx: x, cy: Yb(v), r: 9, class: "s-a" }, this.m); fx(this.m, x, Yb(v) - 18, l, "t-lab s-a", "middle"); });
+      Object.entries(MARQ).forEach(([l, [x, v]]) => { E("circle", { cx: x, cy: Yb(v), r: 9, class: "s-a" }, this.m); fx(this.m, x, Yb(v) + 34, l, "t-lab s-a", "middle"); });
       // la grille sous chaque cellule : nombre, position, chromatides
       this.e = E("g", {}, g);
       CELS.forEach(({ phase, x }) => { const D = decrit(phase, BAC_N); [D.nb, D.pos, D.chromatides].forEach((t, j) => fx(this.e, x + 135, 614 + 32 * j, t, "t-lab s-ink", "middle")); });
