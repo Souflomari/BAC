@@ -101,6 +101,7 @@ export function scenesC(ctx, O, FIN) {
       const marque = (s, lignes, ancre, dx, hh) => {
         const gm = E("g", {}, g), x = VX0 + logPos(s) * VXW, y0 = VYA - 215 + hh, yb = y0 + (lignes.length - 1) * 32 + 10;
         E("line", { x1: x, x2: x, y1: yb, y2: VYA - 36, class: "k-dim", "stroke-width": 2.4 }, gm);
+        E("line", { x1: x, x2: x, y1: VYA - 3, y2: VYA + 12, class: "k-dim", "stroke-width": 2.4 }, gm);      // le point visé, marqué sur l'axe
         lignes.forEach((l, j) => fx(gm, x + dx, y0 + j * 32, l, j === lignes.length - 1 ? "t-sous s-dim" : "t-lab s-ink", ancre));
         return gm;
       };

@@ -123,7 +123,7 @@ const ex3 = {
       { type: "qcm", q: `Que déduit-on de la comparaison de « ${MIL.atpca.nom} » et de « ${MIL[K].nom} » ?`, options: h.melange(DED[K]) },
     ];
     const corr = [{ t: `Description : ${ligneJuste}.` }, { t: `Déduction : en comparant « ${MIL.atpca.nom} » et « ${MIL[K].nom} », ${DED[K][0].t}.` }];
-    if (ids.includes("poison")) {          // le milieu empoisonné est dans l'expérience : l'élève cherche, parmi les milieux possibles, celui qui lui sert de témoin
+    if (ids.includes("poison") && K !== "poison") {          // le témoin du milieu empoisonné n'est demandé que si Q2 ne les a pas déjà comparés (sinon Q2 donne la réponse de Q3)
       qs.push({ type: "qcm", q: `Pour éprouver l’hypothèse « l’hydrolyse de l’ATP est nécessaire », quel milieu sert de témoin au milieu « ${MIL.poison.nom} » ?`, options: h.melange([opt("ATP et Ca²⁺, sans poison", true), opt("ATP seul", false, "Tu as changé deux facteurs à la fois : ce milieu diffère du milieu empoisonné par le Ca²⁺ et par le poison. Un témoin ne diffère que par le facteur qu’on teste.", "témoin qui change deux facteurs"), opt("Ca²⁺ seul", false, "Tu as changé deux facteurs à la fois : ce milieu diffère du milieu empoisonné par l’ATP et par le poison. Un témoin ne diffère que par le facteur qu’on teste.", "témoin qui change deux facteurs")]) });
       corr.push({ t: "Témoin : le milieu « ATP et Ca²⁺ » ne diffère du milieu empoisonné que par le poison, le facteur testé." });
     }
@@ -240,7 +240,7 @@ const ex5 = {
         corr.push({ t: `Le repère « ? » est ${NOMS[cache]}.` });
       } else {
         enonce += "<p>Le graphique montre la phosphocréatine du muscle après l’effort, avec et sans dioxygène.</p>"; figures.push(svgReserves("recup"));
-        qs.push({ type: "qcm", q: "À quoi sert le dioxygène consommé après l’effort ?", options: h.melange([opt("à reconstituer les réserves du muscle", true), opt("à refroidir le muscle échauffé", false, "Tu as pris la respiration pour un moyen de refroidir. Le dioxygène consommé après l’effort sert à reconstituer les réserves.", "consommation de O₂ liée au mouvement seul"), opt("à rien, le muscle ne consomme plus après l’effort", false, "Tu as lié la consommation de dioxygène au mouvement seul. Le muscle au repos en consomme encore pour reconstituer ses réserves.", "consommation de O₂ liée au mouvement seul")]) });
+        qs.push({ type: "qcm", q: "À quoi sert le dioxygène consommé après l’effort ?", options: h.melange([opt("à reconstituer les réserves du muscle", true), opt("à refroidir le muscle échauffé", false, "Tu as pris la respiration pour un moyen de refroidir. Le dioxygène consommé après l’effort sert à reconstituer les réserves.", "consommation de O₂ liée au mouvement seul"), opt("à faire contracter de nouveau le muscle", false, "Tu as lié la consommation de dioxygène au mouvement seul. Après l’effort le muscle ne se contracte plus : il en consomme encore pour reconstituer ses réserves.", "consommation de O₂ liée au mouvement seul")]) });
         corr.push({ t: "La phosphocréatine ne remonte qu’avec du dioxygène : après l’effort, la respiration reconstitue les réserves." });
       }
     }

@@ -151,8 +151,9 @@ export function scenesA(ctx, O) {
           yt.forEach((y) => { E("line", { x1: cx + r.zg * s, x2: cx + r.ag * s, y1: 60 + y, y2: 60 + y, "stroke-width": 1.2, class: "k-dim" }, art); E("line", { x1: cx + r.zd * s, x2: cx + r.ad * s, y1: 60 + y, y2: 60 + y, "stroke-width": 1.2, class: "k-dim" }, art); });
           [r.zg, r.zd].forEach((z) => E("line", { x1: cx + z * s, x2: cx + z * s, y1: 26, y2: 94, "stroke-width": 2.6, class: "k-ink" }, art));
         }
-        const nomT = fx(g, 0, 0, nom, "t-lab s-ink", "middle");
-        return { cg, inner, nom: nomT };
+        const mots = nom.split(" "), l1 = mots.length > 2 ? mots[0] : nom.split(" ")[0], l2 = mots.length > 2 ? mots.slice(1).join(" ") : mots.slice(1).join(" ");      // les noms de deux mots sur deux lignes : à 390 px, deux noms voisins ne se touchent plus
+        const nomT = fx(g, 0, 0, l1, "t-lab s-ink", "middle"), nom2 = fx(g, 0, 0, l2, "t-lab s-ink", "middle");
+        return { cg, inner, nom: nomT, nom2 };
       });
       this.fl = [0, 1, 2, 3].map(() => E("path", { class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "6 6" }, g));
     },
@@ -167,6 +168,7 @@ export function scenesA(ctx, O) {
         show(c.cg, vis);
         c.nom.setAttribute("x", f1(x + 50 * s)); c.nom.setAttribute("y", f1(y + 120 * s + 30));
         show(c.nom, vis * (i < p.nm ? 1 : 0));
+        c.nom2.setAttribute("x", f1(x + 50 * s)); c.nom2.setAttribute("y", f1(y + 120 * s + 58)); show(c.nom2, vis * (i < p.nm ? 1 : 0));
       });
       this.fl.forEach((e, i) => {
         const a = L3(Math.min(i, 2)), b = L5(i), x = lerp(a.x, b.x, t5) + 100 * lerp(a.s, b.s, t5);

@@ -214,7 +214,7 @@ const STEPS = [
 { cle: "rappel", beat: 6, scene: "sarcomere", sujet: "ce que deviennent les bandes quand le sarcomère se contracte",
   set: SA({ c: 0, lab: 1, la: 1, cmp: 0, mes: 0, hl: "", dl: 0, rg: 1, tit: "Un sarcomère relâché", sub: "bande claire (I) · bande sombre (A) · zone H" }),
   text: ["Mi-parcours, le bon moment pour une pause.", "Un sarcomère passe de l’état relâché à l’état contracté.", { t: "Que deviennent ses bandes ?", fort: true }],
-  verifie: { reveal: [{ p: { cmp: 1 }, d: 1600 }, { p: { mes: 1 }, d: 900 }], apres: { html: "C’est le pari du début de la partie « Le sarcomère se raccourcit »." }, ...VF([
+  verifie: { reveal: [{ p: { cmp: 1, tit: "Le sarcomère relâché et contracté", sub: "mesuré sur la règle, en graduations" }, d: 1600 }, { p: { mes: 1 }, d: 900 }], apres: { html: "C’est le pari du début de la partie « Le sarcomère se raccourcit »." }, ...VF([
     ["la bande sombre garde sa longueur, la claire et H raccourcissent", true, "Oui : la bande sombre ne change pas ; la bande claire et la zone H raccourcissent d’autant que le sarcomère."],
     ["la bande sombre raccourcit, la claire et H raccourcissent", false, "Tu as repris l’idée du ressort : la bande sombre garde sa longueur, car les filaments de myosine ne raccourcissent pas.", "Quelle bande a la longueur des filaments de myosine, et change-t-elle ?"],
     ["la bande sombre raccourcit, la claire et H gardent leur longueur", false, "Tu as inversé les bandes. C’est la bande sombre qui garde sa longueur ; la bande claire et la zone H raccourcissent.", "Quelle bande contient la myosine, dont la longueur ne change pas ?"]]) } },
@@ -287,15 +287,15 @@ const STEPS = [
   text: ["Un saut en hauteur : l’effort dure un instant.", { t: "Quelle voie régénère surtout l’ATP ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ic: "bref" }, d: 800 }, { p: { voie: 1 }, d: 900 }], apres: { html: "Le type d’effort (bref et intense, ou modéré et prolongé) choisit la voie qui domine." }, ...VF([
     ["la phosphocréatine, car elle refait l’ATP en quelques secondes", true, "Oui : sur un effort bref et intense, la phosphocréatine refait l’ATP la première, sans dioxygène."],
-    ["la fermentation lactique, car tout effort intense passe d’abord par elle", false, "Tu as oublié la phosphocréatine. La fermentation lactique entre en jeu, mais sur un effort bref c’est la phosphocréatine qui domine.", "Quelle voie refait l’ATP le plus vite, et domine donc quand l’effort ne dure qu’un instant ?"],
-    ["la respiration, car le sauteur respire pendant l’effort", false, "Tu as confondu respiration des poumons et respiration cellulaire. Le sauteur respire, mais la voie qui domine sur un effort bref est la phosphocréatine.", "Respirer par les poumons, est-ce la même chose que la respiration des cellules du muscle ?"]]) } },
+    ["la fermentation lactique, car elle se passe de dioxygène", false, "Tu as oublié la phosphocréatine. La fermentation se passe de dioxygène, mais elle démarre moins vite : sur un effort bref c’est la phosphocréatine qui domine.", "Quelle voie refait l’ATP le plus vite, et domine donc quand l’effort ne dure qu’un instant ?"],
+    ["la respiration, car elle rapporte le plus d’ATP par glucose", false, "Tu as retenu le rendement et non la vitesse. La respiration rapporte le plus d’ATP, mais elle démarre lentement : sur un effort bref, la phosphocréatine domine.", "Sur un effort de quelques secondes, compte-t-il l’ATP rapporté en tout, ou la vitesse à laquelle l’ATP est refait ?"]]) } },
 { cle: "recuperation", beat: 8, scene: "reserves", sujet: "à quoi sert le dioxygène consommé après un effort",
   set: RE({ jeu: "recup", r1: 0, r2: 0, tit: "Après l’effort", sub: "un muscle après l’effort" }),
   text: ["Après un sprint, on respire fort encore un moment.", { t: "À quoi sert ce O₂ ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r1: 1 }, d: 2200 }, { p: { r2: 1 }, d: 1200 }], apres: { html: "Après l’effort, la respiration reconstitue les réserves." }, ...VF([
     ["à reconstituer les réserves du muscle", true, "Oui : la phosphocréatine consommée pendant l’effort remonte, et elle ne remonte qu’avec du dioxygène."],
     ["à refroidir le muscle échauffé", false, "Tu as pris la respiration pour un moyen de refroidir. Le O₂ consommé après l’effort sert à reconstituer les réserves du muscle.", "À quoi sert le O₂ consommé par une cellule : à la refroidir ou à refaire de l’ATP et ses réserves ?"],
-    ["à rien, le muscle ne consomme plus après l’effort", false, "Tu as lié la consommation de O₂ au mouvement seul. Le muscle qui ne bouge plus consomme encore du O₂ pour reconstituer ses réserves.", "Le muscle a-t-il épuisé des réserves pendant l’effort ? Que fait-il ensuite ?"]]) } },
+    ["à faire contracter de nouveau le muscle", false, "Tu as lié la consommation de O₂ au mouvement seul. Après l’effort le muscle ne se contracte plus : il consomme encore du O₂ pour reconstituer ses réserves.", "Le muscle se contracte-t-il encore après l’effort ? Qu’a-t-il épuisé pendant l’effort ?"]]) } },
 { cle: "schema-bilan", beat: 8, scene: "bilan", set: BI({ vis: 6, nm: 0, rep: 1, ng: 0, tit: "Le schéma de synthèse, partie muscle", sub: "six repères à légender" }), ctl: "bilan", need: () => S.sch.bilan >= LEG_BILAN.length, needLabel: "Place les légendes", sujet: "le schéma de synthèse de l’énergie du muscle",
   text: ["Au bac, on demande le schéma de synthèse de l’énergie dans la cellule.", "Pour chaque repère, du 1 au 6, choisis sa légende."] },
 
@@ -327,7 +327,7 @@ const STEPS = [
 { cle: "bac-doc", beat: 10, scene: "sarcomere", sujet: "le premier geste devant un document : comparer avant d’expliquer",
   set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, hl: "", dl: 0, rg: 1, tit: "Document : un sarcomère", sub: "à l’état relâché et à l’état contracté" }),
   text: ["Un sujet donne ce document : un sarcomère relâché, puis le même contracté.", `Consigne : « Comparez les deux états du sarcomère. » (0,5 pt, ${"indicatif"})`, { t: "Quel est le premier geste ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { hl: "I" }, d: 900 }, { p: { hl: "H" }, d: 900 }], apres: { html: "On relève d’abord, bande par bande, ce qui change et ce qui reste identique ; l’explication vient ensuite." }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { hl: "A" }, d: 900 }, { p: { hl: "I" }, d: 900 }, { p: { hl: "H" }, d: 900 }], apres: { html: "On relève d’abord, bande par bande, ce qui change et ce qui reste identique ; l’explication vient ensuite." }, ...VF([
     ["relever, pour chaque bande, ce qui change et ce qui ne change pas", true, "Oui : on décrit d’abord ce que montre le document, bande par bande, avant toute explication."],
     ["expliquer, pour chaque bande, ce qui change par le glissement des filaments", false, "Tu as expliqué avant de décrire. Le glissement est une explication ; la consigne demande de comparer ce que montre le document.", "La consigne demande-t-elle d’expliquer, ou de comparer ce qu’on voit ?"],
     ["relever, pour une seule bande, ce qui ne change pas", false, "Tu as cherché seulement ce qui ne change pas. Comparer, c’est relever ce qui change et ce qui reste identique, bande par bande.", "Comparer deux états, est-ce chercher une seule bande ou les passer toutes en revue ?"]]) } },

@@ -94,7 +94,7 @@ export function scenesB(ctx, O) {
       const lab = clamp(p.lab, 0, 1), la = Math.max(lab, clamp(p.la, 0, 1));
       const dessiner = (o, c, cy, nom, premier) => {
         const s = sarcomere(c), X = (g) => CX + g * S, Y = (y) => cy + y * vs;
-        const vis = premier ? 1 : cmp, haut = cmp > 0.5;
+        const vis = premier ? 1 : clamp((cmp - 0.5) * 2, 0, 1), haut = cmp > 0.5, nf = Math.abs(1 - 2 * cmp);   // le second n'apparaît qu'une fois le premier remonté ; les noms et accolades du premier fondent avant le déplacement
         show(o.g, vis);
         o.z.forEach(({ sd, e }) => { e.setAttribute("x1", f1(X(sd * s.L / 2))); e.setAttribute("x2", f1(X(sd * s.L / 2))); e.setAttribute("y1", f1(Y(-ZH))); e.setAttribute("y2", f1(Y(ZH))); });
         o.act.forEach(({ y, sd, e }) => {
@@ -119,22 +119,22 @@ export function scenesB(ctx, O) {
         o.br.forEach((e, j) => {
           const k = ["A", "Il", "Ir", "H"][j], on = (p.hl === "A" && k === "A") || (p.hl === "I" && k[0] === "I") || (p.hl === "H" && k === "H");
           const nomme = !haut && premier ? (k === "A" ? Math.max(lab, la) : lab) : 0;      // une accolade accompagne le nom qu'elle porte
-          show(e, Math.max(mes, nomme)); e.setAttribute("d", acc(B[k][0], B[k][1], yb + (k === "A" ? (haut ? 12 : 52) : 0))); e.setAttribute("class", on ? "k-a nofill" : "k-ink nofill");
+          show(e, Math.max(mes, nomme * nf)); e.setAttribute("d", acc(B[k][0], B[k][1], yb + (k === "A" ? (haut ? 12 : 52) : 0))); e.setAttribute("class", on ? "k-a nofill" : "k-ink nofill");
         });
         setFx(o.sum, `A ${num(s.A)} · I ${num(s.I)} = ${num(s.I / 2)} + ${num(s.I / 2)}${p.mH > 0.5 ? ` · H ${num(s.H)}` : ""} · L ${num(s.L)}`); o.sum.setAttribute("y", f1(yb + (haut ? 40 : 124))); show(o.sum, mes);
-        setFx(o.tag, nom); o.tag.setAttribute("y", f1(cy + 6)); show(o.tag, cmp * vis);
+        setFx(o.tag, nom); o.tag.setAttribute("y", f1(cy + 6)); show(o.tag, clamp((cmp - 0.5) * 2, 0, 1) * (premier ? 1 : vis));
         // les noms : sous les accolades du sarcomère seul, au-dessus du premier de la paire
         const nomY = premier ? (haut ? Y(-ZH) - 24 : yb + 36) : 0, vn = premier ? 1 : 0;
-        o.nA.setAttribute("x", f1(X(0))); o.nA.setAttribute("y", f1(haut ? nomY - 26 : yb + 88)); show(o.nA, la * vn);
-        o.nH.setAttribute("x", f1(X(0))); o.nH.setAttribute("y", f1(nomY)); show(o.nH, lab * vn);
-        o.nI.setAttribute("x", f1(X((s.zg + s.mg) / 2))); o.nI.setAttribute("y", f1(nomY)); show(o.nI, lab * vn);
-        o.zN.forEach((t, j) => { t.setAttribute("x", f1(X((j ? 1 : -1) * s.L / 2))); t.setAttribute("y", f1(Y(ZH) + 22)); show(t, lab * vn * (haut ? 0 : 1)); });
+        o.nA.setAttribute("x", f1(X(0))); o.nA.setAttribute("y", f1(haut ? nomY - 26 : yb + 88)); show(o.nA, la * vn * nf);
+        o.nH.setAttribute("x", f1(X(0))); o.nH.setAttribute("y", f1(nomY)); show(o.nH, lab * vn * nf);
+        o.nI.setAttribute("x", f1(X((s.zg + s.mg) / 2))); o.nI.setAttribute("y", f1(nomY)); show(o.nI, lab * vn * nf);
+        o.zN.forEach((t, j) => { t.setAttribute("x", f1(X((j ? 1 : -1) * s.L / 2))); t.setAttribute("y", f1(Y(ZH) + 22)); show(t, lab * vn * (haut ? 0 : 1) * nf); });
         return { s, X, Y, yb };
       };
       const r0 = dessiner(this.D[0], p.c, cy0, "relâché", true);
       const r1 = dessiner(this.D[1], p.cm, cy1, "contracté", false);
       // la règle : sous le sarcomère seul, sous le second de la paire
-      const rs = cmp > 0.5 ? r1 : r0, ryb = cmp > 0.5 ? cy1 + 126 : r0.yb + 156, rv = clamp(p.rg, 0, 1) * (rep ? 0 : 1);
+      const rs = cmp > 0.5 ? r1 : r0, ryb = cmp > 0.5 ? cy1 + 126 : r0.yb + 156, rv = clamp(p.rg, 0, 1) * (rep ? 0 : 1) * Math.abs(1 - 2 * cmp);
       show(this.rg, rv);
       this.rgBase.setAttribute("x1", f1(rs.X(rs.s.zg))); this.rgBase.setAttribute("x2", f1(rs.X(rs.s.zd))); this.rgBase.setAttribute("y1", f1(ryb)); this.rgBase.setAttribute("y2", f1(ryb));
       this.rgT.forEach((e, j) => { const ok = j <= rs.s.L + 1e-6; show(e, ok ? 1 : 0); if (ok) { const x = rs.X(rs.s.zg + j), h = j % 4 === 0 ? 14 : 7; e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(ryb)); e.setAttribute("y2", f1(ryb + h)); } });
