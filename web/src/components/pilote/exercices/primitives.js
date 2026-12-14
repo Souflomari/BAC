@@ -657,7 +657,7 @@ export const EXERCICES = [
             enonce = `<p>Soit $f(x) = ${polyTex(dif)}$. On note $\\mathcal{D}$ le domaine limité par la courbe de $f$, l’axe des abscisses et les droites $x = ${a}$ et $x = ${b}$. Le repère est orthonormé.</p>`;
             qtxt = "Quelle est l’aire de $\\mathcal{D}$ ?";
             const ab = (x) => (x.n < 0 ? x.neg() : x);
-            ops = [Op(ua(aire), true), Op(`$${total.tex()}$ u.a.`, false, `Tu as donné l’intégrale $\\int_{${a}}^{${b}} f$, qui compte en négatif le morceau où $f \\leq 0$. Une aire se compte en positif : on découpe où $f$ change de signe.`, "intégrale signée prise pour l’aire"), Op(`$${ab(total).tex()}$ u.a.`, false, `Tu as pris la valeur absolue de l’intégrale globale : les deux morceaux se compensent en partie. Il faut découper en $${rr.tex()}$ et compter chaque morceau en positif.`, "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié un morceau : le domaine a deux parties, de part et d’autre de la racine.", "morceau du domaine oublié")];
+            ops = [Op(ua(aire), true), Op(ua(ab(p2)), false, "Tu as oublié le morceau avant la racine : le domaine a deux parties, chacune compte en positif.", "morceau du domaine oublié"), Op(`$${ab(total).tex()}$ u.a.`, false, `Tu as pris la valeur absolue de l’intégrale globale : les deux morceaux se compensent en partie. Il faut découper en $${rr.tex()}$ et compter chaque morceau en positif.`, "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié le morceau après la racine : le domaine a deux parties, chacune compte en positif.", "morceau du domaine oublié")];
             corr = [{ tex: `\\int_{${a}}^{${rb}} f = ${p1.tex()},\\quad \\int_{${rb}}^{${b}} f = ${p2.tex()}`, r: `$f$ change de signe en $${rb}$ : on découpe.` }, { tex: `\\mathcal{A} = \\left|${p1.tex()}\\right| + \\left|${p2.tex()}\\right| = ${aire.tex()}`, r: "Chaque morceau compte en positif." }];
           } else {
             // courbes : f(x) = g(x) + k(x − r)(x − s) avec g droite
@@ -670,7 +670,7 @@ export const EXERCICES = [
             const somme = polyEvalFr(polyInt(fpol.map((c, i) => c.add(g[i] || Q(0)))), Q(b)).sub(polyEvalFr(polyInt(fpol.map((c, i) => c.add(g[i] || Q(0)))), Q(a)));
             const sousF = polyEvalFr(polyInt(fpol), Q(b)).sub(polyEvalFr(polyInt(fpol), Q(a))), sousG = polyEvalFr(polyInt(g), Q(b)).sub(polyEvalFr(polyInt(g), Q(a)));
             if (changement) {
-              ops = [Op(ua(aire), true), Op(`$${total.tex()}$ u.a.`, false, "Tu as donné l’intégrale de $f - g$ sur tout l’intervalle : les deux courbes se croisent dans l’intervalle, et la différence change de signe. Il faut découper au point d’intersection.", "intégrale signée prise pour l’aire"), Op(`$${ab(total).tex()}$ u.a.`, false, "Tu as pris la valeur absolue de l’intégrale globale sans découper : les deux morceaux se compensent en partie.", "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié un morceau : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié")];
+              ops = [Op(ua(aire), true), Op(ua(ab(p2)), false, "Tu as oublié le morceau avant le point d’intersection : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié"), Op(`$${ab(total).tex()}$ u.a.`, false, "Tu as pris la valeur absolue de l’intégrale globale sans découper : les deux morceaux se compensent en partie.", "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié le morceau après le point d’intersection : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié")];
               corr = [{ tex: `f(x) - g(x) = ${polyTex(dif)} = ${cf(kf)}\\left(${fact(rr)}\\right)\\left(${fact(s)}\\right)`, r: `Les courbes se croisent en $x = ${rr.tex()}$ dans $[${a} ; ${b}]$.` }, { tex: `\\mathcal{A} = \\left|${p1.tex()}\\right| + \\left|${p2.tex()}\\right| = ${aire.tex()}`, r: "On découpe au point d’intersection, chaque morceau en positif." }];
             } else {
               const dessus = total.n > 0;
@@ -682,6 +682,7 @@ export const EXERCICES = [
             }
             if (!changement && (sousF.eq(sousG))) continue;
           }
+          if (ops.some((o) => /^\$-/.test(o.t))) continue;          // jamais une aire négative parmi les leurres
           if (new Set(ops.map((o) => o.t)).size !== ops.length) continue;
           return { enonce, questions: [{ type: "qcm", q: qtxt, sujet: mode === "signe" ? "l’aire d’un domaine où f change de signe" : "l’aire entre deux courbes", options: h.melange(ops) }], correction: corr };
         }

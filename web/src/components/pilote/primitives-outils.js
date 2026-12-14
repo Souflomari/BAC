@@ -195,7 +195,7 @@ verif(ORD.v3 < ORD.v2 && !proche(ORD.faux, ORD.v3) && Array.from({ length: 101 }
 
 /* ---------- 5. les aires ---------- */
 /** la norme d'un vecteur de base, dans le texte des scènes : barres, espace fine, lettre en italique */
-export const NI = "‖\u2009*i*\u2009‖", NJ = "‖\u2009*j*\u2009‖";
+export const NI = "‖\u2009*ı⃗*\u2009‖", NJ = "‖\u2009*ȷ⃗*\u2009‖";
 export const UA = { i: 2, j: 3, n: 5 };
 UA.u = UA.i * UA.j;                                                          // 6 cm² par unité d'aire
 UA.v = UA.n * UA.u;                                                          // 30
@@ -205,8 +205,8 @@ export const fX = (x) => x, fX3 = (x) => x ** 3;
 export const ENT = { v: 0, faux: [] };
 const FENT = (x) => x * x / 2 - x ** 4 / 4;
 ENT.v = FENT(1) - FENT(0);                                                   // 1/4
-ENT.faux = [-ENT.v, 1 / 2 + 1 / 4];                                          // −1/4 ; 3/4
-verif(proche(ENT.v, 1 / 4) && proche(ENT.faux[1], 3 / 4) && Array.from({ length: 101 }, (_, i) => i / 100).every((x) => fX(x) >= fX3(x)), "entre-courbes : 1/4 ; −1/4 ; 3/4");
+ENT.faux = [1 / 2, 1 / 2 + 1 / 4];                                           // 1/2 (sous la droite seule) ; 3/4
+verif(proche(ENT.v, 1 / 4) && proche(ENT.faux[0], 1 / 2) && proche(ENT.faux[1], 3 / 4) && Array.from({ length: 101 }, (_, i) => i / 100).every((x) => fX(x) >= fX3(x)), "entre-courbes : 1/4 ; 1/2 ; 3/4");
 /** moyenne : valeur moyenne de x² sur [0 ; 3] */
 export const MOY = { a: 0, b: 3 };
 MOY.int = A(MOY.b) - A(MOY.a);                                               // 9
@@ -220,6 +220,8 @@ export const FB24 = (x) => Math.exp(x) - x * x / 2;
 export const B24 = { aire: FB24(1) - FB24(0), f1: FB24(1), f0: FB24(0) };       // e − 3/2 ≈ 1,2183
 B24.faux = [FB24(1) - 0, FB24(0) - FB24(1)];                                   // e − 1/2 (sans F(0)) ; 3/2 − e
 B24.sansE0 = B24.f1;
+B24.demi = Math.E - B24.f1;                                                    // 1/2 : F(1) = e − 1/2
+B24.cste = Math.E - B24.aire;                                                  // 3/2 : l'aire = e − 3/2
 verif(proche(B24.aire, Math.E - 1.5) && proche(B24.faux[0], Math.E - 0.5) && proche(B24.faux[1], 1.5 - Math.E) && Array.from({ length: 101 }, (_, i) => Math.exp(i / 100) - i / 100).every((v) => v > 0), "bac 2024 : e − 3/2 ≈ 1,22 ; leurres e − 1/2 et 3/2 − e");
 /** SExp 2020 N, exercice 3, question 2 : g(x) = 2√x − 2 − ln x ; G(x) = x(−1 + (4/3)√x − ln x) */
 export const gB = (x) => 2 * Math.sqrt(x) - 2 - Math.log(x);
@@ -230,6 +232,9 @@ B20.rationnel = 19 / 3;                                                        /
 B20.cG4 = 20 / 3;                                                              // G(4) = 20/3 − 4 ln 4
 B20.cG1 = 1 / 3;
 B20.lnCoef = 4;
+B20.k = 4 / 3;                                                                 // le coefficient de √x dans v
+B20.k2 = B20.k / 2;                                                            // 2/3 : celui de x·v′, à la dérivée
+verif(proche(B20.k, 4 / 3) && proche(B20.k2, 2 / 3), "bac 2020 : 4/3 et 2/3");
 verif(proche(B20.G4, B20.cG4 - 4 * Math.log(4)) && proche(B20.G1, B20.cG1) && proche(B20.v, 19 / 3 - 4 * Math.log(4)) && B20.v > 0.78 && B20.v < 0.79, "bac 2020 : G(4) = 20/3 − 4 ln 4, G(1) = 1/3, intégrale ≈ 0,79");
 verif(Array.from({ length: 301 }, (_, i) => 1 + (3 * i) / 300).every((x) => gB(x) >= -1e-12), "bac 2020 : g ≥ 0 sur [1 ; 4]");
 /** G′ = g (la ligne choisie) et les deux leurres qui donnent G′ ≠ g */

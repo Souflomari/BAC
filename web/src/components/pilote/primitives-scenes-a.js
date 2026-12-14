@@ -169,7 +169,7 @@ const LIST = {
           TX(p.hv > 0.5 ? "hauteur *x*²" : "hauteur", "x7", { at: [bx - 0.14, T.BANDE.haut / 2], anc: "end" }),
           TX(`${fracTxt(T.INT.v)}`, "x8", { at: [-0.14, (T.A(1) + T.A(2)) / 2], anc: "end", dy: 8 }),
           TX(`${fracTxt(T.CB.v)}`, "x9", { at: [0.36, (T.A(1) + T.A(2)) / 2 + T.CB.k], anc: "start", dy: 8 }),
-          TX("pente 1", "x10", { at: [0.3, 3.2], anc: "start" })],
+          TX("pente 1", "x10", { at: [cx + 0.5, T.A(cx) + T.COPIES[2] * p.cp + 0.5], dx: 12, dy: -10, anc: "start" })],
       };
     } },
   para1: { titre: (p) => p.t || "Descendre la parabole", sous: (p) => p.s || (p.dy < -0.98 ? "*f*(*x*) = *x*² − 1 sur [0 ; 1]" : "la parabole *y* = *x*²"), xl: "*x*", yl: "*y*",
@@ -192,7 +192,7 @@ const LIST = {
         courbes: [C(T.fLn, "c1", { dom: d }), C(T.HLN, "c2", { dom: d, cls: "k-a" })],
         pts: [P(g, T.HLN(g), "p5")],
         lines: [tang(g, T.HLN(g), T.fLn(g), 0.7, "l2"), vert(g, 0, T.fLn(g), "l3", { cls: "k-ink" })],
-        tx: [TX("*h*", "c1", { at: [3.4, T.fLn(3.4)], dy: 26, anc: "middle" }), TX("*H*", "c2", { at: [2.2, T.HLN(2.2)], dy: 32, anc: "middle", cls: "t-lab2 s-a pr-halo" }),
+        tx: [TX("*h*", "c1", { at: [3.4, T.fLn(3.4)], dy: -14, anc: "middle" }), TX("*H*", "c2", { at: [2.2, T.HLN(2.2)], dy: 32, anc: "middle", cls: "t-lab2 s-a pr-halo" }),
           TX(`pente de *H* = hauteur de *h* = ${z2(T.fLn(g))}`, "x5", { lect: true })],
       };
     } },
@@ -200,7 +200,7 @@ const LIST = {
     draw() {
       return {
         courbes: [...T.COND.courbes.map((c) => C((x) => T.FAFF(x) + c, "c1", { cls: "k-dim", w: 2.5 })), C((x) => T.FAFF(x) + T.COND.c, "c4", { cls: "k-a" })],
-        pts: [P(T.COND.x0, T.COND.y0, "p1", { lab: `(${ent(T.COND.x0)} ; ${ent(T.COND.y0)})`, dx: 16, dy: -14, drop: "xy" })],
+        pts: [P(T.COND.x0, T.COND.y0, "p1", { lab: `(${ent(T.COND.x0)} ; ${ent(T.COND.y0)})`, dx: 16, dy: 34, drop: "xy" })],
         tx: [],
       };
     } },
