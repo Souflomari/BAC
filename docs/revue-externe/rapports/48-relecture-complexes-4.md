@@ -350,3 +350,38 @@ Fuite pilotes-fuites F1 sur l'étape bac (seule option juste chiffrée) : corrig
 
 ### Preuve par tirage (exercices touchés : 1, 2, 3, 4, 5)
 Script indépendant (hors dépôt), 2000 tirages par gabarit : une seule bonne réponse, aucune option dupliquée, aucun leurre égal en valeur à la bonne réponse (arguments modulo 2π, formules trigonométriques en cinq points, composées par leurs coefficients, quotients et barycentres recalculés depuis l'énoncé), aucun module négatif, aucun polygone à 2 côtés, aucune notation {0,…,1}. La bonne réponse occupe chaque place avec 31 à 36 % des tirages. Seul signalement du script : 13 faux positifs de l'exercice 3 (le centre 0 y est le vrai centre de f ou de g).
+
+## Vérification, tour 1 (relecteur navigateur neuf, commit e382b1f comparé à 8e24814)
+
+Captures et scripts : /tmp/lecon-complexes-4/verif-tour1/ (c1280-clair/, c390-sombre/, erreurs-1280-clair/, ciblees-A/, ex390-sombre/, ex1280-clair/, exc-390-sombre/, exc-1280-clair/, zoom/).
+
+### Bloquants
+
+1. **Halo de 12 px qui efface les italiques des étiquettes de la scène plan** (composee-regle, composee-rot, composee-trans, composee-homo, centre-deux-points, angle-droit, barycentre). `web/src/app/pilote/complexes-4/complexes-4.css` l.116 ajoute `.c4-halo { stroke: var(--color-surface-base); stroke-width: 12px }`, qui écrase la règle de la l.87 (4 px) déjà appliquée aux noms de points (`complexes-4-scenes-b.js` l.71-75). Le halo du morceau qui suit une lettre italique la recouvre : barycentre affiche « ⁄(2 ) » et « E(4) » au lieu de A(2i), B(4) (les affixes ne sont écrites nulle part ailleurs : l'élève calcule faux) ; composee-trans « C″ » au lieu de O″ ; composee-regle « M′(2 ) », « M″(4 ) » ; centre-deux-points « A(1 + 3 ) », « P(1 + ) », « B(3 + ) » ; au téléphone, le i perd son point, B se lit E. Le DOM est juste : seul l'écran le montre. Preuves : c1280-clair/22-barycentre-avant.png, zoom/1280-trans-O.png, zoom/new-regle-fin.png (comparer zoom/old-regle.png), c1280-clair/19-centre-deux-points-apres.png, zoom/390-cp.png ; sans halo : zoom/etiq-complexes-4-centre-deux-points-sans.png. **Correction** : réserver le halo de 12 px aux graduations de la scène onde (classe propre posée en complexes-4-scenes-a.js l.69) et retirer la règle générale l.116.
+
+### À corriger
+
+2. **difference** : l'étiquette e^{iπ/3} (position `dr`, outils l.416) est barrée par le cercle à 1280 et 390 px (zoom/1280-diff.png, zoom/390-diff.png). La poser hors du cercle.
+3. **difference** : rétroaction de la bonne réponse « e^{ia} − e^{i−a} » (moteur l.174, `ex('−<i>a</i>')`), défaut antérieur au tour 1 (zoom/1280-diff-oui.png). Écrire e^{−ia}.
+4. **transformation** : le nouveau leurre « 2cos((x + y)/2)sin((x − y)/2) » (moteur l.166) est réfuté par la ligne déjà affichée « = 2cos((x − y)/2)e^{i(x+y)/2} » ; et il reste étiqueté `cx4.angle-moitie-perdu` (spec-complexes-4.mjs l.22, catalogue), dont le libellé décrit l'ancien leurre (c1280-clair/11-transformation-avant.png). Poser la question avant la seconde ligne de calcul, ou choisir une erreur que l'écran ne réfute pas ; ré-étiqueter.
+5. **polygone-curseur** : « dès n ≥ » coupé de « 3) » en fin de ligne à 1280 px (moteur l.447 ; c1280-clair/04-polygone-curseur-fin.png). `NW('n ≥ 3')`.
+6. **polygone-pari** (390 px) : l'étiquette d'arc de gauche (« 3 » de × e^{i2π/3}) touche encore le cercle (zoom/390-pari-arc.png). Décalage `la` ou rayon `lr` plus grand pour k = 1 (outils l.477).
+7. **Exercices 2, 4, 5** : formules coupées en fin de ligne. Ex. 4 énoncé « U(2 + / 2i) », « A(−6 − / 2i) », « D(1 + / 5i) » (antérieur) ; ex. 2 « a = / (x+y)/2 », « e^{ix} − / e^{iy} », aussi à 1280 ; ex. 5 correction « (a − / g) », énoncé « GA + / 2GB… » (zoom/ex4-t1-haut.png, exc-390-sombre/ex2-sinmoins-correction.png, exc-1280-clair/ex2-sinmoins-enonce.png, exc-390-sombre/ex5-trois-correction.png). Un bloc insécable par affixe et par égalité courte.
+
+### À discuter
+
+8. Exercice 2, sin x − sin y : la bonne réponse est la seule sans signe moins (leurres −2 sin a sin b, −2 cos a sin b) : repérable par la forme (exc-1280-clair/ex2-sinmoins-enonce.png).
+9. retour : l'indice « le plus petit n > 0 pour lequel nπ/12 vaut π » mène à 12 en une ligne (ciblees-A/14-retour-e1.png).
+10. Exercice 2, somme avec θ > π : « z = 1 e^{−iπ/3} » dans la correction (exc-390-sombre/ex2-sommeneg-correction.png).
+11. Catalogue : « terme en i³ oublié » sous `cx4.i-carre-oublie` ; « signe du terme constant inversé » et « vecteur de la translation opposé » sous `cx4.composee-sens` (libellé : sens d'une rotation). spec-complexes-4.mjs l.46-47, graphe-transversal.ts.
+12. q3 : la bonne option reste la plus longue (mot pour mot celle d'angle-droit ; c1280-clair/32-q3-avant.png).
+13. bac-a-2 : « La suivante » renvoie à une ligne de rédaction montrée seulement à bac-copie (c390-sombre/25-bac-a-2-apres.png).
+
+### Points du tour 1 confirmés / non faits
+
+Confirmés : bloquants 1, 4, 5, 6 à l'écran ; 2 et 3 dans le code et par calcul (rétroactions non vues à l'écran) ; à corriger 1, 2, 3, 6, 7, 8, 9, 11, 12, 15, 16, 17, 18, 19 ; exercices 21/29, 22/33, 24, 25, 26, 27, 30, 32, 34, 35 ; 23 en partie (médiane 55 %) ; à discuter 4, 5, 6 en partie, 8, 9, 12, 14, 15 ; fuite F1 de bac.
+Non faits ou à moitié : à corriger 5, 10, 13 (masqués par le bloquant 1), 4 (n° 2), 14 (n° 6) ; à discuter 1 (n° 4), 7 (n° 9).
+
+### Non vérifié par ce relecteur
+
+Thème sombre à 1280 et clair à 390, clavier ; curseur de polygone-curseur à la main ; certaines rétroactions d'exercices vues seulement dans les tirages ; fin des révélations longues (composee-regle) ; angle-droit en mouvement à 390, composee-homo image par image ; citations de sujets au texte officiel.
