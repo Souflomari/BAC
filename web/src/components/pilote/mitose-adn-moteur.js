@@ -350,7 +350,7 @@ const STEPS = [
       ["(2, c)", false, "Tu as placé la copie avant G₁. La phase S vient après G₁ : en G₁, une seule chromatide.", "La copie de l’ADN, c’est avant ou après G₁ ?"],
       ["(2, d)", false, "Tu as pris le chromosome de G₁ pour celui de la métaphase, copié et condensé ; en G₁, il n’est ni l’un ni l’autre.", "Le X, c’est un chromosome à quel moment ?"]]) } },
 { cle: "bac-qcm-s", beat: 10, scene: "cycle", set: CY({ u: 1, chr: 0, vis: 1, lab: 3, hl: 0 }), sujet: "la fin de la phase S",
-  text: ["Un autre item du même bloc : Sciences Physiques, rattrapage 2024, première partie, II (0,5 pt par couple).",
+  text: ["Même bloc : Sciences Physiques, rattrapage 2024, première partie, II (0,5 pt par couple).",
     "<span class=\"ma-citation\">« 4. A la fin de la phase S de l'interphase, les chromosomes sont : a. bichromatidiens et ne présentent pas des yeux de réplication. b. monochromatidiens et présentent des yeux de réplication. c. bichromatidiens et présentent des yeux de réplication. d. monochromatidiens et ne présentent pas des yeux de réplication. »</span>",
     { t: "Quel couple écris-tu ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }], apres: { html: "Corrigé officiel (RR 34F) : (4, a), 0,5 pt." },
@@ -391,7 +391,7 @@ const STEPS = [
       [`a sur la montée, b sur le palier à ${UA_G2} UA`, false, `Tu as fait copier l’ADN par la prophase : la copie a lieu avant, en phase S. En prophase, l’ADN est déjà à ${UA_G2} UA.`, "La copie est-elle déjà faite quand les chromosomes ont deux chromatides ?"],
       [`a sur le palier à ${UA_G2} UA, b sur le palier à ${UA_G1} UA`, false, `Tu as placé la métaphase après le partage. En métaphase, la cellule n’est pas encore divisée : l’ADN est encore à ${UA_G2} UA.`, "La cellule est-elle déjà partagée en métaphase ?"]]) } },
 { cle: "bac-2", beat: 10, scene: "bac", set: { doc: 0, e1: 0, e2: 0, ex2: 1 }, sujet: "écarter le modèle conservatif",
-  text: [`À toi, avec un second exercice type : des bactéries cultivées sur ${N15}, puis transférées sur ${N14}. La figure donne trois modèles de copie et les bandes aux générations 0 à 3.`, "Consigne : montrer que la réplication est semi-conservative.", { t: "Quelle est la ligne 1 de la copie ?", fort: true }],
+  text: [`Second exercice type : des bactéries cultivées sur ${N15}, puis transférées sur ${N14} ; la figure donne trois modèles de copie et les bandes des générations 0 à 3. Consigne : montrer que la réplication est semi-conservative.`, { t: "Quelle est la ligne 1 de la copie ?", fort: true }],
   pari: { label: "Ligne 1 ?", ...VF([
     ["Génération 1 : une seule bande, intermédiaire : le modèle conservatif est écarté", true, "Oui : le conservatif donnerait une bande lourde et une légère. Il est écarté."],
     ["Génération 1 : une seule bande, intermédiaire : la réplication est semi-conservative", false, "Tu as conclu trop vite : la génération 1 écarte le conservatif, mais le dispersif donnerait aussi une bande intermédiaire.", "Quels modèles donnent une bande intermédiaire à la génération 1 ?"],

@@ -51,14 +51,14 @@ export default {
     "bac-2-suite": ["COPIE", "-", CS, DQ],
   },
   g: {
-    "phase-mitose": { "métaphase et anaphase confondues": OP, "phases confondues": "-", "homologues appariés en mitose": HP, "télophase végétale par étranglement": VA, "chromosomes et chromatides confondus": CC, "la moitié des chromosomes": MO },
-    "comptes-cycle": { "chromatides comptées comme chromosomes": CC, "2n et quantité d’ADN confondus": AC, "copie de l’ADN oubliée": CF, "la moitié des chromosomes": MO, "un chromosome toujours en X": EX },
+    "phase-mitose": { "métaphase et anaphase confondues": OP, "phases confondues": "-", "homologues appariés en mitose": HP, "télophase végétale par étranglement": VA, "chromosomes et chromatides confondus": CC, "la moitié des chromosomes": MO, "copie de l’ADN oubliée": CF },
+    "comptes-cycle": { "chromatides comptées comme chromosomes": CC, "2n et quantité d’ADN confondus": AC, "copie de l’ADN oubliée": CF, "la moitié des chromosomes": MO, "un chromosome toujours en X": EX, "un pôle pris pour la cellule": AC },
     "courbe-cycle": { "la mitose double l’ADN": CD, "phase S placée au palier haut dès le début": CI2, "phase S confondue avec G₁": CF, "phase S confondue avec un palier": "i", "G₂ confondue avec la mitose": "-", "G₁ et G₂ confondues": "-", "métaphase placée après le partage": OP, "cellule fille gardant l’ADN de la mère": "-", "la mitose sur la montée": CD },
     "cycle-ordre": { "réplication placée en mitose": CD, "anaphase avant métaphase": OP, "ordre des phases confondu": OP },
     "nature-adn": { "le cytoplasme est la plus grande partie, donc il commande": CY, "le pied pris pour le noyau": CA, "les protéines, plus variées, portent l’hérédité": PR, "isotope du surnageant pris pour l’information": PR, "culot et surnageant confondus": "i", "ce qui est mort ne transmet rien": MM, "souches R et S confondues": "i", "la partie qui montre la forme la porte": X("partie-montre-forme"), "mélange des deux espèces": "-", "protocole : répéter l’expérience": EP, "protocole : observer au lieu d’éprouver": EP, "protocole : changer deux facteurs à la fois": EP },
     complementaire: { "complémentaire pris pour identique": CI, "appariement A-G et T-C": AF, "séquence inversée": "i" },
-    meselson: { "part des hybrides en 1/2ⁿ": PH, "part d’origine comptée deux fois": PH, "½ et ½ à toute génération": PH, "génération 1 crue décisive": G1, "dispersif à deux bandes": BM, "conservatif à une bande": BM },
+    meselson: { "part des hybrides en 1/2ⁿ": PH, "part d’origine comptée deux fois": PH, "½ et ½ à toute génération": PH, "génération 1 crue décisive": G1, "dispersif à deux bandes": BM, "conservatif à une bande": BM, "deux bandes prises pour le conservatif": BM },
     "replication-filles": { "brin neuf identique à son modèle": CI, "filles complémentaires": FC, "une fille ancienne, une neuve": CS },
-    "partie-1": { "un chromosome toujours en X": EX, "chromosome condensé hors division": EX, "yeux de réplication après la phase S": YP, "copie de l’ADN oubliée": CF, "condensation oubliée": "i" },
+    "partie-1": { "un chromosome toujours en X": EX, "chromosome condensé hors division": EX, "yeux de réplication après la phase S": YP, "copie de l’ADN oubliée": CF, "condensation oubliée": "i", "copie supposée déjà faite": CI2 },
   },
 };
