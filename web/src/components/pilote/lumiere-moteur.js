@@ -90,8 +90,11 @@ return monterLecon(root, (ctx) => {
     .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
     .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
     // ν (nu) : dans la police du panneau, en italique, il se confond avec v ; on le pose dans la police des formules (.nu)
-    .replace(/<i>ν<\/i>/g, "\u0001").replace(/ν/g, "\u0001").replace(/\u0001/g, '<i class="nu">ν</i>');
+    .replace(/<i>ν<\/i>/g, "\u0001").replace(/ν/g, "\u0001").replace(/\u0001/g, '<i class="nu">ν</i>')
+    // v (célérité) en italique ressemble à ν dans Source Serif : lui aussi prend la police des formules, où les deux se distinguent
+    .replace(/<i>v<\/i>/g, '<i class="nu">v</i>');
   const ix = (s) => (typeof s !== "string" ? s : s
+    .replace(/<i>v<\/i>/g, '<i class="nu">v</i>')
     .split(/(<[^>]+>|\[\[[^\]]*\]\])/)
     .map((p, i) => (i % 2 ? p : conv(p)))
     .join("")
@@ -162,7 +165,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["de la diffraction, comme dans la cuve", true, "Oui : la lumière s’étale derrière la fente comme l’onde de la cuve."],
           ["l’ombre floue de la fente", false, "Tu prends la tache pour une ombre. Une ombre rétrécirait avec la fente.", "Une ombre rétrécirait avec la fente. Or la tache a grandi."],
-          ["un faisceau trop large pour diffracter", false, `Tu fais de la condition de la cuve une limite stricte. Mais la lumière a une longueur d’onde de quelques centaines de nanomètres ; une fente de quelques centaines de *λ* l’étale déjà, et un écran à deux mètres rend visible un angle de quelques millièmes de radian.`, "Une ombre rétrécirait avec la fente. Or la tache a grandi."],
+          ["un faisceau trop large pour diffracter", false, `Tu fais de la condition de la cuve une limite stricte. Mais la lumière a une longueur d’onde de quelques centaines de nanomètres ; une fente de quelques centaines de *λ* l’étale déjà, et un écran à deux mètres rend visible un angle de quelques millièmes de radian.`, "Combien de *λ* fait la fente ? La tache a-t-elle grandi ?"],
         ]),
         apres: { html: `<p>La lumière se [[diffraction|diffracte]] : elle a un aspect ondulatoire. Le laser de l’énigme émet une lumière de [[lambda-lum|longueur d’onde]] <i>λ</i> = ${lamS} nm ; la fente de ${enA2} mm en vaut environ ${onR}. Ici, l’écran lointain rend déjà visible l’étalement, pour une fente de quelques centaines de <i>λ</i>.</p>` },
       } },
@@ -451,7 +454,7 @@ return monterLecon(root, (ctx) => {
         { tex: tx`\text{2.1)}\ \nu_j=\dfrac{c}{\lambda_{0j}}=\dfrac{${TS(C, 0)}}{${TN(nm(S21.lam0J), 0)}\times10^{-9}}=${TS(S21.nuJ, 2)}\ \mathrm{Hz}`, alt: `2.1) ν_j = c/λ_0j = ${s21nuJ} Hz`, r: "l’expression littérale d’abord ; *λ*_{0j} dans le vide, en mètres" },
         { tex: tx`\text{2.2)}\ \begin{aligned}v_j&=\lambda_j\,\nu_j\\&=${TN(nm(S21.lamJ), 0)}\times10^{-9}\times${TS(S21.nuJ, 2)}\\&=${TS(S21.vJ, 2)}\ \mathrm{m\cdot s^{-1}}\\ v_r&=\lambda_r\,\nu_r\\&=${TN(nm(S21.lamR), 0)}\times10^{-9}\times${TS(S21.nuR, 2)}\\&=${TS(S21.vR, 2)}\ \mathrm{m\cdot s^{-1}}\end{aligned}`, alt: `2.2) v_j = ${s21vJ} m·s⁻¹ ; v_r = ${s21vR} m·s⁻¹`, r: "dans le prisme, *v* = *λ*·*ν*" },
         { tex: tx`\text{2.3)}\ v\ \text{dépend de}\ \nu\ :\ \text{prisme dispersif}`, alt: "2.3) v dépend de ν : le prisme est dispersif", r: "deux radiations, deux célérités : le prisme est dispersif" },
-        { tex: tx`\text{3.1)}\ L=\dfrac{2\lambda D}{a}`, alt: "3.1) L = 2λD/a", r: "*θ* est l’angle de l’axe au bord de la tache ; petit angle, donc tan *θ* ≈ *θ*" },
+        { tex: tx`\text{3.1)}\ L=\dfrac{2\lambda D}{a}`, alt: "3.1) L = 2λD/a", r: "*θ* de l’axe au bord ; tan *θ* ≈ *θ*" },
         { tex: tx`\text{3.2)}\ p=\dfrac{2\lambda}{a}\ \Rightarrow\ \lambda=\dfrac{p\,a}{2}`, alt: "3.2) p = 2λ/a, donc λ = p·a/2", r: "on lit la pente *p* de la droite passant par l’origine" },
         { tex: tx`\text{3.3)}\ d=\dfrac{2\lambda D_i}{L_i}=\dfrac{2\times${TS(S21.lam, 0)}\times${TN(S21.Di, 0)}}{${TS(S21.Li, 0)}}=${TS(S21.d, 1)}\ \mathrm{m}`, alt: `3.3) d = 2λD_i/L_i = ${s21d} m`, r: "le cheveu diffracte comme une fente de largeur *d*" },
       ] },
@@ -581,7 +584,7 @@ return monterLecon(root, (ctx) => {
     arago: { t: "le point d’Arago", d: "Poisson tire de la théorie de Fresnel une prédiction pour le centre de l’ombre d’un disque. Arago fait l’expérience : un point brillant. Poisson voulait réfuter Fresnel ; il lui a donné sa meilleure preuve. Diffraction près de l’objet : hors du programme." },
     laser: { t: "laser et sécurité", d: "Un faisceau laser peut blesser l’œil : on ne le dirige jamais vers un œil, ni vers une surface brillante qui le renverrait. Le cadre demande de prévoir les dangers possibles en situation expérimentale." },
   };
-  Object.values(mots).forEach((m) => { m.d = pct(m.d); });
+  Object.values(mots).forEach((m) => { m.d = pct(m.d).replace(/<i>v<\/i>/g, '<i class="nu">v</i>'); });
 
   /* ---------- fin de séance ---------- */
   const bet = (k) => { const st = STEPS.find((s) => s.cle === k), j = S.first[k]; return (!st || j == null) ? null : !!st.pari.opts[j].juste; };

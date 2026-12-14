@@ -23,10 +23,21 @@ const rad = (d) => (d * Math.PI) / 180;
 export function prismeGeom(E0, phi, A, t, sb, flip = false, iso = false) {
   const s = flip ? -1 : 1, cp = Math.cos(rad(phi)), sp = Math.sin(rad(phi));
   const W = (u, v) => [E0[0] + u * cp - s * v * sp, E0[1] - (u * sp + s * v * cp)];   // repère local → pixels (y vers le bas)
-  // iso : le dessin est isocèle (deux côtés égaux de part et d'autre du sommet) ; la face d'entrée et la face de sortie, donc la
-  // marche des rayons, sont les mêmes que dans le triangle rectangle : seul le troisième côté (la base) change.
-  const len = iso ? t + sb : (t + sb) / Math.cos(rad(A)), P = [0, t], B1 = [0, -sb];
-  const B2 = iso ? [len * Math.sin(rad(A)), t - len * Math.cos(rad(A))] : [len * Math.sin(rad(A)), -sb];
+  // iso : le dessin du prisme à l'envers pose l'arête (le sommet entre la face d'entrée et la face de sortie) en bas et la base en
+  // haut, horizontale à l'écran. La face d'entrée et la face de sortie, donc la marche des rayons, sont les mêmes ; seul le
+  // troisième côté change : il est horizontal et passe par B1.
+  const len = (t + sb) / Math.cos(rad(A)), P = [0, t], B1 = [0, -sb];
+  let B2 = [len * Math.sin(rad(A)), -sb];
+  if (iso) {
+    const Pp = W(P[0], P[1]), Bp = W(B1[0], B1[1]), Qp = W(t * Math.tan(rad(A)), 0);
+    const k = (Bp[1] - Pp[1]) / (Qp[1] - Pp[1]);                       // le point de la face de sortie à la hauteur de B1
+    const X = [Pp[0] + k * (Qp[0] - Pp[0]), Bp[1]];
+    return {
+      poly: [Pp, Bp, X],
+      Q: Qp,
+      sortie: (n) => phi + s * (A - (Math.asin(n * Math.sin(rad(A))) * 180) / Math.PI),
+    };
+  }
   return {
     poly: [P, B1, B2].map((q) => W(q[0], q[1])),
     Q: W(t * Math.tan(rad(A)), 0),
@@ -73,6 +84,7 @@ export function buildPrisme(ctx, O, g, sc) {
   b.xUV = lab(b.xR, 0, 0, "ultraviolet", "op-s s-c", "middle", 22);
   b.xIR = lab(b.xR, 0, 0, "infrarouge", "op-s s-c", "middle", 22);
   b.xJ = [SPECTRE.jaune21, SPECTRE.jaune23].map((x, i) => ({ m: E("circle", { r: 8, class: "s-ink" }, b.xR), t: lab(b.xR, 0, 0, `jaune, ${fr(nm(x), 0)} nm (${i ? "2023 R" : "2021 N"})`, "op-s s-ink", "start", 22) }));
+  b.g.appendChild(b.rays[0]);   // le rayon rouge est tracé en dernier : il reste lisible au-dessus des rayons gris
 }
 
 export function renderPrisme(sc, p) {

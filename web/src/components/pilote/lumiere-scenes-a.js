@@ -107,9 +107,9 @@ function buildBanc(g) {
   b.vg = E("g", {}, g);
   E("rect", { x: 580, y: 450, width: 380, height: 160, rx: 10, class: "s-bg k-dim", "stroke-width": 3 }, b.vg);
   E("rect", { x: 700, y: 452, width: 12, height: 52, class: "s-ink" }, b.vg); E("rect", { x: 700, y: 556, width: 12, height: 52, class: "s-ink" }, b.vg);
-  [40, 80, 120].forEach((r) => { let d = ""; for (let t = -1.1; t <= 1.1; t += 0.1) d += `${d ? "L" : "M"}${(706 + r * Math.cos(t)).toFixed(1)} ${(530 + r * Math.sin(t)).toFixed(1)}`; E("path", { d, class: "k-ink nofill", "stroke-width": 3 }, b.vg); });
+  [40, 80, 120].forEach((r) => { let d = ""; const tm = Math.min(1.1, Math.asin(Math.min(1, 70 / r))); for (let t = -tm; t <= tm + 1e-9; t += tm / 11) d += `${d ? "L" : "M"}${(706 + r * Math.cos(t)).toFixed(1)} ${(530 + r * Math.sin(t)).toFixed(1)}`; E("path", { d, class: "k-ink nofill", "stroke-width": 3 }, b.vg); });
   [-0, 1, 2].forEach((k) => line(b.vg, 640 - k * 30, 452, 640 - k * 30, 504, "k-ink", 3));
-  lab(b.vg, 770, 440, "la cuve de la leçon précédente", "op-s s-c", "start", 22);
+  lab(b.vg, 770, 440, "la cuve", "op-s s-c", "start", 22);
   /* le tableau des lectures */
   b.tb = E("g", {}, g);
   const cx = [240, 480, 760];
@@ -162,7 +162,7 @@ function renderBanc(b, o) {
   const hh = Math.atan2(h, XE - XF), R = 300;
   const arc = []; for (let k = 0; k <= 12; k++) { const q = (hh * k) / 12; arc.push([XF + R * Math.cos(q), zy - R * Math.sin(q)]); }
   b.arc.setAttribute("d", pathD(arc)); show(b.arc, plein ? o.th : 0);
-  attr(b.thL, { x: XF + R + 16, y: zy + 68 }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);   // sous l'axe : jamais sur le « L = … » du haut de l'écran
+  attr(b.thL, { x: XF + R + 16, y: zy + (o.sym ? 38 : 68) }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);   // sous l'axe : jamais sur le « L = … » du haut de l'écran
   /* le triangle axe-bord, et « L/2 » */
   poly(b.tri, [[XF, zy], [XE, zy], [XE, zy - h]]); show(b.tri, o.tri === 2 ? 1 : 0);
   const xh = XE - 16, mh = o.tri === 2 ? o.moitie : 0;              // « L/2 » sur l'écran : un crochet entre l'axe et le bord de la tache
@@ -263,14 +263,14 @@ function renderMilieu(b, p) {
     setT(w.la, X(xa), yc - AMP - 26); setT(w.lb, X(xb), yc - AMP - 26);
     [w.pa, w.la, w.pb, w.lb].forEach((e) => show(e, showAB && i === 0 ? 1 : 0));
     setT(w.nm, XS + 8, yc - AMP - 34); setFx(w.nm, nom || ""); show(w.nm, nom ? 1 : 0);
-    setT(w.vt, X(3.0), yc - AMP - 34); setFx(w.vt, i ? p.vt2 : p.vt1); show(w.vt, p.vl);
+    setT(w.vt, X(3.0), deux ? yc + AMP + 38 : yc - AMP - 34);   // deux radiations : sous la courbe, le nom du milieu est au-dessus setFx(w.vt, i ? p.vt2 : p.vt1); show(w.vt, p.vl);
   });
   /* le cache posé sur le second milieu */
   attr(b.cache, { x: X(x0) + 4, y: YT + 4, width: 4 * PXM + XS - X(x0) - 8, height: (film ? 150 : 170) - 8 }); show(b.cache, p.masque);
   /* les films */
   show(b.F, film ? 1 : 0);
   if (film) {
-    const T = p.T, r = p.v2, AF = 30, rows = [[450, "A", 1.0, p.film, Math.min(p.fA, TMAXF)], [572, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]], YAX = 628;
+    const T = p.T, r = p.v2, AF = 30, rows = [[450, "A", 1.0, p.film, Math.min(p.fB > 0 ? p.fB : p.fA, TMAXF)], [572, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]], YAX = 628;
     rows.forEach(([yb, nom, xp, on, tmax], i) => {
       const f = b.fR[i]; show(f.ax, 1); setL(f.ax, XF0, yb, TFm(TMAXF) + 10, yb);
       const q = []; for (let k = 0; k <= 300; k++) { const t = k * 0.005; if (t > tmax + 1e-9) break; q.push([TFm(t), yb - (yw(T, r, xp, t) * AF) / AMP]); }
