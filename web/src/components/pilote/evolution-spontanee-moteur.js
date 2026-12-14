@@ -5,7 +5,7 @@
  * Plan : docs/refonte/specs/evolution-spontanee.md (fiche C7). Troisième leçon pilote de chimie, suite directe
  * d’« État d’équilibre, acides et bases » (où Q_r et K ont été construits).
  *
- * Dix parties, 31 étapes (l’étape « Berthollet » du plan est sortie : son texte de 1803 n’est pas lu, décision
+ * Dix parties, 32 étapes (l’étape « Berthollet » du plan est sortie : son texte de 1803 n’est pas lu, décision
  * du 2026-12-06) : ce qu’il faut savoir, l’énigme (un mélange qui avance « à l’envers » de son écriture), le
  * quotient de départ, un second mélange, ce qui décide (le critère, le curseur, l’ajout), le retour à l’énigme,
  * préparer un mélange (n = C·V), avec des métaux, deux sujets du bac, le bilan.
@@ -53,9 +53,9 @@ export function monterPilote(root) {
     const k12 = sujetH(BAC12.K), k17 = sujetH(BAC17.K), k12T = sujetT(BAC12.K);
     const q17 = fr(B17.qi, 1), q17Fx1 = fr(B17.fauxSansExp, 1), q17Fx2 = fr(B17.fauxUnSeul, 2);
     const cCu17 = sujetH(BAC17.cCu, "."), cCu17F = sujetF(BAC17.cCu, ".");
+    const c17 = fr(BAC17.cCu, 2), c17T = c17.replace(",", "{,}");   // 0,65 : la valeur de l’outil, jamais écrite à la main
     const q3K = qAff(Q3.K), q3Q = qAff(Q3.qi);
-    const pw = (x) => `10<sup>${ent(Math.round(Math.log10(x)))}</sup>`;
-    const sciOrd = (x) => `${ent(Math.round(x / 10 ** Math.floor(Math.log10(x))))} × 10<sup>${ent(Math.floor(Math.log10(x)))}</sup>`;
+    const sc2 = (x) => sciH(x, 1).replace(" × ", "&nbsp;×&nbsp;");   // écriture scientifique à deux chiffres significatifs, pour les trois options
 
     /* ---------- Cartouches de bilan pour la scène `quiz` ---------- */
     const QUIZ = [
@@ -254,7 +254,7 @@ export function monterPilote(root) {
           ...VF([
             ["les deux sens continuent, à la même vitesse", true, "Oui : des molécules réagissent encore, autant dans un sens que dans l’autre, et les quantités ne varient plus."],
             ["plus aucune molécule ne réagit", false, "Équilibre pris pour un arrêt : les quantités sont constantes parce que les deux sens se compensent, pas parce que plus rien ne réagit.", "Si plus rien ne réagissait, que deviendrait la vitesse de chaque sens ?"],
-            ["les molécules ne se rencontrent plus", false, "Rencontres supposées interrompues : les molécules se rencontrent et réagissent toujours, dans les deux sens.", "Des quantités constantes veulent-elles dire des molécules immobiles ?"],
+            ["seul le sens direct (1) se poursuit", false, "Une seule des deux réactions supposée continuer : à l’équilibre, les deux ont lieu, à la même vitesse, et les quantités ne varient plus.", "Si seul le sens direct (1) continuait, les quantités resteraient-elles constantes ?"],
           ]),
         },
       },
@@ -275,18 +275,24 @@ export function monterPilote(root) {
         },
       },
       {
-        cle: "critere", beat: 3, scene: "echelle",
+        cle: "deux-melanges", beat: 3, scene: "echelle",
         set: EC({ ...M("E"), x: 0, ax: 1, kv: 1, qv: 0, fant: 1, dom: 0, bars: 0, ac: 0, tit: "Deux mélanges", sub: "côte à côte" }),
-        sujet: "le critère d’évolution spontanée (sens, seuil K)",
         text: ["Deux mélanges de la même réaction. Mets-les côte à côte."],
         deriv: [
           { tex: tx`\begin{aligned}Q_{r,i}&=${TN(ENIGME.qi, 1)}>K\\&\Rightarrow Q_r\ \text{diminue jusqu'à}\ K\end{aligned}`, alt: `Q_r,i = ${qiE} > K : Q_r diminue jusqu’à K`, r: "les barres de l’énigme : sens inverse (2)" },
-          { tex: tx`\begin{aligned}Q_{r,i}&=${TN(SECOND.qi, 2)}<K\\&\Rightarrow Q_r\ \text{augmente jusqu'à}\ K\end{aligned}`, alt: `Q_r,i = ${qS} < K : Q_r augmente jusqu’à K`, r: "le pari d’avant : sens direct (1)", p: { fant: 0, ax: 0, eq: 0, tit: "Une autre réaction", sub: "CH₃COOH + NH₃" }, d: 1 },
+          { tex: tx`\begin{aligned}Q_{r,i}&=${TN(SECOND.qi, 2)}<K\\&\Rightarrow Q_r\ \text{augmente jusqu'à}\ K\end{aligned}`, alt: `Q_r,i = ${qS} < K : Q_r augmente jusqu’à K`, r: "le pari d’avant : sens direct (1)" },
         ],
+      },
+      {
+        cle: "critere", beat: 3, scene: "echelle", d: 1,
+        // la question a sa propre scène : l’axe de la nouvelle réaction (K marqué, sans curseur ni domaines) ; les deux mélanges de la réaction précédente n’y sont plus
+        set: EC({ ...M("E"), x: 0, ax: 1, kv: 1, qv: 0, fant: 0, dom: 0, bars: 0, eq: 0, ac: 1, tit: "Une autre réaction", sub: "CH₃COOH + NH₃" }),
+        sujet: "le critère d’évolution spontanée (sens, seuil K)",
+        text: ["Une autre réaction, avec d’autres données."],
         html: () => ix(`<p class="es-ctx">Maintenant une autre réaction, de constante K = ${kNh} (calculée dans la leçon précédente avec les pK<sub>A</sub> du sujet 2012). Un mélange a Q_r,i = ${qiCrit}.</p><div class="formula"><span class="m" data-display="1" data-tex="${tx`\begin{aligned}&\mathrm{CH_3COOH_{(aq)}+NH_{3(aq)}}\\&\overset{1}{\underset{2}{\rightleftarrows}}\ \mathrm{CH_3COO^-_{(aq)}+{NH_4^+}_{(aq)}}\end{aligned}`}">CH₃COOH + NH₃ ⇄ CH₃COO⁻ + NH₄⁺</span></div>`),
         pari: {
           label: "Il évolue dans…",
-          reveal: [{ p: { fant: 0, ax: 0, eq: 0, ac: 1, tit: "Une autre réaction", sub: "CH₃COOH + NH₃" }, d: 1 }, { p: { ax: 1, kv: 1, qv: 1, dom: 1, hl: 1 }, d: 700 }],
+          reveal: [{ p: { qv: 1, dom: 1, hl: 1 }, d: 700 }],
           apres: {
             tex: [
               [tx`Q_{r,i}<K\ \Rightarrow\ \text{sens direct (1)}`, "Q_r,i < K : sens direct (1)"],
@@ -336,9 +342,9 @@ export function monterPilote(root) {
           reveal: [{ p: { qv: 1 }, d: 500, w: 200 }, { p: { x: 1 }, d: 1600 }],
           apres: { html: "<p><b>Ce n’est pas l’espèce ajoutée qui décide : c’est Q_r,i face à K.</b></p>" },
           ...BET([
-            ["dans le sens direct : Q_r,i passe sous K", `Tu as peut-être pensé « un réactif ajouté, donc il est consommé ». Calcule : ${n1(1)} × ${n1(1)} / (${n1(2)} × ${n1(1)}) = ${qA}. Est-ce sous ${kS} ?`],
-            ["dans le sens inverse : Q_r,i baisse mais reste au-dessus de K", "Regarde le curseur paraître.", 1],
-            ["dans aucun sens : Q_r,i arrive sur K", `Pour amener Q_r,i sur K, il faudrait environ ${nPourK} mmol d’acide éthanoïque au total, pas ${n1(2)}.`],
+            ["dans le sens direct : Q_r,i passe au-dessous de K", `Tu as peut-être pensé « un réactif ajouté, donc il est consommé ». Calcule : ${n1(1)} × ${n1(1)} / (${n1(2)} × ${n1(1)}) = ${qA}. Est-ce sous ${kS} ?`],
+            ["dans le sens inverse : Q_r,i reste au-dessus de K", "Regarde le curseur paraître.", 1],
+            ["dans aucun sens : Q_r,i devient égal à K d’emblée", `Pour amener Q_r,i sur K, il faudrait environ ${nPourK} mmol d’acide éthanoïque au total, pas ${n1(2)}.`],
           ]),
         },
       },
@@ -385,7 +391,7 @@ export function monterPilote(root) {
           ...VF([
             [`diminue jusqu’à ${kS}`, true, `Oui : ${qP} est au-dessus de K, donc Q_r baisse jusqu’à K.`],
             [`augmente au-delà de ${qP}`, false, "Critère lu à l’envers : Q_r va toujours vers K, et K est au-dessous de Q_r,i.", "Q_r,i est-il au-dessus ou au-dessous de K ? Vers où Q_r va-t-il ?"],
-            [`diminue jusqu’à ${qiE}`, false, "Seuil pris à 1 : Q_r ne s’arrête pas à 1, il s’arrête à K.", "Dans un état d’équilibre, que vaut Q_r : 1, ou K ?"],
+            ["diminue jusqu’à la graduation 1", false, "Seuil pris à 1 : Q_r ne s’arrête pas à 1, il s’arrête à K.", "Dans un état d’équilibre, que vaut Q_r : 1, ou K ?"],
           ]),
         },
       },
@@ -425,7 +431,7 @@ export function monterPilote(root) {
       },
       {
         cle: "redox-sens", beat: 7, scene: "echelle",
-        set: RX({ x: 0, qv: 0, bars: 1, cl: 1, tit: "Une lame de zinc dans un bécher", sub: "mélange construit, avec le K du sujet 2011 R" }),
+        set: RX({ x: 0, qv: 0, bars: 1, cl: 1, tit: "Une lame de zinc dans un bécher", sub: "mélange construit, avec le *K* du sujet 2011 R" }),
         sujet: "le critère vaut pour une oxydoréduction : Q_r,i face à K",
         text: [`Dans un bécher, avec une lame de zinc : [Zn²⁺]_i = ${cZn} mol·L⁻¹ et [Ni²⁺]_i = ${cNi} mol·L⁻¹ (valeurs de la leçon, pas du sujet). K = ${kExp}.`],
         pari: {
@@ -458,15 +464,15 @@ export function monterPilote(root) {
         cle: "ni-final", beat: 7, scene: "echelle",
         set: RX({ x: 1, qv: 1, bars: 0, cl: 1, tit: "Une lame de zinc dans un bécher", sub: "à l’équilibre" }),
         sujet: "à l’équilibre, Q_r = K donne [Ni²⁺]_éq quand K est très grand",
-        text: [`À l’équilibre, [Zn²⁺]_éq = ${zEq} mol·L⁻¹ et Q_r = K = ${kExp}.`],
+        text: [`À l’équilibre, Q_r = K = ${kExp} et [Zn²⁺]_éq ≈ [Zn²⁺]_i + [Ni²⁺]_i = (${cZn} + ${cNi}) mol·L⁻¹.`],
         pari: {
           label: "[Ni²⁺]_éq est…",
           reveal: [{ p: { bars: 1 }, d: 600 }],
           apres: { html: `<p>Il ne reste pratiquement plus d’ions Ni²⁺ : avec K = ${kExp}, la transformation est pratiquement totale (leçon précédente, K grand).</p>` },
           ...VF([
-            [`environ ${pw(REDOX.niEq)} mol·L⁻¹`, true, `Oui : Q_r = [Zn²⁺]_éq / [Ni²⁺]_éq = K, donc [Ni²⁺]_éq = ${zEq} / ${kExp} ≈ ${niEq} mol·L⁻¹.`],
-            [`environ ${pw(REDOX.fauxInvK)} mol·L⁻¹`, false, "Concentration en zinc oubliée : [Ni²⁺]_éq = [Zn²⁺]_éq / K, et [Zn²⁺]_éq n’est pas égale à 1.", "Dans Q_r = [Zn²⁺] / [Ni²⁺], que vaut le numérateur à l’équilibre ?"],
-            [`environ ${sciOrd(REDOX.fauxMoitie)} mol·L⁻¹`, false, "Équilibre pris pour un partage moitié-moitié : avec K très grand, presque tout Ni²⁺ a réagi, pas la moitié.", "Un K très grand favorise-t-il les réactifs ou les produits ?"],
+            [`environ ${sc2(REDOX.niEq)} mol·L⁻¹`, true, `Oui : Q_r = [Zn²⁺]_éq / [Ni²⁺]_éq = K, donc [Ni²⁺]_éq = ${zEq} / ${kExp} ≈ ${niEq} mol·L⁻¹.`],
+            [`environ ${sc2(REDOX.fauxInvK)} mol·L⁻¹`, false, "Concentration en zinc oubliée : [Ni²⁺]_éq = [Zn²⁺]_éq / K, et [Zn²⁺]_éq n’est pas égale à 1.", "Dans Q_r = [Zn²⁺] / [Ni²⁺], que vaut le numérateur à l’équilibre ?"],
+            [`environ ${sc2(REDOX.fauxMoitie)} mol·L⁻¹`, false, "Équilibre pris pour un partage moitié-moitié : avec K très grand, presque tout Ni²⁺ a réagi, pas la moitié.", "Un K très grand favorise-t-il les réactifs ou les produits ?"],
           ]),
         },
       },
@@ -504,10 +510,10 @@ export function monterPilote(root) {
         cle: "bac-ed", beat: 8, scene: "bac", set: BC({ mode: "s2012", n: 1 }),
         text: [`Voici la rédaction complète de la question 1 (${b12} pt), avec la pensée de celui qui l’écrit.`, "L’expression littérale précède toujours l’application numérique."],
         deriv: [
-          { tex: tx`Q_{r,i}=\dfrac{[\mathrm{Zn^{2+}}]_i}{[\mathrm{Cu^{2+}}]_i}`, alt: "Q_r,i = [Zn²⁺]_i / [Cu²⁺]_i", r: "j’écris Q_r,i sur l’équation : le zinc et le cuivre solides n’y figurent pas" },
+          { tex: tx`Q_{r,i}=\dfrac{[\mathrm{Zn^{2+}}]_i}{[\mathrm{Cu^{2+}}]_i}`, alt: "Q_r,i = [Zn²⁺]_i / [Cu²⁺]_i", r: "j’écris Q_r,i : les solides n’y figurent pas" },
           { tex: tx`Q_{r,i}=\dfrac{${sujetT(BAC12.cZn)}}{${sujetT(BAC12.cCu)}}=${TN(B12.qi, 0)}`, alt: `Q_r,i = ${sujetU(BAC12.cZn)} / ${sujetU(BAC12.cCu)} = ${ent(B12.qi)}`, r: "je remplace par les concentrations initiales" },
           { tex: tx`Q_{r,i}=${TN(B12.qi, 0)}<K=${k12T}`, alt: `Q_r,i = ${ent(B12.qi)} < K = ${k12}`, r: `je compare à K, pas à 1 : Q_r,i = ${ent(B12.qi)} ne veut pas dire équilibre` },
-          { tex: tx`\text{sens direct (1)}`, alt: "sens direct (1)", r: "je conclus (indicatif) : le zinc est consommé, du cuivre se dépose" },
+          { tex: tx`\text{sens direct (1)}`, alt: "sens direct (1)", r: "je conclus : le zinc est consommé, du cuivre se dépose" },
         ],
         html: () => ix(`<p class="small">Barème imprimé du sujet 2012 N : ${b12} pt. Les sujets écrivent aussi Qr_i pour Q_r,i. Les questions suivantes (schéma conventionnel, quantité d’électricité) : la suite du sujet, chapitre des piles.</p>`),
       },
@@ -529,11 +535,11 @@ export function monterPilote(root) {
         text: [`Avec l’expression de la question précédente et [Al³⁺]_i = [Cu²⁺]_i = ${cCu17} mol.L⁻¹ (données du sujet), calcule la valeur de Q_r,i.`],
         pari: {
           label: "Valeur de Q_r,i ?",
-          apres: { tex: [[tx`Q_{r,i}=\dfrac{0{,}65^{2}}{0{,}65^{3}}=\dfrac{1}{0{,}65}\approx ${TN(B17.qi, 1)}`, `Q_r,i = 0,65² / 0,65³ = 1 / 0,65 ≈ ${q17}`]] },
+          apres: { tex: [[tx`Q_{r,i}=\dfrac{${c17T}^{2}}{${c17T}^{3}}=\dfrac{1}{${c17T}}\approx ${TN(B17.qi, 1)}`, `Q_r,i = ${c17}² / ${c17}³ = 1 / ${c17} ≈ ${q17}`]] },
           ...VF([
-            [q17, true, `Oui : 0,65² / 0,65³ = 1 / 0,65 ≈ ${q17}.`],
-            [q17Fx1, false, "Puissances mal simplifiées : 0,65² / 0,65³ ne vaut pas 0,65 / 0,65, les exposants 2 et 3 ne sont pas égaux.", "0,65² et 0,65³ sont-ils égaux ? Que vaut leur rapport ?"],
-            [q17Fx2, false, "Une puissance oubliée en simplifiant : 0,65² / 0,65³ = 0,65<sup>2 − 3</sup> = 0,65<sup>−1</sup>, pas 0,65.", "Quel exposant reste quand on divise 0,65² par 0,65³ ?"],
+            [q17, true, `Oui : ${c17}² / ${c17}³ = 1 / ${c17} ≈ ${q17}.`],
+            [q17Fx1, false, `Puissances mal simplifiées : ${c17}² / ${c17}³ ne vaut pas ${c17} / ${c17}, les exposants 2 et 3 ne sont pas égaux.`, `${c17}² et ${c17}³ sont-ils égaux ? Que vaut leur rapport ?`],
+            [q17Fx2, false, `Une puissance oubliée en simplifiant : ${c17}² / ${c17}³ = ${c17}<sup>2 − 3</sup> = ${c17}<sup>−1</sup>, pas ${c17}.`, `Quel exposant reste quand on divise ${c17}² par ${c17}³ ?`],
           ]),
         },
       },
@@ -561,7 +567,7 @@ export function monterPilote(root) {
           ...VF([
             ["elle lit le critère à l’envers", true, "Oui : Q_r,i < K veut dire que Q_r doit monter jusqu’à K, donc le sens direct (1)."],
             ["elle devait lire le sens sur K seul", false, "K seul ne dit pas le sens : c’est bien Q_r,i qu’on compare à K.", "Que compare-t-on à K pour connaître le sens ?"],
-            ["elle confond Q_r,i égal à un avec l’équilibre", false, `Seuil pris à 1 : Q_r,i = ${ent(B11.qi)} n’est pas l’équilibre, qui est atteint quand Q_r = K.`, "À quelle valeur de Q_r le système est-il en équilibre ?"],
+            ["elle oublie Zn et Ni solides dans Q_r,i", false, "Les solides sont justement écartés de Q_r,i : la copie a eu raison de ne pas les écrire.", "Un solide a-t-il une concentration en mol·L⁻¹ ?"],
           ]),
           reveal: [{ p: { rv: 1 }, d: 1200 }],
         },
@@ -687,7 +693,7 @@ export function monterPilote(root) {
     S.esSous = false; S.esSur = false; S.esCran = 3;
     const CTL = {
       n: {
-        html: () => `<div class="ctl"><div class="es-cur"><label><span>n</span><input id="sl-n" type="range" min="0" max="${CRANS.length - 1}" step="1" value="${S.esCran}" aria-label="quantité d’éthanoate de sodium"><output id="so-n" for="sl-n">${nAff(CRANS[S.esCran])} mmol</output></label></div><div class="ctl-btns"><button type="button" class="ctl-btn alt" id="es-auto">Montre-moi un exemple</button></div></div><p class="ctl-note" id="es-note"></p>`,
+        html: () => `<div class="ctl"><div class="es-cur"><label><span><i>n</i></span><input id="sl-n" type="range" min="0" max="${CRANS.length - 1}" step="1" value="${S.esCran}" aria-label="quantité d’éthanoate de sodium"><output id="so-n" for="sl-n">${nAff(CRANS[S.esCran])} mmol</output></label></div><div class="ctl-btns"><button type="button" class="ctl-btn alt" id="es-auto">Montre-moi un exemple</button></div></div><p class="ctl-note" id="es-note"></p>`,
         init() {
           const sc = scenes.echelle, sl = $("#sl-n"), out = $("#so-n"), nt = $("#es-note");
           const maj = (i, interaction) => {
