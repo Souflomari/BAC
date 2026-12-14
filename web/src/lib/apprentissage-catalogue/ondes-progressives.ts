@@ -38,10 +38,10 @@ export const ONDES_PROGRESSIVES: CatalogueLecon = {
   questions: {
     "sav-test": { capacites: [], juste: 0, options: [{ t: "vers la droite", e: "aucune" }, { t: "vers la gauche", e: "ondes.translation-mal-lue" }, { t: "vers le bas", e: "ondes.translation-mal-lue" }] },
     "ruban-pari": { capacites: [], juste: null, options: [{ t: "est revenu à sa place de départ", e: "aucune" }, { t: "est parti vers le bout de la cor", e: "aucune" }, { t: "a avancé un peu avec la bosse", e: "aucune" }] },
-    "ce-qui-voyage": { capacites: C_MILIEU, juste: 0, options: [{ t: "une perturbation, et de l’énergi", e: "aucune" }, { t: "de la matière, et de l’énergie", e: "ondes.onde-transporte-matiere" }, { t: "une perturbation, sans énergie", e: "ondes.onde-sans-energie" }] },
+    "ce-qui-voyage": { capacites: C_MILIEU, juste: 0, options: [{ t: "une perturbation, et de l’énergi", e: "aucune" }, { t: "de la matière, sans énergie", e: "ondes.onde-transporte-matiere" }, { t: "une perturbation, sans énergie", e: "ondes.onde-sans-energie" }] },
     "vide-pari": { capacites: [], juste: null, options: [{ t: "aussi fort", e: "aucune" }, { t: "de plus en plus fort", e: "aucune" }, { t: "de moins en moins fort", e: "aucune" }] },
     "ressort-pari": { capacites: [], juste: null, options: [{ t: "de haut en bas", e: "aucune" }, { t: "d’avant en arrière", e: "aucune" }, { t: "vers le bout, sans revenir", e: "aucune" }] },
-    son: { capacites: C_NATURE, juste: 0, options: [{ t: "longitudinale", e: "aucune" }, { t: "transversale", e: "ondes.son-nature" }, { t: "longitudinale dans l’eau, transv", e: "ondes.son-nature" }] },
+    son: { capacites: C_NATURE, juste: 0, options: [{ t: "longitudinale", e: "aucune" }, { t: "transversale", e: "ondes.son-nature" }, { t: "variable selon le milieu", e: "ondes.son-nature" }] },
     "ou-pari": { capacites: [], juste: null, options: [{ t: "à 0,80 m", e: "aucune" }, { t: "à 1,20 m", e: "aucune" }, { t: "à 1,60 m", e: "aucune" }] },
     celerite: { capacites: C_CELERITE, juste: 0, options: [{ t: "4,0 m·s⁻¹", e: "aucune" }, { t: "8,0 m·s⁻¹", e: "ondes.bornes-melees" }, { t: "0,25 m·s⁻¹", e: "ondes.retard-relation-fausse" }] },
     "ample-pari": { capacites: [], juste: null, options: [{ t: "à 0,80 m", e: "aucune" }, { t: "plus loin que 0,80 m", e: "aucune" }, { t: "moins loin que 0,80 m", e: "aucune" }] },

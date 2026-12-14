@@ -76,7 +76,7 @@ scene("courbe", {
       const gg = E("g", {}, O2);
       E("circle", { r: 19, class: "s-bg k-ink", "stroke-width": 5 }, gg);
       E("circle", { r: 7, class: "s-ink" }, gg);
-      return { g: gg, l: lab(O2, 0, 0, `*M*_{${i + 1}}`, "op-g s-ink", "middle", 30), v: lab(O2, 0, 0, i ? "voie B" : "voie A", "op-s s-c", "middle", 22) };
+      return { g: gg, l: lab(O2, 0, 0, `M_{${i + 1}}`, "op-g s-ink", "middle", 30), v: lab(O2, 0, 0, i ? "voie B" : "voie A", "op-s s-c", "middle", 22) };
     });
     this.oD = dbl(O2, "", "k-ink");
     this.oDg1 = line(O2, 0, 0, 0, 0, "k-dim", 2.5, { "stroke-dasharray": "3 8" }); this.oDg2 = line(O2, 0, 0, 0, 0, "k-dim", 2.5, { "stroke-dasharray": "3 8" });
@@ -97,13 +97,13 @@ scene("courbe", {
     /* ----- les figures 1 et 2 de 2024 R ----- */
     const B2 = (this.gB2 = E("g", {}, g));
     const F1 = (this.b2F1 = E("g", {}, B2));
-    lab(F1, 60, 140, "Figure 1", "op-s s-c", "start", 22);
-    lab(F1, 940, 140, "schéma non à l’échelle", "op-s s-c", "end", 22);
+    lab(F1, 60, 116, "Figure 1", "op-s s-c", "start", 22);
+    lab(F1, 940, 116, "schéma non à l’échelle", "op-s s-c", "end", 22);
     line(F1, 200, 190, 800, 190, "k-ink", 5);
     this.b2X = { m1: 200, e: 380, m2: 800 };
-    E("circle", { cx: 200, cy: 190, r: 15, class: "s-bg k-ink", "stroke-width": 5 }, F1); lab(F1, 200, 166, "*M*_{1}", "op-g s-ink", "middle", 30);
+    E("circle", { cx: 200, cy: 190, r: 15, class: "s-bg k-ink", "stroke-width": 5 }, F1); lab(F1, 200, 166, "M_{1}", "op-g s-ink", "middle", 30);
     E("rect", { x: 380 - 22, y: 190 - 18, width: 44, height: 36, class: "s-ink" }, F1); lab(F1, 380, 160, "émetteur", "op-l s-ink", "middle", 26);
-    E("circle", { cx: 800, cy: 190, r: 15, class: "s-bg k-ink", "stroke-width": 5 }, F1); lab(F1, 800, 166, "*M*_{2}", "op-g s-ink", "middle", 30);
+    E("circle", { cx: 800, cy: 190, r: 15, class: "s-bg k-ink", "stroke-width": 5 }, F1); lab(F1, 800, 166, "M_{2}", "op-g s-ink", "middle", 30);
     const dl = dbl(F1, "ℓ", "k-ink"); dl.set(200, 380, 232, null);
     const dd = dbl(F1, "*d*", "k-ink"); dd.set(200, 800, 276, null);
     const F2 = (this.b2F2 = E("g", {}, B2));

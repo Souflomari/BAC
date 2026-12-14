@@ -115,6 +115,12 @@ export const V_AIR = 340;                             // m·s⁻¹
 export const RAPPORT_EAU_AIR = V_EAU / V_AIR;         // 4,2
 export const FOIS = ["zéro", "une", "deux", "trois", "quatre", "cinq", "six"][Math.floor(RAPPORT_EAU_AIR)];
 
+/* ---------- la fiche « célérité » : la mesure de l'Académie des sciences ---------- */
+/** [S] Académie des sciences de Paris, 1738 : tirs de canon, sans vent, 332 m·s⁻¹ à 0 °C (à 1 % de la valeur actuelle). Source : Wikipédia (en),
+ *  « Speed of sound », § histoire, qui cite Embleton et Daigle, *Aeroacoustics of Flight Vehicles*, 1977, chap. 12 ; relu dans l'article
+ *  le 2026-12-14. Une seule source secondaire : le fait n'est affiché que dans la fiche, jamais comme donnée d'un calcul. */
+export const CANON = { annee: 1738, v: 332, theta: 0 };
+
 /* ---------- le montage et l'oscillogramme ---------- */
 export const BANC = { d: 1.02, div: 0.5e-3, n: 6, v: V_AIR };
 BANC.tau = BANC.n * BANC.div;                         // 3,0 ms
