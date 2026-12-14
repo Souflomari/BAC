@@ -41,13 +41,13 @@ export function scenesC(ctx, O) {
       fx(D, 70, 196, "Glucose", "t-lab s-ink", "start", 18); fleche(D, 100, 206, 100, 236); fx(D, 114, 228, "hexokinase", "t-lab s-dim", "start", 16);
       fx(D, 70, 266, "Glucose-phosphate", "t-lab s-ink", "start", 18); fleche(D, 100, 276, 100, 306); fx(D, 70, 336, d1.hyalo[4], "t-lab2 s-ink", "start", 19);
       fx(D, 230, 296, d1.hyalo[2], "t-lab s-ink", "start", 18); fx(D, 230, 324, d1.hyalo[3], "t-lab s-ink", "start", 18);
-      fleche(D, 170, 336, 450, 336);
+      fleche(D, 225, 336, 450, 336);
       this.mit = E("rect", { x: 440, y: 118, width: 510, height: 306, rx: 28, class: "cell" }, D);
       fx(D, 462, 148, "Mitochondrie", "t-lab2 s-ink", "start", 19);
       fx(D, 462, 186, `${d1.hyalo[4]} → ${d1.mito.acetyl}`, "t-lab s-ink", "start", 17);
       fx(D, 462, 212, `libère ${d1.mito.decarb.co2} et produit ${d1.mito.decarb.nadh}`, "t-lab s-ink", "start", 17);
       E("circle", { cx: 545, cy: 330, r: 60, class: "s-bg k-ink", "stroke-width": 4 }, D); fx(D, 545, 326, "Cycle de", "t-lab s-ink", "middle", 17); fx(D, 545, 348, "Krebs", "t-lab s-ink", "middle", 17);
-      fx(D, 640, 262, "Phosphorylation oxydative", "t-lab2 s-ink", "start", 17);
+      fx(D, 640, 240, "Phosphorylation", "t-lab2 s-ink", "start", 17); fx(D, 640, 264, "oxydative", "t-lab2 s-ink", "start", 17);
       [d1.mito.cycle.nadh, d1.mito.cycle.fadh, d1.mito.cycle.atp, d1.mito.cycle.co2].forEach((t, i) => fx(D, 640, 296 + i * 28, t, "t-lab s-ink", "start", 18));
       /* le document 3 de NS 34F 2024 : deux histogrammes */
       const H = (this.D3 = E("g", {}, g));
@@ -73,15 +73,16 @@ export function scenesC(ctx, O) {
       [cx.c1, cx.c3, cx.c4].forEach((x) => { fleche(M, x, 228, x, 200, "k-a", "s-a"); fx(M, x + 18, 214, "H^{+}", "t-lab s-a", "start", 16); });
       E("path", { d: `M${cx.ucp - 22} 232 L${cx.ucp + 22} 232 L${cx.ucp + 14} 318 L${cx.ucp - 14} 318 Z`, class: "s-ink" }, M); fx(M, cx.ucp, 350, "UCP", "t-lab2 s-ink", "middle", 18);
       E("rect", { x: cx.syn - 8, y: 288, width: 16, height: 30, class: "s-bg k-ink", "stroke-width": 3 }, M); E("circle", { cx: cx.syn, cy: 342, r: 28, class: "s-bg k-ink", "stroke-width": 3.5 }, M);
-      fx(M, cx.syn, 400, "ATP synthase", "t-lab2 s-ink", "middle", 17); fx(M, cx.syn, 382, "ADP + Pi → ATP", "t-lab s-dim", "middle", 15);
+      fx(M, cx.syn, 412, "ATP synthase", "t-lab2 s-ink", "middle", 17); fx(M, cx.syn, 380, "ADP + Pi → ATP", "t-lab s-dim", "middle", 15);
       /* la consigne de RS 34F 2024, Partie I.2 */
       const Q = (this.D5 = E("g", {}, g));
       E("rect", { x: 50, y: 118, width: 900, height: 280, class: "cell" }, Q);
       this.consigne = [
-        "Partie I, 2. Déterminer le sens de déplacement des protons H⁺ dans la mitochondrie au cours :",
+        "Partie I, 2. Déterminer le sens de déplacement des protons H⁺",
+        "dans la mitochondrie au cours :",
         "a. du fonctionnement de la chaîne respiratoire. (0.25pt)",
         "b. du fonctionnement de la sphère pédonculée. (0.25 pt)",
-      ].map((t, i) => fx(Q, 74, 170 + i * 56, t, i ? "t-lab2 s-ink" : "t-lab s-ink", "start", 20));
+      ].map((t, i) => fx(Q, 74, [165, 197, 255, 311][i], t, i > 1 ? "t-lab2 s-ink" : "t-lab s-ink", "start", 20));
       /* la copie */
       const C = (this.C = E("g", {}, g));
       E("rect", { x: 50, y: 440, width: 900, height: 186, rx: 4, class: "s-bg k-dim", "stroke-width": 2 }, C);
@@ -91,7 +92,7 @@ export function scenesC(ctx, O) {
     render() {
       const p = this.p; this.T.set(p.ti, p.su);
       show(this.D1, p.jeu === "s24" ? 1 : 0); show(this.D3, p.jeu === "p24" && p.doc === 3 ? 1 : 0); show(this.D4, p.jeu === "p24" && p.doc === 4 ? 1 : 0); show(this.D5, p.jeu === "p1" ? 1 : 0);
-      this.mit.setAttribute("class", clamp(p.mit, 0, 1) > 0.5 ? "hl-a" : "cell");
+      this.mit.setAttribute("class", clamp(p.mit, 0, 1) > 0.5 ? "cell hl-a" : "cell");
       const L = [];
       (p.cp || []).slice(0, Math.round(p.n)).forEach(([t, eleve]) => coupe(t, LMAX).forEach((l, k) => L.push([l, eleve, k === 0])));
       this.cl.forEach((t, i) => { const r = L[i]; setFx(t, r ? r[0] : ""); t.setAttribute("class", `t-lab ${r && r[1] ? "s-a" : "s-ink"}`); show(t, r ? 1 : 0); });
@@ -111,7 +112,7 @@ export function scenesC(ctx, O) {
         fx(this.pont, x, 250, n, "t-big2 s-ink", "middle", 30); fx(this.pont, x, 300, t, "t-lab2 s-ink", "middle", 22);
       });
       fleche(this.pont, 270, 346, 430, 456); fleche(this.pont, 730, 346, 570, 456);
-      E("rect", { x: 310, y: 460, width: 380, height: 110, rx: 10, class: "s-bg k-a", "stroke-width": 3.5 }, this.pont);
+      E("rect", { x: 190, y: 460, width: 620, height: 110, rx: 10, class: "s-bg k-a", "stroke-width": 3.5 }, this.pont);
       fx(this.pont, 500, 510, "Une fibre musculaire qui se contracte", "t-lab2 s-ink", "middle", 21); fx(this.pont, 500, 545, "lequel des deux chemins prend-elle ?", "t-lab2 s-a", "middle", 21);
       this.tt = fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink", "start");
       this.items = FIN.map((l, i) => {

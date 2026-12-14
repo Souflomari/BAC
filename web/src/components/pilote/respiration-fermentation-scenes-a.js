@@ -203,7 +203,7 @@ export function scenesA(ctx, O) {
         setFx(this.note, "Bioréacteur fermé : aucun apport d’O₂"); show(this.note, 1);
       } else if (p.jeu === "mito") {
         tc = lerp(MITO.t_glu, tmax, clamp(p.curve, 0, 1));
-        this.s.o2.setAttribute("points", serie(O2_MITO, 0, tmax, tc)); show(this.s.o2, 1); lab("o2", Math.min(tc, tmax), O2_MITO, 8, -12);
+        this.s.o2.setAttribute("points", serie(O2_MITO, 0, tmax, tc)); show(this.s.o2, 1); lab("o2", 0, O2_MITO, 12, 28);
         marque(0, MITO.t_glu, "glucose"); marque(1, MITO.t_pyr, "pyruvate");
         setFx(this.note, "Mitochondries isolées, milieu riche en O₂"); show(this.note, 1);
       } else {
@@ -235,7 +235,7 @@ export function scenesA(ctx, O) {
       this.rows = Array.from({ length: 6 }, (_, i) => {
         const gg = E("g", {}, g), y = TY + RH * (i + 1);
         const rect = E("rect", { x: 70, y, width: 860, height: RH, class: "cell" }, gg);
-        const hl = E("rect", { y, height: RH, class: "hl-a" }, gg);
+        const hl = E("rect", { y, height: RH, class: "cell hl-a" }, gg);
         const cs = Array.from({ length: 4 }, () => fx(gg, 0, y + 37, "", "t-lab s-ink", "middle"));
         return { gg, rect, hl, cs, y };
       });
@@ -244,7 +244,7 @@ export function scenesA(ctx, O) {
     render() {
       const p = this.p, T = TABLES[p.T]; if (!T) return;
       this.Tt.set(T.ti, T.su);
-      const nc = T.cols.length, maxL = Math.max(...T.rows.map((r) => r.l.length), 6), labW = clamp(maxL * 12 + 50, 120, 430), W = 860, cw = (W - labW) / (nc - 1);
+      const nc = T.cols.length, maxL = Math.max(...T.rows.map((r) => r.l.length), 6), labW = clamp(maxL * 12 + 50, 120, nc <= 2 ? 570 : 430), W = 860, cw = (W - labW) / (nc - 1);
       const cx = (j) => (j === 0 ? 70 + labW / 2 : 70 + labW + cw * (j - 1) + cw / 2);
       this.hc.forEach((t, j) => { setFx(t, j < nc ? T.cols[j] : ""); if (j < nc) { t.setAttribute("x", cx(j)); } });
       this.rows.forEach((R, i) => {

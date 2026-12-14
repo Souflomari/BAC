@@ -99,13 +99,13 @@ export function scenesB(ctx, O) {
       if (mito) {
         this.mk.forEach((m, i) => { m.style.opacity = 1; });
         this.leg.forEach((t, i) => { const ok = p.lab && p.lab[i]; setFx(t, ok ? `${i + 1}${NB}${NB}${REPERES[i].nom}` : ""); });
-        this.mk.forEach((m, i) => { m.firstChild.setAttribute("class", `${p.cur === i ? "hl-a" : "s-bg"} k-a`); m.firstChild.setAttribute("r", p.flash === i ? 22 : 17); });
+        this.mk.forEach((m, i) => { m.firstChild.setAttribute("class", `${p.cur === i ? "cell hl-a" : "s-bg"} k-a`); m.firstChild.setAttribute("r", p.flash === i ? 22 : 17); });
         return;
       }
       this.sl.forEach((s, i) => {
         const b = BLOCS.find((x) => x.id === s.id), place = p.pl && p.pl[i], [x, y, w, h] = SLOTS[s.id];
-        s.r.setAttribute("class", `${p.cur === i ? "hl-a" : "s-bg"} k-ink`); s.r.setAttribute("stroke-dasharray", place ? "0" : "7 6");
-        const nom = b.nom, deux = nom.length > 20, cut = nom.indexOf(" et ");
+        s.r.setAttribute("class", `${p.cur === i ? "cell hl-a" : "s-bg"} k-ink`); s.r.setAttribute("stroke-dasharray", place ? "0" : "7 6");
+        const nom = b.nom, cut = nom.indexOf(" et ") > 0 ? nom.indexOf(" et ") : nom.includes(" → ") ? nom.indexOf(" → ") : nom.length > 14 ? nom.lastIndexOf(" ") : -1, deux = cut > 0;
         setFx(s.t1, place ? (deux && cut > 0 ? nom.slice(0, cut) : nom) : "", 18); setFx(s.t2, place && deux && cut > 0 ? nom.slice(cut + 1) : "", 18);
         s.t1.setAttribute("y", y + h / 2 + (deux && cut > 0 ? -2 : 6)); s.t2.setAttribute("y", y + h / 2 + 20);
         show(s.q, place ? 0 : 1);
@@ -209,7 +209,7 @@ export function scenesB(ctx, O) {
       fx(this.cpt, 756, 433, "ATP", "t-lab2 s-ink", "end", 17);
       // les noms
       this.nm = E("g", {}, g);
-      fx(this.nm, 958, 195, "Espace intermembranaire", "t-lab2 s-ink", "end", 17); fx(this.nm, 958, 312, "Membrane interne", "t-lab s-ink", "end", 16); fx(this.nm, 958, 590, "Matrice", "t-lab2 s-ink", "end", 17); fx(this.nm, 846, 366, "ATP synthase", "t-lab s-ink", "start", 16);
+      fx(this.nm, 958, 195, "Espace intermembranaire", "t-lab2 s-ink", "end", 17); fx(this.nm, 958, 304, "Membrane", "t-lab s-ink", "end", 16); fx(this.nm, 958, 326, "interne", "t-lab s-ink", "end", 16); fx(this.nm, 958, 590, "Matrice", "t-lab2 s-ink", "end", 17); fx(this.nm, 800, 426, "ATP synthase", "t-lab s-ink", "middle", 16);
       // le pH-mètre et la date
       this.phg = E("g", {}, g);
       E("rect", { x: 255, y: 112, width: 440, height: 40, rx: 6, class: "cell" }, this.phg); fx(this.phg, 272, 139, "pH plus bas que dans la matrice", "t-lab2 s-ink", "start", 18);
@@ -220,7 +220,7 @@ export function scenesB(ctx, O) {
       ln(this.rob, "k-ink", 5, { x1: 100, y1: 256, x2: 100, y2: 330 }); fx(this.rob, 100, 192, "glycolyse", "t-lab2 s-ink", "middle", 17);
       this.jr = jauge(g, 78, 340, 44, 190); fx(g, 100, 556, "R · RH_{2}", "t-lab2 s-ink", "middle", 17);
       this.sg = E("g", {}, g); this.js = jauge(this.sg, 172, 340, 44, 190, "s-bg", "s-a");
-      fx(this.sg, 194, 556, "ATP cellule", "t-lab2 s-ink", "middle", 17);
+      fx(this.sg, 194, 584, "ATP cellule", "t-lab2 s-ink", "middle", 17);
       this.legS = fx(g, 40, 630, "", "t-tick s-dim", "start");
     },
     render() {
