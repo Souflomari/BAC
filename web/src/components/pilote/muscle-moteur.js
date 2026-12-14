@@ -46,7 +46,7 @@ const REG = FREQS.map((f) => regime(f));                                // le r�
 /* ---------- les états de scène ---------- */
 const MY = (o) => ({ jeu: "secousse", ph: 0, noms: 0, s2: 0, f: FREQS[0], tri: 0, fat: 1, tit: "", sub: "", ...o });
 const FB = (o) => ({ n: 3, nm: 2, tit: "Du muscle à la fibre", sub: "chaque cadre agrandit une partie du précédent", ...o });
-const SA = (o) => ({ c: 0, cm: C_CONTRACTE, lab: 0, la: 0, labf: 0, rep: 0, pl: 0, cmp: 0, mes: 0, hl: "", dl: 0, rg: 1, tit: "", sub: "", ...o });
+const SA = (o) => ({ c: 0, cm: C_CONTRACTE, lab: 0, la: 0, labf: 0, rep: 0, pl: 0, cmp: 0, mes: 0, hl: "", dl: 0, rg: 1, mH: 1, dv: 1, tit: "", sub: "", ...o });
 const CY = (o) => ({ k: 0, ca: 1, atp: 1, hyd: 1, arr: 0, tete: 1, mol: 0, lab: 0, rep: 0, pl: 0, eq: 0, pos: 0, ord: 0, tit: "", sub: "", ...o });
 const RE = (o) => ({ jeu: "sprint", a: 0, b: 0, c: 0, r1: 0, r2: 0, tit: "", sub: "", ...o });
 const VO = (o) => ({ zones: 0, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: "", tit: "", sub: "", ...o });
@@ -106,9 +106,9 @@ const STEPS = [
 
 /* ===== 3. dans la fibre ===== */
 { cle: "fibre", beat: 3, scene: "fibre", set: FB({ n: 3, nm: 2 }), sujet: "ce qu’est une fibre musculaire",
-  text: ["Du muscle au faisceau, du faisceau à une fibre : celle-ci porte de nombreux noyaux.", { t: "Qu’est-ce qu’une fibre musculaire ?", fort: true }],
+  text: ["Du muscle au faisceau, du faisceau à une fibre.", { t: "Qu’est-ce qu’une fibre musculaire ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { n: 5, nm: 5 }, d: 2600 }], apres: { html: "Chaque fibre contient des [[myofibrille|myofibrilles]], faites d’une suite de [[sarcomere|sarcomères]]." }, ...VF([
-    ["une seule cellule, longue, à plusieurs noyaux", true, "Oui : une fibre est une seule cellule, très allongée, qui porte de nombreux noyaux."],
+    ["une seule cellule, très allongée", true, "Oui : une fibre est une seule cellule, très allongée, qui porte de nombreux noyaux."],
     ["plusieurs cellules collées bout à bout", false, "Tu as pris les noyaux multiples pour des cellules multiples. Une fibre n’a qu’une membrane : c’est une seule cellule.", "Combien de membranes entourent la fibre sur le dessin ?"],
     ["un long filament de protéine, comme l’actine", false, "Tu as confondu fibre et filament. Une fibre est une cellule entière ; les filaments d’actine et de myosine sont à l’intérieur, bien plus fins.", "Une fibre porte des noyaux : un filament de protéine en porte-t-il ?"]]) } },
 { cle: "bande-sombre", beat: 3, scene: "sarcomere", set: SA({ c: 0, la: 1, labf: 1, hl: "A", tit: "Un sarcomère", sub: "entre deux stries Z" }), sujet: "ce qui forme la bande sombre",
@@ -123,16 +123,16 @@ const STEPS = [
 
 /* ===== 4. le sarcomère se raccourcit (la figure-clé) ===== */
 { cle: "bande-constante", beat: 4, scene: "sarcomere", tag: "1954 · deux équipes", sujet: "ce que deviennent les bandes à la contraction",
-  set: SA({ c: 0, lab: 1, la: 1, labf: 0, rep: 0, cmp: 0, mes: 0, hl: "", dl: 0, rg: 1, tit: "Un sarcomère au repos", sub: "bande claire (I) · bande sombre (A) · zone H" }),
+  set: SA({ c: 0, lab: 1, la: 1, labf: 0, rep: 0, cmp: 0, mes: 0, mH: 0, hl: "", dl: 0, rg: 1, tit: "Un sarcomère au repos", sub: "bande claire (I) · bande sombre (A) · zone H" }),
   text: ["Voici un sarcomère au repos, ses bandes nommées, une règle dessous.", "On le photographie de nouveau, une fois le muscle contracté.", { t: "Que deviennent la bande sombre et la bande claire ?", fort: true }],
-  pari: { label: "Parie", reveal: [{ p: { cmp: 1 }, d: 1600 }, { p: { mes: 1 }, d: 900 }, { p: { hl: "A" }, d: 600 }],
+  pari: { label: "Parie", reveal: [{ p: { cmp: 1, tit: "Le sarcomère relâché et contracté", sub: "mesuré sur la règle, en graduations" }, d: 1600 }, { p: { mes: 1 }, d: 900 }, { p: { hl: "A" }, d: 600 }],
     apres: { html: "La bande sombre garde sa longueur ; la bande claire et la zone H raccourcissent. En 1954, deux équipes font cette même mesure." },
     ...BET([
     ["la sombre garde sa longueur, la claire raccourcit", `Tu avais vu juste : la bande sombre mesure ${fr(G.A)} graduations dans les deux états ; la claire passe de ${fr(G.I0)} à ${fr(G.I1)}. La zone H, elle aussi, raccourcit.`],
     ["la claire garde sa longueur, la sombre raccourcit", `Tu as pensé que la bande où il n’y a que de l’actine restait fixe. Elle passe de ${fr(G.I0)} à ${fr(G.I1)} graduations ; c’est la bande sombre qui garde ses ${fr(G.A)} graduations.`],
     ["toutes deux raccourcissent", `Tu as supposé que tout raccourcit, comme un ressort. La bande sombre garde ${fr(G.A)} graduations ; seules la bande claire et la zone H raccourcissent.`]]) } },
 { cle: "glisser", beat: 4, scene: "sarcomere", sujet: "ce que deviennent les filaments quand le sarcomère raccourcit",
-  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 1, hl: "", tit: "Le sarcomère relâché et contracté", sub: "mesuré sur la règle, en graduations" }),
+  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 1, mH: 0, hl: "", tit: "Le sarcomère relâché et contracté", sub: "mesuré sur la règle, en graduations" }),
   text: ["A ne change pas, I et H raccourcissent.", { t: "Qu’en déduis-tu sur les filaments ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { hl: "actine" }, d: 1000, w: 200 }, { p: { hl: "myosine" }, d: 1000, w: 800 }],
     apres: { html: "C’est ce qu’en tirent, en 1954, les deux équipes qui ont fait cette mesure : le [[glissement]] des filaments." }, ...VF([
@@ -140,9 +140,9 @@ const STEPS = [
     ["les filaments raccourcissent, chacun un peu, comme des ressorts", false, "Tu as pris le raccourcissement du sarcomère pour celui de ses filaments. La bande sombre garde sa longueur : la myosine ne raccourcit pas, et l’actine non plus.", "La bande sombre mesure-t-elle moins de graduations dans le sarcomère contracté ?"],
     ["la myosine raccourcit, l’actine garde sa longueur", false, "Tu as cru qu’une seule sorte de filament agit. La bande sombre garde sa longueur : la myosine ne raccourcit pas, aucun des deux filaments ne raccourcit.", "Quelle bande reflète la longueur des filaments de myosine, et a-t-elle changé ?"]]) } },
 { cle: "mesure-h", beat: 4, scene: "sarcomere", sujet: "de combien la zone H raccourcit quand le sarcomère raccourcit de ΔL",
-  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, hl: "", dl: 1, tit: "Le sarcomère relâché et contracté", sub: "ΔL : le raccourcissement du sarcomère" }),
+  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, mH: 0, dv: 0, hl: "", dl: 1, tit: "Le sarcomère relâché et contracté", sub: "ΔL : le raccourcissement du sarcomère" }),
   text: ["Le sarcomère a raccourci de ΔL.", { t: "De combien la zone H a-t-elle raccourci ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { mes: 1 }, d: 1000 }],
+  pari: { label: "Réponds", reveal: [{ p: { mes: 1, mH: 1, dv: 1 }, d: 1000 }],
     apres: { html: "I = L − A et H = L − 2 × (longueur d’actine) : tant que A et l’actine gardent leur longueur, I et H perdent ΔL." }, ...VF([
     [`de ${fr(MH.juste)} graduations : autant que le sarcomère`, true, `Oui : H raccourcit de ${fr(MH.juste)} graduations, comme le sarcomère entier et comme la bande claire.`],
     [`de ${fr(MH.leurres[0])} graduations : l’actine avance de ${fr(MH.juste)} de chaque côté`, false, `Tu as pris le raccourcissement du sarcomère pour le déplacement de chaque côté. Chaque actine n’avance que de ${fr(MH.juste / 2)} ; à deux, elles font perdre ${fr(MH.juste)} graduations à H.`, "Le sarcomère raccourcit de ΔL en tout : chaque actine avance-t-elle de ΔL ou d’une partie de ΔL ?"],
@@ -188,9 +188,9 @@ const STEPS = [
   set: CY({ k: 0, ca: 1, atp: 1, arr: 0, hyd: 1, lab: 0, ord: 1, pl: 0, tit: "Le cycle de la tête de myosine", sub: "quatre temps à ranger" }), ctl: "ordre", need: () => S.sch.ordre >= ORDRE.length, needLabel: "Range les quatre temps",
   text: ["Range les quatre temps du cycle, du premier au quatrième."] },
 { cle: "sans-hydrolyse", beat: 5, scene: "cycle", sujet: "ce que devient la tête quand l’hydrolyse de l’ATP est bloquée",
-  set: CY({ k: 1, ca: 1, atp: 1, hyd: 0, arr: 0, lab: 0, ord: 0, pl: 0, tit: "Un poison", sub: "l’hydrolyse de l’ATP est bloquée" }),
+  set: CY({ k: 2, ca: 1, atp: 1, hyd: 0, arr: 0, lab: 0, ord: 0, pl: 0, tit: "Un poison", sub: "l’hydrolyse de l’ATP est bloquée" }),
   text: ["Un poison bloque l’hydrolyse de l’ATP ; l’ATP reste présent.", { t: "Que deviennent les têtes de myosine ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { arr: 1 }, d: 1300 }, { p: { k: arretCycle({ ca: 1, atp: 1, hyd: 0 }, 1) }, d: 2500 }], apres: { html: "Sans hydrolyse : têtes décrochées, plus de tension." }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { arr: 1 }, d: 1300 }, { p: { k: arretCycle({ ca: 1, atp: 1, hyd: 0 }, 2) }, d: 2500 }], apres: { html: "Sans hydrolyse : têtes décrochées, plus de tension." }, ...VF([
     ["elles se décrochent puis ne se réarment plus, la tension tombe", true, "Oui : l’ATP fixé décroche la tête, mais sans hydrolyse elle ne se redresse pas et ne pivote plus."],
     ["elles restent accrochées à l’actine, le muscle se raidit", false, "Tu as confondu fixation et hydrolyse de l’ATP. Les têtes se décrochent dès la fixation de l’ATP, que l’hydrolyse soit possible ou non.", "Qu’est-ce qui décroche la tête : la fixation de l’ATP ou son hydrolyse ?"],
     ["rien ne change, l’ATP fixé suffit pour continuer à tirer", false, "Tu as cru l’hydrolyse inutile. Sans elle la tête reste décrochée et non redressée : elle ne peut plus pivoter.", "Que fait l’hydrolyse pour une tête qui vient de lâcher l’actine ?"]]) } },
@@ -200,7 +200,7 @@ const STEPS = [
   set: CY({ k: 1, ca: 1, atp: 0, hyd: 1, arr: 0, lab: 0, ord: 0, pos: 0, tit: "Retour à l’énigme", sub: "un muscle privé d’ATP" }),
   text: ["Revenons à l’énigme : pourquoi un muscle sans ATP est-il raide ?"],
   pari: { label: "Réponds", reveal: [{ p: { k: arretCycle({ ca: 1, atp: 0, hyd: 1 }, 1) }, d: 1800 }],
-    apres: { html: "Il faut de l’ATP pour séparer la tête de l’actine : sans ATP, la tête reste accrochée et le muscle reste bloqué. Plus tard, les têtes de myosine elles-mêmes se dégradent et le muscle se relâche : l’ATP ne revient pas. <b>Les questions 1 et 2 sont résolues.</b>" }, ...VF([
+    apres: { html: "Il faut de l’ATP pour séparer la tête de l’actine : sans ATP, la tête reste accrochée et le muscle reste bloqué. Plus tard, des enzymes dégradent les protéines du muscle et il se relâche : l’ATP ne revient pas. <b>Les questions 1 et 2 sont résolues.</b>" }, ...VF([
     ["sans ATP, les têtes restent accrochées, rien ne les décroche", true, "Oui : sans ATP, rien ne décroche la tête de l’actine, et le muscle reste bloqué."],
     ["sans ATP, les têtes se décrochent, la raideur vient des filaments", false, "Tu as cru l’ATP nécessaire à l’accrochage. Il est nécessaire au décrochage : sans ATP, les têtes restent accrochées.", "Qu’est-ce qui décroche la tête de l’actine ?"],
     ["sans ATP, les filaments d’actine raccourcissent et durcissent", false, "Tu as repris l’idée du ressort. Les filaments gardent leur longueur ; c’est le blocage des têtes accrochées qui raidit le muscle.", "Les filaments changent-ils de longueur pendant la contraction ?"]]) } },
@@ -261,8 +261,8 @@ const STEPS = [
     ["il se contracte encore, mais seulement avec plus de glucose", "Tu as pensé que plus de glucose compenserait. La fermentation étant bloquée, le glucose n’y change rien : le muscle se contracte grâce à une autre source."]]) } },
 { cle: "phosphocreatine", beat: 8, scene: "reserves", sujet: "ce que fait la phosphocréatine",
   set: RE({ jeu: "sprint", a: 1, b: 1, tit: "Un effort maximal", sub: "ATP et phosphocréatine, en % de la valeur de repos" }),
-  text: ["Pendant ce sprint, la [[phosphocreatine|phosphocréatine]] disparaît.", { t: "Que fait-elle ?", fort: true }],
-  pari: { label: "Réponds", apres: { tex: [["\\text{PCr} + \\text{ADP} \\rightarrow \\text{Cr} + \\text{ATP}", "PCr + ADP → Cr + ATP"]], html: `Elle refait l’ATP en quelques secondes ; sa réserve s’épuise vite (vers ${T_PCR} s, pour aller plus loin). <b>Première réponse à la question 3 de l’énigme.</b>` }, ...VF([
+  text: ["Pendant ce sprint, la phosphocréatine disparaît.", { t: "Que fait-elle ?", fort: true }],
+  pari: { label: "Réponds", apres: { tex: [["\\text{PCr} + \\text{ADP} \\rightarrow \\text{Cr} + \\text{ATP}", "PCr + ADP → Cr + ATP"]], html: `La [[phosphocreatine|phosphocréatine]] refait l’ATP en quelques secondes ; sa réserve s’épuise vite (vers ${T_PCR} s, pour aller plus loin). <b>Première réponse à la question 3 de l’énigme.</b>` }, ...VF([
     ["elle donne son phosphate à l’ADP et refait de l’ATP sans O₂", true, "Oui : la phosphocréatine donne son phosphate à l’ADP et refait de l’ATP, sans dioxygène, en quelques secondes."],
     ["elle est hydrolysée et sert elle-même à la contraction", false, "Tu as pris la phosphocréatine pour un carburant direct. Elle ne fait pas contracter : elle donne son phosphate à l’ADP et refait de l’ATP.", "Quelle molécule la tête de myosine hydrolyse-t-elle : l’ATP ou la phosphocréatine ?"],
     ["elle stocke le dioxygène dans le muscle", false, "Tu as confondu la phosphocréatine et la myoglobine. La phosphocréatine est une réserve de phosphate, pas de dioxygène.", "La phosphocréatine fixe-t-elle un gaz, ou donne-t-elle un phosphate ?"]]) } },
@@ -286,11 +286,11 @@ const STEPS = [
   set: VO({ zones: 1, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: "", tit: "Trois types d’effort", sub: "la durée de l’effort, en échelle logarithmique" }),
   text: ["Un saut en hauteur : l’effort dure un instant.", { t: "Quelle voie régénère surtout l’ATP ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ic: "bref" }, d: 800 }, { p: { voie: 1 }, d: 900 }], apres: { html: "Le type d’effort (bref et intense, ou modéré et prolongé) choisit la voie qui domine." }, ...VF([
-    ["la phosphocréatine, car l’effort est bref et intense", true, "Oui : sur un effort bref et intense, la phosphocréatine refait l’ATP la première, sans dioxygène."],
-    ["la fermentation lactique, car tout effort intense passe d’abord par elle", false, "Tu as oublié la phosphocréatine. La fermentation lactique entre en jeu, mais sur un effort bref c’est la phosphocréatine qui domine.", "Quelle voie refait l’ATP en quelques secondes, avant les voies qui dégradent le glucose ?"],
+    ["la phosphocréatine, car elle refait l’ATP en quelques secondes", true, "Oui : sur un effort bref et intense, la phosphocréatine refait l’ATP la première, sans dioxygène."],
+    ["la fermentation lactique, car tout effort intense passe d’abord par elle", false, "Tu as oublié la phosphocréatine. La fermentation lactique entre en jeu, mais sur un effort bref c’est la phosphocréatine qui domine.", "Quelle voie refait l’ATP le plus vite, et domine donc quand l’effort ne dure qu’un instant ?"],
     ["la respiration, car le sauteur respire pendant l’effort", false, "Tu as confondu respiration des poumons et respiration cellulaire. Le sauteur respire, mais la voie qui domine sur un effort bref est la phosphocréatine.", "Respirer par les poumons, est-ce la même chose que la respiration des cellules du muscle ?"]]) } },
 { cle: "recuperation", beat: 8, scene: "reserves", sujet: "à quoi sert le dioxygène consommé après un effort",
-  set: RE({ jeu: "recup", r1: 0, r2: 0, tit: "Après l’effort", sub: "la phosphocréatine du muscle" }),
+  set: RE({ jeu: "recup", r1: 0, r2: 0, tit: "Après l’effort", sub: "un muscle après l’effort" }),
   text: ["Après un sprint, on respire fort encore un moment.", { t: "À quoi sert ce O₂ ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { r1: 1 }, d: 2200 }, { p: { r2: 1 }, d: 1200 }], apres: { html: "Après l’effort, la respiration reconstitue les réserves." }, ...VF([
     ["à reconstituer les réserves du muscle", true, "Oui : la phosphocréatine consommée pendant l’effort remonte, et elle ne remonte qu’avec du dioxygène."],
@@ -321,23 +321,23 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { vf: 1 }, d: 1500 }], apres: { html: "Rapides, mais vite fatiguées : faites pour les efforts brefs et intenses." }, ...VF([
     ["il est mal adapté, car la fermentation domine dans ses fibres", true, "Oui : la fermentation domine dans les fibres de type II, qui s’épuisent vite : un effort prolongé leur convient mal."],
     ["il est mal adapté, car ses fibres sont trop faibles", false, "Tu as pris « type II » pour « faible ». Ces fibres se contractent vite ; ce qui limite l’endurance, c’est leur fatigue rapide.", "Une fibre peu endurante est-elle forcément une fibre faible ?"],
-    ["il est bien adapté, car la respiration domine dans ses fibres", false, "Tu as inversé les types I et II. La respiration domine dans les fibres de type I, riches en mitochondries ; le type II fermente.", "Quel type est riche en mitochondries et en enzymes du cycle de Krebs ?"]]) } },
+    ["il est bien adapté, car ses fibres se contractent vite", false, "Tu as pris la vitesse de contraction pour de l’endurance. Ces fibres se contractent vite, mais la fermentation y domine : elles s’épuisent vite.", "Se contracter vite, est-ce pouvoir tenir longtemps ?"]]) } },
 
 /* ===== 10. au bac (documents et consignes écrits pour la leçon : aucun sujet n'est cité) ===== */
 { cle: "bac-doc", beat: 10, scene: "sarcomere", sujet: "le premier geste devant un document : comparer avant d’expliquer",
   set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, hl: "", dl: 0, rg: 1, tit: "Document : un sarcomère", sub: "à l’état relâché et à l’état contracté" }),
   text: ["Un sujet donne ce document : un sarcomère relâché, puis le même contracté.", `Consigne : « Comparez les deux états du sarcomère. » (0,5 pt, ${"indicatif"})`, { t: "Quel est le premier geste ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { hl: "I" }, d: 900 }, { p: { hl: "H" }, d: 900 }], apres: { html: "On relève d’abord ce qui change : la bande claire et la zone H raccourcissent, et le sarcomère aussi ; la bande sombre garde sa longueur." }, ...VF([
-    ["comparer bande par bande les deux états", true, "Oui : on décrit d’abord ce que montre le document, bande par bande, avant toute explication."],
-    ["expliquer d’abord le glissement des filaments", false, "Tu as expliqué avant de décrire. Le glissement est une explication ; la consigne demande de comparer ce que montre le document.", "La consigne demande-t-elle d’expliquer, ou de comparer ce qu’on voit ?"],
-    ["mesurer la bande qui ne change pas", false, "Tu as cherché seulement ce qui ne change pas. Comparer, c’est relever ce qui change et ce qui reste identique, bande par bande.", "Comparer deux états, est-ce chercher une seule bande ou les passer toutes en revue ?"]]) } },
+  pari: { label: "Réponds", reveal: [{ p: { hl: "I" }, d: 900 }, { p: { hl: "H" }, d: 900 }], apres: { html: "On relève d’abord, bande par bande, ce qui change et ce qui reste identique ; l’explication vient ensuite." }, ...VF([
+    ["relever, pour chaque bande, ce qui change et ce qui ne change pas", true, "Oui : on décrit d’abord ce que montre le document, bande par bande, avant toute explication."],
+    ["expliquer, pour chaque bande, ce qui change par le glissement des filaments", false, "Tu as expliqué avant de décrire. Le glissement est une explication ; la consigne demande de comparer ce que montre le document.", "La consigne demande-t-elle d’expliquer, ou de comparer ce qu’on voit ?"],
+    ["relever, pour une seule bande, ce qui ne change pas", false, "Tu as cherché seulement ce qui ne change pas. Comparer, c’est relever ce qui change et ce qui reste identique, bande par bande.", "Comparer deux états, est-ce chercher une seule bande ou les passer toutes en revue ?"]]) } },
 { cle: "bac-q1", beat: 10, scene: "sarcomere", ctl: "lignes", sujet: "relever les modifications d’une structure, ligne à ligne",
-  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 1, hl: "", dl: 0, rg: 1, tit: "Document : un sarcomère", sub: "à l’état relâché et à l’état contracté" }),
+  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, hl: "", dl: 0, rg: 1, tit: "Document : un sarcomère", sub: "à l’état relâché et à l’état contracté" }),
   text: [`Consigne : « Relevez trois modifications du sarcomère entre les deux états. » (0,75 pt, indicatif)`, "Voici les deux premières lignes de la copie."],
   deriv: [
     { tex: "l1", h: "Le sarcomère se raccourcit : les stries Z se rapprochent.", alt: "Le sarcomère se raccourcit : les stries Z se rapprochent.", r: `de ${fr(G.L0)} à ${fr(G.L1)} graduations` },
     { tex: "l2", h: "La zone H se raccourcit.", alt: "La zone H se raccourcit.", r: `de ${fr(G.H0)} à ${fr(G.H1)} graduations` }],
-  pari: { label: "Réponds", apres: { html: "Ligne de copie : « La bande claire se raccourcit. » Chaque modification relevée vaut 0,25 pt (indicatif)." }, ...VF([
+  pari: { label: "Réponds", apres: { html: "Ligne de copie : « La bande claire se raccourcit. » La bande claire et la zone H raccourcissent avec le sarcomère ; la bande sombre garde sa longueur. Chaque modification relevée vaut 0,25 pt (indicatif)." }, ...VF([
     ["le raccourcissement de la bande claire", true, `Oui : la bande claire passe de ${fr(G.I0)} à ${fr(G.I1)} graduations, comme le sarcomère.`],
     ["le raccourcissement de la bande sombre", false, `Tu as repris l’idée du ressort. La bande sombre garde ses ${fr(G.A)} graduations dans les deux états.`, "Quelle bande a la longueur des filaments de myosine, et a-t-elle changé ?"],
     ["le raccourcissement des filaments d’actine", false, "Tu as confondu glissement et raccourcissement. Les filaments gardent leur longueur ; ce sont les bandes qui changent, par le recouvrement.", "Les filaments changent-ils de longueur, ou seulement de recouvrement ?"]]) } },
@@ -354,23 +354,23 @@ const STEPS = [
   pari: { label: "Réponds", apres: { html: "L’ATP intervient ensuite : sa fixation décroche les têtes, son hydrolyse les réarme." }, ...VF([
     ["excitation → libération du Ca²⁺ → sites découverts → accrochage des têtes → glissement des filaments", true, "Oui : le Ca²⁺ découvre les sites, les têtes s’accrochent, puis pivotent : les filaments glissent."],
     ["excitation → hydrolyse de l’ATP → libération du Ca²⁺ → accrochage des têtes → glissement des filaments", false, "Tu as pris l’ATP pour le déclencheur. C’est l’excitation qui libère le Ca²⁺ ; sans Ca²⁺, les sites restent couverts.", "Qu’est-ce qui découvre les sites de l’actine, et à quel moment ?"],
-    ["excitation → libération du Ca²⁺ → sites découverts → accrochage des têtes → raccourcissement des filaments", false, "Tu as terminé sur l’idée du ressort. Les têtes accrochées font glisser les filaments, sans les raccourcir.", "La chaîne se termine-t-elle sur un raccourcissement des filaments, ou sur leur glissement ?"]]) } },
+    ["excitation → libération du Ca²⁺ → accrochage des têtes → sites découverts → glissement des filaments", false, "Tu as accroché les têtes avant de découvrir les sites. Une tête ne s’accroche qu’à un site déjà découvert par le Ca²⁺.", "Une tête peut-elle s’accrocher à un site que la tropomyosine recouvre encore ?"]]) } },
 { cle: "bac2-q1", beat: 10, scene: "table", sujet: "comparer, puis déduire une voie à partir d’un tableau",
   set: TA({ mode: "fibres", v: 2, vf: 1, tit: "Document : les deux types de fibres", sub: "plus il y a de « + », plus la valeur est élevée" }),
   text: ["Consigne : « Comparez les deux types de fibres et déduisez la voie dominante de chacun. » (1 pt, indicatif)", { t: "Quelle est la ligne de déduction ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Une bonne copie compare d’abord, ligne à ligne, puis déduit une voie par type : 0,5 pt pour chaque partie (indicatif)." }, ...VF([
-    ["type I : voie aérobie, car riche en enzymes de Krebs ; type II : voie anaérobie, car riche en LDH", true, "Oui : la ligne déduit une voie par type et la justifie par une donnée du tableau."],
-    ["type I : voie anaérobie, car pauvre en LDH ; type II : voie aérobie, car riche en LDH", false, "Tu as lu la LDH comme la marque de la respiration. La LDH est une enzyme de la fermentation lactique : forte dans le type II, qui fermente.", "La LDH intervient dans quelle voie ?"],
-    ["type I : voie aérobie, car pauvre en LDH ; type II : voie aérobie aussi, mais plus lente", false, "Tu as lu « + » comme une lenteur. Dans le type II, les enzymes du cycle de Krebs n’ont qu’un « + » : la respiration n’y domine pas.", "Que dit la ligne des enzymes du cycle de Krebs pour le type II ?"]]) } },
+    ["type I : aérobie, car riche en enzymes de Krebs ; type II : anaérobie, car riche en LDH", true, "Oui : la ligne déduit une voie par type et la justifie par une donnée du tableau."],
+    ["type I : anaérobie, car pauvre en LDH ; type II : aérobie, car très riche en LDH", false, "Tu as lu la LDH comme la marque de la respiration. La LDH est une enzyme de la fermentation lactique : forte dans le type II, qui fermente.", "La LDH intervient dans quelle voie ?"],
+    ["type I : aérobie, car pauvre en LDH ; type II : aérobie aussi, mais moins vite", false, "Tu as lu « + » comme une lenteur. Dans le type II, les enzymes du cycle de Krebs n’ont qu’un « + » : la respiration n’y domine pas.", "Que dit la ligne des enzymes du cycle de Krebs pour le type II ?"]]) } },
 { cle: "bac2-q2", beat: 10, scene: "fibre", sujet: "montrer qu’un muscle n’est pas adapté à un effort",
   set: FB({ n: 3, nm: 0, cp: 1, tit: "Document : une coupe de muscle", sub: "d’un jeune athlète (schéma redessiné)" }),
   text: ["Une coupe montre les fibres de type I et de type II ; la légende donne leur teinte.", "Consigne : « Montrez que ce muscle n’est pas adapté aux efforts prolongés. » (0,5 pt, indicatif)", { t: "Quelle est la ligne qui le montre ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "Une ligne complète va de la donnée à la conclusion : la proportion des fibres, la voie dominante, l’effort auquel le muscle est adapté (0,25 pt chacune, indicatif)." }, ...VF([
+  pari: { label: "Réponds", apres: { html: "Une ligne complète va de la donnée à la conclusion : la proportion des fibres avec la voie dominante, puis l’effort auquel le muscle est adapté (0,25 pt chacune, indicatif)." }, ...VF([
     ["prédominance des fibres de type II, donc voie anaérobie dominante, non adaptée aux efforts prolongés", true, "Oui : la coupe montre une majorité de fibres de type II ; elles fermentent et s’épuisent vite."],
     ["prédominance des fibres de type I, donc voie aérobie dominante, non adaptée aux efforts prolongés", false, "Tu as inversé les types I et II à la lecture de la légende. Les fibres de type I sont ici les moins nombreuses.", "Quelle teinte est la plus fréquente sur la coupe, et de quel type est-elle ?"],
     ["prédominance des fibres de type II, plus faibles, donc non adaptée aux efforts prolongés", false, "Tu as pris « type II » pour « faible ». Ces fibres sont rapides ; c’est leur fatigue rapide, liée à la fermentation, qui les rend inadaptées.", "Une fibre peu endurante est-elle forcément faible ?"]]) } },
 { cle: "bac-p1", beat: 10, scene: "cycle", sujet: "apparier des éléments du mécanisme à leur fonction",
-  set: CY({ k: 0, ca: 1, atp: 1, hyd: 1, arr: 0, lab: 1, tit: "Partie I : restitution des connaissances", sub: "un appariement" }),
+  set: CY({ k: 0, ca: 0, atp: 1, hyd: 1, arr: 0, lab: 0, tit: "Partie I : restitution des connaissances", sub: "un appariement" }),
   text: ["Partie I, appariement : relie chaque élément de la liste 1 à sa fonction dans la liste 2 (0,25 pt par couple, indicatif).", { t: "Quels sont tes quatre couples ?", fort: true }],
   html: () => `<div class="mu-app"><ol><li>Ca²⁺</li><li>ATP</li><li>phosphocréatine</li><li>troponine</li></ol><ul><li>porte le site de fixation du Ca²⁺ et déplace la tropomyosine</li><li>se fixe sur la tête de myosine et la décroche de l’actine</li><li>donne son phosphate à l’ADP</li><li>se fixe sur la troponine</li></ul></div>`,
   pari: { label: LB("Tes couples ?"), apres: { html: "Un appariement se note couple par couple : une erreur n’en fait pas perdre d’autres." }, ...VF([
@@ -510,7 +510,6 @@ const CTL = {
         if (S.dg.max >= 1 && c <= 1e-9) S.dg.fini = true;
         // une fois la limite du modèle atteinte, il ne reste qu'à relâcher ; ensuite les deux sens sont libres
         $("#mu-dc").disabled = c >= 1 - 1e-9 || (S.dg.max >= 1 && !S.dg.fini); $("#mu-dr").disabled = c <= 1e-9;
-        const H = Math.round(Math.max(0, REPOS.L - 2 * 13 - c * DLMAX) * 100) / 100;
         $("#mu-dfb").textContent = ty(S.dg.fini ? "A ne bouge jamais. Dans ce modèle, on s’arrête quand H vaut 0." : S.dg.max >= 1 ? "La zone H vaut 0 : dans ce modèle, on ne peut pas aller plus loin. Relâche." : "Contracte jusqu’à la limite du modèle.");
         ctx.majNav();
       };

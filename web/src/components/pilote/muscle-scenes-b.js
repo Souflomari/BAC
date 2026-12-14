@@ -10,7 +10,8 @@
  *   c      degré de contraction            cm     degré du second sarcomère de `cmp` (le contracté)
  *   lab    noms des bandes et des stries   la     seulement le nom de la bande sombre
  *   labf   noms des deux filaments         rep    repères numérotés à légender, `pl` : le nombre posé
- *   cmp    le second sarcomère, dessous    mes    accolades et longueurs (en graduations)
+ *   cmp    le second sarcomère, dessous    mes    accolades et longueurs (en graduations) ; mH : la longueur de H y figure
+ *   dv     la valeur de ΔL est écrite
  *   hl     « A », « I », « H », « actine », « myosine » : surlignage    dl   l'accolade ΔL
  *   rg     la règle graduée                tit, sub : titre et sous-titre
  * `cycle` : l'actine (molécules, sites, tropomyosine, troponine), une tête de myosine sur son filament.
@@ -58,7 +59,7 @@ export function scenesB(ctx, O) {
     return o;
   }
   scene("sarcomere", {
-    p: { c: 0, cm: C_CONTRACTE, lab: 0, la: 0, labf: 0, rep: 0, pl: 0, cmp: 0, mes: 0, hl: "", dl: 0, rg: 1, tit: "", sub: "" },
+    p: { c: 0, cm: C_CONTRACTE, lab: 0, la: 0, labf: 0, rep: 0, pl: 0, cmp: 0, mes: 0, mH: 1, dv: 1, hl: "", dl: 0, rg: 1, tit: "", sub: "" },
     build(g) {
       this.ti = titre(g, "", "");
       this.D = [dessin(g), dessin(g)];
@@ -118,13 +119,13 @@ export function scenesB(ctx, O) {
         o.br.forEach((e, j) => {
           const k = ["A", "Il", "Ir", "H"][j], on = (p.hl === "A" && k === "A") || (p.hl === "I" && k[0] === "I") || (p.hl === "H" && k === "H");
           const nomme = !haut && premier ? (k === "A" ? Math.max(lab, la) : lab) : 0;      // une accolade accompagne le nom qu'elle porte
-          show(e, Math.max(mes, nomme)); e.setAttribute("d", acc(B[k][0], B[k][1], yb + (k === "A" || k === "H" ? 12 : 0))); e.setAttribute("class", on ? "k-a nofill" : "k-ink nofill");
+          show(e, Math.max(mes, nomme)); e.setAttribute("d", acc(B[k][0], B[k][1], yb + (k === "A" ? (haut ? 12 : 52) : 0))); e.setAttribute("class", on ? "k-a nofill" : "k-ink nofill");
         });
-        setFx(o.sum, `A ${num(s.A)} · I ${num(s.I)} · H ${num(s.H)} · L ${num(s.L)}`); o.sum.setAttribute("y", f1(yb + (haut ? 38 : 76))); show(o.sum, mes);
+        setFx(o.sum, `A ${num(s.A)} · I ${num(s.I)} = ${num(s.I / 2)} + ${num(s.I / 2)}${p.mH > 0.5 ? ` · H ${num(s.H)}` : ""} · L ${num(s.L)}`); o.sum.setAttribute("y", f1(yb + (haut ? 40 : 124))); show(o.sum, mes);
         setFx(o.tag, nom); o.tag.setAttribute("y", f1(cy + 6)); show(o.tag, cmp * vis);
         // les noms : sous les accolades du sarcomère seul, au-dessus du premier de la paire
-        const nomY = premier ? (haut ? Y(-ZH) - 24 : yb + 40) : 0, vn = premier ? 1 : 0;
-        o.nA.setAttribute("x", f1(X((s.H / 2 + s.A / 2) / 2))); o.nA.setAttribute("y", f1(nomY)); show(o.nA, la * vn);
+        const nomY = premier ? (haut ? Y(-ZH) - 24 : yb + 36) : 0, vn = premier ? 1 : 0;
+        o.nA.setAttribute("x", f1(X(0))); o.nA.setAttribute("y", f1(haut ? nomY - 26 : yb + 88)); show(o.nA, la * vn);
         o.nH.setAttribute("x", f1(X(0))); o.nH.setAttribute("y", f1(nomY)); show(o.nH, lab * vn);
         o.nI.setAttribute("x", f1(X((s.zg + s.mg) / 2))); o.nI.setAttribute("y", f1(nomY)); show(o.nI, lab * vn);
         o.zN.forEach((t, j) => { t.setAttribute("x", f1(X((j ? 1 : -1) * s.L / 2))); t.setAttribute("y", f1(Y(ZH) + 22)); show(t, lab * vn * (haut ? 0 : 1)); });
@@ -133,7 +134,7 @@ export function scenesB(ctx, O) {
       const r0 = dessiner(this.D[0], p.c, cy0, "relâché", true);
       const r1 = dessiner(this.D[1], p.cm, cy1, "contracté", false);
       // la règle : sous le sarcomère seul, sous le second de la paire
-      const rs = cmp > 0.5 ? r1 : r0, ryb = cmp > 0.5 ? cy1 + 126 : r0.yb + 112, rv = clamp(p.rg, 0, 1) * (rep ? 0 : 1);
+      const rs = cmp > 0.5 ? r1 : r0, ryb = cmp > 0.5 ? cy1 + 126 : r0.yb + 156, rv = clamp(p.rg, 0, 1) * (rep ? 0 : 1);
       show(this.rg, rv);
       this.rgBase.setAttribute("x1", f1(rs.X(rs.s.zg))); this.rgBase.setAttribute("x2", f1(rs.X(rs.s.zd))); this.rgBase.setAttribute("y1", f1(ryb)); this.rgBase.setAttribute("y2", f1(ryb));
       this.rgT.forEach((e, j) => { const ok = j <= rs.s.L + 1e-6; show(e, ok ? 1 : 0); if (ok) { const x = rs.X(rs.s.zg + j), h = j % 4 === 0 ? 14 : 7; e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(x)); e.setAttribute("y1", f1(ryb)); e.setAttribute("y2", f1(ryb + h)); } });
@@ -146,7 +147,7 @@ export function scenesB(ctx, O) {
       const dlv = clamp(p.dl, 0, 1) * cmp, d1 = r1.s;
       this.dlP.forEach((e, j) => { const sd = j ? 1 : -1, xa = r0.X(sd * g0.L / 2), xb = r1.X(sd * d1.L / 2), y = r1.Y(-ZH) - 10; e.setAttribute("d", `M${f1(xa)} ${f1(y)}H${f1(xb)}M${f1(xa)} ${f1(y - 6)}V${f1(y + 6)}M${f1(xb)} ${f1(y - 6)}V${f1(y + 6)}`); });
       show(this.dlG, dlv);
-      setFx(this.dlT, `ΔL = ${num(g0.L - d1.L)} en tout`); this.dlT.setAttribute("y", f1(r1.Y(-ZH) - 26));
+      setFx(this.dlT, p.dv > 0.5 ? `ΔL = ${num(g0.L - d1.L)} en tout` : "ΔL"); this.dlT.setAttribute("y", f1(r1.Y(-ZH) - 26));
       // les noms des filaments : au-dessus du sarcomère seul, avec un trait vers chacun
       const fv = clamp(p.labf, 0, 1) * (1 - cmp), yN = cy0 - 106, xa = r0.X(g0.zg + 3), xm = r0.X(2.5);
       this.fN[0].setAttribute("x", f1(xa + 90)); this.fN[0].setAttribute("y", f1(yN)); show(this.fN[0], fv);

@@ -88,7 +88,7 @@ export function regime(f) {
   let lo = Infinity, hi = -Infinity;
   for (let i = 0; i <= 400; i++) { const v = tension(a + ((b - a) * i) / 400, ts); lo = Math.min(lo, v); hi = Math.max(hi, v); }
   if (lo < 0.05 * hi) return "isolées";
-  return (hi - lo) / hi < 0.02 ? "parfait" : "imparfait";
+  return (hi - lo) / hi < 0.012 ? "parfait" : "imparfait";      // sous 1,2 % d'ondulation, le plateau paraît lisse au rendu (à 8, 1,9 % : encore des festons nets)
 }
 export const REGIMES = ["isolées", "imparfait", "parfait"];
 export const FREQS = [0.5, 0.8, 1.3, 2, 3, 4, 6, 8, 12, 16];            // les fréquences du curseur (modèle, affichées sans unité)
@@ -146,7 +146,7 @@ export const TABLES = {
     cols: ["fibres de type I", "fibres de type II"],
     rows: [
       ["mitochondries", [3, 1]], ["myoglobine", [3, 1]], ["capillaires", [3, 1]], ["enzymes du cycle de Krebs", [3, 1]],
-      ["LDH (fermentation lactique)", [1, 3]], ["vitesse de contraction", [1, 3], "vf"], ["fatigue", [1, 3], "vf"],
+      ["LDH", [1, 3]], ["vitesse de contraction", [1, 3], "vf"], ["fatigue", [1, 3], "vf"],
     ],
   },
 };

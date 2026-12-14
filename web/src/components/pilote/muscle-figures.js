@@ -4,7 +4,7 @@
  * les nombres de `muscle-outils.js` (rien n'est placé à l'œil). Couleurs : les jetons du site, jamais une couleur écrite.
  * Plusieurs petits dessins : une rangée `<div class="exos-rang">` d'un `<svg>` par dessin (elle passe à la ligne au téléphone).
  */
-import { MODELE, sarcomere, secouseP, tension, trace, stimulations, T0, DUREE_MYO, DUREE_RES, reserves, recuperation, plus, TABLES } from "./muscle-outils.js";
+import { MODELE, sarcomere, secouseP, tension, trace, stimulations, T0, DUREE_MYO, DUREE_RES, reserves, recuperation, plus, TABLES, ATP_GLUCOSE } from "./muscle-outils.js";
 
 export const C = {
   encre: "var(--color-text-primary)", gris: "var(--color-text-secondary)", fond: "var(--color-surface-base)", acc: "var(--color-signal)",
@@ -66,7 +66,7 @@ export function svgMyofil(reperes) {
   g += `<rect x="40" y="300" width="920" height="36" rx="8" fill="${C.clair}" stroke="${C.encre}" stroke-width="2.4"/>`;
   [200, 480, 760].forEach((x) => { g += `<line x1="${x}" y1="300" x2="${x + 14}" y2="236" stroke="${C.gris}" stroke-width="5" stroke-linecap="round"/><line x1="${x + 14}" y1="236" x2="${x + 34}" y2="188" stroke="${C.encre}" stroke-width="17" stroke-linecap="round"/>`; });
   const rep = (id, x, y, x2, y2) => { if (P[id] == null) return ""; const dx = x2 - x, dy = y2 - y, L = Math.hypot(dx, dy) || 1; return `<line x1="${f1(x + (dx * 18) / L)}" y1="${f1(y + (dy * 18) / L)}" x2="${x2}" y2="${y2}" stroke="${C.gris}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="18" fill="${C.fond}" stroke="${C.encre}" stroke-width="2.4"/>${txt(x, y + 9, P[id], { size: 26, bold: true, anchor: "middle" })}`; };
-  g += rep("actine", 460, 36, 460, 96) + rep("tropo", 220, 190, 240, 134) + rep("trop", 680, 36, 660, 62) + rep("mol", 600, 270, 490, 260) + rep("tete", 580, 200, 514, 206);
+  g += rep("actine", 460, 36, 460, 96) + rep("tropo", 140, 190, 240, 134) + rep("trop", 520, 36, 500, 62) + rep("mol", 600, 270, 490, 260) + rep("tete", 580, 200, 514, 206);
   return svg(1000, 360, g, "Le filament fin (une chaîne de molécules d'actine, la tropomyosine, la troponine) et le filament épais (des molécules de myosine dont la tête dépasse), avec des repères numérotés");
 }
 
@@ -80,7 +80,7 @@ export function svgBilan(cache) {
     g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${C.clair}" stroke="${C.encre}" stroke-width="2.6"/>`;
     g += k === cache ? txt(x + w / 2, y + 44, "?", { size: 40, bold: true, anchor: "middle" }) : nom.split(" ").length > 1 && w > 200 ? txt(x + w / 2, y + 40, nom, { size: 24, anchor: "middle" }) : txt(x + w / 2, y + 42, nom, { size: 26, anchor: "middle" });
   });
-  g += txt(545, 56, "2 ATP", { size: 24, fill: C.gris }) + txt(545, 266, "38 ATP", { size: 24, fill: C.gris }) + txt(300, 330, "O₂", { size: 26, anchor: "start" });
+  g += txt(545, 56, `${ATP_GLUCOSE.fermentation} ATP`, { size: 24, fill: C.gris }) + txt(545, 266, `${ATP_GLUCOSE.respiration} ATP`, { size: 24, fill: C.gris }) + txt(300, 330, "O₂", { size: 26, anchor: "start" });
   return svg(1000, 350, g, "Un schéma de synthèse : le glucose est dégradé par la fermentation lactique ou la respiration cellulaire, qui refont l'ATP ; l'ATP est consommé par la contraction");
 }
 
@@ -111,8 +111,7 @@ export function svgReserves(jeu) {
   if (jeu === "sprint") g += courbe((t) => reserves(t).atp, C.encre) + courbe((t) => reserves(t).pcr, C.acc) + txt(X(14), Y(94) - 8, "ATP", { size: 26, bold: true }) + txt(X(3.4), Y(66), "phosphocréatine", { size: 26, bold: true, fill: C.acc });
   else g += courbe((t) => recuperation(t, true), C.acc) + courbe((t) => recuperation(t, false), C.encre, "2 10") + txt(X(14), Y(96) - 8, "avec O₂", { size: 26, bold: true, fill: C.acc }) + txt(X(14), Y(0) - 14, "sans O₂", { size: 26, bold: true });
   [0, 50, 100].forEach((v) => { g += txt(X0 - 12, Y(v) + 9, `${v} %`, { size: 24, anchor: "end", fill: C.gris }); });
-  if (jeu === "sprint") [0, 5, 10, 15, 20].forEach((t) => { g += txt(X(t), Y0 + H + 36, String(t), { size: 24, anchor: "middle", fill: C.gris }); });
-  g += txt(X0 + W, Y0 + H + (jeu === "sprint" ? 74 : 44), jeu === "sprint" ? "temps (s)" : "temps après l’effort", { size: 24, anchor: "end", fill: C.gris });
-  return svg(1000, Y0 + H + 90, g, jeu === "sprint" ? "L'ATP et la phosphocréatine du muscle pendant un effort maximal, en pourcentage de la valeur de repos" : "La phosphocréatine du muscle après l'effort, avec et sans dioxygène, en pourcentage de la valeur de repos");
+  g += txt(X0 + W, Y0 + H + (44), jeu === "sprint" ? "temps pendant l’effort" : "temps après l’effort", { size: 24, anchor: "end", fill: C.gris });
+  return svg(1000, Y0 + H + 62, g, jeu === "sprint" ? "L'ATP et la phosphocréatine du muscle pendant un effort maximal, en pourcentage de la valeur de repos" : "La phosphocréatine du muscle après l'effort, avec et sans dioxygène, en pourcentage de la valeur de repos");
 }
 export { TABLES, MODELE, trace };

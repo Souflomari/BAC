@@ -31,27 +31,26 @@ function optsRegime(h, reg) {
     imparfait: { isolées: "Tu as vu des secousses isolées. La tension ne revient pas à zéro entre deux stimulations : elle ondule, c’est un tétanos imparfait.", parfait: "Tu as confondu tétanos imparfait et tétanos parfait. Le tracé ondule encore : le muscle a le temps de commencer à se relâcher." },
     parfait: { isolées: "Tu as vu des secousses isolées. La tension ne retombe plus : les secousses sont fusionnées.", imparfait: "Tu as confondu tétanos parfait et tétanos imparfait. Le plateau est lisse : le muscle n’a plus le temps de se relâcher." },
   };
-  const err = { isolées: "secousse et tétanos confondus", imparfait: "tétanos imparfait et parfait confondus", parfait: "tétanos imparfait et parfait confondus" };
-  return h.melange(REGIMES.map((r) => (r === reg ? opt(NOM_REG[r], true) : opt(NOM_REG[r], false, fb[reg][r], err[r]))));
+  const err = (r) => (r === "isolées" || reg === "isolées" ? "secousse et tétanos confondus" : "tétanos imparfait et parfait confondus");     // l'étiquette suit le couple (bonne réponse, leurre)
+  return h.melange(REGIMES.map((r) => (r === reg ? opt(NOM_REG[r], true) : opt(NOM_REG[r], false, fb[reg][r], err(r)))));
 }
 const ex1 = {
   id: "myogramme", titre: "Lire un myogramme (entraînement)", niveau: 1,
   capacites: [...CAP("1.2.1")],
-  erreurs: ["latence et contraction confondues", "secousse et tétanos confondus", "tétanos imparfait et parfait confondus", "fusion incomplète prise pour de la fatigue", "fréquence confondue avec intensité"],
+  erreurs: ["latence et contraction confondues", "secousse et tétanos confondus", "tétanos imparfait et parfait confondus"],
   gen(h) {
-    const tl = h.int(2, 4), tp = h.int(2, 3), reg = h.pick(REGIMES), f = h.pick(FREQS.filter((x) => regime(x) === reg));
-    const pourquoi = {
-      isolées: [opt("chaque secousse se termine avant la stimulation suivante", true), opt("le muscle se fatigue à chaque stimulation", false, "Tu as pris la séparation des secousses pour de la fatigue. Les stimulations sont espacées : chaque secousse a le temps de se terminer.", "fusion incomplète prise pour de la fatigue"), opt("les stimulations de (b) sont plus faibles que celle de (a)", false, "Tu as confondu fréquence et intensité. Les traits de stimulation ont la même hauteur : seule leur cadence change.", "fréquence confondue avec intensité")],
-      imparfait: [opt("le muscle commence à se relâcher entre deux stimulations", true), opt("le muscle se fatigue à chaque stimulation", false, "Tu as pris l’ondulation pour de la fatigue. Les stimulations sont rapprochées : le muscle commence à se relâcher entre deux d’entre elles.", "fusion incomplète prise pour de la fatigue"), opt("les stimulations de (b) sont plus fortes que celle de (a)", false, "Tu as confondu fréquence et intensité. Les traits de stimulation ont la même hauteur : seule leur cadence change.", "fréquence confondue avec intensité")],
-      parfait: [opt("le muscle n’a plus le temps de se relâcher entre deux stimulations", true), opt("le muscle est fatigué : sa tension ne varie plus", false, "Tu as pris le plateau pour de la fatigue. Les stimulations sont si rapprochées que les secousses fusionnent : le muscle n’a plus le temps de se relâcher.", "fusion incomplète prise pour de la fatigue"), opt("les stimulations de (b) sont plus fortes que celle de (a)", false, "Tu as confondu fréquence et intensité. Les traits de stimulation ont la même hauteur : seule leur cadence change.", "fréquence confondue avec intensité")],
-    };
+    // les fréquences dont le tracé se lit sans équivoque à 390 px : à 6 et à 8 l'ondulation ne fait que 1 à 3 px
+    const tl = h.int(2, 4), tp = h.int(2, 3), reg = h.pick(REGIMES), f = h.pick(FREQS.filter((x) => regime(x) === reg && x !== 6 && x !== 8));
+    // les trois explications physiologiques, les mêmes quel que soit le tracé : les options de cette question ne donnent pas la réponse de la précédente
+    const EXPL = { isolées: "chaque secousse se termine avant la stimulation suivante", imparfait: "le muscle commence à se relâcher entre deux stimulations", parfait: "le muscle n’a plus le temps de se relâcher entre deux stimulations" };
+    const pourquoi = REGIMES.map((r) => (r === reg ? opt(EXPL[r], true) : opt(EXPL[r], false, `Tu as expliqué un autre tracé : cette explication est celle de ${NOM_REG[r]}. Ici, (b) est ${NOM_REG[reg]} : ${EXPL[reg]}.`, r === "isolées" || reg === "isolées" ? "secousse et tétanos confondus" : "tétanos imparfait et parfait confondus")));
     return {
       enonce: `<p>On enregistre la tension d’un muscle (myogramme). (a) : une seule stimulation. (b) : des stimulations répétées, de même intensité. Sur (a), un carreau horizontal représente une durée fixe ; le trait sous le cadre marque la stimulation.</p>`,
       figure: rang(figSecousse("a", tl, tp), figRepete("b", f)),
       questions: [
         { type: "nombre", q: h.pick(["Sur (a), combien de carreaux séparent le trait de stimulation du début de la montée ?", "Sur (a), quel est le temps de latence, en carreaux ?"]), reponse: tl, tol: { abs: 0.6 }, unite: "carreaux", indice: "Le début de la montée est l’endroit où le tracé quitte la ligne de base.", pieges: [{ v: tl + tp, fb: "Tu as lu jusqu’au sommet de la courbe : tu as confondu la latence et la phase de contraction. La latence s’arrête quand la tension commence à monter.", erreur: "latence et contraction confondues" }] },
         { type: "qcm", q: h.pick(["Que montre le tracé (b) ?", "Comment nomme-t-on le tracé (b) ?"]), options: optsRegime(h, reg) },
-        { type: "qcm", q: "Pourquoi le tracé (b) a-t-il cette forme ?", options: h.melange(pourquoi[reg]) },
+        { type: "qcm", q: "Pourquoi le tracé (b) a-t-il cette forme ?", options: h.melange(pourquoi) },
       ],
       correction: [
         { t: `Latence : elle va du trait de stimulation au début de la montée, soit ${tl} carreaux sur (a).` },
@@ -69,9 +68,13 @@ const ex2 = {
   erreurs: ["bandes claire et sombre inversées", "raccourcissement des filaments (ressorts)", "mesure multipliée au lieu d’être divisée par l’échelle", "mesure de l’image prise pour la grandeur réelle", "2 ΔL pour la zone H", "ΔL / 2 pour la zone H"],
   gen(h) {
     // valeurs d'exercice : la leçon travaille en graduations ; ici une échelle tirée donne des micromètres
-    const u = h.pick([0.05, 0.06, 0.08]), bg = h.pick([6, 8, 10]), cm = h.pick([0.2, 0.25, 0.3]), c = h.pick([0.2, 0.4, 0.6, 0.8]);
-    const R = REPOS, K = sarcomere(c), barreVal = Number((bg * u).toFixed(2)), barreCm = Number((bg * cm).toFixed(2));
-    const Acm = Number((R.A * cm).toFixed(2)), E = echelle(Acm, barreCm, barreVal), mh = mesureH(K.dL);
+    let u, bg, cm, c, barreVal, barreCm, Acm, E;
+    const R = REPOS;
+    do {                                  // deux pièges de même valeur (barre de 2 cm pour 0,5 µm : multiplier ne change rien) : on tire de nouveau
+      u = h.pick([0.05, 0.06, 0.08]); bg = h.pick([6, 8, 10]); cm = h.pick([0.2, 0.25, 0.3]); c = h.pick([0.2, 0.4, 0.6, 0.8]);
+      barreVal = Number((bg * u).toFixed(2)); barreCm = Number((bg * cm).toFixed(2)); Acm = Number((R.A * cm).toFixed(2)); E = echelle(Acm, barreCm, barreVal);
+    } while (Math.abs(E.leurre - Acm) < 1e-6 || Math.abs(E.leurre - E.juste) < 1e-6 || Math.abs(Acm - E.juste) < 1e-6);
+    const K = sarcomere(c), mh = mesureH(K.dL);
     const Lcm = Number((R.L * cm).toFixed(2)), L2cm = Number((K.L * cm).toFixed(2)), dH = Number((mh.juste * u).toFixed(3));
     const barre = { grad: bg, etiquette: `${fmt(barreVal)} µm` };
     const Aum = Number(E.juste.toFixed(2));
@@ -81,7 +84,7 @@ const ex2 = {
       questions: [
         { type: "nombre", q: "Quelle est la longueur réelle de la bande sombre, en µm ?", reponse: Aum, tol: { rel: 0.03 }, unite: "µm", indice: "La barre d’échelle donne la correspondance entre des cm sur l’image et des µm réels.", pieges: [{ v: Number(E.leurre.toFixed(2)), fb: "Tu as multiplié au lieu de diviser par l’échelle. On divise la mesure par la longueur de la barre, puis on multiplie par la valeur qu’elle représente.", erreur: "mesure multipliée au lieu d’être divisée par l’échelle" }, { v: Acm, fb: "Tu as pris la mesure de l’image pour la grandeur réelle. Les cm de l’image sont agrandis : il faut passer par la barre d’échelle.", erreur: "mesure de l’image prise pour la grandeur réelle" }] },
         { type: "qcm", q: "Quelle bande garde sa longueur entre les deux états ?", options: h.melange([opt("la bande sombre", true), opt("la bande claire", false, "Tu as inversé la bande claire et la bande sombre. La bande claire raccourcit ; c’est la bande sombre, qui a la longueur des filaments de myosine, qui ne change pas.", "bandes claire et sombre inversées"), opt("aucune : toutes les bandes raccourcissent, comme des ressorts", false, "Tu as repris l’idée du ressort. Les filaments gardent leur longueur ; seules la bande claire et la zone H raccourcissent.", "raccourcissement des filaments (ressorts)")]) },
-        { type: "nombre", q: "De combien la zone H a-t-elle raccourci, en µm ?", reponse: dH, tol: { rel: 0.03 }, unite: "µm", indice: "Comparez la longueur du sarcomère dans les deux états, puis convertissez avec l’échelle.", pieges: [{ v: Number((mh.leurres[0] * u).toFixed(3)), fb: "Tu as compté le déplacement de chaque côté en plus du raccourcissement du sarcomère. H perd exactement ce que perd le sarcomère, pas le double.", erreur: "2 ΔL pour la zone H" }, { v: Number((mh.leurres[1] * u).toFixed(3)), fb: "Tu n’as compté qu’un côté du sarcomère. La zone H est bordée par les actines des deux côtés : elle perd ce que perd le sarcomère entier.", erreur: "ΔL / 2 pour la zone H" }] },
+        { type: "nombre", q: "De combien la zone H a-t-elle raccourci, en µm ?", reponse: dH, tol: { rel: 0.03 }, unite: "µm", indice: "Quels filaments bordent la zone H, et lesquels changent de longueur ? Convertissez ensuite avec l’échelle.", pieges: [{ v: Number((mh.leurres[0] * u).toFixed(3)), fb: "Tu as compté le déplacement de chaque côté en plus du raccourcissement du sarcomère. H perd exactement ce que perd le sarcomère, pas le double.", erreur: "2 ΔL pour la zone H" }, { v: Number((mh.leurres[1] * u).toFixed(3)), fb: "Tu n’as compté qu’un côté du sarcomère. La zone H est bordée par les actines des deux côtés : elle perd ce que perd le sarcomère entier.", erreur: "ΔL / 2 pour la zone H" }] },
       ],
       correction: [
         { t: `La bande sombre mesure ${fmt(Acm)} / ${fmt(barreCm)} × ${fmt(barreVal)} = ${fmt(Aum)} µm.` },
@@ -120,18 +123,18 @@ const ex3 = {
       { type: "qcm", q: `Que déduit-on de la comparaison de « ${MIL.atpca.nom} » et de « ${MIL[K].nom} » ?`, options: h.melange(DED[K]) },
     ];
     const corr = [{ t: `Description : ${ligneJuste}.` }, { t: `Déduction : en comparant « ${MIL.atpca.nom} » et « ${MIL[K].nom} », ${DED[K][0].t}.` }];
-    if (h.int(0, 1)) {
-      qs.push({ type: "qcm", q: "Pour éprouver l’hypothèse « l’hydrolyse de l’ATP est nécessaire », quel milieu témoin ajouter ?", options: h.melange([opt("ATP et Ca²⁺, sans poison", true), opt("ATP seul, sans poison", false, "Tu as changé deux facteurs à la fois : le témoin diffère aussi par le Ca²⁺. Un témoin ne diffère que par le facteur qu’on teste.", "témoin qui change deux facteurs"), opt("Ca²⁺ seul, avec poison", false, "Tu as changé deux facteurs à la fois : le témoin diffère par l’ATP et par le poison. Un témoin ne diffère que par le facteur qu’on teste.", "témoin qui change deux facteurs")]) });
-      corr.push({ t: "Témoin : un milieu identique, avec ATP et Ca²⁺, mais sans poison : il ne diffère que par le facteur testé." });
+    if (ids.includes("poison")) {          // le milieu empoisonné est dans l'expérience : l'élève cherche, parmi les milieux possibles, celui qui lui sert de témoin
+      qs.push({ type: "qcm", q: `Pour éprouver l’hypothèse « l’hydrolyse de l’ATP est nécessaire », quel milieu sert de témoin au milieu « ${MIL.poison.nom} » ?`, options: h.melange([opt("ATP et Ca²⁺, sans poison", true), opt("ATP seul", false, "Tu as changé deux facteurs à la fois : ce milieu diffère du milieu empoisonné par le Ca²⁺ et par le poison. Un témoin ne diffère que par le facteur qu’on teste.", "témoin qui change deux facteurs"), opt("Ca²⁺ seul", false, "Tu as changé deux facteurs à la fois : ce milieu diffère du milieu empoisonné par l’ATP et par le poison. Un témoin ne diffère que par le facteur qu’on teste.", "témoin qui change deux facteurs")]) });
+      corr.push({ t: "Témoin : le milieu « ATP et Ca²⁺ » ne diffère du milieu empoisonné que par le poison, le facteur testé." });
     }
     corr.push({ t: `Barème des lignes : décrire d’abord, puis déduire ${IND}.` });
-    return { enonce: `<p>Des myofibrilles isolées sont placées dans trois milieux différents. Les milieux possibles sont : ATP seul ; Ca²⁺ seul ; ATP et Ca²⁺ ; ATP, Ca²⁺ et un poison qui bloque l’hydrolyse de l’ATP. Les trois milieux de l’expérience sont : ${ids.map((id) => `« ${MIL[id].nom} »`).join(", ")}. On observe ${ids.map((id) => `${MIL[id].contr ? "une contraction" : "aucune contraction"} dans « ${MIL[id].nom} »`).join(", ")}.</p>`, questions: qs, correction: corr };
+    return { enonce: `<p>Des myofibrilles isolées sont placées dans trois milieux différents. Les milieux possibles sont : ATP seul ; Ca²⁺ seul ; ATP et Ca²⁺ ; ATP, Ca²⁺ et un poison qui bloque l’hydrolyse de l’ATP. Les trois milieux de l’expérience sont : ${ids.map((id) => `« ${MIL[id].nom} »`).join(", ")}. Résultats : contraction dans ${ids.filter((id) => MIL[id].contr).map((id) => `« ${MIL[id].nom} »`).join(", ")} ; pas de contraction dans ${ids.filter((id) => !MIL[id].contr).map((id) => `« ${MIL[id].nom} »`).join(", ")}.</p>`, questions: qs, correction: corr };
   },
 };
 
 /* ---------- 4 : le cycle de la tête de myosine et le mécanisme ---------- */
 const EVT = ["l’excitation", "la libération du Ca²⁺", "la découverte des sites de l’actine", "l’accrochage de la tête", "le pivot de la tête", "la fixation d’un ATP", "l’hydrolyse de l’ATP"];
-const PAIRE_ERR = { "5,6": "fixation et hydrolyse de l’ATP confondues", "1,2": "Ca²⁺ pris pour une source d’énergie", "3,4": "pivot et accrochage confondus", "0,1": "ATP pris pour un déclencheur", "4,5": "ATP pris pour un déclencheur" };
+const PAIRE_ERR = { "5,6": "fixation et hydrolyse de l’ATP confondues", "3,4": "pivot et accrochage confondus", "0,1": "étapes dans le désordre", "1,2": "étapes dans le désordre", "4,5": "étapes dans le désordre" };
 const FONCTIONS = [
   ["le Ca²⁺", "se fixe sur la troponine"], ["la troponine", "déplace la tropomyosine"], ["la tropomyosine", "recouvre ou découvre les sites de l’actine"],
   ["la fixation d’un ATP", "décroche la tête de l’actine"], ["l’hydrolyse de l’ATP", "redresse la tête"], ["le pivot de la tête", "tire l’actine vers le centre"],
@@ -152,7 +155,7 @@ const VRAI_FAUX = [
 const ex4 = {
   id: "cycle-mecanisme", titre: "Le mécanisme de la contraction", niveau: 2,
   capacites: [...CAP("1.2.4", "1.2.9")],
-  erreurs: ["fixation et hydrolyse de l’ATP confondues", "Ca²⁺ pris pour une source d’énergie", "pivot et accrochage confondus", "ATP pris pour un déclencheur", "troponine et tropomyosine inversées", "définition de la secousse prise pour celle du tétanos", "fibre et myofibrille confondues", "tétanos imparfait et parfait confondus", "secousse et myofibrille confondues", "sarcomère et myofibrille confondus", "ressorts : filaments raccourcis", "étapes dans le désordre"],
+  erreurs: ["fixation et hydrolyse de l’ATP confondues", "Ca²⁺ pris pour une source d’énergie", "pivot et accrochage confondus", "ATP pris pour un déclencheur", "troponine et tropomyosine inversées", "définition de la secousse prise pour celle du tétanos", "fibre et myofibrille confondues", "tétanos imparfait et parfait confondus", "secousse et myofibrille confondues", "sarcomère et myofibrille confondus", "ressorts : filaments raccourcis", "étapes dans le désordre", "actine et troponine confondues", "actine et tête de myosine confondues", "actine et tropomyosine confondues", "troponine et tête de myosine confondues", "tête et molécule de myosine confondues", "troponine et molécule de myosine confondues", "tropomyosine et tête de myosine confondues"],
   gen(h) {
     const formes = h.melange(["ordre", "appariement", "legende", "definir", "vf"]).slice(0, 3), qs = [], corr = [];
     for (const forme of formes) {
@@ -163,7 +166,7 @@ const ex4 = {
         qs.push({ type: "qcm", q: "Quel est l’enchaînement correct ?", options: h.melange([opt(txt(vrai), true), ...faux.map((f) => opt(txt(f.a), false, "Tu as inversé deux étapes consécutives. Reprends le cycle : le Ca²⁺ découvre les sites, la tête s’accroche et pivote, un ATP se fixe et décroche la tête, son hydrolyse la redresse.", f.err))]) });
         corr.push({ t: `Enchaînement : ${txt(vrai)}.` });
       } else if (forme === "appariement") {
-        const pick = h.melange(FONCTIONS).slice(0, 4), lettres = h.melange(pick.map((_, i) => i)), vrai = pick.map((_, i) => lettres.indexOf(i));
+        const pick = h.melange(FONCTIONS).slice(0, 4), lettres = h.melange(pick.map((_, i) => i)), vrai = pick.map((_, i) => lettres[i]);               // la lettre sous laquelle la liste 2 place la fonction de l’élément i
         const L = (a) => a.map((v, i) => `(${i + 1}, ${"abcd"[v]})`).join(" ; ");
         const sw = (i, j) => { const a = vrai.slice(); [a[i], a[j]] = [a[j], a[i]]; return a; };
         const err = (i, j) => { const k = [pick[i][0], pick[j][0]].join("|"); return /Ca²⁺/.test(k) ? "Ca²⁺ pris pour une source d’énergie" : /fixation.*hydrolyse|hydrolyse.*fixation/.test(k) ? "fixation et hydrolyse de l’ATP confondues" : /troponine.*tropomyosine|tropomyosine.*troponine/.test(k) ? "troponine et tropomyosine inversées" : "étapes dans le désordre"; };
@@ -174,9 +177,14 @@ const ex4 = {
         qs[qs.length - 1].q = `Liste 1 : ${pick.map((p, i) => `${i + 1}. ${p[0]}`).join(" ; ")}. Liste 2 : ${[0, 1, 2, 3].map((i) => `${"abcd"[i]}. ${pick[lettres.indexOf(i)][1]}`).join(" ; ")}. Quels sont les quatre couples ?`;
       } else if (forme === "legende") {
         const R = h.melange([["actine", "une molécule d’actine"], ["tropo", "la tropomyosine"], ["trop", "la troponine"], ["mol", "une molécule de myosine"], ["tete", "une tête de myosine"]]), cible = R[0], autres = R.slice(1);
-        const fauxLeg = cible[0] === "tropo" ? ["la troponine", "une molécule d’actine"] : cible[0] === "trop" ? ["la tropomyosine", "une tête de myosine"] : cible[0] === "mol" ? ["une tête de myosine", "la troponine"] : cible[0] === "tete" ? ["une molécule de myosine", "la tropomyosine"] : ["la troponine", "une tête de myosine"];
-        const errs = cible[0] === "tropo" ? ["troponine et tropomyosine inversées", "étapes dans le désordre"] : cible[0] === "trop" ? ["troponine et tropomyosine inversées", "étapes dans le désordre"] : ["étapes dans le désordre", "étapes dans le désordre"];
-        qs.push({ type: "qcm", q: "Quelle est la légende du repère numéroté 1 ?", figure: undefined, options: h.melange([opt(cible[1], true), ...fauxLeg.map((t, i) => opt(t, false, `Tu as nommé le repère d’après un autre élément du schéma. Ici, c’est ${cible[1]}.`, errs[i]))]) });
+        const FAUX_LEG = {
+          actine: [["la troponine", "actine et troponine confondues"], ["une tête de myosine", "actine et tête de myosine confondues"]],
+          tropo: [["la troponine", "troponine et tropomyosine inversées"], ["une molécule d’actine", "actine et tropomyosine confondues"]],
+          trop: [["la tropomyosine", "troponine et tropomyosine inversées"], ["une tête de myosine", "troponine et tête de myosine confondues"]],
+          mol: [["une tête de myosine", "tête et molécule de myosine confondues"], ["la troponine", "troponine et molécule de myosine confondues"]],
+          tete: [["une molécule de myosine", "tête et molécule de myosine confondues"], ["la tropomyosine", "tropomyosine et tête de myosine confondues"]],
+        }[cible[0]];
+        qs.push({ type: "qcm", q: "Quelle est la légende du repère numéroté 1 ?", figure: undefined, options: h.melange([opt(cible[1], true), ...FAUX_LEG.map(([t, e]) => opt(t, false, `Tu as nommé le repère d’après un autre élément du schéma. Ici, c’est ${cible[1]}.`, e))]) });
         qs[qs.length - 1].q += " (voir le schéma)";
         corr.push({ t: `Repère 1 : ${cible[1]}.` });
         h.__legende = cible[0]; void autres;
@@ -186,7 +194,7 @@ const ex4 = {
         corr.push({ t: `Définition : ${mot} est ${juste}.` });
       } else {
         const k = h.int(0, VRAI_FAUX.length / 2 - 1) * 2, vrai = h.int(0, 1) === 1, [t, , exp, err] = vrai ? VRAI_FAUX[k] : VRAI_FAUX[k + 1];
-        qs.push({ type: "qcm", q: `Vrai ou faux ? « ${t} »`, options: h.melange([opt(vrai ? "vrai" : "faux", true), opt(vrai ? "faux" : "vrai", false, vrai ? "Cette phrase est vraie : relis le mécanisme." : `Cette phrase est fausse. ${exp}`, vrai ? "étapes dans le désordre" : err)]) });
+        qs.push({ type: "qcm", q: `Vrai ou faux ? « ${t} »`, options: h.melange([opt(vrai ? "vrai" : "faux", true), opt(vrai ? "faux" : "vrai", false, vrai ? "Cette phrase est vraie : relis le mécanisme." : `Cette phrase est fausse. ${exp}`, vrai ? VRAI_FAUX[k + 1][3] : err)]) });
         corr.push({ t: `${vrai ? "Vrai" : "Faux"}. ${vrai ? t : exp}` });
       }
     }
@@ -199,19 +207,20 @@ const ex4 = {
 const ex5 = {
   id: "voies-atp", titre: "Les voies de régénération de l’ATP", niveau: 2,
   capacites: [...CAP("1.2.5", "1.2.7", "1.2.8", "1.3.1")],
-  erreurs: ["ATP non refait pendant l’effort", "phosphocréatine oubliée", "relais strict des voies", "phosphocréatine prise pour un carburant direct", "consommation de O₂ liée au mouvement seul", "respiration externe et respiration cellulaire confondues", "voies inversées", "observer au lieu d’éprouver"],
+  erreurs: ["ATP non refait pendant l’effort", "phosphocréatine oubliée", "relais strict des voies", "phosphocréatine prise pour un carburant direct", "consommation de O₂ liée au mouvement seul", "respiration externe et respiration cellulaire confondues", "voies inversées", "observer au lieu d’éprouver", "poison pris pour une source d’énergie", "réserve prise pour une voie"],
   gen(h) {
     const variantes = h.melange(["sprint", "iodo", "effort", "bilan", "recup"]).slice(0, 2), qs = [], corr = [];
-    let figure = "", enonce = "";
+    const figures = [];
+    let enonce = "";
     for (const v of variantes) {
       if (v === "sprint") {
-        enonce += "<p>Le graphique montre l’ATP et la phosphocréatine d’un muscle pendant un effort maximal, en pourcentage de la valeur de repos.</p>"; figure = figure || svgReserves("sprint");
+        enonce += "<p>Le graphique montre l’ATP et la phosphocréatine d’un muscle pendant un effort maximal, en pourcentage de la valeur de repos.</p>"; figures.push(svgReserves("sprint"));
         qs.push({ type: "qcm", q: "Que montre la courbe d’ATP ?", options: h.melange([opt("l’ATP reste presque constant : il est refait à mesure", true), opt("l’ATP s’effondre : il n’est pas refait pendant l’effort", false, "Tu as pensé que l’ATP consommé n’est pas refait. La courbe reste presque plate : quelque chose le refait aussi vite qu’il est consommé.", "ATP non refait pendant l’effort"), opt("l’ATP augmente : l’effort en produit plus qu’il n’en consomme", false, "Tu as lu une hausse là où la courbe reste presque plate. L’ATP est consommé, puis refait : sa quantité varie peu.", "ATP non refait pendant l’effort")]) });
-        qs.push({ type: "qcm", q: "Quelle réserve refait l’ATP en premier, sans dioxygène ?", options: h.melange([opt("la phosphocréatine", true), opt("la fermentation lactique", false, "Tu as oublié la phosphocréatine. La fermentation lactique entre en jeu, mais la phosphocréatine refait l’ATP la première, en quelques secondes.", "phosphocréatine oubliée"), opt("la respiration cellulaire", false, "Tu as pris la voie qui rapporte le plus d’ATP pour la plus rapide. La phosphocréatine refait l’ATP la première, sans dioxygène.", "relais strict des voies")]) });
+        qs.push({ type: "qcm", q: "Quelle voie refait l’ATP en premier ?", options: h.melange([opt("la phosphocréatine", true), opt("la fermentation lactique", false, "Tu as oublié la phosphocréatine. La fermentation lactique entre en jeu, mais la phosphocréatine refait l’ATP la première, en quelques secondes.", "phosphocréatine oubliée"), opt("la respiration cellulaire", false, "Tu as pris la voie qui rapporte le plus d’ATP pour la plus rapide. La phosphocréatine refait l’ATP la première, sans dioxygène.", "relais strict des voies")]) });
         corr.push({ t: "L’ATP reste presque constant parce qu’il est refait à mesure ; la phosphocréatine, qui donne son phosphate à l’ADP, le refait la première." });
       } else if (v === "iodo") {
         enonce += "<p>On bloque la fermentation lactique d’un muscle isolé par un poison, puis on le stimule : il se contracte encore.</p>";
-        qs.push({ type: "qcm", q: "Que conclure ?", options: h.melange([opt("la contraction a une autre source d’énergie que la fermentation", true), opt("la fermentation est la seule source d’énergie du muscle", false, "Tu as ignoré le résultat : le muscle se contracte alors que la fermentation est bloquée. Une autre source d’énergie existe.", "phosphocréatine oubliée"), opt("le poison apporte lui-même l’énergie de la contraction", false, "Tu as attribué l’énergie au poison. Un poison bloque une voie, il n’apporte pas d’énergie ; l’énergie vient d’une autre voie, comme la phosphocréatine.", "phosphocréatine prise pour un carburant direct")]) });
+        qs.push({ type: "qcm", q: "Que conclure ?", options: h.melange([opt("la contraction a une autre source d’énergie que la fermentation", true), opt("la fermentation est la seule source d’énergie du muscle", false, "Tu as ignoré le résultat : le muscle se contracte alors que la fermentation est bloquée. Une autre source d’énergie existe.", "phosphocréatine oubliée"), opt("le poison apporte lui-même l’énergie de la contraction", false, "Tu as attribué l’énergie au poison. Un poison bloque une voie, il n’apporte pas d’énergie ; l’énergie vient d’une autre voie, comme la phosphocréatine.", "poison pris pour une source d’énergie")]) });
         qs.push({ type: "qcm", q: "Quelle expérience complète le protocole, pour éprouver l’hypothèse « l’énergie vient de la fermentation » ?", options: h.melange([opt("un muscle témoin, non empoisonné, stimulé de la même façon", true), opt("doser l’acide lactique produit par le muscle empoisonné", false, "Tu as observé un résultat attendu au lieu d’éprouver l’hypothèse. Un témoin identique, sans poison, permet de comparer.", "observer au lieu d’éprouver"), opt("laisser le muscle empoisonné au repos", false, "Tu as supprimé la stimulation : sans elle, rien ne peut être comparé. Il faut stimuler le muscle témoin et le muscle empoisonné de la même façon.", "observer au lieu d’éprouver")]) });
         corr.push({ t: "Le muscle se contracte alors que la fermentation est bloquée : l’énergie vient d’une autre source. Il faut un témoin non empoisonné, stimulé de la même façon." });
       } else if (v === "effort") {
@@ -219,23 +228,24 @@ const ex5 = {
         enonce += `<p>Un effort : ${ex}. Les trois voies refont l’ATP ensemble ; le type d’effort décide de celle qui domine.</p>`;
         const bonne = t.voie, autres = ["phosphocréatine", "fermentation lactique", "respiration cellulaire"].filter((x) => x !== (t.id === "bref" ? "phosphocréatine" : "respiration cellulaire"));
         const nom = (x) => (x === "respiration" ? "respiration cellulaire" : x);
-        qs.push({ type: "qcm", q: "Quelle voie domine ?", options: h.melange([opt(nom(bonne), true), ...autres.map((x) => opt(x, false, t.id === "bref" ? "Tu as oublié que la phosphocréatine refait l’ATP la première : sur un effort bref et intense, c’est elle qui domine." : "Tu as pris une voie rapide pour celle qui domine sur un effort prolongé : c’est la respiration cellulaire qui y fournit l’ATP.", t.id === "bref" ? (x === "fermentation lactique" ? "phosphocréatine oubliée" : "respiration externe et respiration cellulaire confondues") : (x === "phosphocréatine" ? "phosphocréatine prise pour un carburant direct" : "relais strict des voies")))]) });
-        corr.push({ t: `Sur ${t.id === "bref" ? "un effort bref et intense" : "un effort modéré et prolongé"}, la voie qui domine est ${nom(bonne)} ; les trois voies travaillent pourtant ensemble.` });
+        qs.push({ type: "qcm", q: "Quelle voie domine ?", options: h.melange([opt(nom(bonne), true), ...autres.map((x) => opt(x, false, t.id === "bref" ? "Tu as oublié que la phosphocréatine refait l’ATP la première : sur un effort bref et intense, c’est elle qui domine." : "Tu as pris une voie rapide pour celle qui domine sur un effort prolongé : c’est la respiration cellulaire qui y fournit l’ATP.", t.id === "bref" ? (x === "fermentation lactique" ? "phosphocréatine oubliée" : "relais strict des voies") : (x === "phosphocréatine" ? "phosphocréatine prise pour un carburant direct" : "relais strict des voies")))]) });
+        corr.push({ t: `Sur ${t.id === "bref" ? "un effort bref et intense" : "un effort modéré et prolongé"}, la voie qui domine est ${t.id === "bref" ? "celle de la phosphocréatine" : "la respiration cellulaire"} ; les trois voies travaillent pourtant ensemble.` });
       } else if (v === "bilan") {
         const cache = h.pick(["ferm", "resp", "atp", "contr"]), NOMS = { ferm: "la fermentation lactique", resp: "la respiration cellulaire", atp: "l’ATP", contr: "la contraction" };
-        const ordre = ["ferm", "resp", "atp", "contr"], leurres = ordre.filter((x) => x !== cache);
-        const errs = { ferm: "voies inversées", resp: "voies inversées", atp: "phosphocréatine prise pour un carburant direct", contr: "étapes dans le désordre" };
-        enonce += `<p>Un schéma de synthèse, partie muscle (${fr(ATP_GLUCOSE.fermentation)} ATP et ${fr(ATP_GLUCOSE.respiration)} ATP par glucose).</p>`; figure = figure || svgBilan(cache);
-        qs.push({ type: "qcm", q: "Quelle est la légende du repère « ? » ?", options: h.melange([opt(NOMS[cache], true), ...h.melange(leurres).slice(0, 2).map((x) => opt(NOMS[x], false, `Tu as nommé un autre élément du schéma. Relis les flèches : « ? » est ${NOMS[cache]}.`, errs[cache]))]) });
+        // les leurres sont pris hors du schéma : aucun n'est écrit dans une autre case
+        const HORS = { pcr: ["la phosphocréatine", "phosphocréatine prise pour un carburant direct"], gly: ["le glycogène", "réserve prise pour une voie"], ext: ["la respiration externe", "respiration externe et respiration cellulaire confondues"] };
+        const leurres = { ferm: ["pcr", "gly"], resp: ["ext", "gly"], atp: ["pcr", "gly"], contr: ["pcr", "ext"] }[cache].map((k) => HORS[k]);
+        enonce += `<p>Un schéma de synthèse, partie muscle (${fr(ATP_GLUCOSE.fermentation)} ATP et ${fr(ATP_GLUCOSE.respiration)} ATP par glucose).</p>`; figures.push(svgBilan(cache));
+        qs.push({ type: "qcm", q: "Quelle est la légende du repère « ? » ?", options: h.melange([opt(NOMS[cache], true), ...leurres.map(([nomL, e]) => opt(nomL, false, `Tu as nommé un élément qui n’est pas sur le schéma. Relis les flèches : « ? » est ${NOMS[cache]}.`, e))]) });
         corr.push({ t: `Le repère « ? » est ${NOMS[cache]}.` });
       } else {
-        enonce += "<p>Le graphique montre la phosphocréatine du muscle après l’effort, avec et sans dioxygène.</p>"; figure = figure || svgReserves("recup");
+        enonce += "<p>Le graphique montre la phosphocréatine du muscle après l’effort, avec et sans dioxygène.</p>"; figures.push(svgReserves("recup"));
         qs.push({ type: "qcm", q: "À quoi sert le dioxygène consommé après l’effort ?", options: h.melange([opt("à reconstituer les réserves du muscle", true), opt("à refroidir le muscle échauffé", false, "Tu as pris la respiration pour un moyen de refroidir. Le dioxygène consommé après l’effort sert à reconstituer les réserves.", "consommation de O₂ liée au mouvement seul"), opt("à rien, le muscle ne consomme plus après l’effort", false, "Tu as lié la consommation de dioxygène au mouvement seul. Le muscle au repos en consomme encore pour reconstituer ses réserves.", "consommation de O₂ liée au mouvement seul")]) });
         corr.push({ t: "La phosphocréatine ne remonte qu’avec du dioxygène : après l’effort, la respiration reconstitue les réserves." });
       }
     }
     corr.push({ t: `Barème : une ligne par voie reconnue ${IND}.` });
-    return { enonce, figure: figure || undefined, questions: qs, correction: corr };
+    return { enonce, figure: figures.length > 1 ? rang(...figures) : figures[0], questions: qs, correction: corr };
   },
 };
 
@@ -244,13 +254,17 @@ const LIGNES6 = [["O₂ consommé", "O₂"], ["glucose consommé", "glucose"], [
 const ex6 = {
   id: "phenomenes", titre: "Chaleur et consommation d’un muscle", niveau: 1,
   capacites: [...CAP("1.2.5", "1.2.6")],
-  erreurs: ["chaleur prise pour un frottement", "chaleur apportée par le sang", "consommation prise pour un stockage", "matière prise pour de l’énergie", "valeur de repos lue pour celle du travail"],
+  erreurs: ["chaleur prise pour un frottement", "chaleur apportée par le sang", "consommation prise pour un stockage", "consommation prise pour une construction", "valeur de repos lue pour celle du travail"],
   gen(h) {
     const n1 = h.int(2, 3), lignes = h.melange(LIGNES6).slice(0, 2), L = lignes[0];
     const tab = tableHTML(["repos", "contraction"], lignes.map(([nom]) => [nom, [1, n1]]));
     const consomme = lignes.find((l) => l[1] !== "chaleur"), chal = lignes.find((l) => l[1] === "chaleur");
-    const q1 = { type: "qcm", q: `D’après le tableau, que dire de la ligne « ${L[0]} » au travail, par rapport au repos ?`, options: h.melange([opt("elle est plus élevée au travail : le muscle consomme plus", true), opt("elle est identique au repos et au travail : le travail ne change rien", false, "Tu as lu la colonne du repos pour celle du travail. Le tableau compte plus de « + » à la contraction.", "valeur de repos lue pour celle du travail"), opt("elle est plus faible au travail : le muscle stocke", false, "Tu as pris la consommation pour un stockage. Au travail, la valeur est plus élevée : le muscle consomme plus.", "consommation prise pour un stockage")]) };
-    const q2 = consomme ? { type: "qcm", q: `Pourquoi le muscle consomme-t-il plus de ${consomme[1] === "O₂" ? "dioxygène" : "glucose"} au travail ?`, options: h.melange([opt("il oxyde le glucose pour refaire l’ATP qu’il consomme", true), opt("il stocke cette matière pour plus tard", false, "Tu as pris la consommation pour un stockage. Ce qui est consommé est utilisé : le glucose et le dioxygène servent à refaire l’ATP.", "consommation prise pour un stockage"), opt("il s’en sert pour construire ses filaments", false, "Tu as pris la matière pour de l’énergie. Les filaments ne se reconstruisent pas à chaque contraction : la matière sert à refaire l’ATP.", "matière prise pour de l’énergie")]) } : null;
+    const OPT1 = L[1] === "chaleur"
+      ? [opt("elle est plus élevée au travail : le muscle dégage plus de chaleur", true), opt("elle est identique au repos et au travail : le travail ne change rien", false, "Tu as lu la colonne du repos pour celle du travail. Le tableau compte plus de « + » à la contraction.", "valeur de repos lue pour celle du travail"), opt("elle est plus faible au travail : le muscle se refroidit", false, "Tu as lu les colonnes à l’envers. Au travail, la valeur est plus élevée : le muscle dégage plus de chaleur.", "valeur de repos lue pour celle du travail")]
+      : [opt("elle est plus élevée au travail : le muscle consomme plus", true), opt("elle est identique au repos et au travail : le travail ne change rien", false, "Tu as lu la colonne du repos pour celle du travail. Le tableau compte plus de « + » à la contraction.", "valeur de repos lue pour celle du travail"), opt("elle est plus faible au travail : le muscle stocke", false, "Tu as pris la consommation pour un stockage. Au travail, la valeur est plus élevée : le muscle consomme plus.", "consommation prise pour un stockage")];
+    const q1 = { type: "qcm", q: `D’après le tableau, que dire de la ligne « ${L[0]} » au travail, par rapport au repos ?`, options: h.melange(OPT1) };
+    const filaments = consomme && consomme[1] === "O₂" ? "il fixe le dioxygène dans ses filaments" : "il s’en sert pour construire ses filaments";
+    const q2 = consomme ? { type: "qcm", q: `Pourquoi le muscle consomme-t-il plus de ${consomme[1] === "O₂" ? "dioxygène" : "glucose"} au travail ?`, options: h.melange([opt("il oxyde le glucose pour refaire l’ATP qu’il consomme", true), opt("il stocke cette matière pour plus tard", false, "Tu as pris la consommation pour un stockage. Ce qui est consommé est utilisé : le glucose et le dioxygène servent à refaire l’ATP.", "consommation prise pour un stockage"), opt(filaments, false, "Tu as pris la matière consommée pour un matériau de construction. Les filaments ne se reconstruisent pas à chaque contraction : la matière sert à refaire l’ATP.", "consommation prise pour une construction")]) } : null;
     const q3 = chal ? { type: "qcm", q: "D’où vient la chaleur dégagée par le muscle qui travaille ?", options: h.melange([opt("des réactions chimiques qui fournissent l’énergie", true), opt("du frottement des filaments qui glissent", false, "Tu as attribué la chaleur au mouvement des filaments. Elle vient de l’énergie chimique que la contraction consomme.", "chaleur prise pour un frottement"), opt("du sang chaud qui arrive dans le muscle", false, "Tu as pensé que la chaleur est apportée. Le muscle la produit lui-même.", "chaleur apportée par le sang")]) } : null;
     return { enonce: `<p>Un muscle au repos puis en contraction : plus il y a de « + », plus la valeur est élevée.</p>${tab}`, questions: [q1, q2, q3].filter(Boolean), correction: [{ t: `Au travail, la ligne « ${L[0]} » passe de 1 à ${n1} « + » : le phénomène accompagne la contraction.` }, { t: "La contraction consomme de l’énergie chimique : le muscle oxyde du glucose, avec du dioxygène, pour refaire l’ATP ; une partie de l’énergie est libérée sous forme de chaleur." }] };
   },
@@ -261,25 +275,27 @@ const LIG7 = TABLES.fibres.rows.filter((r) => !/vitesse|fatigue/.test(r[0]));
 const ex7 = {
   id: "fibres-types", titre: "Les deux types de fibres", niveau: 2,
   capacites: [...CAP("1.2.8")],
-  erreurs: ["types I et II inversés", "type II pris pour une fibre faible", "LDH lue comme la marque de la respiration", "pourcentage de I lu pour celui de II", "conclusion sans « d’après ces données »"],
+  erreurs: ["types I et II inversés", "vitesse prise pour la voie", "LDH lue comme la marque de la respiration", "pourcentage de I lu pour celui de II", "conclusion sans « d’après ces données »"],
   gen(h) {
     const pI = h.pick([...Array.from({ length: 17 }, (_, i) => 30 + i), ...Array.from({ length: 17 }, (_, i) => 54 + i)]) / 100, K = coupe(h, pI), I = K.nI, II = K.nII, N = K.N;
-    const maj = I > II ? "I" : "II", lignes = h.melange(LIG7).slice(0, 4);
+    const maj = I > II ? "I" : "II", lignes = h.melange([...LIG7.filter((r) => /^enzymes|^LDH/.test(r[0])), ...h.melange(LIG7.filter((r) => !/^enzymes|^LDH/.test(r[0]))).slice(0, 2)]);      // Krebs et LDH toujours dans le tableau : le feedback s'y appuie
     const delta = h.pick([-0.25, -0.2, 0.2, 0.25]), K2 = coupe(h, Math.min(0.85, Math.max(0.15, pI + delta))), plusI = K2.nI > I;
     const tab = tableHTML(["fibres de type I", "fibres de type II"], lignes);
     const voie = (t) => (t === "I" ? "la respiration (voie aérobie)" : "la fermentation lactique (voie anaérobie)");
     const autre = (t) => (t === "I" ? "II" : "I");
     const q = [
-      { type: "nombre", q: "Quel est le pourcentage de fibres de type I sur la coupe ?", reponse: pct(I, N), tol: { abs: 0.6 }, unite: "%", indice: "Divisez le nombre de fibres de type I par le nombre total de fibres.", pieges: [{ v: pct(II, N), fb: "Tu as lu le pourcentage de fibres de type II. Le type I est l’autre catégorie de la légende.", erreur: "pourcentage de I lu pour celui de II" }] },
-      { type: "qcm", q: `Quelle voie domine dans les fibres de type ${maj} ?`, options: h.melange([opt(voie(maj), true), opt(voie(autre(maj)), false, `Tu as inversé les types I et II. Dans le tableau, le type ${maj} est ${maj === "I" ? "riche en enzymes du cycle de Krebs" : "riche en LDH"} : ${maj === "I" ? "la respiration y domine" : "la fermentation y domine"}.`, "types I et II inversés"), opt(maj === "I" ? "la fermentation lactique, car le type I est lent" : "la respiration, car le type II est rapide", false, "Tu as lu la vitesse comme une voie. La voie se lit sur les enzymes : cycle de Krebs pour la respiration, LDH pour la fermentation.", "LDH lue comme la marque de la respiration")]) },
-      { type: "qcm", q: "Ce muscle est-il mieux adapté à un marathon ou à un sprint ?", options: h.melange([opt(maj === "I" ? "au marathon, car les fibres de type I dominent et respirent" : "au sprint, car les fibres de type II dominent et fermentent", true), opt(maj === "I" ? "au sprint, car les fibres de type I sont plus faibles" : "au marathon, car les fibres de type II sont plus puissantes", false, "Tu as pris un type de fibres pour une fibre faible ou forte. Ce qui compte pour l’effort, c’est la voie dominante : respiration pour un effort prolongé, fermentation pour un effort bref et intense.", "type II pris pour une fibre faible"), opt(maj === "I" ? "au sprint, car les fibres de type I fermentent" : "au marathon, car les fibres de type II respirent", false, "Tu as inversé les types I et II. Les fibres de type I respirent, celles de type II fermentent.", "types I et II inversés")]) },
-      { type: "qcm", q: "D’après les deux coupes, comment a évolué la proportion de fibres de type I après le traitement ?", options: h.melange([opt(`d’après ces données, elle a ${plusI ? "augmenté" : "diminué"}, de ${pct(I, N)} % à ${pct(K2.nI, N)} %`, true), opt(`d’après ces données, elle a ${plusI ? "diminué" : "augmenté"}, de ${pct(K2.nI, N)} % à ${pct(I, N)} %`, false, "Tu as lu les coupes à l’envers. Compare le pourcentage avant et après dans l’ordre des coupes.", "pourcentage de I lu pour celui de II"), opt("le traitement convertit les fibres d’un type en fibres de l’autre", false, "Tu as conclu au-delà des données. Les coupes montrent une proportion différente ; elles ne disent pas par quel mécanisme.", "conclusion sans « d’après ces données »")]) },
+      { type: "nombre", q: "Quel est le pourcentage de fibres de type I sur la première coupe (avant le traitement) ?", reponse: pct(I, N), tol: { abs: 0.6 }, unite: "%", indice: "Divisez le nombre de fibres de type I par le nombre total de fibres.", pieges: [{ v: pct(II, N), fb: "Tu as lu le pourcentage de fibres de type II. Le type I est l’autre catégorie de la légende.", erreur: "pourcentage de I lu pour celui de II" }] },
+      { type: "qcm", q: `Quelle voie domine dans les fibres de type ${maj} ?`, options: h.melange([opt(voie(maj), true), opt(voie(autre(maj)), false, `Tu as inversé les types I et II. Dans le tableau, le type ${maj} est ${maj === "I" ? "riche en enzymes du cycle de Krebs" : "riche en LDH"} : ${maj === "I" ? "la respiration y domine" : "la fermentation y domine"}.`, "types I et II inversés"), opt(maj === "I" ? "la fermentation lactique, car le type I est lent" : "la respiration, car le type II est rapide", false, "Tu as lu la vitesse comme une voie. La voie se lit sur les enzymes : cycle de Krebs pour la respiration, LDH pour la fermentation.", "vitesse prise pour la voie")]) },
+      { type: "qcm", q: "Ce muscle est-il mieux adapté à un marathon ou à un sprint ?", options: h.melange(maj === "I"
+        ? [opt("au marathon, car les fibres de type I dominent et respirent", true), opt("au sprint, car les fibres de type I dominent et fermentent", false, "Tu as inversé les types I et II. Les fibres de type I respirent, celles de type II fermentent.", "types I et II inversés"), opt("au marathon, car les fibres de type I dominent et fermentent", false, "Tu as lu la LDH comme la marque de la respiration. Les fibres de type I sont riches en enzymes du cycle de Krebs : elles respirent.", "LDH lue comme la marque de la respiration")]
+        : [opt("au sprint, car les fibres de type II dominent et fermentent", true), opt("au marathon, car les fibres de type II dominent et respirent", false, "Tu as inversé les types I et II. Les fibres de type II fermentent, celles de type I respirent.", "types I et II inversés"), opt("au sprint, car les fibres de type II dominent et respirent", false, "Tu as lu la LDH comme la marque de la respiration. Les fibres de type II sont riches en LDH : elles fermentent.", "LDH lue comme la marque de la respiration")]) },
+      { type: "qcm", q: "D’après les deux coupes, comment a évolué la proportion de fibres de type I après le traitement ?", options: h.melange([opt(`d’après ces données, elle a ${plusI ? "augmenté" : "diminué"} : la seconde coupe compte ${plusI ? "plus" : "moins"} de fibres de type I`, true), opt(`d’après ces données, elle a ${plusI ? "diminué" : "augmenté"} : la seconde coupe compte ${plusI ? "moins" : "plus"} de fibres de type I`, false, "Tu as lu les coupes à l’envers. Compare le pourcentage avant et après dans l’ordre des coupes.", "pourcentage de I lu pour celui de II"), opt(`d’après ces données, elle a ${plusI ? "augmenté" : "diminué"}, car le traitement convertit les fibres ${plusI ? "de type II en fibres de type I" : "de type I en fibres de type II"}`, false, "Tu as conclu au-delà des données. Les coupes montrent une proportion différente ; elles ne disent pas par quel mécanisme.", "conclusion sans « d’après ces données »")]) },
     ];
     return {
       enonce: `<p>Un tableau compare les deux types de fibres d’un muscle (plus il y a de « + », plus la valeur est élevée). La première coupe compte ${I} fibres de type I et ${II} fibres de type II, soit ${N} fibres. La seconde coupe est celle du même muscle après un traitement (valeurs d’exercice).</p>${tab}`,
       figure: rang(svgCoupe(K, "avant"), svgCoupe(K2, "après")),
       questions: q,
-      correction: [{ t: `${I} fibres de type I sur ${N} : ${fmt((100 * I) / N, 1)} %, soit ${pct(I, N)} %.` }, { t: `Le type ${maj} domine : ${voie(maj)}.` }, { t: `D’après ces données, la proportion de fibres de type I a ${plusI ? "augmenté" : "diminué"} : de ${pct(I, N)} % à ${pct(K2.nI, N)} %. Barème ${IND}.` }],
+      correction: [{ t: `${I} fibres de type I sur ${N} : ${fmt((100 * I) / N, 1)} %, soit ${pct(I, N)} %.` }, { t: `Le type ${maj} domine : ${voie(maj)}.` }, { t: `Un muscle où le type ${maj} domine convient ${maj === "I" ? "à un marathon, effort prolongé où la respiration domine" : "à un sprint, effort bref où la fermentation domine"}.` }, { t: `D’après ces données, la proportion de fibres de type I a ${plusI ? "augmenté" : "diminué"} : de ${pct(I, N)} % à ${pct(K2.nI, N)} %. Barème indicatif.` }],
     };
   },
 };

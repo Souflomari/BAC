@@ -157,21 +157,21 @@ export function scenesA(ctx, O) {
       this.fl = [0, 1, 2, 3].map(() => E("path", { class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "6 6" }, g));
     },
     render() {
-      const p = this.p, t5 = clamp((p.n - 3) / 2, 0, 1), cp = clamp(p.cp, 0, 1);
+      const p = this.p, t5 = clamp(p.n - 3, 0, 1), cp = clamp(p.cp, 0, 1);      // les trois premiers cadres se rangent d'abord (n de 3 à 4), les deux autres se fondent ensuite à leur place (n de 4 à 5)
       this.ti.set(p.tit, p.sub); show(this.cpG, cp);
       const L3 = (i) => ({ x: 40 + i * 335, y: 180, s: 2.5 }), L5 = (i) => ({ x: 22 + i * 190, y: 240, s: 1.7 });
       this.C.forEach((c, i) => {
-        const a = L3(Math.min(i, 2)), b = L5(i), x = lerp(a.x, b.x, t5), y = lerp(a.y, b.y, t5), s = lerp(a.s, b.s, t5);
+        const a = L3(Math.min(i, 2)), b = L5(i), u = i < 3 ? t5 : 1, x = lerp(a.x, b.x, u), y = lerp(a.y, b.y, u), s = lerp(a.s, b.s, u);
         c.cg.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(3)})`);
-        const vis = (i < 3 ? 1 : clamp(p.n - i, 0, 1)) * (1 - cp);
+        const vis = (i < 3 ? 1 : clamp(p.n - 4 - (i - 3) * 0.5, 0, 0.5) * 2) * (1 - cp);
         show(c.cg, vis);
         c.nom.setAttribute("x", f1(x + 50 * s)); c.nom.setAttribute("y", f1(y + 120 * s + 30));
         show(c.nom, vis * (i < p.nm ? 1 : 0));
       });
       this.fl.forEach((e, i) => {
         const a = L3(Math.min(i, 2)), b = L5(i), x = lerp(a.x, b.x, t5) + 100 * lerp(a.s, b.s, t5);
-        const x2 = i < 2 ? lerp(L3(i + 1).x, L5(i + 1).x, t5) : lerp(L3(2).x, L5(3).x, t5);
-        show(e, (i < 2 ? 1 : clamp(p.n - i, 0, 1)) * (1 - cp));
+        const x2 = i < 2 ? lerp(L3(i + 1).x, L5(i + 1).x, t5) : L5(i + 1).x;
+        show(e, (i < 2 ? 1 : clamp(p.n - 4 - (i - 2) * 0.5, 0, 0.5) * 2) * (1 - cp));
         const yy = lerp(180, 240, t5) + 60 * lerp(2.5, 1.7, t5);
         e.setAttribute("d", `M${f1(x + 4)} ${f1(yy)}H${f1(x2 - 6)}`);
       });
