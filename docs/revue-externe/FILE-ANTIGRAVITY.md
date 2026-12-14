@@ -42,7 +42,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 5 | Nombres complexes, troisième partie | `complexes-3` | `antigravity/relecture-complexes-3` | fait | 68 | Relecture à l'aveugle sur `ffa2053e` (26 étapes bureau/mobile + 5 gabarits d'exercices) : 4 bloquants, 11 à corriger, 5 à discuter (20 constats). |
 | 6 | Lois de Newton | `lois-de-newton` | `antigravity/relecture-lois-de-newton` | fait | 69 | Relecture à l'aveugle sur `ffa2053e` (40 étapes bureau/mobile + 7 gabarits d'exercices) : 5 bloquants, 9 à corriger, 5 à discuter (19 constats). |
 | 7 | Évolution spontanée d'un système chimique | `evolution-spontanee` | `antigravity/relecture-evolution-spontanee` | fait | 70 | Relecture à l'aveugle sur `ffa2053e` (31 étapes bureau/mobile + 7 gabarits d'exercices) : 4 bloquants, 8 à corriger, 5 à discuter (17 constats). |
-| 8 | Cinétique chimique | `cinetique` | `antigravity/relecture-cinetique` | à faire | | |
+| 8 | Cinétique chimique | `cinetique` | `antigravity/relecture-cinetique` | fait | 71 | Relecture à l'aveugle sur `ffa2053e` (35 étapes bureau/mobile + 8 gabarits d'exercices) : 6 bloquants, 8 à corriger, 4 à discuter (18 constats). |
 | 9 | Ondes mécaniques progressives | `ondes-progressives` | `antigravity/relecture-ondes-progressives` | à faire | | |
 | 10 | Ondes mécaniques progressives périodiques | `ondes-periodiques` | `antigravity/relecture-ondes-periodiques` | à faire | | |
 | 11 | Équations différentielles | `equations-differentielles` | `antigravity/relecture-equations-differentielles` | à faire | | |
