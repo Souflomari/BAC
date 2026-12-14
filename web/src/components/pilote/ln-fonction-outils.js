@@ -183,11 +183,13 @@ export function exposantsTel(O) {
     vus.add(t);
     if (titre) t.__titre = true;
     const k = PETIT && PETIT.matches && !t.__titre ? Math.max(1, FLOOR_U / (t.__fs || 18)) : 1;
-    t.querySelectorAll("tspan[dy]").forEach((sp) => {
-      if (sp.dataset.d0 == null) sp.dataset.d0 = sp.getAttribute("dy");
-      const v = +sp.dataset.d0 * k;
-      sp.setAttribute("dy", (v < 0 && k > 1 ? Math.max(v, -HAUT) : v).toFixed(1));
-    });
+    const sps = [...t.querySelectorAll("tspan[dy]")];
+    sps.forEach((sp) => { if (sp.dataset.d0 == null) sp.dataset.d0 = sp.getAttribute("dy"); });
+    // un seul facteur pour tous les décalages d'un texte : chaque montée reste compensée par la redescente qui la suit
+    // (borner la seule montée faisait retomber le texte après l'exposant sous sa ligne de base)
+    const monte = sps.reduce((m, sp) => Math.max(m, -+sp.dataset.d0), 0);
+    const f = k > 1 && monte > 0 ? Math.min(k, HAUT / monte) : k;
+    sps.forEach((sp) => sp.setAttribute("dy", (+sp.dataset.d0 * f).toFixed(1)));
   };
   if (PETIT && PETIT.addEventListener) PETIT.addEventListener("change", () => vus.forEach((t) => { if (t.isConnected) regle(t); else vus.delete(t); }));
   const fx = (...a) => { const t = O.fx(...a); regle(t); return t; };
