@@ -456,7 +456,7 @@ return monterLecon(root, (ctx) => {
         { tex: tx`\text{2.3)}\ v\ \text{dépend de}\ \nu\ :\ \text{prisme dispersif}`, alt: "2.3) v dépend de ν : le prisme est dispersif", r: "deux radiations, deux célérités : le prisme est dispersif" },
         { tex: tx`\text{3.1)}\ L=\dfrac{2\lambda D}{a}`, alt: "3.1) L = 2λD/a", r: "*θ* de l’axe au bord ; tan *θ* ≈ *θ*" },
         { tex: tx`\text{3.2)}\ p=\dfrac{2\lambda}{a}\ \Rightarrow\ \lambda=\dfrac{p\,a}{2}`, alt: "3.2) p = 2λ/a, donc λ = p·a/2", r: "on lit la pente *p* de la droite passant par l’origine" },
-        { tex: tx`\text{3.3)}\ d=\dfrac{2\lambda D_i}{L_i}=\dfrac{2\times${TS(S21.lam, 0)}\times${TN(S21.Di, 0)}}{${TS(S21.Li, 0)}}=${TS(S21.d, 1)}\ \mathrm{m}`, alt: `3.3) d = 2λD_i/L_i = ${s21d} m`, r: "le cheveu diffracte comme une fente de largeur *d*" },
+        { tex: tx`\text{3.3)}\ \begin{aligned}d&=\dfrac{2\lambda D_i}{L_i}=\dfrac{2\times${TS(S21.lam, 0)}\times${TN(S21.Di, 0)}}{${TS(S21.Li, 0)}}\\&=${TS(S21.d, 1)}\ \mathrm{m}\end{aligned}`, alt: `3.3) d = 2λD_i/L_i = ${s21d} m`, r: "le cheveu diffracte comme une fente de largeur *d*" },
       ] },
     { cle: "bac2-L", beat: 10, scene: "corde", set: B({ sym: 1, a: ENIGME.a2, lam: LAM, D: ENIGME.D, ray: 1, Lc: 1, th: 1, note: 0, tit: "Sujet 2025 R, Ex. 2", sub: `L = ${s25L} cm` }), sujet: "tan θ = L/(2D) : la demi-largeur de la tache",
       text: ["Sujet de la session de rattrapage 2025. Voici l’énoncé, avec les premières réponses."],

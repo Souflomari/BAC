@@ -159,10 +159,10 @@ function renderBanc(b, o) {
   b.br.forEach((l) => show(l, lc));
   setT(b.brL, XE - 14, zy - h - 18); setFx(b.brL, o.sym ? "*L*" : `${o.Lnom || "*L*"} = ${fr(cm(L), 1)} cm`); show(b.brL, lc * (o.Lv == null ? 1 : o.Lv));
   /* l'arc de θ et sa valeur */
-  const hh = Math.atan2(h, XE - XF), R = 300;
+  const hh = Math.atan2(h, XE - XF), R = o.sym ? 560 : 300;   // sujet : arc près de l’écran, où l’angle laisse la place à « θ »
   const arc = []; for (let k = 0; k <= 12; k++) { const q = (hh * k) / 12; arc.push([XF + R * Math.cos(q), zy - R * Math.sin(q)]); }
   b.arc.setAttribute("d", pathD(arc)); show(b.arc, plein ? o.th : 0);
-  attr(b.thL, { x: XF + R + 16, y: zy + (o.sym ? 38 : 68) }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);   // sous l'axe : jamais sur le « L = … » du haut de l'écran
+  attr(b.thL, o.sym ? { x: XF + R + 10, y: zy - 6 } : { x: XF + R + 16, y: zy + 68 }); setFx(b.thL, o.sym ? "*θ*" : `*θ* = ${sc(th, 1)} rad`); show(b.thL, plein ? o.th : 0);   // sujet : entre l’axe et le rayon du haut, à droite de l’arc ; sinon sous l’axe, loin du « L = … »
   /* le triangle axe-bord, et « L/2 » */
   poly(b.tri, [[XF, zy], [XE, zy], [XE, zy - h]]); show(b.tri, o.tri === 2 ? 1 : 0);
   const xh = XE - 16, mh = o.tri === 2 ? o.moitie : 0;              // « L/2 » sur l'écran : un crochet entre l'axe et le bord de la tache
