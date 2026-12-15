@@ -38,6 +38,7 @@ export const TITRES_LECONS: Record<string, string> = {
   lumiere: "Propagation d’une onde lumineuse",
   muscle: "Le muscle strié squelettique",
   "genie-genetique": "Le génie génétique",
+  "respiration-fermentation": "Respiration cellulaire et fermentation",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
