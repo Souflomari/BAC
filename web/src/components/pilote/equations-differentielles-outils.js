@@ -60,6 +60,11 @@ AYB2.palierFauxSgn = AYB2.b / AYB2.a;                                // −3
 
 export const CIX0 = { a: 3, x0: 2, y0: 5 };
 
+// la copie fautive du bilan (q1) : une équation à elle, différente de celles de la leçon
+export const Q1 = { a: -2, b: 6 };
+Q1.palier = -Q1.b / Q1.a;                                            // 3
+Q1.palierFauxSgn = Q1.b / Q1.a;                                      // −3
+
 export const RAP = { a: -2, b: 10, y0: 8 };
 RAP.palier = -RAP.b / RAP.a;                                         // 5
 RAP.c = RAP.y0 - RAP.palier;                                         // 3

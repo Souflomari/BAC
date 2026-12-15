@@ -14,6 +14,7 @@
   "complexes": 0,
   "complexes-2": 0,
   "complexes-3": 0,
+  "complexes-4": 0,
   "acides-bases": 2,
   "dosage": 4,
   "genetique-humaine": 0,
@@ -26,6 +27,15 @@
   "equations-differentielles": 0,
   "ondes-progressives": 0,
   "ondes-periodiques": 0,
+  "modulation": 0,
+  "rlc-force": 0,
   "reciproque": 0,
+  "genetique-populations": 0,
+  "ln-fonction": 0,
+  "lumiere": 0,
+  "mitose-adn": 0,
+  "muscle": 0,
+  "genie-genetique": 0,
+  "primitives": 0,
   "integration-parties": 0
 }

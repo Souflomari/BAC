@@ -28,7 +28,7 @@ export default {
     "carac-eq": q("O2", "-", "i", "carac-confondue"),
     "delta-pos": q("O2", "-", "-", "osc-a-b-echanges"),
     "delta-nul-ci": q("O2", "-", "racine-double-sans-x", "i"),
-    "delta-neg": q("O2", "-", "complexe-sans-alpha", "alpha-beta-echanges"),
+    "delta-neg": q("O2", "-", "complexe-non-reel", "alpha-beta-echanges"),
     "delta-neg-ci": q("O2", "-", "osc-b-sans-omega", "i"),
     "sm-ramener": q("SM", "-", "i", "signe-exposant"),
     "sm-changement": q("SM", "-", "palier-b", "palier-signe"),
@@ -77,6 +77,7 @@ export default {
     "ed-sm-changement": {
       "terme b recopié comme palier": E("palier-b"),
       "signe perdu en isolant y": "i",
+      "signe de l’exposant inversé": E("signe-exposant"),
     },
   },
 };

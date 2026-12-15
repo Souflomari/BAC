@@ -69,10 +69,10 @@ export const LOIS_DE_NEWTON: CatalogueLecon = {
     "bac2-ed": { capacites: C_APPL, juste: 0, options: [{ t: "R⃗N est perpendiculaire à (O, i⃗", e: "aucune" }, { t: "R⃗N compense le poids P⃗", e: "lois.normale-egale-poids" }, { t: "R⃗N compense la force F⃗", e: "lois.bilan-incorrect" }] },
     "bac2-a": { capacites: C_MRUV, juste: 0, options: [{ t: "2 m·s⁻²", e: "aucune" }, { t: "1 m·s⁻²", e: "lois.pente-mal-lue" }, { t: "0,5 m·s⁻²", e: "lois.pente-mal-lue" }] },
     "bac2-b": { capacites: C_APPL, juste: 0, options: [{ t: "−4,0 m·s⁻²", e: "aucune" }, { t: "−3,0 m·s⁻²", e: "lois.frottement-mal-traite" }, { t: "0 m·s⁻²", e: "lois.sans-force-plus-d-acceleration" }] },
-    q1: { capacites: C_APPL, juste: 0, options: [{ t: "le signe : Px = −m·g·sin α", e: "aucune" }, { t: "la fonction : Px = m·g·cos α", e: "aucune" }, { t: "aucune : Px vaut toujours m·g·si", e: "lois.projection-plan" }] },
-    q2: { capacites: C_MRUV, juste: 0, options: [{ t: "la pente vaut a/2 : a = 1,6 m·s⁻", e: "aucune" }, { t: "la pente vaut 2a : a = 0,40 m·s⁻", e: "lois.pente-mal-lue" }, { t: "aucune : la pente est l’accéléra", e: "lois.pente-mal-lue" }] },
-    q3: { capacites: C_APPL, juste: 0, options: [{ t: "il faut RN = m·g·cos α", e: "aucune" }, { t: "il faut RN = m·g·sin α", e: "lois.projection-plan" }, { t: "aucune : RN compense le poids", e: "lois.normale-egale-poids" }] },
-    q4: { capacites: C_MRUV, juste: 0, options: [{ t: "il faut x = ½·a·t² : 9,0 m", e: "aucune" }, { t: "il faut x = a·t : 6,0 m", e: "lois.erreur-cinematique" }, { t: "aucune : x = a·t² depuis le repo", e: "lois.erreur-cinematique" }] },
+    q1: { capacites: C_APPL, juste: 0, options: [{ t: "le signe : Px = −m·g·sin α", e: "aucune" }, { t: "la fonction : Px = m·g·cos α", e: "aucune" }, { t: "aucune erreur : Px vaut toujours", e: "lois.projection-plan" }] },
+    q2: { capacites: C_MRUV, juste: 0, options: [{ t: "la pente vaut a/2 : a = 1,6 m·s⁻", e: "aucune" }, { t: "la pente vaut 2a : a = 0,40 m·s⁻", e: "lois.pente-mal-lue" }, { t: "aucune erreur : la pente est l’a", e: "lois.pente-mal-lue" }] },
+    q3: { capacites: C_APPL, juste: 0, options: [{ t: "il faut RN = m·g·cos α", e: "aucune" }, { t: "il faut RN = m·g·sin α", e: "lois.projection-plan" }, { t: "aucune erreur : RN compense le p", e: "lois.normale-egale-poids" }] },
+    q4: { capacites: C_MRUV, juste: 0, options: [{ t: "il faut x = ½·a·t² : 9,0 m", e: "aucune" }, { t: "il faut x = a·t : 6,0 m", e: "lois.erreur-cinematique" }, { t: "aucune erreur : x = a·t² depuis", e: "lois.erreur-cinematique" }] },
   },
   gabarits: {
     "newton-cinematique": {

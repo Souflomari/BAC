@@ -61,6 +61,8 @@ const CU=T.CUVE, cuVol=T.VOL_Q;
 const ENONCE=ls=>`<div class="lg-copie lg-sujet">${ls.map(l=>`<p>${l}</p>`).join('')}</div>`;
 const ADMIS=t=>`<div class="lg-admis"><p><b>Admis ici.</b> ${t}</p></div>`;
 const FORMES=[['+\\infty-\\infty','« +∞ − ∞ »'],['0\\times\\infty','« 0 × ∞ »'],['\\dfrac{\\infty}{\\infty}','« ∞/∞ »'],['\\dfrac{0}{0}','« 0/0 »']];
+const BAC_C=()=>`c) (0,5) Calculer ${M('\\lim_{x\\to0}\\dfrac{e^{2x}-4e^x+3}{e^{2x}-1}','lim_{x→0} (e^{2x} − 4e^x + 3)/(e^{2x} − 1)')}`;
+const BAC_H=()=>[`Soit la fonction f définie sur ${M('[0,+\\infty[','[0, +∞[')} par : ${M('f(0)=0','f(0) = 0')} et ${M('f(x)=2x\\ln x-2x','f(x) = 2x ln x − 2x')} si ${x_} &gt; 0`,`1. (0,5) Montrer que f est continue à droite au point 0.`,`8. On considère la fonction h définie sur ℝ par ${M('h(x)=\\begin{cases}x^3+3x&;\\ x\\le0\\\\2x\\ln x-2x&;\\ x>0\\end{cases}','h(x) = x³ + 3x ; x ≤ 0 et h(x) = 2x ln x − 2x ; x > 0')}`,`a) (0,5) Etudier la continuité de h au point 0`];
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
 {cle:'sav-test',beat:0,scene:'savoir',set:{q:1,qr:0,r1:0,r2:0,r3:0},sujet:'les limites de référence',
@@ -78,7 +80,7 @@ const STEPS=[
   pari:{...VF([
     [`${ent(T.C_Q)} g/L`,true,`Oui : en ${T.T_Q} minutes, la cuve a reçu ${ent(T.SEL_Q)} g de sel et contient ${ent(cuVol)} L : ${ent(T.SEL_Q)} / ${ent(cuVol)} = ${ent(T.C_Q)} g/L.`],
     [`${ent(T.C_Q_VOL0)} g/L`,false,`Tu as divisé le sel par les ${CU.v0} L du départ. Le volume grandit aussi : il vaut ${CU.v0} + ${CU.debit} × ${T.T_Q} = ${ent(cuVol)} L.`,`Le volume de la cuve change-t-il pendant ces ${T.T_Q} minutes ?`],
-    [`${fr(T.C_Q_VOLT,1)} g/L`,false,`Tu as compté ${T.T_Q} L versés, au lieu de ${CU.debit} × ${T.T_Q} = ${ent(CU.debit*T.T_Q)} L : le volume gagne ${CU.debit} L chaque minute.`,`Combien de litres a-t-on versés en ${T.T_Q} minutes ?`]]),
+    [`${CU.conc} g/L`,false,`Tu as pris la concentration de l’eau versée. Mais la cuve contenait de l’eau pure au départ : le mélange est moins concentré que l’eau versée.`,`La cuve a commencé avec de l’eau pure : le mélange peut-il être aussi concentré que l’eau versée ?`]]),
     reveal:[{p:{gry:1},d:700},{p:{cb:1},d:1400},{p:{np:1},d:500},{p:{lect:1},d:400}],
     apres:{tex:[[`C(t)=\\dfrac{${T.SEL}\\,t}{${CU.v0}+${CU.debit}\\,t}`,`C(t) = ${T.SEL}t / (${CU.v0} + ${CU.debit}t)`]],html:'Le sel et l’eau s’accumulent tous les deux.'}}},
 {cle:'cuve-pari',beat:1,scene:'lim',set:{eq:1},sujet:'prévoir la suite d’une concentration',
@@ -114,10 +116,10 @@ const STEPS=[
   text:['Quand la forme seule ne décide pas, on parle de [[forme-indeterminee|forme indéterminée]].','« +∞ − ∞ » en est une. Il y en a trois autres.',{t:'Laquelle est aussi une forme indéterminée ?',fort:true}],
   verifie:{...VF([
     ['0 × (+∞)',true,'Oui : « 0 × ∞ » est la deuxième. Les deux autres sont « ∞/∞ » et « 0/0 ».'],
-    ['3/0',false,`Un nombre non nul divisé par 0⁺ ou par 0⁻ est déterminé : c’est un infini, avec un signe, comme pour (${x_} + 1)/(${x_} − 2) près de 2, à gauche ou à droite.`,`Près de 2, le quotient (${x_} + 1)/(${x_} − 2) était-il indéterminé ?`],
-    ['(+∞) + (+∞)',false,'Deux infinis de même signe qui s’ajoutent donnent +∞ : seule une différence d’infinis peut s’annuler.','Ajouter deux nombres très grands : le résultat est-il encore très grand ?']]),
+    ['3/0⁺',false,`Un nombre non nul divisé par 0⁺ est déterminé : c’est un infini, avec un signe (de même avec 0⁻), comme pour (${x_} + 1)/(${x_} − 2) près de 2, à gauche ou à droite.`,`Près de 2, le quotient (${x_} + 1)/(${x_} − 2) était-il indéterminé ?`],
+    ['(+∞) + (+∞)',false,'Deux infinis de même signe qui s’ajoutent donnent un infini de ce signe : seule une différence d’infinis peut s’annuler.','Ajouter deux nombres très grands : le résultat est-il encore très grand ?']]),
     apres:{tex:[[FORMES.map(f=>f[0]).join(',\\quad '),FORMES.map(f=>f[1]).join(', ')]],
-      html:`Partout ailleurs, les règles décident ; dans ces quatre cas, on transforme l’écriture avant de conclure.<table class="lg-cas"><caption>Les cas déterminés</caption><tbody><tr><th scope="row">ℓ + (±∞)</th><td>±∞</td></tr><tr><th scope="row">(+∞) + (+∞)</th><td>+∞</td></tr><tr><th scope="row">ℓ × (±∞), ℓ ≠ 0, et (±∞) × (±∞)</th><td>un infini, signe par la règle des signes</td></tr><tr><th scope="row">ℓ / (±∞)</th><td>0</td></tr><tr><th scope="row">ℓ / 0⁺ ou ℓ / 0⁻, ℓ ≠ 0</th><td>un infini, signe par la règle des signes</td></tr></tbody></table>`}}},
+      html:`Partout ailleurs, les règles décident ; dans ces quatre cas, on transforme l’écriture avant de conclure.<table class="lg-cas"><caption>Les cas déterminés</caption><tbody><tr><th scope="row">ℓ + (±∞)</th><td>±∞</td></tr><tr><th scope="row">(±∞) + (±∞), de même signe</th><td>±∞</td></tr><tr><th scope="row">ℓ × (±∞), ℓ ≠ 0, et (±∞) × (±∞)</th><td>un infini, signe par la règle des signes</td></tr><tr><th scope="row">ℓ / (±∞)</th><td>0</td></tr><tr><th scope="row">ℓ / 0⁺ ou ℓ / 0⁻, ℓ ≠ 0</th><td>un infini, signe par la règle des signes</td></tr></tbody></table>`}}},
 
 /* ===== 4. à l'infini : le terme qui l'emporte ===== */
 {cle:'dominant',beat:4,scene:'lim',set:Z('dom'),d:1,sujet:'le terme de plus haut degré',
@@ -148,7 +150,7 @@ const STEPS=[
     reveal:[{p:{rv:5},d:4400}],
     apres:{html:`La limite répond à Berkeley : on ne divise jamais par 0, on regarde où va le rapport quand <i>o</i> s’approche de 0. Ici, vers ${T.BK_LIM}.`}}},
 {cle:'trou',beat:5,scene:'lim',set:Z('trou',{x1:T.TROU_G[0],x2:T.TROU_G[1]}),d:1,sujet:'une limite sans valeur',
-  text:[`En ${T.TROU.a}, le numérateur vaut ${T.TROU.a**2} + ${T.TROU.a} − 6 = 0 et le dénominateur ${T.TROU.a} − ${T.TROU.a} = 0.`,`f(${T.TROU.a}) n’existe pas. Mais tout près de ${T.TROU.a}, ${fx_} existe.`,{t:`Quand ${x_} s’approche de ${T.TROU.a}, ${fx_}…`,fort:true}],
+  text:[`En ${T.TROU.a}, le numérateur vaut ${T.TROU.a**2} + ${T.TROU.a} − 6 = 0 et le dénominateur ${T.TROU.a} − ${T.TROU.a} = 0.`,`f(${T.TROU.a}) n’existe pas.`,{t:`Quand ${x_} s’approche de ${T.TROU.a}, ${fx_}…`,fort:true}],
   pari:{...BET([
     ['s’approche d’un nombre non nul',`C’est ce que montrent les valeurs : ${T.TROU_LECT[0]} à gauche, ${T.TROU_LECT[1]} à droite. L’étape suivante dit pourquoi.`],
     ['s’approche de zéro',`0/0 n’est pas un nombre : c’est la forme qu’on lit en remplaçant ${x_} par ${T.TROU.a}. Près de ${T.TROU.a}, le haut et le bas sont petits tous les deux, et leur quotient reste près de ${T.TROU.lim}.`],
@@ -164,14 +166,15 @@ const STEPS=[
     {t:`(x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne})`,indice:`Développe (x − ${T.TRI.r})(x + ${-T.TRI.sSommeSansSigne}) : retrouves-tu le terme constant ${fr(T.TRI.c,0)} ?`,fb:`La somme des racines vaut −${T.TRI.b}, pas ${T.TRI.b} : le signe compte. Avec la racine ${T.TRI.r}, l’autre est ${fr(T.TRI.s,0)}.`}],
     apres:{tex:[[`x\\neq2:\\quad f(x)=\\dfrac{(x-2)(x+3)}{x-2}=x+3`,'x ≠ 2 : f(x) = (x − 2)(x + 3)/(x − 2) = x + 3'],[`\\lim_{x\\to2}f(x)=${T.TROU.lim}`,`lim_{x→2} f(x) = ${T.TROU.lim}`]],
       html:`« ${x_} ≠ 2 » : on ne divise jamais par 0, c’est la réponse à Berkeley. <b>Quand le haut et le bas sont des polynômes, une forme « 0/0 » en <i>a</i> cache un facteur (<i>x</i> − <i>a</i>).</b>`}}},
-{cle:'rappel',beat:5,scene:'lim',set:Z('cuve',{dz:T.DZ_JOURS,cb:1,asy:1}),d:1,sujet:'la limite d’un quotient à l’infini',
+{cle:'rappel',beat:5,scene:'lim',set:Z('rap'),d:1,sujet:'la limite d’un quotient à l’infini',
   text:['Mi-parcours : c’est le bon moment pour une pause, puis un rappel.',{t:`Un rappel des parties précédentes : que vaut la limite de ce quotient quand ${x_} tend vers +∞ ?`,fort:true}],
   tex:[[`\\lim_{x\\to+\\infty}\\dfrac{${T.RAPPEL.a}x+${T.RAPPEL.b}}{${T.RAPPEL.c}x^2${T.RAPPEL.d}}`,`lim_{x→+∞} (${T.RAPPEL.a}x + ${T.RAPPEL.b}) / (${T.RAPPEL.c}x² − ${-T.RAPPEL.d})`]],
   verifie:{...VF([
-    ['0',true,`Oui : le bas a le plus haut degré. Le quotient se comporte comme ${T.RAPPEL.a}${x_} / (${T.RAPPEL.c}${x_}²) = ${ent(T.RAPPEL.deg)}/${x_}, qui tend vers 0.`],
+    ['0',true,`Oui : le bas a le plus haut degré. Les termes de plus haut degré donnent ${T.RAPPEL.a}${x_} / (${T.RAPPEL.c}${x_}²) = ${ent(T.RAPPEL.deg)}/${x_}, qui tend vers 0.`],
     [ent(T.RAPPEL.deg),false,`Tu as divisé les coefficients ${T.RAPPEL.a} et ${T.RAPPEL.c} sans regarder les degrés : le haut est de degré 1, le bas de degré 2.`,`Les termes de plus haut degré sont ${T.RAPPEL.a}${x_} en haut et ${T.RAPPEL.c}${x_}² en bas : lequel grandit le plus vite ?`],
     [fracTxt(T.RAPPEL.cst),false,`Tu as pris le quotient des termes constants. À l’infini, ils ne comptent pas : ce sont les termes de plus haut degré qui l’emportent.`,`Quand ${x_} est très grand, les constantes ${T.RAPPEL.b} et ${fr(T.RAPPEL.d,0)} comptent-elles encore ?`]]),
-    apres:{tex:[[`\\dfrac{10x+7}{2x^2-3}\\sim\\dfrac{10x}{2x^2}=\\dfrac{5}{x}\\to0`,'(10x + 7)/(2x² − 3) ~ 10x/(2x²) = 5/x → 0']],html:'Le bas a le plus haut degré : il l’emporte.'}}},
+    reveal:[{p:{cb:1},d:1400}],
+    apres:{tex:[[`\\dfrac{${T.RAPPEL.a}x+${T.RAPPEL.b}}{${T.RAPPEL.c}x^2-${-T.RAPPEL.d}}=\\dfrac{x\\left(${T.RAPPEL.a}+\\dfrac{${T.RAPPEL.b}}{x}\\right)}{x^2\\left(${T.RAPPEL.c}-\\dfrac{${-T.RAPPEL.d}}{x^2}\\right)}`,`(${T.RAPPEL.a}x + ${T.RAPPEL.b}) / (${T.RAPPEL.c}x² − ${-T.RAPPEL.d}) = x(${T.RAPPEL.a} + ${T.RAPPEL.b}/x) / (x²(${T.RAPPEL.c} − ${-T.RAPPEL.d}/x²))`],[`=\\dfrac1x\\times\\dfrac{${T.RAPPEL.a}+\\dfrac{${T.RAPPEL.b}}{x}}{${T.RAPPEL.c}-\\dfrac{${-T.RAPPEL.d}}{x^2}}`,`= (1/x) × (${T.RAPPEL.a} + ${T.RAPPEL.b}/x) / (${T.RAPPEL.c} − ${-T.RAPPEL.d}/x²)`],[`\\lim_{x\\to+\\infty}\\dfrac1x=0`,'lim_{x→+∞} 1/x = 0'],[`\\lim_{x\\to+\\infty}\\dfrac{${T.RAPPEL.a}+\\dfrac{${T.RAPPEL.b}}{x}}{${T.RAPPEL.c}-\\dfrac{${-T.RAPPEL.d}}{x^2}}=\\dfrac{${T.RAPPEL.a}}{${T.RAPPEL.c}}=${ent(T.RAPPEL.deg)}`,`lim_{x→+∞} (${T.RAPPEL.a} + ${T.RAPPEL.b}/x) / (${T.RAPPEL.c} − ${-T.RAPPEL.d}/x²) = ${T.RAPPEL.a}/${T.RAPPEL.c} = ${ent(T.RAPPEL.deg)}`]],html:`Le produit d’un facteur qui tend vers 0 et d’un facteur qui tend vers ${ent(T.RAPPEL.deg)} tend vers 0 : le bas a le plus haut degré, il l’emporte.`}}},
 {cle:'zero-zero',beat:5,scene:'lim',set:Z('zz'),d:1,sujet:'un autre quotient 0/0',
   text:[`En ${T.ZZ.a}, le haut vaut ${T.ZZ.a**2} − ${5*T.ZZ.a} + 6 = 0 et le bas ${T.ZZ.a**2} − 4 = 0.`,{t:`Que vaut la limite de g(${x_}) quand ${x_} tend vers ${T.ZZ.a} ?`,fort:true}],
   tex:[LT(String(T.ZZ.a),String(T.ZZ.a),'g(x)','g(x)')],
@@ -180,7 +183,7 @@ const STEPS=[
     [fracTxt(T.ZZ.constants),false,`Tu as pris le quotient des termes constants, 6/(−4). Il ne dit rien en ${T.ZZ.a} : ce qui compte, c’est le facteur qui s’annule.`,`6/(−4) est le quotient des termes constants : il ne dit rien en ${T.ZZ.a}. ${T.ZZ.a} annule le haut et le bas : mets ${x_} − ${T.ZZ.a} en facteur des deux.`],
     [fracTxt(T.ZZ.tete),false,`Tu as pris le quotient des termes de plus haut degré, qui sert quand ${x_} tend vers ±∞. Ici ${x_} s’approche de ${T.ZZ.a}.`,`Le terme dominant sert quand ${x_} tend vers ±∞. Ici ${x_} s’approche de ${T.ZZ.a} : cherche le facteur qui s’annule.`]]),
     reveal:[{p:{dz:1},d:1000},{p:{cb:1},d:1400},{p:{trou:1},d:800}],
-    apres:{tex:[[`g(x)=\\dfrac{(x-2)(x-3)}{(x-2)(x+2)}=\\dfrac{x-3}{x+2}\\to${fracTex(T.ZZ.lim)}`,`g(x) = (x − 2)(x − 3) / ((x − 2)(x + 2)) = (x − 3)/(x + 2) → ${fracTxt(T.ZZ.lim)}`]]}}},
+    apres:{tex:[[`x\\neq2,\\ x\\neq-2:\\quad g(x)=\\dfrac{(x-2)(x-3)}{(x-2)(x+2)}`,`x ≠ 2 et x ≠ −2 : g(x) = (x − 2)(x − 3) / ((x − 2)(x + 2))`],[`=\\dfrac{x-3}{x+2}\\to${fracTex(T.ZZ.lim)}`,`= (x − 3)/(x + 2) → ${fracTxt(T.ZZ.lim)}`]]}}},
 {cle:'conjugue',beat:5,scene:'lim',set:Z('conj'),d:1,sujet:'la quantité conjuguée',
   text:[`En ${T.CONJ.a}, √${T.CONJ.a} − 2 = 0 et ${T.CONJ.a} − ${T.CONJ.a} = 0 : c’est une forme « 0/0 ».`,`√${x_} + 2 est la [[conjugue|quantité conjuguée]] de √${x_} − 2 : leur produit vaut ${x_} − 4, car (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>) = <i>a</i>² − <i>b</i>².`,{t:`Que vaut la limite de k(${x_}) quand ${x_} tend vers ${T.CONJ.a} ?`,fort:true}],
   tex:[LT(String(T.CONJ.a),String(T.CONJ.a),'k(x)','k(x)')],
@@ -189,7 +192,7 @@ const STEPS=[
     ['1',false,`Tu as multiplié le haut seulement : (${x_} − 4)/(${x_} − 4) = 1 change le nombre. Il faut multiplier le haut et le bas.`,`(${x_} − 4)/(${x_} − 4) = 1 : tu as multiplié le haut seulement. Multiplie aussi le bas par √${x_} + 2.`],
     [fracTxt(T.CONJ.perdu),false,`Tu as perdu le +2 du conjugué : le dénominateur est √${x_} + 2, pas √${x_}.`,`Le dénominateur est √${x_} + 2, pas √${x_} : que vaut √${T.CONJ.a} + 2 ?`]]),
     reveal:[{p:{dz:1},d:1000},{p:{cb:1},d:1400},{p:{trou:1},d:800}],
-    apres:{tex:[[`k(x)=\\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)}`,'k(x) = (√x − 2)(√x + 2) / ((x − 4)(√x + 2))'],[`=\\dfrac{x-4}{(x-4)(\\sqrt{x}+2)}`,'= (x − 4) / ((x − 4)(√x + 2))'],[`=\\dfrac{1}{\\sqrt{x}+2}\\to${fracTex(T.CONJ.lim)}`,`= 1/(√x + 2) → ${fracTxt(T.CONJ.lim)}`]],
+    apres:{tex:[[`x\\ge0,\\ x\\neq4:\\quad k(x)=\\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)}`,'x ≥ 0 et x ≠ 4 : k(x) = (√x − 2)(√x + 2) / ((x − 4)(√x + 2))'],[`=\\dfrac{x-4}{(x-4)(\\sqrt{x}+2)}`,'= (x − 4) / ((x − 4)(√x + 2))'],[`=\\dfrac{1}{\\sqrt{x}+2}\\to${fracTex(T.CONJ.lim)}`,`= 1/(√x + 2) → ${fracTxt(T.CONJ.lim)}`]],
       html:`On multiplie en haut et en bas : sinon le nombre change.<details class="detail"><summary>Pour aller plus loin</summary><p>Le 2 de l’étape « Même forme, trois limites », démontré : pour ${x_} &gt; 0, √(${x_}² + 4${x_}) − ${x_} = 4/(√(1 + 4/${x_}) + 1), qui tend vers 2.</p></details>`}}},
 
 /* ===== 6. encadrer, composer ===== */
@@ -197,9 +200,9 @@ const STEPS=[
   text:[`On ne connaît pas f. On sait seulement que, pour tout ${x_} ≥ 1 :`,{t:`Que peut-on dire de ${fx_} quand ${x_} tend vers +∞ ?`,fort:true}],
   tex:[['\\dfrac{12x-1}{4x}\\le f(x)','(12x − 1)/(4x) ≤ f(x)'],['f(x)\\le\\dfrac{15x^2+2}{5x^2}','f(x) ≤ (15x² + 2)/(5x²)']],
   pari:{...VF([
-    [`f tend vers ${ent(T.ENC.lim)}`,true,`Oui : (12${x_} − 1)/(4${x_}) = 3 − 1/(4${x_}) et (15${x_}² + 2)/(5${x_}²) = 3 + 2/(5${x_}²) tendent toutes deux vers ${ent(T.ENC.lim)}, et f est coincée entre elles.`],
-    [`f reste entre ${T.ENC.bas} et ${T.ENC.haut}, sans limite`,false,'Tu as lu l’encadrement comme une simple borne. Quand les deux bornes ont la même limite, elles coincent f : elle a cette limite.',`Les deux bornes se rapprochent-elles l’une de l’autre quand ${x_} grandit ?`],
-    [`on ne sait rien sans connaître f(${x_})`,false,'Tu as cru qu’il faut la formule de f. L’encadrement suffit : on n’a besoin que des deux bornes.','Les deux bornes ont-elles une limite ? Que devient alors ce qui est entre elles ?']]),
+    ['f a une limite, donnée par celle des deux bornes',true,`Oui : (12${x_} − 1)/(4${x_}) = 3 − 1/(4${x_}) et (15${x_}² + 2)/(5${x_}²) = 3 + 2/(5${x_}²) tendent toutes deux vers ${ent(T.ENC.lim)}, et f est coincée entre elles.`],
+    ['f reste entre les deux bornes, sans limite',false,'Tu as lu l’encadrement comme une simple borne. Quand les deux bornes ont la même limite, elles coincent f : elle a cette limite.',`Les deux bornes se rapprochent-elles l’une de l’autre quand ${x_} grandit ?`],
+    ['on ne sait rien de f sans connaître sa formule',false,'Tu as cru qu’il faut la formule de f. L’encadrement suffit : on n’a besoin que des deux bornes.','Les deux bornes ont-elles une limite ? Que devient alors ce qui est entre elles ?']]),
     reveal:[{p:{dz:1},d:1000},{p:{bd:1},d:1400},{p:{cb:1},d:1400,w:200}],
     apres:{tex:[['g(x)\\le f(x)\\le h(x),\\ \\lim g=\\lim h=\\ell','g(x) ≤ f(x) ≤ h(x), lim g = lim h = ℓ'],['\\Longrightarrow\\ \\lim f=\\ell','donc lim f = ℓ']],
       html:`C’est le théorème d’[[encadrement|encadrement]]. Une variante : si f(${x_}) ≥ g(${x_}) et si lim g = +∞, alors lim f = +∞.<br>Bac 2020 (sciences expérimentales, session normale), exercice 3, question 1 d) (1 point) : « Montrer que pour tout ${x_} de ${M('[1,+\\infty[','[1,+∞[')}, ${M('0\\le\\dfrac{(\\ln x)^3}{x^2}\\le\\dfrac{8}{\\sqrt{x}}','0 ≤ (ln x)³/x² ≤ 8/√x')} et en déduire ${M('\\lim_{x\\to+\\infty}\\dfrac{(\\ln x)^3}{x^2}','lim_{x→+∞} (ln x)³/x²')} »`}}},
@@ -242,7 +245,7 @@ const STEPS=[
     [ent(T.Q0.fautes[0]),false,'Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : après simplification par x, q(x) = (x + 3)/2.',`Simplifie par ${x_} pour ${x_} > 0 : que devient q(${x_}) ?`],
     [ent(T.Q0.fautes[1]),false,'Tu as perdu le dénominateur 2 en simplifiant : (x² + 3x)/(2x) = x(x + 3)/(2x) = (x + 3)/2.','Après simplification par x, il reste (x + 3) divisé par quoi ?']]),
     reveal:[{p:{cb:1},d:1300},{p:{pt:1},d:700}],
-    apres:{tex:[[`q(x)=\\dfrac{x(x+3)}{2x}=\\dfrac{x+3}{2}\\to${fracTex(T.Q0.lim)}`,`q(x) = x(x + 3)/(2x) = (x + 3)/2 → ${fracTxt(T.Q0.lim)}`]],
+    apres:{tex:[[`x>0:\\quad q(x)=\\dfrac{x(x+3)}{2x}=\\dfrac{x+3}{2}\\to${fracTex(T.Q0.lim)}`,`x > 0 : q(x) = x(x + 3)/(2x) = (x + 3)/2 → ${fracTxt(T.Q0.lim)}`]],
       html:`Au bac, la valeur est donnée et l’on montre la continuité. Bac 2021 (sciences expérimentales, session normale), problème, question 1 (0,5 point) : ${M('f(0)=0','f(0) = 0')} et ${M('f(x)=2x\\ln x-2x','f(x) = 2x ln x − 2x')} si ${x_} > 0 ; « Montrer que f est continue à droite au point 0. »`}}},
 
 /* ===== 8. retour à l'énigme ===== */
@@ -253,22 +256,23 @@ const STEPS=[
     {tex:`\\lim_{t\\to+\\infty}C(t)=\\dfrac{${T.SEL}}{${T.RETOUR.a}}=${CU.conc}`,alt:`lim_{t→+∞} C(t) = ${T.SEL}/${T.RETOUR.a} = ${CU.conc}`,r:'Le quotient des termes de plus haut degré.'},
     {tex:`${CU.conc}-C(t)=\\dfrac{${CU.conc}(${T.RETOUR.a}t+${T.RETOUR.b})-${T.SEL}t}{${T.RETOUR.a}t+${T.RETOUR.b}}`,alt:`${CU.conc} − C(t) = (${CU.conc}(${T.RETOUR.a}t + ${T.RETOUR.b}) − ${T.SEL}t) / (${T.RETOUR.a}t + ${T.RETOUR.b})`,r:`Pour savoir de quel côté de ${CU.conc} est C(t), on étudie le signe de l’écart ${CU.conc} − C(t).`}],
   pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{ecart:1},d:900}],opts:[
-    {t:`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t + ${T.RETOUR.b})`,ok:true,fb:`Oui : ${CU.conc} × ${T.RETOUR.b} = ${ent(T.RETOUR.haut)}, et ${T.SEL}t − ${T.SEL}t = 0. Ce nombre est positif pour tout <i>t</i> : C(t) reste sous ${CU.conc}.`},
+    {t:`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t + ${T.RETOUR.b})`,ok:true,fb:`Oui : ${CU.conc} × ${T.RETOUR.b} = ${ent(T.RETOUR.haut)}, et ${T.SEL}t − ${T.SEL}t = 0. Ce nombre est positif pour tout <i>t</i> ≥ 0 : C(t) reste sous ${CU.conc}.`},
     {t:`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t − ${T.RETOUR.b})`,indice:`À t = 0, C(0) = 0 : que vaut ${CU.conc} − C(0) ? Et ce quotient en t = 0 ?`,fb:`Le dénominateur reste celui de C(t), ${T.RETOUR.a}t + ${T.RETOUR.b} : on a mis le même dénominateur, on ne le change pas. Seul le numérateur se développe.`},
     {t:`${CU.conc} − C(t) = ${T.RETOUR_LEURRE}/(${T.RETOUR.a}t + ${T.RETOUR.b})`,indice:`Développe ${CU.conc}(${T.RETOUR.a}t + ${T.RETOUR.b}) terme à terme.`,fb:`Tu as multiplié ${T.RETOUR.a}t par ${CU.conc}, mais pas ${T.RETOUR.b}.`}],
-    apres:{tex:[[`${CU.conc}-C(t)=\\dfrac{${TN(T.RETOUR.haut,0)}}{${T.RETOUR.a}t+${T.RETOUR.b}}>0`,`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t + ${T.RETOUR.b}) > 0`]],
+    apres:{tex:[[`${CU.conc}-C(t)=\\dfrac{${TN(T.RETOUR.haut,0)}}{${T.RETOUR.a}t+${T.RETOUR.b}}>0\\quad(t\\ge0)`,`${CU.conc} − C(t) = ${ent(T.RETOUR.haut)}/(${T.RETOUR.a}t + ${T.RETOUR.b}) > 0 pour t ≥ 0`]],
       html:`L’écart tend vers 0 : C(t) s’approche de ${CU.conc} sans jamais l’atteindre. Et ${CU.conc} vient de ${T.SEL}t/${T.RETOUR.a}t : à la longue, la cuve ne contient presque que l’eau versée, à ${CU.conc} g/L. <b>Une limite se démontre : sans tableau, sans calculatrice.</b>`}}},
 
 /* ===== 9. au bac ===== */
 {cle:'bac',beat:9,scene:'lim',set:Z('bac21c'),d:1,sujet:'le premier geste devant une limite',
   text:['Sciences expérimentales, session normale 2021, exercice 1 (2 points).',{t:'Quel est le premier geste ?',fort:true}],
-  html:()=>ENONCE([`1. a) (0,5) Résoudre dans ℝ l’équation : ${M('e^{2x}-4e^x+3=0','e^{2x} − 4e^x + 3 = 0')}`,`c) (0,5) Calculer ${M('\\lim_{x\\to0}\\dfrac{e^{2x}-4e^x+3}{e^{2x}-1}','lim_{x→0} (e^{2x} − 4e^x + 3)/(e^{2x} − 1)')}`])+ADMIS(`Tu verras la fonction exponentielle plus tard. Ici, il suffit de : e⁰ = 1 ; e<sup><i>x</i></sup> tend vers 1 quand ${x_} tend vers 0 ; e<sup><i>x</i></sup> ≠ 1 si ${x_} ≠ 0 ; e<sup>2<i>x</i></sup> = (e<sup><i>x</i></sup>)². La question 1 a) se traite en posant <i>t</i> = e<sup><i>x</i></sup>.`),
+  html:()=>ENONCE([`1. a) (0,5) Résoudre dans ℝ l’équation : ${M('e^{2x}-4e^x+3=0','e^{2x} − 4e^x + 3 = 0')}`,BAC_C()])+ADMIS(`Tu verras la fonction exponentielle plus tard. Ici, il suffit de : e⁰ = 1 ; e<sup><i>x</i></sup> tend vers 1 quand ${x_} tend vers 0 ; e<sup><i>x</i></sup> ≠ 1 si ${x_} ≠ 0 ; e<sup>2<i>x</i></sup> = (e<sup><i>x</i></sup>)². La question 1 a) se traite en posant <i>t</i> = e<sup><i>x</i></sup>.`),
   pari:{...VF([
     ['remplacer x par 0 pour lire la forme',true,'Oui : le premier geste est de remplacer <i>x</i> par 0, pour savoir à quelle forme on a affaire.'],
-    ['conclure que la limite vaut 0',false,'Tu as lu 0/0 comme 0. Le numérateur tend vers 0, mais le dénominateur aussi : la forme ne donne pas la valeur.','Le numérateur tend vers 0, mais le dénominateur aussi : lis la forme.'],
+    ['conclure que la limite vaut 0',false,'Tu as lu 0/0 comme 0. Le numérateur tend vers 0, mais le dénominateur aussi : la forme ne donne pas la valeur.',`Que valent le numérateur et le dénominateur quand on remplace ${x_} par 0 ?`],
     ['mettre e<sup>2<i>x</i></sup> en facteur en haut et en bas',false,'Tu as appliqué la méthode de l’infini. Ici x tend vers 0, pas vers l’infini : c’est un facteur qui s’annule qu’on cherche.','x tend vers 0, pas vers l’infini : quel facteur s’annule ?']]),
     apres:{html:`En 0 : e⁰ = 1, donc 1 − 4 + 3 = 0 et 1 − 1 = 0. C’est une forme « 0/0 ».`}}},
 {cle:'bac-calc',beat:9,scene:'lim',sujet:'réutiliser la factorisation de la question 1 a)',
+  html:()=>ENONCE([`1. ${BAC_C()}`]),
   text:['La question 1 a) a donné les racines de <i>t</i>² − 4<i>t</i> + 3, avec <i>t</i> = e<sup><i>x</i></sup>.'],
   deriv:[{tex:'e^0=1:\\ 1-4+3=0\\ \\text{et}\\ 1-1=0',alt:'en 0 : 1 − 4 + 3 = 0 et 1 − 1 = 0',r:'e⁰ = 1 : forme 0/0.'}],
   pari:{label:`La ligne suivante${NNB}?`,reveal:[{p:{cb:1},d:1400},{p:{trou:1},d:800}],opts:[
@@ -279,7 +283,7 @@ const STEPS=[
       html:`Première ligne : a² − b². Deuxième ligne : e<sup><i>x</i></sup> − 1 ≠ 0 pour ${x_} ≠ 0, on simplifie. Troisième ligne : <i>t</i> = e<sup><i>x</i></sup> tend vers 1, c’est une limite de composée. Barème de la question 1 c) : 0,5 point (barème imprimé du sujet).`}}},
 {cle:'bac-2',beat:9,scene:'lim',set:Z('bac21h'),d:1,sujet:'la valeur de h au point de jonction',
   text:['Même sujet, problème (9 points). On étudie la continuité de h au point 0.',{t:'Quelle est la première ligne de la copie ?',fort:true}],
-  html:()=>ENONCE([`Soit la fonction f définie sur ${M('[0,+\\infty[','[0, +∞[')} par : ${M('f(0)=0','f(0) = 0')} et ${M('f(x)=2x\\ln x-2x','f(x) = 2x ln x − 2x')} si ${x_} &gt; 0`,`1. (0,5) Montrer que f est continue à droite au point 0.`,`8. On considère la fonction h définie sur ℝ par ${M('h(x)=\\begin{cases}x^3+3x&;\\ x\\le0\\\\2x\\ln x-2x&;\\ x>0\\end{cases}','h(x) = x³ + 3x ; x ≤ 0 et h(x) = 2x ln x − 2x ; x > 0')}`,`a) (0,5) Etudier la continuité de h au point 0`])+ADMIS('ln <i>x</i> tend vers −∞ quand <i>x</i> tend vers 0⁺ (leçon logarithme). La question 1 est supposée traitée.'),
+  html:()=>ENONCE(BAC_H())+ADMIS('ln <i>x</i> tend vers −∞ quand <i>x</i> tend vers 0⁺ (leçon logarithme). La question 1 est supposée traitée.'),
   pari:{...VF([
     [M('h(0)=0^3+3\\times0=0','h(0) = 0³ + 3 × 0 = 0'),true,'Oui : 0 ≤ 0, donc h(0) se calcule avec la première formule.'],
     [M('h(0)=2\\times0\\times\\ln0-0','h(0) = 2 × 0 × ln 0 − 0'),false,'Tu as pris la formule de x > 0. En 0, c’est la première qui s’applique, car x ≤ 0 inclut 0.',`En 0, quelle condition est vraie : ${x_} ≤ 0 ou ${x_} > 0 ?`],
@@ -288,7 +292,7 @@ const STEPS=[
 {cle:'bac-2-droite',beat:9,scene:'lim',sujet:'réutiliser une question précédente',
   text:['Il reste la limite à droite.'],
   deriv:[{tex:'h(0)=0^3+3\\times0=0',alt:'h(0) = 0³ + 3 × 0 = 0',r:'Première formule, car 0 ≤ 0.'},{tex:'\\lim_{x\\to0^{-}}h(x)=0',alt:'lim_{x→0⁻} h(x) = 0',r:'À gauche, h est un polynôme.'}],
-  html:()=>ENONCE([`8. a) (0,5) Etudier la continuité de h au point 0`]),
+  html:()=>ENONCE(BAC_H()),
   pari:{label:`La ligne de la limite à droite${NNB}?`,opts:[
     {t:'lim h = lim f = 0 quand x → 0⁺, car h = f pour x > 0',ok:true,fb:'Oui : pour <i>x</i> &gt; 0, h(<i>x</i>) = f(<i>x</i>), et la question 1 donne la limite à droite de f en 0.'},
     {t:'lim h = 0 × (−∞) quand x → 0⁺ : elle n’existe pas',indice:'« 0 × (−∞) » est une forme indéterminée : elle ne dit pas que la limite manque. Pour x > 0, que vaut h(x) ?',fb:'« 0 × (−∞) » est une forme indéterminée, pas une absence de limite. Pour <i>x</i> &gt; 0, h(<i>x</i>) = f(<i>x</i>) et la question 1 donne déjà la limite.'},
@@ -305,22 +309,22 @@ const STEPS=[
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:1,rv:0},sujet:'« ∞ − ∞ » n’est pas 0',
-  text:['Trois copies fautives, pour finir. La première : une différence d’infinis.',{t:'Quelle est son erreur ?',fort:true}],
+  text:['Trois copies d’élèves, pour finir. La première : une différence d’infinis.',{t:'Que penses-tu de cette copie ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     ['« ∞ − ∞ » n’est pas 0 : x³ l’emporte, la limite est +∞',true,'Oui : <i>x</i>³(1 − 4/<i>x</i>) a pour facteurs <i>x</i>³ → +∞ et 1 − 4/<i>x</i> → 1 : la limite est +∞.'],
-    ['aucune : deux infinis qui se soustraient s’annulent',false,'Tu as cru qu’une différence d’infinis vaut 0. Ce n’est pas une valeur : c’est une forme indéterminée, qu’on transforme avant de conclure.','« ∞ − ∞ » est-elle une valeur ou une forme indéterminée ?'],
+    ['aucune erreur : deux infinis qui se soustraient s’annulent',false,'Tu as cru qu’une différence d’infinis vaut 0. Ce n’est pas une valeur : c’est une forme indéterminée, qu’on transforme avant de conclure.','« ∞ − ∞ » est-elle une valeur ou une forme indéterminée ?'],
     ['la limite est −∞ : le coefficient 4 l’emporte sur 1',false,'Tu as comparé les coefficients. C’est le terme de plus haut degré qui l’emporte : <i>x</i>³ contre <i>x</i>².','Qui grandit le plus vite, x³ ou 4x² ?']])}},
 {cle:'q2',beat:10,scene:'quiz',set:{qi:2,rv:0},sujet:'la limite et la valeur en un point',
-  text:[`f(${x_}) = (${x_}² + 2${x_} − 3)/(${x_} − 1) si ${x_} ≠ 1, et f(1) = 0. Une copie : « lim f(${x_}) = f(1) = 0 quand ${x_} → 1, donc f est continue au point 1. »`,{t:'Quelle est son erreur ?',fort:true}],
+  text:[`f(${x_}) = (${x_}² + 2${x_} − 3)/(${x_} − 1) si ${x_} ≠ 1, et f(1) = 0. Une copie : « lim f(${x_}) = f(1) = 0 quand ${x_} → 1, donc f est continue au point 1. »`,{t:'Que penses-tu de cette copie ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     [`la limite vaut ${T.Q2.lim}, pas f(1) : f n’est pas continue`,true,`Oui : pour ${x_} ≠ 1, f(${x_}) = (${x_} − 1)(${x_} + 3)/(${x_} − 1) = ${x_} + 3, qui s’approche de ${T.Q2.lim}. La limite et la valeur diffèrent.`],
-    ['aucune : la limite en 1 est toujours f(1)',false,'Tu as confondu la limite avec la valeur. La limite regarde les x proches de 1, jamais 1 lui-même.','La limite en 1 regarde-t-elle x = 1 ?'],
+    ['aucune erreur : la limite en 1 est toujours f(1)',false,'Tu as confondu la limite avec la valeur. La limite regarde les x proches de 1, jamais 1 lui-même.','La limite en 1 regarde-t-elle x = 1 ?'],
     ['la limite n’existe pas : en 1, c’est 0/0',false,'Tu as lu « 0/0 » comme une absence de limite. C’est une forme indéterminée : on factorise, et la limite existe.',`Pour ${x_} ≠ 1, factorise ${x_}² + 2${x_} − 3 : 1 en est une racine.`]])}},
 {cle:'q3',beat:10,scene:'quiz',set:{qi:3,rv:0},sujet:'asymptote verticale ou horizontale',
-  text:['Une copie : « lim f(<i>x</i>) = +∞ quand <i>x</i> → 2⁺, donc la droite d’équation <i>y</i> = 2 est asymptote à la courbe (C). »',{t:'Quelle est son erreur ?',fort:true}],
+  text:['Une copie : « lim f(<i>x</i>) = +∞ quand <i>x</i> → 2⁺, donc la droite d’équation <i>y</i> = 2 est asymptote à la courbe (C). »',{t:'Que penses-tu de cette copie ?',fort:true}],
   pari:{label:'Réponds',reveal:[{p:{rv:2},d:1500}],...VF([
     ['l’asymptote est verticale : c’est la droite x = 2',true,'Oui : une limite infinie en 2 donne une asymptote verticale, la droite d’équation <i>x</i> = 2.'],
-    ['aucune : une limite infinie en 2 donne y = 2',false,'Tu as écrit l’asymptote comme une droite horizontale. Une limite infinie en 2 donne <i>x</i> = 2, pas <i>y</i> = 2.','La droite y = 2 est-elle verticale ou horizontale ?'],
+    ['aucune erreur : une limite infinie en 2 donne y = 2',false,'Tu as écrit l’asymptote comme une droite horizontale. Une limite infinie en 2 donne <i>x</i> = 2, pas <i>y</i> = 2.','La droite y = 2 est-elle verticale ou horizontale ?'],
     ['il faut aussi la limite en +∞ pour conclure',false,'Tu as cru qu’il faut la limite à l’infini. La limite infinie en 2 suffit pour l’asymptote verticale.','Pour l’asymptote verticale x = 2, la limite en 2 suffit-elle ?']])}},
 {cle:'fin',beat:10,scene:'end',set:{n:0},seq:[{p:{n:6},d:3200,w:300}],
   text:['Fin de la leçon « Les limites ».'],html:()=>profileHTML()}
@@ -381,10 +385,10 @@ const CTL={
       const sync=()=>{if(!$('#ot'))return;const i=idx(),t=T.CRANS_T[i];rt.value=i;$('#ot').textContent=ent(t);
         if(t>=T.T_FIN&&!S.tOk&&!S.tMontre){S.tOk=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
         $('#tfb').innerHTML=ty(t>=T.T_FIN?`Aussi près de ${T.CUVE.conc} qu’on veut : il suffit d’attendre assez. À ${ent(T.T_FIN)} minutes, il manque ${T.sig3(T.ECART(T.T_FIN))}${NNB}g/L.`:'Fais glisser le temps vers la droite. Que devient la concentration ?');};
-      rt.addEventListener('input',()=>{ctx.stop();pose(+rt.value);sync();});
+      rt.addEventListener('input',()=>{ctx.stop();boucle++;pose(+rt.value);sync();});
       rt.addEventListener('change',()=>{if(S.tOk||S.tMontre)return;S.tEssais++;if(S.tEssais>=2)dispo();});
-      bt.addEventListener('click',()=>{if(S.tOk||S.tMontre)return;S.tMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();ctx.stop();
-        const mon=++boucle;(async()=>{for(let i=idx();i<T.CRANS_T.length;i++){if(mon!==boucle||!$('#rt'))return;pose(i);sync();await ctx.wait(600);}sync();})();});
+      bt.addEventListener('click',()=>{if(S.tOk||S.tMontre)return;bt.disabled=true;bt.hidden=true;ctx.stop();
+        const mon=++boucle;(async()=>{for(let i=idx();i<T.CRANS_T.length;i++){if(mon!==boucle||!$('#rt'))return;pose(i);sync();await ctx.wait(600);}if(mon!==boucle||!$('#rt'))return;S.tMontre=true;sync();ctx.majNav();})();});
       pose(idx());sync();
       hooks.frame=sync;
       clearTimeout(minuteur);minuteur=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='cuve-curseur')dispo();},20000);}},
