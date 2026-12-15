@@ -14,7 +14,7 @@
  */
 import { JEU, ST, fr, ent, frT, xb, sg, vr } from "./biometrie-outils.js";
 
-const BORD = [100, 200, 300, 450, 640, 880];
+const BORD = [40, 158, 276, 453, 677, 960];
 const CX = BORD.slice(0, 5).map((a, i) => (a + BORD[i + 1]) / 2);
 const Y0 = 140, HH = 52, RH = 44;
 
@@ -32,16 +32,16 @@ export function scenesB(ctx, O) {
       for (let c = 0; c < 5; c++) {
         const gg = E("g", {}, this.tg);
         E("rect", { x: BORD[c], y: Y0, width: BORD[c + 1] - BORD[c], height: HH, class: "cell" }, gg);
-        fx(gg, CX[c], Y0 + 34, tete[c], "t-lab2 s-ink", "middle");
+        fx(gg, CX[c], Y0 + 34, tete[c], "t-lab2 s-ink bi-tab", "middle");
         const cel = [];
         for (let r = 0; r < 8; r++) {
           const y = Y0 + HH + r * RH, rect = E("rect", { x: BORD[c], y, width: BORD[c + 1] - BORD[c], height: RH, class: "cell" }, gg);
-          cel.push({ rect, t: fx(gg, CX[c], y + 30, "", "t-lab s-ink", "middle") });
+          cel.push({ rect, t: fx(gg, CX[c], y + 30, "", "t-lab s-ink bi-tab", "middle") });
         }
-        const rs = E("rect", { x: BORD[c], y: 0, width: BORD[c + 1] - BORD[c], height: RH, class: "cell" }, gg), st = fx(gg, CX[c], 0, "", "t-lab2 s-a", "middle");
+        const rs = E("rect", { x: BORD[c], y: 0, width: BORD[c + 1] - BORD[c], height: RH, class: "cell" }, gg), st = fx(gg, CX[c], 0, "", "t-lab2 s-a bi-tab", "middle");
         this.cols.push({ g: gg, cel, rs, st });
       }
-      this.res = [0, 1, 2].map(() => fx(g, 100, 0, "", "t-lab2 s-ink", "start"));
+      this.res = [0, 1, 2].map(() => fx(g, 100, 0, "", "t-lab2 s-ink bi-tab", "start"));
       this.srcT = fx(g, 500, 116, "", "t-sous", "middle");
     },
     render() {
@@ -70,7 +70,7 @@ export function scenesB(ctx, O) {
         `*V* = ${frT(S.SC)} / ${ent(S.N)} = ${vr(p.jeu)}`,
         `σ = √*V* ≈ ${sg(p.jeu)}`,
       ];
-      this.res.forEach((t, i) => { setFx(t, L[i]); t.setAttribute("x", (BORD[0] + dx).toFixed(1)); t.setAttribute("y", yS + RH + 38 + i * 36); show(t, clamp(p.res - i, 0, 1)); });
+      this.res.forEach((t, i) => { setFx(t, L[i]); t.setAttribute("x", (BORD[0] + dx).toFixed(1)); t.setAttribute("y", yS + RH + 38 + i * 40); show(t, clamp(p.res - i, 0, 1)); });
       setFx(this.srcT, p.src || ""); show(this.srcT, p.src ? 1 : 0);
     },
   });

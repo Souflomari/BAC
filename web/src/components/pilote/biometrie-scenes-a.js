@@ -275,7 +275,7 @@ export function scenesA(ctx, O) {
       pn.leg.forEach((L, i) => {
         const it = items[i];
         if (!it) { show(L.g, 0); return; }
-        const s = STY[it[0]] || STY.M, y = G.yt + 12 + i * 30;
+        const s = STY[it[0]] || STY.M, y = G.yt + 32 + i * 28;
         L.l.setAttribute("x1", G.x0 + 14); L.l.setAttribute("x2", G.x0 + 54); L.l.setAttribute("y1", y - 6); L.l.setAttribute("y2", y - 6); L.l.setAttribute("class", s.k); s.d ? L.l.setAttribute("stroke-dasharray", s.d) : L.l.removeAttribute("stroke-dasharray");
         setFx(L.t, it[1]); L.t.setAttribute("x", G.x0 + 64); L.t.setAttribute("y", y); show(L.g, i === 0 && it[0] === "M" && p.gris > 0.5 ? 0.5 : 1);
       });

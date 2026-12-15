@@ -38,4 +38,6 @@
 /* au téléphone (390 px de large, la toile mesure 1 000 unités), le texte de la scène part de 28 unités, soit 11 px réels */
 @media (max-width: 639px) {
   .pilote[data-pilote="biometrie"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+  /* le tableau d'un lot : cinq colonnes, le texte y est le plus grand que les colonnes permettent */
+  .pilote[data-pilote="biometrie"] [data-pilote-scene] :is(.t-lab, .t-lab2).bi-tab { font-size: 33px; }
 }
