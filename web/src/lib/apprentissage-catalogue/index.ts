@@ -44,6 +44,7 @@ import { LUMIERE } from "./lumiere";
 import { MITOSE_ADN } from "./mitose-adn";
 import { MUSCLE } from "./muscle";
 import { GENIE_GENETIQUE } from "./genie-genetique";
+import { PRIMITIVES } from "./primitives";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -83,6 +84,7 @@ export const LECONS: CatalogueLecon[] = [
   MITOSE_ADN,
   MUSCLE,
   GENIE_GENETIQUE,
+  PRIMITIVES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

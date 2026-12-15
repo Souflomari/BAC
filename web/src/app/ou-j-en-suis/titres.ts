@@ -26,6 +26,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "lois-de-newton": "Les lois de Newton",
   derivation: "Dérivation et étude de fonctions",
   tvi: "Le théorème des valeurs intermédiaires",
+  primitives: "Primitives et calcul intégral",
   "equations-differentielles": "Équations différentielles",
   "ondes-progressives": "Les ondes mécaniques progressives",
   "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
