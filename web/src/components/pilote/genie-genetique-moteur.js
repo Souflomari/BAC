@@ -17,7 +17,7 @@
 import { monterLecon } from "./noyau";
 import {
   SITES, bouts, apparie, decrit, FRAG_A, SITE_A, bas, decale, siteGaucheDroite, BRIN_SAVOIR, compl, ETAPES, ETAPES_LONGUES, suite,
-  encadre, siteDansCodante, nbSites, enzymesQuiEncadrent, enzymesQuiCoupent, CARTE, poussent, LOTS, INSULINES, nbMot, nbMorceaux, nbSitesPlasmide,
+  encadre, siteDansCodante, nbSites, enzymesQuiEncadrent, enzymesQuiCoupent, CARTE, poussent, LOTS, INSULINES, nbMot, deNb, nbOuAucun, nbMorceaux, nbSitesPlasmide,
 } from "./genie-genetique-outils";
 import { mots } from "./genie-genetique-mots";
 import { scenesA } from "./genie-genetique-scenes-a";
@@ -109,7 +109,7 @@ export function monterPilote(root) {
           ...VF([
             ["des gènes que la cellule exprime : ils lui font fabriquer des hormones de croissance", true, "Oui : le segment porte des gènes, que la cellule de plante lit. Les hormones qu’elle fabrique la font se diviser."],
             ["des gènes de division de bactérie : la cellule se divise comme une bactérie", false, "Ce que le segment lui apporte, ce sont des gènes qu’elle lit : ils lui font fabriquer des hormones de croissance.", "La cellule garde sa nature de plante. Que peut lui apporter un segment d’ADN, une fois lu ?"],
-            ["un gène de la plante, recopié : la cellule en a deux fois plus et se divise", false, "Le segment vient de la bactérie : ce n’est pas une copie d’un gène de la plante. Il apporte des gènes que la cellule n’avait pas, et qu’elle lit pour fabriquer des hormones de croissance.", "D’où vient le segment : de la plante, ou de la bactérie ?"]]),
+            ["des gènes que la cellule copie sans les lire : ils ne lui font rien fabriquer", false, "Un gène que la cellule ne lit pas ne lui fait rien fabriquer. Pour qu’elle se divise sans arrêt, le segment doit apporter des gènes qu’elle lit.", "Un gène que la cellule ne lit pas peut-il lui faire fabriquer quelque chose ?"]]),
         } },
       { cle: "modification", beat: 2, scene: "cellule", set: ce({ m: 0, q: 0, int: 1 }), sujet: "la modification génétique",
         text: ["Le segment a atteint le noyau de la cellule.", { t: "Qu’est-ce qui a changé dans cette cellule ?", fort: true }],
@@ -118,8 +118,8 @@ export function monterPilote(root) {
           apres: { html: "<b>Une cellule dont l’ADN porte un gène venu d’un autre être vivant, qu’elle exprime : c’est une [[modification-genetique|modification génétique]] (formulation indicative).</b> Elle se transmet aux cellules filles." },
           ...VF([
             ["son ADN porte un gène venu d’un autre être vivant, qu’elle exprime", true, "Oui : un gène étranger est dans son ADN, et la cellule le lit."],
-            ["elle est devenue en partie une cellule de bactérie", false, "Elle reste une cellule de plante : elle a reçu un gène de la bactérie, pas la bactérie.", "Qu’est-ce qui est entré dans la cellule : une bactérie, ou un morceau de son ADN ?"],
-            ["rien dans son ADN : elle a seulement reçu des hormones", false, "Le segment est dans l’ADN du noyau : c’est l’ADN qui a changé.", "Où est maintenant le segment : dans le cytoplasme, ou dans l’ADN ?"]]),
+            ["son ADN porte un gène de plus, venu d’un autre être vivant, mais elle ne le lit pas", false, "Elle lit ce gène : c’est ce qui lui fait fabriquer des hormones de croissance.", "Le gène ajouté reste-t-il sans effet, ou la cellule s’en sert-elle ?"],
+            ["un de ses gènes a été remplacé par un gène venu d’un autre être vivant", false, "Elle n’a perdu aucun de ses gènes : le gène étranger s’est ajouté aux siens.", "Les gènes de la cellule ont-ils été retirés, ou le segment s’est-il ajouté à eux ?"]]),
         } },
 
       /* ===== 3. un problème, des outils ===== */
@@ -223,7 +223,7 @@ export function monterPilote(root) {
           label: "Ta réponse", reveal: [{ p: { gap: 1 }, d: 1100 }],
           apres: { html: "À chaque jonction, il reste une coupure par brin : aucune base ne manque." },
           ...VF([
-            ["des liaisons : à chaque jonction, chaque brin garde une coupure", true, "Oui : l’appariement tient les deux brins ensemble, mais chaque brin reste coupé à chaque jonction."],
+            ["des liaisons : à chaque jonction, chaque brin garde une coupure", true, "Oui : les deux brins restent appariés ensemble, mais chaque brin reste coupé à chaque jonction."],
             ["rien : l’appariement des bases suffit à tenir le gène", false, "Les bases appariées tiennent mal : à chaque jonction, chaque brin reste coupé.", "L’appariement tient les deux brins ensemble. Et le long d’un même brin, la coupure est-elle refermée ?"],
             ["des bases : la coupure en a enlevé, il faut les remettre", false, "Une coupure ne retire aucune base : rien ne manque, il reste à refermer les coupures.", "Compte les bases avant et après la coupure : en manque-t-il une ?"]]),
         } },
@@ -235,7 +235,7 @@ export function monterPilote(root) {
           ...VF([
             ["une enzyme qui relie deux nucléotides voisins d’un même brin", true, "Oui : elle referme chaque coupure en reliant les deux nucléotides voisins."],
             ["l’enzyme de restriction, qui agit en sens inverse", false, "L’enzyme de restriction coupe : elle a fait les coupures. Pour les refermer, il faut une autre enzyme.", "Qui a fait ces coupures ? Peut-elle aussi les refermer ?"],
-            ["une enzyme qui ajoute des nucléotides en face d’un brin modèle", false, "Cette enzyme-là copie ou transcrit un brin. Ici aucun nucléotide ne manque : il faut relier deux nucléotides voisins.", "Ici, manque-t-il des nucléotides, ou faut-il relier ceux qui sont déjà là ?"]]),
+            ["une enzyme qui apparie les bases des deux bouts", false, "Les bases sont déjà appariées. Ce qui reste, ce sont les coupures le long de chaque brin : il faut relier deux nucléotides voisins.", "Les bases des deux bouts sont-elles encore à apparier, ou faut-il relier des nucléotides voisins d’un même brin ?"]]),
         } },
 
       /* ===== 6. dans la bactérie ===== */
@@ -281,11 +281,11 @@ export function monterPilote(root) {
         text: ["Voici trois insulines.", { t: "En vous basant sur ce tableau, quelle insuline est la plus proche de l’insuline humaine ?", fort: true }],
         pari: {
           label: "Ta réponse",
-          apres: { html: `Le gène est humain et le code est commun : la bactérie fabrique la même suite d’acides aminés que l’insuline humaine. Les insulines de porc et de bœuf diffèrent de ${nbMot(INS.porc.diff)} et de ${nbMot(INS.boeuf.diff)} acides aminés. 1978 : une bactérie fabrique l’insuline humaine, sans prélever de pancréas d’animal.` },
+          apres: { html: `Le gène est humain et le code est commun : la bactérie fabrique la même suite d’acides aminés que l’insuline humaine. Les insulines de porc et de bœuf diffèrent respectivement ${deNb(INS.porc.diff)} et ${deNb(INS.boeuf.diff)} acides aminés. 1978 : une bactérie fabrique l’insuline humaine, sans prélever de pancréas d’animal.` },
           ...VF([
-            [`celle de la bactérie : ${dAA(INS.bacterie.diff)}`, true, "Oui : aucune différence, car son gène est humain et lu avec le même code que le nôtre."],
+            [`celle de la bactérie : ${dAA(INS.bacterie.diff)}`, true, `Oui : ${nbOuAucun(INS.bacterie.diff)} acide aminé de différence, car son gène est humain et lu avec le même code que le nôtre.`],
             [`celle de bœuf : ${dAA(INS.boeuf.diff)}`, false, `Plus la différence est grande, plus l’insuline est éloignée de l’humaine : ${nbMot(INS.boeuf.diff)} est la plus grande des différences du tableau.`, `Une différence de ${nbMot(INS.boeuf.diff)} acides aminés rapproche-t-elle de l’insuline humaine, ou en éloigne-t-elle ?`],
-            [`celle de porc : ${dAA(INS.porc.diff)}`, false, `Une différence d’un acide aminé est petite, mais la ligne de la bactérie en compte moins encore : aucune.`, "Relis les trois lignes du tableau : laquelle a la plus petite différence ?"]]),
+            [`celle de porc : ${dAA(INS.porc.diff)}`, false, `Une différence ${deNb(INS.porc.diff)} acide aminé est petite, mais la ligne de la bactérie en compte moins encore : ${nbOuAucun(INS.bacterie.diff)}.`, "Relis les trois lignes du tableau : laquelle a la plus petite différence ?"]]),
         } },
       { cle: "pas-humaine", beat: 6, scene: "cellule", set: ce({ m: 1, pl: 1, en: 1, ex: 1, rib: 1, prot: 1 }), sujet: "la bactérie reste une bactérie",
         text: ["La bactérie fabrique de l’insuline humaine.", { t: "Qu’est-elle devenue ?", fort: true }],
@@ -384,8 +384,8 @@ export function monterPilote(root) {
           apres: { html: `<p>3. <b>Le plasmide porte un site ${M_ECO}</b> : la même enzyme l’ouvre, et les bouts sont complémentaires. (0,25 pt, indicatif)</p><p>4. <b>Une ligase</b> relie le gène et le plasmide : ADN recombiné. (0,25 pt, indicatif)</p>` },
           ...VF([
             [`Le plasmide a un site ${M_ECO} : on l’ouvre avec ${M_ECO}, les bouts s’apparient`, true, "Oui : la même enzyme des deux côtés donne des bouts qui s’apparient."],
-            [`Le plasmide porte un site ${M_BAM} : on l’ouvre avec ${M_BAM}, pour y loger le gène`, false, "Avec deux enzymes différentes, les bouts ne s’apparient pas : le gène coupé par EcoRI ne se colle pas à un plasmide coupé par BamHI.", "Le gène a été coupé par EcoRI : avec quelle enzyme faut-il ouvrir le plasmide ?"],
-            [`On coupe le gène avec ${M_ECO} et on recolle les bouts avec ${M_ECO}`, false, "EcoRI coupe, elle ne recolle pas : c’est le rôle d’une autre enzyme, la ligase.", "Qui recolle les bouts : l’enzyme qui coupe, ou une autre ?"]]),
+            [`Le plasmide porte un site ${M_BAM} : on l’ouvre avec ${M_BAM}, pour y loger le gène`, false, `Avec deux enzymes différentes, les bouts ne s’apparient pas : le gène coupé par ${M_ECO} ne se colle pas à un plasmide coupé par ${M_BAM}.`, `Le gène a été coupé par ${M_ECO} : avec quelle enzyme faut-il ouvrir le plasmide ?`],
+            [`On coupe le gène avec ${M_ECO} et on recolle les bouts avec ${M_ECO}`, false, `${M_ECO} coupe, elle ne recolle pas : c’est le rôle d’une autre enzyme, la ligase.`, "Qui recolle les bouts : l’enzyme qui coupe, ou une autre ?"]]),
         } },
       { cle: "bac-2", beat: 9, scene: "table", set: tb({ mode: "lots", n: 3 }), sujet: "comparer la croissance de trois lots sur antibiotique",
         text: ["Exercice construit, sur la forme des sujets. Document 2 : trois lots de bactéries, mises au contact de plasmides, cultivées avec et sans antibiotique.", "1. En vous basant sur le document 2, comparez la croissance des trois lots sur le milieu contenant l’antibiotique, puis expliquez la présence de la protéine humaine dans le seul lot 1. (1,5 pt, indicatif)", "2. Déduisez ce qu’a subi la bactérie du lot 1. (0,5 pt, indicatif)", { t: "La ligne de la comparaison ?", fort: true }],
@@ -394,8 +394,8 @@ export function monterPilote(root) {
           apres: { html: `Une comparaison s’appuie sur le document : avec l’antibiotique, les ${LOTS_PV} poussent, le ${LOT_NON} non. (0,5 pt, indicatif)` },
           ...VF([
             [`Seuls les ${LOTS_PV} poussent : ils portent le plasmide, donc la résistance`, true, "Oui : avec l’antibiotique, seuls poussent les lots dont le plasmide porte le gène de résistance."],
-            ["Les lots 1, 2 et 3 poussent : l’antibiotique rend les bactéries résistantes", false, "Le lot 3 ne pousse pas avec l’antibiotique : il n’a pas de plasmide, donc pas de gène de résistance. L’antibiotique ne rend personne résistant.", "Dans le document, le lot sans plasmide pousse-t-il avec l’antibiotique ?"],
-            ["Aucun des lots 1, 2 et 3 ne pousse : l’antibiotique tue toutes les bactéries", false, "Les lots 1 et 2 poussent avec l’antibiotique : leur plasmide porte le gène de résistance.", "Relis la colonne « avec antibiotique » : tous les lots y ont-ils le même sort ?"]]),
+            ["Les lots 1, 2 et 3 poussent : l’antibiotique rend les bactéries résistantes", false, `Le ${LOT_NON} ne pousse pas avec l’antibiotique : il n’a pas de plasmide, donc pas de gène de résistance. L’antibiotique ne rend personne résistant.`, "Dans le document, le lot sans plasmide pousse-t-il avec l’antibiotique ?"],
+            ["Aucun des lots 1, 2 et 3 ne pousse : l’antibiotique tue toutes les bactéries", false, `Les ${LOTS_PV} poussent avec l’antibiotique : leur plasmide porte le gène de résistance.`, "Relis la colonne « avec antibiotique » : tous les lots y ont-ils le même sort ?"]]),
         } },
       { cle: "bac-2-prot", beat: 9, scene: "table", set: tb({ mode: "lots", n: 3 }), sujet: "expliquer la présence de la protéine humaine",
         text: ["Même document 2.", { t: "La ligne de l’explication ?", fort: true }],
@@ -403,7 +403,7 @@ export function monterPilote(root) {
           label: "Ligne 2",
           apres: { html: "On explique avec le gène, pas avec le seul plasmide. (1 pt, indicatif)" },
           ...VF([
-            ["Son plasmide porte le gène humain : la bactérie lit ce gène et fabrique la protéine", true, "Oui : le lot 2 a un plasmide sans le gène humain, donc sans la protéine."],
+            ["Le plasmide du lot 1 porte le gène humain : la bactérie lit ce gène et fabrique la protéine", true, "Oui : le lot 2 a un plasmide sans le gène humain, donc sans la protéine."],
             ["Un plasmide suffit : toute bactérie qui en a un fabrique la protéine humaine", false, "Le lot 2 a un plasmide et n’a pas la protéine : son plasmide, non coupé, ne porte pas le gène humain. Un plasmide ne suffit pas.", "Le lot 2 a un plasmide : fabrique-t-il la protéine humaine ?"],
             ["La bactérie du lot 1 est devenue humaine : elle fabrique donc la protéine", false, "Une bactérie ne devient pas humaine : elle fabrique une protéine de plus, grâce à un gène de plus.", "Que reçoit la bactérie du lot 1 : un organisme humain, ou un gène ?"]]),
         } },

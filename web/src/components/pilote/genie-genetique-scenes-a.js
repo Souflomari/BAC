@@ -135,7 +135,7 @@ export function scenesA(ctx) {
       E("rect", { x: 60, y: 300, width: 380, height: 130, rx: 65, class: "cell" }, g);
       E("rect", { x: 60, y: 300, width: 380, height: 130, rx: 65, class: "k-ink nofill", "stroke-width": 3.5 }, g);
       E("path", { d: "M100 365C100 330 160 322 230 324C310 326 390 332 390 365C390 400 310 408 230 406C160 404 100 400 100 365Z", class: "k-ink nofill", "stroke-width": 3 }, g);
-      txt(g, 250, 490, "bactérie Bt", "t-titre s-ink", "middle");
+      txt(g, 250, 536, "bactérie Bt", "t-titre s-ink", "middle");
       // le maïs : une tige, des feuilles, une cellule
       E("line", { x1: 620, x2: 920, y1: 600, y2: 600, class: "k-line", "stroke-width": 2 }, g);
       E("rect", { x: 758, y: 230, width: 24, height: 370, class: "reg f-c" }, g);
@@ -147,9 +147,11 @@ export function scenesA(ctx) {
       // à la révélation : le gène de la bactérie, et la même marque dans la cellule du maïs
       this.gn = E("g", {}, g);
       E("path", { d: "M170 405C210 408 270 408 310 405", class: "k-a nofill", "stroke-width": 9 }, this.gn);
-      txt(this.gn, 240, 452, "un gène", "t-sous s-a", "middle");
+      txt(this.gn, 240, 470, "un gène", "t-sous s-a", "middle");
       E("line", { x1: 770 - 7, x2: 770 + 9, y1: 400, y2: 400, class: "k-a", "stroke-width": 5 }, this.gn);
       E("path", { d: "M440 365C520 365 600 385 730 396", class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "5 6", "marker-end": "url(#arw)" }, this.gn);
+      txt(this.gn, 545, 424, "gène isolé, transféré", "t-sous", "middle");
+      txt(this.gn, 545, 444, "par génie génétique", "t-sous", "middle");
     },
     render() { show(this.gn, this.p.g); },
   });
@@ -236,9 +238,9 @@ export function scenesA(ctx) {
       this.recT = txt(this.rec, 20, -48, "plasmide recombiné", "t-sous", "end");
       // les ribosomes et la chaîne qui en sort
       this.rb = E("g", {}, this.ba);
-      [[250, 322], [565, 330], [610, 395], [660, 335]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
-      txt(this.rb, 668, 290, "ribosomes", "t-sous", "middle");
-      E("line", { x1: 662, y1: 298, x2: 660, y2: 312, class: "k-dim", "stroke-width": 1.6 }, this.rb);
+      [[662, 318], [660, 392], [530, 448], [600, 456]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
+      txt(this.rb, 668, 272, "ribosomes", "t-sous", "middle");
+      E("line", { x1: 664, y1: 280, x2: 662, y2: 297, class: "k-dim", "stroke-width": 1.6 }, this.rb);
       this.ch = E("g", {}, this.ba);
       this.chb = [];
       const pts = [[705, 330], [740, 360], [775, 330], [810, 360]];

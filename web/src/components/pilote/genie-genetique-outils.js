@@ -163,6 +163,10 @@ export const INSULINES = [
 ];
 const MOTS_NB = { 1: "un", 2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six" };
 export const nbMot = (n) => MOTS_NB[n] ?? String(n);
+/* « d’un » / « de trois » : la préposition s’élide devant « un » */
+export const deNb = (n) => (n === 1 ? "d’un" : `de ${nbMot(n)}`);
+/* « aucun » pour zéro, sinon le nombre en toutes lettres */
+export const nbOuAucun = (n) => (n === 0 ? "aucun" : nbMot(n));
 
 /* ---------- le tableau de la protéine Bt [C] : construit d'après la règle « elle n'agit que si le récepteur est là » ---------- */
 export const CRY = [

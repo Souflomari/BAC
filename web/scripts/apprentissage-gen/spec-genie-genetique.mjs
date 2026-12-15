@@ -15,7 +15,7 @@ export default {
   q: {
     "v-savoir": ["", "-", "gg.brin-sens", "gg.u-dans-adn"],
     "adn-t": ["C1", "-", "gg.cellule-devient-bacterie", "gg.proteine-pour-gene"],
-    modification: ["C1", "-", "gg.cellule-devient-bacterie", "gg.galle-produit"],
+    modification: ["C1", "-", "gg.proteine-pour-gene", "gg.gene-remplace"],
     plasmide: ["C1", "-", "gg.plasmide-mal-compris", "gg.plasmide-mal-compris"],
     palindrome: ["C1", "-", "gg.brin-sens", "i"],
     "bouts-collants": ["C1", "-", "gg.bouts-meme-sequence", "-"],
@@ -43,7 +43,7 @@ export default {
   },
   g: {
     "bouts-collants": { "site lu de 3′ vers 5′": "gg.brin-sens", "site entier pris pour le bout collant": "i", "un morceau par coupure": "gg.morceau-par-coupure", "même séquence crue non appariable": "gg.bouts-meme-sequence", "coupure droite": "gg.coupure-droite" },
-    "choisir-enzyme": { "l’enzyme qui coupe dans la partie codante": "gg.couper-dans-codante", "celle qui coupe le plus": "gg.couper-plus", "deux enzymes différentes": "gg.deux-enzymes", "les enzymes coupent n’importe où": "gg.enzyme-partout" },
+    "choisir-enzyme": { "l’enzyme qui coupe dans la partie codante": "gg.couper-dans-codante", "celle qui coupe le plus": "gg.couper-plus", "deux enzymes différentes": "gg.deux-enzymes", "site du plasmide dans le gène de résistance": "gg.gene-sans-resistance" },
     "plasmide-coupe": { "circulaire traité comme linéaire": "gg.circulaire-lineaire", "un site compté pour deux coupures": "gg.site-deux-coupures", "un seul bout compté par coupure": "i", "morceau mal lu sur l’anneau": "i", "une coupure retire le gène": "gg.coupure-retire" },
     selection: { "l’antibiotique rend résistant": "gg.antibiotique-resistance", "tous ceux qui poussent produisent": "gg.pousse-produit", "gène sans résistance supposé pousser": "gg.gene-sans-resistance", "lots que l’antibiotique arrête retenus": "i" },
     "etapes-schema": { "tri avant l’entrée du plasmide": "gg.tri-avant-entree", "ligase avant la coupure": "gg.ligase-avant-coupure", "ADN-T pris pour la bactérie entière": "gg.adn-t-bacterie", "plasmide pris pour le chromosome": "gg.plasmide-chromosome", "ADN du noyau pris pour l’ADN-T": "gg.adn-noyau-adn-t", "ADN du noyau pris pour la bactérie entière": "gg.adn-noyau-adn-t", "ADN du noyau pris pour le plasmide Ti": "gg.adn-noyau-adn-t", "plasmide Ti pris pour l’ADN du noyau": "gg.adn-noyau-adn-t" },

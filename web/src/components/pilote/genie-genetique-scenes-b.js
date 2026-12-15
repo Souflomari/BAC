@@ -73,7 +73,7 @@ export function scenesB(ctx) {
         const cadre = (y, i, h, cls) => E("rect", { x: B.X(i) - esp / 2, y, width: esp * 6, height: h, rx: 3, class: cls + " nofill", "stroke-width": 2.5 }, B.g);
         const v = { f, cols, co, K, B, hl: [], hl2: [], lab: [], arr: [] };
         F.sites.forEach((s) => {
-          const eco = s.enz === "EcoRI";
+          const eco = s.enz === "EcoRI" && f !== "G"; /* avant la réponse, une même couleur neutre pour tous les sites */
           v.hl.push(cadre(YT - 30, s.i, 50, eco ? "k-a" : "k-ink"));
           if (f === "G") v.lab.push(txt(B.g, B.X(s.i) + (esp * 5) / 2, YT - 42, s.enz, "t-titre " + (eco ? "s-a" : "s-ink"), "middle"));
           if (f === "A") {

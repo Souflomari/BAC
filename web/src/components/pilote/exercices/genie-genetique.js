@@ -14,7 +14,7 @@
  */
 import {
   SITES, bouts, apparie, compl, rev, fragTire, morceauxHaut, nSitesDans, nbMorceauxLineaire, ETAPES, ETAPES_LONGUES, suite,
-  CARTE, INSULINES, nbMot, PLASMIDE,
+  CARTE, INSULINES, nbMot, deNb, nbOuAucun, PLASMIDE,
 } from "../genie-genetique-outils.js";
 
 const CAP = (...ids) => ids.map((id) => `svt-svt ${id}`);
@@ -44,21 +44,30 @@ function svgBrins(top, enzs) {
   });
   return sv(w, 168, "Un fragment d’ADN, deux brins, le site encadré", g);
 }
+/** Un bloc de la carte : titre, barre, cadre de la zone d'intérêt (nom au-dessus de la barre, bornes dessous), sites des deux enzymes.
+ *  Pour chaque site : le trait part de la barre (ou du cadre s'il est dans la zone), le nom puis le nombre sont au bout, du côté du trait. */
+function blocCarte(y0, titre, long, zone, sites, haut, nomZone, accent, tirets) {
+  const X = (v) => 70 + (v / long) * 860, z0 = X(zone[0]), z1 = X(zone[1]);
+  const lh = 34, hUp = 28 + nomZone.length * lh, top = y0 + 170, yB = top + hUp, bas = yB + 6 + 56;
+  let g = T(70, y0 + 34, titre, { size: 32, fill: GRIS, anchor: "start" });
+  g += `<rect x="70" y="${yB - 6}" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/>`;
+  g += `<rect x="${z0}" y="${top}" width="${z1 - z0}" height="${bas - top}" fill="none" stroke="${accent}" stroke-width="3"${tirets ? ' stroke-dasharray="6 4"' : ""}/>`;
+  nomZone.forEach((l, i) => { g += T((z0 + z1) / 2, top + 14 + (i + 1) * lh - 8, l, { size: 30 }); });
+  g += T(z0 + 8, bas - 14, String(zone[0]), { size: 30, fill: GRIS, anchor: "start" }) + T(z1 - 8, bas - 14, String(zone[1]), { size: 30, fill: GRIS, anchor: "end" });
+  Object.entries(sites).forEach(([enz, ps]) => ps.forEach((p) => {
+    const x = X(p), dedans = x > z0 && x < z1, up = enz === haut;
+    const y1 = up ? (dedans ? top : yB - 6) : (dedans ? bas : yB + 6), y2 = up ? y0 + 142 : bas + 70;
+    g += `<line x1="${x}" x2="${x}" y1="${y1}" y2="${y2}" stroke="${ENC}" stroke-width="4"/>`;
+    g += T(x, up ? y0 + 128 : bas + 114, enz, { size: 36, bold: 1 }) + T(x, up ? y0 + 84 : bas + 158, String(p), { size: 34, fill: GRIS });
+  }));
+  return { g, fin: bas + 170 };
+}
 /** La carte d'un fragment (partie codante, sites) et d'un plasmide (gène de résistance, sites). */
 function svgCarte(c) {
-  const X = (v, L) => 70 + (v / L) * 860, F = c.fragment, P = c.plasmide;
-  const kf = Object.keys(F.sites), kp = Object.keys(P.sites);
-  let g = T(70, 32, "fragment d’ADN portant la partie codante d’un gène", { size: 27, fill: GRIS, anchor: "start" });
-  const a0 = X(F.codante[0], F.long), a1 = X(F.codante[1], F.long);
-  g += `<rect x="70" y="118" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${a0}" y="104" width="${a1 - a0}" height="40" fill="none" stroke="${ACC}" stroke-width="3"/>` + T((a0 + a1) / 2, 132, "partie codante", { size: 27 });
-  Object.entries(F.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kf[0]; g += `<line x1="${X(p, F.long)}" x2="${X(p, F.long)}" y1="${haut ? 92 : 146}" y2="${haut ? 108 : 166}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, F.long), haut ? 82 : 198, enz, { size: 28, bold: 1 }) + T(X(p, F.long), haut ? 58 : 226, String(p), { size: 26, fill: GRIS }); }));
-  g += T(a0 - 6, 166, String(F.codante[0]), { size: 26, fill: GRIS, anchor: "end" }) + T(a1 + 6, 166, String(F.codante[1]), { size: 26, fill: GRIS, anchor: "start" });
-  g += T(70, 262, "plasmide (mis à plat)", { size: 27, fill: GRIS, anchor: "start" });
-  const r0 = X(P.resistance[0], P.long), r1 = X(P.resistance[1], P.long);
-  g += `<rect x="70" y="352" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${r0}" y="338" width="${r1 - r0}" height="40" fill="none" stroke="${GRIS}" stroke-width="3" stroke-dasharray="6 4"/>` + T((r0 + r1) / 2, 432, "gène de résistance", { size: 27 });
-  Object.entries(P.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kp[0]; g += `<line x1="${X(p, P.long)}" x2="${X(p, P.long)}" y1="${haut ? 326 : 380}" y2="${haut ? 342 : 400}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, P.long), haut ? 316 : 432, enz, { size: 28, bold: 1 }) + T(X(p, P.long), haut ? 294 : 462, String(p), { size: 26, fill: GRIS }); }));
-  g += T(r0 - 6, 398, String(P.resistance[0]), { size: 26, fill: GRIS, anchor: "end" }) + T(r1 + 6, 398, String(P.resistance[1]), { size: 26, fill: GRIS, anchor: "start" });
-  return sv(1000, 470, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", g);
+  const F = c.fragment, P = c.plasmide;
+  const f = blocCarte(0, "fragment d’ADN portant la partie codante d’un gène", F.long, F.codante, F.sites, c.haut, ["partie codante"], ACC, false);
+  const p = blocCarte(f.fin, "plasmide (mis à plat)", P.long, P.resistance, P.sites, c.haut, ["gène de", "résistance"], GRIS, true);
+  return sv(1000, p.fin, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", f.g + p.g);
 }
 /** Un plasmide : un anneau, des sites numérotés, un gène de résistance. */
 function svgAnneau(sites, res) {
@@ -107,15 +116,15 @@ export const EXERCICES = [
   /* 2 — choisir l'enzyme */
   {
     id: "choisir-enzyme", titre: "Choisir l’enzyme de restriction", niveau: 3, capacites: CAP("2.3.1"),
-    erreurs: ["l’enzyme qui coupe dans la partie codante", "celle qui coupe le plus", "deux enzymes différentes", "les enzymes coupent n’importe où"],
+    erreurs: ["l’enzyme qui coupe dans la partie codante", "celle qui coupe le plus", "deux enzymes différentes", "site du plasmide dans le gène de résistance"],
     gen(h) {
       const bonne = h.pick(["EcoRI", "BamHI"]), autre = bonne === "EcoRI" ? "BamHI" : "EcoRI";
       const L = h.int(12, 14) * 100, a = h.int(3, 4) * 100, b = a + h.int(4, 5) * 100;
       const lp = 3000, r0 = h.int(14, 18) * 100, r1 = r0 + 600;
       const sBon = [a - h.int(1, 2) * 50, b + h.int(1, 2) * 50], sAut = [h.int(a / 50 + 1, b / 50 - 1) * 50];
       if (h.r() < 0.5) sAut.push(b + h.int(3, 5) * 50);
-      const pBon = h.pick([h.int(2, 4) * 100, h.int(13, 14) * 100].filter((x) => x < r0 || x > r1)), pAut = h.int(8, 10) * 100;
-      const carte = { fragment: { long: L, codante: [a, b], sites: { [bonne]: sBon, [autre]: sAut.sort((x, y) => x - y) } }, plasmide: { long: lp, resistance: [r0, r1], sites: { [bonne]: [pBon], [autre]: [pAut] } } };
+      const pBon = h.pick([h.int(2, 4) * 100, h.int(27, 28) * 100]), pAut = h.int(8, 10) * 100;
+      const carte = { haut: h.pick([bonne, autre]), fragment: { long: L, codante: [a, b], sites: { [bonne]: sBon, [autre]: sAut.sort((x, y) => x - y) } }, plasmide: { long: lp, resistance: [r0, r1], sites: { [bonne]: [pBon], [autre]: [pAut] } } };
       const inT = (e) => carte.fragment.sites[e].some((p) => p >= a && p <= b);
       return {
         enonce: `<p>On veut insérer la partie codante d’un gène dans un plasmide, par génie génétique. Document : la carte du fragment d’ADN qui porte ce gène et celle du plasmide (positions en paires de bases).</p>${donnees([bonne, autre])}<p><i>Exercice construit, sur la forme des sujets.</i></p>`,
@@ -128,7 +137,7 @@ export const EXERCICES = [
           { type: "qcm", q: "Justifiez votre réponse. (1 pt, indicatif)", options: h.melange([
             opt("elle a un site de chaque côté de la partie codante, et un seul site sur le plasmide, hors du gène de résistance", true),
             opt("elle a un site de chaque côté de la partie codante, mais on ouvre le plasmide avec l’autre enzyme, hors du gène de résistance", false, "Deux enzymes différentes laissent des bouts qui ne s’apparient pas : il faut la même enzyme des deux côtés.", "deux enzymes différentes"),
-            opt("elle coupe n’importe où sur la carte, donc le nombre de sites ne compte pas : prendre celle qui en a le plus", false, "Une enzyme de restriction ne coupe qu’à son site, et une coupure dans la partie codante la détruit : le nombre de coupures ne mesure pas la qualité du choix.", "les enzymes coupent n’importe où")]) },
+            opt("elle a un site de chaque côté de la partie codante, et un site sur le plasmide, dans le gène de résistance", false, "Un site dans le gène de résistance le détruirait : on ne pourrait plus trier les bactéries avec l’antibiotique. Il faut un site de la même enzyme hors de ce gène.", "site du plasmide dans le gène de résistance")]) },
         ],
         correction: [
           { t: `${bonne} coupe aux positions ${sBon.join(" et ")} : de part et d’autre de la partie codante (${a} à ${b}), sans la couper.` },
@@ -271,8 +280,8 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: `Qu’est-ce qui a changé chez ${rec.art} ? (1 pt, indicatif)`, options: h.melange([
             opt("son ADN porte un gène venu d’un autre être vivant, qu’elle exprime", true),
-            opt(`elle est devenue en partie ${gene.don === "humain" ? "humaine" : bact ? "une autre bactérie" : "une bactérie"} : elle a reçu un gène ${gene.don}`, false, `Recevoir un gène ${gene.don} ne change pas ce qu’elle est : elle fabrique une protéine de plus, c’est tout.`, "le receveur devenu donneur"),
-            opt("un de ses gènes a été remplacé par le gène étranger", false, "Le gène étranger s’ajoute, il ne remplace aucun gène : elle en a un de plus.", "le gène étranger remplace un gène")]) },
+            opt(`elle est devenue en partie ${gene.don === "humain" ? "humaine" : bact ? "une autre bactérie" : "une bactérie"} : elle a reçu un gène ${gene.don}`, false, `Recevoir un gène ${gene.don} ne change pas ce qu’elle est : elle fabrique ${bact ? "deux protéines" : "une protéine"} de plus, c’est tout.`, "le receveur devenu donneur"),
+            opt("un de ses gènes a été remplacé par le gène étranger", false, `Le gène étranger s’ajoute, il ne remplace aucun gène : ${bact ? "elle en a deux de plus (le gène étranger et le gène de résistance)" : "elle en a un de plus"}.`, "le gène étranger remplace un gène")]) },
           { type: "qcm", q: `Quand ${rec.art} ${rec.div}, ses cellules filles portent-elles le gène ? (1 pt, indicatif)`, options: h.melange([
             opt("oui : l’ADN est copié avant la division, gène compris", true),
             opt("non : seule la cellule transformée porte le gène", false, "L’ADN, gène étranger compris, est copié avant la division : les cellules filles le portent. La modification est transmise.", "changement non héritable"),
@@ -304,14 +313,14 @@ export const EXERCICES = [
             { type: "qcm", q: "En vous basant sur le document, quelle insuline est la plus proche de l’insuline humaine ? (1 pt, indicatif)", options: h.melange([
               opt(`celle de la bactérie : ${dAA(I.bacterie.diff)}`, true),
               opt(`celle de bœuf : ${dAA(I.boeuf.diff)}`, false, "Plus la différence est grande, plus l’insuline est éloignée de l’humaine : lecture inversée du tableau.", "lecture inversée du tableau"),
-              opt(`celle de porc : ${dAA(I.porc.diff)}`, false, "Une différence d’un acide aminé est petite, mais la ligne de la bactérie n’en compte aucune : elle est plus proche.", "données non exploitées")]) },
+              opt(`celle de porc : ${dAA(I.porc.diff)}`, false, `Une différence ${deNb(I.porc.diff)} acide aminé est petite, mais la ligne de la bactérie en compte ${nbOuAucun(I.bacterie.diff)} : elle est plus proche.`, "données non exploitées")]) },
             { type: "qcm", q: "Déduisez l’importance du génie génétique pour les malades. (1 pt, indicatif)", options: h.melange([
               opt("la bactérie donne une insuline sans différence avec l’humaine, sans pancréas d’animal", true),
-              opt("l’insuline de porc ne diffère pas de l’humaine : le génie génétique ne sert à rien", false, "Le tableau donne un acide aminé de différence pour le porc : elle n’est pas identique.", "lecture inversée du tableau"),
+              opt("l’insuline de porc ne diffère pas de l’humaine : le génie génétique ne sert à rien", false, `Le tableau donne ${nbMot(I.porc.diff)} acide aminé de différence pour le porc : elle n’est pas identique.`, "lecture inversée du tableau"),
               opt("le génie génétique rend l’insuline moins chère : la bactérie coûte moins que le porc", false, "Le document ne parle pas du prix : une conclusion doit s’appuyer sur les données du document.", "conclure sans les données")]) },
           ],
           correction: [
-            { t: `La bactérie porte le gène humain, lu avec le même code que le nôtre : la suite d’acides aminés est celle de l’insuline humaine, sans différence dans le tableau. Le bœuf diffère de ${nbMot(I.boeuf.diff)} acides aminés, le porc d’${nbMot(I.porc.diff)}.` },
+            { t: `La bactérie porte le gène humain, lu avec le même code que le nôtre : la suite d’acides aminés est celle de l’insuline humaine, sans différence dans le tableau. Le bœuf diffère de ${nbMot(I.boeuf.diff)} acides aminés, le porc ${deNb(I.porc.diff)}.` },
             { t: "Le génie génétique permet d’obtenir une insuline humaine par une bactérie, sans prélever de pancréas d’animal." }],
         };
       }
@@ -346,7 +355,7 @@ export const EXERCICES = [
       const BANQUE = [
         { terme: "plasmide", vrai: "Le plasmide est une molécule d’ADN circulaire indépendante du chromosome bactérien.", faux: [["Le plasmide fait partie du chromosome bactérien.", "plasmide dans le chromosome", "Le plasmide est indépendant du chromosome : c’est une molécule d’ADN circulaire à part."], ["Le plasmide est une molécule d’ARN.", "plasmide d’ARN", "Le plasmide est une molécule d’ADN, comme le chromosome."]], nc: false },
         { terme: "enzyme de restriction", vrai: "Une enzyme de restriction coupe l’ADN à une séquence précise.", faux: [["Une enzyme de restriction coupe l’ADN n’importe où.", "enzyme qui coupe n’importe où", "Une enzyme de restriction ne coupe qu’à son site, une séquence précise."]], nc: true },
-        { terme: "ligase", vrai: "Une ligase relie deux nucléotides voisins d’un même brin.", faux: [["Une ligase sépare les deux brins d’une molécule d’ADN.", "ligase confondue avec enzyme de restriction", "La ligase relie, elle ne sépare pas : c’est l’enzyme de restriction qui coupe l’ADN."]], nc: true },
+        { terme: "ligase", vrai: "Une ligase relie deux nucléotides voisins d’un même brin.", faux: [["Une ligase coupe l’ADN d’un virus qui entre dans la bactérie.", "ligase confondue avec enzyme de restriction", "La ligase relie des nucléotides voisins, elle ne coupe pas : couper l’ADN est le rôle d’une enzyme de restriction."]], nc: true },
         { terme: "ADN recombiné", vrai: "Un ADN recombiné est une molécule d’ADN faite de morceaux d’origines différentes.", faux: [["Un ADN recombiné est une molécule d’ADN copiée à l’identique avant une division.", "ADN recombiné pris pour ADN copié", "Une copie à l’identique n’est pas un ADN recombiné : celui-ci associe des morceaux d’origines différentes."]], nc: true },
         { terme: "modification génétique", vrai: "Une modification génétique est l’intégration, dans l’ADN d’une cellule, d’un gène venu d’un autre être vivant, qu’elle exprime.", faux: [["Une modification génétique change les protéines d’une cellule sans toucher à son ADN.", "modification sans changement d’ADN", "Dans une modification génétique, c’est l’ADN qui change : il porte un gène étranger."]], nc: true },
       ];
