@@ -28,7 +28,7 @@ const deg = (r) => (r * 180) / Math.PI;
 const CAP = (pc, svt) => [...pc.flatMap((x) => [`pc-pc ${x}`, `pc-sm ${x}`]), ...svt.map((x) => `pc-svt ${x}`)];
 const PROJ = ["1.4.2.11", "1.4.2.12", "1.4.2.7", "1.4.2.8"];            // PC et SM : document, loi de Newton, MRUV, diagramme v(t)
 
-const TOL = { rel: 0.02 }, LU = { rel: 0.12 };
+const TOL = { rel: 0.02 }, LU = { rel: 0.12 }, LU4 = { rel: 0.04 };
 
 function pieges(rep, tol, liste) {
   const seuil = tol.abs !== undefined ? tol.abs : Math.abs(rep) * tol.rel;
@@ -97,7 +97,7 @@ export const EXERCICES = [
       const eq = forme === 0
         ? { ok: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=0$ et $\\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}=-g$", enonce: "L’axe $Oy$ est vers le haut.", f1: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=-g$ et $\\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}=-g$", f2: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=0$ et $\\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}=g$" }
         : forme === 1
-          ? { ok: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=0$ et $\\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}=g$", enonce: "L’axe $Oy$ est vers le bas.", f1: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=g$ et $\\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}=g$", f2: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=0$ et $\\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}=-g$" }
+          ? { ok: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=0$ et $\\dfrac{\\mathrm{d}v_{y'}}{\\mathrm{d}t}=g$", enonce: "On change de repère : $(O,\\vec i,\\vec j\\,')$, avec $\\vec j\\,'$ vers le bas.", f1: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=g$ et $\\dfrac{\\mathrm{d}v_{y'}}{\\mathrm{d}t}=g$", f2: "$\\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}=0$ et $\\dfrac{\\mathrm{d}v_{y'}}{\\mathrm{d}t}=-g$" }
           : { ok: "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=v_0\\cos\\alpha$ et $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=-g\\,t+v_0\\sin\\alpha$", enonce: "L’axe $Oy$ est vers le haut ; on écrit les équations avec les coordonnées $x$ et $y$.", f1: "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=-g\\,t+v_0\\cos\\alpha$ et $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=-g\\,t+v_0\\sin\\alpha$", f2: "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=v_0\\cos\\alpha$ et $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=g\\,t+v_0\\sin\\alpha$" };
       const q4 = qcm(h, `${eq.enonce} Les équations différentielles du mouvement sont…`, eq.ok,
         [{ t: eq.f1, fb: "Tu as mis le poids sur l’horizontale : $\\vec g$ est vertical, sa coordonnée sur $Ox$ est nulle.", erreur: "poids sur l’horizontale" },
@@ -105,17 +105,18 @@ export const EXERCICES = [
       const lieu = h.pick(["montée", "sommet", "descente"]);
       const lieuTxt = { montée: "pendant la montée", sommet: "au sommet", descente: "pendant la descente" }[lieu];
       const faux2 = lieu === "sommet" ? { t: "nul", fb: "Au sommet, $v_y$ s’annule, mais $\\vec a=\\vec g$ reste : l’accélération ne dépend pas de la position.", erreur: "a⃗ nulle au sommet" }
-        : { t: "perpendiculaire à la trajectoire", fb: "$\\vec a=\\vec g$ est vertical, la trajectoire est inclinée : $\\vec a$ n’est pas perpendiculaire à la trajectoire sauf au hasard d’un point.", erreur: "a⃗ perpendiculaire à la trajectoire" };
+        : { t: "perpendiculaire à la trajectoire", fb: "$\\vec a=\\vec g$ est vertical : il n’est perpendiculaire à la trajectoire qu’au sommet, où la vitesse est horizontale ; pendant la montée ou la descente, jamais.", erreur: "a⃗ perpendiculaire à la trajectoire" };
       const q5 = qcm(h, `Le projectile est en chute libre. ${lieu === "sommet" ? "Au sommet" : lieu === "montée" ? "Pendant la montée" : "Pendant la descente"}, le vecteur accélération $\\vec a$ est…`, "vertical, vers le bas",
-        [{ t: lieu === "sommet" ? "horizontal, comme la vitesse" : "tangent à la trajectoire", fb: "Tu associes l’accélération à la vitesse. $\\vec a=\\vec g$ est vertical vers le bas en tout point.", erreur: "a⃗ dans le sens de la vitesse" }, faux2], "a⃗ = g⃗ en tout point");
+        [{ t: lieu === "sommet" ? "horizontal" : "tangent à la trajectoire", fb: "Tu associes l’accélération à la vitesse. $\\vec a=\\vec g$ est vertical vers le bas en tout point.", erreur: "a⃗ dans le sens de la vitesse" }, faux2], "a⃗ = g⃗ en tout point");
       void lieuTxt;
       return {
-        enonce: `<p>Un projectile est lancé à $t=0$ avec la vitesse $v_0=${v0}\\ ${UV}$, à l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. On néglige l’air. Le repère $(O,\\vec i,\\vec j)$ est lié au référentiel terrestre supposé galiléen.</p>`,
+        enonce: `<p>Un projectile est lancé à $t=0$ avec la vitesse $v_0=${v0}\\ ${UV}$, à l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. On néglige l’air. Le repère $(O,\\vec i,\\vec j)$ est lié au référentiel terrestre supposé galiléen ; $g=10\\ ${UA}$.</p>`,
         questions: [q1, q2, q3, q4, q5],
         correction: [
           { tex: `v_{0x}=v_0\\cos\\alpha=${v0}\\times\\cos ${al}^\\circ=${nb(tir.vx, 2)}\\ ${UV}`, r: "le cosinus pour la composante du côté de l’angle" },
           { tex: `v_y=-g\\,t+v_0\\sin\\alpha=-${G}\\times${fl(tt, 1)}+${nb(tir.vy, 2)}=${nb(v, 2)}\\ ${UV}`, r: "$a_y=-g$ sur un axe montant" },
-          { t: "Sur $Ox$, $a_x=0$ : la vitesse horizontale se conserve. Sur $Oy$, $a_y=-g$ : $\\vec a=\\vec g$ en tout point." },
+          { t: "Sur $Ox$, $a_x=0$ : la vitesse horizontale se conserve. Dans le repère de l’énoncé ($Oy$ vers le haut), $a_y=-g$ : $\\vec a=\\vec g$ en tout point." },
+          { t: forme === 0 ? "Équations différentielles (axe $Oy$ vers le haut) : $a_x=0$ et $a_y=-g$." : forme === 1 ? "Équations différentielles : avec $\\vec j\\,'$ vers le bas, $\\vec g=+g\\,\\vec j\\,'$, donc $a_{y'}=+g$ ; sur $Ox$, $a_x=0$." : "Les expressions de $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ et $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$ sont les équations de $v_x$ et $v_y$, déjà intégrées une fois à partir de $a_x=0$ et $a_y=-g$." },
         ],
       };
     },
@@ -127,7 +128,7 @@ export const EXERCICES = [
     titre: "Équations horaires et équation de la trajectoire",
     niveau: 2,
     capacites: CAP(["1.4.2.12"], ["1.4.2.8"]),
-    erreurs: ["½ oublié", "cos² oublié", "signe du terme en x²", "h oublié ou soustrait", "tan α remplacé par sin α"],
+    erreurs: ["½ oublié", "cos² oublié", "signe du terme en x²", "h oublié ou soustrait", "tan α remplacé par sin α", "point non vérifié par le calcul"],
     gen(h) {
       const t = tire(() => {
         const v0 = h.int(6, 20), al = h.pick([20, 25, 30, 35, 40, 45, 50, 60]), hh = h.pick([0, 0, 1, 2, 3, 4]), bas = hh === 0 && h.int(0, 3) === 0;
@@ -161,7 +162,7 @@ export const EXERCICES = [
       const q3 = qcm(h, `Le point $N(${xN}\\ \\mathrm{m}\\ ;\\ ${fl(yP, 2)}\\ \\mathrm{m})$ est repéré dans le même repère. La trajectoire passe…`,
         haut ? "au-dessus de N" : "au-dessous de N",
         [{ t: haut ? "au-dessous de N" : "au-dessus de N", fb: `${bas ? "L’axe $Oy$ descend : une ordonnée plus grande est plus bas sur la figure. " : ""}$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ : compare cette valeur à l’ordonnée de $N$.`, erreur: "signe du terme en x²" },
-          { t: "exactement par N", fb: `$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ diffère de $${fl(yP, 2)}\\ \\mathrm{m}$ : $N$ n’est pas sur la trajectoire.`, erreur: hh > 0 ? "h oublié ou soustrait" : "signe du terme en x²" }], "passer par un point de la trajectoire");
+          { t: "exactement par N", fb: `$y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}$ diffère de $${fl(yP, 2)}\\ \\mathrm{m}$ : $N$ n’est pas sur la trajectoire.`, erreur: "point non vérifié par le calcul" }], "passer par un point de la trajectoire");
       const qs = [q1, q2, q3];
       if (hh > 0) {
         qs.push(qcm(h, "Que vaut l’ordonnée $y$ du projectile à $t=0$, l’origine $O$ étant au sol sous le point de départ ?", `$y(0)=${hh}\\ \\mathrm{m}$`,
@@ -170,14 +171,14 @@ export const EXERCICES = [
       }
       return {
         enonce: `<p>${bas
-          ? `Un projectile est lancé du point $O$ vers le bas, avec $V_0=${v0}\\ ${UV}$ sous l’horizontale ($\\alpha=${al}^\\circ$). Le repère $(O,\\vec i,\\vec j)$ a $\\vec i$ dans le sens du tir et $\\vec j$ vers le bas.`
+          ? `Un projectile est lancé du point $O$ vers le bas, avec $v_0=${v0}\\ ${UV}$ sous l’horizontale ($\\alpha=${al}^\\circ$). Le repère $(O,\\vec i,\\vec j)$ a $\\vec i$ dans le sens du tir et $\\vec j$ vers le bas.`
           : hh === 0
             ? `Un projectile est lancé de $O$ avec $v_0=${v0}\\ ${UV}$, à l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. Le repère $(O,\\vec i,\\vec j)$ a $\\vec j$ vers le haut.`
-            : `Un projectile est lancé d’un point A situé à la hauteur $h=${hh}\\ \\mathrm{m}$ au-dessus du sol, avec $V_0=${v0}\\ ${UV}$, à l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. $O$ est au sol, sous A ; $\\vec j$ est vers le haut.`} On néglige l’air ; $g=10\\ ${UA}$.</p>`,
+            : `Un projectile est lancé d’un point A situé à la hauteur $h=${hh}\\ \\mathrm{m}$ au-dessus du sol, avec $v_0=${v0}\\ ${UV}$, à l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. $O$ est au sol, sous A ; $\\vec j$ est vers le haut.`} On néglige l’air ; $g=10\\ ${UA}$.</p>`,
         questions: qs,
         correction: [
           { tex: `y(x)=${bas ? "+" : "-"}\\dfrac{g\\,x^2}{2\\,v_0^2\\cos^2\\alpha}+x\\tan\\alpha${hh > 0 ? "+h" : ""}`, r: "on élimine $t$ entre $x=v_0\\cos\\alpha\\,t$ et $y(t)$" },
-          { tex: `\\dfrac{g}{2\\,v_0^2\\cos^2\\alpha}=\\dfrac{${G}}{2\\times${v0}^2\\times\\cos^2 ${al}^\\circ}=${nb(k2, 4)}`, r: "le coefficient de $x^2$" },
+          { tex: `\\dfrac{g}{2\\,v_0^2\\cos^2\\alpha}=\\dfrac{${G}}{2\\times${v0}^2\\times\\cos^2 ${al}^\\circ}=${nb(k2, 4)}\\ ;\\ \\text{coefficient de }x^2:\\ ${bas ? "+" : "-"}${nb(k2, 4)}`, r: "le coefficient de $x^2$, avec son signe" },
           { tex: `y(${xN})=${nb(rep, 2)}\\ \\mathrm{m}`, r: "on remplace $x$ par l’abscisse du point" },
         ],
       };
@@ -190,7 +191,7 @@ export const EXERCICES = [
     titre: "Flèche, portée, angle et vitesse initiale",
     niveau: 2,
     capacites: CAP(["1.4.2.12", "1.4.2.7"], ["1.4.2.8", "1.4.2.3"]),
-    erreurs: ["v₀²/g pour la flèche", "v₀² sans sin²", "portée prise pour x_S", "sin 2α oublié", "durée de vol prise pour t_S", "même flèche à angles complémentaires", "portée multipliée par k", "angle optimal le plus grand"],
+    erreurs: ["v₀²/g pour la flèche", "v₀² sans sin²", "portée prise pour x_S", "sin 2α oublié", "durée de vol prise pour t_S", "même flèche à angles complémentaires", "portée multipliée par k", "angle optimal le plus grand", "angle optimal le plus petit"],
     gen(h) {
       const t = tire(() => ({ v0: h.pick([8, 10, 12, 15, 20, 25]), al: h.pick([15, 20, 25, 30, 35, 40, 55, 60, 65, 70, 75]), k: h.pick([2, 3]) }), (s) => Math.abs(s.al - 45) >= 10);
       const { v0, al, k } = t;
@@ -214,7 +215,7 @@ export const EXERCICES = [
           { t: al < 45 ? "une portée plus grande" : "une portée plus petite", fb: "Une portée plus grande ou plus petite supposerait qu’un angle plus fort ou plus faible va toujours plus loin. $\\sin 2\\alpha$ a la même valeur pour les deux angles.", erreur: "angle optimal le plus grand" }], "α et 90° − α");
       const q6 = qcm(h, "À vitesse initiale fixée, la portée est la plus grande pour l’angle…", "$45^\\circ$",
         [{ t: "$60^\\circ$", fb: "$\\sin 2\\alpha$ vaut 1 pour $\\alpha=45^\\circ$ : c’est le maximum. À $60^\\circ$, $\\sin 120^\\circ<1$.", erreur: "angle optimal le plus grand" },
-          { t: "$30^\\circ$", fb: "$\\sin 2\\alpha$ vaut 1 pour $\\alpha=45^\\circ$ : c’est le maximum. À $30^\\circ$, $\\sin 60^\\circ<1$.", erreur: "angle optimal le plus grand" }], "la portée maximale à 45°");
+          { t: "$30^\\circ$", fb: "$\\sin 2\\alpha$ vaut 1 pour $\\alpha=45^\\circ$ : c’est le maximum. À $30^\\circ$, $\\sin 60^\\circ<1$.", erreur: "angle optimal le plus petit" }], "la portée maximale à 45°");
       return {
         enonce: `<p>Un projectile est lancé du sol avec $v_0=${v0}\\ ${UV}$ sous l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. Il retombe au niveau du départ. On néglige l’air ; $g=10\\ ${UA}$.</p>`,
         questions: [q1, q2, q3, q4, q5, q6],
@@ -222,6 +223,7 @@ export const EXERCICES = [
           { tex: `y_S=\\dfrac{(v_0\\sin\\alpha)^2}{2\\,g}=\\dfrac{${nb(tir.vy, 3)}^2}{20}=${nb(tir.fleche, 2)}\\ \\mathrm{m}`, r: "au sommet $v_y=0$ ; le calcul se fait sur $\\sin^2\\alpha$" },
           { tex: `2\\,t_S=\\dfrac{2\\,v_0\\sin\\alpha}{g}=${nb(2 * tir.tS, 2)}\\ \\mathrm{s}`, r: "la descente dure autant que la montée" },
           { tex: `x_P=v_0\\cos\\alpha\\times2\\,t_S=\\dfrac{v_0^2\\sin 2\\alpha}{g}=${nb(tir.portee, 2)}\\ \\mathrm{m}`, r: "$2\\sin\\alpha\\cos\\alpha=\\sin 2\\alpha$" },
+          { tex: `\\sin 2(90^\\circ-\\alpha)=\\sin 2\\alpha\\ ;\\ \\dfrac{v_0^2\\sin^2\\alpha}{2\\,g}:\\ ${nb(tir.fleche, 2)}\\ \\mathrm{m}\\ \\text{contre}\\ ${nb(c.fleche, 2)}\\ \\mathrm{m}`, r: "angles complémentaires : même portée, flèches différentes" },
           { t: `La portée varie comme $v_0^2$ : elle est multipliée par $${k * k}$. Elle est maximale quand $\\sin 2\\alpha=1$, soit $45^\\circ$.` },
         ],
       };
@@ -234,7 +236,7 @@ export const EXERCICES = [
     titre: "Exploiter un document : graphes de vitesse, chronophotographie, protocole",
     niveau: 3,
     capacites: CAP(["1.4.2.11", "1.4.2.8", "1.4.2.12"], ["1.4.2.7", "1.4.2.4", "1.4.2.8"]),
-    erreurs: ["v₀ = v_0x + v_0y", "v_y(0) pris pour v₀", "α = arctan(v_0x/v_0y)", "g lue avec son signe", "Δt = τ au lieu de 2τ", "cm non convertis", "deux facteurs changés ensemble", "la masse change la trajectoire", "vitesse sans sa coordonnée horizontale", "portée proportionnelle à l’angle", "portée indépendante de l’angle"],
+    erreurs: ["v₀ = v_0x + v_0y", "v_y(0) pris pour v₀", "α = arctan(v_0x/v_0y)", "g lue avec son signe", "Δt = τ au lieu de 2τ", "cm non convertis", "deux facteurs changés ensemble", "la masse change la trajectoire", "vitesse sans sa coordonnée horizontale", "portée proportionnelle à l’angle", "sin α au lieu de sin 2α", "Δt = 2τ au lieu de τ", "τ au lieu de τ²", "vitesse sans sa coordonnée verticale"],
     gen(h) {
       const forme = h.int(0, 3);
       if (forme === 0) {
@@ -246,8 +248,8 @@ export const EXERCICES = [
           [{ t: "est plus courte", fb: "Tu penses qu’une masse plus grande ralentit. Le poids croît avec la masse comme l’inertie : $\\vec a=\\vec g$ ne dépend pas de $m$.", erreur: "la masse change la trajectoire" },
             { t: "est plus longue", fb: "Tu penses que plus lourd va plus loin. $\\vec a=\\vec g$ ne dépend pas de $m$ : la trajectoire est la même.", erreur: "la masse change la trajectoire" }], "la masse ne change pas la trajectoire");
         const qc = qcm(h, "On double l’angle de tir de $20^\\circ$ à $40^\\circ$, à $v_0$ fixée. La portée est…", "multipliée par $\\dfrac{\\sin 80^\\circ}{\\sin 40^\\circ}$",
-          [{ t: "doublée", fb: "Tu as supposé la portée proportionnelle à l’angle. Elle varie comme $\\sin 2\\alpha$.", erreur: "portée proportionnelle à l’angle" },
-            { t: "inchangée", fb: "La portée dépend de l’angle par $\\sin 2\\alpha$ : $\\sin 40^\\circ\\neq\\sin 80^\\circ$.", erreur: "portée indépendante de l’angle" }], "la portée dépend de sin 2α");
+          [{ t: "multipliée par $\\dfrac{40^\\circ}{20^\\circ}$", fb: "Tu as supposé la portée proportionnelle à l’angle. Elle varie comme $\\sin 2\\alpha$.", erreur: "portée proportionnelle à l’angle" },
+            { t: "multipliée par $\\dfrac{\\sin 40^\\circ}{\\sin 20^\\circ}$", fb: "Tu as pris $\\sin\\alpha$ : la portée varie comme $\\sin 2\\alpha$, soit $\\sin 80^\\circ$ et $\\sin 40^\\circ$.", erreur: "sin α au lieu de sin 2α" }], "la portée dépend de sin 2α");
         return {
           enonce: "<p>On étudie la trajectoire d’un projectile lancé dans le champ de pesanteur uniforme, en négligeant l’air. On souhaite mettre en évidence les facteurs qui influencent la trajectoire.</p>",
           questions: [qa, qb, qc],
@@ -271,30 +273,35 @@ export const EXERCICES = [
         const q1 = nombre("Calculer la valeur de la composante horizontale de la vitesse.", vx, TOL, "m·s⁻¹", "Entre deux points consécutifs, il s’écoule $\\tau$.",
           pieges(vx, TOL, [
             { v: vx * 100, fb: "Tu as gardé l’écart en centimètres : convertis-le en mètres avant de diviser.", erreur: "cm non convertis" },
-            { v: vx / 2, fb: "Tu as divisé par $2\\tau$ : l’écart horizontal est celui de deux points consécutifs, donc une durée de $\\tau$.", erreur: "Δt = τ au lieu de 2τ" },
+            { v: vx / 2, fb: "Tu as divisé par $2\\tau$ : l’écart horizontal est celui de deux points consécutifs, donc une durée de $\\tau$.", erreur: "Δt = 2τ au lieu de τ" },
           ]), "v_x = écart horizontal / τ");
         const q2 = nombre("Calculer la coordonnée verticale $v_y$ de la vitesse en $M_2$, par la différence centrée.", vM2, { abs: Math.max(0.05, Math.abs(vM2) * 0.02) }, "m·s⁻¹", "$v_{y2}=\\dfrac{y_3-y_1}{2\\tau}$ : deux intervalles séparent $M_1$ de $M_3$.",
           pieges(vM2, { abs: Math.max(0.05, Math.abs(vM2) * 0.02) }, [{ v: vM2 * 2, fb: "Tu as divisé par $\\tau$ : de $M_1$ à $M_3$, il s’écoule deux intervalles.", erreur: "Δt = τ au lieu de 2τ" }]), "v_y en M₂");
-        const q3 = nombre(`Les vitesses verticales en $M_1$ et $M_3$ valent $${nb(vM1, 2)}$ et $${nb(vM3, 2)}\\ ${UV}$. Calculer la coordonnée $a_y$ de l’accélération.`, -G, { rel: 0.12 }, "m·s⁻²", "$a_y=\\dfrac{v_{y3}-v_{y1}}{t_3-t_1}$.",
-          pieges(-G, { rel: 0.12 }, [
-            { v: G, fb: "Tu as donné la valeur de $g$ : la coordonnée $a_y$ sur un axe montant est négative, $a_y=-g$.", erreur: "g lue avec son signe" },
-            { v: -G * 2, fb: "Tu as divisé par $\\tau$ : de $M_1$ à $M_3$, il s’écoule deux intervalles.", erreur: "Δt = τ au lieu de 2τ" },
-          ]), "a_y = Δv_y/Δt");
+        const aY = ((y(3) - y(2)) - (y(2) - y(1))) / (tau * tau);
+        const q3 = nombre("Calculer la coordonnée $a_y$ de l’accélération à partir des variations d’ordonnée $y_2-y_1$ et $y_3-y_2$.", aY, TOL, "m·s⁻²", "Deux intervalles consécutifs : $(y_3-y_2)-(y_2-y_1)=a_y\\,\\tau^2$.",
+          pieges(aY, TOL, [
+            { v: -aY, fb: "Tu as donné la valeur de $g$ : la coordonnée $a_y$ sur un axe montant est négative, $a_y=-g$.", erreur: "g lue avec son signe" },
+            { v: aY * tau, fb: "Tu as divisé par $\\tau$ : l’écart entre deux écarts consécutifs est $a_y\\,\\tau^2$.", erreur: "τ au lieu de τ²" },
+            { v: aY * 100, fb: "Tu as gardé les écarts en centimètres : convertis-les en mètres avant de diviser.", erreur: "cm non convertis" },
+          ]), "a_y = Δ(écarts)/τ²");
         return {
-          enonce: `<p>On étudie la chronophotographie d’une balle lancée, prise toutes les $\\tau=${taums}\\ \\mathrm{ms}$ (points $M_0$ à $M_4$). L’axe $Oy$ est vers le haut. On mesure sur le document : écart horizontal entre deux points consécutifs, $${fl(dx, 2)}\\ \\mathrm{cm}$ ; écarts verticaux $M_0M_1=${fl(d(0), 2)}\\ \\mathrm{cm}$, $M_1M_2=${fl(d(1), 2)}\\ \\mathrm{cm}$, $M_2M_3=${fl(d(2), 2)}\\ \\mathrm{cm}$, $M_3M_4=${fl(d(3), 2)}\\ \\mathrm{cm}$.</p>`,
+          enonce: `<p>On étudie la chronophotographie d’une balle lancée, prise toutes les $\\tau=${taums}\\ \\mathrm{ms}$ (points $M_0$ à $M_4$). L’axe $Oy$ est vers le haut. On relève, en distances réelles (l’échelle du document est déjà prise en compte) : écart horizontal entre deux points consécutifs, $${fl(dx, 2)}\\ \\mathrm{cm}$ ; variations d’ordonnée $y_1-y_0=${fl(d(0), 2)}\\ \\mathrm{cm}$, $y_2-y_1=${fl(d(1), 2)}\\ \\mathrm{cm}$, $y_3-y_2=${fl(d(2), 2)}\\ \\mathrm{cm}$, $y_4-y_3=${fl(d(3), 2)}\\ \\mathrm{cm}$.</p>`,
           questions: [q1, q2, q3],
           correction: [
             { tex: `v_x=\\dfrac{${fl(dx / 100, 4)}}{${fl(tau, 3)}}=${nb(vx, 2)}\\ ${UV}`, r: "l’écart horizontal est parcouru en $\\tau$" },
             { tex: `v_{y2}=\\dfrac{y_3-y_1}{2\\tau}=${nb(vM2, 2)}\\ ${UV}`, r: "différence centrée, en mètres" },
-            { tex: `a_y=\\dfrac{v_{y3}-v_{y1}}{2\\tau}=${nb(-G, 1)}\\ ${UA}`, r: "$a_y=-g$ : c’est le poids seul" },
+            { tex: `a_y=\\dfrac{(y_3-y_2)-(y_2-y_1)}{\\tau^2}=${nb(aY, 1)}\\ ${UA}`, r: "$a_y=-g$ : c’est le poids seul" },
           ],
         };
       }
       /* le document : v_x(t) et v_y(t) sur quadrillage */
+      /* tt reste avant l'instant où v_y s'annule (le tracé de v_y s'y arrête), et |v_y(tt)| est du même ordre que v_x :
+         ni v_x seul ni |v_y| seul ne tombent dans la tolérance */
       const t = tire(() => {
-        const vx = h.pick([4, 6, 8, 10, 12, 14, 16, 18]), vy0 = h.pick([6, 8, 10, 12, 14, 16]);
-        return { vx, vy0, t0: vy0 / G, tt: h.pick([0.2, 0.4, 0.6, 0.8, 1.0, 1.2].filter((x) => x < vy0 / G - 0.15 || x > vy0 / G + 0.15)) };
-      }, (s) => Number.isFinite(s.tt) && Math.abs(s.tt - s.t0) >= 0.15 && Math.abs(s.vx - s.vy0) >= 2);
+        const vx = h.pick([4, 6, 8, 10, 12, 14, 16, 18]), vy0 = h.pick([6, 8, 10, 12, 14, 16]), t0 = vy0 / G;
+        const tts = [0.2, 0.4, 0.6, 0.8, 1.0, 1.2].filter((x) => x < t0 - 0.15 && Math.abs(vy0 - G * x) >= 0.5 * vx && Math.abs(vy0 - G * x) <= 2 * vx);
+        return { vx, vy0, t0, tt: tts.length ? h.pick(tts) : NaN };
+      }, (s) => Number.isFinite(s.tt) && Math.abs(s.vx - s.vy0) >= 2 && s.vy0 / s.vx >= 0.4 && s.vy0 / s.vx <= 2.5);
       const { vx, vy0, t0, tt } = t;
       const alpha = deg(Math.atan2(vy0, vx)), v0 = Math.hypot(vx, vy0), vyt = vy0 - G * tt, vt = Math.hypot(vx, vyt);
       const svg = svgVxVy({ vx, vy0, t0 });
@@ -305,13 +312,14 @@ export const EXERCICES = [
         ]), "g = |pente de v_y|");
       const q2 = nombre("Déterminer l’angle $\\alpha$ du tir avec l’horizontale.", alpha, { abs: 3 }, "°", "$\\tan\\alpha=\\dfrac{v_{0y}}{v_{0x}}$.",
         pieges(alpha, { abs: 3 }, [{ v: deg(Math.atan2(vx, vy0)), fb: "Tu as permuté les deux composantes : $\\tan\\alpha=\\dfrac{v_{0y}}{v_{0x}}$, la verticale sur l’horizontale.", erreur: "α = arctan(v_0x/v_0y)" }]), "α = arctan(v_0y/v_0x)");
-      const q3 = nombre("Déterminer la valeur $V_0$ de la vitesse initiale.", v0, LU, "m·s⁻¹", "$V_0$ est la norme du vecteur de coordonnées $(v_{0x}\\ ;\\ v_{0y})$.",
-        pieges(v0, LU, [
+      const q3 = nombre("Déterminer la valeur $V_0$ de la vitesse initiale.", v0, LU4, "m·s⁻¹", "$V_0$ est la norme du vecteur de coordonnées $(v_{0x}\\ ;\\ v_{0y})$.",
+        pieges(v0, LU4, [
           { v: vx + vy0, fb: "Tu as additionné les deux coordonnées : elles sont perpendiculaires, on utilise Pythagore.", erreur: "v₀ = v_0x + v_0y" },
           { v: vy0, fb: "Tu as pris $v_y(0)$ pour la vitesse initiale : $V_0$ contient aussi $v_{0x}$.", erreur: "v_y(0) pris pour v₀" },
         ]), "V₀ = √(v_0x² + v_0y²)");
-      const q4 = nombre(`Calculer la valeur de la vitesse du projectile à l’instant $t=${fl(tt, 1)}\\ \\mathrm{s}$.`, vt, LU, "m·s⁻¹", "Lis $v_x$ et $v_y$ à cet instant, puis compose-les.",
-        pieges(vt, LU, [
+      const q4 = nombre(`Calculer la valeur de la vitesse du projectile à l’instant $t=${fl(tt, 1)}\\ \\mathrm{s}$.`, vt, LU4, "m·s⁻¹", "Lis $v_x$ et $v_y$ à cet instant, puis compose-les.",
+        pieges(vt, LU4, [
+          { v: vx, fb: "Tu as donné la seule coordonnée horizontale : à cet instant, la vitesse a aussi une coordonnée verticale non nulle.", erreur: "vitesse sans sa coordonnée verticale" },
           { v: Math.abs(vyt), fb: "Tu as donné la seule coordonnée verticale : la vitesse a aussi une coordonnée horizontale.", erreur: "vitesse sans sa coordonnée horizontale" },
           { v: vx + Math.abs(vyt), fb: "Tu as additionné les deux coordonnées : elles sont perpendiculaires, on utilise Pythagore.", erreur: "v₀ = v_0x + v_0y" },
         ]), "la valeur de la vitesse à un instant");
@@ -334,7 +342,7 @@ export const EXERCICES = [
     titre: "Obstacle, zone d’arrivée, vitesse minimale, instant d’impact",
     niveau: 3,
     capacites: CAP(["1.4.2.12", "1.4.2.7"], ["1.4.2.8", "1.4.2.3"]),
-    erreurs: ["h oublié ou soustrait", "cos² oublié", "signe du terme en x²", "V₀ proportionnelle à la portée", "sin 2α oublié", "√(2h/g) : vitesse de départ oubliée", "racine négative gardée", "x = V₀·t : V₀ non projetée", "tan α remplacé par sin α"],
+    erreurs: ["h oublié ou soustrait", "cos² oublié", "signe du terme en x²", "V₀ proportionnelle à la portée", "sin 2α oublié", "√(2h/g) : vitesse de départ oubliée", "racine négative gardée", "x = V₀·t : V₀ non projetée", "tan α remplacé par sin α", "durée de vol prise pour t_S", "comparaison de y(D) à H_f mal faite", "comparaison de x_s à la zone mal faite"],
     gen(h) {
       const forme = h.int(0, 2);
       if (forme === 0) {
@@ -353,16 +361,16 @@ export const EXERCICES = [
             { v: kk * D * D + D * tanD(al) + hh, fb: "Tu as changé le signe du terme en $x^2$ : la parabole est tournée vers le bas.", erreur: "signe du terme en x²" },
             { v: -kk * D * D + D * sinD(al) + hh, fb: "Tu as remplacé $\\tan\\alpha$ par $\\sin\\alpha$ : le terme en $x$ est $x\\tan\\alpha$.", erreur: "tan α remplacé par sin α" },
           ]), "y(D) avec h");
-        const q2 = nombre(`Calculer l’instant $t_s$ où le ballon touche le sol (racine positive de $y(t)=0$).`, tir.tVol, TOL, "s", "$-\\dfrac12 g\\,t^2+V_0\\sin\\alpha\\,t+h=0$ : une équation du second degré.",
+        const q2 = nombre(`Calculer l’instant $t_s$ où le ballon touche le sol (racine positive de $y(t)=0$, le filet étant supposé absent).`, tir.tVol, TOL, "s", "$-\\dfrac12 g\\,t^2+V_0\\sin\\alpha\\,t+h=0$ : une équation du second degré.",
           pieges(tir.tVol, TOL, [
             { v: Math.sqrt((2 * hh) / G), fb: "Tu as calculé la chute sans vitesse de départ, $\\sqrt{2h/g}$ : le ballon est lancé vers le haut.", erreur: "√(2h/g) : vitesse de départ oubliée" },
             { v: (tir.vy - Math.sqrt(tir.vy ** 2 + 2 * G * hh)) / G, fb: "Tu as gardé la racine négative : un instant d’impact est positif.", erreur: "racine négative gardée" },
           ]), "l’instant d’impact");
-        const q3 = nombre("Calculer l’abscisse $x_s$ du point d’impact.", tir.vx * tir.tVol, TOL, "m", "À l’horizontale, la vitesse reste $V_0\\cos\\alpha$.",
+        const q3 = nombre("Calculer l’abscisse $x_s$ du point d’impact au sol (le filet étant supposé absent).", tir.vx * tir.tVol, TOL, "m", "À l’horizontale, la vitesse reste $V_0\\cos\\alpha$.",
           pieges(tir.vx * tir.tVol, TOL, [{ v: V0 * tir.tVol, fb: "Tu as pris $V_0$ en entier : la vitesse horizontale est $V_0\\cos\\alpha$.", erreur: "x = V₀·t : V₀ non projetée" }]), "x_s = V₀·cos α·t_s");
         const q4 = qcm(h, `Le filet est à $D=${D}\\ \\mathrm{m}$, sa hauteur est $H_f=${fl(Hf, 1)}\\ \\mathrm{m}$. Le ballon passe…`, y > Hf ? "au-dessus du filet" : "en dessous du filet, il le touche",
-          [{ t: y > Hf ? "en dessous du filet, il le touche" : "au-dessus du filet", fb: `$y(D)=${nb(y, 2)}\\ \\mathrm{m}$ : compare cette valeur à $H_f=${fl(Hf, 1)}\\ \\mathrm{m}$.`, erreur: "h oublié ou soustrait" },
-            { t: "juste au ras du filet", fb: `$y(D)=${nb(y, 2)}\\ \\mathrm{m}$ diffère de $H_f$ de plus de 0,3 m : le ballon n’effleure pas le filet.`, erreur: "cos² oublié" }], "comparer y(D) à H_f");
+          [{ t: y > Hf ? "en dessous du filet, il le touche" : "au-dessus du filet", fb: `$y(D)=${nb(y, 2)}\\ \\mathrm{m}$ : compare cette valeur à $H_f=${fl(Hf, 1)}\\ \\mathrm{m}$.`, erreur: "comparaison de y(D) à H_f mal faite" },
+            { t: "juste au ras du filet", fb: `$y(D)=${nb(y, 2)}\\ \\mathrm{m}$ diffère de $H_f$ de plus de 0,3 m : le ballon n’effleure pas le filet.`, erreur: "comparaison de y(D) à H_f mal faite" }], "comparer y(D) à H_f");
         return {
           enonce: `<p>Un ballon est lancé d’un point A situé à la hauteur $h=${fl(hh, 1)}\\ \\mathrm{m}$ au-dessus du sol, avec $V_0=${V0}\\ ${UV}$ sous l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. L’origine $O$ est au sol, sous A. Un filet de hauteur $H_f=${fl(Hf, 1)}\\ \\mathrm{m}$ est à la distance $D=${D}\\ \\mathrm{m}$ de $O$. On néglige l’air ; $g=10\\ ${UA}$.</p>`,
           questions: [q1, q2, q3, q4],
@@ -384,14 +392,14 @@ export const EXERCICES = [
             { v: (Vref * L) / Pref, fb: "Tu as supposé la portée proportionnelle à $V_0$ : elle varie comme $V_0^2$.", erreur: "V₀ proportionnelle à la portée" },
             { v: Math.sqrt(L * G), fb: "Tu as pris $\\sin 2\\alpha=1$ : ici $2\\alpha=" + 2 * al + "^\\circ$, et $\\sin 2\\alpha$ ne vaut pas 1.", erreur: "sin 2α oublié" },
           ]), "V_min : la portée varie comme V₀²");
-        const q2 = nombre(`Avec $V_0=${nb(Vmin, 1)}\\ ${UV}$, calculer la durée du vol jusqu’au retour au niveau du départ.`, (2 * Vmin * sinD(al)) / G, { rel: 0.03 }, "s", "La durée du vol est $2\\,t_S$.",
-          pieges((2 * Vmin * sinD(al)) / G, { rel: 0.03 }, [{ v: (Vmin * sinD(al)) / G, fb: "Tu as donné la durée de la montée : le retour au niveau du départ a lieu à $2\\,t_S$.", erreur: "x = V₀·t : V₀ non projetée" }]), "durée du vol");
+        const q2 = nombre(`Avec $V_0=${Vref}\\ ${UV}$, calculer la durée du vol jusqu’au retour au niveau du départ.`, (2 * Vref * sinD(al)) / G, TOL, "s", "La durée du vol est $2\\,t_S$.",
+          pieges((2 * Vref * sinD(al)) / G, TOL, [{ v: (Vref * sinD(al)) / G, fb: "Tu as donné la durée de la montée : le retour au niveau du départ a lieu à $2\\,t_S$.", erreur: "durée de vol prise pour t_S" }]), "durée du vol");
         return {
           enonce: `<p>Un joueur lance un ballon depuis le sol, sous l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. Le ballon doit retomber au niveau du départ, à au moins $L=${L}\\ \\mathrm{m}$. On néglige l’air ; $g=10\\ ${UA}$.</p>`,
           questions: [q1, q2],
           correction: [
             { tex: `L=\\dfrac{V_0^2\\sin 2\\alpha}{g}\\ \\Rightarrow\\ V_{\\min}=\\sqrt{\\dfrac{L\\,g}{\\sin 2\\alpha}}=${nb(Vmin, 1)}\\ ${UV}`, r: "la portée varie comme $V_0^2$" },
-            { tex: `2\\,t_S=\\dfrac{2\\,V_{\\min}\\sin\\alpha}{g}=${nb((2 * Vmin * sinD(al)) / G, 2)}\\ \\mathrm{s}`, r: "la descente dure autant que la montée" },
+            { tex: `2\\,t_S=\\dfrac{2\\,V_0\\sin\\alpha}{g}=\\dfrac{2\\times${Vref}\\times\\sin ${al}^\\circ}{10}=${nb((2 * Vref * sinD(al)) / G, 2)}\\ \\mathrm{s}`, r: "la descente dure autant que la montée" },
           ],
         };
       }
@@ -410,8 +418,8 @@ export const EXERCICES = [
           { v: tir.vx * ((tir.vy - Math.sqrt(tir.vy ** 2 + 2 * G * hh)) / G), fb: "Tu as gardé la racine négative : un instant d’impact est positif.", erreur: "racine négative gardée" },
         ]), "x_s");
       const q2 = qcm(h, `La zone d’arrivée est entre $${a}\\ \\mathrm{m}$ et $${b}\\ \\mathrm{m}$ de $O$. Le projectile retombe…`, dedans ? "dans la zone" : xs < a ? "en deçà de la zone" : "au-delà de la zone",
-        dedans ? [{ t: "en deçà de la zone", fb: `$x_s=${nb(xs, 1)}\\ \\mathrm{m}$ est compris entre $${a}$ et $${b}\\ \\mathrm{m}$.`, erreur: "h oublié ou soustrait" }, { t: "au-delà de la zone", fb: `$x_s=${nb(xs, 1)}\\ \\mathrm{m}$ est compris entre $${a}$ et $${b}\\ \\mathrm{m}$.`, erreur: "x = V₀·t : V₀ non projetée" }]
-          : [{ t: "dans la zone", fb: `$x_s=${nb(xs, 1)}\\ \\mathrm{m}$ n’est pas compris entre $${a}$ et $${b}\\ \\mathrm{m}$.`, erreur: "h oublié ou soustrait" }, { t: xs < a ? "au-delà de la zone" : "en deçà de la zone", fb: `Compare $x_s=${nb(xs, 1)}\\ \\mathrm{m}$ aux deux bornes de la zone.`, erreur: "x = V₀·t : V₀ non projetée" }], "comparer x_s à la zone");
+        dedans ? [{ t: "en deçà de la zone", fb: `$x_s=${nb(xs, 1)}\\ \\mathrm{m}$ est compris entre $${a}$ et $${b}\\ \\mathrm{m}$.`, erreur: "comparaison de x_s à la zone mal faite" }, { t: "au-delà de la zone", fb: `$x_s=${nb(xs, 1)}\\ \\mathrm{m}$ est compris entre $${a}$ et $${b}\\ \\mathrm{m}$.`, erreur: "comparaison de x_s à la zone mal faite" }]
+          : [{ t: "dans la zone", fb: `$x_s=${nb(xs, 1)}\\ \\mathrm{m}$ n’est pas compris entre $${a}$ et $${b}\\ \\mathrm{m}$.`, erreur: "comparaison de x_s à la zone mal faite" }, { t: xs < a ? "au-delà de la zone" : "en deçà de la zone", fb: `Compare $x_s=${nb(xs, 1)}\\ \\mathrm{m}$ aux deux bornes de la zone.`, erreur: "comparaison de x_s à la zone mal faite" }], "comparer x_s à la zone");
       return {
         enonce: `<p>Un projectile est lancé d’un point A à la hauteur $h=${hh}\\ \\mathrm{m}$ au-dessus du sol, avec $V_0=${V0}\\ ${UV}$ sous l’angle $\\alpha=${al}^\\circ$ avec l’horizontale. L’origine $O$ est au sol, sous A. On néglige l’air ; $g=10\\ ${UA}$.</p>`,
         questions: [q1, q2],
@@ -429,7 +437,7 @@ export const EXERCICES = [
     titre: "Impact sur un plan incliné, point d’arrivée, vitesse en un point",
     niveau: 3,
     capacites: CAP(["1.4.2.12"], ["1.4.2.8"]),
-    erreurs: ["distance le long de la pente prise pour x_E", "tan β remplacé par sin β", "signe de y au point d’arrivée", "vitesse sans sa coordonnée horizontale", "composantes de la vitesse additionnées", "instant d’impact pris au sommet", "cos² oublié"],
+    erreurs: ["distance le long de la pente prise pour x_E", "tan β remplacé par sin β", "signe de y au point d’arrivée", "vitesse sans sa coordonnée horizontale", "composantes de la vitesse additionnées", "instant d’impact pris au sommet", "cos² oublié", "facteur 2 oublié", "signe de g sur un axe montant"],
     gen(h) {
       const forme = h.int(0, 2);
       if (forme === 0) {
@@ -440,7 +448,7 @@ export const EXERCICES = [
         const q1 = nombre("Calculer l’abscisse $x_E$ du point d’impact $E$ (le plan passe par $O$ et descend).", xE, TOL, "m", "Le point $E$ est sur la trajectoire $y=-\\dfrac{g\\,x^2}{2\\,V_0^2}$ et sur le plan $y=-x\\tan\\beta$.",
           pieges(xE, TOL, [
             { v: (2 * V0 * V0 * sinD(be)) / G, fb: "Tu as remplacé $\\tan\\beta$ par $\\sin\\beta$ : l’équation du plan est $y=-x\\tan\\beta$.", erreur: "tan β remplacé par sin β" },
-            { v: (V0 * V0 * tanD(be)) / G, fb: "Tu as oublié le 2 : $\\dfrac{g\\,x}{2\\,V_0^2}=\\tan\\beta$ donne $x=\\dfrac{2\\,V_0^2\\tan\\beta}{g}$.", erreur: "cos² oublié" },
+            { v: (V0 * V0 * tanD(be)) / G, fb: "Tu as oublié le 2 : $\\dfrac{g\\,x}{2\\,V_0^2}=\\tan\\beta$ donne $x=\\dfrac{2\\,V_0^2\\tan\\beta}{g}$.", erreur: "facteur 2 oublié" },
           ]), "x_E = 2·V₀²·tan β/g");
         const q2 = nombre("Calculer la distance $d=OE$ le long du plan.", d, TOL, "m", "$x_E$ est la projection horizontale de $OE$.",
           pieges(d, TOL, [{ v: xE, fb: "Tu as pris l’abscisse pour la distance le long de la pente : $OE=\\dfrac{x_E}{\\cos\\beta}$.", erreur: "distance le long de la pente prise pour x_E" }]), "d = x_E/cos β");
@@ -487,7 +495,7 @@ export const EXERCICES = [
       const { V0, al, tt, tir, vy } = t;
       const vN = Math.hypot(tir.vx, vy);
       const q1 = nombre(`Calculer la coordonnée $v_y$ à $t=${fl(tt, 1)}\\ \\mathrm{s}$.`, vy, { abs: Math.max(0.05, Math.abs(vy) * 0.02) }, "m·s⁻¹", "$v_y=-g\\,t+V_0\\sin\\alpha$.",
-        pieges(vy, { abs: Math.max(0.05, Math.abs(vy) * 0.02) }, [{ v: tir.vy + G * tt, fb: "Le signe : sur un axe montant, $a_y=-g$.", erreur: "signe de y au point d’arrivée" }]), "v_y(t)");
+        pieges(vy, { abs: Math.max(0.05, Math.abs(vy) * 0.02) }, [{ v: tir.vy + G * tt, fb: "Le signe : sur un axe montant, $a_y=-g$.", erreur: "signe de g sur un axe montant" }]), "v_y(t)");
       const q2 = nombre(`Calculer la valeur de la vitesse du projectile à $t=${fl(tt, 1)}\\ \\mathrm{s}$.`, vN, TOL, "m·s⁻¹", "Compose $v_x$ et $v_y$ : $v=\\sqrt{v_x^2+v_y^2}$.",
         pieges(vN, TOL, [
           { v: Math.abs(vy), fb: "Tu as donné la seule coordonnée verticale : la vitesse a aussi la coordonnée horizontale $V_0\\cos\\alpha$.", erreur: "vitesse sans sa coordonnée horizontale" },
@@ -511,7 +519,7 @@ export const EXERCICES = [
     titre: "Les idées du projectile en questions courtes",
     niveau: 1,
     capacites: CAP(["1.4.2.11", "1.4.2.12"], ["1.4.2.7", "1.4.2.8"]),
-    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "le mouvement garde l’élan du navire", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "angle optimal le plus grand", "poids sur l’horizontale", "chute libre confondue avec chute verticale", "mouvement non plan"],
+    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "l’élan du navire s’use en tombant", "la pierre est poussée vers l’avant", "vitesse verticale au sommet", "mouvement pris pour vertical", "a⃗ dans le sens de la vitesse", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "angle optimal le plus grand", "poids sur l’horizontale", "chute libre confondue avec chute verticale", "mouvement non plan"],
     gen(h) {
       const m1 = h.pick([50, 100, 200]), m2 = m1 * h.pick([5, 10]);
       const banque = [
@@ -519,17 +527,17 @@ export const EXERCICES = [
           [{ t: "la balle lâchée", fb: "Tu penses que la vitesse horizontale soutient la balle. Seul le poids agit : les deux chutes sont identiques.", erreur: "la vitesse horizontale soutient la balle" },
             { t: "la balle lancée", fb: "Tu penses que plus de vitesse fait tomber plus vite. Sa vitesse en plus est horizontale : elle ne change pas la chute.", erreur: "plus de vitesse, plus vite au sol" }], "la vitesse horizontale ne change pas la chute"),
         () => qcm(h, "On lâche une pierre du haut du mât d’un navire qui avance à vitesse constante. Elle touche le pont…", "au pied du mât",
-          [{ t: "derrière le mât", fb: "Tu penses que la vitesse prise avec le navire s’use en tombant. À l’horizontale, aucune force : elle se conserve.", erreur: "le mouvement garde l’élan du navire" },
-            { t: "devant le mât", fb: "Rien ne pousse la pierre vers l’avant : elle garde seulement la vitesse du navire, et suit le mât.", erreur: "la vitesse horizontale soutient la balle" }], "la pierre et le mât"),
+          [{ t: "derrière le mât", fb: "Tu penses que la vitesse prise avec le navire s’use en tombant. À l’horizontale, aucune force : elle se conserve.", erreur: "l’élan du navire s’use en tombant" },
+            { t: "devant le mât", fb: "Rien ne pousse la pierre vers l’avant : elle garde seulement la vitesse du navire, et suit le mât.", erreur: "la pierre est poussée vers l’avant" }], "la pierre et le mât"),
         () => qcm(h, `Deux balles, de $${m1}\\ \\mathrm{g}$ et $${m2}\\ \\mathrm{g}$, sont lancées de la même façon, en négligeant l’air. La plus lourde a…`, "la même trajectoire",
           [{ t: "une trajectoire plus courte", fb: "Tu penses qu’une masse plus grande ralentit. Le poids croît avec la masse comme l’inertie : $\\vec a=\\vec g$.", erreur: "la masse change la trajectoire" },
             { t: "une trajectoire plus longue", fb: "Tu penses que plus lourd va plus loin. La masse se simplifie dans $m\\,\\vec a=m\\,\\vec g$.", erreur: "la masse change la trajectoire" }], "la masse ne change pas la trajectoire"),
         () => qcm(h, "Au sommet de la trajectoire, la vitesse du projectile est…", "horizontale, non nulle",
           [{ t: "nulle", fb: "Tu penses que la balle s’arrête en haut. Seule $v_y$ s’annule : $v_x$ ne change jamais.", erreur: "vitesse nulle au sommet" },
-            { t: "verticale, non nulle", fb: "Au sommet, la balle ne monte plus : la coordonnée verticale est nulle.", erreur: "vitesse nulle au sommet" }], "au sommet, seule v_y est nulle"),
+            { t: "verticale, non nulle", fb: "Au sommet, la balle ne monte plus : la coordonnée verticale est nulle.", erreur: "vitesse verticale au sommet" }], "au sommet, seule v_y est nulle"),
         () => qcm(h, "Au sommet de la trajectoire, l’accélération du projectile est…", "égale à $\\vec g$",
           [{ t: "nulle", fb: "Tu penses que, $v_y$ s’annulant, l’accélération s’annule. $\\vec a=\\vec g$ à chaque instant.", erreur: "a⃗ nulle au sommet" },
-            { t: "horizontale", fb: "Tu associes l’accélération à la vitesse, horizontale au sommet. $\\vec a=\\vec g$ est verticale partout.", erreur: "poids sur l’horizontale" }], "a⃗ = g⃗ en tout point"),
+            { t: "horizontale", fb: "Tu associes l’accélération à la vitesse, horizontale au sommet. $\\vec a=\\vec g$ est verticale partout.", erreur: "a⃗ dans le sens de la vitesse" }], "a⃗ = g⃗ en tout point"),
         () => qcm(h, "Le projectile retombe au niveau du départ. La descente dure…", "autant que la montée",
           [{ t: "moins que la montée", fb: "Tu penses que la balle retombe plus vite qu’elle ne monte. La trajectoire est symétrique.", erreur: "descente plus courte que la montée" },
             { t: "plus que la montée", fb: "Tu penses que la descente part d’une vitesse nulle et prend plus de temps. Elle regagne la vitesse verticale perdue en montant.", erreur: "descente plus longue que la montée" }], "la descente dure autant que la montée"),
@@ -540,8 +548,8 @@ export const EXERCICES = [
           [{ t: "il tombe verticalement", fb: "La chute libre n’impose pas une trajectoire verticale : un projectile lancé obliquement est en chute libre.", erreur: "chute libre confondue avec chute verticale" },
             { t: "sa vitesse est nulle au départ", fb: "Un projectile lancé avec une vitesse initiale est en chute libre tant qu’il n’est soumis qu’à son poids.", erreur: "chute libre confondue avec chute verticale" }], "la définition de la chute libre"),
         () => qcm(h, "Le vecteur vitesse initiale est dans le plan vertical $(O,\\vec i,\\vec j)$. Le mouvement du projectile…", "reste dans ce plan",
-          [{ t: "sort de ce plan : le poids n’y est pas contenu", fb: "Le poids $\\vec g=-g\\,\\vec j$ est dans ce plan : rien ne crée de vitesse hors de lui.", erreur: "mouvement non plan" },
-            { t: "se fait sur une droite verticale", fb: "La vitesse initiale a une coordonnée horizontale : elle se conserve, le mouvement n’est pas vertical.", erreur: "poids sur l’horizontale" }], "le mouvement est plan"),
+          [{ t: "sort de ce plan", fb: "Le poids $\\vec P=-m\\,g\\,\\vec j$ est dans ce plan : rien ne crée de vitesse hors de lui.", erreur: "mouvement non plan" },
+            { t: "se fait sur une droite verticale", fb: "La vitesse initiale a une coordonnée horizontale : elle se conserve, le mouvement n’est pas vertical.", erreur: "mouvement pris pour vertical" }], "le mouvement est plan"),
       ];
       const ordre = h.melange(banque.map((_, i) => i)).slice(0, 4);
       const questions = ordre.map((i) => banque[i]());

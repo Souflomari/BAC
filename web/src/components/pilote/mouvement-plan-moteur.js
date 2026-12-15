@@ -39,7 +39,7 @@ return monterLecon(root, (ctx) => {
   const egal = (x, d) => (Math.abs(x - Number(x.toFixed(d))) < 1e-9 ? "=" : "≈");
   const v0S = fr(TIR.v0, 0), alS = fr(TIR.al, 0), tauS = fr(TIR.tau, 1), al2S = fr(AL_COMPL, 0);
   const eV0 = fr(ENIG.v0, 1), eTau = fr(ENIG.tau, 2), eH = fr(ENIG.h, 2), tChS = fr(T_CHUTE, 2), xEn = fr(X_ENIG, 1);
-  const savV = fr(SAV.v0, 0), savA = fr(SAV.al, 0), savX = fr(SAV_VX, 0), savY = fr(SAV_VY, 0), savEg = egal(SAV_VX, 0), savEgY = egal(SAV_VY, 0);
+  const savV = fr(SAV.v0, 0), savA = fr(SAV.al, 0), savX = fr(SAV_VX, 1), savY = fr(SAV_VY, 0), savEg = egal(SAV_VX, 1), savEgY = egal(SAV_VY, 0);
   const vxS = fr(T60.vx, 1), vyS = fr(T60.vy, 1), tSS = fr(T60.tS, 2), tVolS = fr(T60.tVol, 2), yS = fr(T60.yS, 2), xSS = fr(T60.xS, 1);
   const porS = fr(T60.portee, 1), flS = fr(T60.fleche, 2), fl30S = fr(T30.fleche, 2), por30S = fr(T30.portee, 1), ecX = fr(ECART_X, 2), ecY = fr(ECART_Y_MONTEE, 2);
   const a2S = fr(TRAJ.a2, 2), a1S = fr(TRAJ.a1, 2), v2sinS = fr(V2_SIN, 0), sin2S = fr(sinD(TIR.al) ** 2, 2), g5S = fr(G / 2, 1);
@@ -68,7 +68,7 @@ return monterLecon(root, (ctx) => {
   ];
   const FIN = [
     ["Le poids ne change que la vitesse verticale.", "à l’horizontale, aucune force : la vitesse se conserve"],
-    ["Chute libre : *a⃗*_{G} = *g⃗*, la masse ne joue pas", "ΣF⃗ = *m*·*g⃗* : *m* se simplifie"],
+    ["Chute libre : *a⃗*_{G} = *g⃗*, la masse ne joue pas", "Σ*F⃗* = *m*·*g⃗* : *m* se simplifie"],
     ["*v*_{x} = *v*_{0}·cos α, *v*_{y} = −*g*·*t* + *v*_{0}·sin α", "*x* = *v*_{0}·cos α·*t* ; *y* = −½·*g*·*t*² + *v*_{0}·sin α·*t*"],
     ["*y* = −*g*·*x*²/(2·*v*_{0}²·cos²α) + *x*·tan α", "une parabole : on élimine *t* entre *x* et *y*"],
     ["Flèche (*v*_{y} = 0), portée (*y* = 0), symétrie", "portée = *v*_{0}²·sin 2α/*g* : maximale à 45°, en *v*_{0}²"],
@@ -146,7 +146,7 @@ return monterLecon(root, (ctx) => {
           [`${savV} ${uv}`, false, "Tu as gardé le vecteur entier. Il n’est pas horizontal : sa projection sur l’axe est plus courte que lui.", "Le vecteur est-il horizontal ?"],
         ]),
         apres: {
-          tex: [[tx`v_{0x}=v_0\cos\alpha ${savEg === "=" ? "=" : "\\approx"} ${TN(SAV_VX, 0)}\ \mathrm{m\cdot s^{-1}}`, `v_0x = v₀·cos α ${savEg} ${savX} ${uv}`], [tx`v_{0y}=v_0\sin\alpha ${savEgY === "=" ? "=" : "\\approx"} ${TN(SAV_VY, 0)}\ \mathrm{m\cdot s^{-1}}`, `v_0y = v₀·sin α ${savEgY} ${savY} ${uv}`]],
+          tex: [[tx`v_{0x}=v_0\cos\alpha ${savEg === "=" ? "=" : "\\approx"} ${TN(SAV_VX, 1)}\ \mathrm{m\cdot s^{-1}}`, `v_0x = v₀·cos α ${savEg} ${savX} ${uv}`], [tx`v_{0y}=v_0\sin\alpha ${savEgY === "=" ? "=" : "\\approx"} ${TN(SAV_VY, 0)}\ \mathrm{m\cdot s^{-1}}`, `v_0y = v₀·sin α ${savEgY} ${savY} ${uv}`]],
           get html() {
             return ctx.juste("sav-test") ? `<button type="button" class="ctl-btn alt saut" data-aller="ensemble-pari">Je le sais : passer à l’énigme →</button>` : `<p class="small">La suite te le rappelle.</p>`;
           },
@@ -167,13 +167,13 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>À chaque éclair, les deux balles sont à la même hauteur. Pourquoi ? C’est l’énigme de la leçon.</p>" },
       } },
     { cle: "galere", beat: 1, scene: "mobile", tag: "Histoire", set: TQ({ decor: "nav", tit: "Sur un navire", sub: "vu du quai" }),
-      text: ["Au XVIIᵉ siècle, Gassendi fait faire l’essai sur un navire en marche.", "On lâche une pierre du haut du mât. On néglige l’air."],
+      text: ["Au XVIIᵉ siècle, Gassendi fait faire l’essai sur un navire qui avance à vitesse constante, en ligne droite.", "On lâche une pierre du haut du mât. On néglige l’air."],
       pari: {
         label: "La pierre touche le pont…",
         reveal: [{ p: { lache: 1 }, d: 2800 }],
         ...BET([
           ["un peu derrière le mât", "Tu penses que la vitesse prise avec le navire s’use en tombant."],
-          ["au pied du mât", "C’est ce qu’on observe sur un navire en marche.", 1],
+          ["au pied du mât", "C’est ce qu’on observe sur un navire qui avance à vitesse constante.", 1],
           ["loin derrière le mât", "Tu penses que, lâchée, la pierre perd d’un coup la vitesse du navire."],
         ]),
         apres: { html: "<p>Elle touche le pied du mât, comme si le navire était à quai. Pourquoi ? On y revient.</p>" },
@@ -205,7 +205,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { m2: 1 }, d: 1400 }],
         ...VF([
           ["la même", true, "Oui : *m*·*a⃗*_{G} = *m*·*g⃗*, la masse se simplifie."],
-          ["dix fois plus grande", false, "Tu penses qu’une masse plus grande accélère davantage. Son poids croît avec elle, mais son inertie aussi.", "Dans *m*·*a⃗*_{G} = *m*·*g⃗*, que devient *m* ?"],
+          ["dix fois plus grande", false, "Tu penses qu’une masse plus grande accélère davantage. Son poids croît avec elle, mais son inertie aussi.", "Le poids de la balle lourde est-il plus grand ? Et son inertie ?"],
           ["dix fois plus petite", false, "Tu penses qu’une masse plus grande résiste et accélère moins. Le poids grandit dans la même proportion : les deux effets se compensent.", "Le poids d’une balle dix fois plus lourde est-il le même ?"],
         ]),
         apres: { tex: [[tx`m\,\vec{a}_G=m\,\vec{g}\ \Rightarrow\ \vec{a}_G=\vec{g}`, "m·a⃗_G = m·g⃗, donc a⃗_G = g⃗"]], html: "<p>La masse se simplifie. Les deux balles ont les mêmes points.</p>" },
@@ -218,7 +218,7 @@ return monterLecon(root, (ctx) => {
         label: "Pendant la montée, les écarts entre deux ombres horizontales…",
         reveal: [{ p: { ox: 1 }, d: 2000 }, { p: { lect: `chaque écart : ${ecX} m en ${tauS} s, soit ${vxS} ${sv(uv)}` }, d: 1 }],
         ...BET([
-          ["diminuent", "Tu penses que la balle ralentit sur les deux axes. Elle ralentit en montant, mais seulement sur l’axe vertical : à l’horizontale, aucune force."],
+          ["diminuent", "Tu penses que la balle ralentit aussi à l’horizontale. Rien n’y agit : la vitesse horizontale ne change pas."],
           ["restent égaux", "Rien n’agit à l’horizontale : la vitesse n’y change pas.", 1],
           ["augmentent", "Tu prolonges l’élan du lancer : une fois la balle partie, plus rien ne la pousse à l’horizontale."],
         ]),
@@ -263,10 +263,9 @@ return monterLecon(root, (ctx) => {
 
     /* ===== 4. Les équations horaires (3 étapes) ===== */
     { cle: "vitesse-xy", beat: 4, scene: "mobile", set: TQ({ tit: "Projeter *a⃗*_{G} = *g⃗*", sub: "départ en O à *t* = 0", v0a: 1, ang: 1, rep: 1 }), sujet: "les équations différentielles dv_x/dt = 0 et dv_y/dt = −g",
-      text: ["On cherche le mouvement de G dans le repère (O, *i⃗*, *j⃗*)."],
+      text: ["On cherche le mouvement de G dans le repère (O, *i⃗*, *j⃗*).", "Le poids, donc *g⃗*, est vers le bas ; *j⃗* est vers le haut."],
       deriv: [
         { tex: tx`\vec{a}_G=\vec{g}\ \text{et}\ \vec{v}_0\ \text{sont dans le plan vertical }(O,\vec{i},\vec{j})`, alt: "a⃗_G = g⃗ et v⃗₀ sont dans le plan vertical (O, i⃗, j⃗)", r: "la balle n’en sort pas : le mouvement est [[plan|plan]], rien ne crée de vitesse hors de ce plan" },
-        { tex: tx`\vec{g}=-g\,\vec{j}`, alt: "g⃗ = −g·j⃗", r: "*g⃗* vers le bas, *j⃗* vers le haut" },
       ],
       pari: {
         label: "Les équations différentielles :",
@@ -280,7 +279,7 @@ return monterLecon(root, (ctx) => {
             [tx`\dfrac{\mathrm{d}v_x}{\mathrm{d}t}=0`, "dv_x/dt = 0"], [tx`\dfrac{\mathrm{d}v_y}{\mathrm{d}t}=-g`, "dv_y/dt = −g"],
             [tx`v_x=v_0\cos\alpha`, "v_x = v₀·cos α"], [tx`v_y=-g\,t+v_0\sin\alpha`, "v_y = −g·t + v₀·sin α"],
           ],
-          html: "<p>Ce sont les équations différentielles du mouvement. Les primitives valent <i>v</i><sub>0x</sub> et <i>v</i><sub>0y</sub> à <i>t</i> = 0. Le sujet 2019 N les écrit avec les coordonnées : d<i>x</i>/d<i>t</i> et d<i>y</i>/d<i>t</i>. C’est la même chose.</p>",
+          html: "<p>Ce sont les équations différentielles du mouvement. Les primitives valent <i>v</i><sub>0x</sub> et <i>v</i><sub>0y</sub> à <i>t</i> = 0. Le sujet 2019 N appelle équations différentielles les expressions de <i>v</i><sub>x</sub> = d<i>x</i>/d<i>t</i> et <i>v</i><sub>y</sub> = d<i>y</i>/d<i>t</i>, c’est-à-dire ces équations déjà intégrées une fois.</p>",
         },
       } },
     { cle: "horaires", beat: 4, scene: "mobile", set: TQ({ tit: "Les positions", sub: subTir, v0a: 1, ang: 1, rep: 1 }), sujet: "y(t) = −½·g·t² + v₀·sin α·t",
@@ -305,7 +304,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { pt: 1 }, d: 800 }, { p: { tri: 1 }, d: 900 }, { p: { lect: `pente de *v*_{y} : ${grP} ${sv(ua)}` }, d: 1 }],
         ...VF([
           [`${grV0} ${uv}`, true, `Oui : *v*_{0} est la norme du vecteur (${grVx} ; ${grVy}) : √(${grVx}² + ${grVy}²) = ${grV0} ${uv}.`],
-          [`${grF1} ${uv}`, false, "Tu as additionné les deux valeurs. *v*_{x} et *v*_{y} sont perpendiculaires : on additionne des vecteurs, avec le théorème de Pythagore.", "*v*_{x} et *v*_{y} ont-elles la même direction ?"],
+          [`${grF1} ${uv}`, false, "Tu as additionné les deux valeurs. Les composantes *v*_{x}·*i⃗* et *v*_{y}·*j⃗* sont perpendiculaires : la norme se calcule avec le théorème de Pythagore.", "Les vecteurs *v*_{x}·*i⃗* et *v*_{y}·*j⃗* ont-ils la même direction ?"],
           [`${grF2} ${uv}`, false, "Tu as pris la vitesse verticale initiale. *v*_{0} est la norme de la vitesse à *t* = 0 : *v*_{x} y compte aussi.", "À *t* = 0, la balle a-t-elle seulement une vitesse verticale ?"],
         ]),
         apres: { html: `<p><i>v</i><sub>0</sub> = √(${grVx}² + ${grVy}²) = ${grV0} ${uv} ; tan α = ${grVy}/${grVx}, donc α ≈ ${grAl}° ; la pente de <i>v</i><sub>y</sub> vaut −<i>g</i>.</p>` },
@@ -363,7 +362,7 @@ return monterLecon(root, (ctx) => {
           html: `<p>Au sommet, <i>v</i><sub>y</sub> = 0 : (<i>v</i><sub>0</sub>·sin α)² = ${v0S}² × ${sin2S} = ${v2sinS}, donc <i>y</i><sub>S</sub> = ${v2sinS}/${fr(2 * G, 0)} = ${yS} m. Au sommet aussi, <i>t</i><sub>S</sub> = <i>v</i><sub>0</sub>·sin α/<i>g</i> = ${tSS} s.</p>`,
         },
       } },
-    { cle: "portee", beat: 6, scene: "mobile", set: TQ({ tit: "La portée", sub: sv(`*v*_{0} = ${v0S} ${uv} · α = ${alS}°`), n: N_TIR, par: 1, sm: 1, cf: 1, rep: 1 }), sujet: "la portée est x à l’instant 2·t_S",
+    { cle: "portee", beat: 6, scene: "mobile", set: TQ({ tit: "La portée", sub: sv(`*v*_{0} = ${v0S} ${uv} · α = ${alS}°`), n: N_TIR, par: 1, sm: 1, rep: 1 }), sujet: "la portée est x à l’instant 2·t_S",
       text: ["La [[portee|portée]] est la distance horizontale entre le départ et le retour au niveau du départ.", `Par symétrie, la balle revient au niveau de O à 2·*t*_{S} = ${tVolS} s.`],
       pari: {
         label: "La portée vaut…",
@@ -390,8 +389,8 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>sin 2α a la même valeur pour α et 90° − α : même portée, pas même flèche (${flS} m contre ${fl30S} m).</p>` },
       } },
-    { cle: "tir", beat: 6, scene: "mobile", set: TQ({ tit: "Change α et *v*_{0}", sub: "la portée et la flèche s’écrivent sur la figure", par: 1, rep: 1, lect: `portée ${porS} m · flèche ${flS} m` }), ctl: "tir",
-      need: () => !!(S.tirA && S.tirV), needLabel: "Bouge les deux curseurs d’abord", sujet: "la portée est maximale à 45° et varie comme v₀²",
+    { cle: "tir", beat: 6, scene: "mobile", set: TQ({ tit: "Change α et *v*_{0}", sub: "la portée et la flèche s’écrivent sur la figure", par: 1, rep: 1, v0: VITESSES[0], lect: `portée ${fr(tir({ v0: VITESSES[0], al: TIR.al }).portee, 1)} m · flèche ${fr(tir({ v0: VITESSES[0], al: TIR.al }).fleche, 2)} m` }), ctl: "tir",
+      need: () => !!(S.tirA && S.tirV), needLabel: "Bouge les curseurs", sujet: "la portée est maximale à 45° et varie comme v₀²",
       text: ["Cherche l’angle qui va le plus loin. Puis double *v*_{0}."] },
 
     /* ===== 7. Lancé d'une hauteur (2 étapes) ===== */
@@ -404,19 +403,19 @@ return monterLecon(root, (ctx) => {
           ["−½·*g*·*t*² + *v*_{0}·sin α·*t*", false, "Tu as oublié la hauteur du départ : en *t* = 0, *y* doit valoir *h*, pas 0.", "Que vaut *y* à *t* = 0 quand O est au sol ?"],
           ["−½·*g*·*t*² + *v*_{0}·sin α·*t* − *h*", false, "Tu as compté *h* vers le bas. Le départ est au-dessus de O : *y*(0) = +*h*.", "Le départ est-il au-dessus ou au-dessous de O ?"],
         ]),
-        apres: { tex: [[tx`y(t)=-${TN(G / 2, 1)}\,t^2+${TN(TH.vy, 1)}\,t+${TN(HAUT.h, 1)}`, `y(t) = −${g5S}·t² + ${fr(TH.vy, 1)}·t + ${hS}`]] },
+        apres: { tex: [[tx`y(t)=-${TN(G / 2, 1)}\,t^2+${TN(TH.vy, 2)}\,t+${TN(HAUT.h, 1)}`, `y(t) = −${g5S}·t² + ${fr(TH.vy, 2)}·t + ${hS}`]] },
       } },
-    { cle: "impact", beat: 7, scene: "mobile", set: TQ({ tit: "L’instant d’impact", sub: sv(`*y*(*t*) = −${g5S}·*t*² + ${fr(TH.vy, 1)}·*t* + ${hS}`), h: HAUT.h, rep: 1 }), sujet: "l’instant d’impact : une équation du second degré",
+    { cle: "impact", beat: 7, scene: "mobile", set: TQ({ tit: "L’instant d’impact", sub: sv(`*y*(*t*) = −${g5S}·*t*² + ${fr(TH.vy, 2)}·*t* + ${hS}`), h: HAUT.h, rep: 1 }), sujet: "l’instant d’impact : une équation du second degré",
       text: ["Au sol, *y* = 0."],
       pari: {
         label: "La balle touche le sol à…",
         reveal: [{ p: { par: 1, n: T_IMPACT / TIR.tau, pts: 1 }, d: 2800 }],
         ...VF([
-          [`${tImpS} s`, true, `Oui : on garde la racine positive de −${g5S}·*t*² + ${fr(TH.vy, 1)}·*t* + ${hS} = 0.`],
+          [`${tImpS} s`, true, `Oui : on garde la racine positive de −${g5S}·*t*² + ${fr(TH.vy, 2)}·*t* + ${hS} = 0.`],
           [`${tF1} s`, false, `Tu as oublié la hauteur du départ : ${tF1} s est la durée du vol sur sol plat.`, "Le départ est-il au niveau du sol ?"],
           [`${tF2} s`, false, "Tu as calculé √(2*h*/*g*), la chute sans vitesse de départ. La balle monte d’abord : sa vitesse verticale initiale compte.", "La balle est-elle lâchée sans vitesse ?"],
         ]),
-        apres: { html: `<p>−${g5S}·<i>t</i>² + ${fr(TH.vy, 1)}·<i>t</i> + ${hS} = 0 : on garde la racine positive, <i>t</i> ≈ ${tImpS} s ; <i>x</i> = ${vxS} × ${tImpS} ≈ ${xImpS} m.</p>` },
+        apres: { html: `<p>−${g5S}·<i>t</i>² + ${fr(TH.vy, 2)}·<i>t</i> + ${hS} = 0 : on garde la racine positive, <i>t</i> ≈ ${tImpS} s ; <i>x</i> = ${vxS} × ${tImpS} ≈ ${xImpS} m.</p>` },
       } },
 
     /* ===== 8. Retour à l'énigme (1 étape) ===== */
@@ -425,11 +424,12 @@ return monterLecon(root, (ctx) => {
       text: ["Les deux balles de la première partie reviennent. Regarde leurs ombres sur un axe vertical.", "Le poids est vertical : il ajoute à la vitesse, à chaque instant, un Δ*v⃗* vertical, le même pour les deux. À l’horizontale, rien n’agit : la vitesse de la balle lancée s’y conserve.", { t: "Le poids ne change que la vitesse verticale.", fort: true }] },
 
     /* ===== 9. Au bac (7 étapes) ===== */
-    { cle: "bac", beat: 9, scene: "mobile", set: TQ({ decor: "19n", v0: S19.V, al: S19.al, par: 1, v0a: 1, ang: 1, vlab: "*V⃗*_{C}", tit: "Sujet 2019 N, Ex. IV, partie II", sub: `α = ${s19a}° · *g* = ${fr(G, 0)} m·s^{−2}` }), sujet: "le premier geste : définir le système et le référentiel",
+    { cle: "bac", beat: 9, scene: "mobile", set: TQ({ decor: "19n", v0: S19.V, al: S19.al, par: 0, v0a: 1, ang: 1, vlab: "*V⃗*_{C}", tit: "Sujet 2019 N, Ex. IV, partie II", sub: `α = ${s19a}° · *g* = ${fr(G, 0)} m·s^{−2}` }), sujet: "le premier geste : définir le système et le référentiel",
       text: ["« A un instant choisi comme nouvelle origine des dates (t = 0), le système (S) quitte le tremplin lors du passage de G par le point C avec une vitesse V_C formant un angle α = 18° avec l’horizontale. (S) retombe en une position où le point G se confond avec le point P. On suppose que le système n’est soumis qu’à son poids au cours de cette phase. »"],
       html: () => `<blockquote class="cite"><p>${ix(`Question 1 (${b19[0]} pt) : « En appliquant la deuxième loi de Newton, montrer que les équations différentielles vérifiées par les coordonnées x_G(t) et y_G(t) du centre d’inertie G dans le repère (C, `)}${mathe("\\vec{i_1}", "i₁")}, ${mathe("\\vec{j_1}", "j₁")}${ix(`) s’écrivent ainsi : dx_G/dt = V_C.cosα et dy_G/dt = −g.t + V_C.sinα »`)}</p></blockquote>`,
       pari: {
         label: "Question 1, premier geste ?",
+        reveal: [{ p: { par: 1 }, d: 1500 }],
         ...VF([
           ["définir le système et le référentiel", true, "Oui : sans système ni référentiel, la deuxième loi ne s’applique à rien. Le bilan des forces suit."],
           ["projeter *V⃗*_{C} sur les axes", false, "Tu pars des conditions initiales sans écrire la loi. La question demande de l’appliquer : on la pose d’abord.", "La question 1 dit : « En appliquant la deuxième loi de Newton ». Par quoi commence toute application de cette loi ?"],
@@ -438,14 +438,14 @@ return monterLecon(root, (ctx) => {
         apres: { html: "<p>Le sujet donne le résultat : il faut l’établir.</p>" },
       } },
     { cle: "bac-ed", beat: 9, scene: "mobile", set: TQ({ decor: "19n", v0: S19.V, al: S19.al, par: 1, v0a: 1, ang: 1, vlab: "*V⃗*_{C}", tit: "Sujet 2019 N, Ex. IV, 1 et 2", sub: `rédaction · ${b19[0]} pt et ${b19[1]} pt` }),
-      text: ["La rédaction des questions 1 et 2, ligne par ligne."],
+      text: ["La rédaction des questions 1 et 2, ligne par ligne.", `Question 2 (${b19[1]} pt) : « Les expressions numériques des équations horaires x_G(t) et y_G(t) du mouvement de G s’écrivent ainsi : x_G(t) = 19,02.t et y_G(t) = −5.t² + 6,18.t (x_G et y_G exprimées en mètre et t en seconde). Vérifier que la vitesse de G au point C est : V_C = 20 m.s^{−1}. »`],
       deriv: [
         { tex: tx`\text{système : }(S)`, alt: "système : (S)", r: "on pose le système" },
         { tex: tx`\text{référentiel terrestre considéré galiléen}`, alt: "référentiel terrestre considéré galiléen", r: "le cadre de la loi" },
         { tex: tx`m\,\vec{a}_G=m\,\vec{g}\ \Rightarrow\ \vec{a}_G=\vec{g}`, alt: "m·a⃗_G = m·g⃗, donc a⃗_G = g⃗", r: "(S) n’est soumis qu’à son poids" },
         { tex: tx`a_x=0\ ;\ a_y=-g`, alt: "a_x = 0 ; a_y = −g", r: "dans (C, i⃗₁, j⃗₁), *g⃗* vers le bas" },
         { tex: tx`\dfrac{\mathrm{d}x_G}{\mathrm{d}t}=V_C\cos\alpha\ ;\ \dfrac{\mathrm{d}y_G}{\mathrm{d}t}=-g\,t+V_C\sin\alpha`, alt: "dx_G/dt = V_C·cos α ; dy_G/dt = −g·t + V_C·sin α", r: "question 1 : les primitives, avec la vitesse à *t* = 0" },
-        { tex: tx`V_C\cos\alpha=${TN(S19.vx, 2)}\ ;\ V_C\sin\alpha=${TN(S19.vy0, 2)}`, alt: `V_C·cos α = ${s19vx} ; V_C·sin α = ${s19vy}`, r: "question 2 : on identifie avec les expressions numériques données" },
+        { tex: tx`V_C\cos\alpha=${TN(S19.vx, 2)}\ ;\ V_C\sin\alpha=${TN(S19.vy0, 2)}`, alt: `V_C·cos α = ${s19vx} ; V_C·sin α = ${s19vy}`, r: "question 2 : on identifie avec les expressions numériques citées" },
         { tex: tx`V_C=\sqrt{${TN(S19.vx, 2)}^2+${TN(S19.vy0, 2)}^2}\approx${TN(S19.V, 1)}\ \mathrm{m\cdot s^{-1}}`, alt: `V_C = √(${s19vx}² + ${s19vy}²) ≈ ${s19Vn} ${uv}`, r: "l’expression littérale avant le nombre" },
       ] },
     { cle: "bac-a", beat: 9, scene: "mobile", set: TQ({ decor: "19n", v0: S19.V, al: S19.al, par: 1, v0a: 1, ang: 1, vlab: "*V⃗*_{C}", tit: "Sujet 2019 N, question 3.1", sub: `*x*_{G} = ${s19vx}·*t* · *y*_{G} = −5·*t*² + ${s19vy}·*t*` }), sujet: "CP = x_G à l’instant où y_G = 0",
@@ -469,7 +469,7 @@ return monterLecon(root, (ctx) => {
           [`${s19f2} ${uv}`, false, `Tu as pris sin 2α = 1. Ici 2α = ${fr(2 * S19.al, 0)}° : sin 2α ne vaut pas 1.`, `sin 2α ne vaut pas 1 ici.`],
         ]),
         apres: {
-          tex: [[tx`\mathrm{CP}=\dfrac{V_C^2\sin 2\alpha}{g}`, "CP = V_C²·sin 2α/g"], [tx`V_{\min}=\sqrt{\dfrac{30\,g}{\sin 36^\circ}}\approx${TN(S19.vMin, 1)}\ \mathrm{m\cdot s^{-1}}`, `V_min = √(30·g/sin 36°) ≈ ${s19min} ${uv}`]],
+          tex: [[tx`\mathrm{CP}=\dfrac{V_C^2\sin 2\alpha}{g}`, "CP = V_C²·sin 2α/g"], [tx`V_{\min}=\sqrt{\dfrac{${S19.cpMin}\,g}{\sin ${2 * S19.al}^\circ}}\approx${TN(S19.vMin, 1)}\ \mathrm{m\cdot s^{-1}}`, `V_min = √(${S19.cpMin}·g/sin ${2 * S19.al}°) ≈ ${s19min} ${uv}`]],
         },
       } },
     { cle: "bac2-ed", beat: 9, scene: "mobile", set: TQ({ decor: "23r", v0: S23.V0, al: S23.al, h: S23.h, v0a: 1, ang: 1, vlab: "*V⃗*_{0}", tit: "Sujet 2023 R, Ex. 4, partie I", sub: `*V*₀ = ${s23V} m·s^{−1} · α = ${s23a}° · *h* = ${s23h} m` }), sujet: "y(t) avec O au sol : + h",
@@ -491,7 +491,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: {
           tex: [[tx`y=-\dfrac{1}{2}\dfrac{g}{(V_0\cos\alpha)^2}\,x^2`, "y = −½·g/(V₀·cos α)²·x²"], [tx`{}+(\tan\alpha)\,x+h`, "+ (tan α)·x + h"]],
-          html: `<p>Question 2 (${b23[1]} pt) : « Déduire que l’équation de la trajectoire s’écrit ainsi. » On remplace <i>t</i> = <i>x</i>/(<i>V</i><sub>0</sub>·cos α) : le + <i>h</i> reste.</p>`,
+          html: `<p>Question 2 (${b23[1]} pt) : « Déduire que l’équation de la trajectoire du mouvement de G s’écrit : » y = … (la formule ci-dessus). On remplace <i>t</i> = <i>x</i>/(<i>V</i><sub>0</sub>·cos α) : le + <i>h</i> reste.</p>`,
         },
       } },
     { cle: "bac2-a", beat: 9, scene: "mobile", set: TQ({ decor: "23r", v0: S23.V0, al: S23.al, h: S23.h, v0a: 1, ang: 1, vlab: "*V⃗*_{0}", tit: "Sujet 2023 R, question 3", sub: `*D* = ${s23D} m · *H*_{f} = ${s23Hf} m` }), sujet: "y(D) avec le cos² et le signe",
@@ -509,7 +509,7 @@ return monterLecon(root, (ctx) => {
     { cle: "bac2-b", beat: 9, scene: "mobile", set: TQ({ decor: "23r", v0: S23.V0, al: S23.al, h: S23.h, v0a: 1, ang: 1, vlab: "*V⃗*_{0}", tit: "Sujet 2023 R, question 4", sub: `*d* = ${s23d} m · *t*_{s} = ${s23ts} s` }), sujet: "x_s = V₀·cos α·t_s",
       text: [`Question 4 (${b23[3]} pt) : « Le ballon atteindra le sol à l’instant t_s = 1,41 s. Le ballon tombe-t-il entre le filet et la ligne du fond du camp adverse ? Justifier. »`],
       pari: {
-        label: "Ligne suivante ?",
+        label: "Première ligne de la réponse ?",
         ...VF([
           [`*x*_{s} = *V*₀·cos α·*t*_{s} ≈ ${s23xs} m`, true, "Oui : à l’horizontale, la vitesse reste *V*₀·cos α."],
           [`*x*_{s} = *V*₀·*t*_{s} ≈ ${s23x1} m`, false, "Tu as pris *V*₀ en entier : la vitesse horizontale est *V*₀·cos α.", "Quelle composante de la vitesse fait avancer le ballon à l’horizontale ?"],
@@ -545,7 +545,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["la portée varie comme *v*_{0}² : elle quadruple", true, "Oui : la portée vaut *v*_{0}²·sin 2α/*g*, le carré de *v*_{0} y entre."],
           ["la portée dépend de α seul : elle ne change pas", false, "La portée dépend aussi de *v*_{0} : elle vaut *v*_{0}²·sin 2α/*g*.", "*v*_{0} figure-t-elle dans la formule de la portée ?"],
-          ["aucune : la portée suit *v*_{0}", false, "La portée est proportionnelle à *v*_{0}², pas à *v*_{0}.", "Quel exposant porte *v*_{0} dans *v*_{0}²·sin 2α/*g* ?"],
+          ["aucune : la portée suit *v*_{0}", false, "La portée est proportionnelle à *v*_{0}², pas à *v*_{0}.", "Que devient la portée si *v*_{0} est multipliée par 2 dans la formule de la portée ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
       } },
@@ -625,12 +625,14 @@ return monterLecon(root, (ctx) => {
   }
 
   /* ---------- les deux curseurs de `tir` ---------- */
-  S.tirA = false; S.tirV = false;
+  S.tirA = false; S.tirV = false; S.tirVu = new Set();
+  /* la phrase ne paraît qu'après un passage par 45° et les deux vitesses essayées au même angle */
+  const conclu = () => S.tirVu.size > 0 && VITESSES.some((a) => S.tirVu.has(`45-${a}`)) && ANGLES.some((al) => VITESSES.every((v) => S.tirVu.has(`${al}-${v}`)));
   const CTL = {
     tir: {
       html: () => `<div class="ctl"><div class="nw-cur">
 <label><span>α</span><input id="sl-al" type="range" min="0" max="${ANGLES.length - 1}" step="1" value="${ANGLES.indexOf(TIR.al)}" aria-label="Angle alpha, en degrés"><output id="so-al" for="sl-al">${fr(TIR.al, 0)}°</output></label>
-<label><span><i>v</i><sub>0</sub></span><input id="sl-v0" type="range" min="0" max="${VITESSES.length - 1}" step="1" value="${VITESSES.indexOf(TIR.v0)}" aria-label="Vitesse initiale, en mètres par seconde"><output id="so-v0" for="sl-v0">${fr(TIR.v0, 0)} m·s⁻¹</output></label></div>
+<label><span><i>v</i><sub>0</sub></span><input id="sl-v0" type="range" min="0" max="${VITESSES.length - 1}" step="1" value="0" aria-label="Vitesse initiale, en mètres par seconde"><output id="so-v0" for="sl-v0">${fr(VITESSES[0], 0)} m·s⁻¹</output></label></div>
 <div class="ctl-btns"><button type="button" class="ctl-btn alt" id="pas-tir">Essayer d’autres valeurs</button></div>
 <p class="say fort" id="tir-fort" hidden>La portée est la plus grande à 45°, et elle varie comme <i>v</i><sub>0</sub>².</p></div>`,
       init() {
@@ -640,14 +642,14 @@ return monterLecon(root, (ctx) => {
           const al = ANGLES[Number(ia.value)], v0 = VITESSES[Number(iv.value)], m = tir({ v0, al });
           oa.textContent = `${fr(al, 0)}°`; ov.textContent = `${fr(v0, 0)} m·s⁻¹`;
           sc.p.al = al; sc.p.v0 = v0; sc.p.lect = `portée ${fr(m.portee, 1)} m · flèche ${fr(m.fleche, 2)} m`; sc.render();
-          if (S.tirA && S.tirV && fort) fort.hidden = false;
+          S.tirVu.add(`${al}-${v0}`);
+          if (fort) fort.hidden = !conclu();
         };
         ia.addEventListener("input", () => { ctx.stop(); S.tirA = true; maj(); ctx.majNav(); });
         iv.addEventListener("input", () => { ctx.stop(); S.tirV = true; maj(); ctx.majNav(); });
         const pas = (inp) => () => { inp.value = String((Number(inp.value) + 1) % (Number(inp.max) + 1)); inp.dispatchEvent(new Event("input", { bubbles: true })); };
         $("#pas-tir").addEventListener("click", () => { pas(ia)(); pas(iv)(); });
         maj();
-        if (!(S.tirA && S.tirV) && fort) fort.hidden = true;
       },
     },
   };
@@ -662,7 +664,7 @@ return monterLecon(root, (ctx) => {
 
   return {
     BEATS, STEPS, CTL, mots,
-    reset() { S.tirA = false; S.tirV = false; },
+    reset() { S.tirA = false; S.tirV = false; S.tirVu = new Set(); },
     plain: (s) => s.replace(/⃗/g, "").replace(/τ/g, " tau ").replace(/→/g, " vers ").replace(/m·s⁻²/g, " mètres par seconde carrée ").replace(/m·s⁻¹/g, " mètres par seconde "),
     demonter() { root.removeEventListener("click", surSaut); },
   };

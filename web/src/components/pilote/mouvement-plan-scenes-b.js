@@ -40,14 +40,14 @@ export function scenesB(ctx, O) {
       });
       this.cadre = cadre;
       const [A, B] = cadre;
-      L(this.g0 = E("g", {}, g), "k-ink", 5, A.X(0), A.Y(GR.vx), A.X(GR_T0 + 0.2), A.Y(GR.vx));
+      L(this.g0 = E("g", {}, g), "k-ink", 5, A.X(0), A.Y(GR.vx), A.X(GR_T0), A.Y(GR.vx));
       L(this.g0, "k-ink", 5, B.X(0), B.Y(GR.vy0), B.X(GR_T0), B.Y(0));
       this.pts = E("g", {}, g);
       [[A, 0, GR.vx], [B, 0, GR.vy0], [B, GR_T0, 0]].forEach(([c, t, v]) => E("circle", { cx: c.X(t), cy: c.Y(v), r: 10, class: "s-a" }, this.pts));
       this.tri = E("g", {}, g);
       dash(this.tri, B.X(0), B.Y(GR.vy0), B.X(GR_T0), B.Y(GR.vy0)); dash(this.tri, B.X(GR_T0), B.Y(GR.vy0), B.X(GR_T0), B.Y(0));
       lab(this.tri, B.X(GR_T0 / 2), B.Y(GR.vy0) - 14, `Δ*t* = ${fr(GR_T0, 1)} s`, "nw-l s-ink", "middle", 24);
-      lab(this.tri, B.X(GR_T0) + 12, B.Y(GR.vy0 / 2) + 8, `Δ*v*_{y} = ${fr(-GR.vy0, 0)} m·s^{−1}`, "nw-l s-ink", "start", 24);
+      lab(this.tri, B.X(GR_T0) - 14, B.Y(GR.vy0 * 0.72) + 8, `Δ*v*_{y} = ${fr(-GR.vy0, 0)} m·s^{−1}`, "nw-l s-ink", "end", 24);
       this.lect = lab(g, 500, 668, "", "nw-g s-ink", "middle", 28);
     },
     render() {
