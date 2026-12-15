@@ -8,7 +8,8 @@
  * gabarits d'exercices importent d'ici.
  *
  * SOURCES : [V] lu sur la source citée ; « choix d'auteur » : valeur de la leçon, pas une donnée ;
- * « à vérifier » : à ne pas montrer à un élève avant relecture (rien de tel ne s'affiche comme un fait).
+ * « à vérifier » : à ne pas montrer à un élève avant relecture (rien de tel ne s'affiche comme un fait : les valeurs
+ * de `dispersif` sont présentées comme un exemple construit, et les fiches ne donnent que le siècle).
  *
  *  1. [V] Sujet 2020, session normale (NS 28F), Exercice II : v = 0,25 m.s⁻¹, d = 5 cm, quatre crêtes de rayons
  *     1 : 2 : 3 : 4, cote « 1cm » de la crête 2 à la crête 4. docs/sujets/pc/ondes-mecaniques-periodiques.md l. 156-229.
@@ -20,8 +21,10 @@
  *     d'amplitude 3 cm et de longueur d'onde 0,50 m dilatée ×20 serait en dents de scie).
  *  5. Ultrasons : 40 kHz (bible O2) et 340 m·s⁻¹ donnent 8,5 mm : valeurs de la leçon, données dans l'énoncé.
  *  6. à vérifier (jamais affiché comme un fait) : les définitions (période, onde périodique, onde sinusoïdale,
- *     longueur d'onde) face à un manuel marocain ; les valeurs de `dispersif` (10 Hz : 2,0 cm ; 20 Hz : 1,2 cm) ; la forme
- *     exacte des profils d'un banc réel ; l'année de Grimaldi et de Plateau (sources secondaires).
+ *     longueur d'onde) face à un manuel marocain ; la forme exacte des profils d'un banc réel ; les années de Grimaldi
+ *     et de Plateau (sources secondaires : les fiches n'écrivent que le siècle, aucune année n'est affichée).
+ *  7. Choix d'auteur, affiché comme tel : les valeurs de `dispersif` (10 Hz : 2,0 cm ; 20 Hz : 1,2 cm) sont un exemple
+ *     construit, dans « un milieu imaginé » ; la leçon ne les donne pas pour des mesures.
  */
 import { NB, fr, ent, sig3, sciH, sciF, TN, TS, outilsScene } from "./radioactivite-outils.js";
 export { NB, fr, ent, sig3, sciH, sciF, TN, TS, outilsScene };
@@ -184,7 +187,7 @@ DOC.ordre = [1, 2, 0];                                      // (A), (B), (C) : l
 DOC.rapports = DOC.as.map((a) => a / DOC.lam);              // 0,59 ; 1,18 ; 2,35
 
 /* ---------- le milieu dispersif ---------- */
-export const DISP = { f1: 10, lam1: 2.0e-2, f2: 20, lam2: 1.2e-2 };   // à vérifier : valeurs plausibles, non sourcées
+export const DISP = { f1: 10, lam1: 2.0e-2, f2: 20, lam2: 1.2e-2 };   // choix d'auteur : valeurs d'exemple d'un milieu imaginé, affichées comme telles (jamais comme des mesures)
 DISP.v1 = DISP.f1 * DISP.lam1; DISP.v2 = DISP.f2 * DISP.lam2;         // 0,20 ; 0,24 m·s⁻¹
 DISP.lamSiMemeV = DISP.v1 / DISP.f2;                        // 1,0 cm : à 20 Hz si v ne changeait pas
 
@@ -222,8 +225,13 @@ export const ar3 = (x) => Number((x * (1 + 1e-9)).toPrecision(3));
 /* ---------- les outils de scène ---------- */
 export function outilsOnde(ctx) {
   const O = outilsScene(ctx);
-  const { fx, setFx } = O;
   const { E } = ctx;
+  /* la composition d'un texte de scène : les grandeurs τ et λ sont toujours en italique (les autres s'écrivent *x*), et une
+     italique suivie d'une espace en reçoit une espace fine de plus (sans quoi la lettre colle au mot suivant) */
+  const compose = (str) => String(str).split(/(\*[^*\s][^*]*\*)/).map((part, i) => (i % 2 ? part : part.replace(/(^|[\s·(])([TNvdta])(?= = )/g, "$1*$2*").replace(/[τλ]/g, "*$&*"))).join("")
+    .replace(/(\*[^*\s][^*]*\*)(?= )/g, "$1\u200A");
+  const fx = (parent, x, y, str, cls, anchor) => O.fx(parent, x, y, compose(str), cls, anchor);
+  const setFx = (t, str) => O.setFx(t, compose(str));
   function lab(parent, x, y, str, cls, anchor, fs = 26) {
     const t = fx(parent, x, y, "", cls, anchor);
     // au téléphone, les indices et exposants (0,7 × fs) partent de 9 px réels au lieu de 7 : fs monte d'un quart
@@ -246,5 +254,5 @@ export function outilsOnde(ctx) {
     const t = lab(g, 0, 0, txt, "op-l " + (cls === "k-a" ? "s-a" : "s-ink"), pos === "droite" ? "start" : "middle", 26);
     return { g, l, t, set(x1, x2, y, tx) { setL(l, x1, y, x2, y); if (pos === "droite") setT(t, x2 + 14, y + 8); else if (pos === "bas") setT(t, (x1 + x2) / 2, y + 34); else setT(t, (x1 + x2) / 2, y - 14); if (tx != null) setFx(t, tx); } };
   }
-  return { ...O, lab, titre, line, setL, setT, pathD, dbl };
+  return { ...O, fx, setFx, lab, titre, line, setL, setT, pathD, dbl };
 }
