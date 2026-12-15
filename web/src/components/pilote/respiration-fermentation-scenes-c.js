@@ -48,11 +48,11 @@ export function scenesC(ctx, O) {
       fx(D, 462, 212, `libère ${d1.mito.decarb.co2} et produit ${d1.mito.decarb.nadh}`, "t-lab s-ink", "start", 17);
       E("circle", { cx: 545, cy: 330, r: 60, class: "s-bg k-ink", "stroke-width": 4 }, D); fx(D, 545, 326, "Cycle de", "t-lab s-ink", "middle", 17); fx(D, 545, 348, "Krebs", "t-lab s-ink", "middle", 17);
       // les produits du cycle sortent du cycle ; seuls (NADH, H⁺) et FADH₂ vont vers le cadre « Phosphorylation oxydative »
-      E("rect", { x: 780, y: 236, width: 166, height: 110, rx: 8, class: "s-bg k-ink", "stroke-width": 3 }, D);
-      fx(D, 863, 286, "Phosphorylation", "t-lab2 s-ink", "middle", 17); fx(D, 863, 310, "oxydative", "t-lab2 s-ink", "middle", 17);
-      fleche(D, 605, 318, 622, 290); fx(D, 626, 232, "produits du cycle :", "t-lab s-dim", "start", 16);
+      E("rect", { x: 768, y: 236, width: 178, height: 110, rx: 8, class: "s-bg k-ink", "stroke-width": 3 }, D);
+      fx(D, 857, 286, "Phosphorylation", "t-lab2 s-ink", "middle", 16); fx(D, 857, 310, "oxydative", "t-lab2 s-ink", "middle", 16);
+      fleche(D, 605, 318, 622, 290);
       [d1.mito.cycle.nadh, d1.mito.cycle.fadh, d1.mito.cycle.atp, d1.mito.cycle.co2].forEach((t, i) => fx(D, 626, 262 + i * 28, t, "t-lab s-ink", "start", 18));
-      fleche(D, 748, 256, 776, 270); fleche(D, 748, 284, 776, 296);
+      fleche(D, 748, 256, 764, 266); fleche(D, 748, 284, 764, 294);
       /* le document 3 de NS 34F 2024 : deux histogrammes */
       const H = (this.D3 = E("g", {}, g));
       const barres = (x0, titreG, bornes, graduations, vals, unite) => {

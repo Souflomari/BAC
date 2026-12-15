@@ -207,7 +207,7 @@ export function scenesB(ctx, O) {
       this.cpt = E("g", {}, g);
       this.cc = Array.from({ length: 6 }, (_, i) => E("circle", { cx: 770 + i * 24, cy: 454, r: 9, class: "s-a" }, this.cpt));
       this.cc0 = Array.from({ length: 6 }, (_, i) => E("circle", { cx: 770 + i * 24, cy: 454, r: 9, class: "k-ink nofill", "stroke-width": 2 }, this.cpt));
-      fx(this.cpt, 756, 459, "ATP", "t-lab2 s-ink", "end", 17);
+      fx(this.cpt, 908, 459, "ATP", "t-lab2 s-ink", "start", 17);
       // les noms
       this.nm = E("g", {}, g);
       fx(this.nm, 958, 195, "Espace intermembranaire", "t-lab2 s-ink", "end", 17); fx(this.nm, 958, 304, "Membrane", "t-lab s-ink", "end", 16); fx(this.nm, 958, 326, "interne", "t-lab s-ink", "end", 16); fx(this.nm, 958, 590, "Matrice", "t-lab2 s-ink", "end", 17); this.snA = fx(this.nm, 800, 420, "sphère pédonculée", "t-lab s-ink", "middle", 16); this.snB = fx(this.nm, 800, 420, "ATP synthase", "t-lab s-ink", "middle", 16);
