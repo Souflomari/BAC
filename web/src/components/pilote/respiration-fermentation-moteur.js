@@ -323,7 +323,7 @@ const STEPS = [
     { t: "Premier geste ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { mit: 1 }, d: 600 }], apres: { html: "Un bilan se fait zone par zone : la question distingue le hyaloplasme de la mitochondrie." }, ...VF([
     ["séparer hyaloplasme et mitochondrie", true, "Oui : la question sépare deux lieux. Le hyaloplasme donne les produits de la glycolyse ; seule la mitochondrie entre dans le bilan des deux pyruvates."],
-    ["compter toute la dégradation du glucose, glycolyse comprise", false, "Tu as compté la glycolyse dans le bilan des pyruvates. La question demande la mitochondrie seulement, pour les deux pyruvates.", "Le bilan demandé porte sur quoi : tout le document, ou une partie ?"],
+    ["compter hyaloplasme et mitochondrie ensemble, glycolyse comprise", false, "Tu as compté la glycolyse dans le bilan des pyruvates. La question demande la mitochondrie seulement, pour les deux pyruvates.", "Le bilan demandé porte sur quoi : tout le document, ou une partie ?"],
     [`écrire le bilan du cours, ${R1.atp} ATP`, false, `Tu as récité le bilan du cours au lieu de lire le document. Le sujet donne ses propres nombres et ses taux (NB) : le total ne sera pas ${R1.atp}.`, "Le document et le NB donnent-ils déjà tout ce qu’il faut pour calculer ?"]]) } },
 { cle: "bac-q1", beat: 12, scene: "bac", sujet: "le bilan énergétique sur un document (SVT 2024 N)",
   set: BC({ jeu: "s24", mit: 1, cp: [[BAC_Q1.l1, false], [BAC_Q1.l2, true], [BAC_Q1.l3, false]], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "le document du sujet" }),
