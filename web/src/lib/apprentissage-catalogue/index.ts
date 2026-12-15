@@ -42,6 +42,7 @@ import { GENETIQUE_POPULATIONS } from "./genetique-populations";
 import { LN_FONCTION } from "./ln-fonction";
 import { LUMIERE } from "./lumiere";
 import { MITOSE_ADN } from "./mitose-adn";
+import { MUSCLE } from "./muscle";
 import { PRIMITIVES } from "./primitives";
 
 export const LECONS: CatalogueLecon[] = [
@@ -80,6 +81,7 @@ export const LECONS: CatalogueLecon[] = [
   LN_FONCTION,
   LUMIERE,
   MITOSE_ADN,
+  MUSCLE,
   PRIMITIVES,
 ];
 

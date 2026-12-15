@@ -24,6 +24,7 @@ import { EXERCICES as complexes4 } from "./complexes-4.js";
 import { EXERCICES as acidesBases } from "./acides-bases.js";
 import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
+import { EXERCICES as muscle } from "./muscle.js";
 import { EXERCICES as limites } from "./limites.js";
 import { EXERCICES as evolutionSpontanee } from "./evolution-spontanee.js";
 import { EXERCICES as cinetique } from "./cinetique.js";
@@ -78,6 +79,7 @@ export const CATALOGUE = {
   "ln-fonction": lnFonction,
   lumiere,
   "mitose-adn": mitoseAdn,
+  muscle,
   primitives,
 };
 
