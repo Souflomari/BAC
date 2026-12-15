@@ -86,7 +86,7 @@ function jeuTir(ctx, O, D) {
         L(t.g23, "k-ink", 3, X0 - 20, Y0, 950, Y0);
         fleche(t.g23, "ink", 3).set(X0, Y0, X0, 300, 14); fleche(t.g23, "ink", 3).set(900, Y0, 956, Y0, 14);
         fleche(t.g23, "ink", 5).set(X0, Y0, X0 + 21, Y0, 9); fleche(t.g23, "ink", 5).set(X0, Y0, X0, Y0 - 21, 9);
-        lab(t.g23, X0 + 14, Y0 + 34, "*i⃗*", "nw-l s-ink", "start", 22); lab(t.g23, X0 + 14, Y0 - 28, "*j⃗*", "nw-l s-ink", "start", 22);
+        lab(t.g23, X0 + 6, Y0 + 58, "*i⃗*", "nw-l s-ink", "start", 22); lab(t.g23, X0 + 14, Y0 - 44, "*j⃗*", "nw-l s-ink", "start", 22);
         lab(t.g23, 964, Y0 - 10, "*x*", "nw-l s-ink", "end", 24); lab(t.g23, X0 + 12, 308, "*y*", "nw-l s-ink", "start", 24);
         lab(t.g23, X0 - 22, Y0 + 28, "O", "nw-l s-ink", "end", 24);
         E("circle", { cx: X0, cy: Ya, r: 8, class: "s-ink" }, t.g23); lab(t.g23, X0 + 16, Ya + 36, "A", "nw-g s-ink", "start", 28);
