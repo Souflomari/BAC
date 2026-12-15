@@ -74,7 +74,7 @@ function svgPoly(L, series) {
   series.forEach((s) => {
     const d = s.e.map((e, i) => `${i ? "L" : "M"}${f1(X(i))} ${f1(Y(e))}`).join("");
     g += `<path d="${d}" fill="none" stroke="${s.acc ? acc : ink}" stroke-width="3.5" stroke-linejoin="round"${s.tir ? ' stroke-dasharray="9 7"' : ""}/>`;
-    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) { const e0 = i > 0 ? s.e[i - 1] : e, e1 = i < s.e.length - 1 ? s.e[i + 1] : e, creux = e < e0 && e < e1; g += `<text x="${f1(X(i))}" y="${f1(creux ? Y(e) + 30 : Y(e) - 14)}" font-size="20" fill="${ink}" text-anchor="middle" stroke="var(--color-surface-base)" stroke-width="5" paint-order="stroke">${e}</text>`; } });
+    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) { const e0 = i > 0 ? s.e[i - 1] : e, e1 = i < s.e.length - 1 ? s.e[i + 1] : e, monte = e0 < e && e < e1, descend = e0 > e && e > e1, dx = monte ? -9 : descend ? 9 : 0; g += `<text x="${f1(X(i) + dx)}" y="${f1(Y(e) - (dx ? 9 : 14))}" font-size="20" fill="${ink}" text-anchor="${monte ? "end" : descend ? "start" : "middle"}" stroke="var(--color-surface-base)" stroke-width="5" paint-order="stroke">${e}</text>`; } });
   });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.alt}">${g}</svg>`;
 }
