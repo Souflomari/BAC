@@ -228,7 +228,9 @@ export const EXERCICES = [
             L(`${lam === 1 ? "" : lam}${uTex}^{${n + 1}}`, (x) => lam * u(x) ** (n + 1), "Tu as monté l’exposant sans diviser par $n + 1$ : $\\left(u^{n+1}\\right)' = (n+1)u'u^{n}$.", ER.un),
             L(`${cf(ff)}${quad ? "x^{2}" : "x"}${uTex}^{${n + 1}}`, (x) => ff.v * (quad ? x * x : x) * u(x) ** (n + 1), pasPrim, "primitive calculée facteur par facteur")];
         } else if (kind === "ln") {
-          f = (x) => lam * du(x) / u(x); ftex = `\\dfrac{${quad ? `${2 * lam}x` : `${lam * p}`}}{${ut}}`;
+          f = (x) => lam * du(x) / u(x);
+          // jamais de fraction à double signe : p < 0 → on change le signe en haut et en bas (même fraction)
+          ftex = !quad && p < 0 ? `\\dfrac{${-lam * p}}{${polyTex([Q(-q0), Q(-p)])}}` : `\\dfrac{${quad ? `${2 * lam}x` : `${lam * p}`}}{${ut}}`;
           const bonT = `${lamTex}\\ln\\left|${ut}\\right|`;
           c = [L(bonT, (x) => lam * Math.log(Math.abs(u(x)))),
             L(`-\\dfrac{${lamTex || 1}}{${ut}}`.replace("\\dfrac{1}", "\\dfrac{1}"), (x) => -lam / u(x), "Tu as pris $-\\dfrac{1}{u}$, la primitive de $\\dfrac{u'}{u^{2}}$. Ici le dénominateur n’est pas au carré : $f$ est de la forme $\\dfrac{u'}{u}$, de primitive $\\ln|u|$.", "primitive de u′/u prise pour −1/u, ou de u′/u² pour un logarithme"),

@@ -195,7 +195,8 @@ verif(ORD.v3 < ORD.v2 && !proche(ORD.faux, ORD.v3) && Array.from({ length: 101 }
 
 /* ---------- 5. les aires ---------- */
 /** la norme d'un vecteur de base, dans le texte des scènes : barres, espace fine, lettre en italique */
-export const NI = "‖\u2009*ı⃗*\u2009‖", NJ = "‖\u2009*ȷ⃗*\u2009‖";
+// pas de flèche combinante ici : la fonte du site ne l'a pas, le texte de la scène la rendrait en carré ; la norme avec flèche vit en KaTeX
+export const NI = "unité des x", NJ = "unité des y";
 export const UA = { i: 2, j: 3, n: 5 };
 UA.u = UA.i * UA.j;                                                          // 6 cm² par unité d'aire
 UA.v = UA.n * UA.u;                                                          // 30

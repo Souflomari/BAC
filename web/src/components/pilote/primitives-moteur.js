@@ -436,7 +436,7 @@ STEPS.forEach(st=>{st.text=insecT(st.text);const P=st.pari||st.verifie;
 const mots={
   primitive:{t:'primitive',d:'Une primitive de <i>f</i> sur un intervalle <i>I</i> est une fonction <i>F</i>, dérivable sur <i>I</i>, dont la dérivée est <i>f</i> : <i>F</i>′ = <i>f</i>. Une fonction continue sur un intervalle en a une infinité, qui diffèrent d’une constante.'},
   integrale:{t:'intégrale',d:'Pour une fonction <i>f</i> continue sur un intervalle <i>I</i>, <i>a</i> et <i>b</i> dans <i>I</i>, et <i>F</i> une primitive de <i>f</i> sur <i>I</i>, l’intégrale de <i>f</i> de <i>a</i> à <i>b</i> est <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>). Elle ne dépend pas de la primitive choisie.'},
-  'unite-aire':{t:'unité d’aire',d:'L’unité d’aire (u.a.) est l’aire du rectangle construit sur les unités des deux axes. Si ‖ <i>ı⃗</i> ‖ = <i>p</i> cm et ‖ <i>ȷ⃗</i> ‖ = <i>q</i> cm, 1 u.a. = <i>p</i> × <i>q</i> cm².'},
+  'unite-aire':{t:'unité d’aire',d:'L’unité d’aire (u.a.) est l’aire du rectangle construit sur les unités des deux axes. Si l’unité des abscisses vaut <i>p</i> cm et celle des ordonnées <i>q</i> cm, 1 u.a. = <i>p</i> × <i>q</i> cm².'},
   'valeur-moyenne':{t:'valeur moyenne (pour aller plus loin)',d:'La valeur moyenne de <i>f</i> sur [<i>a</i> ; <i>b</i>] (<i>a</i> &lt; <i>b</i>) est le nombre μ = (1/(<i>b</i> − <i>a</i>)) ∫ₐᵇ <i>f</i>(<i>x</i>) d<i>x</i> : la hauteur du rectangle de base [<i>a</i> ; <i>b</i>] qui a la même aire que la région sous la courbe.'}
 };
 Object.values(mots).forEach(mm=>{mm.d=insec(mm.d);});
