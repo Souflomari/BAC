@@ -45,6 +45,7 @@ import { MITOSE_ADN } from "./mitose-adn";
 import { MUSCLE } from "./muscle";
 import { GENIE_GENETIQUE } from "./genie-genetique";
 import { PRIMITIVES } from "./primitives";
+import { INTEGRATION_PARTIES } from "./integration-parties";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -85,6 +86,7 @@ export const LECONS: CatalogueLecon[] = [
   MUSCLE,
   GENIE_GENETIQUE,
   PRIMITIVES,
+  INTEGRATION_PARTIES,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
