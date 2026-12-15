@@ -465,7 +465,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>La période se lit d’un maximum au suivant : ${S22.max1} ms, puis ${S22.max2} ms. <i>T</i> = ${s22T} ms, donc <i>N</i> = 1/(${s22T} × 10⁻³) = ${s22N} Hz.</p>` },
       } },
-    { cle: "bac2-v", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22L} cm = ${s22Lmm} mm`, rep: 1 }), sujet: "*v* = *L*/*τ*, avec *L* en mètres",
+    { cle: "bac2-v", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22Lmm} mm`, rep: 1 }), sujet: "*v* = *L*/*τ*, avec *L* en mètres",
       text: ["Les questions 2 et 3, citées."],
       html: () => copie(
         `2. (${fr(S22.bareme[1], 1)}) Le point M reprend le même mouvement de S avec un retard temporel ${mat("\\tau", "τ")} de valeur :`,

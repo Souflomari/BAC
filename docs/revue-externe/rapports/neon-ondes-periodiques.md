@@ -57,7 +57,8 @@ Avant d'être confié au correcteur (ADR 0052), chaque constat a été vérifié
 - **bac-ed** : confirmé et corrigé (halo sur les chiffres d'intervalle).
 - **bac2-n, bac2-v, bac2-l** : confirmé et corrigé (graduation 6 ajoutée).
 - **bac2-v** : confirmé et corrigé.
-  - Le changement d'unité s'écrit « L = 2,5 cm = 25 mm ».
+  - Le changement d'unité s'écrit « 2,5 cm = 25 mm » dans la rétroaction et l'indice.
+  - Le sous-titre de scène reste « L = 25 mm ». La version « L = 2,5 cm = 25 mm » affichait 2,5, le nombre de la bonne réponse (2,5 m·s⁻¹), avant la question : la CI l'a refusée (`pilotes-fuites-ecran`, E1 sur e0f0c6e), d'où un commit de reprise.
   - Devant « : », l'espace est insécable ; le texte cité n'a pas changé.
 - **montage-us** : confirmé et corrigé (signe moins typographique).
 - **q1–q3, « Copie imaginée »** : écarté (B6 ne l'exige pas).
