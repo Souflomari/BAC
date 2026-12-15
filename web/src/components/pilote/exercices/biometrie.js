@@ -74,7 +74,7 @@ function svgPoly(L, series) {
   series.forEach((s) => {
     const d = s.e.map((e, i) => `${i ? "L" : "M"}${f1(X(i))} ${f1(Y(e))}`).join("");
     g += `<path d="${d}" fill="none" stroke="${s.acc ? acc : ink}" stroke-width="3.5" stroke-linejoin="round"${s.tir ? ' stroke-dasharray="9 7"' : ""}/>`;
-    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) g += `<text x="${f1(X(i))}" y="${f1(Y(e) - 12)}" font-size="20" fill="${ink}" text-anchor="middle">${e}</text>`; });
+    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) { const e0 = i > 0 ? s.e[i - 1] : e, e1 = i < s.e.length - 1 ? s.e[i + 1] : e, creux = e < e0 && e < e1; g += `<text x="${f1(X(i))}" y="${f1(creux ? Y(e) + 30 : Y(e) - 14)}" font-size="20" fill="${ink}" text-anchor="middle" stroke="var(--color-surface-base)" stroke-width="5" paint-order="stroke">${e}</text>`; } });
   });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.alt}">${g}</svg>`;
 }
@@ -85,21 +85,24 @@ function svgPoly(L, series) {
 const ex1 = {
   id: "nature-variation", titre: "La nature d’une variation", niveau: 1,
   capacites: CAP(1),
-  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue", "mesuré pris pour compté"],
+  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue", "mesuré pris pour compté", "verdict contredisant la bonne raison"],
   gen(h) {
     const disc = h.pick([true, false, false]), V = disc ? h.pick(DISC) : h.pick(CONT), arrondi = !disc && h.pick([true, false]);
     const notee = disc ? "" : arrondi ? `, notée en ${V.u} entiers` : `, mesurée au dixième de ${V.u === "cg" ? "cg" : V.u}`;
     let bonne, l1, l2;
+    const inverse = h.pick([true, false]);
     if (disc) {
       bonne = `par sauts (discontinue) : on la compte, ses valeurs sont isolées`;
       l1 = KO(`par sauts (discontinue) : elle prend peu de valeurs différentes dans le lot`, `Le verdict est juste, la raison ne l’est pas. Tu as pris le nombre de valeurs observées pour la nature de la variation. Ce qui compte, c’est que le caractère est compté : ${V.nom} ne prend que des valeurs entières.`, "nombre de valeurs pris pour la nature");
       l2 = KO(`sans sauts (continue) : on peut la compter, valeur après valeur`, `Tu as pris « on peut compter » pour « sans sauts ». C’est l’inverse : un caractère compté ne prend que des valeurs isolées, il varie par sauts.`, "dénombrable pris pour continue");
+      if (inverse) l1 = KO(`sans sauts (continue) : on la compte, ses valeurs sont isolées`, `La raison est juste, le verdict la contredit. Des valeurs isolées font une variation par sauts, pas une variation sans sauts.`, "verdict contredisant la bonne raison");
     } else {
       bonne = `sans sauts (continue) : on la mesure, d’autres valeurs existent entre deux notées`;
       l1 = KO(`sans sauts (continue) : elle prend beaucoup de valeurs différentes dans le lot`, `Le verdict est juste, la raison ne l’est pas. Tu as pris le nombre de valeurs observées pour la nature de la variation. ${nmal(V.nom)} se mesure : entre deux valeurs voisines, d’autres existent, même si le lot en montre peu.`, "nombre de valeurs pris pour la nature");
       l2 = arrondi
         ? KO(`par sauts (discontinue) : elle n’est notée qu’en ${V.u} entiers`, `Tu as pris l’arrondi de la mesure pour la nature du caractère. Une grandeur mesurée notée en ${V.u} entiers reste continue : entre deux valeurs notées, d’autres existent.`, "arrondi pris pour la nature")
         : KO(`par sauts (discontinue) : on peut la compter, valeur après valeur`, `Tu as pris une grandeur mesurée pour un nombre compté. ${nmal(V.nom)} se mesure : ce n’est pas un nombre d’objets comptés.`, "mesuré pris pour compté");
+      if (inverse) l1 = KO(`par sauts (discontinue) : on la mesure, d’autres valeurs existent entre deux notées`, `La raison est juste, le verdict la contredit. Si d’autres valeurs existent entre deux notées, la variation est sans sauts, pas par sauts.`, "verdict contredisant la bonne raison");
     }
     return {
       enonce: `<p>On étudie ${V.nom}${notee}, sur un lot ${de(V.pl)} d’une même variété (données inventées).</p>`,
@@ -354,7 +357,7 @@ const ex6 = {
       const L = { disc: false, larg, N: 100, lignes, axe: `${V.nom.replace(/^l[ae]s? |^l’/, "")} (${V.u})`, alt: `Polygones de fréquences de ${V.nom} : lot de départ et descendants` };
       const fig = svgPoly(L, [{ e: depart }, { e: desc, acc: true, tir: true }]);
       const choisis = haut ? "les plus grands" : "les plus petits";
-      const origine = pure ? "issu d’une seule plante autofécondée" : "formé de plusieurs lignées pures mêlées";
+      const origine = pure ? "formé d’une lignée pure, issue par autofécondations successives d’une plante homozygote" : "formé de plusieurs lignées pures mêlées";
       const bonne = pure ? `inefficace : le décalage est très petit devant σ` : `efficace : le décalage est de plus d’un σ`;
       const leurres = pure
         ? [KO("efficace : la moyenne des descendants a changé", "Tu as pris tout changement de la moyenne pour une sélection efficace. Un décalage minuscule devant σ ne compte pas : les deux polygones se superposent.", "tout changement de moyenne pris pour une sélection efficace"),

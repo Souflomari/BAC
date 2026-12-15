@@ -23,7 +23,7 @@ import { scenesB } from "./biometrie-scenes-b";
 import { scenesC } from "./biometrie-scenes-c";
 
 const { fr, ent, frT, JEU, ST, MOY, SIG, outilsScene } = T;
-const NNB = " ";
+const NNB = "\u202f";
 
 export function monterPilote(root) {
 return monterLecon(root, (ctx) => {
@@ -244,7 +244,7 @@ const STEPS = [
 
 /* ===== 8. le rendement ===== */
 { cle: "rendement", beat: 8, scene: "poly", sujet: "sélectionner pour améliorer le rendement",
-  set: P({ vide: 1, tit: "Le rendement", sub: "un choix à faire" }),
+  set: P({ jeu: "M", vide: 1, tit: "Le rendement", sub: "un choix à faire" }),
   text: ["Un agriculteur veut des plants qui portent plus de gousses.", { t: "Que doit-il faire ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "La [[selection-artificielle|sélection artificielle]] améliore le rendement quand elle porte sur un mélange de lignées : elle isole la plus productive, qui est ensuite cultivée seule." }, ...VF([
     ["isoler dans un mélange la lignée pure la plus productive, puis la semer", true, "Oui : le mélange contient des lignées pures de rendements différents. En isoler la meilleure puis la cultiver donne un rendement plus haut, et stable."],
@@ -301,7 +301,7 @@ const STEPS = [
     [`${frT(F.fmax * T.ECH.F.k, 1)} cm : ${F.fmax} × ${T.ECH.F.k}`, false, "Tu as multiplié par l’échelle au lieu de diviser. Si 1 cm représente 2 plants, il faut moins de centimètres que de plants.", "1 cm représente plusieurs plants : la hauteur est-elle plus grande ou plus petite que l’effectif ?"],
     [`${F.fmax} cm : ${F.fmax} × 1`, false, "Tu as pris 1 cm par plant, sans lire l’échelle. Elle est imposée : ici 1 cm représente 2 plants.", "Où la légende donne-t-elle ce que représente 1 cm ?"]]) } },
 { cle: "bac-2-selection", beat: 9, scene: "poly", sujet: "juger une sélection sur un second lot",
-  set: P({ jeu: "F", mode: "aucun", poly: 1, sel: [F.P[F.n - 2][0], F.P[F.n - 1][0]], moy: ["F"], tit: "Le second lot et ses descendants", sub: "nombre de gousses par plant" }),
+  set: P({ jeu: "F", mode: "aucun", poly: 1, sel: [F.P[F.n - 2][0], F.P[F.n - 1][0]], moy: ["F"], tit: "Le second lot", sub: "nombre de gousses par plant" }),
   text: [`On sème les graines des plants de ${F.P[F.n - 2][0]} et ${F.P[F.n - 1][0]} gousses. Leurs descendants portent en moyenne ${T.xb("F2")} gousses par plant.`, { t: "Cette sélection est-elle efficace ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { sup: ["F2"], moy: ["F", "F2"] }, d: 1000 }],
     apres: { html: `Décalage : ${T.sgn(F2.xbar - F.xbar, 2)} gousse, soit ${T.pctSigma(F2.xbar - F.xbar, "F2")}${NNB}% du σ des descendants (≈ ${T.sg("F2")}). Les deux polygones se superposent : la règle de l’étape sur la sélection efficace s’applique.` }, ...VF([
@@ -340,7 +340,7 @@ const mots = {
   "ecart-type": { t: "écart-type", d: `σ = √${I("V")} : l’écart-type, dans l’unité du caractère. Plus σ est petit, plus le lot est groupé autour de sa moyenne ; plus il est grand, plus le lot s’étale.` },
   "polygone-de-frequences": { t: "polygone de fréquences", d: "Une ligne brisée qui relie un point par valeur (ou par classe, au centre de la classe) à la hauteur de son effectif. Dans cette leçon, l’ordonnée est l’effectif, ou fréquence absolue." },
   "population-heterogene": { t: "population hétérogène", d: "Une population formée de groupes différents : sa courbe a plusieurs sommets (bimodale). Une population homogène a un seul sommet (unimodale). Nuance : un mélange de groupes très proches peut n’avoir qu’un sommet ; un sommet unique ne prouve donc pas, à lui seul, que le lot est pur." },
-  fluctuation: { t: "fluctuation", d: "Une différence entre individus due au milieu seulement : elle ne s’hérite pas. Dans une lignée pure, tous les individus ont le même génotype : leurs écarts de masse sont des fluctuations." },
+  fluctuation: { t: "fluctuation", d: "Une différence entre individus due au milieu seulement : elle ne s’hérite pas. Elle s’observe dans toute population, lignée pure comprise." },
   "lignee-pure": { t: "lignée pure (race pure)", d: "Des individus homozygotes pour le caractère étudié, issus par autofécondation d’un même ancêtre homozygote : ils ont tous le même génotype. Le programme dit « race pure », les textes d’étude « lignée pure » : deux mots pour la même chose. Le phénotype d’un individu s’écarte pourtant de la moyenne de sa lignée, à cause du milieu." },
   "selection-artificielle": { t: "sélection artificielle", d: "Choisir les individus que l’on fait se reproduire. Elle est efficace quand elle déplace la moyenne de la descendance (dans un mélange de lignées), inefficace dans une lignée pure." },
 };
