@@ -47,27 +47,27 @@ function svgBrins(top, enzs) {
 /** Un bloc de la carte : titre, barre, cadre de la zone d'intérêt (nom au-dessus de la barre, bornes dessous), sites des deux enzymes.
  *  Pour chaque site : le trait part de la barre (ou du cadre s'il est dans la zone), le nom puis le nombre sont au bout, du côté du trait. */
 function blocCarte(y0, titre, long, zone, sites, haut, nomZone, accent, tirets) {
-  const X = (v) => 70 + (v / long) * 860, z0 = X(zone[0]), z1 = X(zone[1]);
-  const lh = 34, hUp = 28 + nomZone.length * lh, top = y0 + 170, yB = top + hUp, bas = yB + 6 + 56;
-  let g = T(70, y0 + 34, titre, { size: 32, fill: GRIS, anchor: "start" });
-  g += `<rect x="70" y="${yB - 6}" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/>`;
+  const X = (v) => 40 + (v / long) * 680, z0 = X(zone[0]), z1 = X(zone[1]);
+  const lh = 32, top = y0 + 146, yB = top + 16 + nomZone.length * lh, bas = yB + 52;
+  let g = T(40, y0 + 30, titre, { size: 30, fill: GRIS, anchor: "start" });
+  g += `<rect x="40" y="${yB - 6}" width="680" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/>`;
   g += `<rect x="${z0}" y="${top}" width="${z1 - z0}" height="${bas - top}" fill="none" stroke="${accent}" stroke-width="3"${tirets ? ' stroke-dasharray="6 4"' : ""}/>`;
-  nomZone.forEach((l, i) => { g += T((z0 + z1) / 2, top + 14 + (i + 1) * lh - 8, l, { size: 30 }); });
-  g += T(z0 + 8, bas - 14, String(zone[0]), { size: 30, fill: GRIS, anchor: "start" }) + T(z1 - 8, bas - 14, String(zone[1]), { size: 30, fill: GRIS, anchor: "end" });
+  nomZone.forEach((l, i) => { g += T((z0 + z1) / 2, top + 6 + (i + 1) * lh, l, { size: 30 }); });
+  g += T(z0 + 6, bas - 12, String(zone[0]), { size: 30, fill: GRIS, anchor: "start" }) + T(z1 - 6, bas - 12, String(zone[1]), { size: 30, fill: GRIS, anchor: "end" });
   Object.entries(sites).forEach(([enz, ps]) => ps.forEach((p) => {
     const x = X(p), dedans = x > z0 && x < z1, up = enz === haut;
-    const y1 = up ? (dedans ? top : yB - 6) : (dedans ? bas : yB + 6), y2 = up ? y0 + 142 : bas + 70;
+    const y1 = up ? (dedans ? top : yB - 6) : (dedans ? bas : yB + 6), y2 = up ? y0 + 134 : bas + 44;
     g += `<line x1="${x}" x2="${x}" y1="${y1}" y2="${y2}" stroke="${ENC}" stroke-width="4"/>`;
-    g += T(x, up ? y0 + 128 : bas + 114, enz, { size: 36, bold: 1 }) + T(x, up ? y0 + 84 : bas + 158, String(p), { size: 34, fill: GRIS });
+    g += T(x, up ? y0 + 122 : bas + 88, enz, { size: 38, bold: 1 }) + T(x, up ? y0 + 80 : bas + 128, String(p), { size: 34, fill: GRIS });
   }));
-  return { g, fin: bas + 170 };
+  return { g, fin: bas + 140 };
 }
 /** La carte d'un fragment (partie codante, sites) et d'un plasmide (gène de résistance, sites). */
 function svgCarte(c) {
   const F = c.fragment, P = c.plasmide;
-  const f = blocCarte(0, "fragment d’ADN portant la partie codante d’un gène", F.long, F.codante, F.sites, c.haut, ["partie codante"], ACC, false);
-  const p = blocCarte(f.fin, "plasmide (mis à plat)", P.long, P.resistance, P.sites, c.haut, ["gène de", "résistance"], GRIS, true);
-  return sv(1000, p.fin, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", f.g + p.g);
+  const f = blocCarte(0, "fragment d’ADN portant le gène", F.long, F.codante, F.sites, c.haut, ["partie", "codante"], ACC, false);
+  const p = blocCarte(f.fin + 10, "plasmide (mis à plat)", P.long, P.resistance, P.sites, c.haut, ["gène de", "résistance"], GRIS, true);
+  return sv(760, p.fin, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", f.g + p.g);
 }
 /** Un plasmide : un anneau, des sites numérotés, un gène de résistance. */
 function svgAnneau(sites, res) {
@@ -119,11 +119,11 @@ export const EXERCICES = [
     erreurs: ["l’enzyme qui coupe dans la partie codante", "celle qui coupe le plus", "deux enzymes différentes", "site du plasmide dans le gène de résistance"],
     gen(h) {
       const bonne = h.pick(["EcoRI", "BamHI"]), autre = bonne === "EcoRI" ? "BamHI" : "EcoRI";
-      const L = h.int(12, 14) * 100, a = h.int(3, 4) * 100, b = a + h.int(4, 5) * 100;
-      const lp = 3000, r0 = h.int(14, 18) * 100, r1 = r0 + 600;
-      const sBon = [a - h.int(1, 2) * 50, b + h.int(1, 2) * 50], sAut = [h.int(a / 50 + 1, b / 50 - 1) * 50];
-      if (h.r() < 0.5) sAut.push(b + h.int(3, 5) * 50);
-      const pBon = h.pick([h.int(2, 4) * 100, h.int(27, 28) * 100]), pAut = h.int(8, 10) * 100;
+      const L = h.int(14, 16) * 100, a = h.int(3, 4) * 100, b = a + h.int(4, 5) * 100;
+      const lp = 2400, r0 = h.int(12, 14) * 100, r1 = r0 + 600;
+      const sBon = [a - h.int(2, 3) * 50, b + h.int(2, 3) * 50], sAut = [h.int(a / 50 + 1, b / 50 - 1) * 50];
+      if (h.r() < 0.5) sAut.push(b + h.int(6, 8) * 50);
+      const pBon = h.pick([h.int(2, 4) * 100, h.int(22, 23) * 100]), pAut = h.int(8, 10) * 100;
       const carte = { haut: h.pick([bonne, autre]), fragment: { long: L, codante: [a, b], sites: { [bonne]: sBon, [autre]: sAut.sort((x, y) => x - y) } }, plasmide: { long: lp, resistance: [r0, r1], sites: { [bonne]: [pBon], [autre]: [pAut] } } };
       const inT = (e) => carte.fragment.sites[e].some((p) => p >= a && p <= b);
       return {

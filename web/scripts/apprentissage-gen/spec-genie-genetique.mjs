@@ -6,7 +6,7 @@ const NOUVELLES = [
   "gg.ligase-polymerase", "gg.gene-remplace", "gg.coupure-droite", "gg.code-propre", "gg.lecture-inversee", "gg.donnees-non-exploitees", "gg.bacterie-humaine", "gg.agro-maladie",
   "gg.non-herite", "gg.toxine-tout-animal", "gg.manger-ogm", "gg.tri-avant-entree", "gg.ligase-avant-coupure", "gg.reflexe-arnm", "gg.deux-enzymes", "gg.antibiotique-resistance",
   "gg.antibiotique-tue-tout", "gg.plasmide-suffit", "gg.modification-lots-confondus", "gg.antibiotique-provoque", "gg.plasmide-chromosome", "gg.plasmide-arn", "gg.morceau-par-coupure",
-  "gg.site-deux-coupures", "gg.pousse-produit", "gg.gene-sans-resistance", "gg.adn-t-bacterie", "gg.adn-noyau-adn-t", "gg.conclusion-sans-donnees", "gg.recombine-copie", "gg.modification-sans-adn",
+  "gg.site-deux-coupures", "gg.pousse-produit", "gg.gene-sans-resistance", "gg.adn-t-bacterie", "gg.adn-noyau-adn-t", "gg.conclusion-sans-donnees", "gg.recombine-copie", "gg.modification-sans-adn", "gg.gene-non-lu", "gg.site-dans-resistance",
 ];
 export default {
   nom: "GENIE_GENETIQUE", matiere: "svt", entete: entete("genie-genetique", 8, false),
@@ -14,15 +14,15 @@ export default {
   caps: { C1, C2, C3, C12 },
   q: {
     "v-savoir": ["", "-", "gg.brin-sens", "gg.u-dans-adn"],
-    "adn-t": ["C1", "-", "gg.cellule-devient-bacterie", "gg.proteine-pour-gene"],
-    modification: ["C1", "-", "gg.proteine-pour-gene", "gg.gene-remplace"],
+    "adn-t": ["C1", "-", "gg.cellule-devient-bacterie", "gg.gene-non-lu"],
+    modification: ["C1", "-", "gg.gene-non-lu", "gg.gene-remplace"],
     plasmide: ["C1", "-", "gg.plasmide-mal-compris", "gg.plasmide-mal-compris"],
     palindrome: ["C1", "-", "gg.brin-sens", "i"],
     "bouts-collants": ["C1", "-", "gg.bouts-meme-sequence", "-"],
     "sortir-gene": ["C1", "-", "gg.couper-dans-codante", "gg.couper-plus"],
     "meme-enzyme": ["C1", "-", "gg.circulaire-lineaire", "gg.enzyme-partout"],
     appariement: ["C1", "-", "gg.appariement-suffit", "gg.coupure-retire"],
-    ligase: ["C1", "-", "gg.coupure-collage-confondus", "gg.ligase-polymerase"],
+    ligase: ["C1", "-", "gg.coupure-collage-confondus", "gg.appariement-suffit"],
     transfert: ["C1", "-", "gg.plasmide-mal-compris", "gg.gene-remplace"],
     rappel: ["C1", "-", "gg.bouts-meme-sequence", "gg.coupure-droite"],
     "code-commun": ["C1", "-", "gg.code-propre", "gg.code-propre"],
@@ -43,7 +43,7 @@ export default {
   },
   g: {
     "bouts-collants": { "site lu de 3′ vers 5′": "gg.brin-sens", "site entier pris pour le bout collant": "i", "un morceau par coupure": "gg.morceau-par-coupure", "même séquence crue non appariable": "gg.bouts-meme-sequence", "coupure droite": "gg.coupure-droite" },
-    "choisir-enzyme": { "l’enzyme qui coupe dans la partie codante": "gg.couper-dans-codante", "celle qui coupe le plus": "gg.couper-plus", "deux enzymes différentes": "gg.deux-enzymes", "site du plasmide dans le gène de résistance": "gg.gene-sans-resistance" },
+    "choisir-enzyme": { "l’enzyme qui coupe dans la partie codante": "gg.couper-dans-codante", "celle qui coupe le plus": "gg.couper-plus", "deux enzymes différentes": "gg.deux-enzymes", "site du plasmide dans le gène de résistance": "gg.site-dans-resistance" },
     "plasmide-coupe": { "circulaire traité comme linéaire": "gg.circulaire-lineaire", "un site compté pour deux coupures": "gg.site-deux-coupures", "un seul bout compté par coupure": "i", "morceau mal lu sur l’anneau": "i", "une coupure retire le gène": "gg.coupure-retire" },
     selection: { "l’antibiotique rend résistant": "gg.antibiotique-resistance", "tous ceux qui poussent produisent": "gg.pousse-produit", "gène sans résistance supposé pousser": "gg.gene-sans-resistance", "lots que l’antibiotique arrête retenus": "i" },
     "etapes-schema": { "tri avant l’entrée du plasmide": "gg.tri-avant-entree", "ligase avant la coupure": "gg.ligase-avant-coupure", "ADN-T pris pour la bactérie entière": "gg.adn-t-bacterie", "plasmide pris pour le chromosome": "gg.plasmide-chromosome", "ADN du noyau pris pour l’ADN-T": "gg.adn-noyau-adn-t", "ADN du noyau pris pour la bactérie entière": "gg.adn-noyau-adn-t", "ADN du noyau pris pour le plasmide Ti": "gg.adn-noyau-adn-t", "plasmide Ti pris pour l’ADN du noyau": "gg.adn-noyau-adn-t" },

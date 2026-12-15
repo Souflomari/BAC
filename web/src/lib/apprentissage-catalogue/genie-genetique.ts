@@ -33,8 +33,8 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
   questions: {
     "v-savoir": { capacites: [], juste: 0, options: [{ t: "3′-TACGG-5′", e: "aucune" }, { t: "5′-TACGG-3′", e: "gg.brin-sens" }, { t: "3′-UACGG-5′", e: "gg.u-dans-adn" }] },
     galle: { capacites: [], juste: null, options: [{ t: "un produit de la bactérie, resté", e: "aucune" }, { t: "un segment d’ADN de la bactérie,", e: "aucune" }, { t: "une bactérie cachée entre les ce", e: "aucune" }] },
-    "adn-t": { capacites: C1, juste: 0, options: [{ t: "des gènes que la cellule exprime", e: "aucune" }, { t: "des gènes de division de bactéri", e: "gg.cellule-devient-bacterie" }, { t: "un gène de la plante, recopié :", e: "gg.proteine-pour-gene" }] },
-    modification: { capacites: C1, juste: 0, options: [{ t: "son ADN porte un gène venu d’un", e: "aucune" }, { t: "elle est devenue en partie une c", e: "gg.cellule-devient-bacterie" }, { t: "rien dans son ADN : elle a seule", e: "gg.galle-produit" }] },
+    "adn-t": { capacites: C1, juste: 0, options: [{ t: "des gènes que la cellule exprime", e: "aucune" }, { t: "des gènes de division de bactéri", e: "gg.cellule-devient-bacterie" }, { t: "des gènes que la cellule copie s", e: "gg.gene-non-lu" }] },
+    modification: { capacites: C1, juste: 0, options: [{ t: "son ADN porte un gène venu d’un", e: "aucune" }, { t: "son ADN porte un gène de plus, v", e: "gg.gene-non-lu" }, { t: "un de ses gènes a été remplacé p", e: "gg.gene-remplace" }] },
     insuline: { capacites: [], juste: null, options: [{ t: "de cellules humaines cultivées", e: "aucune" }, { t: "d’une fabrication chimique", e: "aucune" }, { t: "du pancréas d’autres animaux", e: "aucune" }] },
     plasmide: { capacites: C1, juste: 0, options: [{ t: "la bactérie copie le plasmide av", e: "aucune" }, { t: "le plasmide fabrique lui-même la", e: "gg.plasmide-mal-compris" }, { t: "pour stocker le gène : il ira en", e: "gg.plasmide-mal-compris" }] },
     defense: { capacites: [], juste: null, options: [{ t: "à digérer l’ADN de leur nourritu", e: "aucune" }, { t: "à couper l’ADN des virus qui les", e: "aucune" }, { t: "à couper leur propre chromosome", e: "aucune" }] },
@@ -45,7 +45,7 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
     "autre-enzyme": { capacites: [], juste: null, options: [{ t: "un bout refermé : les deux ont q", e: "aucune" }, { t: "un bout non refermé : toutes les", e: "aucune" }, { t: "un bout refermé : une partie des", e: "aucune" }] },
     "meme-enzyme": { capacites: C1, juste: 0, options: [{ t: "un seul morceau : l’anneau s’ouv", e: "aucune" }, { t: "deux morceaux : une coupure fait", e: "gg.circulaire-lineaire" }, { t: "plusieurs morceaux : EcoRI coupe", e: "gg.enzyme-partout" }] },
     appariement: { capacites: C1, juste: 0, options: [{ t: "des liaisons : à chaque jonction", e: "aucune" }, { t: "rien : l’appariement des bases s", e: "gg.appariement-suffit" }, { t: "des bases : la coupure en a enle", e: "gg.coupure-retire" }] },
-    ligase: { capacites: C1, juste: 0, options: [{ t: "une enzyme qui relie deux nucléo", e: "aucune" }, { t: "l’enzyme de restriction, qui agi", e: "gg.coupure-collage-confondus" }, { t: "une enzyme qui ajoute des nucléo", e: "gg.ligase-polymerase" }] },
+    ligase: { capacites: C1, juste: 0, options: [{ t: "une enzyme qui relie deux nucléo", e: "aucune" }, { t: "l’enzyme de restriction, qui agi", e: "gg.coupure-collage-confondus" }, { t: "une enzyme qui apparie les bases", e: "gg.appariement-suffit" }] },
     transfert: { capacites: C1, juste: 0, options: [{ t: "un plasmide de plus, à côté de s", e: "aucune" }, { t: "un plasmide qui se fond dans son", e: "gg.plasmide-mal-compris" }, { t: "un plasmide dont le gène prend l", e: "gg.gene-remplace" }] },
     selection: { capacites: [], juste: null, options: [{ t: "toutes : l’antibiotique les rend", e: "aucune" }, { t: "celles qui ont le plasmide : il", e: "aucune" }, { t: "aucune : l’antibiotique tue les", e: "aucune" }] },
     rappel: { capacites: C1, juste: 0, options: [{ t: "deux bouts AATT, qui s’apparient", e: "aucune" }, { t: "deux bouts AATT : la même séquen", e: "gg.bouts-meme-sequence" }, { t: "deux bouts droits, sans base lib", e: "gg.coupure-droite" }] },
@@ -61,7 +61,7 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
     "bac-doc": { capacites: C1, juste: 0, options: [{ t: "Repérer les sites qui encadrent", e: "aucune" }, { t: "Écrire l’ARNm de la partie codan", e: "gg.reflexe-arnm" }, { t: "Choisir l’enzyme qui coupe le pl", e: "gg.couper-plus" }] },
     "bac-enzyme": { capacites: C1, juste: 0, options: [{ t: "Le plasmide a un site EcoRI : on", e: "aucune" }, { t: "Le plasmide porte un site BamHI", e: "gg.deux-enzymes" }, { t: "On coupe le gène avec EcoRI et o", e: "gg.coupure-collage-confondus" }] },
     "bac-2": { capacites: C12, juste: 0, options: [{ t: "Seuls les lots 1 et 2 poussent :", e: "aucune" }, { t: "Les lots 1, 2 et 3 poussent : l’", e: "gg.antibiotique-resistance" }, { t: "Aucun des lots 1, 2 et 3 ne pous", e: "gg.antibiotique-tue-tout" }] },
-    "bac-2-prot": { capacites: C12, juste: 0, options: [{ t: "Son plasmide porte le gène humai", e: "aucune" }, { t: "Un plasmide suffit : toute bacté", e: "gg.plasmide-suffit" }, { t: "La bactérie du lot 1 est devenue", e: "gg.bacterie-humaine" }] },
+    "bac-2-prot": { capacites: C12, juste: 0, options: [{ t: "Le plasmide du lot 1 porte le gè", e: "aucune" }, { t: "Un plasmide suffit : toute bacté", e: "gg.plasmide-suffit" }, { t: "La bactérie du lot 1 est devenue", e: "gg.bacterie-humaine" }] },
     "bac-2-concl": { capacites: C12, juste: 0, options: [{ t: "La bactérie du lot 1 a reçu un g", e: "aucune" }, { t: "Les lots 1 et 2 ont subi une mod", e: "gg.modification-lots-confondus" }, { t: "L’antibiotique a provoqué la fab", e: "gg.antibiotique-provoque" }] },
     "bac-p1-vf": { capacites: C1, juste: 0, options: [{ t: "(d, Vrai) : un ADN circulaire, s", e: "aucune" }, { t: "(d, Faux) : le plasmide fait par", e: "gg.plasmide-chromosome" }, { t: "(d, Faux) : le plasmide est une", e: "gg.plasmide-arn" }] },
   },
@@ -81,8 +81,8 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
       erreurs: {
         "l’enzyme qui coupe dans la partie codante": "gg.couper-dans-codante",
         "celle qui coupe le plus": "gg.couper-plus",
-        "les enzymes coupent n’importe où": "gg.enzyme-partout",
         "deux enzymes différentes": "gg.deux-enzymes",
+        "site du plasmide dans le gène de résistance": "gg.site-dans-resistance",
       },
     },
     "plasmide-coupe": {
