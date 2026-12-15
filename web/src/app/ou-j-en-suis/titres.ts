@@ -28,6 +28,8 @@ export const TITRES_LECONS: Record<string, string> = {
   "equations-differentielles": "Équations différentielles",
   "ondes-progressives": "Les ondes mécaniques progressives",
   "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
+  modulation: "Ondes électromagnétiques et modulation d’amplitude",
+  "rlc-force": "Circuit RLC en régime forcé",
   reciproque: "Fonction réciproque, Rolle et accroissements finis",
   "genetique-populations": "Génétique des populations",
 };
