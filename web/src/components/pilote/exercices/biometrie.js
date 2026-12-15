@@ -63,18 +63,40 @@ const enteteDe = (L, V) => (L.disc ? `nombre ${de(V.u)}` : `${V.g} (${V.u})`);
 
 /* ---------- un polygone de fréquences (figure) : un ou deux polygones sur un même repère ---------- */
 function svgPoly(L, series) {
-  const W = 600, H = 300, x0 = 62, x1 = 580, yb = 232, yt = 38, ink = "var(--color-text-primary)", sec = "var(--color-text-secondary)", acc = "var(--color-signal)";
+  const W = 600, H = 310, x0 = 62, x1 = 580, yb = 242, yt = 56, ink = "var(--color-text-primary)", sec = "var(--color-text-secondary)", acc = "var(--color-signal)";
   const n = L.lignes.length, emax = Math.max(...series.flatMap((s) => s.e)), ymax = Math.ceil(emax / 5) * 5 || 5;
   const X = (i) => x0 + ((i + 0.5) / n) * (x1 - x0), Y = (e) => yb - (e / ymax) * (yb - yt), f1 = (v) => v.toFixed(1);
   let g = `<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="${sec}" stroke-width="1.5"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yt}" stroke="${sec}" stroke-width="1.5"/>`;
+  // l'étiquette d'un point : parmi six places autour de lui, celle dont la boîte s'écarte le plus de tous les traits
+  const segs = series.flatMap((s) => s.e.slice(1).map((e, i) => [X(i), Y(s.e[i]), X(i + 1), Y(e)]));
+  const dSeg = (px, py, [ax, ay, bx, by]) => { const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy))); return Math.hypot(px - ax - t * vx, py - ay - t * vy); };
+  // distance d'une boîte [l, t, r, b] à un segment : 0 s'ils se coupent
+  const croise = (p, q, r2, s2) => { const o = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])); return o(p, q, r2) !== o(p, q, s2) && o(r2, s2, p) !== o(r2, s2, q); };
+  const dBoite = ([l, t, r, b], sg) => {
+    const A = [sg[0], sg[1]], B = [sg[2], sg[3]], dedans = ([x, y]) => x >= l && x <= r && y >= t && y <= b;
+    const C = [[l, t], [r, t], [r, b], [l, b]];
+    if (dedans(A) || dedans(B) || C.some((c, i) => croise(A, B, c, C[(i + 1) % 4]))) return 0;
+    return Math.min(...C.map(([x, y]) => dSeg(x, y, sg)), ...[A, B].map(([x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b))));
+  };
+  const place = (x, y, txt) => {
+    const w = 12 * txt.length, cands = [[0, -14, "middle"], [-10, -8, "end"], [10, -8, "start"], [0, 30, "middle"], [-10, 26, "end"], [10, 26, "start"], [-14, 7, "end"], [14, 7, "start"], [0, -26, "middle"]];
+    let best = null;
+    for (const [dx, dy, a] of cands) {
+      const l = a === "middle" ? x + dx - w / 2 : a === "end" ? x + dx - w : x + dx, t = y + dy - 15, r = l + w, b = y + dy + 1;
+      if (t < yt - 30 || b > yb - 3 || l < x0 + 3 || r > W - 2) continue;
+      const d = Math.min(...segs.map((sg) => dBoite([l, t, r, b], sg))) - (dx === 0 && dy === -14 ? 0 : 0.5);   // à égalité, au-dessus
+      if (!best || d > best.d) best = { d, x: x + dx, y: y + dy, a };
+    }
+    return best || { x, y: y - 14, a: "middle" };
+  };
   for (let v = 0; v <= ymax; v += ymax / 5) g += `<line x1="${x0 - 5}" y1="${f1(Y(v))}" x2="${x0}" y2="${f1(Y(v))}" stroke="${sec}"/><text x="${x0 - 9}" y="${f1(Y(v) + 6)}" font-size="20" fill="${sec}" text-anchor="end">${ent(v)}</text>`;
   const pas = n > 6 ? 2 : 1;
   for (let i = 0; i <= n; i += pas) { const xx = x0 + (i / n) * (x1 - x0), v = L.lignes[0].a + i * L.larg; g += `<line x1="${f1(xx)}" y1="${yb}" x2="${f1(xx)}" y2="${yb + 6}" stroke="${sec}"/><text x="${f1(xx)}" y="${yb + 28}" font-size="20" fill="${sec}" text-anchor="middle">${ent(v)}</text>`; }
-  g += `<text x="${(x0 + x1) / 2}" y="${H - 6}" font-size="20" fill="${sec}" text-anchor="middle">${L.axe}</text><text x="${x0 + 6}" y="${yt - 6}" font-size="20" fill="${sec}">effectif</text>`;
+  g += `<text x="${(x0 + x1) / 2}" y="${H - 6}" font-size="20" fill="${sec}" text-anchor="middle">${L.axe}</text><text x="${x0 - 50}" y="20" font-size="20" fill="${sec}">effectif</text>`;
   series.forEach((s) => {
     const d = s.e.map((e, i) => `${i ? "L" : "M"}${f1(X(i))} ${f1(Y(e))}`).join("");
     g += `<path d="${d}" fill="none" stroke="${s.acc ? acc : ink}" stroke-width="3.5" stroke-linejoin="round"${s.tir ? ' stroke-dasharray="9 7"' : ""}/>`;
-    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) { const e0 = i > 0 ? s.e[i - 1] : e, e1 = i < s.e.length - 1 ? s.e[i + 1] : e, monte = e0 < e && e < e1, descend = e0 > e && e > e1, dx = monte ? -9 : descend ? 9 : 0; g += `<text x="${f1(X(i) + dx)}" y="${f1(Y(e) - (dx ? 9 : 14))}" font-size="20" fill="${ink}" text-anchor="${monte ? "end" : descend ? "start" : "middle"}" stroke="var(--color-surface-base)" stroke-width="5" paint-order="stroke">${e}</text>`; } });
+    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) { const c = place(X(i), Y(e), String(e)); g += `<text x="${f1(c.x)}" y="${f1(c.y)}" font-size="20" fill="${ink}" text-anchor="${c.a}" stroke="var(--color-surface-base)" stroke-width="5" paint-order="stroke">${e}</text>`; } });
   });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.alt}">${g}</svg>`;
 }
@@ -407,10 +429,10 @@ const ex7 = {
     const bas = (t) => t.charAt(0).toLowerCase() + t.slice(1);
     const corr = [{ t: `« La ${N.n} » désigne ${N.ok}.` }];
     if (forme === "definir") {
-      return { enonce: `<p>Partie I, forme « définir » (${bar}, barème indicatif).</p>`, questions: [qcm(h, `Choisis la définition de « ${N.n} ».`, nmal(N.ok), N.ko.map(([t, e, fb]) => KO(nmal(t), fb, e)), N.n)], correction: corr };
+      return { enonce: `<p>Dans le style de la Partie I du bac, forme « définir » (${bar}, barème indicatif).</p>`, questions: [qcm(h, `Choisis la définition de « ${N.n} ».`, nmal(N.ok), N.ko.map(([t, e, fb]) => KO(nmal(t), fb, e)), N.n)], correction: corr };
     }
     if (forme === "qcm") {
-      return { enonce: `<p>Partie I, forme QCM (${bar}, barème indicatif).</p>`, questions: [qcm(h, `Choisis la proposition exacte. « La ${N.n} » désigne :`, bas(N.ok), N.ko.map(([t, e, fb]) => KO(bas(t), fb, e)), N.n)], correction: corr };
+      return { enonce: `<p>Dans le style de la Partie I du bac, forme QCM (${bar}, barème indicatif).</p>`, questions: [qcm(h, `Choisis la proposition exacte. « La ${N.n} » désigne :`, bas(N.ok), N.ko.map(([t, e, fb]) => KO(bas(t), fb, e)), N.n)], correction: corr };
     }
     const vrai = h.pick([true, false]), i = h.int(0, 1), faux = N.ko[i], autre = N.ko[1 - i];
     const dit = (d) => `la notion désigne ${bas(d)}`;
@@ -419,7 +441,7 @@ const ex7 = {
       ? N.ko.map(([t, e, fb]) => KO(`faux : ${dit(t)}`, fb, e))
       : [KO(`vrai : ${dit(faux[0])}`, faux[2], faux[1]), KO(`faux : ${dit(autre[0])}`, autre[2], autre[1])];
     return {
-      enonce: `<p>Partie I, forme « vrai ou faux » (${bar}, barème indicatif). Proposition : « La ${N.n} désigne ${bas(vrai ? N.ok : faux[0])}. »</p>`,
+      enonce: `<p>Dans le style de la Partie I du bac, forme « vrai ou faux » (${bar}, barème indicatif). Proposition : « La ${N.n} désigne ${bas(vrai ? N.ok : faux[0])}. »</p>`,
       questions: [qcm(h, "Cette proposition est-elle vraie ou fausse, et pourquoi ?", bonne, leurres, N.n)],
       correction: [...corr, { t: vrai ? "La proposition est vraie : elle reprend la définition." : "La proposition est fausse : elle donne une idée voisine, pas la définition." }],
     };

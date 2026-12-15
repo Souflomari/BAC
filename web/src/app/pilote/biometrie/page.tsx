@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pilote/biometrie" },
   title: "La biométrie : variation continue et discontinue, moyenne, écart-type, sélection : la leçon",
   description:
-    "Décrire un lot par sa moyenne et son écart-type, représenter une variation par un polygone de fréquences, distinguer population homogène et hétérogène, juger une sélection ; puis deux exemples de la forme du bac.",
+    "Décrire un lot par sa moyenne et son écart-type, représenter une variation par un polygone de fréquences, distinguer population homogène et hétérogène, juger une sélection ; puis deux exemples dans le style du bac (données inventées).",
 };
 
 export default function PiloteBiometriePage() {

@@ -40,4 +40,6 @@
   .pilote[data-pilote="biometrie"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
   /* le tableau d'un lot : cinq colonnes, le texte y est le plus grand que les colonnes permettent */
   .pilote[data-pilote="biometrie"] [data-pilote-scene] :is(.t-lab, .t-lab2).bi-tab { font-size: 33px; }
+  /* ses indices et exposants suivent (leur taille écrite, 0,7 × 20, ne suit pas la classe) */
+  .pilote[data-pilote="biometrie"] [data-pilote-scene] .bi-tab tspan[font-size] { font-size: 0.7em; }
 }

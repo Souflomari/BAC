@@ -33,7 +33,7 @@ export function BiometriePilote() {
             choisis la bonne avant de la voir.
           </li>
           <li>
-            <b>La forme du bac.</b> Un exemple commenté et un second que tu complètes, sur des données inventées : aucun
+            <b>Dans le style du bac.</b> Un exemple commenté et un second que tu complètes, sur des données inventées : aucun
             sujet de biométrie n’est encore transcrit.
           </li>
         </>

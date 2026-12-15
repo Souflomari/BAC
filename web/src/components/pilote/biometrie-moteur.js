@@ -53,7 +53,7 @@ const P = (o) => ({ jeu: "D", jeu2: "D2", duo: "un", mode: "aucun", poly: 0, pts
   cote: 0, coteV: V5, gris: 0, leg: 0, etq: "", vide: 0, cloche: 0, deux: 0, axe: 0, ax3: 0, lg: 0, lgA: "", lgB: "", tit: "", sub: "", cur: 0, ghost: 0, ...o });
 const TB = (o) => ({ jeu: "D", cols: 2, sum: 0, res: 0, fx: -1, src: "", tit: "", sub: "", ...o });
 const SRC_ETUDE = "lot d’étude, données inventées";
-const SRC_BAC = "forme du bac, données inventées";
+const SRC_BAC = "dans le style du bac, données inventées";
 const TI_M = "Le lot de l’énigme", SU_M = `${NM} graines, classes de ${JEU.M.larg}${NNB}cg`;
 const MALL = T.vals("M");                                        // les huit classes de M
 
@@ -254,8 +254,8 @@ const STEPS = [
 /* ===== 9. au bac ===== */
 { cle: "bac-geste", beat: 9, scene: "table", sujet: "nommer la variation avant de calculer ou de tracer",
   set: TB({ jeu: "E", cols: 2, sum: 0, src: SRC_BAC, tit: "Le tableau de l’exercice", sub: "nombre de gousses par plant" }),
-  html: () => ty(`<div class="bi-enonce"><p>Le tableau donne le nombre de gousses par plant de ${EE.N} plants d’une même variété. Représente graphiquement cette variation, puis caractérise-la par ses paramètres.</p><p class="bi-source">Forme d’un exercice du bac ; données inventées ; barème indicatif.</p></div>`),
-  text: ["Voici la forme d’un exercice du bac : l’énoncé, puis le tableau.", { t: "Quel est ton premier geste ?", fort: true }],
+  html: () => ty(`<div class="bi-enonce"><p>Le tableau donne le nombre de gousses par plant de ${EE.N} plants d’une même variété. Représente graphiquement cette variation, puis caractérise-la par ses paramètres.</p><p class="bi-source">Exercice dans le style du bac (ce n’est pas un sujet réel) ; données inventées ; barème indicatif.</p></div>`),
+  text: ["Voici un exercice dans le style du bac : l’énoncé, puis le tableau.", { t: "Quel est ton premier geste ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Ligne de copie : « Le caractère étudié est un nombre de gousses ; il ne prend que des valeurs entières : la variation est discontinue. » (forme indicative)" }, ...VF([
     ["nommer la variation : on compte des gousses, elle est discontinue", true, "Oui : le caractère est compté, la variation est discontinue. C’est ce qui commande le graphe et les paramètres."],
     [`calculer ${XB} et σ : des nombres d’abord, le graphe s’en déduit`, false, "Tu as calculé avant de nommer la variation. Les paramètres se calculent sur les valeurs, et le graphe dépend du type de variable : on commence par l’identifier.", "Le type de variation change-t-il ce qu’on calcule et ce qu’on trace ?"],
@@ -309,8 +309,8 @@ const STEPS = [
     ["efficace : la moyenne des descendants est plus grande", false, "Tu as pris toute hausse pour une sélection efficace. Une hausse très petite devant σ n’est pas un décalage du polygone.", "De combien la moyenne augmente-t-elle, comparée à σ ?"],
     ["efficace : les plants choisis avaient plus de gousses", false, "Tu as jugé sur les plants choisis, pas sur leurs descendants. La sélection se juge sur la descendance.", "Les plants choisis sont-ils les descendants ?"]]) } },
 { cle: "bac-p1", beat: 9, scene: "poly", sujet: "une proposition exacte sur la race pure",
-  set: P({ vide: 1, tit: "Partie I : restitution des connaissances", sub: "forme QCM, barème indicatif" }),
-  text: ["Partie I du bac, forme QCM (barème indicatif). Choisis la proposition exacte.", { t: "Dans une race pure (lignée pure) :", fort: true }],
+  set: P({ vide: 1, tit: "Partie I : restitution des connaissances", sub: "dans le style du bac, forme QCM" }),
+  text: ["Dans le style de la Partie I du bac, forme QCM (barème indicatif). Choisis la proposition exacte.", { t: "Dans une race pure (lignée pure) :", fort: true }],
   pari: { label: "Réponds", apres: { html: "Une lignée pure n’a pas des individus identiques : leurs écarts sont des fluctuations dues au milieu, qui ne s’héritent pas. Les formes « définir » et vrai / faux sont à l’entraînement." }, ...VF([
     ["choisir les individus extrêmes ne déplace pas la moyenne de la descendance", true, "Oui : dans une lignée pure, les écarts viennent du milieu, donc la descendance revient à la moyenne de la lignée."],
     ["choisir les individus extrêmes déplace toujours la moyenne de la descendance", false, "Tu as cru que sélectionner améliore toujours. Dans une lignée pure, cela ne déplace pas la moyenne.", "Que montrent les polygones superposés d’une lignée pure ?"],

@@ -384,3 +384,23 @@ Restent (à corriger, non traités) :
 la réponse ; la légende départ/descendants de `bac-2-selection` ; l'origine du lot dans l'énoncé de l'exercice 6
 (« un lot de 100 épis, formé d'une lignée pure » : une lignée est faite de plantes) ; `rendement`, `pari-lignee`,
 `descendance` (déjà posés).
+
+## Les trois « à corriger » restants, et la partie « au bac » (séance, après la vérification du tour 2)
+
+- **exercice 5** : chaque étiquette d'effectif prend, parmi neuf places autour de son point, celle dont la boîte
+  s'écarte le plus de tous les segments ; le titre « effectif » monte au-dessus de la zone des étiquettes. Mesure sur
+  1 500 tirages (exercices 5 et 6, 13 530 étiquettes) : 0 étiquette à moins de 3 unités d'un trait (avant : 982),
+  0 chevauchement d'étiquettes, 0 sur un point, 0 sur le titre. Vu à 390 et 1280 px.
+- **legeres** (390 px) : la largeur de la légende est mesurée (le texte grossit au téléphone) ; si elle croise la
+  bande des valeurs choisies, elle prend sa forme courte (« descendants »), et si cela ne suffit pas l'étiquette de
+  la bande descend sous la légende. Vu à 390 px (forme courte, bande dégagée) et à 1280 px (légende complète).
+- **bac-2-sigma** (390 px) : les indices et exposants des en-têtes suivent la taille du texte du tableau
+  (0,7 em). Vu à 390 px : « xᵢ », « fᵢxᵢ », « (xᵢ − x̄)² » se lisent.
+- **Partie « au bac »** : aucun sujet de biométrie n'est transcrit. Elle ne se présente donc jamais comme un sujet
+  réel : aucune session ni année citée ; elle est libellée « dans le style du bac » (source sous le tableau, texte
+  de l'étape, énoncé « Exercice dans le style du bac (ce n'est pas un sujet réel) ; données inventées ; barème
+  indicatif », page d'accueil de la leçon, description, énoncés « Partie I » des exercices).
+
+Contrôles après ces corrections : `pilotes-fuites-ecran --porte` 0, `pilotes-fuites --porte` 0, `pilotes-parcours
+--porte` sans défaut à 1280 et 390 px, `pilotes-exercices` (300 tirages) sans défaut, `pilotes-exercices-captures
+--porte` (exercices 1, 5, 7, trois tirages, 390 et 1280) 0 défaut, `apprentissage-catalogue` 0 écart.

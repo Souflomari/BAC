@@ -48,6 +48,7 @@ const FILL = { M: "s-ink", D: "s-ink", D2: "s-ink", E: "s-ink", F: "s-ink", ML: 
 const COURT = { M: "lot", ML: "légère", MG: "lourde", SEM: "semées", G1: "descendants", G2: "suivante", G3: "des légères", F2: "descendants" };
 const LONG = { M: "le lot", ML: "lignée légère", MG: "lignée lourde", G1: "descendants des semées", G2: "descendants des 100 cg", G3: "descendants des 60 cg", F: "plants de départ", F2: "descendants des 13 et 14" };
 const SELLAB = { M: "graines semées", F: "plants semés" };
+const LEG_COURT = { G1: "descendants", G2: "descendants", G3: "descendants", F2: "descendants" };   // la légende quand elle croiserait la bande
 const LISTE = (a) => (Array.isArray(a) ? a : []);
 
 export function scenesA(ctx, O) {
@@ -272,13 +273,23 @@ export function scenesA(ctx, O) {
         sups.forEach((k) => items.push([k, LONG[k] || JEU[k].nom]));
       }
       if (duo && sups.length) { items.push(["M", "départ"]); items.push(["G1", "descendants"]); }
-      pn.leg.forEach((L, i) => {
+      // la légende ne traverse pas la bande des valeurs choisies : largeur mesurée (au téléphone le texte grossit),
+      // forme courte si elle la croise, et si cela ne suffit pas l'étiquette de la bande descend sous la légende
+      const lx = G.x0 + 14;
+      const poser = (court) => pn.leg.forEach((L, i) => {
         const it = items[i];
         if (!it) { show(L.g, 0); return; }
         const s = STY[it[0]] || STY.M, y = G.yt + 32 + i * 28;
-        L.l.setAttribute("x1", G.x0 + 14); L.l.setAttribute("x2", G.x0 + 54); L.l.setAttribute("y1", y - 6); L.l.setAttribute("y2", y - 6); L.l.setAttribute("class", s.k); s.d ? L.l.setAttribute("stroke-dasharray", s.d) : L.l.removeAttribute("stroke-dasharray");
-        setFx(L.t, it[1]); L.t.setAttribute("x", G.x0 + 64); L.t.setAttribute("y", y); show(L.g, i === 0 && it[0] === "M" && p.gris > 0.5 ? 0.5 : 1);
+        L.l.setAttribute("x1", lx); L.l.setAttribute("x2", lx + 40); L.l.setAttribute("y1", y - 6); L.l.setAttribute("y2", y - 6); L.l.setAttribute("class", s.k); s.d ? L.l.setAttribute("stroke-dasharray", s.d) : L.l.removeAttribute("stroke-dasharray");
+        setFx(L.t, court ? LEG_COURT[it[0]] || it[1] : it[1]); L.t.setAttribute("x", lx + 50); L.t.setAttribute("y", y); show(L.g, i === 0 && it[0] === "M" && p.gris > 0.5 ? 0.5 : 1);
       });
+      const largeur = () => { let w = 0; pn.leg.forEach((L, i) => { if (items[i]) { try { w = Math.max(w, L.t.getComputedTextLength()); } catch (e) { w = Math.max(w, 10.5 * String(items[i][1]).length); } } }); return 50 + w; };
+      poser(false);
+      if (items.length && sel.length && lab) {
+        const wd = (J.disc ? 1 : larg) * pxu, bg = Math.min(...sel.map((x) => X(x))) - wd / 2, bd = Math.max(...sel.map((x) => X(x))) + wd / 2;
+        const croise = () => bg < lx + largeur() && bd > lx;
+        if (croise()) { poser(true); if (croise()) pn.bandL.setAttribute("y", G.yt + 32 + items.length * 28 + 14); }
+      }
       // ---- les légendes du duo (efficace / inefficace)
       const lt = idx ? p.lgB : p.lgA;
       setFx(pn.lgT, lt || ""); pn.lgT.setAttribute("x", (G.x0 + G.x1) / 2); pn.lgT.setAttribute("y", G.yb + 96); show(pn.lgT, lt ? p.lg : 0);
