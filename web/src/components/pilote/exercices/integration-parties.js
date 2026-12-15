@@ -14,6 +14,8 @@
  * non portée par ce fichier. Non fait : cos et sin (une fois sur dix, au plan) restent au gabarit 1 seulement ; la
  * variante SM du gabarit 8 (√x · ln x), qui demande un champ `filieres` par variante (le format n'en a qu'un par
  * gabarit).
+ * Gabarit 5 : e^{−x²}, qui ne trouvait jamais deux leurres faux (ses trois encadrements sont vrais), n'est pas tiré ;
+ * un encadrement aux bornes interverties est faux pour une fonction croissante comme pour une décroissante.
  * Rejets : un leurre égal à la réponse ou à un autre leurre, ou dont la conclusion est vraie (B3).
  */
 import { frTex } from "./nombre.js";
@@ -46,13 +48,18 @@ function Q(pre, pv, termes) {
     const r = t.find((x) => x.k === key.k);
     if (r) r.c = rat(r.c[0] / r.c[1] + c); else t.push({ c: rat(c), k: key.k, v: key.v, o: key.o ?? 0 });
   });
-  return { pre, pv, t: t.filter((x) => x.c[0] !== 0).sort((u, v) => v.o - u.o) };
+  const tt = t.filter((x) => x.c[0] !== 0).sort((u, v) => v.o - u.o);
+  // un terme positif en tête (3 − e s'écrit 3 − e, pas −e + 3)
+  if (tt.length > 1 && tt[0].c[0] < 0) { const i = tt.findIndex((x) => x.c[0] > 0); if (i > 0) tt.unshift(...tt.splice(i, 1)); }
+  return { pre, pv, t: tt };
 }
 const val = (q) => q.pv * q.t.reduce((s, x) => s + (x.c[0] / x.c[1]) * x.v, 0);
 function tex(q) {
   if (!q.t.length) return "0";
   const D = q.t.reduce((m, x) => ppcm(m, x.c[1]), 1);
-  const parts = q.t.map((x) => [(x.c[0] * D) / x.c[1], x.k]);
+  let parts = q.t.map((x) => [(x.c[0] * D) / x.c[1], x.k]);
+  const neg = parts.every((p) => p[0] < 0);                                   // tout est négatif : le signe sort devant la fraction
+  if (neg) parts = parts.map(([n, k]) => [-n, k]);
   const un = (n, k, i, avecPre) => {
     const a = Math.abs(n), signe = n < 0 ? "-" : i ? "+" : "";
     const corps = a === 1 && (k || (avecPre && q.pre)) ? "" : String(a);
@@ -61,7 +68,9 @@ function tex(q) {
   let N;
   if (parts.length === 1) N = un(parts[0][0], parts[0][1], 0, true);
   else N = `${q.pre}${q.pre ? "(" : ""}${parts.map(([n, k], i) => un(n, k, i, false)).join("")}${q.pre ? ")" : ""}`;
-  return D === 1 ? N : `\\dfrac{${N}}{${D}}`;
+  if (neg && D === 1 && parts.length > 1 && !q.pre) N = `\\left(${N}\\right)`;
+  const corps = D === 1 ? N : `\\dfrac{${N}}{${D}}`;
+  return neg ? `-${corps}` : corps;
 }
 const tx = (q) => `$${tex(q)}$`;
 const simpson = (f, a, b, n = 2000) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return (s * h) / 3; };
@@ -120,10 +129,10 @@ export const EXERCICES = [
           enonce = dem(intg(a, b, `${Pu === "x" ? "x" : `(${P})`}${g}`));
           opts = [
             { t: UV(P, g), ok: true },
-            { t: UV(g, P), fb: `Tu as dérivé l’exponentielle et intégré le polynôme : $(${P})$ dérivé donne ${Pd === "1" ? "$1$" : "$2$"} et l’exponentielle reste une exponentielle ; ici, le polynôme est ce qui se simplifie en le dérivant.`, erreur: "dériver l’exponentielle et intégrer le polynôme" },
+            { t: UV(g, P), fb: `Tu as dérivé l’exponentielle et intégré le polynôme : $${Pu}$ dérivé donne ${Pd === "1" ? "$1$" : "$2$"} et l’exponentielle reste une exponentielle ; ici, le polynôme est ce qui se simplifie en le dérivant.`, erreur: "dériver l’exponentielle et intégrer le polynôme" },
             { t: UV(`${Pu}${g}`, "1"), fb: "Tu as pris le produit entier comme $u$, avec $v' = 1$ : il resterait à intégrer $x$ fois la dérivée du produit, plus compliqué que l’intégrale de départ.", erreur: "le produit entier comme u" },
           ];
-          corr = [{ tex: `u(x) = ${P}, \\quad u'(x) = ${Pd}`, r: "on dérive le facteur que la dérivée simplifie : le polynôme perd un degré" }, { tex: `v'(x) = ${g}, \\quad v(x) = ${k === 1 ? g : k === -1 ? "-e^{-x}" : `\\dfrac{1}{${k}}${g}`}`, r: "on primitive le facteur qui reste simple : l’exponentielle" }];
+          corr = [{ tex: `u(x) = ${P}, \\quad u'(x) = ${Pd}`, r: "on dérive le facteur que la dérivée simplifie : le polynôme perd un degré" }, { tex: `v'(x) = ${g}, \\quad v(x) = ${k === 1 ? g : k === -1 ? "-e^{-x}" : k < 0 ? `-\\dfrac{1}{${-k}}${g}` : `\\dfrac{1}{${k}}${g}`}`, r: "on primitive le facteur qui reste simple : l’exponentielle" }];
         } else if (cas === "ln") {
           const [a, bx] = h.pick([["1", "e"], ["1", "2"], ["1", "3"]]);
           enonce = dem(intg(a, bx, `${Pu}\\ln x`));
@@ -132,7 +141,7 @@ export const EXERCICES = [
             { t: UV(P, "\\ln x"), fb: "Tu as mis $\\ln x$ en $v'$ : il faudrait une primitive de $\\ln x$, que la table n’a pas. Et $\\ln x$ se dérive bien : il devient $\\dfrac{1}{x}$.", erreur: "intégrer ln x : v′ = ln x" },
             { t: UV(`${Pu}\\ln x`, "1"), fb: "Tu as pris le produit entier comme $u$, avec $v' = 1$ : il resterait à intégrer $x$ fois la dérivée du produit, plus compliqué que l’intégrale de départ.", erreur: "le produit entier comme u" },
           ];
-          corr = [{ tex: "u(x) = \\ln x, \\quad u'(x) = \\dfrac{1}{x}", r: "$\\ln x$ se dérive bien, il se primitive mal" }, { tex: `v'(x) = ${P}, \\quad v(x) = ${forme === "x" ? "\\dfrac{x^{2}}{2}" : forme === "x + c" ? `\\dfrac{x^{2}}{2} + ${c === 1 ? "" : c}x` : `x^{2} - ${c}x`}`, r: "on primitive le polynôme" }];
+          corr = [{ tex: "u(x) = \\ln x, \\quad u'(x) = \\dfrac{1}{x}", r: "$\\ln x$ se dérive bien, il se primitive mal" }, { tex: `v'(x) = ${P}, \\quad v(x) = ${forme === "x" ? "\\dfrac{x^{2}}{2}" : forme === "x + c" ? `\\dfrac{x^{2}}{2} + ${c === 1 ? "" : c}x` : `x^{2} - ${c === 1 ? "" : c}x`}`, r: "on primitive le polynôme" }];
         } else if (cas === "trig") {
           const f = h.pick(["\\cos x", "\\sin x"]);
           enonce = dem(intg(0, "\\pi", `x${f}`));
@@ -165,7 +174,7 @@ export const EXERCICES = [
     titre: "Calculer par parties",
     niveau: 1,
     capacites: CAP_IPP,
-    erreurs: ["signe de la formule : un + à la place du −", "u′ dans le crochet", "primitive de e^{kx} prise égale à e^{kx}", "e⁰ lu 0", "ln 1 lu 1", "crochet seul : l’intégrale qui reste oubliée", "F(a) − F(b)", "chaque facteur primitivé"],
+    erreurs: ["signe de la formule : un + à la place du −", "u′ dans le crochet", "l’exponentielle prise pour sa propre primitive", "e⁰ lu 0", "ln 1 lu 1", "crochet seul : l’intégrale qui reste oubliée", "F(a) − F(b)", "chaque facteur primitivé"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -179,7 +188,7 @@ export const EXERCICES = [
           const crochetSeul = Q("", 1, [...ev(brut, b, 1), ...ev(brut, a, -1)]);
           const signe = Q("", 1, [...ev(brut, b, 1), ...ev(brut, a, -1), [al / (k * k), EXP(k * b)], [-al / (k * k), EXP(k * a)]]);
           const cb = Q("", 1, [...ev(Fq, a, 1), ...ev(Fq, b, -1)]);
-          // la primitive de e^{kx} prise égale à e^{kx}, deux fois : [(αx + β)e^{kx}] − α[e^{kx}]
+          // l’exponentielle prise pour sa propre primitive, deux fois : [(αx + β)e^{kx}] − α[e^{kx}]
           const facteur = Q("", 1, [[al * b + be - al, EXP(k * b)], [-(al * a + be) + al, EXP(k * a)]]);
           const zero = a === 0 ? Q("", 1, [...ev(Fq, b, 1)]) : null;                  // e⁰ lu 0 : le terme de la borne 0 disparaît
           // chaque facteur primitivé : (∫ αx + β) × (∫ e^{kx})
@@ -188,7 +197,7 @@ export const EXERCICES = [
           const lePrime = al === 1 ? "" : String(al);
           const L = [
             { q: signe, t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste, $[uv] - \\int u'v$." },
-            ...(Math.abs(k) !== 1 ? [{ q: facteur, t: "primitive de e^{kx} prise égale à e^{kx}", fb: `Tu as pris $e^{${k}x}$ pour sa propre primitive : une primitive de $e^{${k}x}$ est $\\dfrac{1}{${k}}e^{${k}x}$, il faut diviser par $${k}$.` }] : []),
+            ...(Math.abs(k) !== 1 ? [{ q: facteur, t: "l’exponentielle prise pour sa propre primitive", fb: `Tu as pris $e^{${k}x}$ pour sa propre primitive : une primitive de $e^{${k}x}$ est $\\dfrac{1}{${k}}e^{${k}x}$, il faut diviser par $${k}$.` }] : []),
             { q: crochetSeul, t: "crochet seul : l’intégrale qui reste oubliée", fb: "Tu t’es arrêté au crochet : il faut retrancher l’intégrale qui reste, $\\int u'v$." },
             { q: cb, t: "F(a) − F(b)", fb: "Tu as évalué dans le mauvais sens : borne du haut moins borne du bas." },
             ...(zero ? [{ q: zero, t: "e⁰ lu 0", fb: "Tu as lu $e^{0}$ comme $0$ : $e^{0} = 1$, et le terme de la borne $0$ ne disparaît pas." }] : []),
@@ -215,7 +224,8 @@ export const EXERCICES = [
             correction: [
               { tex: `u'(x) = ${al}, \\quad v(x) = ${vTex}`, r: "on dérive $u$, on primitive $v'$" },
               { tex: ligne("-"), r: "le crochet moins l’intégrale qui reste" },
-              { tex: `I = ${tex(vrai)}`, r: "borne du haut moins borne du bas, pour le crochet comme pour l’intégrale" },
+              { tex: `${crochet(`${U}${pv}`, a, b)} = ${tex(crochetSeul)}, \\quad ${intg(a, b, `${lePrime}${pv}`)} = ${tex(Q("", 1, [...ev(brut, b, 1), ...ev(brut, a, -1), ...ev(Fq, b, -1), ...ev(Fq, a, 1)]))}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste : borne du haut moins borne du bas" },
+              { tex: `I = ${tex(vrai)}`, r: "le crochet moins l’intégrale qui reste" },
             ],
           };
         }
@@ -269,7 +279,7 @@ export const EXERCICES = [
     titre: "Deux intégrales de suite",
     niveau: 2,
     capacites: CAP_IPP,
-    erreurs: ["le 2 de u′ perdu", "signe de la formule : un + à la place du −", "h évaluée à la place de sa primitive", "ln 1 lu 1", "crochet seul : l’intégrale qui reste oubliée", "borne du bas oubliée dans le crochet"],
+    erreurs: ["le 2 de u′ perdu", "signe de la formule : un + à la place du −", "h évaluée à la place de sa primitive", "ln 1 lu 1", "crochet seul : l’intégrale qui reste oubliée", "borne du bas oubliée dans le crochet", "F(a) − F(b)"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -316,12 +326,12 @@ export const EXERCICES = [
         // (b) ∫₁^e (ln x)² dx = e − 2, avec x ↦ x ln x − x donnée
         const forme = h.pick(["carre", "carre", "un-moins"]);
         if (forme === "carre") {
-          const J = Q("", 1, [[1, EXP(1)], [-2, UN]]);
+          const J = Q("", 1, [[2, UN]]);                                          // ∫₁^e 2 ln x dx = 2[x ln x − x]₁^e = 2
+          if (!proche(val(J), simpson((x) => 2 * Math.log(x), 1, E))) throw new Error("valeur fausse");
           const L = [
-            { q: Q("", 1, [[1, EXP(1)], [-1, UN]]), t: "le 2 de u′ perdu", fb: "Tu as perdu le 2 de $u'(x) = \\dfrac{2\\ln x}{x}$ : l’intégrale qui reste est $2\\int \\ln x\\,dx$, pas $\\int \\ln x\\,dx$." },
-            { q: Q("", 1, [[1, EXP(1)], [2, UN]]), t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste." },
-            { q: Q("", 1, [[1, EXP(1)]]), t: "crochet seul : l’intégrale qui reste oubliée", fb: "Tu t’es arrêté au crochet $[x(\\ln x)^{2}]_{1}^{e} = e$ : il faut retrancher l’intégrale qui reste." },
-            { q: Q("", 1, [[1, EXP(1)], [-2, UN], [-1, UN]]), t: "ln 1 lu 1", fb: "Tu as lu $\\ln 1$ comme $1$ dans $H(1)$ : $H(1) = 1 \\times \\ln 1 - 1 = -1$." },
+            { q: Q("", 1, [[1, UN]]), t: "le 2 de u′ perdu", fb: "Tu as perdu le 2 de $u'(x) = \\dfrac{2\\ln x}{x}$ : l’intégrale qui reste est $2\\int \\ln x\\,dx$, pas $\\int \\ln x\\,dx$." },
+            { q: Q("", 1, [[-2, UN]]), t: "F(a) − F(b)", fb: "Tu as évalué la primitive dans le mauvais sens : borne du haut moins borne du bas." },
+            { q: Q("", 1, [[0, UN]]), t: "ln 1 lu 1", fb: "Tu as lu $\\ln 1$ comme $1$ dans $H(1)$ : $H(1) = 1 \\times \\ln 1 - 1 = 0$ au lieu de $-1$, et l’intégrale vaut $2(H(e) - H(1)) = 2(0 - 0) = 0$." },
           ];
           const choisis = distincts(J, h.melange(L), 3);
           if (!choisis) continue;
@@ -334,7 +344,7 @@ export const EXERCICES = [
             enonce: `<p>On admet que $H : x \\mapsto x\\ln x - x$ est une primitive de $x \\mapsto \\ln x$ sur $]0\\,;+\\infty[$.</p><p>À l’aide d’une intégration par parties, montrer que $${intg(1, "e", "(\\ln x)^{2}")} = e - 2$ (avec $u(x) = (\\ln x)^{2}$ et $v'(x) = 1$).</p>`,
             questions: [
               { type: "qcm", q: "Quelle est la ligne de la formule d’intégration par parties ?", sujet: "écrire la formule avec u′ = 2 ln x / x", options: h.melange(optsL) },
-              { type: "qcm", q: "Quelle est la valeur de $\\displaystyle\\int_{1}^{e} (\\ln x)^{2}\\,dx$ ?", sujet: "reconnaître 2 fois l’intégrale de ln, donnée par la question précédente", options: h.melange([{ t: tx(J), ok: true }, ...choisis.map((l) => ({ t: tx(l.q), fb: l.fb, erreur: l.t }))]) },
+              { type: "qcm", q: "Quelle est la valeur de $\\displaystyle\\int_{1}^{e} 2\\ln x\\,dx$ ?", sujet: "reconnaître 2 fois l’intégrale de ln, avec la primitive donnée", options: h.melange([{ t: tx(J), ok: true }, ...choisis.map((l) => ({ t: tx(l.q), fb: l.fb, erreur: l.t }))]) },
             ],
             correction: [
               { tex: `${intg(1, "e", "(\\ln x)^{2}")} = ${crochet("x(\\ln x)^{2}", 1, "e")} - ${intg(1, "e", "2\\ln x")}`, r: "$u'(x) = \\dfrac{2\\ln x}{x}$ : le 2 suit dans l’intégrale, et $x \\times \\dfrac{2\\ln x}{x} = 2\\ln x$" },
@@ -345,10 +355,11 @@ export const EXERCICES = [
         }
         // ∫₁^e (1 − ln x)² dx = 2e − 5, avec x ↦ 2x − x ln x donnée pour 1 − ln x
         const J = Q("", 1, [[2, EXP(1)], [-5, UN]]);
+        if (!proche(val(J), simpson((x) => (1 - Math.log(x)) ** 2, 1, E))) throw new Error("valeur fausse");
         const L = [
-          { q: Q("", 1, [[2, EXP(1)], [-3, UN]]), t: "le 2 de u′ perdu", fb: "Tu as perdu un 2 : $u'(x) = -\\dfrac{2(1 - \\ln x)}{x}$ et l’intégrale qui reste est $-2\\int (1 - \\ln x)\\,dx$." },
-          { q: Q("", 1, [[2, EXP(1)], [5, UN]]), t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste." },
-          { q: Q("", 1, [[1, EXP(1)], [-1, UN]]), t: "crochet seul : l’intégrale qui reste oubliée", fb: "Tu t’es arrêté au crochet $[x(1 - \\ln x)^{2}]_{1}^{e} = -1$ : il faut ajouter l’intégrale qui reste." },
+          { q: Q("", 1, [[1, EXP(1)], [-3, UN]]), t: "le 2 de u′ perdu", fb: "Tu as perdu un 2 : $u'(x) = -\\dfrac{2(1 - \\ln x)}{x}$ et l’intégrale qui reste est $-2\\int (1 - \\ln x)\\,dx$." },
+          { q: Q("", 1, [[-2, EXP(1)], [3, UN]]), t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste." },
+          { q: Q("", 1, [[-1, UN]]), t: "crochet seul : l’intégrale qui reste oubliée", fb: "Tu t’es arrêté au crochet $[x(1 - \\ln x)^{2}]_{1}^{e} = -1$ : il faut ajouter l’intégrale qui reste." },
           { q: Q("", 1, [[2, EXP(1)], [-4, UN]]), t: "borne du bas oubliée dans le crochet", fb: "Tu as oublié la borne du bas dans le crochet : en $1$, $x(1 - \\ln x)^{2} = 1$ et il se retranche." },
         ];
         const choisis = distincts(J, h.melange(L), 3);
@@ -376,7 +387,7 @@ export const EXERCICES = [
     niveau: 3,
     filieres: ["SM"],
     capacites: CAP_SM,
-    erreurs: ["signe à la seconde intégration", "facteur 2 perdu à la première", "facteur 1/2 perdu en simplifiant", "arrêt après la première intégration", "primitive de e^{kx} prise égale à e^{kx}"],
+    erreurs: ["signe à la première intégration", "signe à la seconde intégration", "facteur 2 perdu à la première", "facteur 1/2 perdu en simplifiant", "arrêt après la première intégration", "l’exponentielle prise pour sa propre primitive"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -391,24 +402,22 @@ export const EXERCICES = [
           const deux = Q("", 1, [[1 / k - 1 / (k * k) + 1 / (k * k * k), e1], [-1 / (k * k * k), UN]]);
           const arret = Q("", 1, [[1 / k, e1]]);
           const sansK = Q("", 1, [[1 - 2 + 2, e1], [-2, UN]]);
+          const g = eKx(k), vTex = k === 1 ? g : k === -1 ? "-e^{-x}" : `\\dfrac{1}{${k}}${g}`;
+          const pv = k === -1 ? `\\left(${vTex}\\right)` : vTex;
           const L = [
             { q: signe2, t: "signe à la seconde intégration", fb: "Tu as additionné à la seconde intégration par parties : la formule retranche l’intégrale qui reste, à chaque fois." },
-            { q: deux, t: "facteur 2 perdu à la première", fb: "Tu as perdu le 2 de $u'(x) = 2x$ à la première intégration : l’intégrale qui reste est $\\dfrac{2}{" + k + "}\\int x\\,e^{" + (k === 1 ? "" : k) + "x}\\,dx$." },
-            { q: arret, t: "arrêt après la première intégration", fb: "Tu t’es arrêté au crochet de la première intégration : il reste $\\int 2x\\,e^{kx}\\,dx$ à calculer, par une seconde intégration par parties." },
-            ...(Math.abs(k) !== 1 ? [{ q: sansK, t: "primitive de e^{kx} prise égale à e^{kx}", fb: "Tu as pris $e^{" + k + "x}$ pour sa propre primitive : il faut diviser par $" + k + "$ à chaque primitive." }] : []),
+            { q: deux, t: "facteur 2 perdu à la première", fb: `Tu as perdu le 2 de $u'(x) = 2x$ à la première intégration : l’intégrale qui reste est $${intg(0, 1, `2x${pv}`)}$, avec ce 2.` },
+            { q: arret, t: "arrêt après la première intégration", fb: `Tu t’es arrêté au crochet de la première intégration : il reste $${intg(0, 1, `2x${pv}`)}$ à calculer, par une seconde intégration par parties.` },
+            ...(Math.abs(k) !== 1 ? [{ q: sansK, t: "l’exponentielle prise pour sa propre primitive", fb: "Tu as pris $e^{" + k + "x}$ pour sa propre primitive : il faut diviser par $" + k + "$ à chaque primitive." }] : []),
           ];
           const choisis = distincts(vrai, h.melange(L), 3);
           if (!choisis) continue;
-          const g = eKx(k), vTex = k === 1 ? g : k === -1 ? "-e^{-x}" : `\\dfrac{1}{${k}}${g}`;
-          const coef = k === 1 ? "2" : k === -1 ? "-2" : "\\dfrac{2}{" + k + "}";
-          const pv = k === -1 ? `\\left(${vTex}\\right)` : vTex;
           const ligne = () => `${intg(0, 1, `x^{2}${g}`)} = ${crochet(`x^{2}${pv}`, 0, 1)} - ${intg(0, 1, `2x${pv}`)}`;
           const optsL = sansDoublon([
             { t: `$${ligne()}$`, ok: true },
             { t: `$${intg(0, 1, `x^{2}${g}`)} = ${crochet(`x^{2}${pv}`, 0, 1)} - ${intg(0, 1, `x${pv}`)}$`, fb: "Tu as perdu le 2 de $u'(x) = 2x$ : ce 2 reste dans l’intégrale.", erreur: "facteur 2 perdu à la première" },
-            { t: `$${intg(0, 1, `x^{2}${g}`)} = ${crochet(`x^{2}${pv}`, 0, 1)} + ${intg(0, 1, `2x${pv}`)}$`, fb: "Tu as additionné : la formule retranche l’intégrale qui reste.", erreur: "signe à la seconde intégration" },
+            { t: `$${intg(0, 1, `x^{2}${g}`)} = ${crochet(`x^{2}${pv}`, 0, 1)} + ${intg(0, 1, `2x${pv}`)}$`, fb: "Tu as additionné : la formule retranche l’intégrale qui reste.", erreur: "signe à la première intégration" },
           ]);
-          void coef; void J1;
           return {
             enonce: `<p>En utilisant deux intégrations par parties successives, calculer $I = ${intg(0, 1, `x^{2}${g}`)}$.</p><p>Première intégration : $u(x) = x^{2}$ et $v'(x) = ${g}$.</p>`,
             questions: [
@@ -417,8 +426,9 @@ export const EXERCICES = [
             ],
             correction: [
               { tex: ligne(), r: "première intégration par parties : $u'(x) = 2x$, $v(x) = " + vTex.replace(/\\\\/g, "\\") + "$" },
-              { tex: `${intg(0, 1, `x${g}`)} = ${tex(Q("", 1, J1))}`, r: "seconde intégration par parties, avec $u(x) = x$ : le signe est encore un moins" },
-              { tex: `I = ${tex(vrai)}`, r: "on reporte, avec le facteur de la première ligne" },
+              { tex: `${crochet(`x^{2}${pv}`, 0, 1)} = ${tex(Q("", 1, [[1 / k, e1]]))}`, r: "le crochet de la première intégration : le terme en $0$ est nul" },
+              { tex: `${intg(0, 1, `x${g}`)} = ${crochet(`x${pv}`, 0, 1)} - ${intg(0, 1, pv)} = ${tex(Q("", 1, J1))}`, r: "seconde intégration par parties, avec $u(x) = x$ et $v'(x) = " + g + "$ : le signe est encore un moins" },
+              { tex: `I = ${tex(Q("", 1, [[1 / k, e1]]))} ${k < 0 ? "+" : "-"} ${Math.abs(2 / k) === 1 ? "" : Math.abs(2 / k)}\\left(${tex(Q("", 1, J1))}\\right) = ${tex(vrai)}`, r: "on reporte la seconde intégrale, retranchée avec le facteur $\\dfrac{2}{k}$ de la première ligne (ici $k = " + k + "$)" },
             ],
           };
         }
@@ -427,7 +437,7 @@ export const EXERCICES = [
         if (!proche(val(vrai), simpson((x) => x * Math.log(x) ** 2, 1, E))) throw new Error("valeur fausse");
         const L = [
           { q: Q("", 1, [[1 / 2, EXP(2)], [-1 / 2, EXP(2)], [-1 / 2, UN]]), t: "facteur 1/2 perdu en simplifiant", fb: "Tu as gardé le 2 de $u'(x) = \\dfrac{2\\ln x}{x}$ sans le simplifier avec le $\\dfrac{1}{2}$ de $v(x) = \\dfrac{x^{2}}{2}$ : $\\dfrac{x^{2}}{2} \\times \\dfrac{2\\ln x}{x} = x\\ln x$, pas $2x\\ln x$." },
-          { q: Q("", 1, [[1 / 2, EXP(2)], [1 / 4, EXP(2)], [1 / 4, UN]]), t: "signe à la seconde intégration", fb: "Tu as additionné à la première intégration : la formule retranche l’intégrale qui reste." },
+          { q: Q("", 1, [[1 / 2, EXP(2)], [1 / 4, EXP(2)], [1 / 4, UN]]), t: "signe à la première intégration", fb: "Tu as additionné à la première intégration : la formule retranche l’intégrale qui reste." },
           { q: Q("", 1, [[1 / 2, EXP(2)]]), t: "arrêt après la première intégration", fb: "Tu t’es arrêté au crochet $\\Big[\\dfrac{x^{2}}{2}(\\ln x)^{2}\\Big]_{1}^{e} = \\dfrac{e^{2}}{2}$ : il reste $\\int x\\ln x\\,dx$, par une seconde intégration par parties." },
           { q: Q("", 1, [[-1 / 4, EXP(2)], [1 / 4, UN]]), t: "signe à la seconde intégration", fb: "Tu as additionné à la seconde intégration par parties : la formule retranche l’intégrale qui reste, à chaque fois." },
         ];
@@ -436,7 +446,7 @@ export const EXERCICES = [
         const optsL = sansDoublon([
           { t: `$${intg(1, "e", "x(\\ln x)^{2}")} = ${crochet("\\dfrac{x^{2}}{2}(\\ln x)^{2}", 1, "e")} - ${intg(1, "e", "x\\ln x")}$`, ok: true },
           { t: `$${intg(1, "e", "x(\\ln x)^{2}")} = ${crochet("\\dfrac{x^{2}}{2}(\\ln x)^{2}", 1, "e")} - ${intg(1, "e", "2x\\ln x")}$`, fb: "Tu as perdu le $\\dfrac{1}{2}$ en simplifiant : $\\dfrac{x^{2}}{2} \\times \\dfrac{2\\ln x}{x} = x\\ln x$.", erreur: "facteur 1/2 perdu en simplifiant" },
-          { t: `$${intg(1, "e", "x(\\ln x)^{2}")} = ${crochet("\\dfrac{x^{2}}{2}(\\ln x)^{2}", 1, "e")} + ${intg(1, "e", "x\\ln x")}$`, fb: "Tu as additionné : la formule retranche l’intégrale qui reste.", erreur: "signe à la seconde intégration" },
+          { t: `$${intg(1, "e", "x(\\ln x)^{2}")} = ${crochet("\\dfrac{x^{2}}{2}(\\ln x)^{2}", 1, "e")} + ${intg(1, "e", "x\\ln x")}$`, fb: "Tu as additionné : la formule retranche l’intégrale qui reste.", erreur: "signe à la première intégration" },
         ]);
         return {
           enonce: `<p>En utilisant une double intégration par parties, calculer $I = ${intg(1, "e", "x(\\ln x)^{2}")}$.</p><p>Première intégration : $u(x) = (\\ln x)^{2}$ et $v'(x) = x$.</p>`,
@@ -469,7 +479,6 @@ export const EXERCICES = [
       const fam = [
         { f: (c) => (x) => c / (1 + x * x), tex: (c) => `\\dfrac{${c}}{1 + x^{2}}`, dec: true, iv: [[0, 2], [1, 3], [0, 3]], val: (c, x) => N(c / (1 + x * x), ""), cs: [1, 2, 5] },
         { f: () => (x) => 1 / x, tex: () => "\\dfrac{1}{x}", dec: true, iv: [[1, 3], [2, 4], [1, 4]], val: (c, x) => N(1 / x, ""), cs: [1] },
-        { f: () => (x) => Math.exp(-x * x), tex: () => "e^{-x^{2}}", dec: true, iv: [[0, 2]], val: (c, x) => (x === 0 ? N(1, "") : N(1, "e^{-4}")), cs: [1] },
         { f: () => (x) => Math.sqrt(x), tex: () => "\\sqrt{x}", dec: false, iv: [[1, 4]], val: (c, x) => N(Math.sqrt(x), ""), cs: [1] },
         { f: () => (x) => Math.log(1 + x), tex: () => "\\ln(1 + x)", dec: false, iv: [[1, 3]], val: (c, x) => (x === 1 ? N(1, "\\ln 2") : N(2, "\\ln 2")), cs: [1] },
       ];
@@ -490,13 +499,13 @@ export const EXERCICES = [
         const pose = (lo, hi, loV, hiV, fb, erreur) => { if (!vraie(loV, hiV)) leurres.push({ t: texte(lo, hi), fb, erreur }); };
         pose(ecr(m), ecr(M), m.v, M.v, `Tu as oublié la longueur de l’intervalle : $\\int_{${a}}^{${b}} M\\,dx = M(b - a) = M \\times ${L}$, pas $M$.`, seuleHaut ? "seule la borne du haut, sans la longueur" : "longueur de l’intervalle oubliée");
         pose(String(a * L), String(b * L), a * L, b * L, "Tu as pris les bornes de $x$ comme encadrement de $f(x)$ : $m$ et $M$ encadrent $f(x)$, pas $x$.", "bornes de x au lieu des valeurs de f");
-        if (F.dec) pose(ecr(M, L), ecr(m, L), M.v * L, m.v * L, "Tu as lu $m = f(a)$ et $M = f(b)$ : $f$ décroît, donc $f(a)$ est le plus grand des deux et $f(b)$ le plus petit.", "m et M intervertis");
+        pose(ecr(M, L), ecr(m, L), M.v * L, m.v * L, F.dec ? "Tu as lu $m = f(a)$ et $M = f(b)$ : $f$ décroît, donc $f(a)$ est le plus grand des deux et $f(b)$ le plus petit." : "Tu as lu $m = f(b)$ et $M = f(a)$ : $f$ croît, donc $f(a)$ est le plus petit des deux et $f(b)$ le plus grand.", "m et M intervertis");
         const sel = leurres.filter((l, i, t) => t.findIndex((u) => u.t === l.t) === i && l.t !== bonne.t);
         if (sel.length < 2) continue;
-        const opts = [bonne, ...h.melange(sel).slice(0, 2).map((l) => ({ t: l.t, fb: l.fb, erreur: l.erreur })), { t: "on ne peut rien dire : $f$ n’a pas de primitive donnée par la table", fb: "Tu as cru qu’il faut une primitive : l’ordre de l’intégrale donne l’encadrement par deux rectangles, sans primitive.", erreur: "sans primitive, rien à dire" }];
+        const opts = [bonne, ...h.melange(sel).slice(0, 2).map((l) => ({ t: l.t, fb: l.fb, erreur: l.erreur })), { t: "on ne peut rien dire sans calculer une primitive de $f$", fb: "Tu as cru qu’il faut une primitive : l’ordre de l’intégrale donne l’encadrement par deux rectangles, sans primitive.", erreur: "sans primitive, rien à dire" }];
         const demande = seuleHaut ? `$${I} \\le M(b - a)$` : `$m(b - a) \\le ${I} \\le M(b - a)$`;
         return {
-          enonce: `<p>Soit $f(x) = ${F.tex(c)}$ sur $[${a}\\,;${b}]$.</p>`,
+          enonce: `<p>Soit $f(x) = ${F.tex(c)}$ sur $[${a}\\,;${b}]$. On note $a$ et $b$ les bornes de l’intervalle, $m$ et $M$ le minimum et le maximum de $f$ sur cet intervalle.</p>`,
           questions: [{ type: "qcm", q: `Montrer que : ${demande}. Quel encadrement obtient-on, avec les nombres ?`, sujet: "encadrer une intégrale entre deux rectangles", options: h.melange(sansDoublon(opts)) }],
           correction: [
             { t: `$f$ est ${F.dec ? "décroissante" : "croissante"} sur $[${a}\\,;${b}]$ : pour tout $x$ de $[${a}\\,;${b}]$, $${ecr(m)} \\le f(x) \\le ${ecr(M)}$.` },
@@ -512,7 +521,7 @@ export const EXERCICES = [
   /* 6 — la positivité pour prouver une inégalité */
   {
     id: "positivite-inegalite",
-    titre: "Une inégalité par le signe de l’intégrale",
+    titre: "Prouver une inégalité",
     niveau: 2,
     capacites: CAP_ENC,
     erreurs: ["une intégrale est une aire : jugée positive", "f(α) = 0 : intégrale jugée nulle", "bornes dans le mauvais ordre", "ordre de x² et de x inversé", "conclusion en égalité"],
@@ -535,13 +544,13 @@ export const EXERCICES = [
           } else {
             opts = [
               { t: `$f ${sgf}$ sur $[\\alpha\\,;0]$ et $\\alpha < 0$, bornes dans l’ordre inverse, donc $${I0} ${contre}$ : $${bonneCcl}$`, ok: true },
-              { t: `$f ${sgf}$ sur $[\\alpha\\,;0]$ et $\\alpha < 0$, donc $${I0} ${sgf}$ : $${faux}$`, fb: "Tu as appliqué la positivité sans regarder l’ordre des bornes : avec $\\alpha < 0$, les bornes sont dans l’ordre inverse et le signe de l’intégrale s’inverse.", erreur: "bornes dans le mauvais ordre" },
-              { t: `$f(\\alpha) = 0$ et $\\alpha < 0$, donc $${I0} = 0$ : $\\alpha^{2} - ${p} = 0$`, fb: "$f(\\alpha) = 0$ dit la valeur de $f$ en un point, pas l’intégrale sur tout l’intervalle.", erreur: "f(α) = 0 : intégrale jugée nulle" },
+              { t: `$f ${sgf}$ sur $[\\alpha\\,;0]$ et $\\alpha < 0$, bornes dans l’ordre croissant, donc $${I0} ${sgf}$ : $${faux}$`, fb: "Tu as appliqué la positivité sans regarder l’ordre des bornes : avec $\\alpha < 0$, les bornes sont dans l’ordre inverse et le signe de l’intégrale s’inverse.", erreur: "bornes dans le mauvais ordre" },
+              { t: `$f(\\alpha) = 0$ et $\\alpha < 0$, bornes dans l’ordre inverse, donc $${I0} = 0$ : $\\alpha^{2} - ${p} = 0$`, fb: "$f(\\alpha) = 0$ dit la valeur de $f$ en un point, pas l’intégrale sur tout l’intervalle.", erreur: "f(α) = 0 : intégrale jugée nulle" },
             ];
           }
           const intSgn = alNeg ? contre : sgf;
           return {
-            enonce: `<p>Soit $f$ une fonction continue sur $\\mathbb{R}$, et $\\alpha$ un réel tel que $${alNeg ? "\\alpha < 0" : "\\alpha > 0"}$. On suppose que $f ${sgf}$ sur l’intervalle d’extrémités $0$ et $\\alpha$, et que $${egal}$.</p><p>En déduire une inégalité sur $\\alpha$.</p>`,
+            enonce: `<p>Soit $f$ une fonction continue sur $\\mathbb{R}$, et $\\alpha$ un réel tel que $${alNeg ? "\\alpha < 0" : "\\alpha > 0"}$. On suppose que $f ${sgf}$ sur l’intervalle d’extrémités $0$ et $\\alpha$, que $f(\\alpha) = 0$, et que $${egal}$.</p><p>En déduire une inégalité sur $\\alpha$.</p>`,
             questions: [{ type: "qcm", q: "Quelle est la ligne qui donne l’inégalité sur $\\alpha$ ?", sujet: "prouver une inégalité par le signe de l’intégrale", options: h.melange(opts) }],
             correction: [
               { t: alNeg ? `$f ${sgf}$ sur $[\\alpha\\,;0]$ : $\\int_{\\alpha}^{0} f(x)\\,dx ${sgf}$, et $${I0} = -\\int_{\\alpha}^{0} f(x)\\,dx ${contre}$ (bornes dans l’ordre inverse).` : `$f ${sgf}$ sur $[0\\,;\\alpha]$, avec $0 \\le \\alpha$ : $${I0} ${sgf}$ (positivité de l’intégrale).` },
@@ -559,7 +568,7 @@ export const EXERCICES = [
         const inverse = { t: `$x^{2}${g} \\ge x${g}$ sur $[0\\,;1]$, donc $${intg(0, 1, `x^{2}${g}`)} \\ge ${tex(V)}$`, fb: "Tu as inversé l’ordre de $x^{2}$ et de $x$ : sur $[0\\,;1]$, $x^{2} \\le x$ (par exemple en $x = \\dfrac{1}{2}$, $\\dfrac{1}{4} \\le \\dfrac{1}{2}$).", erreur: "ordre de x² et de x inversé" };
         const egal = { t: `$x^{2}${g} \\le x${g}$ sur $[0\\,;1]$, donc $${intg(0, 1, `x^{2}${g}`)} = ${tex(V)}$`, fb: "Tu as conclu à l’égalité : l’ordre des fonctions donne l’ordre des intégrales, une inégalité, pas une égalité.", erreur: "conclusion en égalité" };
         return {
-          enonce: `<p>On donne $${intg(0, 1, `x${g}`)} = ${tex(V)}$. Montrer que $${intg(0, 1, `x^{2}${g}`)}$ est majorée par ce nombre.</p>`,
+          enonce: `<p>On donne $${intg(0, 1, `x${g}`)} = ${tex(V)}$. Comparer $${intg(0, 1, `x^{2}${g}`)}$ et ce nombre.</p>`,
           questions: [{ type: "qcm", q: "Quelle est la justification ?", sujet: "comparer deux intégrales par l’ordre des fonctions", options: h.melange(sansDoublon([bonne, inverse, egal])) }],
           correction: [
             { t: `Sur $[0\\,;1]$, $0 \\le x \\le 1$ donc $x^{2} \\le x$, et $${g}$ est positif : $x^{2}${g} \\le x${g}$.` },
@@ -577,38 +586,43 @@ export const EXERCICES = [
     titre: "Le volume d’un solide de révolution",
     niveau: 2,
     capacites: CAP_VOL,
-    erreurs: ["le rayon n’est pas élevé au carré", "2π ou la circonférence au lieu du disque", "l’intégrale rendue sans π", "le carré posé sur l’intégrale", "u.v. → cm³ avec k² ou k au lieu de k³"],
+    erreurs: ["le rayon n’est pas élevé au carré", "2π ou la circonférence au lieu du disque", "l’intégrale rendue sans π", "le carré posé sur l’intégrale", "u.v. → cm³ avec k² ou k au lieu de k³", "volume laissé en u.v."],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const fam = h.pick(["rac", "cone", "exp", "inv", "boule"]);
-        let fTex, a, b, fn, vrai, sansCarre, circ, sansPi, place;
+        let fTex, a, b, fn, vrai, sansCarre, circ, sansPi, place, prim;
         if (fam === "rac") {
           a = 0; b = h.pick([1, 4, 9]); fTex = "\\sqrt{x}"; fn = Math.sqrt;
           const I1 = (2 / 3) * b ** 1.5;                                   // ∫ √x dx
           vrai = Q("\\pi", PI, [[(b * b) / 2, UN]]);
           sansCarre = Q("\\pi", PI, [[I1, UN]]); circ = Q("\\pi", PI, [[2 * I1, UN]]);
           sansPi = Q("", 1, [[(b * b) / 2, UN]]); place = Q("\\pi", PI, [[I1 * I1, UN]]);
+          prim = "\\dfrac{x^{2}}{2}";
         } else if (fam === "cone") {
           const k = h.pick([1, 2, 3]); a = 0; b = h.pick([2, 3, 4]); fTex = k === 1 ? "x" : `${k}x`; fn = (x) => k * x;
           const I1 = (k * b * b) / 2;
           vrai = Q("\\pi", PI, [[(k * k * b ** 3) / 3, UN]]);
           sansCarre = Q("\\pi", PI, [[I1, UN]]); circ = Q("\\pi", PI, [[2 * I1, UN]]);
           sansPi = Q("", 1, [[(k * k * b ** 3) / 3, UN]]); place = Q("\\pi", PI, [[I1 * I1, UN]]);
+          prim = `\\dfrac{${k * k === 1 ? "" : k * k}x^{3}}{3}`;
         } else if (fam === "exp") {
           a = 0; b = 1; fTex = "e^{x}"; fn = Math.exp;
           vrai = Q("\\pi", PI, [[1 / 2, EXP(2)], [-1 / 2, UN]]);
           sansCarre = Q("\\pi", PI, [[1, EXP(1)], [-1, UN]]); circ = Q("\\pi", PI, [[2, EXP(1)], [-2, UN]]);
           sansPi = Q("", 1, [[1 / 2, EXP(2)], [-1 / 2, UN]]); place = Q("\\pi", PI, [[1, EXP(2)], [-2, EXP(1)], [1, UN]]);
+          prim = "\\dfrac{e^{2x}}{2}";
         } else if (fam === "inv") {
           a = 1; b = h.pick([2, 3, 4]); fTex = "\\dfrac{1}{x}"; fn = (x) => 1 / x;
           vrai = Q("\\pi", PI, [[1, UN], [-1 / b, UN]]);
           sansCarre = Q("\\pi", PI, [[1, LNK(b)]]); circ = Q("\\pi", PI, [[2, LNK(b)]]);
           sansPi = Q("", 1, [[1, UN], [-1 / b, UN]]); place = Q("\\pi", PI, [[1, { k: `(\\ln ${b})^{2}`, v: Math.log(b) ** 2 }]]);
+          prim = "-\\dfrac{1}{x}";
         } else {
           const r = h.pick([1, 2, 3]); a = -r; b = r; fTex = `\\sqrt{${r * r} - x^{2}}`; fn = (x) => Math.sqrt(Math.max(0, r * r - x * x));
           vrai = Q("\\pi", PI, [[(4 * r ** 3) / 3, UN]]);
           sansCarre = Q("\\pi^{2}", PI * PI, [[(r * r) / 2, UN]]); circ = Q("\\pi^{2}", PI * PI, [[r * r, UN]]);
           sansPi = Q("", 1, [[(4 * r ** 3) / 3, UN]]); place = Q("\\pi^{3}", PI ** 3, [[(r ** 4) / 4, UN]]);
+          prim = `${r * r === 1 ? "" : r * r}x - \\dfrac{x^{3}}{3}`;
         }
         if (!proche(val(vrai), PI * simpson((x) => fn(x) ** 2, a, b, 4000))) throw new Error("valeur fausse");
         const L = [
@@ -626,7 +640,8 @@ export const EXERCICES = [
             questions: [{ type: "qcm", q: "Quel est ce volume, en u.v. ?", sujet: "calculer V = π ∫ f(x)² dx", options: h.melange([{ t: `${tx(vrai)} u.v.`, ok: true }, ...choisis.map((l) => ({ t: `${tx(l.q)} u.v.`, fb: l.fb, erreur: l.t }))]) }],
             correction: [
               { tex: `V = \\pi ${intg(a, b, `\\big(${fTex}\\big)^{2}`)}`, r: "la tranche en $x$ est un disque de rayon $f(x)$, d’aire $\\pi f(x)^{2}$" },
-              { tex: `V = ${tex(vrai)}\\ \\text{u.v.}`, r: "le carré avant d’intégrer ; $\\pi$ reste devant" },
+              { tex: `V = \\pi ${crochet(prim, a, b)}`, r: "une primitive de $f(x)^{2}$, une fois le carré calculé" },
+              { tex: `V = ${tex(vrai)}\\ \\text{u.v.}`, r: "borne du haut moins borne du bas ; $\\pi$ reste devant" },
             ],
           };
         }
@@ -636,16 +651,16 @@ export const EXERCICES = [
         const unit = [
           { q: mul(vrai, k * k), t: "u.v. → cm³ avec k² ou k au lieu de k³", fb: `Tu as multiplié par $${k}^{2}$ : c’est le facteur d’une aire. Un volume se convertit avec $${k}^{3} = ${k ** 3}$.` },
           { q: mul(vrai, k), t: "u.v. → cm³ avec k² ou k au lieu de k³", fb: `Tu as multiplié par $${k}$ : c’est le facteur d’une longueur. Un volume se convertit avec $${k}^{3} = ${k ** 3}$.` },
-          { q: vrai, t: "u.v. → cm³ avec k² ou k au lieu de k³", fb: `Tu as laissé le volume en unités de volume : l’unité de longueur mesure $${k}$ cm, il faut convertir.` },
+          { q: vrai, t: "volume laissé en u.v.", fb: `Tu as laissé le volume en unités de volume : l’unité de longueur mesure $${k}$ cm, il faut convertir.` },
           { q: mul(choisis[0].q, k ** 3), t: choisis[0].t, fb: choisis[0].fb },
         ];
-        const ch2 = distincts(cmV, unit, 3);
+        const ch2 = distincts(cmV, h.melange(unit), 3);
         if (!ch2) continue;
         return {
-          enonce: `<p>Calculer, en $cm^{3}$, le volume du solide engendré par la rotation d’un tour complet autour de l’axe des abscisses de la portion de la courbe de $f(x) = ${fTex}$ relative à l’intervalle $[${a}\\,;${b}]$ (repère orthonormé, $\\|\\vec{i}\\| = ${k}$ cm).</p>`,
+          enonce: `<p>Calculer, en $\\text{cm}^{3}$, le volume du solide engendré par la rotation d’un tour complet autour de l’axe des abscisses de la portion de la courbe de $f(x) = ${fTex}$ relative à l’intervalle $[${a}\\,;${b}]$ (repère orthonormé, $\\|\\vec{i}\\| = ${k}$ cm).</p>`,
           questions: [{ type: "qcm", q: "Quel est ce volume, en cm³ ?", sujet: "convertir des unités de volume en cm³ : k³", options: h.melange([{ t: `${tx(cmV)} cm³`, ok: true }, ...ch2.map((l) => ({ t: `${tx(l.q)} cm³`, fb: l.fb, erreur: l.t }))]) }],
           correction: [
-            { tex: `V = ${tex(vrai)}\\ \\text{u.v.}`, r: "$V = \\pi \\int f(x)^{2}\\,dx$, en unités de volume" },
+            { tex: `V = \\pi ${crochet(prim, a, b)} = ${tex(vrai)}\\ \\text{u.v.}`, r: "$V = \\pi \\int f(x)^{2}\\,dx$, en unités de volume" },
             { tex: `1\\ \\text{u.v.} = ${k} \\times ${k} \\times ${k} = ${k ** 3}\\ \\text{cm}^{3}`, r: "une unité de volume est le cube construit sur l’unité de longueur" },
             { tex: `V = ${tex(cmV)}\\ \\text{cm}^{3}`, r: "on convertit à la fin" },
           ],
@@ -658,16 +673,18 @@ export const EXERCICES = [
   /* 8 — le volume, avec une intégration par parties : f² est un produit */
   {
     id: "volume-ipp",
-    titre: "Un volume qui demande une intégration par parties",
+    titre: "Le volume d’un solide de révolution (2)",
     niveau: 3,
     capacites: CAP_VIPP,
-    erreurs: ["le rayon n’est pas élevé au carré", "l’intégrale rendue sans π", "signe de la formule : un + à la place du −", "crochet seul : l’intégrale qui reste oubliée", "u.v. → cm³ avec k² ou k au lieu de k³"],
+    erreurs: ["le rayon n’est pas élevé au carré", "l’intégrale rendue sans π", "signe de la formule : un + à la place du −", "crochet seul : l’intégrale qui reste oubliée", "F(a) − F(b)", "crochet oublié : l’intégrale qui reste seule", "u.v. → cm³ avec k² ou k au lieu de k³"],
     gen(h) {
       const FAM = [
-        { f: (x) => Math.sqrt(x * Math.exp(x)), tex: "\\sqrt{x\\,e^{x}}", f2: "x\\,e^{x}", a: 0, b: 1, ib: "0", ibe: "1", int: Q("", 1, [[1, UN]]), crochet: Q("", 1, [[1, EXP(1)]]), signe: Q("", 1, [[2, EXP(1)], [-1, UN]]) },
-        { f: (x) => Math.sqrt(x * Math.exp(-x)), tex: "\\sqrt{x\\,e^{-x}}", f2: "x\\,e^{-x}", a: 0, b: 1, int: Q("", 1, [[-2, EXP(-1)], [1, UN]]), crochet: Q("", 1, [[-1, EXP(-1)]]), signe: Q("", 1, [[-1, UN]]) },
-        { f: (x) => Math.sqrt(Math.log(x)), tex: "\\sqrt{\\ln x}", f2: "\\ln x", a: 1, b: E, int: Q("", 1, [[1, UN]]), crochet: Q("", 1, [[1, EXP(1)]]), signe: Q("", 1, [[2, EXP(1)], [-1, UN]]) },
-        { f: (x) => Math.sqrt(x * Math.log(x)), tex: "\\sqrt{x\\ln x}", f2: "x\\ln x", a: 1, b: E, int: Q("", 1, [[1 / 4, EXP(2)], [1 / 4, UN]]), crochet: Q("", 1, [[1 / 2, EXP(2)]]), signe: Q("", 1, [[3 / 4, EXP(2)], [-1 / 4, UN]]) },
+        { f: (x) => Math.sqrt(x * Math.exp(x)), tex: "\\sqrt{x\\,e^{x}}", f2: "x\\,e^{x}", a: 0, b: 1, ib: "0", ibe: "1", int: Q("", 1, [[1, UN]]), crochet: Q("", 1, [[1, EXP(1)]]), signe: Q("", 1, [[2, EXP(1)], [-1, UN]]), u: "x", up: "1", vp: "e^{x}", v: "e^{x}", uv: "x\\,e^{x}", rest: "e^{x}" },
+        { f: (x) => Math.sqrt(x * Math.exp(-x)), tex: "\\sqrt{x\\,e^{-x}}", f2: "x\\,e^{-x}", a: 0, b: 1, int: Q("", 1, [[-2, EXP(-1)], [1, UN]]), crochet: Q("", 1, [[-1, EXP(-1)]]), signe: Q("", 1, [[-1, UN]]), u: "x", up: "1", vp: "e^{-x}", v: "-e^{-x}", uv: "-x\\,e^{-x}", rest: "-e^{-x}",
+          /* le crochet seul et le signe donnent ici des volumes négatifs, qui s'éliminent d'eux-mêmes : deux erreurs à valeur positive à la place */
+          alt: [{ q: Q("", 1, [[1, UN]]), t: "F(a) − F(b)", fb: "Tu as évalué le crochet dans le mauvais sens : borne du haut moins borne du bas." }, { q: Q("", 1, [[1, UN], [-1, EXP(-1)]]), t: "crochet oublié : l’intégrale qui reste seule", fb: "Tu n’as gardé que l’intégrale qui reste, changée de signe : le crochet $[uv]$ manque." }] },
+        { f: (x) => Math.sqrt(Math.log(x)), tex: "\\sqrt{\\ln x}", f2: "\\ln x", a: 1, b: E, int: Q("", 1, [[1, UN]]), crochet: Q("", 1, [[1, EXP(1)]]), signe: Q("", 1, [[2, EXP(1)], [-1, UN]]), u: "\\ln x", up: "\\dfrac{1}{x}", vp: "1", v: "x", uv: "x\\ln x", rest: "1" },
+        { f: (x) => Math.sqrt(x * Math.log(x)), tex: "\\sqrt{x\\ln x}", f2: "x\\ln x", a: 1, b: E, int: Q("", 1, [[1 / 4, EXP(2)], [1 / 4, UN]]), crochet: Q("", 1, [[1 / 2, EXP(2)]]), signe: Q("", 1, [[3 / 4, EXP(2)], [-1 / 4, UN]]), u: "\\ln x", up: "\\dfrac{1}{x}", vp: "x", v: "\\dfrac{x^{2}}{2}", uv: "\\dfrac{x^{2}}{2}\\ln x", rest: "\\dfrac{x}{2}" },
       ];
       for (let essai = 0; essai < ESSAIS; essai++) {
         const F = h.pick(FAM), k = h.pick([1, 1, 2]);
@@ -677,8 +694,10 @@ export const EXERCICES = [
         const vrai = sc(F.int);
         const mk = (q) => sc(q);
         const L = [
-          { q: mk(F.crochet), t: "crochet seul : l’intégrale qui reste oubliée", fb: "Tu t’es arrêté au crochet : l’intégrale qui reste se retranche." },
-          { q: mk(F.signe), t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste." },
+          ...(F.alt ? F.alt.map((x) => ({ ...x, q: mk(x.q) })) : [
+            { q: mk(F.crochet), t: "crochet seul : l’intégrale qui reste oubliée", fb: "Tu t’es arrêté au crochet : l’intégrale qui reste se retranche." },
+            { q: mk(F.signe), t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste." },
+          ]),
           { q: Q("", 1, F.int.t.map((x) => [(x.c[0] / x.c[1]) * k ** 3, { k: x.k, v: x.v, o: x.o }])), t: "l’intégrale rendue sans π", fb: "Tu as perdu $\\pi$ : la tranche est un disque d’aire $\\pi f(x)^{2}$, et $\\pi$ reste devant l’intégrale." },
         ];
         if (k !== 1) L.push({ q: Q("\\pi", PI, F.int.t.map((x) => [(x.c[0] / x.c[1]) * k * k, { k: x.k, v: x.v, o: x.o }])), t: "u.v. → cm³ avec k² ou k au lieu de k³", fb: `Tu as multiplié par $${k}^{2}$ : c’est le facteur d’une aire. Un volume se convertit avec $${k}^{3} = ${k ** 3}$.` });
@@ -686,9 +705,11 @@ export const EXERCICES = [
         const choisis = distincts(vrai, h.melange(L), 3);
         if (!choisis) continue;
         const unite = k === 1 ? "u.v." : "cm³";
+        const reste = Q("", 1, [...F.crochet.t.map((x) => [x.c[0] / x.c[1], { k: x.k, v: x.v, o: x.o }]), ...F.int.t.map((x) => [-x.c[0] / x.c[1], { k: x.k, v: x.v, o: x.o }])]);
+        if (!proche(val(reste), simpson((x) => ({ "x\\,e^{x}": Math.exp(x), "-x\\,e^{-x}": -Math.exp(-x), "x\\ln x": 1, "\\dfrac{x^{2}}{2}\\ln x": x / 2 })[F.uv], F.a, F.b))) throw new Error("intégrale qui reste fausse");
         const aInt = F.a === 0 ? 0 : 1, bInt = F.b === 1 ? 1 : "e";
         return {
-          enonce: `<p>Calculer le volume du solide engendré par la rotation d’un tour complet autour de l’axe des abscisses de la portion de la courbe de $f(x) = ${F.tex}$ relative à l’intervalle $[${aInt}\\,;${bInt}]$ (repère orthonormé${k === 1 ? "" : `, $\\|\\vec{i}\\| = ${k}$ cm`}). Le résultat est demandé en ${k === 1 ? "unités de volume" : "$cm^{3}$"}.</p>`,
+          enonce: `<p>Calculer le volume du solide engendré par la rotation d’un tour complet autour de l’axe des abscisses de la portion de la courbe de $f(x) = ${F.tex}$ relative à l’intervalle $[${aInt}\\,;${bInt}]$ (repère orthonormé${k === 1 ? "" : `, $\\|\\vec{i}\\| = ${k}$ cm`}). Le résultat est demandé en ${k === 1 ? "unités de volume" : "$\\text{cm}^{3}$"}.</p>`,
           questions: [
             { type: "qcm", q: "Quelle intégrale faut-il calculer ?", sujet: "écrire V = π ∫ f(x)² dx : le carré lève la racine", options: h.melange(sansDoublon([
               { t: `$V = \\pi ${intg(aInt, bInt, F.f2)}$`, ok: true },
@@ -699,8 +720,11 @@ export const EXERCICES = [
           ],
           correction: [
             { tex: `V = \\pi ${intg(aInt, bInt, F.f2)}`, r: "$f(x)^{2}$ lève la racine ; $\\pi$ reste devant" },
-            { tex: `${intg(aInt, bInt, F.f2)} = ${tex(F.int)}`, r: "une intégration par parties : on dérive ce que la dérivée simplifie, le crochet moins l’intégrale qui reste" },
-            { tex: `V = ${tex(vrai0)}\\ \\text{u.v.}${k === 1 ? "" : ` = ${tex(vrai)}\\ \\text{cm}^{3}`}`, r: k === 1 ? "en unités de volume" : `1 u.v. = ${k}^{3} = ${k ** 3} cm³` },
+            { tex: `u(x) = ${F.u}, \\ u'(x) = ${F.up}, \\quad v'(x) = ${F.vp}, \\ v(x) = ${F.v}`, r: "on dérive ce que la dérivée simplifie, on primitive l’autre facteur" },
+            { tex: `${intg(aInt, bInt, F.f2)} = ${crochet(F.uv, aInt, bInt)} - ${intg(aInt, bInt, F.rest)}`, r: "le crochet moins l’intégrale qui reste" },
+            { tex: `${crochet(F.uv, aInt, bInt)} = ${tex(F.crochet)}, \\quad ${intg(aInt, bInt, F.rest)} = ${tex(reste)}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste" },
+            { tex: `${intg(aInt, bInt, F.f2)} = ${tex(F.crochet)} - ${reste.t.length > 1 ? `\\left(${tex(reste)}\\right)` : `(${tex(reste)})`} = ${tex(F.int)}`, r: "le crochet moins l’intégrale qui reste" },
+            { tex: `V = ${tex(vrai0)}\\ \\text{u.v.}${k === 1 ? "" : ` = ${tex(vrai)}\\ \\text{cm}^{3}`}`, r: k === 1 ? "en unités de volume" : `1 u.v. = $${k}^{3} = ${k ** 3}$ cm³` },
           ],
         };
       }

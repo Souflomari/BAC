@@ -42,7 +42,7 @@ scene("savoir", {
       "∫_{*a*}^{*b*} *F*′(*x*) d*x* = *F*(*b*) − *F*(*a*)",
       "∫(α*f* + β*g*) = α∫*f* + β∫*g* : pas de règle du produit",
       "*a* ≤ *b* et *f* ≤ *g* sur [*a* ; *b*] : ∫_{*a*}^{*b*} *f* ≤ ∫_{*a*}^{*b*} *g*",
-      "e^{*x*} → e^{*x*} ; e^{*kx*} → e^{*kx*}/*k* ; *x*^{*n*} → *x*^{*n*+1}/(*n* + 1)",
+      "e^{*x*} → e^{*x*} ; e^{*kx*} → e^{*kx*}/*k* (*k* ≠ 0) ; *x*^{*n*} → *x*^{*n*+1}/(*n* + 1) (*n* ≠ −1)",
       "ln 1 = 0 ; ln e = 1 ; ln′(*x*) = 1/*x*",
       "les courbes de ln et de exp sont symétriques par rapport à *y* = *x*",
     ];
@@ -156,6 +156,7 @@ JEUX.xex2 = {
   regions: [RG("A", { f1: fXex, a: 0, b: 1, vis: "reg" }), RG("B", { f1: fHalfp, f2: fXex, a: 0, b: 1, vis: "band" })],
   leg: [
     { slot: 0, vis: "lT", sw: "o", txt: () => "tout : e/2" },
+    { slot: 1, vis: "lb2", sw: "B", txt: () => `bande : ${IN(0, 1, "(*x*^{2}/2)e^{*x*}")} = e/2 − 1` },
     { slot: 2, vis: "lD", sw: "A", txt: () => "dessous : 1" },
   ],
 };
@@ -201,7 +202,7 @@ JEUX.enc = {
   labs: [
     { x: 0.45, y: 0.42, txt: `hauteur ${ent(ENC.m)}`, vis: "cot", an: "middle", dy: 7 },
     { x: 1.62, y: 3.6, txt: `hauteur ${ent(ENC.M)}`, vis: "cot", an: "middle", dy: 7 },
-    { x: 1.0, y: 4.6, txt: `longueur ${ent(ENC.b - ENC.a)}`, vis: "cot", an: "middle", dy: 7 },
+    { x: 1.0, y: 4.6, txt: `longueur ${ent(ENC.b - ENC.a)}`, vis: "aires", an: "middle", dy: 7 },
     { x: 1.5, y: 0.42, txt: `aire ${ent(ENC.rm)}`, vis: "aires", an: "middle", dy: 7 },
     { x: 1.62, y: 2.9, txt: `aire ${ent(ENC.rM)}`, vis: "aires", an: "middle", dy: 7 },
   ],

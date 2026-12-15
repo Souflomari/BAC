@@ -176,7 +176,7 @@ export function monterPilote(root) {
           reveal: [{ p: { mv: 1, ex: 1, lb1: 1 }, d: 1800 }, { p: { mv: 0, ex: 0, lb1: 0, lb2: 1 }, d: 1300, w: 700 }],
           apres: APRES(null, (rep) => {
             const r = rep("empiler");
-            const base = `Même hauteur en chaque ${x_}, même aire : la bande vaut l’aire sous ${EX}, e − 1. Le tout vaut e. Il reste l’étage du dessous.`;
+            const base = `Même hauteur en chaque ${x_}, même aire : la bande vaut l’aire sous ${EX}, e − 1. Le tout vaut e.`;
             if (r === 0) return `${base} La bande ne monte pas en ligne droite : ${EX} se courbe sous sa corde, le trapèze la dépasse.`;
             if (r === 1) return `${base} ${EX} se courbe : la moitié droite gagne plus que la moitié gauche ne perd, le rectangle du milieu reste en dessous.`;
             return base;
@@ -188,9 +188,9 @@ export function monterPilote(root) {
         text: [{ t: `Quelle est l’aire de l’étage du dessous, ${INT(0, 1, `${x_} ${EX}`)} ?`, fort: true }],
         pari: {
           ...VF([
-            [`1 : le tout moins la bande`, true, `Oui : le dessous et la bande, ensemble, font le tout. Il reste e − (e − 1) = ${ent(T.XEX.dessous)}.`],
-            [`2e − 1 : le tout plus la bande`, false, `Tu as additionné au lieu de retrancher : le tout contient déjà la bande, et 2e − 1 ≈ ${fr(T.XEX.plus, 2)} dépasse même le tout, e ≈ ${fr(T.XEX.tout, 2)}.`, "Le dessous et la bande, ensemble, font le tout. Que reste-t-il quand on enlève la bande ?"],
-            [`e/2 : une primitive de chaque facteur, ${x_}²/2 et ${EX}`, false, `Tu as primitivé chaque facteur, comme si l’intégrale d’un produit était le produit des intégrales. Dérive (${x_}²/2)${EX} : tu ne retrouves pas ${x_} ${EX}.`, `Dérive (${x_}²/2)${EX} : retrouves-tu ${x_} ${EX} ?`],
+            [`1`, true, `Oui : le dessous et la bande, ensemble, font le tout. Il reste e − (e − 1) = ${ent(T.XEX.dessous)}.`],
+            [`2e − 1`, false, `Tu as additionné au lieu de retrancher : le tout contient déjà la bande, et 2e − 1 ≈ ${fr(T.XEX.plus, 2)} dépasse même le tout, e ≈ ${fr(T.XEX.tout, 2)}.`, "Le dessous et la bande, ensemble, font le tout. Que reste-t-il quand on enlève la bande ?"],
+            [`e/2`, false, `Tu as pris pour primitive de ${x_} ${EX} le produit des primitives, ${x_}²/2 et ${EX}, comme si une primitive d’un produit était le produit des primitives. Dérive (${x_}²/2)${EX} : tu ne retrouves pas ${x_} ${EX}.`, `Dérive (${x_}²/2)${EX} : retrouves-tu ${x_} ${EX} ?`],
           ]),
           reveal: [{ p: { lD: 1 }, d: 700 }],
           apres: { tex: [[`\\int_0^1 xe^x\\,dx=\\Big[xe^x\\Big]_0^1-\\int_0^1 e^x\\,dx=e-(e-1)=1`, `∫₀¹ x eˣ dx = [x eˣ]₀¹ − ∫₀¹ eˣ dx = e − (e − 1) = 1`]], html: "<b>L’étage du dessous : le tout, moins la bande.</b>" },
@@ -200,7 +200,7 @@ export function monterPilote(root) {
       /* ===== 3. la formule ===== */
       {
         cle: "ipp-nom", beat: 3, scene: "aire", set: A0("xex", { tt: 1, top: 1, xe: 1, reg: 1, band: 1, lT: 1, lb2: 1, lD: 1, lg: 0 }), d: 1, seq: [{ p: { lg: 1 }, d: 1, w: 200 }], sujet: "la formule d’intégration par parties",
-        text: [`${u_} et ${v_} sont dérivables sur [<i>a</i> ; <i>b</i>], ${u_}′ et ${v_}′ continues : (${u_}${v_})′ = ${u_}′${v_} + ${u_}${v_}′. On intègre de <i>a</i> à <i>b</i> : ${CR(`${u_}${v_}`, "a", "b")} = ${INT("a", "b", `${u_}′${v_}`)} + ${INT("a", "b", `${u_}${v_}′`)}.`, `Ici ${u_}(${x_}) = ${x_} et ${v_}(${x_}) = ${EX}. C’est l’[[integration-parties|intégration par parties]].`, { t: `On échange ∫ ${u_}${v_}′ contre un crochet et ∫ ${u_}′${v_}.`, fort: true, a: 0 }],
+        text: [`${u_} et ${v_} sont dérivables sur [<i>a</i> ; <i>b</i>], ${u_}′ et ${v_}′ continues : (${u_}${v_})′ = ${u_}′${v_} + ${u_}${v_}′. On intègre de <i>a</i> à <i>b</i> : ${CR(`${u_}${v_}`, "a", "b")} = ${INT("a", "b", `${u_}′${v_}`)} + ${INT("a", "b", `${u_}${v_}′`)}.`, `Ici ${u_}(${x_}) = ${x_} et ${v_}(${x_}) = ${EX}. C’est [[integration-parties|l’intégration par parties]].`, { t: `On échange ∫ ${u_}${v_}′ contre un crochet et ∫ ${u_}′${v_}.`, fort: true, a: 0 }],
         tex: [
           ["\\int_a^b u(x)\\,v'(x)\\,dx=\\Big[u(x)\\,v(x)\\Big]_a^b", "∫ₐᵇ u(x)v′(x) dx = [u(x)v(x)]ₐᵇ"],
           ["\\qquad-\\int_a^b u'(x)\\,v(x)\\,dx", "− ∫ₐᵇ u′(x)v(x) dx"],
@@ -215,7 +215,7 @@ export function monterPilote(root) {
             ["donne 1, par une intégrale plus difficile", "Pari noté. Regarde ce qui reste à intégrer."],
             ["donne un autre nombre que 1", "Pari noté. Regarde ce qui reste à intégrer."],
           ]),
-          reveal: [{ p: { top: 1 }, d: 1100 }, { p: { band: 1, lT: 1 }, d: 800 }, { p: { lD: 1 }, d: 500 }],
+          reveal: [{ p: { top: 1 }, d: 1100 }, { p: { band: 1, lT: 1, lb2: 1 }, d: 800 }, { p: { lD: 1 }, d: 500 }],
           apres: APRES(
             [[`\\int_0^1 xe^x\\,dx=\\Big[\\tfrac{x^2}{2}e^x\\Big]_0^1-\\int_0^1\\tfrac{x^2}{2}\\,e^x\\,dx`, `∫₀¹ x eˣ dx = [(x²/2)eˣ]₀¹ − ∫₀¹ (x²/2)eˣ dx`]],
             (rep) => {
@@ -260,7 +260,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             ["e − 2", true, `Oui : ∫ 2${x_} ${EX} = 2 × ∫ ${x_} ${EX}, et ∫ ${x_} ${EX} est l’étage du dessous, ${ent(T.XEX.dessous)}.`],
-            ["e − 1", false, `Tu as perdu le 2, ou gardé la bande de la partie 2 : ∫ 2${x_} ${EX} = 2 × ∫ ${x_} ${EX}, et ∫ ${x_} ${EX} vaut 1 (l’étage du dessous), pas e − 1 (la bande).`, `∫ 2${x_} ${EX} = 2 × ∫ ${x_} ${EX}, et ∫ ${x_} ${EX}, c’est l’étage du dessous de la partie 2, pas la bande. As-tu gardé le 2 ?`],
+            ["e − 1", false, `Tu as perdu le 2 : ∫ 2${x_} ${EX} = 2 × ∫ ${x_} ${EX} = 2 × 1 = 2, et non 1 : on retranche 2, pas 1.`, `∫ 2${x_} ${EX} = 2 × ∫ ${x_} ${EX}, et ∫ ${x_} ${EX}, c’est l’étage du dessous de « Défaire un produit ». As-tu gardé le 2 ?`],
             ["2 − e", false, `Tu as pris la bande, e − 1, pour l’étage du dessous : e − 2(e − 1) = 2 − e est négatif, alors que ${x_}² ${EX} est positif sur [0 ; 1].`, `${x_}² ${EX} ≥ 0 sur [0 ; 1] : son intégrale peut-elle être négative ?`],
           ]),
           reveal: [{ p: { cut: 1, c1: 1, band: 0, lb2: 0 }, d: 1300 }],
@@ -305,8 +305,8 @@ export function monterPilote(root) {
         text: [{ t: `Sur la figure, ${INT(1, "e", `${x_} · (1/${x_})`)} mesure…`, fort: true }],
         pari: {
           ...VF([
-            ["la région entre la courbe et l’axe des ordonnées", true, `Oui : ${x_} · (1/${x_}) = 1 et ∫ 1 d${x_} = e − 1, qui est l’aire de la région miroir, entre la courbe et l’axe des ordonnées.`],
-            ["la région entre la courbe et l’axe des abscisses", false, `Cette région est celle de ∫ ln ${x_} d${x_}, l’intégrale cherchée (aire 1), pas celle de l’intégrale qui reste.`, "La région sous ln, c’est ce qu’on cherche, l’aire 1. Laquelle vaut e − 1 ?"],
+            ["la région entre la courbe, l’axe des ordonnées et la droite y = 1", true, `Oui : ${x_} · (1/${x_}) = 1 et ∫ 1 d${x_} = e − 1, qui est l’aire de la région miroir, entre la courbe, l’axe des ordonnées et la droite y = 1.`],
+            ["la région entre la courbe, l’axe des abscisses et la droite x = e", false, `Cette région est celle de ∫ ln ${x_} d${x_}, l’intégrale cherchée (aire 1), pas celle de l’intégrale qui reste.`, "La région sous ln, c’est ce qu’on cherche, l’aire 1. Laquelle vaut e − 1 ?"],
             ["la région entre les deux axes, la droite x = e et la droite y = 1", false, `Cette région est le rectangle de côtés e et 1 : son aire est le crochet [${x_} ln ${x_}], pas l’intégrale qui reste.`, `Le crochet [${x_} ln ${x_}]<sub>1</sub><sup>e</sup> vaut e × 1 : quelle région a pour côtés e et 1 ? Qu’en retranche-t-on ?`],
           ]),
           reveal: [{ p: { lr: 1, lm: 1, ls: 1 }, d: 800 }],
@@ -317,7 +317,7 @@ export function monterPilote(root) {
       /* ===== 6. sans primitive ===== */
       {
         cle: "encadrer-pari", beat: 6, scene: "aire", set: A0("enc", { tt: 0, reg: 1 }), d: 1, sujet: "encadrer une intégrale sans primitive",
-        text: [`Ta table ne donne aucune primitive de ${f_}. Sur [0 ; 2], ${f_} décroît de ${f_}(0) = ${ent(T.ENC.f0)} à ${f_}(2) = ${ent(T.ENC.f2)}.`, { t: `Sans primitive, K = ${INT(0, 2, `${f_}(${x_})`)}…`, fort: true }],
+        text: [`En PC et SVT, aucune formule du programme ne donne de primitive de ${f_}. Sur [0 ; 2], ${f_} décroît de ${f_}(0) = ${ent(T.ENC.f0)} à ${f_}(2) = ${ent(T.ENC.f2)}.`, { t: `Sans primitive, K = ${INT(0, 2, `${f_}(${x_})`)}…`, fort: true }],
         pari: {
           ...BET([
             ["ne s’encadre pas non plus", "Pari noté. Regarde."],
@@ -329,7 +329,7 @@ export function monterPilote(root) {
             [["m\\le f(x)\\le M\\ \\text{sur }[a\\,;b]\\quad(a\\le b)", "m ≤ f(x) ≤ M sur [a ; b] (a ≤ b)"], ["\\Longrightarrow\\ m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)", "⟹ m(b − a) ≤ ∫ₐᵇ f(x) dx ≤ M(b − a)"]],
             (rep) => {
               const r = rep("encadrer-pari");
-              const base = `Encadrer : c’est l’ordre appliqué aux constantes <i>m</i> et <i>M</i> : ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>m</i> d${x_} = <i>m</i>(<i>b</i> − <i>a</i>). On l’appelle l’[[inegalite-moyenne|inégalité de la moyenne]].`;
+              const base = `Encadrer : c’est l’ordre appliqué aux constantes <i>m</i> et <i>M</i> : ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>m</i> d${x_} = <i>m</i>(<i>b</i> − <i>a</i>). On l’appelle [[inegalite-moyenne|l’inégalité de la moyenne]].`;
               if (r === 0) return `Pas de valeur exacte ici, mais deux rectangles qui la coincent. ${base}`;
               if (r === 1) return `Ce serait l’aire sous la corde ; en 1, la courbe passe dessous : ${fracTxt(T.ENC.f1)} contre ${ent(T.ENC.c1)}. ${base}`;
               return base;
@@ -341,9 +341,9 @@ export function monterPilote(root) {
         text: [{ t: "L’inégalité de la moyenne donne…", fort: true }],
         pari: {
           ...VF([
-            [`${ent(T.ENC.rm)} ≤ K ≤ ${ent(T.ENC.rM)} : ${f_} est entre ${ent(T.ENC.m)} et ${ent(T.ENC.M)}, sur une longueur ${ent(T.ENC.b - T.ENC.a)}`, true, `Oui : ${ent(T.ENC.m)} × ${ent(T.ENC.b - T.ENC.a)} ≤ K ≤ ${ent(T.ENC.M)} × ${ent(T.ENC.b - T.ENC.a)}.`],
-            [`${ent(T.ENC.m)} ≤ K ≤ ${ent(T.ENC.M)} : ${f_} est entre ${ent(T.ENC.m)} et ${ent(T.ENC.M)}`, false, `Tu as gardé les hauteurs sans la longueur : ∫ ${ent(T.ENC.m)} d${x_} vaut ${ent(T.ENC.m)}(<i>b</i> − <i>a</i>), pas ${ent(T.ENC.m)}. L’encadrement ${ent(T.ENC.m)} ≤ K ≤ ${ent(T.ENC.M)} est même faux : K ≈ ${fr(T.ENC.K, 2)}.`, `∫₀² 1 d${x_} vaut-il 1 ?`],
-            [`0 ≤ K ≤ ${ent(T.ENC.M - T.ENC.m)} : ${x_} est entre 0 et 2, sur une longueur ${ent(T.ENC.b - T.ENC.a)}`, false, `Tu as pris les bornes de ${x_} comme encadrement de ${f_}(${x_}) : <i>m</i> et <i>M</i> encadrent ${f_}(${x_}), pas ${x_}. Et 0 ≤ K ≤ ${ent(T.ENC.M - T.ENC.m)} est faux : K ≈ ${fr(T.ENC.K, 2)}.`, `<i>m</i> et <i>M</i> encadrent ${f_}(${x_}), ou ${x_} ?`],
+            [`${ent(T.ENC.rm)} ≤ K ≤ ${ent(T.ENC.rM)}`, true, `Oui : ${ent(T.ENC.m)} × ${ent(T.ENC.b - T.ENC.a)} ≤ K ≤ ${ent(T.ENC.M)} × ${ent(T.ENC.b - T.ENC.a)}.`],
+            [`${ent(T.ENC.m)} ≤ K ≤ ${ent(T.ENC.M)}`, false, `Tu as gardé les hauteurs sans la longueur : ∫ ${ent(T.ENC.m)} d${x_} vaut ${ent(T.ENC.m)}(<i>b</i> − <i>a</i>), pas ${ent(T.ENC.m)}. L’encadrement ${ent(T.ENC.m)} ≤ K ≤ ${ent(T.ENC.M)} est même faux : K ≈ ${fr(T.ENC.K, 2)}.`, `∫₀² 1 d${x_} vaut-il 1 ?`],
+            [`${ent(T.ENC.haut0)} ≤ K ≤ ${ent(T.ENC.hautB)}`, false, `Tu as pris les bornes de ${x_} comme encadrement de ${f_}(${x_}) : <i>m</i> et <i>M</i> encadrent ${f_}(${x_}), pas ${x_}. Et ${ent(T.ENC.haut0)} ≤ K ≤ ${ent(T.ENC.hautB)} est faux : K ≈ ${fr(T.ENC.K, 2)}.`, `<i>m</i> et <i>M</i> encadrent ${f_}(${x_}), ou ${x_} ?`],
           ]),
           reveal: [{ p: { aires: 1 }, d: 700 }],
           apres: { html: `K ≈ ${fr(T.ENC.K, 2)} (calcul de la leçon) : entre ${ent(T.ENC.rm)} et ${ent(T.ENC.rM)}.` },
@@ -428,7 +428,7 @@ export function monterPilote(root) {
             [`${PIF(T.RAC.sansCarre / T.PI)} u.v.`, false, `Tu as oublié le carré : π ∫ √${x_} d${x_} = ${PIF(T.RAC.sansCarre / T.PI)} intègre le rayon ${f_}(${x_}), alors que la tranche a pour aire π ${f_}(${x_})².`, `La tranche a pour aire π ${f_}(${x_})². Où est le carré ?`],
             [`${ent(T.RAC.sansPi)} u.v.`, false, `Tu as perdu π : la tranche est un disque d’aire π ${f_}(${x_})², et π reste devant l’intégrale.`, `La tranche a pour aire π ${f_}(${x_})² : où est passé π ?`],
           ]),
-          apres: { tex: [[`V=\\pi\\int_0^4(\\sqrt x)^2\\,dx=\\pi\\int_0^4x\\,dx`, "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx"], [`=\\pi\\Big[\\dfrac{x^2}{2}\\Big]_0^4=${TN(T.RAC.k)}\\pi\\ \\text{u.v.}`, `= π [x²/2]₀⁴ = ${ent(T.RAC.k)}π u.v.`]], html: "Le carré fait disparaître la racine." },
+          apres: { tex: [[`V=\\pi\\int_0^4(\\sqrt x)^2\\,dx=\\pi\\int_0^4x\\,dx`, "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx"], [`=\\pi\\Big[\\dfrac{x^2}{2}\\Big]_0^4=${TN(T.RAC.k, 0)}\\pi\\ \\text{u.v.}`, `= π [x²/2]₀⁴ = ${ent(T.RAC.k)}π u.v.`]], html: "Le carré fait disparaître la racine." },
         },
       },
       {
@@ -553,7 +553,7 @@ export function monterPilote(root) {
             [`= ${CR(`(${x_}²/2)(ln ${x_})²`, 1, "e")} − ${INT(1, "e", `2${x_} ln ${x_}`)}`, false, `Tu as perdu le 1/2 en simplifiant : (${x_}²/2) × (2 ln ${x_} / ${x_}) = ${x_} ln ${x_}, pas 2${x_} ln ${x_}.`, `(2 ln ${x_} / ${x_}) × (${x_}²/2) : simplifie.`],
             [`= ${CR(`(${x_}²/2)(ln ${x_})²`, 1, "e")} + ${INT(1, "e", `${x_} ln ${x_}`)}`, false, `Tu as additionné : la formule retranche l’intégrale qui reste.`, "Le crochet moins, ou plus ?"],
           ]),
-          apres: { tex: [[`=\\dfrac{e^2}{2}-\\dfrac{1+e^2}{4}`, "= e²/2 − (1 + e²)/4"], [`=\\dfrac{e^2-1}{4}`, "= (e² − 1)/4"]], html: `La seconde intégration est celle du bac 2021 : ∫₁^e ${x_} ln ${x_} d${x_} = (1 + e²)/4. Donc ${nw("(e² − 1)/4")} ≈ ${fr(T.SMD.val, 2)}.` },
+          apres: { tex: [[`=\\dfrac{e^2}{2}-\\dfrac{1+e^2}{4}`, "= e²/2 − (1 + e²)/4"], [`=\\dfrac{e^2-1}{4}`, "= (e² − 1)/4"]], html: `La seconde intégration est celle du bac 2021 : ${INT(1, "e", `${x_} ln ${x_}`)} = (1 + e²)/4. Donc ${nw("(e² − 1)/4")} ≈ ${fr(T.SMD.val, 2)}.` },
         },
       },
       {
@@ -664,7 +664,7 @@ export function monterPilote(root) {
       const Vs = STEPS.filter((s) => s.verifie), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
       const r = (k) => ctx.rep(k), paris = [];
       if (r("ln-pari") != null) paris.push(r("ln-pari") === 2 ? "tu avais vu qu’une autre région donne l’aire sous ln" : "l’aire sous ln par une autre région t’a surpris");
-      if (r("choix-pari") != null) paris.push(r("choix-pari") === 1 ? "tu avais vu que le résultat ne change pas, seul le chemin" : "le résultat avec l’autre choix t’a surpris");
+      if (r("choix-pari") != null) paris.push(r("choix-pari") === 1 ? "tu avais vu que le résultat ne change pas, seul le chemin" : r("choix-pari") === 0 ? "le chemin plus difficile avec l’autre choix t’a surpris" : "le résultat avec l’autre choix t’a surpris");
       if (r("haytham") != null) paris.push(r("haytham") === 2 ? "tu avais vu que le solide occupe moins que les 2/3" : "la part du solide t’a surpris");
       const ligne = `« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${Q[i][1]} : ${Q[i][2]}</li>`).join("")

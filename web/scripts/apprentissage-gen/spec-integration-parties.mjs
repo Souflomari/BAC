@@ -4,7 +4,7 @@ import { entete } from "./entete.mjs";
 const R = (id) => `ipp.${id}`;
 const SG = "signe de la formule : un + à la place du −";
 const CS = "crochet seul : l’intégrale qui reste oubliée";
-const FX = "primitive de e^{kx} prise égale à e^{kx}";
+const FX = "l’exponentielle prise pour sa propre primitive";
 export default {
   nom: "INTEGRATION_PARTIES", matiere: "maths", entete: entete("integration-parties", 8, false),
   nouvelles: [],
@@ -67,9 +67,11 @@ export default {
       "ln 1 lu 1": R("valeur-aux-bornes-mal-lue"),
       [CS]: R("crochet-seul"),
       "borne du bas oubliée dans le crochet": R("valeur-aux-bornes-mal-lue"),
+      "F(a) − F(b)": R("bornes-echangees"),
     },
     "ipp-double": {
       "signe à la seconde intégration": R("signe-oppose"),
+      "signe à la première intégration": R("signe-oppose"),
       "facteur 2 perdu à la première": R("coefficient-perdu"),
       "facteur 1/2 perdu en simplifiant": R("simplification-perdue"),
       "arrêt après la première intégration": R("crochet-seul"),
@@ -95,12 +97,15 @@ export default {
       "l’intégrale rendue sans π": R("volume-sans-pi"),
       "le carré posé sur l’intégrale": R("volume-carre-sur-integrale"),
       "u.v. → cm³ avec k² ou k au lieu de k³": R("volume-unite-k"),
+      "volume laissé en u.v.": R("volume-unite-k"),
     },
     "volume-ipp": {
       "le rayon n’est pas élevé au carré": R("volume-sans-carre"),
       "l’intégrale rendue sans π": R("volume-sans-pi"),
       [SG]: R("signe-oppose"),
       [CS]: R("crochet-seul"),
+      "F(a) − F(b)": R("bornes-echangees"),
+      "crochet oublié : l’intégrale qui reste seule": "i",
       "u.v. → cm³ avec k² ou k au lieu de k³": R("volume-unite-k"),
     },
   },

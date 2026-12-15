@@ -157,7 +157,9 @@ ENC.c1 = (ENC.f0 + ENC.f2) / 2;                                      // 3 : la c
 if (!(ENC.f0 === ENC.M && ENC.f2 === ENC.m)) throw new Error("integration-parties-outils : f décroît de 5 à 1 sur [0 ; 2]");
 if (!(ENC.rm < ENC.K && ENC.K < ENC.rM && ENC.K < ENC.corde)) throw new Error("integration-parties-outils : 2 < K < 6");
 // les deux leurres de moyenne-ineg concluent faux : « 1 ≤ K ≤ 5 » et « 0 ≤ K ≤ 4 »
-if (!(ENC.K > 5 && ENC.K > 4)) throw new Error("integration-parties-outils : K doit dépasser 5, sinon un leurre conclut vrai");
+ENC.haut0 = ENC.a * (ENC.b - ENC.a);                                  // 0 : le leurre « bornes de x », a(b − a)
+ENC.hautB = ENC.b * (ENC.b - ENC.a);                                  // 4 : b(b − a)
+if (!(ENC.K > 5 && ENC.K > ENC.hautB)) throw new Error("integration-parties-outils : K doit dépasser 5, sinon un leurre conclut vrai");
 export const RAP = { a: 1, b: 5 };                                   // le rappel : la région sous x e^{−x}
 verifie("∫₀¹ x e^{−x} dx", simpson(fXemx, 0, 1), 1 - 2 / E);
 
