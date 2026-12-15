@@ -74,7 +74,8 @@ scene("onde", {
     this.leg = [0, 1, 2, 3].map(() => fx(g, 0, 204, "", "t-lab2 s-ink", "start"));
     const cg = E("g", { "clip-path": "url(#c3-clip-onde)" }, g);
     this.asyL = E("line", { x1: PL.x0, x2: PL.x1, y1: Y(ASY.v), y2: Y(ASY.v), class: "k-ink", "stroke-width": 2.4, "stroke-dasharray": "9 8" }, cg);
-    this.asyT = fx(g, PL.x1, Y(ASY.v) - 12, ASY.txt, "t-lab s-ink", "end");
+    // au creux de la courbe (x = π/2) : elle y reste sous la droite sur plus de la moitié de la période, l'étiquette n'est jamais traversée
+    this.asyT = fx(g, X(Math.PI / 2), Y(ASY.v) - 12, ASY.txt, "t-lab s-ink c3-halo", "middle");
     this.cv = ["A", "B", "C", "S"].map(() => E("path", { class: "k-ink nofill", "stroke-width": 3.4, "stroke-linejoin": "round", "stroke-linecap": "round" }, cg));
   },
   render() {
@@ -93,15 +94,15 @@ scene("onde", {
       if (d) c.setAttribute("stroke-dasharray", i === 2 ? "10 7" : ""); else c.setAttribute("stroke-dasharray", "");
     });
     // la légende : le nom de chaque courbe tracée, à la suite
-    let x = 124;
+    let x = 112;
     sl.forEach(([k, f, dim], i) => {
       const fn = FN[k], on = fn && f > 0.5, t = this.leg[i];
       setFx(t, on ? fn.nom : ""); t.setAttribute("class", `t-lab2 ${i === 3 ? "s-a" : dim || (fn && fn.dim) ? "s-dim" : "s-ink"}`);
       const ln = this.lgl[i], cv = this.cv[i];
       ln.setAttribute("class", cv.getAttribute("class").replace(" nofill", "")); ln.setAttribute("stroke-width", cv.getAttribute("stroke-width")); ln.setAttribute("stroke-dasharray", cv.getAttribute("stroke-dasharray") || "");
-      ln.setAttribute("x1", fix(x)); ln.setAttribute("x2", fix(x + 40)); show(ln, on ? 1 : 0);
-      t.setAttribute("x", fix(x + 52)); show(t, on ? 1 : 0);
-      if (on) x += 52 + sans(fn.nom).length * 14.5 + 50;
+      ln.setAttribute("x1", fix(x)); ln.setAttribute("x2", fix(x + 30)); show(ln, on ? 1 : 0);
+      t.setAttribute("x", fix(x + 40)); show(t, on ? 1 : 0);
+      if (on) x += 40 + sans(fn.nom).length * 14.5 + 34;
     });
     // les lectures
     const lk = p.n > 0 ? kA : p.lk, L = PER[lk];

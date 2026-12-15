@@ -250,8 +250,8 @@ export default {
     ],
     "bac-demi": [
       "C_LIRE",
-      "-",
       "cin.echelle-carreau",
+      "-",
       "cin.demi-moitie-duree"
     ],
     "bac-v": [

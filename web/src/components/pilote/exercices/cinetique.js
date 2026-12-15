@@ -187,12 +187,10 @@ export const EXERCICES = [
               { t: "A et B", fb: "Dans A et B, c’est la concentration qui change, pas la température.", erreur: "facteur confondu" }], "isoler un facteur cinétique"),
           qcm(h, "Que conclus-tu en comparant B et C ?", `À ${T1} °C, la transformation va plus vite : la température est un facteur cinétique.`,
             [{ t: `À ${T1} °C, la transformation va plus lentement : la température est un facteur cinétique.`, fb: `La durée est plus courte (${C.dur} s contre ${B.dur} s) : la transformation va plus vite quand la température monte.`, erreur: "facteur actionné dans le mauvais sens" },
-              { t: `À ${T1} °C, la transformation va plus vite : la concentration est un facteur cinétique.`, fb: `Dans B et C la concentration est la même (${fcs(bigC)}) : seule la température change, c’est donc elle qui agit.`, erreur: "facteur confondu" },
               { t: `À ${T1} °C, il se forme plus de diiode au final : la température est un facteur cinétique.`, fb: "La quantité maximale de diiode dépend du réactif limitant : pour une transformation totale, la température ne la change pas.", erreur: "x_max d’une transformation totale changé par la température" }], "le sens d’un facteur cinétique"),
           qcm(h, "Entre A et B, la concentration est multipliée. Qu’écris-tu ?", `La durée passe de ${A.dur} s à ${B.dur} s : la concentration est un facteur cinétique, la transformation va plus vite.`,
-            [{ t: `La durée passe de ${A.dur} s à ${C.dur} s : la concentration est un facteur cinétique, la transformation va plus vite.`, fb: "A et C diffèrent par la température et par la concentration : on ne peut pas attribuer le changement à la concentration seule. Compare A et B.", erreur: "variable non isolée" },
-              { t: `La durée passe de ${A.dur} s à ${B.dur} s : la concentration n’a pas d’effet.`, fb: "Une durée qui change quand seule la concentration change prouve son effet.", erreur: "facteur sans effet" },
-              { t: `La durée passe de ${A.dur} s à ${B.dur} s : la transformation va plus lentement.`, fb: "Une durée plus courte, c’est une transformation plus rapide.", erreur: "facteur actionné dans le mauvais sens" }], "isoler un facteur cinétique"),
+            [{ t: `La durée passe de ${A.dur} s à ${B.dur} s : la concentration n’a pas d’effet, la transformation va aussi vite.`, fb: "Une durée qui change quand seule la concentration change prouve son effet.", erreur: "facteur sans effet" },
+              { t: `La durée passe de ${A.dur} s à ${B.dur} s : la concentration est un facteur cinétique, la transformation va plus lentement.`, fb: "Une durée plus courte, c’est une transformation plus rapide.", erreur: "facteur actionné dans le mauvais sens" }], "isoler un facteur cinétique"),
         ],
         correction: [
           { t: `B et C ont la même concentration (${fcs(bigC)}) ; seule la température change, de ${T0} °C à ${T1} °C.` },
@@ -229,17 +227,17 @@ export const EXERCICES = [
         { v: 2 * xm, fb: "Le facteur ½ du thiosulfate est oublié dans $n(\\mathrm{I_2})$ : le résultat est deux fois trop grand.", erreur: "½ du thiosulfate oublié" },
       ]);
       return {
-        enonce: `<p>On suit la formation du diiode dans un mélange de volume $V=${V}\\ \\mathrm{mL}$. À une date $t$, on prélève $V_p=${frTex(Vp, 1)}\\ \\mathrm{mL}$ de ce mélange, qu’on verse dans de l’eau glacée, puis on dose le diiode par du thiosulfate de sodium de concentration $C_2=${num(C2, 2)}\\ \\mathrm{mol\\cdot L^{-1}}$. L’équivalence est atteinte pour $V_E=${frTex(VE, 1)}\\ \\mathrm{mL}$.</p><p>$\\mathrm{I_2}+2\\,\\mathrm{S_2O_3^{2-}}\\longrightarrow 2\\,\\mathrm{I^-}+\\mathrm{S_4O_6^{2-}}$</p>`,
+        enonce: `<p>On suit la formation du diiode $\\mathrm{I_2}$ dans un mélange de volume $V=${V}\\ \\mathrm{mL}$, par la réaction d’équation $\\mathrm{H_2O_2}+2\\,\\mathrm{I^-}+2\\,\\mathrm{H_3O^+}\\longrightarrow \\mathrm{I_2}+4\\,\\mathrm{H_2O}$ ; à l’état initial, $x=0$. À une date $t$, on prélève $V_p=${frTex(Vp, 1)}\\ \\mathrm{mL}$ de ce mélange, qu’on verse dans de l’eau glacée, puis on dose le diiode par du thiosulfate de sodium de concentration $C_2=${num(C2, 2)}\\ \\mathrm{mol\\cdot L^{-1}}$. L’équivalence est atteinte pour $V_E=${frTex(VE, 1)}\\ \\mathrm{mL}$.</p><p>$\\mathrm{I_2}+2\\,\\mathrm{S_2O_3^{2-}}\\longrightarrow 2\\,\\mathrm{I^-}+\\mathrm{S_4O_6^{2-}}$</p>`,
         questions: [
-          qcm(h, "Pourquoi verse-t-on le prélèvement dans l’eau glacée ?", "Pour ralentir assez la réaction pendant le dosage",
-            [{ t: "Pour détruire l’eau oxygénée qui reste", fb: "Le froid ne détruit pas les réactifs : il ralentit seulement la réaction.", erreur: "le froid détruit les réactifs" },
-              { t: "Pour arrêter définitivement la réaction", fb: "Une réaction lente n’est pas arrêtée : elle continue, assez lentement pour qu’on puisse doser.", erreur: "lente prise pour arrêtée" }], "le rôle de la trempe"),
+          qcm(h, "Pourquoi verse-t-on le prélèvement dans l’eau glacée ?", "Pour ralentir la réaction pendant le dosage",
+            [{ t: "Pour détruire l’eau oxygénée encore présente", fb: "Le froid ne détruit pas les réactifs : il ralentit seulement la réaction.", erreur: "le froid détruit les réactifs" },
+              { t: "Pour arrêter la réaction de façon définitive", fb: "Une réaction lente n’est pas arrêtée : elle continue, assez lentement pour qu’on puisse doser.", erreur: "lente prise pour arrêtée" }], "le rôle de la trempe"),
           { type: "nombre", q: "Quelle est la quantité de diiode $n(\\mathrm{I_2})$ dans le prélèvement ?", reponse: n, tol: TOL, unite: "mol", indice: "À l’équivalence, $n(\\mathrm{S_2O_3^{2-}})_{\\text{versé}}=2\\,n(\\mathrm{I_2})$.", pieges: nT, sujet: "n(I₂) à l’équivalence" },
           { type: "nombre", q: "Quel est l’avancement $x$ à la date du prélèvement, dans tout le mélange ?", reponse: xm, tol: TOL, unite: "mmol", indice: "$x=n(\\mathrm{I_2})$ dans le mélange entier.", pieges: xT, sujet: "x = n(I₂) dans tout le mélange" },
         ],
         correction: [
           { tex: `n(${m("I_2")})=\\dfrac{C_2\\,V_E}{2}=\\dfrac{${num(C2, 2)}\\times ${frTex(VE, 1)}\\times 10^{-3}}{2}=${num(n, 3)}\\ ${m("mol")}`, r: "le thiosulfate versé vaut deux fois $n(\\mathrm{I_2})$, et $V_E$ est converti en litres" },
-          { tex: `x=n(${m("I_2")})\\times\\dfrac{V}{V_p}=${num(n, 3)}\\times\\dfrac{${V}}{${frTex(Vp, 1)}}=${num(x, 3)}\\ ${m("mol")}=${num(xm, 3)}\\ ${m("mmol")}`, r: "le prélèvement est une fraction $V_p/V$ du mélange" },
+          { tex: `x=n(${m("I_2")})\\times\\dfrac{V}{V_p}=${num(n, 3)}\\times\\dfrac{${V}}{${frTex(Vp, 1)}}=${num(x, 3)}\\ ${m("mol")}=${num(xm, 3)}\\ ${m("mmol")}`, r: "le prélèvement est une fraction $V_p/V$ du mélange, et l’équation donne $x=n(\\mathrm{I_2})$ : le coefficient de $\\mathrm{I_2}$ est 1" },
         ],
       };
     },
@@ -357,7 +355,7 @@ export const EXERCICES = [
       ]);
       const sdT = pieges(sd, TOL, [
         { v: s0 / 2, fb: "Tu as pris $\\sigma_0/2$. $\\sigma$ ne tombe pas à zéro : $t_{1/2}$ se lit à mi-chemin entre $\\sigma_0$ et $\\sigma_f$.", erreur: "σ₀/2 lu à la place de σ(t½)" },
-        { v: (k * xf) / 2, fb: `Tu as calculé ${k}·$x$ seulement : c’est la variation de $\\sigma$, pas $\\sigma$.`, erreur: "variation seule prise pour σ" },
+        { v: (k * xf) / 2, fb: `Tu as calculé $${k}\\,x$ seulement : c’est la variation de $\\sigma$, pas $\\sigma$.`, erreur: "variation seule prise pour σ" },
         { v: sf, fb: "Tu as mis $x_f$ dans la formule. À $t_{1/2}$, $x$ vaut seulement $x_f/2$.", erreur: "x_f pris à la place de x_f/2" },
       ]);
       return {
@@ -405,9 +403,9 @@ export const EXERCICES = [
         enonce: `<p>On suit la dégradation d’une substance dans un volume $V=${V}\\ \\mathrm{mL}$. La droite (T) est la tangente à la courbe $x(t)$ en $t_1=${t1}\\ \\mathrm{h}$ ; le point marqué est son point de contact. La transformation est totale.</p>${fig}<p>a- La concentration initiale des réactifs est un facteur cinétique.<br>b- L’évolution d’un système est toujours terminée au bout de $2\\,t_{1/2}$.<br>c- La température est un facteur cinétique.</p>`,
         questions: [
           qcm(h, "Quelle ligne donne les bonnes réponses (vrai ou faux) pour a, b et c ?", L("vrai", "faux", "vrai"),
-            [{ t: L("vrai", "vrai", "vrai"), fb: `L’affirmation b est fausse : sur cette courbe, à $2\\,t_{1/2}$, $x$ n’atteint que ${p2} % de $x_f$.`, erreur: "transformation jugée terminée à 2 t½" },
-              { t: L("faux", "faux", "vrai"), fb: "La concentration des réactifs est bien un facteur cinétique : a est vrai.", erreur: "concentration niée comme facteur cinétique" },
-              { t: L("vrai", "faux", "faux"), fb: "La température est un facteur cinétique : c est vrai.", erreur: "température niée comme facteur cinétique" }], "vrai ou faux sur les facteurs et t_{1/2}"),
+            [{ t: L("vrai", "vrai", "faux"), fb: `L’affirmation b est fausse : sur cette courbe, à $2\\,t_{1/2}$, $x$ n’atteint que ${p2} % de $x_f$. L’affirmation c est vraie : la température est un facteur cinétique.`, erreur: "transformation jugée terminée à 2 t½" },
+              { t: L("faux", "vrai", "vrai"), fb: `L’affirmation a est vraie : la concentration des réactifs est un facteur cinétique. L’affirmation b est fausse : à $2\\,t_{1/2}$, $x$ n’atteint que ${p2} % de $x_f$.`, erreur: "concentration niée comme facteur cinétique" },
+              { t: L("faux", "faux", "faux"), fb: "Les affirmations a et c sont vraies : la concentration des réactifs et la température sont des facteurs cinétiques.", erreur: "température niée comme facteur cinétique" }], "vrai ou faux sur les facteurs et t_{1/2}"),
           { type: "nombre", q: "Détermine graphiquement $t_{1/2}$, en heures.", reponse: td, tol: LU, unite: "h", indice: "Lis d’abord $x_f$ sur le palier, puis l’abscisse du point de la courbe où $x=x_f/2$.", pieges: tT, sujet: "lire t_{1/2}" },
           { type: "nombre", q: "Détermine la vitesse volumique de réaction à $t_1$, en $\\mathrm{mmol\\cdot L^{-1}\\cdot h^{-1}}$.", reponse: v, tol: LU, unite: "mmol·L⁻¹·h⁻¹", indice: "$v=\\dfrac{1}{V}\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ : choisis deux points éloignés de la droite (T), lis leurs coordonnées ; la pente vaut $\\Delta x/\\Delta t$ ; divise par $V$ en litres.", pieges: vT, sujet: "v à t₁" },
         ],
@@ -436,10 +434,10 @@ export const EXERCICES = [
             { t: "Ils sont moins nombreux : trop rapides, les entités ne réagissent plus", fb: "Plus d’énergie, c’est plus de chocs efficaces, pas moins.", erreur: "trop rapides, les entités ne réagiraient plus" }], "chocs efficaces et température")
         : qcm(h, "À température égale, on double la concentration d’un réactif. Que deviennent les chocs efficaces par seconde ?", "Ils sont plus nombreux : les entités se rencontrent plus souvent",
           [{ t: "Ils sont aussi nombreux : la part de chocs efficaces ne change pas", fb: "La part efficace ne change pas, mais il y a plus de chocs en tout : les chocs efficaces sont plus nombreux.", erreur: "température et concentration confondues" },
-            { t: "Ils sont plus nombreux, car chaque choc a plus d’énergie", fb: "La concentration ne change pas l’énergie de chaque choc : elle change le nombre de rencontres.", erreur: "température et concentration confondues" }], "chocs efficaces et concentration");
-      const q2 = qcm(h, "Un choc entre deux entités réactives fait-il toujours réagir ?", "Non : seul un choc assez énergétique est efficace",
-        [{ t: "Oui : toute rencontre entre entités réactives fait réagir", fb: "La plupart des chocs ne sont pas efficaces : il faut assez d’énergie.", erreur: "tout choc fait réagir" },
-          { t: "Non : seul un choc à basse température est efficace", fb: "C’est à température élevée qu’il y a le plus de chocs efficaces : les entités ont plus d’énergie.", erreur: "choc efficace lié au froid" }], "tous les chocs ne sont pas efficaces");
+            { t: "Chaque choc a plus d’énergie : les chocs efficaces sont plus nombreux", fb: "La concentration ne change pas l’énergie de chaque choc : elle change le nombre de rencontres.", erreur: "température et concentration confondues" }], "chocs efficaces et concentration");
+      const q2 = qcm(h, "Qu’est-ce qui rend efficace un choc entre deux entités réactives ?", "Les entités qui se heurtent ont assez d’énergie",
+        [{ t: "Les entités qui se heurtent sont toutes deux réactives", fb: "La plupart des chocs entre entités réactives ne sont pas efficaces : il faut assez d’énergie.", erreur: "tout choc fait réagir" },
+          { t: "Les entités qui se heurtent sont à basse température", fb: "C’est à température élevée qu’il y a le plus de chocs efficaces : les entités ont plus d’énergie.", erreur: "choc efficace lié au froid" }], "tous les chocs ne sont pas efficaces");
       return {
         enonce: "<p>Dans un mélange de réactifs, une réaction se fait par des chocs entre entités. Un choc qui fait réagir les entités est un choc efficace.</p>",
         questions: [q1, q2],

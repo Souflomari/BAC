@@ -98,7 +98,6 @@ export default {
       "crêtes comptées au lieu des intervalles": L("calcul-relations"),
     },
     "per-dispersif": {
-      "dispersif pris pour amortissant": L("disp-attenue"),
       "la fréquence change dans un milieu dispersif": L("disp-frequence-change"),
       "v constante du milieu, quelle que soit N": L("disp-v-constante"),
       "longueur d’onde qui change prise pour dispersion": L("disp-v-constante"),

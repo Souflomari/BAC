@@ -19,7 +19,7 @@ import { monterLecon } from "./noyau";
 import {
   fr, TN, outilsOnde, V, H, T_MONTEE, DUREE_BOSSE, LONGUEUR_BOSSE, RALENTI, EXAG, X_RUBAN, RUBAN_DEB, RUBAN_FIN,
   OU, V_LUE, V_FAUX_BORNES, V_FAUX_INVERSE, V_RUBAN, V_RUBAN_CM, PREM, TAU_C, FILM, GLISSE, RAPPEL, PHOTO, SENS,
-  LONG, V_EAU, V_AIR, FOIS, esp, BANC, SONDE, S22, S24, COPIE_Q1, SAV, debut,
+  LONG, V_EAU, V_AIR, FOIS, esp, BANC, SONDE, S22, S24, COPIE_Q1, SAV, debut, CANON,
 } from "./ondes-progressives-outils";
 import { scenesA, DEF } from "./ondes-progressives-scenes-a";
 import { scenesB, DEFB } from "./ondes-progressives-scenes-b";
@@ -93,7 +93,7 @@ return monterLecon(root, (ctx) => {
     .split(/(<[^>]+>|\[\[[^\]]*\]\])/)
     .map((p, i) => (i % 2 ? p : conv(p)))
     .join("")
-    .replace(/<\/i>(?= )/g, "</i>\u200a"));   // la lettre italique avale l’espace qui la suit (écrit en *x* ou en <i>x</i>) : une espace très fine en plus
+    .replace(/<\/i>(?= |<\/span> )/g, "</i>\u200a"));   // la lettre italique avale l’espace qui la suit (écrit en *x* ou en <i>x</i>) : une espace très fine en plus
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
   const saut = (cle, vers, oui, non) => ({
@@ -104,12 +104,14 @@ return monterLecon(root, (ctx) => {
     },
   });
   const copie = (...l) => `<div class="op-copie">${l.map((x) => `<p>${x}</p>`).join("")}</div>`;
+  /** l'énoncé cité, dans un bloc qui se replie : sur l'écran large, il est replié (la question et ses options tiennent sans défilement) ; au téléphone, ouvert (la page défile) */
+  const enonce = (...l) => `<details class="op-enonce"${typeof matchMedia === "function" && matchMedia("(max-width: 899px)").matches ? " open" : ""}><summary>L’énoncé du sujet</summary>${copie(...l)}</details>`;
   const mat = (tex, alt) => `<span class="m" data-tex="${String(tex).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">${alt}</span>`;
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
 
   const CO = (o) => ({ ...DEF, ...o });
   const CB = (o) => ({ ...DEFB, ...o });
-  const subV = `v = ${vS} ${sv(um)}`;
+  const subV = `*v* = ${vS} ${sv(um)}`;
 
   /* ---------- les 12 parties (32 étapes) ---------- */
   const BEATS = [
@@ -148,7 +150,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 1. L'énigme (1 étape) ===== */
-    { cle: "ruban-pari", beat: 1, scene: "corde", set: CO({ tit: "Une secousse", sub: `corde de ${fr(4, 1)} m · ruban à ${fr(X_RUBAN, 2)} m`, rub: [{ x: X_RUBAN, l: "" }] }),
+    { cle: "ruban-pari", beat: 1, scene: "corde", set: CO({ tit: "Une secousse", sub: `corde de ${fr(LONG, 1)} m · ruban à ${fr(X_RUBAN, 2)} m`, rub: [{ x: X_RUBAN, l: "" }] }),
       text: ["La main donne une seule secousse : elle monte, puis redescend.", "La bosse part le long de la corde."],
       pari: {
         label: "Après le passage de la bosse, le ruban…",
@@ -169,7 +171,7 @@ return monterLecon(root, (ctx) => {
         reveal: [{ p: { t: 1.3 }, d: 5200 }],
         ...VF([
           ["une perturbation, et de l’énergie", true, "Oui : la perturbation arrive au bout et soulève la perle, ce qui demande de l’énergie."],
-          ["de la matière, et de l’énergie", false, "Tu penses que la corde se déplace jusqu’au bout. Le ruban est resté à sa place : la matière ne voyage pas.", "Qu’est devenu le ruban de l’énigme après le passage de la bosse ?"],
+          ["de la matière, sans énergie", false, "Tu penses que la corde se déplace jusqu’au bout, et qu’un simple glissement ne coûte rien. Le ruban est resté à sa place : la matière ne voyage pas ; et la perle se soulève : il faut de l’énergie.", "Qu’est devenu le ruban de l’énigme ? Qu’a-t-il fallu pour soulever la perle ?"],
           ["une perturbation, sans énergie", false, "Tu penses qu’une déformation ne coûte rien. Pour soulever la perle, il faut de l’énergie, venue de la main.", "Qui a fourni le travail pour soulever la perle ?"],
         ]),
         apres: { html: "<p>Ce qui voyage est la perturbation, et l’énergie qu’il faut pour soulever la perle. La matière de la corde, elle, reste sur place.</p>" },
@@ -209,17 +211,17 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["longitudinale", true, "Oui : dans l’air, la compression et la dilatation se font dans la direction où le son avance."],
           ["transversale", false, "Tu transposes la corde au son. Sur la corde, les points se déplacent perpendiculairement à la propagation ; pour le son, l’air se comprime et se dilate dans la direction où le son avance.", "Dans quelle direction l’air se comprime-t-il, par rapport à celle où le son avance ?"],
-          ["longitudinale dans l’eau, transversale dans l’air", false, "Dans l’air comme dans l’eau, le fluide se comprime dans la direction de propagation.", "La nature de l’onde change-t-elle avec le milieu qui la porte ?"],
+          ["variable selon le milieu", false, "Dans l’air comme dans l’eau, le fluide se comprime dans la direction de propagation : la nature de l’onde ne change pas avec le milieu.", "La nature de l’onde change-t-elle avec le milieu qui la porte ?"],
         ]),
         apres: { html: "<p>Le son est une onde mécanique longitudinale : l’air se comprime et se dilate, la perturbation se fait dans la direction de la propagation.</p>" },
       } },
 
     /* ===== 4. La bosse avance (5 étapes) ===== */
-    { cle: "ou-pari", beat: 4, scene: "corde", set: CO({ tit: "Où sera la bosse ?", sub: `photo à t = ${o1} s`, t: OU.t1, front: 1 }),
+    { cle: "ou-pari", beat: 4, scene: "corde", set: CO({ tit: "Où sera la bosse ?", sub: `photo à *t* = ${o1} s`, t: OU.t1, front: 1, ral: 0 }),
       text: [`La main a secoué à *t* = 0.`, `Voici la corde à *t* = ${o1} s : la main vient de finir son geste.`, "Le [[front|front]] est le point le plus avancé atteint par la perturbation.", `On photographiera de nouveau la corde à *t* = ${o2} s.`],
       pari: {
         label: `À *t* = ${o2} s, le front sera…`,
-        reveal: [{ p: { t: OU.t2, sub: `photos à t = ${o1} s et t = ${o2} s` }, d: 1000 }, { p: { photo: [OU.t1] }, d: 1 }],
+        reveal: [{ p: { ral: 1 }, d: 1 }, { p: { t: OU.t2, sub: `photos à *t* = ${o1} s et *t* = ${o2} s` }, d: 1000 }, { p: { photo: [OU.t1], ral: 0 }, d: 1 }],
         ...BET([
           [`à ${f1S} m`, `Tu penses que la bosse s’arrête quand la main s’arrête. La main a fini à ${o1} s, mais la perturbation continue : chaque point la passe au suivant.`],
           [`à ${flS} m`, `Tu penses que la bosse ralentit en s’éloignant. Regarde la seconde photo : en ${dtS} s de plus, elle a encore fait ${fr(OU.f1, 2)} m.`],
@@ -227,7 +229,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>En deux fois plus de temps, deux fois plus loin : la perturbation avance à vitesse constante. Ici, la corde ne déforme pas la bosse.</p>" },
       } },
-    { cle: "celerite", beat: 4, scene: "corde", set: CO({ tit: "Mesurer la célérité", sub: `deux photos : t = ${o1} s et t = ${o2} s`, t: OU.t2, front: 1, photo: [OU.t1] }), sujet: "v = d/Δt, avec les mêmes bornes",
+    { cle: "celerite", beat: 4, scene: "corde", set: CO({ tit: "Mesurer la célérité", sub: `deux photos : *t* = ${o1} s et *t* = ${o2} s`, t: OU.t2, front: 1, photo: [OU.t1], ral: 0 }), sujet: "v = d/Δt, avec les mêmes bornes",
       text: ["La [[celerite|célérité]] *v* est la distance parcourue par la perturbation, divisée par la durée du parcours."],
       pari: {
         label: ix("*v* = ?"),
@@ -306,7 +308,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 6. Le film d'un point (4 étapes) ===== */
-    { cle: "film-pari", beat: 6, scene: "corde", set: CO({ tit: "Le film de M", sub: `M à ${xMS} m · τ = ${tauS} s`, t0: FILM.t0, rub: [{ x: FILM.x, l: "M" }], film: FILM.x, ys: "grand" }), sujet: "le film de M est celui de la source décalé vers la droite",
+    { cle: "film-pari", beat: 6, scene: "corde", set: CO({ tit: "Le film de M", sub: `M à ${xMS} m · *τ* = ${tauS} s`, t0: FILM.t0, rub: [{ x: FILM.x, l: "M" }], film: FILM.x, ys: "grand" }), sujet: "le film de M est celui de la source décalé vers la droite",
       text: ["En bas, le film de la main : son [[elongation|élongation]], sa hauteur au-dessus du repos, au fil du temps.", `Cette fois, la main secoue à *t* = ${t0S} s.`, "On va filmer M de la même façon."],
       pari: {
         label: "Sur ces axes, la courbe de M sera…",
@@ -318,7 +320,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p><b>Le film de M est celui de la main, décalé de <i>τ</i> vers la droite.</b></p>" },
       } },
-    { cle: "relation", beat: 6, scene: "corde", set: CO({ tit: "La relation", sub: `M à ${xMS} m · τ = ${tauS} s`, t0: FILM.t0, rub: [{ x: FILM.x, l: "M" }], film: FILM.x, ys: "grand", ym: 1, dec: 1, t: 1.0 }), sujet: "y_M(t) = y_S(t − τ)",
+    { cle: "relation", beat: 6, scene: "corde", set: CO({ tit: "La relation", sub: `M à ${xMS} m · *τ* = ${tauS} s`, t0: FILM.t0, rub: [{ x: FILM.x, l: "M" }], film: FILM.x, ys: "grand", ym: 1, dec: 1, t: 1.0 }), sujet: "y_M(t) = y_S(t − τ)",
       text: ["À l’instant *t*, M fait ce que S faisait à un autre instant."],
       pari: {
         label: ix("*y*_{M}(*t*) = ?"),
@@ -330,10 +332,10 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`y_M(t)=y_S(t-\tau)`, "y_M(t) = y_S(t − τ)"]], html: `<p>Au bac : « Ce point M reprend le même mouvement que celui de la source S avec un retard temporel <i>τ</i> » (2020 N, I-5).</p>` },
       } },
-    { cle: "glisse-M", beat: 6, scene: "corde", set: CO({ tit: "Déplace M", sub: `la main secoue à t = ${t0S} s`, t0: FILM.t0, rub: [{ x: FILM.x, l: "M" }], film: FILM.x, ys: "grand", ym: 1, dec: 1, t: FILM.axe, lect: `d = ${xMS} m · τ = ${tauS} s` }), ctl: "M",
+    { cle: "glisse-M", beat: 6, scene: "corde", set: CO({ tit: "Déplace M", sub: `la main secoue à *t* = ${t0S} s`, t0: FILM.t0, rub: [{ x: FILM.x, l: "M" }], film: FILM.x, ys: "grand", ym: 1, dec: 1, t: FILM.axe, lect: `*d* = ${xMS} m · *τ* = ${tauS} s` }), ctl: "M",
       need: () => S.gm.size >= 3, needLabel: "Essaie trois positions d’abord", sujet: "le décalage suit la distance",
       text: ["Déplace M et relance."] },
-    { cle: "rappel", beat: 6, scene: "corde", set: CO({ tit: "Rappel", sub: `ruban à ${rdS} m · même corde, v = ${vS} ${sv(um)} · geste deux fois plus ample`, geste: "bosse2", rub: [{ x: RAPPEL.d, l: "R" }] }), sujet: "τ = d/v, et la célérité ne dépend pas de la source",
+    { cle: "rappel", beat: 6, scene: "corde", set: CO({ tit: "Rappel", sub: `ruban à ${rdS} m · même corde, *v* = ${vS} ${sv(um)} · geste deux fois plus ample`, geste: "bosse2", rub: [{ x: RAPPEL.d, l: "R" }] }), sujet: "τ = d/v, et la célérité ne dépend pas de la source",
       text: ["Mi-parcours : une pause, puis un rappel.", "La main secoue à *t* = 0."],
       verifie: {
         label: "Ce ruban commence à bouger à…",
@@ -346,11 +348,11 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. La photo de la corde (2 étapes) ===== */
-    { cle: "photo-pari", beat: 7, scene: "corde", set: CO({ tit: "Un autre geste", sub: `${subV} · photo à t = ${phT} s`, geste: "rampe", ys: "coin" }), sujet: "la photo de la corde est le geste retourné",
+    { cle: "photo-pari", beat: 7, scene: "corde", set: CO({ tit: "Un autre geste", sub: `${subV} · photo à *t* = ${phT} s`, geste: "rampe", ys: "coin", ral: 0 }), sujet: "la photo de la corde est le geste retourné",
       text: ["La main fait ce geste à partir de *t* = 0.", `On photographie la corde entière à *t* = ${phT} s.`, "Sur une photo, l’axe horizontal est une distance."],
       pari: {
         label: "La corde sera…",
-        reveal: [{ p: { t: PHOTO.t }, d: 1250 }, { p: { front: 1, pente: 1 }, d: 600 }],
+        reveal: [{ p: { ral: 1 }, d: 1 }, { p: { t: PHOTO.t }, d: 1250 }, { p: { front: 1, pente: 1, ral: 0 }, d: 600 }],
         ...BET([
           ["haute près de S, puis descendante jusqu’au front", "Oui : près de S, la main est déjà en haut ; vers le front, on lit des instants de plus en plus anciens du geste.", 1],
           ["montante près de S, puis haute jusqu’au front", "Tu as recopié le graphe du geste sur la corde. Sur la photo, l’axe est une distance : le début du geste est au front, à droite."],
@@ -358,7 +360,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Le front vient d’être atteint : il refait le début du geste. Près de S, on voit la fin du geste. En allant de S vers le front, on remonte le temps du geste : la photo est le geste retourné.</p><p>L’amplitude, ${hS} cm, est la même sur la photo et sur le film. Au bac, la photo s’appelle « l’aspect » de la corde à l’instant <i>t</i> (2024 N : « l’aspect de la surface de l’eau »).</p>` },
       } },
-    { cle: "sens", beat: 7, scene: "corde", set: CO({ tit: "Le mouvement de M", sub: `photo à t = ${seT} s · ${subV}`, t: SENS.t, rub: [{ x: SENS.x, l: "M" }], sens: 1, ys: "coin", film: SENS.x }), sujet: "le sens du mouvement d’un point se lit avec le retard, pas avec la pente de la photo",
+    { cle: "sens", beat: 7, scene: "corde", set: CO({ tit: "Le mouvement de M", sub: `photo à *t* = ${seT} s · ${subV}`, t: SENS.t, rub: [{ x: SENS.x, l: "M" }], sens: 1, ys: "coin", film: SENS.x, ral: 0 }), sujet: "le sens du mouvement d’un point se lit avec le retard, pas avec la pente de la photo",
       text: ["La main a fait sa secousse à partir de *t* = 0.", `Voici la corde photographiée à *t* = ${seT} s.`],
       pari: {
         label: "À cet instant, M…",
@@ -396,7 +398,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p><i>τ</i> = ${bN} × ${bDiv} = ${bTau} ms. Les micros sont à <i>d</i> = ${bd} m : <i>v</i> = <span class="nw"><i>d</i>/<i>τ</i></span> = <span class="nw">${bd} / (${bTau} × 10⁻³)</span> = ${bV} ${um}.</p><p>On compare deux débuts, jamais un début et une fin. Au bac, l’échelle s’appelle la « sensibilité horizontale » : ici ${bDiv} ms par division.</p>` },
       } },
-    { cle: "echo-pari", beat: 8, scene: "corde", set: CO({ jeu: "sonde", tit: "Un sondeur", sub: `Δt = ${sDt} ms · v = ${sV} ${sv(um)}` }), sujet: "l’écho compte deux trajets",
+    { cle: "echo-pari", beat: 8, scene: "corde", set: CO({ jeu: "sonde", tit: "Un sondeur", sub: `Δ*t* = ${sDt} ms · *v* = ${sV} ${sv(um)}` }), sujet: "l’écho compte deux trajets",
       text: ["La sonde émet une salve vers le fond.", `Elle reçoit l’écho ${sDt} ms plus tard.`],
       pari: {
         label: `Pendant ces ${sDt} ms, la salve parcourt…`,
@@ -410,15 +412,15 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 9. Retour à l'énigme (1 étape) ===== */
-    { cle: "retour", beat: 9, scene: "corde", set: CO({ tit: "Retour à l’énigme", sub: `ruban à ${fr(X_RUBAN, 2)} m · τ = ${fr(X_RUBAN / V, 2)} s`, rub: [{ x: X_RUBAN, l: "M" }], film: X_RUBAN, ys: "grand", ysp: 1, ym: 1, trace: 1, t: 0 }),
+    { cle: "retour", beat: 9, scene: "corde", set: CO({ tit: "Retour à l’énigme", sub: `ruban à ${fr(X_RUBAN, 2)} m · *τ* = ${fr(X_RUBAN / V, 2)} s`, rub: [{ x: X_RUBAN, l: "M" }], film: X_RUBAN, ys: "grand", ysp: 1, ym: 1, trace: 1, t: 0 }),
       seq: [{ p: { t: 1.0 }, d: 5000, w: 300 }, { p: { dec: 1 }, d: 700 }],
       text: ["La même course revient.", `Le film du ruban est celui de la main, décalé de ${tauS} s ; sa trace est restée verticale, à ${fr(X_RUBAN, 2)} m.`,
         { t: "Une onde transporte un geste et de l’énergie, pas de matière : chaque point refait le geste de la source, plus tard de *τ* = *d*/*v*.", fort: true }] },
 
     /* ===== 10. Au bac (5 étapes) ===== */
-    { cle: "bac", beat: 10, scene: "courbe", set: CB({ jeu: "bac22n", tit: "Sujet 2022 N, Ex. 2, partie 1", sub: `L = ${s22L} cm`, etal: 1 }), sujet: "l’étalonnage de l’axe du temps n’est pas une durée",
-      text: ["Voici l’énoncé et les questions, cités tels quels."],
-      html: () => copie(
+    { cle: "bac", beat: 10, scene: "courbe", set: CB({ jeu: "bac22n", tit: "Sujet 2022 N, Ex. 2, partie 1", sub: `*L* = ${s22L} cm`, etal: 1 }), sujet: "l’étalonnage de l’axe du temps n’est pas une durée",
+      text: ["Voici l’énoncé et les questions, cités tels quels : l’énoncé se déplie et se replie."],
+      html: () => enonce(
         `Pour déterminer la célérité des ondes sonores dans l’air, on réalise le montage expérimental représenté sur le schéma de la figure 1. Ce montage est constitué d’un émetteur ${mat("E", "E")} et d’un récepteur ${mat("R", "R")} d’ondes sonores distants de ${mat("L = 85\\ \\text{cm}", "L = 85 cm")}. Une onde sonore émise par ${mat("E", "E")}, se propageant dans l’air, est reçue par ${mat("R", "R")}.`,
         `On visualise à l’aide d’un système d’acquisition informatisé, à la fois, le signal (a) émis et le signal (b) reçu (figure 2).`,
         `1. Recopier le numéro de la question et répondre par vrai ou faux.<br>1.1. (0,25) L’onde sonore est une onde transversale.<br>1.2. (0,25) L’onde sonore ne se propage pas dans le vide.`,
@@ -434,7 +436,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>La double flèche couvre une division : c’est un étalonnage, pas une durée à lire.</p>" },
       } },
-    { cle: "bac-ed", beat: 10, scene: "courbe", set: CB({ jeu: "bac22n", tit: "Sujet 2022 N, Ex. 2, partie 1", sub: `L = ${s22L} cm`, etal: 1 }),
+    { cle: "bac-ed", beat: 10, scene: "courbe", set: CB({ jeu: "bac22n", tit: "Sujet 2022 N, Ex. 2, partie 1", sub: `*L* = ${s22L} cm`, etal: 1 }),
       text: ["Voici la rédaction attendue, ligne à ligne.", `Barème imprimé du sujet : ${b22.join(" + ")} point.`],
       deriv: [
         { tex: tx`\text{1.1 : faux}`, alt: "1.1 : faux", r: "le son est une onde longitudinale" },
@@ -445,9 +447,9 @@ return monterLecon(root, (ctx) => {
         { tex: tx`v=\dfrac{${TN(S22.L, 2)}}{${TN(S22.dt * 1000, 1)}\times10^{-3}}`, alt: `v = ${s22L2} / (${s22dt} × 10⁻³)`, r: "L en mètres, Δt en secondes" },
         { tex: tx`v=${TN(S22.v)}\ \mathrm{m\cdot s^{-1}}`, alt: `v = ${s22v} m·s⁻¹`, r: "résultat avec son unité" },
       ] },
-    { cle: "bac2-tau", beat: 10, scene: "courbe", set: CB({ jeu: "bac24r", tit: "Sujet 2024 R, Ex. 2", sub: `d = ${s24d} m · ${bDiv} ms par division`, fig1: 1, fig2: 1 }), sujet: "τ se lit entre deux débuts de salve",
-      text: ["Sujet de la session de rattrapage 2024. Voici l’énoncé et la question 3."],
-      html: () => copie(
+    { cle: "bac2-tau", beat: 10, scene: "courbe", set: CB({ jeu: "bac24r", tit: "Sujet 2024 R, Ex. 2", sub: `*d* = ${s24d} m · ${bDiv} ms par division`, fig1: 1, fig2: 1 }), sujet: "τ se lit entre deux débuts de salve",
+      text: ["Sujet de la session de rattrapage 2024. Voici l’énoncé et la question 3 : l’énoncé se déplie et se replie."],
+      html: () => enonce(
         `On réalise l’expérience suivante avec deux microphones M1 et M2 distants de ${mat("d = 2{,}85\\ \\text{m}", "d = 2,85 m")} et reliés aux voies A et B d’un oscilloscope à mémoire. Entre ces deux microphones, un émetteur produit des salves de son. L’émetteur est à la distance ${mat("\\ell", "ℓ")} du microphone M1. L’émetteur, M1 et M2 sont alignés. (Figure 1).`,
         `Les oscillogrammes obtenus sur les deux voies A et B de l’oscilloscope sont représentés sur la figure 2. La sensibilité horizontale de l’oscilloscope est réglée à ${mat("0{,}5\\ \\text{ms}", "0,5 ms")} par division.`,
         `<b>Donnée :</b> La célérité du son dans l’air est ${mat("v = 340\\ \\text{m.s}^{-1}", "v = 340 m.s⁻¹")}.`,
@@ -463,7 +465,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>Le retard se lit entre les deux débuts : ${s24n} divisions de ${bDiv} ms.</p>` },
       } },
-    { cle: "bac2-l", beat: 10, scene: "courbe", set: CB({ jeu: "bac24r", tit: "Sujet 2024 R, Ex. 2", sub: `d = ${s24d} m · v = ${s24v} ${sv(um)} · τ = ${s24tau} ms`, fig1: 1, fig2: 1, rep: 1 }), sujet: "τ = (d − 2ℓ)/v : deux trajets",
+    { cle: "bac2-l", beat: 10, scene: "courbe", set: CB({ jeu: "bac24r", tit: "Sujet 2024 R, Ex. 2", sub: `*d* = ${s24d} m · *v* = ${s24v} ${sv(um)} · *τ* = ${s24tau} ms`, fig1: 1, fig2: 1, rep: 1 }), sujet: "τ = (d − 2ℓ)/v : deux trajets",
       text: ["La question 4 demande la valeur de ℓ. Il faut d’abord écrire *τ* en fonction de ℓ."],
       deriv: [
         { tex: tx`t_1=\dfrac{\ell}{v}`, alt: "t₁ = ℓ/v", r: "le son atteint M_{1} au bout de *t*_{1} : trajet émetteur → M_{1}" },
@@ -478,7 +480,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`\tau=\dfrac{d-2\ell}{v}`, "τ = (d − 2ℓ)/v"]], html: "<p>ℓ se tire de cette relation à la question suivante.</p>" },
       } },
-    { cle: "bac2-num", beat: 10, scene: "courbe", set: CB({ jeu: "bac24r", tit: "Sujet 2024 R, Ex. 2", sub: `d = ${s24d} m · v = ${s24v} ${sv(um)} · τ = ${s24tau} ms`, fig1: 1, fig2: 1, rep: 1 }), sujet: "isoler ℓ : (d − v·τ)/2",
+    { cle: "bac2-num", beat: 10, scene: "courbe", set: CB({ jeu: "bac24r", tit: "Sujet 2024 R, Ex. 2", sub: `*d* = ${s24d} m · *v* = ${s24v} ${sv(um)} · *τ* = ${s24tau} ms`, fig1: 1, fig2: 1, rep: 1 }), sujet: "isoler ℓ : (d − v·τ)/2",
       text: ["On isole ℓ dans l’expression précédente, puis on calcule."],
       html: () => copie(`4. (0,75 pt) Déterminer la valeur de ${mat("\\ell", "ℓ")}.`),
       pari: {
@@ -567,7 +569,7 @@ return monterLecon(root, (ctx) => {
     transversale: { t: "onde transversale", d: "Une onde est transversale si la perturbation se fait perpendiculairement à la direction de la propagation." },
     longitudinale: { t: "onde longitudinale", d: "Une onde est longitudinale si la perturbation se fait dans la même direction que celle de la propagation." },
     front: { t: "front", d: "Sur une corde, le point le plus avancé atteint par la perturbation. À la surface de l’eau, l’ensemble des points atteints au même instant : un cercle centré sur la source." },
-    celerite: { t: "célérité", d: `La célérité <i>v</i> d’une onde est la distance parcourue par la perturbation divisée par la durée du parcours. Elle dépend du milieu. En 1738, l’Académie des sciences mesure la célérité du son avec des tirs de canon : 332 m·s⁻¹ à 0 °C, sans vent.` },
+    celerite: { t: "célérité", d: `La célérité <i>v</i> d’une onde est la distance parcourue par la perturbation divisée par la durée du parcours. Elle dépend du milieu. En ${CANON.annee}, l’Académie des sciences mesure la célérité du son avec des tirs de canon : ${fr(CANON.v, 0)} m·s⁻¹ à ${fr(CANON.theta, 0)} °C, sans vent.` },
     amplitude: { t: "amplitude", d: `La valeur maximale de l’élongation : la hauteur de la bosse, ${hS} cm pour le geste de la main, ${hh2} cm pour le geste deux fois plus haut.` },
     progressive: { t: "onde progressive", d: DEF_PROG },
     retard: { t: "retard temporel", d: "Le retard temporel <i>τ</i> d’un point est la durée que la perturbation met pour l’atteindre depuis la source : <i>τ</i> = <i>d</i>/<i>v</i>." },
@@ -614,7 +616,7 @@ return monterLecon(root, (ctx) => {
           S.gmi = i;
           out.textContent = `${fr(x, 2)} m`;
           sc.p.rub = [{ x, l: "M" }]; sc.p.film = x; sc.p.t = FILM.axe; sc.p.dec = 1; sc.p.ym = 1;
-          sc.p.lect = `d = ${fr(x, 2)} m · τ = ${fr(x / V, 2)} s`;
+          sc.p.lect = `*d* = ${fr(x, 2)} m · *τ* = ${fr(x / V, 2)} s`;
           sc.render();
         };
         inp.addEventListener("input", () => {

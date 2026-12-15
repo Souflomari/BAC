@@ -13,7 +13,8 @@
  *   - aucune question ne redonne la valeur qu’une question précédente fait trouver ; options du sens nues
  *     (« le sens direct (1) », « le sens inverse (2) », « aucun des deux ») ;
  *   - capacités : 2.3.1.1 et 2.3.1.2 (SVT 2.3.6.1 et 2.3.6.2) ; un prérequis réinvesti (K de deux couples,
- *     équilibre dynamique, durée) ne se déclare que dans `erreurs`, jamais sous la capacité du chapitre ;
+ *     équilibre dynamique, durée) ne se déclare pas sous la capacité du chapitre, et `erreurs` ne contient que des
+ *     étiquettes réellement émises par un tirage (une note de prérequis va en commentaire) ;
  *   - les trois sujets (2011 R, 2012 N, 2017 N) sont de la filière PC : la mention est à l’écran ; 2020 N (Ag⁺/Cr)
  *     donne une équation déduite, utilisée seulement pour écrire Q_r.
  */
@@ -97,10 +98,10 @@ const exTex = (c) => num(c, 2);
 
 /** l’oxydoréduction des sujets : espèces dissoutes (ν) et solides ; K et sujet */
 const REDOX = {
-  z12: { id: "z12", sujet: "2012 N", K: K_SUJET.s2012, kTex: "5\\cdot10^{36}", g: "Zn_{(s)}+Cu^{2+}_{(aq)}", d: "Zn^{2+}_{(aq)}+Cu_{(s)}", R: "Cu^{2+}", nR: 1, P: "Zn^{2+}", nP: 1, sol: ["Zn", "Cu"], metal: "Zn", cede: 2, solG: "Zn", solD: "Cu" },
-  z11: { id: "z11", sujet: "2011 R", K: K_SUJET.s2011, kTex: "10^{18}", g: "Zn_{(s)}+Ni^{2+}_{(aq)}", d: "Zn^{2+}_{(aq)}+Ni_{(s)}", R: "Ni^{2+}", nR: 1, P: "Zn^{2+}", nP: 1, sol: ["Zn", "Ni"], metal: "Zn", cede: 2, solG: "Zn", solD: "Ni" },
-  a17: { id: "a17", sujet: "2017 N", K: K_SUJET.s2017, kTex: "10^{200}", g: "3Cu^{2+}_{(aq)}+2Al_{(s)}", d: "3Cu_{(s)}+2Al^{3+}_{(aq)}", R: "Cu^{2+}", nR: BAC17.nCu, P: "Al^{3+}", nP: BAC17.nAl, sol: ["Cu", "Al"], metal: "Al", cede: 3, solG: "Al", solD: "Cu" },
-  g20: { id: "g20", sujet: "2020 N", K: null, kTex: null, g: "3Ag^+_{(aq)}+Cr_{(s)}", d: "3Ag_{(s)}+Cr^{3+}_{(aq)}", R: "Ag^+", nR: 3, P: "Cr^{3+}", nP: 1, sol: ["Ag", "Cr"], metal: "Cr", cede: 3, solG: "Cr", solD: "Ag" },
+  z12: { id: "z12", sujet: "2012 N", K: K_SUJET.s2012, kTex: "5\\cdot10^{36}", g: "Zn_{(s)}+Cu^{2+}_{(aq)}", d: "Zn^{2+}_{(aq)}+Cu_{(s)}", R: "Cu^{2+}", nR: 1, P: "Zn^{2+}", nP: 1, sol: ["Zn", "Cu"], metal: "Zn", cede: 2, solG: "Zn", solD: "Cu", nSG: 1, nSD: 1 },
+  z11: { id: "z11", sujet: "2011 R", K: K_SUJET.s2011, kTex: "10^{18}", g: "Zn_{(s)}+Ni^{2+}_{(aq)}", d: "Zn^{2+}_{(aq)}+Ni_{(s)}", R: "Ni^{2+}", nR: 1, P: "Zn^{2+}", nP: 1, sol: ["Zn", "Ni"], metal: "Zn", cede: 2, solG: "Zn", solD: "Ni", nSG: 1, nSD: 1 },
+  a17: { id: "a17", sujet: "2017 N", K: K_SUJET.s2017, kTex: "10^{200}", g: "3Cu^{2+}_{(aq)}+2Al_{(s)}", d: "3Cu_{(s)}+2Al^{3+}_{(aq)}", R: "Cu^{2+}", nR: BAC17.nCu, P: "Al^{3+}", nP: BAC17.nAl, sol: ["Cu", "Al"], metal: "Al", cede: 3, solG: "Al", solD: "Cu", nSG: 2, nSD: BAC17.nCu },
+  g20: { id: "g20", sujet: "2020 N", K: null, kTex: null, g: "3Ag^+_{(aq)}+Cr_{(s)}", d: "3Ag_{(s)}+Cr^{3+}_{(aq)}", R: "Ag^+", nR: 3, P: "Cr^{3+}", nP: 1, sol: ["Ag", "Cr"], metal: "Cr", cede: 3, solG: "Cr", solD: "Ag", nSG: 1, nSD: 3 },
 };
 const exp = (s, n) => (n === 1 ? s : `${s}^{${n}}`);
 const br = (ion) => `[${m(ion)}]`;
@@ -108,7 +109,7 @@ const QR = (R, { inv = false, sol = false, sansExp = false, facteur = false, ind
   const i = indice;
   const p = (ion, n) => (sansExp ? `${br(ion)}${i}` : facteur && n !== 1 ? `${n}\\,${br(ion)}${i}` : exp(`${br(ion)}${i}`, n));
   const hautNum = `${p(R.P, R.nP)}`, basNum = `${p(R.R, R.nR)}`;
-  const solN = sol ? `[${m(R.solD)}]${i}` : "", solD = sol ? `[${m(R.solG)}]${i}` : "";
+  const solN = sol ? exp(`[${m(R.solD)}]${i}`, R.nSD) : "", solD = sol ? exp(`[${m(R.solG)}]${i}`, R.nSG) : "";   // les solides, élevés à leur coefficient : seule leur présence est fausse
   const haut = `${hautNum}${solN}`, bas = `${basNum}${solD}`;
   return inv ? `\\dfrac{${bas}}{${haut}}` : `\\dfrac{${haut}}{${bas}}`;
 };
@@ -287,9 +288,10 @@ export const EXERCICES = [
     titre: "Prévoir le sens d’évolution d’un système",
     niveau: 1,
     capacites: C2,
-    erreurs: ["le seuil pris égal à 1", "critère lu à l’envers", "$Q_r$ pris égal à $K$ à tout instant", "évolution prévue alors que $Q_{r,i}=K$", "les deux sens à la fois", "$Q_r$ censé tendre vers 1", "quotient renversé"],
+    erreurs: ["le seuil pris égal à 1", "critère lu à l’envers", "$Q_r$ pris égal à $K$ à tout instant", "évolution prévue alors que $Q_{r,i}=K$", "$Q_r$ censé tendre vers 1", "quotient renversé"],
     gen(h) {
-      const type = h.int(0, 3);
+      // couples acide/base 7 fois sur 10 (sens direct, inverse et équilibre y sortent) ; les trois sujets d’oxydoréduction (K énorme : toujours le sens direct) le reste du temps
+      const type = h.pick([3, 3, 3, 3, 3, 3, 3, 0, 1, 2]);
       let K0, eq, kTex, calcul = null, suj = "";
       if (type === 3) {
         const r = reaction(h, { sansBenzo: false });
@@ -346,7 +348,7 @@ export const EXERCICES = [
     titre: "Deux couples face à face : la constante, puis le sens",
     niveau: 2,
     capacites: C12,
-    erreurs: ["$K$ renversé", "écart des $pK_A$ pris pour $K$", "volume mal placé", "$Q_r$ pris égal à $K$ à tout instant", "espèces formées échangées", "quotient renversé", "critère lu à l’envers", "prérequis réinvesti : $K = 10^{pK_{A2}-pK_{A1}}$ (constante entre deux couples)"],
+    erreurs: ["$K$ renversé", "écart des $pK_A$ pris pour $K$", "volume mal placé", "$Q_r$ pris égal à $K$ à tout instant", "espèces formées échangées", "quotient renversé", "critère lu à l’envers"],   // prérequis réinvesti : K = 10^(pK_A2 − pK_A1), constante entre deux couples (ne se déclare pas ici)
     gen(h) {
       const t = tire(() => {
         const r = reaction(h);
@@ -513,13 +515,13 @@ export const EXERCICES = [
     titre: "Lire un axe de quotients de réaction",
     niveau: 1,
     capacites: C2,
-    erreurs: ["critère lu à l’envers", "le seuil pris égal à 1", "$Q_r$ censé ne pas s’arrêter", "à l’équilibre, plus rien ne réagit", "une seule des deux réactions continue", "« spontané » pris pour « rapide »", "le sens se prédit seulement en observant", "le sens fixé par l’écriture", "prérequis réinvesti : l’équilibre est dynamique", "prérequis réinvesti : le critère ne dit rien de la durée"],
+    erreurs: ["critère lu à l’envers", "le seuil pris égal à 1", "$Q_r$ censé ne pas s’arrêter", "à l’équilibre, plus rien ne réagit", "une seule des deux réactions continue", "« spontané » pris pour « rapide »", "le sens se prédit seulement en observant", "le sens fixé par l’écriture"],   // prérequis réinvestis, non déclarés : l’équilibre est dynamique ; le critère ne dit rien de la durée
     gen(h) {
       const t = tire(() => {
         const lK = h.pick([-3, -2, -1, 1, 2, 3]) + h.pick([0, 0.5]) * (h.r() < 0.5 ? 1 : -1);
         const lq = h.pick([-3, -2, -1, 0, 1, 2, 3]) + h.pick([0, 0.5, -0.5]);
         return { lK, lq };
-      }, (u) => Math.abs(u.lK - u.lq) >= SEUIL_DECADE + 0.2 && u.lq !== 0 && Math.abs(u.lK) <= 3.5 && Math.abs(u.lq) <= 3.5 && (h.r() < 0.5 || (u.lK > 0 && u.lq > 0 && u.lq < u.lK) || (u.lK < 0 && u.lq < 0 && u.lq > u.lK) || true));
+      }, (u) => Math.abs(u.lK - u.lq) >= 0.7 && u.lq !== 0 && Math.abs(u.lK) <= 3.5 && Math.abs(u.lq) <= 3.5 && (h.r() < 0.5 || (u.lK > 0 && u.lq > 0 && u.lq < u.lK) || (u.lK < 0 && u.lq < 0 && u.lq > u.lK)));
       const { lK, lq } = t;
       const vers = lq < lK ? "la droite" : "la gauche";
       const contre = lq < lK ? "la gauche" : "la droite";
@@ -586,7 +588,10 @@ export const EXERCICES = [
         return q > 1e-12 && q < 1e12 && (imprime || ((un ? u.cR !== u.cP : true) && fi.every((v) => Math.abs(v - q) > 0.1 * q)));
       });
       const { cR, cP } = cs;
-      const q = qRedox(R, cR, cP), sens = q < R.K ? 1 : 2;
+      const q = qRedox(R, cR, cP);
+      // Les trois sujets ont K ≥ 10¹⁸ et les concentrations préparables donnent Q_r,i entre 10⁻³ et 10³ : le sens est toujours
+      // le sens direct (1). L’exercice reste borné à ces trois sujets (aucune donnée inventée) : pas de branche « sens inverse ».
+      const sens = 1;
       const cTex = (c) => (c === 0.65 ? "6{,}5\\cdot10^{-1}" : sci(c, 1).replace("1{,}0\\times", "").replace(/^10/, "10"));
       const cAff = (c) => (c === 0.65 ? "6{,}5\\cdot10^{-1}" : c === 1 ? "1" : `10^{${Math.round(lg(c))}}`);
       const fautes = [];
@@ -603,8 +608,8 @@ export const EXERCICES = [
       else opts.push({ t: `$${QRi}=${QR(R, { indice: "_i", sol: true })}$`, fb: "Solides écrits dans $Q_r$ : un métal n’a pas de concentration.", erreur: "solide écrit dans $Q_r$" });
       const kOK = q === 1 || Math.abs(q - 1) < 1e-9;
       const optsSens = [
-        { t: "le sens direct (1)", ok: sens === 1, fb: "Critère lu à l’envers : compare $Q_{r,i}$ à $K$.", erreur: "critère lu à l’envers" },
-        { t: "le sens inverse (2)", ok: sens === 2, fb: q > 1 ? "Seuil pris égal à 1 : $Q_{r,i}$ est au-dessus de 1, mais le seuil est $K$." : "Critère lu à l’envers : compare $Q_{r,i}$ à $K$.", erreur: q > 1 ? "le seuil pris égal à 1" : "critère lu à l’envers" },
+        { t: "le sens direct (1)", ok: true },
+        { t: "le sens inverse (2)", ok: false, fb: q > 1 ? "Seuil pris égal à 1 : $Q_{r,i}$ est au-dessus de 1, mais le seuil est $K$." : "Critère lu à l’envers : compare $Q_{r,i}$ à $K$.", erreur: q > 1 ? "le seuil pris égal à 1" : "critère lu à l’envers" },
         { t: "aucun des deux", fb: kOK ? "$Q_{r,i} = 1$ n’est pas l’équilibre : l’équilibre, c’est $Q_{r,i} = K$." : (cR === cP ? "Deux concentrations égales ne font pas un équilibre : compare $Q_{r,i}$ à $K$." : "Compare $Q_{r,i}$ à $K$ : ils sont très différents, le système évolue."), erreur: kOK ? "le seuil pris égal à 1" : cR === cP ? "deux concentrations égales prises pour l’équilibre" : "$Q_r$ pris égal à $K$ à tout instant" },
       ].map((o) => (o.ok ? { t: o.t, ok: true } : { t: o.t, fb: o.fb, erreur: o.erreur }));
       const kTex = R.kTex;
@@ -619,20 +624,17 @@ export const EXERCICES = [
           { type: "qcm", sujet: "écrire Q_r,i avec les exposants et sans les solides", q: "Quelle est l’expression de $Q_{r,i}$ ?", options: h.melange(opts) },
           { type: "nombre", sujet: "calculer Q_r,i avec des puissances", q: "Calcule la valeur de $Q_{r,i}$ (sans unité).", reponse: q, tol: TOL, indice: "Écris les puissances avant de simplifier.", pieges: pieges(q, TOL, pg) },
           { type: "qcm", sujet: "le sens : Q_r,i face à K", q: "Quel est le sens d’évolution spontanée ?", options: h.melange(optsSens) },
-          { type: "qcm", sujet: "oxydé, réduit : qui cède des électrons", q: `Dans ce sens, que devient le métal $\\mathrm{${R.metal}}$ ?`, options: h.melange(sens === 1 ? [
+          { type: "qcm", sujet: "oxydé, réduit : qui cède des électrons", q: `Dans ce sens, que devient le métal $\\mathrm{${R.metal}}$ ?`, options: h.melange([
             { t: `il cède ${R.cede} électrons : il est oxydé`, ok: true },
             { t: `il cède ${R.cede} électrons : il est réduit`, fb: "Oxydé et réduit inversés : l’espèce qui cède des électrons est oxydée.", erreur: "oxydé et réduit inversés" },
             { t: `il capte ${R.cede} électrons : il est réduit`, fb: "Sens du transfert inversé : le métal devient un ion positif, il a perdu des électrons.", erreur: "oxydé et réduit inversés" },
-          ] : [
-            { t: `il se forme par gain de ${R.cede} électrons : il est réduit`, ok: true },
-            { t: `il se forme par gain de ${R.cede} électrons : il est oxydé`, fb: "Oxydé et réduit inversés : l’espèce qui capte des électrons est réduite.", erreur: "oxydé et réduit inversés" },
-            { t: `il disparaît par perte de ${R.cede} électrons : il est réduit`, fb: "Sens du transfert inversé : dans ce sens, le métal se forme à partir de l’ion.", erreur: "oxydé et réduit inversés" },
           ]) },
         ],
         correction: [
           { tex: bonne, r: "On écrit $Q_{r,i}$ à l’état initial : les solides n’y figurent pas et les coefficients passent en exposants." },
-          { tex: `${QRi}=${num(q, 3)}\\ ${sens === 1 ? "<" : ">"}\\ K=${kTex}`, r: "On compare à $K$, jamais à 1, et on conclut." },
-          { t: sens === 1 ? `Sens direct (1) : le métal $\\mathrm{${R.metal}}$ est consommé, il cède ses électrons.` : "Sens inverse (2)." },
+          { tex: `${QRi}=${num(q, 3)}\\ <\\ K=${kTex}`, r: "On compare à $K$, jamais à 1, et on conclut." },
+          { t: `Sens direct (1) : le métal $\\mathrm{${R.metal}}$ est consommé, il cède ses électrons.` },
+          { t: "Les trois sujets ont une constante $K$ énorme ($K \\geq 10^{18}$) : avec des concentrations préparables, $Q_{r,i}$ reste très au-dessous de $K$, et le sens est ici toujours le sens direct (1)." },
         ],
       };
     },

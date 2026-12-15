@@ -63,6 +63,13 @@ const zex = (z) => {
   if (rzero(z.re)) return `${neg ? "-" : ""}${im === "1" ? "" : par1(im)}i`;
   return `${par1(re)} ${neg ? "-" : "+"} ${im === "1" ? "" : par1(im)}i`;
 };
+/** Les morceaux d’une équation de droite « y = 4x + \\dfrac{1}{2} » : la pente, puis le terme constant (avec son signe). */
+const morceauxEq = (t) => { const m = t.replace(/^[xy]\s*=\s*/, "").match(/^(.*?x)\s*(?:([+-])\s*(.*))?$/); return m ? [m[1], m[2] ? m[2] + m[3] : ""] : [t]; };
+/** Un vote majoritaire par morceaux (pente, constante) désigne-t-il la première équation ? Alors un élève qui compare les trois la devine. */
+const votePiege = (bonne, ...fausses) => {
+  const [mb, pb] = morceauxEq(bonne), autres = fausses.map(morceauxEq);
+  return pb !== undefined && [mb, pb].every((x, i) => autres.some((o) => o[i] === x));
+};
 const cosK = (k) => { const [c, s] = cosSin(k); return { c: rStr(c, "tex"), s: rStr(s, "tex") }; };
 
 export const EXERCICES = [
@@ -72,7 +79,7 @@ export const EXERCICES = [
     titre: "Les formules d’Euler : la somme, la différence et le conjugué",
     niveau: 1,
     capacites: ["maths-sexp 2.4.1", "maths-sexp 2.4.3", "maths-sm 2.2.1", "maths-sm 2.2.4"],
-    erreurs: ["règle du produit appliquée à la somme", "somme et différence échangées", "i perdu dans la différence", "différence prise dans l’autre ordre", "opposé pris pour le conjugué", "opposé du conjugué pris pour le conjugué", "dénominateur 2i de sin utilisé pour cos", "2 d’Euler oublié", "2i oublié dans la formule du sinus", "signe plus pris pour le signe moins dans sin"],
+    erreurs: ["règle du produit appliquée à la somme", "somme et différence échangées", "i perdu dans la différence", "différence prise dans l’autre ordre", "opposé pris pour le conjugué", "opposé du conjugué pris pour le conjugué", "dénominateur 2i de sin utilisé pour cos", "2 d’Euler oublié", "2i oublié dans la formule du sinus", "formule du cosinus prise pour celle du sinus"],
     gen(h) {
       return tirer(h, () => {
         const k = h.pick([2, -2, 3, -3, 8, -8, 9, -9, 10, -10]);                       // x = ±π/6, ±π/4, ±2π/3, ±3π/4, ±5π/6 : 2cos x ≠ 1
@@ -84,10 +91,13 @@ export const EXERCICES = [
           : faute(dz(cscal(Q(1, 2), S)), "Tu as donné $\\cos x$ : la somme $e^{ix} + e^{-ix}$ vaut $2\\cos x$, le double de la partie réelle.", "2 d’Euler oublié");
         const eul = cosF
           ? { bon: "\\dfrac{e^{ix} + e^{-ix}}{2}", f: [["\\dfrac{e^{ix} + e^{-ix}}{2i}", "Tu as pris le dénominateur $2i$ du sinus pour le cosinus : $\\cos x = \\dfrac{e^{ix} + e^{-ix}}{2}$.", "dénominateur 2i de sin utilisé pour cos"], ["e^{ix} + e^{-ix}", "Tu as oublié le 2 : $e^{ix} + e^{-ix} = 2\\cos x$, donc $\\cos x$ est la moitié de la somme.", "2 d’Euler oublié"]] }
-          : { bon: "\\dfrac{e^{ix} - e^{-ix}}{2i}", f: [["\\dfrac{e^{ix} - e^{-ix}}{2}", "Tu as oublié le $i$ du dénominateur : $e^{ix} - e^{-ix} = 2i\\sin x$, donc $\\sin x = \\dfrac{e^{ix} - e^{-ix}}{2i}$.", "2i oublié dans la formule du sinus"], ["\\dfrac{e^{ix} + e^{-ix}}{2i}", "Tu as pris la somme pour la différence : la somme $e^{ix} + e^{-ix}$ est réelle, elle donne le cosinus.", "signe plus pris pour le signe moins dans sin"]] };
+          : { bon: "\\dfrac{e^{ix} - e^{-ix}}{2i}", f: [["\\dfrac{e^{ix} - e^{-ix}}{2}", "Tu as oublié le $i$ du dénominateur : $e^{ix} - e^{-ix} = 2i\\sin x$, donc $\\sin x = \\dfrac{e^{ix} - e^{-ix}}{2i}$.", "2i oublié dans la formule du sinus"], ["\\dfrac{e^{ix} + e^{-ix}}{2}", "Tu as pris la formule du cosinus : la somme $e^{ix} + e^{-ix}$ est réelle, elle donne le cosinus. Le sinus se lit dans la différence, divisée par $2i$.", "formule du cosinus prise pour celle du sinus"]] };
         return {
           enonce: `<p>Soit $x = ${angStr(K(k), "tex")}$. On rappelle que $e^{ix} = ${T(z)}$.</p>`,
           questions: [
+            qcm(h, "Quel est le conjugué de $e^{ix}$ ?", dz(zb), [
+              faute(dz(cneg(z)), "Tu as pris l’opposé : $-z$ est le demi-tour autour de $O$. Le conjugué garde la partie réelle et change le signe de la partie imaginaire.", "opposé pris pour le conjugué"),
+              faute(dz(cneg(zb)), "Tu as pris l’opposé du conjugué : $-\\bar z$ a pour argument $\\pi - x$. Le conjugué de $e^{ix}$ est $e^{-ix}$.", "opposé du conjugué pris pour le conjugué")]),
             qcm(h, "Que vaut $e^{ix} + e^{-ix}$ ?", dz(S), [
               faute(dz(C(1)), "Tu as appliqué la règle du produit à une somme : $e^{ia} \\times e^{ib} = e^{i(a+b)}$, mais $e^{ix} + e^{-ix}$ n’est pas $e^{i(x - x)} = 1$.", "règle du produit appliquée à la somme"),
               // le deuxième leurre varie : tantôt la différence (la bonne réponse de la question suivante), tantôt le cosinus seul
@@ -95,16 +105,13 @@ export const EXERCICES = [
             qcm(h, "Que vaut $e^{ix} - e^{-ix}$ ?", dz(Df), [
               faute(dz(im2s), "Tu as perdu le $i$ : la différence d’un nombre et de son conjugué est imaginaire pure, $2i\\sin x$.", "i perdu dans la différence"),
               faute(dz(cneg(Df)), "Tu as retranché dans l’autre ordre : la différence est $e^{ix} - e^{-ix}$, pas $e^{-ix} - e^{ix}$.", "différence prise dans l’autre ordre")]),
-            qcm(h, "Quel est le conjugué de $e^{ix}$ ?", dz(zb), [
-              faute(dz(cneg(z)), "Tu as pris l’opposé : $-z$ est le demi-tour autour de $O$. Le conjugué garde la partie réelle et change le signe de la partie imaginaire.", "opposé pris pour le conjugué"),
-              faute(dz(cneg(zb)), "Tu as pris l’opposé du conjugué : $-\\bar z$ a pour argument $\\pi - x$. Le conjugué de $e^{ix}$ est $e^{-ix}$.", "opposé du conjugué pris pour le conjugué")]),
             qcm(h, `Quelle est l’expression de $\\${fn} x$ donnée par les formules d’Euler ?`, D(eul.bon), eul.f.map(([t, fb, e]) => faute(D(t), fb, e))),
           ],
           correction: [
+            { tex: `\\overline{e^{ix}} = e^{-ix} = ${T(zb)}`, r: "Le conjugué change le signe de la partie imaginaire." },
             { tex: `e^{ix} = ${T(z)}, \\quad e^{-ix} = ${T(zb)}`, r: "Un nombre et son conjugué : même partie réelle, parties imaginaires opposées." },
             { tex: `e^{ix} + e^{-ix} = ${T(S)} = 2\\cos x`, r: "La somme est réelle : les parties imaginaires s’annulent." },
             { tex: `e^{ix} - e^{-ix} = ${T(Df)} = 2i\\sin x`, r: "La différence est imaginaire pure : les parties réelles s’annulent." },
-            { tex: `\\overline{e^{ix}} = e^{-ix} = ${T(zb)}`, r: "Le conjugué change le signe de la partie imaginaire." },
             { tex: `\\${fn} x = ${eul.bon}`, r: cosF ? "La somme est $2\\cos x$ : on divise par 2." : "La différence est $2i\\sin x$ : on divise par $2i$." },
           ],
         };
@@ -118,7 +125,7 @@ export const EXERCICES = [
     titre: "Linéariser cos², sin², cos³ ou sin³",
     niveau: 1,
     capacites: ["maths-sexp 2.4.3", "maths-sm 2.2.4"],
-    erreurs: ["2 d’Euler oublié en regroupant", "$e^{ix}e^{-ix}$ pris pour 0", "$(2i)^n$ pris pour $2^n$ dans un sinus", "dénominateur $2^n$ oublié", "i perdu dans 2i sin kx", "puissance lue comme un angle multiplié", "formule de cos² recopiée pour sin²", "binôme 1, 1, 1, 1 au lieu de 1, 3, 3, 1", "signe de (2i)³ perdu"],
+    erreurs: ["2 d’Euler oublié en regroupant", "$e^{ix}e^{-ix}$ pris pour 0", "$(2i)^n$ pris pour $2^n$ dans un sinus", "dénominateur $2^n$ oublié", "i perdu dans 2i sin kx", "puissance lue comme un angle multiplié", "formule de cos² recopiée pour sin²", "signe de (2i)³ perdu"],
     gen(h) {
       return tirer(h, () => {
         const f = h.pick(["cos2", "sin2", "cos3", "sin3"]);
@@ -132,7 +139,7 @@ export const EXERCICES = [
             exp: "\\dfrac{e^{2ix} + 2e^{ix}e^{-ix} + e^{-2ix}}{4}",
             ok: ["\\dfrac{2\\cos 2x + 2}{4}", (x) => [(2 * c(x, 2) + 2) / 4, 0]],
             l1: ["\\dfrac{\\cos 2x + 2}{4}", (x) => [(c(x, 2) + 2) / 4, 0], "Tu as regroupé $e^{2ix} + e^{-2ix}$ en $\\cos 2x$ : c’est $2\\cos 2x$.", "2 d’Euler oublié en regroupant"],
-            l2: ["\\dfrac{2\\cos 2x}{4}", (x) => [(2 * c(x, 2)) / 4, 0], "Tu as pris $e^{ix}e^{-ix}$ pour 0 : il vaut $e^{i(x - x)} = 1$.", "$e^{ix}e^{-ix}$ pris pour 0"],
+            l2: ["\\dfrac{\\cos 2x}{4}", (x) => [c(x, 2) / 4, 0], "Deux erreurs : tu as pris $e^{ix}e^{-ix}$ pour 0, alors qu’il vaut $e^{i(x - x)} = 1$, et tu as regroupé $e^{2ix} + e^{-2ix}$ en $\\cos 2x$ : c’est $2\\cos 2x$.", "$e^{ix}e^{-ix}$ pris pour 0"],
             r1: [`\\cos 2x`, (x) => [c(x, 2), 0], "Tu as lu $\\cos^2 x$ comme $\\cos 2x$ : le carré ne multiplie pas l’angle. En $x = 0$, $\\cos^2 0 = 1$ et $\\cos 0 = 1$ ; en $x = \\pi/2$, $\\cos^2(\\pi/2) = 0$ et $\\cos \\pi = -1$.", "puissance lue comme un angle multiplié"],
             r2: [linStr(combi([1, 2], L.cos.map(([q, k]) => [Q(q[0], 2 * q[1]), k])), "tex"), (x) => [0.5 + 0.25 * c(x, 2), 0], "Tu as oublié le 2 d’Euler en regroupant : le coefficient de $\\cos 2x$ est deux fois trop petit.", "2 d’Euler oublié en regroupant"],
           },
@@ -148,15 +155,15 @@ export const EXERCICES = [
             exp: "\\dfrac{e^{3ix} + 3e^{ix} + 3e^{-ix} + e^{-3ix}}{8}",
             ok: ["\\dfrac{2\\cos 3x + 6\\cos x}{8}", (x) => [(2 * c(x, 3) + 6 * c(x, 1)) / 8, 0]],
             l1: ["\\dfrac{\\cos 3x + 3\\cos x}{8}", (x) => [(c(x, 3) + 3 * c(x, 1)) / 8, 0], "Tu as regroupé $e^{3ix} + e^{-3ix}$ en $\\cos 3x$ : c’est $2\\cos 3x$.", "2 d’Euler oublié en regroupant"],
-            l2: ["2\\cos 3x + 6\\cos x", (x) => [2 * c(x, 3) + 6 * c(x, 1), 0], "Tu as perdu le dénominateur 8 en regroupant.", "dénominateur $2^n$ oublié"],
+            l2: ["\\cos 3x + 3\\cos x", (x) => [c(x, 3) + 3 * c(x, 1), 0], "Deux erreurs : tu as perdu le dénominateur 8, et regroupé $e^{3ix} + e^{-3ix}$ en $\\cos 3x$ : c’est $2\\cos 3x$.", "dénominateur $2^n$ oublié"],
             r1: [`\\cos 3x`, (x) => [c(x, 3), 0], "Tu as lu $\\cos^3 x$ comme $\\cos 3x$ : une puissance ne multiplie pas l’angle. En $x = \\pi/3$, $\\cos^3(\\pi/3) = 1/8$ et $\\cos\\pi = -1$.", "puissance lue comme un angle multiplié"],
-            r2: ["\\dfrac{1}{4}\\cos 3x + \\dfrac{1}{4}\\cos x", (x) => [0.25 * c(x, 3) + 0.25 * c(x, 1), 0], "Tu as pris les coefficients du binôme 1, 1, 1, 1 au lieu de 1, 3, 3, 1 : le terme en $\\cos x$ porte le coefficient 3.", "binôme 1, 1, 1, 1 au lieu de 1, 3, 3, 1"],
+            r2: ["\\dfrac{1}{8}\\cos 3x + \\dfrac{3}{8}\\cos x", (x) => [0.125 * c(x, 3) + 0.375 * c(x, 1), 0], "Tu as oublié le 2 d’Euler en regroupant : chaque coefficient est deux fois trop petit.", "2 d’Euler oublié en regroupant"],
           },
           sin3: {
             exp: "\\dfrac{e^{3ix} - 3e^{ix} + 3e^{-ix} - e^{-3ix}}{(2i)^3}",
             ok: ["\\dfrac{2i\\sin 3x - 6i\\sin x}{-8i}", (x) => [(2 * s(x, 3) - 6 * s(x, 1)) / -8, 0]],
             l1: ["\\dfrac{2\\sin 3x - 6\\sin x}{-8i}", (x) => [0, (2 * s(x, 3) - 6 * s(x, 1)) / 8], "Tu as perdu le $i$ : $e^{3ix} - e^{-3ix} = 2i\\sin 3x$, pas $2\\sin 3x$.", "i perdu dans 2i sin kx"],
-            l2: ["\\dfrac{2i\\sin 3x - 6i\\sin x}{8i}", (x) => [(2 * s(x, 3) - 6 * s(x, 1)) / 8, 0], "Tu as pris $(2i)^3$ pour $8i$ : $i^3 = -i$, donc $(2i)^3 = -8i$.", "signe de (2i)³ perdu"],
+            l2: ["\\dfrac{2\\sin 3x - 6\\sin x}{8i}", (x) => [0, -(2 * s(x, 3) - 6 * s(x, 1)) / 8], "Deux erreurs : tu as perdu le $i$ du numérateur ($e^{3ix} - e^{-3ix} = 2i\\sin 3x$), et pris $(2i)^3$ pour $8i$ : $(2i)^3 = 8i^3 = -8i$, car $i^3 = -i$.", "signe de (2i)³ perdu"],
             r1: [`\\sin 3x`, (x) => [s(x, 3), 0], "Tu as lu $\\sin^3 x$ comme $\\sin 3x$ : une puissance ne multiplie pas l’angle. En $x = \\pi/2$, $\\sin^3(\\pi/2) = 1$ et $\\sin(3\\pi/2) = -1$.", "puissance lue comme un angle multiplié"],
             r2: ["\\dfrac{1}{4}\\sin 3x - \\dfrac{3}{4}\\sin x", (x) => [0.25 * s(x, 3) - 0.75 * s(x, 1), 0], "Tu as perdu le signe de $(2i)^3 = -8i$ : le résultat est l’opposé du bon.", "signe de (2i)³ perdu"],
           },
@@ -181,7 +188,9 @@ export const EXERCICES = [
           correction: [
             { tex: `${nom} = \\left(\\dfrac{e^{ix} ${kind === "cos" ? "+" : "-"} e^{-ix}}{${kind === "cos" ? "2" : "2i"}}\\right)^${n}`, r: kind === "cos" ? "Les formules d’Euler : $\\cos x = \\dfrac{e^{ix} + e^{-ix}}{2}$." : "Les formules d’Euler : $\\sin x = \\dfrac{e^{ix} - e^{-ix}}{2i}$." },
             { tex: `f(x) = ${T0.exp}`, r: "On développe avec le binôme, et $e^{ix}e^{-ix} = 1$." },
+            ...(kind === "sin" ? [{ tex: n === 2 ? "(2i)^2 = 4i^2 = -4" : "(2i)^3 = 8i^3 = -8i", r: n === 2 ? "Le dénominateur : $i^2 = -1$." : "Le dénominateur : $i^2 = -1$ et $i^3 = i^2 \\times i = -i$." }] : []),
             { tex: `f(x) = ${T0.ok[0]}`, r: n % 2 === 0 ? "On regroupe un nombre et son miroir : $e^{ikx} + e^{-ikx} = 2\\cos kx$." : kind === "cos" ? "On regroupe un nombre et son miroir : $e^{ikx} + e^{-ikx} = 2\\cos kx$." : "On regroupe un nombre et son miroir : $e^{ikx} - e^{-ikx} = 2i\\sin kx$." },
+            ...(f === "sin3" ? [{ tex: "f(x) = \\dfrac{i\\,(2\\sin 3x - 6\\sin x)}{-8i} = \\dfrac{2\\sin 3x - 6\\sin x}{-8}", r: "On simplifie par $i$, en facteur au numérateur et au dénominateur." }] : []),
             { tex: `f(x) = ${resOk[0]}`, r: "On simplifie par le dénominateur." },
             { t: kind === "cos" ? "Contrôle en $x = 0$ : $f(0) = 1$ et la formule donne la même valeur." : "Contrôle en $x = \\pi/2$ : $f(\\pi/2) = 1$ et la formule donne la même valeur (en $x = 0$, tout sinus vaut 0 : le contrôle ne verrait rien)." },
           ],
@@ -196,7 +205,7 @@ export const EXERCICES = [
     titre: "Une égalité de deux modules et son ensemble de points",
     niveau: 2,
     capacites: ["maths-sexp 2.4.4", "maths-sexp 2.4.7", "maths-sm 2.2.2", "maths-sm 2.2.3", "maths-sm 2.2.10"],
-    erreurs: ["signe de l’affixe lu à l’envers", "cercle de diamètre confondu avec la médiatrice", "droite (AB) confondue avec la médiatrice", "médiatrice du segment aux affixes de signe changé"],
+    erreurs: ["signe de l’affixe lu à l’envers", "signe corrigé sur la seule partie réelle", "parties réelle et imaginaire échangées", "cercle de diamètre confondu avec la médiatrice", "droite (AB) confondue avec la médiatrice", "médiatrice du segment aux affixes de signe changé"],
     gen(h) {
       return tirer(h, () => {
         const a = gauss(h, 3), b = gauss(h, 3);
@@ -205,13 +214,18 @@ export const EXERCICES = [
         const l = mediatrice(a, b), lf = mediatrice(cneg(a), cneg(b)), lab = droiteAB(a, b);
         const e = (x) => eqDroite(x, "tex"), eq = e(l), ef = e(lf), eab = e(lab);
         if (new Set([eq, ef, eab]).size < 3) throw new Error("deux droites égales");
+        if (votePiege(eq, ef, eab)) throw new Error("la bonne équation se devine par un vote sur la pente et la constante");
         const m = cscal(Q(1, 2), cadd(a, b));
+        // le troisième choix de la question 1 : un seul signe lu à l’envers (a a deux parties), sinon les deux parties échangées
+        const mixte = qre(a)[0] !== 0 && qim(a)[0] !== 0
+          ? faute(dz(cconj(a)), `Tu n’as corrigé que le signe de la partie réelle : dans $${diffZ(a)} = z - (${T(a)})$, la partie imaginaire change de signe elle aussi quand on enlève la parenthèse.`, "signe corrigé sur la seule partie réelle")
+          : faute(dz(C(qim(a), qre(a))), `Tu as échangé les deux parties de l’affixe : dans $${diffZ(a)} = z - (${T(a)})$, l’affixe de $A$ est $${T(a)}$, chaque partie à sa place.`, "parties réelle et imaginaire échangées");
         // la démarche, avec les valeurs du tirage : coefficient directeur de (AB), celui de la perpendiculaire, passage par le milieu I
         const xa = qre(a), ya = qim(a), xb = qre(b), yb = qim(b), xi = qre(m), yi = qim(m);
         const dx = qadd(xb, qmul(-1, xa)), dy = qadd(yb, qmul(-1, ya));
         const fq = (q) => (q[1] === 1 ? String(q[0]) : `${q[0] < 0 ? "-" : ""}\\dfrac{${Math.abs(q[0])}}{${q[1]}}`);
         const pq = (q) => (q[0] < 0 ? `(${fq(q)})` : fq(q));
-        const sous = (v, q) => (q[0] === 0 ? v : `${v} - ${pq(q)}`);
+        const sous = (v, q) => (q[0] === 0 ? v : q[0] < 0 ? `${v} + ${fq([-q[0], q[1]])}` : `${v} - ${fq(q)}`);
         const derive = [];
         if (dx[0] === 0) derive.push({ tex: `x_A = x_B = ${fq(xa)}`, r: "$A$ et $B$ ont la même abscisse : $(AB)$ est verticale, donc $E$, perpendiculaire à $(AB)$, est horizontale." }, { tex: `y_I = ${fq(yi)} \\implies y = ${fq(yi)}`, r: "$E$ passe par le milieu $I$ de $[AB]$." });
         else if (dy[0] === 0) derive.push({ tex: `y_A = y_B = ${fq(ya)}`, r: "$A$ et $B$ ont la même ordonnée : $(AB)$ est horizontale, donc $E$, perpendiculaire à $(AB)$, est verticale." }, { tex: `x_I = ${fq(xi)} \\implies x = ${fq(xi)}`, r: "$E$ passe par le milieu $I$ de $[AB]$." });
@@ -220,14 +234,15 @@ export const EXERCICES = [
           derive.push(
             { tex: `m_{(AB)} = \\dfrac{y_B - y_A}{x_B - x_A} = \\dfrac{${fq(yb)} - ${pq(ya)}}{${fq(xb)} - ${pq(xa)}} = ${fq(mab)}`, r: "Le coefficient directeur de $(AB)$." },
             { tex: `m_E = -\\dfrac{1}{m_{(AB)}} = ${fq(mp)}`, r: "Deux droites perpendiculaires ont des coefficients directeurs opposés et inverses." },
-            { tex: `${sous("y", yi)} = ${pq(mp)}\\left(${sous("x", xi)}\\right)`, r: `$E$ passe par le milieu $I(${T(m)})$ de $[AB]$.` },
+            { tex: `${sous("y", yi)} = ${fq(mp)}\\left(${sous("x", xi)}\\right)`, r: `$E$ passe par le milieu $I(${T(m)})$ de $[AB]$.` },
           );
         }
         return {
           enonce: `<p>Soit $E$ l’ensemble des points $M$ d’affixe $z$ tels que $|${diffZ(a)}| = |${diffZ(b)}|$.</p>`,
           questions: [
             qcm(h, `Dans $|${diffZ(a)}|$, quelle est l’affixe du point $A$ tel que $|${diffZ(a)}| = AM$ ?`, dz(a), [
-              faute(dz(cneg(a)), "Tu as lu le signe à l’envers : $|z - p|$ est la distance de $M$ au point d’affixe $p$, et $z + p = z - (-p)$.", "signe de l’affixe lu à l’envers")]),
+              faute(dz(cneg(a)), `Tu as lu le signe à l’envers : $|z - p|$ est la distance de $M$ au point d’affixe $p$, et ici $${diffZ(a)} = z - (${T(a)})$ : l’affixe de $A$ est $${T(a)}$.`, "signe de l’affixe lu à l’envers"),
+              mixte]),
             qcm(h, "Quelle est la nature de $E$ ?", "la médiatrice du segment $[AB]$", [
               faute("le cercle de diamètre $[AB]$", "Tu as pris le cercle de diamètre $[AB]$ : l’égalité des distances $AM = BM$ décrit la médiatrice.", "cercle de diamètre confondu avec la médiatrice"),
               faute("la droite $(AB)$", "Tu as pris la droite $(AB)$ : sur $(AB)$, hors du milieu, $M$ est plus près d’un point que de l’autre.", "droite (AB) confondue avec la médiatrice")]),
@@ -239,52 +254,37 @@ export const EXERCICES = [
             { tex: `|${diffZ(a)}| = |${ceq(a, C(0)) ? "z" : `z - (${T(a)})`}| = AM, \\quad |${diffZ(b)}| = |${ceq(b, C(0)) ? "z" : `z - (${T(b)})`}| = BM`, r: "$|z - p|$ est la distance de $M$ au point d’affixe $p$." },
             { t: `$E$ est la médiatrice de $[AB]$, avec $A(${T(a)})$ et $B(${T(b)})$ : la droite des points tels que $AM = BM$.` },
             ...derive,
-            { tex: `E : ${eq}`, r: `Elle passe par le milieu $I(${T(m)})$ de $[AB]$ et lui est perpendiculaire à $(AB)$.` },
+            { tex: `E : ${eq}`, r: `Elle passe par le milieu $I(${T(m)})$ de $[AB]$ et est perpendiculaire à $(AB)$.` },
           ],
         };
       }, valide);
     },
   },
 
-  /* 4 — |kz − w| = r, |z̄ − w| = r : un cercle, son centre et son rayon, et la traduction centre-rayon → module */
+  /* 4 — |kz − w| = r : un cercle, son centre et son rayon, et la traduction centre-rayon → module */
   {
     id: "cercle-module",
     titre: "Un cercle écrit avec un module : centre et rayon",
     niveau: 2,
     capacites: ["maths-sexp 2.4.4", "maths-sexp 2.4.7", "maths-sm 2.2.3", "maths-sm 2.2.10"],
-    erreurs: ["rayon non divisé par le facteur", "facteur divisé deux fois", "facteur divisé trois fois", "rayon multiplié par le facteur", "centre de signe faux", "facteur non divisé dans le centre", "centre w au lieu de w barre", "centre et rayon échangés", "rayon pris pour son carré", "rayon confondu avec |w|"],
+    erreurs: ["rayon non divisé par le facteur", "facteur divisé deux fois", "rayon multiplié par le facteur", "rayon pris dans l’affixe du centre", "centre de signe faux", "facteur non divisé dans le centre", "centre et rayon échangés"],
     gen(h) {
       const cible = h.int(0, 2);                                                   // combien de leurres du rayon sont plus petits que le bon : 0, 1 ou 2
       return tirer(h, () => {
-        const conj = h.pick([false, true]);
-        const k = h.pick([2, 3, -2]), c0 = gaussNonNul(h, 3), rho = h.int(1, 4), w = conj ? gaussNonNul(h, 3) : cscal(k, c0), r = conj ? rho : Math.abs(k) * rho;
-        if (conj && ceq(w, cconj(w))) throw new Error("w réel");
-        const centre = conj ? cconj(w) : c0, rayon = rho;
+        const k = h.pick([2, 3]), c0 = gaussNonNul(h, 3), rho = h.int(1, 4), w = cscal(k, c0), r = k * rho;      // le facteur k est positif : |k| = k
         // la traduction d’un cercle donné par son centre et son rayon (la forme de SExp 2022, question 4)
         const om = gaussNonNul(h, 3), r0 = h.int(1, 4);
         if (r0 * r0 === qnum(mod2Q(om))) throw new Error("rayon = |ω|");
-        if (conj && qnum(mod2Q(w)) === rho * rho) throw new Error("|w| = r");
         const kztex = (() => { const re = -w.re[0][0], im = -w.im[0][0]; return `${k === 1 ? "" : k}z${re === 0 ? "" : ` ${re < 0 ? "-" : "+"} ${Math.abs(re)}`}${im === 0 ? "" : ` ${im < 0 ? "-" : "+"} ${Math.abs(im) === 1 ? "" : Math.abs(im)}i`}`; })();
-        const exprAff = conj ? `\\bar z${moins(w)}` : kztex;
-        const modW = modStr(mod2Q(w), "tex");
-        const zc = diffZ(cconj(w));                                                  // z − w̄ : l’intérieur conjugué
-        const q1 = conj
-          ? qcm(h, "Quel est le centre de ce cercle ?", dz(cconj(w)), [
-            faute(dz(w), `Tu as gardé $${T(w)}$ : en conjuguant l’intérieur, $|${exprAff}| = |${zc}|$, le centre est $${T(cconj(w))}$.`, "centre w au lieu de w barre"),
-            faute(dz(cneg(cconj(w))), "Tu as perdu le signe : dans $|z - \\omega|$, le centre est le point d’affixe $\\omega$, avec son signe.", "centre de signe faux")])
-          : qcm(h, "Quel est le centre de ce cercle ?", dz(c0), [
+        const q1 = qcm(h, "Quel est le centre de ce cercle ?", dz(c0), [
             faute(dz(cneg(c0)), `Tu as lu le signe à l’envers : $${kztex} = ${k}(z${moins(c0)})$, le centre est le point d’affixe $${T(c0)}$.`, "centre de signe faux"),
             faute(dz(w), `Tu as gardé $${T(w)}$ : en mettant $${k}$ en facteur, on divise aussi $${T(w)}$ par $${k}$, ce qui donne $${T(c0)}$.`, "facteur non divisé dans le centre")]);
         // le rayon : le bon, et deux leurres dont l’un est plus petit (le facteur divisé deux fois)
         const frTex = (q) => (q[1] === 1 ? String(q[0]) : `\\dfrac{${q[0]}}{${q[1]}}`);
         const deuxFois = Q(rho, Math.abs(k)), deuxFoisTex = frTex(deuxFois);
-        if (!conj && deuxFois[0] === deuxFois[1] * rho) throw new Error("rayon divisé deux fois : confondu");
-        const q2 = conj
-          ? qcm(h, "Quel est le rayon de ce cercle ?", D(String(rho)), [
-            faute(D(String(rho * rho)), `Tu as pris le carré : le rayon est $${rho}$, le second membre de l’égalité, pas son carré.`, "rayon pris pour son carré"),
-            faute(D(modW), `Tu as calculé le module de $${T(w)}$ : le rayon est le second membre de l’égalité, ici $${rho}$.`, "rayon confondu avec |w|")])
-          : (() => {
-            const ak = Math.abs(k), zc0 = `z${moins(c0)}`;
+        if (deuxFois[0] === deuxFois[1] * rho) throw new Error("rayon divisé deux fois : confondu");
+        const q2 = (() => {
+            const ak = k, zc0 = `z${moins(c0)}`;
             const sansDiviser = faute(D(String(r)), `Tu as sorti le facteur ${ak} sans diviser le rayon : $|${k}|\\,|${zc0}| = ${r}$ donne $|${zc0}| = ${rho}$.`, "rayon non divisé par le facteur");
             const deuxF = faute(D(deuxFoisTex), `Tu as divisé deux fois par ${ak} : $|${k}|\\,|${zc0}| = ${r}$ donne déjà $|${zc0}| = ${rho}$, et ${rho} ne se divise plus.`, "facteur divisé deux fois");
             const multiplie = faute(D(String(r * ak)), `Tu as multiplié par ${ak} au lieu de diviser : $|${k}|\\,|${zc0}| = ${r}$ donne $|${zc0}| = ${rho}$.`, "rayon multiplié par le facteur");
@@ -309,16 +309,11 @@ export const EXERCICES = [
           faute(D(`|z${moins(cneg(om))}| = ${r0}`), "Tu as lu le signe à l’envers : $|z - \\omega|$ est la distance de $M$ au point d’affixe $\\omega$.", "centre de signe faux"),
           faute(D(`|z - ${r0}| = ${modStr(mod2Q(om), "tex")}`), "Tu as échangé le centre et le rayon : dans $|z - \\omega| = r$, $\\omega$ est le centre et $r$ le rayon.", "centre et rayon échangés")]);
         return {
-          enonce: `<p>On considère l’ensemble $\\Gamma$ des points $M$ d’affixe $z$ tels que $|${exprAff}| = ${r}$.</p>`,
+          enonce: `<p>On considère l’ensemble $\\Gamma$ des points $M$ d’affixe $z$ tels que $|${kztex}| = ${r}$.</p>`,
           questions: [q1, q2, q3],
-          correction: conj
-            ? [
-              { tex: `|${exprAff}| = |\\overline{${zc}}| = |${zc}|`, r: "Un nombre et son conjugué ont le même module : on conjugue l’intérieur." },
-              { tex: `\\Omega(${T(cconj(w))}), \\quad r = ${r}`, r: `Le centre est le point d’affixe $${T(cconj(w))}$, le rayon est $${r}$.` },
-              { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega'| = ${r0}$, où $\\omega'$ est l’affixe de $\\Omega'$.` }]
-            : [
+          correction: [
               { tex: `${kztex} = ${k}\\left(z${moins(c0)}\\right)`, r: `On met $${k}$ en facteur : $${kztex}$ est $${k}$ fois $z$ moins l’affixe du centre.` },
-              { tex: `|${k}|\\,|z${moins(c0)}| = ${r} \\iff |z${moins(c0)}| = ${rho}`, r: `Le module d’un produit est le produit des modules : on divise le rayon par ${Math.abs(k)}.` },
+              { tex: `|${k}|\\,|z${moins(c0)}| = ${r} \\iff |z${moins(c0)}| = ${rho}`, r: `Le module d’un produit est le produit des modules : on divise le rayon par ${k}.` },
               { tex: `|z${moins(om)}| = ${r0}`, r: `Le cercle de centre $\\Omega'$ et de rayon $${r0}$ : $\\Omega' M = ${r0}$, soit $|z - \\omega'| = ${r0}$, où $\\omega'$ est l’affixe de $\\Omega'$.` }],
         };
       }, valide);
@@ -360,7 +355,7 @@ export const EXERCICES = [
         if (num.some((a, i) => num.some((b, j) => i !== j && Math.abs(a - b) < 1e-9))) throw new Error("valeurs confondues");
         const mTrue = Math.sqrt(qnum(r2z)), ma = rmod(ra), mb = rmod(rb);
         const abs = (r) => (rnum(r) < 0 ? rneg(r) : r);
-        const f1 = prod ? radd(ma, mb) : radd(ma, rneg(mb)), f2 = radd(abs(z.re), abs(z.im));
+        const f1 = prod ? radd(ma, mb) : abs(radd(ma, rneg(mb))), f2 = radd(abs(z.re), abs(z.im));   // quotient : l’écart des modules dans un sens ou dans l’autre (|z₁| = √2 et |z₂| = 2 donne 2 − √2)
         if (rnum(f1) <= 0 || [rnum(f1), rnum(f2)].some((v) => Math.abs(v - mTrue) < 1e-9) || Math.abs(rnum(f1) - rnum(f2)) < 1e-9) throw new Error("modules confondus");
         const modOk = MD(r2z), modF1 = D(exStr(f1, "tex")), modF2 = D(exStr(f2, "tex"));
         const argOk = A(kz), argF1 = A(prod ? ka - kb : ka + kb), argF2 = A(12 - kz);                                            // π − θ : l’argument de −z̄ (le quadrant voisin)

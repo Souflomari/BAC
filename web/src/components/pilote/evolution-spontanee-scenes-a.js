@@ -117,7 +117,7 @@ export function scenesA(ctx, O) {
       const nIni = [p.n1, p.n2, p.n3, p.n4];
       if (R) {
         const e = redoxEtat(xc), e0 = redoxEtat(0);
-        comp = [e[0], e[1]]; qNow = e[2]; qIni = e0[2];
+        comp = [e[1], e[0]]; qNow = e[2]; qIni = e0[2];
         scale = 1.15 * REDOX.somme;
       } else {
         comp = etatDe(nIni, xc); qNow = qrDe(comp); qIni = qrDe(nIni);
@@ -217,7 +217,8 @@ export function scenesA(ctx, O) {
       /* ----- barres ----- */
       show(this.bG, p.bars);
       const xs = xBarres(p.mode);
-      const lectures = p.nlab > 0.5 && (p.stat > 0.5 || xc <= 0.001 || xc >= 0.999);
+      // les lectures n'existent qu'à l'arrêt exact : dès que la transition commence, plus d'étiquette (1,0 ne passe pas à 1,00 en route)
+      const lectures = p.nlab > 0.5 && (p.stat > 0.5 || xc <= 1e-9 || xc >= 1 - 1e-9);
       this.bar.forEach((b, i) => {
         if (i >= comp.length) { show(b.gg, 0); return; }
         show(b.gg, 1);
@@ -225,14 +226,14 @@ export function scenesA(ctx, O) {
         b.rect.setAttribute("x", (cxb - 56).toFixed(1));
         b.rect.setAttribute("y", (BY - h).toFixed(1));
         b.rect.setAttribute("height", h.toFixed(1));
-        const reactif = R ? i === 1 : i < 2;
+        const reactif = R ? i === 0 : i < 2;
         b.rect.setAttribute("class", reactif ? "f-b k-ink" : "f-a k-a");
         show(b.rect, h > 0.6 ? 1 : 0);
         b.val.setAttribute("x", cxb.toFixed(1)); b.val.setAttribute("y", (BY - h - 14).toFixed(1));
         setFx(b.val, R ? "" : `${nAff(v)} mmol`);
         show(b.val, lectures && !R ? 1 : 0);
         b.nom.setAttribute("x", cxb.toFixed(1));
-        setFx(b.nom, R ? ["Zn^{2+}", "Ni^{2+}"][i] : ESPECES[i]);
+        setFx(b.nom, R ? ["Ni^{2+}", "Zn^{2+}"][i] : ESPECES[i]);
         const c = R ? v : v / V_ML;
         b.c1.setAttribute("x", cxb.toFixed(1)); b.c2.setAttribute("x", cxb.toFixed(1));
         setFx(b.c1, p.cl > 0.5 ? sciF(c, 1) : "");

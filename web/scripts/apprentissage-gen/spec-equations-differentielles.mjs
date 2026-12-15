@@ -28,10 +28,10 @@ export default {
     "carac-eq": q("O2", "-", "i", "carac-confondue"),
     "delta-pos": q("O2", "-", "-", "osc-a-b-echanges"),
     "delta-nul-ci": q("O2", "-", "racine-double-sans-x", "i"),
-    "delta-neg": q("O2", "-", "complexe-non-reel", "alpha-beta-echanges"),
+    "delta-neg": q("O2", "-", "i", "alpha-beta-echanges"),
     "delta-neg-ci": q("O2", "-", "osc-b-sans-omega", "i"),
-    "sm-ramener": q("SM", "-", "i", "signe-exposant"),
-    "sm-changement": q("SM", "-", "palier-b", "palier-signe"),
+    "sm-ramener": q("SM", "-", "i", "i"),
+    "sm-changement": q("SM", "-", "palier-b", "i"),
     "retour-cafe": q("O1", "-", "ci-sans-palier", "i"),
     bac: q("O2", "-", "i", "-"),
     "bac-calc": q("O2", "-", "i", "osc-a-b-echanges"),
@@ -65,6 +65,7 @@ export default {
     "ed-ordre2-carac": {
       "facteur x oublié pour une racine double": E("racine-double-sans-x"),
       "facteur e^{αx} oublié pour Δ < 0": E("complexe-sans-alpha"),
+      "signe de la partie réelle inversé": "i",
       "partie réelle et imaginaire inversées": E("alpha-beta-echanges"),
       "signe des racines inversé": "i",
     },
@@ -77,7 +78,8 @@ export default {
     "ed-sm-changement": {
       "terme b recopié comme palier": E("palier-b"),
       "signe perdu en isolant y": "i",
-      "signe de l’exposant inversé": E("signe-exposant"),
+      "signe moins mal distribué": "i",
+      "retour de z à y oublié": "i",
     },
   },
 };
