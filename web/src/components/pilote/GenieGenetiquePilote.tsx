@@ -23,7 +23,7 @@ export function GenieGenetiquePilote() {
       pourquoi={
         <>
           <li>
-            <b>Une énigme de la nature.</b> Des cellules de plante qui se divisent sans arrêt, sans aucune bactérie : tu paries
+            <b>Une énigme de la nature.</b> Des cellules de plante qui se divisent sans arrêt, sans aucune bactérie : tu paries
             sur la cause, puis tu vois comment une bactérie transfère un segment de son ADN.
           </li>
           <li>
