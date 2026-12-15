@@ -49,7 +49,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 12 | Fonction réciproque, Rolle et accroissements finis | `reciproque` | `antigravity/relecture-reciproque` | fait | 75 | Relecture à l'aveugle sur `ffa2053e` (40 étapes bureau/mobile + 10 gabarits d'exercices) : 5 bloquants, 9 à corriger, 4 à discuter (18 constats). |
 | 13 | Génétique des populations | `genetique-populations` | `antigravity/relecture-genetique-populations` | fait | 91 | Relecture à l'aveugle sur `ab39db91` (33 étapes bureau/mobile + 5 gabarits d'exercices) : 4 bloquants, 9 à corriger, 5 à discuter (18 constats). |
 | 14 | Ondes électromagnétiques et modulation d’amplitude | `modulation` | `antigravity/relecture-modulation` | fait | 92 | Relecture à l'aveugle sur `ab39db91` (46 étapes bureau/mobile + 7 gabarits d'exercices) : 4 bloquants, 9 à corriger, 5 à discuter (18 constats). |
-| 15 | Circuit RLC en régime forcé | `rlc-force` | `antigravity/relecture-rlc-force` | à faire | | |
+| 15 | Circuit RLC en régime forcé | `rlc-force` | `antigravity/relecture-rlc-force` | fait | 93 | Relecture à l'aveugle sur `ab39db91` (36 étapes bureau/mobile + 8 gabarits d'exercices) : 3 bloquants, 6 à corriger, 4 à discuter (13 constats). |
 | 16 | La fonction logarithme népérien : étude et limites | `ln-fonction` | `antigravity/relecture-ln-fonction` | à faire | | |
 | 17 | Propagation d’une onde lumineuse | `lumiere` | `antigravity/relecture-lumiere` | à faire | | |
 | 18 | L’information génétique : mitose, ADN, réplication | `mitose-adn` | `antigravity/relecture-mitose-adn` | à faire | | |
