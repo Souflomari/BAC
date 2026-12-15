@@ -237,8 +237,8 @@ export function scenesA(ctx) {
       // les ribosomes et la chaîne qui en sort
       this.rb = E("g", {}, this.ba);
       [[250, 322], [565, 330], [610, 395], [660, 335]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
-      txt(this.rb, 655, 458, "ribosomes", "t-sous", "end");
-      E("line", { x1: 628, y1: 444, x2: 612, y2: 414, class: "k-dim", "stroke-width": 1.6 }, this.rb);
+      txt(this.rb, 668, 290, "ribosomes", "t-sous", "middle");
+      E("line", { x1: 662, y1: 298, x2: 660, y2: 312, class: "k-dim", "stroke-width": 1.6 }, this.rb);
       this.ch = E("g", {}, this.ba);
       this.chb = [];
       const pts = [[705, 330], [740, 360], [775, 330], [810, 360]];
@@ -278,7 +278,7 @@ export function scenesA(ctx) {
       const aR = R + 34, ap = (f, k) => [cx + (aR + k) * Math.sin(2 * Math.PI * f), cy - (aR + k) * Math.cos(2 * Math.PI * f)];
       E("path", { d: arc(cx, cy, aR, PLASMIDE_TI.adnT[0], PLASMIDE_TI.adnT[1]), class: "k-ink nofill", "stroke-width": 3 }, this.zt);
       [PLASMIDE_TI.adnT[0], PLASMIDE_TI.adnT[1]].forEach((f) => { const [a1, b1] = ap(f, -8), [a2, b2] = ap(f, 8); E("line", { x1: a1, y1: b1, x2: a2, y2: b2, class: "k-ink", "stroke-width": 3 }, this.zt); });
-      this.tiT = txt(this.zt, 222, 350, "segment ADN-T", "t-titre s-ink", "end");
+      this.tiT = txt(this.zt, 248, 350, "segment ADN-T", "t-titre s-ink", "end");
       this.galT = txt(this.zt, 322, 296, "gènes de la galle", "t-titre s-ink", "start");
       this.utT = txt(this.zt, 322, 296, "gène utile", "t-titre s-a", "start");
       txt(this.zg, cx, cy + 6, "plasmide", "t-titre s-ink", "middle");

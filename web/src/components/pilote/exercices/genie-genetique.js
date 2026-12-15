@@ -51,13 +51,13 @@ function svgCarte(c) {
   let g = T(70, 32, "fragment d’ADN portant la partie codante d’un gène", { size: 27, fill: GRIS, anchor: "start" });
   const a0 = X(F.codante[0], F.long), a1 = X(F.codante[1], F.long);
   g += `<rect x="70" y="118" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${a0}" y="104" width="${a1 - a0}" height="40" fill="none" stroke="${ACC}" stroke-width="3"/>` + T((a0 + a1) / 2, 132, "partie codante", { size: 27 });
-  Object.entries(F.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kf[0]; g += `<line x1="${X(p, F.long)}" x2="${X(p, F.long)}" y1="${haut ? 92 : 146}" y2="${haut ? 108 : 166}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, F.long), haut ? 82 : 198, enz, { size: 28, bold: 1 }) + T(X(p, F.long), haut ? 58 : 224, String(p), { size: 20, fill: GRIS }); }));
-  g += T(a0 - 6, 164, String(F.codante[0]), { size: 20, fill: GRIS, anchor: "end" }) + T(a1 + 6, 164, String(F.codante[1]), { size: 20, fill: GRIS, anchor: "start" });
+  Object.entries(F.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kf[0]; g += `<line x1="${X(p, F.long)}" x2="${X(p, F.long)}" y1="${haut ? 92 : 146}" y2="${haut ? 108 : 166}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, F.long), haut ? 82 : 198, enz, { size: 28, bold: 1 }) + T(X(p, F.long), haut ? 58 : 226, String(p), { size: 26, fill: GRIS }); }));
+  g += T(a0 - 6, 166, String(F.codante[0]), { size: 26, fill: GRIS, anchor: "end" }) + T(a1 + 6, 166, String(F.codante[1]), { size: 26, fill: GRIS, anchor: "start" });
   g += T(70, 262, "plasmide (mis à plat)", { size: 27, fill: GRIS, anchor: "start" });
   const r0 = X(P.resistance[0], P.long), r1 = X(P.resistance[1], P.long);
   g += `<rect x="70" y="352" width="860" height="12" fill="none" stroke="${GRIS}" stroke-width="2"/><rect x="${r0}" y="338" width="${r1 - r0}" height="40" fill="none" stroke="${GRIS}" stroke-width="3" stroke-dasharray="6 4"/>` + T((r0 + r1) / 2, 432, "gène de résistance", { size: 27 });
-  Object.entries(P.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kp[0]; g += `<line x1="${X(p, P.long)}" x2="${X(p, P.long)}" y1="${haut ? 326 : 380}" y2="${haut ? 342 : 400}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, P.long), haut ? 316 : 432, enz, { size: 28, bold: 1 }) + T(X(p, P.long), haut ? 294 : 460, String(p), { size: 20, fill: GRIS }); }));
-  g += T(r0 - 6, 394, String(P.resistance[0]), { size: 20, fill: GRIS, anchor: "end" }) + T(r1 + 6, 394, String(P.resistance[1]), { size: 20, fill: GRIS, anchor: "start" });
+  Object.entries(P.sites).forEach(([enz, ps]) => ps.forEach((p) => { const haut = enz === kp[0]; g += `<line x1="${X(p, P.long)}" x2="${X(p, P.long)}" y1="${haut ? 326 : 380}" y2="${haut ? 342 : 400}" stroke="${ENC}" stroke-width="4"/>` + T(X(p, P.long), haut ? 316 : 432, enz, { size: 28, bold: 1 }) + T(X(p, P.long), haut ? 294 : 462, String(p), { size: 26, fill: GRIS }); }));
+  g += T(r0 - 6, 398, String(P.resistance[0]), { size: 26, fill: GRIS, anchor: "end" }) + T(r1 + 6, 398, String(P.resistance[1]), { size: 26, fill: GRIS, anchor: "start" });
   return sv(1000, 470, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", g);
 }
 /** Un plasmide : un anneau, des sites numérotés, un gène de résistance. */
@@ -107,7 +107,7 @@ export const EXERCICES = [
   /* 2 — choisir l'enzyme */
   {
     id: "choisir-enzyme", titre: "Choisir l’enzyme de restriction", niveau: 3, capacites: CAP("2.3.1"),
-    erreurs: ["l’enzyme qui coupe dans la partie codante", "deux enzymes pour un même gène", "deux enzymes différentes"],
+    erreurs: ["l’enzyme qui coupe dans la partie codante", "celle qui coupe le plus", "deux enzymes différentes", "les enzymes coupent n’importe où"],
     gen(h) {
       const bonne = h.pick(["EcoRI", "BamHI"]), autre = bonne === "EcoRI" ? "BamHI" : "EcoRI";
       const L = h.int(12, 14) * 100, a = h.int(3, 4) * 100, b = a + h.int(4, 5) * 100;
@@ -124,11 +124,11 @@ export const EXERCICES = [
           { type: "qcm", q: "En vous basant sur le document, déterminez l’enzyme de restriction à utiliser pour insérer la partie codante de ce gène dans le plasmide. (1 pt, indicatif)", options: h.melange([
             opt(`${bonne}`, true),
             opt(`${autre}`, false, `${autre} coupe à l’intérieur de la partie codante (position ${carte.fragment.sites[autre].find((p) => p >= a && p <= b)}) : elle la détruirait.`, "l’enzyme qui coupe dans la partie codante"),
-            opt(`les deux enzymes`, false, `Couper plus n’est pas mieux : ${autre} tombe dans la partie codante.`, "deux enzymes pour un même gène")]) },
+            opt(`les deux enzymes`, false, `Couper plus n’est pas mieux : ${autre} tombe dans la partie codante.`, "celle qui coupe le plus")]) },
           { type: "qcm", q: "Justifiez votre réponse. (1 pt, indicatif)", options: h.melange([
             opt("elle a un site de chaque côté de la partie codante, et un seul site sur le plasmide, hors du gène de résistance", true),
             opt("elle a un site de chaque côté de la partie codante, mais on ouvre le plasmide avec l’autre enzyme, hors du gène de résistance", false, "Deux enzymes différentes laissent des bouts qui ne s’apparient pas : il faut la même enzyme des deux côtés.", "deux enzymes différentes"),
-            opt("elle coupe aussi à l’intérieur de la partie codante, ce qui dégage mieux le gène du fragment et du plasmide", false, "Une coupure dans la partie codante la détruit : l’enzyme ne doit couper qu’autour d’elle.", "l’enzyme qui coupe dans la partie codante")]) },
+            opt("elle coupe n’importe où sur la carte, donc le nombre de sites ne compte pas : prendre celle qui en a le plus", false, "Une enzyme de restriction ne coupe qu’à son site, et une coupure dans la partie codante la détruit : le nombre de coupures ne mesure pas la qualité du choix.", "les enzymes coupent n’importe où")]) },
         ],
         correction: [
           { t: `${bonne} coupe aux positions ${sBon.join(" et ")} : de part et d’autre de la partie codante (${a} à ${b}), sans la couper.` },
