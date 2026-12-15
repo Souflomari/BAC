@@ -67,6 +67,8 @@ export default {
       "ln 1 lu 1": R("valeur-aux-bornes-mal-lue"),
       [CS]: R("crochet-seul"),
       "borne du bas oubliée dans le crochet": R("valeur-aux-bornes-mal-lue"),
+      "valeur de G(1) mal évaluée": R("valeur-aux-bornes-mal-lue"),
+      "valeur de G(e) mal évaluée": R("valeur-aux-bornes-mal-lue"),
       "F(a) − F(b)": R("bornes-echangees"),
     },
     "ipp-double": {

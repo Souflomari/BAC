@@ -42,7 +42,7 @@ export const INTEGRATION_PARTIES: CatalogueLecon = {
     "chaine-fin": { capacites: IP, juste: 0, options: [{ t: "e − 2", e: "aucune" }, { t: "e − 1", e: "ipp.coefficient-perdu" }, { t: "2 − e", e: "ipp.mauvais-morceau-reutilise" }] },
     "retour-ln": { capacites: IP, juste: 0, options: [{ t: "on peut : u(x) = ln x, v′(x) = 1", e: "aucune" }, { t: "on peut : u(x) = 1, v′(x) = ln x", e: "ipp.v-prime-egale-recherche" }, { t: "on ne peut pas : ln x n’est pas", e: "ipp.un-seul-terme" }] },
     "retour-calcul": { capacites: IP, juste: 0, options: [{ t: "= (e × 1 − 1 × 0) − (e − 1)", e: "aucune" }, { t: "= (e × 1 − 1 × 1) − (e − 1)", e: "ipp.valeur-aux-bornes-mal-lue" }, { t: "= (e × 1 − 1 × 0) − (1 − e)", e: "ipp.bornes-echangees" }] },
-    "retour-rectangle": { capacites: IP, juste: 0, options: [{ t: "la région entre la courbe, l’axe", e: "aucune" }, { t: "la région entre la courbe, l’axe", e: "ipp.regions-confondues" }, { t: "la région entre les deux axes, l", e: "ipp.regions-confondues" }] },
+    "retour-rectangle": { capacites: IP, juste: 0, options: [{ t: "la région entre la courbe, les d", e: "aucune" }, { t: "la région entre la courbe, l’axe", e: "ipp.regions-confondues" }, { t: "la région entre les deux axes, l", e: "ipp.regions-confondues" }] },
     "encadrer-pari": { capacites: [], juste: null, options: [{ t: "ne s’encadre pas non plus", e: "aucune" }, { t: "vaut 6, le trapèze sous la corde", e: "aucune" }, { t: "se coince entre deux rectangles", e: "aucune" }] },
     "moyenne-ineg": { capacites: EN, juste: 0, options: [{ t: "2 ≤ K ≤ 10", e: "aucune" }, { t: "1 ≤ K ≤ 5", e: "ipp.moyenne-sans-longueur" }, { t: "0 ≤ K ≤ 4", e: "ipp.moyenne-bornes-de-x" }] },
     rappel: { capacites: IP, juste: 0, options: [{ t: "[−x e−x]01 − ∫01 (−e−x) dx", e: "aucune" }, { t: "[−x e−x]01 + ∫01 (−e−x) dx", e: "ipp.signe-oppose" }, { t: "[x e−x]01 − ∫01 e−x dx", e: "ipp.primitive-exp-sans-diviser" }] },
@@ -97,7 +97,9 @@ export const INTEGRATION_PARTIES: CatalogueLecon = {
         "crochet seul : l’intégrale qui reste oubliée": "ipp.crochet-seul",
         "F(a) − F(b)": "ipp.bornes-echangees",
         "ln 1 lu 1": "ipp.valeur-aux-bornes-mal-lue",
+        "valeur de G(e) mal évaluée": "ipp.valeur-aux-bornes-mal-lue",
         "borne du bas oubliée dans le crochet": "ipp.valeur-aux-bornes-mal-lue",
+        "valeur de G(1) mal évaluée": "ipp.valeur-aux-bornes-mal-lue",
       },
     },
     "ipp-double": {
