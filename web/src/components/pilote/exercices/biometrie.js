@@ -85,24 +85,24 @@ function svgPoly(L, series) {
 const ex1 = {
   id: "nature-variation", titre: "La nature d’une variation", niveau: 1,
   capacites: CAP(1),
-  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue", "mesuré pris pour compté", "verdict contredisant la bonne raison"],
+  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue", "mesuré pris pour compté"],
   gen(h) {
     const disc = h.pick([true, false, false]), V = disc ? h.pick(DISC) : h.pick(CONT), arrondi = !disc && h.pick([true, false]);
     const notee = disc ? "" : arrondi ? `, notée en ${V.u} entiers` : `, mesurée au dixième de ${V.u === "cg" ? "cg" : V.u}`;
     let bonne, l1, l2;
-    const inverse = h.pick([true, false]);
+    const seule = h.pick([true, false, false]); // la bonne option est seule avec son verdict une fois sur trois : aucune place ne la désigne
     if (disc) {
-      bonne = `par sauts (discontinue) : on la compte, ses valeurs sont isolées`;
+      bonne = h.pick([`par sauts (discontinue) : c’est un nombre compté`, `par sauts (discontinue) : on la compte, ses valeurs sont isolées`, `par sauts (discontinue) : on la compte, et ses valeurs sont des nombres entiers isolés`]); // trois longueurs : la longueur ne désigne pas la bonne
       l1 = KO(`par sauts (discontinue) : elle prend peu de valeurs différentes dans le lot`, `Le verdict est juste, la raison ne l’est pas. Tu as pris le nombre de valeurs observées pour la nature de la variation. Ce qui compte, c’est que le caractère est compté : ${V.nom} ne prend que des valeurs entières.`, "nombre de valeurs pris pour la nature");
       l2 = KO(`sans sauts (continue) : on peut la compter, valeur après valeur`, `Tu as pris « on peut compter » pour « sans sauts ». C’est l’inverse : un caractère compté ne prend que des valeurs isolées, il varie par sauts.`, "dénombrable pris pour continue");
-      if (inverse) l1 = KO(`sans sauts (continue) : on la compte, ses valeurs sont isolées`, `La raison est juste, le verdict la contredit. Des valeurs isolées font une variation par sauts, pas une variation sans sauts.`, "verdict contredisant la bonne raison");
+      if (seule) l1 = KO(`sans sauts (continue) : elle prend beaucoup de valeurs différentes dans le lot`, `Le verdict est faux, et la raison aussi. Tu as pris le nombre de valeurs observées pour la nature de la variation. ${nmal(V.nom)} est compté : il ne prend que des valeurs entières, isolées, même si le lot en montre beaucoup.`, "nombre de valeurs pris pour la nature");
     } else {
-      bonne = `sans sauts (continue) : on la mesure, d’autres valeurs existent entre deux notées`;
+      bonne = h.pick([`sans sauts (continue) : c’est une grandeur mesurée`, `sans sauts (continue) : on la mesure, d’autres valeurs existent entre deux`, `sans sauts (continue) : on la mesure, et d’autres valeurs existent entre deux valeurs notées`]);
       l1 = KO(`sans sauts (continue) : elle prend beaucoup de valeurs différentes dans le lot`, `Le verdict est juste, la raison ne l’est pas. Tu as pris le nombre de valeurs observées pour la nature de la variation. ${nmal(V.nom)} se mesure : entre deux valeurs voisines, d’autres existent, même si le lot en montre peu.`, "nombre de valeurs pris pour la nature");
       l2 = arrondi
         ? KO(`par sauts (discontinue) : elle n’est notée qu’en ${V.u} entiers`, `Tu as pris l’arrondi de la mesure pour la nature du caractère. Une grandeur mesurée notée en ${V.u} entiers reste continue : entre deux valeurs notées, d’autres existent.`, "arrondi pris pour la nature")
         : KO(`par sauts (discontinue) : on peut la compter, valeur après valeur`, `Tu as pris une grandeur mesurée pour un nombre compté. ${nmal(V.nom)} se mesure : ce n’est pas un nombre d’objets comptés.`, "mesuré pris pour compté");
-      if (inverse) l1 = KO(`par sauts (discontinue) : on la mesure, d’autres valeurs existent entre deux notées`, `La raison est juste, le verdict la contredit. Si d’autres valeurs existent entre deux notées, la variation est sans sauts, pas par sauts.`, "verdict contredisant la bonne raison");
+      if (seule) l1 = KO(`par sauts (discontinue) : elle prend peu de valeurs différentes dans le lot`, `Le verdict est faux, et la raison aussi. Tu as pris le nombre de valeurs observées pour la nature de la variation. ${nmal(V.nom)} se mesure : entre deux valeurs voisines, d’autres existent, même si le lot en montre peu.`, "nombre de valeurs pris pour la nature");
     }
     return {
       enonce: `<p>On étudie ${V.nom}${notee}, sur un lot ${de(V.pl)} d’une même variété (données inventées).</p>`,

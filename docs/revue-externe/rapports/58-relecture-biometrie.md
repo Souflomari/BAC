@@ -358,3 +358,29 @@ Corrections faites sur la relecture du tour 2 (commit de départ 795b776).
 - bac-2-selection : le titre est « Le second lot » avant la réponse. La légende départ/descendants n'est pas ajoutée.
 
 Non traités : rendement (repère vide gardé : choix de mise en page), pari-lignee (ordre des étapes), descendance (comparaison fournie ou non : décision du propriétaire), exercice 6 (origine du lot dans l'énoncé : décision du propriétaire).
+
+## Vérification, tour 2 (au commit afbd923), et corrections de la séance
+
+Décompte du vérificateur : 0 bloquant, 4 à corriger, 5 à discuter.
+
+Corrigé par la séance après la chaîne :
+- **descendance** (`pilotes-fuites-ecran`, E2) : la bonne option reprenait l'étiquette « graines semées » de la
+  scène. Elle dit maintenant « l'excès de leurs parents ne s'hérite pas », sur le modèle du leurre 3. Après :
+  0 signalement (`pilotes-fuites-ecran --porte`, `pilotes-fuites --porte`), `pilotes-parcours --porte` sans défaut.
+- **exercice 1** (né de la correction du tour 2) : le leurre « bonne raison, mauvais verdict » recopiait la raison
+  de la bonne option, qui se trouvait sans rien savoir (environ 75 %). Il est retiré, avec sa conception
+  `bio.verdict-contredit` (catalogue, graphe, générateur). Une fois sur trois, le leurre « nombre de valeurs » prend
+  le verdict faux : la bonne option est alors seule avec son verdict. La bonne option a trois formulations de
+  longueurs différentes. Mesure sur 3 000 tirages : longueur au rang 1, 2, 3 dans 995, 949 et 1 056 tirages ;
+  bonne option seule avec son verdict dans 980 ; aucune raison partagée entre deux options.
+
+Restent (à corriger, non traités) :
+- **exercice 5** : l'étiquette d'un point montant peut tomber sur le titre d'axe « effectif » (32 tirages sur
+  1 500) ; les étiquettes centrées restent sur un trait raide (108 sur 1 500).
+- **legeres** (390 px) : la seconde ligne de la légende traverse la bande des graines semées.
+- **bac-2-sigma** (390 px) : indices et exposants des en-têtes du tableau trop petits.
+
+À discuter (décisions du propriétaire) : la fiche [[lignee-pure]], lisible deux étapes avant `fluctuation`, en donne
+la réponse ; la légende départ/descendants de `bac-2-selection` ; l'origine du lot dans l'énoncé de l'exercice 6
+(« un lot de 100 épis, formé d'une lignée pure » : une lignée est faite de plantes) ; `rendement`, `pari-lignee`,
+`descendance` (déjà posés).
