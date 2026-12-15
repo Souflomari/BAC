@@ -54,7 +54,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 17 | Propagation d’une onde lumineuse | `lumiere` | `antigravity/relecture-lumiere` | fait | 95 | Relecture à l'aveugle sur `ab39db91` (33 étapes bureau/mobile + 7 gabarits d'exercices) : 4 bloquants, 8 à corriger, 5 à discuter (17 constats). |
 | 18 | L’information génétique : mitose, ADN, réplication | `mitose-adn` | `antigravity/relecture-mitose-adn` | fait | 96 | Relecture à l'aveugle sur `ab39db91` (44 étapes bureau/mobile + 9 gabarits d'exercices) : 6 bloquants, 13 à corriger, 5 à discuter (24 constats). |
 | 19 | Nombres complexes : compléments SM | `complexes-4` | `antigravity/relecture-complexes-4` | fait | 97 | Relecture à l'aveugle sur `ab39db91` (34 étapes bureau/mobile + 5 gabarits d'exercices) : 5 bloquants, 7 à corriger, 5 à discuter (17 constats). |
-| 20 | Le muscle strié squelettique | `muscle` | `antigravity/relecture-muscle` | à faire | | |
+| 20 | Le muscle strié squelettique | `muscle` | `antigravity/relecture-muscle` | fait | 98 | Relecture à l'aveugle sur `ab39db91` (45 étapes bureau/mobile + 7 gabarits d'exercices) : 6 bloquants, 14 à corriger, 5 à discuter (25 constats). |
 
 ## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
