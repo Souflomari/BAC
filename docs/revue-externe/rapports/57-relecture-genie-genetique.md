@@ -66,3 +66,39 @@ Sur téléphone, les captures pleine page du paquet montrent la barre de navigat
 Science : rien construit ni ouvert dans un navigateur ; seulement recalculé les colonnes (jonction, recombine, coupures) avec node. noyau.js non lu (juste, rep, s.k, majNav, décompte de finHTML). page.tsx, catalogue, cohérence des clés d'exercice avec les titres de PIEGES non vérifiés. Faits historiques sans source primaire : 1977 et le noyau, 1983 pour le plasmide Ti désarmé, Bt chez le ver à soie, « plus de 140 espèces », Nobel 1978, insuline en 1922 et 1978. PDF du sujet 2024 R non vu (transcription de docs/sujets seulement). Terminologie des manuels marocains (bouts collants, notation G↓AATTC) non vérifiée.
 
 Exercices : 3000 tirages avec un générateur simulé : aucune option en double, une seule option juste par QCM, fragTire produit toujours le bon nombre de sites. Le vérificateur (scripts/pilotes-exercices.mjs, 300 tirages) ne trouve aucun défaut ; 500 tirages par gabarit sans undefined, NaN, $, ^, _ ou null. Exercice 8 : 1 à 3 « Vrai » par tirage. Non vérifié : rendu réel des SVG (pas de capture, pas de chevauchement mesuré des étiquettes de la carte de l'exercice 2 ou de l'anneau de l'exercice 3, drapeau d'arc pour un arc d'un demi-tour de l'exercice 3), variantes de saisie acceptées pour les réponses « texte » (exercice 1), cohérence fine du vocabulaire au-delà des passages sur le plasmide et la résistance, conformité au référentiel svt-svt 2.3.x au-delà du vérificateur, exactitude historique des nombres de gènes « à titre d'exemple », construction du site, test sur téléphone.
+
+## Vérification, tour 1
+
+Points de la relecture du tour 2, corrigés sur le commit 0c565c4. Les fichiers sont ceux de `web/src/components/pilote/` sauf indication.
+
+### Bloquant
+
+- **modification** : corrigé. Les deux leurres sont maintenant « son ADN porte un gène de plus, venu d’un autre être vivant, mais elle ne le lit pas » et « un de ses gènes a été remplacé par un gène venu d’un autre être vivant » ; l’écran (segment dans l’ADN) ne les tranche pas, et l’élève choisit entre ajouté/remplacé et exprimé/non exprimé. Retours et indices réécrits en conséquence.
+
+### À corriger
+
+- **ligase** : corrigé. Le leurre « enzyme qui ajoute des nucléotides » est remplacé par « une enzyme qui sépare les deux brins à chaque jonction » (l’écran montre des bases appariées et des coupures, il ne réfute pas cette erreur). Le choix « apparie les bases » proposé par la relecture n’a pas été retenu : la figure et son sous-titre disent déjà « appariés », il aurait été réfuté à l’écran.
+- **trois-insulines** : corrigé. `deNb` et `nbOuAucun` (genie-genetique-outils.js) construisent « d’un » / « de trois » et « aucun » ; la suite, le retour du leurre porc, le « Oui » et l’exercice 7 (retours et correction) les utilisent.
+- **bac-2-prot** : corrigé. « Le plasmide du lot 1 porte le gène humain : … ».
+- **exercice 2, carte** : corrigé. Carte réécrite (`blocCarte`) : police de 30 à 38 sur un viewBox de 760 (soit environ 14 px pour les noms et 11 px pour les cadres sur téléphone, au lieu de 9 px), numéros et noms sur des lignes séparées, bornes de la partie codante écrites dans le cadre, sous la barre, nom de la zone dans le cadre au-dessus ; le plasmide est descendu sous la carte du fragment ; positions tirées pour que les noms ne se chevauchent pas. L’enzyme dessinée en haut est tirée au hasard (point « à discuter » traité en passant).
+- **exercice 2, Q2** : corrigé. Troisième leurre : « … et un site sur le plasmide, dans le gène de résistance » (étiquette « site du plasmide dans le gène de résistance », nœud `gg.site-dans-resistance`).
+- **exercice 6** : corrigé. Les retours des leurres dépendent du receveur : « deux de plus (le gène étranger et le gène de résistance) » et « deux protéines de plus » pour une bactérie, « un de plus » pour une cellule de plante.
+- **exercice 8** : corrigé. Le leurre de la ligase devient « Une ligase coupe l’ADN d’un virus qui entre dans la bactérie », avec un retour qui ne décrit plus l’enzyme de restriction comme séparant les brins.
+- **bac-enzyme / bac-2** : corrigé. Retours et indices construits avec `M_ECO`, `M_BAM`, `LOTS_PV` et `LOT_NON`.
+
+### À discuter (traités)
+
+- **adn-t** : leurre remplacé par « des gènes que la cellule copie sans les lire : ils ne lui font rien fabriquer » (nature du produit, pas origine).
+- **bt** : flèche libellée « gène isolé, transféré par génie génétique » ; « un gène » et « bactérie Bt » descendus. Non fait : le support des gènes Cry (chromosome ou plasmide) reste à faire confirmer par la relecture science.
+- **sortir-gene** : les trois sites sont encadrés de la même couleur neutre, noms compris.
+- **code-commun** : les ribosomes sont dans le cytoplasme, hors de la boucle du chromosome ; l’étiquette a son trait.
+- **appariement** : le retour juste commence par « les deux brins… », et la révélation après deux erreurs commence par une majuscule (le lecteur commun ne met pas en majuscule un mot qui commence par « l’ »).
+
+### À discuter (non traités)
+
+- **exercice 8**, note « (terme du cours, non cité par le cadre) » : toujours affichée ; décision de produit.
+- **schema** : liste ordonnée réaffichée juste avant, inchangée (hors du diff, voir la relecture précédente).
+
+### Fichiers annexes
+
+`scripts/apprentissage-gen/spec-genie-genetique.mjs` (nouvelles étiquettes `gg.gene-non-lu`, `gg.site-dans-resistance`, `gg.ligase-separe`), `src/lib/apprentissage-catalogue/graphe-transversal.ts` et `genie-genetique.ts` (régénéré).

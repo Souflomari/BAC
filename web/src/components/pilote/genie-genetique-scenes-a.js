@@ -150,8 +150,8 @@ export function scenesA(ctx) {
       txt(this.gn, 240, 470, "un gène", "t-sous s-a", "middle");
       E("line", { x1: 770 - 7, x2: 770 + 9, y1: 400, y2: 400, class: "k-a", "stroke-width": 5 }, this.gn);
       E("path", { d: "M440 365C520 365 600 385 730 396", class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "5 6", "marker-end": "url(#arw)" }, this.gn);
-      txt(this.gn, 545, 424, "gène isolé, transféré", "t-sous", "middle");
-      txt(this.gn, 545, 444, "par génie génétique", "t-sous", "middle");
+      txt(this.gn, 515, 446, "gène isolé, transféré", "t-sous", "middle");
+      txt(this.gn, 515, 466, "par génie génétique", "t-sous", "middle");
     },
     render() { show(this.gn, this.p.g); },
   });
