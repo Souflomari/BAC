@@ -53,7 +53,6 @@ export function monterPilote(root) {
     const PV = poussent(LOTS, true), PNON = LOTS.filter((l) => !l.avec).map((l) => l.n);
     const LOTS_PV = `lots ${liste(PV)}`, LOT_NON = `lot ${liste(PNON)}`;
     const INS = Object.fromEntries(INSULINES.map((x) => [x.cle, x]));
-    const dAA = (n) => (n === 0 ? "aucun acide aminé de différence" : `${nbMot(n)} acide${n > 1 ? "s" : ""} aminé${n > 1 ? "s" : ""} de différence`);
 
     scenesA(ctx);
     scenesB(ctx);
@@ -107,9 +106,9 @@ export function monterPilote(root) {
           label: "Ta réponse", reveal: [{ p: { int: 1 }, d: 2200 }],
           apres: { html: "L’ADN-T porte des gènes d’auxine et de cytokinines : deux hormones de croissance. Retiens ce que ce segment apporte à la cellule : on y reviendra." },
           ...VF([
-            ["des gènes que la cellule exprime : ils lui font fabriquer des hormones de croissance", true, "Oui : le segment porte des gènes, que la cellule de plante lit. Les hormones qu’elle fabrique la font se diviser."],
+            ["des gènes, lus par la cellule : ils lui font fabriquer des hormones de croissance", true, "Oui : le segment porte des gènes, que la cellule de plante lit. Les hormones qu’elle fabrique la font se diviser."],
             ["des gènes de division de bactérie : la cellule se divise comme une bactérie", false, "Ce que le segment lui apporte, ce sont des gènes qu’elle lit : ils lui font fabriquer des hormones de croissance.", "La cellule garde sa nature de plante. Que peut lui apporter un segment d’ADN, une fois lu ?"],
-            ["des gènes que la cellule copie sans les lire : ils ne lui font rien fabriquer", false, "Un gène que la cellule ne lit pas ne lui fait rien fabriquer. Pour qu’elle se divise sans arrêt, le segment doit apporter des gènes qu’elle lit.", "Un gène que la cellule ne lit pas peut-il lui faire fabriquer quelque chose ?"]]),
+            ["des hormones de croissance de la bactérie, toutes prêtes à agir", false, "Le segment est de l’ADN : il porte des gènes, pas des hormones. Des hormones apportées une fois s’épuiseraient, alors que la galle continue de pousser.", "Un segment d’ADN porte-t-il des produits tout faits, ou des gènes ?"]]),
         } },
       { cle: "modification", beat: 2, scene: "cellule", set: ce({ m: 0, q: 0, int: 1 }), sujet: "la modification génétique",
         text: ["Le segment a atteint le noyau de la cellule.", { t: "Qu’est-ce qui a changé dans cette cellule ?", fort: true }],
@@ -193,7 +192,7 @@ export function monterPilote(root) {
           apres: { html: "Une coupure dans la partie codante la couperait en deux : on choisit l’enzyme dont les sites l’encadrent." },
           ...VF([
             ["EcoRI : ses deux sites encadrent la partie codante", encadre("EcoRI") && !siteDansCodante("EcoRI"), "Oui : EcoRI coupe de part et d’autre, la partie codante sort d’un seul morceau."],
-            ["BamHI : un seul site, donc une seule coupure à faire", false, "Le site BamHI est dans la partie codante : la couper en deux la détruirait. Il faut des coupures autour d’elle.", "Où tombe la coupure de BamHI : autour de la partie codante, ou dedans ?"],
+            ["BamHI : un seul site, donc la partie codante sort en une coupure", false, "Le site BamHI est dans la partie codante : la couper en deux la détruirait. Il faut des coupures autour d’elle.", "Où tombe la coupure de BamHI : autour de la partie codante, ou dedans ?"],
             ["les deux : plus de coupures, un gène mieux dégagé", false, "Chaque coupure de plus peut tomber dans la partie codante, et BamHI le fait. Couper plus n’est pas mieux.", "Parmi ces coupures, y en a-t-il une qui tombe dans la partie codante ?"]]),
         } },
 
@@ -235,7 +234,7 @@ export function monterPilote(root) {
           ...VF([
             ["une enzyme qui relie deux nucléotides voisins d’un même brin", true, "Oui : elle referme chaque coupure en reliant les deux nucléotides voisins."],
             ["l’enzyme de restriction, qui agit en sens inverse", false, "L’enzyme de restriction coupe : elle a fait les coupures. Pour les refermer, il faut une autre enzyme.", "Qui a fait ces coupures ? Peut-elle aussi les refermer ?"],
-            ["une enzyme qui sépare les deux brins à chaque jonction", false, "Séparer les deux brins défait l’appariement. Ici, ce sont les coupures le long de chaque brin qu’il faut refermer, en reliant deux nucléotides voisins.", "Faut-il séparer les deux brins, ou refermer la coupure de chacun ?"]]),
+            ["une enzyme qui renforce les liaisons entre les bases appariées des deux brins", false, "Les bases appariées tiennent déjà les deux brins ensemble. Ce qui manque, c’est la liaison le long de chaque brin, entre deux nucléotides voisins.", "La coupure est-elle entre les deux brins, ou le long d’un même brin ?"]]),
         } },
 
       /* ===== 6. dans la bactérie ===== */
@@ -283,9 +282,9 @@ export function monterPilote(root) {
           label: "Ta réponse",
           apres: { html: `Le gène est humain et le code est commun : la bactérie fabrique la même suite d’acides aminés que l’insuline humaine. Les insulines de porc et de bœuf diffèrent respectivement ${deNb(INS.porc.diff)} et ${deNb(INS.boeuf.diff)} acides aminés. 1978 : une bactérie fabrique l’insuline humaine, sans prélever de pancréas d’animal.` },
           ...VF([
-            [`celle de la bactérie : ${dAA(INS.bacterie.diff)}`, true, `Oui : ${nbOuAucun(INS.bacterie.diff)} acide aminé de différence, car son gène est humain et lu avec le même code que le nôtre.`],
-            [`celle de bœuf : ${dAA(INS.boeuf.diff)}`, false, `Plus la différence est grande, plus l’insuline est éloignée de l’humaine : ${nbMot(INS.boeuf.diff)} est la plus grande des différences du tableau.`, `Une différence de ${nbMot(INS.boeuf.diff)} acides aminés rapproche-t-elle de l’insuline humaine, ou en éloigne-t-elle ?`],
-            [`celle de porc : ${dAA(INS.porc.diff)}`, false, `Une différence ${deNb(INS.porc.diff)} acide aminé est petite, mais la ligne de la bactérie en compte moins encore : ${nbOuAucun(INS.bacterie.diff)}.`, "Relis les trois lignes du tableau : laquelle a la plus petite différence ?"]]),
+            ["celle de la bactérie", true, `Oui : ${nbOuAucun(INS.bacterie.diff)} acide aminé de différence, car son gène est humain et lu avec le même code que le nôtre.`],
+            ["celle de bœuf", false, `Plus la différence est grande, plus l’insuline est éloignée de l’humaine : ${nbMot(INS.boeuf.diff)} est la plus grande des différences du tableau.`, `Une différence de ${nbMot(INS.boeuf.diff)} acides aminés rapproche-t-elle de l’insuline humaine, ou en éloigne-t-elle ?`],
+            ["celle de porc", false, `Une différence ${deNb(INS.porc.diff)} acide aminé est petite, mais la ligne de la bactérie en compte moins encore : ${nbOuAucun(INS.bacterie.diff)}.`, "Relis les trois lignes du tableau : laquelle a la plus petite différence ?"]]),
         } },
       { cle: "pas-humaine", beat: 6, scene: "cellule", set: ce({ m: 1, pl: 1, en: 1, ex: 1, rib: 1, prot: 1 }), sujet: "la bactérie reste une bactérie",
         text: ["La bactérie fabrique de l’insuline humaine.", { t: "Qu’est-elle devenue ?", fort: true }],
@@ -306,7 +305,7 @@ export function monterPilote(root) {
           apres: { html: "On obtient un [[desarme|plasmide désarmé]]. 1983 : premières plantes modifiées par un plasmide Ti désarmé." },
           ...VF([
             ["remplacer les gènes de la galle par le gène utile", true, "Oui : sans les gènes de la galle, la plante reste saine ; le gène utile prend leur place."],
-            ["garder le plasmide entier et ajouter le gène utile", false, "Avec les gènes de la galle, la galle pousse encore. Il faut les retirer.", "Si on garde les gènes de la galle dans le plasmide, que fait la plante ?"],
+            ["garder les gènes de la galle et ajouter le gène utile", false, "Avec les gènes de la galle, la galle pousse encore. Il faut les retirer.", "Si on garde les gènes de la galle dans le plasmide, que fait la plante ?"],
             ["renoncer à cette bactérie : elle rend la plante malade", false, "C’est la bactérie qui sait transférer un segment d’ADN dans une plante : on garde ce talent, on retire ce qui rend malade.", "Qu’est-ce qui rend la plante malade : toute la bactérie, ou certains de ses gènes ?"]]),
         } },
       { cle: "plante-entiere", beat: 7, scene: "levels", set: lv({ m: 1 }), sujet: "la modification génétique se transmet aux cellules filles",
@@ -423,7 +422,7 @@ export function monterPilote(root) {
           label: "Ta réponse",
           apres: { html: "Sous la forme d’examen : <b>(d, Vrai)</b>. Note : (0,25x4) pt, pour les quatre propositions." },
           ...VF([
-            ["(d, Vrai) : un ADN circulaire, séparé du chromosome", true, "Oui : un plasmide est une molécule d’ADN circulaire, indépendante du chromosome."],
+            ["(d, Vrai) : un anneau d’ADN, à part du chromosome", true, "Oui : un plasmide est une molécule d’ADN circulaire, indépendante du chromosome."],
             ["(d, Faux) : le plasmide fait partie du chromosome bactérien", false, "Le plasmide est une molécule à part : il ne fait pas partie du chromosome.", "Le plasmide est-il dans le chromosome, ou à côté de lui ?"],
             ["(d, Faux) : le plasmide est une molécule d’ARN", false, "Le plasmide est une molécule d’ADN, comme le chromosome : un anneau d’ADN.", "De quoi est fait un plasmide : d’ADN, ou d’ARN ?"]]),
         } },

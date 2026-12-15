@@ -150,8 +150,8 @@ export function scenesA(ctx) {
       txt(this.gn, 240, 470, "un gène", "t-sous s-a", "middle");
       E("line", { x1: 770 - 7, x2: 770 + 9, y1: 400, y2: 400, class: "k-a", "stroke-width": 5 }, this.gn);
       E("path", { d: "M440 365C520 365 600 385 730 396", class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "5 6", "marker-end": "url(#arw)" }, this.gn);
-      txt(this.gn, 515, 446, "gène isolé, transféré", "t-sous", "middle");
-      txt(this.gn, 515, 466, "par génie génétique", "t-sous", "middle");
+      txt(this.gn, 505, 262, "gène isolé, transféré", "t-sous", "middle");
+      txt(this.gn, 505, 292, "par génie génétique", "t-sous", "middle");
     },
     render() { show(this.gn, this.p.g); },
   });
@@ -238,7 +238,7 @@ export function scenesA(ctx) {
       this.recT = txt(this.rec, 20, -48, "plasmide recombiné", "t-sous", "end");
       // les ribosomes et la chaîne qui en sort
       this.rb = E("g", {}, this.ba);
-      [[662, 318], [660, 392], [715, 440], [785, 430]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
+      [[662, 318], [660, 392], [785, 430]].forEach(([x, y]) => { E("ellipse", { cx: x, cy: y - 8, rx: 22, ry: 12, class: "gg-bd" }, this.rb); E("ellipse", { cx: x, cy: y + 8, rx: 17, ry: 9, class: "gg-bd" }, this.rb); });
       txt(this.rb, 668, 272, "ribosomes", "t-sous", "middle");
       E("line", { x1: 664, y1: 280, x2: 662, y2: 297, class: "k-dim", "stroke-width": 1.6 }, this.rb);
       this.ch = E("g", {}, this.ba);

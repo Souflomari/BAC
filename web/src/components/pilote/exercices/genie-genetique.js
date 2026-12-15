@@ -29,7 +29,7 @@ const liste = (ns, sing = "le lot", plur = "les lots") => (ns.length === 0 ? "au
 /* ---------- les figures : des jetons de couleur seulement ---------- */
 const ENC = "var(--color-text-primary)", GRIS = "var(--color-text-secondary)", ACC = "var(--color-signal)", FOND = "var(--color-surface-base)";
 const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 22}" fill="${o.fill || ENC}" text-anchor="${o.anchor || "middle"}"${o.bold ? ' font-weight="700"' : ""}>${s}</text>`;
-const sv = (w, h, label, inner) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" focusable="false">${inner}</svg>`;
+const sv = (w, h, label, inner, style = "") => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" focusable="false"${style ? ` style="${style}"` : ""}>${inner}</svg>`;
 const pol = (cx, cy, R, f, k = 0) => [cx + (R + k) * Math.sin(2 * Math.PI * f), cy - (R + k) * Math.cos(2 * Math.PI * f)];
 const arc = (cx, cy, R, f0, f1) => { const [x0, y0] = pol(cx, cy, R, f0), [x1, y1] = pol(cx, cy, R, f1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 ${((f1 - f0 + 1) % 1) > 0.5 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
 
@@ -67,7 +67,8 @@ function svgCarte(c) {
   const F = c.fragment, P = c.plasmide;
   const f = blocCarte(0, "fragment d’ADN portant le gène", F.long, F.codante, F.sites, c.haut, ["partie", "codante"], ACC, false);
   const p = blocCarte(f.fin + 10, "plasmide (mis à plat)", P.long, P.resistance, P.sites, c.haut, ["gène de", "résistance"], GRIS, true);
-  return sv(760, p.fin, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", f.g + p.g);
+  // plus haute que large : le plafond commun de 320 px la réduirait à un tiers de la colonne sur ordinateur
+  return sv(760, p.fin, "Carte d’un fragment d’ADN et d’un plasmide, avec les sites de deux enzymes", f.g + p.g, "max-height:none;max-width:560px");
 }
 /** Un plasmide : un anneau, des sites numérotés, un gène de résistance. */
 function svgAnneau(sites, res) {
@@ -313,7 +314,7 @@ export const EXERCICES = [
             { type: "qcm", q: "En vous basant sur le document, quelle insuline est la plus proche de l’insuline humaine ? (1 pt, indicatif)", options: h.melange([
               opt(`celle de la bactérie : ${dAA(I.bacterie.diff)}`, true),
               opt(`celle de bœuf : ${dAA(I.boeuf.diff)}`, false, "Plus la différence est grande, plus l’insuline est éloignée de l’humaine : lecture inversée du tableau.", "lecture inversée du tableau"),
-              opt(`celle de porc : ${dAA(I.porc.diff)}`, false, `Une différence ${deNb(I.porc.diff)} acide aminé est petite, mais la ligne de la bactérie en compte ${nbOuAucun(I.bacterie.diff)} : elle est plus proche.`, "données non exploitées")]) },
+              opt(`celle de porc : ${dAA(I.porc.diff)}`, false, `Une différence ${deNb(I.porc.diff)} acide aminé est petite, mais la ligne de la bactérie ${I.bacterie.diff === 0 ? "n’en compte aucun" : `en compte ${nbOuAucun(I.bacterie.diff)}`} : elle est plus proche.`, "données non exploitées")]) },
             { type: "qcm", q: "Déduisez l’importance du génie génétique pour les malades. (1 pt, indicatif)", options: h.melange([
               opt("la bactérie donne une insuline sans différence avec l’humaine, sans pancréas d’animal", true),
               opt("l’insuline de porc ne diffère pas de l’humaine : le génie génétique ne sert à rien", false, `Le tableau donne ${nbMot(I.porc.diff)} acide aminé de différence pour le porc : elle n’est pas identique.`, "lecture inversée du tableau"),

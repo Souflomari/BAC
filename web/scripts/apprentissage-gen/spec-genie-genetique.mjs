@@ -6,7 +6,7 @@ const NOUVELLES = [
   "gg.ligase-polymerase", "gg.gene-remplace", "gg.coupure-droite", "gg.code-propre", "gg.lecture-inversee", "gg.donnees-non-exploitees", "gg.bacterie-humaine", "gg.agro-maladie",
   "gg.non-herite", "gg.toxine-tout-animal", "gg.manger-ogm", "gg.tri-avant-entree", "gg.ligase-avant-coupure", "gg.reflexe-arnm", "gg.deux-enzymes", "gg.antibiotique-resistance",
   "gg.antibiotique-tue-tout", "gg.plasmide-suffit", "gg.modification-lots-confondus", "gg.antibiotique-provoque", "gg.plasmide-chromosome", "gg.plasmide-arn", "gg.morceau-par-coupure",
-  "gg.site-deux-coupures", "gg.pousse-produit", "gg.gene-sans-resistance", "gg.adn-t-bacterie", "gg.adn-noyau-adn-t", "gg.conclusion-sans-donnees", "gg.recombine-copie", "gg.modification-sans-adn", "gg.gene-non-lu", "gg.site-dans-resistance", "gg.ligase-separe",
+  "gg.site-deux-coupures", "gg.pousse-produit", "gg.gene-sans-resistance", "gg.adn-t-bacterie", "gg.adn-noyau-adn-t", "gg.conclusion-sans-donnees", "gg.recombine-copie", "gg.modification-sans-adn", "gg.gene-non-lu", "gg.site-dans-resistance", "gg.ligase-appariement",
 ];
 export default {
   nom: "GENIE_GENETIQUE", matiere: "svt", entete: entete("genie-genetique", 8, false),
@@ -14,7 +14,7 @@ export default {
   caps: { C1, C2, C3, C12 },
   q: {
     "v-savoir": ["", "-", "gg.brin-sens", "gg.u-dans-adn"],
-    "adn-t": ["C1", "-", "gg.cellule-devient-bacterie", "gg.gene-non-lu"],
+    "adn-t": ["C1", "-", "gg.cellule-devient-bacterie", "gg.proteine-pour-gene"],
     modification: ["C1", "-", "gg.gene-non-lu", "gg.gene-remplace"],
     plasmide: ["C1", "-", "gg.plasmide-mal-compris", "gg.plasmide-mal-compris"],
     palindrome: ["C1", "-", "gg.brin-sens", "i"],
@@ -22,7 +22,7 @@ export default {
     "sortir-gene": ["C1", "-", "gg.couper-dans-codante", "gg.couper-plus"],
     "meme-enzyme": ["C1", "-", "gg.circulaire-lineaire", "gg.enzyme-partout"],
     appariement: ["C1", "-", "gg.appariement-suffit", "gg.coupure-retire"],
-    ligase: ["C1", "-", "gg.coupure-collage-confondus", "gg.ligase-separe"],
+    ligase: ["C1", "-", "gg.coupure-collage-confondus", "gg.ligase-appariement"],
     transfert: ["C1", "-", "gg.plasmide-mal-compris", "gg.gene-remplace"],
     rappel: ["C1", "-", "gg.bouts-meme-sequence", "gg.coupure-droite"],
     "code-commun": ["C1", "-", "gg.code-propre", "gg.code-propre"],

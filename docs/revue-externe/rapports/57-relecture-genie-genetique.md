@@ -102,3 +102,20 @@ Points de la relecture du tour 2, corrigés sur le commit 0c565c4. Les fichiers 
 ### Fichiers annexes
 
 `scripts/apprentissage-gen/spec-genie-genetique.mjs` (nouvelles étiquettes `gg.gene-non-lu`, `gg.site-dans-resistance`, `gg.ligase-separe`), `src/lib/apprentissage-catalogue/graphe-transversal.ts` et `genie-genetique.ts` (régénéré).
+
+## Corrections à la main après le tour 2 (15 décembre)
+
+Les six points « à corriger » de la vérification du tour 2, faits à la main sans nouveau tour de chaîne :
+
+- **`modification` / `adn-t`** : le leurre de `adn-t` porte maintenant une autre erreur, « des hormones de croissance de la bactérie, toutes prêtes à agir » (`gg.proteine-pour-gene`, produit pris pour un gène). `modification` garde le choix « exprimé ou non ». `gg.gene-non-lu` ne sert plus qu'à `modification`.
+- **`ligase`** : le leurre devient « une enzyme qui renforce les liaisons entre les bases appariées des deux brins » (étiquette renommée `gg.ligase-appariement`).
+- **`code-commun` / `pas-humaine`** : le ribosome posé sur le plasmide recombiné est retiré (trois ribosomes au lieu de quatre). Le premier essai, qui le déplaçait vers (560, 440), cachait l'étiquette « plasmide ».
+- **`bt`** : l'étiquette de la flèche passe au-dessus d'elle, sur deux lignes à 30 unités d'écart, hors de la bactérie et des feuilles.
+- **Exercice 2** : la carte n'est plus plafonnée à 320 px de haut (style propre à la figure : `max-height: none; max-width: 560px`).
+- **Exercice 7** : « la ligne de la bactérie n'en compte aucun ».
+
+`pilotes-fuites-ecran` (lancé à la main) relevait cinq E2 au plafond 0 : `adn-t` (créé par la nouvelle option juste), `sortir-gene`, `trois-insulines`, `desarme` et `bac-p1-vf` (déjà présents à `a70e29a`). Ils sont levés en reformulant les options, sans rien changer à leur sens. Les options de `trois-insulines` ne recopient plus le tableau : c'est à l'élève de le lire.
+
+Contrôles : `pilotes-fuites-ecran` 0, `pilotes-fuites` 0, `pilotes-exercices` sans défaut (2 400 tirages), `pilotes-exercices-captures` (exercices 2 et 7, deux tirages, à 1280 et 390 px) sans défaut. Captures regardées : `adn-t` (dont le second essai), `ligase` (dont le second essai), `code-commun`, `pas-humaine`, `bt`, `trois-insulines`, `desarme`, à 1280 et 390 px.
+
+Reste, à discuter : l'étiquette « ribosomes » frôle le contour de la bactérie à 390 px, et le libellé « partie codante » de la carte de l'exercice 2 touche le haut de son cadre à 390 px.
