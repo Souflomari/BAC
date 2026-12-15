@@ -46,6 +46,8 @@ class Fr {
   tex() { return this.d === 1 ? String(this.n) : `${this.n < 0 ? "-" : ""}\\dfrac{${Math.abs(this.n)}}{${this.d}}`; }
 }
 const Q = (n, d = 1) => new Fr(n, d);
+// vrai si une valeur est la somme de deux autres : la réponse se trouverait en additionnant les options
+const sommeDeDeux = (vals) => vals.some((x, i) => vals.some((y, j) => j !== i && vals.some((z, k) => k !== i && k > j && y.add(z).eq(x))));
 /** une valeur à ajouter à une expression : « + \dfrac{1}{3} » ou « - 2 » */
 const plus = (f) => (f.n < 0 ? `- ${f.neg().tex()}` : `+ ${f.tex()}`);
 const sans = new Set();
@@ -206,6 +208,8 @@ export const EXERCICES = [
         // f est définie sur ℝ pour une puissance, une exponentielle ou une fonction trigonométrique de u affine : pas de demi-droite sans raison
         if (kind === "pow" || kind === "exp" || trig) I = "\\mathbb{R}";
         if (!quad && Number.isInteger(-q0 / p) === false) continue;
+        // u′/u avec u′ < 0 : l'énoncé retournerait les signes de la fraction, et la correction parlerait d'un u absent de l'énoncé
+        if (kind === "ln" && !quad && p < 0) continue;
         const uMoins = !quad && ptsI.every((x) => u(x) < 0);
         const lam = trig ? h.int(1, 6) : h.pick([1, 1, 2, 3, 4, 5, 6]);
         const uTex = `(${ut})`;
@@ -653,13 +657,16 @@ export const EXERCICES = [
           let aire, p1, p2;
           if (changement) { p1 = I(Q(a), rr); p2 = I(rr, Q(b)); const ab = (x) => (x.n < 0 ? x.neg() : x); aire = ab(p1).add(ab(p2)); if (p1.n === 0 || p2.n === 0 || aire.eq(ab(total)) || total.n === 0) continue; }
           else { aire = total.n < 0 ? total.neg() : total; if (total.n === 0) continue; }
-          let enonce, qtxt, ops, corr;
+          let enonce, qtxt, ops, corr, vals = null;
           if (mode === "signe") {
             // f = k(x − r)(x − s) : l'aire entre la courbe, l'axe et x = a, x = b
             enonce = `<p>Soit $f(x) = ${polyTex(dif)}$. On note $\\mathcal{D}$ le domaine limité par la courbe de $f$, l’axe des abscisses et les droites $x = ${a}$ et $x = ${b}$. Le repère est orthonormé.</p>`;
             qtxt = "Quelle est l’aire de $\\mathcal{D}$ ?";
             const ab = (x) => (x.n < 0 ? x.neg() : x);
-            ops = [Op(ua(aire), true), Op(ua(ab(p2)), false, "Tu as oublié le morceau avant la racine : le domaine a deux parties, chacune compte en positif.", "morceau du domaine oublié"), Op(`$${ab(total).tex()}$ u.a.`, false, `Tu as pris la valeur absolue de l’intégrale globale : les deux morceaux se compensent en partie. Il faut découper en $${rr.tex()}$ et compter chaque morceau en positif.`, "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié le morceau après la racine : le domaine a deux parties, chacune compte en positif.", "morceau du domaine oublié")];
+            // un seul morceau en leurre : avec les deux, la bonne réponse serait la somme de deux options affichées
+            const avant = h.int(0, 1) === 1;
+            ops = [Op(ua(aire), true), avant ? Op(ua(ab(p2)), false, "Tu as oublié le morceau avant la racine : le domaine a deux parties, chacune compte en positif.", "morceau du domaine oublié") : Op(ua(ab(p1)), false, "Tu as oublié le morceau après la racine : le domaine a deux parties, chacune compte en positif.", "morceau du domaine oublié"), Op(`$${ab(total).tex()}$ u.a.`, false, `Tu as pris la valeur absolue de l’intégrale globale : les deux morceaux se compensent en partie. Il faut découper en $${rr.tex()}$ et compter chaque morceau en positif.`, "valeur absolue de l’intégrale globale, sans découper")];
+            vals = [aire, avant ? ab(p2) : ab(p1), ab(total)];
             corr = [{ tex: `\\int_{${a}}^{${rb}} f = ${p1.tex()},\\quad \\int_{${rb}}^{${b}} f = ${p2.tex()}`, r: `$f$ change de signe en $${rb}$ : on découpe.` }, { tex: `\\mathcal{A} = \\left|${p1.tex()}\\right| + \\left|${p2.tex()}\\right| = ${aire.tex()}`, r: "Chaque morceau compte en positif." }];
           } else {
             // courbes : f(x) = g(x) + k(x − r)(x − s) avec g droite
@@ -672,7 +679,11 @@ export const EXERCICES = [
             const somme = polyEvalFr(polyInt(fpol.map((c, i) => c.add(g[i] || Q(0)))), Q(b)).sub(polyEvalFr(polyInt(fpol.map((c, i) => c.add(g[i] || Q(0)))), Q(a)));
             const sousF = polyEvalFr(polyInt(fpol), Q(b)).sub(polyEvalFr(polyInt(fpol), Q(a))), sousG = polyEvalFr(polyInt(g), Q(b)).sub(polyEvalFr(polyInt(g), Q(a)));
             if (changement) {
-              ops = [Op(ua(aire), true), Op(ua(ab(p2)), false, "Tu as oublié le morceau avant le point d’intersection : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié"), Op(`$${ab(total).tex()}$ u.a.`, false, "Tu as pris la valeur absolue de l’intégrale globale sans découper : les deux morceaux se compensent en partie.", "valeur absolue de l’intégrale globale, sans découper"), Op(`$${ab(p1).tex()}$ u.a.`, false, "Tu as oublié le morceau après le point d’intersection : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié")];
+              // un seul morceau en leurre (voir plus haut) ; la somme des deux courbes, quand elle est positive, en quatrième
+              const avant = h.int(0, 1) === 1;
+              ops = [Op(ua(aire), true), avant ? Op(ua(ab(p2)), false, "Tu as oublié le morceau avant le point d’intersection : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié") : Op(ua(ab(p1)), false, "Tu as oublié le morceau après le point d’intersection : les courbes se croisent, le domaine a deux parties.", "morceau du domaine oublié"), Op(`$${ab(total).tex()}$ u.a.`, false, "Tu as pris la valeur absolue de l’intégrale globale sans découper : les deux morceaux se compensent en partie.", "valeur absolue de l’intégrale globale, sans découper")];
+              vals = [aire, avant ? ab(p2) : ab(p1), ab(total)];
+              if (somme.n > 0) { ops.push(Op(`$${somme.tex()}$ u.a.`, false, "Tu as additionné les deux courbes : l’aire entre deux courbes est une différence, pas une somme.", "aire entre deux courbes prise pour la somme des aires")); vals.push(somme); }
               corr = [{ tex: `f(x) - g(x) = ${polyTex(dif)} = ${cf(kf)}\\left(${fact(rr)}\\right)\\left(${fact(s)}\\right)`, r: `Les courbes se croisent en $x = ${rr.tex()}$ dans $[${a} ; ${b}]$.` }, { tex: `\\mathcal{A} = \\left|${p1.tex()}\\right| + \\left|${p2.tex()}\\right| = ${aire.tex()}`, r: "On découpe au point d’intersection, chaque morceau en positif." }];
             } else {
               const dessus = total.n > 0;
@@ -684,7 +695,9 @@ export const EXERCICES = [
             }
             if (!changement && (sousF.eq(sousG))) continue;
           }
-          if (ops.some((o) => /^\$-/.test(o.t))) continue;          // jamais une aire négative parmi les leurres
+          if (ops.some((o) => /^\$-/.test(o.t))) continue;
+          // aucune option n'est la somme de deux autres (sinon on trouve la réponse en additionnant les options)
+          if (vals && sommeDeDeux(vals)) continue;          // jamais une aire négative parmi les leurres
           if (new Set(ops.map((o) => o.t)).size !== ops.length) continue;
           return { enonce, questions: [{ type: "qcm", q: qtxt, sujet: mode === "signe" ? "l’aire d’un domaine où f change de signe" : "l’aire entre deux courbes", options: h.melange(ops) }], correction: corr };
         }
@@ -695,6 +708,7 @@ export const EXERCICES = [
           const u = i * j, ans = I0.mul(Q(u)), sans = I0, seul = I0.mul(Q(i)), somme = I0.mul(Q(i + j));
           const toutes = [ans, sans, seul, somme];
           if (new Set(toutes.map((x) => `${x.n}/${x.d}`)).size < 4) continue;
+          if (sommeDeDeux(toutes)) continue;
           return { enonce: `<p>Le plan est rapporté à un repère ${i === j ? "orthonormé" : "orthogonal"} $(O ; \\vec{\\imath}, \\vec{\\jmath})$ avec $\\|\\vec{\\imath}\\| = ${i}$ cm et $\\|\\vec{\\jmath}\\| = ${j}$ cm. $\\mathcal{D}$ est le domaine limité par la courbe $(C)$ de $f$, la droite $(\\Delta)$ d’équation $y = g(x)$ et les droites $x = 0$ et $x = 1$. On a établi que $\\displaystyle\\int_{0}^{1} \\left(f(x) - g(x)\\right)\\mathrm{d}x = ${I0.tex()}$, avec $f(x) \\geq g(x)$ sur $[0 ; 1]$.</p>`,
             questions: [{ type: "qcm", q: "Calculer en $\\mathrm{cm}^{2}$ l’aire du domaine $\\mathcal{D}$.", sujet: "convertir une aire en cm²", options: h.melange([Op(`$${ans.tex()}\\ \\mathrm{cm}^{2}$`, true), Op(`$${sans.tex()}\\ \\mathrm{cm}^{2}$`, false, "Tu as laissé l’aire en unités d’aire : l’intégrale donne des unités d’aire, qu’il faut convertir en $\\mathrm{cm}^{2}$.", "aire laissée en unités d’aire"), Op(`$${seul.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as multiplié par une seule unité, ${i} cm. Une unité d’aire est un rectangle de ${i} cm sur ${j} cm.`, "une seule unité de longueur utilisée"), Op(`$${somme.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as additionné les deux unités : ${i} + ${j}. L’aire d’un rectangle est le produit de ses côtés.`, "somme des unités à la place du produit")]) }],
             correction: [{ t: `$f(x) \\geq g(x)$ sur $[0 ; 1]$ : l’aire est $\\displaystyle\\int_{0}^{1} \\left(f(x) - g(x)\\right)\\mathrm{d}x = ${I0.tex()}$ unités d’aire.` }, { tex: `1\\ \\text{u.a.} = ${i}\\times${j} = ${u}\\ \\mathrm{cm}^{2}`, r: "L’unité d’aire est celle du rectangle construit sur les deux unités." }, { tex: `\\mathcal{A} = ${I0.tex()}\\times${u} = ${ans.tex()}\\ \\mathrm{cm}^{2}`, r: "On convertit à la toute fin." }] };
@@ -708,6 +722,7 @@ export const EXERCICES = [
         const faux1 = abs(Sv).mul(Q(u)), faux2 = P.add(rest.n < 0 ? rest.neg() : rest).mul(Q(u)), faux3 = P.add(abs(P.add(Sv))).mul(Q(u)), faux4 = aire;
         const tout = [ans, faux1, faux3, faux4];
         if (new Set(tout.map((x) => `${x.n}/${x.d}`)).size < 4 || aire.n <= 0) continue;
+        if (sommeDeDeux(tout)) continue;
         return { enonce: `<p>Le plan est rapporté à un repère ${i === j ? "orthonormé" : "orthogonal"} $(O ; \\vec{\\imath}, \\vec{\\jmath})$ avec $\\|\\vec{\\imath}\\| = ${i}$ cm et $\\|\\vec{\\jmath}\\| = ${j}$ cm. $f$ est continue sur $[${a} ; ${b}]$ ; on lit sur sa courbe que $f \\geq 0$ sur $[${a} ; ${c}]$ et $f \\leq 0$ sur $[${c} ; ${b}]$. On a établi que $\\displaystyle\\int_{${a}}^{${c}} f(x)\\,\\mathrm{d}x = ${P.tex()}$ et $\\displaystyle\\int_{${a}}^{${b}} f(x)\\,\\mathrm{d}x = ${Sv.tex()}$.</p>`,
           questions: [{ type: "qcm", q: `Calculer en $\\mathrm{cm}^{2}$ l’aire du domaine limité par la courbe de $f$, l’axe des abscisses et les droites $x = ${a}$ et $x = ${b}$.`, sujet: "une aire en cm² quand f change de signe", options: h.melange([Op(`$${ans.tex()}\\ \\mathrm{cm}^{2}$`, true), Op(`$${faux1.tex()}\\ \\mathrm{cm}^{2}$`, false, "Tu as converti l’intégrale sur tout l’intervalle, qui compte en négatif le morceau où $f \\leq 0$. Une aire se compte en positif : on découpe en $" + c + "$.", "intégrale signée prise pour l’aire"), Op(`$${faux3.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as calculé $\\int_{${c}}^{${b}} f$ comme une somme : par Chasles, $\\int_{${c}}^{${b}} f = \\int_{${a}}^{${b}} f - \\int_{${a}}^{${c}} f$, une différence.`, "Chasles lue comme une addition"), Op(`$${faux4.tex()}\\ \\mathrm{cm}^{2}$`, false, "Tu as laissé l’aire en unités d’aire : il reste à convertir avec $\\|\\vec{\\imath}\\| \\times \\|\\vec{\\jmath}\\|$.", "aire laissée en unités d’aire")]) }],
           correction: [{ tex: `\\int_{${c}}^{${b}} f = \\int_{${a}}^{${b}} f - \\int_{${a}}^{${c}} f = ${Sv.tex()} - ${P.tex()} = ${rest.tex()}`, r: "Chasles, pour le morceau où $f \\leq 0$." }, { tex: `\\mathcal{A} = ${P.tex()} + \\left|${rest.tex()}\\right| = ${aire.tex()}\\ \\text{u.a.}`, r: "Chaque morceau compte en positif." }, { tex: `1\\ \\text{u.a.} = ${i}\\times${j} = ${u}\\ \\mathrm{cm}^{2},\\quad \\mathcal{A} = ${ans.tex()}\\ \\mathrm{cm}^{2}`, r: "On convertit à la toute fin." }] };
