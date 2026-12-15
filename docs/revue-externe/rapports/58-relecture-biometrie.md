@@ -340,3 +340,21 @@ Non vérifié (science) :
 - Le catalogue d'apprentissage (web/src/lib/apprentissage-catalogue/biometrie.ts) : seulement survolé.
 
 Non vérifié (exercices) : rendu navigateur ou à 390 px, rendu KaTeX/HTML au-delà du vérificateur. `node scripts/pilotes-exercices.mjs --tirages 300` ne signale aucun défaut pour biometrie. Notation (Σfᵢ contre n, « polygone de fréquences » pour une variation discontinue, en-têtes « valeur (cm) ») et chiffres significatifs non comparés au texte de la leçon. Forme visuelle des polygones (recouvrement de l'exercice 6, étiquettes de l'axe des x) non vérifiée au-delà des coordonnées SVG. Figure svgPoly des exercices 5 et 6 pour le cas bimodal non vérifiée au-delà du nombre de points, ni le traitement des `pieges` des questions numériques. Tirages lus en entier pour les graines 1 à 4 de chaque modèle, balayages sur 300 graines pour les défauts précis. Capacités svt-sma non comparées au référentiel.
+
+## Vérification, tour 1
+
+Corrections faites sur la relecture du tour 2 (commit de départ 795b776).
+
+À corriger
+- rendement : corrigé. L'étape n'a plus de transition depuis l'étape d'avant (`d: 1`) et pose le jeu M : six images à 300 ms, plus aucun polygone du lot D à l'entrée.
+- exercice 1 : corrigé. Dans la moitié des tirages, l'option « bonne raison, mauvais verdict » remplace le leurre « bon verdict, mauvaise raison » : la bonne option est tantôt dans la paire, tantôt seule. Nouvelle étiquette « verdict contredisant la bonne raison » (catalogue et graphe régénérés).
+- exercice 6 : corrigé. L'énoncé du cas pur dit « formé d'une lignée pure, issue par autofécondations successives d'une plante homozygote », comme la fiche.
+- efficace : corrigé. `NNB` vaut l'espace fine insécable (U+202F) : « 2 % de σ » ne se coupe plus.
+- exercice 5 : corrigé. Étiquettes d'effectif décalées selon la pente (à gauche sur une montée, à droite sur une descente, au-dessus d'un sommet), avec un halo de la couleur du fond.
+- bac-2-sigma au téléphone : corrigé en partie. Tableau élargi (bornes 40 à 960) et texte à 33 unités au téléphone ; la légende des polygones descend sous l'étiquette de l'axe. Le texte du tableau reste petit sur un écran de 390 px.
+
+À discuter, traités
+- fluctuation (fiche) : la phrase sur la lignée pure est retirée de la fiche.
+- bac-2-selection : le titre est « Le second lot » avant la réponse. La légende départ/descendants n'est pas ajoutée.
+
+Non traités : rendement (repère vide gardé : choix de mise en page), pari-lignee (ordre des étapes), descendance (comparaison fournie ou non : décision du propriétaire), exercice 6 (origine du lot dans l'énoncé : décision du propriétaire).
