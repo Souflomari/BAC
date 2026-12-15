@@ -30,5 +30,6 @@
   "modulation": 0,
   "rlc-force": 0,
   "reciproque": 0,
-  "genetique-populations": 0
+  "genetique-populations": 0,
+  "ln-fonction": 0
 }

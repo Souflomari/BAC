@@ -37,6 +37,7 @@ import { EXERCICES as modulation } from "./modulation.js";
 import { EXERCICES as rlcForce } from "./rlc-force.js";
 import { EXERCICES as reciproque } from "./reciproque.js";
 import { EXERCICES as genetiquePopulations } from "./genetique-populations.js";
+import { EXERCICES as lnFonction } from "./ln-fonction.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -71,6 +72,7 @@ export const CATALOGUE = {
   "rlc-force": rlcForce,
   reciproque,
   "genetique-populations": genetiquePopulations,
+  "ln-fonction": lnFonction,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
