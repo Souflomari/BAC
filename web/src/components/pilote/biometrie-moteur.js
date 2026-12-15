@@ -243,7 +243,7 @@ const STEPS = [
     ["les descendants sont aussi lourds que les graines semées", false, `Tu as exigé trop. À gauche la sélection est efficace, et pourtant les descendants (${fr(MOY.G1, 1)}${NNB}cg) restent sous les graines semées (${fr(SEM.xbar, 1)}${NNB}cg).`, "À gauche, les descendants atteignent-ils la masse des graines semées ?"]]) } },
 
 /* ===== 8. le rendement ===== */
-{ cle: "rendement", beat: 8, scene: "poly", sujet: "sélectionner pour améliorer le rendement",
+{ cle: "rendement", beat: 8, scene: "poly", d: 1, sujet: "sélectionner pour améliorer le rendement",
   set: P({ jeu: "M", vide: 1, tit: "Le rendement", sub: "un choix à faire" }),
   text: ["Un agriculteur veut des plants qui portent plus de gousses.", { t: "Que doit-il faire ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "La [[selection-artificielle|sélection artificielle]] améliore le rendement quand elle porte sur un mélange de lignées : elle isole la plus productive, qui est ensuite cultivée seule." }, ...VF([
