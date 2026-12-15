@@ -155,7 +155,7 @@ const STEPS = [
   set: CY({ k: 0, ca: 0, lab: 1, tete: 1, pos: 0, tit: "Un filament d’actine et une tête de myosine", sub: "vue agrandie" }),
   text: ["L’excitation libère le Ca²⁺ du [[reticulum|réticulum sarcoplasmique]].", { t: "À quoi sert-il ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ca: 1 }, d: 1900 }], apres: { html: "Le Ca²⁺ se fixe sur la troponine ; la tropomyosine glisse et découvre les sites de fixation de l’actine." }, ...VF([
-    ["il se fixe sur la troponine, ce qui découvre les sites de l’actine", true, "Oui : en se fixant sur la troponine, le Ca²⁺ déplace la tropomyosine, et les sites de l’actine se découvrent."],
+    ["il se fixe sur la troponine, ce qui démasque là où la tête s’accroche", true, "Oui : en se fixant sur la troponine, le Ca²⁺ déplace la tropomyosine, et les sites de l’actine se découvrent."],
     ["il se fixe sur la tête de myosine et lui apporte l’énergie", false, "Tu as pris le Ca²⁺ pour une source d’énergie. Il ne se fixe pas sur la tête : il se fixe sur la troponine, ce qui découvre les sites.", "Le Ca²⁺ fournit-il de l’énergie, ou commande-t-il l’accès aux sites de l’actine ?"],
     ["il se glisse entre la tête de myosine et l’actine et les relie", false, "Tu as pris le Ca²⁺ pour un lien mécanique entre la tête et l’actine. Il se fixe sur la troponine ; c’est la tête elle-même qui s’accroche aux sites découverts.", "Le Ca²⁺ est-il fixé sur la tête, sur l’actine, ou sur la troponine ?"]]) } },
 { cle: "myofilaments", beat: 5, scene: "cycle", sujet: "la structure moléculaire des deux myofilaments",
@@ -165,7 +165,7 @@ const STEPS = [
   set: CY({ k: 1, ca: 1, lab: 0, rep: 0, pl: 0, mol: 0, pos: 1, tit: "Une tête accrochée", sub: "la strie Z et le centre du sarcomère" }),
   text: ["La tête accrochée pivote.", { t: "Vers où va l’actine ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { k: 2 }, d: 2000 }], apres: { html: "En pivotant, la tête tire l’actine d’un cran vers le centre ; l’ADP et le Pi partent." }, ...VF([
-    ["vers le centre du sarcomère", true, "Oui : la tête tire l’actine vers le centre du sarcomère, ce qui rapproche les deux stries Z."],
+    ["vers le milieu, loin de la strie Z", true, "Oui : la tête tire l’actine vers le centre du sarcomère, ce qui rapproche les deux stries Z."],
     ["vers la strie Z, loin du centre", false, "Tu as inversé le sens. L’actine est ancrée à la strie Z : en la tirant vers le centre, la tête rapproche les stries Z.", "Où se trouve la strie Z, et où doit aller l’actine pour que le sarcomère raccourcisse ?"],
     ["nulle part, la tête avance sur l’actine", false, "Tu as pris la myosine pour la partie mobile. La myosine est le point d’appui : c’est l’actine, ancrée à la strie Z, qui est tirée.", "Quel filament est ancré à la strie Z, et peut donc entraîner le sarcomère ?"]]) } },
 { cle: "atp-decroche", beat: 5, scene: "cycle", sujet: "ce que fait la fixation d’un ATP sur une tête accrochée",
@@ -228,7 +228,7 @@ const STEPS = [
     ["du frottement des filaments qui glissent", false, "Tu as attribué la chaleur au mouvement des filaments. Elle vient de l’énergie chimique que la contraction consomme : une part n’est pas convertie en travail.", "Qu’est-ce que la contraction consomme, et que devient cette énergie ?"],
     ["du sang chaud qui arrive dans le muscle", false, "Tu as pensé que la chaleur est apportée. Le muscle la produit lui-même : la contraction consomme de l’énergie chimique.", "Le sang apporte-t-il de la chaleur au muscle, ou de quoi fabriquer de l’énergie ?"]]) } },
 { cle: "consommation", beat: 7, scene: "table", sujet: "pourquoi un muscle au travail consomme plus de O₂ et de glucose",
-  set: TA({ mode: "consommation", v: 1, vf: 1, tit: "Un muscle au repos et au travail", sub: "ce qu’il consomme" }),
+  set: TA({ mode: "consommation", v: 1, vf: 1, tit: "Un muscle au repos et au travail", sub: "dioxygène et glucose" }),
   text: ["Au travail, le muscle consomme bien plus de dioxygène et de glucose qu’au repos.", { t: "Pourquoi ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { v: 2 }, d: 1400 }], apres: { html: "Mais un sprint démarre en un instant : l’ATP peut-il être refait assez vite ?" }, ...VF([
     ["il oxyde le glucose pour refaire l’ATP qu’il consomme", true, "Oui : la contraction consomme de l’ATP ; le muscle oxyde du glucose, avec du O₂, pour le refaire."],
