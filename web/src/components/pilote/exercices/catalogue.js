@@ -38,6 +38,7 @@ import { EXERCICES as reciproque } from "./reciproque.js";
 import { EXERCICES as genetiquePopulations } from "./genetique-populations.js";
 import { EXERCICES as lnFonction } from "./ln-fonction.js";
 import { EXERCICES as lumiere } from "./lumiere.js";
+import { EXERCICES as mitoseAdn } from "./mitose-adn.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -73,6 +74,7 @@ export const CATALOGUE = {
   "genetique-populations": genetiquePopulations,
   "ln-fonction": lnFonction,
   lumiere,
+  "mitose-adn": mitoseAdn,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
