@@ -1,7 +1,7 @@
 /**
  * pilotes-fuites-ecran — la réponse lisible avant la question, lue dans l'ÉCRAN RENDU.
  *
- *   node scripts/pilotes-fuites-ecran.mjs [--pilote nom] [--detail] [--porte]
+ *   node scripts/pilotes-fuites-ecran.mjs [--pilote nom[,nom…]] [--detail] [--porte]
  *        [--base http://localhost:3333]   (sans --base : lance `next start` sur le build, port --port, défaut 3947)
  *        [--parallele 4] [--json fichier]
  *
@@ -33,7 +33,9 @@ const PARALLELE = Number(optionArg(args, "--parallele", "4"));
 const JSON_SORTIE = optionArg(args, "--json", null);
 const PLAFONDS = JSON.parse(fs.readFileSync(path.join(WEB, "scripts/pilotes-fuites-ecran.plafonds.json"), "utf8"));
 const GRADUATION = /^[−–-]?\d+(?:[.,]\d+)?$/;
-const lecons = PILOTES.filter((p) => !SEUL || p === SEUL);
+const SEULS = SEUL ? SEUL.split(",").map((s) => s.trim()).filter(Boolean) : null; // --pilote a,b : plusieurs leçons
+for (const n of SEULS || []) if (!PILOTES.includes(n)) { console.error(`pilotes-fuites-ecran : leçon inconnue « ${n} »`); process.exit(2); }
+const lecons = PILOTES.filter((p) => !SEULS || SEULS.includes(p));
 
 const t0 = Date.now();
 const serveur = await obtenirServeur(optionArg(args, "--base", null), Number(optionArg(args, "--port", "3947")));

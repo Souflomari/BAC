@@ -199,7 +199,9 @@ const etatLeger = (page) =>
       opts: document.querySelectorAll("#body .opt:not([disabled])").length,
       attend: !!document.querySelector("#body .pari.attend"),
       repondu: !!document.querySelector("#body .opt.sel, #body .opt.ok, #body .opt.ko"),
-      gestes: document.querySelectorAll("#body .ctl-btn:not([disabled])").length,
+      // un bouton de geste caché (display:none, `hidden`, classe qui le masque) n'est pas un geste possible : méiose et
+      // transmission gardent « Montre-moi » actif mais caché pendant vingt secondes
+      gestes: [...document.querySelectorAll("#body .ctl-btn:not([disabled])")].filter((b) => b.getClientRects().length > 0 && getComputedStyle(b).visibility !== "hidden").length,
     };
   });
 
@@ -217,6 +219,28 @@ const optionsActives = (page) =>
  * Parcourt la leçon ouverte de l'étape courante à la dernière. `selection` : ensemble de clés d'étapes à
  * capturer (null = toutes). Rend { vues, blocages }.
  */
+const ETAPE_MAX_MS = 120000;
+// au-delà des vingt secondes après lesquelles plusieurs leçons offrent « Montre-moi » (dérivation, méiose, TVI…)
+const IMMOBILE_MAX_MS = 35000;
+
+/**
+ * Un curseur (input range) visible et actif dans le panneau : on le pousse comme un élève, à un extrême, puis à
+ * l'autre, puis au milieu (un essai par appel ; `essais` compte ce qui a été fait à cette étape). Rend vrai si un
+ * curseur a été bougé. Les événements `input` puis `change` sont ceux que la main déclenche.
+ */
+const pousserCurseur = (page, essai) =>
+  page.evaluate((essai) => {
+    const rs = [...document.querySelectorAll('#body input[type="range"]:not([disabled])')].filter((r) => r.getClientRects().length > 0);
+    if (!rs.length || essai >= 3 * rs.length) return false;
+    const r = rs[essai % rs.length];
+    const min = Number(r.min || 0), max = Number(r.max || 100);
+    const cible = [max, min, (min + max) / 2][Math.floor(essai / rs.length)];
+    r.value = String(cible);
+    r.dispatchEvent(new Event("input", { bubbles: true }));
+    r.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, essai);
+
 export async function parcourir(page, hooks = {}, selection = null) {
   const st = await structure(page);
   const total = st.length;
@@ -236,10 +260,17 @@ export async function parcourir(page, hooks = {}, selection = null) {
     let avantFait = false;
     let derniere = null;
     let bloque = false;
-    for (let t = 0; t < 80; t++) {
+    // Le budget d'une étape se compte en temps, pas en tours : en mouvement réel, un geste dure (vingt lancers de dés,
+    // deux orientations de méiose à 5,7 s chacune). Un ancien budget de 80 tours de 40 ms (≈ 3 s) laissait l'étape à
+    // moitié faite, puis cliquait un « Suivant » désactivé (radioactivité, méiose, transmission : décembre 2026).
+    const echeance = Date.now() + ETAPE_MAX_MS;
+    let immobileDepuis = null; // « Suivant » désactivé et aucun geste actif : un geste qui joue, ou un vrai blocage
+    let complete = false;
+    let curseurs = 0;
+    while (Date.now() < echeance) {
       await page.waitForTimeout(40);
       const e = await etatLeger(page);
-      if (e.i !== i) break; // ne devrait pas arriver : on avance seulement par #next ci-dessous
+      if (e.i !== i) { blocages.push(`${info.cle} (étape ${i}) : la leçon a changé d'étape d'elle-même (étape ${e.i})`); bloque = true; break; }
       if (e.opts && !e.attend && (!e.repondu || e.lab.startsWith("Essaie"))) {
         if (!avantFait) {
           avantFait = true;
@@ -262,20 +293,41 @@ export async function parcourir(page, hooks = {}, selection = null) {
       }
       if (e.dis) {
         if (e.gestes) {
-          await page.click("#body .ctl-btn:not([disabled])");
+          immobileDepuis = null;
+          await page.locator("#body .ctl-btn:not([disabled]):visible").first().click();
           derniere = "geste";
+          // en mouvement réel, laisser le geste jouer comme un élève le regarde : un second clic pendant le glissement
+          // l'interrompt (expression-genetique, « Avance d'un codon » : 700 ms, jamais compté si on reclique avant)
+          if (hooks.mouvement && ctx.capturer) await page.waitForTimeout(900);
           continue;
         }
+        // Les boutons d'un geste se désactivent pendant qu'il joue (les dés roulent, la paire se retourne) : attendre
+        // qu'ils reviennent ; c'est un blocage seulement si rien ne revient pendant IMMOBILE_MAX_MS.
+        // un curseur à pousser (dérivation, suites, exponentielle, limites…) : l'extrême, puis l'autre, puis le milieu
+        if (await pousserCurseur(page, curseurs)) {
+          curseurs++;
+          derniere = "geste";
+          await page.waitForTimeout(300);
+          continue;
+        }
+        immobileDepuis ??= Date.now();
+        if (Date.now() - immobileDepuis < IMMOBILE_MAX_MS) continue;
         blocages.push(`${info.cle} (étape ${i}) : « Suivant » bloqué sans geste possible (${e.lab.trim()})`);
         bloque = true;
         break;
       }
+      immobileDepuis = null;
       if (e.lab.startsWith("Ligne suivante")) {
         await page.click("#next");
         derniere = "ligne";
         continue;
       }
+      complete = true;
       break; // l'étape est complète
+    }
+    if (!bloque && !complete) {
+      blocages.push(`${info.cle} (étape ${i}) : étape inachevée après ${ETAPE_MAX_MS / 1000} s`);
+      bloque = true;
     }
     if (bloque) break;
     await finAnimation(page);
