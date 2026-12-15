@@ -25,11 +25,11 @@
  */
 import { fr, ent, M, NB, outilsScene, TN, fracTxt, fracTex, NICE } from "./derivation-outils";
 export { fr, ent, M, NB, outilsScene, TN, fracTxt, fracTex, NICE };
-/** une fraction simple (dénominateur jusqu'à 12), reconnue à 1e-6 près : le résultat d'une quadrature n'est pas exact à 1e-9 */
+/** une fraction simple (dénominateur jusqu'à 12), reconnue à 5e-3 près : une quadrature de √x en 0 n’est pas exacte */
 export const frac6 = (x) => {
   for (let d = 1; d <= 12; d++) {
     const n = Math.round(x * d);
-    if (Math.abs(x * d - n) < 1e-6) return d === 1 ? ent(n) : `${n < 0 ? "−" : ""}${Math.abs(n)}/${d}`;
+    if (Math.abs(x * d - n) < 5e-3) return d === 1 ? ent(n) : `${n < 0 ? "−" : ""}${Math.abs(n)}/${d}`;
   }
   return fr(x, 3);
 };

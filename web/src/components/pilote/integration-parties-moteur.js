@@ -22,6 +22,7 @@ import { scenesC } from "./integration-parties-scenes-c";
 
 const { fr, ent, M, outilsScene, TN, fracTxt, frac6, CRANS_B, nomB, lecB } = T;
 const NNB = " ";
+const PIF = (x) => { const f = frac6(x); return f.includes("/") ? f.replace("/", "π/") : `${f}π`; };
 
 export function monterPilote(root) {
   return monterLecon(root, (ctx) => {
@@ -424,7 +425,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`${ent(T.RAC.k)}π u.v.`, true, `Oui : (√${x_})² = ${x_}, et ∫ de 0 à 4 de ${x_} d${x_} = ${ent(T.RAC.sansPi)}.`],
-            [`${frac6(T.RAC.sansCarre / T.PI)}π u.v.`, false, `Tu as oublié le carré : π ∫ √${x_} d${x_} = ${frac6(T.RAC.sansCarre / T.PI)}π intègre le rayon ${f_}(${x_}), alors que la tranche a pour aire π ${f_}(${x_})².`, `La tranche a pour aire π ${f_}(${x_})². Où est le carré ?`],
+            [`${PIF(T.RAC.sansCarre / T.PI)} u.v.`, false, `Tu as oublié le carré : π ∫ √${x_} d${x_} = ${PIF(T.RAC.sansCarre / T.PI)} intègre le rayon ${f_}(${x_}), alors que la tranche a pour aire π ${f_}(${x_})².`, `La tranche a pour aire π ${f_}(${x_})². Où est le carré ?`],
             [`${ent(T.RAC.sansPi)} u.v.`, false, `Tu as perdu π : la tranche est un disque d’aire π ${f_}(${x_})², et π reste devant l’intégrale.`, `La tranche a pour aire π ${f_}(${x_})² : où est passé π ?`],
           ]),
           apres: { tex: [[`V=\\pi\\int_0^4(\\sqrt x)^2\\,dx=\\pi\\int_0^4x\\,dx`, "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx"], [`=\\pi\\Big[\\dfrac{x^2}{2}\\Big]_0^4=${TN(T.RAC.k)}\\pi\\ \\text{u.v.}`, `= π [x²/2]₀⁴ = ${ent(T.RAC.k)}π u.v.`]], html: "Le carré fait disparaître la racine." },

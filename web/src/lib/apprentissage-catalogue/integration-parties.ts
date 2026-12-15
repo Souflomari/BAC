@@ -49,7 +49,7 @@ export const INTEGRATION_PARTIES: CatalogueLecon = {
     "coupe-pari": { capacites: [], juste: null, options: [{ t: "un disque plein, de rayon f(x)", e: "aucune" }, { t: "un cercle de rayon f(x), sans in", e: "aucune" }, { t: "un segment, de longueur f(x)", e: "aucune" }] },
     tranche: { capacites: VO, juste: 0, options: [{ t: "π f(x)2", e: "aucune" }, { t: "2π f(x)", e: "ipp.volume-circonference" }, { t: "π f(x)", e: "ipp.volume-sans-carre" }] },
     haytham: { capacites: [], juste: null, options: [{ t: "les 2/3 : comme l’arche dans son", e: "aucune" }, { t: "plus des 2/3 : en tournant, tout", e: "aucune" }, { t: "moins des 2/3 : les bouts, bas,", e: "aucune" }] },
-    "volume-calc": { capacites: VO, juste: 0, options: [{ t: "8π u.v.", e: "aucune" }, { t: "5,333π u.v.", e: "ipp.volume-sans-carre" }, { t: "8 u.v.", e: "ipp.volume-sans-pi" }] },
+    "volume-calc": { capacites: VO, juste: 0, options: [{ t: "8π u.v.", e: "aucune" }, { t: "16π/3 u.v.", e: "ipp.volume-sans-carre" }, { t: "8 u.v.", e: "ipp.volume-sans-pi" }] },
     cm3: { capacites: VO, juste: 0, options: [{ t: "64π cm³", e: "aucune" }, { t: "32π cm³", e: "ipp.volume-unite-k" }, { t: "16π cm³", e: "ipp.volume-unite-k" }] },
     "volume-ln": { capacites: VO, juste: 0, options: [{ t: "π u.v.", e: "aucune" }, { t: "πe u.v.", e: "ipp.crochet-seul" }, { t: "π/2 u.v.", e: "ipp.puissance-sans-derivee" }] },
     bac: { capacites: IP, juste: 0, options: [{ t: "poser u(x) = ln x et v′(x) = x", e: "aucune" }, { t: "poser u(x) = x et v′(x) = ln x", e: "ipp.choix-mal-fait" }, { t: "poser u(x) = 1 et v′(x) = x ln x", e: "ipp.v-prime-egale-recherche" }] },
