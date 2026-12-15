@@ -194,7 +194,7 @@ export const EXERCICES = [
           // chaque facteur primitivé : (∫ αx + β) × (∫ e^{kx})
           const dG = (al * (b * b - a * a)) / 2 + be * (b - a);
           const prod = Q("", 1, [[dG / k, EXP(k * b)], [-dG / k, EXP(k * a)]]);
-          const lePrime = al === 1 ? "" : String(al);
+          const lePrime = al === 1 ? "" : `${al} \\times `;
           const L = [
             { q: signe, t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste, $[uv] - \\int u'v$." },
             ...(Math.abs(k) !== 1 ? [{ q: facteur, t: "l’exponentielle prise pour sa propre primitive", fb: `Tu as pris $e^{${k}x}$ pour sa propre primitive : une primitive de $e^{${k}x}$ est $\\dfrac{1}{${k}}e^{${k}x}$, il faut diviser par $${k}$.` }] : []),
@@ -208,7 +208,7 @@ export const EXERCICES = [
           const uTex = lin(al, be), g = eKx(k), U = uTex.includes(" ") ? `(${uTex})` : uTex;
           const vTex = k === 1 ? g : k === -1 ? "-e^{-x}" : `\\dfrac{1}{${k}}${g}`;
           const pv = k === -1 ? `\\left(${vTex}\\right)` : vTex;
-          const ligne = (sig) => `${intg(a, b, `${U}${g}`)} = ${crochet(`${U}${pv}`, a, b)} ${sig} ${intg(a, b, `${lePrime} \\times ${pv}`)}`;
+          const ligne = (sig) => `${intg(a, b, `${U}${g}`)} = ${crochet(`${U}${pv}`, a, b)} ${sig} ${intg(a, b, `${lePrime}${pv}`)}`;
           const ligneFausse = `${intg(a, b, `${U}${g}`)} = ${crochet(`${lePrime}${pv}`, a, b)} - ${intg(a, b, `${U}${pv}`)}`;
           const optsLigne = sansDoublon([
             { t: `$${ligne("-")}$`, ok: true },
@@ -224,7 +224,7 @@ export const EXERCICES = [
             correction: [
               { tex: `u'(x) = ${al}, \\quad v(x) = ${vTex}`, r: "on dérive $u$, on primitive $v'$" },
               { tex: ligne("-"), r: "le crochet moins l’intégrale qui reste" },
-              { tex: `${crochet(`${U}${pv}`, a, b)} = ${tex(crochetSeul)}, \\quad ${intg(a, b, `${lePrime} \\times ${pv}`)} = ${tex(Q("", 1, [...ev(brut, b, 1), ...ev(brut, a, -1), ...ev(Fq, b, -1), ...ev(Fq, a, 1)]))}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste : borne du haut moins borne du bas" },
+              { tex: `${crochet(`${U}${pv}`, a, b)} = ${tex(crochetSeul)}, \\quad ${intg(a, b, `${lePrime}${pv}`)} = ${tex(Q("", 1, [...ev(brut, b, 1), ...ev(brut, a, -1), ...ev(Fq, b, -1), ...ev(Fq, a, 1)]))}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste : borne du haut moins borne du bas" },
               { tex: `I = ${tex(vrai)}`, r: "le crochet moins l’intégrale qui reste" },
             ],
           };
@@ -428,7 +428,7 @@ export const EXERCICES = [
               { tex: ligne(), r: "première intégration par parties : $u'(x) = 2x$, $v(x) = " + vTex.replace(/\\\\/g, "\\") + "$" },
               { tex: `${crochet(`x^{2}${pv}`, 0, 1)} = ${tex(Q("", 1, [[1 / k, e1]]))}`, r: "le crochet de la première intégration : le terme en $0$ est nul" },
               { tex: `${intg(0, 1, `x${g}`)} = ${crochet(`x${pv}`, 0, 1)} - ${intg(0, 1, pv)} = ${tex(Q("", 1, J1))}`, r: "seconde intégration par parties, avec $u(x) = x$ et $v'(x) = " + g + "$ : le signe est encore un moins" },
-              { tex: `I = ${tex(Q("", 1, [[1 / k, e1]]))} ${k < 0 ? "+" : "-"} ${Math.abs(2 / k) === 1 ? "" : Math.abs(2 / k)}${Q("", 1, J1).t.length > 1 ? `\\left(${tex(Q("", 1, J1))}\\right)` : tex(Q("", 1, J1))} = ${tex(vrai)}`, r: "on reporte la seconde intégrale, retranchée avec le facteur $\\dfrac{2}{k}$ de la première ligne (ici $k = " + k + "$)" },
+              { tex: `I = ${tex(Q("", 1, [[1 / k, e1]]))} ${k < 0 ? "+" : "-"} ${Math.abs(2 / k) === 1 ? "" : Math.abs(2 / k)}${Q("", 1, J1).t.length > 1 ? `\\left(${tex(Q("", 1, J1))}\\right)` : `${Math.abs(2 / k) === 1 ? "" : " \\times "}${tex(Q("", 1, J1))}`} = ${tex(vrai)}`, r: "on reporte la seconde intégrale, retranchée avec le facteur $\\dfrac{2}{k}$ de la première ligne (ici $k = " + k + "$)" },
             ],
           };
         }
