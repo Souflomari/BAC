@@ -72,6 +72,7 @@ export const BIOMETRIE: CatalogueLecon = {
         "nombre de valeurs pris pour la nature": "bio.nombre-valeurs",
         "mesuré pris pour compté": "bio.mesure-compte",
         "arrondi pris pour la nature": "bio.arrondi-nature",
+        "verdict contredisant la bonne raison": "bio.verdict-contredit",
         "dénombrable pris pour continue": "bio.denombrable-continue",
       },
     },

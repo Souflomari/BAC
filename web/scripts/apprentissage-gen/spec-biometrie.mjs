@@ -9,7 +9,7 @@ const NOUVELLES = [
   "echelle-ignoree", "mode-effectif", "etale-fourni", "position-suffit", "variance-ecart-type", "sigma-grandeur", "bornes-arrondies", "borne-exclue", "polygone-bornes",
   "sommets-grand-sigma", "milieu-cree-sommets", "accident-culture", "milieu-herite", "generations-manquent", "lignee-identique", "polygone-haut", "efficace-egale-semences",
   "selection-toujours", "calculer-avant-nommer", "tracer-avant-nommer", "variation-melange", "sommet-lignee-pure", "milieu-extremes", "hausse-efficace", "parents-descendants",
-  "effectif-cumule", "axes-echanges", "denombrable-continue", "intervalle-variance", "intervalle-tout-le-lot", "mesure-compte", "decalage-ignore", "fluctuation-genetique",
+  "effectif-cumule", "axes-echanges", "denombrable-continue", "intervalle-variance", "intervalle-tout-le-lot", "mesure-compte", "verdict-contredit", "decalage-ignore", "fluctuation-genetique",
 ].map(B);
 export default {
   nom: "BIOMETRIE", matiere: "svt", entete: entete("biometrie", 7, false),
@@ -45,7 +45,7 @@ export default {
     "bac-p1": ["SEL", "-", B("selection-toujours"), B("lignee-identique")],
   },
   g: {
-    "nature-variation": { "nombre de valeurs pris pour la nature": B("nombre-valeurs"), "arrondi pris pour la nature": B("arrondi-nature"), "dénombrable pris pour continue": B("denombrable-continue"), "mesuré pris pour compté": B("mesure-compte") },
+    "nature-variation": { "nombre de valeurs pris pour la nature": B("nombre-valeurs"), "arrondi pris pour la nature": B("arrondi-nature"), "dénombrable pris pour continue": B("denombrable-continue"), "mesuré pris pour compté": B("mesure-compte"), "verdict contredisant la bonne raison": B("verdict-contredit") },
     representer: { "point posé sur la borne gauche": B("polygone-bornes"), "point posé sur la borne droite": B("polygone-bornes"), "effectif cumulé pris pour l’effectif": B("effectif-cumule"), "axes échangés": B("axes-echanges"), "échelle multipliée": B("echelle-multipliee"), "échelle ignorée": B("echelle-ignoree") },
     position: { "lignes comptées pour l’effectif total": B("effectif-somme-valeurs"), "division par le nombre de valeurs": B("diviser-nb-valeurs"), "effectifs oubliés": B("effectifs-oublies"), "mode pris pour la moyenne": B("mode-moyenne"), "valeur et effectif confondus": B("mode-effectif"), "bornes prises pour les centres": B("polygone-bornes"), "somme des valeurs pour l’effectif total": B("effectif-somme-valeurs") },
     dispersion: { "variance prise pour l’écart-type": B("variance-ecart-type"), "division par le nombre de valeurs": B("diviser-nb-valeurs"), "effectifs oubliés dans la somme des carrés": B("effectifs-oublies"), "intervalle x̄ ± V": B("intervalle-variance"), "bornes arrondies avant de compter": B("bornes-arrondies"), "l’intervalle contient tout le lot": B("intervalle-tout-le-lot") },
