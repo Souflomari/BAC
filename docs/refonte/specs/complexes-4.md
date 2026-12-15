@@ -808,16 +808,15 @@ divergent (18 ou 19).
    `JOURNAL-VERIFICATION.md` (l. 17-18) les dit « vérifié », 4/4 et 5/5. Chaque exercice de SM 2024 r porte
    « Statut: vérifié — re-fetch indépendant + re-dérivation (vérificateur adversarial, 2026-08-23) », sa passe n'a
    trouvé « aucun défaut », et l'exercice 3 est dans la banque (`bk-2024-r-x3`, re-dérivé une seconde fois à la
-   conversion). **Réserves** : (a) cette passe est antérieure à la règle du 2026-08-27 (« la lecture visuelle seule
-   ne suffit pas ») ; elle contient une re-dérivation mathématique, qui est un contrôle non visuel au sens de cette
-   règle (point 2), et un contrôle du titre de la page, mais ni MD5 ni double téléchargement (points 3 et 4) ;
-   (b) le fichier n'a pas été déplacé vers `docs/sujets/maths/` (point 4 de la règle : le déplacement vient après).
+   conversion). **La passe est faite** (décision de la séance principale, 2026-12-15) : l'état au 2026-08-27 de
+   `_incoming/README.md` (« LA CHAÎNE EST BOUCLÉE ») range `maths-sm-2024-r.md` parmi les sept sujets « vérifiés ET
+   convertis » (5 blocs, épreuve assemblée à 20,00/20) ; le sujet est donc une source, et l'exemple du §7.2 reste
+   sur SM 2024 rattrapage. Le fichier est toujours sous `_incoming/` : c'est son rangement, pas son statut.
    **Les six sujets de session normale du sas** (2017, 2021, 2022, 2023, 2024, 2025) ne transcrivent que leur
    problème d'analyse : leurs exercices de complexes sont ceux de `nombres-complexes-2.md`, déjà lus. Rien de
    zⁿ = a, des composées, du barycentre ou de la cocyclicité n'y est. **Avis du relecteur de fidélité** : le texte
-   cité (l. 156, 166-173) est conforme au fichier mot pour mot ; il recommande de garder le repli SM 2017 tant que
-   la passe de la règle du 2026-08-27 n'est pas faite et le fichier pas déplacé vers `docs/sujets/maths/`. La
-   décision 3 en tient compte.
+   cité (l. 156, 166-173) est conforme au fichier mot pour mot ; il recommandait le repli SM 2017 tant que la passe
+   n'était pas établie ; elle l'est (ci-dessus), le repli n'est pas pris (décision 3).
 2. **Gauss, 1796** : journal et *Disquisitiones* (article 365) non lus ; seulement deux sources secondaires. La
    fiche ne s'affiche pas avant.
 3. **SM 2023, 3)a)**, citée à `retour` : la note de lecture du fichier (l. 201, l. 208) signale ℕ « (glyphe à
@@ -884,11 +883,9 @@ divergent (18 ou 19).
    `FN` changée ; la courbe posée sur cos 3x montre que l'identité vaut pour tout x. Alternative : rester sur `plan`
    et contrôler en x = π/3 dans l'`apres`.
 3. **L'exemple que l'élève complète vient du sas (SM 2024 rattrapage, partie II).** **Par défaut** : oui, c'est le
-   seul sujet lu qui réunit une rotation, une homothétie et la cocyclicité, **à une condition** : avant la mise en
-   ligne, la passe de la règle du 2026-08-27 (MD5, double téléchargement) est faite et le fichier déplacé vers
-   `docs/sujets/maths/`, puis cité de là. Tant que ce n'est pas fait, la leçon ne s'affiche pas avec cet exemple :
-   on écrit `bac-2` à `bac-2-c` sur SM 2024 r, et le repli du §7.2 (SM 2017, partie 2, 1)a)-b)), fichier vérifié,
-   sans cocyclicité, est prêt à le remplacer. Alternative : le repli d'emblée.
+   seul sujet lu qui réunit une rotation, une homothétie et la cocyclicité ; le sujet est vérifié et converti
+   (§9.3, point 1 : la passe du 2026-08-27 est faite). Le repli du §7.2 (SM 2017, partie 2, 1)a)-b)), fichier vérifié,
+   sans cocyclicité, n'est pas pris. Alternative : le repli d'emblée.
 4. **L'exemple commenté : SM 2021, 2)b), 2)c), 3)b)**, au lieu de SM 2017 proposé par l'esquisse (§9.3 point 8),
    avec une figure tracée pour a = 1 + 3i, b = −2, c = 2. **Par défaut** : oui, la figure annoncée « tracée pour… ;
    le sujet n'en donne pas ». Alternative : pas de figure (l'énoncé seul).
@@ -1002,9 +999,8 @@ Deux relectures indépendantes, l'une pédagogique, l'autre de fidélité. Quand
   `centre-deux-points` ; ajouter une sixième copie porterait le bilan à 6 étapes.
 - **`composee-trans`, un « Vérifie » pour l'homothétie suivie d'une translation** (à discuter) : non ajouté ; l'exemple
   calculé de l'`apres` et G3 niveau 1 restent, l'alternative est notée à la décision 8.
-- **Le repli SM 2017 d'emblée** (à discuter, fidélité) : non pris par défaut, parce que SM 2024 rattrapage est le seul
-  sujet lu qui porte la cocyclicité ; la condition de la décision 3 bloque sa mise en ligne tant que la passe du
-  2026-08-27 n'est pas faite.
+- **Le repli SM 2017 d'emblée** (à discuter, fidélité) : non pris, parce que SM 2024 rattrapage est le seul
+  sujet lu qui porte la cocyclicité, et qu'il est vérifié et converti (§9.3, point 1).
 - **La visibilité en PC et SVT** (à discuter, fidélité) : rien à changer dans le plan ; le contrôle reste au §9.3,
   point 9, avant la mise en ligne.
 - **SM 2018 l. 320** : la critique y voit l'angle entre parenthèses ; le fichier écrit « d'angle $-\dfrac{\pi}{2}$ »
