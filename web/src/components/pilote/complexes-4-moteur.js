@@ -322,9 +322,9 @@ const STEPS=[
   pari:{label:'L’égalité qui traduit 1)b) ?',...VF([
     [`${Z}<sub>1</sub> − ω = ${I}(${Z}<sub>2</sub> − ω)`,true,`Oui : M<sub>1</sub> est l’image, il joue le rôle de ${Z}′, et le centre est retranché des deux côtés.`],
     [`${Z}<sub>2</sub> − ω = ${I}(${Z}<sub>1</sub> − ω)`,false,`Tu as échangé l’image et l’antécédent : M<sub>1</sub> est l’image de M<sub>2</sub>, donc ${Z}<sub>1</sub> joue le rôle de ${Z}′.`,`M<sub>1</sub> est l’image de M<sub>2</sub> : lequel joue le rôle de ${Z}′, l’image ?`],
-    [`${Z}<sub>1</sub> − ω = −${I}(${Z}<sub>2</sub> − ω)`,false,`Tu as pris l’angle ${pi2} dans l’autre sens : ${NW(`${EK(3)} = ${I}`)}, et ${NW(`−${I} = ${EK(-3)}`)} est l’angle ${AH(-3)}.`,`${NW(`${EK(3)} = cos ${pi2} + ${I} sin ${pi2} = ?`)}`]]),
+    [`${Z}<sub>1</sub> − ω = −${I}(${Z}<sub>2</sub> − ω)`,false,`Tu as pris l’angle ${pi2} dans l’autre sens : ${NW(`${EK(6)} = ${I}`)}, et ${NW(`−${I} = ${EK(-6)}`)} est l’angle ${AH(-6)}.`,`${NW(`${EK(6)} = cos ${pi2} + ${I} sin ${pi2} = ?`)}`]]),
     reveal:[{p:{u:1},d:1400}],
-    apres:{tex:[[String.raw`z_1-\omega=(iz_2+1)-(i\omega+1)=i(z_2-\omega)`,`${Z}<sub>1</sub> − ω = (${I}${Z}<sub>2</sub> + 1) − (${I}ω + 1) = ${I}(${Z}<sub>2</sub> − ω)`]],html:`Le coefficient est ${NW(`${I} = ${EK(3)}`)} : M<sub>1</sub> est l’image de M<sub>2</sub> par la rotation de centre Ω et d’angle ${pi2}. Barème du sujet : 0,5.`}}},
+    apres:{tex:[[String.raw`z_1-\omega=(iz_2+1)-(i\omega+1)=i(z_2-\omega)`,`${Z}<sub>1</sub> − ω = (${I}${Z}<sub>2</sub> + 1) − (${I}ω + 1) = ${I}(${Z}<sub>2</sub> − ω)`]],html:`Le coefficient est ${NW(`${I} = ${EK(6)}`)} : M<sub>1</sub> est l’image de M<sub>2</sub> par la rotation de centre Ω et d’angle ${pi2}. Barème du sujet : 0,5.`}}},
 {cle:'bac-2-c',beat:7,scene:'plan',d:1,set:PL({vue:'b17',pts:'b17c',pv:1,segs:'b17c',sub:`Figure tracée pour *m* = ${B17.mTxt}`,circ:'b17',arcs:'b17'}),sujet:'ce que traduit l’alignement de M, M₁ et M₂',
   text:['2)a) est supposée faite.','Pour 2)b), on traduit d’abord l’alignement de M, M₁ et M₂ sur le quotient de 2)a).'],
   html:()=>enonce17('3'),
