@@ -38,6 +38,7 @@ import { MODULATION } from "./modulation";
 import { RLC_FORCE } from "./rlc-force";
 import { RECIPROQUE } from "./reciproque";
 import { GENETIQUE_POPULATIONS } from "./genetique-populations";
+import { LN_FONCTION } from "./ln-fonction";
 import { MUSCLE } from "./muscle";
 
 export const LECONS: CatalogueLecon[] = [
@@ -72,6 +73,7 @@ export const LECONS: CatalogueLecon[] = [
   RLC_FORCE,
   RECIPROQUE,
   GENETIQUE_POPULATIONS,
+  LN_FONCTION,
   MUSCLE,
 ];
 

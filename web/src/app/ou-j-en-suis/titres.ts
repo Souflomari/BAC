@@ -31,6 +31,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "rlc-force": "Circuit RLC en régime forcé",
   reciproque: "Fonction réciproque, Rolle et accroissements finis",
   "genetique-populations": "Génétique des populations",
+  "ln-fonction": "La fonction logarithme népérien : étude et limites",
   muscle: "Le muscle strié squelettique",
 };
 
