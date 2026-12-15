@@ -32,6 +32,7 @@ export const TITRES_LECONS: Record<string, string> = {
   reciproque: "Fonction réciproque, Rolle et accroissements finis",
   "genetique-populations": "Génétique des populations",
   "ln-fonction": "La fonction logarithme népérien : étude et limites",
+  lumiere: "Propagation d’une onde lumineuse",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;

@@ -39,6 +39,7 @@ import { RLC_FORCE } from "./rlc-force";
 import { RECIPROQUE } from "./reciproque";
 import { GENETIQUE_POPULATIONS } from "./genetique-populations";
 import { LN_FONCTION } from "./ln-fonction";
+import { LUMIERE } from "./lumiere";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -73,6 +74,7 @@ export const LECONS: CatalogueLecon[] = [
   RECIPROQUE,
   GENETIQUE_POPULATIONS,
   LN_FONCTION,
+  LUMIERE,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

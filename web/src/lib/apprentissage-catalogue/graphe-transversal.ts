@@ -54,6 +54,7 @@ export const MATIERES: Record<string, Matiere> = {
   "ondes-periodiques": "physique",
   modulation: "physique",
   "rlc-force": "physique",
+  lumiere: "physique",
   "complexes-2": "maths",
   "complexes-3": "maths",
   "evolution-spontanee": "physique",
@@ -117,6 +118,9 @@ const GP_POP = ["svt-svt 4.1.1", "svt-sma 2.2.1"];
 const GP_HW = ["svt-svt 4.1.2", "svt-sma 2.2.2"];
 const GP_GEN = ["svt-svt 4.1.3", "svt-sma 2.2.3"];
 const SRC_LNF = "docs/refonte/specs/ln-fonction.md §6";
+
+const LU = (...r: number[]) => r.flatMap((x) => [`pc-pc 1.1.3.${x}`, `pc-sm 1.1.3.${x}`, `pc-svt 1.1.3.${x}`]);
+const SRC_LU = "docs/refonte/specs/lumiere.md §6";
 
 export const CONCEPTIONS: Conception[] = [
   // ── logarithme (catalogue complet : apprentissage-catalogue/logarithme.ts) ──
@@ -925,6 +929,20 @@ export const CONCEPTIONS: Conception[] = [
   { id: "lnf.log-facteur-oublie", lecon: "ln-fonction", libelle: "log(m × 10ᵏ) lu k : le log de m oublié", capacites: ["maths-sexp 1.2.18"], etapes: ["log-calc"], source: SRC_LNF },
   { id: "lnf.log-et-ln", lecon: "ln-fonction", libelle: "log et ln confondus dans une équation en 10ˣ", capacites: ["maths-sexp 1.2.18"], etapes: ["log-calc", "log-equation"], source: SRC_LNF },
   { id: "lnf.puissance-lue-produit", lecon: "ln-fonction", libelle: "10ˣ lu comme le produit 10x au lieu de la puissance", capacites: ["maths-sexp 1.2.18"], etapes: ["log-equation"], exercices: [["ln-fonction", "log-decimal", "10ˣ lu 10x"]], source: SRC_LNF },
+  // ── la propagation d’une onde lumineuse (leçon « lumiere », plan : docs/refonte/specs/lumiere.md §6) ──
+  { id: "lumiere.onde-mecanique", lecon: "lumiere", libelle: "la lumière prise pour une onde mécanique qui aurait besoin d’un milieu, ou pour une non-onde parce qu’elle traverse le vide", capacites: LU(1, 5), etapes: ["vide"], exercices: [["lumiere", "lum-definitions", "lumière prise pour une onde mécanique"], ["lumiere", "lum-definitions", "la lumière nécessiterait un milieu"]], source: SRC_LU },
+  { id: "lumiere.ombre", lecon: "lumiere", libelle: "la tache prise pour l’ombre de la fente, ou un fil pour un obstacle qui ne ferait qu’une ombre, ou les taches alignées comme la fente", capacites: LU(1, 2, 3), etapes: ["onde", "produit", "montage"], exercices: [["lumiere", "lum-definitions", "diffraction prise pour une ombre"], ["lumiere", "lum-theta", "la tache serait l’ombre de la fente"], ["lumiere", "lum-tache", "fente verticale lue horizontale"], ["lumiere", "lum-droite", "tache prise pour une ombre"], ["lumiere", "lum-montage", "tache alignée comme la fente"]], source: SRC_LU },
+  { id: "lumiere.condition-a", lecon: "lumiere", libelle: "la condition sur la fente lue comme un seuil de visibilité, ou à l’envers : rien de visible dès que a dépasse λ", capacites: LU(1, 2), etapes: ["onde"], exercices: [["lumiere", "lum-definitions", "condition sur a lue à l’envers"]], source: SRC_LU },
+  { id: "lumiere.theta-formule", lecon: "lumiere", libelle: "l’écart angulaire écrit a/λ, supposé indépendant de λ, ou supposé dépendre de la distance à l’écran", capacites: LU(12, 2), etapes: [], exercices: [["lumiere", "lum-theta", "a/λ au lieu de λ/a"], ["lumiere", "lum-theta", "θ supposé indépendant de λ"], ["lumiere", "lum-theta", "θ supposé dépendre de D"], ["lumiere", "lum-tache", "a/λ au lieu de λ/a"]], source: SRC_LU },
+  { id: "lumiere.unites", lecon: "lumiere", libelle: "des nanomètres, millimètres ou centimètres non convertis, ou un angle en radians pris pour des degrés", capacites: LU(4, 12), etapes: ["sav-test", "lambda-nu", "theta", "q1"], exercices: [["lumiere", "lum-relations", "longueur d’onde en nanomètres non convertie"], ["lumiere", "lum-theta", "nanomètres et millimètres non convertis"], ["lumiere", "lum-theta", "θ pris pour des degrés"], ["lumiere", "lum-tache", "unités non converties"], ["lumiere", "lum-droite", "unités non converties"], ["lumiere", "lum-definitions", "unités du visible non converties"]], source: SRC_LU },
+  { id: "lumiere.demi-largeur", lecon: "lumiere", libelle: "la largeur de la tache et sa demi-largeur confondues dans tan θ = (L/2)/D", capacites: LU(12, 3), etapes: ["L-formule", "rappel", "bac", "bac2-L", "q3"], exercices: [["lumiere", "lum-tache", "L et L/2 confondues"], ["lumiere", "lum-droite", "demi-largeur confondue avec la tache"]], source: SRC_LU },
+  { id: "lumiere.calcul-relations", lecon: "lumiere", libelle: "des relations inversées ou un produit à la place d’un quotient : c·λ pour la fréquence, D/θ, D/L, une différence au lieu d’un produit", capacites: LU(4, 12, 2), etapes: ["sav-test", "lambda-nu", "produit", "rappel", "bac", "bac2-L", "q1", "q3"], exercices: [["lumiere", "lum-relations", "c·λ au lieu de c/λ"], ["lumiere", "lum-droite", "relation inversée"]], source: SRC_LU },
+  { id: "lumiere.indice", lecon: "lumiere", libelle: "l’indice pris pour v/c, inférieur à 1, pour une différence ou pour une célérité, ou la célérité prise pour n·c", capacites: LU(9, 10), etapes: ["indice", "dispersion", "indice-nu", "bac2-v"], exercices: [["lumiere", "lum-relations", "v/c au lieu de c/v"], ["lumiere", "lum-relations", "n·c au lieu de c/n"], ["lumiere", "lum-definitions", "indice inférieur à 1"], ["lumiere", "lum-definitions", "indice pris pour une célérité"], ["lumiere", "lum-milieu", "rapport L'/L au lieu de L/L'"]], source: SRC_LU },
+  { id: "lumiere.nu-milieu", lecon: "lumiere", libelle: "la fréquence supposée changer d’un milieu à l’autre, ou la longueur d’onde supposée inchangée ou multipliée par n", capacites: LU(7, 4), etapes: ["lambda-milieu", "bac2-n", "q2"], exercices: [["lumiere", "lum-relations", "n·λ₀ au lieu de λ₀/n"], ["lumiere", "lum-relations", "λ inchangée d’un milieu à l’autre"], ["lumiere", "lum-definitions", "la fréquence change avec la célérité"], ["lumiere", "lum-milieu", "longueur d’onde du vide utilisée dans le milieu"]], source: SRC_LU },
+  { id: "lumiere.dispersion", lecon: "lumiere", libelle: "le dispersif pris pour le vide, le rouge serait le plus dévié, ou toutes les radiations autant, ou dispersif pris pour absorbant", capacites: LU(8), etapes: ["dispersion"], exercices: [["lumiere", "lum-definitions", "dispersif confondu avec le vide"], ["lumiere", "lum-definitions", "le rouge est le plus dévié"], ["lumiere", "lum-definitions", "tous les rayons autant déviés"], ["lumiere", "lum-definitions", "dispersif pris pour absorbant"], ["lumiere", "lum-milieu", "dispersif pris pour absorbant"]], source: SRC_LU },
+  { id: "lumiere.spectre", lecon: "lumiere", libelle: "l’ultraviolet et l’infrarouge échangés, ou toute longueur d’onde de quelques centaines de nanomètres prise pour du visible", capacites: LU(6), etapes: ["spectre"], exercices: [["lumiere", "lum-definitions", "ultraviolet et infrarouge échangés"]], source: SRC_LU },
+  { id: "lumiere.montage", lecon: "lumiere", libelle: "un montage mal composé : un élément en trop, l’écran contre la fente, des anneaux pour une fente, un laser dirigé vers un œil", capacites: LU(11), etapes: ["montage"], exercices: [["lumiere", "lum-montage", "élément indispensable jugé inutile"], ["lumiere", "lum-montage", "écran contre la fente"], ["lumiere", "lum-montage", "une fente donnerait des anneaux"], ["lumiere", "lum-montage", "laser dirigé vers un œil"], ["lumiere", "lum-tache", "une fente donnerait des anneaux"]], source: SRC_LU },
+  { id: "lumiere.pente", lecon: "lumiere", libelle: "la pente de la droite L = f(1/a) prise pour λ ou pour λ·D, sans le facteur 2 de la tache entière", capacites: LU(13), etapes: ["droite"], exercices: [["lumiere", "lum-droite", "pente prise pour λ·D ou λ"]], source: SRC_LU },
 ];
 
 const P = "proposition à relire" as const;
