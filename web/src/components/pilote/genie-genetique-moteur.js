@@ -235,7 +235,7 @@ export function monterPilote(root) {
           ...VF([
             ["une enzyme qui relie deux nucléotides voisins d’un même brin", true, "Oui : elle referme chaque coupure en reliant les deux nucléotides voisins."],
             ["l’enzyme de restriction, qui agit en sens inverse", false, "L’enzyme de restriction coupe : elle a fait les coupures. Pour les refermer, il faut une autre enzyme.", "Qui a fait ces coupures ? Peut-elle aussi les refermer ?"],
-            ["une enzyme qui apparie les bases des deux bouts", false, "Les bases sont déjà appariées. Ce qui reste, ce sont les coupures le long de chaque brin : il faut relier deux nucléotides voisins.", "Les bases des deux bouts sont-elles encore à apparier, ou faut-il relier des nucléotides voisins d’un même brin ?"]]),
+            ["une enzyme qui sépare les deux brins à chaque jonction", false, "Séparer les deux brins défait l’appariement. Ici, ce sont les coupures le long de chaque brin qu’il faut refermer, en reliant deux nucléotides voisins.", "Faut-il séparer les deux brins, ou refermer la coupure de chacun ?"]]),
         } },
 
       /* ===== 6. dans la bactérie ===== */
