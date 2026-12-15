@@ -95,8 +95,8 @@ K3.fa = fK(K3.a);                                                    // 2
 K3.m = fKp(K3.a);                                                    // 3
 K3.fv = fK(K3.v);                                                    // 1
 K3.mv = fKp(K3.v);                                                   // 0
-export const RAP = { a: 0, b: 2 };
-export const fRap = (x) => 3 - 2 * x;
+export const RAP = { a: 0, b: 2, c: 3, m: 2 };                       // f(x) = c − m x
+export const fRap = (x) => RAP.c - RAP.m * x;
 RAP.fa = fRap(RAP.a); RAP.fb = fRap(RAP.b);                          // 3 et −1
 
 /* ---------- 4. le bac 2020, 2021, 2024 ---------- */
@@ -148,6 +148,7 @@ CORDE.c = 1 / (4 * CORDE.m * CORDE.m);                               // 9/4 : 1/
 CORDE.fc = fS(CORDE.c);                                              // 3/2
 CORDE.mil = (CORDE.a + CORDE.b) / 2;                                 // 5/2
 CORDE.pMil = fSp(CORDE.mil);                                         // 0,316 < 1/3
+export const RADAR = { v: 120 };                                     // la moyenne entre deux radars, en km/h (image du théorème)
 export const TAFE = { a: 1, t: 3 };
 TAFE.b = TAFE.a + TAFE.t;                                            // 4
 TAFE.ma = fSp(TAFE.a); TAFE.mb = fSp(TAFE.b);                        // 1/2 et 1/4
@@ -171,6 +172,8 @@ VABS.fausse = VABS.kMauvais * (VABS.b - VABS.a);                     // 1/8 < 1/
 export const fW = (x) => Math.sqrt(x + 2);
 export const fWp = (x) => 1 / (2 * Math.sqrt(x + 2));
 export const SUITE = { u0: 0, al: 2, K: 1 / 2 };
+SUITE.kTxt = "½";                                                    // K en texte (typographie du sujet)
+SUITE.kTex = "\\dfrac{1}{2}";                                        // K en TeX
 SUITE.u = [SUITE.u0];
 for (let i = 0; i < 12; i++) SUITE.u.push(fW(SUITE.u[i]));
 SUITE.ecarts = SUITE.u.map((u) => Math.abs(u - SUITE.al));           // 2 ; 0,586 ; 0,152 ; …

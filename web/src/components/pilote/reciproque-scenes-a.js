@@ -16,7 +16,7 @@
  */
 import {
   fr, ent, fracTxt, fracBig, FIG, CUBE, cote, fCube, lecV, PARAB, fParab, REX, fR, G, fG, PREF, H2, fH, K3, fK, fKp, RAP, fRap,
-  F20, B20, LN3, G21, B21, fP, fPp, ROLLE, fD, ROLD, fS, fSp, CORDE, TAFE, IAF, fV, VABS, B19, F19, F19s, F24,
+  F20, B20, LN3, G21, B21, fP, fPp, ROLLE, fD, ROLD, fS, fSp, CORDE, TAFE, IAF, fV, VABS, B19, F19, F19s, F24, SAV,
 } from "./reciproque-outils";
 
 export const PL = { x0: 150, x1: 950, y0: 130, y1: 606 };
@@ -33,9 +33,9 @@ scene("savoir", {
   build(g) {
     this.ti = titre(g, "Ce qu’il faut savoir", "aller et retour");
     this.qg = E("g", {}, g);
-    fx(this.qg, 500, 330, "*y* = 2*x* + 3 : *x* =", "t-big2 s-ink", "end");
+    fx(this.qg, 500, 330, `*y* = ${SAV.a}*x* + ${SAV.b} : *x* =`, "t-big2 s-ink", "end");
     this.qm = fx(this.qg, 520, 330, "?", "t-big2 s-ink");
-    this.qa = fx(this.qg, 520, 330, "(*y* − 3)/2", "t-big2 s-a");
+    this.qa = fx(this.qg, 520, 330, `(*y* − ${SAV.b})/${SAV.a}`, "t-big2 s-a");
     const L = [
       ["*f* continue et strictement croissante sur [*a* ; *b*] : *f*([*a* ; *b*]) = [*f*(*a*) ; *f*(*b*)]", "décroissante : [*f*(*b*) ; *f*(*a*)]"],
       ["le symétrique de (*a* ; *b*) par rapport à *y* = *x* est (*b* ; *a*)", "on échange les deux coordonnées"],
@@ -250,7 +250,7 @@ JEUX.abs1 = {
   segs: [{ x1: -1, y1: 1, x2: 1, y2: 1, vis: "cd", cls: "k-a", w: 4 }],
   pts: [{ x: -1, y: 1, lab: "(−1 ; 1)", vis: "pa", dx: -12, dy: -12, an: "end" }, { x: 1, y: 1, lab: "(1 ; 1)", vis: "pa", dx: 12, dy: -12 }],
   tans: [
-    { x0: 0, y0: 0, m: -1, d: [-0.9, 0], cls: "k-a", w: 3.4, vis: "tn", lab: "pente −1", lt: 0.5, ldx: -10, ldy: -6, lan: "end" },
+    { x0: 0, y0: 0, m: -1, d: [-0.9, 0], cls: "k-a", w: 3.4, vis: "tn", lab: "pente −1", lt: 0.5, ldx: -12, ldy: 20, lan: "end" },
     { x0: 0, y0: 0, m: 1, d: [0, 0.9], cls: "k-a", w: 3.4, vis: "tn", lab: "pente +1", lt: 0.5, ldx: 14, ldy: 22 },
   ],
 };
@@ -302,7 +302,7 @@ JEUX.rac9 = {
 JEUX.inv24 = {
   win: FIG.inv24, ortho: false, step: { x: 1, y: 0.1 }, titre: "Une majoration", sous: "*v*(*x*) = 1/*x* sur [2 ; 4]", ...AX,
   courbes: [C(fV, { dom: [0.15, INF] })],
-  pts: [{ x: VABS.a, y: fV(VABS.a), lab: "(2 ; 1/2)", vis: "pa", dx: 14, dy: -14 }, { x: VABS.b, y: fV(VABS.b), lab: "(4 ; 1/4)", vis: "pa", dx: -12, dy: 34, an: "end" }],
+  pts: [{ x: VABS.a, y: fV(VABS.a), lab: `(${ent(VABS.a)} ; ${fracTxt(fV(VABS.a))})`, vis: "pa", dx: 14, dy: -14 }, { x: VABS.b, y: fV(VABS.b), lab: `(${ent(VABS.b)} ; ${fracTxt(fV(VABS.b))})`, vis: "pa", dx: -12, dy: 34, an: "end" }],
   tans: [
     { x0: VABS.a, y0: fV(VABS.a), m: VABS.ma, d: [1.2, 3.2], cls: "k-a", w: 3.2, vis: "tn", lab: `pente ${fracBig(VABS.ma)}`, lt: 0.12, ldx: -12, ldy: 10, lan: "end" },
     { x0: VABS.b, y0: fV(VABS.b), m: VABS.mb, d: [2.8, 4.9], cls: "k-a", w: 3.2, vis: "tn", lab: `pente ${fracBig(VABS.mb)}`, lt: 0.75, ldx: 0, ldy: -22, lan: "middle" },

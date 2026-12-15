@@ -90,7 +90,7 @@ export const EXERCICES = [
     titre: "L’intervalle de définition de la réciproque",
     niveau: 1,
     capacites: CAP_EX,
-    erreurs: ["J recopié depuis I", "bornes de J rangées dans l’ordre de I", "borne atteinte prise pour ouverte", "limite prise pour valeur atteinte", "borne de I prise pour borne de J"],
+    erreurs: ["J recopié depuis I", "bornes de J rangées dans l’ordre de I", "borne atteinte prise pour ouverte", "limite prise pour valeur atteinte", "borne de I prise pour borne de J", "signe de f(0) perdu"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const kind = h.pick(["affine", "affine", "carre", "homo", "inv"]);
@@ -113,12 +113,12 @@ export const EXERCICES = [
         } else if (kind === "carre") {
           const c = h.int(-4, 5), dec = h.int(0, 1) === 1;
           if (c === 0) continue;
-          fTex = `x^{2}${c > 0 ? "+" : "-"}${Math.abs(c)}`; I = dec ? `{]-\\infty} ; 0]` : "[0 ; +\\infty[";
+          fTex = `x^{2}${c > 0 ? "+" : "-"}${Math.abs(c)}`; I = dec ? itv(-Infinity, true, 0, false) : "[0 ; +\\infty[";
           sens = dec ? "décroissante" : "croissante";
           J = itv(c, false, Infinity, true);
           calc = dec ? `$f(0) = ${c}$ et $f(x) \\to +\\infty$ quand $x \\to -\\infty$.` : `$f(0) = ${c}$ et $f(x) \\to +\\infty$ quand $x \\to +\\infty$.`;
-          Jfaux = [{ t: itv(c, true, Infinity, true), e: "ouv" }, { t: I, e: "rec" }, { t: itv(0, false, Infinity, true) === I ? itv(c, false, 0, false) : itv(0, false, Infinity, true), e: "ord" }];
-          Jfaux = Jfaux.slice(0, 2).concat([{ t: itv(-c, false, Infinity, true), e: "ord" }]);
+          // leurres : borne ouverte, I recopié, et l’opposé de f(0) = c (le signe de c perdu)
+          Jfaux = [{ t: itv(c, true, Infinity, true), e: "ouv" }, { t: I, e: "rec" }, { t: itv(-c, false, Infinity, true), e: "neg" }];
         } else if (kind === "homo") {
           const m = h.pick([0, 2, 3]), q = h.pick([2, 3, 5]), val = (q + m) / (q - 1);
           fTex = `\\dfrac{x${m === 0 ? "" : `+${m}`}}{x-1}`; I = `]1 ; ${q}]`; sens = "décroissante";
@@ -137,8 +137,8 @@ export const EXERCICES = [
           { t: `$${J}$`, ok: true },
           ...Jfaux.map((x) => ({
             t: `$${x.t}$`,
-            fb: x.e === "rec" ? "Tu as recopié $I$ : $J$ est l’ensemble des valeurs de $f$, pas celui de ses antécédents." : x.e === "ord" ? "Tu as rangé les bornes dans l’ordre de $I$, ou pris une autre borne : $J$ se lit sur les valeurs de $f$, du plus petit au plus grand." : x.e === "lim" ? "Tu as fermé une borne que $f$ n’atteint pas : $f$ tend vers cette valeur sans la prendre, la borne est ouverte." : x.e === "bi" ? "Tu as gardé une borne de $I$ comme borne de $J$ : ce n’est pas une valeur de $f$. $J$ se lit sur les valeurs de $f$, aux deux bouts de $I$." : "Tu as pris une valeur atteinte pour une borne ouverte : $f$ prend la valeur de sa borne fermée.",
-            erreur: x.e === "rec" ? "J recopié depuis I" : x.e === "ord" ? "bornes de J rangées dans l’ordre de I" : x.e === "lim" ? "limite prise pour valeur atteinte" : x.e === "bi" ? "borne de I prise pour borne de J" : "borne atteinte prise pour ouverte",
+            fb: x.e === "rec" ? "Tu as recopié $I$ : $J$ est l’ensemble des valeurs de $f$, pas celui de ses antécédents." : x.e === "neg" ? "Tu as pris l’opposé de $f(0)$ : la borne de $J$ est la valeur de $f$ en $0$, avec son signe." : x.e === "ord" ? "Tu as rangé les bornes dans l’ordre de $I$, ou pris une autre borne : $J$ se lit sur les valeurs de $f$, du plus petit au plus grand." : x.e === "lim" ? "Tu as fermé une borne que $f$ n’atteint pas : $f$ tend vers cette valeur sans la prendre, la borne est ouverte." : x.e === "bi" ? "Tu as gardé une borne de $I$ comme borne de $J$ : ce n’est pas une valeur de $f$. $J$ se lit sur les valeurs de $f$, aux deux bouts de $I$." : "Tu as pris une valeur atteinte pour une borne ouverte : $f$ prend la valeur de sa borne fermée.",
+            erreur: x.e === "rec" ? "J recopié depuis I" : x.e === "neg" ? "signe de f(0) perdu" : x.e === "ord" ? "bornes de J rangées dans l’ordre de I" : x.e === "lim" ? "limite prise pour valeur atteinte" : x.e === "bi" ? "borne de I prise pour borne de J" : "borne atteinte prise pour ouverte",
           })),
         ]);
         if (kind === "affine" && opts.length < 4) continue;
@@ -175,7 +175,7 @@ export const EXERCICES = [
           fTex = lin(a, b); I = "\\mathbb{R}"; domJ = "\\mathbb{R}";
           const rap = (s1, c1) => (a > 0 ? `\\dfrac{${lin1(1, c1)}}{${a}}` : `\\dfrac{${lin1(-1, -c1)}}{${-a}}`);
           bon = rap(1, -b);
-          resol = [{ tex: `y = ${fTex} \\iff ${a}x = y${b < 0 ? `+${-b}` : `-${b}`} \\iff x = ${a > 0 ? `\\dfrac{y${b < 0 ? `+${-b}` : `-${b}`}}{${a}}` : `\\dfrac{${b}-y}{${-a}}`}`, r: `On défait $+ ${b}$ puis la multiplication par $${a}$.` }];
+          resol = [{ tex: `y = ${fTex} \\iff ${a}x = y${b < 0 ? `+${-b}` : `-${b}`} \\iff x = ${a > 0 ? `\\dfrac{y${b < 0 ? `+${-b}` : `-${b}`}}{${a}}` : `\\dfrac{${b}-y}{${-a}}`}`, r: `On défait $${b > 0 ? "+" : "-"} ${Math.abs(b)}$ puis la multiplication par $${a}$.` }];
           faux = [
             { t: `\\dfrac{1}{${lin(a, b)}}`, e: "inv" },
             { t: rap(1, b), e: "sig" },
@@ -183,22 +183,22 @@ export const EXERCICES = [
           ];
         } else if (kind === "carre") {
           const c = h.pick([-3, -2, -1, 1, 2, 3, 4]), dec = h.int(0, 1) === 1;
-          fTex = `x^{2}${c > 0 ? "+" : "-"}${Math.abs(c)}`; I = dec ? "{]-\\infty} ; 0]" : "[0 ; +\\infty[";
+          fTex = `x^{2}${c > 0 ? "+" : "-"}${Math.abs(c)}`; I = dec ? itv(-Infinity, true, 0, false) : "[0 ; +\\infty[";
           domJ = itv(c, false, Infinity, true);
           dom3 = itv(-c, false, Infinity, true);
-          resol = [{ tex: `y = x^{2}${c > 0 ? "+" : "-"}${Math.abs(c)} \\iff x^{2} = y${c > 0 ? "-" : "+"}${Math.abs(c)}` }, { tex: `x = ${dec ? "-" : ""}\\sqrt{y${c > 0 ? "-" : "+"}${Math.abs(c)}}`, r: dec ? "$x \\leq 0$ car $x \\in I = ]-\\infty \\, ; 0]$ : on garde la racine négative." : "$x \\geq 0$ car $x \\in I = [0 \\, ; +\\infty[$ : on garde la racine positive." }];
+          resol = [{ tex: `y = x^{2}${c > 0 ? "+" : "-"}${Math.abs(c)} \\iff x^{2} = y${c > 0 ? "-" : "+"}${Math.abs(c)}` }, { tex: `x = ${dec ? "-" : ""}\\sqrt{y${c > 0 ? "-" : "+"}${Math.abs(c)}}`, r: dec ? `$x \\leq 0$ car $x \\in I = ${I}$ : on garde la racine négative.` : "$x \\geq 0$ car $x \\in I = [0 \\, ; +\\infty[$ : on garde la racine positive." }];
           const r = `\\sqrt{x${c > 0 ? "-" : "+"}${Math.abs(c)}}`, rs = `\\sqrt{x${c > 0 ? "+" : "-"}${Math.abs(c)}}`;
           bon = dec ? `-${r}` : r;
           faux = [
             { t: dec ? r : `-${r}`, e: "br" },
             { t: `\\dfrac{1}{x^{2}${c > 0 ? "+" : "-"}${Math.abs(c)}}`, e: "inv" },
-            { t: dec ? `-${rs}` : rs, e: "sig" },
+            { t: dec ? rs : `-${rs}`, e: "brsig" },
           ];
         } else {
           const k = h.int(1, 5);
           fTex = `\\sqrt{x+${k}}`; I = `[-${k} ; +\\infty[`; domJ = "[0 ; +\\infty[";
           bon = `x^{2}-${k}`;
-          dom3 = "]-\\infty ; 0]";
+          dom3 = itv(-Infinity, true, 0, false);
           resol = [{ tex: `y = \\sqrt{x+${k}} \\iff y^{2} = x+${k} \\iff x = y^{2}-${k}`, r: "avec $y \\geq 0$." }];
           faux = [
             { t: `x^{2}+${k}`, e: "sig" },
@@ -206,8 +206,8 @@ export const EXERCICES = [
             { t: `\\sqrt{x^{2}-${k}}`, e: "sig" },
           ];
         }
-        const fb = { mul: "Tu as multiplié par $a$ au lieu de diviser : pour défaire $ax$, on divise par $a$.", inv: "Tu as pris l’inverse de $f(x)$ : $f^{-1}$ n’est pas $1/f$. Le $-1$ est une notation, pas un exposant.", br: "Tu as gardé la mauvaise branche : $f^{-1}$ prend ses valeurs dans $I$, et le signe de la racine est celui de $I$.", sig: "Tu as changé un signe en résolvant : on isole $x$ dans $y = f(x)$ en défaisant les opérations dans l’ordre inverse." };
-        const er = { mul: "multiplié au lieu de diviser", inv: "f⁻¹ confondue avec 1/f", br: "mauvaise branche de la racine", sig: "signes changés" };
+        const fb = { mul: "Tu as multiplié par $a$ au lieu de diviser : pour défaire $ax$, on divise par $a$.", inv: "Tu as pris l’inverse de $f(x)$ : $f^{-1}$ n’est pas $1/f$. Le $-1$ est une notation, pas un exposant.", br: "Tu as gardé la mauvaise branche : $f^{-1}$ prend ses valeurs dans $I$, et le signe de la racine est celui de $I$.", brsig: "Tu as cumulé deux erreurs : la racine a le signe de $I$, et le signe sous la racine vient de l’opération défaite dans l’ordre inverse.", sig: "Tu as changé un signe en résolvant : on isole $x$ dans $y = f(x)$ en défaisant les opérations dans l’ordre inverse." };
+        const er = { mul: "multiplié au lieu de diviser", inv: "f⁻¹ confondue avec 1/f", br: "mauvaise branche de la racine", brsig: "mauvaise branche de la racine", sig: "signes changés" };
         const opts = sansDoublon([{ t: `$${bon}$`, ok: true }, ...faux.map((x) => ({ t: `$${x.t}$`, fb: fb[x.e], erreur: er[x.e] }))]);
         if (opts.length < 3) continue;
         const dopts = sansDoublon([
@@ -239,7 +239,7 @@ export const EXERCICES = [
     titre: "La dérivée de la réciproque en un point",
     niveau: 2,
     capacites: CAP_DE,
-    erreurs: ["1/f′(b) au lieu de 1/f′(a)", "f′(a) sans l’inverse", "signe perdu", "dérivable alors que f′(a) = 0"],
+    erreurs: ["1/f′(b) au lieu de 1/f′(a)", "signe perdu", "dérivable alors que f′(a) = 0"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const vert = h.int(0, 3) === 0;
@@ -264,7 +264,7 @@ export const EXERCICES = [
           if (Math.abs(fb2) < 1e-9) continue;
         } else if (fa === 0 || fb2 === 0 || Math.abs(fa) === Math.abs(fb2) || Math.abs(fa) > 60 || Math.abs(fb2) > 400) continue;
         const fTex = poly(cs);
-        const enonce = `<p>Soit $f(x) = ${fTex}$, continue et strictement croissante sur $\\mathbb{R}$, donc bijective de $\\mathbb{R}$ sur $\\mathbb{R}$. On a $f(${a}) = ${b}$.</p>`;
+        const enonce = `<p>Soit $f(x) = ${fTex}$, continue et strictement croissante sur $\\mathbb{R}$ : elle admet une fonction réciproque définie sur $\\mathbb{R}$. On a $f(${a}) = ${b}$.</p>`;
         const inv = (v) => `\\dfrac{1}{${v}}`;
         let opts, corr;
         if (vert) {
@@ -279,23 +279,24 @@ export const EXERCICES = [
           opts = sansDoublon([
             { t: `$${nb(1 / fa)}$`, ok: true },
             { t: `$${nb(1 / fb2)}$`, fb: `Tu as dérivé $f$ au point d’arrivée $${b}$ : $f'(${b}) = ${fb2}$. La formule demande $f'(f^{-1}(${b})) = f'(${a})$.`, erreur: "1/f′(b) au lieu de 1/f′(a)" },
-            { t: `$${fa}$`, fb: `Tu as oublié l’inverse : $f'(${a}) = ${fa}$ est la pente de $f$ ; celle de $f^{-1}$ est son inverse.`, erreur: "f′(a) sans l’inverse" },
+            { t: `$${fb2}$`, fb: `Tu as dérivé $f$ au point d’arrivée $${b}$ et oublié l’inverse : la formule demande $\\dfrac{1}{f'(${a})}$, avec $f'(${a}) = ${fa}$.`, erreur: "1/f′(b) au lieu de 1/f′(a)" },
             { t: `$${nb(-1 / fa)}$`, fb: "Tu as perdu un signe : $f'(a)$ et $(f^{-1})'(b)$ ont le même signe.", erreur: "signe perdu" },
           ]);
           corr = [{ tex: `f'(x) = ${poly(dpoly(cs))}`, r: "On dérive $f$." }, { tex: `f^{-1}(${b}) = ${a}, \\quad f'(${a}) = ${fa}`, r: `On dérive $f$ en $${a}$ = $f^{-1}(${b})$, pas en $${b}$.` }, { tex: `(f^{-1})'(${b}) = \\dfrac{1}{f'(${a})} = ${nb(1 / fa)}`, r: "la formule de la dérivée de la réciproque" }];
         }
         if (opts.length < 3) continue;
-        const qs = [{ type: "qcm", q: `Calculer $(f^{-1})'(${b})$ (remarquer que $f^{-1}(${b}) = ${a}$).`, sujet: "la dérivée de la réciproque en un point", options: h.melange(opts) }];
+        const qs = [];
         if (!vert) {
           qs.push({
             type: "qcm", q: `Vérifier que $f^{-1}$ est dérivable en $${b}$ : quelle condition faut-il contrôler ?`, sujet: "la condition de dérivabilité de la réciproque",
             options: h.melange(sansDoublon([
-              { t: `$f'(${a}) \\neq 0$, avec $${a} = f^{-1}(${b})$`, ok: true },
+              { t: `$f'(${a}) \\neq 0$`, ok: true },
               { t: `$f'(${b}) \\neq 0$`, fb: `Tu as contrôlé la dérivée au point d’arrivée $${b}$ : c’est $f'(f^{-1}(${b})) = f'(${a})$ qui doit être non nulle.`, erreur: "1/f′(b) au lieu de 1/f′(a)" },
-              { t: `$f$ est dérivable en $${a}$ : cela suffit`, fb: "Tu as oublié la condition essentielle : si $f'(a) = 0$, la courbe de $f^{-1}$ a une tangente verticale et $f^{-1}$ n’est pas dérivable.", erreur: "dérivable alors que f′(a) = 0" },
+              { t: `$f'(${b})$ existe`, fb: `Tu as regardé le point d’arrivée $${b}$ et seulement l’existence de la dérivée : la condition porte sur $f'(f^{-1}(${b})) = f'(${a})$, qui doit être non nulle (sinon tangente verticale).`, erreur: "1/f′(b) au lieu de 1/f′(a)" },
             ])),
           });
         }
+        qs.push({ type: "qcm", q: `Calculer $(f^{-1})'(${b})$ (remarquer que $f^{-1}(${b}) = ${a}$).`, sujet: "la dérivée de la réciproque en un point", options: h.melange(opts) });
         return { enonce, questions: qs, correction: corr };
       }
       throw new Error(ECHEC);
@@ -353,8 +354,10 @@ export const EXERCICES = [
           enonce = `<p>La droite $(\\Delta)$ d’équation $y = -x${c > 0 ? "+" : "-"}${Math.abs(c)}$ est asymptote à la courbe de $f$ au voisinage de $-\\infty$. $f$ est continue et strictement décroissante sur $\\mathbb{R}$.</p>`;
           q = "La courbe de $f^{-1}$ admet pour asymptote :";
           const eq = `y = -x${c > 0 ? "+" : "-"}${Math.abs(c)}`;
-          ok = `la droite $(\\Delta)$ elle-même, d’équation $${eq}$`;
-          faux = [{ t: `la droite d’équation $y = -x${c > 0 ? "-" : "+"}${Math.abs(c)}$`, fb: "Tu as changé le signe du terme constant : la droite perpendiculaire à $y = x$ est sa propre symétrique, elle ne bouge pas.", erreur: "mauvaise symétrie" }, { t: `la droite d’équation $y = x${c > 0 ? "+" : "-"}${Math.abs(c)}$`, fb: "Tu as pris une droite de pente $1$ : $(\\Delta)$ est de pente $-1$, et la symétrie dans $y = x$ la laisse en place.", erreur: "mauvaise symétrie" }, { t: `la droite horizontale d’équation $y = ${c}$`, fb: "Une asymptote oblique de pente $-1$ ne devient pas horizontale : sa pente est son propre inverse.", erreur: "asymptote gardée" }];
+          // quatre droites de même patron : la pente (±1) et le signe du terme constant se croisent
+          const dr = (sx, sc) => `la droite d’équation $y = ${sx > 0 ? "" : "-"}x${sc * c > 0 ? "+" : "-"}${Math.abs(c)}$`;
+          ok = dr(-1, 1);
+          faux = [{ t: dr(-1, -1), fb: "Tu as changé le signe du terme constant : la droite perpendiculaire à $y = x$ est sa propre symétrique, elle ne bouge pas.", erreur: "mauvaise symétrie" }, { t: dr(1, 1), fb: "Tu as pris une droite de pente $1$ : $(\\Delta)$ est de pente $-1$, et la symétrie dans $y = x$ la laisse en place.", erreur: "mauvaise symétrie" }, { t: dr(1, -1), fb: "Tu as pris une droite de pente $1$ et changé le signe du terme constant : $(\\Delta)$ est de pente $-1$, et sa symétrique est elle-même.", erreur: "mauvaise symétrie" }];
           specif = `$(\\Delta)$ est de pente $-1$ : elle est perpendiculaire à $y = x$, donc sa propre symétrique. Comme $f$ est décroissante, l’asymptote de $f^{-1}$ en $+\\infty$ est $(\\Delta)$ : $${eq}$.`;
         }
         const sens = croit ? "croissante" : "décroissante";
@@ -391,7 +394,7 @@ export const EXERCICES = [
     titre: "Un problème : la réciproque d’une restriction",
     niveau: 3,
     capacites: CAP_CO,
-    erreurs: ["f′ nulle à la borne prise pour un défaut de monotonie", "J recopié depuis I", "1/g′(b) au lieu de 1/g′(a)", "tangente horizontale gardée", "mauvaise symétrie", "pente gardée"],
+    erreurs: ["J recopié depuis I", "borne atteinte prise pour ouverte", "1/g′(b) au lieu de 1/g′(a)", "tangente horizontale gardée", "mauvaise symétrie"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const kind = h.pick(["carre", "cube"]);
@@ -418,16 +421,16 @@ export const EXERCICES = [
           type: "qcm", q: "Pour montrer que $g$ admet une réciproque définie sur un intervalle $J$ :", sujet: "l’existence de la réciproque et son intervalle",
           options: h.melange(sansDoublon([
             { t: `$g$ est continue et strictement croissante sur $${I}$, donc $J = ${J}$`, ok: true },
-            { t: `$g'(${p}) = 0$ : $g$ n’est pas strictement monotone sur $${I}$, donc pas de réciproque`, fb: `Tu as pris $g'(${p}) = 0$ pour un défaut de monotonie : $g'$ ne s’annule qu’en un point et reste positive ailleurs, donc $g$ est strictement croissante.`, erreur: "f′ nulle à la borne prise pour un défaut de monotonie" },
-            { t: `$g$ est continue et strictement croissante sur $${I}$, donc $J = ${I}$`, fb: `Tu as recopié $I$ : $J$ est l’ensemble des valeurs de $g$, il commence en $g(${p}) = ${gp0}$.`, erreur: "J recopié depuis I" },
+            { t: `$g$ est continue et strictement croissante sur $${I}$, donc $J = ]${gp0} ; +\\infty[$`, fb: `Tu as pris une valeur atteinte pour une borne ouverte : $g(${p}) = ${gp0}$ est bien prise, la borne est fermée.`, erreur: "borne atteinte prise pour ouverte" },
+            { t: `$g$ est continue et strictement croissante sur $${I}$, donc $J = ]${p} ; +\\infty[$`, fb: `Tu as repris la borne de $I$ : $J$ est l’ensemble des valeurs de $g$, il commence en $g(${p}) = ${gp0}$, valeur atteinte.`, erreur: "J recopié depuis I" },
           ])),
         };
         const q2 = {
           type: "qcm", q: "La courbe de $g^{-1}$ commence :", sujet: "le départ de la courbe de la réciproque",
           options: h.melange(sansDoublon([
-            { t: `au point $(${gp0} \\, ; ${p})$, avec une tangente verticale`, ok: true },
-            { t: `au point $(${gp0} \\, ; ${p})$, avec une tangente horizontale`, fb: "Tu as gardé la tangente de $g$ : le miroir échange avancer et monter, l’horizontale devient verticale.", erreur: "tangente horizontale gardée" },
-            { t: `au point $(${p} \\, ; ${gp0})$, avec une tangente verticale`, fb: `Tu as gardé le point de $g$ sans échanger les coordonnées : la courbe de $g^{-1}$ commence en $(${gp0} \\, ; ${p})$.`, erreur: "mauvaise symétrie" },
+            { t: `au point d’ordonnée $${p}$, avec une tangente verticale`, ok: true },
+            { t: `au point d’ordonnée $${p}$, avec une tangente horizontale`, fb: "Tu as gardé la tangente de $g$ : le miroir échange avancer et monter, l’horizontale devient verticale.", erreur: "tangente horizontale gardée" },
+            { t: `au point d’abscisse $${p}$, avec une tangente horizontale`, fb: `Tu as recopié le départ de la courbe de $g$ : le miroir échange les coordonnées, la courbe de $g^{-1}$ commence au point $(${gp0} \\, ; ${p})$, d’ordonnée $${p}$, avec une tangente verticale.`, erreur: "mauvaise symétrie" },
           ])),
         };
         const q3 = {
@@ -435,7 +438,7 @@ export const EXERCICES = [
           options: h.melange(sansDoublon([
             { t: `$${nb(1 / ga)}$`, ok: true },
             { t: `$${nb(1 / gb)}$`, fb: `Tu as dérivé $g$ au point d’arrivée $${b}$ : $g'(${b}) = ${gb}$. La formule demande $g'(${a}) = ${ga}$.`, erreur: "1/g′(b) au lieu de 1/g′(a)" },
-            { t: `$${ga}$`, fb: `Tu as oublié l’inverse : $g'(${a}) = ${ga}$ est la pente de $g$ ; celle de $g^{-1}$ est son inverse.`, erreur: "pente gardée" },
+            { t: `$${gb}$`, fb: `Tu as dérivé $g$ au point d’arrivée $${b}$ et oublié l’inverse : la formule demande $\\dfrac{1}{g'(${a})}$, avec $g'(${a}) = ${ga}$.`, erreur: "1/g′(b) au lieu de 1/g′(a)" },
           ])),
         };
         return {
@@ -487,8 +490,8 @@ export const EXERCICES = [
         } else if (kind === "abs") {
           const m = mil + h.pick([0, 0]);
           fTex = `|x${m === 0 ? "" : m > 0 ? `-${m}` : `+${-m}`}|`;
-          ok = `on ne peut pas conclure avec Rolle : $f$ n’est pas dérivable en $${nb(m)}$`;
-          faux = [{ t: CONC, fb: `Tu as appliqué Rolle sans la dérivabilité : $f$ n’est pas dérivable en $${nb(m)}$, où ses demi-tangentes ont pour pentes $-1$ et $1$.`, erreur: "Rolle sans la dérivabilité" }, { t: `$f'(${nb(m)}) = 0$ : la dérivée s’annule au creux du V`, fb: `Au creux, il y a deux demi-tangentes de pentes $-1$ et $1$ : aucune n’est horizontale, et $f'(${nb(m)})$ n’existe pas.`, erreur: "c pris au milieu" }, { t: `on ne peut pas conclure avec Rolle : $f(${br(a)}) \\neq f(${b})$`, fb: `Tu as mal lu les valeurs : $f(${br(a)}) = f(${b})$. Ce qui manque est la dérivabilité en $${nb(m)}$.`, erreur: "Rolle sans f(a) = f(b)" }];
+          ok = `Rolle ne s’applique pas : $f$ n’est pas dérivable en $${nb(m)}$`;
+          faux = [{ t: CONC, fb: `Tu as appliqué Rolle sans la dérivabilité : $f$ n’est pas dérivable en $${nb(m)}$, où ses demi-tangentes ont pour pentes $-1$ et $1$.`, erreur: "Rolle sans la dérivabilité" }, { t: `$f'(${nb(m)}) = 0$ : la dérivée s’annule au creux du V`, fb: `Au creux, il y a deux demi-tangentes de pentes $-1$ et $1$ : aucune n’est horizontale, et $f'(${nb(m)})$ n’existe pas.`, erreur: "c pris au milieu" }, { t: `Rolle ne s’applique pas : $f(${br(a)}) \\neq f(${b})$`, fb: `Tu as mal lu les valeurs : $f(${br(a)}) = f(${b})$. Ce qui manque est la dérivabilité en $${nb(m)}$.`, erreur: "Rolle sans f(a) = f(b)" }];
         } else {
           const cs = [1, h.pick([-2, -1, 1, 2]), h.pick([-3, 0, 3]), h.int(-2, 2)];
           const f = (x) => horner(cs, x);
@@ -497,8 +500,8 @@ export const EXERCICES = [
           if (Math.abs(horner(dpoly(cs), mil)) < 1e-9) continue;
           valeurs = `$f(${br(a)}) = ${fa}$ et $f(${b}) = ${fb}$.`;
           fTex = poly(cs);
-          ok = `on ne peut pas conclure avec Rolle : $f(${br(a)}) \\neq f(${b})$`;
-          faux = [{ t: `Rolle s’applique : ${CONC}`, fb: `Tu as appliqué Rolle sans vérifier $f(a) = f(b)$ : ici $f(${br(a)}) = ${fa}$ et $f(${b}) = ${fb}$ diffèrent.`, erreur: "Rolle sans f(a) = f(b)" }, { t: `$f'(${nb(mil)}) = 0$ : la dérivée s’annule au milieu de $${I}$`, fb: "Tu as placé $c$ au milieu, sans même vérifier les hypothèses : $f(a) \\neq f(b)$, Rolle ne s’applique pas.", erreur: "c pris au milieu" }, { t: `on ne peut pas conclure avec Rolle : $f$ n’est pas dérivable sur $]${Io}[$`, fb: "Un polynôme est dérivable sur $\\mathbb{R}$ : c’est la valeur aux bornes qui manque.", erreur: "dérivabilité d’un polynôme mise en doute" }];
+          ok = `Rolle ne s’applique pas : $f(${br(a)}) \\neq f(${b})$`;
+          faux = [{ t: `Rolle s’applique : ${CONC}`, fb: `Tu as appliqué Rolle sans vérifier $f(a) = f(b)$ : ici $f(${br(a)}) = ${fa}$ et $f(${b}) = ${fb}$ diffèrent.`, erreur: "Rolle sans f(a) = f(b)" }, { t: `$f'(${nb(mil)}) = 0$ : la dérivée s’annule au milieu de $${I}$`, fb: "Tu as placé $c$ au milieu, sans même vérifier les hypothèses : $f(a) \\neq f(b)$, Rolle ne s’applique pas.", erreur: "c pris au milieu" }, { t: `Rolle ne s’applique pas : $f$ n’est pas dérivable sur $]${Io}[$`, fb: "Un polynôme est dérivable sur $\\mathbb{R}$ : c’est la valeur aux bornes qui manque.", erreur: "dérivabilité d’un polynôme mise en doute" }];
         }
         const opts = sansDoublon([{ t: ok.startsWith("on ") || ok.startsWith("Rolle") ? ok : ok, ok: true }, ...faux]);
         if (opts.length < 3) continue;
@@ -523,7 +526,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["SM"],
     capacites: CAP_RO,
-    erreurs: ["Rolle appliqué à f au lieu de f′", "Rolle au lieu du théorème des accroissements finis", "c remplacé par x₀"],
+    erreurs: ["Rolle appliqué à f au lieu de f′", "Rolle au lieu du théorème des accroissements finis", "c remplacé par x₀", "facteur (x − x₀) oublié avec c remplacé par x₀"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const p = h.int(-2, 0), q = p + h.int(1, 2), s = h.pick([q + 1, q + 2, p - 1, p - 2]);
@@ -547,6 +550,7 @@ export const EXERCICES = [
           { t: "il existe $c$ entre $x$ et $x_0$ tel que $f''(x) - f''(x_0) = (x - x_0)\\, f'''(c)$", ok: true },
           { t: "il existe $c$ entre $x$ et $x_0$ tel que $f'''(c) = 0$", fb: "Tu as appliqué Rolle à $f''$ : il demanderait $f''(x) = f''(x_0)$, ce qui n’est pas le cas ici.", erreur: "Rolle au lieu du théorème des accroissements finis" },
           { t: "$f''(x) - f''(x_0) = (x - x_0)\\, f'''(x_0)$", fb: "Tu as pris $c$ égal à $x_0$ : le théorème dit seulement que $c$ existe entre $x$ et $x_0$.", erreur: "c remplacé par x₀" },
+          { t: "$f''(x) - f''(x_0) = f'''(x_0)$", fb: "Tu as pris $c$ égal à $x_0$ et oublié le facteur $(x - x_0)$ : le théorème s’écrit $f(b) - f(a) = f'(c)(b - a)$, avec un $c$ qui existe entre $x$ et $x_0$.", erreur: "facteur (x − x₀) oublié avec c remplacé par x₀" },
         ]));
         return {
           enonce: `<p>Soit $f$ une fonction dérivable trois fois sur $\\mathbb{R}$, avec $f'(x) = ${fpTex}$. On pose $I = ${I}$.</p>`,
@@ -572,7 +576,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["SM"],
     capacites: CAP_RO,
-    erreurs: ["k pris égal au plus grand f′ d’une fonction décroissante", "f′ mal dérivée", "f prise pour f′", "|f′| prise au mauvais bout", "k divisé au lieu de multiplié", "égalité au lieu d’inégalité", "bornes m et M échangées"],
+    erreurs: ["k pris égal au plus grand f′ d’une fonction décroissante", "f′ mal dérivée", "f prise pour f′", "|f′| prise au mauvais bout", "k divisé au lieu de multiplié", "égalité au lieu d’inégalité", "facteur (b − a) oublié"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const kind = h.pick(["racine", "inv", "cube", "deux"]);
@@ -584,9 +588,9 @@ export const EXERCICES = [
           fk = [{ t: `$${nb(1 / (2 * (n + 1)))}$`, fb: `Tu as pris $|f'|$ en un point à droite de ${n * n} : $|f'|$ y est plus petite que sur le reste de $I$. Elle est la plus grande en ${n * n}.`, erreur: "k pris égal au plus grand f′ d’une fonction décroissante" }, { t: `$${nb(1 / (2 * n * n))}$`, fb: `Tu as oublié la racine : $f'(x) = \\dfrac{1}{2\\sqrt{x}}$ vaut $\\dfrac{1}{${2 * n}}$ en $${n * n}$, pas $\\dfrac{1}{${2 * n * n}}$.`, erreur: "f′ mal dérivée" }, { t: `$${nb(n)}$`, fb: "Tu as pris la valeur de la racine : $k$ majore $|f'|$, pas $f$.", erreur: "f prise pour f′" }];
           dv = Math.sqrt(n * n + e) - n;
           qsl = `$k = ${nb(k)}$`;
-          qi = `Avec $k = ${nb(k)}$, que donne l’inégalité des accroissements finis pour $f(${dec1(n * n + e)}) - f(${n * n})$ ?`;
+          qi = `Avec le $k$ de la question précédente, que donne l’inégalité des accroissements finis pour $f(${dec1(n * n + e)}) - f(${n * n})$ ?`;
           oki = `$0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq ${nb(k * e)}$`;
-          fi = [{ t: `$0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq ${nb(e / (2 * n * n))}$`, v: e / (2 * n * n), fb: `Tu as oublié la racine en dérivant : $f'(x) = \\dfrac{1}{2\\sqrt{x}}$, donc $k = \\dfrac{1}{${2 * n}}$ et non $\\dfrac{1}{${2 * n * n}}$.`, erreur: "f′ mal dérivée" }, { t: `$\\sqrt{${dec1(n * n + e)}} - ${n} = ${nb(k * e)}$`, eq: k * e, fb: "Le théorème donne une inégalité, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }, { v: e / (2 * (n + 1)), t: `$0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq ${nb(e / (2 * (n + 1)))}$`, fb: `Tu as pris un $k$ trop petit : $\\dfrac{1}{${2 * (n + 1)}}$ ne majore pas $|f'|$ sur $I$ (elle vaut $\\dfrac{1}{${2 * n}}$ en $${n * n}$).`, erreur: "k pris égal au plus grand f′ d’une fonction décroissante" }];
+          fi = [{ t: `$0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq ${nb(e / (2 * n * n))}$`, v: e / (2 * n * n), fb: `Tu as oublié la racine en dérivant : $f'(x) = \\dfrac{1}{2\\sqrt{x}}$, donc $k = \\dfrac{1}{${2 * n}}$ et non $\\dfrac{1}{${2 * n * n}}$.`, erreur: "f′ mal dérivée" }, { t: `$\\sqrt{${dec1(n * n + e)}} - ${n} = ${nb(k * e)}$`, eq: k * e, fb: "Le théorème donne une inégalité, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }, { t: `$\\sqrt{${dec1(n * n + e)}} - ${n} = ${nb(e / (2 * n * n))}$`, eq: e / (2 * n * n), fb: `Tu as écrit une égalité, et oublié la racine en dérivant : le théorème donne une inégalité, avec $k = \\dfrac{1}{${2 * n}}$ et non $\\dfrac{1}{${2 * n * n}}$.`, erreur: "égalité au lieu d’inégalité" }];
           corr = [{ tex: `f'(x) = \\dfrac{1}{2\\sqrt{x}} \\leq \\dfrac{1}{${2 * n}}`, r: `sur $I$, $\\sqrt{x} \\geq ${n}$` }, { tex: `0 \\leq \\sqrt{${dec1(n * n + e)}} - ${n} \\leq \\dfrac{1}{${2 * n}} \\times ${dec1(e)} = ${nb(k * e)}`, r: "l’inégalité des accroissements finis" }];
         } else if (kind === "inv") {
           const pp = h.int(1, 3), qq = pp + h.int(1, 3), k = 1 / (pp * pp);
@@ -594,9 +598,9 @@ export const EXERCICES = [
           qk = "Quel est le plus petit $k$ tel que $|f'(x)| \\leq k$ sur $I$ ?"; okk = `$${nb(k)}$`;
           fk = [{ t: `$${nb(1 / (qq * qq))}$`, fb: `Tu as pris la valeur de $|f'|$ en $${qq}$, où elle est la plus petite : $f$ décroît, et $|f'|$ est la plus grande en $${pp}$.`, erreur: "|f′| prise au mauvais bout" }, { t: `$${nb(-1 / (qq * qq))}$`, fb: `Tu as pris le plus grand $f'$ lui-même, qui est négatif : $k$ majore une valeur absolue, il ne peut pas être négatif.`, erreur: "k pris égal au plus grand f′ d’une fonction décroissante" }, { t: `$${nb(1 / pp)}$`, fb: `Tu as pris $f(${pp})$ au lieu de $|f'(${pp})|$ : $k$ majore la dérivée, pas la fonction.`, erreur: "f prise pour f′" }];
           dv = (qq - pp) / (pp * qq);
-          qi = `Avec $k = ${nb(k)}$, que donne l’inégalité des accroissements finis pour $|f(${qq}) - f(${pp})|$ ?`;
+          qi = `Avec le $k$ de la question précédente, que donne l’inégalité des accroissements finis pour $|f(${qq}) - f(${pp})|$ ?`;
           oki = `$|f(${qq}) - f(${pp})| \\leq ${nb(k * (qq - pp))}$`;
-          fi = [{ t: `$|f(${qq}) - f(${pp})| \\leq ${nb((qq - pp) / (2 * pp * pp))}$`, v: (qq - pp) / (2 * pp * pp), fb: "Tu as ajouté un facteur $\\dfrac{1}{2}$, comme pour $\\sqrt{x}$ : $|f'(x)| = \\dfrac{1}{x^{2}}$ n’en a pas.", erreur: "f′ mal dérivée" }, { t: `$|f(${qq}) - f(${pp})| = ${nb(k * (qq - pp))}$`, eq: k * (qq - pp), fb: "Le théorème donne une inégalité, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }, { v: (qq - pp) / (qq * qq), t: `$|f(${qq}) - f(${pp})| \\leq ${nb((qq - pp) / (qq * qq))}$`, fb: `Tu as pris $k = \\dfrac{1}{${qq * qq}}$, la valeur de $|f'|$ en $${qq}$ : elle ne majore pas $|f'|$ sur $I$.`, erreur: "k pris égal au plus grand f′ d’une fonction décroissante" }];
+          fi = [{ t: `$|f(${qq}) - f(${pp})| \\leq ${nb((qq - pp) / (2 * pp * pp))}$`, v: (qq - pp) / (2 * pp * pp), fb: "Tu as ajouté un facteur $\\dfrac{1}{2}$, comme pour $\\sqrt{x}$ : $|f'(x)| = \\dfrac{1}{x^{2}}$ n’en a pas.", erreur: "f′ mal dérivée" }, { t: `$|f(${qq}) - f(${pp})| = ${nb(k * (qq - pp))}$`, eq: k * (qq - pp), fb: "Le théorème donne une inégalité, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }, { t: `$|f(${qq}) - f(${pp})| = ${nb((qq - pp) / (2 * pp * pp))}$`, eq: (qq - pp) / (2 * pp * pp), fb: "Tu as écrit une égalité, et ajouté un facteur $\\dfrac{1}{2}$ comme pour $\\sqrt{x}$ : le théorème donne une inégalité, et $|f'(x)| = \\dfrac{1}{x^{2}}$ n’a pas ce facteur.", erreur: "égalité au lieu d’inégalité" }];
           corr = [{ tex: `|f'(x)| = \\dfrac{1}{x^{2}} \\leq \\dfrac{1}{${pp * pp}}`, r: `sur $I$, $x^{2} \\geq ${pp * pp}$` }, { tex: `|f(${qq}) - f(${pp})| \\leq \\dfrac{1}{${pp * pp}} \\times ${qq - pp} = ${nb(k * (qq - pp))}`, r: "l’inégalité des accroissements finis" }];
         } else if (kind === "cube") {
           const w = h.pick([1, 2]), k = 3 * w * w;
@@ -604,19 +608,23 @@ export const EXERCICES = [
           qk = "Quel est le plus petit $k$ tel que $|f'(x)| \\leq k$ sur $I$ ?"; okk = `$${k}$`;
           fk = [{ t: `$${3 * w}$`, fb: `Tu as pris $3x$ au lieu de $3x^{2}$ : $f'(x) = 3x^{2}$ vaut $${k}$ en $${w}$.`, erreur: "f′ mal dérivée" }, { t: `$${w ** 3}$`, fb: "Tu as pris la valeur de $f$ en la borne : $k$ majore $|f'|$, pas $f$.", erreur: "f prise pour f′" }, { t: "$0$", fb: `Tu as pris la valeur de $f'$ en $0$, où elle est la plus petite : $f'$ croît sur $I$ et vaut $${k}$ en $${w}$.`, erreur: "|f′| prise au mauvais bout" }];
           dv = w ** 3;
-          qi = `Avec $k = ${k}$, que donne l’inégalité des accroissements finis pour $f(${w}) - f(0)$ ?`;
+          qi = `Avec le $k$ de la question précédente, que donne l’inégalité des accroissements finis pour $f(${w}) - f(0)$ ?`;
           oki = `$0 \\leq f(${w}) - f(0) \\leq ${k * w}$`;
-          fi = [{ t: `$0 \\leq f(${w}) - f(0) \\leq ${nb(w / k)}$`, v: w / k, fb: "Tu as divisé par $k$ au lieu de multiplier : l’inégalité est $|f(b) - f(a)| \\leq k\\,|b - a|$.", erreur: "k divisé au lieu de multiplié" }, { t: `$f(${w}) - f(0) = ${k * w}$`, eq: k * w, fb: `Le théorème donne une inégalité, pas une égalité : ici $f(${w}) - f(0) = ${w ** 3}$ est bien plus petit que $${k * w}$.`, erreur: "égalité au lieu d’inégalité" }, { t: `$0 \\leq f(${w}) - f(0) \\leq ${w * w}$`, v: w * w, fb: `Tu as oublié le facteur $3$ de $f'(x) = 3x^{2}$ : $k = ${k}$, pas $${w * w}$.`, erreur: "f′ mal dérivée" }];
+          fi = [{ t: `$0 \\leq f(${w}) - f(0) \\leq ${nb(w / k)}$`, v: w / k, fb: "Tu as divisé par $k$ au lieu de multiplier : l’inégalité est $|f(b) - f(a)| \\leq k\\,|b - a|$.", erreur: "k divisé au lieu de multiplié" }, { t: `$f(${w}) - f(0) = ${k * w}$`, eq: k * w, fb: `Le théorème donne une inégalité, pas une égalité : ici $f(${w}) - f(0) = ${w ** 3}$ est bien plus petit que $${k * w}$.`, erreur: "égalité au lieu d’inégalité" }, { t: `$f(${w}) - f(0) = ${nb(w / k)}$`, eq: w / k, fb: "Tu as écrit une égalité, et divisé par $k$ au lieu de multiplier : l’inégalité est $|f(b) - f(a)| \\leq k\\,|b - a|$.", erreur: "égalité au lieu d’inégalité" }];
           corr = [{ tex: `|f'(x)| = 3x^{2} \\leq ${k}`, r: `sur $I$, $x^{2} \\leq ${w * w}$` }, { tex: `|f(${w}) - f(0)| \\leq ${k} \\times ${w} = ${k * w}`, r: "l’inégalité des accroissements finis" }];
         } else {
-          const gg = h.pick(["inv", "cube"]);
-          const f = gg === "inv" ? (x) => 1 / x : (x) => x ** 3, fpx = gg === "inv" ? (x) => -1 / (x * x) : (x) => 3 * x * x;
-          const aa = 1, bb = h.pick([2, 3]), mm = fpx(aa) < fpx(bb) ? fpx(aa) : fpx(bb), MM = fpx(aa) < fpx(bb) ? fpx(bb) : fpx(aa);
+          const gg = h.pick(["carre", "cube"]);
+          const f = gg === "carre" ? (x) => x * x : (x) => x ** 3, fpx = gg === "carre" ? (x) => 2 * x : (x) => 3 * x * x;
+          const aa = h.pick([1, 2]), bb = aa + h.pick([2, 3]), mm = fpx(aa), MM = fpx(bb);
           const d = f(bb) - f(aa);
-          enonce = `<p>Soit $f(x) = ${gg === "inv" ? "\\dfrac{1}{x}" : "x^{3}"}$ sur $[${aa} \\, ; ${bb}]$. On sait que $${nb(mm)} \\leq f'(x) \\leq ${nb(MM)}$ sur cet intervalle.</p>`;
+          enonce = `<p>Soit $f(x) = ${gg === "carre" ? "x^{2}" : "x^{3}"}$ sur $[${aa} \\, ; ${bb}]$. On sait que $${nb(mm)} \\leq f'(x) \\leq ${nb(MM)}$ sur cet intervalle.</p>`;
           qk = `Que donne l’inégalité des accroissements finis pour $f(${bb}) - f(${aa})$ ?`; okk = `$${nb(mm * (bb - aa))} \\leq f(${bb}) - f(${aa}) \\leq ${nb(MM * (bb - aa))}$`;
           dv = d;
-          fk = [{ t: `$${nb(MM * (bb - aa))} \\leq f(${bb}) - f(${aa}) \\leq ${nb(mm * (bb - aa))}$`, lo: MM * (bb - aa), hi: mm * (bb - aa), fb: "Tu as échangé les bornes : le plus petit nombre s’écrit à gauche. Ici $m(b - a)$ est la borne inférieure et $M(b - a)$ la borne supérieure.", erreur: "bornes m et M échangées" }, { t: `$f(${bb}) - f(${aa}) = ${nb(MM * (bb - aa))}$`, eq: MM * (bb - aa), fb: "Le théorème donne un encadrement, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" }];
+          fk = [
+            { t: `$${nb(mm)} \\leq f(${bb}) - f(${aa}) \\leq ${nb(MM)}$`, lo: mm, hi: MM, fb: "Tu as oublié le facteur $(b - a)$ : l’inégalité est $m(b - a) \\leq f(b) - f(a) \\leq M(b - a)$.", erreur: "facteur (b − a) oublié" },
+            { t: `$f(${bb}) - f(${aa}) = ${nb(MM * (bb - aa))}$`, eq: MM * (bb - aa), fb: "Le théorème donne un encadrement, pas une égalité : $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" },
+            { t: `$f(${bb}) - f(${aa}) = ${nb(MM)}$`, eq: MM, fb: "Tu as écrit une égalité et oublié le facteur $(b - a)$ : le théorème donne un encadrement $m(b - a) \\leq f(b) - f(a) \\leq M(b - a)$, car $c$ n’est pas connu.", erreur: "égalité au lieu d’inégalité" },
+          ];
           qi = null;
           corr = [{ tex: `${nb(mm)} \\times ${bb - aa} \\leq f(${bb}) - f(${aa}) \\leq ${nb(MM)} \\times ${bb - aa}`, r: "$m \\leq f' \\leq M$ donne $m(b - a) \\leq f(b) - f(a) \\leq M(b - a)$" }, { t: `Vérification : $f(${bb}) - f(${aa}) = ${nb(d)}$ est bien dans l’encadrement.` }];
         }
@@ -625,11 +633,11 @@ export const EXERCICES = [
         if (kind === "deux") fk = fk.filter(faux1);
         else fi = fi.filter(faux1);
         const optk = sansDoublon([{ t: okk, ok: true }, ...fk]);
-        if (optk.length < 3) continue;
+        if (optk.length < (kind === "deux" ? 4 : 3)) continue;
         const qs = [{ type: "qcm", q: qk, sujet: kind === "deux" ? "l’encadrement par l’inégalité des accroissements finis" : "la borne k de |f′|", options: h.melange(optk) }];
         if (qi) {
           const opti = sansDoublon([{ t: oki, ok: true }, ...fi]);
-          if (opti.length < 3) continue;
+          if (opti.length < 4) continue;
           qs.push({ type: "qcm", q: qi, sujet: "l’inégalité des accroissements finis", options: h.melange(opti) });
         }
         return { enonce, questions: qs, correction: corr };
@@ -661,15 +669,16 @@ export const EXERCICES = [
           options: h.melange(sansDoublon([
             { t: `$|u_{n+1} - ${al}| \\leq ${kT}\\,|u_n - ${al}|$`, ok: true },
             { t: `$u_{n+1} - ${al} \\leq ${kT}\\,(u_n - ${al})$`, fb: `Tu as oublié les valeurs absolues : ici $u_0 = ${u0} < ${al}$, donc $u_n - ${al}$ est négatif, et l’inégalité sans valeurs absolues est fausse.`, erreur: "valeurs absolues oubliées" },
-            { t: `$|u_{n+1} - ${al}| = ${kT}\\,|u_n - ${al}|$`, fb: "Tu as pris $c$ connu : le théorème donne une inégalité, et la dérivée en $c$ est seulement majorée par $k$.", erreur: "égalité au lieu d’inégalité" },
+            { t: `$u_{n+1} - ${al} = ${kT}\\,(u_n - ${al})$`, fb: "Tu as oublié les valeurs absolues et écrit une égalité : le théorème donne une inégalité, la dérivée en $c$ est seulement majorée par $k$, et $u_n - \\alpha$ est négatif ici.", erreur: "égalité au lieu d’inégalité" },
           ])),
         };
         const q2 = {
-          type: "qcm", q: "Par récurrence, pour tout $n \\in \\mathbb{N}$ :", sujet: "la majoration par kⁿ",
+          type: "qcm", q: "Par récurrence, pour tout $n \\in \\mathbb{N}$ : $\\mathord{|u_n - " + al + "|} \\leq$", sujet: "la majoration par kⁿ",
           options: h.melange(sansDoublon([
-            { t: `$|u_n - ${al}| \\leq \\left(${kT}\\right)^{n} |u_0 - ${al}|$`, ok: true },
-            { t: `$|u_n - ${al}| \\leq ${kT} \\times n \\, |u_0 - ${al}|$`, fb: "Tu as multiplié $k$ par $n$ : à chaque pas, on multiplie l’écart par $k$ ; après $n$ pas, c’est $k^{n}$.", erreur: "k·n au lieu de kⁿ" },
-            { t: `$|u_n - ${al}| \\leq \\left(${kT}\\right)^{n+1} |u_0 - ${al}|$`, fb: `Tu as décalé l’exposant : pour $n = 0$, on doit retrouver $|u_0 - ${al}|$, soit $k^{0}$ et non $k^{1}$.`, erreur: "exposant décalé" },
+            { t: `$\\left(${kT}\\right)^{n} |u_0 - ${al}|$`, ok: true },
+            { t: `$${kT} \\times n \\, |u_0 - ${al}|$`, fb: "Tu as multiplié $k$ par $n$ : à chaque pas, on multiplie l’écart par $k$ ; après $n$ pas, c’est $k^{n}$.", erreur: "k·n au lieu de kⁿ" },
+            { t: `$\\left(${kT}\\right)^{n+1} |u_0 - ${al}|$`, fb: `Tu as décalé l’exposant : pour $n = 0$, on doit retrouver $|u_0 - ${al}|$, soit $k^{0}$ et non $k^{1}$.`, erreur: "exposant décalé" },
+            { t: `$${kT} \\times (n+1) \\, |u_0 - ${al}|$`, fb: "Tu as multiplié $k$ par $n + 1$ au lieu d’élever à une puissance : à chaque pas, on multiplie l’écart par $k$ ; après $n$ pas, c’est $k^{n}$.", erreur: "k·n au lieu de kⁿ" },
           ])),
         };
         const q3 = {
