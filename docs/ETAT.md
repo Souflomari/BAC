@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04 ; dernière mise à jour : 14 décembre 2026.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04 ; dernière mise à jour : 15 décembre 2026.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -368,6 +368,21 @@ critique.
   `genetique-populations`, seule la bonne option écrivait p et q en romain) est corrigé par `c59adb1`. Leçon apprise : le garde de poussée
   lit la tête du dépôt principal ; pour pousser la file de Neon, basculer le dépôt (détaché) sur le commit de la
   file, batterie sur lui, pousser, revenir.
+- **15 décembre, nuit et matin : l'intégrateur, suite** (en pause à 9 h UTC à la demande du propriétaire). **Entré**,
+  chaque fois batterie verte, CI verte sur le commit de fusion, captures à 390 px regardées, PR fermée :
+  `modulation` (PR 77, `e38d8d9`), `rlc-force` (81, `d33f3b6`), `ln-fonction` (83, `0016fb0`), `lumiere` (79,
+  `fdd2ce9`), `mitose-adn` (80, `1bb1f80`), `complexes-4` (78, `f14f926` ; l'exemple SM 2024 rattrapage reste,
+  le sas le dit vérifié depuis le 27 août), `muscle` (82, `b4b99b7`), `genie-genetique` (86, `7e2f8bf`),
+  `primitives` (84, `0ab7e3d`), `respiration-fermentation` (85, `28b0a92`, poussée en dernier : sa CI et la fermeture
+  de la PR restent à constater). Lot 9 de Neon : lignes 14 à 20 ajoutées (modulation à muscle) ; génie génétique,
+  primitives et respiration-fermentation n'y sont pas encore. **File restante** : PR 88 (`integration-parties`) et
+  89 (`biometrie`), non regardées ; PR 87 (outillage), à prendre après son compte rendu final ; PR 76 (finitions des
+  rapports de Neon), à prendre quand sa séance la dit finie, puis fermer les PR 67 à 75. **À reprendre ailleurs** :
+  les gabarits de séance 2 copiés dans `ln-fonction.js` sans être retirés de `logarithme.js` (doublon) ; les points
+  « à corriger » et « à discuter » laissés par chaque PR (dans leurs rapports). **Leçon apprise** : les listes
+  partagées de leçons se résolvent en reprenant la liste de la branche de travail et en ajoutant la nouvelle à la fin ;
+  une union mot à mot a dédoublé une liste entière, et une clé JSON (`JSON.parse` ne voit pas les doublons) ; deux
+  leçons peuvent aussi déclarer la même constante dans `graphe-transversal.ts`.
 - **Reste, dans l'ordre** : faire relire par Neon les leçons de la nuit (ADR 0052) ; écrire `complexes-4` (partie
   SM) ; les points « à discuter » des rapports 43 à 45 ; la partie 6 des équations
   différentielles ; relancer Neon (tnt-2, puis le lot 7) ; Newton (restes du rapport 39) ; corriger
