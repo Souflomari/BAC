@@ -20,7 +20,7 @@ import * as T from "./integration-parties-outils";
 import { scenesA } from "./integration-parties-scenes-a";
 import { scenesC } from "./integration-parties-scenes-c";
 
-const { fr, ent, M, outilsScene, TN, fracTxt, CRANS_B, nomB, lecB } = T;
+const { fr, ent, M, outilsScene, TN, fracTxt, frac6, CRANS_B, nomB, lecB } = T;
 const NNB = " ";
 
 export function monterPilote(root) {
@@ -395,7 +395,7 @@ export function monterPilote(root) {
       },
       {
         cle: "volume-nom", beat: 7, scene: "aire", set: A0("racine", { tt: 2, reg: 1, cont: 1, lc: 1, seg: 1, rot: 1, med: 1, xt: 0 }), d: 1, seq: [{ p: { tr: 1, xt: T.RAC.b }, d: 2600, w: 300 }], sujet: "le volume : π ∫ f(x)² dx, en unités de volume",
-        text: [`L’aire accumule des hauteurs ${f_}(${x_}) ; le volume accumule des tranches π ${f_}(${x_})².`, `On accumule les tranches de <i>a</i> à <i>b</i> (admis), dans un repère orthonormé, pour ${f_} continue sur [<i>a</i> ; <i>b</i>].`, { t: `Le [[solide-revolution|solide]] engendré par la rotation de la courbe de ${f_} autour de l’axe des abscisses a pour volume :`, fort: true, a: 0 }, `Il se mesure en [[unite-volume|unités de volume]] (u.v.) : le cube construit sur l’unité.`],
+        text: [`L’aire accumule des hauteurs ${f_}(${x_}) ; le volume, des tranches π ${f_}(${x_})², de <i>a</i> à <i>b</i> (admis).`, { t: `Le [[solide-revolution|solide]] engendré par la rotation de la courbe de ${f_} autour de l’axe des abscisses a pour volume :`, fort: true, a: 0 }, `Repère orthonormé, ${f_} continue sur [<i>a</i> ; <i>b</i>] ; en [[unite-volume|unités de volume]] (u.v.), le cube construit sur l’unité.`],
         tex: [["V=\\pi\\int_a^b f(x)^2\\,dx", "V = π ∫ₐᵇ f(x)² dx"]],
       },
       {
@@ -424,10 +424,10 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`${ent(T.RAC.k)}π u.v.`, true, `Oui : (√${x_})² = ${x_}, et ∫ de 0 à 4 de ${x_} d${x_} = ${ent(T.RAC.sansPi)}.`],
-            [`${fracTxt(T.RAC.sansCarre / T.PI)}π u.v.`, false, `Tu as oublié le carré : π ∫ √${x_} d${x_} = ${fracTxt(T.RAC.sansCarre / T.PI)}π donne la tranche de rayon ${f_}(${x_}), pas la tranche de rayon ${f_}(${x_}) au carré.`, `La tranche a pour aire π ${f_}(${x_})². Où est le carré ?`],
+            [`${frac6(T.RAC.sansCarre / T.PI)}π u.v.`, false, `Tu as oublié le carré : π ∫ √${x_} d${x_} = ${frac6(T.RAC.sansCarre / T.PI)}π intègre le rayon ${f_}(${x_}), alors que la tranche a pour aire π ${f_}(${x_})².`, `La tranche a pour aire π ${f_}(${x_})². Où est le carré ?`],
             [`${ent(T.RAC.sansPi)} u.v.`, false, `Tu as perdu π : la tranche est un disque d’aire π ${f_}(${x_})², et π reste devant l’intégrale.`, `La tranche a pour aire π ${f_}(${x_})² : où est passé π ?`],
           ]),
-          apres: { tex: [[`V=\\pi\\int_0^4(\\sqrt x)^2\\,dx=\\pi\\int_0^4x\\,dx=\\pi\\Big[\\dfrac{x^2}{2}\\Big]_0^4=8\\pi\\ \\text{u.v.}`, "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx = π [x²/2]₀⁴ = 8π u.v."]], html: "Le carré fait disparaître la racine." },
+          apres: { tex: [[`V=\\pi\\int_0^4(\\sqrt x)^2\\,dx=\\pi\\int_0^4x\\,dx`, "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx"], [`=\\pi\\Big[\\dfrac{x^2}{2}\\Big]_0^4=${TN(T.RAC.k)}\\pi\\ \\text{u.v.}`, `= π [x²/2]₀⁴ = ${ent(T.RAC.k)}π u.v.`]], html: "Le carré fait disparaître la racine." },
         },
       },
       {
@@ -496,7 +496,7 @@ export function monterPilote(root) {
       },
       {
         cle: "bac-2", beat: 8, scene: "aire", set: A0("bac22", { tt: 0, reg: 1 }), d: 1, sujet: "écrire la formule avec u′(x) = 2(x + 1) : le 2 suit dans l’intégrale",
-        text: ["Bac 2022, session normale (exercice 4, question 1-b). À toi de compléter la copie.", `Ligne 1 écrite : ${u_}(${x_}) = (${x_} + 1)², ${u_}′(${x_}) = 2(${x_} + 1) ; ${v_}′(${x_}) = ${EX}, ${v_}(${x_}) = ${EX}.`, { t: "Quelle est la ligne 2 ?", fort: true }],
+        text: ["Bac 2022, session normale (exercice 4, question 1-b). À toi de compléter la copie.", `Ligne 1 écrite : ${u_}(${x_}) = (${x_} + 1)² ; ${v_}′(${x_}) = ${EX}, ${v_}(${x_}) = ${EX}.`, { t: "Quelle est la ligne 2 ?", fort: true }],
         html: () => ENONCE([
           `On considère la fonction ${I("h")} définie sur ${M("\\mathbb{R}", "ℝ")} par ${I("h")}(${x_}) = (${x_}+1)${EX}`,
           `1. a) (0,75) Vérifier que ${M("x \\mapsto xe^x", "x ↦ x eˣ")} est une primitive de la fonction ${I("h")} sur ${M("\\mathbb{R}", "ℝ")} ; puis calculer ${I("I")} = ${M("\\displaystyle\\int_{-1}^0 h(x)\\,dx", "∫_{−1}^0 h(x) dx")}`,
@@ -543,7 +543,7 @@ export function monterPilote(root) {
         text: ["Programme SM. Utile pour tous : en PC et SVT, la seconde intégrale est en général donnée par une question précédente.", `Deux fois par parties : ${u_}(${x_}) = (ln ${x_})² et ${v_}′(${x_}) = ${x_}.`],
         html: () => SAUT,
         deriv: [
-          { tex: `u(x)=(\\ln x)^2,\\ u'(x)=\\dfrac{2\\ln x}{x}\\ ;\\quad v'(x)=x,\\ v(x)=\\dfrac{x^2}{2}`, alt: "u(x) = (ln x)², u′(x) = 2(ln x)/x ; v′(x) = x, v(x) = x²/2", r: "Ligne 1 : ce qu’on dérive, ce qu’on primitive." },
+          { tex: `\\begin{aligned}u(x)&=(\\ln x)^2,\\ u'(x)=\\dfrac{2\\ln x}{x}\\\\ v'(x)&=x,\\ v(x)=\\dfrac{x^2}{2}\\end{aligned}`, alt: "u(x) = (ln x)², u′(x) = 2(ln x)/x ; v′(x) = x, v(x) = x²/2", r: "Ligne 1 : ce qu’on dérive, ce qu’on primitive." },
         ],
         pari: {
           label: `La ligne 2${NNB}?`,
@@ -552,7 +552,7 @@ export function monterPilote(root) {
             [`= ${CR(`(${x_}²/2)(ln ${x_})²`, 1, "e")} − ${INT(1, "e", `2${x_} ln ${x_}`)}`, false, `Tu as perdu le 1/2 en simplifiant : (${x_}²/2) × (2 ln ${x_} / ${x_}) = ${x_} ln ${x_}, pas 2${x_} ln ${x_}.`, `(2 ln ${x_} / ${x_}) × (${x_}²/2) : simplifie.`],
             [`= ${CR(`(${x_}²/2)(ln ${x_})²`, 1, "e")} + ${INT(1, "e", `${x_} ln ${x_}`)}`, false, `Tu as additionné : la formule retranche l’intégrale qui reste.`, "Le crochet moins, ou plus ?"],
           ]),
-          apres: { tex: [[`=\\dfrac{e^2}{2}-\\dfrac{1+e^2}{4}`, "= e²/2 − (1 + e²)/4"], [`=\\dfrac{e^2-1}{4}`, "= (e² − 1)/4"]], html: `La seconde intégration est celle du bac 2021 : ∫₁^e ${x_} ln ${x_} d${x_} = (1 + e²)/4. Donc ${fr(T.SMD.val, 2)}.` },
+          apres: { tex: [[`=\\dfrac{e^2}{2}-\\dfrac{1+e^2}{4}`, "= e²/2 − (1 + e²)/4"], [`=\\dfrac{e^2-1}{4}`, "= (e² − 1)/4"]], html: `La seconde intégration est celle du bac 2021 : ∫₁^e ${x_} ln ${x_} d${x_} = (1 + e²)/4. Donc ${nw("(e² − 1)/4")} ≈ ${fr(T.SMD.val, 2)}.` },
         },
       },
       {

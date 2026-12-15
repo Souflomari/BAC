@@ -25,6 +25,14 @@
  */
 import { fr, ent, M, NB, outilsScene, TN, fracTxt, fracTex, NICE } from "./derivation-outils";
 export { fr, ent, M, NB, outilsScene, TN, fracTxt, fracTex, NICE };
+/** une fraction simple (dénominateur jusqu'à 12), reconnue à 1e-6 près : le résultat d'une quadrature n'est pas exact à 1e-9 */
+export const frac6 = (x) => {
+  for (let d = 1; d <= 12; d++) {
+    const n = Math.round(x * d);
+    if (Math.abs(x * d - n) < 1e-6) return d === 1 ? ent(n) : `${n < 0 ? "−" : ""}${Math.abs(n)}/${d}`;
+  }
+  return fr(x, 3);
+};
 
 const E = Math.E;
 export const PI = Math.PI;
@@ -249,5 +257,5 @@ export const FIG = {
   lnr: { x0: 0.5, x1: 3.2, y0: -1.4, y1: 1.4 },
   bac21: { x0: 0.4, x1: 3.2, y0: -0.6, y1: 3.2 },
   bac22: { x0: -1.6, x1: 0.4, y0: -0.2, y1: 1.2 },
-  cm: { x0: -1.0, x1: 2.0, y0: -0.5, y1: 1.5 },
+  cm: { x0: -1.0, x1: 2.0, y0: -0.9, y1: 1.3 },
 };

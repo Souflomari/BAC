@@ -105,7 +105,7 @@ const JEUX = {};
 /* l'énigme : l'aire sous ln de 1 à b, la région miroir, le rectangle */
 JEUX.ln = {
   win: FIG.ln, ...AX, legPos: "tr", legW: 400,
-  titres: [["Sous la courbe de ln", "de 1 à e"], ["Sous la courbe de ln", "de 1 à *b*"], [`${IN(1, "e", "ln *x*")}`, "par parties"], ["La figure de l’énigme", "de 1 à e"]],
+  titres: [["Sous la courbe de ln", "de 1 à e"], ["Sous la courbe de ln", "de 1 à *b*"], [`${IN(1, "e", "ln *x*")}`, "l’aire de l’énigme"], ["La figure de l’énigme", "de 1 à e"]],
   courbes: [C(Math.log, { dom: [0.001, INF], vis: "lnc", mir: "refl" })],
   lines: [DIAG],
   regions: [
