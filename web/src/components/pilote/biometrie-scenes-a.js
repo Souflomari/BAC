@@ -63,9 +63,7 @@ export function scenesA(ctx, O) {
     const pn = { g: E("g", {}, g), key: "" };
     pn.ax = E("g", {}, pn.g);
     pn.band = [0, 1, 2].map(() => E("rect", { class: "s-a bi-bande" }, pn.g));
-    pn.bandL = fx(pn.g, 0, 0, "", "t-lab s-a", "middle");
     pn.bars = Array.from({ length: 10 }, () => E("rect", { class: "bi-bar" }, pn.g));
-    pn.barT = Array.from({ length: 10 }, () => fx(pn.g, 0, 0, "", "t-tick s-ink", "middle"));
     pn.ecs = Array.from({ length: 10 }, () => E("line", { class: "k-a", "stroke-width": 2.5 }, pn.g));
     pn.comps = ["ML", "MG"].map((k) => E("path", { class: `nofill ${STY[k].k}`, "stroke-width": STY[k].w, "stroke-dasharray": STY[k].d, "stroke-linejoin": "round" }, pn.g));
     pn.main = E("path", { class: "nofill k-ink", "stroke-width": 3.5, pathLength: 1000, "stroke-dasharray": "1000 1000", "stroke-linejoin": "round" }, pn.g);
@@ -74,8 +72,11 @@ export function scenesA(ctx, O) {
     pn.dotSel = E("circle", { r: 10, class: "s-a" }, pn.g);
     pn.ghost = E("circle", { r: 15, class: "k-a nofill", "stroke-width": 3.5, "stroke-dasharray": "5 4" }, pn.g);
     // les traits des repères de moyenne sous toutes les étiquettes : un trait ne barre jamais le texte d'un autre repère
-    const mkL = E("g", {}, pn.g), mkT = E("g", {}, pn.g);
+    const mkL = E("g", {}, pn.g);
+    pn.barT = Array.from({ length: 10 }, () => fx(pn.g, 0, 0, "", "t-tick s-ink", "middle"));      // les effectifs des bâtons, par-dessus les traits
+    const mkT = E("g", {}, pn.g);
     pn.mk = [0, 1, 2, 3].map(() => ({ l: E("line", { "stroke-width": 2.5, "stroke-dasharray": "7 6" }, mkL), t: fx(mkT, 0, 0, "", "t-lab s-ink", "middle") }));
+    pn.bandL = fx(pn.g, 0, 0, "", "t-lab s-a", "middle");          // l'étiquette de la bande des valeurs choisies, au-dessus des traits des repères
     pn.som = [0, 1, 2].map(() => fx(pn.g, 0, 0, "", "t-lab s-a", "middle"));
     pn.sig = { g: E("g", {}, pn.g) }; pn.sig.br = E("path", { class: "k-a nofill", "stroke-width": 3 }, pn.sig.g); pn.sig.t = fx(pn.sig.g, 0, 0, "", "t-lab2 s-a", "middle");
     pn.cote = { g: E("g", {}, pn.g) }; pn.cote.br = E("path", { class: "k-ink nofill", "stroke-width": 2.5 }, pn.cote.g); pn.cote.t = fx(pn.cote.g, 0, 0, "", "t-lab2 s-ink", "end");
@@ -266,11 +267,11 @@ export function scenesA(ctx, O) {
       const items = [];
       if (p.leg > 0.5 && !duo) {
         if (jeu === "M" && p.gris < 0.5) items.push(["M", LONG.M]);
-        if (jeu === "M" && p.comp > 0.5) { items.push(["ML", LONG.ML]); items.push(["MG", LONG.MG]); }
         if (p.gris > 0.5) items.push(["M", "le lot (grisé)"]);
+        if (jeu === "M" && p.comp > 0.5) { items.push(["ML", LONG.ML]); items.push(["MG", LONG.MG]); }
         sups.forEach((k) => items.push([k, LONG[k] || JEU[k].nom]));
       }
-      if (duo) { items.push(["M", "départ"]); items.push(["G1", "descendants"]); }
+      if (duo && sups.length) { items.push(["M", "départ"]); items.push(["G1", "descendants"]); }
       pn.leg.forEach((L, i) => {
         const it = items[i];
         if (!it) { show(L.g, 0); return; }
