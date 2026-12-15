@@ -13,7 +13,7 @@
  * Niveaux : le gabarit 1 est une application (1), le gabarit 8 une synthèse (3), les autres un
  * entraînement (2) ; le poids de tirage par filière (H1/H2/H3 : 50/35/15 en SExp, 40/40/20 en SM) est une
  * lecture de l'auteur, à relire, et n'est pas porté par ce fichier. Le gabarit 2 (b), la quantité
- * conjuguée, est un entraînement : aucun sujet transcrit n'en a besoin.
+ * conjuguée, est un entraînement : aucun sujet transcrit n'en a besoin (note d'auteur, hors des textes affichés).
  * Saisie : fraction exacte ou décimal, tolérance absolue 0,005 toujours inférieure à |réponse| ; une
  * réponse 0 ou infinie se demande en QCM.
  */
@@ -68,6 +68,8 @@ const distincts = (rep, pieges) => {
     return true;
   });
 };
+/** le polynôme P mis sous la forme a + c1/x + c2/x² + … (terme de plus haut degré en facteur) : [3, -5, 2] → 3-\dfrac{5}{x}+\dfrac{2}{x^{2}} */
+const reduit = (P) => String(P[0]) + P.slice(1).map((c, i) => (c === 0 ? "" : `${c < 0 ? "-" : "+"}\\dfrac{${Math.abs(c)}}{${xp(i + 1)}}`)).join("");
 const sgn = (x) => (x > 0 ? 1 : -1);
 /** un entier dans le texte courant : le vrai signe moins */
 const mn = (v) => String(v).replace("-", "−");
@@ -79,7 +81,7 @@ export const EXERCICES = [
     titre: "Une limite à l’infini",
     niveau: 1,
     capacites: CAP_ASY,
-    erreurs: ["« ∞ − ∞ » prise pour 0", "l’infini opposé", "forme indéterminée prise pour une absence de limite", "« ∞/∞ » prise pour 1", "quotient des termes constants", "quotient des coefficients de tête, degrés ignorés", "asymptote verticale écrite pour une limite finie", "limite finie sans asymptote horizontale"],
+    erreurs: ["« ∞ − ∞ » prise pour 0", "l’infini opposé", "forme indéterminée prise pour une absence de limite", "« ∞/∞ » prise pour 1", "quotient des termes constants", "quotient des coefficients de tête, degrés ignorés", "asymptote verticale écrite pour une limite finie", "limite finie sans asymptote horizontale", "asymptote refusée : limite jugée inexistante"],
     gen(h) {
       const lead = () => h.pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
       const low = () => h.int(-9, 9);
@@ -130,9 +132,12 @@ export const EXERCICES = [
           { t: "c’est une forme indéterminée : pas de limite", fb: "Tu as jugé la forme indéterminée sans la lever. Le quotient des termes de plus haut degré donne un infini.", erreur: "forme indéterminée prise pour une absence de limite" },
         ]);
         qs.push({ type: "qcm", q: qLim, sujet: "un quotient dont le haut a le plus haut degré", options: h.melange(opts) });
-        corr = [{ tex: `f(x) \\sim \\dfrac{${mono(a, m)}}{${mono(d, n)}} = ${r === 1 ? "" : r === -1 ? "-" : nb(r) + "\\,"}${xp(m - n)} \\to ${INF(s)}`, r: "À l’infini, on garde le terme de plus haut degré en haut et en bas." }];
+        corr = [
+          { tex: `f(x) = \\dfrac{${xp(m)}\\left(${reduit(P)}\\right)}{${xp(n)}\\left(${reduit(Q)}\\right)} = ${xp(m - n)} \\times \\dfrac{${reduit(P)}}{${reduit(Q)}}`, r: "On met le terme de plus haut degré en facteur en haut et en bas, puis on simplifie." },
+          { t: `$${xp(m - n)}$ tend vers $${m - n === 0 || (m - n) % 2 === 0 || borne > 0 ? "+" : "-"}\\infty$ en $${bt}$ et le quotient vers $\\dfrac{${a}}{${d}} = ${nb(r)}$ : la limite est $${INF(s)}$.` },
+        ];
       } else {
-        const constOk = e0 !== 0 && Math.abs(c0 / e0 - r) > 1e-9 && Math.abs(c0 / e0 - 1) > 1e-9;
+        const constOk = e0 !== 0 && c0 !== 0 && Math.abs(c0 / e0 - r) > 1e-9 && Math.abs(c0 / e0 - 1) > 1e-9;
         const faux = constOk ? c0 / e0 : 1;
         const opts = sansDoublon([
           { t: "$0$", ok: true },
@@ -141,14 +146,18 @@ export const EXERCICES = [
           { t: "c’est une forme indéterminée : pas de limite", fb: "Tu as jugé la forme indéterminée sans la lever. Le bas l’emporte : le quotient tend vers 0.", erreur: "forme indéterminée prise pour une absence de limite" },
         ]);
         qs.push({ type: "qcm", q: qLim, sujet: "un quotient dont le bas a le plus haut degré", options: h.melange(opts) });
-        corr = [{ tex: `f(x) \\sim \\dfrac{${mono(a, m)}}{${mono(d, n)}} = \\dfrac{${a}}{${mono(d, n - m)}} \\to 0`, r: "À l’infini, on garde le terme de plus haut degré en haut et en bas." }];
+        corr = [
+          { tex: `f(x) = \\dfrac{${xp(m)}\\left(${reduit(P)}\\right)}{${xp(n)}\\left(${reduit(Q)}\\right)} = \\dfrac{1}{${xp(n - m)}} \\times \\dfrac{${reduit(P)}}{${reduit(Q)}}`, r: "On met le terme de plus haut degré en facteur en haut et en bas, puis on simplifie." },
+          { t: `$\\dfrac{1}{${xp(n - m)}}$ tend vers $0$ en $${bt}$ et le quotient vers $\\dfrac{${a}}{${d}} = ${nb(r)}$ : la limite est $0$.` },
+        ];
       }
       if (m <= n && h.pick([true, false])) {
         const l = m === n ? r : 0;
         qs.push({ type: "qcm", q: `Interpréter géométriquement ce résultat : que peut-on dire de la courbe $(C)$ de $f$ en $${bt}$ ?`, sujet: "l’asymptote horizontale", options: h.melange(sansDoublon([
           { t: "la droite d’équation $y = \\ell$ est asymptote à la courbe $(C)$, où $\\ell$ est la limite trouvée", ok: true },
           { t: "la droite d’équation $x = \\ell$ est asymptote à la courbe $(C)$, où $\\ell$ est la limite trouvée", fb: "Tu as écrit l’asymptote comme une droite verticale. Une limite finie ℓ à l’infini donne une asymptote horizontale, d’équation $y = ℓ$.", erreur: "asymptote verticale écrite pour une limite finie" },
-          { t: "la courbe $(C)$ n’a pas d’asymptote : la limite est finie, pas infinie", fb: "Tu as cru qu’une limite finie à l’infini ne donne pas d’asymptote. C’est l’inverse : $y = ℓ$ est asymptote horizontale.", erreur: "limite finie sans asymptote horizontale" },
+          { t: "la courbe $(C)$ n’a pas d’asymptote horizontale : seule une limite infinie donne une asymptote", fb: "Tu as cru qu’une limite finie à l’infini ne donne pas d’asymptote. C’est l’inverse : $y = ℓ$ est asymptote horizontale.", erreur: "limite finie sans asymptote horizontale" },
+          { t: "la courbe $(C)$ n’a pas d’asymptote : la limite n’existe pas", fb: "Tu as jugé la forme indéterminée sans la lever. La limite existe : $f$ a une limite finie ℓ à l’infini, et $y = ℓ$ est asymptote horizontale.", erreur: "asymptote refusée : limite jugée inexistante" },
         ])) });
         corr.push({ t: `La droite d’équation $y = ${nb(l)}$ est asymptote à $(C)$ en $${bt}$.` });
       }
@@ -162,12 +171,12 @@ export const EXERCICES = [
     titre: "Une limite en un point",
     niveau: 2,
     capacites: CAP,
-    erreurs: ["« 0/0 » prise pour 0", "terme dominant appliqué en un point fini", "quotient des termes constants appliqué en un point", "conjugué multiplié en haut seulement", "le +2 du conjugué perdu"],
+    erreurs: ["« 0/0 » prise pour 0", "terme dominant appliqué en un point fini", "quotient des termes constants appliqué en un point", "conjugué multiplié en haut seulement", "terme constant du conjugué perdu"],
     gen(h) {
       if (h.pick([true, false])) {
         // (a) N = (x − r)(x − s), D = (x − r)(x − u), présentés développés
         let r, s, u;
-        do { r = h.int(-3, 4); s = h.int(-5, 5); u = h.int(-5, 5); } while (s === r || u === r || s === u || r === s * 0 && false || r * s === 0 && r * u === 0 && false);
+        do { r = h.int(-3, 4); s = h.int(-5, 5); u = h.int(-5, 5); } while (s === r || u === r || s === u);
         const rep = (r - s) / (r - u);
         const N = [1, -(r + s), r * s], D = [1, -(r + u), r * u];
         const fac = (z) => (z === 0 ? "x" : z > 0 ? `x-${z}` : `x+${-z}`);
@@ -191,13 +200,13 @@ export const EXERCICES = [
       const rac = `\\sqrt{x ${signe(k)}}`;
       const ps = distincts(rep, [
         { v: 1, fb: "Tu as multiplié le haut seulement par le conjugué : le nombre change. Il faut multiplier aussi le bas.", erreur: "conjugué multiplié en haut seulement" },
-        { v: 1 / c, fb: "Tu as perdu le +" + c + " du conjugué : le dénominateur est $\\sqrt{x " + signe(k) + "} + " + c + "$, qui vaut $2 \\times " + c + "$ en " + mn(r) + ".", erreur: "le +2 du conjugué perdu" },
+        { v: 1 / c, fb: "Tu as perdu le +" + c + " du conjugué : le dénominateur est $\\sqrt{x " + signe(k) + "} + " + c + "$, qui vaut $2 \\times " + c + "$ en " + mn(r) + ".", erreur: "terme constant du conjugué perdu" },
         { v: 0, fb: "Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on multiplie par la quantité conjuguée.", erreur: "« 0/0 » prise pour 0" },
       ]);
       const xr = r === 0 ? "x" : r > 0 ? `x-${r}` : `x+${-r}`;
       return {
         enonce: `<p>Soit $f(x) = \\dfrac{${rac} - ${c}}{${xr}}$ pour $x > ${-k}$, $x \\neq ${r}$.</p>`,
-        questions: [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${r}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la quantité conjuguée (entraînement : aucun sujet transcrit ne la demande)", reponse: rep, tol: TOL, indice: `Multiplie le haut et le bas par $${rac} + ${c}$.`, pieges: ps }],
+        questions: [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${r}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la quantité conjuguée", reponse: rep, tol: TOL, indice: `Multiplie le haut et le bas par $${rac} + ${c}$.`, pieges: ps }],
         correction: [
           { tex: `f(x) = \\dfrac{(${rac} - ${c})(${rac} + ${c})}{(${xr})(${rac} + ${c})}`, r: "On multiplie en haut et en bas par la quantité conjuguée : $(a - b)(a + b) = a^2 - b^2$." },
           { tex: `= \\dfrac{${xr}}{(${xr})(${rac} + ${c})} = \\dfrac{1}{${rac} + ${c}}`, r: "On simplifie par $" + xr + "$." },
@@ -213,7 +222,7 @@ export const EXERCICES = [
     titre: "Une limite en une valeur interdite",
     niveau: 2,
     capacites: CAP_ASY,
-    erreurs: ["signe du côté ignoré", "forme déterminée jugée indéterminée", "asymptote verticale écrite y = a", "asymptote verticale refusée : limites différentes de chaque côté", "asymptote horizontale écrite x = α", "asymptote horizontale écrite y = a"],
+    erreurs: ["signe du côté ignoré", "forme déterminée jugée indéterminée", "asymptote verticale écrite y = a", "asymptote verticale refusée : limites différentes de chaque côté", "asymptote verticale refusée : limite jugée inexistante", "asymptote horizontale écrite x = α", "asymptote horizontale écrite y = a"],
     gen(h) {
       let a, al, be;
       do { a = h.int(-4, 4); al = h.pick([-3, -2, -1, 1, 2, 3]); be = h.int(-9, 9); } while (al * a + be === 0 || a === al || be === 0);
@@ -230,6 +239,7 @@ export const EXERCICES = [
         { t: `la droite d’équation $x = ${a}$ est asymptote à la courbe $(C)$`, ok: true },
         { t: `la droite d’équation $y = ${a}$ est asymptote à la courbe $(C)$`, fb: `Tu as écrit l’asymptote comme une droite horizontale. Une limite infinie en ${mn(a)} donne une asymptote verticale, d’équation $x = ${a}$.`, erreur: "asymptote verticale écrite y = a" },
         { t: "aucune asymptote : les limites à gauche et à droite diffèrent", fb: "Tu as cru qu’il faut la même limite des deux côtés. Une limite infinie d’un seul côté suffit pour l’asymptote verticale.", erreur: "asymptote verticale refusée : limites différentes de chaque côté" },
+        { t: `aucune asymptote : la limite en ${mn(a)} n’existe pas`, fb: `Tu as cru que la limite n’existe pas. Elle existe : le numérateur tend vers $${N}$, un nombre non nul, et le dénominateur vers 0 ; c’est un infini, qui donne une asymptote verticale.`, erreur: "asymptote verticale refusée : limite jugée inexistante" },
       ]);
       const q3 = sansDoublon([
         { t: `la droite d’équation $y = ${al}$`, ok: true },
@@ -314,8 +324,8 @@ export const EXERCICES = [
         { v: 0, fb: "Tu as lu « 0/0 » comme 0. Ce n’est pas une valeur : on simplifie par $x$ (pour $x > 0$).", erreur: "« 0/0 » prise pour 0" },
         { v: q, fb: `Tu as perdu le facteur ${r} du dénominateur en simplifiant : $\\dfrac{x(${poly([p, q])})}{${r}x} = \\dfrac{${poly([p, q])}}{${r}}$.`, erreur: "simplification incomplète" },
       ]);
-      const num = `x(${poly([p, q])})`;
-      const questions = [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to 0^{+}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la limite à droite d’un quotient « 0/0 »", reponse: lim, tol: TOL, indice: "Pour $x > 0$, simplifie par $x$.", pieges: ps }];
+      const num = poly([p, q, 0]);
+      const questions = [{ type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to 0^{+}} f(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la limite à droite d’un quotient « 0/0 »", reponse: lim, tol: TOL, indice: "Pour $x > 0$, mets $x$ en facteur en haut, puis simplifie par $x$.", pieges: ps }];
       if (mode === "diff") {
         questions.push({ type: "qcm", q: "Etudier la continuité à droite de $f$ au point $0$ : que conclure ?", sujet: "comparer la limite et la valeur", options: h.melange(sansDoublon([
           { t: "$f$ n’est pas continue à droite au point $0$ : la limite à droite est différente de $f(0)$", ok: true },
@@ -334,7 +344,7 @@ export const EXERCICES = [
         enonce: `<p>Soit $f$ la fonction définie sur ${mode === "cherche" ? "$]0, +\\infty[$" : "$[0, +\\infty[$"} par ${mode === "cherche" ? "" : `$f(0) = ${c}$ et `}$f(x) = \\dfrac{${num}}{${r}x}$ si $x > 0$.</p>${mode === "cherche" ? "<p>On prolonge $f$ en $0$ : on cherche la valeur de $f(0)$ pour que $f$ soit continue à droite au point $0$.</p>" : ""}`,
         questions,
         correction: [
-          { tex: `f(x) = \\dfrac{x(${poly([p, q])})}{${r}x} = \\dfrac{${poly([p, q])}}{${r}}`, r: "Pour $x > 0$, on simplifie par $x$." },
+          { tex: `f(x) = \\dfrac{${num}}{${r}x} = \\dfrac{x(${poly([p, q])})}{${r}x} = \\dfrac{${poly([p, q])}}{${r}}`, r: "Pour $x > 0$, on met $x$ en facteur en haut, puis on simplifie par $x$." },
           { tex: `\\lim_{x \\to 0^{+}} f(x) = \\dfrac{${q}}{${r}} = ${nb(lim)}`, r: "On remplace $x$ par 0." },
           { t: mode === "diff" ? `Comme $f(0) = ${c} \\neq ${nb(lim)}$, $f$ n’est pas continue à droite au point $0$.` : mode === "egal" ? `Comme $f(0) = ${c}$ est égal à la limite à droite, $f$ est continue à droite au point $0$.` : `Pour que $f$ soit continue à droite au point $0$, il faut $f(0) = ${nb(lim)}$.` },
         ],
@@ -395,10 +405,10 @@ export const EXERCICES = [
       return {
         enonce: `<p>On ne connaît pas la fonction $f$. On sait seulement que, pour tout $x \\geq 1$ : $${bas} \\leq f(x) \\leq ${haut}$.</p>`,
         questions: [{ type: "qcm", q: "Que peut-on dire de $f(x)$ quand $x$ tend vers $+\\infty$ ?", sujet: "le théorème d’encadrement, avec une borne qui tend vers 0", options: h.melange(sansDoublon(diff ? [
-          { t: "on ne peut pas conclure : les deux bornes n’ont pas la même limite", ok: true },
+          { t: "on ne peut pas conclure", ok: true },
           { t: "$f(x)$ tend vers $0$", fb: "Tu as retenu la limite d’une seule borne, celle de gauche. Pour conclure, il faut que les deux bornes aient la même limite : ici, 0 et 1.", erreur: "la limite d’une seule borne retenue" },
           { t: "$f(x)$ tend vers $1$", fb: "Tu as retenu la limite d’une seule borne, celle de droite. Pour conclure, il faut que les deux bornes aient la même limite : ici, 0 et 1.", erreur: "la limite d’une seule borne retenue" },
-          { t: "$f$ est bornée, mais n’a pas de limite", fb: "Tu as lu l’encadrement comme une preuve qu’il n’y a pas de limite. Il ne dit pas cela : $f$ peut avoir une limite entre 0 et 1, ou ne pas en avoir. On ne peut pas conclure.", erreur: "encadrer pris pour borner" },
+          { t: "$f$ est bornée, sans limite", fb: "Tu as lu l’encadrement comme une preuve qu’il n’y a pas de limite. Il ne dit pas cela : $f$ peut avoir une limite entre 0 et 1, ou ne pas en avoir. On ne peut pas conclure.", erreur: "encadrer pris pour borner" },
         ] : [
           { t: "$f(x)$ tend vers $0$", ok: true },
           { t: "$f$ est bornée, mais n’a pas de limite", fb: "Tu as lu l’encadrement comme une simple borne. Les deux bornes tendent vers 0 : elles coincent $f$.", erreur: "encadrer pris pour borner" },
@@ -468,7 +478,7 @@ export const EXERCICES = [
         questions: [
           { type: "nombre", q: "Calculer $\\displaystyle\\lim_{x \\to +\\infty} h(x)$ (valeur exacte ou approchée à $0{,}01$ près).", sujet: "la limite à l’infini d’un quotient de polynômes", reponse: linf, tol: TOL, indice: "Mets le terme de plus haut degré en facteur en haut et en bas.", pieges: ps1 },
           { type: "qcm", q: "Interpréter géométriquement ce résultat : que peut-on dire de la courbe $(C)$ de $h$ ?", sujet: "l’asymptote horizontale", options: h.melange(q1b) },
-          { type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${a}^{+}} h(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la limite à droite d’un quotient « 0/0 »", reponse: L, tol: TOL, indice: `${a} annule le haut et le bas : mets $${pf(a)}$ en facteur des deux.`, pieges: ps2 },
+          { type: "nombre", q: `Calculer $\\displaystyle\\lim_{x \\to ${a}^{+}} h(x)$ (valeur exacte ou approchée à $0{,}01$ près).`, sujet: "la limite à droite d’un quotient « 0/0 »", reponse: L, tol: TOL, indice: `${mn(a)} annule le haut et le bas : mets $${pf(a)}$ en facteur des deux.`, pieges: ps2 },
           q3,
         ],
         correction: [

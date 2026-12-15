@@ -261,3 +261,39 @@ Reprise des points laissés par la vérification du tour 2 (commit de départ 49
 - Largeurs intermédiaires, voix, thème clair au téléphone, cartes de mots.
 - Le tirage d'exercice 4 à 390 px où le rayon est le plus grand n'a pas été regardé sur capture (vérifié par code, 200 tirages).
 - Le sous-titre « e^{iπ/4} et son conjugué » (titre de scène, hors halo) se lit encore un peu comme ϵ ; non touché.
+
+## Finitions du 11 décembre
+
+Le correcteur a travaillé dans sa copie (commit 55f26ee, sur 17f46d1). La séance de finitions a relu le diff puis l'a intégré sur `finitions/11-dec`. Elle a regardé la capture à 390 px de la correction de l'exercice 3 et refait le calcul du tirage 7018 : la pente de (AB) vaut 1/3, le milieu est I(−1/2 − 5/2 i), d'où E : y = −3x − 4, juste.
+
+**Points « à corriger » 1 à 30 du tour 1** : le correcteur les a revérifiés dans le code. Tous étaient déjà corrigés avant ce jour, sauf le leurre du point 26 :
+- **exercice 4, leurre r/|k|³** (« facteur divisé trois fois », peu naturel) : corrigé. Les deux leurres sont tirés parmi quatre erreurs réelles : r non divisé, r·|k|, r/|k|², et une coordonnée du centre prise pour le rayon.
+- Sur 1 715 tirages avec un rayon à calculer, le bon rayon est le plus petit 666 fois, au milieu 636 fois et le plus grand 413 fois.
+
+**Points ouverts du tour 3**
+- **Sous-titre « e^{iπ/4} et son conjugué »**, dont le e se lisait comme ϵ : corrigé dans euler-somme et euler-diff. Le sous-titre devient « le point d'argument π/4 et son conjugué », sans exposant.
+
+**À discuter**
+- **1, 2, 3, 5, 6, 7, 8** : déjà corrigés avant ce jour.
+- **4** : déjà corrigé ; la ligne dit « Tes trois questions du cœur de la leçon ».
+- **9 (exercice 3)** : corrigé. La correction dérive maintenant l'équation de E avec les valeurs du tirage : pente de (AB), pente perpendiculaire, passage par I.
+  - Les cas d'une médiatrice verticale ou horizontale ont leur propre démarche.
+  - Plus aucun « |z − (0)| » sur 3 000 tirages.
+- **10 (exercice 1)** : corrigé pour le leurre. Le leurre de Q1 n'est plus la bonne réponse de Q2 que dans 49,7 % des tirages, contre 100 % avant. Le titre « Les formules d'Euler » est gardé, car le niveau 1 nomme la technique (en-tête du fichier).
+- **11 (exercice 5)** : corrigé. Le titre devient « Une valeur exacte tirée de deux écritures d'un même nombre » ; « √3 − 2 » était déjà en place.
+
+**Non corrigé, vu par le correcteur** : dans l'exercice 4 sans conjugué, un leurre peut être une fraction quand les autres options sont des entiers (indice de forme déjà présent avant).
+
+**Contrôles du correcteur sur 55f26ee**
+- `next build` : vert.
+- pilotes-parcours à 1280 et à 390 : 26/26 étapes, 0 défaut.
+- pilotes-fuites : 0 (plafond 0).
+- pilotes-regles : vert.
+- pilotes-exercices : 1 500 tirages, aucun défaut.
+- pilotes-exercices-captures : 0 défaut.
+- token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue `--strict`, typographie : verts.
+
+**Non vérifié**
+- L'exercice 4 sans conjugué en capture : prouvé par comptage seulement.
+- Le thème sombre.
+- Les largeurs intermédiaires.

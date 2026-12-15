@@ -1,6 +1,6 @@
 # État du projet
 
-> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04 ; dernière mise à jour : 11 décembre 2026.
+> **Une page, réécrite à chaque changement d'état** (règle 18). Dernière réécriture : 2026-12-04 ; dernière mise à jour : 14 décembre 2026.
 > Point d'archive avant l'allègement : commit `d3810007` (tout ce qui a été supprimé s'y lit avec
 > `git show d3810007:<chemin>`).
 
@@ -347,15 +347,27 @@ critique.
   ces PR sont fusionnées d'un bloc par la PR 54 ([ADR 0052](decisions/0052-decisions-du-11-decembre.md)). Leçon apprise : une correction de mise en page en défait souvent une autre
   (halo réduit pour un exposant, graduations alors traversées) ; la vérification de chaque tour l'a vu à chaque
   fois. Un redémarrage du conteneur vers minuit a coupé deux chaînes, relancées de zéro.
-- **11 décembre au soir : en cours** (à reprendre tel quel dans une séance neuve). (a) **Neon relit** : la file
-  vivante (`antigravity/file`, commit `d34c09b2`) n'a plus que le lot 9, onze relectures à l'aveugle (limites,
-  dérivation, tvi, complexes 2 et 3, Newton, évolution spontanée, cinétique, ondes progressives et périodiques,
-  équations différentielles), un rapport `neon-<route>.md` par PR `antigravity/relecture-<route>` ; lancé sur le
-  poste du propriétaire, tâche planifiée « BAC Neon » toutes les cinq heures. Chaque rapport se vérifie à la main
-  avant correction (ADR 0052). (b) **Trois séances filles** écrivent plan puis leçon par les chaînes `plan-lecon` et
-  `lecon` : `reciproque` (rapport 46), `modulation` (47), `complexes-4` (48) ; chacune rend une PR brouillon et
-  écrit à la séance principale. Ensuite, si l'usage le permet (remise à zéro hebdomadaire le 12 décembre vers
-  20 h UTC) : RLC forcé, points mineurs des rapports 39 à 45, corrections des relectures de Neon.
+- **12 au 14 décembre : l'intégrateur** (une séance fille, seule à fusionner dans la branche de travail ; coupée
+  par la limite de cinq heures le 12 vers 14 h UTC, relancée le 14 au soir). **Entré**, chaque fois par un commit
+  ordinaire de fusion, batterie verte, CI verte et captures à 390 px regardées :
+  `reciproque` (PR 63, `aa51683`, vingt-huitième leçon au format v3, 40 étapes) ; les finitions
+  du 11 décembre (PR 64, `ffa2053` : rapports 39 à 45, constats de Neon vérifiés et corrigés pour limites,
+  dérivation et TVI, d'où la fermeture des PR 60 à 62) ; les bilans à question neutre de dix leçons (PR 65,
+  `507c483`) ; `genetique-populations` (PR 66, `0e5a8af`, vingt-neuvième, Hardy-Weinberg, SVT et SM-A, 33 étapes, 5 gabarits ;
+  CI de sa branche lancée à la main, elle n'avait jamais tourné). **Neon** : la file (`antigravity/file`) a
+  reçu `genetique-populations` en ligne 13 du lot 9 ; les douze premières lignes sont faites (PR 60 à 62
+  traitées, PR 67 à 75 ouvertes). **Attend** : les PR 67 à 75 (rapports de Neon sur complexes-2 et 3, Newton,
+  évolution spontanée, cinétique, ondes progressives et périodiques, équations différentielles, reciproque), à
+  vérifier constat par constat par une séance de finitions, jamais fusionnées telles quelles ; les leçons en
+  cours dans d'autres séances filles, sans PR à ce jour (branches `lecon/` et `plan/` : complexes-4, modulation,
+  ln-fonction, lumière, mitose-adn, muscle, RLC forcé, primitives, respiration-fermentation, génie génétique,
+  biométrie, intégration par parties, mouvement plan). **Non vérifié** : la reprise de `reciproque` et le dernier
+  commit de `genetique-populations` n'ont pas été relus par un lecteur neuf ; aucune des quatre entrées n'a été vue
+  en thème sombre ni ses animations en mouvement par l'intégrateur ; les deux sujets 2026 de la génétique des
+  populations attendent leur second lecteur. Un point mineur relevé à l'intégration (exercice 2 a) de
+  `genetique-populations`, seule la bonne option écrivait p et q en romain) est corrigé par `c59adb1`. Leçon apprise : le garde de poussée
+  lit la tête du dépôt principal ; pour pousser la file de Neon, basculer le dépôt (détaché) sur le commit de la
+  file, batterie sur lui, pousser, revenir.
 - **Reste, dans l'ordre** : faire relire par Neon les leçons de la nuit (ADR 0052) ; écrire `complexes-4` (partie
   SM) ; les points « à discuter » des rapports 43 à 45 ; la partie 6 des équations
   différentielles ; relancer Neon (tnt-2, puis le lot 7) ; Newton (restes du rapport 39) ; corriger

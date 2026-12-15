@@ -32,7 +32,12 @@ import { EXERCICES as tvi } from "./tvi.js";
 import { EXERCICES as equationsDifferentielles } from "./equations-differentielles.js";
 import { EXERCICES as ondesProgressives } from "./ondes-progressives.js";
 import { EXERCICES as ondesPeriodiques } from "./ondes-periodiques.js";
+import { EXERCICES as modulation } from "./modulation.js";
+import { EXERCICES as rlcForce } from "./rlc-force.js";
 import { EXERCICES as reciproque } from "./reciproque.js";
+import { EXERCICES as genetiquePopulations } from "./genetique-populations.js";
+import { EXERCICES as lnFonction } from "./ln-fonction.js";
+import { EXERCICES as lumiere } from "./lumiere.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 
 export const CATALOGUE = {
@@ -63,7 +68,12 @@ export const CATALOGUE = {
   "equations-differentielles": equationsDifferentielles,
   "ondes-progressives": ondesProgressives,
   "ondes-periodiques": ondesPeriodiques,
+  modulation,
+  "rlc-force": rlcForce,
   reciproque,
+  "genetique-populations": genetiquePopulations,
+  "ln-fonction": lnFonction,
+  lumiere,
   "mouvement-plan": mouvementPlan,
 };
 

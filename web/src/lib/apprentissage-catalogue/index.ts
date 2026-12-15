@@ -34,7 +34,12 @@ import { TVI } from "./tvi";
 import { EQUATIONS_DIFFERENTIELLES } from "./equations-differentielles";
 import { ONDES_PROGRESSIVES } from "./ondes-progressives";
 import { ONDES_PERIODIQUES } from "./ondes-periodiques";
+import { MODULATION } from "./modulation";
+import { RLC_FORCE } from "./rlc-force";
 import { RECIPROQUE } from "./reciproque";
+import { GENETIQUE_POPULATIONS } from "./genetique-populations";
+import { LN_FONCTION } from "./ln-fonction";
+import { LUMIERE } from "./lumiere";
 import { MOUVEMENT_PLAN } from "./mouvement-plan";
 
 export const LECONS: CatalogueLecon[] = [
@@ -65,7 +70,12 @@ export const LECONS: CatalogueLecon[] = [
   EQUATIONS_DIFFERENTIELLES,
   ONDES_PROGRESSIVES,
   ONDES_PERIODIQUES,
+  MODULATION,
+  RLC_FORCE,
   RECIPROQUE,
+  GENETIQUE_POPULATIONS,
+  LN_FONCTION,
+  LUMIERE,
   MOUVEMENT_PLAN,
 ];
 
