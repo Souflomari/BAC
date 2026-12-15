@@ -74,7 +74,7 @@ function jeuTir(ctx, O, D) {
         fleche(t.g19, "ink", 5).set(130, 380, 166, 380, 11); fleche(t.g19, "ink", 5).set(130, 380, 130, 344, 11);
         lab(t.g19, 316, 366, "*x*", "nw-l s-ink", "start", 24); lab(t.g19, 142, 236, "*y*", "nw-l s-ink", "start", 24);
         lab(t.g19, 148, 406, "*i⃗*_{1}", "nw-l s-ink", "start", 22); lab(t.g19, 98, 358, "*j⃗*_{1}", "nw-l s-ink", "end", 22);
-        lab(t.g19, 118, 366, "C", "nw-g s-ink", "end", 28);
+        lab(t.g19, 116, 416, "C", "nw-g s-ink", "start", 28);
         E("rect", { x: 610, y: 416, width: 290, height: 9, rx: 3, class: "s-dim" }, t.g19);
         lab(t.g19, 916, 430, "(π)", "nw-l s-ink", "start", 24);
         t.g19.P = E("circle", { r: 8, class: "s-ink" }, t.g19);
@@ -85,8 +85,8 @@ function jeuTir(ctx, O, D) {
         const k = 42, X0 = 70, Y0 = 500, Xf = X0 + S23.D * k, Xe = X0 + (S23.D + S23.d) * k, Xc = X0 + 0.73 * k, Ya = Y0 - S23.h * k;
         L(t.g23, "k-ink", 3, X0 - 20, Y0, 950, Y0);
         fleche(t.g23, "ink", 3).set(X0, Y0, X0, 300, 14); fleche(t.g23, "ink", 3).set(900, Y0, 956, Y0, 14);
-        fleche(t.g23, "ink", 5).set(X0, Y0, X0 + 26, Y0, 9); fleche(t.g23, "ink", 5).set(X0, Y0, X0, Y0 - 26, 9);
-        lab(t.g23, X0 + 12, Y0 + 30, "*i⃗*", "nw-l s-ink", "start", 22); lab(t.g23, X0 + 14, Y0 - 24, "*j⃗*", "nw-l s-ink", "start", 22);
+        fleche(t.g23, "ink", 5).set(X0, Y0, X0 + 21, Y0, 9); fleche(t.g23, "ink", 5).set(X0, Y0, X0, Y0 - 21, 9);
+        lab(t.g23, X0 + 8, Y0 + 38, "*i⃗*", "nw-l s-ink", "middle", 22); lab(t.g23, X0 - 10, Y0 - 14, "*j⃗*", "nw-l s-ink", "end", 22);
         lab(t.g23, 964, Y0 - 10, "*x*", "nw-l s-ink", "end", 24); lab(t.g23, X0 + 12, 308, "*y*", "nw-l s-ink", "start", 24);
         lab(t.g23, X0 - 22, Y0 + 28, "O", "nw-l s-ink", "end", 24);
         E("circle", { cx: X0, cy: Ya, r: 8, class: "s-ink" }, t.g23); lab(t.g23, X0 + 16, Ya + 36, "A", "nw-g s-ink", "start", 28);
@@ -227,7 +227,7 @@ function jeuTir(ctx, O, D) {
       }
 
       /* les points, les ombres, les liens */
-      const vsl0 = String(p.vs || "").split(""), garde = (i) => !(tab && (p.vv > 0.01 || p.dv > 0.01)) || vsl0.includes(String(i));
+      const garde = () => !(tab && (p.vv > 0.01 || p.dv > 0.01));   // un vecteur montré porte déjà son nom vᵢ : les noms Mᵢ s'effacent
       const kM = (i) => { const [x, y] = m.pos(i * tau); return [X(x), Y(y)]; };
       for (let i = 0; i < NP; i++) {
         const ok = i <= NT;
@@ -238,7 +238,7 @@ function jeuTir(ctx, O, D) {
         /* la balle lâchée (ronds creux, à la verticale du bord), et la copie lourde (m2) sous les points de la balle lancée */
         setC(t.dots2[i], X(0), y); t.dots2[i].style.opacity = tab && p.b2 ? vis : 0;
         setC(t.dots3[i], x, y); t.dots3[i].style.opacity = p.m2 ? vis : 0;
-        setT(t.ml[i], x, y - 24); t.ml[i].style.opacity = tab && i % 2 === 0 && vis > 0.97 && garde(i) ? 1 : 0;
+        setT(t.ml[i], x, y - 24); t.ml[i].style.opacity = tab && i % 2 === 0 && vis > 0.97 && garde() ? 1 : 0;
         /* trait entre les deux balles à chaque éclair */
         t.lien[i].setAttribute("x1", X(0)); t.lien[i].setAttribute("x2", x); t.lien[i].setAttribute("y1", y); t.lien[i].setAttribute("y2", y);
         t.lien[i].style.opacity = tab && p.b2 ? p.lien * vis * (i > 0 ? 1 : 0) : 0;
@@ -312,9 +312,10 @@ function jeuTir(ctx, O, D) {
       {
         const a = (p.al * Math.PI) / 180, [sx, sy] = dep, L0 = p.v0 * kv, ex = sx + L0 * Math.cos(a), ey = sy - L0 * Math.sin(a);
         const o = ou(p.v0a) * (dc === "table" ? 0 : 1);
-        t.v0.set(sx, sy, sx + (ex - sx) * o, sy + (ey - sy) * o, 13); t.v0.g.style.opacity = o;
-        t.v0.ln.setAttribute("stroke-width", dc === "19n" || dc === "23r" ? 7 : 4);
-        setFx(t.v0l, p.vlab); setT(t.v0l, ex + 10, ey - 6); t.v0l.style.opacity = o > 0.97 ? 1 : 0;
+        const fig = dc === "19n" || dc === "23r";
+        t.v0.set(sx, sy, sx + (ex - sx) * o, sy + (ey - sy) * o, fig ? 20 : 13); t.v0.g.style.opacity = o;
+        t.v0.ln.setAttribute("stroke-width", fig ? 7 : 4);
+        setFx(t.v0l, p.vlab); t.v0l.setAttribute("text-anchor", fig ? "end" : "start"); setT(t.v0l, fig ? ex - 6 : ex + 10, fig ? ey - 28 : ey - 6); t.v0l.style.opacity = o > 0.97 ? 1 : 0;
         const ra = Math.min(60, L0 * 0.55), pa = [];
         for (let i = 0; i <= 14; i++) { const u = (a * i) / 14; pa.push([sx + ra * Math.cos(u), sy - ra * Math.sin(u)]); }
         t.arc.setAttribute("d", ptsPath(pa)); t.arc.style.opacity = ou(p.ang) * (a > 0.03 ? 1 : 0);

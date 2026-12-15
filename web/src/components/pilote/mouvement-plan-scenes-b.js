@@ -47,7 +47,7 @@ export function scenesB(ctx, O) {
       this.tri = E("g", {}, g);
       dash(this.tri, B.X(0), B.Y(GR.vy0), B.X(GR_T0), B.Y(GR.vy0)); dash(this.tri, B.X(GR_T0), B.Y(GR.vy0), B.X(GR_T0), B.Y(0));
       lab(this.tri, B.X(GR_T0 / 2), B.Y(GR.vy0) - 14, `Δ*t* = ${fr(GR_T0, 1)} s`, "nw-l s-ink", "middle", 24);
-      lab(this.tri, B.X(GR_T0) - 14, B.Y(GR.vy0 * 0.72) + 8, `Δ*v*_{y} = ${fr(-GR.vy0, 0)} m·s^{−1}`, "nw-l s-ink", "end", 24);
+      lab(this.tri, B.X(GR_T0) - 14, B.Y(GR.vy0 * 0.87) + 8, `Δ*v*_{y} = ${fr(-GR.vy0, 0)} m·s^{−1}`, "nw-l s-ink", "end", 24);
       this.lect = lab(g, 500, 668, "", "nw-g s-ink", "middle", 28);
     },
     render() {

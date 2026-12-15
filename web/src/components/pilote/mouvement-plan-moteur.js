@@ -491,7 +491,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: {
           tex: [[tx`y=-\dfrac{1}{2}\dfrac{g}{(V_0\cos\alpha)^2}\,x^2`, "y = −½·g/(V₀·cos α)²·x²"], [tx`{}+(\tan\alpha)\,x+h`, "+ (tan α)·x + h"]],
-          html: `<p>Question 2 (${b23[1]} pt) : « Déduire que l’équation de la trajectoire du mouvement de G s’écrit : » y = … (la formule ci-dessus). On remplace <i>t</i> = <i>x</i>/(<i>V</i><sub>0</sub>·cos α) : le + <i>h</i> reste.</p>`,
+          html: `<p>Question 2 (${b23[1]} pt) : « Déduire que l’équation de la trajectoire du mouvement de G s’écrit : y = −½ g/(V_0 cosα)² x² + (tanα).x + h. » On remplace <i>t</i> = <i>x</i>/(<i>V</i><sub>0</sub>·cos α) : le + <i>h</i> reste.</p>`,
         },
       } },
     { cle: "bac2-a", beat: 9, scene: "mobile", set: TQ({ decor: "23r", v0: S23.V0, al: S23.al, h: S23.h, v0a: 1, ang: 1, vlab: "*V⃗*_{0}", tit: "Sujet 2023 R, question 3", sub: `*D* = ${s23D} m · *H*_{f} = ${s23Hf} m` }), sujet: "y(D) avec le cos² et le signe",
