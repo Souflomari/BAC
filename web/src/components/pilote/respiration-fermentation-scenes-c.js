@@ -46,13 +46,18 @@ export function scenesC(ctx, O) {
       fx(D, 462, 148, "Mitochondrie", "t-lab2 s-ink", "start", 19);
       fx(D, 462, 186, `${d1.hyalo[4]} → ${d1.mito.acetyl}`, "t-lab s-ink", "start", 17);
       fx(D, 462, 212, `libère ${d1.mito.decarb.co2} et produit ${d1.mito.decarb.nadh}`, "t-lab s-ink", "start", 17);
-      E("circle", { cx: 545, cy: 330, r: 60, class: "s-bg k-ink", "stroke-width": 4 }, D); fx(D, 545, 326, "Cycle de", "t-lab s-ink", "middle", 17); fx(D, 545, 348, "Krebs", "t-lab s-ink", "middle", 17);
-      // les produits du cycle sortent du cycle ; seuls (NADH, H⁺) et FADH₂ vont vers le cadre « Phosphorylation oxydative »
-      E("rect", { x: 768, y: 236, width: 178, height: 110, rx: 8, class: "s-bg k-ink", "stroke-width": 3 }, D);
-      fx(D, 857, 286, "Phosphorylation", "t-lab2 s-ink", "middle", 16); fx(D, 857, 310, "oxydative", "t-lab2 s-ink", "middle", 16);
-      fleche(D, 605, 318, 622, 290);
-      [d1.mito.cycle.nadh, d1.mito.cycle.fadh, d1.mito.cycle.atp, d1.mito.cycle.co2].forEach((t, i) => fx(D, 626, 262 + i * 28, t, "t-lab s-ink", "start", 18));
-      fleche(D, 748, 256, 764, 266); fleche(D, 748, 284, 764, 294);
+      E("circle", { cx: 545, cy: 335, r: 70, class: "s-bg k-ink", "stroke-width": 4 }, D); fx(D, 545, 331, "Cycle de", "t-lab s-ink", "middle", 17); fx(D, 545, 353, "Krebs", "t-lab s-ink", "middle", 17);
+      // au téléphone le texte grossit (11 px réels au moins) : le cadre « Phosphorylation oxydative » est assez large pour « Phosphorylation » sur une ligne,
+      // posé sous les produits, hors du trajet des flèches ; le document tient au-dessus de la zone de copie (y ≤ 424)
+      // le cycle forme aussi de l'ATP et du CO₂ (rangée du haut, flèche depuis le cycle) ; (NADH, H⁺) et FADH₂ en dessous
+      fx(D, 470, 250, d1.mito.cycle.atp, "t-lab s-ink", "start", 18); fx(D, 598, 250, d1.mito.cycle.co2, "t-lab s-ink", "start", 18);
+      fleche(D, 576, 270, 576, 257);
+      fx(D, 642, 296, d1.mito.cycle.nadh, "t-lab s-ink", "start", 18); fx(D, 642, 330, d1.mito.cycle.fadh, "t-lab s-ink", "start", 18);
+      fleche(D, 616, 322, 636, 305);
+      ln(D, "k-ink", 3, { x1: 770, y1: 324, x2: 850, y2: 324 }); ln(D, "k-ink", 3, { x1: 830, y1: 290, x2: 850, y2: 290 });
+      fleche(D, 850, 290, 850, 348);
+      E("rect", { x: 640, y: 348, width: 300, height: 74, rx: 8, class: "s-bg k-ink", "stroke-width": 3 }, D);
+      fx(D, 790, 376, "Phosphorylation", "t-lab2 s-ink", "middle", 16); fx(D, 790, 408, "oxydative", "t-lab2 s-ink", "middle", 16);
       /* le document 3 de NS 34F 2024 : deux histogrammes */
       const H = (this.D3 = E("g", {}, g));
       const barres = (x0, titreG, bornes, graduations, vals, unite) => {
@@ -68,12 +73,12 @@ export function scenesC(ctx, O) {
       const M = (this.D4 = E("g", {}, g));
       E("rect", { x: 60, y: 255, width: 880, height: 40, class: "cell" }, M);
       fx(M, 70, 168, "Espace inter-membranaire", "t-lab2 s-ink", "start", 18); fx(M, 70, 420, "Matrice", "t-lab2 s-ink", "start", 18); fx(M, 930, 246, "Membrane interne", "t-lab s-dim", "end", 16);
-      const cx = { c1: 160, c2: 232, c3: 360, c4: 490, ucp: 640, syn: 790 };
+      const cx = { c1: 160, c2: 232, c3: 360, c4: 510, ucp: 650, syn: 790 };
       [["c1", "C_{I}", 50, 232, 86], ["c2", "C_{II}", 34, 272, 46], ["c3", "C_{III}", 54, 232, 86], ["c4", "C_{IV}", 54, 232, 86]].forEach(([id, nom, w, y0, h]) => { E("rect", { x: cx[id] - w / 2, y: y0, width: w, height: h, rx: 7, class: "s-bg k-ink", "stroke-width": 3.5 }, M); fx(M, cx[id], y0 + h / 2 + 6, nom, "t-lab2 s-ink", "middle", 15); });
       E("circle", { cx: 296, cy: 275, r: 15, class: "s-bg k-ink", "stroke-width": 3 }, M); fx(M, 296, 281, "Q", "t-lab2 s-ink", "middle", 16);
-      E("circle", { cx: 425, cy: 275, r: 24, class: "s-bg k-ink", "stroke-width": 3 }, M); fx(M, 425, 281, "Cyt.c", "t-lab s-ink", "middle", 14);
-      [[185, 248, 282, 268], [250, 296, 284, 282], [311, 275, 333, 275], [387, 275, 398, 275], [452, 275, 463, 275]].forEach(([a, b, c, d]) => fleche(M, a, b, c, d, "k-a", "s-a"));
-      fx(M, 160, 350, "NADH,H^{+} → NAD^{+}", "t-lab s-ink", "middle", 15); fx(M, 232, 380, "FADH_{2} → FAD", "t-lab s-ink", "middle", 15); fx(M, 490, 350, "½ O_{2} → H_{2}O", "t-lab s-ink", "middle", 15);
+      E("circle", { cx: 435, cy: 275, r: 28, class: "s-bg k-ink", "stroke-width": 3 }, M); fx(M, 435, 282, "c", "t-lab s-ink", "middle", 16); fx(M, 435, 243, "Cyt", "t-lab s-dim", "middle", 14);
+      [[185, 248, 278, 267], [250, 296, 281, 283], [311, 275, 333, 275], [387, 275, 405, 275], [463, 275, 481, 275]].forEach(([a, b, c, d]) => fleche(M, a, b, c, d, "k-a", "s-a"));
+      fx(M, 160, 350, "NADH,H^{+} → NAD^{+}", "t-lab s-ink", "middle", 15); fx(M, 232, 380, "FADH_{2} → FAD", "t-lab s-ink", "middle", 15); fx(M, cx.c4, 350, "½ O_{2} → H_{2}O", "t-lab s-ink", "middle", 15);
       [cx.c1, cx.c3, cx.c4].forEach((x) => { fleche(M, x, 228, x, 200, "k-a", "s-a"); fx(M, x + 18, 214, "H^{+}", "t-lab s-a", "start", 16); });
       E("path", { d: `M${cx.ucp - 22} 232 L${cx.ucp + 22} 232 L${cx.ucp + 14} 318 L${cx.ucp - 14} 318 Z`, class: "s-ink" }, M); fx(M, cx.ucp, 350, "UCP", "t-lab2 s-ink", "middle", 18);
       E("rect", { x: cx.syn - 8, y: 288, width: 16, height: 30, class: "s-bg k-ink", "stroke-width": 3 }, M); E("circle", { cx: cx.syn, cy: 342, r: 28, class: "s-bg k-ink", "stroke-width": 3.5 }, M);
@@ -119,10 +124,14 @@ export function scenesC(ctx, O) {
       E("rect", { x: 190, y: 460, width: 620, height: 110, rx: 10, class: "s-bg k-a", "stroke-width": 3.5 }, this.pont);
       fx(this.pont, 500, 510, "Une fibre musculaire qui se contracte", "t-lab2 s-ink", "middle", 21); fx(this.pont, 500, 545, "lequel des deux chemins prend-elle ?", "t-lab2 s-a", "middle", 21);
       this.tt = fx(g, 90, 96, "Ce que tu as compris", "t-titre s-ink", "start");
+      // chaque ligne du bilan passe à la ligne dans la scène (au téléphone le texte grossit) ; la hauteur d'un bloc suit son nombre de lignes
+      let y = 156;
       this.items = FIN.map((l, i) => {
-        const gg = E("g", {}, g), y = 170 + i * 100;
-        E("text", { x: 90, y: y + 14, class: "t-cle s-ink", text: String(i + 1) }, gg);
-        fx(gg, 140, y, l[0], i === FIN.length - 1 ? "t-lab2 s-a" : "t-lab2 s-ink", "start"); fx(gg, 140, y + 32, l[1], "t-lab2 s-dim rf-fin2", "start");
+        const gg = E("g", {}, g), t = coupe(l[0], 44), u = coupe(l[1], 52), y0 = y;
+        E("text", { x: 90, y: y0 + 8, class: "t-cle s-ink", text: String(i + 1) }, gg);
+        t.forEach((q, j) => fx(gg, 140, y0 + j * 34, q, i === FIN.length - 1 ? "t-lab2 s-a" : "t-lab2 s-ink", "start"));
+        u.forEach((q, j) => fx(gg, 140, y0 + (t.length + j) * 34 + 2, q, "t-lab2 s-dim rf-fin2", "start"));
+        y += (t.length + u.length) * 34 + 14;
         return gg;
       });
     },

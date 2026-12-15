@@ -85,3 +85,25 @@ Les chemins `/tmp/lecon-respiration-fermentation/...` sont ceux des captures du 
 
 Écran : douze bandes d'animation seulement ; captures 390 de 05, 10, 13, 17, 21, 30, 31, 35 seulement (pleine page : recouvrements de barres fixes probablement dus à la capture) ; thème sombre à 1280 non vu ; gestes de exao-pente, ultra, synthese non essayés à tort ; erreurs volontaires à 1280 seulement ; clavier et voix non testés. Rendu à l'écran non vu pour `ultra` et exercice 6 (géométrie recalculée). Moteur commun noyau.js non lu. Faits sourcés ailleurs non recontrôlés (2 860 kJ, 30,5 kJ, 1 000 à 1 500 fois par jour, 1857 Pasteur, 1933 et 1938 dinitrophénol, Nobel de Mitchell 1978). Citations des sujets comparées seulement à docs/sujets/svt/energie.md. Fichiers non lus : content/svt/liberation-energie-matiere-organique/lesson.md, web/src/lib/apprentissage-catalogue/respiration-fermentation.ts, référentiel svt-pc. Exercices : tirages non lancés en masse pour les collisions ; exercice 3 vérifié en arithmétique seulement ; rendu KaTeX de `tex` (exercice 2), mise en page téléphone, contraste, accord avec la leçon, saisie de « 0 » non vérifiés.
 Recalculé et juste : glycolyse 2 ATP / 2 RH₂ ; matrice 6 CO₂, 2 ATP, 10 RH₂ ; chaîne 34 ; total 38 ; NS 32F = 30 ; rendements 40,5 % et 2,1 % ; tableau ExAO ; équations ; citations NR 32F, NR 34F, RR 34F conformes. `pilotes-exercices.mjs --tirages 500` : aucun défaut.
+
+## Vérification, tour 1
+
+Points repris de la relecture du tour 2 (0 bloquant, 8 à corriger, 7 à discuter). Corrections faites sur la copie `lecon/respiration-fermentation`, par-dessus `5fd4297e`.
+
+### À corriger
+
+- **bac-doc, bac-q1, bac-q3 (document 1 au téléphone)** : corrigé. Le cadre « Phosphorylation oxydative » est posé sous les produits, large de 300 unités ; « Phosphorylation » tient sur une ligne ; les flèches de (NADH, H⁺) et FADH₂ passent à droite du texte et ne traversent plus le cadre. Le cercle du cycle est agrandi (« Cycle de » ne touche plus le bord) ; ATP et CO₂ forment une rangée au-dessus du cycle. Tout reste au-dessus de la zone de copie (y ≤ 424), sans quoi la zone de copie recouvre le cadre.
+- **fin** : corrigé. Les lignes passent à la ligne dans la scène, avec un interligne qui tient au téléphone. La ligne 3 est coupée en titre (« Percer la membrane : de la chaleur. ») et sous-ligne (« Bloquer la chaîne : la consommation d’O₂ et l’ATP mitochondrial s’arrêtent. »). La phrase « L’ATP n’est pas une réserve : il est refait sans cesse » est retirée du bilan : elle ne tenait plus dans la page au téléphone (l’étape pari-cyanure la dit déjà, et la fiche ATP).
+- **synthese** : corrigé. Le bloc RH₂ passe au-dessus du bloc de Krebs ; plus aucune flèche ne se croise. La flèche RH₂ → chaîne descend à droite du bloc de Krebs.
+- **v-savoir** : corrigé. Le sous-titre change sur une trame à part, après le zoom (« dans une cellule » une fois la cellule posée, « dans une mitochondrie » une fois la mitochondrie posée). Le jeton reste sur la mitochondrie où finit le trajet B pendant le zoom, puis part de là (ROUTE_C part de [600, 335]).
+- **exao-sans-o2** : corrigé. L’étiquette « CO₂ » est sous sa courbe ; la note devient « aucun apport d’O₂ » (elle ne sort plus du cadre au téléphone).
+- **pari-fuite** (et pari-cyanure, pari-sans-o2, rappel, qui partagent la scène) : corrigé. Les légendes sont à la même hauteur, centrées sous leur jauge ; « ATP cellule » passe sur deux lignes.
+- **bac-2-q3** : corrigé. Le cercle du cytochrome est plus grand, son nom est « c » dans le cercle et « Cyt » au-dessus ; les complexes sont écartés ; les flèches s’arrêtent au bord du cercle Q.
+- **exercice 1** : corrigé. Le retour du leurre « la levure s’arrête » écrit le nombre d’ATP calculé (`fermentation(1, "alc").atp`).
+
+### À discuter
+
+- **exao-sans-o2, « maintenant fermé »** : traité. Le texte dit « Un autre bioréacteur, fermé : l’O₂ n’y est pas renouvelé. »
+- **bac-doc, leurre « glycolyse comprise »** : traité. « compter toute la dégradation du glucose, glycolyse comprise ».
+- **exao-sans-o2, étiquette « éthanol »** : traité. Elle apparaît quand la courbe en tirets a commencé (e > 0,15).
+- Non traités (ce ne sont pas des réponses lisibles avant leur question) : bac-doc sous le pli, ultra (repère 5 et titre de l’encart), fermentation-role, pari-sans-o2.

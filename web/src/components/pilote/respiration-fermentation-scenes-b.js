@@ -52,7 +52,7 @@ export function scenesB(ctx, O) {
   const POS6 = [ell(MC.cx, MC.cy, MC.rx, MC.ry, 205), ell(MC.cx, MC.cy, MC.rx - 38, MC.ry - 38, 158), null, [MC.cx - 60, MC.cy + 10], ell(MC.cx, MC.cy, MC.rx - 19, MC.ry - 19, 322), [820, 405]];
   const SLOTS = {
     gly: [90, 190, 210, 60], pyr: [90, 320, 210, 60], fer: [90, 470, 210, 60],
-    kre: [520, 190, 250, 70], rh2: [520, 310, 250, 56], cha: [520, 410, 250, 56], syn: [520, 510, 250, 56], o2: [790, 410, 110, 56],
+    rh2: [520, 190, 250, 56], kre: [550, 300, 190, 70], cha: [520, 410, 250, 56], syn: [520, 510, 250, 56], o2: [790, 410, 110, 56],
   };
   const ordre = BLOCS.map((b) => b.id);
   scene("schema", {
@@ -118,7 +118,9 @@ export function scenesB(ctx, O) {
         // le point de départ et d'arrivée : sur le bord le plus proche
         const ca = [A[0] + A[2] / 2, A[1] + A[3] / 2], cb = [B[0] + B[2] / 2, B[1] + B[3] / 2];
         const bord = (R, c, o) => { const dx = o[0] - c[0], dy = o[1] - c[1], k = Math.min(Math.abs(R[2] / 2 / (dx || 1e-9)), Math.abs(R[3] / 2 / (dy || 1e-9))); return [c[0] + dx * k, c[1] + dy * k]; };
-        const s0 = bord(A, ca, cb), s1 = bord(B, cb, ca);
+        let s0 = bord(A, ca, cb), s1 = bord(B, cb, ca);
+        // RH₂ est au-dessus du bloc de Krebs : sa flèche vers la chaîne descend à droite de ce bloc, sans le traverser ni croiser les autres
+        if (a === "rh2" && b === "cha") { const xr = SLOTS.kre[0] + SLOTS.kre[2] + 18; s0 = [xr, A[1] + A[3]]; s1 = [xr, B[1]]; }
         setL(L.l, s0[0], s0[1], s1[0] - (s1[0] - s0[0]) * 0.02, s1[1] - (s1[1] - s0[1]) * 0.02); setTete(L.h, s0[0], s0[1], s1[0], s1[1]);
         show(L.l, on ? 1 : 0); show(L.h, on ? 1 : 0);
       });
@@ -221,7 +223,7 @@ export function scenesB(ctx, O) {
       ln(this.rob, "k-ink", 5, { x1: 100, y1: 256, x2: 100, y2: 330 }); fx(this.rob, 100, 192, "glycolyse", "t-lab2 s-ink", "middle", 17);
       this.jr = jauge(g, 78, 340, 44, 190); fx(g, 100, 556, "R · RH_{2}", "t-lab2 s-ink", "middle", 17);
       this.sg = E("g", {}, g); this.js = jauge(this.sg, 190, 340, 44, 190, "s-bg", "s-a");
-      fx(this.sg, 212, 584, "ATP cellule", "t-lab2 s-ink", "middle", 17);
+      fx(this.sg, 212, 556, "ATP", "t-lab2 s-ink", "middle", 17); fx(this.sg, 212, 580, "cellule", "t-lab2 s-ink", "middle", 17);
       this.legS = fx(g, 40, 630, "", "t-tick s-dim", "start");
     },
     render() {

@@ -263,7 +263,7 @@ export const DOC3 = { temp: { cox: 38, wt: 37 }, ucp: { cox: 6, wt: 2 } };
 export const FIN = [
   ["Le glucose cède ses électrons.", "L’O₂ les reçoit au bout de la chaîne : c’est l’accepteur final."],
   ["Leur chute pompe les H⁺ hors de la matrice.", "Leur retour par la sphère pédonculée fait l’ATP."],
-  ["Percer la membrane : de la chaleur. Bloquer la chaîne : l’O₂ et l’ATP mitochondrial s’arrêtent.", "L’ATP n’est pas une réserve : il est refait sans cesse."],
+  ["Percer la membrane : de la chaleur.", "Bloquer la chaîne : la consommation d’O₂ et l’ATP mitochondrial s’arrêtent."],
   ["Sans O₂, la fermentation refait les R.", `La glycolyse continue : ${F1.atp} ATP par glucose.`],
   [`${R1.atp} ATP contre ${F1.atp} par glucose.`, "Le reste de l’énergie part en chaleur, ou reste dans les déchets organiques."],
 ];

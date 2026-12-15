@@ -74,7 +74,7 @@ const STEPS = [
 /* ===== 0. ce qu'il faut savoir ===== */
 { cle: "v-savoir", beat: 0, scene: "zoom", set: ZM({ z: 0, o2: 0, ti: "Le dioxygène que tu inspires", su: "le corps, vu de loin" }), sujet: "où le dioxygène est consommé",
   text: ["Tu inspires du dioxygène (O₂).", { t: "Où est-il consommé ?", fort: true }],
-  verifie: { reveal: [{ p: { o2: 1 }, d: 1300 }, { p: { o2: 2, z: 1, su: "dans une cellule" }, d: 1300 }, { p: { o2: 3, z: 2, su: "dans une mitochondrie" }, d: 1300 }],
+  verifie: { reveal: [{ p: { o2: 1 }, d: 1300 }, { p: { o2: 2, z: 1 }, d: 1300 }, { p: { su: "dans une cellule" }, d: 1 }, { p: { o2: 3, z: 2 }, d: 1300 }, { p: { su: "dans une mitochondrie" }, d: 1 }],
     apres: { html: "Les poumons apportent l’O₂, le sang le transporte, chaque cellule le consomme : c’est la [[respiration-cellulaire|respiration cellulaire]]." }, ...VF([
     ["dans chaque cellule, qui le consomme", true, "Oui : chaque cellule consomme l’O₂ pour libérer l’énergie de ses nutriments. Les poumons l’apportent, le sang le transporte."],
     ["dans les poumons, qui le consomment", false, "Tu as pris « respirer » pour « consommer ». Les poumons font passer l’O₂ de l’air au sang : ils ne sont pas le lieu où il est utilisé.", "Les poumons reçoivent l’air : qui utilise ensuite le dioxygène qu’ils passent au sang ?"],
@@ -101,7 +101,7 @@ const STEPS = [
 { cle: "exao-pente", beat: 2, scene: "courbe", set: CB({ jeu: "trace", c: 0, gh: 0, ech: -1, ligne: 0, mk: 0, ti: "Un tableau à représenter", su: "courbes modèles" }), ctl: "trace", need: () => S.tr.n >= TAB_O2.length, needLabel: "Place les cinq points", sujet: "représenter un tableau de mesures",
   text: [`On a relevé l’O₂ restant dans le bioréacteur toutes les ${EXAO.ech} min. Le tableau est à droite.`, { t: "Représente ce tableau : choisis l’échelle verticale, puis place les cinq points.", fort: true }] },
 { cle: "exao-sans-o2", beat: 2, scene: "courbe", set: CB({ jeu: "anaer", c: 1, et: 0, mk: 0, ti: "Le bioréacteur fermé", su: "courbes modèles" }), sujet: "ce que fait la levure sans dioxygène",
-  text: ["Le bioréacteur est maintenant fermé : l’O₂ n’est plus renouvelé.", { t: "L’O₂ est épuisé. Le CO₂ monte toujours. Que fait la levure ?", fort: true }],
+  text: ["Un autre bioréacteur, fermé : l’O₂ n’y est pas renouvelé.", { t: "L’O₂ est épuisé. Le CO₂ monte toujours. Que fait la levure ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { et: 1 }, d: 2200 }],
     apres: { html: "De l’éthanol apparaît : une cellule qui dégrade le glucose sans O₂, en rejetant du CO₂ et de l’éthanol, fait une [[fermentation]]." }, ...VF([
     ["elle dégrade le glucose par une autre voie", true, "Oui. Sans O₂, la levure ne respire plus ; elle dégrade quand même le glucose et rejette du CO₂. L’éthanol qui apparaît le montre."],
@@ -323,7 +323,7 @@ const STEPS = [
     { t: "Premier geste ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { mit: 1 }, d: 600 }], apres: { html: "Un bilan se fait zone par zone : la question distingue le hyaloplasme de la mitochondrie." }, ...VF([
     ["séparer hyaloplasme et mitochondrie", true, "Oui : la question sépare deux lieux. Le hyaloplasme donne les produits de la glycolyse ; seule la mitochondrie entre dans le bilan des deux pyruvates."],
-    ["compter tout ce qui est produit dans la mitochondrie, glycolyse comprise", false, "Tu as compté la glycolyse dans le bilan des pyruvates. La question demande la mitochondrie seulement, pour les deux pyruvates.", "Le bilan demandé porte sur quoi : tout le document, ou une partie ?"],
+    ["compter toute la dégradation du glucose, glycolyse comprise", false, "Tu as compté la glycolyse dans le bilan des pyruvates. La question demande la mitochondrie seulement, pour les deux pyruvates.", "Le bilan demandé porte sur quoi : tout le document, ou une partie ?"],
     [`écrire le bilan du cours, ${R1.atp} ATP`, false, `Tu as récité le bilan du cours au lieu de lire le document. Le sujet donne ses propres nombres et ses taux (NB) : le total ne sera pas ${R1.atp}.`, "Le document et le NB donnent-ils déjà tout ce qu’il faut pour calculer ?"]]) } },
 { cle: "bac-q1", beat: 12, scene: "bac", sujet: "le bilan énergétique sur un document (SVT 2024 N)",
   set: BC({ jeu: "s24", mit: 1, cp: [[BAC_Q1.l1, false], [BAC_Q1.l2, true], [BAC_Q1.l3, false]], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "le document du sujet" }),
