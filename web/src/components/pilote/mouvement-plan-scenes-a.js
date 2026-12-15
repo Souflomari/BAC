@@ -86,7 +86,7 @@ function jeuTir(ctx, O, D) {
         L(t.g23, "k-ink", 3, X0 - 20, Y0, 950, Y0);
         fleche(t.g23, "ink", 3).set(X0, Y0, X0, 300, 14); fleche(t.g23, "ink", 3).set(900, Y0, 956, Y0, 14);
         fleche(t.g23, "ink", 5).set(X0, Y0, X0 + 21, Y0, 9); fleche(t.g23, "ink", 5).set(X0, Y0, X0, Y0 - 21, 9);
-        lab(t.g23, X0 + 8, Y0 + 38, "*i⃗*", "nw-l s-ink", "middle", 22); lab(t.g23, X0 - 10, Y0 - 14, "*j⃗*", "nw-l s-ink", "end", 22);
+        lab(t.g23, X0 + 14, Y0 + 34, "*i⃗*", "nw-l s-ink", "start", 22); lab(t.g23, X0 + 14, Y0 - 28, "*j⃗*", "nw-l s-ink", "start", 22);
         lab(t.g23, 964, Y0 - 10, "*x*", "nw-l s-ink", "end", 24); lab(t.g23, X0 + 12, 308, "*y*", "nw-l s-ink", "start", 24);
         lab(t.g23, X0 - 22, Y0 + 28, "O", "nw-l s-ink", "end", 24);
         E("circle", { cx: X0, cy: Ya, r: 8, class: "s-ink" }, t.g23); lab(t.g23, X0 + 16, Ya + 36, "A", "nw-g s-ink", "start", 28);
@@ -314,7 +314,7 @@ function jeuTir(ctx, O, D) {
         const o = ou(p.v0a) * (dc === "table" ? 0 : 1);
         const fig = dc === "19n" || dc === "23r";
         t.v0.set(sx, sy, sx + (ex - sx) * o, sy + (ey - sy) * o, fig ? 20 : 13); t.v0.g.style.opacity = o;
-        t.v0.ln.setAttribute("stroke-width", fig ? 7 : 4);
+        t.v0.ln.setAttribute("stroke-width", fig ? 7 : 4); t.v0.ln.setAttribute("class", fig ? "k-a" : "k-ink"); t.v0.hd.setAttribute("class", fig ? "s-a" : "s-ink"); t.v0l.setAttribute("class", fig ? "nw-l s-a" : "nw-l s-ink");
         setFx(t.v0l, p.vlab); t.v0l.setAttribute("text-anchor", fig ? "end" : "start"); setT(t.v0l, fig ? ex - 6 : ex + 10, fig ? ey - 28 : ey - 6); t.v0l.style.opacity = o > 0.97 ? 1 : 0;
         const ra = Math.min(60, L0 * 0.55), pa = [];
         for (let i = 0; i <= 14; i++) { const u = (a * i) / 14; pa.push([sx + ra * Math.cos(u), sy - ra * Math.sin(u)]); }

@@ -189,3 +189,11 @@ tirages de chaque gabarit lus en refaisant les calculs, et de chaque forme pour 
 gabarits 1, 4 et 5. Non vérifié : le rendu KaTeX et SVG (écran et téléphone) ; la concordance fine avec la leçon (chiffres significatifs,
 notation) ; les identifiants de capacités au-delà du script ; le texte exact des sujets cités (aucune citation dans ces gabarits) ; les
 messages d'indice et de retour tels que l'interface les affiche.
+
+## Vérification, tour 1
+
+- **tir** (à corriger) : corrigé. `S.tirVu` n'est plus alimenté par `maj()` mais seulement par les écouteurs des curseurs (une combinaison par geste) ; « Essayer d'autres valeurs » ne change plus qu'un curseur à la fois (angle, puis vitesse, en alternance). Mesuré à 1280 et 390 : 60°/5 → 75°/5 → 75°/10 → 15°/10 → 15°/5 → 30°/5 → 30°/10, phrase masquée ; elle n'apparaît qu'après 45° et deux vitesses au même angle. Conséquence : deux clics au moins pour débloquer « Suivant ».
+- **bac2-ed** (à corriger) : corrigé. i⃗ placé à droite de la pointillée de D (X0 + 14, Y0 + 34, ancré au début), j⃗ à droite de l'axe Oy (X0 + 14, Y0 − 28). Regardé à 1280 et 390.
+- **ombre-x** (à discuter, trace) : corrigé, « aussi » retiré.
+- **bac-ed** (à discuter) : corrigé, V⃗C, sa pointe et son étiquette en couleur d'accent (19n/23r).
+- Non traités : angle-pari (balayage par 45°), impact (parabole devant les points), horaires (leurre), ombre-x (balle absente), exercice 7 (corrigé fixe) ; points de discussion qui demandent une décision, pas une réponse lisible avant sa question.

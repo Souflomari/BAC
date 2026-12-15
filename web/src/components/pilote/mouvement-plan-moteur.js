@@ -218,7 +218,7 @@ return monterLecon(root, (ctx) => {
         label: "Pendant la montée, les écarts entre deux ombres horizontales…",
         reveal: [{ p: { ox: 1 }, d: 2000 }, { p: { lect: `chaque écart : ${ecX} m en ${tauS} s, soit ${vxS} ${sv(uv)}` }, d: 1 }],
         ...BET([
-          ["diminuent", "Tu penses que la balle ralentit aussi à l’horizontale. Rien n’y agit : la vitesse horizontale ne change pas."],
+          ["diminuent", "Tu penses que la balle ralentit à l’horizontale. Rien n’y agit : la vitesse horizontale ne change pas."],
           ["restent égaux", "Rien n’agit à l’horizontale : la vitesse n’y change pas.", 1],
           ["augmentent", "Tu prolonges l’élan du lancer : une fois la balle partie, plus rien ne la pousse à l’horizontale."],
         ]),
@@ -642,14 +642,14 @@ return monterLecon(root, (ctx) => {
           const al = ANGLES[Number(ia.value)], v0 = VITESSES[Number(iv.value)], m = tir({ v0, al });
           oa.textContent = `${fr(al, 0)}°`; ov.textContent = `${fr(v0, 0)} m·s⁻¹`;
           sc.p.al = al; sc.p.v0 = v0; sc.p.lect = `portée ${fr(m.portee, 1)} m · flèche ${fr(m.fleche, 2)} m`; sc.render();
-          S.tirVu.add(`${al}-${v0}`);
-          if (fort) fort.hidden = !conclu();
         };
-        ia.addEventListener("input", () => { ctx.stop(); S.tirA = true; maj(); ctx.majNav(); });
-        iv.addEventListener("input", () => { ctx.stop(); S.tirV = true; maj(); ctx.majNav(); });
+        ia.addEventListener("input", () => { ctx.stop(); S.tirA = true; maj(); vu(); ctx.majNav(); });
+        iv.addEventListener("input", () => { ctx.stop(); S.tirV = true; maj(); vu(); ctx.majNav(); });
+        const vu = () => { S.tirVu.add(`${ANGLES[Number(ia.value)]}-${VITESSES[Number(iv.value)]}`); if (fort) fort.hidden = !conclu(); };
+        let n = 0;
         const pas = (inp) => () => { inp.value = String((Number(inp.value) + 1) % (Number(inp.max) + 1)); inp.dispatchEvent(new Event("input", { bubbles: true })); };
-        $("#pas-tir").addEventListener("click", () => { pas(ia)(); pas(iv)(); });
-        maj();
+        $("#pas-tir").addEventListener("click", () => { pas(n++ % 2 ? iv : ia)(); });
+        maj(); vu();
       },
     },
   };
