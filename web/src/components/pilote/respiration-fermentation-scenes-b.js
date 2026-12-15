@@ -17,6 +17,7 @@
  *   stock 0 → 1  jauge « ATP de la cellule »     ph    0 → 1  pH-mètre                   fuite 0 → 1 fuite   chal 0 → 1 chaleur
  *   cn    0 → 1  croix sur C_IV                  o2    1 / 0  arrivée d'O₂               r    part de R (0,5 à l'équilibre)
  *   gly   1 / 0  robinet de glycolyse            nm    0 / 1  noms
+ *   sn    0 / 1  la sphère se nomme « ATP synthase » (0 : « sphère pédonculée » seule)
  * Couleurs : des classes seulement. Mouvement : des classes CSS (`rf-flow`, `rf-spin`), coupées si l'élève préfère moins
  * de mouvement.
  */
@@ -48,7 +49,7 @@ export function scenesB(ctx, O) {
 
   /* ============================== schema ============================== */
   const MC = { cx: 330, cy: 372, rx: 265, ry: 170 };
-  const POS6 = [ell(MC.cx, MC.cy, MC.rx, MC.ry, 205), ell(MC.cx, MC.cy, MC.rx - 38, MC.ry - 38, 158), null, [MC.cx + 20, MC.cy + 40], ell(MC.cx, MC.cy, MC.rx - 19, MC.ry - 19, 322), [820, 405]];
+  const POS6 = [ell(MC.cx, MC.cy, MC.rx, MC.ry, 205), ell(MC.cx, MC.cy, MC.rx - 38, MC.ry - 38, 158), null, [MC.cx - 60, MC.cy + 10], ell(MC.cx, MC.cy, MC.rx - 19, MC.ry - 19, 322), [820, 405]];
   const SLOTS = {
     gly: [90, 190, 210, 60], pyr: [90, 320, 210, 60], fer: [90, 470, 210, 60],
     kre: [520, 190, 250, 70], rh2: [520, 310, 250, 56], cha: [520, 410, 250, 56], syn: [520, 510, 250, 56], o2: [790, 410, 110, 56],
@@ -133,7 +134,7 @@ export function scenesB(ctx, O) {
       this.bars = [0, 1, 2, 3, 4].map((i) => ln(g, i === 0 || i === 4 ? "k-ink" : "k-ink", 7, { x1: NX(i), y1: NY(i), x2: NX(i) + NW, y2: NY(i) }));
       this.cn = ["", "C_{I}", "C_{III}", "C_{IV}"].map((t, i) => fx(g, NX(i) + NW / 2, NY(i) - 16, t, "t-lab2 s-ink", "middle"));
       this.top = fx(g, NX(0), NY(0) - 20, "?", "t-lab2 s-ink", "start", 20);
-      this.bot = fx(g, 960, NY(4) - 24, "?", "t-lab2 s-ink", "end", 20);
+      this.bot = fx(g, 960, NY(4) + 38, "?", "t-lab2 s-ink", "end", 20);
       this.fl = [0, 1, 2, 3].map((i) => ({ l: ln(g, "k-a", 4), h: flecheTete(g, "s-a"), e: fx(g, 0, 0, "e^{−}", "t-lab s-a", "start", 18) }));
       this.fl.forEach((f, i) => { const x1 = NX(i) + NW, y1 = NY(i), x2 = NX(i + 1), y2 = NY(i + 1); setL(f.l, x1, y1, x2, y2); setTete(f.h, x1, y1, x2, y2, 13); f.e.setAttribute("x", (x1 + x2) / 2 + 8); f.e.setAttribute("y", (y1 + y2) / 2 - 4); });
       // la fermentation : une molécule issue du pyruvate, tout près du haut
@@ -163,7 +164,7 @@ export function scenesB(ctx, O) {
   const HX = (k) => 272 + (k % 14) * 47, HY = (k) => (k < 14 ? 224 : 252), NH = 28;
   const CX = { c1: 300, c2: 382, c3: 470, c4: 590 }, SYN = 800, FU = 690, MB0 = 290, MB1 = 322;
   scene("barrage", {
-    p: { e: 0, pomp: 0, H: 0, sens: 0, syn: 0, sk: 0, stock: 0, ph: 0, fuite: 0, chal: 0, cn: 0, o2: 1, r: 0.5, gly: 1, nm: 1, ti: "", su: "" },
+    p: { e: 0, pomp: 0, H: 0, sens: 0, syn: 0, sk: 0, stock: 0, ph: 0, fuite: 0, chal: 0, cn: 0, o2: 1, r: 0.5, gly: 1, nm: 1, sn: 0, ti: "", su: "" },
     build(g) {
       this.T = titre(g, "", "");
       // les deux membranes et les trois zones
@@ -192,7 +193,7 @@ export function scenesB(ctx, O) {
       this.hLab = fx(g, 262, 205, "H^{+}", "t-lab2 s-a", "start", 17);
       // les flèches : les pompes (montée), la turbine (descente)
       this.up = ["c1", "c3", "c4"].map((id) => { const x = CX[id] + 38; const l = ln(g, "k-a", 5, { x1: x, y1: 352, x2: x, y2: 268 }); const h = flecheTete(g, "s-a"); setTete(h, x, 352, x, 266, 14); return { l, h }; });
-      this.dn = ln(g, "k-a", 5, { x1: SYN + 30, y1: 232, x2: SYN + 30, y2: 296 }); this.dnh = flecheTete(g, "s-a"); setTete(this.dnh, SYN + 30, 232, SYN + 30, 298, 14);
+      this.dn = ln(g, "k-a", 5, { x1: SYN, y1: 232, x2: SYN, y2: 322 }); this.dnh = flecheTete(g, "s-a"); setTete(this.dnh, SYN, 232, SYN, 332, 14);
       // la croix sur C_IV
       this.cr = E("g", {}, g); ln(this.cr, "k-a", 8, { x1: CX.c4 - 30, y1: 262, x2: CX.c4 + 30, y2: 346 }); ln(this.cr, "k-a", 8, { x1: CX.c4 + 30, y1: 262, x2: CX.c4 - 30, y2: 346 });
       // le trajet des électrons et l'arrivée d'O₂
@@ -204,12 +205,12 @@ export function scenesB(ctx, O) {
       fx(this.o2, 742, 560, "O_{2}", "t-lab2 s-ink", "start", 20);
       // le compteur d'ATP
       this.cpt = E("g", {}, g);
-      this.cc = Array.from({ length: 6 }, (_, i) => E("circle", { cx: 770 + i * 24, cy: 428, r: 9, class: "s-a" }, this.cpt));
-      this.cc0 = Array.from({ length: 6 }, (_, i) => E("circle", { cx: 770 + i * 24, cy: 428, r: 9, class: "k-ink nofill", "stroke-width": 2 }, this.cpt));
-      fx(this.cpt, 756, 433, "ATP", "t-lab2 s-ink", "end", 17);
+      this.cc = Array.from({ length: 6 }, (_, i) => E("circle", { cx: 770 + i * 24, cy: 454, r: 9, class: "s-a" }, this.cpt));
+      this.cc0 = Array.from({ length: 6 }, (_, i) => E("circle", { cx: 770 + i * 24, cy: 454, r: 9, class: "k-ink nofill", "stroke-width": 2 }, this.cpt));
+      fx(this.cpt, 756, 459, "ATP", "t-lab2 s-ink", "end", 17);
       // les noms
       this.nm = E("g", {}, g);
-      fx(this.nm, 958, 195, "Espace intermembranaire", "t-lab2 s-ink", "end", 17); fx(this.nm, 958, 304, "Membrane", "t-lab s-ink", "end", 16); fx(this.nm, 958, 326, "interne", "t-lab s-ink", "end", 16); fx(this.nm, 958, 590, "Matrice", "t-lab2 s-ink", "end", 17); fx(this.nm, 800, 426, "ATP synthase", "t-lab s-ink", "middle", 16);
+      fx(this.nm, 958, 195, "Espace intermembranaire", "t-lab2 s-ink", "end", 17); fx(this.nm, 958, 304, "Membrane", "t-lab s-ink", "end", 16); fx(this.nm, 958, 326, "interne", "t-lab s-ink", "end", 16); fx(this.nm, 958, 590, "Matrice", "t-lab2 s-ink", "end", 17); this.snA = fx(this.nm, 800, 420, "sphère pédonculée", "t-lab s-ink", "middle", 16); this.snB = fx(this.nm, 800, 420, "ATP synthase", "t-lab s-ink", "middle", 16);
       // le pH-mètre et la date
       this.phg = E("g", {}, g);
       E("rect", { x: 255, y: 112, width: 440, height: 40, rx: 6, class: "cell" }, this.phg); fx(this.phg, 272, 139, "pH plus bas que dans la matrice", "t-lab2 s-ink", "start", 18);
@@ -219,14 +220,14 @@ export function scenesB(ctx, O) {
       this.rh = E("g", {}, this.rob); ln(this.rh, "k-ink", 6, { x1: 78, y1: 230, x2: 122, y2: 230 }); ln(this.rh, "k-ink", 6, { x1: 100, y1: 208, x2: 100, y2: 252 });
       ln(this.rob, "k-ink", 5, { x1: 100, y1: 256, x2: 100, y2: 330 }); fx(this.rob, 100, 192, "glycolyse", "t-lab2 s-ink", "middle", 17);
       this.jr = jauge(g, 78, 340, 44, 190); fx(g, 100, 556, "R · RH_{2}", "t-lab2 s-ink", "middle", 17);
-      this.sg = E("g", {}, g); this.js = jauge(this.sg, 172, 340, 44, 190, "s-bg", "s-a");
-      fx(this.sg, 194, 584, "ATP cellule", "t-lab2 s-ink", "middle", 17);
+      this.sg = E("g", {}, g); this.js = jauge(this.sg, 190, 340, 44, 190, "s-bg", "s-a");
+      fx(this.sg, 212, 584, "ATP cellule", "t-lab2 s-ink", "middle", 17);
       this.legS = fx(g, 40, 630, "", "t-tick s-dim", "start");
     },
     render() {
       const p = this.p, flow = clamp(p.e, 0, 1) * clamp(p.o2, 0, 1) * (1 - clamp(p.cn, 0, 1));
       this.T.set(p.ti, p.su);
-      show(this.nm, p.nm); this.cx.forEach((c) => show(c.t, p.nm));
+      show(this.nm, p.nm); show(this.snA, 1 - clamp(p.sn, 0, 1)); show(this.snB, clamp(p.sn, 0, 1)); this.cx.forEach((c) => show(c.t, p.nm));
       show(this.ep, clamp(p.e, 0, 1)); this.ep.classList.toggle("rf-flow", flow > 0.5); show(this.eLab, clamp(p.e, 0, 1)); show(this.eau, clamp(p.e, 0, 1));
       show(this.o2, clamp(p.o2, 0, 1)); this.o2l.classList.toggle("rf-flow", flow > 0.5);
       const nH = Math.round(clamp(p.H, 0, 1) * NH); this.hp.forEach((c, k) => show(c, k < nH ? 1 : 0)); show(this.hLab, nH > 0 ? 1 : 0);

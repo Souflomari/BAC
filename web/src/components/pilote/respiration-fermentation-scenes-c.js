@@ -47,8 +47,12 @@ export function scenesC(ctx, O) {
       fx(D, 462, 186, `${d1.hyalo[4]} → ${d1.mito.acetyl}`, "t-lab s-ink", "start", 17);
       fx(D, 462, 212, `libère ${d1.mito.decarb.co2} et produit ${d1.mito.decarb.nadh}`, "t-lab s-ink", "start", 17);
       E("circle", { cx: 545, cy: 330, r: 60, class: "s-bg k-ink", "stroke-width": 4 }, D); fx(D, 545, 326, "Cycle de", "t-lab s-ink", "middle", 17); fx(D, 545, 348, "Krebs", "t-lab s-ink", "middle", 17);
-      fx(D, 640, 240, "Phosphorylation", "t-lab2 s-ink", "start", 17); fx(D, 640, 264, "oxydative", "t-lab2 s-ink", "start", 17);
-      [d1.mito.cycle.nadh, d1.mito.cycle.fadh, d1.mito.cycle.atp, d1.mito.cycle.co2].forEach((t, i) => fx(D, 640, 296 + i * 28, t, "t-lab s-ink", "start", 18));
+      // les produits du cycle sortent du cycle ; seuls (NADH, H⁺) et FADH₂ vont vers le cadre « Phosphorylation oxydative »
+      E("rect", { x: 780, y: 236, width: 166, height: 110, rx: 8, class: "s-bg k-ink", "stroke-width": 3 }, D);
+      fx(D, 863, 286, "Phosphorylation", "t-lab2 s-ink", "middle", 17); fx(D, 863, 310, "oxydative", "t-lab2 s-ink", "middle", 17);
+      fleche(D, 605, 318, 622, 290); fx(D, 626, 232, "produits du cycle :", "t-lab s-dim", "start", 16);
+      [d1.mito.cycle.nadh, d1.mito.cycle.fadh, d1.mito.cycle.atp, d1.mito.cycle.co2].forEach((t, i) => fx(D, 626, 262 + i * 28, t, "t-lab s-ink", "start", 18));
+      fleche(D, 748, 256, 776, 270); fleche(D, 748, 284, 776, 296);
       /* le document 3 de NS 34F 2024 : deux histogrammes */
       const H = (this.D3 = E("g", {}, g));
       const barres = (x0, titreG, bornes, graduations, vals, unite) => {
@@ -63,17 +67,17 @@ export function scenesC(ctx, O) {
       /* le document 4 de NS 34F 2024 : la membrane interne, sans flèche de H⁺ sur l'UCP */
       const M = (this.D4 = E("g", {}, g));
       E("rect", { x: 60, y: 255, width: 880, height: 40, class: "cell" }, M);
-      fx(M, 70, 168, "Espace inter-membranaire", "t-lab2 s-ink", "start", 18); fx(M, 70, 420, "Matrice", "t-lab2 s-ink", "start", 18); fx(M, 930, 280, "Membrane interne", "t-lab s-dim", "end", 16);
+      fx(M, 70, 168, "Espace inter-membranaire", "t-lab2 s-ink", "start", 18); fx(M, 70, 420, "Matrice", "t-lab2 s-ink", "start", 18); fx(M, 930, 246, "Membrane interne", "t-lab s-dim", "end", 16);
       const cx = { c1: 160, c2: 232, c3: 360, c4: 490, ucp: 640, syn: 790 };
-      [["c1", "C_{I}", 50], ["c2", "C_{II}", 34], ["c3", "C_{III}", 54], ["c4", "C_{IV}", 54]].forEach(([id, nom, w]) => { E("rect", { x: cx[id] - w / 2, y: 232, width: w, height: 86, rx: 7, class: "s-bg k-ink", "stroke-width": 3.5 }, M); fx(M, cx[id], 282, nom, "t-lab2 s-ink", "middle", 15); });
+      [["c1", "C_{I}", 50, 232, 86], ["c2", "C_{II}", 34, 272, 46], ["c3", "C_{III}", 54, 232, 86], ["c4", "C_{IV}", 54, 232, 86]].forEach(([id, nom, w, y0, h]) => { E("rect", { x: cx[id] - w / 2, y: y0, width: w, height: h, rx: 7, class: "s-bg k-ink", "stroke-width": 3.5 }, M); fx(M, cx[id], y0 + h / 2 + 6, nom, "t-lab2 s-ink", "middle", 15); });
       E("circle", { cx: 296, cy: 275, r: 15, class: "s-bg k-ink", "stroke-width": 3 }, M); fx(M, 296, 281, "Q", "t-lab2 s-ink", "middle", 16);
-      E("circle", { cx: 425, cy: 275, r: 20, class: "s-bg k-ink", "stroke-width": 3 }, M); fx(M, 425, 281, "Cyt.c", "t-lab s-ink", "middle", 13);
-      [[185, 272, 280, 272], [250, 275, 281, 275], [311, 275, 333, 275], [387, 275, 403, 275], [447, 275, 463, 275]].forEach(([a, b, c, d]) => fleche(M, a, b, c, d, "k-a", "s-a"));
+      E("circle", { cx: 425, cy: 275, r: 24, class: "s-bg k-ink", "stroke-width": 3 }, M); fx(M, 425, 281, "Cyt.c", "t-lab s-ink", "middle", 14);
+      [[185, 248, 282, 268], [250, 296, 284, 282], [311, 275, 333, 275], [387, 275, 398, 275], [452, 275, 463, 275]].forEach(([a, b, c, d]) => fleche(M, a, b, c, d, "k-a", "s-a"));
       fx(M, 160, 350, "NADH,H^{+} → NAD^{+}", "t-lab s-ink", "middle", 15); fx(M, 232, 380, "FADH_{2} → FAD", "t-lab s-ink", "middle", 15); fx(M, 490, 350, "½ O_{2} → H_{2}O", "t-lab s-ink", "middle", 15);
       [cx.c1, cx.c3, cx.c4].forEach((x) => { fleche(M, x, 228, x, 200, "k-a", "s-a"); fx(M, x + 18, 214, "H^{+}", "t-lab s-a", "start", 16); });
       E("path", { d: `M${cx.ucp - 22} 232 L${cx.ucp + 22} 232 L${cx.ucp + 14} 318 L${cx.ucp - 14} 318 Z`, class: "s-ink" }, M); fx(M, cx.ucp, 350, "UCP", "t-lab2 s-ink", "middle", 18);
       E("rect", { x: cx.syn - 8, y: 288, width: 16, height: 30, class: "s-bg k-ink", "stroke-width": 3 }, M); E("circle", { cx: cx.syn, cy: 342, r: 28, class: "s-bg k-ink", "stroke-width": 3.5 }, M);
-      fx(M, cx.syn, 412, "ATP synthase", "t-lab2 s-ink", "middle", 17); fx(M, cx.syn, 380, "ADP + Pi → ATP", "t-lab s-dim", "middle", 15);
+      fx(M, cx.syn, 424, "ATP synthase", "t-lab2 s-ink", "middle", 17); fx(M, cx.syn, 396, "ADP + Pi → ATP", "t-lab s-dim", "middle", 15);
       /* la consigne de RS 34F 2024, Partie I.2 */
       const Q = (this.D5 = E("g", {}, g));
       E("rect", { x: 50, y: 118, width: 900, height: 280, class: "cell" }, Q);

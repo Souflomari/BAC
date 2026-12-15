@@ -54,9 +54,9 @@ const CB = (o) => ({ jeu: "exao", c: 1, gh: 0, et: 0, curve: 0, ech: -1, ligne: 
 const TB = (o) => ({ T: "c14", rv: 0, ...o });
 const SC = (o) => ({ jeu: "mito", lab: [], cur: -1, flash: -1, pl: [], lk: [], at: {}, ti: "", su: "", ...o });
 const NV = (o) => ({ jeu: "chaine", top: 0, bot: 0, r: 0, ti: "", su: "", leg: "", ...o });
-const BR = (o) => ({ e: 0, pomp: 0, H: 0, sens: 0, syn: 0, sk: 0, stock: 0, ph: 0, fuite: 0, chal: 0, cn: 0, o2: 1, r: 0.5, gly: 1, nm: 1, ti: "", su: "", ...o });
+const BR = (o) => ({ e: 0, pomp: 0, H: 0, sens: 0, syn: 0, sk: 0, stock: 0, ph: 0, fuite: 0, chal: 0, cn: 0, o2: 1, r: 0.5, gly: 1, nm: 1, sn: 0, ti: "", su: "", ...o });
 const BC = (o) => ({ jeu: "s24", doc: 3, mit: 0, cp: [], n: 0, ti: "", su: "", ...o });
-const BARRAGE_REF = { nm: 1, e: 1, pomp: 1, H: 1, sens: 1, syn: 1, sk: 1, stock: 1, ph: 1, fuite: 0, chal: 0, cn: 0, o2: 1, r: 0.5, gly: 1 };
+const BARRAGE_REF = { nm: 1, sn: 1, e: 1, pomp: 1, H: 1, sens: 1, syn: 1, sk: 1, stock: 1, ph: 1, fuite: 0, chal: 0, cn: 0, o2: 1, r: 0.5, gly: 1 };
 const TI_BARRAGE = "Une mitochondrie, en coupe", SU_BARRAGE = "schéma : les zones sont nommées";
 
 const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
@@ -74,7 +74,7 @@ const STEPS = [
 /* ===== 0. ce qu'il faut savoir ===== */
 { cle: "v-savoir", beat: 0, scene: "zoom", set: ZM({ z: 0, o2: 0, ti: "Le dioxygène que tu inspires", su: "le corps, vu de loin" }), sujet: "où le dioxygène est consommé",
   text: ["Tu inspires du dioxygène (O₂).", { t: "Où est-il consommé ?", fort: true }],
-  verifie: { reveal: [{ p: { o2: 1 }, d: 1300 }, { p: { o2: 2, z: 1 }, d: 1300 }, { p: { o2: 3, z: 2 }, d: 1300 }],
+  verifie: { reveal: [{ p: { o2: 1 }, d: 1300 }, { p: { o2: 2, z: 1, su: "dans une cellule" }, d: 1300 }, { p: { o2: 3, z: 2, su: "dans une mitochondrie" }, d: 1300 }],
     apres: { html: "Les poumons apportent l’O₂, le sang le transporte, chaque cellule le consomme : c’est la [[respiration-cellulaire|respiration cellulaire]]." }, ...VF([
     ["dans chaque cellule, qui le consomme", true, "Oui : chaque cellule consomme l’O₂ pour libérer l’énergie de ses nutriments. Les poumons l’apportent, le sang le transporte."],
     ["dans les poumons, qui le consomment", false, "Tu as pris « respirer » pour « consommer ». Les poumons font passer l’O₂ de l’air au sang : ils ne sont pas le lieu où il est utilisé.", "Les poumons reçoivent l’air : qui utilise ensuite le dioxygène qu’ils passent au sang ?"],
@@ -174,18 +174,18 @@ const STEPS = [
     ["dans les deux sens, autant de chaque côté", false, "Une pompe ne rend pas ce qu’elle prend : la membrane interne ne laisse pas repasser les H⁺, ils vont dans un seul sens et s’entassent.", "Si les H⁺ passaient autant dans les deux sens, pourraient-ils s’entasser d’un côté ?"]]),
     apres: { html: "Au bac, cela s’écrit en une ligne de copie : « du fonctionnement de la chaîne respiratoire : de la matrice vers l’espace intermembranaire »." } } },
 { cle: "ph-espace", beat: 5, scene: "barrage", sujet: "le pH de l’espace intermembranaire",
-  text: ["Les H⁺ pompés s’entassent dans l’[[espace-intermembranaire|espace intermembranaire]].", { t: "Quel est son pH, quand la chaîne fonctionne ?", fort: true }],
+  text: ["Les H⁺ pompés s’entassent dans [[espace-intermembranaire|l’espace intermembranaire]].", { t: "Quel est son pH, quand la chaîne fonctionne ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ph: 1 }, d: 600 }],
     apres: { html: "La membrane interne ne laisse pas repasser les H⁺ : ils s’accumulent. Cette différence entre les deux côtés est un [[gradient]] de H⁺." }, ...VF([
     ["il baisse : plus de H⁺, pH plus bas", true, "Oui : plus de H⁺ signifie plus d’acidité, donc un pH plus bas que dans la matrice."],
     ["il monte : plus de H⁺, pH plus élevé", false, "Tu as inversé le sens du pH. Plus il y a de H⁺, plus la solution est acide, donc plus son pH est bas.", "Une solution acide a-t-elle un pH plus élevé ou plus bas qu’une solution neutre ?"],
-    ["il ne change pas : les H⁺ n’agissent pas sur le pH", false, "Tu as séparé les H⁺ du pH. Le pH mesure justement la concentration en H⁺ : plus elle est grande, plus le pH change.", "Que mesure le pH ?"]]) } },
+    ["il ne change pas : les H⁺ n’agissent pas sur le pH", false, "Tu as séparé les H⁺ du pH. Le pH mesure justement la concentration en H⁺ : plus elle est grande, plus le pH est bas.", "Que mesure le pH ?"]]) } },
 { cle: "mitchell", beat: 5, scene: "barrage", tag: "1961 · Mitchell", sujet: "ce que fait le retour des H⁺ par la sphère pédonculée",
-  set: { e: 0, pomp: 0 },
+  set: { e: 0, pomp: 0, o2: 0 },
   text: ["1961 : Mitchell propose que le retour des H⁺ fait l’ATP.",
-    "Une expérience plus tardive : des vésicules de membrane interne, sans chaîne active, reçoivent un gradient de H⁺ et de l’ADP.",
+    "Une expérience plus tardive : des vésicules de membrane interne, sans chaîne active, reçoivent un gradient de H⁺, de l’ADP et du phosphate (Pi).",
     { t: "Que font-elles ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { sk: 1 }, d: 300 }, { p: { syn: 1, stock: 1 }, d: 2200 }],
+  pari: { label: "Réponds", reveal: [{ p: { sk: 1, sn: 1 }, d: 300 }, { p: { syn: 1, stock: 1 }, d: 2200 }],
     apres: { html: `${vesiculesHTML()}Les [[sphere-pedonculee|sphères pédonculées]] sont des ATP synthases. <i>Pour aller plus loin, hors programme</i> : proposition peu acceptée en 1961, prix Nobel de chimie en 1978.` }, ...VF([
     ["de l’ATP, par les sphères pédonculées", true, "Oui : le retour des H⁺ par les sphères pédonculées fait tourner la turbine et forme l’ATP, même sans chaîne active."],
     ["rien : sans électrons, pas d’ATP", false, "Tu as cru que la chaîne fabrique elle-même l’ATP. Ici elle est arrêtée, et l’ATP se forme pourtant : c’est le retour des H⁺ qui le fait.", "La chaîne est arrêtée dans l’expérience : l’ATP pourrait-il venir d’elle ?"],
@@ -220,7 +220,7 @@ const STEPS = [
 { cle: "pari-cyanure", beat: 6, scene: "barrage", sujet: "le blocage du complexe IV : O₂ et ATP",
   set: BR({ ...BARRAGE_REF, ti: TI_BARRAGE, su: SU_BARRAGE }),
   text: ["On referme la fuite.", "Le cyanure se fixe sur le complexe IV, le dernier de la chaîne.", { t: "Que deviennent la consommation d’O₂ et l’ATP de la cellule ?", fort: true }],
-  pari: { label: "Je parie", reveal: [{ p: { cn: 1, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0 }, d: 1500 }, { p: { syn: 0, stock: 0, ph: 0 }, d: 1500 }],
+  pari: { label: "Je parie", reveal: [{ p: { cn: 1, e: 0, pomp: 0, o2: 0 }, d: 900 }, { p: { H: 0 }, d: 1500 }, { p: { syn: 0, stock: 0, ph: 0 }, d: 1500 }],
     apres: { html: "L’ATP n’est pas une réserve : chaque molécule est refaite 1 000 à 1 500 fois par jour. Fiche : [[atp|ATP]]." },
     ...BET([
     ["O₂ non consommé ; ATP de la cellule vite épuisé", "Tu avais vu juste : sans le complexe IV, les électrons ne passent plus, l’O₂ n’est plus consommé et l’ATP de la cellule s’épuise vite."],
@@ -229,7 +229,7 @@ const STEPS = [
 { cle: "pari-sans-o2", beat: 6, scene: "barrage", sujet: "la chaîne et la glycolyse quand l’O₂ manque",
   set: BR({ ...BARRAGE_REF, ti: TI_BARRAGE, su: SU_BARRAGE }),
   text: ["On retire le cyanure.", "On coupe l’arrivée d’O₂.", { t: "Que deviennent la chaîne et la glycolyse ?", fort: true }],
-  pari: { label: "Je parie", reveal: [{ p: { o2: 0, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0.3, syn: 0.2, r: 0, ph: 0 }, d: 2200 }, { p: { gly: 0 }, d: 300 }],
+  pari: { label: "Je parie", reveal: [{ p: { o2: 0, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0.3, syn: 0.2, r: 0, ph: 0, stock: 0 }, d: 2200 }, { p: { gly: 0 }, d: 300 }],
     apres: { html: "<b>Sans O₂, plus rien ne refait les R : la glycolyse s’arrête aussi.</b> Pourtant, la levure du bioréacteur continuait sans O₂. Comment ? La suite répond." },
     ...BET([
     ["la chaîne s’arrête ; la glycolyse s’arrête, faute de R", "Tu avais vu juste : sans O₂, plus rien ne refait les R, et la glycolyse s’arrête faute de R."],
@@ -237,13 +237,13 @@ const STEPS = [
     ["la chaîne continue, avec l’oxygène du glucose ; la glycolyse aussi", "Cet oxygène est lié dans la molécule : il ne remplace pas le dioxygène. La chaîne s’arrête, et la glycolyse avec elle."]]) } },
 
 /* ===== 7. le compte des ATP ===== */
-{ cle: "bilan-34", beat: 7, scene: "table", set: TB({ T: "b34", rv: 0 }), sujet: "l’ATP formé par la chaîne respiratoire",
-  text: ["Il reste à compter l’ATP de la chaîne.", { t: "Combien d’ATP la chaîne forme-t-elle, pour un glucose ?", fort: true }],
+{ cle: "bilan-34", beat: 7, scene: "table", set: TB({ T: "b34", rv: 0 }), sujet: "l’ATP formé grâce à la chaîne respiratoire",
+  text: ["Il reste à compter l’ATP formé grâce à la chaîne (phosphorylation oxydative).", { t: "Combien d’ATP forme-t-on grâce à la chaîne, pour un glucose ?", fort: true }],
   deriv: [
     { tex: `\\text{RH}_2 : ${R1.g.rh2} + ${R1.m.decarb.nadh} + ${R1.m.cycle.nadh + R1.m.cycle.fadh} = ${R1.rh2}`, alt: `RH₂ : ${R1.g.rh2} + ${R1.m.decarb.nadh} + ${R1.m.cycle.nadh + R1.m.cycle.fadh} = ${R1.rh2}`, r: `glycolyse, décarboxylation oxydative, cycle : ${R1.rh2} RH₂, soit ${R1.nadh} ${NADH} et ${R1.fadh} FADH₂`, p: { rv: 1 } },
     { tex: `1\\ \\text{NADH,H}^+ \\to ${TAUX.NADH}\\ \\text{ATP} \\qquad 1\\ \\text{FADH}_2 \\to ${TAUX.FADH2}\\ \\text{ATP}`, alt: `1 ${NADH} → ${TAUX.NADH} ATP ; 1 FADH₂ → ${TAUX.FADH2} ATP`, r: "le NB des sujets : l’ATP libéré par la réoxydation de chaque coenzyme", p: { rv: 2 } }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 3 }, d: 500 }],
-    apres: { tex: [[`${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp}\\ \\text{ATP}`, `${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp} ATP`]], html: `glycolyse, matrice, chaîne : ${R1.atp} ATP par glucose, avec les taux des sujets. <i>Pour comprendre, pas exigé au bac</i> : FADH₂ entre plus bas dans la chaîne, moins de H⁺ sont pompés, donc moins d’ATP. Fiche : [[fadh2|FADH₂]].` }, ...VF([
+    apres: { tex: [[`${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp}\\ \\text{ATP}`, `${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp} ATP`]], html: `glycolyse, matrice, phosphorylation oxydative : ${R1.atp} ATP par glucose, avec les taux des sujets. <i>Pour comprendre, pas exigé au bac</i> : FADH₂ entre plus bas dans la chaîne, moins de H⁺ sont pompés, donc moins d’ATP. Fiche : [[fadh2|FADH₂]].` }, ...VF([
     [`${R1.nadh} × ${TAUX.NADH} + ${R1.fadh} × ${TAUX.FADH2} = ${R1.chaine} ATP`, true, `Oui : ${R1.nadh} ${NADH} à ${TAUX.NADH} ATP et ${R1.fadh} FADH₂ à ${TAUX.FADH2} ATP font ${R1.nadh * TAUX.NADH} + ${R1.fadh * TAUX.FADH2} = ${R1.chaine} ATP.`],
     [`${R1.rh2} × ${TAUX.NADH} = ${R1.rh2 * TAUX.NADH} ATP`, false, `Tu as compté le FADH₂ comme un ${NADH}. Les deux n’ont pas le même taux : ${TAUX.FADH2} ATP par FADH₂, ${TAUX.NADH} par ${NADH}.`, "Le NB donne un taux par coenzyme : sont-ils égaux ?"],
     [`${R1.rh2} × 1 = ${R1.rh2} ATP`, false, `Tu as compté chaque coenzyme comme un ATP. Un RH₂ n’est pas de l’ATP : sa réoxydation en libère ${TAUX.NADH} ou ${TAUX.FADH2}.`, "Que libère la réoxydation d’un coenzyme, selon le NB ?"]]) } },
@@ -275,7 +275,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 600 }], apres: { html: compHTML() }, ...VF([
     [`${ATPF} ATP : ceux de la glycolyse`, true, `Oui : la réduction ne forme pas d’ATP. Les ${ATPF} ATP sont ceux de la glycolyse, sans dioxygène.`],
     ["0 ATP : sans O₂, plus d’ATP", false, `Tu as cru que sans O₂ il n’y a plus d’ATP. La glycolyse n’a pas besoin d’O₂ : elle forme ${ATPF} ATP.`, "La glycolyse a-t-elle besoin de dioxygène ?"],
-    [`${ATPF * 2} ATP : la réduction du pyruvate en ajoute deux`, false, `Tu as cru que la fermentation produit de l’ATP en plus. La réduction du pyruvate est une petite chute sans pompe : elle ne forme aucun ATP.`, "La réduction du pyruvate pompe-t-elle des H⁺ ?"]]) } },
+    [`${ATPF + G1.rh2} ATP : les ${G1.rh2} RH₂ de la glycolyse comptent aussi`, false, `Tu as compté les RH₂ comme de l’ATP. Un RH₂ n’est pas de l’ATP : sans O₂, les ${G1.rh2} RH₂ servent à refaire les R, ils ne rapportent aucun ATP.`, "Un RH₂ est-il une molécule d’ATP ?"]]) } },
 
 /* ===== 9. retour à Pasteur ===== */
 { cle: "retour-pasteur", beat: 9, scene: "ballons", tag: "1857 · Pasteur", sujet: "pourquoi la levure se multiplie davantage avec de l’air",
@@ -317,18 +317,18 @@ const STEPS = [
 
 /* ===== 12. au bac ===== */
 { cle: "bac-doc", beat: 12, scene: "bac", sujet: "le premier geste sur un document de bilan (SVT 2024 N)",
-  set: BC({ jeu: "s24", mit: 0, cp: [], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "hyaloplasme et mitochondrie" }),
+  set: BC({ jeu: "s24", mit: 0, cp: [], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "le document du sujet" }),
   text: [`SVT, filière SVT, 2024, session normale, exercice 1, question 1 (0,75 pt). Sujet antérieur au cadre 2025 : aujourd’hui, l’énergie est soit en Partie I, soit en Partie II.`,
     "« En vous basant sur le document 1, déterminez les produits de dégradation du glucose au niveau de l’hyaloplasme, puis calculez le bilan énergétique (le nombre de molécules d’ATP) de l’oxydation complète des deux molécules de pyruvate au niveau de la mitochondrie. »",
     { t: "Premier geste ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { mit: 1 }, d: 600 }], apres: { html: "Un bilan se fait zone par zone : la question distingue le hyaloplasme de la mitochondrie." }, ...VF([
     ["séparer hyaloplasme et mitochondrie", true, "Oui : la question sépare deux lieux. Le hyaloplasme donne les produits de la glycolyse ; seule la mitochondrie entre dans le bilan des deux pyruvates."],
-    ["additionner tout le document", false, "Tu as compté la glycolyse dans le bilan des pyruvates. La question demande la mitochondrie seulement, pour les deux pyruvates.", "Le bilan demandé porte sur quoi : tout le document, ou une partie ?"],
-    ["écrire le bilan du cours, 38 ATP", false, `Tu as récité le bilan du cours au lieu de lire le document. Le sujet donne ses propres nombres et ses taux (NB) : le total ne sera pas ${R1.atp}.`, "Le document et le NB donnent-ils déjà tout ce qu’il faut pour calculer ?"]]) } },
+    ["compter tout ce qui est produit dans la mitochondrie, glycolyse comprise", false, "Tu as compté la glycolyse dans le bilan des pyruvates. La question demande la mitochondrie seulement, pour les deux pyruvates.", "Le bilan demandé porte sur quoi : tout le document, ou une partie ?"],
+    [`écrire le bilan du cours, ${R1.atp} ATP`, false, `Tu as récité le bilan du cours au lieu de lire le document. Le sujet donne ses propres nombres et ses taux (NB) : le total ne sera pas ${R1.atp}.`, "Le document et le NB donnent-ils déjà tout ce qu’il faut pour calculer ?"]]) } },
 { cle: "bac-q1", beat: 12, scene: "bac", sujet: "le bilan énergétique sur un document (SVT 2024 N)",
-  set: BC({ jeu: "s24", mit: 1, cp: [[BAC_Q1.l1, false], [BAC_Q1.l2, true], [BAC_Q1.l3, false]], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "hyaloplasme et mitochondrie" }),
+  set: BC({ jeu: "s24", mit: 1, cp: [[BAC_Q1.l1, false], [BAC_Q1.l2, true], [BAC_Q1.l3, false]], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "le document du sujet" }),
   text: [`SVT, filière SVT, 2024, session normale (${ANTERIEUR}), exercice 1, question 1 (0,75 pt).`,
-    `Le NB du sujet : 1 (${NADH.replace(",", ", ")}) libère ${TAUX.NADH} ATP ; 1 FADH₂ libère ${TAUX.FADH2} ATP.`,
+    `Le NB du sujet : la réoxydation de 1 (${NADH.replace(",", ", ")}) libère ${TAUX.NADH} ATP ; celle de 1 FADH₂, ${TAUX.FADH2} ATP.`,
     { t: "Ligne 2 de la copie : dans la mitochondrie, pour les deux pyruvates ?", fort: true }],
   deriv: [{ tex: `\\begin{aligned}\\text{hyaloplasme : }&${G1.pyr}\\ \\text{acide pyruvique,}\\\\&${G1.nadh}\\ \\text{(NADH, H}^+\\text{), }${G1.atp}\\ \\text{ATP}\\end{aligned}`, alt: BAC_Q1.l1, r: "première ligne du corrigé, 0,25 pt", p: { n: 1 } }],
   pari: { label: "Réponds", reveal: [{ p: { n: 2 }, d: 600 }, { p: { n: 3 }, d: 600 }],
@@ -337,9 +337,9 @@ const STEPS = [
     [`${M1.cycle.nadh} (NADH, H⁺) ; ${M1.fadh} FADH₂ ; ${M1.atp} ATP`, false, "Tu as pris le cycle seul. Chaque pyruvate libère déjà un (NADH, H⁺) en devenant acétyl-CoA.", "Regarde le document entre les pyruvates et l’acétyl-CoA : que s’y forme-t-il ?"],
     [`${M1.nadh + G1.nadh} (NADH, H⁺) ; ${M1.fadh} FADH₂ ; ${M1.atp + G1.atp} ATP`, false, "Tu as compté le hyaloplasme. La question porte sur les deux pyruvates, dans la mitochondrie seulement.", `Les ${G1.nadh} (NADH, H⁺) et les ${G1.atp} ATP de la première ligne : où sont-ils produits ?`]]) } },
 { cle: "bac-q3", beat: 12, scene: "bac", sujet: "expliquer l’effet d’un inhibiteur par une chaîne (SVT 2024 N)",
-  set: BC({ jeu: "s24", mit: 0, cp: [], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "hyaloplasme et mitochondrie" }),
-  text: ["Même exercice, question 3 (1,25 pt). « A partir du document 4, comparez l’activité de l’enzyme Hexokinase en présence et en absence du 2-désoxy-glucose, et en vous basant sur les données précédentes expliquez l’utilisation de la molécule 2-DG dans le traitement du cancer, puis vérifiez l’hypothèse déjà proposée. »",
-    "Document 4 : activité de l’[[hexokinase]], 1.1 UA sans 2-DG, 0.37 UA avec 2-DG.", { t: "La chaîne d’explication ?", fort: true }],
+  set: BC({ jeu: "s24", mit: 0, cp: [], n: 0, ti: "Document 1, d’après NS 32F 2024", su: "le document du sujet" }),
+  text: ["Même exercice, question 3 (1,25 pt). « A partir du document 4, comparez l’activité de l’enzyme Hexokinase en présence et en absence du 2‑désoxy‑glucose, et en vous basant sur les données précédentes expliquez l’utilisation de la molécule 2‑DG dans le traitement du cancer, puis vérifiez l’hypothèse déjà proposée. »",
+    "Document 4 : activité de l’[[hexokinase]], 1.1 UA sans 2‑DG, 0.37 UA avec 2‑DG.", { t: "La chaîne d’explication ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { cp: [["2-DG → hexokinase inhibée → peu d’acide pyruvique → peu d’ATP → moins de divisions", true]], n: 1 }, d: 600 }],
     apres: { html: "Corrigé NR 32F, explication : « Traitement par 2-DG → Inhibition de l’enzyme Hexokinase → Faible transformation du glucose en Glucose-P → Faible quantité de l’acide pyruvique au niveau mitochondrial → Faible synthèse d’ATP → Réduction du nombre des divisions cellulaires → Régression du cancer » (0,75 pt). Puis la comparaison (0,25 pt) et la vérification de l’hypothèse (0,25 pt)." }, ...VF([
     ["2-DG → hexokinase inhibée → peu d’acide pyruvique → peu d’ATP → moins de divisions", true, "Oui : l’hexokinase inhibée transforme peu de glucose, d’où peu d’acide pyruvique, peu d’ATP et moins de divisions."],
@@ -401,7 +401,7 @@ const mots = {
   hyaloplasme: { t: "hyaloplasme", d: "Le liquide de la cellule qui entoure les organites, et où se déroulent la glycolyse et la fermentation. On dit aussi cytoplasme fondamental." },
   matrice: { t: "matrice", d: "Le compartiment central de la mitochondrie, entouré par la membrane interne. Elle contient les enzymes du cycle de Krebs." },
   "cycle-de-krebs": { t: "cycle de Krebs", d: "Une suite de réactions de la matrice qui dégrade l’acétyl-CoA en CO₂. Par tour, il forme 3 NADH,H⁺, 1 FADH₂ et 1 ATP. Les acides organiques du cycle sont régénérés à chaque tour." },
-  rh2: { t: "RH₂", d: "Le nom général des coenzymes réduits, des transporteurs d’hydrogène. Il désigne NADH,H⁺ ou FADH₂. En cédant ses électrons, RH₂ redevient R. Dès qu’on compte l’ATP, on distingue les deux : NADH,H⁺ libère 3 ATP, FADH₂ en libère 2." },
+  rh2: { t: "RH₂", d: "Le nom général des coenzymes réduits, des transporteurs d’hydrogène. Il désigne NADH,H⁺ ou FADH₂. En cédant ses électrons, RH₂ redevient R. Dès qu’on compte l’ATP, on distingue les deux : la réoxydation de NADH,H⁺ libère 3 ATP, celle de FADH₂ en libère 2." },
   "accepteur-final": { t: "accepteur final", d: "La molécule qui reçoit les électrons au bout de la chaîne respiratoire : le dioxygène. Il est réduit en eau : ½ O₂ + 2 H⁺ + 2 e⁻ → H₂O." },
   "chaine-respiratoire": { t: "chaîne respiratoire", d: "Une définition acceptée au bac (corrigé de la session normale 2024, filière SVT) : un ensemble de transporteurs d’électrons au niveau de la membrane mitochondriale interne, responsables des réactions d’oxydoréduction." },
   gradient: { t: "gradient de H⁺", d: "Une différence de concentration en H⁺ de part et d’autre de la membrane interne : plus de H⁺ dans l’espace intermembranaire, moins dans la matrice. Son énergie sert à fabriquer l’ATP." },
@@ -584,7 +584,7 @@ const CTL = {
         SYNTH_ATP.forEach((a) => { const x = root.querySelector(`[data-at="${a.id}"]`).value; val[a.id] = x === "" ? null : +x; if (val[a.id] !== a.v && !bad) bad = a; });
         T.essaisAt++;
         if (!bad || T.essaisAt >= 3) { T.at = Object.fromEntries(SYNTH_ATP.map((a) => [a.id, a.v])); T.done = true; sync(bad ? `Les valeurs sont posées : ${SYNTH_ATP.map((a) => `${a.nom} ${a.v}`).join(", ")}. Respiration : ${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp} ATP.` : ""); ctx.majNav(); return; }
-        const x = val[bad.id], conseil = bad.id === "gly" && x === G1.atpBrut ? "Tu as oublié l’investissement du début." : bad.id === "cha" && x === R1.rh2 * TAUX.NADH ? "Tu as compté le FADH₂ comme un NADH,H⁺." : bad.id === "cha" && x === R1.rh2 ? "Tu as compté chaque RH₂ comme un ATP." : bad.id === "fer" && x === 0 ? "La glycolyse n’a pas besoin d’O₂ : elle forme de l’ATP même sans lui." : "Reprends le compte étape par étape.";
+        const x = val[bad.id], conseil = bad.id === "gly" && x === G1.atpBrut ? "Tu as oublié l’investissement du début." : bad.id === "syn" && x === R1.rh2 * TAUX.NADH ? "Tu as compté le FADH₂ comme un NADH,H⁺." : bad.id === "syn" && x === R1.rh2 ? "Tu as compté chaque RH₂ comme un ATP." : bad.id === "fer" && x === 0 ? "La glycolyse n’a pas besoin d’O₂ : elle forme de l’ATP même sans lui." : "Reprends le compte étape par étape.";
         $("#sy-fb").innerHTML = ty(`Vérifie la voie « ${bad.nom} ». ${conseil}`);
       });
       if (T.done) $("#sy-at").hidden = true;

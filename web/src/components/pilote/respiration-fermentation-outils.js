@@ -80,7 +80,7 @@ export const R_RESTE_F = Math.round((100 - R_FERM) * 10) / 10;           // 97,9
 
 /* ---------- les courbes d'ExAO : un MODÈLE linéaire par morceaux (µmol/L par défaut, §9.3) ---------- */
 export const UNITE = "µmol/L";
-export const EXAO = { o2_0: 240, co2_0: 20, t_inj: 5, pente_o2: 8, pente_co2: 6, tmax: 30, ech: 5 };
+export const EXAO = { o2_0: 240, co2_0: 20, t_inj: 5, pente_o2: 8, pente_co2: 8, tmax: 30, ech: 5 };   // 1 CO₂ rejeté par O₂ consommé : mêmes pentes
 export const lin = (pts) => (t) => {
   if (t <= pts[0][0]) return pts[0][1];
   for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const [a, b] = pts[i - 1], [c, d] = pts[i]; return b + ((d - b) * (t - a)) / (c - a); }
@@ -96,12 +96,14 @@ export const DELTA_O2 = TAB_O2[0].o2 - TAB_O2[TAB_O2.length - 1].o2;     // l'O�
 /** les trois échelles verticales du tracé : [max, graduation] ; seule la première convient */
 export const ECHELLES = [
   { id: "ok", max: 250, pas: 50, nom: "0 à 250", retour: "" },
-  { id: "coupe", max: 120, pas: 20, nom: "0 à 120", retour: `Cette échelle s’arrête à 120 : les premières valeurs du tableau (${TAB_O2[0].o2}, ${TAB_O2[1].o2}) sortent du cadre.` },
+  { id: "coupe", max: 120, pas: 20, nom: "0 à 120", retour: `Cette échelle s’arrête à 120 : les premières valeurs du tableau (${TAB_O2.filter((r) => r.o2 > 120).map((r) => r.o2).join(", ")}) sortent du cadre.` },
   { id: "serre", max: 2000, pas: 500, nom: "0 à 2 000", retour: "Avec cette échelle, tous les points se confondent près de la base : on ne verrait pas la baisse." },
 ];
 export const TOL_Y = 10;                                                    // tolérance de lecture, en µmol/L
 /** anaérobiose : l'O₂ tombe à 0 vers 12 min, le CO₂ monte encore ; l'éthanol apparaît ensuite */
-export const ANAER = { t_o2: 12, o2_0: 240, tmax: 30, co2_0: 20, pente_co2_resp: 8, pente_co2_ferm: 5, pente_et: 6 };
+export const ANAER = { t_o2: 12, o2_0: 120, tmax: 30, co2_0: 20, pente_et: 6 };
+ANAER.pente_co2_resp = ANAER.o2_0 / ANAER.t_o2;     // respiration : autant de CO₂ rejeté que d'O₂ consommé
+ANAER.pente_co2_ferm = ANAER.pente_et;               // fermentation alcoolique : 1 CO₂ par éthanol
 const A_ = ANAER;
 export const O2_ANAER = lin([[0, A_.o2_0], [A_.t_o2, 0], [A_.tmax, 0]]);
 const co2At = A_.co2_0 + A_.pente_co2_resp * A_.t_o2;
@@ -235,10 +237,10 @@ export const BLOCS = [
   { id: "syn", nom: "ATP synthase" }, { id: "o2", nom: "½ O₂ → H₂O" },
 ];
 /** les liaisons à tracer : [départ, arrivée, retour si l'élève l'écrit à l'envers] */
-export const LIENS = [["gly", "pyr"], ["pyr", "kre"], ["pyr", "fer"], ["kre", "rh2"], ["rh2", "cha"], ["cha", "syn"], ["o2", "cha"]];
+export const LIENS = [["gly", "pyr"], ["gly", "rh2"], ["pyr", "kre"], ["pyr", "fer"], ["kre", "rh2"], ["rh2", "cha"], ["cha", "syn"], ["o2", "cha"]];
 export const SYNTH_ATP = [
   { id: "gly", nom: "glycolyse", v: R1.g.atp }, { id: "kre", nom: "matrice", v: R1.m.atp },
-  { id: "cha", nom: "chaîne respiratoire", v: R1.chaine }, { id: "fer", nom: "fermentation (par glucose)", v: F1.atp },
+  { id: "syn", nom: "phosphorylation oxydative", v: R1.chaine }, { id: "fer", nom: "fermentation (par glucose)", v: F1.atp },
 ];
 
 /* ---------- l'exercice du bac, SVT 2024 N (NS 32F Ex. 1, Q1) : le document 1 ---------- */
@@ -261,9 +263,9 @@ export const DOC3 = { temp: { cox: 38, wt: 37 }, ucp: { cox: 6, wt: 2 } };
 export const FIN = [
   ["Le glucose cède ses électrons.", "L’O₂ les reçoit au bout de la chaîne : c’est l’accepteur final."],
   ["Leur chute pompe les H⁺ hors de la matrice.", "Leur retour par la sphère pédonculée fait l’ATP."],
-  ["Percer la membrane : de la chaleur. Bloquer la chaîne : tout s’arrête.", "L’ATP n’est pas une réserve : il est refait sans cesse."],
+  ["Percer la membrane : de la chaleur. Bloquer la chaîne : l’O₂ et l’ATP mitochondrial s’arrêtent.", "L’ATP n’est pas une réserve : il est refait sans cesse."],
   ["Sans O₂, la fermentation refait les R.", `La glycolyse continue : ${F1.atp} ATP par glucose.`],
-  [`${R1.atp} ATP contre ${F1.atp}, et ${fr(R_RESP)} % contre ${fr(R_FERM)} % de rendement.`, "Le reste de l’énergie part en chaleur, ou reste dans les déchets organiques."],
+  [`${R1.atp} ATP contre ${F1.atp} par glucose.`, "Le reste de l’énergie part en chaleur, ou reste dans les déchets organiques."],
 ];
 
 /* ---------- le texte des scènes (copie de outilsGh : *x* italique, ^{2} exposant, _{0} indice) ---------- */

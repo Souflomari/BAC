@@ -33,7 +33,7 @@ export function scenesA(ctx, O) {
     for (let i = 0; i < L.length; i++) { if (d <= L[i] || i === L.length - 1) { const k = L[i] ? d / L[i] : 0; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]; } d -= L[i]; }
     return pts[pts.length - 1];
   };
-  const ROUTE_A = [[410, 215], [410, 470], [700, 470]], ROUTE_B = [[285, 370], [600, 335]], ROUTE_C = [[230, 370], [500, 370]];
+  const ROUTE_A = [[410, 215], [410, 470], [700, 470]], ROUTE_B = [[700, 470], [600, 335]], ROUTE_C = [[230, 370], [500, 370]];
   const PLACES = [[95, -65], [125, 15], [75, 85], [-30, 95], [-125, 65], [-135, -75]];   // les mitochondries d'une levure, loin du noyau
   const mitoOvale = (parent, cx, cy, rx, ry, k) => {
     const gg = E("g", {}, parent);
@@ -82,10 +82,12 @@ export function scenesA(ctx, O) {
       const p = this.p, z = p.z, d = clamp(p.deux, 0, 1);
       this.T.set(p.ti, p.su);
       show(this.A, clamp(1 - Math.abs(z), 0, 1) * (1 - d)); show(this.B, clamp(1 - Math.abs(z - 1), 0, 1) * (1 - d)); show(this.C, clamp(1 - Math.abs(z - 2), 0, 1) * (1 - d)); show(this.D, d);
-      const o = p.o2, seg = o < 1 ? [ROUTE_A, o] : o < 2 ? [ROUTE_B, o - 1] : [ROUTE_C, o - 2];
+      const o = p.o2, seg = o <= 1 ? [ROUTE_A, o] : o <= 2 ? [ROUTE_B, o - 1] : [ROUTE_C, o - 2];
+      // le jeton apparaît et disparaît à chaque changement de vue : il ne saute pas d'une vue à l'autre
+      const f = seg[1], k = seg[0] === ROUTE_A ? 0 : seg[0] === ROUTE_B ? 1 : 2, au = k === 0 ? 1 : clamp(f / 0.12, 0, 1), fin = k === 2 ? 1 : clamp((1 - f) / 0.12, 0, 1);
       const [x, y] = poly(seg[0], seg[1]);
       this.dot.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`);
-      show(this.dot, o > 0.001 && d < 0.5 ? 1 : 0);
+      show(this.dot, o > 0.001 && d < 0.5 ? Math.min(au, fin) : 0);
     },
   });
 
@@ -150,7 +152,7 @@ export function scenesA(ctx, O) {
       this.s = {
         o2: E("polyline", { class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round" }, g),
         co2: E("polyline", { class: "k-a nofill", "stroke-width": 4, "stroke-linejoin": "round" }, g),
-        et: E("polyline", { class: "k-b nofill", "stroke-width": 4, "stroke-linejoin": "round" }, g),
+        et: E("polyline", { class: "k-b nofill", "stroke-width": 4, "stroke-linejoin": "round", "stroke-dasharray": "12 7" }, g),
         gh: E("polyline", { class: "k-dim nofill", "stroke-width": 3.5, "stroke-dasharray": "10 8" }, g),
         lg: E("polyline", { class: "k-a nofill", "stroke-width": 3.5 }, g),
       };
@@ -199,7 +201,7 @@ export function scenesA(ctx, O) {
         tc = tmax;
         this.s.o2.setAttribute("points", serie(O2_ANAER, 0, tmax, tc)); show(this.s.o2, 1); this.s.co2.setAttribute("points", serie(CO2_ANAER, 0, tmax, tc)); show(this.s.co2, 1);
         lab("o2", 0.5, O2_ANAER, 10, -12); lab("co2", tmax, CO2_ANAER, -70, -12);
-        const e = clamp(p.et, 0, 1); this.s.et.setAttribute("points", serie(ET_ANAER, 0, tmax, lerp(0, tmax, e))); show(this.s.et, e > 0 ? 1 : 0); this.lab.et.setAttribute("x", X(tmax) - 70); this.lab.et.setAttribute("y", Y(ET_ANAER(tmax)) - 30); show(this.lab.et, e > 0.95 ? 1 : 0);
+        const e = clamp(p.et, 0, 1); this.s.et.setAttribute("points", serie(ET_ANAER, ANAER.t_o2, tmax, lerp(ANAER.t_o2, tmax, e))); show(this.s.et, e > 0 ? 1 : 0); this.lab.et.setAttribute("x", X(ANAER.t_o2) + 14); this.lab.et.setAttribute("y", Y(0) - 70); show(this.lab.et, e > 0 ? 1 : 0);
         setFx(this.note, "Bioréacteur fermé : aucun apport d’O₂"); show(this.note, 1);
       } else if (p.jeu === "mito") {
         tc = lerp(MITO.t_glu, tmax, clamp(p.curve, 0, 1));
