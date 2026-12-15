@@ -1,0 +1,93 @@
+{
+ "bloquants": [
+  {
+   "cle": "tangentes",
+   "defaut": "La scène dessine des « tangentes parallèles » qui ne touchent pas la courbe. Elles passent environ 0,7 unité de pH à côté de chaque branche, alors que l'étape annonce justement la construction des tangentes. La médiane passe par E seulement parce que le code la fait passer par (V_E ; pH_E), pas parce qu'elle sort de vraies tangentes. Un élève qui recopie le tracé apprend une construction fausse.",
+   "preuve": "dosage-scenes-b.js l.200-210 : pente 0,72, décalage dH = ±2,9 autour de la droite pH_E + 0,72(V − V_E). Calcul sur phL : l'écart minimal entre la courbe et la droite du haut vaut 0,73 pH (V = 12,59 mL) et 0,70 pH pour celle du bas (V = 11,36 mL). Les vraies tangentes de pente 0,72 touchent la courbe en (11,37 ; 6,01) et (12,60 ; 11,26), à ±2,18 de la médiane et non à ±2,9. Pour s18 (pente 0,89, dH 2,5), l'écart n'est que de 0,13 à 0,18 pH.",
+   "correction": "Calculer les points où dpH/dV = pente (un de chaque côté du saut), faire passer chaque droite par son point de contact, puis tracer la médiane entre les deux droites (ou mettre dH = 2,18 pour la courbe de la leçon). Faire de même pour s18."
+  },
+  {
+   "cle": "exercice 6",
+   "defaut": "En mode « tg », la figure annonce « avec la construction des tangentes parallèles », mais les droites sont fixes : pente 0,65 et décalage ±2,6, quelle que soit la courbe tirée. Elles restent loin de la courbe : jusqu'à 0,98 pH pour les acides carboxyliques et 2,1 pH pour HSO₃⁻ (pK_A = 7,2), dont le saut est plus court.",
+   "preuve": "exercices/dosage.js l.87-90 : pente = 0.65, seg(±2.6). En balayant les 44 tirages de tirageDosage × 6 acides, l'écart maximal courbe-droite vaut 2,12 pH (HSO₃⁻, C_A = 0,03, C_B = 0,02, V_A = 15, V_E = 22,5) et 0,98 pH (acide propanoïque, mêmes tirages).",
+   "correction": "Calculer pour chaque tirage les deux points de contact de même pente (dfn(v) = pente, de part et d'autre de V_E), tracer les droites par ces points et la médiane entre elles. Ou retirer la mention « construction des tangentes » et marquer seulement E."
+  }
+ ],
+ "aCorriger": [
+  {
+   "cle": "totale",
+   "defaut": "Le retour dit que n(HO⁻) restant est « dix millions de fois plus petit » que x_max. Le rapport calculé vaut 4,1 × 10⁷ : quarante millions, pas dix.",
+   "preuve": "TOT.rapport = 6,0e-4 / 1,46e-11 = 4,10 × 10⁷ (node). dosage-moteur.js l.234.",
+   "correction": "Écrire « des dizaines de millions de fois plus petit », ou afficher le rapport calculé (≈ 4 × 10⁷)."
+  },
+  {
+   "cle": "tangentes",
+   "defaut": "La ligne de dérivation dit que la médiane « coupe la courbe exactement en E ». La méthode des tangentes parallèles est une construction graphique approchée. Elle ne donne E exactement que pour une courbe symétrique autour du saut.",
+   "preuve": "dosage-moteur.js l.385 : r « elle coupe la courbe exactement en E ».",
+   "correction": "Remplacer par « elle coupe la courbe au point d'équivalence E »."
+  },
+  {
+   "cle": "retour-goutte",
+   "defaut": "Le texte dit : « À 12,0 mL, le dernier acide est consommé. Les deux gouttes suivantes laissent leurs HO⁻ libres : le pH saute de 7,1 à 10,2 ». Or les deux gouttes animées vont de 11,95 à 12,05 mL : la première arrive avant l'équivalence et réagit encore avec l'acide. Seule la seconde laisse des HO⁻ libres.",
+   "preuve": "V_AV_G = 11,95, V_AP_G = 12,05 (dosage-outils.js l.122-123). À 11,95 mL, il reste 0,05 mL × 0,10 mol·L⁻¹ = 5 × 10⁻⁶ mol d'acide.",
+   "correction": "« La dernière goutte avant 12,0 mL consomme l'acide restant, la suivante laisse ses HO⁻ libres : le pH saute de 7,1 à 10,2. »"
+  },
+  {
+   "cle": "question",
+   "defaut": "« Deux gouttes font basculer ce que 12 mL n'avaient pas touché » : l'énigme a montré 11,95 mL versés sans changement, et non 12 mL. Le retour de la première option de « goutte » parle aussi de « 11 mL ». Le même volume est donc dit de trois façons.",
+   "preuve": "dosage-moteur.js l.196 (combV1 = 12) ; l.180 « pendant 11 mL » ; texte de goutte : « On a déjà versé 11,95 mL ».",
+   "correction": "Utiliser vAvG (11,95 mL) dans les deux phrases."
+  },
+  {
+   "cle": "goutte",
+   "defaut": "Dans la scène, le bécher reste « incolore » tant que vir ≤ 0,5, c'est-à-dire jusqu'à pH ≈ 9,1. À V_E = 12,0 mL (pH = 8,66, dans la zone 8,2–10), la phénolphtaléine est déjà rose pâle, et l'animation passe par cet instant. Le rendu bascule tout d'un coup au milieu de la zone de virage, alors que la teinte change dès 8,2.",
+   "preuve": "dosage-scenes-a.js l.256 : vire = st.vir > 0.5 ; etatDosage(12).vir = 0,26 (node).",
+   "correction": "Afficher une teinte intermédiaire (« rose pâle ») pour 0 < vir < 1, ou basculer au seuil pH = 8,2."
+  },
+  {
+   "cle": "bac",
+   "defaut": "« exercice I, partie II (2,75 pt) » : les 2,75 pt ne couvrent que la sous-partie 1 (dosage) de la partie II. La partie II contient aussi l'estérification.",
+   "preuve": "docs/sujets/pc/reactions-acido-basiques.md l.309-321 : sous-partie dosage ≈ 2,75 pt, sous-partie 2 = estérification.",
+   "correction": "« exercice I, partie II, sous-partie 1 (2,75 pt) »."
+  },
+  {
+   "cle": "exercice 7",
+   "defaut": "Le pH lu à la demi-équivalence est le pH exact, différent du pK_A tabulé de 0,008 à 0,036 pour l'acide méthanoïque. La correction écrit pourtant « pK_A = pH = 3,79 » puis identifie l'acide de pK_A 3,75. Le texte affirme donc deux pK_A différents pour le même acide.",
+   "preuve": "Balayage des tirages : pH(V_E/2) − pK_A ∈ [0,008 ; 0,036] pour 3,75 ; [0,003 ; 0,013] pour 4,2 (node, phDosageAcide). exercices/dosage.js l.433, 452, 459.",
+   "correction": "Afficher pH = pK_A arrondi à 2 chiffres (frTex(item.pKA, 2)) dans l'énoncé et la correction, ou écrire « pK_A ≈ pH = … » et conclure par la valeur la plus proche du tableau."
+  },
+  {
+   "cle": "exercice 10",
+   "defaut": "Cas 2025 (étiquette) : l'option juste dit « l'écart relatif est de 0,2 % », mais la correction dit « 0,16 % ». Le même écart apparaît avec deux arrondis.",
+   "preuve": "(500 − 499,2)/500 = 0,16 %. exercices/dosage.js l.605 et l.610.",
+   "correction": "Utiliser 0,16 % partout, ou 0,2 % partout."
+  },
+  {
+   "cle": "exercice 2",
+   "defaut": "Cas ammoniac : le leurre K_A·K_e a pour retour « Tu as multiplié K_A et K_e au lieu de diviser ». Mais la bonne réponse de ce cas est 1/K_A, et K_e n'y figure pas. Le retour décrit une erreur qui ne correspond pas au calcul attendu.",
+   "preuve": "exercices/dosage.js l.187 : K = 10^pKA pour la base. l.198 : leurre 10^(−pKA)·1e-14 avec ce retour, pour les deux cas.",
+   "correction": "Pour la base, remplacer ce leurre par K_e/K_A (≈ 6 × 10⁻²⁴ → plutôt K_A/K_e = 10^(14 − 9,22)) avec un retour adapté, ou n'utiliser le leurre K_A·K_e que pour le cas acide."
+  },
+  {
+   "cle": "etiquette",
+   "defaut": "L'option et son retour affichent « C_0·M ≈ 499 g·L⁻¹ (écart 0,2 %) », alors que C_0·M = 499,2 g·L⁻¹ (valeur que reprend l'exercice 10) et que l'écart vaut 0,16 %. Les deux arrondis ne se retrouvent pas l'un l'autre.",
+   "preuve": "fr(S25.Cm, 0) = « 499 » ; fr(S25.ecartRel, 1) = « 0,2 » ; valeurs exactes : 499,2 et 0,16 %.",
+   "correction": "Afficher 499,2 g·L⁻¹ et 0,16 %, ou 499 et 0,2 % partout dans la leçon et dans les exercices."
+  },
+  {
+   "cle": "dilution",
+   "defaut": "Dans la scène « chaîne » (s25, et s22 à l'étape masse), la concentration est affichée sans unité : « C_A = 4,8 × 10⁻² », « C_a = 5 × 10⁻² ».",
+   "preuve": "dosage-scenes-a.js l.349 et l.355 : `*C*_{A} = ${sciF(S25.CA, 1)}` sans « mol·L⁻¹ ».",
+   "correction": "Ajouter « mol·L^{−1} »."
+  }
+ ],
+ "aDiscuter": [
+  {
+   "cle": "bbt",
+   "defaut": "Le retour dit que le B.B.T « vire trop tôt » et ne convient pas. C'est conforme au critère du bac (la zone doit contenir pH_E), mais sur la courbe de la leçon, sa zone 6–7,6 est traversée entre 11,36 et 11,98 mL. La fin du virage est donc à 0,02 mL de V_E, dans le saut. « Trop tôt » est vrai selon le critère, mais à peine visible sur le volume.",
+   "preuve": "vPhL(6,0) = 11,36 mL ; vPhL(7,6) = 11,98 mL (node, VIR_LECON.bbt).",
+   "correction": "Garder le critère du bac, mais formuler « sa zone ne contient pas pH_E » sans « vire trop tôt », ou choisir un exemple où l'écart de volume est visible (le rouge de méthyle : 2,6 à 11,6 mL)."
+  }
+ ],
+ "nonVerifie": "Je n'ai pas vérifié l'historique : que Descroizilles ait fait son tube gradué vers 1791 « pour mesurer la force des alcalis puis le titre du vinaigre », et l'ordre de ces deux usages. Je n'ai pas non plus vérifié les noms « pipette » et « burette » attribués à Gay-Lussac en 1824. Les barèmes, numéros de question et données des sujets 2018, 2020, 2022, 2024 et 2025 ont été recoupés avec docs/sujets/pc/reactions-acido-basiques.md, et tous concordent. Je ne les ai pas comparés aux scans eux-mêmes.\n\nCe qui est vérifié : pour chaque étape à question, l'option juste et les leurres ont été recalculés avec node en important dosage-outils.js. Aucune option juste n'est fausse, et aucun leurre n'est égal en valeur à la bonne réponse. Les scènes ont été vérifiées par la lecture du code (nombres et étiquettes, géométrie des tangentes et de la flèche 2022 calculée) ; je ne les ai pas vues rendues. Ce que montrent les dessins du tableau d'avancement et du montage n'a pas été vérifié.\n\nPour les exercices, j'ai énuméré les 44 tirages de tirageDosage, mais pas les sorties de sciTex/frTex (format exact de « 3 × 10⁻² » contre « 3,0 × 10⁻² »), ni l'harness (h.pick, melange). Je n'ai pas vérifié si la tolérance de 0,6 mL de l'exercice 6 tient compte de l'échantillonnage à 140 points de la courbe dérivée, dont le pic peut tomber jusqu'à 0,1 mL de V_E. Je n'ai pas lu les notions correspondantes de docs/bible/ ni les cadres de docs/referentiel/ pour confirmer le niveau de programme de chaque affirmation (critère de choix de l'indicateur, réaction totale si K > 10⁴)."
+}

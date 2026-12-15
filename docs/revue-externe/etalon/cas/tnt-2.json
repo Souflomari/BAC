@@ -1,0 +1,146 @@
+{
+  "id": "tnt-2",
+  "lecon": "transformations-non-totales",
+  "commit": "735ba9ffd0a32515993dd5dfa91679535d1e6756",
+  "rapport": "docs/revue-externe/rapports/23-secondes-relectures.md, « Transformations non totales »",
+  "usage": "mesure",
+  "preuve_commit": "Les fichiers de la leçon sont identiques entre la reprise edf7a575 et 735ba9ff (dernier commit avant 5417b0a2 du 30 novembre, qui ne retouche que la ponctuation de quelques options non citées ; rapport commité à 8362a45c, 16 h 10) ; le moteur compte 52 clés, le nombre d’étapes annoncé par le rapport, et contient les phrases citées. Exemples : « H₃O⁺ : elle », « CH₃COO⁻ : elle », « Le compte passe de … à environ … ».",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "bloquant",
+      "cle": "retour",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "La scène affiche « undefined » quatre fois."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "double-fleche",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "equilibre",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "catalyseur",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers."
+    },
+    {
+      "n": 2,
+      "gravite": "bloquant",
+      "cle": "vitesse-avancement",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers."
+    },
+    {
+      "n": 3,
+      "gravite": "bloquant",
+      "cle": "tableau",
+      "type": "etat-intermediaire-faux",
+      "visible": "revelation",
+      "resume": "À la révélation, le tableau d’avancement perd toutes ses cases."
+    },
+    {
+      "n": 4,
+      "gravite": "bloquant",
+      "cle": "curseur-ph",
+      "type": "etat-intermediaire-faux",
+      "visible": "mouvement",
+      "resume": "À l’entrée, le panneau affiche un taux lu avant la fin de la transition, différent de la scène."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "eau-base",
+      "type": "science",
+      "visible": "statique",
+      "resume": "La bonne réponse écrit une flèche simple alors que les demi-équations voisines utilisent la double flèche."
+    },
+    {
+      "n": 6,
+      "gravite": "a-corriger",
+      "cle": "dilution-calc",
+      "type": "reponse-avant-question",
+      "visible": "revelation",
+      "resume": "Le pari précédent et la scène donnent déjà le compte après dilution, donc le taux demandé."
+    },
+    {
+      "n": 7,
+      "gravite": "a-corriger",
+      "cle": "dilution-pari",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "La même phrase apparaît deux fois de suite, dans le retour puis dans la suite."
+    },
+    {
+      "n": 8,
+      "gravite": "a-corriger",
+      "cle": "dilution-pari",
+      "type": "etat-intermediaire-faux",
+      "visible": "revelation",
+      "resume": "L’étiquette de l’ancien pourcentage reste sous la courbe une fois celle-ci montée."
+    },
+    {
+      "n": 8,
+      "gravite": "a-corriger",
+      "cle": "dilution-pourquoi",
+      "type": "etat-intermediaire-faux",
+      "visible": "revelation",
+      "resume": "L’étiquette de l’ancien pourcentage reste sous la courbe une fois celle-ci montée."
+    },
+    {
+      "n": 9,
+      "gravite": "a-corriger",
+      "cle": "curseur-ph",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le taux s’affiche 0,000 quand la barre n’est pas nulle."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "inverse",
+      "type": "mise-en-page",
+      "visible": "mouvement",
+      "resume": "À la première image de l’entrée, la grille recouvre la vignette."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "dilution-pari",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Au téléphone, la note de bas de scène sort du cadre à droite."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "retour",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Au téléphone, la note de bas de scène sort du cadre à droite."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "q2",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Accord faux : « elle » pour des ions masculins."
+    }
+  ]
+}

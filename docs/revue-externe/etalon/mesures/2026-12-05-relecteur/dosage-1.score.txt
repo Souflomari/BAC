@@ -1,0 +1,238 @@
+Cas dosage-1 — leçon dosage, commit 7756c06b (usage : mesure)
+
+Défauts connus, côte à côte avec les constats de la relecture (à confirmer à la main) :
+[x] n°1 bloquant · avant-E · reponse-avant-question · statique
+      connu   : La séquence d’entrée verse déjà le volume et affiche les compteurs qui donnent la réponse.
+      relecture (bloquant) : La scène donne la réponse avant la question. Le panneau de la scène affiche en rouge « HO⁻ libres : 0 » et le bécher ne contient aucun jeton rouge, alors que l…
+      relecture (a-corriger) : L'état de départ est interpolé au lieu d'être posé. À l'entrée, la scène repart de l'étape précédente (« V_B = 11,9 mL (12 jetons HO⁻) », 12 CH₃COO⁻), redescen…
+[x] n°2 bloquant · equivalence · reponse-avant-question · statique
+      connu   : La relation à l’équivalence est affichée en formule, dans un encadré et dans une fiche avant la question.
+      relecture (bloquant) : Avant la question « ce qui est égal, ce sont… », le panneau écrit la relation n(AH)₀ = n(HO⁻)_E ⇔ C_A V_A = C_B V_E. La scène écrit aussi « 12 jetons HO⁻ versé…
+      relecture (a-corriger) : Les formules du panneau sont coupées à droite, à 1280 comme à 390 : equivalence s'arrête à « C_A V_A = » (C_B V_E invisible) ; tangentes à « deux tangentes par…
+[x] n°3 bloquant · apres-E · reponse-avant-question · statique
+      connu   : La séquence d’entrée dépasse l’équivalence et montre les ions libres demandés.
+      relecture (bloquant) : La scène donne la réponse. Pendant l'entrée, la séquence porte V à 16 mL. Avant la question, la scène montre quatre jetons rouges et « HO⁻ libres : 4 », ce qui…
+[ ] n°4 bloquant · pHE · reponse-avant-question · statique
+      connu   : La courbe entière et le point E sur un axe gradué donnent le pH demandé.
+[ ] n°5 bloquant · rappel · reponse-avant-question · statique
+      connu   : Un curseur actif et la courbe graduée permettent de lire la réponse avant de choisir.
+[ ] n°6 bloquant · bande · reponse-avant-question · statique
+      connu   : La bande de virage est déjà posée sur le début de la courbe, ce qui réfute un leurre.
+[x] n°7 bloquant · choix · reponse-avant-question · statique
+      connu   : Seul le bon indicateur est dessiné sur la courbe, et la fiche donne la règle de choix.
+      relecture (bloquant) : La figure désigne la réponse. Avant la question, une seule bande de virage est tracée, celle de la phénolphtaléine, étiquetée « phénolphtaléine (8,2–10) ». Le …
+[x] n°7 bloquant · bac-ind · reponse-avant-question · statique
+      connu   : Seul le bon indicateur est dessiné sur la courbe, et la fiche donne la règle de choix.
+      relecture (bloquant) : Même défaut que pour `choix`. Avant la question, seule la bande « rouge de crésol (7,2–8,8) » est tracée, avec E (10,0 mL ; 8,0) à l'intérieur. Les deux autres…
+[x] n°8 bloquant · q3 · reponse-avant-question · statique
+      connu   : Le sous-titre du quiz traduit directement la question en sa réponse.
+      relecture (bloquant) : La scène du quiz écrit sous la question « pH = pK_A en V_B = ? » le sous-titre « repérer la demi-équivalence ». La demi-équivalence est par définition V_B = V_…
+[x] n°9 bloquant · totale · mise-en-page · statique
+      connu   : Des formules longues sont tronquées à droite à 1280 px, dont une valeur nécessaire.
+      relecture (a-corriger) : Le nombre du texte ne correspond pas à l'écran. La rétroaction dit « n(HO⁻) restant est dix millions de fois plus petit que x_max ». L'écran affiche 6,0 × 10⁻⁴…
+[x] n°9 bloquant · tangentes · mise-en-page · statique
+      connu   : Des formules longues sont tronquées à droite à 1280 px, dont une valeur nécessaire.
+      relecture (a-corriger) : La révélation efface la construction. Avant la réponse, les tangentes, la médiane et E sont tracés. Dès la réponse, l'animation les fait disparaître en 0,6 s e…
+      relecture (a-corriger) : Les « tangentes parallèles » ne touchent pas la courbe de la leçon. Elles sont tracées à ±2,9 unités de pH de la médiane, avec une pente fixe de 0,72. Le calcu…
+[x] n°9 bloquant · demi · mise-en-page · statique
+      connu   : Des formules longues sont tronquées à droite à 1280 px, dont une valeur nécessaire.
+      relecture (a-corriger) : L'étiquette « V_E/2 = 6,0 mL » est barrée par la courbe : le trait noir passe au milieu du texte rouge.
+[x] n°10 bloquant · tangentes · science · statique
+      connu   : Les droites dites tangentes ne touchent pas la courbe ou la coupent.
+      relecture (a-corriger) : La révélation efface la construction. Avant la réponse, les tangentes, la médiane et E sont tracés. Dès la réponse, l'animation les fait disparaître en 0,6 s e…
+      relecture (a-corriger) : Les « tangentes parallèles » ne touchent pas la courbe de la leçon. Elles sont tracées à ±2,9 unités de pH de la médiane, avec une pente fixe de 0,72. Le calcu…
+[ ] n°10 bloquant · bac-lecture · science · statique
+      connu   : Les droites dites tangentes ne touchent pas la courbe ou la coupent.
+[x] n°10 bloquant · bac-rapport · science · statique
+      connu   : Les droites dites tangentes ne touchent pas la courbe ou la coupent.
+      relecture (a-corriger) : Notation cassée dans la rétroaction et dans la copie rédigée : l'exposant s'affiche « 10^(pH_E − pK_A) » avec les tirets bas bruts (« 10 pH_E − pK_A »), dans l…
+[ ] n°10 bloquant · exercice 6 · science · statique
+      connu   : Les droites dites tangentes ne touchent pas la courbe ou la coupent.
+[ ] n°11 bloquant · exercice 5 · exercice · statique
+      connu   : Le volume tiré rend toujours égales quantité restante et quantité formée : l’erreur de confusion tombe juste.
+[ ] n°12 bloquant · exercice 7 · exercice · statique
+      connu   : Des accolades LaTeX brutes apparaissent dans les énoncés, retours et corrections.
+[ ] n°12 bloquant · exercice 9 · exercice · statique
+      connu   : Des accolades LaTeX brutes apparaissent dans les énoncés, retours et corrections.
+[ ] n°13 bloquant · exercice 7 · reponse-avant-question · statique
+      connu   : Un seul point lu et les options de Q2 permettent de répondre par simple correspondance.
+[ ] n°14 bloquant · saut · science · statique
+      connu   : Deux faits marqués « à vérifier » dans le plan sont présentés comme établis.
+[x] n°14 bloquant · etiquette · science · statique
+      connu   : Deux faits marqués « à vérifier » dans le plan sont présentés comme établis.
+      relecture (a-corriger) : Le calcul demandé est fait dans les options : la bonne réponse et un leurre écrivent tous deux « 499 ». La bonne est la seule chiffrée avec un écart et la seul…
+[ ] n°14 bloquant · exercice 10 · science · statique
+      connu   : Deux faits marqués « à vérifier » dans le plan sont présentés comme établis.
+[x] n°15 a-corriger · fleche-K · mise-en-page · statique
+      connu   : Le libellé du champ de saisie est éclaté sur toute la largeur du panneau.
+      relecture (a-corriger) : L'intitulé de la question est cassé : « Avec p K A = 4,75 et K e = 10⁻¹⁴, K vaut… ». Les lettres et les indices s'affichent espacés, en blocs séparés. Le même …
+      relecture (a-corriger) : Les sous-titres de scène affichent des tirets bas bruts : « pK_A = 4,75 · K_e = 10⁻¹⁴ » (fleche-K), « V_A = 20,0 mL · C_B = 0,10 mol·L⁻¹ · V_E = 12,0 mL » (ca)…
+[x] n°15 a-corriger · totale · mise-en-page · statique
+      connu   : Le libellé du champ de saisie est éclaté sur toute la largeur du panneau.
+      relecture (a-corriger) : Le nombre du texte ne correspond pas à l'écran. La rétroaction dit « n(HO⁻) restant est dix millions de fois plus petit que x_max ». L'écran affiche 6,0 × 10⁻⁴…
+[x] n°15 a-corriger · tableau-avant · mise-en-page · statique
+      connu   : Le libellé du champ de saisie est éclaté sur toute la largeur du panneau.
+      relecture (bloquant) : La réponse vient de l'étape précédente et du tableau. La scène d'avant-E affichait « CH₃COOH restants : 8 » avec « 1 jeton = 1,0 × 10⁻⁴ mol », ce qui donne 8,0…
+[x] n°15 a-corriger · demi · mise-en-page · statique
+      connu   : Le libellé du champ de saisie est éclaté sur toute la largeur du panneau.
+      relecture (a-corriger) : L'étiquette « V_E/2 = 6,0 mL » est barrée par la courbe : le trait noir passe au milieu du texte rouge.
+[ ] n°15 a-corriger · ceq · mise-en-page · statique
+      connu   : Le libellé du champ de saisie est éclaté sur toute la largeur du panneau.
+[x] n°16 a-corriger · fleche-K · texte · statique
+      connu   : Des sous-titres affichent des tirets bas bruts au lieu d’indices.
+      relecture (a-corriger) : L'intitulé de la question est cassé : « Avec p K A = 4,75 et K e = 10⁻¹⁴, K vaut… ». Les lettres et les indices s'affichent espacés, en blocs séparés. Le même …
+      relecture (a-corriger) : Les sous-titres de scène affichent des tirets bas bruts : « pK_A = 4,75 · K_e = 10⁻¹⁴ » (fleche-K), « V_A = 20,0 mL · C_B = 0,10 mol·L⁻¹ · V_E = 12,0 mL » (ca)…
+[ ] n°16 a-corriger · ca · texte · statique
+      connu   : Des sous-titres affichent des tirets bas bruts au lieu d’indices.
+[ ] n°16 a-corriger · rapport · texte · statique
+      connu   : Des sous-titres affichent des tirets bas bruts au lieu d’indices.
+[ ] n°16 a-corriger · retour-volume · texte · statique
+      connu   : Des sous-titres affichent des tirets bas bruts au lieu d’indices.
+[x] n°17 a-corriger · lent · reponse-avant-question · statique
+      connu   : Le mini-bécher montre les jetons avant la question et réfute les leurres.
+      relecture (bloquant) : Erreur de science dans la rétroaction de la bonne réponse : « tant que les deux formes coexistent, leur rapport varie peu, donc son logarithme aussi ». De 4 à …
+      relecture (a-corriger) : Seule la bonne option est justifiée, et elle est la plus longue. Les deux leurres sont contredits par l'écran avant même qu'on les choisisse : le bécher affich…
+[ ] n°17 a-corriger · saut · science · statique
+      connu   : Après le saut, aucun ion hydroxyde libre n’est dessiné, par arrondi.
+[x] n°18 a-corriger · base-faible · reponse-avant-question · statique
+      connu   : Le texte qualifie l’ion d’acide, mot que la question demande ensuite de trouver.
+      relecture (bloquant) : Le texte de la question donne la conclusion : « le bécher contient l'acide NH₄⁺. Donc pH_E est… ». Le mot « acide » suffit pour répondre « inférieur à 7 ». Ce …
+[x] n°19 a-corriger · bbt · reponse-avant-question · statique
+      connu   : Question oui/non à bonne réponse seule, bande déjà tracée, justification donnée juste avant.
+      relecture (a-corriger) : La figure montre la conclusion avant la question : la bande B.B.T (6–7,6) est tracée sur toute la largeur, avec E (12,0 mL ; 8,7) visiblement au-dessus. Sur la…
+[x] n°20 a-corriger · etiquette · forme-des-options · statique
+      connu   : La bonne option est la seule positive, la seule avec la formule et le calcul déjà fait.
+      relecture (a-corriger) : Le calcul demandé est fait dans les options : la bonne réponse et un leurre écrivent tous deux « 499 ». La bonne est la seule chiffrée avec un écart et la seul…
+[ ] n°21 a-corriger · bac · autre · statique
+      connu   : Une question à bonne réponse unique est codée en pari, sans indice ni second essai.
+[ ] n°22 a-corriger · equation · forme-des-options · statique
+      connu   : Un leurre est le seul sans états physiques ; une bonne réponse est la seule chiffrée.
+[x] n°22 a-corriger · q1 · forme-des-options · statique
+      connu   : Un leurre est le seul sans états physiques ; une bonne réponse est la seule chiffrée.
+      relecture (a-corriger) : La bonne option est la seule qui donne un nombre (20,0 mL), la seule qui reprend le mot « flèche » de l'énoncé et la plus longue. Les deux leurres reprennent d…
+[ ] n°23 a-corriger · bac-2a · science · statique
+      connu   : Une valeur de pH à l’équivalence non vérifiée est affichée comme issue du sujet.
+[ ] n°23 a-corriger · bac-2b · science · statique
+      connu   : Une valeur de pH à l’équivalence non vérifiée est affichée comme issue du sujet.
+[x] n°23 a-corriger · q1 · texte · statique
+      connu   : Le sous-titre laisse croire que l’axe du pH n’a pas d’échelle.
+      relecture (a-corriger) : La bonne option est la seule qui donne un nombre (20,0 mL), la seule qui reprend le mot « flèche » de l'énoncé et la plus longue. Les deux leurres reprennent d…
+[ ] n°24 a-corriger · bac-2a · texte · statique
+      connu   : Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions.
+[ ] n°24 a-corriger · bac-2c · texte · statique
+      connu   : Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions.
+[ ] n°24 a-corriger · dilution · texte · statique
+      connu   : Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions.
+[ ] n°24 a-corriger · masse · texte · statique
+      connu   : Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions.
+[x] n°24 a-corriger · etiquette · texte · statique
+      connu   : Le C de « vitamine C » passe en italique ; graphie incohérente des noms de solutions.
+      relecture (a-corriger) : Le calcul demandé est fait dans les options : la bonne réponse et un leurre écrivent tous deux « 499 ». La bonne est la seule chiffrée avec un écart et la seul…
+[x] n°25 a-corriger · avant-E · mise-en-page · mouvement
+      connu   : Pendant l’animation, deux légendes se chevauchent au téléphone et le compte de jetons devance le volume.
+      relecture (bloquant) : La scène donne la réponse avant la question. Le panneau de la scène affiche en rouge « HO⁻ libres : 0 » et le bécher ne contient aucun jeton rouge, alors que l…
+      relecture (a-corriger) : L'état de départ est interpolé au lieu d'être posé. À l'entrée, la scène repart de l'étape précédente (« V_B = 11,9 mL (12 jetons HO⁻) », 12 CH₃COO⁻), redescen…
+[ ] n°25 a-corriger · pari-E · mise-en-page · mouvement
+      connu   : Pendant l’animation, deux légendes se chevauchent au téléphone et le compte de jetons devance le volume.
+[x] n°25 a-corriger · apres-E · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+      relecture (bloquant) : La scène donne la réponse. Pendant l'entrée, la séquence porte V à 16 mL. Avant la question, la scène montre quatre jetons rouges et « HO⁻ libres : 4 », ce qui…
+[x] n°25 a-corriger · bbt · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+      relecture (a-corriger) : La figure montre la conclusion avant la question : la bande B.B.T (6–7,6) est tracée sur toute la largeur, avec E (12,0 mL ; 8,7) visiblement au-dessus. Sur la…
+[x] n°25 a-corriger · combien · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+      relecture (a-corriger) : Le texte « 2 × plus concentré » déborde du second bécher et chevauche ses deux parois.
+[ ] n°25 a-corriger · dilution · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+[x] n°25 a-corriger · etiquette · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+      relecture (a-corriger) : Le calcul demandé est fait dans les options : la bonne réponse et un leurre écrivent tous deux « 499 ». La bonne est la seule chiffrée avec un écart et la seul…
+[x] n°25 a-corriger · demi · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+      relecture (a-corriger) : L'étiquette « V_E/2 = 6,0 mL » est barrée par la courbe : le trait noir passe au milieu du texte rouge.
+[ ] n°25 a-corriger · pourcent · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+[ ] n°25 a-corriger · indicateur · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+[x] n°25 a-corriger · page · mise-en-page · statique
+      connu   : Étiquettes qui se chevauchent, débordent de leur cadre ou tombent sous 11 px au téléphone.
+      relecture (a-corriger) : Sur téléphone (390×844), les textes des scènes deviennent illisibles. Dans les jetons (« CH₃COOH restants », « HO⁻ libres », « 1 jeton = 1,0 × 10⁻⁴ mol »), le …
+[x] n°26 a-corriger · page · autre · statique
+      connu   : Nombreux nombres écrits à la main au lieu d’être importés des outils.
+      relecture (a-corriger) : Sur téléphone (390×844), les textes des scènes deviennent illisibles. Dans les jetons (« CH₃COOH restants », « HO⁻ libres », « 1 jeton = 1,0 × 10⁻⁴ mol »), le …
+[ ] n°26 a-corriger · exercice 10 · autre · statique
+      connu   : Nombreux nombres écrits à la main au lieu d’être importés des outils.
+[ ] n°26 a-corriger · exercice 12 · autre · statique
+      connu   : Nombreux nombres écrits à la main au lieu d’être importés des outils.
+[ ] n°27 a-corriger · bilan · autre · statique
+      connu   : Le bilan oublie les questions à saisie dans le score et la liste à revoir.
+[x] n°28 a-corriger · fleche-K · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+      relecture (a-corriger) : L'intitulé de la question est cassé : « Avec p K A = 4,75 et K e = 10⁻¹⁴, K vaut… ». Les lettres et les indices s'affichent espacés, en blocs séparés. Le même …
+      relecture (a-corriger) : Les sous-titres de scène affichent des tirets bas bruts : « pK_A = 4,75 · K_e = 10⁻¹⁴ » (fleche-K), « V_A = 20,0 mL · C_B = 0,10 mol·L⁻¹ · V_E = 12,0 mL » (ca)…
+[x] n°28 a-corriger · totale · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+      relecture (a-corriger) : Le nombre du texte ne correspond pas à l'écran. La rétroaction dit « n(HO⁻) restant est dix millions de fois plus petit que x_max ». L'écran affiche 6,0 × 10⁻⁴…
+[x] n°28 a-corriger · tableau-avant · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+      relecture (bloquant) : La réponse vient de l'étape précédente et du tableau. La scène d'avant-E affichait « CH₃COOH restants : 8 » avec « 1 jeton = 1,0 × 10⁻⁴ mol », ce qui donne 8,0…
+[ ] n°28 a-corriger · rappel · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+[x] n°28 a-corriger · demi · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+      relecture (a-corriger) : L'étiquette « V_E/2 = 6,0 mL » est barrée par la courbe : le trait noir passe au milieu du texte rouge.
+[ ] n°28 a-corriger · rapport · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+[ ] n°28 a-corriger · bande · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+[x] n°28 a-corriger · bbt · texte · statique
+      connu   : Première personne du pluriel au lieu de l’impératif tutoyé.
+      relecture (a-corriger) : La figure montre la conclusion avant la question : la bande B.B.T (6–7,6) est tracée sur toute la largeur, avec E (12,0 mL ; 8,7) visiblement au-dessus. Sur la…
+[ ] n°29 a-corriger · exercice 6 · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut dans les exercices.
+[ ] n°29 a-corriger · exercice 7 · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut dans les exercices.
+[ ] n°29 a-corriger · exercice 10 · texte · statique
+      connu   : Des indices s’affichent avec un tiret bas brut dans les exercices.
+[ ] n°30 a-corriger · exercice 7 · texte · statique
+      connu   : Articles manquants devant des noms d’espèces générés.
+[ ] n°30 a-corriger · exercice 9 · texte · statique
+      connu   : Articles manquants devant des noms d’espèces générés.
+[ ] n°31 a-corriger · exercice 3 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées aux leurres.
+[ ] n°31 a-corriger · exercice 5 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées aux leurres.
+[ ] n°31 a-corriger · exercice 7 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées aux leurres.
+[ ] n°31 a-corriger · exercice 10 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées aux leurres.
+[ ] n°31 a-corriger · exercice 11 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées aux leurres.
+[ ] n°31 a-corriger · exercice 12 · exercice · statique
+      connu   : Étiquettes d’erreur mal attribuées aux leurres.
+[ ] n°32 a-corriger · exercice 2 · forme-des-options · statique
+      connu   : Une seule option négative, la seule à citer K, contre deux positives.
+[ ] n°33 a-corriger · exercice 6 · exercice · statique
+      connu   : Capacités déclarées non testées ; graphique sans quadrillage secondaire.
+[ ] n°33 a-corriger · exercice 12 · exercice · statique
+      connu   : Capacités déclarées non testées ; graphique sans quadrillage secondaire.
+
+Rappel sur les défauts connus (une entrée = un point du rapport sur une clé) :
+  bloquants                   12 / 23  52 %
+  ensemble                    37 / 85  44 %
+  points du rapport           20 / 33  61 %
+Par type :
+  autre                        1 / 5   20 %
+  exercice                     0 / 11  0 %
+  forme-des-options            2 / 4   50 %
+  mise-en-page                14 / 19  74 %
+  reponse-avant-question       9 / 13  69 %
+  science                      3 / 10  30 %
+  texte                        8 / 23  35 %
+Par ce qu'il faut regarder :
+  mouvement                    1 / 2   50 %
+  statique                    36 / 83  43 %
+
+À arbitrer (constats sur des clés sans défaut connu) : 1
+  - goutte (a-corriger) : Les nombres diffèrent entre l'écran et la rétroaction. L'écran dit « On a déjà versé 11,95 mL », la rétroaction du premier choix dit « ce qui s'est passé penda…

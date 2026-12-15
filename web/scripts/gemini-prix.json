@@ -1,0 +1,10 @@
+{
+  "_note": "Prix en dollars par million de jetons, RAPPORTÉS (sources secondaires, 3 décembre 2026) et À REVÉRIFIER sur https://ai.google.dev/gemini-api/docs/pricing avant de s'y fier. Les jetons de réflexion sont comptés comme des jetons de sortie. Un modèle absent de la table est compté au tarif de gemini-4-carbon (prudence : on surestime).",
+  "defaut": { "entree": 4, "sortie": 20 },
+  "modeles": {
+    "gemini-4-neon": { "entree": 3, "sortie": 15 },
+    "gemini-4-carbon": { "entree": 4, "sortie": 20 },
+    "gemini-4-hydrogen": { "entree": 1.5, "sortie": 7.5 },
+    "gemini-3.8-flash": { "entree": 0.75, "sortie": 3.75 }
+  }
+}

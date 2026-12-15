@@ -1,0 +1,72 @@
+Cas tnt-2 — leçon transformations-non-totales, commit 735ba9ff (usage : mesure)
+
+Défauts connus, côte à côte avec les constats de la relecture (à confirmer à la main) :
+[x] n°1 bloquant · retour · texte · statique
+      connu   : La scène affiche « undefined » quatre fois.
+      relecture (a-corriger) : La scène des deux loupes affiche « undefined » quatre fois : sous chaque nom d'acide (à la place de « pH 2,0 » et « pH 3,4 ») et sous chaque loupe (à la place …
+[x] n°2 bloquant · double-fleche · mise-en-page · statique
+      connu   : Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers.
+      relecture (bloquant) : La révélation de l'étape précédente donne la réponse. vitesses se termine sur la phrase en gras « Au palier, les deux réactions continuent, à la même vitesse. …
+      relecture (bloquant) : Dans le bandeau d'équation de la scène, les repères de sens « 1 » et « 2 » sont empilés juste à droite de ⇄, devant CH₃COO⁻. On lit « CH₃COOH(aq) + H₂O(l) ⇄ ½ …
+      relecture (a-corriger) : Après la réponse, l'équation KaTeX du panneau (avec les sens 1 et 2) déborde à droite : à 1280 elle est coupée après « CH₃COO⁻(aq) + », à 390 après « CH₃COO⁻(a…
+[x] n°2 bloquant · equilibre · mise-en-page · statique
+      connu   : Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers.
+      relecture (a-corriger) : Les deux leurres sont réfutés par les deux étapes précédentes, et la bonne réponse y est déjà écrite. À qui, la révélation montre la molécule encadrée redevenu…
+[x] n°2 bloquant · catalyseur · mise-en-page · statique
+      connu   : Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers.
+      relecture (a-corriger) : Après une mauvaise réponse, le retour ne correspond pas à l'option choisie. L'option « τ augmente : le catalyseur aide la réaction à aller au bout » reçoit « T…
+[ ] n°2 bloquant · vitesse-avancement · mise-en-page · statique
+      connu   : Les numéros de sens sont posés à droite de la double flèche, et l’équation se lit de travers.
+[x] n°3 bloquant · tableau · etat-intermediaire-faux · revelation
+      connu   : À la révélation, le tableau d’avancement perd toutes ses cases.
+      relecture (a-corriger) : L'étiquette « x_max = ? » d'une question se disperse sur toute la largeur : « x » à gauche, « max » au milieu, « = ? » à droite. Même défaut à xf (« x … f … = …
+[ ] n°4 bloquant · curseur-ph · etat-intermediaire-faux · mouvement
+      connu   : À l’entrée, le panneau affiche un taux lu avant la fin de la transition, différent de la scène.
+[x] n°5 a-corriger · eau-base · science · statique
+      connu   : La bonne réponse écrit une flèche simple alors que les demi-équations voisines utilisent la double flèche.
+      relecture (bloquant) : Les deux leurres sont réfutés par l'écran avant de répondre. « Un acide ne cède son proton qu'à une base » élimine l'option avec H⁺ seul. « la base la plus pré…
+[x] n°6 a-corriger · dilution-calc · reponse-avant-question · revelation
+      connu   : Le pari précédent et la scène donnent déjà le compte après dilution, donc le taux demandé.
+      relecture (bloquant) : La révélation de l'étape précédente donne la réponse. À la fin de dilution-pari, la scène affiche « tic 80 · 12 A⁻ sur 100 » et « pH 3,92 ». Le retour et le te…
+[ ] n°7 a-corriger · dilution-pari · texte · revelation
+      connu   : La même phrase apparaît deux fois de suite, dans le retour puis dans la suite.
+[ ] n°8 a-corriger · dilution-pari · etat-intermediaire-faux · revelation
+      connu   : L’étiquette de l’ancien pourcentage reste sous la courbe une fois celle-ci montée.
+[ ] n°8 a-corriger · dilution-pourquoi · etat-intermediaire-faux · revelation
+      connu   : L’étiquette de l’ancien pourcentage reste sous la courbe une fois celle-ci montée.
+[ ] n°9 a-corriger · curseur-ph · texte · statique
+      connu   : Le taux s’affiche 0,000 quand la barre n’est pas nulle.
+[ ] n°10 a-corriger · inverse · mise-en-page · mouvement
+      connu   : À la première image de l’entrée, la grille recouvre la vignette.
+[ ] n°11 a-corriger · dilution-pari · mise-en-page · statique
+      connu   : Au téléphone, la note de bas de scène sort du cadre à droite.
+[x] n°11 a-corriger · retour · mise-en-page · statique
+      connu   : Au téléphone, la note de bas de scène sort du cadre à droite.
+      relecture (a-corriger) : La scène des deux loupes affiche « undefined » quatre fois : sous chaque nom d'acide (à la place de « pH 2,0 » et « pH 3,4 ») et sous chaque loupe (à la place …
+[ ] n°12 a-corriger · q2 · texte · statique
+      connu   : Accord faux : « elle » pour des ions masculins.
+
+Rappel sur les défauts connus (une entrée = un point du rapport sur une clé) :
+  bloquants                    5 / 7   71 %
+  ensemble                     8 / 17  47 %
+  points du rapport            6 / 12  50 %
+Par type :
+  etat-intermediaire-faux      1 / 4   25 %
+  mise-en-page                 4 / 7   57 %
+  reponse-avant-question       1 / 1   100 %
+  science                      1 / 1   100 %
+  texte                        1 / 4   25 %
+Par ce qu'il faut regarder :
+  mouvement                    0 / 2   0 %
+  revelation                   2 / 5   40 %
+  statique                     6 / 10  60 %
+
+À arbitrer (constats sur des clés sans défaut connu) : 8
+  - couples-eq (bloquant) : La réponse est écrite mot pour mot à l'étape précédente. À `eau-base`, les deux lignes de dérivation affichent « CH₃COOH ⇄ CH₃COO⁻ + H⁺ — le couple de l'acide …
+  - quasi-totale (bloquant) : L'option juste, « ils vont ensemble : ⇄ dit deux sens, τ dit jusqu'où », assemble deux phrases déjà lues. La première vient du retour de double-fleche (« ⇄ dit…
+  - tau-formule (a-corriger) : Le leurre « on ne peut pas : le volume V manque » est réfuté juste au-dessus par la dérivation « V se simplifie », et le sous-titre de la scène dit « x_max = C…
+  - transfert (a-corriger) : Le leurre « une molécule d'eau, inchangée » est contredit par la question elle-même (« La molécule d'eau qui a capté le proton est devenue… »). La bonne répons…
+  - limitee (a-corriger) : Le mot « limitée » et son critère τ < 1 ne sont définis que dans la suite de cette même étape (« Transformation limitée (non totale) : x_f < x_max, τ < 1 »). A…
+  - bac-conclure (a-corriger) : Dans la copie dessinée sur la scène (étapes bac-ed et bac-conclure), la deuxième ligne se lit « x_max = C_a V x_f = [H₃O⁺]_f V = 10^−pH V ». Les espaces qui sé…
+  - bac-2b (a-corriger) : Après la réponse, la correction écrit « τ = 10^−3,05 / 5 × 10⁻² », sans parenthèses : elle se lit (10^−3,05 / 5) × 10⁻². La phrase suivante affiche « le pK_A »…
+  - page (a-corriger) : Téléphone (390×844). La note de bas de scène « Un modèle : 100 molécules d'acide, au lieu de milliards de milliards ; l'eau n'est pas dessinée. » sort du cadre…

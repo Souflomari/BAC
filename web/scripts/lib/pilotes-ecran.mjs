@@ -1,0 +1,295 @@
+/**
+ * pilotes-ecran — ce que partagent le paquet de captures (pilotes-captures.mjs) et la fuite lue dans
+ * l'écran (pilotes-fuites-ecran.mjs) : le serveur, le navigateur, la lecture de ce qu'un élève a sous
+ * les yeux, et le parcours d'une leçon étape par étape (réponse juste ou fausse, gestes, lignes de calcul).
+ *
+ * Le parcours ne prend aucune décision d'affichage : il appelle des crochets (`hooks`) aux bons moments.
+ *
+ *   entree(ctx)        dès que l'étape change, AVANT d'attendre la fin de l'animation (la bande d'images
+ *                      de l'entrée se prend là, pendant que la scène bouge)
+ *   avant(ctx)         la question est posée et ses options sont actives : rien n'est encore répondu
+ *   secondEssai(ctx)   (si hooks.mauvaise) après une réponse fausse, avant la bonne
+ *   apres(ctx)         juste après le clic sur la bonne réponse, la révélation commence
+ *   fin(ctx)           l'étape est complète (lignes montrées, geste fait, question résolue)
+ *
+ * `ctx` : { i (1…n), cle, info (voir `infoEtape`), capturer (l'étape est-elle demandée ?), prec (lecture
+ * finale de l'étape précédente, ou null) }.
+ * Mouvement : si `hooks.mouvement` est vrai, les étapes à capturer se jouent en mouvement réel
+ * (`no-preference`), les autres en mouvement réduit, donc instantanées : on peut amener une leçon
+ * à l'étape 40 sans attendre 40 animations.
+ */
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+import { chromium } from "playwright-core";
+import { avecBanc } from "./banc-navigateur.mjs";
+
+export const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+/** La liste des douze leçons : celle de pilotes-parcours.mjs, qui fait foi. */
+export const PILOTES = JSON.parse(readFileSync(path.join(WEB, "scripts/pilotes-parcours.mjs"), "utf8").match(/const PILOTES = (\[[^\]]+\])/)[1]);
+
+export const optionArg = (args, k, d) => {
+  const i = args.indexOf(k);
+  return i >= 0 && i + 1 < args.length ? args[i + 1] : d;
+};
+
+/** Sans --base : lance `next start` sur le build, sur un port libre choisi (défaut 3947), et rend de quoi l'arrêter. */
+export async function obtenirServeur(base, port = 3947, sonde = "/pilote/logarithme") {
+  if (base) return { base, arreter() {} };
+  const { spawn } = await import("node:child_process");
+  const serveur = spawn("npx", ["next", "start", "-p", String(port)], { cwd: WEB, stdio: "ignore", detached: true });
+  const arreter = () => {
+    try {
+      process.kill(-serveur.pid);
+    } catch {}
+  };
+  process.on("exit", arreter);
+  process.on("SIGINT", () => {
+    arreter();
+    process.exit(130);
+  });
+  const url = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 60; i++) {
+    try {
+      if ((await fetch(`${url}${sonde}`, { signal: AbortSignal.timeout(2000) })).ok) return { base: url, arreter };
+    } catch {
+      /* pas encore prêt */
+    }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  arreter();
+  throw new Error("`next start` n'a pas répondu (pas de build ? `npx next build` d'abord)");
+}
+
+export const lancerNavigateur = () =>
+  chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH || "/opt/pw-browsers/chromium", args: avecBanc() });
+
+/** Ouvre une leçon dans un contexte neuf (pas de reprise), jusqu'à l'étape 1. */
+export async function ouvrirLecon(navigateur, base, nom, { largeur = 1280, hauteur = 800, theme = "clair", mouvement = "reduce" } = {}) {
+  const page = await navigateur.newPage({
+    viewport: { width: largeur, height: hauteur },
+    reducedMotion: mouvement,
+    colorScheme: theme === "sombre" ? "dark" : "light",
+  });
+  page.erreurs = [];
+  page.on("pageerror", (e) => page.erreurs.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") page.erreurs.push(m.text());
+  });
+  await page.goto(`${base}/pilote/${nom}`, { waitUntil: "networkidle" });
+  await page.waitForFunction(() => /étape 1 \//.test(document.querySelector("#count")?.textContent || ""));
+  return page;
+}
+
+/** La structure de la leçon telle que le noyau la tient : une entrée par étape. */
+export const structure = (page) =>
+  page.evaluate(() => {
+    const L = document.querySelector("[data-pilote]").__lecon;
+    return L.STEPS.map((st, i) => {
+      const P = st.pari;
+      const quiz = !!(P && P.opts.some((o) => o.ok));
+      return {
+        i: i + 1,
+        cle: st.k,
+        beat: st.beat,
+        question: quiz,
+        pari: !!P && !quiz,
+        verifie: !!(P && P.kind === "verifie"),
+        lignes: st.deriv ? st.deriv.length : 0,
+        geste: !!(st.ctl || st.need),
+        reveal: !!(P && P.reveal && P.reveal.length),
+        // durée de la révélation en mouvement réel (le noyau ramène chaque trame à d||900 ms)
+        revealMs: P && P.reveal ? P.reveal.reduce((a, f) => a + (f.d || 900), 0) : 0,
+      };
+    });
+  });
+
+/** L'étape affichée (1…n). */
+export const etapeAffichee = (page) => page.evaluate(() => Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]));
+
+/** Attend que le noyau note l'étape « vue » (dernière image de l'entrée). */
+export const finAnimation = (page, delai = 9000) =>
+  page
+    .waitForFunction(
+      () => {
+        const L = document.querySelector("[data-pilote]").__lecon;
+        const i = Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]) - 1;
+        return !L || !!L.S.vu[L.STEPS[i].k];
+      },
+      null,
+      { timeout: delai },
+    )
+    .catch(() => {});
+
+/**
+ * Ce que l'élève a sous les yeux, lu dans le DOM rendu (pas dans le code du moteur).
+ *   scene     tous les <text> SVG visibles de la scène posée (opacité cumulée > 0,05, ni display:none ni visibility:hidden)
+ *   plaque    l'étiquette HTML de la scène (#plaque), si elle est affichée
+ *   titrePartie  « 03 — Le nom de la partie »
+ *   panneau   le texte du panneau, HORS options, hors lignes de calcul pas encore montrées, hors phrases encore cachées
+ *   options   les options telles qu'affichées, dans l'ordre : { j (index dans le moteur), t, ok (bonne ? ou null) }
+ *   retour    le message sous les options (#fb), puis `apres` (#apres : la formule ou la phrase de conclusion)
+ */
+export const lireEcran = (page) =>
+  page.evaluate(() => {
+    const L = document.querySelector("[data-pilote]").__lecon;
+    const i = Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]) - 1;
+    const st = L.STEPS[i];
+    const svg = document.querySelector("[data-pilote-scene]");
+    const propre = (s) => s.replace(/[​­]/g, "").replace(/[   ]/g, " ").replace(/\s+/g, " ").trim();
+    const visible = (el, fin) => {
+      let op = 1;
+      for (let e = el; e && e !== fin; e = e.parentElement) {
+        const cs = getComputedStyle(e);
+        if (cs.display === "none" || cs.visibility === "hidden") return false;
+        op *= Number(cs.opacity);
+      }
+      return op > 0.05;
+    };
+    const vu = new Set();
+    const scene = [];
+    svg.querySelectorAll(".scene.on text").forEach((t) => {
+      const x = propre(t.textContent);
+      if (!x || !visible(t, svg) || t.getBoundingClientRect().width < 1 || vu.has(x)) return;
+      vu.add(x);
+      scene.push(x);
+    });
+    const plaqueEl = document.querySelector("#plaque");
+    const plaque = plaqueEl && plaqueEl.classList.contains("on") ? propre(plaqueEl.textContent) : "";
+    // le texte d'un fragment HTML : les formules KaTeX par leur rendu visible (pas le doublon MathML), un espace entre blocs
+    const texte = (racine) => {
+      const c = racine.cloneNode(true);
+      c.querySelectorAll(".katex").forEach((k) => {
+        const h = k.querySelector(".katex-html");
+        k.replaceWith(document.createTextNode(" " + (h ? h.textContent : k.textContent) + " "));
+      });
+      c.querySelectorAll(".say.later, .deriv li.cache, .vh, .marque, kbd, script, style").forEach((n) => n.remove());
+      c.querySelectorAll("p, li, div, br, h1, h2, h3, button").forEach((n) => n.after(document.createTextNode(" ")));
+      return propre(c.textContent);
+    };
+    const corps = document.querySelector("#body");
+    const horsOptions = corps.cloneNode(true);
+    horsOptions.querySelectorAll(".opts, #fb, #apres, .mot-zone").forEach((n) => n.remove());
+    const options = [...document.querySelectorAll("#body .opt")].map((b) => {
+      const sp = [...b.children].find((c) => c.tagName === "SPAN" && !c.classList.contains("vh"));
+      const j = Number(b.dataset.j);
+      return { j, t: sp ? texte(sp) : "", ok: st.pari ? (st.pari.opts.some((o) => o.ok) ? !!st.pari.opts[j].ok : null) : null };
+    });
+    return {
+      i: i + 1,
+      cle: st.k,
+      titrePartie: propre(document.querySelector("#kicker").textContent),
+      scene,
+      plaque,
+      panneau: texte(horsOptions),
+      options,
+      retour: texte(document.querySelector("#fb") || document.createElement("i")),
+      apres: texte(document.querySelector("#apres") || document.createElement("i")),
+    };
+  });
+
+const etatLeger = (page) =>
+  page.evaluate(() => {
+    const nx = document.querySelector("#next");
+    return {
+      i: Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]),
+      dis: nx.disabled,
+      lab: nx.textContent,
+      opts: document.querySelectorAll("#body .opt:not([disabled])").length,
+      attend: !!document.querySelector("#body .pari.attend"),
+      repondu: !!document.querySelector("#body .opt.sel, #body .opt.ok, #body .opt.ko"),
+      gestes: document.querySelectorAll("#body .ctl-btn:not([disabled])").length,
+    };
+  });
+
+/** Les options actives, dans l'ordre affiché, avec leur nature (juste / fausse / pari). */
+const optionsActives = (page) =>
+  page.evaluate(() => {
+    const L = document.querySelector("[data-pilote]").__lecon;
+    const i = Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]) - 1;
+    const P = L.STEPS[i].pari;
+    const q = !!(P && P.opts.some((o) => o.ok));
+    return [...document.querySelectorAll("#body .opt:not([disabled])")].map((b) => ({ j: +b.dataset.j, ok: q ? !!P.opts[+b.dataset.j].ok : null }));
+  });
+
+/**
+ * Parcourt la leçon ouverte de l'étape courante à la dernière. `selection` : ensemble de clés d'étapes à
+ * capturer (null = toutes). Rend { vues, blocages }.
+ */
+export async function parcourir(page, hooks = {}, selection = null) {
+  const st = await structure(page);
+  const total = st.length;
+  const doit = (cle) => !selection || selection.has(cle);
+  let prec = null;
+  const blocages = [];
+  const mouvement = async (reel) => {
+    if (hooks.mouvement) await page.emulateMedia({ reducedMotion: reel ? "no-preference" : "reduce" });
+  };
+  let i = await etapeAffichee(page);
+  await mouvement(doit(st[i - 1].cle));
+  if (hooks.rejouerPremiere && doit(st[0].cle)) await page.click("#rejouer");
+  for (let garde = 0; garde < total * 60; garde++) {
+    const info = st[i - 1];
+    const ctx = { i, cle: info.cle, info, capturer: doit(info.cle), prec, page };
+    if (hooks.entree && ctx.capturer) await hooks.entree(ctx);
+    let avantFait = false;
+    let derniere = null;
+    let bloque = false;
+    for (let t = 0; t < 80; t++) {
+      await page.waitForTimeout(40);
+      const e = await etatLeger(page);
+      if (e.i !== i) break; // ne devrait pas arriver : on avance seulement par #next ci-dessous
+      if (e.opts && !e.attend && (!e.repondu || e.lab.startsWith("Essaie"))) {
+        if (!avantFait) {
+          avantFait = true;
+          if (ctx.capturer && hooks.avant) {
+            await finAnimation(page);
+            await hooks.avant(ctx);
+          }
+        }
+        const opts = await optionsActives(page);
+        const bonne = opts.find((o) => o.ok === true);
+        const fausse = opts.find((o) => o.ok === false);
+        if (hooks.mauvaise && ctx.capturer && bonne && fausse && !e.lab.startsWith("Essaie")) {
+          await page.click(`#body .opt[data-j="${fausse.j}"]`);
+          if (hooks.secondEssai) await hooks.secondEssai(ctx);
+          continue;
+        }
+        await page.click(`#body .opt[data-j="${(bonne || opts[0]).j}"]`);
+        if (ctx.capturer && hooks.apres) await hooks.apres(ctx);
+        continue;
+      }
+      if (e.dis) {
+        if (e.gestes) {
+          await page.click("#body .ctl-btn:not([disabled])");
+          derniere = "geste";
+          continue;
+        }
+        blocages.push(`${info.cle} (étape ${i}) : « Suivant » bloqué sans geste possible (${e.lab.trim()})`);
+        bloque = true;
+        break;
+      }
+      if (e.lab.startsWith("Ligne suivante")) {
+        await page.click("#next");
+        derniere = "ligne";
+        continue;
+      }
+      break; // l'étape est complète
+    }
+    if (bloque) break;
+    await finAnimation(page);
+    ctx.avantFait = avantFait;
+    ctx.derniere = derniere;
+    const lecture = ctx.capturer && hooks.fin ? await hooks.fin(ctx) : null;
+    prec = lecture === undefined ? null : lecture;
+    const e = await etatLeger(page);
+    if (e.lab.startsWith("Recommencer") || i >= total) break;
+    await mouvement(doit(st[i].cle));
+    await page.click("#next");
+    // attendre le changement d'étape (rAF : quelques ms)
+    await page.waitForFunction((n) => Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]) !== n, i, { timeout: 5000 });
+    i = await etapeAffichee(page);
+  }
+  return { total, blocages };
+}

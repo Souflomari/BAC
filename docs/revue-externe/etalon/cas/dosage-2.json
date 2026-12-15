@@ -1,0 +1,186 @@
+{
+  "id": "dosage-2",
+  "lecon": "dosage",
+  "commit": "accb273f57820b4b5a05b9171e8a7f342ead5104",
+  "rapport": "docs/revue-externe/rapports/22-verification-dosage.md, « À corriger »",
+  "usage": "mesure",
+  "preuve_commit": "Hash donné par le titre du rapport ; tête de origin/antigravity/dosage, seule reprise après 7756c06b ; 48 clés, toutes celles du rapport ; les lignes citées concordent (M l.204 « n’avaient pas touché », l.320–322 options de ca, l.482–484 « vire entre … »).",
+  "defauts": [
+    {
+      "n": 1,
+      "gravite": "a-corriger",
+      "cle": "ca",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne réponse est la seule en notation scientifique."
+    },
+    {
+      "n": 2,
+      "gravite": "a-corriger",
+      "cle": "dilution",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "La bonne réponse est la seule en écriture décimale."
+    },
+    {
+      "n": 3,
+      "gravite": "a-corriger",
+      "cle": "etiquette",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Deux options sur trois affichent déjà le produit à calculer."
+    },
+    {
+      "n": 3,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "forme-des-options",
+      "visible": "statique",
+      "resume": "Deux options sur trois affichent déjà le produit à calculer."
+    },
+    {
+      "n": 4,
+      "gravite": "a-corriger",
+      "cle": "avant-E",
+      "type": "reponse-avant-question",
+      "visible": "statique",
+      "resume": "Les ions versés ne sont dessinés nulle part : l’image montre la bonne réponse."
+    },
+    {
+      "n": 5,
+      "gravite": "a-corriger",
+      "cle": "bande",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "La bande recouvre une graduation de l’axe des pH."
+    },
+    {
+      "n": 6,
+      "gravite": "a-corriger",
+      "cle": "bande",
+      "type": "texte",
+      "visible": "revelation",
+      "resume": "Tournure fautive « entre … à » dans les retours."
+    },
+    {
+      "n": 7,
+      "gravite": "a-corriger",
+      "cle": "allure",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le pH-mètre et le texte n’arrondissent pas la même valeur de la même façon."
+    },
+    {
+      "n": 8,
+      "gravite": "a-corriger",
+      "cle": "question",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le texte cite un volume rond qui n’est pas celui versé."
+    },
+    {
+      "n": 9,
+      "gravite": "a-corriger",
+      "cle": "exercice 6",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "L’écart entre médiane des tangentes et point E est calculé mais jamais contrôlé."
+    },
+    {
+      "n": 10,
+      "gravite": "a-corriger",
+      "cle": "bilan",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le bilan de fin affiche des tirets bas bruts."
+    },
+    {
+      "n": 11,
+      "gravite": "a-corriger",
+      "cle": "bac",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Dans le catalogue, un leurre porte une étiquette d’erreur qui n’est pas la sienne."
+    },
+    {
+      "n": 12,
+      "gravite": "a-corriger",
+      "cle": "exercice 9",
+      "type": "exercice",
+      "visible": "statique",
+      "resume": "Une erreur déclarée n’est produite par aucune option et manque au catalogue."
+    },
+    {
+      "n": 13,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "exercice",
+      "visible": "revelation",
+      "resume": "Le même retour sert deux étiquettes et ne nomme jamais l’erreur visée."
+    },
+    {
+      "n": 14,
+      "gravite": "a-corriger",
+      "cle": "exercice 7",
+      "type": "texte",
+      "visible": "statique",
+      "resume": "Le titre écrit l’indice de pKA en minuscule."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "avant-E",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres restent écrits à la main dans la leçon, les scènes, les outils et les exercices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "bbt",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres restent écrits à la main dans la leçon, les scènes, les outils et les exercices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "page",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres restent écrits à la main dans la leçon, les scènes, les outils et les exercices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "exercice 2",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres restent écrits à la main dans la leçon, les scènes, les outils et les exercices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "exercice 5",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres restent écrits à la main dans la leçon, les scènes, les outils et les exercices."
+    },
+    {
+      "n": 15,
+      "gravite": "a-corriger",
+      "cle": "exercice 10",
+      "type": "autre",
+      "visible": "statique",
+      "resume": "Des nombres restent écrits à la main dans la leçon, les scènes, les outils et les exercices."
+    },
+    {
+      "n": 16,
+      "gravite": "a-corriger",
+      "cle": "combien",
+      "type": "mise-en-page",
+      "visible": "statique",
+      "resume": "Une étiquette de scène signalée comme débordante n’a pas changé."
+    }
+  ]
+}

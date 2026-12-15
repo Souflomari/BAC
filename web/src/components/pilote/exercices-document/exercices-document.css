@@ -1,0 +1,232 @@
+/* /pilote/maquettes/exercices — l'exercice se fait sur le document.
+   Jetons uniquement (tokens.ts) : encre, gris, rouge signal pour les repères actifs et les erreurs,
+   teinte de figure pour la correction. Zéro couleur écrite en dur, zéro ombre, zéro rebond. */
+
+.ex-page {
+  --ex-top: 3.5rem;
+  --ex-doc-h: 40dvh;
+}
+
+/* ---------- en-tête : choix de l'exercice et du tirage ---------- */
+.ex-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.ex-notions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; width: 100%; }
+.ex-notion { padding: 0 14px; font-size: 0.9375rem; font-weight: 700; }
+.ex-onglets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100%; }
+.ex-onglet { gap: 8px; padding: 0 8px; font-size: 0.875rem; }
+.ex-onglet-n { font: 700 0.8125rem var(--font-mono); color: var(--color-text-tertiary); }
+.ex-onglet-t { display: none; }
+.ex-tirage { display: flex; align-items: center; gap: 14px; }
+.ex-graine { font: 0.875rem var(--font-mono); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+
+/* ---------- la disposition : le document collant, les questions qui défilent ---------- */
+.ex-disposition { display: block; }
+.ex-doc {
+  position: sticky;
+  top: var(--ex-top);
+  z-index: var(--z-raised);
+  background: var(--color-surface-base);
+  padding: 4px 0 8px;
+  margin-bottom: 8px;
+}
+.ex-doc-card { margin: 0; border: 1px solid var(--color-border-soft); background: var(--figure-surface); }
+.ex-doc-legende { font-size: 0.8125rem; line-height: 1.3; padding: 4px 10px; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-subtle); background: var(--color-surface-base); }
+.ex-svg { display: block; width: 100%; height: auto; max-height: calc(var(--ex-doc-h) - 2.75rem); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.ex-doc-aide { display: none; font-size: 0.875rem; color: var(--color-text-secondary); margin: 8px 0 0; }
+
+@media (min-width: 1024px) {
+  .ex-page { --ex-top: 5rem; }
+  .ex-onglets { display: flex; width: auto; }
+  .ex-onglet { padding: 0 14px; }
+  .ex-onglet-t { display: inline; }
+  .ex-onglet-c { display: none; }
+  .ex-disposition { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .ex-doc { padding-top: 0; margin-bottom: 0; }
+  .ex-svg { max-height: calc(100dvh - var(--ex-top) - 6rem); }
+  .ex-doc-aide { display: block; }
+}
+@media (max-width: 1023px) {
+  .ex-doc { max-height: var(--ex-doc-h); overflow: hidden; }
+}
+
+/* ---------- l'énoncé et les questions ---------- */
+.ex-col { min-width: 0; max-width: 42rem; }
+.ex-kicker { font: 700 0.8125rem/1.2 var(--font-ui); color: var(--color-signal); margin: 0 0 10px; }
+.ex-enonce { font-size: 1.0625rem; line-height: 1.6; padding: 14px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); margin-bottom: 8px; }
+.ex-petit { font-size: 0.875rem; line-height: 1.5; color: var(--color-text-secondary); margin: 8px 0 0; }
+.ex-h3 { font-size: 1.125rem; font-weight: 700; margin: 0 0 8px; }
+
+.ex-questions { list-style: none; margin: 0; padding: 0; }
+.ex-q { padding: 16px 0 12px; border-top: 1px solid var(--color-border-soft); }
+.ex-q.verrou { opacity: 0.55; }
+.ex-q-champs { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ex-q-tete { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 0; font-size: 1.0625rem; line-height: 1.55; margin-bottom: 10px; }
+.ex-q-num { font-weight: 700; }
+.ex-q-enonce { flex: 1; min-width: 0; }
+.ex-bareme { font: 600 0.8125rem var(--font-mono); color: var(--color-text-secondary); border: 1px solid var(--color-border-soft); padding: 2px 8px; white-space: nowrap; }
+.ex-q-attente { font-size: 0.875rem; color: var(--color-text-secondary); margin: 4px 0 0; }
+
+.ex-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.ex-btn {
+  min-height: var(--touch-target); padding: 0 16px; display: inline-flex; align-items: center; justify-content: center;
+  font: 600 0.9375rem/1.2 var(--font-ui); border: 1px solid var(--color-border-soft); background: transparent; color: var(--color-text-primary); cursor: pointer;
+}
+.ex-btn:hover:not(:disabled) { border-color: var(--color-text-primary); }
+.ex-btn:focus-visible, .ex-noeud-btn:focus-visible, .ex-opt:focus-within, .ex-champ input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.ex-btn:disabled { opacity: 0.38; cursor: default; }
+.ex-btn-primaire { background: var(--color-text-primary); color: var(--color-surface-base); border-color: var(--color-text-primary); }
+.ex-btn-primaire:hover:not(:disabled) { background: var(--color-accent-strong); color: var(--color-surface-base); }
+
+.ex-indice { font-size: 0.9375rem; line-height: 1.5; margin: 10px 0 0; padding: 8px 12px; border: 1px dashed var(--color-text-secondary); color: var(--color-text-secondary); }
+.ex-retour:not(:empty) { margin: 10px 0 0; padding: 10px 14px; background: var(--color-surface-container-low); font-size: 1rem; line-height: 1.55; border-left: 3px solid var(--color-border-soft); }
+.ex-retour.ok { border-left-color: var(--color-success); }
+.ex-retour.ko { border-left-color: var(--color-signal); }
+.ex-retour p { margin: 0; }
+.ex-retour p + p { margin-top: 6px; }
+.ex-retour-suite { color: var(--color-text-secondary); font-size: 0.9375rem; }
+.ex-corr-ligne { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--figure-accent); font-size: 1rem; line-height: 1.55; }
+.ex-corr-ligne::before { content: "Correction"; display: block; font: 700 0.8125rem var(--font-ui); color: var(--figure-accent); margin-bottom: 2px; }
+
+/* champs numériques */
+.ex-champ { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.ex-champ-label { min-width: 3.25rem; font-size: 1.0625rem; }
+.ex-champ input {
+  min-height: var(--touch-target); width: min(11rem, 100%); padding: 0 12px; font: 1.125rem var(--font-ui);
+  border: 1px solid var(--color-border-field); background: var(--color-surface-base); color: var(--color-text-primary); font-variant-numeric: tabular-nums;
+}
+.ex-champ input:disabled { opacity: 0.7; }
+.ex-unite { font-size: 1.0625rem; }
+
+/* QCM */
+.ex-opts { display: grid; gap: 6px; }
+.ex-opt { display: flex; align-items: center; gap: 12px; min-height: var(--touch-target); padding: 8px 12px; border: 1px solid var(--color-border-soft); cursor: pointer; font-size: 1.0625rem; }
+.ex-opt:hover { background: var(--color-surface-container-low); }
+.ex-opt.sel { border-color: var(--color-text-primary); }
+.ex-opt input { accent-color: var(--color-signal); width: 1.125rem; height: 1.125rem; flex: none; }
+
+/* choix des nœuds (équivalent clavier du clic sur le schéma) */
+.ex-pose { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.ex-pose-nom { min-width: 5.5rem; font-weight: 600; }
+.ex-noeud-btn { min-width: var(--touch-target); min-height: var(--touch-target); font: 600 1rem var(--font-ui); border: 1px solid var(--color-border-soft); background: transparent; color: var(--color-text-secondary); cursor: pointer; }
+.ex-noeud-btn[aria-pressed="true"] { background: var(--color-surface-container-low); color: var(--color-text-primary); border-color: var(--color-signal); box-shadow: inset 0 -2px 0 var(--color-signal); }
+
+/* correction pas à pas et copie */
+.ex-correction { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-border-soft); }
+.ex-etape { margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--figure-accent); line-height: 1.55; }
+.ex-etape-titre { font: 700 0.8125rem var(--font-ui); color: var(--figure-accent); margin: 0 0 2px; }
+.ex-copie { margin-top: 28px; padding: 16px 18px; border: 1px solid var(--color-text-primary); background: var(--color-surface-raised); }
+.ex-copie-liste { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 14px; }
+.ex-copie-liste li { padding: 4px 0 4px 14px; border-left: 3px solid var(--color-text-primary); }
+.ex-copie-liste li.reprendre { border-left-style: dashed; border-left-color: var(--color-signal); }
+.ex-copie-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.ex-copie-q { font-weight: 700; }
+.ex-copie-bareme { font: 0.8125rem var(--font-mono); color: var(--color-text-secondary); }
+.ex-copie-statut { font-size: 0.9375rem; margin-left: auto; }
+.ex-copie-attendu { font-size: 0.8125rem; color: var(--color-text-secondary); margin: 6px 0 0; }
+.ex-copie-ligne { line-height: 1.6; }
+
+/* ---------- le document (SVG) ---------- */
+.ex-svg text { font-family: var(--font-ui); font-size: 24px; paint-order: stroke fill; stroke: var(--figure-surface); stroke-width: 5px; stroke-linejoin: round; }
+.ex-fond { fill: var(--figure-surface); }
+.ex-t { fill: var(--figure-ink); }
+.ex-gras { font-weight: 700; }
+.ex-ts { fill: var(--figure-ink-soft); }
+.ex-tc { fill: var(--figure-accent); font-weight: 600; }
+.ex-svg text.ex-tm { font-family: var(--font-mono); font-variant-numeric: tabular-nums; fill: var(--figure-ink); }
+.ex-grille { stroke: var(--figure-grid); stroke-width: 1.5; }
+.ex-axe { stroke: var(--figure-ink-soft); stroke-width: 2; }
+.ex-asymptote { stroke: var(--figure-ink-soft); stroke-width: 2.5; stroke-dasharray: 9 8; }
+.ex-courbe { stroke: var(--figure-ink); stroke-width: 4; stroke-linejoin: round; }
+.ex-guide { stroke: var(--figure-ink-soft); stroke-width: 2; stroke-dasharray: 6 6; }
+.ex-trace-eleve { stroke: var(--color-signal); stroke-width: 4; stroke-linecap: round; }
+.ex-pt-fige { fill: var(--figure-ink); stroke: var(--figure-surface); stroke-width: 3; }
+.ex-corr-trait { stroke: var(--figure-accent); stroke-width: 3; stroke-dasharray: 8 6; fill: none; }
+.ex-corr-plein { stroke: var(--figure-accent); stroke-width: 4; stroke-linecap: round; fill: none; }
+.ex-corr-pt { fill: var(--figure-accent); stroke: var(--figure-surface); stroke-width: 3; }
+
+.ex-zone-vive { cursor: ew-resize; }
+.ex-poignee { cursor: grab; outline: none; }
+.ex-poignee .ex-bouton { fill: var(--color-signal); stroke: var(--figure-surface); stroke-width: 3; }
+.ex-poignee .ex-anneau { fill: none; stroke: var(--color-signal); stroke-width: 2.5; opacity: 0.45; }
+.ex-poignee:focus-visible .ex-anneau { opacity: 1; stroke-width: 5; }
+.ex-poignee.fige { cursor: default; }
+.ex-poignee.fige .ex-bouton { fill: var(--figure-ink); }
+.ex-poignee.fige .ex-anneau { display: none; }
+
+/* circuit */
+.ex-fil path, .ex-fil line { stroke: var(--figure-ink); stroke-width: 3.5; fill: none; stroke-linecap: round; }
+.ex-fil .ex-comp { fill: var(--figure-surface); stroke: var(--figure-ink); stroke-width: 3.5; }
+.ex-pointfil { fill: var(--figure-ink); }
+.ex-noeud { cursor: pointer; outline: none; }
+.ex-noeud-pt { fill: var(--figure-surface); stroke: var(--figure-ink); stroke-width: 3.5; }
+.ex-noeud .ex-anneau { fill: none; stroke: var(--color-signal); stroke-width: 2.5; opacity: 0.4; }
+.ex-noeud:hover .ex-anneau { opacity: 1; }
+.ex-noeud:focus-visible .ex-anneau { opacity: 1; stroke-width: 5; }
+.ex-noeud.ferme { cursor: default; }
+.ex-noeud.ferme .ex-anneau { display: none; }
+.ex-pince line { stroke: var(--color-signal); stroke-width: 3; }
+.ex-pince rect { fill: var(--figure-surface); stroke: var(--color-signal); stroke-width: 3; }
+.ex-pince-masse line, .ex-pince-masse rect { stroke: var(--figure-ink); }
+.ex-pince.corrige line, .ex-pince.corrige rect { stroke: var(--figure-accent); }
+
+/* écran d'oscilloscope */
+.ex-ecran { fill: var(--color-surface-container-low); stroke: var(--figure-ink-soft); stroke-width: 2.5; }
+.ex-ecran-bord { stroke: var(--figure-ink-soft); stroke-width: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-page *, .ex-page *::before, .ex-page *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- suites : droite y = x, escalier, tracé de l'élève ---------- */
+.ex-droite { stroke: var(--figure-ink-soft); stroke-width: 3; fill: none; }
+.ex-escalier { stroke: var(--figure-ink); stroke-width: 4; stroke-linecap: round; fill: none; }
+.ex-escalier-donne { stroke: var(--figure-ink-soft); stroke-width: 3; stroke-linecap: round; fill: none; }
+.ex-corr-courbe { stroke: var(--figure-accent); stroke-width: 7; stroke-linecap: round; fill: none; opacity: 0.55; }
+
+/* ---------- la grille de cases à remplir (échiquier, tableau) ---------- */
+.ex-grille-t { display: grid; gap: 3px; padding: 6px; background: var(--figure-surface); }
+.ex-grow { display: contents; }
+.ex-gcoin { min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; line-height: 1.15; color: var(--color-text-secondary); text-align: center; padding: 0 2px; }
+.ex-gcase {
+  position: relative; min-width: 0; min-height: 44px; padding: 2px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  text-align: center; font: 0.75rem/1.2 var(--font-ui); color: var(--figure-ink); background: var(--figure-surface); border: 1px solid var(--color-border-soft); cursor: pointer; overflow-wrap: anywhere;
+}
+.ex-gcase.verrou { cursor: default; }
+.ex-gentete { font-weight: 700; background: var(--color-surface-container-low); }
+.ex-gtexte { color: var(--figure-ink-soft); font-size: 0.75rem; white-space: nowrap; }
+.ex-gvaleur { font-weight: 600; font-size: 0.8125rem; white-space: nowrap; }
+.ex-gcase[data-vide] .ex-gvaleur { color: var(--color-text-tertiary); font-weight: 400; }
+.ex-gnote { font-size: 0.75rem; color: var(--color-text-secondary); white-space: nowrap; }
+.ex-gcase:hover:not(.verrou) { border-color: var(--figure-ink); }
+.ex-gcase.sel { outline: 3px solid var(--color-signal); outline-offset: -2px; }
+.ex-gcase:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 1px; z-index: 1; }
+.ex-gcase.juste { border: 2px solid var(--figure-ink); }
+.ex-gcase.revoir { border: 2px dashed var(--color-signal); }
+.ex-gcase.corr { border: 2px dashed var(--figure-accent); }
+.ex-gcase.corr .ex-gvaleur { color: var(--figure-accent); }
+.ex-gmarque { position: absolute; top: 0; right: 3px; font-size: 0.75rem; font-weight: 700; line-height: 1.2; color: var(--figure-ink-soft); }
+.ex-gcase.revoir .ex-gmarque { color: var(--color-signal); }
+
+/* motifs : la classe se lit par le motif ET par le texte, jamais par la couleur seule */
+.ex-gcase.motif-0, .ex-gpastille.motif-0 { background: color-mix(in srgb, var(--figure-accent) 18%, var(--figure-surface)); }
+.ex-gcase.motif-1, .ex-gpastille.motif-1 { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--figure-accent) 55%, transparent) 0 2px, transparent 2px 7px), var(--figure-surface); }
+.ex-gcase.motif-2, .ex-gpastille.motif-2 { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--figure-ink-soft) 60%, transparent) 0 2px, transparent 2px 7px), var(--figure-surface); }
+.ex-gcase.motif-3, .ex-gpastille.motif-3 { background: radial-gradient(circle, color-mix(in srgb, var(--figure-ink-soft) 70%, transparent) 1.5px, transparent 2px) 0 0 / 7px 7px, var(--figure-surface); }
+.ex-gcase[class*="motif-"] .ex-gnote { background: var(--figure-surface); padding: 0 1px; }
+.ex-gcase[class*="motif-"] .ex-gvaleur, .ex-gcase[class*="motif-"] .ex-gtexte { background: var(--figure-surface); padding: 0 3px; }
+.ex-gpied { padding: 6px 10px 8px; border-top: 1px solid var(--color-border-subtle); }
+.ex-gleg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.75rem; line-height: 1.3; color: var(--figure-ink); }
+.ex-gleg li { display: inline-flex; align-items: center; gap: 6px; }
+.ex-gpastille { display: inline-block; width: 18px; height: 18px; border: 1px solid var(--figure-ink-soft); flex: none; }
+
+/* un document fait de grilles : un peu plus de hauteur sur téléphone, pour que la légende ne soit jamais rognée */
+@media (max-width: 1023px) { .ex-doc:has([data-document="grille"]) { --ex-doc-h: 46dvh; } }
+
+/* la palette : le choix pour la case sélectionnée */
+.ex-palette { margin: 6px 0; }
+.ex-palette-ind { font-size: 0.875rem; color: var(--color-text-secondary); margin: 0 0 6px; }
+.ex-palette-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-pal-opt { min-width: var(--touch-target); min-height: var(--touch-target); padding: 0 12px; font: 600 1rem var(--font-mono); color: var(--color-text-primary); background: transparent; border: 1px solid var(--color-border-soft); cursor: pointer; }
+.ex-pal-opt:hover:not(:disabled) { border-color: var(--color-text-primary); }
+.ex-pal-opt:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+.ex-pal-opt.sel { border-color: var(--color-signal); box-shadow: inset 0 -3px 0 var(--color-signal); }
+.ex-pal-opt:disabled { opacity: 0.38; cursor: default; }
