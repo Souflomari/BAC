@@ -62,7 +62,7 @@ export const MOUVEMENT_PLAN: CatalogueLecon = {
     q1: { capacites: A12, juste: 0, options: [{ t: "le signe : ay = −g sur un axe mo", e: "aucune" }, { t: "la projection : v0·cos α sur Oy", e: "mvp.signe-projection" }, { t: "aucune : ay vaut g sur tout axe", e: "mvp.signe-projection" }] },
     q2: { capacites: A11, juste: 0, options: [{ t: "seule vy est nulle : v = v0·cos", e: "aucune" }, { t: "seule vx est nulle : v = v0·sin", e: "mvp.vx-varie" }, { t: "aucune : au sommet, la balle s’a", e: "mvp.vitesse-nulle-sommet" }] },
     q3: { capacites: A12, juste: 0, options: [{ t: "la portée varie comme v0² : elle", e: "aucune" }, { t: "la portée dépend de α seul : ell", e: "mvp.portee-fleche-angle" }, { t: "aucune : la portée suit v0", e: "mvp.portee-fleche-angle" }] },
-    q4: { capacites: A12, juste: 0, options: [{ t: "le + h manque : en x = 0, y doit", e: "aucune" }, { t: "le cos² est en trop : il faut x²", e: "mvp.equation-trajectoire" }, { t: "aucune : h ne compte qu’au dépar", e: "mvp.origine-sol-h" }] },
+    q4: { capacites: A12, juste: 0, options: [{ t: "le + h manque : au départ, y doi", e: "aucune" }, { t: "le cos² est en trop : il faut x²", e: "mvp.equation-trajectoire" }, { t: "aucune : h ne compte qu’au dépar", e: "mvp.origine-sol-h" }] },
   },
   gabarits: {
     "tir-composantes": {
