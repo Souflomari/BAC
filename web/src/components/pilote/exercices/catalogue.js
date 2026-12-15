@@ -43,6 +43,7 @@ import { EXERCICES as lumiere } from "./lumiere.js";
 import { EXERCICES as mitoseAdn } from "./mitose-adn.js";
 import { EXERCICES as genieGenetique } from "./genie-genetique.js";
 import { EXERCICES as primitives } from "./primitives.js";
+import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -83,6 +84,7 @@ export const CATALOGUE = {
   muscle,
   "genie-genetique": genieGenetique,
   primitives,
+  "mouvement-plan": mouvementPlan,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
