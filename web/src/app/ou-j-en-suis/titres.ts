@@ -28,6 +28,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "ondes-progressives": "Les ondes mécaniques progressives",
   "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
   reciproque: "Fonction réciproque, Rolle et accroissements finis",
+  "integration-parties": "Intégration par parties et applications",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
