@@ -20,9 +20,11 @@ import { EXERCICES as transformationsNonTotales } from "./transformations-non-to
 import { EXERCICES as complexes } from "./complexes.js";
 import { EXERCICES as complexes2 } from "./complexes-2.js";
 import { EXERCICES as complexes3 } from "./complexes-3.js";
+import { EXERCICES as complexes4 } from "./complexes-4.js";
 import { EXERCICES as acidesBases } from "./acides-bases.js";
 import { EXERCICES as dosage } from "./dosage.js";
 import { EXERCICES as genetiqueHumaine } from "./genetique-humaine.js";
+import { EXERCICES as muscle } from "./muscle.js";
 import { EXERCICES as limites } from "./limites.js";
 import { EXERCICES as evolutionSpontanee } from "./evolution-spontanee.js";
 import { EXERCICES as cinetique } from "./cinetique.js";
@@ -38,6 +40,9 @@ import { EXERCICES as reciproque } from "./reciproque.js";
 import { EXERCICES as genetiquePopulations } from "./genetique-populations.js";
 import { EXERCICES as lnFonction } from "./ln-fonction.js";
 import { EXERCICES as lumiere } from "./lumiere.js";
+import { EXERCICES as mitoseAdn } from "./mitose-adn.js";
+import { EXERCICES as genieGenetique } from "./genie-genetique.js";
+import { EXERCICES as primitives } from "./primitives.js";
 import { EXERCICES as mouvementPlan } from "./mouvement-plan.js";
 
 export const CATALOGUE = {
@@ -56,6 +61,7 @@ export const CATALOGUE = {
   complexes,
   "complexes-2": complexes2,
   "complexes-3": complexes3,
+  "complexes-4": complexes4,
   "acides-bases": acidesBases,
   dosage,
   "genetique-humaine": genetiqueHumaine,
@@ -74,6 +80,10 @@ export const CATALOGUE = {
   "genetique-populations": genetiquePopulations,
   "ln-fonction": lnFonction,
   lumiere,
+  "mitose-adn": mitoseAdn,
+  muscle,
+  "genie-genetique": genieGenetique,
+  primitives,
   "mouvement-plan": mouvementPlan,
 };
 
