@@ -20,8 +20,9 @@
  *  3. Le cadre : docs/referentiel/svt-sma.yaml (2.1.1 à 2.1.4, p. 6) ; la bible P3 ; verification-svt.md §6.
  *     AUCUN sujet de biométrie n'est transcrit : les deux exemples « du bac » sont de la FORME de SM-A 2026 N,
  *     exercice 2, sur des données inventées (jeux E et F), barème « indicatif ».
- * À VÉRIFIER, jamais affiché comme fait : le graphe attendu pour une discontinue, la notation (Σfᵢ ou n), le
- * critère « un décalage petit devant σ ne compte pas », « unimodale = homogène » (convention des cours).
+ * À VÉRIFIER, jamais affiché comme fait : le graphe attendu pour une discontinue, la notation (Σfᵢ ou n).
+ * AFFICHÉS COMME RÈGLES DE LA LEÇON, jamais comme critère du bac (non lus dans un corrigé) : « un décalage petit
+ * devant σ ne compte pas » (σ des descendants) et « unimodale = homogène » (convention des cours).
  * Capacités du cadre 2025 : svt-sma 2.1.1 à 2.1.4.
  */
 import { fr, ent, NB } from "./meiose-outils.js";

@@ -40,7 +40,7 @@ const REP = {
 // le trait de chaque jeu : une classe de couleur et un motif (les polygones superposés se distinguent aussi par le trait)
 const STY = {
   M: { k: "k-ink", w: 3.5 }, D: { k: "k-ink", w: 3.5 }, D2: { k: "k-ink", w: 3.5 }, E: { k: "k-ink", w: 3.5 }, F: { k: "k-ink", w: 3.5 },
-  ML: { k: "k-c", w: 3, d: "9 7" }, MG: { k: "k-ink", w: 3, d: "9 7" },
+  ML: { k: "k-c", w: 3, d: "9 7" }, MG: { k: "k-ink", w: 3, d: "16 5 3 5" },
   G1: { k: "k-a", w: 3.5 }, G2: { k: "k-ink", w: 3 }, G3: { k: "k-c", w: 3, d: "3 6" }, F2: { k: "k-a", w: 3.5 }, SEM: { k: "k-a", w: 3 },
 };
 const FILL = { M: "s-ink", D: "s-ink", D2: "s-ink", E: "s-ink", F: "s-ink", ML: "s-c", MG: "s-ink", G1: "s-a", G2: "s-ink", G3: "s-c", F2: "s-a", SEM: "s-a" };
@@ -73,7 +73,9 @@ export function scenesA(ctx, O) {
     pn.pts = Array.from({ length: 10 }, () => E("circle", { r: 8, class: "s-ink" }, pn.g));
     pn.dotSel = E("circle", { r: 10, class: "s-a" }, pn.g);
     pn.ghost = E("circle", { r: 15, class: "k-a nofill", "stroke-width": 3.5, "stroke-dasharray": "5 4" }, pn.g);
-    pn.mk = [0, 1, 2, 3].map(() => { const gg = E("g", {}, pn.g); return { g: gg, l: E("line", { "stroke-width": 2.5, "stroke-dasharray": "7 6" }, gg), t: fx(gg, 0, 0, "", "t-lab s-ink", "middle") }; });
+    // les traits des repères de moyenne sous toutes les étiquettes : un trait ne barre jamais le texte d'un autre repère
+    const mkL = E("g", {}, pn.g), mkT = E("g", {}, pn.g);
+    pn.mk = [0, 1, 2, 3].map(() => ({ l: E("line", { "stroke-width": 2.5, "stroke-dasharray": "7 6" }, mkL), t: fx(mkT, 0, 0, "", "t-lab s-ink", "middle") }));
     pn.som = [0, 1, 2].map(() => fx(pn.g, 0, 0, "", "t-lab s-a", "middle"));
     pn.sig = { g: E("g", {}, pn.g) }; pn.sig.br = E("path", { class: "k-a nofill", "stroke-width": 3 }, pn.sig.g); pn.sig.t = fx(pn.sig.g, 0, 0, "", "t-lab2 s-a", "middle");
     pn.cote = { g: E("g", {}, pn.g) }; pn.cote.br = E("path", { class: "k-ink nofill", "stroke-width": 2.5 }, pn.cote.g); pn.cote.t = fx(pn.cote.g, 0, 0, "", "t-lab2 s-ink", "end");
@@ -131,7 +133,7 @@ export function scenesA(ctx, O) {
         tic.forEach((v) => { E("line", { x1: X(v), x2: X(v), y1: yb, y2: yb + 7, class: "k-dim" }, this.axA); fx(this.axA, X(v), yb + 30, ent(v), "t-sous", "middle"); });
         fx(this.axA, 500, yb + 72, "lot d’étude : masse moyenne (cg)", "t-lab s-c", "middle");
       }
-      const L = [["lot", ENIGME.lot, "s-ink", "k-ink", 1, 330], ["graines semées", ENIGME.semees, "s-a", "k-a", 1, 330], ["descendants", ENIGME.desc, "s-ink", "k-ink", p.ax3, 330]];
+      const L = [["lot", ENIGME.lot, "s-ink", "k-ink", 1, 330], ["graines semées", ENIGME.semees, "s-a", "k-a", 1, 330], ["descendants", ENIGME.desc, "s-ink", "k-ink", p.ax3, 282]];
       this.axM.forEach((m, i) => {
         const [nom, v, s, k, o, y] = L[i], x = X(v);
         m.l.setAttribute("x1", x); m.l.setAttribute("x2", x); m.l.setAttribute("y1", y + 18); m.l.setAttribute("y2", yb); m.l.setAttribute("class", k);
@@ -156,7 +158,7 @@ export function scenesA(ctx, O) {
       // deux lots de même centre : même aire, donc une hauteur en 1/σ ; les largeurs sont dans le rapport des écarts-types
       const A = RAPPEL.A, B = RAPPEL.B, u = 70, hA = 290, hB = hA * (A.s / B.s);
       this.dxP[0].setAttribute("d", cloche(505, u * A.s / 2, hA)); this.dxP[1].setAttribute("d", cloche(505, u * B.s / 2, hB));
-      setFx(this.dxT[0], "lot A"); this.dxT[0].setAttribute("x", 505 + 150); this.dxT[0].setAttribute("y", 545 - hA * 0.25 - 14);
+      setFx(this.dxT[0], "lot A"); this.dxT[0].setAttribute("x", 505 + 80); this.dxT[0].setAttribute("y", 545 - hA + 12);
       setFx(this.dxT[1], "lot B"); this.dxT[1].setAttribute("x", 505 + 285); this.dxT[1].setAttribute("y", 545 - hB * 0.5 - 22);
       show(this.dxG, vide ? p.deux : 0);
     },
@@ -197,13 +199,14 @@ export function scenesA(ctx, O) {
       pn.ecs.forEach((l, i) => {
         const v = vals_[i];
         if (v == null || p.ecarts < 0.01) { show(l, 0); return; }
-        const y = Y(J.f[v] / 2);
+        const memes = vals_.filter((u) => J.f[u] === J.f[v]), y = Y(J.f[v] / 2) + (memes.indexOf(v) - (memes.length - 1) / 2) * 16;
         l.setAttribute("x1", X(v)); l.setAttribute("x2", X(S.xbar)); l.setAttribute("y1", y); l.setAttribute("y2", y); show(l, p.ecarts);
       });
       // ---- le polygone du jeu principal : tous les points, ou ceux que l'élève a posés
       const pol = (k, ptsK) => { const q = JEU[k]; return q.P.filter(([x]) => !ptsK || ptsK.includes(x)).map(([x, e], i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${Y(e).toFixed(1)}`).join(""); };
       pn.main.setAttribute("d", pol(jeu)); pn.main.style.strokeDashoffset = 1000 * (1 - p.poly); show(pn.main, (1 - 0.8 * gris) * (p.poly > 0.001 ? 1 : 0));
-      pn.main.setAttribute("class", `nofill ${(STY[jeu] || STY.M).k}`); pn.main.setAttribute("stroke-width", (STY[jeu] || STY.M).w);
+      const stMain = duo ? STY.M : STY[jeu] || STY.M;
+      pn.main.setAttribute("class", `nofill ${stMain.k}`); pn.main.setAttribute("stroke-width", stMain.w);
       pn.pts.forEach((c, i) => {
         const v = aPts[i];
         if (v == null || J.f[v] == null) { show(c, 0); return; }
@@ -217,18 +220,18 @@ export function scenesA(ctx, O) {
       pn.sups.forEach((c, i) => {
         const k = sups[i];
         if (!k) { show(c, 0); return; }
-        const s = STY[k] || STY.G1;
+        const s = duo ? STY.G1 : STY[k] || STY.G1;
         c.setAttribute("d", pol(k)); c.setAttribute("class", `nofill ${s.k}`); c.setAttribute("stroke-width", s.w); s.d ? c.setAttribute("stroke-dasharray", s.d) : c.removeAttribute("stroke-dasharray"); show(c, 1);
       });
       // ---- le point surligné d'un polygone superposé (la classe choisie des descendants)
-      const cible = sups.length && gris > 0.5 && sel.length ? sups[0] : null;
+      const cible = sups.length && gris > 0.5 && sel.length === 1 ? sups[0] : null;
       if (cible && JEU[cible].f[sel[0]] != null) { pn.dotSel.setAttribute("cx", X(sel[0]).toFixed(1)); pn.dotSel.setAttribute("cy", Y(JEU[cible].f[sel[0]]).toFixed(1)); show(pn.dotSel, 1); } else show(pn.dotSel, 0);
       // ---- les repères de moyenne : posés sur des lignes, les étiquettes sur trois rangées sans se toucher
       const rangs = [[], [], []], ys = [142, 174, 206];
       const tri = moys.map((k) => ({ k, x: X(MOY[k]) })).sort((a, b) => a.x - b.x);
       pn.mk.forEach((m, i) => {
         const o = tri[i];
-        if (!o) { show(m.g, 0); return; }
+        if (!o) { show(m.l, 0); show(m.t, 0); return; }
         const J2 = JEU[o.k], txt = J2.fam === "M" ? `${COURT[o.k]} : ${xb(o.k)}` : `x̄ = ${xb(o.k)}`, w = 11 * txt.length + 18;
         let r = rangs.findIndex((q) => q.every(([a, b]) => o.x - w / 2 > b + 6 || o.x + w / 2 < a - 6)); if (r < 0) r = 2;
         if (duo) r = Math.min(r, 0);
@@ -237,7 +240,7 @@ export function scenesA(ctx, O) {
         m.l.setAttribute("x1", o.x); m.l.setAttribute("x2", o.x); m.l.setAttribute("y1", yl + 8); m.l.setAttribute("y2", G.yb); m.l.setAttribute("class", stl.k);
         const cx = clamp(o.x, G.x0 - 20 + w / 2, G.x1 + 40 - w / 2);
         setFx(m.t, txt); m.t.setAttribute("x", cx.toFixed(1)); m.t.setAttribute("y", yl); m.t.setAttribute("class", `t-lab ${FILL[o.k] || "s-ink"}`);
-        show(m.g, 1);
+        show(m.l, 1); show(m.t, 1);
       });
       // ---- les sommets
       pn.som.forEach((t, i) => {
@@ -263,10 +266,11 @@ export function scenesA(ctx, O) {
       const items = [];
       if (p.leg > 0.5 && !duo) {
         if (jeu === "M" && p.gris < 0.5) items.push(["M", LONG.M]);
-        if (jeu === "M" && p.gris < 0.5 && p.comp > 0.5) { items.push(["ML", LONG.ML]); items.push(["MG", LONG.MG]); }
+        if (jeu === "M" && p.comp > 0.5) { items.push(["ML", LONG.ML]); items.push(["MG", LONG.MG]); }
         if (p.gris > 0.5) items.push(["M", "le lot (grisé)"]);
         sups.forEach((k) => items.push([k, LONG[k] || JEU[k].nom]));
       }
+      if (duo) { items.push(["M", "départ"]); items.push(["G1", "descendants"]); }
       pn.leg.forEach((L, i) => {
         const it = items[i];
         if (!it) { show(L.g, 0); return; }

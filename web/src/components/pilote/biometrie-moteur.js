@@ -83,14 +83,14 @@ const STEPS = [
 
 /* ===== 2. deux sortes de variation ===== */
 { cle: "deux-variables", beat: 2, scene: "poly", set: P({ vide: 1, tit: "Deux façons de varier", sub: "le nombre de graines, la masse d’une graine" }), sujet: "variation par sauts ou sans sauts",
-  text: [`Le nombre de graines d’une gousse varie par sauts : ${V5}, ${V6}, jamais ${fr(V5 + 0.5, 1)}.`, { t: "La masse d’une graine, notée au cg près, varie-t-elle par sauts ou sans sauts ?", fort: true }],
+  text: [`Le nombre de graines d’une gousse varie par sauts : ${DMIN}, ${DMIN + 1}, ${DMIN + 2}, des nombres entiers.`, { t: "La masse d’une graine, notée au cg près, varie-t-elle par sauts ou sans sauts ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Par sauts : variation <b>[[variation-discontinue|discontinue]]</b> ; sans sauts : variation <b>[[variation-continue|continue]]</b>. La raison compte autant que le mot." },
     ...VF([
     [`sans sauts : entre ${T.NATURE.voisines[0]} et ${T.NATURE.voisines[1]} cg, d’autres masses existent`, true, "Oui : une masse se mesure, et toute valeur d’un intervalle est possible. Que la balance donne des cg entiers est un arrondi, pas la nature du caractère."],
     [`sans sauts : elle prend ${T.NATURE.valeursLot} valeurs différentes dans ce lot`, false, "La réponse est juste, la raison ne l’est pas. Ce n’est pas le nombre de valeurs observées qui décide : c’est qu’il existe des valeurs entre deux masses voisines.", "Un caractère compté qui prend dix valeurs devient-il continu ?"],
     ["par sauts : elle n’est notée qu’en cg entiers", false, `Tu as pris l’arrondi de la mesure pour la nature du caractère. Une masse notée en cg entiers reste une grandeur mesurée : entre ${T.NATURE.voisines[0]} et ${T.NATURE.voisines[1]} cg, d’autres masses existent.`, "Que se passe-t-il entre deux masses voisines, avant d’arrondir ?"]]) } },
 { cle: "quetelet", beat: 2, scene: "poly", tag: "1835 · Quetelet", set: P({ vide: 1, tit: "Des mesures sur des milliers d’hommes", sub: "d’une même population" }), sujet: "la forme d’une répartition",
-  text: ["Vers 1835, Quetelet mesure des milliers d’hommes d’une même population.", { t: "Comment leurs tailles se répartissent-elles, du plus petit au plus grand ?", fort: true }],
+  text: ["Vers 1835, Quetelet étudie les mesures de milliers d’hommes d’une même population.", { t: "Comment leurs tailles se répartissent-elles, du plus petit au plus grand ?", fort: true }],
   pari: { label: "Je parie", reveal: [{ p: { cloche: 1 }, d: 1100 }],
     apres: { html: "Une forme en cloche, autour d’un centre, pour des individus d’une même population : la partie 6 montre un lot qui ne suit pas cette forme.<br><b>Pour aller plus loin.</b> Quetelet appelait « l’homme moyen » celui que décrivent les moyennes de toutes ses mesures." },
     ...BET([
@@ -110,7 +110,7 @@ const STEPS = [
   pari: { label: "Réponds", apres: { html: "Valeurs isolées : la variation discontinue se représente valeur par valeur." }, ...VF([
     [`aucune gousse ne peut porter ${fr(V5 + 0.5, 1)} graines : les valeurs sont isolées`, true, "Oui : un nombre de graines est compté, il ne prend que des valeurs entières. Le vide est un vrai saut, pas un manque de données."],
     ["aucune gousse de ce lot n’en porte : avec plus de gousses, le vide se comblerait", false, "Tu as pris le vide pour un hasard d’échantillon. Même avec mille gousses, aucune ne porterait une demi-graine.", "Une gousse peut-elle porter une demi-graine ?"],
-    [`le caractère ne prend que ${D.n} valeurs ici : ce petit nombre fait les vides`, false, "Tu as pris le nombre de valeurs pour la cause. Un caractère mesuré qui ne prendrait que quelques valeurs n’aurait pas de vides : ce sont des valeurs isolées qui en font.", "Entre deux masses voisines, y a-t-il aussi un vide ?"]]) } },
+    [`le caractère ne prend que ${D.n} valeurs ici : ce petit nombre fait les vides`, false, `Tu as pris le nombre de valeurs pour la cause. Il ne décide pas : une masse relevée en peu de valeurs laisse aussi des vides sur le graphe, mais d’autres masses existent entre elles. Ici, aucune valeur n’existe entre ${V5} et ${V6}.`, "Entre deux masses voisines, y a-t-il aussi un vide ?"]]) } },
 { cle: "echelle", beat: 3, scene: "poly", set: P({ jeu: "D", mode: "batons", ech: 1, tit: "Le lot D", sub: "à l’échelle du papier millimétré" }), sujet: "lire l’échelle d’un graphe",
   text: [`Sur le papier millimétré, l’échelle est imposée : ${T.echPhrase("D")}.`, { t: `Le bâton de la valeur ${V5}, qui compte ${eD(V5)} gousses, mesure combien ?`, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { cote: 1 }, d: 800 }], apres: { html: `Sur le papier : hauteur = effectif ÷ ${T.ECH.D.k}. L’échelle fait partie de la réponse.` }, ...VF([
@@ -124,7 +124,7 @@ const STEPS = [
   deriv: [
     { tex: `f_ix_i:\\ ${D.P.slice(0, 2).map(([x, e]) => `${e}\\times ${x}=${e * x}`).join(",\\ ")},\\ \\dots`, alt: `fᵢxᵢ : ${D.P.slice(0, 2).map(([x, e]) => `${e} × ${x} = ${e * x}`).join(", ")}, …`, r: "une colonne de plus : chaque valeur multipliée par son effectif", p: { cols: 3 } },
     { tex: `\\sum f_ix_i=${D.S1}`, alt: `Σ fᵢxᵢ = ${D.S1}`, r: "la somme de cette colonne", p: { sum: 2 } }],
-  pari: { label: "Réponds", reveal: [{ p: { res: 1 }, d: 700 }], apres: { html: `${XB} = Σ${fi}${xi} / Σ${fi} : la [[moyenne]] d’un lot. Chaque valeur compte autant de fois que son effectif.` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { cols: 3, sum: 2, res: 1 }, d: 700 }], apres: { html: `${XB} = Σ${fi}${xi} / Σ${fi} : la [[moyenne]] d’un lot. Chaque valeur compte autant de fois que son effectif.` }, ...VF([
     [`${D.S1} / ${D.N} = ${T.xb("D")}`, true, "Oui : la somme des fᵢxᵢ, divisée par l’effectif total."],
     [`${D.S1} / ${D.n} ≈ ${fr(D.S1 / D.n)}`, false, "Tu as divisé par le nombre de valeurs. On divise par l’effectif total, le nombre de gousses du lot.", "Combien de gousses compte le lot : le nombre de lignes, ou la somme des effectifs ?"],
     [`${D.P.reduce((a, [x]) => a + x, 0)} / ${D.n} = ${fr(D.P.reduce((a, [x]) => a + x, 0) / D.n, 0)}`, false, "Tu as additionné les valeurs sans tenir compte des effectifs. La valeur 5 compte six fois, la valeur 3 une seule.", "Les valeurs ont-elles toutes le même nombre de gousses ?"]]) } },
@@ -148,16 +148,16 @@ const STEPS = [
     { tex: `\\sum f_i(x_i-\\bar x)=${D.S1}-${D.N}\\times ${nx(D.xbar)}=${Math.round(D.ecartSomme)}`, alt: `Σ fᵢ(xᵢ − x̄) = ${D.S1} − ${D.N} × ${T.xb("D")} = ${Math.round(D.ecartSomme)}`, r: "les écarts se compensent toujours : on les élève au carré, tous deviennent positifs" },
     { tex: `(x_i-\\bar x)^2:\\ (${D.P[0][0]}-${nx(D.xbar)})^2=${nx((D.P[0][0] - D.xbar) ** 2, 4)}\\ \\dots`, alt: `(xᵢ − x̄)² : (${D.P[0][0]} − ${T.xb("D")})² = ${frT((D.P[0][0] - D.xbar) ** 2)} …`, r: "une colonne de plus", p: { cols: 4 } },
     { tex: `\\sum f_i(x_i-\\bar x)^2=${nx(D.SC, 2)}`, alt: `Σ fᵢ(xᵢ − x̄)² = ${T.sc("D")}`, r: "chaque carré compté autant de fois que son effectif", p: { cols: 5, sum: 3 } }],
-  verifie: { reveal: [{ p: { res: 3 }, d: 800 }], apres: { html: `${T.sc("D")} / ${D.N} = ${T.vr("D")} : c’est la [[variance]] ${I("V")}. Sa racine, σ ≈ ${T.sg("D")} graine, est l’[[ecart-type|écart-type]]. Pour le lot D2, σ ≈ ${T.sg("D2")} : D est bien le plus étalé.` }, ...VF([
+  verifie: { reveal: [{ p: { cols: 5, sum: 3, res: 3 }, d: 800 }], apres: { html: `${T.sc("D")} / ${D.N} = ${T.vr("D")} : c’est la [[variance]] ${I("V")}. Sa racine, σ ≈ ${T.sg("D")} graine, est l’[[ecart-type|écart-type]]. Pour le lot D2, σ ≈ ${T.sg("D2")} : D est bien le plus étalé.` }, ...VF([
     [`√(${T.sc("D")} / ${D.N}) ≈ ${T.sg("D")}`, true, "Oui : la moyenne des carrés par gousse, puis sa racine pour revenir en graines."],
-    [`${T.sc("D")} / ${D.N} ≈ ${fr(D.V)}`, false, "Tu t’es arrêté à la moyenne des carrés : elle est en graines au carré. Prends sa racine.", "Dans quelle unité est ce nombre ?"],
+    [`${T.sc("D")} / ${D.N} = ${T.vr("D")}`, false, "Tu t’es arrêté à la moyenne des carrés : elle est en graines au carré. Prends sa racine.", "Dans quelle unité est ce nombre ?"],
     [`√(${T.sc("D")} / ${D.n}) ≈ ${fr(Math.sqrt(D.SC / D.n))}`, false, "Tu as divisé par le nombre de valeurs. On divise par l’effectif total, le nombre de gousses du lot.", "Combien de gousses compte le lot ?"]]) } },
 { cle: "rappel", beat: 5, scene: "poly", set: P({ vide: 1, tit: "Deux lots de plants", sub: "nombre de gousses par plant" }), sujet: "ce que dit l’écart-type",
   text: ["Mi-parcours, le bon moment pour une pause.", `Lot A : x̄ = ${T.RAPPEL.A.m}, σ = ${T.RAPPEL.A.s}. Lot B : x̄ = ${T.RAPPEL.B.m}, σ = ${T.RAPPEL.B.s}.`, { t: "Que peut-on dire de ces deux lots de plants ?", fort: true }],
   verifie: { reveal: [{ p: { deux: 1 }, d: 1000 }], apres: { html: "Même centre, largeurs différentes : un σ plus grand dit des valeurs plus dispersées, pas des valeurs plus grandes." }, ...VF([
-    ["B est plus étalé ; les deux produisent autant en moyenne", true, "Oui : même moyenne, donc autant de gousses par plant en moyenne ; σ plus grand, donc des plants plus dispersés autour d’elle."],
+    ["B est plus étalé ; les deux produisent autant en moyenne", true, "Oui : les deux lots ont la même moyenne, donc autant de gousses par plant en moyenne ; σ plus grand, donc des plants plus dispersés autour d’elle."],
     ["B produit plus ; son écart-type est plus grand", false, "Tu as lu « σ plus grand » comme « plants plus grands ». L’écart-type mesure la dispersion, pas le niveau : les deux lots ont la même moyenne.", "L’écart-type dit-il où se tient le lot, ou combien il s’étale ?"],
-    ["A et B sont pareils ; leur moyenne est la même", false, "Tu as cru que la position suffit à décrire un lot. À même moyenne, B s’étale plus que A : leurs écarts-types, ${T.RAPPEL.B.s} et ${T.RAPPEL.A.s}, le disent.", "Les deux écarts-types sont-ils égaux ?"]]) } },
+    ["A et B sont pareils ; leur moyenne est la même", false, `Tu as cru que la position suffit à décrire un lot. À même moyenne, B s’étale plus que A : leurs écarts-types, ${T.RAPPEL.B.s} et ${T.RAPPEL.A.s}, le disent.`, "Les deux écarts-types sont-ils égaux ?"]]) } },
 { cle: "intervalle", beat: 5, scene: "poly", set: P({ jeu: "D", mode: "batons", moy: ["D"], tit: "Le lot D", sub: `autour de la moyenne ${T.xb("D")}` }), sujet: "l’intervalle x̄ ± σ",
   text: [`Autour de la moyenne, l’intervalle [${XB} − σ ; ${XB} + σ] vaut [${fr(D.lo)} ; ${fr(D.hi)}].`, { t: "Combien de gousses y tombent ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { sig: 1 }, d: 900 }], apres: { html: "La majorité du lot est dans l’intervalle ; plus σ est petit, plus le lot est groupé autour de sa moyenne." }, ...VF([
@@ -189,7 +189,7 @@ const STEPS = [
 { cle: "deux-lignees", beat: 6, scene: "poly", sujet: "un lot formé de deux lignées pures",
   set: P({ jeu: "M", mode: "histo", pts: MALL, poly: 1, moy: ["M"], leg: 1, tit: TI_M, sub: SU_M }),
   seq: [{ p: { comp: 1 }, d: 1000 }, { p: { moy: ["ML", "MG"] }, d: 300, w: 200 }],
-  text: ["Ce lot d’étude a été formé en mêlant deux [[lignee-pure|lignées pures (races pures)]], une légère et une lourde.", `On le sait par la façon dont il a été formé. Les moyennes des deux lignées : ${fr(MOY.ML, 0)} et ${fr(MOY.MG, 1)}${NNB}cg.`] },
+  text: ["Ce lot d’étude a été formé en mêlant deux [[lignee-pure|lignées pures (races pures)]], une légère et une lourde.", `On le sait par la façon dont il a été formé. Les moyennes des deux lignées : ${fr(MOY.ML, 1)} et ${fr(MOY.MG, 1)}${NNB}cg.`] },
 { cle: "semences", beat: 6, scene: "poly", sujet: "la moyenne des graines semées",
   set: P({ jeu: "M", mode: "histo", pts: MALL, poly: 1, comp: 1, moy: ["ML", "MG"], sel: [...T.SEM_CLASSES_X], leg: 1, tit: TI_M, sub: SU_M }),
   text: [`On sème les ${SEM.N} graines des deux classes les plus lourdes, ${T.SEM_CLASSES_X.join(" et ")}${NNB}cg.`, { t: `Quel calcul redonne le ${fr(SEM.xbar, 1)}${NNB}cg de l’énigme ?`, fort: true }],
@@ -203,11 +203,11 @@ const STEPS = [
   set: P({ jeu: "M", mode: "histo", pts: MALL, poly: 1, comp: 1, moy: ["MG", "SEM"], sel: [...T.SEM_CLASSES_X], leg: 1, tit: TI_M, sub: SU_M }),
   seq: [{ p: { sup: ["G1"], moy: ["MG", "G1", "SEM"] }, d: 900 }],
   text: [`On a semé ces ${SEM.N} graines ; leurs descendants forment le polygone en couleur.`, { t: `Pourquoi leur moyenne est-elle ${fr(MOY.G1, 1)}${NNB}cg, et non ${fr(SEM.xbar, 1)}${NNB}cg ?`, fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { gris: 1, comp: 0, moy: ["G1"] }, d: 1100 }],
-    apres: { html: `Les descendants se superposent à leur lignée (${fr(MOY.G1, 1)}${NNB}cg contre ${fr(MOY.MG, 1)}). L’écart d’une graine à la moyenne de sa lignée est une [[fluctuation]], due au milieu.` }, ...VF([
-    ["ils reviennent à la moyenne de leur lignée : l’excès des graines semées venait du milieu", true, `Oui : les graines semées étaient de la lignée lourde, de moyenne ${fr(MOY.MG, 1)}${NNB}cg. Leur excès sur cette moyenne venait du milieu, et il ne s’hérite pas.`],
-    ["la saison suivante a été moins bonne : un accident de culture", false, `Tu as cherché un accident de culture. Les descendants retombent à la moyenne de leur lignée, ${fr(MOY.MG, 1)}${NNB}cg : un retour aussi net n’est pas un hasard.`, "Compare le polygone des descendants à celui de la lignée lourde."],
-    ["ils gardent la moitié de l’excès de leurs parents : l’acquis s’hérite à moitié", false, `Tu as cru que l’acquis s’hérite à moitié. Les descendants ne gardent rien de l’excès : leur moyenne est celle de la lignée, ${fr(MOY.MG, 1)}${NNB}cg.`, "Où se place le polygone des descendants par rapport à celui de leur lignée ?"]]) } },
+  pari: { label: "Réponds", reveal: [{ p: { gris: 1, moy: ["MG", "G1", "SEM"] }, d: 1100 }],
+    apres: { html: `Les descendants se centrent sur la moyenne de leur lignée (${fr(MOY.G1, 1)}${NNB}cg contre ${fr(MOY.MG, 1)}). L’écart d’une graine à la moyenne de sa lignée est une [[fluctuation]] : il ne s’hérite pas.` }, ...VF([
+    ["ils reviennent à la moyenne de leur lignée : l’excès des graines semées ne s’hérite pas", true, `Oui : les graines semées étaient de la lignée lourde, de moyenne ${fr(MOY.MG, 1)}${NNB}cg. Leur excès sur cette moyenne ne s’est pas transmis.`],
+    ["la saison suivante a été moins bonne : un accident de culture", false, `Tu as cherché un accident de culture. Les descendants retombent à la moyenne de leur lignée, ${fr(MOY.MG, 1)}${NNB}cg : un retour aussi net n’est pas un hasard.`, "Compare le centre des descendants à celui de la lignée lourde."],
+    ["ils gardent la moitié de l’excès de leurs parents : l’acquis s’hérite à moitié", false, `Tu as cru que l’acquis s’hérite à moitié. Les descendants ne gardent rien de l’excès : leur moyenne est celle de la lignée, ${fr(MOY.MG, 1)}${NNB}cg.`, "Où se place le centre des descendants par rapport à celui de leur lignée ?"]]) } },
 { cle: "pari-lignee", beat: 7, scene: "poly", sujet: "la sélection dans une lignée pure",
   set: P({ jeu: "M", mode: "histo", pts: MALL, poly: 1, gris: 1, sup: ["G1"], moy: ["G1"], sel: [JEU.G1.P[JEU.G1.P.length - 1][0]], leg: 1, tit: TI_M, sub: SU_M }),
   text: ["Ces descendants appartiennent tous à la lignée lourde : une [[lignee-pure|lignée pure]], le haricot s’autoféconde.", `On recommence : on sème leurs graines les plus lourdes, celles de ${fr(JEU.G1.P[JEU.G1.P.length - 1][0], 0)}${NNB}cg.`, { t: "Que deviendra la masse moyenne de leurs descendants ?", fort: true }],
@@ -216,14 +216,14 @@ const STEPS = [
     ...BET([
     [`proche de ${fr(JEU.G1.P[JEU.G1.P.length - 1][0], 0)}${NNB}cg, la masse des graines semées`, "Tu as supposé que toute la masse des parents se transmet. Ici leurs descendants reviennent à la moyenne de la génération précédente."],
     [`nettement au-dessus de ${fr(MOY.G1, 1)}${NNB}cg : choisir les lourdes a déjà marché`, "Tu as reconduit le premier résultat. Dans le lot mélangé, on triait deux lignées ; ici il n’y en a qu’une."],
-    [`proche de ${fr(MOY.G1, 1)}${NNB}cg, la moyenne de la génération précédente`, "Oui. Dans une lignée pure, une graine plus lourde ne l’est que par son milieu : ses descendants n’en héritent pas."]]) } },
+    [`proche de ${fr(MOY.G1, 1)}${NNB}cg, la moyenne de la génération précédente`, "Oui. Dans une lignée pure, choisir les graines les plus lourdes ne déplace pas la moyenne : leurs descendants reviennent à celle de la génération précédente."]]) } },
 { cle: "legeres", beat: 7, scene: "poly", sujet: "les graines légères d’une lignée pure",
   set: P({ jeu: "M", mode: "histo", pts: MALL, poly: 1, gris: 1, sup: ["G1"], moy: ["G1"], sel: [JEU.G1.P[0][0]], leg: 1, tit: TI_M, sub: SU_M }),
   text: [`On recommence avec les graines les plus légères de cette lignée : celles de ${fr(JEU.G1.P[0][0], 0)}${NNB}cg.`, { t: "Que pèseront, en moyenne, leurs descendants ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { sup: ["G1", "G3"], moy: ["G1", "G3"] }, d: 900 }],
     apres: { html: "Johannsen a observé la même chose sur ses lignées pures : choisir les plus lourdes ou les plus légères ne change pas la moyenne de la descendance." }, ...VF([
-    [`proche de ${fr(MOY.G1, 1)}${NNB}cg : comme la génération précédente`, true, `Oui : leurs descendants pèsent ${fr(MOY.G3, 1)}${NNB}cg, comme les autres. Une graine plus légère ne l’est que par son milieu.`],
-    [`proche de ${fr(JEU.G1.P[0][0], 0)}${NNB}cg : des graines légères donnent des graines légères`, false, `Tu as cru que ce que le milieu a fait à la graine s’hérite. Leurs descendants pèsent ${fr(MOY.G3, 1)}${NNB}cg, comme ceux des graines lourdes.`, "Les descendants des graines légères sont-ils plus légers que les autres ?"],
+    [`proche de ${fr(MOY.G1, 1)}${NNB}cg : comme la génération précédente`, true, `Oui : leurs descendants pèsent ${fr(MOY.G3, 1)}${NNB}cg, comme les autres. Choisir les plus légères ne déplace pas non plus la moyenne.`],
+    [`proche de ${fr(JEU.G1.P[0][0], 0)}${NNB}cg : des graines légères donnent des graines légères`, false, `Tu as cru qu’une graine légère donne des graines légères. Leurs descendants pèsent ${fr(MOY.G3, 1)}${NNB}cg, comme ceux des graines lourdes.`, "Les descendants des graines légères sont-ils plus légers que les autres ?"],
     [`entre ${fr(JEU.G1.P[0][0], 0)} et ${fr(MOY.G1, 1)}${NNB}cg : les descendants sont un peu plus légers`, false, `Tu as cru que l’acquis s’hérite à moitié. Les descendants des graines légères ne sont pas plus légers : ils pèsent ${fr(MOY.G3, 1)}${NNB}cg.`, "Le polygone des descendants des graines légères se décale-t-il vers la gauche ?"]]) } },
 { cle: "fluctuation", beat: 7, scene: "poly", sujet: "les fluctuations d’une lignée pure",
   set: P({ jeu: "M", mode: "histo", pts: MALL, poly: 1, gris: 1, sup: ["G1", "G2", "G3"], leg: 1, tit: TI_M, sub: SU_M }),
@@ -237,14 +237,14 @@ const STEPS = [
   set: P({ jeu: "M", jeu2: "G1", duo: "deux", mode: "aucun", poly: 1, sup: ["G1"], sup2: ["G2"], lgA: `efficace : ${T.sgn(DG1)}${NNB}cg`, lgB: `inefficace : ${T.sgn(DG2)}${NNB}cg`, tit: "Deux sélections", sub: "à gauche un mélange, à droite une lignée pure" }),
   text: ["À gauche, le lot de départ et ses descendants ; à droite, deux générations d’une lignée pure.", { t: "Sur un graphe, qu’est-ce qui signe une sélection efficace ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { lg: 1 }, d: 700 }],
-    apres: { html: `Compare le décalage à σ (≈ ${fr(SIG_G1, 1)}${NNB}cg ici) : ${T.sgn(DG1)}${NNB}cg, plus d’un σ, compte ; ${T.sgn(DG2)}${NNB}cg, ${T.pctSigma(DG2, "G1")}${NNB}% de σ, ne compte pas. Un décalage petit devant σ ne compte pas. C’est le critère de la [[selection-artificielle|sélection]] efficace.` }, ...VF([
+    apres: { html: `Règle de la leçon : on compare le décalage au σ des descendants (≈ ${fr(SIG_G1, 1)}${NNB}cg ici). ${T.sgn(DG1)}${NNB}cg, plus d’un σ : le décalage compte ; ${T.sgn(DG2)}${NNB}cg, ${T.pctSigma(DG2, "G1")}${NNB}% de σ : il ne compte pas. Un décalage petit devant σ ne compte pas, et la [[selection-artificielle|sélection]] est inefficace.` }, ...VF([
     ["le polygone des descendants est décalé par rapport à celui de départ", true, "Oui : une sélection efficace déplace la moyenne de la descendance, donc tout son polygone."],
     ["le polygone des descendants est plus haut que celui de départ", false, "Tu as regardé la hauteur du polygone. Un polygone plus haut dit un effectif plus grand ou un lot plus serré, pas un déplacement de la moyenne.", "Un polygone plus haut change-t-il la masse moyenne ?"],
     ["les descendants sont aussi lourds que les graines semées", false, `Tu as exigé trop. À gauche la sélection est efficace, et pourtant les descendants (${fr(MOY.G1, 1)}${NNB}cg) restent sous les graines semées (${fr(SEM.xbar, 1)}${NNB}cg).`, "À gauche, les descendants atteignent-ils la masse des graines semées ?"]]) } },
 
 /* ===== 8. le rendement ===== */
 { cle: "rendement", beat: 8, scene: "poly", sujet: "sélectionner pour améliorer le rendement",
-  set: P({ jeu: "M", jeu2: "G1", duo: "deux", mode: "aucun", poly: 1, sup: ["G1"], sup2: ["G2"], lg: 1, lgA: `efficace : ${T.sgn(DG1)}${NNB}cg`, lgB: `inefficace : ${T.sgn(DG2)}${NNB}cg`, tit: "Deux sélections", sub: "à gauche un mélange, à droite une lignée pure" }),
+  set: P({ vide: 1, tit: "Le rendement", sub: "un choix à faire" }),
   text: ["Un agriculteur veut des plants qui portent plus de gousses.", { t: "Que doit-il faire ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "La [[selection-artificielle|sélection artificielle]] améliore le rendement quand elle porte sur un mélange de lignées : elle isole la plus productive, qui est ensuite cultivée seule." }, ...VF([
     ["isoler dans un mélange la lignée pure la plus productive, puis la semer", true, "Oui : le mélange contient des lignées pures de rendements différents. En isoler la meilleure puis la cultiver donne un rendement plus haut, et stable."],
@@ -267,16 +267,16 @@ const STEPS = [
     { tex: `\\sum f_ix_i=${EE.S1}`, alt: `Σ fᵢxᵢ = ${EE.S1}`, r: "la colonne fᵢxᵢ, puis sa somme", p: { cols: 3, sum: 2 } },
     { tex: `\\bar x=\\dfrac{${EE.S1}}{${EE.N}}=${nx(EE.xbar)}`, alt: `x̄ = ${EE.S1} / ${EE.N} = ${T.xb("E")}`, r: "la moyenne du lot", p: { res: 1 } },
     { tex: `\\sum f_i(x_i-\\bar x)^2=${nx(EE.SC)}`, alt: `Σ fᵢ(xᵢ − x̄)² = ${T.sc("E")}`, r: "les deux colonnes de carrés, puis leur somme", p: { cols: 5, sum: 3 } }],
-  pari: { label: "Réponds", reveal: [{ p: { res: 3 }, d: 800 }], apres: { html: `${I("V")} = ${T.sc("E")} / ${EE.N} ≈ ${fr(EE.V)} ; σ = √${I("V")} ≈ ${T.sg("E")} gousse. Intervalle [${XB} − σ ; ${XB} + σ] = [${fr(EE.lo)} ; ${fr(EE.hi)}] : ${EE.nDans} plants sur ${EE.N} (${T.pct(EE.nDans, EE.N)}${NNB}%).` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { cols: 5, sum: 3, res: 3 }, d: 800 }], apres: { html: `${I("V")} = ${T.sc("E")} / ${EE.N} = ${T.vr("E")} ; σ = √${I("V")} ≈ ${T.sg("E")} gousse. Intervalle [${XB} − σ ; ${XB} + σ] = [${fr(EE.lo)} ; ${fr(EE.hi)}] : ${EE.nDans} plants sur ${EE.N} (${T.pct(EE.nDans, EE.N)}${NNB}%).` }, ...VF([
     [`√(${T.sc("E")} / ${EE.N}) ≈ ${T.sg("E")}`, true, "Oui : la variance est la somme divisée par l’effectif total ; l’écart-type est sa racine."],
-    [`${T.sc("E")} / ${EE.N} ≈ ${fr(EE.V)}`, false, "Tu as donné la variance. Elle est en gousses au carré : l’écart-type est sa racine.", "Dans quelle unité est le résultat que tu proposes ?"],
+    [`${T.sc("E")} / ${EE.N} = ${T.vr("E")}`, false, "Tu as donné la variance. Elle est en gousses au carré : l’écart-type est sa racine.", "Dans quelle unité est le résultat que tu proposes ?"],
     [`√(${T.sc("E")} / ${EE.n}) ≈ ${fr(Math.sqrt(EE.SC / EE.n))}`, false, "Tu as divisé par le nombre de valeurs. On divise par l’effectif total, le nombre de plants.", "Combien de plants compte le lot ?"]]) } },
 { cle: "bac-conclure", beat: 9, scene: "poly", sujet: "conclure sur la population",
   set: P({ jeu: "E", mode: "aucun", poly: 0, tit: "Le polygone de fréquences", sub: "nombre de gousses par plant" }),
   seq: [{ p: { poly: 1 }, d: 1100 }],
   text: ["Voici le polygone de fréquences de ces plants.", { t: "Que peut-on conclure sur la population ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "Ligne de copie : « La courbe est unimodale : la population est homogène. » (forme indicative)" }, ...VF([
-    ["un seul sommet : la population est homogène", true, "Oui : une courbe unimodale est le signe d’une population homogène."],
+  pari: { label: "Réponds", apres: { html: "Ligne de copie, selon la convention de la leçon : « La courbe est unimodale : la population est homogène. » (forme indicative)" }, ...VF([
+    ["un seul sommet : la population est homogène", true, "Oui : dans la leçon, une courbe unimodale est le signe d’une population homogène."],
     ["des écarts entre plants : la population est hétérogène", false, "Tu as pris « les plants diffèrent » pour « population hétérogène ». Tout lot varie : c’est le nombre de sommets qui compte.", "Une population homogène a-t-elle des plants tous identiques ?"],
     ["un seul sommet : c’est une lignée pure, c’est prouvé", false, "Un seul sommet n’est pas la preuve d’une lignée pure : seule la façon dont le lot est formé le dit, et l’énoncé n’en parle pas.", "La forme d’une courbe suffit-elle à prouver comment le lot est formé ?"]]) } },
 { cle: "bac-2-moyenne", beat: 9, scene: "table", sujet: "la moyenne d’un second lot",
@@ -289,23 +289,23 @@ const STEPS = [
 { cle: "bac-2-sigma", beat: 9, scene: "table", sujet: "l’écart-type d’un second lot",
   set: TB({ jeu: "F", cols: 5, sum: 3, res: 1, src: SRC_BAC, tit: "À toi : un second lot", sub: "nombre de gousses par plant" }),
   text: [`Le tableau donne Σ${fi}(${xi} − ${XB})² = ${T.sc("F")}.`, { t: "Quel est l’écart-type ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { res: 3 }, d: 800 }], apres: { html: `${I("V")} = ${T.sc("F")} / ${F.N} ≈ ${fr(F.V)} ; σ = √${I("V")} ≈ ${T.sg("F")} gousse.` }, ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { res: 3 }, d: 800 }], apres: { html: `${I("V")} = ${T.sc("F")} / ${F.N} = ${T.vr("F")} ; σ = √${I("V")} ≈ ${T.sg("F")} gousse.` }, ...VF([
     [`√(${T.sc("F")} / ${F.N}) ≈ ${T.sg("F")}`, true, "Oui : la variance sur l’effectif total, puis sa racine."],
-    [`${T.sc("F")} / ${F.N} ≈ ${fr(F.V)}`, false, "Tu as donné la variance, en gousses au carré. L’écart-type est sa racine.", "Dans quelle unité est ce résultat ?"],
+    [`${T.sc("F")} / ${F.N} = ${T.vr("F")}`, false, "Tu as donné la variance, en gousses au carré. L’écart-type est sa racine.", "Dans quelle unité est ce résultat ?"],
     [`√(${T.sc("F")} / ${F.n}) ≈ ${fr(Math.sqrt(F.SC / F.n))}`, false, "Tu as divisé par le nombre de valeurs. On divise par l’effectif total, le nombre de plants.", "Combien de plants compte le lot ?"]]) } },
 { cle: "bac-2-polygone", beat: 9, scene: "poly", sujet: "placer un point à l’échelle imposée",
   set: P({ jeu: "F", mode: "aucun", poly: 0, ech: 1, coteV: T.ST.F.mode, tit: "Le polygone du second lot", sub: "à l’échelle du papier millimétré" }),
   text: [`Trace le polygone de ce lot à l’échelle imposée : ${T.echPhrase("F")}.`, { t: `Le point de la valeur ${F.mode}, qui compte ${F.fmax} plants, se place à quelle hauteur ?`, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { poly: 1, cote: 1 }, d: 1100 }], apres: { html: "Le polygone relie les points (valeur ; effectif), placés à l’échelle imposée." }, ...VF([
-    [`${fr(T.cm("F", F.fmax), 1)} cm : ${F.fmax} ÷ ${T.ECH.F.k}`, true, `Oui : ${T.ECH.F.k} plants par centimètre, donc ${F.fmax} plants font ${fr(T.cm("F", F.fmax), 1)} cm.`],
-    [`${fr(F.fmax * T.ECH.F.k, 0)} cm : ${F.fmax} × ${T.ECH.F.k}`, false, "Tu as multiplié par l’échelle au lieu de diviser. Si 1 cm représente 2 plants, il faut moins de centimètres que de plants.", "1 cm représente plusieurs plants : la hauteur est-elle plus grande ou plus petite que l’effectif ?"],
+    [`${frT(T.cm("F", F.fmax), 1)} cm : ${F.fmax} ÷ ${T.ECH.F.k}`, true, `Oui : ${T.ECH.F.k} plants par centimètre, donc ${F.fmax} plants font ${frT(T.cm("F", F.fmax), 1)} cm.`],
+    [`${frT(F.fmax * T.ECH.F.k, 1)} cm : ${F.fmax} × ${T.ECH.F.k}`, false, "Tu as multiplié par l’échelle au lieu de diviser. Si 1 cm représente 2 plants, il faut moins de centimètres que de plants.", "1 cm représente plusieurs plants : la hauteur est-elle plus grande ou plus petite que l’effectif ?"],
     [`${F.fmax} cm : ${F.fmax} × 1`, false, "Tu as pris 1 cm par plant, sans lire l’échelle. Elle est imposée : ici 1 cm représente 2 plants.", "Où la légende donne-t-elle ce que représente 1 cm ?"]]) } },
 { cle: "bac-2-selection", beat: 9, scene: "poly", sujet: "juger une sélection sur un second lot",
-  set: P({ jeu: "F", mode: "aucun", poly: 1, sel: [F.P[F.n - 2][0], F.P[F.n - 1][0]], moy: ["F"], tit: "Les plants semés", sub: "nombre de gousses par plant" }),
+  set: P({ jeu: "F", mode: "aucun", poly: 1, sel: [F.P[F.n - 2][0], F.P[F.n - 1][0]], moy: ["F"], tit: "Le second lot et ses descendants", sub: "nombre de gousses par plant" }),
   text: [`On sème les graines des plants de ${F.P[F.n - 2][0]} et ${F.P[F.n - 1][0]} gousses. Leurs descendants portent en moyenne ${T.xb("F2")} gousses par plant.`, { t: "Cette sélection est-elle efficace ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { sup: ["F2"], moy: ["F", "F2"] }, d: 1000 }],
-    apres: { html: `Décalage : ${T.sgn(F2.xbar - F.xbar, 2)} gousse, soit ${T.pctSigma(F2.xbar - F.xbar, "F")}${NNB}% de σ ≈ ${T.sg("F")}. Les deux polygones se superposent : critère de l’étape sur la sélection efficace.` }, ...VF([
-    ["inefficace : le décalage est très petit devant σ", true, "Oui : les moyennes diffèrent à peine, et les polygones se superposent. Un décalage petit devant σ ne compte pas."],
+    apres: { html: `Décalage : ${T.sgn(F2.xbar - F.xbar, 2)} gousse, soit ${T.pctSigma(F2.xbar - F.xbar, "F2")}${NNB}% du σ des descendants (≈ ${T.sg("F2")}). Les deux polygones se superposent : la règle de l’étape sur la sélection efficace s’applique.` }, ...VF([
+    ["inefficace : le décalage est très petit devant σ", true, "Oui : les moyennes diffèrent à peine, et les polygones se superposent. Selon la règle de la leçon, un décalage petit devant σ ne compte pas."],
     ["efficace : la moyenne des descendants est plus grande", false, "Tu as pris toute hausse pour une sélection efficace. Une hausse très petite devant σ n’est pas un décalage du polygone.", "De combien la moyenne augmente-t-elle, comparée à σ ?"],
     ["efficace : les plants choisis avaient plus de gousses", false, "Tu as jugé sur les plants choisis, pas sur leurs descendants. La sélection se juge sur la descendance.", "Les plants choisis sont-ils les descendants ?"]]) } },
 { cle: "bac-p1", beat: 9, scene: "poly", sujet: "une proposition exacte sur la race pure",
@@ -331,9 +331,9 @@ const BEATS = [
 
 /* ---------- les mots ---------- */
 const mots = {
-  "variation-discontinue": { t: "variation discontinue", d: `Une variation par sauts : le caractère ne prend que des valeurs isolées, comptées (le nombre de graines d’une gousse : ${V5}, ${V6}, jamais ${fr(V5 + 0.5, 1)}). Elle se représente valeur par valeur.` },
+  "variation-discontinue": { t: "variation discontinue", d: `Une variation par sauts : le caractère ne prend que des valeurs isolées, comptées (le nombre de graines d’une gousse : ${DMIN}, ${DMIN + 1}, ${DMIN + 2}, des nombres entiers). Elle se représente valeur par valeur.` },
   "variation-continue": { t: "variation continue", d: `Une variation sans sauts : le caractère est mesuré et peut prendre toutes les valeurs d’un intervalle (la masse d’une graine : entre ${T.NATURE.voisines[0]} et ${T.NATURE.voisines[1]} cg, d’autres masses existent). Les valeurs se rangent en classes. Ce qui compte est la nature du caractère, pas le nombre de valeurs observées ni l’arrondi de la mesure.` },
-  mode: { t: "mode", d: "La valeur la plus fréquente d’un lot ; pour une variable continue, la classe la plus peuplée est la classe modale. Le mode n’est pas la moyenne : les deux diffèrent dès que le lot n’est pas symétrique." },
+  mode: { t: "mode", d: `La valeur la plus fréquente d’un lot ; pour une variable continue, la classe la plus peuplée est la classe modale. Le mode n’est pas la moyenne : ils diffèrent en général, comme dans le lot D (${D.mode} contre ${T.xb("D")}).` },
   "classe-modale": { t: "classe modale", d: "La classe la plus peuplée d’une variation continue : celle dont l’effectif est le plus grand." },
   moyenne: { t: "moyenne", d: `${XB} = Σ${fi}${xi} / Σ${fi} : chaque valeur compte autant de fois que son effectif. Pour une variable continue, ${xi} est le centre de la classe. La médiane est un autre paramètre de position : elle n’est pas utilisée dans cette leçon.` },
   variance: { t: "variance", d: `${I("V")} = Σ${fi}(${xi} − ${XB})² / Σ${fi} : la moyenne des carrés des écarts à la moyenne. Elle s’exprime dans le carré de l’unité du caractère.` },
@@ -341,7 +341,7 @@ const mots = {
   "polygone-de-frequences": { t: "polygone de fréquences", d: "Une ligne brisée qui relie un point par valeur (ou par classe, au centre de la classe) à la hauteur de son effectif. Dans cette leçon, l’ordonnée est l’effectif, ou fréquence absolue." },
   "population-heterogene": { t: "population hétérogène", d: "Une population formée de groupes différents : sa courbe a plusieurs sommets (bimodale). Une population homogène a un seul sommet (unimodale). Nuance : un mélange de groupes très proches peut n’avoir qu’un sommet ; un sommet unique ne prouve donc pas, à lui seul, que le lot est pur." },
   fluctuation: { t: "fluctuation", d: "Une différence entre individus due au milieu seulement : elle ne s’hérite pas. Dans une lignée pure, tous les individus ont le même génotype : leurs écarts de masse sont des fluctuations." },
-  "lignee-pure": { t: "lignée pure (race pure)", d: "Les descendants d’un individu qui s’autoféconde, tous de même génotype pour le caractère étudié. Le programme dit « race pure », les textes d’étude « lignée pure » : ce sont les deux mêmes mots. Le phénotype d’un individu s’écarte pourtant de la moyenne de sa lignée, à cause du milieu." },
+  "lignee-pure": { t: "lignée pure (race pure)", d: "Des individus homozygotes pour le caractère étudié, issus par autofécondation d’un même ancêtre homozygote : ils ont tous le même génotype. Le programme dit « race pure », les textes d’étude « lignée pure » : deux mots pour la même chose. Le phénotype d’un individu s’écarte pourtant de la moyenne de sa lignée, à cause du milieu." },
   "selection-artificielle": { t: "sélection artificielle", d: "Choisir les individus que l’on fait se reproduire. Elle est efficace quand elle déplace la moyenne de la descendance (dans un mélange de lignées), inefficace dans une lignée pure." },
 };
 
@@ -362,7 +362,7 @@ function finHTML() {
   if (r("johannsen") != null) paris.push(r("johannsen") === 1 ? "tu avais vu que les descendants pèsent plus que le lot et moins que les graines semées" : "le poids des descendants t’a surpris");
   if (r("quetelet") != null) paris.push(r("quetelet") === 0 ? "tu avais vu la cloche" : "la forme en cloche t’a surpris");
   if (r("pari-lignee") != null) paris.push(r("pari-lignee") === 2 ? "tu avais vu que choisir ne change rien dans une lignée pure" : "l’échec de la sélection dans une lignée pure t’a surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `Questions réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P3[i][1]} » : ${P3[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P3.map(([, piege, ex]) => `${piege} : ${ex}`);
   return ty(`<p class="bi-res">${ligne}</p><a class="lien-exos" href="/pilote/biometrie/exercices">Faire les exercices →</a>`

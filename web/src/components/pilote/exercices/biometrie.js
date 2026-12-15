@@ -19,6 +19,10 @@ const KO = (t, fb, erreur) => ({ t, fb, erreur });
 const qcm = (h, q, bonne, leurres, sujet, indice) => ({ type: "qcm", q, sujet, ...(indice ? { indice } : {}), options: h.melange([OK(bonne), ...leurres]) });
 const f2 = (x, d = 2) => fr(x, d);
 const nmal = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** « de gousses », « d’épis » : l'élision devant une voyelle */
+const de = (w) => (/^[aeiouyéèêâîôû]/i.test(w) ? `d’${w}` : `de ${w}`);
+/** « 1 épi », « 3 épis » : l'accord avec le nombre */
+const ef = (n, V) => `${n} ${n === 1 ? V.un : V.pl}`;
 
 /* ---------- les variables, sans espèce réelle chiffrée ---------- */
 const DISC = [
@@ -28,10 +32,10 @@ const DISC = [
   { nom: "le nombre de gousses par plant", un: "plant", pl: "plants", u: "gousses" },
 ];
 const CONT = [
-  { nom: "la masse d’une graine", un: "graine", pl: "graines", u: "cg" },
-  { nom: "la longueur d’un épi", un: "épi", pl: "épis", u: "cm" },
-  { nom: "la hauteur d’une plante", un: "plante", pl: "plantes", u: "cm" },
-  { nom: "la longueur d’une feuille", un: "feuille", pl: "feuilles", u: "mm" },
+  { nom: "la masse d’une graine", un: "graine", pl: "graines", u: "cg", g: "masse" },
+  { nom: "la longueur d’un épi", un: "épi", pl: "épis", u: "cm", g: "longueur" },
+  { nom: "la hauteur d’une plante", un: "plante", pl: "plantes", u: "cm", g: "hauteur" },
+  { nom: "la longueur d’une feuille", un: "feuille", pl: "feuilles", u: "mm", g: "longueur" },
 ];
 
 /* ---------- un lot tiré : des effectifs en cloche, de somme N, un seul mode ---------- */
@@ -55,11 +59,11 @@ function tableau(L, V, entete) {
   const cell = "padding:3px 14px;border:1px solid var(--color-border-soft);text-align:center";
   return `<table style="border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums"><thead><tr><th style="${cell}">${entete}</th><th style="${cell}">effectif (${V.pl})</th></tr></thead><tbody>${L.lignes.map((l) => `<tr><td style="${cell}">${lectureTxt(L, l)}</td><td style="${cell}">${l.f}</td></tr>`).join("")}</tbody></table>`;
 }
-const enteteDe = (L, V) => (L.disc ? `nombre de ${V.u}` : `${V.u === "cg" ? "masse" : V.u === "mm" ? "longueur" : "valeur"} (${V.u})`);
+const enteteDe = (L, V) => (L.disc ? `nombre ${de(V.u)}` : `${V.g} (${V.u})`);
 
 /* ---------- un polygone de fréquences (figure) : un ou deux polygones sur un même repère ---------- */
 function svgPoly(L, series) {
-  const W = 600, H = 300, x0 = 62, x1 = 580, yb = 232, yt = 24, ink = "var(--color-text-primary)", sec = "var(--color-text-secondary)", acc = "var(--color-signal)";
+  const W = 600, H = 300, x0 = 62, x1 = 580, yb = 232, yt = 38, ink = "var(--color-text-primary)", sec = "var(--color-text-secondary)", acc = "var(--color-signal)";
   const n = L.lignes.length, emax = Math.max(...series.flatMap((s) => s.e)), ymax = Math.ceil(emax / 5) * 5 || 5;
   const X = (i) => x0 + ((i + 0.5) / n) * (x1 - x0), Y = (e) => yb - (e / ymax) * (yb - yt), f1 = (v) => v.toFixed(1);
   let g = `<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="${sec}" stroke-width="1.5"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yt}" stroke="${sec}" stroke-width="1.5"/>`;
@@ -70,7 +74,7 @@ function svgPoly(L, series) {
   series.forEach((s) => {
     const d = s.e.map((e, i) => `${i ? "L" : "M"}${f1(X(i))} ${f1(Y(e))}`).join("");
     g += `<path d="${d}" fill="none" stroke="${s.acc ? acc : ink}" stroke-width="3.5" stroke-linejoin="round"${s.tir ? ' stroke-dasharray="9 7"' : ""}/>`;
-    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; });
+    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) g += `<text x="${f1(X(i))}" y="${f1(Y(e) - 12)}" font-size="20" fill="${ink}" text-anchor="middle">${e}</text>`; });
   });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.alt}">${g}</svg>`;
 }
@@ -81,25 +85,24 @@ function svgPoly(L, series) {
 const ex1 = {
   id: "nature-variation", titre: "La nature d’une variation", niveau: 1,
   capacites: CAP(1),
-  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue"],
+  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue", "mesuré pris pour compté"],
   gen(h) {
     const disc = h.pick([true, false, false]), V = disc ? h.pick(DISC) : h.pick(CONT), arrondi = !disc && h.pick([true, false]);
-    const k = h.int(6, 14);                                           // le nombre de valeurs différentes observées dans le lot
     const notee = disc ? "" : arrondi ? `, notée en ${V.u} entiers` : `, mesurée au dixième de ${V.u === "cg" ? "cg" : V.u}`;
     let bonne, l1, l2;
     if (disc) {
       bonne = `par sauts (discontinue) : on la compte, ses valeurs sont isolées`;
-      l1 = KO(`sans sauts (continue) : elle prend ${k} valeurs différentes dans le lot`, `Tu as pris le nombre de valeurs observées pour la nature de la variation. Ce qui compte, c’est que le caractère est compté : ${V.nom} ne prend que des valeurs entières.`, "nombre de valeurs pris pour la nature");
+      l1 = KO(`par sauts (discontinue) : elle prend peu de valeurs différentes dans le lot`, `Le verdict est juste, la raison ne l’est pas. Tu as pris le nombre de valeurs observées pour la nature de la variation. Ce qui compte, c’est que le caractère est compté : ${V.nom} ne prend que des valeurs entières.`, "nombre de valeurs pris pour la nature");
       l2 = KO(`sans sauts (continue) : on peut la compter, valeur après valeur`, `Tu as pris « on peut compter » pour « sans sauts ». C’est l’inverse : un caractère compté ne prend que des valeurs isolées, il varie par sauts.`, "dénombrable pris pour continue");
     } else {
       bonne = `sans sauts (continue) : on la mesure, d’autres valeurs existent entre deux notées`;
-      l1 = KO(`par sauts (discontinue) : elle prend peu de valeurs différentes dans le lot`, `Tu as pris le nombre de valeurs observées pour la nature de la variation. ${nmal(V.nom)} se mesure : entre deux valeurs voisines, d’autres existent, même si le lot en montre peu.`, "nombre de valeurs pris pour la nature");
+      l1 = KO(`sans sauts (continue) : elle prend beaucoup de valeurs différentes dans le lot`, `Le verdict est juste, la raison ne l’est pas. Tu as pris le nombre de valeurs observées pour la nature de la variation. ${nmal(V.nom)} se mesure : entre deux valeurs voisines, d’autres existent, même si le lot en montre peu.`, "nombre de valeurs pris pour la nature");
       l2 = arrondi
         ? KO(`par sauts (discontinue) : elle n’est notée qu’en ${V.u} entiers`, `Tu as pris l’arrondi de la mesure pour la nature du caractère. Une grandeur mesurée notée en ${V.u} entiers reste continue : entre deux valeurs notées, d’autres existent.`, "arrondi pris pour la nature")
-        : KO(`par sauts (discontinue) : on peut la compter, valeur après valeur`, `Tu as pris « on peut compter » pour « par sauts ». ${nmal(V.nom)} se mesure : ce n’est pas un nombre d’objets comptés.`, "dénombrable pris pour continue");
+        : KO(`par sauts (discontinue) : on peut la compter, valeur après valeur`, `Tu as pris une grandeur mesurée pour un nombre compté. ${nmal(V.nom)} se mesure : ce n’est pas un nombre d’objets comptés.`, "mesuré pris pour compté");
     }
     return {
-      enonce: `<p>On étudie ${V.nom}${notee}, sur un lot de ${V.pl} d’une même variété (données inventées).</p>`,
+      enonce: `<p>On étudie ${V.nom}${notee}, sur un lot ${de(V.pl)} d’une même variété (données inventées).</p>`,
       questions: [qcm(h, "Quelle est la nature de la variation, et pourquoi ?", bonne, [l1, l2], "la nature d’une variation")],
       correction: [
         { t: disc ? `${nmal(V.nom)} est un nombre compté : il ne prend que des valeurs entières, isolées.` : `${nmal(V.nom)} est une grandeur mesurée : entre deux valeurs, d’autres existent.` },
@@ -123,32 +126,33 @@ const ex2 = {
       const L = tirerLot(h, { disc, N, larg }), k = h.pick([2, 5, 10]);
       const types = disc ? ["ord", "haut"] : ["abs", "ord", "haut"], q1 = h.pick(types), q2 = h.pick(types.filter((t) => t !== q1));
       const lignes = h.melange(L.lignes), l1 = lignes[0], l2 = lignes[1];
-      // la hauteur à l'échelle : un nombre exact à un chiffre après la virgule, des leurres distincts
-      const hOk = (l) => Number.isInteger(Math.round((l.f / k) * 10)) && Math.abs(l.f / k * 10 - Math.round(l.f / k * 10)) < 1e-9 && l.f !== l.f / k && l.f * k !== l.f;
+      // la hauteur à l'échelle : un nombre entier de centimètres (les trois options s'écrivent pareil), des leurres distincts
+      const hOk = (l) => l.f % k === 0 && l.f / k !== 1;
       const qs = [[q1, l1], [q2, l2]];
       if (qs.some(([t, l]) => t === "haut" && !hOk(l))) continue;
       const cumul = (l) => L.lignes.filter((m) => m.x <= l.x).reduce((a, m) => a + m.f, 0);
-      if (qs.some(([t, l]) => t === "ord" && (cumul(l) === l.f || l.x === l.f || cumul(l) === l.x))) continue;
+      // l'ordonnée : le centre échangé doit s'afficher comme un nombre entier d'éléments, et différer de l'effectif
+      if (qs.some(([t, l]) => t === "ord" && (cumul(l) === l.f || l.x === l.f || cumul(l) === l.x || !Number.isInteger(l.x)))) continue;
       const questions = qs.map(([t, l]) => {
         const nom = disc ? `la valeur ${ent(l.x)}` : `la classe ${lectureTxt(L, l)}`;
-        if (t === "abs") return qcm(h, `Sur le polygone de fréquences, à quelle abscisse place-t-on le point de ${nom} ?`, `${ent(l.x)} ${V.u}`,
+        if (t === "abs") return qcm(h, `Sur le polygone de fréquences, à quelle abscisse place-t-on le point de ${nom} ?`, `${frT(l.x, 1)} ${V.u}`,
           [KO(`${ent(l.a)} ${V.u}`, "Tu as placé le point sur la borne gauche de la classe. Le point représente toute la classe : il va en son milieu, au centre.", "point posé sur la borne gauche"),
             KO(`${ent(l.b)} ${V.u}`, "Tu as placé le point sur la borne droite de la classe, qui ouvre déjà la classe suivante. Le point va au centre de la classe.", "point posé sur la borne droite")], "l’abscisse d’un point du polygone");
-        if (t === "ord") return qcm(h, `Sur le polygone de fréquences, à quelle ordonnée place-t-on le point de ${nom} ?`, `${l.f} ${V.pl}`,
-          [KO(`${cumul(l)} ${V.pl}`, "Tu as pris l’effectif cumulé : la somme des effectifs jusqu’à cette ligne. L’ordonnée d’un point du polygone est l’effectif de la ligne seule.", "effectif cumulé pris pour l’effectif"),
-            KO(`${ent(l.x)} ${V.pl}`, "Tu as échangé les axes. Le centre ou la valeur se lit en abscisse ; l’effectif se lit en ordonnée.", "axes échangés")], "l’ordonnée d’un point du polygone");
-        return qcm(h, `À l’échelle 1 cm pour ${k} ${V.pl}, quelle hauteur de papier millimétré représente ${l.f} ${V.pl} ?`, `${f2(l.f / k, 1)} cm : ${l.f} ÷ ${k}`,
-          [KO(`${f2(l.f * k, 0)} cm : ${l.f} × ${k}`, `Tu as multiplié par l’échelle au lieu de diviser. Si 1 cm représente ${k} ${V.pl}, il faut moins de centimètres que de ${V.pl}.`, "échelle multipliée"),
-            KO(`${f2(l.f, 0)} cm : ${l.f} × 1`, `Tu as pris 1 cm par ${V.un}, sans lire l’échelle. Ici 1 cm représente ${k} ${V.pl}.`, "échelle ignorée")], "lire une échelle");
+        if (t === "ord") return qcm(h, `Sur le polygone de fréquences, à quelle ordonnée place-t-on le point de ${nom} ?`, ef(l.f, V),
+          [KO(ef(cumul(l), V), "Tu as pris l’effectif cumulé : la somme des effectifs jusqu’à cette ligne. L’ordonnée d’un point du polygone est l’effectif de la ligne seule.", "effectif cumulé pris pour l’effectif"),
+            KO(ef(l.x, V), "Tu as échangé les axes. Le centre ou la valeur se lit en abscisse ; l’effectif se lit en ordonnée.", "axes échangés")], "l’ordonnée d’un point du polygone");
+        return qcm(h, `À l’échelle 1 cm pour ${k} ${V.pl}, quelle hauteur de papier millimétré représente ${ef(l.f, V)} ?`, `${frT(l.f / k, 1)} cm`,
+          [KO(`${frT(l.f * k, 1)} cm`, `Tu as multiplié par l’échelle au lieu de diviser. Si 1 cm représente ${k} ${V.pl}, il faut moins de centimètres que ${de(V.pl)}.`, "échelle multipliée"),
+            KO(`${frT(l.f, 1)} cm`, `Tu as pris 1 cm par ${V.un}, sans lire l’échelle. Ici 1 cm représente ${k} ${V.pl}.`, "échelle ignorée")], "lire une échelle");
       });
       return {
         enonce: `<p>On a mesuré ${V.nom} sur ${N} ${V.pl} d’une même variété (données inventées). Le tableau donne les effectifs.</p>${tableau(L, V, enteteDe(L, V))}<p>On construit le polygone de fréquences sur papier millimétré.</p>`,
         questions,
-        correction: [
-          { t: disc ? "La variation est discontinue : le point d’une valeur se place sur cette valeur." : "La variation est continue : le point d’une classe se place au centre de la classe, à la moitié de la somme de ses bornes." },
-          { t: "L’ordonnée d’un point est l’effectif de la ligne, jamais l’effectif cumulé." },
-          { t: "Une hauteur à l’échelle se calcule en divisant l’effectif par le nombre d’éléments que représente 1 cm." },
-        ],
+        correction: qs.map(([t, l]) => ({
+          t: t === "abs" ? `Abscisse : la variation est continue, le point de la classe ${lectureTxt(L, l)} se place en son centre, (${ent(l.a)} + ${ent(l.b)}) / 2 = ${frT(l.x, 1)} ${V.u}.`
+            : t === "ord" ? `Ordonnée : le point de ${disc ? `la valeur ${ent(l.x)}` : `la classe ${lectureTxt(L, l)}`} se place à son effectif, ${ef(l.f, V)}, jamais à l’effectif cumulé.`
+              : `Hauteur : ${l.f} ÷ ${k} = ${frT(l.f / k, 1)} cm, car 1 cm représente ${k} ${V.pl}.`,
+        })),
       };
     }
     throw new Error("aucun tirage valide");
@@ -161,7 +165,7 @@ const ex2 = {
 const ex3 = {
   id: "position", titre: "Les paramètres de position", niveau: 2,
   capacites: CAP(3),
-  erreurs: ["division par le nombre de valeurs", "effectifs oubliés", "mode pris pour la moyenne", "valeur et effectif confondus", "bornes prises pour les centres", "somme des valeurs pour l’effectif total"],
+  erreurs: ["lignes comptées pour l’effectif total", "division par le nombre de valeurs", "effectifs oubliés", "mode pris pour la moyenne", "valeur et effectif confondus", "bornes prises pour les centres", "somme des valeurs pour l’effectif total"],
   gen(h) {
     for (let essai = 0; essai < 80; essai++) {
       const disc = h.pick([true, false]), V = disc ? h.pick(DISC) : h.pick(CONT), larg = disc ? 1 : h.pick([2, 5, 10]), N = h.pick([20, 25, 40, 50, 100]);
@@ -179,14 +183,14 @@ const ex3 = {
       const modeTxt = disc ? "la valeur la plus fréquente" : "le centre de la classe modale";
       const questions = [
         { type: "nombre", sujet: "l’effectif total", q: `Quel est l’effectif total, Σ fᵢ ?`, reponse: S.N, tol: { abs: 0.01 }, unite: V.pl,
-          indice: "Additionne les effectifs, pas les valeurs.", pieges: [{ v: n, fb: "Tu as compté les lignes du tableau. L’effectif total additionne les effectifs.", erreur: "division par le nombre de valeurs" }, { v: somVal, fb: "Tu as additionné les valeurs. L’effectif total additionne les effectifs, les nombres d’éléments.", erreur: "somme des valeurs pour l’effectif total" }] },
+          indice: "Additionne les effectifs, pas les valeurs.", pieges: [{ v: n, fb: "Tu as compté les lignes du tableau. L’effectif total additionne les effectifs.", erreur: "lignes comptées pour l’effectif total" }, { v: somVal, fb: "Tu as additionné les valeurs. L’effectif total additionne les effectifs, les nombres d’éléments.", erreur: "somme des valeurs pour l’effectif total" }] },
         { type: "nombre", sujet: "le mode", q: `Quel est le mode : ${modeTxt} ?`, reponse: S.mode, tol: { abs: 0.01 }, unite: disc ? V.u : V.u,
           indice: "Cherche le plus grand effectif, puis lis la valeur de sa ligne.", pieges: [{ v: fmax, fb: "Tu as donné l’effectif le plus grand, pas la valeur qui le porte. Le mode est la valeur de la ligne.", erreur: "valeur et effectif confondus" }, { v: S.xbar, fb: "Tu as donné la moyenne. Le mode est la valeur la plus fréquente, qui n’est pas la moyenne.", erreur: "mode pris pour la moyenne" }] },
         { type: "nombre", sujet: "la moyenne d’un lot", q: L.disc ? "Calcule la moyenne du lot, à 0,01 près." : "Calcule la moyenne du lot, à 0,01 près, en prenant le centre de chaque classe.", reponse: S.xbar, tol: { abs: 0.011 }, unite: V.u,
           indice: "x̄ = Σ fᵢxᵢ / Σ fᵢ.", pieges },
       ];
       return {
-        enonce: `<p>On a relevé ${V.nom} sur ${N} ${V.pl} d’une même variété (données inventées).</p>${tableau(L, V, enteteDe(L, V))}`,
+        enonce: `<p>On a relevé ${V.nom} sur un lot ${de(V.pl)} d’une même variété (données inventées).</p>${tableau(L, V, enteteDe(L, V))}`,
         questions,
         correction: [
           { t: `Effectif total : Σ fᵢ = ${S.N}.` },
@@ -216,7 +220,7 @@ const ex4 = {
       const prem = [S.sigma, S.V, sSansF, sK].map((v) => v.toFixed(2));
       if (new Set(prem).size !== 4) continue;
       // bornes arrondies avant de compter : x̄ − σ et x̄ + σ arrondis à l'unité, la valeur voisine de chaque borne comptée à tort
-      const loA = Math.floor(S.lo), hiA = Math.ceil(S.hi), comptA = L.lignes.filter((l) => l.x >= loA && l.x <= hiA).reduce((a, l) => a + l.f, 0);
+      const loA = Math.round(S.lo), hiA = Math.round(S.hi), comptA = L.lignes.filter((l) => l.x >= loA && l.x <= hiA).reduce((a, l) => a + l.f, 0);
       if (comptA === S.nDans || comptA === S.N) continue;
       const lo2 = S.xbar - S.V, hi2 = S.xbar + S.V;
       if (Math.abs(lo2 - S.lo) < 0.05) continue;
@@ -228,18 +232,18 @@ const ex4 = {
             { v: sSansF, fb: "Tu as additionné les carrés sans les multiplier par les effectifs. Chaque carré compte autant de fois que son effectif.", erreur: "effectifs oubliés dans la somme des carrés" }] },
         { type: "nombre", sujet: "la borne inférieure de l’intervalle", q: "Quelle est la borne inférieure de l’intervalle [x̄ − σ ; x̄ + σ], à 0,01 près ?", reponse: S.lo, tol: { abs: 0.011 }, unite: V.u,
           indice: "Soustrais σ à la moyenne.", pieges: [{ v: lo2, fb: "Tu as retranché la variance. L’intervalle s’écrit avec l’écart-type, σ.", erreur: "intervalle x̄ ± V" }] },
-        qcm(h, `Combien d’éléments du lot tombent dans l’intervalle [${f2(S.lo)} ; ${f2(S.hi)}] ?`, `${S.nDans} : les ${L.disc ? "valeurs" : "classes"} dont ${L.disc ? "la valeur" : "le centre"} est dans l’intervalle`,
+        qcm(h, `Combien d’éléments du lot tombent dans l’intervalle [${f2(S.lo)} ; ${f2(S.hi)}] ?`, `${S.nDans} : ${L.disc ? "les valeurs comprises dans l’intervalle" : "les classes dont le centre est dans l’intervalle"}`,
           [KO(`${comptA} : on arrondit d’abord les bornes à ${ent(loA)} et ${ent(hiA)}`, `Tu as arrondi les bornes avant de compter. Une ${L.disc ? "valeur" : "classe"} hors de [${f2(S.lo)} ; ${f2(S.hi)}] est hors de l’intervalle, même proche d’une borne arrondie.`, "bornes arrondies avant de compter"),
-            KO(`${S.N} : l’intervalle contient tout le lot`, "Tu as cru que l’intervalle contient tout le lot. Il en contient la majorité, pas la totalité : les valeurs éloignées de la moyenne sont dehors.", "l’intervalle contient tout le lot")], "compter les éléments de l’intervalle"),
+            KO(`${S.N} : tout le lot est dans l’intervalle`, "Tu as cru que l’intervalle contient tout le lot. Il en contient une partie, autour de la moyenne : les valeurs éloignées de la moyenne sont dehors.", "l’intervalle contient tout le lot")], "compter les éléments de l’intervalle"),
       ];
       // le plus groupé de deux lots de même moyenne : un second lot, serré autour de la même moyenne
       return {
-        enonce: `<p>On a relevé ${V.nom} sur ${N} ${V.pl} d’une même variété (données inventées).</p>${tableau(L, V, enteteDe(L, V))}<p>La moyenne du lot est x̄ = ${f2(S.xbar)}${L.disc ? "" : `, calculée avec le centre de chaque classe`}.</p>`,
+        enonce: `<p>On a relevé ${V.nom} sur ${N} ${V.pl} d’une même variété (données inventées).</p>${tableau(L, V, enteteDe(L, V))}<p>La moyenne du lot est x̄ = ${f2(S.xbar)} ${V.u}${L.disc ? "" : `, calculée avec le centre de chaque classe. Pour compter les éléments de l’intervalle, on retient les classes dont le centre est dans l’intervalle`}.</p>`,
         questions,
         correction: [
           { t: `Σ fᵢ(xᵢ − x̄)² = ${frT(S.SC, 2)} ; V = ${frT(S.SC, 2)} / ${S.N} ≈ ${f2(S.V)}.` },
           { t: `σ = √V ≈ ${f2(S.sigma)} ${V.u}.` },
-          { t: `Intervalle [x̄ − σ ; x̄ + σ] = [${f2(S.lo)} ; ${f2(S.hi)}] : ${S.nDans} ${V.pl} sur ${S.N}, soit ${Math.round((100 * S.nDans) / S.N)} %.` },
+          { t: `Intervalle [x̄ − σ ; x̄ + σ] = [${f2(S.lo)} ; ${f2(S.hi)}] : ${S.nDans} sur ${S.N} ${V.pl}, soit ${Math.round((100 * S.nDans) / S.N)} %.` },
         ],
       };
     }
@@ -264,6 +268,7 @@ function polyTire(h, deux) {
       const c = h.dec(2.4, n - 3.4, 1), w = Array.from({ length: n }, (_, i) => gaus(i, c, 1.1 * s + 0.2)), W = w.reduce((a, b) => a + b, 0);
       e = w.map((x) => Math.round((N * x) / W));
     }
+    e[e.indexOf(Math.max(...e))] += N - e.reduce((a, b) => a + b, 0);       // les effectifs arrondis sont recalés : leur somme fait bien 100
     const som = e.map((v, i) => (v > (e[i - 1] ?? 0) && v > (e[i + 1] ?? 0) ? i : -1)).filter((i) => i >= 0);
     if (deux) {
       if (som.length !== 2) continue;
@@ -278,18 +283,18 @@ function polyTire(h, deux) {
 const ex5 = {
   id: "homogeneite", titre: "La forme d’une courbe", niveau: 2,
   capacites: CAP(1, 2),
-  erreurs: ["deux sommets lus comme un grand écart-type", "le milieu crée deux sommets", "toute variation prise pour un mélange", "un sommet pris pour une lignée pure prouvée", "effectif d’un sommet pris pour sa valeur"],
+  erreurs: ["deux sommets lus comme un grand écart-type", "les classes créent deux sommets", "toute variation prise pour un mélange", "un sommet pris pour une lignée pure prouvée", "effectif d’un sommet pris pour sa valeur"],
   gen(h) {
     const deux = h.pick([true, false]), V = h.pick(CONT), larg = h.pick([2, 5, 10]), P = polyTire(h, deux), a0 = h.pick([10, 20, 30]);
     const lignes = P.e.map((f, i) => ({ f, a: a0 + i * larg, b: a0 + (i + 1) * larg, x: a0 + (i + 0.5) * larg }));
     const L = { disc: false, larg, N: 100, lignes, axe: `${V.nom.replace(/^l[ae]s? |^l’/, "")} (${V.u})`, alt: `Polygone de fréquences de ${V.nom}` };
-    const fig = svgPoly(L, [{ e: P.e }]);
+    const fig = svgPoly(L, [{ e: P.e, val: true }]);
     const eff = P.som.map((i) => P.e[i]), plusHaut = Math.max(...eff);
     if (lignes[P.e.indexOf(plusHaut)].x === plusHaut) return this.gen(h);
     const bonne = deux ? "courbe bimodale : population hétérogène" : "courbe unimodale : population homogène";
     const leurres = deux
       ? [KO("courbe unimodale : population homogène, mais très étalée", "Tu as lu deux sommets comme un grand écart-type. Un seul groupe, même très étalé, n’a qu’une bosse ; deux sommets montrent deux groupes mêlés.", "deux sommets lus comme un grand écart-type"),
-        KO("courbe bimodale : les classes ont coupé un groupe en deux", "Tu as cru que le milieu crée les deux sommets. Les classes rangent les individus, elles n’en créent pas : deux bosses viennent de deux groupes.", "le milieu crée deux sommets")]
+        KO("courbe bimodale : les classes ont coupé un groupe en deux", "Tu as cru que les classes créent les deux sommets. Les classes rangent les individus, elles n’en créent pas : deux bosses viennent de deux groupes.", "les classes créent deux sommets")]
       : [KO("courbe unimodale : lignée pure, c’est prouvé", "Un seul sommet n’est pas la preuve d’une lignée pure : seule la façon dont le lot est formé le dit.", "un sommet pris pour une lignée pure prouvée"),
         KO("courbe unimodale : population hétérogène, les individus diffèrent", "Tu as pris « les individus diffèrent » pour « population hétérogène ». Tout lot varie : c’est le nombre de sommets qui compte.", "toute variation prise pour un mélange")];
     return {
@@ -297,12 +302,12 @@ const ex5 = {
       figure: fig,
       questions: [
         qcm(h, "Que peut-on conclure sur la population ?", bonne, leurres, "population homogène ou hétérogène"),
-        { type: "nombre", sujet: "lire l’effectif d’un sommet", q: `Combien de ${V.pl} compte la classe la plus peuplée ?`, reponse: plusHaut, tol: { abs: 0.01 }, unite: V.pl,
+        { type: "nombre", sujet: "lire l’effectif d’un sommet", q: `Combien ${de(V.pl)} compte la classe la plus peuplée ?`, reponse: plusHaut, tol: { abs: 0.01 }, unite: V.pl,
           indice: "Lis l’ordonnée du point le plus haut.", pieges: [{ v: lignes[P.e.indexOf(plusHaut)].x, fb: "Tu as donné le centre de la classe. Le nombre d’individus se lit en ordonnée.", erreur: "effectif d’un sommet pris pour sa valeur" }] },
       ],
       correction: [
         { t: deux ? "Le polygone a deux sommets : la courbe est bimodale, deux groupes se sont mêlés." : "Le polygone a un seul sommet : la courbe est unimodale." },
-        { t: deux ? "La population est hétérogène." : "La population est homogène : c’est la conclusion du bac, qui ne prouve pas à elle seule une lignée pure." },
+        { t: deux ? "La population est hétérogène." : "La population est homogène : c’est la convention de la leçon, qui ne prouve pas à elle seule une lignée pure." },
         { t: `La classe la plus peuplée compte ${plusHaut} ${V.pl}.` },
       ],
     };
@@ -320,12 +325,13 @@ const mixte = (e1, e2, p) => e1.map((x, i) => Math.round(p * x + (1 - p) * e2[i]
 const ex6 = {
   id: "selection", titre: "La sélection artificielle", niveau: 3,
   capacites: CAP(1, 4),
-  erreurs: ["toute hausse prise pour une sélection efficace", "descendants pris pour les parents choisis", "lignée pure prise pour des individus identiques", "l’acquis s’hérite", "sélectionner améliore toujours"],
+  erreurs: ["tout changement de moyenne pris pour une sélection efficace", "descendants pris pour les parents choisis", "décalage de plus d’un σ jugé petit", "lignée pure prise pour des individus identiques", "l’acquis s’hérite", "sélectionner améliore toujours"],
   gen(h) {
+    const pure = h.pick([true, false]);                              // tiré hors de la boucle : les deux cas sortent à parts égales
     for (let essai = 0; essai < 150; essai++) {
-      const pure = h.pick([true, false]), V = h.pick(CONT), larg = 10, n = 9, haut = h.pick([true, false]), s = h.dec(0.9, 1.2, 2), a0 = 20;
+      const V = h.pick(CONT), larg = 10, n = 9, haut = h.pick([true, false]), s = h.dec(0.9, 1.2, 2), a0 = 20;
       const X = Array.from({ length: n }, (_, i) => a0 + (i + 0.5) * larg);
-      let depart, desc, nom1, nom2;
+      let depart, desc;
       if (pure) {
         const c = h.dec(3, 5, 1);
         depart = lotG(h, c, s, n);
@@ -334,43 +340,42 @@ const ex6 = {
       } else {
         const c1 = h.dec(1.5, 2.2, 1), c2 = h.dec(5.2, 6.4, 1), p = h.dec(0.45, 0.6, 2);
         const e1 = lotG(h, c1, s, n), e2 = lotG(h, c2, s, n);
-        depart = mixte(e1, e2, 0.5 * 2 * p); depart = depart.map((x, i) => Math.round(p * e1[i] + (1 - p) * e2[i]));
+        depart = e1.map((x, i) => Math.round(p * x + (1 - p) * e2[i]));
         desc = haut ? e2 : e1;
       }
       const fix = (e) => { const d = 100 - e.reduce((a, b) => a + b, 0); const im = e.indexOf(Math.max(...e)); e[im] += d; return e; };
       depart = fix([...depart]); desc = fix([...desc]);
       const f0 = Object.fromEntries(X.map((x, i) => [x, depart[i]])), f1 = Object.fromEntries(X.map((x, i) => [x, desc[i]]));
-      const S0 = stats(f0), S1 = stats(f1), dec = S1.xbar - S0.xbar, ratio = Math.abs(dec) / S0.sigma;
+      const S0 = stats(f0), S1 = stats(f1), dec = S1.xbar - S0.xbar, ratio = Math.abs(dec) / S1.sigma;   // le décalage se compare au σ des descendants
       if (pure && ratio >= 0.1) continue;
-      if (!pure && ratio < 1) continue;
+      if (!pure && ratio < 1.2) continue;
       if (pure && Math.abs(dec) < 0.02) continue;
       const lignes = depart.map((f, i) => ({ f, a: a0 + i * larg, b: a0 + (i + 1) * larg, x: X[i] }));
       const L = { disc: false, larg, N: 100, lignes, axe: `${V.nom.replace(/^l[ae]s? |^l’/, "")} (${V.u})`, alt: `Polygones de fréquences de ${V.nom} : lot de départ et descendants` };
       const fig = svgPoly(L, [{ e: depart }, { e: desc, acc: true, tir: true }]);
-      const choisis = haut ? "les plus grands" : "les plus petits", sens = haut ? "plus grande" : "plus petite";
-      const verdict = pure ? "inefficace" : "efficace", pasUp = dec > 0;
+      const choisis = haut ? "les plus grands" : "les plus petits";
+      const origine = pure ? "issu d’une seule plante autofécondée" : "formé de plusieurs lignées pures mêlées";
       const bonne = pure ? `inefficace : le décalage est très petit devant σ` : `efficace : le décalage est de plus d’un σ`;
       const leurres = pure
-        ? [KO(`${pasUp ? "efficace" : "efficace"} : la moyenne des descendants a changé`, "Tu as pris toute variation de la moyenne pour une sélection efficace. Un décalage minuscule devant σ ne compte pas : les deux polygones se superposent.", "toute hausse prise pour une sélection efficace"),
-          KO("inefficace : les individus de la lignée sont tous identiques", "Tu as cru qu’une lignée pure a des individus tous identiques. Ils ont le même génotype, mais des phénotypes différents, dus au milieu : il y a des extrêmes, qui ne s’héritent pas.", "lignée pure prise pour des individus identiques")]
-        : [KO("inefficace : les descendants sont moins grands que les individus choisis", "Tu as exigé que les descendants égalent les individus choisis. La sélection est efficace dès que le polygone des descendants est nettement décalé, même s’il reste en deçà des parents.", "descendants pris pour les parents choisis"),
-          KO("efficace : la moyenne des descendants est supérieure à celle du départ", "Le verdict est juste, mais la raison est trop faible : toute hausse ne prouve pas une sélection efficace. C’est le décalage comparé à σ qui compte, ici de plus d’un σ.", "toute hausse prise pour une sélection efficace")];
+        ? [KO("efficace : la moyenne des descendants a changé", "Tu as pris tout changement de la moyenne pour une sélection efficace. Un décalage minuscule devant σ ne compte pas : les deux polygones se superposent.", "tout changement de moyenne pris pour une sélection efficace"),
+          KO("inefficace : les individus de la lignée sont tous identiques", "Le verdict est juste, la raison ne l’est pas. Tu as cru qu’une lignée pure a des individus tous identiques. Ils ont le même génotype, mais des phénotypes différents, dus au milieu : il y a des extrêmes, qui ne s’héritent pas.", "lignée pure prise pour des individus identiques")]
+        : [KO(haut ? "inefficace : les descendants ne dépassent pas les plus grands du lot de départ" : "inefficace : les descendants ne descendent pas sous les plus petits du lot de départ", "Tu as exigé que les descendants égalent les individus choisis, ou les dépassent. La sélection est efficace dès que le polygone des descendants est nettement décalé, même s’il reste en deçà des extrêmes du lot.", "descendants pris pour les parents choisis"),
+          KO("inefficace : le décalage est très petit devant σ", "Tu as jugé petit un décalage qui dépasse un σ. Compare la différence des deux moyennes au σ des descendants : elle est de plus d’un σ, les deux polygones sont nettement décalés.", "décalage de plus d’un σ jugé petit")];
+      const rend = pure
+        ? qcm(h, "Que conclure pour le rendement ?", "resélectionner dans cette lignée ne servira à rien : il faut une autre lignée",
+          [KO("resélectionner chaque année dans cette lignée finira par améliorer le rendement", "Tu as cru que sélectionner améliore toujours. Dans une lignée pure, choisir les plus beaux ne change pas la moyenne de la descendance.", "sélectionner améliore toujours"),
+            KO("mieux nourrir les individus : leurs descendants seront plus productifs", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")], "la sélection pour le rendement")
+        : qcm(h, "Que conclure pour le rendement ?", "isoler dans ce mélange une lignée pure productive, puis la cultiver",
+          [KO("resélectionner sans fin dans la lignée isolée pour la rendre meilleure", "Tu as cru que sélectionner améliore toujours. Une fois la lignée pure isolée, la sélection n’a plus d’effet.", "sélectionner améliore toujours"),
+            KO("mieux nourrir les individus : leurs descendants seront plus productifs", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")], "la sélection pour le rendement");
       return {
-        enonce: `<p>Un lot de 100 ${V.pl} (${V.nom}, données inventées) a une moyenne x̄ = ${f2(S0.xbar, 1)} ${V.u} et un écart-type σ ≈ ${f2(S0.sigma, 1)} ${V.u}. On choisit ${choisis} individus et on les fait se reproduire : leurs descendants ont pour moyenne ${f2(S1.xbar, 1)} ${V.u}. Les deux polygones sont tracés (départ en trait plein, descendants en tirets).</p>`,
+        enonce: `<p>Un lot de 100 ${V.pl} (${V.nom}, données inventées), ${origine}, a une moyenne x̄ = ${f2(S0.xbar, 1)} ${V.u}. On choisit ${choisis} individus et on les fait se reproduire : leurs descendants ont pour moyenne ${f2(S1.xbar, 1)} ${V.u} et pour écart-type σ ≈ ${f2(S1.sigma, 1)} ${V.u}. Les deux polygones sont tracés (départ en trait plein, descendants en tirets).</p>`,
         figure: fig,
-        questions: [
-          qcm(h, "Cette sélection est-elle efficace, et pourquoi ?", bonne, leurres, "juger une sélection"),
-          qcm(h, "Pour obtenir un meilleur rendement, que fait-on ?", pure ? "cultiver la lignée telle quelle, sans resélectionner" : "isoler une lignée pure productive, puis la cultiver",
-            pure
-              ? [KO("resélectionner chaque année les plus beaux individus de la lignée", "Tu as cru que sélectionner améliore toujours. Dans une lignée pure, choisir les plus beaux ne change pas la moyenne de la descendance.", "sélectionner améliore toujours"),
-                KO("mieux nourrir les individus : leurs descendants seront plus productifs", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")]
-              : [KO("resélectionner sans fin dans la lignée isolée pour la rendre meilleure", "Tu as cru que sélectionner améliore toujours. Une fois la lignée pure isolée, la sélection n’a plus d’effet.", "sélectionner améliore toujours"),
-                KO("mieux nourrir les individus : leurs descendants seront plus productifs", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")], "la sélection pour le rendement"),
-        ],
+        questions: [qcm(h, "Cette sélection est-elle efficace, et pourquoi ?", bonne, leurres, "juger une sélection"), rend],
         correction: [
-          { t: `Décalage : ${f2(S1.xbar, 1)} − ${f2(S0.xbar, 1)} = ${f2(dec, 1)} ${V.u}, soit ${Math.round(100 * ratio)} % de σ ≈ ${f2(S0.sigma, 1)} ${V.u}.` },
-          { t: pure ? "Un décalage petit devant σ ne compte pas : la sélection est inefficace. Dans une lignée pure, les écarts viennent du milieu et ne s’héritent pas." : "Le décalage dépasse σ : la sélection est efficace, parce que la population de départ était un mélange de lignées." },
-          { t: pure ? "Pour le rendement, on cultive la lignée pure : resélectionner n’apporte rien." : "Pour le rendement, on isole dans le mélange la lignée pure la plus productive, puis on la cultive seule." },
+          { t: `Décalage : ${f2(S1.xbar, 1)} − ${f2(S0.xbar, 1)} = ${f2(dec, 1)} ${V.u}, soit ${Math.round(100 * ratio)} % du σ des descendants (≈ ${f2(S1.sigma, 1)} ${V.u}).` },
+          { t: pure ? "Selon la règle de la leçon, un décalage petit devant σ ne compte pas : la sélection est inefficace. Dans une lignée pure, les écarts viennent du milieu et ne s’héritent pas." : "Le décalage dépasse σ : la sélection est efficace, parce que la population de départ était un mélange de lignées." },
+          { t: pure ? "Pour le rendement, resélectionner dans cette lignée n’apporte rien : il faut une autre lignée, plus productive." : "Pour le rendement, on isole dans le mélange la lignée pure la plus productive, puis on la cultive seule." },
         ],
       };
     }
@@ -382,27 +387,27 @@ const ex6 = {
  * 7 : la partie I (définir, vrai ou faux, QCM)
  * ===================================================================================================== */
 const NOTIONS = [
-  { n: "variation discontinue", ok: "une variation par sauts : le caractère ne prend que des valeurs isolées, comptées", ko: [["une variation qui prend peu de valeurs différentes dans le lot", "nombre de valeurs pris pour la nature", "Tu as pris le nombre de valeurs pour la nature. Une variation discontinue est définie par la nature du caractère, compté, et non par le nombre de valeurs observées."], ["une variation notée seulement en nombres entiers, même si le caractère est mesuré", "arrondi pris pour la nature", "Tu as pris l’arrondi pour la nature du caractère. Un caractère mesuré noté en entiers reste continu."]] },
-  { n: "variation continue", ok: "une variation sans sauts : le caractère est mesuré, d’autres valeurs existent entre deux valeurs", ko: [["une variation qui prend beaucoup de valeurs différentes dans le lot", "nombre de valeurs pris pour la nature", "Tu as pris le nombre de valeurs pour la nature. Un caractère compté qui prend beaucoup de valeurs reste discontinu."], ["une variation dont on peut compter les valeurs, une à une", "dénombrable pris pour continue", "Tu as inversé : on peut compter les valeurs d’une variation discontinue, pas d’une variation continue."]] },
-  { n: "lignée pure (race pure)", ok: "les descendants d’un individu qui s’autoféconde, tous de même génotype", ko: [["un ensemble d’individus tous identiques, sans aucune différence entre eux", "lignée pure prise pour des individus identiques", "Tu as cru qu’une lignée pure a des individus tous identiques. Ils ont le même génotype, mais des phénotypes différents, dus au milieu."], ["un ensemble d’individus choisis parce qu’ils sont les plus productifs", "sélectionner améliore toujours", "Tu as confondu lignée pure et résultat d’une sélection. Une lignée pure se définit par le génotype, pas par un choix d’individus."]] },
-  { n: "population homogène", ok: "une population dont la courbe de fréquences n’a qu’un seul sommet", ko: [["une population dont tous les individus sont identiques", "lignée pure prise pour des individus identiques", "Tu as cru qu’homogène veut dire identique. Les individus varient, mais autour d’un seul centre."], ["une population dont l’écart-type est nul", "lignée pure prise pour des individus identiques", "Un écart-type nul voudrait dire des individus tous identiques. Une population homogène varie, mais n’a qu’un sommet."]] },
-  { n: "population hétérogène", ok: "une population formée de groupes différents, dont la courbe a plusieurs sommets", ko: [["une population dont les individus diffèrent les uns des autres", "toute variation prise pour un mélange", "Tu as pris « les individus diffèrent » pour « hétérogène ». Tout lot varie : c’est la présence de plusieurs groupes, donc de plusieurs sommets, qui compte."], ["une population dont l’écart-type est grand", "deux sommets lus comme un grand écart-type", "Tu as lu un grand écart-type à la place de plusieurs sommets. Un groupe très étalé reste un seul groupe."]] },
-  { n: "sélection efficace", ok: "une sélection qui décale nettement la moyenne de la descendance", ko: [["une sélection dont les descendants égalent les individus choisis", "descendants pris pour les parents choisis", "Tu as exigé trop. Une sélection est efficace quand la moyenne de la descendance se déplace nettement, même si elle n’atteint pas les parents."], ["une sélection qui augmente un peu la moyenne, quelle que soit la hausse", "toute hausse prise pour une sélection efficace", "Tu as pris toute hausse pour une sélection efficace. Un décalage petit devant σ ne compte pas."]] },
-  { n: "fluctuation", ok: "une différence entre individus due au milieu seulement, qui ne s’hérite pas", ko: [["une différence entre individus qui se transmet à la moitié de la descendance", "l’acquis s’hérite", "Tu as cru que l’acquis s’hérite en partie. Une fluctuation est due au milieu : elle ne se transmet pas."], ["une différence entre deux lignées pures", "sélectionner améliore toujours", "Tu as confondu fluctuation et différence génétique. Deux lignées pures diffèrent par leur génotype ; une fluctuation vient du milieu, au sein d’une même lignée."]] },
+  { n: "variation discontinue", ok: "une variation par sauts : le caractère est compté, ses valeurs sont isolées", ko: [["une variation à peu de valeurs : le lot ne montre que quelques valeurs différentes", "nombre de valeurs pris pour la nature", "Tu as pris le nombre de valeurs pour la nature. Une variation discontinue est définie par la nature du caractère, compté, et non par le nombre de valeurs observées."], ["une variation en nombres entiers : la mesure est notée sans aucune décimale", "arrondi pris pour la nature", "Tu as pris l’arrondi pour la nature du caractère. Un caractère mesuré noté en entiers reste continu."]] },
+  { n: "variation continue", ok: "une variation sans sauts : le caractère est mesuré, toute valeur d’un intervalle est possible", ko: [["une variation riche en valeurs : le lot montre beaucoup de valeurs différentes", "nombre de valeurs pris pour la nature", "Tu as pris le nombre de valeurs pour la nature. Un caractère compté qui prend beaucoup de valeurs reste discontinu."], ["une variation par comptage : on peut dénombrer ses valeurs, une à une dans le lot", "dénombrable pris pour continue", "Tu as inversé : on peut compter les valeurs d’une variation discontinue, pas d’une variation continue."]] },
+  { n: "lignée pure (race pure)", ok: "des individus issus d’un ancêtre homozygote par autofécondation : ils ont tous le même génotype", ko: [["des individus tous identiques : aucune différence n’existe entre eux, même de masse", "lignée pure prise pour des individus identiques", "Tu as cru qu’une lignée pure a des individus tous identiques. Ils ont le même génotype, mais des phénotypes différents, dus au milieu."], ["des individus choisis pour leur productivité : ce sont les plus productifs d’une récolte", "lignée pure prise pour un lot sélectionné", "Tu as confondu lignée pure et résultat d’une sélection. Une lignée pure se définit par le génotype, pas par un choix d’individus."]] },
+  { n: "population homogène", ok: "une population dont la courbe de fréquences n’a qu’un seul sommet", ko: [["une population dont tous les individus sont identiques entre eux", "homogène pris pour identique", "Tu as cru qu’homogène veut dire identique. Les individus varient, mais autour d’un seul centre."], ["une population dont les valeurs ont un écart-type nul sur le caractère", "homogène pris pour identique", "Un écart-type nul voudrait dire des individus tous identiques. Une population homogène varie, mais n’a qu’un sommet."]] },
+  { n: "population hétérogène", ok: "une population formée de groupes différents, dont la courbe a plusieurs sommets", ko: [["une population dont les individus diffèrent les uns des autres sur le caractère", "toute variation prise pour un mélange", "Tu as pris « les individus diffèrent » pour « hétérogène ». Tout lot varie : c’est la présence de plusieurs groupes, donc de plusieurs sommets, qui compte."], ["une population très étalée : son écart-type est grand sur le caractère étudié", "deux sommets lus comme un grand écart-type", "Tu as lu un grand écart-type à la place de plusieurs sommets. Un groupe très étalé reste un seul groupe."]] },
+  { n: "sélection efficace", ok: "une sélection qui décale nettement la moyenne de la descendance", ko: [["une sélection dont les descendants égalent les individus choisis", "descendants pris pour les parents choisis", "Tu as exigé trop. Une sélection est efficace quand la moyenne de la descendance se déplace nettement, même si elle n’atteint pas les parents."], ["une sélection qui augmente un peu la moyenne, quelle que soit la hausse", "toute hausse prise pour une sélection efficace", "Tu as pris toute hausse pour une sélection efficace. Selon la règle de la leçon, un décalage petit devant σ ne compte pas."]] },
+  { n: "fluctuation", ok: "une différence entre individus due au milieu seulement, qui ne s’hérite pas", ko: [["une différence entre individus qui se transmet à la moitié de la descendance", "l’acquis s’hérite", "Tu as cru que l’acquis s’hérite en partie. Une fluctuation est due au milieu : elle ne se transmet pas."], ["une différence entre deux lignées pures, due à leur génotype différent", "fluctuation prise pour une différence génétique", "Tu as confondu fluctuation et différence génétique. Deux lignées pures diffèrent par leur génotype ; une fluctuation vient du milieu, au sein d’une même lignée."]] },
 ];
 const ex7 = {
   id: "partie-1", titre: "Partie I : restitution des connaissances", niveau: 1,
   capacites: CAP(1, 4),
-  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue", "lignée pure prise pour des individus identiques", "sélectionner améliore toujours", "toute variation prise pour un mélange", "deux sommets lus comme un grand écart-type", "descendants pris pour les parents choisis", "toute hausse prise pour une sélection efficace", "l’acquis s’hérite"],
+  erreurs: ["nombre de valeurs pris pour la nature", "arrondi pris pour la nature", "dénombrable pris pour continue", "lignée pure prise pour des individus identiques", "lignée pure prise pour un lot sélectionné", "homogène pris pour identique", "toute variation prise pour un mélange", "deux sommets lus comme un grand écart-type", "descendants pris pour les parents choisis", "toute hausse prise pour une sélection efficace", "l’acquis s’hérite", "fluctuation prise pour une différence génétique"],
   gen(h) {
     const N = h.pick(NOTIONS), forme = h.pick(["definir", "vf", "qcm"]), bar = h.pick(["0,5 pt", "0,25 pt", "0,75 pt"]);
     const bas = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-    const corr = [{ t: `« ${nmal(N.n)} » : ${N.ok}.` }];
+    const corr = [{ t: `« La ${N.n} » désigne ${N.ok}.` }];
     if (forme === "definir") {
       return { enonce: `<p>Partie I, forme « définir » (${bar}, barème indicatif).</p>`, questions: [qcm(h, `Choisis la définition de « ${N.n} ».`, nmal(N.ok), N.ko.map(([t, e, fb]) => KO(nmal(t), fb, e)), N.n)], correction: corr };
     }
     if (forme === "qcm") {
-      return { enonce: `<p>Partie I, forme QCM (${bar}, barème indicatif).</p>`, questions: [qcm(h, `Choisis la proposition exacte. « ${nmal(N.n)} » désigne :`, bas(N.ok), N.ko.map(([t, e, fb]) => KO(bas(t), fb, e)), N.n)], correction: corr };
+      return { enonce: `<p>Partie I, forme QCM (${bar}, barème indicatif).</p>`, questions: [qcm(h, `Choisis la proposition exacte. « La ${N.n} » désigne :`, bas(N.ok), N.ko.map(([t, e, fb]) => KO(bas(t), fb, e)), N.n)], correction: corr };
     }
     const vrai = h.pick([true, false]), i = h.int(0, 1), faux = N.ko[i], autre = N.ko[1 - i];
     const dit = (d) => `la notion désigne ${bas(d)}`;
@@ -411,7 +416,7 @@ const ex7 = {
       ? N.ko.map(([t, e, fb]) => KO(`faux : ${dit(t)}`, fb, e))
       : [KO(`vrai : ${dit(faux[0])}`, faux[2], faux[1]), KO(`faux : ${dit(autre[0])}`, autre[2], autre[1])];
     return {
-      enonce: `<p>Partie I, forme « vrai ou faux » (${bar}, barème indicatif). Proposition : « ${nmal(N.n)} désigne ${bas(vrai ? N.ok : faux[0])}. »</p>`,
+      enonce: `<p>Partie I, forme « vrai ou faux » (${bar}, barème indicatif). Proposition : « La ${N.n} désigne ${bas(vrai ? N.ok : faux[0])}. »</p>`,
       questions: [qcm(h, "Cette proposition est-elle vraie ou fausse, et pourquoi ?", bonne, leurres, N.n)],
       correction: [...corr, { t: vrai ? "La proposition est vraie : elle reprend la définition." : "La proposition est fausse : elle donne une idée voisine, pas la définition." }],
     };

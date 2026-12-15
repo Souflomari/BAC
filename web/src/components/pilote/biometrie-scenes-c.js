@@ -9,7 +9,7 @@ export const FIN = [
   ["Le polygone relie les centres des classes.", "Le point d’une classe est à son milieu."],
   ["Un lot : où il se tient, combien il s’étale.", "x̄ = Σfᵢxᵢ / Σfᵢ ; σ = √V."],
   ["Deux sommets : courbe bimodale, population hétérogène.", "Un seul sommet : unimodale, homogène."],
-  ["On ne sélectionne que ce qui s’hérite.", "Un décalage petit devant σ ne compte pas."],
+  ["La sélection n’agit que sur ce qui s’hérite.", "Règle de la leçon : un décalage petit devant σ ne compte pas."],
 ];
 
 export function scenesC(ctx, O) {
