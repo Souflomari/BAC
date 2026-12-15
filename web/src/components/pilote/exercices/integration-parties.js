@@ -208,7 +208,7 @@ export const EXERCICES = [
           const uTex = lin(al, be), g = eKx(k), U = uTex.includes(" ") ? `(${uTex})` : uTex;
           const vTex = k === 1 ? g : k === -1 ? "-e^{-x}" : `\\dfrac{1}{${k}}${g}`;
           const pv = k === -1 ? `\\left(${vTex}\\right)` : vTex;
-          const ligne = (sig) => `${intg(a, b, `${U}${g}`)} = ${crochet(`${U}${pv}`, a, b)} ${sig} ${intg(a, b, `${lePrime}${pv}`)}`;
+          const ligne = (sig) => `${intg(a, b, `${U}${g}`)} = ${crochet(`${U}${pv}`, a, b)} ${sig} ${intg(a, b, `${lePrime} \\times ${pv}`)}`;
           const ligneFausse = `${intg(a, b, `${U}${g}`)} = ${crochet(`${lePrime}${pv}`, a, b)} - ${intg(a, b, `${U}${pv}`)}`;
           const optsLigne = sansDoublon([
             { t: `$${ligne("-")}$`, ok: true },
@@ -224,7 +224,7 @@ export const EXERCICES = [
             correction: [
               { tex: `u'(x) = ${al}, \\quad v(x) = ${vTex}`, r: "on dérive $u$, on primitive $v'$" },
               { tex: ligne("-"), r: "le crochet moins l’intégrale qui reste" },
-              { tex: `${crochet(`${U}${pv}`, a, b)} = ${tex(crochetSeul)}, \\quad ${intg(a, b, `${lePrime}${pv}`)} = ${tex(Q("", 1, [...ev(brut, b, 1), ...ev(brut, a, -1), ...ev(Fq, b, -1), ...ev(Fq, a, 1)]))}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste : borne du haut moins borne du bas" },
+              { tex: `${crochet(`${U}${pv}`, a, b)} = ${tex(crochetSeul)}, \\quad ${intg(a, b, `${lePrime} \\times ${pv}`)} = ${tex(Q("", 1, [...ev(brut, b, 1), ...ev(brut, a, -1), ...ev(Fq, b, -1), ...ev(Fq, a, 1)]))}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste : borne du haut moins borne du bas" },
               { tex: `I = ${tex(vrai)}`, r: "le crochet moins l’intégrale qui reste" },
             ],
           };
@@ -358,8 +358,8 @@ export const EXERCICES = [
         if (!proche(val(J), simpson((x) => (1 - Math.log(x)) ** 2, 1, E))) throw new Error("valeur fausse");
         const L = [
           { q: Q("", 1, [[1, EXP(1)], [-3, UN]]), t: "le 2 de u′ perdu", fb: "Tu as perdu un 2 : $u'(x) = -\\dfrac{2(1 - \\ln x)}{x}$ et l’intégrale qui reste est $-2\\int (1 - \\ln x)\\,dx$." },
-          { q: Q("", 1, [[-2, EXP(1)], [3, UN]]), t: "signe de la formule : un + à la place du −", fb: "Tu as additionné : la formule retranche l’intégrale qui reste." },
-          { q: Q("", 1, [[-1, UN]]), t: "crochet seul : l’intégrale qui reste oubliée", fb: "Tu t’es arrêté au crochet $[x(1 - \\ln x)^{2}]_{1}^{e} = -1$ : il faut ajouter l’intégrale qui reste." },
+          { q: Q("", 1, [[2, EXP(1)], [-3, UN]]), t: "valeur de G(1) mal évaluée", fb: "Tu as pris $G(1) = 1$ : $G(1) = 2 \\times 1 - 1 \\times \\ln 1 = 2$, et la borne du bas se retranche." },
+          { q: Q("", 1, [[4, EXP(1)], [-5, UN]]), t: "valeur de G(e) mal évaluée", fb: "Tu as pris $G(e) = 2e$ : $G(e) = 2e - e\\ln e = e$." },
           { q: Q("", 1, [[2, EXP(1)], [-4, UN]]), t: "borne du bas oubliée dans le crochet", fb: "Tu as oublié la borne du bas dans le crochet : en $1$, $x(1 - \\ln x)^{2} = 1$ et il se retranche." },
         ];
         const choisis = distincts(J, h.melange(L), 3);
@@ -428,7 +428,7 @@ export const EXERCICES = [
               { tex: ligne(), r: "première intégration par parties : $u'(x) = 2x$, $v(x) = " + vTex.replace(/\\\\/g, "\\") + "$" },
               { tex: `${crochet(`x^{2}${pv}`, 0, 1)} = ${tex(Q("", 1, [[1 / k, e1]]))}`, r: "le crochet de la première intégration : le terme en $0$ est nul" },
               { tex: `${intg(0, 1, `x${g}`)} = ${crochet(`x${pv}`, 0, 1)} - ${intg(0, 1, pv)} = ${tex(Q("", 1, J1))}`, r: "seconde intégration par parties, avec $u(x) = x$ et $v'(x) = " + g + "$ : le signe est encore un moins" },
-              { tex: `I = ${tex(Q("", 1, [[1 / k, e1]]))} ${k < 0 ? "+" : "-"} ${Math.abs(2 / k) === 1 ? "" : Math.abs(2 / k)}\\left(${tex(Q("", 1, J1))}\\right) = ${tex(vrai)}`, r: "on reporte la seconde intégrale, retranchée avec le facteur $\\dfrac{2}{k}$ de la première ligne (ici $k = " + k + "$)" },
+              { tex: `I = ${tex(Q("", 1, [[1 / k, e1]]))} ${k < 0 ? "+" : "-"} ${Math.abs(2 / k) === 1 ? "" : Math.abs(2 / k)}${Q("", 1, J1).t.length > 1 ? `\\left(${tex(Q("", 1, J1))}\\right)` : tex(Q("", 1, J1))} = ${tex(vrai)}`, r: "on reporte la seconde intégrale, retranchée avec le facteur $\\dfrac{2}{k}$ de la première ligne (ici $k = " + k + "$)" },
             ],
           };
         }
@@ -499,7 +499,8 @@ export const EXERCICES = [
         const pose = (lo, hi, loV, hiV, fb, erreur) => { if (!vraie(loV, hiV)) leurres.push({ t: texte(lo, hi), fb, erreur }); };
         pose(ecr(m), ecr(M), m.v, M.v, `Tu as oublié la longueur de l’intervalle : $\\int_{${a}}^{${b}} M\\,dx = M(b - a) = M \\times ${L}$, pas $M$.`, seuleHaut ? "seule la borne du haut, sans la longueur" : "longueur de l’intervalle oubliée");
         pose(String(a * L), String(b * L), a * L, b * L, "Tu as pris les bornes de $x$ comme encadrement de $f(x)$ : $m$ et $M$ encadrent $f(x)$, pas $x$.", "bornes de x au lieu des valeurs de f");
-        pose(ecr(M, L), ecr(m, L), M.v * L, m.v * L, F.dec ? "Tu as lu $m = f(a)$ et $M = f(b)$ : $f$ décroît, donc $f(a)$ est le plus grand des deux et $f(b)$ le plus petit." : "Tu as lu $m = f(b)$ et $M = f(a)$ : $f$ croît, donc $f(a)$ est le plus petit des deux et $f(b)$ le plus grand.", "m et M intervertis");
+        if (!F.dec) { if (m.v * L < vrai - 1e-9) leurres.push({ t: `$${I} \\le ${ecr(m, L)}$`, fb: "Tu as lu $m = f(b)$ et $M = f(a)$ : $f$ croît, donc $f(a)$ est le plus petit des deux et $f(b)$ le plus grand.", erreur: "m et M intervertis" }); }
+        else pose(ecr(M, L), ecr(m, L), M.v * L, m.v * L, F.dec ? "Tu as lu $m = f(a)$ et $M = f(b)$ : $f$ décroît, donc $f(a)$ est le plus grand des deux et $f(b)$ le plus petit." : "Tu as lu $m = f(b)$ et $M = f(a)$ : $f$ croît, donc $f(a)$ est le plus petit des deux et $f(b)$ le plus grand.", "m et M intervertis");
         const sel = leurres.filter((l, i, t) => t.findIndex((u) => u.t === l.t) === i && l.t !== bonne.t);
         if (sel.length < 2) continue;
         const opts = [bonne, ...h.melange(sel).slice(0, 2).map((l) => ({ t: l.t, fb: l.fb, erreur: l.erreur })), { t: "on ne peut rien dire sans calculer une primitive de $f$", fb: "Tu as cru qu’il faut une primitive : l’ordre de l’intégrale donne l’encadrement par deux rectangles, sans primitive.", erreur: "sans primitive, rien à dire" }];
@@ -721,8 +722,8 @@ export const EXERCICES = [
           correction: [
             { tex: `V = \\pi ${intg(aInt, bInt, F.f2)}`, r: "$f(x)^{2}$ lève la racine ; $\\pi$ reste devant" },
             { tex: `u(x) = ${F.u}, \\ u'(x) = ${F.up}, \\quad v'(x) = ${F.vp}, \\ v(x) = ${F.v}`, r: "on dérive ce que la dérivée simplifie, on primitive l’autre facteur" },
-            { tex: `${intg(aInt, bInt, F.f2)} = ${crochet(F.uv, aInt, bInt)} - ${intg(aInt, bInt, F.rest)}`, r: "le crochet moins l’intégrale qui reste" },
-            { tex: `${crochet(F.uv, aInt, bInt)} = ${tex(F.crochet)}, \\quad ${intg(aInt, bInt, F.rest)} = ${tex(reste)}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste" },
+            { tex: `${intg(aInt, bInt, F.f2)} = ${crochet(F.uv, aInt, bInt)} - ${intg(aInt, bInt, F.rest.startsWith("-") ? `\\left(${F.rest}\\right)` : F.rest)}`, r: "le crochet moins l’intégrale qui reste" },
+            { tex: `${crochet(F.uv, aInt, bInt)} = ${tex(F.crochet)}, \\quad ${intg(aInt, bInt, F.rest.startsWith("-") ? `\\left(${F.rest}\\right)` : F.rest)} = ${tex(reste)}`, r: "la valeur du crochet, puis celle de l’intégrale qui reste" },
             { tex: `${intg(aInt, bInt, F.f2)} = ${tex(F.crochet)} - ${reste.t.length > 1 ? `\\left(${tex(reste)}\\right)` : `(${tex(reste)})`} = ${tex(F.int)}`, r: "le crochet moins l’intégrale qui reste" },
             { tex: `V = ${tex(vrai0)}\\ \\text{u.v.}${k === 1 ? "" : ` = ${tex(vrai)}\\ \\text{cm}^{3}`}`, r: k === 1 ? "en unités de volume" : `1 u.v. = $${k}^{3} = ${k ** 3}$ cm³` },
           ],

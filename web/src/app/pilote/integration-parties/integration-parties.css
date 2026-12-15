@@ -39,7 +39,7 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="integration-parties"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
   /* les exposants, les indices et les bornes (tspan à taille propre) restent lisibles : « e^x », « ∫₀¹ » ne se réduisent pas à un point */
-  .pilote[data-pilote="integration-parties"] [data-pilote-scene] :is(.t-sous, .t-lab, .t-lab2) tspan[font-size] { font-size: 0.7em; }
+  .pilote[data-pilote="integration-parties"] [data-pilote-scene] :is(.t-titre, .t-sous, .t-lab, .t-lab2) tspan[font-size] { font-size: 0.7em; }
 }
 
 /* une formule en ligne ne se coupe pas : « lim f(x) = » ne finit pas une ligne dont « −∞ » commence la suivante */

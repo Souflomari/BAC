@@ -57,3 +57,17 @@ Commit relu : 6e0984f. Décompte : 2 bloquants, 28 à corriger, 8 à discuter (p
 Science : citation Katz (Mathematics Magazine 68 (3), 1995, p. 168) ; citations d'examens comparées aux transcriptions de docs/sujets/maths/ et non aux scans ; positions des étiquettes et ellipses 3D ; exercices lus et tirés au hasard, vérificateur pilotes-exercices.mjs non exécuté ; routage de profileHTML et catalogue ; l'appartenance de arctan au programme SM repose sur la bible (A3) et le plan, pas sur le texte officiel.
 
 Exercices : huit gabarits relus au commit 6e0984f, au moins vingt tirages chacun, répartition sur 3000 graines pour les exercices 5 à 8 ; aucune bonne réponse fausse. Non vérifié : accord fin de la notation avec la leçon ; appartenance au programme de cos, sin (exercice 1) et arctan ; rendu KaTeX ; poids de tirage de l'en-tête face au plan ; textualité des citations de sujets.
+
+## Vérification, tour 1
+
+Relecture au commit 98e0007 ; corrections par-dessus.
+
+- retour-rectangle : option et rétroaction disent « la région entre la courbe, les deux axes et la droite y = 1 » (région fermée).
+- titres de scène au téléphone : la règle `tspan[font-size] { font-size: 0.7em }` vise aussi `.t-titre`.
+- exercice 3 : leurres négatifs (crochet seul, signe) remplacés par « G(1) mal évalué » (2e − 3) et « G(e) mal évalué » (4e − 5) ; au plus un leurre négatif par tirage.
+- exercice 2 : l'intégrale qui reste s'écrit `lePrime \times pv` (plus de « 2½ »).
+- dessous : rétroaction du leurre e/2 reformulée (une primitive de x par une primitive de eˣ).
+- exercice 8 : intégrale qui reste mise entre parenthèses quand elle commence par un moins.
+- exercice 4 : parenthèses du report seulement si l'intégrale a plusieurs termes.
+- exercice 5 : pour les fonctions croissantes, le leurre « m et M intervertis » devient une majoration seule.
+- Non traités : bilan q1 à q3 « Réponds » et bouton « Passer à la suite → » de sm-double (à discuter, inchangés).

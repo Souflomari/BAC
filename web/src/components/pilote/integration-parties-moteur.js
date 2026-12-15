@@ -190,7 +190,7 @@ export function monterPilote(root) {
           ...VF([
             [`1`, true, `Oui : le dessous et la bande, ensemble, font le tout. Il reste e − (e − 1) = ${ent(T.XEX.dessous)}.`],
             [`2e − 1`, false, `Tu as additionné au lieu de retrancher : le tout contient déjà la bande, et 2e − 1 ≈ ${fr(T.XEX.plus, 2)} dépasse même le tout, e ≈ ${fr(T.XEX.tout, 2)}.`, "Le dessous et la bande, ensemble, font le tout. Que reste-t-il quand on enlève la bande ?"],
-            [`e/2`, false, `Tu as pris pour primitive de ${x_} ${EX} le produit des primitives, ${x_}²/2 et ${EX}, comme si une primitive d’un produit était le produit des primitives. Dérive (${x_}²/2)${EX} : tu ne retrouves pas ${x_} ${EX}.`, `Dérive (${x_}²/2)${EX} : retrouves-tu ${x_} ${EX} ?`],
+            [`e/2`, false, `Tu as multiplié une primitive de ${x_} par une primitive de ${EX} : une primitive d’un produit n’est pas le produit des primitives. Dérive (${x_}²/2)${EX} : tu ne retrouves pas ${x_} ${EX}.`, `Dérive (${x_}²/2)${EX} : retrouves-tu ${x_} ${EX} ?`],
           ]),
           reveal: [{ p: { lD: 1 }, d: 700 }],
           apres: { tex: [[`\\int_0^1 xe^x\\,dx=\\Big[xe^x\\Big]_0^1-\\int_0^1 e^x\\,dx=e-(e-1)=1`, `∫₀¹ x eˣ dx = [x eˣ]₀¹ − ∫₀¹ eˣ dx = e − (e − 1) = 1`]], html: "<b>L’étage du dessous : le tout, moins la bande.</b>" },
@@ -305,7 +305,7 @@ export function monterPilote(root) {
         text: [{ t: `Sur la figure, ${INT(1, "e", `${x_} · (1/${x_})`)} mesure…`, fort: true }],
         pari: {
           ...VF([
-            ["la région entre la courbe, l’axe des ordonnées et la droite y = 1", true, `Oui : ${x_} · (1/${x_}) = 1 et ∫ 1 d${x_} = e − 1, qui est l’aire de la région miroir, entre la courbe, l’axe des ordonnées et la droite y = 1.`],
+            ["la région entre la courbe, les deux axes et la droite y = 1", true, `Oui : ${x_} · (1/${x_}) = 1 et ∫ 1 d${x_} = e − 1, qui est l’aire de la région miroir, entre la courbe, les deux axes et la droite y = 1.`],
             ["la région entre la courbe, l’axe des abscisses et la droite x = e", false, `Cette région est celle de ∫ ln ${x_} d${x_}, l’intégrale cherchée (aire 1), pas celle de l’intégrale qui reste.`, "La région sous ln, c’est ce qu’on cherche, l’aire 1. Laquelle vaut e − 1 ?"],
             ["la région entre les deux axes, la droite x = e et la droite y = 1", false, `Cette région est le rectangle de côtés e et 1 : son aire est le crochet [${x_} ln ${x_}], pas l’intégrale qui reste.`, `Le crochet [${x_} ln ${x_}]<sub>1</sub><sup>e</sup> vaut e × 1 : quelle région a pour côtés e et 1 ? Qu’en retranche-t-on ?`],
           ]),
