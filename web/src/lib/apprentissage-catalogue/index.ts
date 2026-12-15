@@ -22,6 +22,7 @@ import { GENETIQUE_HUMAINE } from "./genetique-humaine";
 import { COMPLEXES } from "./complexes";
 import { COMPLEXES_2 } from "./complexes-2";
 import { COMPLEXES_3 } from "./complexes-3";
+import { COMPLEXES_4 } from "./complexes-4";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
 import { TRANSMISSION } from "./transmission";
@@ -59,6 +60,7 @@ export const LECONS: CatalogueLecon[] = [
   COMPLEXES,
   COMPLEXES_2,
   COMPLEXES_3,
+  COMPLEXES_4,
   EXPRESSION_GENETIQUE,
   MEIOSE,
   TRANSMISSION,
