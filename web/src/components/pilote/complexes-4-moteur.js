@@ -8,7 +8,7 @@
  * Neuf parties, 34 étapes : ce qu'il faut savoir (Moivre), l'énigme (z³ = 1 : combien de solutions ?), résoudre zⁿ = a, le
  * calcul trigonométrique (cos 3x, l'angle moitié et son signe, les formules de transformation), le retour à l'énigme (la
  * pause, le rappel, puis le sujet SM 2023, 3)a)), composer des transformations, angles et barycentre, au bac (SM 2021
- * commenté, SM 2017 à compléter), puis le bilan.
+ * commenté, SM 2024 rattrapage à compléter), puis le bilan.
  *
  * Les scènes vivent dans complexes-4-scenes-{a,b,c}.js, les outils et les nombres dans complexes-4-outils.js (corps exact :
  * complexes-2-corps.js) ; le déroulé, le panneau, les paris, les fiches et les calculs ligne à ligne dans noyau.js. Aucune
@@ -20,7 +20,7 @@ import { scenesA } from "./complexes-4-scenes-a";
 import { scenesB } from "./complexes-4-scenes-b";
 import { scenesC } from "./complexes-4-scenes-c";
 
-const { fr, ent, M, H, S, TX, EK, AH, AS, piS, expQ, fracC, exStr, SAV, POLY, UNITE, J, RA, DEV, MO, MS, TR, DI, RP, U, CR, RR, CT, CH, CP, AD, CC, BA, B21, B17, Q2, Q4, NS, NCRAN, LECT, SUBS, ZN } = T;
+const { fr, ent, M, H, S, TX, EK, AH, AS, piS, expQ, fracC, exStr, SAV, POLY, UNITE, J, RA, DEV, MO, MS, TR, DI, RP, U, CR, RR, CT, CH, CP, AD, CC, BA, B21, B24, Q2, Q4, NS, NCRAN, LECT, SUBS, ZN } = T;
 const NNB = " ";
 
 export function monterPilote(root) {
@@ -307,33 +307,34 @@ const STEPS=[
     `<b>2 c)</b> ${NW(`|${H(B21.qd)}| = 1`)} et ${NW(`arg ${H(B21.qd)} ≡ ${pi2} [2π]`)} : DP = DQ et ${NW(`(DQ, DP) ≡ ${pi2} [2π]`)}. Le triangle PDQ est rectangle et isocèle en D.`,
     `<b>3 b)</b> ${NW(`2(<i>p</i> − <i>k</i>) = (<i>b</i> − <i>a</i>) + ${I}(<i>a</i> − <i>c</i>)`)} et ${NW(`2(<i>q</i> − <i>k</i>) = ${I} × 2(<i>p</i> − <i>k</i>)`)}, donc ${NW(`((<i>p</i> − <i>k</i>)/(<i>q</i> − <i>k</i>)) ÷ ((<i>p</i> − <i>d</i>)/(<i>q</i> − <i>d</i>)) = ${H(B21.qk)}/${I} = ${H(B21.rap)}`)}, réel.`,
     `P, D, Q ne sont pas alignés : K, P, Q et D sont cocycliques.`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`},
-{cle:'bac-2',beat:7,scene:'plan',d:1,set:PL({vue:'b17',pts:'b17a',pv:1,segs:'b17a',sub:`Figure tracée pour *m* = ${B17.mTxt}`}),sujet:'la ligne du point fixe, centre d’une rotation',
-  text:['Sujet SM 2017, session normale, exercice 2, partie 2 : 1)a) et 1)b) (0,25 + 0,5).','1)a) est supposée faite. Pour 1)b), on commence par ω.'],
-  html:()=>enonce17('1'),
-  pari:{label:'Que vérifie ω ?',...VF([
-    [`ω(1 − ${I}) = 1`,true,`Oui : le centre d’une rotation est son point fixe, donc ${NW(`ω = ${I}ω + 1`)}, soit ${NW(`ω(1 − ${I}) = 1`)}.`],
-    [`ω(1 + ${I}) = 1`,false,`Tu as pris l’angle dans l’autre sens : ${NW(`ω(1 + ${I}) = 1`)} est la ligne de ${NW(`${Z} ↦ −${I}${Z} + 1`)}, alors que le coefficient de 1)a) est ${I}. Pour ω = ${NW(fracC(B17.w))}, ${NW(`ω(1 + ${I}) = ${H(B17.fixe.sens)}`)}.`,`Le coefficient de ${Z}<sub>2</sub> dans 1)a) est ${I} : quel coefficient multiplie ω dans l’égalité du point fixe ?`],
-    [`ω(1 − ${I}) = −1`,false,`Tu as changé le signe du terme constant : le point fixe de ${NW(`${Z} ↦ ${I}${Z} + 1`)} vérifie ${NW(`ω = ${I}ω + 1`)}, pas ${NW(`ω = ${I}ω − 1`)}.`,`${NW(`ω = ${I}ω + 1`)} : quel signe prend le terme constant en passant ${I}ω de l’autre côté ?`]]),
-    reveal:[{p:{pv:2},d:1000}],
-    apres:{html:`${NW(`ω = ${I}ω + 1 ⇔ ω(1 − ${I}) = 1`)}, donc ${NW(`ω = 1/(1 − ${I}) = ${fracC(B17.w)}`)} : c’est le ω du sujet, le point fixe de ${NW(`${Z} ↦ ${I}${Z} + 1`)}. Les deux segments partent de Ω.`}}},
-{cle:'bac-2-b',beat:7,scene:'plan',d:1,set:PL({vue:'b17',pts:'b17a',pv:2,segs:'b17a',rot:'b17',u:0,sub:`Figure tracée pour *m* = ${B17.mTxt}`}),sujet:'l’égalité d’une rotation de centre Ω',
-  text:[`On a ${NW(`ω = ${I}ω + 1`)}.`,'Pour 1)b) : M₁ est l’image de M₂ par la rotation de centre Ω.'],
-  html:()=>enonce17('1'),
-  pari:{label:'L’égalité qui traduit 1)b) ?',...VF([
-    [`${Z}<sub>1</sub> − ω = ${I}(${Z}<sub>2</sub> − ω)`,true,`Oui : M<sub>1</sub> est l’image, il joue le rôle de ${Z}′, et le centre est retranché des deux côtés.`],
-    [`${Z}<sub>2</sub> − ω = ${I}(${Z}<sub>1</sub> − ω)`,false,`Tu as échangé l’image et l’antécédent : M<sub>1</sub> est l’image de M<sub>2</sub>, donc ${Z}<sub>1</sub> joue le rôle de ${Z}′.`,`M<sub>1</sub> est l’image de M<sub>2</sub> : lequel joue le rôle de ${Z}′, l’image ?`],
-    [`${Z}<sub>1</sub> − ω = −${I}(${Z}<sub>2</sub> − ω)`,false,`Tu as pris l’angle ${pi2} dans l’autre sens : ${NW(`${EK(6)} = ${I}`)}, et ${NW(`−${I} = ${EK(-6)}`)} est l’angle ${AH(-6)}.`,`${NW(`${EK(6)} = cos ${pi2} + ${I} sin ${pi2} = ?`)}`]]),
+{cle:'bac-2',beat:7,scene:'plan',d:1,set:PL({vue:'b24',pts:'b24a',pv:1,segs:'b24a',rot:'b24',u:0,sub:`Figure tracée pour *m* = ${T.cn(B24.mR).x}`}),sujet:'z₃, l’image de O par une rotation de centre M₂',
+  text:['Sujet SM 2024, session de rattrapage, exercice 3, partie II (0,75 + 0,75 + 0,75).','1), premier nombre.'],
+  html:()=>enonce24('1'),
+  pari:{label:`<i>z</i><sub>3</sub> = ?`,...VF([
+    [`${coefM(B24.coef.ok)}`,true,`Oui : on écrit la rotation, puis on isole ${V('z')}<sub>3</sub>.`],
+    [`${coefM(B24.coef.sens)}`,false,`Tu as pris l’angle (${AH(-6)}) dans l’autre sens : ${NW(`${EK(-6)} = ${H(T.fromPolar(1,-6))}`)}, et non ${H(T.fromPolar(1,6))}.`,`${NW(`${EK(-6)} = cos ${pi2} − ${I} sin ${pi2} = ?`)}`],
+    [`${coefM(B24.coef.const)}`,false,`Tu as oublié <i>z</i><sub>2</sub> en isolant <i>z</i><sub>3</sub> : la rotation donne <i>z</i><sub>3</sub> − <i>z</i><sub>2</sub>, pas <i>z</i><sub>3</sub>.`,`La rotation donne ${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub> : que vaut ${V('z')}<sub>3</sub> ?`]]),
     reveal:[{p:{u:1},d:1400}],
-    apres:{tex:[[String.raw`z_1-\omega=(iz_2+1)-(i\omega+1)=i(z_2-\omega)`,`${Z}<sub>1</sub> − ω = (${I}${Z}<sub>2</sub> + 1) − (${I}ω + 1) = ${I}(${Z}<sub>2</sub> − ω)`]],html:`Le coefficient est ${NW(`${I} = ${EK(6)}`)} : M<sub>1</sub> est l’image de M<sub>2</sub> par la rotation de centre Ω et d’angle ${pi2}. Barème du sujet : 0,5.`}}},
-{cle:'bac-2-c',beat:7,scene:'plan',d:1,set:PL({vue:'b17',pts:'b17c',pv:1,segs:'b17c',sub:`Figure tracée pour *m* = ${B17.mTxt}`,circ:'b17',arcs:'b17'}),sujet:'ce que traduit l’alignement de M, M₁ et M₂',
-  text:['2)a) est supposée faite.','Pour 2)b), on traduit d’abord l’alignement de M, M₁ et M₂ sur le quotient de 2)a).'],
-  html:()=>enonce17('3'),
-  pari:{label:'L’alignement de M, M₁ et M₂ se traduit par :',...VF([
-    [`${NW(`${I}(<i>m</i> − 1)/(<i>m</i> − ${I})`)} réel`,true,`Oui : alignés, M<sub>1</sub> et M<sub>2</sub> sont vus depuis M dans la même direction, à π près ; le quotient ${NW(`(${Z}<sub>2</sub> − <i>m</i>)/(${Z}<sub>1</sub> − <i>m</i>)`)} est réel, et 2)a) l’écrit ${NW(`${I}(<i>m</i> − 1)/(<i>m</i> − ${I})`)}.`],
-    [`${NW(`${I}(<i>m</i> − 1)/(<i>m</i> − ${I})`)} imaginaire pur`,false,`Tu as confondu alignés et perpendiculaires : deux vecteurs alignés ont des arguments égaux à π près, leur quotient a pour argument 0 ou π, pas ${pi2}.`,`Alignés : l’angle en M entre MM<sub>1</sub> et MM<sub>2</sub> vaut 0 ou π. Quel nombre a cet argument ?`],
-    [`${NW(`${I}(<i>m</i> − 1)/(<i>m</i> − ${I})`)} de module 1`,false,`Tu as lu le module à la place de l’argument : l’alignement se joue sur l’argument du quotient, le module compare des longueurs.`,`Le module compare des longueurs. Ici, on compare des directions : qui les porte ?`]]),
-    reveal:[{p:{pv:2},d:1300}],
-    apres:{html:`${NW(`${I}(<i>m</i> − 1)/(<i>m</i> − ${I})`)} réel, donc ${NW(`(<i>m</i> − 1)/(<i>m</i> − ${I})`)} imaginaire pur, non nul car ${NW('<i>m</i> ≠ 1')}. Or ${NW(`(<i>m</i> − 1)/(<i>m</i> − ${I}) = (<i>m</i> − <i>a</i>)/(<i>m</i> − <i>b</i>)`)} avec ${NW(`<i>a</i> = 1`)} et ${NW(`<i>b</i> = ${I}`)} : l’angle en M est droit, et M est sur le cercle de diamètre [AB]. Ici ${NW(`(<i>m</i> − 1)/(<i>m</i> − ${I}) = ${H(B17.r)}`)}, et le quotient de 2)a) vaut ${H(B17.q)}. Barème du sujet : 0,5.`}}},
+    apres:{html:`${NW(`${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub> = ${H(T.fromPolar(1,-6))}(0 − ${V('z')}<sub>2</sub>) = ${I}${V('z')}<sub>2</sub>`)}, donc ${NW(`${V('z')}<sub>3</sub> = (1 + ${I})${V('z')}<sub>2</sub> = (1 + ${I})²<i>m</i> = ${coefM(B24.coef.ok)}`)}. Et ${NW(`${V('z')}<sub>4</sub> = <i>km</i>`)}.`}}},
+{cle:'bac-2-b',beat:7,scene:'plan',d:1,set:PL({vue:'b24',pts:'b24b',pv:1,segs:'b24b',sub:`Figure tracée pour *m* = ${T.cn(B24.mR).x}`}),sujet:'un quotient sous forme algébrique',
+  text:[`Le second facteur : ${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>3</sub> − ${V('z')}<sub>2</sub>)`)} = ${NW('(2<i>im</i> − <i>m</i>)/(2<i>im</i> − <i>m</i> − <i>im</i>)')}.`,`On simplifie par <i>m</i> (<i>m</i> ≠ 0) : ${NW(`(${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))})`)}.`],
+  tex:[[String.raw`\dfrac{z_4-z_2}{z_4-z_1}=\dfrac{km-m-im}{km-m}=\dfrac{k-1-i}{k-1}`,`(${V('z')}<sub>4</sub> − ${V('z')}<sub>2</sub>)/(${V('z')}<sub>4</sub> − ${V('z')}<sub>1</sub>) = (<i>km</i> − <i>m</i> − <i>im</i>)/(<i>km</i> − <i>m</i>) = (<i>k</i> − 1 − ${I})/(<i>k</i> − 1)`]],
+  html:()=>enonce24('2'),
+  pari:{label:`${NW(`(${H(T.csub(T.C(0,2),B24.z1))})/(${H(T.csub(T.C(0,2),B24.z2))}) = ?`)}`,...VF([
+    [fracC(B24.f2),true,`Oui : on multiplie par le conjugué, puis on divise par ${NW(`|${H(T.csub(T.C(0,2),B24.z2))}|² = ${T.mod2Q(T.csub(T.C(0,2),B24.z2))[0]}`)}.`],
+    [H(B24.f2faux.sansDiv),false,`Tu as multiplié par le conjugué sans diviser par ${NW(`|${H(T.csub(T.C(0,2),B24.z2))}|² = ${T.mod2Q(T.csub(T.C(0,2),B24.z2))[0]}`)}.`,`Après avoir multiplié par le conjugué, par quoi divise-t-on ?`],
+    [fracC(B24.f2faux.renverse),false,`Tu as renversé la fraction : le dénominateur est ${H(T.csub(T.C(0,2),B24.z2))}, pas ${H(T.csub(T.C(0,2),B24.z1))}.`,`Quel nombre est au dénominateur : ${H(T.csub(T.C(0,2),B24.z2))} ou ${H(T.csub(T.C(0,2),B24.z1))} ?`]]),
+    apres:{tex:[[String.raw`\dfrac{(k-1-i)(3-i)}{2(k-1)}=\dfrac{(3k-4)-i(k+2)}{2(k-1)}`,`((<i>k</i> − 1 − ${I})(${H(B24.f2faux.sansDiv)}))/(2(<i>k</i> − 1)) = ((3<i>k</i> − 4) − ${I}(<i>k</i> + 2))/(2(<i>k</i> − 1))`]],html:'Barème du sujet : 0,75.'}}},
+{cle:'bac-2-c',beat:7,scene:'plan',d:1,set:PL({vue:'b24',pts:'b24c',pv:1,segs:'b24b',sub:`Figure tracée pour *m* = ${T.cn(B24.mR).x}`,circ:'b24'}),sujet:'ce que doit vérifier R pour quatre points cocycliques',
+  text:[`M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub> ne sont pas alignés : ${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>2</sub> − ${V('z')}<sub>1</sub>) = ${H(B24.NA)}`)} n’est pas réel.`],
+  tex:[[String.raw`R=\dfrac{(3k-4)-i(k+2)}{2(k-1)}`,`<i>R</i> = ((3<i>k</i> − 4) − ${I}(<i>k</i> + 2))/(2(<i>k</i> − 1))`]],
+  html:()=>enonce24('3'),
+  pari:{label:'Que doit vérifier R ?',...VF([
+    [`<i>R</i> réel`,true,`Oui : cocycliques ⇔ <i>R</i> réel, donc sa partie imaginaire, de numérateur −(<i>k</i> + 2), est nulle.`],
+    [`<i>R</i> imaginaire pur`,false,`Tu as confondu réel et imaginaire pur : deux angles égaux à π près donnent un quotient réel.`,`Cocycliques : deux angles égaux à π près. Quel nombre a pour argument 0 ou π ?`],
+    [`|<i>R</i>| = 1`,false,`Tu as lu le module à la place de l’argument : la cocyclicité se joue sur l’argument de <i>R</i>.`,`Le module compare des longueurs. Ici, on compare des angles : qui les porte ?`]]),
+    reveal:[{p:{pv:2},d:900},{p:{pv:3},d:1300}],
+    apres:{html:`<i>R</i> réel ⇔ <i>k</i> + 2 = 0 ⇔ <i>k</i> = ${fr(B24.k,0)} : c’est la valeur du sujet. Alors ${NW(`<i>R</i> = ${fracC(T.C(Q5(T.Rk(B24.k).x)))}`)}. Barème du sujet : 0,75.`}}},
 
 /* ===== 8. bilan ===== */
 {cle:'q1',beat:8,scene:'quiz',set:{qi:0,rv:0},sujet:'la cocyclicité sans exclure l’alignement',
@@ -342,7 +343,7 @@ const STEPS=[
     ['la condition « A, B, C non alignés » manque',true,`Oui : un quotient de quotients réel donne des points cocycliques ou alignés, il faut exclure l’alignement de A, B, C.`],
     ['le nombre devait être imaginaire pur',false,`Réel est le bon critère : la différence de deux angles égaux vaut 0 ou π, pas ${pi2}.`,`Deux angles égaux à π près : leur différence a pour mesure 0 ou π. Quel nombre a cet argument ?`],
     ['le nombre devait être de module 1',false,`Le critère porte sur l’argument : le module compare des longueurs, pas des angles.`,`Le module compare des longueurs ; ici, on compare des angles.`]]),
-    apres:{html:`Un quotient de quotients réel : les quatre points sont cocycliques ou alignés. On vérifie d’abord que A, B, C ne sont pas alignés, comme dans l’exemple du bac 2021 : P, D et Q forment un triangle rectangle, donc ne sont pas alignés.`}}},
+    apres:{html:`Un quotient de quotients réel : les quatre points sont cocycliques ou alignés. On vérifie d’abord que A, B, C ne sont pas alignés, comme dans l’exemple du bac 2024 (${NW(`(${V('z')}<sub>3</sub> − ${V('z')}<sub>1</sub>)/(${V('z')}<sub>2</sub> − ${V('z')}<sub>1</sub>) = ${H(B24.NA)}`)}).`}}},
 {cle:'q2',beat:8,scene:'quiz',set:{qi:1,rv:0},sujet:'un rapport d’homothétie complexe',
   text:[`Une copie : « ${NW(`${V('z')}′ − ${H(Q2.w)} = ${H(Q2.coef)}(${V('z')} − ${H(Q2.w)})`)} : c’est l’homothétie de centre ${NW(`Ω(${H(Q2.w)})`)} et de rapport ${H(Q2.coef)}. »`,{t:'Son erreur ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
@@ -368,9 +369,12 @@ const STEPS=[
   text:['Fin de la leçon « Nombres complexes : compléments SM ».'],html:()=>profileHTML()}
 ];
 
+/* le rationnel affiché pour R(−2) : 5/3 */
+function Q5(x){return T.Q(Math.round(x*3),3);}
 function rS(r){return T.rStr(r,'html');}
+function coefM(c){return (c.re[0][0]!==0&&c.im[0][0]!==0?`(${H(c)})`:H(c))+'<i>m</i>';}
 
-/* l'énoncé cité du sujet SM 2021 (exercice 2, questions 2 et 3) et celui du sujet SM 2017 (exercice 2, partie 2) : mot pour mot */
+/* l'énoncé cité du sujet SM 2021 (exercice 2, questions 2 et 3) et celui du sujet SM 2024 rattrapage : mot pour mot */
 const MB=(tex,alt)=>`<span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span>`;
 const enBloc=l=>l.startsWith('<span class="m"')?l:`<p>${ctx.ty(l)}</p>`;
 const Mn=(t,a)=>NW(M(t,a));
@@ -386,18 +390,13 @@ function enonce21(){
     `<b>b)</b> (0,5) Montrer que les points K, P, Q et D sont cocycliques.`,
     `<span class="note-fig">Figure : tracée pour ${NW(`<i>a</i> = ${H(B21.a)}`)}, ${NW(`<i>b</i> = ${H(B21.b)}`)}, ${NW(`<i>c</i> = ${H(B21.c)}`)} ; le sujet n’en donne pas.</span>`].map(enBloc).join('')}</div>`;
 }
-function enonce17(q){
-  const tete=[`Soit <i>m</i> un nombre complexe <b>non nul</b>.`,
-    `<b>Partie 2 :</b> Le plan complexe est rapporté à un repère orthonormé direct ${Mn('(O,\\vec{e_1},\\vec{e_2})','(O, <i>e</i><sub>1</sub>, <i>e</i><sub>2</sub>)')}`,
-    `On suppose que : ${Mn('m \\in \\mathbb{C} \\setminus \\{0,1,i\\}','<i>m</i> ∈ ℂ ∖ {0, 1, <i>i</i>}')} et on pose : ${Mn('z_1 = \\dfrac{1+i}{2}(m+1)','<i>z</i><sub>1</sub> = ((1 + <i>i</i>)/2)(<i>m</i> + 1)')} et ${Mn('z_2 = \\dfrac{1-i}{2}(m+i)','<i>z</i><sub>2</sub> = ((1 − <i>i</i>)/2)(<i>m</i> + <i>i</i>)')}`,
-    `On considère les points A, B, M, M<sub>1</sub> et M<sub>2</sub> d’affixes respectifs 1, <i>i</i>, <i>m</i>, <i>z</i><sub>1</sub> et <i>z</i><sub>2</sub>`];
-  const Qs={1:[`<b>1)</b> <b>a)</b> (0,25) Vérifier que : ${Mn('z_1 = iz_2 + 1','<i>z</i><sub>1</sub> = <i>iz</i><sub>2</sub> + 1')}`,
-      `<b>b)</b> (0,5) Montrer que M<sub>1</sub> est l’image de M<sub>2</sub> par la rotation de centre le point Ω d’affixe ${Mn('\\omega = \\dfrac{1+i}{2}','ω = (1 + <i>i</i>)/2')} et d’angle de mesure ${Mn('\\dfrac{\\pi}{2}','π/2')}`],
-    3:[`<b>2)</b> <b>a)</b> (0,5) Vérifier que : ${Mn('\\dfrac{z_2-m}{z_1-m} = i\\,\\dfrac{m-1}{m-i}','(<i>z</i><sub>2</sub> − <i>m</i>)/(<i>z</i><sub>1</sub> − <i>m</i>) = <i>i</i>(<i>m</i> − 1)/(<i>m</i> − <i>i</i>)')}`,
-      `<b>b)</b> (0,5) Montrer que si les points M, M<sub>1</sub> et M<sub>2</sub> sont alignés alors M appartient au cercle (Γ) de diamètre [AB]`]};
-  const mm=`${NW(`<i>m</i> = ${fr(T.cn(B17.m).x,1)} + ${fr(T.cn(B17.m).y,1)}<i>i</i>`)}`;
-  const note=`<span class="note-fig">Figure : tracée pour ${mm}${q==='3'?', pour lequel M, M<sub>1</sub> et M<sub>2</sub> sont alignés':''} ; le sujet n’en donne pas.</span>`;
-  return `<div class="lg-copie lg-enonce">${[...tete,...Qs[q],note].map(enBloc).join('')}</div>`;
+function enonce24(q){
+  const tete=[`<b>Partie II</b> — <i>m</i> ∈ ℂ*. On pose ${Mn('z_1=m','<i>z</i><sub>1</sub> = <i>m</i>')} et ${Mn('z_2=m(1+i)','<i>z</i><sub>2</sub> = <i>m</i>(1 + <i>i</i>)')}. Soit M<sub>1</sub> le point d’affixe <i>z</i><sub>1</sub>, M<sub>2</sub> le point d’affixe <i>z</i><sub>2</sub>, M<sub>3</sub>(<i>z</i><sub>3</sub>) l’image du point O par la rotation de centre M<sub>2</sub> et d’angle ${Mn('\\left(-\\dfrac{\\pi}{2}\\right)','(−π/2)')}, et M<sub>4</sub>(<i>z</i><sub>4</sub>) l’image du point M<sub>1</sub> par l’homothétie de centre O et de rapport <i>k</i> ${Mn('\\left(k\\in\\mathbb{R}^*-\\{1\\}\\right)','(<i>k</i> ∈ ℝ* − {1})')}`];
+  const Qs={1:`<b>1)</b> (0,75) Calculer <i>z</i><sub>3</sub> en fonction de <i>m</i> et <i>z</i><sub>4</sub> en fonction de <i>m</i> et <i>k</i>`,
+    2:`<b>2)</b> (0,75) Donner la forme algébrique de ${Mn('\\dfrac{z_4-z_2}{z_4-z_1}\\times\\dfrac{z_3-z_1}{z_3-z_2}','(<i>z</i><sub>4</sub> − <i>z</i><sub>2</sub>)/(<i>z</i><sub>4</sub> − <i>z</i><sub>1</sub>) × (<i>z</i><sub>3</sub> − <i>z</i><sub>1</sub>)/(<i>z</i><sub>3</sub> − <i>z</i><sub>2</sub>)')}`,
+    3:`<b>3)</b> (0,75) En déduire que les points M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub> et M<sub>4</sub> sont cocycliques si et seulement si ${Mn('k=-2','<i>k</i> = −2')}`};
+  const note=`<span class="note-fig">Figure : tracée pour ${NW(`<i>m</i> = ${T.cn(B24.mR).x}`)} ; le sujet n’en donne pas.</span>`;
+  return `<div class="lg-copie lg-enonce">${[...tete,Qs[q],note].map(enBloc).join('')}</div>`;
 }
 // une inégalité ne commence jamais une ligne : espace insécable devant < et > (le noyau soude déjà =, ≤, ≥…, mais pas < et >)
 const insec=s=>typeof s==='string'?s.replace(/ (&lt;|&gt;|>|<) (?=\S)/g,' $1 ').replace(/ ([<>]) (?=\S)/g,' $1 '):s;

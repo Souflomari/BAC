@@ -407,15 +407,3 @@ Base : e382b1f. Commits : 2e35136 (texte de la vérification) et celui de la cor
 Contrôles (build refait, port 4823) : pilotes-parcours 1280 et 390 : aucun défaut ; pilotes-fuites 0 (plafond 0) ; pilotes-regles tenues ; pilotes-exercices (1000 tirages par gabarit) 0 défaut ; pilotes-exercices-captures 390 : 0 défaut mesuré ; token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue --strict (0 écart), typo-française : verts.
 
 Non vérifié : thème sombre à 1280 et clair à 390 ; mouvement image par image ; rétroactions des leurres vues seulement dans le code.
-
-## Remplacement de l'exemple du sas par SM 2017
-
-Branche `lecon-complexes-4-sm2017`, départ d74b78e. Raison : la branche est publiée sur l'aperçu, et un sujet du sas (SM 2024 rattrapage) ne doit pas l'être avant la passe du 27 août. Le repli du plan §7.2 est appliqué : SM 2017, session normale, exercice 2, partie 2, fichier vérifié `docs/sujets/maths/nombres-complexes-2.md` (l. 259-290). Énoncé copié mot pour mot (partie 1 omise, 2.c non citée), figure tracée pour m = −0,2 + 0,6 i (M, M₁, M₂ alignés, M sur le cercle de diamètre [AB]).
-
-- `bac-2` : « Que vérifie ω ? » ✓ ω(1 − i) = 1 ; ✗ ω(1 + i) = 1 (sens) ; ✗ ω(1 − i) = −1 (signe du terme constant).
-- `bac-2-b` : « L'égalité qui traduit 1)b) ? » ✓ z₁ − ω = i(z₂ − ω) ; ✗ z₂ − ω = i(z₁ − ω) (image et antécédent) ; ✗ z₁ − ω = −i(z₂ − ω) (sens).
-- `bac-2-c` : 2)b), « L'alignement se traduit par » ✓ i(m − 1)/(m − i) réel ; ✗ imaginaire pur (+k1) ; ✗ de module 1 (I-mlect).
-- Catalogue et spec régénérés (`cx4.quotient-conjugue-module` et `cx4.fraction-renversee` retirées : plus aucune étape). Plan : §4, §7.2 (version SM 2024 r gardée en §7.2 bis), §9.1, §9.3, §10 décision 3. `q1` ne cite plus le bac 2024.
-- Contrôles : build, pilotes-parcours 1280 et 390, fuites et fuites-écran (0, plafond 0), règles, exercices, captures d'exercices 390, token, contraste, syntaxe, tsc, catalogue strict, typographie : verts.
-- Défaut trouvé en route : e^{iπ/4} écrit au lieu de e^{iπ/2} (unité kπ/12), corrigé.
-- Non vérifié : mouvement image par image, bandes de révélation ; thème sombre à 1280 et clair à 390 ; le gabarit d'exercice G4 du plan cite encore la « forme SM 2024 rattrapage » (aucun texte affiché).

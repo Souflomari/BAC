@@ -14,9 +14,9 @@
  *     exercice 2, questions 2) et 3) (statut vérifié) ; 2022, I.1 (« Vérifier que : j³ = 1 et 1 + j + j² = 0 ») ; 2023,
  *     exercice 3, 1)d) et 3)a) (u = (√6 − √2)e^{iπ/12}, O, A₀ et A_n alignés ; le symbole de N est « à confirmer » dans la
  *     note de lecture : le texte cité écrit « entier naturel » en toutes lettres).
- *  2. [V] docs/sujets/maths/nombres-complexes-2.md : Sciences mathématiques, 2017, session normale, exercice 2, partie 2
- *     (statut vérifié, l. 259-290) : le repli prévu au §7.2 du plan, pris parce que la branche est publiée sur l'aperçu et
- *     qu'un sujet du sas (SM 2024 rattrapage) ne doit pas l'être avant la passe du 27 août.
+ *  2. [V] docs/sujets/_incoming/maths-sm-2024-r.md : Sciences mathématiques, 2024, session de rattrapage, exercice 3,
+ *     partie II (statut « vérifié », conversion en banque `bk-2024-r-x3` ; le fichier n'a pas encore passé la règle du
+ *     2026-08-27 : plan §9.3 point 1, décision 3).
  *  3. À vérifier, NON affiché : Gauss et le polygone à 17 côtés (fiche de mot masquée), la classe où l'angle orienté « à π
  *     près » est enseigné (plan §9.3 point 6), les corrigés officiels des sujets (aucun lu).
  * Capacités du cadre 2025 : docs/referentiel/maths-sm.yaml (2.2.1 à 2.2.4, 2.2.7 à 2.2.10).
@@ -334,34 +334,35 @@ B21.c2 = cscal(Q(1, 2), cadd(B21.p, B21.q));                                    
 B21.r2 = dist(B21.p, B21.q) / 2;
 check(presque(dist(B21.d, B21.c2), B21.r2) && presque(dist(B21.k, B21.c2), B21.r2) && presque(B21.r2, Math.sqrt(26) / 2), "bac 2021 : D et K sur le cercle de diamètre [PQ]");
 check(ceq(B21.d, C(0)) && B21.d.re[0][0] === 0, "bac 2021 : D est l'origine");
-/**
- * SM 2017, session normale, exercice 2, partie 2 (docs/sujets/maths/nombres-complexes-2.md, statut vérifié) : A(1), B(i),
- * z₁ = (1 + i)(m + 1)/2, z₂ = (1 − i)(m + i)/2, ω = (1 + i)/2. La figure est tracée pour m = −0,2 + 0,6 i : un m hors de
- * {0, 1, i} pour lequel M, M₁, M₂ sont alignés, donc M est sur le cercle (Γ) de diamètre [AB] (2.b).
- */
-export const B17 = { m: C(Q(-1, 5), Q(3, 5)), A: C(1), B: ci, w: C(Q(1, 2), Q(1, 2)) };
-B17.z1 = cmul(C(Q(1, 2), Q(1, 2)), cadd(B17.m, C(1)));
-B17.z2 = cmul(C(Q(1, 2), Q(-1, 2)), cadd(B17.m, ci));
-check(ceq(B17.z1, cadd(cmul(ci, B17.z2), C(1))), "bac 2017 : z₁ = iz₂ + 1");
-check(ceq(B17.z1, C(Q(1, 10), Q(7, 10))) && ceq(B17.z2, C(Q(7, 10), Q(9, 10))), "bac 2017 : z₁ = 0,1 + 0,7 i, z₂ = 0,7 + 0,9 i pour m = −0,2 + 0,6 i");
-/** 1)b) : le point fixe, puis la rotation */
-B17.fixe = { ok: cmul(B17.w, csub(C(1), ci)), sens: cmul(B17.w, cadd(C(1), ci)) };   // ω(1 − i), ω(1 + i)
-check(ceq(B17.w, cadd(cmul(ci, B17.w), C(1))) && ceq(B17.fixe.ok, C(1)), "bac 2017 : ω = iω + 1, donc ω(1 − i) = 1");
-check(ceq(B17.fixe.sens, ci) && !ceq(B17.fixe.sens, C(1)), "bac 2017 : le leurre ω(1 + i) = 1 donne i ≠ 1");
-check(!ceq(B17.fixe.ok, C(-1)), "bac 2017 : le leurre ω(1 − i) = −1 donne 1 ≠ −1");
-check(ceq(csub(B17.z1, B17.w), cmul(ci, csub(B17.z2, B17.w))), "bac 2017 : z₁ − ω = i(z₂ − ω)");
-check(!ceq(csub(B17.z2, B17.w), cmul(ci, csub(B17.z1, B17.w))) && !ceq(csub(B17.z1, B17.w), cmul(cneg(ci), csub(B17.z2, B17.w))), "bac 2017 : les leurres z₂ − ω = i(z₁ − ω) et z₁ − ω = −i(z₂ − ω) sont faux pour ce m");
-check(ceq(csub(B17.z1, B17.w), C(Q(-2, 5), Q(1, 5))) && ceq(csub(B17.z2, B17.w), C(Q(1, 5), Q(2, 5))), "bac 2017 : z₁ − ω et z₂ − ω");
-/** 2)a) et 2)b) : le quotient, l'alignement, le cercle */
-B17.q = cdiv(csub(B17.z2, B17.m), csub(B17.z1, B17.m));                          // 3, réel : M, M₁, M₂ alignés
-B17.r = cdiv(csub(B17.m, B17.A), csub(B17.m, B17.B));                            // (m − 1)/(m − i) = −3i
-check(ceq(B17.q, C(3)) && ceq(B17.r, C(0, -3)) && ceq(B17.q, cmul(ci, B17.r)), "bac 2017 : (z₂ − m)/(z₁ − m) = 3 = i(m − 1)/(m − i), (m − 1)/(m − i) = −3i");
-check(cim(B17.q) === 0 && cim(B17.r) !== 0 && cre(B17.r) === 0 && !presque(mod(B17.r), 1), "bac 2017 : le quotient est réel, (m − 1)/(m − i) imaginaire pur de module 3 ≠ 1");
-B17.cercle = { c: B17.w, r: Math.SQRT2 / 2 };
-check(presque(dist(B17.m, B17.cercle.c), B17.cercle.r) && presque(dist(B17.A, B17.cercle.c), B17.cercle.r) && presque(dist(B17.B, B17.cercle.c), B17.cercle.r), "bac 2017 : A, B et M sur le cercle de centre ω et de rayon √2/2");
-check(!ceq(B17.m, C(0)) && !ceq(B17.m, C(1)) && !ceq(B17.m, ci), "bac 2017 : m hors de {0, 1, i}");
-/** la figure : m écrit en décimal, pour l'écran */
-B17.mTxt = `${fr(cn(B17.m).x, 1)} + ${fr(cn(B17.m).y, 1)} *i*`;
+/** SM 2024 rattrapage, exercice 3, partie II : m = 1 pour la figure, k = −2 */
+export const B24 = { m: C(1), k: -2, mR: C(1) };
+B24.z1 = B24.m; B24.z2 = cmul(C(1, 1), B24.m);
+B24.z3 = cadd(B24.z2, cmul(fromPolar(1, -6), csub(C(0), B24.z2)));              // rotation de centre M₂, d'angle −π/2, de O
+B24.z4 = cscal(B24.k, B24.m);
+B24.coef = { ok: C(0, 2), sens: C(2), const: C(-1, 1) };                        // z₃ = 2im, 2m, (−1 + i)m
+B24.faux = { sens: cadd(B24.z2, cmul(fromPolar(1, 6), csub(C(0), B24.z2))), const: cmul(ci, B24.z2) };
+check(ceq(B24.z2, C(1, 1)) && ceq(B24.z3, C(0, 2)) && ceq(B24.z3, cmul(B24.coef.ok, B24.m)) && ceq(B24.z4, C(-2)), "bac 2024 : z₂ = (1 + i)m, z₃ = 2im, z₄ = km");
+check(ceq(B24.faux.sens, C(2)) && ceq(B24.faux.const, C(-1, 1)) && ceq(B24.faux.sens, cmul(B24.coef.sens, B24.m)) && ceq(B24.faux.const, cmul(B24.coef.const, B24.m)), "bac 2024 : les leurres 2m et (−1 + i)m");
+B24.f2 = cdiv(csub(C(0, 2), B24.z1), csub(C(0, 2), B24.z2));                    // (2i − 1)/(i − 1) = (3 − i)/2
+B24.f2faux = { sansDiv: cmul(csub(C(0, 2), B24.z1), cconj(csub(C(0, 2), B24.z2))), renverse: cdiv(csub(C(0, 2), B24.z2), csub(C(0, 2), B24.z1)) };
+check(ceq(B24.f2, C(Q(3, 2), Q(-1, 2))) && ceq(B24.f2faux.sansDiv, C(3, -1)) && ceq(B24.f2faux.renverse, C(Q(3, 5), Q(1, 5))), "bac 2024 : (3 − i)/2, 3 − i, (3 + i)/5");
+/** R(k) = ((3k − 4) − i(k + 2))/(2(k − 1)) : le produit du sujet, en k réel (≠ 1) */
+export const Rk = (k) => { const a = [(k - 1), -1], b = [3 / 2, -1 / 2], den = k - 1; const r = [(a[0] * b[0] - a[1] * b[1]) / den, (a[0] * b[1] + a[1] * b[0]) / den]; return { x: r[0], y: r[1] }; };
+check([-2, 0.5, 3].every((k) => presque(Rk(k).x, (3 * k - 4) / (2 * (k - 1))) && presque(Rk(k).y, -(k + 2) / (2 * (k - 1)))), "bac 2024 : R(k) = ((3k − 4) − i(k + 2))/(2(k − 1))");
+check(presque(Rk(-2).y, 0) && presque(Rk(-2).x, 5 / 3) && presque(Rk(4 / 3).x, 0) && !presque(Rk(-2).x ** 2 + Rk(-2).y ** 2, 1), "bac 2024 : R réel ⇔ k = −2, R(−2) = 5/3, imaginaire pur en 4/3, |R(−2)| ≠ 1");
+B24.NA = cdiv(csub(C(0, 2), B24.z1), csub(B24.z2, B24.z1));                      // (z₃ − z₁)/(z₂ − z₁) = 2 + i
+check(ceq(B24.NA, C(2, 1)) && cim(B24.NA) !== 0, "bac 2024 : M₁, M₂, M₃ non alignés (2 + i)");
+/** le cercle par trois points, et le test du quatrième (numérique) */
+export function cercle3(a, b, c) {
+  a = cn(a); b = cn(b); c = cn(c);
+  const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+  const ux = ((a.x ** 2 + a.y ** 2) * (b.y - c.y) + (b.x ** 2 + b.y ** 2) * (c.y - a.y) + (c.x ** 2 + c.y ** 2) * (a.y - b.y)) / d;
+  const uy = ((a.x ** 2 + a.y ** 2) * (c.x - b.x) + (b.x ** 2 + b.y ** 2) * (a.x - c.x) + (c.x ** 2 + c.y ** 2) * (b.x - a.x)) / d;
+  return { c: { x: ux, y: uy }, r: Math.hypot(a.x - ux, a.y - uy) };
+}
+B24.cercle = cercle3(B24.z1, B24.z2, B24.z3);
+check(presque(B24.cercle.c.x, -0.5) && presque(B24.cercle.c.y, 0.5) && presque(B24.cercle.r, Math.sqrt(10) / 2) && presque(dist(B24.z4, B24.cercle.c), B24.cercle.r), "bac 2024 : k = −2, les quatre points sur le cercle de centre −½ + ½i, de rayon √10/2");
+check(!presque(dist(cscal(3, B24.m), B24.cercle.c), B24.cercle.r), "bac 2024 : k = 3 ne convient pas");
 
 /* ---------- partie 8 : le bilan ---------- */
 export const Q1 = { rap: 2 };                                                   // la copie : le quotient de quotients vaut 2, réel
@@ -396,7 +397,7 @@ export const VUES = {
   med: { x0: -3.5, x1: 5.5, y0: -3.2, y1: 3.4 },
   bar: { x0: -1.2, x1: 5.2, y0: -1.2, y1: 3.2 },
   b21: { x0: -3, x1: 4.5, y0: -1, y1: 6.5 },
-  b17: { x0: -0.8, x1: 1.8, y0: -0.5, y1: 1.5 },
+  b24: { x0: -2.6, x1: 1.8, y0: -1.4, y1: 2.6 },
 };
 const e = (k, mode = "svg") => expStr(k, mode);
 const P = (z, nom = "", g = 1, pos = "r") => ({ z, nom, g, pos });
@@ -426,8 +427,9 @@ export const PTS = {
   b21a: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur")],
   b21b: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 2, "ur"), P(B21.p, "*P*", 2, "ul"), P(B21.q, "*Q*", 2, "ur")],
   b21c: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 1, "ur"), P(B21.p, "*P*", 1, "ul"), P(B21.q, "*Q*", 1, "ur"), P(B21.k, "*K*", 2, "ur")],
-  b17a: [P(B17.w, "Ω", 1, "dl"), P(B17.z1, "*M*_{1}", 1, "ur"), P(B17.z2, "*M*_{2}", 1, "ur")],
-  b17c: [P(B17.A, "*A*", 1, "dr"), P(B17.B, "*B*", 1, "ur"), P(B17.m, "*M*", 1, "ul"), P(B17.z1, "*M*_{1}", 1, "ur"), P(B17.z2, "*M*_{2}", 1, "ur")],
+  b24a: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur")],
+  b24b: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur")],
+  b24c: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur"), P(B24.z4, "*M*_{4}", 2, "dl")],
 };
 NS.forEach((n) => { PTS[`r${n}`] = polyPts(n); });
 /** les segments : { a, b, g, cls, dash, fl } */
@@ -449,8 +451,8 @@ export const SEGS = {
   b21a: [{ a: B21.a, b: B21.b, g: 1, cls: "k-ink" }, { a: B21.b, b: B21.c, g: 1, cls: "k-ink" }, { a: B21.c, b: B21.a, g: 1, cls: "k-ink" }],
   b21b: [{ a: B21.a, b: B21.b, g: 1, cls: "k-dim" }, { a: B21.b, b: B21.c, g: 1, cls: "k-dim" }, { a: B21.c, b: B21.a, g: 1, cls: "k-dim" }, { a: B21.p, b: B21.d, g: 2, cls: "k-ink" }, { a: B21.d, b: B21.q, g: 2, cls: "k-ink" }, { a: B21.p, b: B21.q, g: 2, cls: "k-ink" }],
   b21c: [{ a: B21.a, b: B21.b, g: 1, cls: "k-dim" }, { a: B21.b, b: B21.c, g: 1, cls: "k-dim" }, { a: B21.c, b: B21.a, g: 1, cls: "k-dim" }, { a: B21.p, b: B21.d, g: 1, cls: "k-ink" }, { a: B21.d, b: B21.q, g: 1, cls: "k-ink" }, { a: B21.p, b: B21.q, g: 1, cls: "k-ink" }],
-  b17a: [{ a: B17.w, b: B17.z2, g: 2, cls: "k-dim" }, { a: B17.w, b: B17.z1, g: 2, cls: "k-dim" }],
-  b17c: [{ a: B17.m, b: B17.z2, g: 1, cls: "k-ink" }, { a: B17.m, b: B17.A, g: 2, cls: "k-dim", dash: "5 6" }, { a: B17.m, b: B17.B, g: 2, cls: "k-dim", dash: "5 6" }],
+  b24a: [{ a: C(0), b: B24.z1, g: 1, cls: "k-dim" }, { a: C(0), b: B24.z2, g: 1, cls: "k-dim" }],
+  b24b: [{ a: C(0), b: B24.z1, g: 1, cls: "k-dim" }, { a: C(0), b: B24.z2, g: 1, cls: "k-dim" }, { a: B24.z2, b: B24.z3, g: 1, cls: "k-dim" }],
 };
 NS.forEach((n) => { SEGS[`r${n}`] = polySegs(n, 1); });
 /** les droites : { l: { a, b, c } en fractions, g, tag, dash } : a x + b y = c */
@@ -464,7 +466,7 @@ export const CIRCS = {
   ad: [{ c: AD.c, r: AD.r, g: 5 }],
   cc: [{ c: C(1), r: 2, g: 3 }],
   b21: [{ c: B21.c2, r: B21.r2, g: 3 }],
-  b17: [{ c: B17.cercle.c, r: B17.cercle.r, g: 2 }],
+  b24: [{ c: B24.cercle.c, r: B24.cercle.r, g: 3 }],
 };
 /**
  * les arcs d'angle et les équerres : { c, r, a0, a1, g, l, lr, fl, eq } ; r en unités du plan ; g absent : l'arc suit `ar`
@@ -481,7 +483,6 @@ export const ARCS = {
   cc: [CC.C, CC.D].map((p, i) => arcTo(p, CC.arcs[i][0], CC.arcs[i][1], { r: 0.8, l: piS([1, 4]), lr: 1.15, g: 2 })),
   b21d: [arcTo(B21.d, 0, 0, { eq: 1, a0: Math.atan2(cn(B21.p).y - cn(B21.d).y, cn(B21.p).x - cn(B21.d).x), a1: Math.atan2(cn(B21.q).y - cn(B21.d).y, cn(B21.q).x - cn(B21.d).x), g: 1 })],
   b21: [arcTo(B21.d, 0, 0, { eq: 1, a0: Math.atan2(cn(B21.p).y - cn(B21.d).y, cn(B21.p).x - cn(B21.d).x), a1: Math.atan2(cn(B21.q).y - cn(B21.d).y, cn(B21.q).x - cn(B21.d).x), g: 3 })],
-  b17: [arcTo(B17.m, 0, 0, { eq: 1, a0: Math.atan2(cn(B17.A).y - cn(B17.m).y, cn(B17.A).x - cn(B17.m).x), a1: Math.atan2(cn(B17.B).y - cn(B17.m).y, cn(B17.B).x - cn(B17.m).x), g: 2 })],
 };
 /**
  * les gestes : un point (ou deux) qui tourne autour d'un centre, d'un angle et d'un rapport donnés ; u va de 0 à la
@@ -496,11 +497,11 @@ export const ROTS = {
   ct: { rad: true, movers: [mover(C(0), [geste(CT.w, PI / 2)], { l1: "*O*″" })] },
   ch: { rad: true, movers: [mover(CH.Mz, [geste(CH.w, CH.arg * PI / 12, CH.rap)], { l1: "" })] },
   cp: { rad: true, movers: [mover(CP.B, [geste(CP.P, PI / 2)], { l1: "" })] },
-  b17: { rad: true, movers: [mover(B17.z2, [geste(B17.w, PI / 2)], { l1: "", lp: "ul" })] },
+  b24: { rad: true, movers: [mover(C(0), [geste(B24.z2, -PI / 2)], { l1: "*M*_{3}", lp: "u" })] },
 };
 check(cpres(ROTS.rr.movers[0].P[1], C(0)) && cpres(ROTS.rr.movers[0].P[2], RR.v) && cpres(ROTS.rr.movers[1].P[1], RR.A1) && cpres(ROTS.rr.movers[1].P[2], RR.A2), "scène : O → O → 1 + √3 i ; A → 1 + √3 i → 3 + √3 i");
 check(cpres(ROTS.cr0.movers[0].P[1], CR.M1) && cpres(ROTS.cr0.movers[0].P[2], CR.M2), "scène : M → 2i → 4i");
-check(cpres(ROTS.ct.movers[0].P[1], C(2)) && cpres(ROTS.ch.movers[0].P[1], CH.M2) && cpres(ROTS.cp.movers[0].P[1], CP.A) && cpres(ROTS.b17.movers[0].P[1], B17.z1), "scène : les images des gestes");
+check(cpres(ROTS.ct.movers[0].P[1], C(2)) && cpres(ROTS.ch.movers[0].P[1], CH.M2) && cpres(ROTS.cp.movers[0].P[1], CP.A) && cpres(ROTS.b24.movers[0].P[1], B24.z3), "scène : les images des gestes");
 export const NOTES = { cp: `*PA* = *PB* = ${dist(CP.A, CP.P)}` };
 check(dist(CP.A, CP.P) === 2, "scène : PA = PB = 2");
 /** le curseur : la lecture « n = 6 : 6 points » (aucun angle, aucune formule) */

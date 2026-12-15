@@ -19,8 +19,8 @@
  * les solutions ; `moitie`, `moitie-signe`, `transformation` n'ont ni losange, ni diagonale, ni arc ; `difference` n'a ni
  * corde ni équerre ; `rappel` vide le cercle ; `retour` n'a ni spirale ni droite ; `composee-rot` ne place pas les images ;
  * `composee-trans` ne marque pas le centre ; `centre-deux-points` ne place pas P ; `angle-droit` n'a ni M ni cercle ;
- * `cocyclique` n'a ni arc ni cercle ; `barycentre` ne place pas G ; `bac-2` ne trace aucun rayon ; `bac-2-b` ne fait pas tourner M₂ ;
- * `bac-2-c` ne trace ni le cercle ni l'angle droit.
+ * `cocyclique` n'a ni arc ni cercle ; `barycentre` ne place pas G ; `bac-2` ne place pas M₃ ; `bac-2-c` ne place pas M₄ et
+ * ne trace pas le cercle.
  */
 import { cnum, VUES, PTS, SEGS, LINES, CIRCS, ARCS, ROTS, SPIR, NOTES } from "./complexes-4-outils";
 
