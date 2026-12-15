@@ -17,6 +17,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "acides-bases": "État d’équilibre, acides et bases",
   "expression-genetique": "Du gène à la protéine",
   meiose: "La méiose, la fécondation et les brassages",
+  "mitose-adn": "L’information génétique : mitose, ADN, réplication",
   transmission: "Les lois de la transmission des caractères",
   limites: "Les limites",
   "evolution-spontanee": "Évolution spontanée d’un système chimique",
@@ -28,6 +29,12 @@ export const TITRES_LECONS: Record<string, string> = {
   "equations-differentielles": "Équations différentielles",
   "ondes-progressives": "Les ondes mécaniques progressives",
   "ondes-periodiques": "Les ondes mécaniques progressives périodiques",
+  modulation: "Ondes électromagnétiques et modulation d’amplitude",
+  "rlc-force": "Circuit RLC en régime forcé",
+  reciproque: "Fonction réciproque, Rolle et accroissements finis",
+  "genetique-populations": "Génétique des populations",
+  "ln-fonction": "La fonction logarithme népérien : étude et limites",
+  lumiere: "Propagation d’une onde lumineuse",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;

@@ -330,21 +330,21 @@ const STEPS=[
 
 /* ===== 9. bilan ===== */
 {cle:'q1',beat:9,scene:'quiz',set:{qi:0,rv:0},sujet:'le sommet d’un triangle rectangle',
-  text:[`Une copie : « (<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>) = ${h(T.Q1.q)}, donc le triangle ABC est rectangle. »`,{t:'Que lui manque-t-il ?',fort:true}],
+  text:[`Une copie : « (<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>) = ${h(T.Q1.q)}, donc le triangle ABC est rectangle. »`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
-    ['le sommet : l’angle droit est en A',true,`Oui : l’argument de (<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>) est l’angle ${M('(\\overrightarrow{AB},\\overrightarrow{AC})','(AB⃗, AC⃗)')}, de sommet A : ${h(T.Q1.q)} est imaginaire pur, donc rectangle en A.`],
-    ['rien : le mot « rectangle » suffit',false,`Un triangle a trois sommets : « rectangle » sans le sommet ne dit pas où est l’angle droit.`,`Le quotient part du sommet A : dans quel angle l’argument se lit-il ?`],
-    [`« isocèle » : |${h(T.Q1.q)}| donne AB = AC`,false,`|${h(T.Q1.q)}| = ${T.Q1.m} : AC = ${T.Q1.m}AB, le triangle n’est pas isocèle. Le module du quotient vaut AC/AB.`,`Que vaut le module de ${h(T.Q1.q)} : 1 ou autre chose ?`]]),
+    ['il manque le sommet : l’angle droit est en A',true,`Oui : l’argument de (<i>c</i> − <i>a</i>)/(<i>b</i> − <i>a</i>) est l’angle ${M('(\\overrightarrow{AB},\\overrightarrow{AC})','(AB⃗, AC⃗)')}, de sommet A : ${h(T.Q1.q)} est imaginaire pur, donc rectangle en A.`],
+    ['rien ne manque : le mot « rectangle » suffit',false,`Un triangle a trois sommets : « rectangle » sans le sommet ne dit pas où est l’angle droit.`,`Le quotient part du sommet A : dans quel angle l’argument se lit-il ?`],
+    [`il manque « isocèle » : |${h(T.Q1.q)}| donne AB = AC`,false,`|${h(T.Q1.q)}| = ${T.Q1.m} : AC = ${T.Q1.m}AB, le triangle n’est pas isocèle. Le module du quotient vaut AC/AB.`,`Que vaut le module de ${h(T.Q1.q)} : 1 ou autre chose ?`]]),
     apres:{html:`|${h(T.Q1.q)}| = ${T.Q1.m} : AC = ${T.Q1.m}AB, il n’est pas isocèle.`}}},
 {cle:'q2',beat:9,scene:'quiz',set:{qi:1,rv:0},sujet:'le centre d’une rotation',
-  text:[`Une copie : « ${ZP} = ${I}${Z} + ${h(T.Q2.b)} est la rotation de centre O et d’angle ${AH(T.argK(T.Q2.a))}. »`,{t:'Son erreur ?',fort:true}],
+  text:[`Une copie : « ${ZP} = ${I}${Z} + ${h(T.Q2.b)} est la rotation de centre O et d’angle ${AH(T.argK(T.Q2.a))}. »`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`le centre : c’est le point d’affixe ${h(T.Q2.om)}`,true,`Oui : le centre est le point fixe, ω = ${h(T.Q2.b)}/(1 − ${I}) = ${h(T.Q2.om)}.`],
     [`le centre : c’est le point d’affixe ${h(T.Q2.b)}`,false,`Tu as lu le centre sur <i>b</i>. Le point fixe vérifie ω = ${I}ω + <i>b</i>, pas ω = <i>b</i>.`,`Remplace ω par ${h(T.Q2.b)} dans ${I}ω + ${h(T.Q2.b)} : retrouves-tu ${h(T.Q2.b)} ?`],
-    [`aucune : ${ZP} = ${I}${Z} + ${h(T.Q2.b)} tourne autour de O`,false,`Une rotation de centre O s’écrit ${ZP} = <i>az</i>, sans terme constant. Ici, le centre est le point fixe, pas O.`,`Le point O est-il fixe ? Calcule ${ZP} pour ${Z} = 0.`]]),
+    [`aucune erreur : ${ZP} = ${I}${Z} + ${h(T.Q2.b)} tourne autour de O`,false,`Une rotation de centre O s’écrit ${ZP} = <i>az</i>, sans terme constant. Ici, le centre est le point fixe, pas O.`,`Le point O est-il fixe ? Calcule ${ZP} pour ${Z} = 0.`]]),
     apres:{html:`ω = ${h(T.Q2.b)}/(1 − ${I}) = ${h(T.Q2.om)}.`}}},
 {cle:'q3',beat:9,scene:'quiz',set:{qi:2,rv:0},sujet:'une forme trigonométrique exige r > 0',
-  text:[`Une copie : « ${Z} = ${fr(T.Q3.r,0)}(cos ${T.piQ(T.Q3.al)} + ${I} sin ${T.piQ(T.Q3.al)}) : c’est une forme trigonométrique, de module ${fr(T.Q3.r,0)} et d’argument ${T.piQ(T.Q3.al)}. »`,{t:'Son erreur ?',fort:true}],
+  text:[`Une copie : « ${Z} = ${fr(T.Q3.r,0)}(cos ${T.piQ(T.Q3.al)} + ${I} sin ${T.piQ(T.Q3.al)}) : c’est une forme trigonométrique, de module ${fr(T.Q3.r,0)} et d’argument ${T.piQ(T.Q3.al)}. »`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`le module est ${-T.Q3.r}, et un argument est ${M(`${T.piQ(T.Q3.al,'tex')}+\\pi`,`${T.piQ(T.Q3.al)} + π`)}`,true,`Oui : une forme trigonométrique exige <i>r</i> &gt; 0. ${fr(T.Q3.r,0)}(cos α + ${I} sin α) = ${-T.Q3.r}(cos(α + π) + ${I} sin(α + π)).`],
     ['aucune erreur, <i>r</i> peut être négatif',false,`Le module est un réel positif : une forme trigonométrique <i>r</i>(cos θ + ${I} sin θ) exige <i>r</i> &gt; 0.`,'Un module est une distance : peut-elle être négative ?'],

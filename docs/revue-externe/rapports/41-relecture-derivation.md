@@ -116,3 +116,57 @@ s'arrête après deux tours ; ils restent ouverts).
   sur h(x) = −1/x tranche sans le théorème. Envisager un leurre qui ne se départage pas par h(±1).
 - **oblique-pari** : « +2 » bien placé, mais son halo mord les tirets de y = x à 390 px ; lisible.
 - **signe-monotonie, bac-2-inflexion, bac-2** : les trois points « à discuter » du tour 1 ne sont pas touchés.
+
+## Finitions du 11 décembre
+
+Le correcteur a travaillé dans sa copie (commits b24395f et 9ba2aec, sur 17f46d1). La séance de finitions a relu le diff, puis l'a intégré sur `finitions/11-dec`. Elle a regardé les captures à 390 px après réponse de composee-puiss, composee-racine et signe-tableau.
+
+**Points à corriger du tour 2**
+- **reunion, typographie** : corrigé. Les trois options écrivent h de la même façon.
+- **reunion, catalogue** : corrigé. Le leurre est marqué `reunion-intervalles` et le catalogue est régénéré.
+- **composee-puiss** : corrigé.
+  - « (1/3 ; 0) » est au-dessus du point, dans le creux de la courbe.
+  - « tangente horizontale » est sous l'axe ; la fenêtre descend à y = −2,5.
+- **composee-racine, retour-bille** : corrigé. « pente 1/2 » et « tangente en A » sont sous la tangente, hors de la courbe.
+- **insec** : corrigé. × et · sont soudés comme + et −. « 2/(2 × 2) = 1/2 » tient sur une ligne à 390 px.
+
+**Points à discuter**
+- **concavite** : déjà en place avant ce tour. La courbe n'apparaît qu'à la révélation.
+- **reunion, h(±1)** : corrigé en partie.
+  - Aucune option ne se départage plus par un calcul de h(±1).
+  - Défaut restant, vu par la séance : les deux leurres concluent tous deux « croissante sur ℝ* ». La bonne option est donc la seule à dire « pas sur leur réunion », ce qui reste un indice de forme.
+  - Correction possible : un leurre de conclusion différente que l'écran ne réfute pas.
+- **signe-tableau** : corrigé.
+  - Le trait « y = 1 » de style asymptote est remplacé par une tangente horizontale rouge au minimum, sans étiquette.
+  - « minimum (2 ; 1) » est centré au-dessus du point.
+- **bac, rétroaction nuancée** : déjà en place avant ce tour.
+- **bac, bac-2, repère vide** : corrigé. La courbe est tracée à la révélation.
+- **bac, bac-2, options sous le pli à 1280×800** : non corrigé. L'énoncé cité et « Admis ici » remplissent le panneau, qui défile.
+- **rappel** : corrigé. Une scène neutre, « Pause de mi-parcours », remplace la bille.
+- **exercice 1** : déjà corrigé avant ce tour.
+  - Il y a trois options, sans quatrième leurre perdu.
+  - Les limites du taux de |x − a| sont calculées dans la correction.
+  - L'étiquette du leurre est cohérente.
+- **exercice 4 (cub)** : corrigé. Le leurre devient l'intervalle borné [−r₂, −r₁], « racines lues avec le signe opposé ».
+  - Les tirages symétriques sont exclus.
+  - Sur 3 000 tirages : chaque tirage a deux intervalles bornés, une seule bonne réponse et aucun doublon.
+- **exercice 5** : corrigé en partie.
+  - L'énoncé ne donne plus les abscisses d'intersection : 0 tirage sur 1 000 ; elles se lisent sur la figure.
+  - Le gabarit a toujours trois énoncés seulement (droite et fenêtre fixes).
+- **signe-monotonie** (f italique, lecteur commun), **bac-2-inflexion**, **oblique-pari** : non touchés, comme décidé aux tours précédents.
+
+**Contrôles du correcteur sur 9ba2aec**
+- `next build` : vert.
+- pilotes-parcours 1280 et 390 : 35/35 étapes, 0 défaut.
+- pilotes-fuites : 0 (plafond 0).
+- pilotes-regles : vert.
+- pilotes-exercices sur 1 000 tirages : aucun défaut.
+- pilotes-exercices-captures : 0 défaut.
+- token-gate, contrast-gate, syntaxe-vieux-moteurs, tsc, catalogue `--strict` et typographie : verts.
+
+**Non vérifié**
+- Les mauvaises réponses.
+- Le thème sombre.
+- Les bandes de mouvement de reunion, composee-puiss, composee-racine et retour-bille : seules les étiquettes y ont bougé.
+- Les captures à 1280 d'une partie des étapes.
+- Les exercices 1 à 3, 6 et 7, pris en capture mais non regardés un par un.

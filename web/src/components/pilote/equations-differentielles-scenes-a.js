@@ -156,7 +156,7 @@ export function scenesA(ctx, O) {
     rc: {
       titre: "En physique : dipôle RC", sous: "*RC*_{0} *u*_{C}′ + *u*_{C} = *E*", xl: "*t* / τ", yl: "*u*_{C} (V)",
       courbes: [COURBE(FN.rc, { dom: [0, Infinity], cls: "k-a" })],
-      asy: { h: RC_E, lab: "palier *E*" },
+      asy: { h: RC_E, lab: `palier *E* = ${RC_E} V` },
     },
     osc: {
       titre: "Dérivée seconde", sous: `*y*″ = −${OSC.om ** 2}*y*`, xl: "*x*", yl: "*y*",

@@ -16,7 +16,7 @@
  *        tp, cp    l'instant où une crête est peinte (accent), et 0/1 : elle est peinte ; suivi 0 → 1 : la flèche qu'elle parcourt ;
  *        vt        0/1 : l'étiquette « λ = v·T » sur la flèche
  *        b2        0/1 : une seconde corde dessous, de période T2, à l'instant t2 (cretes2, lam2, cp2, tp2, suivi2, lamNom2)
- *        regle     le pas de la règle graduée, en m (0 : pas de règle)
+ *        regle     le pas de la règle graduée, en m (0 : pas de règle) ; msFilm 0/1 : le film est gradué en ms au lieu de s
  *        rub       les rubans : [{ x, l }] ; trace 0 → 1 : la trace verticale de chaque ruban ; chrono 0/1 : l'instant où il démarre
  *        film      l'abscisse du point filmé ; fv 0/1 : le film est affiché ; ym 0/1 : y_M(t) ; fm : le film de M tracé jusqu'à cet instant
  *        tfl       0/1 : les doubles flèches « T » ; dec 0/1 : la double flèche « τ = … T » ; deb 0/1 : « T » de début à début
@@ -35,7 +35,7 @@ export const DEF = {
   geste: "sinus", T: T1, v: V, Lc: LONG, t: 0, str: 1, dy: 0,
   cretes: 0, lam: 0, lamNom: 0, tp: 0, cp: 0, suivi: 0, vt: 0,
   b2: 0, T2, t2: 0, cretes2: 0, lam2: 0, lamNom2: 0, tp2: 0, cp2: 0, suivi2: 0,
-  regle: 0, rub: [], trace: 0, chrono: 0, film: 0, fv: 0, ym: 0, fm: 0, tfl: 0, dec: 0, deb: 0, ne: 0, flou: 0, cache: 0,
+  regle: 0, msFilm: 0, rub: [], trace: 0, chrono: 0, film: 0, fv: 0, ym: 0, fm: 0, tfl: 0, dec: 0, deb: 0, ne: 0, flou: 0, cache: 0,
   ...DEFB,
 };
 
@@ -214,8 +214,9 @@ scene("corde", {
     show(this.F, avecFilm ? 1 : 0);
     if (avecFilm) {
       setL(this.fAx, XF0, YF, TF(TMAXF) + 10, YF); setL(this.fAy, XF0, YF + H * KF + 14, XF0, YF - H * KF - 24);
-      this.fTk.forEach((k, j) => { const x = TF(j / 10); setL(k.t, x, YF, x, YF + (j % 2 ? 6 : 10)); if (k.l) setT(k.l, x, YF + H * KF + 38); });
-      setT(this.fTu, TF(TMAXF) + 14, YF + H * KF + 38); setT(this.fYu, XF0 - 14, YF - H * KF - 30); this.fYu.setAttribute("text-anchor", "end");
+      const ms = p.msFilm > 0.5;   // film gradué en millisecondes (étape `frequence`)
+      this.fTk.forEach((k, j) => { const x = TF(j / 10); setL(k.t, x, YF, x, YF + (j % 2 ? 6 : 10)); if (k.l) { setT(k.l, x, YF + H * KF + 38); setFx(k.l, j === 0 ? "0" : ms ? String(j * 100) : fr(j / 10, 1)); } });
+      setFx(this.fTu, ms ? "*t* (ms)" : "*t* (s)"); setT(this.fTu, TF(TMAXF) + 14, YF + H * KF + 38); setT(this.fYu, XF0 - 14, YF - H * KF - 30); this.fYu.setAttribute("text-anchor", "end");
       setL(this.fY3[0], XF0 - 8, YF - H * KF, XF0, YF - H * KF); setT(this.fY3[1], XF0 - 14, YF - H * KF + 8); setFx(this.fY3[1], fr(H * 100, 0));
       setL(this.fY3[2], XF0 - 8, YF + H * KF, XF0, YF + H * KF); setT(this.fY3[3], XF0 - 14, YF + H * KF + 8); setFx(this.fY3[3], "−" + fr(H * 100, 0));
       const sg = ["train", "bosse", "irreg"].includes(p.geste); for (const k of [2, 3]) show(this.fY3[k], sg ? 0 : 1);
