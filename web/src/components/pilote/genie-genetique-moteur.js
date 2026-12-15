@@ -95,9 +95,9 @@ export function monterPilote(root) {
           label: "Ton pari", reveal: [{ p: { seg: 1 }, d: 1200 }, { p: { chil: 1 }, d: 700, w: 300 }],
           apres: { html: "<b>Trois questions restent ouvertes : comment ce segment entre-t-il dans la cellule, et que porte-t-il ? Peut-on faire de même avec un gène choisi, chez une bactérie ? À quoi cela sert-il ?</b>" },
           ...BET([
-            ["un produit de la bactérie, resté dans le cytoplasme", "Un produit passager se dilue à chaque division, alors que la galle continue de pousser. Mary-Dell Chilton trouve autre chose, dans le noyau : un fragment d’ADN de la bactérie."],
-            ["un segment d’ADN de la bactérie, dans le noyau", "Oui : en 1977, Mary-Dell Chilton trouve un fragment de l’ADN d’un plasmide de la bactérie dans l’ADN du noyau des cellules de la galle."],
-            ["une bactérie cachée entre les cellules", "On n’en trouve aucune dans ces cellules. Chilton cherche ailleurs : elle trouve un fragment d’ADN de la bactérie, dans l’ADN du noyau."]]),
+            ["un produit de la bactérie, resté dans le cytoplasme", "Un produit passager se dilue à chaque division, alors que la galle continue de pousser. Mary-Dell Chilton trouve autre chose, dans l’ADN des cellules de la galle : un fragment d’ADN de la bactérie."],
+            ["un segment d’ADN de la bactérie, dans le noyau", "Oui : en 1977, Mary-Dell Chilton trouve un fragment de l’ADN d’un plasmide de la bactérie dans l’ADN des cellules de la galle."],
+            ["une bactérie cachée entre les cellules", "On n’en trouve aucune dans ces cellules. Chilton cherche ailleurs : elle trouve un fragment d’ADN de la bactérie, dans l’ADN des cellules de la galle."]]),
         } },
 
       /* ===== 2. un transfert naturel ===== */
