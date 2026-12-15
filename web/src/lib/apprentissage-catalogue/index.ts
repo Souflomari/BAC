@@ -43,6 +43,7 @@ import { LN_FONCTION } from "./ln-fonction";
 import { LUMIERE } from "./lumiere";
 import { MITOSE_ADN } from "./mitose-adn";
 import { MUSCLE } from "./muscle";
+import { GENIE_GENETIQUE } from "./genie-genetique";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -81,6 +82,7 @@ export const LECONS: CatalogueLecon[] = [
   LUMIERE,
   MITOSE_ADN,
   MUSCLE,
+  GENIE_GENETIQUE,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
