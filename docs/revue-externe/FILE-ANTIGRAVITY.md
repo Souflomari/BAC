@@ -69,7 +69,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 18 | L’information génétique : mitose, ADN, réplication | `mitose-adn` | `antigravity/relecture-mitose-adn` | fait | 96 | Relecture à l'aveugle sur `ab39db91` (44 étapes bureau/mobile + 9 gabarits d'exercices) : 6 bloquants, 13 à corriger, 5 à discuter (24 constats). |
 | 19 | Nombres complexes : compléments SM | `complexes-4` | `antigravity/relecture-complexes-4` | fait | 97 | Relecture à l'aveugle sur `ab39db91` (34 étapes bureau/mobile + 5 gabarits d'exercices) : 5 bloquants, 7 à corriger, 5 à discuter (17 constats). |
 | 20 | Le muscle strié squelettique | `muscle` | `antigravity/relecture-muscle` | fait | 98 | Relecture à l'aveugle sur `ab39db91` (45 étapes bureau/mobile + 7 gabarits d'exercices) : 6 bloquants, 14 à corriger, 5 à discuter (25 constats). |
-| 21 | Respiration et fermentation | `respiration-fermentation` | `antigravity/relecture-respiration-fermentation` | à faire | | |
+| 21 | Respiration et fermentation | `respiration-fermentation` | `antigravity/relecture-respiration-fermentation` | fait | 99 | Relecture à l'aveugle sur `ab39db91` (38 étapes bureau/mobile + 5 gabarits d'exercices + 1 bloqué) : 4 bloquants, 13 à corriger, 5 à discuter (22 constats). |
 | 22 | Le génie génétique | `genie-genetique` | `antigravity/relecture-genie-genetique` | à faire | | |
 | 23 | Primitives | `primitives` | `antigravity/relecture-primitives` | à faire | | |
 | 24 | Circuit RLC série : oscillations libres | `rlc-libre` | `antigravity/relecture-rlc-libre` | à faire | | |
