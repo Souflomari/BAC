@@ -80,7 +80,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 29 | Dipôle RC | `dipole-rc` | `antigravity/relecture-dipole-rc` | fait | 107 | Relecture à l'aveugle sur `ab39db91` (56 étapes bureau/mobile + 15 gabarits d'exercices + 3 exercices sur le document) : 1 bloquant, 5 à corriger, 4 à discuter (10 constats). |
 | 30 | Dipôle RL | `dipole-rl` | `antigravity/relecture-dipole-rl` | fait | 108 | Relecture à l'aveugle sur `ab39db91` (51 étapes bureau/mobile + 15 gabarits d'exercices) : 1 bloquant, 6 à corriger, 4 à discuter (11 constats). |
 | 31 | Décroissance radioactive | `radioactivite` | `antigravity/relecture-radioactivite` | fait | 109 | Relecture à l'aveugle sur `ab39db91` (59 étapes bureau/mobile + 12 gabarits d'exercices ; étapes 16–59 par script complémentaire) : 1 bloquant, 6 à corriger, 4 à discuter (11 constats). |
-| 32 | Noyaux, masse et énergie | `noyaux` | `antigravity/relecture-noyaux` | à faire | | |
+| 32 | Noyaux, masse et énergie | `noyaux` | `antigravity/relecture-noyaux` | fait | 110 | Relecture à l'aveugle sur `ab39db91` (54 étapes bureau/mobile + 14 gabarits d'exercices) : 1 bloquant, 4 à corriger, 4 à discuter (9 constats). |
 | 33 | Expression de l’information génétique | `expression-genetique` | `antigravity/relecture-expression-genetique` | à faire | | |
 | 34 | Méiose et fécondation | `meiose` | `antigravity/relecture-meiose` | à faire | | |
 | 35 | Transmission des caractères héréditaires | `transmission` | `antigravity/relecture-transmission` | à faire | | |
