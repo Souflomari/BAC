@@ -84,7 +84,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 33 | Expression de l’information génétique | `expression-genetique` | `antigravity/relecture-expression-genetique` | fait | 111 | Relecture à l'aveugle sur `ab39db91` (57 étapes bureau, 1–35 mobile + 11 gabarits d'exercices) : 5 bloquants, 12 à corriger, 6 à discuter (23 constats). |
 | 34 | Méiose et fécondation | `meiose` | `antigravity/relecture-meiose` | fait | 112 | Relecture à l'aveugle sur `ab39db91` (52 étapes bureau/mobile, 23–52 par script complémentaire + 12 gabarits d'exercices) : 4 bloquants, 11 à corriger, 4 à discuter (19 constats). |
 | 35 | Transmission des caractères héréditaires | `transmission` | `antigravity/relecture-transmission` | fait | 113 | Relecture à l'aveugle sur `ab39db91` (53 étapes bureau/mobile, 20–53 par script complémentaire + 14 gabarits d'exercices) : 4 bloquants, 12 à corriger, 7 à discuter (23 constats). |
-| 36 | Suites numériques | `suites` | `antigravity/relecture-suites` | à faire | | |
+| 36 | Suites numériques | `suites` | `antigravity/relecture-suites` | fait | 114 | Relecture à l'aveugle sur `ab39db91` (53 étapes bureau/mobile + 14 gabarits et 2 exercices sur le document) : 3 bloquants, 11 à corriger, 5 à discuter (19 constats). |
 | 37 | Fonction logarithme | `logarithme` | `antigravity/relecture-logarithme` | à faire | | |
 | 38 | Nombres complexes, première partie | `complexes` | `antigravity/relecture-complexes` | à faire | | |
 | 39 | Fonction exponentielle | `exponentielle` | `antigravity/relecture-exponentielle` | à faire | | |
