@@ -5,11 +5,24 @@
 > Le genre dit aussi le modèle conseillé : **écrire, planifier, corriger avec le modèle économique ;
 > relire avec le modèle le plus fort, dans une conversation neuve.** Rien n'est fusionné par Antigravity.
 
-> **Lot courant** (c'est cette ligne que tu suis quand on ne te dit pas quel genre traiter ; Claude la
-> change et la pousse, tu la relis à chaque lancement) : **le lot 9, genre `relire`, dans l'ordre des lignes.**
-> Depuis le 11 décembre ([ADR 0052](../decisions/0052-decisions-du-11-decembre.md)), tu es le
-> second relecteur de chaque leçon et tu n'en écris plus : les lots 6, 7 et 8 sont fermés, ne reprends aucune de
-> leurs lignes. (Ordre changé le 2026-12-11.)
+> **Lot courant — depuis le 2026-12-20 : trois conversations en même temps, une par famille de modèles.**
+> Claude change cette ligne et la pousse ; relis-la à chaque lancement. Chaque conversation ne traite que son
+> genre, dans l'ordre des lignes, et passe à la ligne suivante sans attendre :
+>
+> | Conversation | Modèle | Genre | Lignes |
+> |---|---|---|---|
+> | A | le modèle Google le plus fort (Helium) | `relire` | lot 9, lignes 21 à 42 |
+> | B | le modèle GPT le plus fort | `verifier-cles` | lot 7, lignes 13 à 39 |
+> | C | le modèle Claude le plus fort | `corriger` | lot 10, lignes 1 à 8 |
+>
+> **Trois conversations poussent sur cette branche** : avant de pousser la file, `git pull --rebase origin
+> antigravity/file`, et ne change que les lignes de ta conversation. Une relecture (A) et une vérification des
+> clés (B) restent à l'aveugle : elles n'ouvrent ni les rapports `neon-*`, ni les branches `antigravity/correction-*`.
+> Si une conversation finit ses lignes, elle s'arrête : elle ne prend pas celles d'une autre.
+>
+> Depuis le 11 décembre ([ADR 0052](../decisions/0052-decisions-du-11-decembre.md)), tu n'écris plus de leçon :
+> les lots 6 et 8 sont fermés. Le lot 10 corrige des leçons existantes d'après tes propres rapports ; il ne
+> crée ni étape, ni scène, ni gabarit nouveaux.
 >
 > Les lots 1 à 5 sont fermés : la correction d'acides-bases, la seconde passe du dosage et les leçons du RLC
 > libre et de la génétique humaine se finissent chez Claude ; ne les reprends pas
@@ -55,6 +68,51 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 18 | L’information génétique : mitose, ADN, réplication | `mitose-adn` | `antigravity/relecture-mitose-adn` | fait | 96 | Relecture à l'aveugle sur `ab39db91` (44 étapes bureau/mobile + 9 gabarits d'exercices) : 6 bloquants, 13 à corriger, 5 à discuter (24 constats). |
 | 19 | Nombres complexes : compléments SM | `complexes-4` | `antigravity/relecture-complexes-4` | fait | 97 | Relecture à l'aveugle sur `ab39db91` (34 étapes bureau/mobile + 5 gabarits d'exercices) : 5 bloquants, 7 à corriger, 5 à discuter (17 constats). |
 | 20 | Le muscle strié squelettique | `muscle` | `antigravity/relecture-muscle` | fait | 98 | Relecture à l'aveugle sur `ab39db91` (45 étapes bureau/mobile + 7 gabarits d'exercices) : 6 bloquants, 14 à corriger, 5 à discuter (25 constats). |
+| 21 | Respiration et fermentation | `respiration-fermentation` | `antigravity/relecture-respiration-fermentation` | à faire | | |
+| 22 | Le génie génétique | `genie-genetique` | `antigravity/relecture-genie-genetique` | à faire | | |
+| 23 | Primitives | `primitives` | `antigravity/relecture-primitives` | à faire | | |
+| 24 | Circuit RLC série : oscillations libres | `rlc-libre` | `antigravity/relecture-rlc-libre` | à faire | | |
+| 25 | Génétique humaine | `genetique-humaine` | `antigravity/relecture-genetique-humaine` | à faire | | |
+| 26 | Acides et bases, état d’équilibre | `acides-bases` | `antigravity/relecture-acides-bases` | à faire | | |
+| 27 | Dosage acido-basique | `dosage` | `antigravity/relecture-dosage` | à faire | | |
+| 28 | Transformations non totales | `transformations-non-totales` | `antigravity/relecture-transformations-non-totales` | à faire | | |
+| 29 | Dipôle RC | `dipole-rc` | `antigravity/relecture-dipole-rc` | à faire | | |
+| 30 | Dipôle RL | `dipole-rl` | `antigravity/relecture-dipole-rl` | à faire | | |
+| 31 | Décroissance radioactive | `radioactivite` | `antigravity/relecture-radioactivite` | à faire | | |
+| 32 | Noyaux, masse et énergie | `noyaux` | `antigravity/relecture-noyaux` | à faire | | |
+| 33 | Expression de l’information génétique | `expression-genetique` | `antigravity/relecture-expression-genetique` | à faire | | |
+| 34 | Méiose et fécondation | `meiose` | `antigravity/relecture-meiose` | à faire | | |
+| 35 | Transmission des caractères héréditaires | `transmission` | `antigravity/relecture-transmission` | à faire | | |
+| 36 | Suites numériques | `suites` | `antigravity/relecture-suites` | à faire | | |
+| 37 | Fonction logarithme | `logarithme` | `antigravity/relecture-logarithme` | à faire | | |
+| 38 | Nombres complexes, première partie | `complexes` | `antigravity/relecture-complexes` | à faire | | |
+| 39 | Fonction exponentielle | `exponentielle` | `antigravity/relecture-exponentielle` | à faire | | |
+| 40 | Intégration par parties (pas encore dans la branche de travail : relis la tête de `lecon/integration-parties`, PR 88) | `integration-parties` | `antigravity/relecture-integration-parties`, créée depuis `origin/lecon/integration-parties` ; PR brouillon vers `lecon/integration-parties` | à faire | | |
+| 41 | Biométrie (SM-A) (pas encore dans la branche de travail : relis la tête de `lecon/biometrie`, PR 89) | `biometrie` | `antigravity/relecture-biometrie`, créée depuis `origin/lecon/biometrie` ; PR brouillon vers `lecon/biometrie` | à faire | | |
+| 42 | Mouvement plan : le projectile (pas encore dans la branche de travail : relis la tête de `lecon/mouvement-plan`, PR 90) | `mouvement-plan` | `antigravity/relecture-mouvement-plan`, créée depuis `origin/lecon/mouvement-plan` ; PR brouillon vers `lecon/mouvement-plan` | à faire | | |
+
+## Lot 10 — corriger d'après tes rapports du lot 9 (2026-12-20, conversation C) (flux [`corriger-lecon`](../../.agents/skills/corriger-lecon/SKILL.md), modèle : Claude)
+
+Une ligne = une leçon déjà relue au lot 9, dont le rapport n'a encore été traité par personne. Crée la branche
+indiquée depuis `claude/vibrant-fermi-v1lxj5` à jour ; lis le rapport sur sa branche
+(`git show origin/antigravity/relecture-<route>:docs/revue-externe/rapports/neon-<route>.md`). Vérifie chaque
+point dans le code avant de le corriger ; corrige tous les « bloquant » et « à corriger », à la cause ; laisse
+les « à discuter » (ils attendent le propriétaire) en les recopiant dans la PR. Puis le balayage général du
+flux. **Une citation d'un sujet du bac ne se reformule jamais pour faire taire un contrôle ; aucun plafond de
+`web/scripts/` ne se relève.** Avant de pousser, lance aussi, depuis `web/` et sous `npx next dev`,
+`node scripts/pilotes-fuites-ecran.mjs --pilote <route> --porte --base http://localhost:3000` (la CI le lance ; il a déjà fait tomber deux leçons). PR brouillon vers
+`claude/vibrant-fermi-v1lxj5`, avec le tableau point par point du flux. Rien n'est fusionné par Antigravity.
+
+| # | Leçon | Rapport (PR) | Branche | État | PR | Bilan |
+|---|---|---|---|---|---|---|
+| 1 | `muscle` | 98 | `antigravity/correction-muscle` | à faire | | |
+| 2 | `mitose-adn` | 96 | `antigravity/correction-mitose-adn` | à faire | | |
+| 3 | `ln-fonction` | 94 | `antigravity/correction-ln-fonction` | à faire | | |
+| 4 | `lumiere` | 95 | `antigravity/correction-lumiere` | à faire | | |
+| 5 | `complexes-4` | 97 | `antigravity/correction-complexes-4` | à faire | | |
+| 6 | `modulation` | 92 | `antigravity/correction-modulation` | à faire | | |
+| 7 | `rlc-force` | 93 | `antigravity/correction-rlc-force` | à faire | | |
+| 8 | `genetique-populations` | 91 | `antigravity/correction-genetique-populations` | à faire | | |
 
 ## Lot 8 — étalonnage : relire quatre états passés (flux [`relire-lecon`](../../.agents/skills/relire-lecon/SKILL.md), modèle : Neon)
 
@@ -106,7 +164,7 @@ leçon est ensuite relue et finie chez Claude (chaîne `lecon`), sans retour ver
 
 Si un chapitre ne tient pas en 35 étapes, il se coupe en deux leçons : ajoute la seconde ici, à faire.
 
-## Lot 7 — vérifier les clés (flux [`verifier-cles`](../../.agents/skills/verifier-cles/SKILL.md), modèle : Neon)
+## Lot 7 — vérifier les clés (rouvert le 2026-12-20, lignes 13 à 39, conversation B) (flux [`verifier-cles`](../../.agents/skills/verifier-cles/SKILL.md), modèle : Neon)
 
 Une ligne = une leçon en ligne : Neon résout chaque question sans connaître notre clé (questionnaire exporté par
 `web/scripts/questionnaire.mjs`), un script compare, puis il tranche chaque désaccord en refaisant le calcul. Une
@@ -127,6 +185,33 @@ vers `claude/vibrant-fermi-v1lxj5` ; rien n'est corrigé dans la leçon.
 | 10 | expression-genetique | `antigravity/cles-expression-genetique` | fait | 48 | 96/96 accords (18 leçon, 78 exercices ; 6 écrans et 3 figures lus), 0 clé fausse, 1 ambiguë en accord (`L-pari-brin`), 0 erreur propre, 0 sans réponse. |
 | 11 | meiose | `antigravity/cles-meiose` | fait | 49 | 131/131 accords (40 leçon, 91 exercices ; 9 écrans et 9 figures lus), 0 clé fausse, 2 ambiguës en accord (`X-meiose-document-1-3`, `X-meiose-document-2-3`), 0 erreur propre, 0 sans réponse. |
 | 12 | transmission | `antigravity/cles-transmission` | fait | 50 | 135/135 accords (39 leçon, 96 exercices ; 6 écrans lus), 0 clé fausse, 0 ambiguë, 0 erreur propre, 0 sans réponse. |
+| 13 | primitives | `antigravity/cles-primitives` | à faire | | |
+| 14 | genie-genetique | `antigravity/cles-genie-genetique` | à faire | | |
+| 15 | respiration-fermentation | `antigravity/cles-respiration-fermentation` | à faire | | |
+| 16 | muscle | `antigravity/cles-muscle` | à faire | | |
+| 17 | mitose-adn | `antigravity/cles-mitose-adn` | à faire | | |
+| 18 | rlc-libre | `antigravity/cles-rlc-libre` | à faire | | |
+| 19 | genetique-humaine | `antigravity/cles-genetique-humaine` | à faire | | |
+| 20 | acides-bases | `antigravity/cles-acides-bases` | à faire | | |
+| 21 | dosage | `antigravity/cles-dosage` | à faire | | |
+| 22 | cinetique | `antigravity/cles-cinetique` | à faire | | |
+| 23 | ondes-progressives | `antigravity/cles-ondes-progressives` | à faire | | |
+| 24 | ondes-periodiques | `antigravity/cles-ondes-periodiques` | à faire | | |
+| 25 | lumiere | `antigravity/cles-lumiere` | à faire | | |
+| 26 | rlc-force | `antigravity/cles-rlc-force` | à faire | | |
+| 27 | modulation | `antigravity/cles-modulation` | à faire | | |
+| 28 | limites | `antigravity/cles-limites` | à faire | | |
+| 29 | derivation | `antigravity/cles-derivation` | à faire | | |
+| 30 | tvi | `antigravity/cles-tvi` | à faire | | |
+| 31 | reciproque | `antigravity/cles-reciproque` | à faire | | |
+| 32 | ln-fonction | `antigravity/cles-ln-fonction` | à faire | | |
+| 33 | equations-differentielles | `antigravity/cles-equations-differentielles` | à faire | | |
+| 34 | complexes-2 | `antigravity/cles-complexes-2` | à faire | | |
+| 35 | complexes-3 | `antigravity/cles-complexes-3` | à faire | | |
+| 36 | complexes-4 | `antigravity/cles-complexes-4` | à faire | | |
+| 37 | lois-de-newton | `antigravity/cles-lois-de-newton` | à faire | | |
+| 38 | evolution-spontanee | `antigravity/cles-evolution-spontanee` | à faire | | |
+| 39 | genetique-populations | `antigravity/cles-genetique-populations` | à faire | | |
 
 ## Lot 1 — corriger (fermé : repris par Claude le 2026-12-03)
 
