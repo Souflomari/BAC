@@ -82,7 +82,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 31 | Décroissance radioactive | `radioactivite` | `antigravity/relecture-radioactivite` | fait | 109 | Relecture à l'aveugle sur `ab39db91` (59 étapes bureau/mobile + 12 gabarits d'exercices ; étapes 16–59 par script complémentaire) : 1 bloquant, 6 à corriger, 4 à discuter (11 constats). |
 | 32 | Noyaux, masse et énergie | `noyaux` | `antigravity/relecture-noyaux` | fait | 110 | Relecture à l'aveugle sur `ab39db91` (54 étapes bureau/mobile + 14 gabarits d'exercices) : 1 bloquant, 4 à corriger, 4 à discuter (9 constats). |
 | 33 | Expression de l’information génétique | `expression-genetique` | `antigravity/relecture-expression-genetique` | fait | 111 | Relecture à l'aveugle sur `ab39db91` (57 étapes bureau, 1–35 mobile + 11 gabarits d'exercices) : 5 bloquants, 12 à corriger, 6 à discuter (23 constats). |
-| 34 | Méiose et fécondation | `meiose` | `antigravity/relecture-meiose` | à faire | | |
+| 34 | Méiose et fécondation | `meiose` | `antigravity/relecture-meiose` | fait | 112 | Relecture à l'aveugle sur `ab39db91` (52 étapes bureau/mobile, 23–52 par script complémentaire + 12 gabarits d'exercices) : 4 bloquants, 11 à corriger, 4 à discuter (19 constats). |
 | 35 | Transmission des caractères héréditaires | `transmission` | `antigravity/relecture-transmission` | à faire | | |
 | 36 | Suites numériques | `suites` | `antigravity/relecture-suites` | à faire | | |
 | 37 | Fonction logarithme | `logarithme` | `antigravity/relecture-logarithme` | à faire | | |
