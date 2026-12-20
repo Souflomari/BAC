@@ -15,7 +15,8 @@
 > | B | le modèle GPT le plus fort | `verifier-cles` | lot 7, lignes 13 à 39 |
 > | C | le modèle Claude le plus fort | `corriger` | lot 10, lignes 1 à 8 |
 >
-> **Trois conversations poussent sur cette branche** : avant de pousser la file, `git pull --rebase origin
+> **Chaque conversation a son propre dossier** (une copie de travail git à elle) et son port : A sert sur 3000,
+> C sur 3001 (`npx next dev -p 3001`), B n'en a besoin que pour lire un écran. **Trois conversations poussent sur cette branche** : avant de pousser la file, `git pull --rebase origin
 > antigravity/file`, et ne change que les lignes de ta conversation. Une relecture (A) et une vérification des
 > clés (B) restent à l'aveugle : elles n'ouvrent ni les rapports `neon-*`, ni les branches `antigravity/correction-*`.
 > Si une conversation finit ses lignes, elle s'arrête : elle ne prend pas celles d'une autre.
@@ -100,7 +101,7 @@ point dans le code avant de le corriger ; corrige tous les « bloquant » et « 
 les « à discuter » (ils attendent le propriétaire) en les recopiant dans la PR. Puis le balayage général du
 flux. **Une citation d'un sujet du bac ne se reformule jamais pour faire taire un contrôle ; aucun plafond de
 `web/scripts/` ne se relève.** Avant de pousser, lance aussi, depuis `web/` et sous `npx next dev`,
-`node scripts/pilotes-fuites-ecran.mjs --pilote <route> --porte --base http://localhost:3000` (la CI le lance ; il a déjà fait tomber deux leçons). PR brouillon vers
+`node scripts/pilotes-fuites-ecran.mjs --pilote <route> --porte --base http://localhost:3001` (la CI le lance ; il a déjà fait tomber deux leçons). PR brouillon vers
 `claude/vibrant-fermi-v1lxj5`, avec le tableau point par point du flux. Rien n'est fusionné par Antigravity.
 
 | # | Leçon | Rapport (PR) | Branche | État | PR | Bilan |
