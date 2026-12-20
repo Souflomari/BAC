@@ -77,7 +77,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 26 | Acides et bases, état d’équilibre | `acides-bases` | `antigravity/relecture-acides-bases` | fait | 104 | Relecture à l'aveugle sur `ab39db91` (51 étapes bureau/mobile + 12 gabarits d'exercices) : 0 bloquant, 4 à corriger, 4 à discuter (8 constats). |
 | 27 | Dosage acido-basique | `dosage` | `antigravity/relecture-dosage` | fait | 105 | Relecture à l'aveugle sur `ab39db91` (49 étapes bureau/mobile + 12 gabarits d'exercices) : 0 bloquant, 5 à corriger, 4 à discuter (9 constats). |
 | 28 | Transformations non totales | `transformations-non-totales` | `antigravity/relecture-transformations-non-totales` | fait | 106 | Relecture à l'aveugle sur `ab39db91` (52 étapes bureau/mobile + 10 gabarits d'exercices) : 0 bloquant, 6 à corriger, 4 à discuter (10 constats). |
-| 29 | Dipôle RC | `dipole-rc` | `antigravity/relecture-dipole-rc` | à faire | | |
+| 29 | Dipôle RC | `dipole-rc` | `antigravity/relecture-dipole-rc` | fait | 107 | Relecture à l'aveugle sur `ab39db91` (56 étapes bureau/mobile + 15 gabarits d'exercices + 3 exercices sur le document) : 1 bloquant, 5 à corriger, 4 à discuter (10 constats). |
 | 30 | Dipôle RL | `dipole-rl` | `antigravity/relecture-dipole-rl` | à faire | | |
 | 31 | Décroissance radioactive | `radioactivite` | `antigravity/relecture-radioactivite` | à faire | | |
 | 32 | Noyaux, masse et énergie | `noyaux` | `antigravity/relecture-noyaux` | à faire | | |
