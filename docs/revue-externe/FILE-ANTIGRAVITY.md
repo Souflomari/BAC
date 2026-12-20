@@ -74,7 +74,7 @@ le décompte et ce que tu n'as pas vérifié. PR brouillon vers `claude/vibrant-
 | 23 | Primitives | `primitives` | `antigravity/relecture-primitives` | fait | 101 | Relecture à l'aveugle sur `ab39db91` (44 étapes bureau/mobile + 9 gabarits d'exercices ; 2 erreurs SVG `y1`/`y2: "NaN"`) : 2 bloquants, 7 à corriger, 5 à discuter (14 constats). |
 | 24 | Circuit RLC série : oscillations libres | `rlc-libre` | `antigravity/relecture-rlc-libre` | fait | 102 | Relecture à l'aveugle sur `ab39db91` (35 étapes bureau/mobile + 7 gabarits d'exercices) : 1 bloquant, 6 à corriger, 4 à discuter (11 constats). |
 | 25 | Génétique humaine | `genetique-humaine` | `antigravity/relecture-genetique-humaine` | fait | 103 | Relecture à l'aveugle sur `ab39db91` (41 étapes bureau/mobile + 6 gabarits d'exercices) : 1 bloquant, 6 à corriger, 4 à discuter (11 constats). |
-| 26 | Acides et bases, état d’équilibre | `acides-bases` | `antigravity/relecture-acides-bases` | à faire | | |
+| 26 | Acides et bases, état d’équilibre | `acides-bases` | `antigravity/relecture-acides-bases` | fait | 104 | Relecture à l'aveugle sur `ab39db91` (51 étapes bureau/mobile + 12 gabarits d'exercices) : 0 bloquant, 4 à corriger, 4 à discuter (8 constats). |
 | 27 | Dosage acido-basique | `dosage` | `antigravity/relecture-dosage` | à faire | | |
 | 28 | Transformations non totales | `transformations-non-totales` | `antigravity/relecture-transformations-non-totales` | à faire | | |
 | 29 | Dipôle RC | `dipole-rc` | `antigravity/relecture-dipole-rc` | à faire | | |
