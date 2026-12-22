@@ -222,8 +222,8 @@ export const EXERCICES = [
             pieges: pieges(T.L, tol, [{ v: u0 / di, fb: "Tu as divisé $u$ par la variation $\\Delta i$ sans la durée. $L$ est $u$ divisée par la pente $\\Delta i/\\Delta t$, en A·s⁻¹.", erreur: "Δt oublié" }, { v: pente / u0, fb: "Tu as inversé le rapport. L’unité tranche : V divisé par A·s⁻¹ donne des henrys.", erreur: "rapport inversé" }]) },
           { type: "qcm", q: "La tension $u$ aux bornes de la bobine est…", options: h.melange([
             { t: "faite de créneaux : elle suit la pente de $i$", ok: true },
-            { t: "un triangle aussi : elle suit $i$", fb: "Tu as supposé que $u$ suit $i$. $u = r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t$ dépend surtout de la pente de $i$, pas de sa valeur.", erreur: "u triangle comme i" },
-            { t: "presque nulle : $i$ revient à zéro", fb: "Tu as lu la valeur moyenne de $i$. La pente de $i$ est constante sur chaque rampe : $L\\,\\mathrm{d}i/\\mathrm{d}t$ ne s’annule pas, et $u$ change de signe quand la pente change.", erreur: "u lue comme la moyenne de i" }]) },
+            { t: "faite de triangles : elle suit la valeur de $i$", fb: "Tu as supposé que $u$ suit $i$. $u = r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t$ dépend surtout de la pente de $i$, pas de sa valeur.", erreur: "u triangle comme i" },
+            { t: "presque nulle : elle suit la moyenne de $i$", fb: "Tu as lu la valeur moyenne de $i$. La pente de $i$ est constante sur chaque rampe : $L\\,\\mathrm{d}i/\\mathrm{d}t$ ne s’annule pas, et $u$ change de signe quand la pente change.", erreur: "u lue comme la moyenne de i" }]) },
         ],
         correction: [
           { tex: `\\dfrac{\\mathrm{d}i}{\\mathrm{d}t} = \\dfrac{${num(di, 3)}}{${num(T.dm * 1e-3, 3)}} = ${num(pente, 3)}\\ \\text{A·s}^{-1}`, r: "La pente d’une rampe, avec la durée en secondes." },
@@ -255,10 +255,11 @@ export const EXERCICES = [
         qs.push({ type: "nombre", q: "Détermine la résistance $r$ de la bobine, en Ω.", reponse: rep_, tol, unite: "Ω", indice: "En régime permanent, $E = (R + r)\\,I_0$ : $r = E/I_0 - R$.",
           pieges: pieges(rep_, tol, [{ v: T.E / I0, fb: "Tu as divisé $E$ par $I_0$ : cela donne $R + r$. Il reste à retrancher $R$.", erreur: "r = E/I₀" }, { v: 0, fb: "Tu as pris la bobine pour un fil sans résistance. $E/I_0$ vaut $R + r$ : il reste $r$ après avoir retranché $R$.", erreur: "r = 0 en régime permanent" }, { v: T.E / I0 + T.R, fb: "Tu as ajouté $R$ au lieu de la retrancher : $E/I_0 = R + r$, donc $r = E/I_0 - R$.", erreur: "R ajoutée au lieu d’être retranchée" }]) });
       }
-      qs.push({ type: "qcm", q: "En régime permanent, la tension $u_L$ aux bornes de la bobine vaut…", options: h.melange([
-        { t: "$r\\,I_0$ : la bobine n’est plus que sa résistance", ok: true },
-        { t: "0 : la bobine est un fil", fb: "Tu as oublié $r$. En courant constant, $u_L = r\\,I_0$ : elle ne s’annule que si $r$ est négligeable.", erreur: "r = 0 en régime permanent" },
-        { t: "$E$ : toute la tension est sur la bobine", fb: "C’est ce qui se passe à $t = 0^+$, quand $i = 0$. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de t = 0⁺)" }]) });
+      // seulement quand l'énoncé ne donne pas u_L : sinon sa valeur, à l'écran, écarte « 0 » et « E » sans raisonner
+      if (!formeA) qs.push({ type: "qcm", q: "En régime permanent, la tension $u_L$ aux bornes de la bobine vaut…", options: h.melange([
+        { t: "$r\\,I_0$ : elle se réduit à sa résistance", ok: true },
+        { t: "0 : elle se réduit à un fil conducteur", fb: "Tu as oublié $r$. En courant constant, $u_L = r\\,I_0$ : elle ne s’annule que si $r$ est négligeable.", erreur: "r = 0 en régime permanent" },
+        { t: "$E$ : elle prend toute la tension fournie", fb: "C’est ce qui se passe à $t = 0^+$, quand $i = 0$. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de t = 0⁺)" }]) });
       return {
         enonce: formeA
           ? `<p>Le montage comporte un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et une bobine $(L, r)$. En régime permanent, on lit $I_0 = ${num(I0mA, 3)}\\ \\text{mA}$ et $u_L = ${num(ulAff, 3)}\\ \\text{V}$ aux bornes de la bobine.</p>`
@@ -548,7 +549,7 @@ export const EXERCICES = [
   /* 13 : mesurer à l'oscilloscope */
   {
     id: "rl-mesure",
-    titre: "Mesurer à l’oscilloscope : la tension de R et τ",
+    titre: "Lire un oscillogramme du dipôle RL",
     niveau: 1,
     capacites: CAPR("1.3.2.13", "1.3.2.11"),
     erreurs: ["u_L prise pour l’image de i", "l’oscilloscope donne i directement", "divisions lues comme des unités", "division par la sensibilité", "division par la base de temps"],
@@ -560,14 +561,14 @@ export const EXERCICES = [
         enonce: `<p>Un dipôle RL est soumis à un échelon de tension. La voie $Y_1$ d’un oscilloscope est branchée de l’autre côté du conducteur ohmique de résistance $R = ${num(Rv, 3)}\\ \\Omega$, et la masse entre ce conducteur et la bobine. Le zéro de $Y_1$ est sur la ligne du bas de l’écran. La sensibilité verticale est de $${num(sv, 2)}\\ \\text{V}$ par division, la base de temps de $${num(sh, 3)}\\ ${uniteTex}$ par division. La figure montre la voie $Y_1$ et sa tangente à l’origine.</p>`,
         figure: figureOscillo({ hNe, divTau }),
         questions: [
-          { type: "qcm", q: "Que montre l’oscilloscope avec ce branchement, et que peut-on en déduire ?", options: h.melange([
-            { t: "la tension $u_R = R\\,i$ : l’allure de $i$, à $R$ près", ok: true },
-            { t: "la tension $u_L$ : l’allure de $i$", fb: "Tu as pris $u_L$ pour l’image de $i$. $u_L = r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t$ n’est pas proportionnelle à $i$ : c’est $u_R$ qui l’est.", erreur: "u_L prise pour l’image de i" },
-            { t: "directement l’intensité $i$ en ampères", fb: "Un oscilloscope ne montre que des tensions. Pour voir l’allure de $i$, il faut visualiser $u_R = R\\,i$.", erreur: "l’oscilloscope donne i directement" }]) },
+          { type: "qcm", q: "Que montre la voie $Y_1$ avec ce branchement ?", options: h.melange([
+            { t: "la tension $u_R$, proportionnelle à $i$", ok: true },
+            { t: "la tension $u_L$, proportionnelle à $i$", fb: "Tu as pris $u_L$ pour l’image de $i$. $u_L = r\\,i + L\\,\\mathrm{d}i/\\mathrm{d}t$ n’est pas proportionnelle à $i$ : c’est $u_R$ qui l’est.", erreur: "u_L prise pour l’image de i" },
+            { t: "l’intensité $i$, directement en ampères", fb: "Un oscilloscope ne montre que des tensions. Pour voir l’allure de $i$, il faut visualiser $u_R = R\\,i$.", erreur: "l’oscilloscope donne i directement" }]) },
           { type: "nombre", q: `Lis le nombre de divisions entre l’origine et l’abscisse où la tangente coupe l’asymptote : calcule $\\tau$, en ${unite}.`, reponse: tauU, tol: tolT, unite, indice: `$\\tau$ = divisions × base de temps (${num(sh, 3)} ${unite} par division).`,
             pieges: pieges(tauU, tolT, [{ v: divTau, fb: `Tu as lu des divisions comme des ${unite}. Multiplie par la base de temps.`, erreur: "divisions lues comme des unités" }, { v: divTau / sh, fb: "Tu as divisé par la base de temps. $\\tau$ = divisions × base de temps.", erreur: "division par la base de temps" }]) },
-          { type: "nombre", q: "Quelle est la valeur de $u_R$ en régime permanent, lue sur l’asymptote, en V ?", reponse: E, tol: { rel: 0.03 }, unite: "V", indice: "Hauteur de l’asymptote en divisions, fois la sensibilité verticale.",
-            pieges: pieges(E, { rel: 0.03 }, [{ v: hNe, fb: "Tu as lu des divisions comme des volts. Multiplie par la sensibilité verticale.", erreur: "divisions lues comme des unités" }, { v: hNe / sv, fb: "Tu as divisé par la sensibilité verticale. $u_R$ = divisions × sensibilité.", erreur: "division par la sensibilité" }]) },
+          { type: "nombre", q: "Quelle tension, en V, correspond à l’asymptote de la voie $Y_1$ ?", reponse: E, tol: { rel: 0.03 }, unite: "V", indice: "Hauteur de l’asymptote en divisions, fois la sensibilité verticale.",
+            pieges: pieges(E, { rel: 0.03 }, [{ v: hNe, fb: "Tu as lu des divisions comme des volts. Multiplie par la sensibilité verticale.", erreur: "divisions lues comme des unités" }, { v: hNe / sv, fb: "Tu as divisé par la sensibilité verticale. Tension = divisions × sensibilité.", erreur: "division par la sensibilité" }]) },
         ],
         correction: [
           { tex: `\\tau = N \\times \\text{base de temps} = ${num(divTau, 2)} \\times ${num(sh, 3)} = ${num(tauU, 3)}\\ ${uniteTex}`, r: "Les divisions, converties avec la base de temps." },

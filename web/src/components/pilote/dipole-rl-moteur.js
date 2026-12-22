@@ -543,7 +543,7 @@ function profileHTML(){
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','r oubliée dans τ'],['q2','la bobine en régime permanent'],['q3','τ = L/(R + r) et les préfixes']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
+  const ligne=`Questions « Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
   const a=bet('deux-lampes');if(a!=null)bets.push(a?'tu savais que la bobine retarde le courant sans le bloquer':'« les deux lampes s’allument ensemble » ou « L₂ ne s’allume jamais » t’a tenté');
@@ -553,8 +553,10 @@ function profileHTML(){
   const r=bet('rupture-pari');if(r!=null)bets.push(r?'tu savais que le courant décroît, sans sauter':'« le courant tombe à 0 » ou « il change de sens » t’a tenté');
   const e=bet('surtension');if(e!=null)bets.push(e?'tu avais prévu la surtension quand la maille résiste':'« la bobine ne rend pas plus que le générateur » t’a tenté');
   const revoir=vko.map(x=>x.sujet).filter(Boolean);
+  // les grandeurs en italique et les espaces insécables, comme dans le reste du panneau
+  const detail=pct(ix(`<summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le saut du courant : les exercices 7 et 11. r oubliée : les exercices 1, 2, 4 à 7, 10 et 11.</li><li>L·i au lieu de L·di/dt : les exercices 2 et 3. Le transfert de RC : les exercices 6, 10 et 11.</li><li>τ et les repères ${p63} % et ${p37} % : l’exercice 8. La droite di/dt = f(i) : l’exercice 9.</li><li>L’énergie : les exercices 12 et 15. La mesure à l’oscilloscope (u_R image de i, lecture de τ) : l’exercice 13.</li><li>Le bac : l’exercice 14.</li></ol></div>`));
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/dipole-rl/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le saut du courant : les exercices 7 et 11. r oubliée : les exercices 1, 4, 5 et 7.</li><li>L·i au lieu de L·di/dt : les exercices 2 et 3. Le transfert de RC : les exercices 6, 10 et 11.</li><li>τ et les repères ${p63} % et ${p37} % : l’exercice 8. La droite di/dt = f(i) : l’exercice 9.</li><li>L’énergie : l’exercice 12. La mesure à l’oscilloscope (u_R image de i, lecture de τ) : l’exercice 13.</li><li>Le bac : l’exercice 14.</li></ol></div></details>`;
+<details class="detail">${detail}</details>`;
 }
 
 /* ---------- contrôles par étape ---------- */
@@ -582,7 +584,8 @@ const CTL={
       const ARR={L:CRANS_L,R:CRANS_R,r:CRANS_r,E:CRANS_E},ks=['L','R','r','E'];
       const I={},Oo={};ks.forEach(k=>{I[k]=$(`#sl-${k}`);Oo[k]=$(`#so-${k}`);});
       const lab={L:v=>`${fr(CRANS_L[v],2)} H`,R:v=>`${fr(CRANS_R[v],0)} Ω`,r:v=>`${fr(CRANS_r[v],0)} Ω`,E:v=>`${fr(CRANS_E[v],0)} V`};
-      const note=()=>{const tau=tauDe(sc.p.R,sc.p.r,sc.p.L),pal=sc.p.E/(sc.p.R+sc.p.r),fait=S.rlBouges.length>=4;
+      // les valeurs des curseurs, pas celles de la scène : à l'entrée, elle s'anime encore depuis l'étape précédente
+      const note=()=>{const R=CRANS_R[+I.R.value],r=CRANS_r[+I.r.value],tau=tauDe(R,r,CRANS_L[+I.L.value]),pal=CRANS_E[+I.E.value]/(R+r),fait=S.rlBouges.length>=4;
         fb.innerHTML=ix(`<i>τ</i> = <i>L</i>/(<i>R</i> + <i>r</i>) = ${fTau(tau*1e3)} ms ; <i>I</i><sub>0</sub> = <i>E</i>/(<i>R</i> + <i>r</i>) = ${fr(pal*1e3,0)} mA.<br>${ks.map(k=>`${S.rlBouges.includes(k)?'✓':'·'} ${k}`).join(' ')}${fait?'.<br><b>L ne règle que la durée, E que la hauteur, R + r les deux.</b>':''}`);};
       const poser=(k,v,marquer)=>{I[k].value=v;Oo[k].textContent=lab[k](+v);
         sc.p.L=CRANS_L[+I.L.value];sc.p.R=CRANS_R[+I.R.value];sc.p.r=CRANS_r[+I.r.value];sc.p.E=CRANS_E[+I.E.value];sc.render();
