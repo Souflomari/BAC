@@ -71,7 +71,7 @@
   <polygon points="185,180 181,172 189,172" fill="var(--figure-accent)"/>
   <text x="178" y="169" text-anchor="end" font-size="12" font-style="italic"
         font-weight="600" fill="var(--figure-accent)">a</text>
-  <text x="185" y="200" text-anchor="middle" font-size="9"
+  <text x="195" y="200" text-anchor="end" font-size="9"
         fill="var(--figure-ink-soft)">(réglable)</text>
 
   <!-- Étalement discret derrière la fente (rappel, atténué) -->
@@ -85,7 +85,7 @@
   <!-- Arc gradué, centré sur la fente, rayon 160, ±60° -->
   <path d="M292,26.4 A160,160 0 0,1 292,303.6"
         fill="none" stroke="var(--figure-ink-soft)" stroke-width="1.4"/>
-  <text x="380" y="161" font-size="9.5" fill="var(--figure-ink-soft)">arc gradué</text>
+  <text x="390" y="162" font-size="9.5" fill="var(--figure-ink-soft)">arc gradué</text>
 
   <!-- Graduations, tous les 15°, de −60° à +60° -->
   <line x1="287.0" y1="35.1" x2="292.0" y2="26.4" stroke="var(--figure-ink-soft)" stroke-width="1.2"/>
@@ -111,7 +111,7 @@
   <!-- Récepteur (position de mesure) -->
   <rect x="348.22" y="241" width="22" height="18" rx="3" fill="var(--figure-ink-soft)"
         stroke="var(--figure-ink)" stroke-width="1.5"/>
-  <text x="359.22" y="228" text-anchor="middle" font-size="10" font-weight="600"
+  <text x="377" y="254" text-anchor="start" font-size="10" font-weight="600"
         fill="var(--figure-ink)">récepteur</text>
 
   <!-- Centre de l'arc (rappel visuel : la fente elle-même) -->

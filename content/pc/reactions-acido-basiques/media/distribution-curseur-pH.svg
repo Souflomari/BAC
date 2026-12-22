@@ -158,7 +158,8 @@
   <g id="step-3">
     <line x1="252.4" y1="290" x2="252.4" y2="190" stroke="var(--figure-accent)" stroke-width="1" stroke-dasharray="3,3"/>
     <circle cx="252.4" cy="190" r="4.2" fill="var(--figure-accent)"/>
-    <text x="262" y="185" text-anchor="start" font-size="10.5" font-weight="600"
+    <line x1="257" y1="190" x2="295" y2="182" stroke="var(--figure-accent)" stroke-width="0.9" stroke-dasharray="2,2"/>
+    <text x="298" y="185" text-anchor="start" font-size="10.5" font-weight="600"
           fill="var(--figure-accent)">pH = 4,8 (= pK<tspan dy="3" font-size="7.5">A</tspan><tspan dy="-3">) → 50 % / 50 %</tspan></text>
   </g><!-- /step-3 -->
 

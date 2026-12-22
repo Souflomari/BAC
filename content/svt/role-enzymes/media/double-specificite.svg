@@ -59,9 +59,7 @@
     <path d="M200,165 L222,180 L200,195 L222,210 L200,225 L222,240 L200,255"
           fill="none" stroke="var(--figure-ink-soft)" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="211" y="278" text-anchor="middle" font-size="9.5" fill="var(--figure-ink-soft)">
-      site actif (forme pour l’amidon)
-    </text>
+    <text x="150" y="310" text-anchor="middle" font-size="9.5" fill="var(--figure-ink-soft)">site actif (forme pour l’amidon)</text>
 
     <!-- Candidat 1 : amidon (chaîne en zigzag, forme complémentaire) -->
     <g>
@@ -119,11 +117,9 @@
       <circle cx="222" cy="240" r="4" fill="var(--figure-surface)"/>
       <circle cx="200" cy="255" r="4" fill="var(--figure-surface)"/>
     </g>
-    <path d="M240,150 L245,157 L256,140" fill="none" stroke="var(--figure-accent)"
+    <path d="M240,134 L245,141 L256,124" fill="none" stroke="var(--figure-accent)"
           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="262" y="150" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-accent)">
-      forme complémentaire
-    </text>
+    <text x="262" y="134" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-accent)">forme complémentaire</text>
 
     <!-- Rejet du saccharose -->
     <line x1="359" y1="216" x2="371" y2="228" stroke="var(--figure-ink-soft)" stroke-width="2.2" stroke-linecap="round"/>
@@ -135,9 +131,7 @@
     <!-- Rejet de la protéine -->
     <line x1="351" y1="289" x2="363" y2="301" stroke="var(--figure-ink-soft)" stroke-width="2.2" stroke-linecap="round"/>
     <line x1="363" y1="289" x2="351" y2="301" stroke="var(--figure-ink-soft)" stroke-width="2.2" stroke-linecap="round"/>
-    <text x="357" y="321" text-anchor="middle" font-size="9" font-style="italic" fill="var(--figure-ink-soft)">
-      forme non complémentaire
-    </text>
+    <text x="325" y="328" text-anchor="middle" font-size="9" font-style="italic" fill="var(--figure-ink-soft)">forme non complémentaire</text>
   </g><!-- /step-2 -->
 
   <!-- ══════════ STEP 3 — spécificité d'action : toujours la même coupure ══ -->

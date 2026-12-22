@@ -72,9 +72,7 @@
     <path d="M270,84 L300,138 L330,52"
           fill="none" stroke="var(--figure-accent)" stroke-width="2.4"
           stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="300" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--figure-accent)">
-      fosse océanique
-    </text>
+    <text x="325" y="158" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--figure-accent)">fosse océanique</text>
 
     <!-- Flèches de convergence (contexte mécanique, pas le point culminant) -->
     <line x1="130" y1="65" x2="222" y2="65" stroke="var(--figure-ink)" stroke-width="1.7" stroke-linecap="round"/>
@@ -109,31 +107,24 @@
        STEP 3 — Fusion partielle (par l'eau), magma, volcan décalé
        ══════════════════════════════════════════════════════ -->
   <g id="step-3">
+    <line x1="463" y1="210" x2="479" y2="210" stroke="var(--figure-ink-soft)" stroke-width="0.9"/>
     <ellipse cx="430" cy="210" rx="32" ry="22"
              fill="var(--figure-accent)" fill-opacity="0.2" stroke="var(--figure-accent)" stroke-width="1.5"/>
-    <text x="430" y="214" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--figure-ink)">
-      fusion partielle
-    </text>
+    <text x="482" y="214" text-anchor="start" font-size="8.5" font-weight="600" fill="var(--figure-ink)">fusion partielle</text>
 
     <line x1="430" y1="188" x2="430" y2="56" stroke="var(--figure-accent)" stroke-width="3" stroke-linecap="round"/>
     <polygon points="430,46 423,60 437,60" fill="var(--figure-accent)"/>
 
     <polygon points="410,52 430,26 450,52" fill="var(--figure-accent)" stroke="var(--figure-accent)" stroke-width="1.2"/>
-    <text x="456" y="40" text-anchor="start" font-size="10" font-weight="700" fill="var(--figure-accent)">
-      volcan
-    </text>
-    <text x="456" y="52" text-anchor="start" font-size="9" fill="var(--figure-accent)">
-      (andésite)
-    </text>
+    <text x="456" y="36" text-anchor="start" font-size="10" font-weight="700" fill="var(--figure-accent)">volcan</text>
+    <text x="456" y="48" text-anchor="start" font-size="9" fill="var(--figure-accent)">(andésite)</text>
 
     <!-- CROISEMENT ASSUMÉ (2026-09-04, 21 %) : cette étiquette nomme un fait
          qui se lit SUR le plan plongeant — le décalage vers l'intérieur de la
          zone de fusion. La sortir du plan la détacherait de ce qu'elle
          désigne ; le bord du plan la traverse donc, sur un cinquième de sa
          largeur. Mesuré, pas ignoré. -->
-    <text x="430" y="240" text-anchor="middle" font-size="8.5" font-style="italic" fill="var(--figure-accent)">
-      décalé vers l’intérieur
-    </text>
+    <text x="482" y="231" text-anchor="start" font-size="8.5" font-style="italic" fill="var(--figure-accent)">décalé vers l’intérieur</text>
   </g><!-- /step-3 -->
 
   <!-- ══════════════════════════════════════════════════════
@@ -150,15 +141,9 @@
     <circle cx="464" cy="274" r="2.8" fill="var(--figure-accent)"/>
     <circle cx="502" cy="314" r="2.8" fill="var(--figure-accent)"/>
 
-    <text x="518" y="308" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--figure-accent)">
-      plan de Wadati-Benioff
-    </text>
-    <text x="518" y="320" text-anchor="start" font-size="8.5" fill="var(--figure-accent)">
-      (foyers de plus en plus
-    </text>
-    <text x="518" y="330" text-anchor="start" font-size="8.5" fill="var(--figure-accent)">
-      profonds vers l’intérieur)
-    </text>
+    <text x="540" y="308" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--figure-accent)">plan de Wadati-Benioff</text>
+    <text x="558" y="320" text-anchor="start" font-size="8.5" fill="var(--figure-accent)">(foyers de plus en plus</text>
+    <text x="558" y="332" text-anchor="start" font-size="8.5" fill="var(--figure-accent)">profonds vers l’intérieur)</text>
   </g><!-- /step-4 -->
 
 </svg>

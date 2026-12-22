@@ -94,7 +94,7 @@
     <!-- ── Direction fixe du référentiel (référence de l'angle θ) ──────── -->
     <line x1="300" y1="280" x2="470" y2="280"
           stroke="var(--figure-ink-soft)" stroke-width="1.2" stroke-dasharray="5,4"/>
-    <text x="430" y="270" text-anchor="middle" font-size="9.5"
+    <text x="476" y="276" text-anchor="start" font-size="9.5"
           fill="var(--figure-ink-soft)">direction fixe (référence)</text>
 
     <!-- ── Ligne peinte sur le solide, jusqu'au bord (θ = 40°) ─────────── -->
@@ -181,7 +181,7 @@
          par la flèche courbe « sens positif » (qui passe par (247;294) puis
          (277;330)) sur 20 % de sa largeur. Au-dessus, entre elle et le rayon
          d₁, la place est libre. -->
-    <text x="270" y="302" text-anchor="end" font-size="10.5"
+    <text x="308" y="329" text-anchor="start" font-size="10.5"
           fill="var(--figure-accent)"><tspan font-style="italic">d</tspan><tspan
           dy="3" font-size="8">1</tspan><tspan dy="-3" font-style="normal"> = 0,30 m</tspan>
     </text>
@@ -189,7 +189,7 @@
     <line x1="300" y1="312" x2="317" y2="312"
           stroke="var(--figure-accent)" stroke-width="2.6" stroke-linecap="round"/>
     <polygon points="324,312 315,308 315,316" fill="var(--figure-accent)"/>
-    <text x="312" y="302" text-anchor="middle" font-size="10.5"
+    <text x="308" y="302" text-anchor="start" font-size="10.5"
           fill="var(--figure-accent)"><tspan font-style="italic">v</tspan><tspan
           dy="3" font-size="7">1</tspan><tspan dy="-3" font-style="normal"> = 0,60 m/s</tspan>
     </text>

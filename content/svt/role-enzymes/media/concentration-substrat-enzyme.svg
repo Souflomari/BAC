@@ -50,9 +50,7 @@
     <text x="72" y="64" text-anchor="end" font-size="10.5" font-style="italic" fill="var(--figure-ink-soft)">vitesse</text>
     <text x="80" y="254" text-anchor="middle" font-size="10" fill="var(--figure-ink-soft)">0</text>
 
-    <text x="260" y="80" text-anchor="middle" font-size="10" font-style="italic" fill="var(--figure-ink-soft)">
-      quantité d’enzyme fixée
-    </text>
+    <text x="292" y="120" text-anchor="start" font-size="10" font-style="italic" fill="var(--figure-ink-soft)">quantité d’enzyme fixée</text>
   </g><!-- /step-1 -->
 
   <!-- ══════════════════════════════════════════════════════
@@ -70,9 +68,7 @@
          une barre de cote à y=54 sur x 350…440, exactement là où elle était
          centrée — et les étapes sont cumulatives, donc l'élève voit les deux
          ensemble (mesuré 88 %). -->
-    <text x="450" y="58" text-anchor="start" font-size="10" font-weight="600" fill="var(--figure-accent)">
-      palier (saturation)
-    </text>
+    <text x="440" y="94" text-anchor="end" font-size="10" font-weight="600" fill="var(--figure-accent)">palier (saturation)</text>
   </g><!-- /step-2 -->
 
   <!-- ══════════════════════════════════════════════════════

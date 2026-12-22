@@ -82,7 +82,7 @@
     <text x="330" y="116" font-size="12" fill="var(--figure-ink)">B : <tspan font-style="italic">z</tspan> = 3<tspan font-style="italic">i</tspan></text>
 
     <circle cx="380" cy="240" r="4" fill="var(--figure-ink)"/>
-    <text x="390" y="236" font-size="12" fill="var(--figure-ink)">C : <tspan font-style="italic">z</tspan> = 1 + <tspan font-style="italic">i</tspan></text>
+    <text x="328" y="258" font-size="12" fill="var(--figure-ink)">C :<tspan x="328" dy="14">​</tspan><tspan font-style="italic">z</tspan> = 1 + <tspan font-style="italic">i</tspan></text>
   </g><!-- /step-1 -->
 
   <!-- ══════════════════════════════════════════════════════
@@ -96,7 +96,7 @@
     <text x="128" y="320" text-anchor="end" font-size="12" fill="var(--figure-accent)">B′ : −3</text>
 
     <circle cx="260" cy="240" r="4" fill="var(--figure-accent)"/>
-    <text x="245" y="265" text-anchor="end" font-size="12" fill="var(--figure-accent)">C′ : −1 + <tspan font-style="italic">i</tspan></text>
+    <text x="312" y="258" text-anchor="end" font-size="12" fill="var(--figure-accent)">C′ : −1 + <tspan font-style="italic">i</tspan></text>
   </g><!-- /step-2 -->
 
   <!-- ══════════════════════════════════════════════════════

@@ -82,7 +82,7 @@
     <polygon points="612,300 600,295.5 600,304.5" fill="var(--figure-ink-soft)"/>
     <line x1="90" y1="312" x2="90" y2="50" stroke="var(--figure-ink-soft)" stroke-width="1.4"/>
     <polygon points="90,50 85.5,61 94.5,61" fill="var(--figure-ink-soft)"/>
-    <text x="604" y="304" font-size="11" font-style="italic" fill="var(--figure-ink-soft)">V (mL)</text>
+    <text x="592" y="293" font-size="11" font-style="italic" fill="var(--figure-ink-soft)">V (mL)</text>
     <text x="84" y="44" text-anchor="end" font-size="11" font-style="italic" fill="var(--figure-ink-soft)">pH</text>
 
     <line x1="90" y1="297" x2="90" y2="303" stroke="var(--figure-ink-soft)" stroke-width="1.1"/>
@@ -145,8 +145,8 @@
          (le croisement n'est pas au bout) ; les descendre les met sur le
          repère vertical de V_E/2 ; les monter, sur les deux pointillés de pH.
          Elles restent où elles sont, et le chiffre est écrit ici. -->
-    <text x="120" y="216" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-ink-soft)">demi-équivalence : V<tspan dy="3" font-size="8">E</tspan><tspan dy="-3">/2 = 7,5 mL</tspan></text>
-    <text x="120" y="229" text-anchor="start" font-size="9.5" font-style="italic" fill="var(--figure-ink-soft)">pH ≈ pK<tspan dy="3" font-size="7">A</tspan><tspan dy="-3"> ≈ 4,8 — pas non plus V</tspan><tspan dy="3" font-size="7">E</tspan></text>
+    <text x="248" y="248" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-ink-soft)">demi-équivalence :<tspan x="248" dy="13">V<tspan dy="3" font-size="8">E</tspan><tspan dy="-3">/2 = 7,5 mL</tspan></tspan></text>
+    <text x="248" y="276" text-anchor="start" font-size="9.5" font-style="italic" fill="var(--figure-ink-soft)">pH ≈ pK<tspan dy="3" font-size="7">A</tspan><tspan dy="-3"> ≈ 4,8 —</tspan><tspan x="248" dy="12">pas non plus V</tspan><tspan dy="3" font-size="7">E</tspan></text>
   </g><!-- /step-3 -->
 
   <!-- ══════════════════════════════════════════════════════

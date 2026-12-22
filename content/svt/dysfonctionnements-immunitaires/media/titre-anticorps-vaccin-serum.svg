@@ -66,8 +66,8 @@
 
   <!-- ══════════════════════════════ STEP 2 — courbe vaccination ═════════ -->
   <g id="step-2">
-    <line x1="185" y1="150" x2="199" y2="150" stroke="var(--figure-accent)" stroke-width="2.2"/>
-    <text x="203" y="153" text-anchor="start" font-size="10" font-weight="600" fill="var(--figure-accent)">vaccination</text>
+    <line x1="232" y1="157" x2="246" y2="157" stroke="var(--figure-accent)" stroke-width="2.2"/>
+    <text x="250" y="160" text-anchor="start" font-size="10" font-weight="600" fill="var(--figure-accent)">vaccination</text>
 
     <path d="
       M90,268 L105,266 L120,260 L140,245 L160,222 L180,195 L200,168
@@ -96,14 +96,14 @@
     <text x="100" y="68" text-anchor="start" font-size="9.5" font-weight="600" fill="var(--figure-ink-soft)">immédiat</text>
     <line x1="92" y1="78" x2="98" y2="70" stroke="var(--figure-ink-soft)" stroke-width="0.9"/>
 
-    <text x="162" y="252" text-anchor="middle" font-size="9" font-weight="600" fill="var(--figure-accent)">délai (jours-semaines)</text>
+    <text x="150" y="262" text-anchor="start" font-size="9" font-weight="600" fill="var(--figure-accent)">délai (jours-semaines)</text>
 
     <text x="450" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--figure-accent)">Vaccination : active + durable (mémoire)</text>
 
     <text x="450" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--figure-ink-soft)">Sérothérapie : passive + brève (aucune mémoire)</text>
 
-    <text x="648" y="50" text-anchor="end" font-size="10" font-weight="700" fill="var(--figure-ink)">rappel</text>
-    <text x="648" y="63" text-anchor="end" font-size="8.5" fill="var(--figure-ink-soft)">réponse secondaire</text>
+    <text x="648" y="66" text-anchor="end" font-size="10" font-weight="700" fill="var(--figure-ink)">rappel</text>
+    <text x="648" y="78" text-anchor="end" font-size="8.5" fill="var(--figure-ink-soft)">réponse secondaire</text>
   </g><!-- /step-4 -->
 
 </svg>

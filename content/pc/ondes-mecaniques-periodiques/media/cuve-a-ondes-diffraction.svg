@@ -105,9 +105,9 @@
        ══════════════════════════════════════════════════════ -->
   <g id="step-3">
     <circle cx="314" cy="176" r="3.2" fill="var(--figure-accent)"/>
-    <line x1="317" y1="173" x2="420" y2="120" stroke="var(--figure-ink-soft)" stroke-width="1"
+    <line x1="317" y1="173" x2="447" y2="85" stroke="var(--figure-ink-soft)" stroke-width="1"
           stroke-dasharray="3,3"/>
-    <text x="424" y="116" font-size="10.5" font-style="italic"
+    <text x="450" y="88" font-size="10.5" font-style="italic"
           fill="var(--figure-accent)">la fente ≈ une nouvelle source</text>
   </g><!-- /step-3 -->
 

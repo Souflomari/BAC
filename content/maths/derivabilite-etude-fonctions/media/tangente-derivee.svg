@@ -116,7 +116,7 @@
           stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="3,2"/>
     <text x="453" y="216" font-size="9.5" fill="var(--figure-ink)">M(3,2 ; 10,24)</text>
 
-    <text x="350" y="262" text-anchor="middle" font-size="9.5" font-style="italic"
+    <text x="240" y="296" text-anchor="end" font-size="9.5" font-style="italic"
           fill="var(--figure-ink-soft)">sécante : pente 5,2</text>
   </g><!-- /step-2 -->
 

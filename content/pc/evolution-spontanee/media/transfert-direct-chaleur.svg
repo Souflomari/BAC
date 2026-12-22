@@ -208,7 +208,7 @@
     <line x1="175" y1="135" x2="185" y2="125" stroke="var(--figure-accent)" stroke-width="1.3" stroke-linecap="round"/>
 
     <!-- Légende -->
-    <text x="320" y="300" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--figure-accent)">
+    <text x="320" y="324" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--figure-accent)">
       énergie → agitation thermique locale (chaleur)
     </text>
 

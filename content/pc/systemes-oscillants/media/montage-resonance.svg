@@ -168,7 +168,7 @@
           fill="var(--figure-regime-pseudo)">aiguë (amortissement faible)</text>
 
     <circle cx="325" cy="390" r="3" fill="var(--figure-regime-aperiodic)"/>
-    <text x="400" y="378" text-anchor="middle" font-size="10.5" font-weight="600"
+    <text x="392" y="380" text-anchor="start" font-size="10.5" font-weight="600"
           fill="var(--figure-regime-aperiodic)">floue (amortissement fort)</text>
   </g><!-- /step-3 -->
 

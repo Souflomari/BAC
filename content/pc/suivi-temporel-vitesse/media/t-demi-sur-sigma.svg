@@ -254,7 +254,7 @@
 
     <!-- Étiquette du palier σ_f, fond surface (couvre 2 traits de quadrillage) -->
     <rect x="289" y="292" width="114" height="16" fill="var(--figure-surface)"/>
-    <text x="295" y="304" font-size="10.5" fill="var(--figure-ink-soft)"
+    <text x="295" y="304" paint-order="stroke" stroke="var(--figure-surface)" stroke-width="3" stroke-linejoin="round" font-size="10.5" fill="var(--figure-ink-soft)"
           ><tspan font-style="italic">σ</tspan><tspan dy="3" font-size="7.5">f</tspan><tspan
           dy="-3"> = 0,18 S·m<tspan dy="-4" font-size="70%">−1</tspan></tspan></text>
   </g><!-- /step-2 -->

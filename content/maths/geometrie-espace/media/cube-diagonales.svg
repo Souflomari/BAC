@@ -73,7 +73,7 @@
     <text x="446" y="354" font-size="16" font-style="italic" fill="var(--figure-ink)">C</text>
     <text x="252" y="336" font-size="16" font-style="italic" fill="var(--figure-ink)">D</text>
     <text x="204" y="246" font-size="16" font-style="italic" fill="var(--figure-ink)">E</text>
-    <text x="390" y="246" font-size="16" font-style="italic" fill="var(--figure-ink)">F</text>
+    <text x="362" y="243" font-size="16" font-style="italic" fill="var(--figure-ink)">F</text>
     <text x="446" y="200" font-size="16" font-style="italic" fill="var(--figure-ink)">G</text>
     <text x="266" y="182" font-size="16" font-style="italic" fill="var(--figure-ink)">H</text>
   </g><!-- /step-1 -->

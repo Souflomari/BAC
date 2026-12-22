@@ -62,8 +62,8 @@
     <!-- Axe P / profondeur (vertical, croît vers le bas) -->
     <line x1="100" y1="60" x2="100" y2="412" stroke="var(--figure-ink)" stroke-width="1.6"/>
     <polygon points="100,424 94,410 106,410" fill="var(--figure-ink)"/>
-    <text x="66" y="238" text-anchor="middle" font-size="12" fill="var(--figure-ink)"
-          transform="rotate(-90 66 238)">P (profondeur)</text>
+    <text x="40" y="238" text-anchor="middle" font-size="12" fill="var(--figure-ink)"
+          transform="rotate(-90 40 238)">P (profondeur)</text>
 
     <!-- Graduations de température -->
     <line x1="428" y1="56" x2="428" y2="64" stroke="var(--figure-ink-soft)" stroke-width="1.2"/>
@@ -91,7 +91,7 @@
     <text x="272" y="156" font-size="10" fill="var(--figure-ink-soft)">schiste</text>
     <circle cx="363" cy="273" r="3.5" fill="var(--figure-ink)"/>
     <text x="373" y="263" font-size="10" fill="var(--figure-ink-soft)">gneiss</text>
-    <text x="150" y="98" font-size="10" font-style="italic" fill="var(--figure-ink-soft)">enfouissement, reste solide</text>
+    <text x="184" y="92" font-size="10" font-style="italic" fill="var(--figure-ink-soft)">enfouissement, reste solide</text>
   </g><!-- /step-2 -->
 
   <!-- ══════════════════════════════════════════════════════

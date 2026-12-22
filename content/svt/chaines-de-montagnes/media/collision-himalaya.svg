@@ -81,9 +81,7 @@
       marge active (comme aux Andes)
     </text>
 
-    <text x="305" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="var(--figure-accent)">
-      la Téthys plonge sous l’Asie — exactement comme aux Andes
-    </text>
+    <text x="401" y="162" text-anchor="end" font-size="10" font-weight="600" fill="var(--figure-accent)">la Téthys plonge sous l’Asie — exactement comme aux Andes</text>
   </g><!-- /step-1 -->
 
   <!-- ══════════════════════════════════════════════════════════════════
@@ -131,9 +129,7 @@
       3 — l’océan a disparu : contact direct, la subduction s’arrête
     </text>
 
-    <text x="470" y="352" text-anchor="middle" font-size="10" font-weight="600" fill="var(--figure-accent)">
-      contact direct — plus aucun océan entre les deux
-    </text>
+    <text x="470" y="359" text-anchor="middle" font-size="10" font-weight="600" fill="var(--figure-accent)">contact direct — plus aucun océan entre les deux</text>
 
     <rect x="280" y="379" width="190" height="45" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
     <text x="375" y="405" text-anchor="middle" font-size="10" font-weight="600" fill="var(--figure-ink)">Inde</text>
@@ -182,7 +178,7 @@
     <line x1="580" y1="470" x2="580" y2="560" stroke="var(--figure-accent)" stroke-width="1.6"/>
     <line x1="576" y1="470" x2="584" y2="470" stroke="var(--figure-accent)" stroke-width="1.6"/>
     <line x1="576" y1="560" x2="584" y2="560" stroke="var(--figure-accent)" stroke-width="1.6"/>
-    <text x="590" y="515" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--figure-accent)">70-80 km</text>
+    <text x="590" y="505" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--figure-accent)">70-80 km</text>
 
     <text x="330" y="592" text-anchor="middle" font-size="10" font-weight="600" fill="var(--figure-accent)">
       la croûte double d’épaisseur — c’est elle qui porte la chaîne si haut

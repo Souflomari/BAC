@@ -97,10 +97,8 @@
     <line x1="146" y1="204" x2="146" y2="212" stroke="var(--figure-accent)" stroke-width="1.6"/>
     <text x="146" y="224" text-anchor="middle" font-size="10" fill="var(--figure-accent)">2</text>
 
-    <line x1="150" y1="92" x2="172" y2="116" stroke="var(--figure-accent)" stroke-width="1" stroke-dasharray="3,2"/>
-    <text x="176" y="124" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-accent)">
-      optimum ≈ pH 2
-    </text>
+    <line x1="150" y1="92" x2="190" y2="118" stroke="var(--figure-accent)" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="194" y="124" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--figure-accent)">optimum ≈ pH 2</text>
   </g><!-- /step-3 -->
 
 </svg>

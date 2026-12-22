@@ -24,7 +24,7 @@
 </g>
 <g id="step-3">
 <line x1="390.5" y1="389.0" x2="462.0" y2="296.9" stroke="var(--figure-energy-L)" stroke-width="2.6" stroke-linecap="round"/><polygon points="468.7,288.2 465.6,299.8 458.3,294.1" fill="var(--figure-energy-L)"/>
-<text x="481.1" y="280.6" font-size="16" fill="var(--figure-energy-L)" font-weight="700" text-anchor="start">n = AB ∧ AC</text>
+<text x="481.1" y="314" font-size="16" fill="var(--figure-energy-L)" font-weight="700" text-anchor="start">n = AB ∧ AC</text>
 <polyline points="379.8,331.3 395.0,311.8 405.7,369.5" fill="none" stroke="var(--figure-energy-C)" stroke-width="1.6" opacity="0.85"/>
 <polyline points="349.2,347.7 364.4,328.2 405.7,369.5" fill="none" stroke="var(--figure-regime-pseudo)" stroke-width="1.6" opacity="0.85"/>
 </g>
@@ -38,7 +38,7 @@
 <ellipse cx="314.1" cy="169.4" rx="295.3" ry="88.6" fill="none" stroke="var(--figure-regime-aperiodic)" stroke-width="1.1" stroke-opacity="0.5" stroke-dasharray="4 4"/>
 <circle cx="314.1" cy="169.4" r="4.2" fill="var(--figure-regime-aperiodic)"/><text x="308.1" y="153.4" font-size="17" font-weight="600" fill="var(--figure-ink)">Ω</text>
 <line x1="314.1" y1="169.4" x2="609.4" y2="169.4" stroke="var(--figure-regime-aperiodic)" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text x="449.9" y="153.4" font-size="15" fill="var(--figure-regime-aperiodic)" font-weight="700" text-anchor="start">R = √5</text>
+<text x="486" y="189" font-size="15" fill="var(--figure-regime-aperiodic)" font-weight="700" text-anchor="start">R = √5</text>
 </g>
 <g id="step-6">
 <line x1="314.1" y1="169.4" x2="251.5" y2="250.0" stroke="var(--figure-accent)" stroke-width="2.6" stroke-linecap="round"/>

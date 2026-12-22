@@ -91,7 +91,7 @@
     <!-- ── Axe des positions ────────────────────────────────────────────── -->
     <line x1="40" y1="200" x2="600" y2="200" stroke="var(--figure-ink-soft)" stroke-width="1.2"/>
     <polygon points="600,200 590,195 590,205" fill="var(--figure-ink-soft)"/>
-    <text x="600" y="216" text-anchor="end" font-size="9.5" fill="var(--figure-ink-soft)">x (position)</text>
+    <text x="600" y="247" text-anchor="end" font-size="9.5" fill="var(--figure-ink-soft)">x (position)</text>
 
     <!-- ── Étiquettes de milieu ─────────────────────────────────────────── -->
     <text x="180" y="70" text-anchor="middle" font-size="11" fill="var(--figure-ink-soft)">vide (n = 1)</text>
@@ -125,7 +125,7 @@
          est centrée SUR l'interface et déborde du rectangle du verre — c'est
          son propos, pas un défaut. L'exception est écrite ici, comme
          data-rature pour un trait qui barre exprès. -->
-    <text data-hors-panneau="1" x="320" y="135" text-anchor="middle" font-size="9.5" fill="var(--figure-ink-soft)">
+    <text data-hors-panneau="1" x="320" y="135" paint-order="stroke" stroke="var(--figure-surface)" stroke-width="3" stroke-linejoin="round" text-anchor="middle" font-size="9.5" fill="var(--figure-ink-soft)">
       même ν de part et d’autre de l’interface
     </text>
   </g><!-- /step-2 -->
@@ -153,8 +153,8 @@
     <!-- ── Annotations de lecture ────────────────────────────────────────── -->
     <!-- data-hors-panneau : la conclusion compare les deux milieux ; centrée
          sur l'interface, elle déborde forcément du rectangle du verre. -->
-    <text data-hors-panneau="1" x="330" y="314" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-accent)">ν inchangée → couleur inchangée</text>
-    <text data-hors-panneau="1" x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-accent)">seule λ diminue</text>
+    <text data-hors-panneau="1" x="470" y="314" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-accent)">ν inchangée → couleur inchangée</text>
+    <text data-hors-panneau="1" x="470" y="330" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-accent)">seule λ diminue</text>
   </g><!-- /step-3 -->
 
 </svg>

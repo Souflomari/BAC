@@ -158,8 +158,8 @@
     <polygon points="205,105 218,99.5 218,110.5" fill="var(--figure-ink-soft)"/>
     <text x="317" y="122" text-anchor="middle" font-size="14" font-style="italic" fill="var(--figure-ink-soft)">I</text>
 
-    <text x="317" y="137" text-anchor="middle" font-size="10.5" fill="var(--figure-ink)"
-          >(sens inverse des électrons)</text>
+    <text x="320" y="137" text-anchor="middle" font-size="10.5" fill="var(--figure-ink)"
+          >(sens inverse<tspan x="320" dy="13">des électrons)</tspan></text>
 
   </g><!-- /step-3 -->
 

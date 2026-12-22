@@ -61,7 +61,7 @@
 
   <path d="M150,255 C190,255 215,280 220,320 C225,360 210,400 180,425 C160,440 140,430 135,405 C120,370 110,330 115,295 C120,270 130,258 150,255 Z"
         fill="var(--figure-surface)" stroke="var(--figure-ink-soft)" stroke-width="1.6"/>
-  <text x="175" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-ink)">Amérique du Sud</text>
+  <text x="162" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-ink)">Amérique du Sud</text>
 
   <path d="M520,50 C580,35 660,45 690,80 C710,110 700,150 670,175 C630,205 560,210 520,180 C495,160 490,120 500,90 C505,70 510,58 520,50 Z"
         fill="var(--figure-surface)" stroke="var(--figure-ink-soft)" stroke-width="1.6"/>
@@ -69,7 +69,7 @@
 
   <path d="M498,145 C505,150 510,165 505,180 C502,190 495,192 492,182 C488,168 490,152 498,145 Z"
         fill="var(--figure-surface)" stroke="var(--figure-ink-soft)" stroke-width="1.4"/>
-  <text x="465" y="150" text-anchor="end" font-size="9.5" fill="var(--figure-ink-soft)">Japon</text>
+  <text x="486" y="163" text-anchor="end" font-size="9.5" fill="var(--figure-ink-soft)">Japon</text>
 
   <path d="M550,280 C610,270 660,285 675,320 C685,345 665,375 620,385 C580,393 540,380 525,350 C515,325 525,295 550,280 Z"
         fill="var(--figure-surface)" stroke="var(--figure-ink-soft)" stroke-width="1.6"/>
@@ -103,7 +103,7 @@
       <polygon points="250,420 244,432 256,432"/>
       <polygon points="650,150 644,162 656,162"/>
     </g>
-    <text x="380" y="436" text-anchor="middle" font-size="10" font-style="italic" fill="var(--figure-ink-soft)">
+    <text x="420" y="436" text-anchor="middle" font-size="10" font-style="italic" fill="var(--figure-ink-soft)">
       épicentres (●) et volcans actifs (▲) — répartition au premier regard
     </text>
   </g><!-- /step-1 -->
@@ -155,9 +155,7 @@
           fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-dasharray="5,4"/>
     <path d="M500,55 C498,110 500,160 515,210 C530,260 540,320 555,385"
           fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-dasharray="5,4"/>
-    <text x="145" y="435" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--figure-ink)">
-      frontière de plaque — coïncide avec les lignes
-    </text>
+    <text x="40" y="450" text-anchor="start" font-size="9.5" font-style="italic" fill="var(--figure-ink)">frontière de plaque — coïncide avec les lignes</text>
 
     <!-- Vecteurs GPS : le mouvement, mesuré aujourd'hui -->
     <line x1="245" y1="95" x2="270" y2="78" stroke="var(--figure-accent)" stroke-width="2" stroke-linecap="round"/>

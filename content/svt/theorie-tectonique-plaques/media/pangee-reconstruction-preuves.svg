@@ -61,7 +61,7 @@
              C522,335 505,368 475,382 C440,398 395,392 365,378
              L345,380 L335,345 L348,315 L332,285 L352,255 L338,230 Z"
           fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.7"/>
-    <text x="440" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="var(--figure-ink)">Afrique</text>
+    <text x="421" y="278" text-anchor="middle" font-size="11" font-weight="600" fill="var(--figure-ink)">Afrique</text>
 
     <!-- Jointure — bord du plateau continental, PAS le littoral actuel : accent -->
     <path d="M345,195 L338,230 L352,255 L332,285 L348,315 L335,345 L345,380"
@@ -75,14 +75,14 @@
           stroke-width="0.9" stroke-dasharray="3,2"/>
     <text x="326" y="244" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--figure-accent)">bord du plateau</text>
     <text x="326" y="256" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--figure-accent)">continental</text>
-    <text x="326" y="268" text-anchor="end" font-size="9" fill="var(--figure-accent)">(pas le littoral actuel)</text>
+    <text x="326" y="272" text-anchor="end" font-size="9" fill="var(--figure-accent)">(pas le littoral actuel)</text>
 
     <!-- Antarctique -->
     <path d="M300,400 C330,385 380,382 420,388 C460,395 490,410 500,435
              C508,455 495,475 470,485 C430,500 370,498 335,480
              C310,467 295,445 295,420 C295,412 297,406 300,400 Z"
           fill="var(--figure-surface)" stroke="var(--figure-ink-soft)" stroke-width="1.5"/>
-    <text x="397" y="445" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-ink)">Antarctique</text>
+    <text x="372" y="441" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--figure-ink)">Antarctique</text>
 
     <!-- Inde -->
     <path d="M535,150 C565,140 600,145 615,168 C625,185 618,205 600,215
@@ -103,7 +103,7 @@
          « Mesosaurus », c'est une preuve d'une étape qui vient barrer
          l'étiquette d'une autre — le défaut naît de la superposition des
          étapes, jamais visible en regardant une seule. -->
-    <text x="648" y="338" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-ink)">Australie</text>
+    <text x="672" y="338" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--figure-ink)">Australie</text>
   </g><!-- /step-1 -->
 
   <g id="step-2">
@@ -116,13 +116,13 @@
          la rayait sur 71 % de sa largeur — la preuve paléontologique barrée
          par la preuve géologique. Au-dessus, l'inter-ellipse est libre, et
          c'est aussi de ce côté-là que « Cynognathus » porte la sienne. -->
-    <text x="345" y="324" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--figure-accent)">Mesosaurus</text>
+    <text x="345" y="324" paint-order="stroke" stroke="var(--figure-surface)" stroke-width="3" stroke-linejoin="round" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--figure-accent)">Mesosaurus</text>
 
     <!-- Cynognathus — à cheval sur la jointure, plus haut -->
     <ellipse cx="308" cy="222" rx="18" ry="11" fill="var(--figure-accent)" fill-opacity="0.28" stroke="var(--figure-accent)" stroke-width="1.2"/>
     <ellipse cx="382" cy="222" rx="18" ry="11" fill="var(--figure-accent)" fill-opacity="0.28" stroke="var(--figure-accent)" stroke-width="1.2"/>
     <line x1="326" y1="222" x2="364" y2="222" stroke="var(--figure-accent)" stroke-width="1" stroke-dasharray="3,3"/>
-    <text x="345" y="207" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--figure-accent)">Cynognathus</text>
+    <text x="345" y="207" paint-order="stroke" stroke="var(--figure-surface)" stroke-width="3" stroke-linejoin="round" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--figure-accent)">Cynognathus</text>
 
     <!-- Glossopteris — présent sur les cinq masses -->
     <circle cx="232" cy="255" r="10" fill="var(--figure-accent)" fill-opacity="0.22" stroke="var(--figure-accent)" stroke-width="1"/>
@@ -142,9 +142,9 @@
           fill="none" stroke="var(--figure-accent)" stroke-width="3" stroke-linecap="round"/>
     <!-- REMONTÉE de 14 px (2026-09-04) : à y=365, l'étiquette était traversée
          par le contour du continent qui passe en y≈370 sous elle (21 %). -->
-    <text x="255" y="351" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--figure-accent)">Argentine</text>
+    <text x="215" y="316" text-anchor="start" font-size="9.5" font-weight="600" fill="var(--figure-accent)">Argentine</text>
     <text x="460" y="343" text-anchor="start" font-size="9.5" font-weight="600" fill="var(--figure-accent)">Afrique australe</text>
-    <text x="390" y="400" text-anchor="middle" font-size="9.5" fill="var(--figure-accent)">chaînes plissées, même structure, mêmes roches</text>
+    <text x="290" y="402" text-anchor="end" font-size="9.5" fill="var(--figure-accent)">chaînes plissées, même structure, <tspan x="290" dy="12">​</tspan>mêmes roches</text>
   </g><!-- /step-3 -->
 
   <g id="step-4">
@@ -170,12 +170,10 @@
     <!-- Forêt tropicale en Antarctique — décalée pour ne pas chevaucher le
          libellé du pôle Sud juste au-dessus -->
     <circle cx="455" cy="455" r="5" fill="var(--figure-accent)" fill-opacity="0.4" stroke="var(--figure-accent)" stroke-width="1.2"/>
-    <text x="465" y="458" font-size="9" fill="var(--figure-accent)">fossiles de forêt</text>
-    <text x="465" y="469" font-size="9" fill="var(--figure-accent)">tropicale (aujourd’hui polaire)</text>
+    <text x="465" y="458" paint-order="stroke" stroke="var(--figure-surface)" stroke-width="3" stroke-linejoin="round" font-size="9" fill="var(--figure-accent)">fossiles de forêt</text>
+    <text x="465" y="469" paint-order="stroke" stroke="var(--figure-surface)" stroke-width="3" stroke-linejoin="round" font-size="9" fill="var(--figure-accent)">tropicale (aujourd’hui polaire)</text>
 
-    <text x="390" y="502" text-anchor="middle" font-size="10" font-style="italic" fill="var(--figure-accent)">
-      stries glaciaires (~300 Ma) rayonnant depuis le pôle Sud — climat incompatible avec la position actuelle
-    </text>
+    <text x="390" y="509" text-anchor="middle" font-size="10" font-style="italic" fill="var(--figure-accent)">stries glaciaires (~300 Ma) rayonnant depuis le pôle Sud — climat incompatible avec la position actuelle</text>
   </g><!-- /step-4 -->
 
 </svg>

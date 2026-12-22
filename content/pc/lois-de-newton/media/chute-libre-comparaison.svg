@@ -63,7 +63,7 @@
     <circle cx="460" cy="140.5" r="18" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="2.2"/>
 
     <line x1="278" y1="140.5" x2="442" y2="140.5" stroke="var(--figure-accent)" stroke-width="1.6" stroke-dasharray="6 4"/>
-    <text x="360" y="122" text-anchor="middle" font-size="14" fill="var(--figure-accent)"><tspan font-style="italic">a</tspan><tspan dy="4" font-size="65%">G</tspan><tspan dy="-4"> = </tspan><tspan font-style="italic">g</tspan><tspan> — même valeur, quelle que soit la masse</tspan></text>
+    <text x="360" y="178" text-anchor="middle" font-size="14" fill="var(--figure-accent)"><tspan font-style="italic">a</tspan><tspan dy="4" font-size="65%">G</tspan><tspan dy="-4"> = </tspan><tspan font-style="italic">g</tspan><tspan> — même valeur, quelle que soit la masse</tspan></text>
   </g>
 
   <g id="step-3">

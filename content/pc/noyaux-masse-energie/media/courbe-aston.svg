@@ -121,10 +121,10 @@
     <circle cx="580" cy="122.3" r="3.2" fill="var(--figure-accent)"/>
 
     <!-- Étiquette ⁴He, avec repère discret -->
-    <line x1="91" y1="140" x2="132" y2="163"
+    <line x1="91" y1="140" x2="118" y2="170"
           stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="3,2"/>
-    <text x="138" y="166" font-size="9.5" fill="var(--figure-ink)">
-      <tspan dy="-5" font-size="7.5">4</tspan><tspan dy="5">He — 7,08 MeV/nucléon</tspan>
+    <text x="104" y="183" font-size="9.5" fill="var(--figure-ink)">
+      <tspan dy="-5" font-size="7.5">4</tspan><tspan dy="5">He — 7,08</tspan><tspan x="104" dy="12">MeV/nucléon</tspan>
     </text>
 
     <!-- Étiquette ²³⁵U, avec repère discret -->

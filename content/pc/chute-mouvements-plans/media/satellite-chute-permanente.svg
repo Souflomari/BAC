@@ -102,7 +102,7 @@
     <polygon points="432.58,281 428.58,270 436.58,270" fill="var(--figure-accent)"/>
     <text x="440" y="248" font-size="10" fill="var(--figure-accent)">chute</text>
 
-    <text x="320" y="454" text-anchor="middle" font-size="11" fill="var(--figure-accent)">elle tombe en permanence — mais le sol se dérobe toujours autant : elle ne le touche jamais</text>
+    <text x="320" y="467" text-anchor="middle" font-size="11" fill="var(--figure-accent)">elle tombe en permanence — mais le sol se dérobe toujours autant : elle ne le touche jamais</text>
   </g><!-- /step-3 -->
 
 </svg>

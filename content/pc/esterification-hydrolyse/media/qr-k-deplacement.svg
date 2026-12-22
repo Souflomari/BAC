@@ -104,7 +104,7 @@
     <circle cx="460" cy="160" r="4" fill="var(--figure-accent)"/>
     <text x="508" y="166" font-size="15" font-style="italic" font-weight="600"
           fill="var(--figure-accent)">K</text>
-    <text x="460" y="125" text-anchor="middle" font-size="10"
+    <text x="450" y="143" text-anchor="end" font-size="10"
           fill="var(--figure-ink-soft)">(Q<tspan dy="3" font-size="7">r,i</tspan><tspan
           dy="-3"> = K : système à l&#8217;équilibre)</tspan></text>
   </g><!-- /step-1 -->

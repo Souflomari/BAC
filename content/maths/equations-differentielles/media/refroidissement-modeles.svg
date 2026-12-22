@@ -149,9 +149,9 @@
           stroke-width="2" stroke-dasharray="5,4" stroke-linecap="round"/>
     <circle cx="237.3" cy="320" r="3.2" fill="var(--figure-ink-soft)"/>
 
-    <text x="250" y="301" font-size="10.5" font-weight="600" fill="var(--figure-ink-soft)">Modèle A — rythme constant</text>
-    <text x="250" y="314" font-size="9.5" font-style="italic" fill="var(--figure-ink-soft)">T(t) = 90 − 5,5 t</text>
-    <text x="250" y="327" font-size="9" fill="var(--figure-ink-soft)">s’arrête à 20 °C (t ≈ 12,7 min)</text>
+    <text x="250" y="342" font-size="10.5" font-weight="600" fill="var(--figure-ink-soft)">Modèle A — rythme constant</text>
+    <text x="250" y="356" font-size="9.5" font-style="italic" fill="var(--figure-ink-soft)">T(t) = 90 − 5,5 t</text>
+    <text x="250" y="369" font-size="9" fill="var(--figure-ink-soft)">s’arrête à 20 °C (t ≈ 12,7 min)</text>
   </g><!-- /step-3 -->
 
   <g id="step-4">

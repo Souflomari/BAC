@@ -65,7 +65,8 @@
 
     <!-- Point fixe P au sol -->
     <circle cx="320" cy="180" r="4.5" fill="var(--figure-ink)"/>
-    <text x="332" y="184" font-size="11" fill="var(--figure-ink)">P (point fixe au sol)</text>
+    <line x1="325" y1="180" x2="368" y2="180" stroke="var(--figure-ink-soft)" stroke-width="0.9"/>
+    <text x="372" y="184" font-size="11" fill="var(--figure-ink)">P (point fixe au sol)</text>
 
     <!-- Satellite -->
     <circle cx="320" cy="80" r="6" fill="var(--figure-ink)"/>
@@ -79,7 +80,7 @@
     <path d="M284.09,171.30 A105,105 0 0,1 355.91,171.30"
           fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
     <polygon points="363.4,174.0 354.2,176.0 357.6,166.6" fill="var(--figure-ink)"/>
-    <text x="320" y="150" text-anchor="middle" font-size="10.5" fill="var(--figure-ink)">Terre : T<tspan dy="3" font-size="7.5">Terre</tspan><tspan dy="-3"> ≈ 24 h</tspan></text>
+    <text x="312" y="150" text-anchor="end" font-size="10.5" fill="var(--figure-ink)">Terre : T<tspan dy="3" font-size="7.5">Terre</tspan><tspan dy="-3"> ≈ 24 h</tspan></text>
   </g><!-- /step-2 -->
 
   <!-- ══════════════════════════════════════════════════════
