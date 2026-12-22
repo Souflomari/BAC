@@ -69,7 +69,7 @@ scene("table", {
 
 /* ---------- 5. la courbe de exp : équations, inéquations, point, tangente, course ---------- */
 scene("expo", {
-  p: { ex: 0, u3: 0, kOn: 0, k: 5, kPt: 0, ki: 0, nl: 0, sol: 0, pt: 0, px: X_RAPPEL, ptk: 0, tg: 0, ratio: 0, xr: 1, fcn: 0 },
+  p: { ex: 0, u3: 0, kOn: 0, k: 5, kPt: 0, ki: 0, nl: 0, sol: 0, pt: 0, px: X_RAPPEL, ptk: 0, tg: 0, ratio: 0, xr: 1, fcn: 0, fc: 0 },
   build(g) {
     const X = (x) => 500 + 130 * x, Y = (y) => 520 - 54 * y; this.X = X; this.Y = Y;
     // le repère
@@ -87,7 +87,7 @@ scene("expo", {
     this.kI = E("line", { x1: X(-3.3), class: "k-a", "stroke-width": 7, "stroke-linecap": "round" }, cg);
     this.cEx = E("path", { d: courbe(Math.exp, -3.3, 2.3, X, Y, 200), class: "k-ink nofill", "stroke-width": 3, pathLength: 1000, "stroke-dasharray": "1000 1000" }, cg);
     this.cU3 = E("path", { d: courbe((x) => Math.exp(3 * x), -3.3, 0.76, X, Y, 200), class: "k-a nofill", "stroke-width": 3, "stroke-dasharray": "9 6" }, cg);
-    this.cF = FCN.map((F) => F && E("path", { d: courbe(F.f, F.x0, F.x1, X, Y, 240), class: "k-ink nofill", "stroke-width": 3 }, cg));
+    this.cF = FCN.map((F) => F && E("path", { d: courbe(F.f, F.x0, F.x1, X, Y, 240), class: "k-ink nofill", "stroke-width": 3, pathLength: 1000, "stroke-dasharray": "1000 1000" }, cg));
     this.lF = FCN.map((F) => F && fx(pl, X(F.lx), Y(F.ly), F.lab, "t-lab2 s-ink", F.an));
     this.tgL = E("line", { class: "k-a", "stroke-width": 3 }, cg);
     this.lEx = fx(pl, X(1.9) - 16, Y(Math.exp(1.9)) + 6, "*y* = e^{*x*}", "t-lab2 s-ink", "end");
@@ -133,7 +133,8 @@ scene("expo", {
     show(this.pl, (1 - p.nl) * (1 - p.ratio)); show(this.nlG, p.nl); show(this.rg, p.ratio); show(this.nlS, p.sol);
     this.cEx.style.strokeDashoffset = 1000 * (1 - p.ex); show(this.lEx, clamp(p.ex * 2 - 1, 0, 1));
     show(this.cU3, p.u3); show(this.lU3, p.u3);
-    this.cF.forEach((c, i) => { if (c) { show(c, fi === i ? 1 : 0); show(this.lF[i], fi === i ? 1 : 0); } });
+    // la courbe de la fonction étudiée se trace (fc : 0 → 1) à la révélation : avant, elle donnerait la réponse
+    this.cF.forEach((c, i) => { if (c) { c.style.strokeDashoffset = 1000 * (1 - p.fc); show(c, fi === i && p.fc > 0 ? 1 : 0); show(this.lF[i], fi === i ? clamp(p.fc * 2 - 1, 0, 1) : 0); } });
     // la droite y = k
     const k = p.k, yk = Y(k);
     this.kL.setAttribute("y1", f(yk)); this.kL.setAttribute("y2", f(yk)); show(this.kL, p.kOn);

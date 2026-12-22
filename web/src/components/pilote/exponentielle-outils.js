@@ -39,8 +39,10 @@ function mantisse(x, d) {
 export const sciF = (x, d = 1) => { const [m, e] = mantisse(x, d); return `${fr(m, d)} × 10^{${e < 0 ? "−" : ""}${Math.abs(e)}}`; };
 /** une formule en ligne dans le panneau (rendue par KaTeX) avec son texte de repli */
 export const M = (tex, alt) => `<span class="m" data-tex="${String(tex).replace(/"/g, "&quot;")}">${alt ?? tex}</span>`;
+/** un mot entier, lettres accentuées comprises (\b coupait « expérimentales » après « exp »), et l'espace qui le suit */
+const MOT = /([A-Za-zÀ-ÖØ-öø-ÿ0-9_]+)( (?=\S))?/g;
 /** « ln » et « exp » en romain dans le texte du panneau (classe fn), hors balises et hors [[fiches]] ; l'espace insécable est gardée */
-export const fnHTML = (h) => typeof h !== "string" ? h : h.split(/(<[^>]+>|\[\[[^\]]*\]\])/).map((p, i) => i % 2 ? p : p.replace(/\b(ln|exp)\b( (?=\S))?/g, (m, w, sp) => `<span class="fn">${w}</span>${sp ? "\u00A0" : ""}`)).join("");
+export const fnHTML = (h) => typeof h !== "string" ? h : h.split(/(<[^>]+>|\[\[[^\]]*\]\])/).map((p, i) => i % 2 ? p : p.replace(MOT, (m, w, sp) => w !== "ln" && w !== "exp" ? m : `<span class="fn">${w}</span>${sp ? "\u00A0" : ""}`)).join("");
 /** un nombre sans zéros inutiles : 2,250 → 2,25 ; 2,000 → 2 */
 export const sansZeros = (s) => (s.includes(",") ? s.replace(/0+$/, "").replace(/,$/, "") : s);
 /** un nombre pour KaTeX : 2{,}25 */
@@ -139,7 +141,10 @@ export function outilsScene(ctx) {
       if (!q) return;
       const it = q[0] === "*" && q.length > 2 && q.endsWith("*");
       if (it) { items.push({ txt: q.slice(1, -1), dy, small, it }); return; }
-      q.split(/(\bln\b|\bexp\b)/).forEach((w) => { if (w) items.push({ txt: w, dy, small, it: false, fn: w === "ln" || w === "exp" }); });
+      let brut = "";
+      const vider = () => { if (brut) items.push({ txt: brut, dy, small, it: false, fn: false }); brut = ""; };
+      q.split(/([A-Za-zÀ-ÖØ-öø-ÿ0-9_]+)/).forEach((w) => { if (w !== "ln" && w !== "exp") { brut += w; return; } vider(); items.push({ txt: w, dy, small, it: false, fn: true }); });
+      vider();
     });
     String(str).split(/(\^\{[^}]*\}|_\{[^}]*\})/).forEach((part) => {
       if (!part) return;
