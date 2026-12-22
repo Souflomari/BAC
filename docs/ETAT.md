@@ -33,14 +33,21 @@ vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 L'[audit du 22 décembre](audits/2026-12-22-audit-methode.md) fixe l'ordre, et l'[ADR 0053](decisions/0053-critere-d-arret-et-seances-courtes.md)
 dit quand une leçon est finie.
 
-1. **Corriger** d'après les 30 rapports de Neon (PR 91 à 120), premier semestre d'abord, avec les ruses d'exercices
-   signalées par `pilotes-exercices-ruses` dans les mêmes leçons.
-2. **Lier** au site les leçons finies : `web/src/app/matieres/[subject]/page.tsx` n'en connaît qu'une par matière.
-3. **Écrire** particule-chargee.
+1. **Relire les corrections** par un lecteur neuf. Celles des 30 rapports de Neon (PR 91 à 120) sont entrées le
+   22 décembre, un commit par leçon, sauf `muscle` et `genie-genetique` (branches `corrections/muscle` et
+   `corrections/genie-genetique`, dans leurs séances). Une leçon n'est finie qu'après cette relecture ; sa PR de
+   rapport se ferme alors, et la leçon entre dans `web/src/lib/pilotes.ts`, la liste de celles que le site propose.
+2. **Écrire** particule-chargee : plan révisé (`docs/refonte/specs/particule-chargee.md`), à relire ; trois sujets du bac
+   transcrits et vérifiés.
+3. **Compter les ruses par question** : le contrôle de la branche `corrections/ruses` (commit f0eaf4c1) est plus juste,
+   mais signale quinze leçons au-dessus de leur plafond ; il entre quand elles sont reprises.
 
-Restes connus : défaut d'énoncé d'ondes-progressives / `ondes-deux-trajets` (rapport 56) ; compteur « ADN : 2q » coupé à
-390 px (mitose-adn) ; gabarits en double entre `ln-fonction.js` et `logarithme.js` ; deux sujets de 2026 en génétique des
-populations sans second lecteur.
+Restes connus :
+- respiration-fermentation : l'énergie du glucose (2 860 kJ) n'a pas de source dans le dépôt ; la leçon n'est pas proposée
+  tant qu'on n'a ni source ni partie 10 retirée.
+- complexes : l'exercice 7 a) se devine encore. ondes-progressives / `ondes-deux-trajets` : défaut d'énoncé (rapport 56).
+- gabarits en double entre `ln-fonction.js` et `logarithme.js` ; deux sujets de 2026 en génétique des populations sans
+  second lecteur.
 
 ## Production
 

@@ -33,7 +33,7 @@ Newton » (niveaux d'énergie, quantification, transition, orbite de l'électron
 modèle de Bohr) **n'apparaît sur aucune d'elles**. Les exercices de mécanique de
 ces sessions portent systématiquement sur : lois de Newton / plan incliné, chute
 verticale (fluide visqueux), mouvements plans (projectile, champ de pesanteur),
-mouvement d'une **particule chargée dans un champ magnétique/électrique uniforme**
+mouvement d'une **particule chargée dans un champ magnétique uniforme**
 (2016 N — à ne pas confondre : c'est `chute-mouvements-plans`/`lois-de-newton`, la
 particule y est traitée par la 2ᵉ loi de Newton dans un champ uniforme, sans
 quantification ni orbite atomique), **satellite artificiel** (2022 N, 2025 N —

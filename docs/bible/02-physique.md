@@ -184,7 +184,7 @@ dossier `content/pc/<slug>` existant, ou « absente ».
 | M1 | Lois de Newton (cinématique, Frenet, 2ᵉ et 3ᵉ lois) | ✓ | ✓ | ✓ | mécanique 27 % (SVT 26 %) | partout (outil) ; 2019 (tremplin) | moyenne | `lois-de-newton` (scène tremplin) |
 | M2 | Chute verticale libre et avec frottement ; Euler | ✓ | ✓ | chute libre | idem | 2018, 2020, 2021, 2022, 2023, 2024 ; PC N, PC R, SVT N 2026 (01 : 3/10 + 2/10) | moyenne | `chute-mouvements-plans` R1, R7-R8 |
 | M3 | Plan horizontal ou incliné ; projectile | ✓ | ✓ | ✓ | idem | 2019 ; SM N, SVT R 2026 (01 : 2/10 + 2/10) | moyenne | `lois-de-newton` R7 ; `chute-mouvements-plans` R2-R5 |
-| M4 | Particule chargée : champ magnétique (et électrique en SM) | ✓ (B) | ✓ (B, E) | — | idem | 2016 N cité par le corpus (non transcrit) | moyenne | B : `chute-mouvements-plans` R6 (scène 3D) ; **E absent** |
+| M4 | Particule chargée : champ magnétique (et électrique en SM) | ✓ (B) | ✓ (B, E) | — | idem | 2016 N (transcrit, `_incoming/pc-2016-n.md`) | moyenne | B : `chute-mouvements-plans` R6 (scène 3D) ; **E absent** |
 | M5 | Satellites et planètes, Kepler | ✓ | ✓ | — | idem | 2022, 2025 (01 : 2/10) | moyenne | `chute-mouvements-plans` R9-R10 (scène 3D) |
 | M6 | Rotation autour d'un axe fixe | ✓ | ✓ | — | idem | 2011 R, 2024 ; SM R 2026 (poulie) | haute | `rotation-axe-fixe` (scène 3D manège) |
 | M7 | Systèmes oscillants (élastique, pesant, torsion ; amortissement ; résonance) | ✓ | ✓ | ressort horizontal | idem | 2018, 2023, 2025 ; PC N, PC R, SM N, SM R, SVT N, SVT R 2026 (01 : 5-6/10) | moyenne à haute | `systemes-oscillants` |
@@ -1293,8 +1293,8 @@ avec qE⃗ à la place de mg⃗) ; M5 (le canon de Newton) ; maths : trinôme, p
 électrique : SM seulement**, `pc-sm 1.4.2.13-14` (« Connaitre et exploiter les relations F⃗ = qE⃗ et
 E = U/d » ; équations différentielles et horaires, trajectoire, **déflexion électrostatique**), et
 annexe 1 p. 23. **Rien en SVT.** Sous-domaine mécanique. Fréquence : rare dans le corpus de la
-filière PC — un exercice « particule chargée dans un champ magnétique / électrique » en 2016 N est
-signalé par [`docs/sujets/pc/atome-mecanique-newton.md`] (non transcrit) ; **aucun** des six sujets
+filière PC — un exercice « particule chargée dans un champ magnétique » (spectromètre de masse, sans champ
+électrique) en 2016 N, transcrit et vérifié dans `docs/sujets/_incoming/pc-2016-n.md` ; **aucun** des six sujets
 2026 [OFF-sujet]. Les sujets SM 2019-2025 n'ont pas été dépouillés [NT].
 
 **Ce que le bac demande.** Champ magnétique : la **force de Lorentz** (caractéristiques, règle du
