@@ -157,7 +157,7 @@ scene("courbe", {
     E("circle", { cx: 90, cy: 168, r: 24, class: "nofill k-ink", "stroke-width": 4 }, B);
     E("path", { d: "M76 168 q7 -14 14 0 t14 0", class: "nofill k-ink", "stroke-width": 3.5 }, B);
     fil(90, 144, 90, 128); fil(90, 128, 150, 128); fil(90, 192, 90, 218); fil(90, 218, 300, 218);
-    E("path", { d: "M150 112 L150 144 L184 128 Z", class: "s-ink" }, B); fil(188, 112, 188, 144); fil(184, 128, 330, 128);
+    E("path", { d: "M150 112 L150 144 L184 128 Z", class: "s-ink" }, B); fil(188, 112, 188, 144); fil(184, 128, 300, 128);
     lab(B, 168, 106, "D", "rl-l s-ink", "middle", 26);
     // R
     fil(300, 128, 300, 150); E("rect", { x: 288, y: 150, width: 24, height: 44, class: "nofill k-ink", "stroke-width": 4 }, B); fil(300, 194, 300, 218);
