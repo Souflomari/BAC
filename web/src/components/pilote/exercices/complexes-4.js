@@ -83,7 +83,8 @@ export const EXERCICES = [
         const pas = (m) => { const g0 = gcd(m, n), nu = m / g0, de = n / g0, t = `${nu === 1 ? "" : nu}k\\pi`; return de === 1 ? t : `\\dfrac{${t}}{${de}}`; };
         const ok = `\\alpha_k = ${piQ(Phin)} + ${pas(2)}`, f1 = `\\alpha_k = ${piQ(PhiQ)} + ${pas(2)}`, f2 = `\\alpha_k = ${piQ(Phin)} + ${pas(1)}`;
         const mauvaisMod = n === 2 ? (Rr % 2 === 0 ? String(Rr / 2) : `\\dfrac{${Rr}}{${n}}`) : racMod(Rr);
-        const polyTxt = (centre, rayon) => (n === 2 ? `deux points diamétralement opposés du cercle de centre ${centre} et de rayon $${rayon}$` : `les sommets d’un polygone régulier, inscrit dans le cercle de centre ${centre} et de rayon $${rayon}$`);
+        // ni la valeur du rayon ni le nombre de points : toutes les questions sont à l'écran ensemble, elles donneraient les réponses des deux premières
+        const cercleTxt = (centre, rayon) => `le cercle de centre ${centre} et de rayon $${rayon}$`;
         const nbPaires = [[n - 1, n + 1], [n + 1, 2 * n], [1, 2 * n], [1, n - 1]];
         const nbFaux = h.pick(nbPaires);
         const nbFb = { [n - 1]: [`Tu t’es arrêté trop tôt : $k$ va de $0$ à $${n - 1}$, soit ${n} valeurs distinctes.`, "nombre de solutions diminué de 1"], [n + 1]: [`Tu as compté $k = ${n}$ en plus : il redonne $k = 0$, et il y a ${n} solutions.`, "nombre de solutions augmenté de 1"], [2 * n]: [`Tu as compté chaque solution deux fois : $\\alpha$ n’est défini qu’à $2\\pi$ près, il y a ${n} solutions, pas $${2 * n}$.`, "nombre de solutions doublé"], 1: [`Tu as compté une seule solution : $\\rho$ est unique, mais $\\alpha$ prend ${n} valeurs distinctes modulo $2\\pi$.`, "une seule solution comptée"] };
@@ -102,9 +103,9 @@ export const EXERCICES = [
             qcm(h, `Quels sont les arguments $\\alpha_k$ des solutions ($k$ entier) ?`, D(ok), [
               faute(D(f1), `Tu n’as pas divisé l’argument de $a$ par ${n} : $${n}\\alpha \\equiv ${piQ(PhiQ)}\\ [2\\pi]$ donne $\\alpha = ${piQ(Phin)} + ${pas(2)}$.`, "argument non divisé par n"),
               faute(D(f2), `Tu as pris l’écart $\\dfrac{\\pi}{${n}}$ : l’écart entre deux solutions voisines est $\\dfrac{2\\pi}{${n}}$.`, "écart π/n au lieu de 2π/n")]),
-            qcm(h, "Les points dont les affixes sont les solutions sont…", polyTxt("$O$", rho), [
-              faute(polyTxt("$O$", Rr), `Tu as pris le module de $a$ pour le rayon : le rayon est $\\rho = ${rho}$.`, "rayon du polygone pris égal à |a|"),
-              faute(polyTxt("le point d’affixe $a$", rho), "Tu as pris $a$ pour le centre : toutes les solutions sont à la même distance de $O$.", "centre du polygone pris en a")]),
+            qcm(h, "Les points dont les affixes sont les solutions sont régulièrement répartis sur…", cercleTxt("$O$", "\\rho"), [
+              faute(cercleTxt("$O$", "|a|"), `Tu as pris le module de $a$ pour le rayon : le rayon est $\\rho = ${rho}$.`, "rayon du polygone pris égal à |a|"),
+              faute(cercleTxt("le point d’affixe $a$", "\\rho"), "Tu as pris $a$ pour le centre : toutes les solutions sont à la même distance de $O$.", "centre du polygone pris en a")]),
           ],
           correction: [
             { tex: `z = \\rho e^{i\\alpha} \\Rightarrow z^{${n}} = \\rho^{${n}} e^{i${n}\\alpha}`, r: "La formule de Moivre." },
@@ -205,24 +206,26 @@ export const EXERCICES = [
         const g = (k) => (PI * k) / 12;
         const val = { "cos+": Math.cos(g(x)) + Math.cos(g(y)), "cos-": Math.cos(g(x)) - Math.cos(g(y)), "sin+": Math.sin(g(x)) + Math.sin(g(y)), "sin-": Math.sin(g(x)) - Math.sin(g(y)) }[forme];
         const a = `\\dfrac{x + y}{2}`, b = `\\dfrac{x - y}{2}`;
+        const ab = `, où $a = ${a}$ et $b = ${b}$`;
+        if (Math.abs(val) < 1e-9) throw new Error("somme nulle : le contrôle ne contrôle rien");
         const bonnes = { "cos+": [`2\\cos ${a}\\cos ${b}`, 2 * Math.cos(g(S1)) * Math.cos(g(S2))], "cos-": [`-2\\sin ${a}\\sin ${b}`, -2 * Math.sin(g(S1)) * Math.sin(g(S2))], "sin+": [`2\\sin ${a}\\cos ${b}`, 2 * Math.sin(g(S1)) * Math.cos(g(S2))], "sin-": [`2\\cos ${a}\\sin ${b}`, 2 * Math.cos(g(S1)) * Math.sin(g(S2))] };
         const fautes = {
           "cos+": [[`2\\cos (x + y)\\cos (x - y)`, 2 * Math.cos(g(x + y)) * Math.cos(g(x - y)), "Tu as perdu l’angle moitié : le facteur commun est $e^{i(x+y)/2}$.", "angle moitié perdu"], [`2\\sin ${a}\\cos ${b}`, 2 * Math.sin(g(S1)) * Math.cos(g(S2)), "Tu as pris la partie imaginaire : la partie réelle de $e^{i(x+y)/2}$ est un cosinus.", "cos et sin intervertis"]],
-          "cos-": [[`2\\sin ${a}\\sin ${b}`, 2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as perdu le signe : la partie réelle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, à cause du facteur $i$.", "i oublié dans une différence"], [`-2\\cos ${a}\\cos ${b}`, -2 * Math.cos(g(S1)) * Math.cos(g(S2)), "Tu as traité la différence comme la somme : la différence porte le facteur $2i\\sin b$, pas $2\\cos b$.", "différence traitée comme une somme"]],
+          "cos-": [[`2\\sin ${a}\\sin ${b}`, 2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as perdu le signe : la partie réelle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, à cause du facteur $i$" + ab + ".", "i oublié dans une différence"], [`-2\\cos ${a}\\cos ${b}`, -2 * Math.cos(g(S1)) * Math.cos(g(S2)), "Tu as traité la différence comme la somme : la différence porte le facteur $2i\\sin b$, pas $2\\cos b$" + ab + ".", "différence traitée comme une somme"]],
           "sin+": [[`2\\cos ${a}\\cos ${b}`, 2 * Math.cos(g(S1)) * Math.cos(g(S2)), "Tu as pris la partie réelle : la partie imaginaire de $e^{i(x+y)/2}$ est un sinus.", "cos et sin intervertis"], [`2\\sin (x + y)\\cos (x - y)`, 2 * Math.sin(g(x + y)) * Math.cos(g(x - y)), "Tu as perdu l’angle moitié : le facteur commun est $e^{i(x+y)/2}$.", "angle moitié perdu"]],
-          "sin-": [[`-2\\sin ${a}\\sin ${b}`, -2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as pris la partie réelle : celle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, alors qu’on demande la partie imaginaire, $2\\sin b\\cos a$.", "partie réelle prise pour la partie imaginaire"], [`2\\sin ${a}\\cos ${b}`, 2 * Math.sin(g(S1)) * Math.cos(g(S2)), "Tu as pris la formule de la somme : pour une différence, le facteur est $2i\\sin b$, et sa partie imaginaire $2\\sin b\\cos a$.", "différence traitée comme une somme"]],
+          "sin-": [[`-2\\sin ${a}\\sin ${b}`, -2 * Math.sin(g(S1)) * Math.sin(g(S2)), "Tu as pris la partie réelle : celle de $2i\\sin b\\,e^{ia}$ est $-2\\sin a\\sin b$, alors qu’on demande la partie imaginaire, $2\\sin b\\cos a$" + ab + ".", "partie réelle prise pour la partie imaginaire"], [`2\\sin ${a}\\cos ${b}`, 2 * Math.sin(g(S1)) * Math.cos(g(S2)), "Tu as pris la formule de la somme : pour une différence, le facteur est $2i\\sin b$, et sa partie imaginaire $2\\sin b\\cos a$" + ab + ".", "différence traitée comme une somme"]],
         }[forme];
         const [bonne, bv] = bonnes[forme];
         if (Math.abs(bv - val) > 1e-9) throw new Error("formule fausse");
         if (fautes.some(([, v]) => Math.abs(v - val) < 1e-9) || Math.abs(fautes[0][1] - fautes[1][1]) < 1e-9) throw new Error("un leurre égale la bonne réponse");
         const nomF = `\\${fn} x ${sg === "+" ? "+" : "-"} \\${fn} y`;
         return {
-          enonce: `<p>Pour tous réels $x$ et $y$, on pose $a = ${a}$ et $b = ${b}$, et on écrit $e^{ix} ${sg === "+" ? "+" : "-"} e^{iy}$ en mettant en facteur l’angle moyen $e^{ia}$.</p>`,
+          enonce: `<p>Pour tous réels $x$ et $y$, on transforme $e^{ix} ${sg === "+" ? "+" : "-"} e^{iy}$ en mettant une exponentielle en facteur, puis avec les formules d’Euler.</p>`,
           questions: [qcm(h, `En prenant la partie ${fn === "cos" ? "réelle" : "imaginaire"}, que vaut $${nomF}$ ?`, D(bonne), fautes.map(([t, , fb, e]) => faute(D(t), fb, e)))],
           correction: [
             { tex: `e^{ix} ${sg === "+" ? "+" : "-"} e^{iy} = e^{i\\frac{x+y}{2}}\\left(e^{i\\frac{x-y}{2}} ${sg === "+" ? "+" : "-"} e^{-i\\frac{x-y}{2}}\\right) = ${sg === "+" ? "2\\cos" : "2i\\sin"}\\dfrac{x-y}{2}\\, e^{i\\frac{x+y}{2}}`, r: "On met l’angle moyen en facteur, puis Euler." },
             { tex: `${nomF} = ${bonne}`, r: `On prend la partie ${fn === "cos" ? "réelle" : "imaginaire"}.` },
-            { t: `Contrôle avec $x = ${A(x)}$ et $y = ${A(y)}$ : les deux membres valent $${rStrFloat(val)}$ environ.` },
+            { t: `Contrôle avec $x = ${A(x)}$ et $y = ${A(y)}$ : les deux membres valent $${rStrFloat(val)}$${Math.abs(val * 1000 - Math.round(val * 1000)) < 1e-6 ? "" : " environ"}.` },
           ],
         };
       }, valide);
@@ -235,7 +238,7 @@ export const EXERCICES = [
     titre: "Composer des transformations, trouver un centre",
     niveau: 2,
     capacites: ["maths-sm 2.2.8", "maths-sm 2.2.9"],
-    erreurs: ["centre d’une des transformations pris pour celui de la composée", "nature de la dernière transformation", "signe du rapport perdu", "coefficients additionnés", "rôles du module et de l’argument intervertis", "image et antécédent échangés", "terme constant oublié", "signe du terme constant inversé", "vecteur de la translation opposé"],
+    erreurs: ["centre d’une des transformations pris pour celui de la composée", "nature de la dernière transformation", "coefficients additionnés", "image et antécédent échangés", "terme constant oublié", "signe du terme constant inversé", "vecteur de la translation opposé"],
     gen(h) {
       return tirer(h, () => {
         const type = h.pick(["compo", "compo", "centre"]);
@@ -249,7 +252,9 @@ export const EXERCICES = [
           const pconst = csub(b, cdiv(a, e));                                           // a = e(b − p) : p = b − a/e
           // la rotation d’angle opposé donne le même centre que « image et antécédent échangés » : a − p = −i(b − p) équivaut à b − p = i(a − p)
           const centres = [p, pg1, pconst];
-          if (new Set(centres.map((z) => zStr(z))).size < 3 || ceq(p, a) || ceq(p, b)) throw new Error("centres confondus");
+          if (new Set(centres.map((z) => zStr(z))).size < 3 || centres.some((z) => ceq(z, a) || ceq(z, b))) throw new Error("centres confondus");
+          // pconst est toujours entier : un centre à demi-entiers se reconnaîtrait à sa forme
+          if (p.re[0][1] !== 1 || p.im[0][1] !== 1) throw new Error("centre non entier");
           const ang = sg === 6 ? "\\dfrac{\\pi}{2}" : "-\\dfrac{\\pi}{2}", ei = sg === 6 ? "i" : "(-i)";
           const rel = (x, y, z) => `${x} - p = ${ei}(${y} - p)`;
           return {
@@ -314,13 +319,19 @@ export const EXERCICES = [
           [centreFaux, om ? (centreTrans ? "Tu as changé le signe du terme constant : le centre de la composée est le point fixe $\\omega = \\dfrac{\\beta}{1 - \\alpha}$, avec $\\beta = a'b + b'$." : "Tu as pris le centre d’une des deux transformations : le centre de la composée est le point fixe $\\omega = \\dfrac{\\beta}{1 - \\alpha}$.") : "Tu as pris le vecteur opposé : le terme constant de $z'' = a'(az + b) + b'$ est $a'b + b'$.", om ? (centreTrans ? "signe du terme constant inversé" : "centre d’une des transformations pris pour celui de la composée") : "vecteur de la translation opposé"],
         ];
         if (new Set([txt, ...leurres.map((l) => l[0])]).size < 3) throw new Error("options égales");
-        const questions = [qcm(h, "Quelle est la nature de $h$ ?", txt, leurres.map(([t, fb, e]) => faute(t, fb, e)))];
-        if (!mixte) {
+        let questions = [qcm(h, "Quelle est la nature de $h$ ?", txt, leurres.map(([t, fb, e]) => faute(t, fb, e)))];
+        // l'écriture complexe OU la nature, jamais les deux à la fois : l'angle et le rapport des natures proposées donneraient α
+        if (!mixte && h.pick([true, false])) {
+          const b1 = cmul(A2, B1);
+          if ([b1, B2].some((z) => ceq(z, Bc)) || ceq(b1, B2)) throw new Error("options égales (β)");
           const somme = cadd(A1, A2);
           if (ceq(somme, Ac) || ceq(A2, Ac) || ceq(somme, A2)) throw new Error("options égales (α)");
-          questions.unshift(qcm(h, "Quelle est l’écriture complexe de $h$ : $z'' = \\alpha z + \\beta$, avec $\\alpha$ égal à…", dz(Ac), [
+          questions = [qcm(h, "On écrit $h$ sous la forme $z'' = \\alpha z + \\beta$. Que vaut $\\alpha$ ?", dz(Ac), [
             faute(dz(somme), "Tu as additionné les coefficients : composer, c’est remplacer $z'$ de $f$ dans $g$, donc multiplier.", "coefficients additionnés"),
-            faute(dz(A2), "Tu as pris le coefficient de $g$ seul : il faut aussi celui de $f$, $\\alpha = a'a$.", "nature de la dernière transformation")]));
+            faute(dz(A2), "Tu as pris le coefficient de $g$ seul : il faut aussi celui de $f$, $\\alpha = a'a$.", "nature de la dernière transformation")]),
+          qcm(h, "Et que vaut $\\beta$ ?", dz(Bc), [
+            faute(dz(B2), "Tu as gardé le terme constant de $g$ seul : celui de $f$ compte aussi, multiplié par le coefficient de $g$, $\\beta = a'b + b'$.", "nature de la dernière transformation"),
+            faute(dz(b1), "Tu as oublié le terme constant de $g$ : on remplace $z'$ dans $a'z' + b'$, donc $\\beta = a'b + b'$.", "terme constant oublié")])];
         }
         return {
           enonce: `<p>Soit $f$ : ${dcr(f)}, et $g$ : ${dcr(g)}. On note $h = g \\circ f$ : $h(M)$ s’obtient en appliquant $f$, puis $g$.</p>`,
@@ -365,6 +376,7 @@ export const EXERCICES = [
         const inv = cdiv(C(1), num);
         const dif = csub(qt(D_), qt(C_));
         if (ceq(inv, num) || ceq(dif, num) || ceq(inv, dif)) throw new Error("leurre égal au nombre");
+        const valeur = h.pick([true, false]);
         const opts = [
           [`A, B, C, D sont cocycliques, car ce nombre est réel`, true],
           [`A, B, C, D ne sont pas cocycliques, car ce nombre n’est pas réel`, false],
@@ -380,13 +392,14 @@ export const EXERCICES = [
           faute(reel ? "le cercle de diamètre $[UV]$, privé de $U$ et de $V$" : "la droite $(UV)$, privée de $U$ et de $V$", reel ? "Tu as pris un angle droit : un quotient réel donne un angle nul ou plat, $M$ est alors sur la droite $(UV)$." : "Tu as pris un angle nul : un imaginaire pur donne un angle droit en $M$, donc le cercle de diamètre $[UV]$.", "cercle et droite confondus"),
           faute("la médiatrice de $[UV]$", "Tu as lu le module à la place de l’argument : l’égalité $UM = VM$ donne la médiatrice, pas un argument.", "module lu à la place de l’argument")]);
         return {
-          enonce: `<p>Le plan est rapporté à un repère orthonormé direct. On donne $U(${T(a)})$ et $V(${T(b)})$ pour la première question. Pour les suivantes : $A(${T(A_)})$, $B(${T(B_)})$, $C(${T(C_)})$ et $D(${T(D_)})$, avec $A$, $B$, $C$ non alignés.</p>`,
+          enonce: `<p>Le plan est rapporté à un repère orthonormé direct. On donne $U(${T(a)})$ et $V(${T(b)})$ pour la première question. Pour la seconde : $A(${T(A_)})$, $B(${T(B_)})$, $C(${T(C_)})$ et $D(${T(D_)})$, avec $A$, $B$, $C$ non alignés.</p>`,
           questions: [
             lieuQ,
-            qcm(h, `Quelle est la valeur de $\\dfrac{a - d}{b - d} \\div \\dfrac{a - c}{b - c}$ ?`, dz(num), [
+            // la valeur OU la conclusion, jamais les deux à la fois : des valeurs toutes non réelles donneraient la conclusion
+            valeur ? qcm(h, `Quelle est la valeur de $\\dfrac{a - d}{b - d} \\div \\dfrac{a - c}{b - c}$ ?`, dz(num), [
               faute(dz(inv), "Tu as renversé le quotient : l’ordre est $\\dfrac{a - d}{b - d}$ divisé par $\\dfrac{a - c}{b - c}$.", "quotient renversé"),
-              faute(dz(dif), "Tu as retranché les deux quotients au lieu de les diviser : deux angles égaux se comparent par un quotient.", "différence au lieu du quotient")].filter((x) => x.t !== dz(num))),
-            qcm(h, "Que peut-on conclure ?", opts[bon][0], opts.map((o, i) => [o, i]).filter(([, i]) => i !== bon).map(([[t], i]) => faute(t, fbs[i], es[i]))),
+              faute(dz(dif), "Tu as retranché les deux quotients au lieu de les diviser : deux angles égaux se comparent par un quotient.", "différence au lieu du quotient")].filter((x) => x.t !== dz(num)))
+            : qcm(h, `On calcule $\\dfrac{a - d}{b - d} \\div \\dfrac{a - c}{b - c}$. Que peut-on conclure ?`, opts[bon][0], opts.map((o, i) => [o, i]).filter(([, i]) => i !== bon).map(([[t], i]) => faute(t, fbs[i], es[i]))),
           ],
           correction: [
             { tex: `\\dfrac{${diffZ(a)}}{${diffZ(b)}} ${reel ? "\\in \\mathbb{R}^*" : "\\in i\\mathbb{R}^*"} \\iff (\\overrightarrow{MV}, \\overrightarrow{MU}) \\equiv ${reel ? "0" : "\\dfrac{\\pi}{2}"}\\ [\\pi]`, r: "L’argument du quotient mesure l’angle $(\\overrightarrow{MV}, \\overrightarrow{MU})$." },
@@ -436,14 +449,16 @@ export const EXERCICES = [
         const vect = somme((i) => `\\overrightarrow{G${L[i]}}`);
         const egal0 = w.map((x, i) => `${i === 0 ? (x < 0 ? "-" : "") : x < 0 ? " - " : " + "}${Math.abs(x) === 1 ? "" : Math.abs(x)}(${L[i].toLowerCase()} - g)`).join("");
         const denom = w.map((x, i) => `${i === 0 ? (x < 0 ? "-" : "") : x < 0 ? " - " : " + "}${Math.abs(x)}`).join("");
-        const oublie = S - w[0];
+        const oublie = S - w[0];                                                        // tous les poids positifs : jamais nul ni négatif
         return {
           enonce: `<p>Soient ${aff}. Soit $G$ le barycentre des points pondérés $${poids}$ : $${vect} = \\overrightarrow{0}$.</p>`,
           questions: [
             qcm(h, "Quelle est l’affixe de $G$ ?", dz(g), choix.map(([z, fb, e]) => faute(dz(z), fb, e))),
             qcm(h, "Par quel nombre divise-t-on la somme pondérée des affixes ?", D(String(S)), [
               faute(D(String(m)), `Tu as divisé par le nombre de points, $${m}$ : on divise par la somme des poids.`, "division par le nombre de points"),
-              faute(D(String(oublie)), `Tu as oublié le poids du premier point : la somme des poids les compte tous.`, "poids oublié")]),
+              // avec un poids négatif, oublier un poids donnerait 0 ou un diviseur négatif, écarté d'un coup d'œil
+              neg ? faute(D(String(SA)), "Tu as perdu le signe d’un poids négatif : chaque poids s’ajoute avec son signe.", "signe d’un poids négatif perdu")
+                : faute(D(String(oublie)), `Tu as oublié le poids du premier point : la somme des poids les compte tous.`, "poids oublié")]),
           ],
           correction: [
             { tex: `${vect} = \\overrightarrow{0} \\iff ${egal0} = 0`, r: "L’affixe d’un vecteur est l’extrémité moins l’origine." },
