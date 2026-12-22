@@ -265,9 +265,9 @@ export function scenesA(ctx) {
       const [b1x, b1y] = pt(fb, -22), [b2x, b2y] = pt(fb, 22);
       E("line", { x1: b1x, y1: b1y, x2: b2x, y2: b2y, class: "k-ink", "stroke-width": 4 }, this.zb);
       txt(this.zb, ...pt(fb, 60), "site BamHI", "t-titre s-ink", "middle");
-      const [rx, ry] = pt((PLASMIDE.resistance[0] + PLASMIDE.resistance[1]) / 2, 70);
-      txt(this.zb, rx, ry, "gène de résistance", "t-sous", "middle");
-      txt(this.zb, rx, ry + 26, "à un antibiotique", "t-sous", "middle");
+      const [rx, ry] = pt((PLASMIDE.resistance[0] + PLASMIDE.resistance[1]) / 2, 28);
+      txt(this.zb, rx, ry, "gène de résistance", "t-sous", "end");
+      txt(this.zb, rx, ry + 26, "à un antibiotique", "t-sous", "end");
       const B = bouts("EcoRI");
       this.bG = txt(this.zb, ...pt(fe, 0), B, "mono t-mid s-a", "end");
       this.bD = txt(this.zb, ...pt(fe, 0), B, "mono t-mid s-a", "start");

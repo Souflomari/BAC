@@ -60,7 +60,7 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
     "v-etapes": { capacites: C3, juste: 0, options: [{ t: "isoler le gène → ouvrir le plasm", e: "aucune" }, { t: "isoler le gène → ouvrir le plasm", e: "gg.tri-avant-entree" }, { t: "isoler le gène → relier gène et", e: "gg.ligase-avant-coupure" }] },
     "bac-doc": { capacites: C1, juste: 0, options: [{ t: "Repérer les sites qui encadrent", e: "aucune" }, { t: "Écrire l’ARNm de la partie codan", e: "gg.reflexe-arnm" }, { t: "Choisir l’enzyme qui coupe le pl", e: "gg.couper-plus" }] },
     "bac-enzyme": { capacites: C1, juste: 0, options: [{ t: "Le plasmide a un site EcoRI : on", e: "aucune" }, { t: "Le plasmide porte un site BamHI", e: "gg.deux-enzymes" }, { t: "On coupe le gène avec EcoRI et o", e: "gg.coupure-collage-confondus" }] },
-    "bac-2": { capacites: C12, juste: 0, options: [{ t: "Seuls les lots 1 et 2 poussent :", e: "aucune" }, { t: "Les lots 1, 2 et 3 poussent : l’", e: "gg.antibiotique-resistance" }, { t: "Aucun des lots 1, 2 et 3 ne pous", e: "gg.antibiotique-tue-tout" }] },
+    "bac-2": { capacites: C12, juste: 0, options: [{ t: "Les lots 1 et 2 poussent, pas le", e: "aucune" }, { t: "Le lot 1 pousse, pas les lots 2", e: "gg.pousse-produit" }, { t: "Les lots 1, 2 et 3 poussent tous", e: "gg.donnees-non-exploitees" }] },
     "bac-2-prot": { capacites: C12, juste: 0, options: [{ t: "Le plasmide du lot 1 porte le gè", e: "aucune" }, { t: "Un plasmide suffit : toute bacté", e: "gg.plasmide-suffit" }, { t: "La bactérie du lot 1 est devenue", e: "gg.bacterie-humaine" }] },
     "bac-2-concl": { capacites: C12, juste: 0, options: [{ t: "La bactérie du lot 1 a reçu un g", e: "aucune" }, { t: "Les lots 1 et 2 ont subi une mod", e: "gg.modification-lots-confondus" }, { t: "L’antibiotique a provoqué la fab", e: "gg.antibiotique-provoque" }] },
     "bac-p1-vf": { capacites: C1, juste: 0, options: [{ t: "(d, Vrai) : un anneau d’ADN, à p", e: "aucune" }, { t: "(d, Faux) : le plasmide fait par", e: "gg.plasmide-chromosome" }, { t: "(d, Faux) : le plasmide est une", e: "gg.plasmide-arn" }] },
@@ -122,6 +122,7 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
       erreurs: {
         "le receveur devenu donneur": "gg.bacterie-humaine",
         "le gène étranger remplace un gène": "gg.gene-remplace",
+        "gène partagé sans être copié": "gg.non-herite",
         "changement non héritable": "gg.non-herite",
         "un gène de plus oublié": "gg.gene-sans-resistance",
       },

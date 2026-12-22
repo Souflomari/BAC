@@ -238,7 +238,7 @@ export const EXERCICES = [
         };
       }
       // le schéma d'Agrobacterium
-      const cx = 280, R = [{ n: 1, nom: "la bactérie entière" }, { n: 2, nom: "le plasmide Ti" }, { n: 3, nom: "l’ADN-T" }, { n: 4, nom: "l’ADN du noyau de la cellule de plante" }];
+      const cx = 280, R = [{ n: 1, nom: "la bactérie entière" }, { n: 2, nom: "le plasmide Ti entier" }, { n: 3, nom: "le segment ADN-T" }, { n: 4, nom: "l’ADN du noyau végétal" }];
       const k = h.pick([1, 2, 3, 4]);
       const g = `<rect x="40" y="170" width="420" height="130" rx="30" fill="none" stroke="${ENC}" stroke-width="4"/><circle cx="170" cy="240" r="40" fill="none" stroke="${GRIS}" stroke-width="3" stroke-dasharray="8 6"/>`
         + `<rect x="250" y="20" width="200" height="90" rx="45" fill="none" stroke="${ENC}" stroke-width="3"/><circle cx="360" cy="65" r="26" fill="none" stroke="${ENC}" stroke-width="4"/><path d="${arc(360, 65, 26, 0.05, 0.4)}" fill="none" stroke="${ACC}" stroke-width="9"/>`
@@ -250,9 +250,9 @@ export const EXERCICES = [
         g + ligne(178, 40, 252, 62) + ligne(506, 150, 362, 91) + ligne(506, 66, 386, 65) + ligne(78, 125, 168, 238)
         + rond(160, 30, 1) + rond(520, 150, 2) + rond(520, 66, 3) + rond(64, 118, 4) + T(250, 322, "cellule de plante", { size: 17, fill: GRIS }));
       const bonne = R[k - 1];
-      const autres = { 1: ["l’ADN-T", "ADN-T pris pour la bactérie entière", "Tu as pris le segment transféré pour la bactérie : seul le segment ADN-T passe dans la cellule de plante, la bactérie reste dehors."], 2: ["le chromosome de la bactérie", "plasmide pris pour le chromosome", "Tu as pris le plasmide pour le chromosome : le plasmide est une molécule d’ADN circulaire, indépendante du chromosome."], 3: ["la bactérie entière", "ADN-T pris pour la bactérie entière", "Tu as pris le segment pour la bactérie : l’ADN-T n’est qu’un segment du plasmide, la bactérie reste hors de la cellule."], 4: ["l’ADN-T", "ADN du noyau pris pour l’ADN-T", "Tu as pris l’ADN de la cellule pour le segment transféré : l’ADN-T vient de la bactérie, l’ADN du noyau est celui de la plante."] };
+      const autres = { 1: ["le segment ADN-T", "ADN-T pris pour la bactérie entière", "Tu as pris le segment transféré pour la bactérie : seul le segment ADN-T passe dans la cellule de plante, la bactérie reste dehors."], 2: ["le chromosome bactérien", "plasmide pris pour le chromosome", "Tu as pris le plasmide pour le chromosome : le plasmide est une molécule d’ADN circulaire, indépendante du chromosome."], 3: ["la bactérie entière", "ADN-T pris pour la bactérie entière", "Tu as pris le segment pour la bactérie : l’ADN-T n’est qu’un segment du plasmide, la bactérie reste hors de la cellule."], 4: ["le segment ADN-T", "ADN du noyau pris pour l’ADN-T", "Tu as pris l’ADN de la cellule pour le segment transféré : l’ADN-T vient de la bactérie, l’ADN du noyau est celui de la plante."] };
       const [l1, e1, f1] = autres[k];
-      const l2 = k === 4 ? "le plasmide Ti" : "l’ADN du noyau de la cellule de plante";
+      const l2 = k === 4 ? "le plasmide Ti entier" : "l’ADN du noyau végétal";
       const e2 = k === 4 ? "plasmide Ti pris pour l’ADN du noyau" : { 1: "ADN du noyau pris pour la bactérie entière", 2: "ADN du noyau pris pour le plasmide Ti", 3: "ADN du noyau pris pour l’ADN-T" }[k];
       return {
         enonce: `<p>Schéma d’une bactérie <i>Agrobacterium</i> près d’une cellule de plante (légender un schéma : restitution).</p>`,
@@ -269,7 +269,7 @@ export const EXERCICES = [
   /* 6 — la modification génétique */
   {
     id: "modification", titre: "Qu’est-ce qui a changé ?", niveau: 2, capacites: CAP("2.3.1"),
-    erreurs: ["le receveur devenu donneur", "le gène étranger remplace un gène", "changement non héritable", "un gène de plus oublié"],
+    erreurs: ["le receveur devenu donneur", "le gène étranger remplace un gène", "changement non héritable", "gène partagé sans être copié", "un gène de plus oublié"],
     gen(h) {
       const rec = h.pick([{ nom: "bactérie", art: "une bactérie", gen: "N", n: h.pick([3000, 3500, 4000, 4500]), div: "se divise" }, { nom: "cellule de plante", art: "une cellule de plante", gen: "P", n: h.pick([20000, 25000, 30000]), div: "se divise" }]);
       const gene = h.pick([{ nom: "gène humain de l’insuline", don: "humain", voie: rec.nom === "bactérie" ? "par un plasmide" : "par un plasmide Ti désarmé" }, { nom: "gène d’une bactérie du sol, Bt, qui fait fabriquer une protéine toxique pour des insectes", don: "bactérien", voie: rec.nom === "bactérie" ? "par un plasmide" : "par un plasmide Ti désarmé" }]);
@@ -280,13 +280,13 @@ export const EXERCICES = [
         enonce: `<p>${rec.art[0].toUpperCase() + rec.art.slice(1)} reçoit un ${gene.nom}, apporté ${gene.voie}. Elle l’exprime. Son ADN porte, à titre d’exemple, ${NB(rec.n)} gènes avant le transfert.${apport}</p>`,
         questions: [
           { type: "qcm", q: `Qu’est-ce qui a changé chez ${rec.art} ? (1 pt, indicatif)`, options: h.melange([
-            opt("son ADN porte un gène venu d’un autre être vivant, qu’elle exprime", true),
-            opt(`elle est devenue en partie ${gene.don === "humain" ? "humaine" : bact ? "une autre bactérie" : "une bactérie"} : elle a reçu un gène ${gene.don}`, false, `Recevoir un gène ${gene.don} ne change pas ce qu’elle est : elle fabrique ${bact ? "deux protéines" : "une protéine"} de plus, c’est tout.`, "le receveur devenu donneur"),
+            opt("son ADN porte un gène venu d’un autre être vivant", true),
+            opt(`elle est devenue en partie ${gene.don === "humain" ? "humaine" : bact ? "une autre bactérie" : "une bactérie"}`, false, `Recevoir un gène ${gene.don} ne change pas ce qu’elle est : elle fabrique ${bact ? "deux protéines" : "une protéine"} de plus, c’est tout.`, "le receveur devenu donneur"),
             opt("un de ses gènes a été remplacé par le gène étranger", false, `Le gène étranger s’ajoute, il ne remplace aucun gène : ${bact ? "elle en a deux de plus (le gène étranger et le gène de résistance)" : "elle en a un de plus"}.`, "le gène étranger remplace un gène")]) },
-          { type: "qcm", q: `Quand ${rec.art} ${rec.div}, ses cellules filles portent-elles le gène ? (1 pt, indicatif)`, options: h.melange([
-            opt("oui : l’ADN est copié avant la division, gène compris", true),
-            opt("non : seule la cellule transformée porte le gène", false, "L’ADN, gène étranger compris, est copié avant la division : les cellules filles le portent. La modification est transmise.", "changement non héritable"),
-            opt("non : le gène est perdu à chaque division", false, "L’ADN est copié en entier, gène étranger compris : il n’est pas perdu.", "changement non héritable")]) },
+          { type: "qcm", q: `Quand ${rec.art} ${rec.div}, lesquelles de ses cellules filles portent le gène ? (1 pt, indicatif)`, options: h.melange([
+            opt("toutes : l’ADN est copié avant la division, gène compris", true),
+            opt("aucune : le gène reste propre à la cellule transformée", false, "L’ADN, gène étranger compris, est copié avant la division : les cellules filles le portent. La modification est transmise.", "changement non héritable"),
+            opt("une sur deux : le gène passe dans une seule des deux", false, "Tu as partagé le gène sans le copier. L’ADN est copié en entier avant la division, gène étranger compris : chaque cellule fille en reçoit une copie.", "gène partagé sans être copié")]) },
           { type: "nombre", q: "Combien de gènes porte son ADN après le transfert ?", reponse: rec.n + plus, tol: { abs: 0.5 }, unite: "gènes", indice: "Relis ta réponse à la première question : le gène a-t-il pris la place d’un autre ?",
             pieges: [{ v: rec.n, fb: "Tu as retrouvé le même nombre : les gènes apportés ne remplacent aucun gène, ils s’ajoutent.", erreur: "le gène étranger remplace un gène" },
               ...(bact ? [{ v: rec.n + 1, fb: "Tu as compté le gène humain ou bactérien seulement. Le plasmide apporte aussi un gène de résistance, que la bactérie porte désormais : deux gènes de plus.", erreur: "un gène de plus oublié" }] : [])] },
@@ -336,9 +336,9 @@ export const EXERCICES = [
             opt("tous les animaux du tableau, que leur intestin porte ou non le récepteur", false, "Le tableau montre l’inverse : les animaux sans récepteur ne sont pas touchés. La toxicité n’est pas générale.", "toxicité généralisée à tout animal"),
             opt("seulement les petits animaux du tableau, quel que soit leur récepteur", false, "Dans le tableau, l’insecte B est petit et n’est pas touché : ce n’est pas la taille qui compte, c’est le récepteur.", "données non exploitées")]) },
           { type: "qcm", q: "Déduisez l’importance de cette protéine pour la culture du maïs. (1 pt, indicatif)", options: h.melange([
-            opt("elle vise les ravageurs qui ont le récepteur, sans toucher les autres animaux du tableau", true),
-            opt("elle protège le maïs de tous les animaux, sans exception", false, "Elle n’agit que sur ceux qui portent le récepteur : le tableau montre des animaux sans effet.", "toxicité généralisée à tout animal"),
-            opt("elle rend le maïs plus nutritif", false, "Le document ne dit rien de la valeur nutritive : une conclusion doit s’appuyer sur ses données.", "conclure sans les données")]) },
+            opt("elle vise les ravageurs du tableau et épargne les autres animaux", true),
+            opt("elle tue tout animal qui mange le maïs, ravageur ou non", false, "Elle n’agit que sur ceux qui portent le récepteur : le tableau montre des animaux sans effet.", "toxicité généralisée à tout animal"),
+            opt("elle rend le maïs plus nutritif pour les animaux qui le mangent", false, "Le document ne dit rien de la valeur nutritive : une conclusion doit s’appuyer sur ses données.", "conclure sans les données")]) },
         ],
         correction: [
           { t: `La protéine n’agit que là où le récepteur existe : ${touches.join(" et ")} ${touches.length > 1 ? "sont touchés" : "est touché"}, les autres animaux n’ont aucun effet.` },
