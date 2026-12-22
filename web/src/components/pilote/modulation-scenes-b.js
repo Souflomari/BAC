@@ -196,7 +196,7 @@ scene("courbe", {
     const M0 = this.M = E("g", {}, g);
     this.mAx = E("g", {}, M0);
     this.mRad = E("g", {}, M0);
-    this.mRadL = line(this.mRad, "k-ink", 4); this.mRadD = E("circle", { r: 9, class: "s-ink" }, this.mRad); this.mRadT = lab(this.mRad, 0, 0, "radio : 540 kHz", "rl-l rl-halo s-ink", "middle", 26);
+    this.mRadL = line(this.mRad, "k-ink", 4); this.mRadD = E("circle", { r: 9, class: "s-ink" }, this.mRad); this.mRadT = lab(this.mRad, 0, 0, `radio : ${fr(F_CADRAN / 1e3, 0)} kHz`, "rl-l rl-halo s-ink", "middle", 26);
     this.mVis = E("g", {}, M0);
     this.mVisR = E("rect", { class: "s-a" }, this.mVis); this.mVisT = lab(this.mVis, 0, 0, "lumière visible", "rl-l rl-halo s-ink", "middle", 26);
 
@@ -207,7 +207,7 @@ scene("courbe", {
     this.bU = E("path", { class: "k-ink nofill", "stroke-width": 2.5, "stroke-linejoin": "round" }, this.bClip);
     this.bL = E("g", {}, B5);
     this.bLv = line(this.bL, "k-ink", 4, { "marker-end": "url(#moarw)" }); this.bLh = line(this.bL, "k-ink", 4, { "marker-end": "url(#moarw)" });
-    this.bLvT = lab(this.bL, 0, 0, "2V", "rl-l rl-halo s-ink", "end", 26); this.bLhT = lab(this.bL, 0, 0, "1 ms", "rl-l rl-halo s-ink", "middle", 26);
+    this.bLvT = lab(this.bL, 0, 0, `${fr(S23.divV, 0)}V`, "rl-l rl-halo s-ink", "end", 26); this.bLhT = lab(this.bL, 0, 0, `${fr(S23.divT * 1e3, 0)} ms`, "rl-l rl-halo s-ink", "middle", 26);
     this.bEt = E("rect", { class: "nofill k-a", "stroke-width": 4, rx: 4 }, B5);
     this.bTs = dbl(B5, ""); this.bTp = dbl(B5, "");
     this.bExt = E("g", {}, B5);
@@ -356,7 +356,7 @@ scene("courbe", {
       const yT = yc + 3.55 * dy;
       this.bTs.set(X(0), yT, X(5), yT, X(2.5), yT - 12, "*T*_{s}"); show(this.bTs.g, clamp(p.rep, 0, 1));
       const yP = yc - 1.9 * dy;
-      this.bTp.set(X(2), yP, X(3), yP, X(2.5), yP - 12, "4 oscillations"); show(this.bTp.g, clamp(p.rep - 1, 0, 1));
+      this.bTp.set(X(2), yP, X(3), yP, X(2.5), yP - 12, `${fr(S23.nOscDiv, 0)} oscillations`); show(this.bTp.g, clamp(p.rep - 1, 0, 1));
       setL(this.bExtL[0], X(0), Y(S23.Umax), X(S23.nx), Y(S23.Umax)); setL(this.bExtL[1], X(0), Y(S23.Umin), X(S23.nx), Y(S23.Umin));
       setFx(this.bExtT[0], `${fr(S23.Umax, 0)} V`); setT(this.bExtT[0], x0 - 10, Y(S23.Umax) + 8); setFx(this.bExtT[1], `${fr(S23.Umin, 0)} V`); setT(this.bExtT[1], x0 - 10, Y(S23.Umin) + 8);
       show(this.bExt, p.bext);

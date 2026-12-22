@@ -74,15 +74,15 @@ scene("courbe", {
     this.sDv = [0, 1].map(() => dash(S));
     this.sCoin = E("g", {}, S);
     E("rect", { x: 110, y: 606, width: 780, height: 58, class: "s-bg k-dim", "stroke-width": 2 }, this.sCoin);
-    lab(this.sCoin, 128, 644, "1 ms/div", "rl-g s-ink", "start", 30);
-    lab(this.sCoin, 290, 644, "*Y*_{1} : *u*, 1 V/div", "rl-l s-ink", "start", 26);
-    lab(this.sCoin, 520, 644, "*Y*_{2} : *u*_{R} = *R*·*i*, 0,2 V/div", "rl-l s-a", "start", 26);
+    lab(this.sCoin, 128, 644, `${fr(ECRAN.ms * 1e3, 0)} ms/div`, "rl-g s-ink", "start", 30);
+    lab(this.sCoin, 290, 644, `*Y*_{1} : *u*, ${fr(ECRAN.voltsU, 0)} V/div`, "rl-l s-ink", "start", 26);
+    lab(this.sCoin, 520, 644, `*Y*_{2} : *u*_{R} = *R*·*i*, ${fr(ECRAN.voltsR, 1)} V/div`, "rl-l s-a", "start", 26);
 
     /* ----- la figure-clé : I(N) ----- */
     const R0 = this.R = E("g", {}, g);
     this.rAxM = E("g", {}, R0); this.rAxN = E("g", {}, R0); this.rAx = E("g", {}, R0);
     this.rGh = E("path", { class: "k-a nofill", "stroke-width": 3.5, "stroke-dasharray": "10 9", "stroke-linejoin": "round" }, R0);
-    this.rGhT = lab(R0, 0, 0, "*L* = 0,40 H", "rl-l rl-halo s-ink", "middle", 26);
+    this.rGhT = lab(R0, 0, 0, `*L* = ${fr(L_FANT, 2)} H`, "rl-l rl-halo s-ink", "middle", 26);
     this.rC2 = E("path", { class: "k-a nofill", "stroke-width": 4.5, "stroke-linejoin": "round", pathLength: 1000, "stroke-dasharray": "1000 1000" }, R0);
     this.rC1 = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round", pathLength: 1000, "stroke-dasharray": "1000 1000" }, R0);
     this.rP = PTS_TOUS.map((n, j) => ({ d: pointe(R0, "s-ink", 8), t: j < NPTS_CONNUS ? lab(R0, 0, 0, "", "rl-l rl-halo s-ink", "end", 26) : null }));
@@ -91,8 +91,8 @@ scene("courbe", {
     this.rPk2t = lab(this.rPk2, 0, 0, "", "rl-l rl-halo s-ink", "start", 26);
     this.rSm = E("g", {}, R0);
     this.rSmL = dash(this.rSm); this.rSmT = lab(this.rSm, 0, 0, "*N*_{0}", "rl-l rl-halo s-ink", "start", 26);
-    this.rNom1 = lab(R0, 0, 0, "20\u00a0Ω", "rl-l rl-halo s-ink", "start", 26);
-    this.rNom2 = lab(R0, 0, 0, "50\u00a0Ω", "rl-l rl-halo s-a", "start", 26);
+    this.rNom1 = lab(R0, 0, 0, `${fr(RT, 0)}\u00a0Ω`, "rl-l rl-halo s-ink", "start", 26);
+    this.rNom2 = lab(R0, 0, 0, `${fr(RT2, 0)}\u00a0Ω`, "rl-l rl-halo s-a", "start", 26);
     const bande_ = (parent) => { const b = E("g", {}, parent); return { g: b, h: line(b, "k-a", 3, { "stroke-dasharray": "8 7" }), v1: dash(b), v2: dash(b), d: dbl(b, "k-a"), th: lab(b, 0, 0, "", "rl-l rl-halo s-ink", "start", 26), t1: lab(b, 0, 0, "*N*_{1}", "rl-l rl-halo s-ink", "middle", 26), t2: lab(b, 0, 0, "*N*_{2}", "rl-l rl-halo s-ink", "middle", 26) }; };
     this.rB1 = bande_(R0); this.rB2 = bande_(R0);
     this.rQ1 = lab(R0, 0, 0, "", "rl-g rl-halo s-ink", "start", 32);

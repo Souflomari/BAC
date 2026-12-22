@@ -94,7 +94,7 @@ const BEATS=[
 
 /* ---------- le retour de ce que l'élève avait parié sur le cadran ---------- */
 function rappelCadran(){const j=S.first['cadran-pari'];if(j==null)return '';
-  return j===1?'Tu avais prévu que le son du haut-parleur est celui d’une voix, bien en dessous de 540 kHz.':'Tu avais pensé à autre chose : le son du haut-parleur reste celui de la voix, et 540 kHz est un autre nombre.';}
+  return j===1?'Tu avais prévu que le son du haut-parleur est celui d’une voix, bien en dessous de '+f540+' kHz.':'Tu avais pensé à autre chose : le son du haut-parleur reste celui de la voix, et '+f540+' kHz est un autre nombre.';}
 
 /* ---------- les citations du bac, recopiées mot pour mot de docs/sujets/pc/ondes-em-modulation.md ---------- */
 const copie=(...l)=>`<div class="mo-copie">${l.map(x=>`<p>${x}</p>`).join('')}</div>`;
@@ -406,14 +406,14 @@ const STEPS=[
 
 /* ===== 13. retour à l'énigme ===== */
 {cle:'retour',beat:13,scene:'circuit',set:CI({ouv:1,sigs:1,tit:'Le même poste, ouvert',sub:`réglé sur ${f540} kHz`}),
-  text:()=>[rappelCadran(),`${f540} kHz est la fréquence de la porteuse de la station. La voix est dans son amplitude.`,'Le circuit d’accord garde 540 kHz parmi toutes les ondes reçues ; la diode et le condensateur suivent l’enveloppe ; le condensateur en série ôte la composante continue.',{t:'La porteuse transporte, l’amplitude porte le message.',fort:true}]},
+  text:()=>[rappelCadran(),`${f540} kHz est la fréquence de la porteuse de la station. La voix est dans son amplitude.`,`Le circuit d’accord garde ${f540} kHz parmi toutes les ondes reçues ; la diode et le condensateur suivent l’enveloppe ; le condensateur en série ôte la composante continue.`,{t:'La porteuse transporte, l’amplitude porte le message.',fort:true}]},
 
 /* ===== 14. au bac ===== */
 {cle:'bac',beat:14,scene:'courbe',set:BAC({tit:'Sujet 2023 N, Ex. 3, §3',sub:'figure 5'}),sujet:'le premier geste devant un oscillogramme sans valeurs chiffrées',
   text:['Bac PC 2023, session normale, exercice 3, §3 : la question 3-1 (0,5 pt) porte sur la figure 5.'],
   html:()=>copie('« La courbe de la figure 5 représente l’évolution temporelle de la tension u(t) associée à un signal modulé en amplitude. L’expression mathématique de u(t) est de la forme : u(t) = <i>A</i>(1 + <i>m</i>.cos(2π f_s.<i>t</i>)).cos(2π f_p.<i>t</i>) avec <i>A</i> est une constante, <i>m</i> est le taux de modulation, f_s et f_p sont respectivement les fréquences du signal modulant et de la porteuse. »','« 3-1. (0,5) Choisir la bonne proposition : »'),
   pari:{label:'Pour 3-1, premier geste :',reveal:[{p:{etal:1},d:900}],
-    apres:{html:'<p>Chaque flèche du repère couvre une division : 1 division = 1 ms en temps, 2 V en tension.</p>'},
+    apres:{html:`<p>Chaque flèche du repère couvre une division : 1 division = ${fr(S23.divT*1e3,0)} ms en temps, ${fr(S23.divV,0)} V en tension.</p>`},
     ...VF([
     ['lire l’échelle du repère, 1 ms et 2 V par division',true,'Oui : les flèches « 2V » et « 1 ms » couvrent chacune une division. Elles donnent l’échelle, pas une période.'],
     ['lire T_s = 1 ms sur la flèche « 1 ms »',false,'Tu as pris l’étalonnage pour une période. La flèche ne couvre qu’une division : elle donne l’échelle.','La flèche couvre une seule division : elle donne l’échelle.'],
