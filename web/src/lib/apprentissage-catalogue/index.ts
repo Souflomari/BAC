@@ -47,6 +47,7 @@ import { GENIE_GENETIQUE } from "./genie-genetique";
 import { PRIMITIVES } from "./primitives";
 import { RESPIRATION_FERMENTATION } from "./respiration-fermentation";
 import { INTEGRATION_PARTIES } from "./integration-parties";
+import { BIOMETRIE } from "./biometrie";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -89,6 +90,7 @@ export const LECONS: CatalogueLecon[] = [
   PRIMITIVES,
   RESPIRATION_FERMENTATION,
   INTEGRATION_PARTIES,
+  BIOMETRIE,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);
