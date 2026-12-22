@@ -69,7 +69,7 @@ entries:
   # ── bk-2019-n-x2 — 2019 N, Exercice 2 : équation, alignement, rotation, triangle rectangle isocèle ──
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir note éditoriale en tête.
   - id: bk-2019-n-x2
-    title: "Équation du second degré, alignement et rotation (triangle rectangle isocèle)"
+    title: "Équation du second degré, points du plan complexe et rotation"
     source:
       year: 2019
       session: normale
@@ -91,14 +91,9 @@ entries:
         [[exercise:r-bac]] à R6) — recoupement assumé, voir note éditoriale
         en tête de fichier.
     intro: |-
-      **Nombres complexes (examen national, session normale 2019, Sciences Expérimentales).**
-
-      Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$, $C$ et $D$ d'affixes respectives
-
-      $$a = 1 - i\sqrt{3}, \qquad b = 2 + 2i, \qquad c = \sqrt{3} + i, \qquad d = -2 + 2\sqrt{3}.$$
+      **Nombres complexes**
     questions:
       - id: q1
-        part: "Une équation du second degré dans ℂ"
         stem: |-
           **(0,75 pt)** Résoudre dans l'ensemble $\mathbb{C}$ des nombres complexes l'équation : $z^2 - 2z + 4 = 0$
         reasoning: |-
@@ -115,9 +110,10 @@ entries:
           - math: 'S = \left\{\, 1 - i\sqrt{3}\ ;\ 1 + i\sqrt{3} \,\right\}'
             note: "Deux solutions conjuguées. On garde a = 1 - i racine de 3, celle qui sert dans la suite."
       - id: q2
-        part: "Une configuration de points alignés"
         stem: |-
-          **(0,5 pt)** Vérifier que $a - d = -\sqrt{3}\,(c - d)$.
+          Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$, $C$ et $D$ d'affixes respectives $a = 1 - i\sqrt{3}$, $b = 2 + 2i$, $c = \sqrt{3} + i$ et $d = -2 + 2\sqrt{3}$
+
+          **(0,5 pt)** Vérifier que $a - d = -\sqrt{3}(c - d)$
         reasoning: |-
           C'est une vérification algébrique directe : on calcule séparément les deux différences d'affixes $a - d$ et $c - d$, puis on montre que la première vaut $-\sqrt{3}$ fois la seconde. Pas d'astuce ici — on remplace par les valeurs et on développe soigneusement, en surveillant les signes, surtout devant $d = -2 + 2\sqrt{3}$ qui est un nombre **réel** (sa partie imaginaire est nulle).
         steps:
@@ -144,9 +140,10 @@ entries:
           - math: 'A,\ C,\ D \ \text{alignés}'
             note: "Deux vecteurs colinéaires issus de D : les trois points sont alignés."
       - id: q4
-        part: "La rotation, traduite en écriture complexe"
         stem: |-
-          **(0,5 pt)** On considère $z$ l'affixe d'un point $M$ et $z'$ l'affixe de $M'$ image de $M$ par la rotation $R$ de centre $O$ et d'angle $\dfrac{-\pi}{3}$. Vérifier que $z' = \dfrac{1}{2}az$.
+          **(0,5 pt)** On considère $z$ l'affixe d'un point $M$ et $z'$ l'affixe de $M'$ image de $M$ par la rotation $R$ de centre $O$ et d'angle $\dfrac{-\pi}{3}$
+
+          Vérifier que $z' = \dfrac{1}{2}az$
         reasoning: |-
           Une rotation de centre $O$ et d'angle $\theta$ se traduit sur les affixes par $z' = e^{i\theta}z$ — le pont entre transformation géométrique et écriture complexe (forme exponentielle, au-delà du socle des chapitres 2 à 8 mais indispensable ici). Ici $\theta = -\dfrac{\pi}{3}$, donc $z' = e^{-i\pi/3}\,z$.
 
@@ -161,11 +158,10 @@ entries:
           - math: '\dfrac{1}{2}\,a = e^{-i\pi/3} \implies z'' = e^{-i\pi/3}\,z = \dfrac{1}{2}\,a\,z'
             note: "Les deux nombres coïncident : la rotation s'écrit bien z prime = un demi a z."
       - id: q5
-        part: "Triangle rectangle isocèle"
         stem: |-
-          Soient $H$ l'image du point $B$ par la rotation $R$, $h$ son affixe et $P$ le point d'affixe $p$ tel que $p = a - c$.
+          Soient $H$ l'image du point $B$ par la rotation $R$, $h$ son affixe et $P$ le point d'affixe $p$ tel que $p = a - c$
 
-          **(0,5 pt)** Vérifier que $h = i\,p$.
+          **(0,5 pt)** Vérifier que $h = ip$
         reasoning: |-
           $H$ est l'image de $B$ par la rotation $R$ : son affixe s'obtient directement avec la formule établie à la question précédente, $h = \dfrac{1}{2}a\,b$. On développe ce produit et on réduit avec $i^2 = -1$ (chapitre 3).
 
@@ -183,7 +179,7 @@ entries:
             note: "i fois p redonne exactement h : l'égalité h = ip est vérifiée."
       - id: q6
         stem: |-
-          **(0,5 pt)** Montrer que le triangle $OHP$ est rectangle et isocèle en $O$.
+          **(0,5 pt)** Montrer que le triangle $OHP$ est rectangle et isocèle en $O$
         reasoning: |-
           On lit les **deux** informations contenues dans $h = i\,p$.
 
@@ -200,7 +196,7 @@ entries:
 
   # ── bk-2022-n-x2 — 2022 N, Exercice 2 : translation, rotation, forme trigonométrique, deux cercles ──
   - id: bk-2022-n-x2
-    title: "Translation, rotation et intersection de deux cercles"
+    title: "Translation, rotation et deux cercles"
     source:
       year: 2022
       session: normale
@@ -219,14 +215,13 @@ entries:
         indépendant + diff caractère-par-caractère conforme au scan,
         agent-vérificateur-adversarial, 2026-07-12).
     intro: |-
-      **Nombres complexes (examen national, session normale 2022, Sciences Expérimentales).**
+      **Nombres complexes**
 
-      Dans le plan complexe rapporté à un repère orthonormé $(O,\vec{u},\vec{v})$, on considère le point $A$ d'affixe $a = -1 - i\sqrt{3}$, le point $B$ d'affixe $b = -1 + i\sqrt{3}$ et la translation $t$ de vecteur $\overrightarrow{OA}$.
+      Dans le plan complexe rapporté à un repère orthonormé $(O,\vec{u},\vec{v})$, on considère le point $A$ d'affixe $a = -1 - i\sqrt{3}$, le point $B$ d'affixe $b = -1 + i\sqrt{3}$ et la translation $t$ de vecteur $\overrightarrow{OA}$
     questions:
       - id: q1
-        part: "Une translation, puis une rotation"
         stem: |-
-          **(0,5 pt)** Prouver que l'affixe du point $D$ image du point $B$ par la translation $t$ est $d = -2$.
+          **(0,5 pt)** Prouver que l'affixe du point $D$ image du point $B$ par la translation $t$ est $d = -2$
         reasoning: |-
           Une translation de vecteur $\vec{w}$ transforme un point $M$ d'affixe $z$ en un point $M'$ d'affixe $z' = z + z_{\vec{w}}$ — additionner l'affixe du vecteur, c'est additionner les deux vecteurs correspondants (chapitre 8). Ici $\vec{w} = \overrightarrow{OA}$, et l'affixe d'un vecteur $\overrightarrow{OM}$ est celle de $M$ lui-même : donc $z_{\overrightarrow{OA}} = a$, et $d = b + a$.
         steps:
@@ -236,7 +231,9 @@ entries:
             note: "Les parties imaginaires s'annulent : il reste le réel -2."
       - id: q2
         stem: |-
-          **(0,5 pt)** On considère la rotation $R$ de centre $D$ et d'angle $\left(\dfrac{2\pi}{3}\right)$. Montrer que l'affixe du point $C$ image du point $B$ par la rotation $R$ est $c = -4$.
+          **(0,5 pt)** On considère la rotation $R$ de centre $D$ et d'angle $\left(\dfrac{2\pi}{3}\right)$.
+
+          Montrer que l'affixe du point $C$ image du point $B$ par la rotation $R$ est $c = -4$
         reasoning: |-
           Une rotation de centre $\Omega$ (affixe $\omega$) et d'angle $\theta$ se traduit par $z' - \omega = e^{i\theta}(z - \omega)$ — la version « décentrée » de la formule $z' = e^{i\theta}z$ vue à l'origine : on retranche le centre avant de faire tourner, puis on le rajoute. Ici $\Omega = D$ (affixe $d = -2$, question précédente) et $\theta = \dfrac{2\pi}{3}$, donc $c - d = e^{i2\pi/3}(b - d)$.
         steps:
@@ -251,9 +248,8 @@ entries:
           - math: 'c = d - 2 = -2 - 2 = -4'
             note: "On ajoute d = -2 pour retrouver c."
       - id: q3
-        part: "Forme trigonométrique et un carré"
         stem: |-
-          **(0,5 pt)** Écrire le nombre $\dfrac{b-c}{a-c}$ sous forme trigonométrique.
+          **(0,5 pt)** Écrire le nombre $\dfrac{b-c}{a-c}$ sous forme trigonométrique
         reasoning: |-
           On calcule d'abord $b - c$ et $a - c$, deux différences d'affixes ordinaires. Puis on détermine module et argument du quotient à partir de ceux du numérateur et du dénominateur : le module d'un quotient est le quotient des modules (chapitre 5, $\left|\dfrac{z}{z'}\right| = \dfrac{|z|}{|z'|}$), et — propriété analogue côté arguments, qui déborde du socle des chapitres 2 à 8 — l'argument d'un quotient est la **différence** des arguments.
         steps:
@@ -269,7 +265,7 @@ entries:
             note: "Forme trigonométrique du quotient."
       - id: q4
         stem: |-
-          **(0,5 pt)** En déduire que $\left(\dfrac{b-c}{a-c}\right)^2 = \dfrac{c-d}{b-d}$.
+          **(0,5 pt)** En déduire que $\left(\dfrac{b-c}{a-c}\right)^2 = \dfrac{c-d}{b-d}$
         reasoning: |-
           Pas besoin de recalculer quoi que ce soit : la rotation de la question 2 donne exactement $c - d = e^{i2\pi/3}(b-d)$, c'est-à-dire $\dfrac{c-d}{b-d} = e^{i2\pi/3}$ (car $b \neq d$). Or la question précédente donne $\dfrac{b-c}{a-c} = \cos\dfrac{\pi}{3}+i\sin\dfrac{\pi}{3} = e^{i\pi/3}$. Élever au carré un nombre de module $1$ et d'argument $\dfrac{\pi}{3}$ double l'argument : $\left(e^{i\pi/3}\right)^2 = e^{i2\pi/3}$. Les deux membres valent donc le même nombre — l'égalité s'obtient en relisant ce qu'on a déjà prouvé, pas en recalculant.
         steps:
@@ -280,11 +276,10 @@ entries:
           - math: '\left(\dfrac{b-c}{a-c}\right)^2 = \dfrac{c-d}{b-d}'
             note: "Les deux membres valent le même nombre e puissance i2pi/3."
       - id: q5
-        part: "Deux cercles, un point commun"
         stem: |-
-          Soient $(\Gamma)$ le cercle de centre $D$ et de rayon $2$, $(\Gamma')$ le cercle de centre $O$ et de rayon $4$ et $M$ un point d'affixe $z$ appartenant aux deux cercles $(\Gamma)$ et $(\Gamma')$.
+          Soient $(\Gamma)$ le cercle de centre $D$ et de rayon $2$, $(\Gamma')$ le cercle de centre $O$ et de rayon $4$ et $M$ un point d'affixe $z$ appartenant aux deux cercles $(\Gamma)$ et $(\Gamma')$
 
-          **(0,25 pt)** Vérifier que $|z+2| = 2$.
+          **(0,25 pt)** Vérifier que $|z+2| = 2$
         reasoning: |-
           $M$ appartient au cercle $(\Gamma)$ de centre $D$ et de rayon $2$ : par définition même d'un cercle vu à travers les affixes (chapitre 8, « l'équation d'un cercle »), cela signifie $|z - z_D| = 2$. Avec $d = -2$ (question 1), $z - d = z + 2$.
         steps:
@@ -292,7 +287,7 @@ entries:
             note: "Équation du cercle de centre D et de rayon 2, avec d = -2."
       - id: q6
         stem: |-
-          **(0,5 pt)** Prouver que $z + \bar{z} = -8$ *(remarquer que $|z| = 4$)*.
+          **(0,5 pt)** Prouver que $z + \bar{z} = -8$ *(remarquer que $|z| = 4$)*
         reasoning: |-
           $M$ appartient aussi à $(\Gamma')$, de centre $O$ et de rayon $4$ : donc $|z| = 4$, l'indication donnée. On part de $|z+2| = 2$ et on élève au carré en utilisant $|Z|^2 = Z\bar{Z}$ (chapitres 4 à 5) pour faire apparaître $z\bar{z} = |z|^2$ et $z + \bar{z}$ ensemble.
         steps:
@@ -304,7 +299,7 @@ entries:
             note: "|z| = 4 donc |z| carré = 16 ; on isole z plus z barre."
       - id: q7
         stem: |-
-          **(0,25 pt)** En déduire que les cercles $(\Gamma)$ et $(\Gamma')$ se coupent en un point unique qu'on déterminera.
+          **(0,25 pt)** En déduire que les cercles $(\Gamma)$ et $(\Gamma')$ se coupent en un point unique qu'on déterminera
         reasoning: |-
           Écris $z = x+iy$. La relation $z+\bar{z} = -8$ donne $2x = -8$, donc $x = -4$ (chapitre 4 : $z + \bar{z} = 2\,\text{Re}(z)$). Avec $|z| = 4$, c'est-à-dire $x^2+y^2 = 16$, on reporte : $16 + y^2 = 16$, donc $y = 0$. Un seul couple $(x,y)$ satisfait les deux conditions à la fois : le point commun est unique, d'affixe $z = -4$.
 
@@ -319,7 +314,7 @@ entries:
 
   # ── bk-2023-n-x2 — 2023 N, Exercice 2 : forme trigonométrique, alignement, rotation, angle orienté ──
   - id: bk-2023-n-x2
-    title: "Forme trigonométrique, alignement et angle orienté par rotation"
+    title: "Quatre points du plan complexe et une rotation"
     source:
       year: 2023
       session: normale
@@ -338,14 +333,11 @@ entries:
         indépendant + diff caractère-par-caractère conforme au scan,
         agent-vérificateur-adversarial, 2026-07-12).
     intro: |-
-      **Nombres complexes (examen national, session normale 2023, Sciences Expérimentales).**
+      **Nombres complexes**
 
-      Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$, $C$ et $D$ d'affixes respectives
-
-      $$a = \sqrt{2} + i\sqrt{2}, \qquad b = 1 + \sqrt{2} + i, \qquad c = \bar{b}, \qquad d = 2i.$$
+      Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$, $C$ et $D$ d'affixes respectives $a = \sqrt{2} + i\sqrt{2}$, $b = 1 + \sqrt{2} + i$, $c = \bar{b}$ et $d = 2i$
     questions:
       - id: q1
-        part: "Forme trigonométrique d'un affixe"
         stem: |-
           **(0,25 pt)** Écrire le nombre complexe $a$ sous forme trigonométrique.
         reasoning: |-
@@ -358,9 +350,8 @@ entries:
           - math: 'a = 2\left(\cos\dfrac{\pi}{4} + i\sin\dfrac{\pi}{4}\right)'
             note: "Forme trigonométrique de a."
       - id: q2
-        part: "Une identité, puis un alignement"
         stem: |-
-          **(0,25 pt)** Vérifier que $b - d = c$.
+          **(0,25 pt)** Vérifier que $b - d = c$
         reasoning: |-
           Vérification directe : on calcule $b - d$ à partir des valeurs données, et on compare au conjugué de $b$ — puisque $c = \bar{b}$ (chapitre 4 : conjuguer, c'est changer le signe de la partie imaginaire).
         steps:
@@ -389,9 +380,8 @@ entries:
           - math: '\overrightarrow{DB} = (\sqrt2+1)\,\overrightarrow{AB} \implies A,\ D,\ B\ \text{alignés}'
             note: "Coefficient réel : les deux vecteurs, partageant le point B, sont colinéaires."
       - id: q4
-        part: "Un produit, puis un argument"
         stem: |-
-          **(0,25 pt)** Vérifier que $ac = 2b$.
+          **(0,25 pt)** Vérifier que $ac = 2b$
         reasoning: |-
           Vérification algébrique directe : on calcule $ac$ à partir de $a = \sqrt2+i\sqrt2 = \sqrt2(1+i)$ et de $c = (1+\sqrt2)-i$ (obtenu à la question 2), puis on compare à $2b$.
         steps:
@@ -405,7 +395,7 @@ entries:
             note: "Les deux expressions coïncident."
       - id: q5
         stem: |-
-          **(0,5 pt)** En déduire que $2\arg(b) \equiv \dfrac{\pi}{4}\ [2\pi]$.
+          **(0,5 pt)** En déduire que $2\arg(b) \equiv \dfrac{\pi}{4}\ [2\pi]$
         reasoning: |-
           On passe aux arguments dans l'égalité $ac = 2b$ (argument d'un produit = somme des arguments ; le facteur réel positif $2$ ne change rien à l'argument) : $\arg(a) + \arg(c) \equiv \arg(b)\ [2\pi]$.
 
@@ -422,11 +412,10 @@ entries:
           - math: '\arg(a) = \dfrac{\pi}{4} \implies 2\arg(b) \equiv \dfrac{\pi}{4}\ [2\pi]'
             note: "Valeur de arg(a) obtenue à la question 1."
       - id: q6
-        part: "La rotation d'angle π/4"
         stem: |-
           Soit $R$ la rotation de centre $O$ et d'angle $\dfrac{\pi}{4}$ et qui transforme chaque point $M$ du plan d'affixe $z$ en un point $M'$ d'affixe $z'$.
 
-          **(0,25 pt)** Montrer que $z' = \dfrac{1}{2}az$.
+          **(0,25 pt)** Montrer que $z' = \dfrac{1}{2}az$
         reasoning: |-
           Même mécanisme qu'à chaque rotation de centre $O$ : $z' = e^{i\theta}z$, ici avec $\theta = \dfrac{\pi}{4}$. Il reste à reconnaître $\dfrac{1}{2}a$ sous cette forme : $a$ a pour module $2$ et pour argument $\dfrac{\pi}{4}$ (question 1), donc $\dfrac{1}{2}a$ a pour module $1$ et le même argument $\dfrac{\pi}{4}$ — exactement $e^{i\pi/4}$.
         steps:
@@ -440,7 +429,7 @@ entries:
             note: "Les deux nombres coïncident : la rotation s'écrit bien z prime = un demi a z."
       - id: q7
         stem: |-
-          **(0,5 pt)** En déduire que $R(C) = B$ et que $R(A) = D$.
+          **(0,5 pt)** En déduire que $R(C) = B$ et que $R(A) = D$
         reasoning: |-
           La formule $z' = \dfrac{1}{2}az$ de la question précédente donne l'affixe de l'image de n'importe quel point : il suffit d'y injecter l'affixe de départ.
 
@@ -456,7 +445,7 @@ entries:
             note: "d = 2i est l'affixe donnée pour D."
       - id: q8
         stem: |-
-          **(0,5 pt)** Montrer que $\dfrac{b-a}{c-a} = \left(\dfrac{\sqrt2-1}{2}\right)a$, puis déduire une mesure de l'angle $\left(\overrightarrow{AC}, \overrightarrow{AB}\right)$.
+          **(0,5 pt)** Montrer que $\dfrac{b-a}{c-a} = \left(\dfrac{\sqrt{2}-1}{2}\right)a$, puis déduire une mesure de l'angle $(\overrightarrow{AC}, \overrightarrow{AB})$
         reasoning: |-
           On calcule $b-a$ (déjà obtenu à la question 3) et $c-a$, puis on réduit le quotient à une forme algébrique pour le comparer au membre de droite.
 
@@ -481,7 +470,7 @@ entries:
 
   # ── bk-2020-n-x2 — 2020 N, Exercice 2 : discriminant, formes trigonométriques, rotation, alignement O, B, D ──
   - id: bk-2020-n-x2
-    title: "Discriminant négatif, formes trigonométriques et alignement par rotation"
+    title: "Équation du second degré, formes trigonométriques et rotation"
     source:
       year: 2020
       session: normale
@@ -502,12 +491,12 @@ entries:
         tête de fichier : forme trigonométrique/exponentielle et rotation,
         au-delà du socle R1–R5 formel.
     intro: |-
-      **Nombres complexes (examen national, session normale 2020, Sciences Expérimentales).**
+      **Nombres complexes**
     questions:
       - id: q1
-        part: "Un discriminant à vérifier, puis une équation à résoudre"
         stem: |-
           Dans l'ensemble $\mathbb{C}$ des nombres complexes, on considère l'équation :
+
           $$(E)\ :\ z^2 - 2\left(\sqrt{2} + \sqrt{6}\right)z + 16 = 0$$
 
           **(0,5 pt)** Vérifier que le discriminant de l'équation $(E)$ est $\Delta = -4\left(\sqrt{6} - \sqrt{2}\right)^2$
@@ -537,7 +526,6 @@ entries:
           - math: 'S = \left\{\, (\sqrt2+\sqrt6) - i(\sqrt6-\sqrt2)\ ;\ (\sqrt2+\sqrt6) + i(\sqrt6-\sqrt2) \,\right\}'
             note: "Deux solutions conjuguées ; la seconde est exactement le nombre a de la question suivante."
       - id: q3
-        part: "Trois nombres complexes, une identité et sa conséquence"
         stem: |-
           Soient les nombres complexes $a = \left(\sqrt{6} + \sqrt{2}\right) + i\left(\sqrt{6} - \sqrt{2}\right)$, $b = 1 + i\sqrt{3}$ et $c = \sqrt{2} + i\sqrt{2}$
 
@@ -559,7 +547,7 @@ entries:
             note: "c fois c barre vaut le module de c au carré, ici 4 : on retrouve ac = 4b."
       - id: q4
         stem: |-
-          **(0,5 pt)** Écrire les nombres complexes $b$ et $c$ sous forme trigonométrique.
+          **(0,5 pt)** Ecrire les nombres complexes $b$ et $c$ sous forme trigonométrique.
         reasoning: |-
           Même méthode pour les deux : module par $|z|=\sqrt{\text{Re}(z)^2+\text{Im}(z)^2}$ (chapitre 5), argument en lisant $\cos\theta$ et $\sin\theta$ sur la forme algébrique. Pour $b=1+i\sqrt3$ et $c=\sqrt2+i\sqrt2$, les deux paires (partie réelle, partie imaginaire) correspondent à des angles remarquables.
         steps:
@@ -584,7 +572,6 @@ entries:
           - math: 'a = 4\left(\cos\dfrac{\pi}{12}+i\sin\dfrac{\pi}{12}\right)'
             note: "Forme trigonométrique de a, avec module 4 et argument pi sur 12."
       - id: q6
-        part: "La rotation d'angle π/12, et ses conséquences"
         stem: |-
           Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $B$, $C$ et $D$ d'affixes respectives $b$, $c$ et $d$ telle que $d = a^4$. Soit $z$ l'affixe d'un point $M$ du plan et $z'$ l'affixe de $M'$ image de $M$ par la rotation $R$ de centre $O$ et d'angle $\dfrac{\pi}{12}$
 
@@ -643,7 +630,7 @@ entries:
   # Composantes = « Exercice 3 » ; le corps du scan intitule l'exercice « Exercice 2 » par erreur
   # (coquille : un second « Exercice 2 » après celui des suites), voir docs/sujets et sourcing.note.
   - id: bk-2021-n-x3
-    title: "Équation du second degré, homothétie, rotation et losange"
+    title: "Équation du second degré, homothétie et rotation"
     source:
       year: 2021
       session: normale
@@ -668,10 +655,9 @@ entries:
         mobilise en plus une homothétie de rapport réel, au-delà du socle
         R1–R5 formel.
     intro: |-
-      **Nombres complexes (examen national, session normale 2021, Sciences Expérimentales).**
+      **Nombres complexes**
     questions:
       - id: q1
-        part: "Une équation du second degré dans ℂ"
         stem: |-
           **(0,75 pt)** Résoudre dans l'ensemble $\mathbb{C}$ des nombres complexes, l'équation : $z^2 - \sqrt{3}z + 1 = 0$
         reasoning: |-
@@ -686,11 +672,10 @@ entries:
           - math: 'S = \left\{\, \dfrac{\sqrt3}{2}-\dfrac12 i\ ;\ \dfrac{\sqrt3}{2}+\dfrac12 i \,\right\}'
             note: "Deux solutions conjuguées."
       - id: q2
-        part: "Deux nombres complexes, une identité réelle"
         stem: |-
           Soient les nombres complexes $a = e^{i\frac{\pi}{6}}$ et $b = \dfrac{3}{2} + i\dfrac{\sqrt{3}}{2}$
 
-          **(0,25 pt)** Écrire $a$ sous forme algébrique.
+          **(0,25 pt)** Ecrire $a$ sous forme algébrique.
         reasoning: |-
           $a$ est donné en forme exponentielle — au-delà du socle des chapitres 2 à 8, déjà signalé pour les autres sujets de cette banque. Passer à la forme algébrique, c'est lire $\cos\dfrac{\pi}{6}$ et $\sin\dfrac{\pi}{6}$, deux valeurs remarquables. (Remarque : c'est exactement l'une des solutions de la question 1, $\dfrac{\sqrt3}{2}+\dfrac12 i$ — le même nombre, sous deux écritures différentes.)
         steps:
@@ -711,7 +696,6 @@ entries:
           - math: '\bar a\,b = \dfrac{3\sqrt3}{4} + \dfrac{\sqrt3}{4} = \dfrac{4\sqrt3}{4} = \sqrt3'
             note: "Les parties en i s'annulent ; on remplace i carré par -1 dans le dernier terme et on additionne."
       - id: q4
-        part: "Une homothétie de centre O"
         stem: |-
           Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$, $B$ et $C$ d'affixes respectives $a$, $b$ et $\overline{a}$.
 
@@ -730,11 +714,10 @@ entries:
           - math: 'b = \sqrt3\,a,\ \sqrt3 \in \mathbb{R} \implies B = h(A),\ h \ \text{homothétie de centre}\ O \ \text{et de rapport}\ \sqrt3'
             note: "Coefficient réel positif entre b et a : B est l'image de A par l'homothétie de centre O et de rapport racine de 3."
       - id: q5
-        part: "La rotation de centre A et d'angle π/2"
         stem: |-
           Soient $z$ l'affixe d'un point $M$ du plan et $z'$ l'affixe du point $M'$ image de $M$ par la rotation $R$ de centre $A$ et d'angle $\dfrac{\pi}{2}$
 
-          **(0,5 pt)** Écrire $z'$ en fonction de $z$ et $a$.
+          **(0,5 pt)** Ecrire $z'$ en fonction de $z$ et $a$.
         reasoning: |-
           Une rotation de centre $\Omega$ (affixe $\omega$) et d'angle $\theta$ s'écrit $z'-\omega = e^{i\theta}(z-\omega)$ — la version décentrée de $z'=e^{i\theta}z$, déjà mobilisée pour les rotations de centre $O$ dans les autres sujets de cette banque. Ici le centre est $A$ (affixe $a$) et $\theta=\dfrac{\pi}{2}$, donc $z'-a = e^{i\pi/2}(z-a) = i(z-a)$ puisque $e^{i\pi/2}=i$ (angle remarquable).
         steps:
@@ -746,7 +729,7 @@ entries:
             note: "On isole z prime."
       - id: q6
         stem: |-
-          **(0,25 pt)** Soit $d$ l'affixe du point $D$ image de $C$ par la rotation $R$, montrer que $d = a + 1$.
+          **(0,25 pt)** Soit $d$ l'affixe du point $D$ image de $C$ par la rotation $R$, montrer que $d = a + 1$
         reasoning: |-
           On applique la formule de la question précédente à $C$, d'affixe $\bar a$ : $d = a+i(\bar a - a)$. Le terme $\bar a - a$ est un imaginaire pur (chapitre 4 : $z-\bar z$ l'est, donc $\bar z - z$ aussi, au signe près) ; le calculer avec $a=\dfrac{\sqrt3}{2}+\dfrac12 i$ donne un résultat qui, multiplié par $i$, redevient réel — c'est ce qui fait tomber l'expression sur $a+1$.
         steps:
@@ -777,7 +760,6 @@ entries:
           - math: 'AD = DI \implies ADIO \ \text{est un losange}'
             note: "Parallélogramme avec deux côtés adjacents égaux : c'est un losange."
       - id: q8
-        part: "Argument de d − b, puis un angle orienté"
         stem: |-
           **(0,75 pt)** Vérifier que $d - b = \dfrac{\sqrt{3} - 1}{2}(1 - i)$ ; en déduire un argument du nombre $d - b$
         reasoning: |-
@@ -795,7 +777,7 @@ entries:
             note: "1 moins i a pour argument moins pi sur 4 (angle remarquable) ; un coefficient réel positif ne le change pas."
       - id: q9
         stem: |-
-          **(0,5 pt)** Écrire le nombre $1 - b$ sous forme trigonométrique.
+          **(0,5 pt)** Ecrire le nombre $1 - b$ sous forme trigonométrique.
         reasoning: |-
           Même méthode que partout ailleurs dans ce sujet : module par $|z|=\sqrt{\text{Re}(z)^2+\text{Im}(z)^2}$ (chapitre 5), argument en lisant $\cos\theta$ et $\sin\theta$. Ici les deux parties sont négatives : l'angle est au-delà de $\pi$ — ou, de façon équivalente, négatif.
         steps:
@@ -824,7 +806,7 @@ entries:
 
   # ── bk-2024-n-x3 — 2024 N, Exercice 3 : module/argument, quotient, rotations en chaîne, triangle rectangle en O ──
   - id: bk-2024-n-x3
-    title: "Module, argument, rotations successives et triangle rectangle en O"
+    title: "Module, argument et images de points par une rotation"
     source:
       year: 2024
       session: normale
@@ -846,14 +828,11 @@ entries:
         mobilise le registre trigonométrique/exponentielle et deux
         rotations successives, au-delà du socle R1–R5 formel.
     intro: |-
-      **Nombres complexes (examen national, session normale 2024, Sciences Expérimentales).**
+      **Nombres complexes**
 
-      Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$ et $B$ d'affixes respectives
-
-      $$a = \sqrt{3}(1-i), \qquad b = 2 + \sqrt{3} + i.$$
+      Dans le plan complexe rapporté à un repère orthonormé direct $(O,\vec{u},\vec{v})$, on considère les points $A$ et $B$ d'affixes respectives $a = \sqrt{3}(1-i)$ et $b = 2 + \sqrt{3} + i$
     questions:
       - id: q1
-        part: "Module et argument de a"
         stem: |-
           **(0,5 pt)** Vérifier que $|a| = \sqrt{6}$ et que $\arg(a) \equiv \dfrac{-\pi}{4}\ [2\pi]$
         reasoning: |-
@@ -868,7 +847,6 @@ entries:
           - math: '\sqrt3>0 \implies \arg(a) = \arg(1-i) = -\dfrac{\pi}{4}\ [2\pi]'
             note: "Un facteur réel positif ne change pas l'argument."
       - id: q2
-        part: "Le quotient b/a, sous deux formes"
         stem: |-
           **(0,75 pt)** Montrer que $\dfrac{b}{a} = \dfrac{3 + \sqrt{3}}{6} + \left(\dfrac{1 + \sqrt{3}}{2}\right)i$ puis vérifier que $\dfrac{b}{a} = \dfrac{3 + \sqrt{3}}{3}e^{i\frac{\pi}{3}}$
         reasoning: |-
@@ -907,7 +885,6 @@ entries:
           - math: '\arg(b^{24}) \equiv 0\ [2\pi] \implies b^{24} \in \mathbb{R}'
             note: "Argument nul modulo deux pi : b puissance 24 est réel, et positif."
       - id: q4
-        part: "Trois rotations en chaîne : R(A), R(A′), R(B)"
         stem: |-
           Soit $R$ la rotation de centre $O$ et d'angle $\dfrac{\pi}{6}$, qui transforme chaque point $M$ du plan d'affixe $z$ en un point $M'$ d'affixe $z'$. On pose $R(B) = B'$, $R(A) = A'$ et $R(A') = A''$
 
@@ -981,7 +958,7 @@ entries:
   # ── bk-2018-n-x2 — 2018 N, Exercice 2 : équation, rotation, translation, triangle équilatéral ──
   # Voir sourcing.note : correction de fond confirmée sur l'affixe a de la question 2)b) — SANS radical.
   - id: bk-2018-n-x2
-    title: "Équation du second degré, rotation, translation et triangle équilatéral"
+    title: "Équation du second degré, rotation et translation"
     source:
       year: 2018
       session: normale
@@ -1011,12 +988,11 @@ entries:
         trigonométrique/exponentielle et les formules de rotation/
         translation, au-delà du socle R1–R5 formel.
     intro: |-
-      **Nombres complexes (examen national, session normale 2018, Sciences Expérimentales).**
-
-      Le fil de l'exercice : une équation du second degré dont l'une des racines devient l'affixe d'un point $A$, une rotation $R$ de centre $O$ et d'angle $\dfrac{2\pi}{3}$, puis une translation, jusqu'à un triangle équilatéral.
+      **Nombres complexes**
+    note_maison: |-
+      La « question 2)b) » que cite le sujet est celle où l'on montre que $b = d \cdot a$.
     questions:
       - id: q1
-        part: "Une équation du second degré dans ℂ"
         stem: |-
           **(0,75 pt)** Résoudre dans l'ensemble $\mathbb{C}$ des nombres complexes l'équation : $2z^2 + 2z + 5 = 0$
         reasoning: |-
@@ -1033,11 +1009,10 @@ entries:
           - math: 'S = \left\{\, -\dfrac12-\dfrac32 i\ ;\ -\dfrac12+\dfrac32 i \,\right\}'
             note: "Deux solutions conjuguées. On garde -1/2 + 3/2 i, celle qui sert dans la suite."
       - id: q2
-        part: "La rotation d'angle 2π/3 : forme trigonométrique, puis image d'un point"
         stem: |-
           Dans le plan complexe rapporté à un repère orthonormé direct $(O, \vec{u}, \vec{v})$, on considère la rotation $R$ de centre $O$ et d'angle $\dfrac{2\pi}{3}$
 
-          **(0,25 pt)** Écrire sous forme trigonométrique le nombre complexe $d = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$
+          **(0,25 pt)** Ecrire sous forme trigonométrique le nombre complexe $d = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$
         reasoning: |-
           On calcule module et argument à partir de la forme algébrique de $d$ (chapitre 5 pour le module ; l'argument se lit en comparant $\cos\theta=\text{Re}(d)/|d|$ et $\sin\theta=\text{Im}(d)/|d|$ à des valeurs remarquables). Ici les parties réelle et imaginaire correspondent exactement à l'angle $\dfrac{2\pi}{3}$ — pas un hasard : c'est l'angle même de la rotation $R$.
         steps:
@@ -1060,7 +1035,6 @@ entries:
           - math: 'b = e^{i2\pi/3}\,a = d\cdot a'
             note: "On remplace : b = d fois a."
       - id: q4
-        part: "La translation de vecteur OA"
         stem: |-
           Soit $t$ la translation de vecteur $\overrightarrow{OA}$ et $C$ l'image de $B$ par la translation $t$ et $c$ l'affixe de $C$
 
