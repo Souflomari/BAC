@@ -362,15 +362,15 @@ const STEPS=[
     {t:`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(G6S))} : ${AA3[A_HBS.aM]}.${rep('gene-chr')==null?'':rep('gene-chr')===0?' Ton pari du début était le bon.':' Tu avais parié plus : un seul suffit.'}`,a:0},
     {t:'Un nucléotide remplacé par un autre : une [[substitution]]. L’acide aminé change : mutation [[faux-sens]].',a:0},
     {t:'C’est l’allèle βS, celui de la drépanocytose.',a:0,fort:true}]},
-{cle:'silencieuse',beat:6,scene:'atelier',set:{mut:'',sel:C6+2,sh:1,ver:0},
+{cle:'silencieuse',beat:6,scene:'atelier',set:{mut:'',sel:C6+2,sh:1,ver:0,prot:0},
   text:[`Autre essai : le dernier ${G6[2]} de ${sq(G6)} devient ${G6A[2]}.`,`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(G6A))}. Que devient la protéine ?`],
-  pari:{label:'Ton pari',reveal:[{p:{mut:SIL,ver:1},d:600}],apres:{html:'Une mutation n’est donc pas toujours une maladie : celle-ci ne change rien à la protéine.'},opts:[
+  pari:{label:'Ton pari',reveal:[{p:{mut:SIL,ver:1,prot:1},d:600}],apres:{html:'Une mutation n’est donc pas toujours une maladie : celle-ci ne change rien à la protéine.'},opts:[
     {t:'Rien ne change',fb:`Oui : ${toARN(G6A)} désigne aussi ${AA3[A_SIL.aM]}. Le code est redondant. Mutation [[silencieuse|silencieuse]] : l’allèle change, la protéine non.`},
     {t:'Un acide aminé change',fb:`Regarde le tableau : ${toARN(G6A)} désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. La protéine ne change pas : mutation [[silencieuse|silencieuse]].`},
     {t:'La chaîne s’arrête',fb:`${toARN(G6A)} n’est pas un codon stop : il désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. Mutation [[silencieuse|silencieuse]] : la protéine ne change pas.`}]}},
-{cle:'non-sens',beat:6,scene:'atelier',set:{mut:'',sel:C6,sh:1,ver:0},
+{cle:'non-sens',beat:6,scene:'atelier',set:{mut:'',sel:C6,sh:1,ver:0,prot:0},
   text:[`Troisième essai : le premier ${G6[0]} de ${sq(G6)} devient ${A_NS6.cM[0]}.`,`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(A_NS6.cM))}. Que devient la protéine ?`],
-  pari:{label:'Ton pari',reveal:[{p:{mut:NS6,ver:1},d:600}],opts:[
+  pari:{label:'Ton pari',reveal:[{p:{mut:NS6,ver:1,prot:1},d:600}],opts:[
     {t:'Un acide aminé change',fb:`${toARN(A_NS6.cM)} ne désigne aucun acide aminé : c’est un codon stop. La chaîne s’arrête après ${A_NS6.len} acides aminés : mutation [[non-sens|non-sens]].`},
     {t:'Rien ne change',fb:`Ce serait vrai si ${toARN(A_NS6.cM)} désignait aussi ${AA3[A_NS6.aN]}. Mais c’est un codon stop : la chaîne s’arrête après ${A_NS6.len} acides aminés. Mutation [[non-sens|non-sens]].`},
     {t:'La chaîne s’arrête',fb:`Oui. ${toARN(A_NS6.cM)} est un codon stop : la chaîne ne compte que ${A_NS6.len} acides aminés au lieu de ${L_MURE}. Mutation [[non-sens|non-sens]].`}]}},
@@ -500,15 +500,16 @@ const CTL={
         $('#tabfb').innerHTML=ty(m);};
       root.querySelectorAll('.eg-btn[data-k]').forEach(b=>b.addEventListener('click',()=>{const s=(sc.p.sel||'···').split('');const k=+b.dataset.k;s[k]=b.dataset.b;sc.p.sel=s.join('');sc.render();sync();}));
       hooks.onCodon=sync;sync();}},
+  // `vise` : le codon demandé ; un clic pendant l'avancée compte à partir de lui, pas de la position en cours
   ribo:{html:()=>`<div class="ctl eg-ctl"><div class="eg-row"><button type="button" class="eg-lien" id="rbm">← Recule</button><button type="button" class="eg-btn eg-wide ctl-btn" id="rbp">Avance d’un codon →</button></div></div><p class="ctl-note" id="ribofb"></p>`,
-    init(){const sc=scenes.transl;
+    init(){const sc=scenes.transl;let vise=Math.max(1,Math.round(sc.p.k));
       const sync=()=>{const k=clamp(Math.round(sc.p.k),1,NB),c=TL_ARN.slice(3*(k-1),3*k),a=CODE[c];
         $('#rbm').disabled=k<=1;$('#rbp').disabled=k>=NB;
         const ch=traduire(CDS.slice(0,3*k)).aa;
         $('#ribofb').innerHTML=ty(`${ORD(k)} codon : <b class="eg-seq">${c}</b> · anticodon <b class="eg-seq">3′-${anticodon(c)}-5′</b> → <b>${AA3[a]}</b> (${NOM[a]}).<br>Chaîne : ${chaine(ch)}${k>=NB?'. Tu viens de fabriquer le début de la chaîne β.':''}`);};
-      const goK=k=>{sc.p.hold=0;sc.p.lab=0;const to=clamp(k,1,NB);S.riboMax=Math.max(S.riboMax,to);tweenK(sc,to,700).then(ok=>{if(ok){sync();ctx.majNav();}});};
-      $('#rbp').addEventListener('click',()=>goK(Math.round(sc.p.k)+1));
-      $('#rbm').addEventListener('click',()=>goK(Math.round(sc.p.k)-1));
+      const goK=k=>{sc.p.hold=0;sc.p.lab=0;const to=vise=clamp(k,1,NB);S.riboMax=Math.max(S.riboMax,to);tweenK(sc,to,700).then(ok=>{if(ok){sync();ctx.majNav();}});};
+      $('#rbp').addEventListener('click',()=>goK(vise+1));
+      $('#rbm').addEventListener('click',()=>goK(vise-1));
       sync();}},
   atelier:{html:()=>`<div class="ctl eg-ctl">
 <div class="eg-row eg-nav"><button type="button" class="eg-fl" id="agl" aria-label="Nucléotide précédent">←</button><output id="agpos" class="eg-pos"></output><button type="button" class="eg-fl" id="agr" aria-label="Nucléotide suivant">→</button></div>

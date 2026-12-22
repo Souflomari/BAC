@@ -303,7 +303,7 @@ scene('transl',{
     this.labG=E('g',{},g);
     const lead=(y,x1,x2=548)=>E('line',{x1,x2,y1:y,y2:y,class:'k-dim','stroke-width':1.4,'stroke-dasharray':'4 4'},this.labG);
     const c0=TL_ARN.slice(0,3),a0=anticodon(c0);
-    lead(240,CXL(0)+34);txt(this.labG,556,246,`un acide aminé : la méthionine (${AA3[CODE[c0]]})`,'t-titre s-ink');
+    lead(240,CXL(0)+34);txt(this.labG,556,246,`la méthionine (${AA3[CODE[c0]]})`,'t-titre s-ink');
     lead(360,CXL(0)+44);txt(this.labG,556,366,'l’ARN de transfert (ARNt)','t-titre s-ink');
     lead(432,XL(2)+16);txt(this.labG,556,438,`l’anticodon : ${a0}`,'t-titre s-a');
     E('path',{d:`M${XL(0)-14} 494v8H${XL(2)+14}v-8`,class:'k-ink nofill','stroke-width':2.5},this.labG);
