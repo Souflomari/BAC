@@ -87,7 +87,7 @@ const STEPS=[
   text:['Bernoulli pousse l’idée : capitaliser chaque mois, chaque jour, chaque seconde.',{t:'Le capital après un an…',fort:true}],
   pari:{...BET([['grandit sans limite',PARI_NOTE],['s’approche d’un plafond',PARI_NOTE],['grandit de moins en moins vite, sans plafond',PARI_NOTE]])}},
 {cle:'curseur',beat:1,scene:'interets',set:{stair:1,fin:1,ghost:1},ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:'Fais glisser n d’abord',
-  text:['Chaque période multiplie le capital par 1 + 1/<i>n</i>, et il y en a <i>n</i>.',`Fais glisser <i>n</i> jusqu’à ${ent(CRANS[CRANS.length-1])} : le capital s’écrit sur la scène.`],
+  text:['Chaque période multiplie le capital par 1 + 1/<i>n</i>, et il y en a <i>n</i>.',`Fais glisser <i>n</i> jusqu’à ${ent(SEUIL_N)}, ou plus loin : le capital s’écrit sur la scène.`],
   tex:[['\\left(1+\\dfrac{1}{n}\\right)^{n}','(1 + 1/n)^n']]},
 {cle:'plafond',beat:1,scene:'interets',set:{n:CRANS[CRANS.length-1],stair:1,fin:1,ghost:0,plaf:1},
   text:()=>[(r=>r===1?`Ton pari était le bon : le capital s’approche d’un plafond, ${fr(Math.E,3)}…, qui est e.`:r===0?`Tu avais parié sur une croissance sans limite. Le capital monte toujours, de moins en moins, sans jamais dépasser ${fr(Math.E,3)}…`:r===2?`Tu avais vu le ralentissement. Il est si fort que le capital ne dépasse jamais ${fr(Math.E,3)}…`:`Le capital s’approche d’un plafond, ${fr(Math.E,3)}…, qui est e.`)(ctx.rep('fortune')),
@@ -194,13 +194,13 @@ const STEPS=[
     ['aucun <i>x</i> ne donne −2',true,'Oui : eˣ > 0 pour tout réel <i>x</i>, donc eˣ ne vaut jamais −2. La droite <i>y</i> = −2 reste sous la courbe.'],
     [M('x=\\ln(-2)','x = ln(−2)'),false,'ln(−2) n’existe pas : ln n’est définie que sur '+I0+'. Une équation eˣ = <i>k</i> n’a de solution que si <i>k</i> > 0.','ln(−2) existe-t-il ? Rappelle-toi le domaine de ln.'],
     [M('x=-\\ln 2','x = −ln 2'),false,'Teste : e<sup>−ln 2</sup> = 1/2, qui est positif, pas −2. Aucun réel ne donne un eˣ négatif.','Calcule e<sup>−ln 2</sup> : vaut-il −2 ?']]),reveal:[{p:{kPt:1},d:900}]}},
-{cle:'ek-ineq',beat:5,scene:'expo',set:{kOn:1,k:5,kPt:0,ki:0},sujet:'résoudre eˣ < k',
+{cle:'ek-ineq',beat:5,scene:'expo',set:{ex:0,kOn:1,k:5,kPt:0,ki:0},sujet:'résoudre eˣ < k',
   text:['Même droite, une inéquation.',{t:`Pour quels <i>x</i> a-t-on ${M('e^{x}<5','eˣ < 5')} ?`,fort:true}],
   pari:{...VF([
     ['<i>x</i> &lt; ln 5',true,`Oui : 5 = e<sup>ln 5</sup>, et exp garde l’ordre. eˣ &lt; e<sup>ln 5</sup> équivaut à <i>x</i> &lt; ln 5, soit <i>x</i> &lt; ${fr(LN5,2)}.`],
-    ['<i>x</i> > ln 5',false,'Tu as renversé l’inégalité. exp est croissante : elle garde l’ordre.','Sur la figure, pour quels <i>x</i> la courbe est-elle sous la droite <i>y</i> = 5 ?'],
+    ['<i>x</i> > ln 5',false,'Tu as renversé l’inégalité. exp est croissante : elle garde l’ordre.','Écris 5 = e<sup>ln 5</sup>. exp garde-t-elle l’ordre, ou le renverse-t-elle ?'],
     ['0 &lt; <i>x</i> &lt; ln 5',false,`Tu as ajouté <i>x</i> > 0. C’est eˣ qui est positif, pas <i>x</i> : e<sup>−1</sup> ≈ ${fr(EXP_MOINS1,2)} est plus petit que 5.`,'Essaie <i>x</i> = −1 : eˣ est-il plus petit que 5 ?']]),
-    reveal:[{p:{kPt:1,ki:1},d:900}],
+    reveal:[{p:{ex:1},d:900},{p:{kPt:1,ki:1},d:900}],
     apres:{tex:[['e^{a}=e^{b}\\iff a=b','eᵃ = eᵇ ⇔ a = b'],['e^{a}<e^{b}\\iff a<b','eᵃ < eᵇ ⇔ a < b']],html:'exp est strictement croissante : elle garde l’ordre. Elle n’ajoute aucune condition : e<sup><i>u</i></sup> existe dès que <i>u</i> existe.'}}},
 {cle:'inequation',beat:5,scene:'expo',set:{kOn:0,kPt:0,ki:0,nl:1,sol:0},sujet:'résoudre une inéquation avec exp',
   text:['Résous dans ℝ l’inéquation.',{t:'Quelles sont les solutions ?',fort:true}],
@@ -216,12 +216,12 @@ const STEPS=[
     [`(${SYS_X} ; ${SYS_Y})`,true,`Oui : eˣ × eʸ = e<sup><i>x</i>+<i>y</i></sup> = e<sup>5</sup> et eˣ/eʸ = e<sup><i>x</i>−<i>y</i></sup> = e, donc <i>x</i> + <i>y</i> = 5 et <i>x</i> − <i>y</i> = 1, soit <i>x</i> = ${SYS_X} et <i>y</i> = ${SYS_Y}.`],
     [`(e<sup>${SYS_X}</sup> ; e<sup>${SYS_Y}</sup>)`,false,'Tu as pris pour inconnues eˣ et eʸ. Les inconnues sont les exposants <i>x</i> et <i>y</i> : e<sup><i>x</i>+<i>y</i></sup> = e<sup>5</sup> donne <i>x</i> + <i>y</i> = 5.','Les inconnues sont x et y, pas eˣ et eʸ. Que vaut eˣ × eʸ en une seule puissance ?'],
     ['aucune solution : eˣ × eʸ ne se simplifie pas',false,'eˣ × eʸ se simplifie : c’est e<sup><i>x</i>+<i>y</i></sup>. On obtient un système sur les exposants.','La règle de la somme se lit aussi à l’envers. Que vaut eˣ × eʸ ?']])}},
-{cle:'v-equations',beat:5,scene:'expo',sujet:'le signe de eˣ − 1',
+{cle:'v-equations',beat:5,scene:'expo',set:{ex:0,kOn:0,k:1,kPt:0,ki:0},sujet:'le signe de eˣ − 1',
   text:['Une inégalité à connaître par cœur, pour la suite.',{t:`Pour quels <i>x</i> a-t-on ${M('e^{x}\\gt 1','eˣ > 1')} ?`,fort:true}],
   verifie:{...VF([
     ['<i>x</i> > 0',true,'Oui : 1 = e<sup>0</sup>, donc eˣ > e<sup>0</sup> équivaut à <i>x</i> > 0, puisque exp garde l’ordre.'],
     ['<i>x</i> > 1',false,'Tu as confondu e<sup>1</sup> et 1. C’est e<sup>0</sup> qui vaut 1 : eˣ > e<sup>0</sup> ⇔ <i>x</i> > 0.','Quel exposant donne 1 : e<sup>1</sup> ou e<sup>0</sup> ?'],
-    ['pour tout réel <i>x</i>',false,`eˣ > 0 ne dit pas eˣ > 1 : e<sup>−1</sup> ≈ ${fr(EXP_MOINS1,2)} est inférieur à 1.`,'Essaie <i>x</i> = −1 : eˣ est-il plus grand que 1 ?']]),
+    ['pour tout réel <i>x</i>',false,`eˣ > 0 ne dit pas eˣ > 1 : e<sup>−1</sup> ≈ ${fr(EXP_MOINS1,2)} est inférieur à 1.`,'Essaie <i>x</i> = −1 : eˣ est-il plus grand que 1 ?']]),reveal:[{p:{ex:1},d:900},{p:{kOn:1},d:500}],
     apres:{tex:[['e^{x}>1\\iff x>0','eˣ > 1 ⇔ x > 0'],['e^{x}<1\\iff x<0','eˣ < 1 ⇔ x < 0']],html:'Donc eˣ − 1 a le signe de <i>x</i>.'}}}
 
 /* ===== 6. la dérivée ===== */
@@ -265,12 +265,12 @@ const STEPS=[
     ['0',false,'Tu as pris la forme 0/0 pour 0. Elle demande un calcul : ici, c’est un taux d’accroissement.','eˣ − 1 = eˣ − e<sup>0</sup>. Qu’est-ce que (eˣ − e<sup>0</sup>)/(<i>x</i> − 0) ?'],
     ['+∞',false,'Diviser par un nombre qui tend vers 0 ne suffit pas : le numérateur tend vers 0 lui aussi.','Le numérateur eˣ − 1 tend-il vers 1 ou vers 0 ?']]),
     reveal:[{p:{h:H_FIN},d:4600},{p:{tan:1},d:700}],apres:{tex:[['\\lim_{x\\to0}\\dfrac{e^{x}-1}{x}=1','lim (eˣ − 1)/x = 1 quand x → 0']]}}},
-{cle:'v-derivee',beat:6,scene:'expo',set:{ex:0,u3:0,pt:0,tg:0,kOn:0,ki:0,nl:0,ratio:0,fcn:1},sujet:'la dérivée d’un produit avec eˣ',
+{cle:'v-derivee',beat:6,scene:'expo',set:{ex:0,u3:0,pt:0,tg:0,kOn:0,ki:0,nl:0,ratio:0,fcn:1,fc:0},sujet:'la dérivée d’un produit avec eˣ',
   text:['Au bac, eˣ est souvent un facteur d’un produit.',{t:`Soit ${M('f(x)=(x-2)\\,e^{x}','f(x) = (x − 2)eˣ')}. Que vaut <i>f</i> ′(<i>x</i>) ?`,fort:true}],
   verifie:{...VF([
     [M('(x-1)\\,e^{x}','(x − 1)eˣ'),true,'Oui : (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′, avec <i>u</i> = <i>x</i> − 2 et <i>v</i> = eˣ : eˣ + (<i>x</i> − 2)eˣ = (<i>x</i> − 1)eˣ.'],
     [M('e^{x}','eˣ'),false,'Tu as multiplié les deux dérivées. La dérivée d’un produit est (<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′.','Dériver un produit, est-ce multiplier la dérivée de chaque facteur ?'],
-    [M('(x-2)\\,e^{x}','(x − 2)eˣ'),false,'Tu as dérivé eˣ seul. Le facteur <i>x</i> − 2 se dérive aussi : sa dérivée est 1.','Le facteur x − 2 est-il une constante ?']])}}
+    [M('(x-2)\\,e^{x}','(x − 2)eˣ'),false,'Tu as dérivé eˣ seul. Le facteur <i>x</i> − 2 se dérive aussi : sa dérivée est 1.','Le facteur x − 2 est-il une constante ?']]),reveal:[{p:{fc:1},d:1200}]}}
 
 /* ===== 7. la tangente ===== */
 ,{cle:'tangente0',beat:7,scene:'miroir',set:{lnc:0,diag:0,tanB:0,tanB2:0,tanX:0,tg0:0,tgp:1,zm:0,zone:0,zoneR:0,asym:0,pts:0,ptsR:0,kOn:0},
@@ -311,18 +311,18 @@ const STEPS=[
   text:['eˣ et <i>x</i> tendent tous les deux vers +∞.',{t:'Quand <i>x</i> tend vers +∞, eˣ/<i>x</i>…',fort:true}],
   pari:{...BET([['tend vers +∞','Pari noté. Regarde la course.'],['tend vers 1 : les deux tendent vers +∞','Pari noté. Regarde la course.'],['tend vers 0','Pari noté. Regarde la course.']]),reveal:[{p:{x:R_COURSE[R_COURSE.length-1]},d:7000}],
     apres:{tex:[['\\lim_{x\\to+\\infty}\\dfrac{e^{x}}{x}=+\\infty','lim eˣ/x = +∞ quand x → +∞'],['\\lim_{x\\to+\\infty}\\dfrac{e^{x}}{x^{n}}=+\\infty\\quad(n\\ \\text{entier non nul})','lim eˣ/xⁿ = +∞ quand x → +∞']],html:'La course le suggère ; [[preuve-ex|la preuve]] tient en trois lignes.'}}},
-{cle:'x-sur-ex',beat:9,scene:'expo',set:{ratio:0,ex:0,fcn:2},sujet:'x e^(−x) en +∞',
+{cle:'x-sur-ex',beat:9,scene:'expo',set:{ratio:0,ex:0,fcn:2,fc:0},sujet:'x e^(−x) en +∞',
   text:['Une limite du bac, avec une forme indéterminée.',{t:`Que vaut la limite de ${M('xe^{-x}','x e^(−x)')} quand <i>x</i> tend vers +∞ ?`,fort:true}],
   verifie:{...VF([
     ['0',true,'Oui : <i>x</i>e<sup>−<i>x</i></sup> = <i>x</i>/eˣ = 1/(eˣ/<i>x</i>), et eˣ/<i>x</i> tend vers +∞.'],
     ['+∞',false,'Tu as fait gagner <i>x</i>. C’est l’inverse : eˣ l’emporte sur <i>x</i>, donc <i>x</i>/eˣ tend vers 0.','Écris x e^(−x) = x/eˣ. Qui l’emporte, eˣ ou x ?'],
-    ['1',false,'Tu as appliqué « ∞/∞ = 1 ». Cette règle n’existe pas : eˣ/<i>x</i> tend vers +∞, donc son inverse tend vers 0.','Une forme ∞/∞ vaut-elle toujours 1 ? Relis le résultat sur eˣ/x.']])}},
-{cle:'x-ex-moins',beat:9,scene:'expo',set:{ratio:0,ex:0,fcn:3},sujet:'x eˣ en −∞',
+    ['1',false,'Tu as appliqué « ∞/∞ = 1 ». Cette règle n’existe pas : eˣ/<i>x</i> tend vers +∞, donc son inverse tend vers 0.','Une forme ∞/∞ vaut-elle toujours 1 ? Relis le résultat sur eˣ/x.']]),reveal:[{p:{fc:1},d:1200}]}},
+{cle:'x-ex-moins',beat:9,scene:'expo',set:{ratio:0,ex:0,fcn:3,fc:0},sujet:'x eˣ en −∞',
   text:['Quand <i>x</i> tend vers −∞, <i>x</i> tend vers −∞ et eˣ tend vers 0.',{t:`Le produit ${M('xe^{x}','x eˣ')} tend vers…`,fort:true}],
   verifie:{...VF([
     ['0',true,'Oui : avec <i>X</i> = −<i>x</i>, <i>x</i>eˣ = −<i>X</i>/e<sup><i>X</i></sup>, qui tend vers 0 car e<sup><i>X</i></sup> l’emporte sur <i>X</i>.'],
     ['−∞',false,`Tu as fait gagner <i>x</i>. C’est l’exponentielle qui l’emporte : pour <i>x</i> = −10, <i>x</i>eˣ ≈ ${fr(X_MOINS10,5)}, déjà tout près de 0.`,'Calcule x eˣ pour x = −10.'],
-    ['on ne peut pas conclure : forme indéterminée 0 × ∞',false,`Une forme indéterminée n’interdit pas de conclure : elle demande un calcul. Ici, pour <i>x</i> = −10, <i>x</i>eˣ ≈ ${fr(X_MOINS10,5)} : le produit tend vers 0.`,'Calcule x eˣ pour x = −10.']]),
+    ['1',false,`Tu as supposé que 0 et ∞ se compensent. Cette règle n’existe pas : pour <i>x</i> = −10, <i>x</i>eˣ ≈ ${fr(X_MOINS10,5)}, tout près de 0.`,'Pour x < 0, quel est le signe de x eˣ ?']]),reveal:[{p:{fc:1},d:1200}],
     apres:{tex:[['\\lim_{x\\to-\\infty}x\\,e^{x}=0','lim x eˣ = 0 quand x → −∞']]}}}
 
 /* ===== 10. au bac ===== */
@@ -353,7 +353,7 @@ const STEPS=[
     `<b>S = {0 ; ln ${ent(R1.r2)}}</b>`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`)},
 {cle:'bac-ineq',beat:10,scene:'bac',set:{ex2:0,f:1,dom:1,roots:1,back:0,neg:1,rej:0},sujet:'une inéquation en eˣ',
   text:['La question 1 b) du même sujet (0,5 point) : résoudre dans ℝ l’inéquation.',`Avec <i>t</i> = eˣ, le trinôme se factorise par ses racines ${R1.r1} et ${R1.r2} : il est négatif entre elles.`],
-  tex:[['e^{2x}-4e^{x}+3\\le 0','e^(2x) − 4e^x + 3 ≤ 0'],[`(t-${R1.r1})(t-${R1.r2})\\le 0`,`(t − ${R1.r1})(t − ${R1.r2}) ≤ 0`],[`${R1.r1}\\le t\\le ${R1.r2}`,`${R1.r1} ≤ t ≤ ${R1.r2}`]],
+  tex:[['e^{2x}-4e^{x}+3\\le 0','e^(2x) − 4e^x + 3 ≤ 0'],[`(t-${R1.r1})(t-${R1.r2})\\le 0\\iff ${R1.r1}\\le t\\le ${R1.r2}`,`(t − ${R1.r1})(t − ${R1.r2}) ≤ 0 ⇔ ${R1.r1} ≤ t ≤ ${R1.r2}`]],
   pari:{label:'La ligne suivante ?',...VF([
     [`${NW(`0 ≤ <i>x</i> ≤ ln ${ent(R1.r2)}`)}`,true,`Oui : ${R1.r1} ≤ eˣ ≤ ${R1.r2} équivaut à e<sup>0</sup> ≤ eˣ ≤ ${R1.r2}, donc à 0 ≤ <i>x</i> ≤ ln ${ent(R1.r2)}, car exp et ln gardent l’ordre.`],
     [NW(`${R1.r1} ≤ <i>x</i> ≤ ${R1.r2}`),false,`Tu n’es pas revenu de <i>t</i> à <i>x</i>. ${R1.r1} ≤ <i>t</i> ≤ ${R1.r2} est une condition sur <i>t</i> = eˣ, pas sur <i>x</i>.`,`On a posé t = eˣ. L’encadrement ${R1.r1} ≤ t ≤ ${R1.r2} porte-t-il sur x ?`],
@@ -460,6 +460,9 @@ const resetS=()=>{S.nOk=false;S.nMontre=false;S.nEssais=0;S.nDispo=false;};
 function majSaut(){const z=root.querySelector('#saut'),st=ctx.etape();if(!z||!st||st.cle!=='savoir')return;
   if(ctx.juste('savoir')===true&&!z.innerHTML)z.innerHTML=`<p class="ctl-note">${ty('Tu connais la règle : tu peux passer le rappel.')}</p><button type="button" class="lg-saut" data-aller="bernoulli">Passer à l’énigme →</button>`;}
 let minuteur=null;
+// le rappel d'un contrôle suit la scène tant que son étape est affichée ; l'étape quittée, il se retire
+// (une animation de l'étape suivante l'appelait encore, sur des éléments démontés)
+const suivre=(sel,f)=>{const n=$(sel),g=()=>{if(n&&n.isConnected)f();else if(hooks.frame===g)hooks.frame=null;};hooks.frame=g;return g;};
 const CTL={
   saut:{html:()=>'<div id="saut"></div>',init(){majSaut();}},
   // n : le curseur à crans de l'énigme ; « Montre-moi » après deux essais ou vingt secondes ; l'étape attend n ≥ 365
@@ -475,8 +478,8 @@ const CTL={
       root.querySelectorAll('#body .opt').forEach(o=>o.addEventListener('click',()=>setTimeout(libre,0)));
       rn.addEventListener('input',()=>{ctx.stop();sc.p.n=CRANS[+rn.value];sc.p.stair=1;sc.p.fin=1;sc.render();sync();});
       rn.addEventListener('change',()=>{if(S.nOk||S.nMontre)return;S.nEssais++;if(S.nEssais>=2)dispo();});
-      bt.addEventListener('click',()=>{if(S.nOk||S.nMontre)return;S.nMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();ctx.tween(sc,{n:SEUIL_N},1300).then(sync);sync();});
-      hooks.frame=sync;sync();
+      bt.addEventListener('click',()=>{if(S.nOk||S.nMontre)return;S.nMontre=true;bt.disabled=true;bt.hidden=true;ctx.majNav();ctx.tween(sc,{n:SEUIL_N},1300).then(suivi);sync();});
+      const suivi=suivre('#on',sync);sync();
       clearTimeout(minuteur);minuteur=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='curseur')dispo();},20000);}},
   // k : la droite y = k coupe la courbe de ln en un seul point
   k:{html:()=>`<div class="ctl"><label class="sl"><span><i>k</i> = <output id="ok"></output></span><input id="rk" type="range" min="-2.5" max="2" step="0.1"></label></div><p class="ctl-note" id="kfb"></p>`,
@@ -484,13 +487,13 @@ const CTL={
       const sync=()=>{rk.value=sc.p.k;$('#ok').textContent=fr(sc.p.k,1);
         $('#kfb').innerHTML=ty(`La droite coupe la courbe en un seul point, d’abscisse <i>x</i> ≈ ${fr(Math.exp(sc.p.k),2)}.`);};
       rk.addEventListener('input',()=>{ctx.stop();sc.p.k=+rk.value;sc.p.kOn=1;sc.render();sync();});
-      hooks.frame=sync;sync();}},
+      suivre('#ok',sync);sync();}},
   // le pliage : un seul curseur, r de 0 (courbe de ln) à 1 (courbe de exp) ; il suit la scène pendant l'animation d'entrée
   plie:{html:()=>`<div class="ctl"><label class="sl"><span>Pliage : <output id="opl"></output></span><input id="rpl" type="range" min="0" max="1" step="0.01" aria-label="Pliage le long de y = x, de 0 à 1"></label></div><p class="ctl-note">Fais glisser le pli : chaque point (<i>x</i> ; ln <i>x</i>) rejoint (ln <i>x</i> ; <i>x</i>).</p>`,
     init(){const sc=scenes.miroir,r=$('#rpl');
       const sync=()=>{if(document.activeElement!==r)r.value=sc.p.refl;$('#opl').textContent=sc.p.refl>0.995?'courbe de exp':sc.p.refl<0.005?'courbe de ln':fr(sc.p.refl,2);};
       r.addEventListener('input',()=>{ctx.stop();sc.p.refl=+r.value;sc.p.expc=sc.p.refl>0.995?1:0;sc.render();sync();});
-      hooks.frame=sync;sync();}},
+      suivre('#opl',sync);sync();}},
   // le point (x ; eˣ) de exp : la pente se lit égale à la hauteur ; libre une fois le pari résolu (avant, glisser donnerait la réponse)
   xt:{html:()=>`<div class="ctl" id="xctl" hidden><label class="sl"><span><i>x</i> = <output id="oxt"></output></span><input id="rxt" type="range" min="-2" max="1.6" step="0.02" aria-label="Abscisse x du point de exp"></label><p class="ctl-note" id="xfb"></p></div>`,
     init(st){const sc=scenes.miroir,r=$('#rxt'),z=$('#xctl');
@@ -498,7 +501,7 @@ const CTL={
         $('#xfb').innerHTML=ty(`Hauteur ${fr(ex,2)}, pente de exp ${fr(ex,2)} ; la pente de ln au point reflété vaut 1/e<sup><i>x</i></sup> ≈ ${fr(1/ex,2)}.`);};
       const libre=()=>{const a=ctx.rep(st.cle),ok=a!=null&&(ctx.juste(st.cle)===true||(S.essais[st.cle]||[]).length>=2);if(ok&&z.hidden)z.hidden=false;};
       libre();root.querySelectorAll('#body .opt').forEach(o=>o.addEventListener('click',()=>setTimeout(libre,0)));
-      hooks.frame=()=>{if(document.activeElement!==r){r.value=sc.p.xt;}lu();};
+      suivre('#oxt',()=>{if(document.activeElement!==r){r.value=sc.p.xt;}lu();});
       r.value=sc.p.xt;lu();
       r.addEventListener('input',()=>{ctx.stop();
         // l'élève prend la main : la révélation s'achève d'un coup, puis x suit le curseur

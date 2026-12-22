@@ -65,7 +65,7 @@ export const EXPONENTIELLE: CatalogueLecon = {
     "retour-limite": { capacites: [], juste: 0, options: [{ t: "ln(1 + h)/h", e: "aucune" }, { t: "h ln(1 + h)", e: "aucune" }, { t: "ln(1 + h)", e: "aucune" }] },
     course: { capacites: [], juste: null, options: [{ t: "tend vers +∞", e: "aucune" }, { t: "tend vers 1 : les deux tendent v", e: "aucune" }, { t: "tend vers 0", e: "aucune" }] },
     "x-sur-ex": { capacites: LIM, juste: 0, options: [{ t: "0", e: "aucune" }, { t: "+∞", e: "lim.croissances-comparees-envers" }, { t: "1", e: "aucune" }] },
-    "x-ex-moins": { capacites: LIM, juste: 0, options: [{ t: "0", e: "aucune" }, { t: "−∞", e: "lim.croissances-comparees-envers" }, { t: "on ne peut pas conclure : forme", e: "aucune" }] },
+    "x-ex-moins": { capacites: LIM, juste: 0, options: [{ t: "0", e: "aucune" }, { t: "−∞", e: "lim.croissances-comparees-envers" }, { t: "1", e: "aucune" }] },
     bac: { capacites: [], juste: null, options: [{ t: "Poser t = ex, avec t > 0", e: "aucune" }, { t: "Prendre ln des deux membres", e: "aucune" }, { t: "Écrire les conditions d’existenc", e: "aucune" }] },
     "bac-sol": { capacites: EXP, juste: 0, options: [{ t: "x = 0 ou x = ln 3", e: "aucune" }, { t: "x = 1 ou x = 3", e: "exp.retour-t-x" }, { t: "x = e ou x = e3", e: "exp.reciproque-confondue" }] },
     "bac-ineq": { capacites: EXP, juste: 0, options: [{ t: "0 ≤ x ≤ ln 3", e: "aucune" }, { t: "1 ≤ x ≤ 3", e: "exp.retour-t-x" }, { t: "x ≤ 0 ou x ≥ ln 3", e: "aucune" }] },

@@ -81,8 +81,8 @@ scene("interets", {
     this.st.style.strokeDashoffset = 1000 * (1 - p.stair);
     const c = cap(n);
     this.dot.setAttribute("cx", X(1)); this.dot.setAttribute("cy", Y(c)); show(this.dot, p.fin * clamp(p.stair * 2 - 1, 0, 1));
-    // le texte « n = … : capital ≈ … » s'efface quand la courbe limite prend la scène
-    setFx(this.fn, `*n* = ${ent(n)} : capital ≈ ${sansZeros(fr(c, decCap(n)))}`); show(this.fn, p.fin * clamp(p.stair * 2 - 1, 0, 1) * (1 - p.courbe));
+    // valeur exacte pour n = 1 et n = 2, arrondie ensuite ; le texte « n = … : capital ≈ … » s'efface quand la courbe limite prend la scène
+    setFx(this.fn, `*n* = ${ent(n)} : capital ${n <= 2 ? "=" : "≈"} ${sansZeros(fr(c, decCap(n)))}`); show(this.fn, p.fin * clamp(p.stair * 2 - 1, 0, 1) * (1 - p.courbe));
     if (!this._g) { this._g = 1; this.ghP.forEach((q) => q.path.setAttribute("d", this.escalier(q.n))); }
     show(this.gh, p.ghost); show(this.pl, p.plaf); show(this.cb, p.courbe);
   },
