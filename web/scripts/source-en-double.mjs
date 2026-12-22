@@ -99,7 +99,18 @@ const CONTENU = path.resolve("../content");
  * document d'AVANT le correctif en portait exactement le DOUBLE (4/10/14/2),
  * une copie par frontière client ; celui d'APRÈS, zéro.
  */
-const MARQUEURS = /\[\[(?:exercise|checkpoint|figure|motion|derivation):/g;
+const MARQUEURS = /\[\[(?:exercise|checkpoint|figure|motion|derivation):[^\]]*/g;
+
+/**
+ * Seuls comptent les marqueurs ÉCRITS DANS LE lesson.md (2026-12-22). L'énoncé d'un exercice ou d'une épreuve
+ * place lui aussi ses figures par `[[figure:slug]]`, et le composant qui le découpe (EnonceAvecFigures) tourne chez
+ * l'élève : ces marqueurs-là sont servis à bon droit, et ce n'est pas une copie de la leçon.
+ */
+const marqueurs = (t) => t.match(MARQUEURS) || [];
+function copiesDe(html, md) {
+  const deLaLecon = new Set(marqueurs(md));
+  return marqueurs(html).filter((m) => deLaLecon.has(m)).length;
+}
 
 /**
  * EXEMPTION, écrite à côté du motif : les COMMENTAIRES XML des figures.
@@ -122,7 +133,7 @@ function sansCommentaires(html) {
 }
 
 function compteSource(md) {
-  return (md.match(MARQUEURS) || []).length;
+  return marqueurs(md).length;
 }
 
 function lecons() {
@@ -144,10 +155,12 @@ if (ESSAI) {
   // absent). Un détecteur qui crierait sur les deux ne mesurerait rien.
   const sain = `<html><body><p>Un exercice suit.</p><section data-exercise="r-variation">…</section></body></html>`;
   const malade = `<html><body><p>Un exercice suit.</p><script>self.__next_f.push([1,"[[exercise:r-variation]]"])</script></body></html>`;
-  const vuSain = (sain.match(MARQUEURS) || []).length;
-  const vuMalade = (malade.match(MARQUEURS) || []).length;
+  const enonce = `<html><body><p>Un exercice suit.</p><script>self.__next_f.push([1,"La courbe : [[figure:2021-n-x3-figure]]"])</script></body></html>`;
+  const lecon = "Un exercice suit.\n\n[[exercise:r-variation]]\n";
+  const vuSain = copiesDe(sain, lecon) + copiesDe(enonce, lecon);
+  const vuMalade = copiesDe(malade, lecon);
   console.log("essai rouge — sonde : les marqueurs de ligne du lesson.md");
-  console.log(`  document SAIN   (marqueur consommé) : ${vuSain} → ${vuSain === 0 ? "rien, correct" : "FAUX POSITIF"}`);
+  console.log(`  documents SAINS (marqueur consommé ; figure d'un énoncé) : ${vuSain} → ${vuSain === 0 ? "rien, correct" : "FAUX POSITIF"}`);
   console.log(`  document MALADE (source recopiée)   : ${vuMalade} → ${vuMalade > 0 ? "le détecteur crie" : "LE DÉTECTEUR EST AVEUGLE"}`);
   if (vuSain > 0 || vuMalade === 0) {
     console.error("\nESSAI ROUGE ÉCHOUÉ : le détecteur ne distingue pas les deux documents.");
@@ -165,11 +178,11 @@ const cibles = routes.length
 let fautives = 0;
 let sansSonde = 0;
 for (const { route, md } of cibles) {
-  const attendus = compteSource(fs.readFileSync(md, "utf8"));
+  const source = fs.readFileSync(md, "utf8"), attendus = compteSource(source);
   if (attendus === 0) { sansSonde++; continue; }
   const res = await fetch(BASE + route);
   const html = sansCommentaires(await res.text());
-  const n = (html.match(MARQUEURS) || []).length;
+  const n = copiesDe(html, source);
   if (n > 0) {
     fautives++;
     const copies = (n / attendus).toFixed(1);
