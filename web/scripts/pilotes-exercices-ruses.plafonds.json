@@ -1,17 +1,13 @@
 {
   "expression-genetique": 1,
-  "exponentielle": 8,
+  "exponentielle": 5,
   "transmission": 1,
   "suites": 2,
   "dipole-rc": 1,
-  "dipole-rl": 2,
-  "transformations-non-totales": 1,
   "complexes": 1,
   "acides-bases": 1,
-  "rlc-force": 1,
   "genetique-populations": 1,
   "lumiere": 1,
   "mitose-adn": 1,
-  "muscle": 3,
-  "respiration-fermentation": 1
+  "muscle": 3
 }

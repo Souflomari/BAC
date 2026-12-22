@@ -92,7 +92,7 @@ export const EXERCICES = [
         correction = [{ t: `Un descendant ${g.r} est ${g.rec}//${g.rec} : il a reçu ${g.rec} de chacun de ses deux parents.` }, { t: `Ces parents ${g.d} portent donc tous deux ${g.rec} : ils sont hétérozygotes, ${par(g)}.`, r: "Un allèle récessif ne s’exprime qu’en deux exemplaires." }];
       }
       questions.push({ type: "qcm", q: `Le gène est porté par le chromosome n° ${chr}. Comment le caractère se transmet-il ?`, options: h.melange([
-        opt("de la même façon chez les deux sexes, sans lien avec X ni Y", true),
+        opt("de la même façon chez les deux sexes, comme un gène d’autosome", true),
         opt("différemment selon le sexe, comme un gène porté par X", false, "Tu as pris un autosome pour un chromosome sexuel. Un chromosome numéroté est un autosome : seuls X et Y sont des chromosomes sexuels.", "un autosome pris pour un chromosome sexuel"),
         opt("du père à ses fils seulement, comme un gène porté par Y", false, "Tu as pris un autosome pour le chromosome Y. Un autosome existe en deux exemplaires chez les deux sexes.", "un autosome pris pour un chromosome sexuel"),
       ]) });
@@ -581,9 +581,9 @@ export const EXERCICES = [
         { t: `Déduire : les parents sont ${a.dom}//${a.dom} ${b.dom}//${b.dom} et ${a.rec}//${a.rec} ${b.rec}//${b.rec}, mais F₁ est ${a.dom}//${a.dom} ${b.dom}//${b.dom}.`, fb: "Tu as copié le phénotype dans le génotype de F₁. F₁ a reçu un chromosome de chaque lignée pure : elle est hétérozygote.", erreur: "génotype des parents copié sur leur phénotype" },
       ];
       const l3 = [
-        { t: mod === "indep" ? "Conclure : les résultats théoriques, ¼ chacun, sont conformes aux résultats expérimentaux : l’hypothèse est vérifiée." : "Conclure : les résultats théoriques, ¼ chacun, ne sont pas conformes aux résultats expérimentaux : l’hypothèse est réfutée.", ok: true },
+        { t: mod === "indep" ? "Conclure : l’hypothèse est vérifiée, car les résultats expérimentaux sont conformes aux résultats théoriques, un quart pour chaque classe." : "Conclure : l’hypothèse est réfutée, car les résultats expérimentaux s’écartent des résultats théoriques, un quart pour chaque classe.", ok: true },
         { t: "Conclure : l’hypothèse est vérifiée, car les quatre classes de phénotypes attendues sont toutes présentes parmi les descendants du test-cross.", fb: "Tu as conclu sans comparer. La conclusion confronte les proportions théoriques de l’échiquier aux résultats expérimentaux.", erreur: "conclusion sans comparer théorie et résultats" },
-        { t: "Conclure : les gènes sont liés, parce que la F₁ est homogène et que les parents sont de lignée pure : l’hypothèse est réfutée.", fb: "Une F₁ homogène montre la dominance et la pureté des parents, pas la liaison. C’est le test-cross qui tranche.", erreur: "F1 homogène lue comme un signe de liaison" },
+        { t: "Conclure : l’hypothèse est réfutée, car la F₁ est homogène et les parents sont de lignée pure : les deux gènes sont donc liés.", fb: "Une F₁ homogène montre la dominance et la pureté des parents, pas la liaison. C’est le test-cross qui tranche.", erreur: "F1 homogène lue comme un signe de liaison" },
       ];
       const Q = (q, L) => ({ type: "qcm", q, options: h.melange(L.map((x) => (x.ok ? { t: x.t, ok: true } : { t: x.t, fb: x.fb, erreur: x.erreur }))) });
       return {
