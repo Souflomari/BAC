@@ -174,7 +174,7 @@ export const EXERCICES = [
     titre: "Une équation sur un intervalle ouvert",
     niveau: 2,
     capacites: CAP_UN,
-    erreurs: ["signe perdu en une borne", "valeurs des bornes échangées", "unicité sans monotonie", "continuité prise pour de la monotonie", "dérivée mal calculée", "au moins une, sans savoir combien", "conclusion arrêtée au segment", "milieu pris pour la solution", "monotonie lue sur tout l’ensemble de définition", "f′ jugée jamais nulle"],
+    erreurs: ["signe perdu en une borne", "valeurs des bornes échangées", "unicité sans monotonie", "continuité prise pour de la monotonie", "dérivée mal calculée", "f(a) ≠ f(b) pris pour 0 entre f(a) et f(b)", "conclusion arrêtée au segment", "milieu pris pour la solution", "monotonie lue sur tout l’ensemble de définition", "f′ jugée jamais nulle"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -227,10 +227,11 @@ export const EXERCICES = [
               { t: `$f$ est strictement croissante sur $\\mathbb{R}$ (tableau), donc sur $[${m} ; ${m + 1}]$`, fb: `Tu as lu la monotonie sur tout l’ensemble de définition. Après $${s}$, $f$ décroît : elle n’est pas croissante sur $\\mathbb{R}$.`, erreur: "monotonie lue sur tout l’ensemble de définition" },
               { t: `$f'$ ne s’annule pas sur $\\mathbb{R}$ (tableau), donc $f$ est strictement croissante sur $[${m} ; ${m + 1}]$`, fb: `Tu as affirmé que $f'$ ne s’annule jamais : $f'(${s}) = 0$. Ce zéro est hors de $[${m} ; ${m + 1}]$, et c’est le signe de $f'$ sur l’intervalle qui compte.`, erreur: "f′ jugée jamais nulle" },
             ])) },
-            { type: "qcm", q: "Ligne 3 : la conclusion ?", sujet: "conclure sur l’intervalle demandé", options: h.melange(sansDoublon([
-              { t: `$f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$ : la solution unique est dans $${I}$`, ok: true },
-              { t: `$f(x) = 0$ a une solution unique dans $[${m} ; ${m + 1}]$, qui peut être $${m}$ ou $${m + 1}$`, fb: `Ta conclusion vaut pour $[${m} ; ${m + 1}]$ ; la question demande $${I}$. Ajoute : $f(${m}) \\neq 0$ et $f(${m + 1}) \\neq 0$.`, erreur: "conclusion arrêtée au segment" },
-              { t: `au moins une solution dans $${I}$, sans savoir combien`, fb: "Tu as oublié la stricte monotonie de la ligne 2 : elle donne l’unicité.", erreur: "au moins une, sans savoir combien" },
+            { type: "qcm", q: "Ligne 3 : quelle phrase donne à la fois l’existence et l’unicité ?", sujet: "réunir les hypothèses de l’unicité", options: h.melange(sansDoublon([
+              { t: `$f$ est continue et strictement croissante sur $[${m} ; ${m + 1}]$, et $0$ est entre $f(${m})$ et $f(${m + 1})$`, ok: true },
+              { t: `$f$ est continue et strictement croissante sur $[${m} ; ${m + 1}]$, et $f(${m}) \\neq f(${m + 1})$`, fb: "Deux valeurs différentes ne suffisent pas : il faut que $0$ soit entre elles.", erreur: "f(a) ≠ f(b) pris pour 0 entre f(a) et f(b)" },
+              { t: `$f$ est continue sur $[${m} ; ${m + 1}]$, et $0$ est entre $f(${m})$ et $f(${m + 1})$`, fb: "Cela donne au moins une solution. Pour l’unicité, il manque la stricte monotonie de la ligne 2.", erreur: "unicité sans monotonie" },
+              { t: `$f$ est continue sur $[${m} ; ${m + 1}]$, et $f(${m}) \\neq f(${m + 1})$`, fb: "Il manque deux choses : $0$ entre les deux valeurs, et la stricte monotonie.", erreur: "f(a) ≠ f(b) pris pour 0 entre f(a) et f(b)" },
             ])) },
           ],
           correction: [

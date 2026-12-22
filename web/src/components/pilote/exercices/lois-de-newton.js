@@ -225,8 +225,8 @@ export const EXERCICES = [
       }));
       Q.push(() => {
         const cas = h.pick([
-          { ok: "Une cabine d’ascenseur qui monte en ligne droite à vitesse constante", f1: "Un bus qui prend un virage à vitesse constante", f2: "Un manège qui tourne à vitesse constante" },
-          { ok: "Un train qui roule en ligne droite à vitesse constante", f1: "Un train qui prend un virage à vitesse constante", f2: "Un manège qui tourne à vitesse constante" },
+          { ok: "Un ascenseur qui monte à vitesse constante", f1: "Un bus qui prend un virage à vitesse constante", f2: "Un manège qui tourne à vitesse constante" },
+          { ok: "Un train qui roule tout droit à vitesse constante", f1: "Un train qui prend un virage à vitesse constante", f2: "Un manège qui tourne à vitesse constante" },
         ]);
         const fb = "La direction de la vitesse y change : ce référentiel accélère par rapport au sol, le principe d’inertie n’y est pas vérifié, il n’est pas galiléen.";
         return {
@@ -236,9 +236,9 @@ export const EXERCICES = [
         };
       });
       Q.push(() => ({
-        q: qcm(h, "Un passager est assis dans un train qui roule à vitesse constante. Par rapport au sol, il…", "se déplace avec le train, car il y est assis",
-          [{ t: "est immobile, car il ne bouge pas dans le train", fb: "Le mouvement dépend du référentiel : immobile dans le train, il se déplace par rapport au sol.", erreur: "mouvement absolu" },
-            { t: "a une vitesse nulle, car aucune force n’agit sur lui", fb: "Une absence de force ne rend pas immobile : elle conserve la vitesse. Il garde celle du train.", erreur: "le mouvement a besoin d’une force" }], "le choix du référentiel"),
+        q: qcm(h, "Un passager est assis dans un train qui roule à vitesse constante. Par rapport au sol, il…", "avance à la vitesse du train, car il y est assis",
+          [{ t: "est immobile, car il reste assis sur son siège", fb: "Le mouvement dépend du référentiel : immobile dans le train, il se déplace par rapport au sol.", erreur: "mouvement absolu" },
+            { t: "avance moins vite que le train, car rien ne le pousse", fb: "Il n’a pas besoin d’être poussé : à vitesse constante, il garde la vitesse du train.", erreur: "le mouvement a besoin d’une force" }], "le choix du référentiel"),
         c: { t: "Passager : immobile par rapport au train, il se déplace à la vitesse du train par rapport au sol. Le mouvement dépend du référentiel." },
       }));
       Q.push(() => {

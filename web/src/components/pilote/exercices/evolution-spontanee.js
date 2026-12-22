@@ -539,15 +539,15 @@ export const EXERCICES = [
           { t: "sur la graduation 1", fb: "Seuil pris égal à 1 : à l’équilibre, $Q_r$ vaut $K$, pas 1.", erreur: "le seuil pris égal à 1" },
           { t: `au bout de l’axe, du côté ${vers === "la droite" ? "droit" : "gauche"}`, fb: "$Q_r$ ne part pas à l’infini : il s’arrête là où il vaut $K$.", erreur: "$Q_r$ censé ne pas s’arrêter" },
         ]) },
-        { type: "qcm", sujet: "à Q_r = K, l’équilibre est dynamique", q: "Quand le point de $Q_r$ est sur la marque $K$, à l’échelle des molécules…", options: h.melange([
+        { type: "qcm", sujet: "à Q_r = K, l’équilibre est dynamique", q: "Une fois l’équilibre chimique atteint, à l’échelle des molécules…", options: h.melange([
           { t: "les deux sens continuent, à la même vitesse", ok: true },
           { t: "plus aucune molécule ne réagit", fb: "À l’équilibre, des molécules réagissent encore, dans les deux sens : les quantités ne varient plus parce que les deux vitesses sont égales.", erreur: "à l’équilibre, plus rien ne réagit" },
-          { t: "seul le sens direct (1) continue", fb: "Une seule des deux réactions supposée continuer : à l’équilibre, les deux ont lieu, à la même vitesse.", erreur: "une seule des deux réactions continue" },
+          { t: "seul le sens direct (1) continue, plus lentement", fb: "Une seule des deux réactions supposée continuer : à l’équilibre, les deux ont lieu, à la même vitesse.", erreur: "une seule des deux réactions continue" },
         ]) },
-        { type: "qcm", sujet: "le critère ne dit rien de la durée", q: "Sur la durée de la transformation, le critère d’évolution spontanée…", options: h.melange([
-          { t: "ne la prévoit pas", ok: true },
-          { t: "la prévoit rapide si $K$ est grand", fb: "$K$ ne parle pas de temps : une constante sans unité de temps ne fixe pas une durée.", erreur: "« spontané » pris pour « rapide »" },
-          { t: "la prévoit immédiate", fb: "« Spontanée » dit un sens d’évolution, pas « tout de suite ».", erreur: "« spontané » pris pour « rapide »" },
+        { type: "qcm", sujet: "le critère ne dit rien de la durée", q: "On applique le critère d’évolution spontanée. Que sait-on alors de la durée de la transformation ?", options: h.melange([
+          { t: "elle reste inconnue : le critère donne seulement le sens", ok: true },
+          { t: "elle dépend de $K$ : grand $K$, transformation rapide", fb: "$K$ ne parle pas de temps : une constante sans unité de temps ne fixe pas une durée.", erreur: "« spontané » pris pour « rapide »" },
+          { t: "elle est presque nulle : l’évolution est spontanée", fb: "« Spontanée » dit un sens d’évolution, pas « tout de suite ».", erreur: "« spontané » pris pour « rapide »" },
         ]) },
         { type: "qcm", sujet: "le sens se prévoit avant de mélanger", q: "Comment prévoir le sens d’évolution d’un mélange ?", options: h.melange([
           { t: "en comparant $Q_{r,i}$ à $K$", ok: true },

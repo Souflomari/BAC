@@ -60,7 +60,7 @@ export default {
       "unicité sans monotonie": T("existence-lue-unicite"),
       "continuité prise pour de la monotonie": T("monotonie-mal-lue"),
       "dérivée mal calculée": "i",
-      "au moins une, sans savoir combien": T("stricte-monotonie-oubliee"),
+      "f(a) ≠ f(b) pris pour 0 entre f(a) et f(b)": T("valeur-hors-intervalle"),
       "conclusion arrêtée au segment": T("conclusion-segment"),
       "milieu pris pour la solution": T("milieu-pris-pour-solution"),
       "monotonie lue sur tout l’ensemble de définition": T("monotonie-mal-lue"),

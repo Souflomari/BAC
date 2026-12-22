@@ -61,6 +61,7 @@ export default {
     "rec-derivee-point": {
       "1/f′(b) au lieu de 1/f′(a)": R("derivee-au-mauvais-point"),
       "dérivable alors que f′(a) = 0": R("tangente-verticale-oubliee"),
+      "tangente de f gardée pour f⁻¹": R("tangente-verticale-oubliee"),
       "signe perdu": R("signe-perdu"),
     },
     "rec-courbe": {
@@ -89,7 +90,7 @@ export default {
       "Rolle appliqué à f au lieu de f′": R("rolle-mauvaise-fonction"),
       "Rolle au lieu du théorème des accroissements finis": R("rolle-mauvaise-fonction"),
       "c remplacé par x₀": R("c-calcule"),
-      "facteur (x − x₀) oublié avec c remplacé par x₀": R("c-calcule"),
+      "facteur (x − x₀) oublié": R("k-oublie"),
     },
     "iaf-encadrer": {
       "k pris égal au plus grand f′ d’une fonction décroissante": R("borne-abs"),

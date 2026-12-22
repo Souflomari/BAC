@@ -445,9 +445,9 @@ export const EXERCICES = [
       if (mode === "deg4") {
         const a = h.pick([-2, -1, 1, 2]);
         const opts = h.melange([
-          { t: `$f''$ garde son signe : pas d’inflexion en $${a}$`, ok: true },
+          { t: `$f''$ garde le signe $+$ autour de $${a}$ : courbe convexe`, ok: true },
           { t: `$f''(${a}) = 0$ : un point d’inflexion en $${a}$`, fb: `$f''(${a}) = 0$ ne suffit pas : $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$ reste positif de part et d’autre de $${a}$.`, erreur: "f″(a) = 0 pris pour un point d’inflexion sans changement de signe" },
-          { t: `$f''$ reste négative : courbe concave en $${a}$`, fb: `Un carré multiplié par $12$ est positif : la courbe est convexe des deux côtés.`, erreur: "convexe et concave inversés" },
+          { t: `$f''$ garde le signe $-$ autour de $${a}$ : courbe concave`, fb: `Un carré multiplié par $12$ est positif : la courbe est convexe des deux côtés.`, erreur: "convexe et concave inversés" },
         ]);
         return {
           enonce: `<p>Soit $f(x) = (x ${a < 0 ? `+ ${-a}` : `- ${a}`})^4$, de dérivée seconde $f''(x) = 12(x ${a < 0 ? `+ ${-a}` : `- ${a}`})^2$.</p>`,

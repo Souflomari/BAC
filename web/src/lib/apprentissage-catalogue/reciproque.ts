@@ -97,6 +97,7 @@ export const RECIPROQUE: CatalogueLecon = {
         "1/f′(b) au lieu de 1/f′(a)": "rec.derivee-au-mauvais-point",
         "signe perdu": "rec.signe-perdu",
         "dérivable alors que f′(a) = 0": "rec.tangente-verticale-oubliee",
+        "tangente de f gardée pour f⁻¹": "rec.tangente-verticale-oubliee",
       },
     },
     "rec-courbe": {
@@ -135,7 +136,7 @@ export const RECIPROQUE: CatalogueLecon = {
       erreurs: {
         "Rolle appliqué à f au lieu de f′": "rec.rolle-mauvaise-fonction",
         "c remplacé par x₀": "rec.c-calcule",
-        "facteur (x − x₀) oublié avec c remplacé par x₀": "rec.c-calcule",
+        "facteur (x − x₀) oublié": "rec.k-oublie",
         "Rolle au lieu du théorème des accroissements finis": "rec.rolle-mauvaise-fonction",
       },
     },

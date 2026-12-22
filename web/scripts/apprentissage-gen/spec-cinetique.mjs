@@ -320,7 +320,7 @@ export default {
       "vitesse moyenne prise pour la vitesse à t₁": "cin.vitesse-moyenne",
       "v(0) rendue pour v(t₁)": "cin.v0-pour-vt1",
       "vitesse maximale placée plus tard": "cin.v0-pour-vt1",
-      "vitesse supposée constante": "cin.vitesse-moyenne",
+      "tangente tracée prise pour la plus pentue": "cin.allure-vitesse",
       "min et h confondues": "cin.unites-temps",
       "ralentissement attribué au temps": "cin.ralentissement-cause",
       "ralentissement attribué aux produits": "cin.ralentissement-cause"

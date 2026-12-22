@@ -79,10 +79,10 @@ export const ONDES_PERIODIQUES: CatalogueLecon = {
       capacites: ["pc-pc 1.1.2.1", "pc-sm 1.1.2.1", "pc-svt 1.1.2.1", "pc-pc 1.1.2.2", "pc-sm 1.1.2.2", "pc-svt 1.1.2.2", "pc-pc 1.1.2.4", "pc-sm 1.1.2.4", "pc-svt 1.1.2.4", "pc-pc 1.1.2.5", "pc-sm 1.1.2.5", "pc-svt 1.1.2.5", "pc-pc 1.1.2.6", "pc-sm 1.1.2.6", "pc-svt 1.1.2.6"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "la diffraction change λ, N ou v": "ondes.diff-change-grandeurs",
-        "la fréquence change dans un milieu dispersif": "ondes.disp-frequence-change",
         "dispersif pris pour amortissant": "ondes.disp-attenue",
-        "N prise pour un nombre de crêtes par mètre": "ondes.t-lambda-confondues",
+        "la fréquence change dans un milieu dispersif": "ondes.disp-frequence-change",
         "N et T confondues": "ondes.n-t-confondues",
+        "N prise pour un nombre de crêtes par mètre": "ondes.t-lambda-confondues",
         "toute répétition prise pour périodique": "ondes.sinus-periodique",
         "toute onde périodique prise pour sinusoïdale": "ondes.sinus-periodique",
         "forme de l’onde diffractée mal décrite": "ondes.diff-condition-inversee",

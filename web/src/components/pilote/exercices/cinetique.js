@@ -249,7 +249,7 @@ export const EXERCICES = [
     titre: "Vitesse volumique de réaction à partir de la tangente",
     niveau: 2,
     capacites: CAP(5, 7, 8),
-    erreurs: ["1/V oublié", "vitesse moyenne prise pour la vitesse à t₁", "v(0) rendue pour v(t₁)", "vitesse maximale placée plus tard", "vitesse supposée constante", "min et h confondues", "ralentissement attribué au temps", "ralentissement attribué aux produits"],
+    erreurs: ["1/V oublié", "vitesse moyenne prise pour la vitesse à t₁", "v(0) rendue pour v(t₁)", "vitesse maximale placée plus tard", "tangente tracée prise pour la plus pentue", "min et h confondues", "ralentissement attribué au temps", "ralentissement attribué aux produits"],
     gen(h) {
       const heure = h.int(0, 1) === 1;
       const xf = h.pick([0.5, 1, 2, 4, 5]), tau = heure ? h.pick([20, 30, 40, 60]) : h.pick([5, 8, 10, 15, 20]), V = h.pick([50, 200, 250, 500]), a = h.pick([0.5, 1, 1.5]);
@@ -268,16 +268,17 @@ export const EXERCICES = [
         enonce: `<p>On suit un avancement $x$ au cours du temps dans un mélange de volume $V=${V}\\ \\mathrm{mL}$. La tangente à la courbe en $t_1=${num(t1, 3)}\\ \\mathrm{${u}}$ est tracée en tirets ; les deux points marqués sont des points de la tangente.</p>${fig}`,
         questions: [
           { type: "nombre", q: `Calcule la vitesse volumique de réaction à $t_1$, en $\\mathrm{mmol\\cdot L^{-1}\\cdot ${u}^{-1}}$.`, reponse: v, tol: LU, unite: unit, indice: "Lis les coordonnées des deux points de la tangente : sa pente est $\\mathrm{d}x/\\mathrm{d}t$.", pieges: vT, sujet: "v = (1/V)·dx/dt à un instant" },
-          qcm(h, "À quel instant la vitesse volumique est-elle la plus grande ?", "À $t=0$ : c’est là que la courbe est la plus pentue",
+          qcm(h, "À quel instant la vitesse volumique est-elle la plus grande ?", "Au début : c’est là que la courbe est la plus pentue",
             [{ t: "À la fin : c’est là que $x$ est le plus grand", fb: "À la fin, la courbe est presque horizontale : sa pente, donc la vitesse, est la plus faible. Une grande valeur de $x$ n’est pas une grande vitesse.", erreur: "vitesse maximale placée plus tard" },
-              { t: "Elle est la même à chaque instant : la courbe garde la même pente", fb: "La pente de la courbe change : la vitesse n’est pas constante.", erreur: "vitesse supposée constante" }], "où la vitesse est maximale"),
-          qcm(h, "Pourquoi la vitesse diminue-t-elle ?", "Parce que le réactif limitant est consommé : sa concentration baisse",
-            [{ t: "Parce que le temps passe", fb: "Le temps n’est pas une cause : c’est la baisse de la concentration d’un réactif qui ralentit la transformation.", erreur: "ralentissement attribué au temps" },
-              { t: "Parce que les produits formés gênent la réaction", fb: "Les produits formés ne gênent pas la réaction : c’est la consommation d’un réactif qui la ralentit.", erreur: "ralentissement attribué aux produits" }], "pourquoi la vitesse baisse"),
+              { t: "À $t_1$ : c’est là que la tangente est tracée", fb: "Une tangente se trace en tout point de la courbe. En $t_1$, elle est moins pentue qu’au début : la vitesse y est déjà plus faible.", erreur: "tangente tracée prise pour la plus pentue" }], "où la vitesse est maximale"),
+          qcm(h, "Qu’est-ce qui fait varier la vitesse volumique au cours de la transformation ?", "la concentration du réactif limitant, qui baisse",
+            [{ t: "la durée écoulée, qui augmente", fb: "Le temps n’est pas une cause : c’est la baisse de la concentration d’un réactif qui ralentit la transformation.", erreur: "ralentissement attribué au temps" },
+              { t: "la quantité de produits formés, qui augmente", fb: "Les produits formés ne gênent pas la réaction : c’est la consommation d’un réactif qui la ralentit.", erreur: "ralentissement attribué aux produits" }], "pourquoi la vitesse baisse"),
         ],
         correction: [
           { tex: `\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\dfrac{${num(xf, 3)}-${num(x1, 3)}}{${num(t1 + tau, 3)}-${num(t1, 3)}}=${num(s, 3)}\\ ${m(`mmol\\cdot ${u}^{-1}`)}`, r: "pente de la tangente, entre ses deux points marqués" },
           { tex: `v=\\dfrac{1}{V}\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\dfrac{${num(s, 3)}}{${frTex(VL, 3)}}=${num(v, 3)}\\ ${m(`mmol\\cdot L^{-1}\\cdot ${u}^{-1}`)}`, r: "V est converti en litres" },
+          { t: "La vitesse est la plus grande à $t=0$ : la courbe y est la plus pentue. Elle baisse ensuite, car la concentration du réactif limitant diminue." },
         ],
       };
     },

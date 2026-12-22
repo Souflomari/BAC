@@ -239,7 +239,7 @@ export const EXERCICES = [
     titre: "La dérivée de la réciproque en un point",
     niveau: 2,
     capacites: CAP_DE,
-    erreurs: ["1/f′(b) au lieu de 1/f′(a)", "signe perdu", "dérivable alors que f′(a) = 0"],
+    erreurs: ["1/f′(b) au lieu de 1/f′(a)", "signe perdu", "dérivable alors que f′(a) = 0", "tangente de f gardée pour f⁻¹"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const vert = h.int(0, 3) === 0;
@@ -269,10 +269,10 @@ export const EXERCICES = [
         let opts, corr;
         if (vert) {
           opts = sansDoublon([
-            { t: "$f^{-1}$ n’est pas dérivable en $" + b + "$ : sa courbe y a une tangente verticale", ok: true },
-            { t: `$(f^{-1})'(${b}) = 0$ : la tangente reste horizontale`, fb: "Tu as gardé la tangente de $f$ : le miroir échange avancer et monter, l’horizontale devient verticale.", erreur: "dérivable alors que f′(a) = 0" },
+            { t: `$f^{-1}$ n’est pas dérivable en $${b}$ : tangente verticale`, ok: true },
+            { t: `$f^{-1}$ n’est pas dérivable en $${b}$ : tangente horizontale`, fb: "Tu as gardé la tangente de $f$. Le miroir échange avancer et monter : l’horizontale de $f$ devient verticale. Et une tangente horizontale donnerait une dérivée nulle, donc une fonction dérivable.", erreur: "tangente de f gardée pour f⁻¹" },
             { t: `$(f^{-1})'(${b}) = ${inv(fb2)}$`, fb: `Tu as dérivé $f$ au point d’arrivée $${b}$ : la formule demande $f'(f^{-1}(${b})) = f'(${a})$.`, erreur: "1/f′(b) au lieu de 1/f′(a)" },
-            { t: `$f^{-1}$ est dérivable en $${b}$ : $f$ est dérivable en $${a}$`, fb: "Tu as oublié de vérifier que $f'(a) \\neq 0$ : ici $f'(a) = 0$, donc $f^{-1}$ n’est pas dérivable en $b$.", erreur: "dérivable alors que f′(a) = 0" },
+            { t: `$f^{-1}$ est dérivable en $${b}$ : $f$ est dérivable en $${a}$`, fb: `Tu as oublié de vérifier que $f'(${a}) \\neq 0$ : ici $f'(${a}) = 0$, donc $f^{-1}$ n’est pas dérivable en $${b}$.`, erreur: "dérivable alors que f′(a) = 0" },
           ]);
           corr = [{ tex: `f'(x) = ${poly(dpoly(cs))}`, r: "On dérive $f$." }, { tex: `f'(${a}) = 0`, r: `$f^{-1}(${b}) = ${a}$ : on dérive en $${a}$, pas en $${b}$.` }, { t: `$f'(${a}) = 0$ : $f^{-1}$ n’est pas dérivable en $${b}$, sa courbe y a une tangente verticale.` }];
         } else {
@@ -280,7 +280,7 @@ export const EXERCICES = [
             { t: `$${nb(1 / fa)}$`, ok: true },
             { t: `$${nb(1 / fb2)}$`, fb: `Tu as dérivé $f$ au point d’arrivée $${b}$ : $f'(${b}) = ${fb2}$. La formule demande $f'(f^{-1}(${b})) = f'(${a})$.`, erreur: "1/f′(b) au lieu de 1/f′(a)" },
             { t: `$${fb2}$`, fb: `Tu as dérivé $f$ au point d’arrivée $${b}$ et oublié l’inverse : la formule demande $\\dfrac{1}{f'(${a})}$, avec $f'(${a}) = ${fa}$.`, erreur: "1/f′(b) au lieu de 1/f′(a)" },
-            { t: `$${nb(-1 / fa)}$`, fb: "Tu as perdu un signe : $f'(a)$ et $(f^{-1})'(b)$ ont le même signe.", erreur: "signe perdu" },
+            { t: `$${nb(-1 / fa)}$`, fb: `Tu as perdu un signe : $f'(${a})$ et $(f^{-1})'(${b})$ ont le même signe.`, erreur: "signe perdu" },
           ]);
           corr = [{ tex: `f'(x) = ${poly(dpoly(cs))}`, r: "On dérive $f$." }, { tex: `f^{-1}(${b}) = ${a}, \\quad f'(${a}) = ${fa}`, r: `On dérive $f$ en $${a}$ = $f^{-1}(${b})$, pas en $${b}$.` }, { tex: `(f^{-1})'(${b}) = \\dfrac{1}{f'(${a})} = ${nb(1 / fa)}`, r: "la formule de la dérivée de la réciproque" }];
         }
@@ -526,7 +526,7 @@ export const EXERCICES = [
     niveau: 2,
     filieres: ["SM"],
     capacites: CAP_RO,
-    erreurs: ["Rolle appliqué à f au lieu de f′", "Rolle au lieu du théorème des accroissements finis", "c remplacé par x₀", "facteur (x − x₀) oublié avec c remplacé par x₀"],
+    erreurs: ["Rolle appliqué à f au lieu de f′", "Rolle au lieu du théorème des accroissements finis", "c remplacé par x₀", "facteur (x − x₀) oublié"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const p = h.int(-2, 0), q = p + h.int(1, 2), s = h.pick([q + 1, q + 2, p - 1, p - 2]);
@@ -549,8 +549,8 @@ export const EXERCICES = [
         const o2 = h.melange(sansDoublon([
           { t: "il existe $c$ entre $x$ et $x_0$ tel que $f''(x) - f''(x_0) = (x - x_0)\\, f'''(c)$", ok: true },
           { t: "il existe $c$ entre $x$ et $x_0$ tel que $f'''(c) = 0$", fb: "Tu as appliqué Rolle à $f''$ : il demanderait $f''(x) = f''(x_0)$, ce qui n’est pas le cas ici.", erreur: "Rolle au lieu du théorème des accroissements finis" },
-          { t: "$f''(x) - f''(x_0) = (x - x_0)\\, f'''(x_0)$", fb: "Tu as pris $c$ égal à $x_0$ : le théorème dit seulement que $c$ existe entre $x$ et $x_0$.", erreur: "c remplacé par x₀" },
-          { t: "$f''(x) - f''(x_0) = f'''(x_0)$", fb: "Tu as pris $c$ égal à $x_0$ et oublié le facteur $(x - x_0)$ : le théorème s’écrit $f(b) - f(a) = f'(c)(b - a)$, avec un $c$ qui existe entre $x$ et $x_0$.", erreur: "facteur (x − x₀) oublié avec c remplacé par x₀" },
+          { t: "pour $c = x_0$, on a $f''(x) - f''(x_0) = (x - x_0)\\, f'''(c)$", fb: "Tu as pris $c$ égal à $x_0$ : le théorème dit seulement que $c$ existe entre $x$ et $x_0$.", erreur: "c remplacé par x₀" },
+          { t: "il existe $c$ entre $x$ et $x_0$ tel que $f''(x) - f''(x_0) = f'''(c)$", fb: "Tu as oublié le facteur $(x - x_0)$ : le théorème s’écrit $f(b) - f(a) = f'(c)(b - a)$.", erreur: "facteur (x − x₀) oublié" },
         ]));
         return {
           enonce: `<p>Soit $f$ une fonction dérivable trois fois sur $\\mathbb{R}$, avec $f'(x) = ${fpTex}$. On pose $I = ${I}$.</p>`,

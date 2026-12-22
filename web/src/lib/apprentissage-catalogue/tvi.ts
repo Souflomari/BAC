@@ -92,7 +92,7 @@ export const TVI: CatalogueLecon = {
         "conclusion arrêtée au segment": "tvi.conclusion-segment",
         "f′ jugée jamais nulle": "tvi.monotonie-mal-lue",
         "monotonie lue sur tout l’ensemble de définition": "tvi.monotonie-mal-lue",
-        "au moins une, sans savoir combien": "tvi.stricte-monotonie-oubliee",
+        "f(a) ≠ f(b) pris pour 0 entre f(a) et f(b)": "tvi.valeur-hors-intervalle",
       },
     },
     "image-intervalle": {
