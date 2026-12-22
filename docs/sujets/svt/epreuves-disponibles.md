@@ -1,0 +1,84 @@
+# Les épreuves de SVT : ce qui est accessible, ce qui est fait
+
+> Relevé du 22 décembre 2026. Chaque PDF a été téléchargé et ouvert. Les documents ont été vus sur des planches réduites, pas étudiés
+> un par un : la colonne « à surveiller » oriente, elle ne remplace pas la lecture du scan.
+
+Adresses : `https://www.alloschool.com/assets/documents/` puis
+`course-398/examen-national-svt-2eme-bac-svt-<année>-<normale|rattrapage>-<sujet|corrige>.pdf` (filière SVT),
+`course-399/examen-national-svt-sciences-physiques-…` (Sciences Physiques),
+`course-400/examen-national-svt-sciences-maths-a-…` (SM-A).
+
+**Aucune photo ne se copie.** Une photo ou une lame mince se remplace par un schéma qui porte les mêmes informations et dit
+qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration (animal, plante) se schématise.
+
+## Filière SVT
+
+| Épreuve | Sujet | Corrigé | Déjà transcrit | Documents à surveiller |
+|---|---|---|---|---|
+| **2024 normale** | oui | oui | **tout, en mode examen** | — |
+| 2024 rattrapage | oui | oui | exercice 3, partie I III.a | aucun impossible ; schéma du muscle (exercice 1) long à redessiner |
+| 2025 normale | oui, image sans texte | oui | rien | têtes de coqs (illustration) |
+| 2025 rattrapage | oui | oui | rien | **photo de sarcomère** (exercice 1, document 1a, un schéma l'accompagne) ; cartes et coupes (exercice 4) |
+| 2023 normale | oui | oui, image sans texte | rien | **lames minces** (exercice 4, document 3a) ; carte et coupe du Zagros ; électrophorèses |
+| 2023 rattrapage | oui | oui | rien | aucun impossible |
+| 2022 normale | oui | oui | exercices 1 et 2 | aucun impossible |
+| 2022 rattrapage | oui | oui | rien | aucun impossible |
+| 2021 normale | oui, image sans texte | oui, image sans texte | rien | chiens (illustration) |
+| 2021 rattrapage | **non : fichier tronqué chez AlloSchool** | oui, image sans texte | rien | sujet à trouver ailleurs |
+| 2020 normale | oui | oui | rien | têtes de moutons (illustration) |
+| 2020 rattrapage | oui | oui | partie I II | coupes de muscle dessinées (exercice 1) |
+| 2019 normale | oui | oui | rien | aucun impossible |
+| 2019 rattrapage | oui | oui | rien | carte du Massif armoricain et migmatite, très chargées (exercice 4) |
+| 2018 normale | oui | oui | rien | aspect des reins (illustration) ; carte de l'Agly |
+| 2018 rattrapage | oui | oui | rien | **photos** de noyaux et de coquilles (exercices 2 et 3) |
+| 2017 normale | oui, scan pâle | oui, image sans texte | rien | nombres à lire de près sur le scan |
+| 2017 rattrapage | oui | oui | rien | aucun impossible |
+| 2016 normale | oui | oui | rien | aucun impossible |
+| 2016 rattrapage | oui | oui | rien | **lames minces** (exercice 4, document 2) ; carte des Alpes |
+
+2026 : absent de ces adresses. Exercices 2 et 3 de la session normale déjà transcrits depuis une autre source (voir les fichiers voisins).
+Avant 2016 : pas de version française à ces adresses.
+
+## Sciences Physiques
+
+Sujet et corrigé téléchargés pour les vingt sessions de 2016 à 2025. Image sans texte : 2021 (tout) et 2025 normale (sujet).
+Déjà transcrit : 2024 normale (exercice 1, QCM), 2024 rattrapage (exercice 1, exercice 2 I et II, QCM, partie I).
+
+| Épreuve | Documents à surveiller |
+|---|---|
+| 2025 normale | plante et cobayes (illustrations) ; carte des puits de Triffa |
+| 2025 rattrapage | carte et coupe des Vosges, nombreux diagrammes (exercice 4) |
+| 2024 normale, 2024 rattrapage | aucun impossible ; coupes de fibres dessinées (2024 rattrapage) |
+| 2023 normale | carte et coupe de l'Arize |
+| 2023 rattrapage | lames minces dessinées, carte des Alpes |
+| 2022 normale | **lames minces** (exercice 3, document 3) |
+| 2022 rattrapage | carte de l'oued (Meknès) |
+| 2021 normale | **caryotypes** du poulet (exercice 1) ; carte de Taza |
+| 2021 rattrapage | aucun impossible |
+| 2020 normale | **photos de myofibrilles** (exercice 1, document 1) ; deux choix d'exercices dans la partie I |
+| 2020 rattrapage | exercice 4 ou 5 au choix : le mode examen ne sait pas encore proposer un choix |
+| 2016 à 2019 | fichiers ouverts, documents non regardés |
+
+## Sciences Mathématiques A
+
+Sujet et corrigé téléchargés de 2016 normale à 2025 normale, sauf 2021 rattrapage (**sujet tronqué**) ; 2025 rattrapage et 2026 absents.
+Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2024 rattrapage (exercice 2), 2026 normale (exercice 3).
+
+| Épreuve | Documents à surveiller |
+|---|---|
+| 2025 normale | **caryotype** (exercice 2) ; drosophiles et cycle d'un parasite (illustrations) ; carte |
+| 2024 normale, 2024 rattrapage | aucun impossible |
+| 2023 normale, 2023 rattrapage | plantes, léopards, éléphant, coupe de gonade (illustrations) |
+| 2022 normale | **photos de caryotypes** de moustique, doublées d'un schéma (exercice 2) |
+| 2022 rattrapage | cycle de la tulipe (long à redessiner) |
+| 2021 normale | cycle d'une algue (illustration) |
+| 2020 normale, 2020 rattrapage | cheval, poissons (illustrations) |
+| 2016 à 2019 | fichiers ouverts, documents non regardés |
+
+## L'ordre conseillé
+
+1. Filière SVT 2022 normale : deux exercices déjà transcrits, tout se redessine.
+2. Filière SVT 2024 rattrapage : un exercice transcrit, tout se redessine.
+3. Filière SVT 2022 rattrapage, 2023 rattrapage, 2020 normale : rien à inventer, couche texte présente.
+4. SM-A 2024 normale et rattrapage : quatre pages, peu de documents.
+5. Sciences Physiques 2024 rattrapage, puis 2024 normale : en partie transcrites.
