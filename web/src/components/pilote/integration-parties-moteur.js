@@ -123,6 +123,7 @@ export function monterPilote(root) {
         cle: "ln-pari", beat: 1, scene: "miroir", set: L0("ln", { lnc: 1, reg: 1, pt: 1, tt: 0, b: T.B0 }), d: 1, sujet: "calculer l’aire sous ln sans primitive",
         text: ["Tu sais calculer une aire quand tu as une primitive. Ta table n’en donne aucune pour ln.", { t: "Sans primitive de ln, son aire…", fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             ["ne se calcule pas : on ne peut que l’estimer, à l’œil, entre deux figures", "Pari noté. Regarde de l’autre côté de la courbe."],
             ["se calcule seulement de façon approchée, en la découpant en rectangles", "Pari noté. Regarde de l’autre côté de la courbe."],
@@ -168,6 +169,7 @@ export function monterPilote(root) {
         cle: "empiler", beat: 2, scene: "aire", set: A0("xex", { tt: 1, top: 1, xe: 1, tot: 0, reg: 1, band: 1, lT: 1 }), d: 1, sujet: "la bande entre deux courbes, de même hauteur qu’eˣ",
         text: [`(${x_} ${EX})′ = ${EX} + ${x_} ${EX}.`, { t: "L’aire de la bande…", fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             [`vaut (1 + e)/2 ≈ ${fr(T.XEX.trapBande, 2)} : un trapèze de hauteurs 1 et e`, "Pari noté. Regarde la bande descendre."],
             [`vaut √e ≈ ${fr(T.XEX.milBande, 2)} : un rectangle à la hauteur du milieu, e<sup>1/2</sup>`, "Pari noté. Regarde la bande descendre."],
@@ -210,6 +212,7 @@ export function monterPilote(root) {
         cle: "choix-pari", beat: 3, scene: "aire", set: A0("xex2", { tt: 0, xe: 1, reg: 1, lg: 0 }), d: 1, sujet: "le choix de u et de v′ change le chemin, pas le résultat",
         text: [`Pour ${INT(0, 1, `${x_} ${EX}`)}, on a pris ${u_}(${x_}) = ${x_} et ${v_}′(${x_}) = ${EX}. Prends l’autre choix : ${u_}(${x_}) = ${EX}, ${v_}′(${x_}) = ${x_}, donc ${v_}(${x_}) = ${x_}²/2.`, { t: "Avec ce choix, la formule…", fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             ["donne 1, aussi vite", "Pari noté. Regarde ce qui reste à intégrer."],
             ["donne 1, par une intégrale plus difficile", "Pari noté. Regarde ce qui reste à intégrer.", 1],
@@ -319,6 +322,7 @@ export function monterPilote(root) {
         cle: "encadrer-pari", beat: 6, scene: "aire", set: A0("enc", { tt: 0, reg: 1 }), d: 1, sujet: "encadrer une intégrale sans primitive",
         text: [`En PC et SVT, aucune formule du programme ne donne de primitive de ${f_}. Sur [0 ; 2], ${f_} décroît de ${f_}(0) = ${ent(T.ENC.f0)} à ${f_}(2) = ${ent(T.ENC.f2)}.`, { t: `Sans primitive, K = ${INT(0, 2, `${f_}(${x_})`)}…`, fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             ["ne s’encadre pas non plus", "Pari noté. Regarde."],
             [`vaut ${ent(T.ENC.corde)}, le trapèze sous la corde`, "Pari noté. Regarde."],
@@ -367,6 +371,7 @@ export function monterPilote(root) {
         cle: "coupe-pari", beat: 7, scene: "aire", set: A0("racine", { tt: 0, reg: 1, cont: 1, lc: 1, seg: 1, xt: T.RAC.xt }), d: 1, sujet: "la coupe d’un solide de révolution est un disque",
         text: ["La région tourne d’un tour complet autour de l’axe des abscisses : elle engendre un solide. Coupe-le en x, perpendiculairement à l’axe.", { t: "La coupe est…", fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             [`un disque plein, de rayon ${f_}(${x_})`, "Pari noté. Regarde le segment tourner.", 1],
             [`un cercle de rayon ${f_}(${x_}), sans intérieur`, "Pari noté. Regarde le segment tourner."],
@@ -403,6 +408,7 @@ export function monterPilote(root) {
         cle: "haytham", beat: 7, scene: "aire", tag: "vers 1000", set: A0("arche", { tt: 0, reg: 1, mirror: 1, rect: 1 }), d: 1, sujet: "le volume ne suit pas l’aire : le rayon compte au carré",
         text: ["Vers l’an 1000, Ibn al-Haytham fait tourner une arche de parabole autour de sa base.", `L’arche occupe les ${fracTxt(T.ARCHE.rapport)} de son rectangle : ${INT("−1", 1, `(1 − ${x_}²)`)} = ${fracTxt(T.ARCHE.aire)}, et le rectangle vaut ${ent(T.ARCHE.rect)}.`, { t: "Le solide, comparé au cylindre qui l’enveloppe, en occupe…", fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             [`les ${fracTxt(T.ARCHE.rapport)} : comme l’arche dans son rectangle`, "Pari noté. Regarde son calcul."],
             [`plus des ${fracTxt(T.ARCHE.rapport)} : en tournant, tout grossit, le haut davantage`, "Pari noté. Regarde son calcul."],
@@ -666,12 +672,12 @@ export function monterPilote(root) {
         ["q3", "le 2 de l’enchaînement", "exercice 3"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
-      const Vs = STEPS.filter((s) => s.verifie), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+      const { phrase } = ctx.bilan();
       const r = (k) => ctx.rep(k), paris = [];
       if (r("ln-pari") != null) paris.push(r("ln-pari") === 2 ? "tu avais vu qu’une autre région donne l’aire sous ln" : "l’aire sous ln par une autre région t’a surpris");
       if (r("choix-pari") != null) paris.push(r("choix-pari") === 1 ? "tu avais vu que le résultat ne change pas, seul le chemin" : r("choix-pari") === 0 ? "le chemin plus difficile avec l’autre choix t’a surpris" : "le résultat avec l’autre choix t’a surpris");
       if (r("haytham") != null) paris.push(r("haytham") === 2 ? "tu avais vu que le solide occupe moins que les 2/3" : "la part du solide t’a surpris");
-      const ligne = `« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+      const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${Q[i][1]} : ${Q[i][2]}</li>`).join("")
         + "<li>· le choix de u et de v′ : exercice 1</li>"
         + "<li>· le calcul, le crochet et le signe : exercice 2</li>"

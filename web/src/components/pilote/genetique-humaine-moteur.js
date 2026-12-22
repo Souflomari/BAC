@@ -437,13 +437,13 @@ function finHTML() {
   ];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const Vs = STEPS.filter((s) => s.verifie), vu = Vs.filter((s) => ctx.juste(s.k) != null), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("victoria") != null) paris.push(r("victoria") === 0 ? "tu avais vu que l’allèle de Leopold venait d’un parent" : "l’origine de l’allèle de Leopold t’a surpris");
   if (r("garrod") != null) paris.push(r("garrod") === 0 ? "tu avais vu la maladie plus fréquente chez les enfants de cousins germains" : "la fréquence chez les enfants de cousins germains t’a surpris");
   if (r("gautier") != null) paris.push(r("gautier") === 1 ? "tu avais vu le chromosome en trop" : "le chromosome en trop t’a surpris");
   if (r("nd-1") != null) paris.push(r("nd-1") === 0 ? "tu avais vu les quatre gamètes anormaux" : "les quatre gamètes anormaux t’ont surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P.map(([, piege, ex]) => `${piege} : ${ex}`);
   const suite = ["la transmission de deux gènes, dans la leçon sur les lois statistiques de la transmission", "ce que tu as fait ici couvre les capacités du programme sur les arbres généalogiques, les caryotypes et les anomalies chromosomiques"];

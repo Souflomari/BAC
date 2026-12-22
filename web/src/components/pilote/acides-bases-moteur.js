@@ -1159,10 +1159,7 @@ export function monterPilote(root) {
       return !st || j == null ? null : !!st.pari.opts[j].juste;
     };
     function profileHTML() {
-      const V = STEPS.filter((s) => s.pari && s.pari.opts.some((o) => o.ok));
-      const vu = V.filter((s) => ctx.juste(s.k) != null);
-      const vok = V.filter((s) => ctx.juste(s.k) === true);
-      const vko = V.filter((s) => ctx.juste(s.k) === false);
+      const { phrase, revoir } = ctx.bilan();
       const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok));
       const pv = P.filter((s) => bet(s.cle) != null);
       const Q = [
@@ -1171,7 +1168,7 @@ export function monterPilote(root) {
         ["q3", "dilution d’une réaction entre deux couples"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
-      const ligne = `Questions réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${pv.length} faits.`;
+      const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
 
       const bets = [];
@@ -1181,7 +1178,6 @@ export function monterPilote(root) {
       const b4 = bet("dilution-sens"); if (b4 != null) bets.push(b4 ? "tu avais prévu que Q_r remonte jusqu’à K" : `tu pensais que Q_r reste à K/${fDil} ou descend`);
       const jBac = ctx.juste("bac"); if (jBac != null) bets.push(jBac ? "au bac, tu es parti de l’équation et du tableau" : "au bac, le premier geste sur Q_r,éq mérite d’être revu");
 
-      const revoir = vko.map((x) => x.sujet).filter(Boolean);
       return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/acides-bases/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${pct(ix(bets.join(" ; ")))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${pct(ix(revoir.join(" ; ")))}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div>${pct(ix(`<ol><li>Q_r renversé, solvant, solide ou coefficient : l’exercice 1.</li><li>K confondu avec Q_r, température et dilution : l’exercice 2.</li><li>K_e, nature d’une solution et pH depuis [HO⁻] : l’exercice 3.</li><li>Acide supposé intact, K_A et pK_A depuis le pH ou τ : les exercices 4 et 5.</li><li>Force et concentration, K_A et pK_A mêlés : l’exercice 6.</li><li>Rapport K_A1 / K_A2 et pH d’un mélange équimolaire : les exercices 7 et 8.</li><li>Nature face à ${ph7} et prédominance face au pK_A : l’exercice 9.</li><li>Diagramme de distribution (PC et SM) : l’exercice 10.</li><li>Teinte et zone de virage d’un indicateur : l’exercice 11.</li><li>Les sujets complets du bac : l’exercice 12.</li></ol>`))}</div></details>`;
     }

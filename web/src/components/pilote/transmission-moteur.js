@@ -481,14 +481,14 @@ function finHTML() {
   const P = [["q1", "le test-cross à quatre classes inégales", "l’exercice 7 (test-cross de deux gènes) et l’exercice 9 (parentaux et recombinés)"], ["q2", "le rapport 2 pour 1", "l’exercice 4 (le gène létal)"], ["q3", "la distance sur le total", "l’exercice 10 (la distance en cM)"]];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const Vs = STEPS.filter((s) => s.verifie), vu = Vs.filter((s) => ctx.juste(s.k) != null), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("f2") != null) paris.push(r("f2") === 1 ? "tu avais vu que les ridées reviennent en F2, en minorité" : "le retour des ridées en F2 t’a surpris");
   if (r("deux-pour-un") != null) paris.push(r("deux-pour-un") === 1 ? "tu avais vu les embryons G//G mourir" : "les embryons G//G qui meurent t’ont surpris");
   if (r("tc-indep") != null) paris.push(r("tc-indep") === 0 ? "tu avais vu quatre classes à ¼ au test-cross" : "les quatre classes à ¼ t’ont surpris");
   if (r("vrai-tc") != null) paris.push(r("vrai-tc") === 2 ? "tu avais vu deux grandes classes et deux petites" : "deux grandes classes et deux petites t’ont surpris");
   if (r("double") != null) paris.push(r("double") === 0 ? "tu avais vu les recombinés doubler avec la distance" : "les recombinés qui doublent avec la distance t’ont surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = ["un rapport de croisement appliqué à un autre : l’exercice 2 (F2 d’un gène)", "un rapport 2 pour 1 : l’exercice 4 (le gène létal)", "quatre classes, donc indépendants : l’exercice 7 (test-cross de deux gènes)", "les recombinés pris pour des phénotypes nouveaux : l’exercice 9 (parentaux et recombinés)", "la distance calculée sur les seuls recombinés : l’exercice 10 (la distance)"];
   const suite = ["l’hérédité liée au sexe et la codominance : le gène sur le chromosome X, les croisements réciproques qui diffèrent, puis la génétique humaine", "ce que tu as fait ici couvre la capacité du programme pour un gène non lié au sexe, les gènes indépendants, les gènes liés et la carte"];

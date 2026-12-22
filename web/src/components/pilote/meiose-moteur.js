@@ -449,17 +449,16 @@ function finHTML() {
   const P = [["q1", "l’haploïde et les chromatides", "l’exercice 2 (les comptes à chaque phase)"], ["q2", "la règle 2<sup>n</sup>", "l’exercice 5 (le nombre de types de gamètes)"], ["q3", "le crossing-over", "l’exercice 8 (quels gamètes sont recombinés)"]];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const V = STEPS.filter((s) => s.verifie), vu = V.filter((s) => ctx.juste(s.k) != null), vok = V.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("ascaris") != null) paris.push(r("ascaris") === 1 ? `tu avais vu ${A4.n} chromosomes par noyau` : `les ${A4.n} chromosomes par noyau t’ont surpris`);
   if (r("quelle-moitie") != null) paris.push(r("quelle-moitie") === 1 ? "tu avais vu le hasard, paire par paire" : "le hasard, paire par paire, t’a surpris");
   if (r("metaphase1") != null) paris.push(r("metaphase1") === 1 ? "tu avais vu les paires de part et d’autre de la plaque" : "les paires de part et d’autre de la plaque t’ont surpris");
   if (r("deux-paires") != null) paris.push(r("deux-paires") === 0 ? "tu avais vu les types sortir à égalité" : "les types à égalité t’ont surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || V.length}</b>.`;
   const liste = paris.length ? `<div class="pari-k">Tes paris</div><ul class="me-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const suite = ["la transmission des caractères : ce que la méiose fait aux allèles dans un croisement, avec un parent A//a qui donne ½ A et ½ a", "puis les gènes liés et la carte factorielle, qui mesurent le crossing-over vu ici", "en filière SVT : les erreurs de la méiose, qui changent le nombre de chromosomes"];
-  return ty(`<p class="me-res">${ligne}</p>${liste}<a class="lien-exos" href="/pilote/meiose/exercices">Faire les exercices →</a>`
+  return ty(`<p class="me-res">${phrase}</p>${liste}<a class="lien-exos" href="/pilote/meiose/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`
     + `${plan ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${plan}</ol></div>` : ""}`
     + `<div class="next"><div class="pari-k">La suite</div><ol>${suite.map((x) => `<li>${x}</li>`).join("")}</ol></div></details>`);

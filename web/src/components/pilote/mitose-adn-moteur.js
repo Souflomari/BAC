@@ -440,17 +440,16 @@ function finHTML() {
     ["meselson-2", "les bandes de Meselson et Stahl", "l’exercice 7 (prédire les bandes)", "les bandes de Meselson et Stahl"], ["avery-protocole", "éprouver une hypothèse", "l’exercice 5 (la nature de l’ADN)", "éprouver une hypothèse"]];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const V = STEPS.filter((s) => s.verifie || (s.pari && s.pari.opts && s.pari.opts.some((o) => o.ok))), vu = V.filter((s) => ctx.juste(s.k) != null), vok = V.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("enigme") != null) paris.push(r("enigme") === 1 ? "tu avais vu que chaque fille reçoit autant de chromosomes que la mère" : "le même nombre de chromosomes pour la mère et ses filles t’a surpris");
   if (r("phase-s") != null) paris.push(r("phase-s") === 1 ? "tu avais placé la copie de l’ADN pendant l’interphase" : "la copie de l’ADN pendant l’interphase t’a surpris");
   if (r("ou-mitose") != null) paris.push(r("ou-mitose") === 1 ? "tu avais placé la mitose sur le palier haut" : "la mitose sur le palier haut t’a surpris");
   if (r("meselson-1") != null) paris.push(r("meselson-1") === 1 ? "tu avais prévu la bande intermédiaire" : "la bande intermédiaire t’a surpris");
-  const ligne = `Questions réussies du premier coup, sans compter les paris : <b>${vok} sur ${vu.length || V.length}</b>.`;
   const liste = paris.length ? `<div class="pari-k">Tes paris</div><ul class="ma-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][3]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const suite = ["la leçon sur l’expression de l’information génétique : comment l’ADN commande la fabrication des protéines", "puis la leçon sur la méiose : la division qui fabrique les gamètes"];
-  return ty(`<p class="ma-res">${ligne}</p>${liste}<a class="lien-exos" href="/pilote/mitose-adn/exercices">Faire les exercices →</a>`
+  return ty(`<p class="ma-res">${phrase}</p>${liste}<a class="lien-exos" href="/pilote/mitose-adn/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`
     + `${plan ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${plan}</ol></div>` : ""}`
     + `<div class="next"><div class="pari-k">La suite</div><ol>${suite.map((x) => `<li>${x}</li>`).join("")}</ol></div></details>`);

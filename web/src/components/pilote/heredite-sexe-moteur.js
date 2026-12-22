@@ -345,13 +345,13 @@ function finHTML() {
   ];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const Vs = STEPS.filter((s) => s.verifie), vu = Vs.filter((s) => ctx.juste(s.k) != null), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("pari-f2") != null) paris.push(r("pari-f2") === 1 ? "tu avais vu les yeux blancs chez des mâles seulement" : "la classe vide de la F₂ t’a surpris");
   if (r("pari-reciproque") != null) paris.push(r("pari-reciproque") === 1 ? "tu avais prédit la F₁ du croisement inversé" : "la F₁ du croisement inversé t’a surpris");
   if (r("pari-rouan") != null) paris.push(r("pari-rouan") === 2 ? "tu avais vu des veaux différents de leurs parents" : "les veaux rouans t’ont surpris");
   if (r("pari-f2-rouan") != null) paris.push(r("pari-f2-rouan") === 2 ? "tu avais vu les trois robes" : "les trois robes t’ont surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const revoir = P.map(([, , etape, ex, q]) => `<li>Si tu hésites ${q} : revois ${etape}, puis fais ${ex}.</li>`).join("");
   return ty(`<p class="hs-res">${ligne}</p><a class="lien-exos" href="/pilote/heredite-sexe/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`

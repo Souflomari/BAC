@@ -355,13 +355,13 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q=[['q1','l’unicité demande la stricte monotonie','exercice 2'],['q2','la continuité à écrire','exercice 1'],['q3','l’ordre des bornes de l’image','exercice 3']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
+  const {phrase}=ctx.bilan();
   const r=k=>ctx.rep(k),paris=[];
   if(r('sentier-pari')!=null)paris.push(r('sentier-pari')===0?'tu avais vu que les deux trajets se croisent toujours':'le croisement des deux trajets t’a surpris');
   if(r('saut')!=null)paris.push(r('saut')===2?'tu avais vu qu’une fonction peut sauter par-dessus 0':'la fonction qui saute t’a surpris');
   if(r('bolzano')!=null)paris.push(r('bolzano')===1?'tu avais lu « au moins une racine »':'« au moins une » t’a surpris');
   if(r('retour-combien')!=null)paris.push(r('retour-combien')===1?'tu avais vu qu’il faut avancer sans cesse':'le demi-tour t’a surpris');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`${phrase}${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· l’existence : exercice 1</li><li>· l’unicité, sur un tableau ou sans : exercice 2</li><li>· l’image d’un intervalle : exercice 3</li><li>· le signe et l’encadrement de α : exercice 4</li><li>· f(x) = x et f(x) = λ : exercice 5</li><li>· en SM, la dichotomie : exercice 6</li>';
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/tvi/exercices">Faire les exercices →</a>`

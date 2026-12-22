@@ -436,13 +436,13 @@ function finHTML() {
   ];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const Vs = STEPS.filter((s) => s.verifie), vu = Vs.filter((s) => ctx.juste(s.cle) != null), vok = Vs.filter((s) => ctx.juste(s.cle) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("pasteur") != null) paris.push(r("pasteur") === 0 ? "tu avais vu que l’air fait se multiplier les levures" : "l’effet de l’air sur les levures t’a surpris");
   if (r("pari-fuite") != null) paris.push(r("pari-fuite") === 0 ? "tu avais vu que la chaîne tourne quand la membrane fuit" : "la chaîne qui tourne malgré la fuite t’a surpris");
   if (r("pari-cyanure") != null) paris.push(r("pari-cyanure") === 0 ? "tu avais vu que l’ATP n’est pas une réserve" : "l’ATP qui s’épuise après le cyanure t’a surpris");
   if (r("pari-sans-o2") != null) paris.push(r("pari-sans-o2") === 0 ? "tu avais vu que la glycolyse manque de R sans O₂" : "la glycolyse arrêtée faute de R t’a surpris");
-  const ligne = `Questions « Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P.map(([, piege, ex]) => `${piege} : ${ex}`);
   const suite = ["la leçon du muscle : comment une fibre refait son ATP, et lequel des deux chemins elle prend selon l’effort", "ce que tu as fait ici couvre les capacités du programme sur la respiration, la fermentation et le bilan énergétique, sauf la partie « muscle » du schéma de synthèse"];

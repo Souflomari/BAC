@@ -1068,12 +1068,12 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q=[['q1','le signe de ln'],['q2','le domaine de ln'],['q3','la somme sous ln']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const V=STEPS.filter(s=>s.verifie),vok=V.filter(s=>ctx.juste(s.k)===true).length;
+  const {phrase}=ctx.bilan();
   const r=k=>ctx.rep(k),paris=[];
   if(r('a24')!=null)paris.push(r('a24')===1?'tu avais vu les aires égales':'les aires égales t’ont surpris');
   if(r('gauche')!=null)paris.push(r('gauche')===1?'tu avais vu ln 0,5 négatif':'ln 0,5 négatif t’a surpris');
   if(S.eMontre)paris.push('e t’a été montré');else if(S.eFound)paris.push('tu as trouvé e toi-même');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${V.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`${phrase}${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]}</li>`).join('');
   const seance2=['les limites de ln en 0 et en +∞','la dérivée de ln <i>u</i> et les primitives de <i>u</i> ′/<i>u</i>','le logarithme décimal (PC et SVT)','l’étude complète d’une fonction avec ln, comme au problème du bac'];
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/logarithme/exercices">Faire les exercices →</a>`

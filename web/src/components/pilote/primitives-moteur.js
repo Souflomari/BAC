@@ -323,7 +323,7 @@ const STEPS=[
       html:`Sur [0 ; 1], la corde est au-dessus : ${x_} − ${x2} = ${x_}(1 − ${x_}) ≥ 0. ${F_}(1) − ${F_}(0), et ${F_}(0) = 0. Le triangle : le segment vertical en ${x_} = 1/2 mesure 1/2 − 1/4 = ${FR(T.M_ARCH.vert)} ; il coupe le triangle en deux triangles de base ${FR(0.25)} et de hauteur ${FR(0.5)} : 2 × (1/2 × 1/4 × 1/2) = ${FR(T.T_ARCH)}. Et ${FR(T.SEG)} ÷ ${FR(T.T_ARCH)} = ${FR(T.RAPPORT)}. <b>${FR(T.RAPPORT)} : le nombre d’Archimède, en deux lignes.</b>`}}},
 {cle:'retour-large',beat:8,scene:'aire',set:Z('arch2',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1}),d:1,tag:'Archimède',sujet:'le rapport d’Archimède sur une corde plus large',
   text:['Plus large : la corde va de 0 à 2.',{t:'Ici, le segment vaut…',fort:true}],
-  pari:{...BET([[`${FR(T.LARGE.rapport)} du triangle`,'Pari noté. Calcule.',1],[`${FR(T.LARGE.faux[0])} du triangle`,'Pari noté. Calcule.'],[`${FR(T.LARGE.faux[1])} du triangle`,'Pari noté. Calcule.']]),
+  pari:{apresScene:true,...BET([[`${FR(T.LARGE.rapport)} du triangle`,'Pari noté. Calcule.',1],[`${FR(T.LARGE.faux[0])} du triangle`,'Pari noté. Calcule.'],[`${FR(T.LARGE.faux[1])} du triangle`,'Pari noté. Calcule.']]),
     reveal:[{p:{g2:1,x2:1},d:900},{p:{r3:1,x3:1},d:1100,w:200}],
     apres:{tex:[[R`\int_0^2 (2x-x^{2})\,dx=4-${FT(T.A(2))}=${FT(T.LARGE.seg)}`,`∫₀² (2x − x²) dx = 4 − ${FR(T.A(2))} = ${FR(T.LARGE.seg)}`],[R`${FT(T.LARGE.seg)}\div${T.LARGE.tri}=${FT(T.LARGE.rapport)}`,`${FR(T.LARGE.seg)} ÷ ${ent(T.LARGE.tri)} = ${FR(T.LARGE.rapport)}`]],
       html:`Le segment et le triangle grandissent tous deux par ${ent(T.LARGE.lecon8)} par rapport à la corde de 0 à 1 : le rapport ne bouge pas. Archimède l’affirme pour tout segment de parabole. <b>${FR(T.RAPPORT)} pour tout segment : deux primitives remplacent une infinité de triangles.</b>`}}},
@@ -445,13 +445,13 @@ Object.values(mots).forEach(mm=>{mm.d=insec(mm.d);});
 function profileHTML(){
   const Q=[['q1','l’aire quand f est négative','exercice 7'],['q2','l’intégrale d’un produit','exercice 6'],['q3','l’aire en cm²','exercice 7']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
+  const {phrase}=ctx.bilan();
   const r=k=>ctx.rep(k),paris=[];
   if(r('archimede-pari')!=null)paris.push(r('archimede-pari')===0?'tu avais vu que le segment vaut un tiers de plus que le triangle':'le rapport d’Archimède t’a surpris');
   if(r('aire-borne')!=null)paris.push(r('aire-borne')===2?'tu avais vu que l’aire est multipliée par 8':'l’aire sous la parabole t’a surpris');
   if(r('constante')!=null)paris.push(r('constante')===1?'tu avais vu qu’il y a une infinité de primitives':'le nombre de primitives t’a surpris');
   if(r('signe-integrale')!=null)paris.push(r('signe-integrale')===1?'tu avais vu qu’une intégrale peut être négative':'le signe de l’intégrale t’a surpris');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`${phrase}${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· les primitives usuelles : exercice 1</li><li>· les formules de primitives : exercice 2</li><li>· vérifier une primitive : exercice 3</li><li>· la primitive qui vérifie une condition : exercice 4</li><li>· calculer une intégrale : exercice 5</li><li>· en SM, x^r et arctan : exercice 9</li>';
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/primitives/exercices">Faire les exercices →</a>`

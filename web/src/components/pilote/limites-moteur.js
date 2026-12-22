@@ -85,7 +85,7 @@ const STEPS=[
     apres:{tex:[[`C(t)=\\dfrac{${T.SEL}\\,t}{${CU.v0}+${CU.debit}\\,t}`,`C(t) = ${T.SEL}t / (${CU.v0} + ${CU.debit}t)`]],html:'Le sel et l’eau s’accumulent tous les deux.'}}},
 {cle:'cuve-pari',beat:1,scene:'lim',set:{eq:1},sujet:'prévoir la suite d’une concentration',
   text:['Le sel s’accumule sans fin. L’eau aussi.',{t:'Au bout de plusieurs jours, la concentration…',fort:true}],
-  pari:{...BET([['grandit sans fin, jour après jour',PARI_NOTE],['approche une valeur sans l’atteindre',PARI_NOTE,1],['atteint une valeur, puis s’y arrête',PARI_NOTE]]),
+  pari:{apresScene:true,...BET([['grandit sans fin, jour après jour',PARI_NOTE],['approche une valeur sans l’atteindre',PARI_NOTE,1],['atteint une valeur, puis s’y arrête',PARI_NOTE]]),
     reveal:[{p:{lect:0},d:300},{p:{dz:T.DZ_JOURS,x1:T.T_PARI[0],x2:T.T_PARI[1],x3:T.T_PARI[2],np:3},d:3200},{p:{lect:1},d:500},{p:{asy:1},d:800,w:300}],
     apres:{html:'La courbe se couche sous une droite qu’elle n’atteint pas.'}}},
 {cle:'cuve-curseur',beat:1,scene:'lim',set:{dz:1.2*T.CRANS_T[0],np:0,lect:0,cur:1,tt:T.CRANS_T[0],asy:1,asyL:0,eq:0},ctl:'t',need:()=>!!(S.tOk||S.tMontre),needLabel:'Fais glisser le temps d’abord',sujet:'la concentration au fil du temps',
@@ -355,13 +355,13 @@ function profileHTML(){
   const Q=[['q1','« ∞ − ∞ » n’est pas 0','exercice 1'],['q2','la limite n’est pas la valeur','exercice 4'],['q3','l’asymptote verticale','exercice 3']];
   const res=Q.map(([k])=>ctx.juste(k));
   // les questions notées : celles qui ont une option juste, « Vérifie » ou « Réponds » (comme ctx.juste)
-  const Vs=STEPS.filter(s=>{const P=s.verifie||s.pari;return P&&P.opts.some(o=>o.ok);}),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
+  const {phrase}=ctx.bilan();
   const r=k=>ctx.rep(k),paris=[];
   if(r('cuve-pari')!=null)paris.push(r('cuve-pari')===1?'tu avais vu que la concentration approche une valeur sans l’atteindre':'la concentration qui approche 30 sans l’atteindre t’a surpris');
   if(r('trois-formes')!=null)paris.push(r('trois-formes')===1?'tu savais que « ∞ − ∞ » n’est pas 0':'la différence de deux infinis t’a surpris');
   if(r('berkeley')!=null)paris.push(r('berkeley')===0?'tu avais vu que 0/0 approche un nombre':'le rapport de Berkeley t’a surpris');
   if(r('trou')!=null)paris.push(r('trou')===0?'tu avais vu qu’une fonction sans valeur peut avoir une limite':'une limite sans valeur t’a surpris');
-  const ligne=`Questions réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`${phrase}${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· « ∞/∞ » et le terme dominant : exercice 1</li><li>· « 0/0 » et la quantité conjuguée : exercice 2</li><li>· la continuité à droite : exercice 5</li><li>· l’encadrement : exercice 6</li><li>· un début de problème du bac : exercice 7</li><li>· l’encadrement et la continuité ensemble : exercice 8</li>';
   const suite=['la continuité sur un intervalle, et ce qu’elle garantit : l’image d’un intervalle','le théorème des valeurs intermédiaires : équations, inéquations, signe','l’unicité de la solution, avec la stricte monotonie','en SM seulement : la méthode de la dichotomie'];

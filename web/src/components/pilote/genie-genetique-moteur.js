@@ -452,11 +452,11 @@ export function monterPilote(root) {
     function finHTML() {
       const res = PIEGES.map(resultat);
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${PIEGES[i][1]}</li>`).join("");
-      const V = STEPS.filter((s) => s.verifie), vu = V.filter((s) => juste(s.cle) != null), vok = V.filter((s) => juste(s.cle) === true);
+      const { phrase } = ctx.bilan();
       const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), faits = P.filter((s) => rep(s.cle) != null).length;
       const plan = res.map((ok, i) => (ok === false ? `Le piège « ${PIEGES[i][1]} » : ${PIEGES[i][2]}.` : null)).filter(Boolean)
         .concat([res.every((ok) => ok !== false) ? "Aucun piège ne t’a eu : va directement à l’exercice sur les étapes du transfert d’un gène." : "Puis l’exercice sur les étapes du transfert d’un gène : le schéma du bac."]).map((x) => `<li>${x}</li>`).join("");
-      return ty(`<p class="res">Questions « Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${faits} faits.</p>`
+      return ty(`<p class="res">${phrase} Tes paris : ${faits} faits.</p>`
         + `<a class="lien-exos" href="/pilote/genie-genetique/exercices">Faire les exercices →</a>`
         + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul><div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${plan}</ol></div></details>`);
     }

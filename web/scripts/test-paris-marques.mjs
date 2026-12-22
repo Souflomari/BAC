@@ -1,7 +1,7 @@
 // La preuve que le contrôle des paris (scripts/pilotes-paris.mjs) sait rougir, défaut par défaut.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { defautsDesParis } from "./lib/paris-marques.mjs";
+import { defautsDesParis, defautsDuBilan } from "./lib/paris-marques.mjs";
 
 const o = (x = {}) => ({ t: "option", fb: "retour", ...x });
 const etape = (opts, plus = {}) => [{ cle: "avant" }, { cle: "p", pari: { opts, ...plus } }, { cle: "apres" }];
@@ -25,4 +25,16 @@ test("le bilan et la marque en désaccord rougissent", () => rouge(etape([o({ ju
 test("une marque différée vers une étape absente ou déjà passée rougit", () => {
   rouge(etape([o({ vrai: true }), o()], { tranche: "nulle-part" }), /absente/);
   rouge(etape([o({ vrai: true }), o()], { tranche: "avant" }), /ne vient pas après/);
+});
+test("un retour qui renvoie à l'expérience sans attendre la scène rougit", () => {
+  const reveal = [{ p: { x: 1 }, d: 900 }];
+  rouge(etape([o({ vrai: true }), o()], { reveal }), /doit attendre la scène/);
+  assert.deepEqual(defautsDesParis(etape([o({ vrai: true }), o()], { reveal, apresScene: true })), []);
+  assert.deepEqual(defautsDesParis(etape([o({ vrai: true }), o({ fb: "un autre retour" })], { reveal })), []);
+  rouge(etape([o({ vrai: true }), o()], { apresScene: true }), /sans `reveal`/);
+});
+test("un bilan recompté dans la leçon rougit", () => {
+  assert.deepEqual(defautsDuBilan("const { phrase } = ctx.bilan();"), []);
+  assert.equal(defautsDuBilan("const V=STEPS.filter(s=>s.verifie);`« Vérifie » réussies du premier coup : ${n}`").length, 2);
+  assert.equal(defautsDuBilan("ctx.bilan(); `Questions réussies du premier coup : ${n}`").length, 1);
 });
