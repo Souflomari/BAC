@@ -549,7 +549,7 @@ export function nextInParcours(currentId: string, builtIds: Set<string>): string
  * restriction is common to all filières. `filiereId === null` (no preference
  * chosen yet) always returns true — the default, unfiltered view.
  */
-export function chapterInFiliere(chapter: Chapter, filiereId: FiliereId | null): boolean {
+export function chapterInFiliere(chapter: Pick<Chapter, "filieres">, filiereId: FiliereId | null): boolean {
   if (!filiereId) return true;
   if (!chapter.filieres) return true;
   return chapter.filieres.includes(filiereId);

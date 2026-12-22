@@ -16,7 +16,7 @@ import { CATALOGUE } from "@/components/pilote/exercices/catalogue";
 
 import { getSubject, subjectChapterCount, subjectAvailableCount, SUBJECTS, type SubjectId } from "@/lib/curriculum";
 import { subjectLabel } from "@/lib/subjects";
-import { pilotesDuChapitre } from "@/lib/pilotes";
+import { pilotesDeLUnite, pilotesDuChapitre, type LeconPilote } from "@/lib/pilotes";
 import { Link } from "@/components/ui/Lien";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -29,6 +29,13 @@ import { manifestePourHeader } from "@/lib/palette-notions";
 export const dynamicParams = false;
 
 const CATALOGUE_EXERCICES = CATALOGUE as Record<string, unknown[]>;
+
+const vuePilote = (p: LeconPilote) => ({
+  href: `/pilote/${p.cle}`,
+  titre: p.titre,
+  nbExercices: CATALOGUE_EXERCICES[p.cle]?.length ?? 0,
+  filieres: p.filieres,
+});
 
 const PILOTE_PAR_MATIERE: Partial<
   Record<
@@ -94,13 +101,10 @@ export default function SubjectPage({ params }: { params: { subject: string } })
   // filière se fait côté client dans `ChapterList` (composant client).
   const units: UnitView[] = subject.units.map((u) => ({
     title: u.title,
+    pilotes: pilotesDeLUnite(subject.id, u.title).map(vuePilote),
     chapters: u.chapters.map((c) => {
       const available = builtIds.has(`${subject.id}/${c.slug}`);
-      const pilotes = pilotesDuChapitre(subject.id, c.slug).map((p) => ({
-        href: `/pilote/${p.cle}`,
-        titre: p.titre,
-        nbExercices: CATALOGUE_EXERCICES[p.cle]?.length ?? 0,
-      }));
+      const pilotes = pilotesDuChapitre(subject.id, c.slug).map(vuePilote);
       return {
         slug: c.slug,
         title: c.title,

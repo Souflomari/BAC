@@ -20,6 +20,14 @@ import { useFiliere } from "@/lib/useFiliere";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
+export interface PiloteView {
+  href: string;
+  titre: string;
+  nbExercices: number;
+  /** Absent = commun à toutes les filières. */
+  filieres?: FiliereId[];
+}
+
 export interface ChapterView {
   slug: string;
   title: string;
@@ -28,16 +36,36 @@ export interface ChapterView {
   /** Absent = commun à toutes les filières. */
   filieres?: FiliereId[];
   /** Les leçons interactives de ce chapitre, dans l'ordre d'étude (`lib/pilotes.ts`). */
-  pilotes?: {
-    href: string;
-    titre: string;
-    nbExercices: number;
-  }[];
+  pilotes?: PiloteView[];
 }
 
 export interface UnitView {
   title: string;
+  /** Les leçons interactives dont le chapitre n'existe pas encore dans le programme de l'application. */
+  pilotes?: PiloteView[];
   chapters: ChapterView[];
+}
+
+function LiensPilotes({ pilotes, className }: { pilotes?: PiloteView[]; className?: string }) {
+  if (!pilotes || pilotes.length === 0) return null;
+  return (
+    <ul role="list" aria-label="Leçons interactives" className={className}>
+      {pilotes.map((p) => (
+        <li key={p.href}>
+          <Link
+            href={p.href}
+            className="flex min-h-touch items-center gap-1.5 text-caption font-semibold text-primary hover:underline underline-offset-4 focus-ring"
+          >
+            <span className="min-w-0">
+              Leçon interactive&#8239;: {p.titre}
+              {p.nbExercices > 0 ? `\u00a0· ${p.nbExercices}\u00a0exercices` : ""}
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function ChapterRow({ subject, chapter, numero }: { subject: string; chapter: ChapterView; numero: number }) {
@@ -98,24 +126,7 @@ function ChapterRow({ subject, chapter, numero }: { subject: string; chapter: Ch
         >
           {inner}
         </Link>
-        {chapter.pilotes && chapter.pilotes.length > 0 && (
-          <ul role="list" aria-label="Leçons interactives" className="-mt-1 pb-2 pl-14">
-            {chapter.pilotes.map((p) => (
-              <li key={p.href}>
-                <Link
-                  href={p.href}
-                  className="flex min-h-touch items-center gap-1.5 text-caption font-semibold text-primary hover:underline underline-offset-4 focus-ring"
-                >
-                  <span className="min-w-0">
-                    Leçon interactive&#8239;: {p.titre}
-                    {p.nbExercices > 0 ? `\u00a0· ${p.nbExercices}\u00a0exercices` : ""}
-                  </span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        <LiensPilotes pilotes={chapter.pilotes} className="-mt-1 pb-2 pl-14" />
       </li>
     );
   }
@@ -131,7 +142,13 @@ export function ChapterList({ subject, units }: { subject: string; units: UnitVi
   const { filiere, mounted } = useFiliere();
   const activeFiliere = mounted ? filiere : null;
   const visibleUnits = units
-    .map((u) => ({ ...u, chapters: u.chapters.filter((c) => chapterInFiliere(c, activeFiliere)) }))
+    .map((u) => ({
+      ...u,
+      pilotes: u.pilotes?.filter((p) => chapterInFiliere(p, activeFiliere)),
+      chapters: u.chapters
+        .filter((c) => chapterInFiliere(c, activeFiliere))
+        .map((c) => ({ ...c, pilotes: c.pilotes?.filter((p) => chapterInFiliere(p, activeFiliere)) })),
+    }))
     .filter((u) => u.chapters.length > 0);
 
   if (visibleUnits.length === 0) {
@@ -175,6 +192,7 @@ export function ChapterList({ subject, units }: { subject: string; units: UnitVi
           <h2 className="border-b-2 border-text-secondary pb-2 text-caption font-semibold uppercase tracking-eyebrow text-primary">
             {unit.title}
           </h2>
+          <LiensPilotes pilotes={unit.pilotes} className="border-b border-border-subtle py-2 pl-14" />
           <ul role="list" className="divide-y divide-border-subtle">
             {unit.chapters.map((c) => {
               numero += 1;

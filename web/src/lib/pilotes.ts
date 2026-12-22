@@ -6,34 +6,72 @@
  * expression-genetique. L'ordre de la liste est l'ordre d'étude à l'intérieur d'un chapitre.
  */
 
-import type { SubjectId } from "@/lib/curriculum";
+import type { FiliereId, SubjectId } from "@/lib/curriculum";
 
 export interface LeconPilote {
   cle: string;
   matiere: SubjectId;
   /** Le chapitre du programme (`curriculum.ts`) ; absent quand le programme de l'application n'en a pas encore. */
   chapitre?: string;
+  /** Sans chapitre : le titre de l’unité (`curriculum.ts`) en tête de laquelle la leçon se range. */
+  unite?: string;
+  /** Absent = commun à toutes les filières qui ont ce chapitre. */
+  filieres?: FiliereId[];
   titre: string;
 }
 
 export const PILOTES_PROPOSES: LeconPilote[] = [
+  // maths
   { cle: "limites", matiere: "maths", chapitre: "limites-continuite", titre: "Les limites" },
   { cle: "tvi", matiere: "maths", chapitre: "limites-continuite", titre: "Le théorème des valeurs intermédiaires" },
   { cle: "derivation", matiere: "maths", chapitre: "derivabilite-etude-fonctions", titre: "Dérivation et étude de fonctions" },
   { cle: "reciproque", matiere: "maths", chapitre: "derivabilite-etude-fonctions", titre: "Fonction réciproque, Rolle et accroissements finis" },
+  { cle: "suites", matiere: "maths", chapitre: "suites-numeriques", titre: "Les suites numériques" },
   { cle: "logarithme", matiere: "maths", chapitre: "fonction-logarithme", titre: "Fonction logarithme népérien" },
+  { cle: "ln-fonction", matiere: "maths", chapitre: "fonction-logarithme", titre: "Étude et limites de la fonction ln" },
+  { cle: "exponentielle", matiere: "maths", chapitre: "fonction-exponentielle", titre: "Fonction exponentielle" },
+  { cle: "primitives", matiere: "maths", chapitre: "calcul-integral", titre: "Primitives et calcul intégral" },
+  { cle: "integration-parties", matiere: "maths", chapitre: "calcul-integral", titre: "Intégration par parties et applications" },
   { cle: "equations-differentielles", matiere: "maths", chapitre: "equations-differentielles", titre: "Équations différentielles" },
+  { cle: "complexes", matiere: "maths", chapitre: "nombres-complexes-1", titre: "Forme algébrique et équations" },
   { cle: "complexes-2", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Tourner et agrandir" },
   { cle: "complexes-3", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Euler, linéarisation, ensembles de points" },
+  { cle: "complexes-4", matiere: "maths", chapitre: "nombres-complexes-2", titre: "Compléments pour les SM", filieres: ["sm-a", "sm-b"] },
+  // physique-chimie
   { cle: "ondes-progressives", matiere: "pc", chapitre: "ondes-mecaniques-progressives", titre: "Les ondes mécaniques progressives" },
   { cle: "ondes-periodiques", matiere: "pc", chapitre: "ondes-mecaniques-periodiques", titre: "Les ondes progressives périodiques" },
+  { cle: "lumiere", matiere: "pc", chapitre: "propagation-onde-lumineuse", titre: "Propagation d’une onde lumineuse" },
   { cle: "radioactivite", matiere: "pc", chapitre: "decroissance-radioactive", titre: "Décroissance radioactive" },
+  { cle: "noyaux", matiere: "pc", chapitre: "noyaux-masse-energie", titre: "Noyaux, masse et énergie" },
+  { cle: "dipole-rc", matiere: "pc", chapitre: "rc-charge", titre: "Le dipôle RC" },
+  { cle: "dipole-rl", matiere: "pc", chapitre: "dipole-rl", titre: "Le dipôle RL" },
+  { cle: "rlc-libre", matiere: "pc", chapitre: "rlc-serie", titre: "Les oscillations libres" },
+  { cle: "rlc-force", matiere: "pc", chapitre: "rlc-serie", titre: "Le régime forcé (SM)", filieres: ["sm-a", "sm-b"] },
+  { cle: "modulation", matiere: "pc", chapitre: "ondes-em-modulation", titre: "La modulation d’amplitude", filieres: ["sm-a", "sm-b", "pc"] },
   { cle: "lois-de-newton", matiere: "pc", chapitre: "lois-de-newton", titre: "Les lois de Newton" },
+  { cle: "mouvement-plan", matiere: "pc", chapitre: "chute-mouvements-plans", titre: "Mouvement plan : le projectile" },
   { cle: "cinetique", matiere: "pc", chapitre: "suivi-temporel-vitesse", titre: "La cinétique chimique" },
+  { cle: "transformations-non-totales", matiere: "pc", chapitre: "transformations-deux-sens", titre: "Transformations non totales" },
+  { cle: "acides-bases", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "État d’équilibre, acides et bases" },
+  { cle: "dosage", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "Le dosage acido-basique" },
   { cle: "evolution-spontanee", matiere: "pc", chapitre: "evolution-spontanee", titre: "Évolution spontanée d’un système chimique" },
-  { cle: "expression-genetique", matiere: "svt", titre: "Du gène à la protéine" },
+  // SVT
+  { cle: "respiration-fermentation", matiere: "svt", chapitre: "liberation-energie-matiere-organique", titre: "Respiration cellulaire et fermentation" },
+  { cle: "muscle", matiere: "svt", unite: "Consommation de la matière organique et flux d’énergie", titre: "Le muscle strié squelettique" },
+  { cle: "mitose-adn", matiere: "svt", unite: "Génétique", titre: "L’information génétique : mitose, ADN, réplication" },
+  { cle: "expression-genetique", matiere: "svt", unite: "Génétique", titre: "Du gène à la protéine" },
+  { cle: "genie-genetique", matiere: "svt", unite: "Génétique", titre: "Le génie génétique" },
+  { cle: "meiose", matiere: "svt", unite: "Génétique", titre: "La méiose, la fécondation et les brassages" },
+  { cle: "transmission", matiere: "svt", chapitre: "transmission-caracteres", titre: "Les lois de la transmission des caractères" },
+  { cle: "genetique-humaine", matiere: "svt", chapitre: "genetique-humaine", titre: "Arbres, hérédité liée au sexe, caryotypes" },
+  { cle: "biometrie", matiere: "svt", chapitre: "genetique-populations", titre: "La biométrie (SM-A)", filieres: ["sm-a"] },
+  { cle: "genetique-populations", matiere: "svt", chapitre: "genetique-populations", titre: "L’équilibre de Hardy-Weinberg" },
 ];
 
 export function pilotesDuChapitre(matiere: SubjectId, chapitre: string): LeconPilote[] {
   return PILOTES_PROPOSES.filter((p) => p.matiere === matiere && p.chapitre === chapitre);
+}
+
+export function pilotesDeLUnite(matiere: SubjectId, unite: string): LeconPilote[] {
+  return PILOTES_PROPOSES.filter((p) => p.matiere === matiere && !p.chapitre && p.unite === unite);
 }
