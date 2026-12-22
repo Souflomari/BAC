@@ -93,7 +93,7 @@ notion: maths/equations-differentielles
 entries:
   # ── bk-2022-n-x4 — 2022 N, Exercice 4 (partie éq. diff.) : racine double, identification d'une solution ──
   - id: bk-2022-n-x4
-    title: "Équation du second ordre à racine double : résoudre puis identifier une solution"
+    title: "Équation y″ − 2y′ + y = 0 et la fonction (x + 1)eˣ"
     source:
       year: 2022
       session: normale
@@ -124,14 +124,13 @@ entries:
         pour que la banque reste le corpus complet des annales vérifiées.
         Voir la NOTE ÉDITORIALE et la SCOPE NOTE en tête de fichier.
     intro: |-
-      **Équations différentielles (examen national, session normale 2022, Sciences Expérimentales BIOF).**
+      **Equations différentielles et calcul intégral**
 
-      On considère la fonction $h$ définie sur $\mathbb{R}$ par $h(x) = (x+1)e^{x}$.
-
-      *(Les questions 1) a) et 1) b) du sujet portent sur le calcul intégral — hors du périmètre de cette notion, transcrites dans la banque sœur `calcul-integral/bank.yaml`.)*
+      On considère la fonction $h$ définie sur $\mathbb{R}$ par $h(x) = (x+1)e^x$
+    note_maison: |-
+      L'exercice complet vaut 2,5 points. Sa question 1, sur le calcul intégral (1,5 point), est dans la banque de la leçon « Calcul intégral ».
     questions:
       - id: q2a
-        part: "Résoudre l'équation caractéristique et donner la solution générale"
         stem: |-
           **(0,5 pt)** Résoudre l'équation différentielle $(E) : y'' - 2y' + y = 0$
         reasoning: |-
@@ -148,7 +147,6 @@ entries:
           - math: 'y(x) = (A\,x+B)\,e^{x}, \quad A,B \in \mathbb{R}'
             note: "Solution générale de (E) dans le cas racine double : le facteur (Ax+B) remplace la simple constante C du cas racine simple."
       - id: q2b
-        part: "Identifier h dans la famille de solutions"
         stem: |-
           **(0,5 pt)** Montrer que la fonction $h$ est la solution de $(E)$ qui vérifie les conditions $h(0) = 1$ et $h'(0) = 2$
         reasoning: |-
