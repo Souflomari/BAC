@@ -38,8 +38,9 @@ exercises:
 
       Un système d'acquisition informatisé trace deux courbes : $(C_1)$ donne l'évolution de l'intensité $i(t)$ du courant qui traverse le circuit, et $(C_2)$ celle de la tension $u_L(t)$ aux bornes de la bobine.
 
-      - $(C_1)$ : $i$ (en mA) part de $0$ à $t = 0$ et croît vers un palier horizontal $I_{max} = 100\ \text{mA}$ (régime permanent). La droite $(T)$, tangente à $(C_1)$ à l'origine, coupe ce palier à l'instant $t = 0{,}01\ \text{s}$.
-      - $(C_2)$ : $u_L$ (en V) part à $t = 0$ de sa valeur maximale — qui vaut alors $E$, puisque $i(0) = 0$ — et décroît vers un palier bas au voisinage de $1\ \text{V}$.
+      La droite $(T)$ est la tangente à $(C_1)$ à l'instant $t = 0$.
+
+      [[figure:2020-n-x4-figure-2]]
 
       L'objectif : établir l'équation du circuit, puis exploiter ces deux courbes pour remonter aux caractéristiques de la bobine.
     questions:

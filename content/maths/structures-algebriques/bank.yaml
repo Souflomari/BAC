@@ -2154,7 +2154,7 @@ entries:
           - math: 'x\neq\dfrac12,\ y\neq\dfrac12 \ \Longrightarrow\ \left(x-\dfrac12\right)\left(y-\dfrac12\right)\neq0 \ \Longrightarrow\ x+y-2xy\neq\dfrac12'
             note: "Produit de deux réels non nuls : non nul, donc le nouveau paramètre évite 1/2."
           - math: 'M(x)\times M(y) = M(x+y-2xy) \ \in \ E-\left\{M\!\left(\dfrac12\right)\right\}'
-            note: "Le résultat reste dans l'ensemble privé de M(1/2)."
+            note: "M(t) − M(1/2) = (t − 1/2)A avec A non nulle : un paramètre différent de 1/2 donne donc une matrice différente de M(1/2)."
       - id: q6
         stem: |-
           **(1 pt)** Montrer que : $\left( E - \left\{ M\!\left(\dfrac{1}{2}\right) \right\}, \times \right)$ est un groupe commutatif.

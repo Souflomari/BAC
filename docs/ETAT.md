@@ -23,7 +23,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
     evolution-spontanee ;
   - SVT, 10 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
     genetique-humaine, genetique-populations, biometrie (SM-A).
-  - À écrire : heredite-sexe, particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
+  - Écrite, pas encore fusionnée : heredite-sexe. À écrire : particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
@@ -33,11 +33,14 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 L'[audit du 22 décembre](audits/2026-12-22-audit-methode.md) fixe l'ordre, et l'[ADR 0053](decisions/0053-critere-d-arret-et-seances-courtes.md)
 dit quand une leçon est finie.
 
-0. **Le site autour des leçons** : l'[évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md) donne l'ordre. Bloque
-   encore : les sujets d'examen (figures absentes, indices avant la question).
-1. **Écrire `heredite-sexe`** (codominance, gène létal, hérédité liée au sexe hors de l'espèce humaine) : le programme la
-   demande et aucune leçon ne la traite. Entre `transmission` et `genetique-humaine` ; SVT, SM-A et PC. Plan révisé
-   après deux critiques, prêt à écrire : `docs/refonte/specs/codominance-letal-sexe.md` ; sujets : `docs/sujets/svt/heredite-liee-au-sexe-codominance.md`.
+0. **Le site autour des leçons** ([évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md)) : les sujets
+   d'examen ne bloquent plus. Chaque énoncé de maths et de physique-chimie se lit comme il est imprimé, avec ses figures
+   redessinées ; le contrôle `enonces-officiels` est à zéro et n'a plus le droit de remonter. S'y ajoutent : le bilan
+   d'épreuve par question, « Refais tes erreurs » en fin de leçon, la recherche dans les leçons.
+   **Les corrigés** sont recalculés un par un, puis chaque constat est vérifié avant correction : maths, mécanique et
+   électricité faits ; ondes, nucléaire et chimie en cours.
+1. **`heredite-sexe`** (codominance, gène létal, hérédité liée au sexe hors de l'espèce humaine) : écrite, CI verte
+   ([PR 121](https://github.com/Souflomari/BAC/pull/121)), corrections d'après relectures en cours, à fusionner.
 2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.
 3. **Compter les ruses par question** : le contrôle de la branche `corrections/ruses` (commit f0eaf4c1) est plus juste,
    mais signale quinze leçons au-dessus de leur plafond ; il entre quand elles sont reprises.

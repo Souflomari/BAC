@@ -191,8 +191,8 @@ entries:
             note: "On convertit la condition sur x en condition sur sigma via la relation donnée."
           - math: '\sigma\!\left(\tfrac{x_f}{2}\right) = 0{,}17\ \text{S.m}^{-1}'
             note: "Valeur de conductivité correspondant à x = x_f/2."
-          - math: '\boxed{t_{1/2} \approx 8\ \text{min}}'
-            note: "Lecture graphique : abscisse du point de la figure 1 où sigma = 0,17 S/m."
+          - math: '\boxed{t_{1/2} \approx 4\ \text{min}}'
+            note: "Lecture graphique : le point de la figure 1 où sigma = 0,17 S/m a pour abscisse 4 min. C'est justement le point où la tangente (T) est tracée."
       - id: q4
         stem: |-
           **2.3)** **(0,5 pt)** Montrer que la vitesse volumique de la réaction à un instant $t$ s'écrit sous la forme : $v = -\dfrac{1}{160\,V_0} \cdot \dfrac{d\sigma}{dt}$.
@@ -213,13 +213,13 @@ entries:
         reasoning: |-
           $\dfrac{d\sigma}{dt}$ en $t_1$, c'est la pente de la tangente $(T)$ tracée en ce point (méthode du chapitre 4) : on lit ses coordonnées pour l'estimer. Cette pente est négative, puisque $\sigma$ décroît ; reportée dans la formule de la question précédente, le signe moins devant la compense, et $v_1$ ressort positif, comme il se doit pour une vitesse. Un seul piège reste à surveiller : l'énoncé demande $v_1$ en $\text{mol.m}^{-3}.\text{min}^{-1}$, donc $V_0$ doit être converti en $\text{m}^3$ — pas laissé en litres.
         steps:
-          - math: '\left.\dfrac{d\sigma}{dt}\right|_{t_1} \approx -0{,}01\ \text{S.m}^{-1}.\text{min}^{-1}'
-            note: "Pente de la tangente (T) lue au point t1 = 4 min sur la figure 1 (chapitre 4), pente négative."
+          - math: '\left.\dfrac{d\sigma}{dt}\right|_{t_1} \approx \dfrac{0 - 0{,}22}{16{,}7 - 0} \approx -0{,}013\ \text{S.m}^{-1}.\text{min}^{-1}'
+            note: "Pente de la tangente (T) entre ses deux points les plus éloignés : elle coupe l'axe vertical à 0,22 S/m et l'axe des temps vers 16,7 min."
           - math: 'V_0 = 100\ \text{mL} = 100\times10^{-6}\ \text{m}^3 = 10^{-4}\ \text{m}^3'
             note: "Conversion en m3, imposée par l'unité demandée (mol.m-3.min-1)."
-          - math: 'v_1 = -\dfrac{1}{160\,V_0}\left.\dfrac{d\sigma}{dt}\right|_{t_1} = -\dfrac{1}{160\times10^{-4}}\times(-0{,}01)'
+          - math: 'v_1 = -\dfrac{1}{160\,V_0}\left.\dfrac{d\sigma}{dt}\right|_{t_1} = -\dfrac{1}{160\times10^{-4}}\times(-0{,}013)'
             note: "On applique la formule de q4 avec les valeurs numériques."
-          - math: '\boxed{v_1 \approx 0{,}63\ \text{mol.m}^{-3}.\text{min}^{-1}}'
+          - math: '\boxed{v_1 \approx 0{,}8\ \text{mol.m}^{-3}.\text{min}^{-1}}'
             note: "Résultat positif : les deux signes moins se compensent."
 
   # ── bk-2024-n-x1 — 2024 N, Exercice 1 (Chimie), Partie 1 : dégradation de la vitamine C ──

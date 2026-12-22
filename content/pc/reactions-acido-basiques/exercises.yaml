@@ -43,7 +43,9 @@ exercises:
 
       Un flacon, dont l'étiquette est illisible, contient une solution aqueuse $S_a$ d'un acide carboxylique de formule et de concentration inconnues. On note $\text{AH}$ l'acide carboxylique et $\text{A}^-$ sa base conjuguée. Toutes les mesures sont réalisées à $25\,^\circ\text{C}$ (produit ionique de l'eau $K_e = 10^{-14}$).
 
-      **Dosage.** On dose un volume $V_a = 20\ \text{mL}$ de la solution $S_a$ de concentration $C_a$ par une solution aqueuse $S_b$ d'hydroxyde de sodium $\left(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}\right)$ de concentration $C_b = 10^{-1}\ \text{mol/L}$. La courbe de la figure 2 représente les variations du pH du mélange réactionnel en fonction du volume $V_b$ de solution basique versée : c'est un dosage d'acide faible par base forte. L'axe des ordonnées $\text{pH}$ est gradué $2,\ 4,\ 6,\ 8,\ 10,\ 12$ et l'axe des abscisses $V_b\ (\text{mL})$ est gradué $5,\ 10,\ 15,\ 20,\ 25$. La courbe part de $\text{pH} \approx 3$, présente un saut d'équivalence marqué au voisinage de $V_b = 20\ \text{mL}$ (le pH montant rapidement d'environ $6$ à environ $11$), puis un palier final vers $\text{pH} \approx 12$.
+      **Dosage.** On dose un volume $V_a = 20\ \text{mL}$ de la solution $S_a$ de concentration $C_a$ par une solution aqueuse $S_b$ d'hydroxyde de sodium $\left(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}\right)$ de concentration $C_b = 10^{-1}\ \text{mol/L}$. La courbe de la figure 2 représente les variations du pH du mélange réactionnel en fonction du volume $V_b$ de solution basique versée.
+
+      [[figure:2021-n-x1-figure-2]]
 
       **Identification.** La solution $S_a$ est préparée par dissolution de l'acide $\text{AH}$ dans l'eau ; la mesure du pH de $S_a$ donne $\text{pH} = 2{,}88$. On dispose du tableau des $pK_A$ suivant : $\text{HCOOH}/\text{HCOO}^-$ : $3{,}75$ ; $\text{C}_6\text{H}_5\text{COOH}/\text{C}_6\text{H}_5\text{COO}^-$ : $4{,}2$ ; $\text{CH}_3\text{COOH}/\text{CH}_3\text{COO}^-$ : $4{,}75$ ; $\text{CH}_3\text{CH}_2\text{COOH}/\text{CH}_3\text{CH}_2\text{COO}^-$ : $4{,}9$.
     questions:

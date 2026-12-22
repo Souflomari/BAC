@@ -1667,21 +1667,21 @@ entries:
         stem: |-
           **2- d)** (0,25 pt) Montrer que si $n$ est impair et $n \geq 3$ alors le point d'abscisse $1$ est un point d'inflexion de $(C_n)$
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Un point d'inflexion est un point où la courbe **change de concavité**, c'est-à-dire où $f_n''$ s'annule **en changeant de signe**. La tentation est de calculer $f_n''$ : c'est faisable mais long. Il existe un argument beaucoup plus court, et c'est celui qu'un quart de point récompense.
+          **Ce qu'on cherche et pourquoi ce geste.** Un point d'inflexion est un point où la courbe **change de concavité** : $f_n''$ s'y annule **en changeant de signe**. On calcule donc $f_n''$ et on lit son signe près de $1$.
 
-          **L'argument, en une observation.** Reprenons la forme factorisée :
+          **Le calcul.** On dérive $f_n'(x) = \dfrac{1}{2\sqrt{x}}\left((\ln x)^{n} + 2n(\ln x)^{n-1}\right)$ et on factorise :
 
-          $$f_n'(x) = \frac{1}{2\sqrt{x}}\,(\ln x)^{n-1}\,(2n + \ln x)$$
+          $$f_n''(x) = \frac{(\ln x)^{n-2}\left(4n(n-1) - (\ln x)^2\right)}{4x\sqrt{x}}$$
 
-          Plaçons-nous **au voisinage de $x = 1$**. Là, $\ln x$ est proche de $0$, donc $(2n + \ln x)$ est proche de $2n > 0$ : ce facteur est **strictement positif** sur tout un voisinage de $1$. Le facteur $\dfrac{1}{2\sqrt{x}}$ l'est aussi. Enfin, $n$ étant impair avec $n \geq 3$, l'exposant $n-1$ est **pair et au moins égal à $2$**, donc $(\ln x)^{n-1} \geq 0$, avec égalité **uniquement** en $x = 1$.
-
-          Conclusion : sur un voisinage de $1$, $f_n'(x) > 0$ pour $x \neq 1$, et $f_n'(1) = 0$.
-
-          **Ce que cela dit de $f_n'$, et donc de $f_n''$.** La fonction $f_n'$ est positive autour de $1$ et s'annule exactement en $1$ : elle atteint donc en $x = 1$ un **minimum local**, de valeur $0$. Autour de $1$, $f_n'$ descend jusqu'à $0$ puis remonte : sa dérivée $f_n''$ est négative avant $1$ et positive après. Autrement dit :
+          **Le signe près de $1$.** Le dénominateur est positif. Près de $1$, $\ln x$ est proche de $0$ alors que $4n(n-1) \geq 24$ : la parenthèse est positive. Il reste $(\ln x)^{n-2}$. Comme $n$ est impair et $n \geq 3$, l'exposant $n-2$ est **impair** : ce facteur a le signe de $\ln x$, négatif avant $1$ et positif après.
 
           $$f_n''(x) < 0 \text{ juste avant } 1 \qquad\text{et}\qquad f_n''(x) > 0 \text{ juste après } 1$$
 
           $f_n''$ s'annule en $1$ **en changeant de signe** : le point d'abscisse $1$ est bien un **point d'inflexion** de $(C_n)$.
+
+          **Le contrôle, sans dérivée seconde.** On a $f_n(1) = 0$ et $f_n'(1) = 0$ : la tangente en ce point est l'axe des abscisses. Or $f_n(x) = \sqrt{x}\,(\ln x)^n$ a le signe de $\ln x$ quand $n$ est impair : la courbe passe de dessous à dessus. Elle **traverse sa tangente**, ce qui caractérise un point d'inflexion.
+
+          **Le piège à éviter.** S'arrêter à « $f_n''(1) = 0$ » : cela ne suffit pas, il faut le changement de signe.
 
           **La lecture géométrique, qui rend le résultat visible.** La courbe est concave avant $1$, convexe après, et la tangente en ce point est **horizontale** puisque $f_n'(1) = 0$. C'est donc un point d'inflexion à tangente horizontale : la courbe s'aplatit complètement, marque un palier, puis repart en montant — sans jamais redescendre. C'est exactement ce que le tableau du cas impair montrait avec un « $0$ » entre deux flèches montantes.
 
