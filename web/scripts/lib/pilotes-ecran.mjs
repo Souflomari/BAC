@@ -120,14 +120,39 @@ function horlogeVirtuelle() {
   window.clearTimeout = window.clearInterval = (k) => minuteurs.delete(k);
 }
 
+/**
+ * Le relevé des textes de la scène, image par image (dans la page) : pour l'étape en cours, chaque texte lisible et le
+ * nombre d'images où il l'a été. Un état intermédiaire du glissement entre deux étapes peut écrire la réponse un tiers de
+ * seconde, puis l'effacer : aucune lecture de l'état d'arrivée ne le voit (leçon d'hérédité liée au sexe, 22 décembre).
+ */
+function releverImages() {
+  const vus = (window.__vus = { i: 0, textes: new Map() });
+  const propre = (s) => s.replace(/[\u200b\u00ad]/g, "").replace(/\s+/g, " ").trim();
+  const relever = () => {
+    const m = document.querySelector("#count")?.textContent.match(/étape (\d+)/), svg = document.querySelector("[data-pilote-scene]");
+    if (!m || !svg) return;
+    if (vus.i !== +m[1]) { vus.i = +m[1]; vus.textes = new Map(); }
+    svg.querySelectorAll(".scene.on text").forEach((t) => {
+      const x = propre(t.textContent);
+      if (!x) return;
+      let op = 1;
+      for (let e = t; e && e !== svg && op > 0.25; e = e.parentElement) { const c = getComputedStyle(e); op *= c.display === "none" || c.visibility === "hidden" ? 0 : Number(c.opacity); }
+      if (op > 0.25) vus.textes.set(x, (vus.textes.get(x) || 0) + 1);
+    });
+  };
+  const raf = window.requestAnimationFrame;
+  window.requestAnimationFrame = (f) => raf((x) => { f(x); relever(); });
+}
+
 /** Ouvre une leçon dans un contexte neuf (pas de reprise), jusqu'à l'étape 1. */
-export async function ouvrirLecon(navigateur, base, nom, { largeur = 1280, hauteur = 800, theme = "clair", mouvement = "reduce", horloge = "reelle" } = {}) {
+export async function ouvrirLecon(navigateur, base, nom, { largeur = 1280, hauteur = 800, theme = "clair", mouvement = "reduce", horloge = "reelle", releve = false } = {}) {
   const page = await navigateur.newPage({
     viewport: { width: largeur, height: hauteur },
     reducedMotion: mouvement,
     colorScheme: theme === "sombre" ? "dark" : "light",
   });
   if (horloge === "virtuelle") await page.addInitScript(horlogeVirtuelle);
+  if (releve) await page.addInitScript(releverImages);
   page.erreurs = [];
   page.on("pageerror", (e) => page.erreurs.push(e.message));
   page.on("console", (m) => {
