@@ -431,7 +431,7 @@ return monterLecon(root, (ctx) => {
         label: "Question 1, premier geste ?",
         reveal: [{ p: { par: 1 }, d: 1500 }],
         ...VF([
-          ["définir le système et le référentiel", true, "Oui : sans système ni référentiel, la deuxième loi ne s’applique à rien. Le bilan des forces suit."],
+          ["définir système et référentiel", true, "Oui : sans système ni référentiel, la deuxième loi ne s’applique à rien. Le bilan des forces suit."],
           ["projeter *V⃗*_{C} sur les axes", false, "Tu pars des conditions initiales sans écrire la loi. La question demande de l’appliquer : on la pose d’abord.", "La question 1 dit : « En appliquant la deuxième loi de Newton ». Par quoi commence toute application de cette loi ?"],
           ["dériver les expressions données", false, "Tu pars du résultat à montrer. Il faut l’établir à partir de la deuxième loi, pas le recopier.", "Les expressions données sont ce qu’il faut montrer : on ne part pas d’elles."],
         ]),
@@ -466,7 +466,7 @@ return monterLecon(root, (ctx) => {
         ...VF([
           [`${s19min} ${uv}`, true, `Oui : CP = *V*_{C}²·sin 2α/*g* ≥ ${s19cp} m donne *V*_{C} ≥ √(${s19cp}·*g*/sin ${fr(2 * S19.al, 0)}°) ≈ ${s19min} ${uv}.`],
           [`${s19f1} ${uv}`, false, "Tu as supposé la portée proportionnelle à *V*_{C}. Elle varie comme *V*_{C}².", "La portée varie comme *V*_{C}², pas comme *V*_{C}."],
-          [`${s19f2} ${uv}`, false, `Tu as pris sin 2α = 1. Ici 2α = ${fr(2 * S19.al, 0)}° : sin 2α ne vaut pas 1.`, `sin 2α ne vaut pas 1 ici.`],
+          [`${s19f2} ${uv}`, false, `Tu as pris sin α au lieu de sin 2α. La portée contient sin 2α, avec 2α = ${fr(2 * S19.al, 0)}°.`, "Quel angle figure sous le sinus dans la formule de la portée ?"],
         ]),
         apres: {
           tex: [[tx`\mathrm{CP}=\dfrac{V_C^2\sin 2\alpha}{g}`, "CP = V_C²·sin 2α/g"], [tx`V_{\min}=\sqrt{\dfrac{${S19.cpMin}\,g}{\sin ${2 * S19.al}^\circ}}\approx${TN(S19.vMin, 1)}\ \mathrm{m\cdot s^{-1}}`, `V_min = √(${S19.cpMin}·g/sin ${2 * S19.al}°) ≈ ${s19min} ${uv}`]],
@@ -523,8 +523,8 @@ return monterLecon(root, (ctx) => {
       text: ["Une copie : voici sa phrase. Quelle est son erreur ?"],
       verifie: {
         ...VF([
-          ["le signe : *a*_{y} = −*g* sur un axe montant", true, "Oui : *g⃗* pointe vers le bas, l’axe monte, la coordonnée est négative."],
-          ["la projection : *v*_{0}·cos α sur Oy", false, "La projection est juste : la composante verticale de *v⃗*_{0} est bien *v*_{0}·sin α. C’est le signe de *a*_{y} qui est faux.", "Quelle est la composante verticale de la vitesse initiale ?"],
+          ["le signe : il faut *a*_{y} = −*g*", true, "Oui : *g⃗* pointe vers le bas, l’axe monte, la coordonnée est négative."],
+          ["la projection : il faut *v*_{0}·cos α", false, "La projection de la copie est juste : la composante verticale de *v⃗*_{0} est bien *v*_{0}·sin α. C’est le signe de *a*_{y} qui est faux.", "Quelle est la composante verticale de la vitesse initiale ?"],
           ["aucune : *a*_{y} vaut *g* sur tout axe", false, "Le signe dépend du sens de l’axe. Sur un axe qui monte, *g⃗* descend : sa coordonnée est −*g*.", "*g⃗* et l’axe ont-ils le même sens ?"],
         ]),
         reveal: [{ p: { rv: 1 }, d: 900 }],
@@ -570,7 +570,7 @@ return monterLecon(root, (ctx) => {
 
   // espace insécable entre nombre et unité
   const pct = (s) => (typeof s === "string"
-    ? s.replace(/(\d) %/g, "$1 %").replace(/(\d|<\/sup>) (m·s⁻¹|m·s⁻²|m|s|N|pt|°C)(?=[\s.,;:)<]|$)/g, "$1 $2")
+    ? s.replace(/(\d) %/g, "$1\u202f%").replace(/(\d|<\/sup>) (m·s⁻¹|m·s⁻²|m|s|N|pt|°C)(?=[\s.,;:)<]|$)/g, "$1\u00a0$2")
     : s);
   const pctP = (p) => (typeof p === "string" ? pct(ix(p)) : p && typeof p === "object" ? { ...p, t: pct(ix(p.t)) } : p);
   const pctOpts = (P) => {

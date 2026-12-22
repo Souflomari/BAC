@@ -33,7 +33,7 @@ export const deg = (r) => (r * 180) / Math.PI;
 export function tir({ v0, al, h = 0 }) {
   const vx = v0 * cosD(al), vy = v0 * sinD(al);
   const tS = vy / G, yS = h + (vy * vy) / (2 * G), xS = vx * tS;
-  const tVol = (vy + Math.sqrt(vy * vy + 2 * G * h)) / G;       // instant où y = 0 (h = 0 : 2·t_S)
+  const tVol = (vy + Math.sqrt(Math.max(0, vy * vy + 2 * G * h))) / G;   // instant où y = 0 (h = 0 : 2·t_S) ; défini même si h passe sous 0 en route
   return {
     v0, al, h, vx, vy, tS, xS, yS, tVol, portee: vx * tVol, fleche: (vy * vy) / (2 * G),
     pos: (t) => [vx * t, h + vy * t - 0.5 * G * t * t],
@@ -109,7 +109,7 @@ export const S19 = (() => {
     al, vx, vy0, V, tP, CP, cpMin, vMin, m: 190,
     xS: vx * (vy0 / G), fleche: (vy0 * vy0) / (2 * G),                      // leurres : x_S = 11,8 m ; flèche 1,9 m
     fauxV: (cpMin * 20) / CP,                                              // portée ∝ V : 25,5
-    fauxSin: Math.sqrt(cpMin * G),                                         // sin 2α oublié : 17,3
+    fauxSin: Math.sqrt((cpMin * G) / sinD(al)),                            // sin α au lieu de sin 2α : 31,2 (reste au-dessus de 20)
     bareme: [0.5, 0.5, 0.5, 0.5],
   };
 })();
@@ -152,7 +152,15 @@ export function outilsMvt(ctx) {
       if (suiv) { const d = Number(suiv.getAttribute("dy") || 0); suiv.setAttribute("dy", (d + 0.62 * fs).toFixed(1)); }
     }
   }
-  function setFx(t, str) { O.setFx(t, str); fleches(t); }
+  /** « t² » : le t italique penche sur l'exposant et se lit « i² » ; on écarte l'exposant d'un dixième de corps */
+  function carres(t) {
+    const fs = t.__fs || 26;
+    for (const sp of Array.from(t.querySelectorAll ? t.querySelectorAll("tspan") : [])) {
+      const suiv = sp.nextSibling;
+      if (suiv && suiv.setAttribute && /t$/.test(sp.textContent || "") && /^²/.test(suiv.textContent || "") && !suiv.getAttribute("dx")) suiv.setAttribute("dx", (0.1 * fs).toFixed(1));
+    }
+  }
+  function setFx(t, str) { O.setFx(t, str); carres(t); fleches(t); }
   function lab(parent, x, y, str, cls, anchor, fs = 26) {
     const t = fx(parent, x, y, "", cls, anchor);
     const TC = { "nw-t": 30, "nw-s": 28, "nw-l": 29, "nw-g": 32 };

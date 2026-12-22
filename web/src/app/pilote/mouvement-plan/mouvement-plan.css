@@ -36,5 +36,5 @@
 .pilote[data-pilote="mouvement-plan"] .scene { transition: none; }
 
 /* une citation de sujet, dans le panneau */
-.pilote[data-pilote="mouvement-plan"] .cite { margin: 8px 0 4px; padding: 6px 0 6px 12px; border-left: 3px solid var(--color-text-secondary); }
+.pilote[data-pilote="mouvement-plan"] .cite { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--color-text-secondary); }
 .pilote[data-pilote="mouvement-plan"] .cite p { margin: 0; }

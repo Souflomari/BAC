@@ -210,9 +210,9 @@ export const EXERCICES = [
         ]), "portée = v₀²·sin 2α/g");
       const q4 = nombre(`On multiplie $v_0$ par $${k}$, sans changer $\\alpha$. Par quel nombre la portée est-elle multipliée ?`, k * k, { abs: 0.05 }, "", "La portée varie comme $v_0^2$.",
         pieges(k * k, { abs: 0.05 }, [{ v: k, fb: "Tu as supposé la portée proportionnelle à $v_0$ : elle varie comme $v_0^2$.", erreur: "portée multipliée par k" }]), "la portée varie comme v₀²");
-      const q5 = qcm(h, `On tire avec la même $v_0$ sous l’angle $${90 - al}^\\circ$, complémentaire de $${al}^\\circ$. Par rapport au premier tir, on obtient…`, "la même portée, une flèche différente",
-        [{ t: "la même portée et la même flèche", fb: `$\\sin 2\\alpha$ est le même pour $\\alpha$ et $90^\\circ-\\alpha$, mais la flèche vaut ${nb(tir.fleche, 2)} m contre ${nb(c.fleche, 2)} m : elle dépend de $\\sin^2\\alpha$.`, erreur: "même flèche à angles complémentaires" },
-          { t: al < 45 ? "une portée plus grande" : "une portée plus petite", fb: "Une portée plus grande ou plus petite supposerait qu’un angle plus fort ou plus faible va toujours plus loin. $\\sin 2\\alpha$ a la même valeur pour les deux angles.", erreur: "angle optimal le plus grand" }], "α et 90° − α");
+      const q5 = qcm(h, `On tire avec la même $v_0$ sous l’angle $${90 - al}^\\circ$, complémentaire de $${al}^\\circ$. Par rapport au premier tir, on obtient…`, "même portée, autre flèche",
+        [{ t: "même portée, même flèche", fb: `$\\sin 2\\alpha$ est le même pour $\\alpha$ et $90^\\circ-\\alpha$, mais la flèche vaut ${nb(tir.fleche, 2)} m contre ${nb(c.fleche, 2)} m : elle dépend de $\\sin^2\\alpha$.`, erreur: "même flèche à angles complémentaires" },
+          { t: al < 45 ? "portée plus grande, même flèche" : "portée plus petite, même flèche", fb: "C’est l’inverse. $\\sin 2\\alpha$ a la même valeur pour les deux angles : la portée ne change pas. La flèche dépend de $\\sin^2\\alpha$ : elle change.", erreur: "angle optimal le plus grand" }], "α et 90° − α");
       const q6 = qcm(h, "À vitesse initiale fixée, la portée est la plus grande pour l’angle…", "$45^\\circ$",
         [{ t: "$60^\\circ$", fb: "$\\sin 2\\alpha$ vaut 1 pour $\\alpha=45^\\circ$ : c’est le maximum. À $60^\\circ$, $\\sin 120^\\circ<1$.", erreur: "angle optimal le plus grand" },
           { t: "$30^\\circ$", fb: "$\\sin 2\\alpha$ vaut 1 pour $\\alpha=45^\\circ$ : c’est le maximum. À $30^\\circ$, $\\sin 60^\\circ<1$.", erreur: "angle optimal le plus petit" }], "la portée maximale à 45°");
@@ -348,7 +348,7 @@ export const EXERCICES = [
       if (forme === 0) {
         /* l'obstacle : forme 2023 R */
         const t = tire(() => {
-          const V0 = h.int(12, 20), al = h.pick([15, 18, 20, 25, 30]), hh = h.pick([1.5, 2, 2.5, 3]), D = h.int(7, 13), Hf = h.pick([2, 2.2, 2.4, 2.6, 3]);
+          const V0 = h.int(12, 20), al = h.pick([18, 20, 25, 30]), hh = h.pick([1.5, 2, 2.5, 3]), D = h.int(7, 13), Hf = h.pick([2, 2.2, 2.4, 2.6, 3]);
           const tir = T(V0, al, hh);
           return { V0, al, hh, D, Hf, tir, y: tir.y(D) };
         }, (s) => Math.abs(s.y - s.Hf) > 0.35 && s.y > 0.2 && s.tir.vx * s.tir.tVol > s.D + 2);
@@ -383,7 +383,7 @@ export const EXERCICES = [
       }
       if (forme === 1) {
         /* la vitesse minimale pour une portée imposée, au même niveau */
-        const t = tire(() => ({ al: h.pick([20, 25, 30, 35, 40, 50, 55, 60]), L: h.pick([20, 25, 30, 40, 50]), Vref: h.pick([15, 20, 25]) }), (s) => true);
+        const t = tire(() => ({ al: h.pick([20, 25, 30, 35, 40, 50, 55, 60]), L: h.pick([20, 25, 30, 40, 50]), Vref: h.pick([15, 20, 25]) }), (s) => s.L >= (1.2 * s.Vref * s.Vref * sinD(2 * s.al)) / G);   // la vitesse de référence ne suffit pas, et le piège « V₀ proportionnelle à la portée » reste à plus de deux tolérances
         const { al, L, Vref } = t;
         const Vmin = Math.sqrt((L * G) / sinD(2 * al));
         const Pref = (Vref * Vref * sinD(2 * al)) / G;
@@ -442,7 +442,7 @@ export const EXERCICES = [
       const forme = h.int(0, 2);
       if (forme === 0) {
         /* départ horizontal, impact sur un plan incliné de β */
-        const t = tire(() => ({ V0: h.pick([10, 15, 20, 25, 30]), be: h.pick([15, 20, 25, 30, 35]) }), () => true);
+        const t = tire(() => ({ V0: h.pick([10, 15, 20, 25, 30]), be: h.pick([20, 25, 30, 35]) }), () => true);   // à 15°, cos β est trop près de 1 : le piège « x_E pour OE » disparaît
         const { V0, be } = t;
         const xE = (2 * V0 * V0 * tanD(be)) / G, d = xE / cosD(be), tE = xE / V0;
         const q1 = nombre("Calculer l’abscisse $x_E$ du point d’impact $E$ (le plan passe par $O$ et descend).", xE, TOL, "m", "Le point $E$ est sur la trajectoire $y=-\\dfrac{g\\,x^2}{2\\,V_0^2}$ et sur le plan $y=-x\\tan\\beta$.",
@@ -519,7 +519,7 @@ export const EXERCICES = [
     titre: "Les idées du projectile en questions courtes",
     niveau: 1,
     capacites: CAP(["1.4.2.11", "1.4.2.12"], ["1.4.2.7", "1.4.2.8"]),
-    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "l’élan du navire s’use en tombant", "la pierre est poussée vers l’avant", "vitesse verticale au sommet", "mouvement pris pour vertical", "a⃗ dans le sens de la vitesse", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "angle optimal le plus grand", "poids sur l’horizontale", "chute libre confondue avec chute verticale", "mouvement non plan"],
+    erreurs: ["la vitesse horizontale soutient la balle", "plus de vitesse, plus vite au sol", "l’élan du navire s’use en tombant", "la pierre est poussée vers l’avant", "vitesse verticale au sommet", "mouvement pris pour vertical", "a⃗ dans le sens de la vitesse", "la masse change la trajectoire", "vitesse nulle au sommet", "a⃗ nulle au sommet", "descente plus courte que la montée", "descente plus longue que la montée", "angle optimal le plus grand", "chute libre confondue avec chute verticale", "mouvement non plan"],
     gen(h) {
       const m1 = h.pick([50, 100, 200]), m2 = m1 * h.pick([5, 10]);
       const banque = [
