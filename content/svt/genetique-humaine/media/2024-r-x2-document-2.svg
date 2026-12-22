@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 392" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : taux de réparation (pourcentage, axe vertical gradué, nombres 0, 20, 40, 50) en fonction du temps (secondes, axe gradué 50, 100, 150, 200). Une flèche marque l’exposition au stress mécanique, avant 50 secondes. Deux courbes partent de zéro et montent après cette flèche : en pointillés, myofibres avec dysferline fonctionnelle ; en trait plein, plus bas, myofibres avec dysferline non fonctionnelle.">
+  <!--
+    Sujet de SVT 2024, session de rattrapage, filière SVT (RS 32F), exercice 2, document 2, page 3.
+    Courbes et graduations posées aux coordonnées vectorielles du PDF, à une échelle près : l’écart 0-10 y est plus petit que les autres.
+  -->
+  <path d="M72.9 320.8L72.9 19" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M72.9 12L76.5 20L69.3 20z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <path d="M72.9 320.8L481.8 320.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M488.8 320.8L480.8 324.4L480.8 317.2z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <path d="M65.9 48.6L72.9 48.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="61.9" y="53.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <path d="M65.9 104.1L72.9 104.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="61.9" y="108.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <path d="M65.9 161.9L72.9 161.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M65.9 218.8L72.9 218.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="61.9" y="223.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <path d="M65.9 279.2L72.9 279.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="61.9" y="325.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M168.7 320.8L168.7 327.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="168.7" y="341.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">50</text>
+  <path d="M259.9 320.8L259.9 327.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="259.9" y="341.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">100</text>
+  <path d="M351.8 320.8L351.8 327.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="351.8" y="341.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">150</text>
+  <path d="M442.3 320.8L442.3 327.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="442.3" y="341.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">200</text>
+  <text x="474.7" y="360.8" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Temps (s)</text>
+  <text x="18" y="177.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600" transform="rotate(-90 18 177.9)">Taux de réparation (%)</text>
+  <path d="M74.5 320.5C79.1 320.6 95 321.1 102 321C109 320.9 112.5 321.1 116.6 319.8C120.6 318.6 122 318.1 126.2 313.5C130.3 308.9 135.8 298.9 141.5 292.3C147.1 285.8 154 279 160.3 274.2C166.6 269.5 173.3 266.7 179.3 263.9C185.3 261.1 190.4 259.2 196.5 257.6C202.5 255.9 209.8 255 215.7 253.8C221.7 252.6 226.3 251.4 232.2 250.3C238.1 249.1 244.6 248.2 251.2 247C257.9 245.8 265.8 244 272.1 243C278.4 242 283.3 241.7 289.1 240.9C294.8 240.1 300.8 239.2 306.7 238.3C312.6 237.4 318.4 236.5 324.3 235.7C330.2 234.9 335.8 234.1 341.9 233.4C348 232.6 354.7 231.8 361 231C367.3 230.3 373.9 229.6 379.8 228.9C385.6 228.2 390.7 227.3 396.2 226.5C401.7 225.8 406.2 225.2 412.7 224.4C419.1 223.7 428.2 222.7 434.8 222.1C441.3 221.4 445.7 221.2 451.7 220.4C457.7 219.7 467.5 218.1 470.7 217.6" fill="none" stroke="var(--figure-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M80.1 320.5C82.8 320.5 90 321 96.4 320.3C102.7 319.6 112.5 322.9 118 316.6C123.5 310.2 124 295.7 129.2 282.5C134.5 269.3 143.2 249.5 149.5 237.4C155.8 225.3 161.2 217.1 167.1 209.9C173 202.6 178.8 198.5 184.7 193.6C190.6 188.8 196.5 184.6 202.3 181C208.2 177.3 210.9 176.4 220 171.8C229 167.2 247.4 157.9 256.6 153.5C265.9 149 269.1 147.9 275.4 145.2C281.7 142.5 288.3 139.9 294.5 137.2C300.6 134.6 306.6 131.6 312.1 129.3C317.5 126.9 321.2 125.7 327.1 123.4C333 121.1 340.8 117.9 347.3 115.4C353.9 112.9 360.3 110.5 366.4 108.3C372.5 106.2 378.2 104.7 384 102.7C389.8 100.7 395.3 98.4 401.4 96.1C407.5 93.8 414.3 91.2 420.4 88.8C426.5 86.4 432.2 84.3 438 81.8C443.9 79.3 449.6 76.3 455.7 73.8C461.8 71.3 471.5 68.1 474.7 67" fill="none" stroke="var(--figure-ink)" stroke-width="2.8" stroke-dasharray="3.5 4" stroke-linejoin="round"/>
+  <text x="136.3" y="135.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Exposition</text>
+  <text x="136.3" y="152.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">au stress</text>
+  <text x="136.3" y="168.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">mécanique</text>
+  <path d="M114.7 176.7L114.7 276.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M114.7 283.9L111.1 275.9L118.3 275.9z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <text x="406.6" y="163.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Myofibres avec dysferline</text>
+  <text x="406.6" y="180.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">fonctionnelle</text>
+  <path d="M382.1 149.7L362.8 123.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M358.6 117.7L366.2 122.1L360.4 126.3z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <text x="376" y="281.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Myofibres avec dysferline</text>
+  <text x="376" y="297.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">non fonctionnelle</text>
+  <path d="M270.2 269.6L257.2 254.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M252.6 249.3L260.6 253L255.2 257.7z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <text x="278" y="384" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

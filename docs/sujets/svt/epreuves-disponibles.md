@@ -16,7 +16,7 @@ qu'il est un schéma, ou l'exercice n'entre pas en mode examen. Une illustration
 | Épreuve | Sujet | Corrigé | Déjà transcrit | Documents à surveiller |
 |---|---|---|---|---|
 | **2024 normale** | oui | oui | **tout, en mode examen** | — |
-| 2024 rattrapage | oui | oui | exercice 3, partie I III.a | aucun impossible ; schéma du muscle (exercice 1) long à redessiner |
+| **2024 rattrapage** | oui | oui | **tout, en mode examen** | — |
 | 2025 normale | oui, image sans texte | oui | rien | têtes de coqs (illustration) |
 | 2025 rattrapage | oui | oui | rien | **photo de sarcomère** (exercice 1, document 1a, un schéma l'accompagne) ; cartes et coupes (exercice 4) |
 | 2023 normale | oui | oui, image sans texte | rien | **lames minces** (exercice 4, document 3a) ; carte et coupe du Zagros ; électrophorèses |
@@ -78,7 +78,7 @@ Image sans texte : 2016, 2017, 2021, sujet de 2025 normale. Déjà transcrit : 2
 ## L'ordre conseillé
 
 1. Filière SVT 2022 normale : deux exercices déjà transcrits, tout se redessine.
-2. Filière SVT 2024 rattrapage : un exercice transcrit, tout se redessine.
+2. ~~Filière SVT 2024 rattrapage~~ : fait.
 3. Filière SVT 2022 rattrapage, 2023 rattrapage, 2020 normale : rien à inventer, couche texte présente.
 4. SM-A 2024 normale et rattrapage : quatre pages, peu de documents.
 5. Sciences Physiques 2024 rattrapage, puis 2024 normale : en partie transcrites.
