@@ -122,14 +122,14 @@ verif(COND.c === 3 && COND.faux[0] === 5 && COND.faux[1] === 2, "condition : C =
 verif(COND.courbes.every((c) => ![COND.c, ...COND.faux].includes(c) && FAFF(1) + c !== COND.y0), "condition : les courbes discrètes ne sont ni la réponse ni un leurre");
 /** usuelles, inverse-carre, formules : les fonctions des figures de la partie 4 (liste fermée) */
 export const CAS = {
-  x4: { f: (x) => x ** 4, F: (x) => x ** 5 / 5, dom: [-Infinity, Infinity], fen: { x0: -2, x1: 2, y0: -3, y1: 12 }, titre: "*f*(*x*) = *x*^{4}", sous: "sur ℝ", tg: [-1.6, 1.6] },
+  x4: { f: (x) => x ** 4, F: (x) => x ** 5 / 5, dom: [-Infinity, Infinity], fen: { x0: -2, x1: 2, y0: -3, y1: 12 }, titre: "*f*(*x*) = *x*^{4}", sous: "pour tout réel *x*", tg: [-1.6, 1.6] },
   inv2: { f: (x) => 1 / (x * x), F: (x) => -1 / x, dom: [0, Infinity], fen: { x0: -0.5, x1: 4, y0: -3, y1: 6 }, titre: "*f*(*x*) = 1/*x*^{2}", sous: "sur ]0 ; +∞[", tg: [0.6, 1] },
-  up3: { f: (x) => 2 * x * (x * x + 1) ** 3, F: (x) => (x * x + 1) ** 4 / 4, dom: [-Infinity, Infinity], fen: { x0: -1.1, x1: 1.1, y0: -20, y1: 20 }, titre: "*f*(*x*) = 2*x*(*x*^{2} + 1)^{3}", sous: "sur ℝ", tg: [-0.9, 0.9] },
+  up3: { f: (x) => 2 * x * (x * x + 1) ** 3, F: (x) => (x * x + 1) ** 4 / 4, dom: [-Infinity, Infinity], fen: { x0: -1.1, x1: 1.1, y0: -20, y1: 20 }, titre: "*f*(*x*) = 2*x*(*x*^{2} + 1)^{3}", sous: "pour tout réel *x*", tg: [-0.9, 0.9] },
   inv3: { f: (x) => 1 / (x - 3), F: (x) => Math.log(3 - x), dom: [-Infinity, 3], fen: { x0: -3, x1: 3.6, y0: -3, y1: 3 }, titre: "*f*(*x*) = 1/(*x* − 3)", sous: "sur ]−∞ ; 3[", tg: [-2.6, 2.4] },
-  xex: { f: (x) => x * Math.exp(x * x), F: (x) => Math.exp(x * x) / 2, dom: [-Infinity, Infinity], fen: { x0: -1.4, x1: 1.4, y0: -6, y1: 6 }, titre: "*f*(*x*) = *x* e^{*x*²}", sous: "sur ℝ", tg: [-1.1, 1.1] },
+  xex: { f: (x) => x * Math.exp(x * x), F: (x) => Math.exp(x * x) / 2, dom: [-Infinity, Infinity], fen: { x0: -1.4, x1: 1.4, y0: -6, y1: 6 }, titre: "*f*(*x*) = *x* e^{*x*²}", sous: "pour tout réel *x*", tg: [-1.1, 1.1] },
   aff: { f: fAff, F: FAFF, dom: [-Infinity, Infinity], fen: { x0: -0.5, x1: 3, y0: -1.5, y1: 8 }, reg: [1, 2], titre: "*f*(*x*) = 2*x* + 1", sous: "sur [1 ; 2]", tg: [0, 2.6] },
   cbrt: { f: (x) => Math.cbrt(x), F: (x) => 0.75 * x ** (4 / 3), dom: [0, Infinity], fen: { x0: -0.5, x1: 4, y0: -1, y1: 4 }, titre: "*f*(*x*) = *x*^{1/3}", sous: "sur ]0 ; +∞[", tg: [0.3, 3.5] },
-  rap: { f: (x) => 3 * x * x - 1, F: (x) => x ** 3 - x, dom: [-Infinity, Infinity], fen: { x0: -2, x1: 2, y0: -4, y1: 6 }, titre: "*F*(*x*) = *x*³ − *x*", sous: "sur ℝ", tg: [-1.4, 1.4] },
+  rap: { f: (x) => 3 * x * x - 1, F: (x) => x ** 3 - x, dom: [-Infinity, Infinity], fen: { x0: -2, x1: 2, y0: -4, y1: 6 }, titre: "*F*(*x*) = *x*³ − *x*", sous: "pour tout réel *x*", tg: [-1.4, 1.4] },
   atan: { f: (x) => 1 / (1 + x * x), F: Math.atan, dom: [-Infinity, Infinity], fen: { x0: -0.5, x1: 1.5, y0: -0.3, y1: 1.3 }, reg: [0, 1], titre: "*f*(*x*) = 1/(1 + *x*²)", sous: "sur [0 ; 1]", tg: [-0.3, 1.3] },
 };
 /** les dérivées des primitives annoncées (contrôles) */
