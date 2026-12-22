@@ -228,7 +228,7 @@ notion: maths/suites-numeriques
 entries:
   # ── bk-2020-n-x1 — 2020 N, Exercice 1 : positivité, majoration géométrique, suite auxiliaire ──
   - id: bk-2020-n-x1
-    title: "Suite homographique positive, majoration géométrique et terme général"
+    title: "Suite récurrente 2uₙ/(2uₙ + 5) et suite auxiliaire"
     source:
       year: 2020
       session: normale
@@ -250,12 +250,11 @@ entries:
         est la technique dite « de la suite homographique », au-delà de ce
         que R8 enseigne formellement (R8 n'enseigne que v_n = u_n − L).
     intro: |-
-      **Suites numériques (examen national, session normale 2020, Sciences Expérimentales).**
+      **Suites numériques**
 
       Soit $(u_n)$ la suite numérique définie par : $u_0 = \dfrac{3}{2}$ et $u_{n+1} = \dfrac{2u_n}{2u_n + 5}$ pour tout $n$ de $\mathbb{N}$
     questions:
       - id: q1
-        part: "Premier terme"
         stem: |-
           **(0,25 pt)** Calculer $u_1$
         reasoning: |-
@@ -266,7 +265,6 @@ entries:
           - math: 'u_1 = \dfrac{2\times\frac{3}{2}}{2\times\frac{3}{2}+5} = \dfrac{3}{3+5} = \dfrac{3}{8}'
             note: "On remplace u0 par 3/2 et on simplifie."
       - id: q2
-        part: "Positivité par récurrence"
         stem: |-
           **(0,5 pt)** Montrer par récurrence que pour tout $n$ de $\mathbb{N}$, $u_n > 0$
         reasoning: |-
@@ -279,7 +277,6 @@ entries:
           - math: 'u_{n+1} = \dfrac{2u_n}{2u_n+5} > 0'
             note: "Quotient de deux nombres strictement positifs. Par récurrence, u_n > 0 pour tout n."
       - id: q3a
-        part: "Majoration par une suite géométrique"
         stem: |-
           **(1 pt)** Montrer que pour tout $n$ de $\mathbb{N}$, $0 < u_{n+1} \le \dfrac{2}{5}u_n$, puis en déduire que pour tout $n$ de $\mathbb{N}$, $0 < u_n \le \dfrac{3}{2}\left(\dfrac{2}{5}\right)^n$
         reasoning: |-
@@ -312,7 +309,6 @@ entries:
           - math: '\lim_{n\to+\infty} u_n = 0'
             note: "Conclusion."
       - id: q4a
-        part: "Une suite géométrique auxiliaire"
         stem: |-
           On considère la suite numérique $(v_n)$ définie par $v_n = \dfrac{4u_n}{2u_n + 3}$ pour tout $n$ de $\mathbb{N}$.
 
@@ -347,7 +343,7 @@ entries:
 
   # ── bk-2021-n-x2 — 2021 N, Exercice 2 : encadrement, monotonie par quotient, suite auxiliaire 1/u_n ──
   - id: bk-2021-n-x2
-    title: "Suite homographique : encadrement, monotonie et terme général par la méthode de l'inverse"
+    title: "Suite récurrente uₙ/(3 − 2uₙ)"
     source:
       year: 2021
       session: normale
@@ -375,12 +371,11 @@ entries:
         son application directe (R8 ne traite que le point fixe L = f(L)
         de la récurrence elle-même).
     intro: |-
-      **Suites numériques (examen national, session normale 2021, Sciences Expérimentales).**
+      **Suites numériques**
 
       Soit $(u_n)$ la suite numérique définie par : $u_0 = \dfrac{1}{2}$ et $u_{n+1} = \dfrac{u_n}{3 - 2u_n}$ pour tout $n$ de $\mathbb{N}$
     questions:
       - id: q1
-        part: "Premier terme"
         stem: |-
           **(0,25 pt)** Calculer $u_1$
         reasoning: |-
@@ -391,7 +386,6 @@ entries:
           - math: 'u_1 = \dfrac{\frac{1}{2}}{3-1} = \dfrac{\frac{1}{2}}{2} = \dfrac{1}{4}'
             note: "Le dénominateur vaut 2 ; on simplifie."
       - id: q2
-        part: "Encadrement par récurrence"
         stem: |-
           **(0,5 pt)** Montrer par récurrence que pour tout $n$ de $\mathbb{N}$, $0 < u_n \le \dfrac{1}{2}$
         reasoning: |-
@@ -408,7 +402,6 @@ entries:
           - math: 'u_n \le \dfrac{1}{2} < \dfrac{3}{4} \implies u_{n+1} \le \dfrac{1}{2}'
             note: "L'hypothèse de récurrence donne bien u_n <= 3/4 : l'hérédité est vérifiée. Par récurrence, 0 < u_n <= 1/2 pour tout n."
       - id: q3a
-        part: "Monotonie via le quotient"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $n$ de $\mathbb{N}$, $\dfrac{u_{n+1}}{u_n} \le \dfrac{1}{2}$
         reasoning: |-
@@ -433,7 +426,6 @@ entries:
           - math: 'u_{n+1} < u_n \quad \text{pour tout } n'
             note: "La suite (u_n) est (strictement) décroissante."
       - id: q4a
-        part: "Majoration géométrique et limite"
         stem: |-
           **(0,75 pt)** Montrer que pour tout $n$ de $\mathbb{N}$, $0 < u_n \le \left(\dfrac{1}{2}\right)^{n+1}$ ; puis calculer la limite de la suite $(u_n)$
         reasoning: |-
@@ -451,9 +443,7 @@ entries:
             note: "Théorème des gendarmes (chapitre 7) : u_n est coincée entre 0 et une suite qui tend vers 0."
       - id: q4b
         stem: |-
-          On pose $v_n = \ln\left(3 - 2u_n\right)$ pour tout $n$ de $\mathbb{N}$.
-
-          **(0,5 pt)** Calculer $\lim v_n$
+          **(0,5 pt)** On pose $v_n = \ln\left(3 - 2u_n\right)$ pour tout $n$ de $\mathbb{N}$, calculer $\lim v_n$
         reasoning: |-
           $(u_n)$ tend vers $0$ (question 4a), donc $3-2u_n$ tend vers $3$ par les opérations usuelles sur les limites (chapitre 6). Reste à faire passer le logarithme à travers cette limite : $\ln$ est une fonction continue en $3$, donc $\ln(3-2u_n)$ tend vers $\ln(3)$ — le même principe de continuité que le chapitre 9 utilise pour justifier $f(u_n)\to f(L)$, mais appliqué ici à une fonction extérieure à la récurrence ($\ln$, pas la fonction de la relation $u_{n+1}=f(u_n)$) plutôt qu'à la résolution d'un point fixe.
         steps:
@@ -462,7 +452,6 @@ entries:
           - math: '\lim_{n\to+\infty} v_n = \lim_{n\to+\infty} \ln(3-2u_n) = \ln(3)'
             note: "Continuité du logarithme en 3 : la limite passe à travers ln."
       - id: q5a
-        part: "Une identité sur l'inverse, puis le terme général"
         stem: |-
           **(0,5 pt)** Vérifier que pour tout $n$ de $\mathbb{N}$, $\dfrac{1}{u_{n+1}} - 1 = 3\left(\dfrac{1}{u_n} - 1\right)$
         reasoning: |-
@@ -491,7 +480,7 @@ entries:
 
   # ── bk-2024-n-x1 — 2024 N, Exercice 1 : réécriture homographique, encadrement, décroissance, suite auxiliaire ──
   - id: bk-2024-n-x1
-    title: "Suite homographique : encadrement, décroissance et suite auxiliaire géométrique"
+    title: "Suite récurrente (4uₙ − 2)/(1 + uₙ) et suite auxiliaire"
     source:
       year: 2024
       session: normale
@@ -513,12 +502,11 @@ entries:
         (question 3a) est la technique de la suite homographique, au-delà
         de ce que R8 enseigne formellement.
     intro: |-
-      **Suites numériques (examen national, session normale 2024, Sciences Expérimentales).**
+      **Suites numériques**
 
       On considère la suite $(u_n)$ définie par : $u_0 = 4$ et $u_{n+1} = \dfrac{4u_n - 2}{1 + u_n}$, pour tout entier naturel $n$
     questions:
       - id: q1a
-        part: "Une réécriture, puis un encadrement"
         stem: |-
           **(0,25 pt)** Vérifier que $u_{n+1} = 4 - \dfrac{6}{1 + u_n}$, pour tout entier naturel $n$
         reasoning: |-
@@ -543,7 +531,6 @@ entries:
           - math: '2\le u_{n+1}\le\dfrac{14}{5}\le 4'
             note: "$u_{n+1}$ est bien dans [2;4]. Par récurrence, 2 <= u_n <= 4 pour tout n."
       - id: q2a
-        part: "Le signe du pas, puis la monotonie"
         stem: |-
           **(0,25 pt)** Montrer que $u_{n+1} - u_n = \dfrac{(u_n - 1)(2 - u_n)}{1 + u_n}$, pour tout entier naturel $n$
         reasoning: |-
@@ -570,9 +557,8 @@ entries:
           - math: '(u_n) \text{ décroissante et minorée par } 2 \implies (u_n) \text{ converge}'
             note: "Théorème de la limite monotone (chapitre 8) : les deux hypothèses sont réunies."
       - id: q3a
-        part: "Une suite homographique auxiliaire"
         stem: |-
-          Soit $(v_n)$ la suite numérique définie par $v_n = \dfrac{2 - u_n}{1 - u_n}$, pour tout entier naturel $n$.
+          Soit $(v_n)$ la suite numérique définie par $v_n = \dfrac{2 - u_n}{1 - u_n}$, pour tout entier naturel $n$
 
           **(0,5 pt)** Montrer que $(v_n)$ est une suite géométrique de raison $\dfrac{2}{3}$
         reasoning: |-
@@ -615,7 +601,7 @@ entries:
 
   # ── bk-2021-n-x1b — 2021 N, Exercice 1, PARTIES II ET III (SM) : suite recurrente et suite implicite bâties sur f_n ──
   - id: bk-2021-n-x1b
-    title: "Suite récurrente par point fixe et suite implicite : deux études de convergence sur une même fonction exponentielle à paramètre (Parties II et III d'un exercice partitionné)"
+    title: "Deux suites liées à la famille de fonctions −2eˣ/(1 + eˣ) + nx"
     source:
       year: 2021
       session: normale
@@ -647,23 +633,24 @@ entries:
         partitionnement, la réserve owner, et pourquoi cette carte reste
         autonome malgré la coupure.
     intro: |-
-      **Étude de fonction à paramètre (examen national, session normale 2021, Sciences Mathématiques) — Parties II et III.**
-
       Pour tout entier naturel $n$, on considère la fonction $f_n$ définie sur $\mathbb{R}$ par :
 
-      $$f_n(x) = \dfrac{-2e^x}{1+e^x} + nx$$
+      $f_n(x) = \dfrac{-2e^x}{1+e^x} + nx$
 
       Soit $(C_n)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$.
 
-      **Portée de cette carte.** Cette carte reprend les **Parties II et III** de l'exercice 1 (7,0 pts sur les 12 de l'exercice complet) : deux études de suites bâties sur $f_n$. La **Partie I** (5,0 pts, l'étude de $f_n$ elle-même) vit dans une carte sœur, au banc de la leçon « Fonction exponentielle ». Cette carte est **autonome** : tout ce dont les questions ci-dessous ont besoin de la Partie I (dérivée de $f_n$, monotonie, limites aux bornes) est redémontré au point d'usage, jamais simplement cité.
-
-      **Partie II.** On considère la suite $(u_n)_{n \ge 0}$ définie par :
-
-      $$u_0 = 0 \qquad\text{et}\qquad (\forall n \in \mathbb{N})\ ;\quad u_{n+1} = f_0(u_n)$$
+      (On prendra $\|\vec{i}\| = \|\vec{j}\| = 1cm$)
+    note_maison: |-
+      Cette carte reprend les **Parties II et III** de l'exercice 1 (7 points sur 12). La **Partie I** (5 points, l'étude de $f_n$ elle-même) est dans la banque de la leçon « Fonction exponentielle ». Tout ce dont on a besoin ici (dérivée de $f_n$, monotonie, limites aux bornes) est redémontré dans la correction au moment où il sert.
     questions:
       - id: q2-1a
-        part: "Partie II, 1 — Point fixe de f0"
         stem: |-
+          **Partie II :**
+
+          On considère la suite $(u_n)_{n \ge 0}$ définie par :
+
+          $u_0 = 0$ et $(\forall n \in \mathbb{N})\ ;\quad u_{n+1} = f_0(u_n)$
+
           **(0,5 pt)** Montrer que l'équation $f_0(x) = x$ admet une unique solution $\alpha$ dans $\mathbb{R}$
         reasoning: |-
           $f_0(x) = \dfrac{-2e^x}{1+e^x}$ (cas $n=0$ de $f_n$). Une équation $f_0(x)=x$ se lit comme la recherche d'un **point fixe** : étudie la fonction auxiliaire $g(x)=f_0(x)-x$, dont un zéro est exactement une solution.
@@ -688,7 +675,7 @@ entries:
             note: "g continue, strictement décroissante, change de signe une seule fois : un unique zéro."
       - id: q2-1b
         stem: |-
-          **(0,5 pt)** Montrer que : $(\forall x \in \mathbb{R})\ ;\quad \big|f_0'(x)\big| \le \dfrac{1}{2}$
+          **(0,5 pt)** Montrer que : $(\forall x \in \mathbb{R})\ ;\quad \big|f_0{}'(x)\big| \le \dfrac{1}{2}$
         reasoning: |-
           La formule de $f_0'(x)=\dfrac{-2e^x}{(1+e^x)^2}$ vient d'être établie (question précédente) ; il reste à majorer $\big|f_0'(x)\big|=\dfrac{2e^x}{(1+e^x)^2}$. Compare ce quotient à $\dfrac12$ en ramenant tout au même dénominateur, toujours strictement positif :
 
@@ -709,7 +696,6 @@ entries:
           - math: '\big|f_0''(x)\big| = \dfrac{2e^x}{(1+e^x)^2} \le \dfrac12'
             note: "On divise l'inégalité précédente par 2 ; la valeur absolue efface le signe moins de f0 prime."
       - id: q2-2a
-        part: "Partie II, 2 — Contraction et convergence vers alpha"
         stem: |-
           **(0,5 pt)** Montrer que : $(\forall n \in \mathbb{N})\ ;\quad |u_{n+1} - \alpha| \le \dfrac{1}{2}|u_n - \alpha|$
         reasoning: |-
@@ -760,9 +746,10 @@ entries:
           - math: '\Rightarrow\ \lim_{n\to+\infty} u_n = \alpha'
             note: "Par définition de la limite : (u_n) converge vers alpha."
       - id: q3-1a
-        part: "Partie III, 1 — Existence et encadrement de x_n (n supérieur ou égal à 2)"
         stem: |-
-          **On suppose dans cette partie que $n \ge 2$.**
+          **Partie III :**
+
+          On suppose dans cette partie que $n \ge 2$
 
           **(0,5 pt)** Montrer que pour tout entier $n \ge 2$, il existe un unique réel $x_n$ solution de l'équation $f_n(x) = 0$
         reasoning: |-
@@ -790,7 +777,9 @@ entries:
             note: "Continue, strictement croissante, de moins l'infini a plus l'infini : un unique zéro."
       - id: q3-1b
         stem: |-
-          **(0,5 pt)** Montrer que pour tout entier $n \ge 2$, $0 < x_n < 1$ *(On prendra $\dfrac{2e}{1+e} < 1{,}47$)*
+          **(0,5 pt)** Montrer que pour tout entier $n \ge 2$, $0 < x_n < 1$
+
+          (On prendra $\dfrac{2e}{1+e} < 1.47$)
         reasoning: |-
           $f_n$ est strictement croissante (question précédente) : pour encadrer son unique zéro $x_n$ entre deux valeurs, il suffit de vérifier que $f_n$ change de signe entre elles.
 
@@ -809,7 +798,6 @@ entries:
           - math: 'f_n(0)<0<f_n(1),\ f_n \text{ strictement croissante} \ \Rightarrow\ 0<x_n<1'
             note: "Le zéro unique de f_n est encadre par 0 et 1."
       - id: q3-2a
-        part: "Partie III, 2 — Décroissance et convergence de (x_n)"
         stem: |-
           **(0,5 pt)** Montrer que pour tout entier $n \ge 2$, $f_{n+1}(x_n) > 0$
         reasoning: |-
@@ -846,7 +834,6 @@ entries:
           - math: '(x_n)_{n\ge2} \text{ décroissante} \quad (\text{q2-b}), \qquad x_n>0 \quad (\text{q1-b, minoration}) \ \Rightarrow\ (x_n)_{n\ge2} \text{ converge} \quad (\text{théorème de la limite monotone, chapitre 8})'
             note: "Décroissante et minorée : les deux hypothèses du théorème de la limite monotone."
       - id: q3-3a
-        part: "Partie III, 3 — Limites de x_n et de n fois x_n"
         stem: |-
           **(0,5 pt)** Montrer que pour tout entier $n \ge 2$, $\dfrac{1}{n} < x_n < \dfrac{1}{n}\left(\dfrac{2e}{1+e}\right)$
         reasoning: |-
@@ -872,7 +859,7 @@ entries:
             note: "On divise par n, strictement positif : le sens des inégalités ne change pas."
       - id: q3-3b
         stem: |-
-          **(0,5 pt)** En déduire $\displaystyle\lim_{n \to +\infty} x_n$, puis montrer que $\displaystyle\lim_{n \to +\infty} n x_n = 1$
+          **(0,5 pt)** En déduire $\lim\limits_{n \to +\infty} x_n$, puis montrer que $\lim\limits_{n \to +\infty} n x_n = 1$
         reasoning: |-
           Le membre de gauche $\dfrac1n$ et le membre de droite $\dfrac1n\left(\dfrac{2e}{1+e}\right)$ de l'encadrement précédent tendent tous deux vers $0$ quand $n\to+\infty$ ($\dfrac{2e}{1+e}$ est une constante) : par le théorème des gendarmes (chapitre 7), $x_n\to0$.
 
@@ -887,7 +874,6 @@ entries:
           - math: '\lim_{n\to+\infty} nx_n = \dfrac{2\times1}{1+1} = 1'
             note: "On passe a la limite dans le quotient : numérateur et dénominateur ont une limite finie, dénominateur non nul."
       - id: q3-4a
-        part: "Partie III, 4 — Comparaison à x_2 et limite de (x_n) puissance n"
         stem: |-
           **(0,5 pt)** Montrer que pour tout entier $n \ge 2$, on a : $x_n \le x_2$
         reasoning: |-
@@ -897,7 +883,7 @@ entries:
             note: "x_2 est le premier terme d'une suite décroissante : tous les termes suivants lui sont inférieurs ou égaux (égalité au rang n=2)."
       - id: q3-4b
         stem: |-
-          **(0,5 pt)** En déduire $\displaystyle\lim_{n \to +\infty} (x_n)^{n}$
+          **(0,5 pt)** En déduire $\lim\limits_{n \to +\infty} (x_n)^{n}$
         reasoning: |-
           Deux ingrédients à combiner : $0<x_n\le x_2$ pour tout $n\ge2$ (question précédente et question 1-b), et $x_2<1$ (question 1-b appliquée au rang $n=2$ — une constante fixe qui ne dépend plus de $n$). La fonction $t\mapsto t^n$ est croissante sur les positifs, donc élever à la puissance $n$ conserve l'inégalité $x_n\le x_2$ :
 
