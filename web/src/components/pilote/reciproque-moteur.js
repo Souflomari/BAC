@@ -83,7 +83,7 @@ export function monterPilote(root) {
       { name: "Programme SM : au bac", court: "Bac SM" },
       { name: "Bilan", court: "Bilan" },
     ];
-    const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+    const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
     // une question : [texte, juste ?, explication, indice (pour une option fausse)]
     const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
     const PARI_NOTE = "Pari noté. Regarde la suite.";
@@ -118,7 +118,7 @@ export function monterPilote(root) {
         text: [`Un réservoir cubique contient ${ent(T.CUBE.V0)} L : son côté mesure ${ent(T.CUBE.c0)} dm (1 L = 1 dm³). On veut qu’il en contienne ${ent(T.CUBE.V1)}.`, { t: "Le côté doit grandir de…", fort: true }],
         pari: {
           ...BET([
-            [`environ ${ent(T.CUBE.mm)} mm`, `Oui : regarde la lecture. Le volume a grandi d’un huitième, mais le côté de beaucoup moins.`],
+            [`environ ${ent(T.CUBE.mm)} mm`, `Oui : regarde la lecture. Le volume a grandi d’un huitième, mais le côté de beaucoup moins.`, 1],
             [`environ ${fr(T.CUBE.propCm, 1)} cm`, "Le volume a grandi d’un huitième ; le côté, bien moins : regarde la lecture."],
             [`environ ${ent(T.CUBE.linDm)} dm`, "Un litre est un cube de 1 dm de côté, pas une longueur ajoutée au côté."],
           ]),
@@ -206,7 +206,7 @@ export function monterPilote(root) {
         text: [`<i>g</i> est strictement décroissante sur ]${ent(T.G.a)} ; ${ent(T.G.b)}] et <i>g</i>⁻¹ est définie sur <i>J</i> = [${ent(T.G.gb)} ; +∞[.`, { t: `Sur <i>J</i>, <i>g</i>⁻¹…`, fort: true }],
         pari: {
           ...BET([
-            ["décroît, comme <i>g</i>", "Oui : le miroir échange <i>x</i> et <i>y</i> sans retourner la montée. Regarde le reflet, qui descend aussi de gauche à droite."],
+            ["décroît, comme <i>g</i>", "Oui : le miroir échange <i>x</i> et <i>y</i> sans retourner la montée. Regarde le reflet, qui descend aussi de gauche à droite.", 1],
             ["croît : le miroir renverse le sens", "Regarde : en descendant de gauche à droite, le reflet descend aussi."],
             ["croît, comme 1/<i>g</i>, l’inverse de <i>g</i>", "1/<i>g</i> croît bien, mais <i>g</i>⁻¹ n’est pas 1/<i>g</i>."],
           ]),
@@ -234,7 +234,7 @@ export function monterPilote(root) {
         text: [`${M("k'(x)=3(x-1)^2", "k′(x) = 3(x − 1)²")}, donc <i>k</i>′(${ent(T.K3.a)}) = ${ent(T.K3.m)} ; le point (${ent(T.K3.a)} ; ${ent(T.K3.fa)}) est sur <i>y</i> = ${x_}.`, { t: `Reflétée dans <i>y</i> = ${x_}, la pente de cette tangente devient…`, fort: true }],
         pari: {
           ...BET([
-            [inv(T.K3.m), `Oui : le triangle a échangé ses côtés, avancer de ${ent(T.K3.m)} pour monter de 1.`],
+            [inv(T.K3.m), `Oui : le triangle a échangé ses côtés, avancer de ${ent(T.K3.m)} pour monter de 1.`, 1],
             [ent(T.K3.m), `Le triangle a échangé ses côtés : avancer de ${ent(T.K3.m)} pour monter de 1, et non l’inverse.`],
             [ent(-T.K3.m), "La reflétée monte encore : sa pente reste positive."],
           ]),
@@ -276,7 +276,7 @@ export function monterPilote(root) {
         text: [`${M("k'(x)=3(x-1)^2", "k′(x) = 3(x − 1)²")}, donc <i>k</i>′(${ent(T.K3.v)}) = ${ent(T.K3.mv)}. Le point (${ent(T.K3.v)} ; ${ent(T.K3.fv)}) est sur <i>y</i> = ${x_} : il est son propre reflet.`, { t: `Reflétée dans <i>y</i> = ${x_}, la tangente horizontale devient…`, fort: true }],
         pari: {
           ...BET([
-            ["verticale : <i>k</i>⁻¹ n’est pas dérivable en 1", "Oui : le miroir échange avancer et monter. Une droite qui avance sans monter devient une droite qui monte sans avancer."],
+            ["verticale : <i>k</i>⁻¹ n’est pas dérivable en 1", "Oui : le miroir échange avancer et monter. Une droite qui avance sans monter devient une droite qui monte sans avancer.", 1],
             ["horizontale : (<i>k</i>⁻¹)′(1) = 0", "Tu as gardé la tangente. Le miroir change sa direction : l’horizontale <i>y</i> = 1 devient la verticale <i>x</i> = 1."],
             ["deux demi-tangentes : un point anguleux en 1", "<i>k</i> est dérivable en 1 : sa courbe a une seule tangente, pas deux demi-tangentes. Son reflet aussi : une seule tangente, verticale."],
           ]),
@@ -401,7 +401,7 @@ export function monterPilote(root) {
         html: () => SAUT,
         pari: {
           ...BET([
-            ["en un <i>x</i> de ]2 ; 3[", `Oui : la courbe part de 0 en 1 et y revient en 3 ; elle cesse de descendre pour remonter vers ${fr(T.ROLLE.c, 2)}, et la tangente y est horizontale.`],
+            ["en un <i>x</i> de ]2 ; 3[", `Oui : la courbe part de 0 en 1 et y revient en 3 ; elle cesse de descendre pour remonter vers ${fr(T.ROLLE.c, 2)}, et la tangente y est horizontale.`, 1],
             ["en <i>x</i> = 2, au milieu des racines", `Le creux n’est pas au milieu : <i>P</i>′(2) = ${ent(T.ROLLE.pMil)}, la courbe descend encore en 2. Il est en (4 + √7)/3, vers ${fr(T.ROLLE.c, 2)}.`],
             ["en un <i>x</i> de ]1 ; 2[", `<i>P</i>′(2) = ${ent(T.ROLLE.pMil)} : en 2, la courbe descend encore. Le creux vient après 2.`],
           ]),
@@ -419,7 +419,7 @@ export function monterPilote(root) {
         text: [`<i>f</i>(${x_}) = |${x_}| est continue sur [−1 ; 1] et <i>f</i>(−1) = <i>f</i>(1).`, { t: `Sur ]−1 ; 1[, la dérivée de ${f_}…`, fort: true }],
         pari: {
           ...BET([
-            ["ne vaut jamais 0 : elle vaut −1 puis +1, et <i>f</i> n’est pas dérivable en 0", "Oui : au creux, deux demi-tangentes de pentes −1 et +1, et aucune n’est horizontale."],
+            ["ne vaut jamais 0 : elle vaut −1 puis +1, et <i>f</i> n’est pas dérivable en 0", "Oui : au creux, deux demi-tangentes de pentes −1 et +1, et aucune n’est horizontale.", 1],
             ["vaut 0 en <i>x</i> = 0, au creux du V, où la tangente est horizontale", "Au creux, deux demi-tangentes de pentes −1 et +1 : aucune n’est horizontale."],
             ["vaut 0 quelque part, puisque <i>f</i>(−1) = <i>f</i>(1)", "Les hauteurs égales ne suffisent pas : il manque la dérivabilité en 0."],
           ]),
@@ -448,7 +448,7 @@ export function monterPilote(root) {
         pari: {
           ...BET([
             [`en <i>x</i> = ${fracTxt(T.CORDE.mil)}, le milieu`, `Le contact est en ${fracTxt(T.CORDE.c)}, pas en ${fracTxt(T.CORDE.mil)} : rien n’impose le milieu.`],
-            [`en un <i>x</i> de ]${ent(T.CORDE.a)} ; ${fracTxt(T.CORDE.mil)}[`, `Oui : la pente de √${x_} décroît, elle vaut ${fracTxt(T.CORDE.m)} en ${fracTxt(T.CORDE.c)} = ${fr(T.CORDE.c, 2)}, avant le milieu.`],
+            [`en un <i>x</i> de ]${ent(T.CORDE.a)} ; ${fracTxt(T.CORDE.mil)}[`, `Oui : la pente de √${x_} décroît, elle vaut ${fracTxt(T.CORDE.m)} en ${fracTxt(T.CORDE.c)} = ${fr(T.CORDE.c, 2)}, avant le milieu.`, 1],
             [`en un <i>x</i> de ]${fracTxt(T.CORDE.mil)} ; ${ent(T.CORDE.b)}[`, `La pente de √${x_} décroît : elle vaut ${fracTxt(T.CORDE.m)} avant le milieu, en ${fracTxt(T.CORDE.c)} = ${fr(T.CORDE.c, 2)}.`],
           ]),
           reveal: [{ p: { par: 1 }, d: 1600 }, { p: { ct: 1, mil: 1 }, d: 600 }],
@@ -522,7 +522,7 @@ export function monterPilote(root) {
         cle: "contraction-pari", beat: 8, scene: "toile", set: ZZ({ cb: 1, diag: 1, k: 2, al: 1 }), d: 1, sujet: "kⁿ et la limite d’une suite contractante",
         text: [`À chaque pas, l’écart est au plus la moitié du précédent ; |<i>u</i><sub>0</sub> − ${ent(T.SUITE.al)}| = ${ent(T.SUITE.ecarts[0])}.`, { t: `Répétée dix fois, cette majoration garantit pour |<i>u</i><sub>${T.SUITE.n}</sub> − ${ent(T.SUITE.al)}| un écart…`, fort: true }],
         pari: {
-          ...BET([
+          sansMarque: "« au plus 1/512 » entraîne « au plus 1/10 » et « au plus 1 » : les trois options sont vraies, seule la première est la plus précise", ...BET([
             [`au plus ${inv(T.SUITE.den)}`, `Oui : dix fois divisé par 2, c’est divisé par 2<sup>${T.SUITE.n}</sup> = ${ent(T.SUITE.pow)} : ${ent(T.SUITE.ecarts[0])} × (½)<sup>${T.SUITE.n}</sup> = ${inv(T.SUITE.den)}.`],
             [`au plus ${inv(T.SUITE.leurreDen)}`, `Dix fois divisé par 2, c’est divisé par 2<sup>${T.SUITE.n}</sup> = ${ent(T.SUITE.pow)}, pas par ${ent(2 * T.SUITE.n)}.`],
             [`au plus ${ent(T.SUITE.un)}`, "La majoration se répète à chaque pas : regarde les barres."],

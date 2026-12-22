@@ -59,7 +59,7 @@ const BC = (o) => ({ jeu: "s24", doc: 3, mit: 0, cp: [], n: 0, ti: "", su: "", .
 const BARRAGE_REF = { nm: 1, sn: 1, e: 1, pomp: 1, H: 1, sens: 1, syn: 1, sk: 1, stock: 1, ph: 1, fuite: 0, chal: 0, cn: 0, o2: 1, r: 0.5, gly: 1 };
 const TI_BARRAGE = "Une mitochondrie, en coupe", SU_BARRAGE = "schéma : les zones sont nommées";
 
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const LB = (s) => s.replace(/ ([?:;!»])/g, " $1");
@@ -86,7 +86,7 @@ const STEPS = [
   pari: { label: "Je parie", reveal: [{ p: { n: 1 }, d: 2600 }, { p: { leg: "avec air : plus de levures, moins d’alcool" }, d: 300 }],
     apres: { html: "<b>Trois questions restent ouvertes : avec le même sucre, pourquoi plus de levures quand il y a de l’air ? Que fait l’air dans une cellule ? Sans air, de quoi vit la levure ?</b>" },
     ...BET([
-    ["plus de levures avec de l’air", "Tu avais vu juste : avec de l’air, les levures se multiplient davantage."],
+    ["plus de levures avec de l’air", "Tu avais vu juste : avec de l’air, les levures se multiplient davantage.", 1],
     ["autant dans les deux flacons", "Tu as cru que l’air ne change rien à la croissance. Avec de l’air, les levures se multiplient davantage."],
     ["plus de levures sans air", "Tu as cru que les levures prospèrent mieux sans air. C’est l’inverse : avec de l’air, elles se multiplient davantage."]]) } },
 
@@ -207,7 +207,7 @@ const STEPS = [
     { t: "Que deviennent la consommation d’O₂ et la production d’ATP ?", fort: true }],
   pari: { label: "Je parie", reveal: [{ p: { fuite: 1 }, d: 800 }, { p: { H: 0.25, syn: 0.2, stock: 0.4 }, d: 1500 }],
     ...BET([
-    ["O₂ consommé ; ATP en forte baisse", "C’est ce qui arrive. Regarde l’O₂ : il arrive toujours, les électrons tombent toujours. Mais les H⁺ repassent par la fuite, et la turbine ralentit."],
+    ["O₂ consommé ; ATP en forte baisse", "C’est ce qui arrive. Regarde l’O₂ : il arrive toujours, les électrons tombent toujours. Mais les H⁺ repassent par la fuite, et la turbine ralentit.", 1],
     ["O₂ non consommé ; ATP arrêté", "La chaîne ne s’arrête pas : rien ne bloque les électrons, et l’O₂ arrive toujours. Seul le retour des H⁺ change de chemin : l’ATP baisse."],
     ["O₂ consommé ; ATP en hausse", "L’O₂ est bien consommé, mais l’ATP baisse : les H⁺ qui passent par la fuite ne font pas tourner la turbine."]]),
     apres: { html: "La chaîne tourne, l’ATP manque." } } },
@@ -223,7 +223,7 @@ const STEPS = [
   pari: { label: "Je parie", reveal: [{ p: { cn: 1, pomp: 0 }, d: 900 }, { p: { H: 0 }, d: 1500 }, { p: { syn: 0, stock: 0, ph: 0 }, d: 1500 }],
     apres: { html: "L’ATP n’est pas une réserve : chaque molécule est refaite 1 000 à 1 500 fois par jour. Fiche : [[atp|ATP]]." },
     ...BET([
-    ["O₂ non consommé ; ATP de la cellule vite épuisé", "Tu avais vu juste : sans le complexe IV, les électrons ne passent plus, l’O₂ n’est plus consommé et l’ATP de la cellule s’épuise vite."],
+    ["O₂ non consommé ; ATP de la cellule vite épuisé", "Tu avais vu juste : sans le complexe IV, les électrons ne passent plus, l’O₂ n’est plus consommé et l’ATP de la cellule s’épuise vite.", 1],
     ["O₂ non consommé ; ATP de la cellule qui tient longtemps", "L’O₂ n’est plus consommé, mais l’ATP ne tient pas : il n’est pas une réserve, il est refait sans cesse."],
     ["O₂ consommé plus vite ; ATP de la cellule maintenu", "Les électrons s’arrêtent au complexe IV : l’O₂ n’est pas consommé plus vite, il n’est plus consommé du tout, et l’ATP s’épuise."]]) } },
 { cle: "pari-sans-o2", beat: 6, scene: "barrage", sujet: "la chaîne et la glycolyse quand l’O₂ manque",
@@ -232,7 +232,7 @@ const STEPS = [
   pari: { label: "Je parie", reveal: [{ p: { o2: 0, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0.3, syn: 0.2, r: 0, ph: 0, stock: 0 }, d: 2200 }, { p: { gly: 0 }, d: 300 }],
     apres: { html: "<b>Sans O₂, plus rien ne refait les R : la glycolyse s’arrête aussi.</b> Pourtant, la levure du bioréacteur continuait sans O₂. Comment ? La suite répond." },
     ...BET([
-    ["la chaîne s’arrête ; la glycolyse s’arrête, faute de R", "Tu avais vu juste : sans O₂, plus rien ne refait les R, et la glycolyse s’arrête faute de R."],
+    ["la chaîne s’arrête ; la glycolyse s’arrête, faute de R", "Tu avais vu juste : sans O₂, plus rien ne refait les R, et la glycolyse s’arrête faute de R.", 1],
     ["la chaîne s’arrête ; la glycolyse continue sans limite", "La glycolyse a besoin de R, qu’elle transforme en RH₂. Sans O₂, la chaîne ne refait plus de R : la glycolyse s’arrête."],
     ["la chaîne continue, avec l’oxygène du glucose ; la glycolyse aussi", "Cet oxygène est lié dans la molécule : il ne remplace pas le dioxygène. La chaîne s’arrête, et la glycolyse avec elle."]]) } },
 

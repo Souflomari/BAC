@@ -58,6 +58,7 @@ qu'on t'a attribué (`npx next build`, puis `npx next start -p <port>`). Un seul
 ```
 npx next build
 node scripts/pilotes-parcours.mjs --porte --pilote <nom>            # puis avec --ecran 390x844
+node --no-warnings scripts/pilotes-paris.mjs --porte --pilote <nom>   # chaque pari marque l'option vraie, ou écrit pourquoi pas
 node scripts/pilotes-fuites.mjs --porte --pilote <nom>              # plafond dans pilotes-fuites.plafonds.json, ne monte jamais
 node scripts/pilotes-regles.mjs --porte
 node scripts/pilotes-mouvement.mjs --porte --pilote <nom>         # animations jouées image par image : aucune erreur de page (NaN, élément retiré)

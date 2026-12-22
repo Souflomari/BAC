@@ -50,6 +50,11 @@ Trois façons de faire agir l'élève :
   un pari de prédiction : rien n'est noté, `reveal` lance l'expérience qui tranche. Avec une option
   `ok`, c'est une question : une erreur donne l'`indice` de l'option choisie et un second essai.
   `apres: { tex, html }` s'affiche une fois la question résolue.
+  Un pari porte **`vrai: true`** sur l'option que la leçon établit : après le choix, elle reçoit un ✓ (et
+  « la bonne réponse » pour un lecteur d'écran). Rien d'autre ne change : ni le journal, ni le bilan. Si la leçon
+  garde sa réponse pour plus loin (« Pari noté. »), `tranche: 'cle'` nomme l'étape qui la donne : la marque
+  attend que l'élève l'ait atteinte, et se voit quand il revient. Si aucune option, ou plusieurs, sont
+  défendables : pas de `vrai`, et la raison en une phrase dans `sansMarque`. `pilotes-paris.mjs --porte` le tient.
 - **`verifie`** : une question de compréhension, même forme qu'un `pari` à bonne réponse. C'est elle
   qu'on met dans l'étape `rappel` du milieu (règle A8).
 - **`deriv`** : `[{ tex, alt, r, p }]`, un calcul révélé ligne à ligne, chaque ligne avec sa raison
@@ -59,7 +64,7 @@ Trois façons de faire agir l'élève :
   toutes les lignes de `deriv` : l'élève lit le calcul avant d'y répondre.
 
 Les raccourcis des pilotes : `VF([[texte, juste?, retour, indice], …])` pour une question,
-`BET([[texte, retour], …])` pour un pari de prédiction.
+`BET([[texte, retour, vraie?], …])` pour un pari de prédiction.
 
 Dans un texte : `[[cle|mot]]` ouvre la fiche du mot ; `<i>x</i>` pour une variable ; l'espace devant
 `: ; ? !` est posée par le moteur.

@@ -55,7 +55,7 @@ scenesC(ctx,O,COPIES);
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Aux deux bouts',court:'Bornes'},{name:'Près de 1',court:'Près'},{name:'Très loin',court:'Loin'},{name:'Retour à l’énigme',court:'Retour'},{name:'ln d’une fonction',court:'ln u'},{name:'Une étude complète',court:'Étude'},{name:'Au bac',court:'Au bac'},{name:'Le logarithme décimal',court:'log'},{name:'Bilan',court:'Bilan'}
 ];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const PARI_NOTE='Pari noté. Regarde.';
@@ -87,7 +87,7 @@ const STEPS=[
 /* ===== 1. l'énigme ===== */
 {cle:'feuille-pari',beat:1,scene:'course',set:ZC(),d:1,sujet:'jusqu’où il faut aller pour atteindre une hauteur',
   text:[`Trace la courbe de ln sur une feuille, 1 cm par unité. À ${x_} = 10 cm, elle n’est qu’à ${fr(T.LN_10,1)} cm de l’axe, et sa pente 1/${x_} ne cesse de diminuer.`,'Tu prolonges l’axe vers la droite, autant qu’il faut.',{t:`La hauteur de ${T.H_PARI} cm, la courbe…`,fort:true}],
-  pari:BET([['l’atteint, à quelques mètres','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.'],['l’atteint, plus loin que la Lune','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.'],['ne l’atteint jamais, elle plafonne','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.']])},
+  pari:{ tranche: "sans-fin", ...BET([['l’atteint, à quelques mètres','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.'],['l’atteint, plus loin que la Lune','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.',1],['ne l’atteint jamais, elle plafonne','Pari noté. Choisis la hauteur : la scène dit jusqu’où aller.']]) }},
 {cle:'feuille-curseur',beat:1,scene:'course',set:ZC({h:T.H_CRANS[0],pt:1,lect:1}),d:1,ctl:'h',need:()=>!!(S.hOk||S.hMontre),needLabel:`Atteins ${T.H_PARI} cm`,sujet:'la distance qui donne une hauteur',
   text:['Choisis la hauteur visée avec le curseur : la scène dit jusqu’où il faut aller.','Deux questions restent ouvertes : monte-t-elle sans fin ? Et pourquoi si lentement, plus lentement que quoi ?']},
 
@@ -123,7 +123,7 @@ const STEPS=[
     apres:{tex:[["\\ln'(1)=1,\\quad\\ln 1=0\\ :\\quad y=1\\times(x-1)+0","ln′(1) = 1, ln 1 = 0 : y = 1 × (x − 1) + 0"]]}}},
 {cle:'position-pari',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',zm:1,tan:1,pt:1,lo:T.LO_FIN}),d:1,sujet:'la position de la courbe par rapport à sa tangente',
   text:[`Tu connais la pente de ln en chaque point : 1/${x_}.`,{t:'Près de (1 ; 0), puis loin, la courbe de ln est…',fort:true}],
-  pari:{...BET([['au-dessous de sa tangente',PARI_NOTE],['au-dessus de sa tangente',PARI_NOTE],['de part et d’autre, elle la traverse en 1',PARI_NOTE]]),
+  pari:{...BET([['au-dessous de sa tangente',PARI_NOTE,1],['au-dessus de sa tangente',PARI_NOTE],['de part et d’autre, elle la traverse en 1',PARI_NOTE]]),
     reveal:[{p:{cb:1},d:1200},{p:{zm:0},d:2400},{p:{note:1},d:500}],
     apres:{html:`Avant 1, la pente de ln dépasse 1 : en reculant vers la gauche, la courbe descend plus vite que la droite. Après 1, elle monte moins vite. Des deux côtés, elle reste dessous.`}}},
 {cle:'preuve-tangente',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',cb:1,tan:1,pt:1,ec:1,note:1,lo:T.LO_FIN}),d:1,sujet:'prouver ln x ≤ x − 1 par le signe de la dérivée',
@@ -152,14 +152,14 @@ const STEPS=[
     apres:{tex:[[`\\dfrac{\\ln(1+${k}x)}{x}=${k}\\times\\dfrac{\\ln(1+${k}x)}{${k}x}\\to${k}\\times1`,`ln(1 + ${k}x)/x = ${k} × ln(1 + ${k}x)/(${k}x) → ${k} × 1`]]}}}))(T.T_TROIS.lim)},
 {cle:'mercator',beat:3,scene:'etude',set:Z('merc',{tt:'t',zm:1,cb:1}),d:1,tag:'1668',sujet:'la série de Mercator et son premier terme',
   text:[`En 1668, Nicolaus Mercator écrit ln(1 + ${x_}) comme une somme sans fin de termes.`,{t:'Son premier terme est…',fort:true}],
-  pari:{...BET([[x_,'Pari noté. Regarde ce qu’il a écrit.'],[`ln ${x_}`,'Pari noté. Regarde ce qu’il a écrit.'],[`1 + ${x_}`,'Pari noté. Regarde ce qu’il a écrit.']]),
+  pari:{...BET([[x_,'Pari noté. Regarde ce qu’il a écrit.',1],[`ln ${x_}`,'Pari noté. Regarde ce qu’il a écrit.'],[`1 + ${x_}`,'Pari noté. Regarde ce qu’il a écrit.']]),
     reveal:[{p:{rv:1},d:900},{p:{tan:1},d:700,w:200},{p:{pt:1},d:600},{p:{lect:1},d:400}],
     apres:{html:`La tangente ${I('y')} = ${t_} − 1, lue en ${t_} = 1 + ${x_}, donne ${x_} : le premier terme de Mercator. C’est la limite ln(1 + ${x_})/${x_} → 1, écrite autrement.`}}},
 
 /* ===== 4. très loin ===== */
 {cle:'course-pari',beat:4,scene:'course',set:ZC({mode:'course'}),d:1,sujet:'ln x / x quand x grandit',
   text:[`ln ${x_} et ${x_} tendent tous deux vers +∞.`,{t:`Quand ${x_} tend vers +∞, ln ${x_} / ${x_}…`,fort:true}],
-  pari:{...BET([['tend vers 0','Pari noté. Regarde la course.'],['tend vers 1','Pari noté. Regarde la course.'],['tend vers +∞','Pari noté. Regarde la course.']]),
+  pari:{...BET([['tend vers 0','Pari noté. Regarde la course.',1],['tend vers 1','Pari noté. Regarde la course.'],['tend vers +∞','Pari noté. Regarde la course.']]),
     reveal:[{p:{col:1},d:300},{p:{lx:6},d:7000}],
     apres:{html:'Le calcul va le prouver.'}}},
 {cle:'course-preuve',beat:4,scene:'course',set:ZC({mode:'course',lx:6,col:1}),d:1,sujet:'prouver ln x / x → 0 en choisissant X',

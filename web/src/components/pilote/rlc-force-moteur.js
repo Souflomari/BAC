@@ -82,7 +82,7 @@ const ixTexte=s=>s
 const ix=s=>typeof s!=='string'?s:s.split(/(<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:ixTexte(p)).join('');
 
 // un pari : neutre à l'écran ; `juste` (3ᵉ case) ne sert qu'au profil de fin
-const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j,vrai:!!j}))});
 // une question : une bonne réponse ; chaque option fausse a son explication et son indice (second essai)
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>({t:ix(x),ok,fb:ix(fb),indice:ix(indice)}))});
 // un bouton « passer » : seulement si la question d'entrée est réussie du premier coup

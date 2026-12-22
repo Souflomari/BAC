@@ -76,7 +76,7 @@ const BEATS = [
   { name: "Le hasard des paires", court: "Hasard" }, { name: "Le crossing-over", court: "Crossing" }, { name: "La fécondation", court: "Rencontre" },
   { name: "Retour à l’énigme", court: "Retour" }, { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const NOTE_PARI = "Pari noté. La méiose va répondre, et tu le verras toi-même dans la figure.";
@@ -106,7 +106,7 @@ const STEPS = [
     { t: "Combien de chromosomes apporte le noyau du spermatozoïde ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { fcnt: 1 }, d: 2400 }], opts: [
     { t: `${A4.n2}, comme l’œuf entier`, fb: `Van Beneden en compte ${A4.n} dans chaque noyau : ${A4.n} et ${A4.n} font les ${A4.n2} de l’œuf. Avec ${A4.n2} chacun, l’œuf en aurait ${2 * A4.n2}.` },
-    { t: `${A4.n}`, fb: `Van Beneden en compte ${A4.n} dans chaque noyau : ${A4.n} et ${A4.n} font les ${A4.n2} de l’œuf.` },
+    { t: `${A4.n}`, fb: `Van Beneden en compte ${A4.n} dans chaque noyau : ${A4.n} et ${A4.n} font les ${A4.n2} de l’œuf.`, vrai: true },
     { t: "1", fb: `Van Beneden en compte ${A4.n} dans chaque noyau, pas 1 : ${A4.n} et ${A4.n} font les ${A4.n2} de l’œuf.` }] } },
 { cle: "doublement", beat: 1, scene: "meiose", set: { fcnt: 1, zyg: 0, dbl: 1 }, sujet: "la fécondation additionne",
   text: [`Imagine que chaque gamète apporte ${A4.n2} chromosomes, et que la fécondation réunisse les deux lots.`, { t: `Combien l’œuf aurait-il de chromosomes ?`, fort: true }],
@@ -143,8 +143,8 @@ const STEPS = [
     apres: { html: "Une cellule à 2<i>n</i> chromosomes, en paires, est [[diploide|diploïde]]. Une cellule à <i>n</i> chromosomes, un de chaque paire, est [[haploide|haploïde]]." } } },
 { cle: "quelle-moitie", beat: 2, scene: "meiose", set: { ...MEIOSE_0, kar: 1, esp: "ascaris4" },
   text: ["Dans une cellule, les chromosomes vont par paires : un chromosome du père, en rouge, et un de la mère.", "Un gamète reçoit un chromosome de chaque paire.", { t: "Lequel ?", fort: true }],
-  pari: { label: "Ton pari", apres: { html: "Deux frères nés des mêmes parents ne sont presque jamais identiques, sauf les vrais jumeaux. La leçon répond à deux questions : comment une cellule divise-t-elle exactement ses chromosomes par deux, et pourquoi chaque gamète est-il différent ?" },
-    ...BET([["toujours celui du père", NOTE_PARI], ["au hasard, paire par paire", NOTE_PARI], ["soit tous ceux du père, soit tous ceux de la mère", NOTE_PARI]]) } },
+  pari: { tranche: "retour-moitie", label: "Ton pari", apres: { html: "Deux frères nés des mêmes parents ne sont presque jamais identiques, sauf les vrais jumeaux. La leçon répond à deux questions : comment une cellule divise-t-elle exactement ses chromosomes par deux, et pourquoi chaque gamète est-il différent ?" },
+    ...BET([["toujours celui du père", NOTE_PARI], ["au hasard, paire par paire", NOTE_PARI, 1], ["soit tous ceux du père, soit tous ceux de la mère", NOTE_PARI]]) } },
 
 /* ===== 3. la première division ===== */
 { cle: "interphase", beat: 3, scene: "division", set: DV({ u: 0, rep: 0, cnt: 1 }), sujet: "l’ADN après la phase S",
@@ -164,7 +164,7 @@ const STEPS = [
   text: ["Les tétrades vont rejoindre la plaque équatoriale, au milieu de la cellule.", { t: "Comment les chromosomes vont-ils s’y placer ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { u: 2 }, d: 1800 }, { p: { mit: 1 }, d: 1300 }], opts: [
     { t: "un par un, alignés, comme en mitose", fb: "Ce serait vrai si la méiose était deux mitoses. En métaphase I, les paires se placent de part et d’autre de la plaque." },
-    { t: "par paires, un homologue de chaque côté de la plaque", fb: "Oui : en métaphase I, les paires se placent de part et d’autre de la plaque, un homologue de chaque côté. La mitose, à droite, les aligne un par un." },
+    { t: "par paires, un homologue de chaque côté de la plaque", fb: "Oui : en métaphase I, les paires se placent de part et d’autre de la plaque, un homologue de chaque côté. La mitose, à droite, les aligne un par un.", vrai: true },
     { t: "en désordre", fb: "Pas de désordre : sur la plaque, les chromosomes sont par paires en métaphase I. La mitose, à droite, les aligne un par un." }] } },
 { cle: "anaphase1", beat: 3, scene: "division", set: DV({ u: 2 }), sujet: "ce que sépare l’anaphase I",
   text: ["Les paires sont sur la plaque.", { t: "Que va séparer l’anaphase I ?", fort: true }],
@@ -228,7 +228,7 @@ const STEPS = [
     { t: "Dans cette orientation, les deux chromosomes du père partent du même côté.", a: 0 },
     { t: `Ils arrivent dans les mêmes cellules : ${G_SANS.length} types de gamètes seulement, ${G_SANS.join(" et ")}.`, a: 1 },
     { t: "Retourne en pensée la petite paire : quels gamètes sortent ?", a: 1, fort: true }],
-  pari: { label: "Ton pari", ...BET([[`${typesDe(1, 0, 1).join(" et ")}`, NOTE_PARI_O], ["encore " + G_SANS.join(" et ") + " : les chromosomes d’un même parent restent ensemble", NOTE_PARI_O], ["les quatre types à la fois", NOTE_PARI_O]]) } },
+  pari: { tranche: "une-cellule", label: "Ton pari", ...BET([[`${typesDe(1, 0, 1).join(" et ")}`, NOTE_PARI_O, 1], ["encore " + G_SANS.join(" et ") + " : les chromosomes d’un même parent restent ensemble", NOTE_PARI_O], ["les quatre types à la fois", NOTE_PARI_O]]) } },
 { cle: "orientation", beat: 5, scene: "division", tag: "1903 · Sutton", set: DV({ u: 2, al: 1, cmp: 1 }), ctl: "orient", need: () => S.mTypes.size >= 4, needLabel: "Retourne la petite paire", sujet: "l’orientation des paires",
   text: () => [{ 1: "Tu avais parié sur le hasard, paire par paire.", 0: "Tu avais parié sur « toujours celui du père ». Voyons ce que fait la petite paire.", 2: "Tu avais parié sur « tout le père ou toute la mère ». Voyons ce que fait la petite paire." }[ctx.rep("quelle-moitie")] || "Voyons ce que fait la petite paire.",
     "1903 : Sutton parie que la position de chaque paire sur la plaque est due au hasard.", "À toi de tester : retourne la petite paire, puis regarde les gamètes."] },
@@ -241,7 +241,7 @@ const STEPS = [
 { cle: "deux-paires", beat: 5, scene: "table", set: { rows: 2, vis: 2, pr: 1, prv: 1, cpl: 0, cv: 0, big: 0, cro: 0 },
   text: ["Avec ces 2 paires, chez un individu entier, des milliers de cellules font leur méiose.", { t: `Dans quelles proportions sortent les ${types(2)} types de gamètes ?`, fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { prv: 2 }, d: 600 }], opts: [
-    { t: `1/${types(2)} chacun`, fb: `Oui : chaque paire s’oriente au hasard, de deux façons également probables. Les ${types(2)} types sortent à égalité, 1 sur ${types(2)}.` },
+    { t: `1/${types(2)} chacun`, fb: `Oui : chaque paire s’oriente au hasard, de deux façons également probables. Les ${types(2)} types sortent à égalité, 1 sur ${types(2)}.`, vrai: true },
     { t: `surtout ${G_SANS[0]} et ${G_SANS[1]} : les chromosomes d’un même parent restent ensemble`, fb: `Tu as supposé que les gamètes gardent les chromosomes d’un même parent. Chaque orientation est aussi probable : chaque type sort 1 fois sur ${types(2)}.` },
     { t: "au hasard, sans proportion fixe", fb: `Le hasard a une règle : les deux orientations de chaque paire sont aussi probables. Chaque type sort 1 fois sur ${types(2)}.` }] } },
 { cle: "trois-paires", beat: 5, scene: "table", set: { rows: 3, vis: 2, pr: 0, prv: 0, cpl: 0 }, sujet: "la règle 2ⁿ",
@@ -351,7 +351,7 @@ const STEPS = [
     "Questions : 1. nomme les phases ; 2. situe les cellules sur la courbe ; 3. montre que les gamètes sont haploïdes et différents (barème indicatif : 0,75, 0,75, 1).",
     { t: "Quel est ton premier geste ?", fort: true }],
   pari: { label: "Premier geste ?", reveal: [{ p: { e1: 1 }, d: 1800 }], opts: [
-    { t: "Décrire chaque cellule : paires, chromatides, plaque", fb: "C’est le bon réflexe : trois observations décident de la phase, le nombre, les paires et les chromatides." },
+    { t: "Décrire chaque cellule : paires, chromatides, plaque", fb: "C’est le bon réflexe : trois observations décident de la phase, le nombre, les paires et les chromatides.", vrai: true },
     { t: "Nommer d’abord les phases dans l’ordre du cours", fb: "Réciter le cours ne répond pas à la question : il faut exploiter le document. Compte d’abord ce que montre chaque cellule." },
     { t: "Lire d’abord la courbe, puis les cellules", fb: "La courbe ne distingue pas les phases d’une même division ; les cellules, si. Commence par elles." }] } },
 { cle: "bac-phases", beat: 9, scene: "bac", set: { doc: 1, e1: 1, foc: 1 }, ctl: "lignes", sujet: "nommer une phase et la justifier",

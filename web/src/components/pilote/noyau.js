@@ -28,6 +28,12 @@
  *                // durées, des pourcentages). Une première erreur donne l'`indice`
  *                // de l'option choisie (l'erreur nommée, sans la réponse) et un
  *                // second essai ; la réponse vient après. Un pari n'est jamais noté.
+ *                // Un pari (aucune option `ok`) porte `vrai: true` sur l'option que la leçon
+ *                // établit : elle est marquée d'un ✓ après le choix, sans rien changer à la note,
+ *                // au journal ni au bilan. `tranche: 'cle'` : la leçon garde sa réponse pour cette
+ *                // étape plus loin ; la marque attend que l'élève l'ait atteinte. Si aucune option,
+ *                // ou plusieurs, sont défendables : pas de `vrai`, et la raison dans `sansMarque`
+ *                // (tenu par scripts/pilotes-paris.mjs).
  *     ctl, need, html, say }
  * Dans le texte, [[cle|mot affiché]] ouvre la fiche du mot `cle`.
  */
@@ -133,7 +139,7 @@ function scene(id,def){const g=E('g',{class:'scene'});g.style.opacity=0;const s=
 /* état de l'élève : réponses (par clé d'étape), lignes vues, étapes vues */
 const NOM=root.dataset.pilote||'lecon';
 const S={ans:{},first:{},lignes:{},vu:{},essais:{},refait:{}};
-let STEPS=[],cur=-1;
+let STEPS=[],cur=-1,loin=0; // loin : l'étape la plus avancée déjà atteinte
 const parCle={};
 const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,svgPt,scene,scenes,hooks,S,
   stop:()=>{run++;},
@@ -204,7 +210,7 @@ function go(i){
   let fresh=false;
   if(curScene!==sc){if(curScene){curScene.g.style.opacity=0;curScene.g.setAttribute('class','scene');}sc.p={...st.base};sc.render();sc.g.style.opacity=1;sc.g.setAttribute('class','scene on');curScene=sc;fresh=true;}
   if(i!==cur)journal({type:'lecon_etape',notion:NOM,cle:st.k,index:i+1,total:STEPS.length});
-  cur=i;tVue=performance.now();renderPanel(st);updateChrome(st);
+  cur=i;loin=Math.max(loin,i);tVue=performance.now();renderPanel(st);updateChrome(st);
   animate(sc,st,my,fresh);speak(st);
 }
 
@@ -291,11 +297,14 @@ function refaireHTML(){const R=ratees();if(!R.length)return '';
     :n<R.length?`Encore ${n} à retrouver sans aide.`
     :`${pl?`${R.length} questions t’ont échappé`:'Une question t’a échappé'} au premier essai. ${pl?'Refais-les':'Refais-la'} maintenant, sans relire la réponse.`;
   return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p><ul>${R.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet||BEATS[x.beat].name)}</li>`).join('')}</ul>${n?`<button type="button" class="refaire-go">${n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:''}</section>`;}
+// l'option vraie d'un pari se montre après le choix ; si la leçon garde sa réponse pour plus loin (`tranche`),
+// seulement quand l'élève a atteint cette étape
+function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&(!P.tranche||loin>=parCle[P.tranche].id);}
 function pariHTML(st){const P=st.pari,a=S.ans[st.k],q=isQuiz(P),ess=S.essais[st.k]||[],fini=resolu(st);
   const essai=q&&!fini&&ess.length===1?'<span class="pari-essai">second essai</span>':'';
   return `<div class="pari${P.kind==='verifie'?' verifie':''}${fini&&a!=null?' fini':''}${attend(st)?' attend':''}"><div class="pari-k"><span>${P.label||(q?'Réponds':'Ton pari')}${aRefaire(st)?` · à refaire, ${file.i+1} sur ${file.q.length}`:''}</span>${essai}</div><div class="opts">${P.ordre.map((j,pos)=>{const o=P.opts[j];let c='opt',m='',dit='';
     if(q){if(fini&&o.ok){c+=' ok';m='✓';dit='bonne réponse';}else if(ess.includes(j)){c+=' ko';m='✗';dit='ta réponse, fausse';}else if(fini)c+=' off';}
-    else if(a!=null){if(a===j){c+=' sel';dit='ton choix';}else c+=' off';}
+    else if(a!=null){const v=!!o.vrai&&marqueVisible(st);if(a===j){c+=' sel';dit='ton choix';}else if(!v)c+=' off';if(v){c+=' vrai';m='✓';dit=dit?'ton choix, la bonne réponse':'la bonne réponse';}}
     const inerte=(!q&&a!=null)||(q&&!fini&&ess.includes(j));
     return `<button type="button" class="${c}" data-j="${j}"${inerte?' disabled':''}><kbd>${pos+1}</kbd><span>${tyP(o.t)}</span>${m?`<b class="marque" aria-hidden="true">${m}</b>`:''}${dit?`<span class="vh"> (${dit})</span>`:''}</button>`;}).join('')}</div></div>`;}
 function wireOpts(st){root.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>choose(st,+b.dataset.j)));}
@@ -343,7 +352,7 @@ function ligneSuivante(st){
   say(plain((x.alt||x.tex)+'. '+(x.r||'')));
   updateNav();return true;
 }
-function reset(){file=null;S.refait={};S.ans={};S.first={};S.lignes={};S.vu={};S.essais={};STEPS.forEach(st=>st.pari&&melanger(st.pari));L.reset&&L.reset();oublier();}
+function reset(){file=null;loin=0;S.refait={};S.ans={};S.first={};S.lignes={};S.vu={};S.essais={};STEPS.forEach(st=>st.pari&&melanger(st.pari));L.reset&&L.reset();oublier();}
 // « Suivant » pendant que des phrases attendent encore leur image : on termine l'animation (tout le
 // texte apparaît) au lieu de changer d'étape — l'élève ne saute jamais une phrase sans la voir
 function finir(st){if(!root.querySelector('#body .say.later'))return false;run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};sc.render();hooks.frame&&hooks.frame();montrerPhrases(Infinity);S.vu[st.k]=true;planDegonfle();return true;}
@@ -380,7 +389,7 @@ function memoriser(){try{localStorage.setItem(CLE_REPRISE,JSON.stringify({sig:si
 function oublier(){try{localStorage.removeItem(CLE_REPRISE);}catch{/* idem */}}
 function reprise(){try{const m=JSON.parse(localStorage.getItem(CLE_REPRISE)||'null');
   if(!m||m.sig!==signature()||!(m.cur>0)||m.cur>=STEPS.length-1)return 0;
-  Object.assign(S.ans,m.ans);Object.assign(S.first,m.first);Object.assign(S.essais,m.essais);return m.cur;}catch{return 0;}}
+  Object.assign(S.ans,m.ans);Object.assign(S.first,m.first);Object.assign(S.essais,m.essais);loin=STEPS.reduce((n,x)=>S.ans[x.k]!=null?Math.max(n,x.id):n,m.cur);return m.cur;}catch{return 0;}}
 function updateChrome(st){
   memoriser();
   BEATS.forEach((b,k)=>{const steps=STEPS.filter(s=>s.beat===k),f=steps[0].id,done=clamp((cur-f+1)/steps.length,0,1);beatEls[k].querySelector('b').style.width=(done*100)+'%';beatEls[k].classList.toggle('on',k===st.beat);if(k===st.beat)beatEls[k].setAttribute('aria-current','step');else beatEls[k].removeAttribute('aria-current');});

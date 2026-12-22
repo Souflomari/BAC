@@ -56,7 +56,7 @@ scenesC(ctx,O,PIEGES);
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Où vivent ces nombres',court:'Lieu'},{name:'Calculer',court:'Calcul'},{name:'Le conjugué',court:'Miroir'},{name:'Le module et la distance',court:'Module'},{name:'Le second degré',court:'Racines'},{name:'Filière SM : coefficients complexes',court:'SM'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Bilan',court:'Bilan'}
 ];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const PARI_CX='Pari noté. Regarde la courbe. La réponse à ton pari viendra à la fin de la leçon.';
@@ -91,8 +91,8 @@ const STEPS=[
   html:()=>`<div class="dit"><p class="say" data-a="-1">${ty(`Dans ℝ, −${T.CARDAN_MOINS} n’a pas de racine carrée : cette expression n’a pas de sens. Tu n’as pas à connaître cette formule.`)}</p></div>`},
 {cle:'fausse',beat:1,scene:'cardan',set:{cb:0,x4:1,form:1,trois:0,quatre:0},sujet:'une formule qui passe par √−121',
   text:[`La formule fait apparaître √−${T.CARDAN_MOINS}, qui n’est pas un réel. Pourtant ${T.X4} est solution.`,{t:'Alors, cette formule…',fort:true}],
-  pari:{...BET([
-    [`donne ${T.X4}, si l’on accepte de calculer avec √−${T.CARDAN_MOINS}`,PARI_CX],
+  pari:{tranche: "retour-pourquoi", ...BET([
+    [`donne ${T.X4}, si l’on accepte de calculer avec √−${T.CARDAN_MOINS}`,PARI_CX,1],
     ['est fausse pour cette équation',PARI_CX],
     ['désigne une autre solution, qui n’est pas réelle',PARI_CX]]),
     reveal:[{p:{cb:1},d:1700},{p:{trois:1},d:900}],

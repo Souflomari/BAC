@@ -91,7 +91,7 @@ export function monterPilote(root) {
       { name: "Programme SM", court: "SM" },
       { name: "Bilan", court: "Bilan" },
     ];
-    const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+    const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
     // une question : [texte, juste ?, explication, indice (pour une option fausse)]
     const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
     // un `apres` dont le texte dépend du pari : lu au moment où la réponse est résolue
@@ -126,7 +126,7 @@ export function monterPilote(root) {
           ...BET([
             ["ne se calcule pas : on ne peut que l’estimer, à l’œil, entre deux figures", "Pari noté. Regarde de l’autre côté de la courbe."],
             ["se calcule seulement de façon approchée, en la découpant en rectangles", "Pari noté. Regarde de l’autre côté de la courbe."],
-            ["se calcule exactement, en passant par une autre région", "Pari noté. Regarde de l’autre côté de la courbe."],
+            ["se calcule exactement, en passant par une autre région", "Pari noté. Regarde de l’autre côté de la courbe.", 1],
           ]),
           reveal: [
             { p: { mir: 1 }, d: 900 },
@@ -171,7 +171,7 @@ export function monterPilote(root) {
           ...BET([
             [`vaut (1 + e)/2 ≈ ${fr(T.XEX.trapBande, 2)} : un trapèze de hauteurs 1 et e`, "Pari noté. Regarde la bande descendre."],
             [`vaut √e ≈ ${fr(T.XEX.milBande, 2)} : un rectangle à la hauteur du milieu, e<sup>1/2</sup>`, "Pari noté. Regarde la bande descendre."],
-            [`vaut e − 1 ≈ ${fr(T.XEX.bande, 2)} : la région sous e<sup>${x_}</sup>, de même hauteur partout`, "Pari noté. Regarde la bande descendre."],
+            [`vaut e − 1 ≈ ${fr(T.XEX.bande, 2)} : la région sous e<sup>${x_}</sup>, de même hauteur partout`, "Pari noté. Regarde la bande descendre.", 1],
           ]),
           reveal: [{ p: { mv: 1, ex: 1, lb1: 1 }, d: 1800 }, { p: { mv: 0, ex: 0, lb1: 0, lb2: 1 }, d: 1300, w: 700 }],
           apres: APRES(null, (rep) => {
@@ -212,7 +212,7 @@ export function monterPilote(root) {
         pari: {
           ...BET([
             ["donne 1, aussi vite", "Pari noté. Regarde ce qui reste à intégrer."],
-            ["donne 1, par une intégrale plus difficile", "Pari noté. Regarde ce qui reste à intégrer."],
+            ["donne 1, par une intégrale plus difficile", "Pari noté. Regarde ce qui reste à intégrer.", 1],
             ["donne un autre nombre que 1", "Pari noté. Regarde ce qui reste à intégrer."],
           ]),
           reveal: [{ p: { top: 1 }, d: 1100 }, { p: { band: 1, lT: 1, lb2: 1 }, d: 800 }, { p: { lD: 1 }, d: 500 }],
@@ -322,7 +322,7 @@ export function monterPilote(root) {
           ...BET([
             ["ne s’encadre pas non plus", "Pari noté. Regarde."],
             [`vaut ${ent(T.ENC.corde)}, le trapèze sous la corde`, "Pari noté. Regarde."],
-            ["se coince entre deux rectangles", "Pari noté. Regarde."],
+            ["se coince entre deux rectangles", "Pari noté. Regarde.", 1],
           ]),
           reveal: [{ p: { rm: 1 }, d: 900 }, { p: { rM: 1 }, d: 900, w: 200 }],
           apres: APRES(
@@ -368,7 +368,7 @@ export function monterPilote(root) {
         text: ["La région tourne d’un tour complet autour de l’axe des abscisses : elle engendre un solide. Coupe-le en x, perpendiculairement à l’axe.", { t: "La coupe est…", fort: true }],
         pari: {
           ...BET([
-            [`un disque plein, de rayon ${f_}(${x_})`, "Pari noté. Regarde le segment tourner."],
+            [`un disque plein, de rayon ${f_}(${x_})`, "Pari noté. Regarde le segment tourner.", 1],
             [`un cercle de rayon ${f_}(${x_}), sans intérieur`, "Pari noté. Regarde le segment tourner."],
             [`un segment, de longueur ${f_}(${x_})`, "Pari noté. Regarde le segment tourner."],
           ]),
@@ -406,7 +406,7 @@ export function monterPilote(root) {
           ...BET([
             [`les ${fracTxt(T.ARCHE.rapport)} : comme l’arche dans son rectangle`, "Pari noté. Regarde son calcul."],
             [`plus des ${fracTxt(T.ARCHE.rapport)} : en tournant, tout grossit, le haut davantage`, "Pari noté. Regarde son calcul."],
-            [`moins des ${fracTxt(T.ARCHE.rapport)} : les bouts, bas, comptent moins une fois au carré`, "Pari noté. Regarde son calcul."],
+            [`moins des ${fracTxt(T.ARCHE.rapport)} : les bouts, bas, comptent moins une fois au carré`, "Pari noté. Regarde son calcul.", 1],
           ]),
           reveal: [{ p: { cyl: 1 }, d: 1000 }],
           apres: {

@@ -161,9 +161,9 @@ const STEPS=[
     {t:'Chez certains malades, il se déforme en faucille quand l’oxygène manque : c’est la [[drepanocytose|drépanocytose]].',a:0},
     {t:'Rigide, il bouche les petits vaisseaux (douleurs) et il est détruit trop vite ([[anemie|anémie]]).',a:0},
     {t:'D’après toi, où est la cause ?',a:0}],
-  pari:{label:'Ton pari',opts:[
+  pari:{tranche: "pauling", label:'Ton pari',opts:[
     {t:'Dans sa membrane',fb:'Bonne piste à tester. Le chimiste Linus Pauling, en 1949, parie plutôt sur ce qui remplit le globule : l’hémoglobine. La suite dira qui a raison.'},
-    {t:'Dans l’hémoglobine qui le remplit',fb:'C’est aussi le pari du chimiste Linus Pauling, en 1949. La suite le vérifie.'},
+    {t:'Dans l’hémoglobine qui le remplit',fb:'C’est aussi le pari du chimiste Linus Pauling, en 1949. La suite le vérifie.',vrai:true},
     {t:'Dans le sang, pauvre en oxygène',fb:'Le manque d’oxygène déclenche la déformation, mais les globules normaux le supportent. Linus Pauling, en 1949, parie sur l’hémoglobine. La suite le vérifie.'}]}},
 {cle:'pauling',beat:1,scene:'drep',tag:'1949 · Pauling',set:{cell:0,gl:1,gel:0},seq:[{p:{gel:1},d:3400,w:900}],
   text:['Réponse : la cause est bien dans l’hémoglobine. Pauling le montre par une [[electrophorese|électrophorèse]].',
@@ -173,7 +173,7 @@ const STEPS=[
   text:['Vernon Ingram compare alors les deux hémoglobines, morceau par morceau.','Que va-t-il trouver ?'],
   pari:{label:'Ton pari',reveal:[{p:{six:1},d:900}],apres:{html:'Glu porte une charge négative, Val n’en porte pas : l’HbS est moins négative. Voilà pourquoi elle avance moins loin vers le pôle +.'},opts:[
     {t:'Des chaînes entièrement différentes',fb:'Non : un seul acide aminé diffère. Chez les malades, une valine (Val) remplace un acide glutamique (Glu).'},
-    {t:'Un seul acide aminé différent',fb:'Oui, un seul : chez les malades, une valine (Val) remplace un acide glutamique (Glu).'},
+    {t:'Un seul acide aminé différent',fb:'Oui, un seul : chez les malades, une valine (Val) remplace un acide glutamique (Glu).',vrai:true},
     {t:'Un acide aminé en plus',fb:'Non : rien en plus. Un seul acide aminé diffère : une valine (Val) remplace un acide glutamique (Glu).'}]}},
 {cle:'v-enigme',beat:1,scene:'drep',
   text:['Ingram a donc trouvé une hémoglobine qui diffère par un seul acide aminé (on saura ensuite : dans la chaîne β).','Où faut-il chercher la cause de cette différence ?'],
@@ -184,7 +184,7 @@ const STEPS=[
 {cle:'gene-chr',beat:1,scene:'drep',set:{chainV:0,chain:0,six:0,grid:0},seq:[{p:{grid:1},d:3000,w:400}],
   text:[{t:`Le gène HBB est fait d’ADN. Sa [[partie-codante|partie codante]] compte ${CDS.length} « lettres » A, T, G, C.`,a:0},
     'Un seul acide aminé a changé. Combien de lettres du gène ont changé ?'],
-  pari:{label:'Ton pari',opts:[{t:'Une seule lettre',fb:NOTE_PARI},{t:'Quelques lettres',fb:NOTE_PARI},{t:'Des dizaines de lettres',fb:NOTE_PARI}]}},
+  pari:{tranche: "faux-sens", label:'Ton pari',opts:[{t:'Une seule lettre',fb:NOTE_PARI,vrai:true},{t:'Quelques lettres',fb:NOTE_PARI},{t:'Des dizaines de lettres',fb:NOTE_PARI}]}},
 
 /* ===== 2. le messager ===== */
 {cle:'noyau',beat:2,scene:'cell',set:{on:0,cyto:0,ribo:0,q:0,msg:0,names:0,reste:0},seq:[{p:{on:1},d:1300,w:200},{p:{cyto:1,ribo:1},d:1600,w:500},{p:{q:1},d:700,w:500}],
@@ -196,7 +196,7 @@ const STEPS=[
   text:['Comment l’information du gène arrive-t-elle jusqu’aux ribosomes ?'],
   pari:{label:'Ton pari',reveal:[{p:{q:0,msg:1,reste:1},d:2400}],opts:[
     {t:'L’ADN sort du noyau',fb:'Non : l’ADN reste dans le noyau. C’est une copie du gène, faite d’[[arn|ARN]], qui sort par un pore (un petit trou de l’enveloppe du noyau) : l’[[arnm|ARN messager]] (ARNm).'},
-    {t:'Une copie du gène sort du noyau',fb:'Oui : une copie du gène, faite d’[[arn|ARN]], sort par un pore, un petit trou de l’enveloppe du noyau. C’est l’[[arnm|ARN messager]] (ARNm). L’ADN, lui, reste dans le noyau.'},
+    {t:'Une copie du gène sort du noyau',fb:'Oui : une copie du gène, faite d’[[arn|ARN]], sort par un pore, un petit trou de l’enveloppe du noyau. C’est l’[[arnm|ARN messager]] (ARNm). L’ADN, lui, reste dans le noyau.',vrai:true},
     {t:'Les ribosomes entrent dans le noyau',fb:'Non : les ribosomes restent dans le cytoplasme, et l’ADN dans le noyau. C’est une copie du gène, faite d’[[arn|ARN]], qui sort par un pore (un petit trou de l’enveloppe du noyau) : l’[[arnm|ARN messager]] (ARNm).'}]}},
 {cle:'deux-etapes',beat:2,scene:'cell',set:{q:0,msg:1,reste:1},seq:[{p:{names:1},d:1300,w:300},{p:{names:2},d:1300,w:500}],
   text:['Le chemin a donc deux étapes, et le bac attend ces deux mots exacts.',
@@ -279,7 +279,7 @@ const STEPS=[
     {t:'Ils le donnent à un extrait de bactéries. Que fabrique-t-il ?',a:0}],
   pari:{label:'Ton pari',reveal:[{p:{pf:1},d:1800}],opts:[
     {t:'Rien : ce n’est pas un vrai gène',fb:`Il a pourtant fabriqué une chaîne faite seulement de ${NOM[CODE.UUU]}. UUU signifie donc ${AA3[CODE.UUU]} : le premier mot du code est lu, le 27 mai 1961.`},
-    {t:'Une chaîne d’un seul acide aminé',fb:`Oui : une chaîne faite seulement de ${NOM[CODE.UUU]}, ${AA3[CODE.UUU]} – ${AA3[CODE.UUU]} – ${AA3[CODE.UUU]}… UUU signifie donc ${AA3[CODE.UUU]}. Le premier mot du code est lu, le 27 mai 1961.`},
+    {t:'Une chaîne d’un seul acide aminé',fb:`Oui : une chaîne faite seulement de ${NOM[CODE.UUU]}, ${AA3[CODE.UUU]} – ${AA3[CODE.UUU]} – ${AA3[CODE.UUU]}… UUU signifie donc ${AA3[CODE.UUU]}. Le premier mot du code est lu, le 27 mai 1961.`,vrai:true},
     {t:'Une protéine au hasard',fb:`Pas au hasard : une chaîne faite seulement de ${NOM[CODE.UUU]}. UUU signifie donc ${AA3[CODE.UUU]} : le premier mot du code est lu.`}]}},
 {cle:'lire-table',beat:4,scene:'code',set:{pu:0,pf:0,sel:'···',hi:''},seq:[{p:{tab:1},d:1500,w:300},{p:{sel:GUG[0]+'··'},d:10,w:900},{p:{sel:GUG[0]+GUG[1]+'·'},d:10,w:1700},{p:{sel:GUG},d:10,w:1700}],
   text:['En 1966, les 64 codons sont lus. Voici le tableau du [[code|code génétique]], le même chez presque tous les êtres vivants.',
@@ -316,7 +316,7 @@ const STEPS=[
   text:['Le ribosome va assembler une chaîne d’acides aminés.','Ces acides aminés, d’où viennent-ils ?'],
   pari:{label:'Ton pari',apres:{html:'Reste à les amener dans le bon ordre : c’est le rôle d’interprètes, les ARN de transfert.'},opts:[
     {t:'Le ribosome les fabrique',fb:'C’est une idée fausse très courante. Le ribosome ne fabrique aucun acide aminé : il les relie. Ils sont déjà là, libres dans le cytoplasme.'},
-    {t:'Ils sont déjà dans le cytoplasme',fb:'Oui : ils sont libres dans le cytoplasme, apportés par l’alimentation ou fabriqués par la cellule. Le ribosome, lui, ne fait que les relier.'},
+    {t:'Ils sont déjà dans le cytoplasme',fb:'Oui : ils sont libres dans le cytoplasme, apportés par l’alimentation ou fabriqués par la cellule. Le ribosome, lui, ne fait que les relier.',vrai:true},
     {t:'L’ARNm les apporte',fb:'L’ARNm n’apporte que le message. Les acides aminés sont libres dans le cytoplasme ; le ribosome ne fait que les relier.'}]}},
 {cle:'arnt',beat:5,scene:'transl',set:{lab:0},seq:[{p:{k:1},d:1900,w:300},{p:{lab:1},d:700,w:400}],
   text:['Voici l’interprète : l’[[arnt|ARN de transfert]] (ARNt).',
@@ -351,7 +351,7 @@ const STEPS=[
     'Une [[mutation]] change la séquence des nucléotides de l’ADN. D’où vient-elle ?'],
   pari:{label:'Ton pari',apres:{html:'Chaque version d’un gène, normale ou mutée, s’appelle un [[allele|allèle]].'},opts:[
     {t:'D’un besoin de l’organisme',fb:'C’est une idée fausse répandue. La mutation arrive par hasard (erreur de copie de l’ADN, rayons UV…) ; ses effets viennent après : utiles, nuls ou nuisibles.'},
-    {t:'Du hasard',fb:'Oui : une erreur quand l’ADN est copié avant une division, ou un agent comme les rayons UV. L’organisme ne la « choisit » pas.'},
+    {t:'Du hasard',fb:'Oui : une erreur quand l’ADN est copié avant une division, ou un agent comme les rayons UV. L’organisme ne la « choisit » pas.',vrai:true},
     {t:'De la maladie',fb:'C’est l’inverse : la mutation vient d’abord, par hasard (erreur de copie de l’ADN, rayons UV…). Parfois, elle cause ensuite une maladie.'}]}},
 {cle:'atelier',beat:6,scene:'atelier',set:{mut:'',sel:W0,prot:1,ver:1,sh:1},ctl:'atelier',
   text:['Voici l’allèle normal, à partir du triplet de Val. Comme au bac, on compte les triplets depuis le premier montré.',
@@ -365,7 +365,7 @@ const STEPS=[
 {cle:'silencieuse',beat:6,scene:'atelier',set:{mut:'',sel:C6+2,sh:1,ver:0,prot:0},
   text:[`Autre essai : le dernier ${G6[2]} de ${sq(G6)} devient ${G6A[2]}.`,`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(G6A))}. Que devient la protéine ?`],
   pari:{label:'Ton pari',reveal:[{p:{mut:SIL,ver:1,prot:1},d:600}],apres:{html:'Une mutation n’est donc pas toujours une maladie : celle-ci ne change rien à la protéine.'},opts:[
-    {t:'Rien ne change',fb:`Oui : ${toARN(G6A)} désigne aussi ${AA3[A_SIL.aM]}. Le code est redondant. Mutation [[silencieuse|silencieuse]] : l’allèle change, la protéine non.`},
+    {t:'Rien ne change',fb:`Oui : ${toARN(G6A)} désigne aussi ${AA3[A_SIL.aM]}. Le code est redondant. Mutation [[silencieuse|silencieuse]] : l’allèle change, la protéine non.`,vrai:true},
     {t:'Un acide aminé change',fb:`Regarde le tableau : ${toARN(G6A)} désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. La protéine ne change pas : mutation [[silencieuse|silencieuse]].`},
     {t:'La chaîne s’arrête',fb:`${toARN(G6A)} n’est pas un codon stop : il désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. Mutation [[silencieuse|silencieuse]] : la protéine ne change pas.`}]}},
 {cle:'non-sens',beat:6,scene:'atelier',set:{mut:'',sel:C6,sh:1,ver:0,prot:0},
@@ -373,12 +373,12 @@ const STEPS=[
   pari:{label:'Ton pari',reveal:[{p:{mut:NS6,ver:1,prot:1},d:600}],opts:[
     {t:'Un acide aminé change',fb:`${toARN(A_NS6.cM)} ne désigne aucun acide aminé : c’est un codon stop. La chaîne s’arrête après ${A_NS6.len} acides aminés : mutation [[non-sens|non-sens]].`},
     {t:'Rien ne change',fb:`Ce serait vrai si ${toARN(A_NS6.cM)} désignait aussi ${AA3[A_NS6.aN]}. Mais c’est un codon stop : la chaîne s’arrête après ${A_NS6.len} acides aminés. Mutation [[non-sens|non-sens]].`},
-    {t:'La chaîne s’arrête',fb:`Oui. ${toARN(A_NS6.cM)} est un codon stop : la chaîne ne compte que ${A_NS6.len} acides aminés au lieu de ${L_MURE}. Mutation [[non-sens|non-sens]].`}]}},
+    {t:'La chaîne s’arrête',fb:`Oui. ${toARN(A_NS6.cM)} est un codon stop : la chaîne ne compte que ${A_NS6.len} acides aminés au lieu de ${L_MURE}. Mutation [[non-sens|non-sens]].`,vrai:true}]}},
 {cle:'decalage',beat:6,scene:'cadre',set:{u:0,m:0},
   text:[`Dernier essai : on supprime un seul nucléotide, le ${G6[1]} de ${sq(G6)}, sans le remplacer.`,'Combien d’acides aminés vont changer ?'],
   pari:{label:'Ton pari',reveal:[{p:{u:3},d:4800}],opts:[
     {t:'Un seul',fb:`Plus que ça. Le ribosome lit trois par trois depuis AUG : un nucléotide en moins décale toute la lecture. Un codon stop arrive vite : ${A_FS6.len} acides aminés au lieu de ${L_MURE}.`},
-    {t:'Tous ceux qui suivent',fb:`Oui. Une [[deletion|délétion]] d’un nucléotide décale toute la lecture : c’est un [[decalage|décalage du cadre de lecture]]. Un codon stop arrive vite : ${A_FS6.len} acides aminés au lieu de ${L_MURE}.`},
+    {t:'Tous ceux qui suivent',fb:`Oui. Une [[deletion|délétion]] d’un nucléotide décale toute la lecture : c’est un [[decalage|décalage du cadre de lecture]]. Un codon stop arrive vite : ${A_FS6.len} acides aminés au lieu de ${L_MURE}.`,vrai:true},
     {t:'Aucun',fb:`Le code est redondant, mais pas à ce point : un nucléotide en moins décale toute la lecture. Un codon stop arrive vite : ${A_FS6.len} acides aminés au lieu de ${L_MURE}.`}]}},
 {cle:'v-insertion',beat:6,scene:'cadre',set:{u:0,m:1},
   text:[`Et si on ajoute un nucléotide ? On insère un ${INS3.split(':')[2]} au début du triplet ${C3/3}.`,'Que devient la chaîne ?'],

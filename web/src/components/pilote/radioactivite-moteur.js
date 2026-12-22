@@ -120,7 +120,7 @@ const BEATS=[
   {name:'Les grandeurs',court:'Grandeurs'},{name:'La datation',court:'Datation'},{name:'Retour à l’énigme',court:'Retour'},
   {name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 // un pari : neutre à l'écran ; `juste` (3ᵉ case) ne sert qu'au profil de fin
-const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,juste:!!j}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,juste:!!j,vrai:!!j}))});
 // une question : une bonne réponse ; chaque option fausse a son explication et son indice (second essai)
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>({t:x,ok,fb,indice}))});
 // Un noyau en HTML, A au-dessus de Z (radioactivite.css) : les options ne repassent pas par KaTeX. Insécable, et balisé de
@@ -176,10 +176,10 @@ const STEPS=[
   text:['Ce rayonnement vient des noyaux [[radioactivite|radioactifs]] du sel d’uranium. D’autres en émettent, à d’autres rythmes.',
     {t:'En 1900, Rutherford étudie un gaz radioactif issu du thorium : son rayonnement tombe à la moitié en une minute environ.',a:0},
     {t:'Le sel de Becquerel, lui, émet encore autant aujourd’hui. Pourquoi ?',a:1,fort:true}],
-  pari:BET([
+  pari:{ tranche: "reponse", ...BET([
     ['Le gaz s’échappe, l’uranium reste','Mais Rutherford enfermait son gaz : son rayonnement baissait quand même. Réponse à la fin.'],
     ['L’uranium contient bien plus de noyaux','Le nombre change la quantité de rayonnement, pas le temps pour en perdre la moitié. Réponse à la fin.'],
-    ['Chaque sorte de noyau a son propre rythme','Garde cette idée : la leçon va lui donner un nom et un nombre. Réponse à la fin.',1]])},
+    ['Chaque sorte de noyau a son propre rythme','Garde cette idée : la leçon va lui donner un nom et un nombre. Réponse à la fin.',1]]) }},
 
 /* ===== 2. écrire la désintégration ===== */
 {cle:'c14',beat:2,scene:'transmutation',set:{u:0,cas:0},
@@ -243,7 +243,7 @@ const STEPS=[
   note:k=>k>=1?`<b>${D.DK[1]}</b> dés ont fait 6 : ces noyaux se sont désintégrés. Il en reste <b>${D.NK[1]}</b>.`:'Appuie sur « Lancer les dés » : les 6 rougissent, puis quittent la grille.'},
 {cle:'pari10',beat:3,scene:'des',set:{k:1},
   text:['Avant de continuer : au bout de 10 tics, combien de dés resteront en jeu ?'],
-  pari:BET([['Presque aucun : dix fois un sixième, c’est plus que tout','Pari noté. Lance, et compte.',J10===0],['Une quinzaine','Pari noté. Lance, et compte.',J10===1],['Une quarantaine','Pari noté. Lance, et compte.',J10===2]])},
+  pari:{ tranche: "compte", ...BET([['Presque aucun : dix fois un sixième, c’est plus que tout','Pari noté. Lance, et compte.',J10===0],['Une quinzaine','Pari noté. Lance, et compte.',J10===1],['Une quarantaine','Pari noté. Lance, et compte.',J10===2]]) }},
 {cle:'tic10',beat:3,scene:'des',set:{graph:1},ctl:'tic',tic:10,needLabel:'Lance d’abord',
   text:['Lance jusqu’au dixième tic.','Chaque tic ajoute un point rouge au graphe : le pourcentage de dés encore en jeu.'],
   note:k=>k<10?TICK(k,10):`Tic 10 : il en reste <b>${D.NK[10]}</b>. ${pari10()}`},

@@ -43,7 +43,7 @@ scenesC(ctx,O,COPIES);
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Des signes contraires',court:'Signes'},{name:'Le théorème',court:'Théorème'},{name:'Combien de solutions ?',court:'Combien'},{name:'L’image d’un intervalle',court:'Image'},{name:'Situer la solution',court:'Situer'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'SM : la dichotomie',court:'SM'},{name:'Bilan',court:'Bilan'}
 ];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const PARI_NOTE='Pari noté. Regarde la suite.';
@@ -85,7 +85,7 @@ const STEPS=[
 /* ===== 1. l'énigme : le sentier ===== */
 {cle:'sentier-pari',beat:1,scene:'courbe',set:Z('sentier',{c1:1}),d:1,sujet:'deux trajets sur un même sentier',
   text:[`Un randonneur monte du village au refuge, ${T.SENT.km} km de sentier : il part à ${T.SENT.t0} h, arrive à ${T.SENT.t1} h, à son rythme.`,`Le lendemain, il redescend par le même sentier, de ${T.SENT.t0} h à ${T.SENT.t1} h, à un autre rythme.`,{t:'Un endroit où il passe à la même heure les deux jours…',fort:true}],
-  pari:{...BET([['existe, quel que soit son rythme',PARI_NOTE],['existe seulement s’il marche au même rythme les deux jours',PARI_NOTE],['n’existe que par chance',PARI_NOTE]]),
+  pari:{...BET([['existe, quel que soit son rythme',PARI_NOTE,1],['existe seulement s’il marche au même rythme les deux jours',PARI_NOTE],['n’existe que par chance',PARI_NOTE]]),
     reveal:[{p:{c2:1},d:1600},{p:{cx:1},d:600},{p:{lect:1},d:400}],
     apres:{html:'Pose les deux jours sur un même graphique : un marcheur monte, un autre descend, le même jour.'}}},
 {cle:'sentier-curseur',beat:1,scene:'courbe',set:Z('sentier',{c1:1,c2:1,cx:1,lect:1,cur:1}),d:1,ctl:'r',need:()=>!!(S.rOk||S.rMontre),needLabel:'Essaie les trois rythmes',sujet:'le croisement quand le rythme change',
@@ -97,7 +97,7 @@ const STEPS=[
   pari:{...BET([
     [`au moins une fois, quelle que soit ${f_}`,'Ce serait vrai si la courbe se traçait sans lever le crayon. Rien ne l’impose ici : regarde.'],
     [`une seule fois, quelle que soit ${f_}`,`Ici, ${f_} peut ne jamais s’annuler : regarde. Le nombre de solutions viendra plus loin.`],
-    [`peut-être jamais, pour certaines ${f_}`,'Oui : une fonction peut sauter par-dessus 0. Il manque une hypothèse pour être sûr.']]),
+    [`peut-être jamais, pour certaines ${f_}`,'Oui : une fonction peut sauter par-dessus 0. Il manque une hypothèse pour être sûr.',1]]),
     reveal:[{p:{c1:1},d:700},{p:{p3:1},d:200},{p:{c2:1,p4:1},d:700},{p:{lab:1},d:400}],
     apres:{html:`${f_}(${x_}) = ${ent(T.SAUT.bas)} + ${x_}/4 si ${x_} &lt; ${T.SAUT.x0} ; ${f_}(${x_}) = ${ent(T.SAUT.haut)} + ${x_}/4 si ${x_} ≥ ${T.SAUT.x0}. À gauche de ${T.SAUT.x0}, ${f_} reste sous ${fr(T.SAUT.gauche,1)} ; à droite, elle vaut au moins ${fr(T.SAUT.droite,1)} : elle ne vaut jamais 0. Des signes contraires aux bornes ne suffisent pas.`}}},
 {cle:'continue-nom',beat:2,scene:'courbe',set:Z('saut',{p1:1,p2:1,c1:1,c2:1,p3:1,p4:1,lab:1}),d:1,seq:[{p:{c1:0,c2:0,p3:0,p4:0,lab:0},d:700},{p:{c3:1},d:1200,w:200},{p:{lect:1},d:400}],sujet:'la continuité sur un intervalle',
@@ -124,7 +124,7 @@ const STEPS=[
   text:['En 1817, à Prague, Bernard Bolzano publie une « démonstration purement analytique » de ce que tu viens de voir.','Son titre dit qu’entre deux valeurs qui donnent des résultats de signes opposés, il se trouve…',{t:'Les mots qui manquent : « … de l’équation ».',fort:true}],
   pari:{...BET([
     ['exactement une racine','C’est ce qu’on croit souvent. Bolzano écrit « wenigstens eine » : au moins une. Une courbe d’un seul trait peut couper l’axe plusieurs fois.'],
-    ['au moins une racine','Oui : « wenigstens eine reelle Wurzel », au moins une racine réelle. Le théorème promet qu’il en existe, pas combien ni où.'],
+    ['au moins une racine','Oui : « wenigstens eine reelle Wurzel », au moins une racine réelle. Le théorème promet qu’il en existe, pas combien ni où.',1],
     ['une racine, au milieu',`Bolzano ne dit pas où : « wenigstens eine », au moins une. La courbe qui suit en a trois, et aucune au milieu de ${IV04}.`]]),
     reveal:[{p:{rv1:1},d:700},{p:{rv2:1},d:700,w:200},{p:{c1:1},d:1400,w:200},{p:{p3:1},d:600},{p:{lab:1},d:400}],
     apres:{html:'Bolzano, Prague, 1817. Son titre se termine par « wenigstens eine reelle Wurzel » : au moins une racine réelle (d’après S. Russ, <i>The Mathematical Works of Bernard Bolzano</i>, 2004).'}}},
@@ -236,7 +236,7 @@ const STEPS=[
   text:['Un instant existe.',{t:'Il n’y en a qu’un…',fort:true}],
   pari:{...BET([
     ['toujours, quoi qu’il fasse en route','Regarde : un demi-tour suffit à en faire trois.'],
-    ['s’il avance sans cesse les deux jours','Oui : si <i>m</i> croît et <i>n</i> décroît, <i>d</i> = <i>m</i> − <i>n</i> est strictement croissante : un seul instant.'],
+    ['s’il avance sans cesse les deux jours','Oui : si <i>m</i> croît et <i>n</i> décroît, <i>d</i> = <i>m</i> − <i>n</i> est strictement croissante : un seul instant.',1],
     ['s’il ne fait aucune pause en route','Le demi-tour se fait sans pause, et donne trois instants : ce qui compte, c’est d’avancer sans cesse.']]),
     reveal:[{p:{cx:0,lect:0},d:300},{p:{dt:1},d:1600},{p:{lab:1},d:300},{p:{cx:1},d:600}],
     apres:{html:`Un demi-tour, sans aucune pause : trois instants. S’il avance sans cesse les deux jours, <i>m</i> croît et <i>n</i> décroît, donc <i>d</i> = <i>m</i> − <i>n</i> est strictement croissante : un seul instant. <b>Le théorème donne au moins un ; la stricte monotonie, au plus un.</b>`}}},

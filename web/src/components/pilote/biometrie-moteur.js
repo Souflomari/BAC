@@ -57,7 +57,7 @@ const SRC_BAC = "dans le style du bac, données inventées";
 const TI_M = "Le lot de l’énigme", SU_M = `${NM} graines, classes de ${JEU.M.larg}${NNB}cg`;
 const MALL = T.vals("M");                                        // les huit classes de M
 
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 
@@ -78,7 +78,7 @@ const STEPS = [
     apres: { html: `Trois questions restent ouvertes : <b>comment résumer un lot de ${NM} graines en deux nombres ? pourquoi les descendants ne sont-ils pas aussi lourds que leurs parents ? en recommençant, gagnerait-on encore ?</b>` },
     ...BET([
     ["plus lourdes que le lot, aussi lourdes que les graines semées", `Tu as supposé que toute la masse des parents se transmet. Les descendants pèsent ${cg(T.ENIGME.desc)} : moins que les graines semées (${cg(T.ENIGME.semees)}).`],
-    ["plus lourdes que le lot, moins lourdes que les graines semées", `Tu avais vu juste : les descendants pèsent ${cg(T.ENIGME.desc)}, plus que le lot (${cg(T.ENIGME.lot)}) et moins que les graines semées (${cg(T.ENIGME.semees)}).`],
+    ["plus lourdes que le lot, moins lourdes que les graines semées", `Tu avais vu juste : les descendants pèsent ${cg(T.ENIGME.desc)}, plus que le lot (${cg(T.ENIGME.lot)}) et moins que les graines semées (${cg(T.ENIGME.semees)}).`, 1],
     ["comme le lot : choisir ne change rien", `Tu as supposé que choisir ne change rien. Les descendants pèsent ${cg(T.ENIGME.desc)}, plus que le lot (${cg(T.ENIGME.lot)}) : choisir les plus lourdes a déplacé la moyenne.`]]) } },
 
 /* ===== 2. deux sortes de variation ===== */
@@ -94,7 +94,7 @@ const STEPS = [
   pari: { label: "Je parie", reveal: [{ p: { cloche: 1 }, d: 1100 }],
     apres: { html: "Une forme en cloche, autour d’un centre, pour des individus d’une même population : la partie 6 montre un lot qui ne suit pas cette forme.<br><b>Pour aller plus loin.</b> Quetelet appelait « l’homme moyen » celui que décrivent les moyennes de toutes ses mesures." },
     ...BET([
-    ["la plupart près du centre, de moins en moins vers les extrêmes", "Tu avais vu juste : les mesures se groupent autour d’un centre, en cloche."],
+    ["la plupart près du centre, de moins en moins vers les extrêmes", "Tu avais vu juste : les mesures se groupent autour d’un centre, en cloche.", 1],
     ["à peu près autant à chaque taille", "Tu as supposé une répartition sans forme. Les tailles se groupent autour d’un centre, et les extrêmes sont rares : la courbe est une cloche."],
     ["deux groupes : les petits et les grands", "Tu as supposé deux groupes. Pour des hommes d’une même population, les tailles se groupent autour d’un seul centre."]]) } },
 
@@ -216,7 +216,7 @@ const STEPS = [
     ...BET([
     [`proche de ${fr(JEU.G1.P[JEU.G1.P.length - 1][0], 0)}${NNB}cg, la masse des graines semées`, "Tu as supposé que toute la masse des parents se transmet. Ici leurs descendants reviennent à la moyenne de la génération précédente."],
     [`nettement au-dessus de ${fr(MOY.G1, 1)}${NNB}cg : choisir les lourdes a déjà marché`, "Tu as reconduit le premier résultat. Dans le lot mélangé, on triait deux lignées ; ici il n’y en a qu’une."],
-    [`proche de ${fr(MOY.G1, 1)}${NNB}cg, la moyenne de la génération précédente`, "Oui. Dans une lignée pure, choisir les graines les plus lourdes ne déplace pas la moyenne : leurs descendants reviennent à celle de la génération précédente."]]) } },
+    [`proche de ${fr(MOY.G1, 1)}${NNB}cg, la moyenne de la génération précédente`, "Oui. Dans une lignée pure, choisir les graines les plus lourdes ne déplace pas la moyenne : leurs descendants reviennent à celle de la génération précédente.", 1]]) } },
 { cle: "legeres", beat: 7, scene: "poly", sujet: "les graines légères d’une lignée pure",
   set: P({ jeu: "M", mode: "histo", pts: MALL, poly: 1, gris: 1, sup: ["G1"], moy: ["G1"], sel: [JEU.G1.P[0][0]], leg: 1, tit: TI_M, sub: SU_M }),
   text: [`On recommence avec les graines les plus légères de cette lignée : celles de ${fr(JEU.G1.P[0][0], 0)}${NNB}cg.`, { t: "Que pèseront, en moyenne, leurs descendants ?", fort: true }],

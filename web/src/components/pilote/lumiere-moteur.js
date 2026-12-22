@@ -99,7 +99,7 @@ return monterLecon(root, (ctx) => {
     .map((p, i) => (i % 2 ? p : conv(p)))
     .join("")
     .replace(/<\/i>(?= )/g, "</i> "));   // la lettre italique avale l’espace qui la suit : une espace très fine en plus
-  const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
+  const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j, vrai: !!j })) });
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
   const copie = (...l) => `<div class="op-copie">${l.map((x) => `<p>${x}</p>`).join("")}</div>`;
   const copieS = (...l) => copie(...l).replace('class="op-copie"', 'class="op-copie serre"');   // le même, plus serré

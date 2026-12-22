@@ -60,7 +60,7 @@ const EF = (tab, cols, o) => ({ tab, cols, nc: Math.max(1, cols.length), vis: co
 // `generations`
 const GE = (o) => ({ seg: 0, hl: 0, val: 0, ti: "Une autre population d’étude", su: "fréquence de b//b, génération après génération", ...o });
 
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const LB = (s) => s.replace(/ ([?:;!»])/g, " $1");
@@ -80,10 +80,10 @@ const STEPS = [
 { cle: "enigme", beat: 1, scene: "effectifs", sujet: "les porteurs sains d’une maladie récessive rare",
   set: EF("enig", ["n"], { rows: 2, ti: "Une maladie récessive", su: `une naissance sur ${ent(ENIG.N)}`, src: SRC }), d: 1,
   text: [`Dans cette population, une naissance sur ${ent(ENIG.N)} est malade : la maladie est récessive.`, "Les porteurs sains, A//a, ne se distinguent pas des A//A.", { t: "Pour un malade, combien de porteurs sains ?", fort: true }],
-  pari: { label: "Ton pari", reveal: [{ p: { rows: 3 }, d: 800 }], apres: { html: "<b>Comment compter ce qu’on ne voit pas ?</b>" }, ...BET([
+  pari: { tranche: "cachette", label: "Ton pari", reveal: [{ p: { rows: 3 }, d: 800 }], apres: { html: "<b>Comment compter ce qu’on ne voit pas ?</b>" }, ...BET([
     ["à peu près 1 : porteurs et malades sont aussi rares", "Garde ce pari : la partie « Des malades aux porteurs » le tranche."],
     ["à peu près 2 : chaque malade a deux parents porteurs", "Garde ce pari : la partie « Des malades aux porteurs » le tranche."],
-    ["environ 200 : un porteur, c’est fréquent ; un malade, c’est rare", "Garde ce pari : la partie « Des malades aux porteurs » le tranche."]]) } },
+    ["environ 200 : un porteur, c’est fréquent ; un malade, c’est rare", "Garde ce pari : la partie « Des malades aux porteurs » le tranche.", 1]]) } },
 
 /* ===== 2. une population ===== */
 { cle: "population", beat: 2, scene: "effectifs", sujet: "ce qu’est une population",
@@ -152,7 +152,7 @@ const STEPS = [
     { t: "Dans leurs gamètes, que devient la fréquence de B ?", fort: true }],
   pari: { label: "Je parie", reveal: [{ p: { hq: 0, h1: 1 }, d: 900 }], apres: { html: "Punnett soumet l’objection au mathématicien G. H. Hardy. Sa réponse paraît en 1908 : la fréquence ne change pas. Wilhelm Weinberg, médecin allemand, l’établit seul la même année." }, ...BET([
     [`Elle dépasse ${P} : B, dominant, gagne du terrain`, "C’était l’objection de Yule. La dominance règle le phénotype d’un hétérozygote, pas le nombre d’allèles B qu’il transmet."],
-    [`Elle reste ${P} : aucun allèle ne se perd en route`, "C’est la réponse de Hardy. L’étape suivante la démontre."],
+    [`Elle reste ${P} : aucun allèle ne se perd en route`, "C’est la réponse de Hardy. L’étape suivante la démontre.", 1],
     [`Elle se rapproche de ${fl(0.5)} : les deux allèles s’équilibrent`, "Rien ne pousse les fréquences vers ½ : l’équilibre de Hardy-Weinberg n’est pas l’égalité de p et q."]]) } },
 { cle: "p-prime", beat: 5, scene: "rencontre", sujet: "la preuve que p ne change pas",
   set: RC({ cas: "gen1", phe: 1, su: "génération 1 → génération 2" }),
@@ -173,7 +173,7 @@ const STEPS = [
   text: [`Une autre population d’étude : ${PC(UNE.f0[0])} de B//B, ${PC(UNE.f0[2])} de b//b, aucun B//b. Les unions se font au hasard.`, { t: "Que vaut f(b//b) à la génération 1 ? à la génération 10 ?", fort: true }],
   pari: { label: "Je parie", reveal: [{ p: { seg: UNE.nGen }, d: 3000 }, { p: { hl: 1, val: 1 }, d: 700 }], apres: { html: "Une génération d’unions au hasard suffit : les fréquences génotypiques ne bougent plus. C’est l’<b>[[equilibre|équilibre]]</b>." }, ...BET([
     [`${fl(UNE.L[0][2])}, puis ${fl(UNE.L[0][2])} : sans hétérozygotes, rien ne change`, `Sans B//b, mais les unions mélangent les gamètes : q = ${fl(UNE.q)}, donc ${fl(U1)} de b//b dès la génération 1.`],
-    [`${fl(U1)} dès la génération 1, puis ${fl(U1)} : q × q à chaque union`, `C’est ce qui se passe : q² = ${fl(UNE.q)}² = ${fl(U1)}, et p ne bouge plus.`],
+    [`${fl(U1)} dès la génération 1, puis ${fl(U1)} : q × q à chaque union`, `C’est ce qui se passe : q² = ${fl(UNE.q)}² = ${fl(U1)}, et p ne bouge plus.`, 1],
     ["elle baisse un peu à chaque génération : b, récessif, s’efface", `Rien ne fait baisser q : la fréquence de b//b se fige dès la génération 1, à ${fl(U10)}.`]]) } },
 
 /* ===== 6. les conditions ===== */

@@ -26,6 +26,7 @@ passent pas.
 | A7 | L'élève agit souvent | jamais plus de 5 étapes de suite sans pari ni « Vérifie » |
 | A8 | Un rappel au milieu | une étape de clé `rappel`, avec une question « Vérifie », entre 30 % et 70 % de la leçon |
 | A9 | Chaque étape a une clé unique | `cle` |
+| A10 | Un pari dit, après le choix, quelle option était la bonne | `vrai: true` sur une option, ou la raison écrite dans `sansMarque` (`pilotes-paris.mjs --porte`, hors navigateur) |
 
 Deux **cibles**, affichées sans bloquer, parce que les pilotes eux-mêmes n'y sont pas encore :
 

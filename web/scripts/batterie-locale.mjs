@@ -43,6 +43,7 @@ const ETAPES = [
   ["exercices des pilotes", ["node", "--no-warnings", "scripts/pilotes-exercices.mjs", "--porte"]],
   ["exercices : ruses de forme", ["node", "--no-warnings", "scripts/pilotes-exercices-ruses.mjs", "--porte"]],
   ["réponses lisibles avant la question", ["node", "--no-warnings", "scripts/pilotes-fuites.mjs", "--porte"]],
+  ["paris : l'option vraie marquée", ["node", "--no-warnings", "scripts/pilotes-paris.mjs", "--porte"]],
   ["plafonds : aucune hausse", ["node", "scripts/plafonds-cliquet.mjs", "--porte"]],
 ];
 

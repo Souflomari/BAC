@@ -43,7 +43,7 @@ scenesC(ctx,O,PIEGES);
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Tendre vers',court:'Limite'},{name:'Deux infinis qui s’affrontent',court:'∞ − ∞'},{name:'À l’infini : le terme qui l’emporte',court:'Infini'},{name:'En un point : le facteur qui s’annule',court:'0/0'},{name:'Encadrer, composer',court:'Encadrer'},{name:'Continuité en un point',court:'Continue'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 ];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const PARI_NOTE='Pari noté. Fais l’expérience.';
@@ -85,7 +85,7 @@ const STEPS=[
     apres:{tex:[[`C(t)=\\dfrac{${T.SEL}\\,t}{${CU.v0}+${CU.debit}\\,t}`,`C(t) = ${T.SEL}t / (${CU.v0} + ${CU.debit}t)`]],html:'Le sel et l’eau s’accumulent tous les deux.'}}},
 {cle:'cuve-pari',beat:1,scene:'lim',set:{eq:1},sujet:'prévoir la suite d’une concentration',
   text:['Le sel s’accumule sans fin. L’eau aussi.',{t:'Au bout de plusieurs jours, la concentration…',fort:true}],
-  pari:{...BET([['grandit sans fin, jour après jour',PARI_NOTE],['approche une valeur sans l’atteindre',PARI_NOTE],['atteint une valeur, puis s’y arrête',PARI_NOTE]]),
+  pari:{...BET([['grandit sans fin, jour après jour',PARI_NOTE],['approche une valeur sans l’atteindre',PARI_NOTE,1],['atteint une valeur, puis s’y arrête',PARI_NOTE]]),
     reveal:[{p:{lect:0},d:300},{p:{dz:T.DZ_JOURS,x1:T.T_PARI[0],x2:T.T_PARI[1],x3:T.T_PARI[2],np:3},d:3200},{p:{lect:1},d:500},{p:{asy:1},d:800,w:300}],
     apres:{html:'La courbe se couche sous une droite qu’elle n’atteint pas.'}}},
 {cle:'cuve-curseur',beat:1,scene:'lim',set:{dz:1.2*T.CRANS_T[0],np:0,lect:0,cur:1,tt:T.CRANS_T[0],asy:1,asyL:0,eq:0},ctl:'t',need:()=>!!(S.tOk||S.tMontre),needLabel:'Fais glisser le temps d’abord',sujet:'la concentration au fil du temps',
@@ -108,7 +108,7 @@ const STEPS=[
 /* ===== 3. deux infinis qui s'affrontent ===== */
 {cle:'trois-formes',beat:3,scene:'lim',set:Z('fi1',{x1:100,x2:1000}),d:1,sujet:'la différence de deux infinis',
   text:[`Quand ${x_} tend vers +∞, ${x_}² tend vers +∞, et ${x_} aussi.`,{t:`La différence ${x_}² − ${x_}, quand ${x_} tend vers +∞…`,fort:true}],
-  pari:{...BET([['tend vers 0','Les valeurs lues le montrent : '+ent(T.FN.fi1(100))+' puis '+ent(T.FN.fi1(1000))+'. Ici, les deux infinis ne s’annulent pas.'],['tend vers +∞','C’est ce que montrent les valeurs : '+ent(T.FN.fi1(100))+' puis '+ent(T.FN.fi1(1000))+'.'],['n’a pas de limite','Les valeurs grandissent sans fin : la limite existe, et c’est +∞.']]),
+  pari:{...BET([['tend vers 0','Les valeurs lues le montrent : '+ent(T.FN.fi1(100))+' puis '+ent(T.FN.fi1(1000))+'. Ici, les deux infinis ne s’annulent pas.'],['tend vers +∞','C’est ce que montrent les valeurs : '+ent(T.FN.fi1(100))+' puis '+ent(T.FN.fi1(1000))+'.',1],['n’a pas de limite','Les valeurs grandissent sans fin : la limite existe, et c’est +∞.']]),
     reveal:[{p:{cb:1},d:900},{p:{dz:1000},d:3000,w:200},{p:{np:2},d:500},{p:{lect:1},d:500}]}},
 {cle:'trois',beat:3,scene:'lim',set:Z('fi12',{cb:1}),d:1,seq:[{p:{multi:1},d:1400,w:300},{p:{lect:1},d:500}],sujet:'une même forme, trois limites',
   text:['Même forme, trois limites : +∞, −∞ et 2.','Le 2 se démontre plus loin.',{t:'La forme seule ne décide pas.',fort:true}]},
@@ -146,13 +146,13 @@ const STEPS=[
 /* ===== 5. en un point : le facteur qui s'annule ===== */
 {cle:'berkeley',beat:5,scene:'quiz',tag:'1734',set:{qi:0,rv:0},sujet:'ce que devient 0/0',
   text:['Newton calcule le rapport des accroissements de <i>x</i>² et de <i>x</i>, avec un accroissement <i>o</i> qu’il laisse ensuite s’évanouir. Berkeley objecte : quand <i>o</i> devient nul, ce rapport s’écrit 0/0.',`Prends <i>x</i> = ${T.BK.x} et <i>o</i> = ${T.BK.o.map(o=>fr(o,String(o).split('.')[1].length)).join(' ; ')} (valeurs choisies pour la leçon, pas par Newton).`,{t:'Quand <i>o</i> s’approche de 0, ce rapport…',fort:true}],
-  pari:{...BET([['s’approche d’un nombre','C’est ce que montrent les valeurs : '+fr(T.bkRapport(T.BK.o[0]),1)+', puis '+fr(T.bkRapport(T.BK.o[1]),2)+', puis '+fr(T.bkRapport(T.BK.o[2]),3)+'.'],['s’approche de 0','0/0 n’est pas lu comme un nombre : pour <i>o</i> proche de 0 sans être nul, le haut et le bas sont petits tous les deux, et le rapport reste près de '+T.BK_LIM+'.'],['grandit sans fin','Ici, le haut et le bas sont petits tous les deux, mais le rapport ne grandit pas : il reste près de '+T.BK_LIM+'.']]),
+  pari:{...BET([['s’approche d’un nombre','C’est ce que montrent les valeurs : '+fr(T.bkRapport(T.BK.o[0]),1)+', puis '+fr(T.bkRapport(T.BK.o[1]),2)+', puis '+fr(T.bkRapport(T.BK.o[2]),3)+'.',1],['s’approche de 0','0/0 n’est pas lu comme un nombre : pour <i>o</i> proche de 0 sans être nul, le haut et le bas sont petits tous les deux, et le rapport reste près de '+T.BK_LIM+'.'],['grandit sans fin','Ici, le haut et le bas sont petits tous les deux, mais le rapport ne grandit pas : il reste près de '+T.BK_LIM+'.']]),
     reveal:[{p:{rv:5},d:4400}],
     apres:{html:`La limite répond à Berkeley : on ne divise jamais par 0, on regarde où va le rapport quand <i>o</i> s’approche de 0. Ici, vers ${T.BK_LIM}.`}}},
 {cle:'trou',beat:5,scene:'lim',set:Z('trou',{x1:T.TROU_G[0],x2:T.TROU_G[1]}),d:1,sujet:'une limite sans valeur',
   text:[`En ${T.TROU.a}, le numérateur vaut ${T.TROU.a**2} + ${T.TROU.a} − 6 = 0 et le dénominateur ${T.TROU.a} − ${T.TROU.a} = 0.`,`f(${T.TROU.a}) n’existe pas.`,{t:`Quand ${x_} s’approche de ${T.TROU.a}, ${fx_}…`,fort:true}],
   pari:{...BET([
-    ['s’approche d’un nombre non nul',`C’est ce que montrent les valeurs : ${T.TROU_LECT[0]} à gauche, ${T.TROU_LECT[1]} à droite. L’étape suivante dit pourquoi.`],
+    ['s’approche d’un nombre non nul',`C’est ce que montrent les valeurs : ${T.TROU_LECT[0]} à gauche, ${T.TROU_LECT[1]} à droite. L’étape suivante dit pourquoi.`,1],
     ['s’approche de zéro',`0/0 n’est pas un nombre : c’est la forme qu’on lit en remplaçant ${x_} par ${T.TROU.a}. Près de ${T.TROU.a}, le haut et le bas sont petits tous les deux, et leur quotient reste près de ${T.TROU.lim}.`],
     [`n’a pas de limite en ${T.TROU.a}`,`La limite regarde les ${x_} proches de ${T.TROU.a}, jamais ${T.TROU.a} lui-même : f(${fr(T.TROU_D[0],2)}) et f(${fr(T.TROU_D[1],2)}) existent, et elles se resserrent autour de ${T.TROU.lim}.`]]),
     reveal:[{p:{np:2},d:500},{p:{x1:T.TROU_D[0],x2:T.TROU_D[1]},d:1600},{p:{lect:1},d:500},{p:{trou:1},d:1100}],
@@ -354,13 +354,14 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q=[['q1','« ∞ − ∞ » n’est pas 0','exercice 1'],['q2','la limite n’est pas la valeur','exercice 4'],['q3','l’asymptote verticale','exercice 3']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
+  // les questions notées : celles qui ont une option juste, « Vérifie » ou « Réponds » (comme ctx.juste)
+  const Vs=STEPS.filter(s=>{const P=s.verifie||s.pari;return P&&P.opts.some(o=>o.ok);}),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
   const r=k=>ctx.rep(k),paris=[];
   if(r('cuve-pari')!=null)paris.push(r('cuve-pari')===1?'tu avais vu que la concentration approche une valeur sans l’atteindre':'la concentration qui approche 30 sans l’atteindre t’a surpris');
   if(r('trois-formes')!=null)paris.push(r('trois-formes')===1?'tu savais que « ∞ − ∞ » n’est pas 0':'la différence de deux infinis t’a surpris');
   if(r('berkeley')!=null)paris.push(r('berkeley')===0?'tu avais vu que 0/0 approche un nombre':'le rapport de Berkeley t’a surpris');
   if(r('trou')!=null)paris.push(r('trou')===0?'tu avais vu qu’une fonction sans valeur peut avoir une limite':'une limite sans valeur t’a surpris');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`Questions réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· « ∞/∞ » et le terme dominant : exercice 1</li><li>· « 0/0 » et la quantité conjuguée : exercice 2</li><li>· la continuité à droite : exercice 5</li><li>· l’encadrement : exercice 6</li><li>· un début de problème du bac : exercice 7</li><li>· l’encadrement et la continuité ensemble : exercice 8</li>';
   const suite=['la continuité sur un intervalle, et ce qu’elle garantit : l’image d’un intervalle','le théorème des valeurs intermédiaires : équations, inéquations, signe','l’unicité de la solution, avec la stricte monotonie','en SM seulement : la méthode de la dichotomie'];

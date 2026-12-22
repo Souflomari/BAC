@@ -80,7 +80,7 @@ export function monterPilote(root) {
       { name: "Au bac", court: "Au bac" },
       { name: "Bilan", court: "Bilan" },
     ];
-    const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+    const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
     const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
     const PARI_NOTE = "Pari noté. Regarde l’expérience.";
     const Z = (f, o = {}) => ({ f, cb: 0, gry: 1, sec: 0, h: 1, tan: 0, pt: 0, asy: 0, bd: 0, ecart: 0, lect: 0, cur: 0, note: 0, ...o });
@@ -130,7 +130,7 @@ export function monterPilote(root) {
         text: [`On mesure maintenant la vitesse moyenne entre ${T.BILLE.t0} s et ${T.BILLE.t0} + <i>h</i> s, avec une durée <i>h</i> de plus en plus petite.`, { t: `Quand la durée <i>h</i> tend vers 0, cette vitesse moyenne…`, fort: true }],
         pari: {
           ...BET([
-            ["tend vers un nombre non nul", PARI_NOTE],
+            ["tend vers un nombre non nul", PARI_NOTE, 1],
             ["tend vers zéro", PARI_NOTE],
             ["n’a plus de sens à un instant", PARI_NOTE],
           ]),
@@ -168,7 +168,7 @@ export function monterPilote(root) {
         text: [`La fonction ${fx_} = |${x_} − ${T.ABS.a}| est continue au point ${T.ABS.a}, avec <i>f</i>(${T.ABS.a}) = 0.`, { t: `Au point d’abscisse ${T.ABS.a}, sa courbe admet…`, fort: true }],
         pari: {
           ...BET([
-            ["deux demi-tangentes de pentes différentes", `Oui : pour ${x_} &gt; ${T.ABS.a}, la pente vaut +1 ; pour ${x_} &lt; ${T.ABS.a}, elle vaut −1. La courbe fait un point anguleux.`],
+            ["deux demi-tangentes de pentes différentes", `Oui : pour ${x_} &gt; ${T.ABS.a}, la pente vaut +1 ; pour ${x_} &lt; ${T.ABS.a}, elle vaut −1. La courbe fait un point anguleux.`, 1],
             ["une tangente horizontale en ce point", `Le point (${T.ABS.a} ; 0) est bien un minimum, mais sans tangente unique : à gauche la pente vaut −1, à droite +1.`],
             ["une tangente de pente 1 en ce point", `Tu as oublié que |${x_} − ${T.ABS.a}| = −(${x_} − ${T.ABS.a}) pour ${x_} &lt; ${T.ABS.a} : à gauche, la pente vaut −1.`],
           ]),
@@ -280,7 +280,7 @@ export function monterPilote(root) {
         text: [`Pour <i>g</i>(${x_}) = ${x_}³, la dérivée vaut <i>g</i>′(${x_}) = 3${x_}², donc <i>g</i>′(0) = 0.`, { t: "Au point d’abscisse 0, la fonction <i>g</i> admet…", fort: true }],
         pari: {
           ...BET([
-            ["aucun extremum, elle continue de croître", `Regarde la courbe : 3${x_}² reste positif des deux côtés de 0, la courbe traverse sa tangente horizontale sans redescendre.`],
+            ["aucun extremum, elle continue de croître", `Regarde la courbe : 3${x_}² reste positif des deux côtés de 0, la courbe traverse sa tangente horizontale sans redescendre.`, 1],
             ["un minimum local, car la dérivée est positive", `Un minimum demande que <i>g</i>′ passe de négative à positive. Ici 3${x_}² est positive avant 0 et encore après 0.`],
             ["un maximum local, car la pente s’annule", `Une tangente horizontale signale un candidat, jamais une preuve : 3${x_}² ne devient pas négative après 0.`],
           ]),
@@ -400,7 +400,7 @@ export function monterPilote(root) {
         text: [`Pour ${fx_} = ${x_} + √${x_}, quand ${x_} → +∞, on a ${fx_} → +∞ et ${fx_}/${x_} = 1 + 1/√${x_} → 1.`, { t: `Au voisinage de +∞, la courbe de <i>f</i> par rapport à la droite <i>y</i> = ${x_}…`, fort: true }],
         pari: {
           ...BET([
-            ["garde la pente 1 mais s’en écarte sans fin", `Les segments verticaux le montrent : <i>f</i>(<i>x</i>) − <i>x</i> = √<i>x</i> vaut ${T.BR2.xs.map((x, i) => `${ent(T.BR2.ecarts[i])} en <i>x</i> = ${x}`).join(", ")} et grandit sans borne.`],
+            ["garde la pente 1 mais s’en écarte sans fin", `Les segments verticaux le montrent : <i>f</i>(<i>x</i>) − <i>x</i> = √<i>x</i> vaut ${T.BR2.xs.map((x, i) => `${ent(T.BR2.ecarts[i])} en <i>x</i> = ${x}`).join(", ")} et grandit sans borne.`, 1],
             ["se rapproche de y = x qui est asymptote oblique", `Un rapport <i>f</i>(<i>x</i>)/<i>x</i> → 1 ne suffit jamais : l’écart <i>f</i>(<i>x</i>) − <i>x</i> = √<i>x</i> tend vers +∞, la courbe ne rejoint pas la droite.`],
             ["finit par couper y = x puis passer en dessous", `Pour tout <i>x</i> &gt; 0, √<i>x</i> est positif : l’écart <i>f</i>(<i>x</i>) − <i>x</i> grandit sans jamais changer de signe.`],
           ]),
@@ -426,7 +426,7 @@ export function monterPilote(root) {
         text: [`Vers 1636, avant le mot « dérivée », Fermat cherche le maximum de ${x_}(<i>a</i> − ${x_}) : il compare en ${x_} et en ${x_} + <i>e</i>, divise par <i>e</i>, puis pose <i>e</i> = 0.`, { t: `Pour <i>a</i> = ${T.FERMAT.a} (exemple de la leçon), où tombe son calcul ?`, fort: true }],
         pari: {
           ...BET([
-            [`en x = ${T.FERMAT.x}, là où la tangente est horizontale`, `Oui : le quotient vaut ${T.FERMAT.a} − 2<i>x</i> − <i>e</i>, qui donne ${T.FERMAT.a} − 2<i>x</i> = 0 quand <i>e</i> = 0, soit <i>x</i> = ${T.FERMAT.x}.`],
+            [`en x = ${T.FERMAT.x}, là où la tangente est horizontale`, `Oui : le quotient vaut ${T.FERMAT.a} − 2<i>x</i> − <i>e</i>, qui donne ${T.FERMAT.a} − 2<i>x</i> = 0 quand <i>e</i> = 0, soit <i>x</i> = ${T.FERMAT.x}.`, 1],
             [`en x = ${2 * T.FERMAT.a}, là où la tangente est horizontale`, `En posant <i>e</i> = 0, il reste ${T.FERMAT.a} − 2<i>x</i> = 0, donc 2<i>x</i> = ${T.FERMAT.a} et <i>x</i> = ${T.FERMAT.x} : tu as multiplié par 2 au lieu de diviser.`],
             [`en aucun x : poser e = 0 donne 0 = 0 sans condition`, `Poser <i>e</i> = 0 avant de diviser donne bien 0 = 0, mais Fermat divise d’abord par <i>e</i> : il reste ${T.FERMAT.a} − 2<i>x</i> − <i>e</i>, puis <i>e</i> = 0 donne <i>x</i> = ${T.FERMAT.x}.`],
           ]),

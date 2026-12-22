@@ -146,7 +146,7 @@ export function monterPilote(root) {
     /* Texte de secours d'une formule (affiché seulement si KaTeX échoue) : sans indice ni exposant bruts */
     const altP = (s) => typeof s !== "string" ? s : s.replace(/10\^\(([^)]*)\)/g, "10 puissance ($1)").replace(/_/g, "");
 
-    const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
+    const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j, vrai: !!j })) });
     const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
     const saut = (cle, vers, oui, non) => ({
       get html() {
