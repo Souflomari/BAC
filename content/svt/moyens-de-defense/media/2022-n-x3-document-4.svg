@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 4 : en haut, un lymphocyte T cytotoxique ; en bas, une cellule cible. Le lymphocyte contient une vésicule avec des perforines (bâtonnets) et des granzymes (ronds). Son récepteur T touche l’antigène, porté par la molécule CMHI de la cellule du bas. Une flèche monte du récepteur T vers la vésicule ; une flèche va de la vésicule vers une deuxième vésicule, ouverte vers l’extérieur ; une flèche en sort vers un granzyme, placé au-dessus d’un pore de perforine dans la membrane de la cellule du bas ; une flèche traverse le pore vers un granzyme, puis une flèche mène au cadre « Mort de la cellule cible (Apoptose) ».">
+  <!--
+    Sujet de SVT 2022, session normale, filière SVT (NS 32F), exercice 3, document 4, page 5.
+    Contours posés aux coordonnées vectorielles du PDF.
+  -->
+  <path d="M150.3 10.8L150.3 187.6L237.4 195.5C266.8 196.9 305.6 197.3 326.8 196.5C347.8 195.7 358.1 193.9 363.8 190.6C369.5 187.4 362.8 181.7 360.6 176.9L353.1 164C349.5 158.9 352.5 144.4 357.1 137.9C362.2 131.4 372.9 127 382.4 125.2C391.1 123.4 401.8 124.8 409.5 127.2C417.3 129.4 422.6 134.9 429.3 138.9C433.3 144 436.7 153.5 434.5 158.3L428 173.1C426.4 177.1 421.2 181.7 424.8 182.8L435.7 185.8C439.4 186.8 499.3 197.1 511.9 168.2C511.7 116.1 511.3 64 510.9 11.9L150.3 10.8z" fill="var(--figure-surface)"/>
+  <path d="M150.3 10.8L150.3 187.6L237.4 195.5C266.8 196.9 305.6 197.3 326.8 196.5C347.8 195.7 358.1 193.9 363.8 190.6C369.5 187.4 362.8 181.7 360.6 176.9L353.1 164C349.5 158.9 352.5 144.4 357.1 137.9C362.2 131.4 372.9 127 382.4 125.2C391.1 123.4 401.8 124.8 409.5 127.2C417.3 129.4 422.6 134.9 429.3 138.9C433.3 144 436.7 153.5 434.5 158.3L428 173.1C426.4 177.1 421.2 181.7 424.8 182.8L435.7 185.8C439.4 186.8 499.3 197.1 511.9 168.2C511.7 116.1 511.3 64 510.9 11.9L150.3 10.8z" stroke="var(--figure-ink)" stroke-width="1.8" fill="var(--figure-ink-soft)" fill-opacity="0.12" stroke-linejoin="round"/>
+  <path d="M151.5 273L151.5 437.7L513.3 436.3C512.9 388.2 512.5 339.9 512.1 291.8C467.8 285.8 417.3 277.5 379.2 273.9C341 270.2 320.6 270 283.4 270.2L151.5 273z" fill="var(--figure-surface)"/>
+  <path d="M151.5 273L151.5 437.7L513.3 436.3C512.9 388.2 512.5 339.9 512.1 291.8C467.8 285.8 417.3 277.5 379.2 273.9C341 270.2 320.6 270 283.4 270.2L151.5 273z" stroke="var(--figure-ink)" stroke-width="1.8" fill="var(--figure-ink-soft)" fill-opacity="0.12" stroke-linejoin="round"/>
+  <ellipse cx="256.1" cy="70" rx="76.8" ry="35.1" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <rect x="-13.5" y="-4.8" width="27" height="9.6" rx="4.8" transform="translate(208.1 58.3) rotate(-25)" fill="var(--figure-ink-soft)" fill-opacity=".35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="-13.5" y="-4.8" width="27" height="9.6" rx="4.8" transform="translate(287.9 60.7) rotate(15)" fill="var(--figure-ink-soft)" fill-opacity=".35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="-13.5" y="-4.8" width="27" height="9.6" rx="4.8" transform="translate(267.4 90) rotate(-25)" fill="var(--figure-ink-soft)" fill-opacity=".35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="-13.5" y="-4.8" width="27" height="9.6" rx="4.8" transform="translate(224.4 82.4) rotate(29)" fill="var(--figure-ink-soft)" fill-opacity=".35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="-13.5" y="-4.8" width="27" height="9.6" rx="4.8" transform="translate(404.2 141.7) rotate(15)" fill="var(--figure-ink-soft)" fill-opacity=".35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="-13.5" y="-4.8" width="27" height="9.6" rx="4.8" transform="translate(394.1 172.2) rotate(-25)" fill="var(--figure-ink-soft)" fill-opacity=".35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="-13.5" y="-4.8" width="27" height="9.6" rx="4.8" transform="translate(372.5 158.3) rotate(29)" fill="var(--figure-ink-soft)" fill-opacity=".35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="256.3" cy="45.4" r="5.6" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="244.8" cy="70.8" r="5.6" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="303" cy="82.2" r="5.6" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="372.7" cy="139.1" r="5.6" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="420.8" cy="160.5" r="5.6" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="395.3" cy="235.1" r="5.6" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="392.1" y="251.9" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="392.1" y="251.9" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="398.5" y="253.3" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="398.5" y="253.3" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="383.2" y="254.6" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="383.2" y="254.6" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="403.6" y="259.6" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="403.6" y="259.6" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="380.8" y="261" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="380.8" y="261" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="385.8" y="262.2" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="385.8" y="262.2" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="401" y="262.2" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="401" y="262.2" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="393.5" y="264.7" width="8.9" height="34.9" rx="4.4" fill="var(--figure-surface)"/>
+  <rect x="393.5" y="264.7" width="8.9" height="34.9" rx="4.4" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1"/>
+  <circle cx="401.8" cy="354" r="5.6" fill="var(--figure-ink-soft)" fill-opacity="0.35" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="236.1" y="176.5" width="17.4" height="45.2" rx="3" fill="var(--figure-surface)"/>
+  <rect x="236.1" y="176.5" width="17.4" height="45.2" rx="3" fill="var(--figure-ink-soft)" fill-opacity="0.45" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <ellipse cx="244.6" cy="224.6" rx="21" ry="8.8" fill="var(--figure-surface)"/>
+  <ellipse cx="244.6" cy="224.6" rx="21" ry="8.8" fill="var(--figure-ink-soft)" fill-opacity="0.45" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="226" y="239.7" width="12.5" height="45.2" rx="3" fill="var(--figure-surface)"/>
+  <rect x="226" y="239.7" width="12.5" height="45.2" rx="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="226" y="239.7" width="36.4" height="13.7" rx="3" fill="var(--figure-surface)"/>
+  <rect x="226" y="239.7" width="36.4" height="13.7" rx="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="245" y="254.9" width="16.2" height="11.1" rx="3" fill="var(--figure-surface)"/>
+  <rect x="245" y="254.9" width="16.2" height="11.1" rx="3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <rect x="234.9" y="228.4" width="19" height="12.7" rx="3" fill="var(--figure-surface)"/>
+  <rect x="234.9" y="228.4" width="19" height="12.7" rx="3" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M247.5 160.5L248.6 127.3" stroke="var(--figure-ink)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M248.9 118.3L253 127.5L244.2 127.2z" fill="var(--figure-ink)"/>
+  <path d="M305.6 108.2L341.3 135.3" stroke="var(--figure-ink)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M348.5 140.7L338.6 138.8L343.9 131.8z" fill="var(--figure-ink)"/>
+  <path d="M399.4 182.8L394.5 213.5" stroke="var(--figure-ink)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M393.1 222.3L390.2 212.8L398.8 214.1z" fill="var(--figure-ink)"/>
+  <path d="M402 306.8L402 333.9" stroke="var(--figure-ink)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M402 342.9L397.6 333.9L406.4 333.9z" fill="var(--figure-ink)"/>
+  <path d="M390.7 365L355.2 386.2" stroke="var(--figure-ink)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <path d="M347.4 390.8L352.9 382.4L357.4 390z" fill="var(--figure-ink)"/>
+  <path d="M247.2 207L107.7 207" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <path d="M107.7 207L107.7 185.4" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <path d="M244.2 249.8L106.5 249.8" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <path d="M106.5 249.8L106.5 275.3" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <path d="M138.2 233.9L234.9 233.9" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <path d="M305.8 63.8L387.6 86.8" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <path d="M309.9 84.8L389.7 108" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <path d="M412.7 258.5L466.4 246" stroke="var(--figure-ink)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+  <text x="226" y="29.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Vésicule</text>
+  <text x="428" y="34.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lymphocyte T</text>
+  <text x="428" y="50.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">cytotoxique</text>
+  <text x="391.7" y="90.8" fill="var(--figure-ink)" font-size="13">Perforine</text>
+  <text x="393.7" y="112" fill="var(--figure-ink)" font-size="13">Granzyme</text>
+  <text x="78.6" y="169.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Récepteur</text>
+  <text x="78.6" y="185.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">T</text>
+  <text x="133.1" y="238.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">Antigène</text>
+  <text x="78.6" y="294.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Molécule</text>
+  <text x="78.6" y="310.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CMHI</text>
+  <text x="470.5" y="246.4" fill="var(--figure-ink)" font-size="13">Pore de</text>
+  <text x="470.5" y="262.4" fill="var(--figure-ink)" font-size="13">perforine</text>
+  <rect x="218" y="321.1" width="128" height="62" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="282" y="341.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Mort de la</text>
+  <text x="282" y="357.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">cellule cible</text>
+  <text x="282" y="373.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(Apoptose)</text>
+  <text x="300" y="462" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
+</svg>

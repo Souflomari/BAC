@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 136" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : extrait du code génétique. CGA et AGA : Arg ; AUA et AUU : Ile ; CAA et CAG : Gln ; CUU et CUA : Leu ; GCU et GCC : Ala ; GUU et GUC : Val ; GAA et GAG : Ac.glu ; UUU et UUC : Phe.">
+  <!--
+    Sujet de SVT 2022, session normale, filière SVT (NS 32F), exercice 1, document 3, page 3.
+  -->
+  <rect x="6" y="6" width="568" height="98" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M6 58L574 58" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="51" y="37" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Codons</text>
+  <text x="51" y="77" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Acides</text>
+  <text x="51" y="93" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">aminés</text>
+  <path d="M96 6L96 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="125.9" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CGA</text>
+  <text x="125.9" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AGA</text>
+  <text x="125.9" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Arg</text>
+  <path d="M155.8 6L155.8 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="185.7" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AUA</text>
+  <text x="185.7" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">AUU</text>
+  <text x="185.7" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Ile</text>
+  <path d="M215.5 6L215.5 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="245.4" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CAA</text>
+  <text x="245.4" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CAG</text>
+  <text x="245.4" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Gln</text>
+  <path d="M275.2 6L275.2 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="305.1" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CUU</text>
+  <text x="305.1" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">CUA</text>
+  <text x="305.1" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Leu</text>
+  <path d="M335 6L335 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="364.9" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GCU</text>
+  <text x="364.9" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GCC</text>
+  <text x="364.9" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Ala</text>
+  <path d="M394.8 6L394.8 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="424.6" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GUU</text>
+  <text x="424.6" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GUC</text>
+  <text x="424.6" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Val</text>
+  <path d="M454.5 6L454.5 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="484.4" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GAA</text>
+  <text x="484.4" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">GAG</text>
+  <text x="484.4" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Ac.glu</text>
+  <path d="M514.2 6L514.2 104" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="544.1" y="28" fill="var(--figure-ink)" font-size="14" text-anchor="middle">UUU</text>
+  <text x="544.1" y="48" fill="var(--figure-ink)" font-size="14" text-anchor="middle">UUC</text>
+  <text x="544.1" y="85.5" fill="var(--figure-ink)" font-size="14" text-anchor="middle">Phe</text>
+  <text x="290" y="128" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

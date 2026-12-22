@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758 232" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : à gauche, un virus de la grippe, rond, couvert de protéines d’hémagglutinine ; quatre anticorps anti-hémagglutinine, en forme de Y, tiennent ces protéines. À droite, une cellule cible du virus, avec son noyau ; sa membrane porte sept récepteurs spécifiques de l’hémagglutinine, tous vides. Entre les deux, une double flèche barrée d’une croix : « Interaction impossible ».">
+  <!--
+    Sujet de SVT 2022, session normale, filière SVT (NS 32F), exercice 3, document 2, page 5.
+    Même disposition que le sujet ; formes redessinées à notre main (le sujet est lui-même un schéma).
+  -->
+  <circle cx="253.4" cy="102.3" r="30" fill="var(--figure-surface)" stroke="var(--figure-ink-soft)" stroke-width="4"/>
+  <g transform="translate(253.4 72.3) rotate(0)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(274.6 81.1) rotate(45)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(283.1 106.5) rotate(98)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(274.2 123.9) rotate(136)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(249.7 132.1) rotate(187)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(229.4 120.4) rotate(233)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(224.7 93.6) rotate(287)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(232.2 81.1) rotate(-45)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
+  <g transform="translate(233.9 54.1) rotate(-22)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+    <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
+  <g transform="translate(302.2 84.5) rotate(70)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+    <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
+  <g transform="translate(227.4 147.4) rotate(210)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+    <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
+  <g transform="translate(202.2 111.4) rotate(260)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+    <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
+  <path d="M506.4 46.1C514.6 47.4 533 49.9 542.3 55.3C551.7 60.6 557.5 68.4 562.9 78C568.2 87.6 576.4 98.8 574.6 112.7C572.7 126.6 561.1 152 551.8 161.7C542.8 171.2 531.7 170.5 519.6 170.1C507.5 169.8 489.2 165.1 479.3 159.5C469.3 153.9 464.5 147.5 460.3 136.8C456 126.2 451.7 108 453.6 95.6C455.4 83.4 464.7 71.1 471.2 63.1C477.9 55 487.2 50.5 493.2 47.5C499.2 44.5 498.2 44.8 506.4 46.1z" fill="var(--figure-ink-soft)" fill-opacity="0.12"/>
+  <path d="M506.4 46.1C514.6 47.4 533 49.9 542.3 55.3C551.7 60.6 557.5 68.4 562.9 78C568.2 87.6 576.4 98.8 574.6 112.7C572.7 126.6 561.1 152 551.8 161.7C542.8 171.2 531.7 170.5 519.6 170.1C507.5 169.8 489.2 165.1 479.3 159.5C469.3 153.9 464.5 147.5 460.3 136.8C456 126.2 451.7 108 453.6 95.6C455.4 83.4 464.7 71.1 471.2 63.1C477.9 55 487.2 50.5 493.2 47.5C499.2 44.5 498.2 44.8 506.4 46.1z" stroke="var(--figure-ink)" stroke-width="1.7" fill="none" stroke-linejoin="round"/>
+  <circle cx="515.2" cy="106.7" r="16" fill="var(--figure-ink-soft)" fill-opacity="0.45" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <g transform="translate(538.4 48.1) rotate(11.9)"><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-surface)"/><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-ink-soft)" fill-opacity=".75" stroke="var(--figure-ink)" stroke-width="1"/></g>
+  <g transform="translate(569.7 81.5) rotate(65.7)"><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-surface)"/><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-ink-soft)" fill-opacity=".75" stroke="var(--figure-ink)" stroke-width="1"/></g>
+  <g transform="translate(566.9 135.4) rotate(109.2)"><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-surface)"/><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-ink-soft)" fill-opacity=".75" stroke="var(--figure-ink)" stroke-width="1"/></g>
+  <g transform="translate(482.4 52.3) rotate(-36.6)"><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-surface)"/><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-ink-soft)" fill-opacity=".75" stroke="var(--figure-ink)" stroke-width="1"/></g>
+  <g transform="translate(474.3 157.4) rotate(222.4)"><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-surface)"/><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-ink-soft)" fill-opacity=".75" stroke="var(--figure-ink)" stroke-width="1"/></g>
+  <g transform="translate(450.5 100.6) rotate(270)"><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-surface)"/><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-ink-soft)" fill-opacity=".75" stroke="var(--figure-ink)" stroke-width="1"/></g>
+  <g transform="translate(538.9 169.5) rotate(169.5)"><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-surface)"/><path d="M-7 10L-10 -10L-5 -10A5.5 5.5 0 0 0 5 -10L10 -10L7 10z" fill="var(--figure-ink-soft)" fill-opacity=".75" stroke="var(--figure-ink)" stroke-width="1"/></g>
+  <path d="M373.1 93.5L334.9 93.5" stroke="var(--figure-ink)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <path d="M326.9 93.5L334.9 89.7L334.9 97.3z" fill="var(--figure-ink)"/>
+  <path d="M373.1 93.5L411.2 93.5" stroke="var(--figure-ink)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <path d="M419.2 93.5L411.2 97.3L411.2 89.7z" fill="var(--figure-ink)"/>
+  <path d="M361.1 79.5L385.1 107.5" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <path d="M386.1 81.5L360.1 105.5" stroke="var(--figure-ink)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+  <rect x="327.1" y="17.5" width="92" height="42" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="373.1" y="34.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Interaction</text>
+  <text x="373.1" y="50.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">impossible</text>
+  <text x="120" y="30" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Virus de la grippe</text>
+  <path d="M150 37L240.6 94.1" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M247.4 98.3L238.6 97.3L242.6 90.8z" fill="var(--figure-ink)"/>
+  <text x="6" y="78" fill="var(--figure-ink)" font-size="13">Protéine d’hémagglutinine</text>
+  <path d="M148 84L201.4 91.2" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M209.4 92.3L200.9 95L201.9 87.5z" fill="var(--figure-ink)"/>
+  <text x="6" y="150" fill="var(--figure-ink)" font-size="13">Anticorps Anti-</text>
+  <text x="6" y="166" fill="var(--figure-ink)" font-size="13">Hémagglutinine</text>
+  <path d="M108 152L170.2 121.8" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M177.4 118.3L171.8 125.2L168.5 118.4z" fill="var(--figure-ink)"/>
+  <text x="617.4" y="48" fill="var(--figure-ink)" font-size="13">Récepteur spécifique</text>
+  <text x="617.4" y="64" fill="var(--figure-ink)" font-size="13">de l’hémagglutinine</text>
+  <path d="M647.4 69L591.2 73.7" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M583.2 74.3L590.9 69.9L591.5 77.5z" fill="var(--figure-ink)"/>
+  <text x="617.4" y="104.9" fill="var(--figure-ink)" font-size="13">Cellule cible du</text>
+  <text x="617.4" y="120.9" fill="var(--figure-ink)" font-size="13">virus</text>
+  <path d="M612.4 101.9L562 108.8" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M554.1 109.8L561.5 105L562.6 112.5z" fill="var(--figure-ink)"/>
+  <text x="379" y="224" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>
