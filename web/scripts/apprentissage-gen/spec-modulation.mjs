@@ -94,7 +94,7 @@ export default {
       "c écrite en km·s⁻¹ au lieu de m·s⁻¹": "i",
     },
     "am-expression": {
-      "fréquence de la porteuse et du message confondues": L("porteuse-signal-confondus"),
+      "condition F_p ≫ f_s mal jugée": L("porteuse-signal-confondus"),
       "définition de la modulation avec la fréquence": L("porteuse-signal-confondus"),
       "S_m non divisé par U₀": L("taux-calcul"),
       "m = U₀/S_m": L("taux-calcul"),
@@ -115,6 +115,8 @@ export default {
       "m avec U_max seul au dénominateur": L("taux-calcul"),
       "m inversé ou rapport des extrema": L("taux-calcul"),
       "enveloppe repliée lue comme une enveloppe juste": L("surmodulation-nature"),
+      "enveloppe juste lue comme une enveloppe repliée": L("surmodulation-nature"),
+      "condition F_p ≫ f_s mal jugée": L("porteuse-signal-confondus"),
     },
     "am-spectre": {
       "raie lue à f_s au lieu de F_p ± f_s": L("raies-mal-placees"),

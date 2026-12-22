@@ -156,7 +156,7 @@ scene("courbe", {
     const fil = (x1, y1, x2, y2) => line(B, "k-ink", 4, { x1, y1, x2, y2 });
     E("circle", { cx: 90, cy: 168, r: 24, class: "nofill k-ink", "stroke-width": 4 }, B);
     E("path", { d: "M76 168 q7 -14 14 0 t14 0", class: "nofill k-ink", "stroke-width": 3.5 }, B);
-    fil(90, 144, 90, 128); fil(90, 128, 150, 128); fil(90, 192, 90, 218); fil(90, 218, 420, 218);
+    fil(90, 144, 90, 128); fil(90, 128, 150, 128); fil(90, 192, 90, 218); fil(90, 218, 300, 218);
     E("path", { d: "M150 112 L150 144 L184 128 Z", class: "s-ink" }, B); fil(188, 112, 188, 144); fil(184, 128, 330, 128);
     lab(B, 168, 106, "D", "rl-l s-ink", "middle", 26);
     // R
@@ -166,10 +166,10 @@ scene("courbe", {
     this.dCap = E("g", {}, B);
     line(this.dCap, "k-ink", 4, { x1: 380, y1: 128, x2: 380, y2: 164 }); line(this.dCap, "k-ink", 4, { x1: 360, y1: 164, x2: 400, y2: 164 }); line(this.dCap, "k-ink", 4, { x1: 360, y1: 180, x2: 400, y2: 180 }); line(this.dCap, "k-ink", 4, { x1: 380, y1: 180, x2: 380, y2: 218 });
     lab(this.dCap, 412, 178, "C", "rl-l s-ink", "start", 26);
-    fil(300, 128, 380, 128);
+    line(this.dCap, "k-ink", 4, { x1: 300, y1: 128, x2: 380, y2: 128 }); line(this.dCap, "k-ink", 4, { x1: 300, y1: 218, x2: 380, y2: 218 });
     this.dHp = E("g", {}, B);
     const H = this.dHp;
-    line(H, "k-ink", 4, { x1: 420, y1: 218, x2: 720, y2: 218 }); line(H, "k-ink", 4, { x1: 380, y1: 128, x2: 480, y2: 128 }); line(H, "k-ink", 4, { x1: 480, y1: 108, x2: 480, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 108, x2: 496, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 128, x2: 620, y2: 128 });
+    line(H, "k-ink", 4, { x1: 380, y1: 218, x2: 720, y2: 218 }); line(H, "k-ink", 4, { x1: 380, y1: 128, x2: 480, y2: 128 }); line(H, "k-ink", 4, { x1: 480, y1: 108, x2: 480, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 108, x2: 496, y2: 148 }); line(H, "k-ink", 4, { x1: 496, y1: 128, x2: 620, y2: 128 });
     lab(H, 488, 98, "C_{2}", "rl-l s-ink", "middle", 26);
     line(H, "k-ink", 4, { x1: 590, y1: 128, x2: 590, y2: 150 }); E("rect", { x: 578, y: 150, width: 24, height: 44, class: "nofill k-ink", "stroke-width": 4 }, H); line(H, "k-ink", 4, { x1: 590, y1: 194, x2: 590, y2: 218 });
     lab(H, 620, 178, "R_{2}", "rl-l s-ink", "start", 26);
@@ -351,7 +351,7 @@ scene("courbe", {
       this.bU.setAttribute("d", courbe((ms) => S23.uMsg(ms * 1e-3) * Math.cos((2 * Math.PI * ms * 1e-3) / S23.Tp), 0, S23.nx, X, Y, 1400));
       const px = X(7), py = yc - 2 * dy;
       setL(this.bLv, px, py, px, py - dy + 4); setL(this.bLh, px, py, px + dx - 4, py);
-      setT(this.bLvT, px - 12, py - dy / 2 + 8); setT(this.bLhT, px + 12, py - 12); this.bLhT.setAttribute("text-anchor", "start");
+      setT(this.bLvT, px - 12, py - dy / 2 + 8); setT(this.bLhT, px + 4, py + 30); this.bLhT.setAttribute("text-anchor", "start");
       setR(this.bEt, px - 52, py - dy - 22, 52 + dx + 26, dy + 70); show(this.bEt, p.etal);
       const yT = yc + 3.55 * dy;
       this.bTs.set(X(0), yT, X(5), yT, X(2.5), yT - 12, "*T*_{s}"); show(this.bTs.g, clamp(p.rep, 0, 1));
