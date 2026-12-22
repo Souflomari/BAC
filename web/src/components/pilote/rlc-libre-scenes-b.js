@@ -104,8 +104,11 @@ scene("courbe", {
     this.bE = E("g", {}, B0);
     this.bEt = [0, 1, 2].map(() => lab(this.bE, 130, 0, "", "rl-l rl-halo s-ink", "start", 26));
     this.bCoin = E("g", {}, B0);
-    E("rect", { x: 720, y: 118, width: 170, height: 52, class: "s-bg k-dim", "stroke-width": 2 }, this.bCoin);
-    lab(this.bCoin, 805, 152, "5V / 0,5 ms", "rl-l s-ink", "middle", 26);
+    // l'étalon du sujet : un coin en L, deux flèches d'une division, posé à 2 divisions de l'origine et 1 au-dessus de l'axe
+    { const cx = XA + 260, cy = 252, w = 130, h = 78;
+      E("path", { d: `M${cx} ${cy - h}V${cy}H${cx + w}M${cx - 7} ${cy - h + 13}L${cx} ${cy - h}L${cx + 7} ${cy - h + 13}M${cx + w - 13} ${cy - 7}L${cx + w} ${cy}L${cx + w - 13} ${cy + 7}`, class: "k-ink nofill", "stroke-width": 3, "stroke-linejoin": "round" }, this.bCoin);
+      lab(this.bCoin, cx - 12, cy - h / 2 + 8, "5V", "rl-l rl-halo s-ink", "end", 26);
+      lab(this.bCoin, cx + w / 2 + 4, cy + 32, "0,5 ms", "rl-l rl-halo s-ink", "middle", 26); }
 
     /* ----- la figure 3 du sujet 2025 ----- */
     const D0 = this.D = E("g", {}, g);
@@ -207,7 +210,9 @@ scene("courbe", {
         const ax = this.bAx; ax.textContent = "";
         for (let d = 0; d <= 6; d++) E("line", { x1: X(d), y1: Y(10), x2: X(d), y2: Y(-10), class: "k-dim", "stroke-width": d === 0 ? 2.5 : 1.5, "stroke-dasharray": d === 0 ? "" : "2 9" }, ax);
         for (let v = -10; v <= 10; v += S23.divV) E("line", { x1: X(0), y1: Y(v), x2: X(6), y2: Y(v), class: "k-dim", "stroke-width": v === 0 ? 2.5 : 1.5, "stroke-dasharray": v === 0 ? "" : "2 9" }, ax);
-        lab(ax, X(0) - 12, Y(10) + 7, "u_{C}", "t-sous s-c", "end", 22);
+        lab(ax, X(0), Y(10) - 14, "*u*_{C} (V)", "rl-l s-c", "start", 26);
+        lab(ax, X(0) - 12, Y(0) + 7, "0", "t-sous s-c", "end", 22);
+        lab(ax, X(6) + 12, Y(0) + 8, "*t* (ms)", "rl-l s-c", "start", 26);
       }
       const f = (d) => S23.U0 * Math.cos((2 * Math.PI * d * S23.divT) / S23.T0);
       this.b1.setAttribute("d", courbe(f, 0, 6, X, Y, 240)); this.b1.style.strokeDashoffset = 1000 * (1 - clamp(p.curve, 0, 1));
@@ -230,6 +235,7 @@ scene("courbe", {
         [-8, -4, 0, 4, 8].forEach((v) => E("line", { x1: X(0), y1: Y(v), x2: X(10), y2: Y(v), class: "k-dim", "stroke-width": v === 0 ? 2.5 : 1.5, "stroke-dasharray": v === 0 ? "" : "2 9" }, ax));
         [4, 0, -4].forEach((v) => lab(ax, X(0) - 12, Y(v) + 7, fr(v, 0), "t-sous s-c", "end", 22));
         lab(ax, X(10), Y(10) - 22, "*u*_{C} (V)", "rl-l s-c", "end", 26);
+        lab(ax, X(10) + 14, Y(0) + 8, "*t*", "rl-l s-c", "start", 26);
       }
       this.d1.setAttribute("d", courbe(f, 0, 10, X, Y, 360)); this.d1.style.strokeDashoffset = 0;
       this.dEt.set(X(0), X(1), Y(-10) + 40, `${sciRF(S25.div, 0)} s`); show(this.dEt.g, p.etal);

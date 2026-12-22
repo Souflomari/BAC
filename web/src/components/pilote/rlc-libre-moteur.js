@@ -234,7 +234,7 @@ const STEPS=[
   pari:{label:'La pseudo-période T, comparée à T₀ :',reveal:[{p:{gh:1},d:900},{p:{lect:1},d:500}],
     apres:{html:`<p><b>Pour un amortissement faible, R ne change presque pas le rythme : elle freine.</b></p><p>Le mot : [[pseudoperiode|pseudo-période]].</p><p>Au bac : « la pseudopériode est égale à la période propre » (2020 N, Ex. IV, II-3).</p><p class="small">Pour aller plus loin : calculé avec R + r = ${fr(RT,0)} Ω, T = ${Tpseudo} ms et T₀ = ${Ttrue} ms.</p>`},
     ...BET([
-    ['voisine de T₀ : au bac on prend T ≈ T₀','Oui : la résistance freine l’amplitude, presque pas le rythme.',1],
+    ['voisine de T₀ : R freine l’amplitude, pas le rythme','Oui : la résistance freine l’amplitude, presque pas le rythme.',1],
     ['nettement plus longue : R freine, donc ralentit','Tu as cru que R change nettement le rythme. Elle freine l’amplitude ; la pseudo-période reste voisine de T₀.'],
     ['plus courte : plus R est grande, plus ça oscille vite','Tu as pris la résistance pour un accélérateur. Elle freine l’amplitude ; le rythme reste voisin de T₀.']])}},
 {cle:'regimes',beat:5,scene:'courbe',ctl:'rlc',needLabel:'Fais les trois réglages d’abord',set:CV({curve:1,nom:1,mot:0,Rt:RT,gh:0,lect:0,axeFixe:1}),sujet:'les régimes d’amortissement',
@@ -433,7 +433,7 @@ const CTL={
       const val=()=>{const L=CRANS_L[+I.L.value],C=CRANS_C[+I.C.value],Rt=cransRt(L,C)[+I.R.value];return {L,C,Rt};};
       const lab=()=>{const {L,C,Rt}=val();Oo.R.textContent=`${fr(Rt-R_BOB,0)} Ω`;Oo.L.textContent=`${fr(L,2)} H`;Oo.C.textContent=`${fr(C*1e6,1)} µF`;};
       const note=()=>{const {L,C,Rt}=val(),fait=S.rlcBouges.length>=3;
-        fb.innerHTML=ix(`<i>R</i> + <i>r</i> = ${fr(Rt,0)} Ω (<i>r</i> = ${rv} Ω) ; <i>T</i><sub>0</sub> = ${d1(periodePropre(L,C)*1e3)} ms ; régime ${NOM_REGIME[regime(Rt,L,C)]}.<br>${ks.map(k=>`${S.rlcBouges.includes(k)?'✓':'·'} ${k}`).join(' ')}${fait?'.<br><b>L et C règlent la période propre, R l’amortissement.</b>':''}`);};
+        fb.innerHTML=ix(`<i>R</i> + <i>r</i> = ${fr(Rt,0)} Ω (<i>r</i> = ${rv} Ω) ; <i>T</i><sub>0</sub> = ${d1(periodePropre(L,C)*1e3)} ms ; régime ${NOM_REGIME[regime(Rt,L,C)]}.<br>${ks.map(k=>`${S.rlcBouges.includes(k)?'✓':'·'} ${k}`).join(' ; ')}${fait?'.<br><b>L et C règlent la période propre, R l’amortissement.</b>':''}`);};
       const poser=(k,v,marquer)=>{I[k].value=v;const {L,C,Rt}=val();sc.p.L=L;sc.p.C=C;sc.p.Rt=Rt;sc.render();lab();
         S.rlcPos={R:+I.R.value,L:+I.L.value,C:+I.C.value};
         if(marquer&&!S.rlcBouges.includes(k))S.rlcBouges.push(k);
