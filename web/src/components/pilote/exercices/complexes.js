@@ -191,7 +191,7 @@ export const EXERCICES = [
       ]);
       const q3 = opts(h, "un demi-tour autour de $O$", [
         { t: "un quart de tour autour de $O$", fb: "Tu as compté une seule multiplication par $i$. Multiplier par $i^2 = -1$ fait deux quarts de tour.", erreur: "demi-tour pris pour un quart de tour" },
-        { t: "un miroir d’axe des réels", fb: "Tu as pris la multiplication par $i^2$ pour le conjugué. Multiplier par $-1$ est la symétrie de centre $O$.", erreur: "opposé pris pour le conjugué" },
+        { t: "la symétrie d’axe réel", fb: "Tu as pris la multiplication par $i^2$ pour le conjugué. Multiplier par $-1$ est la symétrie de centre $O$.", erreur: "opposé pris pour le conjugué" },
       ]);
       return {
         enonce: `<p>Le point $M$ a pour affixe $z = ${ct(z)}$ dans un repère orthonormé.</p>`,
