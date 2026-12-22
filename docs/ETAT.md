@@ -35,10 +35,10 @@ vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 L'[audit du 22 décembre](audits/2026-12-22-audit-methode.md) fixe l'ordre, et l'[ADR 0053](decisions/0053-critere-d-arret-et-seances-courtes.md)
 dit quand une leçon est finie.
 
-1. **Relire les corrections** par un lecteur neuf. Celles des 30 rapports de Neon (PR 91 à 120) sont entrées le
-   22 décembre, un commit par leçon, sauf `muscle` et `genie-genetique` (branches `corrections/muscle` et
-   `corrections/genie-genetique`, dans leurs séances). Une leçon n'est finie qu'après cette relecture ; sa PR de
-   rapport se ferme alors, et la leçon entre dans `web/src/lib/pilotes.ts`, la liste de celles que le site propose.
+1. **Finir** les leçons corrigées. Les 30 rapports de Neon (PR 91 à 120) sont entrés le 22 décembre, un commit par leçon ou
+   par groupe de leçons. Trois lecteurs neufs ont relu ces changements sur le code et par calcul (aucun bloquant, onze
+   défauts corrigés), sauf `muscle` et `genie-genetique`, à relire. Restent, avant de fermer une PR de rapport et d'ajouter
+   la leçon à `web/src/lib/pilotes.ts` : ces deux relectures, et un regard sur les animations en mouvement.
 2. **Écrire** particule-chargee : plan révisé (`docs/refonte/specs/particule-chargee.md`), à relire ; trois sujets du bac
    transcrits et vérifiés.
 3. **Compter les ruses par question** : le contrôle de la branche `corrections/ruses` (commit f0eaf4c1) est plus juste,
