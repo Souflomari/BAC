@@ -396,7 +396,7 @@ ok("exposant lu comme facteur : plus de lien vers le RC", "l'erreur e^{2x} = 2e�
 ok("dénombrer en méiose et « et » en transmission", "les choix additionnés en méiose (2 × n), puis l'addition pour « et » dans deux exercices de transmission : la méiose est le prérequis retenu", () => {
   const a = analyse([
     X(0, "gametes-2n", 51, { lecon: "meiose", juste: false, erreur: "le nombre de types s’additionne (2 × n)" }),
-    X(3, "f2-monohybride", 52, { lecon: "transmission", juste: false, erreur: "addition pour « et »" }),
+    X(3, "f2-monohybride", 52, { lecon: "transmission", "heredite-sexe", juste: false, erreur: "addition pour « et »" }),
     X(3, "f2-deux-genes", 53, { lecon: "transmission", juste: false, erreur: "addition pour « et »", h: 1 }),
   ], { maintenant: maintenant(4) });
   assert.equal(a.hypotheses[0].amont, "conception:meiose.additionner-choix");

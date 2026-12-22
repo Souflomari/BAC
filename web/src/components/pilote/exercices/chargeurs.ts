@@ -14,6 +14,7 @@ const CHARGEURS: Record<keyof typeof CATALOGUE, () => Promise<Module>> = {
   exponentielle: () => import("./exponentielle.js"),
   meiose: () => import("./meiose.js"),
   transmission: () => import("./transmission.js"),
+  "heredite-sexe": () => import("./heredite-sexe.js"),
   noyaux: () => import("./noyaux.js"),
   suites: () => import("./suites.js"),
   "dipole-rc": () => import("./dipole-rc.js"),

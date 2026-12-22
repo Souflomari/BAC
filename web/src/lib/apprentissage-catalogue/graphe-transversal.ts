@@ -66,6 +66,7 @@ export const MATIERES: Record<string, Matiere> = {
   "expression-genetique": "svt",
   meiose: "svt",
   transmission: "svt",
+  "heredite-sexe": "svt",
   "genetique-humaine": "svt",
   "genetique-populations": "svt",
   "mitose-adn": "svt",
