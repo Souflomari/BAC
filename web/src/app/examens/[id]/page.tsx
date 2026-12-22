@@ -10,14 +10,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { listEpreuves, getEpreuve, epreuveTitre, filiereLabel, type ExamExercice } from "@/lib/examens";
+import { listEpreuves, getEpreuve, epreuveTitre, filiereLabel, estRestitution, type ExamExercice } from "@/lib/examens";
 import { frenchTypography } from "@/lib/frenchTypography";
 import { formatPoints } from "@/lib/bareme";
 import { EpreuveShell, type EpreuveData } from "@/components/examens/EpreuveShell";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
 import { loadNotion } from "@/lib/content";
-import { pilotesDuChapitre } from "@/lib/pilotes";
+import { pilotesDuChapitre, PILOTES_PROPOSES } from "@/lib/pilotes";
+import type { RefChapitre } from "@/lib/bilan-epreuve";
 import type { FiliereId, SubjectId } from "@/lib/curriculum";
 import { figuresDesEnonces } from "@/lib/figuresEnonceServeur";
 
@@ -53,6 +54,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
 const NUMERO_LIBELLE = /Exercice\s+([IVX]+|\d+)/i;
 const ROMAINS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
 function numeroSurLaCopie(label: string | undefined, id: string, parIdentifiant: boolean): number | null {
+  if (estRestitution(label)) return 0;
   if (!parIdentifiant && label) {
     const m = label.match(NUMERO_LIBELLE);
     if (m) {
@@ -66,22 +68,42 @@ function numeroSurLaCopie(label: string | undefined, id: string, parIdentifiant:
 }
 
 /** Les filières de l'application qui passent cette épreuve (« SExp » : PC et SVT ont la même épreuve de maths). */
-const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"] };
+const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"], SVT: ["svt"] };
 
 /** Les leçons interactives du chapitre d'un morceau, celles que cette filière étudie. */
-function leconsDe(x: ExamExercice, filiere: string) {
+function leconsDe(x: Pick<ExamExercice, "subject" | "notionSlug">, filiere: string) {
   const ids = FILIERES_DE[filiere] ?? [];
   return pilotesDuChapitre(x.subject as SubjectId, x.notionSlug)
     .filter((l) => !l.filieres || l.filieres.some((f) => ids.includes(f)))
     .map((l) => ({ cle: l.cle, titre: frenchTypography(l.titre) }));
 }
 
-/** Les figures de l'énoncé d'un morceau, lues dans le `media/` de sa notion. */
+/** Le chapitre d'une question qui ne relève pas de celui de son morceau (`revoir`). */
+function chapitreDe(revoir: string | undefined, filiere: string): RefChapitre | undefined {
+  if (!revoir) return undefined;
+  const [matiere, slug] = revoir.split("/");
+  if (matiere === "pilote") {
+    const l = PILOTES_PROPOSES.find((p) => p.cle === slug);
+    if (!l) return undefined;
+    const titre = frenchTypography(l.titre);
+    return { subject: l.matiere, notionSlug: null, notionTitle: titre, lecons: [{ cle: l.cle, titre }] };
+  }
+  const notion = loadNotion(revoir);
+  if (!notion) return undefined;
+  return {
+    subject: matiere,
+    notionSlug: slug,
+    notionTitle: frenchTypography(notion.meta.title),
+    lecons: leconsDe({ subject: matiere, notionSlug: slug }, filiere),
+  };
+}
+
+/** Les figures d'un morceau (énoncé et correction), lues dans le `media/` de sa notion. */
 function figuresDe(x: ExamExercice) {
   const notion = loadNotion(`${x.subject}/${x.notionSlug}`);
   if (!notion) return undefined;
   return figuresDesEnonces(
-    [x.entry.intro, ...x.entry.questions.map((q) => q.stem)],
+    [x.entry.intro, ...x.entry.questions.flatMap((q) => [q.stem, q.corrigeOfficiel, q.reasoning])],
     notion.mediaSvgs,
     notion.mediaStages
   );
@@ -100,6 +122,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
     dureeOfficielleMin: ep.dureeOfficielleMin,
     complete: ep.complete,
     nbExercices: ep.nbExercices,
+    restitution: ep.restitution,
     exercices: ep.exercices.map((x) => ({
       numero: numeroSurLaCopie(x.exerciseLabel, x.entry.id, parIdentifiant),
       subject: x.subject,
@@ -128,6 +151,9 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
         partOfficiel: q.partOfficiel,
         stem: q.stem,
         reasoning: q.reasoning,
+        corrigeOfficiel: q.corrigeOfficiel,
+        points: q.points,
+        chapitre: chapitreDe(q.revoir, ep.filiere),
       })),
     })),
   };
@@ -141,7 +167,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
       // tout de suite (SM 2020, la seule du corpus).
       libelle: ep.complete ? "barème national" : "sur 20 disponibles",
     },
-    { valeur: String(ep.nbExercices), unite: ep.nbExercices > 1 ? "exercices" : "exercice", libelle: "sur le sujet" },
+    { valeur: String(ep.nbExercices), unite: ep.nbExercices > 1 ? "exercices" : "exercice", libelle: ep.restitution ? "et la partie I" : "sur le sujet" },
   ];
 
   return (

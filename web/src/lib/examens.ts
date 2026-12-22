@@ -34,9 +34,9 @@ export interface ExamExercice {
 export interface Epreuve {
   /** ex. "spc-2023-normale" — le segment d'URL. */
   id: string;
-  /** Le flux du sujet réel : "SPC" | "SM" | "SExp". */
+  /** Le flux du sujet réel : "SPC" | "SM" | "SExp" | "SVT" (l'épreuve de SVT de la filière SVT). */
   filiere: string;
-  /** La matière du produit : "pc" | "maths". */
+  /** La matière du produit : "pc" | "maths" | "svt". */
   matiere: string;
   year: number;
   session: string;
@@ -53,8 +53,13 @@ export interface Epreuve {
    * SPC 2023 normale disait « 10 exercices » pour un sujet qui en a quatre.
    * Un élève qui jauge « est-ce que je peux faire ça ce soir » lisait une
    * copie deux fois plus grosse que la vraie.
+   *
+   * La partie « restitution des connaissances » d'un sujet de SVT n'est pas un
+   * exercice : elle ne compte pas ici, `restitution` la signale.
    */
   nbExercices: number;
+  /** Le sujet s'ouvre sur une partie I de restitution des connaissances (SVT). */
+  restitution: boolean;
   /**
    * Somme des `duration_min` des entrées.
    *
@@ -92,9 +97,15 @@ function romainOuArabe(brut: string): number | null {
   return Number.isNaN(n) ? null : n;
 }
 
+/** « Partie I — Restitution des connaissances » (SVT) : avant l'exercice 1, donc au rang 0. */
+export function estRestitution(label?: string): boolean {
+  return /^Partie I\b.*restitution/i.test(label ?? "");
+}
+
 /** Numéro d'exercice depuis le label du sujet réel (arabe ou romain). */
 function numeroExercice(label?: string): number {
   if (!label) return 99;
+  if (estRestitution(label)) return 0;
   const m = label.match(/Exercice\s+([IVX]+|\d+)/i);
   if (!m) return 99;
   return romainOuArabe(m[1]) ?? 99;
@@ -209,6 +220,7 @@ function sousOrdre(label?: string): [number, number] {
 }
 
 function matierePour(filiere: string): string {
+  if (filiere === "SVT") return "svt";
   return filiere === "SPC" ? "pc" : "maths";
 }
 
@@ -233,6 +245,7 @@ export function listEpreuves(): Epreuve[] {
           session: s.session,
           pts: 0,
           nbExercices: 0,
+          restitution: false,
           minutes: 0,
           dureeOfficielleMin: s.filiere === "SM" ? 240 : 180,
           complete: false,
@@ -308,8 +321,9 @@ export function listEpreuves(): Epreuve[] {
       // compte QUATRE, ses six morceaux retombant tous sur le même 99.
       // Même restriction que le tri : seule une épreuve dont AUCUN libellé
       // n'est numéroté se compte sur les identifiants.
+      ep.restitution = ep.exercices.some((x) => estRestitution(x.exerciseLabel));
       ep.nbExercices = new Set(
-        ep.exercices.map((x) => {
+        ep.exercices.filter((x) => !estRestitution(x.exerciseLabel)).map((x) => {
           const n = aucunLibelleNumerote ? 99 : numeroExercice(x.exerciseLabel);
           return n === 99 ? numeroDepuisId(x.entry.id) : n;
         })
@@ -346,6 +360,7 @@ export function epreuveTitre(ep: Epreuve): string {
 
 export function filiereLabel(f: string): string {
   if (f === "SPC") return "Physique-Chimie · Sciences Physiques";
+  if (f === "SVT") return "SVT · Sciences de la Vie et de la Terre";
   if (f === "SM") return "Mathématiques · Sciences Maths";
   if (f === "SExp") return "Mathématiques · Sciences Expérimentales";
   return f;

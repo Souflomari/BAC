@@ -2,7 +2,7 @@
  * /examens — les épreuves réelles reconstituées (EXAM-MODE-SPEC §2, rapport 04
  * G-04-014).
  *
- * Page serveur : assemble les 39 épreuves depuis les banques (`listEpreuves`)
+ * Page serveur : assemble les épreuves depuis les banques (`listEpreuves`)
  * et passe des résumés sérialisés à `ListeExamens` (filtre par filière côté
  * client). Les partielles portent leur « X pts sur 20 disponibles » en clair.
  */
@@ -26,6 +26,7 @@ const LIBELLE_ONGLET: Record<string, string> = {
   SPC: "Physique-Chimie · PC",
   SExp: "Maths · PC / SVT",
   SM: "Maths · SM",
+  SVT: "SVT · SVT",
 };
 
 function resumer(ep: Epreuve): EpreuveResume {
@@ -36,7 +37,8 @@ function resumer(ep: Epreuve): EpreuveResume {
     session: ep.session,
     pts: ep.pts,
     nbExercices: ep.nbExercices,
-    nbParties: ep.exercices.length,
+    nbParties: ep.exercices.length - (ep.restitution ? 1 : 0),
+    restitution: ep.restitution,
     dureeOfficielleMin: ep.dureeOfficielleMin,
     complete: ep.complete,
   };
@@ -46,7 +48,7 @@ export default function ExamensPage() {
   const epreuves = listEpreuves();
   const completes = epreuves.filter((e) => e.complete).length;
 
-  const groupes: GroupeExamens[] = ["SPC", "SExp", "SM"]
+  const groupes: GroupeExamens[] = ["SPC", "SExp", "SM", "SVT"]
     .map((id) => {
       const liste = epreuves.filter((e) => e.filiere === id).map(resumer);
       const libelleComplet = filiereLabel(id);
@@ -77,8 +79,9 @@ export default function ExamensPage() {
             l’épreuve, auto-évaluation au barème.
           </p>
           <p className="mt-3 max-w-[60ch] text-body-sm text-secondary">
-            Pas encore ici&#8239;: les sujets de SVT, et ceux de physique-chimie des
-            filières SM et SVT.
+            En SVT, un seul sujet pour l’instant&#8239;: celui de la filière SVT, 2024,
+            session normale. Pas encore ici&#8239;: les autres sujets de SVT, et ceux de
+            physique-chimie des filières SM et SVT.
           </p>
         </div>
         <p className="border-t-2 border-accent pt-3 text-body-sm text-secondary bp-large:col-span-5">

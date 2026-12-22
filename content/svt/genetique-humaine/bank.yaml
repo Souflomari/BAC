@@ -1,0 +1,182 @@
+# Annales de SVT, filière SVT. Sujet et corrigé : docs/sujets/svt/expression-information-genetique.md.
+# L'énoncé et `corrige_officiel` sont mot pour mot ; `reasoning` et `note_maison` sont de nous.
+notion: svt/genetique-humaine
+
+entries:
+  - id: bk-2024-n-x2
+    title: "La maladie de Charcot : du gène à l'arbre généalogique"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/element/145877) ; corrigé NR 32F, pages 2 et 3 sur 5
+        (https://www.alloschool.com/element/145878). Barème : 1 + 1,5 + 1,25 + 0,5 + 0,75 = 5. Coquille gardée :
+        « A partir du le document 5 ». Document 2 : schéma à notre main d'après les deux dessins du sujet.
+    intro: |-
+      La sclérose latérale amyotrophique (SLA), connue sous le nom de « la maladie de Charcot », est une maladie neurodégénérative grave. Elle se traduit, par une faiblesse musculaire, des difficultés à marcher, des troubles de la déglutition et l'atteinte des muscles respiratoires qui cause le plus souvent le décès des patients. Cette maladie est due à la mort progressive des motoneurones localisés dans les centres nerveux. Pour comprendre l'origine génétique de cette maladie et son mode de transmission, on propose les données suivantes :
+
+      **Donnée 1 :** Les recherches ont montré que la maladie de Charcot est associée à l'activité d'une enzyme (protéine), la superoxyde dismutase 1 (SOD1), impliquée dans la neutralisation des molécules toxiques. Le document 1 présente l'activité de la superoxyde dismutase 1 et l'accumulation des molécules toxiques dans les motoneurones d'une personne saine et d'une personne malade. Le document 2 présente l'aspect des motoneurones et des muscles chez une personne saine et chez une personne malade.
+
+      | Document 1 | Activité de l'enzyme SOD1 en % | Accumulation des molécules toxiques |
+      |---|:-:|:-:|
+      | Motoneurones d'une personne saine | 100 | + |
+      | Motoneurones d'une personne malade | 20 | +++ |
+
+      \+ Faible ; +++ Forte
+
+      [[figure:2024-n-x2-document-2]]
+    note_maison: |-
+      Le document 2 est redessiné : nos neurones sont simplifiés. Ce que le sujet montre y est : un prolongement épais et un muscle épais chez la personne saine, un prolongement mince et un muscle mince chez la personne malade.
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En vous basant sur les documents 1 et 2, **comparez** l'activité de l'enzyme SOD1 et la quantité des molécules toxiques accumulées dans les motoneurones d'une personne saine et dans les motoneurones d'une personne malade, puis **montrez** la relation protéine - caractère. **(1pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          - L'activité de l'enzyme SOD1 dans les motoneurones de la personne saine est élevée (100 %), par contre elle est faible dans les motoneurones de la personne malade (20 %). **(0,25 pt)**
+          - Les motoneurones de la personne malade présentent une forte accumulation des molécules toxiques par contre cette accumulation est faible dans les motoneurones de la personne saine. **(0,25 pt)**
+
+          **Relation : Protéine-caractère (0,5 pt)**
+
+          - **Enzyme SOD1 (protéine) à forte activité (normale)** → Pas d'accumulation des molécules toxiques → Motoneurones en bon état → Muscle normal → Personne saine (caractère).
+          - **Enzyme SOD1 (protéine) à faible activité (anormale : dysfonctionnelle)** → Accumulation des molécules toxiques → Motoneurones endommagés → Muscle atrophié → Personne malade (caractère).
+        reasoning: |-
+          **Comparer.** Prends les deux colonnes du document 1 l'une après l'autre, avec les valeurs. L'activité de SOD1 : 100 % chez la personne saine, 20 % chez la personne malade. Les molécules toxiques : accumulation faible (+) contre forte (+++).
+
+          La chaîne du corrigé dit « pas d'accumulation » chez la personne saine. Le document montre un « + » : dans la comparaison, écris « faible ».
+
+          **Montrer la relation.** Pars de la **protéine** et arrive au **caractère**. Une question à chaque pas : « et donc ? »
+
+          - SOD1 neutralise les molécules toxiques (donnée 1).
+          - Si elle travaille mal, ces molécules s'accumulent.
+          - Elles abîment les motoneurones (document 2).
+          - Le muscle n'est plus bien commandé : il s'atrophie.
+          - La personne est malade.
+
+          Écris la chaîne **deux fois**, pour la personne saine et pour la personne malade. C'est la comparaison des deux qui montre la relation : si la protéine change, le caractère change.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2** : Les recherches ont montré que la synthèse de l'enzyme SOD1 est contrôlée par un gène portant le même nom SOD1. Le document 3 présente un fragment du brin non transcrit de l'allèle SOD1 normal chez un individu sain et un fragment du brin non transcrit de l'allèle SOD1 mutant chez un individu atteint de la maladie de Charcot. Le document 4 présente le tableau du code génétique.
+
+          [[figure:2024-n-x2-document-3]]
+
+          [[figure:2024-n-x2-document-4]]
+
+          **2.** En vous basant sur les documents 3 et 4, **donnez** les séquences d'ARNm et d'acides aminés correspondant à chacun des fragments des allèles SOD1 chez l'individu sain et chez l'individu malade, puis **expliquez** l'origine génétique de la maladie de Charcot. **(1,5 pts)**
+        corrige_officiel: |-
+          **Chez l'individu sain :**
+
+          ARNm : ACC AUG GAG AAC AUA CGG UCC GUU UCU **(0,25 pt)**
+
+          Séquence : Thr - Met - Ac.glu - Asn - Ile - Arg - Ser - Val - Ser **(0,25 pt)**
+
+          **Chez l'individu malade :**
+
+          ARNm : ACC AUG GAG AAC AUA CUG UCC GUU UCU **(0,25 pt)**
+
+          Séquence : Thr - Met - Ac.glu - Asn - Ile - Leu - Ser - Val - Ser **(0,25 pt)**
+
+          **Explication :**
+
+          Mutation par substitution du nucléotide G par T au niveau du triplet N° 6 dans le brin non transcrit (ou C par A dans le brin transcrit) → apparition d'un nouveau codon (CUG) qui code pour l'acide aminé « Leu » au lieu du codon (CGG) qui code pour l'acide aminé « Arg» → Synthèse d'une protéine SOD1 anormale (Enzyme) à faible activité → Accumulation des substances toxiques → Apparition de la maladie de Charcot. **(0,5 pt)**
+        reasoning: |-
+          **Avant d'écrire, lis le mot « non transcrit ».** Le brin non transcrit a la même séquence que l'ARNm : il suffit de remplacer chaque **T** par **U**. Pas besoin de complémentaire.
+
+          **L'ARNm.** Découpe en triplets, puis remplace T par U. Tout est identique chez les deux individus, sauf le triplet 6 :
+
+          | | Triplet 6 (ADN) | Codon (ARNm) | Acide aminé |
+          |---|:-:|:-:|:-:|
+          | Individu sain | CGG | CGG | Arg |
+          | Individu malade | CTG | CUG | Leu |
+
+          **Les acides aminés.** Lis chaque codon dans le document 4 : 1ère lettre à gauche, 2ème en haut, 3ème à droite.
+
+          **Expliquer.** Remonte de l'ADN jusqu'à la maladie : une **substitution** (G remplacé par T, triplet 6), donc un codon différent, donc un acide aminé différent (Leu au lieu de Arg), donc une enzyme SOD1 anormale et peu active, donc des molécules toxiques qui s'accumulent, donc la maladie.
+
+          **Le piège :** écrire le complémentaire du brin donné. Ce serait juste si le sujet donnait le brin **transcrit**.
+      - id: "3"
+        stem: |-
+          **Donnée 3** : Le document 5 présente l'arbre généalogique (pedigree) d'une famille dont certains membres sont touchés par la maladie de Charcot.
+
+          [[figure:2024-n-x2-document-5]]
+
+          **3.** A partir du le document 5, et sachant que l'individu IV₄ est hétérozygote, **montrez** que l'allèle responsable de la maladie de Charcot est dominant et porté par un chromosome non sexuel (autosome). **(1,25pts)**
+        corrige_officiel: |-
+          Acceptez toute réponse logique :
+
+          - L'individu IV₄ hétérozygote portant les 2 allèles, son phénotype « malade », montre que l'allèle responsable de la maladie est dominant noté **M,** et l'allèle normal est récessif noté **m**. **(0,5 pt)**
+          - La présence des femmes malades montre que l'allèle morbide n'est pas porté par le chromosome Y. **(0,25 pt)**
+          - La femme III₄ est saine issue du père II₃ malade montre que l'allèle responsable de la maladie n'est pas porté par le gonosome X. **(0,25 pt)**
+          - Donc l'allèle morbide est porté par un autosome. **(0,25 pt)**
+        reasoning: |-
+          **Dominant ?** Utilise l'aide de l'énoncé. IV₄ est hétérozygote : elle a un allèle normal et un allèle de la maladie. Or elle est **malade**. L'allèle qui s'exprime est donc celui de la maladie : il est dominant.
+
+          **Sur quel chromosome ?** On élimine, un par un.
+
+          - **Sur Y ?** Une femme n'a pas de Y. Or il y a des femmes malades (I₁, II₂, III₇, IV₄). Donc non.
+          - **Sur X ?** Un père donne son unique X à toutes ses filles. L'allèle est dominant : si le père II₃, malade, le portait sur X, toutes ses filles seraient malades. Or sa fille III₄ est **saine**. Donc non.
+
+          Ni Y, ni X : l'allèle est porté par un **autosome**.
+
+          **À retenir :** l'ordre compte. Le raisonnement sur X s'appuie sur « dominant ». Montre d'abord la dominance.
+
+          **L'oubli fréquent :** la phrase de conclusion. Elle vaut 0,25 point.
+      - id: 4-a
+        stem: |-
+          **4.** En vous basant sur le document 5 :
+
+          **a. Donnez** en **justifiant** la réponse, les génotypes des deux individus III₁ et III₂. **(0,5pt)**
+
+          *NB : Utiliser les symboles* **M** *et* **m** *pour désigner les allèles du gène étudié.*
+        corrige_officiel: |-
+          **Les génotypes des deux individus III₁ et III₂ :**
+
+          - L'individu III₁ → individu sain et l'allèle normal récessif : m//m **(0,25pt)**
+          - L'individu III₂ → individu malade (porteur d'un allèle M) et son père II₁ sain [m] : M//m **(0,25pt)**
+        reasoning: |-
+          **III₁ est saine.** « Sain » est récessif. Un caractère récessif ne se voit que si les deux allèles sont récessifs : **m//m**.
+
+          **III₂ est malade.** Il a donc au moins un M. Reste à trouver l'autre allèle : regarde ses parents. Son père II₁ est sain, donc m//m. Il n'a pu lui donner que **m**. III₂ est donc **M//m**.
+
+          **La règle :** pour une personne au phénotype dominant, cherche un parent ou un enfant au phénotype récessif. C'est lui qui révèle le deuxième allèle.
+      - id: 4-b
+        stem: |-
+          **b.** Le couple III₁ et III₂ désire avoir un enfant, **déterminez** la probabilité pour que cet enfant soit sain, **justifiez** votre réponse en vous aidant d'un échiquier de croisement. **(0,75pt)**
+        corrige_officiel: |-
+          **Détermination de la probabilité pour que le couple III₁ et III₂ donne naissance à un enfant sain :**
+
+          | Parents | III₁ ♀ | III₂ ♂ |
+          |---|:-:|:-:|
+          | Phénotypes | [m] | [M] |
+          | Génotypes | m//m | M//m |
+          | Gamètes | 1 m/ | ½ M/ et ½ m/ |
+
+          Echiquier de croisement : **(0,5pt)**
+
+          | Gamètes III₂ \ Gamètes III₁ | 1 m/ |
+          |:-:|:-:|
+          | ½ M/ | M//m [M] ½ |
+          | ½ m/ | m//m [m] ½ |
+
+          → La probabilité d'avoir un enfant sain 1/2 (50 %). **(0,25pt)**
+        reasoning: |-
+          Suis toujours le même ordre : phénotypes, génotypes, gamètes, échiquier, conclusion.
+
+          - III₁ est m//m : tous ses gamètes portent m.
+          - III₂ est M//m : une moitié de ses gamètes porte M, l'autre moitié porte m.
+
+          L'échiquier n'a donc que deux cases. M//m donne un enfant malade ; m//m donne un enfant sain. Chaque case a une probabilité de ½.
+
+          L'enfant a **une chance sur deux** d'être sain.
+
+          **À retenir :** cette probabilité vaut pour **chaque** enfant. Un premier enfant malade ne protège pas le suivant.

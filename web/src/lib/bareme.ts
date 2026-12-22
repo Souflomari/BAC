@@ -44,6 +44,11 @@ export function ptsDepuisStem(stem: string): number | null {
   return trouvees.reduce((s, m) => s + parseFloat(m[1].replace(",", ".")), 0);
 }
 
+/** Les points d'une question : ceux que donne le corrigé officiel (`points`), sinon ceux que son énoncé imprime. */
+export function ptsQuestion(q: { stem: string; points?: number }): number | null {
+  return q.points ?? ptsDepuisStem(q.stem);
+}
+
 export default ptsDepuisStem;
 
 /**

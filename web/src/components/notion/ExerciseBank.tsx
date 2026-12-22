@@ -73,7 +73,7 @@ export function ExerciseBank({
               explication={resolveExplication(bank.notion, entry.id)}
               interactive={getExplicationInteractive(bank.notion, entry.id)}
               figures={figuresDesEnonces(
-                [entry.intro, ...entry.questions.map((q) => q.stem)],
+                [entry.intro, ...entry.questions.flatMap((q) => [q.stem, q.corrigeOfficiel, q.reasoning])],
                 mediaSvgs,
                 mediaStages
               )}

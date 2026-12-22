@@ -42,7 +42,7 @@
  *      plafond le peut. Au bac, une épreuve est notée sur 20 — ce n'est pas
  *      un seuil de confort, c'est la règle du concours.
  *
- * ELLE IMPORTE LA RÈGLE DU PRODUIT, elle ne la recopie pas. `ptsDepuisStem`
+ * ELLE IMPORTE LA RÈGLE DU PRODUIT, elle ne la recopie pas. `ptsQuestion`
  * vit dans `src/lib/bareme.ts` précisément pour ça : une porte qui recopierait
  * le motif vérifierait sa propre copie — verte, honnête, et répondant à une
  * AUTRE question (ADR 0033). Elle lit aussi les épreuves par `listEpreuves()`,
@@ -63,7 +63,7 @@ const jiti = jitiFactory(fileURLToPath(import.meta.url), {
   alias: { "@": path.join(WEB, "src") },
 });
 const { listEpreuves } = jiti(path.join(WEB, "src/lib/examens.ts"));
-const { ptsDepuisStem, formatPoints } = jiti(path.join(WEB, "src/lib/bareme.ts"));
+const { ptsQuestion, formatPoints } = jiti(path.join(WEB, "src/lib/bareme.ts"));
 
 const porte = process.argv.includes("--porte");
 // Les barèmes de bac se comptent en quarts de point : une tolérance au
@@ -87,7 +87,7 @@ for (const ep of epreuves) {
     const qs = x.entry.questions || [];
     exosVus++;
     questionsVues += qs.length;
-    const tags = qs.map((q) => ptsDepuisStem(q.stem));
+    const tags = qs.map(ptsQuestion);
     const somme = tags.reduce((s, t) => s + (t ?? 0), 0);
     const sansEtiquette = tags.filter((t) => t == null).length;
     const annonce = x.entry.baremeTotal ?? 0;

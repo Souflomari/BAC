@@ -36,11 +36,12 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, useTransition 
 import { Link } from "@/components/ui/Lien";
 import { cn } from "@/lib/utils";
 import { frenchTypography } from "@/lib/frenchTypography";
-import { ptsDepuisStem, formatPoints } from "@/lib/bareme";
+import { ptsQuestion, formatPoints } from "@/lib/bareme";
 import { CLE_EXAMEN } from "@/lib/journal";
 import { notionHref } from "@/lib/subjects";
-import { ancreQuestion, chapitresAReprendre } from "@/lib/bilan-epreuve";
+import { ancreQuestion, chapitresAReprendre, chapitresDuMorceau, cleChapitre, type RefChapitre } from "@/lib/bilan-epreuve";
 import { EnonceAvecFigures, noeudsFigures } from "@/components/notion/EnonceAvecFigures";
+import { CorrigeOfficiel, LISTES_VISIBLES } from "@/components/notion/CorrigeOfficiel";
 import { NoteMaison } from "@/components/notion/NoteMaison";
 import type { FigureEnonce } from "@/lib/figuresEnonceServeur";
 // Le pipeline markdown/KaTeX (MdBlock, ~126 ko gzip avec KaTeX) n'est PAS
@@ -62,10 +63,15 @@ export interface ExamQuestionData {
   partOfficiel?: boolean;
   stem: string;
   reasoning: string;
+  /** Les éléments de réponse du ministère, quand la banque les porte à part. */
+  corrigeOfficiel?: string;
+  points?: number;
+  /** Le chapitre de la question, quand il n'est pas celui du morceau. */
+  chapitre?: RefChapitre;
 }
 
 export interface ExamExoData {
-  /** Le numéro de l'exercice sur la copie (partagé par ses morceaux), s'il se lit. */
+  /** Le numéro de l'exercice sur la copie (partagé par ses morceaux), s'il se lit ; 0 : la partie I (restitution). */
   numero: number | null;
   subject: string;
   notionSlug: string;
@@ -92,8 +98,14 @@ export interface EpreuveData {
   complete: boolean;
   /** Le nombre d'exercices du SUJET (un exercice peut être servi en morceaux). */
   nbExercices: number;
+  /** Le sujet s'ouvre sur une partie I de restitution (SVT). */
+  restitution: boolean;
   exercices: ExamExoData[];
 }
+
+/** « Exercice 3 », ou « Partie I » pour la restitution d'un sujet de SVT. */
+const nomExo = (numero: number | null, court = false) =>
+  numero === 0 ? "Partie I" : numero == null ? "Partie" : `${court ? "Ex." : "Exercice"} ${numero}`;
 
 type Phase = "seuil" | "encours" | "correction";
 type Verdict = "juste" | "partiel" | "faux";
@@ -166,7 +178,7 @@ function CarteSujet({
         const contenu = (
           <>
             <span className="block truncate text-caption font-semibold text-primary tnum">
-              {g.numero != null ? `Ex. ${g.numero}` : "Partie"}
+              {nomExo(g.numero, true)}
             </span>
             <span className="block truncate text-caption text-secondary tnum">
               {gagnes != null && g.pts != null
@@ -218,7 +230,7 @@ const LIEN_REVOIR =
   "inline-flex min-h-touch max-w-full items-center break-words font-semibold text-primary underline decoration-border-soft underline-offset-4 hover:text-signal focus-ring";
 
 /** Où retravailler un chapitre : ses leçons interactives d'abord, son cours écrit ensuite. */
-function LiensChapitre({ exo }: { exo: Pick<ExoData, "subject" | "notionSlug" | "notionTitle" | "lecons"> }) {
+function LiensChapitre({ exo }: { exo: RefChapitre }) {
   const lecons = exo.lecons ?? [];
   return (
     <span className="flex flex-wrap items-center gap-x-5">
@@ -227,12 +239,14 @@ function LiensChapitre({ exo }: { exo: Pick<ExoData, "subject" | "notionSlug" | 
           {frenchTypography(`Refaire la leçon : ${l.titre}`)}
         </Link>
       ))}
-      <Link
-        href={notionHref(exo.subject, exo.notionSlug)}
-        className={lecons.length ? LIEN_REVOIR.replace("font-semibold text-primary", "text-secondary") : LIEN_REVOIR}
-      >
-        {lecons.length ? "Cours écrit" : frenchTypography(`Revoir la notion : ${exo.notionTitle}`)}
-      </Link>
+      {exo.notionSlug && (
+        <Link
+          href={notionHref(exo.subject, exo.notionSlug)}
+          className={lecons.length ? LIEN_REVOIR.replace("font-semibold text-primary", "text-secondary") : LIEN_REVOIR}
+        >
+          {lecons.length ? "Cours écrit" : frenchTypography(`Revoir la notion : ${exo.notionTitle}`)}
+        </Link>
+      )}
     </span>
   );
 }
@@ -273,7 +287,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
             aria-hidden="true"
             className="font-display text-h1 font-bold leading-none text-primary wdth-62 tnum bp-medium:text-display"
           >
-            {exo.numero ?? "·"}
+            {exo.numero === 0 ? "I" : exo.numero ?? "·"}
           </span>
           <div className="min-w-0">
             {/* `min-w-0 break-words` : sur les vieux sujets SPC l'intitulé EST
@@ -313,7 +327,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
             const cle = `${i}:${q.id}`;
             const verdict = verdicts[cle];
             const qPts = bareme.get(cle) ?? 0;
-            const transcrit = ptsDepuisStem(q.stem);
+            const transcrit = ptsQuestion(q);
             return (
               <div
                 key={q.id}
@@ -353,10 +367,11 @@ const ExerciceArticle = memo(function ExerciceArticle({
                       data-exam-corrige
                       className="mt-4 border-l-2 border-accent bg-surface-container-low py-4 pl-5 pr-4"
                     >
+                      <CorrigeOfficiel md={q.corrigeOfficiel} figures={figures} Md={Md} />
                       <p className="mb-2 text-caption font-semibold uppercase tracking-eyebrow text-secondary">
-                        Raisonnement expert
+                        {q.corrigeOfficiel ? "L’explication, écrite par nous" : "Raisonnement expert"}
                       </p>
-                      <Md>{q.reasoning}</Md>
+                      <EnonceAvecFigures md={q.reasoning} figures={figures} Md={Md} className={q.corrigeOfficiel ? LISTES_VISIBLES : undefined} />
                       <div
                         role="radiogroup"
                         aria-label={frenchTypography(`Auto-évaluation de la question (${formatPoints(qPts)} pt)`)}
@@ -424,7 +439,9 @@ const ExerciceArticle = memo(function ExerciceArticle({
           )}
           {enCorrection && (
             <div className="border-t border-subtle pt-3 text-body-sm bp-medium:pl-[5.75rem]">
-              <LiensChapitre exo={exo} />
+              {chapitresDuMorceau(exo).map((c) => (
+                <LiensChapitre key={cleChapitre(c)} exo={c} />
+              ))}
             </div>
           )}
         </div>
@@ -639,7 +656,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     const m = new Map<string, number>();
     for (let i = 0; i < epreuve.exercices.length; i++) {
       const exo = epreuve.exercices[i];
-      const tags = exo.questions.map((q) => ptsDepuisStem(q.stem));
+      const tags = exo.questions.map(ptsQuestion);
       const somme = tags.reduce<number>((s, t) => s + (t ?? 0), 0);
       const manquants = tags.filter((t) => t == null).length;
       const reste = Math.max((exo.baremeTotal ?? 0) - somme, 0);
@@ -780,6 +797,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
               Le sujet
             </h2>
             <p className="mt-2 text-body-sm text-secondary">
+              {epreuve.restitution && "Documents redessinés d’après le sujet officiel. La partie I et "}
               {epreuve.nbExercices} exercice{epreuve.nbExercices > 1 ? "s" : ""} à traiter
               dans l’ordre de ton choix. La largeur de chaque bloc suit son barème.
             </p>
@@ -793,7 +811,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                   className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-subtle py-3"
                 >
                   <span aria-hidden="true" className="text-body-sm font-semibold text-tertiary tnum">
-                    {exo.numero ?? "·"}
+                    {exo.numero === 0 ? "I" : exo.numero ?? "·"}
                   </span>
                   <span className="min-w-0 break-words text-body-sm text-primary">
                     {exo.exerciseLabel ?? `Exercice ${i + 1}`}
@@ -968,7 +986,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                       className="flex items-center justify-between gap-3 border-b border-subtle text-body-sm"
                     >
                       <a href={`#exo-${g.premier + 1}`} className="inline-flex min-h-touch min-w-0 items-center truncate text-primary hover:underline focus-ring">
-                        {g.numero != null ? `Exercice ${g.numero}` : "Partie"}
+                        {nomExo(g.numero)}
                       </a>
                       <span className="shrink-0 text-secondary tnum">
                         {formatPoints(arrondi(g.morceaux.reduce((t, i) => t + gagnesParExo[i], 0)))}
@@ -996,7 +1014,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                       className="flex items-center justify-between gap-3 border-b border-subtle text-body-sm"
                     >
                       <a href={`#exo-${g.premier + 1}`} className="inline-flex min-h-touch min-w-0 items-center truncate text-primary hover:underline focus-ring">
-                        {g.numero != null ? `Exercice ${g.numero}` : "Partie"}
+                        {nomExo(g.numero)}
                       </a>
                       <span className="shrink-0 font-semibold text-primary tnum">
                         {g.pts != null ? `${formatPoints(arrondi(g.pts))} pts` : ""}
@@ -1053,7 +1071,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
               data-bilan-a-reprendre
             >
               {aReprendre.map((c) => (
-                <li key={`${c.subject}/${c.notionSlug}`} className="border-b border-subtle py-4">
+                <li key={cleChapitre(c)} className="border-b border-subtle py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <h3 className="min-w-0 break-words text-body-lg font-semibold text-primary">{c.notionTitle}</h3>
                     <p className="text-body-sm text-secondary tnum">
@@ -1065,16 +1083,14 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
                       <li key={q.cle}>
                         <a href={`#${q.ancre}`} className={LIEN_REVOIR.replace("font-semibold text-primary", "text-secondary")}>
                           {frenchTypography(
-                            `${q.numero != null ? `Exercice ${q.numero}, ` : ""}${q.nom} : ${q.verdict === "faux" ? "faux" : "partiel"}`
+                            `${q.numero != null ? `${nomExo(q.numero)}, ` : ""}${q.nom} : ${q.verdict === "faux" ? "faux" : "partiel"}`
                           )}
                         </a>
                       </li>
                     ))}
                   </ul>
                   <div className="text-body-sm">
-                    <LiensChapitre
-                      exo={{ ...c, lecons: epreuve.exercices.find((x) => x.subject === c.subject && x.notionSlug === c.notionSlug)?.lecons }}
-                    />
+                    <LiensChapitre exo={c} />
                   </div>
                 </li>
               ))}

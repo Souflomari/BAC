@@ -36,7 +36,8 @@ export const FIGURE_RACONTEE = [
 /** Une note de la maison : ce qu'un sujet officiel n'imprime jamais. */
 export const NOTE_MAISON = [
   [/(?<![\p{L}])chapitres?(?![\p{L}])/iu, "renvoi à un chapitre de la leçon"],
-  [/\(\s*sic\b|tel(?:le)?s? qu['’]imprim|fid[èe]le(?:ment)? (?:au|du) scan|transcri(?:t|te|ption)|à confirmer|\bscan\b/iu, "note de transcription"],
+  // « brin (non) transcrit » : l'ADN d'un sujet de SVT, pas une note de transcription.
+  [/\(\s*sic\b|tel(?:le)?s? qu['’]imprim|fid[èe]le(?:ment)? (?:au|du) scan|(?<!\bbrin (?:non )?)transcri(?:t|te|ption)|à confirmer|\bscan\b/iu, "note de transcription"],
   [/interpr[ée]tation attendue|point de méthode|point de vigilance|garde en tête|le fil (?:de|conducteur|du)|carte des domaines|les outils mobilis|l['’]exercice (?:enchaîne|mobilise|construit|combine)|ce que fait cet exercice|deux techniques reviennent|cette carte est/iu, "commentaire de la maison"],
   [/(?<![\p{L}])(?:notions? «|banque)/iu, "renvoi interne à l'application"],
   [/cette carte|portée de cette|reprise ici|chaque question (?:construit|prépare)|cet exercice (?:construit|reprend|enchaîne|mobilise)|\*\*(?:partie [IVX\d]+|(?:première|deuxième|seconde) partie)\*\*\s+(?:étudie|place|construit|résout|plante)/iu, "présentation de la maison"],
@@ -81,7 +82,7 @@ export function examiner(racine) {
         const chemin = path.join(dir, fichier);
         if (!existsSync(chemin)) continue;
         for (const e of yaml.load(readFileSync(chemin, "utf8"))?.[liste] ?? []) {
-          const champs = [e.intro, e.note_maison, ...(e.questions ?? []).map((q) => q.stem)];
+          const champs = [e.intro, e.note_maison, ...(e.questions ?? []).flatMap((q) => [q.stem, q.corrige_officiel, q.reasoning])];
           for (const champ of champs) {
             for (const f of fautesMarqueurs(champ, (s) => existsSync(path.join(dir, "media", `${s}.svg`)))) {
               fautes.push(`${cle}/${fichier} « ${e.id} » : ${f}`);

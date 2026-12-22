@@ -1,0 +1,353 @@
+# Annales de SVT, filière SVT. Sujet et corrigé : docs/sujets/svt/epreuve-2024-normale-filiere-svt.md
+# (la carte de l'épreuve) et docs/sujets/svt/energie.md. L'énoncé et `corrige_officiel` sont mot pour mot ;
+# `reasoning` et `note_maison` sont de nous.
+notion: svt/liberation-energie-matiere-organique
+
+entries:
+  # La partie I traverse six chapitres : elle se lit dans l'épreuve, pas dans « S'entraîner » (`examen_seul`).
+  # Chaque question dit où la revoir (`revoir`). `points` : ce que le corrigé donne quand l'énoncé note un bloc.
+  - id: bk-2024-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+    examen_seul: true
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière SVT, code NS 32F, page 1 sur 6 (https://www.alloschool.com/element/145877) ;
+        corrigé NR 32F, page 1 sur 5 (https://www.alloschool.com/element/145878). Barème : I 1 (0,5 x 2) + II 1
+        (0,5 + 0,5) + III 2 (0,5 x 4) + IV 1 (0,25 x 4) = 5. Coquilles du sujet gardées : « reconnaitre »,
+        « chaines », « type I: », « ci- dessous ». Le tableau de deux colonnes du III est servi proposition par
+        proposition. Coquilles du corrigé gardées : « oppositifs », « Chaine ».
+    questions:
+      - id: I-a
+        points: 0.5
+        revoir: svt/dysfonctionnements-immunitaires
+        stem: |-
+          **I. Définissez** les notions suivantes **: (1 pt)**
+
+          **a** - La réponse allergique.
+        corrige_officiel: |-
+          Accepter toute définition correcte telle que :
+
+          **a- La réponse allergique** : réaction immunitaire spécifique dirigée contre certaines substances souvent inoffensives pour le corps (les allergènes). **(0,5 pt)**
+        reasoning: |-
+          Une bonne définition dit deux choses : **ce que c'est**, puis **contre quoi**.
+
+          - Ce que c'est : une réaction **immunitaire spécifique**. Le corps se défend.
+          - Contre quoi : un **allergène**, c'est-à-dire une substance normalement sans danger (pollen, poussière, arachide…).
+
+          C'est là que l'allergie est anormale : la défense est réelle, mais l'ennemi n'en est pas un.
+
+          **À ne pas écrire :** « une réaction à quelque chose de dangereux ». C'est l'inverse.
+      - id: I-b
+        points: 0.5
+        stem: |-
+          **b** - La chaîne respiratoire.
+        corrige_officiel: |-
+          **b- Chaine respiratoire :** ensemble de transporteurs d'électrons au niveau de la membrane mitochondriale interne responsables des réactions d'oxydoréduction. **(0,5 pt)**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **quoi** : des transporteurs d'électrons ;
+          - **où** : dans la membrane **interne** de la mitochondrie ;
+          - **pour quoi faire** : des réactions d'oxydoréduction. Les électrons passent d'un transporteur au suivant, jusqu'au dioxygène.
+
+          **L'oubli fréquent :** le lieu. « Dans la mitochondrie » est trop vague ; écris « membrane interne ».
+      - id: II-a
+        revoir: svt/transmission-caracteres
+        stem: |-
+          **II.**
+
+          **a- Citez** l'énoncé de la première loi de Mendel. **(0,5 pt)**
+        corrige_officiel: |-
+          a- La 1ère loi de Mendel : les individus de la génération F1 issus de parents de race pure à caractères oppositifs sont homogènes et hybrides. **(0,5 pt)**
+        reasoning: |-
+          La loi a une **condition** et un **résultat**. Il faut les deux.
+
+          - Condition : les parents sont de **race pure** et diffèrent par le caractère étudié.
+          - Résultat : tous les individus de la F₁ se ressemblent (**homogènes**), et tous sont **hybrides**.
+
+          Pourquoi ? Un parent A//A ne donne que des gamètes A/. Un parent a//a ne donne que des gamètes a/. Toute la F₁ est donc A//a.
+
+          **L'oubli fréquent :** « de race pure ». Sans cette condition, la phrase est fausse.
+      - id: II-b
+        revoir: svt/genetique-humaine
+        stem: |-
+          **b- Donnez** la formule chromosomique d'une personne atteinte du syndrome de Klinefelter. **(0,5 pt)**
+        corrige_officiel: |-
+          b- 2n +1 = 22 AA + XXY = 47. **(0,5 pt)**
+        reasoning: |-
+          Une personne atteinte du syndrome de Klinefelter est un homme qui a **un chromosome X de trop**.
+
+          - Formule habituelle d'un homme : 2n = 46, soit 44 autosomes + XY.
+          - Ici : 2n + 1 = 47, soit 44 autosomes + **XXY**.
+
+          Dans le corrigé, « 22 AA » veut dire 22 **paires** d'autosomes, donc 44 autosomes. On vérifie : 44 + 3 = 47. La ligne à écrire : 2n + 1 = 44 autosomes + XXY = 47.
+
+          **À ne pas confondre** avec le syndrome de Turner : un seul X, donc 2n − 1 = 45.
+      - id: III-1
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **III.** Pour chacune des propositions numérotées de 1 à 4, une seule suggestion est correcte. **Recopiez** les couples (1, …) ; (2, …) ; (3, ...) ; (4, ...) et **écrivez** dans chaque couple la lettre correspondante à la suggestion correcte. **(2 pts)**
+
+          **1- Durant la métaphase de la mitose, chaque chromosome est formé :**
+
+          **a-** D'une seule chromatide condensée.
+
+          **b-** De deux chromatides condensées.
+
+          **c-** D'une seule chromatide non condensée.
+
+          **d-** De deux chromatides non condensées.
+        corrige_officiel: |-
+          **(1, b)** — **(0,5 pt)**
+        reasoning: |-
+          Pose-toi deux questions, l'une après l'autre.
+
+          - **Combien de chromatides ?** L'ADN a été copié avant la mitose. Les deux copies ne se séparent qu'à l'**anaphase**. En métaphase, elles sont encore ensemble : **deux** chromatides.
+          - **Condensées ou non ?** En métaphase, la condensation est à son maximum. C'est le moment où les chromosomes se voient le mieux.
+
+          Donc deux chromatides condensées : réponse **b**.
+      - id: III-2
+        points: 0.5
+        revoir: svt/soi-non-soi
+        stem: |-
+          **2- Les protéines du complexe majeur d'histocompatibilité de type I:**
+
+          **a-** Sont des médiateurs chimiques.
+
+          **b-** Sont sécrétées par les plasmocytes.
+
+          **c-** Présentent les peptides du soi aux cellules immunitaires.
+
+          **d-** Sont capables de reconnaitre des antigènes circulants.
+        corrige_officiel: |-
+          **(2, c)** — **(0,5 pt)**
+        reasoning: |-
+          Les protéines du CMH I sont fixées sur la membrane de nos cellules nucléées. Leur rôle : **montrer** aux lymphocytes des morceaux de protéines (peptides) fabriquées dans la cellule.
+
+          On élimine les autres :
+
+          - **a** : un médiateur chimique est libéré par la cellule. Le CMH reste sur la membrane.
+          - **b** : les plasmocytes sécrètent des **anticorps**.
+          - **d** : reconnaître un antigène circulant, c'est le travail des anticorps.
+
+          Il reste **c**. À savoir en plus : si la cellule est infectée, le CMH I montre aussi des peptides du **non-soi**. C'est ce qui la fait repérer.
+      - id: III-3
+        points: 0.5
+        revoir: pilote/mitose-adn
+        stem: |-
+          **3- La réplication de l'ADN se fait selon le modèle :**
+
+          **a-** Conservatif durant la phase S de l'interphase.
+
+          **b-** Conservatif durant la phase G1 de l'interphase.
+
+          **c-** Semi-conservatif durant la phase G2 de l'interphase.
+
+          **d-** Semi-conservatif durant la phase S de l'interphase.
+        corrige_officiel: |-
+          **(3, d)** — **(0,5 pt)**
+        reasoning: |-
+          Deux choix se croisent : le modèle et la phase.
+
+          - **Le modèle :** semi-conservatif. Chaque nouvelle molécule garde **un brin ancien** et reçoit **un brin neuf**. On élimine a et b.
+          - **La phase :** S, comme **synthèse** d'ADN. En G2, la copie est déjà finie. On élimine c.
+
+          Réponse **d**.
+      - id: III-4
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **4- Les anticorps sont des immunoglobulines formées de :**
+
+          **a-** Deux chaines lourdes et quatre chaines légères.
+
+          **b-** Deux chaines lourdes et deux chaines légères.
+
+          **c-** Quatre chaines lourdes et deux chaines légères.
+
+          **d-** Quatre chaines lourdes et quatre chaines légères.
+        corrige_officiel: |-
+          **(4, b)** — **(0,5 pt)**
+        reasoning: |-
+          Pense à la forme en **Y**. Elle est symétrique, faite de deux moitiés identiques.
+
+          Chaque moitié contient une chaîne **lourde** (longue, elle va du pied au bout du bras) et une chaîne **légère** (courte, seulement dans le bras).
+
+          Deux moitiés : 2 chaînes lourdes et 2 chaînes légères. Réponse **b**.
+      - id: IV
+        revoir: pilote/muscle
+        stem: |-
+          **IV.** Le document ci- dessous montre un schéma simplifié d'un sarcomère. **Recopiez** les chiffres (1, 2, 3, 4), et **écrivez** devant chacun d'eux le nom qui convient. **(1 pt)**
+
+          [[figure:2024-n-x0-sarcomere]]
+        corrige_officiel: |-
+          1→ Bande claire ; 2→ Bande sombre ; 3→ Zone (bande) H ; 4→ Strie Z. **(0,25x4)pt**
+        reasoning: |-
+          Commence par les filaments épais : ce sont eux qui donnent les noms.
+
+          - **2** couvre toute la longueur des filaments épais : c'est la **bande sombre**.
+          - **1** va des filaments épais d'un sarcomère à ceux du voisin. (Le voisin de gauche n'est pas dessiné : le dessin s'arrête là où ses filaments épais commencent.) Il n'y a là que des filaments fins : c'est la **bande claire**.
+          - **3** est au milieu de la bande sombre, là où les filaments fins ne vont pas : il n'y a que des filaments épais. C'est la **zone H**.
+          - **4** montre la ligne en zigzag où s'attachent les filaments fins : c'est la **strie Z**. Un sarcomère va d'une strie Z à la suivante.
+
+          **Le piège :** la zone H est une partie de la bande sombre, pas de la bande claire.
+
+  - id: bk-2024-n-x1
+    title: "L'effet du 2-désoxy-glucose sur les cellules cancéreuses"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/element/145877) ; corrigé NR 32F, pages 1 et 2 sur 5
+        (https://www.alloschool.com/element/145878). Transcription : docs/sujets/svt/energie.md. Barème : 0,75 + 0,5 +
+        0,5 + 1,25 = 3. Documents 2 et 3 posés aux coordonnées vectorielles du PDF ; seule l'origine commune (5) du
+        document 2 et la barre 100 du document 3 tombent sur une valeur imprimée, les autres lectures sont approchées.
+        Coquille gardée : « 2- désoxy-glucose ». Aucun point n'est imprimé en face de la réponse 2.b du corrigé : seule la note de la
+        question (0,5 pt) l'est.
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Dans le cadre de l'étude des réactions métaboliques aérobies responsables de la libération de l'énergie potentielle du glucose nécessaire au processus de divisions cellulaires, et afin de déterminer l'effet du 2- désoxy-glucose (2-DG : petite molécule utilisée dans le traitement médical du cancer) sur ces réactions métaboliques, on propose les données suivantes :
+
+      **Donnée 1** : Le document 1 présente l'ensemble des réactions métaboliques principales responsables de la synthèse de l'ATP en aérobiose au niveau cellulaire.
+
+      [[figure:2024-n-x1-document-1]]
+    questions:
+      - id: "1"
+        stem: |-
+          **1.** En vous basant sur le document 1, **déterminez** les produits de dégradation du glucose au niveau de l'hyaloplasme, puis **calculez** le bilan énergétique (le nombre de molécules d'ATP) de l'oxydation complète des deux molécules de pyruvate au niveau de la mitochondrie. **(0,75 pt)**
+
+          ***NB** : Au cours de la phosphorylation oxydative, la réoxydation de 1(NADH, H⁺) libère 3ATP et la réoxydation de 1 FADH₂ libère 2 ATP.*
+        corrige_officiel: |-
+          **Produits de dégradation du glucose :**
+
+          La dégradation du glucose au niveau de l'hyaloplasme donne 2 molécules d'acide pyruvique, 2 (NADH, H⁺) et 2 molécules d'ATP. **(0,25 pt)**
+
+          **Calcul du bilan énergétique :**
+
+          Les molécules énergétiques issues de l'oxydation complète de deux molécules d'acide pyruvique au niveau de la mitochondrie sont : 8 (NADH, H⁺) ; 2FADH₂ ; 2ATP
+
+          Donc le bilan est (8x3) + (2x2) +2=30 ATP. **(0,5 pt)**
+        reasoning: |-
+          **Première partie : l'hyaloplasme.** Sur le schéma, reste à gauche de la mitochondrie. Suis les flèches qui **sortent** : 2 pyruvates, 2 (NADH, H⁺) et 2 ATP. (« Acide pyruvique » et « pyruvate » désignent ici la même molécule.)
+
+          **Deuxième partie : la mitochondrie.** Compte ce qui est produit à partir des 2 pyruvates.
+
+          | Étape | (NADH, H⁺) | FADH₂ | ATP |
+          |---|:-:|:-:|:-:|
+          | Pyruvate → acétyl-CoA | 2 | 0 | 0 |
+          | Cycle de Krebs | 6 | 2 | 2 |
+          | **Total** | **8** | **2** | **2** |
+
+          Puis convertis avec le NB :
+
+          - 8 (NADH, H⁺) donnent 8 × 3 = 24 ATP ;
+          - 2 FADH₂ donnent 2 × 2 = 4 ATP ;
+          - 2 ATP sont déjà là.
+
+          Total : 24 + 4 + 2 = **30 ATP**.
+
+          **Deux pièges.** Oublier les 2 (NADH, H⁺) formés avant le cycle de Krebs. Ou ajouter les ATP et les NADH de l'hyaloplasme : la question s'arrête à la mitochondrie.
+      - id: 2-a
+        stem: |-
+          **Donnée 2** : Les divisions des cellules normales se font d'une manière régulée, par contre chez les cellules cancéreuses les divisions se font d'une façon anarchique et continue. Pour déterminer l'effet du 2-DG sur les divisions des cellules cancéreuses, on cultive dans un milieu convenable des cellules issues d'un cancer du sein, en présence et en absence du 2-DG, puis on suit le nombre de cellules en culture au cours du temps. Le document 2 présente les résultats obtenus. On mesure par la suite, la quantité d'ATP libérée par la cellule cancéreuse en présence de différentes concentrations du 2-DG, les résultats obtenus sont présentés par le document 3.
+
+          [[figure:2024-n-x1-document-2]]
+
+          [[figure:2024-n-x1-document-3]]
+
+          **2.** En vous basant sur les documents 2 et 3 :
+
+          **a. Comparez** l'évolution du nombre des cellules cancéreuses en présence et en absence du 2-désoxy-glucose, puis **décrivez** la variation de la quantité d'ATP libérée en fonction de la concentration du 2- désoxy-glucose (2-DG). **(0,5 pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          Augmentation importante du nombre de cellules en culture en absence de la molécule 2-DG par rapport aux cellules cultivées en présence de 2-DG. **(0,25 pt)**
+
+          **Description :**
+
+          Plus la concentration en 2-DG augmente dans le milieu (de 0 à 10 mM), plus la synthèse de l'ATP diminue (de 100 UA à 30 UA). **(0,25 pt)**
+        reasoning: |-
+          **Comparer**, c'est mettre les deux courbes dans la même phrase, avec des valeurs.
+
+          - Au départ, les deux cultures ont le même nombre de cellules : 5 × 10⁴.
+          - Au jour 3, il y en a environ 24 × 10⁴ sans 2-DG, et environ 17 × 10⁴ avec 2-DG.
+
+          Le nombre augmente dans les deux cas, mais **moins vite** en présence de 2-DG.
+
+          **Décrire**, c'est dire le sens de variation, avec le début et la fin. Quand la concentration en 2-DG passe de 0 à 10 mM, la quantité d'ATP libérée **diminue** de 100 à environ 30 UA.
+
+          **Le piège :** écrire que le 2-DG « arrête » les divisions. La courbe en tirets monte encore : il les **ralentit**.
+      - id: 2-b
+        stem: |-
+          **b. Proposez** une hypothèse expliquant l'effet du 2-désoxy-glucose lors du traitement médical du cancer. **(0,5 pt)**
+        corrige_officiel: |-
+          **Hypothèse :**
+
+          Accepter toute hypothèse qui met en relation l'action de la molécule 2-DG avec la synthèse de l'ATP et les divisions des cellules cancéreuses, telle que : la molécule 2-DG inhibe la synthèse d'ATP et donc réduit le nombre de divisions des cellules cancéreuses.
+        reasoning: |-
+          Une hypothèse relie ce que tu viens de voir. Tu as deux constats :
+
+          - avec du 2-DG, moins d'ATP (document 3) ;
+          - avec du 2-DG, moins de divisions (document 2).
+
+          Une cellule a besoin d'énergie pour se diviser. On relie donc : le 2-DG **diminue la synthèse d'ATP**, **donc** les cellules cancéreuses se divisent moins.
+
+          Tu n'as pas à être sûr : une hypothèse se vérifie ensuite. Mais elle doit contenir les trois mots : 2-DG, ATP, divisions.
+      - id: "3"
+        stem: |-
+          **Donnée 3** : Pour déterminer le mécanisme d'action du 2-désoxy-glucose (2-DG), on mesure l'activité de l'enzyme **Hexokinase,** enzyme qui catalyse la réaction de transformation du glucose en glucose-Phosphate lors de la glycolyse (document 1), en présence et en absence de 2-DG. Le document 4 présente les résultats obtenus.
+
+          | Document 4 | En absence du 2-DG | En présence du 2-DG |
+          |---|:-:|:-:|
+          | Activité de l'enzyme Hexokinase (UA) | **1.1** | **0.37** |
+
+          **3.** A partir du document 4, **comparez** l'activité de l'enzyme Hexokinase en présence et en absence du 2-désoxy-glucose, et en vous basant sur les données précédentes **expliquez** l'utilisation de la molécule 2-DG dans le traitement du cancer, puis **vérifiez** l'hypothèse déjà proposée. **(1,25 pts)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          L'activité de l'enzyme Hexokinase est faible en présence de 2-DG par rapport à celle en son absence. Accepter aussi, l'activité de l'enzyme Hexokinase est élevée en absence de 2-DG par rapport à celle en sa présence. **(0,25 pt)**
+
+          **Explication :**
+
+          Traitement par 2-DG → Inhibition de l'enzyme Hexokinase → Faible transformation du glucose en Glucose-P → Faible quantité de l'acide pyruvique au niveau mitochondrial → Faible synthèse d'ATP → Réduction du nombre des divisions cellulaires → Régression du cancer. **(0,75 pt)**
+
+          **Vérification de l'hypothèse :**
+
+          Accepter toute vérification logique. **(0,25 pt)**
+        reasoning: |-
+          La question a trois verbes : fais trois paragraphes.
+
+          **1. Comparer.** L'activité de l'hexokinase est de 0,37 UA avec 2-DG, contre 1,1 UA sans. Elle est environ trois fois plus faible.
+
+          **2. Expliquer.** Repars du document 1. L'hexokinase agit tout au début, sur le glucose. Si elle est freinée, toute la suite est freinée :
+
+          - moins de glucose-phosphate ;
+          - donc moins de pyruvates pour la mitochondrie ;
+          - donc moins d'ATP (document 3) ;
+          - donc moins de divisions (document 2) ;
+          - donc le cancer régresse.
+
+          Cette chaîne vaut 0,75 point. N'en saute aucun maillon.
+
+          **3. Vérifier.** Reviens à ton hypothèse et conclus. Par exemple : « L'hypothèse est confirmée : le 2-DG inhibe l'hexokinase, ce qui diminue la synthèse d'ATP et réduit les divisions des cellules cancéreuses. »
+
+          **L'oubli fréquent :** ce troisième point. Une seule phrase suffit, et elle vaut 0,25.

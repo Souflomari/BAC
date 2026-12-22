@@ -9,11 +9,30 @@ l'épreuve, l'élève ne doit lire que ce que le sujet imprimait.
 |---|---|---|---|
 | `intro`, `questions[].stem` | oui | oui | oui |
 | `note_maison` (entrée) | non | oui | après la tentative de **toutes** les questions |
+| `questions[].corrige_officiel` | non | oui, avant `reasoning`, sous « Éléments de réponse officiels » | après la tentative |
 | `questions[].part` | non (sauf `part_officiel: true`) | oui | oui, avant la tentative |
 | `title` | non | oui | oui (titre de la carte) |
 
 `part` et `title` s'affichent avant la tentative dans la banque : ils ne nomment ni la méthode ni le
 résultat.
+
+## Les champs ajoutés pour la SVT
+
+Tous facultatifs : une banque qui ne les porte pas ne change pas.
+
+- `corrige_officiel` (question) : les éléments de réponse du ministère, mot pour mot, avec leurs points. `reasoning`
+  devient alors « L'explication, écrite par nous ».
+- `points` (question) : les points donnés par le corrigé quand l'énoncé ne note que le bloc (« (2 pts) » pour quatre
+  propositions). Il remplace la lecture de « (x pt) » dans le `stem`.
+- `revoir` (question) : `svt/<notion>` ou `pilote/<cle>`, quand la question ne relève pas de la notion qui l'héberge.
+  Le bilan range la question sous ce chapitre.
+- `examen_seul` (entrée) : la partie I (restitution des connaissances) traverse plusieurs chapitres ; elle est dans
+  l'épreuve, pas dans « S'entraîner ».
+
+L'`id` d'une question de SVT est le numéro imprimé (`2-a`, `III-4`) ; `q1`, `q2`… reste valable. Un `exercise_label` qui commence
+par « Partie I » et contient « restitution » passe avant l'exercice 1 et ne compte pas comme un exercice.
+
+Modèles : `bk-2024-n-x0` et `bk-2024-n-x1` (`svt/liberation-energie-matiere-organique`).
 
 ## Nettoyer une entrée
 

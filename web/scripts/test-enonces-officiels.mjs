@@ -62,3 +62,10 @@ test("sur un dossier de contenu, de bout en bout", () => {
     rmSync(racine, { recursive: true, force: true });
   }
 });
+
+test("« brin non transcrit » est du sujet, « énoncé transcrit » est de nous", () => {
+  const defauts = (stem) => defautsEnonce({ intro: "", questions: [{ stem }] }).length;
+  assert.equal(defauts("Le document 3 présente un fragment du brin non transcrit de l'allèle normal."), 0);
+  assert.equal(defauts("La séquence du brin transcrit est donnée."), 0);
+  assert.ok(defauts("Énoncé transcrit depuis le sujet.") > 0);
+});
