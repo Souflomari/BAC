@@ -240,7 +240,7 @@ entries:
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir note
   # éditoriale en tête de fichier.
   - id: bk-2022-n-x4
-    title: "Primitive d'un produit en exponentielle, puis intégration par parties"
+    title: "Primitive et intégrales avec (x + 1)eˣ"
     source:
       year: 2022
       session: normale
@@ -266,16 +266,15 @@ entries:
         « vérifié » recensé à ce jour pour la partie calcul intégral de
         cette notion, donc la banque ne compte qu'une entrée.
     intro: |-
-      **Équations différentielles et calcul intégral (examen national, session normale 2022) — partie « calcul intégral ».**
+      **Equations différentielles et calcul intégral**
 
-      On considère la fonction $h$ définie sur $\mathbb{R}$ par $h(x) = (x+1)e^x$.
-
-      Le sujet complet vaut 2,5 pts et enchaîne une équation différentielle et ce calcul intégral ; seule la partie « calcul intégral » (1,5 pt, questions 1a et 1b ci-dessous) est reprise ici.
+      On considère la fonction $h$ définie sur $\mathbb{R}$ par $h(x) = (x+1)e^x$
+    note_maison: |-
+      L'exercice complet vaut 2,5 points. Sa question 2, sur l'équation différentielle (1 point), est dans la banque de la leçon « Équations différentielles ».
     questions:
       - id: q1a
-        part: "Question 1a — Vérifier une primitive, puis calculer $I$"
         stem: |-
-          **(0,75 pt)** Vérifier que la fonction $x \mapsto x\,e^x$ est une primitive de la fonction $h$ sur $\mathbb{R}$, puis calculer $I = \displaystyle\int_{-1}^{0} h(x)\,\mathrm{d}x$.
+          **(0,75 pt)** Vérifier que $x \mapsto xe^x$ est une primitive de la fonction $h$ sur $\mathbb{R}$ ; puis calculer $I = \displaystyle\int_{-1}^0 h(x)\,dx$
         reasoning: |-
           Deux tâches sont emboîtées ici, et il ne faut pas les confondre.
 
@@ -290,9 +289,8 @@ entries:
           - math: 'I = 0 - \bigl(-e^{-1}\bigr) = e^{-1} = \dfrac{1}{e}'
             note: "En 0, x fois e^x vaut 0 ; en -1, il vaut -1/e. Donc I = 0 moins (-1/e) = 1/e."
       - id: q1b
-        part: "Question 1b — Une intégration par parties : le calcul de $J$"
         stem: |-
-          **(0,75 pt)** À l'aide d'une intégration par parties, calculer $J = \displaystyle\int_{-1}^{0} (x+1)^2 e^x\,\mathrm{d}x$.
+          **(0,75 pt)** À l'aide d'une intégration par parties calculer $J = \displaystyle\int_{-1}^0 (x+1)^2 e^x\, dx$
         reasoning: |-
           $(x+1)^2 e^x$ est un produit de deux facteurs qui ne se primitivent pas facilement l'un sans l'autre — exactement le signal repéré au chapitre 8 pour sortir l'intégration par parties. Reste à décider lequel des deux facteurs on dérive et lequel on primitive.
 
@@ -325,7 +323,7 @@ entries:
   # sont énoncés explicitement dans les raisonnements, jamais rattachés à un
   # rung qui ne les porte pas.
   - id: bk-2024-r-x2
-    title: "Sommes de Riemann et encadrement de l'exponentielle"
+    title: "Suites définies par des sommes, et intégrales"
     source:
       year: 2024
       session: rattrapage
@@ -390,15 +388,12 @@ entries:
         aucune autre leçon du corpus — voir SCOPE NOTES 1 et 2 en tête de
         fichier ; les raisonnements les énoncent comme des faits admis du
         programme SM, sans les maquiller en conséquences d'un rung existant.
-    intro: |-
-      **Analyse — sommes de Riemann et encadrement de l'exponentielle (examen national, session de rattrapage 2024, Sciences Mathématiques — Exercice 2, 3,5 points).**
+    note_maison: |-
+      Tout part d'une seule intégrale, $\displaystyle\int_0^1 \frac{1}{1+x^2}\,dx$ : la somme $u_n = \sum_{k=1}^{n} \frac{n}{n^2+k^2}$ est **exactement** une somme de Riemann de $x \mapsto \frac{1}{1+x^2}$ sur $[0,1]$, et il suffit de factoriser $n^2$ au dénominateur pour la voir.
 
-      *Le fil de l'exercice.* Tout part d'une seule intégrale, $\displaystyle\int_0^1 \frac{1}{1+x^2}\,\mathrm{d}x$, et d'une seule idée : la somme $u_n = \sum_{k=1}^{n} \frac{n}{n^2+k^2}$ est **exactement** une somme de Riemann de $x \mapsto \frac{1}{1+x^2}$ sur $[0,1]$ — il suffit de factoriser $n^2$ au dénominateur pour la voir. Sa limite tombe alors sans calcul supplémentaire.
-
-      La suite $(w_n)$ remplace chaque terme $\frac{n}{n^2+k^2}$ par $e^{\frac{n}{n^2+k^2}} - 1$. Comme $e^t - 1 \approx t$ quand $t$ est petit, on devine que $w_n$ et $u_n$ finissent par se confondre — mais deviner ne suffit pas. Les questions 2 à 5 construisent, brique par brique, la **majoration explicite** de l'écart : d'abord $0 \leq e^t - 1 - t \leq \frac{e}{2}t^2$, puis la somme des carrés $\sum \left(\frac{n}{n^2+k^2}\right)^2$ comparée à une intégrale découpée en tranches, jusqu'à l'encadrement final $0 \leq w_n - u_n \leq \frac{e}{2n}$, qui tend vers $0$. Chaque question est une marche de cet escalier : aucune n'est décorative.
+      La suite $(w_n)$ remplace chaque terme $\frac{n}{n^2+k^2}$ par $e^{\frac{n}{n^2+k^2}} - 1$. Comme $e^t - 1 \approx t$ quand $t$ est petit, on devine que $w_n$ et $u_n$ finissent par se confondre, mais deviner ne suffit pas : les questions 2 à 5 construisent, marche après marche, la majoration de l'écart.
     questions:
       - id: q1-a
-        part: "Question 1 — L'intégrale de référence, puis la somme de Riemann"
         stem: |-
           **(0,25 pt)** Calculer l'intégrale : $\displaystyle\int_0^1 \frac{1}{1+x^2}\, dx$
         reasoning: |-
@@ -427,7 +422,6 @@ entries:
           - math: '\arctan(1) = \dfrac{\pi}{4},\qquad \arctan(0) = 0 \qquad\Longrightarrow\qquad \int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x = \dfrac{\pi}{4}'
             note: "tan(pi/4) = 1 et tan(0) = 0, avec pi/4 dans l'intervalle de définition de arctan."
       - id: q1-b
-        part: "Question 1 — L'intégrale de référence, puis la somme de Riemann"
         stem: |-
           **(0,5 pt)** Pour tout entier $n \geq 1$, on pose : $u_n = \displaystyle\sum_{k=1}^{k=n} \frac{n}{n^2+k^2}$
 
@@ -462,7 +456,6 @@ entries:
           - math: '\lim_{n\to+\infty} u_n = \int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x = \dfrac{\pi}{4}'
             note: "L'intégrale est celle de la question 1-a : rien de nouveau à calculer."
       - id: q2
-        part: "Question 2 — Une majoration volontairement grossière"
         stem: |-
           **(0,25 pt)** Montrer que : $\displaystyle\int_0^1 \frac{1}{\left(1+x^2\right)^2}\, dx \leq 1$
         reasoning: |-
@@ -493,7 +486,6 @@ entries:
           - math: '\int_0^1 \dfrac{1}{\left(1+x^2\right)^{2}}\,\mathrm{d}x \leq \int_0^1 1\,\mathrm{d}x = \bigl[x\bigr]_0^1 = 1'
             note: "Comparaison du chapitre 5, bornes dans l'ordre 0 <= 1. Rédaction équivalente : inégalité de la moyenne (chapitre 6) avec M = 1."
       - id: q3-a
-        part: "Question 3 — Encadrer $e^x-1$, puis $e^x-1-x$"
         stem: |-
           **(0,5 pt)** Montrer que : $\left(\forall x \in [0,1]\right)$ ; $0 \leq e^x - 1 \leq e.x$
         reasoning: |-
@@ -532,7 +524,6 @@ entries:
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 \leq e\,x'
             note: "g(x) >= 0 se réécrit exactement e^x - 1 <= e.x."
       - id: q3-b
-        part: "Question 3 — Encadrer $e^x-1$, puis $e^x-1-x$"
         stem: |-
           **(0,25 pt)** En déduire que : $\left(\forall x \in [0,1]\right)$ ; $0 \leq e^x - 1 - x \leq \dfrac{e}{2} x^2$
         reasoning: |-
@@ -571,11 +562,10 @@ entries:
           - math: '(\forall x \in [0,1])\ ;\quad 0 \leq e^{x} - 1 - x \leq \dfrac{e}{2}x^{2}'
             note: "L'erreur commise en remplaçant e^x - 1 par x est d'ordre x au carré."
       - id: q4-a
-        part: "Question 4 — L'écart $w_n-u_n$, et une intégrale par tranches"
         stem: |-
-          **(0,25 pt)** Pour tout entier $n \geq 1$, on pose : $w_n = \displaystyle\sum_{k=1}^{k=n} \left( e^{\frac{n}{n^2+k^2}} - 1 \right)$
+          Pour tout entier $n \geq 1$, on pose : $w_n = \displaystyle\sum_{k=1}^{k=n} \left( e^{\frac{n}{n^2+k^2}} - 1 \right)$
 
-          Montrer que pour tout entier $n \geq 1$, on a : $0 \leq w_n - u_n \leq \dfrac{e}{2} \displaystyle\sum_{k=1}^{k=n} \left( \frac{n}{n^2+k^2} \right)^2$
+          **(0,25 pt)** Montrer que pour tout entier $n \geq 1$, on a : $0 \leq w_n - u_n \leq \dfrac{e}{2} \displaystyle\sum_{k=1}^{k=n} \left( \frac{n}{n^2+k^2} \right)^2$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Compare les deux sommes : $w_n$ et $u_n$ ont le **même nombre de termes**, indexés par le même $k$. On peut donc les soustraire terme à terme — et l'inégalité demandée n'est rien d'autre que celle de 3-b, appliquée $n$ fois puis additionnée.
 
@@ -610,7 +600,6 @@ entries:
           - math: '0 \leq w_n - u_n \leq \dfrac{e}{2}\sum_{k=1}^{n}\left(\dfrac{n}{n^2+k^2}\right)^{2}'
             note: "On additionne les n encadrements : additionner des inégalités de même sens est toujours licite."
       - id: q4-b
-        part: "Question 4 — L'écart $w_n-u_n$, et une intégrale par tranches"
         stem: |-
           **(0,25 pt)** Montrer que la fonction : $x \mapsto \left(1+x^2\right)^{-2}$ est strictement décroissante sur $[0,1]$
         reasoning: |-
@@ -641,9 +630,9 @@ entries:
           - math: '\left(\forall x \in\ ]0,1]\right)\ ;\ \varphi^{\prime}(x) < 0 \ \Longrightarrow\ \varphi \text{ strictement décroissante sur } [0,1]'
             note: "L'annulation en x = 0 est isolée : elle n'empêche pas la stricte décroissance."
       - id: q4-c
-        part: "Question 4 — L'écart $w_n-u_n$, et une intégrale par tranches"
         stem: |-
           **(0,25 pt)** En déduire que pour tout entier $n \geq 1$ et pour tout entier $k \in \{1, 2, \ldots, n\}$, on a :
+
           $$\frac{1}{n}\left(1+\left(\frac{k}{n}\right)^2\right)^{-2} \leq \int_{\frac{k-1}{n}}^{\frac{k}{n}} \left(1+x^2\right)^{-2} dx$$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Regarde le membre de gauche : $\dfrac{1}{n}$ est exactement la **longueur** de l'intervalle d'intégration $\left[\frac{k-1}{n},\frac{k}{n}\right]$, et $\left(1+\left(\frac{k}{n}\right)^2\right)^{-2}$ est exactement $\varphi\!\left(\frac{k}{n}\right)$, la valeur de $\varphi$ à l'**extrémité droite** de cet intervalle. Le membre de gauche est donc l'aire d'un rectangle : largeur $\frac1n$, hauteur $\varphi\!\left(\frac{k}{n}\right)$. L'inégalité dit que ce rectangle est **sous** la courbe. C'est le chapitre 6 (inégalité de la moyenne), ou le chapitre 5 appliqué à une fonction constante — au choix.
@@ -671,7 +660,6 @@ entries:
           - math: '\dfrac{1}{n}\left(1+\left(\dfrac{k}{n}\right)^{2}\right)^{-2} \leq \int_{\frac{k-1}{n}}^{\frac{k}{n}} \left(1+x^2\right)^{-2}\mathrm{d}x'
             note: "Un rectangle de largeur 1/n et de hauteur phi(k/n) tient sous la courbe sur cette tranche."
       - id: q5-a
-        part: "Question 5 — La conclusion : $w_n$ tend vers $\\pi/4$"
         stem: |-
           **(0,5 pt)** Montrer que pour tout entier $n \geq 1$, on a : $0 \leq w_n - u_n \leq \dfrac{e}{2n}$
         reasoning: |-
@@ -720,7 +708,6 @@ entries:
           - math: '0 \leq w_n - u_n \leq \dfrac{e}{2}\sum_{k=1}^{n} x_k^{2} \leq \dfrac{e}{2}\times\dfrac{1}{n} = \dfrac{e}{2n}'
             note: "Report dans la question 4-a. Contrôle pour n = 1 : racine de e moins 3/2, soit 0,149, contre e/2 = 1,359."
       - id: q5-b
-        part: "Question 5 — La conclusion : $w_n$ tend vers $\\pi/4$"
         stem: |-
           **(0,5 pt)** En déduire que la suite $(w_n)_{n\geq 1}$ est convergente et déterminer sa limite.
         reasoning: |-
@@ -763,7 +750,7 @@ entries:
   # TROISIÈME entrée de ce fichier. Voir AJOUT DU 2026-08-27 et SCOPE NOTE
   # ADDITIONNELLE en tête de fichier.
   - id: bk-2023-n-x2
-    title: "Distances entre points consécutifs sur la courbe de l'exponentielle : théorème des accroissements finis, encadrement, et limite par sommes de Riemann"
+    title: "Points de la courbe de l'exponentielle et somme de distances"
     source:
       year: 2023
       session: normale
@@ -827,18 +814,15 @@ entries:
         passer l'épreuve SM 2023 normale de 10,00/20 à 20,00/20, complète,
         dans Examens blancs.
     intro: |-
-      **Distances sur la courbe de l'exponentielle, et une somme qui devient une intégrale (examen national, Sciences Mathématiques, session normale 2023 — Exercice 2, 2,25 points).**
+      On considère la fonction numérique : $x \mapsto e^{x}$ et soit $(\Gamma)$ sa courbe représentative dans un repère orthonormé $(O, \vec{i}, \vec{j})$.
 
-      On considère $x \mapsto e^x$ et sa courbe représentative $(\Gamma)$ dans un repère orthonormé $(O,\vec i,\vec j)$. Pour $n \in \mathbb{N}^{*}$ fixé et $k \in \{0,1,\ldots,n\}$, on place le point $M_k$ de $(\Gamma)$ d'abscisse $\dfrac{k}{n}$ : les $n+1$ points $M_0,\ldots,M_n$ sont régulièrement espacés en abscisse entre $0$ et $1$. On note $S_n = \displaystyle\sum_{k=0}^{n-1} M_kM_{k+1}$ la somme des distances entre points consécutifs.
-
-      *Le fil de l'exercice.* La question 1 construit, pour chaque segment $[M_k,M_{k+1}]$, un encadrement de sa longueur — en passant par le **théorème des accroissements finis**, énoncé et appliqué exactement au point où il sert (ce théorème n'appartient pas au socle de cette leçon). La question 2 somme ces $n$ encadrements et reconnaît, dans les deux sommes qui en résultent, deux **sommes de Riemann** de la même fonction $h(x)=\sqrt{1+e^{2x}}$ (outil du programme SM, lui aussi hors socle des chapitres 1 à 11 de cette leçon) — d'où la limite $S_n \to \displaystyle\int_0^1 \sqrt{1+e^{2x}}\,dx$.
-
-      *Aucune figure n'accompagne ce sujet. La carte des domaines : question 1-a mobilise le théorème des accroissements finis (domaine « dérivabilité et étude des fonctions », hors socle) ; le reste — distance entre deux points, encadrement, somme, sommes de Riemann, passage à la limite — relève de ce chapitre et du chapitre « suites numériques ».*
+      Pour tout $n \in \mathbb{N}^{*}$ et pour tout $k \in \{0\,;1\,;\ldots\,;n\}$, on note $M_k$ le point de la courbe $(\Gamma)$ de coordonnées $\left(\dfrac{k}{n}\ ;\ e^{\frac{k}{n}}\right)$.
+    note_maison: |-
+      Deux outils ne sont pas dans les chapitres de cette leçon, et la correction les énonce au moment où ils servent : le **théorème des accroissements finis** (question 1) et les **sommes de Riemann** (question 2, programme SM).
     questions:
       - id: q1a
-        part: "Question 1 — Le théorème des accroissements finis, applique a e^x"
         stem: |-
-          **1- a)** (0,5 pt) Montrer que : $\forall k \in \{0\,;1\,;\ldots\,;(n-1)\}\ \ \exists\, c_k \in\, \left]\dfrac{k}{n}\,;\dfrac{k+1}{n}\right[$ tel que : $e^{\frac{k+1}{n}} - e^{\frac{k}{n}} = \dfrac{1}{n}\,e^{c_k}$
+          **1- a)** (0,5 pt) Montrer que : $\forall k \in \{0\,;1\,;\ldots\,;(n-1)\}\ \ \exists c_k \in\, \left]\dfrac{k}{n}\,;\dfrac{k+1}{n}\right[$ tel que : $e^{\frac{k+1}{n}} - e^{\frac{k}{n}} = \dfrac{1}{n}\,e^{c_k}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** L'énoncé demande l'existence d'un point **intermédiaire** $c_k$ reliant une différence de deux valeurs de $e^x$ à une seule valeur de sa dérivée, multipliée par l'écart des abscisses. C'est très exactement la conclusion du **théorème des accroissements finis** — un théorème qui n'appartient pas au socle de cette leçon (domaine « dérivabilité et étude des fonctions »), et qu'il faut donc énoncer avant de l'appliquer.
 
@@ -867,6 +851,8 @@ entries:
       - id: q1b
         stem: |-
           **1- b)** (0,25 pt) Montrer que : $\forall k \in \{0\,;1\,;\ldots\,;(n-1)\}\ ;\quad M_kM_{k+1} = \dfrac{1}{n}\sqrt{1 + e^{2c_k}}$
+
+          ($M_kM_{k+1}$ désigne la distance de $M_k$ à $M_{k+1}$)
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $M_kM_{k+1}$ est une distance entre deux points du plan : le réflexe est la formule de Pythagore, avec les coordonnées de $M_k$ et $M_{k+1}$ données par l'énoncé de tête.
 
@@ -931,11 +917,10 @@ entries:
           - math: '\boxed{\dfrac1n\sqrt{1+e^{\frac{2k}{n}}} \le M_kM_{k+1} \le \dfrac1n\sqrt{1+e^{\frac{2(k+1)}{n}}}}'
             note: "Le résultat strict implique la version large demandee par l'énoncé."
       - id: q2a
-        part: "Question 2 — La suite (S_n) des longueurs, et sa limite"
         stem: |-
-          **2)** Soit $(S_n)_{n \in \mathbb{N}^{*}}$ la suite numérique définie par : $\forall n \in \mathbb{N}^{*}\ ;\quad S_n = \displaystyle\sum_{k=0}^{n-1} M_kM_{k+1}$
+          Soit $(S_n)_{n \in \mathbb{N}^{*}}$ la suite numérique définie par : $\forall n \in \mathbb{N}^{*}\ ;\quad S_n = \displaystyle\sum_{k=0}^{n-1} M_kM_{k+1}$
 
-          **a)** (0,5 pt) Vérifier que : $\forall n \in \mathbb{N}^{*}\ ;\quad \dfrac{1}{n}\displaystyle\sum_{k=0}^{n-1}\sqrt{1 + e^{\frac{2k}{n}}} \le S_n \le \dfrac{1}{n}\displaystyle\sum_{k=1}^{n}\sqrt{1 + e^{\frac{2k}{n}}}$
+          **2- a)** (0,5 pt) Vérifier que : $\forall n \in \mathbb{N}^{*}\ ;\quad \dfrac{1}{n}\displaystyle\sum_{k=0}^{n-1}\sqrt{1 + e^{\frac{2k}{n}}} \le S_n \le \dfrac{1}{n}\displaystyle\sum_{k=1}^{n}\sqrt{1 + e^{\frac{2k}{n}}}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $S_n$ est **une somme** de $n$ termes $M_kM_{k+1}$ ($k$ de $0$ à $n-1$), chacun encadré par la question 1-c. Additionner $n$ inégalités de même sens, terme à terme, est toujours licite : c'est le geste qui produit l'encadrement de $S_n$.
 
@@ -981,7 +966,7 @@ entries:
             note: "S_n est le terme du milieu par définition ; les deux bornes viennent d'être reecrites ci-dessus."
       - id: q2b
         stem: |-
-          **b)** (0,5 pt) En déduire que : $\displaystyle\lim_{n \to +\infty} S_n = \int_0^1 \sqrt{1 + e^{2x}}\ dx$
+          **2- b)** (0,5 pt) En déduire que : $\displaystyle\lim_{n \to +\infty} S_n = \int_0^1 \sqrt{1 + e^{2x}}\ dx$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Les deux sommes qui encadrent $S_n$ (question 2-a) ont exactement la forme d'une **somme de Riemann** — un outil du programme SM qui n'appartient pas au socle de cette leçon, et qu'il faut donc énoncer avant de l'utiliser, comme pour le TAF de la question 1-a.
 
@@ -1032,7 +1017,7 @@ entries:
   # ── bk-2024-n-x2 — 2024 N, Exercice 2 : F(x) = integrale de e^(t^2), sa
   #    bijection reciproque F^-1, somme de Riemann et changement de variable ──
   - id: bk-2024-n-x2
-    title: "F(x) = ∫₀ˣ eᵗ² dt, sa bijection réciproque F⁻¹, une somme de Riemann et le changement de variable qui donne ℓ = (e−1)/(2β)"
+    title: "Fonction définie par une intégrale, et sa bijection réciproque"
     source:
       year: 2024
       session: normale
@@ -1098,16 +1083,11 @@ entries:
         fait passer l'épreuve SM 2024 normale de 10,00/20 à 20,00/20,
         complète, dans Examens blancs.
     intro: |-
-      **Fonction définie par une intégrale, bijection réciproque et somme de Riemann (examen national, Sciences Mathématiques, session normale 2024 — Exercice 2, 2,5 points).**
-
-      Soit $F$ la fonction numérique définie sur $[0,1]$ par $F(x) = \displaystyle\int_0^x e^{t^2}\,dt$.
-
-      *Le fil de l'exercice.* La question 1 établit que $F$ est continue, strictement croissante, donc bijective de $[0,1]$ vers $[0,\beta]$ avec $\beta = \displaystyle\int_0^1 e^{t^2}\,dt$. La question 2 construit, à l'aide de la bijection réciproque $F^{-1}$, une somme $S_n$ qui est une somme de Riemann — outil du programme SM, hors socle de cette leçon — et calcule sa limite $\ell$ par un changement de variable qui repose sur la dérivabilité de $F^{-1}$.
-
-      *Aucune figure n'accompagne ce sujet. Carte des domaines : la construction de $F$ et le calcul final de $\ell$ relèvent de ce chapitre (calcul intégral) ; l'existence de la bijection $F^{-1}$ et sa dérivée relèvent du chapitre « dérivabilité et étude des fonctions » (pontées au point d'usage, hors socle de cette leçon) ; la convergence de $(S_n)$ relève à la fois des sommes de Riemann (calcul intégral, programme SM, hors socle) et du chapitre « suites numériques » ; l'intégrande $e^{t^2}$ est un objet du chapitre « fonction exponentielle ».*
+      Soit $F$ la fonction numérique définie sur l'intervalle $[0\,;1]$ par : $F(x) = \displaystyle\int_0^x e^{t^2}\,dt$
+    note_maison: |-
+      La bijection réciproque et sa dérivée viennent du chapitre « Dérivabilité et étude des fonctions », et les sommes de Riemann du programme SM : la correction rappelle chaque outil au moment où il sert.
     questions:
       - id: q1a
-        part: "Question 1 — F continue, strictement croissante, bijective"
         stem: |-
           **1- a)** (0,5 pt) Montrer que $F$ est continue, strictement croissante sur $[0\,;1]$.
         reasoning: |-
@@ -1150,9 +1130,10 @@ entries:
           - math: 'F \text{ bijection de } [0,1] \text{ sur } J = [F(0), F(1)] = [0,\beta] \quad (\text{corollaire du TVI, hors socle de ce chapitre})'
             note: "Corollaire du théorème des valeurs intermédiaires : continuité + stricte monotonie."
       - id: q2a
-        part: "Question 2 — La suite (S_n), somme de Riemann via F inverse"
         stem: |-
-          On note $F^{-1}$ la bijection réciproque de $F$. Pour tout $n \in \mathbb{N}^{*}$, on pose : $S_n = \dfrac{1}{n}\displaystyle\sum_{k=1}^{k=n} F^{-1}\!\left(\dfrac{k}{n}\beta\right)$
+          On note $F^{-1}$ la bijection réciproque de $F$.
+
+          Pour tout $n \in \mathbb{N}^{*}$, on pose : $S_n = \dfrac{1}{n}\displaystyle\sum_{k=1}^{k=n} F^{-1}\!\left(\dfrac{k}{n}\beta\right)$
 
           **2- a)** (0,5 pt) Montrer que la suite $(S_n)_{n \in \mathbb{N}^{*}}$ est convergente de limite $\ell = \dfrac{1}{\beta}\displaystyle\int_0^{\beta} F^{-1}(t)\,dt$
         reasoning: |-
