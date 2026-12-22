@@ -199,7 +199,7 @@ scene("desint", {
       fx(cg, 700, Y + 9, "+", "t-cle s-ink", "middle");
       // la particule : le seul objet rouge (avec le rayonnement γ)
       const pg = E("g", {}, cg), [k, nom, A, Z] = c.part;
-      if (k === "al") { E("circle", { cx: QX, cy: Y, r: 34, class: "k-a nofill", "stroke-width": 3 }, pg); noyau(pg, QX, Y, 13, 2, 2, 10); }
+      if (k === "al") { E("circle", { cx: QX, cy: Y, r: 34, class: "k-a nofill", "stroke-width": 3 }, pg); alpha(pg, QX, Y); }
       else { E("circle", { cx: QX, cy: Y, r: 14, class: k === "bm" ? "s-a" : "k-a nofill", "stroke-width": 3 }, pg); fx(pg, QX, Y + 6, k === "bm" ? "−" : "+", "rd-fort " + (k === "bm" ? "s-bg sans-halo" : "s-a"), "middle"); }
       fx(cg, QX, 470, nom, "rd-fort s-ink", "middle"); fx(cg, QX, 498, AZ(A, Z), "t-lab s-ink", "middle");
       if (c.gamma) {

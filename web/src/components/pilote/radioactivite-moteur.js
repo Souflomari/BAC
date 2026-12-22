@@ -303,13 +303,13 @@ const STEPS=[
     ['Vers 1 min 30 s',`Un quart, c’est la moitié de la moitié : deux demi-vies, donc vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`],
     ['Vers 2 min',`Oui : la moitié de la moitié, deux demi-vies. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}, presque un quart.`,1],
     ['Vers 4 min',`Quatre minutes, ce serait quatre demi-vies : un seizième. Le quart, c’est deux demi-vies, vers 2 min. Sa mesure à ${RUTH[3][0]} s : ${fr(RUTH[3][1],2)}.`]])}},
-{cle:'v-demivie',beat:4,scene:'loi',set:{st1:1,st2:1,st3:1,st4:1,stSym:1,run:0},sujet:'N₀/2ⁿ après n demi-vies',
+{cle:'v-demivie',beat:4,scene:'loi',set:{st1:0,st2:0,st3:0,st4:0,stSym:1,run:0},sujet:'N₀/2ⁿ après n demi-vies',
   text:['L’iode 131 a une demi-vie de 8 jours.',`Au bout de 24 jours, quelle part des noyaux initiaux ${N0} reste-t-il ?`],
-  verifie:VF([
-    [`${N0}/8, soit 12,5 %`,true,`Oui : 24 jours = 3 demi-vies, et 2 × 2 × 2 = 8.`],
+  verifie:{reveal:[{p:{st1:1},d:700},{p:{st2:1},d:700},{p:{st3:1},d:700}],...VF([
+    [`${N0}/8`,true,`Oui : 24 jours = 3 demi-vies, et 2 × 2 × 2 = 8. Il reste 12,5 % des noyaux.`],
     [`${N0}/3`,false,'On divise par 2 à chaque demi-vie, pas par le nombre de demi-vies.','Divise-t-on par le nombre de demi-vies ?'],
     [`7${N0}/8`,false,'Ce sont les noyaux désintégrés, pas ceux qui restent.','Est-ce ce qui reste, ou ce qui est parti ?'],
-    ['Plus rien : tout a disparu',false,'La courbe ne touche jamais zéro : à chaque demi-vie, il reste la moitié.','La courbe touche-t-elle zéro ?']])},
+    ['0',false,'La courbe ne touche jamais zéro : à chaque demi-vie, il reste la moitié.','La courbe touche-t-elle zéro ?']])}},
 
 /* ===== 5. la formule ===== */
 {cle:'rappel',beat:5,scene:'loi',set:{xmax:8,curve:0,run:0,st1:0,st2:0,st3:0,st4:0,stSym:0,tk:0,n0:0},sujet:'la demi-vie',

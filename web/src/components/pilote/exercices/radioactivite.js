@@ -254,7 +254,7 @@ export const EXERCICES = [
     titre: "Lire la demi-vie et la constante de temps sur une courbe",
     niveau: 2,
     capacites: CAP("1.2.1.10", "1.2.1.12", "1.2.1.13"),
-    erreurs: ["τ confondu avec t½", "lire a₀/4 au lieu de a₀/2", "t½ = 1/λ"],
+    erreurs: ["τ confondu avec t½", "lire a₀/4 au lieu de a₀/2", "τ = t½ × ln 2", "t½ = 1/λ", "τ donné pour λ"],
     gen(h) {
       const u = h.pick(["heures", "jours", "min"]);
       const th = h.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]);
@@ -289,7 +289,7 @@ export const EXERCICES = [
     titre: "De la demi-vie à λ et τ, en secondes",
     niveau: 1,
     capacites: CAP("1.2.1.13", "1.2.1.14"),
-    erreurs: ["unités non converties", "t½ = 1/λ", "τ confondu avec t½", "dimension de λ inversée"],
+    erreurs: ["unités non converties", "t½ = 1/λ", "λ = ln 2 × t½", "τ confondu avec t½", "τ = t½ × ln 2", "dimension de λ inversée"],
     gen(h) {
       const r = h.pick([...COURTS, ...LONGS]);
       const an = h.pick([365 * JOUR, 3.15e7, 3.16e7]);

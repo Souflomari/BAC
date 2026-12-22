@@ -52,7 +52,7 @@ export const RADIOACTIVITE: CatalogueLecon = {
     "v-des": { capacites: LOI, juste: 0, options: [{ t: "Environ 10 : un sixième des 60 d", e: "aucune" }, { t: "Environ 17 : un sixième des 100", e: "rad.part-du-depart" }, { t: "Environ 50 : cinq sixièmes des 6", e: "aucune" }] },
     marche2: { capacites: [], juste: null, options: [{ t: "Moins de 3,8 tics : il y a moins", e: "aucune" }, { t: "3,8 tics, exactement pareil", e: "aucune" }, { t: "Plus de 3,8 tics : il ne reste q", e: "aucune" }] },
     ruther: { capacites: [], juste: null, options: [{ t: "Vers 1 min 30 s", e: "aucune" }, { t: "Vers 2 min", e: "aucune" }, { t: "Vers 4 min", e: "aucune" }] },
-    "v-demivie": { capacites: DEMI, juste: 0, options: [{ t: "N0/8, soit 12,5 %", e: "aucune" }, { t: "N0/3", e: "rad.puissance-demivies" }, { t: "7N0/8", e: "rad.restants-desintegres" }, { t: "Plus rien : tout a disparu", e: "aucune" }] },
+    "v-demivie": { capacites: DEMI, juste: 0, options: [{ t: "N0/8", e: "aucune" }, { t: "N0/3", e: "rad.puissance-demivies" }, { t: "7N0/8", e: "rad.restants-desintegres" }, { t: "0", e: "aucune" }] },
     rappel: { capacites: DEMI, juste: 0, options: [{ t: "Un huitième", e: "aucune" }, { t: "Un sixième", e: "rad.puissance-demivies" }, { t: "Aucun : tout a disparu", e: "aucune" }] },
     deltaN: { capacites: LOI, juste: 0, options: [{ t: "λNΔt", e: "aucune" }, { t: "λN0Δt", e: "rad.part-du-depart" }, { t: "λΔt", e: "aucune" }] },
     "x-test": { capacites: [], juste: 0, options: [{ t: "−2e−2t", e: "aucune" }, { t: "e−2t", e: "deriv.u-prime-oublie" }, { t: "−2te−2t", e: "aucune" }] },
