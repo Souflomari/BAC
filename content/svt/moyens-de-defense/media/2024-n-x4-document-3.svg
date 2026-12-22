@@ -1,18 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 384" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : quatre lots de souris, tous injectés avec des streptocoques. Lot 1, témoin, sans traitement. Lots 2, 3 et 4 : souris irradiées, destruction totale des lymphocytes ; le lot 2 reçoit aussi des lymphocytes T, le lot 3 des lymphocytes B, le lot 4 des lymphocytes T et B. Une semaine plus tard, on prélève le sérum de chacun des lots, puis on ajoute la toxine streptolysine O ; incubation à 37 °C pendant 15 min, puis centrifugation. Tubes des lots 1 et 4 : liquide incolore, globules rouges intacts. Tubes des lots 2 et 3 : liquide rougi par l’hémoglobine, membranes des globules rouges lysés.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 401" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : quatre lots de souris, tous injectés avec des streptocoques. Lot 1, témoin, sans traitement. Lots 2, 3 et 4 : souris irradiées, destruction totale des lymphocytes ; le lot 2 reçoit aussi des lymphocytes T, le lot 3 des lymphocytes B, le lot 4 des lymphocytes T et B. Une semaine plus tard, on prélève le sérum de chacun des lots, puis on ajoute la toxine streptolysine O ; incubation à 37 °C pendant 15 min, puis centrifugation. Tubes des lots 1 et 4 : liquide incolore, globules rouges intacts. Tubes des lots 2 et 3 : liquide rougi par l’hémoglobine, membranes des globules rouges lysés.">
   <!--
     Sujet de SVT 2024, session normale, filière SVT (NS 32F), exercice 4, document 3, page 6.
     Souris et seringues : dessins à notre main ; injections, légendes et contenu des tubes comme sur le sujet.
   -->
-  <rect x="6" y="6" width="712" height="342" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="6" y="6" width="712" height="359" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <path d="M6 34L718 34" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
   <path d="M184 6L184 182" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
-  <path d="M184 224L184 348" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <g transform="translate(0 17)">
+    <path d="M184 224L184 348" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  </g>
   <path d="M362 34L362 182" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
-  <path d="M362 224L362 348" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <g transform="translate(0 17)">
+    <path d="M362 224L362 348" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  </g>
   <path d="M540 34L540 182" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
-  <path d="M540 224L540 348" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <g transform="translate(0 17)">
+    <path d="M540 224L540 348" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  </g>
   <path d="M6 182L718 182" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
-  <path d="M6 224L718 224" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <g transform="translate(0 17)">
+    <path d="M6 224L718 224" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  </g>
   <text x="95" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lot sans traitement</text>
   <text x="451" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Lots de souris irradiées : Destruction totale des lymphocytes</text>
   <text x="95" y="49" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Lot 1 : témoin</text>
@@ -37,17 +45,19 @@
   <path d="M30 0L48 0" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
   <path d="M48 -5L48 5" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
   </g>
-  <path d="M16 304Q22.6 300 27 306T38 304V307A11 11 0 0 1 16 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
-  <path d="M16 236V307A11 11 0 0 0 38 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
-  <ellipse cx="27" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M16 246Q27 248.5 38 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
-  <text x="60" y="256" fill="var(--figure-ink)" font-size="13">Liquide incolore</text>
-  <path d="M56 252L45 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M38 252L46 255.6L46 248.4z" fill="var(--figure-ink)"/>
-  <text x="60" y="312" fill="var(--figure-ink)" font-size="13">Globules rouges</text>
-  <text x="60" y="327" fill="var(--figure-ink)" font-size="13">intacts</text>
-  <path d="M56 308L44 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M37 308L45 311.6L45 304.4z" fill="var(--figure-ink)"/>
+  <g transform="translate(0 17)">
+    <path d="M16 304Q22.6 300 27 306T38 304V307A11 11 0 0 1 16 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
+    <path d="M16 236V307A11 11 0 0 0 38 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="27" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+    <path d="M16 246Q27 248.5 38 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+    <text x="60" y="256" fill="var(--figure-ink)" font-size="13">Liquide incolore</text>
+    <path d="M56 252L45 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M38 252L46 255.6L46 248.4z" fill="var(--figure-ink)"/>
+    <text x="60" y="312" fill="var(--figure-ink)" font-size="13">Globules rouges</text>
+    <text x="60" y="327" fill="var(--figure-ink)" font-size="13">intacts</text>
+    <path d="M56 308L44 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M37 308L45 311.6L45 304.4z" fill="var(--figure-ink)"/>
+  </g>
   <text x="273" y="49" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Lot 2 :</text>
   <text x="192" y="67" fill="var(--figure-ink)" font-size="13">Streptocoques</text>
   <path d="M219.5 150.4C219.8 147.8 221.5 141.9 223.2 138.4C224.9 134.9 226.7 131.3 229.6 129.2C232.6 127.1 236.2 127.1 240.7 125.5C245.1 124 251.4 120.3 256.3 120C261.2 119.7 266 121.4 270.1 123.7C274.3 126 278.6 129.7 281.2 133.8C283.8 137.9 284.7 145 285.8 148.5C286.8 152 289 153.6 287.6 155C286.2 156.3 281.2 156.6 277.5 156.8C273.8 157 269 156.8 265.5 156.3C262 155.9 258.5 155.2 256.3 154C254.2 152.9 254.3 150.1 252.6 149.4C251 148.8 248.3 150.5 246.2 150.4C244.1 150.2 241.6 148.2 239.8 148.5C237.9 148.8 237.2 151 235.2 152.2C233.2 153.4 230.1 155.6 227.8 155.9C225.5 156.2 222.7 155 221.4 154C220 153.1 219.2 153 219.5 150.4z" stroke="var(--figure-ink)" stroke-width="1.4" fill="var(--figure-surface)" stroke-linejoin="round"/>
@@ -79,19 +89,21 @@
   <path d="M48 -5L48 5" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
   </g>
   <text x="358" y="83" fill="var(--figure-ink)" font-size="13" text-anchor="end">Lymphocytes T</text>
-  <path d="M194 246V304Q200.6 300 205 306T216 304V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
-  <path d="M194 304Q200.6 300 205 306T216 304V307A11 11 0 0 1 194 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
-  <path d="M194 236V307A11 11 0 0 0 216 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
-  <ellipse cx="205" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M194 246Q205 248.5 216 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
-  <text x="296" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Liquide rougi par</text>
-  <text x="296" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle">l’hémoglobine</text>
-  <path d="M238 252L213 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M206 252L214 255.6L214 248.4z" fill="var(--figure-ink)"/>
-  <text x="292.5" y="312" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Membranes des</text>
-  <text x="292.5" y="328" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">globules rouges lysés</text>
-  <path d="M240 308L222 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M215 308L223 311.6L223 304.4z" fill="var(--figure-ink)"/>
+  <g transform="translate(0 17)">
+    <path d="M194 246V304Q200.6 300 205 306T216 304V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
+    <path d="M194 304Q200.6 300 205 306T216 304V307A11 11 0 0 1 194 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
+    <path d="M194 236V307A11 11 0 0 0 216 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="205" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+    <path d="M194 246Q205 248.5 216 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+    <text x="296" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Liquide rougi par</text>
+    <text x="296" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle">l’hémoglobine</text>
+    <path d="M238 252L213 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M206 252L214 255.6L214 248.4z" fill="var(--figure-ink)"/>
+    <text x="292.5" y="312" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Membranes des</text>
+    <text x="292.5" y="328" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">globules rouges lysés</text>
+    <path d="M240 308L222 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M215 308L223 311.6L223 304.4z" fill="var(--figure-ink)"/>
+  </g>
   <text x="451" y="49" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Lot 3 :</text>
   <text x="370" y="67" fill="var(--figure-ink)" font-size="13">Streptocoques</text>
   <path d="M397.5 150.4C397.8 147.8 399.5 141.9 401.2 138.4C402.9 134.9 404.7 131.3 407.6 129.2C410.6 127.1 414.2 127.1 418.7 125.5C423.1 124 429.4 120.3 434.3 120C439.2 119.7 444 121.4 448.1 123.7C452.3 126 456.6 129.7 459.2 133.8C461.8 137.9 462.7 145 463.8 148.5C464.8 152 467 153.6 465.6 155C464.2 156.3 459.2 156.6 455.5 156.8C451.8 157 447 156.8 443.5 156.3C440 155.9 436.5 155.2 434.3 154C432.2 152.9 432.3 150.1 430.6 149.4C429 148.8 426.3 150.5 424.2 150.4C422.1 150.2 419.6 148.2 417.8 148.5C415.9 148.8 415.2 151 413.2 152.2C411.2 153.4 408.1 155.6 405.8 155.9C403.5 156.2 400.7 155 399.4 154C398 153.1 397.2 153 397.5 150.4z" stroke="var(--figure-ink)" stroke-width="1.4" fill="var(--figure-surface)" stroke-linejoin="round"/>
@@ -123,19 +135,21 @@
   <path d="M48 -5L48 5" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
   </g>
   <text x="536" y="83" fill="var(--figure-ink)" font-size="13" text-anchor="end">Lymphocytes B</text>
-  <path d="M372 246V304Q378.6 300 383 306T394 304V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
-  <path d="M372 304Q378.6 300 383 306T394 304V307A11 11 0 0 1 372 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
-  <path d="M372 236V307A11 11 0 0 0 394 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
-  <ellipse cx="383" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M372 246Q383 248.5 394 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
-  <text x="474" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Liquide rougi par</text>
-  <text x="474" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle">l’hémoglobine</text>
-  <path d="M416 252L391 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M384 252L392 255.6L392 248.4z" fill="var(--figure-ink)"/>
-  <text x="470.5" y="312" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Membranes des</text>
-  <text x="470.5" y="328" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">globules rouges lysés</text>
-  <path d="M418 308L400 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M393 308L401 311.6L401 304.4z" fill="var(--figure-ink)"/>
+  <g transform="translate(0 17)">
+    <path d="M372 246V304Q378.6 300 383 306T394 304V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
+    <path d="M372 304Q378.6 300 383 306T394 304V307A11 11 0 0 1 372 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
+    <path d="M372 236V307A11 11 0 0 0 394 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="383" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+    <path d="M372 246Q383 248.5 394 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+    <text x="474" y="256" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Liquide rougi par</text>
+    <text x="474" y="271" fill="var(--figure-ink)" font-size="13" text-anchor="middle">l’hémoglobine</text>
+    <path d="M416 252L391 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M384 252L392 255.6L392 248.4z" fill="var(--figure-ink)"/>
+    <text x="470.5" y="312" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">Membranes des</text>
+    <text x="470.5" y="328" fill="var(--figure-ink)" font-size="12.5" text-anchor="middle">globules rouges lysés</text>
+    <path d="M418 308L400 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M393 308L401 311.6L401 304.4z" fill="var(--figure-ink)"/>
+  </g>
   <text x="629" y="49" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Lot 4 :</text>
   <text x="548" y="67" fill="var(--figure-ink)" font-size="13">Streptocoques</text>
   <path d="M575.5 150.4C575.8 147.8 577.5 141.9 579.2 138.4C580.9 134.9 582.7 131.3 585.6 129.2C588.6 127.1 592.2 127.1 596.7 125.5C601.1 124 607.4 120.3 612.3 120C617.2 119.7 622 121.4 626.1 123.7C630.3 126 634.6 129.7 637.2 133.8C639.8 137.9 640.7 145 641.8 148.5C642.8 152 645 153.6 643.6 155C642.2 156.3 637.2 156.6 633.5 156.8C629.8 157 625 156.8 621.5 156.3C618 155.9 614.5 155.2 612.3 154C610.2 152.9 610.3 150.1 608.6 149.4C607 148.8 604.3 150.5 602.2 150.4C600.1 150.2 597.6 148.2 595.8 148.5C593.9 148.8 593.2 151 591.2 152.2C589.2 153.4 586.1 155.6 583.8 155.9C581.5 156.2 578.7 155 577.4 154C576 153.1 575.2 153 575.5 150.4z" stroke="var(--figure-ink)" stroke-width="1.4" fill="var(--figure-surface)" stroke-linejoin="round"/>
@@ -168,18 +182,23 @@
   </g>
   <text x="714" y="83" fill="var(--figure-ink)" font-size="13" text-anchor="end">Lymphocytes</text>
   <text x="714" y="98" fill="var(--figure-ink)" font-size="13" text-anchor="end">T et B</text>
-  <path d="M550 304Q556.6 300 561 306T572 304V307A11 11 0 0 1 550 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
-  <path d="M550 236V307A11 11 0 0 0 572 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
-  <ellipse cx="561" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
-  <path d="M550 246Q561 248.5 572 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
-  <text x="594" y="256" fill="var(--figure-ink)" font-size="13">Liquide incolore</text>
-  <path d="M590 252L569 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M562 252L570 255.6L570 248.4z" fill="var(--figure-ink)"/>
-  <text x="594" y="312" fill="var(--figure-ink)" font-size="13">Globules rouges</text>
-  <text x="594" y="327" fill="var(--figure-ink)" font-size="13">intacts</text>
-  <path d="M590 308L578 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
-  <path d="M571 308L579 311.6L579 304.4z" fill="var(--figure-ink)"/>
-  <text x="30" y="199" fill="var(--figure-ink)" font-size="13">•  Une semaine plus tard, prélèvement du sérum de chacun des lots, puis ajout de la toxine streptolysine O.</text>
-  <text x="30" y="216" fill="var(--figure-ink)" font-size="13">•  Incubation des sérums à 37°C pendant 15min puis centrifugation.</text>
-  <text x="362" y="372" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+  <g transform="translate(0 17)">
+    <path d="M550 304Q556.6 300 561 306T572 304V307A11 11 0 0 1 550 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
+    <path d="M550 236V307A11 11 0 0 0 572 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="561" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+    <path d="M550 246Q561 248.5 572 246" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+    <text x="594" y="256" fill="var(--figure-ink)" font-size="13">Liquide incolore</text>
+    <path d="M590 252L569 252" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M562 252L570 255.6L570 248.4z" fill="var(--figure-ink)"/>
+    <text x="594" y="312" fill="var(--figure-ink)" font-size="13">Globules rouges</text>
+    <text x="594" y="327" fill="var(--figure-ink)" font-size="13">intacts</text>
+    <path d="M590 308L578 308" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+    <path d="M571 308L579 311.6L579 304.4z" fill="var(--figure-ink)"/>
+  </g>
+  <text x="30" y="199" fill="var(--figure-ink)" font-size="13">•  Une semaine plus tard, prélèvement du sérum de chacun des lots, puis ajout</text>
+  <text x="41" y="216" fill="var(--figure-ink)" font-size="13">de la toxine streptolysine O.</text>
+  <g transform="translate(0 17)">
+    <text x="30" y="216" fill="var(--figure-ink)" font-size="13">•  Incubation des sérums à 37°C pendant 15min puis centrifugation.</text>
+    <text x="362" y="372" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+  </g>
 </svg>
