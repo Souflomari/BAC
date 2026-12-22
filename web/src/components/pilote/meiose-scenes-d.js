@@ -48,7 +48,8 @@ const CHR = [
   { id: "P1", big: false, pat: true, all: "B" },
   { id: "P2", big: false, pat: false, all: "b" },
 ];
-const DISP = { G1: [440, 278], G2: [565, 268], P1: [455, 420], P2: [570, 428] };   // dans le noyau
+const DISP = { G1: [420, 302], G2: [580, 298], P1: [461, 403], P2: [539, 407] };   // dans le noyau : chromosomes et allèles tiennent dans l’enveloppe
+const NRX = 230, NRY = 172;             // demi-axes de l’enveloppe nucléaire
 const BIV = { G1: 368, G2: 412, P1: 588, P2: 632 };                                  // les tétrades, avant la plaque
 const PII = [126, 458, 542, 874];                                                    // les pôles de la division II
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -109,8 +110,8 @@ export function scenesD(ctx, O) {
       [[190, "départ : 2*n*", "t-lab s-ink"], [345, "division I →", "t-lab2 s-a"], [500, "*n*", "t-lab s-ink"], [655, "division II →", "t-lab s-dim"], [810, "*n*", "t-lab s-ink"]].forEach(([x, t, c]) => fx(this.frz, x, 122, t, c, "middle"));
       /* le fond : les cellules, le noyau, les tétrades, les plaques */
       this.cells = [0, 1, 2, 3].map(() => E("rect", { class: "cell" }, g));
-      this.nuc = E("circle", { class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "8 6" }, g);
-      this.nucT = fx(g, 500, 530, "enveloppe nucléaire", "t-sous", "middle");
+      this.nuc = E("ellipse", { class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "8 6" }, g);
+      this.nucT = fx(g, 500, 537, "enveloppe nucléaire", "t-sous", "middle");
       this.tetR = [0, 1].map(() => E("rect", { rx: 8, class: "k-dim nofill", "stroke-width": 1.8, "stroke-dasharray": "5 5" }, g));
       this.tetT = fx(g, 390, 196, "tétrade : 4 chromatides", "t-lab s-ink", "middle");
       this.pl = [0, 1, 2].map(() => ln(g, "k-dim", 1.8, { "stroke-dasharray": "7 6" }));
@@ -170,7 +171,7 @@ export function scenesD(ctx, O) {
       });
       /* le noyau */
       const nop = clamp(1 - (u - 0.1) / 0.5, 0, 1);
-      this.nuc.setAttribute("cx", f1(X(500))); this.nuc.setAttribute("cy", f1(Y(CY))); this.nuc.setAttribute("r", f1(Ls(150))); show(this.nuc, nop);
+      this.nuc.setAttribute("cx", f1(X(500))); this.nuc.setAttribute("cy", f1(Y(CY))); this.nuc.setAttribute("rx", f1(Ls(NRX))); this.nuc.setAttribute("ry", f1(Ls(NRY))); show(this.nuc, nop);
       show(this.nucT, nop);
       /* les positions des chromosomes */
       const Q = {}; this.ch.forEach((ob) => { Q[ob.c.id] = pos(ob.c, u, o); });
