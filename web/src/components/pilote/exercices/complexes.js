@@ -114,7 +114,7 @@ export const EXERCICES = [
           { type: "qcm", q: `Quelle est la partie imaginaire de $z = ${ct(C(a, b))}$ ?`, options: im },
           { type: "qcm", q: `Les réels $x$ et $y$ vérifient $(${e.p}x ${sgn(e.qq)}) + (${e.r === 1 ? "" : e.r === -1 ? "-" : e.r}y ${sgn(e.s)})i = ${ct(C(e.u, e.v))}$. Que valent-ils ?`, options: eq },
           { type: "nombre", q: `Pour quelle valeur du réel $m$ le nombre $(m ${sgn(-k)}) + (m ${sgn(j)})i$ est-il imaginaire pur ?`, reponse: k, tol: { abs: 0.01 }, indice: "Un imaginaire pur a une partie réelle nulle.",
-            pieges: [{ v: -j, fb: "Tu as annulé la partie imaginaire : le nombre serait réel. Un imaginaire pur a sa partie réelle nulle.", erreur: "imaginaire pur : la mauvaise partie annulée" }] },
+            pieges: [{ v: -j, fb: "Tu as annulé la partie imaginaire : le nombre serait réel. Un imaginaire pur a sa partie réelle nulle.", erreur: "imaginaire pur : la mauvaise partie annulée" }, { v: -k, fb: `Tu as annulé la bonne partie, mais déplacé la constante sans changer son signe : de $m ${sgn(-k)} = 0$, on tire $m = ${k}$.`, erreur: "signe du terme constant perdu dans une égalité" }] },
         ],
         correction: [
           { tex: `\\mathrm{Im}(${ct(C(a, b))}) = ${b}`, r: "La partie imaginaire est un réel : le coefficient de $i$." },
@@ -191,7 +191,7 @@ export const EXERCICES = [
       ]);
       const q3 = opts(h, "un demi-tour autour de $O$", [
         { t: "un quart de tour autour de $O$", fb: "Tu as compté une seule multiplication par $i$. Multiplier par $i^2 = -1$ fait deux quarts de tour.", erreur: "demi-tour pris pour un quart de tour" },
-        { t: "la symétrie par rapport à l’axe des réels", fb: "Tu as pris la multiplication par $i^2$ pour le conjugué. Multiplier par $-1$ est la symétrie de centre $O$.", erreur: "opposé pris pour le conjugué" },
+        { t: "un miroir d’axe des réels", fb: "Tu as pris la multiplication par $i^2$ pour le conjugué. Multiplier par $-1$ est la symétrie de centre $O$.", erreur: "opposé pris pour le conjugué" },
       ]);
       return {
         enonce: `<p>Le point $M$ a pour affixe $z = ${ct(z)}$ dans un repère orthonormé.</p>`,
@@ -361,7 +361,7 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "L’ensemble $(E)$ est…", options: q1 },
           { type: "nombre", q: `Quelle est ${lib} de l’affixe du centre de $(E)$ ?`, reponse: val, tol: { abs: 0.01 }, indice: `Écris $|${expr}|$ sous la forme $|z - \\omega|$.`,
-            pieges: [{ v: valp, fb: moins ? "Tu as changé le signe : dans $z - \\omega$, le centre est $\\omega$ lui-même." : "Tu as lu la valeur dans l’égalité sans changer le signe. $z + k = z - (-k)$ : le centre est $-k$.", erreur: "centre de signe opposé" }] },
+            pieges: [{ v: valp, fb: moins ? "Tu as changé le signe : dans $z - \\omega$, le centre est $\\omega$ lui-même." : "Tu as lu la valeur dans l’égalité sans changer le signe. $z + k = z - (-k)$ : le centre est $-k$.", erreur: "centre de signe opposé" }, { v: 0, fb: `Tu as pris $O$ pour centre. $|${expr}|$ est la distance de $M$ au point d’affixe $${ct(w)}$, pas à $O$.`, erreur: "terme qui accompagne z oublié : centre pris en O" }] },
         ],
         correction: [
           { tex: `|${expr}| = |z - (${ct(w)})| = ${r}`, r: "On écrit le module comme une distance : $|z - \\omega|$." },
@@ -377,7 +377,7 @@ export const EXERCICES = [
     titre: "Une équation du second degré à coefficients réels, résolue dans ℂ",
     niveau: 2,
     capacites: ["maths-sexp 2.4.8", "maths-sm 2.2.5"],
-    erreurs: ["Δ < 0 : aucune solution", "a oublié au dénominateur", "signe de −b perdu", "√(−Δ) écrit sans le i", "a oublié dans 4ac", "signe de −4ac perdu dans Δ"],
+    erreurs: ["Δ < 0 : aucune solution", "a oublié au dénominateur", "signe de −b perdu", "√(−Δ) écrit sans le i", "a oublié dans 4ac", "signe de −4ac perdu dans Δ", "carré d’un b négatif écrit négatif"],
     gen(h) {
       const T = tirer(h, () => {
         const p2 = h.int(-6, 6), p = Q(p2, 2), irr = h.pick([false, false, true]);
@@ -404,6 +404,7 @@ export const EXERCICES = [
       const sols = fautes.filter((f) => !vus.has(f.t) && vus.add(f.t));
       const q1 = opts(h, bonne, sols.slice(0, 3));
       const pieges = [{ v: b * b + 4 * a * c, fb: "Tu as perdu le signe de $-4ac$ : $\\Delta = b^2 - 4ac$.", erreur: "signe de −4ac perdu dans Δ" }];
+      if (b < 0) pieges.push({ v: -b * b - 4 * a * c, fb: `Tu as compté $b^2 = -${b * b}$. Ici $b = ${b}$, et $${pw(b, 2)} = ${b * b}$ : un carré de réel est positif.`, erreur: "carré d’un b négatif écrit négatif" });
       if (a > 1) pieges.push({ v: b * b - 4 * c, fb: "Tu as oublié $a$ dans $4ac$ : ici $a = " + a + "$.", erreur: "a oublié dans 4ac" });
       return {
         enonce: "<p>On résout dans $\\mathbb{C}$ une équation du second degré à coefficients réels.</p>",
@@ -476,7 +477,7 @@ export const EXERCICES = [
     niveau: 3,
     filieres: ["SM"],
     capacites: ["maths-sm 2.2.5"],
-    erreurs: ["le signe de xy perdu", "Δ/2 pris pour une racine carrée", "partie réelle de Δ prise pour son module"],
+    erreurs: ["le signe de xy perdu", "Δ/2 pris pour une racine carrée", "partie réelle de Δ prise pour son module", "module = a + b"],
     gen(h) {
       const [x, y] = tirer(h, () => [nonNul(h, -4, 4), nonNul(h, -4, 4)], ([x, y]) => Math.abs(x) !== Math.abs(y) && x > 0);
       const dl = C(x, y), Dd = cmul(dl, dl), re = x * x - y * y, im = 2 * x * y, mod = x * x + y * y;
@@ -490,7 +491,7 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: "Quelle est une racine carrée de $\\Delta$ ?", options: q1 },
           { type: "nombre", q: "Que vaut $|\\Delta|$ ?", reponse: mod, tol: { abs: 0.01 }, indice: "$|\\delta|^2 = |\\Delta|$, et $|\\delta|^2 = x^2 + y^2$.",
-            pieges: [{ v: re, fb: "Tu as donné la partie réelle $x^2 - y^2$ au lieu du module. Le module de $\\Delta$ est $\\sqrt{\\mathrm{Re}^2 + \\mathrm{Im}^2}$, et il vaut $x^2 + y^2$.", erreur: "partie réelle de Δ prise pour son module" }].filter((p) => p.v !== mod) },
+            pieges: [{ v: re, fb: "Tu as donné la partie réelle $x^2 - y^2$ au lieu du module. Le module de $\\Delta$ est $\\sqrt{\\mathrm{Re}^2 + \\mathrm{Im}^2}$, et il vaut $x^2 + y^2$.", erreur: "partie réelle de Δ prise pour son module" }, { v: Math.abs(re) + Math.abs(im), fb: "Tu as additionné les valeurs absolues des deux parties. Le module est $\\sqrt{\\mathrm{Re}^2 + \\mathrm{Im}^2}$.", erreur: "module = a + b" }].filter((p) => p.v !== mod) },
         ],
         correction: [
           { tex: `x^2 - y^2 = ${re} \\quad\\text{et}\\quad 2xy = ${im}`, r: "On égale parties réelles et parties imaginaires de $\\delta^2 = \\Delta$." },
@@ -565,10 +566,10 @@ export const EXERCICES = [
     gen(h) {
       const d = h.pick([-3, -2, 2, 3]), r1 = h.int(1, 3), r2 = Math.abs(d) + r1;
       const s = (r2 * r2 + d * d - r1 * r1) / d, re = s / 2, pt = Math.sign(d) * r2;
-      const ok = C(pt), im = C(re, r2), imc = C(re, -r2);
+      const ok = C(pt), im = C(re, h.pick([1, -1]) * r2);
       const q2 = opts(h, `$z = ${pt}$`, [
         { t: `$z = ${s}$`, fb: "Tu as lu $z + \\bar z$ comme $z$. Or $z + \\bar z = 2\\,\\mathrm{Re}(z)$ : $\\mathrm{Re}(z) = " + re + "$.", erreur: "z + z̄ lu z" },
-        { t: `$z = ${ct(im)} \\text{ ou } z = ${ct(imc)}$`, fb: `Tu as lu $|z| = ${r2}$ comme $|\\mathrm{Im}(z)| = ${r2}$. Le module vérifie $\\mathrm{Re}(z)^2 + \\mathrm{Im}(z)^2 = ${r2 * r2}$, avec $\\mathrm{Re}(z) = ${re}$.`, erreur: "|z| lu |Im(z)|" },
+        { t: `$z = ${ct(im)}$`, fb: `Tu as lu $|z| = ${r2}$ comme $|\\mathrm{Im}(z)| = ${r2}$. Le module vérifie $\\mathrm{Re}(z)^2 + \\mathrm{Im}(z)^2 = ${r2 * r2}$, avec $\\mathrm{Re}(z) = ${re}$.`, erreur: "|z| lu |Im(z)|" },
       ]);
       return {
         enonce: `<p>Le plan est rapporté à un repère orthonormé. $D$ est le point d’affixe $d = ${d}$. $(\\Gamma)$ est le cercle de centre $D$ et de rayon ${r1}, $(\\Gamma')$ est le cercle de centre $O$ et de rayon ${r2}. Un point $M$ d’affixe $z$ appartient aux deux cercles.</p>`,

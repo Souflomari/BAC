@@ -145,6 +145,7 @@ export const COMPLEXES: CatalogueLecon = {
       capacites: ["maths-sexp 2.4.8", "maths-sm 2.2.5"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "signe de −4ac perdu dans Δ": "inattention",
+        "carré d’un b négatif écrit négatif": "inattention",
         "a oublié dans 4ac": "cx.a-oublie",
         "Δ < 0 : aucune solution": "cx.delta-negatif-aucune",
         "signe de −b perdu": "cx.signe-moins-b",
@@ -169,6 +170,7 @@ export const COMPLEXES: CatalogueLecon = {
         "Δ/2 pris pour une racine carrée": "cx.carre-parfait-signe",
         "le signe de xy perdu": "cx.carre-parfait-signe",
         "partie réelle de Δ prise pour son module": "aucune",
+        "module = a + b": "cx.module-lineaire",
       },
     },
     "second-degre-complexe": {
@@ -184,8 +186,8 @@ export const COMPLEXES: CatalogueLecon = {
       erreurs: {
         "z − d lu avec le signe de d perdu": "cx.signe-de-d",
         "z + z̄ lu Re(z)": "cx.z-zbar-lu-z",
-        "|z| lu |Im(z)|": "cx.module-lu-im",
         "z + z̄ lu z": "cx.z-zbar-lu-z",
+        "|z| lu |Im(z)|": "cx.module-lu-im",
       },
     },
   },

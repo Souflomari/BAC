@@ -18,7 +18,7 @@
 .pilote[data-pilote="complexes"] .lg-saut:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
 
 /* la rédaction attendue au bac : une copie, ligne à ligne */
-.pilote[data-pilote="complexes"] .lg-copie { margin: 4px 0 16px; padding: 12px 16px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.45; }
+.pilote[data-pilote="complexes"] .lg-copie { margin: 2px 0 10px; padding: 8px 14px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 4px; font-size: 1.0625rem; line-height: 1.4; }
 .pilote[data-pilote="complexes"] .lg-copie p { margin: 0; }
 .pilote[data-pilote="complexes"] .lg-copie i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
 .dark .pilote[data-pilote="complexes"] .lg-copie { background: var(--color-surface-container-high); }
@@ -29,8 +29,9 @@
 /* un indice (z<sub>1</sub>) dans le panneau ne décale pas la ligne */
 .pilote[data-pilote="complexes"] sub { line-height: 0; font-size: 0.72em; }
 
-/* le conjugué : la barre au-dessus de la lettre (z̄), dans le panneau et dans les options */
-.pilote[data-pilote="complexes"] .ov { text-decoration: overline; text-decoration-thickness: 1.5px; text-underline-offset: 0; }
+/* le conjugué : la barre au-dessus de la lettre (z̄), dans le panneau et dans les options. Une bordure posée au ras de
+   la lettre : `overline` se place en haut de la ligne et semblait souligner la ligne du dessus. */
+.pilote[data-pilote="complexes"] .ov { display: inline-block; line-height: .6; border-top: 1.5px solid currentColor; }
 
 /* au téléphone (390 px de large, la toile mesure 1 000 unités), le texte de la scène part de 28 unités, soit 11 px réels :
    le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent, et il ne s'en souvient plus d'une

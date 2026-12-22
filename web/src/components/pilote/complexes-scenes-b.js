@@ -109,7 +109,9 @@ scene("plan", {
     set(this.axX, { x1: X(x0), x2: X(x1), y1: cx0, y2: cx0 });
     set(this.axY, { x1: cy0, x2: cy0, y1: Y(y0), y2: Y(y1) }); show(this.axY, p.axeI);
     const lo = Math.ceil(x0 - 1e-9);
-    this.txs.forEach((q, i) => { const v = lo + i, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cx0 - 5, y2: cx0 + 5 }); if (v) { at(q.t, X(v), cx0 + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? 1 : 0; });
+    // la graduation s'écarte du segment vertical du miroir ; au point commun des deux cercles, le point porte déjà le nombre
+    const commun = p.pts === "bac3" ? cnum(ENSEMBLES.bac3[1].z).x : null;
+    this.txs.forEach((q, i) => { const v = lo + i, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cx0 - 5, y2: cx0 + 5 }); if (v) { const cote = p.geste === "miroir" && p.zv > 0 && Math.abs(p.zr - v) < 0.01; at(q.t, X(v) - (cote ? 9 : 0), cx0 + 28); q.t.setAttribute("text-anchor", cote ? "end" : "middle"); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v && v !== commun ? 1 : 0; });
     const jlo = Math.ceil(y0 - 1e-9);
     this.tys.forEach((q, i) => { const v = jlo + i, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cy0 - 5, x2: cy0 + 5, y1: Y(v), y2: Y(v) }); at(q.t, cy0 - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab : 0; });
     // le nom de l'axe : à droite, ou à gauche quand la vue large place z z̄ près de l'extrémité droite
@@ -179,7 +181,7 @@ scene("plan", {
     // le triangle O, z, z + w : tracé avec ses trois sommets (aucune longueur écrite)
     const T3 = p.pts === "tri" && E_.length === 3 ? E_.map((e) => cnum(e.z)) : null;
     set(this.tri, { d: T3 ? `M${fix(X(0))} ${fix(Y(0))}L${fix(X(T3[0].x))} ${fix(Y(T3[0].y))}L${fix(X(T3[2].x))} ${fix(Y(T3[2].y))}Z` : "" }); show(this.tri, T3 ? p.pv : 0);
-    this.ps.forEach((o, k) => { const e = E_[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), p.pv, 14, -12, p.pts === "z-cercle" && q.x < 0 ? "g" : false); });
+    this.ps.forEach((o, k) => { const e = E_[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), p.pv, 14, -12, (p.pts === "z-cercle" && q.x < 0) || (p.pts === "bac3" && k === 1) ? "g" : false); });
     // A et B
     [AB.a, AB.b].forEach((c, k) => { const q = cnum(c); dot(this.pa[k], q.x, q.y, `${k ? "B" : "A"}(${Ssvg(c)})`, p.ab, 12, -12, k ? false : "g"); });
     const qa = cnum(AB.a), qb = cnum(AB.b);
@@ -196,7 +198,7 @@ scene("plan", {
       set(el, { d: `M${fix(cx + Rp)} ${fix(cy)}A${fix(Rp)} ${fix(Rp)} 0 0 0 ${fix(cx - Rp)} ${fix(cy)}A${fix(Rp)} ${fix(Rp)} 0 0 0 ${fix(cx + Rp)} ${fix(cy)}` });
       el.style.strokeDashoffset = 1000 * (1 - p.cu); el.setAttribute("class", p.cercles === "bac" ? "k-ink nofill" : "k-a nofill"); el.setAttribute("stroke-dasharray", p.cercles === "bac" && k ? "1000 1000" : "1000 1000");
       show(el, p.cu > 0 ? 1 : 0);
-      const a = k ? 1.1 : 2.4;
+      const a = k ? 1.1 : 1.4;   // (Γ) au-dessus de son cercle, à l'intérieur de (Γ′), loin des deux tracés
       if (c.nom) { setFx(this.cirT[k], c.nom); at(this.cirT[k], cx + (Rp + 14) * Math.cos(a), cy - (Rp + 14) * Math.sin(a)); this.cirT[k].setAttribute("text-anchor", Math.cos(a) < 0 ? "end" : "start"); show(this.cirT[k], p.cu >= 0.999 ? 1 : 0); } else show(this.cirT[k], 0);
     });
     // le rayon et sa longueur (le module)
