@@ -107,13 +107,14 @@ export const EXERCICES = [
         { type: "nombre", q: "Combien de chromatides contient la cellule ?", reponse: e.chromatides, tol: { abs: 0.01 }, indice: "Chromosomes × chromatides par chromosome.",
           pieges: [...piege(e.chrom, e.chromatides, "Tu as donné le nombre de chromosomes. Chaque chromosome à deux chromatides en compte deux.", "haploïde = une chromatide")] },
         { type: "nombre", q: "Quelle est la quantité d’ADN de la cellule, en $q$ ($q$ : la quantité d’ADN d’un gamète) ?", reponse: e.adn, tol: { abs: 0.01 }, unite: "q", indice: "Un gamète (n chromosomes à une chromatide) vaut q : compte les chromatides et divise par n.",
-          pieges: [...piege(e.chrom, e.adn, "Tu as pris le nombre de chromosomes. La quantité d’ADN suit le nombre de chromatides, pas de chromosomes.", "la quantité d’ADN suit le nombre de chromosomes"), ...piege(e.chromatides, e.adn, "Tu as donné le nombre de chromatides. L’unité est q : un gamète, n chromatides, vaut q.", "la quantité d’ADN suit le nombre de chromosomes")] });
+          // à une chromatide par chromosome, les deux nombres sont égaux : un seul piège
+          pieges: [...(e.chrom === e.chromatides ? [] : piege(e.chrom, e.adn, "Tu as pris le nombre de chromosomes. La quantité d’ADN suit le nombre de chromatides, pas de chromosomes.", "la quantité d’ADN suit le nombre de chromosomes")), ...piege(e.chromatides, e.adn, "Tu as donné le nombre de chromatides. L’unité est q : un gamète, n chromatides, vaut q.", "la quantité d’ADN suit le nombre de chromosomes")] });
       return {
         enonce: `<p>Une cellule d’une espèce à $2n = ${n2}$ chromosomes ${lieu}. On note $q$ la quantité d’ADN d’un gamète : une cellule en G1 vaut $2q$.</p>`,
         questions,
         correction: [
           { t: `${Lieu} : ${e.chrom} chromosomes, ${e.chromatides_par === 2 ? "chacun à deux chromatides" : "chacun à une chromatide"}.` },
-          { t: `${e.chromatides} chromatides : l’ADN vaut ${e.chromatides} ÷ ${n} = ${e.adn}$q$.`, r: "Un gamète a n chromatides, soit q." },
+          { t: `${e.chromatides} chromatides : l’ADN vaut ${e.chromatides} ÷ ${n} = ${e.adn}, soit ${e.adn === 1 ? "" : e.adn}$q$.`, r: "Un gamète a n chromatides, soit q." },
           ...(k === 2 ? [{ t: `${n} paires d’homologues accolés, soit $n = ${n}$ tétrades.` }] : []),
         ],
       };
@@ -161,7 +162,7 @@ export const EXERCICES = [
     titre: "Un caryotype : 2n, n et la formule",
     niveau: 1,
     capacites: CAP("3.1.2"),
-    erreurs: ["2n pris pour le nombre de paires", "XY gardés ensemble dans le gamète", "2n/2 calculé sur le total au lieu des autosomes"],
+    erreurs: ["2n pris pour le nombre de paires", "XY gardés ensemble dans le gamète", "2n/2 calculé sur le total au lieu des autosomes", "gonosomes comptés comme autosomes"],
     gen(h) {
       const esp = h.pick(["droso8", "homme46"]), e = ESPECES[esp], sexe = h.pick(["XX", "XY"]), nom = esp === "homme46" ? "l’Homme" : "la drosophile";
       const A = e.n2 - 2, a = A / 2, gam = h.pick(["X", sexe === "XY" ? "Y" : "X"]);
@@ -175,7 +176,7 @@ export const EXERCICES = [
           { type: "nombre", q: "Que vaut $n$ ?", reponse: e.n, tol: { abs: 0.01 }, indice: "n est le nombre de chromosomes d’un gamète : un de chaque paire.",
             pieges: [{ v: e.n2, fb: "Tu as donné 2n. Un gamète n’a qu’un chromosome de chaque paire : n est la moitié de 2n.", erreur: "2n pris pour le nombre de paires" }] },
           { type: "texte", q: "Écris la formule chromosomique de la cellule.", reponse: `2n = ${A}A + ${sexe}`, variantes: paires.flatMap((g) => [`2n = ${A}A + ${g}`, `${A}A + ${g}`, `2n = ${a}AA + ${g}`, `${a}AA + ${g}`]), aide: `par exemple 2n = 10A + XX`, indice: "On compte les autosomes (A), puis on ajoute la paire de gonosomes.",
-            pieges: paires.map((g) => ({ v: `2n = ${e.n2}A + ${g}`, fb: "Tu as compté tous les chromosomes comme autosomes. Les gonosomes se comptent à part : 2n − 2 autosomes.", erreur: "2n/2 calculé sur le total au lieu des autosomes" })) },
+            pieges: paires.map((g) => ({ v: `2n = ${e.n2}A + ${g}`, fb: "Tu as compté tous les chromosomes comme autosomes. Les gonosomes se comptent à part : 2n − 2 autosomes.", erreur: "gonosomes comptés comme autosomes" })) },
           { type: "texte", q: "Écris la formule d’un gamète de cette cellule (un type possible).", reponse: `n = ${a}A + ${gam}`, variantes: [...gams.flatMap((g) => [`n = ${a}A + ${g}`, `${a}A + ${g}`]), ...(sexe === "XY" ? ["X (ou Y)", "X ou Y", "Y (ou X)", "Y ou X"].flatMap((g) => [`n = ${a}A + ${g}`, `${a}A + ${g}`]) : [])], aide: "par exemple n = 5A + X", indice: "Un gamète a un chromosome de chaque paire : la moitié des autosomes, et un seul gonosome.",
             pieges: [...paires.map((g) => ({ v: `n = ${a}A + ${g}`, fb: "Tu as gardé la paire de gonosomes ensemble. Les deux gonosomes sont homologues : ils se séparent, un seul va dans le gamète.", erreur: "XY gardés ensemble dans le gamète" })), { v: `n = ${e.n}A + ${gam}`, fb: `Tu as divisé ${e.n2} au lieu de ${A}. Les ${A} autosomes donnent ${a} ; le gonosome se compte à part.`, erreur: "2n/2 calculé sur le total au lieu des autosomes" }] },
         ],
@@ -292,7 +293,7 @@ export const EXERCICES = [
     titre: "Le crossing-over et les gamètes",
     niveau: 2,
     capacites: CAP("3.1.3", "3.2.3"),
-    erreurs: ["échange entre chromatides sœurs", "4 recombinés sur 4", "crossing-over hors intervalle compté", "confondre parental et recombiné", "un seul gamète touché par l’échange"],
+    erreurs: ["échange entre chromatides sœurs", "4 recombinés sur 4", "crossing-over hors intervalle compté", "confondre parental et recombiné", "un seul gamète touché par l’échange", "échange entre chromosomes de paires différentes", "échange entre les deux gènes cru sans effet"],
     gen(h) {
       const phase = h.pick(["AD//ad", "Ad//aD"]), [p1, p2] = phase.split("//"), entre = h.pick([true, false]);
       const rec = phase === "AD//ad" ? ["A d", "a D"] : ["A D", "a d"], par = [p1.split("").join(" "), p2.split("").join(" ")];
@@ -308,10 +309,12 @@ export const EXERCICES = [
             { t: "deux chromosomes de paires différentes", fb: "Seuls les homologues sont accolés en prophase I : on n’échange pas entre paires différentes.", erreur: "échange entre chromosomes de paires différentes" }]) },
           { type: "nombre", q: "Parmi les 4 gamètes issus de cette cellule, combien sont recombinés (une combinaison d’allèles absente de la cellule de départ) ?", reponse: nb, tol: { abs: 0.01 }, indice: "Où se trouve l’échange par rapport aux deux gènes, et quelles chromatides prend-il ?",
             pieges: [...piege(4, entre ? "Tu as cru que toute la tétrade est échangée. Seules les deux chromatides du croisement changent." : HORS, entre ? "4 recombinés sur 4" : "crossing-over hors intervalle compté"), ...piege(2, "Tu as compté un crossing-over qui n’est pas entre A et D. Un échange en dehors de cette région ne change pas la combinaison de A et D.", "crossing-over hors intervalle compté"), ...piege(1, entre ? "Un échange se fait à deux : chaque chromatide reçoit le segment de l’autre." : HORS, entre ? "un seul gamète touché par l’échange" : "crossing-over hors intervalle compté")] },
-          ...(!entre ? [] : [{ type: "qcm", q: "Quels sont les gamètes de combinaison nouvelle ?", options: h.melange([
-            { t: `${rec[0]} et ${rec[1]}`, ok: true },
-            { t: `${par[0]} et ${par[1]}`, fb: "Ce sont les combinaisons des chromosomes parentaux, celles de la cellule de départ. Les recombinés sont les autres.", erreur: "confondre parental et recombiné" },
-            { t: "les quatre", fb: "Deux des quatre gamètes gardent la combinaison parentale : seules les chromatides du croisement sont recombinées.", erreur: "4 recombinés sur 4" }]) }]),
+          // posée dans les deux cas : sa présence ne dit pas si l’échange a recombiné A et D
+          { type: "qcm", q: "Quels sont les gamètes de combinaison nouvelle ?", options: h.melange([
+            entre ? { t: `${rec[0]} et ${rec[1]}`, ok: true } : { t: `${rec[0]} et ${rec[1]}`, fb: HORS, erreur: "crossing-over hors intervalle compté" },
+            { t: `${par[0]} et ${par[1]}`, fb: `Ce sont les combinaisons des chromosomes parentaux, celles de la cellule de départ. ${entre ? "Les recombinés sont les autres." : "Elles ne sont pas nouvelles."}`, erreur: "confondre parental et recombiné" },
+            entre ? { t: "les quatre", fb: "Deux des quatre gamètes gardent la combinaison parentale : seules les chromatides du croisement sont recombinées.", erreur: "4 recombinés sur 4" } : { t: "les quatre", fb: HORS, erreur: "crossing-over hors intervalle compté" },
+            entre ? { t: "aucun des quatre", fb: "Tu as cru que l’échange ne change rien. Il a lieu entre A et D : sur deux chromatides, D et d ont changé de place.", erreur: "échange entre les deux gènes cru sans effet" } : { t: "aucun des quatre", ok: true }]) },
         ],
         correction: [
           { t: "Le crossing-over échange des segments entre deux chromatides non sœurs d’homologues, en prophase I." },
@@ -408,7 +411,7 @@ export const EXERCICES = [
     titre: "Exercice type : un document, trois cellules",
     niveau: 3,
     capacites: CAP("3.1.1", "3.1.3"),
-    erreurs: ["réciter au lieu d’exploiter", "haploïde = q", "une phase sans justification", "cellule c placée trop bas", "cellule c placée trop haut", "le gamète garde 2n"],
+    erreurs: ["réciter au lieu d’exploiter", "haploïde = q", "une phase sans justification", "cellule c placée trop bas", "cellule c placée trop haut", "le gamète garde 2n", "phases confondues", "la méiose, c’est deux mitoses", "haploïde lu comme diploïde", "anaphase I et II confondues", "le nombre de types s’additionne", "n² au lieu de 2ⁿ"],
     gen(h) {
       const n2 = h.pick([4, 6]), n = n2 / 2, fec = h.pick([true, false]);
       const cands = ["metaphase1", "anaphase1", "metaphase2", "anaphase2"], trois = h.melange(cands).slice(0, 3);

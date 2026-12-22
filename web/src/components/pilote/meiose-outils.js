@@ -120,7 +120,7 @@ export function etat(ph, n = N) {
 /** « 4 chromosomes » « 8 chromatides » « ADN : 4*q* » : les trois lignes du compteur (mini-balisage de scène) */
 export function lignesCompteur(ph, n = N) {
   const e = etat(ph, n), s = (x) => (x > 1 ? "s" : "");
-  return [`${e.chrom} chromosome${s(e.chrom)}`, `${e.chromatides} chromatide${s(e.chromatides)}`, `ADN : ${e.adn}*q*`];
+  return [`${e.chrom} chromosome${s(e.chrom)}`, `${e.chromatides} chromatide${s(e.chromatides)}`, `ADN : ${e.adn === 1 ? "" : e.adn}*q*`];
 }
 /** La quantité d'ADN en q, par cellule, pour la courbe : 2 → 4 → 2 → 1 (puis 2 à la fécondation). */
 export const ADN_G1 = etat(0).adn, ADN_S = etat(1).adn, ADN_DIV1 = etat(5).adn, ADN_DIV2 = etat(8).adn;

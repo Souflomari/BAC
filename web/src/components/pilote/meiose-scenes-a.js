@@ -197,7 +197,7 @@ export function scenesA(ctx, O) {
     buildFec(esp) {
       const F = this.F, e = ESPECES[esp], n = e.n;
       clear(F);
-      titre(F, esp === "homme46" ? "Une cellule-œuf humaine" : "L’œuf fécondé", esp === "homme46" ? "schéma : les chromosomes sont rangés en tas" : "schéma : les deux lots de chromosomes, côte à côte");
+      titre(F, esp === "homme46" ? "La fécondation chez l’Homme" : "L’œuf fécondé", esp === "homme46" ? "schéma : les chromosomes sont rangés en tas" : "schéma : les deux lots de chromosomes, côte à côte");
       E("rect", { x: 120, y: 130, width: 760, height: 410, rx: 150, class: "cell" }, F);
       this.fNoy = E("g", {}, F);
       [[340, "noyau venu du spermatozoïde"], [660, "noyau venu de l’ovule"]].forEach(([x, t]) => {
@@ -338,7 +338,7 @@ export function scenesA(ctx, O) {
         let sx, sy, ux, uy;
         if (hom) {
           const cc = r.i % 6, rr = Math.floor(r.i / 6);
-          sx = (r.lot ? 660 : 340) + (cc - 2.5) * 32; sy = 340 + (rr - 1.5) * 46;
+          sx = (r.lot ? 660 : 340) + (cc - 2.5) * 28; sy = 340 + (rr - 1.5) * 42;
           ux = (r.lot ? 590 : 410) + (cc - 2.5) * 26; uy = sy;
         } else {
           sx = (r.lot ? 660 : 340) + (r.i - (m - 1) / 2) * lerp(62, 46, d); sy = 340;

@@ -128,9 +128,9 @@ const STEPS = [
 { cle: "homologues", beat: 2, scene: "meiose", set: { ...MEIOSE_0, kar: 1, esp: "droso8", al: 1 },
   text: ["Chaque paire réunit deux [[homologue|chromosomes homologues]] : l’un vient du père, en rouge, l’autre de la mère.",
     { t: "Ils portent les mêmes gènes, aux mêmes places, mais pas forcément les mêmes [[allele|allèles]] : A sur l’un, a sur l’autre.", fort: true }] },
-{ cle: "homo-soeurs", beat: 2, scene: "division", set: DV({ u: 0, al: 1, alc: 1 }), sujet: "homologues et chromatides sœurs",
-  text: ["Voici une cellule après la phase S : la figure écrit l’allèle de chaque chromatide, pour deux gènes.", { t: "Qui porte forcément les mêmes allèles : les deux chromatides d’un chromosome, ou les deux chromosomes d’une paire ?", fort: true }],
-  pari: { label: "Réponds", ...VF([
+{ cle: "homo-soeurs", beat: 2, scene: "division", set: DV({ u: 0 }), sujet: "homologues et chromatides sœurs",
+  text: ["Voici une cellule après la phase S. Un premier gène est sur la grande paire, un second sur la petite.", { t: "Qui porte forcément les mêmes allèles : les deux chromatides d’un chromosome, ou les deux chromosomes d’une paire ?", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { al: 1, alc: 1 }, d: 700 }], ...VF([
     ["les deux chromatides sœurs", true, "Oui : les chromatides sœurs sont des copies, identiques avant tout crossing-over. Les deux homologues, eux, peuvent porter A et a."],
     ["les deux chromosomes d’une paire", false, "Tu as confondu homologues et chromatides sœurs. L’un vient du père, l’autre de la mère : ils peuvent différer, A et a.", "Deux homologues viennent-ils du même parent ?"],
     ["les deux, à la fois", false, "Seules les chromatides sœurs sont des copies. Deux homologues peuvent porter A et a.", "Une chromatide sœur est une copie. Un homologue en est-il une ?"]]) } },
@@ -160,8 +160,8 @@ const STEPS = [
     [`${TET_D8}`, true, `Oui : une tétrade, c’est une paire. ${TET_D8} paires, ${TET_D8} tétrades, de 4 chromatides chacune.`],
     [`${D8.n2}`, false, `Tu as compté des chromosomes. Une tétrade, c’est une paire : ${D8.n2} chromosomes font ${TET_D8} paires.`, "Une tétrade réunit combien de chromosomes ?"],
     [`${CHROMATIDES_D8}`, false, `Tu as compté des chromatides : ${CHROMATIDES_D8} en tout, mais 4 par tétrade, donc ${CHROMATIDES_D8 / 4} tétrades.`, "Combien de chromatides dans une tétrade ?"]]) } },
-{ cle: "metaphase1", beat: 3, scene: "division", set: DV({ u: 1 }), seq: [{ p: { u: 1.5 }, d: 1800 }],
-  text: ["Les tétrades rejoignent la plaque équatoriale, au milieu de la cellule.", { t: "Comment les chromosomes s’y placent-ils ?", fort: true }],
+{ cle: "metaphase1", beat: 3, scene: "division", set: DV({ u: 1 }),
+  text: ["Les tétrades vont rejoindre la plaque équatoriale, au milieu de la cellule.", { t: "Comment les chromosomes vont-ils s’y placer ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { u: 2 }, d: 1800 }, { p: { mit: 1 }, d: 1300 }], opts: [
     { t: "un par un, alignés, comme en mitose", fb: "Ce serait vrai si la méiose était deux mitoses. En métaphase I, les paires se placent de part et d’autre de la plaque." },
     { t: "par paires, un homologue de chaque côté de la plaque", fb: "Oui : en métaphase I, les paires se placent de part et d’autre de la plaque, un homologue de chaque côté. La mitose, à droite, les aligne un par un." },
@@ -270,11 +270,11 @@ const STEPS = [
     ["deux chromatides non sœurs", true, "Oui : une chromatide de chaque homologue. Le segment portant D passe sur la chromatide de la mère, d sur celle du père."],
     ["deux chromatides sœurs", false, "Tu as confondu homologues et chromatides sœurs. Échanger deux copies identiques ne changerait rien.", "Deux chromatides sœurs portent-elles des allèles différents ?"],
     ["deux chromosomes de paires différentes", false, "Seuls les homologues sont accolés en prophase I : on n’échange pas entre paires différentes.", "Qui est accolé à qui dans une tétrade ?"]]) } },
-{ cle: "echange", beat: 6, scene: "crossing", set: { u: 1, al: 1, tet: 1, gam: 0, rc: 0 }, seq: [{ p: { u: 2 }, d: 1800, w: 400 }], sujet: "les types de gamètes après un échange",
-  text: ["Le chiasma se dénoue : les deux chromatides ont échangé un segment. La méiose continue avec cette tétrade.", { t: "Pour la grande paire, cette seule cellule donne…", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { u: 4 }, d: 4200 }, { p: { gam: 1, rc: 1 }, d: 600 }],
+{ cle: "echange", beat: 6, scene: "crossing", set: { u: 1, al: 1, tet: 1, gam: 0, rc: 0 }, sujet: "les types de gamètes après un échange",
+  text: ["Quand le chiasma se dénoue, les deux chromatides croisées ont échangé un segment. La méiose continue avec cette tétrade.", { t: "Pour la grande paire, cette seule cellule donne…", fort: true }],
+  pari: { label: "Réponds", reveal: [{ p: { u: 2 }, d: 1800, w: 400 }, { p: { u: 4 }, d: 4200 }, { p: { gam: 1, rc: 1 }, d: 600 }],
     apres: { html: "C’est le [[crossing-over]], ou [[brassage-intra|brassage intrachromosomique]] : il crée des combinaisons qui n’existent sur aucun des deux chromosomes de la cellule." }, ...VF([
-    [`${TYPES_GRANDE.length} types (${TYPES_GRANDE.join(", ")})`, true, `Oui : les quatre chromatides sont différentes, et chaque gamète en reçoit une.`],
+    [`${TYPES_GRANDE.length} types, dont ${TYPES_GRANDE.length - G_SANS2.length} nouveaux`, true, `Oui : les quatre chromatides sont différentes (${TYPES_GRANDE.join(", ")}), et chaque gamète en reçoit une.`],
     [`${G_SANS2.length} types, comme sans crossing-over`, false, `Tu as gardé la règle d’avant. Après l’échange, les deux chromatides sœurs ne sont plus des copies : la division II sépare ${TYPES_GRANDE[0]} et ${TYPES_GRANDE[1]}.`, "Après l’échange, les deux chromatides d’un même chromosome sont-elles encore identiques ?"],
     [`${TYPES_GRANDE.length} types, tous nouveaux`, false, `Seules les deux chromatides du croisement ont changé : ${G_SANS2.map((g) => g.split(" ")[0]).join(" et ")} restent.`, "Combien de chromatides ont pris part à l’échange ?"]]) } },
 { cle: "quand-co", beat: 6, scene: "crossing", set: { u: 4, al: 1, tet: 0, gam: 0, rc: 0 }, sujet: "quand a lieu le crossing-over",
@@ -322,9 +322,9 @@ const STEPS = [
 { cle: "retour-freres", beat: 8, scene: "table", set: { rows: 23, vis: 23, big: 1, cpl: 0, pr: 0, cro: 0 }, sujet: "deux frères presque jamais identiques",
   text: ["Deux frères, nés du même père : voyons s’ils se ressemblent. Le père a déjà un fils.", { t: "Quelle est la probabilité qu’un second enfant reçoive de lui exactement les mêmes chromosomes, sans crossing-over ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Avec le crossing-over et la mère, c’est encore beaucoup moins : deux frères ne sont presque jamais identiques. <b>L’énigme est résolue.</b>" }, ...VF([
-    [`1 chance sur ${sup(2, N_HOMME)}, soit 1 sur ${millions(T23)}`, true, `Oui : chaque paire donne ½, y compris la paire sexuelle, et les ${N_HOMME} se multiplient : ½ × ½ × … , ${N_HOMME} fois.`],
-    ["1 chance sur 2, comme pour une seule paire", false, `Tu as raisonné sur une seule paire. Les ${N_HOMME} paires s’orientent chacune au hasard : ½ × ½ × … , ${N_HOMME} fois.`, "Combien de paires doivent s’orienter comme la première fois ?"],
-    [`1 chance sur ${N_HOMME}, une par paire`, false, `Tu as pris une chance par paire. Chaque paire donne ½, et les ${N_HOMME} se multiplient.`, "Une probabilité de ½ par paire : additionne-t-on ou multiplie-t-on pour 23 paires ?"]]) } },
+    [`1 chance sur ${sup(2, N_HOMME)}`, true, `Oui, soit 1 sur ${millions(T23)} : chaque paire donne ½, y compris la paire sexuelle, et les ${N_HOMME} se multiplient : ½ × ½ × … , ${N_HOMME} fois.`],
+    ["1 chance sur 2", false, `Tu as raisonné sur une seule paire. Les ${N_HOMME} paires s’orientent chacune au hasard : ½ × ½ × … , ${N_HOMME} fois.`, "Combien de paires doivent s’orienter comme la première fois ?"],
+    [`1 chance sur ${N_HOMME}`, false, `Tu as pris une chance par paire. Chaque paire donne ½, et les ${N_HOMME} se multiplient.`, "Une probabilité de ½ par paire : additionne-t-on ou multiplie-t-on pour 23 paires ?"]]) } },
 { cle: "retour-mendel", beat: 8, scene: "division", set: DV({ u: 2, al: 1, pt: 0 }), sujet: "un parent A//a",
   text: ["Un individu porte A sur un chromosome et a sur son homologue : on le note A//a.", { t: "Un parent A//a produit des gamètes…", fort: true }],
   pari: { label: "Réponds", ...VF([
@@ -361,8 +361,8 @@ const STEPS = [
     r: "Seule la métaphase I place des paires de part et d’autre de la plaque. (0,25 indicatif)" }],
   pari: { label: "La ligne pour b ?", apres: { html: `La cellule c : ${N} chromosomes à 2 chromatides, aucune paire, alignés sur la plaque : <b>métaphase II</b>. (0,25 indicatif chacune)` }, ...VF([
     [`b : ${N} chromosomes à 1 chromatide par pôle, aucune paire : anaphase II`, true, "Oui : on sépare des chromatides dans une cellule haploïde. (0,25 indicatif)"],
-    [`b : ${N} chromosomes partent vers chaque pôle : anaphase I`, false, "Tu as retenu « des chromosomes partent vers les pôles ». En anaphase I, chaque chromosome a deux chromatides ; ici une seule.", "En anaphase I, les chromosomes ont-ils une ou deux chromatides ?"],
-    [`b : ${N} chromosomes à 1 chromatide par pôle : anaphase de mitose`, false, `En mitose, chaque pôle recevrait ${N2} chromosomes (2<i>n</i>). Ici, ${N} par pôle et aucune paire : la cellule est haploïde, c’est l’anaphase II.`, `Combien de chromosomes vers chaque pôle en mitose, pour 2n = ${N2} ?`]]) } },
+    [`b : ${N} chromosomes à 1 chromatide par pôle, aucune paire : anaphase I`, false, "Tu as compté les chromosomes de chaque pôle, sans regarder leurs chromatides. En anaphase I, chaque chromosome a encore deux chromatides ; ici, une seule.", "En anaphase I, les chromosomes ont-ils une ou deux chromatides ?"],
+    [`b : ${N} chromosomes à 1 chromatide par pôle, aucune paire : anaphase de mitose`, false, `En mitose, chaque pôle recevrait ${N2} chromosomes (2<i>n</i>). Ici, ${N} par pôle et aucune paire : la cellule est haploïde, c’est l’anaphase II.`, `Combien de chromosomes vers chaque pôle en mitose, pour 2n = ${N2} ?`]]) } },
 { cle: "bac-courbe", beat: 9, scene: "bac", set: { doc: 1, e1: 1, e2: 0, foc: 2 }, sujet: "situer une cellule sur la courbe",
   text: ["Question 2 : situe les cellules sur la courbe (barème indicatif : 0,75).", { t: "Où placer la cellule c ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { e2: 1 }, d: 1200 }], ...VF([
@@ -389,12 +389,12 @@ const STEPS = [
     ["le schéma 2", true, `Oui : en anaphase I, les homologues se séparent : ${N} chromosomes à 2 chromatides vont vers chaque pôle.`],
     ["le schéma 1", false, `Tu as dessiné une mitose : ${N2} chromosomes à une chromatide par pôle. En anaphase I, ce sont les homologues qui se séparent, chromatides jointes.`, "Dans le schéma 1, que sépare-t-on : des homologues ou des chromatides ?"],
     ["le schéma 3", false, "Dans ce schéma, les deux homologues d’une même paire vont au même pôle : ils ne se séparent pas.", "Dans le schéma 3, les deux homologues de chaque paire sont-ils séparés ?"]]) } },
-{ cle: "bac-erreur", beat: 9, scene: "bac", set: { ex2: 0, doc: 1, e1: 1, e2: 1, sch: 0, foc: 2 }, sujet: "ne pas conclure « diploïde » sur les chromatides",
+{ cle: "bac-erreur", beat: 9, scene: "bac", set: { ex2: 0, doc: 1, e1: 0, e2: 0, sch: 0, foc: 2 }, sujet: "ne pas conclure « diploïde » sur les chromatides",
   text: ["Une copie écrit, sur la cellule c : « c a des chromosomes à deux chromatides, donc elle est diploïde : c’est une métaphase de mitose. »", { t: "Où est l’erreur ?", fort: true }],
-  verifie: VF([
+  verifie: { reveal: [{ p: { e1: 1, e2: 1 }, d: 1200 }], ...VF([
     ["elle conclut « diploïde » alors que c n’a aucune paire", true, "Oui : deux chromatides ne font pas une cellule diploïde. c n’a aucune paire, elle est haploïde : métaphase II."],
     ["c’est une mitose, mais il fallait écrire prophase et non métaphase", false, "Les chromosomes sont alignés sur la plaque : c’est bien une métaphase. L’erreur est la conclusion « diploïde ».", "Où sont les chromosomes de la cellule c : dispersés ou sur la plaque ?"],
-    ["elle ne devait pas compter les chromatides, seulement les chromosomes", false, "Compter les chromatides est utile : c’est la conclusion « diploïde » qui est fausse, car c n’a aucune paire.", "Compter les chromatides aide-t-il à repérer la phase ?"]]) },
+    ["elle ne devait pas compter les chromatides, seulement les chromosomes", false, "Compter les chromatides est utile : c’est la conclusion « diploïde » qui est fausse, car c n’a aucune paire.", "Compter les chromatides aide-t-il à repérer la phase ?"]]) } },
 
 /* ===== 10. bilan ===== */
 { cle: "q1", beat: 10, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "haploïde et chromatides",
@@ -479,7 +479,7 @@ let minuteur = null, jeton = 0;
 const CTL = {
   saut: { html: () => '<div id="saut"></div>', init() { majSaut(); } },
   // orient : la petite paire se retourne (un demi-tour visible), puis la méiose se rejoue jusqu'aux quatre cellules
-  orient: { html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="ori">Retourne la petite paire</button><button type="button" class="ctl-btn alt${S.mDispo && S.mTypes.size < 4 ? "" : " me-cache"}" id="montre"${S.mTypes.size >= 4 ? " disabled hidden" : ""}>Montre-moi</button></div><p class="ctl-note" id="orfb"></p><p class="me-liste" id="orlst"></p>`,
+  orient: { html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="ori">Retourne la petite paire</button><button type="button" class="ctl-btn alt${S.mDispo && S.mTypes.size < 4 ? "" : " me-cache"}" id="montre"${S.mTypes.size >= 4 ? " disabled hidden" : S.mDispo ? "" : " disabled"}>Montre-moi</button></div><p class="ctl-note" id="orfb"></p><p class="me-liste" id="orlst"></p>`,
     init() {
       const sc = scenes.division; S.mOr = Math.round(sc.p.o); S.mBusy = false; if (S.mTypes.size >= 4) { sc.p.cmp = 2; sc.render(); }
       const sync = (k) => {
@@ -491,19 +491,19 @@ const CTL = {
         if (S.mBusy) return; S.mBusy = true; const my = ++jeton, cible = 1 - S.mOr;
         const ici = () => my === jeton && ctx.etape() && ctx.etape().cle === "orientation";
         ctx.stop(); sc.p.gam = 0; sc.p.u = 2; sc.p.o = S.mOr; sc.p.cmp = S.mTypes.size >= 4 ? 2 : 1; sc.render();
-        $("#ori").disabled = true;
+        $("#ori").setAttribute("aria-disabled", "true");   // jamais `disabled` : le panneau garde toujours un geste possible (un clic pendant l’animation est ignoré)
         await ctx.tween(sc, { o: cible }, 1000); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { u: 6 }, 4200); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { gam: 1 }, 500); if (!ici()) { S.mBusy = false; return; }
         S.mOr = cible; typesDe(cible, 0, 1).forEach((t) => S.mTypes.add(t)); S.mBusy = false; ctx.tween(sc, { cmp: S.mTypes.size >= 4 ? 2 : 1 }, 500);
-        const b = $("#ori"); if (b) b.disabled = false;
+        const b = $("#ori"); if (b) b.removeAttribute("aria-disabled");
         sync(cible); if (S.mTypes.size >= 4) { const m = $("#montre"); if (m) { m.disabled = true; m.hidden = true; } }
         ctx.majNav();
       };
       $("#ori").addEventListener("click", jouer);
       $("#montre").addEventListener("click", () => { if (S.mTypes.size < 4) jouer(); });
       sync(S.mTypes.size >= 4 ? S.mOr : null);
-      const dispo = () => { if (S.mTypes.size >= 4) return; S.mDispo = true; const m = $("#montre"); if (m) m.classList.remove("me-cache"); };
+      const dispo = () => { if (S.mTypes.size >= 4) return; S.mDispo = true; const m = $("#montre"); if (m) { m.disabled = false; m.classList.remove("me-cache"); } };
       clearTimeout(minuteur); minuteur = setTimeout(() => { const st = ctx.etape(); if (st && st.cle === "orientation") dispo(); }, 20000);
     } },
   // le schéma des phases : un repère à la fois, l'élève choisit sa légende ; une légende fausse reçoit un indice et se grise

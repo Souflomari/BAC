@@ -35,16 +35,16 @@ export function scenesB(ctx, O) {
           E("circle", { cx, cy, r: 90, class: "k-ink nofill", "stroke-width": 2.5, "stroke-dasharray": "30 8" }, pg);
           [[-42, -34, 20], [30, -46, -30], [-8, 6, 40], [48, 20, -10], [-46, 40, -50], [20, 52, 15]].forEach(([dx, dy, r], k) => {
             const xg = E("g", { transform: `translate(${cx + dx} ${cy + dy}) rotate(${r})` }, pg);
-            E("path", { d: "M-4 -18Q6 0 -4 18", class: "k-ink nofill", "stroke-width": 6, "stroke-linecap": "round" }, xg);
+            E("path", { d: "M-6 -17L6 17M6 -17L-6 17", class: "k-ink nofill", "stroke-width": 5, "stroke-linecap": "round" }, xg);   // dupliqués, comme celui du zoom
           });
           pg.__sq = [cx - 36, cy - 36, 72];
         } else {
           // un chromosome copié : deux chromatides en X, reliées par le centromère
-          const xg = E("g", { transform: `translate(${cx} ${cy})` }, pg);
-          [1, -1].forEach((sg) => E("line", { x1: -sg * 28, y1: -78, x2: sg * 28, y2: 78, class: "k-ink", "stroke-width": 20, "stroke-linecap": "round" }, xg));
+          const xg = E("g", { transform: `translate(${cx - 72} ${cy})` }, pg);
+          [1, -1].forEach((sg) => E("line", { x1: -sg * 22, y1: -78, x2: sg * 22, y2: 78, class: "k-ink", "stroke-width": 20, "stroke-linecap": "round" }, xg));
           E("circle", { cx: 0, cy: 0, r: 12, class: "s-bg k-ink", "stroke-width": 4 }, xg);
-          fx(pg, cx + 24, cy + 6, "centromère", "t-sous", "start");
-          fx(pg, cx + 36, cy - 58, "chromatide", "t-sous", "start");
+          fx(pg, cx - 52, cy + 6, "centromère", "t-sous", "start");
+          fx(pg, cx - 42, cy - 44, "chromatide", "t-sous", "start");
         }
         return pg;
       });
