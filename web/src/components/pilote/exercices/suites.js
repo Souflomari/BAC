@@ -89,7 +89,7 @@ export const EXERCICES = [
     titre: "Arithmétique, géométrique : calculer des termes",
     niveau: 1,
     capacites: ["maths-sexp 1.1.1", "maths-sm 1.1.1"],
-    erreurs: ["arithmétique et géométrique confondues", "un pas de trop (u_0·q^{k+1})", "a(u_n + b) au lieu de a·u_n + b"],
+    erreurs: ["arithmétique et géométrique confondues", "un pas de trop", "un pas de moins", "a(u_n + b) au lieu de a·u_n + b", "pas et termes confondus", "a oublié (seul b ajouté)"],
     gen(h) {
       const arith = h.pick([true, false]);
       const k = h.int(4, 7);
@@ -101,6 +101,7 @@ export const EXERCICES = [
         pieges = [
           { v: u0 * Math.pow(r, k), fb: `Tu as traité une arithmétique comme une géométrique : $u_0 \\times r^{${k}}$. On ajoute $r$ à chaque pas : $u_n = u_0 + nr$.`, erreur: "arithmétique et géométrique confondues" },
           { v: u0 + (k + 1) * r, fb: `Tu as compté un pas de trop. De $u_0$ à $u_{${k}}$, il y a ${k} pas : $u_{${k}} = u_0 + ${k}r$.`, erreur: "pas et termes confondus" },
+          { v: u0 + (k - 1) * r, fb: `Tu as compté un pas de moins : $u_0 + ${k - 1}r$. De $u_0$ à $u_{${k}}$, il y a ${k} pas.`, erreur: "un pas de moins" },
         ];
         ux = `<p>La suite $(u_n)$ est arithmétique, de premier terme $u_0 = ${u0}$ et de raison $r = ${r}.$</p>`;
       } else {
@@ -109,6 +110,7 @@ export const EXERCICES = [
         pieges = [
           { v: u0 + k * q, fb: `Tu as traité une géométrique comme une arithmétique : $u_0 + ${k}q$. On multiplie par $q$ à chaque pas : $u_n = u_0 q^n$.`, erreur: "arithmétique et géométrique confondues" },
           { v: u0 * Math.pow(q, k + 1), fb: `Tu as compté un pas de trop : $u_0 q^{${k + 1}}$. De $u_0$ à $u_{${k}}$, il y a ${k} pas : $u_{${k}} = u_0 q^{${k}}$.`, erreur: "un pas de trop" },
+          { v: u0 * Math.pow(q, k - 1), fb: `Tu as compté un pas de moins : $u_0 q^{${k - 1}}$. De $u_0$ à $u_{${k}}$, il y a ${k} pas : $u_{${k}} = u_0 q^{${k}}$.`, erreur: "un pas de moins" },
         ];
         ux = `<p>La suite $(u_n)$ est géométrique, de premier terme $u_0 = ${u0}$ et de raison $q = ${nb(q)}.$</p>`;
       }
@@ -143,7 +145,7 @@ export const EXERCICES = [
     titre: "Une récurrence : initialisation et hérédité",
     niveau: 2,
     capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4"],
-    erreurs: ["hérédité sans hypothèse", "initialisation oubliée", "rang n + 1 utilisé dans l’hypothèse", "a(u_n + b) au lieu de a·u_n + b"],
+    erreurs: ["hérédité sans hypothèse", "rang n + 1 utilisé", "initialisation décalée", "initialisation oubliée", "a(u_n + b) au lieu de a·u_n + b", "constante b oubliée", "a oublié (seul b ajouté)"],
     gen(h) {
       const { a, l, b } = tirerAffine(h);
       const sous = h.pick([true, false]); // u_0 < ℓ ou u_0 > ℓ
@@ -163,10 +165,14 @@ export const EXERCICES = [
           ]) },
           { type: "qcm", q: "Que faut-il vérifier d’abord ?", options: h.melange([
             { t: `$u_0 ${opT} ${l}$, au rang $0$`, ok: true },
-            { t: "rien : l’hérédité suffit", fb: "Tu as oublié l’initialisation. Sans premier domino, l’hérédité ne démarre pas : il faut vérifier la propriété au rang 0.", erreur: "initialisation oubliée" },
+            { t: `$u_{n+1} ${opT} ${l}$, au rang $n + 1$`, fb: "Tu es passé tout de suite à l’hérédité : tu as oublié l’initialisation. Sans premier domino, l’hérédité ne démarre pas : il faut vérifier la propriété au rang $0$.", erreur: "initialisation oubliée" },
             { t: `$u_1 ${opT} ${l}$, au rang $1$`, fb: "Tu as vérifié le rang 1. L’initialisation porte sur le premier rang, $n = 0$ : c’est la propriété pour $u_0$.", erreur: "initialisation décalée" },
           ]) },
-          { type: "nombre", q: "Que vaut $u_1$ ? (valeur approchée à $0{,}01$ près)", reponse: u1, tol: { abs: 0.01 }, indice: "Applique la relation une seule fois, à $u_0$.", pieges: distincts(u1, [{ v: ordre, fb: "Tu as écrit $a(u_0 + b)$ au lieu de $a\\,u_0 + b$. On multiplie $u_0$ par $a$, puis on ajoute $b$.", erreur: "a(u_n + b) au lieu de a·u_n + b" }], 0.01) },
+          { type: "nombre", q: "Que vaut $u_1$ ? (valeur approchée à $0{,}01$ près)", reponse: u1, tol: { abs: 0.01 }, indice: "Applique la relation une seule fois, à $u_0$.", pieges: distincts(u1, [
+            { v: ordre, fb: "Tu as écrit $a(u_0 + b)$ au lieu de $a\\,u_0 + b$. On multiplie $u_0$ par $a$, puis on ajoute $b$.", erreur: "a(u_n + b) au lieu de a·u_n + b" },
+            { v: a * u0, fb: `Tu as oublié d’ajouter $${b}$ après avoir multiplié $u_0$ par $${fa(a)}$.`, erreur: "constante b oubliée" },
+            { v: u0 + b, fb: `Tu as ajouté $${b}$ sans multiplier $u_0$ par $${fa(a)}$.`, erreur: "a oublié (seul b ajouté)" },
+          ], 0.01) },
         ],
         correction: [
           { tex: `u_0 = ${u0} ${opT} ${l}`, r: "Initialisation : la propriété est vraie au rang 0." },
@@ -183,7 +189,7 @@ export const EXERCICES = [
     titre: "Une récurrence avec une fonction croissante",
     niveau: 2,
     capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4"],
-    erreurs: ["ordre renversé (f traitée comme décroissante)", "f(x) < b pour tout x", "ln appliqué au lieu de f"],
+    erreurs: ["ordre renversé (f traitée comme décroissante)", "f(x) < b pour tout x", "borne non transformée", "ln appliqué au lieu de f"],
     gen(h) {
       const cas = h.pick([
         { id: "rac", c: h.pick([2, 6, 12]) },
@@ -199,8 +205,8 @@ export const EXERCICES = [
       const A = tx(a), B = tx(bb), FA = cas.id === "rac" ? `\\sqrt{${cas.c}}` : cas.id === "ln" ? "1" : String(cas.b), FB = cas.id === "ln" ? "2" : B;
       intervalle = `[${A}\\,;\\,${B}]`.replace("\\,;\\,", "\\,;\\,");
       const opts = [
-        { t: `$f(${A}) \\le f(u_n) \\le f(${B})$, car $f$ est croissante sur $${intervalle}$`, ok: true },
-        { t: `$f(${B}) \\le f(u_n) \\le f(${A})$, car $f$ renverse l’ordre`, fb: "Tu as renversé l’ordre, comme pour une fonction décroissante. $f$ est croissante : elle garde l’ordre.", erreur: "ordre renversé (f traitée comme décroissante)" },
+        { t: `$f(${A}) \\le f(u_n) \\le f(${B})$, car $f$ garde l’ordre sur $${intervalle}$`, ok: true },
+        { t: `$f(${B}) \\le f(u_n) \\le f(${A})$, car $f$ renverse l’ordre sur $${intervalle}$`, fb: "Tu as renversé l’ordre, comme pour une fonction décroissante. $f$ est croissante : elle garde l’ordre.", erreur: "ordre renversé (f traitée comme décroissante)" },
         { t: `$u_{n+1} = f(u_n) \\le ${B}$, car $f(x) \\le ${B}$ pour tout réel $x$`, fb: `Tu as écrit une hérédité sans hypothèse : $f(x) \\le ${B}$ est faux pour $x$ grand. Il faut partir de $${A} \\le u_n \\le ${B}$.`, erreur: "f(x) < b pour tout x" },
       ];
       if (cas.id === "ln") opts.push({ t: `$\\ln ${A} \\le \\ln u_n \\le \\ln ${B}$, donc $0 \\le u_{n+1} \\le 1$`, fb: "Tu as appliqué ln au lieu de $f$. L’hérédité applique la fonction de la suite : $u_{n+1} = f(u_n) = 1 + \\ln u_n$.", erreur: "ln appliqué au lieu de f" });
@@ -218,6 +224,7 @@ export const EXERCICES = [
             pieges: distincts(fa_, [
               { v: fb_, fb: "Tu as pris l’image de la borne supérieure. $f$ est croissante : la borne inférieure de $u_{n+1}$ est $f$ de la borne inférieure.", erreur: "ordre renversé (f traitée comme décroissante)" },
               { v: a, fb: "Tu as recopié la borne de $u_n$. La borne de $u_{n+1}$ est son image par $f$.", erreur: "borne non transformée" },
+              ...(cas.id === "ln" ? [{ v: 0, fb: "Tu as calculé $\\ln 1 = 0$ : c’est $\\ln$, pas $f$. Ici $f(1) = 1 + \\ln 1$.", erreur: "ln appliqué au lieu de f" }] : []),
             ], 0.01),
           },
         ],
@@ -236,7 +243,7 @@ export const EXERCICES = [
     titre: "Le sens de variation d’une suite récurrente",
     niveau: 2,
     capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4"],
-    erreurs: ["f croissante donc suite croissante", "signe de f(x) − x lu sur le mauvais intervalle", "différence inversée", "majorée ou minorée prise pour le sens"],
+    erreurs: ["majorée ou minorée prise pour le sens", "signe de f(x) − x lu sur le mauvais intervalle", "différence inversée", "terme pris pour la différence", "a(u_n + b) au lieu de a·u_n + b", "f croissante donc suite croissante"],
     gen(h) {
       const { a, l, b } = tirerAffine(h);
       const sous = h.pick([true, false]);
@@ -264,6 +271,7 @@ export const EXERCICES = [
           { type: "nombre", q: "Que vaut $u_1 - u_0$ ? (valeur approchée à $0{,}01$ près)", reponse: diff, tol: { abs: 0.01 }, indice: "$u_1 = f(u_0)$ : calcule $f(u_0) - u_0$.", pieges: distincts(diff, [
             { v: -diff, fb: "Tu as calculé $u_0 - u_1$ : la différence est inversée. On étudie $u_{n+1} - u_n$.", erreur: "différence inversée" },
             { v: a * u0 + b, fb: "Tu as donné $u_1$, pas la différence $u_1 - u_0$.", erreur: "terme pris pour la différence" },
+            { v: a * (u0 + b) - u0, fb: "Tu as calculé $u_1$ avec $a(u_0 + b)$ au lieu de $a\\,u_0 + b$.", erreur: "a(u_n + b) au lieu de a·u_n + b" },
           ], 0.01) },
         ],
         correction: [
@@ -281,7 +289,7 @@ export const EXERCICES = [
     titre: "Le critère de convergence monotone",
     niveau: 2,
     capacites: ["maths-sexp 1.1.2", "maths-sm 1.1.2"],
-    erreurs: ["un majorant pris pour la limite", "un minorant pris pour la limite", "croissante donc +∞", "décroissante donc −∞", "une seule hypothèse suffit", "bornée donc monotone", "mauvaise borne", "raisonnement circulaire"],
+    erreurs: ["croissante donc +∞", "une seule hypothèse suffit", "mauvaise borne", "raisonnement circulaire", "bornée donc monotone", "confusion suite et fonction", "un signe ajouté au lieu de la monotonie", "décroissante donc −∞", "un minorant pris pour la limite", "un majorant pris pour la limite"],
     gen(h) {
       const type = h.pick(["A", "B", "C", "D"]);
       const L = h.int(1, 6), d = h.int(1, 4);
@@ -350,7 +358,7 @@ export const EXERCICES = [
     titre: "Point fixe et limite",
     niveau: 2,
     capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4", "maths-sexp 1.1.2"],
-    erreurs: ["un point fixe prouve la convergence", "la limite dépend du terme initial", "racine négative gardée", "un majorant pris pour la limite", "une valeur qui ne vérifie pas l’équation"],
+    erreurs: ["racine négative gardée", "la limite dépend du terme initial", "un majorant pris pour la limite", "une valeur qui ne vérifie pas l’équation", "l’autre point fixe pris pour la limite", "erreur de signe dans l’équation", "un terme de la suite pris pour la limite", "un point fixe prouve la convergence", "constante prise pour la limite"],
     gen(h) {
       // (b) une fois sur quatre : a ∈ {2, 3, −2}, la suite diverge
       if (h.int(1, 4) === 1) {
@@ -362,7 +370,10 @@ export const EXERCICES = [
         return {
           enonce: `<p>Soit $(v_n)$ définie par $v_0 = ${u0}$ et $v_{n+1} = ${coef(a, "v_n")}${plus(b)}$. On résout $\\ell = ${coef(a, "\\ell")}${plus(b)}$.</p>`,
           questions: [
-            { type: "nombre", q: "Quelle est la solution $\\ell$ de cette équation ?", reponse: l, tol: { abs: 0.01 }, indice: `Résous $\\ell = ${coef(a, "\\ell")}${plus(b)}$.`, pieges: distincts(l, [{ v: u0, fb: "Tu as donné $v_0$. $\\ell$ est la solution de $\\ell = f(\\ell)$, pas le terme initial.", erreur: "la limite dépend du terme initial" }], 0.01) },
+            { type: "nombre", q: "Quelle est la solution $\\ell$ de cette équation ?", reponse: l, tol: { abs: 0.01 }, indice: `Résous $\\ell = ${coef(a, "\\ell")}${plus(b)}$.`, pieges: distincts(l, [{ v: u0, fb: "Tu as donné $v_0$. $\\ell$ est la solution de $\\ell = f(\\ell)$, pas le terme initial.", erreur: "la limite dépend du terme initial" },
+              { v: -l, fb: "Tu as fait une erreur de signe en regroupant les $\\ell$ dans le même membre.", erreur: "erreur de signe dans l’équation" },
+              { v: a * u0 + b, fb: "Tu as calculé $v_1$. $\\ell$ est la solution de $\\ell = f(\\ell)$, pas un terme de la suite.", erreur: "un terme de la suite pris pour la limite" },
+            ], 0.01) },
             { type: "qcm", q: "Que peut-on dire de $(v_n)$, une fois $\\ell$ trouvé ?", options: h.melange([
               { t: `elle diverge, car l’écart $v_n - \\ell$ est multiplié par $${a}$ à chaque pas`, ok: true },
               { t: "elle converge vers $\\ell$, car la limite éventuelle vérifie $\\ell = f(\\ell)$", fb: `Tu as cru que résoudre $\\ell = f(\\ell)$ prouve la convergence. Elle dit où aller, si l’on y va : ici l’écart à $\\ell$ est multiplié par $${a}$ à chaque pas.`, erreur: "un point fixe prouve la convergence" },
@@ -384,6 +395,7 @@ export const EXERCICES = [
           questions: [{ type: "nombre", q: "Quelle est sa limite $\\ell$ ?", reponse: l, tol: { abs: 0.01 }, indice: `$\\ell$ vérifie $\\ell = ${fa(a)}\\,\\ell ${sg(b)}$.`, pieges: distincts(l, [
             { v: u0, fb: "Tu as donné $u_0$. La limite ne dépend pas du départ : elle vérifie $\\ell = f(\\ell)$.", erreur: "la limite dépend du terme initial" },
             { v: b, fb: `Tu as donné la constante $b$. Le plateau n’est pas $b$ : on résout $\\ell = ${fa(a)}\\,\\ell ${sg(b)}$.`, erreur: "constante prise pour la limite" },
+            { v: a * u0 + b, fb: "Tu as calculé $u_1$, un terme de la suite. La limite vérifie $\\ell = f(\\ell)$.", erreur: "un terme de la suite pris pour la limite" },
           ], 0.01) }],
           correction: [
             { tex: `\\ell = ${fa(a)}\\,\\ell ${sg(b)}`, r: "La limite d’une suite convergente vérifie $\\ell = f(\\ell)$, car $f$ est continue." },
@@ -439,7 +451,7 @@ export const EXERCICES = [
     titre: "Limite de a·qⁿ + b",
     niveau: 1,
     capacites: ["maths-sexp 1.1.2", "maths-sm 1.1.2"],
-    erreurs: ["q < 0 donc pas de limite", "qⁿ → 0 pour q ≤ −1", "1ⁿ → +∞", "−∞ au lieu de 0", "valeur absolue prise pour la limite"],
+    erreurs: ["qⁿ → 0 pour q ≥ 1", "1ⁿ → +∞", "qⁿ s’arrête à 1", "−∞ au lieu de 0", "q < 0 donc pas de limite", "qⁿ → 0 pour q > 1", "signe de a oublié", "qⁿ → 0 pour q ≤ −1", "valeur absolue prise pour la limite", "signe alterné ignoré"],
     gen(h) {
       const Q = [{ t: "-\\dfrac{3}{2}", v: -1.5 }, { t: "-1", v: -1 }, { t: "-\\dfrac{1}{2}", v: -0.5 }, { t: "\\dfrac{1}{3}", v: 1 / 3 }, { t: "1", v: 1 }, { t: "\\dfrac{3}{2}", v: 1.5 }, { t: "2", v: 2 }, { t: "e^{-1}", v: Math.exp(-1) }, { t: "e", v: Math.E }];
       const q = h.pick(Q);
@@ -530,7 +542,7 @@ export const EXERCICES = [
     titre: "La suite auxiliaire géométrique",
     niveau: 3,
     capacites: ["maths-sexp 1.1.1", "maths-sm 1.1.1", "maths-sexp 1.1.2"],
-    erreurs: ["raison b au lieu de a", "point fixe pris pour la raison", "v_0 pris pour u_0", "u_n = ℓ + aⁿ (v_0 oublié)", "raison qui dépend de n", "un point fixe prouve la convergence"],
+    erreurs: ["raison b au lieu de a", "point fixe pris pour la raison", "1 − a pris pour la raison", "v_0 pris pour u_0", "différence inversée", "ℓ ajouté au lieu d’être retranché", "u_n = ℓ + aⁿ (v_0 oublié)", "v_n pris pour u_n", "un pas de moins", "puissance remplacée par un produit", "constante prise pour la limite", "la limite dépend du terme initial", "signe de v_0 oublié", "un point fixe prouve la convergence"],
     gen(h) {
       const A = h.pick([
         { a: 0.5, l: [2, 4, 6, 8] }, { a: 1 / 3, l: [3, 6, 9] }, { a: 2 / 3, l: [3, 6, 9] }, { a: 2, l: [1, 2, 3, 4] }, { a: 3, l: [1, 2, 3] },
@@ -550,17 +562,32 @@ export const EXERCICES = [
           { type: "nombre", q: "Quelle est la raison de la suite géométrique $(v_n)$ ? (valeur approchée à $0{,}01$ près)", reponse: a, tol: { abs: 0.01 }, indice: `Écris $v_{n+1} = u_{n+1} - ${l}$ avec la relation de récurrence, puis mets en facteur le coefficient de $u_n$.`, pieges: distincts(a, [
             { v: b, fb: "Tu as pris la constante $b$ pour la raison. $v_{n+1} = a\\,v_n$ : la raison est le coefficient $a$.", erreur: "raison b au lieu de a" },
             { v: l, fb: "Tu as pris le point fixe pour la raison. La raison est le coefficient $a$ de la relation.", erreur: "point fixe pris pour la raison" },
+            { v: 1 - a, fb: "Tu as donné $1 - a$, le coefficient de $\\ell$ quand on résout $\\ell = f(\\ell)$. La raison est $a$ : $v_{n+1} = a\\,v_n$.", erreur: "1 − a pris pour la raison" },
           ], 0.01) },
-          { type: "nombre", q: "Que vaut $v_0$ ?", reponse: v0, tol: { abs: 0.01 }, indice: `$v_0 = u_0 - ${l}$.`, pieges: distincts(v0, [{ v: u0, fb: "Tu as pris $v_0$ pour $u_0$. $v_0 = u_0 - \\ell$ : il manque la soustraction du point fixe.", erreur: "v_0 pris pour u_0" }], 0.01) },
+          { type: "nombre", q: "Que vaut $v_0$ ?", reponse: v0, tol: { abs: 0.01 }, indice: `$v_0 = u_0 - ${l}$.`, pieges: distincts(v0, [{ v: u0, fb: "Tu as pris $v_0$ pour $u_0$. $v_0 = u_0 - \\ell$ : il manque la soustraction du point fixe.", erreur: "v_0 pris pour u_0" },
+            { v: l - u0, fb: "Tu as inversé la soustraction : $v_0 = u_0 - \\ell$, pas $\\ell - u_0$.", erreur: "différence inversée" },
+            { v: u0 + l, fb: "Tu as ajouté $\\ell$ au lieu de le retrancher : $v_0 = u_0 - \\ell$.", erreur: "ℓ ajouté au lieu d’être retranché" },
+          ], 0.01) },
           { type: "nombre", q: "Que vaut $u_3$ ? (valeur approchée à $0{,}01$ près)", reponse: u3, tol: { abs: 0.01 }, indice: "$u_n = \\ell + v_0\\,a^n$.", pieges: distincts(u3, [
             { v: l + Math.pow(a, n), fb: "Tu as oublié $v_0$ : $u_n = \\ell + v_0\\,a^n$, pas $\\ell + a^n$.", erreur: "u_n = ℓ + aⁿ (v_0 oublié)" },
             { v: v0 * Math.pow(a, n), fb: "Tu as écrit $v_3$ au lieu de $u_3$. Il faut rajouter $\\ell$ : $u_n = v_n + \\ell$.", erreur: "v_n pris pour u_n" },
+            { v: l + v0 * a * a, fb: "Tu as calculé $u_2$ : de $u_0$ à $u_3$, il y a 3 pas.", erreur: "un pas de moins" },
+            { v: l + v0 * a * n, fb: "Tu as multiplié $a$ par $3$ au lieu de l’élever à la puissance $3$ : chaque pas multiplie par $a$.", erreur: "puissance remplacée par un produit" },
           ], 0.01) },
-          { type: "qcm", q: "Quelle est la limite de $(u_n)$ ?", options: sansDoublon(h.melange([
+          { type: "qcm", q: "Quelle est la limite de $(u_n)$ ?", options: h.melange([
             { t: `$${limTexte}$`, ok: true },
-            conv ? { t: `$${nb(u0)}$`, fb: "Tu as pris $u_0$ pour la limite. Ici $|a| < 1$ : $v_n \\to 0$, donc $u_n$ tend vers $\\ell$, quel que soit le départ.", erreur: "la limite dépend du terme initial" } : { t: `$${nb(l)}$`, fb: `Tu as cru que résoudre $\\ell = f(\\ell)$ prouve la convergence. Ici $|a| > 1$ : $v_n$ ne tend pas vers $0$, $(u_n)$ diverge.`, erreur: "un point fixe prouve la convergence" },
-            conv ? { t: `$${nb(b)}$`, fb: `Tu as pris la constante $b$ pour la limite. La limite est $\\ell = ${l}$, solution de $\\ell = f(\\ell)$.`, erreur: "constante prise pour la limite" } : { t: `$${nb(u0)}$`, fb: "Tu as pris $u_0$ pour la limite. La suite s’écarte de $\\ell$ : elle diverge.", erreur: "la limite dépend du terme initial" },
-          ])) },
+            ...(conv
+              // u_0 et b se confondent sur certains tirages : 0 (la limite de v_n) prend alors la place
+              ? sansDoublon([
+                { t: `$${nb(u0)}$`, fb: "Tu as pris $u_0$ pour la limite. Ici $|a| < 1$ : $v_n \\to 0$, donc $u_n$ tend vers $\\ell$, quel que soit le départ.", erreur: "la limite dépend du terme initial" },
+                { t: `$${nb(b)}$`, fb: `Tu as pris la constante $b$ pour la limite. La limite est $\\ell = ${l}$, solution de $\\ell = f(\\ell)$.`, erreur: "constante prise pour la limite" },
+                { t: "$0$", fb: "Tu as donné la limite de $v_n$. $u_n = v_n + \\ell$ : $(u_n)$ tend vers $\\ell$.", erreur: "v_n pris pour u_n" },
+              ]).slice(0, 2)
+              : [
+                { t: `$${nb(l)}$`, fb: `Tu as cru que résoudre $\\ell = f(\\ell)$ prouve la convergence. Ici $|a| > 1$ : $v_n$ ne tend pas vers $0$, $(u_n)$ diverge.`, erreur: "un point fixe prouve la convergence" },
+                { t: `$${v0 > 0 ? "-\\infty" : "+\\infty"}$`, fb: `Tu as oublié le signe de $v_0 = ${v0}$ : $a^n$ tend vers $+\\infty$, et $v_0\\,a^n$ prend le signe de $v_0$.`, erreur: "signe de v_0 oublié" },
+              ]),
+          ]) },
         ],
         correction: [
           { tex: `v_{n+1} = u_{n+1} - ${l} = ${fa(a)}\\,u_n ${sg(b)} - ${l}`, r: "On remplace $u_{n+1}$ par sa définition." },
@@ -578,7 +605,7 @@ export const EXERCICES = [
     titre: "À partir de quel rang ?",
     niveau: 2,
     capacites: ["maths-sexp 1.1.5", "maths-sm 1.1.5", "maths-sexp 1.2.17", "maths-sm 1.3.10"],
-    erreurs: ["le sens gardé en divisant par ln q < 0", "sens lié à ε", "arrondi vers le bas", "ln(a/b) = ln a / ln b"],
+    erreurs: ["sens lié à ε", "le sens gardé en divisant par ln q < 0", "arrondi vers le bas", "ln(a/b) = ln a / ln b", "ln(a/b) = ln a + ln b", "facteur c oublié"],
     gen(h) {
       // les ln donnés en SM : ln 2 ≈ 0,69 ; ln 3 ≈ 1,10 ; ln 5 ≈ 1,61 ; ln 10 ≈ 2,30
       const LNS = { 2: 0.69, 3: 1.1, 5: 1.61, 10: 2.3, 4: 1.38 };
@@ -604,6 +631,8 @@ export const EXERCICES = [
           { type: "nombre", q: "Quel est le plus petit entier $n$ qui convient ?", reponse: n, tol: { abs: 0.01 }, indice: `$n \\ge \\dfrac{\\ln(${epsT}/${c})}{\\ln q}$ : arrondis à l’entier supérieur.`, pieges: distincts(n, [
             { v: Math.floor(exact), fb: `Tu as arrondi vers le bas : $n \\ge ${frTex(exact, 2)}$, donc le plus petit entier est ${n}.`, erreur: "arrondi vers le bas" },
             { v: faux, fb: "Tu as écrit $\\ln(\\varepsilon / c) = \\ln \\varepsilon / \\ln c$. Mais $\\ln(a/b) = \\ln a - \\ln b$.", erreur: "ln(a/b) = ln a / ln b" },
+            { v: Math.ceil((LN(eps) + LN(c)) / LN(q)), fb: "Tu as écrit $\\ln(\\varepsilon / c) = \\ln \\varepsilon + \\ln c$. Le logarithme d’un quotient est une différence.", erreur: "ln(a/b) = ln a + ln b" },
+            { v: Math.ceil(LN(eps) / LN(q)), fb: `Tu as oublié le facteur $${c}$ : tu as résolu $q^n \\le \\varepsilon$.`, erreur: "facteur c oublié" },
           ], 0.01) },
         ],
         correction: [
@@ -622,7 +651,7 @@ export const EXERCICES = [
     titre: "La fin d’un problème",
     niveau: 3,
     capacites: ["maths-sexp 1.1.4", "maths-sm 1.1.4", "maths-sexp 1.1.3"],
-    erreurs: ["ordre renversé (f traitée comme décroissante)", "sens de f reporté sur la suite", "majorée ou minorée prise pour le sens", "un majorant pris pour la limite", "un point fixe prouve la convergence"],
+    erreurs: ["hérédité sans hypothèse", "ordre renversé (f traitée comme décroissante)", "majorée ou minorée prise pour le sens", "différence inversée", "critère non appliqué", "croissante donc +∞", "un majorant pris pour la limite", "la limite dépend du terme initial", "sens de f reporté sur la suite", "un minorant pris pour la limite", "un terme de la suite pris pour la limite"],
     gen(h) {
       const cas = h.pick(["bac22", "bac19", "ln", "rac"]);
       const C = h.pick([2, 6, 12]);
@@ -698,7 +727,7 @@ export const EXERCICES = [
     niveau: 3,
     seance: 2,
     capacites: ["maths-sexp 1.1.1", "maths-sm 1.1.1"],
-    erreurs: ["raison mal calculée (inverse)", "v_0 pris pour u_0", "inversion de v en u fausse"],
+    erreurs: ["raison mal calculée (inverse)", "coefficient de u_n pris pour la raison", "α/β pris pour la raison", "v_0 pris pour u_0", "quotient de v_0 inversé", "rang 0 pris pour le terme u_0"],
     gen(h) {
       let al, be, c, a, d, b, lam, u0, v0, poleAtteint;
       do {
@@ -721,8 +750,14 @@ export const EXERCICES = [
       return {
         enonce: `<p>Soit $(u_n)$ définie par $u_0 = ${u0}$ et $u_{n+1} = \\dfrac{${coef(a, "u_n")}${plus(b)}}{${coef(c, "u_n")}${plus(d)}}$. Les points fixes de $f$ sont $\\alpha = ${al}$ et $\\beta = ${be}$ (on admet que $u_n \\ne \\beta$ pour tout $n$). On pose $v_n = \\dfrac{${moins("u_n", al)}}{${moins("u_n", be)}}$ : la suite $(v_n)$ est géométrique.</p>`,
         questions: [
-          { type: "nombre", q: "Quelle est la raison de $(v_n)$ ? (valeur approchée à $0{,}01$ près)", reponse: lam, tol: { abs: 0.01 }, indice: `$v_{n+1} = \\dfrac{${moins("u_{n+1}", al)}}{${moins("u_{n+1}", be)}}$ : remplace $u_{n+1}$ et simplifie.`, pieges: distincts(lam, [{ v: 1 / lam, fb: "Tu as inversé la raison : le facteur de $u_n - \\alpha$ se met au numérateur, comme dans $v_n$.", erreur: "raison mal calculée (inverse)" }], 0.01) },
-          { type: "nombre", q: "Que vaut $v_0$ ? (valeur approchée à $0{,}01$ près)", reponse: v0, tol: { abs: 0.01 }, indice: `$v_0 = \\dfrac{${moins(u0, al)}}{${moins(u0, be)}}$.`, pieges: distincts(v0, [{ v: u0, fb: "Tu as pris $v_0$ pour $u_0$. $v_0$ se calcule avec la formule de $v_n$ au rang $0$.", erreur: "v_0 pris pour u_0" }], 0.01) },
+          { type: "nombre", q: "Quelle est la raison de $(v_n)$ ? (valeur approchée à $0{,}01$ près)", reponse: lam, tol: { abs: 0.01 }, indice: `$v_{n+1} = \\dfrac{${moins("u_{n+1}", al)}}{${moins("u_{n+1}", be)}}$ : remplace $u_{n+1}$ et simplifie.`, pieges: distincts(lam, [{ v: 1 / lam, fb: "Tu as inversé la raison : le facteur de $u_n - \\alpha$ se met au numérateur, comme dans $v_n$.", erreur: "raison mal calculée (inverse)" },
+            { v: a, fb: "Tu as pris le coefficient de $u_n$, comme pour une suite $a\\,u_n + b$. Ici, il faut calculer $v_{n+1}$ et simplifier.", erreur: "coefficient de u_n pris pour la raison" },
+            { v: al / be, fb: "Tu as donné $\\alpha / \\beta$. La raison vient du quotient de $f(u_n) - \\alpha$ par $f(u_n) - \\beta$, après factorisation.", erreur: "α/β pris pour la raison" },
+          ], 0.01) },
+          { type: "nombre", q: "Que vaut $v_0$ ? (valeur approchée à $0{,}01$ près)", reponse: v0, tol: { abs: 0.01 }, indice: `$v_0 = \\dfrac{${moins(u0, al)}}{${moins(u0, be)}}$.`, pieges: distincts(v0, [{ v: u0, fb: "Tu as pris $v_0$ pour $u_0$. $v_0$ se calcule avec la formule de $v_n$ au rang $0$.", erreur: "v_0 pris pour u_0" },
+            { v: 1 / v0, fb: "Tu as inversé le quotient : $u_0 - \\alpha$ va au numérateur, $u_0 - \\beta$ au dénominateur.", erreur: "quotient de v_0 inversé" },
+            { v: al / be, fb: "Tu as remplacé $u_0$ par $0$. Le rang est $0$, mais le terme est $u_0$, donné par l’énoncé.", erreur: "rang 0 pris pour le terme u_0" },
+          ], 0.01) },
         ],
         correction: [
           { tex: `v_{n+1} = \\dfrac{${moins("f(u_n)", al)}}{${moins("f(u_n)", be)}} = \\dfrac{${coef(A, pv("u_n", al))}}{${coef(B, pv("u_n", be))}}`, r: `Car $f(\\alpha) = \\alpha$ et $f(\\beta) = \\beta$ : $f(x) - \\alpha$ et $f(x) - \\beta$ se factorisent, avec le même dénominateur $${coef(c, "x")}${plus(d)}$, qui se simplifie.` },
@@ -740,7 +775,7 @@ export const EXERCICES = [
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.1.2", "maths-sm 1.1.2"],
-    erreurs: ["quotient sans positivité", "gendarmes mal appliqué", "exposant décalé", "puissance remplacée par un produit"],
+    erreurs: ["quotient sans positivité", "exposant décalé", "puissance remplacée par un produit", "gendarmes mal appliqué"],
     gen(h) {
       const K = h.pick([{ v: 1 / 3, t: "\\dfrac{1}{3}" }, { v: 0.5, t: "\\dfrac{1}{2}" }, { v: 0.4, t: "\\dfrac{2}{5}" }]);
       const u0 = h.int(2, 6), n = h.pick([3, 4, 5]);
@@ -750,7 +785,7 @@ export const EXERCICES = [
         questions: [
           { type: "qcm", q: `Pour déduire $u_{n+1} \\le ${K.t}\\,u_n$ de ce quotient, à quelle condition multiplie-t-on par $u_n$ sans changer le sens ?`, options: h.melange([
             { t: "$u_n > 0$", ok: true },
-            { t: "aucune : c’est toujours vrai", fb: "Tu as oublié la positivité. Multiplier par un nombre négatif renverse le sens : il faut $u_n > 0$.", erreur: "quotient sans positivité" },
+            { t: "$u_n \\ne 0$", fb: "Tu as donné la condition pour écrire le quotient. Pour garder le sens, elle ne suffit pas : multiplier par un nombre négatif le renverse. Il faut $u_n > 0$.", erreur: "quotient sans positivité" },
             { t: "$u_n < 0$", fb: "Tu as pris le mauvais signe. Pour garder le sens, on multiplie par un nombre positif : $u_n > 0$.", erreur: "quotient sans positivité" },
           ]) },
           { type: "nombre", q: `On montre que $u_n \\le u_0 \\left(${K.t}\\right)^{n}$. Quelle borne obtient-on pour $u_{${n}}$ ? (valeur approchée à $0{,}001$ près)`, reponse: rep, tol: { abs: 0.001 }, indice: `$u_{${n}} \\le u_0 \\times k^{${n}}$ : de $u_0$ à $u_{${n}}$, il y a ${n} pas.`, pieges: distincts(rep, [
@@ -780,7 +815,7 @@ export const EXERCICES = [
     seance: 2,
     filieres: ["SM"],
     capacites: ["maths-sm 1.3.17", "maths-sm 1.1.4"],
-    erreurs: ["intervalle non stable", "k ≥ 1", "exposant décalé", "puissance remplacée par un produit"],
+    erreurs: ["intervalle non stable", "exposant décalé", "puissance remplacée par un produit", "k ≥ 1"],
     gen(h) {
       const K = h.pick([{ v: 0.5, t: "\\dfrac{1}{2}" }, { v: 1 / 3, t: "\\dfrac{1}{3}" }, { v: 0.25, t: "\\dfrac{1}{4}" }]);
       let gap, n, rep;

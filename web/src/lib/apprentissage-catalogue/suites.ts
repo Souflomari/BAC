@@ -79,8 +79,8 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "arithmétique et géométrique confondues": "suites.arith-geo-confondues",
         "un pas de trop": "inattention",
-        "a(u_n + b) au lieu de a·u_n + b": "aucune",
         "un pas de moins": "inattention",
+        "a(u_n + b) au lieu de a·u_n + b": "aucune",
         "a oublié (seul b ajouté)": "aucune",
         "pas et termes confondus": "inattention",
       },
@@ -93,6 +93,8 @@ export const SUITES: CatalogueLecon = {
         "initialisation décalée": "inattention",
         "initialisation oubliée": "suites.initialisation-oubliee",
         "a(u_n + b) au lieu de a·u_n + b": "aucune",
+        "constante b oubliée": "inattention",
+        "a oublié (seul b ajouté)": "aucune",
       },
     },
     "recurrence-f-croissante": {
@@ -100,8 +102,8 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "f(x) < b pour tout x": "suites.heredite-sans-hypothese",
         "ordre renversé (f traitée comme décroissante)": "suites.croissante-renverse-ordre",
-        "borne non transformée": "aucune",
         "ln appliqué au lieu de f": "aucune",
+        "borne non transformée": "aucune",
       },
     },
     "monotonie": {
@@ -111,6 +113,7 @@ export const SUITES: CatalogueLecon = {
         "majorée ou minorée prise pour le sens": "aucune",
         "différence inversée": "inattention",
         "terme pris pour la différence": "inattention",
+        "a(u_n + b) au lieu de a·u_n + b": "aucune",
         "f croissante donc suite croissante": "suites.sens-f-sens-suite",
       },
     },
@@ -134,8 +137,10 @@ export const SUITES: CatalogueLecon = {
       erreurs: {
         "la limite dépend du terme initial": "suites.depart-limite",
         "constante prise pour la limite": "aucune",
+        "un terme de la suite pris pour la limite": "aucune",
         "racine négative gardée": "aucune",
         "l’autre point fixe pris pour la limite": "aucune",
+        "erreur de signe dans l’équation": "inattention",
         "un point fixe prouve la convergence": "suites.point-fixe-convergence",
         "un majorant pris pour la limite": "aucune",
         "une valeur qui ne vérifie pas l’équation": "aucune",
@@ -171,11 +176,17 @@ export const SUITES: CatalogueLecon = {
         "raison b au lieu de a": "aucune",
         "point fixe pris pour la raison": "aucune",
         "v_0 pris pour u_0": "aucune",
+        "différence inversée": "inattention",
+        "ℓ ajouté au lieu d’être retranché": "inattention",
         "v_n pris pour u_n": "aucune",
+        "un pas de moins": "inattention",
+        "puissance remplacée par un produit": "suites.arith-geo-confondues",
         "un point fixe prouve la convergence": "suites.point-fixe-convergence",
-        "la limite dépend du terme initial": "suites.depart-limite",
+        "signe de v_0 oublié": "inattention",
+        "1 − a pris pour la raison": "aucune",
         "u_n = ℓ + aⁿ (v_0 oublié)": "aucune",
         "constante prise pour la limite": "aucune",
+        "la limite dépend du terme initial": "suites.depart-limite",
       },
     },
     "seuil-ln": {
@@ -185,6 +196,8 @@ export const SUITES: CatalogueLecon = {
         "sens lié à ε": "aucune",
         "arrondi vers le bas": "inattention",
         "ln(a/b) = ln a / ln b": "ln.quotient-en-quotient",
+        "ln(a/b) = ln a + ln b": "aucune",
+        "facteur c oublié": "inattention",
       },
     },
     "fin-de-probleme": {
@@ -207,7 +220,11 @@ export const SUITES: CatalogueLecon = {
       capacites: ["maths-sexp 1.1.1", "maths-sm 1.1.1"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "raison mal calculée (inverse)": "aucune",
+        "coefficient de u_n pris pour la raison": "aucune",
+        "α/β pris pour la raison": "aucune",
         "v_0 pris pour u_0": "aucune",
+        "quotient de v_0 inversé": "inattention",
+        "rang 0 pris pour le terme u_0": "aucune",
       },
     },
     "majoration-geometrique": {
