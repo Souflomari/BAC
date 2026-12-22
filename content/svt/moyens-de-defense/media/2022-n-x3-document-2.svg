@@ -12,13 +12,13 @@
   <g transform="translate(229.4 120.4) rotate(233)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
   <g transform="translate(224.7 93.6) rotate(287)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
   <g transform="translate(232.2 81.1) rotate(-45)" fill="var(--figure-ink)"><path d="M-2 5L-2 -7L2 -7L2 5z"/><ellipse cx="0" cy="-9" rx="6" ry="3"/></g>
-  <g transform="translate(233.9 54.1) rotate(-22)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+  <g transform="translate(240 60) rotate(-18)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
     <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
-  <g transform="translate(302.2 84.5) rotate(70)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+  <g transform="translate(295.4 87) rotate(66)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
     <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
-  <g transform="translate(227.4 147.4) rotate(210)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+  <g transform="translate(265.4 144.3) rotate(167)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
     <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
-  <g transform="translate(202.2 111.4) rotate(260)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
+  <g transform="translate(208.7 111.5) rotate(257)" stroke="var(--figure-ink)" stroke-width="1.8" fill="none">
     <path d="M-2 0L-2 -24M2 0L2 -24M-2 0L-11 8M-5 -3L-14 5M2 0L11 8M5 -3L14 5"/></g>
   <path d="M506.4 46.1C514.6 47.4 533 49.9 542.3 55.3C551.7 60.6 557.5 68.4 562.9 78C568.2 87.6 576.4 98.8 574.6 112.7C572.7 126.6 561.1 152 551.8 161.7C542.8 171.2 531.7 170.5 519.6 170.1C507.5 169.8 489.2 165.1 479.3 159.5C469.3 153.9 464.5 147.5 460.3 136.8C456 126.2 451.7 108 453.6 95.6C455.4 83.4 464.7 71.1 471.2 63.1C477.9 55 487.2 50.5 493.2 47.5C499.2 44.5 498.2 44.8 506.4 46.1z" fill="var(--figure-ink-soft)" fill-opacity="0.12"/>
   <path d="M506.4 46.1C514.6 47.4 533 49.9 542.3 55.3C551.7 60.6 557.5 68.4 562.9 78C568.2 87.6 576.4 98.8 574.6 112.7C572.7 126.6 561.1 152 551.8 161.7C542.8 171.2 531.7 170.5 519.6 170.1C507.5 169.8 489.2 165.1 479.3 159.5C469.3 153.9 464.5 147.5 460.3 136.8C456 126.2 451.7 108 453.6 95.6C455.4 83.4 464.7 71.1 471.2 63.1C477.9 55 487.2 50.5 493.2 47.5C499.2 44.5 498.2 44.8 506.4 46.1z" stroke="var(--figure-ink)" stroke-width="1.7" fill="none" stroke-linejoin="round"/>

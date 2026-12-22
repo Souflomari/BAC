@@ -4,6 +4,7 @@
     Schéma redessiné : les drosophiles du sujet sont de petites images ; elles sont ici simplifiées, en même nombre et à la même place.
   -->
   <path d="M49.2 51.7Q43.2 58.6 43.2 74.7V241.2Q43.2 284.2 86.2 284.2H374.6Q417.6 284.2 417.6 241.2V74.7Q417.6 58.6 411.6 51.7" stroke="var(--figure-ink)" stroke-width="9" fill="none" stroke-linejoin="round"/>
+  <path d="M28.7 13.8h29v43h-29zM397.4 13.8h33.1v43h-33.1z" fill="var(--figure-surface)"/>
   <rect x="28.7" y="13.8" width="29" height="43" fill="var(--figure-ink)" fill-opacity="0.8"/>
   <rect x="63.2" y="13.8" width="8.3" height="43" fill="var(--figure-ink)" fill-opacity="0.8"/>
   <rect x="77" y="13.8" width="10.1" height="43" fill="var(--figure-ink)" fill-opacity="0.8"/>

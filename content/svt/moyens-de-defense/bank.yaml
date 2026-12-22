@@ -196,7 +196,9 @@ entries:
           - les **anticorps** : c'est la voie **humorale** ;
           - les **lymphocytes T cytotoxiques** : c'est la voie **cellulaire**.
 
-          La réponse est spécifique, à médiation humorale **et** cellulaire.
+          Pourquoi « spécifique » ? Les anticorps et les lymphocytes Tc visent un antigène précis. Il faut quelques jours pour les produire : c'est pour cela qu'ils arrivent après le virus.
+
+          La réponse est donc spécifique, à médiation humorale **et** cellulaire.
 
           **L'oubli fréquent :** ne citer qu'une des deux voies, ou oublier le mot « spécifique ».
       - id: "2"

@@ -40,7 +40,7 @@ Statut: vérifié — second lecteur, 2026-11-24 : source re-téléchargée ind�
 - Code sujet : NS 32F · Barème de l'exercice : 4.5 pts (imprimé « Exercice 2 (4.5 pts) »)
 - Pages du PDF : 3 (énoncé, Doc. 1, questions 1-2) et 4 (NB, question 3, Donnée 2, Doc. 2-3, questions 4-5) — sur 6
 - Corrigé officiel : https://www.alloschool.com/element/138542 (PDF : https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2022-normale-corrige.pdf), code NR 32F, page 3 sur 4
-- Portée : questions 1-3 (2,5 pts) = gènes liés, brassage intrachromosomique, interprétation chromosomique d'un test-cross ; questions 4-5 (1,5 pt) = génétique des populations (sélection naturelle), transcrites pour garder l'exercice complet.
+- Portée : questions 1-3 (3 pts) = gènes liés, brassage intrachromosomique, interprétation chromosomique d'un test-cross ; questions 4-5 (1,5 pt) = génétique des populations (sélection naturelle), transcrites pour garder l'exercice complet.
 
 **Exercice 2 (4.5 pts)**
 

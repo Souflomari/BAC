@@ -36,8 +36,8 @@
   <path d="M0 -9L6 3L-6 3z" transform="translate(613 96) rotate(50)" fill="var(--figure-ink)"/>
   <path d="M0 -9L6 3L-6 3z" transform="translate(575 117) rotate(-130)" fill="var(--figure-ink)"/>
   <path d="M0 -9L6 3L-6 3z" transform="translate(613 117) rotate(130)" fill="var(--figure-ink)"/>
-  <path d="M652 117L633 117" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
-  <path d="M625 117L633 113.2L633 120.8z" fill="var(--figure-ink)"/>
+  <path d="M652 120L628 120" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M620 120L628 116.2L628 123.8z" fill="var(--figure-ink)"/>
   <text x="658" y="94" fill="var(--figure-ink)" font-size="13">Peptide</text>
   <text x="658" y="110" fill="var(--figure-ink)" font-size="13">issu du</text>
   <text x="658" y="126" fill="var(--figure-ink)" font-size="13">virus B</text>

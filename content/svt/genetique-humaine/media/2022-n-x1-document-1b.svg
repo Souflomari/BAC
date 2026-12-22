@@ -100,8 +100,8 @@
   <path d="M581.2 123.2c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
   <path d="M564.5 262.6c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
   <path d="M602 300c12 6 -10 14 -8 26c2 12 16 6 15 -6c-1 -12 -16 -8 -9 4c6 11 18 10 14 -6c-3 -12 6 -14 8 -6c2 9 -8 12 -6 22" stroke="var(--figure-ink)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
-  <text x="592.6" y="188.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Quantité normale</text>
-  <text x="592.6" y="204.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’hémoglobine</text>
+  <text x="588" y="188.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Quantité normale</text>
+  <text x="588" y="204.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’hémoglobine</text>
   <text x="592.6" y="376.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Quantité faible</text>
   <text x="592.6" y="392.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">d’hémoglobine</text>
   <text x="311.6" y="203.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Individu sain</text>

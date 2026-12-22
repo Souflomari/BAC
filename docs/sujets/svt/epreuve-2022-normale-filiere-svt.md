@@ -26,7 +26,9 @@
 > Durée 3 h, coefficient 7. En tête de la page 1 : « Il est permis d'utiliser la calculatrice non programmable ». En tête de
 > la page 2 : « Deuxième partie : Raisonnement scientifique et communication écrite et graphique (15 pts) ».
 
-Statut: transcrit, 2026-12-22 — second lecteur attendu.
+Statut: vérifié — second lecteur, 2026-12-22 : les deux PDF relus par un lecteur neuf, couche texte comparée par programme puis pages
+rendues en images ; énoncé, corrigé, points et coquilles conformes ; les quatorze figures comparées une à une au sujet. Les PDF n'ont pas
+été téléchargés une seconde fois.
 
 ---
 

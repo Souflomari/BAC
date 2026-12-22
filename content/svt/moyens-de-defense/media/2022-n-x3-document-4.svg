@@ -80,9 +80,9 @@
   <text x="78.6" y="310.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">CMHI</text>
   <text x="470.5" y="246.4" fill="var(--figure-ink)" font-size="13">Pore de</text>
   <text x="470.5" y="262.4" fill="var(--figure-ink)" font-size="13">perforine</text>
-  <rect x="218" y="321.1" width="128" height="62" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
-  <text x="282" y="341.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Mort de la</text>
-  <text x="282" y="357.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">cellule cible</text>
-  <text x="282" y="373.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(Apoptose)</text>
+  <rect x="218" y="321.1" width="128" height="72" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="282" y="346.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Mort de la</text>
+  <text x="282" y="362.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">cellule cible</text>
+  <text x="282" y="378.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(Apoptose)</text>
   <text x="300" y="462" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 4</text>
 </svg>

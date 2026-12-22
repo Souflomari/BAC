@@ -422,7 +422,9 @@ entries:
 
           **Vérifie ton équation.** Compte les carbones. Fermentation : 6 dans le glucose, 2 × 3 dans l'acide lactique. Respiration : 6 dans le glucose, 6 dans les 6 CO₂.
 
-          **L'oubli fréquent :** ADP + Pi à gauche et ATP à droite. La question porte sur l'ATP : sans lui, l'équation ne répond pas.
+          **L'oubli fréquent :** l'ADP à gauche et l'ATP à droite. La question porte sur l'ATP : sans lui, l'équation ne répond pas.
+
+          Pour les deux voies du glucose, ajoute aussi Pi à gauche. Avec la phosphocréatine, non : c'est elle qui donne son phosphate.
       - id: II-1
         points: 0.5
         stem: |-
