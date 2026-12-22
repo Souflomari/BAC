@@ -31,7 +31,7 @@ export const LOGARITHME: CatalogueLecon = {
   questions: {
     // puissances (collège) : aucune capacité de 2ème Bac, mais les erreurs sont des prérequis
     savoir: { capacites: [], juste: 0, options: [{ t: "27", e: "aucune" }, { t: "212", e: "puiss.exposants-multiplies" }, { t: "47", e: "puiss.bases-multipliees" }] },
-    reve: { capacites: [], juste: 0, options: [{ t: "0", e: "aucune" }, { t: "1", e: "aucune" }, { t: "On ne peut pas le savoir", e: "aucune" }] },
+    reve: { capacites: [], juste: 0, options: [{ t: "0", e: "aucune" }, { t: "1", e: "aucune" }, { t: "2", e: "aucune" }] },
     "v-table": { capacites: REGLES, juste: 0, options: [{ t: "Au pas 9", e: "aucune" }, { t: "Au pas 18", e: "ln.produit-en-produit" }, { t: "Au pas 72", e: "ln.nombre-et-logarithme" }] },
     trou: { capacites: [], juste: null, options: [{ t: "Entre 2 et 4", e: "aucune" }, { t: "À un pas et demi, environ", e: "aucune" }, { t: "Nulle part", e: "aucune" }] },
     p21: { capacites: [], juste: null, options: [{ t: "110 + 196 = 306 pas", e: "aucune" }, { t: "110 × 196 = 21 560 pas", e: "aucune" }, { t: "21 pas", e: "aucune" }] },
@@ -50,7 +50,7 @@ export const LOGARITHME: CatalogueLecon = {
     "croissance-2": { capacites: RESOUDRE, juste: 0, options: [{ t: "0 < x < 3", e: "aucune" }, { t: "x < 3", e: "ln.domaine-oublie" }, { t: "x > 3", e: "ln.croissance-renversee" }] },
     "v-courbe": { capacites: RESOUDRE, juste: 0, options: [{ t: "2 < x < 3", e: "aucune" }, { t: "x < 3", e: "ln.domaine-oublie" }, { t: "x > 3", e: "ln.signe-sur-0-1" }] },
     "r-quotient": { capacites: REGLES, juste: 0, options: [{ t: "ln a + ln(1/b)", e: "aucune" }, { t: "ln a × ln(1/b)", e: "ln.produit-en-produit" }, { t: "ln a / ln b", e: "ln.quotient-en-quotient" }] },
-    "r-puissance": { capacites: [], juste: null, options: [{ t: "3 ln 2", e: "aucune" }, { t: "(ln 2)3", e: "aucune" }, { t: "Ni l’un ni l’autre", e: "aucune" }] },
+    "r-puissance": { capacites: [], juste: null, options: [{ t: "3 ln 2", e: "aucune" }, { t: "(ln 2)3", e: "aucune" }, { t: "2 ln 3", e: "aucune" }] },
     "r-puissance2": { capacites: REGLES, juste: 0, options: [{ t: "−n ln a", e: "aucune" }, { t: "(ln a)−n", e: "ln.exposant-reste-puissance" }, { t: "1 / (n ln a)", e: "ln.inverse-mal-traite" }] },
     "r-somme": { capacites: REGLES, juste: 0, options: [{ t: "ln(1 + 1) ≠ ln 1 + ln 1", e: "aucune" }, { t: "ln 1 + ln 1 ≠ 0", e: "ln.zero-et-un" }, { t: "Aucune : ln 2 = 0", e: "aucune" }] },
     "v-regles": { capacites: REGLES, juste: 0, options: [{ t: "3 ln 2 − ln 3", e: "aucune" }, { t: "3 ln 2 / ln 3", e: "ln.quotient-en-quotient" }, { t: "(ln 2)3 − ln 3", e: "ln.exposant-reste-puissance" }] },
@@ -60,7 +60,7 @@ export const LOGARITHME: CatalogueLecon = {
     "bac-2": { capacites: RESOUDRE, juste: 0, options: [{ t: "x > 2", e: "aucune" }, { t: "x > 0", e: "ln.domaine-oublie" }, { t: "x ≠ 2", e: "ln.inegalite-stricte" }] },
     "bac-2-suite": { capacites: RESOUDRE, juste: 0, options: [{ t: "x2 − 2x = 3", e: "aucune" }, { t: "x + (x − 2) = 3", e: "ln.somme-en-somme" }, { t: "x(x − 2) = ln 3", e: "isoler.ln-un-seul-cote" }] },
     "bac-erreur": { capacites: RESOUDRE, juste: 0, options: [{ t: "Elle n’a pas confronté les candi", e: "aucune" }, { t: "Elle s’est trompée en résolvan", e: "aucune" }, { t: "Elle n’avait pas le droit de reg", e: "aucune" }] },
-    q1: { capacites: ETUDE, juste: 0, options: [{ t: "Négatif", e: "aucune" }, { t: "Positif", e: "ln.signe-sur-0-1" }, { t: "On ne peut pas savoir sans calcu", e: "aucune" }] },
+    q1: { capacites: ETUDE, juste: 0, options: [{ t: "Il est négatif", e: "aucune" }, { t: "Il est positif", e: "ln.signe-sur-0-1" }, { t: "Il n’existe pas", e: "aucune" }] },
     q2: { capacites: RESOUDRE, juste: 0, options: [{ t: "x < 3", e: "aucune" }, { t: "x > 3", e: "ineq.sens-diviser-negatif" }, { t: "x ≤ 3", e: "ln.inegalite-stricte" }] },
     q3: { capacites: REGLES, juste: 0, options: [{ t: "ln 15", e: "aucune" }, { t: "ln 8", e: "ln.somme-en-somme" }, { t: "ln 3 × ln 5", e: "ln.produit-en-produit" }] },
   },
@@ -98,7 +98,7 @@ export const LOGARITHME: CatalogueLecon = {
     },
     "ln-domaine": {
       capacites: [...RESOUDRE, "maths-sexp 1.2.22"], niveau: 1, optionsQcm: 4,
-      erreurs: { "≥ au lieu de >": "ln.inegalite-stricte", "recopier ]0,+∞[ sans calcul": "ln.domaine-oublie", "garder le sens de l’inégalité en divisant par un négatif": "ineq.sens-diviser-negatif", "changer le sens de l’inégalité sans raison": "inattention" },
+      erreurs: { "≥ au lieu de >": "ln.inegalite-stricte", "recopier ]0,+∞[ sans calcul": "ln.domaine-oublie", "garder le sens de l’inégalité en divisant par un négatif": "ineq.sens-diviser-negatif", "changer le sens de l’inégalité sans raison": "inattention", "arrondir la borne du mauvais côté": "inattention" },
     },
     "ln-simplifier": {
       capacites: REGLES, niveau: 2, optionsQcm: 4,
@@ -106,7 +106,7 @@ export const LOGARITHME: CatalogueLecon = {
     },
     "ln-inequation": {
       capacites: RESOUDRE, niveau: 2, optionsQcm: 4,
-      erreurs: { "oublier l’ensemble de définition": "ln.domaine-oublie", "changer le sens de l’inégalité sans raison": "ln.croissance-renversee", "≥ au lieu de >": "ln.inegalite-stricte" },
+      erreurs: { "oublier l’ensemble de définition": "ln.domaine-oublie", "changer le sens de l’inégalité sans raison": "ln.croissance-renversee", "≥ au lieu de >": "ln.inegalite-stricte", "arrondir la borne du mauvais côté": "inattention", "oublier le terme constant": "inattention" },
     },
     "ln-equation": {
       capacites: RESOUDRE, niveau: 3, optionsQcm: 4,
@@ -121,8 +121,8 @@ export const LOGARITHME: CatalogueLecon = {
       erreurs: { "limite de référence mal appliquée": "aucune", "croissances comparées à l’envers": "lim.croissances-comparees-envers", "forme indéterminée prise pour 0": "lim.forme-indeterminee-nulle" },
     },
     "ln-derivee": {
-      capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"], niveau: 2, optionsQcm: 3,
-      erreurs: { "(ln u)′ = 1/u": "deriv.u-prime-oublie", "(ln u)′ = ln(u′)": "ln.derivee" },
+      capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"], niveau: 2, optionsQcm: 4,
+      erreurs: { "(ln u)′ = 1/u": "deriv.u-prime-oublie", "(ln u)′ = ln(u′)": "ln.derivee", "confondre les dérivées de ln u et de 1/u": "ln.derivee" },
     },
     "ln-tangente": {
       capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"], niveau: 2, optionsQcm: 4,
@@ -140,6 +140,9 @@ export const LOGARITHME: CatalogueLecon = {
         "(ax)′ = ax": "inattention",
         "ln(1/a) = ln a": "ln.inverse-mal-traite",
         "conclure sur le signe sans le minimum": "etude.signe-sans-minimum",
+        "confondre f′(x) = 0 et f(x) = 0": "aucune",
+        "inverser la solution de ax = 1": "inattention",
+        "oublier le terme ax": "inattention",
       },
     },
     "ln-systeme": {

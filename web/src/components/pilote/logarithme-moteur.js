@@ -126,9 +126,9 @@ scene('table',{
   p:{cells:0,arrA:0,arrB:0,log:0,gap:0,inter:0,pick:[],demo:0,da:2,db:3,jump:0},
   build(g){
     const X=i=>52+i*82;this.X=X;
-    this.capTop=T(g,52,180,'Pas — on avance en ajoutant 1','t-lab s-dim');
-    this.capLog=T(g,52,180,'Logarithme — le nombre de pas','t-titre s-ink');
-    this.capBot=T(g,52,534,'Valeur — on avance en multipliant par 2','t-lab s-dim');
+    this.capTop=T(g,52,180,'Pas : on avance en ajoutant 1','t-lab s-dim');
+    this.capLog=T(g,52,180,'Logarithme : le nombre de pas','t-titre s-ink');
+    this.capBot=T(g,52,534,'Valeur : on avance en multipliant par 2','t-lab s-dim');
     this.arcA=[];this.arcB=[];
     for(let i=0;i<10;i++){
       const x1=X(i)+38,x2=X(i+1)+38,m=(x1+x2)/2;
@@ -219,8 +219,8 @@ scene('fine',{
     E('line',{x1:L,y1:B,x2:L,y2:TOP-12,class:'k-dim','stroke-width':1.5},g);
     for(let k=0;k<=300;k+=50){E('line',{x1:xa(k),x2:xa(k),y1:B,y2:B+6,class:'k-dim'},g);E('text',{x:xa(k),y:B+24,class:'t-tick s-dim','text-anchor':'middle',text:k},g);}
     for(let v=5;v<=25;v+=5){E('line',{x1:L-6,x2:L,y1:ya(v),y2:ya(v),class:'k-dim'},g);E('text',{x:L-12,y:ya(v)+5,class:'t-tick s-dim','text-anchor':'end',text:v},g);}
-    RT(g,R,B+100,'nombre de pas _k_ — on ajoute 1','t-lab s-dim','end');
-    RT(g,L+14,TOP-28,'valeur 1,01^{_k_} — on multiplie par 1,01','t-lab s-dim','start',15);
+    RT(g,R,B+100,'nombre de pas _k_ : on ajoute 1','t-lab s-dim','end');
+    RT(g,L+14,TOP-28,'valeur 1,01^{_k_} : on multiplie par 1,01','t-lab s-dim','start',15);
     const pg=E('g',{},g);this.dots=this.vals.map(()=>E('circle',{r:2.6,class:'s-ink'},pg));
     this.marks={};
     MARQUES.forEach(([k,c])=>{const mg=E('g',{},g),v=1.01**k,x=xa(k),y=ya(v);
@@ -491,7 +491,10 @@ scene('courbe',{
     T(this.eN,X(1.85),Y(0)-14,'aire = 1','t-lab2 s-ink','middle');
     // à gauche de 1
     this.halfMk=T(g,X(.5),Y(0)+24,'0,5','t-tick s-ink','middle');
-    this.q5=E('g',{},g);E('line',{x1:X(.5),x2:X(.5),y1:Y(0),y2:Y(-.69),class:'k-dim','stroke-dasharray':'4 5','stroke-width':1.6},this.q5);E('text',{x:X(.5),y:Y(-.69)+34,class:'t-cle s-a','text-anchor':'middle',text:'?'},this.q5);
+    this.q5=E('g',{},g);
+    // le repère va aussi haut que bas, et s'interrompt autour de l'étiquette 0,5 : il ne dit pas le signe
+    [[0,.9],[-.42,-.9]].forEach(([v,w])=>E('line',{x1:X(.5),x2:X(.5),y1:Y(v),y2:Y(w),class:'k-dim','stroke-dasharray':'4 5','stroke-width':1.6},this.q5));
+    [.7,-.9].forEach(v=>E('text',{x:X(.5)-10,y:Y(v),class:'t-cle s-a','text-anchor':'end',text:'?'},this.q5));
     this.d5=E('g',{},g);E('circle',{cx:X(.5),cy:Y(LN(.5)),r:7,class:'s-a'},this.d5);T(this.d5,X(.5)+16,Y(LN(.5))+24,'ln 0,5 ≈ −0,69','t-lab2 s-ink');
     this.cLab=T(g,X(1.8),Y(0)+50,'même aire ≈ 0,69','t-lab2 s-ink','middle');
     // vers 0 : l'aire de x à 1 grandit sans fin, ln x descend sans fin
@@ -596,10 +599,10 @@ scene('retour',{
 
 /* ---------- 9. au bac : ln(x − 1) + ln(x + 1) = ln 3 ---------- */
 scene('bac',{
-  p:{f:0,dom:0,grp:0,cand:0,rej:0},
+  p:{f:0,dom:0,grp:0,cand:0,rej:0,f2:0,tit:0},
   build(g){
     const X=x=>460+90*x,Y=y=>380-90*y;this.X=X;this.Y=Y;
-    T(g,60,64,'Les deux membres de l’équation, tracés','t-titre s-ink');
+    this.tit=T(g,60,64,'','t-titre s-ink');
     const clip=E('clipPath',{id:'lg-bac'},g);E('rect',{x:60,y:76,width:880,height:574},clip);
     E('line',{x1:X(-4.2),x2:X(5.2),y1:Y(0),y2:Y(0),class:'k-dim','stroke-width':1.5},g);
     E('line',{x1:X(0),x2:X(0),y1:Y(-2.9),y2:Y(3.3),class:'k-dim','stroke-width':1.5},g);
@@ -612,22 +615,30 @@ scene('bac',{
     this.c3L=RT(g,928,l3-12,'_y_ = ln 3','t-lab s-ink','end');
     const f=x=>LN(x-1)+LN(x+1);
     this.fv=E('path',{d:chemin(f,1.0004,5.2,X,Y,500,-3.6,3.6),class:'k-a nofill','stroke-width':3,pathLength:1000,'stroke-dasharray':'1000 1000'},cg);
-    this.fL=RT(g,X(2.55)-14,Y(f(2.55))-14,'ln(_x_ − 1) + ln(_x_ + 1)','t-lab s-a','end');
+    this.fL=RT(g,X(2.85),Y(1.62),'ln(_x_ − 1) + ln(_x_ + 1)','t-lab s-a');
+    // la seconde équation, tracée une fois résolue : elle ne coupe y = ln 3 qu'en 3
+    const f2=x=>LN(x)+LN(x-2);
+    this.f2v=E('path',{d:chemin(f2,2.0004,5.2,X,Y,500,-3.6,3.6),class:'k-a nofill','stroke-width':3,pathLength:1000,'stroke-dasharray':'1000 1000'},cg);
+    this.f2G=E('g',{},g);
+    RT(this.f2G,X(2.6),Y(-.9),'ln _x_ + ln(_x_ − 2)','t-lab s-a');
+    E('circle',{cx:X(3),cy:l3,r:7,class:'s-a'},this.f2G);T(this.f2G,X(3)-16,l3-22,'S = {3}','t-cle s-ink','end');
     // regrouper d'abord : ln(x² − 1) existe aussi pour x < −1, d'où la fausse solution −2
     this.grpG=E('g',{},g);
     E('path',{d:chemin(x=>LN(x*x-1),-4.2,-1.0004,X,Y,500,-3.6,3.6),class:'k-c nofill','stroke-dasharray':'6 5','stroke-width':2.4,'clip-path':'url(#lg-bac)'},this.grpG);
     RT(this.grpG,100,450,'ln(_x_^{2} − 1) existe aussi','t-lab s-c','start',15);RT(this.grpG,100,474,'pour _x_ < −1','t-lab s-c');
     this.candG=E('g',{},g);
-    this.d2=E('circle',{cx:X(2),cy:l3,r:7,class:'s-ink'},this.candG);E('circle',{cx:X(-2),cy:l3,r:7,class:'s-c'},this.candG);
+    this.d2=E('circle',{cx:X(2),cy:l3,r:7,class:'s-ink'},this.candG);this.dm2=E('circle',{cx:X(-2),cy:l3,r:7,class:'s-ink'},this.candG);
     RT(this.candG,X(2)+12,l3+28,'_x_ = 2','t-lab s-ink');
     this.m2=RT(this.candG,X(-2)-14,l3+28,'_x_ = −2','t-lab s-ink','end');
     this.sT=T(g,X(2)-16,l3-22,'S = {2}','t-cle s-ink','end');
   },
   render(){
     const p=this.p;
-    this.fv.style.strokeDashoffset=1000*(1-p.f);show(this.fL,clamp(p.f*2-1,0,1));show(this.c3,p.f);show(this.c3L,p.f);
+    this.fv.style.strokeDashoffset=1000*(1-p.f);show(this.fL,clamp(p.f*2-1,0,1));const c3=Math.max(p.f,p.f2,p.cand);show(this.c3,c3);show(this.c3L,c3);
+    this.f2v.style.strokeDashoffset=1000*(1-p.f2);show(this.f2G,clamp(p.f2*2-1,0,1));
+    this.tit.textContent=ty(p.tit>.5?'À toi : le tracé viendra après':p.tit<-.5?'Les deux candidats':'Les deux membres de l’équation, tracés');
     show(this.domG,p.dom);show(this.grpG,p.grp);show(this.candG,p.cand);
-    this.d2.setAttribute('class',p.rej>.5?'s-a':'s-ink');
+    this.d2.setAttribute('class',p.rej>.5?'s-a':'s-ink');this.dm2.setAttribute('class',p.rej>.5?'s-c':'s-ink');
     rich(this.m2,p.rej>.5?'−2 : rejeté':'_x_ = −2');this.m2.setAttribute('class',p.rej>.5?'t-lab s-c':'t-lab s-ink');
     show(this.sT,p.rej);
   }
@@ -700,7 +711,7 @@ const STEPS=[
   text:['Le rêve de Napier : une fonction <i>f</i> qui change chaque multiplication en addition.','Si elle existe, combien vaut forcément <i>f</i>(1) ?'],
   pari:VF([['0',true,'Oui : 1 = 1 × 1, donc <i>f</i>(1) = <i>f</i>(1) + <i>f</i>(1). Le seul nombre égal à son double, c’est 0. Reste à savoir si une telle fonction existe : ce calcul reviendra à la fin.'],
     ['1',false,'1 = 1 × 1, donc <i>f</i>(1) = <i>f</i>(1) + <i>f</i>(1). Si <i>f</i>(1) valait 1, on aurait 1 = 2. Le seul nombre égal à son double est 0.','Écris 1 = 1 × 1, puis applique la règle du rêve.'],
-    ['On ne peut pas le savoir',false,'On peut : 1 = 1 × 1, donc <i>f</i>(1) = <i>f</i>(1) + <i>f</i>(1), ce qui force <i>f</i>(1) = 0.','Écris 1 = 1 × 1, puis applique la règle du rêve.']])},
+    ['2',false,'2 = 1 + 1 : tu as additionné les nombres. Ce sont leurs images qui s’additionnent : <i>f</i>(1) = <i>f</i>(1) + <i>f</i>(1), ce qui force <i>f</i>(1) = 0.','Écris 1 = 1 × 1, puis applique la règle du rêve.']])},
 
 /* ===== 2. la table ===== */
 {cle:'table',beat:2,scene:'table',set:{cells:0,arrA:0,arrB:0,log:0,gap:0,inter:0,demo:0,jump:0},seq:[{p:{cells:11},d:3400,w:200},{p:{arrA:10},d:2800,w:400},{p:{arrB:10},d:1800,w:400}],
@@ -722,9 +733,9 @@ const STEPS=[
     ['Au pas 72',false,'72 = 8 + 64 : ce sont les valeurs qu’on aurait additionnées. Ce sont les pas qui s’additionnent : 3 + 6 = 9.','72 = 8 + 64 : tu as additionné les valeurs. Qu’est-ce qui s’additionne, dans la table ?']]),reveal:[{p:{demo:4,jump:1},d:900}]}},
 
 /* ===== 3. les trous ===== */
-{cle:'trou',beat:3,scene:'table',set:{demo:0,gap:0,jump:0},seq:[{p:{gap:1},d:1100}],
+{cle:'trou',beat:3,scene:'table',set:{demo:0,gap:0,jump:0},
   text:['Un astronome a besoin de 16 × 3.','Problème : où est 3 dans la table ?'],
-  pari:BET([['Entre 2 et 4','Justement : entre 2 et 4, il n’y a aucune case. Ni 3, ni 5, ni 6, ni 7. La table est trouée.'],['À un pas et demi, environ','Bien vu : il faudrait des demi-pas, des dixièmes de pas… La table, elle, saute de 2 à 4.'],['Nulle part','Exact. Et c’est le cas de presque tous les nombres. Napier va boucher ces trous.']])},
+  pari:{reveal:[{p:{gap:1},d:1100}],...BET([['Entre 2 et 4','Justement : entre 2 et 4, il n’y a aucune case. Ni 3, ni 5, ni 6, ni 7. La table est trouée.'],['À un pas et demi, environ','Bien vu : il faudrait des demi-pas, des dixièmes de pas… La table, elle, saute de 2 à 4.'],['Nulle part','Exact. Et c’est le cas de presque tous les nombres. Napier va boucher ces trous.']])}},
 {cle:'pas',beat:3,scene:'fine',set:{pts:0,m70:0,m140:0,m110:0,m196:0,m306:0,sumA:0,sumB:0},seq:[{p:{pts:1},d:4000,w:300},{p:{m110:1},d:900,w:400},{p:{m196:1},d:900,w:700}],
   text:['L’idée de Napier : des pas minuscules. Au lieu de doubler, on multiplie par 1,01 à chaque pas : on grandit de 1 %.',
     {t:'Chaque point est un pas de plus : la table a maintenant des centaines de cases. (Napier prenait 0,9999999 : une précision folle.)',a:0},
@@ -865,7 +876,7 @@ const STEPS=[
 {cle:'gauche',beat:7,scene:'courbe',set:{ev:0,eNom:0,half:1,q5:1,lnL:0,dot5:0},
   text:['Et à gauche de 1 ? Prends <i>x</i> = 0,5.','ln 0,5 est-il positif, négatif ou nul ?'],
   pari:{reveal:[{p:{q5:0,lnL:1},d:1600},{p:{dot5:1},d:600}],opts:[
-    {t:'Positif',fb:'Non : ln monte toujours (sa pente 1/<i>x</i> est positive) et vaut 0 en 1. Avant 1, sa courbe est donc sous l’axe : ln 0,5 est négatif.'},
+    {t:'Positif',fb:'ln monte toujours (sa pente 1/<i>x</i> est positive) et vaut 0 en 1. Avant 1, sa courbe est donc sous l’axe : ln 0,5 est négatif.'},
     {t:'Négatif',fb:'Oui : ln monte toujours (sa pente 1/<i>x</i> est positive) et vaut 0 en 1. Avant 1, sa courbe est donc sous l’axe.'},
     {t:'Nul',fb:'Seul ln 1 vaut 0. ln monte toujours : avant 1, sa courbe est sous l’axe, donc ln 0,5 est négatif.'}]}},
 {cle:'demi',beat:7,scene:'courbe',set:{cp:1,csx:1,csy:1,cLab:0},seq:[{p:{csx:2},d:2200,w:700},{p:{csy:.5},d:2200,w:300},{p:{cLab:1},d:600}],
@@ -909,11 +920,11 @@ const STEPS=[
     {t:'ln <i>a</i> × ln(1/<i>b</i>)',indice:'ln change-t-il un produit en produit, ou en somme ?',fb:'ln change un produit en somme, jamais en produit.'},
     {t:'ln <i>a</i> / ln <i>b</i>',indice:'La ligne écrite est un produit. Quelle règle s’applique ?',fb:'C’est l’erreur ln(<i>a</i>/<i>b</i>) = ln <i>a</i> / ln <i>b</i>.'}]}},
 {cle:'r-puissance',beat:8,scene:'bandes',set:{tit:'La puissance, sur les aires',sous:'8 = 2 × 2 × 2',r1:0,r2:0,br6:0,quot:0,r4:1,b3:0},
-  text:['Quatrième règle : la puissance. Un pari d’abord.',{t:'ln 8, c’est 3 ln 2 ou (ln 2)<sup>3</sup> ?',fort:true}],
+  text:['Quatrième règle : la puissance. Un pari d’abord.',{t:'À quoi est égal ln 8 ?',fort:true}],
   pari:{reveal:[{p:{b3:1},d:1400}],opts:[
     {t:'3 ln 2',fb:'C’est ça : 8 = 2 × 2 × 2, et ln change chaque × en + : ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes égales.'},
-    {t:'(ln 2)<sup>3</sup>',fb:'Non : (ln 2)<sup>3</sup> ≈ 0,33. Or 8 = 2 × 2 × 2, et ln change chaque × en + : ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes.'},
-    {t:'Ni l’un ni l’autre',fb:'8 = 2 × 2 × 2, et ln change chaque × en + : ln 8 = ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes égales.'}]}},
+    {t:'(ln 2)<sup>3</sup>',fb:'(ln 2)<sup>3</sup> ≈ 0,33. Or 8 = 2 × 2 × 2, et ln change chaque × en + : ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes.'},
+    {t:'2 ln 3',fb:'2 ln 3 = ln 3 + ln 3 = ln 9 : l’exposant et le nombre sont échangés. Ici 8 = 2 × 2 × 2, donc ln 8 = ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes.'}]}},
 {cle:'r-puissance2',beat:8,scene:'bandes',set:{r4:0,b3:1},
   text:['La règle, une ligne à la fois, pour tout [[relatif|entier relatif]] <i>n</i>.'],
   deriv:[
@@ -927,9 +938,9 @@ const STEPS=[
 {cle:'r-racine',beat:8,scene:'bandes',set:{b3:0,h4:1,tit:'La racine carrée, sur les aires',sous:'4 = 2 × 2, donc √4 = 2'},
   text:['Et la racine carrée ? ln <i>a</i> = ln(√<i>a</i> × √<i>a</i>) = 2 ln √<i>a</i>.',{t:'Sur la figure : ln 2 est la moitié de ln 4.',fort:true}],
   tex:[['\\ln\\sqrt{a} = \\dfrac{1}{2}\\ln a','ln √a = ½ ln a']]},
-{cle:'r-somme',beat:8,scene:'bandes',set:{tit:'Une somme, sur les aires',sous:'1 + 1 = 2',h4:0,b3:0,s12:0,z1:1},
+{cle:'r-somme',beat:8,scene:'bandes',set:{tit:'Une somme, sur les aires',sous:'1 + 1 = 2',h4:0,b3:0,s12:0,z1:0},
   text:['Une erreur fréquente des copies :',{t:'ln(1 + 1) = ln 1 + ln 1 = 0.',fort:true},'Où est l’erreur ?'],
-  pari:{label:'Réponds',reveal:[{p:{s12:1},d:900}],opts:[
+  pari:{label:'Réponds',reveal:[{p:{z1:1},d:500},{p:{s12:1},d:900}],opts:[
     {t:'ln(1 + 1) ≠ ln 1 + ln 1',ok:true,fb:'Oui : la règle vaut pour un produit, ln(1 × 1) = ln 1 + ln 1. Or 1 + 1 = 2, et ln 2 ≈ 0,69.'},
     {t:'ln 1 + ln 1 ≠ 0',indice:'ln 1, c’est l’aire de 1 à 1. Cette égalité-là est-elle fausse ?',fb:'ln 1 = 0, donc ln 1 + ln 1 = 0 : cette égalité-là est juste.'},
     {t:'Aucune : ln 2 = 0',indice:'ln 2, c’est l’aire de 1 à 2. Est-elle nulle ?',fb:'ln 2 est l’aire de 1 à 2 : environ 0,69, pas 0.'}]}},
@@ -949,7 +960,7 @@ const STEPS=[
     {t:'ln(<i>a</i> + <i>b</i>) = ln <i>a</i> + ln <i>b</i>',indice:'Quelle opération reliait les deux nombres de l’énigme, au départ ?',fb:'Les deux nombres étaient multipliés. Aucune règle n’existe pour ln(<i>a</i> + <i>b</i>).'}]}},
 
 /* ===== 9. au bac ===== */
-{cle:'bac',beat:9,scene:'bac',set:{f:0,dom:0,grp:0,cand:0,rej:0},seq:[{p:{f:1},d:1800,w:300}],
+{cle:'bac',beat:9,scene:'bac',set:{f:0,dom:0,grp:0,cand:0,rej:0,f2:0,tit:0},seq:[{p:{f:1},d:1800,w:300}],
   text:['Un exercice type du bac : résoudre dans ℝ l’équation'],
   tex:[['\\ln(x-1) + \\ln(x+1) = \\ln 3','ln(x − 1) + ln(x + 1) = ln 3']],
   pari:{label:'Premier geste ?',reveal:[{p:{dom:1},d:800}],opts:[
@@ -963,9 +974,9 @@ const STEPS=[
     {tex:'\\begin{aligned}&\\ln(x-1) + \\ln(x+1)\\\\&= \\ln\\big((x-1)(x+1)\\big)\\end{aligned}',alt:'ln(x − 1) + ln(x + 1) = ln((x − 1)(x + 1))',r:'Pour <i>x</i> > 1, les deux nombres sont positifs : la règle du produit s’applique.',p:{grp:1}},
     {tex:'\\ln(x^2 - 1) = \\ln 3 \\iff x^2 - 1 = 3',alt:'ln(x² − 1) = ln 3 ⇔ x² − 1 = 3',r:'(<i>x</i> − 1)(<i>x</i> + 1) = <i>x</i><sup>2</sup> − 1, puis ln <i>a</i> = ln <i>b</i> ⇔ <i>a</i> = <i>b</i>.'},
     {tex:'x^2 = 4 \\iff x = 2 \\ \\text{ou}\\ x = -2',alt:'x² = 4 ⇔ x = 2 ou x = −2',r:'Deux candidats. Sont-ils tous les deux solutions ?',p:{cand:1}}]},
-{cle:'bac-rejet',beat:9,scene:'bac',
+{cle:'bac-rejet',beat:9,scene:'bac',set:{f:0,dom:0,grp:0,cand:1,rej:0,tit:-1},
   text:['Deux candidats : 2 et −2.','Lesquels sont solutions de l’équation de départ ?'],
-  pari:{label:'Réponds',reveal:[{p:{rej:1},d:900}],opts:[
+  pari:{label:'Réponds',reveal:[{p:{tit:0,f:1},d:1200},{p:{dom:1,grp:1},d:700},{p:{rej:1},d:900}],opts:[
     {t:'2 seulement',ok:true,fb:'Oui : −2 n’est pas dans '+I1+', et ln(−2 − 1) = ln(−3) n’existe pas. Pour 2 : ln 1 + ln 3 = ln 3. S = {2}.'},
     {t:'2 et −2',indice:'Vérifie chaque candidat dans les conditions d’existence : est-il plus grand que 1 ?',fb:'−2 vérifie <i>x</i><sup>2</sup> = 4, mais pas <i>x</i> > 1 : ln(−3) n’existe pas. On le rejette.'},
     {t:'Aucun',indice:'Remplace <i>x</i> par 2 dans l’équation de départ : que vaut ln 1 + ln 3 ?',fb:'2 convient : ln 1 + ln 3 = 0 + ln 3 = ln 3. Seul −2 est rejeté.'}]}},
@@ -977,7 +988,7 @@ const STEPS=[
     'soit '+NW('<i>x</i><sup>2</sup> − 1 = 3')+', soit '+NW('<i>x</i><sup>2</sup> = 4')+' : '+NW('<i>x</i> = 2')+' ou '+NW('<i>x</i> = −2')+'.',
     'Or −2 ne vérifie pas '+NW('<i>x</i> > 1')+' : on le rejette.',
     '<b>S = {2}</b>'].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`},
-{cle:'bac-2',beat:9,scene:'bac',set:{f:0,dom:0,grp:0,cand:0,rej:0},sujet:'les conditions d’existence',
+{cle:'bac-2',beat:9,scene:'bac',set:{f:0,dom:0,grp:0,cand:0,rej:0,f2:0,tit:1},sujet:'les conditions d’existence',
   text:['À toi, sans modèle. Résous dans ℝ :'],
   tex:[['\\ln x + \\ln(x-2) = \\ln 3','ln x + ln(x − 2) = ln 3']],
   pari:{label:'Les conditions d’existence ?',opts:[
@@ -993,17 +1004,17 @@ const STEPS=[
     {t:'<i>x</i>(<i>x</i> − 2) = ln 3',indice:'On enlève ln des deux côtés, pas d’un seul.',fb:'On enlève ln des deux côtés : à droite il reste 3, pas ln 3.'}]}},
 {cle:'bac-erreur',beat:9,scene:'bac',sujet:'les conditions d’existence',
   text:['Deux candidats : 3 et −1. Une copie conclut « S = {−1 ; 3} ».','Où perd-elle le point ?'],
-  verifie:VF([['Elle n’a pas confronté les candidats à <i>x</i> > 2',true,'Oui : −1 ne vérifie pas <i>x</i> > 2, et ln(−1) n’existe pas. S = {3}.'],
+  verifie:{reveal:[{p:{tit:0,f2:1},d:1600}],...VF([['Elle n’a pas confronté les candidats à <i>x</i> > 2',true,'Oui : −1 ne vérifie pas <i>x</i> > 2, et ln(−1) n’existe pas. S = {3}.'],
     ['Elle s’est trompée en résolvant <i>x</i><sup>2</sup> − 2<i>x</i> − 3 = 0',false,'Les racines sont justes : 3 et −1 annulent <i>x</i><sup>2</sup> − 2<i>x</i> − 3. L’oubli est ailleurs : −1 ne vérifie pas <i>x</i> > 2.','Vérifie : 3² − 2 × 3 − 3, puis (−1)² + 2 − 3.'],
-    ['Elle n’avait pas le droit de regrouper ln <i>x</i> + ln(<i>x</i> − 2)',false,'Pour <i>x</i> > 2, les deux nombres sont positifs : regrouper est permis. L’oubli : −1 ne vérifie pas <i>x</i> > 2.','La règle du produit vaut pour deux nombres positifs. Est-ce le cas pour <i>x</i> > 2 ?']])},
+    ['Elle n’avait pas le droit de regrouper ln <i>x</i> + ln(<i>x</i> − 2)',false,'Pour <i>x</i> > 2, les deux nombres sont positifs : regrouper est permis. L’oubli : −1 ne vérifie pas <i>x</i> > 2.','La règle du produit vaut pour deux nombres positifs. Est-ce le cas pour <i>x</i> > 2 ?']])}},
 
 /* ===== 10. bilan ===== */
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},
-  text:['Trois pièges des copies, pour finir. Le premier : le signe.','Quel est le signe de ln 0,8 ?'],
+  text:['Trois pièges des copies, pour finir. Le premier : le signe.','Que dire de ln 0,8 ?'],
   pari:{label:'Réponds',reveal:[{p:{rv:1},d:900}],opts:[
-    {t:'Négatif',ok:true,fb:'Oui : 0,8 est entre 0 et 1, et sur '+I01+' la courbe de ln est sous l’axe (ln 0,8 ≈ −0,22).'},
-    {t:'Positif',indice:'Où est 0,8 par rapport à 1 ? De quel côté de 1 la courbe est-elle sous l’axe ?',fb:'Un ln n’est positif qu’au-delà de 1. 0,8 &lt; 1, donc ln 0,8 &lt; 0 (environ −0,22).'},
-    {t:'On ne peut pas savoir sans calculatrice',indice:'La courbe suffit : de quel côté de 1 est 0,8 ?',fb:'Pas besoin de calculatrice : 0 &lt; 0,8 &lt; 1, donc ln 0,8 &lt; 0.'}]}},
+    {t:'Il est négatif',ok:true,fb:'Oui : 0,8 est entre 0 et 1, et sur '+I01+' la courbe de ln est sous l’axe (ln 0,8 ≈ −0,22).'},
+    {t:'Il est positif',indice:'Où est 0,8 par rapport à 1 ? De quel côté de 1 la courbe est-elle sous l’axe ?',fb:'Un ln n’est positif qu’au-delà de 1. 0,8 &lt; 1, donc ln 0,8 &lt; 0 (environ −0,22).'},
+    {t:'Il n’existe pas',indice:'Pour quels <i>x</i> le nombre ln <i>x</i> existe-t-il ? 0,8 en fait-il partie ?',fb:'ln <i>x</i> existe pour tout <i>x</i> > 0, et 0,8 > 0. C’est ln 0,8 qui est négatif, pas 0,8 : ln 0,8 ≈ −0,22.'}]}},
 {cle:'q2',beat:10,scene:'quiz',set:{qi:1,rv:0},
   text:['Le deuxième : le domaine.','Pour quels <i>x</i> ln(3 − <i>x</i>) existe-t-il ?'],
   pari:{label:'Réponds',reveal:[{p:{rv:1},d:900}],opts:[
@@ -1105,7 +1116,8 @@ const CTL={
   e:{html:()=>`<div class="ctl"><label class="sl"><span><i>x</i> = <output id="ox"></output></span><input id="ex" type="range" min="1" max="4" step="0.001"></label></div><p class="ctl-note" id="efb"></p><button type="button" class="ctl-btn alt${S.eDispo&&!S.eFound&&!S.eMontre?'':' lg-cache'}" id="montre"${S.eMontre||S.eFound?' disabled hidden':''}>Montre-moi</button>`,
     init(){const sc=scenes.courbe,ex=$('#ex'),bt=$('#montre');
       const dispo=()=>{if(S.eFound||S.eMontre)return;S.eDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
-      const sync=()=>{if(!$('#ox'))return;/* « Montre-moi » glisse 1,4 s : l'élève a pu passer à l'étape suivante */const xe=sc.p.xe,A=integ(1,xe),hit=Math.abs(A-1)<.004;ex.value=xe;$('#ox').textContent=fr(xe,3);
+      // « Montre-moi » rappelle sync à la fin de son animation : l'élève a pu changer d'étape entre-temps
+      const sync=()=>{if(!$('#ox'))return;const xe=sc.p.xe,A=integ(1,xe),hit=Math.abs(A-1)<.004;ex.value=xe;$('#ox').textContent=fr(xe,3);
         if(hit&&!S.eFound&&!S.eMontre){S.eFound=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
         $('#efb').innerHTML=ty(S.eMontre?'Le voici : l’aire vaut 1 pour <b><i>x</i> ≈ 2,718</b>.':hit?'Tu l’as : l’aire vaut 1 pour <b><i>x</i> ≈ 2,718</b>.':`Aire de 1 à ${fr(xe)} : <b>${fr(A,3)}</b>. ${A<1?'Encore un peu plus loin.':'Trop loin : reviens un peu.'}`);};
       S.essai=()=>{if(S.eFound||S.eMontre)return;S.eEssais++;if(S.eEssais>=2)dispo();};
@@ -1122,7 +1134,7 @@ const CTL={
 let dragE=false;
 const svg=ctx.svg;
 const moveE=e=>{ctx.stop();const sc=scenes.courbe;sc.p.xe=clamp((svgPt(e).x-200)/104,1,4);sc.render();hooks.frame&&hooks.frame();};
-const surDown=e=>{const st=ctx.etape();if(!st||st.ctl!=='e')return;dragE=true;svg.setPointerCapture(e.pointerId);moveE(e);};
+const surDown=e=>{const st=ctx.etape();if(!st||st.ctl!=='e'||ctx.rep('e')==null)return;dragE=true;svg.setPointerCapture(e.pointerId);moveE(e);};
 const surMove=e=>{if(dragE)moveE(e);};
 const surUp=()=>{if(dragE){dragE=false;S.essai&&S.essai();}};
 svg.addEventListener('pointerdown',surDown);svg.addEventListener('pointermove',surMove);
