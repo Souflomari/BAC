@@ -69,8 +69,10 @@ export const LN_10 = LN(10);
 export const PTS_SF = [1, 2, 3].map((n) => ({ n, x: 2 ** n, y: n * Math.LN2 }));   // (2 ; 0,69), (4 ; 1,39), (8 ; 2,08)
 export const N_1000 = 1500;                                       // ln(2^1500) = 1500 ln 2
 export const LN2_1500 = N_1000 * Math.LN2;                        // ≈ 1 039,7
-export const LN_1001 = LN(1001);                                  // ≈ 6,9
-if (!(LN2_1500 > 1000 && LN_1001 < 1000)) throw new Error("ln-fonction : 2^1500 dépasse 1000, 1001 non");
+export const SEUIL = 1000;                                        // la hauteur demandée à `sans-fin`
+export const N_PIEGE = 1200;                                      // ln(2^1200) lu 1200 : ln 2 oublié
+export const LN2_PIEGE = N_PIEGE * Math.LN2;                      // ≈ 831,8
+if (!(LN2_1500 > SEUIL && LN2_PIEGE < SEUIL && N_PIEGE > SEUIL)) throw new Error("ln-fonction : 2^1500 dépasse 1000, 2^1200 non");
 export const LO_DEBUT = 0.6, LO_FIN = 0.03;                       // l'abscisse où la courbe de ln commence d'être tracée
 export const LN_LO_DEBUT = LN(LO_DEBUT);                          // −0,51 : rien sous y = −0,5
 if (!(LN_LO_DEBUT > -0.52 && LN_LO_DEBUT < -0.5)) throw new Error("ln-fonction : la courbe de départ s'arrête vers y = −0,5");
@@ -83,7 +85,8 @@ export const tauxLn = (h) => LN(1 + h) / h;                       // ln(1 + h)/h
 export const H_DEBUT = 1, H_FIN = 0.05;
 export const H_ROWS = [1, 0.5, 0.1, 0.05];
 export const tauxTxt = (h) => `*h* = ${fr(h, h >= 1 ? 0 : h >= 0.1 ? 1 : 2)} : ${fr(tauxLn(h), 3)}`;
-export const T_TROIS = { x: 0.05, lim: 3 };                       // ln(1 + 3x)/x en x = 0,05 : 2,79
+export const T_TROIS = { lim: 3 };                                // ln(1 + 3x)/x → 3
+export const X_SIGNE = 0.5;                                       // un x de ]0, 1[ pour essayer le signe de g′
 export const MERC_X = 0.1;
 export const MERC_PT = { x: 1 + MERC_X, y: LN(1 + MERC_X) };      // (1,1 ; 0,0953)
 export const MERC_LECT = `*x* = ${fr(MERC_X, 1)} : ln ${fr(1 + MERC_X, 1)} ≈ ${fr(MERC_PT.y, 3)}`;
@@ -136,7 +139,7 @@ export const B23 = { t: 0.04, tln: Math.sqrt(0.04) * LN(Math.sqrt(0.04)) };
 export const LOG = (x) => LN(x) / LN(10);
 export const LOG2 = LOG(2);                                       // 0,30103
 export const LOG_CALC = { m: 2, k: 5, val: 5 + LOG(2), lnVal: LN(2e5) };    // 5,30 et 12,21
-export const LOG_EQ = { a: 300, x: LOG(300), lnx: LN(300) };      // 2,48 et 5,70
+export const LOG_EQ = { a: 300, m: 3, k: 2, x: LOG(300), lnx: LN(300) };   // 300 = 3 × 10² ; 2,48 et 5,70
 if (Math.abs(LOG_CALC.val - 5.30103) > 1e-5 || Math.abs(LOG_EQ.x - 2.47712) > 1e-5) throw new Error("ln-fonction : log 2 ≈ 0,30103, log 300 ≈ 2,4771");
 
 /* ---------- 10. le bilan : trois copies fautives ---------- */

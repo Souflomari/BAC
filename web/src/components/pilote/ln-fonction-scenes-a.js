@@ -143,7 +143,7 @@ scene("course", {
       const x = 10 ** p.lx, ln = Math.log(x);
       xMax = Math.max(3.3, x * 1.1); yMax = xMax;
       X = (v) => X0 + (W * v) / xMax; Y = (v) => Y0 - (H * v) / yMax;
-      this.ti.set("ln *x* et *x*, dans la même fenêtre", x < 3.5 ? `la fenêtre va de 0 à ${fr(xMax, 1)}` : "ln *x* se colle à l’axe");
+      this.ti.set("ln *x* et *x*, dans la même fenêtre", x < 500 ? `la fenêtre va de 0 à ${fr(xMax, xMax < 10 ? 1 : 0)}` : "ln *x* se colle à l’axe");
       setFx(this.xl, "*x*"); setFx(this.yl, "");
       const nb = (v, s) => (v >= 1e5 ? puis(v) : T.etiq(v, s));
       this.ticks(this.gx, 0, xMax, false, X, Y, nb, 1.5, 3.6);
