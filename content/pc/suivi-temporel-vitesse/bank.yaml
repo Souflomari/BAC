@@ -579,7 +579,7 @@ entries:
 
       Pour étudier la cinétique de cette réaction, on introduit dans un ballon de volume constant $V = 1\ \text{L}$, une quantité de masse $m = 0{,}6\ \text{g}$ de poudre de Zinc $Zn_{(S)}$, et on y verse à l'instant $t_0 = 0$, un volume $V_a = 75\ \text{mL}$ de la solution aqueuse d'acide sulfurique de concentration en ions oxonium $[H_3O^+] = 0{,}4\ \text{mol.L}^{-1}$.
 
-      On mesure la pression $P$ à l'interieur du ballon, à chaque instant, à l'aide d'un capteur de presssion.
+      On mesure la pression $P$ à l'intérieur du ballon, à chaque instant, à l'aide d'un capteur de presssion.
     note_maison: |-
       **L'échelle verticale de la figure 1 est fausse.** Son palier, lu sur l'axe, vaut environ $740\ \text{hPa}$, alors que les données de l'énoncé imposent $\Delta P_{max} \approx 227\ \text{hPa}$. Le temps de demi-réaction n'en souffre pas : il se lit à mi-hauteur du palier, quelle que soit l'échelle. N'utilise donc jamais une valeur de $\Delta P$ lue sur cette courbe.
     questions:

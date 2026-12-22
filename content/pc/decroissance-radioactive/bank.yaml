@@ -1138,9 +1138,9 @@ entries:
         Non signalé à l'élève : le sujet ne l'ouvre pas, et la valeur
         obtenue reste la demi-vie totale correcte du nucléide.
     intro: |-
-      **Désintégration en chaine**
+      **Désintégration en chaîne**
 
-      *Suite à des désintégrations en chaine, un nucléide peut se transformer en d'autres jusqu'à obtention d'un nucléide stable, formant ainsi une famille radioactive.*
+      *Suite à des désintégrations en chaîne, un nucléide peut se transformer en d'autres jusqu'à obtention d'un nucléide stable, formant ainsi une famille radioactive.*
 
       Le diagramme ci-dessous donne quelques nucléides appartenant à une famille radioactive.
 
@@ -1180,7 +1180,7 @@ entries:
           **Le piège à nommer.** Voir $Z$ AUGMENTER alors que la particule émise est négative surprend, et pousse beaucoup d'élèves à répondre $\beta^+$. C'est exactement l'inverse : en $\beta^-$ un neutron du noyau se transforme en proton, donc $Z$ monte d'une unité pendant que la charge $-1$ s'en va avec l'électron — le total reste bien $+82$. Ne devine jamais le type d'après le signe du nom : refais les deux conservations, comme ci-dessus.
       - id: q1-2
         stem: |-
-          **1-2-** (0,25 pt) Reconnaitre le nucléide $^{A}_{Z}\text{X}$.
+          **1-2-** (0,25 pt) Reconnaître le nucléide $^{A}_{Z}\text{X}$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Reconnaître un nucléide, c'est donner son couple $(Z\,;\,A)$ puis LIRE son nom dans $Z$ — car c'est le numéro atomique, et lui seul, qui désigne l'élément chimique (chapitre 2). Le point $^{A}_{Z}\text{X}$ étant placé sur le diagramme, ses deux coordonnées se lisent directement sur les axes ; la flèche (3) permet ensuite de contrôler cette lecture par le calcul.
 

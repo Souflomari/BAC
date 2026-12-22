@@ -760,11 +760,11 @@ entries:
     intro: |-
       **3- Sélection et démodulation d'une onde modulée en amplitude**
 
-      On utilise une chaine électronique simplifiée représentée sur la figure 4 pour sélectionner et démoduler une onde électromagnétique modulée en amplitude.
+      On utilise une chaîne électronique simplifiée représentée sur la figure 4 pour sélectionner et démoduler une onde électromagnétique modulée en amplitude.
 
       [[figure:2025-n-x3-figure-4]]
 
-      Dans cette chaine on utilise une diode $D$ considérée idéale, la bobine $(b)$ (supposée aussi idéale) et le condensateur de capacité $C_0$ précédemment utilisé.
+      Dans cette chaîne on utilise une diode $D$ considérée idéale, la bobine $(b)$ (supposée aussi idéale) et le condensateur de capacité $C_0$ précédemment utilisé.
     note_maison: |-
       **Le condensateur « précédemment utilisé ».** Sa capacité, $C_0 = 1\ \mu\text{F}$, a été établie dans la partie 1 du même exercice (charge d'un condensateur par un générateur de courant) : la question 3-3 s'en sert sans la rappeler.
     questions:
@@ -1047,7 +1047,7 @@ entries:
     intro: |-
       Les conducteurs ohmiques, les condensateurs et les bobines sont utilisés dans le montage de différents appareils électroniques
 
-      On étudie dans cet exercice quelques dipôles utilisés pour réaliser une radio simple AM permettant de capter une chaine radio de fréquence $f$.
+      On étudie dans cet exercice quelques dipôles utilisés pour réaliser une radio simple AM permettant de capter une chaîne radio de fréquence $f$.
 
       **Deuxième partie : Réalisation d'une radio AM simple**
 
@@ -1104,7 +1104,7 @@ entries:
   # les deux parties de cet exercice (Figure 4 et Figure 5, pas Figure 1 et
   # Figure 2) — reproduit tel quel, conforme au sujet.
   - id: bk-2015-n-x3b
-    title: "Etude de la modulation d'amplitude"
+    title: "Étude de la modulation d'amplitude"
     source:
       year: 2015
       session: normale
@@ -1143,7 +1143,7 @@ entries:
         coquilles du sujet officiel reproduites telles quelles : « l'aides », « électromagnétique »
         (sans le pluriel), « Parmis », « adoptées », « expresions ».
     intro: |-
-      **Deuxième partie (02 points) : Etude de la modulation d'amplitude**
+      **Deuxième partie (02 points) : Étude de la modulation d'amplitude**
 
       La transmission d'informations sur de grandes distances à l'aides d'ondes électromagnétique, nécessite la modulation d'amplitude. Parmis les composants adoptées dans cette opération : le circuit multiplieur.
 
@@ -1488,7 +1488,7 @@ entries:
     # de langue française, pas d'un intermédiaire prive. Voir
     # docs/sujets/_incoming/pc-2012-r.md, F5 / V.7.
     intro: |-
-      Les condensateurs et les bobines jouent un role très important dans la transmission et la reception d'ondes électromagnétiques.
+      Les condensateurs et les bobines jouent un rôle très important dans la transmission et la reception d'ondes électromagnétiques.
 
       Le but de cet exercice est l'étude du circuit idéal LC et à la réception et démodulation d'une ondes modulée en amplitude.
 
@@ -1601,7 +1601,7 @@ entries:
         # Voir docs/sujets/_incoming/pc-2012-r.md, F1 / D1 / V.6 / V.15 /
         # V.16, et la NOTE ÉDITORIALE en tête de cette entrée.
         stem: |-
-          **2-** (0,5 pt) Les deux parties 1 et 2, permettent la démodulation du signal recu. Quel est le rôle de chacune des deux parties dans la démodulation ?
+          **2-** (0,5 pt) Les deux parties 1 et 2, permettent la démodulation du signal reçu. Quel est le rôle de chacune des deux parties dans la démodulation ?
         reasoning: |-
           **La réponse porte sur les parties 2 et 3** — pas sur les parties 1 et 2 (voir la note). Démoduler, c'est retrouver le signal informatif à partir de l'onde reçue, et cela se fait en **deux étapes successives**, une par partie (chapitre 5).
 

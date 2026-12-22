@@ -229,7 +229,7 @@ entries:
         ce que la vérification a mesuré sur l'image et sur la couche texte
         du PDF.
     intro: |-
-      **Etude d'une fonction numérique, calcul intégral et suites numériques**
+      **Étude d'une fonction numérique, calcul intégral et suites numériques**
 
       **I)** Soit $g$ la fonction numérique définie sur $\mathbb{R}$ par :
 
@@ -335,7 +335,7 @@ entries:
             note: "On divise chaque terme de f(x) par x ; x carré moins x sur x se simplifie en x moins 1."
           - math: '\lim_{x\to-\infty}(x-1) = -\infty \qquad \lim_{x\to-\infty} e^{-x} = \lim_{X\to+\infty} e^{X} = +\infty \quad (X=-x,\ \text{chapitre 5 de Fonction exponentielle})'
             note: "x moins 1 part vers moins l'infini ; e puissance moins x, avec X = moins x, redonne directement la première limite du chapitre 5."
-          - math: '\lim_{x\to-\infty} (x-1)e^{-x} = -\infty \quad (\text{produit de deux limites infinies, jamais indetermine}) \ \Longrightarrow\ \lim_{x\to-\infty}\dfrac{f(x)}{x} = -\infty'
+          - math: '\lim_{x\to-\infty} (x-1)e^{-x} = -\infty \quad (\text{produit de deux limites infinies, jamais indéterminé}) \ \Longrightarrow\ \lim_{x\to-\infty}\dfrac{f(x)}{x} = -\infty'
             note: "Un produit de deux quantités infinies se lit par la règle des signes : négatif fois positif donne moins l'infini, sans indétermination."
           - math: '\lim_{x\to-\infty}\dfrac{f(x)}{x} = -\infty \ (\text{limite infinie}) \ \Longrightarrow\ (C) \text{ admet une branche parabolique de direction } (Oy) \text{ en } -\infty'
             note: "Rapport infini, pas une valeur finie : la courbe ne rejoint aucune droite oblique, elle s'écrase contre la direction verticale."
@@ -522,7 +522,7 @@ entries:
         steps:
           - math: 'u_{n+1}-u_{n} = f(u_{n})-u_{n}'
             note: "Par définition de la suite, u_n+1 vaut f(u_n)."
-          - math: 'f(u_{n})-u_{n} \text{ a le même signe que } u_{n}^{2}-u_{n} = u_{n}(u_{n}-1) \quad (\text{question II-2a, appliquee en } x=u_n)'
+          - math: 'f(u_{n})-u_{n} \text{ a le même signe que } u_{n}^{2}-u_{n} = u_{n}(u_{n}-1) \quad (\text{question II-2a, appliquée en } x=u_n)'
             note: "Résultat général de la question 2a, réutilisé ici en remplaçant x par u_n."
           - math: '0 \le u_{n} \le 1 \quad (\text{question III-1}) \ \Longrightarrow\ u_{n} \ge 0 \text{ et } u_{n}-1 \le 0 \ \Longrightarrow\ u_{n}(u_{n}-1) \le 0'
             note: "Sur [0,1], un facteur positif ou nul fois un facteur négatif ou nul donne un produit négatif ou nul."

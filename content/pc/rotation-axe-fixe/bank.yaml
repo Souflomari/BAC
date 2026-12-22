@@ -580,7 +580,7 @@ entries:
             note: "Équation différentielle du mouvement : celle d'un oscillateur harmonique, de pulsation propre au carré 3g/2l."
       - id: q2
         stem: |-
-          **1-2-** (1 pt) Préciser la nature du mouvement du pendule pesant, et écrire son équation horaire $\theta(t)$ en fonction de $t$, $\theta_m$ et la periode propre $T_0$.
+          **1-2-** (1 pt) Préciser la nature du mouvement du pendule pesant, et écrire son équation horaire $\theta(t)$ en fonction de $t$, $\theta_m$ et la période propre $T_0$.
         reasoning: |-
           **La nature du mouvement se lit sur la forme de l'équation, pas sur le dessin.** L'équation de la question 1-1 est $\ddot\theta + \omega_0^2\theta = 0$ avec $\omega_0^2 = \dfrac{3g}{2\ell}$ : c'est la signature d'un **oscillateur harmonique**. Le mouvement est donc un **mouvement de rotation oscillatoire sinusoïdal**, de pulsation propre $\omega_0 = \sqrt{\dfrac{3g}{2\ell}}$ — et il est *isochrone*, c'est-à-dire que sa période ne dépend pas de l'amplitude $\theta_m$ (tant que celle-ci reste petite). C'est précisément la propriété qui a permis à Huygens d'en faire une horloge.
 

@@ -246,9 +246,9 @@ entries:
         reasoning: |-
           $E_l$ seule ne compare rien entre deux noyaux de tailles différentes (chapitre 4) : le tritium a $3$ nucléons, le deutérium seulement $2$, donc comparer $8{,}475$ à $2{,}366$ directement ne dirait rien de leur stabilité relative — il faut diviser chacune par son propre $A$ pour obtenir l'énergie de liaison par nucléon, la seule grandeur qui compare honnêtement. Une fois cette division faite, le tritium l'emporte nettement sur le deutérium : l'affirmation est vraie.
         steps:
-          - math: '\dfrac{E_\ell(^{3}_{1}\text{H})}{A} = \dfrac{8{,}475}{3} \approx 2{,}83\ \text{MeV/nucleon}'
+          - math: '\dfrac{E_\ell(^{3}_{1}\text{H})}{A} = \dfrac{8{,}475}{3} \approx 2{,}83\ \text{MeV/nucléon}'
             note: "Énergie de liaison PAR NUCLÉON du tritium (chapitre 4) ; A = 3."
-          - math: '\dfrac{E_\ell(^{2}_{1}\text{H})}{A} = \dfrac{2{,}366}{2} \approx 1{,}18\ \text{MeV/nucleon}'
+          - math: '\dfrac{E_\ell(^{2}_{1}\text{H})}{A} = \dfrac{2{,}366}{2} \approx 1{,}18\ \text{MeV/nucléon}'
             note: "Énergie de liaison par nucléon du deutérium ; A = 2."
           - math: '2{,}83 > 1{,}18'
             note: "Le tritium est mieux lié par nucléon que le deutérium."
@@ -384,7 +384,7 @@ entries:
             note: "Toujours positif : le noyau assemblé est plus léger que ses morceaux."
           - math: 'E_l(U) = 1{,}93381\times931{,}5 \approx 1801{,}3\ \text{MeV}'
             note: "1 u vaut 931,5 MeV.c-2 (donnée de l'énoncé) : simple multiplication."
-          - math: '\frac{E_l}{A}(U) = \frac{1801{,}3}{238} \approx \boxed{7{,}57\ \text{MeV/nucleon}}'
+          - math: '\frac{E_l}{A}(U) = \frac{1801{,}3}{238} \approx \boxed{7{,}57\ \text{MeV/nucléon}}'
             note: "Énergie de liaison PAR NUCLÉON (chapitre 4), seule grandeur qui compare deux noyaux de A différents."
           - math: '7{,}87 > 7{,}57 \implies \boxed{\text{Pb-206 plus stable que U-238}}'
             note: "Comparaison à la donnée de l'énoncé pour le Plomb 206 ; plus El/A est grand, plus le noyau est stable (chapitre 4)."

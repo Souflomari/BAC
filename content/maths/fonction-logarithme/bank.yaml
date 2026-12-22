@@ -403,7 +403,7 @@ entries:
         éditoriale en tête de fichier. Recoupe aussi `calcul-integral` (Q6,
         IPP) et `suites-numeriques` (deuxième partie).
     intro: |-
-      **Etude d'une fonction numérique, calcul intégral et suites numériques**
+      **Étude d'une fonction numérique, calcul intégral et suites numériques**
 
       **Première partie :**
 
@@ -600,7 +600,7 @@ entries:
         reasoning: |-
           $(u_n)$ est croissante (question précédente) et majorée par $e$ (question sur l'encadrement) : le théorème de convergence monotone (chapitre « Suites numériques ») conclut directement.
         steps:
-          - math: '(u_n) \text{ croissante et majoree par } e \implies (u_n) \text{ converge}'
+          - math: '(u_n) \text{ croissante et majorée par } e \implies (u_n) \text{ converge}'
             note: "Théorème de la convergence monotone."
       - id: q19
         stem: |-
@@ -637,7 +637,7 @@ entries:
         $(C_g)$, agent-vérificateur-adversarial, 2026-07-12). Recoupe aussi
         `calcul-integral` (Q6, IPP) et `suites-numeriques` (Q7).
     intro: |-
-      **Etude de fonctions numériques, calcul intégral et suites numériques**
+      **Étude de fonctions numériques, calcul intégral et suites numériques**
 
       On considère la fonction numérique $f$ définie sur $]0,+\infty[$ par $f(x) = 2 - \dfrac{2}{x} + (1 - \ln x)^2$
 
@@ -834,7 +834,7 @@ entries:
         reasoning: |-
           $(u_n)$ est croissante (question précédente) et majorée par $1$ (question sur l'encadrement) : elle converge, vers une limite $\ell$ avec $\ell\le1$ (passage à la limite dans $u_n<1$) et $\ell\ge u_0>\alpha$ (suite croissante à partir de $u_0$). Comme $f$ est continue et $u_{n+1}=f(u_n)$, $\ell$ vérifie $\ell=f(\ell)$, c'est-à-dire $g(\ell)=0$. Les seuls zéros de $g$ sur $]0,+\infty[$ sont $\alpha$ et $1$ (donnés) ; comme $\ell>\alpha$, il reste $\ell=1$.
         steps:
-          - math: '(u_n) \text{ croissante et majoree par } 1 \implies (u_n) \text{ converge vers } \ell, \quad \ell>\alpha, \ \ell\le1'
+          - math: '(u_n) \text{ croissante et majorée par } 1 \implies (u_n) \text{ converge vers } \ell, \quad \ell>\alpha, \ \ell\le1'
             note: "Théorème de la convergence monotone ; u_0 > alpha et suite croissante donnent la limite > alpha."
           - math: '\ell=f(\ell) \iff g(\ell)=0 \iff \ell=\alpha \text{ ou } \ell=1'
             note: "Les seuls zéros de g sont alpha et 1 (donnés dans l'énoncé)."
@@ -877,7 +877,7 @@ entries:
         leçon r-bac/r-variation (exercises.yaml), qui transcrit le sujet
         2019, différent de celui-ci.
     intro: |-
-      **Etude de fonctions numériques et calcul intégral**
+      **Étude de fonctions numériques et calcul intégral**
 
       Soit la fonction $f$ définie sur $[0, +\infty[$ par : $f(0) = 0$ et $f(x) = 2x\ln x - 2x$ si $x > 0$
 
@@ -1030,7 +1030,7 @@ entries:
             note: "Continuité et stricte croissance héritées de f."
           - math: 'g(1) = f(1) = -2 \quad (\text{question 11}), \qquad \lim_{x\to+\infty} g(x) = \lim_{x\to+\infty} f(x) = +\infty \quad (\text{question 2})'
             note: "Images des bornes de l'intervalle de départ."
-          - math: 'g \text{ realise une bijection de } [1,+\infty[ \text{ sur } J = [-2,+\infty['
+          - math: 'g \text{ réalise une bijection de } [1,+\infty[ \text{ sur } J = [-2,+\infty['
             note: "Corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie), hors socle de cette leçon."
       - id: q14
         stem: |-
@@ -1041,7 +1041,7 @@ entries:
         stem: |-
           On considère la fonction $h$ définie sur $\mathbb{R}$ par $\begin{cases} h(x) = x^3 + 3x & ;\ x \le 0 \\ h(x) = 2x\ln x - 2x & ;\ x > 0 \end{cases}$
 
-          **(0,5 pt)** Etudier la continuité de $h$ au point $0$
+          **(0,5 pt)** Étudier la continuité de $h$ au point $0$
         reasoning: |-
           On calcule les deux limites latérales et on les compare à $h(0)$. À gauche, $h$ est le polynôme $x^3+3x$, continu partout, donc $\displaystyle\lim_{x\to0^-}h(x)=0=h(0)$. À droite, $h(x)=f(x)$ pour $x>0$ : c'est exactement le calcul de la question 1, qui donnait $\displaystyle\lim_{x\to0^+}f(x)=0$. Les deux limites latérales coïncident avec $h(0)=0$ : $h$ est continue en $0$.
         steps:
@@ -1053,7 +1053,7 @@ entries:
             note: "Limites à gauche et à droite égales à h(0)."
       - id: q16
         stem: |-
-          **(0,5 pt)** Etudier la dérivabilité de la fonction $h$ à gauche au point $0$ puis interpréter géométriquement le résultat.
+          **(0,5 pt)** Étudier la dérivabilité de la fonction $h$ à gauche au point $0$ puis interpréter géométriquement le résultat.
         reasoning: |-
           On calcule la limite à gauche du taux d'accroissement de $h$ en $0$ : $\dfrac{h(x)-h(0)}{x-0}=\dfrac{x^3+3x}{x}=x^2+3$ pour $x\ne0$ (on simplifie par $x$). Cette expression a une limite finie, $3$, quand $x\to0^-$ : $h$ est dérivable à gauche en $0$. Géométriquement, $(C_h)$ admet au point $(0,0)$ une demi-tangente à gauche de coefficient directeur $3$.
         steps:
@@ -1061,7 +1061,7 @@ entries:
             note: "Taux d'accroissement, simplification par x."
           - math: '\lim_{x\to0^-} (x^2+3) = 3'
             note: "Limite finie : h dérivable à gauche en 0."
-          - math: '\text{Interpretation\,: } (C_h) \text{ admet en } (0,0) \text{ une demi-tangente à gauche de coefficient directeur } 3'
+          - math: '\text{Interprétation\,: } (C_h) \text{ admet en } (0,0) \text{ une demi-tangente à gauche de coefficient directeur } 3'
             note: "Interprétation géométrique de la dérivabilité à gauche."
       - id: q17
         stem: |-
@@ -1124,7 +1124,7 @@ entries:
         sommet de leçon r-bac/r-variation (exercises.yaml), qui transcrit
         le sujet 2019, différent de celui-ci.
     intro: |-
-      **Etude de fonctions numériques et calcul intégral**
+      **Étude de fonctions numériques et calcul intégral**
 
       **Partie I :** On considère les deux fonctions $u$ et $v$ définies sur $\mathbb{R}$ par : $u(x) = e^x$ et $v(x) = x$
     note_maison: |-
@@ -1220,7 +1220,7 @@ entries:
         steps:
           - math: '\dfrac{f(x)}{x} = 1+\dfrac1x-\dfrac{\ln(-x)}{x}-\dfrac1x\ln\left(1-\dfrac{1}{xe^{-x}}\right) \quad (x<0)'
             note: "On divise par x la forme de la question précédente."
-          - math: 'X=-x\to+\infty,\quad \dfrac{\ln(-x)}{x} = \dfrac{\ln X}{-X} = -\dfrac{\ln X}{X} \to 0 \quad (\text{croissances comparees, chapitre 5})'
+          - math: 'X=-x\to+\infty,\quad \dfrac{\ln(-x)}{x} = \dfrac{\ln X}{-X} = -\dfrac{\ln X}{X} \to 0 \quad (\text{croissances comparées, chapitre 5})'
             note: "Même limite de référence que le chapitre 5, avec le changement de variable X=-x."
           - math: 'xe^{-x} = -Xe^{X} \to -\infty \implies \dfrac{1}{xe^{-x}} \to 0 \implies \ln\left(1-\dfrac{1}{xe^{-x}}\right) \to \ln(1) = 0'
             note: "L'exponentielle écrase X (hors socle) ; continuité de ln en 1 (chapitres 2 et 6)."
@@ -1242,7 +1242,7 @@ entries:
             note: "Simplification du numérateur : les e^x s'annulent."
       - id: q11
         stem: |-
-          **(0,5 pt)** Etudier le signe de la fonction dérivée de $f$, puis déduire le tableau de variations de $f$ sur $\mathbb{R}$
+          **(0,5 pt)** Étudier le signe de la fonction dérivée de $f$, puis déduire le tableau de variations de $f$ sur $\mathbb{R}$
         reasoning: |-
           Le dénominateur $e^x-x$ est strictement positif pour tout $x$ (Partie I), donc ne compte pas dans le signe : le signe de $f'(x)$ est celui de $1-x$, positif avant $1$, nul en $1$, négatif après. $f$ croît donc sur $]-\infty,1]$ puis décroît sur $[1,+\infty[$, avec un maximum en $x=1$ valant $f(1)=1+1-\ln(e-1)=2-\ln(e-1)$. On complète avec les deux limites déjà établies : $-\infty$ en $-\infty$ (question 7) et $1$ en $+\infty$ (question 6, asymptote).
         steps:
@@ -1292,7 +1292,7 @@ entries:
         steps:
           - math: 'f(x)=x \iff x+1-\ln(e^x-x)=x \iff \ln(e^x-x)=1'
             note: "On isole le terme en ln."
-          - math: '\ln(e^x-x) = 1 = \ln(e) \iff e^x-x=e \quad (\text{injectivite de ln, chapitres 2 et 7}; \ \ln(e)=1 \text{ par définition, chapitre 6})'
+          - math: '\ln(e^x-x) = 1 = \ln(e) \iff e^x-x=e \quad (\text{injectivité de ln, chapitres 2 et 7}; \ \ln(e)=1 \text{ par définition, chapitre 6})'
             note: "Équation résolue par injectivité, comme au chapitre 7."
           - math: 'f(\alpha)=\alpha,\ f(\beta)=\beta \implies e^{\alpha}-\alpha = e \quad \text{et} \quad e^{\beta}-\beta = e'
             note: "Alpha et beta sont les deux solutions données par la question précédente."
@@ -1310,7 +1310,7 @@ entries:
             note: "Continuité et stricte monotonie héritées de f."
           - math: '\lim_{x\to-\infty} g(x) = -\infty \ (\text{question 7}), \qquad g(1) = f(1) = 2-\ln(e-1) \ (\text{question 11})'
             note: "Images des bornes de l'intervalle I."
-          - math: 'g \text{ realise une bijection de } I \text{ sur } J = \left]-\infty,\, 2-\ln(e-1)\right]'
+          - math: 'g \text{ réalise une bijection de } I \text{ sur } J = \left]-\infty,\, 2-\ln(e-1)\right]'
             note: "Corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie), hors socle de cette leçon."
       - id: q16
         stem: |-
@@ -2878,7 +2878,7 @@ entries:
             note: "Limite de référence du chapitre, pas un emprunt : le chapitre 5 de « Fonction logarithme »."
           - math: '\lim_{x\to+\infty} e^{-x} = 0 \quad (\text{fonction exponentielle})'
             note: "e puissance moins x est l'inverse de e puissance x, qui tend vers plus l'infini."
-          - math: '\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} g(x)\,e^{-x} = 0\times 0 = 0 \quad (\text{aucune indetermination})'
+          - math: '\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} g(x)\,e^{-x} = 0\times 0 = 0 \quad (\text{aucune indétermination})'
             note: "Produit de deux facteurs tendant chacun vers 0 : résultat direct, pas de forme 0 fois l'infini."
           - math: '(C) \text{ admet la droite } y=0 \text{ pour asymptote horizontale en } +\infty'
             note: "Limite finie (0) en plus l'infini : lecture graphique directe."
@@ -2906,7 +2906,7 @@ entries:
         steps:
           - math: '\frac{2}{2+x} \le g(x) \le \frac12\cdot\frac{x+2}{1+x} \ \xrightarrow[x\to 0^+]{} \ 1 \le \lim g(x) \le 1 \ \Longrightarrow\ \lim_{x\to 0^+} g(x) = 1'
             note: "Même encadrement qu'à la question I-2, gendarmes en 0."
-          - math: '\lim_{x\to 0^+} e^{-x} = e^{0} = 1 \quad (\text{continuite de exp en 0})'
+          - math: '\lim_{x\to 0^+} e^{-x} = e^{0} = 1 \quad (\text{continuité de exp en 0})'
             note: "Fonction exponentielle continue partout, en particulier en 0."
           - math: '\lim_{x\to 0^+} f(x) = 1\times 1 = 1 = f(0) \ \Longrightarrow\ f \text{ continue à droite en } 0'
             note: "Produit de deux limites finies, aucune indétermination."
@@ -3219,7 +3219,7 @@ entries:
             note: "R plus inclut 0 : c'est pourquoi le glyphe cassé a été adjugé R plus et non R plus étoile."
           - math: '\text{Hérédité\,: } u_n \ge 0 \ \Longrightarrow\ f(u_n) > 0 \ \Longrightarrow\ u_{n+1} = \frac13 f(u_n) > 0 \ge 0'
             note: "u_n dans le domaine de f (positif), donc f(u_n) strictement positif par le fait préalable."
-          - math: '\boxed{\forall n \in \mathbb{N}\ ;\ u_n \ge 0} \quad (\text{recurrence, initialisation + hérédité})'
+          - math: '\boxed{\forall n \in \mathbb{N}\ ;\ u_n \ge 0} \quad (\text{récurrence, initialisation + hérédité})'
             note: "Principe de récurrence : les deux étapes établies séparément suffisent pour tout rang n."
       - id: q9b
         stem: |-
@@ -3297,7 +3297,7 @@ entries:
             note: "Ce qu'on suppose connu, à un rang n fixé quelconque."
           - math: '|u_{n+1}-\alpha| \le \frac12|u_n-\alpha| \ (\text{question 2-b}) \ \le\ \frac12\cdot\frac{1}{2^n}|\beta-\alpha| \ (\text{HR}) \ =\ \frac{1}{2^{n+1}}|\beta-\alpha|'
             note: "Hérédité : question 2-b d'abord, puis HR appliquée au terme qui en résulte."
-          - math: '\boxed{\forall n \in \mathbb{N}\ ;\ |u_n-\alpha| \le \frac{1}{2^n}|\beta-\alpha|} \quad (\text{recurrence complete})'
+          - math: '\boxed{\forall n \in \mathbb{N}\ ;\ |u_n-\alpha| \le \frac{1}{2^n}|\beta-\alpha|} \quad (\text{récurrence complète})'
             note: "Initialisation (avec égalité) et hérédité établies séparément : la récurrence est complète."
       - id: q9d
         stem: |-
@@ -3893,7 +3893,7 @@ entries:
 
           **Le piège nommé de cette question.** Oublier de vérifier $a_n\ge1$ avant d'appliquer le TAF sur $]1,+\infty[$, l'intervalle où la formule de $f'$ (question 5-c/d) est établie — sans ce préalable, rien ne garantit que le TAF s'applique dans le bon domaine.
         steps:
-          - math: '\text{Recurrence\,: } a_0\ge1, \quad a_n\ge1 \implies f(a_n)\ge0 \implies a_{n+1}=1+f(a_n)\ge1'
+          - math: '\text{Récurrence\,: } a_0\ge1, \quad a_n\ge1 \implies f(a_n)\ge0 \implies a_{n+1}=1+f(a_n)\ge1'
             note: "Préalable : a_n reste dans le domaine [1, plus infini[ de f pour tout n."
           - math: '\varphi(x)=1+f(x), \qquad \varphi(a) = 1+f(a) = a \quad (\text{question 7\,: } f(a)=a-1)'
             note: "a est le point fixe de phi : c'est ce qui relie la question 7 à celle-ci."
@@ -3933,7 +3933,7 @@ entries:
             note: "Ce qu'on suppose connu, à un rang n fixé quelconque."
           - math: '|a_{n+1}-a| \le \dfrac12|a_n-a| \ (\text{question 8-a}) \ \le\ \dfrac12\times\left(\dfrac12\right)^n|a_0-a| \ (\text{HR}) \ = \left(\dfrac12\right)^{n+1}|a_0-a|'
             note: "Hérédité : question 8-a d'abord, puis HR appliquée au terme qui en résulte."
-          - math: '\boxed{\forall n\in\mathbb{N}\ ,\ |a_n-a| \le \left(\dfrac12\right)^n|a_0-a|} \quad (\text{recurrence complete})'
+          - math: '\boxed{\forall n\in\mathbb{N}\ ,\ |a_n-a| \le \left(\dfrac12\right)^n|a_0-a|} \quad (\text{récurrence complète})'
             note: "Initialisation et hérédité établies séparément : la récurrence est complète."
       - id: q8c
         stem: |-
@@ -4143,7 +4143,7 @@ entries:
 
           **Le piège nommé de cette question.** Essayer de calculer $\lim_{x\to0^+}\dfrac{x-\ln(1+x)}{x^2}$ directement par un développement limité de $\ln(1+x)$ — hors programme au bac marocain. L'encadrement de la Partie A, une fois divisé par $x^2$, fait exactement ce travail sans jamais l'invoquer.
         steps:
-          - math: '\dfrac{x^2}{2}-\dfrac{x^3}{3} \le x-\ln(1+x) \le \dfrac{x^2}{2}-\dfrac{x^3}{3}+\dfrac{x^4}{4} \quad (\text{Partie A, question 2, reecrite})'
+          - math: '\dfrac{x^2}{2}-\dfrac{x^3}{3} \le x-\ln(1+x) \le \dfrac{x^2}{2}-\dfrac{x^3}{3}+\dfrac{x^4}{4} \quad (\text{Partie A, question 2, réécrite})'
             note: "Réécriture de l'encadrement de la Partie A autour du numérateur de f."
           - math: '\dfrac12-\dfrac{x}{3} \le f(x) \le \dfrac12-\dfrac{x}{3}+\dfrac{x^2}{4} \quad (x>0)'
             note: "Division par x carré, strictement positif : le sens des inégalités est conservé."
@@ -4737,7 +4737,7 @@ entries:
         steps:
           - math: 'S_n = \sum_{k=0}^{n-1} \Delta_k \ge 0 \quad (\text{somme de termes positifs ou nuls, question 1-a})'
             note: "Borne inférieure : chaque terme de la somme est positif ou nul."
-          - math: 'S_n \le \sum_{k=0}^{n-1}\bigl(f(k)-f(k+1)\bigr) = f(0)-f(n) \quad (\text{telescopage})'
+          - math: 'S_n \le \sum_{k=0}^{n-1}\bigl(f(k)-f(k+1)\bigr) = f(0)-f(n) \quad (\text{télescopage})'
             note: "Somme de l'encadrement, les termes intermédiaires s'annulent deux à deux."
           - math: 'f(n) \ge 0 \implies f(0)-f(n) \le f(0) = \dfrac12 \implies \boxed{0 \le S_n \le \dfrac12}'
             note: "f reste positive, donc l'écart télescopé est majoré par f(0)."

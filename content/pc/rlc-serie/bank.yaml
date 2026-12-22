@@ -2005,7 +2005,7 @@ entries:
     questions:
       - id: q1
         stem: |-
-          **1-** (0,5 pt) Etablir l'équation différentielle verifiée par la charge $q(t)$ du condensateur.
+          **1-** (0,5 pt) Établir l'équation différentielle verifiée par la charge $q(t)$ du condensateur.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Même méthode qu'au chapitre 6 — loi des mailles, chaque tension ramenée à $q$ — mais ce montage-ci n'a PAS de conducteur ohmique séparé (figure 3) : la seule résistance de la maille est celle, interne, de la bobine, $r$. Le coefficient d'amortissement de l'équation du chapitre 6 s'écrit donc avec $r$ à la place de $R$.
 
@@ -2027,7 +2027,7 @@ entries:
             note: "Équation du chapitre 6, avec r à la place de R : seule résistance de cette maille, celle interne de la bobine."
       - id: q2
         stem: |-
-          **2-** (0,25 pt) Preciser, parmi les courbes $(a)$ et $(b)$, celle correspondante à l'énergie emmagasinée dans la bobine.
+          **2-** (0,25 pt) Préciser, parmi les courbes $(a)$ et $(b)$, celle correspondante à l'énergie emmagasinée dans la bobine.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Pas un calcul : une lecture, mais une lecture qui s'appuie sur une donnée de l'énoncé qu'il faut réactiver au bon moment — « condensateur totalement chargé » à l'instant pris comme origine des temps.
 
@@ -2042,7 +2042,7 @@ entries:
         stem: |-
           **3-** On désigne par $E_T$, l'énergie électrique totale emmagasinée dans le circuit à un instant $t$, et elle représente la somme de l'énérgie emmagasinée dans le condensateur et l'énergie emmagasinée dans la bobine au même instant $t$.
 
-          **3-1-** (0,5 pt) Ecrire l'expression de $E_T$ en fonction de : $C$, $L$, $q$ et $\dfrac{dq}{dt}$.
+          **3-1-** (0,5 pt) Écrire l'expression de $E_T$ en fonction de : $C$, $L$, $q$ et $\dfrac{dq}{dt}$.
         reasoning: |-
           Exactement la définition du chapitre 2, transposée à ce montage : l'énergie totale est la somme de ce que stocke le condensateur et de ce que stocke la bobine, à un instant $t$ quelconque — pas seulement à $t=0$. On écrit $E_C$ en fonction de $q$ (chapitre 2) et $E_L$ en fonction du courant, réexprimé en $\dfrac{dq}{dt}$ (chapitre 2, $i=dq/dt$), puisque l'énoncé impose ces deux variables précisément.
         steps:
@@ -2170,7 +2170,7 @@ entries:
     questions:
       - id: q2-1
         stem: |-
-          **(0,5 pt)** **2-1-** Etablir l'équation différentielle vérifiée par la tension $u_{C'}$ entre les bornes du condensateur.
+          **(0,5 pt)** **2-1-** Établir l'équation différentielle vérifiée par la tension $u_{C'}$ entre les bornes du condensateur.
         reasoning: |-
           Même méthode qu'au chapitre 6 de cette leçon (loi des mailles, chaque tension ramenée à l'inconnue demandée) : en position 2, le générateur est débranché de la maille — il ne reste que $\{C', R, L\}$, en série, sans source. La loi des mailles s'écrit $u_{C'} + u_R + u_L = 0$, avec $u_R = R\,i$ et $u_L = L\,\dfrac{di}{dt}$ ; on ramène le courant à $u_{C'}$ par $i = C'\,\dfrac{du_{C'}}{dt}$ (définition de la capacité).
         steps:
@@ -2318,7 +2318,7 @@ entries:
           Le piège nommé de cette question. Brancher la voie de mesure aux bornes du résistor : on acquerrait $u_R(t)$ — proportionnelle au COURANT, donc nulle aux extrema de $u_C$ — et non $u_C(t)$ ; la courbe obtenue serait en quadrature avec la figure 3, pas superposable à elle.
       - id: q2-2
         stem: |-
-          **2-2-** (0,5 pt) Etablir l'équation différentielle vérifiée par la tension $u_C(t)$.
+          **2-2-** (0,5 pt) Établir l'équation différentielle vérifiée par la tension $u_C(t)$.
         reasoning: |-
           C'est le geste du chapitre 6 — le circuit réel, avec sa résistance totale $R_T = R + r$ (le résistor ET la résistance interne de la bobine). Loi des mailles sur la maille série, en convention récepteur :
 
@@ -2629,7 +2629,7 @@ entries:
           **Le piège de cette question.** Répondre « apériodique » parce que « l'amplitude diminue » : la décroissance de l'amplitude est justement la signature du pseudo-périodique. Ce qui distingue l'apériodique, c'est l'**absence d'oscillation**, pas l'amortissement.
       - id: q2
         stem: |-
-          **2-** (0,5 pt) Etablir l'équation différentielle vérifiée par la tension $u_C$.
+          **2-** (0,5 pt) Établir l'équation différentielle vérifiée par la tension $u_C$.
         reasoning: |-
           **La méthode du chapitre 6, en trois gestes** — c'est la même que dans le cas idéal (chapitre 3), avec un terme de plus.
 
@@ -2753,7 +2753,7 @@ entries:
         stem: |-
           **5-** Pour compenser l'énergie dissipée, on monte en sérié dans le circuit précédent (figure 3), un générateur maintenant entre ses bornes une tension $u_G$ proportinnelle à l'intensité du courant, tel que $u_G(t) = k.i(t)$.
 
-          **5-1-** (0,5 pt) Etablir, dans ce cas, l'équation différentielle vérifiée par la charge $q(t)$ du condensateur.
+          **5-1-** (0,5 pt) Établir, dans ce cas, l'équation différentielle vérifiée par la charge $q(t)$ du condensateur.
         reasoning: |-
           C'est exactement le dispositif du chapitre 8 — le générateur d'entretien —, et la démarche est celle de la question 2, avec **une** modification : la somme des tensions n'est plus nulle, elle vaut $u_G$.
 
@@ -2814,7 +2814,7 @@ entries:
         steps:
           - math: '\frac{d^2q}{dt^2} + \frac{R^{\prime}+r-k}{L}\frac{dq}{dt} + \frac{1}{LC}\,q = 0'
             note: "Équation établie à la question 5-1 : tout l'amortissement est dans le terme du premier ordre."
-          - math: '\text{oscillations sinusoidales} \iff R^{\prime}+r-k = 0'
+          - math: '\text{oscillations sinusoïdales} \iff R^{\prime}+r-k = 0'
             note: "Condition d'entretien (chapitre 8) : le coefficient d'amortissement doit s'annuler."
           - math: '\frac{d^2q}{dt^2} + \frac{1}{LC}\,q = 0'
             note: "Ce qui reste : l'oscillateur harmonique idéal, de solution sinusoïdale pure."
@@ -2893,7 +2893,7 @@ entries:
   # divisée par le volume d'ester). AUCUNE ÉTAPE INTERMÉDIAIRE DE CE
   # CORRIGÉ N'EST REPRISE, et aucune valeur de cette entrée n'en provient.
   - id: bk-2012-r-x3
-    title: "Etude du circuit LC"
+    title: "Étude du circuit LC"
     source:
       year: 2012
       session: rattrapage
@@ -3028,13 +3028,13 @@ entries:
     # de langue française. Voir docs/sujets/_incoming/pc-2012-r.md,
     # F2 / D2 / V.7 / V.15.
     intro: |-
-      Les condensateurs et les bobines jouent un role très important dans la transmission et la reception d'ondes électromagnétiques.
+      Les condensateurs et les bobines jouent un rôle très important dans la transmission et la reception d'ondes électromagnétiques.
 
       Le but de cet exercice est l'étude du circuit idéal LC et à la réception et démodulation d'une ondes modulée en amplitude.
 
       **Les deux parties sont indépendantes**
 
-      **Première partie : Etude du circuit LC :**
+      **Première partie : Étude du circuit LC :**
 
       On réalise le circuit de la figure 2, qui est constitué de :
       - Générateur de f.é.m. $E = 12\ \text{V}$ et de résistance négligeable ;
@@ -3051,7 +3051,7 @@ entries:
     questions:
       - id: q1
         stem: |-
-          **1-** (0,5 pt) Etablir l'équation différentielle vérifiée par la charge $q$ du condensateur.
+          **1-** (0,5 pt) Établir l'équation différentielle vérifiée par la charge $q$ du condensateur.
         reasoning: |-
           On est en **position 2** : le circuit ne contient plus que le condensateur et la bobine, tous deux idéaux (générateur et résistor hors circuit, bobine de résistance négligeable). C'est le cas idéal du chapitre 3, et il se construit en trois gestes.
 
@@ -3109,7 +3109,7 @@ entries:
             note: "Période propre. Elle ne dépend que du circuit, jamais de la manière dont on l'a excité."
       - id: q3
         stem: |-
-          **3-** (0,25 pt) Verifier que la période est homogène à un temps.
+          **3-** (0,25 pt) Vérifier que la période est homogène à un temps.
         reasoning: |-
           Une analyse dimensionnelle se fait **à partir des relations de définition**, jamais de mémoire. Il en faut deux, et ce sont exactement celles qu'on a utilisées à la question 1.
 

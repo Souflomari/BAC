@@ -687,7 +687,7 @@ entries:
     questions:
       - id: q1
         stem: |-
-          **(0,25 pt)** **1-1.** Etablir l'équation différentielle vérifiée par $i(t)$.
+          **(0,25 pt)** **1-1.** Établir l'équation différentielle vérifiée par $i(t)$.
         reasoning: |-
           Même méthode qu'au chapitre 3 — loi des mailles sur le circuit série, puis substitution de la relation caractéristique de la bobine (chapitre 2) — mais ici la bobine a une résistance négligeable (l'énoncé le précise), donc le terme $r\,i$ du chapitre 2 disparaît : $u_{bobine} = L\dfrac{di}{dt}$ seul. La seule résistance du circuit est $R$. On applique $E = u_R + u_{bobine}$, on remplace, on isole $\dfrac{di}{dt}$ — exactement la démarche du chapitre 3, réduite au cas particulier $r=0$.
         steps:
@@ -1163,7 +1163,7 @@ entries:
         steps:
           - math: 'u_{bo} + u_{diode} + u_{R_1} = 0'
             note: "Loi des mailles sur la maille bobine-diode-R1 (chapitre 3), sans générateur."
-          - math: 'u_{diode} = 0 \quad (\text{diode ideale, seuil nul, passante})'
+          - math: 'u_{diode} = 0 \quad (\text{diode idéale, seuil nul, passante})'
             note: "Donnée de l'énoncé : diode idéale de tension seuil us = 0."
           - math: 'u_{bo} = -u_{R_1} = -100'
             note: "u_R1 = 100 V (question 2-2)."
@@ -1309,7 +1309,7 @@ entries:
 
           [[figure:2012-n-x4-figure-2]]
 
-          **2-1-** (0,5 pt) Etablir l'équation différentielle verifiée par $i(t)$.
+          **2-1-** (0,5 pt) Établir l'équation différentielle verifiée par $i(t)$.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Exactement la méthode du chapitre 3 : loi des mailles sur la maille série, puis on remplace chaque tension par l'expression de son dipôle — la loi d'Ohm pour $R$ (question 1), et la relation caractéristique de la bobine $u_b = r\,i + L\dfrac{di}{dt}$ (chapitre 2), qui porte à la fois sa résistance interne $r$ et son inductance $L$. On regroupe ensuite les deux termes résistifs, qui jouent le même rôle du point de vue de la loi d'Ohm, avant de diviser par $L$.
         steps:
@@ -1480,7 +1480,7 @@ entries:
 
           [[figure:2017-n-x3-figure-2]]
 
-          **2.1-** **(0,5 pt)** Etablir l'équation différentielle vérifiée par la tension $u_R(t)$.
+          **2.1-** **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_R(t)$.
         reasoning: |-
           À la bascule sur la position (2), le générateur est retiré de la boucle (schéma) : il ne reste que $R$ et la bobine $(L,r)$, refermées sur elles-mêmes — exactement le cas de « la rupture du courant » traité au chapitre 4 de la leçon, avec $R' = R+r$ comme résistance totale de la maille de secours.
 
@@ -1847,7 +1847,7 @@ entries:
     questions:
       - id: q1
         stem: |-
-          **1-** (0,75 pt) Montrer que la tension $u_R$ aux bornes du résistor verifie l'équation différentielle :
+          **1-** (0,75 pt) Montrer que la tension $u_R$ aux bornes du résistor vérifie l'équation différentielle :
 
           $$\tau\,\frac{du_R}{dt} + u_R = A$$
 

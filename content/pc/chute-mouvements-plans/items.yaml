@@ -245,7 +245,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Au sommet de sa trajectoire (la fleche), quelle est la vitesse du
+      Au sommet de sa trajectoire (la flèche), quelle est la vitesse du
       projectile ?
     type: mcq
     choices:
@@ -279,7 +279,7 @@ items:
       Oui : au sommet $v_y = 0$ mais $v_x = v_{0x} \neq 0$. La vitesse y est
       horizontale et minimale, jamais nulle.
     solution: |
-      Le sommet est défini par $v_y = 0$ (la montée s'arrete, la descente
+      Le sommet est défini par $v_y = 0$ (la montée s'arrête, la descente
       commence). Mais l'axe horizontal reste uniforme :
       $$v_x = v_{0x} = v_0\cos\alpha \neq 0$$
       La vitesse au sommet vaut donc $v_{0x}$, horizontale.
@@ -348,7 +348,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          Ca, c'est la FLECHE (hauteur du sommet). La portée est une distance
+          Ça, c'est la FLÈCHE (hauteur du sommet). La portée est une distance
           HORIZONTALE, mesurée au sol.
       - id: C
         text: "La longueur totale de la trajectoire réellement parcourue par le projectile"
@@ -369,7 +369,7 @@ items:
       confondre avec la fleche, qui est la hauteur maximale (verticale).
     solution: |
       Deux grandeurs a distinguer :
-      - la FLECHE : hauteur maximale (verticale) atteinte au sommet, ou
+      - la FLÈCHE : hauteur maximale (verticale) atteinte au sommet, ou
       $v_y = 0$ ;
       - la PORTÉE : distance horizontale entre le lancement et le retour au
       sol ($y = 0$ de nouveau).
@@ -393,7 +393,7 @@ items:
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
           A $90^\circ$ le tir est vertical : la portée est nulle (le projectile
-          retombe au point de départ). C'est un maximum de FLECHE, pas de
+          retombe au point de départ). C'est un maximum de FLÈCHE, pas de
           portée.
       - id: C
         text: "$30^\\circ$"
@@ -427,7 +427,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Une particule chargée penetre avec une vitesse $\vec v_0$ dans un champ
+      Une particule chargée pénètre avec une vitesse $\vec v_0$ dans un champ
       magnétique uniforme $\vec B$ perpendiculaire à $\vec v_0$ (poids négligé).
       Quelle est la nature de son mouvement dans le champ ?
     type: mcq
@@ -452,7 +452,7 @@ items:
         feedback: >
           La force de Lorentz est perpendiculaire à $\vec v$ : elle ne travaille
           pas, donc la norme de la vitesse ne change pas ($dv/dt = 0$). Elle
-          devie la particule sans l'accélérer ni la ralentir.
+          dévie la particule sans l'accélérer ni la ralentir.
       - id: D
         text: "Rectiligne uniforme : aucune force ne vient dévier la particule chargée de sa direction initiale de propagation"
         correct: false
@@ -502,7 +502,7 @@ items:
         text: "Il se poursuit a vitesse constante pendant tout le vol, sans jamais ralentir ni accélérer"
         correct: true
       - id: C
-        text: "Il s'arrete completement au sommet de la trajectoire, en même temps que le ballon cesse de monter"
+        text: "Il s'arrête complètement au sommet de la trajectoire, en même temps que le ballon cesse de monter"
         correct: false
         misconception: mc.physics.pc_chute_plans.vitesse-nulle-au-sommet
         feedback: >
@@ -510,7 +510,7 @@ items:
           l'horizontale : au sommet, le ballon garde exactement sa vitesse
           horizontale de départ.
       - id: D
-        text: "Il accelere progressivement du début a la fin du vol, car le poids agit sur tout le mouvement"
+        text: "Il accélère progressivement du début à la fin du vol, car le poids agit sur tout le mouvement"
         correct: false
         misconception: mc.physics.pc_chute_plans.poids-agit-sur-lhorizontale
         feedback: >
@@ -532,12 +532,12 @@ items:
     tags: []
     stem: >
       On lance, avec exactement la même vitesse initiale (même valeur, même
-      angle), une balle de tennis et une boule de petanque, frottements de
+      angle), une balle de tennis et une boule de pétanque, frottements de
       l'air négligés. Laquelle va le plus loin ?
     type: mcq
     choices:
       - id: A
-        text: "La boule de petanque, plus lourde, va plus loin car elle est moins freinee par sa propre inertie"
+        text: "La boule de pétanque, plus lourde, va plus loin car elle est moins freinée par sa propre inertie"
         correct: false
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
@@ -568,7 +568,7 @@ items:
       masse.
     solution: |
       $$m\vec a = m\vec g \implies \vec a = \vec g$$
-      La masse se simplifie completement. A conditions initiales identiques,
+      La masse se simplifie complètement. À conditions initiales identiques,
       les deux objets suivent rigoureusement la même trajectoire.
 
   - id: CMP-9
@@ -591,7 +591,7 @@ items:
           nulle. Le poids étant purement vertical, sa composante horizontale
           est exactement nulle, pas seulement petite.
       - id: B
-        text: "Oui, completement : c'est elle qui fait ralentir puis repartir le ballon horizontalement, comme elle le fait verticalement"
+        text: "Oui, complètement : c'est elle qui fait ralentir puis repartir le ballon horizontalement, comme elle le fait verticalement"
         correct: false
         misconception: mc.physics.pc_chute_plans.poids-agit-sur-lhorizontale
         feedback: >
@@ -759,7 +759,7 @@ items:
     solution: |
       La projection de $\vec v_0$ sur l'axe vertical $Oy$ donne
       $v_{0y} = v_0\sin\alpha$, et sur l'axe horizontal $Ox$,
-      $v_{0x} = v_0\cos\alpha$ — deux fonctions trigonometriques distinctes
+      $v_{0x} = v_0\cos\alpha$ — deux fonctions trigonométriques distinctes
       pour deux axes distincts.
 
   - id: CMP-13
@@ -903,7 +903,7 @@ items:
     solution: |
       $m\vec a_G = m\vec g \implies \vec a_G = \vec g$ : $m$ se simplifie des
       cette première étape. Toutes les équations qui suivent ($x(t)$, $y(t)$,
-      $y(x)$) en heritent, sans jamais faire reapparaitre $m$.
+      $y(x)$) en héritent, sans jamais faire réapparaître $m$.
 
   - id: CMP-16
     rung: "R3"
@@ -922,7 +922,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          Ce calcul oublie completement le second terme
+          Ce calcul oublie complètement le second terme
           ($0{,}01225\,x^2$) de l'équation.
       - id: B
         text: "$y \\approx 7{,}4\\ \\text{m}$"
@@ -958,7 +958,7 @@ items:
     stem: >
       Un ballon est lance avec $v_0 = 18\ \text{m/s}$, $\sin\alpha = 0{,}50$
       (donc $v_{0y}=9{,}0\ \text{m/s}$), $g\approx 9{,}8\ \text{m/s}^2$.
-      Quelle est la fleche du tir ?
+      Quelle est la flèche du tir ?
     type: mcq
     choices:
       - id: A
@@ -967,7 +967,7 @@ items:
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
           C'est la formule de la PORTÉE ($v_0^2\sin(2\alpha)/g$) qui a été
-          utilisée ici, pas celle de la fleche.
+          utilisée ici, pas celle de la flèche.
       - id: B
         text: "$f \\approx 8{,}3\\ \\text{m}$"
         correct: false
@@ -980,7 +980,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          Ce calcul utilise $v_0^2$ au lieu de $v_{0y}^2$ : la fleche ne
+          Ce calcul utilise $v_0^2$ au lieu de $v_{0y}^2$ : la flèche ne
           dépend que de la composante VERTICALE de la vitesse initiale.
       - id: D
         text: "$f \\approx 4{,}1\\ \\text{m}$"
@@ -1001,7 +1001,7 @@ items:
     tags: []
     stem: >
       Pour un même angle de lancement $\alpha$, on double la vitesse initiale
-      $v_0$ d'un tir. Que deviennent la fleche $f$ et la portée $D$ ?
+      $v_0$ d'un tir. Que deviennent la flèche $f$ et la portée $D$ ?
     type: mcq
     choices:
       - id: A
@@ -1015,7 +1015,7 @@ items:
           $f$ et $D$ dependent de $v_0^2$, pas de $v_0$ : doubler $v_0$
           multiplie donc $v_0^2$ par $4$, pas par $2$.
       - id: C
-        text: "Seule la portée double ; la fleche ne change pas, car elle ne dépend que de l'angle"
+        text: "Seule la portée double ; la flèche ne change pas, car elle ne dépend que de l'angle"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
@@ -1051,13 +1051,13 @@ items:
     type: mcq
     choices:
       - id: A
-        text: "Les deux tirs ont la même portée ET la même fleche, puisque les angles sont complementaires"
+        text: "Les deux tirs ont la même portée ET la même flèche, puisque les angles sont complémentaires"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
           Seule la portée est égale pour des angles complementaires
-          ($\sin(2\alpha)$ identique). La fleche dépend de $\sin^2\alpha$,
-          qui diffère : le tir le plus incline monte plus haut.
+          ($\sin(2\alpha)$ identique). La flèche dépend de $\sin^2\alpha$,
+          qui diffère : le tir le plus incliné monte plus haut.
       - id: B
         text: "Les deux tirs ont la même portée, mais le tir a $70^\\circ$ a la fleche la plus grande"
         correct: true
@@ -1074,8 +1074,8 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          C'est l'inverse : la fleche $f=v_0^2\sin^2\alpha/(2g)$ croit avec
-          $\alpha$. Le tir le plus incline ($70^\circ$) monte plus haut, pas
+          C'est l'inverse : la flèche $f=v_0^2\sin^2\alpha/(2g)$ croît avec
+          $\alpha$. Le tir le plus incliné ($70^\circ$) monte plus haut, pas
           celui a $20^\circ$.
     correct_feedback: >
       $\sin(2\times20^\circ)=\sin(2\times70^\circ)$ : même portée. Mais
@@ -1084,7 +1084,7 @@ items:
     solution: |
       Portée : $\sin(2\alpha_1)=\sin(40^\circ)=\sin(140^\circ)=\sin(2\alpha_2)$
       (angles complementaires), donc $D_1=D_2$.
-      Fleche : $\sin^2(70^\circ) > \sin^2(20^\circ)$, donc $f_2 > f_1$.
+      Flèche : $\sin^2(70^\circ) > \sin^2(20^\circ)$, donc $f_2 > f_1$.
 
   - id: CMP-20
     rung: "R6"
@@ -1144,7 +1144,7 @@ items:
       Le rayon de la trajectoire circulaire d'une particule chargée dans un
       champ magnétique uniforme vaut $R = \dfrac{m\,v_0}{|q|\,B}$. Laquelle
       de ces modifications, prise seule (toutes les autres grandeurs restant
-      fixees), AUGMENTE ce rayon ?
+      fixées), AUGMENTE ce rayon ?
     type: mcq
     choices:
       - id: A
@@ -1206,7 +1206,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          C'est la formule de la FLECHE ($v_{0y}^2/(2g)$) qui a été utilisée
+          C'est la formule de la FLÈCHE ($v_{0y}^2/(2g)$) qui a été utilisée
           ici, pas celle de la portée.
       - id: D
         text: "$D \\approx 16{,}5\\ \\text{m}$"
@@ -1364,7 +1364,7 @@ items:
         also_reveals: []
         feedback: >
           C'est l'inverse : le frottement croit avec $v$ et finit par
-          egaler le poids, ce qui annule l'accélération. Une vraie vitesse
+          égaler le poids, ce qui annule l'accélération. Une vraie vitesse
           limite existe ; ce n'est pas une illusion de mesure.
       - id: D
         text: "$v_\\ell$ est la même pour tous les objets, quelle que soit leur masse, comme en chute libre sans frottement"
@@ -1517,7 +1517,7 @@ items:
     skill_code: pc_chute_plans
     tags: [misconception_driven, methode_euler, utilisation]
     stem: >
-      Dans la méthode d'Euler appliquee a une équation différentielle
+      Dans la méthode d'Euler appliquée à une équation différentielle
       $\dfrac{dv}{dt}=a(v)$, avec un pas de temps $\Delta t$, comment
       obtient-on $v_{i+1}$ à partir de $v_i$ ?
     type: mcq
@@ -1565,7 +1565,7 @@ items:
       $$
       Deux points a vérifier à chaque application : le facteur $\Delta t$
       (homogénéité) et le recalcul de $a_i$ à partir de $v_i$ courant, pas
-      d'une valeur figee.
+      d'une valeur figée.
 
   - id: CMP-29
     rung: "R8"
@@ -1654,7 +1654,7 @@ items:
         feedback: >
           La méthode d'Euler n'est jamais exacte, même sans ce raccourci :
           elle suppose la pente constante sur chaque pas, ce qui reste une
-          approximation qui s'ameliore seulement quand $\Delta t$ diminue.
+          approximation qui s'améliore seulement quand $\Delta t$ diminue.
       - id: C
         text: "Ce raccourci revient à ignorer le frottement, et l'on retrouve la droite de la chute libre ; la méthode d'Euler, elle, ne donne jamais qu'une valeur approchée"
         correct: true
@@ -1664,7 +1664,7 @@ items:
         misconception: mc.physics.pc_chute_plans.euler-oubli-dt
         also_reveals: []
         feedback: >
-          Le facteur $\Delta t$ est bien present dans la récurrence
+          Le facteur $\Delta t$ est bien présent dans la récurrence
           ($v_{i+1}=v_i+a_i\Delta t$) ; le problème décrit ici porte sur
           $a_i$ garde fixe, pas sur un $\Delta t$ manquant.
     correct_feedback: >
@@ -1673,11 +1673,11 @@ items:
       Euler reste par nature une méthode approchée, d'autant meilleure que
       $\Delta t$ est petit.
     solution: |
-      Avec $a_i=g$ fixe, la recurrence devient $v_{i+1}=v_i+g\Delta t$ :
+      Avec $a_i=g$ fixe, la récurrence devient $v_{i+1}=v_i+g\Delta t$ :
       c'est exactement la suite d'Euler de la chute libre (sans
       frottement), une droite de pente $g$, qui ne rejoint jamais
       l'asymptote $v_\ell$. Le bon calcul recalcule $a_i=g-\frac{k}{m}v_i$
-      à chaque ligne, ce qui fait decroitre la pente et fait tendre $v_i$
+      à chaque ligne, ce qui fait décroître la pente et fait tendre $v_i$
       vers $v_\ell$. Dans les deux cas, Euler ne donne que des valeurs
       approchées, d'autant plus fideles que $\Delta t$ est petit.
 
@@ -1755,8 +1755,8 @@ items:
         misconception: mc.physics.pc_chute_plans.vitesse-orbitale-depend-masse-satellite
         also_reveals: []
         feedback: >
-          La masse du satellite apparaît des deux cotes de la 2e loi
-          projetée ($mv^2/r = GM_Tm/r^2$) et se simplifie completement : la
+          La masse du satellite apparaît des deux côtés de la 2e loi
+          projetée ($mv^2/r = GM_Tm/r^2$) et se simplifie complètement : la
           formule finale $v=\sqrt{GM_T/r}$ ne la contient plus.
       - id: B
         text: "La question n'a pas de sens : en orbite, aucune force n'agit, donc rien n'impose de vitesse particulière"
@@ -1866,24 +1866,24 @@ items:
         misconception: mc.physics.pc_chute_plans.kepler3-exposants-inverses
         also_reveals: []
         feedback: >
-          C'est l'inverse : l'établissement (egaler $v=\sqrt{GM/r}$ et
+          C'est l'inverse : l'établissement (égaler $v=\sqrt{GM/r}$ et
           $v=2\pi r/T$) donne le carré sur la période et le cube sur le
           rayon, pas l'inverse.
       - id: B
-        text: "Chaque rayon d'orbite possible a sa propre constante $T^2/r^3$ : rien n'empeche de choisir une orbite de n'importe quel rayon pour une période donnée"
+        text: "Chaque rayon d'orbite possible a sa propre constante $T^2/r^3$ : rien n'empêche de choisir une orbite de n'importe quel rayon pour une période donnée"
         correct: false
         misconception: mc.physics.pc_chute_plans.geostationnaire-toute-altitude
         also_reveals: []
         feedback: >
           Au contraire, $T^2/r^3$ est LA MÊME constante pour tous les
           satellites d'un même astre (elle ne dépend que de $M$). Fixer
-          $T$ determine donc un $r$ unique, pas une famille de rayons
+          $T$ détermine donc un $r$ unique, pas une famille de rayons
           possibles.
       - id: C
         text: "$T^2/r^3 = 4\\pi^2/GM$ = constante, pour tous les satellites d'un même astre central — y compris un satellite géostationnaire, qui n'echappe a aucune loi physique en paraissant immobile depuis le sol"
         correct: true
       - id: D
-        text: "Cette relation ne concerne que les satellites en mouvement ; un satellite géostationnaire, étant immobile, n'a pas de $T$ a proprement parler et echappe a la 3e loi"
+        text: "Cette relation ne concerne que les satellites en mouvement ; un satellite géostationnaire, étant immobile, n'a pas de $T$ à proprement parler et échappe à la 3e loi"
         correct: false
         misconception: mc.physics.pc_chute_plans.geostationnaire-immobile-absolu
         also_reveals: []
@@ -1938,9 +1938,9 @@ items:
         also_reveals: []
         feedback: >
           « Immobile » n'a de sens que par rapport a un référentiel. Dans
-          le référentiel géocentrique, ce satellite se deplace bel et
+          le référentiel géocentrique, ce satellite se déplace bel et
           bien, a sa vitesse orbitale ; ce n'est que par rapport au sol
-          qu'il parait fixe.
+          qu'il paraît fixe.
       - id: D
         text: "N'importe quel satellite, à n'importe quelle altitude, peut être rendu géostationnaire simplement en ajustant convenablement sa vitesse"
         correct: false
@@ -1992,7 +1992,7 @@ items:
         feedback: >
           Une orbite circulaire quelconque a une période donnée par la 3e
           loi, différente de 24 h sauf a un rayon précis : un satellite
-          « quelconque » derive par rapport au sol, il n'est pas
+          « quelconque » dérive par rapport au sol, il n'est pas
           géostationnaire.
       - id: C
         text: "Il suffit que la relation $T^3=r^2\\times(4\\pi^2/GM_T)$ soit vérifiée, ce qui laisse plusieurs rayons possibles pour une même période"
@@ -2015,7 +2015,7 @@ items:
     solution: |
       Trois conditions simultanees : $T=T_{Terre}\approx24\ \text{h}$ (ou
       $86\,164\ \text{s}$), orbite équatoriale, même sens que la rotation
-      terrestre. La 3e loi, appliquee avec $T=T_{Terre}$, donne :
+      terrestre. La 3e loi, appliquée avec $T=T_{Terre}$, donne :
       $$
       r = \left(\frac{GM_T\,T^2}{4\pi^2}\right)^{1/3} \approx
       4{,}2\times10^7\ \text{m}

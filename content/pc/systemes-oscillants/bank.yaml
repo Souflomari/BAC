@@ -344,7 +344,7 @@ entries:
         steps:
           - math: 'x(t) = X_m\cos(\omega_0 t + \varphi)'
             note: "Forme de la solution de l'oscillateur harmonique (chapitre 2) : la courbe cosinus de la figure 4 en est la signature."
-          - math: '\boxed{\text{mouvement rectiligne sinusoidal (harmonique), non amorti}}'
+          - math: '\boxed{\text{mouvement rectiligne sinusoïdal (harmonique), non amorti}}'
             note: "Rectiligne : G reste sur l'axe (O,i). Amplitude constante d'un maximum au suivant : sans frottement, régime périodique (chapitre 7)."
       - id: q2
         stem: |-
@@ -1343,7 +1343,7 @@ entries:
 
           **Le piège de cette question.** Croire qu'il faut recalculer une énergie cinétique aux deux instants, alors que la lecture graphique (question 1, la pseudo-période) dit directement que $t_0$ et $t_1$ sont deux extrema — donc deux instants de vitesse nulle. Chercher $\dot x(t_1)$ par un calcul serait, ici, un détour inutile : c'est la régularité du rythme, pas une formule, qui établit $E_c(t_1)=0$.
         steps:
-          - math: '\dot x(t_0)=0 \text{ (lache sans vitesse initiale)} \qquad \dot x(t_1)=0 \text{ (t1 = 3e maximum, pseudo-période)}'
+          - math: '\dot x(t_0)=0 \text{ (lâché sans vitesse initiale)} \qquad \dot x(t_1)=0 \text{ (t1 = 3e maximum, pseudo-période)}'
             note: "t0 et t1 sont tous deux des extrema de x(t) (figure 3, question 1) : vitesse nulle aux deux bornes."
           - math: '\Delta E_c = E_c(t_1)-E_c(t_0) = 0-0 = 0'
             note: "Conséquence directe : la variation d'énergie cinétique est nulle."
@@ -1483,7 +1483,7 @@ entries:
         steps:
           - math: 'E_m = E_C + E_{pe} = E_C + \frac{K}{2}x^2 \qquad \text{(constante, sans frottement)}'
             note: "Pendule d'énergie (Aspects énergétiques, chapitre 6) : Em = Ec + Epe, conservée."
-          - math: 'E_m = \frac{K}{2}X_m^2 \qquad \text{(evaluee a un extremum, ou } E_C=0\text{)}'
+          - math: 'E_m = \frac{K}{2}X_m^2 \qquad \text{(évaluée à un extremum, où } E_C=0\text{)}'
             note: "Aux positions extrêmes x=+-Xm, la vitesse s'annule : toute l'énergie y est élastique."
           - math: '\boxed{E_C = E_m - \frac{K}{2}x^2 = \frac{K}{2}X_m^2 - \frac{K}{2}x^2 = \frac{K}{2}\left(X_m^2 - x^2\right)}'
             note: "On isole Ec, en égalant les deux expressions de l'énergie mécanique constante."

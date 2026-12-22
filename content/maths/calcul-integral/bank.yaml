@@ -266,7 +266,7 @@ entries:
         « vérifié » recensé à ce jour pour la partie calcul intégral de
         cette notion, donc la banque ne compte qu'une entrée.
     intro: |-
-      **Equations différentielles et calcul intégral**
+      **Équations différentielles et calcul intégral**
 
       On considère la fonction $h$ définie sur $\mathbb{R}$ par $h(x) = (x+1)e^x$
     note_maison: |-
@@ -908,7 +908,7 @@ entries:
 
           **Le piège nommé de cette question.** Intervertir les deux bornes — écrire la borne en $\frac{2(k+1)}{n}$ à gauche —, en oubliant que $\varphi$ est **croissante** : la borne associée au **plus petit** argument ($\frac{k}{n}$) doit être la **plus petite**, donc à gauche.
         steps:
-          - math: '\varphi(t) = \sqrt{1+e^{2t}} \quad\text{strictement croissante sur } \mathbb{R} \quad (\text{composee de fonctions croissantes})'
+          - math: '\varphi(t) = \sqrt{1+e^{2t}} \quad\text{strictement croissante sur } \mathbb{R} \quad (\text{composée de fonctions croissantes})'
             note: "e puissance 2t croissante, plus 1 reste croissant et positif, racine carrée croissante : la composée est croissante."
           - math: '\dfrac{k}{n} < c_k < \dfrac{k+1}{n} \ \Longrightarrow\ \varphi\!\left(\dfrac{k}{n}\right) < \varphi(c_k) < \varphi\!\left(\dfrac{k+1}{n}\right) \quad (\varphi \text{ croissante})'
             note: "Encadrement de c_k (question 1-a) transporté par la monotonie stricte de phi."
@@ -1006,7 +1006,7 @@ entries:
 
           **Le piège nommé de cette question.** Appliquer le théorème des sommes de Riemann à une seule des deux sommes et en conclure directement la limite de $S_n$, sans passer par l'encadrement puis les gendarmes — $S_n$ lui-même n'est **ni** l'une **ni** l'autre des deux sommes, seulement coincé entre elles ; c'est cette position d'otage entre deux suites de même limite, et rien d'autre, qui donne la limite de $S_n$.
         steps:
-          - math: 'h(x) = \sqrt{1+e^{2x}} \quad\text{continue sur } [0,1] \quad (\text{composee de fonctions continues, } 1+e^{2x}>0)'
+          - math: 'h(x) = \sqrt{1+e^{2x}} \quad\text{continue sur } [0,1] \quad (\text{composée de fonctions continues, } 1+e^{2x}>0)'
             note: "Vérification de l'hypothèse de continuité, seule exigée par le théorème des sommes de Riemann."
           - math: '\dfrac1n\sum_{k=0}^{n-1} h\!\left(\dfrac{k}{n}\right) \to \int_0^1 h(x)\,dx \quad\text{et}\quad \dfrac1n\sum_{k=1}^{n} h\!\left(\dfrac{k}{n}\right) \to \int_0^1 h(x)\,dx \quad (\text{sommes de Riemann, hors socle, programme SM})'
             note: "Théorème des sommes de Riemann : points gauches ET points droits convergent vers la même intégrale."
@@ -1099,7 +1099,7 @@ entries:
 
           **Le piège nommé de cette question.** Vouloir calculer $F(x)$ explicitement pour en étudier le sens de variation — $t\mapsto e^{t^2}$ n'a **aucune primitive exprimable** avec les fonctions usuelles du programme. Toute la force de cette question tient dans le fait qu'on n'a **jamais besoin** de connaître $F(x)$ : le signe de $F^{\prime}$ suffit, et $F^{\prime}$, lui, est connu immédiatement.
         steps:
-          - math: 't \mapsto e^{t^2} \text{ continue sur } [0,1] \quad (\text{composee, admet des primitives})'
+          - math: 't \mapsto e^{t^2} \text{ continue sur } [0,1] \quad (\text{composée, admet des primitives})'
             note: "Fonction continue sur un intervalle : elle y admet des primitives (fait admis)."
           - math: 'F \text{ est une primitive de } t\mapsto e^{t^2} \text{ sur } [0,1] \implies F \text{ dérivable}, \quad F^{\prime}(x) = e^{x^2}'
             note: "Définition de l'intégrale comme primitive (chapitre 2), appliquée à F elle-même."

@@ -545,7 +545,7 @@ entries:
 
       **2- Étude de la réaction de l'acide benzoïque avec l'éthanol.**
 
-      Le benzoate d'éthyle est caractérisé par le gout des cerises, c'est pourquoi il est utilisé dans l'industrie alimentaire pour donner ce gout aux aliments synthétisés.
+      Le benzoate d'éthyle est caractérisé par le goût des cerises, c'est pourquoi il est utilisé dans l'industrie alimentaire pour donner ce goût aux aliments synthétisés.
 
       Pour préparer le benzoate d'éthyle au laboratoire, on mélange dans un ballon, un échantillon d'acide benzoïque de masse $m_{ac} = 2{,}44\ \text{g}$, avec un volume $V_{a\ell} = 10\ \text{mL}$ d'éthanol pur, puis on y ajoute quelques gouttes d'acide sulfurique concentré jouant le rôle d'un catalyseur. Le mélange est chauffé à reflux à température constante.
     note_maison: |-
@@ -1164,7 +1164,7 @@ entries:
           **Le piège de cette question.** Répondre par l'équation générale $\text{R}-\text{COOH} + \text{R}'-\text{OH} \rightleftharpoons \text{R}-\text{COO}-\text{R}' + \text{H}_2\text{O}$ sans remplacer $\text{R}$ et $\text{R}'$ : la consigne demande les formules **semi-développées**, donc les chaînes écrites.
       - id: q2
         stem: |-
-          **2-2-** (0,25 pt) Quel est le role de l'acide sulfurique concentré ajouté ?
+          **2-2-** (0,25 pt) Quel est le rôle de l'acide sulfurique concentré ajouté ?
         reasoning: |-
           C'est le chapitre 5, et il tient en une phrase que la question suivante va rendre visible : l'acide sulfurique concentré est un **catalyseur**.
 

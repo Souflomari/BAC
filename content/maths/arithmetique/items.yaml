@@ -402,7 +402,7 @@ items:
       \equiv 2 \pmod 3$. La congruence transforme une grosse puissance en un
       calcul immédiat.
     solution: |
-      On remplace $2$ par un representant plus commode modulo $3$ :
+      On remplace $2$ par un représentant plus commode modulo $3$ :
       $$2 \equiv -1 \pmod 3$$
       $$2^{2023} \equiv (-1)^{2023} \pmod 3$$
       $$(-1)^{2023} = -1 \equiv 2 \pmod 3$$
@@ -526,7 +526,7 @@ items:
         misconception: mc.math.maths_arithmetique.bezout-portee
         feedback: >
           Bezout garantit l'existence de $u, v$ avec $7u + 5v = 1$ (c'est
-          l'ingredient), mais c'est le théorème de GAUSS qui énoncé la
+          l'ingrédient), mais c'est le théorème de GAUSS qui énonce la
           conclusion "$a \mid bc$ et $a \wedge b = 1 \Rightarrow a \mid c$".
       - id: D
         text: "Parce que $5$ est un nombre premier"
@@ -870,7 +870,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.congruence-puissance-mal-reduite
         feedback: >
-          Tu as sans doute reduit $100$ modulo $3$ correctement
+          Tu as sans doute réduit $100$ modulo $3$ correctement
           ($100 = 3\times33+1$) mais oublie le "+1" a la fin :
           $2^{100} \equiv 2^{3\times33} \times 2^1$, et il reste ce
           facteur $2^1 = 2$, pas $1$.
@@ -952,7 +952,7 @@ items:
       Propriété : un entier est congru, modulo $9$, a la somme de ses
       chiffres (car $10 \equiv 1 \pmod 9$). Ici :
       $$3+7+2+5 = 17$$
-      Comme $17 \ge 9$, on reduit encore :
+      Comme $17 \ge 9$, on réduit encore :
       $$17 = 9 \times 1 + 8$$
       Le reste de $3725$ par $9$ est donc $8$.
 
@@ -1023,7 +1023,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.pgcd-plus-grand-oublie
         feedback: >
-          $0$ est le signal d'ARRÊT de l'algorithme (on s'arrete quand le
+          $0$ est le signal d'ARRÊT de l'algorithme (on s'arrête quand le
           reste devient nul), mais ce n'est pas le résultat. Le PGCD est
           le reste non nul juste AVANT, a l'étape précédente.
       - id: C
@@ -1051,7 +1051,7 @@ items:
     solution: |
       L'algorithme d'Euclide repose sur la propriété $\mathrm{PGCD}(a,b)
       = \mathrm{PGCD}(b, r)$ ou $r$ est le reste de $a$ par $b$. On
-      repete : diviser, garder (diviseur, reste), jusqu'a tomber sur un
+      répète : diviser, garder (diviseur, reste), jusqu'à tomber sur un
       reste nul. Le PGCD cherche est alors le dernier reste NON NUL
       obtenu, pas $0$ lui-même et pas un quotient.
 
@@ -1212,7 +1212,7 @@ items:
       Le théorème de Gauss dit : si $a\mid bc$ ET $\mathrm{PGCD}(a,b)=1$,
       alors $a\mid c$. Ici $a=6$, et on veut tester $b=4$ ou $b=9$ :
       $$\mathrm{PGCD}(6,4) = 2 \neq 1 \qquad \mathrm{PGCD}(6,9) = 3 \neq 1$$
-      L'hypothèse de Gauss echoue dans les deux cas : le théorème ne
+      L'hypothèse de Gauss échoue dans les deux cas : le théorème ne
       s'applique pas. Et de fait, $6\nmid4$ (car $4<6$) et $6\nmid9$ (car
       $9=6\times1+3$) : le produit $4\times9=36$ est divisible par $6$
       sans qu'aucun des facteurs ne le soit.
@@ -1267,12 +1267,12 @@ items:
       (divisible par $4$ et $6$, pas par $24$).
     solution: |
       Si $\mathrm{PGCD}(a,b)=1$, alors "divisible par $a$ et par $b$"
-      entraine "divisible par $ab$" (conséquence de Gauss). Mais ici :
+      entraîne "divisible par $ab$" (conséquence de Gauss). Mais ici :
       $$\mathrm{PGCD}(4,6) = 2 \neq 1$$
       l'hypothèse manque, et la conclusion peut être fausse.
       Contre-exemple : $c=12$ est divisible par $4$ ($12=4\times3$) et
       par $6$ ($12=6\times2$), mais pas par $24$. En réalité, "divisible
-      par $4$ et $6$" entraine seulement "divisible par
+      par $4$ et $6$" entraîne seulement "divisible par
       $\mathrm{PPCM}(4,6)=12$", pas par $24$.
 
   - id: AR-20
@@ -1293,7 +1293,7 @@ items:
           Il ne suffit pas de tester $2, 3, 5, 7$ : $143$ n'est divisible
           par aucun d'eux, mais il faut continuer jusqu'a
           $\sqrt{143}\approx12$. Or $143 = 11\times13$, et $11 \le 12$ :
-          le test s'est arrete trop tot.
+          le test s'est arrêté trop tôt.
       - id: B
         text: "Non : $143 = 11 \\times 13$"
         correct: true
@@ -1354,7 +1354,7 @@ items:
         misconception: mc.math.maths_arithmetique.pgcd-plus-grand-oublie
         feedback: >
           Tu as garde chaque facteur premier commun une seule fois
-          (exposant $1$), sans prendre le plus PETIT exposant present
+          (exposant $1$), sans prendre le plus PETIT exposant présent
           dans les deux decompositions. Pour $2$, le plus petit exposant
           est $\min(3,2)=2$, pas $1$ : il faut $2^2$, pas $2^1$.
       - id: C
@@ -1458,7 +1458,7 @@ items:
         misconception: mc.math.maths_arithmetique.diophantienne-critere-existence
         feedback: >
           $15$ et $6$ ne sont en effet pas premiers entre eux
-          ($\mathrm{PGCD}(15,6)=3$), mais cela n'empeche pas les
+          ($\mathrm{PGCD}(15,6)=3$), mais cela n'empêche pas les
           solutions d'exister. Le critère exact est : $ax+by=c$ a des
           solutions si et seulement si $\mathrm{PGCD}(a,b)$ DIVISE $c$.
           Ici $3\mid9$, donc il y a bien des solutions.
@@ -1479,7 +1479,7 @@ items:
         feedback: >
           Le signe ou la positivité de $9$ n'a rien a voir avec
           l'existence de solutions entières. Le critère est
-          arithmetique : $\mathrm{PGCD}(15,6)=3$ doit diviser $9$, ce qui
+          arithmétique : $\mathrm{PGCD}(15,6)=3$ doit diviser $9$, ce qui
           est vrai ici, mais pas parce que $9$ est positif.
     correct_feedback: >
       Exact. $ax+by=c$ a des solutions entières si et seulement si
@@ -1622,7 +1622,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.solution-mise-a-echelle
         feedback: >
-          $(-2,3)$ verifie $112x+76y=4$, pas $8$ : c'est la relation de
+          $(-2,3)$ vérifie $112x+76y=4$, pas $8$ : c'est la relation de
           départ, non mise à l'échelle. Il faut multiplier toute
           l'identité par $8/4=2$ pour atteindre le second membre voulu.
       - id: B

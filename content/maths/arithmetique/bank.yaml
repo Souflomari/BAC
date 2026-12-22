@@ -309,7 +309,7 @@ entries:
             note: "Même nombre x puissance douze, deux valeurs : la question 1.b donne 1, la question 1.d donne 3."
           - math: '1 \equiv 3 \pmod{13} \implies 13 \mid 2'
             note: "13 diviserait alors 3 moins 1, soit 2."
-          - math: '13 \nmid 2 \implies (D)\ \text{ne possede aucune solution dans}\ \mathbb{Z}\times\mathbb{Z}'
+          - math: '13 \nmid 2 \implies (D)\ \text{ne possède aucune solution dans}\ \mathbb{Z}\times\mathbb{Z}'
             note: "Impossible : 13 est plus grand que 2 et ne le divise pas. L'hypothèse de départ (un couple (x,y) solution) est donc fausse."
 
   # ── bk-2022-n-x3 — 2022 N, Exercice 3 : congruences, Euclide, Fermat, Bézout, non-existence de solution pour (E_n) ──
@@ -400,7 +400,7 @@ entries:
             note: "2 divise n et 2 est le plus petit nombre premier possible : p = 2."
           - math: 'p = 2\ \text{premier avec}\ x\ \text{et avec}\ x+1 \implies x\ \text{et}\ x+1\ \text{tous deux impairs}'
             note: "Reprise de la question 1.b avec p = 2 : être premier avec 2, c'est être impair."
-          - math: 'x\ \text{et}\ x+1\ \text{consecutifs} \implies \text{un des deux est pair}'
+          - math: 'x\ \text{et}\ x+1\ \text{consécutifs} \implies \text{un des deux est pair}'
             note: "Contradiction : deux entiers consécutifs ne peuvent pas être tous les deux impairs."
       - id: q5
         stem: |-

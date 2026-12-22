@@ -731,7 +731,7 @@ entries:
             note: "Initialisation : égalité au rang 0, car u0 = 0."
           - math: '|u_n-\alpha|\le\left(\dfrac12\right)^n|\alpha| \ \Rightarrow\ |u_{n+1}-\alpha|\le\dfrac12|u_n-\alpha|\le\dfrac12\left(\dfrac12\right)^n|\alpha| = \left(\dfrac12\right)^{n+1}|\alpha|'
             note: "Hérédité : on réinjecte la question 2-a dans l'hypothèse de récurrence."
-          - math: '\Rightarrow\ (\forall n\in\mathbb{N})\ ;\ |u_n-\alpha|\le\left(\dfrac12\right)^n|\alpha| \quad (\text{par recurrence})'
+          - math: '\Rightarrow\ (\forall n\in\mathbb{N})\ ;\ |u_n-\alpha|\le\left(\dfrac12\right)^n|\alpha| \quad (\text{par récurrence})'
             note: "Conclusion par récurrence."
       - id: q2-2c
         stem: |-

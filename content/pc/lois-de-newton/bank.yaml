@@ -1429,7 +1429,7 @@ entries:
             note: "Deuxième loi de Newton, bilan à TROIS forces sur le plan horizontal (frottement constant, énoncé)."
           - math: 'm\,a_G = -f \implies a_G = -\frac{f}{m} = \text{constante} < 0'
             note: "Projection horizontale : P et R se compensent verticalement, seul le frottement reste, opposé au mouvement."
-          - math: '\boxed{\text{mouvement rectiligne uniformément retarde (decelere)}}'
+          - math: '\boxed{\text{mouvement rectiligne uniformément retardé (décélère)}}'
             note: "Accélération constante de sens opposé à la vitesse."
       - id: q5
         stem: |-
@@ -1545,7 +1545,7 @@ entries:
 
           On étudie le mouvement du centre d'inertie $G$ du système $(S)$, formé du skieur et ses accessoires, dans le repère $(\text{A}, \vec{i'}, \vec{j'})$ lié à la terre et supposé galiléen.
 
-          A un instant $t = 0$, choisi comme origine des temps, le système $(S)$ part sans vitesse initiale d'une position où $G$ coincide avec $A$.
+          A un instant $t = 0$, choisi comme origine des temps, le système $(S)$ part sans vitesse initiale d'une position où $G$ coïncide avec $A$.
 
           Le mouvement de $G$ se fait suivant la ligne de plus grande pente du plan incliné $AB$, tel que : $AB = A'B'$.
 

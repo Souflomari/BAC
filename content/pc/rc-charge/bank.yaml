@@ -294,7 +294,7 @@ entries:
 
       [[figure:2019-n-x3-figure-1]]
 
-      **I - Etude de la charge du condensateur**
+      **I - Étude de la charge du condensateur**
 
       On met l'interrupteur $K$ sur la position (1) à un instant choisi comme origine des dates ($t = 0$). Un système d'acquisition informatisé adéquat permet de tracer la courbe d'évolution de la charge $q(t)$ du condensateur.
 
@@ -304,7 +304,7 @@ entries:
     questions:
       - id: q1
         stem: |-
-          **1.** **(0,5 pt)** Etablir l'équation différentielle vérifiée par $q(t)$ au cours de la charge du condensateur.
+          **1.** **(0,5 pt)** Établir l'équation différentielle vérifiée par $q(t)$ au cours de la charge du condensateur.
         reasoning: |-
           Même geste qu'au chapitre 2 de la leçon, mais avec la charge $q$ comme inconnue plutôt que $u_C$ : on part de la loi des mailles sur la boucle série, $E = u_R + u_C$ (convention récepteur), puis on exprime chaque tension avec la grandeur qui caractérise son dipôle — la loi d'Ohm pour $R$, la définition de la capacité pour $C$ — et le courant avec le débit de charge $i = \dfrac{dq}{dt}$. Tout doit finir en fonction de la seule inconnue $q$, sinon l'équation mélange deux grandeurs et ne se résout pas.
         steps:
@@ -395,7 +395,7 @@ entries:
     intro: |-
       *Un professeur a consacré, avec ses élèves, une séance de travaux pratiques de physique pour :*
       - *Déterminer expérimentalement la valeur de la capacité d'un condensateur par deux méthodes différentes.*
-      - *Etudier un circuit RLC série.*
+      - *Étudier un circuit RLC série.*
 
       **I - Détermination expérimentale de la capacité d'un condensateur**
 
@@ -488,7 +488,7 @@ entries:
     intro: |-
       *Un professeur a consacré, avec ses élèves, une séance de travaux pratiques de physique pour :*
       - *Déterminer expérimentalement la valeur de la capacité d'un condensateur par deux méthodes différentes.*
-      - *Etudier un circuit RLC série.*
+      - *Étudier un circuit RLC série.*
 
       **I - Détermination expérimentale de la capacité d'un condensateur**
 
@@ -841,7 +841,7 @@ entries:
         stem: |-
           **1.2.** La solution de cette équation différentielle est de la forme : $u_C(t) = E\left(1 - e^{-\frac{t}{RC}}\right)$.
 
-          **1.2.1.** **(0,5 pt)** Etablir l'expression de l'intensité du courant $i(t)$ en fonction de $E$, $R$, $C$ et $t$.
+          **1.2.1.** **(0,5 pt)** Établir l'expression de l'intensité du courant $i(t)$ en fonction de $E$, $R$, $C$ et $t$.
         reasoning: |-
           C'est exactement le calcul mené au chapitre 3 de la leçon : le courant se déduit de $u_C$ sans nouvelle hypothèse, par $i = C\dfrac{du_C}{dt}$. On dérive la forme donnée, on remplace, et le $C$ se simplifie avec le $C$ du dénominateur — on retrouve le résultat déjà établi au chapitre 3, ici avec $RC$ à la place de $\tau$ (puisque $\tau = RC$).
         steps:
@@ -952,7 +952,7 @@ entries:
     questions:
       - id: q1
         stem: |-
-          **1-1-** (0,5 pt) Etablir l'équation différentielle vérifiée par la charge $q(t)$.
+          **1-1-** (0,5 pt) Établir l'équation différentielle vérifiée par la charge $q(t)$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On veut une équation qui ne contienne qu'UNE seule fonction inconnue du temps. Le circuit, lui, en offre trois à la fois — $q$, $u_C$ et $i$ — reliées entre elles. Le geste est donc toujours le même : écrire la loi des mailles, puis remplacer chaque tension par ce que son dipôle impose, jusqu'à ce que seule $q$ subsiste. C'est le mécanisme du chapitre 2 de la leçon, à ceci près que l'inconnue demandée ici est la CHARGE et non $u_C$.
 
@@ -1382,7 +1382,7 @@ entries:
     intro: |-
       Les conducteurs ohmiques, les condensateurs et les bobines sont utilisés dans le montage de différents appareils électroniques
 
-      On étudie dans cet exercice quelques dipôles utilisés pour réaliser une radio simple AM permettant de capter une chaine radio de fréquence $f$.
+      On étudie dans cet exercice quelques dipôles utilisés pour réaliser une radio simple AM permettant de capter une chaîne radio de fréquence $f$.
 
       **Première partie : Charge d'un condensateur par un générateur idéal de tension**
 
@@ -1425,7 +1425,7 @@ entries:
           **Le piège nommé de cette question.** Brancher l'appareil EN SÉRIE dans la boucle, par le réflexe qu'on aurait pour un ampèremètre. L'impédance d'entrée d'un oscilloscope est très élevée : l'insérer en série ouvrirait quasiment le circuit et empêcherait tout courant de circuler.
       - id: q3
         stem: |-
-          **1-3-** (0,5 pt) Etablir l'équation différentielle vérifiée par la charge du condensateur $q(t)$.
+          **1-3-** (0,5 pt) Établir l'équation différentielle vérifiée par la charge du condensateur $q(t)$.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Le chapitre 2 établit l'équation en $u_C$ ; ici l'énoncé veut l'inconnue en CHARGE, $q(t)$. Le pont ne coûte qu'une ligne, avec les deux relations que ce même chapitre rappelle : $i = \dfrac{dq}{dt}$ (le courant est le débit de charge) et $q = C_0\,u_C$, d'où $u_C = \dfrac{q}{C_0}$.
 
@@ -1489,7 +1489,7 @@ entries:
             note: "Confirmation : tau se mesure bien en secondes (chapitre 2)."
       - id: q7
         stem: |-
-          **1-7-** (0,75 pt) En utilisant le graphe $i = f(t)$, déterminer la résistance $R$ et la capacite $C_0$.
+          **1-7-** (0,75 pt) En utilisant le graphe $i = f(t)$, déterminer la résistance $R$ et la capacité $C_0$.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. À $t=0$, l'exponentielle vaut $1$ : $i(0^+) = E/R$, exactement le courant maximal du mécanisme du chapitre 2 (toute la tension $E$ tombe d'abord sur $R$, le condensateur encore déchargé). $i(0^+)$ se lit directement sur le départ de la courbe. Puis, pour $C_0 = \tau/R$, il faut $\tau$ — et c'est là que la figure de ce sujet demande une vigilance particulière.
 
@@ -1572,7 +1572,7 @@ entries:
     intro: |-
       **Les deux parties sont indépendantes**
 
-      **Première partie (02,5 points) : Etude d'un dipôle RC soumis à un échelon de tension ascendant**
+      **Première partie (02,5 points) : Étude d'un dipôle RC soumis à un échelon de tension ascendant**
 
       Les thérmomètres électroniques permettent le repérage des hautes températures non repérables à l'aide des thérmomètres à mercure ou à alcool. Le fonctionnent de certains de ces thérmomètres utilise le comportement du circuit RC soumis à un échelon de tension ascendant, où $R$ est la résistance d'une thermistance.
 
@@ -1598,7 +1598,7 @@ entries:
           **Le piège nommé de cette question.** Flécher $u_C$ et $u_R$ en sens opposés, par le réflexe de vouloir « faire le tour » de la maille en alternant les signes. $C$ et la thermistance sont en série, traversés par le même courant : les deux flèches suivent la MÊME direction — celle opposée au courant, puisque la convention récepteur les oriente toutes deux à contresens.
       - id: q2
         stem: |-
-          **1-2-** (0,5 pt) Etablir l'équation différentielle vérifiée par $u_C(t)$.
+          **1-2-** (0,5 pt) Établir l'équation différentielle vérifiée par $u_C(t)$.
         reasoning: |-
           Rien ne distingue cette thermistance d'un conducteur ohmique ordinaire du point de vue du circuit : c'est une résistance, simplement sensible à la température. La construction du chapitre 2 s'applique donc telle quelle. Loi des mailles en convention récepteur (question 1-1) :
 

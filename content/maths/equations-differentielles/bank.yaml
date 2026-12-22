@@ -124,7 +124,7 @@ entries:
         pour que la banque reste le corpus complet des annales vérifiées.
         Voir la NOTE ÉDITORIALE et la SCOPE NOTE en tête de fichier.
     intro: |-
-      **Equations différentielles et calcul intégral**
+      **Équations différentielles et calcul intégral**
 
       On considère la fonction $h$ définie sur $\mathbb{R}$ par $h(x) = (x+1)e^x$
     note_maison: |-
