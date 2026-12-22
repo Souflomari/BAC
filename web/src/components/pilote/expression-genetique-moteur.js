@@ -338,8 +338,8 @@ const STEPS=[
 {cle:'schema',beat:5,scene:'schema',set:{on:1,pl:0},ctl:'schema',need:()=>S.schema>=REPERES.length,needLabel:'Place les légendes',
   text:['Au bac, on demande souvent ce schéma : il résume toute la synthèse.',
     'Pour chaque repère, du 1 au 6, choisis sa légende.']},
-{cle:'v-traduction',beat:5,scene:'transl',set:{k:1,end:0,met:0,lab:1,hold:1,pep:0,sites:1,rib:1,fin:0},
-  text:[`Un ARNt porte l’anticodon 3′-${sq(CAC)}-5′, écrit sous le codon, base en face de base.`,'Quel acide aminé apporte-t-il ?'],
+{cle:'v-traduction',beat:5,scene:'transl',set:{k:0,end:0,met:0,lab:0,hold:1,pep:0,sites:1,rib:1,fin:0},
+  text:[`Un ARNt porte l’anticodon 3′-${sq(CAC)}-5′, écrit sous le codon, base en face de base.`,`Extrait du tableau du code : ${[AUG,CAC,GUG].map(c=>`${sq(c)} = ${AA3[CODE[c]]}`).join(', ')}.`,'Quel acide aminé apporte-t-il ?'],
   verifie:VF([
     [`L’histidine (${AA3[CODE[CAC]]})`,false,`${CAC}, lu dans le tableau, donnerait ${AA3[CODE[CAC]]}. Mais c’est un anticodon : le codon en face est ${GUG}, qui désigne ${AA3[CODE[GUG]]}.`,`${CAC} est un anticodon : quel codon lui fait face ?`],
     [`La méthionine (${AA3[CODE[AUG]]})`,false,`La méthionine vient avec l’anticodon ${UAC}, en face de ${AUG}. En face de ${CAC}, le codon est ${GUG} : ${AA3[CODE[GUG]]}.`,`Met vient avec l’anticodon ${UAC}. Quel codon fait face à ${CAC} ?`],
@@ -362,18 +362,18 @@ const STEPS=[
     {t:`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(G6S))} : ${AA3[A_HBS.aM]}.${rep('gene-chr')==null?'':rep('gene-chr')===0?' Ton pari du début était le bon.':' Tu avais parié plus : un seul suffit.'}`,a:0},
     {t:'Un nucléotide remplacé par un autre : une [[substitution]]. L’acide aminé change : mutation [[faux-sens]].',a:0},
     {t:'C’est l’allèle βS, celui de la drépanocytose.',a:0,fort:true}]},
-{cle:'silencieuse',beat:6,scene:'atelier',set:{mut:'',sel:C6+2,sh:1},
+{cle:'silencieuse',beat:6,scene:'atelier',set:{mut:'',sel:C6+2,sh:1,ver:0},
   text:[`Autre essai : le dernier ${G6[2]} de ${sq(G6)} devient ${G6A[2]}.`,`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(G6A))}. Que devient la protéine ?`],
-  pari:{label:'Ton pari',reveal:[{p:{mut:SIL},d:600}],apres:{html:'Une mutation n’est donc pas toujours une maladie : celle-ci ne change rien à la protéine.'},opts:[
+  pari:{label:'Ton pari',reveal:[{p:{mut:SIL,ver:1},d:600}],apres:{html:'Une mutation n’est donc pas toujours une maladie : celle-ci ne change rien à la protéine.'},opts:[
     {t:'Rien ne change',fb:`Oui : ${toARN(G6A)} désigne aussi ${AA3[A_SIL.aM]}. Le code est redondant. Mutation [[silencieuse|silencieuse]] : l’allèle change, la protéine non.`},
     {t:'Un acide aminé change',fb:`Regarde le tableau : ${toARN(G6A)} désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. La protéine ne change pas : mutation [[silencieuse|silencieuse]].`},
     {t:'La chaîne s’arrête',fb:`${toARN(G6A)} n’est pas un codon stop : il désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. Mutation [[silencieuse|silencieuse]] : la protéine ne change pas.`}]}},
-{cle:'non-sens',beat:6,scene:'atelier',set:{mut:'',sel:C6,sh:1},
+{cle:'non-sens',beat:6,scene:'atelier',set:{mut:'',sel:C6,sh:1,ver:0},
   text:[`Troisième essai : le premier ${G6[0]} de ${sq(G6)} devient ${A_NS6.cM[0]}.`,`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(A_NS6.cM))}. Que devient la protéine ?`],
-  pari:{label:'Ton pari',reveal:[{p:{mut:NS6},d:600}],opts:[
+  pari:{label:'Ton pari',reveal:[{p:{mut:NS6,ver:1},d:600}],opts:[
     {t:'Un acide aminé change',fb:`${toARN(A_NS6.cM)} ne désigne aucun acide aminé : c’est un codon stop. La chaîne s’arrête après ${A_NS6.len} acides aminés : mutation [[non-sens|non-sens]].`},
     {t:'Rien ne change',fb:`Ce serait vrai si ${toARN(A_NS6.cM)} désignait aussi ${AA3[A_NS6.aN]}. Mais c’est un codon stop : la chaîne s’arrête après ${A_NS6.len} acides aminés. Mutation [[non-sens|non-sens]].`},
-    {t:`Elle s’arrête après ${A_NS6.len} acides aminés`,fb:`Oui. ${toARN(A_NS6.cM)} est un codon stop : la chaîne ne compte que ${A_NS6.len} acides aminés au lieu de ${L_MURE}. Mutation [[non-sens|non-sens]].`}]}},
+    {t:'La chaîne s’arrête',fb:`Oui. ${toARN(A_NS6.cM)} est un codon stop : la chaîne ne compte que ${A_NS6.len} acides aminés au lieu de ${L_MURE}. Mutation [[non-sens|non-sens]].`}]}},
 {cle:'decalage',beat:6,scene:'cadre',set:{u:0,m:0},
   text:[`Dernier essai : on supprime un seul nucléotide, le ${G6[1]} de ${sq(G6)}, sans le remplacer.`,'Combien d’acides aminés vont changer ?'],
   pari:{label:'Ton pari',reveal:[{p:{u:3},d:4800}],opts:[
@@ -506,7 +506,7 @@ const CTL={
         $('#rbm').disabled=k<=1;$('#rbp').disabled=k>=NB;
         const ch=traduire(CDS.slice(0,3*k)).aa;
         $('#ribofb').innerHTML=ty(`${ORD(k)} codon : <b class="eg-seq">${c}</b> · anticodon <b class="eg-seq">3′-${anticodon(c)}-5′</b> → <b>${AA3[a]}</b> (${NOM[a]}).<br>Chaîne : ${chaine(ch)}${k>=NB?'. Tu viens de fabriquer le début de la chaîne β.':''}`);};
-      const goK=k=>{sc.p.hold=0;sc.p.lab=0;const to=clamp(k,1,NB);tweenK(sc,to,700).then(ok=>{if(ok){S.riboMax=Math.max(S.riboMax,to);sync();ctx.majNav();}});};
+      const goK=k=>{sc.p.hold=0;sc.p.lab=0;const to=clamp(k,1,NB);S.riboMax=Math.max(S.riboMax,to);tweenK(sc,to,700).then(ok=>{if(ok){sync();ctx.majNav();}});};
       $('#rbp').addEventListener('click',()=>goK(Math.round(sc.p.k)+1));
       $('#rbm').addEventListener('click',()=>goK(Math.round(sc.p.k)-1));
       sync();}},
@@ -516,7 +516,7 @@ const CTL={
 <div class="eg-row"><span class="eg-k">Insérer avant</span>${seg('eg-btn','Insérer un nucléotide avant','ATGC'.split(''),b=>`data-ins="${b}"`)}</div>
 <div class="eg-row eg-liens"><button type="button" class="eg-lien" id="agdel">Supprimer ce nucléotide</button><button type="button" class="eg-lien" id="agrst">Revenir à l’allèle normal</button></div>
 </div><p class="ctl-note" id="agfb"></p>`,
-    init(){const sc=scenes.atelier;let dit='';
+    init(){const sc=scenes.atelier,b0=ctx.etape().base;let dit='';sc.p.sel=b0.sel;sc.p.mut=b0.mut;sc.render();
       const sync=()=>{const A=analyser(sc.p.mut),k=sc.p.sel,c=Math.floor(k/3),pos=k%3+1;
         const etat=!A.m||A.k!==k?CDS[k]:A.t==='s'?`${CDS[k]} → ${A.b}`:A.t==='d'?`${CDS[k]}, supprimé`:`${CDS[k]}, un ${A.b} inséré avant`;
         $('#agpos').textContent=ty(`triplet ${c}, ${ORD(pos)} nucléotide : ${etat}`);

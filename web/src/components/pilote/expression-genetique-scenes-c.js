@@ -84,7 +84,7 @@ scene('levels',{
     // cellulaire
     const cell=E('g',{transform:'translate(500 310) rotate(-18) scale(1.3 .8)'},this.colG[1]);
     E('path',{d:croissant(100,50),class:'reg f-a'},cell);E('path',{d:croissant(100,50),class:'k-a nofill','stroke-width':2.5},cell);
-    for(let k=-1;k<=1;k++)E('line',{x1:-80,x2:-30,y1:k*34-10,y2:k*34+14,class:'k-ink','stroke-width':2},cell);
+    for(let k=-1;k<=1;k++)E('line',{x1:-82,x2:-57,y1:k*34-6,y2:k*34+8,class:'k-ink','stroke-width':2},cell);
     txt(this.colG[1],500,530,'les fibres déforment','t-sous','middle');txt(this.colG[1],500,554,'le globule en faucille','t-sous','middle');
     // organisme : un petit vaisseau bouché
     const v=this.colG[2];

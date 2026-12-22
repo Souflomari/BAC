@@ -56,7 +56,7 @@ export function analyser(m){
   A.len=tr.stop>0?tr.stop-1:null;            // longueur de la chaîne mûre (sans la Met)
   return A;}
 export const CONNUS={'s:19:T':'C’est l’allèle βS : celui de la drépanocytose.','s:18:A':'C’est l’allèle βC, celui de l’hémoglobine C.','d:19':'Cet allèle existe : FSC 6 (−A), l’une des principales mutations de β-thalassémie au Maroc.'};
-export const ORD=n=>n===1?'1ʳᵉ':n+'ᵉ';
+export const ORD=n=>n===1?'1ᵉʳ':n+'ᵉ';   // devant un nom masculin (codon, nucléotide)
 
 /* NUMÉROTATION — une seule règle, celle des sujets : on compte les triplets depuis le premier
    triplet MONTRÉ. L'indice j d'un codon dans CDS (AUG = 0) est donc le numéro du triplet dans

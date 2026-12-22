@@ -89,12 +89,14 @@ scene('trans',{
     const ends=clamp(p.dn,0,1),hot=p.dir>.5?'t-titre s-ink':'t-sous';
     [this.cL,this.cR].forEach(t=>{t.setAttribute('y',yC);t.style.opacity=ends;t.setAttribute('class',hot);});
     [this.tL,this.tR].forEach(t=>{t.setAttribute('y',yT);t.style.opacity=ends;t.setAttribute('class',hot);});
-    this.cLab.setAttribute('y',yC-36);show(this.cLab,o*p.tpl);this.tLab.setAttribute('y',yT+40);show(this.tLab,p.tpl*o);
+    this.cLab.setAttribute('y',yC-36);show(this.cLab,o*p.tpl);this.tLab.setAttribute('y',yT+48);show(this.tLab,p.tpl*o);
     show(this.dirG,p.dir*(1-o));
     this.fbox.setAttribute('y',yT-29);show(this.fbox,p.fo*p.dna);
     const fx=clamp(p.n-.5,0,20),f0=Math.floor(fx),front=lerp(XT(f0),XT(Math.min(f0+1,20)),fx-f0);
     // l'enzyme couvre d'abord les deux brins (elle les ouvre), puis le seul brin transcrit et l'ARNm (elle lit et assemble)
     const top=lerp(yC-34,yM-40,p.ez);
+    // au début du brin, l'enzyme s'arrête avant le 3′ ; à la fin, avant le 5′
+    const g0=Math.max(-54,96-front),g1=Math.min(54,904-front);this.polR.setAttribute('x',g0.toFixed(1));this.polR.setAttribute('width',(g1-g0).toFixed(1));
     this.polR.setAttribute('y',top);this.polR.setAttribute('height',Math.max(0,yT+26-top));
     this.polT.setAttribute('y',top-14);this.polT.setAttribute('x',(clamp(front,122,878)-front).toFixed(1));
     this.pol.setAttribute('transform',`translate(${front.toFixed(1)} 0)`);
@@ -241,10 +243,10 @@ scene('transl',{
   build(g){
     /* le ribosome : deux sous-unités ; la grande porte les sites P (à gauche) et A (à droite) */
     this.rib=E('g',{},g);
-    E('rect',{x:-118,y:276,width:236,height:184,rx:60,class:'rulebody'},this.rib);
-    E('rect',{x:-108,y:490,width:216,height:70,rx:32,class:'rulebody'},this.rib);
-    this.siteG=E('g',{},this.rib);
-    [[-PAS/2,'P'],[PAS/2,'A']].forEach(([x,l])=>{E('rect',{x:x-46,y:300,width:92,height:150,rx:10,class:'k-dim nofill','stroke-width':1.5,'stroke-dasharray':'5 4'},this.siteG);txt(this.siteG,l==='P'?x-8:x+8,296,'site '+l,'t-sous',l==='P'?'end':'start');});
+    this.ribH=E('rect',{x:-118,y:276,width:236,height:184,rx:60,class:'rulebody'},this.rib);
+    this.ribB=E('rect',{x:-108,y:490,width:216,height:70,rx:32,class:'rulebody'},this.rib);
+    this.siteG=E('g',{},this.rib);this.siteB={};
+    [[-PAS/2,'P'],[PAS/2,'A']].forEach(([x,l])=>{const sg=this.siteB[l]=E('g',{},this.siteG);E('rect',{x:x-46,y:300,width:92,height:150,rx:10,class:'k-dim nofill','stroke-width':1.5,'stroke-dasharray':'5 4'},sg);txt(sg,l==='P'?x-8:x+8,296,'site '+l,'t-sous',l==='P'?'end':'start');});
     this.ribT=txt(this.rib,0,590,'ribosome','t-sous','middle');
     /* l'ARNm */
     this.sg=E('g',{},g);
@@ -311,8 +313,11 @@ scene('transl',{
     const p=this.p,k=p.k,e=p.end;
     // le ribosome couvre deux codons : site P sur le codon k−1, site A sur le codon k
     const rx=CXL(0)+PAS/2+Math.max(0,k-1)*PAS-(1-p.rib)*240;
-    this.rib.setAttribute('transform',`translate(${rx.toFixed(1)} 0)`);show(this.rib,p.on*clamp(p.rib*1.5,0,1));
-    show(this.siteG,p.sites);show(this.ribT,1-p.lab);
+    this.rib.setAttribute('transform',`translate(${rx.toFixed(1)} 0)`);show(this.rib,p.on*clamp(p.rib*1.5,0,1)*(1-clamp((e-.4)/.6,0,1)));
+    // à la fin, les deux sous-unités s'écartent puis s'effacent : le ribosome se détache
+    this.ribH.setAttribute('transform',`translate(0 ${(-46*e).toFixed(1)})`);this.ribB.setAttribute('transform',`translate(0 ${(46*e).toFixed(1)})`);
+    show(this.siteG,p.sites*(1-clamp(e*3,0,1)));show(this.siteB.A,1-p.lab);   // les traits de légende passent là où est le site A
+    show(this.ribT,1-p.lab);
     const f=Math.max(e,p.fin);   // « fin » montre la fin du message (UAA au site A) sans le dire ; « end » ajoute la légende
     show(this.sg,p.on*(1-f));show(this.sgL,p.on*(1-p.lab));show(this.eg,f);show(this.egL,e);show(this.trF,f*(1-e));
     const hold=.4*p.hold;   // tant que « hold » vaut 1, l'ARNt garde son acide aminé : on peut le montrer
@@ -345,9 +350,9 @@ scene('atelier',{
     txt(this.top,8,196,'brin','t-sous');txt(this.top,8,228,'transcrit','t-sous');
     txt(this.top,8,262,'ARNm','t-sous');
     txt(this.top,8,304,'acides','t-sous');txt(this.top,8,336,'aminés','t-sous');
-    txt(this.top,XA(0)-26,150,'5′','t-sous','middle');txt(this.top,XA(20)+26,150,'3′','t-sous','middle');
-    txt(this.top,XA(0)-26,202,'3′','t-sous','middle');txt(this.top,XA(20)+26,202,'5′','t-sous','middle');
-    txt(this.top,XA(0)-26,262,'5′','t-sous','middle');txt(this.top,XA(20)+26,262,'3′','t-sous','middle');
+    txt(this.top,XA(0)-32,150,'5′','t-sous','middle');txt(this.top,XA(20)+26,150,'3′','t-sous','middle');
+    txt(this.top,XA(0)-32,202,'3′','t-sous','middle');txt(this.top,XA(20)+26,202,'5′','t-sous','middle');
+    txt(this.top,XA(0)-32,262,'5′','t-sous','middle');txt(this.top,XA(20)+26,262,'3′','t-sous','middle');
     this.selR=E('rect',{y:118,width:32,height:94,rx:3,class:'reg f-a'},this.top);
     this.selK=E('rect',{y:118,width:32,height:94,rx:3,class:'k-a nofill','stroke-width':2},this.top);
     this.caret=E('g',{},this.top);E('line',{x1:0,x2:0,y1:120,y2:210,class:'k-a','stroke-width':3},this.caret);this.caretT=txt(this.caret,0,114,'','t-sous','middle');

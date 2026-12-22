@@ -59,7 +59,7 @@ export const EXERCICES = [
     gen(h) {
       let s;
       do s = triplets(h, h.int(3, 5)).join("");
-      while (!s.includes("T"));
+      while (!s.includes("T") || !s.includes("A")); // sans A, deux pièges deviennent la même chaîne
       const R = toARN(s);
       return {
         enonce: `<p>Voici un fragment du <b>brin non transcrit</b> d’un gène :</p><p>5′-${groupe(s)}-3′</p>`,
@@ -190,7 +190,7 @@ export const EXERCICES = [
         "L’ARNm contient du ribose ; l’ADN, du désoxyribose.",
         "L’ARNm est fait d’un seul brin.",
         "L’ARNm contient de l’uracile (U), pas de thymine (T).",
-        "L’ARNm est fabriqué dans le noyau, puis traduit dans le cytoplasme.",
+        "L’ARNm est traduit dans le cytoplasme.",
       ];
       const faux = [
         { t: "L’ARNm contient de la thymine (T).", fb: "Dans l’ARN, l’uracile (U) remplace la thymine (T).", erreur: "mettre T dans l’ARN" },
@@ -336,7 +336,7 @@ export const EXERCICES = [
     titre: "Les phases de la traduction",
     niveau: 1,
     capacites: CAP("2.2.3"),
-    erreurs: ["confondre les phases de la traduction", "inverser les sites P et A", "le ribosome fabrique les acides aminés", "traduction dans le noyau"],
+    erreurs: ["confondre les phases de la traduction", "inverser les sites P et A", "le ribosome fabrique les acides aminés", "traduction dans le noyau", "confondre transcription et traduction", "confondre ARN et protéine"],
     gen(h) {
       const stop = h.pick(STOPS);
       const ev = h.pick([
