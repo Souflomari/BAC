@@ -116,7 +116,7 @@ function remonter(t,k){
   const v=vise.toFixed(1)+'px';t.style.setProperty('font-size',v,'important');t.__mien=t.style.getPropertyValue('font-size');t.__k=k;t.__fs0=fs;t.__fsu=vise;
 }
 // Un texte grossi qui en touche un autre se range de lui-même, dans cet ordre : s'il est la ligne du bas d'une
-// pile (un titre et son sous-titre), il descend de quelques unités (au plus 14, jamais s'il porte déjà une
+// pile (un titre et son sous-titre), il descend de quelques unités (au plus 14 de plus que la ligne du dessus, jamais s'il porte déjà une
 // transformation) ; sinon le plus léger des deux redescend par pas de 1,2 px réel, jamais sous sa taille
 // d'origine. Mieux vaut un texte petit qu'un texte illisible. À chaque étape on repart de la taille
 // plancher, une fois la scène posée.
@@ -143,11 +143,16 @@ function degonfler(){
     for(let i=0;i<T.length;i++){const a=R[i];if(a.width<1)continue;
       for(let j=i+1;j<T.length;j++){const c=R[j];if(c.width<1)continue;
         const w=Math.min(a.right,c.right)-Math.max(a.left,c.left),h=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);
-        if(!(w>1&&h>2&&w*h/Math.min(a.width*a.height,c.width*c.height)>.12))continue;
+        // sur la même ligne, deux étiquettes longues qui se mordent d'une lettre ne partagent que 5 % de leur surface :
+        // elles se lisent collées quand même
+        const ligne=h>.6*Math.min(a.height,c.height);
+        if(!(ligne?w>0:w>1&&h>2&&w*h/Math.min(a.width*a.height,c.width*c.height)>.12))continue;
         if(T[i].__mien==null&&T[j].__mien==null)continue;
-        const bas=a.top<=c.top?T[j]:T[i],pile=h<.6*Math.min(a.height,c.height),du=(h+1)/k;
-        if(pile&&!bas.getAttribute('transform')&&(bas.__push||0)+du<=POUSSEE_MAX){pousse.set(bas,Math.max(pousse.get(bas)||0,du));continue;}
-        const dues=[T[i],T[j]].filter(reste).sort((x,y)=>cle(x)-cle(y));if(dues.length)vic.add(dues[0]);}}
+        const [haut,bas]=a.top<=c.top?[T[i],T[j]]:[T[j],T[i]],pile=h<.6*Math.min(a.height,c.height),du=(h+1)/k;
+        if(pile&&!bas.getAttribute('transform')&&(bas.__push||0)+du<=POUSSEE_MAX+(haut.__push||0)){pousse.set(bas,Math.max(pousse.get(bas)||0,du));continue;}
+        const dues=[T[i],T[j]].filter(reste).sort((x,y)=>cle(x)-cle(y));if(dues.length)vic.add(dues[0]);
+        // deux jumelles (même taille d'origine, même graisse : deux têtes de colonne) descendent ensemble
+        if(dues.length>1&&dues[0].__fs0===dues[1].__fs0&&getComputedStyle(dues[0]).fontWeight===getComputedStyle(dues[1]).fontWeight)vic.add(dues[1]);}}
     if(!vic.size&&!pousse.size)break;
     pousse.forEach((du,t)=>{t.__push=(t.__push||0)+du;t.style.transform='translateY('+t.__push.toFixed(1)+'px)';});
     vic.forEach(t=>{const cur=t.__fsu,cible=Math.max(t.__fs0,cur-1.2/k);t.style.setProperty('font-size',cible.toFixed(1)+'px','important');t.__mien=t.style.getPropertyValue('font-size');t.__fsu=cible;});

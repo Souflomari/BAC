@@ -216,8 +216,9 @@
 .pilote :where([data-pilote-scene] text.s-onsig, [data-pilote-scene] text.sans-halo) { stroke: none; }
 .pilote .scene.on { pointer-events: auto; }
 /* Le noyau règle la taille et la position des textes de scène (téléphone) et les relit aussitôt : sans
-   transition, y compris sous « mouvement réduit » où le filet global laisse 0,01 ms à chaque propriété. */
-.pilote [data-pilote-scene] text { transition: none !important; }
+   transition, y compris sous « mouvement réduit » où le filet global laisse 0,01 ms à chaque propriété : les <tspan> aussi, ils héritent
+   la taille avec un temps de retard, et le texte rétrécissait jusqu’au bout. */
+.pilote [data-pilote-scene] text, .pilote [data-pilote-scene] text * { transition: none !important; }
 /* Même raison pour les formules : le lecteur réduit le corps d'une formule trop large puis la remesure
    (noyau.js, ajusteMath). Sous « mouvement réduit », le corps remis à sa valeur passait par une transition de
    0,01 ms, et la mesure prise aussitôt lisait encore le corps réduit. */
@@ -289,6 +290,9 @@
 @media (max-width: 899px) {
   .pilote { height: auto; --scene-tel: 42vh; }
   .pilote .pilote-barre { flex-wrap: wrap; gap: 10px; }
+  /* un titre long passe sur deux lignes au lieu de toucher le bord (360 px) */
+  .pilote .pilote-titre { white-space: normal; }
+  .pilote .pilote-titre h1 { line-height: 1.2; text-wrap: balance; }
   .pilote .beats { order: 3; flex-basis: 100%; }
   .pilote .beat { min-width: 0; flex: var(--n) 1 0; }
   .pilote .beat span { display: none; }
