@@ -49,7 +49,7 @@ export function scenesB(ctx, O) {
       const n = cr.p.length, xs = n === 1 ? [560] : [400, 720];
       // ligne 1 : les parents
       this.r1 = E("g", {}, X); const g1 = this.r1;
-      fx(g1, 40, 168, "Parents", "t-titre s-ink", "start", 26);
+      fx(g1, 40, 168, n === 1 ? "Individu" : "Parents", "t-titre s-ink", "start", 26);
       cr.p.forEach((ph, i) => {
         if (cr.ic && cr.ic[i]) graine(g1, xs[i], 150, 28, cr.ic[i]);
         fx(g1, xs[i], 232, ph, "t-big2 s-ink", "middle", 42);
@@ -176,7 +176,16 @@ export function scenesB(ctx, O) {
           const retire = tel ? ["geno", "obs", "w"] : ["obs", "geno"];
           while (taille(L) < mini && L.length > 1) { const k = retire.find((r) => L.some((l) => l[0] === r)); if (!k) break; L = L.filter((l) => l[0] !== k); }
           const fs0 = taille(L), minuscule = fs0 < (tel ? 20 : 11.5), fs = Math.max(8, fs0), lh = fs * 1.3, top = Y0 + h / 2 - ((L.length - 1) * lh) / 2 + fs * 0.34;
+          // au téléphone, une colonne étroite et haute porte son phénotype à la verticale plutôt que rien
+          const debout = tel && w >= 40 && w < 100 && h >= 160 && (minuscule || w < 60);
           c.t.forEach((t, j) => {
+            t.removeAttribute("transform");
+            if (debout) {
+              if (j) { t.style.opacity = 0; return; }
+              const xm = X0 + w / 2 + 11, ym = Y0 + h / 2;
+              setFx(t, sup(x.phe), 32); t.setAttribute("x", f1(xm)); t.setAttribute("y", f1(ym)); t.setAttribute("transform", `rotate(-90 ${f1(xm)} ${f1(ym)})`);
+              t.style.opacity = fait; return;
+            }
             const l = L[j];
             if (!l) { t.style.opacity = 0; return; }
             setFx(t, sup(l[1]), fs);

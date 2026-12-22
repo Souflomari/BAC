@@ -77,7 +77,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       const Y = this.Y;
       setL(this.br, xCM(0), Y - 92, xCM(d), Y - 92);
       this.brT.setAttribute("x", f1((xCM(0) + xCM(d)) / 2)); this.brT.setAttribute("y", f1(Y - 102));
-      setFx(this.brT, `${fr(d, d % 1 ? 1 : 0)}${NB}cM`, 28); show(this.brT, cm);
+      setFx(this.brT, `${fr(d, d % 1 ? 1 : 0)}${NB}cM`, 28); show(this.brT, cm); show(this.br, cm);
       setFx(this.r1, `distance = ${fr(d, d % 1 ? 1 : 0)}${NB}cM`, 34); show(this.r1, cm);
       setFx(this.r2, `recombinés attendus : ${fr(d, d % 1 ? 1 : 0)}${NB}%`, 34);
       setFx(this.r3, `soit ${fr(d / 2, 1)}${NB}% par classe de recombinés`.replace(",0", ""), 28);
@@ -113,7 +113,6 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       fx(this.d, 456, yc(SV22.ailes) + 66, "distance entre les gènes, en cM", "t-lab s-dim", "start", 22);
       this.t22 = E("g", {}, this.d);
       this.mark = E("rect", { x: 526, y: 262, width: 430, height: 44, rx: 6, class: "reg f-a" }, this.t22);
-      this.mark.style.display = "none";
       SUJET22.forEach(([t, k], i) => fx(this.t22, 540, 230 + i * 62, t, k === true ? "t-lab2 s-ink" : k === "dim" ? "t-lab s-dim" : "t-lab s-ink", "start", 24));
       this.markD = E("rect", { x: 420, y: yc(SV22.corps) - 18, width: 100, height: yc(SV22.ailes) - yc(SV22.corps) + 40, rx: 6, class: "reg f-a" }, this.d);
       this.x2 = E("g", {}, g);

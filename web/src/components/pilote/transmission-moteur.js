@@ -220,7 +220,7 @@ const STEPS = [
 { cle: "deux-pour-un", beat: 4, scene: "echiquier", set: CX({ cr: CR_J, v3: 1, fcnt: 1 }), sujet: "le rapport 2 pour 1",
   text: [`Deux parents G//g donneraient 3 jaunes pour 1 grise. On compte ${PC24.jaunes} pour ${PC24.grises}, soit ${fr(PC24_RAPPORT, 1)} pour 1.`, { t: "Pourquoi ce rapport ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { crx: 0, grille: 1, G: D(CAS.letal, { sub: "F1 × F1 : G//g × G//g ; G jaune, g gris" }), fill: 4, phe: 1 }, d: 1800 }], opts: [
-    { t: "une erreur d’expérience : trop peu de souris", fb: `Tu as cru à une erreur d’expérience. Avec ${PC24_N} souris, 3 pour 1 donnerait environ ${fr(PC24_ATT31.jaunes, 0)} et ${fr(PC24_ATT31.grises, 0)}, et 2 pour 1 environ ${fr(PC24_ATT21.jaunes, 0)} et ${fr(PC24_ATT21.grises, 0)} : on en compte ${PC24.jaunes} et ${PC24.grises}, tout près de 2 pour 1.` },
+    { t: "le hasard : trop peu de souris comptées", fb: `Tu as cru à un effet du hasard. Avec ${PC24_N} souris, 3 pour 1 donnerait environ ${fr(PC24_ATT31.jaunes, 0)} et ${fr(PC24_ATT31.grises, 0)}, et 2 pour 1 environ ${fr(PC24_ATT21.jaunes, 0)} et ${fr(PC24_ATT21.grises, 0)} : on en compte ${PC24.jaunes} et ${PC24.grises}, tout près de 2 pour 1.` },
     { t: "les embryons G//G meurent avant la naissance", fb: "Tu avais vu juste : la case G//G est barrée. Restent deux cases [G] pour une case [g], donc 2 pour 1. C’est un [[gene-letal|gène létal]]." },
     { t: "il naît plus de souris grises que prévu", fb: "Ce n’est pas un excès de grises : ce sont des jaunes qui manquent. La case G//G est barrée, il reste 2 [G] pour 1 [g]." }] } },
 { cle: "letal-calc", beat: 4, scene: "echiquier", set: GR(D(CAS.letal, { sub: "F1 × F1 : G//g × G//g ; G jaune, g gris" }), { fill: 4, phe: 1 }), sujet: "compter sur les cases des vivants",
@@ -334,7 +334,7 @@ const STEPS = [
   verifie: { apres: { html: `Avec un crossing-over à chaque méiose, 2 gamètes sur 4 seraient recombinés : 50${NB}%. Pour des gènes liés, on n’observe pas plus de 50${NB}% de recombinés.` }, ...VF([
     ["dans peu de méioses", true, `Oui : un crossing-over donne 2 gamètes recombinés sur 4, et on n’en compte que ${pc(SV24R_REC, 0)}.`],
     ["à chaque méiose", false, `Tu as cru que tout est échangé à chaque fois. Ce serait 2 gamètes recombinés sur 4, donc 50${NB}%, pas ${pc(SV24R_REC, 0)}.`, "Combien de recombinés si chaque méiose avait un crossing-over ?"],
-    ["jamais : ces souris sont des erreurs", false, "Les souris [G, ℓ] et [g, L] existent : un crossing-over a bien eu lieu, mais rarement.", "Des gamètes G ℓ existent-ils sans crossing-over ?"]]) } },
+    ["jamais : ces souris sont des mutants", false, "Les souris [G, ℓ] et [g, L] existent : un crossing-over a bien eu lieu, mais rarement.", "Des gamètes G ℓ existent-ils sans crossing-over ?"]]) } },
 
 /* ===== 7. la distance et la carte ===== */
 { cle: "double", beat: 7, scene: "carte", set: { cur: 3, tr: 0, pos: 0, cm: 0, rs: 0, nm: ["G", "L"] }, ctl: "curseur", need: () => S.ans.double != null && S.cpos.size >= 2, needLabel: "Déplace L deux fois", sujet: "la distance et les recombinés",
@@ -431,7 +431,7 @@ const STEPS = [
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
     ["tous A//a", true, "Oui : A//A ne naît pas, il ne reste que A//a parmi les [A]."],
     ["A//A ou A//a", false, "Tu as compté les [A] comme pour un gène ordinaire. Ici les A//A ne naissent pas.", "Un 2 pour 1 laisse-t-il naître les A//A ?"],
-    ["des A//A, et ⅓ est une erreur", false, "Tu as pris un 2 pour 1 pour une erreur d’expérience. C’est la signature d’un gène létal.", "Que signale un rapport 2 pour 1 ?"]]) } },
+    ["des A//A, et l’écart vient du hasard", false, "Tu as mis un 2 pour 1 sur le compte du hasard. C’est la signature d’un gène létal.", "Que signale un rapport 2 pour 1 ?"]]) } },
 { cle: "q3", beat: 9, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "la distance sur le total",
   text: ["Le troisième : la distance.", { t: `Test-cross : ${Q3.p1}, ${Q3.p2}, ${Q3.r1} et ${Q3.r2} descendants. La distance ?`, fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
@@ -509,7 +509,7 @@ function majCurseur() { const z = root.querySelector("#cuz"); if (z && S.ans.dou
 let minuteur = null, jeton = 0;
 const CTL = {
   // orient : la petite paire se retourne (un demi-tour visible), puis la méiose se rejoue jusqu'aux quatre cellules
-  orient: { html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="ori">Retourne la petite paire</button><button type="button" class="ctl-btn alt${S.mDispo && S.mTypes.size < 4 ? "" : " tr-cache"}" id="montre"${S.mTypes.size >= 4 ? " disabled hidden" : ""}>Montre-moi</button></div><p class="ctl-note" id="orfb"></p><p class="tr-liste" id="orlst"></p>`,
+  orient: { html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="ori">Retourne la petite paire</button><button type="button" class="ctl-btn alt${S.mDispo && S.mTypes.size < 4 ? "" : " tr-cache"}" id="montre"${S.mTypes.size >= 4 ? " disabled hidden" : S.mDispo ? "" : " disabled"}>Montre-moi</button></div><p class="ctl-note" id="orfb"></p><p class="tr-liste" id="orlst"></p>`,
     init() {
       const sc = scenes.meiose; S.mOr = Math.round(sc.p.or2); S.mBusy = false;
       const sync = (k) => {
@@ -521,19 +521,19 @@ const CTL = {
         if (S.mBusy) return; S.mBusy = true; const my = ++jeton, cible = 1 - S.mOr;
         const ici = () => my === jeton && ctx.etape() && ctx.etape().cle === "orientation";
         ctx.stop(); sc.p.gam = 0; sc.p.ph = 3; sc.p.or2 = S.mOr; sc.render();
-        $("#ori").disabled = true;
+        $("#ori").setAttribute("aria-disabled", "true");   // S.mBusy ignore les clics pendant le mouvement ; le bouton reste atteignable au clavier
         await ctx.tween(sc, { or2: cible }, 1000); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { ph: 8 }, 4200); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { gam: 1 }, 500); if (!ici()) { S.mBusy = false; return; }
         S.mOr = cible; typesMeiose(LAB_O, cible, 0, "indep").forEach((t) => S.mTypes.add(t)); S.mBusy = false;
-        const b = $("#ori"); if (b) b.disabled = false;
+        const b = $("#ori"); if (b) b.removeAttribute("aria-disabled");
         sync(cible); if (S.mTypes.size >= 4) { const m = $("#montre"); if (m) { m.disabled = true; m.hidden = true; } }
         ctx.majNav();
       };
       $("#ori").addEventListener("click", jouer);
       $("#montre").addEventListener("click", () => { if (S.mTypes.size < 4) jouer(); });
       sync(S.mTypes.size >= 4 ? S.mOr : null);
-      const dispo = () => { if (S.mTypes.size >= 4) return; S.mDispo = true; const m = $("#montre"); if (m) m.classList.remove("tr-cache"); };
+      const dispo = () => { if (S.mTypes.size >= 4) return; S.mDispo = true; const m = $("#montre"); if (m) { m.disabled = false; m.classList.remove("tr-cache"); } };
       clearTimeout(minuteur); minuteur = setTimeout(() => { const st = ctx.etape(); if (st && st.cle === "orientation") dispo(); }, 20000);
     } },
   // case : l'élève remplit les quatre cases de l'échiquier, une par une (boutons, ou un toucher sur la case)

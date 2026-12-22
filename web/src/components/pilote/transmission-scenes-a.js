@@ -131,7 +131,7 @@ export function scenesA(ctx, O) {
           const duL = j === 1 && cr && gy < 0.5 ? (ob.c.id === "G1" ? SP : -SP) * gx * wT : 0;
           const [lx, ly] = W2(q, vloc, duL);
           const d = clamp((vloc * q.th) / (Math.abs(vloc) * PHI), -1, 1), bas = clamp((d - 0.1) / 0.4, 0, 1);
-          const yb = ly + lerp(lerp(-11, 32, bas), 10.5, wT);
+          const yb = ly + lerp(lerp(/^[gj]/.test(T[j].t || "") ? -18 : -11, 32, bas), 10.5, wT);   // g et j descendent sous la ligne : on les relève au-dessus de la tige
           t.setAttribute("x", f1(lx)); t.setAttribute("y", f1(yb));
           t.textContent = T[j].t; t.setAttribute("class", `me-all ${T[j].pat ? "s-a" : "s-ink"}`);
           const idem = ob.ci && T[j].t === Tp[j].t;
