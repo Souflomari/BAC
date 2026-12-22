@@ -74,7 +74,7 @@ const STEPS = [
   verifie: { reveal: [{ p: { fill: 4 }, d: 2200 }, { p: { wl: 1 }, d: 500 }], apres: { html: `Chaque gamète vaut ½ : ½ × ½ = ${fLab(1, 4)}. Cette leçon applique le même calcul à toute une population.` }, ...VF([
     [`${fLab(1, 4)} : b doit venir des deux parents`, true, `Oui : il faut b du père et b de la mère, soit ½ × ½ = ${fLab(1, 4)}.`],
     [`${fLab(1, 2)} : le père donne b une fois sur deux`, false, "Tu as raisonné sur un seul parent. Un petit reçoit un gamète de chacun : il faut b des deux.", "Combien de parents doivent donner b pour qu’un petit soit b//b ?"],
-    [`${fLab(3, 4)} : trois cases sur quatre portent B`, false, "Tu as pris la part des [B] pour celle des b//b. Seule la case où b rencontre b est b//b.", "Quelles cases de l’échiquier contiennent deux allèles b ?"]]) } },
+    [`${fLab(3, 4)} : trois cases sur quatre portent b`, false, "Tu as compté toutes les cases où b apparaît. Un B//b en porte un seul : la seule case b//b est celle où b rencontre b.", "Quelles cases de l’échiquier contiennent deux allèles b ?"]]) } },
 
 /* ===== 1. l'énigme ===== */
 { cle: "enigme", beat: 1, scene: "effectifs", sujet: "les porteurs sains d’une maladie récessive rare",
@@ -110,7 +110,7 @@ const STEPS = [
     [fl(ESC.f[2]), false, "Tu as pris la fréquence du génotype b//b pour celle de l’allèle b. Les hétérozygotes portent aussi un b : compte les exemplaires.", "Les B//b portent-ils un allèle b ?"],
     [fl(ESC.b / ESC.N), false, "Tu as divisé par le nombre d’escargots. Chacun porte deux exemplaires du gène : divise par 2 N.", "Combien d’exemplaires du gène y a-t-il dans tous les escargots ?"]]) } },
 { cle: "p-par-genotypes", beat: 3, scene: "effectifs", sujet: "p à partir des fréquences génotypiques",
-  set: EF("esc", ["eff", "freq", "exb"], { vis: 3, ti: "Les escargots d’une vallée", su: "un seul gène, deux allèles : B et b", src: SRC }),
+  set: EF("esc", ["eff", "freq", "exB"], { vis: 3, ti: "Les escargots d’une vallée", su: "un seul gène, deux allèles : B et b", src: SRC }),
   deriv: [{ tex: `p=\\dfrac{2\\times${ESC.n[0]}+${ESC.n[1]}}{${tn(ESC.D)}}=${td(ESC.p)}`, alt: `p = (2 × ${ESC.n[0]} + ${ESC.n[1]}) / ${ent(ESC.D)} = ${P}`, r: "On compte les exemplaires de B : deux par B//B, un par B//b, sur 2 N." }],
   text: [{ t: "Avec les fréquences seulement, quelle formule donne p ?", fort: true }],
   pari: { label: "Réponds", apres: { tex: [[`p=f(\\mathrm{B//B})+\\tfrac12\\,f(\\mathrm{B//b})=${td(ESC.f[0])}+${td(ESC.f[1] / 2)}=${td(ESC.p)}`, `p = f(B//B) + ½ f(B//b) = ${fl(ESC.f[0])} + ${fl(ESC.f[1] / 2)} = ${P}`]] }, ...VF([
@@ -137,9 +137,9 @@ const STEPS = [
   set: RC({ ["c" + IBB]: 1, wl: 1 }),
   text: [`La case b//b est remplie, avec son poids.`, { t: "Quelle fraction des descendants est B//b ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { ["c" + Ia]: 1, ["c" + Ib]: 1 }, d: 1800 }], apres: { tex: [[`f(\\mathrm{B//b})=2pq=2\\times${td(ESC.p)}\\times${td(ESC.q)}=${td(2 * ESC.p * ESC.q)}`, `f(B//b) = 2pq = 2 × ${P} × ${Q} = ${DPQ}`]] }, ...VF([
-    [`${DPQ} : deux cases, ${P} × ${Q} chacune`, true, `Oui : B du père et b de la mère, ou b du père et B de la mère. Deux cases de ${PQ}.`],
-    [`${PQ} : une seule case, ${P} × ${Q}`, false, "Tu as compté une seule case. Les B//b se trouvent dans deux cases, selon le parent qui donne b.", "Dans l’échiquier, combien de cases contiennent un B et un b ?"],
-    [`${fl(0.5)} : la moitié, comme dans B//b × B//b`, false, `Tu as repris l’échiquier d’un seul couple B//b. Ici les en-têtes valent ${P} et ${Q}, pas ½.`, "Les en-têtes valent-ils ½ dans l’échiquier de la population ?"]]) } },
+    [`${DPQ} : 2 × ${P} × ${Q}`, true, `Oui : B du père et b de la mère, ou b du père et B de la mère. Deux cases de ${PQ}.`],
+    [`${PQ} : ${P} × ${Q}`, false, "Tu as compté une seule case. Les B//b se trouvent dans deux cases, selon le parent qui donne b.", "Dans l’échiquier, combien de cases contiennent un B et un b ?"],
+    [`${fl(0.5)} : 2 × ½ × ½`, false, `Tu as repris l’échiquier d’un seul couple B//b. Ici les en-têtes valent ${P} et ${Q}, pas ½.`, "Les en-têtes valent-ils ½ dans l’échiquier de la population ?"]]) } },
 { cle: "somme", beat: 4, scene: "rencontre", sujet: "la somme des quatre cases",
   set: RC({ ["c" + Ia]: 1, ["c" + Ib]: 1, ["c" + IBB]: 1, man: 1, wl: 1 }), ctl: "case", need: () => !!S.fini, needLabel: "Touche la case vide",
   text: ["Trois cases sont remplies. Les quatre cases, tirées du pool, donnent les génotypes de la génération suivante : c’est l’idée de la [[loi-hardy-weinberg|loi de Hardy-Weinberg]].", { t: "Touche la case qui manque.", fort: true }] },
@@ -152,7 +152,7 @@ const STEPS = [
     { t: "Dans leurs gamètes, que devient la fréquence de B ?", fort: true }],
   pari: { label: "Je parie", reveal: [{ p: { hq: 0, h1: 1 }, d: 900 }], apres: { html: "Punnett soumet l’objection au mathématicien G. H. Hardy. Sa réponse paraît en 1908 : la fréquence ne change pas. Wilhelm Weinberg, médecin allemand, l’établit seul la même année." }, ...BET([
     [`Elle dépasse ${P} : B, dominant, gagne du terrain`, "C’était l’objection de Yule. La dominance règle le phénotype d’un hétérozygote, pas le nombre d’allèles B qu’il transmet."],
-    [`Elle reste ${P} : aucun allèle ne se perd en route`, "C’est la réponse de Hardy : chaque B//b transmet B une fois sur deux, et les B//B toujours."],
+    [`Elle reste ${P} : aucun allèle ne se perd en route`, "C’est la réponse de Hardy. L’étape suivante la démontre."],
     [`Elle se rapproche de ${fl(0.5)} : les deux allèles s’équilibrent`, "Rien ne pousse les fréquences vers ½ : l’équilibre de Hardy-Weinberg n’est pas l’égalité de p et q."]]) } },
 { cle: "p-prime", beat: 5, scene: "rencontre", sujet: "la preuve que p ne change pas",
   set: RC({ cas: "gen1", phe: 1, su: "génération 1 → génération 2" }),
@@ -183,11 +183,11 @@ const STEPS = [
   pari: { label: "Réponds", apres: { html: "La [[panmixie]] : les unions se font au hasard, dans tout le pool." }, ...VF([
     ["que les couples se forment sans choix", true, "Oui : les fréquences ne se multiplient que si chaque gamète rencontre n’importe quel autre, sans choix du partenaire."],
     ["que l’allèle B soit dominant sur b", false, "Tu as cherché une condition sur les allèles. La dominance dit quel phénotype s’exprime, pas comment les couples se forment.", "La formule q × q dépend-elle de ce qu’exprime l’allèle B ?"],
-    ["que p et q aient la même valeur", false, `Tu as cru que l’équilibre demande p = q. Le produit q × q vaut pour n’importe quel q, ${Q} comme ${fl(0.5)}.`, "Dans l’échiquier de la population, p et q valent-ils pareil ?"]]) } },
+    ["que les deux parents soient b//b", false, "Tu as cru qu’un b//b naît seulement de deux parents b//b. Un parent B//b donne aussi des gamètes b : q les compte tous.", "Un parent B//b peut-il donner un gamète b ?"]]) } },
 { cle: "conditions", beat: 6, scene: "effectifs", sujet: "les conditions de l’équilibre",
   set: EF("vide", [], { ti: "Hardy-Weinberg", su: "les conditions de l’équilibre" }), d: 1,
   text: ["Hardy-Weinberg suppose : une très grande population ; des unions au hasard ; ni mutation, ni migration, ni sélection.", { t: "Que veut dire « ni sélection » ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: "<b>Cinq conditions.</b> Grande population : le hasard ne déplace pas les fréquences. Unions au hasard. Aucun allèle nouveau : pas de mutation. Aucun allèle qui entre ou sort : pas de migration. Aucun génotype favorisé : pas de sélection. Quand l’une manque, c’est la leçon suivante." }, ...VF([
+  pari: { label: "Réponds", apres: { html: "<b>Les conditions de l’équilibre.</b> Grande population : le hasard ne déplace pas les fréquences. Unions au hasard. Aucun allèle nouveau : pas de mutation. Aucun allèle qui entre ou sort : pas de migration. Aucun génotype favorisé : pas de sélection. Quand l’une manque, c’est la leçon suivante." }, ...VF([
     ["chaque génotype laisse autant de descendants", true, "Oui : aucun génotype ne survit ni ne se reproduit mieux qu’un autre."],
     ["aucun individu ne meurt avant de se reproduire", false, "Tu as confondu absence de sélection et absence de mortalité. Des individus peuvent mourir : il suffit que chaque génotype laisse autant de descendants qu’un autre.", "Un génotype qui meurt autant que les autres est-il désavantagé ?"],
     ["les génotypes restent dans les mêmes proportions dès la génération 0", false, "Tu as décrit un résultat de l’équilibre, pas la sélection. Les proportions des génotypes ne se stabilisent d’ailleurs qu’à partir de la génération 1.", "Une proportion stable de génotypes, est-ce une condition ou un résultat ?"]]) } },
@@ -336,7 +336,7 @@ const mots = {
   "pool-genique": { t: "pool génique", d: "L’ensemble des allèles de tous les individus d’une population. Les gamètes que la population produit y puisent leurs allèles." },
   "frequence-allelique": { t: "fréquence d’un allèle", d: "La part d’un allèle parmi tous les exemplaires du gène dans la population. Chaque individu en porte deux : on divise par 2 N, pas par N. On la note p ou q." },
   "frequence-genotypique": { t: "fréquence d’un génotype", d: "La part d’un génotype parmi les individus de la population : l’effectif de ce génotype divisé par N." },
-  "loi-hardy-weinberg": { t: "loi de Hardy-Weinberg", d: "Dans une population qui remplit certaines conditions, les fréquences des génotypes valent p², 2pq et q², et la fréquence d’un allèle ne change pas d’une génération à l’autre." },
+  "loi-hardy-weinberg": { t: "loi de Hardy-Weinberg", d: "Dans une population qui remplit certaines conditions, les fréquences des génotypes valent p², 2pq et q², où p et q sont les fréquences des deux allèles." },
   panmixie: { t: "panmixie", d: "Des unions au hasard dans tout le pool : chaque gamète peut rencontrer n’importe quel autre, sans choix du partenaire." },
   equilibre: { t: "équilibre de Hardy-Weinberg", d: "Une population est à l’équilibre quand ses fréquences génotypiques sont p², 2pq et q² : ses effectifs observés ne diffèrent pas des effectifs théoriques." },
 };
@@ -393,9 +393,9 @@ const CTL = {
       };
       const remplir = () => {
         if (S.cases.has(IHOMO)) return;
-        S.cases.add(IHOMO); sync(1); ctx.stop();
+        S.cases.add(IHOMO); S.fini = true; sync(1); ctx.stop();
         const mon = ++jeton, ici = () => mon === jeton && ctx.etape() && ctx.etape().cle === "somme";
-        ctx.tween(sc, { ["c" + IHOMO]: 1 }, 1700).then(() => { sc.manual.add(IHOMO); if (!ici()) { sc.render(); return null; } sc.render(); sync(2); return ctx.tween(sc, { phe: 1 }, 900); }).then(() => { if (ici()) { S.fini = true; sync(3); ctx.majNav(); } });
+        ctx.tween(sc, { ["c" + IHOMO]: 1 }, 1700).then(() => { sc.manual.add(IHOMO); if (!ici()) { sc.render(); return null; } sc.render(); sync(2); return ctx.tween(sc, { phe: 1 }, 900); }).then(() => { if (ici()) sync(3); });
         ctx.majNav();
       };
       root.querySelectorAll("[data-case]").forEach((b) => b.addEventListener("click", remplir));
