@@ -110,6 +110,7 @@ export default {
     aire: {
       "une seule unité de longueur utilisée": P("unite-aire"),
       "somme des unités à la place du produit": P("unite-aire"),
+      "périmètre du rectangle unité pris pour son aire": P("unite-aire"),
       "aire laissée en unités d’aire": P("unite-aire"),
       "courbe du dessous oubliée": P("aire-dessus-seul"),
       "aire entre deux courbes prise pour la somme des aires": P("aire-somme"),

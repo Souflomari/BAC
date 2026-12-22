@@ -257,7 +257,7 @@ const ex4 = {
             { v: sSansF, fb: "Tu as additionné les carrés sans les multiplier par les effectifs. Chaque carré compte autant de fois que son effectif.", erreur: "effectifs oubliés dans la somme des carrés" }] },
         { type: "nombre", sujet: "la borne inférieure de l’intervalle", q: "Quelle est la borne inférieure de l’intervalle [x̄ − σ ; x̄ + σ], à 0,01 près ?", reponse: S.lo, tol: { abs: 0.011 }, unite: V.u,
           indice: "Soustrais σ à la moyenne.", pieges: [{ v: lo2, fb: "Tu as retranché la variance. L’intervalle s’écrit avec l’écart-type, σ.", erreur: "intervalle x̄ ± V" }] },
-        qcm(h, `Combien d’éléments du lot tombent dans l’intervalle [${f2(S.lo)} ; ${f2(S.hi)}] ?`, `${S.nDans} : ${L.disc ? "les valeurs comprises dans l’intervalle" : "les classes dont le centre est dans l’intervalle"}`,
+        qcm(h, "Combien d’éléments du lot tombent dans l’intervalle [x̄ − σ ; x̄ + σ] ?", `${S.nDans} : ${L.disc ? "les valeurs comprises dans l’intervalle" : "les classes dont le centre est dans l’intervalle"}`,
           [KO(`${comptA} : on arrondit d’abord les bornes à ${ent(loA)} et ${ent(hiA)}`, `Tu as arrondi les bornes avant de compter. Une ${L.disc ? "valeur" : "classe"} hors de [${f2(S.lo)} ; ${f2(S.hi)}] est hors de l’intervalle, même proche d’une borne arrondie.`, "bornes arrondies avant de compter"),
             KO(`${S.N} : tout le lot est dans l’intervalle`, "Tu as cru que l’intervalle contient tout le lot. Il en contient une partie, autour de la moyenne : les valeurs éloignées de la moyenne sont dehors.", "l’intervalle contient tout le lot")], "compter les éléments de l’intervalle"),
       ];

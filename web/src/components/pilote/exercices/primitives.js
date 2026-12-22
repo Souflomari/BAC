@@ -703,14 +703,23 @@ export const EXERCICES = [
         }
         if (mode === "cm") {
           // l'aire en cm² : l'intégrale est donnée, avec les unités du repère
-          const I0 = Q(h.int(2, 17), h.pick([1, 2, 3, 4, 5, 6])), i = h.int(1, 3), j = h.int(1, 3);
-          if (i * j === 1 || i + j === i * j || I0.n <= 0) continue;
-          const u = i * j, ans = I0.mul(Q(u)), sans = I0, seul = I0.mul(Q(i)), somme = I0.mul(Q(i + j));
-          const toutes = [ans, sans, seul, somme];
-          if (new Set(toutes.map((x) => `${x.n}/${x.d}`)).size < 4) continue;
+          const I0 = Q(h.int(2, 17), h.pick([1, 2, 3, 4, 5, 6])), i = h.int(2, 4), j = h.int(2, 4);
+          if (i + j === i * j || I0.n <= 0) continue;
+          const u = i * j, ans = I0.mul(Q(u));
+          // deux leurres sur quatre : les quatre ensemble rendaient toujours une option somme de deux autres, donc aucun
+          // tirage ; le périmètre dépasse la bonne valeur, qui n'est donc pas toujours la plus grande
+          const cm2 = (v) => `$${v.tex()}\\ \\mathrm{cm}^{2}$`;
+          const leurres = h.melange([
+            [I0, "Tu as laissé l’aire en unités d’aire : l’intégrale donne des unités d’aire, qu’il faut convertir en $\\mathrm{cm}^{2}$.", "aire laissée en unités d’aire"],
+            [I0.mul(Q(i)), `Tu as multiplié par une seule unité, ${i} cm. Une unité d’aire est un rectangle de ${i} cm sur ${j} cm.`, "une seule unité de longueur utilisée"],
+            [I0.mul(Q(i + j)), `Tu as additionné les deux unités : ${i} + ${j}. L’aire d’un rectangle est le produit de ses côtés.`, "somme des unités à la place du produit"],
+            [I0.mul(Q(2 * (i + j))), `Tu as pris le périmètre du rectangle unité, 2 × (${i} + ${j}). Une aire se convertit avec l’aire de ce rectangle, ${i} × ${j}.`, "périmètre du rectangle unité pris pour son aire"],
+          ]).slice(0, 2);
+          const toutes = [ans, ...leurres.map((x) => x[0])];
+          if (new Set(toutes.map((x) => `${x.n}/${x.d}`)).size < 3) continue;
           if (sommeDeDeux(toutes)) continue;
           return { enonce: `<p>Le plan est rapporté à un repère ${i === j ? "orthonormé" : "orthogonal"} $(O ; \\vec{\\imath}, \\vec{\\jmath})$ avec $\\|\\vec{\\imath}\\| = ${i}$ cm et $\\|\\vec{\\jmath}\\| = ${j}$ cm. $\\mathcal{D}$ est le domaine limité par la courbe $(C)$ de $f$, la droite $(\\Delta)$ d’équation $y = g(x)$ et les droites $x = 0$ et $x = 1$. On a établi que $\\displaystyle\\int_{0}^{1} \\left(f(x) - g(x)\\right)\\mathrm{d}x = ${I0.tex()}$, avec $f(x) \\geq g(x)$ sur $[0 ; 1]$.</p>`,
-            questions: [{ type: "qcm", q: "Calculer en $\\mathrm{cm}^{2}$ l’aire du domaine $\\mathcal{D}$.", sujet: "convertir une aire en cm²", options: h.melange([Op(`$${ans.tex()}\\ \\mathrm{cm}^{2}$`, true), Op(`$${sans.tex()}\\ \\mathrm{cm}^{2}$`, false, "Tu as laissé l’aire en unités d’aire : l’intégrale donne des unités d’aire, qu’il faut convertir en $\\mathrm{cm}^{2}$.", "aire laissée en unités d’aire"), Op(`$${seul.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as multiplié par une seule unité, ${i} cm. Une unité d’aire est un rectangle de ${i} cm sur ${j} cm.`, "une seule unité de longueur utilisée"), Op(`$${somme.tex()}\\ \\mathrm{cm}^{2}$`, false, `Tu as additionné les deux unités : ${i} + ${j}. L’aire d’un rectangle est le produit de ses côtés.`, "somme des unités à la place du produit")]) }],
+            questions: [{ type: "qcm", q: "Calculer en $\\mathrm{cm}^{2}$ l’aire du domaine $\\mathcal{D}$.", sujet: "convertir une aire en cm²", options: h.melange([Op(cm2(ans), true), ...leurres.map((x) => Op(cm2(x[0]), false, x[1], x[2]))]) }],
             correction: [{ t: `$f(x) \\geq g(x)$ sur $[0 ; 1]$ : l’aire est $\\displaystyle\\int_{0}^{1} \\left(f(x) - g(x)\\right)\\mathrm{d}x = ${I0.tex()}$ unités d’aire.` }, { tex: `1\\ \\text{u.a.} = ${i}\\times${j} = ${u}\\ \\mathrm{cm}^{2}`, r: "L’unité d’aire est celle du rectangle construit sur les deux unités." }, { tex: `\\mathcal{A} = ${I0.tex()}\\times${u} = ${ans.tex()}\\ \\mathrm{cm}^{2}`, r: "On convertit à la toute fin." }] };
         }
         // synthèse (H3) : f ≥ 0 sur [a ; c], f ≤ 0 sur [c ; b] ; ∫ₐᶜ f et ∫ₐᵇ f admis ; l'aire sur [a ; b] en cm²

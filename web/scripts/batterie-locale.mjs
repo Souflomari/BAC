@@ -36,6 +36,7 @@ const ETAPES = [
   ["QCM : absolus", ["node", "scripts/indice-absolu.mjs", "--porte"]],
   ["QCM : refus", ["node", "scripts/indice-refus.mjs", "--porte"]],
   ["QCM : ruses", ["node", "scripts/eleve-ruse.mjs", "--porte"]],
+  ["catalogue d'apprentissage", ["node", "--no-warnings", "--experimental-strip-types", "scripts/apprentissage-catalogue.mjs", "--strict"]],
   ["modèle apprenant", ["node", "scripts/build-learner-inputs.mjs", "--verifie"]],
   ["migrations", ["node", "scripts/portes-migrations.mjs", "--porte"]],
   ["exercices des pilotes", ["node", "--no-warnings", "scripts/pilotes-exercices.mjs", "--porte"]],

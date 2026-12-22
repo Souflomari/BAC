@@ -59,10 +59,12 @@ l'élève : aucun code servi ne lit la liste `erreurs` d'un gabarit. Neon ne les
   même place, la réponse lue dans une autre question). Mesure de départ : 33 signalements dans 19 leçons, plafonnés,
   à faire baisser.
 - `pilotes-mouvement` : toutes les images de toutes les animations, à horloge simulée, donc identiques d'une fois à
-  l'autre. Premier passage : quatre leçons fautives (dosage, primitives, evolution-spontanee, ln-fonction), une seule
-  cause, dans le lecteur commun. La date d'une image peut précéder le départ de l'animation ; la courbe
-  d'accélération partait alors loin en arrière et la scène se dessinait hors du cadre, ou levait une exception
-  (dosage). Corrigé à la source (`noyau.js`, et trois animations écrites à part), au lieu d'une retouche par leçon.
+  l'autre. Premier passage : cinq leçons fautives (dosage, primitives, evolution-spontanee, ln-fonction, limites), une
+  seule cause, dans le lecteur commun. La date d'une image peut précéder le départ de l'animation, surtout sur un
+  téléphone lent : la scène se dessinait alors hors du cadre une image durant, ou levait une exception (dosage). Les 442
+  étapes posées « sans interpolation » y étaient exposées. Corrigé dans `noyau.js`, au lieu d'une retouche par leçon.
+- `apprentissage-catalogue --strict` entre en CI. Il n'y était pas, et il était rouge : l'exercice « aire en cm² » de
+  primitives, une question classique du bac, ne sortait jamais (zéro tirage sur 1 000, 282 après réparation).
 - CI : les leçons passent dans un job `lecons` en trois lots. Aucun contrôle retiré.
 - Le skill de relecture de Neon connaît les conventions du projet et une définition unique des sévérités.
 - `ETAT.md` et `PIPELINE.md` réécrits ; scripts de l'API passés aux modèles courants.

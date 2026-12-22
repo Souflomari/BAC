@@ -170,7 +170,7 @@ root.__lecon={STEPS,BEATS,S};
 function tweenTo(sc,target,d,my){
   const from={...sc.p},keys=Object.keys(target).filter(k=>from[k]!==target[k]);
   if(!keys.length)return Promise.resolve();
-  if(RM.matches)d=0;
+  if(RM.matches||d<=1)d=0; // d:1 = « posée sans interpolation » : aucune image intermédiaire (une fonction déjà changée, une fenêtre encore à 0)
   return new Promise(res=>{const t0=performance.now();
     const step=now=>{if(my!==run)return res();
       const t=d?Math.max(0,Math.min(1,(now-t0)/d)):1,k=ease(t); // max(0) : la date d'une image est celle de son début, donc parfois avant t0 (téléphone lent) ; à d:1, ease(-3) vaut -108

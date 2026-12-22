@@ -38,6 +38,8 @@ jobs:
         run: node --no-warnings scripts/pilotes-exercices.mjs --porte
       - name: Exercices des pilotes réussis sans rien savoir (cliquet par leçon)
         run: node --no-warnings scripts/pilotes-exercices-ruses.mjs --porte
+      - name: Catalogue d'apprentissage à jour (chaque erreur prévue sort encore d'un tirage)
+        run: node --no-warnings --experimental-strip-types scripts/apprentissage-catalogue.mjs --strict
       - name: Réponses lisibles avant la question (cliquet par leçon)
         run: node --no-warnings scripts/pilotes-fuites.mjs --porte
       - name: Plafonds (aucune hausse par rapport à la branche visée)

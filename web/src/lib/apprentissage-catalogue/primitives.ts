@@ -98,9 +98,9 @@ export const PRIMITIVES: CatalogueLecon = {
         "dérivée de la puissance écrite à la place de la primitive": "prim.primitive-derivee",
         "primitive de u′/u prise pour −1/u, ou de u′/u² pour un logarithme": "prim.u-sur-u-confondu",
         "ln(u′) écrit à la place de ln(u)": "prim.ln-de-u-prime",
+        "primitive de cos ou de sin : facteur ou signe oublié": "prim.trigo-signe-facteur",
         "ln u écrit quand u est négatif sur l’intervalle": "prim.ln-valeur-absolue",
         "la dérivée de f écrite à la place d’une primitive": "prim.primitive-derivee",
-        "primitive de cos ou de sin : facteur ou signe oublié": "prim.trigo-signe-facteur",
       },
     },
     "verifier-primitive": {
@@ -150,11 +150,12 @@ export const PRIMITIVES: CatalogueLecon = {
       },
     },
     "aire": {
-      capacites: ["maths-sexp 1.3.3", "maths-sm 1.4.2", "maths-sexp 1.3.2", "maths-sm 1.4.1"], niveau: 3, optionsQcm: 4,
+      capacites: ["maths-sexp 1.3.3", "maths-sm 1.4.2", "maths-sexp 1.3.2", "maths-sm 1.4.1"], niveau: 3, optionsQcm: 3,
       erreurs: {
-        "une seule unité de longueur utilisée": "prim.unite-aire",
         "somme des unités à la place du produit": "prim.unite-aire",
         "aire laissée en unités d’aire": "prim.unite-aire",
+        "périmètre du rectangle unité pris pour son aire": "prim.unite-aire",
+        "une seule unité de longueur utilisée": "prim.unite-aire",
         "morceau du domaine oublié": "prim.aire-morceaux",
         "valeur absolue de l’intégrale globale, sans découper": "prim.aire-morceaux",
         "Chasles lue comme une addition": "prim.chasles-addition",
