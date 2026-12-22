@@ -369,7 +369,7 @@ const STEPS=[
 
 /* ===== 9. au bac ===== */
 {cle:'bac',beat:9,scene:'plan',d:1,set:PL({cercles:'bac',cu:0,pts:'bac',pv:1}),sujet:'traduire M ∈ cercle par une distance',
-  text:['Sciences expérimentales (SVT et Sciences Physiques), 2022, session normale, exercice 2 (3 points), question 4.',`Le point D a pour affixe ${fr(T.BAC.d,0)} (question 1). M, d’affixe ${Z}, est sur le cercle (Γ) de centre D et de rayon ${T.BAC.r1}, et sur le cercle (Γ′) de centre O et de rayon ${T.BAC.r2}.`,{t:'Premier geste pour la question a) ?',fort:true}],
+  text:[`Sciences expérimentales, 2022, session normale, exercice 2, question 4. Le point D a pour affixe ${fr(T.BAC.d,0)}. M, d’affixe ${Z}, est sur les cercles (Γ), de centre D et de rayon ${T.BAC.r1}, et (Γ′), de centre O et de rayon ${T.BAC.r2}.`,{t:'Premier geste pour la question a) ?',fort:true}],
   html:()=>`<div class="lg-copie"><p>${ty(`<b>4 a)</b> (0,25 point) Vérifier que |${Z} + ${-T.BAC.d}| = ${T.BAC.r1}.`)}</p><p>${ty(`<b>4 b)</b> (0,5) Prouver que ${Z} + ${ZB} = ${fr(T.BAC_S,0)} (remarquer que |${Z}| = ${T.BAC.r2}).`)}</p><p>${ty(`<b>4 c)</b> (0,25) En déduire que les cercles (Γ) et (Γ′) se coupent en un point unique qu’on déterminera.`)}</p></div>`,
   verifie:{...VF([
     [`écrire DM = ${T.BAC.r1}, c’est-à-dire |${Z} − <i>d</i>| = ${T.BAC.r1}`,true,`Oui : M ∈ (Γ) signifie DM = ${T.BAC.r1}, et DM est le module de ${Z} − <i>d</i>.`],

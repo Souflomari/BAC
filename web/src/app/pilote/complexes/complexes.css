@@ -18,7 +18,7 @@
 .pilote[data-pilote="complexes"] .lg-saut:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
 
 /* la rédaction attendue au bac : une copie, ligne à ligne */
-.pilote[data-pilote="complexes"] .lg-copie { margin: 2px 0 10px; padding: 8px 14px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 4px; font-size: 1.0625rem; line-height: 1.4; }
+.pilote[data-pilote="complexes"] .lg-copie { margin: 2px 0 10px; padding: 8px 14px; border-left: 3px solid var(--color-text-primary); background: var(--color-surface-container-low); display: grid; gap: 4px; font-size: 1rem; line-height: 1.4; }
 .pilote[data-pilote="complexes"] .lg-copie p { margin: 0; }
 .pilote[data-pilote="complexes"] .lg-copie i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
 .dark .pilote[data-pilote="complexes"] .lg-copie { background: var(--color-surface-container-high); }
@@ -67,6 +67,8 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="complexes"] .cx-cardan .cx-eq { font-size: 38px; }
   .pilote[data-pilote="complexes"] .cx-cardan .cx-fm { font-size: 30px; }
+  /* l'exposant garde la taille calculée pour le grand écran : on le remet à l'échelle de sa ligne */
+  .pilote[data-pilote="complexes"] .cx-cardan :is(.cx-eq, .cx-fm) tspan[font-size] { font-size: .8em; }
   .pilote[data-pilote="complexes"] .cx-quiz .t-big2 { font-size: 54px; }
   .pilote[data-pilote="complexes"] .cx-quiz .t-lab2 { font-size: 36px; }
   .pilote[data-pilote="complexes"] .cx-quiz .t-sous { font-size: 32px; }
