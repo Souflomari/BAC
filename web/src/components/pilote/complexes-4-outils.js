@@ -442,7 +442,7 @@ export const SEGS = {
   mo1: [ray(C(1)), ray(fromPolar(1, MO.k)), { a: C(1), b: MO.z, g: 2, cls: "k-ink" }, { a: fromPolar(1, MO.k), b: MO.z, g: 2, cls: "k-ink" }, ray(MO.z, 2, { cls: "k-a" })],
   ms1: [ray(C(1)), ray(fromPolar(1, MS.k)), { a: C(1), b: MS.z, g: 2, cls: "k-ink" }, { a: fromPolar(1, MS.k), b: MS.z, g: 2, cls: "k-ink" }, ray(MS.z, 2, { cls: "k-a" }), ray(MS.demi, 3, { dash: "5 6" })],
   tr1: [ray(fromPolar(1, TR.x)), ray(fromPolar(1, TR.y)), { a: fromPolar(1, TR.x), b: TR.z, g: 2, cls: "k-ink" }, { a: fromPolar(1, TR.y), b: TR.z, g: 2, cls: "k-ink" }, ray(TR.z, 2, { cls: "k-a" })],
-  di1: [ray(fromPolar(1, DI.x)), ray(fromPolar(1, DI.y)), { a: fromPolar(1, DI.y), b: fromPolar(1, DI.x), g: 2, cls: "k-ink" }, { a: fromPolar(1, DI.x), b: cadd(fromPolar(1, DI.x), fromPolar(1, DI.y)), g: 4, cls: "k-ink", dash: "5 6" }, { a: fromPolar(1, DI.y), b: cadd(fromPolar(1, DI.x), fromPolar(1, DI.y)), g: 4, cls: "k-ink", dash: "5 6" }, ray(DI.z, 3, { cls: "k-a" }), ray(fromPolar(1, DI.m), 4, { dash: "5 6" })],
+  di1: [ray(fromPolar(1, DI.x)), ray(fromPolar(1, DI.y)), { a: fromPolar(1, DI.y), b: fromPolar(1, DI.x), g: 2, cls: "k-ink" }, ray(DI.z, 3, { cls: "k-a" }), ray(fromPolar(1, DI.m), 4, { dash: "5 6" })],
   z8: polySegs(8, 2),
   cr: [{ a: C(0), b: RR.v, g: 2, cls: "k-a", fl: 1 }, { a: RR.A, b: RR.A2, g: 2, cls: "k-a", fl: 1 }],
   ad: AD.Ms.flatMap((m, i) => [{ a: AD.A, b: m, g: 2 + i, cls: "k-dim", dash: "5 6" }, { a: AD.B, b: m, g: 2 + i, cls: "k-dim", dash: "5 6" }]),
