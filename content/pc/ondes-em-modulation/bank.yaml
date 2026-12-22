@@ -1094,7 +1094,7 @@ entries:
             note: "Fréquence propre avec la plus grande capacité C2 (chapitre 6)."
           - math: '\boxed{f_2 \approx 302{,}0\times10^{3}\ \text{Hz} = 302{,}0\ \text{kHz}}'
             note: "Borne basse de la plage de sélection."
-          - math: '\boxed{540\ \text{kHz} \in [302{,}0\,;\,604{,}0]\ \text{kHz} \implies \text{l etage X permet bien la sélection de l émission a 540 kHz}}'
+          - math: '\boxed{540\ \text{kHz} \in [302{,}0\,;\,604{,}0]\ \text{kHz} \implies \text{l’étage X permet bien la sélection de l’émission à 540 kHz}}'
             note: "540 kHz tombe strictement entre les deux bornes : la station voulue est atteignable en réglant C entre C1 et C2."
 
   # ── bk-2015-n-x3b — 2015 N, Exercice 3 (Deuxième partie) : modulation d'amplitude ──

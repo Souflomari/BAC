@@ -753,7 +753,7 @@ entries:
             note: "Estérification (première expérience) : proche de 2/3, le cas canonique du chapitre 4 (K=4, même n0)."
           - math: '\tau_f(2) = \frac{x_f(2)}{n_0} = \frac{0{,}30}{0{,}30} \approx 1{,}0'
             note: "Anhydride (deuxième expérience) : plateau confondu avec n0 = 0,3 mol."
-          - math: '\boxed{\tau_f(2) \approx 1 \implies \text{réaction de l anhydride TOTALE} \qquad \tau_f(1) \approx 0{,}67 \implies \text{estérification LIMITÉE}}'
+          - math: '\boxed{\tau_f(2) \approx 1 \implies \text{réaction de l’anhydride TOTALE} \qquad \tau_f(1) \approx 0{,}67 \implies \text{estérification LIMITÉE}}'
             note: "Conclusion demandée par l'énoncé."
       - id: q4
         stem: |-
@@ -1315,7 +1315,7 @@ entries:
             note: "Quantités restantes à l'équilibre, avec la valeur proposée par la consigne."
           - math: '\frac{78{,}5^2}{71{,}5\times 21{,}5} = \frac{6162{,}25}{1537{,}25} \approx 4{,}01'
             note: "Vérification directe : on retrouve K voisin de 4, ce que la question demandait de s'assurer."
-          - math: '\boxed{x^{\prime}_{eq} = 78{,}5\ \text{mmol}\ \text{verifie} \quad (K \approx 4)}'
+          - math: '\boxed{x^{\prime}_{eq} = 78{,}5\ \text{mmol}\ \text{vérifie} \quad (K \approx 4)}'
             note: "Écart de 2,7 pourcent avec le K = 4,12 lu sur la figure : bien dans la tolérance d'une lecture graphique."
           - math: '\tau^{\prime} = \frac{x^{\prime}_{eq}}{x^{\prime}_{max}} = \frac{78{,}5}{100} = 78{,}5\ \% \quad > \quad \tau = 67\ \%'
             note: "L'alcool est limitant. Mettre l'acide en excès a fait passer le rendement de 67 à 78,5 pourcent : c'est le déplacement d'équilibre du chapitre 6."

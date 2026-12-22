@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Vue de dessus : quatre cercles concentriques régulièrement espacés, centrés sur le point S. Deux pointillés verticaux descendent, l’un du bord droit du deuxième cercle, l’autre du bord droit du quatrième. En bas, une double flèche marquée 1 cm joint ces deux pointillés.">
+  <!--
+    Sujet 2020 N, Exercice II, partie II, figure sans numéro (upload-80870, page 4). Relevé au pixel : rayons 29,5 / 59 / 88,5 / 118 px,
+    pointillés aux tangentes des cercles 2 et 4. L'aria-label ne donne pas la distance entre deux cercles voisins : c'est la lecture demandée.
+  -->
+  <circle cx="170" cy="142" r="30" fill="none" stroke="var(--figure-accent)" stroke-width="2"/>
+  <circle cx="170" cy="142" r="60" fill="none" stroke="var(--figure-accent)" stroke-width="2"/>
+  <circle cx="170" cy="142" r="90" fill="none" stroke="var(--figure-accent)" stroke-width="2"/>
+  <circle cx="170" cy="142" r="120" fill="none" stroke="var(--figure-accent)" stroke-width="2"/>
+  <circle cx="170" cy="142" r="3.8" fill="var(--figure-ink)"/>
+  <text x="170" y="133" fill="var(--figure-ink)" font-size="13" text-anchor="middle">S</text>
+  <path d="M230 142V292M290 142V292" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+  <path d="M235.6 280L284.4 280" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M290 280L282 276.5L282 283.5z" fill="var(--figure-ink)"/>
+  <path d="M230 280L238 283.5L238 276.5z" fill="var(--figure-ink)"/>
+  <text x="260" y="298" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1 cm</text>
+</svg>

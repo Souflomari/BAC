@@ -1686,7 +1686,7 @@ entries:
 
           Reste l'exigence propre au corps (chapitre 9) : **tout** élément non nul de $G$ a-t-il un symétrique pour $\times$ ? C'est exactement ce que dit la question précédente — $(G-\{O\},\times)$ est un groupe, donc chaque élément non nul de $G$ possède un symétrique, qui reste dans $G$. Les conditions du chapitre 9 sont réunies : $(G,+,\times)$ est un corps commutatif.
         steps:
-          - math: '(G,+) \ \text{sous-groupe de} \ (E,+) \quad (\mathbb{Q} \ \text{stable pour} \ + \ \text{et le passage à l opposé, même geste que pour} \ E \ \text{en q1})'
+          - math: '(G,+) \ \text{sous-groupe de} \ (E,+) \quad (\mathbb{Q} \ \text{stable pour} \ + \ \text{et le passage à l’opposé, même geste que pour} \ E \ \text{en q1})'
             note: "Premier ingrédient de l'anneau, restreint à Q."
           - math: '\times \ \text{associative, distributive, commutative sur} \ G \quad (\text{héritées de } E, \ \text{Partie I q3-b})'
             note: "Ce qui est vrai pour tout élément de E reste vrai pour ceux de G."

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 232" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : à gauche le bloc E, l’émetteur ; à droite le bloc R, le récepteur. Une flèche horizontale va de E vers R, avec la mention « Sens de propagation ». En dessous, une double flèche marquée L joint les deux blocs.">
+  <!--
+    Sujet 2022 N, Exercice 2, Partie 1, figure 1, tracée depuis le scan (upload-84516, page 3).
+  -->
+  <path d="M30 34H116V84H156V136H116V190H30z" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <path d="M470 34H384V84H344V136H384V190H470z" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <text x="73" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Emetteur</text>
+  <text x="427" y="25" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Récepteur</text>
+  <text x="68" y="121" fill="var(--figure-ink)" font-size="24" text-anchor="middle" font-weight="600">E</text>
+  <text x="432" y="121" fill="var(--figure-ink)" font-size="24" text-anchor="middle" font-weight="600">R</text>
+  <path d="M156 110H344" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M258 110L247 105.5L247 114.5z" fill="var(--figure-ink)"/>
+  <text x="250" y="78" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Sens de</text>
+  <text x="250" y="95" fill="var(--figure-ink)" font-size="13" text-anchor="middle">propagation</text>
+  <path d="M156 140V206M344 140V206" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4" fill="none"/>
+  <path d="M161.6 186L338.4 186" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M344 186L336 182.5L336 189.5z" fill="var(--figure-ink)"/>
+  <path d="M156 186L164 189.5L164 182.5z" fill="var(--figure-ink)"/>
+  <text x="250" y="178" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+  <text x="250" y="222" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

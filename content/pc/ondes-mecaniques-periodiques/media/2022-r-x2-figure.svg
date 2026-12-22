@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 274" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Élongation y de M, en millimètres, en fonction du temps t, en millisecondes, sur un quadrillage fin. L’axe vertical porte 3, 0, −3 et −6 ; l’axe horizontal 10, 25, 35 et 45. La courbe reste d’abord sur l’axe des temps, puis oscille de façon sinusoïdale, d’amplitude constante, de part et d’autre de zéro.">
+  <!--
+    Sujet 2022 R, Exercice 2, Partie 1, figure sans numéro (upload-84519, page 3). Courbe calculée depuis le relevé au pixel :
+    y = 0 jusqu'à 10 ms, puis y = 6 sin(2 pi (t - 10)/20) en mm. Mêmes graduations chiffrées que l'original, aucune de plus.
+    L'aria-label ne donne ni la période, ni le retard, ni l'amplitude.
+  -->
+  <rect x="50" y="55.4" width="420" height="197.4" fill="var(--figure-surface)"/>
+  <path d="M58.4 55.4V252.8M66.8 55.4V252.8M75.2 55.4V252.8M83.6 55.4V252.8M100.4 55.4V252.8M108.8 55.4V252.8M117.2 55.4V252.8M125.6 55.4V252.8M142.4 55.4V252.8M150.8 55.4V252.8M159.2 55.4V252.8M167.6 55.4V252.8M184.4 55.4V252.8M192.8 55.4V252.8M201.2 55.4V252.8M209.6 55.4V252.8M226.4 55.4V252.8M234.8 55.4V252.8M243.2 55.4V252.8M251.6 55.4V252.8M268.4 55.4V252.8M276.8 55.4V252.8M285.2 55.4V252.8M293.6 55.4V252.8M310.4 55.4V252.8M318.8 55.4V252.8M327.2 55.4V252.8M335.6 55.4V252.8M352.4 55.4V252.8M360.8 55.4V252.8M369.2 55.4V252.8M377.6 55.4V252.8M394.4 55.4V252.8M402.8 55.4V252.8M411.2 55.4V252.8M419.6 55.4V252.8M436.4 55.4V252.8M444.8 55.4V252.8M453.2 55.4V252.8M461.6 55.4V252.8M50 252.8H470M50 244.4H470M50 227.6H470M50 219.2H470M50 210.8H470M50 202.4H470M50 185.6H470M50 177.2H470M50 168.8H470M50 160.4H470M50 143.6H470M50 135.2H470M50 126.8H470M50 118.4H470M50 101.6H470M50 93.2H470M50 84.8H470M50 76.4H470M50 59.6H470" stroke="var(--figure-grid)" stroke-width="0.7" fill="none"/>
+  <path d="M92 55.4V252.8M134 55.4V252.8M176 55.4V252.8M218 55.4V252.8M260 55.4V252.8M302 55.4V252.8M344 55.4V252.8M386 55.4V252.8M428 55.4V252.8M470 55.4V252.8M50 68H470M50 110H470M50 194H470M50 236H470M50 55.4H470M50 252.8H470" stroke="var(--figure-ink-soft)" stroke-width="1" fill="none" opacity="0.45"/>
+  <path d="M50 152L484.4 152" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M490 152L482 148.5L482 155.5z" fill="var(--figure-ink)"/>
+  <path d="M50 252.8L50 47" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M50 41.4L46.5 49.4L53.5 49.4z" fill="var(--figure-ink)"/>
+  <path d="M50 152L134 152L136.1 145.4L138.2 138.9L140.3 132.4L142.4 126L144.5 119.9L146.6 113.9L148.7 108.1L150.8 102.6L152.9 97.4L155 92.6L157.1 88.1L159.2 84L161.3 80.4L163.4 77.2L165.5 74.4L167.6 72.1L169.7 70.3L171.8 69L173.9 68.3L176 68L178.1 68.3L180.2 69L182.3 70.3L184.4 72.1L186.5 74.4L188.6 77.2L190.7 80.4L192.8 84L194.9 88.1L197 92.6L199.1 97.4L201.2 102.6L203.3 108.1L205.4 113.9L207.5 119.9L209.6 126L211.7 132.4L213.8 138.9L215.9 145.4L218 152L220.1 158.6L222.2 165.1L224.3 171.6L226.4 178L228.5 184.1L230.6 190.1L232.7 195.9L234.8 201.4L236.9 206.6L239 211.4L241.1 215.9L243.2 220L245.3 223.6L247.4 226.8L249.5 229.6L251.6 231.9L253.7 233.7L255.8 235L257.9 235.7L260 236L262.1 235.7L264.2 235L266.3 233.7L268.4 231.9L270.5 229.6L272.6 226.8L274.7 223.6L276.8 220L278.9 215.9L281 211.4L283.1 206.6L285.2 201.4L287.3 195.9L289.4 190.1L291.5 184.1L293.6 178L295.7 171.6L297.8 165.1L299.9 158.6L302 152L304.1 145.4L306.2 138.9L308.3 132.4L310.4 126L312.5 119.9L314.6 113.9L316.7 108.1L318.8 102.6L320.9 97.4L323 92.6L325.1 88.1L327.2 84L329.3 80.4L331.4 77.2L333.5 74.4L335.6 72.1L337.7 70.3L339.8 69L341.9 68.3L344 68L346.1 68.3L348.2 69L350.3 70.3L352.4 72.1L354.5 74.4L356.6 77.2L358.7 80.4L360.8 84L362.9 88.1L365 92.6L367.1 97.4L369.2 102.6L371.3 108.1L373.4 113.9L375.5 119.9L377.6 126L379.7 132.4L381.8 138.9L383.9 145.4L386 152L388.1 158.6L390.2 165.1L392.3 171.6L394.4 178L396.5 184.1L398.6 190.1L400.7 195.9L402.8 201.4L404.9 206.6L407 211.4L409.1 215.9L411.2 220L413.3 223.6L415.4 226.8L417.5 229.6L419.6 231.9L421.7 233.7L423.8 235L425.9 235.7L428 236L430.1 235.7L432.2 235L434.3 233.7L436.4 231.9L438.5 229.6L440.6 226.8L442.7 223.6L444.8 220L446.9 215.9L449 211.4L451.1 206.6L453.2 201.4L455.3 195.9L457.4 190.1L459.5 184.1L461.6 178L463.7 171.6L465.8 165.1L467.9 158.6L470 152" stroke="var(--figure-accent)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <text x="43" y="114.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">3</text>
+  <text x="43" y="156.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="43" y="198.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">−3</text>
+  <text x="43" y="240.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">−6</text>
+  <rect x="124" y="157" width="20" height="17" fill="var(--figure-surface)"/>
+  <text x="134" y="169" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10</text>
+  <rect x="250" y="157" width="20" height="17" fill="var(--figure-surface)"/>
+  <text x="260" y="169" fill="var(--figure-ink)" font-size="13" text-anchor="middle">25</text>
+  <rect x="334" y="157" width="20" height="17" fill="var(--figure-surface)"/>
+  <text x="344" y="169" fill="var(--figure-ink)" font-size="13" text-anchor="middle">35</text>
+  <rect x="418" y="157" width="20" height="17" fill="var(--figure-surface)"/>
+  <text x="428" y="169" fill="var(--figure-ink)" font-size="13" text-anchor="middle">45</text>
+  <text x="59" y="48.4" fill="var(--figure-ink)" font-size="13">y<tspan font-size="9.5" dy="3">M</tspan><tspan dy="-3"> (mm)</tspan></text>
+  <rect x="434" y="131" width="40" height="17" fill="var(--figure-surface)"/>
+  <text x="472" y="143" fill="var(--figure-ink)" font-size="13" text-anchor="end">t (ms)</text>
+</svg>

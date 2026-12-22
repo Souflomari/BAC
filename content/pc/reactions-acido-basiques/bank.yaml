@@ -3196,7 +3196,7 @@ entries:
 
           $\tau \approx 0{,}20$, soit environ $20\ \%$ : la transformation est **limitée**, un cinquième seulement de l'acide a réagi. C'est la signature d'un **acide faible**, et la question 1-4 va lui donner son $pK_a$.
         steps:
-          - math: 'x_{max} = C\,V \quad\text{(l acide est le seul réactif limitant\,: l eau est le solvant)}'
+          - math: 'x_{max} = C\,V \quad\text{(l’acide est le seul réactif limitant\,: l’eau est le solvant)}'
             note: "Lecture du tableau d'avancement de la question 1-1."
           - math: '\tau = \frac{x_f}{x_{max}} = \frac{x_f/V}{C} = \frac{[\text{H}_3\text{O}^+]_f}{C}'
             note: "Définition du taux d'avancement final, ramenée a des concentrations."

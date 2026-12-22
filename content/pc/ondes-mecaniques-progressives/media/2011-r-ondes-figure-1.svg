@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 232" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : un émetteur E, à gauche, d’où part vers la droite une ligne horizontale fléchée. Le récepteur R1 est placé au-dessus de la ligne, le récepteur R2 plus à droite, au-dessous. En bas, une double flèche joint les verticales des deux récepteurs ; elle est marquée d = 0,5 m.">
+  <!--
+    Sujet 2011 R, Les ondes, figure 1, tracée depuis le scan (upload-70317, page 3).
+    CODES R LÉGITIMES: R1 et R2 sont les récepteurs du sujet.
+  -->
+  <path d="M36 74H80V84H94V102H80V112H36z" stroke="var(--figure-ink)" stroke-width="1.5" fill="none"/>
+  <text x="56" y="97.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">E</text>
+  <path d="M94 93H466" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M162 93L151 88.5L151 97.5z" fill="var(--figure-ink)"/>
+  <path d="M226 38H270V74H214V60H226z" stroke="var(--figure-ink)" stroke-width="1.5" fill="none"/>
+  <text x="249" y="61" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">R<tspan font-size="9.5" dy="3">1</tspan></text>
+  <path d="M402 112H446V148H390V134H402z" stroke="var(--figure-ink)" stroke-width="1.5" fill="none"/>
+  <text x="425" y="135" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">R<tspan font-size="9.5" dy="3">2</tspan></text>
+  <path d="M214 74V196M390 148V196" stroke="var(--figure-ink)" stroke-width="1.1" stroke-dasharray="5 4" fill="none"/>
+  <path d="M219.6 186L384.4 186" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M390 186L382 182.5L382 189.5z" fill="var(--figure-ink)"/>
+  <path d="M214 186L222 189.5L222 182.5z" fill="var(--figure-ink)"/>
+  <text x="302" y="179" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">d</tspan> = 0,5 m</text>
+  <text x="250" y="222" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

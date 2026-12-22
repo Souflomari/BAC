@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 362" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe de l’activité a, en becquerels, en fonction du temps t, en années, sur papier quadrillé. Elle part de 10 puissance 11 à l’origine et décroît de moins en moins vite jusqu’au bord droit. L’axe des temps est gradué 20, 40, 60, 80, 100 ; l’axe des activités est gradué 2,5 ; 5 et 7,5 fois 10 puissance 10, puis 10 puissance 11.">
+  <!--
+    Sujet 2021 N, Exercice III, figure sans numéro (upload-84195, page 5). Mesuré au pixel : 1 carreau = 20 ans et 2,5.10^10 Bq, cinq mailles
+    par carreau. Courbe calculée : a = 10^11 x 2^(-t/88) Bq ; elle retrouve les points relevés (8,5.10^10 à 20 ans, 6,2.10^10 à 60 ans,
+    5,0.10^10 vers 88 ans, 2,85.10^10 à 160 ans). L'aria-label ne dit pas la demi-vie : c'est la lecture demandée.
+  -->
+  <rect x="70" y="40" width="448" height="280" fill="var(--figure-surface)"/>
+  <path d="M81.2 40V320M92.4 40V320M103.6 40V320M114.8 40V320M137.2 40V320M148.4 40V320M159.6 40V320M170.8 40V320M193.2 40V320M204.4 40V320M215.6 40V320M226.8 40V320M249.2 40V320M260.4 40V320M271.6 40V320M282.8 40V320M305.2 40V320M316.4 40V320M327.6 40V320M338.8 40V320M361.2 40V320M372.4 40V320M383.6 40V320M394.8 40V320M417.2 40V320M428.4 40V320M439.6 40V320M450.8 40V320M473.2 40V320M484.4 40V320M495.6 40V320M506.8 40V320M70 308.8H518M70 297.6H518M70 286.4H518M70 275.2H518M70 252.8H518M70 241.6H518M70 230.4H518M70 219.2H518M70 196.8H518M70 185.6H518M70 174.4H518M70 163.2H518M70 140.8H518M70 129.6H518M70 118.4H518M70 107.2H518M70 84.8H518M70 73.6H518M70 62.4H518M70 51.2H518" stroke="var(--figure-ink-soft)" stroke-width="0.5" opacity="0.3" fill="none"/>
+  <path d="M70 40V320M126 40V320M182 40V320M238 40V320M294 40V320M350 40V320M406 40V320M462 40V320M518 40V320M70 320H518M70 264H518M70 208H518M70 152H518M70 96H518M70 40H518" stroke="var(--figure-ink-soft)" stroke-width="1.0" opacity="0.45" fill="none"/>
+  <path d="M70 320L530.4 320" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M536 320L528 316.5L528 323.5z" fill="var(--figure-ink)"/>
+  <path d="M70 320L70 29.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M70 24L66.5 32L73.5 32z" fill="var(--figure-ink)"/>
+  <path d="M70 96L75.6 99.5L81.2 102.9L86.8 106.3L92.4 109.7L98 113L103.6 116.2L109.2 119.4L114.8 122.5L120.4 125.6L126 128.6L131.6 131.6L137.2 134.6L142.8 137.5L148.4 140.3L154 143.1L159.6 145.9L165.2 148.6L170.8 151.3L176.4 153.9L182 156.5L187.6 159.1L193.2 161.6L198.8 164.1L204.4 166.5L210 168.9L215.6 171.3L221.2 173.6L226.8 175.9L232.4 178.1L238 180.4L243.6 182.5L249.2 184.7L254.8 186.8L260.4 188.9L266 190.9L271.6 193L277.2 194.9L282.8 196.9L288.4 198.8L294 200.7L299.6 202.6L305.2 204.4L310.8 206.2L316.4 208L322 209.8L327.6 211.5L333.2 213.2L338.8 214.8L344.4 216.5L350 218.1L355.6 219.7L361.2 221.3L366.8 222.8L372.4 224.3L378 225.8L383.6 227.3L389.2 228.7L394.8 230.2L400.4 231.6L406 233L411.6 234.3L417.2 235.7L422.8 237L428.4 238.3L434 239.5L439.6 240.8L445.2 242L450.8 243.3L456.4 244.5L462 245.6L467.6 246.8L473.2 247.9L478.8 249.1L484.4 250.2L490 251.3L495.6 252.3L501.2 253.4L506.8 254.4L512.4 255.5L518 256.5" stroke="var(--figure-accent)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="126" y="337" fill="var(--figure-ink)" font-size="13" text-anchor="middle">20</text>
+  <text x="182" y="337" fill="var(--figure-ink)" font-size="13" text-anchor="middle">40</text>
+  <text x="238" y="337" fill="var(--figure-ink)" font-size="13" text-anchor="middle">60</text>
+  <text x="294" y="337" fill="var(--figure-ink)" font-size="13" text-anchor="middle">80</text>
+  <text x="350" y="337" fill="var(--figure-ink)" font-size="13" text-anchor="middle">100</text>
+  <text x="62" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="62" y="268" fill="var(--figure-ink)" font-size="13" text-anchor="end">2,5×10<tspan font-size="9.5" dy="-5">10</tspan></text>
+  <text x="62" y="212" fill="var(--figure-ink)" font-size="13" text-anchor="end">5×10<tspan font-size="9.5" dy="-5">10</tspan></text>
+  <text x="62" y="156" fill="var(--figure-ink)" font-size="13" text-anchor="end">7,5×10<tspan font-size="9.5" dy="-5">10</tspan></text>
+  <text x="62" y="100" fill="var(--figure-ink)" font-size="13" text-anchor="end">10<tspan font-size="9.5" dy="-5">11</tspan></text>
+  <text x="80" y="32" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">a</tspan> (Bq)</text>
+  <text x="532" y="338" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (ans)</text>
+</svg>

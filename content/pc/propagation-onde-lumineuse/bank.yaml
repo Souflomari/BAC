@@ -176,7 +176,7 @@ entries:
   # exerce la dispersion par un prisme ; les deux autres creusent chacune un
   # angle différent de la même relation de diffraction $L = 2\lambda D/a$.
   - id: bk-2021-n-x2
-    title: "Dispersion de la lumière blanche par un prisme, puis diffraction par une fente et par un cheveu"
+    title: "Un faisceau de lumière blanche à travers un prisme, puis un laser sur une fente"
     source:
       year: 2021
       session: normale
@@ -222,21 +222,13 @@ entries:
         rouge dans le vide, plus longue que celle du jaune, cohérent avec
         l'ordre des indices).
     intro: |-
-      **Propagation des ondes lumineuses (examen national, session normale 2021 — Exercice II, 3 points).**
+      **Propagation des ondes lumineuses**
 
-      Un faisceau cylindrique de lumière blanche, émis par une source $S$, arrive perpendiculairement à la face d'un prisme $(P)$ en verre. Le faisceau lumineux issu du prisme arrive sur un écran $(E)$. On observe alors sur cet écran un spectre lumineux (figure 1).
+      **1)** Un faisceau cylindrique de lumière blanche, émis par une source $S$, arrive perpendiculairement à la face d'un prisme $(P)$ en verre (figure 1). Le faisceau lumineux issu du prisme arrive sur un écran $(E)$. On observe alors sur cet écran un spectre lumineux.
 
-      **Figure 1 (schéma) :** source $S$ émettant un faisceau horizontal qui arrive perpendiculairement sur la première face d'un prisme $(P)$ triangulaire ; le faisceau émergent, dévié, forme un spectre lumineux sur l'écran vertical $(E)$.
-
-      **Données** (utiles pour les questions 2 à 4) :
-
-      - la célérité de la lumière dans le vide : $c = 3\times10^{8}\ \text{m.s}^{-1}$ ;
-      - la longueur d'onde de la radiation rouge dans le prisme est : $\lambda_r = 474\ \text{nm}$ ;
-      - la fréquence de la radiation rouge est : $\nu_r = 3{,}91\times10^{14}\ \text{Hz}$ ;
-      - les longueurs d'onde de la radiation jaune sont : $\lambda_{0j} = 589\ \text{nm}$ dans le vide et $\lambda_j = 355\ \text{nm}$ dans le prisme $(P)$.
+      [[figure:2021-n-x2-figure-1]]
     questions:
       - id: q1
-        part: "Partie 1 — Décomposition de la lumière blanche par le prisme"
         stem: |-
           **(0,25 pt)** Choisir parmi les propositions suivantes, celle qui est juste. L'expérience précédente montre que la lumière blanche :
 
@@ -244,21 +236,29 @@ entries:
           |---|---|---|
           | est monochromatique | n'est formée que de deux radiations différentes | est polychromatique |
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Un prisme ne fabrique aucune couleur : il ne fait que dévier différemment des couleurs qui étaient déjà présentes dans le faisceau incident (c'est tout le mécanisme du chapitre 6, retrouvé en détail aux questions 2 à 4). La question se règle donc en remontant du résultat observé — un spectre étalé sur l'écran — vers ce qu'il implique nécessairement sur la lumière blanche AVANT le prisme, pas en récitant une définition.
+          **Ce qu'on cherche et pourquoi ce geste.** Un prisme ne fabrique aucune couleur : il ne fait que dévier différemment des couleurs qui étaient déjà présentes dans le faisceau incident (c'est tout le mécanisme du chapitre 6, retrouvé en détail aux questions 2.1 à 2.3). La question se règle donc en remontant du résultat observé — un spectre étalé sur l'écran — vers ce qu'il implique nécessairement sur la lumière blanche AVANT le prisme, pas en récitant une définition.
 
           **Le raisonnement.** Si la lumière blanche était monochromatique (proposition A), le prisme la dévierait tout entière du même angle — puisque son indice $n$ ne dépendrait alors que d'UNE seule longueur d'onde — et l'écran montrerait un unique trait dévié, jamais un étalement. Si elle n'était formée que de deux radiations (proposition B), l'écran montrerait deux traits séparés et nets, avec du noir entre eux — pas un dégradé continu. Ce que l'énoncé décrit est un spectre, c'est-à-dire un étalement continu de couleurs : cela n'est possible que si la lumière blanche contenait, dès le départ, un mélange de très nombreuses longueurs d'onde, chacune déviée d'un angle légèrement différent par le prisme.
 
           $$\boxed{\text{C — la lumière blanche est polychromatique}}$$
 
-          **Le piège de cette question.** Confondre « le prisme crée les couleurs » et « le prisme révèle des couleurs déjà là ». Le mot « décomposition », employé pour ce genre d'expérience, le dit bien : on ne compose rien, on sépare ce qui était superposé. C'est ce mécanisme — retrouvé chiffres à l'appui dans la suite de l'exercice — qui est démontré, et non simplement affirmé, aux questions 2 à 4.
+          **Le piège de cette question.** Confondre « le prisme crée les couleurs » et « le prisme révèle des couleurs déjà là ». Le mot « décomposition », employé pour ce genre d'expérience, le dit bien : on ne compose rien, on sépare ce qui était superposé. C'est ce mécanisme — retrouvé chiffres à l'appui dans la suite de l'exercice — qui est démontré, et non simplement affirmé, aux questions 2.1 à 2.3.
       - id: q2
-        part: "Partie 2 — Deux radiations dans le prisme : fréquence, célérités, dispersion"
         stem: |-
-          **(0,5 pt)** Calculer la fréquence $\nu_j$ de la radiation jaune.
+          **2)** On éclaire le prisme $(P)$ successivement par deux radiations lumineuses : l'une est rouge et l'autre est jaune.
+
+          **Données :**
+
+          - la célérité de la lumière dans le vide : $c = 3{.}10^{8}\ \text{m.s}^{-1}$.
+          - la longueur d'onde de la radiation rouge dans le prisme est : $\lambda_r = 474\ \text{nm}$.
+          - la fréquence de la radiation rouge est : $\nu_r = 3{,}91{.}10^{14}\ \text{Hz}$.
+          - les longueurs d'onde de la radiation jaune sont : $\lambda_{0j} = 589\ \text{nm}$ dans le vide et $\lambda_j = 355\ \text{nm}$ dans le prisme $(P)$.
+
+          **2.1)** (0,5 pt) Calculer la fréquence $\nu_j$ de la radiation jaune.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On dispose de DEUX longueurs d'onde pour le jaune : $\lambda_{0j} = 589\ \text{nm}$ dans le vide, et $\lambda_j = 355\ \text{nm}$ dans le prisme. Une seule des deux permet de calculer $\nu_j$ sans rien connaître d'autre sur le prisme : $\lambda_{0j}$, parce que dans le vide la vitesse vaut exactement $c$, une constante connue. Utiliser $\lambda_j$ demanderait de connaître la vitesse DANS le prisme, qu'on ne calcule qu'à la question suivante.
 
-          **Pourquoi $\nu_j$ ne dépend pas du prisme.** La fréquence d'une radiation est imposée par la source qui l'émet — c'est le rythme d'oscillation des champs électrique et magnétique (chapitre 2) — et ce rythme ne change pas quand la lumière franchit une interface et entre dans un milieu matériel (chapitre 5) : $\nu$ est invariante. C'est cette invariance qui autorise à calculer $\nu_j$ dans le vide, puis à réutiliser directement ce résultat plus loin, DANS le prisme, aux questions 3 et 4.
+          **Pourquoi $\nu_j$ ne dépend pas du prisme.** La fréquence d'une radiation est imposée par la source qui l'émet — c'est le rythme d'oscillation des champs électrique et magnétique (chapitre 2) — et ce rythme ne change pas quand la lumière franchit une interface et entre dans un milieu matériel (chapitre 5) : $\nu$ est invariante. C'est cette invariance qui autorise à calculer $\nu_j$ dans le vide, puis à réutiliser directement ce résultat plus loin, DANS le prisme, aux questions 2.2 et 2.3.
 
           **Le calcul.** Dans le vide, $\lambda = v/\nu$ (chapitre 5) devient $\lambda_{0j} = c/\nu_j$ puisque $v = c$. On isole $\nu_j$ :
 
@@ -270,7 +270,7 @@ entries:
 
           **Le contrôle qui rassure.** L'ordre de grandeur, $10^{14}\ \text{Hz}$, est celui de toutes les fréquences visibles — ni radio ($10^{6}$–$10^{9}\ \text{Hz}$), ni rayons X ($10^{18}\ \text{Hz}$ et plus). Un résultat très éloigné de $10^{14}$ aurait signalé une conversion ratée.
 
-          **Le piège de cette question.** Utiliser $\lambda_j = 355\ \text{nm}$ (la valeur dans le prisme) à la place de $\lambda_{0j}$. La formule $\lambda_0 = c/\nu$ n'est valable QUE dans le vide (ou l'air, assimilé au vide) : $c$ y est la vitesse réelle. Dans le prisme, la vitesse est plus faible ($v_j < c$, question 3), et diviser $c$ par $\lambda_j$ donnerait une fréquence fausse, plus grande que la vraie. La donnée $\lambda_j$ n'est pas inutile pour autant : c'est elle qu'il faut mobiliser à la question suivante, une fois $\nu_j$ en poche.
+          **Le piège de cette question.** Utiliser $\lambda_j = 355\ \text{nm}$ (la valeur dans le prisme) à la place de $\lambda_{0j}$. La formule $\lambda_0 = c/\nu$ n'est valable QUE dans le vide (ou l'air, assimilé au vide) : $c$ y est la vitesse réelle. Dans le prisme, la vitesse est plus faible ($v_j < c$, question 2.2), et diviser $c$ par $\lambda_j$ donnerait une fréquence fausse, plus grande que la vraie. La donnée $\lambda_j$ n'est pas inutile pour autant : c'est elle qu'il faut mobiliser à la question suivante, une fois $\nu_j$ en poche.
         steps:
           - math: '\nu_j = \dfrac{c}{\lambda_{0j}}'
             note: "Dans le vide, lambda = v/nu avec v = c ; on isole la fréquence."
@@ -278,11 +278,11 @@ entries:
             note: "Application numérique : lambda_0j = 589 nm convertie en mètres."
       - id: q3
         stem: |-
-          **(0,5 pt)** Calculer les célérités $v_j$ et $v_r$ des radiations jaune et rouge dans le prisme.
+          **2.2)** (0,5 pt) Calculer les célérités $v_j$ et $v_r$ des radiations jaune et rouge dans le prisme.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On veut les célérités DANS le prisme — pas dans le vide. La relation à utiliser est $v = \lambda\nu$ (chapitre 5, $\lambda = v/\nu$ retournée), à condition de prendre, pour chaque couleur, la longueur d'onde mesurée DANS LE MILIEU où l'on veut la vitesse — ici le prisme — et la fréquence, qui elle vaut partout la même chose.
 
-          **Ce qu'on a déjà en main.** Pour le rouge, l'énoncé donne directement les deux grandeurs dans le prisme : $\lambda_r = 474\ \text{nm}$ et $\nu_r = 3{,}91\times10^{14}\ \text{Hz}$. Pour le jaune, l'énoncé donne $\lambda_j = 355\ \text{nm}$ dans le prisme, et $\nu_j \approx 5{,}09\times10^{14}\ \text{Hz}$ vient d'être calculée (question 2) — valable ici aussi puisque la fréquence est invariante.
+          **Ce qu'on a déjà en main.** Pour le rouge, l'énoncé donne directement les deux grandeurs dans le prisme : $\lambda_r = 474\ \text{nm}$ et $\nu_r = 3{,}91\times10^{14}\ \text{Hz}$. Pour le jaune, l'énoncé donne $\lambda_j = 355\ \text{nm}$ dans le prisme, et $\nu_j \approx 5{,}09\times10^{14}\ \text{Hz}$ vient d'être calculée (question 2.1) — valable ici aussi puisque la fréquence est invariante.
 
           **Le calcul, radiation par radiation.** Toutes les longueurs d'onde se convertissent en mètres avant de multiplier.
 
@@ -303,12 +303,12 @@ entries:
           **Le piège de cette question.** Réutiliser $\lambda_{0j} = 589\ \text{nm}$ (la valeur dans le vide) au lieu de $\lambda_j = 355\ \text{nm}$ (dans le prisme) pour calculer $v_j$. Cela redonnerait $v_j = \lambda_{0j}\nu_j = c$ presque exactement — un résultat qui dit simplement qu'on a refait le calcul du VIDE, pas trouvé la vitesse dans le prisme. La règle à retenir : la vitesse dans un milieu se calcule avec la longueur d'onde mesurée DANS CE MILIEU, jamais avec $\lambda_0$.
         steps:
           - math: 'v_j = \lambda_j\,\nu_j = 355\times10^{-9}\times 5{,}09\times10^{14} \approx 1{,}81\times10^{8}\ \text{m.s}^{-1}'
-            note: "On prend lambda_j (dans le prisme) et nu_j (question 2)."
+            note: "On prend lambda_j (dans le prisme) et nu_j (question 2.1)."
           - math: 'v_r = \lambda_r\,\nu_r = 474\times10^{-9}\times 3{,}91\times10^{14} \approx 1{,}85\times10^{8}\ \text{m.s}^{-1}'
             note: "On prend lambda_r (dans le prisme) et nu_r (donnée)."
       - id: q4
         stem: |-
-          **(0,25 pt)** Quelle propriété du prisme est mise en évidence par les résultats de la question 2.2 ?
+          **2.3)** (0,25 pt) Quelle propriété du prisme est mise en évidence par les résultats de la question 2.2 ?
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La question demande de nommer une PROPRIÉTÉ du prisme à partir d'un résultat purement numérique — deux vitesses différentes. Le geste est de relire ce que ces deux nombres impliquent sur l'indice du prisme, puis de reconnaître le nom de la propriété que le chapitre 6 décrit pour ce comportement.
 
@@ -334,15 +334,20 @@ entries:
 
           **Le piège de cette question.** Répondre « le prisme change la couleur de la lumière » ou « le prisme ralentit la lumière » — deux réponses vraies mais qui manquent le point. Ralentir la lumière ($v < c$), c'est la propriété de TOUT milieu transparent (chapitre 3), prisme ou pas. Ce que CETTE question isole, c'est que le ralentissement n'est PAS le même pour toutes les couleurs — c'est ça, et seulement ça, qui définit un milieu dispersif et qui explique le spectre de la question 1.
       - id: q5
-        part: "Partie 3 — Diffraction par une fente, puis par un cheveu"
         stem: |-
-          **(0,5 pt)** On éclaire, avec une radiation laser ayant une longueur d'onde $\lambda$, une fente fine horizontale de largeur $a = 0{,}06\ \text{mm}$. On observe sur un écran, placé à une distance $D$ de la fente, un ensemble de taches de direction verticale. La tache centrale a une largeur $L$ (figure 2).
+          **3)** On éclaire, avec une radiation laser ayant une longueur d'onde $\lambda$, une fente fine horizontale de largeur $a = 0{,}06\ \text{mm}$. On observe sur un écran, placé à une distance $D$ de la fente, un ensemble de taches de direction verticale. La tache centrale a une largeur $L$ (figure 2).
 
-          **Figure 2 (schéma) :** un Laser éclaire une fente de largeur $a$ ; sur l'écran placé à distance $D$, figure de diffraction dont la tache centrale a une largeur $L$ ; le demi-angle de diffraction est noté $\theta$.
+          [[figure:2021-n-x2-figure-2]]
 
-          Établir l'expression de $L$ en fonction de $\lambda$, $a$ et $D$ ($\theta$ étant petit, on prend $\tan\theta \approx \theta$).
+          On change la distance $D$ et on mesure à chaque fois la largeur $L$. La courbe de la figure 3 donne les variations de $L$ en fonction de $D$ : $L = f(D)$.
+
+          [[figure:2021-n-x2-figure-3]]
+
+          **3.1)** (0,5 pt) Établir l'expression de $L$ en fonction de $\lambda$, $a$ et $D$.
+
+          ($\theta$ étant petit, on prend $\tan\theta \approx \theta$).
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** On change complètement de phénomène : après la dispersion (questions 1 à 4), on passe à la diffraction, où c'est la petitesse de l'ouverture — pas la couleur — qui gouverne l'étalement. Le geste est celui du chapitre 4, utilisé dans le sens direct : une largeur de fente $a$ produit un écart angulaire $\theta$, que la distance à l'écran $D$ transforme en une longueur mesurable $L$.
+          **Ce qu'on cherche et pourquoi ce geste.** On change complètement de phénomène : après la dispersion (questions 1 à 2.3), on passe à la diffraction, où c'est la petitesse de l'ouverture — pas la couleur — qui gouverne l'étalement. Le geste est celui du chapitre 4, utilisé dans le sens direct : une largeur de fente $a$ produit un écart angulaire $\theta$, que la distance à l'écran $D$ transforme en une longueur mesurable $L$.
 
           **Première relation — l'écart angulaire de diffraction (chapitre 4).** Pour une fente de largeur $a$ éclairée par une longueur d'onde $\lambda$ :
 
@@ -364,18 +369,14 @@ entries:
 
           **Ce que dit la formule, avant même de calculer.** $L$ est inversement proportionnelle à $a$ : une fente plus étroite donne une tache plus large — le contraire de ce qu'on attendrait d'un rayon lumineux qui irait tout droit. $L$ est proportionnelle à $D$ : c'est ce qui permet, en éloignant l'écran, de rendre la figure facilement mesurable — et c'est exactement ce que la question suivante exploite en faisant varier $D$.
 
-          **Le piège de cette question.** Oublier le facteur $2$ et écrire $L = D\lambda/a$. L'angle $\theta$ de la figure est un DEMI-angle — il ne balaie que la moitié de la tache, de l'axe jusqu'à un seul bord — donc c'est $L/2$, pas $L$, qui lui correspond. Le second piège, plus discret : appliquer $\tan\theta \approx \theta$ sans que l'énoncé ne l'autorise explicitement — ici il l'autorise, mais ce n'est vrai que pour de petits angles, et il faut toujours vérifier, une fois une valeur numérique de $\lambda$ connue (question 6), que l'angle obtenu reste bien petit.
+          **Le piège de cette question.** Oublier le facteur $2$ et écrire $L = D\lambda/a$. L'angle $\theta$ de la figure est un DEMI-angle — il ne balaie que la moitié de la tache, de l'axe jusqu'à un seul bord — donc c'est $L/2$, pas $L$, qui lui correspond. Le second piège, plus discret : appliquer $\tan\theta \approx \theta$ sans que l'énoncé ne l'autorise explicitement — ici il l'autorise, mais ce n'est vrai que pour de petits angles, et il faut toujours vérifier, une fois une valeur numérique de $\lambda$ connue (question 3.2), que l'angle obtenu reste bien petit.
       - id: q6
         stem: |-
-          **(0,5 pt)** On change la distance $D$ et on mesure à chaque fois la largeur $L$. La courbe de la figure 3 donne les variations de $L$ en fonction de $D$ : $L = f(D)$.
-
-          **Figure 3 (courbe) :** $L$ (cm) en fonction de $D$ (cm) ; droite passant par l'origine ; ordonnées graduées $0{,}8$, $1{,}6$, $2{,}4$ ; abscisses graduées $50$, $100$, $150$.
-
-          Sur ce graphe, on peut lire, par exemple, $L = 2{,}4\ \text{cm}$ pour $D = 120\ \text{cm}$. En exploitant la courbe $L = f(D)$, montrer que $\lambda = 600\ \text{nm}$.
+          **3.2)** (0,5 pt) En exploitant la courbe $L = f(D)$, montrer que $\lambda = 600\ \text{nm}$.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** L'expression établie à la question 5, $L = 2\lambda D/a$, est de la forme $L = p\,D$ avec $p = 2\lambda/a$ constant : c'est exactement une droite passant par l'origine, ce que confirme la figure 3. La pente $p$ se lit donc directement sur le graphe comme le rapport $L/D$ d'un point quelconque de la droite — pas besoin de repasser par un calcul d'angle.
+          **Ce qu'on cherche et pourquoi ce geste.** L'expression établie à la question 3.1, $L = 2\lambda D/a$, est de la forme $L = p\,D$ avec $p = 2\lambda/a$ constant : c'est exactement une droite passant par l'origine, ce que confirme la figure 3. La pente $p$ se lit donc directement sur le graphe comme le rapport $L/D$ d'un point quelconque de la droite — pas besoin de repasser par un calcul d'angle.
 
-          **Lire la pente.** Au point donné, $L = 2{,}4\ \text{cm}$ pour $D = 120\ \text{cm}$ :
+          **Lire la pente.** La droite coupe la ligne $L = 2{,}4\ \text{cm}$ à $D = 120\ \text{cm}$ :
 
           $$p = \frac{L}{D} = \frac{2{,}4}{120} = 2{,}0\times10^{-2}$$
 
@@ -401,33 +402,35 @@ entries:
             note: "On isole lambda à partir de la pente p = 2 lambda / a, avec a = 0,06 mm = 6e-5 m."
       - id: q7
         stem: |-
-          **(0,5 pt)** On fixe l'écran à une distance $D_i = 2\ \text{m}$ de la fente, et on remplace la fente par un cheveu fin de diamètre $d$. On obtient alors, avec la même radiation de longueur d'onde $\lambda$, une tache centrale de largeur $L_i = 3\ \text{cm}$. Déterminer le diamètre $d$ du cheveu.
+          **3.3)** (0,5 pt) On fixe l'écran à une distance $D_1 = 2\ \text{m}$ de la fente, et on remplace la fente par un cheveu fin de diamètre $d$. On obtient alors, avec la même radiation de longueur d'onde $\lambda$, une tache centrale de largeur $L_1 = 3\ \text{cm}$.
+
+          Déterminer le diamètre $d$ du cheveu.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On mesure quelque chose d'invisible à l'œil et d'imprenable à la règle — le diamètre d'un cheveu — sans microscope, avec le seul outil qu'on vient de valider deux fois : la relation de diffraction. Un fil fin diffracte exactement comme une fente de même largeur ($a$ dans la formule devient $d$, le diamètre du fil) : même physique, même formule, un autre obstacle.
 
-          **L'expression, réutilisée telle quelle.** $L_i = \dfrac{2\lambda D_i}{d}$, la formule de la question 5 avec $a \to d$. On isole $d$ :
+          **L'expression, réutilisée telle quelle.** $L_1 = \dfrac{2\lambda D_1}{d}$, la formule de la question 3.1 avec $a \to d$. On isole $d$ :
 
-          $$d = \frac{2\,\lambda\,D_i}{L_i}$$
+          $$d = \frac{2\,\lambda\,D_1}{L_1}$$
 
-          **L'application numérique.** Toutes les longueurs en mètres : $\lambda = 600\ \text{nm} = 6\times10^{-7}\ \text{m}$ (question 6), $D_i = 2\ \text{m}$, $L_i = 3\ \text{cm} = 3\times10^{-2}\ \text{m}$.
+          **L'application numérique.** Toutes les longueurs en mètres : $\lambda = 600\ \text{nm} = 6\times10^{-7}\ \text{m}$ (question 3.2), $D_1 = 2\ \text{m}$, $L_1 = 3\ \text{cm} = 3\times10^{-2}\ \text{m}$.
 
           $$d = \frac{2 \times 6\times10^{-7} \times 2}{3\times10^{-2}} = \frac{2{,}4\times10^{-6}}{3\times10^{-2}}$$
 
           $$\boxed{d = 8\times10^{-5}\ \text{m} = 80\ \mu\text{m} = 0{,}08\ \text{mm}}$$
 
-          **Le contrôle qui rassure.** $80\ \mu\text{m}$ est exactement l'ordre de grandeur réel d'un cheveu humain (de $50$ à $100\ \mu\text{m}$ selon les individus) — un résultat qui se vérifie au bon sens autant qu'au calcul, et qui confirme le principe démontré dès la question 5 : une largeur microscopique, transformée par diffraction, devient une tache mesurable à la règle.
+          **Le contrôle qui rassure.** $80\ \mu\text{m}$ est exactement l'ordre de grandeur réel d'un cheveu humain (de $50$ à $100\ \mu\text{m}$ selon les individus) — un résultat qui se vérifie au bon sens autant qu'au calcul, et qui confirme le principe démontré dès la question 3.1 : une largeur microscopique, transformée par diffraction, devient une tache mesurable à la règle.
 
-          **Le piège de cette question.** Réutiliser $D = 120\ \text{cm}$ (le point de lecture de la question 6) au lieu de la nouvelle distance $D_i = 2\ \text{m}$ donnée ICI. Les deux $D$ n'ont rien à voir : $D = 120\ \text{cm}$ n'était qu'UN point particulier lu sur le graphe de la question 6 pour en extraire une pente, alors que $D_i = 2\ \text{m}$ est la distance RÉELLE de ce nouveau montage. Confondre les deux donnerait un diamètre faux, sans qu'aucun signal n'alerte forcément — d'où l'intérêt de toujours vérifier quelle donnée appartient à quelle expérience avant de l'injecter dans une formule.
+          **Le piège de cette question.** Réutiliser $D = 120\ \text{cm}$ (le point de lecture de la question 3.2) au lieu de la nouvelle distance $D_1 = 2\ \text{m}$ donnée ICI. Les deux $D$ n'ont rien à voir : $D = 120\ \text{cm}$ n'était qu'UN point particulier lu sur le graphe de la question 3.2 pour en extraire une pente, alors que $D_1 = 2\ \text{m}$ est la distance RÉELLE de ce nouveau montage. Confondre les deux donnerait un diamètre faux, sans qu'aucun signal n'alerte forcément — d'où l'intérêt de toujours vérifier quelle donnée appartient à quelle expérience avant de l'injecter dans une formule.
         steps:
-          - math: 'd = \dfrac{2\lambda D_i}{L_i}'
-            note: "Même loi que pour la fente, avec le diamètre d a la place de a ; on isole d."
+          - math: 'd = \dfrac{2\lambda D_1}{L_1}'
+            note: "Même loi que pour la fente, avec le diamètre d à la place de a ; on isole d."
           - math: 'd = \dfrac{2\times 600\times10^{-9}\times 2}{3\times10^{-2}} = 8\times10^{-5}\ \text{m} = 80\ \mu\text{m} = 0{,}08\ \text{mm}'
-            note: "Application numérique : lambda = 600 nm, D_i = 2 m, L_i = 3 cm = 0,03 m."
+            note: "Application numérique : lambda = 600 nm, D_1 = 2 m, L_1 = 3 cm = 0,03 m."
 
   # ── bk-2023-r-x2 — 2023 R, Exercice 2 : diffraction (largeur de fente),
   #    changement de radiation, puis vitesse et longueur d'onde dans n = 1,5 ──
   - id: bk-2023-r-x2
-    title: "Diffraction, dispersion et indice du milieu"
+    title: "Une source lumineuse, une fente horizontale, un écran"
     source:
       year: 2023
       session: rattrapage
@@ -474,22 +477,19 @@ entries:
         avec la figure (fente horizontale donc taches étalées
         verticalement).
     intro: |-
-      **Ondes lumineuses (examen national, session de rattrapage 2023 — Exercice 2, 3 points).**
-
       *La diffraction est l'un des phénomènes physiques qui met en évidence la nature ondulatoire de la lumière. On se propose dans cet exercice d'étudier ce phénomène de diffraction pour déterminer la largeur d'une fente et les caractéristiques de certaines radiations lumineuses.*
 
       Une source lumineuse émet, dans l'air, une radiation jaune, de longueur d'onde $\lambda_{0j} = 580\ \text{nm}$, vers une fente horizontale de largeur $a$. On observe, sur un écran situé à la distance $D = 1{,}4\ \text{m}$ de la fente, des taches lumineuses réparties sur une ligne verticale.
 
       La tache centrale a la largeur $L_j = 2{,}7\ \text{cm}$ (figure ci-contre).
 
-      **Donnée :** on prend la célérité d'une onde lumineuse dans le vide et dans l'air $c = 3\cdot10^{8}\ \text{m.s}^{-1}$.
+      [[figure:2023-r-x2-figure]]
 
-      **Figure (schéma, sans numéro — « figure ci-contre »).** Le dispositif de diffraction est vu en perspective. À gauche, une flèche horizontale épaisse étiquetée « Source lumineuse » pointe vers un petit plan incliné (parallélogramme) étiqueté « Fente » ; la fente elle-même est tracée — un court trait horizontal au milieu du parallélogramme, exactement là où arrive la flèche. Depuis ce point, deux droites divergent, l'une vers le haut, l'autre vers le bas, jusqu'à un grand plan incliné à droite étiqueté « Écran ». Sur l'écran, cinq taches dessinées en aplat noir (ellipses verticales pleines — c'est la convention typographique du sujet : ce sont bien les taches *lumineuses*) sont alignées sur une même verticale : deux au-dessus, la tache centrale, deux au-dessous. La tache centrale est nettement plus allongée que les quatre autres, et les deux droites issues de la fente viennent en toucher précisément l'extrémité haute et l'extrémité basse. Un axe horizontal en pointillés joint la fente au centre de l'écran ; l'angle $\theta$ est marqué par un petit arc entre cet axe et la droite supérieure, près de l'écran. Une double flèche verticale, placée à droite de la tache centrale, en mesure la hauteur et porte l'étiquette « $L_j$ ». En bas, une double flèche horizontale étiquetée « $D$ » court de la verticale en pointillés abaissée sous la fente jusqu'au plan de l'écran (sa pointe droite remonte obliquement rejoindre le bas de la colonne de taches).
+      **Donnée :** On prend la célérité d'une onde lumineuse dans le vide et dans l'air $c = 3{.}10^{8}\ \text{m.s}^{-1}$.
     questions:
       - id: q1
-        part: "Ce qui identifie une radiation — et ce qui dépend du milieu"
         stem: |-
-          **(0,5 pt)** Choisir, parmi les propositions suivantes, celle qui est juste :
+          **1-** (0,5 pt) Choisir, parmi les propositions suivantes, celle qui est juste :
 
           | | |
           |---|---|
@@ -497,8 +497,6 @@ entries:
           | **B** | Dans un milieu dispersif, la célérité d'une onde lumineuse ne varie pas avec la fréquence. |
           | **C** | Une onde lumineuse monochromatique est caractérisée par sa fréquence. |
           | **D** | Les limites des longueurs d'onde dans le vide du spectre visible sont $400\,\mu\text{m}$ et $800\,\mu\text{m}$. |
-
-          *(Barème du sujet : 0,5 pt.)*
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un QCM à quatre propositions ne se joue pas au flair. Chacune vise un point différent de la leçon, et la méthode est de les passer une à une avec l'outil qui convient : A et C se règlent avec le chapitre 5 (ce qui change et ce qui ne change pas quand la lumière change de milieu), B avec le chapitre 6 croisé au chapitre 3 (la dispersion), D avec le tableau des couleurs du chapitre 5 — et surtout avec un contrôle d'unité.
 
@@ -522,9 +520,8 @@ entries:
 
           **Le piège de cette question.** Il est double, et les deux moitiés reposent sur la même paresse — reconnaître des mots familiers sans lire ce qui les accompagne. En A, on reconnaît « la longueur d'onde caractérise la radiation » et on coche, alors que le zéro de $\lambda_0$ a disparu et que c'est lui qui portait tout le sens. En D, on reconnaît les nombres $400$ et $800$ et on coche, alors que l'unité a été sabotée. La parade est la même dans les deux cas : lire l'indice et lire l'unité avant de lire le mot.
       - id: q2
-        part: "Diffraction — remonter de la tache observée à la largeur de la fente"
         stem: |-
-          **(0,75 pt)** Sachant que l'écart angulaire $\theta$ est petit pour prendre $\tan\theta \approx \theta$, trouver l'expression de la largeur $a$ de la fente en fonction de $L_j$, $D$ et $\lambda_{0j}$. Calculer la valeur de $a$.
+          **2-** (0,75 pt) Sachant que l'écart angulaire $\theta$ est petit pour prendre $\tan\theta \approx \theta$, trouver l'expression de la largeur $a$ de la fente en fonction de $L_j$, $D$ et $\lambda_{0j}$. Calculer la valeur de $a$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On veut une largeur de fente, et aucun instrument ne la mesure : $a$ est de l'ordre de quelques dizaines de micromètres, personne ne la lit à la règle. La seule information disponible est la TACHE, à $1{,}4\ \text{m}$ de là. Le geste est donc celui du chapitre 4, lu à l'envers : la diffraction transforme une largeur de fente en un écart angulaire, l'écran transforme cet écart angulaire en une longueur mesurable — on remonte la chaîne.
 
@@ -554,9 +551,8 @@ entries:
 
           **Le piège de cette question.** C'est le facteur $2$, et il coûte la moitié du résultat. $L_j$ est la largeur **totale** de la tache centrale, alors que $\theta$ ne balaie que sa moitié — l'arc est tracé sur la figure entre l'axe et le bord SUPÉRIEUR, pas d'un bord à l'autre. Écrire $L_j = D\theta$ au lieu de $L_j/2 = D\theta$ donne $a = 30\ \mu\text{m}$, un nombre parfaitement plausible qui ne se dénonce pas tout seul. Le réflexe qui protège : sur la figure, suivre du doigt où l'arc de $\theta$ commence et où il finit, avant d'écrire la moindre égalité.
       - id: q3
-        part: "Changer de radiation, garder le dispositif — le rapport de deux expériences"
         stem: |-
-          **(0,75 pt)** Dans l'expérience de diffraction décrite précédemment, la source de radiation jaune est remplacée par une source de radiation rouge ayant une longueur d'onde $\lambda_{0R}$. Montrer que l'expression de $\lambda_{0R}$ s'écrit : $\lambda_{0R} = \dfrac{L_R \cdot \lambda_{0j}}{L_j}$ avec $L_R$ la largeur de la tache centrale obtenue dans ce cas.
+          **3-** (0,75 pt) Dans l'expérience de diffraction décrite précédemment, la source de radiation jaune est remplacée par une source de radiation rouge ayant une longueur d'onde $\lambda_{0R}$. Montrer que l'expression de $\lambda_{0R}$ s'écrit : $\lambda_{0R} = \dfrac{L_R{.}\lambda_{0j}}{L_j}$ avec $L_R$ la largeur de la tache centrale obtenue dans ce cas.
 
           Calculer $\lambda_{0R}$ sachant que $L_R = 3{,}4\ \text{cm}$.
         reasoning: |-
@@ -592,9 +588,10 @@ entries:
 
           **Le piège de cette question.** Il est dans le sens du rapport. Écrire $\lambda_{0R} = L_j\lambda_{0j}/L_R$ — l'inversion — donne $460\ \text{nm}$, un nombre d'allure honnête… mais qui est du BLEU, pour une source que l'énoncé dit rouge, et qui affirme qu'une tache PLUS LARGE correspondrait à une longueur d'onde PLUS COURTE. Le contrôle qualitatif attrape l'inversion instantanément : demande-toi toujours, avant de poser le rapport, dans quel sens la tache a bougé. Piège jumeau, plus discret : repasser par la valeur ARRONDIE $a = 6{,}0\times10^{-5}\ \text{m}$ au lieu de simplifier $a$ symboliquement. Le résultat reste correct, mais on traîne l'arrondi de la question 2 dans celui de la question 3 — et on rate le point que la question voulait faire passer.
       - id: q4a
-        part: "Dans un milieu d'indice n = 1,5 — la vitesse"
         stem: |-
-          **(0,5 pt)** On considère que la radiation jaune se propage dans un milieu d'indice de réfraction $n_1 = 1{,}5$. Calculer dans ce milieu la vitesse $V_{1j}$ de propagation de la radiation jaune.
+          **4-** On considère que la radiation jaune se propage dans un milieu d'indice de réfraction $n_1 = 1{,}5$. Calculer dans ce milieu :
+
+          **4-1-** (0,5 pt) La vitesse $V_{1j}$ de propagation de la radiation jaune.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On demande une vitesse dans un milieu matériel, et on donne l'indice de ce milieu : c'est la définition même de l'indice de réfraction (chapitre 3) qu'on retourne. Aucune autre étape n'est nécessaire.
 
@@ -612,9 +609,8 @@ entries:
 
           **Le piège de cette question.** C'est l'inversion de la formule, et elle est plus fréquente qu'on ne croit sous la pression : écrire $V_{1j} = n_1 \times c = 4{,}5\times10^{8}\ \text{m.s}^{-1}$. Ce résultat est **physiquement interdit** — rien ne se propage plus vite que la lumière dans le vide. C'est pour cela que le contrôle « ma vitesse est-elle inférieure à $c$ ? » n'est pas une politesse de fin de copie : c'est le seul garde-fou qui attrape l'inversion, parce que $n = c/v$ et $v = nc$ se ressemblent trop pour se dénoncer entre elles.
       - id: q4b
-        part: "Dans un milieu d'indice n = 1,5 — la longueur d'onde (et la couleur qui ne bouge pas)"
         stem: |-
-          **(0,5 pt)** On considère que la radiation jaune se propage dans un milieu d'indice de réfraction $n_1 = 1{,}5$. Calculer dans ce milieu la longueur d'onde $\lambda_{1j}$ de cette radiation.
+          **4-2-** (0,5 pt) La longueur d'onde $\lambda_{1j}$ de cette radiation.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On veut la longueur d'onde de la MÊME radiation, mais dans le milieu d'indice $n_1$. le chapitre 5 donne le résultat directement ; la question mérite quand même qu'on refasse la démonstration en une ligne, parce que c'est elle qui explique pourquoi la couleur, elle, ne changera pas.
 
@@ -677,7 +673,7 @@ entries:
   # signale et donne le contrôle qui l'attrape à coup sûr — comparer à la
   # taille d'un atome.
   - id: bk-2025-r-x2
-    title: "Mesurer l'indice de réfraction d'un liquide par diffraction : le rapport de deux largeurs de tache centrale, où λ, a et D s'éliminent tous les trois"
+    title: "Une fente éclairée par un laser, dans l'air puis dans un liquide"
     source:
       year: 2025
       session: rattrapage
@@ -717,18 +713,16 @@ entries:
         1-D (la fréquence d'une lumière monochromatique ne dépend pas du
         milieu de propagation).
     intro: |-
-      **Ondes lumineuses (examen national, session de rattrapage 2025 — Exercice 2, 2,5 points).**
+      **Ondes lumineuses**
 
       Cet exercice vise à déterminer l'indice de réfraction d'un liquide pour une lumière monochromatique. Une source laser émet, dans l'air, un faisceau de lumière monochromatique de longueur d'onde $\lambda_a$.
 
       **Données :**
-      - célérité de la lumière dans le vide ou dans l'air : $c = 3\cdot10^{8}\ \text{m.s}^{-1}$ ;
-      - on prend l'indice de réfraction de l'air $n_a = 1$.
 
-      **Figure (schéma du dispositif).** De gauche à droite, trois éléments montés chacun sur un pied à socle elliptique : la « Source laser » (boîtier rectangulaire grisé prolongé à droite d'un petit embout), puis un panneau dessiné en perspective portant en son centre un trait vertical noir figurant la fente, étiqueté « Fente de largeur $a$ » au-dessus, puis un second panneau en perspective étiqueté « Écran » en haut à droite. Un trait horizontal joint l'embout de la source à la fente. Depuis la fente partent vers l'écran **un trait pointillé horizontal** — l'axe optique, qui aboutit au **centre** de la tache centrale — et **un trait plein légèrement incliné vers le haut**, qui aboutit au **bord** de la tache centrale ; l'angle entre les deux est marqué $\theta$ juste avant l'écran. Sur l'écran, cinq taches elliptiques sombres alignées le long de l'axe (rendu oblique par la perspective) : la tache **centrale**, nettement la plus grande, encadrée de deux taches plus petites de chaque côté, de taille décroissante vers les bords. Au-dessus de la tache centrale, une double flèche horizontale étiquetée « $L$ » cote sa largeur. Entre le pied de la fente et le pied de l'écran, une double flèche horizontale cote la distance « $D$ ».
+      - La célérité de la lumière dans le vide ou dans l'air : $c = 3{.}10^{8}\ \text{m.s}^{-1}$ ;
+      - On prend l'indice de réfraction de l'air $n_a = 1$.
     questions:
       - id: q1
-        part: "1 — Ce qu'on sait de la lumière (QCM)"
         stem: |-
           **1-** (0,5 pt) Choisir la proposition juste parmi les propositions suivantes :
 
@@ -757,11 +751,18 @@ entries:
 
           **Le piège nommé de cette question.** Croire que « la longueur d'onde change donc la couleur change » quand la lumière entre dans l'eau. Non : la couleur perçue est fixée par la **fréquence**, qui est invariante. Un laser rouge reste rouge sous l'eau, même si sa longueur d'onde y est plus courte d'un quart.
       - id: q2a
-        part: "2 — La diffraction et la largeur de la tache"
         stem: |-
-          **2-1.** (0,5 pt) Le dispositif expérimental représenté sur la figure est constitué de la source laser précédente, d'une fente de largeur $a$, et d'un écran parallèle à la fente placé à une distance $D$ de la fente. Le faisceau de lumière émis par la source laser arrive perpendiculairement à la fente. On observe sur l'écran des taches lumineuses comme le montre la figure. La tache centrale a une largeur $L = 2{,}4\ \text{cm}$.
+          **2-** Le dispositif expérimental représenté sur la figure ci-contre est constitué de :
 
-          Nommer le phénomène observé. Quel est alors l'aspect de la lumière mis en évidence ?
+          - la source laser précédente ;
+          - une fente de largeur $a$ ;
+          - un écran parallèle à la fente et placé à une distance $D$ de la fente.
+
+          [[figure:2025-r-x2-figure]]
+
+          Le faisceau de lumière émis par la source laser arrive perpendiculairement à la fente. On observe sur l'écran des tâches lumineuses comme le montre la figure. La tâche centrale a une largeur $L = 2{,}4\ \text{cm}$.
+
+          **2-1-** (0,5 pt) Nommer le phénomène observé. Quel est alors l'aspect de la lumière mis en évidence ?
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux réponses en une question, et le correcteur attend les deux : le **nom** du phénomène, et ce qu'il **prouve**. N'en donner qu'une, c'est perdre la moitié du point.
 
@@ -776,7 +777,7 @@ entries:
           **Le piège nommé de cette question.** Répondre « interférences ». Les deux phénomènes produisent bien des figures alternées, mais l'interférence exige **deux sources** (ou deux fentes) dont les ondes se superposent, alors qu'ici il n'y a **qu'une seule fente**. Un dispositif à une ouverture, c'est de la diffraction. Le second piège : dire « cela prouve que la lumière est une onde **électromagnétique** ». La diffraction prouve le caractère **ondulatoire**, elle ne dit rien de la nature électromagnétique de l'onde — les ondes sonores diffractent aussi.
       - id: q2b
         stem: |-
-          **2-2.** (0,5 pt) Montrer que l'expression de la largeur $L$ est : $L = \dfrac{2\,\lambda_a\,D}{a}$, sachant que l'écart angulaire $\theta$ est suffisamment petit pour prendre $\tan\theta \approx \theta$, avec $\theta$ en radian.
+          **2-2-** (0,5 pt) Montrer que l'expression de la largeur $L$ est : $L = \dfrac{2{.}\lambda_a{.}D}{a}$, sachant que l'écart angulaire $\theta$ est suffisamment petit pour prendre $\tan\theta \approx \theta$, avec $\theta$ en radian.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une question « montrer que » : le résultat est donné, les points sont dans le chemin. Il tient en deux relations et une approximation — mais chacune doit être écrite, et l'approximation doit être **utilisée explicitement**, puisque l'énoncé prend la peine de l'autoriser.
 
@@ -807,11 +808,10 @@ entries:
 
           **Le piège nommé de cette question.** Oublier le facteur $2$ et écrire $L = \dfrac{\lambda_a D}{a}$. L'angle $\theta$ est un **demi**-angle : il donne la demi-largeur de la tache, pas sa largeur. C'est le facteur le plus perdu du chapitre, et l'énoncé le rend ici détectable puisqu'il donne la formule à retrouver. Le second piège : appliquer $\theta = \lambda/a$ avec $\theta$ en degrés. La formule n'est valable qu'en **radians** — l'énoncé le précise, ce n'est pas une coquetterie.
       - id: q3a
-        part: "3 — L'indice du liquide, par comparaison"
         stem: |-
-          **3-1.** (0,5 pt) On réalise l'expérience précédente dans un liquide d'indice $n_L$ en gardant la même distance $D$. On remarque que la largeur de la tache centrale prend la valeur $L' = 1{,}8\ \text{cm}$.
+          **3-** On réalise l'expérience précédente dans un liquide d'indice $n_L$ en gardant la même distance $D$. On remarque que la largeur de la tâche centrale prend la valeur $L' = 1{,}8\ \text{cm}$.
 
-          Vérifier que $n_L \simeq 1{,}33$.
+          **3-1-** (0,5 pt) Vérifier que $n_L \simeq 1{,}33$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** C'est le cœur de l'exercice, et il faut voir tout de suite ce qui est **difficile** : ni $\lambda_a$, ni $a$, ni $D$ n'ont de valeur numérique dans cet énoncé. On ne peut donc calculer **aucune** des deux largeurs séparément. La seule voie est de former le **rapport** des deux expériences, où tout ce qu'on ignore va s'éliminer.
 
@@ -850,14 +850,14 @@ entries:
           - math: 'L = \frac{2\lambda_a D}{a} \qquad\text{et}\qquad L'' = \frac{2\lambda_L D}{a} = \frac{2\lambda_a D}{n_L\,a}'
             note: "Même fente, même distance : a et D sont identiques dans les deux expériences."
           - math: '\frac{L}{L''} = n_L'
-            note: "lambda_a, a et D s'eliminent tous les trois. C'est tout l'intérêt du rapport."
+            note: "lambda_a, a et D s'éliminent tous les trois. C'est tout l'intérêt du rapport."
           - math: 'n_L = \frac{2{,}4}{1{,}8} = \frac{4}{3} = 1{,}3333'
             note: "Le rapport tombe sur une fraction EXACTE : les deux longueurs sont choisies pour cela."
           - math: '\boxed{n_L \simeq 1{,}33}'
-            note: "C'est l'indice de l'eau. Un indice est toujours supérieur a 1 : L/L'' et non l'inverse."
+            note: "C'est l'indice de l'eau. Un indice est toujours supérieur à 1 : L/L' et non l'inverse."
       - id: q3b
         stem: |-
-          **3-2.** (0,5 pt) Déduire $v_L$ la vitesse de propagation de la lumière du laser dans ce liquide.
+          **3-2-** (0,5 pt) Déduire $v_L$ la vitesse de propagation de la lumière du laser dans ce liquide.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Déduire » : la définition de l'indice suffit, il n'y a rien de nouveau à établir.
 
@@ -890,7 +890,7 @@ entries:
   # nucléaire » du même Exercice 2) : voir la NOTE ÉDITORIALE en tête de
   # fichier pour le partage du barème et le partage de l'`exercise_label`.
   - id: bk-2015-n-x2
-    title: "Propagation d'une onde lumineuse dans une fibre optique : retard temporel, indice de réfraction et énergie d'un photon (QCM)"
+    title: "QCM : une onde lumineuse dans une fibre optique"
     source:
       year: 2015
       session: normale
@@ -934,23 +934,23 @@ entries:
         l'est dans content/pc/atome-mecanique-newton/lesson.md, R4 (point
         d'arrêt cp-r4-planck), et $\lambda_0 = c/\nu$ au R4 de cette leçon.
     intro: |-
-      **Propagation des ondes lumineuses dans un milieu transparent (examen national, session normale 2015, Exercice 2 — bloc « Ondes », 1,5 point).**
+      **Ondes**
 
-      Les fibres optiques permettent la transmission d'informations numériques avec des vitesses très grandes et à haut débits *(« haut débits » tel qu'imprimé — défaut du sujet officiel, sans incidence)*, en comparaison avec d'autres milieux.
+      Les fibres optiques permettent la transmission d'informations numériques avec des vitesses très grandes et à haut débits en comparaison avec d'autres milieux.
 
-      Pour déterminer l'indice de réfraction du milieu transparent constituant le cœur d'une fibre optique, on réalise le dispositif expérimental représenté sue la figure 1 *(« sue » tel qu'imprimé — défaut du sujet officiel, sans incidence)*, où les récepteurs $R_1$ et $R_2$ permettent de transformer l'onde lumineuse monochromatique issue de la source laser en tension électrique, qu'on affiche sur l'écran d'un oscilloscope comme indiqué sur la figure 2.
+      Pour déterminer l'indice de réfraction du milieu transparent constituant le cœur d'une fibre optique, on a réalisé un dispositif expérimental représenté sue la figure 1, où les récepteurs $R_1$ et $R_2$ permettent de transformer l'onde lumineuse monochromatique issue de la source laser, en tension électrique qu'on affiche sur l'écran d'un oscilloscope comme indiqué sur la figure 2.
+
+      [[figure:2015-n-x2-figure-1]]
+
+      [[figure:2015-n-x2-figure-2]]
 
       **On donne :**
+
       - Sensibilité horizontale : $S_H = 0{,}2\ \mu\text{s.div}^{-1}$ ;
-      - Célérité de propagation de la lumière dans le vide : $c = 3\times10^{8}\ \text{m.s}^{-1}$ ;
-      - Constante de Planck : $h = 6{,}63\times10^{-34}\ \text{J.s}$.
-
-      **Figure 1 (dispositif, sans redessin détaillé nécessaire).** Une source laser envoie un faisceau, via une fibre optique, jusqu'à deux récepteurs $R_1$ et $R_2$ placés le long du trajet — $R_1$ en amont, $R_2$ en aval, à une certaine distance l'un de l'autre le long de la fibre. Chaque récepteur, mis à la masse, transforme la lumière reçue en tension et l'envoie vers une voie de l'oscilloscope (« Entrée 1 » pour $R_1$, « Entrée 2 » pour $R_2$).
-
-      **Figure 2 (écran d'oscilloscope, description ET mesure).** Écran quadrillé de $10$ divisions horizontales sur $8$ verticales. Deux créneaux (traces rectangulaires) de même forme et de même largeur, l'un sur la voie de $R_1$ (le plus à gauche), l'autre sur la voie de $R_2$ — décalé vers la droite, puisque la lumière met un temps fini à parcourir la fibre entre $R_1$ et $R_2$. **Le décalage horizontal entre les deux fronts montants vaut $5{,}0$ divisions.**
+      - Célérité de propagation de la lumière dans le vide : $c = 3{.}10^{8}\ \text{m.s}^{-1}$ ;
+      - Constante de Planck : $h = 6{,}63{.}10^{-34}\ \text{J.s}$.
     questions:
       - id: q1
-        part: "Bloc « Ondes » — fibre optique (QCM)"
         stem: |-
           **1-** (0,5 pt) Le retard temporel $\tau$ enregistré entre $R_1$ et $R_2$ est :
 
@@ -961,7 +961,7 @@ entries:
           | **C** | $\tau = 1{,}4\ \mu\text{s}$ |
           | **D** | $\tau = 1{,}0\ \text{ms}$ |
         reasoning: |-
-          Un retard temporel entre deux voies d'un oscilloscope se lit exactement comme une constante de temps ou une période sur n'importe quel oscillogramme : on compte un nombre de divisions, on multiplie par la sensibilité horizontale. Ici, le décalage entre les deux fronts montants (le signal de $R_1$ arrive, puis celui de $R_2$, retardé par le trajet dans la fibre) vaut $5{,}0$ divisions (figure 2).
+          Un retard temporel entre deux voies d'un oscilloscope se lit exactement comme une constante de temps ou une période sur n'importe quel oscillogramme : on compte un nombre de divisions, on multipliée par la sensibilité horizontale. Ici, le décalage entre les deux fronts montants (le signal de $R_1$ arrive, puis celui de $R_2$, retardé par le trajet dans la fibre) vaut $5{,}0$ divisions (figure 2).
 
           $$\tau = 5{,}0\ \text{div}\times S_H = 5{,}0\times0{,}2$$
 
@@ -972,9 +972,9 @@ entries:
           $$\boxed{\text{B}}$$
         steps:
           - math: '\tau = 5{,}0\ \text{div}\times S_H = 5{,}0\times0{,}2'
-            note: "Lecture du décalage entre les deux fronts montants sur la figure 2, multiplie par la sensibilité horizontale."
+            note: "Lecture du décalage entre les deux fronts montants sur la figure 2, multipliée par la sensibilité horizontale."
           - math: '\boxed{\tau = 1{,}0\ \mu\text{s}}'
-            note: "Retard temporel entre le premier et le second recepteur - reponse B."
+            note: "Retard temporel entre le premier et le second récepteur - réponse B."
       - id: q2
         stem: |-
           **2-** (0,5 pt) Sachant que la célérité de propagation de l'onde lumineuse à l'intérieur du cœur de la fibre optique est $v = 1{,}87\times10^{8}\ \text{m.s}^{-1}$, l'indice de réfraction $n$ du milieu transparent constituant le cœur de la fibre optique est :
@@ -997,9 +997,9 @@ entries:
           $$\boxed{\text{C}}$$
         steps:
           - math: 'n = \frac{c}{v} = \frac{3\times10^{8}}{1{,}87\times10^{8}}'
-            note: "Chapitre 3 : n = c/v, avec c dans le vide et v dans le coeur de la fibre."
+            note: "Chapitre 3 : n = c/v, avec c dans le vide et v dans le cœur de la fibre."
           - math: '\boxed{n \approx 1{,}6}'
-            note: "Indice de réfraction du coeur de la fibre - réponse C."
+            note: "Indice de réfraction du cœur de la fibre - réponse C."
       - id: q3
         stem: |-
           **3-** (0,5 pt) Sachant que la longueur d'onde de l'onde lumineuse issue du laser est $\lambda = 530\ \text{nm}$, l'énergie d'un photon dans cette radiation (en J) est :
@@ -1087,7 +1087,7 @@ entries:
   # du sujet, plus une divergence de fond où c'est lui qui a tort. Aucune
   # valeur de cette entrée n'en provient.
   - id: bk-2012-r-x2
-    title: "Diffraction de la lumière par une fente puis par un fil : condition de diffraction, nature ondulatoire, longueur d'onde du laser et diamètre du fil"
+    title: "Un laser, une fente verticale, puis un fil fin"
     source:
       year: 2012
       session: rattrapage
@@ -1178,29 +1178,21 @@ entries:
         de ce corrigé n'est reprise, et aucune valeur de cette entrée n'en
         provient.
     intro: |-
-      **Étude du phénomène de diffraction de la lumière (examen national, session de rattrapage 2012 — exercice « Les ondes », 2,50 points).**
+      **Étude du phénomène de diffraction de la lumière**
 
-      Les rayons lasers sont utilisés dans plusieurs domaines tels que la métallurgie, l'ophtalmologie et opérations chirurgicales *(sic — « et les opérations » attendu)* … Ils sont aussi utilisés pour  la *(sic — double espace réel, contrôlé au caractère)* détermination des dimensions microscopiques de quelques corps.
+      Les rayons lasers sont utilisés dans plusieurs domaines tels que la métallurgie, l'ophtalmologie et opérations chirurgicales … Ils sont aussi utilisés pour la détermination des dimensions microscopiques de quelques corps.
 
       Cet exercice vise la détermination de la longueur d'onde d'une onde électromagnétique, et la détermination du diamètre d'un fil fin métallique en exploitant le phénomène de diffraction.
 
-      On envoie, à l'aide d'une source laser, un faisceau de lumière monochromatique de longueur d'onde $\lambda$, sur une plaque contenant une **fente verticale** de largeur $a = 0{,}06\ \text{mm}$, on observe un phénomène de diffraction sur un écran vertical situé à une distance $D = 1{,}5\ \text{m}$ de la plaque.
+      On envoie, à l'aide d'une source laser, un faisceau de lumière monochromatique de longueur d'onde $\lambda$, sur une plaque contenant une fente verticale de largeur $a = 0{,}06\ \text{mm}$, on observe un phénomène de diffraction sur un écran vertical situé à une distance $D = 1{,}5\ \text{m}$ de la plaque.
 
-      La mesure de la longueur de la frange centrale *(sic — l'original arabe écrit « la LARGEUR de la TACHE lumineuse centrale », et l'édition française se contredit elle-même : sa propre question 4 dira « la largeur de la tâche centrale ». Sans conséquence — c'est la même grandeur, mesurée de la même façon, et la relation qui en découle est la même)* donne $L_1 = 3{,}5\ \text{cm}$. (Figure ci-contre)
+      La mesure de la longueur de la frange centrale donne $L_1 = 3{,}5\ \text{cm}$. (Figure ci-contre)
 
-      **La figure du dispositif** *(elle n'a ni échelle ni graduation : les quatre données $a$, $D$, $L_1$, $L_2$ sont toutes dans le texte, et aucune question ne lit ce dessin)* **.** Perspective cavalière, de gauche à droite :
-
-      - à gauche, un **rectangle horizontal étiqueté « Laser »**, terminé à droite par un petit rectangle gris — la sortie du faisceau ;
-      - un **trait gras horizontal** part de cette sortie vers la droite : le faisceau incident ;
-      - au centre, un **parallélogramme** vu en perspective (côtés gauche et droit verticaux, bords haut et bas obliques descendant vers la droite), étiqueté **« Plaque »** ; il porte en son milieu un **trait vertical gris fin** — la fente ;
-      - à droite, un **second parallélogramme plus grand**, même perspective, étiqueté **« Écran »** ;
-      - sur l'écran, la **figure de diffraction** : une grande **ellipse noire pleine** — la tache centrale — et **quatre ellipses plus petites**, deux au-dessus-gauche et deux au-dessous-droite, toutes alignées avec la grande sur une **oblique descendante vers la droite**. Cette oblique *est* la direction horizontale de l'écran dans cette perspective : le motif est donc bien **perpendiculaire à la fente verticale**, comme la physique l'exige ;
-      - une **double flèche** parallèle à cette oblique, étiquetée $L_1$, couvre exactement la grande ellipse ;
-      - depuis la fente partent **deux traits fins** délimitant l'ouverture du faisceau diffracté jusqu'aux bords de la tache centrale ; un **trait horizontal en pointillés** prolonge l'axe du laser jusqu'à l'écran, et l'angle entre ce pointillé et le trait supérieur porte l'étiquette $\theta$ ;
-      - en bas, entre deux **verticales en pointillés** tombant de la plaque et de l'écran, une **double flèche horizontale étiquetée $D$**.
+      [[figure:2012-r-x2-figure]]
+    note_maison: |-
+      Le sujet parle d'abord de « la longueur de la frange centrale », puis, à la question 4, de « la largeur de la tâche centrale » : c'est la même grandeur, la largeur de la tache centrale. La « plaque $(P)$ » de la question 4 est la plaque qui porte la fente.
     questions:
       - id: q1
-        part: "Les ondes — Étude du phénomène de diffraction de la lumière"
         stem: |-
           **1-** (0,5 pt) Quelle est la condition que doit satisfaire la largeur $a$ de la fente pour que le phénomène de diffraction se produise ?
         reasoning: |-
@@ -1226,9 +1218,9 @@ entries:
           **Une remarque qui prolonge, et qui n'est pas demandée.** Ce même dispositif montre une seconde chose : la lumière du laser est **monochromatique**, l'énoncé le dit. C'est ce qui permet à la question 3 de parler d'**une** longueur d'onde $\lambda$ — en lumière blanche, chaque couleur donnerait sa propre tache, de largeur différente, et l'on verrait des irisations au lieu d'une tache nette.
       - id: q3
         stem: |-
-          **3-** (0,75 pt) Exprimer $\lambda$ en fonction de $L_1$, $D$ et $a$. calculer sa valeur. *(sic — le sujet imprime « calculer » avec une minuscule après le point)*
+          **3-** (0,75 pt) Exprimer $\lambda$ en fonction de $L_1$, $D$ et $a$. calculer sa valeur.
 
-          *(On considère $\tan\theta \approx \theta$ pour les petit angles)* *(sic)*
+          (On considère $\tan\theta \approx \theta$ pour les petit angles)
         reasoning: |-
           Deux relations, et il faut les tenir séparées avant de les joindre — c'est la seule difficulté de la question.
 
@@ -1257,7 +1249,7 @@ entries:
           **Les deux pièges de cette question.** Le premier : **oublier le facteur $2$** et écrire $\tan\theta = L_1/D$, ce qui double $\lambda$ et donne $1400\ \text{nm}$ — de l'infrarouge, invisible. Le contrôle de vraisemblance l'attrape immédiatement. Le second : **mélanger les unités**, laisser $a$ en millimètres ou $L_1$ en centimètres ; le résultat sort alors décalé d'un facteur $10$, $100$ ou $1000$ sans que le calcul proteste.
         steps:
           - math: '\tan\theta = \frac{L_1/2}{D} = \frac{L_1}{2D} \approx \theta'
-            note: "Géométrie du triangle : L1 est la largeur TOTALE de la tache, l'angle theta n'en couvre que la moitié. D'ou le facteur 2."
+            note: "Géométrie du triangle : L1 est la largeur TOTALE de la tache, l'angle theta n'en couvre que la moitié. D'où le facteur 2."
           - math: '\theta = \frac{\lambda}{a}'
             note: "Écart angulaire de diffraction (chapitre 4) : il ne dépend que de lambda et de a."
           - math: '\boxed{\lambda = \frac{a\,L_1}{2D}}'
@@ -1265,12 +1257,10 @@ entries:
           - math: '\lambda = \frac{6\times10^{-5} \times 3{,}5\times10^{-2}}{2 \times 1{,}5} = \frac{2{,}1\times10^{-6}}{3}'
             note: "Application numérique, toutes les grandeurs converties en unités SI au préalable."
           - math: '\boxed{\lambda = 7{,}0\times10^{-7}\ \text{m} = 700\ \text{nm}}'
-            note: "Un rouge de laser : la valeur tombe bien dans le visible, ce qui ferme le controle de vraisemblance."
+            note: "Un rouge de laser : la valeur tombe bien dans le visible, ce qui ferme le contrôle de vraisemblance."
       - id: q4
         stem: |-
-          **4-** (0,75 pt) On remplace la plaque $(P)$ *(sic — la plaque n'a jamais été nommée $(P)$ auparavant : notation orpheline du document officiel ; l'original arabe n'introduit aucun symbole et précise en outre un fil « métallique » « fixé sur un support », deux précisions supprimées côté français)* par un fil fin de diamètre $d$, qu'on fixe à la même place de la plaque. On visualise sur l'écran des franges brillantes commes *(sic)* les précédentes, mais dont la largeur de la tâche *(sic)* centrale est $L_2 = 2{,}8\ \text{cm}$.
-
-          Calculer $d$.
+          **4-** (0,75 pt) On remplace la plaque $(P)$ par un fil fin de diamètre $d$, qu'on fixe à la même place de la plaque. On visualise sur l'écran des franges brillantes commes les précédentes, mais dont la largeur de la tâche centrale est $L_2 = 2{,}8\ \text{cm}$. Calculer $d$.
         reasoning: |-
           **Le fait qu'il faut connaître, et que l'énoncé suppose acquis.** Un **fil** de diamètre $d$ et une **fente** de largeur $d$ donnent, à la même distance, **la même figure de diffraction** — c'est le principe de Babinet, admis au programme. On peut donc réutiliser telle quelle la relation de la question 3, en remplaçant simplement la largeur de la fente $a$ par le diamètre du fil $d$, et $L_1$ par $L_2$ :
 
@@ -1287,10 +1277,10 @@ entries:
           **Le piège de cette question.** Recalculer $\lambda$ à partir de $L_2$ au lieu de calculer $d$ — c'est-à-dire réutiliser la formule de la question 3 sans changer l'inconnue. La longueur d'onde est **fixée par le laser**, elle est la donnée reprise de la question précédente ; l'inconnue est $d$.
         steps:
           - math: '\frac{\lambda}{d} = \frac{L_2}{2D}'
-            note: "Principe de Babinet : un fil de diamètre d diffracte comme une fente de largeur d. La relation de la question 3 se reutilise telle quelle."
+            note: "Principe de Babinet : un fil de diamètre d diffracte comme une fente de largeur d. La relation de la question 3 se réutilise telle quelle."
           - math: '\boxed{d = \frac{2\lambda D}{L_2}}'
-            note: "Expression littérale, demandee avant l'application numérique (consigne de la page 1 du sujet)."
+            note: "Expression littérale, demandée avant l'application numérique (consigne de la page 1 du sujet)."
           - math: 'd = \frac{2 \times 7{,}0\times10^{-7} \times 1{,}5}{2{,}8\times10^{-2}} = \frac{2{,}1\times10^{-6}}{2{,}8\times10^{-2}}'
-            note: "Lambda et D sont inchanges : même laser, même écran. Seule la largeur de tache a change."
+            note: "Lambda et D sont inchangés : même laser, même écran. Seule la largeur de tache a changé."
           - math: '\boxed{d = 7{,}5\times10^{-5}\ \text{m} = 75\ \mu\text{m}}'
-            note: "Controle : la tache est plus étroite (2,8 contre 3,5 cm) donc l'obstacle est plus large (75 contre 60 micrometres). Le rapport 3,5/2,8 = 1,25 est bien l'inverse de 75/60."
+            note: "Contrôle : la tache est plus étroite (2,8 contre 3,5 cm) donc l'obstacle est plus large (75 contre 60 micromètres). Le rapport 3,5/2,8 = 1,25 est bien l'inverse de 75/60."

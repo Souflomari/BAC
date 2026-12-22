@@ -224,7 +224,7 @@ notion: pc/decroissance-radioactive
 entries:
   # ── bk-2019-n-x2 — 2019 N, Exercice II (Partie 2) : désintégration du radon 222 ──
   - id: bk-2019-n-x2
-    title: "Désintégration du radon 222 : stabilité, énergie de liaison et loi de décroissance"
+    title: "Le radon 222"
     source:
       year: 2019
       session: normale
@@ -250,22 +250,27 @@ entries:
         (recoupement assumé, à arbitrer en revue, même disposition que
         rc-charge bk-2019-n-x3).
     intro: |-
-      **Étude de la désintégration du radon 222 (examen national, session normale 2019).**
+      **Les parties 1 et 2 sont indépendantes**
 
-      Le radon de symbole Rn est un gaz rare naturellement présent dans l'atmosphère. Il est issu par décompositions successives de l'uranium présent dans les roches granitiques. L'isotope 222 du radon est radioactif. On se propose d'étudier dans cette partie la désintégration nucléaire de cet isotope.
+      **Partie 2 - Étude de la désintégration du radon 222**
 
-      **Données.** La demi-vie du radon 222 est : $t_{1/2} = 3{,}8\ \text{jours}$.
+      *Le radon de symbole Rn est un gaz rare naturellement présent dans l'atmosphère. Il est issu par décompositions successives de l'uranium présent dans les roches granitiques.*
 
-      Tableau des énergies de liaison par nucléon :
+      *L'isotope 222 du radon est radioactif. On se propose d'étudier dans cette partie la désintégration nucléaire de cet isotope.*
+
+      **Données :**
+
+      - La demi-vie du radon 222 est : $t_{1/2} = 3{,}8\ \text{jours}$.
+      - Tableau des énergies de liaison par nucléon :
 
       | Noyau | Hélium | Radon | Polonium |
       |-------|:------:|:-----:|:--------:|
       | Symbole | $^{4}_{2}\text{He}$ | $^{222}_{86}\text{Rn}$ | $^{218}_{84}\text{Po}$ |
-      | Énergie de liaison par nucléon (MeV/nucléon) | 7,07 | 7,69 | 7,73 |
+      | Énergie de liaison par nucléon (MeV / nucléon) | 7,07 | 7,69 | 7,73 |
     questions:
       - id: q1
         stem: |-
-          **(0,5 pt)** Parmi les deux noyaux $^{222}_{86}\text{Rn}$ et $^{218}_{84}\text{Po}$, lequel est le plus stable ? Justifier la réponse.
+          **1.** (0,5 pt) Parmi les deux noyaux, $^{222}_{86}\text{Rn}$ et $^{218}_{84}\text{Po}$, lequel est le plus stable ? justifier la réponse.
         reasoning: |-
           Ce critère de stabilité n'est pas celui du chapitre 2 de cette leçon (le rapport $N/Z$, la vallée de stabilité) : c'est celui, complémentaire, de la notion « Noyaux — masse et énergie » — plus l'énergie de liaison par nucléon $E_\ell/A$ est grande, plus chaque nucléon est fortement retenu, donc plus le noyau est stable. Il suffit de comparer les deux valeurs données dans le tableau, sans aucun calcul.
 
@@ -274,7 +279,7 @@ entries:
           Le polonium 218 est donc le noyau le plus stable des deux.
       - id: q2
         stem: |-
-          **(0,25 pt)** Montrer que l'énergie de liaison d'un noyau d'hélium $^{4}_{2}\text{He}$ est : $E_{\ell}(\text{He}) = 28{,}28\ \text{MeV}$.
+          **2.** (0,25 pt) Montrer que l'énergie de liaison d'un noyau d'hélium $^{4}_{2}\text{He}$ est : $E_{\ell}(\text{He}) = 28{,}28\ \text{MeV}$.
         reasoning: |-
           Le tableau donne l'énergie de liaison PAR nucléon ; on veut l'énergie de liaison TOTALE. Le passage de l'une à l'autre est une simple multiplication par le nombre de nucléons $A$ du noyau considéré — ici $A(\text{He}) = 4$, pas $A(\text{Rn})$ ni $A(\text{Po})$.
         steps:
@@ -284,11 +289,14 @@ entries:
             note: "Application numérique : 7,07 MeV/nucléon, A = 4 pour l'hélium 4 (2 protons + 2 neutrons)."
       - id: q3
         stem: |-
-          **(0,5 pt)** L'équation de désintégration du radon 222 s'écrit :
+          **3.** (0,5 pt) L'équation de désintégration du radon 222 s'écrit :
 
-          $$^{222}_{86}\text{Rn} \longrightarrow\ ^{218}_{84}\text{Po} +\ ^{4}_{2}\text{He}.$$
+          $$^{222}_{86}\text{Rn} \longrightarrow\ ^{218}_{84}\text{Po} +\ ^{4}_{2}\text{He}$$
 
-          Choisir la réponse juste parmi les propositions suivantes : l'énergie libérée lors de la désintégration d'un noyau du radon 222 est :
+          Choisir la réponse juste parmi les propositions suivantes :
+
+          L'énergie libérée lors de la désintégration d'un noyau du radon 222 est :
+
           - $E_{lib} = 7{,}11\ \text{MeV}$
           - $E_{lib} = 22{,}56\ \text{MeV}$
           - $E_{lib} = 6{,}24\ \text{MeV}$
@@ -308,7 +316,9 @@ entries:
             note: "Ce résultat correspond exactement à la troisième proposition."
       - id: q4
         stem: |-
-          **(0,5 pt)** On considère un échantillon de noyaux du radon 222 ayant, à l'instant $t=0$, une activité $a_0$. Trouver, en jours, l'instant de date $t_1$ à laquelle cet échantillon a une activité $a_1 = \dfrac{a_0}{4}$.
+          **4.** (0,5 pt) On considère un échantillon de noyaux du radon 222 ayant, à l'instant $t = 0$, une activité $a_0$.
+
+          Trouver, en jours, l'instant de date $t_1$ à laquelle cet échantillon a une activité $a_1 = \dfrac{a_0}{4}$.
         reasoning: |-
           Ici on retombe en plein cœur de cette leçon (chapitre 5) : l'activité suit exactement la même loi exponentielle que le nombre de noyaux, donc la propriété « après $n$ demi-vies, il reste $1/2^n$ » s'applique aussi bien à $a(t)$. Le réflexe à avoir avant de se jeter sur le logarithme : $1/4$ est-elle une puissance entière de $1/2$ ? Oui, $1/4 = (1/2)^2$ — donc $t_1$ correspond à exactement deux demi-vies, sans avoir besoin de résoudre quoi que ce soit.
         steps:
@@ -351,7 +361,7 @@ entries:
   # ouvre un contrôle que le carbone 14 ne permet pas — compter en demi-vies.
   # Proposition : garder les deux. À l'arbitrage de l'owner.
   - id: bk-2020-n-x3b
-    title: "Polonium 210 : constante radioactive à partir de la demi-vie, et l'instant où l'activité a chuté d'un facteur dix millions"
+    title: "Le polonium 210 : constante radioactive et activité"
     source:
       year: 2020
       session: normale
@@ -385,18 +395,16 @@ entries:
         23,17 — les deux chemins coïncident exactement, ce qui verrouille le
         résultat sans repasser par le logarithme népérien.
     intro: |-
-      **Désintégration du polonium 210 — volet décroissance (examen national, session normale 2020 — Exercice III, 1 point sur les 2,5 de l'exercice).**
-
-      *Les questions 1 et 2 de cet exercice — l'équation de désintégration, l'énergie libérée lue sur le diagramme d'énergie et le défaut de masse — sont traitées à part, sous la notion « Noyaux, masse et énergie ». Les deux questions ci-dessous n'en dépendent pas : tout ce dont elles ont besoin est rappelé ici.*
+      **Désintégration du polonium 210**
 
       Le polonium est un métal radioactif rare découvert en 1898 par Pierre Curie. Ce métal de symbole Po et de numéro atomique $84$ est radioactif. Le polonium 210 est le seul isotope que l'on trouve dans la nature. La désintégration d'un noyau de polonium 210 produit un noyau de plomb $^{A}_{Z}\text{Pb}$ avec émission d'une particule $\alpha$.
 
-      **Donnée :** la demi-vie du polonium 210 est $t_{1/2} = 138\ \text{jours}$.
+      **Données :**
 
-      *Aucune figure n'est nécessaire pour ces deux questions — le diagramme d'énergie du sujet ne sert qu'aux questions 1 et 2.*
+      - La demi-vie du polonium 210 : $t_{1/2} = 138\ \text{jours}$ ;
+      - $1\ \text{u} = 931{,}41\ \text{MeV/c}^2$ ; $1\ \text{u} = 1{,}66{.}10^{-27}\ \text{kg}$.
     questions:
       - id: q3
-        part: "3 — De la demi-vie à la constante radioactive"
         stem: |-
           **(0,5 pt)** **3.** Calculer, en $\text{s}^{-1}$, la constante radioactive $\lambda$ du polonium 210.
         reasoning: |-
@@ -435,15 +443,14 @@ entries:
           **Le piège nommé de cette question.** Répondre $\lambda = \dfrac{\ln 2}{138} = 5{,}0\times10^{-3}$ sans convertir. Le résultat serait en $\text{jour}^{-1}$, pas en $\text{s}^{-1}$ — et l'écart est d'un facteur $86\,400$. L'unité demandée par l'énoncé n'est jamais décorative : quand elle ne correspond pas à celle de la donnée, c'est **l'annonce d'une conversion**.
         steps:
           - math: 'N\!\left(t_{1/2}\right) = \frac{N_0}{2} \quad\Longrightarrow\quad e^{-\lambda t_{1/2}} = \frac{1}{2}'
-            note: "Définition de la demi-vie, reportee dans la loi de décroissance."
+            note: "Définition de la demi-vie, reportée dans la loi de décroissance."
           - math: '-\lambda\,t_{1/2} = -\ln 2 \quad\Longrightarrow\quad \lambda = \frac{\ln 2}{t_{1/2}}'
             note: "Le logarithme fait descendre l'exposant. Relation à savoir reconstruire, pas seulement retenir."
           - math: 't_{1/2} = 138 \times 24 \times 3600 = 1{,}19232 \times 10^{7}\ \text{s}'
-            note: "L'unité demandee est la s-1 : la conversion est annoncée par l'énoncé lui-même."
+            note: "L'unité demandée est la s-1 : la conversion est annoncée par l'énoncé lui-même."
           - math: '\boxed{\lambda = \frac{0{,}693}{1{,}19232\times10^{7}} = 5{,}8\times10^{-8}\ \text{s}^{-1}}'
             note: "Six chances sur cent millions par seconde et par noyau."
       - id: q4
-        part: "4 — Dater par le rapport de deux activités"
         stem: |-
           **(0,5 pt)** **4.** Un échantillon de noyaux de polonium 210 a une activité $a_0 = 3{,}5 \cdot 10^{11}\ \text{Bq}$ à un instant de date $t = 0$. Déterminer, en jours, l'instant de date $t_1$ où l'activité de cet échantillon est $a_1 = 3{,}7 \cdot 10^{4}\ \text{Bq}$.
         reasoning: |-
@@ -504,21 +511,21 @@ entries:
           **Les deux pièges nommés de cette question.** Le premier : **inverser le rapport** et calculer $\ln\frac{a_1}{a_0} = -16{,}06$, ce qui donne un instant **négatif**. Un instant négatif voudrait dire que l'échantillon était moins actif avant qu'après — le signe est un contrôle, pas une contrariété. Le second : reprendre le $\lambda$ de la question précédente, exprimé en $\text{s}^{-1}$, et oublier de reconvertir le résultat de secondes en jours ; on annoncerait $2{,}76\times10^{8}$, un nombre juste en secondes mais faux dans l'unité demandée.
         steps:
           - math: 'a_1 = a_0\,e^{-\lambda t_1} \quad\Longrightarrow\quad t_1 = \frac{1}{\lambda}\,\ln\!\left(\frac{a_0}{a_1}\right)'
-            note: "Rapport retourne pour absorber le signe moins : le résultat est manifestement positif."
+            note: "Rapport retourné pour absorber le signe moins : le résultat est manifestement positif."
           - math: '\frac{1}{\lambda} = \frac{t_{1/2}}{\ln 2} \quad\Longrightarrow\quad t_1 = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(\frac{a_0}{a_1}\right)'
-            note: "Avec t_demi en JOURS : le résultat sort en jours, deux conversions evitees."
+            note: "Avec t_demi en JOURS : le résultat sort en jours, deux conversions évitées."
           - math: '\frac{a_0}{a_1} = \frac{3{,}5\times10^{11}}{3{,}7\times10^{4}} = 9{,}46\times10^{6} \quad;\quad \ln\!\left(9{,}46\times10^{6}\right) = 16{,}06'
             note: "Le rapport est gigantesque : près de dix millions."
           - math: 't_1 = \frac{138}{0{,}693} \times 16{,}06 = 199{,}1 \times 16{,}06'
-            note: "Prefacteur en jours, logarithme sans dimension."
+            note: "Préfacteur en jours, logarithme sans dimension."
           - math: '\boxed{t_1 \approx 3{,}2\times10^{3}\ \text{jours}}'
             note: "Environ 3200 jours, près de neuf ans."
           - math: 'n = \log_2\!\left(9{,}46\times10^{6}\right) = \frac{16{,}06}{0{,}693} = 23{,}2 \quad\text{et}\quad \frac{3200}{138} = 23{,}2'
-            note: "Controle indépendant en demi-vies : les deux chemins coïncident exactement."
+            note: "Contrôle indépendant en demi-vies : les deux chemins coïncident exactement."
 
   # ── bk-2021-n-x3 — 2021 N, Exercice III : désintégration du plutonium 238 ──
   - id: bk-2021-n-x3
-    title: "Le plutonium 238 d'un stimulateur cardiaque : désintégration α, demi-vie et activité"
+    title: "Le plutonium 238 d'un stimulateur cardiaque"
     source:
       year: 2021
       session: normale
@@ -540,24 +547,21 @@ entries:
         reprises ici à l'identique pour rester cohérentes avec le sommet ;
         recoupement assumé, même disposition que rc-charge bk-2019-n-x3.
     intro: |-
-      **Un stimulateur cardiaque au plutonium 238 (examen national, session normale 2021).**
+      **Désintégration du plutonium 238**
 
-      Le stimulateur cardiaque (pacemaker) est un dispositif qui, une fois implanté dans l'organisme, fournit des impulsions électriques destinées à stimuler les muscles cardiaques. Ces impulsions permettent d'accélérer la pulsation du cœur lorsqu'il est trop lent. Certains stimulateurs cardiaques fonctionnent à partir de l'énergie libérée lors de la désintégration alpha des noyaux du plutonium 238. Cet exercice se propose d'étudier un stimulateur cardiaque au plutonium 238.
+      *Le stimulateur cardiaque (pacemaker) est un dispositif qui, une fois implanté dans l'organisme, fournit des impulsions électriques destinées à stimuler les muscles cardiaques. Ces impulsions permettent d'accélérer la pulsation du cœur lorsqu'il est trop lent. Certains stimulateurs cardiaques fonctionnent à partir de l'énergie libérée lors de la désintégration alpha des noyaux du plutonium 238.*
 
-      **Données.**
+      Cet exercice se propose d'étudier un stimulateur cardiaque au plutonium 238.
+
+      **Données :**
 
       | noyau | Protactinium 238 | Uranium 234 | Uranium 238 | Neptunium 238 | Plutonium 238 |
       |-------|:----------------:|:-----------:|:-----------:|:-------------:|:-------------:|
       | symbole | $^{238}_{91}\text{Pa}$ | $^{234}_{92}\text{U}$ | $^{238}_{92}\text{U}$ | $^{238}_{93}\text{Np}$ | $^{238}_{94}\text{Pu}$ |
-
-      On prend $1\ \text{an} = 365\ \text{jours}$.
-
-      **La courbe.** La courbe de la figure représente l'évolution de l'activité $a(t)$ d'un échantillon de plutonium 238 présent dans le stimulateur cardiaque. On choisit l'instant d'implantation de ce stimulateur dans l'organisme d'un patient comme origine des dates $t = 0$. L'axe des ordonnées $a$ (en Bq) est gradué en $2{,}5\times10^{10},\ 5\times10^{10},\ 7{,}5\times10^{10},\ 10^{11}$ ; l'axe des abscisses $t$ (en ans) est gradué en $20,\ 40,\ 60,\ 80,\ 100$. La courbe est une décroissance exponentielle qui part de $a_0 \approx 10^{11}\ \text{Bq}$ à $t = 0$ et décroît régulièrement.
     questions:
       - id: q1
-        part: "Partie I — La transformation nucléaire"
         stem: |-
-          **(0,5 pt)** Écrire l'équation de désintégration alpha du plutonium 238 en identifiant le noyau fils.
+          **1)** (0,5 pt) Écrire l'équation de désintégration alpha du plutonium 238 en identifiant le noyau fils.
         reasoning: |-
           Une désintégration $\alpha$ émet un noyau d'hélium $^{4}_{2}\text{He}$. On ne connaît que le père et le type de particule émise : les deux lois de conservation de Soddy, posées au chapitre 3, suffisent à reconstruire le fils sans rien d'autre. On pose le fils inconnu $^{A}_{Z}\text{Y}$ et on applique les deux conservations ensemble — nombre de nucléons ET charge. Le piège classique de l'$\alpha$ est de ne toucher qu'à une seule des deux grandeurs : ici $A$ et $Z$ diminuent tous les deux, car la particule $\alpha$ emporte à la fois 4 nucléons et 2 charges positives. Le $Z$ trouvé se lit ensuite dans le tableau des données.
         steps:
@@ -570,26 +574,29 @@ entries:
           - math: '\boxed{^{238}_{94}\text{Pu} \longrightarrow\ ^{234}_{92}\text{U} +\ ^{4}_{2}\text{He}}'
             note: "Z = 92 correspond à l'uranium : le fils est l'uranium 234 du tableau."
       - id: q2
-        part: "Partie II — Exploiter la courbe d'activité a(t)"
         stem: |-
-          **(0,5 pt)** Déterminer graphiquement la demi-vie $t_{1/2}$ du plutonium 238.
+          **2)** La courbe de la figure ci-contre représente l'évolution de l'activité $a(t)$ d'un échantillon de plutonium 238, présent dans un stimulateur cardiaque. On choisit l'instant d'implantation de ce stimulateur dans l'organisme d'un patient comme origine des dates $t = 0$.
+
+          [[figure:2021-n-x3-figure]]
+
+          **2.1)** (0,5 pt) Déterminer graphiquement la demi-vie $t_{1/2}$ du plutonium 238.
         reasoning: |-
           La demi-vie est la durée au bout de laquelle l'activité tombe à la moitié de sa valeur initiale — l'activité suit exactement la même loi que le nombre de noyaux (chapitre 5), donc $t_{1/2}$ se lit aussi bien sur $a(t)$ que sur $N(t)$. On part de $a_0 \approx 10^{11}\ \text{Bq}$, on repère l'ordonnée $a_0/2 = 5\times10^{10}\ \text{Bq}$ — une graduation de l'axe donnée dans l'énoncé —, on rejoint la courbe, puis on redescend sur l'axe des temps.
 
           $$\frac{a_0}{2} = 5\times10^{10}\ \text{Bq} \quad\Longrightarrow\quad t_{1/2} \approx 88\ \text{ans}$$
       - id: q3
         stem: |-
-          **(0,5 pt)** En déduire que la valeur de la constante radioactive $\lambda$ est : $\lambda \approx 7{,}88\times10^{-3}\ \text{ans}^{-1}$.
+          **2.2)** (0,5 pt) En déduire que la valeur de la constante radioactive $\lambda$ est : $\lambda \approx 7{,}88{.}10^{-3}\ \text{ans}^{-1}$.
         reasoning: |-
           $\lambda$ ne se lit pas directement sur la courbe : on le déduit de $t_{1/2}$ par la relation du chapitre 5, $t_{1/2} = \ln 2/\lambda$, qu'on inverse. C'est précisément le point à garder net du chapitre 5 : $t_{1/2}$ et $\lambda$ ne sont pas la même grandeur ni de simples inverses l'une de l'autre — elles sont reliées par le facteur $\ln 2 \approx 0{,}693$.
         steps:
           - math: 't_{1/2} = \frac{\ln 2}{\lambda} \implies \lambda = \frac{\ln 2}{t_{1/2}}'
             note: "On inverse la relation demi-vie ↔ constante radioactive du chapitre 5."
           - math: '\boxed{\lambda = \frac{\ln 2}{88} \approx \frac{0{,}693}{88} \approx 7{,}88\times10^{-3}\ \text{ans}^{-1}}'
-            note: "Application numérique avec t_1/2 ≈ 88 ans (question 2) : on retrouve bien la valeur annoncée."
+            note: "Application numérique avec t_1/2 ≈ 88 ans (question 2.1) : on retrouve bien la valeur annoncée."
       - id: q4
         stem: |-
-          **(0,5 pt)** Trouver le nombre $N_0$ de noyaux de plutonium 238 présents à $t = 0$ dans ce stimulateur cardiaque (on prend : $1\ \text{an} = 365\ \text{jours}$).
+          **2.3)** (0,5 pt) Trouver le nombre $N_0$ de noyaux de plutonium 238, présents à $t = 0$, dans ce stimulateur cardiaque. (on prend : $1\ \text{an} = 365\ \text{jours}$).
         reasoning: |-
           Le lien entre l'activité et le nombre de noyaux est $a = \lambda N$ (chapitre 5) : l'activité n'est pas le nombre de noyaux, c'est le nombre de désintégrations par seconde, et $\lambda$ est justement le facteur qui relie les deux. À $t = 0$ : $a_0 = \lambda N_0$, donc $N_0 = a_0/\lambda$. Le vrai piège de la question est l'unité, pas la formule : $a_0$ est en becquerels, donc en désintégrations PAR SECONDE, alors que $\lambda$ vient d'être calculée en $\text{ans}^{-1}$. Il faut convertir $\lambda$ en $\text{s}^{-1}$ avant de diviser — d'où la donnée $1\ \text{an} = 365\ \text{jours}$ fournie dans l'énoncé.
         steps:
@@ -600,11 +607,10 @@ entries:
           - math: '\boxed{N_0 = \frac{10^{11}}{2{,}50\times10^{-10}} \approx 4{,}0\times10^{20}\ \text{noyaux}}'
             note: "Application numérique avec a_0 ≈ 10¹¹ Bq lu à l'origine sur la courbe."
       - id: q5
-        part: "Partie III — Durée de fonctionnement efficace"
         stem: |-
-          **(0,5 pt)** On considère que ce stimulateur fonctionne de façon efficace lorsque le nombre de noyaux de plutonium 238 qui se désintègrent ne dépasse pas 30 % du nombre de noyaux présents dans l'échantillon à $t = 0$. Déterminer, en ans, la durée maximale $t_{max}$ du fonctionnement efficace du stimulateur cardiaque.
+          **3)** (0,5 pt) On considère que ce stimulateur fonctionne de façon efficace lorsque le nombre de noyaux de plutonium 238 qui se désintègrent ne dépasse pas 30 % du nombre de noyaux présents dans l'échantillon à $t = 0$. Déterminer, en ans, la durée maximale $t_{max}$ du fonctionnement efficace du stimulateur cardiaque.
         reasoning: |-
-          Premier geste : traduire la condition en une condition sur $N(t)$. Le nombre de noyaux désintégrés à l'instant $t$ vaut $N_0 - N(t)$. « Pas plus de 30 % désintégrés » signifie donc $N_0 - N(t) \leq 0{,}30\,N_0$, c'est-à-dire qu'il reste AU MOINS 70 % des noyaux : $N(t) \geq 0{,}70\,N_0$. À la limite $t_{max}$, il en reste exactement 70 %. Contrairement à la question 4 de l'exercice précédent (le radon), $0{,}70$ n'est pas une puissance de $1/2$ : on ne peut pas compter des demi-vies entières, il faut inverser la loi de décroissance par le logarithme, exactement comme au chapitre 6 (datation). On garde ici $\lambda$ en $\text{ans}^{-1}$ pour obtenir directement $t_{max}$ en années.
+          Premier geste : traduire la condition en une condition sur $N(t)$. Le nombre de noyaux désintégrés à l'instant $t$ vaut $N_0 - N(t)$. « Pas plus de 30 % désintégrés » signifie donc $N_0 - N(t) \leq 0{,}30\,N_0$, c'est-à-dire qu'il reste AU MOINS 70 % des noyaux : $N(t) \geq 0{,}70\,N_0$. À la limite $t_{max}$, il en reste exactement 70 %. Ici, $0{,}70$ n'est pas une puissance de $1/2$ : on ne peut pas compter des demi-vies entières, il faut inverser la loi de décroissance par le logarithme, exactement comme au chapitre 6 (datation). On garde ici $\lambda$ en $\text{ans}^{-1}$ pour obtenir directement $t_{max}$ en années.
         steps:
           - math: 'N_0 - N(t) \leq 0{,}30\,N_0 \iff N(t) \geq 0{,}70\,N_0'
             note: "Traduction de la condition : pas plus de 30 % désintégrés, donc au moins 70 % restants."
@@ -615,7 +621,7 @@ entries:
 
   # ── bk-2021-r-x3 — 2021 R, Exercice 3 : désintégration du phosphore 32 ──
   - id: bk-2021-r-x3
-    title: "Désintégration du phosphore 32 : équation β⁻, exploitation de ln(N) = f(t), demi-vie et activité"
+    title: "Le phosphore 32 en médecine"
     source:
       year: 2021
       session: rattrapage
@@ -643,26 +649,23 @@ entries:
         t₁/₂ — le sujet a choisi ses données pour que N tombe sur N₀/4,
         recoupement supplémentaire de la demi-vie.
     intro: |-
-      **Désintégration du phosphore 32 (examen national, session de rattrapage 2021 — Exercice 3, 2,5 points).**
+      **Désintégration du phosphore 32**
 
-      D'énormes progrès de diagnostic et de traitement des maladies ont été réalisés en médecine grâce à la radioactivité. Ainsi, on utilise le phosphore 32 pour réduire la production excessive des globules rouges. On s'intéresse dans cet exercice à la radioactivité du phosphore 32 : $^{32}_{15}\text{P}$, émetteur $\beta^-$.
+      D'énormes progrès de diagnostic et de traitement des maladies ont été réalisés en médecine grâce à la radioactivité. Ainsi, on utilise le phosphore 32 pour réduire la production excessive des globules rouges.
 
-      **Données.**
-      - Numéro atomique de quelques éléments chimiques :
+      On s'intéresse dans cet exercice à la radioactivité du phosphore 32 : $^{32}_{15}\text{P}$.
 
-      | $Z$ | 13 | 14 | 15 | 16 |
+      Le phosphore 32 est émetteur $\beta^-$.
+
+      **Donnée :** numéro atomique de quelques éléments chimiques
+
+      | Z | 13 | 14 | 15 | 16 |
       |---|---|---|---|---|
       | Symbole | Al | Si | P | S |
-
-      - Masse molaire du phosphore 32 : $M(\text{P}) = 32\ \text{g.mol}^{-1}$ ;
-      - Nombre d'Avogadro : $N_A = 6{,}02.10^{23}\ \text{mol}^{-1}$.
-
-      **La figure.** Un repère encadré, sans quadrillage. L'axe des ordonnées porte $ln(N)$, avec deux valeurs chiffrées : $33$ au point de départ de la droite (sur l'axe) et $23{,}3$ plus bas. L'axe des abscisses porte $t$ en jours, chiffré $0$ à l'origine et $200$. Une droite décroissante part exactement du point $(0\,;\,33)$ ; deux pointillés en équerre — l'un horizontal depuis $23{,}3$, l'autre vertical depuis $200$ — se rejoignent sur elle : la droite passe donc par $(200\,;\,23{,}3)$.
     questions:
       - id: q1
-        part: "1- L'équation de désintégration"
         stem: |-
-          (0,5 pt) Écrire l'équation de la réaction de désintégration de $^{32}_{15}\text{P}$. Identifier le noyau fils.
+          **1)** (0,5 pt) Écrire l'équation de la réaction de désintégration de $^{32}_{15}\text{P}$. Identifier le noyau fils.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une équation de désintégration se construit toujours de la même façon : on écrit le noyau père, la particule émise imposée par le type de radioactivité, et on laisse le noyau fils en inconnue $^{A}_{Z}\text{X}$. Les deux lois de conservation (nombre de nucléons, charge) donnent alors $A$ et $Z$ sans aucune réflexion supplémentaire — et c'est seulement $Z$ qui permet de NOMMER le noyau fils, en lisant le tableau des numéros atomiques.
 
@@ -680,11 +683,14 @@ entries:
 
           **Le piège à éviter.** En $\beta^-$, $Z$ AUGMENTE d'une unité alors que la particule émise est négative. Ce n'est pas une contradiction : la charge $-1$ emportée par l'électron doit être compensée pour que le total reste $+15$, donc le noyau fils est plus chargé que le père. Un neutron s'est transformé en proton.
       - id: q2-1
-        part: "2- Exploiter la courbe ln(N) = f(t)"
         stem: |-
-          (0,5 pt) Un échantillon radioactif du phosphore 32 contient $N_0$ noyaux à l'instant de date $t = 0$. La courbe de la figure représente les variations de $ln(N)$ en fonction du temps, où $N$ est le nombre de noyaux de phosphore 32 restants à l'instant $t$.
+          **2)** Un échantillon radioactif du phosphore 32 contient $N_0$ noyaux à l'instant de date $t = 0$.
 
-          Montrer que $ln(N)$ s'écrit sous la forme $ln(N) = ln(N_0) - \lambda.t$, où $\lambda$ est la constante radioactive du phosphore 32.
+          La courbe de la figure ci-contre représente les variations de $ln(N)$ en fonction du temps : $ln(N) = f(t)$ où $N$ est le nombre de noyaux du phosphore 32 restants à un instant de date $t$.
+
+          [[figure:2021-r-x3-figure]]
+
+          **2.1)** (0,5 pt) Montrer que $ln(N)$ s'écrit sous la forme : $ln(N) = ln(N_0) - \lambda{.}t$, $\lambda$ est la constante radioactive du phosphore 32.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La question demande de RETROUVER l'équation d'une droite à partir de la loi de décroissance. C'est le passage au logarithme qui transforme une exponentielle en droite — et c'est précisément pour cela que l'énoncé trace $ln(N)$ plutôt que $N$ : une droite se lit avec deux points, une exponentielle non.
 
@@ -702,9 +708,8 @@ entries:
 
           **Ce que cette écriture donne à lire.** C'est une fonction affine de $t$ : son ordonnée à l'origine vaut $ln(N_0)$ et son coefficient directeur vaut $-\lambda$. La droite descend, ce qui est cohérent — $N$ diminue.
       - id: q2-2
-        part: "2- Exploiter la courbe ln(N) = f(t)"
         stem: |-
-          (0,5 pt) Déterminer, en $\text{jours}^{-1}$, la valeur de $\lambda$.
+          **2.2)** (0,5 pt) Déterminer, en $\text{jours}^{-1}$, la valeur de $\lambda$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On vient d'établir que le coefficient directeur de la droite vaut $-\lambda$. Déterminer $\lambda$, c'est donc calculer une pente — et la figure a été construite pour ça : elle donne exactement deux points chiffrés, un à chaque extrémité de la partie utile.
 
@@ -720,9 +725,8 @@ entries:
 
           **Attention à l'unité.** L'axe des abscisses est gradué en JOURS, donc la pente est en $\text{jour}^{-1}$ — c'est ce que demande l'énoncé. Il faudra convertir en $\text{s}^{-1}$ plus tard, quand on voudra une activité en becquerels.
       - id: q2-3
-        part: "2- Exploiter la courbe ln(N) = f(t)"
         stem: |-
-          (0,25 pt) En déduire que la demi-vie $t_{1/2}$ du phosphore 32 vaut $t_{1/2} = 14{,}29\ \text{jours}$.
+          **2.3)** (0,25 pt) En déduire que la demi-vie $t_{1/2}$ du phosphore 32 vaut : $t_{1/2} = 14{,}29\ \text{jours}$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La demi-vie est l'instant où il ne reste que la moitié des noyaux. On l'obtient en écrivant cette définition dans la loi de décroissance et en résolvant — la relation $t_{1/2} = ln2/\lambda$ n'est rien d'autre que le résultat de ce calcul, qu'il vaut mieux savoir refaire que retenir.
 
@@ -738,11 +742,15 @@ entries:
 
           **Le contrôle qui rassure.** La valeur demandée par l'énoncé tombe exactement : c'est la preuve que la lecture graphique de la question précédente était juste. Quand un énoncé donne le résultat à retrouver, sers-t'en comme d'une vérification de ta lecture, jamais comme d'une dispense de calcul.
       - id: q3
-        part: "3- L'activité de l'échantillon injecté"
         stem: |-
-          (0,75 pt) Un patient reçoit, à un instant de date $t = 0$, une solution de phosphate de sodium contenant un échantillon de phosphore 32 de masse $m_0 = 10^{-5}\ \text{mg}$.
+          **3)** (0,75 pt) Un patient reçoit, à un instant de date $t = 0$, une solution de phosphate de sodium contenant un échantillon de phosphore 32 de masse $m_0 = 10^{-5}\ \text{mg}$.
 
-          Trouver l'activité $a_1$ de l'échantillon à l'instant de date $t_1 = 28{,}58\ \text{jours}$.
+          Trouver l'activité $a_1$ de l'échantillon à l'instant de date $t_1 = 28{,}58\ \text{jours}$
+
+          **Données :**
+
+          - La masse molaire du phosphore 32 : $M(\text{P}) = 32\ \text{g.mol}^{-1}$ ;
+          - Le nombre d'Avogadro : $N_A = 6{,}02{.}10^{23}\ \text{mol}^{-1}$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** L'activité est $a = \lambda N$ : il faut donc le nombre de noyaux PRÉSENTS à l'instant demandé, pas le nombre initial. Le chemin est en trois temps : la masse donne $N_0$, la date donne $N(t_1)$, et $\lambda$ transforme $N$ en activité. Le seul piège est l'unité de $\lambda$.
 
@@ -767,7 +775,7 @@ entries:
           **L'erreur qui coûte le plus cher ici.** Oublier la conversion des jours en secondes donne une activité $86\,400$ fois trop grande, soit $2{,}3\times10^{12}$ — un nombre qui n'a aucun sens pour une dose injectée à un patient. Quand une activité sort en becquerels, vérifie toujours que $\lambda$ est bien en $\text{s}^{-1}$.
   # ── bk-2022-n-x2 — 2022 N, Exercice 2 (Partie 2) : désintégration de l'iode 131 ──
   - id: bk-2022-n-x2
-    title: "Désintégration de l'iode 131 : équation β⁻, énergie libérée et lecture graphique de la demi-vie"
+    title: "L'iode 131 utilisé en médecine"
     source:
       year: 2022
       session: normale
@@ -798,11 +806,17 @@ entries:
         attachées à cette page (même disposition que rc-charge
         bk-2019-n-x3, cf. note éditoriale n°1).
     intro: |-
-      **Désintégration de l'iode 131 (examen national, session normale 2022 — Exercice 2, Partie 2).**
+      **Les parties 1 et 2 sont indépendantes**
 
-      L'iode131 ($^{131}_{53}\text{I}$) est radioactif $\beta^-$. Il est utilisé à faibles doses dans des applications médicales visant l'étude du dysfonctionnement de la thyroïde ou le traitement de certaines maladies liées à cette glande. La désintégration d'un noyau d'iode 131 produit un noyau $^A_Z X$. On se propose, dans cette partie, d'étudier la désintégration de l'iode 131.
+      **Partie 2 : Désintégration de l'iode 131**
 
-      **Données.**
+      *L'iode131 ($^{131}_{53}\text{I}$) est radioactif $\beta^-$. Il est utilisé à faibles doses dans des applications médicales visant l'étude du dysfonctionnement de la thyroïde ou le traitement de certaines maladies liées à cette glande.*
+
+      La désintégration d'un noyau d'iode 131 produit un noyau $^A_Z X$.
+
+      On se propose, dans cette partie, d'étudier la désintégration de l'iode 131.
+
+      **Données :**
 
       | Élément | Tellure | Xénon | Césium |
       |---|---|---|---|
@@ -810,14 +824,12 @@ entries:
 
       - Masse du noyau d'iode 131 : $m(^{131}_{53}\text{I}) = 130{,}906125\ \text{u}$ ;
       - Masse du noyau $^A_Z X$ : $m(^A_Z X) = 130{,}905082\ \text{u}$ ;
-      - Masse de la particule $\beta^-$ : $m(\beta^-) = 5{,}48580\times10^{-4}\ \text{u}$ ;
-      - $1\ \text{u} = 931{,}5\ \text{MeV.c}^{-2}$.
-
-      **Figure 3 (courbe).** On injecte à un patient, à un instant choisi comme origine des dates, une dose d'iode 131 dont l'activité à cet instant est $a_0$. La courbe donne les variations de l'activité $a(t)$ de cette dose en fonction du temps $t$ (en jours), sur un quadrillage régulier : traits majeurs tous les 8 jours et tous les $10^6\ \text{Bq}$, traits fins intermédiaires à 4 jours et $0{,}5\times10^6\ \text{Bq}$. Le cadre du graphe s'étend jusqu'à $t=40$ jours et $5\times10^6\ \text{Bq}$, mais le chiffrage des axes s'arrête à 8, 16, 24 jours et $4\times10^6\ \text{Bq}$ — les traits majeurs à 32 j, 40 j et $5\times10^6\ \text{Bq}$ ne sont donc pas chiffrés, il faut compter les carreaux au-delà. La courbe part de $a_0 = 4{,}0\times10^6\ \text{Bq}$ à $t=0$ et passe exactement par l'intersection des repères $t=8$ jours et $a=2\times10^6\ \text{Bq}$. Elle vaut ensuite $0{,}50\times10^6\ \text{Bq}$ à $t=24$ jours, $0{,}25\times10^6\ \text{Bq}$ à $t=32$ jours, et ne se confond visuellement avec l'axe des abscisses que vers 36–40 jours.
+      - Masse de la particule $\beta^-$ : $m(\beta^-) = 5{,}48580{.}10^{-4}\ \text{u}$ ;
+      - Unité de masse atomique : $1\ \text{u} = 931{,}5\ \text{MeV.c}^{-2}$.
     questions:
       - id: q1
         stem: |-
-          **(0,5 pt)** Écrire l'équation de désintégration de l'iode131 en identifiant le noyau $^A_Z X$ produit au cours de cette désintégration.
+          **1.** (0,5 pt) Écrire l'équation de désintégration de l'iode131 en identifiant le noyau $^A_Z X$ produit au cours de cette désintégration.
         reasoning: |-
           On ne connaît que le père (l'iode 131) et le type de désintégration ($\beta^-$, donné dans le chapeau) : les deux lois de Soddy (chapitre 3) suffisent à reconstruire le fils. Différence avec les exemples déjà vus : l'énoncé ne donne pas un tableau symbole ↔ Z direct, mais un tableau D'ISOTOPES. Il faut donc d'abord trouver, par Soddy, À LA FOIS le $A$ et le $Z$ du fils, puis chercher dans le tableau lequel des isotopes proposés a ces deux nombres précis — pas seulement le bon élément (déterminé par $Z$ seul), mais le bon isotope (déterminé aussi par $A$).
         steps:
@@ -831,7 +843,7 @@ entries:
             note: "Z = 54 et A = 131 : dans le tableau des isotopes, seul le xénon 131 a ces deux nombres — pas le xénon 130, même élément mais mauvais A."
       - id: q2
         stem: |-
-          **(0,5 pt)** Calculer, en MeV, l'énergie libérée $|\Delta E|$ par la désintégration d'un noyau d'iode 131.
+          **2.** (0,5 pt) Calculer, en MeV, l'énergie libérée $|\Delta E|$ par la désintégration d'un noyau d'iode 131.
         reasoning: |-
           Hors des chapitres de cette leçon (domaine « Noyaux — masse et énergie », pas développé dans les chapitres 2 à 6) : l'énergie libérée par une désintégration provient du défaut de masse entre le père et l'ensemble des produits — le père est légèrement plus lourd que ce qu'il donne, et cet excédent de masse devient de l'énergie via $E=\Delta m\,c^2$.
         steps:
@@ -843,14 +855,18 @@ entries:
             note: "Application numérique."
       - id: q3
         stem: |-
-          **(0,25 pt)** Déterminer graphiquement la demi-vie $t_{1/2}$ de l'iode 131.
+          **3.** On injecte à un patient, à un instant choisi comme origine des dates, une dose d'une solution d'iode 131 dont l'activité à cet instant est $a_0$. La courbe de la figure 3 représente les variations de l'activité $a(t)$ de cette dose en fonction du temps.
+
+          [[figure:2022-n-x2-figure-3]]
+
+          **3.1.** (0,25 pt) Déterminer graphiquement la demi-vie $t_{1/2}$ de l'iode 131.
         reasoning: |-
           La demi-vie se lit directement là où l'activité tombe à sa moitié — l'activité $a(t)=a_0e^{-\lambda t}$ suit exactement la même loi que $N(t)$ (chapitre 5). Ici, la lecture ne demande même pas d'estimer une moitié à l'œil : la courbe passe EXACTEMENT par l'intersection des repères de la grille $t=8$ jours et $a=2\times10^6\ \text{Bq}$, et $2\times10^6$ est bien la moitié de $a_0=4{,}0\times10^6\ \text{Bq}$ lu à l'origine.
 
           $$t_{1/2} = 8\ \text{jours}$$
       - id: q4
         stem: |-
-          **(0,5 pt)** Calculer le nombre $N_0$ de noyaux d'iode présents dans la dose à $t = 0$.
+          **3.2.** (0,5 pt) Calculer le nombre $N_0$ de noyaux d'iode présents dans la dose à $t = 0$.
         reasoning: |-
           Le lien entre l'activité et le nombre de noyaux est $a=\lambda N$ (chapitre 5) : à $t=0$, $a_0=\lambda N_0$, donc $N_0=a_0/\lambda$. Il faut d'abord $\lambda$, qui ne se lit pas sur la courbe mais se déduit de $t_{1/2}$ par $t_{1/2}=\ln2/\lambda$ (chapitre 5). Ici $a_0$ est en becquerels, donc en désintégrations par seconde : il faut $\lambda$ en $\text{s}^{-1}$, donc convertir $t_{1/2}$ en secondes avant de diviser.
         steps:
@@ -864,7 +880,7 @@ entries:
             note: "Application numérique avec a0 = 4,0×10⁶ Bq lu à l'origine de la courbe."
       - id: q5
         stem: |-
-          **(0,5 pt)** En utilisant la loi de décroissance radioactive, déterminer, en jours, l'instant $t_1$ où 95% des noyaux d'iode 131 se sont désintégrés.
+          **3.3.** (0,5 pt) En utilisant la loi de décroissance radioactive, déterminer, en jours, l'instant $t_1$ où 95% des noyaux d'iode 131 se sont désintégrés.
         reasoning: |-
           95 % désintégrés signifie qu'il reste 5 % des noyaux initiaux, soit $N(t_1)/N_0 = 0{,}05$. Ce n'est pas une puissance entière de $1/2$ : impossible de compter un nombre entier de demi-vies pour obtenir cette fraction, il faut inverser la loi de décroissance par le logarithme, exactement comme au chapitre 6 (datation).
         steps:
@@ -879,7 +895,7 @@ entries:
 
   # ── bk-2023-n-x2 — 2023 N, Exercice 2 §1 : désintégration du tritium ──
   - id: bk-2023-n-x2
-    title: "Désintégration du tritium : QCM, équation β⁻ et activité restante"
+    title: "Le tritium, isotope radioactif de l'hydrogène"
     source:
       year: 2023
       session: normale
@@ -903,23 +919,28 @@ entries:
         C, D faux, E vrai — une seule affirmation juste, comme l'exige
         l'énoncé.
     intro: |-
-      **Étude de quelques transformations nucléaires du tritium (examen national, session normale 2023 — Exercice 2, §1).**
-
       Dans cet exercice on se propose d'étudier la désintégration du tritium $^3_1\text{H}$ et sa réaction de fusion avec le deutérium $^2_1\text{H}$. $^2_1\text{H}$ et $^3_1\text{H}$ sont deux isotopes de l'élément hydrogène.
 
-      **1- Désintégration du tritium.** Le tritium est un isotope radioactif émetteur $\beta^-$. Le noyau formé est l'un des isotopes de l'hélium.
+      **Données :**
 
-      **Données (pour ce §1).**
-      - Masse molaire du tritium : $M(^3_1\text{H}) = 3\ \text{g.mol}^{-1}$ ;
-      - Nombre d'Avogadro : $N_A = 6{,}02\times10^{23}\ \text{mol}^{-1}$ ;
+      - On prend la masse molaire du tritium : $M(^3_1\text{H}) = 3\ \text{g.mol}^{-1}$ ;
+      - Nombre d'Avogadro : $N_A = 6{,}02{.}10^{23}\ \text{mol}^{-1}$ ;
       - Demi-vie du tritium $^3_1\text{H}$ : $t_{1/2} = 12{,}32\ \text{an}$ ;
-      - $1\ \text{an} = 3{,}16\times10^{7}\ \text{s}$.
+      - Énergies de liaison de quelques noyaux :
 
-      *(Le §2 de cet exercice — réaction de fusion du tritium et du deutérium, énergie de dissociation, énergie libérée, avec un tableau d'énergies de liaison non reproduit ici — relève de la notion « Noyaux — masse et énergie » et n'est pas traité dans cette entrée.)*
+      | Noyau | $^2_1\text{H}$ | $^3_1\text{H}$ | $^4_2\text{He}$ |
+      |---|:---:|:---:|:---:|
+      | $E_\ell$ (MeV) | 2,366 | 8,475 | 28,296 |
+
+      - On prend : $1\ \text{an} = 3{,}16{.}10^{7}\ \text{s}$.
+
+      **1- Désintégration du tritium**
+
+      Le tritium est un isotope radioactif émetteur $\beta^-$. Le noyau formé est l'un des isotopes de l'hélium.
     questions:
       - id: q1
         stem: |-
-          **(0,5 pt)** Choisir parmi les affirmations suivantes l'affirmation juste :
+          **1-1-** (0,5 pt) Choisir parmi les affirmations suivantes l'affirmation juste :
 
           | | |
           |---|---|
@@ -944,7 +965,7 @@ entries:
           Une seule affirmation vraie, comme l'exige l'énoncé : $\boxed{\text{E}}$.
       - id: q2
         stem: |-
-          **(0,25 pt)** Écrire l'équation de la réaction de désintégration du noyau du tritium.
+          **1-2-** (0,25 pt) Écrire l'équation de la réaction de désintégration du noyau du tritium.
         reasoning: |-
           Même démarche que pour l'exemple du carbone 14 au chapitre 3 : on pose le fils inconnu et on applique les deux lois de Soddy. Le tritium a un rapport $N/Z=2$ pour un noyau aussi léger (2 neutrons pour 1 seul proton, chapitre 2) — trop de neutrons, donc désintégration $\beta^-$ : un neutron devient un proton, $Z$ augmente d'une unité, $A$ ne bouge pas.
         steps:
@@ -958,7 +979,7 @@ entries:
             note: "Z = 2 correspond à l'hélium : le fils est bien un isotope de l'hélium, comme l'indique l'énoncé."
       - id: q3
         stem: |-
-          **(0,25 pt)** Établir la relation entre la demi-vie $t_{1/2}$ et la constante radioactive $\lambda$.
+          **1-3-** (0,25 pt) Établir la relation entre la demi-vie $t_{1/2}$ et la constante radioactive $\lambda$.
         reasoning: |-
           C'est exactement la dérivation du chapitre 5, à reproduire ici : on repart de la définition de $t_{1/2}$ (l'instant où il reste la moitié des noyaux initiaux) injectée dans la loi de décroissance $N(t)=N_0e^{-\lambda t}$ (chapitre 4), puis on isole $t_{1/2}$.
         steps:
@@ -970,7 +991,9 @@ entries:
             note: "ln(1/2) = -ln 2, d'où la relation demi-vie ↔ constante radioactive établie au chapitre 5."
       - id: q4
         stem: |-
-          **(0,5 pt)** À un instant $t_0 = 0$ on a un échantillon du tritium radioactif de masse $m_0 = 2\ \mu\text{g}$. Calculer en unité Bq, l'activité $a_1$ de l'échantillon à l'instant où 90% des noyaux du tritium sont désintégrés.
+          **1-4-** (0,5 pt) À un instant $t_0 = 0$ on a un échantillon du tritium radioactif de masse $m_0 = 2\ \mu\text{g}$.
+
+          Calculer en unité Bq, l'activité $a_1$ de l'échantillon à l'instant où 90% des noyaux du tritium sont désintégrés.
         reasoning: |-
           La chaîne complète : demi-vie → λ, masse → N0 (via la quantité de matière), puis N0 → nombre de noyaux restants une fois 90 % désintégrés, et enfin $a_1=\lambda N$ (chapitre 5) sur ce nombre RESTANT — pas sur $N_0$, piège à éviter : l'activité mesure ce qui se désintègre maintenant, donc dépend du nombre de noyaux encore présents à cet instant, pas du nombre de départ.
         steps:
@@ -987,7 +1010,7 @@ entries:
 
   # ── bk-2024-n-x3 — 2024 N, Exercice 3 : désintégration de l'iridium 192 ──
   - id: bk-2024-n-x3
-    title: "Désintégration de l'iridium 192 en curiethérapie : composition, équation β⁻ et noyaux désintégrés"
+    title: "L'iridium 192 en curiethérapie"
     source:
       year: 2024
       session: normale
@@ -1013,17 +1036,17 @@ entries:
         jours (≈ 9,86 demi-vies) — la source est pratiquement épuisée, ce
         qui donne son sens au « commenter » de la question 3-2.
     intro: |-
-      **La curiethérapie et l'iridium 192 (examen national, session normale 2024 — Exercice 3).**
+      **Désintégration de l'iridium 192**
 
-      La curiethérapie est une technique qui consiste à traiter des tumeurs cancéreuses par insertion d'une source radioactive à proximité de ces tumeurs. L'un des éléments radioactifs utilisés pour cette technique est l'iridium 192 : $^{192}_{77}\text{Ir}$. La source radioactive émet des rayonnements qui détruisent les cellules tumorales qu'ils traversent.
+      *La curiethérapie est une technique qui consiste à traiter des tumeurs cancéreuses par insertion d'une source radioactive à proximité de ces tumeurs. L'un des éléments radioactifs utilisés pour cette technique est l'iridium 192 : $^{192}_{77}\text{Ir}$. La source radioactive émet des rayonnements qui détruisent les cellules tumorales qu'ils traversent.*
 
       Lors du traitement d'une tumeur, l'iridium 192 donne, essentiellement par désintégration, un noyau de platine $^{192}_{78}\text{Pt}$ et une particule chargée avec émission d'un rayonnement $\gamma$ (gamma).
 
-      **Donnée.** La demi-vie de l'iridium 192 : $t_{1/2} = 74\ \text{jours} = 6{,}3936\times10^{6}\ \text{s}$.
+      **Donnée :** La demi-vie de l'iridium 192 : $t_{1/2} = 74\ \text{jours} = 6{,}3936{.}10^{6}\ \text{s}$.
     questions:
       - id: q1
         stem: |-
-          **(0,5 pt)** Déterminer la composition du noyau de l'iridium $^{192}_{77}\text{Ir}$.
+          **1-** (0,5 pt) Déterminer la composition du noyau de l'iridium $^{192}_{77}\text{Ir}$.
         reasoning: |-
           La notation $^A_Z X$ verrouille tout (chapitre 2) : $Z$, en indice, compte les protons ; $A$, en exposant, compte le nombre total de nucléons. Le nombre de neutrons se retrouve par soustraction, $N=A-Z$ — il n'est jamais donné directement.
         steps:
@@ -1035,7 +1058,7 @@ entries:
             note: "Vérification : 77 + 115 = 192, cohérent avec le nombre de masse donné."
       - id: q2
         stem: |-
-          **(0,5 pt)** Écrire l'équation de désintégration de l'iridium 192 en précisant le type de cette désintégration.
+          **2-** (0,5 pt) Écrire l'équation de désintégration de l'iridium 192 en précisant le type de cette désintégration.
         reasoning: |-
           Ici, c'est le noyau fils (le platine) qui est donné dans l'énoncé, et c'est la particule chargée émise qui est l'inconnue — l'inverse de la situation la plus habituelle. Peu importe laquelle des trois grandeurs manque : les deux lois de Soddy (chapitre 3) suffisent toujours à la retrouver à partir des deux autres.
         steps:
@@ -1049,7 +1072,9 @@ entries:
             note: "A = 0, Z = -1 : c'est un électron — une désintégration β⁻ (Z augmente d'une unité, chapitre 3), accompagnée du rayonnement γ car le platine formé est produit dans un état excité (même mécanisme que le cobalt 60 du chapitre 3)."
       - id: q3
         stem: |-
-          **(0,5 pt)** On suppose que le corps humain ne contient pas initialement de l'iridium. À la date $t = 0$, on implante à un patient un fil métallique contenant une source d'iridium 192. L'activité de cette source à cette date est : $a_0 = 1{,}08\times10^{-2}\ \text{Bq}$. Calculer $N_0$ le nombre de noyaux d'iridium 192 se trouvant dans cette source à $t = 0$.
+          **3-** On suppose que le corps humain ne contient pas initialement de l'iridium. À la date $t = 0$, on implante à un patient un fil métallique contenant une source d'iridium 192. L'activité de cette source à cette date est : $a_0 = 1{,}08{.}10^{-2}\ \text{Bq}$.
+
+          **3-1-** (0,5 pt) Calculer $N_0$ le nombre de noyaux d'iridium 192 se trouvant dans cette source à $t = 0$.
         reasoning: |-
           Le lien entre l'activité et le nombre de noyaux est $a=\lambda N$ (chapitre 5) : à $t=0$, $N_0=a_0/\lambda$. La demi-vie est déjà donnée en secondes, donc λ sort directement dans la bonne unité pour diviser $a_0$ (en becquerels).
         steps:
@@ -1061,7 +1086,7 @@ entries:
             note: "Une activité aussi faible (moins d'une désintégration par minute) correspond à un échantillon minuscule, cohérent avec une source implantée localement."
       - id: q4
         stem: |-
-          **(0,5 pt)** Déterminer $N_d$ le nombre de noyaux d'iridium 192 désintégrés au bout de deux ans ($\Delta t = 730\ \text{jours}$). Commenter le résultat obtenu.
+          **3-2-** (0,5 pt) Déterminer $N_d$ le nombre de noyaux d'iridium 192 désintégrés au bout de deux ans ($\Delta t = 730\ \text{jours}$). Commenter le résultat obtenu.
         reasoning: |-
           730 jours ne fait pas un nombre entier de demi-vies de 74 jours : impossible de compter des divisions par 2 une à une, il faut appliquer directement la loi de décroissance sous sa forme en puissance de 2, $N(t)=N_0\times2^{-t/t_{1/2}}$ — la même démarche que l'exemple du carbone 14 au chapitre 4, où la fraction restante après 1000 ans se calculait sans compter de demi-vies entières.
         steps:
@@ -1074,7 +1099,7 @@ entries:
 
   # ── bk-2024-r-x3 — 2024 R, Exercice 3 : famille radioactive du bismuth 212 ──
   - id: bk-2024-r-x3
-    title: "Famille radioactive : lois de Soddy, identification de nucléide et demi-vie"
+    title: "Une famille radioactive"
     source:
       year: 2024
       session: rattrapage
@@ -1113,33 +1138,24 @@ entries:
         Non signalé à l'élève : le sujet ne l'ouvre pas, et la valeur
         obtenue reste la demi-vie totale correcte du nucléide.
     intro: |-
-      **Désintégration en chaîne (examen national, session de rattrapage 2024 — Exercice 3, 2 points).**
+      **Désintégration en chaine**
 
-      Suite à des désintégrations en chaîne, un nucléide peut se transformer en d'autres jusqu'à obtention d'un nucléide stable, formant ainsi une famille radioactive.
+      *Suite à des désintégrations en chaine, un nucléide peut se transformer en d'autres jusqu'à obtention d'un nucléide stable, formant ainsi une famille radioactive.*
 
       Le diagramme ci-dessous donne quelques nucléides appartenant à une famille radioactive.
 
-      **Données.**
-      - Masses des noyaux : $m(^{212}_{83}\text{Bi}) = 211{,}991286\ \text{u}$ ; $m(^{208}_{81}\text{Tl}) = 207{,}982019\ \text{u}$ ; $m(\alpha) = 4{,}002603\ \text{u}$ ;
+      [[figure:2024-r-x3-figure]]
+
+      **Données :**
+
+      - masse des noyaux : $m(^{212}_{83}\text{Bi}) = 211{,}991286\ \text{u}$ ; $m(^{208}_{81}\text{Tl}) = 207{,}982019\ \text{u}$ ; $m(\alpha) = 4{,}002603\ \text{u}$ ;
       - $1\ \text{u} = 931{,}5\ \text{MeV.c}^{-2}$.
-
-      **Le diagramme.** Un repère orthogonal quadrillé, sans légende de figure. Le nombre de masse $A$ est porté en **ordonnée** (axe vertical fléché vers le haut, gradué 208, 209, 210, 211, 212 de bas en haut) et le numéro atomique $Z$ en **abscisse** (axe horizontal fléché vers la droite, gradué 81, 82, 83, 84). Quatre points marquent des nœuds du quadrillage :
-
-      - $^{212}_{82}\text{Pb}$ au nœud $(Z = 82\,;\,A = 212)$, son étiquette imprimée à gauche du point ;
-      - $^{212}_{83}\text{Bi}$ au nœud $(Z = 83\,;\,A = 212)$, étiquette à droite ;
-      - $^{208}_{81}\text{Tl}$ au nœud $(Z = 81\,;\,A = 208)$, étiquette à gauche ;
-      - $^{A}_{Z}\text{X}$ au nœud $(Z = 82\,;\,A = 208)$, étiquette au-dessus.
-
-      Trois flèches relient ces points :
-
-      - **(1)**, horizontale, va de $^{212}_{82}\text{Pb}$ vers $^{212}_{83}\text{Bi}$ (pointe à droite, sur le bismuth) ; l'étiquette « (1) » est au-dessus du trait ;
-      - **(2)**, diagonale, va de $^{212}_{83}\text{Bi}$ vers $^{208}_{81}\text{Tl}$ (la pointe est en bas, sur le thallium) ; l'étiquette « (2) » est à droite du trait, à mi-hauteur ;
-      - **(3)**, horizontale, va de $^{208}_{81}\text{Tl}$ vers $^{A}_{Z}\text{X}$ (pointe à droite) ; l'étiquette « (3) » est sous le trait.
     questions:
       - id: q1-1
-        part: "1- Exploiter le diagramme"
         stem: |-
-          (0,25 pt) Identifier, en justifiant, le type de la désintégration (1).
+          **1-** En exploitant le diagramme ci-contre :
+
+          **1-1-** (0,25 pt) Identifier, en justifiant le type de la désintégration (1).
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un diagramme de famille radioactive n'est rien d'autre qu'une suite d'équations de désintégration dessinées : chaque flèche va d'un noyau père à son noyau fils, et le type de la désintégration se lit dans le DÉPLACEMENT des deux coordonnées entre le point de départ et le point d'arrivée. Aucune donnée numérique n'est nécessaire — les deux lois de Soddy du chapitre 3 suffisent, appliquées à l'envers.
 
@@ -1163,9 +1179,8 @@ entries:
 
           **Le piège à nommer.** Voir $Z$ AUGMENTER alors que la particule émise est négative surprend, et pousse beaucoup d'élèves à répondre $\beta^+$. C'est exactement l'inverse : en $\beta^-$ un neutron du noyau se transforme en proton, donc $Z$ monte d'une unité pendant que la charge $-1$ s'en va avec l'électron — le total reste bien $+82$. Ne devine jamais le type d'après le signe du nom : refais les deux conservations, comme ci-dessus.
       - id: q1-2
-        part: "1- Exploiter le diagramme"
         stem: |-
-          (0,25 pt) Reconnaitre le nucléide $^{A}_{Z}\text{X}$.
+          **1-2-** (0,25 pt) Reconnaitre le nucléide $^{A}_{Z}\text{X}$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Reconnaître un nucléide, c'est donner son couple $(Z\,;\,A)$ puis LIRE son nom dans $Z$ — car c'est le numéro atomique, et lui seul, qui désigne l'élément chimique (chapitre 2). Le point $^{A}_{Z}\text{X}$ étant placé sur le diagramme, ses deux coordonnées se lisent directement sur les axes ; la flèche (3) permet ensuite de contrôler cette lecture par le calcul.
 
@@ -1185,11 +1200,10 @@ entries:
 
           **Le piège à nommer.** $^{208}_{82}\text{Pb}$ et $^{212}_{82}\text{Pb}$ sont le même ÉLÉMENT — même $Z$, même case du tableau périodique, même nom « plomb » — mais deux nucléides DIFFÉRENTS : deux isotopes, $A = 208$ contre $A = 212$. « Reconnaître le nucléide » exige donc les deux nombres ; répondre « c'est du plomb » ne répond qu'à moitié. Et attention à la lecture graphique elle-même : l'étiquette de ce point est imprimée au-dessus de lui, ce sont les coordonnées du POINT qui donnent $A$, jamais la hauteur de l'étiquette.
       - id: q2-1
-        part: "2- La désintégration (2) du bismuth 212"
         stem: |-
-          (0,25 pt) On considère la désintégration d'un noyau de bismuth $^{212}_{83}\text{Bi}$ en noyau de thallium $^{208}_{81}\text{Tl}$ (désintégration (2)).
+          **2-** On considère la désintégration d'un noyau de bismuth $^{212}_{83}\text{Bi}$ en noyau de thallium $^{208}_{81}\text{Tl}$. (Désintégration (2)).
 
-          Écrire l'équation de cette désintégration.
+          **2-1-** (0,25 pt) Écrire l'équation de cette désintégration.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Ici le père ET le fils sont donnés : c'est la particule émise qui est l'inconnue. Le geste ne change pas d'un iota — on pose l'équation avec l'inconnue et on applique les deux lois de Soddy (chapitre 3). Le diagramme annonce d'ailleurs la réponse : la flèche (2) descend de quatre crans en $A$ et recule de deux crans en $Z$, la signature exacte de l'émission d'un noyau d'hélium.
 
@@ -1207,9 +1221,8 @@ entries:
 
           **Le piège à nommer.** Le SENS de la flèche (2). Elle relie deux points, et sa pointe est en bas, sur le thallium : c'est donc le bismuth qui se désintègre, pas l'inverse. Lue à l'envers, elle décrirait un thallium qui capte une particule — une réaction provoquée, pas une désintégration spontanée — et les conservations donneraient $A' = -4$ et $Z' = -2$, une particule qui n'existe pas. Un nombre de nucléons négatif dans le résultat est le signal qu'on a inversé père et fils.
       - id: q2-2
-        part: "2- La désintégration (2) du bismuth 212"
         stem: |-
-          (0,5 pt) Déterminer, en unité (MeV), $E_{\text{libérée}} = |\Delta E|$ la valeur de l'énergie libérée par cette désintégration.
+          **2-2-** (0,5 pt) Déterminer, en unité (MeV), $E_{\text{libérée}} = |\Delta E|$ la valeur de l'énergie libérée par cette désintégration.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** *Cette question déborde des chapitres de cette leçon : l'équivalence masse-énergie appartient à la notion « Noyaux — masse et énergie », elle n'est pas établie aux chapitres 2 à 6. Elle est donc refaite ici en entier, sans rien admettre.* L'énergie libérée par une désintégration vient de ce que le noyau père est plus LOURD que l'ensemble de ses produits : la masse manquante $|\Delta m|$ est convertie en énergie selon $E = |\Delta m|\,c^2$. Tout le travail consiste à faire la soustraction proprement, puis à convertir des unités de masse atomique en MeV — ce que la donnée $1\ \text{u} = 931{,}5\ \text{MeV.c}^{-2}$ permet en une seule multiplication.
 
@@ -1231,11 +1244,12 @@ entries:
 
           **Le piège à nommer.** La soustraction porte sur deux nombres qui ne diffèrent qu'à la troisième décimale : $211{,}991286$ contre $211{,}984622$. Toute troncature prématurée la détruit — arrondir à $211{,}99$ et $211{,}98$ donnerait $|\Delta m| = 0{,}01\ \text{u}$, soit $9{,}3\ \text{MeV}$, une valeur 50 % trop grande. On garde TOUS les chiffres donnés jusqu'à la soustraction, et on n'arrondit qu'au tout dernier résultat. Le contrôle d'ordre de grandeur : quelques MeV est la valeur normale d'une émission $\alpha$ ; quelques keV ou quelques centaines de MeV signaleraient une soustraction ou une conversion fautive.
       - id: q2-3
-        part: "2- La désintégration (2) du bismuth 212"
         stem: |-
-          (0,75 pt) Soit une source radioactive contenant à l'instant $t = 0$, $N_0 = 2{,}84\cdot10^{20}$ noyaux radioactifs de bismuth $^{212}_{83}\text{Bi}$. à l'instant $t_1 = 15\ \text{min}$, le nombre de noyaux de thallium formés est : $N_1 = 4{,}484\cdot10^{19}$.
+          **2-3-** (0,75 pt) Soit une source radioactive contenant à l'instant $t = 0$, $N_0 = 2{,}84{.}10^{20}$ noyaux radioactifs de bismuth $^{212}_{83}\text{Bi}$. À l'instant $t_1 = 15\ \text{min}$, le nombre de noyaux de thallium formés est : $N_1 = 4{,}484{.}10^{19}$.
 
-          Montrer que l'expression de la demi-vie $t_{1/2}$ du bismuth $^{212}_{83}\text{Bi}$ est : $t_{1/2} = \dfrac{t_1.\ln 2}{\ln\!\left(\dfrac{N_0}{N_0 - N_1}\right)}$. Calculer sa valeur en minute.
+          Montrer que l'expression de la demi-vie $t_{1/2}$ du bismuth $^{212}_{83}\text{Bi}$ est : $t_{1/2} = \dfrac{t_1{.}\ln 2}{\ln\!\left(\dfrac{N_0}{N_0 - N_1}\right)}$.
+
+          Calculer sa valeur en minute.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Toute la question tient dans un seul mot de l'énoncé : $N_1$ est le nombre de noyaux de thallium **formés**, pas le nombre de bismuths restants. Or la loi de décroissance (chapitre 4) ne parle que des noyaux RESTANTS. Le premier geste est donc une traduction du comptage ; ensuite seulement viennent les deux gestes déjà connus — inverser la loi par le logarithme (chapitre 6), puis remplacer $\lambda$ par $\ln 2/t_{1/2}$ (chapitre 5).
 
@@ -1277,7 +1291,7 @@ entries:
 
   # ── bk-2025-n-x2 — 2025 N, Exercice 2 : désintégration du cadmium 107 ──
   - id: bk-2025-n-x2
-    title: "Désintégration du cadmium 107 : QCM, équation β⁺ et énergie libérée entre deux instants"
+    title: "Le cadmium 107"
     source:
       year: 2025
       session: normale
@@ -1308,18 +1322,21 @@ entries:
         utilisée dans la figure du R1 de cette leçon (Z en abscisse, N en
         ordonnée).
     intro: |-
-      **Désintégration du cadmium 107 (examen national, session normale 2025 — Exercice 2, 2,5 points).**
+      **Désintégration du cadmium 107**
 
-      On se propose dans cet exercice d'étudier la désintégration du cadmium 107. Le cadmium radioactif $^{107}_{48}\text{Cd}$ donne, en se désintégrant, le noyau d'argent $^{107}_{47}\text{Ag}$ et une particule $^{A}_{Z}\text{e}$, avec émission d'un rayonnement $\gamma$ (gamma).
+      On se propose dans cet exercice d'étudier la désintégration du cadmium 107.
 
-      **Données.**
-      - Masses : $m(^{107}_{48}\text{Cd}) = 106{,}88045\ \text{u}$ ; $m(^{107}_{47}\text{Ag}) = 106{,}87947\ \text{u}$ ; $m(^{A}_{Z}\text{e}) = 5{,}486\times10^{-4}\ \text{u}$ ;
+      Le cadmium radioactif $^{107}_{48}\text{Cd}$, donne, en se désintégrant, le noyau d'argent $^{107}_{47}\text{Ag}$ et une particule $^{A}_{Z}\text{e}$ avec émission d'un rayonnement $\gamma$ (gamma).
+
+      **Données :**
+
+      - Masses : $m(^{107}_{48}\text{Cd}) = 106{,}88045\ \text{u}$ ; $m(^{107}_{47}\text{Ag}) = 106{,}87947\ \text{u}$ ; $m(^{A}_{Z}\text{e}) = 5{,}486{.}10^{-4}\ \text{u}$ ;
       - Demi-vie du $^{107}_{48}\text{Cd}$ : $t_{1/2} = 6{,}93$ heures ;
       - $1\ \text{u} = 931{,}49\ \text{MeV.c}^{-2}$.
     questions:
       - id: q1
         stem: |-
-          **(0,5 pt)** Choisir parmi les affirmations suivantes l'affirmation juste :
+          **1-** (0,5 pt) Choisir parmi les affirmations suivantes l'affirmation juste :
 
           | | |
           |---|---|
@@ -1341,7 +1358,7 @@ entries:
           Une seule affirmation vraie : $\boxed{\text{C}}$.
       - id: q2
         stem: |-
-          **(0,5 pt)** Écrire l'équation de désintégration d'un noyau de cadmium $^{107}_{48}\text{Cd}$ en précisant le type de cette désintégration.
+          **2-** (0,5 pt) Écrire l'équation de désintégration d'un noyau de cadmium $^{107}_{48}\text{Cd}$ en précisant le type de cette désintégration.
         reasoning: |-
           Comme le fils (l'argent) est donné dans l'énoncé, c'est ici la particule émise qui est l'inconnue des deux lois de Soddy (chapitre 3) — le père et le fils sont tous deux connus, il suffit d'appliquer les deux conservations pour identifier ce qui est éjecté.
         steps:
@@ -1355,7 +1372,11 @@ entries:
             note: "A = 0, Z = +1 : c'est un positron — une désintégration β+ (Z diminue d'une unité, chapitre 3), cohérente avec un cadmium trop riche en protons par rapport à l'argent."
       - id: q3
         stem: |-
-          **(0,5 pt)** Un laboratoire reçoit à la date $t = 0$ un échantillon de $^{107}_{48}\text{Cd}$ d'activité $a_0 = 1{,}25\times10^{12}\ \text{Bq}$. À l'instant $t_1 = 2\,t_{1/2}$ l'activité de cet échantillon est $a_1$ et à l'instant $t_2 = 3\,t_{1/2}$ son activité est $a_2$. Établir l'expression $a_2 = \dfrac{a_1}{2}$.
+          **3-** Un laboratoire reçoit à la date $t = 0$ un échantillon de $^{107}_{48}\text{Cd}$ d'activité $a_0 = 1{,}25{.}10^{12}\ \text{Bq}$.
+
+          À l'instant $t_1 = 2\,t_{1/2}$ l'activité de cet échantillon est $a_1$ et à l'instant $t_2 = 3\,t_{1/2}$ son activité est $a_2$.
+
+          **3-1-** (0,5 pt) Établir l'expression $a_2 = \dfrac{a_1}{2}$.
         reasoning: |-
           Pas besoin de calculer $a_0$ ni $\lambda$ numériquement : la propriété du chapitre 5 (après $n$ demi-vies, il reste $1/2^n$, aussi bien sur $N$ que sur l'activité) donne directement $a_1$ et $a_2$ comme fractions de $a_0$, et le rapport des deux fractions donne le résultat demandé.
         steps:
@@ -1367,7 +1388,7 @@ entries:
             note: "Le rapport des deux fractions donne directement la relation demandée."
       - id: q4
         stem: |-
-          **(0,5 pt)** Montrer que l'expression de $N_d$, le nombre de noyaux désintégrés entre les instants $t_1$ et $t_2$, est : $N_d = \dfrac{a_0\,t_{1/2}}{8\ln 2}$.
+          **3-2-** (0,5 pt) Montrer que l'expression de $N_d$ le nombre de noyaux désintégrés entre les instants $t_1$ et $t_2$ est : $N_d = \dfrac{a_0\,t_{1/2}}{8\ln 2}$.
         reasoning: |-
           Le nombre de noyaux désintégrés entre $t_1$ et $t_2$ est la différence des noyaux présents à ces deux instants, $N(t_1)-N(t_2)$. On repasse par $a=\lambda N$ (chapitre 5) pour relier chaque $N$ à l'activité, connue, puis on réexprime $1/\lambda$ en fonction de $t_{1/2}$ pour faire apparaître la forme demandée.
         steps:
@@ -1381,7 +1402,7 @@ entries:
             note: "On assemble les deux morceaux : c'est exactement l'expression à établir."
       - id: q5
         stem: |-
-          **(0,5 pt)** Déterminer, en unité MeV, la valeur de l'énergie libérée $E$ lors de la désintégration de cet échantillon entre les instants $t_1$ et $t_2$.
+          **3-3-** (0,5 pt) Déterminer, en unité MeV, la valeur de l'énergie libérée $E$ lors de la désintégration de cet échantillon entre les instants $t_1$ et $t_2$.
         reasoning: |-
           Hors des chapitres de cette leçon (domaine « Noyaux — masse et énergie », pas développé dans les chapitres 2 à 6) : l'énergie totale libérée est le nombre de désintégrations survenues (ici $N_d$, établi à la question précédente) multiplié par l'énergie libérée à chaque désintégration individuelle (le défaut de masse converti via $E=\Delta m\,c^2$).
         steps:
@@ -1392,7 +1413,7 @@ entries:
           - math: 't_{1/2} = 6{,}93\ \text{h} = 6{,}93\times3600 = 24\,948\ \text{s}'
             note: "Conversion de la demi-vie en secondes, pour rester cohérent avec a0 en becquerels."
           - math: 'N_d = \frac{a_0\,t_{1/2}}{8\ln 2} = \frac{1{,}25\times10^{12}\times24\,948}{8\times0{,}693} \approx 5{,}62\times10^{15}\ \text{noyaux}'
-            note: "Application numérique de l'expression établie à la question 4."
+            note: "Application numérique de l'expression établie à la question 3-2."
           - math: '\boxed{E = N_d\times\Delta E_1 \approx 5{,}62\times10^{15}\times0{,}402 \approx 2{,}26\times10^{15}\ \text{MeV}}'
             note: "L'énergie totale libérée entre t1 et t2 est le nombre de désintégrations survenues multiplié par l'énergie libérée à chacune."
   # ── bk-2022-r-x2b — 2022 R, Exercice 2 (Partie 2) : datation au carbone 14 ──
@@ -1416,7 +1437,7 @@ entries:
   # « Noyaux, masse et énergie » pour le défaut de masse. Même règle que pour
   # l'exercice 3 du rattrapage 2024.
   - id: bk-2022-r-x2b
-    title: "Datation au carbone 14 : énergie de liaison du noyau, puis âge d'un bois ancien par le rapport de deux activités"
+    title: "Datation d'un bois ancien au carbone 14"
     source:
       year: 2022
       session: rattrapage
@@ -1458,25 +1479,27 @@ entries:
         les deux coïncident. Réponses du QCM retenues : 1.1-C (6 protons et
         8 neutrons), 1.2-B (émission beta moins vers l'azote 14).
     intro: |-
-      **Datation au carbone 14 (examen national, session de rattrapage 2022 — Exercice 2, partie 2, 1,5 point).**
+      **Les parties 1 et 2 sont indépendantes**
 
-      *Les parties 1 et 2 de cet exercice sont indépendantes. La partie 1 — la propagation d'une onde mécanique à la surface de l'eau — est traitée à part, sous la notion « Ondes mécaniques progressives périodiques ». Rien de ce qui suit n'en dépend.*
+      **Partie 2 : Datation au carbone 14**
 
-      On se propose dans cette partie de déterminer l'âge approximatif d'un morceau de bois ancien à l'aide de la datation au carbone 14. La désintégration du noyau de carbone 14 $\left({}^{14}_{6}\text{C}\right)$ est de type $\beta^-$.
+      On se propose dans cette partie de déterminer l'âge approximatif d'un morceau de bois ancien à l'aide de la datation au carbone 14.
+
+      La désintégration du noyau de carbone 14 $\left({}^{14}_{6}\text{C}\right)$ est de type $\beta^-$.
 
       **Données :**
-      - masse du noyau de carbone 14 : $m\!\left({}^{14}_{6}\text{C}\right) = 13{,}99995\ \text{u}$ ;
-      - masse du neutron : $m_n = 1{,}00866\ \text{u}$ ;
-      - masse du proton : $m_p = 1{,}00728\ \text{u}$ ;
-      - $1\ \text{u} = 931{,}5\ \text{MeV.c}^{-2}$ ;
-      - demi-vie du carbone 14 : $t_{1/2} = 5730\ \text{ans}$.
 
-      *Aucune figure n'accompagne cette partie : toutes les données sont dans le texte.*
+      - La masse du noyau de carbone 14 : $m\!\left({}^{14}_{6}\text{C}\right) = 13{,}99995\ \text{u}$ ;
+      - La masse du neutron : $m_n = 1{,}00866\ \text{u}$ ;
+      - La masse du proton : $m_p = 1{,}00728\ \text{u}$ ;
+      - $1\ \text{u} = 931{,}5\ \text{MeV.c}^{-2}$ ;
+      - La demi-vie du carbone 14 : $t_{1/2} = 5730\ \text{ans}$.
     questions:
       - id: q1a
-        part: "1 — Le noyau et sa désintégration (QCM)"
         stem: |-
-          **1.1.** (0,25 pt) *Recopier le numéro de la question et écrire, parmi les quatre réponses proposées, la réponse juste sans aucune justification ni explication.* Le noyau de carbone 14 se compose de :
+          **1.** Recopier le numéro de la question et écrire, parmi les quatre réponses proposées, la réponse juste sans aucune justification ni explication.
+
+          **1.1.** (0,25 pt) Le noyau de carbone 14 se compose de :
 
           | A | 14 protons et 6 neutrons | B | 8 protons et 6 neutrons |
           |---|---|---|---|
@@ -1529,7 +1552,6 @@ entries:
 
           **Le piège nommé de cette question.** Faire **descendre** $Z$ au lieu de le faire monter, comme le proposent A et D avec le bore ($Z = 5$). Le repère mnémotechnique sûr : la charge doit se conserver, et l'électron emporte une charge $-1$ ; pour que la somme reste $+6$, le noyau fils doit donc porter $+7$. Le bilan de charge décide seul, sans qu'on ait besoin de se souvenir du sens.
       - id: q2
-        part: "2 — L'énergie de liaison"
         stem: |-
           **2-** (0,5 pt) Calculer, en MeV, l'énergie de liaison $E_\ell$ du noyau de carbone 14.
         reasoning: |-
@@ -1567,17 +1589,16 @@ entries:
           **Les deux pièges nommés de cette question.** Le premier : **compter $A$ protons** au lieu de $Z$, c'est-à-dire écrire $14\,m_p$. Le défaut de masse deviendrait alors négatif ou absurde. Le second : **soustraire dans le mauvais sens**, $m(\text{noyau}) - \sum m(\text{nucléons})$, et annoncer une énergie négative. Le défaut de masse est **toujours positif** — c'est le noyau qui est le plus léger, et c'est ce déficit qui mesure sa cohésion.
         steps:
           - math: '\Delta m = \left[6\,m_p + 8\,m_n\right] - m\!\left({}^{14}_{6}\text{C}\right)'
-            note: "Z = 6 protons et A - Z = 8 neutrons, comptes a la question 1.1."
+            note: "Z = 6 protons et A - Z = 8 neutrons, comptés à la question 1.1."
           - math: '6 \times 1{,}00728 + 8 \times 1{,}00866 = 6{,}04368 + 8{,}06928 = 14{,}11296\ \text{u}'
-            note: "Masse des nucléons SEPARES."
+            note: "Masse des nucléons SÉPARÉS."
           - math: '\Delta m = 14{,}11296 - 13{,}99995 = 0{,}11301\ \text{u}'
-            note: "Toujours positif : le noyau assemble est plus léger que ses morceaux."
+            note: "Toujours positif : le noyau assemblé est plus léger que ses morceaux."
           - math: 'E_\ell = 0{,}11301 \times 931{,}5 = \boxed{105{,}3\ \text{MeV}}'
             note: "1 u vaut 931,5 MeV.c-2 : la conversion est une simple multiplication."
           - math: '\frac{E_\ell}{A} = \frac{105{,}3}{14} = 7{,}52\ \text{MeV/nucléon}'
-            note: "Controle : tous les noyaux stables sont entre 7 et 8,8 MeV par nucléon. Plausible."
+            note: "Contrôle : tous les noyaux stables sont entre 7 et 8,8 MeV par nucléon. Plausible."
       - id: q3
-        part: "3 — L'âge du bois"
         stem: |-
           **3-** (0,5 pt) Le taux de carbone 14 reste le même dans les tissus des êtres vivants. Ce taux diminue progressivement, suivant la loi de décroissance radioactive, après la mort de ces êtres vivants. L'activité du carbone 14 dans un morceau de bois ancien est $a_1 = 318\ \text{Bq}$, tandis que l'activité du carbone 14 dans un morceau de bois récent de même masse vaut $a_0 = 418\ \text{Bq}$.
 
@@ -1644,13 +1665,13 @@ entries:
           - math: 'a_1 = a_0\,e^{-\lambda t_1}'
             note: "Le bois récent donne a_0 : c'est l'activité qu'avait le bois ancien au moment de sa mort."
           - math: 't_1 = \frac{1}{\lambda}\,\ln\!\left(\frac{a_0}{a_1}\right)'
-            note: "Rapport retourne pour absorber le signe moins : le résultat est manifestement positif."
+            note: "Rapport retourné pour absorber le signe moins : le résultat est manifestement positif."
           - math: '\lambda = \frac{\ln 2}{t_{1/2}} \quad\Longrightarrow\quad t_1 = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(\frac{a_0}{a_1}\right)'
             note: "L'énoncé donne la demi-vie, pas lambda : le pont se fait par la relation du chapitre 5."
           - math: 't_1 = \frac{5730}{0{,}6931} \times \ln\!\left(\frac{418}{318}\right) = 8267 \times 0{,}2734'
             note: "Rapport 418/318 = 1,3145 ; son logarithme vaut 0,2734."
           - math: '\boxed{t_1 \approx 2{,}26 \times 10^{3}\ \text{ans}}'
-            note: "Controle : 2260 ans = 0,39 demi-vie, et 2^(-0,39) = 0,763 contre 318/418 = 0,761. Coherent."
+            note: "Contrôle : 2260 ans = 0,39 demi-vie, et 2^(-0,39) = 0,763 contre 318/418 = 0,761. Cohérent."
 
   # ── bk-2012-n-x3 — 2012 N, Physique nucleaire (volet decroissance) : datation Uranium-Plomb ──
   #
@@ -1658,7 +1679,7 @@ entries:
   # (le sujet ne numérote aucun exercice) et pour la répartition du barème
   # avec la sœur bk-2012-n-x3b (content/pc/noyaux-masse-energie/bank.yaml).
   - id: bk-2012-n-x3
-    title: "Datation Uranium-Plomb : composition du noyau d'Uranium 238 et âge d'une roche métallique"
+    title: "Datation d'une roche par la méthode de l'Uranium-Plomb"
     source:
       year: 2012
       session: normale
@@ -1703,31 +1724,35 @@ entries:
         métallique jeune à l'échelle de la demi-vie de l'Uranium 238,
         4,5×10⁹ ans). Aucune figure n'accompagne cet exercice.
     intro: |-
-      **Datation à l'aide de l'Uranium-Plomb (examen national, session normale 2012 — Physique nucléaire, volet décroissance, 2 points sur les 3 de l'exercice).**
+      **Physique nucléaire**
 
-      *La question 1-3 de cet exercice — l'énergie de liaison par nucléon de l'Uranium 238 et la comparaison de stabilité avec le Plomb 206 — est traitée à part, sous la notion « Noyaux, masse et énergie » (entrée du sujet 2012). Rien de ce qui suit n'en dépend.*
+      Pour dater ou suivre l'évolution de quelques phénomènes naturels, les scientifiques font recours aux méthodes et techniques diverses se basant essentiellement sur la loi de décroissance radioactive.
 
-      Pour dater ou suivre l'évolution de quelques phénomènes naturels, les scientifiques ont recours à des méthodes et techniques diverses, se basant essentiellement sur la loi de décroissance radioactive. Parmi ces techniques : la datation par l'Uranium-Plomb.
-
-      Le nucléide Uranium 238 est radioactif : il se transforme en nucléide de Plomb par une succession d'émissions de type $\alpha$ et $\beta^-$. On modélise ces transformations nucléaires par l'équation bilan suivante :
-
-      $$^{238}_{92}\text{U} \;\longrightarrow\; ^{206}_{82}\text{Pb} \;+\; x\ ^{0}_{-1}\text{e} \;+\; y\ ^{4}_{2}\text{He}$$
-
-      **Datation d'une roche métallique.** Le Plomb et l'Uranium se trouvent, avec des proportions différentes, dans les roches métalliques selon leur date de formation. On considère que la présence du plomb dans certaines roches métalliques est due seulement à la désintégration spontanée de l'Uranium 238 au cours du temps.
-
-      On dispose d'un échantillon d'une roche métallique contenant, à la date de sa formation (prise comme origine des dates, $t=0$), un certain nombre de noyaux d'Uranium $^{238}_{92}\text{U}$. Cet échantillon contient, à une date $t$, une masse $m_U(t) = 10\ \text{g}$ d'Uranium 238 et une masse $m_{Pb}(t) = 0{,}01\ \text{g}$ de Plomb 206.
+      Parmi ces techniques : la technique de datation par l'Uranium-Plomb.
 
       **Données :**
-      - Masse molaire de l'Uranium 238 : $M(^{238}U) = 238\ \text{g.mol}^{-1}$ ;
-      - Masse molaire du Plomb 206 : $M(^{206}Pb) = 206\ \text{g.mol}^{-1}$ ;
-      - Demi-vie de l'Uranium 238 : $t_{1/2} = 4{,}5.10^{9}\ \text{ans}$.
 
-      *Aucune figure n'accompagne cet exercice : toutes les données sont dans le texte.*
+      - Masse du noyau d'Uranium 238 : $238{,}00031\ \text{u}$ ;
+      - Masse du noyau du Plomb 206 : $205{,}92949\ \text{u}$ ;
+      - Masse du proton : $1{,}00728\ \text{u}$ ;
+      - Masse du neutron : $1{,}00866\ \text{u}$ ;
+      - L'unité de masse atomique : $1\text{u} = 931{,}5\ \text{Mev.c}^{-2}$ ;
+      - Masse molaire de l'Uranium 238 : $M(^{238}\text{U}) = 238\ \text{g.mol}^{-1}$ ;
+      - Masse molaire du Plomb 206 : $M(^{206}\text{Pb}) = 206\ \text{g.mol}^{-1}$ ;
+      - Énergie de liaison par nucléon du Plomb 206 : $\mathcal{E}(\text{Pb}) = 7{,}87\ \text{MeV/nucléon}$ ;
+      - Demi-vie de l'Uranium 238 : $t_{1/2} = 4{,}5{.}10^{9}\ \text{ans}$.
+
+      Le nucléide Uranium 238 est radioactif, il se transforme en nucléide de Plomb par une succession d'émissions de type $\alpha$ et $\beta^-$.
+
+      On modélise ces transformations nucléaires par l'équation bilan suivante :
+
+      $$^{238}_{92}\text{U} \;\longrightarrow\; ^{206}_{82}\text{Pb} \;+\; x\ ^{0}_{-1}\text{e} \;+\; y\ ^{4}_{2}\text{He}$$
     questions:
       - id: q1
-        part: "1 — Étude du noyau d'Uranium 238 : lois de conservation et composition"
         stem: |-
-          **1-1-** (0,5 pt) Par application des lois de conservation, déterminer les valeurs de $x$ et $y$ signalées dans l'équation bilan.
+          **1- Étude du noyau d'Uranium $^{238}_{92}\text{U}$ :**
+
+          **1-1-** (0,5 pt) Par application des lois de conservation, déterminer les valeurs de $x$ et $y$ signalés dans l'équation bilan.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. L'énoncé précise lui-même que la transformation n'est pas une désintégration isolée mais une succession de plusieurs émissions $\alpha$ et $\beta^-$ : l'équation bilan écrit donc en une seule ligne le résultat net de toute une chaîne. Les deux lois de Soddy s'appliquent au bilan global exactement comme à une désintégration unique — ce qui compte, c'est ce qui entre et ce qui sort, jamais le détail des étapes intermédiaires.
 
@@ -1748,7 +1773,7 @@ entries:
           - math: '92 = 82 - x + 2y \implies x = 2y - 10 = 6'
             note: "Conservation de Z : chaque électron beta emporte une charge -1, chaque alpha une charge +2."
           - math: '\boxed{x = 6 \qquad y = 8}'
-            note: "6 émissions beta-moins et 8 émissions alpha dans la chaîne complete."
+            note: "6 émissions beta-moins et 8 émissions alpha dans la chaîne complète."
       - id: q2
         stem: |-
           **1-2-** (0,5 pt) Donner la composition du noyau d'Uranium 238.
@@ -1760,10 +1785,18 @@ entries:
           - math: '\boxed{92\ \text{protons et}\ 146\ \text{neutrons}}'
             note: "Composition du noyau d'Uranium 238."
       - id: q3
-        part: "2 — Datation de la roche métallique"
         stem: |-
+          **2- Datation d'une roche métallique par la méthode d'Uranium-Plomb.**
+
+          Le Plomb et l'Uranium se trouvent, avec des proportions différentes, dans les roches métalliques selon leur date de formation.
+
+          On considère que la présence du plomb dans certaines roches métalliques est due seulement à la désintégration spontanée de l'Uranium 238 au cours du temps.
+
+          On dispose d'un échantillon d'une roche métallique contenant à la date de sa formation, considérée comme origine des dates ($t = 0$), un certain nombre de noyaux d'Uranium $^{238}_{92}\text{U}$. Cet échantillon métallique contient à une date $t$, une masse $m_U(t) = 10\ \text{g}$ d'Uranium 238 et une masse $m_{Pb}(t) = 0{,}01\ \text{g}$ de Plomb 206.
+
           **2-1-** (0,75 pt) Montrer que l'expression de l'âge de la roche métallique est :
-          $$t = \frac{t_{1/2}}{\ln 2}\,.\,\ln\!\left(1 + \frac{m_{Pb}(t).M(^{238}U)}{m_{U}(t).M(^{206}Pb)}\right)$$
+
+          $$t = \frac{t_{1/2}}{\ln 2}\,.\,\ln\!\left(1 + \frac{m_{Pb}(t).M(^{238}\text{U})}{m_{U}(t).M(^{206}\text{Pb})}\right)$$
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. La loi de décroissance donne $N(t)$ en fonction de $N_0$, jamais de masses directement : il faut d'abord raisonner en nombres de noyaux, puis convertir en masses à la toute fin — convertir trop tôt fait perdre le fil du calcul.
 
@@ -1788,13 +1821,13 @@ entries:
           - math: 'N_0 = N_U(t) + N_{Pb}(t) \qquad N_U(t) = N_0\,e^{-\lambda t}'
             note: "Tout le plomb vient de l'Uranium disparu (hypothèse de l'énoncé) ; loi de décroissance du chapitre 4."
           - math: 'e^{\lambda t} = 1 + \frac{N_{Pb}(t)}{N_U(t)} \implies t = \frac{1}{\lambda}\ln\!\left(1+\frac{N_{Pb}(t)}{N_U(t)}\right)'
-            note: "On isole t par le logarithme népérien, après avoir divise le bilan par N_U(t)."
+            note: "On isole t par le logarithme népérien, après avoir divisé le bilan par N_U(t)."
           - math: 't = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(1+\frac{N_{Pb}(t)}{N_U(t)}\right)'
             note: "On remplace lambda par ln2/t1/2 (relation demi-vie/constante radioactive du chapitre 5)."
           - math: '\frac{N_{Pb}(t)}{N_U(t)} = \frac{m_{Pb}(t)/M(^{206}Pb)}{m_U(t)/M(^{238}U)} = \frac{m_{Pb}(t).M(^{238}U)}{m_U(t).M(^{206}Pb)}'
             note: "Pont mole-masse n=m/M puis N=n.NA (chimie générale) ; NA se simplifie exactement dans le rapport."
           - math: '\boxed{t = \frac{t_{1/2}}{\ln 2}\,.\,\ln\!\left(1 + \frac{m_{Pb}(t).M(^{238}U)}{m_{U}(t).M(^{206}Pb)}\right)}'
-            note: "Expression demandee, obtenue par substitution du rapport de masses dans l'expression de t."
+            note: "Expression demandée, obtenue par substitution du rapport de masses dans l'expression de t."
       - id: q4
         stem: |-
           **2-2-** (0,25 pt) Calculer $t$ en années.
@@ -1808,9 +1841,9 @@ entries:
           - math: '\ln\!\left(1+1{,}1553\times10^{-3}\right) \approx 1{,}1546\times10^{-3}'
             note: "Pour x petit, ln(1+x) est très proche de x."
           - math: '\frac{t_{1/2}}{\ln 2} = \frac{4{,}5\times10^{9}}{0{,}6931} \approx 6{,}4924\times10^{9}\ \text{ans}'
-            note: "Prefacteur de la formule."
+            note: "Préfacteur de la formule."
           - math: '\boxed{t \approx 6{,}4924\times10^{9} \times 1{,}1546\times10^{-3} \approx 7{,}50\times10^{6}\ \text{ans}}'
-            note: "Age d'environ 7,5 millions d'années : petit devant la demi-vie 4,5e9 ans, cohérent avec le controle de vraisemblance."
+            note: "Âge d'environ 7,5 millions d'années : petit devant la demi-vie 4,5e9 ans, cohérent avec le contrôle de vraisemblance."
 
   # ── bk-2010-n-x2 — 2010 N, Physique nucléaire (position 2 du cartouche) :
   #    le Radon 222 ──
@@ -1864,7 +1897,7 @@ entries:
   # défaut de frappe du sujet officiel, sans incidence sur la valeur), jamais
   # une lecture graphique. Aucun renvoi au litige n'est nécessaire ici.
   - id: bk-2010-n-x2
-    title: "Le Radon 222 : composition du noyau, énergie de liaison, désintégrations α/β⁻ de l'Uranium 238, puis masse et durée par l'activité"
+    title: "Le Radon 222 dans l'air d'une habitation"
     source:
       year: 2010
       session: normale
@@ -1904,21 +1937,31 @@ entries:
         bk-2010-n-x1) : la demi-vie utilisée ici (3,9 jours) est une DONNÉE
         imprimée de l'énoncé, jamais une lecture graphique.
     intro: |-
-      **Le Radon 222 (examen national, session normale 2010 — Physique nucléaire, 2,00 points).**
+      **Physique nucléaire**
 
       Le Radon $^{222}_{86}\text{Rn}$ est un gaz inerte, radioactif naturel. Il résulte de la désintégration spontanée de l'Uranium $^{238}_{92}\text{U}$ présent dans les roches et la terre.
 
-      L'inhalation du Radon 222 est, dans plusieurs pays, la cause essentielle du cancer de poumons, après le tabagisme. Pour lutter contre les risques provoqués par l'exposition des individus au Radon 222, l'OMS recommande l'adoption de $100\ \text{Bq/m}^3$ comme niveau de référence et de ne pas dépasser $300\ \text{Bq/m}^3$ comme valeur limite maximale. *(D'après le site électronique de l'OMS.)*
+      L'inhalation du Radon 222 $^{222}_{86}\text{Rn}$, est dans plusieurs pays, la cause essentielle du cancer de poumons, après le tabagisme.
 
-      **Données :** masse du noyau du Radon 222 $= 221{,}9703\ u$ ; masse du neutron $= 1{,}0087\ u$, masse du proton $= 1{,}0073\ u$ ; $1u = 931{,}5\ \text{Mev/c}^2$ *(« Mev » tel qu'imprimé — défaut du sujet officiel, sans incidence)*, $1\ \text{jour} = 86400\ \text{s}$ ; Demie vie du nucléide $^{222}_{86}\text{Rn}$ *(« Demie vie » tel qu'imprimé — défaut du sujet officiel, sans incidence)* : $t_{1/2} = 3{,}9\ \text{jours}$ ; constante d'Avogadro $\mathcal{N}_A = 6{,}02\times10^{23}\ \text{mol}^{-1}$ ; masse molaire du Radon $M(\text{Rn}) = 222\ \text{g.mol}^{-1}$.
+      Pour lutter contre les risques provoqués par l'exposition des individus au Radon 222, l'OMS recommande l'adoption de $100\ \text{Bq/m}^3$ comme niveau de référence et de ne pas dépasser $300\ \text{Bq/m}^3$ comme valeur limite maximale.
 
-      **1- Désintégration du nucléide d'Uranium $^{238}_{92}\text{U}$.** De la désintégration de l'Uranium 238, résulte le Radon $^{222}_{86}\text{Rn}$ et des particules $\alpha$ et $\beta^-$.
+      D'après le site électronique de l'OMS
 
-      **2- S'assurer de la pureté de l'air dans une habitation.** À l'instant $t_0$, considéré comme origine des dates, la mesure de l'activité du Radon 222 dans chaque mètre cube d'air se trouvant dans une habitation a donné la valeur $a_0 = 5\times10^{3}\ \text{Bq}$.
+      **Données :**
+
+      - Masse du noyau du Radon 222 : $221{,}9703\text{u}$ ;
+      - Masse du neutron : $1{,}0087\ \text{u}$, Masse du proton : $1{,}0073\text{u}$ ;
+      - $1\text{u} = 931{,}5\ \text{Mev/c}^2$, $1\ \text{jour} = 86400\ \text{s}$ ;
+      - Demie vie du nucléide $^{222}_{86}\text{Rn}$ : $t_{1/2} = 3{,}9\ \text{jours}$ ;
+      - Constante d'Avogadro : $\mathcal{N}_A = 6{,}02{.}10^{23}\ \text{mol}^{-1}$ ;
+      - Masse molaire du Radon : $M(\text{Rn}) = 222\ \text{g.mol}^{-1}$.
     questions:
       - id: q1
-        part: "1-1 — La composition du noyau"
         stem: |-
+          **1- Désintégration du nucléide d'Uranium $^{238}_{92}\text{U}$**
+
+          De la désintégration de l'Uranium 238 $^{238}_{92}\text{U}$, résulte le Radon $^{222}_{86}\text{Rn}$ et des particules $\alpha$ et $\beta^-$.
+
           **1-1-** (0,25 pt) Donner la composition du noyau $^{222}_{86}\text{Rn}$.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. C'est une lecture directe de la notation $^{A}_{Z}\text{X}$ posée au chapitre 2 de la leçon : $Z$ (en indice bas) donne directement le nombre de protons, et $N = A - Z$ donne le nombre de neutrons. Rien à calculer avant d'avoir identifié $A$ et $Z$ sur le symbole lui-même.
@@ -1928,7 +1971,6 @@ entries:
           - math: 'N = A - Z = 222 - 86 = 136 \implies 136\ \text{neutrons}'
             note: "Nombre de nucléons total moins le nombre de protons."
       - id: q2
-        part: "1-2 — L'énergie de liaison (hors des chapitres de cette leçon)"
         stem: |-
           **1-2-** (0,5 pt) Calculer en (MeV) l'énergie de liaison du noyau $^{222}_{86}\text{Rn}$.
         reasoning: |-
@@ -1945,13 +1987,12 @@ entries:
           - math: '86\times1{,}0073 = 86{,}6278 \qquad 136\times1{,}0087 = 137{,}1832'
             note: "Masse totale des 86 protons et des 136 neutrons séparés."
           - math: '\Delta m = (86{,}6278 + 137{,}1832) - 221{,}9703 = 223{,}8110 - 221{,}9703 = 1{,}8407\ u'
-            note: "Défaut de masse : masse des nucléons séparés moins masse du noyau assemble (toujours positif pour un noyau lie)."
+            note: "Défaut de masse : masse des nucléons séparés moins masse du noyau assemblé (toujours positif pour un noyau lié)."
           - math: '\boxed{E_\ell = 1{,}8407 \times 931{,}5 \approx 1714{,}6\ \text{MeV}}'
             note: "Énergie de liaison, par la conversion 1u = 931,5 MeV/c2 donnée dans l'énoncé."
       - id: q3
-        part: "1-3 — Les lois de Soddy"
         stem: |-
-          **1-3-** (0,25 pt) Déterminer le nombre de désintégration *(coquille du sujet officiel — singulier tel qu'imprimé)* de type $\alpha$ et de type $\beta^-$ produites par cette transformation nucléaire.
+          **1-3-** (0,25 pt) Déterminer le nombre de désintégration de type $\alpha$ et de type $\beta^-$ produites par cette transformation nucléaire
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Exactement le chapitre 3 de la leçon : on ne connaît que le noyau père ($^{238}_{92}\text{U}$), le noyau fils final ($^{222}_{86}\text{Rn}$), et les DEUX types de particules émises au passage — mais pas leur ordre ni leur nombre individuel. Les deux lois de conservation de Soddy (nombre de nucléons, charge) suffisent à retrouver le nombre total de chaque particule, sans avoir besoin de reconstruire la chaîne étape par étape.
 
@@ -1966,11 +2007,14 @@ entries:
           - math: '238 = 222 + 4x \implies x = 4'
             note: "Conservation du nombre de nucléons A : 4 émissions alpha."
           - math: '92 = 86 + 2(4) - y \implies y = 2'
-            note: "Conservation de la charge Z, avec x=4 substitue : 2 émissions beta-."
+            note: "Conservation de la charge Z, avec x=4 substitué : 2 émissions beta-."
       - id: q4
-        part: "2-1 — La masse de Radon dans l'air, à partir de l'activité"
         stem: |-
-          **2-1-** (0,5 pt) Déterminer, à la date $t_0$, la masse du Radon contenu dans chaque mètre cube d'air de cette habitation.
+          **2- S'assurer de la pureté de l'air dans une habitation :**
+
+          À l'instant $t_0$, considéré comme origine des dates, la mesure de l'activité du Radon 222 dans chaque mètre cube d'air se trouvant dans une habitation a donné la valeur : $a_0 = 5{.}10^{3}\ \text{Bq}$.
+
+          **2-1-** (0,5 pt) Déterminer, à la date $t_0$, la masse du Radon contenu dans chaque mètre cube d'air de cette habitation
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Le chapitre 5 relie l'activité au nombre de noyaux présents, $a_0 = \lambda\,N_0$, avec $\lambda = \dfrac{\ln 2}{t_{1/2}}$ (même chapitre). Une fois $N_0$ obtenu, il reste un pont de chimie générale, hors mécanique nucléaire : $N_0$ noyaux correspondent à $n_0 = N_0/\mathcal{N}_A$ moles, donc à une masse $m_0 = n_0\,M(\text{Rn})$.
 
@@ -1987,13 +2031,12 @@ entries:
           $$m_0 = \frac{N_0}{\mathcal{N}_A}\times M(\text{Rn}) = \frac{2{,}431\times10^{9}}{6{,}02\times10^{23}}\times222$$
         steps:
           - math: 't_{1/2} = 3{,}9\times86400 = 336960\ \text{s}'
-            note: "Conversion de la demi-vie en secondes, pour rester cohérent avec a0 en Bq (desintegrations/s)."
+            note: "Conversion de la demi-vie en secondes, pour rester cohérent avec a0 en Bq (désintégrations/s)."
           - math: 'N_0 = \frac{a_0\,t_{1/2}}{\ln 2} = \frac{5\times10^{3}\times336960}{0{,}6931} \approx 2{,}431\times10^{9}'
             note: "N0 = a0/lambda, avec lambda = ln2/t1/2 (chapitre 5)."
           - math: '\boxed{m_0 = \frac{N_0}{\mathcal{N}_A}\times M(\text{Rn}) \approx 8{,}96\times10^{-13}\ \text{g}}'
             note: "Pont mole-masse (chimie générale) : n0 = N0/NA, puis m0 = n0.M."
       - id: q5
-        part: "2-2 — Le temps avant d'atteindre le seuil OMS"
         stem: |-
           **2-2-** (0,5 pt) Calculer le nombre de jours nécessaires pour que la valeur de l'activité à l'intérieur de cette habitation soit égale à la valeur limite maximale recommandée par l'OMS.
         reasoning: |-
@@ -2002,13 +2045,13 @@ entries:
           $$a(t) = a_0\,e^{-\lambda t} \implies t = \frac{1}{\lambda}\ln\!\left(\frac{a_0}{a_1}\right) = \frac{t_{1/2}}{\ln 2}\ln\!\left(\frac{a_0}{a_1}\right)$$
         steps:
           - math: '\frac{a_0}{a_1} = \frac{5000}{300} \approx 16{,}67'
-            note: "Rapport activité initiale sur activité limite recommandee par l'OMS."
+            note: "Rapport activité initiale sur activité limite recommandée par l'OMS."
           - math: '\ln(16{,}67) \approx 2{,}8134'
-            note: "Logarithme neperien du rapport."
+            note: "Logarithme népérien du rapport."
           - math: 't = \frac{t_{1/2}}{\ln 2}\times\ln\!\left(\frac{a_0}{a_1}\right) = \frac{3{,}9}{0{,}6931}\times2{,}8134'
-            note: "Inversion de la loi de décroissance (chapitre 6), appliquee a l'activité (chapitre 5)."
+            note: "Inversion de la loi de décroissance (chapitre 6), appliquée à l'activité (chapitre 5)."
           - math: '\boxed{t \approx 15{,}83\ \text{jours}}'
-            note: "Durée pour que l'activité decroisse de a0 = 5000 Bq jusqu'au seuil OMS a1 = 300 Bq, soit environ 15 jours et 20 heures."
+            note: "Durée pour que l'activité décroisse de a0 = 5000 Bq jusqu'au seuil OMS a1 = 300 Bq, soit environ 15 jours et 20 heures."
 
   # ── bk-2015-n-x2b — 2015 N, Exercice 2 (Physique nucléaire) : Astate 211, QCM ──
   # Sœur de bk-2015-n-x2 (propagation-onde-lumineuse, bloc « Ondes » du même
@@ -2016,7 +2059,7 @@ entries:
   # du barème, de l'`exercise_label` et de la numérotation continue des
   # questions (4 et 5, pas 1 et 2).
   - id: bk-2015-n-x2b
-    title: "Décroissance radioactive de l'Astate 211 : noyau de Bismuth par les lois de Soddy, et demi-vie par la pente d'un graphe ln(N) = f(t) (QCM)"
+    title: "QCM : la décroissance radioactive de l'Astate 211"
     source:
       year: 2015
       session: normale
@@ -2055,20 +2098,21 @@ entries:
         `reasoning` de l'élève : la demi-vie tabulée de $^{211}$At vaut
         $\approx 7{,}21$ h, cohérente avec les $7{,}17$ h lus ici.)*
     intro: |-
-      **Décroissance radioactive de l'Astate 211 (examen national, session normale 2015, Exercice 2 — bloc « Physique nucléaire », 1,5 point).**
+      **Physique nucléaire**
 
-      L'astate 211, radioemetteur $\alpha$, est utilisé en medecine nucléaire, pour diagnostiquer et suivre l'évolution de quelques tumeurs cancéreuses. *(« astate » en minuscule, « radioemetteur » et « medecine » tels qu'imprimés à cet endroit précis — défauts du sujet officiel ; le mot « Astate » porte un A majuscule aux trois autres occurrences du sujet, sans incidence ici.)*
+      L'astate 211, radioemetteur $\alpha$, est utilisé en medecine nucléaire, pour diagnostiquer et suivre l'évolution de quelques tumeurs cancéreuses.
 
       La radioactivité de ce noyau donne naissance à un noyau de Bismuth $^{x}_{y}\text{Bi}$.
 
-      La courbe ci-contre représente les variations de $\ln(N)$ en fonction du temps ($N$ : nombre de noyaux d'Astate 211 restants à l'instant $t$).
+      La courbe de la figure ci-contre représente les variations de $\text{Ln}(N)$ en fonction du temps.
 
-      **Figure (graphe $\ln(N) = f(t)$, description ET mesure).** Deux axes : $\ln(N)$ en ordonnée, $t\ (\text{h})$ en abscisse. Aucun quadrillage ; seuls quatre repères sont portés — sur l'axe vertical, deux tirets étiquetés $37{,}94$ (le plus haut) et $37{,}65$ ; sur l'axe horizontal, l'origine $0$ et un repère à $3$. La courbe est une **droite décroissante**, partant exactement du point $(0\,;\,37{,}94)$ et passant exactement par le point $(3\ \text{h}\,;\,37{,}65)$ — deux traits pointillés matérialisent cette lecture. Un segment vertical en pointillés, sous les graduations, signale une rupture d'échelle sur l'axe des ordonnées (l'origine n'est pas $\ln N = 0$).
+      $N$ : Nombre de noyaux d'Astate 211 restants à l'instant $t$.
+
+      [[figure:2015-n-x2b-figure]]
     questions:
       - id: q1
-        part: "Bloc « Physique nucléaire » — Astate 211 (QCM)"
         stem: |-
-          **4-** (0,5 pt) Le noyau de Bismuth résultant de la désintegration *(« désintegration » tel qu'imprimé — défaut du sujet officiel, sans incidence)* de $^{211}_{85}\text{At}$ est :
+          **4-** (0,5 pt) Le noyau de Bismuth résultant de la désintegration de $^{211}_{85}\text{At}$ est :
 
           | | |
           |---|---|
@@ -2119,7 +2163,7 @@ entries:
           $$\boxed{\text{C}}$$
         steps:
           - math: '\lambda = \frac{37{,}94-37{,}65}{3-0} = \frac{0{,}29}{3} \approx 0{,}09667\ \text{h}^{-1}'
-            note: "Pente de la droite ln(N) = ln(N0) - lambda.t, lue entre les deux points donnes du graphe."
+            note: "Pente de la droite ln(N) = ln(N0) - lambda.t, lue entre les deux points donnés du graphe."
           - math: 't_{1/2} = \frac{\ln 2}{\lambda} = \frac{3\ln 2}{0{,}29}'
             note: "Chapitre 5 : demi-vie à partir de lambda."
           - math: '\boxed{t_{1/2} \approx 7{,}17\ \text{h}}'
@@ -2152,7 +2196,7 @@ entries:
   # 03 pt — précédent direct : bk-2015-n-x2/x2b. QCM au format BANK-SPEC §5 :
   # propositions en tableau dans le stem, pas de champ choices[].
   - id: bk-2015-r-x2b
-    title: "Désintégration du Polonium 210 en Plomb 206 : nature de la particule émise par les lois de Soddy, et activité après trois demi-vies (QCM)"
+    title: "QCM : la désintégration du Polonium 210"
     source:
       year: 2015
       session: rattrapage
@@ -2192,16 +2236,19 @@ entries:
         n'est jamais une autorité : le plafond de preuve est la double
         re-dérivation concordante.
     intro: |-
-      **Physique nucléaire (examen national, session de rattrapage 2015 — Exercice 2, bloc « Physique nucléaire », 1,5 point sur les 03 de l'exercice complet).**
+      L'exercice comprend cinq questions, à chacune on a proposé quatres réponses.
 
-      *L'Exercice 2 est un QCM de cinq questions à numérotation continue : les questions 1 à 3 (Ondes) vivent sous la notion « Ondes mécaniques progressives » (entrée du sujet 2015, rattrapage), qui porte aussi la consigne imprimée en tête de l'exercice — recopier le numéro de la question et écrire à côté la réponse juste, sans aucune justification. Les questions 4 et 5 sont ici.*
+      Recopier sur la copie, le numéro de la question et écrire à coté la réponse juste, parmi les quatres réponses proposées, sans aucune justification.
 
-      Le noyau de Polonium $^{210}_{84}\text{Po}$, se désintègre en un noyau de Plomb $^{206}_{82}\text{Pb}$. *(La virgule entre sujet et verbe est telle qu'imprimée. Le symbole du noyau fils est CORRIGÉ : le sujet officiel imprime « Po » là où l'élément nommé est le Plomb — défaut F1, correction déclarée, voir la note de sourcing ; A = 206 et Z = 82 sont ceux du sujet.)*
+      **Physique nucléaire**
+
+      Le noyau de Polonium $^{210}_{84}\text{Po}$, se désintègre en un noyau de Plomb $^{206}_{82}\text{Po}$.
+    note_maison: |-
+      Le sujet imprime $^{206}_{82}\text{Po}$ pour le noyau de Plomb : c'est une coquille. Le Plomb a pour symbole $\text{Pb}$, et $Z = 82$ est bien son numéro atomique ; la correction écrit donc $^{206}_{82}\text{Pb}$.
     questions:
       - id: q1
-        part: "❖ Physique nucléaire (QCM, questions 4 et 5)"
         stem: |-
-          **4-** (0,75 pt) Au cours de cette désintegration, il y'a émission d'une particule sous forme : *(« désintegration », « il y'a » et « sous forme » tels qu'imprimés — défauts du sujet officiel, sans incidence)*
+          **4-** (0,75 pt) Au cours de cette désintegration, il y'a émission d'une particule sous forme :
 
           | | |
           |---|---|
@@ -2230,7 +2277,7 @@ entries:
         stem: |-
           **5-** (0,75 pt) On considère un échantillon radioactif de Polonium 210, de demi-vie $t_{1/2}$. Son activité initiale est $a_0$, et son activité à un instant $t$ est $a(t)$ :
 
-          à l'instant $t_1 = 3\,t_{1/2}$, le rapport $\dfrac{a(t_1)}{a_0}$ est égal à :
+          À l'instant $t_1 = 3\,t_{1/2}$, le rapport $\dfrac{a(t_1)}{a_0}$ est égal à :
 
           | | |
           |---|---|
@@ -2252,7 +2299,7 @@ entries:
           - math: '\frac{a(3\,t_{1/2})}{a_0} = \left(\frac{1}{2}\right)^{3} = \frac{1}{8}'
             note: "Chaque demi-vie divise l'activité par 2 (chapitre 5) ; trois demi-vies divisent par 2^3."
           - math: '\boxed{\text{C\,: } \frac{1}{8}}'
-            note: "Controle par la loi : a0.exp(-3.ln2) = a0/8 (chapitre 4)."
+            note: "Contrôle par la loi : a0.exp(-3.ln2) = a0/8 (chapitre 4)."
 
   # ── bk-2011-n-x2 — 2011 N, Physique nucléaire : radioactivité du carbone 14
   #    et datation d'une statue en bois ──
@@ -2260,7 +2307,7 @@ entries:
   # dans le raisonnement de la question, PAS de seconde entrée — voir la
   # NOTE ÉDITORIALE en tête de fichier.
   - id: bk-2011-n-x2
-    title: "Radioactivité du carbone 14 et datation d'une statue en bois : équation de la désintégration β⁻, composition du noyau fils, énergie libérée, et âge par l'activité"
+    title: "Le carbone 14 et l'âge d'une statue en bois"
     source:
       year: 2011
       session: normale
@@ -2305,26 +2352,28 @@ entries:
         docs/sujets/_incoming/pc-2011-n.md §9 pour le registre complet des
         35 types de défauts du sujet.
     intro: |-
-      **Étude de la radioactivité du carbone 14 et datation d'une statue en bois (examen national, session normale 2011 — Physique nucléaire, 3,00 points).**
+      **Physique nucléaire**
 
       La datation par le carbone 14 est parmi les techniques adoptées par les savants pour déterminer l'âge de quelques fossiles et roches. La teneur en ce carbone reste constante dans l'atmosphère et dans les êtres vivants, mais commence à diminuer juste après la mort de ces derniers à cause de la radioactivité.
 
-      Le but de cet exercice est d'étudier la radioactivité du carbone 14 et la datation avec. *(« et la datation avec. » tel qu'imprimé sur le sujet officiel — tour calqué ; la page 1 du même sujet écrit « et son utilisation dans la datation ». Sans incidence.)*
+      Le but de cet exercice est d'étudier la radioactivité du carbone 14 et la datation avec.
 
       **Données :**
+
       - La demi-vie du carbone 14 : $t_{1/2} = 5570\ \text{ans}$ ;
-      - $1u = 931{,}5\ \text{Mev/c}^2$ *(« Mev » tel qu'imprimé — défaut du sujet officiel, sans incidence ; c'est aussi le seul item de la liste sans point-virgule final)*
+      - $1\text{u} = 931{,}5\ \text{Mev/c}^2$
       - Masses des particules en unité de masse atomique (u)
 
       | Particule | $^{14}_{6}\text{C}$ | $^{14}_{7}\text{N}$ | Électron |
       |---|---|---|---|
       | Masse (u) | $13{,}9999$ | $13{,}9992$ | $0{,}0005$ |
-
-      **1- Radioactivité du carbone 14.** De la radioactivité spontanée du nucléide carbone $^{14}_{6}\text{C}$, résulte l'azote $^{14}_{7}\text{N}$.
     questions:
       - id: q1
-        part: "1-1 — L'équation de la désintégration"
         stem: |-
+          **1- Radioactivité du carbone 14 :**
+
+          De la radioactivité spontanée du nucléide carbone $^{14}_{6}\text{C}$, résulte l'azote $^{14}_{7}\text{N}$.
+
           **1-1-** (0,75 pt) Écrire l'équation de cette désintégration en précisant le type de la radioactivité.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Exactement le chapitre 3 de la leçon — dont l'exemple travaillé est précisément ce noyau-là. On écrit l'équation avec la particule émise inconnue, puis les deux lois de conservation de Soddy fixent cette particule sans rien deviner : conservation du nombre de nucléons $A$ et conservation de la charge $Z$.
@@ -2332,13 +2381,12 @@ entries:
           Le père est $^{14}_{6}\text{C}$, le fils est $^{14}_{7}\text{N}$ (donné par l'énoncé). Pour la particule émise $^{A}_{Z}X$ : conservation de $A$ : $14 = 14 + A$, donc $A = 0$ ; conservation de $Z$ : $6 = 7 + Z$, donc $Z = -1$. La particule $^{0}_{-1}e$ est un électron : c'est une désintégration $\beta^-$ — cohérent avec le chapitre 2, qui repère l'excès de neutrons du carbone 14 comme la cause de son instabilité (un neutron se transforme en proton, d'où $Z$ qui augmente d'une unité à $A$ constant).
         steps:
           - math: '14 = 14 + A \implies A = 0 \qquad 6 = 7 + Z \implies Z = -1'
-            note: "Lois de Soddy (chapitre 3) : conservation du nombre de nucléons et de la charge, appliquées a la particule émise."
+            note: "Lois de Soddy (chapitre 3) : conservation du nombre de nucléons et de la charge, appliquées à la particule émise."
           - math: '\boxed{^{14}_{6}\text{C} \longrightarrow\ ^{14}_{7}\text{N} +\ ^{0}_{-1}e}'
             note: "Équation de la désintégration."
           - math: '\boxed{\text{radioactivité } \beta^-}'
             note: "La particule émise est un électron : désintégration beta moins."
       - id: q2
-        part: "1-2 — La composition du noyau fils"
         stem: |-
           **1-2-** (0,25 pt) Donner la composition du noyau fils.
         reasoning: |-
@@ -2349,7 +2397,6 @@ entries:
           - math: '\boxed{N = A - Z = 14 - 7 = 7 \implies 7\ \text{neutrons}}'
             note: "Nombre de nucléons total moins le nombre de protons : 7 protons et 7 neutrons."
       - id: q3
-        part: "1-3 — L'énergie libérée (notion « Noyaux, masse et énergie »)"
         stem: |-
           **1-3-** (1 pt) Calculer, en MeV, l'énergie $\Delta E$ libérée par la désintégration d'un noyau de carbone 14.
         reasoning: |-
@@ -2362,15 +2409,16 @@ entries:
           **La conversion en énergie**, par le facteur donné dans les données ($1u = 931{,}5\ \text{MeV/c}^2$) : $\Delta m < 0$ signifie que le système PERD de la masse — cette masse manquante est précisément l'énergie libérée, $\Delta E = |\Delta m| \times 931{,}5$ MeV.
         steps:
           - math: 'm(^{14}_{7}\text{N}) + m(e) = 13{,}9992 + 0{,}0005 = 13{,}9997\ u'
-            note: "Masse totale APRÈS désintégration : noyau fils PLUS électron emis (l oublier est le piege de la question)."
+            note: "Masse totale APRÈS désintégration : noyau fils PLUS électron émis (l'oublier est le piège de la question)."
           - math: '\Delta m = 13{,}9997 - 13{,}9999 = -0{,}0002\ u'
-            note: "Bilan de masse : négatif, le système perd de la masse -- la réaction libere de l énergie."
+            note: "Bilan de masse : négatif, le système perd de la masse -- la réaction libère de l'énergie."
           - math: '\boxed{\Delta E = |\Delta m|\times931{,}5 = 0{,}0002\times931{,}5 \approx 0{,}186\ \text{MeV}}'
-            note: "Équivalence masse-energie (notion Noyaux, masse et énergie), conversion par 1u = 931,5 MeV/c2."
+            note: "Équivalence masse-énergie (notion Noyaux, masse et énergie), conversion par 1u = 931,5 MeV/c2."
       - id: q4
-        part: "2 — Datation par le carbone 14"
         stem: |-
-          **2-** (1 pt) Les archéologues ont trouvé une statue en bois d'activité $135\ \text{Bq}$. Sachant que l'activité d'un morceau de bois récent, de même masse et de même nature que bois de la statue, est $165\ \text{Bq}$. *(« que bois » tel qu'imprimé — article manquant, défaut du sujet officiel, sans incidence.)* Déterminer, en années, l'âge approximatif de la statue en bois.
+          **2- Datation par le carbone 14 :** (1 pt)
+
+          Les archéologues ont trouvé une statue en bois d'activité $135\ \text{Bq}$. Sachant que l'activité d'un morceau de bois récent, de même masse et de même nature que bois de la statue, est $165\ \text{Bq}$. Déterminer, en années, l'âge approximatif de la statue en bois.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. C'est le principe de la datation du chapitre 6, mot pour mot : le bois récent, de même masse et de même nature, donne l'activité $a_0 = 165\ \text{Bq}$ qu'avait la statue de son vivant ; depuis la mort de l'arbre, l'activité décroît selon $a(t) = a_0\,e^{-\lambda t}$ (chapitre 5), et elle vaut aujourd'hui $a = 135\ \text{Bq}$. On inverse la loi pour extraire $t$, avec $\lambda = \dfrac{\ln 2}{t_{1/2}}$ (chapitre 5) :
 
@@ -2379,11 +2427,11 @@ entries:
           **Le piège nommé de cette question.** Ne pas inverser le rapport : c'est $a_0/a = 165/135 > 1$ qui va dans le logarithme (l'activité a DIMINUÉ depuis la mort, donc le rapport référence-sur-mesure est plus grand que $1$ et le temps sort positif). Écrire $135/165$ donnerait un âge négatif — un signal d'alarme, pas une convention.
         steps:
           - math: 't = \frac{t_{1/2}}{\ln 2}\,\ln\!\left(\frac{a_0}{a}\right) \qquad \frac{a_0}{a} = \frac{165}{135} \approx 1{,}222'
-            note: "Inversion de la loi de décroissance appliquee a l activité (chapitre 6 et 5) ; a0 est l activité du bois RÉCENT."
+            note: "Inversion de la loi de décroissance appliquée à l'activité (chapitres 5 et 6) ; a0 est l'activité du bois RÉCENT."
           - math: 't = \frac{5570}{0{,}6931}\times\ln(1{,}222) = \frac{5570}{0{,}6931}\times0{,}2007'
-            note: "lambda = ln2/t_1/2, avec la demi-vie DONNÉE par l énoncé (5570 ans)."
+            note: "lambda = ln2/t_1/2, avec la demi-vie DONNÉE par l'énoncé (5570 ans)."
           - math: '\boxed{t \approx 1612{,}5\ \text{ans} \approx 1613\ \text{ans}}'
-            note: "Age approximatif de la statue -- concordant avec le corrige non officiel (1 612,5 ans)."
+            note: "Âge approximatif de la statue."
 
   # ── bk-2013-r-x2 — 2013 R, Physique nucléaire : contamination des épinards à l'iode 131 ──
   #
@@ -2440,7 +2488,7 @@ entries:
   # dipole-rl) + 2,75 (bk-2013-r-x3b, rlc-serie) + 5,50 (bk-2013-r-x4,
   # rotation-axe-fixe) = 20,00 exactement.
   - id: bk-2013-r-x2
-    title: "Iode 131 après Fukushima : équation de désintégration, énergie libérée par un noyau, nombre de noyaux initial et durée minimale de décontamination des épinards"
+    title: "Des épinards contaminés par l'iode 131"
     source:
       year: 2013
       session: rattrapage
@@ -2519,25 +2567,31 @@ entries:
     # traduction professorale. Cosmétique : aucune question n'en dépend.
     # Voir docs/sujets/_incoming/pc-2013-r.md, V.7 / V.8.
     intro: |-
-      **Contamination des épinards par l'iode 131 après l'accident de Fukushima (examen national, session de rattrapage 2013 — exercice « Physique nucléaire », 2,50 points).**
+      **Physique nucléaire**
 
-      Les médias ayant couvert la catastrophe nucléaire japonaise de fukushima *(sic, sans majuscule — le sommaire du sujet écrit pourtant « Fukushima »)* le 11 mars 2011, ont déclaré que les taux de contamination radioactive des aliments a *(sic, pour « ont »)* parfois dépassé de 10 fois les taux autorisés. Par exemple l'activité de l'iode 131 dans les épinards a varié entre $6\,100\ \text{Bq}$ et $15\,020\ \text{Bq}$ par kilogramme. Au japon *(sic)*, les épinards sont considérés non contaminés, lorsque leur activité ne dépasse pas $2\,000\ \text{Bq}$ par kilogramme, comme niveau maximal admissible de contamination radioactive.
+      Les médias ayant couvert la catastrophe nucléaire japonaise de fukushima le 11 mars 2011, ont déclaré que les taux de contamination radioactive des aliments a parfois dépassé de 10 fois les taux autorisés. Par exemple l'activité de l'iode 131 dans les épinards a varié entre $6100\ \text{Bq}$ et $15020\ \text{Bq}$ par kilogramme.
+
+      Au japon, les épinards sont considérés non contaminés, lorsque leur activité ne dépasse pas $2000\ \text{Bq}$ par kilogramme, comme niveau maximal admissible de contamination radioactive.
 
       *D'après le site : www.ciirad.org*
 
       Le but de cet exercice est l'étude de la décroissance radioactive d'un échantillon d'épinard contaminé par l'iode 131 radioactif.
 
       **Données :**
+
       - La demi-vie de l'iode 131 : $t_{1/2} = 8\ \text{jours}$ ;
       - $1\ \text{u} = 931{,}5\ \text{MeV.c}^{-2}$ ;
       - $m\left({}^{131}_{54}\text{Xe}\right) = 130{,}8755\ \text{u}$ ;
       - $m\left({}^{131}_{53}\text{I}\right) = 130{,}8770\ \text{u}$ ;
       - $m(e^-) = 0{,}00055\ \text{u}$.
+    note_maison: |-
+      La question 2-2 se lit ainsi : au bout de combien de jours, au moins, l'activité des épinards est-elle redescendue au niveau maximal admissible, $2000\ \text{Bq}$ par kilogramme ?
     questions:
       - id: q1
-        part: "1- Étude du nucléide iode 131"
         stem: |-
-          **1-1-** (0,5 pt) La désintégration d'un noyau d'iode ${}^{131}_{53}\text{I}$ donne naissance à un noyau ${}^{131}_{54}\text{Xe}$. Écrire la l'équation *(sic — mot dupliqué dans le sujet)* modélisant cette désintégration, et préciser son type.
+          **1- Étude du nucléide iode $^{131}_{53}\text{I}$ :**
+
+          **1-1-** (0,5 pt) La désintégration d'un noyau d'iode ${}^{131}_{53}\text{I}$, donne naissance à un noyau ${}^{131}_{54}\text{Xe}$. Écrire la l'équation modélisant cette désintégration, et préciser son type.
         reasoning: |-
           Les deux **lois de conservation de Soddy** (chapitre 3) suffisent, et elles se posent avant de nommer quoi que ce soit :
 
@@ -2550,10 +2604,10 @@ entries:
 
           **Le contrôle de vraisemblance, à faire dans l'autre sens** (chapitre 2). Le noyau père a $Z = 53$ protons et $131 - 53 = 78$ neutrons : un rapport $N/Z \approx 1{,}47$, trop riche en neutrons pour un noyau de cette taille. C'est exactement la situation qui déclenche une désintégration $\beta^-$ : à l'intérieur du noyau, un **neutron se transforme en proton** avec émission d'un électron. Le $Z$ augmente d'une unité ($53 \to 54$), le $A$ ne bouge pas — ce que l'énoncé annonçait, et que les deux lois viennent de confirmer.
 
-          **Le piège de cette question.** Écrire $Z_P = +1$ en soustrayant dans le mauvais sens et conclure « $\beta^+$ ». Le signe se lit sur la loi de conservation, pas sur l'intuition : le fils a **plus** de charge que le père, donc la particule emportée est **négative**. *(C'est précisément l'erreur d'arithmétique que commet le corrigé arabe de ce sujet — il écrit « donc $Z = 1$ » avant de conclure correctement $\beta^-$ : la conclusion est juste, la déduction écrite ne l'est pas.)*
+          **Le piège de cette question.** Écrire $Z_P = +1$ en soustrayant dans le mauvais sens et conclure « $\beta^+$ ». Le signe se lit sur la loi de conservation, pas sur l'intuition : le fils a **plus** de charge que le père, donc la particule emportée est **négative**.
       - id: q2
         stem: |-
-          **1-2-** (0,75 pt) Calculer en MeV, l'énergie libérée par la désintergation *(sic, pour « désintégration »)* d'un noyau d'iode 131.
+          **1-2-** (0,75 pt) Calculer en MeV, l'énergie libérée par la désintergation d'un noyau d'iode 131.
         reasoning: |-
           **Un outil emprunté à une autre notion.** Le défaut de masse et son équivalent énergétique sont l'outil central de « Noyaux, masse et énergie ». La démonstration est refaite ici en entier, pour que cette question se suffise à elle-même.
 
@@ -2572,21 +2626,22 @@ entries:
           **Le piège de cette question, et il coûte cher.** Oublier $m(e^-)$ et calculer seulement $130{,}8770 - 130{,}8755 = 1{,}5\times10^{-3}\ \text{u}$, ce qui donnerait $1{,}40\ \text{MeV}$ — soit $58\ \%$ de trop. La masse de l'électron est petite, mais elle est du même ordre que le défaut de masse lui-même : ici elle en représente plus du tiers. On ne la néglige jamais dans un bilan $\beta$.
         steps:
           - math: '{}^{131}_{53}\text{I} \longrightarrow {}^{131}_{54}\text{Xe} + {}^{\ 0}_{-1}e'
-            note: "Équation établie a la question 1-1 : le bilan de masse porte sur trois termes, pas deux."
+            note: "Équation établie à la question 1-1 : le bilan de masse porte sur trois termes, pas deux."
           - math: '|\Delta m| = m\left({}^{131}_{53}\text{I}\right) - m\left({}^{131}_{54}\text{Xe}\right) - m(e^-)'
-            note: "Masses nucléaires : l'électron emis compte, il ne doit jamais être oublie."
+            note: "Masses nucléaires : l'électron émis compte, il ne doit jamais être oublié."
           - math: '|\Delta m| = 130{,}8770 - 130{,}8755 - 0{,}00055 = 9{,}5\times10^{-4}\ \text{u}'
             note: "Défaut de masse, en unités de masse atomique."
           - math: 'E = |\Delta m|\,c^2 = 9{,}5\times10^{-4}\times 931{,}5'
             note: "Conversion directe par la donnée 1 u = 931,5 MeV par c au carré."
           - math: '\boxed{E \approx 0{,}885\ \text{MeV}}'
-            note: "Valeur attendue : 0,8849 MeV."
+            note: "Arrondi de 0,8849 MeV."
       - id: q3
-        part: "2- Étude d'un échantillon d'épinard contaminé par de l'iode 131"
         stem: |-
-          **2-1-** (0,5 pt) La mesure de l'activité d'un échantillon d'épinard, pris d'une prairie proche du lieu de l'accident nucléaire, a donné la valeur $8\,000\ \text{Bq}$ par kilogramme, à un instant considéré comme origine des temps. *(L'arabe écrit « une exploitation agricole », le document officiel français « une prairie » — écart cosmétique, déclaré.)*
+          **2- Étude d'un échantillon d'épinard contaminé par de l'iode 131 :**
 
-          Calculer le nombre $N_0$ de noyaux d'iode 131 radioactifs se trouvant dans l'échantillon d'épinard étudié à l'origine des temps.
+          La mesure de l'activité d'un échantillon d'épinard, pris d'une prairie proche du lieu de l'accident nucléaire, a donné la valeur $8000\ \text{Bq}$ par kilogramme, à un instant considéré comme origine des temps.
+
+          **2-1-** (0,5 pt) Calculer le nombre $N_0$ de noyaux d'iode 131 radioactifs se trouvant dans l'échantillon d'épinard étudié à l'origine des temps.
         reasoning: |-
           **La relation qui fait tout le travail** (chapitre 5) : l'activité d'un échantillon est proportionnelle au nombre de noyaux encore présents,
 
@@ -2609,16 +2664,14 @@ entries:
           - math: '\lambda = \frac{\ln 2}{t_{1/2}} = \frac{0{,}693}{691200} \approx 1{,}00\times10^{-6}\ \text{s}^{-1}'
             note: "Constante radioactive de l'iode 131, en inverse de seconde."
           - math: 'a_0 = \lambda\,N_0 \implies N_0 = \frac{a_0}{\lambda} = \frac{a_0\,t_{1/2}}{\ln 2}'
-            note: "Relation activite-nombre de noyaux (chapitre 5), inversee."
+            note: "Relation activité-nombre de noyaux (chapitre 5), inversée."
           - math: 'N_0 = \frac{8000\times 691200}{0{,}693}'
             note: "Application numérique, toutes grandeurs en unités SI."
           - math: '\boxed{N_0 \approx 7{,}98\times10^{9}\ \text{noyaux} \approx 8\times10^{9}}'
             note: "Valeur attendue : 7,978 x 10^9 noyaux."
       - id: q4
         stem: |-
-          **2-2-** (0,75 pt) Déterminer, en jours, la plus petite durée nécessaires *(sic, pour « nécessaire »)* pour la décontamination des épinards par l'iode 131.
-
-          *La consigne est reproduite telle qu'imprimée. Elle est maladroite : « par l'iode 131 » se rattache grammaticalement à « décontamination » et se lirait comme si l'iode décontaminait. L'original arabe dit le sens visé sans ambiguïté — « la plus petite durée nécessaire pour que l'échantillon d'épinards étudié **devienne non contaminé** par l'iode 131 », c'est-à-dire pour que son activité redescende au niveau maximal admissible.*
+          **2-2-** (0,75 pt) Déterminer, en jours, la plus petite durée nécessaires pour la décontamination des épinards par l'iode 131.
         reasoning: |-
           **Traduire la question en inégalité, d'abord.** L'énoncé a donné le seuil dans son chapeau : les épinards sont considérés non contaminés lorsque leur activité **ne dépasse pas** $2\,000\ \text{Bq}$ par kilogramme. On cherche donc le plus petit $t$ tel que
 
@@ -2643,9 +2696,9 @@ entries:
           **Le piège de cette question.** Répondre « $8$ jours » en confondant demi-vie et durée de décontamination : une demi-vie ramènerait l'activité à $4\,000\ \text{Bq}$, encore le double du seuil admissible. Le seuil est fixé par l'énoncé, pas par la demi-vie.
         steps:
           - math: 'a(t) = a_0\,e^{-\lambda t} \le 2000\ \text{Bq} \qquad a_0 = 8000\ \text{Bq}'
-            note: "Mise en inéquation : le seuil de non-contamination est donne par le chapeau de l'énoncé."
+            note: "Mise en inéquation : le seuil de non-contamination est donné par le chapeau de l'énoncé."
           - math: '\frac{a_0}{a} = \frac{8000}{2000} = 4 = 2^2'
-            note: "Le rapport est une puissance de 2 : le sujet a prepare le raccourci."
+            note: "Le rapport est une puissance de 2 : le sujet a prépare le raccourci."
           - math: 'e^{-\lambda t} \le \frac{1}{4} \implies \lambda t \ge \ln 4 = 2\ln 2 \implies t \ge 2\,t_{1/2}'
             note: "Chaque demi-vie divise l'activité par deux ; il en faut donc exactement deux."
           - math: '\boxed{t_{min} = 2\times 8 = 16\ \text{jours}}'

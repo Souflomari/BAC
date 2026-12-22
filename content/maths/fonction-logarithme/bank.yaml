@@ -3251,7 +3251,7 @@ entries:
         steps:
           - math: 'F(x) = \frac13 f(x), \qquad F(\alpha) = \frac13 f(\alpha) = \frac13(3\alpha) = \alpha \quad (\text{question 1\,: } f(\alpha)=3\alpha)'
             note: "Alpha est le point fixe de F : c'est ce qui relie la question 1 à celle-ci."
-          - math: '\exists\, c \text{ entre } u_n \text{ et } \alpha \ (c>0), \quad F(u_n)-F(\alpha) = F''(c)(u_n-\alpha) \quad (\text{TAF, F continue sur le ferme, dérivable sur l ouvert})'
+          - math: '\exists\, c \text{ entre } u_n \text{ et } \alpha \ (c>0), \quad F(u_n)-F(\alpha) = F''(c)(u_n-\alpha) \quad (\text{TAF, F continue sur le fermé, dérivable sur l’ouvert})'
             note: "Théorème des accroissements finis, hors socle de cette leçon (domaine dérivabilité), énoncé et appliqué ici."
           - math: '-\frac32 < f''(c) < 0 \ (\text{question 4-b, car } c>0) \ \Longrightarrow\ |F''(c)| = \frac13|f''(c)| < \frac12'
             note: "Borne sur f' réutilisée de la question 4-b, divisée par 3."
@@ -3893,7 +3893,7 @@ entries:
             note: "Préalable : a_n reste dans le domaine [1, plus infini[ de f pour tout n."
           - math: '\varphi(x)=1+f(x), \qquad \varphi(a) = 1+f(a) = a \quad (\text{question 7\,: } f(a)=a-1)'
             note: "a est le point fixe de phi : c'est ce qui relie la question 7 à celle-ci."
-          - math: '\exists\, c \text{ entre } a_n \text{ et } a\ (c\ge1),\quad a_{n+1}-a = \varphi(a_n)-\varphi(a) = f''(c)(a_n-a) \quad (\text{TAF, déjà énoncé a la question 3-b})'
+          - math: '\exists\, c \text{ entre } a_n \text{ et } a\ (c\ge1),\quad a_{n+1}-a = \varphi(a_n)-\varphi(a) = f''(c)(a_n-a) \quad (\text{TAF, déjà énoncé à la question 3-b})'
             note: "Réutilisation du théorème des accroissements finis, hors socle de cette leçon."
           - math: '-\dfrac12\le f''(c)\le0 \ (\text{question 5-d, car } c>1) \implies |f''(c)|\le\dfrac12'
             note: "Borne sur f' réutilisée de la question 5-d."
@@ -4807,7 +4807,7 @@ entries:
 
           **Le piège nommé de cette question.** Chercher $\ell \ge S_n$ pour un $n$ arbitraire, ou tenter de calculer $\ell$ exactement : la question ne demande qu'un encadrement, obtenu en choisissant le premier terme utile de la suite croissante ($S_1$, le seul dont la valeur est calculable explicitement à ce stade).
         steps:
-          - math: 'S_n \le \dfrac12 \ \forall n \implies \ell \le \dfrac12 \quad (\text{passage a la limite, question 1-b})'
+          - math: 'S_n \le \dfrac12 \ \forall n \implies \ell \le \dfrac12 \quad (\text{passage à la limite, question 1-b})'
             note: "Borne supérieure, par passage à la limite dans l'encadrement déjà établi."
           - math: '(S_n) \text{ croissante} \implies \ell \ge S_n \ \forall n, \text{ en particulier } \ell \ge S_1 \quad (\text{question 2-a})'
             note: "Une suite croissante est majorée par sa limite en chaque terme."

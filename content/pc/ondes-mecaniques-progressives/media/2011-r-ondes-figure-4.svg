@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 214" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 4 : amplitude des raies en fonction du temps t, en secondes. Une raie verticale P1 est placée à l’abscisse 1 et une raie P2, moins haute, à l’abscisse 2,2.">
+  <!--
+    Sujet 2011 R, Les ondes, figure 4 (upload-70317, page 4). Abscisses à l'échelle, comme sur le scan (1 et 2,2) ;
+    hauteurs relevées au pixel : P2 vaut 0,7 fois P1.
+  -->
+  <path d="M50 150L430.4 150" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M436 150L428 146.5L428 153.5z" fill="var(--figure-ink)"/>
+  <path d="M50 150L50 23.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M50 18L46.5 26L53.5 26z" fill="var(--figure-ink)"/>
+  <text x="58" y="28" fill="var(--figure-ink)" font-size="13">Amplitude</text>
+  <text x="58" y="44" fill="var(--figure-ink)" font-size="13">des raies</text>
+  <text x="40" y="164" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="436" y="140" fill="var(--figure-ink)" font-size="13" text-anchor="middle">t (s)</text>
+  <path d="M180 150L180 63.6" stroke="var(--figure-accent)" stroke-width="2.4" fill="none"/>
+  <path d="M180 58L176.5 66L183.5 66z" fill="var(--figure-accent)"/>
+  <text x="171" y="72" fill="var(--figure-ink)" font-size="13" text-anchor="end">P<tspan font-size="9.5" dy="3">1</tspan></text>
+  <text x="180" y="168" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <path d="M336 150L336 91.6" stroke="var(--figure-accent)" stroke-width="2.4" fill="none"/>
+  <path d="M336 86L332.5 94L339.5 94z" fill="var(--figure-accent)"/>
+  <text x="327" y="100" fill="var(--figure-ink)" font-size="13" text-anchor="end">P<tspan font-size="9.5" dy="3">2</tspan></text>
+  <text x="336" y="168" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2,2</text>
+  <text x="244" y="202" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 4</text>
+</svg>

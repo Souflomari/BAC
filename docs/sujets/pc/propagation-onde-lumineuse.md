@@ -56,10 +56,10 @@ la figure 3 donne les variations de $L$ en fonction de $D$ : $L = f(D)$.
 1. (0,5) Établir l'expression de $L$ en fonction de $\lambda$, $a$ et $D$
    ($\theta$ étant petit, on prend $\tan\theta \approx \theta$).
 2. (0,5) En exploitant la courbe $L = f(D)$, montrer que $\lambda = 600\ \text{nm}$.
-3. (0,5) On fixe l'écran à une distance $D_i = 2\ \text{m}$ de la fente, et on
+3. (0,5) On fixe l'écran à une distance $D_1 = 2\ \text{m}$ de la fente, et on
    remplace la fente par un cheveu fin de diamètre $d$. On obtient alors, avec la
    même radiation de longueur d'onde $\lambda$, une tache centrale de largeur
-   $L_i = 3\ \text{cm}$. Déterminer le diamètre $d$ du cheveu.
+   $L_1 = 3\ \text{cm}$. Déterminer le diamètre $d$ du cheveu.
 
 *Figure 1 (schéma) :* source $S$ émettant un faisceau horizontal qui arrive
 perpendiculairement sur la première face d'un prisme $(P)$ triangulaire ; le

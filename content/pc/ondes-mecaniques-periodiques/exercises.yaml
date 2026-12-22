@@ -45,7 +45,9 @@ exercises:
 
       Pour étudier la propagation des ondes mécaniques à la surface de l'eau, on utilise une cuve à ondes. À l'aide d'un vibreur, on crée en un point $S$ de la surface libre de l'eau une onde progressive sinusoïdale de fréquence $N = 20\ \text{Hz}$. Cette onde se propage à partir de $S$ (à l'instant $t = 0$), sans amortissement et sans réflexion.
 
-      La figure de l'énoncé représente une coupe, dans un plan vertical, d'une partie de la surface de l'eau à l'instant de date $t_1$ : un profil sinusoïdal partant de $S$ (à gauche) et s'étendant jusqu'au point $M$ (à droite), où la surface redevient plane — $M$ est le **front de l'onde** à la date $t_1$. Une double flèche horizontale, cotée $1{,}5\ \text{cm}$, est tracée au-dessus de **deux crêtes voisines** du profil (elle sert à la question 2). Entre $S$ et $M$, le profil présente environ **deux arches complètes** du motif sinusoïdal.
+      La figure ci-dessous représente une coupe, dans un plan vertical, d'une partie de la surface de l'eau à l'instant de date $t_1$. Le point $M$ est le **front de l'onde** à cette date.
+
+      [[figure:2019-n-x2-figure]]
     questions:
       - id: q1
         part: "Partie 1 — Caractériser l'onde à la surface de l'eau"

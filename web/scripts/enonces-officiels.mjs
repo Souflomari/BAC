@@ -30,7 +30,7 @@ import yaml from "js-yaml";
 export const FIGURE_RACONTEE = [
   [/^\s*\*{1,2}\s*(?:figure|sch[ée]ma|courbe|graphe|rappel du repère \(figure|description de la (?:courbe|figure))/imu, "paragraphe de description de figure"],
   [/\bfigure\s*\w{0,3}\s*\((?:sch[ée]ma|courbes?|oscillogramme|graphe|dispositif)/iu, "« Figure N (schéma/courbe) »"],
-  [/(?<![\p{L}])(?:[ée]tiquet[ée]e?s?|quadrillage|graduations?|gradu[ée]e?s?|double flèche|en trait plein)(?![\p{L}])/iu, "vocabulaire de description d'un dessin"],
+  [/(?<![\p{L}])(?:[ée]tiquet[ée]e?s?|quadrillage|graduations?|(?<!(?:règle|éprouvette|tube|burette|pipette) )gradu[ée]e?s?|double flèche|en trait plein)(?![\p{L}])/iu, "vocabulaire de description d'un dessin"],
 ];
 
 /** Une note de la maison : ce qu'un sujet officiel n'imprime jamais. */

@@ -64,6 +64,7 @@ const motsMatiere = (id: string) => `${subjectLabel(id)} ${subjectLabelCourt(id)
 const MOTS_LECON: Record<string, string> = {
   tvi: "TVI dichotomie",
   limites: "continuité asymptote",
+  suites: "raisonnement par récurrence arithmétique géométrique",
   derivation: "dérivée tangente extremum",
   reciproque: "TAF accroissements finis racine",
   "ln-fonction": "logarithme",
@@ -185,7 +186,9 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
               const cle = normalise(texte).replace(/^(le |la |les |l')/, "");
               if (vus.has(cle) || !titres.has(l)) return [];
               vus.add(cle);
-              return [{ lecon: l, titre: titres.get(l)!, etape, texte }];
+              // majuscule au début, sauf « pH » et « pKA »
+              const lu = /^p[HK]/.test(texte) ? texte : texte.charAt(0).toUpperCase() + texte.slice(1);
+              return [{ lecon: l, titre: titres.get(l)!, etape, texte: lu }];
             });
           }),
         );
@@ -293,7 +296,7 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
                 onSelect={() => vaEtape(e)}
                 className="palette-item"
               >
-                <span className="min-w-0 shrink-0 first-letter:uppercase">{e.texte}</span>
+                <span className="min-w-0 shrink-0">{e.texte}</span>
                 <span className="ml-auto min-w-0 truncate text-caption text-tertiary">{e.titre}</span>
               </Command.Item>
             ))}

@@ -1790,7 +1790,7 @@ entries:
             note: "Dérivée de la forme proposée."
           - math: 'RC\left(-\frac{U_0}{RC}\,e^{-t/RC}\right) + U_0\,e^{-t/RC} = 0'
             note: "Substitution dans l'équation de la question 1-2 : le RC se simplifie."
-          - math: '\boxed{u_C(t) = U_0\,e^{-t/RC} \ \text{verifie bien l équation, pour tout } U_0}'
+          - math: '\boxed{u_C(t) = U_0\,e^{-t/RC} \ \text{vérifie bien l’équation, pour tout } U_0}'
             note: "U0 est fixée par la condition initiale : U0 = uC(0) = 12 V, lu sur la figure 1."
       - id: q1-3
         stem: |-
@@ -2002,7 +2002,7 @@ entries:
             note: "Expression de la question 2-1, avec E = 25 V et tau = 40 s récoltés à la question 1-4."
           - math: 't_S = 40\times0{,}916 \approx 36{,}7\ \text{s}'
             note: "ln(2,5) est environ 0,916 -- concordant avec le corrigé non officiel (36,65 s)."
-          - math: '\boxed{t_S \approx 36{,}7\ \text{s} < \Delta t = 80\ \text{s} : \text{la lampe s eteint AVANT l arrivée de l habitant}}'
+          - math: '\boxed{t_S \approx 36{,}7\ \text{s} < \Delta t = 80\ \text{s} : \text{la lampe s’éteint AVANT l’arrivée de l’habitant}}'
             note: "La durée d'allumage est inférieure aux 80 s nécessaires : il faut modifier le circuit (question 2-3)."
       - id: q7
         stem: |-

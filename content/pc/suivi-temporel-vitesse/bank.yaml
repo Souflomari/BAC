@@ -645,7 +645,7 @@ entries:
         reasoning: |-
           On applique la MÊME relation qu'à la question précédente, mais cette fois à l'état final, où l'avancement vaut $x_{max}$ et la variation de pression $\Delta P_{max}$. Diviser les deux relations terme à terme fait disparaître le facteur $V/(RT)$ — commun aux deux et jamais donné numériquement dans cet énoncé — et ne laisse plus qu'un rapport entre grandeurs mesurables.
         steps:
-          - math: '\Delta P_{max}\cdot V = x_{max}\cdot R\cdot T \quad \text{(même relation qu a la question 4, a l état final)}'
+          - math: '\Delta P_{max}\cdot V = x_{max}\cdot R\cdot T \quad \text{(même relation qu’à la question 4, à l’état final)}'
             note: "Loi des gaz parfaits appliquée à l'état final, où l'avancement vaut x_max."
           - math: '\frac{x(t)}{x_{max}} = \frac{\Delta P\cdot V/(R\cdot T)}{\Delta P_{max}\cdot V/(R\cdot T)} = \frac{\Delta P}{\Delta P_{max}}'
             note: "Division terme à terme des deux relations (question 4 et ligne précédente) : V/(RT) se simplifie."
@@ -665,7 +665,7 @@ entries:
 
           C'est la MI-HAUTEUR DU PALIER — un point que l'on repère visuellement sans jamais lire le nombre d'hPa qu'il représente : on prend le milieu, en hauteur, entre l'origine et le plateau, et on lit l'abscisse du point de la courbe qui l'atteint. Cette lecture ne dépend que de la FORME de la courbe et de l'axe des temps — le seul des deux axes que l'erreur du sujet ne touche pas.
         steps:
-          - math: 'x(t_{1/2}) = \frac{x_{max}}{2} \iff \Delta P(t_{1/2}) = \frac{\Delta P_{max}}{2} \quad \text{(question 5, rapport insensible a l échelle verticale)}'
+          - math: 'x(t_{1/2}) = \frac{x_{max}}{2} \iff \Delta P(t_{1/2}) = \frac{\Delta P_{max}}{2} \quad \text{(question 5, rapport insensible à l’échelle verticale)}'
             note: "Condition de définition du chapitre 5, traduite en une lecture RELATIVE (mi-hauteur du palier), pas en une valeur absolue de DeltaP."
           - math: '\boxed{t_{1/2} \approx 42\ \text{min}}'
             note: "Lecture graphique : abscisse du point de la figure 1 à mi-hauteur du plateau ; aucune valeur absolue de DeltaP utilisée."

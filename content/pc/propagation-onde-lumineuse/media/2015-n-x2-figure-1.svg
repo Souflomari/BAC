@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 166" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Un laser éclaire un premier récepteur R1, relié par une fibre optique à un second récepteur R2. Chaque récepteur est relié à la masse et à une entrée de l’oscilloscope : entrée 1 pour R1, entrée 2 pour R2.">
+  <!--
+    Sujet 2015 N, Exercice 2, Ondes, figure 1 (page 3). Relevé sur le scan.
+    CODES R LÉGITIMES: R1 et R2 sont les noms des deux récepteurs dans le sujet.
+  -->
+  <rect x="8" y="28" width="78" height="34" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="47" y="50" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Laser</text>
+  <path d="M86 45L146.4 45" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M152 45L144 41.5L144 48.5z" fill="var(--figure-ink)"/>
+  <path d="M168 44H394M168 48H394" stroke="var(--figure-accent)" stroke-width="1.4" fill="none"/>
+  <text x="281" y="34" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Fibre optique</text>
+  <rect x="152" y="28" width="16" height="40" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="160" y="20" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan font-size="9.5" dy="3">1</tspan></text>
+  <path d="M152 68V104M168 68V88H172" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M168 88L186.4 88" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M192 88L184 84.5L184 91.5z" fill="var(--figure-ink)"/>
+  <text x="196" y="93" fill="var(--figure-ink)" font-size="13">Entrée 1</text>
+  <path d="M128 104H176M137 110H167M145 116H159" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <rect x="394" y="28" width="16" height="40" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="402" y="20" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan font-size="9.5" dy="3">2</tspan></text>
+  <path d="M394 68V104M410 68V88H414" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M410 88L428.4 88" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M434 88L426 84.5L426 91.5z" fill="var(--figure-ink)"/>
+  <text x="438" y="93" fill="var(--figure-ink)" font-size="13">Entrée 2</text>
+  <path d="M370 104H418M379 110H409M387 116H401" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <text x="260" y="152" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure 1</text>
+</svg>
