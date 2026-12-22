@@ -276,7 +276,7 @@ entries:
           On calcule donc $d(\Omega,(\Delta))$ avec la formule du chapitre 9 (distance point-droite, via le produit vectoriel), on la compare à $R$, puis, la tangence confirmée, on trouve $D$ en imposant que $\overrightarrow{\Omega D}$ soit orthogonal à la direction de $(\Delta)$ — c'est la caractérisation même du pied de la perpendiculaire, via le produit scalaire (chapitre 3).
         steps:
           - math: '\overrightarrow{\Omega C} = C - \Omega = (-2,\,0,\,0)'
-            note: "Vecteur d'un point de la droite (C) vers le centre Ω."
+            note: "Vecteur du centre Ω vers un point de la droite (C)."
           - math: '\overrightarrow{\Omega C}\wedge \vec{u}_\Delta = \big((0)(1)-(0)(0),\ (0)(1)-(-2)(1),\ (-2)(0)-(0)(1)\big) = (0,\,2,\,0)'
             note: "Produit vectoriel (chapitre 4) entre Ω vers C et le vecteur directeur de Δ, (1,0,1)."
           - math: 'd(\Omega,(\Delta)) = \dfrac{\|(0,2,0)\|}{\|\vec{u}_\Delta\|} = \dfrac{2}{\sqrt2} = \sqrt2'
@@ -295,7 +295,7 @@ entries:
         reasoning: |-
           On calcule le produit scalaire coordonnée par coordonnée (chapitre 3) entre $\overrightarrow{AC}$ et $\vec i+\vec k$ — qui est précisément le vecteur directeur de $(\Delta)$ (question 4-a). Le résultat nul signale que $\overrightarrow{AC}$ est orthogonal à cette direction.
 
-          Or $C$ est un point de $(\Delta)$, et $\overrightarrow{AC}$ va justement de ce point vers $A$. Un vecteur qui part d'un point de la droite et qui est déjà perpendiculaire à sa direction, c'est exactement le segment qui réalise la distance : pas besoin de repasser par la formule du produit vectoriel du chapitre 9, la longueur de $\overrightarrow{AC}$ *est* la distance cherchée.
+          Or $C$ est un point de $(\Delta)$, et $\overrightarrow{AC}$ va justement de $A$ vers ce point. Un vecteur qui joint $A$ à un point de la droite et qui est déjà perpendiculaire à sa direction, c'est exactement le segment qui réalise la distance : pas besoin de repasser par la formule du produit vectoriel du chapitre 9, la longueur de $\overrightarrow{AC}$ *est* la distance cherchée.
         steps:
           - math: '\overrightarrow{AC} = C-A = (-1,\,0,\,1)'
             note: "Rappel de la question 1-a (chapitre 2)."
@@ -304,7 +304,7 @@ entries:
           - math: '\overrightarrow{AC}\cdot \vec{u}_\Delta = 0 \implies \overrightarrow{AC}\perp \vec{u}_\Delta'
             note: "AC est orthogonal à la direction de Δ (question 4-a)."
           - math: 'C\in(\Delta)\ \text{et}\ \overrightarrow{AC}\perp \vec{u}_\Delta \implies d(A,(\Delta)) = AC'
-            note: "AC part d'un point de la droite et est déjà perpendiculaire à sa direction : c'est le segment qui réalise la distance."
+            note: "AC joint A à un point de la droite et est déjà perpendiculaire à sa direction : c'est le segment qui réalise la distance."
           - math: 'AC = \sqrt{(-1)^2+0^2+1^2} = \sqrt2'
             note: "Norme du vecteur AC (chapitre 2) : c'est la distance cherchée."
 

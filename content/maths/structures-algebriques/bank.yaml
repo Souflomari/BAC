@@ -962,7 +962,7 @@ entries:
         stem: |-
           **(0,5 pt)** Montrer que $(\mathbb{C}\times\mathbb{C}^*,\ T)$ est un groupe non commutatif.
         reasoning: |-
-          On coche les quatre axiomes du chapitre 4, sur $\mathbb{C}\times\mathbb{C}^*$ tout entier cette fois, en réutilisant ce qui précède. Loi interne : pour $(a,b),(c,d)$ avec $b,d$ non nuls, $bd$ reste non nul (produit de deux complexes non nuls) et $a\bar{d}+c$ reste un complexe — le résultat reste dans $\mathbb{C}\times\mathbb{C}^*$. Associativité : question 3. Neutre : $(0,1)$, question 4. Symétrique de chaque $(a,b)$ : le candidat vérifié à la question 5, dont la seconde composante $\dfrac{1}{b}$ reste non nulle puisque $b\neq0$.
+          On coche les quatre axiomes du chapitre 4, sur $\mathbb{C}\times\mathbb{C}^*$ tout entier cette fois, en réutilisant ce qui précède. Loi interne : pour $(a,b),(c,d)$ avec $b,d$ non nuls, $bd$ reste non nul (produit de deux complexes non nuls) et $a\bar{d}+c$ reste un complexe — le résultat reste dans $\mathbb{C}\times\mathbb{C}^*$. Associativité : question 3. Neutre : $(0,1)$, question 4. Symétrique de chaque $(a,b)$ : le candidat de la question 5, dont la seconde composante $\dfrac{1}{b}$ reste non nulle puisque $b\neq0$. Attention : la question 5 ne le vérifie que d'un côté, et $T$ n'est pas commutative. Il faut donc écrire l'autre côté : $\left(-\dfrac{a}{\bar b},\dfrac1b\right)T\,(a,b) = \left(-\dfrac{a}{\bar b}\,\bar b + a,\ \dfrac1b\,b\right) = (0,1)$.
 
           Les quatre axiomes tiennent : $(\mathbb{C}\times\mathbb{C}^*,T)$ est un groupe. Non commutatif, par la question 2.
         steps:
@@ -971,7 +971,9 @@ entries:
           - math: '\text{Associative (q3), neutre } (0,1) \ (\text{q4})'
             note: "Deux axiomes déjà établis aux questions précédentes."
           - math: '\text{sym}(a,b) = \left(-\dfrac{a}{\bar b},\ \dfrac1b\right) \in \mathbb{C}\times\mathbb{C}^* \quad (\text{q5}, \ b\neq0 \Rightarrow \tfrac1b\neq0)'
-            note: "Le symétrique vérifié à la question 5 reste dans l'ensemble."
+            note: "Le symétrique de la question 5 reste dans l'ensemble."
+          - math: '\left(-\dfrac{a}{\bar b},\ \dfrac1b\right)T\,(a,b) = \left(-\dfrac{a}{\bar b}\,\bar b + a,\ 1\right) = (0,1)'
+            note: "L'autre côté, à vérifier aussi puisque T n'est pas commutative."
           - math: '(\mathbb{C}\times\mathbb{C}^*,\ T) \ \text{est un groupe, non commutatif} \ (\text{q2})'
             note: "Les quatre axiomes sont vérifiés ; la non-commutativité vient de la question 2."
       - id: q7
@@ -1093,7 +1095,7 @@ entries:
 
           Donc $1 \ast 2i = 2 + 0i = 2$.
 
-          **Le piège à éviter.** Croiser les lettres : écrire $y'^5x$ au lieu de $y^5x'$. La loi n'est **pas** symétrique, et c'est tout le sujet — le $y$ élevé à la puissance $5$ est celui du facteur de **gauche**, le $x$ qui l'accompagne celui du facteur de **droite**. La discipline qui protège : décider une fois pour toutes que les lettres sans prime viennent du facteur de gauche, les lettres avec prime du facteur de droite, et ne plus jamais y revenir. Ici, l'erreur ne se verrait même pas (les deux lectures donnent $2$, puisque $0^5 = 0$ des deux côtés) — elle éclatera à la question 1-b.
+          **Le piège à éviter.** Croiser les lettres : écrire $y'^5x$ au lieu de $y^5x'$. La loi n'est **pas** symétrique, et c'est tout le sujet — le $y$ élevé à la puissance $5$ est celui du facteur de **gauche**, le $x$ qui l'accompagne celui du facteur de **droite**. La discipline qui protège : décider une fois pour toutes que les lettres sans prime viennent du facteur de gauche, les lettres avec prime du facteur de droite, et ne plus jamais y revenir. Ici, l'erreur donnerait $xy' + y'^5x = 2 + 2^5 = 34$ au lieu de $2$.
         steps:
           - math: '1 = 1 + 0i \ \Longrightarrow\ x = 1,\ y = 0 \qquad ; \qquad 2i = 0 + 2i \ \Longrightarrow\ x'' = 0,\ y'' = 2'
             note: "Écrire les deux facteurs sous forme algébrique avant d'appliquer la loi."
@@ -1204,7 +1206,7 @@ entries:
 
           **Ce qui échoue exactement, et pourquoi ça éclaire la suite.** La contradiction ci-dessus suffit pour la copie, mais il vaut la peine de voir quel axiome tombe. Le neutre existe pourtant : $z \ast i = (x \times 1 + y^5 \times 0) + i(y \times 1) = x + iy = z$ et $i \ast z = (0 \times y + 1^5 \times x) + i(1 \times y) = x+iy = z$, donc $i$ est bien neutre pour $\ast$ sur $\mathbb{C}$ tout entier. C'est le **quatrième** axiome du chapitre 4 qui tombe : le complexe $1$ n'a aucun symétrique, puisque la question 3-a a montré que $1 \ast (x'+iy') = y'$ est toujours **réel**, donc jamais égal à $i$. Et l'on comprend du même coup le choix de la question 4 : les fautifs sont exactement les complexes de partie imaginaire nulle, que $E$ va écarter.
 
-          **Le piège à éviter.** Répondre « $(\mathbb{C},\ast)$ n'est pas un groupe car $\ast$ n'est pas commutative » (question 1-b). La commutativité **n'est pas** un axiome de groupe : le chapitre 4 en compte quatre, et elle n'y figure pas — elle définit le groupe \astcommutatif\ast au chapitre 6, un cas particulier. La question 4-b construira d'ailleurs un groupe qui n'est pas commutatif, ce qui règle définitivement la confusion.
+          **Le piège à éviter.** Répondre « $(\mathbb{C},\ast)$ n'est pas un groupe car $\ast$ n'est pas commutative » (question 1-b). La commutativité **n'est pas** un axiome de groupe : le chapitre 4 en compte quatre, et elle n'y figure pas — elle définit le groupe *commutatif* au chapitre 6, un cas particulier. La question 4-b construira d'ailleurs un groupe qui n'est pas commutatif, ce qui règle définitivement la confusion.
         steps:
           - math: '\text{Supposons} \ (\mathbb{C},\ast) \ \text{groupe de neutre} \ e \ \Longrightarrow\ \exists s \in \mathbb{C},\ s \ast 1 = e'
             note: "Raisonnement par l'absurde : on suppose l'axiome 4 du chapitre 4 satisfait pour l'élément 1."
@@ -1313,7 +1315,7 @@ entries:
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le décor a changé : la question 4-b vient d'établir que $(E,\ast)$ est un **groupe**, et c'est ce qui autorise enfin le critère du chapitre « Sous-groupe : un groupe caché dans un autre ». Trois conditions, pas quatre — l'associativité de $\ast$ est vraie sur $\mathbb{C}$ tout entier (question 2), donc sur $F$ sans une ligne. C'est mot pour mot l'exemple travaillé du chapitre, avec une loi exotique à la place de l'addition matricielle.
 
-          **L'inclusion préalable.** $F \subset E$ : un élément de $F$ s'écrit $yi = 0 + yi$ avec $0 \in \mathbb{R}$ et $y \in \mathbb{R}^*$, ce qui est précisément la forme des éléments de $E$. Cette ligne, souvent omise, est ce qui donne un sens à la phrase « sous-groupe de $(E,\ast)$ » — le chapitre insiste : on ne peut pas être un groupe \astà l'intérieur\ast d'un ensemble auquel on n'appartient pas.
+          **L'inclusion préalable.** $F \subset E$ : un élément de $F$ s'écrit $yi = 0 + yi$ avec $0 \in \mathbb{R}$ et $y \in \mathbb{R}^*$, ce qui est précisément la forme des éléments de $E$. Cette ligne, souvent omise, est ce qui donne un sens à la phrase « sous-groupe de $(E,\ast)$ » — le chapitre insiste : on ne peut pas être un groupe *à l'intérieur* d'un ensemble auquel on n'appartient pas.
 
           **Condition 1 — le neutre appartient à $F$.** Le neutre de $(E,\ast)$ est $i$ (question 4-b). Or $i = 1 \times i$, avec $1 \in \mathbb{R}^*$ : donc $i \in F$, et $F$ n'est pas vide. ✓
 
@@ -1405,7 +1407,7 @@ entries:
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « En déduire » interdit de repartir des axiomes : tout le travail a été fait, il s'agit de le **transporter**. C'est le chapitre 10 dans sa forme la plus économique — un isomorphisme fait passer une structure d'un ensemble à l'autre sans re-vérification.
 
-          **Le montage, et le détour obligé.** Attention à l'ensemble d'arrivée annoncé par la question 6-b : $(\mathbb{C},\ast)$ **n'est pas un groupe** (question 3-b). On ne peut donc pas invoquer « l'image d'un groupe par un morphisme est un sous-groupe de l'arrivée » — il n'y a pas de groupe à l'arrivée. Le passage se fait par $E$ : la question 6-a a relevé $G \subset E$ (tout élément $x+i$ a pour partie imaginaire $1 \neq 0$), et $(E,\ast)$ **est** un groupe (question 4-b). Le calcul de la question 6-b, qui ne dépend d'aucune propriété de $\mathbb{C}$ hors de la formule de $\ast$, vaut donc tel quel comme morphisme de $(\mathbb{R},+)$ vers $(E,\ast)$.
+          **Le montage, en passant par $E$.** Attention à l'ensemble d'arrivée annoncé par la question 6-b : $(\mathbb{C},\ast)$ **n'est pas un groupe** (question 3-b). On ne peut donc pas dire que $G$ est un sous-groupe de $(\mathbb{C},\ast)$. Le plus sûr est de passer par $E$ : la question 6-a a relevé $G \subset E$ (tout élément $x+i$ a pour partie imaginaire $1 \neq 0$), et $(E,\ast)$ **est** un groupe (question 4-b). Le calcul de la question 6-b, qui ne dépend d'aucune propriété de $\mathbb{C}$ hors de la formule de $\ast$, vaut donc tel quel comme morphisme de $(\mathbb{R},+)$ vers $(E,\ast)$.
 
           Les trois ingrédients du chapitre 10 sont alors en place :
 
@@ -1419,8 +1421,8 @@ entries:
 
           **Le piège à éviter.** Croire que la commutativité de $(G,\ast)$ s'hérite de $(E,\ast)$ comme l'associativité. Elle ne peut pas : $(E,\ast)$ n'est **pas** commutatif (question 4-b). Le chapitre « Sous-groupe » énonce l'héritage dans le seul sens où il est vrai — un sous-groupe d'un groupe commutatif est commutatif — et il ne dit rien du cas présent, où une partie est commutative dans un ambiant qui ne l'est pas. Rien de contradictoire : la non-commutativité de $\ast$ vient de l'exposant $5$ appliqué à des parties imaginaires **différentes**, et sur $G$ elles valent toutes $1$. Le contre-exemple de 4-b, $(1+i)$ et $2i$, ne vit d'ailleurs pas dans $G$ — $2i$ a une partie réelle nulle mais surtout une partie imaginaire $2 \neq 1$. La commutativité de $(G,\ast)$ vient donc de $(\mathbb{R},+)$ par transport, jamais de $(E,\ast)$ par héritage ; à défaut, elle se vérifie en une ligne sur la formule de 6-b, $(x+i)\ast(x'+i) = (x+x')+i$, expression symétrique en $x$ et $x'$.
         steps:
-          - math: '(\mathbb{C},\ast) \ \text{n''est pas un groupe (q3-b)} \ \Longrightarrow\ \text{le transport passe par} \ E'
-            note: "Le détour obligé : on ne transporte pas une structure vers un ensemble sans structure."
+          - math: '(\mathbb{C},\ast) \ \text{n''est pas un groupe (q3-b)} \ \Longrightarrow\ \text{on passe par} \ E'
+            note: "G ne peut pas être un sous-groupe de (C, *), qui n'est pas un groupe ; on le place dans (E, *)."
           - math: 'G \subset E \ (\operatorname{Im}(x+i) = 1 \neq 0) \quad \text{et} \quad (E,\ast) \ \text{groupe} \ (\text{q4-b})'
             note: "L'ambiant qui convient est E, pas C."
           - math: '\varphi \ \text{morphisme} \ (\text{q6-b}), \quad \varphi \ \text{bijective de} \ \mathbb{R} \ \text{sur} \ G \ (\text{q6-a})'

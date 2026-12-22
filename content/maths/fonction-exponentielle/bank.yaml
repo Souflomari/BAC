@@ -2734,7 +2734,7 @@ entries:
         reasoning: |-
           Rien à inventer : on rassemble ce que les questions précédentes ont déjà établi pour chaque courbe, prise séparément.
 
-          **$(C_0)$ — cas $n=0$.** Strictement décroissante sur $\mathbb{R}$ tout entier (question 2-c). Asymptote horizontale $y=0$ en $-\infty$ (question 1-b, avec $n=0$) et asymptote horizontale $y=-2$ en $+\infty$ (question 1-a, avec $n=0$) — la courbe descend d'une asymptote horizontale à l'autre. Passe par $I(0,-1)$ (question 3-a), avec tangente de coefficient directeur $0-\frac12=-\frac12$ en ce point, et c'est son seul point d'inflexion (question 3-b) : convexe pour $x<0$, concave pour $x>0$.
+          **$(C_0)$ — cas $n=0$.** Strictement décroissante sur $\mathbb{R}$ tout entier (question 2-c). Asymptote horizontale $y=0$ en $-\infty$ (question 1-b, avec $n=0$) et asymptote horizontale $y=-2$ en $+\infty$ (question 1-a, avec $n=0$) — la courbe descend d'une asymptote horizontale à l'autre. Passe par $I(0,-1)$ (question 3-a), avec tangente de coefficient directeur $0-\frac12=-\frac12$ en ce point, et c'est son seul point d'inflexion (question 3-b) : concave pour $x<0$, convexe pour $x>0$.
 
           **$(C_2)$ — cas $n=2$.** Strictement croissante sur $\mathbb{R}$ tout entier (question 2-c, cas $n\ge1$). Asymptote oblique $y=2x$ en $-\infty$ (question 1-b) et asymptote oblique $y=2x-2$ en $+\infty$ (question 1-a) — la courbe se glisse entre deux droites parallèles de pente $2$. Passe par le même point $I(0,-1)$ (le point d'inflexion ne dépend pas de $n$, question 3-b), avec tangente de coefficient directeur $2-\frac12=\frac32$ en ce point.
 

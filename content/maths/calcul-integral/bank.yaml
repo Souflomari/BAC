@@ -477,7 +477,7 @@ entries:
 
           C'est aussi, mot pour mot, l'inégalité de la moyenne du chapitre 6 avec $M=1$ et $b-a=1$ : les deux rédactions valent le même point.
 
-          **Le piège à éviter.** Vouloir la valeur exacte. Elle existe — elle vaut $\dfrac{\pi}{8}+\dfrac14 \approx 0{,}643$ — mais elle s'obtient par un changement de variable ou une intégration par parties astucieuse qui **ne sont pas au programme de 2ème Bac**. En te lançant dedans, tu perds dix minutes sur une question à $0{,}25$ point, et tu rates les questions 4 et 5 qui en valent $1{,}75$. Retiens la leçon générale : **quand un énoncé demande $\leq$ et non $=$, il demande une majoration, et le barème te dit à quel point elle a le droit d'être grossière.** Ici $0{,}643 \leq 1$ : la majoration est large, et c'est parfaitement suffisant pour la question 5-a.
+          **Le piège à éviter.** Vouloir la valeur exacte. Elle existe — elle vaut $\dfrac{\pi}{8}+\dfrac14 \approx 0{,}643$ — mais elle demande un changement de variable ou une intégration par parties astucieuse, que l'énoncé ne donne pas. En te lançant dedans, tu perds dix minutes sur une question à $0{,}25$ point, et tu rates les questions 4 et 5 qui en valent $1{,}75$. Retiens la leçon générale : **quand un énoncé demande $\leq$ et non $=$, il demande une majoration, et le barème te dit à quel point elle a le droit d'être grossière.** Ici $0{,}643 \leq 1$ : la majoration est large, et c'est parfaitement suffisant pour la question 5-a.
         steps:
           - math: '(\forall x \in [0,1])\ ;\quad x^2 \geq 0 \ \Longrightarrow\ 1+x^2 \geq 1 \ \Longrightarrow\ \left(1+x^2\right)^{2} \geq 1'
             note: "Les deux membres sont positifs, donc le passage au carré conserve le sens de l'inégalité."

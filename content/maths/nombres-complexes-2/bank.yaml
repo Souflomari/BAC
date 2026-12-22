@@ -683,7 +683,7 @@ entries:
           - math: 'j^2=-1-j \implies p+qj+r(-1-j)=0 \implies (p-r)+j(q-r)=0'
             note: "On substitue j² (identité 1+j+j²=0)."
           - math: '\dfrac{p-r}{q-r} = -j'
-            note: "On isole le rapport (Q ≠ R, sinon deux des trois milieux coïncident, ce que la question précédente exclut par construction)."
+            note: "On isole le rapport (Q ≠ R : avec les expressions de la question précédente, q − r = m(j²+j−2)/2 = −3m/2, non nul)."
           - math: '-j = -\left(-\tfrac12+\tfrac{\sqrt3}{2}i\right) = \tfrac12-\tfrac{\sqrt3}{2}i = e^{-i\pi/3}'
             note: "Forme exponentielle de −j : module 1, argument −π/3."
           - math: '\left|\dfrac{p-r}{q-r}\right|=1 \ \text{et}\ \arg\!\left(\dfrac{p-r}{q-r}\right) = -\dfrac{\pi}{3}\ [2\pi] \implies PQR\ \text{équilatéral}'
@@ -1109,7 +1109,7 @@ entries:
 
           (la dernière équivalence est licite parce que $k \neq 1$, donc $2(k-1) \neq 0$). Et $-2$ appartient bien à $\mathbb{R}^*-\{1\}$. Contrôle : pour $k=-2$, $R = \dfrac{3(-2)-4}{2(-3)} = \dfrac{-10}{-6} = \dfrac{5}{3}$, réel comme attendu.
 
-          **Le piège à éviter.** Écrire « $R$ réel donc les quatre points sont cocycliques » et s'arrêter là. Le critère de l'angle inscrit ne donne jamais la cocyclicité seule : il donne **cocycliques *ou* alignés**. Le cas d'alignement doit être explicitement tué, sinon le « si et seulement si » demandé n'est pas démontré. Ici il l'est en une ligne — mais c'est une ligne qui vaut des points, et le correcteur la cherche. Second piège, plus discret : ne « simplifie » pas $\dfrac{k+2}{2(k-1)} = 0$ en $k+2=0$ sans avoir dit pourquoi le dénominateur ne s'annule pas ; c'est l'hypothèse $k \neq 1$ de l'énoncé qui sert ici, et elle ne sert qu'ici.
+          **Le piège à éviter.** Écrire « $R$ réel donc les quatre points sont cocycliques » et s'arrêter là. Le critère de l'angle inscrit ne donne jamais la cocyclicité seule : il donne **cocycliques *ou* alignés**. Le cas d'alignement doit être explicitement tué, sinon le « si et seulement si » demandé n'est pas démontré. Ici il l'est en une ligne — mais c'est une ligne qui vaut des points, et le correcteur la cherche. Second piège, plus discret : ne « simplifie » pas $\dfrac{k+2}{2(k-1)} = 0$ en $k+2=0$ sans avoir dit pourquoi le dénominateur ne s'annule pas ; c'est l'hypothèse $k \neq 1$ de l'énoncé qui sert ici.
         steps:
           - math: 'R = \dfrac{z_4-z_2}{z_4-z_1}\times\dfrac{z_3-z_1}{z_3-z_2} = \left.\dfrac{z_4-z_2}{z_4-z_1}\middle/\dfrac{z_3-z_2}{z_3-z_1}\right.'
             note: "Le produit donné est le QUOTIENT de deux rapports du chapitre 7, pris aux sommets M4 et M3."
@@ -1242,8 +1242,8 @@ entries:
             note: "Même geste pour q."
           - math: 'i(q-d) = i\dfrac{(a-b)+i(c-a)}{2} = \dfrac{i(a-b)-(c-a)}{2} = \dfrac{(a-c)+i(a-b)}{2} = p-d'
             note: "On vérifie que p−d = i(q−d) : le numérateur et i fois le dénominateur coïncident terme à terme."
-          - math: '\dfrac{p-d}{q-d} = i \qquad (q\neq d,\ \text{sans quoi}\ D=Q)'
-            note: "Rapport constant, indépendant de a, b, c."
+          - math: '\dfrac{p-d}{q-d} = i \qquad (\text{pour}\ q\neq d)'
+            note: "Rapport constant, indépendant de a, b, c. Le sujet suppose q ≠ d : il ne le dit pas, mais si b − a = i(c − a), les points P, Q et D sont confondus et le rapport n'existe pas."
       - id: q2c
         stem: |-
           **(0,5 pt)** En déduire la nature du triangle $PDQ$
@@ -2100,7 +2100,7 @@ entries:
 
           On calcule ce rapport à partir de l'inverse de celui de la question 2-a) : $\dfrac{z_1-m}{z_2-m} = \dfrac{1}{i}\cdot\dfrac{m-i}{m-1} = -i\,\dfrac{m-i}{m-1}$. Ce produit est imaginaire pur exactement quand $\dfrac{m-i}{m-1}$ est **réel** — et $\dfrac{m-i}{m-1}=\dfrac{i-m}{1-m}$ est, par le chapitre 7, le rapport qui code l'alignement de $M$, $B$ et $A$. Donc : $\Omega,M,M_1,M_2$ cocycliques $\iff$ $M,A,B$ alignés $\iff$ $M\in(AB)$.
 
-          Reste un cas dégénéré à exclure : si $M=\Omega$, il n'y a plus que trois points distincts, pas quatre points cocycliques. Or $\Omega=\dfrac{1+i}{2}$ est justement le milieu de $[AB]$, donc un point de la droite $(AB)$ : il faut l'exclure. L'ensemble cherché est donc la droite $(AB)$ privée du point $\Omega$ (et, comme partout dans cette partie, du domaine déjà restreint $m\notin\{0,1,i\}$, deux points déjà situés sur cette droite).
+          Reste un cas dégénéré à exclure : si $M=\Omega$, il n'y a plus que trois points distincts, pas quatre points cocycliques. Or $\Omega=\dfrac{1+i}{2}$ est justement le milieu de $[AB]$, donc un point de la droite $(AB)$ : il faut l'exclure. De même pour $A$ et $B$, déjà exclus par l'énoncé ($m\neq1$ et $m\neq i$) : en ces points, $M$ est confondu avec $M_1$ ou $M_2$. L'ensemble cherché est donc la droite $(AB)$ privée des trois points $A$, $B$ et $\Omega$.
         steps:
           - math: '\dfrac{z_1-\omega}{z_2-\omega} = i\quad(\text{rotation de la question 1-b, chapitre 7}) \implies \Omega M_1=\Omega M_2\ \text{et}\ \widehat{M_1\Omega M_2}=\dfrac{\pi}{2}\ \text{pour tout}\ m'
             note: "Ceci vaut pour tout m du domaine : Omega est toujours sur le cercle de diamètre [M1M2] (Thalès)."
@@ -2108,7 +2108,7 @@ entries:
             note: "Inverse du rapport de la question 2-a."
           - math: '\dfrac{z_1-m}{z_2-m}\in i\mathbb{R} \iff \dfrac{m-i}{m-1}\in\mathbb{R} \iff M,\,A,\,B\ \text{alignés (chapitre 7)}'
             note: "M voit [M1M2] sous un angle droit exactement quand M, A, B sont alignés."
-          - math: 'M=\Omega \implies m=\dfrac{1+i}{2}\ (\text{milieu de}\ [AB],\ \text{sur}\ (AB)) \implies \text{a exclure (seulement 3 points distincts)}'
+          - math: 'M=\Omega \implies m=\dfrac{1+i}{2}\ (\text{milieu de}\ [AB],\ \text{sur}\ (AB)) \implies \text{à exclure (seulement 3 points distincts)}'
             note: "Cas dégénéré à retirer de la droite."
-          - math: '\text{Ensemble cherche\,: la droite}\ (AB)\ \text{privee du point}\ \Omega'
-            note: "Omega, M, M1, M2 cocycliques exactement quand M est sur la droite (AB), privé du point Omega."
+          - math: '\text{Ensemble cherché\,: la droite}\ (AB)\ \text{privée de}\ A,\ B\ \text{et}\ \Omega'
+            note: "A et B sont déjà exclus par l'énoncé (m ≠ 1 et m ≠ i) ; Omega l'est par le cas dégénéré."
