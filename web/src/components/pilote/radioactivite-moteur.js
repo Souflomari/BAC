@@ -30,6 +30,7 @@
  * calcul, ou d'une donnée sourcée (radioactivite-outils.js).
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./radioactivite-autrement";
 import { lireNombre, proche } from "./exercices/nombre";
 import {
   NB, fr, ent, sig3, sciH, sciF, TN, TS, nucT, outilsScene, mulberry32, tirerDes, serie,
@@ -630,7 +631,7 @@ const CTL={
 const surSaut=e=>{const b=e.target.closest&&e.target.closest('[data-aller]');if(!b||!root.contains(b))return;const i=STEPS.findIndex(s=>s.cle===b.dataset.aller);if(i>=0){e.preventDefault();ctx.aller(i);}};
 root.addEventListener('click',surSaut);
 
-return {BEATS,STEPS,CTL,mots,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,
   reset(){S.kmax=0;S.n0ok=false;S.n0vu=false;S.n0val='';S.n0essais=0;},
   plain:s=>s.replace(/\u2063(\d+)\u2063[^\u2063]*\u2063([A-Za-z]+)/g,(m,A,X)=>A==='0'?X:`${X} ${A}`).replace(/λ/g,' lambda ').replace(/τ/g,' tau ').replace(/ ?%/g,' pour cent').replace(/\bln\b/g,'l n').replace(/N₀/g,'N zéro').replace(/β/g,'bêta ').replace(/γ/g,'gamma ').replace(/α/g,'alpha '),
   // la touche L lance les dés, sur les étapes à geste

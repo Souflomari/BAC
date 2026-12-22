@@ -1,0 +1,23 @@
+/* « Explique-moi autrement » : par clé de question, la même idée par un autre chemin. Règles d'écriture : docs/refonte/08-kit-de-lecon.md. */
+export const AUTREMENT = {
+  "sav-test": "L’onde avance de 2,0 mètres chaque seconde. Le ruban est à moins de 2 mètres : il faut donc moins d’une seconde. Quelle part de 2,0 m représentent 0,60 m ? C’est la même part d’une seconde.",
+  "motif": "Pense à un bus. Pour savoir tous les combien il passe, tu comptes d’une arrivée à l’arrivée suivante, pas le temps qu’il reste à l’arrêt. Repère le début d’une bosse, puis le début de la bosse d’après.",
+  "sinus": "Un refrain est périodique, même si sa mélodie n’est pas ronde et douce. Pose une feuille sur le dessin, décalque un morceau, puis fais glisser la feuille. Pour quelles mains retombe-t-elle exactement sur le dessin ?",
+  "frequence": "Un robinet goutte toutes les demi-secondes. Combien de gouttes en une seconde ? C’est exactement ce que compte la fréquence. Pense à lire T en secondes avant de compter.",
+  "photo-periodique": "Pense à un papier peint. La largeur du motif, c’est la distance d’une fleur à la même fleur d’après. Pose un doigt sur un sommet de la corde, l’autre sur le sommet suivant, et lis l’écart.",
+  "lambda-vt": "Une voiture roule à la vitesse v pendant une durée T. Quelle distance parcourt-elle ? Remplace la voiture par une crête : pendant une période, elle avance d’une longueur d’onde.",
+  "rappel": "La main bat 2 fois par seconde : une crête part toutes les demi-secondes. Avant que la suivante parte, la première a eu une demi-seconde pour avancer, à la nouvelle vitesse. Où est-elle ?",
+  "retard-T": "Prends un pas long comme une longueur d’onde. Un pas dure une période. Combien de pas fais-tu pour aller de S à M ? Compte aussi les morceaux de pas.",
+  "phase-q": "Deux enfants sur deux balançoires. Avec un tour complet de décalage, ils sont en haut ensemble. Avec un demi-tour, l’un est en haut quand l’autre est en bas. Découpe 3,0 m en longueurs d’onde : que reste-t-il à la fin ?",
+  "cuve": "Une clôture : tu mesures du premier au dernier poteau, puis tu partages par le nombre de trous, pas par le nombre de poteaux. Ensuite seulement, regarde l’échelle : le dessin est plus petit que la vraie cuve.",
+  "montage-us": "Tu veux savoir jusqu’où porte la lumière d’une lampe. Tu ne restes pas planté devant : tu te promènes tout autour, à la même distance, et tu regardes à chaque endroit. Où places-tu donc le récepteur ?",
+  "doc-diffraction": "Pense à une foule devant une porte. Une porte large la laisse passer tout droit. Une porte très étroite l’oblige à s’étaler dès la sortie. Sur le document, repère le profil le plus étalé : de quelle largeur de porte vient-il ?",
+  "dispersif": "Deux coureurs sur la même piste. Pour chacun, multiplie la longueur du pas par le nombre de pas par seconde : tu obtiens sa vitesse. Fais-le pour les deux réglages, puis compare les deux vitesses.",
+  "bac": "La flèche du dessin va d’une crête à une autre, mais pas forcément à la suivante. Fais comme pour des marches d’escalier : avant de trouver la hauteur d’une marche, que dois-tu savoir ?",
+  "bac2-n": "Pose le doigt sur un sommet de la courbe et lis sa date. Va au sommet suivant, pas au creux, et lis sa date. L’écart est la période. Écris-le en secondes, puis cherche combien de fois il tient dans une seconde.",
+  "bac2-v": "Commence par les unités : écris L en mètres et la durée en secondes, avec tous les zéros. Demande-toi ensuite : combien de mètres l’onde fait-elle en une seconde entière, si elle fait ce petit trajet en un centième de seconde ?",
+  "bac2-l": "Tu connais le chemin fait en 10 ms : c’est la distance L de la question 3. Une période dure 20 ms. Quel chemin l’onde fait-elle donc pendant une période ?",
+  "q1": "Écarte les cinq doigts d’une main. Compte les doigts, puis compte les trous entre les doigts. Une longueur d’onde est un trou, pas un doigt. Refais maintenant le calcul de la copie.",
+  "q2": "Un groupe marche au pas et traverse une porte. À la sortie, les gens partent dans plusieurs directions. Leur rythme a-t-il changé ? La longueur de leur pas ? Compare avec ce que dit la copie.",
+  "q3": "Dans un verre en forme de prisme, le rouge et le violet n’avancent pas à la même vitesse. C’est cela, un milieu dispersif. Relis la définition de la copie, mot par mot, et vois si elle dit la même chose.",
+};

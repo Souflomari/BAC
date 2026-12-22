@@ -18,6 +18,7 @@
  * Écriture des textes : *x* italique, _{…} indice, ^{…} exposant.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./ondes-periodiques-autrement";
 import {
   fr, ent, TN, outilsOnde, V, T1, T2, T3, RALENTI, H, NF,
   SAV, SERRE, MOTIF, FREQ, HERITAGE, PHOTO, CRETE, GLISSE_N, RETARD, PHASE, PHASEQ, STROBO, RAPPEL, CUVE, PAROI, GLISSE_A, MEME,
@@ -652,6 +653,7 @@ return monterLecon(root, (ctx) => {
   };
 
   return {
+    autrement: AUTREMENT,
     BEATS, STEPS, CTL, mots,
     reset() { S.gn = new Set(); S.ga = new Set(); S.gni = null; S.gai = null; },
     plain: (s) => s.replace(/τ/g, " tau ").replace(/λ/g, " lambda ").replace(/→/g, " vers ").replace(/m·s⁻¹/g, " mètres par seconde ").replace(/m\.s⁻¹/g, " mètres par seconde "),
