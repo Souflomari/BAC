@@ -9,7 +9,7 @@ entries:
       year: 2024
       session: normale
       filiere: "SVT"
-      exercise_label: "Exercice 4 — Streptolysine O et anticorps ASLO"
+      exercise_label: "Exercice 4"
     bareme_total: 4
     duration_min: 24
     sourcing:
@@ -82,14 +82,14 @@ entries:
           - le contact avec l'antigène.
           - la présence des LB et LT ensemble.
         reasoning: |-
-          **Décrire** : un lot, une phrase. Dis ce que la souris a reçu, puis ce qu'on voit dans le tube.
+          **Décrire** : un lot, une phrase. Dis ce que la souris a reçu, puis les deux choses qu'on voit dans le tube : la couleur du liquide et l'état des globules rouges.
 
-          | Lot | Lymphocytes présents | Liquide | Anticorps ASLO ? |
-          |:-:|---|---|:-:|
-          | 1 | T et B (les siens) | incolore | oui |
-          | 2 | T seuls | rouge | non |
-          | 3 | B seuls | rouge | non |
-          | 4 | T et B | incolore | oui |
+          | Lot | Lymphocytes présents | Liquide | Globules rouges | Anticorps ASLO ? |
+          |:-:|---|---|---|:-:|
+          | 1 | T et B (les siens) | incolore | intacts | oui |
+          | 2 | T seuls | rouge | lysés | non |
+          | 3 | B seuls | rouge | lysés | non |
+          | 4 | T et B | incolore | intacts | oui |
 
           La dernière colonne vient de la question 1 : liquide incolore = toxine neutralisée = anticorps présents.
 

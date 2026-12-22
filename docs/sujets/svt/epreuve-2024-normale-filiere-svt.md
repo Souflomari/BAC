@@ -26,6 +26,10 @@
 >
 > Durée 3 h, coefficient 7. En tête de la page 1 : « Il est permis d'utiliser la calculatrice non programmable ».
 
+Statut: vérifié — second lecteur, 2026-12-22 : les deux PDF relus par un lecteur neuf, couche texte comparée automatiquement puis 11 pages
+rendues en images (150 à 300 dpi) ; énoncé, corrigé, points et coquilles conformes ; documents comparés aux tracés vectoriels.
+**Corrigé** : neuf molécules libres de streptolysine O (et non dix) sur le document 2 de l'exercice 4.
+
 ---
 
 ## 2024 — session normale — Partie I, blocs II, III et IV *(filière SVT)*
@@ -125,7 +129,7 @@ précipités.** »
 
 *Document 2 (schéma) :* au centre, un globule rouge (« Globule rouge ») dont un petit cadre sur la membrane est agrandi à gauche
 et à droite.
-- *Figure a* : molécules rondes « Streptolysine O » (dix libres) et une autre posée dans le creux du « Récepteur membranaire »,
+- *Figure a* : molécules rondes « Streptolysine O » (neuf libres) et une autre posée dans le creux du « Récepteur membranaire »,
   lui-même planté dans la « Membrane cytoplasmique du globule rouge » (bande pointillée). Puis, de haut en bas : « Lyse du globule
   rouge » → « Libération de l'hémoglobine » → « Liquide rougi ».
 - *Figure b* : trois « Antistreptolysine O (ASLO) » en Y, chacune avec une « Streptolysine O » au bout de chacun de ses deux bras ; le « Récepteur

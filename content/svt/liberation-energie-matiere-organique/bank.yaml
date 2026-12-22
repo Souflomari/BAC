@@ -8,6 +8,8 @@ entries:
   # Chaque question dit où la revoir (`revoir`). `points` : ce que le corrigé donne quand l'énoncé note un bloc.
   - id: bk-2024-n-x0
     title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
     examen_seul: true
     source:
       year: 2024
@@ -88,7 +90,7 @@ entries:
           - Formule habituelle d'un homme : 2n = 46, soit 44 autosomes + XY.
           - Ici : 2n + 1 = 47, soit 44 autosomes + **XXY**.
 
-          Dans le corrigé, « 22 AA » veut dire 22 **paires** d'autosomes, donc 44 autosomes. On vérifie : 44 + 3 = 47.
+          Dans le corrigé, « 22 AA » veut dire 22 **paires** d'autosomes, donc 44 autosomes. On vérifie : 44 + 3 = 47. La ligne à écrire : 2n + 1 = 44 autosomes + XXY = 47.
 
           **À ne pas confondre** avec le syndrome de Turner : un seul X, donc 2n − 1 = 45.
       - id: III-1
@@ -195,7 +197,7 @@ entries:
           Commence par les filaments épais : ce sont eux qui donnent les noms.
 
           - **2** couvre toute la longueur des filaments épais : c'est la **bande sombre**.
-          - **1** va des filaments épais d'un sarcomère à ceux du voisin. Il n'y a là que des filaments fins : c'est la **bande claire**.
+          - **1** va des filaments épais d'un sarcomère à ceux du voisin. (Le voisin de gauche n'est pas dessiné : le dessin s'arrête là où ses filaments épais commencent.) Il n'y a là que des filaments fins : c'est la **bande claire**.
           - **3** est au milieu de la bande sombre, là où les filaments fins ne vont pas : il n'y a que des filaments épais. C'est la **zone H**.
           - **4** montre la ligne en zigzag où s'attachent les filaments fins : c'est la **strie Z**. Un sarcomère va d'une strie Z à la suivante.
 
@@ -207,7 +209,7 @@ entries:
       year: 2024
       session: normale
       filiere: "SVT"
-      exercise_label: "Exercice 1 — Réactions métaboliques aérobies et 2-désoxy-glucose"
+      exercise_label: "Exercice 1"
     bareme_total: 3
     duration_min: 18
     sourcing:

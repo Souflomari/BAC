@@ -10,7 +10,7 @@ entries:
       year: 2024
       session: normale
       filiere: "SVT"
-      exercise_label: "Exercice 3 — Deux caractères héréditaires chez les bovins"
+      exercise_label: "Exercice 3"
     bareme_total: 3
     duration_min: 18
     sourcing:
@@ -56,7 +56,7 @@ entries:
 
           La présence du gène létal entraine la mort des individus homozygotes D//D d'où les proportions 2/3 [D] et 1/3 [d].
         reasoning: |-
-          **Qui est dominant ?** Deux Dexter (pattes courtes) ont des petits aux pattes normales. Les parents portaient donc l'allèle « normal » sans le montrer. Il est **récessif**, et les parents sont **hétérozygotes** : D//d.
+          **Qui est dominant ?** Deux Dexter (pattes courtes) ont des petits aux pattes normales. Les parents portaient donc l'allèle « normal » sans le montrer. Il est donc **récessif** (d). L'allèle « pattes courtes » est **dominant** (D). Les parents sont **hétérozygotes** : D//d.
 
           **Pourquoi « létal » ?** Entre deux hétérozygotes, on attend 3/4 et 1/4. Ici on lit **2/3 et 1/3**. Dès que tu vois 2/3 et 1/3, pense **gène létal** : une des quatre cases a disparu.
 

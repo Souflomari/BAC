@@ -79,7 +79,7 @@
   <path d="M48 -5L48 5" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
   </g>
   <text x="358" y="83" fill="var(--figure-ink)" font-size="13" text-anchor="end">Lymphocytes T</text>
-  <path d="M194 246V307A11 11 0 0 0 216 307V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
+  <path d="M194 246V304Q200.6 300 205 306T216 304V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
   <path d="M194 304Q200.6 300 205 306T216 304V307A11 11 0 0 1 194 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
   <path d="M194 236V307A11 11 0 0 0 216 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
   <ellipse cx="205" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
@@ -123,7 +123,7 @@
   <path d="M48 -5L48 5" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
   </g>
   <text x="536" y="83" fill="var(--figure-ink)" font-size="13" text-anchor="end">Lymphocytes B</text>
-  <path d="M372 246V307A11 11 0 0 0 394 307V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
+  <path d="M372 246V304Q378.6 300 383 306T394 304V246z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
   <path d="M372 304Q378.6 300 383 306T394 304V307A11 11 0 0 1 372 307z" fill="var(--figure-ink)" fill-opacity=".65"/>
   <path d="M372 236V307A11 11 0 0 0 394 307V236" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
   <ellipse cx="383" cy="236" rx="11" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>

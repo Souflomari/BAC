@@ -797,7 +797,7 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
               Le sujet
             </h2>
             <p className="mt-2 text-body-sm text-secondary">
-              {epreuve.restitution && "La partie I et "}
+              {epreuve.restitution && "Documents redessinés d’après le sujet officiel. La partie I et "}
               {epreuve.nbExercices} exercice{epreuve.nbExercices > 1 ? "s" : ""} à traiter
               dans l’ordre de ton choix. La largeur de chaque bloc suit son barème.
             </p>

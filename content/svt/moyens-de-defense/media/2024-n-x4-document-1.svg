@@ -35,7 +35,7 @@
   <path d="M230 212L234.6 201.5L223.6 202.5z" fill="var(--figure-ink)"/>
   <path d="M380 166C380 205 314 168 310.8 203" stroke="var(--figure-ink)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
   <path d="M310 212L316.4 202.5L305.4 201.5z" fill="var(--figure-ink)"/>
-  <path d="M214 236V310A16 16 0 0 0 246 310V236z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
+  <path d="M214 236V307Q223.6 303 230 309T246 307V236z" fill="var(--figure-ink-soft)" fill-opacity=".45"/>
   <path d="M214 307Q223.6 303 230 309T246 307V310A16 16 0 0 1 214 310z" fill="var(--figure-ink)" fill-opacity=".65"/>
   <path d="M214 222V310A16 16 0 0 0 246 310V222" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
   <ellipse cx="230" cy="222" rx="16" ry="2.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>

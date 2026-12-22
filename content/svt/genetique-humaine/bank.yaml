@@ -9,7 +9,7 @@ entries:
       year: 2024
       session: normale
       filiere: "SVT"
-      exercise_label: "Exercice 2 — La maladie de Charcot"
+      exercise_label: "Exercice 2"
     bareme_total: 5
     duration_min: 30
     sourcing:
@@ -51,6 +51,8 @@ entries:
           - **Enzyme SOD1 (protéine) à faible activité (anormale : dysfonctionnelle)** → Accumulation des molécules toxiques → Motoneurones endommagés → Muscle atrophié → Personne malade (caractère).
         reasoning: |-
           **Comparer.** Prends les deux colonnes du document 1 l'une après l'autre, avec les valeurs. L'activité de SOD1 : 100 % chez la personne saine, 20 % chez la personne malade. Les molécules toxiques : accumulation faible (+) contre forte (+++).
+
+          La chaîne du corrigé dit « pas d'accumulation » chez la personne saine. Le document montre un « + » : dans la comparaison, écris « faible ».
 
           **Montrer la relation.** Pars de la **protéine** et arrive au **caractère**. Une question à chaque pas : « et donc ? »
 
