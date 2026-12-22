@@ -40,4 +40,6 @@
    le noyau remonte déjà chaque texte à 11 px, mais il en rabat un dès que deux se touchent. */
 @media (max-width: 639px) {
   .pilote[data-pilote="limites"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+  /* l’exposant du sous-titre (« x³ ») touche le bas du titre : le titre monte d’un cran */
+  .pilote[data-pilote="limites"] [data-pilote-scene] .t-titre { transform: translateY(-9px); }
 }
