@@ -64,12 +64,12 @@ const q = (n) => `${n}<i>q</i>`;
 const MI = (o) => ({ u: 0, cnt: 0, nm: 1, veg: 0, fd: 0, uB: 7, ...o });
 const CY = (o) => ({ u: 0, chr: 0, vis: 0, lab: 0, hl: 0, ...o });
 const TB = (doc, rows, rv) => ({ doc, rows, rv });
-const RP = (o) => ({ nb: 12, cmp: 1, open: 0, n: 0, two: 0, bars: 0, mod: 0, ...o });
+const RP = (o) => ({ nb: 12, cmp: 1, open: 0, n: 0, two: 0, bars: 0, mod: 0, enz: 1, ...o });
 const P32 = "<sup>32</sup>P", S35 = "<sup>35</sup>S", N15 = "<sup>15</sup>N", N14 = "<sup>14</sup>N";
 
 const STEPS = [
 /* ===== 0. ce qu'il faut savoir ===== */
-{ cle: "v-savoir", beat: 0, scene: "zoom", set: { z: 0 }, ctl: "saut", sujet: "où sont les chromosomes",
+{ cle: "v-savoir", beat: 0, scene: "zoom", set: { z: 0, c46: 1 }, ctl: "saut", sujet: "où sont les chromosomes",
   text: ["Une cellule humaine contient des chromosomes. Un petit test avant l’énigme.", { t: "Où sont-ils, et combien y en a-t-il ?", fort: true }],
   verifie: { reveal: [{ p: { z: 2 }, d: 1600 }], ...VF([
     ["dans le noyau, 46", true, "Oui : 46 chromosomes, dans le noyau de chaque cellule du corps."],
@@ -160,7 +160,7 @@ const STEPS = [
     apres: { html: "Quelque chose des S mortes a transformé des R en S : un [[principe-transformant|principe transformant]]." },
     ...BET([
       ["elle vit : aucune des deux ne tue seule", "Tu as cru que ce qui est mort ne transmet rien. Pourtant la souris meurt : quelque chose des S tuées a agi sur les R."],
-      ["elle meurt, et son sang contient des S vivants", "Oui : elle meurt, et on retrouve des S vivantes dans son sang."],
+      ["elle meurt, et son sang contient des S vivantes", "Oui : elle meurt, et on retrouve des S vivantes dans son sang."],
       ["elle meurt, mais son sang ne contient que des R", "Elle meurt bien, mais on retrouve des S vivantes dans son sang : les R ont été transformées en S."]]) } },
 { cle: "avery-protocole", beat: 4, scene: "table", set: TB("avery", 1, 1), sujet: "proposer un protocole",
   text: ["Un extrait de bactéries S tuées transforme des R vivantes en S. Il contient notamment des protéines et de l’ADN.", "Le problème : laquelle de ces molécules transforme les R ?", { t: "Quelle expérience permet de le savoir ?", fort: true }],
@@ -217,13 +217,13 @@ const STEPS = [
 { cle: "g1", beat: 6, scene: "cycle", set: CY({ u: 0, chr: 0, vis: 0, lab: 1 }), sujet: "le chromosome en G₁",
   text: [`Une cellule vient de naître d’une mitose, et elle est en G₁. On note <i>q</i> la quantité d’ADN d’un spermatozoïde ou d’un ovule : cette cellule en a ${q(ADN_G1)}.`, { t: "Que contient un de ses chromosomes ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }],
-    apres: { html: `Un sujet peut noter <i>Q</i> la quantité d’ADN de G₁ : ce qui compte, c’est qu’elle double en phase S.` },
+    apres: { html: `Un sujet peut noter <i>Q</i> la quantité d’ADN de G₁ : c’est la même quantité, écrite autrement.` },
     ...VF([
       ["une chromatide, en long filament", true, "Oui : en G₁, l’ADN n’est pas encore copié. Le chromosome n’a qu’une chromatide, déroulée en long filament."],
       ["deux chromatides, en X", false, "Tu as cru qu’un chromosome a toujours la forme d’un X. Il ne l’a qu’après la copie de l’ADN, et condensé : en G₁, ni l’un ni l’autre.", "Le chromosome est-il déjà copié, et déjà replié ?"],
       ["deux chromatides, en filament", false, "Tu as supposé la copie déjà faite. En G₁, l’ADN n’est pas encore copié : une seule chromatide.", "Que fait la cellule avant de copier son ADN ?"]]) } },
 { cle: "phase-s", beat: 6, scene: "cycle", sujet: "la phase S double l’ADN", set: CY({ u: 0, chr: 1, vis: 0, lab: 1 }),
-  text: ["La cellule ne se divise pas : elle est en [[interphase]].",
+  text: ["La cellule ne se divise pas : elle est en interphase, la période qui sépare deux divisions.",
     `On suit la quantité d’ADN de la cellule au fil du temps. Au départ, ${q(ADN_G1)}.`,
     { t: "D’ici la fin de la prochaine division, quand cette quantité double-t-elle, s’il y a lieu ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { u: 1, lab: 2 }, d: 2400 }],
@@ -231,7 +231,7 @@ const STEPS = [
       ["à aucun moment", `Tu as pris l’interphase pour un repos : la mesure double en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}. La cellule y copie son ADN.`],
       ["pendant l’interphase", `Oui, pendant l’interphase : de ${q(ADN_G1)} à ${q(ADN_S)}, avant toute division. Regarde le chromosome : il se copie par morceaux, puis il a deux chromatides.`],
       ["pendant la division", `Tu as attribué la copie à la division : la mesure double avant elle, en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}.`]]),
-    apres: { html: "Cette montée est la [[phase-s|phase S]] : l’ADN est copié. Avant elle, la phase G₁ ; après, la phase G₂. Les bulles sur le chromosome sont des [[oeil-de-replication|yeux de réplication]]." } } },
+    apres: { html: "Cette montée est la [[phase-s|phase S]] de l’[[interphase]] : l’ADN est copié. Avant elle, la phase G₁ ; après, la phase G₂. Les bulles sur le chromosome sont des [[oeil-de-replication|yeux de réplication]]." } } },
 { cle: "g2-compte", beat: 6, scene: "cycle", set: CY({ u: 1, chr: 0, vis: 0, lab: 2 }), seq: [{ p: { u: 2 }, d: 1400, w: 300 }], sujet: "les chromosomes en G₂",
   text: ["La cellule est maintenant en G₂ : la phase S est finie.", { t: "Combien a-t-elle de chromosomes, et de chromatides par chromosome ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }],
@@ -256,9 +256,9 @@ const STEPS = [
       ["sa forme : le même ADN, replié, devient visible", true, "Oui : l’ADN est le même, seulement replié. La courbe reste plate, la quantité ne change pas."],
       ["sa quantité d’ADN : un X contient deux fois plus d’ADN", false, "Tu as pris la condensation pour une copie. La copie a eu lieu en phase S ; replier l’ADN n’en change pas la quantité.", "La courbe monte-t-elle pendant la condensation ?"],
       ["son nombre : chaque X compte pour deux chromosomes", false, `Tu as compté un X pour deux chromosomes : un X est un chromosome à deux chromatides. La cellule en compte toujours ${N2}.`, "Un X a deux bâtonnets : sont-ce deux chromosomes ?"]]) } },
-{ cle: "chute", beat: 6, scene: "cycle", set: CY({ u: 5, chr: 0, vis: 1, lab: 3, hl: 1 }), seq: [{ p: { u: 6 }, d: 2000, w: 300 }], sujet: "ce que reçoit une fille",
+{ cle: "chute", beat: 6, scene: "cycle", set: CY({ u: 4.4, chr: 0, vis: 1, lab: 3, hl: 1 }), sujet: "ce que reçoit une fille",
   text: ["La mitose se termine : la cellule se partage en deux, et la courbe redescend.", { t: "Chaque cellule fille contient…", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }],
+  pari: { label: "Réponds", reveal: [{ p: { chr: 1 }, d: 700 }, { p: { u: 6 }, d: 2800, w: 300 }],
     ...VF([
       [`${N2} chromosomes à une chromatide, ${q(ADN_FILLE)}`, true, `Oui : ${N2} chromosomes à une chromatide, soit ${ADN_FILLE}<i>q</i>, comme une cellule en G₁.`],
       [`${N2 / 2} chromosomes à deux chromatides, ${q(ADN_FILLE)}`, false, `Tu as partagé les chromosomes en deux moitiés : chaque fille en reçoit ${N2}, comme la mère. La quantité, ${ADN_FILLE}<i>q</i>, est juste ; c’est le nombre de chromosomes qui ne l’est pas.`, "Chaque fille reçoit-elle la moitié des chromosomes, ou un exemplaire de chacun ?"],
@@ -267,7 +267,8 @@ const STEPS = [
   text: ["La cellule fille est en G₁ : ses chromosomes sont décondensés.", { t: "Chaque fille a autant de chromosomes et d’ADN que la mère en G₁ : l’information est stable.", fort: true }] },
 { cle: "cycle-roue", beat: 6, scene: "schema", set: { mod: 1, on: 1, pl: 0 }, ctl: "schema", mode: "cycle", need: () => S.sch.cycle >= REPERES_CYCLE.length, needLabel: "Légende les quatre arcs", sujet: "le cycle cellulaire",
   text: ["Voici le [[cycle-cellulaire|cycle d’une cellule]] : la suite de ses étapes, dans le sens des flèches.", { t: "Légende les quatre arcs, l’un après l’autre.", fort: true }] },
-{ cle: "rappel", beat: 6, scene: "schema", set: { mod: 1, on: 0, pl: 0 }, sujet: "une cellule en métaphase",
+// la courbe entière, le point en G₁ : le placer en métaphase donnerait 4q avant la réponse
+{ cle: "rappel", beat: 6, scene: "cycle", set: CY({ u: 0, chr: 0, vis: 1, lab: 3 }), sujet: "une cellule en métaphase",
   text: ["Mi-parcours : c’est le bon moment pour une pause.", { t: `Une cellule à 2<i>n</i> = ${N2}, en métaphase, contient…`, fort: true }],
   verifie: { ...VF([
     [`${N2} chromosomes à deux chromatides, ${q(etatMitose(4).adn)}`, true, `Oui : ${N2} chromosomes, ${etatMitose(4).chromatides} chromatides, soit ${etatMitose(4).adn}<i>q</i>.`],
@@ -307,7 +308,7 @@ const STEPS = [
       ["deux bandes, intermédiaire et légère, égales", true, "Oui : chaque molécule hybride donne une hybride et une légère. C’est ce que Meselson et Stahl observent."],
       [`deux bandes, intermédiaire et légère, ${fracTxt(1, 4)} et ${fracTxt(3, 4)}`, false, `Tu as compté 1/2ⁿ de molécules hybrides : il y a deux brins lourds au départ, donc 2 hybrides sur 4 molécules, ${partHybrideTxt(2)} et ${partLegereTxt(2)}.`, "Combien de brins lourds au départ ? Combien de molécules après deux copies ?"],
       ["une seule bande, entre intermédiaire et légère", false, "Tu as appliqué le modèle dispersif, où l’ancien ADN se répartit partout. En semi-conservatif, chaque brin reste entier.", "Une molécule hybride a un brin lourd entier. Après sa copie, dans combien de molécules est-il ?"]]) } },
-{ cle: "deux-filles", beat: 8, scene: "replic", set: RP({ nb: 12, cmp: 1, open: 1, n: 0, two: 0 }), sujet: "deux molécules filles",
+{ cle: "deux-filles", beat: 8, scene: "replic", set: RP({ nb: 12, cmp: 1, open: 1, n: 0, two: 0, enz: 0 }), sujet: "deux molécules filles",
   text: ["Avant de se diviser, la cellule copie cette molécule : la double hélice s’ouvre, et chaque brin ancien va servir de modèle.", { t: "Quand la copie sera finie, que dira-t-on des deux molécules filles ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { n: 12 }, d: 3600, w: 300 }, { p: { two: 1 }, d: 1200 }],
     apres: { html: "Deux molécules identiques à la molécule mère : chacune garde un brin ancien et un brin neuf." },
@@ -376,7 +377,7 @@ const STEPS = [
     ...BET([
       ["Décrire chaque cellule : plaque ou pôles, chromatides, nombre", "C’est le bon réflexe : trois observations décident de la phase, la place des chromosomes, les chromatides et leur nombre."],
       ["Réciter les quatre phases dans l’ordre", "Réciter le cours ne répond pas à la question : il faut exploiter le document. Compte d’abord ce que montre chaque cellule."],
-      ["Lire d’abord la courbe, puis les cellules", "La courbe ne distingue pas la prophase et la métaphase : toutes deux sont sur le palier haut. Les cellules, si. Commence par elles."]]) } },
+      ["Lire d’abord la courbe, puis les cellules", "Deux phases différentes peuvent avoir la même quantité d’ADN : la courbe seule ne nomme pas une cellule. Commence par les cellules."]]) } },
 { cle: "bac-lignes", beat: 10, scene: "bac", set: { doc: 1, e1: 1, e2: 0, ex2: 0 }, ctl: "lignes", sujet: "nommer une phase et situer une cellule",
   text: [`Question 1 : nomme la phase de chaque cellule, en justifiant (barème indicatif : ${bar(BAREME[0] / 3)} par cellule).`],
   deriv: [
@@ -422,7 +423,7 @@ const mots = {
   "oeil-de-replication": { t: "œil de réplication", d: "Une bulle, le long de l’ADN, là où la copie est en cours : les deux brins sont ouverts et chacun sert de modèle. Les yeux s’agrandissent et se rejoignent." },
   chromatine: { t: "chromatine", d: "L’ADN déroulé et ses protéines, tel qu’il est dans le noyau d’une cellule qui ne se divise pas." },
   mitose: { t: "mitose", d: "La division d’une cellule en deux cellules filles qui ont les mêmes chromosomes qu’elle. Du grec « fil » : Flemming, qui voyait des fils dans le noyau en division, la nomme ainsi en 1882." },
-  "cycle-cellulaire": { t: "cycle cellulaire", d: "La suite des étapes d’une cellule, de sa naissance à sa division : G₁, phase S, G₂, mitose. Les durées ne sont pas égales." },
+  "cycle-cellulaire": { t: "cycle cellulaire", d: "La suite des étapes d’une cellule, de sa naissance à son partage en deux cellules filles, qui recommencent. Les durées ne sont pas égales." },
   "double-helice": { t: "double hélice", d: "La forme de l’ADN : deux brins enroulés l’un autour de l’autre, reliés par les paires de bases A-T et G-C. Watson et Crick, 1953." },
   "semi-conservative": { t: "semi-conservative", d: "Une réplication où chaque molécule fille garde un brin de la molécule mère et fabrique l’autre : la moitié est conservée." },
   "principe-transformant": { t: "principe transformant", d: "Le nom que Griffith donne à ce qui, dans les bactéries S tuées, transforme les R en S." },
@@ -439,13 +440,13 @@ function finHTML() {
     ["meselson-2", "les bandes de Meselson et Stahl", "l’exercice 7 (prédire les bandes)", "les bandes de Meselson et Stahl"], ["avery-protocole", "éprouver une hypothèse", "l’exercice 5 (la nature de l’ADN)", "éprouver une hypothèse"]];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const V = STEPS.filter((s) => s.verifie), vu = V.filter((s) => ctx.juste(s.k) != null), vok = V.filter((s) => ctx.juste(s.k) === true).length;
+  const V = STEPS.filter((s) => s.verifie || (s.pari && s.pari.opts && s.pari.opts.some((o) => o.ok))), vu = V.filter((s) => ctx.juste(s.k) != null), vok = V.filter((s) => ctx.juste(s.k) === true).length;
   const r = (k) => ctx.rep(k), paris = [];
   if (r("enigme") != null) paris.push(r("enigme") === 1 ? "tu avais vu que chaque fille reçoit autant de chromosomes que la mère" : "le même nombre de chromosomes pour la mère et ses filles t’a surpris");
   if (r("phase-s") != null) paris.push(r("phase-s") === 1 ? "tu avais placé la copie de l’ADN pendant l’interphase" : "la copie de l’ADN pendant l’interphase t’a surpris");
   if (r("ou-mitose") != null) paris.push(r("ou-mitose") === 1 ? "tu avais placé la mitose sur le palier haut" : "la mitose sur le palier haut t’a surpris");
   if (r("meselson-1") != null) paris.push(r("meselson-1") === 1 ? "tu avais prévu la bande intermédiaire" : "la bande intermédiaire t’a surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || V.length}</b>.`;
+  const ligne = `Questions réussies du premier coup, sans compter les paris : <b>${vok} sur ${vu.length || V.length}</b>.`;
   const liste = paris.length ? `<div class="pari-k">Tes paris</div><ul class="ma-paris">${paris.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][3]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const suite = ["la leçon sur l’expression de l’information génétique : comment l’ADN commande la fabrication des protéines", "puis la leçon sur la méiose : la division qui fabrique les gamètes"];

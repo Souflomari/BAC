@@ -118,7 +118,7 @@ export function scenesC(ctx, O) {
 
   /* ---------- la molécule, sa copie, les trois modèles ---------- */
   scene("replic", {
-    p: { nb: 6, cmp: 0, open: 0, n: 0, two: 0, bars: 0, mod: 0 },
+    p: { nb: 6, cmp: 0, open: 0, n: 0, two: 0, bars: 0, mod: 0, enz: 1 },
     build(g) {
       this.ti = titre(g, "Une molécule d’ADN", "");
       /* l'échelle de bases : quatre brins (l'ancien du haut, son neuf, le neuf de l'ancien du bas, l'ancien du bas) */
@@ -168,7 +168,7 @@ export function scenesC(ctx, O) {
         r(r1, yT + 18, yN1 - 24, a * two * o); r(r2, yN2 + 18, yB - 24, a * two * o);
       }
       /* les enzymes : une par molécule fille, au front de la copie */
-      const front = X(Math.min(NSEQ - 1, Math.max(0, p.n - 0.5))), eo = clamp(o * 2 - 1, 0, 1) * (1 - two) * clamp(1 - (p.n - NSEQ + 0.5) * 2, 0, 1);
+      const front = X(Math.min(NSEQ - 1, Math.max(0, p.n - 0.5))), eo = clamp(p.enz, 0, 1) * clamp(o * 2 - 1, 0, 1) * (1 - two) * clamp(1 - (p.n - NSEQ + 0.5) * 2, 0, 1);
       [[yT, yN1], [yN2, yB]].forEach(([ya, yb], j) => {
         const e = this.enz[j], c = (ya + yb) / 2, h = (yb - ya) * 0.6;
         e.r.setAttribute("y", f1(c - h / 2)); e.r.setAttribute("height", f1(h)); e.eg.setAttribute("transform", `translate(${f1(front)} 0)`); e.eg.style.opacity = eo;

@@ -76,12 +76,12 @@ export const MITOSE_ADN: CatalogueLecon = {
       capacites: ["svt-svt 2.1.2", "svt-pc 2.1.2", "svt-svt 2.1.10", "svt-pc 2.1.10"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "phases confondues": "aucune",
+        "télophase végétale par étranglement": "mitose.vegetale-animale",
         "métaphase et anaphase confondues": "mitose.ordre-phases",
-        "homologues appariés en mitose": "mitose.homologues-apparies",
         "la moitié des chromosomes": "mitose.moitie",
         "chromosomes et chromatides confondus": "mitose.chromatide-chromosome",
         "copie de l’ADN oubliée": "mitose.copie-oubliee",
-        "télophase végétale par étranglement": "mitose.vegetale-animale",
+        "homologues appariés en mitose": "mitose.homologues-apparies",
       },
     },
     "comptes-cycle": {
@@ -158,7 +158,7 @@ export const MITOSE_ADN: CatalogueLecon = {
       capacites: ["svt-svt 2.1.7", "svt-pc 2.1.7", "svt-svt 2.1.10", "svt-pc 2.1.10"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "brin neuf identique à son modèle": "mitose.complementaire-identique",
-        "une fille ancienne, une neuve": "mitose.conservatif",
+        "brin neuf pris pour un changement de séquence": "aucune",
         "filles complémentaires": "mitose.filles-complementaires",
       },
     },

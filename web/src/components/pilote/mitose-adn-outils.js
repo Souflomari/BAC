@@ -207,6 +207,12 @@ const tige = (it, x, y, L, th, k, nb, w) => {
   ang.forEach((a) => it.push({ t: "line", x1: x - h * Math.cos(th + a), y1: y - h * Math.sin(th + a), x2: x + h * Math.cos(th + a), y2: y + h * Math.sin(th + a), k, w }));
   it.push({ t: "circle", cx: x, cy: y, r: w * 0.62, k });
 };
+/** Un chromosome de métaphase : ses deux chromatides debout, chacune face à un pôle, jointes au centromère sur la plaque. */
+const tigePlaque = (it, x, y, L, k, w) => {
+  const h = L / 2, d = Math.max(w * 0.95, h * 0.5);
+  [-1, 1].forEach((sg) => [-1, 1].forEach((v) => it.push({ t: "line", x1: x + sg * w * 0.35, y1: y, x2: x + sg * d, y2: y + v * h, k, w })));
+  it.push({ t: "circle", cx: x, cy: y, r: w * 0.62, k });
+};
 /** Les longueurs des n paires, de la plus grande à la plus petite, pour tenir dans la hauteur H. */
 export function longueursCellule(n, H) {
   const s = Array.from({ length: n }, (_, i) => 1 - 0.18 * i), gap = 0.07 * H;
@@ -234,7 +240,8 @@ export function dessinCellule(phase, n, { W = 300, H = 220, w: wImp, veg = false
   }
   if (phase === "metaphase") {
     cell(4, 4, W - 8, H - 8); plaque(cx);
-    for (let r = 0; r < rows; r++) tige(it, cx, hh * (r + 1), Math.min(L[Math.floor(r / 2)], W * 0.5), 0, col(r), 2, w);
+    const wp = Math.min(w, hh * 0.2);
+    for (let r = 0; r < rows; r++) tigePlaque(it, cx, hh * (r + 1), hh * 0.72 * (1 - 0.12 * Math.floor(r / 2)), col(r), wp);
     return { W, H, items: it };
   }
   if (phase === "anaphase") {

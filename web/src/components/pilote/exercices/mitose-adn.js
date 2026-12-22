@@ -22,7 +22,7 @@ const CELL = "padding:6px 12px 6px 0;text-align:left;vertical-align:top;border-b
 const td = (x, extra = "") => `<td style="${CELL};${extra}">${x}</td>`;
 const th = (x, scope = "col") => `<th scope="${scope}" style="${CELL};font-weight:600">${x}</th>`;
 const tableau = (tete, lignes) => `<table style="border-collapse:collapse;width:100%;margin:8px 0 0;font-size:1rem;line-height:1.35"><thead><tr>${tete}</tr></thead><tbody>${lignes}</tbody></table>`;
-const pc = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
+const pc = (x) => String(Math.round(x * 100) / 100).replace(".", ",");
 
 /* ---------- les phases ---------- */
 const PH = {
@@ -67,18 +67,19 @@ export const EXERCICES = [
       const n = h.pick([2, 3, 4]), n2 = 2 * n, ph = h.pick(PHASES), veg = h.pick([false, true]), composer = h.int(0, 3) === 0;
       const O = obs(ph, n), cel = veg ? "d’une plante" : "d’un animal";
       if (composer) {
-        const d = decrit(ph, n), nbTxt = (k) => (ph === "anaphase" ? `${k} par pôle` : ph === "telophase" ? `${k} par cellule` : `${k} chromosomes`);
+        const d = decrit(ph, n), deux = ph === "anaphase" || ph === "telophase", tot = deux ? 2 * n2 : n2, nbTxt = (k) => `${k} chromosomes`;
         const pos = { prophase: "épars dans la cellule", metaphase: "alignés un par un sur la plaque", anaphase: "regroupés vers chaque pôle", telophase: "regroupés dans deux cellules" }[ph];
         const posAutres = h.melange(["épars dans la cellule", "alignés un par un sur la plaque", "regroupés vers chaque pôle", ...(ph === "metaphase" ? ["alignés par paires sur la plaque"] : [])].filter((p) => p !== pos && !(ph === "telophase" && p === "regroupés vers chaque pôle"))).slice(0, 2);
         const par = ph === "anaphase" || ph === "telophase" ? 1 : 2;
-        const qNb = { type: "qcm", q: "Combien de chromosomes dessines-tu ?", options: h.melange([
-          { t: nbTxt(n2), ok: true },
-          { t: nbTxt(2 * n2), fb: ph === "anaphase" ? `Chaque pôle reçoit ${n2} chromosomes, un par chromatide séparée : tu as compté deux fois chaque chromosome.` : ph === "telophase" ? `Chaque cellule fille a ${n2} chromosomes, un par chromatide séparée : tu as compté deux fois chaque chromosome.` : `Tu as dessiné les chromatides comme des chromosomes. La cellule a toujours ${n2} chromosomes : chacun a deux chromatides.`, erreur: "chromosomes et chromatides confondus" },
-          { t: nbTxt(n), fb: `Tu as pris la moitié des chromosomes. Une cellule à 2n = ${n2} garde ses ${n2} chromosomes en mitose.`, erreur: "la moitié des chromosomes" },
+        const qNb = { type: "qcm", q: "Combien de chromosomes dessines-tu en tout sur le schéma ?", options: h.melange([
+          { t: nbTxt(tot), ok: true },
+          deux ? { t: nbTxt(n2), fb: `Tu as dessiné un seul des deux lots. Les chromatides se sont séparées : il y a ${n2} chromosomes de chaque côté, donc ${tot} sur le schéma.`, erreur: "la moitié des chromosomes" } : { t: nbTxt(2 * n2), fb: `Tu as dessiné les chromatides comme des chromosomes. La cellule a toujours ${n2} chromosomes : chacun a deux chromatides.`, erreur: "chromosomes et chromatides confondus" },
+          { t: nbTxt(n), fb: deux ? `Tu as partagé les chromosomes en deux moitiés. Chaque côté reçoit ${n2} chromosomes, un par chromatide séparée : ${tot} sur le schéma.` : `Tu as pris la moitié des chromosomes. Une cellule à 2n = ${n2} garde ses ${n2} chromosomes en mitose.`, erreur: "la moitié des chromosomes" },
         ]) };
         const qCh = { type: "qcm", q: "Combien de chromatides dessines-tu pour chaque chromosome ?", options: h.melange([
           { t: par === 1 ? "une" : "deux", ok: true },
           { t: par === 1 ? "deux" : "une", fb: par === 1 ? "Tu as gardé les deux chromatides. À ce moment, elles sont séparées : chaque chromosome n’en a qu’une." : "Tu as dessiné les chromosomes à une chromatide. À ce moment, la copie est faite : chaque chromosome en a deux, jointes par le centromère.", erreur: par === 1 ? "phases confondues" : "copie de l’ADN oubliée" },
+          { t: "quatre", fb: `Tu as compté les chromatides de deux chromosomes appariés. En mitose, les homologues ne s’apparient pas : ici, chaque chromosome a ${par === 1 ? "une chromatide" : "deux chromatides"}.`, erreur: "homologues appariés en mitose" },
         ]) };
         const qPos = { type: "qcm", q: "Où places-tu les chromosomes ?", options: h.melange([
           { t: pos, ok: true },
@@ -88,7 +89,7 @@ export const EXERCICES = [
           enonce: `<p>Une cellule ${cel} à $2n = ${n2}$ chromosomes est en <b>${PH[ph].nom}</b>${ph === "telophase" && veg ? " (sa paroi est rigide)" : ""}. Pour la schématiser, choisis ce que tu dessines.</p>`,
           questions: [qNb, qCh, qPos],
           correction: [
-            { t: `${maj(PH[ph].nom)} : ${d.nb}, ${d.chromatides} chacun, ${pos}.`, r: "Trois observations décident d’une phase : le nombre, les chromatides, la position." },
+            { t: `${maj(PH[ph].nom)} : ${d.nb}${deux ? `, soit ${tot} en tout` : ""}, ${d.chromatides} chacun, ${pos}.`, r: "Trois observations décident d’une phase : le nombre, les chromatides, la position." },
             { t: svgCellule(dessinCellule(ph, n, { W: 300, H: 220, veg }), { aria: `Schéma d’une ${PH[ph].nom}, 2n = ${n2}` }) },
           ],
         };
@@ -96,17 +97,16 @@ export const EXERCICES = [
       const conf = PH[ph].conf, autres = h.melange(PHASES.filter((p) => p !== ph && p !== conf)).slice(0, 1);
       const opts = h.melange([{ t: PH[ph].nom, ok: true }, ...[conf, ...autres].map((k) => ({ t: PH[k].nom, fb: `Tu as lu « ${PH[k].nom} » : ${obs(k, n)}. Ici : ${O}.`, erreur: erreurPhase(ph, k) }))]);
       const just = [{ t: O, ok: true }, { t: obs(conf, n), fb: `Cette description est celle d’une ${PH[conf].nom}. Ici, on compte ce que montre la cellule : ${O}.`, erreur: erreurPhase(ph, conf) },
-        ph === "metaphase"
-          ? { t: `${n2} chromosomes ; 2 chromatides chacun ; par paires sur la plaque`, fb: "Tu as apparié les chromosomes. En mitose, ils restent séparés : un par un sur la plaque.", erreur: "homologues appariés en mitose" }
-          : { t: obs(autres[0], n), fb: `Cette description est celle d’une ${PH[autres[0]].nom}. Ici : ${O}.`, erreur: "phases confondues" }];
+        { t: obs(autres[0], n), fb: `Cette description est celle d’une ${PH[autres[0]].nom}. Ici : ${O}.`, erreur: "phases confondues" }];
       const questions = [
         { type: "qcm", q: "Quelle phase ce schéma représente-t-il ?", options: opts },
         { type: "qcm", q: "Quelles observations le justifient ?", options: h.melange(just) },
       ];
-      if (ph === "telophase" && veg) questions.push({ type: "qcm", q: "Comment cette cellule se partage-t-elle en deux ?", options: h.melange([
+      // posée pour toute cellule végétale, quelle que soit la phase : elle ne désigne donc pas la télophase
+      if (veg) questions.push({ type: "qcm", q: "Comment la cellule de cette plante se partage-t-elle en deux, en fin de mitose ?", options: h.melange([
         { t: "par une cloison construite au milieu", ok: true },
         { t: "par un étranglement au milieu", fb: "Tu as pris la cellule végétale pour une cellule animale. Sa paroi rigide empêche l’étranglement : une cloison se construit.", erreur: "télophase végétale par étranglement" },
-        { t: "elle ne se partage pas", fb: "Une cloison sépare bien les deux lots de chromosomes : la cellule se partage en deux cellules filles.", erreur: "phases confondues" },
+        { t: "elle ne se partage pas, seul son noyau se divise", fb: "Tu as arrêté la division au noyau. Une cloison se construit entre les deux lots de chromosomes : la cellule se partage en deux cellules filles.", erreur: "phases confondues" },
       ]) });
       return {
         enonce: `<p>Le schéma représente une cellule ${cel} à $2n = ${n2}$ chromosomes en cours de division (les chromosomes d’origine paternelle sont en rouge).</p>`,
@@ -143,7 +143,7 @@ export const EXERCICES = [
           pieges: uniq([...(k === 5 ? piege(2, e.adn, "Tu as compté un seul pôle : la question porte sur la cellule entière, dont les deux lots de chromosomes ne sont pas encore séparés.", "un pôle pris pour la cellule") : piege(2, e.adn, "Tu as oublié la copie de l’ADN : une cellule en G₁ vaut 2q, mais à ce moment la copie est faite.", "copie de l’ADN oubliée")), ...piege(e.chrom, e.adn, "Tu as pris le nombre de chromosomes pour la quantité d’ADN. La quantité d’ADN suit les chromatides, pas les chromosomes.", "2n et quantité d’ADN confondus")]) },
       ];
       return {
-        enonce: `<p>Une cellule d’une espèce à $2n = ${n2}$ chromosomes ${lieu}. On note $q$ la quantité d’ADN d’un spermatozoïde ou d’un ovule : une cellule en G₁ vaut $2q$.</p>`,
+        enonce: `<p>Une cellule d’une espèce à $2n = ${n2}$ chromosomes ${lieu}. On note $q$ la quantité d’ADN d’un spermatozoïde ou d’un ovule.</p>`,
         questions,
         correction: [
           { t: `${Lieu} : ${e.chrom} chromosomes, chacun à ${par === 2 ? "deux chromatides" : "une chromatide"}.` },
@@ -306,9 +306,9 @@ export const EXERCICES = [
           questions: [
             { type: "nombre", q: "Quel pourcentage du ³²P est dans le surnageant ?", reponse: 100 - culot, tol: { abs: 0.5 }, unite: "%", indice: "Le culot et le surnageant se partagent tout le ³²P.", pieges: [{ v: culot, fb: "Tu as donné la part du culot. Le surnageant contient le reste du ³²P.", erreur: "culot et surnageant confondus" }] },
             { type: "qcm", q: "Que conclure sur la molécule qui porte l’information génétique ?", options: h.melange([
-              { t: "l’ADN, seul à entrer dans la bactérie", ok: true },
-              { t: "les protéines, qui restent avec le ³⁵S dans le surnageant", fb: "Le ³⁵S, qui marque les protéines, reste dehors : les protéines n’entrent pas dans la bactérie. Tu as pris ce qui reste dehors pour l’information.", erreur: "isotope du surnageant pris pour l’information" },
-              { t: "les protéines, plus variées que l’ADN", fb: "Tu as suivi l’idée de l’époque. Mais la mesure montre que ce sont les protéines qui restent dehors.", erreur: "les protéines, plus variées, portent l’hérédité" },
+              { t: "l’ADN du virus", ok: true },
+              { t: "les protéines du virus", fb: "Le ³⁵S, qui marque les protéines, reste dehors : les protéines n’entrent pas dans la bactérie. Tu as pris ce qui reste dehors pour l’information.", erreur: "isotope du surnageant pris pour l’information" },
+              { t: "les deux, ADN et protéines", fb: "Tu as gardé un rôle aux protéines. Le ³⁵S, qui les marque, reste surtout dans le surnageant : elles n’entrent pas dans la bactérie.", erreur: "les protéines, plus variées, portent l’hérédité" },
             ]) },
           ],
           correction: [{ t: `Surnageant : 100 − ${culot} = ${100 - culot} % du ³²P.`, r: "Le ³²P suit l’ADN : il entre dans les bactéries." }, { t: "L’information génétique est portée par l’ADN.", r: "Seul l’ADN du virus entre dans la bactérie, qui fabrique alors de nouveaux virus." }],
@@ -382,23 +382,23 @@ export const EXERCICES = [
       if (mod === "semi") {
         const hy = partHybride(n) * 100;
         questions.push({ type: "nombre", q: `Quelle part des molécules est de densité intermédiaire à la génération ${n}, en % ?`, reponse: hy, tol: { abs: 0.5 }, unite: "%", indice: "Deux brins d’origine, donc deux molécules hybrides : compare-les au nombre total de molécules, 2ⁿ.",
-          pieges: [{ v: 100 / 2 ** n, fb: `Tu as compté 1/2ⁿ de molécules hybrides. Il y a deux brins d’origine, donc 2 hybrides sur ${2 ** n} molécules : ${fracTxt(2, 2 ** n)}.`, erreur: "part des hybrides en 1/2ⁿ" }, { v: 50, fb: "Tu as supposé la moitié à toute génération. La part des hybrides est 2/2ⁿ : elle diminue à chaque copie.", erreur: "½ et ½ à toute génération" }].filter((p, i, l) => Math.abs(p.v - hy) > 0.5 && l.findIndex((x) => x.v === p.v) === i) });
+          pieges: [{ v: 100 / 2 ** n, fb: `Tu as compté 1/2ⁿ de molécules hybrides. Il y a deux brins d’origine, donc 2 hybrides sur ${2 ** n} molécules : ${n === 1 ? "toutes, soit 100 %" : fracTxt(2, 2 ** n)}.`, erreur: "part des hybrides en 1/2ⁿ" }, { v: 50, fb: "Tu as supposé la moitié à toute génération. La part des hybrides est 2/2ⁿ : elle diminue à chaque copie.", erreur: "½ et ½ à toute génération" }].filter((p, i, l) => Math.abs(p.v - hy) > 0.5 && l.findIndex((x) => x.v === p.v) === i) });
       } else if (mod === "conservatif") {
         const ancien = 100 / 2 ** n;
         questions.push({ type: "nombre", q: `Quelle part des molécules est de la densité d’origine à la génération ${n}, en % ?`, reponse: ancien, tol: { abs: 0.5 }, unite: "%", indice: "Dans ce modèle, la molécule d’origine reste entière : elle est une seule parmi les 2ⁿ molécules.",
           pieges: [{ v: 50, fb: "Tu as supposé la moitié à toute génération. Une seule molécule d’origine reste, parmi 2ⁿ molécules.", erreur: "½ et ½ à toute génération" }, { v: 200 / 2 ** n, fb: `Tu as compté deux molécules d’origine. Dans le modèle conservatif, la molécule mère reste entière : une seule, parmi ${2 ** n}.`, erreur: "part d’origine comptée deux fois" }].filter((p, i, l) => Math.abs(p.v - ancien) > 0.5 && l.findIndex((x) => x.v === p.v) === i) });
       } else {
-        questions.push({ type: "qcm", q: `Que devient la position de la bande (ou des bandes) d’une génération à la suivante, en passant de ${de} à ${vers} ?`, options: h.melange([
-          { t: sens === "lourd" ? "elle se rapproche de la position légère" : "elle se rapproche de la position lourde", ok: true },
-          { t: "elle reste intermédiaire", fb: "Tu as retenu la génération 1. À chaque copie, la part de l’ancien ADN dans chaque molécule est divisée par deux : la bande se déplace.", erreur: "génération 1 crue décisive" },
-          { t: "elle se partage en deux bandes", fb: "Tu as séparé l’ancien et le neuf. Dans le modèle dispersif, chaque brin mêle les deux : il n’y a qu’une bande.", erreur: "dispersif à deux bandes" },
+        questions.push({ type: "qcm", q: `De la génération 1 aux suivantes, où se place l’ADN, si l’on passe de ${de} à ${vers} ?`, options: h.melange([
+          { t: sens === "lourd" ? "il se rapproche peu à peu de la position légère" : "il se rapproche peu à peu de la position lourde", ok: true },
+          { t: "il reste à la position intermédiaire", fb: "Tu as retenu la génération 1. À chaque copie, la part de l’ancien ADN dans chaque molécule est divisée par deux : la bande se déplace.", erreur: "génération 1 crue décisive" },
+          { t: "il se partage entre les positions légère et lourde", fb: "Tu as séparé l’ancien et le neuf. Dans le modèle dispersif, chaque brin mêle les deux : il n’y a qu’une bande.", erreur: "dispersif à deux bandes" },
         ]) });
       }
       const lignes = mod === "dispersif" ? [n === 1 ? "une seule bande, intermédiaire" : `une seule bande, plus proche de la densité du ${vers}`] : B.map((b) => `${pc(b.part * 100)} % ${b.pos === 1 ? init : b.pos === 0 ? autre : "intermédiaire"}`);
       return {
         enonce: `<p>Des bactéries cultivées pendant de nombreuses générations sur un milieu au ${de} ont un ADN de densité ${init}. On les transfère sur un milieu au ${vers}, où elles se divisent plusieurs fois ; on suppose ici la réplication ${nom}. On extrait l’ADN à chaque génération (génération 0 : avant le transfert) et on le sépare selon sa densité.</p>`,
         questions,
-        correction: [{ t: `Génération ${n} : ${lignes.join(", ")}.`, r: mod === "semi" ? "Chaque molécule hybride garde un brin d’origine : 2 molécules hybrides sur 2ⁿ." : mod === "conservatif" ? "La molécule mère reste entière : une seule molécule d’origine sur 2ⁿ." : "Chaque brin mêle ancien et neuf : une seule bande, qui se déplace." }, { t: `Une bande ${autre} désigne les molécules faites seulement de ${vers}.` }],
+        correction: [{ t: `Génération ${n} : ${lignes.join(", ")}.`, r: mod === "semi" ? "Chaque molécule hybride garde un brin d’origine : 2 molécules hybrides sur 2ⁿ." : mod === "conservatif" ? "La molécule mère reste entière : une seule molécule d’origine sur 2ⁿ." : "Chaque brin mêle ancien et neuf : une seule bande, qui se déplace." }, ...(B.some((b) => b.pos === 0) && mod !== "dispersif" ? [{ t: `Une bande ${autre} désigne les molécules faites seulement de ${vers}.` }] : [])],
       };
     },
   },
@@ -409,7 +409,7 @@ export const EXERCICES = [
     titre: "Écrire les deux molécules filles d’une réplication",
     niveau: 2,
     capacites: CAP(7, 10),
-    erreurs: ["brin neuf identique à son modèle", "filles complémentaires", "une fille ancienne, une neuve"],
+    erreurs: ["brin neuf identique à son modèle", "filles complémentaires", "brin neuf pris pour un changement de séquence"],
     gen(h) {
       const L = h.int(6, 10), T = Array.from({ length: L }, () => h.pick(BASES)), C = compl(T), t = mot(T), c = mot(C);
       return {
@@ -420,7 +420,7 @@ export const EXERCICES = [
           { type: "qcm", q: "Que dire des deux molécules filles ?", options: h.melange([
             { t: "identiques entre elles et à la molécule mère", ok: true },
             { t: "complémentaires l’une de l’autre", fb: "Tu as pris le brin complémentaire pour la molécule complémentaire. Chaque fille est une molécule entière, et les deux ont la même séquence.", erreur: "filles complémentaires" },
-            { t: "l’une toute ancienne, l’autre toute neuve", fb: "Ce serait le modèle conservatif, écarté par Meselson et Stahl : ici, chaque fille garde un brin ancien et fabrique un brin neuf.", erreur: "une fille ancienne, une neuve" },
+            { t: "identiques entre elles, différentes de la molécule mère", fb: "Tu as cru qu’un brin neuf change la molécule. Il est construit par complémentarité : chaque fille a exactement la séquence de la mère.", erreur: "brin neuf pris pour un changement de séquence" },
           ]) },
         ],
         correction: [{ t: `Première fille : ancien ${T.join(" ")}, neuf ${C.join(" ")}.` }, { t: `Seconde fille : ancien ${C.join(" ")}, neuf ${T.join(" ")}.`, r: "Chaque brin sert de modèle." }, { t: "Les deux filles ont la séquence de la mère, avec un brin ancien et un brin neuf chacune.", r: "La réplication est semi-conservative." }],
