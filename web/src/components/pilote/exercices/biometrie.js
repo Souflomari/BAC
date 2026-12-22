@@ -67,36 +67,17 @@ function svgPoly(L, series) {
   const n = L.lignes.length, emax = Math.max(...series.flatMap((s) => s.e)), ymax = Math.ceil(emax / 5) * 5 || 5;
   const X = (i) => x0 + ((i + 0.5) / n) * (x1 - x0), Y = (e) => yb - (e / ymax) * (yb - yt), f1 = (v) => v.toFixed(1);
   let g = `<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="${sec}" stroke-width="1.5"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yt}" stroke="${sec}" stroke-width="1.5"/>`;
-  // l'étiquette d'un point : parmi six places autour de lui, celle dont la boîte s'écarte le plus de tous les traits
-  const segs = series.flatMap((s) => s.e.slice(1).map((e, i) => [X(i), Y(s.e[i]), X(i + 1), Y(e)]));
-  const dSeg = (px, py, [ax, ay, bx, by]) => { const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy))); return Math.hypot(px - ax - t * vx, py - ay - t * vy); };
-  // distance d'une boîte [l, t, r, b] à un segment : 0 s'ils se coupent
-  const croise = (p, q, r2, s2) => { const o = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])); return o(p, q, r2) !== o(p, q, s2) && o(r2, s2, p) !== o(r2, s2, q); };
-  const dBoite = ([l, t, r, b], sg) => {
-    const A = [sg[0], sg[1]], B = [sg[2], sg[3]], dedans = ([x, y]) => x >= l && x <= r && y >= t && y <= b;
-    const C = [[l, t], [r, t], [r, b], [l, b]];
-    if (dedans(A) || dedans(B) || C.some((c, i) => croise(A, B, c, C[(i + 1) % 4]))) return 0;
-    return Math.min(...C.map(([x, y]) => dSeg(x, y, sg)), ...[A, B].map(([x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b))));
-  };
-  const place = (x, y, txt) => {
-    const w = 12 * txt.length, cands = [[0, -14, "middle"], [-10, -8, "end"], [10, -8, "start"], [0, 30, "middle"], [-10, 26, "end"], [10, 26, "start"], [-14, 7, "end"], [14, 7, "start"], [0, -26, "middle"]];
-    let best = null;
-    for (const [dx, dy, a] of cands) {
-      const l = a === "middle" ? x + dx - w / 2 : a === "end" ? x + dx - w : x + dx, t = y + dy - 15, r = l + w, b = y + dy + 1;
-      if (t < yt - 30 || b > yb - 3 || l < x0 + 3 || r > W - 2) continue;
-      const d = Math.min(...segs.map((sg) => dBoite([l, t, r, b], sg))) - (dx === 0 && dy === -14 ? 0 : 0.5);   // à égalité, au-dessus
-      if (!best || d > best.d) best = { d, x: x + dx, y: y + dy, a };
-    }
-    return best || { x, y: y - 14, a: "middle" };
-  };
-  for (let v = 0; v <= ymax; v += ymax / 5) g += `<line x1="${x0 - 5}" y1="${f1(Y(v))}" x2="${x0}" y2="${f1(Y(v))}" stroke="${sec}"/><text x="${x0 - 9}" y="${f1(Y(v) + 6)}" font-size="20" fill="${sec}" text-anchor="end">${ent(v)}</text>`;
+  // une ordonnée à lire (`quad`) : des lignes de 5 en 5, chiffrées de 5 en 5, ou de 10 en 10 quand l'axe est long
+  if (L.quad) for (let v = 5; v <= ymax; v += 5) g += `<line x1="${x0}" y1="${f1(Y(v))}" x2="${x1}" y2="${f1(Y(v))}" stroke="var(--color-border-soft)" stroke-width="1.5"/>`;
+  const pasY = L.quad ? (ymax > 30 ? 10 : 5) : ymax / 5;
+  for (let v = 0; v <= ymax; v += pasY) g += `<line x1="${x0 - 5}" y1="${f1(Y(v))}" x2="${x0}" y2="${f1(Y(v))}" stroke="${sec}"/><text x="${x0 - 9}" y="${f1(Y(v) + 6)}" font-size="20" fill="${sec}" text-anchor="end">${ent(v)}</text>`;
   const pas = n > 6 ? 2 : 1;
   for (let i = 0; i <= n; i += pas) { const xx = x0 + (i / n) * (x1 - x0), v = L.lignes[0].a + i * L.larg; g += `<line x1="${f1(xx)}" y1="${yb}" x2="${f1(xx)}" y2="${yb + 6}" stroke="${sec}"/><text x="${f1(xx)}" y="${yb + 28}" font-size="20" fill="${sec}" text-anchor="middle">${ent(v)}</text>`; }
   g += `<text x="${(x0 + x1) / 2}" y="${H - 6}" font-size="20" fill="${sec}" text-anchor="middle">${L.axe}</text><text x="${x0 - 50}" y="20" font-size="20" fill="${sec}">effectif</text>`;
   series.forEach((s) => {
     const d = s.e.map((e, i) => `${i ? "L" : "M"}${f1(X(i))} ${f1(Y(e))}`).join("");
     g += `<path d="${d}" fill="none" stroke="${s.acc ? acc : ink}" stroke-width="3.5" stroke-linejoin="round"${s.tir ? ' stroke-dasharray="9 7"' : ""}/>`;
-    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; if (s.val) { const c = place(X(i), Y(e), String(e)); g += `<text x="${f1(c.x)}" y="${f1(c.y)}" font-size="20" fill="${ink}" text-anchor="${c.a}" stroke="var(--color-surface-base)" stroke-width="5" paint-order="stroke">${e}</text>`; } });
+    s.e.forEach((e, i) => { g += `<circle cx="${f1(X(i))}" cy="${f1(Y(e))}" r="5" fill="${s.acc ? acc : ink}"/>`; });
   });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.alt}">${g}</svg>`;
 }
@@ -312,28 +293,28 @@ const ex5 = {
   gen(h) {
     const deux = h.pick([true, false]), V = h.pick(CONT), larg = h.pick([2, 5, 10]), P = polyTire(h, deux), a0 = h.pick([10, 20, 30]);
     const lignes = P.e.map((f, i) => ({ f, a: a0 + i * larg, b: a0 + (i + 1) * larg, x: a0 + (i + 0.5) * larg }));
-    const L = { disc: false, larg, N: 100, lignes, axe: `${V.nom.replace(/^l[ae]s? |^l’/, "")} (${V.u})`, alt: `Polygone de fréquences de ${V.nom}` };
-    const fig = svgPoly(L, [{ e: P.e, val: true }]);
+    const L = { disc: false, quad: true, larg, N: 100, lignes, axe: `${V.nom.replace(/^l[ae]s? |^l’/, "")} (${V.u})`, alt: `Polygone de fréquences de ${V.nom}` };
+    const fig = svgPoly(L, [{ e: P.e }]);
     const eff = P.som.map((i) => P.e[i]), plusHaut = Math.max(...eff);
-    if (lignes[P.e.indexOf(plusHaut)].x === plusHaut) return this.gen(h);
-    const bonne = deux ? "courbe bimodale : population hétérogène" : "courbe unimodale : population homogène";
+    if (Math.abs(lignes[P.e.indexOf(plusHaut)].x - plusHaut) <= 0.2 * plusHaut) return this.gen(h);   // le centre de la classe, lu en abscisse, reste hors de la tolérance
+    const bonne = deux ? "courbe bimodale : population hétérogène, à deux groupes" : "courbe unimodale : population homogène, à un sommet";
     const leurres = deux
       ? [KO("courbe unimodale : population homogène, mais très étalée", "Tu as lu deux sommets comme un grand écart-type. Un seul groupe, même très étalé, n’a qu’une bosse ; deux sommets montrent deux groupes mêlés.", "deux sommets lus comme un grand écart-type"),
         KO("courbe bimodale : les classes ont coupé un groupe en deux", "Tu as cru que les classes créent les deux sommets. Les classes rangent les individus, elles n’en créent pas : deux bosses viennent de deux groupes.", "les classes créent deux sommets")]
-      : [KO("courbe unimodale : lignée pure, c’est prouvé", "Un seul sommet n’est pas la preuve d’une lignée pure : seule la façon dont le lot est formé le dit.", "un sommet pris pour une lignée pure prouvée"),
-        KO("courbe unimodale : population hétérogène, les individus diffèrent", "Tu as pris « les individus diffèrent » pour « population hétérogène ». Tout lot varie : c’est le nombre de sommets qui compte.", "toute variation prise pour un mélange")];
+      : [KO("courbe unimodale : lignée pure, un seul génotype", "Un seul sommet n’est pas la preuve d’une lignée pure : seule la façon dont le lot est formé le dit.", "un sommet pris pour une lignée pure prouvée"),
+        KO("courbe unimodale : population hétérogène, très variée", "Tu as pris « les individus varient » pour « population hétérogène ». Tout lot varie : c’est le nombre de sommets qui compte.", "toute variation prise pour un mélange")];
     return {
       enonce: `<p>Voici le polygone de fréquences de ${V.nom} pour un lot de 100 ${V.pl} (données inventées).</p>`,
       figure: fig,
       questions: [
         qcm(h, "Que peut-on conclure sur la population ?", bonne, leurres, "population homogène ou hétérogène"),
-        { type: "nombre", sujet: "lire l’effectif d’un sommet", q: `Combien ${de(V.pl)} compte la classe la plus peuplée ?`, reponse: plusHaut, tol: { abs: 0.01 }, unite: V.pl,
-          indice: "Lis l’ordonnée du point le plus haut.", pieges: [{ v: lignes[P.e.indexOf(plusHaut)].x, fb: "Tu as donné le centre de la classe. Le nombre d’individus se lit en ordonnée.", erreur: "effectif d’un sommet pris pour sa valeur" }] },
+        { type: "nombre", sujet: "lire l’effectif d’un sommet", q: `Environ combien ${de(V.pl)} compte la classe la plus peuplée ?`, reponse: plusHaut, tol: { rel: 0.1 }, unite: V.pl,
+          indice: "Lis l’ordonnée du point le plus haut : une ligne tous les 5 individus.", pieges: [{ v: lignes[P.e.indexOf(plusHaut)].x, fb: "Tu as donné le centre de la classe. Le nombre d’individus se lit en ordonnée.", erreur: "effectif d’un sommet pris pour sa valeur" }] },
       ],
       correction: [
         { t: deux ? "Le polygone a deux sommets : la courbe est bimodale, deux groupes se sont mêlés." : "Le polygone a un seul sommet : la courbe est unimodale." },
         { t: deux ? "La population est hétérogène." : "La population est homogène : c’est la convention de la leçon, qui ne prouve pas à elle seule une lignée pure." },
-        { t: `La classe la plus peuplée compte ${plusHaut} ${V.pl}.` },
+        { t: `La classe la plus peuplée compte ${plusHaut} ${V.pl} ; sur le graphe, une lecture à 10 % près convient.` },
       ],
     };
   },
@@ -380,19 +361,19 @@ const ex6 = {
       const fig = svgPoly(L, [{ e: depart }, { e: desc, acc: true, tir: true }]);
       const choisis = haut ? "les plus grands" : "les plus petits";
       const origine = pure ? "formé d’une lignée pure, issue par autofécondations successives d’une plante homozygote" : "formé de plusieurs lignées pures mêlées";
-      const bonne = pure ? `inefficace : le décalage est très petit devant σ` : `efficace : le décalage est de plus d’un σ`;
+      const bonne = pure ? `inefficace : le décalage est très petit devant σ` : `efficace : le décalage des moyennes dépasse un σ`;
       const leurres = pure
         ? [KO("efficace : la moyenne des descendants a changé", "Tu as pris tout changement de la moyenne pour une sélection efficace. Un décalage minuscule devant σ ne compte pas : les deux polygones se superposent.", "tout changement de moyenne pris pour une sélection efficace"),
           KO("inefficace : les individus de la lignée sont tous identiques", "Le verdict est juste, la raison ne l’est pas. Tu as cru qu’une lignée pure a des individus tous identiques. Ils ont le même génotype, mais des phénotypes différents, dus au milieu : il y a des extrêmes, qui ne s’héritent pas.", "lignée pure prise pour des individus identiques")]
-        : [KO(haut ? "inefficace : les descendants ne dépassent pas les plus grands du lot de départ" : "inefficace : les descendants ne descendent pas sous les plus petits du lot de départ", "Tu as exigé que les descendants égalent les individus choisis, ou les dépassent. La sélection est efficace dès que le polygone des descendants est nettement décalé, même s’il reste en deçà des extrêmes du lot.", "descendants pris pour les parents choisis"),
-          KO("inefficace : le décalage est très petit devant σ", "Tu as jugé petit un décalage qui dépasse un σ. Compare la différence des deux moyennes au σ des descendants : elle est de plus d’un σ, les deux polygones sont nettement décalés.", "décalage de plus d’un σ jugé petit")];
+        : [KO("inefficace : les descendants n’égalent pas les choisis", "Tu as exigé que les descendants égalent les individus choisis, ou les dépassent. La sélection est efficace dès que le polygone des descendants est nettement décalé, même s’il reste en deçà des extrêmes du lot.", "descendants pris pour les parents choisis"),
+          KO("inefficace : le décalage est petit devant σ", "Tu as jugé petit un décalage qui dépasse un σ. Compare la différence des deux moyennes au σ des descendants : elle est de plus d’un σ, les deux polygones sont nettement décalés.", "décalage de plus d’un σ jugé petit")];
       const rend = pure
         ? qcm(h, "Que conclure pour le rendement ?", "resélectionner dans cette lignée ne servira à rien : il faut une autre lignée",
           [KO("resélectionner chaque année dans cette lignée finira par améliorer le rendement", "Tu as cru que sélectionner améliore toujours. Dans une lignée pure, choisir les plus beaux ne change pas la moyenne de la descendance.", "sélectionner améliore toujours"),
-            KO("mieux nourrir les individus : leurs descendants seront plus productifs", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")], "la sélection pour le rendement")
+            KO("mieux nourrir les individus : leurs descendants produiront plus", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")], "la sélection pour le rendement")
         : qcm(h, "Que conclure pour le rendement ?", "isoler dans ce mélange une lignée pure productive, puis la cultiver",
           [KO("resélectionner sans fin dans la lignée isolée pour la rendre meilleure", "Tu as cru que sélectionner améliore toujours. Une fois la lignée pure isolée, la sélection n’a plus d’effet.", "sélectionner améliore toujours"),
-            KO("mieux nourrir les individus : leurs descendants seront plus productifs", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")], "la sélection pour le rendement");
+            KO("mieux nourrir les individus : leurs descendants produiront plus", "Tu as cru que l’acquis s’hérite. Ce que le milieu apporte à un individu ne se transmet pas à ses descendants.", "l’acquis s’hérite")], "la sélection pour le rendement");
       return {
         enonce: `<p>Un lot de 100 ${V.pl} (${V.nom}, données inventées), ${origine}, a une moyenne x̄ = ${f2(S0.xbar, 1)} ${V.u}. On choisit ${choisis} individus et on les fait se reproduire : leurs descendants ont pour moyenne ${f2(S1.xbar, 1)} ${V.u} et pour écart-type σ ≈ ${f2(S1.sigma, 1)} ${V.u}. Les deux polygones sont tracés (départ en trait plein, descendants en tirets).</p>`,
         figure: fig,

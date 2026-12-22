@@ -28,6 +28,9 @@
 .pilote[data-pilote="biometrie"] .bi-bande { fill-opacity: 0.14; }
 .dark .pilote[data-pilote="biometrie"] .bi-bande { fill-opacity: 0.22; }
 
+/* « graines semées » et les noms des moyennes : une verticale passe derrière les mots, pas dedans */
+.pilote[data-pilote="biometrie"] [data-pilote-scene] .bi-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 8px; stroke-linejoin: round; }
+
 /* l'italique de la police condensée des figures perd la hampe du f : les lettres en italique passent à la serif de lecture */
 .pilote[data-pilote="biometrie"] [data-pilote-scene] tspan[font-style="italic"] { font-family: var(--font-reading-serif), Georgia, serif; font-variation-settings: normal; }
 .pilote[data-pilote="biometrie"] i { font-family: var(--font-reading-serif), Georgia, serif; font-variation-settings: normal; }

@@ -77,7 +77,7 @@ export function scenesA(ctx, O) {
     pn.barT = Array.from({ length: 10 }, () => fx(pn.g, 0, 0, "", "t-tick s-ink", "middle"));      // les effectifs des bâtons, par-dessus les traits
     const mkT = E("g", {}, pn.g);
     pn.mk = [0, 1, 2, 3].map(() => ({ l: E("line", { "stroke-width": 2.5, "stroke-dasharray": "7 6" }, mkL), t: fx(mkT, 0, 0, "", "t-lab s-ink", "middle") }));
-    pn.bandL = fx(pn.g, 0, 0, "", "t-lab s-a", "middle");          // l'étiquette de la bande des valeurs choisies, au-dessus des traits des repères
+    pn.bandL = fx(pn.g, 0, 0, "", "t-lab s-a bi-halo", "middle");          // l'étiquette de la bande des valeurs choisies, au-dessus des traits des repères
     pn.som = [0, 1, 2].map(() => fx(pn.g, 0, 0, "", "t-lab s-a", "middle"));
     pn.sig = { g: E("g", {}, pn.g) }; pn.sig.br = E("path", { class: "k-a nofill", "stroke-width": 3 }, pn.sig.g); pn.sig.t = fx(pn.sig.g, 0, 0, "", "t-lab2 s-a", "middle");
     pn.cote = { g: E("g", {}, pn.g) }; pn.cote.br = E("path", { class: "k-ink nofill", "stroke-width": 2.5 }, pn.cote.g); pn.cote.t = fx(pn.cote.g, 0, 0, "", "t-lab2 s-ink", "end");
@@ -241,7 +241,7 @@ export function scenesA(ctx, O) {
         const yl = duo ? G.yt - 40 : ys[r], stl = STY[o.k] || STY.M;
         m.l.setAttribute("x1", o.x); m.l.setAttribute("x2", o.x); m.l.setAttribute("y1", yl + 8); m.l.setAttribute("y2", G.yb); m.l.setAttribute("class", stl.k);
         const cx = clamp(o.x, G.x0 - 20 + w / 2, G.x1 + 40 - w / 2);
-        setFx(m.t, txt); m.t.setAttribute("x", cx.toFixed(1)); m.t.setAttribute("y", yl); m.t.setAttribute("class", `t-lab ${FILL[o.k] || "s-ink"}`);
+        setFx(m.t, txt); m.t.setAttribute("x", cx.toFixed(1)); m.t.setAttribute("y", yl); m.t.setAttribute("class", `t-lab bi-halo ${FILL[o.k] || "s-ink"}`);
         show(m.l, 1); show(m.t, 1);
       });
       // ---- les sommets
