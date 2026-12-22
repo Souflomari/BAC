@@ -52,7 +52,7 @@ scene("toile", {
   },
   build(g) {
     // pas de titre gras : le panneau porte déjà celui de la partie ; le sous-titre donne la machine
-    this.h2 = fx(g, 60, 58, "", "t-sous");
+    this.h2 = fx(g, 60, 58, "", "t-lab2 s-ink");
     this.ul = fx(g, 940, 52, "", "t-cle s-ink", "end");
     // les zones, sous tout le reste
     const cg0 = E("g", { "clip-path": "url(#su-clip)" }, g);
@@ -128,7 +128,12 @@ scene("toile", {
     for (let i = 0; i <= N; i++) { const x = x0 + ((x1 - x0) * i) / N; d += (i ? "L" : "M") + fix(X(x)) + " " + fix(Y(c1(f(x)))); }
     this.cv.setAttribute("d", d); this.cv.style.strokeDashoffset = 1000 * (1 - p.cb);
     show(this.cv, p.cb > 0 ? 1 : 0);
-    const xl = x1 - 0.07 * (x1 - x0); at(this.cvT, X(xl), Y(f(xl)) - 16); show(this.cvT, clamp(p.cb * 2 - 1, 0, 1) * (1 - R.z));
+    // le nom de la courbe : au bout de la partie visible, au-dessus du point le plus haut que le texte surplombe
+    let xl = x1 - 0.07 * (x1 - x0); const yMax = y1 - 0.08 * (y1 - y0);
+    while (f(xl) > yMax && xl > x0) xl -= 0.01 * (x1 - x0);
+    const sort = xl < x1 - 0.08 * (x1 - x0), lt = 104 / U;
+    const cvX = X(xl) - (sort ? 14 : 0), cvY = sort ? Y(f(xl)) + 6 : Y(Math.max(f(xl), f(Math.max(x0, xl - lt)))) - 16;
+    at(this.cvT, cvX, cvY); show(this.cvT, clamp(p.cb * 2 - 1, 0, 1) * (1 - R.z));
     seg(this.dg, x0, x0, x1, x1); show(this.dg, p.diag);
     const xd = Math.min(x1, y1); at(this.dgT, X(xd) + 10, Y(xd) + 4); show(this.dgT, p.diag * (1 - R.z));
     // les zones : entre la courbe et la droite, f(x) > x puis f(x) < x
@@ -197,8 +202,9 @@ scene("toile", {
     const en = clamp(Math.round(p.en), 0, NMAX - 1), un = u[en];
     const ex0 = X(un) + 6, ex1 = X(un) + 16, ey0 = Y(un), ey1 = Y(f(un));
     this.eg.setAttribute("d", `M${fix(ex0)} ${fix(ey0)}L${fix(ex1)} ${fix(ey0)}L${fix(ex1)} ${fix(ey1)}L${fix(ex0)} ${fix(ey1)}`); show(this.eg, p.ecart);
-    const eyT = ey0 + 0.75 * (ey1 - ey0) + 7, ecBox = [ex0 - 4, ex1 + 12 + 118, Math.min(eyT, ey0) - 26, Math.max(eyT, ey0) + 8];
-    at(this.ecT, ex1 + 12, eyT); setFx(this.ecT, `*f*(*${L}*_{*n*}) − *${L}*_{*n*}`); show(this.ecT, p.ecart * (1 - R.z));
+// sous la droite y = x, jamais dessus : au pied de l'accolade, ou à droite de la droite si ce pied touche l'axe gradué
+    const auSol = ey1 < ey0 && yA - ey0 < 60, exT = auSol ? X(un) + 52 : ex1 + 12, eyT = ey1 < ey0 ? ey0 + (auSol ? -12 : 34) : ey0 + 32, ecBox = [ex0 - 4, exT + 118, Math.min(eyT, ey0) - 26, Math.max(eyT, ey0) + 8];
+    at(this.ecT, exT, eyT); setFx(this.ecT, `*f*(*${L}*_{*n*}) − *${L}*_{*n*}`); show(this.ecT, p.ecart * (1 - R.z));
     // l'étiquette de la zone, posée dans la zone : la position la mieux dégagée des bords, de l'escalier, de l'écart et des graduations
     if (zOn > 0) {
       const sA = oA >= oB, W = 112, H = 76;
@@ -207,7 +213,7 @@ scene("toile", {
       for (let i = 1; i <= full && i < V.length; i++) { const [ax, ay] = [X(c1(V[i - 1][0])), Y(c1(V[i - 1][1]))], [bx, by] = [X(c1(V[i][0])), Y(c1(V[i][1]))]; for (let j = 0; j <= 14; j++) marches.push([ax + (bx - ax) * j / 14, ay + (by - ay) * j / 14]); }
       // les noms des deux lignes (y = f(x), y = x), quand ils sont affichés
       const noms = [];
-      if (p.cb > 0.5 && R.z < 0.5) { const qx = X(x1 - 0.07 * (x1 - x0)), qy = Y(f(x1 - 0.07 * (x1 - x0))) - 16; noms.push([qx - 100, qx + 6, qy - 24, qy + 8]); }
+      if (p.cb > 0.5 && R.z < 0.5) { const qx = cvX, qy = cvY; noms.push([qx - 100, qx + 6, qy - 24, qy + 8]); }
       if (p.diag > 0.5 && R.z < 0.5) { const xd2 = Math.min(x1, y1); noms.push([X(xd2) + 4, X(xd2) + 80, Y(xd2) - 20, Y(xd2) + 12]); }
       const marge = (cx, cy) => {
         let m = 1e9;

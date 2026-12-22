@@ -26,7 +26,7 @@ scene("doses", {
   // la quantité au temps t : le saut de +1 (ou +2) au matin n, puis e^{−(t−n) ln 2} jusqu'au matin suivant
   chemin(tmax) {
     const u = this.p.dose2 > 0.5 ? U2 : U_DOSE, X = (t) => this.X(t), Y = (q) => this.Y(q), pts = [[0, 0]];
-    if (tmax <= 1) pts.push([Math.max(0, tmax), 0]);
+    if (tmax < 1) pts.push([Math.max(0, tmax), 0]);
     else {
       pts.push([1, 0], [1, u[1]]);
       for (let k = 1; k < 30 && k < tmax; k++) {
@@ -81,7 +81,7 @@ scene("doses", {
     this.bsT.setAttribute("x", f(X(30))); this.bsT.setAttribute("y", f(Y(bas) + 24)); setFx(this.bsT, "les creux se rapprochent de " + ent(bas)); show(this.bs, p.bas);
     // la valeur au dernier sommet
     const k = Math.max(1, Math.round(n)), uk = u[k];
-    setFx(this.fn, `jour ${k} : *u*_{${k}} ≈ ${fmt6(uk)}`); show(this.fn, p.fin * clamp(p.saw * 2 - 1, 0, 1));
+    setFx(this.fn, `jour ${k} : *u*_{${k}} ${Math.abs(Number(uk.toFixed(6)) - uk) < 1e-12 ? "=" : "≈"} ${fmt6(uk)}`); show(this.fn, p.fin * clamp(p.saw * 2 - 1, 0, 1));
     setFx(this.fn2, k >= 7 ? `il manque ${pl - uk >= 0.01 ? fr(pl - uk, 3) : sciF(pl - uk, 1)} pour atteindre ${ent(pl)}` : ""); show(this.fn2, p.fin * clamp(p.saw * 2 - 1, 0, 1));
     this.tbl.forEach((q) => setFx(q.t, fmt6(U_DOSE[q.n]) + (q.n >= 7 ? "…" : ""))); show(this.tb, p.tab);
   },
@@ -91,7 +91,7 @@ scene("doses", {
 const pw = (b, n) => Math.pow(b, n);
 const exact = (x, d) => fr(x, d);
 const MODES = {
-  tgeo: { t: "Une autre suite", s: "*t*_{*n*} = 0,1 × 1,5^{*n*}", h: ["*n*", "*t*_{*n*}"], N: 9, B: 1, f: (i) => [String(i), fr(tgeo(i), 4)], dx: [150, 360] },
+  tgeo: { t: "Une autre suite", s: "*t*_{*n*} = 0,1 × 1,5^{*n*}", h: ["*n*", "*t*_{*n*}"], N: 9, B: 1, f: (i) => [String(i), fr(Math.round(tgeo(i) * 1e4 + 1e-6) / 1e4, 4)], dx: [150, 360] },
   alt: { t: "Une suite bornée", s: "(−1)^{*n*} reste entre −1 et 1", h: ["*n*", "(−1)^{*n*}"], N: 10, B: 1, f: (i) => [String(i), i % 2 ? "−1" : "1"], dx: [150, 360] },
   demi: { t: "Les puissances de ½", s: "(½)^{*n*}, pour *n* de 0 à 10", h: ["*n*", "(½)^{*n*}"], N: 11, B: 1, f: (i) => [String(i), exact(pw(0.5, i), i)], dx: [110, 420] },
   malthus: { t: "La population et les vivres", s: "une période : 25 ans ; au départ, 1 et 1", h: ["période *n*", "population 2^{*n*}", "vivres 1 + *n*"], N: 10, B: 1, f: (i) => [String(i), ent(pw(2, i)), ent(1 + i)], dx: [150, 420, 700] },
@@ -108,7 +108,7 @@ scene("table", {
   render() {
     const M = MODES[this.p.mode], per = Math.ceil(M.N / M.B), rh = Math.min(46, 460 / per), top = 170, W = M.dx.length;
     this.ti.set(M.t, M.s);
-    const bw = M.B === 2 ? 470 : 0, x0 = M.B === 2 ? 20 : 0;
+    const bw = M.B === 2 ? 470 : 0, x0 = M.B === 2 ? 20 : (1000 - M.dx[W - 1] - 40) / 2;   // un tableau seul est centré
     this.hd.forEach((h, j) => { const b = Math.floor(j / 3), c = j % 3, ok = b < M.B && c < W; if (ok) { h.setAttribute("x", x0 + b * bw + M.dx[c]); h.setAttribute("y", top - 22); setFx(h, M.h[c]); } h.style.opacity = ok ? 1 : 0; });
     this.ln.forEach((l, b) => { const ok = b < M.B; if (ok) { l.setAttribute("x1", x0 + b * bw + 20); l.setAttribute("x2", x0 + b * bw + M.dx[W - 1] + 20); l.setAttribute("y1", top - 10); l.setAttribute("y2", top - 10); } l.style.opacity = ok ? 1 : 0; });
     this.cells.forEach((c, k) => {
