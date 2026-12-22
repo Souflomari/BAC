@@ -66,7 +66,7 @@ const LB = (s) => s.replace(/ ([?:;!»])/g, " $1");
 const ANTERIEUR = "sujet antérieur au cadre 2025";
 const QCOPIE = {
   q2: "Q2 : chez les souris Cox6A, plus d’UCP libère plus de chaleur",
-  q3: "Q3 : C_IV moins actif → UCP plus active → H⁺ revenus par l’UCP → gradient dissipé en chaleur → perte de poids",
+  q3: "Q3 : complexe IV moins actif → UCP plus active → H⁺ revenus par l’UCP → gradient dissipé en chaleur → perte de poids",
 };
 
 /* ---------- les étapes ---------- */
@@ -220,7 +220,7 @@ const STEPS = [
 { cle: "pari-cyanure", beat: 6, scene: "barrage", sujet: "le blocage du complexe IV : O₂ et ATP",
   set: BR({ ...BARRAGE_REF, ti: TI_BARRAGE, su: SU_BARRAGE }),
   text: ["On referme la fuite.", "Le cyanure se fixe sur le complexe IV, le dernier de la chaîne.", { t: "Que deviennent la consommation d’O₂ et l’ATP de la cellule ?", fort: true }],
-  pari: { label: "Je parie", reveal: [{ p: { cn: 1, e: 0, pomp: 0, o2: 0 }, d: 900 }, { p: { H: 0 }, d: 1500 }, { p: { syn: 0, stock: 0, ph: 0 }, d: 1500 }],
+  pari: { label: "Je parie", reveal: [{ p: { cn: 1, pomp: 0 }, d: 900 }, { p: { H: 0 }, d: 1500 }, { p: { syn: 0, stock: 0, ph: 0 }, d: 1500 }],
     apres: { html: "L’ATP n’est pas une réserve : chaque molécule est refaite 1 000 à 1 500 fois par jour. Fiche : [[atp|ATP]]." },
     ...BET([
     ["O₂ non consommé ; ATP de la cellule vite épuisé", "Tu avais vu juste : sans le complexe IV, les électrons ne passent plus, l’O₂ n’est plus consommé et l’ATP de la cellule s’épuise vite."],
@@ -289,9 +289,9 @@ const STEPS = [
 
 /* ===== 10. le rendement (BLOQUÉE à la mise en ligne : 2 860 kJ à lire dans une source d'examen) ===== */
 { cle: "rendement-resp", beat: 10, scene: "table", set: TB({ T: "rend1", rv: 0 }), sujet: "le rendement énergétique de la respiration",
-  text: ["Le rendement compare l’énergie qui se retrouve dans l’ATP à celle du glucose.", { t: "Quel est le rendement de la respiration ?", fort: true }],
+  text: ["Le rendement compare l’énergie qui se retrouve dans l’ATP à celle du glucose.", `Valeur provisoire, à confirmer dans un sujet : ${ent(GLUCOSE_KJ)} kJ par mole de glucose. Au bac, prends celle de l’énoncé.`, { t: "Quel est le rendement de la respiration ?", fort: true }],
   deriv: [
-    { tex: `\\text{1 mol de glucose oxydée libère } ${ent(GLUCOSE_KJ).replace(" ", "\\,")}\\ \\text{kJ}`, alt: `1 mol de glucose oxydée libère ${ent(GLUCOSE_KJ)} kJ`, r: "donnée de l’énoncé" },
+    { tex: `\\text{1 mol de glucose oxydée libère } ${ent(GLUCOSE_KJ).replace(" ", "\\,")}\\ \\text{kJ}`, alt: `1 mol de glucose oxydée libère ${ent(GLUCOSE_KJ)} kJ`, r: "valeur provisoire" },
     { tex: `\\text{1 mol d’ATP hydrolysée libère } ${String(ATP_KJ).replace(".", "{,}")}\\ \\text{kJ}`, alt: `1 mol d’ATP hydrolysée libère ${fr(ATP_KJ)} kJ`, r: "donnée de l’énoncé" }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 700 }],
     apres: { html: `Dans l’ATP : ${R1.atp} × ${fr(ATP_KJ)} = ${ent(KJ_ATP_RESP)} kJ. Le reste, environ ${fr(R_RESTE)}${NB}%, part en chaleur. Fiche : [[rendement]].` }, ...VF([
@@ -359,13 +359,13 @@ const STEPS = [
 { cle: "bac-2-q3", beat: 12, scene: "bac", sujet: "expliquer le rôle de l’UCP par une chaîne (SVT 2024 N, filière PC)",
   set: BC({ jeu: "p24", doc: 4, cp: [[QCOPIE.q2, true]], n: 1, ti: "Document 4, d’après NS 34F 2024", su: "la membrane interne et la protéine UCP" }),
   text: ["Question 3 (2 pts) : expliquer la relation entre l’activité de l’UCP, le fonctionnement de la chaîne respiratoire et la protection contre l’obésité.",
-    "Document 2 : l’activité du complexe C_IV est de 0.5 UA chez Cox6A, de 4 UA chez WT. L’UCP est plus active quand C_IV l’est moins.",
+    "Document 2 : l’activité du complexe IV est de 0.5 UA chez Cox6A, de 4 UA chez WT. L’UCP est plus active quand le complexe IV l’est moins.",
     { t: "Q3 : la chaîne d’explication ?", fort: true }],
   pari: { label: "Réponds", reveal: [{ p: { cp: [[QCOPIE.q2, true], [QCOPIE.q3, true]], n: 2 }, d: 700 }],
     apres: { html: "Corrigé NR 34F, explication : « Diminution de l’activité enzymatique du complexe IV chez les souris Cox6A→ Augmentation de l’activité de l’UCP → Retour (Important) des protons H⁺ vers la matrice à travers la protéine UCP → Dissipation du gradient de protons H⁺ sous forme de chaleur → Augmentation des dépenses énergétiques → Perte de poids (Protection contre l’obésité) » (1.5pt), puis la vérification de l’hypothèse (0.5pt)." }, ...VF([
-    ["C_IV moins actif → UCP plus active → H⁺ revenus par l’UCP → gradient dissipé en chaleur → perte de poids", true, "Oui : les H⁺ pompés reviennent par l’UCP, le gradient se dissipe en chaleur, les dépenses énergétiques augmentent."],
-    ["C_IV moins actif → UCP plus active → H⁺ revenus par l’ATP synthase → plus d’ATP → perte de poids", false, "Tu as cru qu’un découpleur fait de l’ATP. Les H⁺ qui reviennent par l’UCP ne passent pas par l’ATP synthase : le gradient se dissipe en chaleur.", "Par où reviennent les H⁺ quand l’UCP est active ?"],
-    ["C_IV moins actif → UCP plus active → H⁺ pompés vers l’espace → gradient renforcé → perte de poids", false, "Tu as inversé le sens des H⁺. L’UCP les laisse revenir vers la matrice ; elle ne les pompe pas, et le gradient diminue.", "Dans quel sens l’UCP laisse-t-elle passer les H⁺, par rapport aux pompes ?"]]) } },
+    ["complexe IV moins actif → UCP plus active → H⁺ revenus par l’UCP → gradient dissipé en chaleur → perte de poids", true, "Oui : les H⁺ pompés reviennent par l’UCP, le gradient se dissipe en chaleur, les dépenses énergétiques augmentent."],
+    ["complexe IV moins actif → UCP plus active → H⁺ revenus par l’ATP synthase → plus d’ATP → perte de poids", false, "Tu as cru qu’un découpleur fait de l’ATP. Les H⁺ qui reviennent par l’UCP ne passent pas par l’ATP synthase : le gradient se dissipe en chaleur.", "Par où reviennent les H⁺ quand l’UCP est active ?"],
+    ["complexe IV moins actif → UCP plus active → H⁺ pompés vers l’espace → gradient renforcé → perte de poids", false, "Tu as inversé le sens des H⁺. L’UCP les laisse revenir vers la matrice ; elle ne les pompe pas, et le gradient diminue.", "Dans quel sens l’UCP laisse-t-elle passer les H⁺, par rapport aux pompes ?"]]) } },
 { cle: "bac-p1-sens", beat: 12, scene: "bac", sujet: "le sens des H⁺ dans la mitochondrie (SVT 2024 R, Partie I)",
   set: BC({ jeu: "p1", cp: [], n: 0, ti: "Partie I, d’après RS 34F 2024", su: "session de rattrapage, filière PC" }),
   text: [`SVT, filière PC, 2024, rattrapage (${ANTERIEUR}), Partie I, question 2 : la restitution des connaissances.`, { t: "Quel est le sens des H⁺, en a et en b ?", fort: true }],
@@ -423,13 +423,15 @@ const mots = {
 /* ---------- la fin : une ligne de résultat, les paris, les exercices, le détail replié ---------- */
 function finHTML() {
   const P = [
-    ["exao-glucose", "un témoin oublié, le CO₂ attribué à la respiration", "l’exercice « Lire des courbes d’ExAO »"],
+    ["exao-glucose", "un témoin oublié", "l’exercice « Lire des courbes d’ExAO »"],
+    ["exao-sans-o2", "tout le CO₂ attribué à la respiration", "l’exercice « Lire des courbes d’ExAO »"],
     ["krebs-bilan", "la décarboxylation oubliée, un seul pyruvate", "l’exercice « Compter les ATP »"],
     ["bilan-34", "le FADH₂ compté comme un NADH,H⁺", "l’exercice « Compter les ATP »"],
     ["radio-c14", "une étape placée dans le mauvais compartiment", "les exercices « Où se passe l’étape ? » et « Restituer les connaissances »"],
     ["chute", "l’O₂ pris pour le donneur d’électrons", "l’exercice « Restituer les connaissances »"],
     ["pompes", "le sens des H⁺ inversé", "les exercices « Restituer les connaissances » et « Un inhibiteur, une chaîne d’explication »"],
-    ["chaleur", "un découpleur qui ferait plus d’ATP", "l’exercice « Un inhibiteur, une chaîne d’explication »"],
+    ["chaleur", "l’énergie crue détruite quand la membrane fuit", "l’exercice « Un inhibiteur, une chaîne d’explication »"],
+    ["bac-2-q3", "un découpleur qui ferait plus d’ATP", "l’exercice « Un inhibiteur, une chaîne d’explication »"],
     ["bilan-2", "« sans O₂, plus d’ATP »", "l’exercice « Compter les ATP »"],
   ];
   const res = P.map(([k]) => ctx.juste(k));
@@ -440,7 +442,7 @@ function finHTML() {
   if (r("pari-fuite") != null) paris.push(r("pari-fuite") === 0 ? "tu avais vu que la chaîne tourne quand la membrane fuit" : "la chaîne qui tourne malgré la fuite t’a surpris");
   if (r("pari-cyanure") != null) paris.push(r("pari-cyanure") === 0 ? "tu avais vu que l’ATP n’est pas une réserve" : "l’ATP qui s’épuise après le cyanure t’a surpris");
   if (r("pari-sans-o2") != null) paris.push(r("pari-sans-o2") === 0 ? "tu avais vu que la glycolyse manque de R sans O₂" : "la glycolyse arrêtée faute de R t’a surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `Questions « Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P.map(([, piege, ex]) => `${piege} : ${ex}`);
   const suite = ["la leçon du muscle : comment une fibre refait son ATP, et lequel des deux chemins elle prend selon l’effort", "ce que tu as fait ici couvre les capacités du programme sur la respiration, la fermentation et le bilan énergétique, sauf la partie « muscle » du schéma de synthèse"];
@@ -482,7 +484,7 @@ const CTL = {
         const k = T.n;
         $("#tr-q").textContent = k < TAB_O2.length ? `2. Place le point ${k + 1} sur ${TAB_O2.length} : t = ${TAB_O2[k].t} min.` : "Les cinq points sont placés.";
         $("#tr-ok").disabled = k >= TAB_O2.length; v.disabled = k >= TAB_O2.length;
-        $("#tr-fb").innerHTML = ty(msg || (k >= TAB_O2.length ? `L’O₂ consommé en ${TAB_O2[TAB_O2.length - 1].t} min : Δ = ${TAB_O2[0].o2} − ${TAB_O2[TAB_O2.length - 1].o2} = ${DELTA_O2} ${UNITE}. Une perte régulière : une droite qui descend, de pente constante.` : T.ok ? "Règle le curseur, ou touche la figure, puis place le point." : "Une échelle se choisit avant de placer les points."));
+        $("#tr-fb").innerHTML = ty((k >= TAB_O2.length && msg ? `${msg} ` : "") + (k < TAB_O2.length && msg ? msg : k >= TAB_O2.length ? `L’O₂ consommé en ${TAB_O2[TAB_O2.length - 1].t} min : Δ = ${TAB_O2[0].o2} − ${TAB_O2[TAB_O2.length - 1].o2} = ${DELTA_O2} ${UNITE}. Une perte régulière : une droite qui descend, de pente constante.` : T.ok ? "Règle le curseur, ou touche la figure, puis place le point." : "Une échelle se choisit avant de placer les points."));
         apercu();
       };
       root.querySelectorAll("[data-ech]").forEach((b) => b.addEventListener("click", () => {
@@ -583,7 +585,7 @@ const CTL = {
         const val = {}; let bad = null;
         SYNTH_ATP.forEach((a) => { const x = root.querySelector(`[data-at="${a.id}"]`).value; val[a.id] = x === "" ? null : +x; if (val[a.id] !== a.v && !bad) bad = a; });
         T.essaisAt++;
-        if (!bad || T.essaisAt >= 3) { T.at = Object.fromEntries(SYNTH_ATP.map((a) => [a.id, a.v])); T.done = true; sync(bad ? `Les valeurs sont posées : ${SYNTH_ATP.map((a) => `${a.nom} ${a.v}`).join(", ")}. Respiration : ${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp} ATP.` : ""); ctx.majNav(); return; }
+        if (!bad || T.essaisAt >= 3) { T.at = Object.fromEntries(SYNTH_ATP.map((a) => [a.id, a.v])); T.done = true; sync(bad ? `Les valeurs sont posées : ${SYNTH_ATP.map((a) => `${a.nom} ${a.v}`).join(", ")}. Respiration : ${R1.g.atp} + ${R1.m.atp} + ${R1.chaine} = ${R1.atp} ATP. Au bac, tu le dessines à la main : mêmes blocs, mêmes flèches.` : ""); ctx.majNav(); return; }
         const x = val[bad.id], conseil = bad.id === "gly" && x === G1.atpBrut ? "Tu as oublié l’investissement du début." : bad.id === "syn" && x === R1.rh2 * TAUX.NADH ? "Tu as compté le FADH₂ comme un NADH,H⁺." : bad.id === "syn" && x === R1.rh2 ? "Tu as compté chaque RH₂ comme un ATP." : bad.id === "fer" && x === 0 ? "La glycolyse n’a pas besoin d’O₂ : elle forme de l’ATP même sans lui." : "Reprends le compte étape par étape.";
         $("#sy-fb").innerHTML = ty(`Vérifie la voie « ${bad.nom} ». ${conseil}`);
       });

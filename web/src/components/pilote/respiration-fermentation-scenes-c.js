@@ -41,7 +41,7 @@ export function scenesC(ctx, O) {
       fx(D, 70, 196, "Glucose", "t-lab s-ink", "start", 18); fleche(D, 100, 206, 100, 236); fx(D, 114, 228, "hexokinase", "t-lab s-dim", "start", 16);
       fx(D, 70, 266, "Glucose-phosphate", "t-lab s-ink", "start", 18); fleche(D, 100, 276, 100, 306); fx(D, 70, 336, d1.hyalo[4], "t-lab2 s-ink", "start", 19);
       fx(D, 230, 296, d1.hyalo[2], "t-lab s-ink", "start", 18); fx(D, 230, 324, d1.hyalo[3], "t-lab s-ink", "start", 18);
-      fleche(D, 225, 336, 450, 336);
+      ln(D, "k-ink", 3, { x1: 262, y1: 330, x2: 425, y2: 330 }); ln(D, "k-ink", 3, { x1: 425, y1: 330, x2: 425, y2: 180 }); fleche(D, 425, 180, 457, 180);
       this.mit = E("rect", { x: 440, y: 118, width: 510, height: 306, rx: 28, class: "cell" }, D);
       fx(D, 462, 148, "Mitochondrie", "t-lab2 s-ink", "start", 19);
       fx(D, 462, 186, `${d1.hyalo[4]} → ${d1.mito.acetyl}`, "t-lab s-ink", "start", 17);
@@ -54,8 +54,8 @@ export function scenesC(ctx, O) {
       fleche(D, 576, 270, 576, 257);
       fx(D, 642, 296, d1.mito.cycle.nadh, "t-lab s-ink", "start", 18); fx(D, 642, 330, d1.mito.cycle.fadh, "t-lab s-ink", "start", 18);
       fleche(D, 616, 322, 636, 305);
-      ln(D, "k-ink", 3, { x1: 770, y1: 324, x2: 850, y2: 324 }); ln(D, "k-ink", 3, { x1: 830, y1: 290, x2: 850, y2: 290 });
-      fleche(D, 850, 290, 850, 348);
+      ln(D, "k-ink", 3, { x1: 830, y1: 324, x2: 900, y2: 324 }); ln(D, "k-ink", 3, { x1: 830, y1: 290, x2: 900, y2: 290 });
+      fleche(D, 900, 222, 900, 348);
       E("rect", { x: 640, y: 348, width: 300, height: 74, rx: 8, class: "s-bg k-ink", "stroke-width": 3 }, D);
       fx(D, 790, 376, "Phosphorylation", "t-lab2 s-ink", "middle", 16); fx(D, 790, 408, "oxydative", "t-lab2 s-ink", "middle", 16);
       /* le document 3 de NS 34F 2024 : deux histogrammes */

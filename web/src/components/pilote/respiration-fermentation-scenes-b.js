@@ -47,12 +47,18 @@ export function scenesB(ctx, O) {
     return { gg, set(part) { const hr = clamp(part, 0, 1) * h; r.setAttribute("y", f1(y + h - hr)); r.setAttribute("height", f1(hr)); } };
   };
 
+  // les deux noms, à gauche de la jauge, chacun au milieu de sa zone : RH₂ (accent, en haut), R (encre, en bas) ; une zone vide perd son nom
+  const legJauge = (parent, x, y, h) => {
+    const a = fx(parent, x, y, "RH_{2}", "t-lab2 s-a", "end", 17), b = fx(parent, x, y, "R", "t-lab2 s-ink", "end", 17);
+    return (part) => { const r = clamp(part, 0, 1), hr = r * h; a.setAttribute("y", f1(y + (h - hr) / 2 + 6)); b.setAttribute("y", f1(y + h - hr / 2 + 6)); show(a, 1 - r > 0.12 ? 1 : 0); show(b, r > 0.12 ? 1 : 0); };
+  };
+
   /* ============================== schema ============================== */
   const MC = { cx: 330, cy: 372, rx: 265, ry: 170 };
   const POS6 = [ell(MC.cx, MC.cy, MC.rx, MC.ry, 205), ell(MC.cx, MC.cy, MC.rx - 38, MC.ry - 38, 158), null, [MC.cx - 60, MC.cy + 10], ell(MC.cx, MC.cy, MC.rx - 19, MC.ry - 19, 322), [820, 405]];
   const SLOTS = {
     gly: [90, 190, 210, 60], pyr: [90, 320, 210, 60], fer: [90, 470, 210, 60],
-    rh2: [520, 190, 250, 56], kre: [550, 300, 190, 70], cha: [520, 410, 250, 56], syn: [520, 510, 250, 56], o2: [790, 410, 110, 56],
+    rh2: [520, 190, 250, 56], kre: [506, 296, 240, 78], cha: [520, 410, 250, 56], syn: [520, 510, 250, 56], o2: [790, 410, 110, 56],
   };
   const ordre = BLOCS.map((b) => b.id);
   scene("schema", {
@@ -145,7 +151,7 @@ export function scenesB(ctx, O) {
       const fa = ln(this.fm, "k-a", 4, { x1: NX(0) + NW, y1: NY(0), x2: 330, y2: 232 }); this.fh = flecheTete(this.fm, "s-a"); setTete(this.fh, NX(0) + NW, NY(0), 330, 232, 13);
       fx(this.fm, 330 + NW + 14, 238, "une molécule issue du pyruvate", "t-lab s-ink", "start", 17);
       this.gj = E("g", {}, g); this.jr = jauge(this.gj, 880, 190, 44, 170);
-      fx(this.gj, 902, 176, "R · RH_{2}", "t-lab2 s-ink", "middle", 18);
+      this.jl = legJauge(this.gj, 872, 190, 170);
       this.legT = fx(g, 500, 612, "", "t-lab2 s-a", "middle", 20);
       this.ech = fx(g, 40, 640, "niveaux non à l’échelle", "t-tick s-dim", "start");
       ln(g, "k-dim", 3, { x1: 70, y1: 200, x2: 70, y2: 520 }); this.ah = flecheTete(g, "s-dim"); setTete(this.ah, 70, 200, 70, 530, 13); fx(g, 84, 360, "énergie", "t-lab s-dim", "start", 17);
@@ -158,7 +164,7 @@ export function scenesB(ctx, O) {
       this.fl.forEach((f) => { show(f.l, grise); show(f.h, grise); show(f.e, ferm ? 0 : 1); });
       setFx(this.top, p.top > 0.5 ? "RH_{2} → R + 2 H^{+} + 2 e^{−}" : "?"); setFx(this.bot, p.bot > 0.5 ? "½ O_{2} + 2 H^{+} + 2 e^{−} → H_{2}O" : "?");
       show(this.bot, ferm ? 0.28 : 1); show(this.bars[4], ferm ? 0.28 : 1);
-      show(this.fm, ferm ? 1 : 0); show(this.gj, ferm ? 1 : 0); this.jr.set(p.r); setFx(this.legT, p.leg || "");
+      show(this.fm, ferm ? 1 : 0); show(this.gj, ferm ? 1 : 0); this.jr.set(p.r); this.jl(p.r); setFx(this.legT, p.leg || "");
     },
   });
 
@@ -221,7 +227,7 @@ export function scenesB(ctx, O) {
       E("circle", { cx: 100, cy: 230, r: 26, class: "s-bg k-ink", "stroke-width": 4 }, this.rob);
       this.rh = E("g", {}, this.rob); ln(this.rh, "k-ink", 6, { x1: 78, y1: 230, x2: 122, y2: 230 }); ln(this.rh, "k-ink", 6, { x1: 100, y1: 208, x2: 100, y2: 252 });
       ln(this.rob, "k-ink", 5, { x1: 100, y1: 256, x2: 100, y2: 330 }); fx(this.rob, 100, 192, "glycolyse", "t-lab2 s-ink", "middle", 17);
-      this.jr = jauge(g, 78, 340, 44, 190); fx(g, 100, 556, "R · RH_{2}", "t-lab2 s-ink", "middle", 17);
+      this.jr = jauge(g, 78, 340, 44, 190); this.jl = legJauge(g, 70, 340, 190);
       this.sg = E("g", {}, g); this.js = jauge(this.sg, 190, 340, 44, 190, "s-bg", "s-a");
       fx(this.sg, 212, 556, "ATP", "t-lab2 s-ink", "middle", 17); fx(this.sg, 212, 580, "cellule", "t-lab2 s-ink", "middle", 17);
       this.legS = fx(g, 40, 630, "", "t-tick s-dim", "start");
@@ -230,7 +236,7 @@ export function scenesB(ctx, O) {
       const p = this.p, flow = clamp(p.e, 0, 1) * clamp(p.o2, 0, 1) * (1 - clamp(p.cn, 0, 1));
       this.T.set(p.ti, p.su);
       show(this.nm, p.nm); show(this.snA, 1 - clamp(p.sn, 0, 1)); show(this.snB, clamp(p.sn, 0, 1)); this.cx.forEach((c) => show(c.t, p.nm));
-      show(this.ep, clamp(p.e, 0, 1)); this.ep.classList.toggle("rf-flow", flow > 0.5); show(this.eLab, clamp(p.e, 0, 1)); show(this.eau, clamp(p.e, 0, 1));
+      show(this.ep, clamp(p.e, 0, 1)); this.ep.classList.toggle("rf-flow", flow > 0.5); show(this.eLab, clamp(p.e, 0, 1)); show(this.eau, clamp(p.e, 0, 1) * (1 - clamp(p.cn, 0, 1)));
       show(this.o2, clamp(p.o2, 0, 1)); this.o2l.classList.toggle("rf-flow", flow > 0.5);
       const nH = Math.round(clamp(p.H, 0, 1) * NH); this.hp.forEach((c, k) => show(c, k < nH ? 1 : 0)); show(this.hLab, nH > 0 ? 1 : 0);
       const up = clamp(p.sens, 0, 1) * clamp(p.pomp, 0, 1); this.up.forEach((a) => { show(a.l, up); show(a.h, up); });
@@ -240,7 +246,7 @@ export function scenesB(ctx, O) {
       show(this.sg, sk); this.js.set(p.stock); setFx(this.legS, sk > 0.5 ? "jauge d’ATP : schéma, durée non à l’échelle" : "");
       show(this.phg, clamp(p.ph, 0, 1));
       show(this.fu, clamp(p.fuite, 0, 1)); show(this.ch, clamp(p.chal, 0, 1)); show(this.cr, clamp(p.cn, 0, 1));
-      this.jr.set(p.r); show(this.rob, 1); this.rh.classList.toggle("rf-spin", p.gly > 0.5 && p.r > 0.02 && flow > 0.5);
+      this.jr.set(p.r); this.jl(p.r); show(this.rob, 1); this.rh.classList.toggle("rf-spin", p.gly > 0.5 && p.r > 0.02 && flow > 0.5);
       this.rh.style.transformOrigin = "100px 230px";
     },
   });
