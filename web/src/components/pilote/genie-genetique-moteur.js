@@ -387,14 +387,14 @@ export function monterPilote(root) {
             [`On coupe le gène avec ${M_ECO} et on recolle les bouts avec ${M_ECO}`, false, `${M_ECO} coupe, elle ne recolle pas : c’est le rôle d’une autre enzyme, la ligase.`, "Qui recolle les bouts : l’enzyme qui coupe, ou une autre ?"]]),
         } },
       { cle: "bac-2", beat: 9, scene: "table", set: tb({ mode: "lots", n: 3 }), sujet: "comparer la croissance de trois lots sur antibiotique",
-        text: ["Exercice construit, sur la forme des sujets. Document 2 : trois lots de bactéries, mises au contact de plasmides, cultivées avec et sans antibiotique.", "1. En vous basant sur le document 2, comparez la croissance des trois lots sur le milieu contenant l’antibiotique, puis expliquez la présence de la protéine humaine dans le seul lot 1. (1,5 pt, indicatif)", "2. Déduisez ce qu’a subi la bactérie du lot 1. (0,5 pt, indicatif)", { t: "La ligne de la comparaison ?", fort: true }],
+        text: ["Document 2 : trois lots de bactéries, mises au contact de plasmides, cultivées avec et sans antibiotique.", "1. En vous basant sur le document 2, comparez la croissance des trois lots sur le milieu contenant l’antibiotique, puis expliquez la présence de la protéine humaine dans le seul lot 1. (1,5 pt, indicatif)", { t: "La ligne de la comparaison ?", fort: true }],
         pari: {
           label: "Ligne 1",
           apres: { html: `Une comparaison s’appuie sur le document : avec l’antibiotique, les ${LOTS_PV} poussent, le ${LOT_NON} non. (0,5 pt, indicatif)` },
           ...VF([
-            [`Les ${LOTS_PV} poussent, le ${LOT_NON} ne pousse pas`, true, "Oui : c’est ce que montre la colonne « avec antibiotique ». Seuls poussent les lots dont le plasmide porte le gène de résistance."],
-            ["Le lot 1 pousse, les lots 2 et 3 ne poussent pas", false, "Tu as lu la colonne de la protéine humaine : le lot 1 est le seul à la fabriquer. Mais le lot 2 pousse aussi avec l’antibiotique : son plasmide porte le gène de résistance.", "Quelle colonne du document montre la croissance sur antibiotique ? Relis-la, lot par lot."],
-            ["Les lots 1, 2 et 3 poussent, sans différence entre eux", false, `C’est vrai sans antibiotique. Avec lui, le ${LOT_NON} ne pousse pas : il n’a pas de plasmide, donc pas de gène de résistance.`, "La question porte sur le milieu avec antibiotique : lis-tu la bonne colonne ?"]]),
+            [`Les ${LOTS_PV} poussent, pas le ${LOT_NON}`, true, "Oui : c’est ce que montre la colonne « avec antibiotique ». Seuls poussent les lots dont le plasmide porte le gène de résistance."],
+            ["Le lot 1 pousse, pas les lots 2 et 3", false, "Tu as lu la colonne de la protéine humaine : le lot 1 est le seul à la fabriquer. Mais le lot 2 pousse aussi avec l’antibiotique : son plasmide porte le gène de résistance.", "Quelle colonne du document montre la croissance sur antibiotique ? Relis-la, lot par lot."],
+            ["Les lots 1, 2 et 3 poussent tous", false, `C’est vrai sans antibiotique. Avec lui, le ${LOT_NON} ne pousse pas : il n’a pas de plasmide, donc pas de gène de résistance.`, "La question porte sur le milieu avec antibiotique : lis-tu la bonne colonne ?"]]),
         } },
       { cle: "bac-2-prot", beat: 9, scene: "table", set: tb({ mode: "lots", n: 3 }), sujet: "expliquer la présence de la protéine humaine",
         text: ["Même document 2.", { t: "La ligne de l’explication ?", fort: true }],
@@ -407,7 +407,7 @@ export function monterPilote(root) {
             ["La bactérie du lot 1 est devenue humaine : elle fabrique donc la protéine", false, "Une bactérie ne devient pas humaine : elle fabrique une protéine de plus, grâce à un gène de plus.", "Que reçoit la bactérie du lot 1 : un organisme humain, ou un gène ?"]]),
         } },
       { cle: "bac-2-concl", beat: 9, scene: "table", set: tb({ mode: "lots", n: 3 }), sujet: "déduire la modification génétique",
-        text: ["Même document 2.", { t: "La ligne de la déduction ?", fort: true }],
+        text: ["Même document 2.", "2. Déduisez ce qu’a subi la bactérie du lot 1. (0,5 pt, indicatif)", { t: "La ligne de la déduction ?", fort: true }],
         pari: {
           label: "Ligne 3",
           apres: { html: "La déduction nomme la modification génétique, avec ses trois éléments : un gène étranger, exprimé, transmis. (0,5 pt, indicatif)" },

@@ -155,9 +155,9 @@ export function scenesC(ctx) {
       this.d = E("g", {}, g);
       const D = this.d;
       txt(D, 500, 66, "Document 1 : un fragment d’ADN et un plasmide", "t-titre s-ink", "middle");
-      txt(D, 500, 96, "exercice construit, sur la forme des sujets", "t-sous", "middle");
+      txt(D, 500, 96, "exercice construit · positions en paires de bases", "t-sous", "middle");
       // le fragment
-      txt(D, 100, 170, "fragment d’ADN portant la partie codante d’un gène (positions en paires de bases)", "t-sous");
+      txt(D, 100, 170, "fragment d’ADN portant la partie codante d’un gène", "t-sous");
       F.codante.forEach((v) => txt(D, XA(v, F.long), 302, String(v), "t-sous", "middle"));
       E("rect", { x: 100, y: 250, width: 800, height: 12, class: "cell" }, D);
       E("rect", { x: XA(F.codante[0], F.long), y: 236, width: XA(F.codante[1], F.long) - XA(F.codante[0], F.long), height: 40, class: "reg f-a" }, D);
