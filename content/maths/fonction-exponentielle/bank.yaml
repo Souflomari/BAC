@@ -121,7 +121,7 @@
 # (element/109797, pages 3-4) ne montre AUCUN quadrillage sous la question
 # 7, alors que l'énoncé renvoie à un repère « ci-dessous » — confirmé au
 # zoom par le vérificateur, absence du document source et non de la
-# transcription. Reportée à l'élève dans le stem de q7 ci-dessous plutôt que
+# transcription. Reportée à l'élève dans la `note_maison` de l'entrée plutôt que
 # masquée ou inventée (même discipline honnête que l'absence de sujets non
 # trouvés, en tête de fichier).
 #
@@ -346,7 +346,7 @@
 #      AUTHENTIQUE, pas une substitution de plus (une police différente de
 #      la F17 cassée qui produit « £ » et « ³ »). C'est une incohérence du
 #      document officiel, conservée telle quelle dans le stem de q1-3b
-#      ci-dessous, avec une note pour le lecteur.
+#      ci-dessous, avec une ligne pour le lecteur dans `note_maison`.
 #   2. La substitution de police elle-même, sur toute la Partie 3 et sur les
 #      deux « ò »/intégrales de Partie 2 q2-2a. La police cassée (F17) est
 #      RÉELLEMENT INCORPORÉE au PDF (273 884 octets de TrueType) : le dégât
@@ -368,7 +368,7 @@
 # lettres, « entier naturel non nul »). Cette conversion suit la même règle
 # que le repère manquant de bk-2020-n-x4 dans cette même banque (q7) : le
 # stem de q2-4b PORTE le symbole que le sens impose ($\mathbb{N}^*$, pour
-# qu'un élève ne bute jamais sur un trou), ET porte une note explicite
+# qu'un élève ne bute jamais sur un trou), ET la `note_maison` porte la mention
 # disant que le document source ne le porte pas (pour qu'un mainteneur ne
 # croie jamais que le sujet l'imprimait).
 #
@@ -1076,7 +1076,7 @@ entries:
 
           $$g(x) > 0 \text{ sur } ]-\infty,\alpha[\ ;\quad g(\alpha)=0\ ;\quad g(x) < 0 \text{ sur } ]\alpha,0[\ ;\quad g(0)=0\ ;\quad g(x) > 0 \text{ sur } ]0,+\infty[.$$
 
-          Un contrôle algébrique confirme le zéro en $0$ : $g(0) = (0+4)e^{0} - 0 - 4 = 4 - 4 = 0$. Ces deux changements de signe, en $\alpha$ et en $0$, sont exactement les deux abscisses de points d'inflexion attendues à la question suivante — c'est ce qui rendait l'ancienne description « un seul changement de signe » incohérente, et pourquoi la figure a été corrigée (voir `sourcing.note` de cette entrée).
+          Un contrôle algébrique confirme le zéro en $0$ : $g(0) = (0+4)e^{0} - 0 - 4 = 4 - 4 = 0$. Ces deux changements de signe, en $\alpha$ et en $0$, sont exactement les deux abscisses de points d'inflexion attendues à la question suivante.
       - id: q5c
         stem: |-
           **(0,5 pt)** Étudier la concavité de la courbe $(C)$ et déterminer les abscisses des deux points d'inflexions.
@@ -1205,7 +1205,7 @@ entries:
         quadrillage sous la question (« construire … ci-dessous »), cadre
         rectangulaire vide confirmé au zoom par le vérificateur — absence
         du document source, pas une omission de transcription ; reportée
-        honnêtement à l'élève dans le stem de q7 ci-dessous. Voir aussi la
+        honnêtement à l'élève dans la `note_maison` ci-dessous. Voir aussi la
         SCOPE NOTE dédiée en tête de fichier pour les deux techniques hors
         du corps R0–R7 (point d'inflexion, fonction réciproque).
     intro: |-

@@ -78,12 +78,12 @@
 # et « log » sur les quatre pages de la couche texte du PDF source, ZÉRO
 # occurrence. Le Problème est de l'exponentielle pure, du début à la fin.
 #
-# LE TABLEAU DE VARIATIONS DE g (Partie I, donné par l'énoncé) EST DÉCRIT
-# CI-DESSOUS SANS g(0)=0. Le sujet imprime un tableau à trois lignes, SANS
+# LE TABLEAU DE VARIATIONS DE g (Partie I, donné par l'énoncé) EST TRACÉ
+# (figure 2018-n-x4-figure-1) SANS g(0)=0. Le sujet imprime un tableau à trois lignes, SANS
 # colonne intermédiaire : x de -∞ à +∞, un seul « + » pour g'(x) sur toute
 # la largeur, une seule flèche montante pour g(x) de -∞ à +∞ — AUCUNE
 # valeur n'y figure. Si g(0)=0 y était marqué, la question I-1 (« Vérifier
-# que g(0)=0 ») serait vidée de son sens ; l'intro ci-dessous respecte donc
+# que g(0)=0 ») serait vidée de son sens ; la figure respecte donc
 # scrupuleusement cette absence, vérifiée par la passe adversariale du
 # 2026-08-27 sur l'image ET sur la couche texte du PDF (qui ne porte, pour
 # ce bloc, que « x −∞ +∞ / ′ g(x) + / +∞ … g(x) … −∞ » et rien d'autre).
@@ -223,9 +223,9 @@ entries:
         rectangle creux, aucun point de code entre « ) » et « 4.2 » dans le
         flux du PDF) ; converti ici en $\approx$ par conséquence
         mathématique ($f(4)=12e^{-4}+4=4{,}2198\ldots$), jamais présenté à
-        l'élève comme une lecture — voir la note dédiée dans le stem de
-        q-II-5 ci-dessous. Le tableau de variations de $g$ (Partie I) est
-        décrit ci-dessous SANS $g(0)=0$, absent du document, conformément à
+        l'élève comme une lecture — voir la `note_maison`
+        ci-dessous. Le tableau de variations de $g$ (Partie I) est
+        tracé (2018-n-x4-figure-1) SANS $g(0)=0$, absent du document, conformément à
         ce que la vérification a mesuré sur l'image et sur la couche texte
         du PDF.
     intro: |-
