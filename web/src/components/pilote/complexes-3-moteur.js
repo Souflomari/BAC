@@ -106,9 +106,9 @@ const STEPS=[
 {cle:'euler-diff',beat:2,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'eul2',pv:1,segs:'eul2',sub:`le point d’argument ${AS(EUL.k)} et son conjugué`}),sujet:'la différence d’un nombre et de son conjugué',
   text:['Et la différence ? Écris-la pour tout <i>x</i>, sur le modèle de la somme.',{t:`${EI(X)} − ${EI('−'+X)} = ?`,fort:true}],tex:[EULER_LIGNE],
   pari:{...VF([
-    [DIFF.e2,false,`Tu as perdu le ${I} : la partie imaginaire de ${EI(X)} est sin ${X}, et la différence de deux nombres conjugués est imaginaire pure.`,'Pour x = π/4, le point d’arrivée est-il sur l’axe des réels ?'],
+    [DIFF.e2,false,`Deux erreurs : tu as perdu le ${I} (la différence de deux nombres conjugués est imaginaire pure) et tu as retranché dans l’autre ordre (la différence est ${EI(X)} − ${EI('−'+X)}, pas l’inverse).`,'Pour x = π/4, le point d’arrivée est-il sur l’axe des réels ? Et au-dessus ou au-dessous de lui ?'],
     [DIFF.fx,true,`Oui : les parties réelles s’annulent, les parties imaginaires s’ajoutent : ${I} sin ${X} − (−${I} sin ${X}) = 2${I} sin ${X}.`],
-    [DIFF.e3,false,`Tu as retranché dans l’autre ordre : la différence est ${EI(X)} − ${EI('−'+X)}, pas l’inverse.`,`cos ${X} + ${I} sin ${X} moins cos ${X} − ${I} sin ${X} : quel signe devant ${I} sin ${X} ?`]]),
+    [DIFF.e3,false,`Tu as retranché dans l’autre ordre : la différence est ${EI(X)} − ${EI('−'+X)}, pas l’inverse.`,`(cos ${X} + ${I} sin ${X}) moins (cos ${X} − ${I} sin ${X}) : quel signe devant ${I} sin ${X} ?`]]),
     reveal:[{p:{pv:2},d:900},{p:{pv:3},d:1000},{p:{pv:4},d:600}],
     apres:{tex:[[String.raw`\begin{aligned}e^{ix}-e^{-ix}&=(\cos x+i\sin x)-(\cos x-i\sin x)\\&=2i\sin x\end{aligned}`,`(cos ${X} + ${I} sin ${X}) − (cos ${X} − ${I} sin ${X}) = 2${I} sin ${X}`]],html:`Ici, 2${I} sin ${AH(EUL.k)} = ${H(EUL.diff)}.`}}},
 {cle:'euler-nom',beat:2,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'eul3',pv:1,sub:'Un nombre et son miroir'}),sujet:'les formules d’Euler',
@@ -124,9 +124,9 @@ const STEPS=[
   pari:{label:LAB_LIGNE,...VF([
     [M(String.raw`=\dfrac{2+2\cos 2x}{4}`,`= (2 + 2cos 2${X})/4`),true,`Oui : ${EI('2'+X)} + ${EI('−2'+X)} = 2cos 2${X}, et ${EI(X)}${EI('−'+X)} = ${EI('(<i>x</i> − <i>x</i>)')} = 1 donne 2 × 1 = 2.`],
     [M(String.raw`=\dfrac{2+\cos 2x}{4}`,`= (2 + cos 2${X})/4`),false,`Tu as regroupé ${EI('2'+X)} + ${EI('−2'+X)} en cos 2${X} : c’est 2cos 2${X}. En ${X} = 0, ta ligne vaut ${fr(CARRE.f1(0),2)}, et cos²0 = 1.`,`${EI('2'+X)} + ${EI('−2'+X)} = ? Relis la formule d’Euler.`],
-    [M(String.raw`=\dfrac{2\cos 2x}{4}`,`= (2cos 2${X})/4`),false,`Tu as pris ${EI(X)}${EI('−'+X)} pour 0 : il vaut ${EI('(<i>x</i> − <i>x</i>)')} = <i>e</i><sup>0</sup> = 1. En ${X} = 0, ta ligne vaut ${fr(CARRE.f2(0),1)}, et cos²0 = 1.`,`${EI(X)} × ${EI('−'+X)} = ${EI('(<i>x</i> − <i>x</i>)')} = ?`]]),
+    [M(String.raw`=\dfrac{\cos 2x}{4}`,`= (cos 2${X})/4`),false,`Deux erreurs : tu as pris ${EI(X)}${EI('−'+X)} pour 0, alors qu’il vaut ${EI('(<i>x</i> − <i>x</i>)')} = <i>e</i><sup>0</sup> = 1, et tu as regroupé ${EI('2'+X)} + ${EI('−2'+X)} en cos 2${X} : c’est 2cos 2${X}. En ${X} = 0, ta ligne vaut ${fr(CARRE.f2(0),2)}, et cos²0 = 1.`,`${EI(X)} × ${EI('−'+X)} = ${EI('(<i>x</i> − <i>x</i>)')} = ? Et ${EI('2'+X)} + ${EI('−2'+X)} = ?`]]),
     reveal:[{p:{sup:1},d:1600},{p:{asy:1},d:600}],
-    apres:{tex:[[String.raw`\cos^2x=${linStr(L2,'tex')}`,`${C2} = ${linStr(L2)}`]],html:`<b>${C2} = ${linStr(L2)}.</b> Une onde de ${PER.lin2.tPer}, autour de ${linStr({c0:L2.c0,cos:[],sin:[]})}, qui monte et descend de ${linStr({c0:L2.cos[0][0],cos:[],sin:[]})}. Reprends ton pari du début sur la période : la courbe le tranche.`}}},
+    apres:{tex:[[String.raw`\cos^2x=${linStr(L2,'tex')}`,`${C2} = ${linStr(L2)}`]],html:`<b>${C2} = ${linStr(L2)}.</b> Une onde de ${PER.lin2.tPer}, autour de ${linStr({c0:L2.c0,cos:[],sin:[]})}, qui monte et descend de ${linStr({c0:L2.cos[0][0],cos:[],sin:[]})}. Reprends ton pari du début sur la période : la formule l’explique, le 2<i>x</i> de cos 2<i>x</i> divise la période 2π par 2.`}}},
 {cle:'sin-carre',beat:3,scene:'onde',d:1,set:OD({f:'sin2',cb:0,fs:'lin2s',sup:0,ti:'Une puissance de sinus',sub:'sin^{2}*x*'}),sujet:'linéariser sin²x',
   text:['Même geste pour sin²<i>x</i>, avec la formule d’Euler du sinus.'],tex:[[String.raw`\sin x=\dfrac{e^{ix}-e^{-ix}}{2i}`,`sin ${X} = (${EI(X)} − ${EI('−'+X)})/(2${I})`]],
   deriv:[{tex:String.raw`\sin^2x=\left(\dfrac{e^{ix}-e^{-ix}}{2i}\right)^2`,alt:`${S2} = ((${EI(X)} − ${EI('−'+X)})/(2${I}))²`,r:'La formule d’Euler du sinus.'},
@@ -146,7 +146,7 @@ const STEPS=[
   verifie:{...VF([
     [`2${I} sin 3${X}`,true,`Oui : un nombre et son miroir, pour l’angle 3${X}, ont pour différence ${NW(`2${I} sin 3${X}`)}.`],
     [`2${I} sin³${X}`,false,`Tu as lu l’angle triple comme un cube : sin 3${X} et sin³${X} sont deux fonctions différentes.`,`${EI('3'+X)} = ${EI('(3<i>x</i>)')} : l’angle est 3${X}. La différence d’un nombre et de son miroir, pour l’angle 3${X}, donne ?`],
-    [`2 sin 3${X}`,false,`Tu as perdu le ${I} : la différence d’un nombre et de son miroir est imaginaire pure.`,`La différence d’un nombre et de son miroir est-elle un nombre réel ?`]]),
+    [`2 sin³${X}`,false,`Deux erreurs : tu as perdu le ${I} (la différence d’un nombre et de son miroir est imaginaire pure) et lu l’angle triple comme un cube (sin 3${X} et sin³${X} sont deux fonctions différentes).`,`La différence d’un nombre et de son miroir est-elle un nombre réel ? Et ${EI('3'+X)} = ${EI('(3<i>x</i>)')} : quel est l’angle ?`]]),
     apres:{html:`Pour tout angle <i>kx</i>, la même règle : ${NW(`${EI('<i>k</i>'+X)} − ${EI('−<i>k</i>'+X)} = 2${I} sin <i>k</i>${X}`)}.`}}},
 {cle:'retour-cube',beat:4,scene:'onde',d:1,set:OD({f:'cos3',cb:1,f2:'c3a',f3:'c3b',cb2:0,fs:'lin3',sup:0,ti:'Retour à l’énigme',sub:'la courbe de cos^{3}*x*'}),sujet:'linéariser cos³x',
   text:[`Deux questions restaient : ${C2} est une onde, tu l’as vu. Et ${C3} ?`],
@@ -155,7 +155,7 @@ const STEPS=[
   pari:{label:LAB_LIGNE,...VF([
     [M(String.raw`=\dfrac{\cos 3x+3\cos x}{8}`,`= (cos 3${X} + 3cos ${X})/8`),false,`Tu as regroupé ${EI('3'+X)} + ${EI('−3'+X)} en cos 3${X} : c’est 2cos 3${X}. En ${X} = 0, ta ligne vaut ${fr(CUBE.f1(0),1)}, et cos³0 = 1.`,`${EI('<i>kx</i>')} + ${EI('−<i>kx</i>')} = ?`],
     [M(String.raw`=\dfrac{2\cos 3x+6\cos x}{8}`,`= (2cos 3${X} + 6cos ${X})/8`),true,`Oui : deux paires, ${EI('3'+X)} + ${EI('−3'+X)} = 2cos 3${X} et 3(${EI(X)} + ${EI('−'+X)}) = 6cos ${X}.`],
-    [M(String.raw`=\cos 3x+3\cos x`,`= cos 3${X} + 3cos ${X}`),false,`Tu as perdu le dénominateur 8 en regroupant. En ${X} = 0, ta ligne vaut ${fr(CUBE.f2(0),0)}, et cos³0 = 1.`,'Que devient le /8 de la ligne 2 ?']]),
+    [M(String.raw`=\cos 3x+3\cos x`,`= cos 3${X} + 3cos ${X}`),false,`Deux erreurs : tu as perdu le dénominateur 8, et regroupé ${EI('3'+X)} + ${EI('−3'+X)} en cos 3${X} : c’est 2cos 3${X}. En ${X} = 0, ta ligne vaut ${fr(CUBE.f2(0),0)}, et cos³0 = 1.`,`Que devient le /8 du développement ? Et ${EI('<i>kx</i>')} + ${EI('−<i>kx</i>')} = ?`]]),
     reveal:[{p:{cb2:1},d:1200},{p:{sup:1},d:1400}],
     apres:{tex:[[String.raw`\cos^3x=${linStr(L3,'tex')}`,`${C3} = ${linStr(L3)}`]],html:`<b>Linéariser : une puissance devient une somme de cosinus d’angles multiples.</b> ${C3} n’est pas une onde : c’est la somme de deux ondes, de périodes ${PER.c3a.per} et ${PER.c3b.per}. Contrôle en ${X} = π/3 : cos³(π/3) = ${frQ(CUBE.ctl.cos3)}, et ¼cos π + ¾cos(π/3) = ${frQ(CUBE.ctl.a)} + ${frQ(CUBE.ctl.b)} = ${frQ(CUBE.ctl.somme)}.`}}},
 
@@ -223,14 +223,14 @@ const STEPS=[
     [polStr(Q(2,1),-B23.ku,'html'),false,`Tu as perdu le signe de l’argument : 1 − ${I} est au-dessous de l’axe des réels, son argument est négatif.`,`Le point 1 − ${I} est-il au-dessus ou au-dessous de l’axe des réels ?`],
     [polStr(Q(4,1),-B23.ku,'html'),false,`Deux erreurs : le module est √(1² + 1²) = ${modStr(Q(2,1))} et non 1 + 1, et l’argument est négatif.`,`|1 − ${I}|² = 1² + (−1)² = ? Et le point est-il au-dessus de l’axe ?`]]),
     reveal:[{p:{pv:2},d:1100}],
-    apres:{html:`1 + √3 ${I} = ${polStr(Q(4,1),B23.kv)}. Le produit vaut ${modStr(Q(2,1))} × 2 ${EI(`(${AH(B23.kv)} − ${AH(-B23.ku)})`)} = ${polStr(Q(8,1),B23.kp)} ; divisé par ${B23.den} : ${EK(B23.kp)}, la cible de 1)b). Retrouver la cible d’un « montrer que » est le bon contrôle de ta ligne. Sujet SM, à la portée des trois filières : ces trois questions n’emploient que des outils de ton programme.`}}},
+    apres:{html:`1 + √3 ${I} = ${polStr(Q(4,1),B23.kv)}. Le produit vaut ${modStr(Q(2,1))} × 2 ${EI(`(${AH(B23.kv)} − ${AH(-B23.ku)})`)} = ${polStr(Q(8,1),B23.kp)} ; divisé par ${B23.den} : ${EK(B23.kp)}, de module 1. Retrouver un module égal à 1 après la division est le bon contrôle de ta ligne. Sujet SM, à la portée des trois filières : ces trois questions n’emploient que des outils de ton programme.`}}},
 {cle:'bac-2-b',beat:6,scene:'plan',d:1,set:PL({vue:'bac23',pts:'b23b',pv:1,sub:'Sujet SM 2023'}),sujet:'la tangente par identification',
-  text:[`Développé, le produit vaut (${exStr(B23.p.re)}) + ${I}(${exStr(B23.p.im)}).`,{t:`tan ${AH(B23.kp)} = ?`,fort:true}],
+  text:[`Développé, le produit vaut (${exStr(B23.p.re)}) + ${I}(${exStr(B23.p.im)}).`,{t:`Pour obtenir tan ${AH(B23.kp)} à partir de ce produit, on divise…`,fort:true}],
   html:()=>enonce23b(),
   pari:{...VF([
-    [M(B23.invTex,B23.inv),false,`Tu as pris la tangente à l’envers : tan = sin/cos, la partie imaginaire sur la partie réelle.`,'tan = sin/cos : lequel est la partie imaginaire ?'],
-    [M(B23.tanTex,B23.tanHtml),true,`Oui : tan ${AH(B23.kp)} est le quotient de la partie imaginaire par la partie réelle, le module ${B23.den} se simplifie.`],
-    [M(B23.cosTex,B23.cosHtml),false,`Tu as écrit cos ${AH(B23.kp)}, la partie réelle divisée par ${B23.den} : la tangente est le quotient du sinus par le cosinus.`,`Tu as écrit cos ${AH(B23.kp)}, la partie réelle divisée par ${B23.den}. tan = ?`]]),
+    ['la partie réelle par la partie imaginaire',false,`Tu as pris la tangente à l’envers : tan = sin/cos, la partie imaginaire sur la partie réelle.`,'tan = sin/cos : lequel est la partie imaginaire ?'],
+    ['la partie imaginaire par la partie réelle',true,`Oui : tan ${AH(B23.kp)} est le quotient de la partie imaginaire par la partie réelle, le module ${B23.den} se simplifie.`],
+    [`la partie imaginaire par le module ${B23.den}`,false,`Tu as écrit sin ${AH(B23.kp)}, la partie imaginaire divisée par ${B23.den} : la tangente est le quotient du sinus par le cosinus, le module se simplifie.`,`Diviser la partie imaginaire par ${B23.den} donne le sinus. tan = ?`]]),
     reveal:[{p:{pv:2},d:900}],
     apres:{tex:[[B23.chaine.tex,B23.chaine.alt]],html:'Barème du sujet : 1)b) 0,25 ; 1)c) 0,25.'}}},
 
@@ -257,7 +257,7 @@ const STEPS=[
     [`${EI('2'+X)} + ${EI('−2'+X)} vaut cos 2${X} : ${S2} = ${linStr(Q3.faux.cos)}`,false,`${EI('2'+X)} + ${EI('−2'+X)} vaut 2cos 2${X} : la copie l’a bien regroupé. Son erreur est ailleurs.`,`${EI('<i>kx</i>')} + ${EI('−<i>kx</i>')} = ?`]]),
     apres:{html:`En ${X} = π/2, la copie donne ${fr(Q3.val,0)} ; sin²(π/2) = ${fr(Q3.vrai,0)}.`}}},
 {cle:'q4',beat:7,scene:'quiz',set:{qi:3,rv:0},sujet:'le module oublié à l’identification',
-  text:[`Une copie : « <i>u</i> = 2${EK(1)} = ${exStr(Q4.re)} + ${I}(${exStr(Q4.im)}), donc cos ${AH(1)} = ${exStr(Q4.re)}. »`,{t:'Que penses-tu de cette copie ?',fort:true}],
+  text:[`Une copie : « <i>u</i> = 2${EK(1)} = ${NW(`${exStr(Q4.re)} + ${I}${exStr(Q4.im)}`)}, donc cos ${AH(1)} = ${exStr(Q4.re)}. »`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{label:'Réponds',reveal:[{p:{rv:1},d:900}],...VF([
     [`cos et sin sont intervertis : cos ${AH(1)} = ${exStr(Q4.im)}`,false,`La copie a bien lu la partie réelle. Dans <i>r</i>${EI('θ')}, la partie réelle est <i>r</i>cos θ : elle vaut 2cos ${AH(1)}.`,`Dans <i>r</i>(cos θ + ${I} sin θ), la partie réelle est <i>r</i>cos θ ou <i>r</i>sin θ ?`],
     [`il faut diviser par le module 2 : cos ${AH(1)} = ${exStr(Q4.cos)}`,true,`Oui : la partie réelle de <i>u</i> est <i>r</i> cos ${AH(1)} avec <i>r</i> = 2 : il faut la diviser par 2.`],
@@ -281,9 +281,9 @@ function enonce20(){
 const MB=(tex,alt)=>`<span class="m" data-display="1" data-tex="${String(tex).replace(/"/g,'&quot;')}">${alt}</span>`;
 const enBloc=l=>l.startsWith('<span class="m"')?l:`<p>${ctx.ty(l)}</p>`;
 function enonce23a(){
-  const u=MB(String.raw`u=1+(2-\sqrt{3})\,i`,`<i>u</i> = 1 + (2 − √3) <i>i</i>`), n1=M('1-i','1 − <i>i</i>'), n2=M(String.raw`1+\sqrt{3}\,i`,'1 + √3 <i>i</i>');
+  // le sujet débute par « On considère le nombre complexe u = 1 + (2 − √3) i » ; ce nombre ne sert pas à la question 1 : on ne l'affiche pas
+  const n1=M('1-i','1 − <i>i</i>'), n2=M(String.raw`1+\sqrt{3}\,i`,'1 + √3 <i>i</i>');
   return `<div class="lg-copie lg-enonce">${[
-    `On considère le nombre complexe :`,u,
     `<b>1)</b> <b>a)</b> (0,5) Écrire sous forme exponentielle les nombres complexes : ${n1} et ${n2}`].map(enBloc).join('')}</div>`;
 }
 function enonce23b(){

@@ -82,13 +82,15 @@ check(Math.abs(Math.atan2(cim(P0), cre(P0)) - THETA0 - PI / 4) < 1e-9, "énigme 
 
 /* ---------- partie 2 : l'argument ---------- */
 export const ARGC = { z: C(R(0, 0, -1), -1) };                           // −√3 − i
-ARGC.r = Math.sqrt(qnum(mod2Q(ARGC.z)));                                  // 2
+ARGC.mod2 = mod2Q(ARGC.z);                                                // |z|² = 4
+ARGC.r = Math.sqrt(qnum(ARGC.mod2));                                      // 2
 ARGC.k = argK(ARGC.z);                                                    // −5π/6
 ARGC.arccos = Math.round(Math.acos(cre(ARGC.z) / ARGC.r) / PI12);         // 5π/6 : le cosinus seul
 ARGC.arctan = Math.round(Math.atan(cim(ARGC.z) / cre(ARGC.z)) / PI12);    // π/6 : la tangente seule
 check(ARGC.k === -10 && ARGC.arccos === 10 && ARGC.arctan === 2 && new Set([ARGC.k, ARGC.arccos, ARGC.arctan]).size === 3, "arg-calc");
 export const VALG = { k: 9, r2: 4 };                                      // z = 2e^{i3π/4}
 VALG.z = fromPolar(VALG.r2, VALG.k);                                      // −√2 + i√2
+VALG.m = modStr(Q(VALG.r2, 1), "html");                                   // le module écrit : 2
 VALG.inverse = C(VALG.z.im, VALG.z.re);                                   // cos et sin intervertis : √2 − i√2
 VALG.quadrant = fromPolar(VALG.r2, 12 - VALG.k);                          // le signe du quadrant perdu : √2 + i√2
 check(ceq(VALG.z, C(R(0, -1), R(0, 1))) && !ceq(VALG.inverse, VALG.z) && !ceq(VALG.quadrant, VALG.z) && !ceq(VALG.quadrant, VALG.inverse), "vers-alg");
@@ -128,6 +130,8 @@ export const SPIR = Array.from({ length: 9 }, (_, k) => cpow(W1, k));      // (1
 export const MOIVRE = { n: 8, ok: SPIR[8] };                               // 16
 MOIVRE.r2 = Q(2 ** MOIVRE.n, 1);                                          // ((√2)^8)² = 256, pour le module au carré ; le leurre : (8√2)² = 128
 MOIVRE.fauxR2 = Q(2 * MOIVRE.n ** 2, 1);                                  // 8√2 : le module multiplié par 8
+MOIVRE.mot = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"][MOIVRE.n];   // « huit »
+MOIVRE.tour = angStr(MOIVRE.n * K_W1, "html");                            // n × π/4 = 2π
 check(ceq(MOIVRE.ok, C(16)) && ceq(SPIR[2], C(0, 2)) && ceq(SPIR[4], C(-4)) && ceq(SPIR[6], C(0, -8)) && MOIVRE.n * K_W1 === 24, "moivre");
 export const RAPP = { z: C(1, R(0, 0, -1)) };                              // 1 − i√3
 RAPP.k = argK(RAPP.z);                                                    // −π/3
@@ -152,9 +156,13 @@ check(ceq(ROT.e, ci) && ceq(ROT.ok, C(-1, 2)) && ceq(ROT.sansOm, C(-2, 2)) && ce
 check(!ceq(ROT.sansOm, IZ0) && mod2Q(ROT.v)[0] === mod2Q(csub(ROT.ok, ROT.om))[0], "rotation : ΩM = ΩM′");
 export const RECO = { k: -2 };                                             // z′ = ½(√3 − i)z
 RECO.a = fromPolar(1, RECO.k);
-RECO.deux = cscal(2, RECO.a);                                              // √3 − i
-RECO.ecrit = `½(${H(RECO.deux)})`;
-RECO.tex = `\\dfrac{1}{2}(${TX(RECO.deux)})`;
+RECO.f = 2;                                                                // z′ = (1/f)(√3 − i)z
+RECO.deux = cscal(RECO.f, RECO.a);                                         // √3 − i
+RECO.inv = Q(1, RECO.f);                                                   // ½ : le facteur devant la parenthèse
+RECO.invH = rStr(R(RECO.inv), "html");
+RECO.invT = rStr(R(RECO.inv), "tex");
+RECO.ecrit = `${RECO.invH}(${H(RECO.deux)})`;
+RECO.tex = `${RECO.invT}(${TX(RECO.deux)})`;
 RECO.mod = mod2Q(RECO.a);                                                  // 1
 check(RECO.mod[0] === 1 && ceq(RECO.deux, C(R(0, 0, 1), -1)) && argK(RECO.a) === -2, "reconnaitre");
 export const CENT = { a: ci, b: C(2, -2), m: C(4) };
@@ -200,13 +208,16 @@ BAC18.re2 = rmul(BAC18.d.re, BAC18.d.re)[0];                                // (
 BAC18.im2 = rmul(BAC18.d.im, BAC18.d.im)[0];                                // (√3/2)² = ¾
 BAC18.mod2 = mod2Q(BAC18.q);                                              // |c/a|² = 1
 BAC18.kq = argK(BAC18.q);                                                  // π/3
+BAC18.swap = 6 - BAC18.kq;                                                 // π/6 : cos et sin intervertis
 check(ceq(BAC18.d, C(Q(-1, 2), R(0, 0, Q(1, 2)))) && ceq(BAC18.c, cmul(BAC18.a, BAC18.d1)) && ceq(BAC18.q, BAC18.d1) && BAC18.mod2[0] === 1 && BAC18.kq === 4, "bac 2018");
 check(Math.abs(cmodNum(BAC18.b) - cmodNum(BAC18.a)) < 1e-9 && Math.abs(cmodNum(BAC18.c) - cmodNum(BAC18.a)) < 1e-9, "bac 2018 : OA = OB = OC");
 BAC18.kd = argK(BAC18.d);                                                  // l'argument de d : 2π/3
 check(BAC18.kd === BAC18.K, "bac 2018 : arg d");
 export const BAC19 = { a: C(1, R(0, 0, -1)), b: C(2, 2), c: C(R(0, 0, 1), 1), K: -4 };   // a = 1 − i√3, b = 2 + 2i, c = √3 + i ; R d'angle −π/3
 BAC19.e = fromPolar(1, BAC19.K);                                           // e^{−iπ/3} = ½ − (√3/2)i
-BAC19.demiA = cscal(Q(1, 2), BAC19.a);                                     // ½a
+BAC19.demi = Q(1, 2);                                                      // le ½ de « z′ = ½az » (sujet 2019)
+BAC19.demiH = rStr(R(BAC19.demi), "html");
+BAC19.demiA = cscal(BAC19.demi, BAC19.a);                                  // ½a
 BAC19.h = cmul(BAC19.demiA, BAC19.b);                                      // h = ½ab
 BAC19.p = csub(BAC19.a, BAC19.c);                                          // p = a − c
 BAC19.ip = cmul(ci, BAC19.p);                                              // ip = h
@@ -217,6 +228,7 @@ check(!ceq(cmul(fromPolar(1, 4), BAC19.b), BAC19.h) && !ceq(cadd(BAC19.demiA, BA
 /* ---------- partie 9 : le bilan ---------- */
 export const Q1 = { q: C(0, 2) };                                          // (c − a)/(b − a) = 2i
 Q1.m = MOD(Q1.q);                                                          // |2i| = 2 : AC = 2AB
+Q1.k = argK(Q1.q);                                                         // arg 2i = π/2 : l'angle droit en A
 check(Q1.m === "2", "q1");
 export const Q2 = { a: ci, b: C(4) };                                      // z′ = iz + 4
 Q2.om = cdiv(Q2.b, csub(C(1), Q2.a));                                      // 2 + 2i
@@ -239,7 +251,7 @@ export const OPTS = { ouva: [IZ0, P0, T0], foisa: [FA.tourne, FA.agrandi, FA.az]
 export const ABC = ["A", "B", "C"];
 /** les points supplémentaires : clé → [{ z, nom?, g? }] ; g : le groupe (visible quand pv ≥ g) */
 export const PTS = {
-  w1: [{ z: W1, pos: "m" }],
+  w1: [{ z: W1, pos: "m", ray: true }],
   om1: [{ z: ROT.om, nom: `Ω(${S(ROT.om)})`, pos: "B" }],
   om2: [{ z: CENT.om, nom: `Ω(${S(CENT.om)})`, pos: "B" }],
   omi: [{ z: HOMO.om, nom: `Ω(${S(HOMO.om)})` }],

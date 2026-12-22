@@ -81,8 +81,8 @@ export function buildCuve(ctx, O, g, S) {
   S.qCer = []; for (let k = 0; k < 4; k++) S.qCer.push(E("circle", { class: "k-ink nofill", "stroke-width": 4 }, S.cuQ));
   S.qS = E("circle", { r: 9, class: "s-ink" }, S.cuQ); S.qSL = lab(S.cuQ, 0, 0, "S", "op-g s-ink", "middle", 30);
   S.qG = [line(S.cuQ, 0, 0, 0, 0, "k-ink", 2.5, { "stroke-dasharray": "6 8" }), line(S.cuQ, 0, 0, 0, 0, "k-ink", 2.5, { "stroke-dasharray": "6 8" })];
-  S.qCote = dbl(S.cuQ, "1cm", "k-ink");
-  S.qInt = [0, 1].map(() => ({ b: line(S.cuQ, 0, 0, 0, 0, "k-a", 5), n: lab(S.cuQ, 0, 0, "", "op-g s-a", "middle", 28) }));
+  S.qCote = dbl(S.cuQ, `${fr(S20.cote * 100, 0)}cm`, "k-ink");   // la cote du sujet, « 1cm »
+  S.qInt = [0, 1].map(() => ({ b: line(S.cuQ, 0, 0, 0, 0, "k-a", 5), n: lab(S.cuQ, 0, 0, "", "op-g s-a op-halo", "middle", 28) }));
 }
 
 /** les points d'un arc, clippés par le cadre du champ : plusieurs morceaux, un par niveau d'intensité */
@@ -236,7 +236,7 @@ export function buildUs(ctx, O, g, S) {
   [-60, -30, 0, 30, 60].forEach((d) => {
     const a = d * (Math.PI / 180), x1 = S.uCx + (S.uR - 8) * Math.cos(a), y1 = S.uCy + (S.uR - 8) * Math.sin(a), x2 = S.uCx + (S.uR + 8) * Math.cos(a), y2 = S.uCy + (S.uR + 8) * Math.sin(a);
     line(S.uGArc, x1, y1, x2, y2, "k-dim", 2.5);
-    lab(S.uGArc, S.uCx + (S.uR + 34) * Math.cos(a), S.uCy + (S.uR + 34) * Math.sin(a) + 8, `${d}°`, "t-sous s-c", "middle", 22);
+    lab(S.uGArc, S.uCx + (S.uR + 34) * Math.cos(a), S.uCy + (S.uR + 34) * Math.sin(a) + 8, `${d < 0 ? "−" : ""}${Math.abs(d)}°`, "t-sous s-c", "middle", 22);
   });
   S.uR_ = E("g", {}, g);
   E("circle", { r: 15, class: "s-bg k-ink", "stroke-width": 5 }, S.uR_);
@@ -254,7 +254,7 @@ export function buildUs(ctx, O, g, S) {
   S.uGPro = E("g", {}, g);
   line(S.uGPro, px, py + ph, px + pw, py + ph, "k-dim", 2.5); line(S.uGPro, px, py + ph, px, py, "k-dim", 2.5);
   lab(S.uGPro, px + 4, py - 12, "amplitude reçue", "op-s s-c", "start", 22);
-  [-90, -60, -30, 0, 30, 60, 90].forEach((d) => { const x = px + (pw * (d + 90)) / 180; line(S.uGPro, x, py + ph, x, py + ph + 8, "k-dim", 2.5); if (d % 60 === 0 || d === 0) lab(S.uGPro, x, py + ph + 34, `${d}°`, "t-sous s-c", "middle", 22); });
+  [-90, -60, -30, 0, 30, 60, 90].forEach((d) => { const x = px + (pw * (d + 90)) / 180; line(S.uGPro, x, py + ph, x, py + ph + 8, "k-dim", 2.5); if (d % 60 === 0 || d === 0) lab(S.uGPro, x, py + ph + 34, `${d < 0 ? "−" : ""}${Math.abs(d)}°`, "t-sous s-c", "middle", 22); });
   S.uPr = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linejoin": "round" }, g);
   S.uPx = px; S.uPy = py; S.uPw = pw; S.uPh = ph;
   S.uPt = E("circle", { r: 8, class: "s-a" }, g);

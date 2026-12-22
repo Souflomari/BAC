@@ -104,7 +104,7 @@ export const EXERCICES = [
             { v: d1 / 100 / tau, fb: "Tu as divisé par $\\tau$ : de $M_2$ à $M_4$, il s’écoule deux intervalles.", erreur: "Mᵢ₋₁Mᵢ₊₁/τ au lieu de /2τ" },
             { v: d1 / (2 * tau), fb: "Tu as gardé la distance en centimètres : convertis-la en mètres avant de diviser.", erreur: "cm non convertis" },
           ]), "v⃗ = Mᵢ₋₁Mᵢ₊₁/2τ");
-        const q2 = nombre("Calculer la coordonnée $a_x$ de l’accélération moyenne entre $M_3$ et $M_5$, sachant que $v_5=" + fl(v5, 2) + "\\ \\mathrm{m\\cdot s^{-1}}$.", a, TOL, "m·s⁻²", "$a_x=\\dfrac{v_5-v_3}{t_5-t_3}$ : combien de temps entre $M_3$ et $M_5$ ?",
+        const q2 = nombre("Calculer la coordonnée $a_x$ de l’accélération moyenne entre $M_3$ et $M_5$.", a, TOL, "m·s⁻²", "$a_x=\\dfrac{v_5-v_3}{t_5-t_3}$ : $v_5$ se calcule avec $M_4M_6$, comme $v_3$ avec $M_2M_4$. Combien de temps entre $M_3$ et $M_5$ ?",
           pieges(a, TOL, [
             { v: v5 - v3, fb: "Tu as donné la variation de vitesse : divise-la par la durée qui sépare $M_3$ de $M_5$.", erreur: "Δv sans ÷Δt" },
             { v: (v5 - v3) / tau, fb: "Tu as divisé par $\\tau$ : entre $M_3$ et $M_5$, il s’écoule deux intervalles.", erreur: "Mᵢ₋₁Mᵢ₊₁/τ au lieu de /2τ" },
@@ -117,7 +117,7 @@ export const EXERCICES = [
           questions: [q1, q2, q3],
           correction: [
             { tex: `v_3=\\dfrac{M_2M_4}{2\\tau}=\\dfrac{${fl(d1 / 100, 4)}}{${fl(2 * tau, 3)}}=${nb(v3, 3)}\\ ${UV}`, r: "la vitesse en $M_3$ s’obtient avec les deux points qui l’encadrent, en mètres" },
-            { tex: `v_5=${nb(v5, 3)}\\ ${UV}`, r: "même calcul avec $M_4M_6$" },
+            { tex: `v_5=\\dfrac{M_4M_6}{2\\tau}=\\dfrac{${fl(d2 / 100, 4)}}{${fl(2 * tau, 3)}}=${nb(v5, 3)}\\ ${UV}`, r: "même calcul avec $M_4M_6$ : les deux points qui encadrent $M_5$" },
             { tex: `a_x=\\dfrac{v_5-v_3}{2\\tau}=\\dfrac{${nb(v5 - v3, 3)}}{${fl(2 * tau, 3)}}=${nb(a, 2)}\\ ${UA}`, r: "deux intervalles séparent $M_3$ de $M_5$" },
           ],
         };
@@ -267,7 +267,7 @@ export const EXERCICES = [
       });
       Q.push(() => ({
         q: qcm(h, "Quelle expression d’une accélération est homogène ($F$ force, $m$ masse, $\\beta$ angle) ?", "$a=\\dfrac{F}{m}+g\\sin\\beta$",
-          [{ t: "$a=F\\,m+g\\sin\\beta$", fb: "$F\\,m$ n’a pas la dimension d’une accélération : $\\dfrac{F}{m}$ a la dimension $\\mathrm{L\\cdot T^{-2}}$.", erreur: "dimension confondue" },
+          [{ t: "$a=F\\,m+g\\sin\\beta\\cdot t$", fb: "$F\\,m$ n’a pas la dimension d’une accélération ($\\dfrac{F}{m}$ l’a), et $g\\sin\\beta\\cdot t$ est une vitesse : on ne l’ajoute pas à une accélération.", erreur: "dimension confondue" },
             { t: "$a=\\dfrac{F}{m}+g\\sin\\beta\\cdot t$", fb: "$g\\sin\\beta\\cdot t$ est une vitesse, on ne l’ajoute pas à une accélération.", erreur: "dimension confondue" }], "les équations aux dimensions"),
         c: { t: "Homogénéité : $\\dfrac{F}{m}$ et $g\\sin\\beta$ ont la dimension d’une accélération, $\\mathrm{L\\cdot T^{-2}}$ ; on peut les additionner." },
       }));
@@ -374,9 +374,9 @@ export const EXERCICES = [
       const ligne = mont
         ? qcm(h, "Quelle est la projection de $\\Sigma\\vec F=m\\,\\vec a$ sur l’axe $Ox$ dirigé vers le haut du plan ?", "$F-f-m\\,g\\sin\\alpha=m\\,a_x$",
           [{ t: "$F-f+m\\,g\\sin\\alpha=m\\,a_x$", fb: "$\\vec P$ descend alors que l’axe monte : $P_x=-m\\,g\\sin\\alpha$.", erreur: "signe de P_x sur un axe montant" },
-            { t: "$F-f-m\\,g\\cos\\alpha=m\\,a_x$", fb: "$m\\,g\\cos\\alpha$ est la composante perpendiculaire au plan. Le long du plan, c’est $m\\,g\\sin\\alpha$.", erreur: "cos au lieu de sin" }], "la projection sur Ox")
+            { t: "$F-f+m\\,g\\cos\\alpha=m\\,a_x$", fb: "$m\\,g\\cos\\alpha$ est la composante perpendiculaire au plan : le long du plan, c’est $m\\,g\\sin\\alpha$. Et $\\vec P$ descend alors que l’axe monte : $P_x$ est négative.", erreur: "cos au lieu de sin" }], "la projection sur Ox")
         : qcm(h, "Quelle est la projection de $\\Sigma\\vec F=m\\,\\vec a$ sur l’axe $Ox$ dirigé vers le bas du plan ?", "$m\\,g\\sin\\alpha-f=m\\,a_x$",
-          [{ t: "$m\\,g\\cos\\alpha-f=m\\,a_x$", fb: "$m\\,g\\cos\\alpha$ est la composante perpendiculaire au plan. Le long du plan, c’est $m\\,g\\sin\\alpha$.", erreur: "cos au lieu de sin" },
+          [{ t: "$m\\,g\\cos\\alpha+f=m\\,a_x$", fb: "$m\\,g\\cos\\alpha$ est la composante perpendiculaire au plan : le long du plan, c’est $m\\,g\\sin\\alpha$. Et le frottement s’oppose au mouvement : sa coordonnée est $-f$.", erreur: "cos au lieu de sin" },
             { t: "$m\\,g\\sin\\alpha+f=m\\,a_x$", fb: "Tu as compté le frottement dans le sens de la descente. Il s’oppose au mouvement : sa coordonnée est $-f$.", erreur: "frottement ajouté" }], "la projection sur Ox");
       const sens = mont ? "monte" : "descend";
       const corpsA = mont ? `F-f-m\\,g\\sin\\alpha` : `m\\,g\\sin\\alpha-f`;
@@ -440,7 +440,8 @@ export const EXERCICES = [
         }, (s) => s.a > 0 && s.v1 <= 6 * s.sv + 1e-9 && s.t1 <= 6 * s.st + 1e-9 && s.gs - s.a > 0.35 * s.a && s.f > 0.02);
         const { al, mm, st, sv, v0, t1, v1, a, gs, f } = t;
         const fig = svgDroite({ xmax: 6 * st, xs: st, ymax: 6 * sv, ys: sv, xl: { l: "t", u: "s" }, yl: { l: "V_x", u: "m·s⁻¹" }, pts: [[0, v0], [t1, v1]], ligne: [[0, v0], [6 * st, v0 + a * 6 * st]], aria: "Vitesse en fonction du temps : une droite qui ne part pas de zéro", sx: 1, sy: 1 });
-        const tolF = { rel: 0.04 };
+        /* f = m·(g sin α − a_x) hérite de la lecture de a_x (12 %) : la tolérance absolue est celle de m·a_x, jamais moins de 4 % de f */
+        const tolF = { abs: Math.max(mm * a * LU.rel, f * 0.04) };
         return {
           enonce: `<p>Un solide de masse $m=${fl(mm, 1)}\\ \\mathrm{kg}$ descend un plan incliné d’un angle $\\alpha=${al}^\\circ$, avec un frottement d’intensité constante $f$. La courbe donne sa vitesse en fonction du temps (deux points sur des nœuds du quadrillage). On prend $g=10\\ ${UA}$.</p>`,
           figure: fig,
@@ -470,7 +471,8 @@ export const EXERCICES = [
       }, (s) => s.a >= 0.3 && s.a <= 3 && s.X2 <= 4 && s.F > 0);
       const { al, mm, f, T2, X2, a, gs, F } = t;
       const fig = svgDroite({ xmax: T2, xs: T2 / 4, ymax: Math.max(4, Math.ceil(X2)), ys: Math.max(4, Math.ceil(X2)) / 8, xl: { l: "t²", u: "s²" }, yl: { l: "x", u: "m" }, pts: [[T2 / 2, X2 / 2], [T2, X2]], ligne: [[0, 0], [T2, X2]], aria: "Position en fonction du carré du temps : une droite qui passe par l’origine", sx: 1, sy: 2 });
-      const tolF = { rel: 0.04 };
+      /* F = m·(a_x + g sin α) + f hérite de la lecture de a_x (12 %) */
+      const tolF = { abs: Math.max(mm * a * LU.rel, F * 0.04) };
       return {
         enonce: `<p>Un solide de masse $m=${fl(mm, 1)}\\ \\mathrm{kg}$ part du repos et monte un plan incliné d’un angle $\\alpha=${fl(al, 1)}^\\circ$, tiré le long du plan par une force $\\vec F$, avec un frottement d’intensité $f=${fl(f, 1)}\\ \\mathrm{N}$. La courbe donne la position $x$ en fonction de $t^2$ (deux points sur des nœuds du quadrillage). On prend $g=10\\ ${UA}$.</p>`,
         figure: fig,
@@ -500,7 +502,7 @@ export const EXERCICES = [
     titre: "Un problème : descente avec force motrice",
     niveau: 3,
     capacites: [...C1(8, 10), ...PLAN_ID, ...MRUV_ID, ...VT_ID],
-    erreurs: ["cos au lieu de sin", "F/m − g·sin β", "F = m·a : composante du poids oubliée", "x = a·t²", "t_B = 2·AB/a", "v₂/t₂ par l’origine"],
+    erreurs: ["cos au lieu de sin", "signe de P_x sur un axe descendant", "pente doublée", "F = m·a : composante du poids oubliée", "poids ajouté au lieu d’être retranché", "x = a·t²", "t_B = 2·AB/a"],
     gen(h) {
       const t = tire(() => {
         const be = h.pick([10, 15, 20, 30]), mm = h.pick([0.2, 0.5, 1, 2]), st = h.pick([0.5, 1]), sv = h.pick([1, 2]), q = h.int(3, 5), p = h.int(2, 5);
@@ -510,20 +512,21 @@ export const EXERCICES = [
       const { be, mm, st, sv, t1, v1, a, gs, F, AB } = t;
       const tB = Math.sqrt((2 * AB) / a), VB = a * tB, xt = 0.5 * a;
       const fig = svgDroite({ xmax: 6 * st, xs: st, ymax: 6 * sv, ys: sv, xl: { l: "t", u: "s" }, yl: { l: "V_G", u: "m·s⁻¹" }, pts: [[t1, v1]], ligne: [[0, 0], [6 * st, a * 6 * st]], aria: "Vitesse en fonction du temps : une droite qui passe par l’origine", sx: 1, sy: 1 });
-      const tolF = { rel: 0.05 };
+      /* F = m·(a_G − g sin β) hérite de la lecture de a_G (12 %) */
+      const tolF = { abs: Math.max(mm * a * LU.rel, F * 0.05) };
       return {
         enonce: `<p>Un solide de masse $m=${fl(mm, 1)}\\ \\mathrm{kg}$ descend, à partir du repos en $A$, un plan incliné d’un angle $\\beta=${be}^\\circ$ par rapport à l’horizontale, entraîné par une force $\\vec F$ parallèle au plan, de même sens que le mouvement. Les frottements sont négligés. On prend $g=10\\ ${UA}$. La courbe donne la vitesse $V_G$ en fonction du temps (un point sur un nœud du quadrillage). Le solide arrive en $B$ après avoir parcouru $AB=${AB}\\ \\mathrm{m}$.</p>`,
         figure: fig,
         questions: [
           qcm(h, "Quelle est la projection de la deuxième loi sur l’axe $Ox$ dirigé vers le bas du plan ?", "$F+m\\,g\\sin\\beta=m\\,a_G$",
-            [{ t: "$F+m\\,g\\cos\\beta=m\\,a_G$", fb: "$m\\,g\\cos\\beta$ est la composante perpendiculaire au plan. Le long du plan, c’est $m\\,g\\sin\\beta$.", erreur: "cos au lieu de sin" },
-              { t: "$F-m\\,g\\sin\\beta=m\\,a_G$", fb: "L’axe descend comme le poids : $P_x=+m\\,g\\sin\\beta$.", erreur: "F/m − g·sin β" }], "la projection sur Ox"),
+            [{ t: "$F-m\\,g\\cos\\beta=m\\,a_G$", fb: "$m\\,g\\cos\\beta$ est la composante perpendiculaire au plan : le long du plan, c’est $m\\,g\\sin\\beta$. Et l’axe descend comme le poids : $P_x=+m\\,g\\sin\\beta$.", erreur: "cos au lieu de sin" },
+              { t: "$F-m\\,g\\sin\\beta=m\\,a_G$", fb: "L’axe descend comme le poids : $P_x=+m\\,g\\sin\\beta$.", erreur: "signe de P_x sur un axe descendant" }], "la projection sur Ox"),
           nombre("Déterminer graphiquement l’accélération $a_G$.", a, LU, "m·s⁻²", "La droite passe par l’origine : $a_G$ est sa pente.",
-            pieges(a, LU, [{ v: a * 2, fb: "Tu as doublé la pente : $a_G=\\dfrac{V_G}{t}$ à partir de l’origine, sans facteur.", erreur: "v₂/t₂ par l’origine" }]), "lire a sur v(t)"),
+            pieges(a, LU, [{ v: a * 2, fb: "Tu as doublé la pente : $a_G=\\dfrac{V_G}{t}$ à partir de l’origine, sans facteur.", erreur: "pente doublée" }]), "lire a sur v(t)"),
           nombre("Calculer l’intensité $F$ de la force.", F, tolF, "N", "$F=m\\,a_G-m\\,g\\sin\\beta$.",
             pieges(F, tolF, [
               { v: mm * a, fb: "Tu as oublié la composante du poids le long du plan : $F=m\\,a_G-m\\,g\\sin\\beta$.", erreur: "F = m·a : composante du poids oubliée" },
-              { v: mm * (a + gs), fb: "Tu as additionné $g\\sin\\beta$ : le poids aide la descente, il faut le retrancher.", erreur: "F/m − g·sin β" },
+              { v: mm * (a + gs), fb: "Tu as additionné $g\\sin\\beta$ : le poids aide la descente, il faut le retrancher.", erreur: "poids ajouté au lieu d’être retranché" },
             ]), "F à partir de a"),
           nombre(`Écrire $x(t)$ sous la forme $x=k\\,t^2$ : calculer $k$.`, xt, LU, "m·s⁻²", "Parti du repos en $A$ : $x=\\tfrac12 a_G\\,t^2$.",
             pieges(xt, LU, [{ v: a, fb: "Tu as oublié le ½ : $x=\\tfrac12 a_G\\,t^2$.", erreur: "x = a·t²" }]), "x(t) numérique"),

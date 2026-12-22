@@ -20,7 +20,7 @@ E("rect", { x: TP.x0, y: TP.y0 - 6, width: TP.x1 - TP.x0, height: TP.y1 - TP.y0 
 const U = Math.min((TP.x1 - TP.x0) / (W.x1 - W.x0), (TP.y1 - TP.y0) / (W.y1 - W.y0));
 const ox = TP.x0 + ((TP.x1 - TP.x0) - U * (W.x1 - W.x0)) / 2, oy = TP.y1 - ((TP.y1 - TP.y0) - U * (W.y1 - W.y0)) / 2;
 const X = (x) => ox + U * (x - W.x0), Y = (y) => oy - U * (y - W.y0);
-const c3 = (v) => { const r = Number(v.toFixed(3)); return fr(r, (String(r).split(".")[1] || "").length); };
+const c3 = (v) => { const r = Number(v.toFixed(3)); return fr(r, r === Math.round(r) ? 0 : 3); };
 
 scene("toile", {
   p: { cb: 0, diag: 0, k: 0, gk: 0, al: 0 },
@@ -38,7 +38,7 @@ scene("toile", {
     this.cv = E("path", { class: "k-ink nofill", "stroke-width": 3.4, pathLength: 1000, "stroke-dasharray": "1000 1000", d }, cg);
     this.ecV = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, cg);
     this.ecH = E("path", { class: "k-a nofill", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "12 8" }, cg);
-    this.cvT = fx(g, X(2.2), Y(fW(2.2)) - 18, "*y* = *w*(*x*)", "t-lab2 s-ink rc-halo", "start");
+    this.cvT = fx(g, X(0.3), Y(fW(0.3)) - 18, "*y* = *w*(*x*)", "t-lab2 s-ink rc-halo", "start");
     this.dgT = fx(g, X(2.0) + 14, Y(2.0) + 34, "*y* = *x*", "t-lab2 s-ink rc-halo", "start");
     this.fp = E("circle", { cx: X(SUITE.al), cy: Y(SUITE.al), r: 9, class: "s-bg k-ink", "stroke-width": 4 }, g);
     this.fpT = fx(g, X(SUITE.al) - 14, Y(SUITE.al) - 16, `*α* = ${ent(SUITE.al)}`, "t-lab2 s-ink rc-halo", "end");

@@ -70,6 +70,7 @@ return monterLecon(root, (ctx) => {
   const dcLam = fr(DOC.lam * 1000, 1), dcAs = DOC.as.map((a) => fr(a * 1000, 0));
   const dsF1 = ent(DISP.f1), dsF2 = ent(DISP.f2), dsL1 = fr(DISP.lam1 * 100, 1), dsL2 = fr(DISP.lam2 * 100, 1), dsV1 = fr(DISP.v1, 2), dsV2 = fr(DISP.v2, 2), dsEc = ent(((DISP.v2 - DISP.v1) / DISP.v1) * 100);
   const s20v = fr(S20.v, 2), s20d = ent(S20.d * 100), s20c = ent(S20.cote * 100), s20l = fr(S20.lam * 100, 1), s20N = ent(S20.N), s20tau = fr(S20.tau, 1), s20T = fr(S20.T, 3), s20nT = ent(S20.enT);
+  const s20cote = fr(S20.cote * 100, 0);
   const b20 = S20.bareme.map((b) => fr(b, b === 0.5 ? 1 : 2));
   const s22L = fr(S22.L * 100, 1), s22T = ent(S22.T), s22N = ent(S22.N), s22tau = ent(S22.tau), s22v = fr(S22.v, 1), s22lam = ent(S22.lam * 100), s22lam2 = fr(S22.lam, 3);
   const s22F1 = ent(S22.fauxN1), s22F2 = ent(S22.fauxN2), s22Fv = fr(S22.fauxV, 2), s22Fi = fr(S22.fauxVInv, 1), s22Fl = fr(S22.fauxLamL, 1), s22Fm = fr(S22.fauxLamMs, 1);
@@ -107,7 +108,8 @@ return monterLecon(root, (ctx) => {
     .replace(/<\/i>(?= )/g, "</i> "));   // la lettre italique avale l’espace qui la suit : une espace très fine en plus
   const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: ix(x), fb: ix(fb), juste: !!j })) });
   const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: ix(x), ok, fb: ix(fb), indice: ix(indice) })) });
-  const copie = (...l) => `<div class="op-copie">${l.map((x) => `<p>${x}</p>`).join("")}</div>`;
+  const fine = (h) => h.split(/(<[^>]+>)/).map((q, i) => (i % 2 ? q : q.replace(/ ([:;?!])/g, "\u202F$1"))).join("");   // l'espace avant « : » est insécable : le deux-points ne passe pas seul à la ligne
+  const copie = (...l) => fine(`<div class="op-copie">${l.map((x) => `<p>${x}</p>`).join("")}</div>`);
   const copieS = (...l) => copie(...l).replace('class="op-copie"', 'class="op-copie serre"');   // le même, plus serré
   const mat = (tex, alt) => `<span class="m" data-tex="${String(tex).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">${alt}</span>`;
   const sv = (s) => s.replace(/⁻¹/g, "^{−1}").replace(/⁻²/g, "^{−2}").replace(/⁻³/g, "^{−3}");   // texte de scène : exposants en balisage
@@ -130,14 +132,14 @@ return monterLecon(root, (ctx) => {
     { name: "Une paroi percée", court: "Paroi" },
     { name: "Le montage", court: "Montage" },
     { name: "Retour à l’énigme", court: "Retour" },
-    { name: "Deux rythmes, une eau", court: "Milieu" },
+    { name: "Deux rythmes, un milieu imaginé", court: "Milieu" },
     { name: "Au bac", court: "Au bac" },
     { name: "Bilan", court: "Bilan" },
   ];
 
   const TOUTES = [
     /* ===== 0. Ce qu'il faut savoir (1 étape) ===== */
-    { cle: "sav-test", beat: 0, scene: "corde", set: corde({ geste: "bosse", dy: 24, tit: "Une autre corde", sub: `v = ${svV} ${sv(um)}`, v: SAV.v, rub: [{ x: SAV.d, l: "M" }] }), sujet: "τ = d/v : le retard d’un point",
+    { cle: "sav-test", beat: 0, scene: "corde", set: corde({ geste: "bosse", dy: 24, tit: "Une autre corde", sub: `v = ${svV} ${sv(um)}`, v: SAV.v, rub: [{ x: SAV.d, l: "M" }] }), sujet: "*τ* = *d*/*v* : le retard d’un point",
       text: ["La main donne une secousse à *t* = 0.", `Un ruban M est noué à ${svD} m de la main.`],
       verifie: {
         label: "Le ruban démarre à…",
@@ -189,7 +191,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>(a) et (b) se répètent à intervalles égaux : leurs ondes sont périodiques. (c) n’a aucune durée qui la répète. Seule (b) a une élongation fonction sinusoïdale du temps : elle donne une onde progressive [[sinus|sinusoïdale]].</p>" },
       } },
-    { cle: "frequence", beat: 2, scene: "corde", set: corde({ T: T1, str: 0, fv: 1, film: 1, msFilm: 1, tit: "La fréquence", sub: `T = ${frMs} ms` }), sujet: "N = 1/T, avec T en secondes",
+    { cle: "frequence", beat: 2, scene: "corde", set: corde({ T: T1, str: 0, fv: 1, film: 1, msFilm: 1, tit: "La fréquence", sub: `T = ${frMs} ms` }), sujet: "*N* = 1/*T*, avec *T* en secondes",
       text: ["La [[frequence|fréquence]] *N* est le nombre de périodes par seconde : *N* = 1/*T*, en hertz (Hz)."],
       verifie: {
         label: ix("*N* = ?"),
@@ -214,7 +216,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 3. La photo et le film (4 étapes) ===== */
-    { cle: "photo-periodique", beat: 3, scene: "corde", set: corde({ T: PHOTO.T, t: PHOTO.t, regle: PHOTO.pas, tit: "La photo", sub: `photo à t = ${phT} s` }), sujet: "la longueur d’onde : d’une crête à la suivante",
+    { cle: "photo-periodique", beat: 3, scene: "corde", set: corde({ ral: 0, T: PHOTO.T, t: PHOTO.t, regle: PHOTO.pas, tit: "La photo", sub: `photo à t = ${phT} s` }), sujet: "la longueur d’onde : d’une crête à la suivante",
       text: ["Sur la photo, la forme de la corde se répète."],
       verifie: {
         label: "Le motif se répète tous les…",
@@ -226,11 +228,11 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>La [[lambda|longueur d’onde]] <i>λ</i> est la plus petite distance entre deux points qui vibrent de la même façon à chaque instant : ici, d’une crête à la suivante. C’est la périodicité spatiale, à côté de <i>T</i>, la périodicité temporelle.</p>" },
       } },
-    { cle: "crete-pari", beat: 3, scene: "corde", set: corde({ T: CRETE.T, t: CRETE.t0, regle: 0.5, cretes: 1, tp: CRETE.t0, cp: 1, tit: "Une période plus tard", sub: `T = ${T1S} s` }), sujet: "pendant une période, l’onde avance d’une longueur d’onde",
+    { cle: "crete-pari", beat: 3, scene: "corde", set: corde({ ral: 0, T: CRETE.T, t: CRETE.t0, regle: 0.5, cretes: 1, tp: CRETE.t0, cp: 1, tit: "Une période plus tard", sub: `T = ${T1S} s` }), sujet: "pendant une période, l’onde avance d’une longueur d’onde",
       text: [`On laisse la corde courir pendant une période, ${crDur} s.`, "Chaque point déjà atteint refait alors son mouvement."],
       pari: {
         label: `Pendant ces ${crDur} s, la crête peinte avance de…`,
-        reveal: [{ p: { suivi: 1, t: CRETE.t1, trace: 1, rub: [{ x: CRETE.xMk, l: "" }] }, d: 2500 }, { p: { lam: 1, lamNom: 1 }, d: 400 }],   // la cote de λ ne se pose qu'une fois la course finie : pendant la course, elle suivrait la crête puis sauterait en arrière
+        reveal: [{ p: { ral: 1, suivi: 1, t: CRETE.t1, trace: 1, rub: [{ x: CRETE.xMk, l: "" }] }, d: 2500 }, { p: { ral: 0, lam: 1, lamNom: 1 }, d: 400 }],   // la cote de λ ne se pose qu'une fois la course finie : pendant la course, elle suivrait la crête puis sauterait en arrière
         ...BET([
           ["0 m", "Tu confonds le point et la crête. Chaque point reste à sa place et refait son va-et-vient ; la crête passe d’un point à l’autre : elle avance."],
           [`${crD} m`, "Après une période, chaque point déjà atteint a repris son état : là où il y avait une crête, il y en a de nouveau une. Une demi-longueur d’onde mènerait la crête peinte sur un creux."],
@@ -238,7 +240,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p><b>Pendant une période, l’onde avance d’une longueur d’onde.</b></p>" },
       } },
-    { cle: "lambda-vt", beat: 3, scene: "corde", set: corde({ T: CRETE.T, t: CRETE.t1, regle: 0.5, cretes: 1, lam: 1, lamNom: 1, tp: CRETE.t0, cp: 1, suivi: 1, tit: "La relation", sub: `T = ${T1S} s` }), sujet: "λ = v·T",
+    { cle: "lambda-vt", beat: 3, scene: "corde", set: corde({ ral: 0, T: CRETE.T, t: CRETE.t1, regle: 0.5, cretes: 1, lam: 1, lamNom: 1, tp: CRETE.t0, cp: 1, suivi: 1, tit: "La relation", sub: `T = ${T1S} s` }), sujet: "*λ* = *v*·*T*",
       text: ["On cherche une relation entre la longueur d’onde, la célérité et la période."],
       deriv: [{ tex: tx`d=\lambda\ \text{pendant la durée }T`, alt: "d = λ pendant la durée T", r: "en une période *T*, la crête arrive à la place de la suivante" }],
       pari: {
@@ -249,13 +251,13 @@ return monterLecon(root, (ctx) => {
           ["*v*·*T*", true, "Oui : la crête parcourt *v*·*T*, et ce chemin vaut *λ*. Donc *λ* = *v*·*T*."],
           ["*T*/*v*", false, "Tu as inversé la relation de la leçon précédente : *T*/*v* n’est pas une distance. Une distance, c’est une célérité multipliée par une durée.", "Vérifie les unités : (m·s⁻¹) × s donne des mètres."],
         ]),
-        apres: { tex: [[tx`\lambda=v\,T=\dfrac{v}{N}`, "λ = v·T = v/N"]], html: `<p><b>λ est aussi la distance parcourue par l’onde pendant une période.</b> Cette corde a la célérité de la leçon précédente : ${vS} × ${T1S} = ${phLam} m, la longueur d’onde lue sur la photo.</p>` },
+        apres: { tex: [[tx`\lambda=v\,T=\dfrac{v}{N}`, "λ = v·T = v/N"]], html: `<p><b>*λ* est aussi la distance parcourue par l’onde pendant une période.</b> Cette corde a la célérité de la leçon précédente : ${vS} × ${T1S} = ${phLam} m, la longueur d’onde lue sur la photo.</p>` },
       } },
     { cle: "glisse-N", beat: 3, scene: "corde", set: corde({ T: T1, t: GLISSE_N.t, regle: 0.5, cretes: 1, lam: 1, lamNom: 1, tit: "Change le rythme", sub: "même corde", lect: `N = ${fr(GLISSE_N.Ns[0], 1)} Hz` }), ctl: "N",
-      need: () => S.gn.size >= 3, needLabel: "Essaie trois positions d’abord", sujet: "λ suit N : λ = v/N",
+      need: () => S.gn.size >= 3, needLabel: "Essaie trois positions d’abord", sujet: "*λ* suit *N* : *λ* = *v*/*N*",
       text: ["Change le rythme de la main et relance."] },
 
-    { cle: "rappel", beat: 3, scene: "corde", set: corde({ T: 1 / RAPPEL.N, v: RAPPEL.v, Lc: RAPPEL.lon, t: 0, regle: 1, tit: "Une autre corde", sub: `N = ${raN} Hz · v = ${raV} ${sv(um)}` }), sujet: "λ = v/N : la source donne N, le milieu donne v",
+    { cle: "rappel", beat: 3, scene: "corde", set: corde({ T: 1 / RAPPEL.N, v: RAPPEL.v, Lc: RAPPEL.lon, t: 0, regle: 1, tit: "Une autre corde", sub: `N = ${raN} Hz · v = ${raV} ${sv(um)}` }), sujet: "*λ* = *v*/*N* : la source donne *N*, le milieu donne *v*",
       text: ["Une autre corde, où l’onde va plus vite."],
       verifie: {
         label: "Deux crêtes voisines sont à…",
@@ -268,11 +270,11 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 4. Deux points de la corde (3 étapes en SVT, 1 sinon) ===== */
-    { cle: "retard-T", beat: 4, scene: "corde", set: corde({ T: RETARD.T, t: RETARD.t, regle: 0.5, cretes: 1, lam: 1, lamNom: 1, rub: [{ x: RETARD.x, l: "M" }], film: RETARD.x, tit: "Le retard compté en périodes", sub: `λ = ${reLam} m · M à ${reX} m` }), sujet: "τ = (d/λ)·T : le retard en périodes",
-      text: ["Au bac : « Exprimer le retard temporel τ du mouvement de M par rapport au mouvement de S, en fonction de la période T de l’onde. » (2019 N, Q4)"],
+    { cle: "retard-T", beat: 4, scene: "corde", set: corde({ ral: 0, T: RETARD.T, t: RETARD.t, regle: 0.5, cretes: 1, lam: 1, lamNom: 1, rub: [{ x: RETARD.x, l: "M" }], film: RETARD.x, tit: "Le retard compté en périodes", sub: `λ = ${reLam} m · M à ${reX} m` }), sujet: "*τ* = (*d*/*λ*)·*T* : le retard en périodes",
+      text: ["Au bac : « Exprimer le retard temporel *τ* du mouvement de M par rapport au mouvement de S, en fonction de la période *T* de l’onde. » (2019 N, Q4)"],
       verifie: {
         label: ix("*τ* = ?"),
-        reveal: [{ p: { fv: 1 }, d: 1 }, { p: { ym: 1, fm: 1.5 }, d: 1800 }, { p: { dec: 1 }, d: 600 }],
+        reveal: [{ p: { fv: 1 }, d: 1 }, { p: { ral: 1, ym: 1, fm: 1.5 }, d: 1800 }, { p: { ral: 0, dec: 1 }, d: 600 }],
         ...VF([
           [`${reEnT} *T*`, true, `Oui : M est à ${reEnT} longueur d’onde de S, donc en retard de ${reEnT} période.`],
           [`${reF1} *T*`, false, "Tu as pris le retard en secondes pour un nombre de périodes. Le nombre de périodes est la distance divisée par la longueur d’onde.", "Combien de longueurs d’onde entre S et M ?"],
@@ -280,7 +282,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { tex: [[tx`\tau=\dfrac{d}{v}=\dfrac{d}{\lambda}\,T`, "τ = d/v = (d/λ)·T"]], html: `<p>${reX}/${reLam} = ${reEnT} : <i>τ</i> = ${reEnT} <i>T</i> = ${reTau} s.</p>` },
       } },
-    { cle: "phase-pari", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: PHASE.t1, dy: 44, tit: "Deux rubans", sub: `λ = ${pLam} m · A à ${pA} m · B à ${pB} m`, rub: [{ x: PHASE.a, l: "A" }, { x: PHASE.b, l: "B" }], cache: 1 }), sujet: "deux points à λ/2 vibrent en opposition de phase",
+    { cle: "phase-pari", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: PHASE.t1, dy: 44, tit: "Deux rubans", sub: `λ = ${pLam} m · A à ${pA} m · B à ${pB} m`, rub: [{ x: PHASE.a, l: "A" }, { x: PHASE.b, l: "B" }], cache: 1 }), sujet: "deux points à *λ*/2 vibrent en opposition de phase",
       text: ["A et B sont à une demi-longueur d’onde l’un de l’autre.", "L’onde les a atteints tous les deux."],
       pari: {
         label: "Quand A est en haut, B est…",
@@ -292,7 +294,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: "<p>À <i>λ</i>/2 l’un de l’autre, deux points bougent toujours en sens contraires : c’est l’[[opposition|opposition de phase]]. À <i>λ</i>, ils bougent toujours ensemble : ils sont [[enphase|en phase]].</p>" },
       } },
-    { cle: "phase-q", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: PHASEQ.t, dy: 44, tit: "L’état de vibration", sub: `λ = ${pLam} m · d = ${pdS} m`, rub: [{ x: PHASEQ.xA, l: "A" }, { x: PHASEQ.xA + PHASEQ.d, l: "B" }] }), sujet: "en phase si d = kλ, en opposition si d = (2k + 1)λ/2",
+    { cle: "phase-q", beat: 4, scene: "corde", svt: true, set: corde({ T: PHASE.T, t: PHASEQ.t, dy: 44, tit: "L’état de vibration", sub: `λ = ${pLam} m · d = ${pdS} m`, rub: [{ x: PHASEQ.xA, l: "A" }, { x: PHASEQ.xA + PHASEQ.d, l: "B" }] }), sujet: "en phase si *d* = *k**λ*, en opposition si *d* = (2*k* + 1)*λ*/2",
       text: [`Deux points de la corde sont à ${pdS} m l’un de l’autre.`],
       verifie: {
         label: "Les deux points vibrent…",
@@ -320,7 +322,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 6. Vue de dessus (1 étape) ===== */
-    { cle: "cuve", beat: 6, scene: "corde", set: CU({ cm: "mesure", P: 70, lamF: CUVE.lamFig, ncr: CUVE.ncretes, cote: 1, echelle: `échelle 1/${cuE} : 1 cm sur la figure représente ${cuE} cm`, tit: "Vue de dessus", sub: "" }), sujet: "mesurer λ sur plusieurs intervalles, puis appliquer l’échelle",
+    { cle: "cuve", beat: 6, scene: "corde", set: CU({ cm: "mesure", P: 70, lamF: CUVE.lamFig, ncr: CUVE.ncretes, cote: 1, echelle: `échelle 1/${cuE} : 1 cm sur la figure représente ${cuE} cm`, tit: "Vue de dessus", sub: "" }), sujet: "mesurer *λ* sur plusieurs intervalles, puis appliquer l’échelle",
       text: ["Une cuve à ondes, vue de dessus : les cercles sont les crêtes."],
       verifie: {
         label: ix("*λ* = ?"),
@@ -334,7 +336,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 7. Une paroi percée (4 étapes) ===== */
-    { cle: "fente-large-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 80, aC: PAROI.a, lamC: PAROI.lam, tc: 0, tit: "Une large ouverture", sub: `a = ${paA} cm · λ = ${paL} cm` }), sujet: "une ouverture large devant λ laisse passer l’onde presque tout droit",
+    { cle: "fente-large-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 80, aC: PAROI.a, lamC: PAROI.lam, tc: 0, tit: "Une large ouverture", sub: `a = ${paA} cm · λ = ${paL} cm` }), sujet: "une ouverture large devant *λ* laisse passer l’onde presque tout droit",
       text: ["Des crêtes droites arrivent sur une paroi percée d’une ouverture de largeur *a*."],
       pari: {
         label: "Derrière l’ouverture, l’onde…",
@@ -349,7 +351,7 @@ return monterLecon(root, (ctx) => {
     { cle: "glisse-a", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 80, aC: GLISSE_A.as[0], lamC: GLISSE_A.lam, tc: 8, tit: "Rétrécis l’ouverture", sub: `λ = ${paL} cm · a = ${fr(GLISSE_A.as[0], 1)} cm, soit ${ent(GLISSE_A.as[0] / GLISSE_A.lam)} λ` }), ctl: "a",
       need: () => S.ga.has(3), needLabel: "Va jusqu’à a = λ d’abord", sujet: "la diffraction : l’ouverture inférieure ou égale à la longueur d’onde",
       text: ["Rétrécis l’ouverture et relance."] },
-    { cle: "meme-fente-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 50, aC: MEME.a, lamC: MEME.lamApres, ref: MEME.lamAvant, avant: 1, tc: 0, tit: "La même ouverture", sub: `a = ${meA} cm · λ : ${meL1} cm, puis ${meL2} cm` }), sujet: "la condition compare a et λ : on la fait basculer en changeant λ",
+    { cle: "meme-fente-pari", beat: 7, scene: "corde", set: CU({ cm: "paroi", P: 50, aC: MEME.a, lamC: MEME.lamApres, ref: MEME.lamAvant, avant: 1, tc: 0, tit: "La même ouverture", sub: `a = ${meA} cm · λ : ${meL1} cm, puis ${meL2} cm` }), sujet: "la condition compare *a* et *λ* : on la fait basculer en changeant *λ*",
       text: [`L’ouverture reste à ${meA} cm.`, `On change seulement le vibreur : les crêtes passent de ${meL1} cm à ${meL2} cm d’écart.`, "À gauche, l’ancien réglage."],
       pari: {
         label: `Avec les crêtes de ${meL2} cm, derrière l’ouverture, l’onde sera…`,
@@ -383,11 +385,11 @@ return monterLecon(root, (ctx) => {
         ...VF([
           ["sur un arc derrière la fente", true, "Oui : sur un arc, on compare toutes les directions derrière la fente."],
           ["sur l’axe derrière la fente", false, "Tu penses qu’une seule direction suffit. Pour voir l’étalement, il faut comparer plusieurs directions.", "L’étalement se voit derrière l’ouverture, en comparant plusieurs directions."],
-          ["sur un arc devant la fente", false, "Tu as placé le récepteur avant l’ouverture. Il mesurerait l’onde incidente, pas l’onde diffractée.", "L’étalement se voit derrière l’ouverture, en comparant plusieurs directions."],
+          ["contre la fente, face à l’émetteur", false, "Tu as placé le récepteur avant l’ouverture, face à l’émetteur. Il mesurerait l’onde incidente, pas l’onde diffractée.", "L’étalement se voit derrière l’ouverture, en comparant plusieurs directions."],
         ]),
         apres: { html: "<p>R parcourt un arc derrière la fente : l’amplitude reçue décroît quand R s’écarte de l’axe, sans s’annuler. L’onde s’étale de tous côtés.</p>" },
       } },
-    { cle: "doc-diffraction", beat: 8, scene: "courbe", set: CB({ jeu: "profil", tit: "Lire un document", sub: `λ = ${dcLam} mm · fentes de ${dcAs[0]}, ${dcAs[1]} et ${dcAs[2]} mm`, noms: 0 }), sujet: "plus la fente est étroite devant λ, plus l’onde s’étale",
+    { cle: "doc-diffraction", beat: 8, scene: "courbe", set: CB({ jeu: "profil", tit: "Lire un document", sub: `λ = ${dcLam} mm · fentes de ${dcAs[0]}, ${dcAs[1]} et ${dcAs[2]} mm`, noms: 0 }), sujet: "plus la fente est étroite devant *λ*, plus l’onde s’étale",
       text: ["Trois profils d’amplitude selon l’angle, pour trois fentes, dans un ordre mêlé."],
       verifie: {
         label: "Le profil le plus large vient de la fente de…",
@@ -408,8 +410,8 @@ return monterLecon(root, (ctx) => {
         { t: "Pendant une période, l’onde avance d’une longueur d’onde : *λ* = *v*·*T*. Le rythme vient de la source, la célérité vient du milieu.", a: 2, fort: true }] },
 
     /* ===== 10. Deux rythmes, une eau (1 étape) ===== */
-    { cle: "dispersif", beat: 10, scene: "corde", set: CU({ cm: "bandes", P: 100, lam1C: DISP.lam1 * 100, lam2C: DISP.lam2 * 100, b1: `${dsF1} Hz`, b2: `${dsF2} Hz`, tit: "Deux rythmes, une eau", sub: `${dsF1} Hz : λ = ${dsL1} cm · ${dsF2} Hz : λ = ${dsL2} cm` }), sujet: "un milieu dispersif : la célérité dépend de la fréquence",
-      text: ["Même cuve, même eau, deux réglages du vibreur."],
+    { cle: "dispersif", beat: 10, scene: "corde", set: CU({ cm: "bandes", P: 100, lam1C: DISP.lam1 * 100, lam2C: DISP.lam2 * 100, b1: `${dsF1} Hz`, b2: `${dsF2} Hz`, tit: "Un milieu imaginé", sub: `valeurs d’exemple · ${dsF1} Hz : λ = ${dsL1} cm · ${dsF2} Hz : λ = ${dsL2} cm` }), sujet: "un milieu dispersif : la célérité dépend de la fréquence",
+      text: ["Un milieu imaginé, avec des valeurs d’exemple : même cuve, deux réglages du vibreur."],
       verifie: {
         label: "On en conclut que…",
         ...VF([
@@ -417,17 +419,17 @@ return monterLecon(root, (ctx) => {
           ["la mesure est fausse", false, "Tu penses que *v* ne dépend que du milieu. C’est vrai pour une fréquence donnée ; ici, deux fréquences, deux célérités.", "Calcule la célérité *v* = *λ*·*N* pour chaque réglage."],
           ["*v* est à peu près la même", false, `Tu as rapproché deux célérités qui ne le sont pas : ${dsV1} et ${dsV2} ${um}, soit ${dsEc} % d’écart, bien plus qu’une erreur de mesure à la règle.`, "Calcule la célérité *v* = *λ*·*N* pour chaque réglage."],
         ]),
-        apres: { tex: [[tx`v=\lambda\,N`, "v = λ·N"]], html: `<p>${dsV1} ${um} à ${dsF1} Hz, ${dsV2} ${um} à ${dsF2} Hz. Un milieu où la célérité dépend de la fréquence est [[dispersif|dispersif]]. Au bac : « Un milieu est dispersif si la célérité de l’onde dépend de sa période T. » (2024 N, Q1, B)</p>` },
+        apres: { tex: [[tx`v=\lambda\,N`, "v = λ·N"]], html: `<p>Dans cet exemple construit, ${dsV1} ${um} à ${dsF1} Hz, ${dsV2} ${um} à ${dsF2} Hz. Un milieu où la célérité dépend de la fréquence est [[dispersif|dispersif]]. Au bac : « Un milieu est dispersif si la célérité de l’onde dépend de sa période *T*. » (2024 N, Q1, B)</p>` },
       } },
 
     /* ===== 11. Au bac (5 étapes) ===== */
-    { cle: "bac", beat: 11, scene: "corde", set: CU({ cm: "bac", P: 100, tit: "Sujet 2020 N, Ex. II", sub: `v = ${s20v} ${sv(um)}` }), sujet: "la cote couvre deux intervalles : on la divise avant de parler de λ",
+    { cle: "bac", beat: 11, scene: "corde", set: CU({ cm: "bac", P: 100, tit: "Sujet 2020 N, Ex. II", sub: `v = ${s20v} ${sv(um)}` }), sujet: "la cote couvre deux intervalles : on la divise avant de parler de *λ*",
       text: ["Voici l’énoncé et les questions, cités tels quels."],
       html: () => copieS(
-        `II - La pointe S d’un vibreur crée une onde progressive sinusoïdale de fréquence N à la surface libre de l’eau d’une cuve à ondes. L’onde, ainsi créée, se propage sans amortissement ni réflexion avec une célérité ${mat(`v = ${TN(S20.v, 2)}\\ \\text{m.s}^{-1}`, `v = ${s20v} m.s⁻¹`)}.`,
+        `II - La pointe S d’un vibreur crée une onde progressive sinusoïdale de fréquence <i>N</i> à la surface libre de l’eau d’une cuve à ondes. L’onde, ainsi créée, se propage sans amortissement ni réflexion avec une célérité ${mat(`v = ${TN(S20.v, 2)}\\ \\text{m.s}^{-1}`, `v = ${s20v} m.s⁻¹`)}.`,
         `La figure ci-contre reproduit l’aspect de la surface de l’eau à un instant ${mat("t_1", "t₁")}. Les lignes circulaires représentent les crêtes.`,
         `1. (${b20[1]}) En exploitant la figure ci-contre, déterminer la longueur d’onde ${mat("\\lambda", "λ")}.`,
-      ).replace(/<\/div>$/, `<details class="detail"><summary>Questions 2 et 3 du sujet</summary><p>2. (${b20[2]}) Trouver la fréquence N de l’onde.<br>3. (${b20[3]}) On considère un point M de la surface de l’eau situé à une distance ${mat(`d = ${TN(S20.d * 100, 0)}\\ \\text{cm}`, `d = ${s20d} cm`)} de la source S. Calculer le retard temporel ${mat("\\tau", "τ")} du mouvement de M par rapport à celui de la source S.</p></details></div>`),
+      ).replace(/<\/div>$/, `<details class="detail"><summary>Questions 2 et 3 du sujet</summary><p>2. (${b20[2]}) Trouver la fréquence <i>N</i> de l’onde.<br>3. (${b20[3]}) On considère un point M de la surface de l’eau situé à une distance ${mat(`d = ${TN(S20.d * 100, 0)}\\ \\text{cm}`, `d = ${s20d} cm`)} de la source S. Calculer le retard temporel ${mat("\\tau", "τ")} du mouvement de M par rapport à celui de la source S.</p></details></div>`),
       pari: {
         label: "Pour la question 1, le premier geste est…",
         reveal: [{ p: { rep: 1 }, d: 700 }],
@@ -436,7 +438,7 @@ return monterLecon(root, (ctx) => {
           ["prendre la cote pour *λ*", false, "Tu as pris la cote pour *λ*. La cote va de la crête 2 à la crête 4 : elle couvre deux intervalles.", "Combien de longueurs d’onde la cote couvre-t-elle ?"],
           ["écrire *λ* = *v*/*N*", false, "Tu te sers de *N*, que la question 2 demande de trouver. Pour la question 1, il faut d’abord lire *λ* sur la figure.", "*N* est demandé à la question 2 : est-il donné ?"],
         ]),
-        apres: { html: "<p>La cote de 1 cm part de la crête 2 et finit à la crête 4 : elle couvre deux intervalles.</p>" },
+        apres: { html: `<p>La cote de ${s20cote} cm part de la crête 2 et finit à la crête 4 : elle couvre deux intervalles.</p>` },
       } },
     { cle: "bac-ed", beat: 11, scene: "corde", set: CU({ cm: "bac", P: 100, rep: 1, tit: "Sujet 2020 N, Ex. II", sub: `v = ${s20v} ${sv(um)}` }),
       text: ["Voici la rédaction attendue, ligne à ligne.", `Barème imprimé du sujet 2020 N, partie II : ${b20.slice(1).join(" + ")} point.`],
@@ -447,10 +449,10 @@ return monterLecon(root, (ctx) => {
         { tex: tx`\tau=\dfrac{d}{v}=\dfrac{${TN(S20.d, 2)}}{${TN(S20.v, 2)}}=${TN(S20.tau, 1)}\ \mathrm{s}`, alt: `II-3 : τ = ${fr(S20.d, 2)} / ${s20v} = ${s20tau} s`, r: "*d* en mètres" },
         { tex: tx`\tau=${TN(S20.enT, 0)}\,T`, alt: `τ = ${s20nT} T`, r: `la période est *T* = 1/*N* = ${s20T} s` },
       ] },
-    { cle: "bac2-n", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22L} cm` }), sujet: "T se lit d’un maximum au maximum suivant",
+    { cle: "bac2-n", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22L} cm` }), sujet: "*T* se lit d’un maximum au maximum suivant",
       text: ["Sujet de la session de rattrapage 2022. Voici l’énoncé et la question 1."],
       html: () => copie(
-        `On crée, à un instant choisi comme origine des dates ${mat("t = 0", "t = 0")}, en un point S de la surface de l’eau une onde mécanique progressive sinusoïdale de fréquence N. La courbe de la figure ci-contre représente les variations en fonction du temps de l’élongation ${mat("y_M", "y_M")} d’un point M du milieu de propagation situé à la distance ${mat(`L = ${TN(S22.L * 100, 1)}\\ \\text{cm}`, `L = ${s22L} cm`)} du point S.`,
+        `On crée, à un instant choisi comme origine des dates ${mat("t = 0", "t = 0")}, en un point S de la surface de l’eau une onde mécanique progressive sinusoïdale de fréquence <i>N</i>. La courbe de la figure ci-contre représente les variations en fonction du temps de l’élongation ${mat("y_M", "y_M")} d’un point M du milieu de propagation situé à la distance ${mat(`L = ${TN(S22.L * 100, 1)}\\ \\text{cm}`, `L = ${s22L} cm`)} du point S.`,
         `1. (${fr(S22.bareme[0], 1)}) La fréquence de l’onde est :`,
       ),
       verifie: {
@@ -463,7 +465,7 @@ return monterLecon(root, (ctx) => {
         ]),
         apres: { html: `<p>La période se lit d’un maximum au suivant : ${S22.max1} ms, puis ${S22.max2} ms. <i>T</i> = ${s22T} ms, donc <i>N</i> = 1/(${s22T} × 10⁻³) = ${s22N} Hz.</p>` },
       } },
-    { cle: "bac2-v", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22Lmm} mm`, rep: 1 }), sujet: "v = L/τ, avec L en mètres",
+    { cle: "bac2-v", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `L = ${s22Lmm} mm`, rep: 1 }), sujet: "*v* = *L*/*τ*, avec *L* en mètres",
       text: ["Les questions 2 et 3, citées."],
       html: () => copie(
         `2. (${fr(S22.bareme[1], 1)}) Le point M reprend le même mouvement de S avec un retard temporel ${mat("\\tau", "τ")} de valeur :`,
@@ -477,12 +479,12 @@ return monterLecon(root, (ctx) => {
         label: ix("*v* = ?"),
         ...VF([
           [`${s22v} ${um}`, true, `Oui : *v* = ${s22L2} / ${s22t2} = ${s22v} ${um}.`],
-          [`${s22Fv} ${um}`, false, `Tu as écrit ${s22Lmm} mm comme ${fr(S22.fauxM, 4)} m. ${s22Lmm} mm font ${s22L2} m : convertis avec soin.`, `Combien de mètres font ${s22Lmm} mm ?`],
+          [`${s22Fv} ${um}`, false, `Tu as écrit ${fr(S22.fauxM, 4)} m pour ${s22L} cm = ${s22Lmm} mm. Il faut ${s22L2} m : convertis avec soin.`, `Combien de mètres font ${s22L} cm = ${s22Lmm} mm ?`],
           [`${s22Fi} ${um}`, false, "Tu as divisé *τ* par *L*. Une célérité est une distance divisée par une durée.", "Une célérité s’exprime en m·s⁻¹ : quelle grandeur est au numérateur ?"],
         ]),
         apres: { html: `<p><i>v</i> = ${s22L2} / ${s22t2} = ${s22v} ${um} (Q3, A).</p>` },
       } },
-    { cle: "bac2-l", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `v = ${s22v} ${sv(um)} · T = ${s22T} ms`, rep: 1, tau: 1 }), sujet: "λ = v·T, avec T en secondes",
+    { cle: "bac2-l", beat: 11, scene: "courbe", set: CB({ jeu: "bac22r", tit: "Sujet 2022 R, Ex. 2", sub: `v = ${s22v} ${sv(um)} · T = ${s22T} ms`, rep: 1, tau: 1 }), sujet: "*λ* = *v*·*T*, avec *T* en secondes",
       text: ["La question 4 demande la longueur d’onde."],
       html: () => copie(`4. (${fr(S22.bareme[3], 1)}) La longueur d’onde ${mat("\\lambda", "λ")} est :`),
       verifie: {
@@ -496,7 +498,7 @@ return monterLecon(root, (ctx) => {
       } },
 
     /* ===== 12. Bilan (4 étapes) ===== */
-    { cle: "q1", beat: 12, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "λ se lit sur plusieurs intervalles : un de moins que de crêtes",
+    { cle: "q1", beat: 12, scene: "quiz", set: { qi: 0, rv: 0 }, sujet: "*λ* se lit sur plusieurs intervalles : un de moins que de crêtes",
       text: ["Lis la copie, puis réponds."],
       verifie: {
         label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
@@ -518,7 +520,7 @@ return monterLecon(root, (ctx) => {
           ["la raison : la fente accélère l’onde", false, "La fente n’accélère pas l’onde. La célérité vient du milieu, le même des deux côtés.", "De quoi dépend la célérité ?"],
         ]),
       } },
-    { cle: "q3", beat: 12, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "un milieu dispersif : v dépend de N",
+    { cle: "q3", beat: 12, scene: "quiz", set: { qi: 2, rv: 0 }, sujet: "un milieu dispersif : *v* dépend de *N*",
       text: ["Lis la copie, puis réponds."],
       verifie: {
         label: "Quelle erreur la copie contient-elle, s’il y en a une ?",
@@ -572,10 +574,10 @@ return monterLecon(root, (ctx) => {
     sinus: { t: "onde progressive sinusoïdale", d: "Une onde périodique dont la source a une élongation fonction sinusoïdale du temps. Toute onde sinusoïdale est périodique ; une onde périodique n’est pas toujours sinusoïdale." },
     frequence: { t: "fréquence", d: "La fréquence <i>N</i> est le nombre de périodes par seconde : <i>N</i> = 1/<i>T</i>. Elle s’exprime en hertz (Hz)." },
     lambda: { t: "longueur d’onde", d: "La longueur d’onde <i>λ</i> est la distance parcourue par l’onde pendant une période. C’est aussi la plus petite distance entre deux points qui vibrent de la même façon à chaque instant." },
-    stroboscope: { t: "stroboscope", d: "Une source de lumière qui émet des éclairs très brefs, à une fréquence réglable. Le mot vient du grec « tourbillon » et « regarder » : il date des disques à fentes que Plateau, en Belgique, et Stampfer, en Autriche, construisent presque en même temps, en 1833, pour découper un mouvement en instants." },
+    stroboscope: { t: "stroboscope", d: "Une source de lumière qui émet des éclairs très brefs, à une fréquence réglable. Le mot vient du grec « tourbillon » et « regarder » : il date des disques à fentes que Plateau, en Belgique, et Stampfer, en Autriche, construisent presque en même temps, au XIXᵉ siècle, pour découper un mouvement en instants." },
     opposition: { t: "opposition de phase", d: "Deux points vibrent en opposition de phase quand ils bougent toujours en sens contraires : leur distance est (2<i>k</i> + 1)<i>λ</i>/2." },
     enphase: { t: "en phase", d: "Deux points vibrent en phase quand ils font toujours le même mouvement au même instant : leur distance est un nombre entier de longueurs d’onde, <i>k</i><i>λ</i>." },
-    diffraction: { t: "diffraction", d: "Le phénomène que subit une onde qui rencontre une ouverture ou un obstacle de dimension inférieure ou égale à sa longueur d’onde : elle s’étale derrière lui. Grimaldi observe la diffraction de la lumière et forge le mot, dans un livre publié en 1665." },
+    diffraction: { t: "diffraction", d: "Le phénomène que subit une onde qui rencontre une ouverture ou un obstacle de dimension inférieure ou égale à sa longueur d’onde : elle s’étale derrière lui. Grimaldi observe la diffraction de la lumière et forge le mot, dans un livre publié au XVIIᵉ siècle." },
     dispersif: { t: "milieu dispersif", d: "Un milieu est dispersif si la célérité de l’onde qui s’y propage dépend de sa fréquence." },
   };
   Object.values(mots).forEach((m) => { m.d = pct(m.d); });
@@ -598,7 +600,7 @@ return monterLecon(root, (ctx) => {
     const e = bet("diffractee-pari"); if (e != null) bets.push(e ? "tu savais que la diffraction ne change pas la longueur d’onde" : "la longueur d’onde inchangée derrière la paroi t’avait surpris");
     const revoir = vko.map((x) => x.sujet).filter(Boolean);
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/ondes-periodiques/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Période, fréquence, onde sinusoïdale, diffraction, milieu dispersif : exercice 1.</li><li>*λ* = *v*·*T* = *v*/*N*, conversions, même source dans deux milieux : exercice 2.</li><li>Photo d’une corde ou de la cuve, cote, échelle, retard en périodes : exercice 3.</li><li>Film d’un point, période, célérité : exercice 4.</li><li>Diffraction, document, montage : exercice 5.</li><li>Milieu dispersif : exercice 6.</li>${SVT ? "<li>État de vibration de deux points : exercice 7.</li>" : ""}<li>Un problème sur la diffraction : exercice 8.</li></ol></div>`)}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Période, fréquence, onde sinusoïdale, diffraction, milieu dispersif : exercice 1.</li><li>*λ* = *v*·*T* = *v*/*N*, conversions, même source dans deux milieux : exercice 2.</li><li>Photo d’une corde ou de la cuve, cote, échelle, retard en périodes : exercice 3.</li><li>Film d’un point, période, célérité : exercice 4.</li><li>Diffraction, document, montage : exercice 5.</li><li>Milieu dispersif : exercice 6.</li>${SVT ? "<li>État de vibration de deux points : exercice 7.</li>" : ""}<li value="8">Un problème sur la diffraction : exercice 8.</li></ol></div>`)}</details>`;
   }
 
   /* ---------- les curseurs : N (glisse-N), puis a (glisse-a) ---------- */

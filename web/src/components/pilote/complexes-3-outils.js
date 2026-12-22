@@ -115,15 +115,15 @@ check(presque(cre(EUL.somme), 2 * Math.cos(PI / 4)) && presque(cim(EUL.diff), 2 
 check(ceq(csub(EUL.z, EUL.zb), cadd(EUL.z, EUL.moinsMiroir)) && ceq(cscal(-1, C(0, R(0, -1))), C(0, R(0, 1))), "euler-diff : la différence est la somme avec −e^{−iπ/4}");
 EUL.sdemi = rStr(EUL.z.re, "html");                                           // √2/2 : e^{iπ/4} = √2/2 + i√2/2
 export const EK = (k, mode = "html") => expStr(k, mode);                      // e^{ikπ/12}
-export const DIFF = { fx: `2<i>i</i> sin <i>x</i>`, e2: `2 sin <i>x</i>`, e3: `−2<i>i</i> sin <i>x</i>` };
-// en x = π/4 : 2i sin x = i√2, 2 sin x = √2, −2i sin x = −i√2 : trois points distincts
-check(!ceq(EUL.diff, EUL.somme) && ceq(cneg(EUL.diff), C(0, R(0, -1))), "euler-diff : trois options distinctes");
+export const DIFF = { fx: `2<i>i</i> sin <i>x</i>`, e2: `−2 sin <i>x</i>`, e3: `−2<i>i</i> sin <i>x</i>` };
+// en x = π/4 : 2i sin x = i√2, −2 sin x = −√2 (le i perdu ET l'ordre inversé), −2i sin x = −i√2 : trois points distincts
+check(!ceq(EUL.diff, EUL.somme) && ceq(cneg(EUL.diff), C(0, R(0, -1))) && ceq(cneg(EUL.somme), C(R(0, -1, 0, 0))), "euler-diff : trois options distinctes");
 
 /* ---------- partie 3 : linéariser ---------- */
 export const CARRE = { l: L.c2 };
 // les trois lignes de `carre`, en x = 0 : 1, ¾, ½ (les leurres concluent faux)
-CARRE.ok = (x) => (2 + 2 * Math.cos(2 * x)) / 4; CARRE.f1 = (x) => (2 + Math.cos(2 * x)) / 4; CARRE.f2 = (x) => (2 * Math.cos(2 * x)) / 4;
-check(presque(CARRE.ok(0), Math.cos(0) ** 2) && presque(CARRE.f1(0), 0.75) && presque(CARRE.f2(0), 0.5), "carre : 1, ¾, ½ en x = 0");
+CARRE.ok = (x) => (2 + 2 * Math.cos(2 * x)) / 4; CARRE.f1 = (x) => (2 + Math.cos(2 * x)) / 4; CARRE.f2 = (x) => Math.cos(2 * x) / 4;   // f2 : deux erreurs (le 2 d'Euler et e^{ix}e^{−ix} pris pour 0)
+check(presque(CARRE.ok(0), Math.cos(0) ** 2) && presque(CARRE.f1(0), 0.75) && presque(CARRE.f2(0), 0.25), "carre : 1, ¾, ¼ en x = 0");
 check([0.3, 1.1, 2].every((x) => presque(CARRE.ok(x), Math.cos(x) ** 2) && !presque(CARRE.f1(x), Math.cos(x) ** 2) && !presque(CARRE.f2(x), Math.cos(x) ** 2)), "carre : seule la première ligne est cos²x");
 export const SINC = { l: L.s2, den: cpow(C(0, 2), 2) };                       // (2i)² = −4
 SINC.dnum = qre(SINC.den)[0];                                                  // −4
@@ -142,8 +142,8 @@ CUBE.ctl = { cos3: Q(1, 8), a: qmul(L.c3.cos.find(([, k]) => k === 3)[0], Q(-1))
 CUBE.ctl.somme = qadd(CUBE.ctl.a, CUBE.ctl.b);
 check(presque(Math.cos(PI / 3) ** 3, 1 / 8) && CUBE.ctl.somme[0] === 1 && CUBE.ctl.somme[1] === 8 && presque(linVal(L.c3, PI / 3), 1 / 8), "retour-cube : contrôle en π/3");
 export const frQ = (q) => (q[1] === 1 ? String(q[0]).replace("-", "−") : `${q[0] < 0 ? "−" : ""}${Math.abs(q[0])}/${q[1]}`);
-// le rappel : e^{3ix} − e^{−3ix} = 2i sin 3x ; les leurres 2i sin³x et 2 sin 3x (nombres complexes [re, im])
-export const RAPP = { ok: (x) => [0, 2 * Math.sin(3 * x)], f1: (x) => [0, 2 * Math.sin(x) ** 3], f2: (x) => [2 * Math.sin(3 * x), 0] };
+// le rappel : e^{3ix} − e^{−3ix} = 2i sin 3x ; les leurres 2i sin³x et 2 sin³x (le i perdu ET l'angle lu comme un cube) (nombres complexes [re, im])
+export const RAPP = { ok: (x) => [0, 2 * Math.sin(3 * x)], f1: (x) => [0, 2 * Math.sin(x) ** 3], f2: (x) => [2 * Math.sin(x) ** 3, 0] };
 const memeC = (a, b) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9;
 check([0.2, 0.9, 1.6].every((x) => !memeC(RAPP.ok(x), RAPP.f1(x)) && !memeC(RAPP.ok(x), RAPP.f2(x)) && !memeC(RAPP.f1(x), RAPP.f2(x))), "rappel : trois valeurs distinctes");
 
@@ -266,21 +266,21 @@ export const VUES = {
   u: { x0: -2.1, x1: 2.4, y0: -1.7, y1: 1.8 },
   med: { x0: -3.5, x1: 5.5, y0: -3.2, y1: 3.4 },
   med2: { x0: -4.2, x1: 4.2, y0: -3.2, y1: 4.2 },
-  cm: { x0: -7, x1: 7, y0: -7, y1: 7 },          // symétrique autour de O : ne dépend pas de la réponse (aucune option n'en sort)
+  cm: { x0: -6.1, x1: 6.1, y0: -6.1, y1: 6.1 },  // symétrique autour de O : ne dépend pas de la réponse ; le cercle (centre 1 − 2i, rayon 3) y tient ; plus de 12 de large : une graduation sur deux
   bac20: { x0: -1.2, x1: 5.2, y0: -1.2, y1: 4.8 },
   bac23: { x0: -1.5, x1: 4.2, y0: -2.2, y1: 2.8 },
 };
 const e = (k, mode = "svg") => expStr(k, mode);
 /** les points : { z, nom, g, pos } ; g : le groupe (le point paraît quand pv ≥ g) ; pos : r, l, u, d */
 export const PTS = {
-  eul: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 3, pos: "r" }],
-  eul2: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 1, pos: "r" },
+  eul: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "ur" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "dr" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 3, pos: "r" }],
+  eul2: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "ur" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "dr" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 1, pos: "r" },
     { z: EUL.moinsMiroir, nom: `−${e(-EUL.k)}`, g: 2, pos: "l" }, { z: EUL.diff, nom: S(EUL.diff), g: 4, pos: "r" }],
-  eul3: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "u" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "d" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 1, pos: "r" }, { z: EUL.diff, nom: `2*i* sin(${AS(EUL.k)})`, g: 1, pos: "r" }],
+  eul3: [{ z: EUL.z, nom: e(EUL.k), g: 1, pos: "ur" }, { z: EUL.zb, nom: e(-EUL.k), g: 1, pos: "dr" }, { z: EUL.somme, nom: `2cos(${AS(EUL.k)})`, g: 1, pos: "r" }, { z: EUL.diff, nom: `2*i* sin(${AS(EUL.k)})`, g: 1, pos: "r" }],
   med: [{ z: MED.a, nom: `A(${S(MED.a)})`, g: 1, pos: "l" }, { z: MED.b, nom: `B(${S(MED.b)})`, g: 1, pos: "r" },
     ...MED.ms.map((m, i) => ({ z: m, nom: i === 0 ? "M" : "", g: 2 + i, pos: "dr" }))],
   med2: [{ z: MED2.a, nom: `A(${S(MED2.a)})`, g: 2, pos: "r" }, { z: MED2.b, nom: `B(${S(MED2.b)})`, g: 2, pos: "u" }, { z: MED2.milieu, nom: "", g: 3 }],
-  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "d" }],
+  cm: [{ z: CM.centre, nom: `Ω(${S(CM.centre)})`, g: 2, pos: "ds" }],
   bac1: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }],
   bac2: [{ z: B20.b, nom: "*b*", g: 1, pos: "u" }, { z: B20.c, nom: "*c*", g: 1, pos: "r" }, { z: B20.a, nom: "*a*", g: 2, pos: "u" }],
   b23: [{ z: B23.u, nom: S(B23.u), g: 2, pos: "r" }, { z: B23.v, nom: "1 + √3\u2009*i*", g: 2, pos: "u" }],

@@ -16,6 +16,7 @@
  *        tp, cp    l'instant où une crête est peinte (accent), et 0/1 : elle est peinte ; suivi 0 → 1 : la flèche qu'elle parcourt ;
  *        vt        0/1 : l'étiquette « λ = v·T » sur la flèche
  *        b2        0/1 : une seconde corde dessous, de période T2, à l'instant t2 (cretes2, lam2, cp2, tp2, suivi2, lamNom2)
+ *        ral       0/1 : « temps ralenti » est écrit sous le titre (0 : une photo figée, rien ne bouge)
  *        regle     le pas de la règle graduée, en m (0 : pas de règle) ; msFilm 0/1 : le film est gradué en ms au lieu de s
  *        rub       les rubans : [{ x, l }] ; trace 0 → 1 : la trace verticale de chaque ruban ; chrono 0/1 : l'instant où il démarre
  *        film      l'abscisse du point filmé ; fv 0/1 : le film est affiché ; ym 0/1 : y_M(t) ; fm : le film de M tracé jusqu'à cet instant
@@ -35,7 +36,7 @@ export const DEF = {
   geste: "sinus", T: T1, v: V, Lc: LONG, t: 0, str: 1, dy: 0,
   cretes: 0, lam: 0, lamNom: 0, tp: 0, cp: 0, suivi: 0, vt: 0,
   b2: 0, T2, t2: 0, cretes2: 0, lam2: 0, lamNom2: 0, tp2: 0, cp2: 0, suivi2: 0,
-  regle: 0, msFilm: 0, rub: [], trace: 0, chrono: 0, film: 0, fv: 0, ym: 0, fm: 0, tfl: 0, dec: 0, deb: 0, ne: 0, flou: 0, cache: 0,
+  ral: 1, regle: 0, msFilm: 0, rub: [], trace: 0, chrono: 0, film: 0, fv: 0, ym: 0, fm: 0, tfl: 0, dec: 0, deb: 0, ne: 0, flou: 0, cache: 0,
   ...DEFB,
 };
 
@@ -125,7 +126,7 @@ scene("corde", {
     const deux = p.b2 > 0.5, avecFilm = p.fv > 0.5, corde = p.str > 0.5;
     const dy = p.dy || 0, YT = [214 + dy, 430 + dy], YR = YT[0] + 78, YCOTE = YT[0] + 168;
     const filmY = corde ? 480 : 400;
-    setFx(this.note, corde ? `échelle verticale dilatée ${EXAG} fois · temps ralenti ${RALENTI} fois` : "");
+    setFx(this.note, corde ? `échelle verticale dilatée ${EXAG} fois${p.ral > 0.5 ? ` · temps ralenti ${RALENTI} fois` : ""}` : "");   // « temps ralenti » : seulement quand quelque chose bouge
     setFx(this.lect, p.lect || "");
 
     /* la règle graduée */

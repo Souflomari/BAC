@@ -20,6 +20,12 @@
   .pilote[data-pilote="equations-differentielles"] [data-pilote-scene].ed-vide { display: none; }
   .pilote[data-pilote="equations-differentielles"] .pilote-main:has(.ed-vide) { grid-template-rows: auto auto; }
   .pilote[data-pilote="equations-differentielles"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+  /* les trois copies du bilan : la formule centrale (deux lignes, scenes-c.js) plus grande que les lignes qui la suivent,
+     et non plus à 30 unités (11 px réels) au milieu d'un cadre vide */
+  .pilote[data-pilote="equations-differentielles"] .ed-quiz .t-big2.ed-tel { font-size: 48px; }
+  .pilote[data-pilote="equations-differentielles"] .ed-quiz .t-lab2 { font-size: 34px; }
+  .pilote[data-pilote="equations-differentielles"] .ed-quiz .t-lab { font-size: 30px; }
+  .pilote[data-pilote="equations-differentielles"] .ed-quiz .t-sous { font-size: 32px; }
 }
 
 .pilote[data-pilote="equations-differentielles"] ol.acquis { list-style: decimal; }

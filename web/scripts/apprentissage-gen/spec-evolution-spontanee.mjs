@@ -37,7 +37,7 @@ export default {
     "bac-2a": ["QR", "-", "ab.coef-oublie", "ab.qr-inverse"],
     "bac-2b": ["QR", "-", "es.exposants-mal-simplifies", "es.exposants-mal-simplifies"],
     "bac-2c": ["CRIT", "-", "es.seuil-un", "es.egalite-equilibre"],
-    "q1": ["CRIT", "-", "es.k-seul", "es.seuil-un"],
+    "q1": ["CRIT", "-", "es.k-seul", "ab.qr-solides"],
     "q2": ["QR", "-", "-", "-"],
     "q3": ["CRIT", "-", "-", "es.k-seul"],
   },

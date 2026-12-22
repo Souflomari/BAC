@@ -87,7 +87,7 @@ function svgFilm({ tau, T, tmax }) {
   for (const y of [-6, -3, 0, 3, 6]) { const Y = Y0 - (y / 6) * A; g += ln(X0, Y, X0 + W, Y, y === 0 ? 0.7 : 0.22, y === 0 ? 1.5 : 1); g += txt(X0 - 8, Y + 6, String(y).replace("-", "−"), "end", GRIS); }
   const pts = []; for (let t = 0; t <= tmax + 1e-9; t += 0.5) pts.push(`${X(t).toFixed(1)},${(Y0 - (t <= tau ? 0 : A * Math.sin((2 * Math.PI * (t - tau)) / T))).toFixed(1)}`);
   return svg(470, 230, "Le film du point M : élongation en millimètres en fonction du temps en millisecondes",
-    `${g}<polyline points="${pts.join(" ")}" fill="none" stroke="${SIGNAL}" stroke-width="2.6"/>${txt(X0 + W + 6, 222, "t (ms)", "end")}${txt(X0 + 8, 16, "y<tspan baseline-shift=\"sub\" font-size=\"12\">M</tspan> (mm)", "start")}`);
+    `${g}<polyline points="${pts.join(" ")}" fill="none" stroke="${SIGNAL}" stroke-width="2.6"/>${txt(X0 + W + 6, 222, "<tspan font-style=\"italic\">t</tspan> (ms)", "end")}${txt(X0 + 8, 16, "<tspan font-style=\"italic\">y</tspan><tspan baseline-shift=\"sub\" font-size=\"12\">M</tspan> (mm)", "start")}`);
 }
 /** trois profils d'amplitude selon l'angle, pour les fentes `as` (mm) à la longueur d'onde `lam` (mm) */
 function svgProfils({ as, lam, noms }) {
@@ -143,7 +143,7 @@ export const EXERCICES = [
         { q: "Lors de la diffraction d’une onde, la fréquence, la longueur d’onde et la célérité…", ok: "ne sont pas modifiées",
           faux: [{ t: "sont toutes modifiées", fb: "La diffraction change la forme de l’onde, pas ses grandeurs : $N$, $\\lambda$ et $v$ restent ce qu’elles étaient.", erreur: "la diffraction change λ, N ou v" }, { t: "ne changent pas, sauf la longueur d’onde", fb: "La longueur d’onde ne change pas non plus : $\\lambda = v/N$ avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }], corr: "La diffraction change la forme de l’onde, pas ses grandeurs : $N$ est fixée par la source, $v$ par le milieu, et $\\lambda=v/N$ reste la même.", sujet: "onde diffractée", g: "invariants" },
         { q: "Une onde de longueur d’onde $\\lambda$ rencontre une ouverture de largeur $a$. La diffraction est nette quand…", ok: "$a$ est inférieure ou égale à $\\lambda$",
-          faux: [{ t: "$a$ est supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit. La condition est $a \\leqslant \\lambda$.", erreur: "condition de diffraction inversée" }, { t: "$a$ est inférieure ou égale à l’amplitude de l’onde", fb: "Tu as comparé $a$ à l’amplitude. La diffraction dépend de la longueur d’onde : la condition est $a \\leqslant \\lambda$.", erreur: "amplitude prise pour la longueur d’onde" }], corr: "La diffraction est nette quand $a \\leqslant \\lambda$ : plus l’ouverture est étroite devant la longueur d’onde, plus l’onde s’étale. L’amplitude n’intervient pas.", sujet: "condition de diffraction" },
+          faux: [{ t: "$a$ est supérieure à $\\lambda$", fb: "C’est l’inverse : plus l’ouverture est large devant $\\lambda$, plus l’onde passe presque tout droit. La condition est $a \\leqslant \\lambda$.", erreur: "condition de diffraction inversée" }, { t: "$a$ est supérieure à l’amplitude de l’onde", fb: "Tu as comparé $a$ à l’amplitude, et dans le mauvais sens. La diffraction dépend de la longueur d’onde : la condition est $a \\leqslant \\lambda$.", erreur: "amplitude prise pour la longueur d’onde" }], corr: "La diffraction est nette quand $a \\leqslant \\lambda$ : plus l’ouverture est étroite devant la longueur d’onde, plus l’onde s’étale. L’amplitude n’intervient pas.", sujet: "condition de diffraction" },
         { q: "« Dans un même milieu, la diffraction modifie la longueur d’onde. » Cette affirmation est…", ok: "fausse : $\\lambda$ ne change pas",
           faux: [{ t: "vraie : l’onde ressort plus serrée de la fente", fb: "L’onde ne ressort pas plus serrée : ses crêtes restent espacées de $\\lambda = v/N$, avec $v$ et $N$ inchangées.", erreur: "la diffraction change λ, N ou v" }, { t: "vraie : la célérité augmente dans la fente", fb: "La célérité dépend du milieu, le même des deux côtés de la fente.", erreur: "la diffraction change λ, N ou v" }], corr: "L’affirmation est fausse : dans un même milieu, la diffraction ne modifie ni $N$, ni $\\lambda$, ni $v$, donc $\\lambda=v/N$ ne change pas.", sujet: "la diffraction ne change pas λ", g: "invariants" },
         { q: "Un milieu est dispersif si…", ok: "la célérité de l’onde y dépend de sa période",
@@ -229,7 +229,7 @@ export const EXERCICES = [
     gen(h) {
       const forme = h.int(0, 1);   // 0 : coupe verticale (2017 N, 2019 N) ; 1 : aspect de la cuve (2020 N)
       const t = tire(() => {
-        const lam = h.pick([0.4, 0.5, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0]), k = h.int(2, 4), N = h.pick([10, 20, 25, 40, 50]), mm = h.pick([2.25, 2.5, 2.75, 3.0, 3.5]), fe = h.pick([1, 1, 2, 0.5]);
+        const lam = h.pick([0.4, 0.5, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0]), k = h.int(2, 4), N = h.pick([10, 20, 25, 40, 50]), mm = h.pick([2.5, 3.0, 3.5]), fe = h.pick([1, 1, 2, 0.5]);
         return { lam, k, N, mm, fe, n: Math.floor(mm - 0.25) + 1 };
       }, (s) => s.n >= s.k + 1 && Math.abs(s.lam * s.N / 100 * 1000 - Math.round(s.lam * s.N / 100 * 1000)) < 1e-9 && (s.fe === 1 || (s.lam * s.k / s.fe * 100) % 1 === 0));
       const { lam, k, N, mm, fe, n } = t;
@@ -254,7 +254,7 @@ export const EXERCICES = [
           pieges(mm, { abs: 0.1 }, [{ v: mm * lam / 100 / (1 / N), fb: "Tu as calculé la distance SM divisée par la période : il faut la diviser par la longueur d’onde.", erreur: "d/T au lieu de d/λ" }, { v: mm / N * 1000, fb: "Tu as donné le retard en millisecondes à la place du nombre de périodes.", erreur: "τ/T pris pour τ" }]), "τ = (d/λ)·T");
         q4 = nombre("Calculer ce retard $\\tau$, en millisecondes.", (mm / N) * 1000, { rel: 0.04 }, "ms", "$\\tau=x\\,T$, avec $T=1/N$.",
           pieges((mm / N) * 1000, { rel: 0.04 }, [{ v: mm * 1000 / N / 1000, fb: "Tu as laissé le retard en secondes : la question demande des millisecondes.", erreur: "kHz, ms ou cm non convertis" }, { v: (1000 / N), fb: "Tu as donné une seule période. Le retard vaut $x$ périodes.", erreur: "τ/T pris pour τ" }]), "τ en millisecondes");
-        corr = [{ tex: `\\lambda=\\dfrac{${nb(fig, 2)}\\times${nb(fe, 1)}}{${nb(k, 0)}}=${nb(lam, 2)}\\ ${m("cm")}`, r: "la cote couvre $k$ intervalles ; on applique l’échelle" }, { tex: `v=\\lambda\\,N=${nb(lam / 100, 4)}\\times${nb(N, 0)}=${nb(v, 3)}\\ ${UV}`, r: "$\\lambda$ en mètres" }, { tex: `\\tau=\\dfrac{SM}{v}=\\dfrac{SM}{\\lambda}\\,T=${nb(mm, 2)}\\,T=${nb((mm / N) * 1000, 1)}\\ ${m("ms")}`, r: "M est à $SM/\\lambda$ longueurs d’onde de S" }];
+        corr = [{ tex: `\\lambda=\\dfrac{${nb(fig, 2)}\\times${nb(fe, 1)}}{${nb(k, 0)}}=${nb(lam, 2)}\\ ${m("cm")}`, r: `la cote couvre ${k} intervalles ; on applique l’échelle` }, { tex: `v=\\lambda\\,N=${nb(lam / 100, 4)}\\times${nb(N, 0)}=${nb(v, 3)}\\ ${UV}`, r: "$\\lambda$ en mètres" }, { tex: `\\tau=\\dfrac{SM}{v}=\\dfrac{SM}{\\lambda}\\,T=${nb(mm, 2)}\\,T=${nb((mm / N) * 1000, 1)}\\ ${m("ms")}`, r: "M est à $SM/\\lambda$ longueurs d’onde de S" }];
         return { enonce: `<p>On crée en un point S de la surface de l’eau une onde progressive sinusoïdale de fréquence $N=${nb(N, 0)}\\ ${m("Hz")}$. La figure représente une coupe verticale de la surface de l’eau à un instant $t$ ; le point M est le front de l’onde.${fe === 1 ? "" : " La cote indique la longueur mesurée sur la figure."}</p>`, figure: svgf, questions: [q1, q2, q3, q4], correction: corr };
       }
       const d = h.pick([2, 3, 4, 5]), vv = v, tau = d / 100 / vv, enT = (d / lam);
@@ -262,7 +262,7 @@ export const EXERCICES = [
         pieges(tau, LU, [{ v: d / vv, fb: "Tu as gardé $d$ en centimètres : convertis-le en mètres.", erreur: "kHz, ms ou cm non convertis" }, { v: vv / (d / 100), fb: "Tu as divisé la célérité par la distance. Un retard est la distance divisée par la célérité.", erreur: "v/d au lieu de d/v" }]), "τ = d/v");
       q4 = nombre("Exprimer ce retard en nombre de périodes : $\\tau=x\\,T$. Que vaut $x$ ?", enT, LU, "", "$x=\\dfrac{\\tau}{T}=\\dfrac{d}{\\lambda}$.",
         pieges(enT, LU, [{ v: tau, fb: "Tu as redonné le retard en secondes. Il faut le diviser par la période.", erreur: "τ/T pris pour τ" }, { v: d / 100 * N, fb: "Tu as multiplié $d$ par la fréquence sans diviser par la célérité. Pense à $d/\\lambda$.", erreur: "d/T au lieu de d/λ" }]), "τ en périodes");
-      corr = [{ tex: `\\lambda=\\dfrac{${nb(figc, 2)}\\times${nb(fe, 1)}}{${nb(kk, 0)}}=${nb(lam, 2)}\\ ${m("cm")}`, r: "la cote couvre $k$ intervalles ; on applique l’échelle" }, { tex: `v=\\lambda\\,N=${nb(lam / 100, 4)}\\times${nb(N, 0)}=${nb(v, 3)}\\ ${UV}`, r: "$\\lambda$ en mètres" }, { tex: `\\tau=\\dfrac{d}{v}=\\dfrac{${nb(d / 100, 3)}}{${nb(v, 3)}}=${nb(tau, 4)}\\ ${m("s")}`, r: "$d$ en mètres" }, { tex: `x=\\dfrac{d}{\\lambda}=\\dfrac{${nb(d, 0)}}{${nb(lam, 2)}}=${nb(enT, 2)}`, r: "le retard en périodes" }];
+      corr = [{ tex: `\\lambda=\\dfrac{${nb(figc, 2)}\\times${nb(fe, 1)}}{${nb(kk, 0)}}=${nb(lam, 2)}\\ ${m("cm")}`, r: `la cote couvre ${kk} intervalles ; on applique l’échelle` }, { tex: `v=\\lambda\\,N=${nb(lam / 100, 4)}\\times${nb(N, 0)}=${nb(v, 3)}\\ ${UV}`, r: "$\\lambda$ en mètres" }, { tex: `\\tau=\\dfrac{d}{v}=\\dfrac{${nb(d / 100, 3)}}{${nb(v, 3)}}=${nb(tau, 4)}\\ ${m("s")}`, r: "$d$ en mètres" }, { tex: `x=\\dfrac{d}{\\lambda}=\\dfrac{${nb(d, 0)}}{${nb(lam, 2)}}=${nb(enT, 2)}`, r: "le retard en périodes" }];
       return { enonce: `<p>Une pointe S crée à la surface de l’eau une onde progressive sinusoïdale de fréquence $N=${nb(N, 0)}\\ ${m("Hz")}$. La figure reproduit l’aspect de la surface de l’eau à un instant $t_1$ ; les lignes circulaires représentent les crêtes.${fe === 1 ? "" : " La cote indique la longueur mesurée sur la figure."}</p>`, figure: svgf, questions: [q1, q2, q3, q4], correction: corr };
     },
   },
@@ -278,7 +278,7 @@ export const EXERCICES = [
       const t = tire(() => {
         const T = h.pick([10, 20, 20, 40]), tau = h.pick([5, 10, 15]), L = h.pick([1.5, 2.0, 2.5, 3.0, 5.0]);
         return { T, tau, L };
-      }, (s) => { const v = (s.L / 100) / (s.tau / 1000); return v <= 6 && v >= 0.2 && Math.abs(v * 4 - Math.round(v * 4)) < 1e-9; });
+      }, (s) => { const v = (s.L / 100) / (s.tau / 1000); return s.T !== s.tau && v <= 6 && v >= 0.2 && Math.abs(v * 4 - Math.round(v * 4)) < 1e-9; });
       const { T, tau, L } = t, tmax = Math.max(50, Math.ceil((tau + 1.25 * T + 5) / 10) * 10);   // le second maximum (τ + 5T/4) tient dans le cadre, avec une marge
       const N = 1000 / T, v = (L / 100) / (tau / 1000), lam = v * (T / 1000) * 100;
       const q1 = nombre("Déterminer la période $T$ de l’onde, en millisecondes.", T, LU, "ms", "Compare deux instants où M est dans le même état, par exemple deux maximums consécutifs.",
@@ -362,7 +362,7 @@ export const EXERCICES = [
       }
       if (forme === 3) {
         /* un document : la cuve, la longueur d'onde avant et après la paroi */
-        const lam = h.pick([0.5, 1.0, 1.5]), a = lam * h.pick([0.5, 1.0]), k1 = lam >= 1.5 ? 2 : h.int(2, 3), k2 = h.int(1, 2);
+        const lam = h.pick([0.5, 1.0, 1.5]), a = lam * h.pick([0.5, 1.0]), k1 = lam >= 1.5 ? 2 : h.int(2, 3), k2 = lam === 0.5 ? h.int(2, 3) : h.int(1, 2);   // λ = 0,5 : une cote de 1 intervalle ferait 20 px, moins que son étiquette
         const t1 = `${nb(k1 * lam, 2).replace("{,}", ",")} cm`, t2 = `${nb(k2 * lam, 2).replace("{,}", ",")} cm`;
         const l1 = (k1 * lam) / k1, l2 = (k2 * lam) / k2;
         return {
@@ -373,7 +373,7 @@ export const EXERCICES = [
             nombre("Déterminer la longueur d’onde $\\lambda_2$ derrière la paroi, en centimètres.", l2, TOL, "cm", "Même geste, avec la cote de derrière, mesurée le long de l’axe.", pieges(l2, TOL, [{ v: a, fb: "Tu as pris la largeur de l’ouverture pour la longueur d’onde derrière la paroi.", erreur: "l’ouverture décide seule" }]), "λ après la paroi"),
             qcm(h, "En comparant $\\lambda_1$ et $\\lambda_2$ :", "la diffraction n’a pas modifié la longueur d’onde",
               [{ t: "la diffraction a diminué la longueur d’onde", fb: "Les deux longueurs d’onde sont égales : la diffraction ne change pas $\\lambda$.", erreur: "la diffraction change λ, N ou v" }, { t: "la diffraction a augmenté la longueur d’onde", fb: "Les deux longueurs d’onde sont égales : la diffraction ne change pas $\\lambda$.", erreur: "la diffraction change λ, N ou v" }], "l’onde diffractée garde λ")],
-          correction: [{ tex: `\\lambda_1=\\dfrac{${t1.replace(",", "{,}").replace(" cm", "")}}{${k1}}=${nb(l1, 2)}\\ ${m("cm")}`, r: "la cote couvre $k$ intervalles" }, { tex: `\\lambda_2=\\dfrac{${t2.replace(",", "{,}").replace(" cm", "")}}{${k2}}=${nb(l2, 2)}\\ ${m("cm")}`, r: "même longueur d’onde derrière la paroi" }, { t: "La diffraction ne modifie ni la fréquence, ni la longueur d’onde, ni la célérité." }],
+          correction: [{ tex: `\\lambda_1=\\dfrac{${t1.replace(",", "{,}").replace(" cm", "")}}{${k1}}=${nb(l1, 2)}\\ ${m("cm")}`, r: `la cote couvre ${k1} intervalles` }, { tex: `\\lambda_2=\\dfrac{${t2.replace(",", "{,}").replace(" cm", "")}}{${k2}}=${nb(l2, 2)}\\ ${m("cm")}`, r: "même longueur d’onde derrière la paroi" }, { t: "La diffraction ne modifie ni la fréquence, ni la longueur d’onde, ni la célérité." }],
         };
       }
       /* le montage : ultrasons ou son */
@@ -385,7 +385,7 @@ export const EXERCICES = [
         enonce: `<p>On veut mettre en évidence la diffraction ${us ? "d’ultrasons" : "d’un son"} de fréquence $N=${nb(N / 1000, 0)}\\ ${m("kHz")}$ par une fente, avec ${sources.e}, ${sources.r} et ${sources.o}. La célérité vaut $v=${nb(v, 0)}\\ ${UV}$.</p>`,
         questions: [
           qcm(h, "Pour comparer plusieurs directions derrière la fente, on place le récepteur…", "sur un arc de cercle derrière la fente",
-            [{ t: "sur l’axe derrière la fente", fb: "Une seule direction ne montre pas l’étalement : il faut comparer plusieurs directions.", erreur: "récepteur sur l’axe ou devant l’ouverture" }, { t: "sur un arc de cercle devant la fente", fb: "Devant la fente, le récepteur mesure l’onde incidente, pas l’onde diffractée.", erreur: "récepteur sur l’axe ou devant l’ouverture" }], "placer le récepteur"),
+            [{ t: "sur l’axe derrière la fente", fb: "Une seule direction ne montre pas l’étalement : il faut comparer plusieurs directions.", erreur: "récepteur sur l’axe ou devant l’ouverture" }, { t: "contre la fente, face à la source", fb: "Devant la fente, face à la source, le récepteur mesure l’onde incidente, pas l’onde diffractée.", erreur: "récepteur sur l’axe ou devant l’ouverture" }], "placer le récepteur"),
           qcm(h, "Quelle largeur de fente choisir pour observer nettement la diffraction ?", `une fente de $${nb(fOk, 0)}\\ ${m(unit)}$`,
             fentes.slice(1).map((f) => ({ t: `une fente de $${nb(f, 0)}\\ ${m(unit)}$`, fb: `La fente de $${nb(f, 0)}\\ ${m(unit)}$ est plus large que la longueur d’onde : la condition $a \\leqslant \\lambda$ n’est pas remplie.`, erreur: "condition de diffraction inversée" })), "choisir la fente"),
         ],
@@ -400,7 +400,7 @@ export const EXERCICES = [
     titre: "Un milieu, deux fréquences",
     niveau: 1,
     capacites: C("1.1.2.6"),
-    erreurs: ["dispersif pris pour amortissant", "la fréquence change dans un milieu dispersif", "v constante du milieu, quelle que soit N", "longueur d’onde qui change prise pour dispersion", "kHz, ms ou cm non convertis"],
+    erreurs: ["la fréquence change dans un milieu dispersif", "v constante du milieu, quelle que soit N", "longueur d’onde qui change prise pour dispersion", "kHz, ms ou cm non convertis"],
     gen(h) {
       const disp = h.int(0, 1) === 1, c = h.pick([[10, 20], [10, 40], [20, 40]]), N1 = c[0], N2 = c[1];
       const v1 = 0.20, v2 = disp ? Number((v1 * h.pick([1.2, 1.5])).toFixed(3)) : v1;
@@ -409,7 +409,7 @@ export const EXERCICES = [
       const qb = nombre(`Calculer la célérité $v_2$ à $${nb(N2, 0)}\\ ${m("Hz")}$, en $${UV}$.`, v2, TOL, "m·s⁻¹", "Même relation, avec la seconde mesure.", pieges(v2, TOL, [{ v: l2 * N2, fb: "Tu as gardé la longueur d’onde en centimètres : cela donne des $\\mathrm{cm\\cdot s^{-1}}$.", erreur: "kHz, ms ou cm non convertis" }, ...(disp ? [{ v: v1, fb: "Tu as recopié la célérité de la première mesure. Calcule-la avec la seconde longueur d’onde.", erreur: "v constante du milieu, quelle que soit N" }] : [])]), "v = λ·N");
       const q3 = disp
         ? qcm(h, "Ce milieu est…", "dispersif : la célérité dépend de la fréquence",
-          [{ t: "non dispersif : la célérité est la même", fb: "Les deux célérités sont différentes : la célérité dépend de la fréquence, le milieu est dispersif.", erreur: "v constante du milieu, quelle que soit N" }, { t: "dispersif : l’onde s’y amortit", fb: "Tu confonds dispersif et amortissant. Dispersif parle de la célérité, pas de l’amplitude.", erreur: "dispersif pris pour amortissant" }], "reconnaître un milieu dispersif")
+          [{ t: "non dispersif : la célérité est la même", fb: "Les deux célérités sont différentes : la célérité dépend de la fréquence, le milieu est dispersif.", erreur: "v constante du milieu, quelle que soit N" }, { t: "non dispersif : la fréquence est celle de la source", fb: "La fréquence est celle de la source dans tout milieu, dispersif ou non : elle ne dit rien de la célérité. Ce qui décide, c’est la célérité aux deux fréquences : elle a changé.", erreur: "v constante du milieu, quelle que soit N" }], "reconnaître un milieu dispersif")
         : qcm(h, "Ce milieu est…", "non dispersif : la célérité est la même aux deux fréquences",
           [{ t: "dispersif : la longueur d’onde change avec la fréquence", fb: "La longueur d’onde change dans tout milieu quand la fréquence change : $\\lambda=v/N$. Ce qui définit un milieu dispersif, c’est une célérité qui change.", erreur: "longueur d’onde qui change prise pour dispersion" }, { t: "dispersif : la fréquence a changé en chemin", fb: "La fréquence est fixée par la source : elle ne change pas en chemin.", erreur: "la fréquence change dans un milieu dispersif" }], "reconnaître un milieu non dispersif");
       return {
@@ -467,7 +467,7 @@ export const EXERCICES = [
       const a = h.pick([4, 5, 8, 10]), v = 340, Nmax = v / (a / 1000), Nrf = h.pick([20000, 40000]), d = h.pick([0.17, 0.34, 0.51]);
       const lam = v / Nrf, enT = d / lam;
       const q1 = qcm(h, "La diffraction est nette si $a \\leqslant \\lambda$. En écrivant $\\lambda=v/N$, la fréquence $N$ doit vérifier…", "$N \\leqslant \\dfrac{v}{a}$",
-        [{ t: "$N \\geqslant \\dfrac{v}{a}$", fb: "Tu as retourné l’inégalité : $\\lambda=v/N$ grandit quand $N$ diminue, donc $a \\leqslant v/N$ donne $N \\leqslant v/a$.", erreur: "inégalité retournée" }, { t: "$N \\leqslant v \\times a$", fb: "Tu as multiplié $v$ par $a$. De $a \\leqslant v/N$, on tire $N \\leqslant v/a$.", erreur: "v·a au lieu de v/a" }], "condition sur la fréquence");
+        [{ t: "$N \\geqslant \\dfrac{v}{a}$", fb: "Tu as retourné l’inégalité : $\\lambda=v/N$ grandit quand $N$ diminue, donc $a \\leqslant v/N$ donne $N \\leqslant v/a$.", erreur: "inégalité retournée" }, { t: "$N \\geqslant v \\times a$", fb: "Tu as multiplié $v$ par $a$, et l’inégalité est retournée. De $a \\leqslant v/N$, on tire $N \\leqslant v/a$.", erreur: "v·a au lieu de v/a" }], "condition sur la fréquence");
       const q2 = nombre(`Calculer la valeur limite de $N$, en kilohertz, pour une fente de largeur $a=${nb(a, 0)}\\ ${m("mm")}$ et $v=${nb(v, 0)}\\ ${UV}$.`, Nmax / 1000, TOL, "kHz", "Utilise la condition trouvée, avec $a$ en mètres.",
         pieges(Nmax / 1000, TOL, [{ v: Nmax, fb: "Tu as gardé la fréquence en hertz : la question demande des kilohertz.", erreur: "kHz, ms ou cm non convertis" }, { v: (v * a / 1000) / 1000, fb: "Tu as multiplié la célérité par la largeur. La fréquence maximale est $v/a$.", erreur: "v·a au lieu de v/a" }, { v: v / a / 1000, fb: "Tu as gardé $a$ en millimètres. Convertis-la en mètres.", erreur: "kHz, ms ou cm non convertis" }]), "N max = v/a");
       const q3 = nombre(`Un récepteur est placé à $d=${nb(d, 2)}\\ ${m("m")}$ de l’émetteur, qui émet à $N=${nb(Nrf / 1000, 0)}\\ ${m("kHz")}$. Quel est le retard $\\tau$ du récepteur, en nombre de périodes ?`, enT, TOL, "", "$\\tau=\\dfrac{d}{\\lambda}\\,T$ : combien de longueurs d’onde entre l’émetteur et le récepteur ?",

@@ -15,7 +15,7 @@
  *   d       quatre : 0 le bécher D est caché ; 1 il paraît, sa durée masquée ; 2 sa durée s'affiche
  *   tic     chocs : le nombre de tics écoulés (0 à N_TICS) ; cp : les compteurs
  * `dosage`, paramètres : ch ('trempe' | 'burette' | 'melange'), eq (0 → 1 : le bleu disparaît à l'équivalence).
- * `table`, paramètres : det (lignes de calcul montrées), cache (la colonne I₂ masquée), lig (les lignes), rv.
+ * `table`, paramètres : det (lignes de calcul du panneau), cache (la colonne I₂ cachée sous l'état initial), lig (les lignes), rv.
  * `bac`, paramètres : jeu 'redox' (cas 'i2' | 'h2o2' | 'bilan', n : les lignes) | 's21' (q : les questions, n : la copie).
  */
 import {
@@ -50,7 +50,7 @@ export function scenesA(ctx, O) {
       this.hb = becher(this.hB, 230, 190, 220, 290, 0.2);
       this.hCpt = lab(this.hB, 230, 535, "", "ci-l s-ink", "middle", 26);
       this.hBars = E("g", {}, H);
-      this.hLab = lab(this.hBars, 520, 150, "durée entre deux bleus", "ci-s s-c", "start", 22);
+      this.hLab = lab(this.hBars, 520, 156, "durée entre deux bleus", "ci-s s-c", "start", 22);
       this.bars = [];
       for (let i = 0; i < N_BLEUS; i++) this.bars.push(E("rect", { x: 520, y: 175 + i * 52, height: 30, width: 0, class: "s-ink" }, this.hBars));
       this.hFin = lab(this.hBars, 520, 175 + N_BLEUS * 52 + 22, "le bleu ne revient plus", "ci-l s-a", "start", 26);
@@ -74,7 +74,7 @@ export function scenesA(ctx, O) {
         E("line", { x1: X(t), y1: Y(x), x2: X(t), y2: Y0, class: "k-a", "stroke-width": 3 }, V);
         E("circle", { cx: X(t), cy: Y(x), r: 6, class: "s-a" }, V);
       });
-      lab(V, X0 + 12, Y(DX_GOUTTE * 0.5) + 8, "Δ*x*", "ci-s s-c", "start", 22);
+      lab(V, X0 - 14, Y(DX_GOUTTE * 0.5) + 8, "Δ*x*", "ci-s s-c", "end", 22);
       lab(V, (X0 + X1) / 2, Y0 + 62, "même Δ*x* à chaque bleu", "ci-s s-c", "middle", 22);
 
       /* --- les quatre béchers --- */
@@ -136,6 +136,7 @@ export function scenesA(ctx, O) {
         classe(this.hb.liq, bleuOn ? "f-a" : "f-b");
         setFx(this.hCpt, p.fin >= 0.5 ? "plus de bleu" : frac < 1e-6 ? `bleu n° ${fr(k, 0)}` : `attente du bleu n° ${fr(k + 1, 0)}`);
         this.ti.set("Une horloge à diiode", p.sub || "eau oxygénée · ions iodure · acide · empois d’amidon");
+        this.ti.T.setAttribute("y", 74); this.ti.S.setAttribute("y", 104);
       } else if (jeu === "quatre") {
         this.qb.forEach((q, i) => {
           const D = i === 3;
@@ -143,6 +144,7 @@ export function scenesA(ctx, O) {
           const voir = !D || p.d > 1.5;
           setFx(q.dur, voir ? `${fr(DUREE[q.k], 0)} s` : "?");
         });
+        this.ti.T.setAttribute("y", 48); this.ti.S.setAttribute("y", 82);
         this.ti.set("Les facteurs cinétiques", p.sub || "durée avant le premier bleu (modèle de la leçon)");
       } else {
         const cp = clamp(p.cp, 0, 1);
@@ -163,7 +165,8 @@ export function scenesA(ctx, O) {
           setFx(L.c1, `chocs : ${fr(c.c, 0)}`); setFx(L.c2, `chocs efficaces : ${fr(c.e, 0)}`);
           show(L.c1, cp); show(L.c2, cp);
         });
-        this.ti.set("Les chocs efficaces", p.sub || "mêmes nombres d’entités · 20 °C à gauche · 40 °C à droite");
+        this.ti.T.setAttribute("y", 48); this.ti.S.setAttribute("y", 82);
+        this.ti.set("Les chocs efficaces", p.sub || `mêmes nombres d’entités · ${fr(CHOCS.froid.T, 0)} °C à gauche · ${fr(CHOCS.chaud.T, 0)} °C à droite`);
       }
     },
   });
@@ -249,10 +252,9 @@ export function scenesA(ctx, O) {
       });
       const val = [
         [fr(N_H2O2, 1), fr(N_I, 0), "excès", "0", "excès"],
-        ["2,0 − *x*", "40 − 2*x*", "excès", "*x*", "excès"],
+        [`${fr(N_H2O2, 1)} − *x*`, `${fr(N_I, 0)} − 2*x*`, "excès", "*x*", "excès"],
         ["0", fr(NI_FIN, 0), "excès", fr(XMAX, 1), "excès"],
       ];
-      val[1][0] = `${fr(N_H2O2, 1)} − *x*`; val[1][1] = `${fr(N_I, 0)} − 2*x*`;
       this.cel = [];
       for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
         const gg = E("g", {}, g);
@@ -266,14 +268,13 @@ export function scenesA(ctx, O) {
       const p = this.p;
       this.cel.forEach((cl) => {
         let o = 1;
-        if (cl.r === 1) o = p.det >= (cl.c === 0 ? 1 : 2) ? 1 : 0;
         if (cl.r === 2) o = p.rv;
-        if (cl.c === 3) o = Math.min(o, 1 - clamp(p.cache, 0, 1));
         cl.g.style.opacity = o;
+        // seule la valeur de I₂ sous l'état initial est cachée tant que la question n'est pas répondue (x = n(I₂)) : la case reste
+        show(cl.t, cl.c === 3 && cl.r >= 1 ? 1 - clamp(p.cache, 0, 1) : 1);
         classe(cl.rect, cl.r === 2 && (cl.c === 0 || cl.c === 3) ? "cell hl-a" : "cell");
       });
-      this.lig.forEach((l, r) => show(l, r === 0 ? 1 : r === 1 ? (p.det >= 1 ? 1 : 0) : p.rv));
-      show(this.tete[3], 1 - clamp(p.cache, 0, 1));
+      this.lig.forEach((l, r) => show(l, r === 0 ? 1 : r === 1 ? 1 : p.rv));
       setFx(this.note, p.rv ? `*x*_{max} = ${fr(XMAX, 1)} mmol : H_{2}O_{2} est le réactif limitant` : "");
       setFx(this.note2, p.rv ? `I^{−} ne s’annulerait qu’à *x* = ${fr(NI_ZERO_A, 0)} mmol` : "");
       show(this.note, p.rv); show(this.note2, p.rv);

@@ -25,17 +25,17 @@ export default {
     "retour-cube": ["DE", "-", R("derivee-au-mauvais-point"), R("pente-gardee")],
     bac: ["EX", "-", R("expression-demandee"), R("stricte-monotonie-derivee")],
     "bac-calc": ["DE", "-", R("derivee-au-mauvais-point"), R("signe-perdu")],
-    "bac-2": ["EX", "-", R("j-recopie"), R("borne-prise-ouverte")],
+    "bac-2": ["EX", "-", R("j-recopie"), R("borne-prise-ouverte"), R("j-recopie")],
     "bac-2-trace": ["EX", "-", R("autre-symetrie"), R("tangente-verticale-oubliee")],
     "rolle-fprime": ["RO", "-", R("rolle-mauvaise-fonction"), R("rolle-mauvaise-fonction")],
     "taf-encadre": ["RO", "-", R("bornes-inversees"), R("c-au-milieu")],
-    "iaf-borne": ["RO", "-", R("k-oublie"), R("c-calcule")],
+    "iaf-borne": ["RO", "-", R("k-oublie"), R("c-calcule"), R("c-calcule")],
     "valeur-abs": ["RO", "-", R("borne-abs"), R("borne-abs")],
     "iaf-ecart": ["RO", "-", R("borne-abs"), R("c-calcule")],
     "bac-sm-suite": ["RO", "-", R("f-lineaire"), R("c-calcule")],
     "bac-sm": ["RO", "-", R("rolle-sans-derivabilite"), R("c-calcule")],
-    "bac-sm-taf": ["RO", "-", R("rolle-mauvaise-fonction"), R("c-calcule")],
-    "bac-sm-signe": ["RO", "-", R("signe-perdu"), "der.produit-uv"],
+    "bac-sm-taf": ["RO", "-", R("rolle-mauvaise-fonction"), R("c-calcule"), R("c-calcule")],
+    "bac-sm-signe": ["RO", "-", R("signe-perdu"), "i", "der.produit-uv"],
     "bac-sm-fin": ["RO", "-", "-", R("quotient-signe-denominateur")],
     q1: ["EX", "-", R("inverse-prise-pour-reciproque"), R("inverse-prise-pour-reciproque")],
     q2: ["EX", "-", R("j-recopie"), R("bornes-j-ordre")],
@@ -48,6 +48,7 @@ export default {
       "limite prise pour valeur atteinte": "tvi.limite-prise-pour-valeur",
       "borne atteinte prise pour ouverte": R("borne-prise-ouverte"),
       "borne de I prise pour borne de J": R("j-recopie"),
+      "signe de f(0) perdu": R("signe-perdu"),
     },
     "rec-expression": {
       "f⁻¹ confondue avec 1/f": R("inverse-prise-pour-reciproque"),
@@ -60,7 +61,6 @@ export default {
     "rec-derivee-point": {
       "1/f′(b) au lieu de 1/f′(a)": R("derivee-au-mauvais-point"),
       "dérivable alors que f′(a) = 0": R("tangente-verticale-oubliee"),
-      "f′(a) sans l’inverse": R("pente-gardee"),
       "signe perdu": R("signe-perdu"),
     },
     "rec-courbe": {
@@ -72,12 +72,11 @@ export default {
       "sens de variation renversé": R("miroir-renverse-sens"),
     },
     "rec-probleme": {
-      "f′ nulle à la borne prise pour un défaut de monotonie": R("stricte-monotonie-derivee"),
       "J recopié depuis I": R("j-recopie"),
+      "borne atteinte prise pour ouverte": R("borne-prise-ouverte"),
       "1/g′(b) au lieu de 1/g′(a)": R("derivee-au-mauvais-point"),
       "tangente horizontale gardée": R("tangente-verticale-oubliee"),
       "mauvaise symétrie": R("autre-symetrie"),
-      "pente gardée": R("pente-gardee"),
     },
     "rolle-hypotheses": {
       "Rolle sans la dérivabilité": R("rolle-sans-derivabilite"),
@@ -90,6 +89,7 @@ export default {
       "Rolle appliqué à f au lieu de f′": R("rolle-mauvaise-fonction"),
       "Rolle au lieu du théorème des accroissements finis": R("rolle-mauvaise-fonction"),
       "c remplacé par x₀": R("c-calcule"),
+      "facteur (x − x₀) oublié avec c remplacé par x₀": R("c-calcule"),
     },
     "iaf-encadrer": {
       "k pris égal au plus grand f′ d’une fonction décroissante": R("borne-abs"),
@@ -98,7 +98,7 @@ export default {
       "|f′| prise au mauvais bout": R("borne-abs"),
       "k divisé au lieu de multiplié": R("k-oublie"),
       "égalité au lieu d’inégalité": R("c-calcule"),
-      "bornes m et M échangées": R("bornes-inversees"),
+      "facteur (b − a) oublié": R("k-oublie"),
     },
     "iaf-suite": {
       "valeurs absolues oubliées": R("borne-abs"),

@@ -26,6 +26,10 @@ export function monterPilote(root) {
     const O = outilsScene(ctx);
     const { ty } = O;
 
+    // un exposant « e^{−x} » : le coefficient 1 ne s'écrit pas
+    const ex = (r) => (r === 1 ? "x" : r === -1 ? "−x" : `${ent(r)}x`);
+    const exI = (r) => (r === 1 ? "*x*" : r === -1 ? "−*x*" : `${ent(r)}*x*`);
+    const Q2 = T.Q2, Q3 = T.Q3;
     const PIEGES = [
       {
         tag: "1701 : Newton et le refroidissement",
@@ -39,6 +43,7 @@ export function monterPilote(root) {
       {
         tag: "Copie 1 sur 3",
         big: `*y*′ = ${ent(T.Q1.a)}*y* + ${ent(T.Q1.b)}, donc *y*(*x*) = *C**e*^{${ent(T.Q1.a)}*x*} + ${ent(T.Q1.b)}`,
+        big2: [`*y*′ = ${ent(T.Q1.a)}*y* + ${ent(T.Q1.b)},`, `donc *y*(*x*) = *C**e*^{${ent(T.Q1.a)}*x*} + ${ent(T.Q1.b)}`],
         lignes: [
           `le palier vaut −*b*/*a* = −${ent(T.Q1.b)}/(${ent(T.Q1.a)}) = ${ent(T.Q1.palier)}`,
           `solution générale : *y*(*x*) = *C**e*^{${ent(T.Q1.a)}*x*} + ${ent(T.Q1.palier)}`,
@@ -46,18 +51,20 @@ export function monterPilote(root) {
       },
       {
         tag: "Copie 2 sur 3",
-        big: "*y*″ + 4*y*′ + 4*y* = 0 (*r*_{0} = −2), donc *y*(*x*) = *C**e*^{−2*x*}",
+        big: `*y*″ + ${Q2.a}*y*′ + ${Q2.b}*y* = 0 (*r*_{0} = ${ent(Q2.r0)}), donc *y*(*x*) = *C**e*^{${exI(Q2.r0)}}`,
+        big2: [`*y*″ + ${Q2.a}*y*′ + ${Q2.b}*y* = 0 (*r*_{0} = ${ent(Q2.r0)}),`, `donc *y*(*x*) = *C**e*^{${exI(Q2.r0)}}`],
         lignes: [
           "ordre 2 : deux constantes indépendantes sont nécessaires",
-          "racine double : *y*(*x*) = (*Ax* + *B*)*e*^{−2*x*}",
+          `racine double : *y*(*x*) = (*Ax* + *B*)*e*^{${exI(Q2.r0)}}`,
         ],
       },
       {
         tag: "Copie 3 sur 3",
-        big: "*r* = −1 ± 2*i*, donc *y*(*x*) = *A* cos 2*x* + *B* sin 2*x*",
+        big: `*r* = ${ent(Q3.alpha)} ± ${Q3.beta}*i*, donc *y*(*x*) = *A* cos ${Q3.beta}*x* + *B* sin ${Q3.beta}*x*`,
+        big2: [`*r* = ${ent(Q3.alpha)} ± ${Q3.beta}*i*,`, `donc *y*(*x*) = *A* cos ${Q3.beta}*x* + *B* sin ${Q3.beta}*x*`],
         lignes: [
-          "la partie réelle α = −1 porte le facteur *e*^{−*x*}",
-          "solutions réelles : *y*(*x*) = *e*^{−*x*}(*A* cos 2*x* + *B* sin 2*x*)",
+          `la partie réelle α = ${ent(Q3.alpha)} porte le facteur *e*^{${exI(Q3.alpha)}}`,
+          `solutions réelles : *y*(*x*) = *e*^{${exI(Q3.alpha)}}(*A* cos ${Q3.beta}*x* + *B* sin ${Q3.beta}*x*)`,
         ],
       },
     ];
@@ -84,6 +91,7 @@ export function monterPilote(root) {
     const x_ = I("x");
     // un coefficient 1 ne s'écrit pas : « 1 » → « », un nombre sinon
     const co = (n) => (n === 1 ? "" : String(n));
+    const sgT = (v) => (v < 0 ? "-" : "+"), sgA = (v) => (v < 0 ? "−" : "+");
     const ENONCE = (ls) => `<div class="lg-copie lg-sujet">${ls.map((l) => `<p>${l}</p>`).join("")}</div>`;
 
     const STEPS = [
@@ -97,7 +105,7 @@ export function monterPilote(root) {
             ["e<sup>3x</sup>", false, "Tu as oublié le facteur intérieur 3 devant l’exponentielle : (e<sup><i>u</i></sup>)′ = <i>u</i>′ e<sup><i>u</i></sup>.", "Quelle est la dérivée de l’exposant 3x ?"],
             ["3xe<sup>3x</sup>", false, "On multiplie par la dérivée de 3<i>x</i> (qui vaut 3), pas par 3<i>x</i> lui-même.", "Que vaut la dérivée de 3x : 3 ou 3x ?"],
           ]),
-          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 600, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
+          reveal: [{ p: { qr: 1 }, d: 600 }, { p: { r1: 1 }, d: 900, w: 200 }, { p: { r2: 1 }, d: 600, w: 250 }, { p: { r3: 1 }, d: 600, w: 250 }],
           apres: { html: "Exponentielle, cosinus, sinus et second degré suffisent pour toute la leçon." },
         },
       },
@@ -307,7 +315,7 @@ export function monterPilote(root) {
           ...VF([
             [`A cos(${T.OSC9.om}x) + B sin(${T.OSC9.om}x)`, true, `Oui : ω² = ${T.OSC9.om2} donne ω = √${T.OSC9.om2} = ${T.OSC9.om}, d’où <i>A</i> cos(${T.OSC9.om}<i>x</i>) + <i>B</i> sin(${T.OSC9.om}<i>x</i>).`],
             [`A cos(${T.OSC9.om2}x) + B sin(${T.OSC9.om2}x)`, false, `Tu as pris ω² = ${T.OSC9.om2} pour ω : deux dérivations sortent ${T.OSC9.om2}² = ${T.OSC9.om2 ** 2}, pas ${T.OSC9.om2}.`, `Si ω² = ${T.OSC9.om2}, que vaut ω > 0 ?`],
-            [`Ae<sup>${T.OSC9.om}x</sup> + Be<sup>−${T.OSC9.om}x</sup>`, false, `Ce sont les solutions de <i>y</i>″ − ${T.OSC9.om2}<i>y</i> = 0 (signe moins), pas de <i>y</i>″ + ${T.OSC9.om2}<i>y</i> = 0.`, `La dérivée seconde de e<sup>3x</sup> vaut +9e<sup>3x</sup> : annule-t-elle y″ + 9y ?`],
+            [`Ae<sup>${T.OSC9.om2}x</sup> + Be<sup>−${T.OSC9.om2}x</sup>`, false, `Tu as pris ω² = ${T.OSC9.om2} pour ω et le signe + pour un signe − : ces fonctions résolvent <i>y</i>″ − ${T.OSC9.om2 ** 2}<i>y</i> = 0, pas <i>y</i>″ + ${T.OSC9.om2}<i>y</i> = 0.`, `La dérivée seconde de e<sup>${T.OSC9.om2}x</sup> vaut ${T.OSC9.om2 ** 2}e<sup>${T.OSC9.om2}x</sup> : annule-t-elle y″ + ${T.OSC9.om2}y ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1200 }, { p: { note: 1 }, d: 500 }],
           apres: { html: `Chaque solution est périodique de période <i>T</i> = 2π/ω = 2π/${T.OSC9.om}.` },
@@ -386,7 +394,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`e<sup>${ent(T.DNEG.alpha)}x</sup>(A cos ${T.DNEG.beta}x + B sin ${T.DNEG.beta}x)`, true, `Oui : la partie réelle α = ${ent(T.DNEG.alpha)} va dans l’exponentielle (amortissement) et β = ${T.DNEG.beta} dans cos et sin.`],
-            [`e<sup>${ent(T.DNEG.alpha)}x</sup>(Ae<sup>${T.DNEG.beta}x</sup> + Be<sup>${ent(-T.DNEG.beta)}x</sup>)`, false, `Tu as traité ±${T.DNEG.beta}<i>i</i> comme des racines réelles ±${T.DNEG.beta} : ${T.DNEG.beta}<i>i</i> est imaginaire, donc la partie ${T.DNEG.beta} passe dans cos et sin, pas dans une exponentielle réelle.`, `La partie imaginaire ${T.DNEG.beta}<i>i</i> donne-t-elle une exponentielle réelle ou des cos et sin ?`],
+            [`e<sup>${ent(-T.DNEG.alpha)}x</sup>(A cos ${T.DNEG.beta}x + B sin ${T.DNEG.beta}x)`, false, `Tu as repris la partie réelle avec le signe contraire : α = −<i>a</i>/2 = −${T.DNEG.a}/2 = ${ent(T.DNEG.alpha)}, donc le facteur est e<sup>${ent(T.DNEG.alpha)}<i>x</i></sup>, pas e<sup>${ent(-T.DNEG.alpha)}<i>x</i></sup>.`, `Quelle est la partie réelle α de ${ent(T.DNEG.alpha)} ± ${T.DNEG.beta}i : ${ent(T.DNEG.alpha)} ou ${ent(-T.DNEG.alpha)} ?`],
             [`e<sup>${T.DNEG.beta}x</sup>(A cos ${-T.DNEG.alpha}x + B sin ${-T.DNEG.alpha}x)`, false, `Tu as échangé α = ${ent(T.DNEG.alpha)} et β = ${T.DNEG.beta} : α va dans l’exponentielle, β dans cos et sin.`, `Quelle est la partie réelle α et quelle est la partie imaginaire β de ${ent(T.DNEG.alpha)} ± ${T.DNEG.beta}i ?`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1300 }, { p: { note: 1 }, d: 600 }],
@@ -416,7 +424,7 @@ export function monterPilote(root) {
           ...VF([
             [`Ce<sup>${T.SM1.a}x</sup> − ${co(T.SM1.p)}x − ${T.SM1.q}`, true, `Oui : <i>y</i>(<i>x</i>) = <i>z</i>(<i>x</i>) − (${co(T.SM1.p)}<i>x</i> + ${T.SM1.q}) = <i>C</i>e<sup>${T.SM1.a}<i>x</i></sup> − ${co(T.SM1.p)}<i>x</i> − ${T.SM1.q} (<i>C</i> ∈ ℝ).`],
             [`Ce<sup>${T.SM1.a}x</sup> + ${co(T.SM1.p)}x + ${T.SM1.q}`, false, `Tu as gardé le signe + en isolant <i>y</i> dans <i>z</i> = <i>y</i> + ${co(T.SM1.p)}<i>x</i> + ${T.SM1.q}.`, `Isole y(x) à partir de z(x) = y(x) + ${co(T.SM1.p)}x + ${T.SM1.q}.`],
-            [`Ce<sup>−${T.SM1.a}x</sup> − ${co(T.SM1.p)}x − ${T.SM1.q}`, false, `De <i>z</i>′ = ${T.SM1.a}<i>z</i>, l’exposant est +${T.SM1.a}<i>x</i>, pas −${T.SM1.a}<i>x</i>.`, `Quel est le signe de a dans z′ = ${T.SM1.a}z ?`],
+            [`Ce<sup>${T.SM1.a}x</sup> − ${co(T.SM1.p)}x + ${T.SM1.q}`, false, `Tu as mal distribué le signe moins : −(${co(T.SM1.p)}<i>x</i> + ${T.SM1.q}) = −${co(T.SM1.p)}<i>x</i> − ${T.SM1.q}, pas −${co(T.SM1.p)}<i>x</i> + ${T.SM1.q}.`, `Développe −(${co(T.SM1.p)}x + ${T.SM1.q}).`],
           ]),
           reveal: [{ p: { cb: 1 }, d: 1100 }],
         },
@@ -429,7 +437,7 @@ export function monterPilote(root) {
           ...VF([
             [`Ae<sup>x</sup> + Be<sup>2x</sup> + ${T.SM2.k}`, true, `Oui : <i>z</i>(<i>x</i>) = <i>Ae</i><sup><i>x</i></sup> + <i>Be</i><sup>2<i>x</i></sup>, donc <i>y</i>(<i>x</i>) = <i>z</i>(<i>x</i>) + ${T.SM2.k}.`],
             [`Ae<sup>x</sup> + Be<sup>2x</sup> + ${T.SM2.rhs}`, false, `Tu as recopié le second membre ${T.SM2.rhs} au lieu de la constante solution <i>k</i> = ${T.SM2.k}.`, `Quelle constante k vérifie 2k = ${T.SM2.rhs} ?`],
-            [`Ae<sup>x</sup> + Be<sup>2x</sup> − ${T.SM2.k}`, false, `De <i>z</i> = <i>y</i> − ${T.SM2.k}, on tire <i>y</i> = <i>z</i> + ${T.SM2.k}, pas <i>z</i> − ${T.SM2.k}.`, `Isole y dans z = y − ${T.SM2.k}.`],
+            [`Ae<sup>x</sup> + Be<sup>2x</sup>`, false, `Tu as donné <i>z</i> au lieu de <i>y</i> : de <i>z</i> = <i>y</i> − ${T.SM2.k}, on tire <i>y</i> = <i>z</i> + ${T.SM2.k}.`, `Isole y dans z = y − ${T.SM2.k}.`],
           ]),
           reveal: [{ p: { asy: 1 }, d: 600 }, { p: { cb: 1 }, d: 1100 }],
         },
@@ -490,7 +498,7 @@ export function monterPilote(root) {
           ...VF([
             ["B = 1 et A + B = 2", true, `Oui : <i>y</i>′(<i>x</i>) = (<i>Ax</i> + <i>A</i> + <i>B</i>)e<sup><i>x</i></sup> donne <i>y</i>′(0) = <i>A</i> + <i>B</i>. On obtient <i>B</i> = ${T.BAC22.B} et <i>A</i> = ${T.BAC22.A}, soit <i>h</i>(<i>x</i>) = (<i>x</i> + 1)e<sup><i>x</i></sup>. Barème imprimé : 0,5 + 0,5 pt.`],
             ["B = 1 et A = 2", false, "En dérivant le produit (<i>Ax</i> + <i>B</i>)e<sup><i>x</i></sup>, le terme (<i>Ax</i> + <i>B</i>)e<sup><i>x</i></sup> en 0 ajoute +<i>B</i> à <i>A</i>.", "Applique (uv)′ = u′v + uv′ à (Ax + B)e<sup>x</sup> en x = 0."],
-            ["A = 1 et A + B = 2", false, "En <i>x</i> = 0, le terme <i>Ax</i> s’annule : <i>y</i>(0) = (<i>A</i> × 0 + <i>B</i>)e⁰ = <i>B</i>, pas <i>A</i>.", "Que vaut (A × 0 + B)e⁰ ?"],
+            ["B = 2 et A + B = 1", false, "Tu as échangé les valeurs des deux conditions : <i>y</i>(0) = (<i>A</i> × 0 + <i>B</i>)e⁰ = <i>B</i> doit valoir 1, et <i>y</i>′(0) = <i>A</i> + <i>B</i> doit valoir 2.", "Quelle valeur est imposée à y(0), et laquelle à y′(0) ?"],
           ]),
           apres: { tex: [["B=1\\text{ et }A=1 \\implies h(x)=(x+1)e^x", "B = 1 et A = 1 ⇒ h(x) = (x + 1)e^x"]] },
         },
@@ -499,32 +507,32 @@ export function monterPilote(root) {
         cle: "bac-2", beat: 8, scene: "ed", set: Z("bac2"), d: 1, sujet: "exercice type bac (Δ < 0)",
         text: ["Variation type bac (barème indicatif, cas Δ &lt; 0). À toi de compléter la résolution."],
         html: () => ENONCE([
-          `1. (0,5 indicatif) Résoudre l’équation différentielle ${M("(E'):y''-4y'+13y=0", "(E′) : y″ − 4y′ + 13y = 0")}`,
-          "2. (0,5 indicatif) Déterminer la solution g qui vérifie g(0) = 1 et g′(0) = 5.",
+          `1. (0,5 indicatif) Résoudre l’équation différentielle ${M(`(E'):y''${sgT(T.BAC2.a)}${Math.abs(T.BAC2.a)}y'+${T.BAC2.b}y=0`, `(E′) : y″ ${sgA(T.BAC2.a)} ${Math.abs(T.BAC2.a)}y′ + ${T.BAC2.b}y = 0`)}`,
+          `2. (0,5 indicatif) Déterminer la solution g qui vérifie g(0) = ${T.BAC2.y0} et g′(0) = ${T.BAC2.yp0}.`,
         ]),
         pari: {
           label: `Quelles sont les solutions générales de (E′)${NNB}?`,
           ...VF([
-            ["e<sup>2x</sup>(A cos 3x + B sin 3x)", true, "Oui : Δ = 16 − 52 = −36, racines <i>r</i> = (4 ± 6<i>i</i>)/2 = 2 ± 3<i>i</i>, d’où α = 2 et β = 3."],
-            ["e<sup>−2x</sup>(A cos 3x + B sin 3x)", false, "Signe de −<i>a</i>/(2) : pour <i>r</i>² − 4<i>r</i> + 13 = 0, α = +4/2 = +2, pas −2.", "Que vaut −(−4)/2 pour les racines de r² − 4r + 13 = 0 ?"],
-            ["A cos 3x + B sin 3x", false, "Tu as oublié le facteur e<sup>α<i>x</i></sup> = e<sup>2<i>x</i></sup> venu du terme −4<i>y</i>′.", "La partie réelle α = 2 est-elle nulle ?"],
+            [`e<sup>${ex(T.BAC2.alpha)}</sup>(A cos ${T.BAC2.beta}x + B sin ${T.BAC2.beta}x)`, true, `Oui : Δ = ${T.BAC2.a ** 2} − ${4 * T.BAC2.b} = ${ent(T.BAC2.delta)}, racines <i>r</i> = (${-T.BAC2.a} ± ${T.BAC2.rd}<i>i</i>)/2 = ${T.BAC2.alpha} ± ${T.BAC2.beta}<i>i</i>, d’où α = ${T.BAC2.alpha} et β = ${T.BAC2.beta}.`],
+            [`e<sup>${ex(-T.BAC2.alpha)}</sup>(A cos ${T.BAC2.beta}x + B sin ${T.BAC2.beta}x)`, false, `Attention au signe : pour <i>r</i>² ${sgA(T.BAC2.a)} ${Math.abs(T.BAC2.a)}<i>r</i> + ${T.BAC2.b} = 0, α = −<i>a</i>/2 = +${-T.BAC2.a}/2 = +${T.BAC2.alpha}, pas −${T.BAC2.alpha}.`, `Que vaut −(${ent(T.BAC2.a)})/2 pour les racines de r² ${sgA(T.BAC2.a)} ${Math.abs(T.BAC2.a)}r + ${T.BAC2.b} = 0 ?`],
+            [`A cos ${T.BAC2.beta}x + B sin ${T.BAC2.beta}x`, false, `Tu as oublié le facteur e<sup>α<i>x</i></sup> = e<sup>${T.BAC2.alpha}<i>x</i></sup> venu du terme ${ent(T.BAC2.a)}<i>y</i>′.`, `La partie réelle α = ${T.BAC2.alpha} est-elle nulle ?`],
           ]),
-          apres: { html: "Racines complexes 2 ± 3<i>i</i> : <i>y</i>(<i>x</i>) = e<sup>2<i>x</i></sup>(<i>A</i> cos 3<i>x</i> + <i>B</i> sin 3<i>x</i>), <i>A</i>, <i>B</i> ∈ ℝ." },
+          apres: { html: `Racines complexes ${T.BAC2.alpha} ± ${T.BAC2.beta}<i>i</i> : <i>y</i>(<i>x</i>) = e<sup>${T.BAC2.alpha}<i>x</i></sup>(<i>A</i> cos ${T.BAC2.beta}<i>x</i> + <i>B</i> sin ${T.BAC2.beta}<i>x</i>), <i>A</i>, <i>B</i> ∈ ℝ.` },
         },
       },
       {
         cle: "bac-2-ci", beat: 8, scene: "ed", set: Z("bac2", { pt: 1 }), sujet: "constantes sur Δ < 0",
-        text: [`On a <i>g</i>(${x_}) = e<sup>2${x_}</sup>(<i>A</i> cos 3${x_} + <i>B</i> sin 3${x_}). Pour <i>g</i>(0) = ${T.BAC2.y0} et <i>g</i>′(0) = ${T.BAC2.yp0}, on utilise <i>A</i> = <i>g</i>(0) et <i>g</i>′(0) = ${T.BAC2.alpha}<i>A</i> + ${T.BAC2.beta}<i>B</i>.`],
-        html: () => ENONCE(["2. (0,5 indicatif) Déterminer la solution g qui vérifie g(0) = 1 et g′(0) = 5."]),
+        text: [`On a <i>g</i>(${x_}) = e<sup>${T.BAC2.alpha}${x_}</sup>(<i>A</i> cos ${T.BAC2.beta}${x_} + <i>B</i> sin ${T.BAC2.beta}${x_}). Pour <i>g</i>(0) = ${T.BAC2.y0} et <i>g</i>′(0) = ${T.BAC2.yp0}, on utilise <i>A</i> = <i>g</i>(0) et <i>g</i>′(0) = ${T.BAC2.alpha}<i>A</i> + ${T.BAC2.beta}<i>B</i>.`],
+        html: () => ENONCE([`2. (0,5 indicatif) Déterminer la solution g qui vérifie g(0) = ${T.BAC2.y0} et g′(0) = ${T.BAC2.yp0}.`]),
         pari: {
           label: `Que valent A et B${NNB}?`,
           reveal: [{ p: { cb: 1 }, d: 1200 }],
           ...VF([
-            [`A = ${T.BAC2.A} et B = ${T.BAC2.B}`, true, `Oui : <i>A</i> = ${T.BAC2.A} et ${T.BAC2.alpha} × ${T.BAC2.A} + ${T.BAC2.beta}<i>B</i> = ${T.BAC2.yp0} donne ${T.BAC2.beta}<i>B</i> = ${T.BAC2.beta * T.BAC2.B}, soit <i>B</i> = ${T.BAC2.B} : <i>g</i>(<i>x</i>) = e<sup>2<i>x</i></sup>(cos 3<i>x</i> + sin 3<i>x</i>).`],
+            [`A = ${T.BAC2.A} et B = ${T.BAC2.B}`, true, `Oui : <i>A</i> = ${T.BAC2.A} et ${T.BAC2.alpha} × ${T.BAC2.A} + ${T.BAC2.beta}<i>B</i> = ${T.BAC2.yp0} donne ${T.BAC2.beta}<i>B</i> = ${T.BAC2.beta * T.BAC2.B}, soit <i>B</i> = ${T.BAC2.B} : <i>g</i>(<i>x</i>) = e<sup>${T.BAC2.alpha}<i>x</i></sup>(${co(T.BAC2.A)} cos ${T.BAC2.beta}<i>x</i> + ${co(T.BAC2.B)} sin ${T.BAC2.beta}<i>x</i>).`],
             [`A = ${T.BAC2.A} et B = ${fracTxt(T.BAC2.B_SansAlpha)}`, false, `Tu as divisé <i>g</i>′(0) = ${T.BAC2.yp0} par ${T.BAC2.beta} sans retrancher ${T.BAC2.alpha}<i>A</i> = ${T.BAC2.alpha * T.BAC2.A}.`, `Dans ${T.BAC2.alpha}A + ${T.BAC2.beta}B = ${T.BAC2.yp0} avec A = ${T.BAC2.A}, retranche d’abord ${T.BAC2.alpha * T.BAC2.A}.`],
             [`A = ${T.BAC2.A} et B = ${fracTxt(T.BAC2.B_Sgn)}`, false, `Tu as ajouté ${T.BAC2.alpha * T.BAC2.A} à ${T.BAC2.yp0} au lieu de le retrancher : ${T.BAC2.beta}<i>B</i> = ${T.BAC2.yp0} − ${T.BAC2.alpha * T.BAC2.A} = ${T.BAC2.beta * T.BAC2.B}.`, `Isole ${T.BAC2.beta}B dans ${T.BAC2.alpha * T.BAC2.A} + ${T.BAC2.beta}B = ${T.BAC2.yp0}.`],
           ]),
-          apres: { tex: [["g(x)=e^{2x}(\\cos 3x+\\sin 3x)", "g(x) = e^{2x}(cos 3x + sin 3x)"]] },
+          apres: { tex: [[`g(x)=e^{${T.BAC2.alpha}x}(${co(T.BAC2.A)}\\cos ${T.BAC2.beta}x+${co(T.BAC2.B)}\\sin ${T.BAC2.beta}x)`, `g(x) = e^{${T.BAC2.alpha}x}(${co(T.BAC2.A)} cos ${T.BAC2.beta}x + ${co(T.BAC2.B)} sin ${T.BAC2.beta}x)`]] },
         },
       },
 
@@ -547,9 +555,9 @@ export function monterPilote(root) {
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
-            ["il manque le facteur x : (Ax + B)e<sup>−2x</sup>", true, "Oui : une équation d’ordre 2 demande deux constantes, apportées par le facteur <i>x</i> quand Δ = 0."],
-            ["aucune erreur : la solution reste Ce<sup>−2x</sup>", false, "<i>C</i>e<sup>−2<i>x</i></sup> n’a qu’une constante et manque toutes les solutions en <i>x</i>e<sup>−2<i>x</i></sup>.", "Combien de constantes libres a une équation du second ordre ?"],
-            ["il manque la racine +2 : Ae<sup>2x</sup> + Be<sup>−2x</sup>", false, "<i>r</i>² + 4<i>r</i> + 4 = (<i>r</i> + 2)² a une seule racine double −2, pas +2.", "2 est-il racine de r² + 4r + 4 = 0 ?"],
+            [`il manque le facteur x : (Ax + B)e<sup>${ex(T.Q2.r0)}</sup>`, true, "Oui : une équation d’ordre 2 demande deux constantes, apportées par le facteur <i>x</i> quand Δ = 0."],
+            [`aucune erreur : la solution reste Ce<sup>${ex(T.Q2.r0)}</sup>`, false, `<i>C</i>e<sup>${exI(T.Q2.r0)}</sup> n’a qu’une constante et manque toutes les solutions en <i>x</i>e<sup>${exI(T.Q2.r0)}</sup>.`, "Combien de constantes libres a une équation du second ordre ?"],
+            [`il manque la racine +${-T.Q2.r0} : Ae<sup>${ex(-T.Q2.r0)}</sup> + Be<sup>${ex(T.Q2.r0)}</sup>`, false, `<i>r</i>² + ${T.Q2.a}<i>r</i> + ${T.Q2.b} = (<i>r</i> + ${-T.Q2.r0})² a une seule racine double ${ent(T.Q2.r0)}, pas +${-T.Q2.r0}.`, `${-T.Q2.r0} est-il racine de r² + ${T.Q2.a}r + ${T.Q2.b} = 0 ?`],
           ]),
         },
       },
@@ -559,9 +567,9 @@ export function monterPilote(root) {
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
-            ["il manque e<sup>−x</sup> : e<sup>−x</sup>(A cos 2x + B sin 2x)", true, "Oui : la partie réelle α = −1 porte le facteur e<sup>−<i>x</i></sup> devant <i>A</i> cos 2<i>x</i> + <i>B</i> sin 2<i>x</i>."],
-            ["aucune erreur : la solution reste A cos 2x + B sin 2x", false, "Sans e<sup>−<i>x</i></sup>, on résout <i>y</i>″ + 4<i>y</i> = 0 (α = 0), pas une équation avec α = −1.", "Où passe la partie réelle α = −1 de −1 ± 2i ?"],
-            ["il faut garder e<sup>(−1+2i)x</sup> sans cos ni sin", false, "e<sup>(−1 + 2<i>i</i>)<i>x</i></sup> prend des valeurs complexes : les solutions réelles s’écrivent avec cos et sin.", "La fonction e<sup>(−1+2i)x</sup> est-elle à valeurs réelles ?"],
+            [`il manque e<sup>${ex(T.Q3.alpha)}</sup> : e<sup>${ex(T.Q3.alpha)}</sup>(A cos ${T.Q3.beta}x + B sin ${T.Q3.beta}x)`, true, `Oui : la partie réelle α = ${ent(T.Q3.alpha)} porte le facteur e<sup>${exI(T.Q3.alpha)}</sup> devant <i>A</i> cos ${T.Q3.beta}<i>x</i> + <i>B</i> sin ${T.Q3.beta}<i>x</i>.`],
+            [`aucune erreur : la solution reste A cos ${T.Q3.beta}x + B sin ${T.Q3.beta}x`, false, `Sans e<sup>${exI(T.Q3.alpha)}</sup>, on résout <i>y</i>″ + ${T.Q3.beta ** 2}<i>y</i> = 0 (α = 0), pas une équation avec α = ${ent(T.Q3.alpha)}.`, `Où passe la partie réelle α = ${ent(T.Q3.alpha)} de ${ent(T.Q3.alpha)} ± ${T.Q3.beta}i ?`],
+            [`il faut garder e<sup>(${ent(T.Q3.alpha)}+${T.Q3.beta}i)x</sup> sans cos ni sin`, false, `e<sup>(${ent(T.Q3.alpha)} + ${T.Q3.beta}<i>i</i>)<i>x</i></sup> prend des valeurs complexes : les solutions réelles s’écrivent avec cos et sin.`, `La fonction e<sup>(${ent(T.Q3.alpha)}+${T.Q3.beta}i)x</sup> est-elle à valeurs réelles ?`],
           ]),
         },
       },
@@ -574,10 +582,27 @@ export function monterPilote(root) {
     // espaces insécables autour des signes (= + − × ± ≠ ≈ ∈ ⇒ ⟺ < >), avant « °C », et entre ′ et ( : une formule courte ne se coupe pas en fin de ligne
     const insec = (s) => (typeof s === "string" ? s.replace(/ (&lt;|&gt;|>|=|\+|−|×|±|≠|≈|∈|⇒|⟺) /g, "\u00a0$1\u00a0").replace(/ °C/g, "\u00a0°C").replace(/′\(/g, "′\u2060(") : s);
     const insecT = (v) => (typeof v === "function" ? () => insecT(v()) : Array.isArray(v) ? v.map(insecT) : v && typeof v === "object" && "t" in v ? { ...v, t: insec(v.t) } : insec(v));
+    // les variables des options et des libellés en italique, comme dans l'énoncé et les rétroactions : une suite de lettres
+    // faite de variables seules (x, y, A, B, C, k, r, t, T, E, R, i) et de e (l'exponentielle, qui reste romain) est un
+    // calcul ; « et » est un mot ; un mot, un nom d'unité (°C) et ce qui est déjà dans une balise <i> ne bougent pas.
+    const MOT_VAR = new Set(["et", "ex"]);
+    const iv = (str) => {
+      if (typeof str !== "string") return str;
+      let prof = 0;
+      return str.split(/(<[^>]+>|&[a-z]+;)/).map((seg) => {
+        if (seg[0] === "<") { if (/^<i[ >]/.test(seg)) prof++; else if (seg === "</i>") prof--; return seg; }
+        if (seg[0] === "&" || prof > 0) return seg;
+        return seg.replace(/(°?)([A-Za-zÀ-ÿ]+)/g, (m, deg, run) => {
+          if (deg || MOT_VAR.has(run) || !/^[ABCERTkrtxyzie]+$/.test(run)) return m;
+          return [...run].map((c) => (c === "e" ? c : `<i>${c}</i>`)).join("");
+        });
+      }).join("").replace(/<\/i><i>/g, "");
+    };
     STEPS.forEach((st) => {
       st.text = insecT(st.text);
       const P = st.pari || st.verifie;
-      if (P) P.opts.forEach((o) => { o.t = insec(o.t); o.fb = insec(o.fb); if (o.indice) o.indice = insec(o.indice); });
+      if (P && P.label) P.label = iv(P.label);
+      if (P) P.opts.forEach((o) => { o.t = insec(iv(o.t)); o.fb = insec(o.fb); if (o.indice) o.indice = insec(o.indice); });
       (st.deriv || []).forEach((x) => { x.r = insec(x.r); });
       if (P && P.apres && P.apres.html) P.apres.html = insec(P.apres.html);
       if (typeof st.html === "function") { const h = st.html; st.html = () => insec(h()); }
@@ -598,12 +623,13 @@ export function monterPilote(root) {
         ["q3", "facteur e<sup>αx</sup> pour Δ < 0", "exercice 4"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
-      const Vs = STEPS.filter((s) => s.verifie), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+      // les questions notées : celles qui ont une option juste, qu'elles soient déclarées `verifie` ou `pari` (comme ctx.juste)
+      const Vs = STEPS.filter((s) => { const P = s.verifie || s.pari; return P && P.opts.some((o) => o.ok); }), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
       const r = (k) => ctx.rep(k), paris = [];
       if (r("cafe-pari") != null) paris.push(r("cafe-pari") === 0 ? "tu avais prévu le refroidissement vers 20 °C" : "le refroidissement exponentiel t’a surpris");
       if (r("palier-pari") != null) paris.push(r("palier-pari") === 0 ? "tu avais trouvé le palier −b/a" : "le palier −b/a t’a surpris");
       if (r("delta-nul-pari") != null) paris.push(r("delta-nul-pari") === 0 ? "tu savais qu’une seule constante ne suffit pas" : "le facteur x de la racine double t’a surpris");
-      const ligne = `« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+      const ligne = `Questions réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${Q[i][1]} : ${Q[i][2]}</li>`).join("")
         + "<li>· équation y′ = ay et condition initiale : exercice 1</li>"
         + "<li>· oscillateur y″ + ω²y = 0 : exercice 3</li>"

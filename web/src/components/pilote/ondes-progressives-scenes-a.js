@@ -33,7 +33,7 @@ const SENS_X0 = SENS.arriere, SENS_X1 = SENS.front, SENS_T = SENS.t;
 export const DEF = {
   jeu: "corde", tit: "", sub: "", t: 0, t0: 0, geste: "bosse", rub: [], trace: 0, perle: 0, regle: 1, photo: [], front: 0, pente: 0,
   film: 0, ys: 0, ysp: 0, ym: 0, dec: 0, chrono: 0, fant: 0, ft: 0, rel: 0, fl: 0, dcote: 0, vlab: 0, sens: 0, pt: 0, lect: "",
-  pousse: 0, marq: 1, dir: 0, air: 0, marteau: 0, eclair: 0, onde: 0, ts: 0, aller: 0, retour: 0,
+  ral: 1, pousse: 0, marq: 1, dir: 0, air: 0, marteau: 0, eclair: 0, onde: 0, ts: 0, aller: 0, retour: 0,
 };
 
 export function scenesA(ctx, O) {
@@ -112,7 +112,7 @@ scene("corde", {
     this.flHt = lab(this.fl, 0, 0, "", "op-l s-a", "start", 26);
     /* la lecture */
     this.lect = lab(C, 900, 150, "", "op-l s-ink", "end", 26);
-    this.note = lab(C, 40, 646, `échelle verticale dilatée ${EXAG} fois · temps ralenti ${RALENTI} fois`, "op-s s-c", "start", 22);
+    this.note = lab(C, 40, 646, "", "op-s s-c", "start", 22);
     this.rel = lab(C, 900, 425, "*y*_{M}(*t*) = *y*_{S}(*t* − *τ*)", "op-g s-a", "end", 30);
     /* le film d'un point, en grand */
     const F = (this.F = E("g", {}, C));
@@ -216,7 +216,7 @@ scene("corde", {
     E("path", { d: `M${this.lX2 - 14} 500 L${this.lX2 + 26} 500 L${this.lX2 + 14} 470 L${this.lX2 - 2} 470 Z`, class: "s-ink" }, L);
     lab(L, this.lX2, 592, "cornet plongé dans l’eau", "op-s s-c", "middle", 22);
     this.lEau = line(L, 0, 0, 0, 0, "k-a", 6);
-    this.lEauT = lab(L, 0, 0, "son dans l’eau", "op-l s-a", "end", 26);
+    this.lEauT = lab(L, 0, 0, "son dans l’eau", "op-l s-a", "middle", 26);
     this.lAir = line(L, 0, 0, 0, 0, "k-ink", 4, { "stroke-dasharray": "12 9" });
     this.lAirT = lab(L, 0, 0, "son dans l’air (pour comparer)", "op-l s-ink", "start", 26);
 
@@ -292,13 +292,13 @@ scene("corde", {
       this.phP.setAttribute("d", pathD(q));
       const f2 = Math.min(LONG, front(t2, p.t0));
       setL(this.phC, XS, YPC, X(f2), YPC); setT(this.phT, X(f2) + 14, YPC + 9); setFx(this.phT, `${fr(f2, 2)} m`);
-      setFx(this.phL, `t = ${fr(t2, 2)} s`);
+      setFx(this.phL, `*t* = ${fr(t2, 2)} s`);
     }
     show(this.ph, t2 != null ? 1 : 0);
     /* la cote entre les deux fronts */
     if (p.dcote && t2 != null) { const f1 = front(t2, p.t0); this.dc.set(X(f1), X(f), 446, `${fr(f - f1, 2)} m`); }
     show(this.dc.g, p.dcote ? 1 : 0);
-    setFx(this.vl, `v = ${fr(V, 1)} m·s^{−1}`); show(this.vl, p.vlab ? 1 : 0);
+    setFx(this.vl, `*v* = ${fr(V, 1)} m·s^{−1}`); show(this.vl, p.vlab ? 1 : 0);
     /* la flèche de propagation */
     setL(this.saL, X(SENS_X0), 410, X(SENS_X1), 410); setT(this.saT, X(SENS_X1) + 14, 419); show(this.sa, p.sens ? 1 : 0);
     /* les deux flèches de vitesse */
@@ -309,6 +309,7 @@ scene("corde", {
       setL(this.flH, xh, YT - 36, xh + 120, YT - 36); setT(this.flHt, xh, YT - 54); setFx(this.flHt, `bosse : ${fr(V, 1)} m·s^{−1}`);
     }
     show(this.fl, p.fl ? 1 : 0);
+    setFx(this.note, `échelle verticale dilatée ${EXAG} fois${p.ral > 0.5 ? ` · temps ralenti ${RALENTI} fois` : ""}`);   // le ralenti n’est annoncé que si le temps passe
     setFx(this.lect, p.lect || ""); show(this.lect, p.lect ? 1 : 0);
     show(this.rel, p.rel > 0.5 ? 1 : 0);
     /* le film en grand, ou en coin */
@@ -332,7 +333,7 @@ scene("corde", {
       /* la double flèche de τ, du début de y_S au début de y_M */
       const a0 = p.t0, a1 = debut(xm || FILM.x, p.t0), yy = YF + 52;
       setL(this.decG1, TF(a0), YF, TF(a0), yy); setL(this.decG2, TF(a1), YF, TF(a1), yy);
-      this.decD.set(TF(a0), TF(a1), yy, `τ = ${fr(a1 - a0, 2)} s`);
+      this.decD.set(TF(a0), TF(a1), yy, `*τ* = ${fr(a1 - a0, 2)} s`);
       show(this.dec, p.dec > 0.5 ? 1 : 0);
     }
     if (coin) {
@@ -393,7 +394,7 @@ scene("corde", {
   renderLac(p) {
     show(this.lFl, p.eclair);
     const d = this.lX2 - this.lX1, xw = this.lX1 + p.onde * d, xa = this.lX1 + p.onde * d * (V_AIR / V_EAU);
-    setL(this.lEau, xw, this.lWY + 30, xw, 530); setT(this.lEauT, clamp(xw - 12, 260, 860), 432);
+    setL(this.lEau, xw, this.lWY + 30, xw, 530); setT(this.lEauT, clamp(xw, 250, 750), 560);   // sous le front, centrée : ni la tige ni la cloche (x 150-190, jusqu’à y 500) ne la croisent
     setL(this.lAir, xa, 200, xa, this.lWY - 14); setT(this.lAirT, xa + 14, 232);
     show(this.lEau, p.onde > 0 ? 1 : 0); show(this.lEauT, p.onde > 0 ? 1 : 0); show(this.lAir, p.onde > 0 ? 1 : 0); show(this.lAirT, p.onde > 0 ? 1 : 0);
   },

@@ -87,11 +87,12 @@ DNUL.B = DNUL.y0;                                                    // 1
 DNUL.A = DNUL.yp0 - DNUL.r0 * DNUL.B;                                // 2
 DNUL.A_Sgn = DNUL.yp0 + DNUL.r0 * DNUL.B;                            // −4
 
-export const DNEG = { a: 4, b: 13, alpha: -2, beta: 3, y0: 2, yp0: -1 };
-DNEG.A = DNEG.y0;                                                    // 2
-DNEG.B = (DNEG.yp0 - DNEG.alpha * DNEG.A) / DNEG.beta;               // 1
-DNEG.B_SansAlpha = DNEG.yp0 / DNEG.beta;                             // −1/3
-DNEG.B_Sgn = (DNEG.yp0 + DNEG.alpha * DNEG.A) / DNEG.beta;           // −5/3
+// y(0) = 3, y'(0) = 9 : les trois valeurs de B sont des entiers (5, 3, 1), pas un entier face à deux fractions
+export const DNEG = { a: 4, b: 13, alpha: -2, beta: 3, y0: 3, yp0: 9 };
+DNEG.A = DNEG.y0;                                                    // 3
+DNEG.B = (DNEG.yp0 - DNEG.alpha * DNEG.A) / DNEG.beta;               // 5
+DNEG.B_SansAlpha = DNEG.yp0 / DNEG.beta;                             // 3
+DNEG.B_Sgn = (DNEG.yp0 + DNEG.alpha * DNEG.A) / DNEG.beta;           // 1
 
 /* ---------- 5. SM (1.3.20), bac et bilan ---------- */
 export const SM1 = { a: 2, c: 4 };                                   // y' - a y = c x, z = y + p x + q
@@ -103,11 +104,20 @@ export const BAC22 = { r0: 1, y0: 1, yp0: 2 };
 BAC22.B = BAC22.y0;                                                  // 1
 BAC22.A = BAC22.yp0 - BAC22.r0 * BAC22.B;                            // 1
 
-export const BAC2 = { a: -4, b: 13, alpha: 2, beta: 3, y0: 1, yp0: 5 };
-BAC2.A = BAC2.y0;                                                    // 1
+// variation « type bac » (pas un sujet cité) : y'' − 4y' + 13y = 0, r = 2 ± 3i ; y(0) = 3 et y'(0) = 9 : les trois valeurs
+// de B sont des entiers (1, 3, 5), pas un entier face à deux fractions
+export const BAC2 = { a: -4, b: 13, alpha: 2, beta: 3, y0: 3, yp0: 9 };
+BAC2.delta = BAC2.a ** 2 - 4 * BAC2.b;                               // −36
+BAC2.rd = Math.sqrt(-BAC2.delta);                                    // 6 : r = (4 ± 6i)/2
+BAC2.A = BAC2.y0;                                                    // 3
 BAC2.B = (BAC2.yp0 - BAC2.alpha * BAC2.A) / BAC2.beta;               // 1
-BAC2.B_SansAlpha = BAC2.yp0 / BAC2.beta;                             // 5/3
-BAC2.B_Sgn = (BAC2.yp0 + BAC2.alpha * BAC2.A) / BAC2.beta;           // 7/3
+BAC2.B_SansAlpha = BAC2.yp0 / BAC2.beta;                             // 3
+BAC2.B_Sgn = (BAC2.yp0 + BAC2.alpha * BAC2.A) / BAC2.beta;           // 5
+
+// les deux copies fautives du bilan (q2, q3) : leurs nombres sont à elles, pas ceux d'une étape
+export const Q2 = { a: 4, b: 4 };                                    // y'' + 4y' + 4y = 0
+Q2.r0 = -Q2.a / 2;                                                   // −2
+export const Q3 = { alpha: -1, beta: 2 };                            // r = −1 ± 2i
 
 /* ---------- 6. fonctions et fenêtres de la scène `ed` ---------- */
 export const RC_E = 6;
@@ -156,10 +166,10 @@ export const FIG = {
   osc16: { fen: () => ({ x0: 0, x1: 3.5, y0: -4.5, y1: 4.5 }) },
   dpos: { fen: () => ({ x0: -1, x1: 1.2, y0: -4, y1: 3 }) },
   dnul: { fen: () => ({ x0: 0, x1: 2, y0: -1, y1: 2.5 }) },
-  dneg: { fen: () => ({ x0: 0, x1: 2.5, y0: -2.5, y1: 3 }) },
+  dneg: { fen: () => ({ x0: 0, x1: 2.5, y0: -2, y1: 5 }) },
   dneg0: { fen: () => ({ x0: 0, x1: 2.5, y0: -2.5, y1: 3 }) },
   sm1: { fen: () => ({ x0: -1, x1: 1.2, y0: -2, y1: 6 }) },
   sm2: { fen: () => ({ x0: -1.2, x1: 1.2, y0: -1, y1: 6 }) },
   bac22: { fen: () => ({ x0: -2, x1: 1.2, y0: -1, y1: 6 }) },
-  bac2: { fen: () => ({ x0: -0.5, x1: 1.2, y0: -8, y1: 10 }) },
+  bac2: { fen: () => ({ x0: -0.4, x1: 0.8, y0: -10, y1: 7 }) },
 };

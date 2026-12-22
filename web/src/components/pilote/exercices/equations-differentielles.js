@@ -54,9 +54,11 @@ export const EXERCICES = [
       const mode = h.pick(["gen", "x0"]);
       const a = h.pick([-4, -3, -2, 2, 3, 4]);
       if (mode === "gen") {
+        // trois leurres, deux tirés : l'oubli de C est écrit avec l'exposant de signe contraire, pour qu'il ne se combine pas
+        // avec le seul changement de signe en un vote par morceaux qui désigne la bonne réponse
         const dist = h.melange([
           { t: `$y(x) = C${expT(-a)}\\ (C \\in \\mathbb{R})$`, fb: `Tu as inversé le signe de $a = ${a}$ dans l’exposant.`, erreur: "signe de l’exposant inversé" },
-          { t: `$y(x) = ${expT(a)}$`, fb: `Une équation différentielle admet une famille infinie de solutions, pour toute constante $C \\in \\mathbb{R}$.`, erreur: "constante C oubliée" },
+          { t: `$y(x) = ${expT(-a)}$`, fb: `Une équation différentielle admet une famille infinie de solutions, pour toute constante $C \\in \\mathbb{R}$ ; et l’exposant garde le signe de $a = ${a}$.`, erreur: "constante C oubliée" },
           { t: `$y(x) = ${a}x + C\\ (C \\in \\mathbb{R})$`, fb: `Tu as intégré la constante $${a}$ au lieu de résoudre $y' = ${a}y$.`, erreur: "équation traitée comme une primitive" },
         ]).slice(0, 2);
         const opts = sansDoublon([
@@ -71,11 +73,13 @@ export const EXERCICES = [
       }
       const x0 = h.pick([1, 2, 3]);
       const y0 = h.pick([2, 3, 5, 7]);
+      // la condition posée en 0 est toujours là : les deux leurres qui ne changent que le signe ou la parenthèse de la bonne
+      // réponse ne se combinent pas en un vote par morceaux qui la désigne
       const dist = [
-        { t: `$y(x) = ${y0}e^{${a}(x + ${x0})}$`, fb: `Le décalage est $x - ${x0}$, pas $x + ${x0}$ : en $x = ${x0}$, ton exposant vaut $${2 * a * x0}$ au lieu de $0$.`, erreur: "décalage x₀ de signe faux" },
+        { t: `$y(x) = ${y0}${expT(a)}$`, fb: `Tu as posé $C = ${y0}$ comme si la condition était donnée en $x = 0$.`, erreur: "condition initiale traitée en x = 0" },
         ...h.melange([
+          { t: `$y(x) = ${y0}e^{${a}(x + ${x0})}$`, fb: `Le décalage est $x - ${x0}$, pas $x + ${x0}$ : en $x = ${x0}$, ton exposant vaut $${2 * a * x0}$ au lieu de $0$.`, erreur: "décalage x₀ de signe faux" },
           { t: `$y(x) = ${y0}e^{${a}x - ${x0}}$`, fb: `En $x = ${x0}$, ton exposant ne vaut pas $0$ : le facteur $${a}$ multiplie toute la parenthèse $(x - ${x0})$.`, erreur: "exposant mal décalé en x₀" },
-          { t: `$y(x) = ${y0}${expT(a)}$`, fb: `Tu as posé $C = ${y0}$ comme si la condition était donnée en $x = 0$.`, erreur: "condition initiale traitée en x = 0" },
         ]).slice(0, 1),
       ];
       const opts = sansDoublon([
@@ -167,7 +171,7 @@ export const EXERCICES = [
         const opts = sansDoublon([
           { t: `$A\\cos(${om}x) + B\\sin(${om}x)$`, ok: true },
           { t: `$A\\cos(${om2}x) + B\\sin(${om2}x)$`, fb: `$\\omega^2 = ${om2}$ donne $\\omega = \\sqrt{${om2}} = ${om}$, pas $${om2}$.`, erreur: "ω² pris pour ω" },
-          { t: `$Ae^{${om}x} + Be^{-${om}x}$`, fb: `Ce sont les solutions de $y'' - ${om2}y = 0$, pas de $y'' + ${om2}y = 0$.`, erreur: "signe + et − confondus au second ordre" },
+          { t: `$Ae^{${om2}x} + Be^{-${om2}x}$`, fb: `Tu as pris $\\omega^2 = ${om2}$ pour $\\omega$ et le signe $+$ pour un signe $-$ : ces fonctions résolvent $y'' - ${om2 * om2}y = 0$, pas $y'' + ${om2}y = 0$.`, erreur: "signe + et − confondus au second ordre" },
         ]);
         return {
           enonce: `<p>On considère l’équation différentielle $(E) : y'' + ${om2}y = 0$ sur $\\mathbb{R}$.</p>`,
@@ -206,6 +210,7 @@ export const EXERCICES = [
       "facteur x oublié pour une racine double",
       "facteur e^{αx} oublié pour Δ < 0",
       "partie réelle et imaginaire inversées",
+      "signe de la partie réelle inversé",
       "signe des racines inversé",
     ],
     gen(h) {
@@ -235,7 +240,7 @@ export const EXERCICES = [
         const opts = sansDoublon([
           { t: `$(Ax + B)${expT(r0)}$`, ok: true },
           { t: `$C${expT(r0)}$`, fb: `Une équation du second ordre a deux constantes : pour une racine double $r_0 = ${r0}$, il faut le facteur $x$.`, erreur: "facteur x oublié pour une racine double" },
-          { t: `$(Ax + B)${expT(-r0)}$`, fb: `La racine double de $(r ${sg(-r0)})^2 = 0$ vaut $r_0 = ${r0}$, pas $${-r0}$.`, erreur: "signe des racines inversé" },
+          { t: `$A${expT(r0)} + B${expT(r0)}$`, fb: `$A${expT(r0)} + B${expT(r0)} = (A + B)${expT(r0)}$ ne fait qu’une constante : pour une racine double $r_0 = ${r0}$, c’est le facteur $x$ qui apporte la seconde.`, erreur: "facteur x oublié pour une racine double" },
         ]);
         return {
           enonce: `<p>On considère $(E) : y'' ${sg(a)}y' + ${co(b)}y = 0$ sur $\\mathbb{R}$.</p>`,
@@ -249,10 +254,15 @@ export const EXERCICES = [
       let alpha, beta;
       do { alpha = h.pick([-3, -2, -1, 1, 2]); beta = h.pick([2, 3, 4]); } while (Math.abs(alpha) === beta);
       const a = -2 * alpha, b = alpha * alpha + beta * beta;
+      // le signe de α est toujours proposé, avec l'oubli du facteur ou l'échange de α et β (jamais les deux : leurs morceaux
+      // majoritaires désigneraient la bonne réponse)
       const opts = sansDoublon([
         { t: `$${expT(alpha)}\\bigl(A\\cos(${beta}x) + B\\sin(${beta}x)\\bigr)$`, ok: true },
-        { t: `$A\\cos(${beta}x) + B\\sin(${beta}x)$`, fb: `Tu as oublié le facteur $${expT(alpha)}$ porté par la partie réelle $\\alpha = ${alpha}$.`, erreur: "facteur e^{αx} oublié pour Δ < 0" },
-        { t: `$${expT(beta)}\\bigl(A\\cos(${co(Math.abs(alpha))}x) + B\\sin(${co(Math.abs(alpha))}x)\\bigr)$`, fb: `Tu as échangé $\\alpha = ${alpha}$ et $\\beta = ${beta}$ : $\\alpha$ va dans l’exponentielle, $\\beta$ dans cos et sin.`, erreur: "partie réelle et imaginaire inversées" },
+        { t: `$${expT(-alpha)}\\bigl(A\\cos(${beta}x) + B\\sin(${beta}x)\\bigr)$`, fb: `Tu as inversé le signe de la partie réelle : $\\alpha = -\\dfrac{a}{2} = -\\dfrac{${a}}{2} = ${alpha}$, pas $${-alpha}$.`, erreur: "signe de la partie réelle inversé" },
+        ...h.melange([
+          { t: `$A\\cos(${beta}x) + B\\sin(${beta}x)$`, fb: `Tu as oublié le facteur $${expT(alpha)}$ porté par la partie réelle $\\alpha = ${alpha}$.`, erreur: "facteur e^{αx} oublié pour Δ < 0" },
+          { t: `$${expT(beta)}\\bigl(A\\cos(${co(Math.abs(alpha))}x) + B\\sin(${co(Math.abs(alpha))}x)\\bigr)$`, fb: `Tu as échangé $\\alpha = ${alpha}$ et $\\beta = ${beta}$ : $\\alpha$ va dans l’exponentielle, $\\beta$ dans cos et sin.`, erreur: "partie réelle et imaginaire inversées" },
+        ]).slice(0, 1),
       ]);
       return {
         enonce: `<p>On considère $(E) : y'' ${sg(a)}y' + ${b}y = 0$ sur $\\mathbb{R}$.</p>`,
@@ -287,7 +297,7 @@ export const EXERCICES = [
         const opts = sansDoublon([
           { t: `$u(t) = Ce^{-t/${tau}} + ${E}$`, ok: true },
           { t: `$u(t) = Ce^{-t/${tau}} + ${nb(E / tau)}$`, fb: `Tu as pris $b = ${nb(E / tau)}$ au lieu du palier $-b/a = ${E}$.`, erreur: "terme b recopié comme palier" },
-          { t: `$u(t) = Ce^{-${tau}t} + ${E}$`, fb: `En divisant par $${tau}$, le coefficient $a$ vaut $-1/${tau}$, pas $-${tau}$.`, erreur: "constante de temps inversée" },
+          { t: `$u(t) = Ce^{-${tau}t} + ${nb(E / (tau * tau))}$`, fb: `En divisant par $${tau}$, le coefficient $a$ vaut $-1/${tau}$, pas $-${tau}$ ; le palier $-b/a$ vaut alors $E = ${E}$, pas $${nb(E / (tau * tau))}$.`, erreur: "constante de temps inversée" },
         ]);
         return {
           enonce: `<p>Une tension $u(t)$, en volts, vérifie l’équation $${tau}u'(t) + u(t) = ${E}$ pour $t \\ge 0$ ($t$ en secondes).</p>`,
@@ -323,7 +333,8 @@ export const EXERCICES = [
     erreurs: [
       "terme b recopié comme palier",
       "signe perdu en isolant y",
-      "signe de l’exposant inversé",
+      "signe moins mal distribué",
+      "retour de z à y oublié",
     ],
     gen(h) {
       const SM = "<em>Filière SM. En PC et SVT, ce n’est pas à ton programme.</em>";
@@ -336,7 +347,7 @@ export const EXERCICES = [
         const opts = sansDoublon([
           { t: `$y(x) = Ce^{${a}x} ${lin(-p, -q)}\\ (C \\in \\mathbb{R})$`, ok: true },
           { t: `$y(x) = Ce^{${a}x} ${lin(p, q)}\\ (C \\in \\mathbb{R})$`, fb: `De $z = y ${sg(p)}x ${sg(q)}$, on tire $y = z ${sg(-p)}x ${sg(-q)}$ : les signes de $px + q$ changent en isolant $y$.`, erreur: "signe perdu en isolant y" },
-          { t: `$y(x) = Ce^{-${a}x} ${lin(-p, -q)}\\ (C \\in \\mathbb{R})$`, fb: `De $z' = ${a}z$, l’exposant est $+${a}x$, pas $-${a}x$.`, erreur: "signe de l’exposant inversé" },
+          { t: `$y(x) = Ce^{${a}x} ${lin(-p, q)}\\ (C \\in \\mathbb{R})$`, fb: `Tu as mal distribué le signe moins : $-(${co(p)}x ${sg(q)}) = -${co(p)}x ${sg(-q)}$, pas $-${co(p)}x ${sg(q)}$.`, erreur: "signe moins mal distribué" },
         ]);
         return {
           enonce: `<p>${SM} On considère l’équation $(E) : y' - ${a}y = ${c}x$ sur $\\mathbb{R}$. On pose $z(x) = y(x) + px + q$, où les constantes $p$ et $q$ sont choisies pour que $z' = ${a}z$.</p>`,
@@ -353,7 +364,7 @@ export const EXERCICES = [
       const opts = sansDoublon([
         { t: `$y(x) = Ae^{x} + Be^{2x} ${sg(k)}$`, ok: true },
         { t: `$y(x) = Ae^{x} + Be^{2x} ${sg(rhs)}$`, fb: `Une constante $k$ solution vérifie $2k = ${rhs}$, donc $k = ${k}$, pas $${rhs}$.`, erreur: "terme b recopié comme palier" },
-        { t: `$y(x) = Ae^{x} + Be^{2x} ${sg(-k)}$`, fb: `En posant $z = y ${sg(-k)}$, on retrouve $y = z ${sg(k)}$, pas $z ${sg(-k)}$.`, erreur: "signe perdu en isolant y" },
+        { t: `$y(x) = Ae^{x} + Be^{2x}$`, fb: `Tu as donné $z$ au lieu de $y$ : de $z = y ${sg(-k)}$, on tire $y = z ${sg(k)}$.`, erreur: "retour de z à y oublié" },
       ]);
       return {
         enonce: `<p>${SM} On considère l’équation $(E) : y'' - 3y' + 2y = ${rhs}$ sur $\\mathbb{R}$. On cherche une fonction constante $k$ solution, puis on pose $z = y - k$.</p>`,

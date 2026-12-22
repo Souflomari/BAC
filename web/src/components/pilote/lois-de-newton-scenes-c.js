@@ -70,7 +70,7 @@ export function scenesC(ctx, O, QUIZ, FIN) {
       this.lD = E("line", { class: "k-ink", "stroke-width": 5, "stroke-linecap": "round" }, Dd);
       setLn(this.lD, this.gD.X(0), this.gD.Y(S24.v0), this.gD.X(0.6), this.gD.Y(S24.v0 + S24.a * 0.6));
       this.pD = E("g", {}, Dd); pt(this.pD, this.gD.X(0), this.gD.Y(S24.v0)); pt(this.pD, this.gD.X(S24.tLu), this.gD.Y(S24.vLu));
-      lab(this.pD, this.gD.X(S24.tLu) + 18, this.gD.Y(S24.vLu) - 18, "entre deux traits", "nw-s s-c", "start", 22);
+      lab(this.pD, this.gD.X(S24.tLu) - 18, this.gD.Y(S24.vLu) - 16, "entre deux traits", "nw-s s-c", "end", 22);   // à gauche du point : la droite monte vers la droite, le bord de la figure est à droite
       this.tD = E("g", {}, Dd);
       dash(this.tD, this.gD.X(0), this.gD.Y(S24.v0), this.gD.X(S24.tLu), this.gD.Y(S24.v0)); dash(this.tD, this.gD.X(S24.tLu), this.gD.Y(S24.v0), this.gD.X(S24.tLu), this.gD.Y(S24.vLu));
       /* sujet 2022 R, figure 2 : x en fonction de t², six intervalles de 2/3 par axe, traits alternés, chiffrés 2 et 4 */

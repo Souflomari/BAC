@@ -63,7 +63,7 @@ export const ONDES_PERIODIQUES: CatalogueLecon = {
     "fente-large-pari": { capacites: [], juste: null, options: [{ t: "s’étale en éventail", e: "aucune" }, { t: "se resserre en faisceau", e: "aucune" }, { t: "continue presque tout droit", e: "aucune" }] },
     "meme-fente-pari": { capacites: [], juste: null, options: [{ t: "aussi étalée", e: "aucune" }, { t: "plus étalée", e: "aucune" }, { t: "moins étalée", e: "aucune" }] },
     "diffractee-pari": { capacites: [], juste: null, options: [{ t: "à 2,0 cm", e: "aucune" }, { t: "à moins de 2,0 cm", e: "aucune" }, { t: "à plus de 2,0 cm", e: "aucune" }] },
-    "montage-us": { capacites: C_MONTAGE, juste: 0, options: [{ t: "sur un arc derrière la fente", e: "aucune" }, { t: "sur l’axe derrière la fente", e: "ondes.recepteur-axe" }, { t: "sur un arc devant la fente", e: "ondes.recepteur-axe" }] },
+    "montage-us": { capacites: C_MONTAGE, juste: 0, options: [{ t: "sur un arc derrière la fente", e: "aucune" }, { t: "sur l’axe derrière la fente", e: "ondes.recepteur-axe" }, { t: "contre la fente, face à l’émette", e: "ondes.recepteur-axe" }] },
     "doc-diffraction": { capacites: C_DOC, juste: 0, options: [{ t: "5 mm", e: "aucune" }, { t: "20 mm", e: "ondes.diff-faisceau-fin" }, { t: "10 mm", e: "ondes.etalement-proche-lambda" }] },
     dispersif: { capacites: C_DISP, juste: 0, options: [{ t: "v dépend de la fréquence", e: "aucune" }, { t: "la mesure est fausse", e: "ondes.disp-v-constante" }, { t: "v est à peu près la même", e: "ondes.disp-v-constante" }] },
     bac: { capacites: C_BAC, juste: 0, options: [{ t: "compter les intervalles", e: "aucune" }, { t: "prendre la cote pour λ", e: "ondes.cote-prise-pour-lambda" }, { t: "écrire λ = v/N", e: "ondes.valeur-plus-loin" }] },
@@ -144,7 +144,6 @@ export const ONDES_PERIODIQUES: CatalogueLecon = {
       erreurs: {
         "kHz, ms ou cm non convertis": "ondes.mauvaise-conversion",
         "v constante du milieu, quelle que soit N": "ondes.disp-v-constante",
-        "dispersif pris pour amortissant": "ondes.disp-attenue",
         "longueur d’onde qui change prise pour dispersion": "ondes.disp-v-constante",
         "la fréquence change dans un milieu dispersif": "ondes.disp-frequence-change",
       },

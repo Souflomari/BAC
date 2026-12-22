@@ -85,7 +85,7 @@ export const EXERCICES = [
     titre: "Argument, forme trigonométrique et forme exponentielle",
     niveau: 1,
     capacites: ["maths-sexp 2.4.1", "maths-sexp 2.4.2", "maths-sm 2.2.1"],
-    erreurs: ["module sans la racine", "module lu comme |a| + |b|", "argument lu sur le cosinus seul", "argument lu sur le sinus seul", "θ tiré de tan θ = b/a sans le quadrant", "cos et sin intervertis", "argument décalé de π", "argument de signe perdu", "signe du quadrant perdu", "module sans la racine et argument lu sur le cosinus seul"],
+    erreurs: ["module sans la racine", "module lu comme |a| + |b|", "argument lu sur le cosinus seul", "argument lu sur le sinus seul", "θ tiré de tan θ = b/a sans le quadrant", "cos et sin intervertis", "argument décalé de π", "argument de signe perdu", "signe du quadrant perdu", "module sans la racine et argument lu sur le cosinus seul", "module sans la racine et argument lu sur le sinus seul", "module sans la racine et cos et sin intervertis", "module sans la racine et argument décalé de π"],
     gen(h) {
       return tirer(h, () => {
         const r2 = h.pick(R2S), k = h.pick(KS), z = fromPolar(r2, k), { x, y } = cnum(z), r = Math.sqrt(r2);
@@ -101,7 +101,7 @@ export const EXERCICES = [
               faute(D(rStr(radd(habs(z.re), habs(z.im)), "tex")), "Tu as additionné les valeurs absolues de $a$ et de $b$. Le module est une racine de somme de carrés, comme dans le théorème de Pythagore.", "module lu comme |a| + |b|")]),
             qcm(h, "Quel est un argument de $z$ ?", A(k), [f1, f2].map(([kk, e, fb]) => faute(A(kk), fb, e))),
             qcm(h, "Quelle est la forme exponentielle de $z$ ?", POL(r2, k), [
-              faute(POL(r2 * r2, f1[0]), `Deux erreurs. Tu as pris le carré du module : $r = \\sqrt{a^2 + b^2}$, pas $a^2 + b^2$. Et ${f1[2].replace(/^Tu as /, "tu as ")}`, "module sans la racine et argument lu sur le cosinus seul"),
+              faute(POL(r2 * r2, f1[0]), `Deux erreurs. Tu as pris le carré du module : $r = \\sqrt{a^2 + b^2}$, pas $a^2 + b^2$. Et ${f1[2].replace(/^Tu as /, "tu as ")}`, `module sans la racine et ${f1[1]}`),
               faute(POL(r2, f1[0]), f1[2], f1[1])]),
             qcm(h, `Quelle est la forme algébrique de $z' = ${polStr(r2b, kb, "tex")}$ ?`, dz(zb), [
               faute(dz(sw), "Tu as pris le sinus pour la partie réelle. Dans $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$, le cosinus est la partie réelle.", "cos et sin intervertis"),
@@ -124,7 +124,7 @@ export const EXERCICES = [
     titre: "Produit, quotient et puissance sous forme exponentielle",
     niveau: 2,
     capacites: ["maths-sexp 2.4.1", "maths-sm 2.2.1", "maths-sm 2.2.3"],
-    erreurs: ["modules additionnés dans un produit", "produit lu comme un quotient", "arguments ajoutés dans un quotient", "arguments retranchés dans l'ordre inverse", "module multiplié par n dans une puissance", "n minimal pour un réel positif", "z^n imaginaire pur pris pour réel", "n réel mais pas le plus petit", "n voisin de la bonne valeur sans vérifier nθ ≡ 0 [π]", "module multiplié par n et argument inchangé", "module multiplié par n et argument réduit modulo π"],
+    erreurs: ["modules additionnés dans un produit", "produit lu comme un quotient", "arguments ajoutés dans un quotient", "arguments retranchés dans l'ordre inverse", "argument inchangé dans une puissance", "argument réduit modulo π dans une puissance", "n minimal pour un réel positif", "z^n imaginaire pur pris pour réel", "n réel mais pas le plus petit", "n voisin de la bonne valeur sans vérifier nθ ≡ 0 [π]", "module multiplié par n et argument inchangé", "module multiplié par n et argument réduit modulo π"],
     gen(h) {
       return tirer(h, () => {
         const ra = h.pick(R2S), rb = h.pick(R2S), ka = h.pick([2, 3, 4, 6, 8, 9, -2, -3, -4, -6, -8, -9]), kb = h.pick([2, 3, 4, 6, 8, 9, -2, -3, -4, -6, -8, -9]);
@@ -134,8 +134,10 @@ export const EXERCICES = [
         const fn = [];
         for (const v of autres) if (!fn.includes(v) && fn.length < 2) fn.push(v);
         const redPi = (v) => ((v % 12) + 12) % 12;
-        const M1 = [POL(ra * n * n, ka * n), "module multiplié par n dans une puissance", "Tu as multiplié le module par $n$. Le module est élevé à la puissance $n$ : $|z^n| = |z|^n$."];
-        const M2 = h.pick([[POL(ra * n * n, ka), "module multiplié par n et argument inchangé", "Deux erreurs. Tu as multiplié le module par $n$ : il est élevé à la puissance $n$. Et tu as laissé l'argument tel quel : il est multiplié par $n$."], [POL(ra * n * n, redPi(ka * n)), "module multiplié par n et argument réduit modulo π", "Deux erreurs. Tu as multiplié le module par $n$ : il est élevé à la puissance $n$. Et tu as réduit l'argument modulo $\\pi$ : $n\\theta$ se réduit modulo $2\\pi$."]]);
+        // l'argument est faux dans les deux leurres, le module n'est faux que dans le second : l'erreur d'argument est isolée dans le premier
+        const AR = h.pick([[ka, "argument inchangé dans une puissance", "Tu as laissé l'argument tel quel : il est multiplié par $n$.", "module multiplié par n et argument inchangé", "Deux erreurs. Tu as multiplié le module par $n$ : il est élevé à la puissance $n$. Et tu as laissé l'argument tel quel : il est multiplié par $n$."], [redPi(ka * n), "argument réduit modulo π dans une puissance", "Tu as réduit l'argument modulo $\\pi$ : $n\\theta$ se réduit modulo $2\\pi$.", "module multiplié par n et argument réduit modulo π", "Deux erreurs. Tu as multiplié le module par $n$ : il est élevé à la puissance $n$. Et tu as réduit l'argument modulo $\\pi$ : $n\\theta$ se réduit modulo $2\\pi$."]]);
+        const M1 = [POL(ra ** n, AR[0]), AR[1], AR[2]];
+        const M2 = [POL(ra * n * n, AR[0]), AR[3], AR[4]];
         const puiss = [M1, M2].filter((p) => p[0] !== POL(ra ** n, ka * n)).filter((p, i, a) => a.findIndex((q) => q[0] === p[0]) === i);
         return {
           enonce: `<p>On donne $z_1 = ${polStr(ra, ka, "tex")}$ et $z_2 = ${polStr(rb, kb, "tex")}$.</p>`,
@@ -195,7 +197,7 @@ export const EXERCICES = [
           const f1 = [eqz(a, C(0)), `Tu as oublié le centre : $z' = ${cle}z$ est la transformation de centre $O$. Pour le centre $\\Omega$, $z' - \\omega = ${cle}(z - \\omega)$.`, "centre oublié : z' = az", cmul(a, m)];
           const f2 = [`z' = ${tete(a)}(z${moins(om)})`, `Tu as oublié d'ajouter $\\omega$ : $z' - \\omega = ${cle}(z - \\omega)$ donne $z' = ${cle}(z - \\omega) + \\omega$.`, "+ ω oublié : z' = a(z − ω)", cmul(a, csub(m, om))];
           let f3 = null;
-          if (type === "rotation") { const ac = cconj(a); f3 = [eqz(ac, cmul(om, csub(C(1), ac))), "Tu as pris $e^{-i\\theta}$ : un angle de $\\theta$ se compte dans le sens direct, le coefficient est $e^{i\\theta}$.", "angle de signe perdu : e^{-iθ}", imgDe(ac, om)]; }
+          if (type === "rotation") { const ac = cconj(a); if (!ceq(ac, a)) f3 = [eqz(ac, cmul(om, csub(C(1), ac))), "Tu as pris $e^{-i\\theta}$ : un angle de $\\theta$ se compte dans le sens direct, le coefficient est $e^{i\\theta}$.", "angle de signe perdu : e^{-iθ}", imgDe(ac, om)]; }
           else if (cnum(a).x < 0) { const ap = cneg(a); f3 = [eqz(ap, cmul(om, csub(C(1), ap))), "Tu as pris $|k|$ : le rapport est négatif, il garde son signe. L'image est de l'autre côté du centre.", "signe du rapport négatif perdu", imgDe(ap, om)]; }
           const f4 = [eqz(a, cmul(cneg(om), csub(C(1), a))), `Tu as pris $-\\omega$ pour centre : le centre $\\Omega$ a pour affixe $\\omega$, et $z' - \\omega = ${cle}(z - \\omega)$.`, "centre d'affixe opposée : −ω", imgDe(a, cneg(om))];
           fausses = [f3 || f4, h.pick([f1, f2])];
@@ -220,7 +222,7 @@ export const EXERCICES = [
     titre: "Reconnaître une transformation et son centre",
     niveau: 2,
     capacites: ["maths-sexp 2.4.6", "maths-sm 2.2.8", "maths-sm 2.2.9"],
-    erreurs: ["coefficient complexe lu comme un rapport", "rotation inventée pour un coefficient réel", "translation confondue avec une autre transformation", "angle de signe perdu", "cos et sin intervertis", "signe du rapport perdu", "rapport inversé", "vecteur de la translation de sens inversé", "vecteur conjugué pris pour le vecteur", "centre lu sur b", "centre au signe perdu : b/(a − 1)", "image par la translation de sens inversé", "b − m au lieu de m + b", "coefficient différent de 1 lu comme une translation"],
+    erreurs: ["coefficient complexe lu comme un rapport", "rotation inventée pour un coefficient réel", "translation confondue avec une autre transformation", "angle de signe perdu", "cos et sin intervertis", "angle décalé de π", "signe du rapport perdu", "rapport inversé", "vecteur de la translation de sens inversé", "vecteur conjugué pris pour le vecteur", "centre lu sur b", "centre au signe perdu : b/(a − 1)", "image par la translation de sens inversé", "b − m au lieu de m + b", "coefficient différent de 1 lu comme une translation"],
     gen(h) {
       return tirer(h, () => {
         const type = h.pick(["translation", "homothetie", "rotation"]), m = gauss(h, 3);
@@ -243,7 +245,9 @@ export const EXERCICES = [
         let q2, q3, corr;
         if (type === "rotation") {
           const k = Math.round(Math.atan2(cnum(a).y, cnum(a).x) / PI12);
-          q2 = qcm(h, "Quel est l'angle de cette rotation ?", A(k), [faute(A(-k), "Tu as perdu le signe de l'angle : les signes de $\\cos\\theta$ et de $\\sin\\theta$ le donnent.", "angle de signe perdu"), faute(A(6 - k), "Tu as pris le sinus pour le cosinus : la partie réelle de $a$ est $\\cos\\theta$, la partie imaginaire $\\sin\\theta$.", "cos et sin intervertis")]);
+          // pour π/4, le cosinus et le sinus sont égaux : l'inversion donne la bonne réponse, on la remplace par l'angle de la direction opposée
+          const inv = K(6 - k) !== K(k) ? faute(A(6 - k), "Tu as pris le sinus pour le cosinus : la partie réelle de $a$ est $\\cos\\theta$, la partie imaginaire $\\sin\\theta$.", "cos et sin intervertis") : faute(A(k + 12), "Tu as ajouté $\\pi$ : l'angle de la rotation est celui de $a$, pas celui de $-a$.", "angle décalé de π");
+          q2 = qcm(h, "Quel est l'angle de cette rotation ?", A(k), [faute(A(-k), "Tu as perdu le signe de l'angle : les signes de $\\cos\\theta$ et de $\\sin\\theta$ le donnent.", "angle de signe perdu"), inv]);
           corr = [{ tex: `a = ${T(a)} = ${polStr(1, K(k), "tex")}`, r: "Le coefficient est de module 1 : c'est une rotation, d'angle son argument." }];
         } else if (type === "homothetie") {
           q2 = qcm(h, "Quel est le rapport de cette homothétie ?", dz(a), [faute(dz(cneg(a)), "Tu as pris l'opposé : le rapport est le coefficient de $z$, avec son signe.", "signe du rapport perdu"), faute(dz(cdiv(C(1), a)), "Tu as pris l'inverse : le rapport est le coefficient de $z$, pas son inverse.", "rapport inversé")]);
@@ -313,21 +317,22 @@ export const EXERCICES = [
     titre: "Un problème de bac : une rotation de centre O",
     niveau: 3,
     capacites: ["maths-sexp 2.4.1", "maths-sexp 2.4.2", "maths-sexp 2.4.5", "maths-sexp 2.4.7", "maths-sm 2.2.1", "maths-sm 2.2.9", "maths-sm 2.2.10"],
-    erreurs: ["argument lu sur le cosinus seul", "argument lu sur le sinus seul", "θ tiré de tan θ = b/a sans le quadrant", "cos et sin intervertis", "argument décalé de π", "argument de signe perdu", "angle de signe perdu : e^{-iθ}", "coefficient lu sans le module", "argument de a oublié", "triangle isocèle pris pour équilatéral", "équilatéral pris pour seulement isocèle", "angle |θ| lu comme un angle droit", "isocèle en O non reconnu"],
+    erreurs: ["argument lu sur le cosinus seul", "argument lu sur le sinus seul", "θ tiré de tan θ = b/a sans le quadrant", "cos et sin intervertis", "argument décalé de π", "argument de signe perdu", "angle de signe perdu : e^{-iθ}", "facteur oublié et angle de signe perdu", "argument de a oublié", "triangle isocèle pris pour équilatéral", "équilatéral pris pour seulement isocèle", "angle |θ| lu comme un angle droit"],
     gen(h) {
       return tirer(h, () => {
         const r2 = h.pick([1, 2, 4, 3]), ka = h.pick([2, 3, 4, 8, -2, -3, -4, -8]), a = fromPolar(r2, ka), { x, y } = cnum(a);
         const kt = h.pick([2, -2, 3, -3, 4, -4, 8, -8]), mm = Math.abs(kt) === 3 ? 4 : 2, e = fromPolar(1, kt), c = cscal(mm, e);
         const [f1, f2] = mauvaisArgs(x, y, Math.sqrt(r2), ka, { a: "x", b: "y", t: "\\alpha" });
         const equi = Math.abs(kt) === 4;
+        // trois options de même forme : « OAA′ est X, Y » ; l'angle en O vaut |θ|, les côtés OA et OA′ sont égaux
         const nat = equi
-          ? ["OAA′ est équilatéral", ["OAA′ est isocèle en O, sans être équilatéral", "équilatéral pris pour seulement isocèle", "Un triangle isocèle d'angle au sommet $\\pi/3$ est équilatéral : les deux autres angles valent aussi $\\pi/3$."], ["OAA′ est rectangle en O", "angle |θ| lu comme un angle droit", "L'angle en $O$ vaut $|\\theta|$, pas $\\pi/2$ : le triangle n'est pas rectangle."]]
-          : ["OAA′ est isocèle en O, sans être équilatéral", ["OAA′ est équilatéral", "triangle isocèle pris pour équilatéral", "L'angle en $O$ vaut $|\\theta|$ : il ne vaut pas $\\pi/3$, le triangle n'est pas équilatéral."], ["OAA′ est rectangle en O", "angle |θ| lu comme un angle droit", "L'angle en $O$ vaut $|\\theta|$, pas $\\pi/2$ : le triangle n'est pas rectangle."]];
+          ? ["OAA′ est équilatéral, donc isocèle en O", ["OAA′ est isocèle en O, sans être équilatéral", "équilatéral pris pour seulement isocèle", "Un triangle isocèle d'angle au sommet $\\pi/3$ est équilatéral : les deux autres angles valent aussi $\\pi/3$."], ["OAA′ est rectangle et isocèle en O", "angle |θ| lu comme un angle droit", "L'angle en $O$ vaut $|\\theta|$, pas $\\pi/2$ : le triangle n'est pas rectangle."]]
+          : ["OAA′ est isocèle en O, sans être équilatéral", ["OAA′ est équilatéral, donc isocèle en O", "triangle isocèle pris pour équilatéral", "L'angle en $O$ vaut $|\\theta|$ : il ne vaut pas $\\pi/3$, le triangle n'est pas équilatéral."], ["OAA′ est rectangle et isocèle en O", "angle |θ| lu comme un angle droit", "L'angle en $O$ vaut $|\\theta|$, pas $\\pi/2$ : le triangle n'est pas rectangle."]];
         return {
           enonce: `<p>On considère le point $A$ d'affixe $a = ${T(a)}$ et la rotation $R$ de centre $O$ et d'angle $\\theta = ${angStr(K(kt), "tex")}$. On note $A'$ l'image de $A$ par $R$ et $a'$ son affixe.</p>`,
           questions: [
             qcm(h, "Quelle est la forme exponentielle de $a$ ?", POL(r2, ka), [f1, f2].map(([kk, er, fb]) => faute(POL(r2, kk), fb, er))),
-            qcm(h, `On écrit $z' = e^{i\\theta}z$ sous la forme $z' = \\dfrac{1}{${mm}}\\,c\\,z$. Que vaut $c$ ?`, dz(c), [faute(dz(cconj(e)), `Tu as pris $e^{-i\\theta}$ : un angle de $\\theta$ se compte dans le sens direct, le coefficient est $e^{i\\theta}$. Et $e^{i\\theta} = \\dfrac{c}{${mm}}$ donne $c = ${mm}e^{i\\theta}$.`, "angle de signe perdu : e^{-iθ}"), faute(dz(e), `Tu as lu le coefficient sans le module : $e^{i\\theta} = \\dfrac{c}{${mm}}$, donc $c = ${mm}e^{i\\theta}$.`, "coefficient lu sans le module")]),
+            qcm(h, `On écrit $z' = e^{i\\theta}z$ sous la forme $z' = \\dfrac{1}{${mm}}\\,c\\,z$. Que vaut $c$ ?`, dz(c), [faute(dz(cscal(mm, cconj(e))), `Tu as pris $e^{-i\\theta}$ : un angle de $\\theta$ se compte dans le sens direct, le coefficient est $e^{i\\theta}$. Et $e^{i\\theta} = \\dfrac{c}{${mm}}$ donne $c = ${mm}e^{i\\theta}$.`, "angle de signe perdu : e^{-iθ}"), faute(dz(cconj(e)), `Deux erreurs. Tu as oublié le facteur $${mm}$ : $e^{i\\theta} = \\dfrac{c}{${mm}}$ donne $c = ${mm}e^{i\\theta}$, pas $e^{i\\theta}$. Et tu as pris $e^{-i\\theta}$ : un angle de $\\theta$ se compte dans le sens direct.`, "facteur oublié et angle de signe perdu")]),
             qcm(h, "Quel est un argument de $a'$ ?", A(ka + kt), [faute(A(ka - kt), "Tu as retranché l'angle de la rotation : $\\arg(a') \\equiv \\arg a + \\theta$.", "angle de signe perdu : e^{-iθ}"), faute(A(kt), "Tu as oublié l'argument de $a$ : $a' = e^{i\\theta}a$, les arguments s'ajoutent.", "argument de a oublié")]),
             qcm(h, "Que peut-on dire du triangle $OAA'$ ?", nat[0], nat.slice(1).map(([t, er, fb]) => faute(t, fb, er))),
           ],

@@ -73,6 +73,7 @@ scene("plan", {
     this.path = E("path", { class: "k-dim nofill", "stroke-width": 3, "stroke-dasharray": "3 7", "stroke-linecap": "round" }, cg);
     this.rad = [0, 1].map(() => E("line", { class: "k-ink", "stroke-dasharray": "7 6", "stroke-width": 2.2 }, g));
     this.radT = fx(g, 0, 0, "", "t-lab2 s-ink", "middle");
+    this.ray = E("line", { class: "k-dim", "stroke-width": 1.6 }, g);          // le fin rayon de O au point d'un arc (le 1 + i de Wessel)
     this.eqr = E("path", { class: "k-ink nofill", "stroke-width": 2.6 }, g);
     this.arcs = [0, 1, 2, 3].map(() => ({ p: E("path", { class: "k-ink nofill", "stroke-width": 3, "stroke-linecap": "round" }, g), t: fx(g, 0, 0, "", "t-lab s-ink", "middle") }));
     const pt = (r, cls) => { const gg = E("g", {}, g); return { g: gg, c: E("circle", { r, class: cls }, gg), t: fx(gg, 0, 0, "", "t-lab2 s-ink", "start") }; };
@@ -172,16 +173,16 @@ scene("plan", {
     // les points supplémentaires
     const L = PTS[p.pts] || [];
     this.ps.forEach((o, k) => { const e = L[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e.z); dot(o, q.x, q.y, e.nom || Ssvg(e.z), clamp(p.pv - (e.g || 1) + 1, 0, 1), e.pos || ""); });
+    const RY = L.find((e) => e.ray);
+    if (RY) { const q = cnum(RY.z); line(this.ray, 0, 0, q.x, q.y); show(this.ray, clamp(p.pv - (RY.g || 1) + 1, 0, 1)); } else show(this.ray, 0);
     // les trois emplacements candidats, sans affixe
     const OP = OPTS[p.opts] || [];
     this.cand.forEach((o, k) => { const e = OP[k]; if (!e) { show(o.g, 0); return; } const q = cnum(e); set(o.c, { cx: X(q.x), cy: Y(q.y) }); setFx(o.t, ABC[k]);
-      // la lettre se pose de côté, perpendiculairement au rayon issu de O (les candidats sont sur des rayons, avec leurs segments) :
-      // à gauche du rayon ; à droite si le candidat est l'image finale et que l'étiquette de l'image est à gauche
-      const an = Math.atan2(q.y, q.x), coin = geste && Math.hypot(q.x - fx_, q.y - fy_) < 0.02, sd = coin && fx_ < -0.01 ? 1 : -1;
-      let ux = -Math.sin(an), uy = Math.cos(an); if (ux * sd < 0) { ux = -ux; uy = -uy; }
-      o.t.setAttribute("text-anchor", sd > 0 ? "start" : "end");
-      const dl = coin && sd < 0 ? 54 : 26;   // l'image à étiquette à droite : sa lettre à gauche, hors de l'axe des imaginaires
-      at(o.t, X(q.x) + ux * dl + sd * 10, Y(q.y) - uy * dl + 8); show(o.g, p.ov); });
+      // la lettre se pose du même côté de l'axe des imaginaires que son point, vers l'extérieur. L'image finale porte déjà « M′ » au-dessus
+      // et le trajet du geste de l'autre côté : sa lettre reste sur la même ligne, côté axe quand il y a la place (à droite de l'axe)
+      const coin = geste && Math.hypot(q.x - fx_, q.y - fy_) < 0.02, dr = q.x >= -0.01, vers = coin && dr && q.x * U > 45 ? -1 : dr ? 1 : -1;
+      o.t.setAttribute("text-anchor", vers < 0 ? "end" : "start");
+      at(o.t, X(q.x) + vers * (coin && dr ? 18 : 20), Y(q.y) + (coin ? 12 : 8)); show(o.g, p.ov); });
     // la spirale (1 + i)^k
     const sp = p.spir;
     this.sp.forEach((o, k) => { const q = cnum(SPIR[k]); dot(o, q.x, q.y, [0, 1, 2, 4, 6, 8].includes(k) ? Ssvg(SPIR[k]) : "", sp >= 0 ? clamp(sp - k + 1, 0, 1) : 0, k === 4 || k === 6 ? "g" : ""); });
