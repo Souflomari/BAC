@@ -91,8 +91,7 @@ export function scenesC(ctx, O, FIN) {
         return { g: gz, r, nm, vl };
       });
       this.axe = E("line", { x1: VX0, x2: VX0 + VXW, y1: VYA, y2: VYA, class: "k-ink", "stroke-width": 2.6 }, g);
-      this.tk = AXE_DUREES.map(([s, l]) => { const x = VX0 + logPos(s) * VXW; return { l: E("line", { x1: x, x2: x, y1: VYA - 8, y2: VYA + 8, class: "k-ink", "stroke-width": 2 }, g), t: fx(g, s === 60 ? x - 6 : x, VYA - 16, l, "t-tick s-dim", s === 60 ? "end" : "middle") };   // « 1 min » passe à gauche : le repère de 75 s descend juste à droite
-      });
+      this.tk = AXE_DUREES.map(([s, l]) => { const x = VX0 + logPos(s) * VXW; return { l: E("line", { x1: x, x2: x, y1: VYA - 8, y2: VYA + 8, class: "k-ink", "stroke-width": 2 }, g), t: fx(g, x, VYA - 16, l, "t-tick s-dim", "middle") }; });
       this.titAxe = fx(g, VX0 + VXW, VYA + 300, "durée de l’effort, échelle logarithmique", "t-tick s-dim", "end");
       // le curseur
       this.cur = E("g", {}, g);
@@ -101,7 +100,7 @@ export function scenesC(ctx, O, FIN) {
       // les deux marques « pour aller plus loin »
       const marque = (s, lignes, ancre, dx, hh) => {
         const gm = E("g", {}, g), x = VX0 + logPos(s) * VXW, y0 = VYA - 215 + hh, yb = y0 + (lignes.length - 1) * 32 + 10;
-        E("line", { x1: x, x2: x, y1: yb, y2: VYA - 36, class: "k-dim", "stroke-width": 2.4 }, gm);
+        E("line", { x1: x, x2: x, y1: yb, y2: VYA - 50, class: "k-dim", "stroke-width": 2.4 }, gm);
         E("line", { x1: x, x2: x, y1: VYA - 3, y2: VYA + 12, class: "k-dim", "stroke-width": 2.4 }, gm);      // le point visé, marqué sur l'axe
         lignes.forEach((l, j) => fx(gm, x + dx, y0 + j * 32, l, j === lignes.length - 1 ? "t-sous s-dim" : "t-lab s-ink", ancre));
         return gm;

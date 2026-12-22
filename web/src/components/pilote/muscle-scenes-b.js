@@ -184,7 +184,7 @@ export function scenesB(ctx, O) {
     build(g) {
       this.ti = titre(g, "", "");
       const defs = E("defs", {}, g), cp = E("clipPath", { id: "mu-cycle-clip" }, defs);
-      E("rect", { x: 40, y: 200, width: 941, height: 160 }, cp);
+      E("rect", { x: 40, y: 200, width: 948, height: 160 }, cp);      // 988 : la limite entre deux billes, avant comme après l’avance d’un cran
       // l'actine : une chaîne de molécules, les sites, la tropomyosine, la troponine ; tout dans un groupe qui se translate
       this.act = E("g", { "clip-path": "url(#mu-cycle-clip)" }, g);
       this.chaine = E("g", {}, this.act);
