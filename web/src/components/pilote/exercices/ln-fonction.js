@@ -44,6 +44,9 @@ const aX = (a) => `${a === 1 ? "" : a === -1 ? "-" : a}x`;
 /** 1/a pour le texte : 1 quand a = 1, sinon \frac{1}{a} */
 const inv = (a) => (a === 1 ? "1" : `\\frac{1}{${a}}`);
 
+/** les trois valeurs données sans calculatrice, toujours ensemble : en donner une seule désignerait le minimum cherché */
+const LN_DONNES = `On donne $\\ln 2 \\approx ${frTex(Math.log(2), 3)}$, $\\ln 3 \\approx ${frTex(Math.log(3), 3)}$ et $\\ln 5 \\approx ${frTex(Math.log(5), 3)}$.`;
+
 export const EXERCICES = [
   /* 1 — les limites aux bornes du domaine, et l'asymptote verticale */
   {
@@ -98,11 +101,11 @@ export const EXERCICES = [
     titre: "Les croissances comparées",
     niveau: 2,
     capacites: CAP_LIM,
-    erreurs: ["∞/∞ lu comme 1", "0 × ∞ sans limite", "forme 0/0 évaluée 0", "facteur oublié dans ln(1 + ax)/x", "croissances comparées à l’envers", "+∞ − ∞ lu comme 0", "0/0 : pas de limite", "ln √x lu comme 2 ln x", "carré mal développé", "x = t² oublié", "2 au lieu de 2ᵏ dans la majoration", "coefficient de la majoration pris pour la limite", "mauvaise puissance de x au dénominateur"],
+    erreurs: ["∞/∞ lu comme 1", "0 × ∞ sans limite", "forme 0/0 évaluée 0", "facteur oublié dans ln(1 + ax)/x", "croissances comparées à l’envers", "+∞ − ∞ lu comme 0", "0/0 : pas de limite", "carré mal développé", "x = t² oublié", "2 au lieu de 2ᵏ dans la majoration", "coefficient de la majoration pris pour la limite", "mauvaise puissance de x au dénominateur", "croissance comparée sans forme indéterminée", "signe de ln près de 0 oublié"],
     gen(h) {
       const sous = h.pick(["a", "a", "a", "b2", "b3"]);
       if (sous === "a") {
-        const m = h.pick(["lnxn", "xnln", "lnmoins", "ln1p", "lnx1", "infinf"]), n = h.int(1, 3), a = h.pick([2, 3, 4, -2, -3]), b = h.int(1, 3);
+        const m = h.pick(["lnxn", "xnln", "lnmoins", "ln1p", "lnx1", "infinf", "sansfi"]), n = h.int(1, 3), a = h.pick([2, 3, 4, -2, -3]), b = h.int(1, 3);
         const xn = n === 1 ? "x" : `x^{${n}}`;
         let lim, rep, faux, corr;
         if (m === "lnxn") {
@@ -113,6 +116,10 @@ export const EXERCICES = [
           lim = `\\lim_{x\\to0^{+}}${xn}\\ln x`; rep = "0";
           faux = [{ t: "$-\\infty$", fb: "Tu as fait l’emporter $\\ln x$. En $0^{+}$, c’est la puissance de $x$ qui l’emporte : le produit tend vers 0.", erreur: "croissances comparées à l’envers" }, { t: "la limite n’existe pas", fb: "$0 \\times \\infty$ est une forme indéterminée, pas une absence de limite : on la lève avec $x^{n}\\ln x \\to 0$.", erreur: "0 × ∞ sans limite" }];
           corr = [{ tex: `\\lim_{x\\to0^{+}}${xn}\\ln x=0`, r: "Avec $X = 1/x$ : $x^n \\ln x = -\\frac{\\ln X}{X^n}$, qui tend vers 0." }];
+        } else if (m === "sansfi") {
+          lim = `\\lim_{x\\to0^{+}}\\dfrac{\\ln x}{${xn}}`; rep = "-\\infty";
+          faux = [{ t: "$0$", fb: `Tu as appliqué une croissance comparée de $+\\infty$. En $0^{+}$, $\\ln x \\to -\\infty$ et $\\frac{1}{${xn}} \\to +\\infty$ : il n’y a pas de forme indéterminée.`, erreur: "croissance comparée sans forme indéterminée" }, { t: "$+\\infty$", fb: `Tu as oublié que $\\ln x$ est négatif près de $0^{+}$ : le produit de $-\\infty$ par $+\\infty$ tend vers $-\\infty$.`, erreur: "signe de ln près de 0 oublié" }];
+          corr = [{ tex: `\\dfrac{\\ln x}{${xn}}=\\ln x\\times\\dfrac{1}{${xn}}`, r: "$\\ln x \\to -\\infty$ et le second facteur tend vers $+\\infty$ : pas de forme indéterminée." }, { tex: `\\lim_{x\\to0^{+}}\\dfrac{\\ln x}{${xn}}=-\\infty`, r: "Le produit de $-\\infty$ par $+\\infty$." }];
         } else if (m === "lnmoins") {
           lim = `\\lim_{x\\to+\\infty}\\left(\\ln x-${AL(Math.abs(a))}x\\right)`; rep = "-\\infty";
           faux = [{ t: "$+\\infty$", fb: `Tu as fait l’emporter $\\ln x$. On factorise : $x\\left(\\frac{\\ln x}{x} - ${Math.abs(a)}\\right)$, la parenthèse tend vers $-${Math.abs(a)}$.`, erreur: "croissances comparées à l’envers" }, { t: "$0$", fb: "Tu as lu $+\\infty - \\infty$ comme 0. C’est une forme indéterminée : on la lève en factorisant $x$.", erreur: "+∞ − ∞ lu comme 0" }];
@@ -130,7 +137,7 @@ export const EXERCICES = [
           faux = [{ t: "$0$", fb: "Tu as lu $+\\infty - \\infty$ comme 0. C’est une forme indéterminée : on factorise $x$.", erreur: "+∞ − ∞ lu comme 0" }, { t: "$-\\infty$", fb: `Tu as fait l’emporter $-${AL(b)}\\ln x$. Mais $x$ l’emporte sur $\\ln x$ : $x\\left(1 - ${AL(b)}\\frac{\\ln x}{x}\\right)$, et la parenthèse tend vers 1.`, erreur: "croissances comparées à l’envers" }];
           corr = [{ tex: `x-${AL(b)}\\ln x=x\\left(1-${AL(b)}\\dfrac{\\ln x}{x}\\right)`, r: "On factorise le terme dominant." }, { tex: `\\lim_{x\\to+\\infty}\\left(x-${AL(b)}\\ln x\\right)=+\\infty`, r: "La parenthèse tend vers 1, et $x \\to +\\infty$." }];
         }
-        return { enonce: `<p>Calcule la limite suivante, en levant la forme indéterminée.</p><p>$$${lim}$$</p>`, questions: [qcm(h, "Quelle est cette limite ?", "les croissances comparées et les formes indéterminées", `$${rep}$`.replace("$la", "la"), faux)], correction: corr };
+        return { enonce: `<p>Calcule la limite suivante. Y a-t-il une forme indéterminée à lever ?</p><p>$$${lim}$$</p>`, questions: [qcm(h, "Quelle est cette limite ?", "les croissances comparées et les formes indéterminées", `$${rep}$`.replace("$la", "la"), faux)], correction: corr };
       }
       if (sous === "b2") {
         // (ln x)^2 / x avec t = √x (forme 2023 N 1-b et 2019 N 2-c)
@@ -173,7 +180,7 @@ export const EXERCICES = [
     titre: "La dérivée de ln u",
     niveau: 1,
     capacites: CAP_DER,
-    erreurs: ["u′ oublié dans (ln u)′", "division par u oubliée", "(ln 3x)′ lu 3/x", "ln u croissante comme ln", "signe de la dérivée lu à l’envers", "minimum de u pris pour celui de ln u", "signe moins perdu entre ln(x+a) et ln(x+b)", "u′/u écrit à l’envers"],
+    erreurs: ["u′ oublié dans (ln u)′", "division par u oubliée", "(ln 3x)′ lu 3/x", "ln u croissante comme ln", "signe de la dérivée lu à l’envers", "minimum de u pris pour celui de ln u", "f(0) pris pour le minimum", "signe moins perdu entre ln(x+a) et ln(x+b)", "u′/u écrit à l’envers"],
     gen(h) {
       const sous = h.pick(["lin", "quad", "rat", "var", "var"]);
       if (sous === "lin") {
@@ -215,14 +222,14 @@ export const EXERCICES = [
       // variations de ln u : u = (x - p)^2 + q
       const p = h.pick([-2, -1, 1, 2, 3]), q = h.pick([2, 3, 4, 5]), c = p * p + q, u = quad(p, c), mini = Math.log(q);
       return {
-        enonce: `<p>Soit $f(x) = \\ln(${u})$, définie sur $\\mathbb{R}$ car $${u} = (${sgnTxt(p)})^{2} + ${q} > 0$.</p>`,
+        enonce: `<p>Soit $f(x) = \\ln(${u})$, définie sur $\\mathbb{R}$ car $${u} = (${sgnTxt(p)})^{2} + ${q} > 0$. ${LN_DONNES}</p>`,
         questions: [
           qcm(h, "Sur quel intervalle $f$ est-elle décroissante ?", "les variations de ln u par celles de u", `$]-\\infty, ${p}]$`, [
             { t: `$[${p}, +\\infty[$`, fb: `Tu as lu le signe à l’envers : $f'(x)$ a le signe de $2x - ${2 * p}$, négatif pour $x < ${p}$.`.replace("- -", "+ "), erreur: "signe de la dérivée lu à l’envers" },
             { t: "aucun intervalle", fb: "Tu as cru que $\\ln u$ est croissante comme $\\ln$. Elle varie comme $u$, qui décroît avant le sommet.", erreur: "ln u croissante comme ln" },
           ]),
           { type: "nombre", q: "Donne le minimum de $f$ à $0{,}01$ près.", sujet: "le minimum de ln u", reponse: mini, tol: { abs: 0.015 }, indice: "$f$ varie comme $u$ : son minimum est atteint au sommet de la parabole.",
-            pieges: [{ v: Math.log(c), fb: `Tu as lu $f(0) = \\ln ${c}$ pour le minimum. Il est atteint en $x = ${p}$, où $u$ vaut ${q}.`, erreur: "minimum de u pris pour celui de ln u" }, { v: q, fb: `${q} est le minimum de $u$, pas de $f$ : il faut encore appliquer $\\ln$.`, erreur: "minimum de u pris pour celui de ln u" }] },
+            pieges: [{ v: Math.log(c), fb: `Tu as lu $f(0) = \\ln ${c}$ pour le minimum. Il est atteint en $x = ${p}$, où $u$ vaut ${q}.`, erreur: "f(0) pris pour le minimum" }, { v: q, fb: `${q} est le minimum de $u$, pas de $f$ : il faut encore appliquer $\\ln$.`, erreur: "minimum de u pris pour celui de ln u" }] },
         ],
         correction: [{ tex: `f'(x)=\\dfrac{2x${p > 0 ? ` - ${2 * p}` : ` + ${-2 * p}`}}{${u}}`, r: "$(\\ln u)' = u'/u$." }, { t: `$u > 0$ : $f'(x)$ a le signe de $2x - ${2 * p}$. $f$ décroît sur $]-\\infty, ${p}]$ et croît sur $[${p}, +\\infty[$.`.replace("- -", "+ ") }, { tex: `f(${p})=\\ln ${q}\\approx${frTex(mini, 2)}`, r: `$u(${p}) = ${q}$.` }],
       };
@@ -285,9 +292,9 @@ export const EXERCICES = [
               { t: "$1 - x$", fb: "Tu as dérivé $\\ln x$ en $x$. La dérivée de $\\ln x$ est $\\frac1x$ : $g'(x) = 1 - \\frac1x$.", erreur: "dérivée de ln x prise égale à x" },
               { t: "$\\dfrac{x+1}{x}$", fb: "Tu as perdu le signe moins de $-\\ln x$ : $g'(x) = 1 - \\frac1x$.", erreur: "signe de −ln x perdu" },
             ]),
-            qcm(h, "Sur $]0, 1[$, $g'(x)$ est…", "le signe de g′", "négatif : $x - 1 < 0$", [
-              { t: "positif : $x > 0$", fb: "Tu as étendu $x > 0$ à tout le quotient. Le dénominateur est positif, mais le numérateur $x - 1$ est négatif sur $]0, 1[$.", erreur: "x > 0 étendu à x − 1" },
-              { t: "nul : $g(1) = 0$", fb: "Tu as pris la valeur de $g$ pour le signe de $g'$. $g(1) = 0$ est une valeur de $g$, pas de $g'$.", erreur: "la valeur de g prise pour le signe de g′" },
+            qcm(h, "Sur $]0, 1[$, $g'(x)$ est…", "le signe de g′", "négatif", [
+              { t: "positif", fb: "Tu as étendu $x > 0$ à tout le quotient. Le dénominateur est positif, mais le numérateur $x - 1$ est négatif sur $]0, 1[$.", erreur: "x > 0 étendu à x − 1" },
+              { t: "nul", fb: "Tu as pris la valeur de $g$ pour le signe de $g'$. $g(1) = 0$ est une valeur de $g$, pas de $g'$.", erreur: "la valeur de g prise pour le signe de g′" },
             ]),
           ],
           correction: [{ tex: "g'(x)=1-\\dfrac1x=\\dfrac{x-1}{x}", r: "$\\ln'(x) = \\frac1x$." }, { t: "$g' < 0$ sur $]0, 1[$ et $g' > 0$ sur $]1,+\\infty[$ : $g$ décroît puis croît, son minimum est $g(1) = 0$." }, { tex: "g(x)\\geqslant0\\iff\\ln x\\leqslant x-1", r: "Pour tout $x > 0$." }],
@@ -333,7 +340,7 @@ export const EXERCICES = [
     titre: "Branches infinies avec ln",
     niveau: 2,
     capacites: CAP_BRA,
-    erreurs: ["axe des abscisses et axe des ordonnées inversés", "lim f(x)/x prise pour lim f", "lim f prise pour lim f(x)/x", "f(x) et x mal comparés", "asymptote oblique sans limite finie", "asymptote oblique avec f(x)/x infini", "branche parabolique pour une asymptote oblique", "direction d’un axe lue alors que f(x)/x tend vers 1", "branche parabolique pour une limite finie"],
+    erreurs: ["axe des abscisses et axe des ordonnées inversés", "lim f(x)/x prise pour lim f", "lim f prise pour lim f(x)/x", "f(x) et x mal comparés", "asymptote oblique sans limite finie", "asymptote oblique avec f(x)/x infini", "branche parabolique pour une asymptote oblique", "direction d’un axe lue alors que f(x)/x tend vers 1", "branche parabolique pour une limite finie", "constante de l’asymptote oblique oubliée", "croissances comparées à l’envers", "∞/∞ lu comme 1"],
     gen(h) {
       const a = h.pick([1, 2, 3]);
       const F = h.pick([
@@ -344,7 +351,7 @@ export const EXERCICES = [
       ]);
       const TXT = {
         ox: "une branche parabolique de direction l’axe des abscisses", oy: "une branche parabolique de direction l’axe des ordonnées",
-        dir: "une branche parabolique de direction la droite d’équation $y = x$", obl: `l’asymptote oblique d’équation $y = x + ${a}$`, hor: "l’asymptote horizontale d’équation $y = 0$",
+        dir: "une branche parabolique de direction la droite d’équation $y = x$", obl: `l’asymptote oblique d’équation $y = x + ${a}$`, hor: "une asymptote horizontale",
       };
       // un retour par couple (bonne réponse, leurre) : la bonne réponse est F.t, le leurre est k
       const DIR = "direction d’un axe lue alors que f(x)/x tend vers 1";
@@ -362,15 +369,16 @@ export const EXERCICES = [
           ox: ["Ici $\\frac{f(x)}{x} \\to 1$, pas 0 : la direction n’est pas celle de l’axe des abscisses, c’est celle de la droite $y = x$.", DIR],
         },
         obl: {
-          dir: [`$f(x) - (x + ${a})$ tend vers 0 : la courbe s’approche de la droite $y = x + ${a}$, c’est une asymptote, pas une branche parabolique.`, "branche parabolique pour une asymptote oblique"],
-          oy: [`Ici $\\frac{f(x)}{x} \\to 1$, pas $+\\infty$ : la direction n’est pas celle de l’axe des ordonnées. Comme $f(x) - (x + ${a}) \\to 0$, c’est une asymptote oblique.`, DIR],
+          dir: [`$f(x) - x$ tend vers ${a}, un nombre : la courbe s’approche de la droite $y = x + ${a}$, c’est une asymptote, pas une branche parabolique.`, "branche parabolique pour une asymptote oblique"],
+          obx: [`Tu as oublié la constante : $f(x) - x$ tend vers ${a}, pas vers 0. La droite dont la courbe s’approche est $y = x + ${a}$.`, "constante de l’asymptote oblique oubliée"],
         },
         hor: {
           ox: ["$\\lim f(x) = 0$ est un nombre : la droite $y = 0$ est asymptote horizontale. Une branche parabolique demande que $\\lim f$ soit infinie.", "branche parabolique pour une limite finie"],
           oy: ["$\\lim f(x) = 0$ est un nombre : la droite $y = 0$ est asymptote horizontale. Une branche parabolique demande que $\\lim f$ soit infinie.", "branche parabolique pour une limite finie"],
         },
       }[F.t];
-      const oblTxt = (k) => (k === "obl" ? `l’asymptote oblique d’équation $y = x + ${a}$` : k === "dir" ? TXT.dir : TXT[k]);
+      // hors du cas oblique, le leurre « asymptote » est la droite y = x : aucune constante absente de l’énoncé
+      const oblTxt = (k) => (k === "obx" || (k === "obl" && F.t !== "obl") ? "l’asymptote oblique d’équation $y = x$" : TXT[k]);
       const faux = Object.keys(RET);
       const questions = [];
       if (F.t === "hor") {
@@ -378,14 +386,14 @@ export const EXERCICES = [
           { t: "$+\\infty$", fb: "Tu as fait l’emporter $\\ln x$. En $+\\infty$, $x$ l’emporte sur $\\ln x$ : le quotient tend vers 0.", erreur: "croissances comparées à l’envers" },
           { t: "$1$", fb: "Tu as lu $\\infty/\\infty$ comme 1. C’est une forme indéterminée : la limite vaut 0.", erreur: "∞/∞ lu comme 1" },
         ]));
-      } else {
+      } else if (F.t === "ox" || F.t === "oy") {
         const qs = { "0": "$0$", "1": "$1$", "+\\infty": "$+\\infty$" };
         const autres = ["0", "1", "+\\infty"].filter((v) => v !== F.q);
         questions.push(qcm(h, `On a $\\displaystyle\\lim_{x\\to+\\infty} f(x) = +\\infty$ pour $f(x) = ${F.f}$. Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{f(x)}{x}$ ?`, "la limite de f(x)/x", qs[F.q], autres.map((v) => ({ t: qs[v], fb: v === "+\\infty" ? "Tu as pris $\\lim f$ pour $\\lim \\frac{f(x)}{x}$ : il faut diviser par $x$ avant de passer à la limite." : "Tu as mal comparé $f(x)$ et $x$ : écris $\\frac{f(x)}{x}$ et simplifie.", erreur: v === "+\\infty" ? "lim f prise pour lim f(x)/x" : "f(x) et x mal comparés" }))));
       }
-      // la donnée nouvelle de la question 2 : jamais la limite demandée à la question 1 (toutes les questions sont à l'écran)
-      const q2 = F.t === "obl" ? `On a $\\lim_{x\\to+\\infty}\\left(f(x) - (x + ${a})\\right) = 0$. D’après la question précédente, la courbe de $f$ admet, au voisinage de $+\\infty$ …`
-        : F.t === "dir" ? `On a $\\lim_{x\\to+\\infty}\\left(f(x) - x\\right) = ${F.gl === "+\\infty" ? "+\\infty" : "-\\infty"}$. D’après la question précédente, la courbe de $f$ admet, au voisinage de $+\\infty$ …`
+      // toutes les questions sont à l'écran ensemble : quand la direction est y = x, les options diraient la limite de
+      // f(x)/x ; elle est donc donnée, et la seule question porte sur le second calcul, f(x) − x, que l'élève fait
+      const q2 = F.t === "obl" || F.t === "dir" ? "On a $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{f(x)}{x} = 1$. Étudie la limite de $f(x) - x$ : la courbe de $f$ admet, au voisinage de $+\\infty$ …"
         : F.t === "hor" ? "La courbe de $f$ admet, au voisinage de $+\\infty$ …"
         : "D’après la question précédente, la courbe de $f$ admet, au voisinage de $+\\infty$ …";
       questions.push(qcm(h, q2, "la branche infinie, dite comme au bac", F.t === "obl" ? `${oblTxt("obl")}` : TXT[F.t], faux.map((k) => ({ t: oblTxt(k), fb: RET[k][0], erreur: RET[k][1] }))));
@@ -393,7 +401,7 @@ export const EXERCICES = [
         enonce: `<p>Soit $f$ la fonction définie sur $]0,+\\infty[$ par $f(x) = ${F.f}$.</p>`,
         questions,
         correction: F.t === "hor" ? [{ tex: "\\lim_{x\\to+\\infty}\\dfrac{\\ln x}{x}=0", r: "Croissance comparée." }, { t: "La limite est finie : la droite $y = 0$ est asymptote horizontale." }]
-          : [{ tex: `\\lim_{x\\to+\\infty}\\dfrac{f(x)}{x}=${F.q}`, r: "On divise par $x$." }, ...(F.t === "dir" || F.t === "obl" ? [{ tex: `\\lim_{x\\to+\\infty}\\left(f(x)-${F.t === "obl" ? `(x+${a})` : "x"}\\right)=${F.gl}`, r: "Le second calcul tranche entre asymptote et branche." }] : []), { t: `Conclusion : ${F.t === "obl" ? oblTxt("obl") : TXT[F.t]}.` }],
+          : [{ tex: `\\lim_{x\\to+\\infty}\\dfrac{f(x)}{x}=${F.q}`, r: "On divise par $x$." }, ...(F.t === "dir" || F.t === "obl" ? [{ tex: `\\lim_{x\\to+\\infty}\\left(f(x)-x\\right)=${F.t === "obl" ? a : F.gl}`, r: "Le second calcul tranche entre asymptote et branche." }] : []), { t: `Conclusion : ${F.t === "obl" ? oblTxt("obl") : TXT[F.t]}.` }],
       };
     },
   },
@@ -404,7 +412,7 @@ export const EXERCICES = [
     titre: "Étudier une fonction avec ln",
     niveau: 2,
     capacites: CAP_ETD,
-    erreurs: ["conditions d’existence oubliées", "signe de la dérivée lu à l’envers", "ln x < 0 sur ]0, 1[ oublié", "une seule flèche comptée pour toute la courbe", "une valeur oubliée parce qu’elle n’est pas écrite dans le tableau", "ln x < 1 lu x < 1", "1 oublié dans f(1/a)", "signe de ln(1/a) perdu", "valeur sous le minimum crue atteinte", "valeur au-dessus du maximum crue atteinte", "une solution comptée par flèche"],
+    erreurs: ["signe de la dérivée lu à l’envers", "une seule flèche comptée pour toute la courbe", "une valeur oubliée parce qu’elle n’est pas écrite dans le tableau", "ln x < 1 lu x < 1", "1 oublié dans f(1/a)", "signe de ln(1/a) perdu", "valeur sous le minimum crue atteinte", "valeur au-dessus du maximum crue atteinte", "une solution comptée par flèche"],
     gen(h) {
       const fam = h.pick(["ax", "ax", "q"]);
       if (fam === "ax") {
@@ -413,7 +421,7 @@ export const EXERCICES = [
         const nbSol = k > m + 1e-9 ? 2 : 0;
         const ia = a === 1 ? "1" : `\\dfrac{1}{${a}}`, iaf = inv(a), ax = a === 1 ? "" : a;
         return {
-          enonce: `<p>Soit $f(x) = ${a === 1 ? "" : a}x - \\ln x$ sur $]0,+\\infty[$. On donne $\\lim_{x\\to0^{+}} f(x) = +\\infty$ et $\\lim_{x\\to+\\infty} f(x) = +\\infty$. Alors $f'(x) = \\dfrac{${ax}x - 1}{x}$.</p>`,
+          enonce: `<p>Soit $f(x) = ${a === 1 ? "" : a}x - \\ln x$ sur $]0,+\\infty[$. On donne $\\lim_{x\\to0^{+}} f(x) = +\\infty$ et $\\lim_{x\\to+\\infty} f(x) = +\\infty$. Alors $f'(x) = \\dfrac{${ax}x - 1}{x}$. ${LN_DONNES}</p>`,
           questions: [
             qcm(h, "Sur quel intervalle $f$ est-elle décroissante ?", "le signe de f′ et les variations", `$\\left]0, ${ia}\\right]$`, [
               { t: `$\\left[${ia}, +\\infty\\right[$`, fb: `Tu as lu le signe à l’envers : $f'(x) < 0$ pour $x < ${iaf}$.`, erreur: "signe de la dérivée lu à l’envers" },

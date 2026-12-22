@@ -33,7 +33,7 @@ const FEN = (x0, x1, y0, y1) => ({ x0, x1, y0, y1 });
 const lerpFen = (a, b, t) => FEN(a.x0 + (b.x0 - a.x0) * t, a.x1 + (b.x1 - a.x1) * t, a.y0 + (b.y0 - a.y0) * t, a.y1 + (b.y1 - a.y1) * t);
 /** un cadre à échelle égale sur les deux axes, centré en cx, de y0 à y1 */
 const serre = (cx, y0, y1) => { const xs = ((y1 - y0) * (PL.x1 - PL.x0)) / (PL.y1 - PL.y0); return FEN(cx - xs / 2, cx + xs / 2, y0, y1); };
-const W_LN = FEN(-0.5, 9, -3.5, 3), W_TAN = serre(1, -0.8, 0.6);
+const W_LN = FEN(-0.5, 9, -3.5, 3), W_TAN = serre(1, -0.8, 0.6), W_TAUX = serre(1, -0.55, 0.85);   // W_TAUX : le point (2 ; ln 2) y tient
 // la série de Mercator se pose à droite de l'axe des y du cadre serré (x = 0), pour qu'il ne la traverse pas
 const SER_X = PL.x0 + ((PL.x1 - PL.x0) * (0 - W_TAN.x0)) / (W_TAN.x1 - W_TAN.x0) + 18;
 
@@ -61,7 +61,7 @@ const LIST = {
   },
   taux1: {
     tis: { t: ["Le taux d’accroissement de ln", "entre 1 et 1 + *x*"] },
-    fen: () => W_TAN, xl: "*t*", yl: "*y*",
+    fen: () => W_TAUX, xl: "*t*", yl: "*y*",
     courbes: [COURBE(LN)],
     sec: { a: 1, fn: LN },
     pts: [{ x: 1, y: 0, lab: "(1 ; 0)", bas: true }],
@@ -81,7 +81,7 @@ const LIST = {
     tis: { branche: ["Loin de l’origine", "*x* de 0 à 60"], retour: ["La courbe de ln et des droites", "*y* = *mx*, avec *m* > 0"] },
     fen: () => FEN(0, T.X_BRANCHE, -1, 7), xl: "*x*", yl: "*y*",
     courbes: [COURBE(LN, { dom: [0.05, Infinity] })],
-    droites: T.DROITES.map((m) => ({ m, b: 0, lab: `*y* = ${fr(m, 1)}*x*`, lx: m === 0.5 ? 11.5 : 50, dy: m === 0.5 ? 22 : -14 })),
+    droites: T.DROITES.map((m) => ({ m, b: 0, lab: `*y* = ${fr(m, 1)}*x*`, lx: m === 0.5 ? 10.5 : 50, dy: m === 0.5 ? 0 : -14 })),
     pts: [{ x: T.X_CROISE, y: LN(T.X_CROISE), lab: `(${fr(T.X_CROISE, 1)} ; ${fr(LN(T.X_CROISE), 1)})`, bas: true }],
     fleches: [FLE(40, LN(40) + 1.0, 58, LN(40) + 1.0, "direction : l’axe des abscisses, noté (Ox)", { vis: "fl", lx: 0, ly: -16, ancre: "end", fin: true })],
   },
@@ -98,7 +98,7 @@ const LIST = {
     courbes: [COURBE(T.FN_U2)],
     pts: [{ x: T.U2_MIN.x, y: T.U2_MIN.y, lab: `(${T.U2_MIN.x} ; ${ent(T.U2_MIN.y)})`, bas: true }],
   },
-  lnu3: { tis: { t: ["ln d’une fonction", "*f*(*x*) = ln(3*x*)"] }, fen: () => FEN(-0.5, 5, -3, 3), xl: "*x*", yl: "*y*", courbes: [COURBE(T.FN_U3, { dom: [1e-6, Infinity] })] },
+  lnu3: { tis: { t: ["ln d’une fonction", "*f*(*x*) = ln(3*x*)"] }, fen: () => FEN(-0.5, 5, -3, 3), xl: "*x*", yl: "*y*", courbes: [COURBE(T.FN_U3, { dom: [1e-6, Infinity] }), COURBE(LN, { dom: [1e-6, Infinity], vis: "cb2", cls: "k-a", w: 3 })], lab2: [["ln(3*x*)", 2, "k-ink", T.FN_U3], ["ln *x*", 3, "k-a", LN, 44]] },
   lnsx: {
     tis: { t: ["Une étude complète", "*f*(*x*) = (ln *x*)/*x* sur ]0,+∞["] },
     fen: () => FEN(-0.5, 10, -3, 1), xl: "*x*", yl: "*y*",
@@ -115,7 +115,7 @@ const LIST = {
     fleches: [FLE(4.1, 3.2, 4.1, 5.6, "direction : l’axe des ordonnées", { vis: "fl", lx: -14, ly: 40, ancre: "end", fin: true })],
   },
   bac23: {
-    tis: { q1b: ["Bac 2023, session normale", "Problème, question 1-b"], q1c: ["Bac 2023, session normale", "Problème, question 1-c"] },
+    tis: { q1b: ["Bac 2023, session normale", "Problème, question 1-b"], q1d: ["Bac 2023, session normale", "Problème, question 1-d"] },
     fen: () => FEN(-0.5, 10, -6, 6), xl: "*x*", yl: "*y*",
     courbes: [COURBE(T.F23, { dom: [1e-6, Infinity] })],
     asys: [{ v: 0, lab: "*x* = 0", vis: "asy" }],
@@ -125,11 +125,11 @@ const LIST = {
     tis: { t: ["Le logarithme décimal", "log *x* = ln *x* / ln 10"] },
     fen: () => FEN(-0.5, 15, -1.5, 3.2), xl: "*x*", yl: "*y*",
     courbes: [COURBE(LN, { dom: [0.02, Infinity] }), COURBE(T.LOG, { dom: [0.02, Infinity], vis: "cb2", cls: "k-a", w: 3.4 })],
-    lab2: [["ln", 1.6, "k-ink"], ["log", 13, "k-a"]],
+    lab2: [["ln", 9.5, "k-ink", LN, -20], ["log", 13, "k-a"]],
   },
   log1: {
     tis: { t: ["Le logarithme décimal", "la courbe de log"] },
-    fen: () => FEN(-20, 400, -1, 3.2), xl: "*x*", yl: "*y*",
+    fen: () => FEN(-20, 400, -1, 7), xl: "*x*", yl: "*y*",
     courbes: [COURBE(T.LOG, { dom: [0.5, Infinity], cls: "k-a", w: 3.4 })],
     pts: [{ x: T.LOG_EQ.a, y: T.LOG_EQ.x, lab: `(${T.LOG_EQ.a} ; log ${T.LOG_EQ.a})`, bas: true }],
     lecPos: "br", lec: () => [`≈ ${fr(T.LOG_EQ.x, 2)}`],
@@ -174,7 +174,7 @@ scene("etude", {
     const dom = typeof c.dom === "function" ? c.dom(p) : c.dom;
     const a = Math.max(dom[0], W.x0), b = Math.min(dom[1], W.x1);
     if (!(b > a)) return "";
-    const N = 300, ys = W.y1 - W.y0, lim = 30 * ys;
+    const N = 300, ys = W.y1 - W.y0, lim = 0.5 * ys;   // juste hors cadre : plus loin, le tracé animé passerait son temps sous le repère
     let d = "", ouvert = false;
     for (let i = 0; i <= N; i++) {
       const t = i / N, x = a + (b - a) * t * t;   // plus serré près de l'extrémité gauche, où ln descend vite
@@ -304,8 +304,8 @@ scene("etude", {
     this.tL2.forEach((t, i) => {
       const L = (f.lab2 || [])[i];
       if (!L) { show(t, 0); return; }
-      const fn = i === 0 ? LN : T.LOG, vis = i === 0 ? p.cb : p.cb2;
-      t.setAttribute("x", fi(X(L[1]) + 8)); t.setAttribute("y", fi(Y(fn(L[1])) - 12)); setFx(t, L[0]);
+      const fn = L[3] || (i === 0 ? LN : T.LOG), vis = i === 0 ? p.cb : p.cb2;
+      t.setAttribute("x", fi(X(L[1]) + 8)); t.setAttribute("y", fi(Y(fn(L[1])) + (L[4] != null ? L[4] : -12))); setFx(t, L[0]);
       t.setAttribute("class", `t-lab2 ${L[2] === "k-a" ? "s-a" : "s-ink"} lnf-halo`); show(t, vis);
     });
     // lectures
