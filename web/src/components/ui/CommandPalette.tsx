@@ -181,7 +181,8 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
           lecons.flatMap(({ l, p, m }) => {
             const vus = new Set<string>();
             return [...m, ...p].flatMap(([etape, texte]) => {
-              const cle = normalise(texte);
+              // « demi-vie » (la fiche) et « La demi-vie » (la partie) : un seul endroit, le premier
+              const cle = normalise(texte).replace(/^(le |la |les |l')/, "");
               if (vus.has(cle) || !titres.has(l)) return [];
               vus.add(cle);
               return [{ lecon: l, titre: titres.get(l)!, etape, texte }];
