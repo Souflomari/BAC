@@ -47,7 +47,11 @@ export const EXERCICES = [
     titre: "Le logarithme d’un produit de puissances",
     niveau: 1,
     capacites: ["maths-sexp 1.2.16", "maths-sm 1.3.9"],
-    erreurs: ["ln(ab) = ln a × ln b", "ln(aⁿ) = (ln a)ⁿ"],
+    erreurs: [
+      "ln(ab) = ln a × ln b",
+      "ln(aⁿ) = (ln a)ⁿ",
+      "confondre produit et quotient",
+    ],
     gen(h) {
       const [a, b] = h.melange([2, 3, 5]).slice(0, 2).sort((x, y) => x - y);
       const p = h.int(2, 3),
@@ -160,7 +164,11 @@ export const EXERCICES = [
     titre: "Une somme sous le logarithme",
     niveau: 1,
     capacites: ["maths-sexp 1.2.16", "maths-sm 1.3.9"],
-    erreurs: ["ln(a + b) = ln a + ln b"],
+    erreurs: [
+      "ln(a + b) = ln a + ln b",
+      "ln(ab) = ln a × ln b",
+      "soustraire dans l’autre sens",
+    ],
     gen(h) {
       const [a, b] = h.melange([2, 3, 5, 7]).slice(0, 2);
       const opts = h.melange([
@@ -207,7 +215,17 @@ export const EXERCICES = [
     titre: "Vrai ou faux : les règles de ln",
     niveau: 1,
     capacites: ["maths-sexp 1.2.16", "maths-sm 1.3.9"],
-    erreurs: ["ln(a + b) = ln a + ln b", "ln(a/b) = ln a / ln b", "ln(a²) = 2 ln a pour tout a ≠ 0"],
+    erreurs: [
+      "ln(a + b) = ln a + ln b",
+      "ln(a/b) = ln a / ln b",
+      "ln(a²) = 2 ln a pour tout a ≠ 0",
+      "ln(ab) = ln a × ln b",
+      "ln(aⁿ) = (ln a)ⁿ",
+      "douter d’une règle juste (la confondre avec « ln(ab) = ln a × ln b »)",
+      "douter d’une règle juste (la confondre avec « ln(1/a) = 1/ln a »)",
+      "douter d’une règle juste (la confondre avec « ln √a = √(ln a) »)",
+      "douter d’une règle juste (la confondre avec « ln(aⁿ) = (ln a)ⁿ »)",
+    ],
     gen(h) {
       const POOL = [
         { s: "\\ln(a + b) = \\ln a + \\ln b", vrai: false, pourquoi: "Faux : la somme des logarithmes est le logarithme du produit. Contre-exemple : $\\ln(1 + 1) = \\ln 2 \\approx 0{,}69$, alors que $\\ln 1 + \\ln 1 = 0$.", erreur: "ln(a + b) = ln a + ln b" },
@@ -246,7 +264,12 @@ export const EXERCICES = [
     titre: "Le signe d’un logarithme",
     niveau: 1,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10"],
-    erreurs: ["ln x < 0 sur ]0,1[ oublié", "oublier l’ensemble de définition", "confondre x et x − a"],
+    erreurs: [
+      "ln x < 0 sur ]0,1[ oublié",
+      "oublier l’ensemble de définition",
+      "confondre x et x − a",
+      "confondre ln 0 et ln 1",
+    ],
     gen(h) {
       const a = h.pick([-3, -2, -1, 1, 2, 3, 4, 5]);
       const u = xm(a);
@@ -300,7 +323,13 @@ export const EXERCICES = [
     titre: "Où un logarithme est-il défini ?",
     niveau: 1,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10", "maths-sexp 1.2.22"],
-    erreurs: ["≥ au lieu de >", "garder le sens de l’inégalité en divisant par un négatif", "changer le sens de l’inégalité sans raison", "recopier ]0,+∞[ sans calcul"],
+    erreurs: [
+      "≥ au lieu de >",
+      "garder le sens de l’inégalité en divisant par un négatif",
+      "changer le sens de l’inégalité sans raison",
+      "recopier ]0,+∞[ sans calcul",
+      "arrondir la borne du mauvais côté",
+    ],
     gen(h) {
       const p = h.pick([-3, -2, -1, 1, 2, 3]),
         q = h.pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
@@ -365,7 +394,16 @@ export const EXERCICES = [
     titre: "Simplifier une expression avec ln",
     niveau: 2,
     capacites: ["maths-sexp 1.2.16", "maths-sm 1.3.9"],
-    erreurs: ["ln(1/a) = 1/ln a", "oublier le signe de l’inverse", "ln √a = 2 ln a", "ln √a compté négatif", "additionner au lieu de soustraire ln √e", "ln(eᵖ) = eᵖ"],
+    erreurs: [
+      "ln(1/a) = 1/ln a",
+      "oublier le signe de l’inverse",
+      "ln √a = 2 ln a",
+      "ln √a compté négatif",
+      "additionner au lieu de soustraire ln √e",
+      "ln(eᵖ) = eᵖ",
+      "ln(aⁿ) = (ln a)ⁿ",
+      "oublier ln √e = ½",
+    ],
     gen(h) {
       const b = h.pick([2, 3, 5]),
         r = h.int(2, 4),
@@ -422,7 +460,13 @@ export const EXERCICES = [
     titre: "Une inéquation logarithmique",
     niveau: 2,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10"],
-    erreurs: ["oublier l’ensemble de définition", "changer le sens de l’inégalité sans raison", "≥ au lieu de >"],
+    erreurs: [
+      "oublier l’ensemble de définition",
+      "changer le sens de l’inégalité sans raison",
+      "≥ au lieu de >",
+      "arrondir la borne du mauvais côté",
+      "oublier le terme constant",
+    ],
     gen(h) {
       const a = h.int(2, 4),
         b = h.int(1, 6),
@@ -478,7 +522,15 @@ export const EXERCICES = [
     titre: "Une équation au format bac",
     niveau: 3,
     capacites: ["maths-sexp 1.2.17", "maths-sm 1.3.10"],
-    erreurs: ["garder une racine hors de l’ensemble de définition", "ln a + ln b = ln(a + b)", "ne garder qu’une des deux conditions", "inverser la seconde condition", "≥ au lieu de >"],
+    erreurs: [
+      "garder une racine hors de l’ensemble de définition",
+      "ln a + ln b = ln(a + b)",
+      "ne garder qu’une des deux conditions",
+      "inverser la seconde condition",
+      "≥ au lieu de >",
+      "recopier ]0,+∞[ sans calcul",
+      "garder un ln d’un seul côté",
+    ],
     gen(h) {
       const a = h.int(-3, 2),
         d = h.pick([1, 2, 3].filter((x) => a + x !== 0)),
@@ -621,7 +673,11 @@ export const EXERCICES = [
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.2.19", "maths-sm 1.3.11"],
-    erreurs: ["croissances comparées à l’envers", "forme indéterminée prise pour 0"],
+    erreurs: [
+      "croissances comparées à l’envers",
+      "forme indéterminée prise pour 0",
+      "limite de référence mal appliquée",
+    ],
     gen(h) {
       const n = h.int(1, 3);
       const xn = n === 1 ? "x" : `x^{${n}}`;
@@ -656,7 +712,11 @@ export const EXERCICES = [
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.16", "maths-sm 1.3.16"],
-    erreurs: ["(ln u)′ = 1/u", "(ln u)′ = ln(u′)"],
+    erreurs: [
+      "(ln u)′ = 1/u",
+      "(ln u)′ = ln(u′)",
+      "confondre les dérivées de ln u et de 1/u",
+    ],
     gen(h) {
       const a = h.int(1, 3),
         b = h.int(1, 5),
@@ -738,7 +798,20 @@ export const EXERCICES = [
     niveau: 3,
     seance: 2,
     capacites: ["maths-sexp 1.2.22", "maths-sexp 1.2.19", "maths-sexp 1.2.7", "maths-sm 1.3.16", "maths-sm 1.3.11"],
-    erreurs: ["(ln x)′ = ln x", "croissances comparées à l’envers", "conclure sur le signe sans le minimum", "confondre asymptote verticale et horizontale", "ne pas relier limite infinie en un réel et asymptote verticale"],
+    erreurs: [
+      "(ln x)′ = ln x",
+      "croissances comparées à l’envers",
+      "conclure sur le signe sans le minimum",
+      "confondre asymptote verticale et horizontale",
+      "ne pas relier limite infinie en un réel et asymptote verticale",
+      "forme indéterminée prise pour 0",
+      "signe de −ln x en 0⁺",
+      "(ax)′ = ax",
+      "ln(1/a) = ln a",
+      "confondre f′(x) = 0 et f(x) = 0",
+      "inverser la solution de ax = 1",
+      "oublier le terme ax",
+    ],
     gen(h) {
       const a = h.pick([1, 2, 3]);
       const xm0 = 1 / a,
