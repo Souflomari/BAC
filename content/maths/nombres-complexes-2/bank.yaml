@@ -434,7 +434,7 @@ entries:
           - math: '(E)\ :\ z^3-2mz^2+2m^2z-m^3=(z-m)(z^2-mz+m^2)'
             note: "m est racine (donné) : on factorise par (z−m). On vérifie en développant : ça redonne bien (E)."
           - math: 'z^2-mz+m^2=0 \implies \Delta = m^2-4m^2=-3m^2 = \big(im\sqrt3\big)^2'
-            note: "Discriminant du facteur restant. Comme au sujet 2019 (r-bac) de cette notion : −3m² est déjà un carré, ici celui de im√3."
+            note: "Discriminant du facteur restant. Comme au sujet de 2019 : −3m² est déjà un carré, ici celui de im√3."
           - math: 'z = \dfrac{m \pm im\sqrt3}{2} = \dfrac{m(1\pm i\sqrt3)}{2}'
             note: "Formule (−b±δ)/(2a), avec −b=m ici, δ=im√3."
           - math: 'S = \left\{\, m,\ \ \dfrac{m(1+i\sqrt3)}{2},\ \ \dfrac{m(1-i\sqrt3)}{2} \,\right\}'
@@ -457,7 +457,7 @@ entries:
         reasoning: |-
           On relit d'abord la question 1 en forme exponentielle : $1+i\sqrt3 = 2e^{i\pi/3}$ et $1-i\sqrt3=2e^{-i\pi/3}$, donc $z_1=me^{i\pi/3}$ et $z_2=me^{-i\pi/3}$ (ce sont d'ailleurs exactement les affixes $a$ et $b$ de la partie II — pas un hasard).
 
-          Reste à mettre $m$ lui-même sous forme exponentielle. Même geste qu'au sujet 2019 (r-bac) de cette notion, question 2a : on factorise $1+e^{i\pi/3}$ par l'angle moitié $e^{i\pi/6}$, ce qui fait apparaître $2\cos\dfrac{\pi}{6}$.
+          Reste à mettre $m$ lui-même sous forme exponentielle. Même geste qu'au sujet de 2019, question 2a : on factorise $1+e^{i\pi/3}$ par l'angle moitié $e^{i\pi/6}$, ce qui fait apparaître $2\cos\dfrac{\pi}{6}$.
         steps:
           - math: 'z_1 = \dfrac{m(1+i\sqrt3)}{2} = m\,e^{i\pi/3}, \qquad z_2 = \dfrac{m(1-i\sqrt3)}{2} = m\,e^{-i\pi/3}'
             note: "Relecture de la question 1 en forme exponentielle : $1+i√3 = 2e^{iπ/3}$ et $1−i√3 = 2e^{−iπ/3}$."
@@ -588,7 +588,7 @@ entries:
         stem: |-
           **(0,25 pt)** Montrer que le discriminant de l'équation $(E_m)$ est : $\Delta = \big(m(1-j)\big)^2$
         reasoning: |-
-          Même geste qu'au sujet 2019 (r-bac) de cette notion : calculer $\Delta = b^2-4ac$, puis reconnaître un carré parfait dans le résultat. Ici $j^4$ se ramène à $j$ via $j^3=1$ (question 1), et $(1-j)^2$ se simplifie via $1+j+j^2=0$ (même question).
+          Même geste qu'au sujet de 2019 : calculer $\Delta = b^2-4ac$, puis reconnaître un carré parfait dans le résultat. Ici $j^4$ se ramène à $j$ via $j^3=1$ (question 1), et $(1-j)^2$ se simplifie via $1+j+j^2=0$ (même question).
         steps:
           - math: '\Delta = (mj^2)^2-4\times1\times m^2j = m^2j^4-4m^2j'
             note: "Δ=b²−4ac, avec a=1, b=mj², c=m²j."
@@ -1660,7 +1660,7 @@ entries:
 
           la dernière implication étant valide parce que $|z|$ est un réel **positif ou nul** : $|z|^2=1$ ne laisse que $|z|=1$, jamais $|z|=-1$.
 
-          **Le piège à éviter, et une imprécision du sujet officiel.** Le quantificateur imprimé est « $\forall z \in \mathbb{C}$ », mais l'équivalence est **fausse telle quelle en $z = 0$** : $\dfrac{1}{0}$ n'existe pas, donc le membre de droite n'a pas de sens et l'énoncé « $|0| = 1 \iff \ldots$ » non plus. Le domaine correct est $\mathbb{C}^*$ — beaucoup d'éditions de ce sujet l'écrivent d'ailleurs ainsi ; le scan, lui, ne porte pas l'étoile. Rédige avec l'étoile, ou dis en une ligne que $z=0$ est écarté : un correcteur ne pénalise jamais une précision juste. Second piège, plus discret : passer de $|z|^2 = 1$ à $|z| = 1$ sans dire que $|z| \geq 0$. C'est une ligne, et c'est la seule chose qui rend le sens réciproque vrai.
+          **Le piège à éviter, et une imprécision du sujet officiel.** Le quantificateur imprimé est « $\forall z \in \mathbb{C}$ », mais l'équivalence est **fausse telle quelle en $z = 0$** : $\dfrac{1}{0}$ n'existe pas, donc le membre de droite n'a pas de sens et l'énoncé « $|0| = 1 \iff \ldots$ » non plus. Le domaine correct est $\mathbb{C}^*$ — beaucoup d'éditions de ce sujet l'écrivent d'ailleurs ainsi ; le sujet imprimé, lui, ne porte pas l'étoile. Rédige avec l'étoile, ou dis en une ligne que $z=0$ est écarté : un correcteur ne pénalise jamais une précision juste. Second piège, plus discret : passer de $|z|^2 = 1$ à $|z| = 1$ sans dire que $|z| \geq 0$. C'est une ligne, et c'est la seule chose qui rend le sens réciproque vrai.
         steps:
           - math: 'z\overline{z} = |z|^2\quad(\text{module et conjugué})'
             note: "L'identité qui fait le pont entre le module (une longueur) et le conjugué (un objet de calcul)."

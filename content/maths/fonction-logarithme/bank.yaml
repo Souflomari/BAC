@@ -3207,7 +3207,7 @@ entries:
 
           $$\boxed{\forall n \in \mathbb{N}\ ;\quad u_n \ge 0}$$
 
-          **Pourquoi $\mathbb{R}^{+}$ et non $\mathbb{R}^{+*}$ compte ici.** Le glyphe cassé du scan a été adjugé $\mathbb{R}^{+}$ (exposant « + » seul, $\beta=0$ admis) — précisément parce que l'initialisation de cette récurrence n'a besoin **que** de $\beta \ge 0$, jamais de $\beta > 0$ strictement. Le cas limite $\beta=0$ fonctionne sans accroc : $u_1 = \frac13 f(0) = \frac13 > 0$, et la récurrence repart normalement.
+          **Pourquoi $\mathbb{R}^{+}$ et non $\mathbb{R}^{+*}$ compte ici.** L'énoncé admet $\beta=0$, et l'initialisation de cette récurrence n'a besoin **que** de $\beta \ge 0$, jamais de $\beta > 0$ strictement. Le cas limite $\beta=0$ fonctionne sans accroc : $u_1 = \frac13 f(0) = \frac13 > 0$, et la récurrence repart normalement.
 
           **Le piège nommé de cette question.** Écrire « $f(u_n) \ge 0$ donc $u_{n+1}\ge 0$ » sans avoir d'abord établi que $f$ est **strictement positive** (pas seulement positive ou nulle) sur tout son domaine — ce fait n'est pas immédiat, il vient du tableau de variations complet de la question 5-a, et doit être cité explicitement.
         steps:
@@ -3267,7 +3267,7 @@ entries:
 
           $$|u_0-\alpha| = |\beta-\alpha| = \frac{1}{2^0}|\beta-\alpha|$$
 
-          L'inégalité $\le$ est donc vraie au rang $0$ — avec égalité. **C'est précisément ce fait qui a permis d'adjuger le glyphe cassé du scan à $\le$ et non $<$** : un $<$ strict rendrait cette égalité fausse au rang initial.
+          L'inégalité $\le$ est donc vraie au rang $0$ — avec égalité. C'est pour cela que l'énoncé demande $\le$ et non $<$ : l'inégalité stricte serait fausse au rang initial.
 
           **Hérédité.** Suppose $|u_n-\alpha| \le \dfrac{1}{2^n}|\beta-\alpha|$ pour un rang $n$ fixé (hypothèse de récurrence, notée HR). Montre que la propriété passe au rang $n+1$.
 

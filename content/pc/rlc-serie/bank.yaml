@@ -415,14 +415,14 @@ entries:
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_c(t)$.
         reasoning: |-
-          Même méthode qu'au chapitre 6 (loi des mailles, cas amorti, exprimé ici en $u_c$ comme à la question 1 du sujet 2019 ci-dessus), mais avec une extension : la résistance qui amortit n'est pas une seule $R$, ce sont **deux** contributions en série — le conducteur ohmique $R=90\ \Omega$ ET la résistance propre $r$ de la bobine $(L,r)$, que le chapitre 6 ne décompose jamais explicitement. On les additionne au même endroit de la loi des mailles, puisqu'elles jouent exactement le même rôle physique (dissiper par effet Joule).
+          Même méthode qu'au chapitre 6 (loi des mailles, cas amorti, exprimé ici en $u_c$ comme à la question 1 du sujet 2019), mais avec une extension : la résistance qui amortit n'est pas une seule $R$, ce sont **deux** contributions en série — le conducteur ohmique $R=90\ \Omega$ ET la résistance propre $r$ de la bobine $(L,r)$, que le chapitre 6 ne décompose jamais explicitement. On les additionne au même endroit de la loi des mailles, puisqu'elles jouent exactement le même rôle physique (dissiper par effet Joule).
         steps:
           - math: 'u_C + u_R + u_{bobine} = 0 \qquad \text{avec} \qquad u_{bobine} = L\frac{di}{dt} + r\,i'
             note: "Loi des mailles (chapitre 6), pas de générateur dans cette partie ; deux résistances ici, R externe et r (résistance propre de la bobine), alors que le chapitre 6 n'en compte qu'une."
           - math: 'u_c + Ri + ri + L\frac{di}{dt} = 0 \implies u_c + (R+r)i + L\frac{di}{dt} = 0'
             note: "On regroupe les deux termes resistifs, R et r, qui jouent le même rôle dans la loi des mailles."
           - math: 'i = C\frac{du_c}{dt} \implies u_c + (R+r)C\frac{du_c}{dt} + LC\frac{d^2u_c}{dt^2} = 0'
-            note: "On exprime i en u_c (même geste qu'au chapitre 3 et qu'a la question 1 du sujet 2019 ci-dessus)."
+            note: "On exprime i en u_c (même geste qu'au chapitre 3 et qu'a la question 1 du sujet 2019)."
           - math: '\boxed{\frac{d^2u_c}{dt^2} + \frac{R+r}{L}\frac{du_c}{dt} + \frac{1}{LC}\,u_c = 0}'
             note: "Division par LC ; forme standard du cas amorti (chapitre 6), R+r jouant le rôle de la résistance totale."
       - id: q1c
@@ -438,7 +438,7 @@ entries:
           - math: 'C = \frac{(10\times10^{-3})^2}{4\times10\times1} = \frac{10^{-4}}{40}'
             note: "Application numérique, avec L = 1 H (établi en Partie I) et pi^2 = 10 donne par l'énoncé."
           - math: '\boxed{C = 2{,}5\ \mu\text{F}}'
-            note: "Valeur ronde, coherente avec les autres sujets de cette banque."
+            note: "Valeur ronde, cohérente avec les autres sujets."
       - id: q2a
         stem: |-
           **III - Entretien des oscillations dans un circuit RLC série**
@@ -479,7 +479,7 @@ entries:
         stem: |-
           **(0,5 pt)** Déterminer l'énergie totale $E_t$ du circuit.
         reasoning: |-
-          Comme au sujet 2019 ci-dessus (question 4a), le régime est maintenant équivalent au cas idéal (chapitre 2) : l'énergie totale est conservée et se calcule au moment le plus simple, ici le maximum du courant ($u_C = 0$, toute l'énergie est magnétique).
+          Comme au sujet 2019 (question 4a), le régime est maintenant équivalent au cas idéal (chapitre 2) : l'énergie totale est conservée et se calcule au moment le plus simple, ici le maximum du courant ($u_C = 0$, toute l'énergie est magnétique).
         steps:
           - math: 'E_t = \frac{1}{2}L\,I_m^2 = \frac{1}{2}\times1\times(8{,}0\times10^{-3})^2'
             note: "Au maximum du courant, toute l'énergie est dans la bobine (chapitre 2) ; en régime entretenu l'énergie totale est constante, ce calcul vaut a tout instant."
@@ -489,7 +489,7 @@ entries:
         stem: |-
           **(0,5 pt)** Trouver l'énergie électrique $E_{e1}$ emmagasinée dans le condensateur à l'instant $t_1 = 16\ \text{ms}$.
         reasoning: |-
-          Même geste qu'au sujet 2019 ci-dessus (question 4b) : conservation de l'énergie totale (chapitre 2), $E_{e1} = E_t - E_m(t_1)$. On calcule d'abord $E_m(t_1)$ à partir de $i(t_1)$, évalué avec l'expression identifiée à la question précédente.
+          Même geste qu'au sujet 2019 (question 4b) : conservation de l'énergie totale (chapitre 2), $E_{e1} = E_t - E_m(t_1)$. On calcule d'abord $E_m(t_1)$ à partir de $i(t_1)$, évalué avec l'expression identifiée à la question précédente.
         steps:
           - math: 'i(t_1) = I_m\cos\!\left(\frac{2\pi}{T_0}t_1+\varphi\right) = 8{,}0\times10^{-3}\cos\!\left(\frac{2\pi}{10}\times16+\frac{\pi}{2}\right)'
             note: "On evalue i(t) a t1 = 16 ms avec les valeurs de la question précédente."
@@ -584,7 +584,7 @@ entries:
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par la charge $q(t)$ du condensateur.
         reasoning: |-
-          Même mécanisme qu'au chapitre 3 (et qu'à la question 1 du sujet 2019 ci-dessus, écrite en $u_c$ plutôt qu'en $q$) : circuit LC idéal — la figure 3 confirme l'absence de tout conducteur ohmique dans la boucle, donc $R \approx 0$ comme au chapitre 2. La loi des mailles donne $u_L + u_C = 0$, puis chaque tension s'exprime avec son origine physique établie au chapitre 2 et au chapitre 3 : $u_C = \frac{q}{C}$, et $u_L = L\frac{di}{dt}$ où $i = \frac{dq}{dt}$.
+          Même mécanisme qu'au chapitre 3 (et qu'à la question 1 du sujet 2019, écrite en $u_c$ plutôt qu'en $q$) : circuit LC idéal — la figure 3 confirme l'absence de tout conducteur ohmique dans la boucle, donc $R \approx 0$ comme au chapitre 2. La loi des mailles donne $u_L + u_C = 0$, puis chaque tension s'exprime avec son origine physique établie au chapitre 2 et au chapitre 3 : $u_C = \frac{q}{C}$, et $u_L = L\frac{di}{dt}$ où $i = \frac{dq}{dt}$.
         steps:
           - math: 'u_L + u_C = 0'
             note: "Loi des mailles, cas idéal comme au chapitre 3 ; figure 3 confirme l'absence de tout conducteur ohmique dans la boucle."
@@ -618,7 +618,7 @@ entries:
           On inverse la formule établie à la question 3, $T_0 = 2\pi\sqrt{LC}$, pour isoler $L$. Il manque une donnée que cette partie ne fournit pas : la capacité $C$. Elle a été déterminée dans la Partie I du même sujet (réponse d'un dipôle RC à un échelon de tension) : $C = 12\ \mu\text{F}$ — un pont entre les deux parties du même exercice, pas une donnée nouvelle à deviner.
         steps:
           - math: 'T_0 = 2\pi\sqrt{LC} \implies L = \frac{T_0^2}{4\pi^2 C}'
-            note: "On isole L (même inversion qu'au sujet 2019 ci-dessus, question 3)."
+            note: "On isole L (même inversion qu'au sujet 2019, question 3)."
           - math: 'L = \frac{(21\times10^{-3})^2}{4\times10\times12\times10^{-6}} = \frac{441\times10^{-6}}{480\times10^{-6}}'
             note: "Application numérique : T0 = 21 ms (question précédente), C = 12 microF (valeur venant de la Partie I, même sujet), pi^2 = 10 donne par l'énoncé."
           - math: '\boxed{L \approx 0{,}92\ \text{H}}'
@@ -832,12 +832,12 @@ entries:
         stem: |-
           **(0,25 pt)** Montrer que l'équation différentielle vérifiée par la tension $u_C(t)$ s'écrit sous la forme : $\dfrac{d^2u_C}{dt^2} + \dfrac{1}{LC}u_C = 0$.
         reasoning: |-
-          Même mécanisme qu'au chapitre 3, écrit directement en $u_C$ comme à la question 1 du sujet 2019 ci-dessus. Ici la résistance négligée n'est pas un conducteur ohmique séparé — ce montage n'en a pas — c'est la résistance propre $r$ de la bobine elle-même, que l'énoncé demande explicitement de négliger dans ce premier cas : $R \approx 0$ au sens du chapitre 2. La loi des mailles donne $u_C + u_L = 0$, puis on exprime le courant à partir de $u_C$ ($i = C\frac{du_C}{dt}$, la relation $i = \frac{dq}{dt}$ du chapitre 2 réécrite avec $q = Cu_C$), et $u_L$ suit.
+          Même mécanisme qu'au chapitre 3, écrit directement en $u_C$ comme à la question 1 du sujet 2019. Ici la résistance négligée n'est pas un conducteur ohmique séparé — ce montage n'en a pas — c'est la résistance propre $r$ de la bobine elle-même, que l'énoncé demande explicitement de négliger dans ce premier cas : $R \approx 0$ au sens du chapitre 2. La loi des mailles donne $u_C + u_L = 0$, puis on exprime le courant à partir de $u_C$ ($i = C\frac{du_C}{dt}$, la relation $i = \frac{dq}{dt}$ du chapitre 2 réécrite avec $q = Cu_C$), et $u_L$ suit.
         steps:
           - math: 'u_C + u_L = 0'
             note: "Loi des mailles, cas idéal (chapitre 3) : ici c'est la résistance propre de la bobine qu'on néglige, il n'y a pas de conducteur ohmique séparé dans ce montage."
           - math: 'i = \frac{dq}{dt} = C\frac{du_C}{dt}'
-            note: "Courant exprime directement en u_C (q = C u_C), même geste qu'a la question 1 du sujet 2019 ci-dessus."
+            note: "Courant exprime directement en u_C (q = C u_C), même geste qu'a la question 1 du sujet 2019."
           - math: 'u_L = L\frac{di}{dt} = LC\frac{d^2u_C}{dt^2}'
             note: "Tension bobine (chapitre 3), avec i déjà exprime en u_C."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{1}{LC}\,u_C = 0}'
@@ -855,7 +855,7 @@ entries:
         stem: |-
           **(0,5 pt)** La solution de l'équation différentielle précédente est : $u_C(t) = U_0\cos\!\left(\dfrac{2\pi}{T_0}t\right)$ où $U_0$ est la valeur maximale de la tension et $T_0$ la période propre des oscillations. Trouver l'expression de $T_0$ en fonction de $L$ et $C$.
         reasoning: |-
-          Même démarche que la vérification du cosinus, au chapitre 3, et que la question 3 du sujet 2021 ci-dessus : on injecte la forme cosinus proposée par l'énoncé dans l'équation établie à la question 1, et on identifie ce qui doit être vrai pour que ce cosinus soit solution.
+          Même démarche que la vérification du cosinus, au chapitre 3, et que la question 3 du sujet 2021 : on injecte la forme cosinus proposée par l'énoncé dans l'équation établie à la question 1, et on identifie ce qui doit être vrai pour que ce cosinus soit solution.
         steps:
           - math: 'u_C(t) = U_0\cos\!\left(\frac{2\pi}{T_0}t\right) \implies \frac{d^2u_C}{dt^2} = -\frac{4\pi^2}{T_0^2}\,u_C'
             note: "Dérivée seconde du cosinus propose par l'énoncé (même geste qu'au chapitre 3)."
@@ -1150,12 +1150,12 @@ entries:
         stem: |-
           **(0,25 pt)** Établir l'équation différentielle vérifiée par la tension $u_C(t)$ entre les bornes du condensateur.
         reasoning: |-
-          Même mécanisme qu'à la question 1 du sujet 2022 ci-dessus, et qu'au chapitre 3 : circuit LC pur (la figure 3 ne montre aucun conducteur ohmique dans la boucle, et la bobine $(b)$ n'est pas dite résistive ici). Loi des mailles $u_C + u_L = 0$, puis $u_C = \frac{q}{C}$ et $i = \frac{dq}{dt} = C\frac{du_C}{dt}$ (chapitre 2) pour aboutir à $u_L = LC\frac{d^2u_C}{dt^2}$.
+          Même mécanisme qu'à la question 1 du sujet 2022, et qu'au chapitre 3 : circuit LC pur (la figure 3 ne montre aucun conducteur ohmique dans la boucle, et la bobine $(b)$ n'est pas dite résistive ici). Loi des mailles $u_C + u_L = 0$, puis $u_C = \frac{q}{C}$ et $i = \frac{dq}{dt} = C\frac{du_C}{dt}$ (chapitre 2) pour aboutir à $u_L = LC\frac{d^2u_C}{dt^2}$.
         steps:
           - math: 'u_C + u_L = 0'
             note: "Loi des mailles, cas idéal (chapitre 3) : aucun conducteur ohmique dans la boucle (figure 3)."
           - math: 'i = C\frac{du_C}{dt} \qquad u_L = L\frac{di}{dt} = LC\frac{d^2u_C}{dt^2}'
-            note: "Même substitution qu'a la question 1 du sujet 2022 ci-dessus."
+            note: "Même substitution qu'a la question 1 du sujet 2022."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{1}{LC}\,u_C = 0}'
             note: "Forme standard du cas ideal (chapitre 3)."
       - id: q2
@@ -1175,12 +1175,12 @@ entries:
           - math: 'C = \frac{(2\times10^{-3})^2}{4\times10\times1} = \frac{4\times10^{-6}}{40}'
             note: "Application numérique : T0 = 2,0 ms, L = 1 H (établi au paragraphe 1), pi^2 = 10 donne par l'énoncé."
           - math: '\boxed{C = 0{,}1\ \mu\text{F}}'
-            note: "Valeur ronde, coherente avec les autres sujets de cette banque."
+            note: "Valeur ronde, cohérente avec les autres sujets."
       - id: q3
         stem: |-
           **(0,75 pt)** Trouver l'énergie magnétique $E_m$ emmagasinée dans la bobine à l'instant $t = 1{,}8\ \text{ms}$.
         reasoning: |-
-          Même geste qu'à la question 4b du sujet 2019 ci-dessus : circuit idéal (chapitre 2), énergie totale conservée, $E_m = E_t - E_C(t)$. On évalue d'abord $u_C(1{,}8\ \text{ms})$ avec la forme cosinus identifiée par la courbe ($u_C(0) = +U_0$, donc phase nulle), en utilisant $T_0 = 2{,}0\ \text{ms}$ et $U_0 = 10\ \text{V}$ (amplitude lue à la question précédente).
+          Même geste qu'à la question 4b du sujet 2019 : circuit idéal (chapitre 2), énergie totale conservée, $E_m = E_t - E_C(t)$. On évalue d'abord $u_C(1{,}8\ \text{ms})$ avec la forme cosinus identifiée par la courbe ($u_C(0) = +U_0$, donc phase nulle), en utilisant $T_0 = 2{,}0\ \text{ms}$ et $U_0 = 10\ \text{V}$ (amplitude lue à la question précédente).
         steps:
           - math: 'E_t = \frac{1}{2}C\,U_0^2 = \frac{1}{2}\times0{,}1\times10^{-6}\times10^2'
             note: "Énergie totale, conservée dans le cas idéal (chapitre 2) ; calculée au maximum de u_C, ou tout est électrique."
@@ -1485,15 +1485,15 @@ entries:
         stem: |-
           **(0,25 pt)** Expliquer de point de vue énergétique l'amortissement observé des oscillations dans le circuit.
         reasoning: |-
-          Même réponse qu'à la question 1 du sujet 2018 ci-dessus, et le cœur du chapitre 4 : ce circuit comporte deux éléments résistifs — le conducteur ohmique $R_0$ ET la résistance propre $r$ de la bobine — qui dissipent tous deux de l'énergie par effet Joule à chaque passage de courant ($P = Ri^2 > 0$, toujours positive, chapitre 4 : « R est le frein »). L'énergie totale du circuit (chapitre 2) diminue donc à chaque cycle, ce qui se traduit par une amplitude qui décroît d'une oscillation à l'autre — la signature même du régime pseudo-périodique (chapitre 5).
+          Même réponse qu'à la question 1 du sujet 2018, et le cœur du chapitre 4 : ce circuit comporte deux éléments résistifs — le conducteur ohmique $R_0$ ET la résistance propre $r$ de la bobine — qui dissipent tous deux de l'énergie par effet Joule à chaque passage de courant ($P = Ri^2 > 0$, toujours positive, chapitre 4 : « R est le frein »). L'énergie totale du circuit (chapitre 2) diminue donc à chaque cycle, ce qui se traduit par une amplitude qui décroît d'une oscillation à l'autre — la signature même du régime pseudo-périodique (chapitre 5).
       - id: q2
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_C(t)$ aux bornes du condensateur.
         reasoning: |-
-          Même méthode qu'à la question 1b du sujet 2020 ci-dessus (chapitre 6, généralisé) : deux résistances en série, le conducteur ohmique $R_0$ (l'énoncé fixe $R=R_0$ pour cette courbe) et la résistance propre $r$ de la bobine, qu'on additionne au même endroit de la loi des mailles puisqu'elles jouent le même rôle physique.
+          Même méthode qu'à la question 1b du sujet 2020 (chapitre 6, généralisé) : deux résistances en série, le conducteur ohmique $R_0$ (l'énoncé fixe $R=R_0$ pour cette courbe) et la résistance propre $r$ de la bobine, qu'on additionne au même endroit de la loi des mailles puisqu'elles jouent le même rôle physique.
         steps:
           - math: 'u_C + u_R + u_{bobine} = 0 \qquad \text{avec} \qquad u_{bobine} = L\frac{di}{dt} + r\,i'
-            note: "Loi des mailles (chapitre 6) ; deux résistances ici, $R_0$ (le conducteur ohmique ajustable) et $r$ (résistance propre de la bobine), comme a la question 1b du sujet 2020 ci-dessus."
+            note: "Loi des mailles (chapitre 6) ; deux résistances ici, $R_0$ (le conducteur ohmique ajustable) et $r$ (résistance propre de la bobine), comme a la question 1b du sujet 2020."
           - math: 'u_C + (R_0+r)\,i + L\frac{di}{dt} = 0'
             note: "On regroupe les deux termes resistifs."
           - math: 'i = C\frac{du_C}{dt} \implies u_C + (R_0+r)C\frac{du_C}{dt} + LC\frac{d^2u_C}{dt^2} = 0'
@@ -1869,10 +1869,10 @@ entries:
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par $u_C(t)$.
         reasoning: |-
-          Même structure que la question 2a du sujet 2018 ci-dessus : ce montage n'a pas de conducteur ohmique séparé, seule la résistance propre $r$ de la bobine $(L,r)$ dissipe. On applique donc le chapitre 6 avec $r$ à la place de $R$.
+          Même structure que la question 2a du sujet 2018 : ce montage n'a pas de conducteur ohmique séparé, seule la résistance propre $r$ de la bobine $(L,r)$ dissipe. On applique donc le chapitre 6 avec $r$ à la place de $R$.
         steps:
           - math: 'u_C + u_{bobine} = 0 \qquad \text{avec} \qquad u_{bobine} = L\frac{di}{dt} + r\,i'
-            note: "Loi des mailles (chapitre 6) ; seule résistance ici : r, la résistance propre de la bobine, comme a la question 2a du sujet 2018 ci-dessus."
+            note: "Loi des mailles (chapitre 6) ; seule résistance ici : r, la résistance propre de la bobine, comme a la question 2a du sujet 2018."
           - math: 'i = C_0\frac{du_C}{dt} \implies u_C + rC_0\frac{du_C}{dt} + LC_0\frac{d^2u_C}{dt^2} = 0'
             note: "On exprime i en u_C (chapitre 3)."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{r}{L}\frac{du_C}{dt} + \frac{1}{LC_0}\,u_C = 0}'

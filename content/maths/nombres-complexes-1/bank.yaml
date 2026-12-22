@@ -577,7 +577,7 @@ entries:
 
           **(0,5 pt)** Vérifier que $z' = \dfrac{1}{4}az$
         reasoning: |-
-          Une rotation de centre $O$ et d'angle $\theta$ s'écrit $z'=e^{i\theta}z$ — au-delà du socle des chapitres 2 à 8, déjà mobilisé pour les autres sujets de cette banque. Ici $\theta=\dfrac{\pi}{12}$, exactement l'argument de $a$ trouvé à la question précédente ; et $|a|=4$. Donc $\dfrac14 a$ a pour module $1$ et pour argument $\dfrac{\pi}{12}$ : c'est exactement $e^{i\pi/12}$.
+          Une rotation de centre $O$ et d'angle $\theta$ s'écrit $z'=e^{i\theta}z$ — au-delà du socle des chapitres 2 à 8, déjà mobilisé pour les autres sujets. Ici $\theta=\dfrac{\pi}{12}$, exactement l'argument de $a$ trouvé à la question précédente ; et $|a|=4$. Donc $\dfrac14 a$ a pour module $1$ et pour argument $\dfrac{\pi}{12}$ : c'est exactement $e^{i\pi/12}$.
         steps:
           - math: 'z'' = e^{i\theta}z = e^{i\pi/12}z'
             note: "Rotation de centre O et d'angle pi sur 12."
@@ -613,7 +613,7 @@ entries:
         reasoning: |-
           On calcule $a^4$ à partir de la forme trigonométrique de $a$ (module $4$, argument $\dfrac{\pi}{12}$, question 5) : élever à la puissance $4$ élève le module à la puissance $4$ et multiplie l'argument par $4$ (propriété au-delà du socle des chapitres 2 à 8, déjà utilisée dans d'autres entrées de la banque). On retombe sur un angle remarquable, $\dfrac{\pi}{3}$, ce qui permet de repasser en forme algébrique et de reconnaître $128b$.
 
-          Comme $d=a^4$ (donné dans l'énoncé), l'égalité dit $d=128b$ : le vecteur $\overrightarrow{OD}$ (d'affixe $d$) est $128$ fois le vecteur $\overrightarrow{OB}$ (d'affixe $b$), un coefficient réel — donc les deux vecteurs sont colinéaires, issus tous deux de $O$, ce qui force $O$, $B$ et $D$ à être alignés (même argument qu'aux questions d'alignement des autres sujets de cette banque).
+          Comme $d=a^4$ (donné dans l'énoncé), l'égalité dit $d=128b$ : le vecteur $\overrightarrow{OD}$ (d'affixe $d$) est $128$ fois le vecteur $\overrightarrow{OB}$ (d'affixe $b$), un coefficient réel — donc les deux vecteurs sont colinéaires, issus tous deux de $O$, ce qui force $O$, $B$ et $D$ à être alignés (même argument qu'aux questions d'alignement des autres sujets).
         steps:
           - math: '|a^4| = |a|^4 = 4^4 = 256, \qquad \arg(a^4) = 4\arg(a) = 4\times\dfrac{\pi}{12} = \dfrac{\pi}{3}'
             note: "Module à la puissance 4, argument multiplié par 4."
@@ -677,7 +677,7 @@ entries:
 
           **(0,25 pt)** Ecrire $a$ sous forme algébrique.
         reasoning: |-
-          $a$ est donné en forme exponentielle — au-delà du socle des chapitres 2 à 8, déjà signalé pour les autres sujets de cette banque. Passer à la forme algébrique, c'est lire $\cos\dfrac{\pi}{6}$ et $\sin\dfrac{\pi}{6}$, deux valeurs remarquables. (Remarque : c'est exactement l'une des solutions de la question 1, $\dfrac{\sqrt3}{2}+\dfrac12 i$ — le même nombre, sous deux écritures différentes.)
+          $a$ est donné en forme exponentielle — au-delà du socle des chapitres 2 à 8, déjà signalé pour les autres sujets. Passer à la forme algébrique, c'est lire $\cos\dfrac{\pi}{6}$ et $\sin\dfrac{\pi}{6}$, deux valeurs remarquables. (Remarque : c'est exactement l'une des solutions de la question 1, $\dfrac{\sqrt3}{2}+\dfrac12 i$ — le même nombre, sous deux écritures différentes.)
         steps:
           - math: 'a = e^{i\pi/6} = \cos\dfrac{\pi}{6}+i\sin\dfrac{\pi}{6}'
             note: "Passage de la forme exponentielle à la forme trigonométrique."
@@ -719,7 +719,7 @@ entries:
 
           **(0,5 pt)** Ecrire $z'$ en fonction de $z$ et $a$.
         reasoning: |-
-          Une rotation de centre $\Omega$ (affixe $\omega$) et d'angle $\theta$ s'écrit $z'-\omega = e^{i\theta}(z-\omega)$ — la version décentrée de $z'=e^{i\theta}z$, déjà mobilisée pour les rotations de centre $O$ dans les autres sujets de cette banque. Ici le centre est $A$ (affixe $a$) et $\theta=\dfrac{\pi}{2}$, donc $z'-a = e^{i\pi/2}(z-a) = i(z-a)$ puisque $e^{i\pi/2}=i$ (angle remarquable).
+          Une rotation de centre $\Omega$ (affixe $\omega$) et d'angle $\theta$ s'écrit $z'-\omega = e^{i\theta}(z-\omega)$ — la version décentrée de $z'=e^{i\theta}z$, déjà mobilisée pour les rotations de centre $O$ dans les autres sujets. Ici le centre est $A$ (affixe $a$) et $\theta=\dfrac{\pi}{2}$, donc $z'-a = e^{i\pi/2}(z-a) = i(z-a)$ puisque $e^{i\pi/2}=i$ (angle remarquable).
         steps:
           - math: 'z'' - a = e^{i\pi/2}(z-a)'
             note: "Rotation de centre A et d'angle pi sur 2 : version décentrée de z prime = e puissance i theta fois z."
@@ -765,7 +765,7 @@ entries:
         reasoning: |-
           Vérification directe : on calcule $d-b$ à partir de $d=a+1$ (question 6) et $b=\dfrac32+i\dfrac{\sqrt3}{2}$, puis on factorise pour retrouver la forme annoncée.
 
-          Pour l'argument, pas besoin de repasser par module et angle séparément : $\dfrac{\sqrt3-1}{2}$ est un réel positif (car $\sqrt3>1$), et multiplier par un réel positif ne change pas l'argument (propriété au-delà du socle des chapitres 2 à 8, déjà utilisée pour les quotients dans d'autres sujets de cette banque). Il suffit donc de connaître l'argument de $1-i$, un angle remarquable.
+          Pour l'argument, pas besoin de repasser par module et angle séparément : $\dfrac{\sqrt3-1}{2}$ est un réel positif (car $\sqrt3>1$), et multiplier par un réel positif ne change pas l'argument (propriété au-delà du socle des chapitres 2 à 8, déjà utilisée pour les quotients dans d'autres sujets). Il suffit donc de connaître l'argument de $1-i$, un angle remarquable.
         steps:
           - math: 'd-b = (a+1) - \left(\dfrac32+i\dfrac{\sqrt3}{2}\right) = \left(\dfrac{\sqrt3}{2}+\dfrac12 i+1\right) - \dfrac32 - i\dfrac{\sqrt3}{2}'
             note: "On remplace a par sa forme algébrique et on soustrait b."
@@ -793,7 +793,7 @@ entries:
         stem: |-
           **(0,5 pt)** Déduire une mesure de l'angle $\left(\overrightarrow{BI}, \overrightarrow{BD}\right)$
         reasoning: |-
-          $\overrightarrow{BI}$ a pour affixe $1-b$ (chapitre 8), et $\overrightarrow{BD}$ a pour affixe $d-b$. L'argument du quotient de ces deux affixes est une mesure de l'angle entre les deux vecteurs — propriété au-delà du socle des chapitres 2 à 8, déjà mobilisée pour les angles orientés dans d'autres sujets de cette banque. Les deux questions précédentes donnent chacune un argument : il ne reste qu'à soustraire.
+          $\overrightarrow{BI}$ a pour affixe $1-b$ (chapitre 8), et $\overrightarrow{BD}$ a pour affixe $d-b$. L'argument du quotient de ces deux affixes est une mesure de l'angle entre les deux vecteurs — propriété au-delà du socle des chapitres 2 à 8, déjà mobilisée pour les angles orientés dans d'autres sujets. Les deux questions précédentes donnent chacune un argument : il ne reste qu'à soustraire.
         steps:
           - math: '\left(\overrightarrow{BI},\ \overrightarrow{BD}\right) \equiv \arg\!\left(\dfrac{d-b}{1-b}\right) = \arg(d-b) - \arg(1-b)\ [2\pi]'
             note: "L'angle entre deux vecteurs est l'argument du quotient de leurs affixes."
@@ -836,7 +836,7 @@ entries:
         stem: |-
           **(0,5 pt)** Vérifier que $|a| = \sqrt{6}$ et que $\arg(a) \equiv \dfrac{-\pi}{4}\ [2\pi]$
         reasoning: |-
-          On calcule le module et l'argument de $a=\sqrt3(1-i)$ directement depuis la forme algébrique. Une astuce : $a$ est le produit d'un réel positif $\sqrt3$ et de $1-i$, un nombre d'angle remarquable — le module se factorise ($|a|=\sqrt3\times|1-i|$, chapitre 5, car le module d'un produit est le produit des modules) et un facteur réel positif ne change pas l'argument (propriété au-delà du socle des chapitres 2 à 8, déjà utilisée ailleurs dans cette banque).
+          On calcule le module et l'argument de $a=\sqrt3(1-i)$ directement depuis la forme algébrique. Une astuce : $a$ est le produit d'un réel positif $\sqrt3$ et de $1-i$, un nombre d'angle remarquable — le module se factorise ($|a|=\sqrt3\times|1-i|$, chapitre 5, car le module d'un produit est le produit des modules) et un facteur réel positif ne change pas l'argument (propriété au-delà du socle des chapitres 2 à 8).
         steps:
           - math: '|1-i| = \sqrt{1^2+(-1)^2} = \sqrt2'
             note: "Module de 1 moins i, chapitre 5."
@@ -890,7 +890,7 @@ entries:
 
           **(0,5 pt)** Vérifier que $z' = \dfrac{1}{2}(\sqrt{3} + i)z$ et que $\arg(a') \equiv \dfrac{-\pi}{12}\ [2\pi]$ où $a'$ est l'affixe du point $A'$
         reasoning: |-
-          Une rotation de centre $O$ et d'angle $\theta$ s'écrit $z'=e^{i\theta}z$ (au-delà du socle des chapitres 2 à 8, mobilisé partout dans cette banque). On identifie $e^{i\pi/6}$ à sa forme algébrique, un angle remarquable, pour reconnaître $\dfrac12(\sqrt3+i)$.
+          Une rotation de centre $O$ et d'angle $\theta$ s'écrit $z'=e^{i\theta}z$ (au-delà du socle des chapitres 2 à 8). On identifie $e^{i\pi/6}$ à sa forme algébrique, un angle remarquable, pour reconnaître $\dfrac12(\sqrt3+i)$.
 
           Pour $\arg(a')$ : $A'=R(A)$, donc $a'=e^{i\pi/6}a$, un produit dont l'argument est la somme des arguments (au-delà du socle des chapitres 2 à 8) : $\arg(a)+\dfrac{\pi}{6}$, avec $\arg(a)=-\dfrac{\pi}{4}$ (question 1).
         steps:
@@ -946,7 +946,7 @@ entries:
         stem: |-
           **(0,5 pt)** En déduire que le triangle $OAB'$ est rectangle en $O$
         reasoning: |-
-          L'angle en $O$ du triangle $OAB'$ est l'argument du quotient $\dfrac{b'}{a}$ (au-delà du socle des chapitres 2 à 8, déjà mobilisé pour les angles orientés dans cette banque) : $\arg\!\left(\dfrac{b'}{a}\right) = \arg(b')-\arg(a)$. On a $\arg(b')=\dfrac{\pi}{4}$ (question précédente) et $\arg(a)=-\dfrac{\pi}{4}$ (question 1) : la différence tombe exactement sur $\dfrac{\pi}{2}$, un angle droit.
+          L'angle en $O$ du triangle $OAB'$ est l'argument du quotient $\dfrac{b'}{a}$ (au-delà du socle des chapitres 2 à 8, déjà mobilisé pour les angles orientés) : $\arg\!\left(\dfrac{b'}{a}\right) = \arg(b')-\arg(a)$. On a $\arg(b')=\dfrac{\pi}{4}$ (question précédente) et $\arg(a)=-\dfrac{\pi}{4}$ (question 1) : la différence tombe exactement sur $\dfrac{\pi}{2}$, un angle droit.
         steps:
           - math: '\left(\overrightarrow{OA},\ \overrightarrow{OB''}\right) \equiv \arg\!\left(\dfrac{b''}{a}\right) = \arg(b'')-\arg(a)\ [2\pi]'
             note: "L'angle en O est l'argument du quotient des affixes des deux vecteurs issus de O."

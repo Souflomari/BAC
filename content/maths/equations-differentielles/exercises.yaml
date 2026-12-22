@@ -105,7 +105,7 @@ exercises:
         constantes entières) vérifiés à la main. Cas « deux racines réelles
         distinctes » (Δ>0), complémentaire du cas « racine double » de r-bac.
     intro: |-
-      Même chaîne d'outils que le sujet 2022 (équation caractéristique → solution générale → deux conditions initiales), habillage différent : une autre équation, dont l'équation caractéristique a cette fois **deux racines distinctes**. Le but est que tu ne recopies pas la solution de r-bac — tu dois reconnaître que la **même méthode** s'applique, quel que soit le nombre de racines.
+      Même chaîne d'outils que le sujet 2022 (équation caractéristique → solution générale → deux conditions initiales), habillage différent : une autre équation, dont l'équation caractéristique a cette fois **deux racines distinctes**. Le but est que tu ne recopies pas la solution de l'exercice précédent — tu dois reconnaître que la **même méthode** s'applique, quel que soit le nombre de racines.
 
       On considère l'équation différentielle $(E') : y'' - 3y' + 2y = 0$.
     questions:
@@ -114,7 +114,7 @@ exercises:
         stem: |-
           Résoudre l'équation différentielle $(E') : y'' - 3y' + 2y = 0$.
         reasoning: |-
-          Même geste qu'en r-bac : l'équation caractéristique est $r^2-3r+2=0$. Ici le discriminant est **strictement positif**, l'équation se factorise $(r-1)(r-2)=0$ : **deux racines distinctes** $r_1=1$ et $r_2=2$. Dans ce cas (et c'est la différence avec la racine double), la solution générale est une **combinaison de deux exponentielles** $y(x)=A\,e^{r_1 x}+B\,e^{r_2 x}$ — pas de facteur $x$ devant, contrairement au cas $\Delta=0$.
+          Même geste que dans l'exercice précédent : l'équation caractéristique est $r^2-3r+2=0$. Ici le discriminant est **strictement positif**, l'équation se factorise $(r-1)(r-2)=0$ : **deux racines distinctes** $r_1=1$ et $r_2=2$. Dans ce cas (et c'est la différence avec la racine double), la solution générale est une **combinaison de deux exponentielles** $y(x)=A\,e^{r_1 x}+B\,e^{r_2 x}$ — pas de facteur $x$ devant, contrairement au cas $\Delta=0$.
         steps:
           - math: 'r^{2} - 3r + 2 = 0'
             note: "Équation caractéristique de (E')."
