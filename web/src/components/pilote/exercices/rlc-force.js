@@ -298,19 +298,21 @@ export const EXERCICES = [
       const P0 = (U * U) / Rt;
       const angle = rad ? `${num(phi, 3)}\\ \\text{rad}` : `${num(deg, 3)}^\\circ`;
       const fauxAngle = rad ? U * I * Math.cos((phi * Math.PI) / 180) : U * I * Math.cos(deg);   // la calculatrice dans l'autre unité
+      // deux formes : l'expression développée de p(t) donne la formule de P, elle ne paraît donc jamais à côté du calcul de P
+      const calcul = h.r() < 0.6;
       return {
-        enonce: `<p>Un circuit RLC série est alimenté par un GBF. La tension efficace est $U = ${nb(U)}\\ \\text{V}$, l’intensité efficace $I = ${mA(I)}$, et la tension est déphasée de $|\\varphi| = ${angle}$ par rapport à l’intensité.</p>`,
+        enonce: !calcul ? `<p>Un circuit RLC série est alimenté par un GBF de tension efficace $U = ${nb(U)}\\ \\text{V}$. L’intensité efficace est $I$, et la tension est déphasée de $\\varphi$ par rapport à l’intensité ; la puissance instantanée reçue est $p(t)$.</p>` : `<p>Un circuit RLC série est alimenté par un GBF. La tension efficace est $U = ${nb(U)}\\ \\text{V}$, l’intensité efficace $I = ${mA(I)}$, et la tension est déphasée de $|\\varphi| = ${angle}$ par rapport à l’intensité.</p>`,
         questions: [
-          nombre(`Calcule la puissance moyenne $P$ reçue par le circuit, en ${uP}.`, P / fP, TOL, uP, "$P = U\\,I\\cos\\varphi$, avec $U$ et $I$ efficaces ; règle la calculatrice sur l’unité de l’angle.",
+          ...(calcul ? [nombre(`Calcule la puissance moyenne $P$ reçue par le circuit, en ${uP}.`, P / fP, TOL, uP, "$P = U\\,I\\cos\\varphi$, avec $U$ et $I$ efficaces ; règle la calculatrice sur l’unité de l’angle.",
             pieges(P / fP, TOL, [{ v: (U * I) / fP, fb: "Tu as oublié $\\cos\\varphi$ : $P = U\\,I\\cos\\varphi$, pas $U\\,I$.", erreur: "cos φ oublié" }, { v: fauxAngle / fP, fb: `Tu as calculé le cosinus avec la calculatrice dans l’autre unité d’angle (${rad ? "des degrés" : "des radians"} au lieu de ${rad ? "des radians" : "des degrés"}). Vérifie le mode.`, erreur: "degrés et radians confondus" }, { v: (2 * U * I * Math.cos(phi)) / fP, fb: "Tu as multiplié les valeurs maximales $U_m$ et $I_m$ : $P = U\\,I\\cos\\varphi$ prend des valeurs efficaces.", erreur: "valeurs maximales mêlées" }]), "la puissance moyenne P = U·I·cos φ"),
-          qcm(h, "La puissance instantanée reçue par le circuit est…", "$p(t) = u(t)\\,i(t)$", [["$p(t) = (R + r)\\,i(t)^2$", "Tu as compté la seule chaleur de $R$ et $r$. À chaque instant, $C$ et $L$ reçoivent ou rendent aussi de l’énergie : $p = u\\,i$.", "p(t) prise égale à (R + r)·i²"], ["$p(t) = U\\,I$", "Tu as pris des valeurs efficaces, constantes. La puissance instantanée varie avec $t$.", "p(t) prise égale à U·I"]], "la puissance instantanée p(t) = u(t)·i(t)"),
-          qcm(h, "Dans $p(t) = U\\,I\\cos\\varphi + U\\,I\\cos(4\\pi N t + \\varphi)$, la moyenne de $p(t)$ sur une période est…", "$U\\,I\\cos\\varphi$", [["$2\\,U\\,I\\cos\\varphi$", "Tu as oublié le $\\tfrac12$ de la formule du produit de deux cosinus : le terme constant est déjà $U\\,I\\cos\\varphi$.", "½ du produit des cosinus oublié"], ["$0$", "Tu as pris la moyenne du terme qui oscille. Le terme constant $U\\,I\\cos\\varphi$ reste.", "puissance moyenne prise pour nulle"]], "la moyenne de p(t) sur une période"),
-          nombre(`À la résonance, avec $R + r = ${nb(Rt)}\\ \\Omega$ et la même tension efficace $U$, calcule la puissance moyenne $P_0$, en W.`, P0, TOL, "W", "À la résonance, $\\varphi = 0$ et $I_0 = U/(R + r)$ : $P_0 = U\\,I_0 = (R + r)\\,I_0^2$.",
-            pieges(P0, TOL, [{ v: 2 * P0, fb: "Tu as multiplié les valeurs maximales $U_m$ et $I_m$ : $P = U\\,I\\cos\\varphi$ prend des valeurs efficaces.", erreur: "valeurs maximales mêlées" }, { v: P0 * Math.SQRT1_2, fb: "Tu as pris $\\cos\\varphi = 1/\\sqrt{2}$. À la résonance, $\\varphi = 0$ et $\\cos\\varphi = 1$.", erreur: "cos φ = 1/√2 pris à la résonance" }, { v: U * I, fb: "Tu as repris l’intensité du début : à la résonance, $I_0 = U/(R + r)$.", erreur: "intensité d’une autre fréquence reprise" }]), "la puissance à la résonance")],
+          qcm(h, "La puissance instantanée reçue par le circuit est…", "$p(t) = u(t)\\,i(t)$", [["$p(t) = (R + r)\\,i(t)^2$", "Tu as compté la seule chaleur de $R$ et $r$. À chaque instant, $C$ et $L$ reçoivent ou rendent aussi de l’énergie : $p = u\\,i$.", "p(t) prise égale à (R + r)·i²"], ["$p(t) = U\\,I$", "Tu as pris des valeurs efficaces, constantes. La puissance instantanée varie avec $t$.", "p(t) prise égale à U·I"]], "la puissance instantanée p(t) = u(t)·i(t)")] : [
+          qcm(h, "Dans $p(t) = U\\,I\\cos\\varphi + U\\,I\\cos(4\\pi N t + \\varphi)$, la moyenne de $p(t)$ sur une période est…", "$U\\,I\\cos\\varphi$", [["$2\\,U\\,I\\cos\\varphi$", "Tu as oublié le $\\tfrac12$ de la formule du produit de deux cosinus : le terme constant est déjà $U\\,I\\cos\\varphi$.", "½ du produit des cosinus oublié"], ["$0$", "Tu as pris la moyenne du terme qui oscille. Le terme constant $U\\,I\\cos\\varphi$ reste.", "puissance moyenne prise pour nulle"]], "la moyenne de p(t) sur une période")]),
+          nombre(`À la résonance, avec $R + r = ${nb(Rt)}\\ \\Omega$ et ${calcul ? "la même tension" : "cette tension"} efficace $U$, calcule la puissance moyenne $P_0$, en W.`, P0, TOL, "W", "À la résonance, $\\varphi = 0$ et $I_0 = U/(R + r)$ : $P_0 = U\\,I_0 = (R + r)\\,I_0^2$.",
+            pieges(P0, TOL, [{ v: 2 * P0, fb: "Tu as multiplié les valeurs maximales $U_m$ et $I_m$ : $P = U\\,I\\cos\\varphi$ prend des valeurs efficaces.", erreur: "valeurs maximales mêlées" }, { v: P0 * Math.SQRT1_2, fb: "Tu as pris $\\cos\\varphi = 1/\\sqrt{2}$. À la résonance, $\\varphi = 0$ et $\\cos\\varphi = 1$.", erreur: "cos φ = 1/√2 pris à la résonance" }, ...(calcul ? [{ v: U * I, fb: "Tu as repris l’intensité du début : à la résonance, $I_0 = U/(R + r)$.", erreur: "intensité d’une autre fréquence reprise" }] : [])]), "la puissance à la résonance")],
         correction: [
-          { tex: `P = U\\,I\\cos\\varphi = ${nb(U)}\\times ${num(I, 3)}\\times\\cos ${angle} = ${num(P / fP, 3)}\\ \\text{${uP}}`, r: "Valeurs efficaces, calculatrice dans l’unité de l’angle." },
-          { t: "La puissance instantanée est le produit de la tension par l’intensité : $p(t) = u(t)\\,i(t)$." },
-          { t: "Le terme en $\\cos(4\\pi N t + \\varphi)$ a une moyenne nulle sur une période : il reste $P = U\\,I\\cos\\varphi$." },
+          ...(calcul ? [{ tex: `P = U\\,I\\cos\\varphi = ${nb(U)}\\times ${num(I, 3)}\\times\\cos ${angle} = ${num(P / fP, 3)}\\ \\text{${uP}}`, r: "Valeurs efficaces, calculatrice dans l’unité de l’angle." },
+          { t: "La puissance instantanée est le produit de la tension par l’intensité : $p(t) = u(t)\\,i(t)$." }] : [
+          { t: "Le terme en $\\cos(4\\pi N t + \\varphi)$ a une moyenne nulle sur une période : il reste $P = U\\,I\\cos\\varphi$." }]),
           { tex: `P_0 = \\dfrac{U^2}{R + r} = \\dfrac{${nb(U)}^2}{${nb(Rt)}} = ${num(P0, 3)}\\ \\text{W}`, r: "À la résonance, $\\cos\\varphi = 1$ et $I_0 = U/(R + r)$ ; contrôle : $(R + r)\\,I_0^2$." }],
       };
     },
@@ -325,11 +327,12 @@ export const EXERCICES = [
       const { pi2, note } = PIV(h);
       const t = tire(() => { const T = circuit(h, pi2); const Q = Math.sqrt(T.L / T.C) / T.Rt; return { ...T, Q, U: h.pick([2, 5, 6, 10]) }; }, (x) => x.Q >= 2 && x.Q <= 5 && x.N0 >= 150);
       const { L, C, N0, Rt, Q, U } = t, I0 = U / Rt, I0m = I0 * 1e3, [uN, fN] = hzU(N0);
-      const { x1, x2 } = bandeRel(Q), N1 = x1 * N0, N2 = x2 * N0, dN = N2 - N1, N1a = Math.round(N1 / (fN === 1e3 ? 1e1 : 1)) * (fN === 1e3 ? 1e1 : 1);
+      const { x1, x2 } = bandeRel(Q), N1 = x1 * N0, N2 = x2 * N0, dN = N2 - N1;
       const Qlu = N0 / dN, P0 = U * I0, ptHors = 0.8 * N0, Zhors = U / (I0 * rap(Q, 0.8));
       const { x1: y1, x2: y2 } = bandeRel(Q, 2);
-      const N2deQ = N1a + N0 / Qlu;
-      const tolN2 = { rel: Math.max(0.06, (0.2 * dN) / N2deQ) };   // Q est accepté à ±15 % : ΔN = N₀/Q varie de ±18 %, et N₂ en hérite
+      // la question sur N₂ porte sur une autre résistance : ni N₁ ni N₂ de la figure ne sont donnés
+      const Q2 = h.pick([6, 8, 10]), dN2 = N0 / Q2, pas = fN === 1e3 ? 10 : 1, N1b = Math.round((bandeRel(Q2).x1 * N0) / pas) * pas, N2deQ = N1b + dN2;
+      const tolN2 = { rel: Math.min(TOL.rel ?? 0.02, (0.15 * dN2) / N2deQ) };
       return {
         enonce: `<p>On étudie un circuit RLC série alimenté par un GBF de tension efficace constante $U = ${nb(U)}\\ \\text{V}$, avec un condensateur $C = ${cTex(C)}$ et une bobine $L = ${lTex(L)}$. La figure donne l’intensité efficace $I$ en fonction de la fréquence $N$ ; ${QUAD}. ${note}</p>`,
         figure: figureI({ N0, courbes: [{ I0: I0, Q, nom: "" }], aria: "La courbe de résonance de l’intensité en fonction de la fréquence, sur un quadrillage" }),
@@ -342,16 +345,16 @@ export const EXERCICES = [
             pieges(dN / fN, LU, [{ v: ((y2 - y1) * N0) / fN, fb: "Tu as tracé la droite à $I_0/2$ au lieu de $I_0/\\sqrt{2}$. Le critère de la bande à $-3\\ \\text{dB}$ est $I \\ge I_0/\\sqrt{2}$.", erreur: "bande lue à I₀/2" }]), "la largeur de la bande passante"),
           nombre("Calcule le facteur de qualité $Q$ du circuit.", Qlu, { rel: 0.15 }, "", "$Q = \\dfrac{N_0}{\\Delta N}$.",
             pieges(Qlu, { rel: 0.15 }, [{ v: dN / N0, fb: "Tu as inversé le rapport. $Q = N_0/\\Delta N$.", erreur: "Q = ΔN/N₀" }]), "le facteur de qualité Q = N₀/ΔN"),
-          nombre(`Sur la figure, la bande commence en $N_1 \\approx ${hzTex(N1a)}$. Calcule $N_2$, en ${uN}, à partir de $Q$.`, N2deQ / fN, tolN2, uN, "$\\Delta N = N_0/Q$ et $N_2 = N_1 + \\Delta N$.",
-            pieges(N2deQ / fN, tolN2, [{ v: (N0 / Qlu) / fN, fb: "Tu as pris $\\Delta N = N_0/Q$ pour $N_2$. $N_2 = N_1 + \\Delta N$.", erreur: "N₂ prise égale à ΔN" }, { v: (N0 + N0 / Qlu) / fN, fb: "Tu as ajouté $\\Delta N$ à $N_0$ au lieu de $N_1$. La bande commence en $N_1$.", erreur: "N₀ prise pour N₁" }]), "N₂ à partir de Q et N₁"),
-          nombre("À la résonance, calcule la puissance moyenne $P_0$ reçue par le circuit, en W.", P0, LU, "W", "À la résonance, $\\cos\\varphi = 1$ : $P_0 = U\\,I_0$.",
+          nombre(`On remplace le conducteur ohmique par un autre, sans changer $L$ ni $C$ : le facteur de qualité vaut alors $Q' = ${nb(Q2)}$ et la bande passante commence en $N'_1 = ${hzTex(N1b)}$. Calcule la fréquence $N'_2$ où elle finit, en ${uN}.`, N2deQ / fN, tolN2, uN, "Que vaut la nouvelle largeur de bande, avec $N_0$ et $Q'$ ?",
+            pieges(N2deQ / fN, tolN2, [{ v: dN2 / fN, fb: "Tu as pris $\\Delta N' = N_0/Q'$ pour $N'_2$. $N'_2 = N'_1 + \\Delta N'$.", erreur: "N₂ prise égale à ΔN" }, { v: (N0 + dN2) / fN, fb: "Tu as ajouté $\\Delta N'$ à $N_0$ au lieu de $N'_1$. La bande commence en $N'_1$.", erreur: "N₀ prise pour N₁" }]), "N₂ à partir de Q et N₁"),
+          nombre("Avec le premier conducteur ohmique, à la résonance, calcule la puissance moyenne $P_0$ reçue par le circuit, en W.", P0, LU, "W", "À la résonance, $\\cos\\varphi = 1$ : $P_0 = U\\,I_0$.",
             pieges(P0, LU, [{ v: 2 * P0, fb: "Tu as multiplié les valeurs maximales $U_m$ et $I_m$ : $P = U\\,I\\cos\\varphi$ prend des valeurs efficaces.", erreur: "valeurs maximales mêlées" }, { v: P0 * Math.SQRT1_2, fb: "Tu as pris $\\cos\\varphi = 1/\\sqrt{2}$. À la résonance, $\\varphi = 0$.", erreur: "cos φ = 1/√2 pris à la résonance" }]), "la puissance moyenne à la résonance")],
         correction: [
           { tex: `N_0 = \\dfrac{1}{2\\pi\\sqrt{LC}} = ${hzTex(N0)}`, r: "$L$ en henrys, $C$ en farads ; le sommet de la courbe le confirme." },
           { tex: `R + r = Z_0 = \\dfrac{U}{I_0} = \\dfrac{${nb(U)}\\ \\text{V}}{${nb(I0)}\\ \\text{A}} = ${nb(Rt)}\\ \\Omega`, r: "À la résonance seulement." },
           { tex: `\\dfrac{I_0}{\\sqrt{2}} = ${mA(I0 / Math.SQRT2)}\\qquad \\Delta N = N_2 - N_1 \\approx ${hzTex(dN)}`, r: "La droite coupe la courbe en $N_1$ et $N_2$." },
           { tex: `Q = \\dfrac{N_0}{\\Delta N} \\approx ${num(Qlu, 2)}`, r: "Sans unité." },
-          { tex: `N_2 = N_1 + \\dfrac{N_0}{Q} \\approx ${hzTex(N2deQ)}`, r: "$\\Delta N = N_0/Q$." },
+          { tex: `N'_2 = N'_1 + \\dfrac{N_0}{Q'} \\approx ${hzTex(N2deQ)}`, r: "Avec le nouveau conducteur ohmique : $\\Delta N' = N_0/Q'$." },
           { tex: `P_0 = U\\,I_0\\cos 0 = ${num(P0, 3)}\\ \\text{W}`, r: "Contrôle : $(R + r)\\,I_0^2$." }],
       };
     },
