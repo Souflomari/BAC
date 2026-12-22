@@ -42,7 +42,7 @@ exercises:
 
       **Données :** $g = 10\ \text{m.s}^{-2}$ ; $m = 2{,}5\times 10^{-2}\ \text{kg}$.
 
-      **Figure 2 (courbe fournie).** La courbe $v = f(t)$ part de $0$ et croît, d'abord vite puis de plus en plus lentement, vers un **palier horizontal** (asymptote). L'axe des ordonnées est gradué $0{,}3\ ;\ 0{,}6\ ;\ 0{,}9\ ;\ 1{,}2\ ;\ 1{,}5\ \text{m.s}^{-1}$, l'axe des abscisses $0{,}15\ ;\ 0{,}3\ ;\ 0{,}45\ ;\ 0{,}6\ \text{s}$.
+      [[figure:2020-n-x5-figure-2]]
 
       **Tableau de mesures (pour la méthode d'Euler, pas $\Delta t = 0{,}015\ \text{s}$).**
 
@@ -80,7 +80,7 @@ exercises:
             note: "On isole la vitesse limite : elle contient m — la masse « revient » (contraste avec la chute libre)."
       - id: q3
         stem: |-
-          **(0,25 pt)** La courbe de la figure 2 représente l'évolution de la vitesse $v$ du centre d'inertie $G$ de la bille. Déterminer graphiquement la valeur de $v_\ell$.
+          **(0,25 pt)** La courbe ci-dessus représente l'évolution de la vitesse $v$ du centre d'inertie $G$ de la bille. Déterminer graphiquement la valeur de $v_\ell$.
         reasoning: |-
           En régime permanent, $v$ se stabilise : la courbe $v = f(t)$ atteint un **palier horizontal** (asymptote). La vitesse limite se **lit directement** comme l'ordonnée de ce palier — aucun calcul, une simple lecture d'échelle. Sur la figure fournie, le palier se situe au niveau de la graduation la plus haute de l'axe des ordonnées.
 

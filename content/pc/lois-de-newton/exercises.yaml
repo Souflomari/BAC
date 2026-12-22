@@ -40,7 +40,7 @@ exercises:
 
       À l'instant $t = 0$ pris comme origine des dates, le système $(S)$ s'élance **sans vitesse initiale**, depuis une position où $G$ est confondu avec le point A, et descend la pente jusqu'au point B. Pendant cette phase, $(S)$ est soumis à trois forces : la réaction $\vec{R}$ du plan (perpendiculaire au plan, les frottements étant négligés), son poids $\vec{P}$, et une **force motrice $\vec{F}$ constante**, de ligne d'action parallèle à la trajectoire de $G$ et de sens celui du mouvement. On repère la position de $G$ par son abscisse $x$ sur un axe $(A, \vec{i})$ parallèle à A'B' et orienté dans le sens du mouvement (de A vers B).
 
-      **Figure 2 (fournie au candidat) :** la courbe donne la vitesse instantanée $V_G$ (en $\text{m}\cdot\text{s}^{-1}$) du centre d'inertie en fonction du temps $t$ (en $\text{s}$). C'est une **droite qui passe par l'origine** (mouvement rectiligne uniformément accéléré) ; l'axe des vitesses est gradué $3,\ 6,\ 9$ et l'axe des temps $0{,}5,\ 1,\ 1{,}5,\ 2$. La droite passe par le point de coordonnées $(t = 2\ \text{s},\ V_G = 9\ \text{m}\cdot\text{s}^{-1})$.
+      [[figure:2019-n-x4-figure-2]]
     questions:
       - id: q1
         part: "Partie I — Établir l'équation du mouvement sur A'B'"
@@ -58,7 +58,7 @@ exercises:
             note: "On divise par la masse m pour isoler l'accélération."
       - id: q2
         stem: |-
-          **(0,5 pt)** La courbe de la figure 2 représente les variations de la vitesse instantanée $V_G$ du centre d'inertie $G$ en fonction du temps. En exploitant cette courbe, trouver la valeur de l'accélération $a_G$.
+          **(0,5 pt)** La courbe ci-dessus représente les variations de la vitesse instantanée $V_G$ du centre d'inertie $G$ en fonction du temps. En exploitant cette courbe, trouver la valeur de l'accélération $a_G$.
         reasoning: |-
           Le mouvement est rectiligne uniformément accéléré : $V_G(t)$ est une droite passant par l'origine, donc de la forme $V_G = a_G\,t$. L'accélération est alors exactement la **pente** de cette droite — pas besoin de calcul de forces ici, c'est une lecture graphique. On prend deux points bien lisibles de la droite : l'origine $(0 ; 0)$ et le point $(2\ \text{s} ; 9\ \text{m}\cdot\text{s}^{-1})$ marqué sur les graduations, et on calcule le coefficient directeur.
         steps:
