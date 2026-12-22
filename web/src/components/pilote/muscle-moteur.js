@@ -96,9 +96,9 @@ const STEPS = [
 { cle: "frequence", beat: 2, scene: "myo", set: MY({ jeu: "freq", f: FREQS[0], noms: 0, tri: 0, tit: "Des stimulations répétées", sub: "même intensité, fréquence réglable" }), ctl: "freq", need: () => S.regVus.size >= REGIMES.length, needLabel: "Règle la fréquence",
   sujet: "ce que devient le tracé quand la fréquence augmente",
   text: ["Le muscle reçoit des stimulations de même intensité, de plus en plus rapprochées.", { t: "Augmente la fréquence. Que devient le tracé ?", fort: true }] },
-{ cle: "tetanos", beat: 2, scene: "myo", set: MY({ jeu: "freq", tri: 1, noms: 0, tit: "Trois tracés", sub: "même intensité de stimulation" }), sujet: "pourquoi un tracé ondule",
+{ cle: "tetanos", beat: 2, scene: "myo", set: MY({ jeu: "freq", tri: 1, noms: 0, tit: "Trois tracés", sub: "les stimulations, sous chaque tracé" }), sujet: "pourquoi un tracé ondule",
   text: ["(a) montre des secousses séparées ; (b) ondule ; (c) est lisse.", { t: "Pourquoi (b) ondule-t-il ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { noms: 1 }, d: 900 }],
+  pari: { label: "Réponds", reveal: [{ p: { noms: 1, sub: "même intensité de stimulation" }, d: 900 }],
     apres: { html: "(b) est un <b>tétanos imparfait</b> : le muscle commence à se relâcher entre deux stimulations. (c) est un <b>tétanos parfait</b> : il n’en a plus le temps, le plateau est lisse. (a) : des <b>secousses isolées</b>." }, ...VF([
     ["le muscle commence à se relâcher entre deux stimulations", true, "Oui : la tension n’a pas le temps de revenir à zéro entre deux stimulations, mais elle redescend un peu."],
     ["le muscle se fatigue à chaque stimulation", false, "Tu as pris l’ondulation pour de la fatigue. Les stimulations sont rapprochées, non épuisantes : (b) ondule parce que le muscle commence à se relâcher entre deux d’entre elles.", "Une fatigue ferait-elle baisser peu à peu la hauteur du tracé ? Est-ce le cas de (b) ?"],
@@ -140,9 +140,9 @@ const STEPS = [
     ["les filaments raccourcissent, chacun un peu, comme des ressorts", false, "Tu as pris le raccourcissement du sarcomère pour celui de ses filaments. La bande sombre garde sa longueur : la myosine ne raccourcit pas, et l’actine non plus.", "La bande sombre mesure-t-elle moins de graduations dans le sarcomère contracté ?"],
     ["la myosine raccourcit, l’actine garde sa longueur", false, "Tu as cru qu’une seule sorte de filament agit. La bande sombre garde sa longueur : la myosine ne raccourcit pas, aucun des deux filaments ne raccourcit.", "Quelle bande reflète la longueur des filaments de myosine, et a-t-elle changé ?"]]) } },
 { cle: "mesure-h", beat: 4, scene: "sarcomere", sujet: "de combien la zone H raccourcit quand le sarcomère raccourcit de ΔL",
-  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, mH: 0, dv: 0, hl: "", dl: 1, tit: "Le sarcomère relâché et contracté", sub: "ΔL : le raccourcissement du sarcomère" }),
+  set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, mH: 0, dv: 1, hl: "", dl: 1, tit: "Le sarcomère relâché et contracté", sub: "ΔL : le raccourcissement du sarcomère" }),
   text: ["Le sarcomère a raccourci de ΔL.", { t: "De combien la zone H a-t-elle raccourci ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { mes: 1, mH: 1, dv: 1 }, d: 1000 }],
+  pari: { label: "Réponds", reveal: [{ p: { mes: 1, mH: 1 }, d: 1000 }],
     apres: { html: "I = L − A et H = L − 2 × (longueur d’actine) : tant que A et l’actine gardent leur longueur, I et H perdent ΔL." }, ...VF([
     [`de ${fr(MH.juste)} graduations : autant que le sarcomère`, true, `Oui : H raccourcit de ${fr(MH.juste)} graduations, comme le sarcomère entier et comme la bande claire.`],
     [`de ${fr(MH.leurres[0])} graduations : l’actine avance de ${fr(MH.juste)} de chaque côté`, false, `Tu as pris le raccourcissement du sarcomère pour le déplacement de chaque côté. Chaque actine n’avance que de ${fr(MH.juste / 2)} ; à deux, elles font perdre ${fr(MH.juste)} graduations à H.`, "Le sarcomère raccourcit de ΔL en tout : chaque actine avance-t-elle de ΔL ou d’une partie de ΔL ?"],
@@ -310,7 +310,7 @@ const STEPS = [
     ["les deux en même temps", "Tu as pensé que deux muscles se fatiguent pareil. Le muscle pâle se fatigue bien plus vite : sa tension décroît vite, celle du rouge se maintient."]]) } },
 { cle: "fibres-tableau", beat: 9, scene: "table", sujet: "la voie qui domine dans chaque type de fibre",
   set: TA({ mode: "fibres", v: 2, vf: 0, tit: "Les deux types de fibres", sub: "plus il y a de « + », plus la valeur est élevée" }),
-  text: ["Les muscles rouges et pâles diffèrent par leurs fibres : de type I, de type II.", { t: "Quelle voie domine dans chaque type ?", fort: true }],
+  text: ["Les muscles rouges et pâles diffèrent par leurs fibres : de type I, de type II.", "La LDH est l’enzyme qui transforme le pyruvate en lactate.", { t: "Quelle voie domine dans chaque type ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Les enzymes du cycle de Krebs sont le signe de la respiration cellulaire ; la LDH, celui de la fermentation lactique." }, ...VF([
     ["type I : respiration ; type II : fermentation lactique", true, "Oui : les fibres de type I sont riches en mitochondries et en enzymes du cycle de Krebs ; les fibres de type II, en LDH."],
     ["type I : fermentation ; type II : respiration", false, "Tu as lu la LDH comme la marque de la respiration. La LDH est une enzyme de la fermentation lactique : elle est élevée dans le type II, qui fermente.", "La LDH intervient dans quelle voie : celle qui forme du lactate, ou le cycle de Krebs ?"],
@@ -333,7 +333,7 @@ const STEPS = [
     ["relever, pour une seule bande, ce qui ne change pas", false, "Tu as cherché seulement ce qui ne change pas. Comparer, c’est relever ce qui change et ce qui reste identique, bande par bande.", "Comparer deux états, est-ce chercher une seule bande ou les passer toutes en revue ?"]]) } },
 { cle: "bac-q1", beat: 10, scene: "sarcomere", ctl: "lignes", sujet: "relever les modifications d’une structure, ligne à ligne",
   set: SA({ c: 0, lab: 1, la: 1, cmp: 1, mes: 0, hl: "", dl: 0, rg: 1, tit: "Document : un sarcomère", sub: "à l’état relâché et à l’état contracté" }),
-  text: [`Consigne : « Relevez trois modifications du sarcomère entre les deux états. » (0,75 pt, indicatif)`, "Voici les deux premières lignes de la copie."],
+  text: [`Consigne : « Relevez trois modifications du sarcomère entre les deux états. » (0,75 pt, indicatif)`, "Voici les deux premières lignes de la copie.", { t: "Quelle est la troisième modification ?", fort: true }],
   deriv: [
     { tex: "l1", h: "Le sarcomère se raccourcit : les stries Z se rapprochent.", alt: "Le sarcomère se raccourcit : les stries Z se rapprochent.", r: `de ${fr(G.L0)} à ${fr(G.L1)} graduations` },
     { tex: "l2", h: "La zone H se raccourcit.", alt: "La zone H se raccourcit.", r: `de ${fr(G.H0)} à ${fr(G.H1)} graduations` }],
@@ -415,13 +415,15 @@ function finHTML() {
   const P = [
     ["bande-constante", "les filaments pris pour des ressorts", "l’exercice « Mesurer un sarcomère »"],
     ["atp-decroche", "la fixation et l’hydrolyse de l’ATP confondues", "l’exercice « Les conditions de la contraction »"],
-    ["calcium", "le Ca²⁺ pris pour une source d’énergie", "l’exercice « Le cycle de la tête de myosine »"],
+    ["calcium", "le Ca²⁺ pris pour une source d’énergie", "l’exercice « Le mécanisme de la contraction »"],
     ["tetanos", "la fusion prise pour de la fatigue", "l’exercice « Lire un myogramme »"],
-    ["chaleur", "la chaleur prise pour un frottement", "l’exercice « Chaleur et consommation »"],
+    ["chaleur", "la chaleur prise pour un frottement", "l’exercice « Chaleur et consommation d’un muscle »"],
     ["trente-secondes", "les voies prises pour un relais", "l’exercice « Les voies de régénération de l’ATP »"],
     ["type-ii", "les fibres de type II prises pour des fibres faibles", "l’exercice « Les deux types de fibres »"],
   ];
-  const res = P.map(([k]) => ctx.juste(k));
+  // un pari n'a pas de propriété `ok` (il n'est jamais noté) : ctx.juste y rendrait toujours faux ; on compare le choix à la bonne prévision
+  const PREVU = { "bande-constante": 0, "atp-decroche": 0, "trente-secondes": 0 };
+  const res = P.map(([k]) => (k in PREVU ? (ctx.rep(k) == null ? null : ctx.rep(k) === PREVU[k]) : ctx.juste(k)));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
   const Vs = STEPS.filter((s) => s.verifie), vu = Vs.filter((s) => ctx.juste(s.k) != null), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
   const r = (k) => ctx.rep(k), paris = [];

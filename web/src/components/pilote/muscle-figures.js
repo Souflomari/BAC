@@ -66,7 +66,7 @@ export function svgMyofil(reperes) {
   g += `<rect x="40" y="300" width="920" height="36" rx="8" fill="${C.clair}" stroke="${C.encre}" stroke-width="2.4"/>`;
   [200, 480, 760].forEach((x) => { g += `<line x1="${x}" y1="300" x2="${x + 14}" y2="236" stroke="${C.gris}" stroke-width="5" stroke-linecap="round"/><line x1="${x + 14}" y1="236" x2="${x + 34}" y2="188" stroke="${C.encre}" stroke-width="17" stroke-linecap="round"/>`; });
   const rep = (id, x, y, x2, y2) => { if (P[id] == null) return ""; const dx = x2 - x, dy = y2 - y, L = Math.hypot(dx, dy) || 1; return `<line x1="${f1(x + (dx * 18) / L)}" y1="${f1(y + (dy * 18) / L)}" x2="${x2}" y2="${y2}" stroke="${C.gris}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="18" fill="${C.fond}" stroke="${C.encre}" stroke-width="2.4"/>${txt(x, y + 9, P[id], { size: 26, bold: true, anchor: "middle" })}`; };
-  g += rep("actine", 460, 36, 460, 96) + rep("tropo", 140, 190, 240, 134) + rep("trop", 520, 36, 500, 62) + rep("mol", 600, 270, 490, 260) + rep("tete", 580, 200, 514, 206);
+  g += rep("actine", 460, 36, 460, 96) + rep("tropo", 140, 190, 240, 134) + rep("trop", 520, 36, 500, 62) + (P.mol == null ? "" : `<path d="M196 184H178V326H196" fill="none" stroke="${C.gris}" stroke-width="3"/>`) + rep("mol", 120, 254, 178, 254) + rep("tete", 580, 200, 514, 206);
   return svg(1000, 360, g, "Le filament fin (une chaîne de molécules d'actine, la tropomyosine, la troponine) et le filament épais (des molécules de myosine dont la tête dépasse), avec des repères numérotés");
 }
 
@@ -74,14 +74,15 @@ export function svgMyofil(reperes) {
 export function svgBilan(cache) {
   const B = { glucose: [30, 120, 170, 64, "glucose"], ferm: [300, 30, 230, 64, "fermentation lactique"], resp: [300, 210, 230, 64, "respiration cellulaire"], atp: [640, 120, 130, 64, "ATP"], contr: [830, 120, 150, 64, "contraction"] };
   let g = "";
-  const fl = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.encre}" stroke-width="3.4"/><path d="M${x2} ${y2} l${x2 > x1 ? -14 : 0} ${y2 > y1 ? -14 : 14}" stroke="${C.encre}" stroke-width="3.4"/>`;
-  g += fl(200, 140, 300, 66) + fl(200, 172, 300, 240) + fl(530, 70, 640, 140) + fl(530, 242, 640, 172) + fl(770, 152, 830, 152);
+  const fl = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, v = (y2 - y1) / L, bx = x2 - 15 * u, by = y2 - 15 * v; return `<line x1="${x1}" y1="${y1}" x2="${f1(bx)}" y2="${f1(by)}" stroke="${C.encre}" stroke-width="3.4"/><path d="M${x2} ${y2}L${f1(bx - 7 * v)} ${f1(by + 7 * u)}L${f1(bx + 7 * v)} ${f1(by - 7 * u)}Z" fill="${C.encre}"/>`; };
+  g += fl(200, 140, 300, 66) + fl(200, 172, 300, 240) + fl(530, 70, 640, 140) + fl(530, 242, 640, 172) + fl(770, 152, 830, 152) + fl(415, 312, 415, 276);
   Object.entries(B).forEach(([k, [x, y, w, h, nom]]) => {
     g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${C.clair}" stroke="${C.encre}" stroke-width="2.6"/>`;
     g += k === cache ? txt(x + w / 2, y + 44, "?", { size: 40, bold: true, anchor: "middle" }) : nom.split(" ").length > 1 && w > 200 ? txt(x + w / 2, y + 40, nom, { size: 24, anchor: "middle" }) : txt(x + w / 2, y + 42, nom, { size: 26, anchor: "middle" });
   });
-  g += txt(545, 56, `${ATP_GLUCOSE.fermentation} ATP`, { size: 24, fill: C.gris }) + txt(545, 266, `${ATP_GLUCOSE.respiration} ATP`, { size: 24, fill: C.gris }) + txt(300, 330, "O₂", { size: 26, anchor: "start" });
-  return svg(1000, 350, g, "Un schéma de synthèse : le glucose est dégradé par la fermentation lactique ou la respiration cellulaire, qui refont l'ATP ; l'ATP est consommé par la contraction");
+  if (cache !== "atp") g += txt(545, 56, `${ATP_GLUCOSE.fermentation} ATP`, { size: 24, fill: C.gris }) + txt(545, 266, `${ATP_GLUCOSE.respiration} ATP`, { size: 24, fill: C.gris });      // « ATP » caché : les bilans l’écriraient
+  g += txt(415, 340, "O₂", { size: 26, anchor: "middle" });
+  return svg(1000, 356, g, "Un schéma de synthèse, du glucose à la contraction, avec une case à nommer marquée d'un point d'interrogation");
 }
 
 /* ---------- une coupe transversale de fibres ---------- */
@@ -108,7 +109,7 @@ export function svgReserves(jeu) {
   let g = `<rect x="${X0}" y="${Y0}" width="${W}" height="${H}" fill="${C.fond}" stroke="${C.soft}" stroke-width="2"/>`;
   [25, 50, 75].forEach((v) => { g += `<line x1="${X0}" y1="${f1(Y(v))}" x2="${X0 + W}" y2="${f1(Y(v))}" stroke="${C.soft}" stroke-width="1.4"/>`; });
   const courbe = (fn, col, dash = "") => { let d = ""; for (let i = 0; i <= 120; i++) { const t = (DUREE_RES * i) / 120; d += `${i ? "L" : "M"}${f1(X(t))} ${f1(Y(fn(t)))}`; } return `<path d="${d}" fill="none" stroke="${col}" stroke-width="4.4" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`; };
-  if (jeu === "sprint") g += courbe((t) => reserves(t).atp, C.encre) + courbe((t) => reserves(t).pcr, C.acc) + txt(X(14), Y(94) - 8, "ATP", { size: 26, bold: true }) + txt(X(3.4), Y(66), "phosphocréatine", { size: 26, bold: true, fill: C.acc });
+  if (jeu === "sprint") g += courbe((t) => reserves(t).atp, C.encre) + courbe((t) => reserves(t).pcr, C.acc) + txt(X(14), Y(94) - 8, "ATP", { size: 26, bold: true }) + txt(X(5.5), Y(78), "phosphocréatine", { size: 26, bold: true, fill: C.acc });
   else g += courbe((t) => recuperation(t, true), C.acc) + courbe((t) => recuperation(t, false), C.encre, "2 10") + txt(X(14), Y(96) - 8, "avec O₂", { size: 26, bold: true, fill: C.acc }) + txt(X(14), Y(0) - 14, "sans O₂", { size: 26, bold: true });
   [0, 50, 100].forEach((v) => { g += txt(X0 - 12, Y(v) + 9, `${v} %`, { size: 24, anchor: "end", fill: C.gris }); });
   g += txt(X0 + W, Y0 + H + (44), jeu === "sprint" ? "temps pendant l’effort" : "temps après l’effort", { size: 24, anchor: "end", fill: C.gris });
