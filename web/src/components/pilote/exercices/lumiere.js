@@ -203,7 +203,7 @@ export const EXERCICES = [
     titre: "La largeur de la tache centrale",
     niveau: 3,
     capacites: C("1.1.3.12", "1.1.3.3", "1.1.3.2"),
-    erreurs: ["L et L/2 confondues", "tangente inversée", "isolement inversé", "unités non converties", "a laissée en mètres", "L prise en centimètres", "proportionnalité prise pour une différence", "taches alignées comme l’objet", "une fente donnerait des anneaux", "rapport des largeurs inversé"],
+    erreurs: ["L et L/2 confondues", "tangente inversée", "isolement inversé", "unités non converties", "a laissée en mètres", "L prise en centimètres", "proportionnalité prise pour une différence", "fente verticale lue horizontale", "taches alignées comme l’objet", "a/λ au lieu de λ/a", "une fente donnerait des anneaux", "rapport des largeurs inversé"],
     gen(h) {
       const forme = h.pick(["lam", "a", "fil", "lam2"]);
       const lam = h.pick([450, 532, 600, 633, 650]) * 1e-9, a = h.pick([0.040, 0.060, 0.080, 0.100]) * 1e-3, D = h.pick([1.0, 1.5, 2.0]);
@@ -216,7 +216,7 @@ export const EXERCICES = [
         const rep = (a * L) / (2 * D) * 1e9;
         enonce = `<p>Un laser éclaire une fente de largeur $a=${nb(a * 1e3, 3)}\\ ${m("mm")}$. Sur un écran à $D=${Dt}\\ ${m("m")}$, la tache centrale mesure $L=${lc}\\ ${m("cm")}$.</p>`;
         q2 = nombre("Calculer la longueur d’onde $\\lambda$ du laser, en nanomètres.", rep, TOL, "nm", "$L=\\dfrac{2\\lambda D}{a}$ : isole $\\lambda$, avec $a$ et $L$ en mètres.",
-          pieges(rep, TOL, [{ v: rep * 2, fb: "Tu as pris la tache entière pour la demi-largeur : il manque le facteur 2 de $L=2\\lambda D/a$.", erreur: "L et L/2 confondues" }, { v: (a * D) / (2 * L) * 1e9, fb: "Tu as inversé $L$ et $D$ dans l’isolement de $\\lambda$.", erreur: "isolement inversé" }, { v: rep * 1e3, fb: "Tu as gardé $a$ en millimètres : convertis les longueurs en mètres.", erreur: "unités non converties" }]), "λ = aL/(2D)");
+          pieges(rep, TOL, [{ v: rep * 2, fb: "Tu as pris la tache entière pour la demi-largeur : il manque le facteur 2 de $L=2\\lambda D/a$.", erreur: "L et L/2 confondues" }, { v: (2 * D * a) / L * 1e9, fb: "Tu as écrit $\\theta=a/\\lambda$. L’écart angulaire est $\\lambda/a$ : c’est $\\lambda$ au numérateur.", erreur: "a/λ au lieu de λ/a" }, { v: (a * D) / (2 * L) * 1e9, fb: "Tu as inversé $L$ et $D$ dans l’isolement de $\\lambda$.", erreur: "isolement inversé" }, { v: rep * 1e3, fb: "Tu as gardé $a$ en millimètres : convertis les longueurs en mètres.", erreur: "unités non converties" }]), "λ = aL/(2D)");
         corr = [{ tex: `\\lambda=\\dfrac{aL}{2D}=\\dfrac{${S3(a)}\\times${S3(L)}}{2\\times${Dt}}=${S2(rep / 1e9)}\\ ${m("m")}=${nb(rep, 0)}\\ ${m("nm")}`, r: "$a$ et $L$ en mètres" }];
       } else if (forme === "a") {
         const rep = (2 * lam * D) / L * 1e3;
@@ -240,7 +240,7 @@ export const EXERCICES = [
       const hor = h.int(0, 1) === 0;
       const sujetObj = forme === "fil" ? `Le fil est ${hor ? "horizontal" : "vertical"}` : `La fente est ${hor ? "horizontale" : "verticale"}`;
       const q3 = qcm(h, `${sujetObj}. Sur l’écran, les taches s’alignent…`, hor ? "verticalement" : "horizontalement",
-        [{ t: hor ? "horizontalement" : "verticalement", fb: forme === "fil" ? "Tu fais suivre la tache au fil. La lumière s’étale perpendiculairement au fil, dans la direction où il est étroit." : "Tu fais suivre la tache à la fente. La lumière s’étale perpendiculairement à la fente, dans la direction où elle est étroite.", erreur: "taches alignées comme l’objet" }, { t: "en anneaux autour de l’axe", fb: "Les anneaux sont ceux d’un trou rond. Une fente est étroite dans une seule direction : la lumière ne s’étale que dans celle-là.", erreur: "une fente donnerait des anneaux" }], "direction des taches");
+        [{ t: hor ? "horizontalement" : "verticalement", fb: forme === "fil" ? "Tu fais suivre la tache au fil. La lumière s’étale perpendiculairement au fil, dans la direction où il est étroit." : "Tu fais suivre la tache à la fente. La lumière s’étale perpendiculairement à la fente, dans la direction où elle est étroite.", erreur: forme !== "fil" && !hor ? "fente verticale lue horizontale" : "taches alignées comme l’objet" }, { t: "en anneaux autour de l’axe", fb: "Les anneaux sont ceux d’un trou rond. Une fente est étroite dans une seule direction : la lumière ne s’étale que dans celle-là.", erreur: "une fente donnerait des anneaux" }], "direction des taches");
       return {
         enonce,
         questions: [q1, q2, q3],
@@ -309,10 +309,10 @@ export const EXERCICES = [
     titre: "Le montage de diffraction",
     niveau: 2,
     capacites: C("1.1.3.11"),
-    erreurs: ["faisceau élargi pris pour un étalement", "éclat pris pour un étalement", "ordre du montage inversé", "écran contre la fente", "une fente donnerait des anneaux", "tache alignée comme la fente", "laser dirigé vers un œil", "précaution confondue avec un confort d’observation"],
+    erreurs: ["faisceau élargi pris pour un étalement", "élément indispensable jugé inutile", "ordre du montage inversé", "écran contre la fente", "une fente donnerait des anneaux", "tache alignée comme la fente", "laser dirigé vers un œil", "précaution confondue avec un confort d’observation"],
     gen(h) {
       const q1 = qcm(h, "Avec le même laser et le même écran, on veut une tache centrale plus large. Il faut…", "refermer un peu la fente",
-        [{ t: "ouvrir un peu la fente", fb: "Tu prends la tache pour l’ombre de la fente. Une fente plus large étale moins la lumière : la tache rétrécit.", erreur: "faisceau élargi pris pour un étalement" }, { t: "augmenter la puissance du laser", fb: "Un laser plus puissant donne une tache plus lumineuse, pas plus étalée : $\\theta=\\lambda/a$ ne dépend pas de la puissance.", erreur: "éclat pris pour un étalement" }], "régler la largeur de la tache");
+        [{ t: "ouvrir un peu la fente", fb: "Tu prends la tache pour l’ombre de la fente. Une fente plus large étale moins la lumière : la tache rétrécit.", erreur: "faisceau élargi pris pour un étalement" }, { t: "retirer la fente du banc", fb: "Sans fente, rien ne diffracte : le faisceau garde presque sa largeur. C’est la fente étroite qui étale la lumière.", erreur: "élément indispensable jugé inutile" }], "régler la largeur de la tache");
       const q2 = qcm(h, "Le long du banc, en partant de la source, l’ordre est…", "laser, fente, écran loin de la fente",
         [{ t: "laser, écran, fente", fb: "L’écran doit recevoir la lumière après la fente : il vient en dernier.", erreur: "ordre du montage inversé" }, { t: "laser, fente, écran collé à la fente", fb: "Collé à la fente, l’écran ne montre pas l’étalement : l’éventail n’a pas la place de s’ouvrir. L’écran doit être loin.", erreur: "écran contre la fente" }], "l’ordre des éléments");
       const hor = h.int(0, 1) === 0, secu = h.int(0, 1) === 0;
@@ -339,7 +339,7 @@ export const EXERCICES = [
     titre: "Problème : la lumière dans un milieu transparent",
     niveau: 3,
     capacites: C("1.1.3.4", "1.1.3.7", "1.1.3.8", "1.1.3.9", "1.1.3.10"),
-    erreurs: ["v/c au lieu de c/v", "n·c au lieu de c/n", "n·λ₀ au lieu de λ₀/n", "λ inchangée d’un milieu à l’autre", "rapport L'/L au lieu de L/L'", "longueur d’onde du milieu utilisée pour le vide", "célérité du vide gardée", "produit au lieu du quotient", "durée non convertie", "durée divisée par la longueur", "célérité divisée par la longueur", "terme dispersif négligé", "dispersion niée", "dispersif pris pour absorbant", "n/c au lieu de c/n"],
+    erreurs: ["v/c au lieu de c/v", "n·c au lieu de c/n", "n·λ₀ au lieu de λ₀/n", "λ inchangée d’un milieu à l’autre", "rapport L'/L au lieu de L/L'", "longueur d’onde du vide utilisée dans le milieu", "longueur d’onde du milieu utilisée pour le vide", "célérité du vide gardée", "produit au lieu du quotient", "durée non convertie", "durée divisée par la longueur", "célérité divisée par la longueur", "terme dispersif négligé", "dispersion niée", "dispersif pris pour absorbant", "n/c au lieu de c/n"],
     gen(h) {
       const forme = h.pick(["prisme", "liquide", "fibre", "fibre-disp"]);
       let enonce, qs, corr;
@@ -353,7 +353,7 @@ export const EXERCICES = [
           nombre("Calculer la fréquence $\\nu_j$ de la radiation jaune, en hertz.", nuJ, TOL, "Hz", "$\\lambda_0=\\dfrac{c}{\\nu}$ : la longueur d’onde dans le vide, en mètres.",
             pieges(nuJ, TOL, [{ v: CL / lj, fb: "Tu as pris la longueur d’onde dans le verre. La fréquence se calcule avec la longueur d’onde dans le vide : $\\nu=c/\\lambda_0$.", erreur: "longueur d’onde du milieu utilisée pour le vide" }, { v: CL * l0, fb: "Tu as multiplié $c$ par $\\lambda_0$. La fréquence est $c/\\lambda_0$.", erreur: "produit au lieu du quotient" }]), "ν = c/λ₀"),
           nombre("Calculer la célérité $v_j$ de la radiation jaune dans le verre, en $\\mathrm{m\\cdot s^{-1}}$.", vJ, TOL, "m·s⁻¹", "Dans le verre, la fréquence ne change pas : $v=\\lambda\\,\\nu$.",
-            pieges(vJ, TOL, [{ v: CL, fb: "Tu as gardé la célérité du vide, ou pris la longueur d’onde du vide : dans le verre, $v=\\lambda\\nu$ avec $\\lambda$ dans le verre, et la lumière va moins vite.", erreur: "célérité du vide gardée" }]), "v = λ·ν"),
+            pieges(vJ, TOL, [{ v: CL, fb: "Tu as gardé la célérité du vide, ou pris la longueur d’onde du vide : dans le verre, $v=\\lambda\\nu$ avec $\\lambda$ dans le verre, et la lumière va moins vite.", erreur: "longueur d’onde du vide utilisée dans le milieu" }]), "v = λ·ν"),
           qcm(h, `Dans le verre, la radiation rouge a pour célérité $v_r=${S3(vR)}\\ ${UV}$. Comparée à la valeur de $v_j$ de la question précédente, cela met en évidence que le verre est…`, "dispersif : la célérité dépend de la fréquence",
             [{ t: "absorbant : il atténue la lumière", fb: "Dispersif parle de la célérité, pas de l’absorption.", erreur: "dispersif pris pour absorbant" }, { t: "non dispersif : la célérité est la même", fb: "Les deux célérités sont différentes : la célérité dépend de la fréquence.", erreur: "dispersion niée" }], "un prisme dispersif"),
         ];
