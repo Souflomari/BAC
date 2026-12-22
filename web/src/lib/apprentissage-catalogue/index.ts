@@ -26,6 +26,7 @@ import { COMPLEXES_4 } from "./complexes-4";
 import { EXPRESSION_GENETIQUE } from "./expression-genetique";
 import { MEIOSE } from "./meiose";
 import { TRANSMISSION } from "./transmission";
+import { HEREDITE_SEXE } from "./heredite-sexe";
 import { LIMITES } from "./limites";
 import { EVOLUTION_SPONTANEE } from "./evolution-spontanee";
 import { CINETIQUE } from "./cinetique";
@@ -70,6 +71,7 @@ export const LECONS: CatalogueLecon[] = [
   EXPRESSION_GENETIQUE,
   MEIOSE,
   TRANSMISSION,
+  HEREDITE_SEXE,
   LIMITES,
   EVOLUTION_SPONTANEE,
   CINETIQUE,

@@ -232,7 +232,7 @@ Le semestre est **[OFF]** (P-SVT pp. 33-38, et ADAPT pp. 195-196 pour le S1). Le
 | 4 | Expression de l'information génétique | S1, unité 2 | nov. | aucun | `/pilote/expression-genetique` | G2 |
 | 5 | Génie génétique | S1, unité 2 | nov.-déc. | aucun | — | G3 |
 | 6 | Méiose, fécondation, brassages | S1, unité 3 | déc. | aucun | `/pilote/meiose` | T1 |
-| 7 | Lois statistiques (mono- et dihybridisme, gènes liés, carte) | S1, unité 3 | déc.-janv. | `svt/transmission-caracteres` | `/pilote/transmission` (sans l'hérédité liée au sexe ni la codominance) | T2, T3 |
+| 7 | Lois statistiques (mono- et dihybridisme, gènes liés, carte) | S1, unité 3 | déc.-janv. | `svt/transmission-caracteres` | `/pilote/transmission`, puis `/pilote/heredite-sexe` (hérédité liée au sexe, codominance) | T2, T3 |
 | 8 | Génétique humaine (arbres, caryotypes, anomalies, diagnostic prénatal) | S1, unité 3 | janv. (devoir 3, 14/01/2016) | `svt/genetique-humaine` | — | T4, T5 |
 | 9 | Biométrie (au programme de 2007, **pas au cadre SVT 2025**) | S2, unité 4 | — | aucun | — | P3 |
 | 10 | Génétique des populations, espèce | S2, unité 4 | févr. ? | `svt/genetique-populations` | — | P1, P2 |

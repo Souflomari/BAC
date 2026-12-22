@@ -206,7 +206,7 @@ domaines:
           - { page: 11, libelle: "Enjambement (crossing-over), brassage intrachromosomique ; et diversité génétique ;" }
           - { page: 11, libelle: "La carte factorielle." }
         capacites:
-          - { id: "2.4.1", page: 11, notions_app: [transmission-caracteres], libelle: "Analyser et interpréter les résultats de la transmission d'un couple d'allèles à partir de l'étude d'un exemple précis (cas d'un gène lié au sexe et cas d'un gène non lié au sexe) ;", note: "codominance, gène létal et hérédité liée au sexe hors de l'Homme absents des leçons" }
+          - { id: "2.4.1", page: 11, notions_app: [transmission-caracteres], libelle: "Analyser et interpréter les résultats de la transmission d'un couple d'allèles à partir de l'étude d'un exemple précis (cas d'un gène lié au sexe et cas d'un gène non lié au sexe) ;", note: "traité par les leçons v3 : gène létal dans transmission ; codominance et hérédité liée au sexe hors de l'Homme dans heredite-sexe" }
           - { id: "2.4.2", page: 11, notions_app: [transmission-caracteres], libelle: "Analyser et interpréter les résultats de la transmission de deux couples d'allèles à partir de l'étude d'un exemple précis (cas de deux gènes indépendants et cas de deux gènes liés) ;", note: "partiel : gènes indépendants seulement" }
           - { id: "2.4.3", page: 11, notions_app: [transmission-caracteres], libelle: "Schématiser le brassage interchromosomique et le brassage intrachromosomique, selon l'exemple étudié ;", note: "partiel : brassage interchromosomique seulement" }
           - { id: "2.4.4", page: 11, notions_app: [], libelle: "Calculer la distance entre les gènes et établir la carte factorielle." }

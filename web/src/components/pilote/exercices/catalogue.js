@@ -12,6 +12,7 @@ import { EXERCICES as expressionGenetique } from "./expression-genetique.js";
 import { EXERCICES as exponentielle } from "./exponentielle.js";
 import { EXERCICES as meiose } from "./meiose.js";
 import { EXERCICES as transmission } from "./transmission.js";
+import { EXERCICES as herediteSexe } from "./heredite-sexe.js";
 import { EXERCICES as noyaux } from "./noyaux.js";
 import { EXERCICES as suites } from "./suites.js";
 import { EXERCICES as dipoleRc } from "./dipole-rc.js";
@@ -56,6 +57,7 @@ export const CATALOGUE = {
   exponentielle,
   meiose,
   transmission,
+  "heredite-sexe": herediteSexe,
   noyaux,
   suites,
   "dipole-rc": dipoleRc,
