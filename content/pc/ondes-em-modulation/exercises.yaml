@@ -43,7 +43,7 @@ exercises:
 
       Au cours d'une séance de TP, pour étudier la modulation d'amplitude et vérifier sa qualité, on utilise un circuit intégré multiplieur $(X)$. On applique à son entrée $E_1$ une tension sinusoïdale $u_1(t) = P_m \cos(2\pi F_p\,t)$, et à son entrée $E_2$ une tension $u_2(t) = U_0 + s(t)$, où $U_0$ est la composante continue et $s(t) = S_m \cos(2\pi f_s\,t)$ la tension modulante. Le multiplieur délivre en sortie la tension $u_s(t) = k\,u_1(t)\,u_2(t)$, où $k$ est une constante positive caractérisant le multiplieur.
 
-      L'oscillogramme (figure 4) représente $u_s$ (en volts) en fonction du temps (en millisecondes). On y voit une oscillation rapide — la porteuse — dont les sommets successifs dessinent une **enveloppe** sinusoïdale lente, image de la tension modulante. L'enveloppe supérieure oscille entre un maximum $U_{s,\text{max}} = 3\ \text{V}$ et un minimum $U_{s,\text{min}} = 1\ \text{V}$, et accomplit une période complète entre les deux instants repérés sur l'axe des abscisses, $t_1 = 5\ \text{ms}$ et $t_2 = 15\ \text{ms}$. Sur ce même axe, on relève la période de l'oscillation rapide : $T_p = 0{,}5\ \text{ms}$.
+      L'oscillogramme (figure 4) représente $u_s$ (en volts) en fonction du temps (en millisecondes). On y voit une oscillation rapide — la porteuse — dont les sommets successifs dessinent une **enveloppe** sinusoïdale lente, image de la tension modulante. L'enveloppe supérieure oscille entre un maximum $U_{s,\text{max}} = 3\ \text{V}$ et un minimum $U_{s,\text{min}} = 1\ \text{V}$, et accomplit une période complète entre les deux instants repérés sur l'axe des abscisses, $t_1 = 5\ \text{ms}$ et $t_2 = 15\ \text{ms}$. Entre ces deux mêmes instants, l'oscillation rapide accomplit exactement dix oscillations.
     questions:
       - id: q1
         part: "Partie II — Établir la forme canonique de la tension modulée"
@@ -66,14 +66,14 @@ exercises:
         stem: |-
           **(0,5 pt)** En exploitant la courbe de la figure 4, trouver la fréquence $F_p$ de la porteuse et la fréquence $f_s$ de la tension modulante.
         reasoning: |-
-          Deux échelles de temps cohabitent sur l'oscillogramme, et il ne faut surtout pas les confondre. L'enveloppe lente varie au rythme de la tension modulante : sa période est donc $T_s$, d'où $f_s = 1/T_s$. L'oscillation rapide, elle, est la porteuse : sa période est $T_p$, d'où $F_p = 1/T_p$. On lit la période lente (entre les deux repères) pour $f_s$, et la période rapide pour $F_p$.
+          Deux échelles de temps cohabitent sur l'oscillogramme, et il ne faut surtout pas les confondre. L'enveloppe lente varie au rythme de la tension modulante : sa période est donc $T_s$, d'où $f_s = 1/T_s$. L'oscillation rapide, elle, est la porteuse : sa période est $T_p$, d'où $F_p = 1/T_p$. Les deux repères donnent directement la période lente. Pour la période rapide, on compte les oscillations entre ces mêmes repères et on divise : c'est plus sûr que d'en mesurer une seule.
         steps:
           - math: 'T_s = t_2 - t_1 = 15\ \text{ms} - 5\ \text{ms} = 10\ \text{ms} = 10\times10^{-3}\ \text{s}'
             note: "Période de l'enveloppe (tension modulante), lue entre les deux repères 5 et 15 ms."
           - math: 'f_s = \frac{1}{T_s} = \frac{1}{10\times10^{-3}} = 100\ \text{Hz}'
             note: "Fréquence de la tension modulante."
-          - math: 'F_p = \frac{1}{T_p} = \frac{1}{0{,}5\times10^{-3}} = 2000\ \text{Hz} = 2\ \text{kHz}'
-            note: "Fréquence de la porteuse, à partir de la période de l'oscillation rapide Tp = 0,5 ms."
+          - math: 'T_p = \frac{10\ \text{ms}}{10} = 1\ \text{ms} \implies F_p = \frac{1}{1\times10^{-3}} = 1000\ \text{Hz} = 1\ \text{kHz}'
+            note: "Porteuse : dix oscillations complètes en 10 ms."
       - id: q3
         stem: |-
           **(0,5 pt)** Déterminer le taux de modulation $m$ et en déduire la qualité de la modulation.

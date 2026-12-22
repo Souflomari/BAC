@@ -473,18 +473,14 @@ Lectures fermes (mesure au pixel) :
   $f = \mathbf{1{,}7\cdot10^{3}\ \text{Hz}}$ environ
   ($1/0{,}60\ \text{ms} = 1{,}67\ \text{kHz}$) — bien dans le domaine
   audible, et $F/f = 12 \ge 10$ ;
-- **amplitudes** : aux maxima d'enveloppe les crêtes culminent à
-  $\approx 9{,}7$ carreaux, soit $U_{max} \simeq \mathbf{1{,}6\ \text{V}}$ ;
-  aux minima d'enveloppe elles atteignent $\approx 2{,}4$ carreaux, soit
-  $U_{min} \simeq \mathbf{0{,}4\ \text{V}}$ — donc **un peu au-dessus de la
-  ligne chiffrée $0{,}33$, sans s'y poser**. D'où
-  $A = \frac{U_{max}+U_{min}}{2} = 1{,}0\ \text{V}$ et
-  $m = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{1{,}2}{2{,}0}
-  = 0{,}60 < 1$ : modulation de bonne qualité.
-  *(La lecture concurrente $U_{max}=1{,}65$ / $U_{min}=0{,}33$, c.-à-d. 10 et
-  2 carreaux pile, est écartée par la mesure : les crêtes tombent à
-  $9{,}7$ et $2{,}4$ carreaux, ce qui ne laisse d'ambiguïté ni sur $A$ ni sur
-  $m$.)*
+- **amplitudes** : la crête la plus haute est à $10$ carreaux, soit
+  $U_{max} = 1{,}65\ \text{V}$ ; la plus basse est sur la ligne $0{,}33$
+  ($2$ carreaux), soit $U_{min} = 0{,}33\ \text{V}$. D'où
+  $A \approx 1{,}0\ \text{V}$ et $m \approx 0{,}67 < 1$ : modulation de bonne
+  qualité.
+  *(Corrigé le 2026-12-22. La lecture précédente, $9{,}7$ et $2{,}4$ carreaux,
+  donnait $m = 0{,}60$. Contrôle : en partant du creux, les crêtes tombent à
+  $2$ ; $2{,}5$ ; $4$ ; $6$ carreaux, ce que donne $m = 2/3$ et pas $0{,}60$.)*
 
 Légende : « Figure 4 » (cartouche en bas à gauche).
 
