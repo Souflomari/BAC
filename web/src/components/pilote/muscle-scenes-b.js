@@ -82,7 +82,8 @@ export function scenesB(ctx, O) {
         const ld = E("line", { class: "k-dim", "stroke-width": 1.6, "stroke-dasharray": "3 3" }, r);
         const ring = E("circle", { r: 17, class: "mu-rep" }, r);
         const n = E("text", { class: "t-lab2 s-ink", "text-anchor": "middle", text: String(i + 1) }, r);
-        return { g: r, ld, ring, n };
+        const br = i >= 1 && i <= 3 ? E("path", { class: "k-dim nofill", "stroke-width": 2.4 }, r) : null;      // une bande se montre sur toute sa largeur ; une strie, un filament, par un point
+        return { g: r, ld, ring, n, br };
       });
       this.key = LEG_SARC.map((l, i) => fx(g, 120 + (i % 2) * 430, 530 + Math.floor(i / 2) * 38, `${i + 1} · ${l.t}`, "t-lab2 s-ink", "start"));
     },
@@ -157,13 +158,18 @@ export function scenesB(ctx, O) {
       lead(this.fL[1], xm + 170, yN + 8, xm, cy0 - 44 - 5); show(this.fL[1], fv);
       // les repères numérotés, sur le sarcomère seul : [place, sur la figure, cible du trait] en graduations et en pixels
       const sn = r0.s, A0 = sn.A / 2;
+      const ACC = [-ZH - 8, -ZH - 8, -ZH + 4];
       const cible = [[sn.zg, -100, sn.zg, -ZH - 2], [(sn.zg + sn.mg) / 2, -100, (sn.zg + sn.mg) / 2, -ZH + 20], [(sn.H / 2 + A0) / 2, -100, (sn.H / 2 + A0) / 2, -ZH + 20], [0, -100, 0, -ZH + 20], [sn.zg + 3, 100, sn.zg + 3, 66 + 2], [3, 100, 3, 44 + 2]];
       this.rp.forEach((q, i) => {
         const [gx, gy, tx, ty] = cible[i], actif = i === Math.round(p.pl), x = r0.X(gx), y = cy0 + gy;
         show(q.g, rep ? 1 : 0);
         q.ring.setAttribute("cx", f1(x)); q.ring.setAttribute("cy", f1(y)); q.ring.setAttribute("class", actif && p.pl < LEG_SARC.length ? "mu-rep mu-rep-on" : "mu-rep");
         q.n.setAttribute("x", f1(x)); q.n.setAttribute("y", f1(y + 7));
-        lead(q.ld, x, y + (gy < 0 ? 17 : -17), r0.X(tx), cy0 + ty);
+        if (q.br) {
+          const [ga, gb] = [[sn.zg, sn.mg], [sn.mg, -sn.mg], [-sn.H / 2, sn.H / 2]][i - 1], yb = cy0 + ACC[i - 1], xa = r0.X(ga) + 3, xb = r0.X(gb) - 3;
+          q.br.setAttribute("d", `M${f1(xa)} ${f1(yb + 9)}V${f1(yb)}H${f1(xb)}V${f1(yb + 9)}`);
+          lead(q.ld, x, y + 17, x, yb);
+        } else lead(q.ld, x, y + (gy < 0 ? 17 : -17), r0.X(tx), cy0 + ty);
       });
       this.key.forEach((t, i) => show(t, rep && i < p.pl ? 1 : 0));
     },
@@ -178,7 +184,7 @@ export function scenesB(ctx, O) {
     build(g) {
       this.ti = titre(g, "", "");
       const defs = E("defs", {}, g), cp = E("clipPath", { id: "mu-cycle-clip" }, defs);
-      E("rect", { x: 40, y: 200, width: 960, height: 160 }, cp);
+      E("rect", { x: 40, y: 200, width: 941, height: 160 }, cp);
       // l'actine : une chaîne de molécules, les sites, la tropomyosine, la troponine ; tout dans un groupe qui se translate
       this.act = E("g", { "clip-path": "url(#mu-cycle-clip)" }, g);
       this.chaine = E("g", {}, this.act);
@@ -248,7 +254,7 @@ export function scenesB(ctx, O) {
       const ln = (i, tx, ty, x2, y2, dy) => { const o = this.noms[i]; o.t.setAttribute("x", f1(tx)); o.t.setAttribute("y", f1(ty)); o.l.setAttribute("x1", f1(tx)); o.l.setAttribute("y1", f1(ty + dy)); o.l.setAttribute("x2", f1(x2)); o.l.setAttribute("y2", f1(y2)); show(o.t, p.lab); show(o.l, p.lab); };
       const sx = (m) => ZX0 + decal + 51 + PAS * m, tx = (j) => ZX0 + decal + 17 + 34 * j;
       ln(0, tx(3 + 7) - 40, 238, tx(3 + 7) - 4, Y_CH - 38, 6);
-      ln(1, 210, 392, 250, Y_CH + 24, -18);
+      ln(1, 210, 392, 250, yt + 4, -18);
       ln(2, 800, 392, sx(11), Y_CH + 27, -18);
       ln(3, 700, 470, (tel ? Jx : XB) + 14, 446, -22);
       show(this.noms[3].t, tel ? p.lab : 0); show(this.noms[3].l, tel ? p.lab : 0);

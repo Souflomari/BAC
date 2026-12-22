@@ -57,7 +57,7 @@ export function scenesC(ctx, O, FIN) {
       this.gl.forEach(({ l, t }) => { show(l, iodo ? 0 : 1); show(t, iodo ? 0 : 1); });
       this.gx.forEach(({ l, t }, i) => { const ok = !iodo && !recup; show(l, ok ? 1 : 0); show(t, ok ? 1 : 0); });
       setFx(this.axT, recup ? "temps après l’effort →" : iodo ? "temps →" : "temps (s)"); this.axT.setAttribute("y", PY0 + (recup || iodo ? 30 : 62));
-      setFx(this.ayT, recup ? "phosphocréatine, en % de la valeur de repos" : "% de la valeur de repos"); show(this.ayT, iodo ? 0 : 1);
+      setFx(this.ayT, recup && p.r1 > 0.001 ? "phosphocréatine, en % de la valeur de repos" : "% de la valeur de repos"); show(this.ayT, iodo ? 0 : 1);
       const trace = (fn, frac, a, b) => { let d = ""; const n = 80, tm = tmax * clamp(frac, 0, 1); if (frac <= 0.001) return ""; for (let j = 0; j <= n; j++) { const t = (tm * j) / n; d += `${j ? "L" : "M"}${f1(X(t))} ${f1(Y(fn(t)))}`; } return d; };
       this.cA.setAttribute("d", jeu === "sprint" ? trace((t) => reserves(t).atp, p.a) : "");
       this.cP.setAttribute("d", jeu === "sprint" ? trace((t) => reserves(t).pcr, p.b) : "");
@@ -91,7 +91,8 @@ export function scenesC(ctx, O, FIN) {
         return { g: gz, r, nm, vl };
       });
       this.axe = E("line", { x1: VX0, x2: VX0 + VXW, y1: VYA, y2: VYA, class: "k-ink", "stroke-width": 2.6 }, g);
-      this.tk = AXE_DUREES.map(([s, l]) => { const x = VX0 + logPos(s) * VXW; return { l: E("line", { x1: x, x2: x, y1: VYA - 8, y2: VYA + 8, class: "k-ink", "stroke-width": 2 }, g), t: fx(g, x, VYA - 16, l, "t-tick s-dim", "middle") }; });
+      this.tk = AXE_DUREES.map(([s, l]) => { const x = VX0 + logPos(s) * VXW; return { l: E("line", { x1: x, x2: x, y1: VYA - 8, y2: VYA + 8, class: "k-ink", "stroke-width": 2 }, g), t: fx(g, s === 60 ? x - 6 : x, VYA - 16, l, "t-tick s-dim", s === 60 ? "end" : "middle") };   // « 1 min » passe à gauche : le repère de 75 s descend juste à droite
+      });
       this.titAxe = fx(g, VX0 + VXW, VYA + 300, "durée de l’effort, échelle logarithmique", "t-tick s-dim", "end");
       // le curseur
       this.cur = E("g", {}, g);
@@ -175,12 +176,12 @@ export function scenesC(ctx, O, FIN) {
       const dr = (a, b, s = 0, t = 0) => { const [x1, y1] = ctr(BOX[a]), [x2, y2] = ctr(BOX[b]); return [x1, y1, x2, y2]; };
       // les flèches : [début, fin, indice de la dernière boîte nécessaire]
       this.fleches = [
-        { e: fl("M226 329L300 230"), need: 2 }, { e: fl("M226 329L300 450"), need: 3 },
+        { e: fl("M226 329L300 230"), need: 2 }, { e: fl("M226 329L300 474"), need: 3 },
         { e: fl("M530 212L640 312"), need: 4 }, { e: fl("M530 452L640 346"), need: 4 },
         { e: E("path", { d: "M705 208V290", class: "k-ink nofill", "stroke-width": 3, "marker-end": "url(#arw)", "marker-start": "url(#arw)" }, g), need: 5 },
         { e: fl("M770 329H820"), need: 6 },
       ];
-      this.o2 = { e: fl("M300 522L300 500", "k-dim"), t: fx(g, 190, 548, "O₂", "t-lab2 s-ink", "start") };
+      this.o2 = { e: fl("M415 530L415 500", "k-dim"), t: fx(g, 415, 554, "O₂", "t-lab2 s-ink", "middle") };
       this.ch = { e: fl("M905 368V430", "k-dim"), t: fx(g, 905, 462, "chaleur", "t-lab s-ink", "middle") };
       this.n2 = fx(g, 560, 218, "", "t-lab2 s-ink", "start");
       this.n38 = fx(g, 560, 484, "", "t-lab2 s-ink", "start");
