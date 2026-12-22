@@ -519,14 +519,20 @@ entries:
 
           **2-2.** (0,75 pt) Établir l'équation différentielle du mouvement vérifiée par l'abscisse angulaire $\theta(t)$.
         reasoning: |-
-          On revient à la méthode directe du chapitre 4 (pendule pesant) : $J_\Delta\ddot\theta=\sum M_\Delta(\vec F_{ext})$, seul le poids produit un moment non nul (la réaction en $O$ passe par l'axe), à une distance $d=\Delta G=\ell$ ici (le centre d'inertie $G$ est à l'extrémité de la tige de longueur $\ell$). On substitue $J_\Delta=m\ell^2$ (donnée) et $d=\ell$, puis on applique l'approximation des petites oscillations, exactement comme au chapitre 4.
+          **La méthode est imposée** : la consigne « en exploitant la conservation de l'énergie mécanique » vaut aussi pour cette question. On écrit $E_m$ à un instant quelconque, puis on traduit qu'elle est constante : sa dérivée par rapport au temps est nulle.
+
+          Deux dérivées de fonctions composées suffisent : celle de $\dot\theta^2$ est $2\dot\theta\ddot\theta$, celle de $\theta^2$ est $2\theta\dot\theta$. On met alors $\dot\theta$ en facteur. Comme $\dot\theta$ n'est pas nulle à tout instant (le pendule bouge), c'est l'autre facteur qui est nul.
+
+          **Le contrôle.** La loi des moments, $J_\Delta\ddot\theta = -mg\ell\sin\theta \approx -mg\ell\theta$ (chapitre 4), redonne la même équation. Sur la copie, elle ne remplace pas la démonstration par l'énergie que l'énoncé demande.
         steps:
-          - math: 'J_\Delta\ddot\theta = -mg\ell\sin\theta'
-            note: "Loi des moments (chapitre 4), avec d = Delta G = ell (G est à l'extrémité de la tige)."
-          - math: 'm\ell^2\ddot\theta = -mg\ell\sin\theta \approx -mg\ell\theta'
-            note: "On substitue J_Delta = m.ell^2 (donnée), puis l'approximation des petites oscillations sin(theta) ~ theta (chapitre 4)."
+          - math: 'E_m = E_c + E_{pp} = \frac12 m\ell^2\dot\theta^2 + \frac12 mg\ell\theta^2'
+            note: "Énergie mécanique à un instant quelconque : Ec de rotation avec J_Delta = m.ell^2, et Epp de la question 1."
+          - math: '\frac{dE_m}{dt} = 0 \implies m\ell^2\,\dot\theta\,\ddot\theta + mg\ell\,\theta\,\dot\theta = 0'
+            note: "Frottements négligés : l'énergie mécanique est constante, donc sa dérivée est nulle."
+          - math: 'm\ell^2\,\dot\theta\left(\ddot\theta + \frac{g}{\ell}\theta\right) = 0'
+            note: "On met en facteur ; la vitesse angulaire n'est pas nulle à tout instant."
           - math: '\boxed{\ddot\theta + \frac{g}{\ell}\theta = 0}'
-            note: "On simplifie par m.ell (chapitre 4) : même forme que pour le pendule simple, cohérent avec la question suivante."
+            note: "Même équation que pour le pendule simple, cohérent avec la question suivante."
       - id: q3
         stem: |-
           **(0,5 pt)** Calculer la période propre de ce pendule sachant qu'il est analogue à un pendule simple de longueur $\ell$ et de masse $m$.

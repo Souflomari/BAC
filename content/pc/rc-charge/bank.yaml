@@ -1644,7 +1644,7 @@ entries:
 
           **Conclusion.** Une élévation de température **raccourcit** la durée de charge du condensateur.
 
-          — le signe exact opposé de ce qu'on observerait avec un conducteur ohmique ordinaire, dont la résistance ne dépend pas de $\theta$ (une thermistance de ce type est dite « à coefficient de température négatif »).
+          Avec un conducteur ohmique ordinaire, dont la résistance ne dépend pratiquement pas de $\theta$, les trois courbes seraient confondues. Une thermistance comme celle-ci, dont la résistance baisse quand la température monte, est dite « à coefficient de température négatif ».
 
           **Le piège de cette question.** Répondre « τ augmente avec la température », par l'intuition qu'un système chauffé est plus « agité » donc plus lent à se stabiliser. C'est confondre deux mécanismes : ici, $\tau$ ne dépend que de $R$ et de $C$ (chapitre 2), jamais directement de l'agitation thermique — et c'est précisément parce que $R$, la résistance PARTICULIÈRE de cette sonde, décroît avec $\theta$ (une propriété du composant, lue sur les trois courbes) que $\tau$ décroît à son tour.
         steps:

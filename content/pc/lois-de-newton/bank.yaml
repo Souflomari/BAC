@@ -375,7 +375,7 @@ entries:
 
           (on ne garde que la racine positive : $t_B$ est un instant, pas une distance signée)
 
-          **Le contrôle qui vaut d'être fait.** C'est précisément ce nombre rond, $t_B=4{,}0\ \text{s}$ exactement, qui confirme rétroactivement la lecture graphique retenue à la question 2 ($a_G=4{,}5\ \text{m.s}^{-2}$, et non $4{,}75$) — voir le raisonnement de cette question.
+          **Le contrôle qui vaut d'être fait.** Ce nombre rond, $t_B=4{,}0\ \text{s}$, confirme la lecture graphique de la question 2 ($a_G=4{,}5\ \text{m.s}^{-2}$).
 
           **Le piège nommé de cette question.** **Garder les deux racines** de $t_B^2=16$, soit $t_B=\pm4{,}0\ \text{s}$, et hésiter sur laquelle choisir. Physiquement, $t_B$ est un instant compté depuis $t=0$ (le départ en A) : seule la racine positive a un sens.
       - id: q6
@@ -616,7 +616,7 @@ entries:
 
           **Lire ce nombre au lieu de le poser.** La composante motrice utile, $m(a_{1x}+g\sin\alpha) \approx 10{,}0\ \text{N}$, se répartit ainsi : $4{,}0\ \text{N}$ servent à accélérer le solide ($m\,a_{1x} = 2\times 2$) et $6{,}0\ \text{N}$ servent seulement à vaincre la pesanteur ($mg\sin\alpha$) ; les $2\ \text{N}$ restants de $F$ compensent exactement le frottement. Rien ne se perd : $F$ se répartit intégralement entre ces trois usages.
 
-          **Les deux pièges nommés de cette question.** Le premier : **oublier de restituer $g\sin\alpha$**, c'est-à-dire écrire $F = m\,a_{1x} + f = 6\ \text{N}$ — une force bien trop faible pour faire monter un solide sur une pente à $17{,}5^\circ$. L'accélération lue à la question précédente est déjà celle qui reste UNE FOIS la pesanteur soustraite (chapitre 8) ; retrouver $F$ oblige à la lui rendre. Le second : **utiliser $\cos\alpha$ au lieu de $\sin\alpha$**, l'erreur inverse de celle guettée au chapitre 8, qui donnerait ici $F \approx 21\ \text{N}$ — une valeur que rien ne permet de retenir comme plausible, contrairement à $12\ \text{N}$ qui recoupe exactement le nombre annoncé par l'énoncé.
+          **Les deux pièges nommés de cette question.** Le premier : **oublier de restituer $g\sin\alpha$**, c'est-à-dire écrire $F = m\,a_{1x} + f = 6\ \text{N}$ — une force bien trop faible pour faire monter un solide sur une pente à $17{,}5^\circ$. L'accélération lue à la question précédente est déjà celle qui reste UNE FOIS la pesanteur soustraite (chapitre 8) ; retrouver $F$ oblige à la lui rendre. Le second : **utiliser $\cos\alpha$ au lieu de $\sin\alpha$**, l'erreur inverse de celle guettée au chapitre 8, qui donnerait ici $F \approx 25\ \text{N}$ au lieu de $12\ \text{N}$.
       - id: q4
         stem: |-
           **1.2.3.** (0,5 pt) Vérifier que la vitesse de $G$ lors de son passage par le point $A$ est : $V_A = 4\ \text{m.s}^{-1}$.

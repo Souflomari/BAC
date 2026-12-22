@@ -249,7 +249,7 @@ entries:
           - math: 'u_c(t_1) = U_0\cos\!\left(\frac{2\pi t_1}{T_0}\right) = 10\cos\!\left(\frac{2\pi\times12}{20}\right)'
             note: "Forme cosinus identifiée (chapitre 3), évaluée à t1 = 12 ms avec T0 = 20 ms."
           - math: 'u_c(t_1) = 10\cos(216^\circ) \approx 10\times(-0{,}809) \approx -8{,}09\ \text{V}'
-            note: "L'angle 216 degrés dépasse 180 : le cosinus est négatif, cohérent avec la courbe qui redescend à cet instant."
+            note: "L'angle 216 degrés dépasse 180 : le cosinus est négatif. La courbe vient de passer son minimum (à 10 ms) et remonte."
           - math: 'E_{c1} = \frac{1}{2}C\,u_c(t_1)^2 = \frac{1}{2}\times10\times10^{-6}\times8{,}09^2 \approx 3{,}27\times10^{-4}\ \text{J}'
             note: "Énergie électrique restant dans le condensateur à t1."
           - math: '\boxed{E_{m1} = E_t - E_{c1} \approx 5\times10^{-4} - 3{,}27\times10^{-4} \approx 1{,}7\times10^{-4}\ \text{J}}'
@@ -429,7 +429,7 @@ entries:
         stem: |-
           **(0,5 pt)** Sachant que la pseudopériode est égale à la période propre, trouver la capacité $C$ du condensateur. (On prend : $\pi^{2} = 10$).
         reasoning: |-
-          L'énoncé donne ici l'approximation du chapitre 7 ($T \approx T_0$ pour un amortissement faible) comme une égalité à utiliser directement : $T_0 = T = 10\ \text{ms}$, lu sur la figure 4 par la méthode du chapitre 7 (extrema exactement espacés de $10\ \text{ms}$). On inverse ensuite $T_0 = 2\pi\sqrt{LC}$ (chapitre 3) pour isoler $C$, avec $L = 1\ \text{H}$ — une valeur établie en Partie I (réponse du dipôle RL), pas une donnée de cette partie-ci.
+          L'énoncé donne ici l'approximation du chapitre 7 ($T \approx T_0$ pour un amortissement faible) comme une égalité à utiliser directement : $T_0 = T = 10\ \text{ms}$, lu sur la figure 4 par la méthode du chapitre 7 (deux maxima consécutifs, espacés de $10\ \text{ms}$). On inverse ensuite $T_0 = 2\pi\sqrt{LC}$ (chapitre 3) pour isoler $C$, avec $L = 1\ \text{H}$ — une valeur établie en Partie I (réponse du dipôle RL), pas une donnée de cette partie-ci.
         steps:
           - math: 'T_0 = T = 10\ \text{ms}'
             note: "Pseudo-période lue sur la figure 4 (chapitre 7), prise égale à T0 par hypothèse de l'énoncé."
@@ -465,12 +465,12 @@ entries:
         stem: |-
           **(0,75 pt)** Sachant que l'expression de l'intensité $i(t)$ dans le circuit s'écrit ainsi : $i(t) = I_m\cos\!\left(\dfrac{2\pi}{T_0}\, t + \varphi\right)$, déterminer les valeurs de $I_m$, $T_0$ et $\varphi$.
         reasoning: |-
-          Sous entretien, le circuit obéit à l'équation idéale (chapitre 8) : $i(t)$ est un cosinus pur, exactement la forme donnée. $I_m$ se lit directement comme l'amplitude de la figure 6 ; $T_0$ se lit comme l'écart entre deux extrema consécutifs (chapitre 7) — et coïncide avec la pseudo-période de la figure 4, comme l'énoncé le suggère. Pour $\varphi$, on utilise la condition initiale : la courbe part de l'axe ($i(0)=0$) en décroissant, ce qui fixe le signe de $\varphi$ sans ambiguïté.
+          Sous entretien, le circuit obéit à l'équation idéale (chapitre 8) : $i(t)$ est un cosinus pur, exactement la forme donnée. $I_m$ se lit directement comme l'amplitude de la figure 6 ; $T_0$ se lit comme l'écart entre deux maxima consécutifs (chapitre 7) — et coïncide avec la pseudo-période de la figure 4, comme l'énoncé le suggère. Pour $\varphi$, on utilise la condition initiale : la courbe part de l'axe ($i(0)=0$) en décroissant, ce qui fixe le signe de $\varphi$ sans ambiguïté.
         steps:
           - math: 'I_m = 8{,}0\ \text{mA} = 8{,}0\times10^{-3}\ \text{A}'
             note: "Lecture directe de l'amplitude sur la figure 6 (courbe entre +8 et -8 mA)."
           - math: 'T_0 = 10\ \text{ms}'
-            note: "Écart entre deux extrema consécutifs (chapitre 7) ; identique à la pseudo-période mesurée sur la figure 4, comme l'énoncé le suggère."
+            note: "Écart entre deux maxima consécutifs (chapitre 7) ; identique à la pseudo-période mesurée sur la figure 4, comme l'énoncé le suggère."
           - math: 'i(0) = I_m\cos\varphi = 0 \quad \text{et} \quad \left.\frac{di}{dt}\right|_{t=0} < 0'
             note: "La courbe part de zéro en décroissant à t=0 (figure 6)."
           - math: '\boxed{\varphi = \frac{\pi}{2}}'
@@ -622,7 +622,7 @@ entries:
           - math: 'L = \frac{(21\times10^{-3})^2}{4\times10\times12\times10^{-6}} = \frac{441\times10^{-6}}{480\times10^{-6}}'
             note: "Application numérique : T0 = 21 ms (question précédente), C = 12 microF (valeur venant de la Partie I, même sujet), pi^2 = 10 donné par l'énoncé."
           - math: '\boxed{L \approx 0{,}92\ \text{H}}'
-            note: "Valeur cohérente avec l'ordre de grandeur d'une bobine de ce type de montage bac ; c'est cette valeur, et non 1,63 H, que donnerait à tort l'ancienne lecture T0 = 28 ms."
+            note: "Ordre de grandeur habituel pour la bobine de ce type de montage."
 
   # ── bk-2021-r-x4c — 2021 R, Exercice 4 (Partie III) : RLC amorti, pseudoperiode et bilan d'energie ──
   - id: bk-2021-r-x4c
@@ -2184,14 +2184,14 @@ entries:
         stem: |-
           **(0,25 pt)** **2-2-** Déterminer graphiquement la valeur de la pseudopériode $T$.
         reasoning: |-
-          **Lecture graphique** (chapitre 7) : la pseudo-période se lit entre deux maxima consécutifs de la courbe amortie. Sur les extrema successifs de la figure 3, l'écart moyen est de $\approx 3{,}42\ \text{ms}$.
+          **Lecture graphique** (chapitre 7) : la pseudo-période se lit entre deux maxima consécutifs de la courbe amortie. Sur la figure 3, l'écart moyen entre deux maxima est de $\approx 3{,}42\ \text{ms}$.
 
           **Deux contrôles par conséquence, indépendants l'un de l'autre, qui ramènent cette mesure à la valeur ronde $3{,}4\ \text{ms}$.** D'abord, $u_{C'}(0) = 12\ \text{V}$ est un maximum (le circuit part sans courant, $i(0)=0$, donc $du_{C'}/dt(0)=0$, donc $u_{C'}$ y est extrémale) : le maximum suivant tombe donc exactement à $t = T$. Or la question 2-4, plus loin, demande l'énergie « à l'instant $t = 3{,}4\ \text{ms}$ » — précisément là où la mesure place le premier maximum ($3{,}36\ \text{ms}$, à $1{,}1\ \%$ près). Ensuite, la fréquence propre déduite $N_0 = 1/T$ doit désigner UNE note du tableau (question 3-2) : avec $T = 3{,}4\ \text{ms}$, $N_0 = 294\ \text{Hz}$ tombe exactement sur le Ré du tableau, au hertz près.
 
           $$\boxed{T \approx 3{,}4\ \text{ms}}$$
         steps:
           - math: 'T_{mesure} \approx 3{,}42\ \text{ms}'
-            note: "Écart moyen entre extrema consécutifs de la figure 3."
+            note: "Écart moyen entre deux maxima consécutifs de la figure 3."
           - math: '\boxed{T \approx 3{,}4\ \text{ms}}'
             note: "Arrondi confirmé par deux contrôles par conséquence : le maximum à t=3,36 ms (question 2-4) et N0=1/T=294 Hz=Re (question 3-2)."
       - id: q2-3
@@ -2675,7 +2675,7 @@ entries:
 
           **La lecture de $T$, et c'est là tout le travail.** L'axe des temps ne porte **qu'un seul** repère chiffré, $\dfrac{\pi}{5}$, et il tombe sur la **deuxième** ligne forte du quadrillage. Deux façons de conclure, qui donnent la même chose :
 
-          - le repère $\pi/5\ \text{ms}$ marque la **demi**-pseudo-période (c'est l'intervalle entre deux passages par zéro consécutifs de même sens de traversée), donc $T = 2 \times \dfrac{\pi}{5} = \dfrac{2\pi}{5}\ \text{ms}$ ;
+          - le repère $\pi/5\ \text{ms}$ marque la **demi**-pseudo-période (c'est l'intervalle entre deux passages par zéro consécutifs, l'un en descendant, l'autre en montant), donc $T = 2 \times \dfrac{\pi}{5} = \dfrac{2\pi}{5}\ \text{ms}$ ;
           - ou bien : une cellule forte vaut $\pi/10\ \text{ms}$, et une pseudo-période en couvre quatre.
 
           $$T = \frac{2\pi}{5}\times10^{-3}\ \text{s} \approx 1{,}26\ \text{ms}$$

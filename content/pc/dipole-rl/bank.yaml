@@ -217,7 +217,7 @@ entries:
           L'équation de la question 1 a la forme $\dfrac{di}{dt} + \dfrac{1}{\tau}\,i = \dfrac{E}{L}$, avec $\tau = \dfrac{L}{R+r}$ — c'est le coefficient de $i$ qui la porte (chapitre 3). La tangente $(T)$ à l'origine coupe l'asymptote $i=I_{max}$ exactement à l'abscisse $t=\tau$ (propriété rappelée au chapitre 4) : sur la figure 2, cette lecture donne $\tau=0{,}01\ \text{s}$. On remonte alors à $L=\tau(R+r)$, avec $R=90\ \Omega$ (donnée) et $r=10\ \Omega$ (question 2).
         steps:
           - math: '\tau = \dfrac{L}{R+r}'
-            note: "La constante de temps est le coefficient de i dans l'équation différentielle (chapitre 3)."
+            note: "La constante de temps est l'inverse du coefficient de i, quand le coefficient de di/dt vaut 1 (chapitre 3)."
           - math: '\tau = 0{,}01\ \text{s}'
             note: "Tangente (T) à l'origine : coupe l'asymptote i = I_max à t = 0,01 s (méthode du chapitre 4)."
           - math: 'L = \tau\,(R+r) = 0{,}01\times(90+10)'
@@ -1335,7 +1335,7 @@ entries:
 
           Si — et seulement si — $\dfrac{1}{\tau}=\dfrac{R+r}{L}$, le terme en $e^{-t/\tau}$ s'annule exactement entre les deux occurrences, et il reste $\dfrac{R+r}{L}A=\dfrac{E}{L}$, d'où $A=\dfrac{E}{R+r}$.
         steps:
-          - math: '\tau = \frac{L}{R+r} \qquad \text{(coefficient de } i \text{ dans l''équation, chapitre 3)}'
+          - math: '\tau = \frac{L}{R+r} \qquad \text{(inverse du coefficient de } i \text{ dans l''équation, chapitre 3)}'
             note: "Identification par substitution : c'est la seule valeur de tau qui annule le terme exponentiel."
           - math: '\boxed{A = \frac{E}{R+r} \qquad \tau = \frac{L}{R+r}}'
             note: "A est la valeur du palier (régime permanent, di/dt=0) ; tau est le temps caractéristique."

@@ -556,7 +556,7 @@ entries:
           - math: 'a_1 = 10 - 6{,}67\,v_1 = 10 - 6{,}67\times 0{,}150'
             note: "On évalue l'équation différentielle en v_1 = 0,150 m/s."
           - math: '\boxed{a_1 \approx 9{,}0\ \text{m.s}^{-2}}'
-            note: "Déjà un peu en dessous de g = 10 : la bille freine, le frottement a commencé à mordre."
+            note: "Un peu en dessous de g = 10 : la bille accélère encore, mais moins vite, car le frottement a commencé à agir."
       - id: q5b
         stem: |-
           **(0,5 pt)** À l'aide des données du tableau ci-contre et de la méthode d'Euler, calculer la vitesse $v_3$ à l'instant $t_3$ sachant que le pas de calcul est : $\Delta t = 0{,}015\ \text{s}$.
@@ -2238,7 +2238,7 @@ entries:
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Exactement la méthode du chapitre 8 — bilan des forces, deuxième loi, projection sur l'axe choisi — mais avec les TROIS forces que ce chapitre couvre en toute généralité : le poids, le frottement, et la poussée d'Archimède, qui n'est ici pas négligeable (l'énoncé le précise explicitement, contrairement à d'autres sujets sur ce même dispositif).
 
-          Bilan des forces. Trois forces s'exercent sur la bille : le poids $\vec P = m\vec g$, la poussée d'Archimède $\vec F = \rho V \vec g$ (avec $V$ le volume de la bille — rappelée par l'énoncé comme le poids du liquide déplacé), et le frottement $\vec f = -k\vec{v_G}$.
+          Bilan des forces. Trois forces s'exercent sur la bille : le poids $\vec P = m\vec g$, la poussée d'Archimède $\vec F = -\rho V \vec g$ (avec $V$ le volume de la bille — rappelée par l'énoncé comme le poids du liquide déplacé), et le frottement $\vec f = -k\vec{v_G}$.
 
           Projection sur l'axe $(O\vec z)$, vertical **descendant** (figure 1). Le poids, orienté vers le bas, se projette positivement ; la poussée d'Archimède, orientée vers le HAUT (elle s'oppose toujours au poids), se projette négativement ; le frottement, qui s'oppose au mouvement (la bille descend), se projette lui aussi négativement.
         steps:
@@ -2298,7 +2298,7 @@ entries:
 
           Déterminer graphiquement les valeurs de $V_{\ell im}$ et $\tau$.
         reasoning: |-
-          Deux lectures graphiques indépendantes, exactement la méthode du chapitre 8. La vitesse limite est l'ordonnée du palier horizontal que la courbe atteint en régime permanent — une simple lecture d'échelle, aucun calcul. Le temps caractéristique se lit à la tangente à l'origine (pente $g$ à $t=0$, chapitre 8) : elle coupe l'asymptote $v_G=V_{\ell im}$ à l'instant $t=\tau$.
+          Deux lectures graphiques indépendantes, exactement la méthode du chapitre 8. La vitesse limite est l'ordonnée du palier horizontal que la courbe atteint en régime permanent — une simple lecture d'échelle, aucun calcul. Le temps caractéristique se lit à la tangente à l'origine (sa pente vaut $B$, un peu moins que $g$ à cause de la poussée d'Archimède) : elle coupe l'asymptote $v_G=V_{\ell im}$ à l'instant $t=\tau$.
         steps:
           - math: '\boxed{V_{\ell im} \approx 1{,}50\ \text{m.s}^{-1}}'
             note: "Ordonnée du palier de la figure 2 (régime permanent)."
@@ -2654,7 +2654,7 @@ entries:
           - math: 'a_{i+1} = 2\,(-1{,}80)^2 - 0{,}7 = 2\times3{,}24-0{,}7'
             note: "On réévalue l'équation différentielle de la question 3-1 en V_(i+1) = -1,80 m/s."
           - math: '\boxed{a_{i+1} = 5{,}78\ \text{m.s}^{-2}}'
-            note: "Accroissement, sous 6,52 : le frottement mord de plus en plus (chapitre 8), la vitesse se rapproche de V_lim."
+            note: "Plus petit que 6,52 : la vitesse diminue en valeur absolue, donc le frottement aussi (chapitre 8), et la vitesse se rapproche de V_lim."
           - math: 'V_{i+2} = V_{i+1} + a_{i+1}\,\Delta t = -1{,}80 + 5{,}78\times1{,}5\times10^{-2}'
             note: "Récurrence d'Euler (chapitre 9) : Delta t = 1,5e-2 s, déduit des dates du tableau."
           - math: '\boxed{V_{i+2} \approx -1{,}71\ \text{m.s}^{-1}}'
@@ -2695,10 +2695,10 @@ entries:
         longueurs ni des deux angles ne soit arrondie pour ça. Physique
         re-dérivée ici, conforme à la source : $y(x) = x - 0{,}1x^2$ (avec
         $v_0=10$ m/s, $\theta=45°$, $g=10$ m.s⁻²) ; $x_S = 5{,}000$ m ; $B =
-        (2{,}2+4\cos24°\,;\,4\sin24°) \approx (5{,}854\,;\,1{,}6273)$ m,
-        $T = (B_x+2{,}1\,;\,B_y) \approx (7{,}954\,;\,1{,}6273)$ m ; $y(x_T)
+        (2{,}2+4\cos24°\,;\,4\sin24°) \approx (5{,}854\,;\,1{,}6269)$ m,
+        $T = (B_x+2{,}1\,;\,B_y) \approx (7{,}954\,;\,1{,}6269)$ m ; $y(x_T)
         = 7{,}954 - 0{,}1\times7{,}954^2 \approx 1{,}6274$ m, contre $y_T
-        \approx 1{,}6273$ m — écart de l'ordre de $0{,}1$ mm, cohérent avec
+        \approx 1{,}6269$ m — écart de l'ordre de $0{,}1$ mm, cohérent avec
         les $0{,}3$ mm annoncés par le vérificateur (arrondis
         intermédiaires différents, même conclusion). Aucune divergence.
     intro: |-
@@ -2791,9 +2791,9 @@ entries:
 
           **Le piège de cette question.** Chercher $x_T$ en supposant, à tort, que $T$ est directement « en face » de $B$ à la même abscisse — $BC$ est horizontale, donc $y_T=y_B$, mais $x_T \neq x_B$ : $T$ est plus loin le long de $BC$, à la distance $BT$ donnée. Oublier ce décalage ferait comparer $y(x_B)$ (un point de la trajectoire au-dessus de $B$, pas de $T$) à $y_T$ — une comparaison qui ne coïncide pas, et qui ferait conclure à tort que la balle rate le trou.
         steps:
-          - math: 'B_x = 2{,}2 + 4\cos24^\circ \approx 2{,}2+3{,}654 = 5{,}854\ \text{m} \qquad B_y = 4\sin24^\circ \approx 1{,}6273\ \text{m}'
+          - math: 'B_x = 2{,}2 + 4\cos24^\circ \approx 2{,}2+3{,}654 = 5{,}854\ \text{m} \qquad B_y = 4\sin24^\circ \approx 1{,}6269\ \text{m}'
             note: "Coordonnées de B : on suit O-A (horizontal) puis A-B (incliné de alpha)."
-          - math: 'x_T = B_x + BT = 5{,}854 + 2{,}1 \approx 7{,}954\ \text{m} \qquad y_T = B_y \approx 1{,}6273\ \text{m}'
+          - math: 'x_T = B_x + BT = 5{,}854 + 2{,}1 \approx 7{,}954\ \text{m} \qquad y_T = B_y \approx 1{,}6269\ \text{m}'
             note: "BC horizontale : même hauteur que B ; T est à 2,1 m de B le long de BC."
           - math: 'y(x_T) = 7{,}954 - 0{,}1\times7{,}954^2 \approx 1{,}627\ \text{m}'
             note: "Évaluation de l'équation de la trajectoire (question 2) à l'abscisse de T."
@@ -3207,7 +3207,7 @@ entries:
 
           **Comment lire cette expression plutôt que de la réciter.** Elle est **proportionnelle au produit des deux masses** — les deux corps jouent des rôles symétriques — et **inversement proportionnelle au carré** de leur distance. Ce carré n'est pas un détail décoratif : c'est lui qui fera apparaître, à la question 1-2-b, l'exposant $3$ sur $r$ dans la troisième loi de Kepler.
 
-          **La symétrie qu'il faut avoir en tête pour la suite.** Cette force est **la même**, en norme, que celle exercée par Jupiter sur le Soleil (troisième loi de Newton) : $F_{S/J} = F_{J/S}$. Ce qui diffère, c'est l'**effet** — l'accélération vaut $F/m$, et la masse du Soleil est plus de $10^{6}$ fois celle de Jupiter, ce qui rend le Soleil quasi immobile. C'est exactement ce qui justifie de prendre le repère **héliocentrique** comme galiléen pour cette étude.
+          **La symétrie qu'il faut avoir en tête pour la suite.** Cette force est **la même**, en norme, que celle exercée par Jupiter sur le Soleil (troisième loi de Newton) : $F_{S/J} = F_{J/S}$. Ce qui diffère, c'est l'**effet** — l'accélération vaut $F/m$, et la masse du Soleil est environ mille fois celle de Jupiter, ce qui rend le Soleil quasi immobile. C'est exactement ce qui justifie de prendre le repère **héliocentrique** comme galiléen pour cette étude.
 
           **Le piège de cette question.** Écrire $r$ au dénominateur sans le carré, ou confondre la force de gravitation avec le poids. Ici il n'y a pas de « poids » — pas de sol, pas d'astre de référence : il n'y a que l'attraction mutuelle entre deux corps, et c'est elle qui joue, à l'échelle du système solaire, le rôle que le poids joue à la surface de la Terre.
         steps:
@@ -3392,7 +3392,7 @@ entries:
 
           **Le contrôle de vraisemblance, et il est excellent.** La masse réelle de Jupiter est $1{,}898\times10^{27}\ \text{kg}$ : on tombe à $1{,}2\ \%$, l'écart venant des données arrondies de l'énoncé. Autre recoupement, plus parlant encore : $\dfrac{M_S}{M_J} = \dfrac{2\times10^{30}}{1{,}88\times10^{27}} \approx 1\,064$ — le Soleil est environ mille fois plus massif que Jupiter, ce qui est le rapport astronomique bien connu. Et Jupiter est lui-même environ $318$ fois plus massif que la Terre : c'est ce que l'encadré de l'énoncé appelle « un univers miniaturisé » à l'intérieur du système solaire.
 
-          **Les deux pièges de cette question.** Le premier, et c'est le plus coûteux : **oublier de convertir les jours en secondes**. Avec $T = 1{,}77$, on obtiendrait $M_J \approx 1{,}4\times10^{37}\ \text{kg}$ — sept fois la masse du Soleil, une absurdité que le contrôle d'ordre de grandeur attrape aussitôt. Le second : utiliser $r$ (le rayon de l'orbite de Jupiter autour du Soleil) au lieu de $r'$ (le rayon de l'orbite de Io autour de Jupiter). Les deux rayons diffèrent d'un facteur $2\,000$ ; il faut relire quel astre tourne autour de quel autre avant d'écrire la formule.
+          **Les deux pièges de cette question.** Le premier, et c'est le plus coûteux : **oublier de convertir les jours en secondes**. Avec $T = 1{,}77$, on obtiendrait $M_J \approx 1{,}4\times10^{37}\ \text{kg}$ — sept millions de fois la masse du Soleil, une absurdité que le contrôle d'ordre de grandeur attrape aussitôt. Le second : utiliser $r$ (le rayon de l'orbite de Jupiter autour du Soleil) au lieu de $r'$ (le rayon de l'orbite de Io autour de Jupiter). Les deux rayons diffèrent d'un facteur $2\,000$ ; il faut relire quel astre tourne autour de quel autre avant d'écrire la formule.
         steps:
           - math: '\frac{T_{Io}^{\,2}}{r^{\prime\,3}} = \frac{4\pi^{2}}{G\,M_J}'
             note: "Troisième loi de Kepler appliquée au système Jupiter-Io : même démonstration qu'aux questions 1-2-a et 1-2-b, avec Jupiter comme astre central."

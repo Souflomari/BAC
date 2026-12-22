@@ -81,7 +81,7 @@ exercises:
           L'équation différentielle de la question 1 a la forme $\frac{di}{dt} + \frac{1}{\tau}\,i = \frac{E}{L}$, avec la constante de temps $\tau = \frac{L}{R+r}$ : c'est le coefficient de $i$ qui la porte. Or la tangente $(T)$ à l'origine coupe l'asymptote horizontale $i = I_{max}$ exactement à l'abscisse $t = \tau$ (propriété de la pente initiale). L'énoncé indique que $(T)$ coupe le palier à $t = 0{,}01\ \text{s}$ : on lit donc $\tau = 0{,}01\ \text{s}$ directement, puis on remonte à $L = \tau\,(R+r)$, avec $R = 90\ \Omega$ (donnée) et $r = 10\ \Omega$ (question 2).
         steps:
           - math: '\tau = \dfrac{L}{R+r}'
-            note: "La constante de temps est le coefficient de i dans l'équation différentielle (forme di/dt + i/τ = E/L)."
+            note: "La constante de temps est l'inverse du coefficient de i dans l'équation différentielle (forme di/dt + i/τ = E/L)."
           - math: '\tau = 0{,}01\ \text{s}'
             note: "La tangente (T) à l'origine coupe l'asymptote i = I_max à t = 0,01 s."
           - math: 'L = \tau\,(R+r) = 0{,}01 \times (90 + 10)'
