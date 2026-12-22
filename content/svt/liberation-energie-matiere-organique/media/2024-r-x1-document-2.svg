@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 766 474" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : la myofibrille dans deux états, chacun avec une vue de côté et une coupe transversale. État 1, en absence des ions calcium : le filament d’actine porte la tropomyosine, enroulée, et des grains de troponine ; en coupe, la tropomyosine est placée devant le site de fixation de la tête de myosine ; les têtes de myosine, chacune avec ADP et Pi, ne touchent pas l’actine. État 2, en présence des ions calcium : un ion calcium sur chaque troponine ; en coupe, une flèche de translation déplace la tropomyosine et la troponine, et la tête de myosine touche l’actine ; en vue de côté, les têtes de myosine sont inclinées et attachées à l’actine, ADP et Pi s’en détachent, et une flèche marquée glissement montre le déplacement de l’actine et de la pièce en angle à laquelle elle est fixée depuis leur position de départ en tirets.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 782 474" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : la myofibrille dans deux états, chacun avec une vue de côté et une coupe transversale. État 1, en absence des ions calcium : le filament d’actine porte la tropomyosine, enroulée, et des grains de troponine ; en coupe, la tropomyosine est placée devant le site de fixation de la tête de myosine ; les têtes de myosine, chacune avec ADP et Pi, ne touchent pas l’actine. État 2, en présence des ions calcium : un ion calcium sur chaque troponine ; en coupe, une flèche de translation déplace la tropomyosine et la troponine, et la tête de myosine touche l’actine ; en vue de côté, les têtes de myosine sont inclinées et attachées à l’actine, ADP et Pi s’en détachent, et une flèche marquée glissement montre le déplacement de l’actine et de la pièce en angle à laquelle elle est fixée depuis leur position de départ en tirets.">
   <!--
     Sujet de SVT 2024, session de rattrapage, filière SVT (RS 32F), exercice 1, document 2, page 2.
     Vue de côté et coupes posées d’après la page rendue ; dégradés du sujet rendus par un gris uni.
   -->
   <defs><pattern id="r24x1d2-damier" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="var(--figure-ink)"/><rect x="2" y="2" width="2" height="2" fill="var(--figure-ink)"/></pattern></defs>
-  <rect x="4" y="6" width="758" height="438" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="4" y="6" width="774" height="438" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <rect x="21.5" y="11.5" width="694.6" height="25.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
   <text x="368.8" y="29.4" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Etat 1 : En absence des ions Ca<tspan dy="-4.5" font-size="10.4">2+</tspan></text>
   <rect x="21.5" y="230.5" width="694.6" height="27.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
@@ -200,5 +200,5 @@
   <path d="M668.7 367.1L653.2 367.1" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M645.2 367.1L654.2 362.9L654.2 371.3z" fill="var(--figure-ink)" stroke-linejoin="round"/>
   <text x="676.5" y="340.4" fill="var(--figure-ink)" font-size="13" font-weight="600">Glissement</text>
-  <text x="383" y="465" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+  <text x="391" y="465" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
 </svg>
