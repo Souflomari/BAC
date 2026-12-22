@@ -478,7 +478,7 @@ function rStrFloat(v) { return String(Math.round(v * 1000) / 1000).replace(".", 
  * au niveau supérieur, alors on met la formule dans un groupe `{…}`. Les formules longues (plus de 40 caractères) restent coupables.
  */
 const insecable = (v, cle) => {
-  if (typeof v === "string") return cle === "tex" ? v : v.replace(/\$([^$]{1,40})\$/g, (_, f) => `\${${f}}$`);
+  if (typeof v === "string") return cle === "tex" ? v : v.replace(/\$([^$]+)\$/g, (tout, f) => (f.length > 40 ? tout : `\${${f}}$`));
   if (Array.isArray(v)) return v.map((x) => insecable(x, cle));
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, insecable(x, k)]));
   return v;

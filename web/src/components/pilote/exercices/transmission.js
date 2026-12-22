@@ -169,6 +169,7 @@ export const EXERCICES = [
         correction: [
           { t: "Le partenaire est homozygote récessif : il ne masque aucun allèle de l’individu testé." },
           { t: hetero ? `Les descendants ${g.r} montrent que l’individu testé donne ${g.rec} : il est ${par(g)}, et il donne ½ ${g.dom}/ et ½ ${g.rec}/.` : `Aucun descendant ${g.r} : l’individu testé ne donne que ${g.dom}, il est ${g.dom}//${g.dom}.`, r: "Les proportions d’un test-cross sont celles des gamètes du parent testé." },
+          { t: `Si l’individu testé était ${par(g)}, la moitié des descendants serait récessive : ½ × ${f0(N2)} = ${f0(N2 / 2)} descendants ${g.r}, en moyenne.` },
         ],
       };
     },
@@ -182,7 +183,7 @@ export const EXERCICES = [
     capacites: CAP(1),
     erreurs: ["un rapport 2:1 pris pour une erreur d’expérience", "compter sur 4 cases", "oublier la case barrée", "[A] = A//A ou A//a", "½ du test-cross"],
     gen(h) {
-      const L = h.pick(LETAUX), g = L.g, N = 3 * alea(h, 30, 200), Nq = N + 3 * alea(h, 10, 40);
+      const L = h.pick(LETAUX), g = L.g, N = 3 * alea(h, 85, 200) /* au-dessous, le hasard autour de 3 pour 1 resterait défendable */, Nq = N + 3 * alea(h, 10, 40);
       const E = echiquier({ genes: [{ dom: g.dom, rec: g.rec }], cols: egaux([[g.dom], [g.rec]]), rows: egaux([[g.dom], [g.rec]]), mode: "un", letal: [0] });
       const cD = E.classes[0], cR = E.classes[1];
       const obs = observe(h, [cD.n / E.N, cR.n / E.N], N);
@@ -324,7 +325,7 @@ export const EXERCICES = [
         correction: [
           { t: mod === "indep" ? "Quatre classes proches de 25 % : le test-cross montre quatre gamètes égaux, les gènes sont indépendants." : mod === "absolu" ? "Deux classes seulement, proches de 50 % : aucun recombiné, les gènes sont liés sans crossing-over." : `Deux grandes classes et deux petites : les gènes sont liés, et les petites classes sont recombinées.`, r: "Les proportions d’un test-cross sont celles des gamètes du parent testé." },
           mod === "relatif" ? { tex: `d = \\dfrac{${tx(obs[1])} + ${tx(obs[2])}}{${tx(N)}} \\times 100 ${Math.abs(dObs - Math.round(dObs * 100) / 100) < 1e-9 ? "=" : "\\approx"} ${f2(dObs).replace(",", "{,}")}\\ \\text{cM}`, r: "On divise les recombinés par tous les descendants." } : { t: `Attendu : ${att.filter((x) => x > 0).map((x) => `${f2(x)} %`).join(", ")} ; les comptes réels s’écartent un peu de ces valeurs.` },
-          ...(mod === "relatif" ? [] : [{ t: `Phénotypes différents de ceux des lignées pures : ${f0(rec7)} sur ${f0(N)}, soit ${f2(dObs)} %.` }]),
+          { t: `Phénotypes différents de ceux des lignées pures : ${f0(rec7)} sur ${f0(N)}, soit ${f2(dObs)} %.${mod === "relatif" ? " Ce pourcentage de recombinés est la distance d entre les deux gènes, en cM." : ""}` },
         ],
       };
     },
@@ -573,7 +574,7 @@ export const EXERCICES = [
       const lignes = [
         { t: `La F₁ est homogène, ${K(0)} : ${a.dom} et ${b.dom} sont dominants, les parents sont de lignée pure.`, ok: true },
         { t: `La F₁ est homogène, ${K(0)} : d’après la 1ère loi de Mendel, les deux gènes se transmettent indépendamment.`, fb: "Tu as récité une loi, et ce n’est pas celle-là : la 1ère loi dit que deux lignées pures donnent une F₁ homogène. L’indépendance de deux gènes se vérifie au test-cross ; de F₁, on tire la dominance et la pureté des parents.", erreur: "réciter au lieu d’exploiter" },
-        { t: `La F₁ est homogène, ${K(0)} : elle donne quatre gamètes à ¼, et l’échiquier du test-cross a quatre cases.`, fb: "Tu écris l’échiquier avant d’avoir déduit la dominance et la liaison. Les gamètes dépendent de ce que les résultats montrent.", erreur: "échiquier avant la déduction" },
+        { t: `La F₁ est homogène, ${K(0)} : cela prouve qu’elle donne quatre gamètes à ¼, un pour chaque combinaison d’allèles.`, fb: "Tu as tiré les gamètes d’une F₁ homogène. Elle prouve la dominance et la pureté des parents ; la part de chaque gamète dépend de la liaison, que le test-cross montrera.", erreur: "échiquier avant la déduction" },
       ];
       const l2 = [
         { t: mod === "indep" ? `Déduire : ${resumé}, les gènes sont indépendants, F₁ est ${par(a)} ${par(b)}.` : `Déduire : ${resumé}, les gènes sont liés avec crossing-over, ${f0(obs[1] + obs[2])} recombinés sur ${f0(N)}.`, ok: true },

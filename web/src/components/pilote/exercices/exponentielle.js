@@ -161,7 +161,7 @@ export const EXERCICES = [
           { tex: `e^{${k}\\ln ${a}} = e^{\\ln(${a}^{${k}})} = ${a}^{${k}}`, r: "$k\\ln a = \\ln(a^k)$, puis exp défait ln." },
           { tex: `\\ln\\left(e^{${k}}\\right) = ${k}`, r: "ln défait exp, pour tout réel." },
           { tex: `e^{-\\ln ${a}} = \\dfrac{1}{e^{\\ln ${a}}} = \\dfrac{1}{${a}}`, r: `Ici $${a} > 0$, donc $e^{\\ln ${a}} = ${a}$.` },
-          { t: `$e^{\\ln x} = x$ exige $x > 0$. Or $-${a} \\le 0$ : $\\ln(-${a})$ n’existe pas, donc $e^{\\ln(-${a})}$ n’existe pas.` },
+          { t: "Pour $x > 0$, $e^{\\ln x} = x$. Pour $x \\le 0$, $\\ln x$ n’existe pas, et $e^{\\ln x}$ non plus. Les réels cherchés sont donc les $x > 0$." },
         ],
       };
     },
