@@ -1,0 +1,139 @@
+# Annales de SVT, filière SVT. Sujet et corrigé : docs/sujets/svt/meiose-fecondation-brassages.md.
+# L'énoncé et `corrige_officiel` sont mot pour mot ; `reasoning` et `note_maison` sont de nous.
+# Dans les échiquiers, des espaces insécables tiennent chaque génotype sur une ligne (360 px).
+notion: svt/transmission-caracteres
+
+entries:
+  - id: bk-2024-n-x3
+    title: "Pattes et cornes chez les bovins"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3 — Deux caractères héréditaires chez les bovins"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière SVT, code NS 32F, page 5 sur 6 (https://www.alloschool.com/element/145877) ;
+        corrigé NR 32F, pages 3 et 4 sur 5 (https://www.alloschool.com/element/145878). Barème : 1 + 0,75 + 1,25 = 3.
+        Les guillemets de « Dexter » (premier croisement) sont imprimés avec deux signes diacritiques ; rendus par des
+        guillemets. Les cases barrées d'une croix sur le corrigé sont rayées ici.
+    intro: |-
+      Dans le cadre de l'étude de la transmission de deux caractères héréditaires non liés au sexe chez les bovins : la longueur des pattes et la présence ou l'absence des cornes, on propose les résultats des deux croisements suivants :
+
+      **Premier croisement :** Les animaux de race Dexter se caractérisent par des pattes courtes, alors que les animaux de la race Kerry ont des pattes de longueur normale. Le croisement réalisé entre des individus de la même race "Dexter" a donné une génération composée de :
+
+      - 2/3 d'individus de la race Dexter (animaux avec des pattes courtes) ;
+      - 1/3 d'individus de la race Kerry (animaux avec des pattes normales).
+    questions:
+      - id: "1"
+        stem: |-
+          **1.** En vous basant sur ces résultats, **déterminez** le mode de transmission du caractère étudié, puis **donnez** l'interprétation chromosomique de ce croisement en établissant l'échiquier de croisement. **(1 pt)**
+
+          *NB : Utilisez les symboles* **D** *et* **d** *pour les allèles du gène responsable de la longueur des pattes.*
+        corrige_officiel: |-
+          **Mode de transmission du caractère : (0,5pt)**
+
+          - Les individus Dexter sont hétérozygotes : l'allèle responsable des pattes courtes est dominant noté **D**, et l'allèle responsable des pattes de longueur normale est récessif noté **d**.
+          - Les proportions obtenues (2/3 et 1/3) indiquent qu'il s'agit d'un gène létal.
+
+          **Interprétation chromosomique : (0,5pt)**
+
+          | Parents | P | P |
+          |---|:-:|:-:|
+          | Phénotypes | [D] | [D] |
+          | Génotypes | D//d | D//d |
+          | Gamètes | ½ D/ et ½ d/ | ½ D/ et ½ d/ |
+
+          Echiquier de croisement :
+
+          | | ½ D/ | ½ d/ |
+          |:-:|:-:|:-:|
+          | ½ D/ | ~~D//D [D] ¼~~ | D//d [D] ¼ |
+          | ½ d/ | D//d [D] ¼ | d//d [d] ¼ |
+
+          La présence du gène létal entraine la mort des individus homozygotes D//D d'où les proportions 2/3 [D] et 1/3 [d].
+        reasoning: |-
+          **Qui est dominant ?** Deux Dexter (pattes courtes) ont des petits aux pattes normales. Les parents portaient donc l'allèle « normal » sans le montrer. Il est **récessif**, et les parents sont **hétérozygotes** : D//d.
+
+          **Pourquoi « létal » ?** Entre deux hétérozygotes, on attend 3/4 et 1/4. Ici on lit **2/3 et 1/3**. Dès que tu vois 2/3 et 1/3, pense **gène létal** : une des quatre cases a disparu.
+
+          **Quelle case ?** Celle de D//D. Si les D//D vivaient, on aurait 3/4 de pattes courtes. Ces embryons meurent.
+
+          **Le calcul.** Il reste trois cases sur quatre : deux D//d et une d//d. Les proportions se comptent sur 3, pas sur 4 : 2/3 [D] et 1/3 [d]. C'est bien le résultat donné.
+
+          Dans l'échiquier, raye la case D//D et écris pourquoi.
+      - id: "2"
+        stem: |-
+          **Deuxième croisement :** réalisé entre des individus avec cornes et d'autres sans cornes. Ce croisement a donné une génération F₁ constituée d'individus sans cornes.
+
+          **2.** En exploitant les résultats de ce 2ème croisement, **déterminez** le mode de transmission du caractère étudié, puis **donnez** le génotype des individus sans cornes obtenus dans la génération F₁. **(0,75 pt)**
+
+          *NB : Utilisez les symboles* **R et r** *pour les allèles du gène responsable de la présence ou de l'absence des cornes.*
+        corrige_officiel: |-
+          **Mode de transmission du caractère : (0,5pt)**
+
+          - Monohybridisme.
+          - F₁ homogène, selon la 1ère loi de Mendel, les parents sont de race pure.
+          - L'allèle responsable de l'absence des cornes est dominant (**R**), et l'allèle responsable de la présence des cornes est récessif (**r**).
+
+          Le génotype des individus sans cornes (F1) : R//r **(0,25pt)**
+        reasoning: |-
+          Trois constats, dans l'ordre.
+
+          - On suit **un seul** caractère : c'est un monohybridisme.
+          - Toute la F₁ se ressemble : elle est homogène. D'après la 1ère loi de Mendel, les parents sont de **race pure**.
+          - La F₁ est **sans cornes**. Le caractère qui apparaît en F₁ est le dominant : « sans cornes » est dominant (R), « avec cornes » est récessif (r).
+
+          Le génotype suit : un parent R//R donne R, l'autre parent r//r donne r. La F₁ est **R//r**.
+
+          **Le piège :** croire que l'allèle dominant est celui qui « fait pousser » quelque chose. Ici, c'est l'**absence** de cornes qui domine. Seule la F₁ décide.
+      - id: "3"
+        stem: |-
+          **Troisième croisement** : réalisé entre les hybrides de F₁ sans cornes et ayant des pattes courtes (race Dexter).
+
+          **3.** En considérant que les deux gènes sont indépendants, et en vous aidant d'un échiquier de croisement, **donnez** l'interprétation chromosomique du troisième croisement **en déterminant** les proportions attendues des gamètes et des différents phénotypes. **(1,25 pts)**
+        corrige_officiel: |-
+          **Interprétation chromosomique :**
+
+          Les deux gènes sont considérés non liés.
+
+          | Parents | F₁ | F₁ |
+          |---|:-:|:-:|
+          | Phénotypes | [R, D] | [R, D] |
+          | Génotypes **(0,25pt)** | R//r D//d | R//r D//d |
+          | Gamètes **(0,25pt)** | ¼ R/ D/ ; ¼ r/ d/ ; ¼ R/ d/ ; ¼ r/ D/ | ¼ R/ D/ ; ¼ r/ d/ ; ¼ R/ d/ ; ¼ r/ D/ |
+
+          **Echiquier de croisement : (0.5 pt)**
+
+          | Gamètes de F₁ | ¼ R/ D/ | ¼ r/ d/ | ¼ R/ d/ | ¼ r/ D/ |
+          |:-:|:-:|:-:|:-:|:-:|
+          | ¼ R/ D/ | ~~R//R D//D [R, D]~~ | R//r D//d [R, D] | R//R D//d [R, D] | ~~R//r D//D [R, D]~~ |
+          | ¼ r/ d/ | R//r D//d [R, D] | r//r d//d [r, d] | R//r d//d [R, d] | r//r D//d [r, D] |
+          | ¼ R/ d/ | R//R D//d [R, D] | R//r d//d [R, d] | R//R d//d [R, d] | R//r D//d [R, D] |
+          | ¼ r/ D/ | ~~R//r D//D [R, D]~~ | r//r D//d [r, D] | R//r D//d [R, D] | ~~r//r D//D [r, D]~~ |
+
+          Après élimination des individus homozygotes D//D on obtient :
+
+          → 6/12 [R, D] ; 2/12 [r, D] ; 3/12 [R, d] ; 1/12 [r, d] **(0,25pt)**
+        reasoning: |-
+          **Les génotypes.** « Sans cornes », hybride : R//r. « Pattes courtes » : forcément D//d, car les D//D meurent (question 1). Les deux parents sont donc R//r D//d.
+
+          **Les gamètes.** Les gènes sont indépendants. Chaque parent fait quatre sortes de gamètes, en proportions égales : ¼ chacune.
+
+          **L'échiquier.** 4 × 4 = 16 cases. Raye toutes celles qui contiennent D//D. Il y en a 4 : là où les **deux** gamètes portent D.
+
+          **Le comptage.** Il reste 16 − 4 = **12** cases. Compte chaque phénotype sur ces 12 :
+
+          | Phénotype | Cases |
+          |---|:-:|
+          | [R, D] sans cornes, pattes courtes | 6/12 |
+          | [R, d] sans cornes, pattes normales | 3/12 |
+          | [r, D] avec cornes, pattes courtes | 2/12 |
+          | [r, d] avec cornes, pattes normales | 1/12 |
+
+          **Vérifie.** 6 + 3 + 2 + 1 = 12. Autre contrôle : les pattes courtes font 8/12, soit 2/3, comme à la question 1.
+
+          **Le piège :** répondre 9/16, 3/16, 3/16, 1/16 par habitude. Le gène létal change le total.

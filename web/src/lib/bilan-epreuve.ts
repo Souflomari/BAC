@@ -17,17 +17,37 @@ export function numeroImprime(stem: string): string | null {
 }
 
 /** Le texte du lien vers une question : son numéro imprimé, sinon son rang dans l'exercice. */
-export function nomDeQuestion(stem: string, rang: number): string {
-  const n = numeroImprime(stem);
+export function nomDeQuestion(stem: string, rang: number, id?: string): string {
+  // Un identifiant qui n'est pas « q1 », « q2 »… EST le numéro imprimé (« 2-a », « III-4 » : les sujets de SVT).
+  const n = id && !/^q/.test(id) ? id : numeroImprime(stem);
   return n ? `question ${n}` : rang === 0 ? "1re question" : `${rang + 1}e question`;
 }
 
-export interface MorceauEpreuve {
-  numero: number | null;
+/** Où retravailler une question : un chapitre du site, ou une leçon qui n'a pas encore de chapitre (`notionSlug` nul). */
+export interface RefChapitre {
   subject: string;
-  notionSlug: string;
+  notionSlug: string | null;
   notionTitle: string;
-  questions: { id: string; stem: string }[];
+  lecons?: { cle: string; titre: string }[];
+}
+
+export interface MorceauEpreuve extends RefChapitre {
+  /** 0 : la partie I d'un sujet de SVT (restitution des connaissances). */
+  numero: number | null;
+  /** `chapitre` : celui de la question, quand il n'est pas celui du morceau. */
+  questions: { id: string; stem: string; chapitre?: RefChapitre }[];
+}
+
+export const cleChapitre = (c: RefChapitre) => `${c.subject}/${c.notionSlug ?? c.lecons?.[0]?.cle ?? c.notionTitle}`;
+
+/** Les chapitres d'un morceau, chacun une fois, dans l'ordre de ses questions. */
+export function chapitresDuMorceau(exo: MorceauEpreuve): RefChapitre[] {
+  const vus = new Map<string, RefChapitre>();
+  for (const q of exo.questions) {
+    const c = q.chapitre ?? exo;
+    if (!vus.has(cleChapitre(c))) vus.set(cleChapitre(c), c);
+  }
+  return [...vus.values()];
 }
 
 export interface QuestionAReprendre {
@@ -38,10 +58,7 @@ export interface QuestionAReprendre {
   verdict: "partiel" | "faux";
 }
 
-export interface ChapitreAReprendre {
-  subject: string;
-  notionSlug: string;
-  notionTitle: string;
+export interface ChapitreAReprendre extends RefChapitre {
   perdus: number;
   questions: QuestionAReprendre[];
 }
@@ -64,15 +81,16 @@ export function chapitresAReprendre(
       const cle = `${i}:${q.id}`;
       const verdict = verdicts[cle];
       if (verdict !== "partiel" && verdict !== "faux") return;
-      const slug = `${exo.subject}/${exo.notionSlug}`;
+      const { subject, notionSlug, notionTitle, lecons }: RefChapitre = q.chapitre ?? exo;
+      const slug = cleChapitre(q.chapitre ?? exo);
       let c = parChapitre.get(slug);
       if (!c) {
-        c = { subject: exo.subject, notionSlug: exo.notionSlug, notionTitle: exo.notionTitle, perdus: 0, questions: [] };
+        c = { subject, notionSlug, notionTitle, lecons, perdus: 0, questions: [] };
         parChapitre.set(slug, c);
       }
       const pts = bareme.get(cle) ?? 0;
       c.perdus += verdict === "faux" ? pts : pts / 2;
-      c.questions.push({ cle, ancre: ancreQuestion(i, q.id), numero: exo.numero, nom: nomDeQuestion(q.stem, rang), verdict });
+      c.questions.push({ cle, ancre: ancreQuestion(i, q.id), numero: exo.numero, nom: nomDeQuestion(q.stem, rang, q.id), verdict });
     });
   });
   // À égalité de points, l'ordre du sujet (le tri est stable).

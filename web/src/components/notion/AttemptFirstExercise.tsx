@@ -33,6 +33,7 @@ import remarkFrenchTypography from "@/lib/remarkFrenchTypography";
 import rehypeKatexHtml from "@/lib/rehypeKatexHtml";
 import rehypeDirectionRtl from "@/lib/rehypeDirectionRtl";
 import { KatexSpan } from "./KatexSpan";
+import { CorrigeOfficiel, LISTES_VISIBLES } from "./CorrigeOfficiel";
 import type { NotionExercise, ExerciseQuestion, DerivationStep } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { echappeBloc } from "@/lib/markdownEnLigne";
@@ -127,6 +128,7 @@ function Question({
   part,
   stem,
   reasoning,
+  corrigeOfficiel,
   steps,
   qid,
   exerciseId,
@@ -137,6 +139,7 @@ function Question({
   part?: string;
   stem: string;
   reasoning: string;
+  corrigeOfficiel?: string;
   steps?: DerivationStep[];
   qid: string;
   exerciseId: string;
@@ -224,10 +227,11 @@ function Question({
                 aria-live="polite"
                 aria-label="Raisonnement expert"
               >
+                <CorrigeOfficiel md={corrigeOfficiel} figures={figures} Md={MdBlock} />
                 <p className="mb-2 text-caption font-medium uppercase tracking-eyebrow text-accent">
-                  Raisonnement expert
+                  {corrigeOfficiel ? "L’explication, écrite par nous" : "Raisonnement expert"}
                 </p>
-                <MdBlock>{reasoning}</MdBlock>
+                <EnonceAvecFigures md={reasoning} figures={figures} Md={MdBlock} className={corrigeOfficiel ? LISTES_VISIBLES : undefined} />
                 {/* Multi-step algebra renders as a stepped Derivation (template
                     v2 display-math rule) — the student paces the transformations. */}
                 {steps && <Derivation id={`${qid}-steps`} steps={steps} bare />}
@@ -279,6 +283,7 @@ export function AttemptFirstQuestions({
           part={q.part}
           stem={q.stem}
           reasoning={q.reasoning}
+          corrigeOfficiel={q.corrigeOfficiel}
           steps={q.steps}
           figures={figures}
           onRevele={apresTentatives ? onRevele : undefined}

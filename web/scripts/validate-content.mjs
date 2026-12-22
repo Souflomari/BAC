@@ -827,6 +827,23 @@ for (const dir of dirs) {
           const qid = typeof q?.id === "string" ? q.id : "?";
           katexField("bank.yaml", `${eId}.${qid}.stem`, q?.stem);
           katexField("bank.yaml", `${eId}.${qid}.reasoning`, q?.reasoning);
+          katexField("bank.yaml", `${eId}.${qid}.corrige_officiel`, q?.corrige_officiel);
+          if (q?.points !== undefined && !(typeof q.points === "number" && q.points > 0)) {
+            console.error(`  ✗ ${dir}/bank.yaml: ${eId}.${qid} points="${q.points}" n'est pas un nombre de points`);
+            dirFail++;
+          }
+          // `revoir` envoie l'élève quelque part : une notion qui existe, ou une leçon proposée.
+          if (q?.revoir !== undefined) {
+            const [tete, cle] = String(q.revoir).split("/");
+            const racine = dir.replace(/[/\\][^/\\]+[/\\][^/\\]+[/\\]*$/, "");
+            const existe = tete === "pilote"
+              ? fs.readFileSync(new URL("../src/lib/pilotes.ts", import.meta.url), "utf8").includes(`cle: "${cle}"`)
+              : fs.existsSync(path.join(racine, tete, cle ?? "?", "lesson.md"));
+            if (!existe) {
+              console.error(`  ✗ ${dir}/bank.yaml: ${eId}.${qid} revoir="${q.revoir}" ne nomme ni une notion ni une leçon proposée`);
+              dirFail++;
+            }
+          }
           if (typeof q?.reasoning !== "string" || !q.reasoning.trim().length) {
             missingReasoning.push(`${eId}.${qid}`);
           }

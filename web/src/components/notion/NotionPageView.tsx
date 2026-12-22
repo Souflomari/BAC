@@ -152,7 +152,7 @@ export function NotionPageView({
     itemsData,
     checkpoints,
     exercises,
-    bank,
+    bank: banque,
     derivations,
     mediaSvgs,
     motionSvgs,
@@ -219,6 +219,9 @@ export function NotionPageView({
   const realChapterCountClamped = Math.max(1, realChapters);
   // A non-null bank (bank.yaml present, even with zero entries) gets the
   // trailing chapter — its honest empty state IS a real render (BANK-SPEC §1).
+  // Une partie d'épreuve qui traverse plusieurs chapitres (`examen_seul`) n'a sa place que dans l'épreuve.
+  const entrees = banque?.entries.filter((e) => !e.examenSeul) ?? [];
+  const bank = banque && (entrees.length > 0 || banque.entries.length === 0) ? { ...banque, entries: entrees } : null;
   const hasBank = bank !== null;
   const trailingChapterIndex = realChapterCountClamped; // 0-based: after the last real chapter
   const totalChapters = realChapterCountClamped + (hasBank ? 1 : 0);

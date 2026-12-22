@@ -269,6 +269,12 @@ export interface ExerciseQuestion {
   reasoning: string;
   /** Optional stepped derivation rendered (Derivation, bare) after `reasoning`. */
   steps?: DerivationStep[];
+  /** Banque : `corrige_officiel` — les éléments de réponse du ministère, montrés avant `reasoning` et nommés comme tels. */
+  corrigeOfficiel?: string;
+  /** Banque : `points` — les points de la question quand son énoncé ne les imprime pas (ils viennent du corrigé officiel). */
+  points?: number;
+  /** Banque : `revoir` — « svt/<notion> » ou « pilote/<cle> », quand la question ne relève pas de la notion qui l'héberge. */
+  revoir?: string;
 }
 
 export interface DerivationStep {
@@ -390,6 +396,8 @@ export interface NotionBankEntry {
    * rendue avec la correction, et dans la banque après la tentative.
    */
   noteMaison?: string;
+  /** `examen_seul` — une partie qui traverse plusieurs chapitres (restitution de SVT) : dans l'épreuve, pas dans « S'entraîner ». */
+  examenSeul?: boolean;
   questions: ExerciseQuestion[];
 }
 
@@ -758,7 +766,8 @@ export function loadNotion(id: string): NotionContent | null {
           duration_min?: number;
           intro?: string;
           note_maison?: string;
-          questions?: Array<{ id?: string; part?: string; stem?: string; reasoning?: string }>;
+          examen_seul?: boolean;
+          questions?: Array<{ id?: string; part?: string; stem?: string; reasoning?: string; corrige_officiel?: string; points?: number; revoir?: string }>;
         }>;
       } | null;
       if (parsed && Array.isArray(parsed.entries)) {
@@ -779,11 +788,12 @@ export function loadNotion(id: string): NotionContent | null {
                   }
                 }
               }
-              questions.push({ id: q.id, part: q.part, partOfficiel: (q as { part_officiel?: boolean }).part_officiel === true, stem: q.stem, reasoning: q.reasoning, steps: steps.length > 0 ? steps : undefined });
+              questions.push({ id: q.id, part: q.part, partOfficiel: (q as { part_officiel?: boolean }).part_officiel === true, stem: q.stem, reasoning: q.reasoning, steps: steps.length > 0 ? steps : undefined, corrigeOfficiel: q.corrige_officiel, points: q.points, revoir: q.revoir });
             }
           }
           if (questions.length === 0) continue;
           entries.push({
+            examenSeul: e.examen_seul === true || undefined,
             id: e.id,
             title: frenchTypography(typeof e.title === "string" ? e.title : e.id),
             source: {

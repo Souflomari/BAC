@@ -1,0 +1,146 @@
+# Annales de SVT, filière SVT. Sujet et corrigé : docs/sujets/svt/epreuve-2024-normale-filiere-svt.md.
+# L'énoncé et `corrige_officiel` sont mot pour mot ; `reasoning` et `note_maison` sont de nous.
+notion: svt/moyens-de-defense
+
+entries:
+  - id: bk-2024-n-x4
+    title: "Les anticorps contre la toxine des streptocoques"
+    source:
+      year: 2024
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4 — Streptolysine O et anticorps ASLO"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session normale, filière SVT, code NS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/145877) ; corrigé NR 32F, pages 4 et 5 sur 5
+        (https://www.alloschool.com/element/145878). Barème : 1 + 1 + 0,75 + 1,25 = 4. Coquille gardée sur le document 1 :
+        « pendant15min ». Document 4 posé aux coordonnées vectorielles du PDF ; les valeurs entre deux nombres imprimés
+        sont approchées. Souris et seringues du document 3 : dessins à notre main. Aucun détail de points n'est imprimé
+        pour 3.a ni pour 3.b.
+    intro: |-
+      Dans le cadre de l'étude de certains aspects de la réponse immunitaire spécifique, et pour comprendre l'utilisation de ces aspects par les laboratoires d'analyses médicales dans la détection d'une éventuelle infection par les bactéries chez les patients, on propose l'exploitation des données suivantes :
+
+      **Donnée 1** : Au sein de l'organisme, les bactéries streptocoques libèrent une toxine appelée la streptolysine O, qui induit la lyse des globules rouges, conduisant ainsi à la libération d'hémoglobine dans le plasma. Le système immunitaire réagit contre cette toxine par la libération des anticorps spécifiques appelés antistreptolysines O (ASLO).
+
+      Au sein d'un laboratoire d'analyses médicales, on prélève le sérum de deux sujets **A** et **B** auquel on ajoute des globules rouges normaux et de la streptolysine O. Le document 1 présente les résultats obtenus du test.
+
+      [[figure:2024-n-x4-document-1]]
+
+      **NB : La centrifugation est une technique de séparation des composants d'un mélange par rotation rapide, formant parfois des précipités.**
+
+      Le document 2 montre comment la streptolysine O induit la lyse des globules rouges (figure a) et comment les anticorps antistreptolysines O (ASLO) neutralisent cette toxine (figure b).
+
+      [[figure:2024-n-x4-document-2]]
+    note_maison: |-
+      Au laboratoire, des anticorps ASLO dans le sang disent que le corps **a rencontré** des streptocoques. Ils restent un certain temps après la guérison : l'infection peut être récente, pas forcément en cours. Au bac, réponds comme le corrigé : le sujet B est infecté.
+    questions:
+      - id: "1"
+        stem: |-
+          **1.** En vous basant sur les documents 1 et 2, **expliquez** les résultats du test chez le sujet A et chez le sujet B, puis **déduisez** lequel des sujets (A ou B) est infecté par les streptocoques. **(1pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          - **Sujet A** : le sérum ne contient pas les anticorps ASLO → fixation de la streptolysine O sur le récepteur membranaire du globule rouge → lyse du globule rouge → libération de l'hémoglobine → coloration rouge du liquide. **(0,25pt)**
+          - **Sujet B** : le sérum contient les anticorps ASLO → fixation des anticorps (ASLO) sur la toxine (antigène) → pas de fixation de la toxine sur le récepteur → globule rouge intact → pas de libération de l'hémoglobine → liquide incolore. **(0,25pt)**
+
+          **Déduction :**
+
+          Le sujet B : possède des anticorps antistreptolysine O (ASLO) , il est donc infecté par les streptocoques. **(0,5pt)**
+        reasoning: |-
+          Pars de ce que tu **vois**, et remonte à la cause avec le document 2.
+
+          **Sujet A : liquide rouge.** L'hémoglobine est sortie, donc les globules rouges ont éclaté. Donc la toxine s'est fixée sur leurs récepteurs (figure a). Donc rien ne l'a arrêtée : le sérum de A n'a **pas** d'anticorps ASLO.
+
+          **Sujet B : liquide incolore.** Les globules rouges sont intacts. Donc la toxine n'a pas pu se fixer : des anticorps ASLO l'ont prise avant (figure b). Le sérum de B **contient** des ASLO.
+
+          **Déduire.** On ne fabrique ces anticorps qu'après avoir rencontré la toxine des streptocoques. Le sujet infecté est donc **B**.
+
+          **Le piège :** choisir A parce que son tube est rouge et paraît « malade ». Dans ce test, on **ajoute** la toxine dans les deux tubes. Le rouge dit seulement que A n'est pas protégé.
+      - id: "2"
+        stem: |-
+          **Donnée 2 :** Afin de comprendre le mécanisme de la production des antistreptolysines O (ASLO), une série d'expériences a été réalisée. Des lymphocytes B et des lymphocytes T issus de souris normales ont été cultivés dans un milieu convenable, puis injectés à trois lots de souris irradiées (2, 3 et 4) de même lignée. Le document 3 présente les conditions expérimentales et les résultats obtenus. Le lot 1 est un lot témoin.
+
+          [[figure:2024-n-x4-document-3]]
+
+          **2.** En vous basant sur le document 3, **décrivez** les résultats de ces expériences, puis **déterminez** les conditions nécessaires pour la production des anticorps antistreptolysines O (ASLO). **(1pt)**
+        corrige_officiel: |-
+          **Description : (0,5pt)**
+
+          - Chez les souris du lot 1 (témoin), le liquide est incolore avec présence des globules rouges intacts.
+          - Chez les souris du lot 2 qui ont subi une injection des lymphocytes T seuls, le liquide rougi par l'hémoglobine, avec présence des globules rouges lysés.
+          - Chez les souris du lot 3 qui ont subi une injection des lymphocytes B seuls, le liquide rougi par l'hémoglobine, avec présence des globules rouges lysés.
+          - Chez les souris qui ont subi une injection combinée de LB et LT, le liquide est incolore avec présence des globules rouges intacts.
+
+          **Détermination des conditions de production des anticorps : (0,5pt)**
+
+          La production des anticorps nécessite :
+
+          - le contact avec l'antigène.
+          - la présence des LB et LT ensemble.
+        reasoning: |-
+          **Décrire** : un lot, une phrase. Dis ce que la souris a reçu, puis ce qu'on voit dans le tube.
+
+          | Lot | Lymphocytes présents | Liquide | Anticorps ASLO ? |
+          |:-:|---|---|:-:|
+          | 1 | T et B (les siens) | incolore | oui |
+          | 2 | T seuls | rouge | non |
+          | 3 | B seuls | rouge | non |
+          | 4 | T et B | incolore | oui |
+
+          La dernière colonne vient de la question 1 : liquide incolore = toxine neutralisée = anticorps présents.
+
+          **Déterminer les conditions.** Compare les lots deux à deux.
+
+          - Lots 2 et 4 : sans les **B**, pas d'anticorps.
+          - Lots 3 et 4 : sans les **T**, pas d'anticorps non plus.
+
+          Il faut donc les LB **et** les LT ensemble. C'est la **coopération cellulaire**.
+
+          **L'oubli fréquent :** la première condition, le contact avec l'antigène. Toutes les souris ont reçu des streptocoques. Sans eux, il n'y aurait pas eu de réponse.
+      - id: 3-a
+        stem: |-
+          A la fin de cette expérience, on réalise des prélèvements réguliers du sang de la rate des souris du lot 4, et on procède à l'énumération (comptage) des lymphocytes B, des plasmocytes, et au dosage des anticorps ASLO. Le document 4 présente les résultats obtenus.
+
+          [[figure:2024-n-x4-document-4]]
+
+          **3.** En vous basant sur le document 4 et les données précédentes et vos connaissances :
+
+          **a. Etablissez** la relation entre les variations du nombre de lymphocytes B, de plasmocytes et de la concentration des anticorps ASLO. **(0,75 pt)**
+        corrige_officiel: |-
+          **Mise en relation :** En présence des lymphocytes T, les lymphocytes B se multiplient et se différencient en plasmocytes qui sécrètent des anticorps.
+        reasoning: |-
+          Lis les courbes **dans l'ordre où elles montent**. Cet ordre raconte l'histoire.
+
+          1. **Les lymphocytes B** montent les premiers, avec un maximum vers le jour 7 : ils se **multiplient**.
+          2. **Les plasmocytes** montent ensuite, à partir du jour 8 environ, pendant que les LB diminuent. Des LB se **transforment** en plasmocytes : c'est la différenciation.
+          3. **Les anticorps ASLO** montent en dernier, à partir du jour 10 environ : les plasmocytes les **sécrètent**.
+
+          À la fin, les plasmocytes diminuent, et la concentration des anticorps diminue aussi.
+
+          La phrase à écrire : en présence des LT, les LB se multiplient, puis se différencient en plasmocytes, qui sécrètent les anticorps ASLO.
+
+          **Le piège :** décrire trois courbes séparément. La question demande la **relation** : relie-les par « donc » ou « puis ».
+      - id: 3-b
+        stem: |-
+          **b. Réalisez** un schéma de synthèse montrant comment les lymphocytes T et B interviennent dans la réaction immunitaire contre les bactéries streptocoques. **(1,25 pts)**.
+        corrige_officiel: |-
+          **Schéma de synthèse :**
+
+          [[figure:2024-n-x4-corrige-schema]]
+        reasoning: |-
+          Un schéma de synthèse se fait avec des **cadres** et des **flèches**. Place un événement par cadre, dans l'ordre :
+
+          1. les streptocoques sont là ;
+          2. ils sécrètent la streptolysine O : c'est l'**antigène** ;
+          3. les LT et les LB **coopèrent** (question 2) ;
+          4. les LB se différencient en **plasmocytes** (question 3.a) ;
+          5. les plasmocytes sécrètent les **anticorps** ASLO ;
+          6. l'anticorps se fixe sur l'antigène : c'est le **complexe immun**.
+
+          Termine par une flèche « neutralisation » qui revient du complexe immun vers la toxine. Elle montre à quoi sert toute la réponse.
+
+          **Pour vérifier ton schéma :** les mots LT, LB, plasmocytes, anticorps et complexe immun doivent tous y être.

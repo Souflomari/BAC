@@ -8,7 +8,7 @@
  * affichées (« Toutes »), préservant le crawl statique et les balayages
  * `dom-truth.mjs:4246-4385`. Une fois hydraté, si l'élève a choisi une filière
  * (`useFiliere`), le filtre se positionne automatiquement sur son flux d'examen
- * (PC → Physique-Chimie PC ; SVT → Maths PC / SVT ; SM-A/B → Maths SM) tout en
+ * (PC → Physique-Chimie PC ; SVT → SVT ; SM-A/B → Maths SM) tout en
  * gardant « Toutes » et les autres flux à un tap.
  *
  * Tous les boutons de filtre sont `disabled` jusqu'à l'hydratation (ADR 0032 /
@@ -30,6 +30,7 @@ export interface EpreuveResume {
   pts: number;
   nbExercices: number;
   nbParties: number;
+  restitution: boolean;
   dureeOfficielleMin: number;
   complete: boolean;
 }
@@ -45,7 +46,7 @@ export interface GroupeExamens {
 
 function fluxParDefaut(filiere: FiliereId | null): string {
   if (filiere === "sm-a" || filiere === "sm-b") return "SM";
-  if (filiere === "svt") return "SExp";
+  if (filiere === "svt") return "SVT";
   if (filiere === "pc") return "SPC";
   return "toutes";
 }
@@ -81,6 +82,7 @@ function LigneEpreuve({ ep }: { ep: EpreuveResume }) {
             <span data-epreuve-exos>
               {ep.nbExercices} exercice{ep.nbExercices > 1 ? "s" : ""}
               {ep.nbParties > ep.nbExercices && ` · ${ep.nbParties} parties`}
+              {ep.restitution && " et la partie I"}
             </span>{" "}
             ·{" "}
             <span data-epreuve-pts>
@@ -123,6 +125,13 @@ export function ListeExamens({
 
   const groupesVisibles =
     filtre === "toutes" ? groupes : groupes.filter((g) => g.id === filtre);
+
+  // Trois colonnes sur ordinateur : un groupe de plus se range sous la colonne la plus courte.
+  const colonnes: GroupeExamens[][] = groupesVisibles.slice(0, 3).map((g) => [g]);
+  for (const g of groupesVisibles.slice(3)) {
+    const longueur = (c: GroupeExamens[]) => c.reduce((n, x) => n + x.liste.length, 0);
+    colonnes.reduce((a, b) => (longueur(b) < longueur(a) ? b : a)).push(g);
+  }
 
   return (
     <div>
@@ -194,25 +203,29 @@ export function ListeExamens({
           groupesVisibles.length > 1 ? "bp-large:grid-cols-3" : "max-w-3xl"
         )}
       >
-        {groupesVisibles.map((g) => (
-          <section key={g.id} aria-label={g.libelleComplet} className="min-w-0">
-            <div className="border-b-2 border-accent pb-3">
-              <p className="font-mono text-caption uppercase tracking-eyebrow text-secondary">
-                {g.matiere}
-              </p>
-              <h2 className="mt-1 flex items-baseline justify-between gap-3 font-display text-h2 font-bold text-primary">
-                <span className="min-w-0">{g.filiere}</span>
-                <span className="shrink-0 font-mono text-caption font-semibold text-secondary tnum">
-                  {g.liste.length} épreuve{g.liste.length > 1 ? "s" : ""}
-                </span>
-              </h2>
-            </div>
-            <ul role="list">
-              {g.liste.map((ep) => (
-                <LigneEpreuve key={ep.id} ep={ep} />
-              ))}
-            </ul>
-          </section>
+        {colonnes.map((colonne) => (
+          <div key={colonne[0].id} className="min-w-0 space-y-12">
+            {colonne.map((g) => (
+              <section key={g.id} aria-label={g.libelleComplet} className="min-w-0">
+                <div className="border-b-2 border-accent pb-3">
+                  <p className="font-mono text-caption uppercase tracking-eyebrow text-secondary">
+                    {g.matiere}
+                  </p>
+                  <h2 className="mt-1 flex items-baseline justify-between gap-3 font-display text-h2 font-bold text-primary">
+                    <span className="min-w-0">{g.filiere}</span>
+                    <span className="shrink-0 font-mono text-caption font-semibold text-secondary tnum">
+                      {g.liste.length} épreuve{g.liste.length > 1 ? "s" : ""}
+                    </span>
+                  </h2>
+                </div>
+                <ul role="list">
+                  {g.liste.map((ep) => (
+                    <LigneEpreuve key={ep.id} ep={ep} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         ))}
       </div>
     </div>

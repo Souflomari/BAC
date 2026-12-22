@@ -37,7 +37,7 @@ export interface NotionPourPalette {
 export interface EpreuvePourPalette {
   id: string;
   titre: string;
-  /** "SM" | "SPC" | "SExp" — affiché à droite. */
+  /** "SM" | "SPC" | "SExp" | "SVT" — affiché à droite. */
   filiere: string;
   filiereLabel: string;
   year: number;

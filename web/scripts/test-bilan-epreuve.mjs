@@ -48,13 +48,13 @@ test("le numéro imprimé est lu, jamais inventé", () => {
 });
 
 test("sur les vraies épreuves : tout faux coûte exactement les points du sujet, et les ancres sont uniques", async () => {
-  const { ptsDepuisStem } = jiti(path.join(WEB, "src/lib/bareme.ts"));
+  const { ptsQuestion } = jiti(path.join(WEB, "src/lib/bareme.ts"));
   const epreuves = listEpreuves();
   assert.ok(epreuves.length > 30);
   for (const e of epreuves) {
     const ex = e.exercices.map((x) => ({ numero: null, subject: x.subject, notionSlug: x.notionSlug, notionTitle: x.notionTitle, questions: x.entry.questions }));
     const b = new Map(), v = {};
-    ex.forEach((x, i) => x.questions.forEach((q) => { b.set(`${i}:${q.id}`, ptsDepuisStem(q.stem) ?? 0); v[`${i}:${q.id}`] = "faux"; }));
+    ex.forEach((x, i) => x.questions.forEach((q) => { b.set(`${i}:${q.id}`, ptsQuestion(q) ?? 0); v[`${i}:${q.id}`] = "faux"; }));
     const r = chapitresAReprendre(ex, v, b);
     const total = [...b.values()].reduce((s, x) => s + x, 0);
     assert.ok(Math.abs(r.reduce((s, c) => s + c.perdus, 0) - total) < 1e-6, e.id);
