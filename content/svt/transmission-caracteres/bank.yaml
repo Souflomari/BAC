@@ -137,3 +137,140 @@ entries:
           **Vérifie.** 6 + 3 + 2 + 1 = 12. Autre contrôle : les pattes courtes font 8/12, soit 2/3, comme à la question 1.
 
           **Le piège :** répondre 9/16, 3/16, 3/16, 1/16 par habitude. Le gène létal change le total.
+
+  # 2024, session de rattrapage. Transcription : docs/sujets/svt/meiose-fecondation-brassages.md. Gènes liés : le corrigé
+  # imprime une fraction à double trait ; elle est composée ici en KaTeX (barre de fraction et trait supérieur).
+  - id: bk-2024-r-x3
+    title: "Couleur et forme du pelage chez les souris"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière SVT, code RS 32F, page 5 sur 6
+        (https://www.alloschool.com/element/145879) ; corrigé RR 32F, pages 3 et 4 sur 4
+        (https://www.alloschool.com/element/145880). Barème : 1 + 1 + 1 = 3. Le tableau de résultats (2 x 2 cases) est
+        servi en liste ; point décimal du sujet gardé. Dans la dernière case de l'échiquier, le corrigé imprime [g, l]
+        avec un l droit : gardé.
+    intro: |-
+      Dans le cadre de l'étude de la transmission de certains caractères héréditaires non liés au sexe chez les souris, on propose les croisements suivants :
+
+      **Premier croisement :** Entre des souris à pelage gris et lisse et des souris à pelage blanc et crépu, ce croisement a donné une génération **F₁** composée de souris à pelage gris et lisse.
+    questions:
+      - id: "1"
+        revoir: pilote/transmission
+        stem: |-
+          **1.** En vous basant sur les résultats de ce croisement, **Déterminez** le mode de transmission de ces deux caractères, puis **donnez** les génotypes possibles des individus de la génération **F₁**. **(1pt)**
+
+          **NB : Utilisez les symboles suivants** ***: G et g pour les allèles du gène responsable de la couleur du pelage.***
+
+          ***L et ℓ pour les allèles du gène responsable de la forme du pelage.***
+        corrige_officiel: |-
+          **Mode de transmission des deux caractères : (0,5pt)**
+
+          - F₁ homogène → Les parents sont de races pures selon la 1ère loi de Mendel.
+          - L'allèle responsable du pelage gris (G) est dominant par rapport à celui responsable du pelage blanc (g) récessif.
+          - L'allèle responsable du pelage lisse (L) est dominant par rapport à celui responsable du pelage crépu (ℓ) récessif.
+
+          **Les génotypes possibles des individus de F₁ : (0,5pt)**
+
+          - Si les deux gènes sont indépendants : G//g L//ℓ
+          - Si les deux gènes sont liés : $\dfrac{G\ \ L}{\overline{\,g\ \ \ell\,}}$
+        reasoning: |-
+          **Le mode de transmission.** Traite un caractère à la fois.
+
+          - Toute la F₁ se ressemble. D'après la 1ère loi de Mendel, les parents sont de **race pure**.
+          - Couleur : la F₁ est grise. Gris (G) est **dominant**, blanc (g) est récessif.
+          - Forme : la F₁ est lisse. Lisse (L) est **dominant**, crépu (ℓ) est récessif.
+
+          **Pourquoi « les génotypes possibles », au pluriel ?** Ce croisement ne dit pas où sont les deux gènes. Il y a deux cas, et il faut écrire les deux :
+
+          - sur deux paires de chromosomes différentes (gènes **indépendants**) : G//g L//ℓ ;
+          - sur la même paire (gènes **liés**) : G et L sur un chromosome, g et ℓ sur l'autre.
+
+          **Comment lire l'écriture des gènes liés ?** Le double trait représente les deux chromosomes de la paire. Au-dessus, le premier porte G et L. Au-dessous, le second porte g et ℓ.
+
+          **L'oubli fréquent :** ne donner qu'un seul des deux génotypes.
+      - id: "2"
+        revoir: pilote/transmission
+        stem: |-
+          Afin de préciser la position des gènes étudiés sur les chromosomes, on propose l'hypothèse suivante : **Les deux gènes étudiés sont complètement liés avec absence de crossing-over lors de la formation des gamètes chez les individus F₁ (linkage absolu).**
+
+          **2.** A l'aide d'un échiquier de croisement**, donnez** les proportions phénotypiques attendues en **F₂** lors du croisement des hybrides **F₁** entre eux. **(1pt)**
+        corrige_officiel: |-
+          **Interprétation chromosomique :**
+
+          | Parents | F₁ | F₁ |
+          |---|:-:|:-:|
+          | Phénotypes | [G, L] | [G, L] |
+          | Génotypes | $\dfrac{G\ \ L}{\overline{\,g\ \ \ell\,}}$ | $\dfrac{G\ \ L}{\overline{\,g\ \ \ell\,}}$ |
+          | Gamètes **(0,25pt)** | ½ $\underline{G\ \ L}$ ; ½ $\underline{g\ \ \ell}$ | ½ $\underline{G\ \ L}$ ; ½ $\underline{g\ \ \ell}$ |
+
+          **Echiquier de croisement : (0.5 pt)**
+
+          | Gamètes F1 | ½ $\underline{G\ \ L}$ | ½ $\underline{g\ \ \ell}$ |
+          |:-:|:-:|:-:|
+          | ½ $\underline{G\ \ L}$ | $\dfrac{G\ \ L}{\overline{\,G\ \ L\,}}$ [G, L] ¼ | $\dfrac{G\ \ L}{\overline{\,g\ \ \ell\,}}$ [G, L] ¼ |
+          | ½ $\underline{g\ \ \ell}$ | $\dfrac{G\ \ L}{\overline{\,g\ \ \ell\,}}$ [G, L] ¼ | $\dfrac{g\ \ \ell}{\overline{\,g\ \ \ell\,}}$ [g, l] ¼ |
+
+          → Les proportions phénotypiques attendues en F₂ lors du croisement des hybrides sont : 3/4[G, L] et 1/4 [g, ℓ] **(0,25pt)**
+        reasoning: |-
+          **Commence par les gamètes : tout est là.** L'hypothèse dit « sans crossing-over ». Les deux allèles d'un même chromosome voyagent donc **toujours ensemble**. Un individu F₁ ne fait que **deux** sortes de gamètes :
+
+          - ½ avec G et L ;
+          - ½ avec g et ℓ.
+
+          **L'échiquier.** Deux gamètes de chaque côté : quatre cases, chacune de probabilité ½ × ½ = ¼.
+
+          **La lecture.** Trois cases contiennent au moins un G et un L : ces souris sont grises et lisses. Une seule case n'a que g et ℓ : ces souris sont blanches et crépues.
+
+          On attend **3/4** de [G, L] et **1/4** de [g, ℓ].
+
+          **Le piège :** faire quatre sortes de gamètes et trouver 9/16, 3/16, 3/16, 1/16. C'est le résultat pour des gènes **indépendants**, pas pour l'hypothèse posée ici.
+      - id: "3"
+        revoir: pilote/transmission
+        stem: |-
+          Afin de vérifier l'hypothèse on réalise un deuxième croisement :
+
+          **Deuxième croisement :** Entre un individu de la génération **F₁** et un individu double homozygote à pelage blanc et crépu, ce croisement a donné une génération **F'₂** composée de :
+
+          - 48.29% des souris à pelage gris et lisse.
+          - 48.71% des souris à pelage blanc et crépu.
+          - 1.29% des souris à pelage gris et crépu.
+          - 1.71% des souris à pelage blanc et lisse.
+
+          **3.** En vous basant sur les résultats du deuxième croisement et **en justifiant** votre réponse, **vérifiez** l'hypothèse déjà proposée. **(1pt)**
+        corrige_officiel: |-
+          **Vérification de l'hypothèse :**
+
+          - Le deuxième croisement est un test-cross entre un individu double hétérozygote appartenant à la génération F₁ et un double récessif, qui a donné en F'₂ : deux phénotypes parentaux [G, L] et [g, ℓ] avec des pourcentages élevés et presque égaux et deux phénotypes recombinés [g, L] et [G, ℓ] avec des pourcentages faibles et presque égaux. **(0,5pt)**
+          - Les deux gènes sont liés et la présence des phénotypes recombinés indique qu'il s'agit d'un linkage relatif (linkage avec crossing-over). **(0,25pt)**
+
+          → L'hypothèse proposée est réfutée (non vérifiée). **(0,25pt)**
+        reasoning: |-
+          **Reconnais le croisement.** Une F₁ croisée avec un double récessif : c'est un **test-cross**. Le parent double récessif ne donne que g et ℓ. L'aspect des petits montre donc directement les gamètes de la F₁.
+
+          **Que prévoit l'hypothèse ?** Sans crossing-over, la F₁ ne fait que deux sortes de gamètes. On devrait voir **deux** phénotypes seulement : 50 % gris et lisse, 50 % blanc et crépu.
+
+          **Que voit-on ?** **Quatre** phénotypes.
+
+          | Phénotype | Résultat | Type |
+          |---|:-:|---|
+          | [G, L] | 48,29 % | parental |
+          | [g, ℓ] | 48,71 % | parental |
+          | [G, ℓ] | 1,29 % | recombiné |
+          | [g, L] | 1,71 % | recombiné |
+
+          **Conclus en deux temps.**
+
+          - Les parentaux dominent largement : les gènes sont bien **liés**. (Indépendants, on aurait 25 % de chaque.)
+          - Il y a des recombinés, même peu (3 % en tout) : il y a eu des **crossing-over**. La liaison est donc **relative**, pas absolue.
+
+          L'hypothèse est **réfutée**.
+
+          **Le piège :** se dire que 3 %, c'est presque rien, et garder l'hypothèse. « Absolu » veut dire **aucun** recombiné. Un seul type de recombiné suffit à la réfuter.

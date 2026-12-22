@@ -180,3 +180,198 @@ entries:
           L'enfant a **une chance sur deux** d'être sain.
 
           **À retenir :** cette probabilité vaut pour **chaque** enfant. Un premier enfant malade ne protège pas le suivant.
+
+  # 2024, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2024-rattrapage-filiere-svt.md.
+  # Le document 4 (code génétique) porte les mêmes 64 codons et les mêmes noms que celui de 2024 normale : même figure.
+  - id: bk-2024-r-x2
+    title: "La myopathie de Miyoshi : du gène à l'arbre généalogique"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière SVT, code RS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/element/145879) ; corrigé RR 32F, pages 2 et 3 sur 4
+        (https://www.alloschool.com/element/145880). Barème : 0,5 + 0,5 + 0,5 + 1,5 + 1 + 1 = 5. Documents 1 et 2 posés aux
+        coordonnées vectorielles du PDF ; les valeurs entre deux nombres imprimés sont approchées. Tournures du sujet
+        gardées : « stress mécanique que subit les muscles », « Déterminez » avec une majuscule après la virgule.
+        Aucun détail de points n'est imprimé pour 1.a ni pour 1.c.
+    intro: |-
+      La dystrophie musculaire distale ou la myopathie de Miyoshi est une maladie héréditaire caractérisée par une atrophie et une faiblesse des muscles squelettiques des pieds et des jambes, parfois des mains, entraînant des difficultés pour monter les escaliers, courir, marcher... Cette maladie est due à la dégénérescence progressive des fibres musculaires.
+
+      Afin de déterminer l'origine génétique de cette maladie et son mode de transmission, on propose les données suivantes :
+
+      **Donnée 1 :** On mesure la quantité de la protéine dysferline fonctionnelle dans les fibres musculaires chez un individu sain et chez un individu atteint de la myopathie de Miyoshi. Le document 1 présente les résultats obtenus.
+
+      [[figure:2024-r-x2-document-1]]
+
+      La dysferline est une protéine qui intervient lors du stress mécanique que subit les muscles squelettiques. Pour déterminer le rôle de cette protéine, une expérience a été réalisée sur des fibres musculaires chez des souris ayant une dysferline non fonctionnelle et des souris de type sauvage (ayant la dysferline fonctionnelle). Ces fibres musculaires ont été exposées à un stress mécanique créant des lésions (trous) de la membrane plasmique. Puis on a suivi en fonction du temps le taux de réparation des fibres musculaires. Le document 2 présente les résultats obtenus.
+
+      [[figure:2024-r-x2-document-2]]
+    questions:
+      - id: 1-a
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1.** En exploitant les deux documents 1 et 2 :
+
+          **a. Comparez** la quantité de la dysferline fonctionnelle chez l'individu atteint par rapport à celle chez l'individu sain. **(0,5pt)**
+        corrige_officiel: |-
+          **a. Comparaison : (0,5pt)**
+
+          L'individu atteint présente une faible quantité de la protéine dysferline fonctionnelle (20 UA) par rapport à l'individu sain (100 UA).
+        reasoning: |-
+          Une bonne comparaison tient en une phrase : qui a le plus, qui a le moins, avec les **deux valeurs**.
+
+          Lis le haut de chaque barre : 100 UA chez l'individu sain, 20 UA chez l'individu atteint. C'est **cinq fois moins**.
+
+          **L'oubli fréquent :** le mot « fonctionnelle ». On ne mesure que la dysferline qui marche.
+      - id: 1-b
+        revoir: pilote/expression-genetique
+        stem: |-
+          **b. Décrivez** l'évolution du taux de réparation des deux types de fibres musculaires en fonction du temps, puis **déduisez** le rôle de la protéine dysferline. **(0,5pt)**
+        corrige_officiel: |-
+          **b. Description : (0,25pt)**
+
+          - Augmentation considérable du taux de réparation des lésions membranaires des myofibres ayant la dysferline fonctionnelle qui atteint 45% pendant 200s.
+          - Augmentation légère du taux de réparation des lésions membranaires des myofibres ayant la dysferline non fonctionnelle qui atteint 20% pendant 200s.
+
+          **Déduction : (0,25pt)**
+
+          Rôle de la dysferline → réparation des lésions de la membrane de la fibre musculaire dues au stress mécanique.
+        reasoning: |-
+          **Décrire.** Prends les deux courbes l'une après l'autre.
+
+          - Avant le stress mécanique, il n'y a rien à réparer : les deux courbes sont à 0.
+          - Après le stress, avec dysferline fonctionnelle : le taux monte vite, puis plus lentement. Il atteint environ **45 %** à 200 s.
+          - Avec dysferline non fonctionnelle : il monte beaucoup moins. Il atteint environ **20 %** à 200 s.
+
+          **Déduire.** Une seule chose change entre les deux fibres : la dysferline. Quand elle marche, la membrane se répare mieux. Son rôle est donc de **réparer la membrane** de la fibre musculaire après un stress mécanique.
+
+          **Le piège :** sur l'axe vertical, un trait sur deux n'a pas de nombre. Vérifie à quel nombre correspond le trait que tu lis.
+      - id: 1-c
+        revoir: pilote/expression-genetique
+        stem: |-
+          **c. Montrez** la relation protéine - caractère. **(0,5pt)**
+        corrige_officiel: |-
+          **c. La relation - protéine – caractère : (0,5pt)**
+
+          - Protéine dysferline normale (fonctionnelle) : en cas de stress mécanique → lésion de la membrane → réparation de la membrane → fibre musculaire normale → individu sain (caractère héréditaire).
+          - Protéine dysferline non fonctionnelle : en cas de stress mécanique → lésion de la membrane → pas de réparation de la membrane → mort de la fibre musculaire → atrophie et faiblesse musculaire → Individu malade (caractère héréditaire).
+        reasoning: |-
+          Pars de la **protéine** et arrive au **caractère**. À chaque pas, demande-toi : « et donc ? »
+
+          - La dysferline ne marche pas.
+          - Donc, après un stress, les trous de la membrane sont mal réparés.
+          - Donc la fibre musculaire meurt.
+          - Donc le muscle maigrit et s'affaiblit : la personne est malade.
+
+          Écris la chaîne **deux fois** : avec la protéine normale, puis avec la protéine non fonctionnelle. Si la protéine change, le caractère change : c'est cela, la relation.
+
+          Le corrigé dit « pas de réparation ». La courbe montre une petite réparation (20 %) : tu peux écrire « réparation insuffisante ».
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2** : La synthèse de la dysferline est contrôlée par un gène nommé DYSF. Le document 3 présente deux fragments des brins non transcrits de deux allèles DYSF : l'un normal chez un individu sain et l'autre mutant chez un individu atteint de la maladie de Miyoshi. Le document 4 présente le tableau du code génétique.
+
+          [[figure:2024-r-x2-document-3]]
+
+          [[figure:2024-n-x2-document-4]]
+
+          **2.** A partir des deux documents 3 et 4, **donnez** les séquences d'ARNm et d'acides aminés qui correspondent à chacun des fragments des allèles DYSF normal et mutant, puis **expliquez** l'origine génétique de la maladie de Miyoshi. **(1,5 pts)**
+        corrige_officiel: |-
+          **Chez la personne saine :**
+
+          ARNm : UGU GGG AAG CUA CAG ACA AUC UUU CUG **(0,25 pt)**
+
+          Séquence d'acides aminés : Cys-Gly-Lys-Leu-Gln-Thr-Ile-Phe-Leu **(0,25 pt)**
+
+          **Chez la personne atteinte de la maladie de Miyoshi :**
+
+          ARNm : UGU GGG AAG CUA UAG ACA AUC UUU CUG **(0,25 pt)**
+
+          Séquence d'acides aminés : Cys – Gly – Lys – Leu **(0,25 pt)**
+
+          **Explication de l'origine génétique de la maladie de Miyoshi :**
+
+          Mutation au niveau du gène DYSF suite à une substitution du nucléotide C par T dans la position 2494 du brin non transcrit (nucléotide G par A du brin transcrit) → apparition d'un codon STOP (UAG) → arrêt de la synthèse de la protéine → synthèse d'une dysferline incomplète et non fonctionnelle → apparition de la maladie. **(0,5 pt)**
+        reasoning: |-
+          **Avant d'écrire, lis les mots « non transcrits ».** Le brin non transcrit a la même séquence que l'ARNm : remplace chaque **T** par **U**, c'est tout.
+
+          **L'ARNm.** Découpe en triplets depuis la gauche, puis remplace T par U. Un seul triplet change, le cinquième :
+
+          | | Triplet 5 (ADN) | Codon (ARNm) | Sens |
+          |---|:-:|:-:|:-:|
+          | Individu sain | CAG | CAG | Gln |
+          | Individu atteint | TAG | UAG | STOP |
+
+          **Les acides aminés.** Lis chaque codon dans le document 4. Chez l'individu atteint, arrête-toi au codon STOP : il ne reste que **quatre** acides aminés, Cys – Gly – Lys – Leu.
+
+          **La position.** La flèche 2492 montre le 11e nucléotide. Avance de deux : le nucléotide changé est le **2494**.
+
+          **Expliquer.** Remonte de l'ADN à la maladie : substitution de C par T, donc un codon STOP, donc une synthèse arrêtée trop tôt, donc une dysferline trop courte qui ne marche pas, donc la maladie.
+
+          **Le piège :** continuer à traduire après le STOP. Les codons suivants existent sur l'ARNm, mais ils ne sont pas lus.
+      - id: "3"
+        stem: |-
+          **Donnée 3** : Le document 5 présente l'arbre généalogique (pedigree) d'une famille dont certains membres sont atteints de la maladie de Miyoshi.
+
+          [[figure:2024-r-x2-document-5]]
+
+          **3.** A partir du document 5, **Déterminez**, en **justifiant** votre réponse, le mode de transmission de cette maladie. **(1pt)**
+        corrige_officiel: |-
+          **Mode de transmission de la maladie de Miyoshi :** (accepter tout raisonnement logique)
+
+          - L'allèle responsable de la maladie est récessif : présence d'individus malades issus de parents sains. **(0,25pt)**
+          - L'allèle responsable de la maladie n'est pas porté par le chromosome Y: présence de femmes malades. **(0,25pt)**
+          - L'allèle responsable de la maladie n'est pas porté par le chromosome X : la fille II₅ (ou la fille IV₃) est malade et descend d'un père sain. **(0,25pt)**
+
+          **Donc** la maladie est portée par un autosome (chromosome non sexuel). **(0,25pt)**
+        reasoning: |-
+          **Dominant ou récessif ?** Cherche des parents sains qui ont un enfant malade. I₁ et I₂ sont sains, et II₃, II₄, II₅ sont malades. Les parents portaient donc l'allèle sans le montrer : il est **récessif**.
+
+          **Sur quel chromosome ?** On élimine, un par un.
+
+          - **Sur Y ?** Une femme n'a pas de Y. Or II₅ et IV₃ sont des femmes malades. Donc non.
+          - **Sur X ?** Une fille reçoit un X de son père. L'allèle est récessif : une fille malade devrait l'avoir sur ses **deux** X, donc aussi sur celui de son père. Ce père, qui n'a qu'un X, serait malade. Or le père de II₅, I₂, est **sain**. Donc non.
+
+          Ni Y, ni X : l'allèle est porté par un **autosome**. La maladie est autosomique récessive.
+
+          **Le piège :** pour le X, prendre un **garçon** malade né d'un père sain. Cela ne prouve rien : un garçon reçoit son X de sa mère. Il faut une **fille** malade.
+      - id: "4"
+        stem: |-
+          **4.** En vous aidant d'un échiquier de croisement, **déterminez** la probabilité pour que le fœtus IV₁ soit atteint de la maladie de Miyoshi. **(1pt)**
+
+          ***NB : Utiliser les symboles*** **D** ***et*** **d** ***pour désigner les allèles du gène étudié.***
+        corrige_officiel: |-
+          **La probabilité pour que le fœtus IV₁ soit atteint de la maladie de Miyoshi :**
+
+          | Parents | III₄ | III₅ |
+          |---|:-:|:-:|
+          | Phénotypes | [D] | [D] |
+          | Génotypes | D//d | D//d |
+          | Gamètes **(0,25pt)** | ½ D/ ; ½ d/ | ½ D/ ; ½ d/ |
+
+          Echiquier de croisement **(0,5pt)**
+
+          | Gamètes des parents | ½ D/ | ½ d/ |
+          |:-:|:-:|:-:|
+          | ½ D/ | ¼ D//D [D] | ¼ D//d [D] |
+          | ½ d/ | ¼ D//d [D] | ¼ d//d [d] |
+
+          → La probabilité pour que le fœtus IV₁ soit atteint de la maladie est de 1/4 (25%). **(0,25pt)**
+        reasoning: |-
+          **D'abord les génotypes des parents.** Le corrigé les donne sans les justifier. Voici comment les trouver.
+
+          - III₄ est saine : elle a au moins un D. Son père II₃ est malade, donc d//d : il lui a donné un **d**. Elle est **D//d**.
+          - III₅ est sain : il a au moins un D. Sa mère II₅ est malade, donc d//d : elle lui a donné un **d**. Il est **D//d**.
+
+          **Ensuite l'échiquier.** Chaque parent donne D une fois sur deux, et d une fois sur deux. Cela fait quatre cases de probabilité ¼.
+
+          **Enfin la conclusion.** Le fœtus est malade seulement s'il est d//d. Il y a une seule case sur quatre : la probabilité est **1/4**, soit 25 %.
+
+          **L'oubli fréquent :** la phrase de conclusion. Elle vaut 0,25 point, même si l'échiquier est juste.

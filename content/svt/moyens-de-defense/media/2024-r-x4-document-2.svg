@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 2 : diagramme en barres. Axe vertical : prolifération des lymphocytes T (UA), gradué de 5000 en 5000, de 0 à 25000. Axe horizontal : nombre de cellules tumorales implantées (UA) : 160, 312, 624, 1250, 2500. Pour chaque nombre, deux barres : blanche pour le lot 1 (témoin), noire pour le lot 2. Les barres montent de gauche à droite dans les deux lots ; pour chaque nombre, la barre blanche est plus haute que la noire.">
+  <!--
+    Sujet de SVT 2024, session de rattrapage, filière SVT (RS 32F), exercice 4, document 2, page 6.
+    Barres et graduations posées aux coordonnées vectorielles du PDF, à une échelle près.
+  -->
+  <path d="M107.4 351.9L107.4 19.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M107.4 12.2L111 20.2L103.8 20.2z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <path d="M107.4 351.9L465.2 351.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M472.2 351.9L464.2 355.5L464.2 348.3z" fill="var(--figure-ink)" stroke-linejoin="round"/>
+  <text x="96.4" y="356.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M100.4 295.3L107.4 295.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="96.4" y="299.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">5000</text>
+  <path d="M100.4 234.3L107.4 234.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="96.4" y="238.8" fill="var(--figure-ink)" font-size="13" text-anchor="end">10000</text>
+  <path d="M100.4 173.7L107.4 173.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="96.4" y="178.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">15000</text>
+  <path d="M100.4 112L107.4 112" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="96.4" y="116.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">20000</text>
+  <path d="M100.4 51.8L107.4 51.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="96.4" y="56.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">25000</text>
+  <rect x="145.1" y="312.9" width="14" height="39" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="160.3" y="330.4" width="14" height="21.4" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="159.6" y="371.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">160</text>
+  <rect x="198.7" y="294" width="14" height="57.9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="214.1" y="321.8" width="14" height="30" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="213.2" y="371.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">312</text>
+  <rect x="251.2" y="249.5" width="14" height="102.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="265.8" y="303.5" width="14" height="48.4" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="265.7" y="371.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">624</text>
+  <rect x="304.2" y="222" width="14" height="129.9" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="319.4" y="278.8" width="14" height="73.1" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="318.7" y="371.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1250</text>
+  <rect x="358" y="103.1" width="14" height="248.8" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="373.4" y="221.6" width="14" height="130.3" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="372.5" y="371.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2500</text>
+  <text x="282" y="393.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Nombre de cellules tumorales implantées (UA)</text>
+  <text x="26" y="185.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600" transform="rotate(-90 26 185.3)">Prolifération des lymphocytes T (UA)</text>
+  <rect x="180" y="18" width="26" height="13" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="214" y="29.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Lot 1 (témoin)</text>
+  <rect x="180" y="44" width="26" height="13" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="214" y="55.5" fill="var(--figure-ink)" font-size="13" font-weight="600">Lot 2</text>
+  <text x="250" y="422" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 2</text>
+</svg>

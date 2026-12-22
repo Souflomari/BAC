@@ -144,3 +144,149 @@ entries:
           Termine par une flèche « neutralisation » qui revient du complexe immun vers la toxine. Elle montre à quoi sert toute la réponse.
 
           **Pour vérifier ton schéma :** les mots LT, LB, plasmocytes, anticorps et complexe immun doivent tous y être.
+
+  # 2024, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2024-rattrapage-filiere-svt.md.
+  - id: bk-2024-r-x4
+    title: "L'effet du THC sur la réponse immunitaire contre une tumeur"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 4
+    duration_min: 24
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière SVT, code RS 32F, pages 5 et 6 sur 6
+        (https://www.alloschool.com/element/145879) ; corrigé RR 32F, page 4 sur 4
+        (https://www.alloschool.com/element/145880). Barème : 1 + 0,75 + 1 + 1,25 = 4. Document 2 posé aux coordonnées
+        vectorielles du PDF ; les valeurs entre deux nombres imprimés sont approchées. Souris et seringue du document 1 :
+        dessins à notre main. Coquilles gardées : « INF-γ » (document 4), « secrétées », « IFN γ. », et dans le corrigé
+        « affaiblie », « entraine », « différentiation », « la THC ». Le corrigé imprime le gamma « ɤ » : rendu « γ ».
+    intro: |-
+      Le cannabis (*Cannabis sativa*) est une plante utilisée comme drogue dont la substance active est le tétrahydrocannabinol (THC). Afin de déterminer l'effet de cette substance sur la réponse immunitaire, on propose les données suivantes :
+
+      **Donnée 1** : Des souris de même lignée sont immunisées suite à une implantation de cellules tumorales irradiées : l'irradiation rend ces cellules moins nocives mais elles restent capables de déclencher une réaction immunitaire. Quatre semaines après ce premier contact, les souris immunisées sont réparties en deux lots :
+
+      - Lot 1 (témoin) : souris non injectées par le THC.
+      - Lot 2 : souris injectées par le THC.
+
+      Les souris des deux lots sont soumises à une implantation de cellules tumorales non irradiées en nombre de 3.10⁵ cellules. On suit pour chaque lot, l'évolution de la taille de la tumeur. Le document 1 présente les résultats obtenus.
+
+      [[figure:2024-r-x4-document-1]]
+    note_maison: |-
+      Sur le document 4, « INF-γ » et « IFN-γ » désignent la même molécule : l'interféron gamma. L'écriture habituelle est IFN-γ.
+    questions:
+      - id: "1"
+        stem: |-
+          **1.** A partir du document 1, **décrivez** les résultats obtenus, et **proposez une hypothèse** déterminant l'effet du THC sur la réponse immunitaire. **(1pt)**
+        corrige_officiel: |-
+          **Description des résultats :**
+
+          - Chez le lot 1 (témoin) : après quelques semaines d'implantation des cellules tumorales on note une régression de la tumeur. **(0,25pt)**
+          - Chez le lot 2 : après quelques semaines d'implantation des cellules tumorales on note un développement de la tumeur. **(0,25pt)**
+
+          **Formulation d'une Hypothèse :**
+
+          Accepter toute hypothèse qui évoque la relation entre THC et la réponse immunitaire dirigée contre les cellules cancéreuses, telle que : La substance THC affaiblie la réponse immunitaire contre les cellules cancéreuses. **(0,5pt)**
+        reasoning: |-
+          **Décrire.** Suis chaque rangée de gauche à droite.
+
+          - Après 30 jours, la tumeur a la même taille dans les deux lots.
+          - Quelques semaines plus tard, elle a **régressé** dans le lot 1 (sans THC). Elle s'est **développée** dans le lot 2 (avec THC).
+
+          **Proposer une hypothèse.** Une seule chose change entre les deux lots : le THC. Chez le témoin, l'immunité fait reculer la tumeur. Avec le THC, elle n'y arrive plus. On suppose donc que le THC **affaiblit la réponse immunitaire** contre les cellules tumorales.
+
+          Ton hypothèse doit contenir trois mots : THC, réponse immunitaire, tumeur.
+
+          **Le piège :** écrire « le THC fait grossir la tumeur ». La question porte sur la **réponse immunitaire** : c'est d'elle qu'il faut parler.
+      - id: "2"
+        stem: |-
+          **Donnée 2 :** Le développement d'une tumeur déclenche une réaction immunitaire par l'activation et la multiplication des lymphocytes T. On suit pour chaque lot de souris (lots 1 et 2), la prolifération de lymphocytes T (exprimée par le nombre) en fonction du nombre de cellules tumorales implantées. Les résultats sont présentés dans le document 2.
+
+          [[figure:2024-r-x4-document-2]]
+
+          **2.** A partir du document 2, **comparez** les résultats obtenus entre les deux lots de souris, puis **déduisez** l'action du THC sur la prolifération des lymphocytes T. **(0,75pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          - Chez les souris des deux lots 1 et 2, la prolifération des lymphocytes T augmente avec l'augmentation du nombre des cellules tumorales implantées. **(0,25pt)**
+          - Cette augmentation est plus importante chez les souris du lot 1 par rapport aux souris du lot 2 dont l'augmentation est moins importante. **(0,25pt)**
+
+          **Déduction :**
+
+          Le THC réduit la prolifération des lymphocytes T. **(0,25pt)**
+        reasoning: |-
+          **Comparer**, c'est dire ce qui est pareil, puis ce qui est différent.
+
+          - **Pareil :** dans les deux lots, plus on implante de cellules tumorales, plus les lymphocytes T se multiplient.
+          - **Différent :** la barre du lot 2 est toujours plus basse que celle du lot 1. Pour 2500 cellules implantées, on lit environ 21000 UA dans le lot 1, et environ 11000 UA dans le lot 2.
+
+          **Déduire.** Le lot 2 a reçu du THC, et ses lymphocytes T se multiplient moins. Le THC **réduit la prolifération** des lymphocytes T.
+
+          **Le piège :** écrire que le THC « bloque » la prolifération. Dans le lot 2, elle augmente encore : elle est **réduite**, pas supprimée.
+      - id: "3"
+        stem: |-
+          **Donnée 3 :** Les réactions anti-tumorales font intervenir des molécules appelées cytokines, secrétées par certaines cellules immunitaires. La concentration de l'IFN-γ (type de cytokines secrétées) a été mesurée au niveau de la tumeur et au niveau de la rate chez les souris des deux lots. Les résultats de ces mesures sont présentés dans le tableau du document 3.
+
+          **Document 3 : La concentration de l'IFN-γ**
+
+          | | Au niveau de la tumeur (pg/ml/500 mg de la tumeur) | Au niveau de la rate (pg/ml/10⁶ cellules) |
+          |---|:-:|:-:|
+          | **Souris du lot 1 (témoin) non injectées par le THC** | **190** | **37,3** |
+          | **Souris du lot 2 injectées par le THC** | **73,2** | **21,1** |
+
+          **3.** En vous basant sur le document 3, **comparez** la concentration de l'IFN-γ, au niveau de la tumeur et au niveau de la rate, chez les deux lots de souris, puis **dégagez** l'effet du THC sur la sécrétion de l'IFN-γ. **(1pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          La concentration de l'IFN-γ dans la rate et dans la tumeur chez le lot 2 est faible par rapport au lot 1 (témoin) dont la concentration est plus forte. **(0,5pt)**
+
+          **Effet de la THC sur la sécrétion des IFN-γ :**
+
+          La THC entraine la diminution de la sécrétion des IFN-γ par certaines cellules immunitaires. **(0,5pt)**
+        reasoning: |-
+          **Comparer.** Prends une colonne à la fois, avec les valeurs et les unités.
+
+          - Dans la tumeur : 190 pg/ml/500 mg sans THC, contre 73,2 avec THC. C'est environ 2,6 fois moins.
+          - Dans la rate : 37,3 pg/ml/10⁶ cellules sans THC, contre 21,1 avec THC. C'est environ 1,8 fois moins.
+
+          **Dégager l'effet.** Aux deux endroits, la concentration est plus faible avec le THC. Le THC **diminue la sécrétion** de l'IFN-γ.
+
+          **Le piège :** comparer la tumeur à la rate. Les unités ne sont pas les mêmes. On compare le lot 1 au lot 2, **dans la même colonne**.
+      - id: "4"
+        stem: |-
+          **Donnée 4 :** Le document 4 présente un modèle explicatif de la coopération cellulaire lors d'une réponse immunitaire anti- tumorale précisant l'intervention de IFN γ.
+
+          [[figure:2024-r-x4-document-4]]
+
+          **4.** En vous aidant du document 4 et des données précédentes, **expliquez** l'effet du THC sur la réponse immunitaire anti-tumorale et **vérifiez** l'hypothèse proposée. **(1,25 pts)**
+        corrige_officiel: |-
+          **Explication :**
+
+          En présence de la THC → diminution de la sécrétion des IFN-γ par les lymphocytes T₄ → réduction de la multiplication et la différentiation de T₈ en Tc → réduction de la sécrétion des perforines et des granzymes → pas de destruction des cellules tumorales → développement de la tumeur. **(1pt)**
+
+          **Vérification de l'hypothèse :**
+
+          Accepter toute vérification logique. **(0,25pt)**
+        reasoning: |-
+          **Lis d'abord le document 4, sans THC.** Suis les flèches.
+
+          - Le lymphocyte T4 reconnaît l'antigène présenté par la CPA. Il libère de l'**IFN-γ**.
+          - L'IFN-γ se fixe sur ses récepteurs. Les T8 se multiplient et deviennent des **Tc**.
+          - Le Tc reconnaît la cellule tumorale. Il libère la **perforine** et le **granzyme**, et la cellule tumorale meurt.
+
+          **Reprends la même chaîne avec le THC.** Chaque maillon s'affaiblit :
+
+          - moins d'IFN-γ (document 3) ;
+          - donc moins de T8 qui se multiplient et deviennent des Tc (document 2) ;
+          - donc moins de perforine et de granzyme ;
+          - donc les cellules tumorales ne sont plus assez détruites ;
+          - donc la tumeur se développe (document 1).
+
+          Cette chaîne vaut 1 point. N'en saute aucun maillon.
+
+          **Vérifier.** Reviens à ton hypothèse et conclus. Par exemple : « L'hypothèse est confirmée : le THC affaiblit la réponse immunitaire contre les cellules tumorales, car il diminue la sécrétion de l'IFN-γ. »
+
+          **L'oubli fréquent :** cette dernière phrase. Elle vaut 0,25 point.

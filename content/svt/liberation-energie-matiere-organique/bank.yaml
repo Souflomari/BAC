@@ -351,3 +351,367 @@ entries:
           **3. Vérifier.** Reviens à ton hypothèse et conclus. Par exemple : « L'hypothèse est confirmée : le 2-DG inhibe l'hexokinase, ce qui diminue la synthèse d'ATP et réduit les divisions des cellules cancéreuses. »
 
           **L'oubli fréquent :** ce troisième point. Une seule phrase suffit, et elle vaut 0,25.
+
+  # 2024, session de rattrapage. Transcription : docs/sujets/svt/epreuve-2024-rattrapage-filiere-svt.md.
+  - id: bk-2024-r-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+    examen_seul: true
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière SVT, code RS 32F, page 1 sur 6 (https://www.alloschool.com/element/145879) ;
+        corrigé RR 32F, page 1 sur 4 (https://www.alloschool.com/element/145880). Barème : I 1 (0,5 x 2) + II 2
+        (0,5 x 4) + III 1 (0,25 x 4) + IV 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II et celui du III sont
+        servis proposition par proposition. Tournures du sujet gardées : « la lettre correspondante à chaque
+        proposition », « adressez à chacun des quatre numéros », « Echange ».
+    questions:
+      - id: I-a
+        points: 0.5
+        stem: |-
+          **I. Définissez** les notions suivantes : **(1pt)**
+
+          **a-** La fermentation alcoolique.
+        corrige_officiel: |-
+          Accepter toute définition correcte telle que :
+
+          **a- Fermentation alcoolique** : Ensemble des réactions biochimiques en anaérobiose qui conduisent à une dégradation incomplète du glucose en alcool (éthanol) accompagnée de la libération d'une quantité d'énergie chimique sous forme d'ATP. **(0,5pt)**
+        reasoning: |-
+          Quatre éléments à placer :
+
+          - **la condition** : en anaérobiose, c'est-à-dire sans dioxygène ;
+          - **ce qui arrive au glucose** : une dégradation **incomplète** ;
+          - **ce qu'on obtient** : de l'éthanol (un alcool), et aussi du CO₂ ;
+          - **l'énergie** : un peu d'ATP, 2 par glucose.
+
+          Pourquoi « incomplète » ? L'éthanol contient encore beaucoup d'énergie. La respiration, elle, va jusqu'au bout.
+
+          **L'oubli fréquent :** « sans dioxygène ». C'est ce qui distingue la fermentation de la respiration.
+      - id: I-b
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **b-** Les facteurs du complément.
+        corrige_officiel: |-
+          **b- Les facteurs du complément** : sont des protéines sériques qui, en présence d'antigène, s'activent en cascade et jouent plusieurs rôles dans les réponses immunitaires. **(0,5pt)**
+        reasoning: |-
+          Trois éléments à placer :
+
+          - **quoi** : des protéines ;
+          - **où** : dans le sérum, donc dans le sang (« sériques ») ;
+          - **comment elles agissent** : elles s'activent **en cascade**. La première active la deuxième, qui active la suivante, et ainsi de suite.
+
+          Si tu as le temps, donne un rôle : elles percent la membrane de la cellule étrangère, elles attirent les phagocytes, elles facilitent la phagocytose.
+
+          **Le piège :** les confondre avec les anticorps. Le complément « complète » leur action, mais ce sont d'autres protéines.
+      - id: II-1
+        points: 0.5
+        revoir: svt/soi-non-soi
+        stem: |-
+          **II.** Pour chacune des propositions numérotées de 1 à 4, il y a une seule suggestion correcte. **Recopiez** les couples (**1**,…) ; (**2**,…) ; (**3**,…) ; (**4**,…), et **donnez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1- Les gènes du CMH sont :**
+
+          **a-** Multi-alléliques avec dominance absolue.
+
+          **b-** Bi-alléliques avec dominance absolue.
+
+          **c-** Multi-alléliques avec codominance.
+
+          **d-** Bi-alléliques avec codominance.
+        corrige_officiel: |-
+          **(1, c)** — **(0,5 pt)**
+        reasoning: |-
+          Deux choix se croisent.
+
+          - **Combien d'allèles ?** Chaque gène du CMH existe en un très grand nombre de versions. Il est donc **multi**-allélique. On élimine b et d.
+          - **Dominance ou codominance ?** Une personne reçoit un allèle de sa mère et un de son père. Les **deux** s'expriment : ses cellules portent les deux protéines. C'est la **codominance**. On élimine a.
+
+          Réponse **c**. C'est pour cela que deux personnes ont presque toujours des CMH différents.
+      - id: II-2
+        points: 0.5
+        revoir: svt/moyens-de-defense
+        stem: |-
+          **2- L'ordre chronologique des étapes de la réaction immunitaire humorale est :**
+
+          **a-** Prolifération → Induction → Phase effectrice.
+
+          **b-** Induction → Prolifération → Phase effectrice.
+
+          **c-** Phase effectrice → Prolifération → Induction.
+
+          **d-** Induction → Phase effectrice → Prolifération.
+        corrige_officiel: |-
+          **(2, b)** — **(0,5 pt)**
+        reasoning: |-
+          Raconte l'histoire dans l'ordre.
+
+          - **Induction** : les lymphocytes B qui reconnaissent l'antigène sont choisis et activés.
+          - **Prolifération** : ces quelques lymphocytes se multiplient, puis se différencient en plasmocytes.
+          - **Phase effectrice** : les anticorps sécrétés agissent sur l'antigène.
+
+          Il faut d'abord être activé pour se multiplier, et être assez nombreux pour agir. Réponse **b**.
+      - id: II-3
+        points: 0.5
+        stem: |-
+          **3- Lors des réactions du cycle de Krebs, il y a :**
+
+          **a-** Consommation de dioxygène sans production d'ATP.
+
+          **b-** Consommation de CO₂ et production d'ATP.
+
+          **c-** Dégagement de dioxygène et production d'ATP.
+
+          **d-** Dégagement de CO₂ et production d'ATP.
+        corrige_officiel: |-
+          **(3, d)** — **(0,5 pt)**
+        reasoning: |-
+          Le cycle de Krebs démonte l'acétyl-CoA. Son carbone repart sous forme de **CO₂** : le CO₂ est **dégagé**, pas consommé. Le cycle produit aussi un peu d'**ATP**.
+
+          On élimine les autres :
+
+          - **a** : le dioxygène est consommé plus tard, au bout de la chaîne respiratoire.
+          - **b** : le CO₂ sort, il n'entre pas.
+          - **c** : aucune étape de la respiration ne dégage du dioxygène.
+
+          Réponse **d**.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **4- Lors de la contraction musculaire, on assiste à :**
+
+          **a-** Un allongement de la zone H sans changement de la longueur de la bande sombre.
+
+          **b-** Un raccourcissement de la bande claire sans changement de la longueur de la bande sombre.
+
+          **c-** Un raccourcissement de la bande claire sans changement de la longueur de la zone H.
+
+          **d-** Un allongement de la bande claire sans changement de la longueur de la bande sombre.
+        corrige_officiel: |-
+          **(4, b)** — **(0,5 pt)**
+        reasoning: |-
+          Une seule idée suffit : les filaments **glissent**, ils ne raccourcissent pas.
+
+          - La **bande sombre** a la longueur des filaments de myosine. Elle ne change pas.
+          - La **bande claire** ne contient que de l'actine. L'actine rentre entre les filaments de myosine : la bande claire **raccourcit**.
+          - La **zone H** ne contient que de la myosine. L'actine y avance : elle **raccourcit** aussi.
+
+          On élimine a (la zone H ne s'allonge pas), c (la zone H change) et d (la bande claire ne s'allonge pas). Réponse **b**.
+      - id: III-a
+        points: 0.25
+        revoir: pilote/meiose
+        stem: |-
+          **III. Recopiez,** sur votre feuille de rédaction, la lettre correspondante à chaque proposition parmi les propositions suivantes, puis **écrivez** devant chaque lettre **« Vrai »** ou **« Faux ». (1 pt)**
+
+          **a** — Les cellules filles issues de la division réductionnelle de la méiose ont la même information génétique.
+        corrige_officiel: |-
+          **(a, Faux)** — **(0,25 pt)**
+        reasoning: |-
+          La division réductionnelle sépare les deux chromosomes **homologues** de chaque paire. Une cellule fille reçoit l'un, l'autre cellule reçoit l'autre.
+
+          Les deux homologues portent les mêmes gènes, mais pas forcément les mêmes **allèles**. L'information n'est donc pas la même : **Faux**.
+
+          **Le piège :** penser à la mitose. C'est elle qui donne deux cellules identiques.
+      - id: III-b
+        points: 0.25
+        revoir: svt/genetique-humaine
+        stem: |-
+          **b** — Le diagnostic prénatal permet de détecter des anomalies chromosomiques chez le fœtus.
+        corrige_officiel: |-
+          **(b, Vrai)** — **(0,25 pt)**
+        reasoning: |-
+          « Prénatal » veut dire avant la naissance. On prélève des cellules du fœtus et on établit son **caryotype** : on range et on compte ses chromosomes.
+
+          Un chromosome de trop ou de moins se voit alors. Exemple : trois chromosomes 21 dans le syndrome de Down. Réponse : **Vrai**.
+      - id: III-c
+        points: 0.25
+        revoir: pilote/expression-genetique
+        stem: |-
+          **c** — Un codon correspond à un triplet de nucléotides au niveau de l'ARNm.
+        corrige_officiel: |-
+          **(c, Vrai)** — **(0,25 pt)**
+        reasoning: |-
+          Un codon, ce sont **trois nucléotides** qui se suivent sur l'**ARNm**. Il désigne un acide aminé, ou l'arrêt de la synthèse. Réponse : **Vrai**.
+
+          **À ne pas confondre :** l'**anticodon** est lui aussi un triplet, mais il est sur l'ARNt.
+      - id: III-d
+        points: 0.25
+        revoir: pilote/genie-genetique
+        stem: |-
+          **d** — Le plasmide est une molécule d'ADN circulaire indépendante du chromosome bactérien.
+        corrige_officiel: |-
+          **(d, Vrai)** — **(0,25 pt)**
+        reasoning: |-
+          Une bactérie a un grand chromosome circulaire. Elle peut avoir en plus de petits anneaux d'ADN, à part : les **plasmides**. Ils se répliquent sans attendre le chromosome.
+
+          Réponse : **Vrai**. C'est cette indépendance qui rend le plasmide utile en génie génétique : on y place un gène, et la bactérie le recopie.
+      - id: IV
+        revoir: pilote/mitose-adn
+        stem: |-
+          **IV. Recopiez** sur votre feuille de rédaction les couples (**1**, …) **;** (**2**, …) **;** (**3**, …) **;** (**4**, …) et **adressez** à chacun des quatre numéros du groupe 1 (les phases de la mitose) la lettre qui lui correspond parmi les cinq éléments du groupe 2 (les caractéristiques). **(1pt)**
+
+          **Groupe 1 : Les phases de la mitose**
+
+          **1-** Prophase
+
+          **2-** Métaphase
+
+          **3-** Anaphase
+
+          **4-** Télophase
+
+          **Groupe 2 : Les caractéristiques**
+
+          **a-** Migration des chromatides sœurs vers les deux pôles de la cellule.
+
+          **b-** Réapparition de l'enveloppe nucléaire et du nucléole.
+
+          **c-** Echange de fragments entre les chromosomes homologues.
+
+          **d-** Disparition du nucléole et de l'enveloppe nucléaire.
+
+          **e-** Alignement des chromosomes sur le plan équatorial de la cellule.
+        corrige_officiel: |-
+          (**1**, d) ; (**2**, e) ; (**3**, a) ; (**4**, b) — **(0,25x4) pt**
+        reasoning: |-
+          Il y a cinq caractéristiques pour quatre phases : l'une d'elles est de trop.
+
+          - **1, prophase → d.** On prépare le partage : le nucléole et l'enveloppe du noyau disparaissent.
+          - **2, métaphase → e.** Les chromosomes s'alignent au milieu de la cellule.
+          - **3, anaphase → a.** Les chromatides sœurs se séparent et partent vers les deux pôles.
+          - **4, télophase → b.** Tout se reconstruit : l'enveloppe et le nucléole réapparaissent.
+
+          Pour t'aider : **d** et **b** sont l'inverse l'un de l'autre. L'un va au début, l'autre à la fin.
+
+          **L'intrus est c.** L'échange de fragments entre homologues (le crossing-over) se produit pendant la **méiose**, pas pendant la mitose.
+
+  - id: bk-2024-r-x1
+    title: "Le calcium et la myopathie liée au RyR1"
+    source:
+      year: 2024
+      session: rattrapage
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2024 session de rattrapage, filière SVT, code RS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/element/145879) ; corrigé RR 32F, pages 1 et 2 sur 4
+        (https://www.alloschool.com/element/145880). Barème : 1 + 1 + 1 = 3. Documents 1, 2 et 3 redessinés d'après la
+        page ; le nombre des ions Ca²⁺ et leur place sont ceux du sujet. Les deux muscles du document 1, une image sur le
+        sujet, sont un schéma à notre main. Coquilles du corrigé gardées : « A l'état du repos », « filaments d'actines »,
+        « fixation de têtes de myosine ».
+    intro: |-
+      **Partie II : Raisonnement scientifique et communication écrite et graphique (15 points)**
+
+      Dans le cadre de l'étude du rôle des ions calcium (Ca²⁺) dans la contraction musculaire, on propose l'étude d'une pathologie génétique appelée « ***myopathie*** **liée au RyR1** » dans laquelle les muscles ne fonctionnent pas de manière normale. Cette maladie se caractérise principalement par une contracture musculaire généralisée (contraction prolongée et douloureuse).
+
+      Afin de déterminer les manifestations et les causes de cette maladie, on propose les données suivantes :
+
+      **Donnée 1 :** Le document 1 présente deux schémas simplifiés montrant les modifications au niveau de la fibre musculaire lorsqu'elle passe de l'état de relâchement à l'état de contraction chez une personne saine.
+
+      [[figure:2024-r-x1-document-1]]
+    questions:
+      - id: "1"
+        revoir: pilote/muscle
+        stem: |-
+          **1.** A partir du document 1, **décrivez** la répartition des ions Ca²⁺ au niveau de la fibre musculaire à l'état relâché et à l'état contracté, puis **établissez** le lien entre l'état du canal RyR1, la répartition des ions Ca²⁺ et l'état du muscle. **(1 pt)**
+        corrige_officiel: |-
+          **Description : (0,5pt)**
+
+          - Etat relâché : Ca²⁺ se localise au niveau du réticulum sarcoplasmique.
+          - Etat contracté : Ca²⁺ se localise essentiellement au niveau du sarcoplasme.
+
+          **Lien entre l'état du canal RyR1, la répartition des ions Ca²⁺ et l'état du muscle : (0,5pt)**
+
+          - Canal RyR1 fermé → Ca²⁺ concentré au niveau du réticulum sarcoplasmique → muscle relâché.
+          - Canal RyR1 ouvert → Ca²⁺ concentré au niveau du sarcoplasme → muscle contracté.
+        reasoning: |-
+          **Repère d'abord les lieux.** Le réticulum sarcoplasmique est un sac à l'intérieur de la fibre : c'est la réserve de calcium. Le sarcoplasme est tout ce qui l'entoure. Le canal RyR1 est une porte dans la paroi du sac.
+
+          **Décrire.** Regarde où sont les petits ronds.
+
+          - Muscle relâché : ils sont tous **dans** le réticulum.
+          - Muscle contracté : ils sont presque tous **dehors**, dans le sarcoplasme. Il en reste un seul dans le réticulum.
+
+          **Établir le lien.** Relie les trois choses dans l'ordre : la porte, le calcium, le muscle.
+
+          - Porte fermée → le calcium reste dans le sac → muscle relâché.
+          - Porte ouverte → le calcium sort dans le sarcoplasme → muscle contracté.
+
+          **L'oubli fréquent :** écrire seulement la ligne du muscle contracté. Il faut **les deux** états.
+      - id: "2"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 2 :** Des études ont permis de construire un modèle explicatif du mode d'action du Ca²⁺ lors de la contraction musculaire au niveau de la myofibrille. Le document 2 présente ce modèle.
+
+          [[figure:2024-r-x1-document-2]]
+
+          **2.** En vous basant sur les données du document 2, **expliquez** les modifications au niveau de la myofibrille en passant de l'état 1 à l'état 2, en **précisant** le rôle des ions Ca²⁺ dans la contraction musculaire. **(1 pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          En présence des ions Ca²⁺ → fixation du Ca²⁺ sur la troponine → translation de la tropomyosine **(0,25pt)**
+
+          → Libération des sites de fixation de têtes de myosine sur l'actine → formation du complexe Acto-myosine **(0,25pt)**
+
+          → Libération de ADP et Pi → rotation des têtes de myosine vers le centre du sarcomère **(0,25pt)**
+
+          → Glissement des filaments d'actines par rapport aux filaments de myosine → contraction musculaire **(0,25pt)**
+        reasoning: |-
+          **Compare les deux coupes, à gauche.** Dans l'état 1, la tropomyosine est posée devant le site de fixation. La tête de myosine ne peut pas toucher l'actine. Dans l'état 2, la tropomyosine s'est déplacée : la tête touche l'actine.
+
+          **Raconte les étapes dans l'ordre.** Le corrigé donne 0,25 point pour chacune des quatre.
+
+          1. Le Ca²⁺ se fixe sur la **troponine**. Elle entraîne la **tropomyosine**, qui se déplace.
+          2. Le site de fixation est libre. La tête de myosine s'accroche à l'actine : c'est le **complexe acto-myosine**.
+          3. L'**ADP** et le **Pi** quittent la tête. Elle **pivote** vers le centre du sarcomère.
+          4. En pivotant, elle tire l'actine. L'actine **glisse** : le muscle se contracte.
+
+          **Le rôle du Ca²⁺, en une phrase :** il libère les sites de l'actine, et permet ainsi à la myosine de s'y attacher.
+
+          **Le piège :** écrire que le Ca²⁺ se fixe sur la myosine ou sur l'actine. Sur le document, il est sur la **troponine**.
+      - id: "3"
+        revoir: pilote/muscle
+        stem: |-
+          **Donnée 3 :** Le document 3 présente l'état du canal RyR1 **au repos** chez une personne saine et une personne atteinte de la myopathie liée au RyR1.
+
+          [[figure:2024-r-x1-document-3]]
+
+          **3.** En vous basant sur le document 3, et les données précédentes, **comparez** l'état du canal RyR1 au repos chez la personne saine et la personne atteinte de la maladie, puis **expliquez** les contractures musculaires observées chez la personne atteinte de la myopathie liée au RyR1. **(1 pt)**
+        corrige_officiel: |-
+          **Comparaison : (0,25pt)**
+
+          A l'état du repos :
+
+          - Chez la personne saine → canal RyR1 fermé.
+          - Chez la personne atteinte → canal RyR1 ouvert.
+
+          **Explication : (0,75pt)**
+
+          A l'état du repos chez la personne malade :
+
+          Dysfonctionnement de fermeture du canal RyR1 qui reste ouvert → passage du Ca²⁺ du réticulum sarcoplasmique vers le sarcoplasme (fuite du Ca²⁺) → contraction musculaire prolongée (contracture).
+        reasoning: |-
+          **Comparer.** Au repos, le canal est **fermé** chez la personne saine et **ouvert** chez la personne malade.
+
+          **Expliquer.** Le mot important est « au repos » : le muscle devrait être relâché. Suis la chaîne.
+
+          - Le canal ne se ferme pas bien : il reste ouvert.
+          - Le Ca²⁺ fuit du réticulum vers le sarcoplasme.
+          - Il se fixe sur la troponine et libère les sites de l'actine (document 2).
+          - Les têtes de myosine s'attachent et tirent : le muscle se contracte.
+          - Le Ca²⁺ continue de fuir : la contraction **dure**. C'est la contracture.
+
+          **L'oubli fréquent :** passer directement de « canal ouvert » à « contracture ». L'énoncé dit « et les données précédentes » : utilise ce que tu as montré aux questions 1 et 2.
