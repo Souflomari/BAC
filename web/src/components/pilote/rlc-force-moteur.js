@@ -214,13 +214,12 @@ const STEPS=[
     [`${d0(N0*(L_FANT/L_H)/2)} Hz`,false,'Tu as fait croître N₀ avec L. T₀ croît avec L, donc N₀ = 1/T₀ décroît.','Quand L grandit, la période propre T₀ grandit : et la fréquence propre ?']]),
     reveal:[{p:{ghL:1},d:1300}],
     apres:{html:`<p>L est multipliée par ${fr(L_FANT/L_H,0)} : √(LC) double, N₀ est divisée par ${fr(Math.sqrt(L_FANT/L_H),0)}.</p>`}}},
-{cle:'rappel',beat:5,scene:'circuit',set:CI({jeu:'gbf',Nt:NT_N0,amp:1,vol:1,lec:0,lecV:`${Uv} V`,lecA:`${I0v} mA`,tit:'Rappel',sub:`*U* = ${Uv} V · *N* = *N*_{0}`}),sujet:'l’impédance à la résonance, U/I₀',
+{cle:'rappel',beat:5,scene:'circuit',set:CI({jeu:'gbf',Nt:NT_N0,amp:1,vol:1,lec:1,lecV:`${Uv} V`,lecA:`${I0v} mA`,tit:'Rappel',sub:`*U* = ${Uv} V · *N* = *N*_{0}`}),sujet:'l’impédance à la résonance, U/I₀',
   text:['Mi-parcours : une pause, puis un rappel.','À la résonance, l’impédance Z₀ du circuit vaut…'],
   verifie:{...VF([
     [`${d0(U_EFF/I0)} Ω`,true,`Oui : Z₀ = U/I₀ = ${Uv}/${fr(I0,3)} = ${d0(U_EFF/I0)} Ω.`],
     [`${Z125v} Ω`,false,`Tu as gardé l’impédance de ${Ne} Hz. Z dépend de N : elle change quand on change la fréquence.`,'Z a-t-elle la même valeur à toutes les fréquences ?'],
-    ['0 Ω',false,'Tu as pensé que L et C se compensent et que plus rien ne s’oppose au courant. L’ampèremètre lit pourtant une intensité finie.','Que lit l’ampèremètre à N₀ : un courant infini, ou un courant fini ?']]),
-    reveal:[{p:{lec:1},d:700}]}},
+    ['0 Ω',false,'Tu as pensé que L et C se compensent et que plus rien ne s’oppose au courant. L’ampèremètre lit pourtant une intensité finie.','Que lit l’ampèremètre à N₀ : un courant infini, ou un courant fini ?']])}},
 
 /* ===== 6. la résistance ===== */
 {cle:'r-pari',beat:6,scene:'courbe',set:RES({sm:1,tit:'Une autre résistance',sub:`*R* + *r* : ${RTv} Ω → ${RT2v} Ω · *U* = ${Uv} V`}),

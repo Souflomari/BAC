@@ -68,7 +68,7 @@ export default {
       "cos φ = 1/√2 pris à la résonance": "rlcf.cos-phi-racine2",
     },
     "force-bobine": {
-      "préfixe non converti": "i", "π² oublié": "i", "résistance de la bobine oubliée": "rl.r-oubliee", "u et i en quadrature à la résonance": "rlcf.quadrature-resonance",
+      "préfixe non converti": "i", "π² oublié": "i", "résistance de la bobine oubliée": "rl.r-oubliee", "u et i en quadrature à la résonance": "rlcf.quadrature-resonance", "déphasage maximal à la résonance": "rlcf.quadrature-resonance", "résistance forte prise pour une résonance aiguë": "rlcf.r-grande-aigue",
       "Q = ΔN/N₀": "rlcf.q-inverse", "Q prise indépendante de R": "rlcf.q-independant-r", "I₀ lue au mauvais endroit": "i",
     },
   },
