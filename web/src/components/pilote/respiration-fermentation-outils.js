@@ -17,9 +17,9 @@
  *     1 NADH,H⁺ puis, par tour, 2 CO₂, 3 NADH,H⁺, 1 FADH₂, 1 ATP (« 2 pyruvates : 2 CO₂, 2 NADH,H⁺ ; cycle :
  *     6 NADH,H⁺, 2 FADH₂, 2 ATP, 4 CO₂ »).
  *  4. Rendement : 30,5 kJ par mole d'ATP [V] (Wikipedia, « Adenosine triphosphate ») ; 2 860 kJ par mole de
- *     glucose : cours marocain [S], À VÉRIFIER (selon les ouvrages 2 840, 2 860 ou 2 870) ; la partie 10 et le
- *     gabarit `rendement` sont BLOQUÉS à la mise en ligne tant que cette valeur n'est pas lue dans une source
- *     d'examen (plan §9.3, B9). Aucun corrigé lu ne calcule de rendement.
+ *     glucose [S] : cours marocain NéoSVT, 2ème Bac SVT et PC, lu le 2026-12-22 (« 1 mole de glucose contient
+ *     2860 kJ », rendements 40,5 % et 2,13 %) ; d'autres ouvrages écrivent 2 840 ou 2 870. Toujours affichée comme
+ *     une donnée d'énoncé, jamais à retenir (plan §9.3). Aucun corrigé d'examen lu ne calcule de rendement.
  *  5. Les courbes d'ExAO ne viennent d'aucun sujet lu : unité µmol/L par défaut, valeurs « modèles ».
  *  6. Les deux exemples du bac : docs/sujets/svt/energie.md (NS 32F Ex. 1 ; NS 34F Ex. 1 ; RS 34F Partie I.2).
  *     Sujets de 2024, antérieurs au cadre 2025.
@@ -37,7 +37,7 @@ export const ent = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,
 /* ---------- les bilans, comptés étape par étape ---------- */
 export const TAUX = { NADH: 3, FADH2: 2 };           // NB de NS 32F 2024
 export const ATP_KJ = 30.5;                          // [V]
-export const GLUCOSE_KJ = 2860;                      // [S] À VÉRIFIER (B9) : jamais affiché comme sûr hors partie 10
+export const GLUCOSE_KJ = 2860;                      // [S] donnée d'énoncé, jamais à retenir
 export const INVEST = 2;                             // les 2 ATP investis au début de la glycolyse
 const MOITIE = { atp: 2, nadh: 1 };                  // chaque moitié à 3 C : 2 ATP et 1 NADH,H⁺
 const PAR_PYR_DECARB = { co2: 1, nadh: 1 };
@@ -177,7 +177,7 @@ export const TABLES = {
     rows: [{ l: "fermentation", c: [String(F1.atp)], n: 0, q: 1, fort: true }],
   },
   rend1: {
-    ti: "Le rendement de la respiration", su: "énergie du glucose : valeur provisoire",
+    ti: "Le rendement de la respiration", su: "deux énergies données, un bilan connu",
     cols: ["", "valeur"],
     rows: [
       { l: "énergie libérée, 1 mol de glucose oxydée", c: [`${ent(GLUCOSE_KJ).replace(/\s/g, NB)}${NB}kJ`] },

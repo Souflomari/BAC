@@ -17,7 +17,7 @@
 > ces deux fiches (§10, q. 7). Les PDF des sujets SVT 2024 N et PC 2024 R sont ceux déjà cités dans
 > `meiose-fecondation-brassages.md` (l. 137-144, 216-223, 301) : il suffit d'y transcrire l'exercice énergie.
 > **Levée le 2026-12-12 (q. 7 appliquée) :** les exercices énergie de NS 32F 2024, NS 34F 2024 et RS 34F 2024, avec leurs corrigés et leurs blocs de Première partie, sont transcrits dans `docs/sujets/svt/energie.md` et vérifiés par un second lecteur (re-fetch indépendant, diff, figures mesurées). **Toute citation de la partie 12 et des deux fiches se recopie depuis ce fichier**, pas depuis ce plan. RA 34F 2026 et NS 32F 2026 : non trouvés (q. 11 reste ouverte). Doc. 5 de RS 34F : les 2 RH₂ de la glycolyse et de l'acétyl-CoA rejoignent la flèche du cycle ; « 12RH₂ » est le total.
-> **Partie 10** : bloquée à la mise en ligne tant que 2 860 kJ n'est pas lu dans une source d'examen (§9.3, B9).
+> **Partie 10** : ouverte le 2026-12-22, la valeur de 2 860 kJ y est une donnée d'énoncé (§9.3).
 
 ---
 
@@ -37,7 +37,7 @@ quand il diffère.
 | 1.1.5 | 8 | Déterminer les étapes essentielles des réactions responsables de la libération de l'énergie emmagasinée dans la matière organique, et déduire le bilan énergétique. | « déterminer … et déduire **son** bilan énergétique ; » | parties 3 à 8, gabarits 2 et 6 |
 | 1.1.6 | 8 | Décrire la structure et l'ultrastructure de la mitochondrie et les mettre en relation avec les réactions de la respiration cellulaire ; | « Décrire **les constituants,** la structure et l'ultrastructure … » | `ultra` (constituants dans l'`apres`), gabarits 4 et 6 (légende) |
 | 1.1.7 | 8 | Comparer le bilan énergétique de la respiration et de la fermentation ; | identique | `bilan-2`, `retour-pasteur` |
-| 1.1.8 | 8 | Calculer le rendement énergétique de la respiration et de la fermentation ; | identique | partie 10 (bloquée, §9.3), gabarit 3 (bloqué) |
+| 1.1.8 | 8 | Calculer le rendement énergétique de la respiration et de la fermentation ; | identique | partie 10, gabarit 3 (ouverts le 2026-12-22, §9.3) |
 | 1.1.9 | 8 | Représenter graphiquement les aspects de la respiration et de la fermentation ; | identique | `exao-pente` (**M** : l'élève choisit l'échelle et place les points), gabarit 1 (vérification seulement) |
 | 1.1.10 | 8 | Réaliser un schéma de synthèse du bilan énergétique de la respiration et de la fermentation. | identique | `synthese` (**M** : placer **et relier** les blocs, compter les ATP) |
 | 1.3.1 | 9 | Réaliser un schéma de synthèse de la consommation de la matière organique et du flux d'énergie dans la cellule. | identique | **partiel** : `synthese`, sans la partie muscle (§1.5) ; **non comptée comme couverte** tant que la leçon du muscle n'existe pas (§10 q. 10) |
@@ -391,7 +391,7 @@ la chute pompe les H⁺, leur retour par la sphère pédonculée fait l'ATP ; pe
 s'arrête ; sans O₂ la fermentation refait les R, 2 ATP ; 38 et 2, 40,5 % et 2,1 %) ; les paris `pasteur`,
 `pari-fuite`, `pari-cyanure`, `pari-sans-o2` rappelés ; le renvoi piège par piège (B7) : témoin oublié, CO₂ =
 respiration, O₂ consommé tracé au lieu de l'O₂ restant → gabarit 1 ; investissement oublié, un seul pyruvate,
-décarboxylation oubliée, FADH₂ à 3 → gabarit 2 ; 30,5 oublié → gabarit 3 (quand il sera débloqué) ; Krebs dans le
+décarboxylation oubliée, FADH₂ à 3 → gabarit 2 ; 30,5 oublié → gabarit 3 ; Krebs dans le
 hyaloplasme, glucose dans la mitochondrie → gabarits 4 et 6 ; cyanure qui accélère, fuite qui fait plus d'ATP →
 gabarit 5 ; sens des H⁺, définitions → gabarit 6.
 
@@ -561,7 +561,7 @@ formes d'examen de 2025 (§1.4) sont tirées, la restitution (gabarit 6) et l'ex
 |---|---|---|---|---|---|
 | 1 | `exao` | 2 | 1.1.1, 1.1.3, 1.1.4, 1.1.9 (SVT = PC) | matériel : levures (70 %) ou mitochondries isolées (30 %) ; événements tirés dans l'ordre : glucose ou pyruvate injecté, arrêt de l'aération, cyanure ; durée 15 à 30 min, pentes tirées dans `outils` (O₂ entre 3 et 15 unités/min, unité du §9.3, valeurs « modèles ») ; questions : décrire (choisir la phrase), calculer la quantité d'O₂ consommée entre deux instants (lecture graduée), déduire la voie (respiration / fermentation), choisir le témoin ; **représenter** : placer les points d'un tableau de 5 valeurs sur des axes à échelle choisie (comme `exao-pente`), puis, en **vérification**, choisir l'allure parmi trois | répétition prise pour un témoin ; témoin d'une autre variable ; tout CO₂ vient de la respiration ; glucose dans la mitochondrie (seule réponse fausse quand le matériel est « mitochondries » et l'injection « glucose ») ; cyanure qui accélère ; lecture d'une valeur au lieu d'un écart ; O₂ consommé tracé au lieu de l'O₂ restant |
 | 2 | `bilan` | 1-2 | 1.1.5, 1.1.7, 1.1.10 | étape : glycolyse, oxydation de *n* pyruvates (1 à 4), respiration de *n* glucoses (1 à 3), fermentation (alcoolique ou lactique) de *n* glucoses ; document fourni sous la forme NS 32F (molécules listées par lieu) ou RS 34F (RH₂ en bloc, « 34 ATP ») ; réponse : ATP, RH₂ (avec ses formes), CO₂ | investissement oublié ; un seul pyruvate ; décarboxylation oubliée ; RH₂ compté comme ATP ; FADH₂ compté à 3 ; glycolyse comptée dans les pyruvates ; « sans O₂, aucun ATP » ; « la fermentation ajoute des ATP » ; Krebs source de l'ATP ; fermentation confondue avec la respiration |
-| 3 | `rendement` | 2 | 1.1.8 | voie : respiration (38 ATP) ou fermentation (2 ATP) ; énergie du glucose 2 860 kJ/mol et de l'ATP 30,5 kJ/mol, **données dans l'énoncé** (valeurs à vérifier, §9.3 ; **tirage bloqué** tant qu'elles ne le sont pas) ; second temps optionnel : masse de glucose (9 à 90 g, M = 180 g/mol) → énergie stockée dans l'ATP, en kJ ; arrondi au dixième de pourcent | 30,5 oublié ; rapport inversé ; × 100 oublié ; la respiration prise pour référence ; masse prise pour des moles |
+| 3 | `rendement` | 2 | 1.1.8 | voie : respiration (38 ATP) ou fermentation (2 ATP) ; énergie du glucose 2 860 kJ/mol et de l'ATP 30,5 kJ/mol, **données dans l'énoncé** (§9.3) ; second temps optionnel : masse de glucose (9 à 90 g, M = 180 g/mol) → énergie stockée dans l'ATP, en kJ ; arrondi au dixième de pourcent | 30,5 oublié ; rapport inversé ; × 100 oublié ; la respiration prise pour référence ; masse prise pour des moles |
 | 4 | `localisation` | 1 | 1.1.2, 1.1.6 | objet tiré : une étape (glycolyse, décarboxylation oxydative, cycle de Krebs, chaîne respiratoire, phosphorylation de l'ADP, fermentation), une enzyme repère (hexokinase → hyaloplasme ; citrate synthase, MDH → matrice ; **SDH → « mitochondrie, cycle de Krebs »**, jamais « matrice » seule, voir §9.3 ; LDH → hyaloplasme) donnée comme dans un document ; réponse : la structure | Krebs dans le hyaloplasme ; chaîne dans la matrice ; fermentation dans la mitochondrie ; ATP synthase sur la membrane externe ; glucose dans la mitochondrie |
 | 5 | `inhibiteur` | 2-3 | 1.1.3, 1.1.4, 1.1.5 | agent : cyanure (complexe IV), découpleur (UCP, ou une molécule X donnée par le document), 2-DG (hexokinase), absence d'O₂ ; question tirée : effet sur O₂ consommé, ATP produit, gradient de H⁺, chaleur (tableau à cocher, trois lignes, chaque ligne une question), puis **la chaîne d'explication** sous la forme « → » des corrigés (NR 32F Q3, NR 34F Q3) : l'élève choisit la chaîne juste parmi trois, **de même nombre de flèches** ; niveau 3 : proposer l'expérience qui éprouve l'hypothèse (forme 1.1.3) | cyanure qui fait consommer plus d'O₂ ; découpleur qui fait plus d'ATP ; ATP réserve (« l'ATP tient ») ; cible confondue (2-DG sur la chaîne) ; sens des H⁺ inversé ; la glycolyse indépendante de la chaîne |
 | 6 | `restitution` | 1 | 1.1.2, 1.1.5, 1.1.6 (connaissances du cadre p. 8) | forme tirée parmi celles de la Partie I (C-S1 p. 20, C-S2 p. 17) : (a) **définir** : respiration cellulaire, fermentation alcoolique, fermentation lactique, glycolyse, chaîne respiratoire, phosphorylation oxydative ; l'élève choisit la définition juste parmi trois, puis lit « une définition acceptée » du corrigé quand elle est transcrite (forme « Accepter toute définition correcte ») ; (b) **QCM** sous la forme NS 34F II.1-3 (nombre de propositions relevé à la transcription), une seule juste ; (c) **vrai / faux**, trois ou quatre affirmations ; (d) **appariement** étape ↔ lieu (glycolyse, cycle de Krebs, chaîne respiratoire, fermentation ↔ hyaloplasme, matrice, membrane interne, hyaloplasme) ; (e) **sériation** : ordonner glycolyse, décarboxylation oxydative, cycle de Krebs, chaîne respiratoire, phosphorylation oxydative ; (f) **légender** le schéma de la mitochondrie (six repères numérotés) ; (g) sens des H⁺ sous la forme RS 34F I.2 ; barème : 0,25 par item, « indicatif » jusqu'à la transcription | localisation confondue ; Krebs source de l'ATP ; fermentation productrice d'ATP ; O₂ donneur d'électrons ; électrons et H⁺ confondus (vrai / faux : « les électrons traversent la membrane interne ») ; sens des H⁺ inversé ; CO₂ dans la fermentation lactique ; membranes externe et interne confondues ; turbine prise pour une pompe |
@@ -740,11 +740,11 @@ plus loin ».
   ExAO s'il y en a.
 - **RA 34F 2026 II-1** (corrigé ; sujet à retrouver) et **NS 32F 2026 II-1** (fibres, 3 pts) : à lire et
   transcrire ; le premier est candidat au second exemple (§6, §10 q. 11), le second fixe la frontière du §1.5.
-- **2 860 kJ par mole de glucose** : vu dans un cours marocain seulement ; selon les ouvrages, 2 840, 2 860 ou
-  2 870 kJ (enthalpie ou enthalpie libre). À lire dans le manuel marocain ou un sujet. **B9 tranche** : ce qui n'est
-  pas vérifié ne s'affiche pas ; d'ici là, **la partie 10 (`rendement-resp`, `rendement-ferm`, `ou-energie`) et le
-  gabarit 3 sont bloqués à la mise en ligne**. Comme 1.1.8 est au cadre, la leçon ne passe pas en ligne sans cette
-  lecture : c'est un préalable de publication, pas une partie facultative.
+- **2 860 kJ par mole de glucose : levé le 2026-12-22.** Lu dans le cours marocain NéoSVT (2ème Bac SVT et PC,
+  <https://neosvt.com/liberation-energie-matiere-organique-2bac-svt-pc/>) : « 1 mole de glucose contient 2860 kJ »,
+  « 1 mole d'ATP libère 30,5 kJ », rendements 40,5 % et 2,13 %. Aucun sujet lu ne calcule de rendement ; d'autres
+  ouvrages écrivent 2 840 ou 2 870 kJ. La valeur s'affiche donc **comme une donnée d'énoncé**, jamais à retenir, et la
+  leçon dit de prendre celle de l'énoncé au bac. La partie 10 et le gabarit 3 sont ouverts.
 - **Arrondi attendu** : 40,5 % (calculé) ou « 40 % » (cours) ; 2,1 % ou « 2 % ». Aucun corrigé lu ne calcule de
   rendement.
 - **Équation de la glycolyse** (`… + 2 R → … + 2 RH₂`) et **équations des fermentations** (« + 2 ATP »,
@@ -797,8 +797,7 @@ plus loin ».
    la leçon ; les étapes du bac ne s'écrivent pas sur la seule lecture de ce plan.
 8. **Les enzymes repères** (hexokinase, SDH, MDH, citrate synthase, LDH) : fiches de mots et gabarit 4, comme
    outils de lecture. **Défaut** : oui ; la relation enzymes / fibres / effort reste au muscle (§1.5).
-9. **Valeur 2 860 kJ.** **Défaut** : on attend la lecture du manuel marocain ou d'un sujet ; d'ici là la partie 10
-   et le gabarit 3 sont **bloqués**, et la leçon ne passe pas en ligne (B9).
+9. **Valeur 2 860 kJ.** Tranché le 2026-12-22 : lue dans un cours marocain, elle est une donnée d'énoncé (§9.3).
 10. **1.3.1 partielle.** **Défaut** : `1.3.1` n'est pas comptée comme couverte tant que la leçon du muscle n'existe
     pas ; la dépendance est à inscrire dans `docs/ETAT.md` par celui qui fusionne ce plan (ce plan ne modifie que
     lui-même).

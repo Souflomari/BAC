@@ -110,6 +110,16 @@ export const RESPIRATION_FERMENTATION: CatalogueLecon = {
         "glycolyse comptée dans le bilan des pyruvates": "rf.glycolyse-pyruvates",
       },
     },
+    "rendement": {
+      capacites: ["svt-svt 1.1.8", "svt-pc 1.1.8"], niveau: 2, optionsQcm: 3,
+      erreurs: {
+        "30,5 kJ par ATP oublié": "rf.rendement-oubli-atp",
+        "rapport du rendement inversé": "rf.rendement-inverse",
+        "pourcentage oublié": "rf.pourcentage-oublie",
+        "la respiration prise pour référence": "rf.rendement-reference",
+        "masse prise pour un nombre de moles": "inattention",
+      },
+    },
     "localisation": {
       capacites: ["svt-svt 1.1.2", "svt-pc 1.1.2", "svt-svt 1.1.6", "svt-pc 1.1.6"], niveau: 1, optionsQcm: 3,
       erreurs: {

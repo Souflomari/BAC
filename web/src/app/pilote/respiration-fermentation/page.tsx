@@ -4,8 +4,7 @@
  *
  * Plein écran sous l'en-tête : la scène prend la largeur, le script se lit à droite. Pas de pied
  * de page : la leçon occupe la hauteur de la fenêtre. Elle reprend la feuille de style commune
- * des pilotes et n'y ajoute que ses contrôles. Non liée depuis l'accueil : la leçon n'est montrée
- * aux élèves qu'après la relecture du plan (docs/refonte/specs/respiration-fermentation.md, §9 « à vérifier » : la partie 10, le rendement, attend la valeur de 2 860 kJ).
+ * des pilotes et n'y ajoute que ses contrôles.
  */
 
 import type { Metadata } from "next";

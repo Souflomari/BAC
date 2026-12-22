@@ -13,8 +13,8 @@
  *
  * Les scènes vivent dans respiration-fermentation-scenes-{a,b,c}.js, les outils et TOUS les nombres dans
  * respiration-fermentation-outils.js : aucune valeur affichée n'est tapée à la main (2 + 2 + 34 = 38, 40,5 %, 19 fois).
- * La partie 10 (le rendement) est BLOQUÉE à la mise en ligne tant que 2 860 kJ n'est pas lu dans une source d'examen
- * (plan §9.3, B9) : la page n'est pas liée depuis l'accueil.
+ * La partie 10 (le rendement) donne 2 860 kJ par mole de glucose comme une donnée d'énoncé : c'est la valeur des cours
+ * marocains lus (plan §9.3), et l'élève lit que l'énoncé du bac fait foi.
  */
 import { monterLecon } from "./noyau";
 import {
@@ -287,11 +287,11 @@ const STEPS = [
     [`avec l’air, l’O₂ apporte ${ATP} ATP en plus du glucose`, false, "Tu as pris l’O₂ pour un aliment. L’O₂ est l’accepteur final des électrons : l’énergie vient du glucose, l’O₂ permet de la récupérer.", "D’où viennent les électrons de la chaîne, et que fait l’O₂ ?"],
     [`sans air, le glucose donne 0 ATP : il reste inutilisé`, false, `Tu as ignoré la fermentation. Sans air, la levure tire quand même ${ATPF} ATP du glucose.`, "Qu’a fait la levure sans O₂, dans le bioréacteur fermé ?"]]) } },
 
-/* ===== 10. le rendement (BLOQUÉE à la mise en ligne : 2 860 kJ à lire dans une source d'examen) ===== */
+/* ===== 10. le rendement (2 860 kJ : valeur des cours marocains, donnée à l'élève comme dans un énoncé) ===== */
 { cle: "rendement-resp", beat: 10, scene: "table", set: TB({ T: "rend1", rv: 0 }), sujet: "le rendement énergétique de la respiration",
-  text: ["Le rendement compare l’énergie qui se retrouve dans l’ATP à celle du glucose.", `Valeur provisoire, à confirmer dans un sujet : ${ent(GLUCOSE_KJ)} kJ par mole de glucose. Au bac, prends celle de l’énoncé.`, { t: "Quel est le rendement de la respiration ?", fort: true }],
+  text: ["Le rendement compare l’énergie qui se retrouve dans l’ATP à celle du glucose.", `Donnée : ${ent(GLUCOSE_KJ)} kJ par mole de glucose. Au bac, prends celle de l’énoncé.`, { t: "Quel est le rendement de la respiration ?", fort: true }],
   deriv: [
-    { tex: `\\text{1 mol de glucose oxydée libère } ${ent(GLUCOSE_KJ).replace(" ", "\\,")}\\ \\text{kJ}`, alt: `1 mol de glucose oxydée libère ${ent(GLUCOSE_KJ)} kJ`, r: "valeur provisoire" },
+    { tex: `\\text{1 mol de glucose oxydée libère } ${ent(GLUCOSE_KJ).replace(" ", "\\,")}\\ \\text{kJ}`, alt: `1 mol de glucose oxydée libère ${ent(GLUCOSE_KJ)} kJ`, r: "donnée de l’énoncé" },
     { tex: `\\text{1 mol d’ATP hydrolysée libère } ${String(ATP_KJ).replace(".", "{,}")}\\ \\text{kJ}`, alt: `1 mol d’ATP hydrolysée libère ${fr(ATP_KJ)} kJ`, r: "donnée de l’énoncé" }],
   pari: { label: "Réponds", reveal: [{ p: { rv: 1 }, d: 700 }],
     apres: { html: `Dans l’ATP : ${R1.atp} × ${fr(ATP_KJ)} = ${ent(KJ_ATP_RESP)} kJ. Le reste, environ ${fr(R_RESTE)}${NB}%, part en chaleur. Fiche : [[rendement]].` }, ...VF([

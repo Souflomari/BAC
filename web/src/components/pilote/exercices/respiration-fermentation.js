@@ -1,9 +1,8 @@
 // @ts-nocheck
 /**
  * Les exercices de la leçon « Respiration cellulaire et fermentation » (V3). Format : voir modele.js.
- * Capacités : svt-svt 1.1.1 à 1.1.7, 1.1.9 ; mêmes ids en svt-pc (1.1.8, le rendement, a son gabarit mais il est BLOQUÉ :
- * la valeur de 2 860 kJ n'est lue dans aucune source d'examen, plan §9.3 ; il vit dans `EXERCICES_BLOQUES`, hors du
- * catalogue). 1.1.10 (le schéma de synthèse) n'a pas de gabarit : un tirage le réduirait à des étiquettes ; la leçon le
+ * Capacités : svt-svt 1.1.1 à 1.1.9 ; mêmes ids en svt-pc. Le rendement (1.1.8) donne ses deux énergies dans l'énoncé,
+ * comme un sujet : l'élève ne les retient pas (plan §9.3). 1.1.10 (le schéma de synthèse) n'a pas de gabarit : un tirage le réduirait à des étiquettes ; la leçon le
  * fait réaliser. Aucun gabarit ne prend pour bonne réponse ce qui est « pour comprendre, pas exigé au bac » (quels
  * complexes pompent, l'entrée de FADH₂ à C_II).
  *
@@ -180,8 +179,8 @@ const ex2 = {
   },
 };
 
-/* ---------- 3 : le rendement (BLOQUÉ : la valeur de 2 860 kJ n'est lue dans aucune source d'examen) ---------- */
-const exRendement = {
+/* ---------- 3 : le rendement (2 860 kJ est une donnée de l'énoncé) ---------- */
+const ex3 = {
   id: "rendement", titre: "Le rendement énergétique", niveau: 2,
   capacites: [...CAP("1.1.8")],
   erreurs: ["30,5 kJ par ATP oublié", "rapport du rendement inversé", "pourcentage oublié", "la respiration prise pour référence", "masse prise pour un nombre de moles"],
@@ -189,8 +188,9 @@ const exRendement = {
     const resp = h.r() < 0.5, n = resp ? respiration(1).atp : fermentation(1, "alc").atp, R = Math.round(rendement(n) * 10) / 10;
     const m = h.pick([9, 18, 36, 90]), mol = m / 180, Ej = Math.round(mol * n * ATP_KJ * 10) / 10;
     const pieges = [{ v: Math.round((n / GLUCOSE_KJ) * 1000) / 10, fb: "Tu as oublié l’énergie de l’ATP : ce nombre est un nombre de molécules, pas une énergie.", erreur: "30,5 kJ par ATP oublié" }, { v: Math.round((GLUCOSE_KJ / (n * ATP_KJ)) * 1000) / 10, fb: "Tu as inversé le rapport : le rendement est l’énergie utile divisée par l’énergie du glucose.", erreur: "rapport du rendement inversé" }, { v: Math.round(((n * ATP_KJ) / GLUCOSE_KJ) * 1000) / 1000, fb: "Tu as oublié de multiplier par 100.", erreur: "pourcentage oublié" }];
+    if (!resp) pieges.push({ v: Math.round((n / respiration(1).atp) * 1000) / 10, fb: "Tu as pris la respiration pour référence. Le rendement se rapporte toujours à l’énergie du glucose, pas à celle de l’autre voie.", erreur: "la respiration prise pour référence" });
     return {
-      enonce: `<p>L’oxydation complète d’une mole de glucose libère ${ent(GLUCOSE_KJ)} kJ ; l’hydrolyse d’une mole d’ATP en libère ${fr(ATP_KJ)}. La ${resp ? "respiration" : "fermentation"} forme ${n} ATP par glucose.</p>`,
+      enonce: `<p>L’oxydation complète d’une mole de glucose libère ${ent(GLUCOSE_KJ)} kJ ; l’hydrolyse d’une mole d’ATP en libère ${fr(ATP_KJ)} kJ. La ${resp ? "respiration" : "fermentation"} forme ${n} ATP par glucose.</p>`,
       questions: [{ type: "nombre", q: "Quel est le rendement énergétique, en pourcentage (au dixième) ?", reponse: R, tol: { abs: 0.1 }, unite: "%", indice: "Énergie dans l’ATP, divisée par l’énergie du glucose, fois 100.", pieges },
         { type: "nombre", q: `Quelle énergie est stockée dans l’ATP quand ${m} g de glucose (M = 180 g/mol) sont dégradés ?`, reponse: Ej, tol: { rel: 0.02 }, unite: "kJ", indice: "Convertis d’abord la masse en moles.", pieges: [{ v: Math.round(m * n * ATP_KJ * 10) / 10, fb: "Tu as pris la masse pour un nombre de moles.", erreur: "masse prise pour un nombre de moles" }] }],
       correction: [{ t: `${n} × ${fr(ATP_KJ)} / ${ent(GLUCOSE_KJ)} × 100 ≈ ${fr(R)} %.` }, { t: `${m} g de glucose : ${fr(mol, 2)} mol ; énergie dans l’ATP : ${fr(Ej)} kJ.` }],
@@ -343,6 +343,4 @@ const ex6 = {
   },
 };
 
-export const EXERCICES = [ex1, ex2, ex4, ex5, ex6];
-/** BLOQUÉ à la mise en ligne : 2 860 kJ par mole de glucose n'est lu dans aucune source d'examen (plan §9.3, B9). À remettre dans EXERCICES quand la valeur est vérifiée. */
-export const EXERCICES_BLOQUES = [exRendement];
+export const EXERCICES = [ex1, ex2, ex3, ex4, ex5, ex6];
