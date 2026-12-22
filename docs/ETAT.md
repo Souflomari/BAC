@@ -58,10 +58,12 @@ reçues. Avant : séance supervisée de synchronisation (règle 7, `docs/pipelin
 ## Décisions attendues du propriétaire
 
 **Ce qui bloque le lancement**
-1. **Comptes ou pas.** Sans compte, rien de personnel n'est collecté et le site peut ouvrir tel quel. Avec des comptes, la
-   loi marocaine 09-08 (article 5) demande de nommer le responsable du traitement ; il faut aussi la suppression de compte,
-   le mot de passe oublié, l'information à l'inscription, la synchronisation des leçons v3, la démarche CNDP et la séance de
-   production. Conseil : ouvrir sans compte le 1er janvier.
+1. **Comptes et mesures : reporté par le propriétaire (22 décembre).** Il voudrait des comptes, mais pas de démarche
+   administrative pour l'instant. Donc : ouverture sans compte ; ni codes d'élèves, ni statistiques, même anonymes, sans
+   son accord. À reposer une fois le reste fini. Il vit en France : c'est le RGPD qui s'applique, pas d'abord la loi
+   marocaine. Idée à garder : cette année gratuite, puis peut-être payant (il faudrait alors un statut, un éditeur nommé
+   et un hébergement qui autorise l'usage commercial). Lancement envisagé : une page Facebook ou Instagram au nom du
+   site, partagée dans des groupes d'élèves.
 2. Une adresse de contact pour le site, et ce que diront les mentions légales. La page `/confidentialite` existe et décrit
    le site sans compte ; elle change avant l'ouverture des comptes.
 3. Cinq élèves sur l'aperçu, un vrai téléphone, un enseignant (sept points de la carte du premier semestre sans source).
