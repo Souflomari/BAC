@@ -81,7 +81,7 @@ const LIST = {
     tis: { branche: ["Loin de l’origine", "*x* de 0 à 60"], retour: ["La courbe de ln et des droites", "*y* = *mx*, avec *m* > 0"] },
     fen: () => FEN(0, T.X_BRANCHE, -1, 7), xl: "*x*", yl: "*y*",
     courbes: [COURBE(LN, { dom: [0.05, Infinity] })],
-    droites: T.DROITES.map((m) => ({ m, b: 0, lab: `*y* = ${fr(m, 1)}*x*`, lx: m === 0.5 ? 10.5 : 50, dy: m === 0.5 ? 0 : -14 })),
+    droites: T.DROITES.map((m) => ({ m, b: 0, lab: `*y* = ${fr(m, 1)}*x*`, lx: m === 0.5 ? 9 : 50, dy: m === 0.5 ? -40 : -14 })),
     pts: [{ x: T.X_CROISE, y: LN(T.X_CROISE), lab: `(${fr(T.X_CROISE, 1)} ; ${fr(LN(T.X_CROISE), 1)})`, bas: true }],
     fleches: [FLE(40, LN(40) + 1.0, 58, LN(40) + 1.0, "direction : l’axe des abscisses, noté (Ox)", { vis: "fl", lx: 0, ly: -16, ancre: "end", fin: true })],
   },
@@ -98,7 +98,7 @@ const LIST = {
     courbes: [COURBE(T.FN_U2)],
     pts: [{ x: T.U2_MIN.x, y: T.U2_MIN.y, lab: `(${T.U2_MIN.x} ; ${ent(T.U2_MIN.y)})`, bas: true }],
   },
-  lnu3: { tis: { t: ["ln d’une fonction", "*f*(*x*) = ln(3*x*)"] }, fen: () => FEN(-0.5, 5, -3, 3), xl: "*x*", yl: "*y*", courbes: [COURBE(T.FN_U3, { dom: [1e-6, Infinity] }), COURBE(LN, { dom: [1e-6, Infinity], vis: "cb2", cls: "k-a", w: 3 })], lab2: [["ln(3*x*)", 2, "k-ink", T.FN_U3], ["ln *x*", 3, "k-a", LN, 44]] },
+  lnu3: { tis: { t: ["ln d’une fonction", "*f*(*x*) = ln(3*x*)"] }, fen: () => FEN(-0.5, 5, -3, 3), xl: "*x*", yl: "*y*", courbes: [COURBE(T.FN_U3, { dom: [1e-6, Infinity] }), COURBE(LN, { dom: [1e-6, Infinity], vis: "cb2", cls: "k-a", w: 3 })], lab2: [["ln(3*x*)", 1, "k-ink", T.FN_U3, -62], ["ln *x*", 3, "k-a", LN, 44]] },
   lnsx: {
     tis: { t: ["Une étude complète", "*f*(*x*) = (ln *x*)/*x* sur ]0,+∞["] },
     fen: () => FEN(-0.5, 10, -3, 1), xl: "*x*", yl: "*y*",

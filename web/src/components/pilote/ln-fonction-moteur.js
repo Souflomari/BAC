@@ -355,7 +355,7 @@ const STEPS=[
     [`4${t_}(ln ${t_})²`,false,`Tu as mis ${t_} au numérateur : ${x_} = ${t_}² est au dénominateur, donc ${t_}² en bas, pas ${t_} en haut.`,`x = t² est au dénominateur de (ln x)²/x.`]]),
     apres:{tex:[["\\dfrac{(\\ln x)^{2}}{x}=4\\left(\\dfrac{\\ln t}{t}\\right)^{2}\\to0\\ \\text{quand}\\ t\\to+\\infty","(ln x)²/x = 4(ln t / t)² → 0 quand t → +∞"]],html:'Barème : question 1-b, 0,5 point (barème imprimé du sujet).'}}},
 {cle:'bac-2-fin',beat:8,scene:'etude',set:Z('bac23',{tt:'q1d',asy:1}),d:1,sujet:'lim f(x)/x par développement du carré',
-  text:['La question 1-c se déduit de 1-b : f tend vers −∞ en 0⁺, et la droite x = 0 est asymptote verticale.','Question 1-d : après la limite de f en +∞, on étudie f(x)/x.',{t:`Que vaut ${M(limI+'\\dfrac{(1-\\ln x)^2}{x}','lim (1 − ln x)²/x')} ?`,fort:true}],
+  text:['La question 1-c se déduit de 1-b : f tend vers −∞ en 0⁺, et la droite x = 0 est asymptote verticale.','Question 1-d : on étudie f(x)/x.',{t:`Que vaut ${M(limI+'\\dfrac{(1-\\ln x)^2}{x}','lim (1 − ln x)²/x')} ?`,fort:true}],
   html:ENO23([`d) (0,75) Calculer ${M(limI+'f(x)','lim f(x)')}, […]`]),
   deriv:[{tex:'\\dfrac{f(x)}{x}=\\dfrac{(1-\\ln x)^{2}}{x}+\\dfrac2x-\\dfrac{2}{x^{2}}',alt:'f(x)/x = (1 − ln x)²/x + 2/x − 2/x²',r:'Pour x > 0.'}],
   pari:{...VF([
