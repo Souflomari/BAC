@@ -655,11 +655,8 @@ export const EXERCICES = [
       /* trois justifications de même forme et de même longueur ; chaque leurre a sa propre erreur */
       const opt5 = h.melange([
         {
-          t: decale
-            ? "Le décalage du cadre de lecture modifie la suite de la chaîne : la protéine est anormale, d’où la maladie"
-            : ns
-              ? "La chaîne est raccourcie par un codon stop prématuré : la protéine est non fonctionnelle, d’où la maladie"
-              : "Un acide aminé de la chaîne change : la protéine est modifiée et ne fonctionne plus, d’où la maladie",
+          /* neutre : toutes les questions sont à l'écran ensemble, cette phrase ne doit pas nommer la mutation demandée avant elle */
+          t: "La mutation change le message du gène : la protéine P obtenue est anormale et ne fonctionne plus, d’où la maladie",
           ok: true,
         },
         { t: "Le code génétique de la personne a changé : ses codons ne désignent plus les mêmes acides aminés, d’où la maladie", fb: "Le code est universel : il ne change pas. C’est le message, l’allèle, qui a changé.", erreur: "confondre allèle et code" },

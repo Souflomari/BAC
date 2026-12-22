@@ -314,7 +314,7 @@ scene('transl',{
     this.rib.setAttribute('transform',`translate(${rx.toFixed(1)} 0)`);show(this.rib,p.on*clamp(p.rib*1.5,0,1));
     show(this.siteG,p.sites);show(this.ribT,1-p.lab);
     const f=Math.max(e,p.fin);   // « fin » montre la fin du message (UAA au site A) sans le dire ; « end » ajoute la légende
-    show(this.sg,p.on*(1-f));show(this.sgL,1-p.lab);show(this.eg,f);show(this.egL,e);show(this.trF,f*(1-e));
+    show(this.sg,p.on*(1-f));show(this.sgL,p.on*(1-p.lab));show(this.eg,f);show(this.egL,e);show(this.trF,f*(1-e));
     const hold=.4*p.hold;   // tant que « hold » vaut 1, l'ARNt garde son acide aminé : on peut le montrer
     this.trna.forEach(({tg,bead},c)=>{const a=clamp(k-c,0,1),l=clamp(k-c-1,0,1);
       tg.setAttribute('transform',`translate(${(-l*90).toFixed(1)} ${((1-a)*-150-l*120).toFixed(1)})`);

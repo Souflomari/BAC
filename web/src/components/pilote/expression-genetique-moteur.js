@@ -129,13 +129,13 @@ const BEATS=[
   {name:'La mutation',court:'Mutation'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
-{cle:'v-savoir',beat:0,scene:'apercu',set:{n:0},seq:[{p:{n:4},d:1800,w:200}],
+{cle:'v-savoir',beat:0,scene:'apercu',set:{n:0,d:0},seq:[{p:{n:4},d:1800,w:200}],
   text:['Avant l’énigme, quatre idées : protéine, hémoglobine, chromosome, gène.',
     'Tu les connais ? Réponds juste, et passe à l’énigme.'],
-  verifie:VF([
+  verifie:{reveal:[{p:{d:1},d:900}],...VF([
     ['Un gène est un segment d’ADN',true,'Le gène, fait d’ADN, est la recette d’une protéine.<span class="eg-saut-z"> Tu peux passer à l’énigme, ou revoir les quatre idées (Suivant). <button type="button" class="eg-saut">Passer à l’énigme →</button></span>'],
     ['Un gène est une chaîne d’acides aminés',false,'Une chaîne d’acides aminés, c’est une protéine.','Une chaîne d’acides aminés, c’est une protéine. De quoi un gène est-il fait ?'],
-    ['Une protéine s’écrit avec A, T, G, C',false,'A, T, G, C écrivent l’ADN, pas les protéines.','A, T, G, C écrivent l’ADN. De quoi une protéine est-elle faite ?']])},
+    ['Une protéine s’écrit avec A, T, G, C',false,'A, T, G, C écrivent l’ADN, pas les protéines.','A, T, G, C écrivent l’ADN. De quoi une protéine est-elle faite ?']])}},
 {cle:'proteine',beat:0,scene:'prot',set:{ch:1,beads:0,kinds:0,fold:0,hb:0},seq:[{p:{beads:16},d:3400,w:300},{p:{kinds:1},d:2600,w:300},{p:{fold:1},d:2400,w:300}],
   text:['Première idée : une [[proteine|protéine]] est une chaîne, comme un collier de perles.',
     {t:'Chaque perle est un [[acide-amine|acide aminé]]. Il en existe 20 sortes, chacune avec son nom : valine, histidine…',a:1},
@@ -226,7 +226,7 @@ const STEPS=[
 {cle:'pari-u',beat:3,scene:'trans',set:{n:0,fo:0},seq:[{p:{n:1,a3:1},d:900,w:300},{p:{fo:1},d:500,w:200}],
   text:['3. Elle assemble l’ARN, nucléotide par nucléotide : en face de chaque base, sa partenaire.',
     {t:`En face du ${TR_TPL[0]}, elle a placé un ${TR_ARN[0]}.`,a:0},
-    {t:'L’ARN n’a pas de T : il porte l’uracile (U), partenaire de A.',a:1},
+    {t:'L’ARN s’écrit avec quatre bases : A, G, C et U (l’uracile).',a:1},
     {t:`Le brin transcrit porte ensuite un ${TR_TPL[1]}. Que place-t-elle en face ?`,a:1}],
   pari:{reveal:[{p:{n:3,fo:0},d:1400}],...VF([
     ['U',true,'Oui : en face d’un A, l’ARN met un U.'],
@@ -258,12 +258,12 @@ const STEPS=[
   pari:VF([['Ce brin est-il transcrit ou non transcrit ?',true,'Oui : c’est elle qui décide. Brin transcrit : on complémente. Brin non transcrit : on recopie, avec U à la place de T.'],
     ['Combien de triplets compte ce brin ?',false,'Le nombre de triplets ne dit pas comment écrire l’ARNm. Ce qui décide : le brin est-il transcrit ou non transcrit ?','Qu’est-ce qui change la façon d’écrire l’ARNm : la longueur du brin, ou sa nature ?'],
     ['Par quel acide aminé commence la chaîne ?',false,'L’acide aminé vient après, à la traduction. Pour écrire l’ARNm, ce qui décide : le brin est-il transcrit ou non ?','On écrit l’ARNm avant de traduire. De quoi dépend son écriture ?']])},
-{cle:'v-transcription',beat:3,scene:'regle',
+{cle:'v-transcription',beat:3,scene:'regle',set:{r:2,c:0},
   text:[`Voici un fragment du brin non transcrit : ${sq(`5′-${groupe(V1)}-3′`)}.`,'Quel est l’ARNm correspondant ?'],
-  verifie:VF([
-    [sq(`3′-${groupe(toARN(compl(V1)))}-5′`),false,'Tu as pris le complémentaire du brin donné : c’est le brin transcrit, écrit avec U. L’ARNm, lui, a les bases du brin non transcrit, U pour T.','Ce brin est-il le brin transcrit, ou l’autre ?'],
+  verifie:{reveal:[{p:{r:3},d:900},{p:{c:1},d:800}],...VF([
+    [sq(`5′-${groupe(toARN(compl(V1)))}-3′`),false,'Tu as complémenté le brin donné, alors que c’est le brin non transcrit. L’ARNm a les bases du brin non transcrit, U pour T.','Ce brin est-il le brin transcrit, ou l’autre ?'],
     [sq(`5′-${groupe(toARN(V1))}-3′`),true,'Oui : les bases du brin non transcrit, avec U à la place de T.'],
-    [sq(`5′-${groupe(V1)}-3′`),false,'Les bonnes bases, mais avec des T : un ARN n’a jamais de T, il a U à la place.','Les bonnes bases… mais un ARN contient-il des T ?']])},
+    [sq(`5′-${groupe(V1)}-3′`),false,'Les bonnes bases, mais avec des T : un ARN n’a jamais de T, il a U à la place.','Les bonnes bases… mais un ARN contient-il des T ?']])}},
 
 /* ===== 4. le code ===== */
 {cle:'alphabet',beat:4,scene:'code',set:{need:1,tri:0,fill:0,pu:0,pf:0,tab:0,sel:'···',hi:''},
@@ -302,12 +302,12 @@ const STEPS=[
     [chaine(traduire(DECODE).aa.slice(1)),false,`${AUG}, le codon d’initiation, est traduit aussi : il donne Met.`,'Le codon d’initiation est-il lu, lui aussi ?']])},
 
 /* ===== 5. la traduction ===== */
-{cle:'rappel',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},sujet:'du brin à l’ARNm',
+{cle:'rappel',beat:5,scene:'transl',set:{on:0,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},sujet:'du brin à l’ARNm',
   text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',
     {t:'Un fragment de brin non transcrit commence par ATG. Par quoi commence le fragment d’ARNm correspondant ?',fort:true}],
-  verifie:VF([['AUG',true,'Oui : l’ARNm a la séquence du brin non transcrit, avec U à la place de T.'],
+  verifie:{reveal:[{p:{on:1},d:900}],...VF([['AUG',true,'Oui : l’ARNm a la séquence du brin non transcrit, avec U à la place de T.'],
     ['UAC',false,'UAC serait juste à partir du brin transcrit. À partir du brin non transcrit, on recopie, avec U à la place de T : AUG.','Le brin non transcrit et l’ARNm ont la même séquence, à une base près.'],
-    ['ATG',false,'L’ARN n’a pas de T : il porte U à sa place. L’ARNm commence par AUG.','Quelle base l’ARN ne possède-t-il pas ?']])},
+    ['ATG',false,'L’ARN n’a pas de T : il porte U à sa place. L’ARNm commence par AUG.','Quelle base l’ARN ne possède-t-il pas ?']])}},
 {cle:'ribosome',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},seq:[{p:{rib:1},d:1900,w:300},{p:{sites:1},d:900,w:600}],
   text:['Place à la traduction, dans le cytoplasme.',
     {t:`[[initiation|Initiation]] : un [[ribosome]] se fixe sur l’ARNm, au codon d’initiation ${sq(AUG)}.`,a:0},

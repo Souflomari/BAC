@@ -26,7 +26,7 @@ const perle=(parent,r,label,cls='eg-trna')=>{const bg=E('g',{},parent);E('circle
 
 /* ---------- 0. l'aperçu : les quatre idées ---------- */
 scene('apercu',{
-  p:{n:4},
+  p:{n:4,d:1},   // d : les dessins (les mots seuls tant que la question d'entrée n'a pas sa réponse)
   build(g){
     txt(g,500,150,'Quatre idées avant l’énigme','t-titre s-ink','middle');
     const X=[170,390,610,830],Y=330;this.it=[];
@@ -39,9 +39,9 @@ scene('apercu',{
     for(let k=-2;k<=2;k++)E('line',{x1:X[2]-12,x2:X[2]+12,y1:Y+k*22-4,y2:Y+k*22+4,class:'k-ink','stroke-width':2},it);this.it.push(it);
     // un gène : un segment d'ADN
     it=E('g',{},g);E('rect',{x:X[3]-90,y:Y-14,width:180,height:28,rx:3,class:'cell'},it);E('rect',{x:X[3]-30,y:Y-14,width:60,height:28,class:'reg f-a'},it);E('rect',{x:X[3]-30,y:Y-14,width:60,height:28,class:'k-a nofill','stroke-width':2},it);this.it.push(it);
-    ['protéine','hémoglobine','chromosome','gène'].forEach((t,i)=>txt(this.it[i],X[i],Y+110,t,'t-titre s-ink','middle'));
+    this.mots=['protéine','hémoglobine','chromosome','gène'].map((t,i)=>txt(g,X[i],Y+110,t,'t-titre s-ink','middle'));
   },
-  render(){this.it.forEach((g,i)=>show(g,clamp(this.p.n-i,0,1)));}
+  render(){const p=this.p;this.mots.forEach((t,i)=>show(t,clamp(p.n-i,0,1)));this.it.forEach((g,i)=>show(g,clamp(p.n-i,0,1)*p.d));}
 });
 
 /* ---------- 0. une protéine, l'hémoglobine ---------- */
