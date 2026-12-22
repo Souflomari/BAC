@@ -239,8 +239,8 @@ export function scenesB(ctx, O) {
         show(this.dmH, p.rv ? 1 : 0);
       }
 
-      // bande de virage : à bandePos=0, hors du tracé à gauche de l'axe ; masquée si bandeShow=0
-      const hasB = p.bandeMax > p.bandeMin && p.bandeShow > 0.05;
+      // bande de virage : à bandePos=0, hors du tracé à gauche de l'axe ; masquée si bandeShow=0 ou sans nom (elle glisserait vers 0 en affichant des bornes fausses)
+      const hasB = !!p.bandeLab && p.bandeMax > p.bandeMin && p.bandeShow > 0.05;
       show(this.bandeR, hasB ? 1 : 0);
       show(this.bandeT, hasB ? 1 : 0);
       show(this.bandeVir, hasB && p.jeu === "lecon" && p.bandeMax < 5 ? clamp((p.bandePos - 0.6) / 0.3, 0, 1) : 0);
@@ -259,7 +259,7 @@ export function scenesB(ctx, O) {
         this.bandeT.setAttribute("x", (leftLab ? X0 + 16 : X1).toFixed(1));
         this.bandeT.setAttribute("text-anchor", leftLab ? "start" : "end");
         this.bandeT.setAttribute("y", (yTop - 8).toFixed(1));
-        setFx(this.bandeT, p.bandeLab || `${fr(p.bandeMin, 1)} – ${fr(p.bandeMax, 1)}`);
+        setFx(this.bandeT, p.bandeLab);
         if (p.jeu === "lecon" && p.bandeMax < 5) {
           const x1 = X(VIR_LECON.hel[0]), x2 = X(VIR_LECON.hel[1]);
           this.bandeVir.setAttribute("x", x1.toFixed(1));
