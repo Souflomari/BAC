@@ -1,7 +1,7 @@
 // @ts-nocheck
 /**
  * Les exercices de la leçon « Les lois statistiques de la transmission des caractères héréditaires » (V3).
- * Format : voir modele.js. Capacités : svt-svt 3.2.1 à 3.2.4, svt-pc 2.4.1 à 2.4.4 (docs/referentiel/).
+ * Format : voir modele.js. Capacités : svt-svt 3.2.1 à 3.2.4, svt-pc 2.4.1 à 2.4.4, svt-sma 1.2.1 à 1.2.4 (mêmes libellés) (docs/referentiel/).
  *
  * La réponse est CALCULÉE par transmission-outils.js (échiquier par produit des proportions des gamètes,
  * pourcentages de recombinés, distances en cM) ; chaque leurre est une erreur classique nommée, et tout
@@ -15,7 +15,7 @@
  */
 import { echiquier, egaux, gametesLies, gametesAbsolus, fLab, texH, texAl, observe } from "../transmission-outils.js";
 
-const CAP = (...ids) => ids.flatMap((id) => [`svt-svt 3.2.${id}`, `svt-pc 2.4.${id}`]);
+const CAP = (...ids) => ids.flatMap((id) => [`svt-svt 3.2.${id}`, `svt-pc 2.4.${id}`, `svt-sma 1.2.${id}`]);
 const f0 = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 const tx = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, "{\\,}");   // un entier en TeX : 2{\,}000
 const f2 = (x, d = 2) => Number(x.toFixed(d)).toString().replace(".", ",");

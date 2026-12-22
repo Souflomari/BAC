@@ -21,10 +21,10 @@
 import type { CatalogueLecon } from "../apprentissage";
 
 const MEIOSE = ["svt-svt 3.1.3", "svt-pc 2.3.3"];
-const UN = ["svt-svt 3.2.1", "svt-pc 2.4.1"];
-const DEUX = ["svt-svt 3.2.2", "svt-pc 2.4.2"];
-const SCHEMA = ["svt-svt 3.2.3", "svt-pc 2.4.3"];
-const CARTE = ["svt-svt 3.2.4", "svt-pc 2.4.4"];
+const UN = ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-sma 1.2.1"];
+const DEUX = ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2"];
+const SCHEMA = ["svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3"];
+const CARTE = ["svt-svt 3.2.4", "svt-pc 2.4.4", "svt-sma 1.2.4"];
 
 export const TRANSMISSION: CatalogueLecon = {
   lecon: "transmission",
@@ -82,7 +82,7 @@ export const TRANSMISSION: CatalogueLecon = {
   },
   gabarits: {
     "f1-dominance": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1"], niveau: 1, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-sma 1.2.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "F1 hétérogène et lignées pures": "aucune",
         "un seul parent porte l’allèle récessif": "aucune",
@@ -93,7 +93,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "f2-monohybride": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-sma 1.2.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "1:2:1 pris pour les phénotypes": "aucune",
         "addition pour « et »": "trans.addition-pour-et",
@@ -104,7 +104,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "test-cross-un-gene": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-sma 1.2.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "testeur dominant ou hybride": "aucune",
         "rapport exact exigé": "trans.rapport-exact-exige",
@@ -114,7 +114,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "gene-letal": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-sma 1.2.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "½ du test-cross": "aucune",
         "un rapport 2:1 pris pour une erreur d’expérience": "aucune",
@@ -124,7 +124,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "gametes-genotype": {
-      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 1, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "deux gamètes pour des gènes indépendants": "aucune",
         "un seul type de gamète": "aucune",
@@ -138,7 +138,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "notation": {
-      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2"], niveau: 1, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "allèles d’un même gène face à face": "aucune",
         "écritures indépendants / liés confondues": "aucune",
@@ -146,7 +146,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "test-cross-deux-genes": {
-      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "rapport exact exigé": "trans.rapport-exact-exige",
         "« deux grandes classes, donc linkage absolu »": "aucune",
@@ -159,7 +159,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "f2-deux-genes": {
-      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "un seul caractère suivi": "aucune",
         "addition pour « et »": "trans.addition-pour-et",
@@ -170,7 +170,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "parentaux-recombines": {
-      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "F1 homogène lue comme un signe de liaison": "aucune",
         "« quatre classes, donc indépendants »": "trans.quatre-classes-independants",
@@ -180,7 +180,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "distance": {
-      capacites: ["svt-svt 3.2.4", "svt-pc 2.4.4"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.4", "svt-pc 2.4.4", "svt-sma 1.2.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "division par les parentaux": "aucune",
         "une seule classe recombinée": "aucune",
@@ -188,7 +188,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "distance-proportions": {
-      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-svt 3.2.4", "svt-pc 2.4.4"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2", "svt-svt 3.2.4", "svt-pc 2.4.4", "svt-sma 1.2.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "d donné à une classe": "trans.recombines-moitie",
         "parentaux à 100 − d": "aucune",
@@ -196,7 +196,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "carte-trois-genes": {
-      capacites: ["svt-svt 3.2.4", "svt-pc 2.4.4"], niveau: 3, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.4", "svt-pc 2.4.4", "svt-sma 1.2.4"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "distances non additionnées": "aucune",
         "la plus petite distance au milieu": "aucune",
@@ -204,7 +204,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "deux-genes-letal": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-svt 3.2.2", "svt-pc 2.4.2"], niveau: 3, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-sma 1.2.1", "svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "oubli du gène létal": "aucune",
         "cases barrées sans recompter": "aucune",
@@ -213,7 +213,7 @@ export const TRANSMISSION: CatalogueLecon = {
       },
     },
     "interpretation-complete": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-svt 3.2.2", "svt-pc 2.4.2", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-svt 3.2.4", "svt-pc 2.4.4"], niveau: 3, optionsQcm: 3,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-sma 1.2.1", "svt-svt 3.2.2", "svt-pc 2.4.2", "svt-sma 1.2.2", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3", "svt-svt 3.2.4", "svt-pc 2.4.4", "svt-sma 1.2.4"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "réciter au lieu d’exploiter": "aucune",
         "échiquier avant la déduction": "aucune",

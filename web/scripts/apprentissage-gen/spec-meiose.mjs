@@ -1,5 +1,5 @@
 import { entete } from "./entete.mjs";
-const M = (a, b) => [`svt-svt ${a}`, `svt-pc ${b}`];
+const M = (a, b, c) => [`svt-svt ${a}`, `svt-pc ${b}`, ...(c ? [`svt-sma ${c}`] : [])];
 const H1 = "meiose.haploide-une-chromatide", SH = "meiose.soeurs-homologues", AD = "meiose.additionner-choix";
 const BM = "meiose.brassage-mutation", ADN = "meiose.adn-chromosomes", DM = "meiose.division-i-mitose";
 // fusions de la relecture : réduction à la division II → ADN et chromosomes confondus ; n² → additionner les choix
@@ -7,7 +7,7 @@ const RD = ADN, PI = AD;
 export default {
   nom: "MEIOSE", matiere: "svt", entete: entete("meiose", 12, true),
   nouvelles: [],
-  caps: { PHASES: M("3.1.1", "2.3.1"), CARYO: M("3.1.2", "2.3.2"), ROLE: M("3.1.3", "2.3.3"), SCHEMA: M("3.1.4", "2.3.4") },
+  caps: { PHASES: M("3.1.1", "2.3.1", "1.1.1"), CARYO: M("3.1.2", "2.3.2", "1.1.2"), ROLE: M("3.1.3", "2.3.3", "1.1.4"), SCHEMA: M("3.1.4", "2.3.4") },
   q: {
     "v-savoir": ["", "-", "-", "-"],
     doublement: ["", "-", "-", "-"],

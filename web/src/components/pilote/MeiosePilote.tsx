@@ -16,7 +16,7 @@ export function MeiosePilote() {
       nom="meiose"
       matiere="SVT · 2ᵉ Bac"
       titre="La méiose, la fécondation et les brassages"
-      filieres="SVT · PC"
+      filieres="SVT · PC · SM-A"
       exercices="/pilote/meiose/exercices"
       monter={monterPilote}
       pourquoi={

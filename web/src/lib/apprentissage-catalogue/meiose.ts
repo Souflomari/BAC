@@ -20,9 +20,9 @@
  */
 import type { CatalogueLecon } from "../apprentissage";
 
-const PHASES = ["svt-svt 3.1.1", "svt-pc 2.3.1"];
-const CARYO = ["svt-svt 3.1.2", "svt-pc 2.3.2"];
-const ROLE = ["svt-svt 3.1.3", "svt-pc 2.3.3"];
+const PHASES = ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-sma 1.1.1"];
+const CARYO = ["svt-svt 3.1.2", "svt-pc 2.3.2", "svt-sma 1.1.2"];
+const ROLE = ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4"];
 const SCHEMA = ["svt-svt 3.1.4", "svt-pc 2.3.4"];
 
 export const MEIOSE: CatalogueLecon = {
@@ -80,7 +80,7 @@ export const MEIOSE: CatalogueLecon = {
   },
   gabarits: {
     "meiose-phase": {
-      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1"], niveau: 1, optionsQcm: 4,
+      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-sma 1.1.1"], niveau: 1, optionsQcm: 4,
       erreurs: {
         "phases confondues": "aucune",
         "diploïde lu comme haploïde": "aucune",
@@ -90,7 +90,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "meiose-comptes": {
-      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-sma 1.1.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "tétrades comptées comme chromosomes": "aucune",
         "chromatides comptées comme chromosomes": "aucune",
@@ -100,7 +100,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "meiose-courbe": {
-      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-svt 3.1.3", "svt-pc 2.3.3"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-sma 1.1.1", "svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "une chute confondue avec une montée": "aucune",
         "un gamète placé trop haut": "aucune",
@@ -115,7 +115,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "caryotype-formule": {
-      capacites: ["svt-svt 3.1.2", "svt-pc 2.3.2"], niveau: 1, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.2", "svt-pc 2.3.2", "svt-sma 1.1.2"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "2n pris pour le nombre de paires": "aucune",
         "gonosomes comptés comme autosomes": "aucune",
@@ -124,7 +124,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "gametes-2n": {
-      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "le nombre de types s’additionne (2 × n)": "meiose.additionner-choix",
         "n² au lieu de 2ⁿ": "meiose.additionner-choix",
@@ -133,14 +133,14 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "gametes-genotype": {
-      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "les homozygotes comptés comme des choix": "aucune",
         "un gamète à deux allèles d’un même gène": "trans.alleles-par-cellule",
       },
     },
     "anaphase-alleles": {
-      capacites: ["svt-svt 3.1.4", "svt-pc 2.3.4", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.4", "svt-pc 2.3.4", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "orientation de l’énoncé non lue": "aucune",
         "chromatides séparées en anaphase I": "meiose.division-i-mitose",
@@ -148,7 +148,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "crossing-over": {
-      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 2, optionsQcm: 4,
+      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3"], niveau: 2, optionsQcm: 4,
       erreurs: {
         "échange entre chromosomes de paires différentes": "aucune",
         "échange entre chromatides sœurs": "meiose.soeurs-homologues",
@@ -160,7 +160,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "fecondation-combinaisons": {
-      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3"], niveau: 2, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4"], niveau: 2, optionsQcm: 3,
       erreurs: {
         "le nombre de combinaisons s’additionne (2 × 2ⁿ)": "meiose.additionner-choix",
         "la fécondation n’ajoute rien (2ⁿ)": "aucune",
@@ -168,7 +168,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "cycle-caryotype": {
-      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3"], niveau: 1, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "le gamète garde 2n": "aucune",
         "n + n = n": "aucune",
@@ -177,7 +177,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "brassage-identifier": {
-      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 3, optionsQcm: 3,
+      capacites: ["svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4", "svt-svt 3.2.3", "svt-pc 2.4.3", "svt-sma 1.2.3"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "« mutation » pour une combinaison nouvelle": "meiose.brassage-mutation",
         "brassages inter et intra confondus": "aucune",
@@ -185,7 +185,7 @@ export const MEIOSE: CatalogueLecon = {
       },
     },
     "meiose-document": {
-      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-svt 3.1.3", "svt-pc 2.3.3"], niveau: 3, optionsQcm: 4,
+      capacites: ["svt-svt 3.1.1", "svt-pc 2.3.1", "svt-sma 1.1.1", "svt-svt 3.1.3", "svt-pc 2.3.3", "svt-sma 1.1.4"], niveau: 3, optionsQcm: 4,
       erreurs: {
         "phases confondues": "aucune",
         "la méiose, c’est deux mitoses": "meiose.division-i-mitose",

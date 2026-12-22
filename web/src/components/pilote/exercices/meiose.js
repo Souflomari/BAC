@@ -1,7 +1,7 @@
 // @ts-nocheck
 /**
  * Les exercices de la leçon « La méiose, la fécondation et les brassages » (V3). Format : voir modele.js.
- * Capacités : svt-svt 3.1.1 à 3.1.4 et 3.2.3, svt-pc 2.3.1 à 2.3.4 et 2.4.3 (docs/referentiel/).
+ * Capacités : svt-svt 3.1.1 à 3.1.4 et 3.2.3, svt-pc 2.3.1 à 2.3.4 et 2.4.3, svt-sma 1.1.1, 1.1.2, 1.1.4 et 1.2.3 (docs/referentiel/).
  *
  * La réponse est CALCULÉE (meiose-outils.js : types(n), couple(n), etat(phase, n), dessinCellule) ;
  * chaque leurre est une erreur classique nommée, et tout tirage où deux valeurs coïncident est exclu
@@ -12,7 +12,9 @@
  */
 import { dessinCellule, svgCellule, svgGroupe, etat, types, couple, ESPECES, PHASES } from "../meiose-outils.js";
 
-const CAP = (...ids) => ids.flatMap((id) => (id === "3.2.3" ? ["svt-svt 3.2.3", "svt-pc 2.4.3"] : [`svt-svt ${id}`, `svt-pc ${id.replace(/^3\.1/, "2.3")}`]));
+// SM-A : mêmes libellés, sauf 1.1.5 (schémas), qui demande aussi les cycles de développement, absents de la leçon
+const PAIRES = { "3.1.1": ["2.3.1", "1.1.1"], "3.1.2": ["2.3.2", "1.1.2"], "3.1.3": ["2.3.3", "1.1.4"], "3.1.4": ["2.3.4"], "3.2.3": ["2.4.3", "1.2.3"] };
+const CAP = (...ids) => ids.flatMap((id) => [`svt-svt ${id}`, `svt-pc ${PAIRES[id][0]}`, ...(PAIRES[id][1] ? [`svt-sma ${PAIRES[id][1]}`] : [])]);
 const f0 = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 const f0m = (x) => f0(x).replace(/\u202f/g, "\\,");
 const sc = (x) => { const e = Math.floor(Math.log10(x)), m = x / 10 ** e; return `${m.toFixed(1).replace(".", "{,}")} \\times 10^{${e}}`; };

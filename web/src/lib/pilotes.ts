@@ -56,16 +56,16 @@ export const PILOTES_PROPOSES: LeconPilote[] = [
   { cle: "dosage", matiere: "pc", chapitre: "reactions-acido-basiques", titre: "Le dosage acido-basique" },
   { cle: "evolution-spontanee", matiere: "pc", chapitre: "evolution-spontanee", titre: "Évolution spontanée d’un système chimique" },
   // SVT
-  { cle: "respiration-fermentation", matiere: "svt", chapitre: "liberation-energie-matiere-organique", titre: "Respiration cellulaire et fermentation" },
-  { cle: "muscle", matiere: "svt", unite: "Consommation de la matière organique et flux d’énergie", titre: "Le muscle strié squelettique" },
-  { cle: "mitose-adn", matiere: "svt", unite: "Génétique", titre: "L’information génétique : mitose, ADN, réplication" },
-  { cle: "expression-genetique", matiere: "svt", unite: "Génétique", titre: "Du gène à la protéine" },
-  { cle: "genie-genetique", matiere: "svt", unite: "Génétique", titre: "Le génie génétique" },
-  { cle: "meiose", matiere: "svt", unite: "Génétique", titre: "La méiose, la fécondation et les brassages" },
-  { cle: "transmission", matiere: "svt", chapitre: "transmission-caracteres", titre: "Les lois de la transmission des caractères" },
-  { cle: "genetique-humaine", matiere: "svt", chapitre: "genetique-humaine", titre: "Arbres, hérédité liée au sexe, caryotypes" },
+  { cle: "respiration-fermentation", matiere: "svt", chapitre: "liberation-energie-matiere-organique", titre: "Respiration cellulaire et fermentation", filieres: ["svt", "pc"] },
+  { cle: "muscle", matiere: "svt", unite: "Consommation de la matière organique et flux d’énergie", titre: "Le muscle strié squelettique", filieres: ["svt", "pc"] },
+  { cle: "mitose-adn", matiere: "svt", unite: "Génétique", titre: "L’information génétique : mitose, ADN, réplication", filieres: ["svt", "pc"] },
+  { cle: "expression-genetique", matiere: "svt", unite: "Génétique", titre: "Du gène à la protéine", filieres: ["svt", "pc"] },
+  { cle: "genie-genetique", matiere: "svt", unite: "Génétique", titre: "Le génie génétique", filieres: ["svt"] },
+  { cle: "meiose", matiere: "svt", unite: "Génétique", titre: "La méiose, la fécondation et les brassages", filieres: ["svt", "pc", "sm-a"] },
+  { cle: "transmission", matiere: "svt", chapitre: "transmission-caracteres", titre: "Les lois de la transmission des caractères", filieres: ["svt", "pc", "sm-a"] },
+  { cle: "genetique-humaine", matiere: "svt", chapitre: "genetique-humaine", titre: "Arbres, hérédité liée au sexe, caryotypes", filieres: ["svt", "sm-a"] },
   { cle: "biometrie", matiere: "svt", chapitre: "genetique-populations", titre: "La biométrie (SM-A)", filieres: ["sm-a"] },
-  { cle: "genetique-populations", matiere: "svt", chapitre: "genetique-populations", titre: "L’équilibre de Hardy-Weinberg" },
+  { cle: "genetique-populations", matiere: "svt", chapitre: "genetique-populations", titre: "L’équilibre de Hardy-Weinberg", filieres: ["svt", "sm-a"] },
 ];
 
 export function pilotesDuChapitre(matiere: SubjectId, chapitre: string): LeconPilote[] {

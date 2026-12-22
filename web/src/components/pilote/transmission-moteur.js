@@ -2,7 +2,7 @@
 // @ts-nocheck
 /**
  * Leçon « Les lois statistiques de la transmission des caractères héréditaires » (SVT, 2ᵉ Bac, filières
- * SVT et PC), séance « Compter les descendants » (format v3), suite de la leçon sur la méiose.
+ * SVT, PC et SM-A), séance « Compter les descendants » (format v3), suite de la leçon sur la méiose.
  * Plan d'auteur : docs/refonte/specs/transmission-caracteres.md (le §9, décisions du relecteur, prime
  * sur le reste) ; règles : docs/refonte/07-regles-du-format.md.
  *

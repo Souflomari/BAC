@@ -16,7 +16,7 @@ export function TransmissionPilote() {
       nom="transmission"
       matiere="SVT · 2ᵉ Bac"
       titre="Les lois de la transmission des caractères"
-      filieres="SVT · PC"
+      filieres="SVT · PC · SM-A"
       exercices="/pilote/transmission/exercices"
       monter={monterPilote}
       pourquoi={

@@ -1,11 +1,11 @@
 import { entete } from "./entete.mjs";
-const M = (a, b) => [`svt-svt ${a}`, `svt-pc ${b}`];
+const M = (a, b, c) => [`svt-svt ${a}`, `svt-pc ${b}`, ...(c ? [`svt-sma ${c}`] : [])];
 const PG = "trans.phenotype-genotype", RE = "trans.rapport-exact-exige", QC = "trans.quatre-classes-independants", F2G = "trans.rapport-f2-generalise";
 const AL = "trans.alleles-par-cellule", ET = "trans.addition-pour-et", RM = "trans.recombines-moitie";
 export default {
   nom: "TRANSMISSION", matiere: "svt", entete: entete("transmission", 14, true),
   nouvelles: [],
-  caps: { MEIOSE: M("3.1.3", "2.3.3"), UN: M("3.2.1", "2.4.1"), DEUX: M("3.2.2", "2.4.2"), SCHEMA: M("3.2.3", "2.4.3"), CARTE: M("3.2.4", "2.4.4") },
+  caps: { MEIOSE: M("3.1.3", "2.3.3"), UN: M("3.2.1", "2.4.1", "1.2.1"), DEUX: M("3.2.2", "2.4.2", "1.2.2"), SCHEMA: M("3.2.3", "2.4.3", "1.2.3"), CARTE: M("3.2.4", "2.4.4", "1.2.4") },
   q: {
     "sav-lignee": ["UN", "-", "-", "-"],
     "v-savoir": ["MEIOSE", "-", AL, "-"],
