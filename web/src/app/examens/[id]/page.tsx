@@ -17,6 +17,8 @@ import { EpreuveShell, type EpreuveData } from "@/components/examens/EpreuveShel
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
 import { loadNotion } from "@/lib/content";
+import { pilotesDuChapitre } from "@/lib/pilotes";
+import type { FiliereId, SubjectId } from "@/lib/curriculum";
 import { figuresDesEnonces } from "@/lib/figuresEnonceServeur";
 
 // Toutes les valeurs valides sont connues au build (generateStaticParams) ;
@@ -63,6 +65,17 @@ function numeroSurLaCopie(label: string | undefined, id: string, parIdentifiant:
   return m ? parseInt(m[1], 10) : null;
 }
 
+/** Les filières de l'application qui passent cette épreuve (« SExp » : PC et SVT ont la même épreuve de maths). */
+const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"] };
+
+/** Les leçons interactives du chapitre d'un morceau, celles que cette filière étudie. */
+function leconsDe(x: ExamExercice, filiere: string) {
+  const ids = FILIERES_DE[filiere] ?? [];
+  return pilotesDuChapitre(x.subject as SubjectId, x.notionSlug)
+    .filter((l) => !l.filieres || l.filieres.some((f) => ids.includes(f)))
+    .map((l) => ({ cle: l.cle, titre: frenchTypography(l.titre) }));
+}
+
 /** Les figures de l'énoncé d'un morceau, lues dans le `media/` de sa notion. */
 function figuresDe(x: ExamExercice) {
   const notion = loadNotion(`${x.subject}/${x.notionSlug}`);
@@ -92,6 +105,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
       subject: x.subject,
       notionSlug: x.notionSlug,
       notionTitle: frenchTypography(x.notionTitle),
+      lecons: leconsDe(x, ep.filiere),
       // TYPOGRAPHIE FRANÇAISE SUR LE TEXTE NON-MARKDOWN (2026-09-05).
       // `intro`, `stem` et `reasoning` passent par MdBlock, donc par
       // `remarkFrenchTypography`. Ces quatre champs-ci sont rendus en texte
