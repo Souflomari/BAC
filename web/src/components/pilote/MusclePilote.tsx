@@ -22,20 +22,20 @@ export function MusclePilote() {
       pourquoi={
         <>
           <li>
-            <b>Une énigme.</b> Après la mort, les muscles se raidissent. Tu paries d’abord, puis tu en cherches la raison
+            <b>Une énigme.</b> Que deviennent les muscles après la mort ? Tu paries d’abord, puis tu cherches la raison
             jusqu’à la réponse, trois parties plus loin.
           </li>
           <li>
-            <b>Un sarcomère qui glisse.</b> Tu mesures sur une règle ce qui change et ce qui ne change pas, puis tu
+            <b>Un sarcomère à mesurer.</b> Tu mesures sur une règle ce qui change et ce qui ne change pas, puis tu
             contractes toi-même le sarcomère. Les longueurs sont calculées, jamais recopiées.
           </li>
           <li>
-            <b>Un moteur à quatre temps.</b> Le Ca²⁺ découvre, l’ATP décroche, l’hydrolyse réarme : tu ranges les temps du
-            cycle d’une tête de myosine.
+            <b>Un moteur à quatre temps.</b> À quoi servent le Ca²⁺ et l’ATP ? Tu ranges les temps du cycle d’une tête de
+            myosine.
           </li>
           <li>
-            <b>Trois robinets d’ATP.</b> La phosphocréatine, la fermentation et la respiration travaillent ensemble ; le
-            type d’effort décide de celle qui domine.
+            <b>Trois robinets d’ATP.</b> D’où vient l’ATP d’un sprint, d’un marathon ? Tu cherches quelle voie le refait, selon
+            le type d’effort.
           </li>
         </>
       }
