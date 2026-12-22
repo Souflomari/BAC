@@ -177,13 +177,13 @@ export const TABLES = {
     rows: [{ l: "fermentation", c: [String(F1.atp)], n: 0, q: 1, fort: true }],
   },
   rend1: {
-    ti: "Le rendement de la respiration", su: "données de l’énoncé",
+    ti: "Le rendement de la respiration", su: "énergie du glucose : valeur provisoire",
     cols: ["", "valeur"],
     rows: [
-      { l: "énergie libérée, 1 mol de glucose oxydée", c: [`${ent(GLUCOSE_KJ)} kJ`] },
+      { l: "énergie libérée, 1 mol de glucose oxydée", c: [`${ent(GLUCOSE_KJ).replace(/\s/g, NB)}${NB}kJ`] },
       { l: "énergie libérée, 1 mol d’ATP hydrolysée", c: [`${fr(ATP_KJ)} kJ`] },
       { l: "ATP formés par glucose, respiration", c: [String(R1.atp)] },
-      { l: "énergie dans l’ATP", c: [`${ent(KJ_ATP_RESP)} kJ`], n: 1 },
+      { l: "énergie dans l’ATP", c: [`${ent(KJ_ATP_RESP).replace(/\s/g, NB)}${NB}kJ`], n: 1 },
       { l: "rendement", c: [`${fr(R_RESP)} %`], n: 1, fort: true },
     ],
   },
