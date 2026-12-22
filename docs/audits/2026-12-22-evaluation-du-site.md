@@ -24,17 +24,15 @@ pas où en est l'élève, et les sujets d'examen ne sont pas présentés comme l
   explication différente de la première reste à écrire, question par question.
 - Le bilan d'une épreuve liste les questions à reprendre par chapitre, le plus coûteux d'abord, avec la leçon (point 9).
 
-## Bloque encore le lancement
+## Bloquait le lancement, corrigé le 22 décembre
 
-- **Les sujets affichés ne sont pas ceux du jour J.** Physique-chimie (22 épreuves) : aucune figure, les courbes sont
-  décrites en phrases, ce qui fait la lecture à la place de l'élève. Maths (17) : des notes internes et parfois la méthode avant
-  la question. Pendant l'épreuve, n'afficher que l'énoncé officiel ; déplacer les notes dans le corrigé ; remettre les
-  figures. À défaut, ne proposer que les sujets propres.
+- **Les sujets affichés n'étaient pas ceux du jour J.** L'énoncé se lit maintenant comme il est imprimé, avec ses figures ;
+  nos notes sont dans le corrigé. Contrôle : `enonces-officiels --porte`, à zéro.
 
 ## À corriger avant l'ouverture
 
-Les points 1 à 7 (6 en partie), 9 et 10 sont corrigés (liste ci-dessus). Reste le 8 : dans Limites, étape 10, les exposants sont
-illisibles au téléphone.
+Les points 1 à 7 (6 en partie), 9 et 10 sont corrigés (liste ci-dessus). Le 8 (exposants illisibles au téléphone) est corrigé
+sur la [PR 122](https://github.com/Souflomari/BAC/pull/122), à intégrer : le défaut touchait une trentaine de leçons, pas une.
 
 ## Plus tard
 

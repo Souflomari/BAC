@@ -37,8 +37,8 @@ dit quand une leçon est finie.
    d'examen ne bloquent plus. Chaque énoncé de maths et de physique-chimie se lit comme il est imprimé, avec ses figures
    redessinées ; le contrôle `enonces-officiels` est à zéro et n'a plus le droit de remonter. S'y ajoutent : le bilan
    d'épreuve par question, « Refais tes erreurs » en fin de leçon, la recherche dans les leçons.
-   **Les corrigés** sont recalculés un par un, puis chaque constat est vérifié avant correction : maths, mécanique et
-   électricité faits ; ondes, nucléaire et chimie en cours.
+   **Les corrigés** de maths et de physique-chimie du premier semestre ont tous été recalculés, chaque constat vérifié
+   avant correction (22 décembre). Beaucoup d'années n'ont pas de corrigé officiel : un enseignant reste utile.
 1. **`heredite-sexe`** (codominance, gène létal, hérédité liée au sexe hors de l'espèce humaine) : écrite, CI verte
    ([PR 121](https://github.com/Souflomari/BAC/pull/121)), corrections d'après relectures en cours, à fusionner.
 2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.
