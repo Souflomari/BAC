@@ -59,7 +59,7 @@ const COPIES=[
 const FIN=[
   [`${ZN.svg} = *a*, *a* ≠ 0 : *n* solutions.`,['Les sommets d’un polygone régulier, de rayon |*a*|^{1/*n*}.']],
   [`cos 3*x* = 4cos^{3}*x* − 3cos *x*.`,['La formule de Moivre lue à l’envers : développer.']],
-  [`1 + *e*^{*iθ*} = 2cos(*θ*/2)*e*^{*iθ*/2}, signe compris.`,['*e*^{*ix*} − *e*^{*iy*} porte le facteur 2*i*.']],
+  [`1 + *e*^{*iθ*} = 2cos(*θ*/2)*e*^{*i* *θ*/2}, signe compris.`,['*e*^{*ix*} − *e*^{*iy*} porte le facteur 2*i*.']],
   [`Composer : les angles s’ajoutent, les rapports se multiplient.`,[]],
   [`(*z* − *a*)/(*z* − *b*) imaginaire pur non nul : le cercle de diamètre [*AB*], privé de *A* et de *B*.`,[]],
   [`Cocycliques : un quotient de quotients réel.`,['Et *A*, *B*, *C* non alignés.']]];
@@ -413,7 +413,7 @@ const mots={
   'formules-transformation':{t:'formules de transformation',d:'Elles transforment une somme de cosinus ou de sinus en produit : cos x + cos y = 2cos((x + y)/2)cos((x − y)/2), sin x + sin y = 2sin((x + y)/2)cos((x − y)/2), et leurs analogues pour les différences.'},
   composee:{t:'composée',d:'La composée g ∘ f de deux transformations : on applique f, puis g. En écriture complexe, on remplace z′ de f dans l’écriture de g.'},
   cocycliques:{t:'cocycliques',d:'Des points sont cocycliques quand ils sont sur un même cercle. Quatre points A, B, C, D, avec A, B, C non alignés, le sont si C et D voient [AB] sous des angles égaux, à π près.'},
-  barycentre:{t:'barycentre',d:'Le barycentre G de (A, α) et (B, β), avec α + β ≠ 0, vérifie α·GA + β·GB = 0 (en vecteurs) ; son affixe est g = (αa + βb)/(α + β).'}
+  barycentre:{t:'barycentre',d:'Le barycentre G de (A, α) et (B, β), avec α + β ≠ 0, vérifie α·GA + β·GB = 0 (en vecteurs).'}
 };
 Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 

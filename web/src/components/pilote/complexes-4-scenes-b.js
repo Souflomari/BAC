@@ -85,6 +85,9 @@ scene("plan", {
     // une graduation sous un point posé sur l'axe s'efface : le nom du point (A(−1)) dit déjà la valeur
     const PT = PTS[p.pts] || [];
     const surAxe = PT.map((e) => ({ q: cn(e.z), a: f(e.g), nom: e.nom })).filter((o) => o.nom);
+    // le point mobile compte aussi, dès qu'il est arrivé et porte son nom
+    const RM = ROTS[p.rot];
+    ((RM && RM.movers) || []).forEach((m) => { const len = m.seq.length; if (m.l1) surAxe.push({ q: m.P[len], a: clamp((p.u - len + 0.1) * 10, 0, 1), nom: m.l1 }); });
     const masque = (cle, v) => surAxe.reduce((m, o) => (Math.abs(o.q[cle === "x" ? "y" : "x"]) < 1e-9 && Math.abs(o.q[cle] - v) < 1e-9 ? Math.max(m, o.a) : m), 0);
     const pas = x1 - x0 > 12 ? 2 : 1, lo = Math.ceil(x0 / pas - 1e-9) * pas;
     this.txs.forEach((q, i) => { const v = lo + i * pas, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cy - 5, y2: cy + 5 }); if (v) { at(q.t, X(v), cy + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? p.lab * (1 - masque("x", v)) : 0; });
