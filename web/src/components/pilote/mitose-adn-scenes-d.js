@@ -51,8 +51,8 @@ export function scenesD(ctx, O, FIN) {
         fx(this.x2, x + 100, 148, nom, "t-lab s-ink", "middle");
         dessinerModele(E, this.x2, ["conservatif", "semi", "dispersif"][i], { x, y: 226, w: 200, petit: true, pas: 24 });
       });
-      E("rect", { x: 340, y: 108, width: 34, height: 12, rx: 3, class: "s-ink" }, this.x2); fx(this.x2, 384, 120, "brin ancien", "t-sous", "start");
-      E("rect", { x: 540, y: 108, width: 34, height: 12, rx: 3, class: "s-a" }, this.x2); fx(this.x2, 584, 120, "brin neuf", "t-sous", "start");
+      E("rect", { x: 60, y: 324, width: 34, height: 12, rx: 3, class: "s-ink" }, this.x2); fx(this.x2, 104, 336, "brin ancien", "t-sous", "start");
+      E("rect", { x: 60, y: 350, width: 34, height: 12, rx: 3, class: "s-a" }, this.x2); fx(this.x2, 104, 362, "brin neuf", "t-sous", "start");
       [[0, "léger"], [0.5, "intermédiaire"], [1, "lourd"]].forEach(([pos, t]) => fx(this.x2, posBande(pos, X0, WS), 342, t, "t-lab s-ink", "middle"));
       GENS.forEach((n) => {
         const y = 400 + n * 62;
