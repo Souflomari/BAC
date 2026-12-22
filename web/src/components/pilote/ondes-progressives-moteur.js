@@ -16,6 +16,7 @@
  * Écriture des textes : *x* italique, _{…} indice, ^{…} exposant.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./ondes-progressives-autrement";
 import {
   fr, TN, outilsOnde, V, H, T_MONTEE, DUREE_BOSSE, LONGUEUR_BOSSE, RALENTI, EXAG, X_RUBAN, RUBAN_DEB, RUBAN_FIN,
   OU, V_LUE, V_FAUX_BORNES, V_FAUX_INVERSE, V_RUBAN, V_RUBAN_CM, PREM, TAU_C, FILM, GLISSE, RAPPEL, PHOTO, SENS,
@@ -641,6 +642,7 @@ return monterLecon(root, (ctx) => {
   root.addEventListener("click", surSaut);
 
   return {
+    autrement: AUTREMENT,
     BEATS, STEPS, CTL, mots,
     reset() { S.gm = new Set(); S.gmi = null; },
     plain: (s) => s.replace(/τ/g, " tau ").replace(/→/g, " vers ").replace(/m·s⁻¹/g, " mètres par seconde ").replace(/m\.s⁻¹/g, " mètres par seconde ").replace(/ℓ/g, " ell "),
