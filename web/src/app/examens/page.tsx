@@ -47,6 +47,8 @@ function resumer(ep: Epreuve): EpreuveResume {
 export default function ExamensPage() {
   const epreuves = listEpreuves();
   const completes = epreuves.filter((e) => e.complete).length;
+  // Compté : la phrase du haut reste vraie quand une épreuve de SVT s'ajoute.
+  const nbSvt = epreuves.filter((e) => e.filiere === "SVT").length;
 
   const groupes: GroupeExamens[] = ["SPC", "SExp", "SM", "SVT"]
     .map((id) => {
@@ -79,8 +81,8 @@ export default function ExamensPage() {
             l’épreuve, auto-évaluation au barème.
           </p>
           <p className="mt-3 max-w-[60ch] text-body-sm text-secondary">
-            En SVT, un seul sujet pour l’instant&#8239;: celui de la filière SVT, 2024,
-            session normale. Pas encore ici&#8239;: les autres sujets de SVT, et ceux de
+            En SVT, {nbSvt > 1 ? `${nbSvt} sujets` : "un seul sujet"} pour l’instant, de la
+            filière SVT. Pas encore ici&#8239;: les autres sujets de SVT, et ceux de
             physique-chimie des filières SM et SVT.
           </p>
         </div>

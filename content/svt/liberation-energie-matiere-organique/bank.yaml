@@ -414,11 +414,9 @@ entries:
         reasoning: |-
           Il y a trois voies. On t'en demande **deux** : choisis celles que tu écris sans hésiter.
 
-          | Voie | Dioxygène ? | Elle utilise | ATP |
-          |---|:-:|---|:-:|
-          | anaérobie alactique | non | la phosphocréatine (PCr) | 1 par PCr |
-          | anaérobie lactique | non | le glucose | 2 par glucose |
-          | aérobie | oui | le glucose | 36 ou 38 par glucose |
+          - **Anaérobie alactique** : sans dioxygène. Elle utilise la phosphocréatine (PCr) et donne 1 ATP par PCr.
+          - **Anaérobie lactique** : sans dioxygène. Elle utilise le glucose et donne 2 ATP par glucose.
+          - **Aérobie** : avec dioxygène. Elle utilise le glucose et donne 36 ou 38 ATP par glucose.
 
           Le nom t'aide : « anaérobie » veut dire sans dioxygène ; « alactique » veut dire sans acide lactique.
 

@@ -185,11 +185,9 @@ entries:
         reasoning: |-
           **Décrire.** Trois courbes, donc trois phrases. Pour chacune : quand elle commence, son maximum, comment elle finit.
 
-          | | Départ | Maximum | Fin |
-          |---|---|---|---|
-          | Virus | jour 0 | ≈ 4,5 UA, vers le jour 5 | disparaît vers le jour 12 |
-          | Lymphocytes Tc | après le jour 2 | ≈ 5,5 UA, stable jusqu'au jour 10 | diminue |
-          | Anticorps | vers le jour 5 | ≈ 5,5 UA, après le jour 10 | légère baisse |
+          - **Virus** : part du jour 0, monte à 4,5 UA environ vers le jour 5, puis disparaît vers le jour 12.
+          - **Lymphocytes Tc** : partent après le jour 2, montent à 5,5 UA environ, restent stables jusqu'au jour 10, puis diminuent.
+          - **Anticorps** : partent vers le jour 5, montent à 5,5 UA environ après le jour 10, puis baissent un peu.
 
           Une lecture à quelques dixièmes près est juste.
 

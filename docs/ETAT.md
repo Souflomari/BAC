@@ -10,7 +10,7 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 
 ## Ce qui existe
 
-- **L'application** (`web/`) : 62 notions à l'ancien format, 40 épreuves réelles en mode examen (une de SVT : filière SVT, 2024 normale), un modèle apprenant qui
+- **L'application** (`web/`) : 62 notions à l'ancien format, 41 épreuves réelles en mode examen (deux de SVT, filière SVT : 2024 normale, 2022 normale), un modèle apprenant qui
   reste sur l'appareil. Branche `claude/vibrant-fermi-v1lxj5` (PR 2 en brouillon, ne pas toucher) ; aperçu :
   https://bac-pink.vercel.app. Vercel classe cette adresse en « Production » et la met à jour à chaque poussée de la branche ;
   son code contient l'adresse du projet Supabase de production. Le propriétaire a accepté le 22 décembre que les poussées de
