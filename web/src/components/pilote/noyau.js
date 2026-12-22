@@ -31,7 +31,9 @@
  *                // Un pari (aucune option `ok`) porte `vrai: true` sur l'option que la leçon
  *                // établit : elle est marquée d'un ✓ après le choix, sans rien changer à la note,
  *                // au journal ni au bilan. `tranche: 'cle'` : la leçon garde sa réponse pour cette
- *                // étape plus loin ; la marque attend que l'élève l'ait atteinte. Si aucune option,
+ *                // étape plus loin ; la marque attend que l'élève l'ait atteinte. `apresScene: true` :
+ *                // le retour renvoie à l'expérience (« Pari noté. Regarde… ») ; la marque attend la fin
+ *                // de `reveal`, ou paraît tout de suite si l'élève la passe. Si aucune option,
  *                // ou plusieurs, sont défendables : pas de `vrai`, et la raison dans `sansMarque`
  *                // (tenu par scripts/pilotes-paris.mjs).
  *     ctl, need, html, say }
@@ -174,6 +176,7 @@ function scene(id,def){const g=E('g',{class:'scene'});g.style.opacity=0;const s=
 const NOM=root.dataset.pilote||'lecon';
 const S={ans:{},first:{},lignes:{},vu:{},essais:{},refait:{}};
 let STEPS=[],cur=-1,loin=0; // loin : l'étape la plus avancée déjà atteinte
+let enScene=null; // la clé du pari dont l'expérience tourne encore : sa marque attend la fin
 const parCle={};
 const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,svgPt,scene,scenes,hooks,S,
   stop:()=>{run++;},
@@ -181,6 +184,11 @@ const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,
   aller:i=>go(i),
   rep:cle=>S.ans[cle],
   juste:cle=>{const st=parCle[cle];if(!st||!st.pari||S.first[cle]==null)return null;return !!st.pari.opts[S.first[cle]].ok;},
+  // le bilan de fin de leçon, le même partout : toutes les questions notées (une option `ok`), jamais un pari. Il compte
+  // celles que l'élève a faites et dit combien il en reste : une partie sautée (hors de sa filière) n'est pas une erreur.
+  // Les questions manquées ont leur liste, juste dessous (« Tes erreurs », refaireHTML). Tenu par scripts/pilotes-paris.mjs
+  bilan:()=>{const V=STEPS.filter(st=>st.pari&&isQuiz(st.pari)),F=V.filter(st=>ctx.juste(st.k)!=null),n=F.filter(st=>ctx.juste(st.k)).length,d=V.length-F.length;
+    return {phrase:F.length?`Questions réussies du premier coup : <b>${n} sur ${F.length}</b>${d?` (${d} pas encore faite${d>1?'s':''})`:''}.`:`Tu n’as pas encore répondu aux ${V.length} questions de cette leçon.`};},
   renderMath:r=>renderMath(r),
   say:t=>say(t),
   plain:t=>plain(t),
@@ -204,7 +212,18 @@ STEPS.forEach((st,i)=>{
 function melanger(P){const o=P.opts.map((_,j)=>j);if(isQuiz(P)&&!P.fixe)for(let i=o.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[o[i],o[r]]=[o[r],o[i]];}P.ordre=o;}
 // pour les contrôles automatiques (scripts/pilotes-parcours.mjs)
 root.__lecon={STEPS,BEATS,S};
-{const last={};STEPS.forEach(st=>{const sc=scenes[st.scene];const prev=last[st.scene]||{...sc.defaults};st.base={...prev,...(st.set||{})};const f={...st.base};(st.seq||[]).forEach(x=>Object.assign(f,x.p));st.pre={...f};(st.deriv||[]).forEach(x=>x.p&&Object.assign(f,x.p));if(st.pari&&st.pari.reveal)st.pari.reveal.forEach(x=>Object.assign(f,x.p));last[st.scene]=f;});}
+// ce que l'étape d'avant a révélé dans la même scène, et qu'une question fait revenir en arrière. En glissant, la
+// révélation d'avant s'appliquait un instant au contenu neuf : la réponse se lisait 0,2 s avant la question
+// (acides et bases, noyaux, méiose, 22 décembre). Ces grandeurs-là s'effacent d'un coup ; le reste glisse.
+function aEffacer(st,av,fin){
+  if(!st.pari||!av||av.scene!==st.scene)return[];
+  const cles=new Set([...(av.seq||[]),...(av.deriv||[]),...((av.pari&&av.pari.reveal)||[])].flatMap(x=>Object.keys(x.p||{})));
+  const nb=k=>typeof fin[k]==='number'&&typeof st.base[k]==='number',B=Object.keys(st.base);
+  // un nom, un tableau, un mode change d’un coup : ce qui s’éteint avec lui (de 1 à 0) s’éteint aussi d’un coup
+  const change=B.some(k=>!nb(k)&&fin[k]!==st.base[k]);
+  return B.filter(k=>nb(k)&&((change&&st.base[k]===0&&fin[k]===1)||(cles.has(k)&&(st.base[k]-fin[k])*(fin[k]-av.base[k])<0)));
+}
+{const last={};STEPS.forEach((st,i)=>{const sc=scenes[st.scene];const prev=last[st.scene]||{...sc.defaults};st.base={...prev,...(st.set||{})};st.efface=aEffacer(st,STEPS[i-1],prev);const f={...st.base};(st.seq||[]).forEach(x=>Object.assign(f,x.p));st.pre={...f};(st.deriv||[]).forEach(x=>x.p&&Object.assign(f,x.p));if(st.pari&&st.pari.reveal)st.pari.reveal.forEach(x=>Object.assign(f,x.p));last[st.scene]=f;});}
 
 /* ---------- animation ---------- */
 function tweenTo(sc,target,d,my){
@@ -226,6 +245,7 @@ function lignesVues(st){return S.lignes[st.k]!=null?S.lignes[st.k]:1;}
 // toutes les lignes (le kit : les premières lignes dans `deriv`, puis un `pari` sur la suite)
 const attend=st=>!!(st.pari&&st.deriv&&lignesVues(st)<st.deriv.length);
 async function animate(sc,st,my,fresh){
+  if(!fresh&&!(st.d<=1)&&st.efface.length){st.efface.forEach(k=>{sc.p[k]=st.base[k];});sc.render();hooks.frame&&hooks.frame();}
   if(fresh)await wait(300);else await tweenTo(sc,st.base,st.d||750,my);
   const seq=st.seq||[];
   // une séquence ne dure jamais plus de ~6 s : au-delà, toutes ses durées sont réduites d'autant
@@ -241,6 +261,7 @@ function montrerPhrases(k){root.querySelectorAll('#body .say.later').forEach(p=>
 function go(i){
   i=clamp(i,0,STEPS.length-1);const st=STEPS[i],sc=scenes[st.scene],my=++run;
   for(const k in hooks)delete hooks[k];
+  enScene=null;
   let fresh=false;
   if(curScene!==sc){if(curScene){curScene.g.style.opacity=0;curScene.g.setAttribute('class','scene');}sc.p={...st.base};sc.render();sc.g.style.opacity=1;sc.g.setAttribute('class','scene on');curScene=sc;fresh=true;}
   if(i!==cur)journal({type:'lecon_etape',notion:NOM,cle:st.k,index:i+1,total:STEPS.length});
@@ -325,15 +346,23 @@ const aRefaire=st=>!!(file&&file.q[file.i]===st);
 function reposer(){const st=file.q[file.i];delete S.ans[st.k];S.essais[st.k]=[];melanger(st.pari);go(st.id);}
 function lancerRefaire(){const q=ratees().filter(x=>!S.refait[x.k]);if(q.length){file={q,i:0};reposer();}}
 function suiteRefaire(){if(file.i<file.q.length-1){file.i++;reposer();}else{file=null;go(STEPS.length-1);}}
+// un sujet s'écrit en texte simple dans le moteur (« Q_r,i », « t_{1/2} », « e^{ax} ») : ses indices et ses exposants
+function indices(t){return String(t).split(/(<[^>]+>)/).map((m,i)=>i%2?m:m
+  .replace(/_\{([^}]*)\}|_((?:[\p{L}\p{N}∞₀-₉]|,(?=\p{L}))+)/gu,(_,a,b)=>`<sub>${a||b}</sub>`)
+  .replace(/\^\{([^}]*)\}|\^\(([^()]*(?:\([^()]*\)[^()]*)*)\)|\^([\p{L}\p{N}])/gu,(_,a,b,c)=>`<sup>${a||b||c}</sup>`)).join('');}
 function refaireHTML(){const R=ratees();if(!R.length)return '';
   const reste=R.filter(x=>!S.refait[x.k]),n=reste.length,pl=R.length>1;
   const dit=!n?(pl?'Tu les as toutes retrouvées sans aide.':'Tu l’as retrouvée sans aide.')
     :n<R.length?`Encore ${n} à retrouver sans aide.`
     :`${pl?`${R.length} questions t’ont échappé`:'Une question t’a échappé'} au premier essai. ${pl?'Refais-les':'Refais-la'} maintenant, sans relire la réponse.`;
-  return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p><ul>${R.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet||BEATS[x.beat].name)}</li>`).join('')}</ul>${n?`<button type="button" class="refaire-go">${n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:''}</section>`;}
+  return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p><ul>${R.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet?indices(x.sujet):BEATS[x.beat].name)}</li>`).join('')}</ul>${n?`<button type="button" class="refaire-go">${n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:''}</section>`;}
 // l'option vraie d'un pari se montre après le choix ; si la leçon garde sa réponse pour plus loin (`tranche`),
 // seulement quand l'élève a atteint cette étape
-function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&(!P.tranche||loin>=parCle[P.tranche].id);}
+function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&enScene!==st.k&&(!P.tranche||loin>=parCle[P.tranche].id);}
+// le texte de conclusion d'une question ou d'un pari (`apres`), sous le retour
+function montrerApres(st){if(!st.pari.apres)return voir($('#fb'));const ap=$('#apres');ap.innerHTML=apresHTML(st.pari);renderMath(ap);voir($('#fb'),ap);}
+// l'expérience d'un pari est finie, ou passée : la marque et la conclusion paraissent (les options sont inertes, le focus est ailleurs)
+function finScene(st){if(enScene!==st.k)return;enScene=null;root.querySelector('.pari').outerHTML=pariHTML(st);wireOpts(st);renderMath(root.querySelector('.pari'));montrerApres(st);}
 function pariHTML(st){const P=st.pari,a=S.ans[st.k],q=isQuiz(P),ess=S.essais[st.k]||[],fini=resolu(st);
   const essai=q&&!fini&&ess.length===1?'<span class="pari-essai">second essai</span>':'';
   return `<div class="pari${P.kind==='verifie'?' verifie':''}${fini&&a!=null?' fini':''}${attend(st)?' attend':''}"><div class="pari-k"><span>${P.label||(q?'Réponds':'Ton pari')}${aRefaire(st)?` · à refaire, ${file.i+1} sur ${file.q.length}`:''}</span>${essai}</div><div class="opts">${P.ordre.map((j,pos)=>{const o=P.opts[j];let c='opt',m='',dit='';
@@ -363,11 +392,12 @@ function choose(st,j){
     sig:empreinte(),n:P.opts.length,ordre:P.ordre.slice(),duree:Math.round(performance.now()-tVue)});tVue=performance.now();
   const fini=resolu(st);
   if(fini&&aRefaire(st)&&P.opts[j].ok&&S.essais[k].length===1)S.refait[k]=true;
+  if(P.apresScene&&P.reveal&&!RM.matches)enScene=k;
   root.querySelector('.pari').outerHTML=pariHTML(st);wireOpts(st);renderMath(root.querySelector('.pari'));
   const btn=root.querySelector(`.opt[data-j="${j}"]`);if(btn&&!btn.disabled)btn.focus();else if(fini)$('#next').focus();else{const autre=root.querySelector('.opt:not([disabled])');autre&&autre.focus();}
   fb.innerHTML=messagePari(st,j);renderMath(fb);fb.classList.toggle('du-premier-coup',!!(P.opts[j].ok&&S.first[k]===j));
-  if(fini&&P.apres){const ap=$('#apres');ap.innerHTML=apresHTML(P);renderMath(ap);voir(fb,ap);}else voir(fb);
-  if(fini&&P.reveal){const my=++run,sc=scenes[st.scene];(async()=>{const fr0=[{p:{...st.pre,...P.reveal[0].p},d:P.reveal[0].d},...P.reveal.slice(1)];for(const f of fr0){if(my!==run)return;await tweenTo(sc,f.p,f.d||900,my);}})();}
+  if(fini&&enScene!==k)montrerApres(st);else voir(fb);
+  if(fini&&P.reveal){const my=++run,sc=scenes[st.scene];(async()=>{const fr0=[{p:{...st.pre,...P.reveal[0].p},d:P.reveal[0].d},...P.reveal.slice(1)];for(const f of fr0){if(my!==run)break;await tweenTo(sc,f.p,f.d||900,my);}finScene(st);})();}
   updateNav();say(plain(fb.textContent||''));
 }
 function updateNav(){const st=STEPS[cur],n=$('#next'),bet=!!(st.pari&&!resolu(st)&&!attend(st)),need=!!(st.need&&!st.need());
@@ -389,7 +419,10 @@ function ligneSuivante(st){
 function reset(){file=null;loin=0;S.refait={};S.ans={};S.first={};S.lignes={};S.vu={};S.essais={};STEPS.forEach(st=>st.pari&&melanger(st.pari));L.reset&&L.reset();oublier();}
 // « Suivant » pendant que des phrases attendent encore leur image : on termine l'animation (tout le
 // texte apparaît) au lieu de changer d'étape — l'élève ne saute jamais une phrase sans la voir
-function finir(st){if(!root.querySelector('#body .say.later'))return false;run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};sc.render();hooks.frame&&hooks.frame();montrerPhrases(Infinity);S.vu[st.k]=true;planDegonfle();return true;}
+function finir(st){
+  // « Suivant » pendant l'expérience d'un pari : la scène va à son état final et la marque paraît
+  if(enScene===st.k){run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};st.pari.reveal.forEach(f=>Object.assign(sc.p,f.p));sc.render();hooks.frame&&hooks.frame();finScene(st);planDegonfle();return true;}
+  if(!root.querySelector('#body .say.later'))return false;run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};sc.render();hooks.frame&&hooks.frame();montrerPhrases(Infinity);S.vu[st.k]=true;planDegonfle();return true;}
 function rejouer(){const st=STEPS[cur];if(!st)return;S.vu[st.k]=false;curScene=null;go(cur);}
 function next(){if($('#next').disabled)return;const st=STEPS[cur];if(finir(st))return;if(st.deriv&&ligneSuivante(st))return;if(aRefaire(st)){suiteRefaire();return;}if(cur===STEPS.length-1){journal({type:'lecon_fin',notion:NOM,etapes:STEPS.length});reset();go(0);}else go(cur+1);}
 
@@ -472,7 +505,7 @@ const surAncre=()=>{const i=ancre();if(i>=0){file=null;go(i);}};
 window.addEventListener('hashchange',surAncre);
 {const r=reprise(),i=ancre();go(i>=0?i:r);}
 return function demonter(){
-  run++;window.removeEventListener('keydown',surTouche);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
+  run++;enScene=null;window.removeEventListener('keydown',surTouche);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
   window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);

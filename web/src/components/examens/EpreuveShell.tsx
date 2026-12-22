@@ -41,7 +41,7 @@ import { CLE_EXAMEN } from "@/lib/journal";
 import { notionHref } from "@/lib/subjects";
 import { ancreQuestion, chapitresAReprendre, chapitresDuMorceau, cleChapitre, type RefChapitre } from "@/lib/bilan-epreuve";
 import { EnonceAvecFigures, noeudsFigures } from "@/components/notion/EnonceAvecFigures";
-import { CorrigeOfficiel, LISTES_VISIBLES } from "@/components/notion/CorrigeOfficiel";
+import { CorrigeOfficiel } from "@/components/notion/CorrigeOfficiel";
 import { NoteMaison } from "@/components/notion/NoteMaison";
 import type { FigureEnonce } from "@/lib/figuresEnonceServeur";
 // Le pipeline markdown/KaTeX (MdBlock, ~126 ko gzip avec KaTeX) n'est PAS
@@ -371,7 +371,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
                       <p className="mb-2 text-caption font-semibold uppercase tracking-eyebrow text-secondary">
                         {q.corrigeOfficiel ? "L’explication, écrite par nous" : "Raisonnement expert"}
                       </p>
-                      <EnonceAvecFigures md={q.reasoning} figures={figures} Md={Md} className={q.corrigeOfficiel ? LISTES_VISIBLES : undefined} />
+                      <EnonceAvecFigures md={q.reasoning} figures={figures} Md={Md} />
                       <div
                         role="radiogroup"
                         aria-label={frenchTypography(`Auto-évaluation de la question (${formatPoints(qPts)} pt)`)}

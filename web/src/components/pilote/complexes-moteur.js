@@ -473,10 +473,10 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q=[['q1','la racine d’un négatif, <i>z</i>² = <i>Z</i> avec <i>Z</i> &lt; 0','exercice 9'],['q2','<i>i</i>² = −1 dans un produit','exercice 2'],['q3','le second degré avec Δ négatif','exercice 8']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
+  const {phrase}=ctx.bilan();
   const r=k=>ctx.rep(k),paris=[];
   if(r('fausse')!=null)paris.push(r('fausse')===0?'tu avais parié que la formule de Cardan donne 4':'la formule qui donne 4 t’a surpris');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`${phrase}${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· la partie réelle, la partie imaginaire, l’égalité : exercice 1</li><li>· le quart de tour : exercice 3</li><li>· le conjugué : exercice 4</li><li>· la division : exercice 5</li><li>· le module, la distance : exercice 6</li><li>· le cercle |<i>z</i> − ω| = <i>r</i> : exercice 7</li><li>· le changement d’inconnue, <i>z</i>⁴ → <i>Z</i> = <i>z</i>² : exercice 9</li><li>· en SM : la racine de Δ, les coefficients complexes : exercices 10 et 11</li><li>· au bac : deux cercles : exercice 12</li>';
   const suite=['l’argument et la forme trigonométrique d’un complexe','la forme exponentielle, les formules de Moivre et d’Euler','la rotation, la translation et l’homothétie écrites avec des complexes','distance, alignement, orthogonalité : la géométrie par les complexes'];

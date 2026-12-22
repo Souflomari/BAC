@@ -1,7 +1,7 @@
 // Le tri de pilotes-fuites-ecran.mjs : la partie pure (normalisation, E1, E2, E3), sans navigateur.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyserQuestion, nombres, segmentsPropres } from "./lib/fuites-ecran-analyse.mjs";
+import { analyserQuestion, nombres, segmentsPropres, eclairs } from "./lib/fuites-ecran-analyse.mjs";
 
 const opts = (b, ...l) => [{ t: b, ok: true }, ...l.map((t) => ({ t, ok: false }))];
 const codes = (r) => r.map((x) => x.code);
@@ -50,4 +50,17 @@ test("E3 : un leurre éliminé par l'écran est une information, pas une fuite",
 
 test("une question sans bonne réponse unique n'est pas analysée", () => {
   assert.deepEqual(analyserQuestion({ zones: [{ nom: "scène", texte: "25" }], options: [{ t: "25 Ω", ok: false }, { t: "26 Ω", ok: false }] }), []);
+});
+
+test("éclair : la réponse lisible un instant avant la question", () => {
+  const options = opts("≈ 7,59 MeV/nucléon", "≈ 19,4 MeV/nucléon", "≈ 12,5 MeV/nucléon");
+  assert.match(eclairs({ textes: [["E/A ≈ 7,59 MeV/nucléon", 6]], restent: [], options })[0], /7,59/);
+  // une seule image ; un texte toujours là ; un texte que l'étape d'avant montrait déjà : rien de neuf n'est donné
+  assert.deepEqual(eclairs({ textes: [["E/A ≈ 7,59 MeV/nucléon", 1]], restent: [], options }), []);
+  assert.deepEqual(eclairs({ textes: [["E/A ≈ 7,59 MeV/nucléon", 6]], restent: ["E/A ≈ 7,59 MeV/nucléon"], options }), []);
+});
+test("éclair : une réponse courte, égale à la bonne option", () => {
+  const options = opts("9 − 7i", "9 + 7i", "−7i");
+  assert.equal(eclairs({ textes: [["= 9 − 7i", 4]], restent: [], options }).length, 1);
+  assert.deepEqual(eclairs({ textes: [["= 9 + 7i", 4]], restent: [], options }), []);
 });

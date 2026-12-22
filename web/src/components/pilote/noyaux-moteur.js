@@ -526,11 +526,11 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
   // une question à bonne réponse compte, qu'elle soit posée comme « Vérifie » ou comme pari
-  const V=STEPS.filter(s=>s.verifie||(s.pari&&s.pari.opts.some(o=>o.ok))),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
+  const {phrase}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','la masse d’un noyau et celle de ses nucléons'],['q2','E_ℓ pour séparer, E_ℓ/A pour comparer'],['q3','le signe de ΔE']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`Questions réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]}</li>`).join('');
   const bets=[];
   const c=bet('charbon');if(c!=null)bets.push(c?'tu avais le bon ordre de grandeur pour le feu chimique':'le feu chimique durait bien moins que tu ne le pensais');
@@ -538,9 +538,8 @@ function profileHTML(){
   const s=bet('sens');if(s!=null)bets.push(s?'tu savais que l’énergie de liaison est à fournir':'l’énergie de liaison comme réserve t’a tenté');
   const r=ctx.juste('par-nucleon');if(r!=null)bets.push(r?'tu avais compris qu’on compare par nucléon':'comparer les énergies totales t’a tenté');
   const f=bet('fer-fer');if(f!=null)bets.push(f?'tu savais que toute fusion ne libère pas d’énergie':'« toute fusion libère » t’a tenté');
-  const revoir=vko.map(x=>x.sujet).filter(Boolean);
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/noyaux/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>La masse qui se conserve : les exercices 3 (défaut de masse) et 14 (vrai ou faux).</li><li>${El} contre ${ElA} : l’exercice 5 (stabilité) ; ${ElA} additionnées : l’exercice 10.</li><li>Le signe de ${dE} : l’exercice 9 ; les neutrons oubliés : les exercices 7 et 9.</li><li>Les unités et le facteur 931,5 : les exercices 1 et 11 ; la courbe d’Aston, fission et fusion : le 6.</li></ol></div></details>`.replace('931,5',F9);
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>La masse qui se conserve : les exercices 3 (défaut de masse) et 14 (vrai ou faux).</li><li>${El} contre ${ElA} : l’exercice 5 (stabilité) ; ${ElA} additionnées : l’exercice 10.</li><li>Le signe de ${dE} : l’exercice 9 ; les neutrons oubliés : les exercices 7 et 9.</li><li>Les unités et le facteur 931,5 : les exercices 1 et 11 ; la courbe d’Aston, fission et fusion : le 6.</li></ol></div></details>`.replace('931,5',F9);
 }
 
 /* ---------- contrôles par étape ---------- */

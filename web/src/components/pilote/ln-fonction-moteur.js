@@ -123,7 +123,7 @@ const STEPS=[
     apres:{tex:[["\\ln'(1)=1,\\quad\\ln 1=0\\ :\\quad y=1\\times(x-1)+0","ln′(1) = 1, ln 1 = 0 : y = 1 × (x − 1) + 0"]]}}},
 {cle:'position-pari',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',zm:1,tan:1,pt:1,lo:T.LO_FIN}),d:1,sujet:'la position de la courbe par rapport à sa tangente',
   text:[`Tu connais la pente de ln en chaque point : 1/${x_}.`,{t:'Près de (1 ; 0), puis loin, la courbe de ln est…',fort:true}],
-  pari:{...BET([['au-dessous de sa tangente',PARI_NOTE,1],['au-dessus de sa tangente',PARI_NOTE],['de part et d’autre, elle la traverse en 1',PARI_NOTE]]),
+  pari:{apresScene:true,...BET([['au-dessous de sa tangente',PARI_NOTE,1],['au-dessus de sa tangente',PARI_NOTE],['de part et d’autre, elle la traverse en 1',PARI_NOTE]]),
     reveal:[{p:{cb:1},d:1200},{p:{zm:0},d:2400},{p:{note:1},d:500}],
     apres:{html:`Avant 1, la pente de ln dépasse 1 : en reculant vers la gauche, la courbe descend plus vite que la droite. Après 1, elle monte moins vite. Des deux côtés, elle reste dessous.`}}},
 {cle:'preuve-tangente',beat:3,scene:'etude',set:Z('lntan',{tt:'pos',cb:1,tan:1,pt:1,ec:1,note:1,lo:T.LO_FIN}),d:1,sujet:'prouver ln x ≤ x − 1 par le signe de la dérivée',
@@ -152,14 +152,14 @@ const STEPS=[
     apres:{tex:[[`\\dfrac{\\ln(1+${k}x)}{x}=${k}\\times\\dfrac{\\ln(1+${k}x)}{${k}x}\\to${k}\\times1`,`ln(1 + ${k}x)/x = ${k} × ln(1 + ${k}x)/(${k}x) → ${k} × 1`]]}}}))(T.T_TROIS.lim)},
 {cle:'mercator',beat:3,scene:'etude',set:Z('merc',{tt:'t',zm:1,cb:1}),d:1,tag:'1668',sujet:'la série de Mercator et son premier terme',
   text:[`En 1668, Nicolaus Mercator écrit ln(1 + ${x_}) comme une somme sans fin de termes.`,{t:'Son premier terme est…',fort:true}],
-  pari:{...BET([[x_,'Pari noté. Regarde ce qu’il a écrit.',1],[`ln ${x_}`,'Pari noté. Regarde ce qu’il a écrit.'],[`1 + ${x_}`,'Pari noté. Regarde ce qu’il a écrit.']]),
+  pari:{apresScene:true,...BET([[x_,'Pari noté. Regarde ce qu’il a écrit.',1],[`ln ${x_}`,'Pari noté. Regarde ce qu’il a écrit.'],[`1 + ${x_}`,'Pari noté. Regarde ce qu’il a écrit.']]),
     reveal:[{p:{rv:1},d:900},{p:{tan:1},d:700,w:200},{p:{pt:1},d:600},{p:{lect:1},d:400}],
     apres:{html:`La tangente ${I('y')} = ${t_} − 1, lue en ${t_} = 1 + ${x_}, donne ${x_} : le premier terme de Mercator. C’est la limite ln(1 + ${x_})/${x_} → 1, écrite autrement.`}}},
 
 /* ===== 4. très loin ===== */
 {cle:'course-pari',beat:4,scene:'course',set:ZC({mode:'course'}),d:1,sujet:'ln x / x quand x grandit',
   text:[`ln ${x_} et ${x_} tendent tous deux vers +∞.`,{t:`Quand ${x_} tend vers +∞, ln ${x_} / ${x_}…`,fort:true}],
-  pari:{...BET([['tend vers 0','Pari noté. Regarde la course.',1],['tend vers 1','Pari noté. Regarde la course.'],['tend vers +∞','Pari noté. Regarde la course.']]),
+  pari:{apresScene:true,...BET([['tend vers 0','Pari noté. Regarde la course.',1],['tend vers 1','Pari noté. Regarde la course.'],['tend vers +∞','Pari noté. Regarde la course.']]),
     reveal:[{p:{col:1},d:300},{p:{lx:6},d:7000}],
     apres:{html:'Le calcul va le prouver.'}}},
 {cle:'course-preuve',beat:4,scene:'course',set:ZC({mode:'course',lx:6,col:1}),d:1,sujet:'prouver ln x / x → 0 en choisissant X',
@@ -433,13 +433,13 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q=[['q1','ln x / x → 0 : une forme indéterminée','exercice 2'],['q2','(ln u)′ = u′/u','exercice 3'],['q3','une croissance comparée sans forme indéterminée','exercice 2']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.cle)===true).length;
+  const {phrase}=ctx.bilan();
   const r=k=>ctx.rep(k),paris=[];
   if(r('feuille-pari')!=null)paris.push(r('feuille-pari')===2?'tu avais parié qu’elle plafonne : elle monte sans fin':'tu avais vu que la courbe finit par atteindre 25 cm');
   if(r('position-pari')!=null)paris.push(r('position-pari')===0?'tu avais vu que la courbe reste sous sa tangente':'la position sous la tangente t’a surpris');
   if(r('mercator')!=null)paris.push(r('mercator')===0?'tu avais lu le premier terme de Mercator':'le premier terme de Mercator t’a surpris');
   if(r('course-pari')!=null)paris.push(r('course-pari')===0?'tu avais vu que ln x / x tend vers 0':'la course de ln x / x t’a surpris');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`${phrase}${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· les limites aux bornes : exercice 1</li><li>· la tangente en 1 : exercice 4</li><li>· ln x ≤ x − 1 : exercice 5</li><li>· la branche infinie : exercice 6</li><li>· l’étude complète : exercice 7</li><li>· en PC et SVT, le logarithme décimal : exercice 8</li>';
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/ln-fonction/exercices">Faire les exercices →</a>`

@@ -585,12 +585,11 @@ return monterLecon(root, (ctx) => {
   /* ---------- fin de séance ---------- */
   const bet = (k) => { const st = STEPS.find((s) => s.cle === k), j = S.first[k]; return (!st || j == null) ? null : !!st.pari.opts[j].juste; };
   function profileHTML() {
-    const estV = (s) => !!(s.verifie || (s.pari && s.pari.opts.some((o) => o.ok)));
-    const V = STEPS.filter(estV), vu = V.filter((s) => ctx.juste(s.k) != null), vok = V.filter((s) => ctx.juste(s.k) === true), vko = V.filter((s) => ctx.juste(s.k) === false);
-    const P = STEPS.filter((s) => s.pari && !estV(s)), pv = P.filter((s) => bet(s.cle) != null);
+    const { phrase } = ctx.bilan();
+    const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "le nombre d’intervalles d’une cote"], ["q2", "la diffraction ne change pas la longueur d’onde"], ["q3", "la définition d’un milieu dispersif"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${pv.length} faits.`;
+    const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("serre-pari"); if (a != null) bets.push(a ? "tu avais vu que les crêtes se resserrent quand la main bat plus vite" : "le resserrement des crêtes t’avait surpris");
@@ -598,9 +597,8 @@ return monterLecon(root, (ctx) => {
     const c = bet("crete-pari"); if (c != null) bets.push(c ? "tu avais prévu que la crête avance d’une longueur d’onde en une période" : "l’avance d’une longueur d’onde en une période t’avait surpris");
     const d = bet("meme-fente-pari"); if (d != null) bets.push(d ? "tu avais vu que la même ouverture étale plus une onde plus longue" : "l’effet de la longueur d’onde sur la même ouverture t’avait surpris");
     const e = bet("diffractee-pari"); if (e != null) bets.push(e ? "tu savais que la diffraction ne change pas la longueur d’onde" : "la longueur d’onde inchangée derrière la paroi t’avait surpris");
-    const revoir = vko.map((x) => x.sujet).filter(Boolean);
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/ondes-periodiques/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Période, fréquence, onde sinusoïdale, diffraction, milieu dispersif : exercice 1.</li><li>*λ* = *v*·*T* = *v*/*N*, conversions, même source dans deux milieux : exercice 2.</li><li>Photo d’une corde ou de la cuve, cote, échelle, retard en périodes : exercice 3.</li><li>Film d’un point, période, célérité : exercice 4.</li><li>Diffraction, document, montage : exercice 5.</li><li>Milieu dispersif : exercice 6.</li>${SVT ? "<li>État de vibration de deux points : exercice 7.</li>" : ""}<li value="8">Un problème sur la diffraction : exercice 8.</li></ol></div>`)}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Période, fréquence, onde sinusoïdale, diffraction, milieu dispersif : exercice 1.</li><li>*λ* = *v*·*T* = *v*/*N*, conversions, même source dans deux milieux : exercice 2.</li><li>Photo d’une corde ou de la cuve, cote, échelle, retard en périodes : exercice 3.</li><li>Film d’un point, période, célérité : exercice 4.</li><li>Diffraction, document, montage : exercice 5.</li><li>Milieu dispersif : exercice 6.</li>${SVT ? "<li>État de vibration de deux points : exercice 7.</li>" : ""}<li value="8">Un problème sur la diffraction : exercice 8.</li></ol></div>`)}</details>`;
   }
 
   /* ---------- les curseurs : N (glisse-N), puis a (glisse-a) ---------- */

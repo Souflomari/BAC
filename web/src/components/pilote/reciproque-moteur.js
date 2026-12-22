@@ -520,12 +520,12 @@ export function monterPilote(root) {
       },
       {
         cle: "contraction-pari", beat: 8, scene: "toile", set: ZZ({ cb: 1, diag: 1, k: 2, al: 1 }), d: 1, sujet: "kⁿ et la limite d’une suite contractante",
-        text: [`À chaque pas, l’écart est au plus la moitié du précédent ; |<i>u</i><sub>0</sub> − ${ent(T.SUITE.al)}| = ${ent(T.SUITE.ecarts[0])}.`, { t: `Répétée dix fois, cette majoration garantit pour |<i>u</i><sub>${T.SUITE.n}</sub> − ${ent(T.SUITE.al)}| un écart…`, fort: true }],
+        text: [`À chaque pas, l’écart est au plus la moitié du précédent ; |<i>u</i><sub>0</sub> − ${ent(T.SUITE.al)}| = ${ent(T.SUITE.ecarts[0])}.`, { t: `Répétée dix fois, cette majoration borne |<i>u</i><sub>${T.SUITE.n}</sub> − ${ent(T.SUITE.al)}|. La plus petite borne qu’elle garantit est…`, fort: true }],
         pari: {
-          sansMarque: "« au plus 1/512 » entraîne « au plus 1/10 » et « au plus 1 » : les trois options sont vraies, seule la première est la plus précise", ...BET([
-            [`au plus ${inv(T.SUITE.den)}`, `Oui : dix fois divisé par 2, c’est divisé par 2<sup>${T.SUITE.n}</sup> = ${ent(T.SUITE.pow)} : ${ent(T.SUITE.ecarts[0])} × (½)<sup>${T.SUITE.n}</sup> = ${inv(T.SUITE.den)}.`],
-            [`au plus ${inv(T.SUITE.leurreDen)}`, `Dix fois divisé par 2, c’est divisé par 2<sup>${T.SUITE.n}</sup> = ${ent(T.SUITE.pow)}, pas par ${ent(2 * T.SUITE.n)}.`],
-            [`au plus ${ent(T.SUITE.un)}`, "La majoration se répète à chaque pas : regarde les barres."],
+          ...BET([
+            [inv(T.SUITE.den), `Oui : dix fois divisé par 2, c’est divisé par 2<sup>${T.SUITE.n}</sup> = ${ent(T.SUITE.pow)} : ${ent(T.SUITE.ecarts[0])} × (½)<sup>${T.SUITE.n}</sup> = ${inv(T.SUITE.den)}.`, 1],
+            [inv(T.SUITE.leurreDen), `Dix fois divisé par 2, c’est divisé par 2<sup>${T.SUITE.n}</sup> = ${ent(T.SUITE.pow)}, pas par ${ent(2 * T.SUITE.n)}.`],
+            [ent(T.SUITE.un), "C’est la borne du premier pas. La majoration se répète à chaque pas : regarde les barres."],
           ]),
           reveal: [{ p: { gk: 6, k: 5 }, d: 3800 }],
           apres: { tex: [[`|u_n-${ent(T.SUITE.al)}|\\le\\left(${T.SUITE.kTex}\\right)^{n}\\times ${ent(T.SUITE.ecarts[0])}\\quad(\\forall n\\in\\mathbb{N})`, `|u_n − ${ent(T.SUITE.al)}| ≤ (${fracTxt(T.SUITE.K)})ⁿ × ${ent(T.SUITE.ecarts[0])} pour tout n`], [`\\left(${T.SUITE.kTex}\\right)^n\\to0,\\ \\text{donc }u_n\\to${ent(T.SUITE.al)}`, `(${fracTxt(T.SUITE.K)})ⁿ → 0, donc u_n → ${ent(T.SUITE.al)}`]], html: "<b>0 ≤ <i>k</i> &lt; 1 : l’écart fond comme <i>k</i><sup><i>n</i></sup>.</b>" },
@@ -705,12 +705,12 @@ export function monterPilote(root) {
         ["q3", "dériver f au point de départ", "exercice 3"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
-      const Vs = STEPS.filter((s) => s.pari && s.pari.opts.some((o) => o.ok)), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+      const { phrase } = ctx.bilan();
       const r = (k) => ctx.rep(k), paris = [];
       if (r("cube-pari") != null) paris.push(r("cube-pari") === 0 ? "tu avais vu que le côté grandit de quelques millimètres" : "la petitesse de la variation du côté t’a surpris");
       if (r("sens-pari") != null) paris.push(r("sens-pari") === 0 ? "tu avais vu que le miroir garde le sens de variation" : "le sens de variation de la réciproque t’a surpris");
       if (r("verticale-pari") != null) paris.push(r("verticale-pari") === 0 ? "tu avais vu la tangente verticale" : "la tangente verticale t’a surpris");
-      const ligne = `Questions notées réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+      const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${Q[i][1]} : ${Q[i][2]}</li>`).join("")
         + "<li>· la courbe de la réciproque et son sens de variation : exercice 4</li>"
         + "<li>· un problème de bac sur la réciproque : exercice 5</li>"

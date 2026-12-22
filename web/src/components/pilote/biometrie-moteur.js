@@ -357,12 +357,12 @@ function finHTML() {
   ];
   const res = P3.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P3[i][1]}</li>`).join("");
-  const Vs = STEPS.filter((s) => s.pari && s.pari.opts.some((o) => o.ok) || s.verifie), vu = Vs.filter((s) => ctx.juste(s.k) != null), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("johannsen") != null) paris.push(r("johannsen") === 1 ? "tu avais vu que les descendants pèsent plus que le lot et moins que les graines semées" : "le poids des descendants t’a surpris");
   if (r("quetelet") != null) paris.push(r("quetelet") === 0 ? "tu avais vu la cloche" : "la forme en cloche t’a surpris");
   if (r("pari-lignee") != null) paris.push(r("pari-lignee") === 2 ? "tu avais vu que choisir ne change rien dans une lignée pure" : "l’échec de la sélection dans une lignée pure t’a surpris");
-  const ligne = `Questions réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P3[i][1]} » : ${P3[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P3.map(([, piege, ex]) => `${piege} : ${ex}`);
   return ty(`<p class="bi-res">${ligne}</p><a class="lien-exos" href="/pilote/biometrie/exercices">Faire les exercices →</a>`

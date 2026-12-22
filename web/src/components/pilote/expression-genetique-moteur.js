@@ -464,12 +464,12 @@ const PIEGES=[['q1','lire le bon brin (U, jamais T)','les exercices 2 et 3 (brin
 function finHTML(){
   const res=PIEGES.map(([k])=>juste(k));
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${PIEGES[i][1]}</li>`).join('');
-  const V=STEPS.filter(s=>s.verifie),vu=V.filter(s=>juste(s.k)!=null),vok=V.filter(s=>juste(s.k)===true);
+  const {phrase}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.pari.opts.some(o=>o.ok)),faits=P.filter(s=>rep(s.k)!=null).length;
   const plan=res.map((ok,i)=>ok===false?`Le piège « ${PIEGES[i][1]} » : ${PIEGES[i][2]}.`:null).filter(Boolean)
     .concat([res.every(ok=>ok!==false)?'Aucun piège ne t’a eu : va directement à l’exercice 10, l’exercice complet comme en 2026.':'Puis l’exercice 10 : l’exercice complet, comme en 2026.']).map(x=>`<li>${x}</li>`).join('');
   const une=rep('gene-chr')===0?' ; « une seule lettre » : bien vu':'';
-  return ty(`<p class="res">« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${faits} faits${une}.</p>`
+  return ty(`<p class="res">${phrase} Tes paris : ${faits} faits${une}.</p>`
     +`<a class="lien-exos" href="/pilote/expression-genetique/exercices">Faire les exercices →</a>`
     +`<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul><div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${plan}</ol></div></details>`);
 }

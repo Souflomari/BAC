@@ -33,7 +33,7 @@ import remarkFrenchTypography from "@/lib/remarkFrenchTypography";
 import rehypeKatexHtml from "@/lib/rehypeKatexHtml";
 import rehypeDirectionRtl from "@/lib/rehypeDirectionRtl";
 import { KatexSpan } from "./KatexSpan";
-import { CorrigeOfficiel, LISTES_VISIBLES } from "./CorrigeOfficiel";
+import { CorrigeOfficiel } from "./CorrigeOfficiel";
 import type { NotionExercise, ExerciseQuestion, DerivationStep } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { echappeBloc } from "@/lib/markdownEnLigne";
@@ -231,7 +231,7 @@ function Question({
                 <p className="mb-2 text-caption font-medium uppercase tracking-eyebrow text-accent">
                   {corrigeOfficiel ? "L’explication, écrite par nous" : "Raisonnement expert"}
                 </p>
-                <EnonceAvecFigures md={reasoning} figures={figures} Md={MdBlock} className={corrigeOfficiel ? LISTES_VISIBLES : undefined} />
+                <EnonceAvecFigures md={reasoning} figures={figures} Md={MdBlock} />
                 {/* Multi-step algebra renders as a stepped Derivation (template
                     v2 display-math rule) — the student paces the transformations. */}
                 {steps && <Derivation id={`${qid}-steps`} steps={steps} bare />}

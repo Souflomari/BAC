@@ -589,12 +589,11 @@ return monterLecon(root, (ctx) => {
   /* ---------- fin de séance ---------- */
   const bet = (k) => { const st = STEPS.find((s) => s.cle === k), j = S.first[k]; return (!st || j == null) ? null : !!st.pari.opts[j].juste; };
   function profileHTML() {
-    const estV = (s) => !!(s.verifie || (s.pari && s.pari.opts.some((o) => o.ok)));
-    const V = STEPS.filter(estV), vu = V.filter((s) => ctx.juste(s.k) != null), vok = V.filter((s) => ctx.juste(s.k) === true), vko = V.filter((s) => ctx.juste(s.k) === false);
-    const P = STEPS.filter((s) => s.pari && !estV(s)), pv = P.filter((s) => bet(s.cle) != null);
+    const { phrase } = ctx.bilan();
+    const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "θ = λ/a avec λ et a en mètres"], ["q2", "la fréquence ne change pas d’un milieu à l’autre"], ["q3", "la demi-largeur de la tache dans tan θ"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${pv.length} faits.`;
+    const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("fente-pari"); if (a != null) bets.push(a ? "tu avais vu que la tache s’élargit quand la fente se referme" : "l’élargissement de la tache t’avait surpris");
@@ -604,9 +603,8 @@ return monterLecon(root, (ctx) => {
     const e = bet("nu-pari"); if (e != null) bets.push(e ? "tu savais que la fréquence ne change pas d’un milieu à l’autre" : "le rythme inchangé dans l’eau t’avait surpris");
     const f = bet("prisme-pari"); if (f != null) bets.push(f ? "tu avais prévu que le violet est le plus dévié" : "la radiation la plus déviée t’avait surpris");
     const g = bet("newton-pari"); if (g != null) bets.push(g ? "tu avais vu que le second prisme ne crée aucune couleur" : "le rouge resté rouge t’avait surpris");
-    const revoir = vko.map((x) => x.sujet).filter(Boolean);
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/lumiere/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Aspect ondulatoire, monochromatique, spectre visible, fréquence inchangée, dispersion : exercice 1.</li><li>*λ* = *c*/*ν*, *n* = *c*/*v*, *λ* = *λ*_{0}/*n* : exercice 2.</li><li>*θ* = *λ*/*a*, unités, changer de laser ou reculer l’écran : exercice 3.</li><li>La largeur de la tache, le fil, la direction des taches : exercice 4.</li><li>Un document : la droite de *L*, la pente : exercice 5.</li><li>Le montage : exercice 6.</li><li>Un problème dans un milieu transparent : exercice 7.</li></ol></div>`)}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Aspect ondulatoire, monochromatique, spectre visible, fréquence inchangée, dispersion : exercice 1.</li><li>*λ* = *c*/*ν*, *n* = *c*/*v*, *λ* = *λ*_{0}/*n* : exercice 2.</li><li>*θ* = *λ*/*a*, unités, changer de laser ou reculer l’écran : exercice 3.</li><li>La largeur de la tache, le fil, la direction des taches : exercice 4.</li><li>Un document : la droite de *L*, la pente : exercice 5.</li><li>Le montage : exercice 6.</li><li>Un problème dans un milieu transparent : exercice 7.</li></ol></div>`)}</details>`;
   }
 
   /* ---------- le curseur : a (glisse-a) ---------- */

@@ -11,8 +11,12 @@
  * primitives, mouvement plan). L'horloge est virtuelle : toutes les images sont calculées, toujours les mêmes
  * (lib/pilotes-ecran.mjs). --presse : à la vitesse réelle, « Suivant » cliqué dès qu'il s'allume, donc souvent
  * pendant une animation ; plus lent, et pas identique d'une fois à l'autre (hebdo.yml). Chaque erreur est rendue avec la clé de l'étape où elle survient.
+ *
+ * Sous l'horloge virtuelle, il relève aussi les textes de la scène image par image : une réponse qui passe à l'écran
+ * juste avant sa question, puis disparaît, est un défaut (`eclairs`, lib/fuites-ecran-analyse.mjs).
  */
-import { PILOTES, duLot, lancerNavigateur, obtenirServeur, optionArg, ouvrirLecon, parcourir } from "./lib/pilotes-ecran.mjs";
+import { eclairs } from "./lib/fuites-ecran-analyse.mjs";
+import { PILOTES, duLot, lancerNavigateur, lireEcran, obtenirServeur, optionArg, ouvrirLecon, parcourir } from "./lib/pilotes-ecran.mjs";
 
 const args = process.argv.slice(2);
 const SEULS = optionArg(args, "--pilote", null)?.split(",") ?? null;
@@ -25,12 +29,24 @@ const navigateur = await lancerNavigateur();
 
 async function jouer(nom) {
   const debut = Date.now();
-  const page = await ouvrirLecon(navigateur, serveur.base, nom, { mouvement: "no-preference", horloge: PRESSE ? "reelle" : "virtuelle" });
+  const page = await ouvrirLecon(navigateur, serveur.base, nom, { mouvement: "no-preference", horloge: PRESSE ? "reelle" : "virtuelle", releve: !PRESSE });
   const defauts = new Map();
   let cle = "chargement";
   const relever = () => { for (const m of page.erreurs.splice(0)) { const l = `${cle} : ${m.split("\n")[0].slice(0, 200)}`; defauts.set(l, (defauts.get(l) || 0) + 1); } };
+  let vuAvant = [];
   const { total, blocages } = await parcourir(page, {
     mouvement: true,
+    ...(PRESSE ? {} : {
+      avant: async (ctx) => {
+        const e = await lireEcran(page);
+        const { textes, justes } = await page.evaluate((i) => {
+          const P = document.querySelector("[data-pilote]").__lecon.STEPS[i].pari;
+          return { textes: [...window.__vus.textes], justes: P ? P.opts.map((o) => !!(o.ok || o.vrai)) : [] };
+        }, ctx.i - 1);
+        for (const m of eclairs({ textes, restent: [...e.scene, ...vuAvant], options: e.options.map((o) => ({ t: o.t, ok: justes[o.j] })) })) defauts.set(`${ctx.cle} : ${m}`, 1);
+      },
+      fin: async () => { vuAvant = (await lireEcran(page)).scene; },
+    }),
     entree: async (ctx) => { relever(); cle = ctx.cle; },
   });
   relever();

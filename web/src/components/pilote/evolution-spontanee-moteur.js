@@ -178,6 +178,7 @@ export function monterPilote(root) {
         set: EC({ ...M("E"), x: 0, ax: 0, bars: 1, nlab: 1, cl: 0, qv: 0, dom: 0, tit: "Quatre espèces dans un bécher", sub: `${n1(1)} mmol de chaque · ${vMl} mL` }),
         text: [`Dans ${vMl} mL d’eau, on verse ${n1(1)} mmol de chacune des quatre espèces de cette réaction. K = ${kS}.`, "Que se passe-t-il dans le bécher ?"],
         pari: {
+          apresScene: true,
           reveal: [{ p: { x: 1, note: 1 }, d: 1500 }],
           apres: { html: "<p>De l’acide éthanoïque s’est formé : la réaction a avancé de droite à gauche, dans le <b>sens inverse (2)</b>. De gauche à droite, c’est le <b>sens direct (1)</b>.</p>" },
           label: "Dans le bécher…",
@@ -265,6 +266,7 @@ export function monterPilote(root) {
         set: EC({ ...M("S"), x: 0, ax: 1, kv: 1, qv: 1, un: 0, dom: 0, bars: 1, nlab: 1, tit: "Un second mélange", sub: `${nAff(MEL.S[2])} mmol d’éthanoate · ${n1(1)} mmol des trois autres` }),
         text: [`Même réaction. Cette fois, on part de ${nAff(MEL.S[2])} mmol d’éthanoate de sodium et de ${n1(1)} mmol de chacune des trois autres espèces.`],
         pari: {
+          apresScene: true,
           label: "Au cours du temps, le point de Q_r…",
           reveal: [{ p: { x: 1 }, d: 2000 }, { p: { un: 1 }, d: 400 }],
           ...BET([
@@ -338,6 +340,7 @@ export function monterPilote(root) {
         seq: [{ p: { nlab: 0 }, d: 1, w: 200 }, { p: { n1: 2 }, d: 800 }, { p: { nlab: 1 }, d: 1 }],
         text: [`Au mélange de l’énigme, avant toute évolution, on ajoute ${n1(1)} mmol d’acide éthanoïque, un réactif.`],
         pari: {
+          apresScene: true,
           label: "Le mélange évolue…",
           reveal: [{ p: { qv: 1 }, d: 500, w: 200 }, { p: { x: 1 }, d: 1600 }],
           apres: { html: "<p><b>Ce n’est pas l’espèce ajoutée qui décide : c’est Q_r,i face à K.</b></p>" },
@@ -663,10 +666,7 @@ export function monterPilote(root) {
       return !st || j == null ? null : !!st.pari.opts[j].juste;
     };
     function profileHTML() {
-      const V = STEPS.filter((s) => s.pari && s.pari.opts.some((o) => o.ok));
-      const vu = V.filter((s) => ctx.juste(s.k) != null);
-      const vok = V.filter((s) => ctx.juste(s.k) === true);
-      const vko = V.filter((s) => ctx.juste(s.k) === false);
+      const { phrase } = ctx.bilan();
       const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok));
       const pv = P.filter((s) => bet(s.cle) != null);
       const Q = [
@@ -675,7 +675,7 @@ export function monterPilote(root) {
         ["q3", "le seuil du critère : K, pas 1"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
-      const ligne = `Questions réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${pv.length} faits.`;
+      const ligne = `${phrase} Tes paris : ${pv.length} faits.`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
 
       const bets = [];
@@ -684,9 +684,8 @@ export function monterPilote(root) {
       const b3 = bet("ajout"); if (b3 != null) bets.push(b3 ? "tu avais vu que l’espèce ajoutée ne décide pas du sens" : S.first.ajout === 0 ? "tu pensais qu’un réactif ajouté impose le sens direct" : "tu pensais qu’ajouter un réactif suffit à amener Q_r,i sur K");
       const jBac = ctx.juste("bac"); if (jBac != null) bets.push(jBac ? "au bac, tu es parti de Q_r,i" : "au bac, le premier geste (écrire Q_r,i) mérite d’être revu");
 
-      const revoir = vko.map((x) => x.sujet).filter(Boolean);
       return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/evolution-spontanee/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${pct(ix(bets.join(" ; ")))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${pct(ix(revoir.join(" ; ")))}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div>${pct(ix(`<ol><li>Q_r renversé, solides ou exposants oubliés : l’exercice 1.</li><li>Q_r,i d’un mélange de solutions : l’exercice 2.</li><li>Seuil pris à 1, critère à l’envers : l’exercice 3.</li><li>K de deux couples : l’exercice 4.</li><li>Espèce ajoutée, dilution : l’exercice 5.</li><li>Équilibre, durée : l’exercice 6.</li><li>Un sujet du bac complet : l’exercice 7.</li></ol>`))}</div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${pct(ix(bets.join(" ; ")))}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div>${pct(ix(`<ol><li>Q_r renversé, solides ou exposants oubliés : l’exercice 1.</li><li>Q_r,i d’un mélange de solutions : l’exercice 2.</li><li>Seuil pris à 1, critère à l’envers : l’exercice 3.</li><li>K de deux couples : l’exercice 4.</li><li>Espèce ajoutée, dilution : l’exercice 5.</li><li>Équilibre, durée : l’exercice 6.</li><li>Un sujet du bac complet : l’exercice 7.</li></ol>`))}</div></details>`;
     }
 
     /* ---------- Contrôle interactif : le curseur de la quantité d'éthanoate ---------- */
