@@ -48,6 +48,7 @@ import { PRIMITIVES } from "./primitives";
 import { RESPIRATION_FERMENTATION } from "./respiration-fermentation";
 import { INTEGRATION_PARTIES } from "./integration-parties";
 import { BIOMETRIE } from "./biometrie";
+import { MOUVEMENT_PLAN } from "./mouvement-plan";
 
 export const LECONS: CatalogueLecon[] = [
   LOGARITHME,
@@ -91,6 +92,7 @@ export const LECONS: CatalogueLecon[] = [
   RESPIRATION_FERMENTATION,
   INTEGRATION_PARTIES,
   BIOMETRIE,
+  MOUVEMENT_PLAN,
 ];
 
 export const CATALOGUE = composerCatalogue(LECONS, GRAPHE);

@@ -41,6 +41,7 @@ export const TITRES_LECONS: Record<string, string> = {
   "respiration-fermentation": "Respiration cellulaire et fermentation",
   "integration-parties": "Intégration par parties et applications",
   biometrie: "La biométrie",
+  "mouvement-plan": "Mouvement plan : le projectile",
 };
 
 export const titreLecon = (nom: string): string => TITRES_LECONS[nom] ?? nom;
