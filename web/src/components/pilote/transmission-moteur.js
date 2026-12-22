@@ -521,12 +521,12 @@ const CTL = {
         if (S.mBusy) return; S.mBusy = true; const my = ++jeton, cible = 1 - S.mOr;
         const ici = () => my === jeton && ctx.etape() && ctx.etape().cle === "orientation";
         ctx.stop(); sc.p.gam = 0; sc.p.ph = 3; sc.p.or2 = S.mOr; sc.render();
-        $("#ori").disabled = true;
+        $("#ori").setAttribute("aria-disabled", "true");   // S.mBusy ignore les clics pendant le mouvement ; le bouton reste atteignable au clavier
         await ctx.tween(sc, { or2: cible }, 1000); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { ph: 8 }, 4200); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { gam: 1 }, 500); if (!ici()) { S.mBusy = false; return; }
         S.mOr = cible; typesMeiose(LAB_O, cible, 0, "indep").forEach((t) => S.mTypes.add(t)); S.mBusy = false;
-        const b = $("#ori"); if (b) b.disabled = false;
+        const b = $("#ori"); if (b) b.removeAttribute("aria-disabled");
         sync(cible); if (S.mTypes.size >= 4) { const m = $("#montre"); if (m) { m.disabled = true; m.hidden = true; } }
         ctx.majNav();
       };

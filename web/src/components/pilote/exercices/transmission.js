@@ -92,7 +92,7 @@ export const EXERCICES = [
         correction = [{ t: `Un descendant ${g.r} est ${g.rec}//${g.rec} : il a reçu ${g.rec} de chacun de ses deux parents.` }, { t: `Ces parents ${g.d} portent donc tous deux ${g.rec} : ils sont hétérozygotes, ${par(g)}.`, r: "Un allèle récessif ne s’exprime qu’en deux exemplaires." }];
       }
       questions.push({ type: "qcm", q: `Le gène est porté par le chromosome n° ${chr}. Comment le caractère se transmet-il ?`, options: h.melange([
-        opt("de la même façon chez les mâles et chez les femelles", true),
+        opt("de la même façon chez les deux sexes, sans lien avec X ni Y", true),
         opt("différemment selon le sexe, comme un gène porté par X", false, "Tu as pris un autosome pour un chromosome sexuel. Un chromosome numéroté est un autosome : seuls X et Y sont des chromosomes sexuels.", "un autosome pris pour un chromosome sexuel"),
         opt("du père à ses fils seulement, comme un gène porté par Y", false, "Tu as pris un autosome pour le chromosome Y. Un autosome existe en deux exemplaires chez les deux sexes.", "un autosome pris pour un chromosome sexuel"),
       ]) });
