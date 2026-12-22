@@ -509,7 +509,7 @@ function majCurseur() { const z = root.querySelector("#cuz"); if (z && S.ans.dou
 let minuteur = null, jeton = 0;
 const CTL = {
   // orient : la petite paire se retourne (un demi-tour visible), puis la méiose se rejoue jusqu'aux quatre cellules
-  orient: { html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="ori">Retourne la petite paire</button><button type="button" class="ctl-btn alt${S.mDispo && S.mTypes.size < 4 ? "" : " tr-cache"}" id="montre"${S.mTypes.size >= 4 ? " disabled hidden" : ""}>Montre-moi</button></div><p class="ctl-note" id="orfb"></p><p class="tr-liste" id="orlst"></p>`,
+  orient: { html: () => `<div class="ctl"><button type="button" class="ctl-btn" id="ori">Retourne la petite paire</button><button type="button" class="ctl-btn alt${S.mDispo && S.mTypes.size < 4 ? "" : " tr-cache"}" id="montre"${S.mTypes.size >= 4 ? " disabled hidden" : S.mDispo ? "" : " disabled"}>Montre-moi</button></div><p class="ctl-note" id="orfb"></p><p class="tr-liste" id="orlst"></p>`,
     init() {
       const sc = scenes.meiose; S.mOr = Math.round(sc.p.or2); S.mBusy = false;
       const sync = (k) => {
@@ -533,7 +533,7 @@ const CTL = {
       $("#ori").addEventListener("click", jouer);
       $("#montre").addEventListener("click", () => { if (S.mTypes.size < 4) jouer(); });
       sync(S.mTypes.size >= 4 ? S.mOr : null);
-      const dispo = () => { if (S.mTypes.size >= 4) return; S.mDispo = true; const m = $("#montre"); if (m) m.classList.remove("tr-cache"); };
+      const dispo = () => { if (S.mTypes.size >= 4) return; S.mDispo = true; const m = $("#montre"); if (m) { m.disabled = false; m.classList.remove("tr-cache"); } };
       clearTimeout(minuteur); minuteur = setTimeout(() => { const st = ctx.etape(); if (st && st.cle === "orientation") dispo(); }, 20000);
     } },
   // case : l'élève remplit les quatre cases de l'échiquier, une par une (boutons, ou un toucher sur la case)

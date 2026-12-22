@@ -159,7 +159,8 @@ export const EXERCICES = [
         opt(hetero ? `${g.dom}//${g.dom}` : par(g), false, hetero ? `Un seul descendant ${g.r} suffit à exclure ${g.dom}//${g.dom} : il a reçu ${g.rec} du parent testé.` : `Aucun descendant ${g.r} : l’individu testé ne donne pas ${g.rec}. Les comptes ne sont pas à ½ et ½.`, "même phénotype, même génotype"),
         opt(hetero ? "on ne peut pas conclure, car les comptes ne sont pas exactement égaux" : "on ne peut pas conclure, car il n’y a pas d’individus récessifs", false, hetero ? "Tu as exigé un rapport exact. Un compte réel s’écarte un peu de l’attendu." : "Tu as demandé des récessifs pour conclure. Leur absence totale est justement le signe d’un testé homozygote.", hetero ? "rapport exact exigé" : "absence de récessifs mal lue"),
       ]) }];
-      if (hetero) questions.push({ type: "nombre", q: `Pour ${f0(N2)} descendants, quel effectif de descendants ${g.r} attend-on si l’individu testé est ${par(g)} ?`, reponse: N2 / 2, tol: { abs: 0.5 }, indice: "Le testeur ne donne qu’un type de gamète : les proportions sont celles des gamètes du parent testé.",
+      // posée dans les deux tirages : sa présence ne dit rien du génotype testé
+      questions.push({ type: "nombre", q: `Sur ${f0(N2)} descendants, combien seraient ${g.r}, en moyenne, si l’individu testé était ${par(g)} ?`, reponse: N2 / 2, tol: { abs: 0.5 }, indice: "Le testeur ne donne qu’un type de gamète : les proportions sont celles des gamètes du parent testé.",
         pieges: sansDoublon([{ v: N2 / 4, fb: "Tu as appliqué le rapport de la F₂ à un test-cross, ¾ et ¼. Ici le testeur ne donne que l’allèle récessif : ½ et ½.", erreur: "¾ / ¼ attendus au test-cross" }, { v: (3 * N2) / 4, fb: "Tu as pris la part des dominants de la F₂. Au test-cross, la moitié des descendants est récessive.", erreur: "¾ / ¼ attendus au test-cross" }], N2 / 2, 0.5) });
       return {
         enonce: `<p>On étudie ${g.nom} : le caractère ${cn(g.d)} (${g.dom}) est dominant sur le caractère ${cn(g.r)} (${g.rec}). Un individu ${g.d}, de génotype inconnu, est croisé avec un partenaire choisi pour révéler son génotype.</p><p>${NB1(g)}</p>`,
@@ -187,18 +188,18 @@ export const EXERCICES = [
       const part = cD.n / E.N, effR = (Nq * cR.n) / E.N;
       const questions = [
         { type: "qcm", q: `Les descendants sont ${f0(obs[0])} ${g.d} et ${f0(obs[1])} ${g.r}. Comment interpréter ces résultats ?`, options: h.melange([
-          opt(`le gène est létal à l’état homozygote : les ${g.dom}//${g.dom} ne naissent pas`, true),
-          opt("c’est une erreur d’expérience : il faut refaire le croisement avec plus d’individus", false, "Tu as pris un rapport 2 pour 1 pour une erreur d’expérience. C’est la signature d’un gène létal.", "un rapport 2:1 pris pour une erreur d’expérience"),
-          opt(`il naît plus d’individus ${g.r} que prévu`, false, `Les individus ${g.r} ne sont pas en excès : ce sont des individus ${g.d} qui manquent, car ${g.dom}//${g.dom} meurt avant la naissance.`, "oublier la case barrée"),
+          opt(`les ${g.dom}//${g.dom} meurent avant la naissance : on attend 2 pour 1`, true),
+          opt("le hasard explique l’écart au rapport prévu : on attend 3 pour 1", false, `Tu as mis un rapport 2 pour 1 sur le compte du hasard. Sur ${f0(N)} descendants, 3 pour 1 donnerait environ ${f0(N / 4)} individus ${g.r} : on en compte ${f0(obs[1])}, plus près du tiers. C’est la signature d’un gène létal.`, "un rapport 2:1 pris pour une erreur d’expérience"),
+          opt("un des parents est homozygote récessif : on attend 1 pour 1", false, `Tu as pris ce croisement pour un test-cross. Les deux parents sont ${g.d} : aucun n’est ${g.rec}//${g.rec}, et ils sont tous deux hybrides.`, "½ du test-cross"),
         ]) },
-        { type: "qcm", q: `Quel est le génotype de tous les individus ${g.d} de cet élevage ?`, options: h.melange([
-          opt(par(g), true),
+        { type: "qcm", q: `Quels génotypes un descendant ${g.d} peut-il avoir ?`, options: h.melange([
+          opt(`${par(g)} seulement`, true),
           opt(`${g.dom}//${g.dom} ou ${par(g)}`, false, `Tu as compté comme pour un gène ordinaire. Ici les ${g.dom}//${g.dom} ne naissent pas.`, "[A] = A//A ou A//a"),
-          opt(`${g.dom}//${g.dom}`, false, `Ce sont justement ces individus qui meurent. Les individus ${g.d} vivants sont ${par(g)}.`, "[A] = A//A ou A//a"),
+          opt(`${g.dom}//${g.dom} seulement`, false, `Ce sont justement ces individus qui meurent. Les individus ${g.d} vivants sont ${par(g)}.`, "[A] = A//A ou A//a"),
         ]) },
-        { type: "nombre", q: `Parmi les individus nés, quelle fraction attendue est ${g.d} ? (une fraction, ou un décimal à $0{,}01$ près)`, reponse: part, tol: { abs: 0.01 }, indice: "Compte les cases des vivants : la case barrée ne donne aucun individu.",
+        { type: "nombre", q: `Quelle fraction des descendants est ${g.d}, en moyenne ? (une fraction, ou un décimal à $0{,}01$ près)`, reponse: part, tol: { abs: 0.01 }, indice: "Écris l’échiquier du croisement, puis demande-toi quelles cases donnent un descendant.",
           pieges: sansDoublon([{ v: 0.5, fb: "Tu as compté sur 4 cases alors qu’une est barrée. On compte sur les cases des vivants : 3.", erreur: "compter sur 4 cases" }, { v: 0.75, fb: "Tu as oublié la case barrée. Elle ne donne aucun individu : trois cases, dont deux dominantes.", erreur: "oublier la case barrée" }], part, 0.01) },
-        { type: "nombre", q: `Le même croisement, répété dans un autre élevage, donne ${f0(Nq)} individus nés. Combien sont ${g.r}, en moyenne ?`, reponse: effR, tol: { abs: 0.5 }, indice: "Le tiers des vivants est récessif.",
+        { type: "nombre", q: `Le même croisement, répété dans un autre élevage, donne ${f0(Nq)} descendants. Combien sont ${g.r}, en moyenne ?`, reponse: effR, tol: { abs: 0.5 }, indice: "Pars de la fraction trouvée à la question précédente : les autres descendants sont récessifs.",
           pieges: sansDoublon([{ v: Nq / 4, fb: "Tu as compté sur 4 cases. Il en reste 3 pour les vivants : un tiers.", erreur: "compter sur 4 cases" }, { v: Nq / 2, fb: "Tu as pris le rapport du test-cross. Parmi les vivants, un tiers est récessif.", erreur: "½ du test-cross" }], effR, 0.5) },
       ];
       return {
@@ -285,7 +286,7 @@ export const EXERCICES = [
     titre: "Interpréter les résultats d’un croisement à deux gènes",
     niveau: 2,
     capacites: CAP(2),
-    erreurs: ["« quatre classes, donc indépendants »", "« deux grandes classes, donc linkage absolu »", "rapport exact exigé", "indépendants supposés sans quatre classes égales", "crossing-over supposé sans classes recombinées", "deux classes comptées au lieu de quatre", "quatre classes supposées en linkage absolu", "rapport de la F₂ appliqué au test-cross", "division par les parentaux", "une seule classe"],
+    erreurs: ["« quatre classes, donc indépendants »", "« deux grandes classes, donc linkage absolu »", "rapport exact exigé", "indépendants supposés sans quatre classes égales", "crossing-over supposé sans classes recombinées", "recombinés pris pour les classes majoritaires", "division par les parentaux", "une seule classe"],
     gen(h) {
       const S = h.pick(SETS), a = S.g1, b = S.g2, mod = h.pick(["indep", "absolu", "relatif"]), N = 100 * alea(h, 4, 20), d = alea(h, 2, 30);
       const K = clefs2([a, b]).map((x) => `[${x.join(", ")}]`);
@@ -306,11 +307,15 @@ export const EXERCICES = [
           { t: "les gènes sont indépendants", fb: "Tu as cru que quatre classes disent « indépendants ». Des gènes indépendants donnent quatre classes égales, pas deux grandes et deux petites.", erreur: "« quatre classes, donc indépendants »" },
           { t: "les gènes sont liés, sans crossing-over (linkage absolu)", fb: "Tu as retenu les deux grandes classes. Les deux petites montrent que des recombinés existent : il y a eu des crossing-over.", erreur: "« deux grandes classes, donc linkage absolu »" }]),
       ]) }];
-      const vq = mod === "indep" ? 25 : mod === "absolu" ? 50 : d;
-      if (mod === "relatif") questions.push({ type: "nombre", q: "Quelle est la distance entre les deux gènes, en cM ?", reponse: Number(((100 * (obs[1] + obs[2])) / N).toFixed(2)), tol: { abs: 0.55 }, unite: "cM", indice: "Les recombinés sont les deux petites classes ; on divise par tous les descendants.",
-        pieges: sansDoublon([{ v: Number(((100 * (obs[1] + obs[2])) / (obs[0] + obs[3])).toFixed(2)), fb: "Tu as divisé par les seuls parentaux. On divise par tous les descendants.", erreur: "division par les parentaux" }, { v: Number(((100 * obs[1]) / N).toFixed(2)), fb: "Tu n’as compté qu’une classe recombinée. Les deux classes rares ensemble.", erreur: "une seule classe" }], Number(((100 * (obs[1] + obs[2])) / N).toFixed(2)), 0.55) });
-      else questions.push({ type: "nombre", q: "Quelle proportion de chaque classe attendait-on sous ce modèle, en % ?", reponse: vq, tol: { abs: 0.01 }, unite: "%", indice: mod === "indep" ? "Quatre classes égales." : "Deux gamètes, à égalité.",
-        pieges: sansDoublon(mod === "indep" ? [{ v: 50, fb: "Tu as compté deux classes seulement. Quatre gamètes à égalité : ¼ chacun.", erreur: "deux classes comptées au lieu de quatre" }, { v: 6.25, fb: "Tu as appliqué la F₂ de deux gènes à un test-cross : le testeur ne donne qu’un gamète, ¼ chacun.", erreur: "rapport de la F₂ appliqué au test-cross" }] : [{ v: 25, fb: "Tu as supposé quatre classes. Sans crossing-over, deux gamètes seulement : ½ chacun.", erreur: "quatre classes supposées en linkage absolu" }, { v: 75, fb: "Tu as pris le rapport de la F₂ en linkage absolu. Au test-cross, chaque classe vaut ½.", erreur: "rapport de la F₂ appliqué au test-cross" }], vq, 0.01) });
+      // la même question dans les trois modèles : elle ne dit pas lequel a été tiré
+      const rec7 = obs[1] + obs[2], par7 = obs[0] + obs[3], pc = (x, n) => Number(((100 * x) / n).toFixed(2));
+      questions.push({ type: "nombre", q: "Quel pourcentage des descendants a un phénotype différent de ceux des deux lignées pures ?", reponse: pc(rec7, N), tol: { abs: 0.55 }, unite: "%", indice: "Repère dans la liste les phénotypes des deux lignées pures, puis compte tous les autres descendants.",
+        pieges: sansDoublon([
+          { v: pc(par7, N), fb: "Tu as compté les descendants qui ressemblent aux deux lignées pures. La question porte sur tous les autres.", erreur: "recombinés pris pour les classes majoritaires" },
+          { v: pc(rec7, par7), fb: "Tu as divisé par les seuls descendants de phénotype parental. On divise par tous les descendants.", erreur: "division par les parentaux" },
+          { v: pc(obs[1], N), fb: "Tu n’as compté qu’une classe. Deux phénotypes diffèrent de ceux des lignées pures : on les compte ensemble.", erreur: "une seule classe" },
+          ...(mod === "absolu" ? [{ v: 50, fb: "Tu as donné l’attendu de deux gènes indépendants. Ici on lit les comptes : aucun descendant n’a un autre phénotype que ceux des lignées pures.", erreur: "indépendants supposés sans quatre classes égales" }] : []),
+        ], pc(rec7, N), 0.55) });
       const dObs = (100 * (obs[1] + obs[2])) / N;
       return {
         enonce: `<p>Un double hétérozygote, issu du croisement de deux lignées pures [${a.dom}, ${b.dom}] et [${a.rec}, ${b.rec}], est croisé avec un double récessif. On obtient ${f0(N)} descendants : ${R}.</p><p>${NB2(a, b)}</p>`,
@@ -318,6 +323,7 @@ export const EXERCICES = [
         correction: [
           { t: mod === "indep" ? "Quatre classes proches de 25 % : le test-cross montre quatre gamètes égaux, les gènes sont indépendants." : mod === "absolu" ? "Deux classes seulement, proches de 50 % : aucun recombiné, les gènes sont liés sans crossing-over." : `Deux grandes classes et deux petites : les gènes sont liés, et les petites classes sont recombinées.`, r: "Les proportions d’un test-cross sont celles des gamètes du parent testé." },
           mod === "relatif" ? { tex: `d = \\dfrac{${tx(obs[1])} + ${tx(obs[2])}}{${tx(N)}} \\times 100 ${Math.abs(dObs - Math.round(dObs * 100) / 100) < 1e-9 ? "=" : "\\approx"} ${f2(dObs).replace(",", "{,}")}\\ \\text{cM}`, r: "On divise les recombinés par tous les descendants." } : { t: `Attendu : ${att.filter((x) => x > 0).map((x) => `${f2(x)} %`).join(", ")} ; les comptes réels s’écartent un peu de ces valeurs.` },
+          ...(mod === "relatif" ? [] : [{ t: `Phénotypes différents de ceux des lignées pures : ${f0(rec7)} sur ${f0(N)}, soit ${f2(dObs)} %.` }]),
         ],
       };
     },
