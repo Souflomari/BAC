@@ -81,8 +81,10 @@ export function scenesA(ctx, O) {
         c.g.style.opacity = p.cls && !hl && nee ? 0.6 : 1;
         // les gamètes : de leurs en-têtes jusqu'au-dessus et en dessous du centre, puis l'un contre l'autre
         const yc = lerp(lerp(YG, cy - 30, glide), cy - 10, merge), yr = lerp(cy + 34, cy + 28, merge), xr = lerp(HX - 20, cx, glide);
-        f.c.setAttribute("x", f1(cx)); f.c.setAttribute("y", f1(yc));
-        f.r.setAttribute("x", f1(xr)); f.r.setAttribute("y", f1(yr));
+        // en route vers la seconde colonne ou la seconde ligne, le gamète contourne le contenu de la case traversée
+        const arc = Math.sin(Math.PI * glide);
+        f.c.setAttribute("x", f1(cx + (x.ri ? 80 * arc : 0))); f.c.setAttribute("y", f1(yc));
+        f.r.setAttribute("x", f1(xr)); f.r.setAttribute("y", f1(yr + (x.ci ? 30 * arc : 0)));
         const vol = t > 0.001 ? 1 - fond : 0;
         show(f.c, vol); show(f.r, vol);
         if (t > 0.001 && t < 0.85) { actCol.add(x.ci); actRow.add(x.ri); }
