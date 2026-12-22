@@ -2030,7 +2030,7 @@ entries:
         stem: |-
           **1-** (0,5 pt) En appliquant la deuxième loi de Newton, établir, dans le repère orthonormé $(O, \vec{i}, \vec{j})$ lié au référentiel terrestre, les équations horaires numériques du mouvement $x(t)$ et $y(t)$ du centre d'inertie $G$.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** La deuxième loi de Newton elle-même — $\sum \vec F_{ext} = m\vec a_G$ — appartient au chapitre « Les lois de Newton », où elle est établie comme LE mécanisme central de toute la mécanique newtonienne ; c'est elle que l'énoncé demande d'appliquer, en toutes lettres. Ici on l'applique au cas particulier de la chute libre après un lancer horizontal — exactement la méthode du chapitre 3 de cette leçon-ci (« Chute libre et mouvements plans »), avec un angle de lancement particulièrement simple : $\alpha = 0$.
+          **Ce qu'on cherche et pourquoi ce geste.** La deuxième loi de Newton elle-même — $\sum \vec F_{ext} = m\vec a_G$ — appartient au chapitre « Les lois de Newton », où elle est établie comme LE mécanisme central de toute la mécanique newtonienne ; c'est elle que l'énoncé demande d'appliquer, en toutes lettres. Ici on l'applique au cas particulier de la chute libre après un lancer horizontal — exactement la méthode du chapitre 3 de cette leçon (« Chute libre et mouvements plans »), avec un angle de lancement particulièrement simple : $\alpha = 0$.
 
           **Le système, le référentiel, le bilan.** Système : le solide $(S)$, de masse $m$, réduit à son centre d'inertie $G$. Référentiel terrestre, supposé galiléen — l'énoncé le précise. « Chute libre » a un sens précis, déjà rencontré au chapitre 2 : le skieur n'est soumis qu'à son poids. Une seule force :
 

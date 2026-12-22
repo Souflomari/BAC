@@ -106,7 +106,7 @@ exercises:
           On raisonne sur la quantité d'électricité : le courant $I$ constant
           correspond à un débit d'électrons constant, $Q = I\,\Delta t$. La
           pile s'arrête de fonctionner dès que l'un des réactifs dissous est
-          épuisé — ici, les deux concentrations initiales sont égales et le
+          épuisé — ici, le
           zinc solide (électrode) est en large excès dans son compartiment,
           donc c'est la disparition complète des ions $\text{Cu}^{2+}$ qui
           limite la durée. Chaque ion $\text{Cu}^{2+}$ réduit consomme $2$

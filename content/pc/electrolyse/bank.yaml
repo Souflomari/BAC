@@ -241,7 +241,7 @@ entries:
         stem: |-
           **(0,5 pt)** Calculer, dans les conditions de l'expérience, le volume $V$ du gaz dibrome formé pendant $\Delta t$.
         reasoning: |-
-          convertir une quantité de matière de gaz en volume par le volume molaire $V_m$ est posé au chapitre 6 — le chapitre 5 chiffre des masses déposées, jamais des volumes de gaz ; c'est une relation générale de chimie ($n = V/V_m$), mobilisée ici sans qu'aucun chapitre ne l'introduise. On commence par la stœchiométrie, qui elle relève bien du chapitre 2 : le bilan de la question 2 associe un $Br_2$ formé à chaque $Pb$ déposé (même nombre d'électrons échangés de chaque côté), donc $n(Br_2) = n(Pb) = 0{,}100\ \text{mol}$, déjà calculé à la question 3 — pas besoin de repasser par les électrons. Il reste à convertir cette quantité de matière en volume, avec le volume molaire donné dans l'énoncé.
+          On cherche un volume de gaz. Il faut donc une quantité de matière, puis la relation $V = n\,V_m$ (chapitre 6). On commence par la stœchiométrie : le bilan de la question 2 associe un $Br_2$ formé à chaque $Pb$ déposé (même nombre d'électrons échangés de chaque côté), donc $n(Br_2) = n(Pb) = 0{,}100\ \text{mol}$, déjà calculé à la question 3 — pas besoin de repasser par les électrons. Il reste à convertir cette quantité de matière en volume, avec le volume molaire donné dans l'énoncé.
         steps:
           - math: 'n(Br_2) = n(Pb) = 0{,}100\ \text{mol}'
             note: "Bilan de la question 2 : un Br2 formé pour un Pb déposé (même nombre d'électrons échangés)."
@@ -425,7 +425,7 @@ entries:
         reasoning: |-
           La plaque d'acier est la cathode (question 1) : il s'y produit une réduction, celle qui dépose le chrome métal observé.
 
-          A et D décrivent toutes deux une transformation à l'électrode de graphite (l'oxydation de l'eau) : hors sujet ici, à la plaque d'acier. C propose de réduire un ion $Cr^{2+}_{(aq)}$ — cet ion n'apparaît nulle part dans les données, qui ne donnent que le couple $Cr^{3+}/Cr$. Faux.
+          A décrit ce qui se passe à l'électrode de graphite (l'oxydation de l'eau), pas à la plaque d'acier. D est la décomposition de l'eau : aucun électron n'y figure, ce n'est donc pas la réaction à une électrode. C propose de réduire un ion $Cr^{2+}_{(aq)}$ — cet ion n'apparaît nulle part dans les données, qui ne donnent que le couple $Cr^{3+}/Cr$. Faux.
 
           B réduit exactement l'ion donné dans les données, $Cr^{3+}_{(aq)}$, en chrome métal $Cr_{(s)}$ — cohérent avec le dépôt de chrome observé sur la plaque d'acier. $\boxed{\text{B}}$.
       - id: q4
@@ -522,7 +522,7 @@ entries:
 
           **B — juste.** L'électrode (B) est sur la borne $+$ : c'est l'anode, donc le siège d'une **oxydation** (celle des ions bromure, question suivante).
 
-          **C — fausse.** Le pont à faire ici sort des chapitres de cette leçon, et il tient en une ligne qu'on refait plutôt que de l'admettre : un système à l'équilibre chimique a $Q_r = K$ et **n'évolue plus** — aucune espèce n'y apparaît ni n'y disparaît en net. Or ici du zinc se dépose en continu tant que le générateur débite : le système évolue, donc $Q_r \neq K$, donc il n'est pas à l'équilibre. Pire — et c'est tout le sens du chapitre 2 — le générateur force le sens que le critère d'évolution interdirait : loin de rapprocher $Q_r$ de $K$, l'électrolyse l'en **éloigne**. Une électrolyse est par construction un système hors équilibre, maintenu de force.
+          **C — fausse.** Un système à l'équilibre chimique a $Q_r = K$ et **n'évolue plus** — aucune espèce n'y apparaît ni n'y disparaît en net. Or ici du zinc se dépose en continu tant que le générateur débite : le système évolue, donc $Q_r \neq K$, donc il n'est pas à l'équilibre. Pire — et c'est tout le sens du chapitre 2 — le générateur force le sens que le critère d'évolution interdirait : loin de rapprocher $Q_r$ de $K$, l'électrolyse l'en **éloigne**. Une électrolyse est par construction un système hors équilibre, maintenu de force.
 
           **D — fausse.** À l'anode (B), ce sont précisément les ions $\text{Br}^{-}$ qui sont oxydés en dibrome : ils sont **consommés**. Leur concentration diminue au cours du temps, elle n'augmente pas.
 
@@ -581,7 +581,7 @@ entries:
 
           **Le contrôle qui rassure.** La relation qu'on vient de construire est mot pour mot celle que l'énoncé annonçait : les quatre maillons étaient donc les bons, et le facteur $2$ est bien au dénominateur — pas au numérateur, pas ailleurs.
 
-          **Le piège de cette question.** Il est triple, et chacun des trois fait perdre le point entier. **Les unités d'abord** : $I$ est donnée en **milliampères** et $\Delta t$ en **heures** ; garder $82$ et $1$ tels quels donne $m \approx 2{,}8\times10^{-2}\ \text{g}$, un résultat faux d'un facteur $3{,}6$ — et qui ne se dénonce pas tout seul, car il reste d'un ordre de grandeur plausible. **Le facteur $2$ ensuite** : il ne vient pas du $2$ qui traîne dans la formule de la solution $\text{Zn}^{2+} + 2\,\text{Br}^-$, mais du nombre d'électrons de la demi-équation **cathodique**. La preuve : dans le sujet 2022 (session normale), le chrome se dépose selon $\text{Cr}^{3+} + 3\,e^-$ et c'est un $3$ qui apparaît au dénominateur. On lit le coefficient sur la demi-équation, jamais sur la formule du sel. **Le volume $V$ enfin** : l'énoncé donne un volume de solution, sans valeur numérique, et il ne sert à rien — la loi de Faraday compte des électrons passés dans le fil, pas de la matière disponible en solution. C'est une donnée muette ; la chercher fait perdre du temps, l'utiliser fait perdre le point.
+          **Le piège de cette question.** Il est triple, et chacun des trois fait perdre le point entier. **Les unités d'abord** : $I$ est donnée en **milliampères** et $\Delta t$ en **heures** ; garder $82$ et $1$ tels quels donne $m \approx 2{,}8\times10^{-2}\ \text{g}$, un résultat faux d'un facteur $3{,}6$ — et qui ne se dénonce pas tout seul, car il reste d'un ordre de grandeur plausible. **Le facteur $2$ ensuite** : il ne vient pas du $2$ qui traîne dans la formule de la solution $\text{Zn}^{2+} + 2\,\text{Br}^-$, mais du nombre d'électrons de la demi-équation **cathodique**. Ici les deux valent $2$ par coïncidence. On lit le coefficient sur la demi-équation, jamais sur la formule du sel. **Le volume $V$ enfin** : l'énoncé donne un volume de solution, sans valeur numérique, et il ne sert à rien — la loi de Faraday compte des électrons passés dans le fil, pas de la matière disponible en solution. C'est une donnée muette ; la chercher fait perdre du temps, l'utiliser fait perdre le point.
         steps:
           - math: 'Q = I\,\Delta t'
             note: "Maillon 1 : quantité d'électricité débitée, à intensité constante (chapitre 5)."
@@ -839,7 +839,7 @@ entries:
         reasoning: |-
           On applique la chaîne du chapitre 5, dans le sens direct cette fois (contrairement au sujet 2019 ou au sujet 2023, où c'était une masse ou une durée à retrouver) : le courant et la durée sont donnés, donc la quantité d'électricité $Q$ se calcule directement ; la constante de Faraday la convertit en quantité de matière d'électrons ; et la demi-équation de l'ANODE (question 2) — pas celle de la cathode, puisque c'est le dichlore, formé à l'anode, qui est demandé ici — dit que chaque molécule de $\text{Cl}_2$ mobilise deux électrons.
 
-          convertir cette quantité de matière de gaz en volume par le volume molaire $V_m$ est posé au chapitre 6 — le chapitre 5 ne chiffre que des masses déposées, jamais des volumes de gaz. C'est une relation générale de chimie ($n = V/V_m$), mobilisée ici sans qu'aucun chapitre ne l'introduise, avec le $V_m$ donné dans l'énoncé.
+          On passe de la quantité de matière de gaz à son volume par $V = n\,V_m$ (chapitre 6), avec le $V_m$ donné dans l'énoncé.
         steps:
           - math: '\Delta t = 25\ \text{min} = 25\times60 = 1500\ \text{s}'
             note: "Conversion de la durée en secondes avant tout calcul de charge."
@@ -962,7 +962,7 @@ entries:
         stem: |-
           **(0,5 pt)** On dispose de deux solutions $(S_1)$ et $(S_2)$ de nitrate d'argent, de concentrations respectives $C_1 = 1{,}8\times10^{-2}\ \text{mol.L}^{-1}$ et $C_2 = 3\times10^{-2}\ \text{mol.L}^{-1}$ et de même volume $V = 0{,}5\ \text{L}$. Déterminer parmi ces deux solutions celle qui permet d'obtenir la masse $m(Ag)$.
         reasoning: |-
-          aucun chapitre de cette leçon ne compare explicitement une quantité d'ions DISPONIBLE à une quantité NÉCESSAIRE — le chapitre 5 suppose toujours assez de réactif en solution. Le principe reste celui d'un réactif limitant (déjà vu dans la leçon « Suivi temporel d'une transformation — vitesse de réaction ») : une solution ne peut fournir le dépôt calculé à la question 2 que si elle contient AU MOINS $n(Ag) \approx 1{,}40\times10^{-2}\ \text{mol}$ d'ions $Ag^+$ — sans quoi la solution s'épuise avant la fin des $\Delta t = 45\ \text{min}$, et le dépôt réel s'arrête plus tôt, avec une masse plus faible que $m(Ag)$.
+          On compare une quantité d'ions **disponible** à une quantité **nécessaire**. C'est l'idée du réactif limitant (déjà vue dans la leçon « Suivi temporel d'une transformation — vitesse de réaction ») : une solution ne peut fournir le dépôt calculé à la question 2 que si elle contient AU MOINS $n(Ag) \approx 1{,}40\times10^{-2}\ \text{mol}$ d'ions $Ag^+$ — sans quoi la solution s'épuise avant la fin des $\Delta t = 45\ \text{min}$, et le dépôt réel s'arrête plus tôt, avec une masse plus faible que $m(Ag)$.
         steps:
           - math: 'n_1(Ag^+) = C_1\times V = 1{,}8\times10^{-2}\times0{,}5 = 9{,}0\times10^{-3}\ \text{mol}'
             note: "Quantité d'ions Ag+ disponible dans (S1)."
@@ -1367,9 +1367,9 @@ entries:
         stem: |-
           **1-** (1 pt) Représenter le dispositif expérimental de cette électrolyse, en précisant la cathode et l'anode.
         reasoning: |-
-          Un point sur quatre pour un dessin : ce n'est pas une question d'illustration, c'est une question de **nommage**, et tout le barème est dans les deux étiquettes.
+          Un point pour un dessin : ce n'est pas une question d'illustration, c'est une question de **nommage**, et tout le barème est dans les deux étiquettes.
 
-          **Ce qu'il faut dessiner** (chapitre 2) : un électrolyseur — un bécher, ou mieux un tube en U — contenant la solution de bromure de cuivre II $\left(\text{Cu}^{2+}_{(aq)} + 2\,\text{Br}^{-}_{(aq)}\right)$ ; deux électrodes de **graphite** $E_1$ et $E_2$ plongées dedans ; et, à l'extérieur, un **générateur de courant continu** qui les relie, avec un ampèremètre en série (l'énoncé impose une intensité constante $I$, c'est lui qui la fixe et la mesure). Un électrolyseur n'est pas une pile : sans le générateur, il ne se passe rien.
+          **Ce qu'il faut dessiner** (chapitre 2) : un électrolyseur — un bécher, ou mieux un tube en U — contenant la solution de bromure de cuivre II $\left(\text{Cu}^{2+}_{(aq)} + 2\,\text{Br}^{-}_{(aq)}\right)$ ; deux électrodes de **graphite** $E_1$ et $E_2$ plongées dedans ; et, à l'extérieur, un **générateur de courant continu** qui les relie, avec un ampèremètre en série (l'énoncé impose une intensité constante $I$, le générateur la fixe, l'ampèremètre la mesure). Un électrolyseur n'est pas une pile : sans le générateur, il ne se passe rien.
 
           **Ce qui donne les deux noms, et il ne faut rien deviner.** L'énoncé dit ce qu'on **observe** à chaque électrode, et c'est strictement suffisant :
 

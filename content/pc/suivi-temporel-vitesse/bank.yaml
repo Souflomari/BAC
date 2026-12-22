@@ -31,7 +31,7 @@
 # Le 2021 N (bk-2021-n-x1) recoupe le sommet de leçon : ce même sujet est déjà
 # r-bac dans exercises.yaml (marqueur [[exercise:r-bac]] à R5 « Exercice de
 # type bac »), mêmes questions, mêmes valeurs numériques (x_f = 10⁻³ mol,
-# t_{1/2} ≈ 8 min, pente de (T) en t₁ = 4 min ≈ -0,01 S.m⁻¹.min⁻¹, v₁ ≈ 0,63
+# t_{1/2} ≈ 4 min, pente de (T) en t₁ = 4 min ≈ -0,013 S.m⁻¹.min⁻¹, v₁ ≈ 0,8
 # mol.m⁻³.min⁻¹), reprises ici à l'identique pour rester cohérentes avec le
 # sommet, avec un raisonnement rédigé à nouveau (pas une copie de
 # exercises.yaml). Il figure ici pour que la banque soit le corpus complet des
@@ -131,8 +131,8 @@ entries:
         Recoupement assumé avec le sommet de leçon : ce même sujet est déjà le
         sommet r-bac de exercises.yaml (marqueur [[exercise:r-bac]] à R5
         « Exercice de type bac ») — mêmes questions, mêmes valeurs numériques
-        (x_f = 10⁻³ mol, t_{1/2} ≈ 8 min, pente dσ/dt en t₁ ≈ -0,01
-        S.m⁻¹.min⁻¹, v₁ ≈ 0,63 mol.m⁻³.min⁻¹) ; raisonnement rédigé de nouveau
+        (x_f = 10⁻³ mol, t_{1/2} ≈ 4 min, pente dσ/dt en t₁ ≈ -0,013
+        S.m⁻¹.min⁻¹, v₁ ≈ 0,8 mol.m⁻³.min⁻¹) ; raisonnement rédigé de nouveau
         ici (voix maison), pas copié de exercises.yaml — même disposition que
         dipole-rl bk-2020-n-x4 / r-bac. À l'arbitrage de l'owner si l'on
         préfère écarter cette entrée de la banque pour éviter le recoupement
@@ -425,7 +425,7 @@ entries:
         stem: |-
           **3-1. (0,5 pt)** Écrire, en utilisant les formules semi-développées, l'équation de la réaction associée à l'hydrolyse basique de l'éthanoate d'éthyle.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** L'hydrolyse d'un ester est la réaction **inverse** de l'estérification (chapitre 3 de la notion **Estérification et hydrolyse**) : $R-COO-R' + H_2O \rightleftharpoons R-COOH + R'-OH$. Ici, la réaction se produit en présence d'ions hydroxyde $HO^-$ — c'est une **hydrolyse basique**, une variante que ni cette leçon-ci (« Suivi temporel d'une transformation ») ni « Estérification et hydrolyse » ne construisent nommément. On la reconstruit à partir de ce que ces deux leçons établissent séparément.
+          **Ce qu'on cherche et pourquoi ce geste.** L'hydrolyse d'un ester est la réaction **inverse** de l'estérification (chapitre 3 de la notion **Estérification et hydrolyse**) : $R-COO-R' + H_2O \rightleftharpoons R-COOH + R'-OH$. Ici, la réaction se produit en présence d'ions hydroxyde $HO^-$ — c'est une **hydrolyse basique**, une variante que ni cette leçon (« Suivi temporel d'une transformation ») ni « Estérification et hydrolyse » ne construisent nommément. On la reconstruit à partir de ce que ces deux leçons établissent séparément.
 
           L'éthanoate d'éthyle, $CH_3-COO-CH_2-CH_3$, est l'ester (le seul réactif portant le groupe $-COO-$ entre deux chaînes carbonées — notion sœur « **Estérification et hydrolyse** ») : son hydrolyse donnerait, en milieu neutre, l'acide éthanoïque et l'éthanol (notion sœur « **Estérification et hydrolyse** »). Mais ici, l'ion $HO^-$, base **forte**, neutralise l'acide carboxylique dès qu'il se forme — il le retire donc en permanence de l'équilibre d'hydrolyse, exactement le principe de déplacement d'équilibre par élimination d'un produit établi dans la notion sœur « **Estérification et hydrolyse** » (là-bas, appliqué à retirer l'eau ou l'ester pour pousser l'**estérification** ; ici, c'est l'acide qui est retiré, ce qui pousse l'**hydrolyse**, la réaction inverse). L'équilibre est ainsi tiré jusqu'à sa fin : la réaction devient **totale**, flèche simple — cohérence avec l'énoncé, qui la donne explicitement comme telle.
 
@@ -484,7 +484,7 @@ entries:
 
           $$\boxed{v(3\ \text{min}) \approx 1{,}6\ \text{mmol.L}^{-1}.\text{min}^{-1}}$$
 
-          **Le piège nommé de cette question.** Diviser $0{,}08\ \text{mmol.min}^{-1}$ par $V=50$ (en oubliant la conversion en litres) donnerait un résultat mille fois trop grand, dans la mauvaise unité — alors que l'énoncé demande explicitement des $\text{mmol.L}^{-1}.\text{min}^{-1}$. La conversion $\text{mL}\to\text{L}$ n'est pas optionnelle ici, elle est **imposée par l'énoncé** — contrairement à d'autres sujets, où $V$ est déjà donné en litres et où aucune conversion n'est nécessaire.
+          **Le piège nommé de cette question.** Diviser $0{,}08\ \text{mmol.min}^{-1}$ par $V=50$ (en oubliant la conversion en litres) donnerait un résultat mille fois trop petit, dans la mauvaise unité — alors que l'énoncé demande explicitement des $\text{mmol.L}^{-1}.\text{min}^{-1}$. La conversion $\text{mL}\to\text{L}$ n'est pas optionnelle ici, elle est **imposée par l'énoncé** — contrairement à d'autres sujets, où $V$ est déjà donné en litres et où aucune conversion n'est nécessaire.
 
   # ── bk-2011-n-x1 — 2011 N, Chimie Partie I : cinétique de l'action de
   #    l'acide sulfurique sur le zinc, par mesure de pression ──
@@ -952,11 +952,11 @@ entries:
 
           **Temps 1 — la pente de la tangente.** $\dfrac{\mathrm{d}x}{\mathrm{d}t}$ à l'instant $t = 20\ \text{min}$ est, par définition, le **coefficient directeur de la tangente** à la courbe en ce point — et l'énoncé a fait le plus dur en la traçant : c'est la droite $(T)$. On ne dérive rien, on ne devine rien ; on prend **deux points bien séparés sur la droite $(T)$ elle-même**, jamais sur la courbe, et on fait le quotient des accroissements. Les deux bouts du segment tracé sont les points les plus sûrs, parce qu'ils sont les plus éloignés l'un de l'autre — une erreur de lecture d'un carreau y pèse le moins :
 
-          $$\frac{\mathrm{d}x}{\mathrm{d}t}\bigg|_{t=20} = \frac{0{,}057 - 0{,}008}{38{,}68 - (-0{,}74)} = \frac{0{,}049}{39{,}42} \approx 1{,}27\times10^{-3}\ \text{mol.min}^{-1}$$
+          $$\frac{\mathrm{d}x}{\mathrm{d}t}\bigg|_{t=20} = \frac{0{,}057 - 0{,}008}{38{,}68 - (-0{,}74)} = \frac{0{,}049}{39{,}42} \approx 1{,}24\times10^{-3}\ \text{mol.min}^{-1}$$
 
           **Temps 2 — la division par le volume, et c'est ici que tout se joue.** La relation donnée porte un $\dfrac{1}{V}$, et l'énoncé dit **deux fois** quel $V$ : « pour obtenir un mélange de volume $V = 50\ \text{mL}$ », puis, dans la formule elle-même, « où $V$ est le volume **total** du mélange ». Ce n'est donc **ni** les $15\ \text{mL}$ d'ester, **ni** les $35\ \text{mL}$ d'eau : c'est la somme, $V = 50\ \text{mL} = 50\times10^{-3}\ \text{L}$.
 
-          $$v(20\ \text{min}) = \frac{1{,}27\times10^{-3}}{50\times10^{-3}} \approx 2{,}5\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}$$
+          $$v(20\ \text{min}) = \frac{1{,}24\times10^{-3}}{50\times10^{-3}} \approx 2{,}5\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}$$
 
           **⚠️ Le piège de cette question, et il a réellement piégé.** Diviser par le volume d'**ester** ($15\ \text{mL}$) au lieu du volume du **mélange** ($50\ \text{mL}$) donne $8{,}2\times10^{-2}$ — faux d'un facteur $50/15 = 3{,}33$. C'est exactement l'erreur que commet le corrigé non officiel de ce sujet : sa ligne est arithmétiquement cohérente avec sa propre faute, ce qui la rend invisible à qui la relit sans vérifier le $V$. **Le vrai réflexe est de relire la définition avant de diviser** : la vitesse volumique rapporte la vitesse au volume **où la réaction a lieu**, et la réaction a lieu dans tout le mélange, pas dans la seule goutte d'ester.
 
@@ -964,11 +964,11 @@ entries:
 
           **Contrôle d'unité, à faire systématiquement.** $\left[\dfrac{\mathrm{d}x}{\mathrm{d}t}\right] = \text{mol.min}^{-1}$, divisé par des litres : on obtient bien des $\text{mol.L}^{-1}.\text{min}^{-1}$, l'unité que la question exige explicitement. Et l'ordre de grandeur — quelques centièmes de mole par litre et par minute pour une hydrolyse d'ester, lente, qui met plus de trois heures à s'achever — est cohérent.
         steps:
-          - math: '\left.\frac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=20} = \frac{0{,}057 - 0{,}008}{38{,}68 - (-0{,}74)} = \frac{0{,}049}{39{,}42} \approx 1{,}27\times10^{-3}\ \text{mol.min}^{-1}'
+          - math: '\left.\frac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=20} = \frac{0{,}057 - 0{,}008}{38{,}68 - (-0{,}74)} = \frac{0{,}049}{39{,}42} \approx 1{,}24\times10^{-3}\ \text{mol.min}^{-1}'
             note: "Pente de la tangente (T), relevée sur ses DEUX EXTRÉMITÉS : les deux points les plus éloignés, donc les moins sensibles à une erreur de lecture."
           - math: 'V = V(\text{H}_2\text{O}) + V(E) = 35 + 15 = 50\ \text{mL} = 50\times10^{-3}\ \text{L}'
             note: "Le volume TOTAL du mélange, imposé deux fois par l'énoncé. Ni 15 mL (l'ester seul), ni 35 mL (l'eau seule)."
-          - math: 'v(20\ \text{min}) = \frac{1}{V}\left.\frac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=20} = \frac{1{,}27\times10^{-3}}{50\times10^{-3}}'
+          - math: 'v(20\ \text{min}) = \frac{1}{V}\left.\frac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=20} = \frac{1{,}24\times10^{-3}}{50\times10^{-3}}'
             note: "Définition donnée par l'énoncé : la pente divisée par le volume total."
           - math: '\boxed{v(20\ \text{min}) \approx 2{,}5\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}}'
             note: "Toute lecture entre 2,4 et 2,6 x 10^-2 est recevable. Diviser par 15 mL au lieu de 50 donnerait 8,2 x 10^-2 : faux d'un facteur 3,33."
@@ -1017,7 +1017,7 @@ entries:
           - pour l'ester : $n_i(E) = \dfrac{0{,}87 \times 15}{130} = 0{,}100\ \text{mol}$ *(exactement $0{,}10038$)* ;
           - pour l'eau : $n_i(\text{H}_2\text{O}) = \dfrac{1 \times 35}{18} = 1{,}94\ \text{mol}$ *(exactement $1{,}9444$)*.
 
-          Regarde ces deux nombres avant de continuer : **l'eau est en excès d'un facteur $19$**. C'est elle le solvant, et c'est ce déséquilibre qui pousse l'hydrolyse aussi loin.
+          Regarde ces deux nombres avant de continuer : **l'eau est en excès d'un facteur $19$**. C'est ce déséquilibre qui pousse l'hydrolyse aussi loin.
 
           **Temps 2 — le tableau d'avancement.** Les quatre coefficients stœchiométriques valent $1$ (question 2), donc chaque ligne évolue de $\pm x$, sans facteur :
 
@@ -1031,7 +1031,7 @@ entries:
 
           **Le piège de cette question, et il coûte le plus cher du bloc.** Confondre $x_f$ et $x_{max}$. L'avancement **maximal** est celui qu'on atteindrait si la réaction était totale : le réactif limitant est l'ester ($0{,}100 < 1{,}94$), donc $x_{max} = 0{,}100\ \text{mol}$. L'avancement **final** est celui que le système atteint réellement, $x_f = 0{,}085\ \text{mol}$, **lu sur la courbe et non calculé**. Utiliser $0{,}100$ à la place de $0{,}085$ ferait disparaître l'ester du mélange final — et rendrait la question 3-4 impossible, puisqu'on diviserait par zéro.
 
-          **Le contrôle qui ferme, et il vaut d'être fait.** Le taux d'avancement final vaut $\tau = \dfrac{x_f}{x_{max}} = \dfrac{0{,}085}{0{,}100} = 85\ \%$. Une hydrolyse d'ester « ordinaire », à quantités égales, plafonne vers $67\ \%$ ; ici l'énorme excès d'eau la pousse à $85\ \%$. Le chiffre est cohérent, et il n'est pas $100\ \%$ — la transformation reste limitée, comme la double flèche l'annonçait.
+          **Le contrôle qui ferme, et il vaut d'être fait.** Le taux d'avancement final vaut $\tau = \dfrac{x_f}{x_{max}} = \dfrac{0{,}085}{0{,}100} = 85\ \%$. Une hydrolyse d'ester « ordinaire », à quantités égales, plafonne vers $33\ \%$ ; ici l'énorme excès d'eau la pousse à $85\ \%$. Le chiffre est cohérent, et il n'est pas $100\ \%$ — la transformation reste limitée, comme la double flèche l'annonçait.
 
           *Ce tableau relève aussi des notions sœurs « **Transformations dans les deux sens** » et « **État d'équilibre** » — si le geste te manque, c'est là qu'il se travaille.*
         steps:
@@ -1065,7 +1065,7 @@ entries:
 
           $$K = \frac{(0{,}085)^2}{0{,}015 \times 1{,}855} = \frac{7{,}225\times10^{-3}}{2{,}783\times10^{-2}} \approx 0{,}26$$
 
-          **Le piège de cette question.** Oublier l'eau au dénominateur, « parce que c'est le solvant ». Ici l'eau est un **réactif à part entière**, elle figure dans l'équation et donc dans le quotient : la retirer multiplierait $K$ par $1{,}855$ et donnerait $0{,}48$. La règle qui autorise à sortir l'eau du quotient ne vaut que pour l'eau **solvant d'une réaction où elle n'apparaît pas dans l'équation**, ce qui n'est pas le cas d'une hydrolyse.
+          **Le piège de cette question.** Oublier l'eau au dénominateur, « parce que c'est le solvant ». Ici l'eau est un **réactif à part entière**, elle figure dans l'équation et donc dans le quotient : la retirer multiplierait $K$ par $1{,}855$ et donnerait $0{,}48$. On sort l'eau du quotient quand elle est le **solvant d'une solution aqueuse diluée** : sa concentration ne change alors presque pas. Ici, on traite l'ester, l'eau, l'acide et l'alcool comme les quatre constituants d'un même mélange, et on compte l'eau avec les autres.
 
           **Le contrôle de cohérence, qui vaut d'être fait.** $K \approx 0{,}26$ est **inférieur à $1$** : à quantités comparables, l'équilibre favoriserait donc plutôt l'ester — c'est-à-dire l'**estérification**. Et de fait, $\dfrac{1}{K} = 3{,}9 \approx 4$, la valeur classique de la constante d'estérification d'un ester non encombré. Les deux constantes sont inverses l'une de l'autre parce que les deux réactions sont inverses l'une de l'autre. Si l'hydrolyse est allée si loin ici ($85\ \%$), ce n'est donc pas grâce à $K$ — c'est grâce au **grand excès d'eau**, qui déplace le système sans changer la constante.
 

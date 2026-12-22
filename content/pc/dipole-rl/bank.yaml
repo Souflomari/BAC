@@ -837,7 +837,7 @@ entries:
         stem: |-
           **(0,5 pt)** **2-2-2.** Déterminer la valeur de la constante de temps $\tau$ du circuit.
         reasoning: |-
-          Toujours sur la même droite de la figure 4 (même scope note qu'à la question précédente) : au point où elle coupe l'axe des abscisses, $\dfrac{di}{dt}=0$, donc l'équation de la question 2-1 donne $0=-\dfrac{R_1+r}{L}I_{max}+\dfrac{E}{L}$, d'où $R_1+r=E/I_{max}$ — la même identification qu'au chapitre 3 pour le régime permanent ($I_{max}=E/R$), appliquée ici à ce graphe plutôt qu'à un palier de $i(t)$. On lit $I_{max}=6\ \text{mA}$ à l'abscisse où la droite coupe l'axe, puis on calcule $\tau=L/(R_1+r)$ comme au chapitre 4, avec le $L$ trouvé à la question précédente.
+          Toujours sur la même droite de la figure 4 : au point où elle coupe l'axe des abscisses, $\dfrac{di}{dt}=0$, donc l'équation de la question 2-1 donne $0=-\dfrac{R_1+r}{L}I_{max}+\dfrac{E}{L}$, d'où $R_1+r=E/I_{max}$ — la même identification qu'au chapitre 3 pour le régime permanent ($I_{max}=E/R$), appliquée ici à ce graphe plutôt qu'à un palier de $i(t)$. On lit $I_{max}=6\ \text{mA}$ à l'abscisse où la droite coupe l'axe, puis on calcule $\tau=L/(R_1+r)$ comme au chapitre 4, avec le $L$ trouvé à la question précédente.
         steps:
           - math: '0 = -\dfrac{R_1+r}{L}\,I_{max} + \dfrac{E}{L} \implies R_1+r = \dfrac{E}{I_{max}}'
             note: "Point où la droite de la figure 4 coupe l'axe des i (di/dt = 0) : régime permanent (chapitre 3)."
@@ -967,7 +967,7 @@ entries:
         de la fréquence propre et la conservation de l'énergie sont
         réénoncées au point d'usage dans le raisonnement, avec renvoi
         nommé vers la leçon « Circuit RLC série », sans supposer le rung
-        correspondant acquis dans cette leçon-ci.
+        correspondant acquis dans cette leçon.
     intro: |-
       **Les deux parties sont indépendantes**
 

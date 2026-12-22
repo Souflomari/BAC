@@ -1213,8 +1213,8 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          Les composantes ont été inversées : c'est $v_{0x}$ (horizontale)
-          qui multiplie $t_{portee}$ pour donner une distance, pas $v_{0y}$.
+          C'est $v_{0x}$ (horizontale) qui multiplie $t_{portee}$ pour donner
+          une distance, pas $v_{0y}$.
     correct_feedback: >
       $D = v_0^2\sin(2\alpha)/g = 15^2\times2\times0{,}60\times0{,}80/9{,}8
       = 216/9{,}8 \approx 22{,}0\ \text{m}$.

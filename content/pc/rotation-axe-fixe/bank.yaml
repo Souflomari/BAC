@@ -684,7 +684,7 @@ entries:
 
           $$L = \frac{2 \times 1{,}5}{3} = \boxed{1{,}0\ \text{m}}$$
 
-          **Ce que ce nombre raconte.** Une barre homogène de $1{,}5\ \text{m}$ suspendue par une extrémité oscille comme une masse ponctuelle au bout d'un fil de $1{,}0\ \text{m}$ — donc **plus vite** qu'un fil de $1{,}5\ \text{m}$. C'est le chapitre 4 qui l'explique : la masse de la barre est **répartie** sur toute sa longueur, une bonne partie se trouve près de l'axe, et cette masse-là contribue peu au moment d'inertie tout en contribuant pleinement au moment du poids. La longueur $\dfrac{2\ell}{3}$ porte un nom en mécanique : la **longueur équivalente** du pendule pesant.
+          **Ce que ce nombre raconte.** Une barre homogène de $1{,}5\ \text{m}$ suspendue par une extrémité oscille comme une masse ponctuelle au bout d'un fil de $1{,}0\ \text{m}$ — donc **plus vite** qu'un fil de $1{,}5\ \text{m}$. C'est le chapitre 4 qui l'explique : la masse de la barre est **répartie** sur toute sa longueur, une bonne partie se trouve près de l'axe, et cette masse-là contribue peu au moment du poids (proportionnel à la distance à l'axe), mais encore moins au moment d'inertie (proportionnel au carré de cette distance). La longueur $\dfrac{2\ell}{3}$ porte un nom en mécanique : la **longueur équivalente** du pendule pesant.
 
           **Le piège de cette question.** Répondre $L = \ell/2 = 0{,}75\ \text{m}$ « puisque le centre d'inertie est au milieu ». Le centre d'inertie fixe le **moment du poids**, mais pas le moment d'inertie : les deux entrent dans la période, et leur combinaison donne $2\ell/3$, pas $\ell/2$. Un pendule pesant n'est jamais équivalent à un pendule simple placé en son centre d'inertie.
         steps:

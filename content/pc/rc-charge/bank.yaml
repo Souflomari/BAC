@@ -1497,7 +1497,7 @@ entries:
 
           $$i(0^+) = \frac{E}{R} \implies R = \frac{E}{i(0^+)} = \frac{9}{2\times10^{-3}}$$
 
-          **La constante de temps — deux méthodes légitimes du chapitre 4, qui NE S'ACCORDENT PAS ici.** La méthode de la tangente à l'origine (chapitre 4) dit que la droite $(T)$, tangente à la courbe en $t=0$, coupe l'axe $i=0$ exactement en $t=\tau$ — c'est d'ailleurs la méthode que l'énoncé désigne lui-même en toutes lettres (« $(T)$ représente la tangente à la courbe à l'origine des temps »). Cette droite coupe l'axe à $t \approx 13\ \text{ms}$. La seconde méthode du chapitre 4, celle du point $i_0/e$, donnerait sur ce même graphe environ $12{,}4\ \text{ms}$ — un écart de $5{,}5\ \%$ entre les deux lectures, largement au-delà d'une incertitude de pointage. **C'est un défaut du sujet officiel** : la droite $(T)$ dessinée n'est mathématiquement pas la tangente de la courbe tracée juste à côté d'elle. On ne le répare pas ; on suit la méthode que l'énoncé impose explicitement, celle de $(T)$, ce qui donne $\tau = 13\ \text{ms}$ — valeur confirmée, de façon indépendante, par un corrigé de professeur retrouvé pour ce sujet (non officiel, mais convergent).
+          **La constante de temps — deux méthodes légitimes du chapitre 4, qui NE S'ACCORDENT PAS ici.** La méthode de la tangente à l'origine (chapitre 4) dit que la droite $(T)$, tangente à la courbe en $t=0$, coupe l'axe $i=0$ exactement en $t=\tau$ — c'est d'ailleurs la méthode que l'énoncé désigne lui-même en toutes lettres (« $(T)$ représente la tangente à la courbe à l'origine des temps »). Cette droite coupe l'axe à $t \approx 13\ \text{ms}$. La seconde méthode du chapitre 4, celle du point $i_0/e$, donnerait sur ce même graphe environ $12{,}4\ \text{ms}$ — un écart d'environ $5\ \%$ entre les deux lectures, largement au-delà d'une incertitude de pointage. **C'est un défaut du sujet officiel** : la droite $(T)$ dessinée n'est mathématiquement pas la tangente de la courbe tracée juste à côté d'elle. On ne le répare pas ; on suit la méthode que l'énoncé impose explicitement, celle de $(T)$, ce qui donne $\tau = 13\ \text{ms}$ — valeur confirmée, de façon indépendante, par un corrigé de professeur retrouvé pour ce sujet (non officiel, mais convergent).
 
           $$\tau = 13\ \text{ms} = 13\times10^{-3}\ \text{s}$$
 
@@ -1980,7 +1980,7 @@ entries:
 
           **2-1-** (1 pt) Soit $t_S$ la date à laquelle la tension $u_C$ atteint la valeur limite $U_S$, exprimer $t_S$ en fonction de $E$, $\tau$ et $U_S$.
         reasoning: |-
-          aucun chapitre de cette leçon ne manipule le logarithme népérien — le chapitre 4 lit $\tau$ graphiquement, jamais par résolution algébrique d'une date. Le pont tient en une ligne : $\ln$ est la fonction RÉCIPROQUE de l'exponentielle ($\ln(e^x) = x$ pour tout $x$), c'est donc l'outil qui extrait un temps prisonnier d'un exposant. On le refait ici pas à pas, jamais « on admet ».
+          On cherche une date qui se trouve dans un exposant. L'outil est le logarithme népérien : $\ln$ est la fonction RÉCIPROQUE de l'exponentielle ($\ln(e^x) = x$ pour tout $x$), c'est donc l'outil qui extrait un temps prisonnier d'un exposant.
 
           On écrit que la solution de la question 1-2 vaut $U_S$ à l'instant $t_S$, et on isole méthodiquement : d'abord l'exponentielle seule, puis son exposant par $\ln$, puis $t_S$.
 

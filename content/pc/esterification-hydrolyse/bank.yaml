@@ -140,7 +140,7 @@ entries:
           - **La température** : chauffer (le reflux de l'énoncé) augmente l'agitation thermique, donc la fréquence et l'énergie des chocs efficaces entre l'acide lactique et le méthanol.
           - **La concentration des réactifs** : partir de réactifs plus concentrés augmente elle aussi la fréquence de ces chocs.
 
-          Le piège à éviter, formulé explicitement au chapitre 5 : ces deux leviers ne déplacent pas l'équilibre. Le rendement final resterait le même qu'on les actionne ou non — seule la durée pour l'atteindre change. (Un catalyseur acide accélère également la réaction, par un mécanisme distinct — ce n'est pas, au sens strict du programme, un facteur cinétique.)
+          Le piège à éviter, formulé explicitement au chapitre 5 : ces deux leviers ne déplacent pas l'équilibre. Le rendement final resterait le même qu'on les actionne ou non — seule la durée pour l'atteindre change. Attention : cela vaut si on garde les mêmes proportions. Mettre **un seul** réactif en excès, c'est autre chose : cela augmente le rendement (chapitre 6). (Un catalyseur acide accélère également la réaction, par un mécanisme distinct — ce n'est pas, au sens strict du programme, un facteur cinétique.)
       - id: q3
         stem: |-
           **(0,5 pt)** Écrire, en utilisant les formules semi développées, l'équation de la réaction ayant lieu entre l'acide lactique et le méthanol.
@@ -225,7 +225,7 @@ entries:
         stem: |-
           **(0,5 pt)** Indiquer, en justifiant la réponse, la courbe correspondant à la réaction utilisant le catalyseur.
         reasoning: |-
-          Un catalyseur, au chapitre 5, ne déplace jamais la position de l'équilibre — il accélère seulement la vitesse à laquelle on l'atteint, dans les deux sens à la fois. Les deux courbes doivent donc, à terme, rejoindre le même palier — ce que la figure confirme ($n_a\approx0{,}30$ mol pour les deux). Seule la vitesse pour y parvenir les distingue : $C_1$ atteint son palier la première (vers $13$–$14$ h), $C_2$ met presque deux fois plus longtemps (vers $20$ h). La courbe qui rejoint l'équilibre le plus vite, sans en changer la position finale, est celle du mélange catalysé.
+          Un catalyseur, au chapitre 5, ne déplace jamais la position de l'équilibre — il accélère seulement la vitesse à laquelle on l'atteint, dans les deux sens à la fois. Les deux courbes doivent donc, à terme, rejoindre le même palier — ce que la figure confirme ($n_a\approx0{,}30$ mol pour les deux). Seule la vitesse pour y parvenir les distingue : $C_1$ atteint son palier la première (vers $13$–$14$ h), $C_2$ met nettement plus longtemps (vers $20$ h). La courbe qui rejoint l'équilibre le plus vite, sans en changer la position finale, est celle du mélange catalysé.
 
           C'est donc la courbe $\boxed{C_1}$ qui correspond à la réaction catalysée.
       - id: q3
@@ -409,7 +409,7 @@ entries:
         stem: |-
           **2-2. (0,5 pt)** Calculer la quantité de matière $n_r$ d'acide restant en fin de la réaction d'estérification.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** La relation d'équivalence d'un dosage n'est enseignée par aucun chapitre de cette leçon-ci, qui ne traite que l'équilibre estérification/hydrolyse. Elle appartient nommément au chapitre 10 de la notion **Réactions acido-basiques** : à l'équivalence, la quantité de réactif titré présent égale la quantité de réactif titrant versé, $n_r = C_B\,V_{BE}$ — l'acide restant, ici, joue le rôle du titré, et la soude celui du titrant.
+          **Ce qu'on cherche et pourquoi ce geste.** La relation d'équivalence d'un dosage se trouve au chapitre 10 de la leçon **Réactions acido-basiques** : à l'équivalence, la quantité de réactif titré présent égale la quantité de réactif titrant versé, $n_r = C_B\,V_{BE}$ — l'acide restant, ici, joue le rôle du titré, et la soude celui du titrant.
 
           $$n_r = C_B\,V_{BE} = 1{,}50 \times 22{,}0\times10^{-3}$$
 
@@ -593,7 +593,7 @@ entries:
 
           $$\boxed{r = 0{,}75 = 75{,}00\ \%}$$
 
-          Un rendement rond, cohérent avec un couple acide/alcool tous deux sans empêchement stérique majeur — nettement au-dessus des $66{,}7\ \%$ de l'« estérification simple » du chapitre 4 (quantités égales), exactement ce que prédit le chapitre 6 : un réactif en excès pousse l'équilibre plus loin que $\tau \approx 2/3$.
+          Un rendement rond, cohérent avec un couple acide/alcool tous deux sans empêchement stérique majeur — nettement au-dessus des $66{,}7\ \%$ de l'« estérification simple » du chapitre 4 (quantités égales), ce qui va dans le sens du chapitre 6 : un réactif en excès pousse l'équilibre plus loin que $\tau \approx 2/3$.
 
           **Le piège de cette question.** Prendre l'acide comme réactif limitant par réflexe (« c'est toujours l'acide dans les exercices simples ») sans vérifier le calcul : ici c'est vrai, mais seulement parce que $n(\text{éthanol}) \gg n(\text{acide})$ — un calcul qu'il faut refaire à chaque énoncé, jamais supposer. Deuxième piège : garder l'unité imprimée sans la questionner, alors qu'une masse volumique en g/L (ce que la coquille imprime) donnerait une masse d'éthanol mille fois trop petite et un rendement supérieur à $100\ \%$ — un signal qui doit alerter, jamais être accepté tel quel.
         steps:
@@ -615,7 +615,7 @@ entries:
         stem: |-
           **2-4.** (0,5 pt) Pour améliorer le rendement de synthèse de benzoate d'éthyle, on remplace l'acide benzoïque par un autre réactif. Donner le nom de ce réactif et écrire da formule semi-développée.
         reasoning: |-
-          SCOPE NOTE : le rendement obtenu à la question 2-3 ($75\ \%$) est déjà au-dessus des $66{,}7\ \%$ de l'estérification simple, grâce à l'excès d'éthanol — mais rester avec l'acide benzoïque, aussi favorisée soit la réaction, plafonne toujours à un équilibre. Pour dépasser tout plafond d'équilibre, le levier n'est ni un déplacement (chapitre 6 de cette leçon-ci, déjà exploité par l'excès d'éthanol) ni un catalyseur (question 2-1) : c'est de **changer de réactif**, le geste du chapitre 2 de la notion « Contrôle par un réactif ou par catalyse ».
+          Le rendement obtenu à la question 2-3 ($75\ \%$) est déjà au-dessus des $66{,}7\ \%$ de l'estérification simple, grâce à l'excès d'éthanol — mais rester avec l'acide benzoïque, aussi favorisée soit la réaction, plafonne toujours à un équilibre. Pour dépasser tout plafond d'équilibre, le levier n'est ni un déplacement (chapitre 6 de cette leçon, déjà exploité par l'excès d'éthanol) ni un catalyseur (question 2-1) : c'est de **changer de réactif**, le geste du chapitre 2 de la notion « Contrôle par un réactif ou par catalyse ».
 
           On remplace l'acide benzoïque $\text{C}_6\text{H}_5-\text{COOH}$ par son **anhydride**, l'anhydride benzoïque : on prend deux molécules d'acide benzoïque, on leur retire une molécule d'eau, et on soude les deux restes par un atome d'oxygène central.
 
@@ -767,7 +767,7 @@ entries:
 
           $$\boxed{(\text{C}_3\text{H}_7\text{CO})_2\text{O} + \text{C}_2\text{H}_5-\text{OH} \longrightarrow \text{C}_3\text{H}_7-\text{COO}-\text{C}_2\text{H}_5 + \text{C}_3\text{H}_7\text{COOH}}$$
 
-          **Contrôle par le nom.** L'ester formé se nomme, par la règle du chapitre 2 de cette leçon-ci (radical de l'acide en « -oate », puis « de » et le radical de l'alcool en « -yle ») : **butanoate d'éthyle**.
+          **Contrôle par le nom.** L'ester formé se nomme, par la règle du chapitre 2 de cette leçon (radical de l'acide en « -oate », puis « de » et le radical de l'alcool en « -yle ») : **butanoate d'éthyle**.
 
           **Le piège de cette question.** Écrire une double flèche $\rightleftharpoons$ par réflexe, comme pour l'estérification classique des chapitres 2 à 3 : la réaction d'un anhydride d'acide est TOTALE, une seule flèche $\longrightarrow$ — c'est précisément ce que la question 2.3 vient d'établir par le calcul ($\tau_f(2) \approx 1$), et l'équation doit le refléter.
         steps:

@@ -500,7 +500,7 @@ entries:
 
           soit environ $3200$ jours, ou **près de neuf ans**.
 
-          **Le contrôle indépendant, et il est particulièrement satisfaisant ici.** Compte en **demi-vies** plutôt qu'en logarithmes. L'activité a été divisée par $9{,}46\times10^{6}$ ; chaque demi-vie la divise par $2$. Il a donc fallu $n$ demi-vies avec $2^{n} = 9{,}46\times10^{6}$, c'est-à-dire
+          **Une autre façon de le voir.** Compte en **demi-vies** plutôt qu'en logarithmes. L'activité a été divisée par $9{,}46\times10^{6}$ ; chaque demi-vie la divise par $2$. Il a donc fallu $n$ demi-vies avec $2^{n} = 9{,}46\times10^{6}$, c'est-à-dire
 
           $$n = \log_2\!\left(9{,}46\times10^{6}\right) = \frac{16{,}06}{0{,}693} = 23{,}2$$
 
@@ -1083,7 +1083,7 @@ entries:
           - math: 'N_0 = \frac{a_0}{\lambda} = \frac{1{,}08\times10^{-2}}{1{,}084\times10^{-7}}'
             note: "On inverse a = λN (chapitre 5) : le nombre de noyaux se déduit de l'activité et de λ."
           - math: '\boxed{N_0 \approx 1{,}0\times10^{5}\ \text{noyaux}}'
-            note: "Une activité aussi faible (moins d'une désintégration par minute) correspond à un échantillon minuscule, cohérent avec une source implantée localement."
+            note: "Une activité aussi faible (moins d'une désintégration par minute) correspond à très peu de noyaux."
       - id: q4
         stem: |-
           **3-2-** (0,5 pt) Déterminer $N_d$ le nombre de noyaux d'iridium 192 désintégrés au bout de deux ans ($\Delta t = 730\ \text{jours}$). Commenter le résultat obtenu.
@@ -1094,7 +1094,7 @@ entries:
             note: "Nombre de demi-vies écoulées, non entier — on applique la loi exponentielle directement plutôt que de compter des divisions par 2."
           - math: 'N(\Delta t) = N_0 \times 2^{-9{,}86} \approx 0{,}0011\,N_0'
             note: "La propriété N0/2^n du chapitre 5 se généralise à un nombre non entier de demi-vies via cette même forme en puissance de 2."
-          - math: '\boxed{N_d = N_0 - N(\Delta t) \approx 0{,}9989\,N_0}'
+          - math: '\boxed{N_d = N_0 - N(\Delta t) \approx 0{,}9989\,N_0 \approx 9{,}95\times10^{4}\ \text{noyaux}}'
             note: "Presque tous les noyaux initiaux ont désintégré : à près de 10 demi-vies écoulées, on frôle le seuil « moins de 0,1 % restant » signalé au chapitre 5 (il en reste environ 0,11 %) — la source est pratiquement épuisée au bout de deux ans, ce qui est précisément le sens du « commenter » demandé."
 
   # ── bk-2024-r-x3 — 2024 R, Exercice 3 : famille radioactive du bismuth 212 ──
@@ -1253,7 +1253,7 @@ entries:
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Toute la question tient dans un seul mot de l'énoncé : $N_1$ est le nombre de noyaux de thallium **formés**, pas le nombre de bismuths restants. Or la loi de décroissance (chapitre 4) ne parle que des noyaux RESTANTS. Le premier geste est donc une traduction du comptage ; ensuite seulement viennent les deux gestes déjà connus — inverser la loi par le logarithme (chapitre 6), puis remplacer $\lambda$ par $\ln 2/t_{1/2}$ (chapitre 5).
 
-          **Premier temps — traduire le comptage.** La désintégration (2) transforme un bismuth en un thallium, un pour un. Les $N_1$ thalliums présents à $t_1$ sont donc exactement les bismuths qui ont disparu — c'est le rappel explicite du chapitre 4 : le nombre de noyaux fils produits vaut $N_0 - N(t)$.
+          **Premier temps — traduire le comptage.** La désintégration (2) transforme un bismuth en un thallium, un pour un. Les $N_1$ thalliums formés jusqu'à $t_1$ correspondent donc exactement aux bismuths qui ont disparu — c'est le rappel explicite du chapitre 4 : le nombre de noyaux fils produits vaut $N_0 - N(t)$.
 
           $$N_1 = N_0 - N(t_1) \qquad\Longleftrightarrow\qquad N(t_1) = N_0 - N_1$$
 
@@ -1517,10 +1517,10 @@ entries:
 
           $$\boxed{\text{6 protons et 8 neutrons}} \qquad\text{— réponse C}$$
 
-          **Ce que les trois distracteurs encodent.**
+          **D'où viennent les trois autres réponses.**
           — **A (14 protons et 6 neutrons)** : les deux nombres **intervertis**. C'est l'erreur la plus fréquente, et elle a une conséquence immédiate qu'on peut voir : $Z = 14$ désignerait le silicium, pas le carbone.
           — **D (6 protons et 14 neutrons)** : $A$ pris pour le nombre de neutrons au lieu du nombre total de nucléons. Le noyau aurait alors $20$ nucléons, et son nombre de masse serait $20$, pas $14$.
-          — **B (8 protons et 6 neutrons)** : intervertie **et** mal lue.
+          — **B (8 protons et 6 neutrons)** : les deux nombres sont échangés.
 
           **Le contrôle qui tranche en une seconde.** Le nombre de neutrons est **toujours** plus petit que $A$, puisque $A$ compte aussi les protons. Toute réponse où le nombre de neutrons vaut $A$ — ou le dépasse — est éliminée sans calcul.
       - id: q1b
@@ -1584,9 +1584,9 @@ entries:
 
           $$\frac{E_\ell}{A} = \frac{105{,}3}{14} = 7{,}52\ \text{MeV/nucléon}$$
 
-          Or tous les noyaux stables se tiennent entre $7$ et $8{,}8\ \text{MeV}$ par nucléon sur la courbe d'Aston. La valeur trouvée tombe exactement dans cette bande : le résultat est plausible. **Fais systématiquement cette division** — elle attrape en une seconde une erreur de facteur $10$ ou un défaut de masse mal calculé.
+          Or sur la courbe d'Aston, à part les tout premiers noyaux, les valeurs se tiennent entre $7$ et $8{,}8\ \text{MeV}$ par nucléon. La valeur trouvée tombe exactement dans cette bande : le résultat est plausible. **Fais systématiquement cette division** — elle attrape en une seconde une erreur de facteur $10$ ou un défaut de masse mal calculé.
 
-          **Les deux pièges nommés de cette question.** Le premier : **compter $A$ protons** au lieu de $Z$, c'est-à-dire écrire $14\,m_p$. Le défaut de masse deviendrait alors négatif ou absurde. Le second : **soustraire dans le mauvais sens**, $m(\text{noyau}) - \sum m(\text{nucléons})$, et annoncer une énergie négative. Le défaut de masse est **toujours positif** — c'est le noyau qui est le plus léger, et c'est ce déficit qui mesure sa cohésion.
+          **Les deux pièges nommés de cette question.** Le premier : **compter $A$ protons** au lieu de $Z$, c'est-à-dire écrire $14\,m_p$. Le résultat reste d'allure normale (environ $95\ \text{MeV}$) : rien ne t'alertera, il faut donc vérifier la composition avant de calculer. Le second : **soustraire dans le mauvais sens**, $m(\text{noyau}) - \sum m(\text{nucléons})$, et annoncer une énergie négative. Le défaut de masse est **toujours positif** — c'est le noyau qui est le plus léger, et c'est ce déficit qui mesure sa cohésion.
         steps:
           - math: '\Delta m = \left[6\,m_p + 8\,m_n\right] - m\!\left({}^{14}_{6}\text{C}\right)'
             note: "Z = 6 protons et A - Z = 8 neutrons, comptés à la question 1.1."
@@ -1597,7 +1597,7 @@ entries:
           - math: 'E_\ell = 0{,}11301 \times 931{,}5 = \boxed{105{,}3\ \text{MeV}}'
             note: "1 u vaut 931,5 MeV.c-2 : la conversion est une simple multiplication."
           - math: '\frac{E_\ell}{A} = \frac{105{,}3}{14} = 7{,}52\ \text{MeV/nucléon}'
-            note: "Contrôle : tous les noyaux stables sont entre 7 et 8,8 MeV par nucléon. Plausible."
+            note: "Contrôle : à part les noyaux les plus légers, on trouve entre 7 et 8,8 MeV par nucléon. Plausible."
       - id: q3
         stem: |-
           **3-** (0,5 pt) Le taux de carbone 14 reste le même dans les tissus des êtres vivants. Ce taux diminue progressivement, suivant la loi de décroissance radioactive, après la mort de ces êtres vivants. L'activité du carbone 14 dans un morceau de bois ancien est $a_1 = 318\ \text{Bq}$, tandis que l'activité du carbone 14 dans un morceau de bois récent de même masse vaut $a_0 = 418\ \text{Bq}$.
@@ -1974,7 +1974,7 @@ entries:
         stem: |-
           **1-2-** (0,5 pt) Calculer en (MeV) l'énergie de liaison du noyau $^{222}_{86}\text{Rn}$.
         reasoning: |-
-          Cette question sort des chapitres 2 à 6 de cette leçon : elle relève de la notion « Noyaux, masse et énergie », qui établit le défaut de masse $\Delta m = Z\,m_p + N\,m_n - m_{\text{noyau}}$ et l'énergie de liaison $E_\ell = \Delta m\,c^2$. On la refait ici en entier, sans l'admettre.
+          Cette question se traite avec la leçon « Noyaux, masse et énergie », qui établit le défaut de masse $\Delta m = Z\,m_p + N\,m_n - m_{\text{noyau}}$ et l'énergie de liaison $E_\ell = \Delta m\,c^2$.
 
           **Le défaut de masse**, avec $Z = 86$ protons et $N = 136$ neutrons (question précédente) :
 
@@ -2129,7 +2129,7 @@ entries:
 
           $$\boxed{^{211}_{85}\text{At} \longrightarrow\ ^{207}_{83}\text{Bi} +\ ^{4}_{2}\text{He}}$$
 
-          **Pourquoi les trois autres échouent, chacune sur UNE des deux conservations.** A ($^{206}_{83}\text{Bi}$) a le bon $Z$ mais un $A$ faux — $211-4=207$, pas $206$ : la conservation du nombre de nucléons est violée. B ($^{207}_{82}\text{Bi}$) a le bon $A$ mais un $Z$ faux — $85-2=83$, pas $82$ : la conservation de la charge est violée. D ($^{208}_{84}\text{Bi}$) viole les deux à la fois, et dans le mauvais sens : $A$ et $Z$ y sont plus grands que dans le père après une émission $\alpha$, ce qui n'a pas de sens — une émission RETIRE de la matière et de la charge, elle n'en ajoute jamais.
+          **Pourquoi les trois autres échouent : chacune viole au moins une des deux conservations.** A ($^{206}_{83}\text{Bi}$) a le bon $Z$ mais un $A$ faux — $211-4=207$, pas $206$ : la conservation du nombre de nucléons est violée. B ($^{207}_{82}\text{Bi}$) a le bon $A$ mais un $Z$ faux — $85-2=83$, pas $82$ : la conservation de la charge est violée. D ($^{208}_{84}\text{Bi}$) viole les deux à la fois, et dans le mauvais sens : il faudrait $A = 207$ et $Z = 83$, il propose $208$ et $84$, un de trop à chaque fois.
 
           $$\boxed{\text{C}}$$
         steps:
@@ -2294,7 +2294,7 @@ entries:
 
           On peut le retrouver par la loi elle-même : $a(t) = a_0\,e^{-\lambda t}$ avec $\lambda = \ln 2/t_{1/2}$, donc $a(3t_{1/2})/a_0 = e^{-3\ln 2} = 2^{-3} = 1/8$.
 
-          **Pourquoi les trois autres échouent — toutes traitent l'exponentielle comme une arithmétique.** A ($1/3$) suppose une décroissance LINÉAIRE — « trois demi-vies, donc divisé par trois » — c'est LE contresens que le chapitre 4 démonte : la moitié de ce qui RESTE disparaît à chaque demi-vie, pas la moitié du stock initial. B ($1/6$) combine les deux nombres de l'énoncé ($2\times3$) sans loi derrière. D ($1/9$) élève le mauvais nombre au carré ($3^2$), comme si la demi-vie divisait par $3$. La seule opération légitime est $2^n$ pour $n$ demi-vies : $2^3 = 8$.
+          **Pourquoi les trois autres échouent — toutes traitent l'exponentielle comme une arithmétique.** A ($1/3$) divise par le nombre de demi-vies : « trois demi-vies, donc divisé par trois ». Or chaque demi-vie divise par deux ce qui RESTE. B ($1/6$) combine les deux nombres de l'énoncé ($2\times3$) sans loi derrière. D ($1/9$) échange les deux nombres de la puissance : $3^2$ au lieu de $2^3$. La seule opération légitime est $2^n$ pour $n$ demi-vies : $2^3 = 8$.
         steps:
           - math: '\frac{a(3\,t_{1/2})}{a_0} = \left(\frac{1}{2}\right)^{3} = \frac{1}{8}'
             note: "Chaque demi-vie divise l'activité par 2 (chapitre 5) ; trois demi-vies divisent par 2^3."
@@ -2400,7 +2400,7 @@ entries:
         stem: |-
           **1-3-** (1 pt) Calculer, en MeV, l'énergie $\Delta E$ libérée par la désintégration d'un noyau de carbone 14.
         reasoning: |-
-          Cette question sort des chapitres 2 à 6 de cette leçon : elle relève de la notion « Noyaux, masse et énergie », qui établit l'équivalence masse-énergie $E = \Delta m\,c^2$ et le bilan de masse d'une réaction nucléaire. On la refait ici en entier, sans l'admettre.
+          Cette question se traite avec la leçon « Noyaux, masse et énergie », qui établit l'équivalence masse-énergie $E = \Delta m\,c^2$ et le bilan de masse d'une réaction nucléaire.
 
           **Le bilan de masse.** On compare la masse AVANT (le noyau de carbone 14) à la masse APRÈS (le noyau d'azote 14 ET l'électron émis — l'oublier est le piège classique de cette question, et l'énoncé donne sa masse précisément pour qu'on l'utilise) :
 

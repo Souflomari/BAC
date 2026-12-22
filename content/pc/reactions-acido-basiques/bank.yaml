@@ -514,11 +514,9 @@ entries:
   #     valeur fausse. La contradiction n'est pas tue : elle est nommée dans le
   #     raisonnement de q8, avec la règle de tranchage (on ne lit sur la figure
   #     que ce que l'énoncé demande d'y lire — ici V_bE ; le pK_A se calcule).
-  # (3) Repères (2) et (4) de la figure 2 : les deux flèches touchent la même
-  #     burette (l'une son embouchure évasée remplie de liquide, l'autre ses
-  #     traits de graduation). La lecture retenue — (2) la solution titrante,
-  #     (4) la burette graduée — est explicitée dans le raisonnement de q1 ;
-  #     aucune autre lecture ne nomme quatre objets distincts.
+  # (3) Repères (2) et (4) de la figure 2 : relu sur le scan, la flèche (2)
+  #     s'arrête sur la paroi du tube, au-dessus du liquide (la burette) ; la
+  #     flèche (4) entre dans la colonne de liquide (la solution titrante).
   - id: bk-2021-r-x1
     title: "Étude d'une solution aqueuse d'acide méthanoïque"
     source:
@@ -589,16 +587,16 @@ entries:
         stem: |-
           **(1 pt)** Le schéma de la figure 2 représente le montage expérimental utilisé pour effectuer ce dosage. Nommer les éléments numérotés sur cette figure.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Un point entier pour quatre mots : c'est la question la mieux payée de tout l'exercice, et la seule qui ne demande aucun calcul. Le geste est de suivre chaque flèche jusqu'à sa pointe sur le dessin, puis de donner le nom **normalisé** de l'objet touché — celui du montage de titrage du chapitre 10 : une burette graduée qui contient le titrant, un bécher qui contient la prise d'essai du titré sous agitation, une sonde reliée à un pH-mètre.
+          **Ce qu'on cherche et pourquoi ce geste.** Un point entier pour quatre mots : c'est la question la mieux payée de tout l'exercice. Le geste est de suivre chaque flèche jusqu'à sa pointe sur le dessin, puis de donner le nom **normalisé** de l'objet touché — celui du montage de titrage du chapitre 10 : une burette graduée qui contient le titrant, un bécher qui contient la prise d'essai du titré sous agitation, une sonde reliée à un pH-mètre.
 
           - **(1) Le pH-mètre.** Le boîtier à affichage numérique, posé à gauche sur son support élévateur. C'est lui qui affiche la valeur du pH après chaque ajout, via l'unique câble qui le relie à la sonde plongée dans le bécher.
-          - **(2) La solution titrante $S_b$** (l'hydroxyde de sodium, $C_b = 10^{-1}\ \text{mol.L}^{-1}$), contenue dans la burette : la flèche vise l'embouchure évasée, exactement là où le liquide est visible dans le tube.
-          - **(3) Le bécher**, qui contient la prise d'essai $V_a = 15\ \text{mL}$ de la solution $S_a$ à doser, posé sur un **agitateur magnétique** (le barreau aimanté est dessiné au fond).
-          - **(4) La burette graduée**, fixée à la pince de la potence et fermée en bas par un robinet : c'est elle qui délivre, et qui mesure, le volume versé $V_b$.
+          - **(2) La burette graduée**, fixée à la pince de la potence et fermée en bas par un robinet : c'est elle qui délivre, et qui mesure, le volume versé $V_b$. La flèche s'arrête sur la paroi du tube.
+          - **(3) La solution $S_a$ à doser** (l'acide méthanoïque, $V_a = 15\ \text{mL}$), dans le bécher, posé sur un **agitateur magnétique** (le barreau aimanté est dessiné au fond). La flèche entre dans le liquide.
+          - **(4) La solution titrante $S_b$** (l'hydroxyde de sodium, $C_b = 10^{-1}\ \text{mol.L}^{-1}$), contenue dans la burette. La flèche entre dans la colonne de liquide.
 
-          $$\boxed{(1)\ \text{pH-mètre}\ \cdot\ (2)\ \text{solution titrante}\ \cdot\ (3)\ \text{bécher}\ \cdot\ (4)\ \text{burette graduée}}$$
+          $$\boxed{(1)\ \text{pH-mètre}\ \cdot\ (2)\ \text{burette graduée}\ \cdot\ (3)\ \text{solution à doser}\ S_a\ \cdot\ (4)\ \text{solution titrante}\ S_b}$$
 
-          **Le piège de cette figure.** Les repères (2) et (4) touchent le **même** objet, la burette — l'un son embouchure remplie de liquide, l'autre ses traits de graduation. Ils ne peuvent donc pas recevoir deux fois le même nom : (4), dont la flèche touche les graduations, désigne le **récipient** (la burette graduée) ; (2), qui vise le liquide dans le tube, désigne son **contenu** (la solution titrante). Second piège, plus classique : ne cherche pas deux électrodes dans le bécher. Il n'y en a qu'une, l'**électrode combinée** du pH-mètre ; les deux traits verticaux noirs qui l'encadrent sont les parois du bécher. Un dosage pH-métrique n'est pas un montage d'électrolyse.
+          **Le piège de cette figure.** Les repères (2) et (4) montrent tous les deux la burette. Regarde où s'arrête la pointe : (2) touche la paroi, **au-dessus** du liquide, c'est le **récipient** ; (4) entre **dans** le liquide, c'est le **contenu**. Second piège : ne cherche pas deux électrodes dans le bécher. Il n'y en a qu'une, celle du pH-mètre ; les traits verticaux noirs sont les parois du bécher.
       - id: q2
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction du dosage.
@@ -672,7 +670,7 @@ entries:
 
           La **double flèche** est obligatoire ici : la mise en solution d'un acide faible est une transformation **limitée**, qui s'arrête sur un équilibre (chapitre 7). Tu le vérifieras chiffre en main dès la question suivante — il restera environ $96\,\%$ de l'acide sous forme $AH$ intacte.
 
-          **Le piège.** L'eau est un **ampholyte** (chapitre 2) : elle est base dans le couple $H_3O^+/H_2O$ et acide dans le couple $H_2O/HO^-$. À la question 2, c'est son visage basique $HO^-$ qui attaquait l'acide, et l'eau apparaissait comme **produit** ; ici, c'est l'eau elle-même qui joue la base, et elle est **réactif**. Même molécule, deux rôles, deux équations à ne pas confondre — et deux flèches différentes.
+          **Le piège.** L'eau est un **ampholyte** (chapitre 2) : elle est base dans le couple $H_3O^+/H_2O$ et acide dans le couple $H_2O/HO^-$. À la question 2, c'est l'ion $HO^-$ de la soude qui attaquait l'acide, et l'eau apparaissait comme **produit** ; ici, c'est l'eau elle-même qui joue la base, et elle est **réactif**. Même molécule, deux rôles, deux équations à ne pas confondre — et deux flèches différentes.
       - id: q6
         stem: |-
           La mesure du pH de la solution $S_a$ donne : $\text{pH} = 2{,}38$.
@@ -721,7 +719,7 @@ entries:
 
           **Le contrôle par le diagramme de prédominance.** Tu vas trouver $pK_A = 3{,}74$ à la question suivante. La solution est à $\text{pH} = 2{,}38 < pK_A$ : on se situe donc **sous** la frontière $\text{pH} = pK_A$, dans la zone où c'est la forme acide qui prédomine. Les deux lectures — le rapport et le diagramme — disent la même chose, comme elles le doivent, puisque le diagramme n'est que la mise en image de $\dfrac{[A^-]}{[AH]} = 10^{\text{pH}-pK_A}$.
 
-          **Le piège.** « Prédominer » ne veut pas dire « être seul ». Retourne le rapport : $\dfrac{[AH]}{[A^-]} = \dfrac{1}{4{,}35\times10^{-2}} \approx 23$. Il y a donc environ $23$ molécules $\text{HCOOH}$ pour un seul ion $\text{HCOO}^-$ — l'ion est écrasé numériquement, mais il est bel et bien là, et c'est justement lui qui fixe le pH mesuré.
+          **Le piège.** « Prédominer » ne veut pas dire « être seul ». Retourne le rapport : $\dfrac{[AH]}{[A^-]} = \dfrac{1}{4{,}35\times10^{-2}} \approx 23$. Il y a donc environ $23$ molécules $\text{HCOOH}$ pour un seul ion $\text{HCOO}^-$ — l'ion est très minoritaire, mais il est bel et bien là : chaque ion $\text{HCOO}^-$ formé a libéré un ion $\text{H}_3\text{O}^+$, et c'est cela qui rend la solution acide.
       - id: q8
         stem: |-
           **(0,5 pt)** Déterminer la valeur du $pK_A$ du couple $AH/A^-$.
@@ -1207,7 +1205,7 @@ entries:
         stem: |-
           **1-3- (0,5 pt)** Calculer le taux d'avancement final $\tau$ de cette réaction. Que peut-on déduire ?
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Le taux d'avancement final $\tau = x_f/x_{max}$ n'est pas un outil de cette leçon-ci : sa définition et son usage appartiennent à la notion **État d'équilibre d'un système chimique** (chapitre 3 là-bas). On le réutilise ici, comme au chapitre 7 de cette leçon, sur le cas d'une base qui réagit avec l'eau. Chaque méthylamine qui a réagi produit exactement un ion hydroxyde (question 1-2), donc l'avancement final se lit sur $[\text{HO}^-]_{eq}$ ; une conversion **totale** de la base introduite donnerait $[\text{HO}^-]_{max} = C_b$.
+          **Ce qu'on cherche et pourquoi ce geste.** Le taux d'avancement final $\tau = x_f/x_{max}$ n'est pas un outil de cette leçon : sa définition et son usage appartiennent à la notion **État d'équilibre d'un système chimique** (chapitre 3 là-bas). On le réutilise ici, comme au chapitre 7 de cette leçon, sur le cas d'une base qui réagit avec l'eau. Chaque méthylamine qui a réagi produit exactement un ion hydroxyde (question 1-2), donc l'avancement final se lit sur $[\text{HO}^-]_{eq}$ ; une conversion **totale** de la base introduite donnerait $[\text{HO}^-]_{max} = C_b$.
 
           On commence par $[\text{HO}^-]_{eq}$, à partir du pH mesuré, via le produit ionique de l'eau (chapitre 4 de cette leçon) : $[\text{HO}^-]_{eq} = K_e/[\text{H}_3\text{O}^+]_{eq} = 10^{\,\text{pH}-14}$.
         steps:
@@ -1221,7 +1219,7 @@ entries:
         stem: |-
           **1-4- (0,5 pt)** Montrer que le quotient de la réaction $Q_{r,\text{éq}}$ à l'équilibre s'écrit ainsi : $Q_{r,\text{éq}} = \dfrac{C_b\,.\,\tau^2}{1-\tau}$. Calculer sa valeur.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Écrire un quotient de réaction à l'équilibre en fonction de $\tau$ est, là encore, un geste de la notion **État d'équilibre d'un système chimique** (le quotient de réaction et sa valeur à l'équilibre s'y construisent aux chapitres 4 et 5) : on écrit les concentrations d'équilibre à partir du tableau d'avancement, comme au chapitre 5 de cette leçon-ci.
+          **Ce qu'on cherche et pourquoi ce geste.** Écrire un quotient de réaction à l'équilibre en fonction de $\tau$ est, là encore, un geste de la notion **État d'équilibre d'un système chimique** (le quotient de réaction et sa valeur à l'équilibre s'y construisent aux chapitres 4 et 5) : on écrit les concentrations d'équilibre à partir du tableau d'avancement, comme au chapitre 5 de cette leçon.
 
           Chaque méthylamine transformée donne un $\text{CH}_3\text{-NH}_3^+$ et un $\text{HO}^-$ en quantités égales (question 1-2), donc $[\text{CH}_3\text{-NH}_3^+]_{eq} = [\text{HO}^-]_{eq} = \tau C_b$ ; il reste $[\text{CH}_3\text{-NH}_2]_{eq} = C_b(1-\tau)$ de base non transformée. On reporte dans le quotient associé à l'équation de la question 1-2.
         steps:
@@ -1245,7 +1243,7 @@ entries:
 
           En additionnant ces deux équations, les deux méthylamines s'annulent (une de chaque côté) : il reste $2\,\text{H}_2\text{O}_{(l)} \rightleftharpoons \text{H}_3\text{O}^+_{(aq)} + \text{HO}^-_{(aq)}$, dont la constante est $K_e$ (chapitre 4) — d'où $Q_{r,\text{éq}}\times K_A = K_e$.
 
-          **Le piège de cette question.** Ne confonds pas $Q_{r,\text{éq}}$ (constante de la réaction de la **base** avec l'eau) et $K_A$ (constante de la réaction de l'**acide conjugué** avec l'eau) : elles ne sont jamais égales, seulement liées par $Q_{r,\text{éq}}\times K_A = K_e$.
+          **Le piège de cette question.** Ne confonds pas $Q_{r,\text{éq}}$ (constante de la réaction de la **base** avec l'eau) et $K_A$ (constante de la réaction de l'**acide conjugué** avec l'eau) : ce sont deux nombres différents, liés par $Q_{r,\text{éq}}\times K_A = K_e$.
         steps:
           - math: '\boxed{K_A = \dfrac{K_e}{Q_{r,\text{éq}}}}'
             note: "Combinaison des deux réactions : leur somme est l'autoprotolyse de l'eau, de constante Ke (chapitre 4)."
@@ -1319,11 +1317,11 @@ entries:
         stem: |-
           **2-5- (0,75 pt)** Déterminer le quotient $\dfrac{\left[\text{CH}_3\text{-NH}_{2(aq)}\right]}{\left[\text{CH}_3\text{-NH}^+_{3(aq)}\right]}$ pour le volume $V_{a1} = 20{,}4\ \text{mL}$ de la solution $S_a$ versée. En déduire l'espèce chimique prédominante.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** $V_{a1} = 20{,}4\ \text{mL}$ est **au-delà** de $V_{aE} = 15{,}0\ \text{mL}$ (question 2-2) : la méthylamine, réactif limitant, a déjà été **entièrement** consommée à l'équivalence, et tout l'acide versé depuis s'accumule désormais en excès dans le bécher. Le rapport demandé se lit par la relation de prédominance (chapitre 6), $[\text{CH}_3\text{-NH}_2]/[\text{CH}_3\text{-NH}_3^+] = 10^{\,\text{pH}-pK_A}$ — il faut donc d'abord le pH à ce volume, que la figure ne donne pas directement (elle ne chiffre que $V_{aE}$ et les bornes du cadre, pas ce point précis).
+          **Ce qu'on cherche et pourquoi ce geste.** $V_{a1} = 20{,}4\ \text{mL}$ est **au-delà** de $V_{aE} = 15{,}0\ \text{mL}$ (question 2-2) : la méthylamine, réactif limitant, a déjà été **entièrement** consommée à l'équivalence, et tout l'acide versé depuis s'accumule désormais en excès dans le bécher. Le rapport demandé se lit par la relation de prédominance (chapitre 6), $[\text{CH}_3\text{-NH}_2]/[\text{CH}_3\text{-NH}_3^+] = 10^{\,\text{pH}-pK_A}$ — il faut donc d'abord le pH à ce volume. On le lit sur la courbe : à $V_{a1} = 20{,}4\ \text{mL}$, $\text{pH} \approx 2{,}8$. On peut aussi le calculer, ce qui vérifie la lecture.
 
-          **SCOPE NOTE — technique hors des chapitres, refaite ici et non admise.** Calculer un pH à partir d'un excès de titrant n'est traité nommément par aucun chapitre : le chapitre 10 interdit explicitement tout calcul analytique du pH **aux points remarquables** (équivalence, demi-équivalence) par une formule fermée, mais $V_{a1}$ n'est ni l'un ni l'autre — c'est un point quelconque, **après** l'équivalence, où c'est le seul excès d'acide **fort** qui fixe le pH, sans qu'aucune constante $K_A$ n'intervienne dans ce premier calcul. Le geste, refait en trois temps : compter l'acide en excès par bilan de matière, le diluer dans le volume total, appliquer la définition du pH (chapitre 3).
+          **Le calcul du pH après l'équivalence.** C'est le seul excès d'acide **fort** qui fixe le pH, aucune constante $K_A$ n'intervient dans ce premier calcul. On procède en trois temps : compter l'acide en excès par bilan de matière, le diluer dans le volume total, appliquer la définition du pH (chapitre 3).
 
-          Tout le méthylamine initial ($C_bV_b$) a été consommé à $V_{aE}$ par une quantité égale d'acide, $C_aV_{aE}$ (question 2-3, réaction totale du chapitre 10). Au-delà, l'acide versé n'a plus personne à qui céder son proton : il reste tel quel dans le mélange.
+          Toute la méthylamine initiale ($C_bV_b$) a été consommée à $V_{aE}$ par une quantité égale d'acide, $C_aV_{aE}$ (question 2-3, réaction totale du chapitre 10). Au-delà, l'acide versé n'a plus personne à qui céder son proton : il reste tel quel dans le mélange.
 
           $$n(\text{H}_3\text{O}^+)_{\text{excès}} = C_a\,V_{a1} - C_a\,V_{aE} = C_a\left(V_{a1}-V_{aE}\right)$$
 
@@ -1349,7 +1347,7 @@ entries:
 
           **L'espèce prédominante.** Le rapport est écrasé devant $1$ (chapitre 6) : l'acide conjugué $\text{CH}_3\text{-NH}_3^+$ **prédomine**, très largement — cohérent avec un excès massif d'acide fort dans le bécher, qui protone quasiment toute la méthylamine restante.
 
-          **Le piège de cette question.** Ne réponds pas $[\text{CH}_3\text{-NH}_2] \approx 0$ « donc le rapport est nul » : le rapport reste défini et non nul (chapitre 6, prédominer n'est jamais « être seul »), il est seulement **très petit** — c'est cette petitesse chiffrée, $1{,}3\times10^{-8}$, qui est la réponse attendue, pas une affirmation qualitative. Deuxième piège : ne pas confondre $V_{a1}$ avec un volume **avant** l'équivalence — $20{,}4\ \text{mL} > V_{aE} = 15{,}0\ \text{mL}$, donc c'est l'acide qui est en excès, pas la base ; utiliser le tableau d'avancement d'avant l'équivalence ici inverserait le rôle des deux réactifs et donnerait un rapport supérieur à $1$, à l'opposé du résultat physique.
+          **Le piège de cette question.** Ne réponds pas $[\text{CH}_3\text{-NH}_2] \approx 0$ « donc le rapport est nul » : le rapport reste défini et non nul (chapitre 6, prédominer n'est jamais « être seul »), il est seulement **très petit** — c'est cette petitesse chiffrée, $1{,}3\times10^{-8}$, qui est la réponse attendue, pas une affirmation qualitative. Deuxième piège : ne pas confondre $V_{a1}$ avec un volume **avant** l'équivalence — $20{,}4\ \text{mL} > V_{aE} = 15{,}0\ \text{mL}$, donc c'est l'acide qui est en excès, pas la base ; utiliser le tableau d'avancement d'avant l'équivalence ici donnerait un rapport **négatif**, ce qui est impossible.
         steps:
           - math: 'n(\text{H}_3\text{O}^+)_{\text{excès}} = C_a\left(V_{a1}-V_{aE}\right) = 1{,}0\times10^{-2}\times\left(20{,}4-15{,}0\right)\times10^{-3}'
             note: "Bilan de matière : au-delà de VaE, la méthylamine est déjà épuisée, tout l'acide versé en plus reste en excès."
@@ -1785,7 +1783,7 @@ entries:
           - math: 'n(AH)_{\text{total}} = C_A \times V_{SA} = 2{,}5\times10^{-2} \times 0{,}0500 = 1{,}25\times10^{-3}\ \text{mol}'
             note: "On applique CA a tout le volume VSA, pas seulement au volume titre VA."
           - math: 'm = n(AH)_{\text{total}} \times M = 1{,}25\times10^{-3} \times 176 \approx 0{,}22\ \text{g}'
-            note: "Sur les 250 mg initiaux : une bonne partie de la vitamine C a été oxydée par le dioxygène de l'air."
+            note: "Sur les 250 mg initiaux, il manque environ 30 mg, soit 12 % : cette part de la vitamine C a été oxydée par le dioxygène de l'air."
       - id: q5
         stem: |-
           **(0,5 pt)** À partir de l'expression de la constante d'acidité $K_A$ du couple $AH_{(aq)}/A^-_{(aq)}$, établir l'expression de son $pK_A$ en fonction du $pH$ du mélange réactionnel et des concentrations molaires $[AH_{(aq)}]_{\text{éq}}$ et $[A^-_{(aq)}]_{\text{éq}}$ à l'équilibre.
@@ -1947,7 +1945,7 @@ entries:
 
           $$\boxed{R\text{-}NH_{2(aq)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons R\text{-}NH^{+}_{3(aq)} + \text{HO}^-_{(aq)}}$$
 
-          **Pourquoi la double flèche, et pas une flèche simple.** L'énoncé annonce une base **faible** ; sa mise en solution est une transformation **limitée**, qui s'arrête sur un équilibre (chapitre 7). Tu peux le vérifier en deux lignes, avec les seuls chiffres de l'énoncé. Du pH on tire $[\text{H}_3\text{O}^+]$, puis $[\text{HO}^-]$ par le produit ionique de l'eau (chapitre 4) :
+          **Pourquoi la double flèche, et pas une flèche simple.** Une amine est une base **faible** ; sa mise en solution est une transformation **limitée**, qui s'arrête sur un équilibre (chapitre 7). Tu peux le vérifier en deux lignes, avec les seuls chiffres de l'énoncé. Du pH on tire $[\text{H}_3\text{O}^+]$, puis $[\text{HO}^-]$ par le produit ionique de l'eau (chapitre 4) :
 
           $$[\text{HO}^-]_{eq} = \frac{K_e}{[\text{H}_3\text{O}^+]_{eq}} = 10^{\,\text{pH}-14} = 10^{11{,}88-14} = 10^{-2{,}12} \approx 7{,}6\cdot10^{-3}\ \text{mol.L}^{-1}$$
 
@@ -2117,7 +2115,7 @@ entries:
 
           $$\boxed{x_f \approx 7{,}2\cdot10^{-4}\ \text{mol}}$$
 
-          Le second terme est environ **quatre milliards de fois** plus petit que le premier : il ne déplace pas même le douzième chiffre significatif. Il doit pourtant figurer dans l'**expression**, car c'est lui qui empêche d'écrire $x_f = C_A V_A$ sans démonstration.
+          Le second terme est environ **quatre cents millions de fois** plus petit que le premier : il ne change rien au résultat. Il doit pourtant figurer dans l'**expression**, car c'est lui qui empêche d'écrire $x_f = C_A V_A$ sans démonstration.
 
           **Un recoupement qui referme le sujet sur lui-même.** Vérifions que le $\text{pH} = 10{,}2$ annoncé est cohérent. À cet état final il reste $C_B V_B - x_f = 9{,}0\cdot10^{-4} - 7{,}2\cdot10^{-4} = 1{,}8\cdot10^{-4}\ \text{mol}$ d'amine, face à $x_f = 7{,}2\cdot10^{-4}\ \text{mol}$ d'acide conjugué formé. Les deux partagent le même volume, donc le rapport des concentrations est le rapport des quantités :
 
@@ -2397,7 +2395,7 @@ entries:
         stem: |-
           **1-2. (0,5 pt)** Exprimer $\tau$, le taux d'avancement final de cette réaction, en fonction de $C_A$ et $pH$. Calculer sa valeur.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** $\tau = x_f/x_{max}$, le taux d'avancement final, est une définition **générale** construite nommément au chapitre 3 de la notion **État d'équilibre d'un système chimique** ; on la réutilise ici exactement comme au chapitre 7 de cette leçon-ci, sur le cas particulier d'un acide qui réagit avec l'eau. Chaque molécule $CH_3COOH$ qui a réagi (question 1-1) produit exactement un ion $H_3O^+$, donc l'avancement final se lit sur $[H_3O^+]_{eq}$ ; une conversion **totale** de l'acide introduit aurait donné $[H_3O^+]_{max} = C_A$. Le rapport des deux, une fois le volume $V$ simplifié (chapitre 7), donne :
+          **Ce qu'on cherche et pourquoi ce geste.** $\tau = x_f/x_{max}$, le taux d'avancement final, est une définition **générale** construite nommément au chapitre 3 de la notion **État d'équilibre d'un système chimique** ; on la réutilise ici exactement comme au chapitre 7 de cette leçon, sur le cas particulier d'un acide qui réagit avec l'eau. Chaque molécule $CH_3COOH$ qui a réagi (question 1-1) produit exactement un ion $H_3O^+$, donc l'avancement final se lit sur $[H_3O^+]_{eq}$ ; une conversion **totale** de l'acide introduit aurait donné $[H_3O^+]_{max} = C_A$. Le rapport des deux, une fois le volume $V$ simplifié (chapitre 7), donne :
 
           $$\tau = \frac{x_f}{x_{max}} = \frac{[H_3O^+]_{eq}}{C_A}$$
 
@@ -2487,7 +2485,7 @@ entries:
 
           **La conclusion sur l'effet de la dilution.** $\tau$ est passé de $0{,}060$ (question 1-2, solution $S_A$ non diluée) à $\tau_1 = 0{,}20$ (solution diluée $S_{A1}$) : **la dilution fait augmenter le taux d'avancement final**. Pourquoi, mécaniquement : reprends $K_A = C\,\tau^2/(1-\tau)$ (relation déjà établie à partir des chapitre 5 et 6 de cette leçon, pas un outil neuf). $K_A$ est fixé — c'est le même couple dans les deux béchers — donc si $C$ diminue, le facteur $\tau^2/(1-\tau)$ doit **augmenter** d'autant pour que le produit reste constant, et cette quantité croît avec $\tau$ : diluer force $\tau$ à monter. C'est le cas particulier, pour un acide, de la **loi de dilution** établie nommément au chapitre 7 de la notion **État d'équilibre d'un système chimique** : diluer un système dont le sens direct augmente le nombre d'espèces dissoutes (ici, une molécule $CH_3COOH$ donne deux entités, $CH_3COO^-$ et $H_3O^+$, contre une seule au départ — l'eau, solvant, n'est pas comptée) fait toujours **augmenter** $\tau$.
 
-          **Le piège nommé de cette question.** Ne confonds pas la **force** de l'acide (son $K_A$, son $pK_A$ — une propriété du couple, indépendante de la concentration, chapitre 7) et son **taux d'avancement final** $\tau$ (une propriété de la **solution**, qui dépend à la fois du couple et de la concentration). $pK_A$ reste $4{,}80$ dans les deux béchers ; $\tau$, lui, quadruple presque. On ne peut jamais comparer la force de deux acides par leur seul $\tau$, sauf à concentration égale.
+          **Le piège nommé de cette question.** Ne confonds pas la **force** de l'acide (son $K_A$, son $pK_A$ — une propriété du couple, indépendante de la concentration, chapitre 7) et son **taux d'avancement final** $\tau$ (une propriété de la **solution**, qui dépend à la fois du couple et de la concentration). $pK_A$ reste $4{,}80$ dans les deux béchers ; $\tau$, lui, est multiplié par plus de $3$. On ne peut jamais comparer la force de deux acides par leur seul $\tau$, sauf à concentration égale.
 
   # ── bk-2017-n-x1b — 2017 N, Exercice I (Partie II, §1) : l'acide butanoïque et l'eau ──
   #
@@ -2788,25 +2786,32 @@ entries:
         stem: |-
           **(0,5 pt)** **2-2-** Le pH du mélange prend la valeur $\text{pH} = 3{,}74$, lorsque le volume de la solution $(S_b)$ vérsé est $V_b = 10\ \text{mL}$. À l'aide du tableau d'avancement, s'assurer, en calculant le taux d'avancement final, que cette réaction est totale.
         reasoning: |-
-          Avant l'équivalence, verser $(S_b)$ transforme progressivement $\text{HCOOH}$ en $\text{HCOO}^-$ : le mélange est un couple acide/base en présence des deux formes, exactement la situation du chapitre 6 (diagramme de prédominance), qui donne $\log\!\left(\dfrac{[\text{HCOO}^-]}{[\text{HCOOH}]}\right) = \text{pH} - pK_A$. On connaît maintenant $pK_A \approx 3{,}74$ (question 1-4) et le $\text{pH} = 3{,}74$ mesuré : les deux sont ÉGAUX, donc l'écart est nul, donc le rapport vaut $1$ : les deux formes sont en quantités égales dans le bécher à cet instant.
+          L'énoncé demande le tableau d'avancement. On compare l'avancement réellement atteint, $x_f$, à l'avancement maximal, $x_{max}$.
 
-          Comme le carbone du méthanoate se conserve intégralement entre les deux formes, $n(\text{HCOO}^-) + n(\text{HCOOH restant}) = n_0(\text{acide}) = C_a V_a = 10^{-2}\times20\times10^{-3} = 2{,}0\times10^{-4}\ \text{mol}$ ; à égalité, chacune vaut donc $1{,}0\times10^{-4}\ \text{mol}$ — c'est l'avancement final, $x_f = n(\text{HCOO}^-) = 1{,}0\times10^{-4}\ \text{mol}$.
+          | | $\text{HCOOH}$ | $+\ \text{HO}^-$ | $\longrightarrow\ \text{HCOO}^-$ | $+\ \text{H}_2\text{O}$ |
+          |---|---|---|---|---|
+          | État initial | $C_aV_a$ | $C_bV_b$ | $0$ | en excès |
+          | État final | $C_aV_a - x_f$ | $C_bV_b - x_f$ | $x_f$ | en excès |
 
-          Avant l'équivalence, c'est la base versée qui limite l'avancement maximal possible : $x_{max} = n_0(\text{base versée}) = C_b V_b = 10^{-2}\times10\times10^{-3} = 1{,}0\times10^{-4}\ \text{mol}$.
+          **L'avancement maximal.** $C_aV_a = 2{,}0\times10^{-4}\ \text{mol}$ et $C_bV_b = 1{,}0\times10^{-4}\ \text{mol}$ : avant l'équivalence, c'est la base versée qui limite. Donc $x_{max} = C_bV_b = 1{,}0\times10^{-4}\ \text{mol}$.
 
-          $$\tau = \frac{x_f}{x_{max}} = \frac{1{,}0\times10^{-4}}{1{,}0\times10^{-4}} = 1{,}00$$
+          **L'avancement final.** Le pH dit combien d'ions $\text{HO}^-$ restent, dans le volume total $V_a + V_b = 30\ \text{mL}$ :
 
-          $$\boxed{\tau = 100\ \%\ \implies\ \text{la réaction est totale}}$$
+          $$n_f(\text{HO}^-) = 10^{\,\text{pH}-14}\,(V_a+V_b) = 10^{-10{,}26}\times30\times10^{-3} \approx 1{,}6\times10^{-12}\ \text{mol}$$
 
-          **Le contrôle, indépendant du calcul.** C'est cohérent avec le chapitre 10 : la réaction support d'un dosage doit être quasi totale ($K \gg 1$), et ici $K = K_A/K_e = 1{,}81\times10^{-4}/10^{-14} \approx 1{,}8\times10^{10}$ — un $K$ écrasant, qui impose $\tau \approx 1$ sans même refaire le calcul par les quantités de matière.
+          C'est minuscule devant $1{,}0\times10^{-4}\ \text{mol}$ : presque tous les ions $\text{HO}^-$ versés ont réagi. Donc $x_f = C_bV_b - n_f(\text{HO}^-) \approx 1{,}0\times10^{-4}\ \text{mol}$, et
+
+          $$\boxed{\tau = \frac{x_f}{x_{max}} \approx 1 = 100\ \%\ :\ \text{la réaction est totale}}$$
+
+          **Le contrôle.** La réaction d'un dosage doit être quasi totale. Ici $K = K_A/K_e = 1{,}81\times10^{-4}/10^{-14} \approx 1{,}8\times10^{10}$ : ce très grand $K$ dit la même chose.
         steps:
-          - math: '\text{pH} = pK_A + \log\!\left(\frac{n(\text{HCOO}^-)}{n(\text{HCOOH})}\right) \ \text{et}\ \text{pH} = pK_A \implies n(\text{HCOO}^-) = n(\text{HCOOH})'
-            note: "pH mesuré = pKA trouvé à la question 1-4 : les deux formes sont en quantités égales."
-          - math: 'n(\text{HCOO}^-) = \frac{C_a V_a}{2} = \frac{2{,}0\times10^{-4}}{2} = 1{,}0\times10^{-4}\ \text{mol} = x_f'
-            note: "Conservation du carbone du méthanoate entre HCOOH restant et HCOO- forme."
           - math: 'x_{max} = C_b V_b = 10^{-2}\times10\times10^{-3} = 1{,}0\times10^{-4}\ \text{mol}'
-            note: "Avant l'équivalence, la base versée limite l'avancement maximal possible."
-          - math: '\boxed{\tau = \frac{x_f}{x_{max}} = 1{,}00 = 100\ \%}'
+            note: "Avant l'équivalence, la base versée est le réactif limitant."
+          - math: 'n_f(\text{HO}^-) = 10^{\,3{,}74-14}\times30\times10^{-3} \approx 1{,}6\times10^{-12}\ \text{mol}'
+            note: "Quantité d'ions HO- restante, calculée avec le pH et le volume total du mélange."
+          - math: 'x_f = C_b V_b - n_f(\text{HO}^-) \approx 1{,}0\times10^{-4}\ \text{mol}'
+            note: "Dernière ligne du tableau d'avancement : ce qui a réagi est ce qui a été versé, moins ce qui reste."
+          - math: '\boxed{\tau = \frac{x_f}{x_{max}} \approx 1 = 100\ \%}'
             note: "Réaction totale."
       - id: q2-3
         stem: |-
@@ -2826,7 +2831,7 @@ entries:
         reasoning: |-
           Le critère du chapitre 12 : la zone de virage de l'indicateur doit **encadrer** le pH à l'équivalence, pour que le changement de couleur tombe dans le saut. Ici un acide FAIBLE est dosé par une base FORTE : le chapitre 10 l'établit noir sur blanc pour ce cas précis — à l'équivalence, il ne reste que la base conjuguée $\text{HCOO}^-$ en solution (tout l'acide a été consommé), qui réagit avec l'eau et rend le milieu **basique** — donc $\text{pH}_E > 7$, sans même avoir besoin d'en calculer la valeur précise.
 
-          On teste les trois zones du tableau contre cette seule contrainte $\text{pH}_E > 7$ : l'hélianthine ($3{,}1$–$4{,}4$) et le rouge de méthyle ($4{,}2$–$6{,}2$) sont entièrement en dessous de $7$, ils ne peuvent pas encadrer $\text{pH}_E$. Seule la phénolphtaléine ($8{,}2$–$10$) est au-dessus de $7$.
+          On teste les trois zones du tableau contre cette seule contrainte $\text{pH}_E > 7$ : l'hélianthine ($3{,}1$–$4{,}4$) et le rouge de méthyle ($4{,}2$–$6{,}2$) sont entièrement en dessous de $7$, ils ne peuvent pas encadrer $\text{pH}_E$. Seule la phénolphtaléine ($8{,}2$–$10$) est au-dessus de $7$ : sa zone tombe dans le saut, juste après l'équivalence.
 
           $$\boxed{\text{L’indicateur convenable est la phénolphtaléine.}}$$
 
@@ -3180,9 +3185,9 @@ entries:
         stem: |-
           **1-2-** (0,75 pt) Trouver l'expression du taux d'avancement final $\tau$ en fonction de $\sigma$, $\lambda_{\text{HCOO}^-}$, $\lambda_{\text{H}_3\text{O}^+}$ et $C$. Calculer sa valeur.
         reasoning: |-
-          **SCOPE NOTE (technique donnée par l'énoncé, non enseignée par cette leçon).** La relation $\sigma = \sum_i \lambda_i\,[X_i]$ — la conductivité d'une solution est la somme, sur chaque ion présent, du produit de sa conductivité molaire ionique par sa concentration effective — n'est pas construite dans les chapitres 2 à 13 de cette leçon. Elle est **donnée dans l'énoncé**, et c'est ainsi qu'il faut la traiter : un outil de mesure fourni, pas un résultat à retrouver. Ce qui relève bien de la leçon, c'est tout le reste : passer d'une concentration d'ions à un avancement, et d'un avancement à un taux.
+          **La relation donnée par l'énoncé.** La relation $\sigma = \sum_i \lambda_i\,[X_i]$ — la conductivité d'une solution est la somme, sur chaque ion présent, du produit de sa conductivité molaire ionique par sa concentration effective — est **donnée dans l'énoncé** : utilise-la telle quelle, il n'y a rien à démontrer. Il reste à passer d'une concentration d'ions à un avancement, et d'un avancement à un taux.
 
-          **Un outil emprunté à une autre notion.** Le taux d'avancement final $\tau = x_f/x_{max}$ est aussi l'outil central de « Évolution spontanée d'un système chimique », où il sert à mesurer à quel point une transformation est limitée. La démonstration est refaite ici en entier, pour que cette question se suffise à elle-même.
+          **Un outil emprunté à une autre notion.** Le taux d'avancement final $\tau = x_f/x_{max}$ se définit au chapitre 3 de « État d'équilibre d'un système chimique », où il sert à mesurer à quel point une transformation est limitée. La démonstration est refaite ici en entier, pour que cette question se suffise à elle-même.
 
           **La chaîne, en trois maillons.**
 

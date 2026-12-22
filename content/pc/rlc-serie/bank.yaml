@@ -1513,9 +1513,9 @@ entries:
         steps:
           - math: 'E_j = E_t(0) - E_t(t_2) = \frac{1}{2}C\,u_C(0)^2 - \frac{1}{2}C\,u_C(t_2)^2'
             note: "i=0 en t=0 et en t2 (deux extrema de u_C, question précédente) : toute l'énergie y est électrique."
-          - math: 'E_j = \frac{1}{2}\times0{,}22\times10^{-9}\times\left(6{,}0^2 - 4{,}3^2\right) = \frac{1}{2}\times0{,}22\times10^{-9}\times(36-18{,}49)'
-            note: "Application numérique : u_C(0)=6,0 V (au trait), u_C(t2)=-4,3 V (hors trait, lecture graphique)."
-          - math: '\boxed{E_j \approx 1{,}9\times10^{-9}\ \text{J}}'
+          - math: 'E_j = \frac{1}{2}\times0{,}22\times10^{-9}\times\left(6{,}0^2 - 4{,}4^2\right) = \frac{1}{2}\times0{,}22\times10^{-9}\times(36-19{,}36)'
+            note: "Application numérique : u_C(0)=6,0 V (au trait), u_C(t2) proche de -4,4 V (entre deux traits). Une lecture de -4,3 V donne 1,9e-9 J : elle est acceptable aussi."
+          - math: '\boxed{E_j \approx 1{,}8\times10^{-9}\ \text{J}}'
             note: "Arrondi à deux chiffres significatifs."
 
   # ── bk-2024-r-x4b — 2024 R, Exercice 4 (partie 2) : oscillations libres RLC,
@@ -1594,7 +1594,7 @@ entries:
         3, 59,3 px contre 59,4 px, donc même échelle de temps) — t_1 mesuré à
         3,30 divisions lui aussi (3,297 et 3,305 div de part et d'autre) : les
         deux figures se recoupent sans contradiction sur t_1 ; u_R(t_1) =
-        +5,1 mV. CONTRÔLE DE PHASE fait par le vérificateur : u_R proportionnel
+        +4,5 mV. CONTRÔLE DE PHASE fait par le vérificateur : u_R proportionnel
         à i = C du_C/dt, donc un extremum de u_R doit tomber au point
         d'inflexion de u_C ; mesure 3,47 div contre 3,5 div — les deux courbes
         sont bien celles du même montage. CONTRE-CALCUL REFAIT ICI, chiffre par
@@ -1603,7 +1603,7 @@ entries:
         0,5 x 2,0e-2 x (5,1e-3/50)^2 = 1,04e-10 J, total 1,126e-7 J ; d'où
         |Delta E_t| = 1,250e-6 - 0,1126e-6 = 1,137e-6 J, soit 1,14 µJ, arrondi
         à 1,1 µJ — exactement la valeur que la question demande de vérifier.
-        Le terme magnétique pèse 0,09 % du total à t_1 : négligeable, mais il
+        Le terme magnétique pèse 0,07 % du total à t_1 : négligeable, mais il
         fallait le poser pour le savoir. L'écart entre 1,14 et 1,1 tient
         entièrement à la précision de lecture de u_C(t_1) : ±0,1 V y déplace le
         résultat de ±0,015 µJ. INCOHÉRENCE DU SUJET OFFICIEL sur l'échelle des
@@ -1661,7 +1661,7 @@ entries:
 
           $$u_{\text{bobine}}(0^+) = -\,u_C(0^+) - u_R(0^+) = -5{,}0 - 0 = -5{,}0\ \text{V}$$
 
-          **La valeur à écrire : $\lvert u_{\text{bobine}}(0^+)\rvert = 5{,}0\ \text{V}$**, c'est-à-dire toute la tension du condensateur. Le signe dépend du sens dans lequel tu as fléché la tension de la bobine sur ton schéma ; ce qui compte et ce que le correcteur attend, c'est la **grandeur** — et la phrase qui va avec : à l'instant du basculement, le conducteur ohmique ne prenant rien, la totalité de la tension du condensateur se retrouve aux bornes de la bobine.
+          **La valeur à écrire : $u_{\text{bobine}}(0^+) = -5{,}0\ \text{V}$**, signe compris : la bobine est en convention récepteur, comme le condensateur et le conducteur ohmique. En valeur absolue, c'est toute la tension du condensateur. La phrase qui va avec : à l'instant du basculement, le conducteur ohmique ne prenant rien, la totalité de la tension du condensateur se retrouve aux bornes de la bobine.
 
           **Le piège nommé de cette question.** Répondre $0\ \text{V}$ « parce que le courant est nul ». C'est confondre les deux dipôles : dans un conducteur ohmique, $u = R\,i$, donc courant nul veut bien dire tension nulle ; dans une bobine, la tension vaut $L\,\frac{di}{dt} + r\,i$, et c'est la **dérivée** du courant qui la fait vivre. Le courant est nul à cet instant précis, mais il est justement sur le point de varier très vite — la dérivée, elle, est maximale. Courant nul et tension nulle sont deux choses différentes dès qu'une bobine est dans le circuit.
       - id: q2
@@ -1744,7 +1744,7 @@ entries:
 
           **L'attention à porter avant de calculer, et c'est ce qui fait cette question.** Regarde **où tombe $t_1$** sur la figure 3 : le pointillé est à $3{,}30$ divisions, c'est-à-dire **sur le flanc montant** entre le minimum de $3{,}0$ div et le maximum de $4{,}0$ div. Ce n'est **pas** un extremum. Conséquence directe : le courant n'y est pas nul, donc le terme magnétique n'est **pas** nul, et le calcul doit poser les **deux** termes. C'est là que cet exercice se distingue de tous ses voisins de banque, où les deux instants du bilan sont des extrema et où le terme magnétique disparaît de lui-même. Ici, il faut aller le chercher sur la figure 4.
 
-          **Les lectures, et rien d'autre.** Figure 3 : $u_C(0) = 5{,}0\ \text{V}$ (bord supérieur du cadre) et $u_C(t_1) = -1{,}5\ \text{V}$. Figure 4 : $u_R(0) \approx 0$ et $u_R(t_1) = +5{,}1\ \text{mV} = 5{,}1\times10^{-3}\ \text{V}$. Les valeurs du circuit : $C = 0{,}10\ \mu\text{F} = 1{,}0\times10^{-7}\ \text{F}$ (établie en partie 1), $L = 20\ \text{mH} = 2{,}0\times10^{-2}\ \text{H}$, $R = 50\ \Omega$.
+          **Les lectures, et rien d'autre.** Figure 3 : $u_C(0) = 5{,}0\ \text{V}$ (bord supérieur du cadre) et $u_C(t_1) = -1{,}5\ \text{V}$. Figure 4 : $u_R(0) \approx 0$ et $u_R(t_1) = +4{,}5\ \text{mV} = 4{,}5\times10^{-3}\ \text{V}$. Les valeurs du circuit : $C = 0{,}10\ \mu\text{F} = 1{,}0\times10^{-7}\ \text{F}$ (établie en partie 1), $L = 20\ \text{mH} = 2{,}0\times10^{-2}\ \text{H}$, $R = 50\ \Omega$.
 
           **À $t_0 = 0$.** Le condensateur vient d'être chargé et le courant est nul — c'est ce que la question 2-1-1 a établi, et la figure 4 part bien de zéro. Le terme magnétique est donc nul et l'énergie est purement électrique :
 
@@ -1760,14 +1760,14 @@ entries:
           = \frac{1}{2}\times 1{,}0\times10^{-7}\times 2{,}25 = 1{,}125\times10^{-7}\ \text{J}
           $$
 
-          Puis le terme magnétique. On passe d'abord à l'intensité, $i(t_1) = \dfrac{u_R(t_1)}{R} = \dfrac{5{,}1\times10^{-3}}{50} = 1{,}02\times10^{-4}\ \text{A}$, puis :
+          Puis le terme magnétique. On passe d'abord à l'intensité, $i(t_1) = \dfrac{u_R(t_1)}{R} = \dfrac{4{,}5\times10^{-3}}{50} = 9{,}0\times10^{-5}\ \text{A}$, puis :
 
           $$
-          \frac{1}{2}\,L\,i^2(t_1) = \frac{1}{2}\times 2{,}0\times10^{-2}\times (1{,}02\times10^{-4})^2
-          = \frac{1}{2}\times 2{,}0\times10^{-2}\times 1{,}0404\times10^{-8} = 1{,}04\times10^{-10}\ \text{J}
+          \frac{1}{2}\,L\,i^2(t_1) = \frac{1}{2}\times 2{,}0\times10^{-2}\times (9{,}0\times10^{-5})^2
+          = \frac{1}{2}\times 2{,}0\times10^{-2}\times 8{,}1\times10^{-9} = 8{,}1\times10^{-11}\ \text{J}
           $$
 
-          $$E_t(t_1) = 1{,}125\times10^{-7} + 1{,}04\times10^{-10} = 1{,}126\times10^{-7}\ \text{J}$$
+          $$E_t(t_1) = 1{,}125\times10^{-7} + 8{,}1\times10^{-11} = 1{,}126\times10^{-7}\ \text{J}$$
 
           **Le bilan.**
 
@@ -1780,20 +1780,20 @@ entries:
 
           **L'honnêteté sur le chiffre.** Mon calcul complet donne $1{,}14\ \mu\text{J}$, pas $1{,}1$ tout rond. L'écart n'est pas une erreur : il vient de la précision de lecture de $u_C(t_1)$. Le sous-carreau de la figure 3 vaut $0{,}2\ \text{V}$, donc la lecture $-1{,}5\ \text{V}$ est connue à $\pm 0{,}1\ \text{V}$ près, ce qui déplace le résultat de $\pm 0{,}015\ \mu\text{J}$. Écrire « $\approx 1{,}1\ \mu\text{J}$ » comme le fait l'énoncé, c'est arrondir à la précision réelle de la mesure — c'est la bonne pratique, et l'énoncé a raison de mettre « $\approx$ ».
 
-          **Ce que le terme magnétique t'apprend, une fois calculé.** Il pèse $1{,}04\times10^{-10}$ contre $1{,}125\times10^{-7}$, soit **$0{,}09\ \%$** du total à $t_1$ : négligeable. Mais on ne pouvait le savoir **qu'après** l'avoir posé. C'est exactement la différence entre négliger un terme parce qu'on l'a évalué, et l'oublier parce qu'on ne l'a pas vu.
+          **Ce que le terme magnétique t'apprend, une fois calculé.** Il pèse $8{,}1\times10^{-11}$ contre $1{,}125\times10^{-7}$, soit **$0{,}07\ \%$** du total à $t_1$ : négligeable. Mais on ne pouvait le savoir **qu'après** l'avoir posé. C'est exactement la différence entre négliger un terme parce qu'on l'a évalué, et l'oublier parce qu'on ne l'a pas vu.
 
-          **Le piège nommé de cette question.** Traiter $t_1$ comme un extremum et ne garder que le terme électrique. Le raccourci donne ici un résultat presque juste — $1{,}14\ \mu\text{J}$ au lieu de $1{,}137$ — précisément parce que le terme magnétique est minuscule ; mais c'est un coup de chance, pas une méthode, et sur une figure où le courant est important au même instant il coûterait toute la question. Le second piège, plus cher : oublier que la figure 4 est graduée en **millivolts**. Prendre $5{,}1\ \text{V}$ au lieu de $5{,}1\ \text{mV}$ multiplie le terme magnétique par $10^6$ et rend $E_t(t_1)$ plus grand que $E_t(0)$ — un circuit libre qui gagne de l'énergie, ce qui devrait déclencher l'alarme immédiatement.
+          **Le piège nommé de cette question.** Traiter $t_1$ comme un extremum et ne garder que le terme électrique. Le raccourci donne ici un résultat presque juste — $1{,}14\ \mu\text{J}$ au lieu de $1{,}137$ — précisément parce que le terme magnétique est minuscule ; mais c'est un coup de chance, pas une méthode, et sur une figure où le courant est important au même instant il coûterait toute la question. Le second piège, plus cher : oublier que la figure 4 est graduée en **millivolts**. Prendre $4{,}5\ \text{V}$ au lieu de $4{,}5\ \text{mV}$ multiplie le terme magnétique par $10^6$ et rend $E_t(t_1)$ plus grand que $E_t(0)$ — un circuit libre qui gagne de l'énergie, ce qui devrait déclencher l'alarme immédiatement.
         steps:
           - math: 'E_t = \frac{1}{2}C\,u_C^2(t) + \frac{1}{2}L\left(\frac{u_R(t)}{R}\right)^2'
             note: "Expression établie en 2-2 : les deux réserves, écrites avec les deux tensions que les figures donnent."
           - math: 'E_t(0) = \frac{1}{2}\times1{,}0\times10^{-7}\times(5{,}0)^2 = 1{,}25\times10^{-6}\ \text{J}'
             note: "À t=0 le courant est nul (question 2-1-1), donc terme magnétique nul : énergie purement électrique."
-          - math: 'i(t_1) = \frac{u_R(t_1)}{R} = \frac{5{,}1\times10^{-3}}{50} = 1{,}02\times10^{-4}\ \text{A}'
-            note: "Figure 4 graduée en MILLIVOLTS : 5,1 mV, pas 5,1 V. Conversion obligatoire avant tout calcul."
-          - math: 'E_t(t_1) = \frac{1}{2}\times1{,}0\times10^{-7}\times(1{,}5)^2 + \frac{1}{2}\times2{,}0\times10^{-2}\times(1{,}02\times10^{-4})^2'
+          - math: 'i(t_1) = \frac{u_R(t_1)}{R} = \frac{4{,}5\times10^{-3}}{50} = 9{,}0\times10^{-5}\ \text{A}'
+            note: "Figure 4 graduée en MILLIVOLTS : 4,5 mV, pas 4,5 V. Conversion obligatoire avant tout calcul."
+          - math: 'E_t(t_1) = \frac{1}{2}\times1{,}0\times10^{-7}\times(1{,}5)^2 + \frac{1}{2}\times2{,}0\times10^{-2}\times(9{,}0\times10^{-5})^2'
             note: "t1 tombe sur le flanc montant de u_C (3,30 div), pas sur un extremum : les DEUX termes sont à poser."
-          - math: 'E_t(t_1) = 1{,}125\times10^{-7} + 1{,}04\times10^{-10} = 1{,}126\times10^{-7}\ \text{J}'
-            note: "Le terme magnétique pèse 0,09 % du total : négligeable, mais on ne le sait qu'après l'avoir calculé."
+          - math: 'E_t(t_1) = 1{,}125\times10^{-7} + 8{,}1\times10^{-11} = 1{,}126\times10^{-7}\ \text{J}'
+            note: "Le terme magnétique pèse 0,07 % du total : négligeable, mais on ne le sait qu'après l'avoir calculé."
           - math: 'E_j = |\Delta E_t| = 1{,}250\times10^{-6} - 0{,}1126\times10^{-6} = 1{,}137\times10^{-6}\ \text{J}'
             note: "Régime libre : rien n'entre, donc tout ce qui quitte les réserves est parti en chaleur dans R et r."
           - math: '\boxed{E_j \approx 1{,}1\ \mu\text{J}}'
@@ -2376,7 +2376,7 @@ entries:
 
           avec $u_C(36\ \text{ms}) = +4{,}5\ \text{V}$ lu sur la figure (le sommet local posé exactement sur la majeure $36\ \text{ms}$ — un carreau et demi de $3\ \text{V}$).
 
-          Le piège nommé de cette question. Utiliser $u_C(0) = 9\ \text{V}$ par réflexe « énergie initiale » : la question demande l'énergie À $t = 36\ \text{ms}$, et le circuit en a déjà dissipé plus des trois quarts ($\frac{1}{2}C\times9^2 \approx 1{,}7\times10^{-3}\ \text{J}$ au départ contre $4{,}2\times10^{-4}\ \text{J}$ ici). C'est précisément cette décroissance que la question 2-5 fait commenter.
+          Le piège nommé de cette question. Utiliser $u_C(0) = 9\ \text{V}$ par réflexe « énergie initiale » : la question demande l'énergie À $t = 36\ \text{ms}$, et le circuit en a déjà dissipé les trois quarts ($\frac{1}{2}C\times9^2 \approx 1{,}7\times10^{-3}\ \text{J}$ au départ contre $4{,}2\times10^{-4}\ \text{J}$ ici). C'est précisément cette décroissance que la question 2-5 fait commenter.
         steps:
           - math: 'u_C(36\ \text{ms}) = +4{,}5\ \text{V},\quad \text{maximum local} \implies i = 0'
             note: "À un extremum de u_C, du_C/dt = 0 donc i = 0 : toute l'énergie est dans le condensateur (chapitre 2)."

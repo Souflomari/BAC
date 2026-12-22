@@ -201,7 +201,7 @@ entries:
 
           $$\tau = L\left(\dfrac{1}{V_{air}} - \dfrac{1}{V_p}\right).$$
         reasoning: |-
-          Les deux ondes partent ensemble, à $t_0=0$ (même source, le GBF), et parcourent la même distance $L$ — mais pas à la même célérité, donc pas dans le même temps : c'est exactement la relation du chapitre 4, $\tau=d/v$, appliquée séparément à chaque milieu. L'onde dans l'air met $t_{air}=L/V_{air}$, celle dans le pétrole met $t_p=L/V_p$. Comme le pétrole est plus dense que l'air, chapitre 4 dit que sa célérité y est plus grande — l'onde du pétrole arrive donc en premier, et le retard $\tau$ observé est celui de l'onde de l'air par rapport à celle du pétrole : la différence de ces deux durées.
+          Les deux ondes partent ensemble, à $t_0=0$ (même source, le GBF), et parcourent la même distance $L$ — mais pas à la même célérité, donc pas dans le même temps : c'est exactement la relation du chapitre 4, $\tau=d/v$, appliquée séparément à chaque milieu. L'onde dans l'air met $t_{air}=L/V_{air}$, celle dans le pétrole met $t_p=L/V_p$. Le pétrole est un liquide : il se comprime très peu, il est donc bien plus rigide que l'air, et la célérité y est plus grande (chapitre 4). L'onde du pétrole arrive donc en premier, et le retard $\tau$ observé est celui de l'onde de l'air par rapport à celle du pétrole : la différence de ces deux durées.
         steps:
           - math: 't_{air} = \frac{L}{V_{air}} \qquad t_p = \frac{L}{V_p}'
             note: "Durée de parcours de chaque onde sur la distance L (chapitre 4 : temps = distance / célérité)."
@@ -312,7 +312,7 @@ entries:
 
           $$\boxed{v = 5000\ \text{m.s}^{-1}}$$
 
-          **Le piège de cet exercice, et il est double.** Les deux axes sont dans des unités « piégées » : des CENTIMÈTRES et des MILLISECONDES. Oublier l'une des deux conversions donne un résultat faux d'un facteur $10$, $1000$ ou $100\,000$ — et aucune des valeurs du tableau ne correspondra, ce qui est justement le signal d'alarme à saisir.
+          **Le piège de cet exercice, et il est double.** Les deux axes sont dans des unités « piégées » : des CENTIMÈTRES et des MILLISECONDES. Oublier les centimètres donne $500\,000$, oublier les millisecondes donne $5$, oublier les deux donne $500$ — et aucune des valeurs du tableau ne correspondra, ce qui est justement le signal d'alarme à saisir.
       - id: q2-2
         stem: |-
           **2.2)** (0,25 pt) En déduire la nature du métal constituant la barre.
@@ -327,7 +327,7 @@ entries:
 
           $$\boxed{\text{La barre est en aluminium.}}$$
 
-          **Ce que la coïncidence exacte t'apprend.** Une valeur qui tombe pile sur la table n'est pas un hasard : c'est la confirmation que ta lecture graphique et tes conversions étaient justes. Si tu avais trouvé $500$ ou $50\,000$, aucune ligne n'aurait correspondu — l'exercice est construit pour que l'erreur d'unité se voie.
+          **Ce que la coïncidence exacte t'apprend.** Une valeur qui tombe pile sur la table n'est pas un hasard : c'est la confirmation que ta lecture graphique et tes conversions étaient justes. Si tu avais trouvé $500$ ou $500\,000$, aucune ligne n'aurait correspondu — l'exercice est construit pour que l'erreur d'unité se voie.
   - id: bk-2022-n-x2
     title: "Célérité des ondes sonores dans l'air"
     source:
@@ -463,9 +463,9 @@ entries:
           | C | Lors de la diffraction dans un même milieu, la célérité de l'onde est modifiée. |
           | D | Les ondes mécaniques progressives peuvent se propager dans le vide. |
         reasoning: |-
-          On élimine d'abord ce qu'on peut trancher avec les chapitres de cette leçon. Proposition D : le chapitre 2 est explicite, une onde mécanique a besoin d'un milieu matériel pour exister — elle ne se propage jamais dans le vide. D est fausse. Proposition C : la diffraction change la direction ou la forme du front d'onde, mais ne change ni le milieu ni sa rigidité — or le chapitre 4 établit que c'est seulement le milieu qui fixe la célérité ; la diffraction ne la modifie donc pas. C est fausse. Proposition A : le chapitre 4 montre que la célérité caractérise toute onde progressive, périodique ou non — ce n'est donc pas un trait qui caractérise spécifiquement le caractère périodique de l'onde ; A est trop imprécise pour être la bonne réponse.
+          On élimine d'abord ce qu'on peut trancher avec les chapitres de cette leçon. Proposition D : le chapitre 2 est explicite, une onde mécanique a besoin d'un milieu matériel pour exister — elle ne se propage jamais dans le vide. D est fausse. Proposition C : la diffraction change la direction ou la forme du front d'onde, mais ne change ni le milieu ni sa rigidité — or le chapitre 4 établit que c'est seulement le milieu qui fixe la célérité ; la diffraction ne la modifie donc pas. Elle ne change pas non plus la période. C est fausse. Proposition A : le chapitre 4 montre que la célérité caractérise toute onde progressive, périodique ou non — ce n'est donc pas un trait qui caractérise spécifiquement le caractère périodique de l'onde ; A est trop imprécise pour être la bonne réponse.
 
-          Reste B, qui est la définition usuelle d'un milieu dispersif — un milieu où la célérité dépend de la période (ou de la fréquence) de l'onde qui le traverse. Cette notion de dispersion n'est pas construite dans les chapitres 1 à 6 de cette leçon (le pointeur d'échelle du chapitre 2 renvoie explicitement la périodicité au chapitre suivant, « Ondes mécaniques progressives périodiques ») ; on la reconnaît ici par élimination des trois autres propositions, toutes tranchables avec les chapitres 2 et 4. La proposition juste est donc B.
+          Reste B, qui est la définition usuelle d'un milieu dispersif — un milieu où la célérité dépend de la période (ou de la fréquence) de l'onde qui le traverse. La dispersion s'étudie dans la leçon suivante, « Ondes mécaniques progressives périodiques » ; ici, on y arrive en éliminant les trois autres propositions. La proposition juste est donc B.
       - id: q2a
         stem: |-
           **2-** La figure suivante donne l'aspect de la surface de l'eau à deux instants $t_1$ et $t_2$.
@@ -933,7 +933,7 @@ entries:
 
           $$\boxed{\text{C\,: } d = 1{,}00\ \text{m}}$$
 
-          **Pourquoi les trois autres échouent.** A ($2\ \text{cm}$) lirait une distance « sur le papier », sans passer par l'échelle — la règle est imprimée précisément pour interdire cette lecture. B ($0{,}50\ \text{m}$) ne compte qu'UN carreau majeur, la moitié du déplacement réel : c'est l'erreur de qui prend un carreau pour un mètre, puis se trompe d'échelle en convertissant. D ($1{,}50\ \text{m}$) exigerait trois carreaux de déplacement — aucun point de l'ébranlement ne se déplace d'autant entre les deux photos.
+          **Pourquoi les trois autres échouent.** A ($2\ \text{cm}$) lirait une distance « sur le papier », sans passer par l'échelle — la règle est imprimée précisément pour interdire cette lecture. B ($0{,}50\ \text{m}$) ne compte qu'UN carreau, la moitié du déplacement réel. D ($1{,}50\ \text{m}$) exigerait trois carreaux de déplacement — aucun point de l'ébranlement ne se déplace d'autant entre les deux photos.
         steps:
           - math: '1\ \text{m (règle)} = 2\ \text{carreaux majeurs}'
             note: "L'échelle est donnée par la règle (R), pas par le papier."

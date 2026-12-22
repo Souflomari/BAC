@@ -1663,7 +1663,7 @@ entries:
           | $t_{i+1} = 0{,}8$ | $21{,}54$ | $a_{i+1}$ |
           | $t_{i+2} = 1{,}2$ | $v_{i+2}$ | $-0{,}55$ |
         reasoning: |-
-          La méthode d'Euler n'est construite pas à pas par aucun chapitre de CETTE leçon — c'est le geste central de la leçon « Chute libre et mouvements plans », qu'on transpose ici : à chaque ligne du tableau, l'équation différentielle donne l'accélération À PARTIR de la vitesse de la même ligne, et la vitesse de la ligne suivante s'obtient en avançant d'un pas $\Delta t = t_{i+1} - t_i = 0{,}4\ \text{s}$.
+          On utilise la méthode d'Euler, vue dans la leçon « Chute libre et mouvements plans » : à chaque ligne du tableau, l'équation différentielle donne l'accélération À PARTIR de la vitesse de la même ligne, et la vitesse de la ligne suivante s'obtient en avançant d'un pas $\Delta t = t_{i+1} - t_i = 0{,}4\ \text{s}$.
 
           **Premier calcul — $a_{i+1}$, par l'équation différentielle évaluée à la ligne $i+1$** (question 2-1) :
 

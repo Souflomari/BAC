@@ -1659,9 +1659,9 @@ items:
         misconception: mc.physics.pc_ondes_em_modulation.taux-modulation-calcul
         feedback: >
           La conversion est juste, la combinaison non. $U_{max} = A(1+m)$ et
-          $U_{min} = A(1-m)$ : c'est la différence sur la somme qui élimine
-          $A$, soit $\dfrac{1{,}5 - 0{,}50}{1{,}5 + 0{,}50} = 0{,}50$. Le simple
-          rapport $U_{min}/U_{max}$ garde $A$ dedans.
+          $U_{min} = A(1-m)$ : c'est la différence sur la somme qui donne
+          $m$, soit $\dfrac{1{,}5 - 0{,}50}{1{,}5 + 0{,}50} = 0{,}50$. Le simple
+          rapport $U_{min}/U_{max}$ vaut $\dfrac{1-m}{1+m}$, pas $m$.
     correct_feedback: >
       Deux divisions pour $1{,}0\ \text{V}$ : une division vaut
       $0{,}50\ \text{V}$, d'où $U_{max} = 1{,}5\ \text{V}$ et

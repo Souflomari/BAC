@@ -908,7 +908,7 @@ entries:
 
           **Le contrôle qui rassure.** $f\approx1{,}7\ \text{kHz}$ tombe bien dans le domaine audible annoncé par l'énoncé (« onde sonore audible de fréquence $f$ »), et $F/f\approx12$ : la porteuse oscille bien plus vite que le signal (condition 1 du chapitre 4, $f_p\gg f_{signal}$) — cohérent avec le fait que l'enveloppe se dessine nettement sur la figure 4.
 
-          **Le piège de cette question.** Compter une distance entre un extremum de bord et l'extremum voisin sans vérifier qu'il s'agit bien de deux extrema de MÊME type consécutifs (ici deux minima) — l'énoncé précise lui-même que l'enveloppe fait deux périodes et un quart dans le cadre, donc un comptage naïf sur un intervalle mal choisi ne donne pas une période entière. Deuxième piège : confondre la double flèche de calibration (« $0{,}10$ » sur $2$ carreaux) avec une flèche de période — l'énoncé le précise explicitement, ce n'en est pas une, c'est un simple étalon de longueur.
+          **Le piège de cette question.** Compter une distance entre un extremum de bord et l'extremum voisin sans vérifier qu'il s'agit bien de deux extrema de MÊME type consécutifs (ici deux minima) — la figure montre un peu plus de deux périodes de l'enveloppe, donc un comptage naïf sur un intervalle mal choisi ne donne pas une période entière. Deuxième piège : confondre la double flèche de calibration (« $0{,}10$ » sur $2$ carreaux) avec une flèche de période : c'est un simple étalon de longueur.
         steps:
           - math: '2\ \text{carreaux} = 0{,}10\ \text{ms} \implies 1\ \text{carreau} = 0{,}05\ \text{ms}'
             note: "Étalon de calibration de la figure 4 (double flèche horizontale, PAS une période)."

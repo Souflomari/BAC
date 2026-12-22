@@ -62,8 +62,8 @@ la distance émetteurs → récepteurs est notée $L$.
 *Figure 2 (écran d'oscilloscope) :* deux salves (trains d'ondes ultrasonores)
 décalées horizontalement — **Voie A** (en haut) et **Voie B** (en bas). Le
 décalage horizontal entre les débuts des deux salves matérialise le retard
-$\tau$, à mesurer en divisions puis à convertir via $2\ \text{ms/div}$ *(nombre
-de divisions du décalage à lire sur le scan)*.
+$\tau$, à mesurer en divisions puis à convertir via $2\ \text{ms/div}$ (relu sur
+le scan le 22 décembre : décalage de 2 divisions).
 
 ---
 

@@ -233,8 +233,8 @@ items:
     solution: |
       La diffraction résulte de la comparaison entre deux longueurs : la
       dimension $a$ de l'ouverture (ou de l'obstacle) et la longueur d'onde
-      $\lambda$ de la lumière. Quand $a$ est du même ordre de grandeur que
-      $\lambda$ (pour la lumière visible : de l'ordre du dixième de
+      $\lambda$ de la lumière. Quand $a$ est assez petite par rapport à
+      $\lambda$ (pour la lumière visible : un dixième de
       millimètre ou moins), l'écart angulaire $\theta = \lambda/a$ devient
       assez grand pour être observé. Une ouverture beaucoup plus large (mm,
       cm, une porte) donne un $\theta$ trop petit pour être perceptible :
@@ -1394,8 +1394,8 @@ items:
     solution: |
       La diffraction résulte de la comparaison entre la largeur $a$ de
       l'ouverture et la longueur d'onde $\lambda$. Elle n'est observable que si
-      $a$ est du même ordre de grandeur que $\lambda$ — pour la lumière
-      visible, de l'ordre du dixième de millimètre ou moins. Une fente de
+      $a$ est assez petite par rapport à $\lambda$ — pour la lumière
+      visible, un dixième de millimètre ou moins. Une fente de
       quelques centimètres donne $\theta = \lambda/a$ négligeable : c'est le
       régime de l'optique géométrique, où la lumière semble aller tout droit.
 
@@ -1643,8 +1643,8 @@ items:
         misconception: mc.physics.pc_propagation_onde_lumineuse.diffraction-formule-theta
         feedback: >
           Le tableau donne des largeurs de tache, pas des longueurs
-          d'onde : $2$ cm est cinquante mille fois trop grand pour une
-          lumière visible. Ce qu'on tire des mesures, c'est une pente,
+          d'onde : $2$ cm est des dizaines de milliers de fois trop grand
+          pour une lumière visible. Ce qu'on tire des mesures, c'est une pente,
           qu'il faut ensuite relier à $\lambda$ par $a$ — deux étapes, pas
           une lecture directe.
       - id: D

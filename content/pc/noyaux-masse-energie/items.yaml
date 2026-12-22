@@ -814,8 +814,8 @@ items:
         correct: false
         misconception: mc.physics.pc_noyaux_masse_energie.energie-liaison-par-nucleon-et-aston
         feedback: >
-          Casser un noyau ne demande de l'énergie que s'il est déjà
-          proche du maximum de la courbe d'Aston. Ici, le noyau initial
+          Casser un noyau ne demande pas toujours de l'énergie : cela
+          dépend de sa place sur la courbe d'Aston. Ici, le noyau initial
           est sur la partie descendante (à droite du maximum) : le casser
           rapproche les fragments du sommet de la courbe, ce qui libère
           de l'énergie plutôt que d'en absorber.
@@ -946,7 +946,7 @@ items:
           C'est précisément la courbe d'Aston (chapitre 4) qui permet de prévoir
           si une réaction libère de l'énergie, sans même connaître les
           masses en détail : une fusion entre noyaux légers, sur la
-          partie montante de la courbe, libère toujours de l'énergie,
+          partie montante de la courbe, libère en général de l'énergie,
           parce qu'elle rapproche les noyaux du maximum.
       - id: D
         text: >-

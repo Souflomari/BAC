@@ -414,8 +414,8 @@ entries:
 
           $$N = \frac{1}{T} = \frac{1}{0{,}020} = \boxed{50\ \text{Hz}} \qquad\text{— réponse B}$$
 
-          **Ce que les trois distracteurs encodent, et c'est ce qu'un QCM permet de lire.**
-          — **A ($25\ \text{Hz}$)** : c'est $\dfrac{1}{2T}$, l'erreur de qui a compté **deux** périodes là où il n'y en a qu'une — par exemple en prenant toute la durée de l'oscillation tracée, de $10$ à $50\ \text{ms}$.
+          **D'où viennent les trois autres réponses.**
+          — **A ($25\ \text{Hz}$)** : c'est $\dfrac{1}{2T}$, l'erreur de qui a pris **deux** périodes pour une seule, en prenant toute la durée de l'oscillation tracée, de $10$ à $50\ \text{ms}$.
           — **C ($100\ \text{Hz}$)** : c'est $\dfrac{1}{T/2}$, l'erreur de qui a pris pour période l'écart entre un maximum et le minimum voisin, $10\ \text{ms}$. C'est la faute la plus fréquente sur les lectures de sinusoïde.
           — **D ($200\ \text{Hz}$)** : c'est $\dfrac{1}{5\ \text{ms}}$, l'erreur de qui a lu la période sur un seul carreau principal du quadrillage.
 
@@ -435,7 +435,7 @@ entries:
 
           **Ce que cette lecture dit, physiquement.** Aucune information ne voyage instantanément : la perturbation se propage de proche en proche, et chaque point du milieu reproduit le mouvement de la source **avec un décalage** proportionnel à sa distance. C'est le mécanisme du chapitre 2 — le milieu copie fidèlement la source, mais en retard. Le palier de la figure est la signature visible de ce retard.
 
-          **Ce que les trois distracteurs encodent.**
+          **D'où viennent les trois autres réponses.**
           — **B ($0{,}02\ \text{s}$)** : c'est la **période**, réponse de la question précédente recopiée ici. Le retard et la période sont deux durées différentes, même si elles se lisent sur la même figure.
           — **A ($0{,}1\ \text{s}$)** et **D ($0{,}2\ \text{s}$)** : ce sont les deux précédentes multipliées par $10$ — l'erreur de conversion milliseconde vers seconde.
 
@@ -459,11 +459,11 @@ entries:
 
           $$v = \frac{0{,}025}{0{,}010} = \boxed{2{,}5\ \text{m.s}^{-1}} \qquad\text{— réponse A}$$
 
-          **Le contrôle de vraisemblance.** Une ride à la surface de l'eau qui avance à $2{,}5\ \text{m.s}^{-1}$, soit $9\ \text{km.h}^{-1}$ : c'est l'ordre de grandeur qu'on observe dans une cuve à ondes ou sur un étang. La réponse **C** ($25\ \text{m.s}^{-1}$, soit $90\ \text{km.h}^{-1}$) serait absurde pour de l'eau — c'est presque la vitesse du son dans l'air divisée par $14$, et bien au-delà de ce qu'une ride peut faire.
+          **Le contrôle de vraisemblance.** Une ride à la surface de l'eau qui avance à $2{,}5\ \text{m.s}^{-1}$, soit $9\ \text{km.h}^{-1}$ : c'est rapide pour de petites rides (dans une cuve à ondes, on mesure plutôt quelques dizaines de centimètres par seconde), mais possible pour une onde à la surface de l'eau. La réponse **C** ($25\ \text{m.s}^{-1}$, soit $90\ \text{km.h}^{-1}$) serait absurde pour de l'eau — c'est presque la vitesse du son dans l'air divisée par $14$, et bien au-delà de ce qu'une ride peut faire.
 
-          **Ce que les trois distracteurs encodent.**
-          — **B ($0{,}25$)** et **C ($25$)** : le facteur $10$ dans un sens ou dans l'autre, c'est-à-dire une conversion ratée sur $L$ (centimètres pris pour des mètres) ou sur $\tau$.
-          — **D ($0{,}4\ \text{m.s}^{-1}$)** : c'est le quotient **inversé**, $\tau/L$, à un facteur d'échelle près — l'erreur de qui divise la durée par la distance.
+          **D'où viennent les trois autres réponses.**
+          — **B ($0{,}25$)** et **C ($25$)** : la virgule décalée d'un rang, dans un sens ou dans l'autre. C'est une puissance de dix mal posée dans la division. (Oublier de convertir les centimètres donnerait $250$, qui n'est pas proposé.)
+          — **D ($0{,}4\ \text{m.s}^{-1}$)** : c'est le quotient **inversé**, $\tau/L = \dfrac{0{,}010}{0{,}025}$ — l'erreur de qui divise la durée par la distance.
 
           **Le piège nommé de cette question.** Enchaîner les conversions à la fin plutôt qu'au début. Ici deux grandeurs doivent être converties, l'une depuis les centimètres et l'autre depuis les millisecondes ; les convertir toutes deux **avant** la division supprime le risque, alors que corriger un facteur $10$ après coup mène presque toujours à en oublier un.
       - id: q4
@@ -489,9 +489,9 @@ entries:
 
           $$L = 2{,}5\ \text{cm} = \frac{\lambda}{2}$$
 
-          $M$ est donc à une **demi-longueur d'onde** de la source : il vibre en **opposition de phase** avec elle. Vérification indépendante sur la figure : le retard $\tau = 10\ \text{ms}$ vaut exactement $\dfrac{T}{2}$, ce qui est la définition même de l'opposition de phase. Les quatre réponses de ce QCM se recoupent donc deux à deux, sans le moindre écart — c'est la preuve que la chaîne de lectures est juste de bout en bout.
+          $M$ est donc à une **demi-longueur d'onde** de la source : il vibre en **opposition de phase** avec elle. On le lit aussi directement sur la figure : le retard $\tau = 10\ \text{ms}$ vaut $\dfrac{T}{2}$. C'est la même information, dite avec des durées au lieu de distances.
 
-          **Ce que les trois distracteurs encodent.**
+          **D'où viennent les trois autres réponses.**
           — **B ($2{,}5\ \text{cm}$)** : c'est $L$ recopiée. Le piège est réel — l'énoncé donne cette valeur, et il est tentant de croire que la distance source-point EST la longueur d'onde. Elle en vaut ici la moitié, et ce n'est vrai que par coïncidence de ce sujet.
           — **C ($0{,}5\ \text{m}$)** : $\lambda$ avec un facteur $10$, l'erreur de conversion habituelle.
           — **D ($0{,}25\ \text{cm}$)** : $L/10$, un facteur $10$ appliqué au mauvais nombre.
@@ -611,7 +611,7 @@ entries:
 
           $$\boxed{v = 2\ \text{m.s}^{-1}}$$
 
-          **Pourquoi les trois autres échouent.** $200\ \text{m.s}^{-1}$ vient d'un oubli de conversion de $\lambda$ en mètres (garder $4$ au lieu de $0{,}04$). $3\ \text{m.s}^{-1}$ ne se retrouve par aucun des deux chiffres de l'énoncé combinés simplement. $8\times10^{-4}\ \text{m.s}^{-1}$ est le quotient $\lambda/N$ au lieu du produit $\lambda\,N$ — une célérité d'une fraction de millimètre par seconde n'aurait d'ailleurs aucun sens pour une ride à la surface de l'eau.
+          **Pourquoi les trois autres échouent.** $200\ \text{m.s}^{-1}$ vient d'un oubli de conversion de $\lambda$ en mètres (garder $4$ au lieu de $0{,}04$). $3\ \text{m.s}^{-1}$ vient d'une longueur d'onde mal lue : $6\ \text{cm}$ au lieu de $4\ \text{cm}$. $8\times10^{-4}\ \text{m.s}^{-1}$ est le quotient $\lambda/N$ au lieu du produit $\lambda\,N$ — une célérité d'une fraction de millimètre par seconde n'aurait d'ailleurs aucun sens pour une ride à la surface de l'eau.
         steps:
           - math: 'v = \lambda\,N = (4\times10^{-2})\times50'
             note: "Chapitre 3 : lambda = v/N, isole pour v ; lambda convertie en mètres."

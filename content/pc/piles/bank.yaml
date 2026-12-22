@@ -466,7 +466,7 @@ entries:
 
           **Le piège nommé de cette question : le signe.** Sur la pile argent-chrome (sujet 2020, session normale), la même loi de Faraday donne un $\Delta m$ NÉGATIF — parce que l'électrode qu'on y étudie, le chrome, est l'ANODE : elle se dissout. Ici, l'électrode étudiée est le fer, qui est la CATHODE : elle s'épaissit, $\Delta m$ est POSITIF. Le mot « variation » de l'énoncé n'est pas synonyme de « perte ». Et l'expression que le sujet te demande d'établir ne porte aucun signe moins : c'est ta vérification — si ton raisonnement t'amenait à un $\Delta m$ négatif, il contredirait la formule imposée, et c'est ton identification de la polarité (question 1) qu'il faudrait reprendre.
 
-          **Les deux conversions à ne pas rater.** Les milliampères en ampères (facteur $10^{3}$) et les minutes en secondes (facteur $60$). Oublier la seconde conversion donne $1{,}45\cdot10^{-4}$ g, soit une plaque qui gagne un dixième de milligramme en dix minutes — invraisemblable pour un demi-ampère.
+          **Les deux conversions à ne pas rater.** Les milliampères en ampères (facteur $10^{3}$) et les minutes en secondes (facteur $60$). Oublier la seconde conversion divise le résultat par $60$ et donne $1{,}45\cdot10^{-3}$ g, soit un milligramme et demi seulement.
 
   # ── bk-2010-n-x1b — 2010 N, Chimie (Deuxième partie du même exercice que
   #    bk-2010-n-x1, transformations-lentes-rapides) : pile à combustible
@@ -761,7 +761,7 @@ entries:
 
           $$Q_{r,i} = \frac{(6{,}5\times10^{-1})^2}{(6{,}5\times10^{-1})^3} = \frac{1}{6{,}5\times10^{-1}}$$
 
-          Le piège nommé de cette question. Ne pas confondre l'exposant $2$ (celui de $\text{Al}^{3+}$) avec l'exposant $3$ (celui de $\text{Cu}^{2+}$) : ce sont les coefficients de l'équation telle qu'écrite dans l'énoncé, jamais interchangeables — inverser les deux donnerait une valeur fausse d'un facteur $(6{,}5\times10^{-1})^{-1}$.
+          Le piège nommé de cette question. Ne pas confondre l'exposant $2$ (celui de $\text{Al}^{3+}$) avec l'exposant $3$ (celui de $\text{Cu}^{2+}$) : ce sont les coefficients de l'équation telle qu'écrite dans l'énoncé, jamais interchangeables — inverser les deux donnerait $0{,}65$ au lieu de $1{,}54$.
         steps:
           - math: 'Q_{r,i} = \frac{[\text{Al}^{3+}]_i^2}{[\text{Cu}^{2+}]_i^3}'
             note: "Solides Cu et Al exclus (chapitre 3) ; exposants = coefficients de l'équation telle qu'écrite."

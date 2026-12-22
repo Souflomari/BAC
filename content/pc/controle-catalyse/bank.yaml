@@ -297,11 +297,11 @@ entries:
         stem: |-
           **2-5.** (0,5 pt) Calculer le rendement de la réaction pour le cas de l'expérience $(3)$.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** C'est la définition du rendement établie au chapitre 2 de ce chapitre : $\eta = \dfrac{n_{obtenu}}{n_{max}}$, où $n_{max}$ est la quantité qu'on obtiendrait si la réaction était **totale**.
+          **Ce qu'on cherche et pourquoi ce geste.** C'est la définition du rendement établie au chapitre 2 : $\eta = \dfrac{n_{obtenu}}{n_{max}}$, où $n_{max}$ est la quantité qu'on obtiendrait si la réaction était **totale**.
 
           **$n_{max}$, le mélange étant équimolaire.** Les deux réactifs sont introduits en quantités égales, $0{,}200\ \text{mol}$ chacun (mélange équimolaire, comme dans l'exemple travaillé du chapitre 2) : si la réaction allait jusqu'au bout, les deux réactifs s'épuiseraient exactement ensemble, à $x_{max} = 200\ \text{mmol}$.
 
-          **$n_{obtenu}$, l'avancement réellement atteint par l'expérience (3).** C'est $x_f$ — et la question 2-3 vient de démontrer que le catalyseur **ne change pas** l'état final : $x_f(3) = x_f(2) \approx 133\ \text{mmol}$ (question 2-4). Aucun nouveau calcul n'est nécessaire ici : c'est exactement la même valeur, pas une nouvelle lecture graphique.
+          **$n_{obtenu}$, l'avancement réellement atteint par l'expérience (3).** C'est $x_f$ — et la question 2-3 vient de démontrer que le catalyseur **ne change pas** l'état final : $x_f(3) = x_f(2) \approx 133\ \text{mmol}$. C'est la valeur du palier, déjà utilisée à la question 2-4 : aucune nouvelle lecture n'est nécessaire.
 
           **Le calcul.**
 
