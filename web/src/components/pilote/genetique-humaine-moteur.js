@@ -20,7 +20,7 @@
 import { monterLecon } from "./noyau";
 import {
   FAM, TRIO, PAIRE_X, compte, pereMaladeFilleSaine, mereSaineFilsMalade, grilleAuto, grilleX, fLab, caryo, xs, xh, lab, ESPECES,
-  gametesNd, etiqN, etiqGamete, oeufX, PIEGES_FIN, outilsGh,
+  gametesNd, etiqN, etiqGamete, oeufX, diploide, PIEGES_FIN, outilsGh,
 } from "./genetique-humaine-outils.js";
 import { scenesA } from "./genetique-humaine-scenes-a";
 import { scenesB } from "./genetique-humaine-scenes-b";
@@ -63,6 +63,7 @@ const FILS_MERE22 = mereSaineFilsMalade(FAM.bac22), PERE_FILLE24 = pereMaladeFil
 // la table d'un échiquier (HTML), pour les « après »
 const tabHTML = (cols, rows, cells, ligne) => `<table class="gh-tab"><thead><tr><th></th>${cols.map((c) => `<th>${c.pl} ${c.t}/</th>`).join("")}</tr></thead><tbody>${rows.map((r, ri) => `<tr><th>${r.pl} ${r.t}/</th>${cols.map((c, ci) => { const x = cells.find((k) => k.ri === ri && k.ci === ci); return `<td${x.ill ? ' class="mal"' : ""}>${x.geno}<br>${x.phe}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
 // les caryotypes
+const DIP = (n) => diploide(n).replace("2n", "2<i>n</i>");
 const K_XXY = caryo("XXY"), K_T = caryo("X"), K_21 = caryo("XY", true), K_N = caryo("XY");
 const G1 = gametesNd(1);
 const OEUF_TURNER = oeufX(0, "X"), OEUF_TURNER_AUTRE = oeufX(2, "X");
@@ -269,10 +270,10 @@ const STEPS = [
 { cle: "caryotype-lire", beat: 8, scene: "caryotype", sujet: "la formule chromosomique",
   set: KA({ tri: 1, sx: "XXY", t21: 0, num: 1, tit: "Le caryotype d’une personne" }),
   text: ["Voici le caryotype d’une personne : ses chromosomes, photographiés pendant une mitose, rangés par paires.", "Compte-les, puis regarde la dernière place.", { t: "Quelle est sa formule chromosomique ?", fort: true }],
-  pari: { label: "Réponds", reveal: [{ p: { cnt: 1, hl: "G" }, d: 600 }, { p: { frm: 1, nom: "syndrome de Klinefelter" }, d: 600 }], apres: { html: `Une écriture possible ${FORME} : le nombre total, puis le détail, 2<i>n</i> = ${K_XXY.total} = ${K_XXY.auto}A + XXY.` }, ...VF([
-    [`2<i>n</i> = ${K_XXY.total} = ${K_XXY.auto}A + XXY : un homme`, true, `Oui : ${K_XXY.auto} autosomes et trois gonosomes. Avec un Y, c’est un homme, malgré ses deux X : le syndrome de Klinefelter.`],
-    [`2<i>n</i> = ${K_XXY.total} = ${K_XXY.auto}A + XXY : une femme`, false, `Tu as lu le sexe sur le nombre de X. Une personne ${K_XXY.auto}A + XXY est un homme : c’est le syndrome de Klinefelter.`, "Regarde le groupe des gonosomes : y a-t-il un Y ?"],
-    [`2<i>n</i> = ${K_N.total} = ${K_N.auto}A + XY : un homme`, false, "Tu as compté le groupe des gonosomes comme une paire. Compte les chromosomes un par un : la dernière place en porte trois.", "Combien de lettres sous la dernière place ?"]]) } },
+  pari: { label: "Réponds", reveal: [{ p: { cnt: 1, hl: "G" }, d: 600 }, { p: { frm: 1, nom: "syndrome de Klinefelter" }, d: 600 }], apres: { html: `Une écriture possible ${FORME} : le nombre total, puis le détail, ${DIP(K_XXY.total)} = ${K_XXY.auto}A + XXY.` }, ...VF([
+    [`${DIP(K_XXY.total)} = ${K_XXY.auto}A + XXY : un homme`, true, `Oui : ${K_XXY.auto} autosomes et trois gonosomes. Avec un Y, c’est un homme, malgré ses deux X : le syndrome de Klinefelter.`],
+    [`${DIP(K_XXY.total)} = ${K_XXY.auto}A + XXY : une femme`, false, `Tu as lu le sexe sur le nombre de X. Une personne ${K_XXY.auto}A + XXY est un homme : c’est le syndrome de Klinefelter.`, "Regarde le groupe des gonosomes : y a-t-il un Y ?"],
+    [`${DIP(K_N.total)} = ${K_N.auto}A + XY : un homme`, false, "Tu as compté le groupe des gonosomes comme une paire. Compte les chromosomes un par un : la dernière place en porte trois.", "Combien de lettres sous la dernière place ?"]]) } },
 { cle: "nd-1", beat: 8, scene: "nd", sujet: "les gamètes après une non-disjonction à la division I",
   set: ND({ pr: "21", nd: 1, u: 0, cnt2: 0 }),
   text: ["À l’anaphase I, les deux chromosomes 21 partent au même pôle. Une seule paire est dessinée.", { t: "Sur quatre gamètes, combien sont anormaux ?", fort: true }],
@@ -340,7 +341,7 @@ const STEPS = [
 { cle: "bac-doc", beat: 10, scene: "arbre", sujet: "le premier geste devant un arbre",
   set: AR({ ...BAC24 }),
   text: ["SVT, 2024, session normale, exercice 2, question 3 (1,25 pt).", "« A partir du le document 5, et sachant que l’individu IV₄ est hétérozygote, montrez que l’allèle responsable de la maladie de Charcot est dominant et porté par un chromosome non sexuel (autosome). (1,25pts) » (sic)", { t: "Quel est ton premier geste ?", fort: true }],
-  pari: { label: LB("Premier geste ?"), reveal: [{ p: { win: ["IV4"] }, d: 700 }], ...VF([
+  pari: { label: "Réponds", reveal: [{ p: { win: ["IV4"] }, d: 700 }], ...VF([
     ["Repérer IV₄, dont le sujet donne le génotype", true, "Oui : le sujet donne le génotype de IV₄, et elle est malade. C’est le seul individu dont on connaisse à la fois génotype et phénotype."],
     ["Compter les hommes et les femmes malades", false, `Tu as pris une fréquence pour une preuve. Ici ${C24.h} hommes et ${C24.f} femmes sont malades : ce nombre ne prouve aucun mode.`, "Un nombre de malades prouve-t-il un mode ? Cherche l’individu dont l’énoncé donne le génotype."],
     ["Faire l’échiquier de III₁ × III₂", false, "Tu as calculé avant de lire. Un échiquier demande des génotypes : on les déduit d’abord du document.", "Un échiquier demande des génotypes : les connais-tu déjà ?"]]) } },
@@ -358,7 +359,7 @@ const STEPS = [
 { cle: "bac-2", beat: 10, scene: "arbre", sujet: "la ligne de la dominance",
   set: AR({ ...BAC22 }),
   text: ["À toi : SVT, 2022, session normale, exercice 1, question 3.a (1 pt).", "« Sachant que les individus I₂, II₂ et II₆ sont homozygotes, montrez le mode de transmission de cette maladie. (1 pt) »", { t: "La ligne de la dominance ?", fort: true }],
-  pari: { label: LB("Ligne de la dominance ?"), reveal: [{ p: { hl: ["I2", "II2", "II6"] }, d: 700 }],
+  pari: { label: "Réponds", reveal: [{ p: { hl: ["I2", "II2", "II6"] }, d: 700 }],
     apres: { html: "Le corrigé : « Chaque individu malade est issu d’un parent malade (ou la maladie se manifeste dans toutes les générations), et puisque les individus I₂ ,II₂ et II₆ sont homozygotes, donc l’allèle responsable de la maladie est dominant et l’allèle normal est récessif » (0,5 pt)." }, ...VF([
     ["chaque malade a un parent malade ; I₂, II₂, II₆ homozygotes : dominant", true, "Oui : les malades viennent de parents malades, et les homozygotes sains ne cachent aucun allèle de la maladie. L’allèle est dominant."],
     ["I₂, homozygote et saine, a un fils II₁ malade : récessif", false, "Tu as conclu « récessif » à partir d’un seul parent sain. I₂ est homozygote saine : elle ne donne que l’allèle normal, donc l’allèle de II₁ vient de son père malade : il est dominant.", "I₂ est homozygote et saine : peut-elle donner un allèle de la maladie à son fils ?"],
@@ -366,7 +367,7 @@ const STEPS = [
 { cle: "bac-2-x", beat: 10, scene: "arbre", sujet: "la ligne du chromosome",
   set: AR({ ...BAC22 }),
   text: ["La ligne de la dominance est écrite. Reste le chromosome, dans la même question 3.a.", { t: "La ligne du chromosome ?", fort: true }],
-  pari: { label: LB("Ligne du chromosome ?"), reveal: [{ p: { win: FILS_MERE22, wcap: "fils malade, mère saine : pas sur X" }, d: 700 }],
+  pari: { label: "Réponds", reveal: [{ p: { win: FILS_MERE22, wcap: "fils malade, mère saine : pas sur X" }, d: 700 }],
     apres: { html: "Le corrigé : « La maladie touche les mâles et les femelles, donc l’allèle responsable de la maladie n’est pas porté par le chromosome Y, Les mâles malades sont issus de mères saines, donc l’allèle responsable de la maladie n’est pas porté par le chromosome X. → La maladie est portée par un autosome (chromosome non sexuel) » (0,5 pt)." }, ...VF([
     ["mâles et femelles malades : pas Y ; mâles malades issus de mères saines : pas X", true, "Oui : des mâles et des femelles sont malades, donc pas Y ; des mâles malades naissent de mères saines, donc pas X. Le gène est sur un autosome."],
     ["mâles et femelles malades : pas Y ; donc l’allèle est porté par un autosome", false, "Tu as conclu « autosome » après un seul test. Écarter Y ne dit rien de X : il faut encore un couple pour tester X.", "Des femmes malades écartent-elles aussi X ?"],
@@ -374,7 +375,7 @@ const STEPS = [
 { cle: "bac-2-suite", beat: 10, scene: "arbre", sujet: "les génotypes des parents, puis l’échiquier",
   set: AR({ ...BAC22 }),
   text: ["Question 3.b (1 pt) : « En vous aidant d’un échiquier de croisement, calculez la probabilité pour que le couple (II₅ et II₆) donne naissance à un enfant sain. (Utilisez les symboles B et b pour désigner les allèles du gène étudié). »", { t: "La ligne des génotypes ?", fort: true }],
-  pari: { label: LB("Ligne des génotypes ?"), reveal: [{ p: { gt: { II5: "B//b", II6: "b//b" } }, d: 800 }],
+  pari: { label: "Réponds", reveal: [{ p: { gt: { II5: "B//b", II6: "b//b" } }, d: 800 }],
     apres: { html: (() => { const c = grilleAuto(["B", "b"], ["b"], "B", "b").map((x) => ({ ...x, ill: !x.ill })), sain = c.filter((x) => !x.ill).length; return `Gamètes : « (50%) B/ et (50%) b/ · (100%) b/ » (0,25 pt). Échiquier (0,25 pt) :${tabHTML([{ pl: "(50%)", t: "B" }, { pl: "(50%)", t: "b" }], [{ pl: "(100%)", t: "b" }], c)}« La probabilité d’avoir un enfant sain est de ${fLab(sain, c.length)} (${Math.round((100 * sain) / c.length)}%) » (0,25 pt). Les génotypes valent 0,25 pt.`; })() }, ...VF([
     ["II₅ B//b · II₆ b//b", true, "Oui : II₅ est malade et sa mère I₂ est b//b, donc II₅ est B//b ; II₆, saine, est b//b."],
     ["II₅ B//B · II₆ b//b", false, "Tu as pris un malade dominant pour un homozygote. Sa mère I₂ est b//b : II₅ a reçu b d’elle, il est B//b.", "Quel allèle II₅ a-t-il reçu de sa mère I₂, homozygote saine ?"],
@@ -382,7 +383,7 @@ const STEPS = [
 { cle: "bac-p1-qcm", beat: 10, scene: "arbre", sujet: "un QCM sur l’hérédité liée à l’X dominante",
   set: AR({ fam: null, ti: "Partie I : restitution des connaissances", su: "SVT, 2020, session de rattrapage", cartes: ["Un allèle dominant porté par le chromosome X", "quatre propositions : a, b, c, d"] }),
   text: ["Partie I, II, donnée 2 (0,5 pt). « Dans le cas d’une maladie héréditaire liée à un allèle dominant porté par le chromosome X : » a. le père atteint de la maladie est hétérozygote ; b. une femme saine donne naissance à un garçon malade ; c. un père atteint de la maladie donne naissance à une fille saine ; d. un père atteint de la maladie donne naissance à une fille malade.", { t: "Copier le couple (2, …) : ton couple ?", fort: true }],
-  pari: { label: LB("Ton couple ?"), apres: { html: "Le corrigé : « (2,d) » (0,5 pt)." }, ...VF([
+  pari: { label: "Réponds", apres: { html: "Le corrigé : « (2,d) » (0,5 pt)." }, ...VF([
     ["(2, d)", true, "Oui : un père atteint donne son <i>X<sup>D</sup></i> à toutes ses filles, qui sont malades."],
     ["(2, b)", false, "Tu as raisonné comme pour un allèle récessif. Sous dominance, une femme qui porte l’allèle est malade : une femme saine ne le porte pas.", "Sous dominance, une femme saine peut-elle porter l’allèle ?"],
     ["(2, c)", false, "Tu as oublié qu’un père n’a qu’un X. Atteint, il donne son seul X à toutes ses filles : aucune ne peut être saine.", "Combien de X un père donne-t-il à une fille ?"]]) } },
