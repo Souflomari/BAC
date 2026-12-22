@@ -474,7 +474,7 @@ const STEPS=[
 {cle:'q3',beat:15,scene:'quiz',set:{qi:2,rv:0},sujet:'la capacité d’accord d’un circuit bouchon',
   text:[`L = ${d1(Q3.L*1e3)} mH ; capter f_p = ${fr(Q3.fp/1e3,0)} kHz (π² = ${fr(PI2,0)}). Quelle erreur contient cette copie ?`],
   verifie:{...VF([
-    [`la fréquence : elle n’est pas au carré, C = ${sciR(Q3.C,1)} F`,true,'Oui : N₀² = 1/(4π²LC) donne C = 1/(4π²L·f_p²). La fréquence est au carré.'],
+    [`f_p : son carré manque, C = ${sciR(Q3.C,1)} F`,true,'Oui : N₀² = 1/(4π²LC) donne C = 1/(4π²L·f_p²). La fréquence est au carré.'],
     [`4π² : il est en trop, C = ${sciR(Q3.sans4pi2,1)} F`,false,'Tu as retiré 4π², qui est bien dans la formule. L’erreur est que f_p n’est pas au carré.','La formule de C contient-elle 4π² ?'],
     ['aucune : c’est la formule de l’accord',false,'Tu as validé la formule sans vérifier le carré. C = 1/(4π²L·f_p²) : la copie n’a mis f_p qu’à la puissance 1.','La fréquence est-elle au carré dans la copie ?']]),
     reveal:[{p:{rv:1},d:1200}]}},

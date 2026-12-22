@@ -93,7 +93,7 @@ export const MODULATION: CatalogueLecon = {
     "bac2-rc": { capacites: C_BAC_RC, juste: 0, options: [{ t: "Ts = 2,0 × 10−4 s ; non : τ dépa", e: "aucune" }, { t: "Ts = 0,2 s ; oui : τ reste sous", e: "modulation.conversions" }, { t: "Ts = 2,0 × 10−4 s ; oui : τ ≫ Tp", e: "modulation.detecteur-role" }] },
     q1: { capacites: C_TAUX, juste: 0, options: [{ t: "le dénominateur : m = 3,0/6,0 =", e: "aucune" }, { t: "le rapport : m = Umin/Umax = 0,3", e: "modulation.taux-calcul" }, { t: "aucune : m compare l’écart à Uma", e: "modulation.taux-calcul" }] },
     q2: { capacites: C_LIRE, juste: 0, options: [{ t: "les rôles : fp = 10 kHz et fs =", e: "aucune" }, { t: "la période : 2,5 divisions prise", e: "modulation.lecture-oscillogramme" }, { t: "aucune : la porteuse se lit sur", e: "modulation.porteuse-signal-confondus" }] },
-    q3: { capacites: C_ACCORD, juste: 0, options: [{ t: "la fréquence : elle n’est pas au", e: "aucune" }, { t: "4π2 : il est en trop, C = 8,0 ×", e: "modulation.isolation-fausse" }, { t: "aucune : c’est la formule de l’a", e: "modulation.isolation-fausse" }] },
+    q3: { capacites: C_ACCORD, juste: 0, options: [{ t: "fp : son carré manque, C = 8,0 ×", e: "aucune" }, { t: "4π2 : il est en trop, C = 8,0 ×", e: "modulation.isolation-fausse" }, { t: "aucune : c’est la formule de l’a", e: "modulation.isolation-fausse" }] },
     q4: { capacites: C_COPIE_Q4, juste: 0, options: [{ t: "aucune : RC vaut 50 Tp et reste", e: "aucune" }, { t: "le sens : RC doit dépasser Ts =", e: "modulation.detecteur-role" }, { t: "la condition : RC doit rester so", e: "modulation.detecteur-role" }] },
   },
   gabarits: {
