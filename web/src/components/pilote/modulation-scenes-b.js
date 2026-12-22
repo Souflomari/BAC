@@ -351,7 +351,7 @@ scene("courbe", {
       this.bU.setAttribute("d", courbe((ms) => S23.uMsg(ms * 1e-3) * Math.cos((2 * Math.PI * ms * 1e-3) / S23.Tp), 0, S23.nx, X, Y, 1400));
       const px = X(7), py = yc - 2 * dy;
       setL(this.bLv, px, py, px, py - dy + 4); setL(this.bLh, px, py, px + dx - 4, py);
-      setT(this.bLvT, px - 12, py - dy / 2 + 8); setT(this.bLhT, px + 4, py + 30); this.bLhT.setAttribute("text-anchor", "start");
+      setT(this.bLvT, px - 12, py - dy / 2 + 8); setT(this.bLhT, px + 22, py - 12); this.bLhT.setAttribute("text-anchor", "start");
       setR(this.bEt, px - 52, py - dy - 22, 52 + dx + 26, dy + 70); show(this.bEt, p.etal);
       const yT = yc + 3.55 * dy;
       this.bTs.set(X(0), yT, X(5), yT, X(2.5), yT - 12, "*T*_{s}"); show(this.bTs.g, clamp(p.rep, 0, 1));
