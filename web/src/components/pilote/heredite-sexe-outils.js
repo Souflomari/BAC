@@ -15,7 +15,7 @@
  *     (zenodo.org/records/1448044) : F1, 1 237 mouches aux yeux rouges, et trois mâles aux yeux blancs qu'il
  *     attribue à une nouvelle mutation ; F2, 2 459 femelles rouges, 1 011 mâles rouges, 782 mâles blancs ;
  *     mâle blanc × ses filles de F1 : 129 ♀ et 132 ♂ rouges, 88 ♀ et 86 ♂ blancs ; femelle blanche × mâle rouge :
- *     femelles rouges et mâles blancs, prédit puis observé, SANS effectif donné.
+ *     femelles rouges et mâles blancs, observé, SANS effectif donné.
  *  2. [V] T. H. Morgan, 1911 (zenodo.org/records/1546490, p. 365-368) : le facteur est porté par le chromosome X.
  *  3. [S] Robe rouanne des bovins Shorthorn : OMIA 001216-9913 (un gène d'autosome, l'hétérozygote est rouan).
  *     Les sources ne s'accordent pas sur le nom (codominance ou dominance incomplète). Aucun effectif trouvé.

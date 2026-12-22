@@ -23,8 +23,8 @@ export function scenesB(ctx, O, D) {
     p: { c0: 0, c1: 0, c2: 0, c3: 0, man: 0 },
     manual: new Set(), onCell: null,
     build(g) {
-      this.ti = titre(g, "Échiquier de croisement", "les mouches de la F₁, croisées entre elles");
-      fx(g, cxOf(0) + CW / 2, 134, "gamètes du mâle ♂", "t-lab s-dim", "middle", 29);
+      this.ti = titre(g, "Échiquier de croisement", "les mouches de la F₁, croisées entre elles"); this.ti.T.setAttribute("y", 72); this.ti.S.setAttribute("y", 104);
+      fx(g, cxOf(0) + CW / 2, 142, "gamètes du mâle ♂", "t-lab s-dim", "middle", 29);
       fx(g, HX, YG - 2, "femelle ♀", "t-lab s-dim", "end", 29);
       this.colH = D.cols.map((c, ci) => fx(g, cxOf(ci), YG, `${c.pl} ${c.t}`, "t-lab2 s-ink", "middle", 38));
       this.rowH = D.rows.map((r, ri) => fx(g, HX, cyOf(ri) + 14, `${r.pl} ${r.t}`, "t-lab2 s-ink", "end", 38));
@@ -38,6 +38,7 @@ export function scenesB(ctx, O, D) {
     },
     render() {
       const p = this.p, man = clamp(p.man, 0, 1), actC = new Set(), actR = new Set();
+      const vole = D.cells.some((x, i) => { const t = Math.max(clamp(p["c" + i], 0, 1), this.manual.has(i) ? man : 0); return t > 0.02 && t < 0.8; });
       D.cells.forEach((x, i) => {
         const t = Math.max(clamp(p["c" + i], 0, 1), this.manual.has(i) ? man : 0), c = this.cells[i], f = this.fl[i];
         const glide = lisse(clamp(t / 0.62, 0, 1)), merge = lisse(clamp((t - 0.62) / 0.2, 0, 1)), born = lisse(clamp((t - 0.82) / 0.18, 0, 1));
@@ -45,9 +46,9 @@ export function scenesB(ctx, O, D) {
         // les deux gamètes finissent côte à côte, celui de la mère à gauche (l'ordre du génotype), puis s'effacent
         f.c.setAttribute("x", f1(lerp(cx, cx + ecart, glide))); f.c.setAttribute("y", f1(lerp(YG, cy + 8, glide)));
         f.r.setAttribute("x", f1(lerp(HX - 40, cx - ecart, glide))); f.r.setAttribute("y", f1(lerp(cy + 14, cy + 8, glide)));
-        const vol = t > 0.001 ? clamp(1 - born * 2, 0, 1) : 0; show(f.c, vol); show(f.r, vol);
+        const vol = clamp((glide - 0.08) * 8, 0, 1) * clamp(1 - born * 2, 0, 1);   // invisible tant qu’il double son entête show(f.c, vol); show(f.r, vol);
         if (t > 0.001 && t < 0.85) { actC.add(x.ci); actR.add(x.ri); }
-        const ne = clamp(born * 2 - 1, 0, 1); show(c.geno, ne); show(c.phe, ne);
+        const ne = clamp(born * 2 - 1, 0, 1) * (vole ? 0.15 : 1); show(c.geno, ne); show(c.phe, ne);   // les cases remplies s’estompent sous un gamète en vol
       });
       this.colH.forEach((h, i) => h.setAttribute("class", `t-lab2 ${actC.has(i) ? "s-a" : "s-ink"}`));
       this.rowH.forEach((h, i) => h.setAttribute("class", `t-lab2 ${actR.has(i) ? "s-a" : "s-ink"}`));
@@ -65,11 +66,11 @@ export function scenesB(ctx, O, D) {
     return g;
   };
   const place = (g, x, y) => g.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`);
-  const P = { mere: { x: 250, y: 234 }, pere: { x: 750, y: 234 }, fille: { x: 250, y: 556 }, fils: { x: 750, y: 556 } };
+  const P = { mere: { x: 250, y: 236 }, pere: { x: 750, y: 236 }, fille: { x: 250, y: 516 }, fils: { x: 750, y: 516 } };
   scene("fecond", {
     p: { u: 0, seul: 0, al: 0, deux: 0, male: null },
     build(g) {
-      this.ti = titre(g, "", "");
+      this.ti = titre(g, "", ""); this.ti.T.setAttribute("y", 76); this.ti.S.setAttribute("y", 110);   // sous l’étiquette, au téléphone
       this.C = E("g", {}, g); this.M = E("g", {}, g);
       const rond = (q, nom) => { E("ellipse", { cx: q.x, cy: q.y + 10, rx: 150, ry: 116, class: "cell" }, this.C); fx(this.C, q.x + (q.x < 500 ? -164 : 164), q.y - 110, nom, "t-lab2 s-ink", q.x < 500 ? "start" : "end", 34); };
       rond(P.mere, "mère ♀"); rond(P.pere, "père ♂"); rond(P.fille, "fille ♀"); rond(P.fils, "fils ♂");
@@ -92,7 +93,8 @@ export function scenesB(ctx, O, D) {
     render() {
       const p = this.p, s = p.seul > 0.5, u = lisse(clamp(p.u, 0, 1)), al = clamp(p.al, 0, 1), dx = lisse(clamp(p.deux, 0, 1)), M = p.male || { titre: "", l: [] };
       show(this.C, s ? 0 : 1); show(this.M, s ? 1 : 0);
-      this.ti.set(s ? M.titre : "Les gonosomes, des parents aux enfants", s ? "" : "X : bâtonnet long · Y : bâtonnet court");
+      this.ti.T.setAttribute("y", s ? 100 : 76);
+      this.ti.set(s ? M.titre : "Les gonosomes, des parents aux enfants", s ? "" : "schéma : X dessiné long, Y dessiné court");
       this.vol.forEach((v) => { place(v.g, lerp(v.a[0], v.b[0], u), lerp(v.a[1], v.b[1], u)); show(v.g, clamp(u * 8, 0, 1)); });
       this.ms.forEach((m, i) => {
         const d = M.l[i]; place(m.q, i ? 740 : lerp(500, 260, dx), 322);

@@ -219,8 +219,8 @@ montre avant la réponse ; « Après » : ce qui apparaît.
   X^r. »
 - « Des filles aux yeux blancs, des fils aux yeux rouges » : « Tu as donné à chaque enfant l'X du parent de son sexe. Un fils tient
   son X de sa mère ; une fille reçoit aussi X^R de son père. »
-- Après : ♀ yeux rouges, ♂ yeux blancs, **sans effectif** (l'article n'en donne pas). Suite : « Morgan a prédit ce résultat, puis
-  l'a observé. Deux croisements où l'on échange le sexe des parents sont dits [[croisements-reciproques|réciproques]]. »
+- Après : ♀ yeux rouges, ♂ yeux blancs, **sans effectif** (l'article n'en donne pas). Suite : « Morgan a observé ce résultat : il
+  va dans le sens de l'hypothèse. Deux croisements où l'on échange le sexe des parents sont dits [[croisements-reciproques|réciproques]]. »
 
 **10. `signature`, Q, `crx`**
 - Texte : « Un autre gène, chez un rongeur : pelage gris ou blanc (cas construit). Les deux croisements réciproques donnent la même
@@ -473,7 +473,7 @@ Afficher seulement ce qui sert : P₃, P₄, le croisement 3 et sa remarque, pui
    p. 120-122 ([article](https://zenodo.org/records/1448044), lu en entier). F1 : 1 237 aux yeux rouges et trois mâles aux yeux blancs,
    attribués à une nouvelle mutation. F2 : 2 459 ♀ rouges, 1 011 ♂ rouges, 782 ♂ blancs, aucune ♀ blanche (4 252 en tout).
 2. **`femelle-blanche` et `pari-reciproque`.** [V] Même article. ♂ blanc × ses filles de F1 : 129 ♀ et 132 ♂ rouges, 88 ♀ et 86 ♂ blancs.
-   ♀ blanche × ♂ rouge : femelles rouges, mâles blancs, prédit puis observé ; **aucun effectif donné, n'en écrire aucun**.
+   ♀ blanche × ♂ rouge : femelles rouges, mâles blancs, observé (« prédit » retiré à la relecture : à recontrôler dans l'article de 1910) ; **aucun effectif donné, n'en écrire aucun**.
 3. **Retour, `fin`.** [V] En 1910, Morgan parle d'un « facteur du sexe X ». C'est en 1911 qu'il écrit que le facteur est porté par le
    chromosome sexuel X ([article](https://zenodo.org/records/1546490), p. 365-368). **Ne pas dater de 1910 « le gène est sur l'X ».**
    La page de l'Embryo Project mêle les deux dates et les croisements : ne pas s'y appuyer.

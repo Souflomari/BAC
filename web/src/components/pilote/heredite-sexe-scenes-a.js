@@ -14,7 +14,7 @@
  * la robe rouanne mêle les deux, poil par poil, jamais une teinte moyenne. Aucune couleur écrite en dur.
  */
 const TEL = typeof matchMedia === "function" ? matchMedia("(max-width: 899px)") : { matches: false };
-const POIL = { rouge: "s-a", blanc: "s-bg k-dim", gris: "s-dim" };
+const POIL = { rouge: "s-a", blanc: "hs-blanc k-dim", gris: "s-dim" };
 /** le poil n° k d'une robe : la rouanne alterne sans motif régulier (suite fixe, la même à chaque tracé) */
 const MELE = [0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0];
 const poil = (robe, k) => (robe === "rouan" ? (MELE[k % MELE.length] ? "blanc" : "rouge") : robe);
@@ -27,7 +27,7 @@ export function scenesA(ctx, O) {
   const ln = (parent, k, w, a) => E("line", { class: k, "stroke-width": w, "stroke-linecap": "round", ...a }, parent);
 
   /* ---------- les caractères, dessinés ---------- */
-  const oeil = (g, x, y, r, c) => E("ellipse", { cx: x, cy: y, rx: r * 0.8, ry: r, class: `${c === "rouge" ? "s-a" : "s-bg"} k-ink`, "stroke-width": 3 }, g);
+  const oeil = (g, x, y, r, c) => E("ellipse", { cx: x, cy: y, rx: r * 0.8, ry: r, class: `${c === "rouge" ? "s-a" : "hs-blanc"} k-ink`, "stroke-width": 3 }, g);
   const robe = (g, x, y, L, H, c, nx, ny) => {
     const px = L / nx, py = H / ny;
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
@@ -41,7 +41,7 @@ export function scenesA(ctx, O) {
   scene("echiquier", {
     p: { crx: 1, cr: null, fcnt: 0, grille: 0, G: null, fill: 99, phe: 1, geno: 1, cls: "", leg: 0, gros: 0 },
     build(g) {
-      this.ti = titre(g, "", ""); this.ti.S.setAttribute("y", 98);   // au téléphone, le sous-titre grossi touchait le titre
+      this.ti = titre(g, "", ""); this.ti.T.setAttribute("y", 80); this.ti.S.setAttribute("y", 112);   // au téléphone : sous l'étiquette, et le sous-titre grossi ne touche pas le titre
       this.X = E("g", {}, g); this.R = E("g", {}, g); this.Z = E("g", {}, g);
       this._cr = undefined; this._G = undefined;
       // le gros plan : un disque de pelage, poil par poil
@@ -72,7 +72,7 @@ export function scenesA(ctx, O) {
     /* les deux parents d'un croisement simple, ♀ à gauche, ♂ à droite */
     simple(X, cr) {
       const xs = [350, 770], y = cr.haut ? 236 : 176;
-      if (cr.haut) { cr.haut.forEach((t, i) => fx(X, 500, 112 + i * 40, t, "t-lab s-ink", "middle", 30)); }
+      if (cr.haut) { cr.haut.forEach((t, i) => fx(X, 500, 120 + i * 38, t, "t-lab s-ink", "middle", 30)); }
       fx(X, 40, y + 10, cr.gp || "Parents", "t-titre s-ink", "start", 30);
       cr.p.forEach((ph, i) => { icone(X, xs[i], y - 8, 34, cr.ic && cr.ic[i]); fx(X, xs[i], y + 74, ph, "t-lab2 s-ink", "middle", 34); if (cr.pn) fx(X, xs[i], y + 112, cr.pn[i], "t-lab s-dim", "middle", 29); });
       fx(X, 560, y + 10, "×", "t-big2 s-ink", "middle", 46);
@@ -102,7 +102,7 @@ export function scenesA(ctx, O) {
         const x0 = k ? 520 : 30, xm = x0 + 225;
         fx(X, xm, 142, c.nom, "t-titre s-ink", "middle", 30);
         c.l.forEach((l, j) => {
-          const y = 226 + j * 240, xs = [x0 + 62, x0 + 178, x0 + 298, x0 + 398];
+          const y = 226 + j * 240, xs = [x0 + 56, x0 + 182, x0 + 290, x0 + 400];
           E("rect", { x: x0, y: y - 60, width: 450, height: 208, rx: 12, class: "cell" }, X);
           fx(X, x0 + 120, y - 26, "parents", "t-lab s-dim", "middle", 28); fx(X, x0 + 348, y - 26, "F₁", "t-lab s-dim", "middle", 28);
           l.forEach(([s, ic, mot], i) => { icone(X, xs[i], y + 30, 24, ic); fx(X, xs[i], y + 92, s, "t-lab2 s-ink", "middle", 32); fx(X, xs[i], y + 128, mot, "t-lab s-ink", "middle", 28); });

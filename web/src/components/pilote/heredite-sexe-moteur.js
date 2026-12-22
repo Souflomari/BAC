@@ -69,17 +69,17 @@ const MALE_E = { titre: "Un mâle, ses deux gonosomes", l: [{ a: "E", geno: "X^{
 
 /* les énoncés du bac, mot pour mot (docs/sujets/svt/heredite-liee-au-sexe-codominance.md), coupés en lignes */
 const BAC = [
-  { titre: "Hamster syrien : couleur et longueur des poils", sous: "SVT 2026, session normale, exercice 3", fs: 30, pas: 40, blocs: [
-    { gras: 14, l: ["Croisement 1 : entre des mâles à pelage jaune et à poils", "courts (lignée pure), et des femelles à pelage noir et à", "poils longs (lignée pure).", "F₁ : « Toutes les femelles présentent un pelage noir", "tacheté de jaune et des poils courts. »", "« Tous les mâles présentent un pelage noir et des poils", "courts. »"] },
-    { gras: 14, l: ["Croisement 2 : entre des mâles à pelage noir et à poils", "longs (lignée pure), et des femelles à pelage jaune et à", "poils courts (lignée pure).", "F’₁ : « Toutes les femelles présentent un pelage noir", "tacheté de jaune et des poils courts. »", "« Tous les mâles présentent un pelage jaune et des poils", "courts. »"] }] },
-  { titre: "Drosophile : la couleur du corps et des yeux", sous: "SM-A 2024, session de rattrapage, exercice 2 (extrait)", fs: 31, pas: 44, blocs: [
-    { gras: 0, l: ["P₃ à \"corps gris\" et \"yeux framboise\" ;", "P₄ à \"corps black\" et \"yeux rouges\"."] },
+  { titre: "Hamster syrien : couleur et longueur des poils (extrait)", fs: 30, pas: 40, blocs: [
+    { gras: 14, l: ["Croisement 1 : entre des mâles à pelage jaune et à poils courts", "(lignée pure), et des femelles à pelage noir et à poils longs", "(lignée pure).", "F₁ : « Toutes les femelles présentent un pelage noir tacheté de", "jaune et des poils courts. »", "« Tous les mâles présentent un pelage noir et des poils courts. »"] },
+    { gras: 14, l: ["Croisement 2 : entre des mâles à pelage noir et à poils longs", "(lignée pure), et des femelles à pelage jaune et à poils courts", "(lignée pure).", "F’₁ : « Toutes les femelles présentent un pelage noir tacheté de", "jaune et des poils courts. »", "« Tous les mâles présentent un pelage jaune et des poils courts. »"] }] },
+  { titre: "Drosophile : la couleur du corps et des yeux (extrait)", fs: 31, pas: 44, blocs: [
+    { gras: 0, l: ["deux races pures de drosophiles P₃ et P₄ :", "P₃ à \"corps gris\" et \"yeux framboise\" ;", "P₄ à \"corps black\" et \"yeux rouges\"."] },
     { gras: 14, l: ["Croisement 3 : P₃ ♀ x ♂ P₄", "F’₁ : - ♀ corps gris et yeux rouges.", "- ♂ corps gris et yeux framboise."] },
-    { gras: 10, l: ["Remarque : le croisement réciproque donne une", "génération uniforme à \"corps gris\" et \"yeux rouges\""] },
-    { gras: 0, l: ["2. b. montrez que : le gène responsable de la couleur du", "corps et le gène responsable de la couleur des yeux sont", "indépendants."] }] },
-  { titre: "Drosophile : la couleur des yeux et la forme des ailes", sous: "SM-A 2024, session de rattrapage, exercice 2 (extrait)", fs: 31, pas: 46, blocs: [
-    { gras: 0, l: ["4. En vous aidant d’un échiquier de croisement, donnez", "les proportions des phénotypes attendus d’un croisement", "entre une femelle hybride, aux yeux rouges et aux ailes", "normales, et un mâle aux yeux framboise et aux ailes", "vestigiales."] },
-    { gras: 0, l: ["Utilisez les symboles :", "- (N) et (n) pour les allèles du gène responsable de la", "forme des ailes ;", "- (R) et (r) pour les allèles du gène responsable de la", "couleur des yeux."] }] },
+    { gras: 10, l: ["Remarque : le croisement réciproque donne une génération", "uniforme à \"corps gris\" et \"yeux rouges\""] },
+    { gras: 0, l: ["2. b. montrez que : le gène responsable de la couleur du corps et", "le gène responsable de la couleur des yeux sont indépendants."] }] },
+  { titre: "Drosophile : la couleur des yeux et la forme des ailes (extrait)", fs: 31, pas: 46, blocs: [
+    { gras: 0, l: ["4. En vous aidant d’un échiquier de croisement, donnez les", "proportions des phénotypes attendus d’un croisement entre une", "femelle hybride, aux yeux rouges et aux ailes normales, et un mâle", "aux yeux framboise et aux ailes vestigiales."] },
+    { gras: 0, l: ["Utilisez les symboles :", "- (N) et (n) pour les allèles du gène responsable de la forme", "des ailes ;", "- (R) et (r) pour les allèles du gène responsable de la couleur", "des yeux."] }] },
 ];
 const QUIZ = [
   { tag: "Rappel", l: ["♀ X^{R} X^{r}   ×   ♂ X^{R} Y", "R : yeux rouges · r : yeux blancs"], r: ["le père donne X^{R} à toutes ses filles"] },
@@ -113,9 +113,9 @@ const PARI1 = ["Tu avais parié sur un quart dans les deux sexes.", "Tu avais pa
 const STEPS = [
 /* ===== 0. les mouches de Morgan ===== */
 { cle: "mouche", beat: 0, scene: "echiquier", tag: "1910 · Morgan", set: EX({ cr: CROIX.mouche, fcnt: 1 }), sujet: "lire la dominance sur une F₁",
-  text: ["Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.", { t: "Que dit cette F₁ des deux allèles ?", fort: true }],
+  text: ["Dans un élevage de drosophiles, un mâle naît avec des yeux blancs. Thomas Morgan le croise avec ses sœurs, aux yeux rouges, et compte 1 237 mouches aux yeux rouges en F₁.", { t: "Que dit cette F₁ des deux allèles ?", fort: true }],
   pari: { label: "Réponds", ...VF([
-    ["Le rouge est dominant", true, "Oui : l’hybride porte les deux allèles, et c’est le rouge qui se voit."],
+    ["Le rouge est dominant", true, "Oui : un hybride porte les deux allèles, et c’est le rouge qui se voit."],
     ["Le blanc a disparu", false, "Tu as pris « caché » pour « disparu ». Un allèle récessif est présent chez l’hybride sans se voir.", "Que porte un hybride, s’il a reçu un allèle de chaque parent ?"],
     ["Le blanc est dominant", false, "Tu as inversé les deux. L’allèle dominant est celui qui se voit chez l’hybride.", "Quelle couleur voit-on chez les hybrides ?"]]) } },
 { cle: "pari-f2", beat: 0, scene: "echiquier", tag: "1910 · Morgan", set: EX({ cr: CROIX.f2 }), sujet: "la F₂ des mouches de Morgan",
@@ -153,30 +153,30 @@ const STEPS = [
     ["Tous", false, H("Tu as pris un caractère vu chez des mâles pour un caractère de tous les mâles. Celui qui reçoit X^{R} a les yeux rouges."), "Quels gamètes la mère donne-t-elle à ses fils ?"]]) } },
 { cle: "femelle-blanche", beat: 0, scene: "echiquier", tag: "1910 · Morgan", set: EX({ cr: CROIX.retour, G: GRI.retour, fill: 0 }), sujet: "une femelle aux yeux blancs",
   text: ["Morgan croise des femelles de la F₁ avec le mâle aux yeux blancs.", { t: "Parmi leurs filles, quelle part attend-on aux yeux blancs ?", fort: true }],
-  pari: { label: "Réponds", reveal: VERS_GRILLE(4), apres: { html: H("Les quatre classes existent. Une femelle peut avoir les yeux blancs : X^{r} X^{r}.") }, ...VF([
+  pari: { label: "Réponds", reveal: VERS_GRILLE(4), apres: { html: H("Les quatre classes existent ; Morgan compte un peu moins de blancs qu’attendu. Une femelle peut avoir les yeux blancs : X^{r} X^{r}.") }, ...VF([
     ["La moitié", true, H("Oui : chaque fille reçoit X^{r} de son père, et X^{R} ou X^{r} de sa mère.")],
     ["Aucune", false, H("Tu as cru les yeux blancs réservés aux mâles. Une femelle les a quand elle reçoit X^{r} de ses deux parents."), "Quel X le père aux yeux blancs donne-t-il à ses filles ?"],
-    ["Le quart", false, "Tu as compté sur toute la descendance, ou récité la F₂ de Mendel. La question porte sur les filles seulement.", "Combien de cases sont des filles ?"]]) } },
+    ["Le quart", false, "Tu as compté sur toute la descendance, ou récité la F₂ de Mendel. La question porte sur les filles seulement.", "Parmi les filles seulement, quels X la mère peut-elle donner ?"]]) } },
 
 /* ===== 1. le croisement inverse ===== */
 { cle: "pari-reciproque", beat: 1, scene: "echiquier", tag: "1910 · Morgan", set: EX({ cr: CROIX.duo }), sujet: "la F₁ du croisement inversé",
   text: ["Mets l’hypothèse à l’épreuve. On inverse le sexe des parents : une femelle aux yeux blancs, un mâle aux yeux rouges.", { t: "Quelle F₁ attends-tu ?", fort: true }],
-  pari: { label: "Ton pari", reveal: VU, apres: { html: "Morgan a prédit ce résultat, puis l’a observé. Deux croisements où l’on échange le sexe des parents sont dits [[croisements-reciproques|réciproques]]." }, ...BET([
+  pari: { label: "Ton pari", reveal: VU, apres: { html: "Morgan a observé ce résultat : il va dans le sens de l’hypothèse. Deux croisements où l’on échange le sexe des parents sont dits [[croisements-reciproques|réciproques]]." }, ...BET([
     ["Que des yeux rouges, comme la première F₁", H("C’est vrai pour un autosome. Ici chaque fils reçoit l’X de sa mère, X^{r} : il a les yeux blancs.")],
     ["Des filles aux yeux rouges, des fils aux yeux blancs", H("C’est ce que l’hypothèse prédit : chaque fils reçoit l’X de sa mère, X^{r}.")],
     ["Des filles aux yeux blancs, des fils aux yeux rouges", H("Tu as donné à chaque enfant l’X du parent de son sexe. Un fils tient son X de sa mère ; une fille reçoit aussi X^{R} de son père.")]]) } },
 { cle: "signature", beat: 1, scene: "echiquier", set: EX({ cr: CROIX.sign }), sujet: "reconnaître un gène lié au sexe",
   text: ["Un autre gène, chez un rongeur : pelage gris ou blanc (cas construit). Les deux croisements réciproques donnent la même F₁, grise.", { t: "Où est ce gène ?", fort: true }],
-  pari: { label: "Réponds", apres: { html: `<ul class="hs-regle"><li>Réciproques identiques : autosome.</li><li>Réciproques différentes : gène [[lie-au-sexe|lié au sexe]].</li><li>Des femelles montrent aussi le caractère : ce n’est pas le Y, c’est l’X.</li></ul>` }, ...VF([
+  pari: { label: "Réponds", apres: { html: `<ul class="hs-regle"><li>Réciproques identiques : autosome.</li><li>Réciproques différentes : gène [[lie-au-sexe|lié au sexe]].</li><li>Chez la mouche, des femelles ont aussi les yeux blancs : ce n’est pas le Y, c’est l’X.</li></ul>` }, ...VF([
     ["Sur un autosome", true, "Oui : échanger le sexe des parents ne change rien, le sexe n’intervient pas."],
     ["Sur le chromosome X", false, "Tu as étendu le cas de la mouche. Avec un gène de l’X, l’un des deux croisements donnerait des fils différents des filles.", "Avec la mouche, les deux F₁ étaient-elles identiques ?"],
     ["Sur le chromosome Y", false, "Un gène du Y passe du père à ses fils seulement. Échanger les parents aurait changé les fils.", "Que donnerait un père gris à ses fils, puis un père blanc aux siens ?"]]) } },
 { cle: "copie-x", beat: 1, scene: "echiquier", set: EX({ cr: CROIX.copie, fcnt: 1 }), ctl: "lignes", sujet: "ouvrir la copie sur le mode de transmission",
   text: ["Rédige l’interprétation du croisement ♀ yeux blancs × ♂ yeux rouges, de lignées pures.", { t: "Quelle phrase ouvre ta copie ?", fort: true }],
   deriv: [lig("Phénotypes", "♀ [r] × ♂ [R]"), lig("F₁", "♀ [R], ♂ [r]")],
-  pari: { label: "Réponds", apres: { html: `La suite de la copie (forme indicative, calquée sur un corrigé du bac) :${copie(["<b>Génotypes</b> : ♀ X^{r} X^{r} × ♂ X^{R} Y", "<b>Gamètes</b> : 1 X^{r} × ½ X^{R} ; ½ Y", `<b>Résultats</b> : ${CR.inverse.map((c) => `${part(c.p)} ${c.sexe === "F" ? "♀" : "♂"} ${c.geno} ${c.phe}`).join(" ; ")}`])}Mode de transmission et sa raison, dominance, génotypes, gamètes, échiquier, résultats par sexe.` }, ...VF([
+  pari: { label: "Réponds", apres: { html: `La suite de la copie (forme indicative, calquée sur un corrigé du bac) :${copie(["<b>Dominance</b> : les femelles de F₁ ont reçu R et r, et sont [R] : R domine r", "<b>Génotypes</b> : ♀ X^{r} X^{r} × ♂ X^{R} Y", "<b>Gamètes</b> : 1 X^{r} × ½ X^{R} ; ½ Y", `<b>Résultats</b> : ${CR.inverse.map((c) => `${part(c.p)} ${c.sexe === "F" ? "♀" : "♂"} ${c.geno} ${c.phe}`).join(" ; ")}`])}Dans l’ordre, écris : le mode de transmission et sa raison, la dominance, les génotypes, les gamètes, l’échiquier, puis les résultats par sexe.` }, ...VF([
     ["F₁ séparée selon le sexe : gène lié au sexe", true, "Oui : les parents sont purs, et chaque phénotype va avec un sexe."],
-    ["F₁ à deux phénotypes : un parent est hybride", false, "Tu as pris deux phénotypes pour le signe d’un hybride. Un parent hybride donnerait les deux phénotypes dans chaque sexe ; ici, chaque sexe n’en a qu’un.", "Dans la F₁, trouve-t-on des mâles aux yeux rouges ?"],
+    ["F₁ à deux phénotypes : un parent est hybride", false, "Tu as pris deux phénotypes pour le signe d’un hybride. Les parents sont ici de lignée pure, et chaque phénotype va avec un seul sexe.", "Dans la F₁, trouve-t-on des mâles aux yeux rouges ?"],
     ["Des mâles aux yeux blancs : gène porté par Y", false, "Tu as confondu « vu chez des mâles » et « porté par le Y ». Leur père a les yeux rouges, et c’est lui qui donne le Y.", "De quelle couleur sont les yeux de celui qui a donné le Y ?"]]) } },
 
 /* ===== 2. pause ===== */
@@ -197,7 +197,7 @@ const STEPS = [
 { cle: "rouan-lire", beat: 3, scene: "echiquier", set: EX({ cr: CROIX.veaux, fcnt: 1, gros: 1 }), sujet: "ce que dit un pelage rouan",
   text: ["Sur un veau rouan, chaque poil est rouge ou blanc.", { t: "Que dit ce pelage des deux allèles ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "C’est la <b>codominance</b>." }, ...VF([
-    ["Aucun des deux ne masque l’autre", true, "Oui : l’hybride montre les deux caractères à la fois."],
+    ["Aucun des deux ne masque l’autre", true, "Oui : un hybride montre ici les deux caractères à la fois."],
     ["Le rouge domine, mais il est affaibli", false, "Tu as cherché un allèle dominant à tout prix. Un allèle dominant masquerait l’autre : on ne verrait aucun poil blanc.", "Si le rouge dominait, verrais-tu des poils blancs ?"],
     ["Les deux couleurs se sont mélangées", false, "Tu as imaginé une teinte moyenne. Chaque poil garde sa couleur : les deux allèles s’expriment, ils ne fusionnent pas.", "Y a-t-il des poils d’une couleur entre rouge et blanc ?"]]) } },
 { cle: "ecrire-codo", beat: 3, scene: "echiquier", set: EX({ cr: CROIX.veaux, fcnt: 1 }), sujet: "écrire deux allèles codominants",
@@ -208,7 +208,7 @@ const STEPS = [
     ["RB", false, "Tu as écrit un phénotype sans crochets. Le génotype montre deux chromosomes : une double barre sépare les allèles.", "Comment sépare-t-on les deux allèles d’un génotype ?"]]) } },
 { cle: "pari-f2-rouan", beat: 3, scene: "echiquier", set: EX({ cr: CROIX.veaux2, G: GRI.rouans, fill: 0 }), sujet: "les veaux de deux rouans",
   text: ["On croise un taureau rouan et une vache rouanne.", { t: "Quels veaux attends-tu ?", fort: true }],
-  pari: { label: "Ton pari", reveal: VERS_GRILLE(4), apres: { html: "Chaque robe désigne un seul génotype : pas besoin de croisement-test." }, ...BET([
+  pari: { label: "Ton pari", reveal: VERS_GRILLE(4), apres: { html: "Chaque robe désigne un seul génotype : pas besoin de croisement-test. Avec un parent pur, un rouan donnerait deux robes, moitié-moitié." }, ...BET([
     ["Que des rouans, comme leurs parents", "Tu as pris les rouans pour une lignée pure. Un rouan est R//B : la moitié de ses gamètes porte R, l’autre B."],
     ["Trois quarts d’une robe, un quart d’une autre", "C’est le 3 pour 1 de la dominance. Sans allèle masqué, R//R et R//B n’ont pas la même robe : il y a trois classes."],
     ["Des rouges, des rouans et des blancs", "C’est ce que donne l’échiquier : un quart, une moitié, un quart."]]) } },
@@ -229,10 +229,10 @@ const STEPS = [
 
 /* ===== 5. au bac : un exemple (SVT 2026 N, exercice 3) ===== */
 { cle: "bac-geste", beat: 5, scene: "bac", tag: TAG26, set: { ex: 0, z: -1 }, sujet: "par où commencer",
-  text: ["Lis les deux croisements.", { t: "Quel est ton premier geste ?", fort: true }],
+  text: ["Lis les deux croisements. La question 1 demande le mode de transmission des deux caractères.", { t: "Quel est ton premier geste ?", fort: true }],
   pari: { label: "Réponds", apres: { html: "Les deux exemples viennent des filières SVT et SM-A. Nous n’avons trouvé aucun sujet de PC sur ces cas ; la capacité est la même." }, ...VF([
     ["Comparer F₁ et F’₁, sexe par sexe, pour chaque caractère", true, "Oui : la question 1 demande le mode de transmission, et il se lit dans cette comparaison."],
-    ["Dresser tout de suite l’échiquier de chaque croisement", false, "Tu as calculé avant de lire. L’échiquier demande de savoir où sont les gènes : c’est la question 2.", "Peux-tu écrire un génotype sans savoir quel chromosome porte le gène ?"],
+    ["Dresser l’échiquier de chaque croisement, avec les gamètes", false, "Tu as calculé avant de lire. L’échiquier demande de savoir où sont les gènes : c’est la question 2.", "Peux-tu écrire un génotype sans savoir quel chromosome porte le gène ?"],
     ["Chercher un rapport 9:3:3:1 dans la descendance", false, "Tu as récité une F₂. Les parents sont ici de lignée pure et l’énoncé ne donne aucun effectif.", "Quelle génération l’énoncé décrit-il ?"]]) } },
 { cle: "bac-couleur", beat: 5, scene: "bac", tag: TAG26, set: { ex: 0, z: -1 }, sujet: "le mode de transmission de la couleur",
   text: ["Question 1, premier caractère : la couleur du pelage.", { t: "Que concluent les deux croisements ?", fort: true }],
@@ -249,7 +249,7 @@ const STEPS = [
 { cle: "bac-indep", beat: 5, scene: "bac", tag: TAG26, set: { ex: 0, z: -1 }, sujet: "justifier l’indépendance des deux gènes",
   text: ["Fin de la question 1 : « montrez que les deux gènes sont indépendants ».", { t: "Quel argument écris-tu ?", fort: true }],
   pari: { label: "Réponds", apres: { html: cite(["Le gène de la couleur est porté par un chromosome sexuel (X) et le gène de la longueur des poils est porté par un autosome.", "Les deux gènes sont portés par des chromosomes différents, donc les deux gènes sont indépendants."], "0,5 pt") }, ...VF([
-    ["Ils sont portés par deux chromosomes différents", true, "Oui : l’un est sur l’X, l’autre sur un autosome."],
+    ["Ils sont portés par deux chromosomes différents", true, "Oui : le premier est sur l’X, le second sur un autosome."],
     ["Les deux caractères n’ont aucun rapport", false, "Tu as confondu les caractères et les gènes. Deux caractères sans rapport peuvent dépendre de deux gènes d’un même chromosome.", "Où se trouve chacun des deux gènes ?"],
     ["La F₁ montre deux phénotypes à parts égales", false, "Tu as pris une égalité pour une preuve. Ces deux phénotypes séparent les mâles des femelles, ils ne disent rien des deux gènes ensemble.", "À quoi correspondent ces deux moitiés ?"]]) } },
 { cle: "bac-2a", beat: 5, scene: "bac", tag: TAG26, set: { ex: 0, z: 0 }, ctl: "lignes", sujet: "les gamètes d’un gène de l’X et d’un gène d’autosome",
@@ -281,7 +281,7 @@ const STEPS = [
     ["Deux types, à parts égales", false, "Tu as lié les deux gènes. L’X et l’autosome se séparent chacun de leur côté.", H("Avec X^{R}, le gamète reçoit-il toujours N ?")],
     ["Quatre types, à parts inégales", false, "Tu as pensé à des gènes liés et à un crossing-over. Ces deux gènes sont sur deux chromosomes différents.", "Ces deux gènes sont-ils sur le même chromosome ?"]]) } },
 { cle: "bac2-fin", beat: 6, scene: "echiquier", tag: TAG24, set: EX({ crx: 0, grille: 1, G: GRI.sma, fill: 0 }), sujet: "une part sur huit cases",
-  text: [H("Remplis l’échiquier avec le mâle X^{r} Y ; n//n."), { t: "Quelle part de la descendance est une femelle [r ; n] ?", fort: true }],
+  text: [H("Sur ta feuille, remplis l’échiquier avec le mâle X^{r} Y ; n//n."), { t: "Quelle part de la descendance est une femelle [r ; n] ?", fort: true }],
   pari: { label: "Réponds", fixe: true, reveal: [{ p: { fill: 8 }, d: 2600 }, { p: { cls: "F[r ; n]" }, d: 300 }], apres: { html: `${cite(["¼ [ R; N]; ¼ [R; n]; ¼ [ r ; N]; ¼ [r ; n]"], "échiquier 0,25 pt, proportions 0,25 pt")}` }, ...VF([
     ["Aucune", false, H("Tu as cru le caractère récessif de l’X réservé aux mâles. Le père donne X^{r} à ses filles, la mère peut le donner aussi."), "Quel X le père donne-t-il à ses filles ?"],
     [part(CR.sma[7].p), true, "Oui : ¼ × ½. Une case sur huit."],
@@ -289,19 +289,19 @@ const STEPS = [
 
 /* ===== 7. bilan ===== */
 { cle: "q1", beat: 7, scene: "quiz", tag: "Cas construit", set: { qi: 1, rv: 0 }, sujet: "le génotype d’un père",
-  text: ["Chez un animal à gonosomes XX et XY, une femelle [d] et un mâle [D] ont des filles toutes [D] et des fils tous [d].", { t: "Quel est le génotype du père ?", fort: true }],
+  text: ["Chez un animal à gonosomes XX et XY, on suit un gène absent du Y. Une femelle [d] et un mâle [D] ont des filles toutes [D] et des fils tous [d].", { t: "Quel est le génotype du père ?", fort: true }],
   verifie: { reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
     [H("X^{D} Y"), true, H("Oui : il donne X^{D} à ses filles et Y à ses fils.")],
     ["D//d", false, "Tu as vu deux phénotypes et conclu à un hybride. Un père D//d donnerait des filles [d] et des fils [D] aussi.", "Avec un père D//d, toutes les filles seraient-elles [D] ?"],
-    [H("X^{D} Y^{d}"), false, "Tu as mis un allèle sur le Y. Les fils sont [d] par l’X de leur mère.", "D’où vient l’allèle d des fils ?"]]) } },
+    [H("X^{D} Y^{d}"), false, "Tu as mis un allèle sur le Y, où ce gène est absent. Les fils sont [d] par l’X de leur mère.", "Que dit l’énoncé du chromosome Y ?"]]) } },
 { cle: "q2", beat: 7, scene: "quiz", tag: "Cas construits", set: { qi: 2, rv: 0 }, sujet: "lire un rapport d’effectifs",
-  text: ["Trois croisements entre deux parents de même phénotype. A : 228 et 72. B : 76, 149 et 75. C : 202 et 98.", { t: "Quel cas pour chacun ?", fort: true }],
+  text: ["Trois croisements entre deux parents de même phénotype. A : 228 et 72. B : 76, 149 et 75. C : 202 et 98.", { t: "Quel type de transmission pour A, B et C ?", fort: true }],
   verifie: { reveal: [{ p: { rv: 1 }, d: 1200 }], ...VF([
     ["A dominance, B codominance, C gène létal", true, "Oui : 3 pour 1, puis 1:2:1, puis 2 pour 1."],
     ["A gène létal, B codominance, C dominance", false, "Tu as échangé 3 pour 1 et 2 pour 1. Calcule le rapport : 228 ÷ 72 est proche de 3.", "Divise le grand effectif par le petit, pour A puis pour C."],
-    ["A dominance, B gène létal, C codominance", false, "Trois classes demandent trois phénotypes : aucun allèle n’est masqué. Un gène létal retire une classe.", "Un gène létal ajoute-t-il une classe, ou en retire-t-il une ?"]]) } },
+    ["A dominance, B gène létal, C codominance", false, "Trois classes demandent trois phénotypes : aucun allèle n’est masqué. Un gène létal retire une case de l’échiquier : 3 pour 1 devient 2 pour 1.", "Un gène létal peut-il faire apparaître une troisième classe ?"]]) } },
 { cle: "q3", beat: 7, scene: "quiz", tag: "Exercice type · Partie I", set: { qi: 3, rv: 0 }, sujet: "vrai ou faux, quatre propositions",
-  text: ["1. Un mâle XY reçoit son X de sa mère. 2. Deux croisements réciproques donnent toujours la même F₁. 3. Un hybride montre toujours un caractère intermédiaire. 4. Un mâle XY porte un seul allèle d’un gène de l’X absent du Y.", { t: "Quelle série est juste ?", fort: true }],
+  text: ["1. Un mâle XY reçoit son X de sa mère.<br>2. Deux croisements réciproques donnent toujours la même F₁.<br>3. Un hybride montre toujours un caractère intermédiaire.<br>4. Un mâle XY porte un seul allèle d’un gène de l’X absent du Y.", { t: "Quelle série est juste ?", fort: true }],
   verifie: { reveal: [{ p: { rv: 1 }, d: 900 }], ...VF([
     ["(1, V) (2, F) (3, F) (4, V)", true, "Oui : 2 est faux pour un gène lié au sexe, 3 est faux quand un allèle domine."],
     ["(1, V) (2, V) (3, F) (4, V)", false, "Tu as gardé la règle des autosomes. Rappelle-toi les deux F₁ de Morgan.", "Les deux F₁ de Morgan étaient-elles identiques ?"],
@@ -309,6 +309,10 @@ const STEPS = [
 { cle: "fin", beat: 7, scene: "end", set: { n: 0 }, seq: [{ p: { n: 5 }, d: 3600, w: 300 }],
   text: [H("L’énigme est résolue : une femelle de la F₂ reçoit X^{R} de son père, un mâle n’a que l’X de sa mère."), "En 1911, Morgan écrit que ce facteur est porté par le chromosome X."], html: () => finHTML() },
 ];
+
+// une étape pose son état d'un coup (`d: 1`) : en glissant depuis l'étape d'avant, l'échiquier rempli ou « 3 pour 1 »
+// se lisait un tiers de seconde avant la question. Le mouvement vient des `reveal`, de `seq` et des cases à remplir.
+STEPS.forEach((s) => { s.d = 1; });
 
 /* ---------- les parties ---------- */
 const BEATS = [
@@ -331,13 +335,13 @@ const mots = {
 
 /* ---------- la fin : une ligne de résultat, les paris, les exercices, le détail replié ---------- */
 function finHTML() {
-  // [étape jugée, si tu hésites sur…, l'étape à revoir, l'exercice]
+  // [étape jugée, l'acquis, l'étape à revoir, l'exercice]
   const P = [
-    ["v-f2", "compter par sexe", "l’échiquier de la F₂ de Morgan", "« La F₂ d’un gène de l’X »"],
-    ["signature", "les croisements réciproques", "le rongeur gris ou blanc", "« Le croisement réciproque » et « X ou autosome »"],
-    ["copie-x", "des parents purs ou hybrides", "la phrase qui ouvre la copie", "« X ou autosome »"],
-    ["ecrire-codo", "la codominance", "les veaux de deux rouans", "« Deux hybrides codominants » et « Quel rapport, quel croisement ? »"],
-    ["mele-x", "des allèles codominants de l’X", "le cas construit E et F", "« Codominance sur l’X »"],
+    ["v-f2", "compter par sexe", "l’échiquier de la F₂ de Morgan", "« La F₂ d’un gène de l’X »", "à compter par sexe"],
+    ["signature", "les croisements réciproques", "le rongeur gris ou blanc", "« Le croisement réciproque » et « X ou autosome »", "sur les croisements réciproques"],
+    ["copie-x", "des parents purs ou hybrides", "la phrase qui ouvre la copie", "« X ou autosome »", "entre parents purs et parent hybride"],
+    ["ecrire-codo", "la codominance", "les veaux de deux rouans", "« Deux hybrides codominants » et « Quel rapport, quel croisement ? »", "sur la codominance"],
+    ["mele-x", "des allèles codominants de l’X", "le cas construit E et F", "« Codominance sur l’X »", "sur la codominance d’un gène de l’X"],
   ];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
@@ -348,7 +352,7 @@ function finHTML() {
   if (r("pari-rouan") != null) paris.push(r("pari-rouan") === 2 ? "tu avais vu des veaux différents de leurs parents" : "les veaux rouans t’ont surpris");
   if (r("pari-f2-rouan") != null) paris.push(r("pari-f2-rouan") === 2 ? "tu avais vu les trois robes" : "les trois robes t’ont surpris");
   const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
-  const revoir = P.map(([, q, etape, ex]) => `<li>Si tu hésites sur ${q} : revois ${etape}, puis fais ${ex}.</li>`).join("");
+  const revoir = P.map(([, , etape, ex, q]) => `<li>Si tu hésites ${q} : revois ${etape}, puis fais ${ex}.</li>`).join("");
   return ty(`<p class="hs-res">${ligne}</p><a class="lien-exos" href="/pilote/heredite-sexe/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`
     + `<div class="next"><div class="pari-k">Si tu hésites</div><ol>${revoir}</ol></div>`

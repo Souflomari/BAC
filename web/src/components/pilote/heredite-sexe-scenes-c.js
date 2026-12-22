@@ -21,9 +21,9 @@ export function scenesC(ctx, O, BAC, QUIZ, FIN) {
   scene("bac", {
     p: { ex: 0, z: -1 },
     build(g) {
-      this.ti = titre(g, "", "");
+      this.ti = titre(g, "", ""); this.ti.T.setAttribute("y", 84);   // sous l'étiquette de la session, même sur un petit téléphone
       this.pg = BAC.map((B) => {
-        const gg = E("g", {}, g); let y = 142; const zones = [];
+        const gg = E("g", {}, g); let y = 134; const zones = [];
         B.blocs.forEach((b) => {
           const y0 = y - 32, r = E("rect", { x: 24, y: y0, width: 952, height: b.l.length * B.pas + 8, rx: 8, class: "reg f-a" }, gg);
           b.l.forEach((t, i) => { const el = fx(gg, 40, y, t, "t-lab s-ink", "start", B.fs); if (i === 0 && b.gras) gras(el, b.gras); y += B.pas; });
@@ -34,7 +34,7 @@ export function scenesC(ctx, O, BAC, QUIZ, FIN) {
     },
     render() {
       const k = Math.round(this.p.ex);
-      this.ti.set(BAC[k].titre, BAC[k].sous);
+      this.ti.set(BAC[k].titre, "");
       this.pg.forEach((q, i) => { show(q.gg, i === k ? 1 : 0); q.zones.forEach((r, j) => show(r, j === Math.round(this.p.z) ? 1 : 0)); });
     },
   });

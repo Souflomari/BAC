@@ -27,7 +27,7 @@ const X = (...a) => enHTML(a.map((t) => (t === "Y" ? "Y" : `X^{${t}}`)).join(" "
 const ANIMAL = "Chez un animal à gonosomes XX et XY (cas construit)";
 /** « [E] » ou « ½ [E], ½ [EF] » */
 const dit = (parts) => { const k = Object.keys(parts).sort((a, b) => a.length - b.length || (a < b ? -1 : 1)); return k.length === 1 ? k[0] : k.map((x) => `${part(parts[x])} ${x}`).join(", "); };
-const sexes = (F, M) => `♀ ${dit(F)} ; ♂ ${dit(M)}`;
+const sexes = (F, M) => `♀ ${dit(F)} ; ♂ ${dit(M)}`;
 const un = (k) => ({ [k]: 1 });
 const PERE = "Un père donne son Y à ses fils et son X à ses filles.";
 
@@ -41,7 +41,7 @@ export const EXERCICES = [
     titre: "Le croisement réciproque",
     niveau: 1,
     capacites: CAP(1),
-    erreurs: ["les croisements réciproques donnent toujours la même F1", "le X pris au parent de son sexe", "toute la F1 comme un seul parent"],
+    erreurs: ["les croisements réciproques donnent toujours la même F1", "le X pris au parent de son sexe", "la première F1 retournée sans refaire les gamètes", "toute la F1 comme un seul parent"],
     gen(h) {
       const l = h.pick(LETTRES), [D, d] = l, g = { x: gene(l) }, A = h.r() < 0.5;
       const pure = (f, m) => croiser({ x: [f, f] }, { x: [m, "Y"] }, g);
@@ -49,15 +49,15 @@ export const EXERCICES = [
       const pheF = A ? D : d, pheM = A ? d : D;
       const bonne = sexes(rep.F, rep.M);
       return {
-        enonce: `<p>${ANIMAL}, un gène porté par X a deux allèles : ${D} domine ${d}. Tous les parents sont de lignée pure.</p><p>Croisement 1 : ♀ [${pheF}] × ♂ [${pheM}]. F₁ : ${sexes(donne.F, donne.M)}.</p><p>Croisement 2, le réciproque : ♀ [${pheM}] × ♂ [${pheF}].</p>`,
+        enonce: `<p>${ANIMAL}, un gène porté par X a deux allèles : ${D} domine ${d}. Tous les parents sont de lignée pure.</p><p>Croisement 1 : ♀ [${pheF}] × ♂ [${pheM}]. F₁ : ${sexes(donne.F, donne.M)}.</p><p>Croisement 2, le réciproque : ♀ [${pheM}] × ♂ [${pheF}].</p>`,
         questions: [{ type: "qcm", q: "Quelle est la F₁ du croisement 2 ?", options: h.melange([
           opt(bonne, true),
-          opt(sexes(donne.F, donne.M), false, "Tu as recopié la première F₁ : c’est la règle d’un autosome. Pour un gène de l’X, échanger le sexe des parents change la F₁.", "les croisements réciproques donnent toujours la même F1"),
-          opt(sexes(un(`[${d}]`), un(`[${D}]`)), false, A ? "Tu as donné à chaque enfant l’X du parent de son sexe. Un fils tient son X de sa mère ; une fille reçoit un X de chaque parent." : `Tu as retourné la première F₁ sans refaire les gamètes. Ici la mère est ${X(D, D)} : elle donne ${X(D)} à tous ses enfants.`, "le X pris au parent de son sexe"),
+          opt(sexes(donne.F, donne.M), false, `Tu as recopié la première F₁ : c’est la règle d’un autosome. Pour un gène de l’X, on refait les gamètes : ici, chaque fils reçoit ${X(A ? d : D)} de sa mère.`, "les croisements réciproques donnent toujours la même F1"),
+          opt(sexes(un(`[${d}]`), un(`[${D}]`)), false, A ? "Tu as donné à chaque enfant l’X du parent de son sexe. Un fils tient son X de sa mère ; une fille reçoit un X de chaque parent." : `Tu as retourné la première F₁ sans refaire les gamètes. Ici la mère est ${X(D, D)} : elle donne ${X(D)} à tous ses enfants.`, A ? "le X pris au parent de son sexe" : "la première F1 retournée sans refaire les gamètes"),
           opt(sexes(un(`[${d}]`), un(`[${d}]`)), false, `Tu as donné à toute la F₁ le phénotype ${A ? "de la mère" : "du père"}. ${A ? `Les filles reçoivent aussi ${X(D)} de leur père` : `La mère donne ${X(D)} à tous ses enfants`}, et ${D} domine.`, "toute la F1 comme un seul parent"),
         ]) }],
         correction: [
-          { t: `Génotypes du croisement 2 : ♀ ${A ? X(d, d) : X(D, D)} × ♂ ${A ? X(D, "Y") : X(d, "Y")}.` },
+          { t: `Génotypes du croisement 2 : ♀ ${A ? X(d, d) : X(D, D)} × ♂ ${A ? X(D, "Y") : X(d, "Y")}.` },
           { t: `Les filles sont ${X(D, d)}, donc [${D}] ; les fils sont ${A ? X(d, "Y") : X(D, "Y")}, donc ${dit(rep.M)}.`, r: "Un fils n’a que l’X de sa mère." },
           { t: `F₁ du croisement 2 : ${bonne}. Les deux F₁ diffèrent : c’est le signe d’un gène lié au sexe.` },
         ],
@@ -71,7 +71,7 @@ export const EXERCICES = [
     titre: "La F₂ d’un gène de l’X",
     niveau: 2,
     capacites: CAP(1),
-    erreurs: ["part prise sur toute la descendance", "un gène de l’X traité comme un autosome", "le résultat des mâles donné aux femelles", "un caractère récessif de l’X réservé aux mâles", "la moitié des gamètes de la mère oubliée"],
+    erreurs: ["part prise sur toute la descendance", "un gène de l’X traité comme un autosome", "le résultat des mâles donné aux femelles", "un caractère récessif de l’X réservé aux mâles", "la moitié des gamètes de la mère oubliée", "le X du père donné au fils", "l’allèle dominant du père oublié"],
     gen(h) {
       const l = h.pick(LETTRES), [D, d] = l, g = { x: gene(l) };
       const cas = h.pick(["AM", "AF", "AF", "BF", "BM", "BT"]), A = cas[0] === "A", qui = cas[1];
@@ -80,27 +80,28 @@ export const EXERCICES = [
       const p = (qui === "F" ? P.F : qui === "M" ? P.M : T)[`[${d}]`] || 0;
       const nom = qui === "F" ? "les femelles" : qui === "M" ? "les mâles" : "tous les descendants", tous = qui === "F" ? "toutes" : "tous", aucun = qui === "F" ? "aucune" : "aucun";
       const mat = `La mère de F₁ est ${X(D, d)} : la moitié de ses gamètes porte ${D}, l’autre ${d}.`;
+      const surToute = opt("¼", false, "Tu as compté sur toute la descendance, ou raisonné comme pour un autosome. La question porte sur les mâles seulement : deux cases de l’échiquier.", "part prise sur toute la descendance");
       let options;
       if (cas === "AM") options = [opt("½", true),
-        opt("¼", false, "Tu as compté sur toute la descendance. La question porte sur les mâles seulement : deux cases de l’échiquier.", "part prise sur toute la descendance"),
+        surToute,
         opt(tous, false, `Tu as pris un caractère vu chez des mâles pour celui de tous les mâles. ${mat}`, "la moitié des gamètes de la mère oubliée"),
-        opt(aucun, false, `Tu as donné aux fils l’X de leur père. ${PERE}`, "la moitié des gamètes de la mère oubliée")];
+        opt(aucun, false, `Tu as donné aux fils l’X de leur père. ${PERE}`, "le X du père donné au fils")];
       else if (cas === "AF") options = [opt(aucun, true),
         opt("¼", false, `Tu as raisonné comme pour un autosome. Une fille reçoit toujours l’X de son père, ici ${X(D)}.`, "un gène de l’X traité comme un autosome"),
         opt("½", false, `Tu as donné aux femelles le résultat des mâles. Une fille a aussi ${X(D)}, reçu de son père.`, "le résultat des mâles donné aux femelles"),
-        opt(tous, false, `Tu as oublié l’X du père. Il donne ${X(D)} à toutes ses filles, et ${D} domine.`, "la moitié des gamètes de la mère oubliée")];
+        opt(tous, false, `Tu as donné [${d}] à toutes les femelles. Chacune reçoit ${X(D)} de son père, et ${D} domine.`, "l’allèle dominant du père oublié")];
       else options = [opt("½", true),
-        opt("¼", false, `Tu as récité la F₂ de Mendel, valable pour un autosome. Ici le mâle de F₁ est ${X(d, "Y")} : ses gamètes ne portent jamais ${D}.`, "un gène de l’X traité comme un autosome"),
-        opt(aucun, false, qui === "M" ? `Tu as oublié l’allèle ${d} de la mère. ${mat}` : `Tu as cru le caractère [${d}] réservé aux mâles. Une fille est [${d}] quand elle reçoit ${X(d)} de ses deux parents.`, qui === "M" ? "la moitié des gamètes de la mère oubliée" : "un caractère récessif de l’X réservé aux mâles"),
+        qui === "M" ? surToute : opt("¼", false, `Tu as récité la F₂ de Mendel, valable pour un autosome. Ici le mâle de F₁ est ${X(d, "Y")} : ses gamètes ne portent jamais ${D}.`, "un gène de l’X traité comme un autosome"),
+        opt(aucun, false, qui !== "F" ? `Tu as oublié l’allèle ${d} de la mère. ${mat}` : `Tu as cru le caractère [${d}] réservé aux mâles. Une fille est [${d}] quand elle reçoit ${X(d)} de ses deux parents.`, qui !== "F" ? "la moitié des gamètes de la mère oubliée" : "un caractère récessif de l’X réservé aux mâles"),
         opt(tous, false, `Tu n’as gardé que l’allèle ${d}. ${mat}`, "la moitié des gamètes de la mère oubliée")];
       if (part(p) !== (cas === "AF" ? "0" : "½")) throw new Error("f2-x : la réponse calculée ne suit pas");
       return {
-        enonce: `<p>${ANIMAL}, un gène porté par X a deux allèles : ${D} domine ${d}. On croise une ♀ [${A ? D : d}] et un ♂ [${A ? d : D}], de lignées pures, puis les individus de F₁ entre eux.</p>`,
+        enonce: `<p>${ANIMAL}, un gène porté par X a deux allèles : ${D} domine ${d}. On croise une ♀ [${A ? D : d}] et un ♂ [${A ? d : D}], de lignées pures, puis les individus de F₁ entre eux.</p>`,
         questions: [{ type: "qcm", q: `En F₂, quelle part attend-on de [${d}] parmi ${nom} ?`, options: h.melange(options) }],
         correction: [
-          { t: `Parents : ♀ ${A ? X(D, D) : X(d, d)} × ♂ ${A ? X(d, "Y") : X(D, "Y")}. F₁ : ♀ ${X(D, d)} et ♂ ${X(...pere)}.` },
-          { t: `Gamètes de F₁ : ♀ ½ ${X(D)} et ½ ${X(d)} ; ♂ ½ ${X(pere[0])} et ½ Y.` },
-          { t: `F₂, sexe par sexe : ♀ ${dit(P.F)} ; ♂ ${dit(P.M)}.`, r: "Un pourcentage se lit toujours avec son total : les femelles, les mâles, ou tous." },
+          { t: `Parents : ♀ ${A ? X(D, D) : X(d, d)} × ♂ ${A ? X(d, "Y") : X(D, "Y")}. F₁ : ♀ ${X(D, d)} et ♂ ${X(...pere)}.` },
+          { t: `Gamètes de F₁ : ♀ ½ ${X(D)} et ½ ${X(d)} ; ♂ ½ ${X(pere[0])} et ½ Y.` },
+          { t: `F₂, sexe par sexe : ♀ ${dit(P.F)} ; ♂ ${dit(P.M)}.`, r: "Un pourcentage se lit toujours avec son total : les femelles, les mâles, ou tous." },
           { t: `Parmi ${nom}, la part de [${d}] est ${part(p)}.` },
         ],
       };
@@ -117,7 +118,7 @@ export const EXERCICES = [
     gen(h) {
       const l = h.pick(LETTRES), [D, d] = l, surX = h.r() < 0.5, ordre = h.r() < 0.5;
       const F = (f, m) => (surX ? parSexe(croiser({ x: [f, f] }, { x: [m, "Y"] }, { x: gene(l) })) : { F: un(`[${D}]`), M: un(`[${D}]`) });
-      const c = [[D, d], [d, D]].map(([f, m]) => `♀ [${f}] × ♂ [${m}] ; F₁ : ${sexes(F(f, m).F, F(f, m).M)}`);
+      const c = [[D, d], [d, D]].map(([f, m]) => `♀ [${f}] × ♂ [${m}] ; F₁ : ${sexes(F(f, m).F, F(f, m).M)}`);
       if (ordre) c.reverse();
       const options = surX ? [
         opt("X : les deux F₁ sont différentes", true),
@@ -157,12 +158,12 @@ export const EXERCICES = [
       const hyb = h.r() < 0.5, pur = h.pick([a, b]), cl = hyb ? `[${a}${b}]` : `[${pur}]`, rep = T[cl] * N;
       const tiers = { v: N / 3, fb: "Tu as partagé en trois classes égales. L’échiquier a quatre cases, et l’hybride en occupe deux.", erreur: "trois classes supposées égales" };
       const pieges = hyb ? [
-        { v: N, fb: `Tu as pris les hybrides pour une lignée pure. Chaque parent ${a}//${b} donne deux types de gamètes.`, erreur: "l’hybride pris pour une lignée pure" },
+        { v: N, fb: `Tu as pris les hybrides pour une lignée pure. Chaque parent hybride donne deux types de gamètes.`, erreur: "l’hybride pris pour une lignée pure" },
         { v: (3 * N) / 4, fb: "Tu as appliqué le 3 pour 1 de la dominance. Sans allèle masqué, l’hybride a son propre phénotype.", erreur: "3 pour 1 appliqué à la codominance" }, tiers,
-        { v: N / 4, fb: `Tu as compté une lignée pure. Deux cases sur quatre sont ${a}//${b}.`, erreur: "l’hybride et la lignée pure échangés" },
+        { v: N / 4, fb: `Tu as compté une lignée pure. Deux cases sur quatre sont hybrides.`, erreur: "l’hybride et la lignée pure échangés" },
       ] : [
         { v: (3 * N) / 4, fb: "Tu as appliqué le 3 pour 1 de la dominance. Sans allèle masqué, l’hybride a son propre phénotype.", erreur: "3 pour 1 appliqué à la codominance" }, tiers,
-        { v: N / 2, fb: `Tu as compté les hybrides. Une seule case sur quatre est ${pur}//${pur}.`, erreur: "l’hybride et la lignée pure échangés" },
+        { v: N / 2, fb: `Tu as compté les hybrides. Une seule case sur quatre reçoit ${pur} des deux parents.`, erreur: "l’hybride et la lignée pure échangés" },
       ];
       return {
         enonce: `<p>${ANIMAL}, un gène porté par un autosome a deux allèles codominants, ${a} et ${b}. On croise deux individus de phénotype [${a}${b}] et on obtient ${N} descendants.</p>`,
@@ -240,7 +241,7 @@ export const EXERCICES = [
           opt(sexes(J.F, un(`[${pere}]`)), false, `Tu as donné aux fils l’X de leur père. ${PERE}`, "le X du père donné au fils"),
         ]) }],
         correction: [
-          { t: `Génotypes : ♀ ${X(...mere)} × ♂ ${X(pere, "Y")}.` },
+          { t: `Génotypes : ♀ ${X(...mere)} × ♂ ${X(pere, "Y")}.` },
           { t: `Les filles reçoivent ${X(pere)} de leur père et un X de leur mère : ${dit(J.F)}.` },
           { t: `Les fils reçoivent le Y de leur père et un X de leur mère : ${dit(J.M)}.`, r: "Un seul X, donc un seul des deux allèles." },
         ],
@@ -269,7 +270,7 @@ export const EXERCICES = [
             opt(sexes(f(d, A), f(D, A)), false, `Tu as donné aux fils l’X de leur père. ${PERE}`, "le X du père donné au fils"),
           ]) }],
           correction: [
-            { t: `Gamètes : ♀ 1 ${X(d)} ${a}/ ; ♂ ½ ${X(D)} ${A}/ et ½ Y ${A}/.` },
+            { t: `Gamètes : ♀ 1 ${X(d)} ${a}/ ; ♂ ½ ${X(D)} ${A}/ et ½ Y ${A}/.` },
             { t: `Filles : ${X(D, d)} ; ${A}//${a}, donc ${dit(F1.F)}. Fils : ${X(d, "Y")} ; ${A}//${a}, donc ${dit(F1.M)}.`, r: "Chaque gamète porte un gonosome et un autosome." },
           ],
         };

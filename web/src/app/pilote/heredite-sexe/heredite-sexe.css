@@ -38,3 +38,10 @@
 
 /* le bilan de fin : les sous-lignes en poids normal */
 .pilote[data-pilote="heredite-sexe"] [data-pilote-scene] .hs-fin2 { font-weight: 400; }
+
+/* un œil blanc, un poil blanc : clairs dans les deux thèmes */
+.pilote[data-pilote="heredite-sexe"] .hs-blanc { fill: var(--color-surface-base); }
+.dark .pilote[data-pilote="heredite-sexe"] .hs-blanc { fill: var(--color-text-primary); }
+
+/* un lien vers une autre leçon se voit */
+.pilote[data-pilote="heredite-sexe"] .next a { text-decoration: underline; text-underline-offset: 3px; }
