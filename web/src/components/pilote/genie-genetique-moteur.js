@@ -277,7 +277,7 @@ export function monterPilote(root) {
             ["une insuline différente : elle utilise d’autres acides aminés que les nôtres", false, "Chaque codon désigne le même acide aminé chez la bactérie et chez nous : la suite d’acides aminés est la même.", "Un même codon désigne-t-il le même acide aminé chez la bactérie et chez nous ?"]]),
         } },
       { cle: "trois-insulines", beat: 6, scene: "table", set: tb({ mode: "ins" }), seq: [{ p: { n: 3 }, d: 1500, w: 200 }], sujet: "lire un tableau : l’insuline de la bactérie",
-        text: ["Voici trois insulines.", { t: "En vous basant sur ce tableau, quelle insuline est la plus proche de l’insuline humaine ?", fort: true }],
+        text: ["Voici trois insulines.", { t: "En te basant sur ce tableau, quelle insuline est la plus proche de l’insuline humaine ?", fort: true }],
         pari: {
           label: "Ta réponse",
           apres: { html: `Le gène est humain et le code est commun : la bactérie fabrique la même suite d’acides aminés que l’insuline humaine. Les insulines de porc et de bœuf diffèrent respectivement ${deNb(INS.porc.diff)} et ${deNb(INS.boeuf.diff)} acides aminés. 1978 : une bactérie fabrique l’insuline humaine, sans prélever de pancréas d’animal.` },
@@ -329,7 +329,7 @@ export function monterPilote(root) {
             ["un insecticide pulvérisé, qui entre dans la plante", false, "Un produit pulvérisé reste un produit : la plante modifiée, elle, a un gène de plus et fabrique la protéine toute seule.", "Un insecticide pulvérisé est-il dans l’ADN de la plante, ou à sa surface ?"]]),
         } },
       { cle: "cible", beat: 7, scene: "table", set: tb({ mode: "cry" }), seq: [{ p: { n: 3 }, d: 1500, w: 200 }], sujet: "lire un tableau : une protéine qui vise un insecte",
-        text: ["Une même protéine, trois animaux.", { t: "En vous basant sur ce tableau, expliquez pourquoi cette protéine ne touche pas tous les animaux.", fort: true }],
+        text: ["Une même protéine, trois animaux.", { t: "En te basant sur ce tableau, explique pourquoi cette protéine ne touche pas tous les animaux.", fort: true }],
         pari: {
           label: "Ta réponse",
           apres: { html: "Un animal dont l’intestin n’a pas le récepteur ne peut pas être touché par la protéine. Elle vise le ravageur, et laisse les autres animaux intacts." },
@@ -392,9 +392,9 @@ export function monterPilote(root) {
           label: "Ligne 1",
           apres: { html: `Une comparaison s’appuie sur le document : avec l’antibiotique, les ${LOTS_PV} poussent, le ${LOT_NON} non. (0,5 pt, indicatif)` },
           ...VF([
-            [`Seuls les ${LOTS_PV} poussent : ils portent le plasmide, donc la résistance`, true, "Oui : avec l’antibiotique, seuls poussent les lots dont le plasmide porte le gène de résistance."],
-            ["Les lots 1, 2 et 3 poussent : l’antibiotique rend les bactéries résistantes", false, `Le ${LOT_NON} ne pousse pas avec l’antibiotique : il n’a pas de plasmide, donc pas de gène de résistance. L’antibiotique ne rend personne résistant.`, "Dans le document, le lot sans plasmide pousse-t-il avec l’antibiotique ?"],
-            ["Aucun des lots 1, 2 et 3 ne pousse : l’antibiotique tue toutes les bactéries", false, `Les ${LOTS_PV} poussent avec l’antibiotique : leur plasmide porte le gène de résistance.`, "Relis la colonne « avec antibiotique » : tous les lots y ont-ils le même sort ?"]]),
+            [`Les ${LOTS_PV} poussent, le ${LOT_NON} ne pousse pas`, true, "Oui : c’est ce que montre la colonne « avec antibiotique ». Seuls poussent les lots dont le plasmide porte le gène de résistance."],
+            ["Le lot 1 pousse, les lots 2 et 3 ne poussent pas", false, "Tu as lu la colonne de la protéine humaine : le lot 1 est le seul à la fabriquer. Mais le lot 2 pousse aussi avec l’antibiotique : son plasmide porte le gène de résistance.", "Quelle colonne du document montre la croissance sur antibiotique ? Relis-la, lot par lot."],
+            ["Les lots 1, 2 et 3 poussent, sans différence entre eux", false, `C’est vrai sans antibiotique. Avec lui, le ${LOT_NON} ne pousse pas : il n’a pas de plasmide, donc pas de gène de résistance.`, "La question porte sur le milieu avec antibiotique : lis-tu la bonne colonne ?"]]),
         } },
       { cle: "bac-2-prot", beat: 9, scene: "table", set: tb({ mode: "lots", n: 3 }), sujet: "expliquer la présence de la protéine humaine",
         text: ["Même document 2.", { t: "La ligne de l’explication ?", fort: true }],
@@ -452,11 +452,11 @@ export function monterPilote(root) {
     function finHTML() {
       const res = PIEGES.map(resultat);
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${PIEGES[i][1]}</li>`).join("");
-      const V = STEPS.filter((s) => s.verifie), vu = V.filter((s) => juste(s.k) != null), vok = V.filter((s) => juste(s.k) === true);
-      const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), faits = P.filter((s) => rep(s.k) != null).length;
+      const V = STEPS.filter((s) => s.verifie), vu = V.filter((s) => juste(s.cle) != null), vok = V.filter((s) => juste(s.cle) === true);
+      const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), faits = P.filter((s) => rep(s.cle) != null).length;
       const plan = res.map((ok, i) => (ok === false ? `Le piège « ${PIEGES[i][1]} » : ${PIEGES[i][2]}.` : null)).filter(Boolean)
         .concat([res.every((ok) => ok !== false) ? "Aucun piège ne t’a eu : va directement à l’exercice sur les étapes du transfert d’un gène." : "Puis l’exercice sur les étapes du transfert d’un gène : le schéma du bac."]).map((x) => `<li>${x}</li>`).join("");
-      return ty(`<p class="res">« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${faits} faits.</p>`
+      return ty(`<p class="res">Questions « Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${faits} faits.</p>`
         + `<a class="lien-exos" href="/pilote/genie-genetique/exercices">Faire les exercices →</a>`
         + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul><div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${plan}</ol></div></details>`);
     }
