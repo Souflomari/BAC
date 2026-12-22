@@ -539,11 +539,11 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const V=STEPS.filter(s=>s.verifie),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
+  const {phrase,revoir}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','r oubliée dans τ'],['q2','la bobine en régime permanent'],['q3','τ = L/(R + r) et les préfixes']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`Questions « Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
   const a=bet('deux-lampes');if(a!=null)bets.push(a?'tu savais que la bobine retarde le courant sans le bloquer':'« les deux lampes s’allument ensemble » ou « L₂ ne s’allume jamais » t’a tenté');
@@ -552,7 +552,6 @@ function profileHTML(){
   const d=bet('double-R');if(d!=null)bets.push(d?'tu savais que R change le palier et τ':'« seul τ change », comme en RC, ou « seul le palier » t’a tenté');
   const r=bet('rupture-pari');if(r!=null)bets.push(r?'tu savais que le courant décroît, sans sauter':'« le courant tombe à 0 » ou « il change de sens » t’a tenté');
   const e=bet('surtension');if(e!=null)bets.push(e?'tu avais prévu la surtension quand la maille résiste':'« la bobine ne rend pas plus que le générateur » t’a tenté');
-  const revoir=vko.map(x=>x.sujet).filter(Boolean);
   // les grandeurs en italique et les espaces insécables, comme dans le reste du panneau
   const detail=pct(ix(`<summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le saut du courant : les exercices 7 et 11. r oubliée : les exercices 1, 2, 4 à 7, 10 et 11.</li><li>L·i au lieu de L·di/dt : les exercices 2 et 3. Le transfert de RC : les exercices 6, 10 et 11.</li><li>τ et les repères ${p63} % et ${p37} % : l’exercice 8. La droite di/dt = f(i) : l’exercice 9.</li><li>L’énergie : les exercices 12 et 15. La mesure à l’oscilloscope (u_R image de i, lecture de τ) : l’exercice 13.</li><li>Le bac : l’exercice 14.</li></ol></div>`));
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/dipole-rl/exercices">Faire les exercices →</a>

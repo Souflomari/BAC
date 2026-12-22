@@ -399,8 +399,8 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q3=[['ou-va','multiplier par 1 + i : où va le point'],['fois-a',`multiplier par un nombre de module ${T.modStr(Q(FA.r2,1))} et d’argument ${AH(FA.k)}`],['moivre',`${T.MOIVRE.mot} multiplications par ${T.S(W1)}`]];
   const res=Q3.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}. Tes trois questions de la figure : ${res.filter(x=>x===true).length} réussie(s) du premier coup sur ${Q3.length}.`;
+  const {phrase}=ctx.bilan();
+  const ligne=`${phrase} Dont tes trois questions de la figure : ${res.filter(x=>x===true).length} sur ${Q3.length}.`;
   const rows=Q3.map(([,t],i)=>`<li class="${res[i]===true?'ok':res[i]===false?'ko':''}">${res[i]===true?'✓':res[i]===false?'✗':'·'} ${t}</li>`).join('')
     +'<li>· un argument, le quadrant, la forme algébrique, <i>r</i> &gt; 0 : exercice 1</li><li>· produit, quotient, puissance : exercice 2</li><li>· écrire une rotation, une homothétie, une translation : exercice 3</li><li>· reconnaître une transformation, son centre : exercice 4</li><li>· le quotient, le sommet, la nature du triangle : exercice 5</li><li>· un sujet complet, de bout en bout : exercice 6</li><li>· conjugué, opposé, somme : exercice 7</li>';
   const suite=['la linéarisation et les formules d’Euler','les ensembles de points définis par un module','en SM : les racines n-ièmes, les composées de transformations, la cocyclicité'];

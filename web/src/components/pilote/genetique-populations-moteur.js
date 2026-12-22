@@ -352,12 +352,12 @@ function finHTML() {
   ];
   const res = P.map(([k]) => ctx.juste(k));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const Vs = STEPS.filter((s) => s.verifie), vu = Vs.filter((s) => ctx.juste(s.k) != null), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("enigme") != null) paris.push(r("enigme") === 2 ? "tu avais vu que les porteurs sont bien plus nombreux que les malades" : "le nombre de porteurs t’a surpris");
   if (r("yule") != null) paris.push(r("yule") === 1 ? "tu avais vu que la fréquence de B ne change pas" : "la fréquence de B qui ne change pas t’a surpris");
   if (r("une-generation") != null) paris.push(r("une-generation") === 1 ? "tu avais vu f(b//b) se figer dès la génération 1" : "f(b//b) figée dès la génération 1 t’a surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P.map(([, piege, ex]) => `${piege} : ${ex}`);
   const suite = ["les facteurs qui font varier une population, mutation, sélection, dérive, migration, et l’espèce, dans la leçon suivante", "ce que tu as fait ici couvre les capacités du programme sur les fréquences, la loi de Hardy-Weinberg et ses calculs"];

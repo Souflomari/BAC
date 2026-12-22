@@ -488,11 +488,11 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const V=STEPS.filter(s=>s.verifie),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
+  const {phrase,revoir}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','τ inversé dans une copie'],['q2','une base selon Brønsted'],['q3','fraction et pourcentage']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
+  const ligne=`${phrase} Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${ix(Q[i][1])}</li>`).join('');
   const bets=[];
   const a=bet('deux-flacons');if(a!=null)bets.push(a?'tu avais prévu que l’acide éthanoïque a un pH plus grand':`« ${phC} aussi » ou « moins de ${phC} » t’a tenté`);
@@ -501,7 +501,6 @@ function profileHTML(){
   const d=bet('qui');if(d!=null)bets.push(d?'tu savais que les molécules changent quand le compte ne bouge plus':'tu croyais les molécules figées au palier');
   const e=bet('vitesses');if(e!=null)bets.push(e?'tu savais que les deux réactions continuent à la même vitesse':'« plus de cédés » ou « zéro et zéro » t’a tenté');
   const f=bet('dilution-pari');if(f!=null)bets.push(f?'tu avais prévu que τ augmente quand on dilue':'« τ ne change pas » ou « τ diminue » t’a tenté');
-  const revoir=vko.map(x=>x.sujet).filter(Boolean);
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/transformations-non-totales/exercices">Faire les exercices →</a>
 <details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>pH et [H₃O⁺] : l’exercice 3. Brønsted, couples et équation : les exercices 1 et 2.</li><li>Tableau et x_max : l’exercice 4. x_f, et V oublié : l’exercice 5.</li><li>τ inversé, C oubliée, pourcentage : l’exercice 6. « Limitée » pris pour « presque rien », τ proche de 1 : l’exercice 7.</li><li>Équilibre figé, attendre, catalyseur : l’exercice 8. La dilution : l’exercice 9.</li><li>La copie du bac : l’exercice 10.</li></ol></div></details>`;
 }

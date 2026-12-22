@@ -31,7 +31,9 @@
  *                // Un pari (aucune option `ok`) porte `vrai: true` sur l'option que la leçon
  *                // établit : elle est marquée d'un ✓ après le choix, sans rien changer à la note,
  *                // au journal ni au bilan. `tranche: 'cle'` : la leçon garde sa réponse pour cette
- *                // étape plus loin ; la marque attend que l'élève l'ait atteinte. Si aucune option,
+ *                // étape plus loin ; la marque attend que l'élève l'ait atteinte. `apresScene: true` :
+ *                // le retour renvoie à l'expérience (« Pari noté. Regarde… ») ; la marque attend la fin
+ *                // de `reveal`, ou paraît tout de suite si l'élève la passe. Si aucune option,
  *                // ou plusieurs, sont défendables : pas de `vrai`, et la raison dans `sansMarque`
  *                // (tenu par scripts/pilotes-paris.mjs).
  *     ctl, need, html, say }
@@ -174,6 +176,7 @@ function scene(id,def){const g=E('g',{class:'scene'});g.style.opacity=0;const s=
 const NOM=root.dataset.pilote||'lecon';
 const S={ans:{},first:{},lignes:{},vu:{},essais:{}};
 let STEPS=[],cur=-1,loin=0; // loin : l'étape la plus avancée déjà atteinte
+let enScene=null; // la clé du pari dont l'expérience tourne encore : sa marque attend la fin
 const parCle={};
 const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,svgPt,scene,scenes,hooks,S,
   stop:()=>{run++;},
@@ -181,6 +184,10 @@ const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,
   aller:i=>go(i),
   rep:cle=>S.ans[cle],
   juste:cle=>{const st=parCle[cle];if(!st||!st.pari||S.first[cle]==null)return null;return !!st.pari.opts[S.first[cle]].ok;},
+  // le bilan de fin de leçon, le même partout : toutes les questions notées (une option `ok`), jamais un pari ;
+  // `revoir` : les sujets des questions manquées au premier essai (tenu par scripts/pilotes-paris.mjs)
+  bilan:()=>{const V=STEPS.filter(st=>st.pari&&isQuiz(st.pari)),n=V.filter(st=>ctx.juste(st.k)===true).length;
+    return {phrase:`Questions réussies du premier coup : <b>${n} sur ${V.length}</b>.`,revoir:[...new Set(V.filter(st=>ctx.juste(st.k)===false).map(st=>st.sujet).filter(Boolean))]};},
   renderMath:r=>renderMath(r),
   say:t=>say(t),
   plain:t=>plain(t),
@@ -241,6 +248,7 @@ function montrerPhrases(k){root.querySelectorAll('#body .say.later').forEach(p=>
 function go(i){
   i=clamp(i,0,STEPS.length-1);const st=STEPS[i],sc=scenes[st.scene],my=++run;
   for(const k in hooks)delete hooks[k];
+  enScene=null;
   let fresh=false;
   if(curScene!==sc){if(curScene){curScene.g.style.opacity=0;curScene.g.setAttribute('class','scene');}sc.p={...st.base};sc.render();sc.g.style.opacity=1;sc.g.setAttribute('class','scene on');curScene=sc;fresh=true;}
   if(i!==cur)journal({type:'lecon_etape',notion:NOM,cle:st.k,index:i+1,total:STEPS.length});
@@ -315,7 +323,9 @@ function isQuiz(P){return P.opts.some(o=>o.ok);}
 function resolu(st){const P=st.pari;if(!P)return true;const a=S.ans[st.k];if(a==null)return false;if(!isQuiz(P))return true;return !!P.opts[a].ok||(S.essais[st.k]||[]).length>=2;}
 // l'option vraie d'un pari se montre après le choix ; si la leçon garde sa réponse pour plus loin (`tranche`),
 // seulement quand l'élève a atteint cette étape
-function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&(!P.tranche||loin>=parCle[P.tranche].id);}
+function marqueVisible(st){const P=st.pari;return S.ans[st.k]!=null&&enScene!==st.k&&(!P.tranche||loin>=parCle[P.tranche].id);}
+// l'expérience d'un pari est finie, ou passée : la marque paraît (les options sont inertes, le focus est ailleurs)
+function finScene(st){if(enScene!==st.k)return;enScene=null;root.querySelector('.pari').outerHTML=pariHTML(st);wireOpts(st);renderMath(root.querySelector('.pari'));}
 function pariHTML(st){const P=st.pari,a=S.ans[st.k],q=isQuiz(P),ess=S.essais[st.k]||[],fini=resolu(st);
   const essai=q&&!fini&&ess.length===1?'<span class="pari-essai">second essai</span>':'';
   return `<div class="pari${P.kind==='verifie'?' verifie':''}${fini&&a!=null?' fini':''}${attend(st)?' attend':''}"><div class="pari-k"><span>${P.label||(q?'Réponds':'Ton pari')}</span>${essai}</div><div class="opts">${P.ordre.map((j,pos)=>{const o=P.opts[j];let c='opt',m='',dit='';
@@ -344,11 +354,12 @@ function choose(st,j){
   journal({type:'lecon_reponse',notion:NOM,cle:k,nature:q?'question':'pari',option:j,essai:q?(S.essais[k]||[]).length||1:1,juste:q?!!P.opts[j].ok:null,
     sig:empreinte(),n:P.opts.length,ordre:P.ordre.slice(),duree:Math.round(performance.now()-tVue)});tVue=performance.now();
   const fini=resolu(st);
+  if(P.apresScene&&P.reveal&&!RM.matches)enScene=k;
   root.querySelector('.pari').outerHTML=pariHTML(st);wireOpts(st);renderMath(root.querySelector('.pari'));
   const btn=root.querySelector(`.opt[data-j="${j}"]`);if(btn&&!btn.disabled)btn.focus();else if(fini)$('#next').focus();else{const autre=root.querySelector('.opt:not([disabled])');autre&&autre.focus();}
   fb.innerHTML=messagePari(st,j);renderMath(fb);fb.classList.toggle('du-premier-coup',!!(P.opts[j].ok&&S.first[k]===j));
   if(fini&&P.apres){const ap=$('#apres');ap.innerHTML=apresHTML(P);renderMath(ap);voir(fb,ap);}else voir(fb);
-  if(fini&&P.reveal){const my=++run,sc=scenes[st.scene];(async()=>{const fr0=[{p:{...st.pre,...P.reveal[0].p},d:P.reveal[0].d},...P.reveal.slice(1)];for(const f of fr0){if(my!==run)return;await tweenTo(sc,f.p,f.d||900,my);}})();}
+  if(fini&&P.reveal){const my=++run,sc=scenes[st.scene];(async()=>{const fr0=[{p:{...st.pre,...P.reveal[0].p},d:P.reveal[0].d},...P.reveal.slice(1)];for(const f of fr0){if(my!==run)break;await tweenTo(sc,f.p,f.d||900,my);}finScene(st);})();}
   updateNav();say(plain(fb.textContent||''));
 }
 function updateNav(){const st=STEPS[cur],n=$('#next'),bet=!!(st.pari&&!resolu(st)&&!attend(st)),need=!!(st.need&&!st.need());
@@ -370,7 +381,10 @@ function ligneSuivante(st){
 function reset(){loin=0;S.ans={};S.first={};S.lignes={};S.vu={};S.essais={};STEPS.forEach(st=>st.pari&&melanger(st.pari));L.reset&&L.reset();oublier();}
 // « Suivant » pendant que des phrases attendent encore leur image : on termine l'animation (tout le
 // texte apparaît) au lieu de changer d'étape — l'élève ne saute jamais une phrase sans la voir
-function finir(st){if(!root.querySelector('#body .say.later'))return false;run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};sc.render();hooks.frame&&hooks.frame();montrerPhrases(Infinity);S.vu[st.k]=true;planDegonfle();return true;}
+function finir(st){
+  // « Suivant » pendant l'expérience d'un pari : la scène va à son état final et la marque paraît
+  if(enScene===st.k){run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};st.pari.reveal.forEach(f=>Object.assign(sc.p,f.p));sc.render();hooks.frame&&hooks.frame();finScene(st);planDegonfle();return true;}
+  if(!root.querySelector('#body .say.later'))return false;run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};sc.render();hooks.frame&&hooks.frame();montrerPhrases(Infinity);S.vu[st.k]=true;planDegonfle();return true;}
 function rejouer(){const st=STEPS[cur];if(!st)return;S.vu[st.k]=false;curScene=null;go(cur);}
 function next(){if($('#next').disabled)return;const st=STEPS[cur];if(finir(st))return;if(st.deriv&&ligneSuivante(st))return;if(cur===STEPS.length-1){journal({type:'lecon_fin',notion:NOM,etapes:STEPS.length});reset();go(0);}else go(cur+1);}
 
@@ -448,7 +462,7 @@ const surTouche=e=>{
 window.addEventListener('keydown',surTouche);
 go(reprise());
 return function demonter(){
-  run++;window.removeEventListener('keydown',surTouche);root.removeEventListener('click',surClic);
+  run++;enScene=null;window.removeEventListener('keydown',surTouche);root.removeEventListener('click',surClic);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
   window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);

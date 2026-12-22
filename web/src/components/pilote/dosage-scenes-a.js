@@ -227,15 +227,15 @@ export function scenesA(ctx, O) {
 
       /* ===== 6. JEU CHAINE (flacon S0 → fiole → pipette → bécher) ===== */
       this.gCh = E("g", {}, g);
-      const chX = [132, 377, 622, 868];
+      const chX = [119, 373, 627, 881];
       const chIds = ["flacon", "fiole", "pipette", "becher"];
       this.chBoxes = chIds.map((id, i) => {
         const x = chX[i], gg = E("g", {}, this.gCh);
-        const r = E("rect", { x: x - 102, y: 230, width: 204, height: 220, rx: 10, class: "f-b k-ink", "stroke-width": 2.5 }, gg);
+        const r = E("rect", { x: x - 111, y: 230, width: 222, height: 220, rx: 10, class: "f-b k-ink", "stroke-width": 2.5 }, gg);
         const t1 = lab(gg, x, 286, "", "ds-t s-ink", "middle", 24);
         const t2 = lab(gg, x, 344, "", "ds-s s-ink", "middle", 22);
         const t3 = lab(gg, x, 398, "", "ds-s s-c", "middle", 22);
-        if (i < 3) E("path", { d: `M ${x + 106} 340 L ${x + 137} 340 M ${x + 127} 330 L ${x + 139} 340 L ${x + 127} 350`, class: "nofill k-dim", "stroke-width": 2.5 }, this.gCh);
+        if (i < 3) E("path", { d: `M ${x + 114} 340 L ${x + 137} 340 M ${x + 128} 331 L ${x + 139} 340 L ${x + 128} 349`, class: "nofill k-dim", "stroke-width": 2.5 }, this.gCh);
         return { id, r, t1, t2, t3 };
       });
     },

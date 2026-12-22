@@ -129,6 +129,7 @@ export function monterPilote(root) {
         cle: "cafe-pari", beat: 1, scene: "ed", set: Z("cafe", { pt: 2 }), sujet: "modèle de refroidissement",
         text: ["Le café continue de refroidir dans la pièce.", { t: "Au fil du temps, la température du café…", fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             [`ralentit de plus en plus, vers ${ent(T.CAFE.ta)} °C sans l’atteindre`, PARI_NOTE, 1],
             [`baisse à rythme constant jusqu’à ${ent(T.CAFE.ta)} °C, puis s’arrête`, PARI_NOTE],
@@ -625,12 +626,12 @@ export function monterPilote(root) {
       ];
       const res = Q.map(([k]) => ctx.juste(k));
       // les questions notées : celles qui ont une option juste, qu'elles soient déclarées `verifie` ou `pari` (comme ctx.juste)
-      const Vs = STEPS.filter((s) => { const P = s.verifie || s.pari; return P && P.opts.some((o) => o.ok); }), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+      const { phrase } = ctx.bilan();
       const r = (k) => ctx.rep(k), paris = [];
       if (r("cafe-pari") != null) paris.push(r("cafe-pari") === 0 ? "tu avais prévu le refroidissement vers 20 °C" : "le refroidissement exponentiel t’a surpris");
       if (r("palier-pari") != null) paris.push(r("palier-pari") === 0 ? "tu avais trouvé le palier −b/a" : "le palier −b/a t’a surpris");
       if (r("delta-nul-pari") != null) paris.push(r("delta-nul-pari") === 0 ? "tu savais qu’une seule constante ne suffit pas" : "le facteur x de la racine double t’a surpris");
-      const ligne = `Questions réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+      const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${Q[i][1]} : ${Q[i][2]}</li>`).join("")
         + "<li>· équation y′ = ay et condition initiale : exercice 1</li>"
         + "<li>· oscillateur y″ + ω²y = 0 : exercice 3</li>"

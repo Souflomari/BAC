@@ -129,6 +129,7 @@ export function monterPilote(root) {
         cle: "bille-pari", beat: 1, scene: "der", set: Z("bille", { cb: 1, pt: 1, sec: 1, h: 1 }), sujet: "la limite d’une vitesse moyenne",
         text: [`On mesure maintenant la vitesse moyenne entre ${T.BILLE.t0} s et ${T.BILLE.t0} + <i>h</i> s, avec une durée <i>h</i> de plus en plus petite.`, { t: `Quand la durée <i>h</i> tend vers 0, cette vitesse moyenne…`, fort: true }],
         pari: {
+          apresScene: true,
           ...BET([
             ["tend vers un nombre non nul", PARI_NOTE, 1],
             ["tend vers zéro", PARI_NOTE],
@@ -619,12 +620,12 @@ export function monterPilote(root) {
         ["q3", "asymptote oblique et second calcul", "exercice 7"],
       ];
       const res = Q.map(([k]) => ctx.juste(k));
-      const Vs = STEPS.filter((s) => s.verifie), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+      const { phrase } = ctx.bilan();
       const r = (k) => ctx.rep(k), paris = [];
       if (r("bille-pari") != null) paris.push(r("bille-pari") === 0 ? "tu avais prévu la vitesse instantanée" : "la limite de la vitesse moyenne t’a surpris");
       if (r("extremum-pari") != null) paris.push(r("extremum-pari") === 0 ? "tu savais que f′(0) = 0 ne suffit pas" : "le contre-exemple x³ t’a surpris");
       if (r("oblique-pari") != null) paris.push(r("oblique-pari") === 0 ? "tu avais prévu l’écart sans fin sur x + √x" : "le second calcul de branche infinie t’a surpris");
-      const ligne = `« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+      const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
       const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${Q[i][1]} : ${Q[i][2]}</li>`).join("")
         + "<li>· nombre dérivé, tangente et non-dérivabilité : exercice 1</li>"
         + "<li>· dérivées d’un produit et d’un quotient : exercice 2</li>"

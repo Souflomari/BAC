@@ -276,7 +276,7 @@ const STEPS=[
 ,{cle:'tangente0',beat:7,scene:'miroir',set:{lnc:0,diag:0,tanB:0,tanB2:0,tanX:0,tg0:0,tgp:1,zm:0,zone:0,zoneR:0,asym:0,pts:0,ptsR:0,kOn:0},
   text:['En 0, la pente de exp est e<sup>0</sup> = 1, et la courbe passe par (0 ; 1).','La [[tangente]] a donc pour équation <i>y</i> = <i>x</i> + 1.',{t:'La courbe est-elle au-dessus de cette droite, en dessous, ou la traverse-t-elle en 0 ?',fort:true}],
   tex:[['y=e^{0}\\,(x-0)+e^{0}=x+1','y = e⁰ (x − 0) + e⁰ = x + 1']],
-  pari:{...BET([['au-dessus de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).',1],['en dessous de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).'],['elle la traverse en 0','Pari noté. Regarde en zoomant sur le point (0 ; 1).']]),reveal:[{p:{tg0:1,tgp:1},d:900},{p:{zm:1},d:1900}],apres:{html:'La courbe reste au-dessus de sa tangente, sauf au point (0 ; 1).'}}},
+  pari:{apresScene:true,...BET([['au-dessus de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).',1],['en dessous de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).'],['elle la traverse en 0','Pari noté. Regarde en zoomant sur le point (0 ; 1).']]),reveal:[{p:{tg0:1,tgp:1},d:900},{p:{zm:1},d:1900}],apres:{html:'La courbe reste au-dessus de sa tangente, sauf au point (0 ; 1).'}}},
 {cle:'preuve-tangente',beat:7,scene:'miroir',set:{zm:0,tg0:1,tgp:1},sujet:'eˣ ≥ x + 1',
   text:['Pour le prouver, compare la courbe à sa tangente.'],
   deriv:[
@@ -309,7 +309,7 @@ const STEPS=[
 /* ===== 9. les limites ===== */
 ,{cle:'course',beat:9,scene:'course',set:{x:1},sujet:'les croissances comparées',
   text:['eˣ et <i>x</i> tendent tous les deux vers +∞.',{t:'Quand <i>x</i> tend vers +∞, eˣ/<i>x</i>…',fort:true}],
-  pari:{...BET([['tend vers +∞','Pari noté. Regarde la course.',1],['tend vers 1 : les deux tendent vers +∞','Pari noté. Regarde la course.'],['tend vers 0','Pari noté. Regarde la course.']]),reveal:[{p:{x:R_COURSE[R_COURSE.length-1]},d:7000}],
+  pari:{apresScene:true,...BET([['tend vers +∞','Pari noté. Regarde la course.',1],['tend vers 1 : les deux tendent vers +∞','Pari noté. Regarde la course.'],['tend vers 0','Pari noté. Regarde la course.']]),reveal:[{p:{x:R_COURSE[R_COURSE.length-1]},d:7000}],
     apres:{tex:[['\\lim_{x\\to+\\infty}\\dfrac{e^{x}}{x}=+\\infty','lim eˣ/x = +∞ quand x → +∞'],['\\lim_{x\\to+\\infty}\\dfrac{e^{x}}{x^{n}}=+\\infty\\quad(n\\ \\text{entier non nul})','lim eˣ/xⁿ = +∞ quand x → +∞']],html:'La course le suggère ; [[preuve-ex|la preuve]] tient en trois lignes.'}}},
 {cle:'x-sur-ex',beat:9,scene:'expo',set:{ratio:0,ex:0,fcn:2,fc:0},sujet:'x e^(−x) en +∞',
   text:['Une limite du bac, avec une forme indéterminée.',{t:`Que vaut la limite de ${M('xe^{-x}','x e^(−x)')} quand <i>x</i> tend vers +∞ ?`,fort:true}],
@@ -435,13 +435,13 @@ Object.values(mots).forEach(m=>{m.d=fnHTML(insec(m.d));});
 function profileHTML(){
   const Q=[['q1','la somme dans l’exposant','exercice 1'],['q2','le signe avec eˣ','exercice 7'],['q3','la dérivée de e<sup><i>u</i></sup>','exercice 8']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const V=STEPS.filter(s=>s.verifie),vok=V.filter(s=>ctx.juste(s.k)===true).length;
+  const {phrase}=ctx.bilan();
   const r=k=>ctx.rep(k),paris=[];
   if(r('fortune')!=null)paris.push(r('fortune')===1?'tu avais vu le plafond de Bernoulli':'le plafond de Bernoulli t’a surpris');
   if(ctx.juste('domaine-exp')!=null)paris.push(ctx.juste('domaine-exp')?'tu savais exp toujours positive':'exp toujours positive t’a surpris');
   if(r('tangente0')!=null)paris.push(r('tangente0')===0?'tu avais vu la courbe au-dessus de sa tangente':'la courbe au-dessus de sa tangente t’a surpris');
   if(r('course')!=null)paris.push(r('course')===0?'tu avais vu eˣ l’emporter sur x':'eˣ qui l’emporte sur x t’a surpris');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${V.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`${phrase}${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· oublier t = eˣ > 0 dans une équation : exercice 5</li>'
     +'<li>· revenir de t à x dans une inéquation : exercice 6</li>'

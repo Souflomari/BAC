@@ -421,11 +421,11 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q3s=[['racines-unite','la liste des solutions de zⁿ = 1'],['moitie','le module et l’argument d’une somme 1 + e^{iθ}'],['bac-a-2','la ligne qui traduit la cocyclicité']];
   const res=Q3s.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
-  const ligne=`Questions de contrôle réussies du premier coup : ${vok} sur ${Vs.length}. Tes trois questions du cœur de la leçon : ${res.filter(x=>x===true).length} réussie(s) du premier coup sur ${Q3s.length}.`;
+  const {phrase}=ctx.bilan(),controle=STEPS.filter(s=>s.verifie);
+  const ligne=`${phrase} Dont tes trois questions du cœur de la leçon : ${res.filter(x=>x===true).length} sur ${Q3s.length}.`;
   const mark=r=>r===true?'✓':r===false?'✗':'·', cls=r=>r===true?'ok':r===false?'ko':'';
   const tete=t=>`<li class="tete">${t}</li>`;
-  const rows=tete(`Les ${Vs.length} questions de contrôle`)+Vs.map(s=>{const r=ctx.juste(s.k);return `<li class="${cls(r)}">${mark(r)} ${s.sujet}</li>`;}).join('')
+  const rows=tete(`Les ${controle.length} questions de contrôle`)+controle.map(s=>{const r=ctx.juste(s.k);return `<li class="${cls(r)}">${mark(r)} ${s.sujet}</li>`;}).join('')
     +tete(`Les ${Q3s.length} questions du cœur`)+Q3s.map(([,t],i)=>`<li class="${cls(res[i])}">${mark(res[i])} ${t}</li>`).join('')
     +tete('À faire : les exercices')+`<li>· ${Zn} = <i>a</i>, le nombre et l’écart des solutions : exercice 1</li><li>· cos 3${X}, l’angle moitié et son signe, cos ${X} ± cos ${Y} : exercice 2</li><li>· composer, le centre d’une rotation : exercice 3</li><li>· l’angle droit, la cocyclicité : exercice 4</li><li>· le barycentre : exercice 5</li>`;
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/complexes-4/exercices">Faire les exercices →</a>`

@@ -14,7 +14,7 @@ export function defautsDesParis(STEPS) {
     const note = (defaut) => D.push({ cle, defaut });
     const vrais = P.opts.filter((o) => o.vrai).length, raison = String(P.sansMarque || "").trim();
     if (s.verifie || P.opts.some((o) => o.ok)) {
-      if (vrais || raison || P.tranche) note("une question notée porte `vrai`, `sansMarque` ou `tranche` : ces champs sont ceux d'un pari");
+      if (vrais || raison || P.tranche || P.apresScene) note("une question notée porte `vrai`, `sansMarque`, `tranche` ou `apresScene` : ces champs sont ceux d'un pari");
       return;
     }
     if (!vrais && !raison) note("aucune option marquée `vrai`, et aucune raison écrite (`sansMarque`)");
@@ -27,9 +27,21 @@ export function defautsDesParis(STEPS) {
       if (!rang.has(P.tranche)) note(`\`tranche\` vise une étape absente : ${P.tranche}`);
       else if (rang.get(P.tranche) <= i) note(`\`tranche\` vise une étape qui ne vient pas après : ${P.tranche}`);
     }
+    // toutes les options ont le même retour : il ne dit pas la réponse, il renvoie à l'expérience
+    const muet = P.opts.length > 1 && new Set(P.opts.map((o) => o.fb || "")).size === 1, scene = !!(P.reveal && P.reveal.length);
+    if (P.apresScene && (!vrais || !scene || P.tranche != null)) note("`apresScene` sans option `vrai`, sans `reveal`, ou en plus de `tranche`");
+    if (muet && vrais && scene && P.tranche == null && !P.apresScene) note("le retour renvoie à l'expérience (le même pour toutes les options) : la marque doit attendre la scène, `apresScene: true`");
   });
   return D;
 }
 
 /** Les paris d'une leçon : ceux qui ont une question sans option `ok`. */
 export const parisDe = (STEPS) => STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok));
+
+/** Le bilan de fin de leçon vient du noyau (`ctx.bilan()`) : une leçon qui recompte ou réécrit sa phrase finit par compter autre chose. */
+export function defautsDuBilan(source) {
+  const D = [];
+  if (!/\bctx\.bilan\(\)/.test(source)) D.push("le bilan ne vient pas de `ctx.bilan()`");
+  if (/réussies du premier coup/.test(source)) D.push("la phrase du bilan est réécrite dans la leçon : elle vient de `ctx.bilan().phrase`");
+  return D;
+}

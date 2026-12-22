@@ -314,11 +314,11 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q3s=[['euler-somme','un nombre et son conjugué : la somme'],['carre','la ligne qui regroupe, pour cos²x'],['retour-cube','la ligne qui regroupe, pour cos³x']];
   const res=Q3s.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
-  const ligne=`Questions de contrôle réussies du premier coup : ${vok} sur ${Vs.length}. Tes trois questions du cœur de la leçon : ${res.filter(x=>x===true).length} réussie(s) du premier coup sur ${Q3s.length}.`;
+  const {phrase}=ctx.bilan(),controle=STEPS.filter(s=>s.verifie);
+  const ligne=`${phrase} Dont tes trois questions du cœur de la leçon : ${res.filter(x=>x===true).length} sur ${Q3s.length}.`;
   const mark=r=>r===true?'✓':r===false?'✗':'·', cls=r=>r===true?'ok':r===false?'ko':'';
   const tete=t=>`<li class="tete">${t}</li>`;
-  const rows=tete(`Les ${Vs.length} questions de contrôle`)+Vs.map(s=>{const r=ctx.juste(s.k);return `<li class="${cls(r)}">${mark(r)} ${s.sujet}</li>`;}).join('')
+  const rows=tete(`Les ${controle.length} questions de contrôle`)+controle.map(s=>{const r=ctx.juste(s.k);return `<li class="${cls(r)}">${mark(r)} ${s.sujet}</li>`;}).join('')
     +tete(`Les ${Q3s.length} questions du cœur`)+Q3s.map(([,t],i)=>`<li class="${cls(res[i])}">${mark(res[i])} ${t}</li>`).join('')
     +tete('À faire : les exercices')+`<li>· ${EI(X)}, son conjugué, la somme et la différence : exercice 1</li><li>· linéariser cos²x, sin²x, cos³x, sin³x : exercice 2</li><li>· |z − a| = |z − b| : la médiatrice : exercice 3</li><li>· |kz − w| = r : le cercle, le facteur dans un module : exercice 4</li><li>· cos, sin ou tan d’un angle ±π/12, ±5π/12 ou ±7π/12 : exercice 5</li>`;
   return ty(`<p class="res">${ligne}</p><a class="lien-exos" href="/pilote/complexes-3/exercices">Faire les exercices →</a>`

@@ -425,13 +425,13 @@ function finHTML() {
   const PREVU = { "bande-constante": 0, "atp-decroche": 0, "trente-secondes": 0 };
   const res = P.map(([k]) => (k in PREVU ? (ctx.rep(k) == null ? null : ctx.rep(k) === PREVU[k]) : ctx.juste(k)));
   const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${P[i][1]}</li>`).join("");
-  const Vs = STEPS.filter((s) => s.verifie), vu = Vs.filter((s) => ctx.juste(s.k) != null), vok = Vs.filter((s) => ctx.juste(s.k) === true).length;
+  const { phrase } = ctx.bilan();
   const r = (k) => ctx.rep(k), paris = [];
   if (r("rigidite") != null) paris.push(r("rigidite") === 1 ? "tu avais vu les muscles se raidir" : "la raideur des muscles sans ATP t’a surpris");
   if (r("bande-constante") != null) paris.push(r("bande-constante") === 0 ? "tu avais vu que la bande sombre garde sa longueur" : "la bande sombre qui garde sa longueur t’a surpris");
   if (r("atp-decroche") != null) paris.push(r("atp-decroche") === 0 ? "tu avais vu que l’ATP décroche la tête" : "l’ATP qui décroche la tête t’a surpris");
   if (r("stock-atp") != null) paris.push(r("stock-atp") === 1 ? "tu avais vu l’ATP rester presque constant" : "l’ATP presque constant t’a surpris");
-  const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
+  const ligne = `${phrase}${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P.map(([, piege, ex]) => `${piege} : ${ex}`);
   const suite = ["la phase de la respiration et de la fermentation, dans la leçon qui précède celle-ci", "ce que tu as fait ici couvre les capacités du programme sur le muscle strié squelettique"];
