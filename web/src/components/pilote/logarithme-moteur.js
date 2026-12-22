@@ -1105,7 +1105,7 @@ const CTL={
   e:{html:()=>`<div class="ctl"><label class="sl"><span><i>x</i> = <output id="ox"></output></span><input id="ex" type="range" min="1" max="4" step="0.001"></label></div><p class="ctl-note" id="efb"></p><button type="button" class="ctl-btn alt${S.eDispo&&!S.eFound&&!S.eMontre?'':' lg-cache'}" id="montre"${S.eMontre||S.eFound?' disabled hidden':''}>Montre-moi</button>`,
     init(){const sc=scenes.courbe,ex=$('#ex'),bt=$('#montre');
       const dispo=()=>{if(S.eFound||S.eMontre)return;S.eDispo=true;const b=$('#montre');if(b)b.classList.remove('lg-cache');};
-      const sync=()=>{const xe=sc.p.xe,A=integ(1,xe),hit=Math.abs(A-1)<.004;ex.value=xe;$('#ox').textContent=fr(xe,3);
+      const sync=()=>{if(!$('#ox'))return;/* « Montre-moi » glisse 1,4 s : l'élève a pu passer à l'étape suivante */const xe=sc.p.xe,A=integ(1,xe),hit=Math.abs(A-1)<.004;ex.value=xe;$('#ox').textContent=fr(xe,3);
         if(hit&&!S.eFound&&!S.eMontre){S.eFound=true;bt.disabled=true;bt.hidden=true;ctx.majNav();}
         $('#efb').innerHTML=ty(S.eMontre?'Le voici : l’aire vaut 1 pour <b><i>x</i> ≈ 2,718</b>.':hit?'Tu l’as : l’aire vaut 1 pour <b><i>x</i> ≈ 2,718</b>.':`Aire de 1 à ${fr(xe)} : <b>${fr(A,3)}</b>. ${A<1?'Encore un peu plus loin.':'Trop loin : reviens un peu.'}`);};
       S.essai=()=>{if(S.eFound||S.eMontre)return;S.eEssais++;if(S.eEssais>=2)dispo();};

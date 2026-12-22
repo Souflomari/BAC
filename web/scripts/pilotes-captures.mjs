@@ -145,7 +145,10 @@ const { total, blocages } = await parcourir(
       await dort(120);
       await photo(ctx, "avant");
       const l = await lireEcran(page);
-      e.options = l.options.map((o) => ({ texte: o.t, juste: o.ok }));
+      // j : l'indice de l'option dans le moteur. Le texte lu à l'écran aplatit KaTeX (le dénominateur d'une fraction
+      // vient avant le numérateur dans le DOM : (√3 − 1)/(√3 + 1) se lit « 3+13−1 ») ; avec j, un lecteur retrouve le
+      // texte du moteur dans l'ordre de l'écran (solveur-api, désaccord complexes-3 du 15 décembre).
+      e.options = l.options.map((o) => ({ texte: o.t, juste: o.ok, j: o.j }));
       e.avantReponse = { ...texteEcran(l), herite: e.entree?.herite ?? [] };
     },
     secondEssai: async (ctx) => {

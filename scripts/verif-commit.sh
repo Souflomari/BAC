@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verif-commit — la batterie locale (toutes les étapes sans navigateur de gates.yml) sur un COMMIT,
+# verif-commit — la batterie locale (le job `source` de la CI, puis pilotes-fuites-ecran du job `rendu`) sur un COMMIT,
 # dans un arbre propre, tel que la CI le verra. Le geste d'avant chaque poussée.
 #
 #   scripts/verif-commit.sh            # HEAD
@@ -23,11 +23,30 @@ git -C "$ARBRE" checkout -q --detach "$REF" || exit 9
 [ -e "$ARBRE/web/node_modules" ] || ln -s "$RACINE/web/node_modules" "$ARBRE/web/node_modules"
 cd "$ARBRE/web" && timeout 1800 node scripts/batterie-locale.mjs > "$JOURNAL" 2>&1
 code=$?
+# La réponse lisible À L'ÉCRAN avant la question (pilotes-fuites-ecran, job `rendu` de la CI) : il faut un build et
+# un navigateur. Seulement pour les leçons que le commit touche par rapport à la branche visée, ou toutes si un
+# fichier partagé bouge (scripts/verif-ecran-lecons.mjs) ; VERIF_ECRAN=toutes force les 34. Mêmes plafonds que la CI.
+# Leçon : muscle (PR 82) et ondes-periodiques (PR 76), vertes ici et rouges en CI tant que ce contrôle n'y était pas.
+LECONS=${VERIF_ECRAN:-$(node scripts/verif-ecran-lecons.mjs "$REF")}
+if [ "$LECONS" = "aucune" ]; then
+  echo "· pilotes-fuites-ecran : aucune leçon pilote touchée, rien à parcourir" >> "$JOURNAL"
+else
+  t0=$(date +%s)
+  if timeout 1200 npx next build > "$JOURNAL.build" 2>&1; then
+    [ "$LECONS" = "toutes" ] && seules=() || seules=(--pilote "$LECONS")
+    timeout 2400 node scripts/pilotes-fuites-ecran.mjs --porte --port 3961 ${seules[@]+"${seules[@]}"} >> "$JOURNAL" 2>&1
+    ce=$?
+  else
+    tail -20 "$JOURNAL.build" >> "$JOURNAL"; ce=1
+  fi
+  if [ "$ce" -eq 0 ]; then echo "✓ pilotes-fuites-ecran ($LECONS) — $(( $(date +%s) - t0 )) s, build compris" >> "$JOURNAL"
+  else echo "✗ pilotes-fuites-ecran ($LECONS) — code $ce" >> "$JOURNAL"; code=1; fi
+fi
 # Le témoin lu par scripts/garde-push.sh : le commit sur lequel la batterie vient de réussir.
 TEMOIN=$(git -C "$RACINE" rev-parse --git-common-dir)/verif-ok
 case "$TEMOIN" in /*) ;; *) TEMOIN="$RACINE/$TEMOIN" ;; esac
 if [ "$code" -eq 0 ]; then echo "$REF" > "$TEMOIN"; else rm -f "$TEMOIN"; fi
 echo "batterie $REF → exit $code   (journal : $JOURNAL)"
 grep -E "✗" "$JOURNAL" | head -12
-tail -1 "$JOURNAL"
+grep -E "^(batterie verte|[0-9]+ contrôle)|pilotes-fuites-ecran \(" "$JOURNAL"
 exit $code

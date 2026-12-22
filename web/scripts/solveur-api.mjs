@@ -235,11 +235,14 @@ async function preparer(nom) {
       const ref = `étape ${i + 1} (${st.cle})`;
       if (!questionDe(st)) return void paris.push(ref);
       const e = parCle.get(st.cle);
+      const P1 = questionDe(st);
       const fichier = e && Array.isArray(e.options) && e.options.filter((o) => o.juste).length === 1 && e.options.length <= LETTRES.length ? (e.fichiers || []).find((f) => f.endsWith("-avant.png")) : null;
       // Sans capture (pilotes-captures bloqué ou planté avant cette étape) : la question est posée quand même, sur le
       // texte seul et dans l'ordre des options du moteur, et le rapport le dit ; une question qui se lit à l'écran y perd.
-      const P1 = questionDe(st);
-      const source = fichier ? e.options.map((o) => ({ t: o.texte, ok: o.juste })) : P1.opts.map((o) => ({ t: o.t, ok: !!o.ok }));
+      // Avec la capture : l'ordre de l'écran, et le texte du moteur quand l'index donne son indice j (le texte lu à l'écran
+      // aplatit les fractions KaTeX, dénominateur d'abord : deux modèles ont lu « 3+13−1 » à l'envers, rapport 56).
+      const parJ = (o) => (Number.isInteger(o.j) && P1.opts[o.j] && !!P1.opts[o.j].ok === !!o.juste ? P1.opts[o.j].t : o.texte);
+      const source = fichier ? e.options.map((o) => ({ t: parJ(o), ok: o.juste })) : P1.opts.map((o) => ({ t: o.t, ok: !!o.ok }));
       if (!fichier) sansCapture.push(ref);
       const options = source.map((o, k) => ({ lettre: LETTRES[k], t: brut(o.t) }));
       const avant = liste.slice(0, rang).map(([x]) => texteEtape(x)).filter(Boolean);
