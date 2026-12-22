@@ -60,7 +60,7 @@ export const LOGARITHME: CatalogueLecon = {
     "bac-2": { capacites: RESOUDRE, juste: 0, options: [{ t: "x > 2", e: "aucune" }, { t: "x > 0", e: "ln.domaine-oublie" }, { t: "x ≠ 2", e: "ln.inegalite-stricte" }] },
     "bac-2-suite": { capacites: RESOUDRE, juste: 0, options: [{ t: "x2 − 2x = 3", e: "aucune" }, { t: "x + (x − 2) = 3", e: "ln.somme-en-somme" }, { t: "x(x − 2) = ln 3", e: "isoler.ln-un-seul-cote" }] },
     "bac-erreur": { capacites: RESOUDRE, juste: 0, options: [{ t: "Elle n’a pas confronté les candi", e: "aucune" }, { t: "Elle s’est trompée en résolvan", e: "aucune" }, { t: "Elle n’avait pas le droit de reg", e: "aucune" }] },
-    q1: { capacites: ETUDE, juste: 0, options: [{ t: "Négatif", e: "aucune" }, { t: "Positif", e: "ln.signe-sur-0-1" }, { t: "Non défini", e: "aucune" }] },
+    q1: { capacites: ETUDE, juste: 0, options: [{ t: "Il est négatif", e: "aucune" }, { t: "Il est positif", e: "ln.signe-sur-0-1" }, { t: "Il n’existe pas", e: "aucune" }] },
     q2: { capacites: RESOUDRE, juste: 0, options: [{ t: "x < 3", e: "aucune" }, { t: "x > 3", e: "ineq.sens-diviser-negatif" }, { t: "x ≤ 3", e: "ln.inegalite-stricte" }] },
     q3: { capacites: REGLES, juste: 0, options: [{ t: "ln 15", e: "aucune" }, { t: "ln 8", e: "ln.somme-en-somme" }, { t: "ln 3 × ln 5", e: "ln.produit-en-produit" }] },
   },

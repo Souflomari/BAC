@@ -1012,9 +1012,9 @@ const STEPS=[
 {cle:'q1',beat:10,scene:'quiz',set:{qi:0,rv:0},
   text:['Trois pièges des copies, pour finir. Le premier : le signe.','Que dire de ln 0,8 ?'],
   pari:{label:'Réponds',reveal:[{p:{rv:1},d:900}],opts:[
-    {t:'Négatif',ok:true,fb:'Oui : 0,8 est entre 0 et 1, et sur '+I01+' la courbe de ln est sous l’axe (ln 0,8 ≈ −0,22).'},
-    {t:'Positif',indice:'Où est 0,8 par rapport à 1 ? De quel côté de 1 la courbe est-elle sous l’axe ?',fb:'Un ln n’est positif qu’au-delà de 1. 0,8 &lt; 1, donc ln 0,8 &lt; 0 (environ −0,22).'},
-    {t:'Non défini',indice:'Pour quels <i>x</i> le nombre ln <i>x</i> existe-t-il ? 0,8 en fait-il partie ?',fb:'ln <i>x</i> existe pour tout <i>x</i> > 0, et 0,8 > 0. C’est ln 0,8 qui est négatif, pas 0,8 : ln 0,8 ≈ −0,22.'}]}},
+    {t:'Il est négatif',ok:true,fb:'Oui : 0,8 est entre 0 et 1, et sur '+I01+' la courbe de ln est sous l’axe (ln 0,8 ≈ −0,22).'},
+    {t:'Il est positif',indice:'Où est 0,8 par rapport à 1 ? De quel côté de 1 la courbe est-elle sous l’axe ?',fb:'Un ln n’est positif qu’au-delà de 1. 0,8 &lt; 1, donc ln 0,8 &lt; 0 (environ −0,22).'},
+    {t:'Il n’existe pas',indice:'Pour quels <i>x</i> le nombre ln <i>x</i> existe-t-il ? 0,8 en fait-il partie ?',fb:'ln <i>x</i> existe pour tout <i>x</i> > 0, et 0,8 > 0. C’est ln 0,8 qui est négatif, pas 0,8 : ln 0,8 ≈ −0,22.'}]}},
 {cle:'q2',beat:10,scene:'quiz',set:{qi:1,rv:0},
   text:['Le deuxième : le domaine.','Pour quels <i>x</i> ln(3 − <i>x</i>) existe-t-il ?'],
   pari:{label:'Réponds',reveal:[{p:{rv:1},d:900}],opts:[
