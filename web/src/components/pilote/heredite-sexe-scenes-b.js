@@ -46,7 +46,8 @@ export function scenesB(ctx, O, D) {
         // les deux gamètes finissent côte à côte, celui de la mère à gauche (l'ordre du génotype), puis s'effacent
         f.c.setAttribute("x", f1(lerp(cx, cx + ecart, glide))); f.c.setAttribute("y", f1(lerp(YG, cy + 8, glide)));
         f.r.setAttribute("x", f1(lerp(HX - 40, cx - ecart, glide))); f.r.setAttribute("y", f1(lerp(cy + 14, cy + 8, glide)));
-        const vol = clamp((glide - 0.08) * 8, 0, 1) * clamp(1 - born * 2, 0, 1);   // invisible tant qu’il double son entête show(f.c, vol); show(f.r, vol);
+        const vol = clamp((glide - 0.08) * 8, 0, 1) * clamp(1 - born * 2, 0, 1);   // invisible tant qu’il double son entête
+        show(f.c, vol); show(f.r, vol);
         if (t > 0.001 && t < 0.85) { actC.add(x.ci); actR.add(x.ri); }
         const ne = clamp(born * 2 - 1, 0, 1) * (vole ? 0.15 : 1); show(c.geno, ne); show(c.phe, ne);   // les cases remplies s’estompent sous un gamète en vol
       });
