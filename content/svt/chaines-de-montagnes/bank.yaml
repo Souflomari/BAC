@@ -1,0 +1,112 @@
+# Annales de SVT, filière SVT. Sujet et corrigé : docs/sujets/svt/epreuve-2022-normale-filiere-svt.md.
+# L'énoncé et `corrige_officiel` sont mot pour mot ; `reasoning` et `note_maison` sont de nous.
+notion: svt/chaines-de-montagnes
+
+entries:
+  - id: bk-2022-n-x4
+    title: "Le magma des zones de subduction"
+    source:
+      year: 2022
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 4"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session normale, filière SVT, code NS 32F, page 6 sur 6 (https://www.alloschool.com/element/138541) ;
+        corrigé NR 32F, page 4 sur 4 (https://www.alloschool.com/element/138542). Barème : 1 + 1 + 1 = 3. Coquille du
+        corrigé gardée : « se situe a ». Sur le document 2, les courbes 2 et 3 se coupent vers 890 °C et 1 320 °C ; le
+        corrigé écrit 800 °C et 1250 °C.
+    intro: |-
+      Au niveau des zones de subduction, on constate un magmatisme intense accompagné d'un volcanisme important. On admet actuellement que ce magmatisme a pour origine une fusion partielle des péridotites du manteau.
+
+      Le document 1 montre quelques caractéristiques d'une zone de subduction et la localisation des magmas.
+
+      [[figure:2022-n-x4-document-1]]
+    questions:
+      - id: "1"
+        stem: |-
+          **1.** À partir du document 1, **dégagez** quatre caractéristiques de la zone de subduction. **(1 pt)**
+        corrige_officiel: |-
+          **Acceptez 4 caractéristiques parmi les suivantes :** **(4 x 0.25 pt )**
+
+          - Présence d'une fosse océanique.
+          - prisme d'accrétion.
+          - Epaississement de la croûte continentale.
+          - présence d'une activité volcanique.
+          - Anomalies thermiques.
+        reasoning: |-
+          Lis le document 1 de gauche à droite, puis de haut en bas. Presque tout est écrit dessus.
+
+          - la **fosse océanique**, là où la plaque commence à plonger ;
+          - le **prisme d'accrétion** : des sédiments raclés et empilés au bord du continent ;
+          - les **volcans** sur le continent ;
+          - la **croûte continentale plus épaisse** sous les volcans : compare avec le bord droit ;
+          - les **anomalies thermiques** : les isothermes ne sont pas horizontales. Elles descendent avec la plaque, qui est froide.
+
+          Quatre suffisent. Une caractéristique par ligne, 0,25 point chacune.
+
+          **L'oubli fréquent :** les isothermes. Elles n'ont pas l'air d'une « caractéristique », et pourtant elles comptent.
+      - id: "2"
+        stem: |-
+          Le document 2 présente :
+
+          - Les résultats expérimentaux de la fusion partielle de la péridotite en fonction des conditions de température et de pression, dans deux cas :
+            - ① péridotite non hydratée.
+            - ② péridotite hydratée.
+
+          [[figure:2022-n-x4-document-2]]
+
+          **2.** En vous basant sur le document 2, **dégagez** les conditions nécessaires à la fusion partielle de la péridotite. **(1 pt)**
+        corrige_officiel: |-
+          Les conditions sont :
+
+          - la péridotite doit être hydratée (présence de l'eau) **0.25 pt**
+          - une profondeur entre 80km et 160km **0.25 pt**
+          - une température qui varie entre 800°C et 1250°C **0.25 pt**
+          - une pression entre 2,5 GPa et 5 GPa **0.25 pt**
+        reasoning: |-
+          Trois courbes, deux rôles.
+
+          - Le **solidus** (1 et 2) : la température où la roche **commence** à fondre. À gauche, elle est solide. À droite, elle fond en partie.
+          - Le **géotherme** (3) : la température qu'il fait **vraiment** à chaque profondeur, dans la zone de subduction.
+
+          La roche fond là où le géotherme passe **à droite** du solidus.
+
+          **Sans eau (courbe 1).** Le géotherme reste toujours à gauche : la péridotite ne fond pas.
+
+          **Avec eau (courbe 2).** Le géotherme passe à droite entre les deux points où les courbes se croisent. Dans cette zone, la péridotite fond en partie.
+
+          Il reste à lire cette zone sur les axes :
+
+          - profondeur : de 80 à 160 km environ ;
+          - pression : de 2,5 à 5 GPa environ ;
+          - température : le corrigé donne 800 à 1250 °C. Sur le dessin, on lit plutôt 900 à 1300 °C. L'axe a peu de graduations : une lecture proche est normale.
+
+          **L'oubli fréquent :** l'**eau**. C'est la première condition. Sans elle, les trois autres ne suffisent pas.
+      - id: "3"
+        stem: |-
+          **3.** En exploitant les données du document 1, **montrez** que ces conditions se réalisent dans la zone de subduction. **(1 pt)**
+        corrige_officiel: |-
+          Ces conditions se réalisent dans la zone de subduction car :
+
+          - la zone de fusion partielle se situe a une profondeur entre 80km et 150km , **0.25 pt**
+          - la zone de fusion partielle se recoupe avec l'isotherme 750°C et l'isotherme 1000°C **0.25 pt**
+          - la croûte océanique plongeante libère le H₂O **0.25 pt**
+          - Cette libération d'eau conduit à l'hydratation des péridotites **0.25 pt**
+        reasoning: |-
+          Reprends ta liste de la question 2. Pour chaque condition, cherche la preuve sur le document 1.
+
+          | Condition | Preuve sur le document 1 |
+          |---|---|
+          | profondeur (et pression) | la zone de fusion est entre 80 et 150 km |
+          | température | les isothermes 750 °C et 1000 °C la traversent |
+          | eau | deux flèches H₂O partent de la croûte océanique |
+
+          Termine par le lien : la croûte océanique plonge et **libère de l'eau**. Cette eau monte dans le manteau et **hydrate la péridotite**, qui fond alors en partie. C'est le magma des volcans.
+
+          **Le piège :** écrire que la plaque plongeante fond. Ce qui fond, c'est la **péridotite du manteau**, juste au-dessus d'elle.
+
+          **L'oubli fréquent :** dire « il y a de l'eau » sans dire d'où elle vient ni ce qu'elle fait. Ce sont deux idées, 0,25 point chacune.

@@ -715,3 +715,195 @@ entries:
           - Le Ca²⁺ continue de fuir : la contraction **dure**. C'est la contracture.
 
           **L'oubli fréquent :** passer directement de « canal ouvert » à « contracture ». L'énoncé dit « et les données précédentes » : utilise ce que tu as montré aux questions 1 et 2.
+
+  # 2022 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2022-normale-filiere-svt.md. Restitution : `examen_seul`.
+  - id: bk-2022-n-x0
+    title: "Restitution des connaissances"
+    intro: |-
+      Il est permis d'utiliser la calculatrice non programmable
+
+      **Première partie : Restitution des connaissances (5 pts)**
+    examen_seul: true
+    source:
+      year: 2022
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Partie I — Restitution des connaissances"
+    bareme_total: 5
+    duration_min: 30
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session normale, filière SVT, code NS 32F, page 1 sur 6 (https://www.alloschool.com/element/138541) ;
+        corrigé NR 32F, page 1 sur 4 (https://www.alloschool.com/element/138542). Le sujet imprime « Première partie ».
+        Barème : I 2 (1 + 1) + II 2 (0,5 x 4) + III 1 (0,25 x 4) = 5. Le tableau de deux colonnes du II est servi
+        proposition par proposition. Coquille du corrigé gardée : « aux réaction ».
+    questions:
+      - id: I-1
+        stem: |-
+          **I. Répondez** sur votre feuille de rédaction aux questions suivantes :
+
+          1 – **Définissez :** Chaîne respiratoire – Rendement énergétique. **(1 pt)**
+        corrige_officiel: |-
+          Acceptez toute définition correcte.
+
+          - **La chaîne respiratoire :** Ensemble de complexes protéiques et de molécules situés dans la membrane interne mitochondriale et participant aux réaction d'oxydoréduction libératrices d'énergie. **(0,5 pt)**
+          - **Le rendement énergétique :** Le pourcentage de l'énergie produite sous forme d'ATP par rapport à l'énergie potentielle du glucose. **(0,5 pt)**
+        reasoning: |-
+          **Chaîne respiratoire.** Trois éléments à placer :
+
+          - **quoi** : des complexes de protéines qui se passent des électrons ;
+          - **où** : dans la membrane **interne** de la mitochondrie ;
+          - **pour quoi faire** : des réactions d'oxydoréduction, qui libèrent de l'énergie.
+
+          **Rendement énergétique.** C'est une comparaison, donc un **pourcentage** :
+
+          énergie récupérée dans l'ATP ÷ énergie contenue dans le glucose × 100
+
+          Le reste de l'énergie n'est pas perdu au hasard : dans la respiration, il part en **chaleur**.
+
+          **L'oubli fréquent :** écrire « le nombre d'ATP produits ». Un rendement n'est pas une quantité. Il faut dire « par rapport à quoi ».
+      - id: I-2
+        revoir: pilote/muscle
+        stem: |-
+          2- **Citez** deux voies métaboliques de régénération d'ATP dans la cellule musculaire et **donnez** l'équation globale de chacune d'elles. **(1 pt)**
+        corrige_officiel: |-
+          Acceptez deux voies métaboliques parmi : **(2 x 0.5 pt)**
+
+          - Voie anaérobie alactique : ADP + PCr → ATP + Cr ou ADP + ADP → ATP + AMP
+          - Voie anaérobie lactique (fermentation lactique) : C₆H₁₂O₆ + 2ADP + 2Pi → 2 CH₃-CHOH-COOH + 2 ATP
+          - Voie aérobie (de la respiration cellulaire) : C₆H₁₂O₆ + 6O₂ + 36ADP + 36Pi → 6CO₂ + 6H₂O + 36ATP
+
+          **Acceptez:** C₆H₁₂O₆ + 6O₂ + 38ADP + 38Pi → 6CO₂ + 6H₂O + 38ATP
+        reasoning: |-
+          Il y a trois voies. On t'en demande **deux** : choisis celles que tu écris sans hésiter.
+
+          - **Anaérobie alactique** : sans dioxygène. Elle utilise la phosphocréatine (PCr) et donne 1 ATP par PCr.
+          - **Anaérobie lactique** : sans dioxygène. Elle utilise le glucose et donne 2 ATP par glucose.
+          - **Aérobie** : avec dioxygène. Elle utilise le glucose et donne 36 ou 38 ATP par glucose.
+
+          Le nom t'aide : « anaérobie » veut dire sans dioxygène ; « alactique » veut dire sans acide lactique.
+
+          **Vérifie ton équation.** Compte les carbones. Fermentation : 6 dans le glucose, 2 × 3 dans l'acide lactique. Respiration : 6 dans le glucose, 6 dans les 6 CO₂.
+
+          **L'oubli fréquent :** l'ADP à gauche et l'ATP à droite. La question porte sur l'ATP : sans lui, l'équation ne répond pas.
+
+          Pour les deux voies du glucose, ajoute aussi Pi à gauche. Avec la phosphocréatine, non : c'est elle qui donne son phosphate.
+      - id: II-1
+        points: 0.5
+        stem: |-
+          **II.** Pour chacune des données numérotées de 1 à 4, il y a une seule proposition correcte. **Recopiez**, sur votre feuille de rédaction, les couples (1, …) ; (2, …) ; (3, …) ; (4, …), et **adressez** à chaque numéro la lettre qui correspond à la suggestion correcte. **(2 pts)**
+
+          **1- Dans la mitochondrie :**
+
+          **a.** la sphère pédonculée transporte H⁺ vers l'espace intermembranaire ;
+
+          **b.** la sphère pédonculée est responsable de la phosphorylation de l'ADP ;
+
+          **c.** la membrane externe contient des protéines qui transportent les électrons vers le dioxygène ;
+
+          **d.** la membrane externe contient des enzymes d'oxydoréduction.
+        corrige_officiel: |-
+          **(1, b)** — **(0.5pt)**
+        reasoning: |-
+          La sphère pédonculée, c'est l'**ATP synthase**. Son travail : fabriquer l'ATP à partir d'ADP et de Pi. « Phosphorylation de l'ADP » dit exactement cela. Réponse **b**.
+
+          Pourquoi pas les autres ?
+
+          - **a** : c'est le mauvais sens. La **chaîne respiratoire** envoie les H⁺ vers l'espace intermembranaire. Par la sphère pédonculée, ils **reviennent** dans la matrice.
+          - **c** et **d** : la chaîne respiratoire et ses réactions d'oxydoréduction sont dans la membrane **interne**, pas externe.
+
+          **Le piège :** lire trop vite « externe ». Entoure ce mot dès que tu le vois.
+      - id: II-2
+        points: 0.5
+        stem: |-
+          **2- La réduction de NAD⁺ en NADH, H⁺ se fait au cours :**
+
+          **a.** de la glycolyse et du cycle de Krebs ;
+
+          **b.** de la glycolyse et des réactions de la chaîne respiratoire ;
+
+          **c.** du cycle de Krebs et des réactions de la chaîne respiratoire ;
+
+          **d.** des réactions de la chaîne respiratoire et de la phosphorylation de l'ADP.
+        corrige_officiel: |-
+          **(2, a)** — **(0.5pt)**
+        reasoning: |-
+          Réduire NAD⁺, c'est lui **donner** des électrons et de l'hydrogène. Ils viennent des molécules qu'on dégrade.
+
+          - **Glycolyse** : le glucose est dégradé, NAD⁺ est réduit.
+          - **Cycle de Krebs** : la dégradation continue, NAD⁺ est réduit.
+          - **Chaîne respiratoire** : c'est l'inverse. NADH,H⁺ **cède** ses électrons et redevient NAD⁺. Il est **oxydé**.
+
+          Toute réponse qui contient « chaîne respiratoire » tombe : b, c et d. Il reste **a**.
+      - id: II-3
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **3- L'ultrastructure du sarcomère montre que :**
+
+          **a.** la bande sombre est limitée par deux stries Z ;
+
+          **b.** la bande sombre est limitée par deux bandes H ;
+
+          **c.** le sarcomère est limité par deux stries Z ;
+
+          **d.** le sarcomère est limité par deux bandes H.
+        corrige_officiel: |-
+          **(3, c)** — **(0.5pt)**
+        reasoning: |-
+          Le sarcomère va d'une **strie Z** à la strie Z suivante. C'est sa définition : réponse **c**.
+
+          Pour éliminer les autres, dessine un sarcomère en trois secondes :
+
+          - les stries Z sont aux deux **bouts** ;
+          - la bande sombre est au **milieu** : elle ne touche pas les stries Z au repos ;
+          - la bande H est au milieu de la bande sombre. Il y en a **une** seule par sarcomère : elle ne peut rien limiter à deux.
+      - id: II-4
+        points: 0.5
+        revoir: pilote/muscle
+        stem: |-
+          **4- Les filaments fins de la myofibrille sont formés :**
+
+          **a.** d'actine, de myosine et de troponine ;
+
+          **b.** d'actine, de myosine et de tropomyosine ;
+
+          **c.** d'actine, de troponine et de tropomyosine ;
+
+          **d.** de myosine, de troponine et de tropomyosine.
+        corrige_officiel: |-
+          **(4, c)** — **(0.5pt)**
+        reasoning: |-
+          Un seul mot suffit : la **myosine** forme les filaments **épais**. Barre toutes les réponses qui la contiennent : a, b et d. Il reste **c**.
+
+          Le filament fin contient trois protéines :
+
+          - l'**actine**, où s'accroche la tête de myosine ;
+          - la **tropomyosine**, qui cache les sites d'accrochage au repos ;
+          - la **troponine**, où se fixe Ca²⁺ pour libérer ces sites.
+      - id: III
+        revoir: pilote/muscle
+        stem: |-
+          **III. Recopiez,** sur votre feuille de rédaction, les couples (1, …) ; (2, ….) ; (3, ….) ; (4, ….) et **adressez** à chacun des quatre numéros de l'ensemble 1 la lettre qui lui correspond parmi les cinq actions proposées de l'ensemble 2. **(1pt)**
+
+          | Ensemble 1 : Eléments chimiques | Ensemble 2 : Actions |
+          |---|---|
+          | 1. Dioxygène | a. se fixe sur la troponine. |
+          | 2. Ca²⁺ | b. se fixe sur la tête de myosine. |
+          | 3. NADH,H⁺ | c. accepteur final des électrons. |
+          | 4. ATP | d. hydrolyse l'ATP. |
+          | | e. transporteur d'hydrogène. |
+        corrige_officiel: |-
+          (1, c) ; (2, a) ; (3, e) ; (4, b) **(0.25pt×4)**
+        reasoning: |-
+          Commence par ce que tu sais, et barre au fur et à mesure.
+
+          - **Dioxygène → c.** Il reçoit les électrons au bout de la chaîne respiratoire : c'est l'accepteur final.
+          - **Ca²⁺ → a.** Il se fixe sur la troponine. C'est le signal qui permet la contraction.
+          - **NADH,H⁺ → e.** Il transporte l'hydrogène jusqu'à la chaîne respiratoire.
+          - **ATP → b.** Il se fixe sur la tête de myosine, qui se détache alors de l'actine.
+
+          Il y a cinq actions pour quatre éléments : une lettre reste seule. C'est **d**.
+
+          **Le piège :** écrire (4, d) parce que « ATP » est dans la phrase. L'ATP n'hydrolyse pas l'ATP : il **est** hydrolysé. C'est la tête de myosine qui le fait.

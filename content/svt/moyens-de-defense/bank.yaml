@@ -290,3 +290,130 @@ entries:
           **Vérifier.** Reviens à ton hypothèse et conclus. Par exemple : « L'hypothèse est confirmée : le THC affaiblit la réponse immunitaire contre les cellules tumorales, car il diminue la sécrétion de l'IFN-γ. »
 
           **L'oubli fréquent :** cette dernière phrase. Elle vaut 0,25 point.
+
+  # 2022 normale. Sujet et corrigé : docs/sujets/svt/epreuve-2022-normale-filiere-svt.md.
+  - id: bk-2022-n-x3
+    title: "Le corps face au virus de la grippe"
+    source:
+      year: 2022
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 3"
+    bareme_total: 3
+    duration_min: 18
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session normale, filière SVT, code NS 32F, pages 4 et 5 sur 6
+        (https://www.alloschool.com/element/138541) ; corrigé NR 32F, page 4 sur 4
+        (https://www.alloschool.com/element/138542). Barème : 1 + 0,5 + 0,75 + 0,75 = 3. L'énoncé imprime « (0, 5 pt) »,
+        avec une espace. Coquilles du corrigé gardées : « Sa quantités », « 2e jours ».
+    intro: |-
+      La grippe est une maladie infectieuse causée par le virus « *Influenza* » qui touche essentiellement les voies respiratoires supérieures. Dans le but de comprendre quelques caractéristiques des réponses immunitaires contre l'infection virale, on propose les données suivantes :
+
+      **Donnée 1 :** Le graphique du document 1 présente la quantité de virus dans le sang, la quantité des anticorps et des lymphocytes T cytotoxiques après contamination par le virus de la grippe.
+
+      [[figure:2022-n-x3-document-1]]
+    questions:
+      - id: "1"
+        stem: |-
+          **1.** En vous basant sur le document 1, **décrivez** les variations observées suite à la contamination par le virus de la grippe puis **déduisez** la nature de la réponse immunitaire mise en évidence contre ce virus. **(1 pt)**
+        corrige_officiel: |-
+          **Description :**
+
+          - Le virus apparait directement après la contamination. Sa quantités augmente (elle atteint 4,5 UA) puis diminue progressivement pour disparaitre au 12e jour **0.25 pt**
+          - Les lymphocytes apparaissent à partir du 2e jours. Leur quantité augmente progressivement, se stabilise ( à 5,5 UA) puis diminue progressivement après le 10e jour. **0.25 pt**
+          - Les anticorps apparaissent à partir du 5e jour. Leur quantité augmente progressivement, elle atteint la valeur de 5,5 UA, puis connait une légère diminution **0.25 pt**
+
+          **Déduction :**
+
+          La nature de la réponse immunitaire : réponse immunitaire spécifique à médiation humorale et cellulaire **0.25 pt**
+        reasoning: |-
+          **Décrire.** Trois courbes, donc trois phrases. Pour chacune : quand elle commence, son maximum, comment elle finit.
+
+          - **Virus** : part du jour 0, monte à 4,5 UA environ vers le jour 5, puis disparaît vers le jour 12.
+          - **Lymphocytes Tc** : partent après le jour 2, montent à 5,5 UA environ, restent stables jusqu'au jour 10, puis diminuent.
+          - **Anticorps** : partent vers le jour 5, montent à 5,5 UA environ après le jour 10, puis baissent un peu.
+
+          Une lecture à quelques dixièmes près est juste.
+
+          **Déduire.** Deux acteurs montent pendant que le virus recule :
+
+          - les **anticorps** : c'est la voie **humorale** ;
+          - les **lymphocytes T cytotoxiques** : c'est la voie **cellulaire**.
+
+          Pourquoi « spécifique » ? Les anticorps et les lymphocytes Tc visent un antigène précis. Il faut quelques jours pour les produire : c'est pour cela qu'ils arrivent après le virus.
+
+          La réponse est donc spécifique, à médiation humorale **et** cellulaire.
+
+          **L'oubli fréquent :** ne citer qu'une des deux voies, ou oublier le mot « spécifique ».
+      - id: "2"
+        points: 0.5
+        stem: |-
+          **Donnée 2 :** l'hémagglutinine est une protéine présente à la surface du virus de la grippe. Cette protéine lui permet de se fixer à un récepteur situé sur la cellule cible et ainsi de l'infecter.
+
+          Afin de déterminer l'action des anticorps anti-hémagglutinine contre l'infection par le virus de la grippe, on propose les données du document 2 :
+
+          [[figure:2022-n-x3-document-2]]
+
+          **2. En exploitant** les données du document 2, **expliquez** le mode d'action des anticorps contre le virus de la grippe. **(0, 5 pt)**
+        corrige_officiel: |-
+          Les anticorps anti-hémagglutinine se fixent sur les protéines hémagglutinine ce qui empêche les virus de reconnaitre les récepteurs de la cellule cible et empêche l'infection de cette cellule.
+        reasoning: |-
+          Pars de ce que fait le virus **sans** anticorps : son hémagglutinine se fixe au récepteur de la cellule, comme une clé dans une serrure. Puis il l'infecte.
+
+          **Avec** les anticorps :
+
+          - ils se fixent sur l'hémagglutinine : la clé est couverte ;
+          - le virus ne peut plus se fixer au récepteur ;
+          - la cellule n'est pas infectée.
+
+          On dit que le virus est **neutralisé**.
+
+          **Le piège :** écrire que l'anticorps « tue » le virus. Il le **bloque**. Et il se fixe sur le virus, pas sur la cellule : sur le document 2, les récepteurs de la cellule sont vides.
+      - id: 3-a
+        stem: |-
+          **Donnée 3 :** les lymphocytes T cytotoxiques (Tc) jouent un rôle primordial dans la lutte contre les virus. Afin de comprendre ce rôle, on réalise l'expérience suivante : on cultive des cellules dermiques (de la peau) de souris saines ainsi que d'autres infectées par un virus (virus A ou virus B) dans des milieux de culture convenables, puis on les soumet à différentes conditions expérimentales.
+
+          Le tableau du document 3 présente les conditions expérimentales et les résultats obtenus.
+
+          Le document 4 montre le mode d'action des lymphocytes Tc vis-à-vis des cellules infectées.
+
+          [[figure:2022-n-x3-document-3]]
+
+          [[figure:2022-n-x3-document-4]]
+
+          **3. a.** En exploitant les résultats du document 3, **dégagez** les conditions de lyse des cellules dermiques par les Tc. **(0,75 pt)**
+        corrige_officiel: |-
+          - La cellule doit être infectée. **0.25 pt**
+          - Les LTc doivent être sensibilisées contre le virus. **0.25 pt**
+          - Les LTc doivent être sensibilisées par le même virus qui a infecté la cellule cible. **0.25 pt**
+        reasoning: |-
+          Une seule case du tableau montre une lyse : Tc d'une souris infectée par A, avec une cellule infectée par A. Compare cette case aux autres, en changeant **une seule chose** à la fois.
+
+          - **La cellule est saine** (même ligne, première colonne) : pas de lyse. Il faut donc une cellule **infectée**.
+          - **Les Tc viennent d'une souris saine** (même colonne, ligne du dessus) : pas de lyse. Il faut donc des Tc **sensibilisés**, c'est-à-dire qui ont déjà rencontré le virus.
+          - **La cellule est infectée par B** (même ligne, dernière colonne) : pas de lyse. Il faut donc le **même** virus des deux côtés.
+
+          Trois comparaisons, trois conditions, 0,25 point chacune.
+
+          Le NB dit que toutes les souris sont de même souche. Cette condition ne change jamais dans le tableau : l'expérience ne la teste pas.
+
+          **L'oubli fréquent :** fondre les deux dernières conditions en une seule. Écris-les séparément.
+      - id: 3-b
+        stem: |-
+          **b.** À partir des données du document 4, **expliquez** comment les lymphocytes T cytotoxiques (Tc) interviennent dans l'élimination des cellules infectées par le virus. **(0,75 pt)**
+        corrige_officiel: |-
+          - Le récepteur T des LTc se fixe sur le complexe CMHI – antigène de la cellule infectée **0.25 pt**
+          - Libération des perforines et des granzymes **0.25 pt**
+          - Formation des pores dans la membrane de la cellule infectée et entrée du granzyme, entrainant le déclenchement de la mort de la cellule infectée (cellule cible) **0.25 pt**
+        reasoning: |-
+          Suis les flèches du document 4. Elles racontent trois étapes.
+
+          1. **Reconnaître.** Le récepteur T se fixe sur l'antigène porté par la molécule CMH I de la cellule infectée.
+          2. **Libérer.** Le lymphocyte vide ses vésicules. Il en sort de la perforine et des granzymes.
+          3. **Tuer.** La perforine forme des **pores** dans la membrane. Les granzymes entrent par ces pores et déclenchent la mort de la cellule : l'**apoptose**.
+
+          Sans la cellule, le virus ne peut plus se multiplier.
+
+          **Le piège :** échanger les deux molécules. **Per**forine **per**ce ; le granzyme entre et déclenche la mort.

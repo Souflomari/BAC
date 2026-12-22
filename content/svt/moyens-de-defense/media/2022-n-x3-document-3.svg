@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742 316" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Document 3 : tableau. En colonnes, les conditions de culture des cellules dermiques (cellules de la peau) : cellule dermique saine ; cellule dermique infectée par le virus A, qui porte des peptides issus du virus A (points noirs) ; cellule dermique infectée par le virus B, qui porte des peptides issus du virus B (triangles noirs). En lignes, l’origine des Tc ajoutées. Tc provenant d’une souris saine : pas de lyse des cellules dermiques dans les trois cas. Tc provenant d’une souris infectée par le virus A, 24h auparavant : pas de lyse pour la cellule saine ; lyse pour la cellule infectée par le virus A ; pas de lyse pour la cellule infectée par le virus B.">
+  <!--
+    Sujet de SVT 2022, session normale, filière SVT (NS 32F), exercice 3, document 3, page 5.
+  -->
+  <rect x="242" y="6" width="494" height="256" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M242 136L6 136L6 262L242 262" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M242 32L736 32" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M242 136L736 136" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M82 192L736 192" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M82 136L82 262" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M372 32L372 262" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <path d="M554 32L554 262" stroke="var(--figure-ink)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <text x="489" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Conditions de culture des cellules dermiques (cellules de la peau)</text>
+  <text x="250" y="50" fill="var(--figure-ink)" font-size="13">Cellule dermique</text>
+  <text x="250" y="66" fill="var(--figure-ink)" font-size="13">saine</text>
+  <ellipse cx="307" cy="106" rx="24" ry="13" fill="var(--figure-ink-soft)" fill-opacity="0.25" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="307" cy="106" r="6.5" fill="var(--figure-ink-soft)" fill-opacity="0.6" stroke="var(--figure-ink)" stroke-width="1"/>
+  <text x="380" y="50" fill="var(--figure-ink)" font-size="13">Cellule dermique infectée</text>
+  <text x="380" y="66" fill="var(--figure-ink)" font-size="13">par le virus A</text>
+  <ellipse cx="412" cy="106" rx="24" ry="13" fill="var(--figure-ink-soft)" fill-opacity="0.25" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="412" cy="106" r="6.5" fill="var(--figure-ink-soft)" fill-opacity="0.6" stroke="var(--figure-ink)" stroke-width="1"/>
+  <circle cx="412" cy="93" r="3.4" fill="var(--figure-ink)"/>
+  <circle cx="412" cy="119" r="3.4" fill="var(--figure-ink)"/>
+  <circle cx="388" cy="106" r="3.4" fill="var(--figure-ink)"/>
+  <circle cx="436" cy="106" r="3.4" fill="var(--figure-ink)"/>
+  <path d="M470 106L451 106" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M443 106L451 102.2L451 109.8z" fill="var(--figure-ink)"/>
+  <text x="476" y="94" fill="var(--figure-ink)" font-size="13">Peptide</text>
+  <text x="476" y="110" fill="var(--figure-ink)" font-size="13">issu du</text>
+  <text x="476" y="126" fill="var(--figure-ink)" font-size="13">virus A</text>
+  <text x="562" y="50" fill="var(--figure-ink)" font-size="13">Cellule dermique infectée</text>
+  <text x="562" y="66" fill="var(--figure-ink)" font-size="13">par le virus B</text>
+  <ellipse cx="594" cy="106" rx="24" ry="13" fill="var(--figure-ink-soft)" fill-opacity="0.25" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <circle cx="594" cy="106" r="6.5" fill="var(--figure-ink-soft)" fill-opacity="0.6" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M0 -9L6 3L-6 3z" transform="translate(575 96) rotate(-50)" fill="var(--figure-ink)"/>
+  <path d="M0 -9L6 3L-6 3z" transform="translate(613 96) rotate(50)" fill="var(--figure-ink)"/>
+  <path d="M0 -9L6 3L-6 3z" transform="translate(575 117) rotate(-130)" fill="var(--figure-ink)"/>
+  <path d="M0 -9L6 3L-6 3z" transform="translate(613 117) rotate(130)" fill="var(--figure-ink)"/>
+  <path d="M652 120L628 120" stroke="var(--figure-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M620 120L628 116.2L628 123.8z" fill="var(--figure-ink)"/>
+  <text x="658" y="94" fill="var(--figure-ink)" font-size="13">Peptide</text>
+  <text x="658" y="110" fill="var(--figure-ink)" font-size="13">issu du</text>
+  <text x="658" y="126" fill="var(--figure-ink)" font-size="13">virus B</text>
+  <text x="44" y="185" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Origine</text>
+  <text x="44" y="201" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">des Tc</text>
+  <text x="44" y="217" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">ajoutées</text>
+  <text x="90" y="158" fill="var(--figure-ink)" font-size="13">Tc provenant d’une</text>
+  <text x="90" y="174" fill="var(--figure-ink)" font-size="13">souris saine</text>
+  <text x="90" y="211" fill="var(--figure-ink)" font-size="13">Tc provenant d’une</text>
+  <text x="90" y="227" fill="var(--figure-ink)" font-size="13">souris infectée par le</text>
+  <text x="90" y="243" fill="var(--figure-ink)" font-size="13">virus A, 24h auparavant</text>
+  <text x="250" y="158" fill="var(--figure-ink)" font-size="13">Pas de lyse des</text>
+  <text x="250" y="174" fill="var(--figure-ink)" font-size="13">cellules dermiques</text>
+  <text x="380" y="158" fill="var(--figure-ink)" font-size="13">Pas de lyse des cellules</text>
+  <text x="380" y="174" fill="var(--figure-ink)" font-size="13">dermiques</text>
+  <text x="562" y="158" fill="var(--figure-ink)" font-size="13">Pas de lyse des cellules</text>
+  <text x="562" y="174" fill="var(--figure-ink)" font-size="13">dermiques</text>
+  <text x="250" y="219" fill="var(--figure-ink)" font-size="13">Pas de lyse des</text>
+  <text x="250" y="235" fill="var(--figure-ink)" font-size="13">cellules dermiques</text>
+  <text x="380" y="219" fill="var(--figure-ink)" font-size="13">Lyse des cellules</text>
+  <text x="380" y="235" fill="var(--figure-ink)" font-size="13">dermiques</text>
+  <text x="562" y="219" fill="var(--figure-ink)" font-size="13">Pas de lyse des cellules</text>
+  <text x="562" y="235" fill="var(--figure-ink)" font-size="13">dermiques</text>
+  <text x="371" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">NB : les souris origine des cellules dermiques et celles origine des Tc sont de même souche.</text>
+  <text x="371" y="308" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
+</svg>

@@ -276,3 +276,191 @@ entries:
           L'hypothèse est **réfutée**.
 
           **Le piège :** se dire que 3 %, c'est presque rien, et garder l'hypothèse. « Absolu » veut dire **aucun** recombiné. Un seul type de recombiné suffit à la réfuter.
+
+  - id: bk-2022-n-x2
+    title: "Ailes et couleur du corps chez la drosophile"
+    source:
+      year: 2022
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 2"
+    bareme_total: 4.5
+    duration_min: 27
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session normale, filière SVT, code NS 32F, pages 3 et 4 sur 6
+        (https://www.alloschool.com/element/138541) ; corrigé NR 32F, page 3 sur 4
+        (https://www.alloschool.com/element/138542). Barème : 0,75 + 1 + 1,25 + 0,25 + 1,25 = 4,5. Coquilles gardées :
+        « Au fils des générations » ; dans le corrigé, « corps claire », « liés aux sexe ». Le corrigé écrit les génotypes
+        en fraction, avec un double trait : rendus ici par « // ». Le NB, imprimé en tête de la page 4, est servi avec
+        la question 2, qui demande les génotypes. Document 2 : schéma redessiné, drosophiles simplifiées.
+    intro: |-
+      Dans le cadre de l'étude de la transmission de certains caractères héréditaires et de l'influence de certains facteurs de variation sur la structure génétique à l'échelle de la population chez la drosophile, on propose les données suivantes :
+
+      **Donnée 1 :** afin d'étudier le mode de transmission de deux caractères héréditaires relatifs à la taille des ailes et à la couleur du corps chez la drosophile, on dispose de trois lignées : la lignée A et la lignée B aux ailes longues (vg⁺) et à corps clair (b⁺) et la lignée C aux ailes vestigiales (vg) et corps noir (b). On réalise deux croisements.
+
+      **Croisement 1 :** entre des individus de la lignée A et des individus de la lignée C. La génération obtenue est constituée de drosophiles qui ont toutes des ailes longues et un corps clair.
+
+      Le document 1 présente la position relative de ces deux gènes (loci) de la drosophile, sur le chromosome 2.
+
+      [[figure:2022-n-x2-document-1]]
+    questions:
+      - id: "1"
+        stem: |-
+          **1. En exploitant** les résultats du croisement 1 et les données du document 1, **déterminez** le mode de transmission des deux caractères étudiés. **(0,75 pt)**
+        corrige_officiel: |-
+          Le croisement 1 a donné une génération de drosophiles homogène aux ailes longues et corps claire donc : **0.25 pt**
+
+          - L'allèle responsable des "ailes longues" est dominant (vg⁺)
+          - L'allèle responsable des "ailes vestigiales" est récessif (vg)
+          - L'allèle responsable du "corps clair" est dominant (b⁺)
+          - L'allèle responsable du "corps noir " est récessif (b)
+
+          Les deux gènes sont portés sur le même chromosome n° 2 donc ils sont liés. **0,25 pt**
+
+          Les deux gènes sont portés par un autosome donc les deux caractères ne sont pas liés aux sexe **0,25 pt**
+        reasoning: |-
+          « Le mode de transmission » cache **trois** réponses. Chacune vaut 0,25 point.
+
+          - **Dominant ou récessif ?** Regarde le croisement 1. Tous les descendants ont les ailes longues et le corps clair. Ce qui se voit est dominant : ailes longues (vg⁺) et corps clair (b⁺). Ce qui a disparu est récessif : ailes vestigiales (vg) et corps noir (b).
+          - **Liés ou indépendants ?** Regarde le document 1. Les deux gènes sont sur le **même** chromosome : ils sont liés.
+          - **Autosome ou chromosome sexuel ?** C'est le chromosome 2. Chez la drosophile, le chromosome 2 est un autosome : la transmission ne dépend pas du sexe.
+
+          **L'oubli fréquent :** s'arrêter à la dominance. Le document 1 est donné pour les deux autres réponses.
+      - id: "2"
+        stem: |-
+          **Croisement 2 :** entre des individus de la lignée B et des individus de la lignée C. La génération obtenue est constituée de :
+
+          - deux phénotypes parentaux :
+            - drosophiles aux ailes longues et à corps clair.
+            - drosophiles aux ailes vestigiales et à corps noir.
+          - deux phénotypes recombinés :
+            - drosophiles aux ailes longues et à corps noir.
+            - drosophiles aux ailes vestigiales et à corps clair.
+
+          **2.** En vous basant sur les résultats des deux croisements et sur les données du document 1, **donnez** les génotypes des trois lignées A, B et C. **Justifiez** votre réponse. **(1 pt)**
+
+          *NB : Utilisez les symboles* **(vg⁺, vg)** *pour les allèles du gène responsable de la forme des ailes et* **(b⁺, b)** *pour les allèles du gène responsable de la couleur du corps.*
+        corrige_officiel: |-
+          Le génotype de la lignée A est vg⁺ b⁺//vg⁺ b⁺ et le génotype de la lignée C est vg b//vg b. **0.25 pt**
+
+          **Justification** : les deux parents sont de lignée pure selon la première loi de Mendel et les allèles responsables du corps clair et des ailes longues sont dominants. **0,25 pt**
+
+          Le génotype de la lignée B : vg⁺ b⁺//vg b **0,25 pt**
+
+          **Justification** : La lignée C est pure et la descendance du deuxième croisement est constituée de 4 phénotypes. Donc la lignée B est hétérozygote pour les deux gènes. **0,25 pt**
+        reasoning: |-
+          Commence par la lignée la plus facile.
+
+          - **Lignée C** : ailes vestigiales, corps noir. Tout est récessif. Il n'y a qu'un génotype possible : vg b//vg b.
+          - **Lignée A** : ses descendants avec C se ressemblent **tous**. D'après la première loi de Mendel, A est pure : vg⁺ b⁺//vg⁺ b⁺.
+          - **Lignée B** : elle ressemble à A, mais sa descendance avec C montre **quatre** phénotypes. C ne donne que des gamètes vg b. Les quatre phénotypes viennent donc de quatre gamètes de B. B est hétérozygote pour les deux gènes : vg⁺ b⁺//vg b.
+
+          **Comment écrire.** Les gènes sont liés. Écris les deux allèles d'un même chromosome du **même** côté : vg⁺ b⁺//vg b. L'écriture vg⁺//vg b⁺//b est pour des gènes indépendants.
+
+          **Pour ranger les allèles de B :** les phénotypes « parentaux » sont ailes longues et corps clair, ailes vestigiales et corps noir. Un chromosome de B porte donc vg⁺ b⁺, l'autre vg b.
+      - id: "3"
+        stem: |-
+          **3.** En vous basant sur le document 1 et **à l'aide** d'un échiquier de croisement, **donnez** l'interprétation chromosomique du deuxième croisement (lignée B x lignée C) en déterminant les pourcentages attendus des gamètes et des différents phénotypes. **(1,25 pt)**
+        corrige_officiel: |-
+          **Interprétation chromosomique des résultats du deuxième croisement :**
+
+          | Parents : | lignée C | lignée B |
+          |---|:-:|:-:|
+          | Phénotypes : | [vg b] | [vg⁺b⁺] |
+          | Génotypes : | vg b//vg b | vg⁺ b⁺//vg b |
+          | Gamètes : **0.5 pt** | vg b 100% | vg⁺ b⁺ 40,5% ; vg b⁺ 9,5% ; vg⁺ b 9,5% ; vg b 40 ,5% |
+
+          Echiquier de croisement : **0.5 pt**
+
+          | Gamètes C \ Gamètes B | vg⁺ b⁺ 40,5% | vg⁺ b 9,5% | vg b⁺ 9,5% | vg b 40,5% |
+          |:-:|:-:|:-:|:-:|:-:|
+          | vg b 100% | vg⁺ b⁺//vg b 40,5% [vg⁺, b⁺] | vg⁺ b//vg b 9,5% [vg⁺, b] | vg b⁺//vg b 9,5% [vg , b⁺] | vg b//vg b 40,5% [vg , b] |
+
+          La descendance du deuxième croisement est constituée de : **0.25 pt**
+
+          - phénotypes parentaux : 40,5%[vg⁺b⁺] et 40,5% [vg b] ;
+          - phénotypes recombinés : 9,5% [vg b⁺] et 9,5% [vg⁺b].
+        reasoning: |-
+          Tout part de la **distance** entre les deux gènes. Le corrigé ne montre pas ce calcul ; le voici.
+
+          **1. La distance.** Sur le document 1 : 67 − 48 = **19 cM**.
+
+          **2. Le sens de ce nombre.** 1 cM correspond à 1 % de gamètes recombinés. Ici, **19 %** des gamètes de B sont recombinés.
+
+          **3. On partage.** Il y a deux sortes de gamètes recombinés, en parts égales : 19 ÷ 2 = **9,5 %** chacun.
+
+          **4. Le reste est parental.** 100 − 19 = 81 %. Deux sortes aussi : 81 ÷ 2 = **40,5 %** chacun.
+
+          | Gamètes de B | Sorte | Part |
+          |:-:|---|:-:|
+          | vg⁺ b⁺ | parental | 40,5 % |
+          | vg b | parental | 40,5 % |
+          | vg⁺ b | recombiné | 9,5 % |
+          | vg b⁺ | recombiné | 9,5 % |
+
+          Les gamètes recombinés viennent du **crossing-over**, pendant la prophase I de la méiose chez B.
+
+          **L'échiquier.** C ne donne que vg b, un gamète récessif qui ne cache rien. Chaque phénotype a donc la même part que le gamète de B.
+
+          **Vérifie :** 40,5 + 40,5 + 9,5 + 9,5 = 100.
+
+          **Le piège :** donner 19 % à chaque recombiné. 19 % est le total des **deux**.
+      - id: "4"
+        revoir: svt/genetique-populations
+        stem: |-
+          **Donnée 2 :** Pour étudier l'effet de certains facteurs sur la structure génétique d'une population de drosophiles, on propose l'expérience suivante :
+
+          Dans une enceinte d'élevage de drosophiles (document 2), on place une source suspendue de nourriture, puis on met une population composée de 20% d'individus aux ailes longues (phénotype sauvage) et 80% d'individus aux ailes vestigiales, c'est-à-dire de très petite taille (phénotype mutant).
+
+          Au fils des générations, on a compté périodiquement le nombre de drosophiles portant le phénotype « ailes vestigiales ». Le document 3 présente les résultats obtenus.
+
+          [[figure:2022-n-x2-document-2]]
+
+          [[figure:2022-n-x2-document-3]]
+
+          **4. Décrivez** l'évolution de la fréquence du phénotype « ailes vestigiales » au fil des générations (document 3). **(0,25 pt)**
+        corrige_officiel: |-
+          On observe que la fréquence du phénotype ailes vestigiales diminue au fil des générations. Elle passe de 0,8 (la 1ère génération) à 0,1 (la 50ème génération)
+        reasoning: |-
+          Décrire une courbe, c'est dire **le sens** et donner **deux valeurs**.
+
+          - Le sens : la fréquence **diminue**.
+          - Les valeurs : de **0,8** au départ à environ **0,1** à la 50ème génération.
+
+          Tu peux ajouter l'allure : la baisse est rapide au début (environ 0,4 dès la 5ème génération), puis lente.
+
+          **Le piège :** expliquer déjà. Le mot « décrivez » demande ce qu'on **voit**. Le « pourquoi » vient à la question 5.
+      - id: "5"
+        revoir: svt/genetique-populations
+        stem: |-
+          **5.** En exploitant les données de l'expérience, **expliquez** la variation de la fréquence du phénotype « ailes vestigiales » au fil des générations chez cette population de drosophiles. **Déduisez** le facteur responsable de la variation des fréquences phénotypiques observée. **(1,25 pt)**
+        corrige_officiel: |-
+          **Explication :**
+
+          Les individus à ailes vestigiales sont incapables de voler pour atteindre la nourriture **0.25 pt**
+
+          → La mort des individus à ailes vestigiales **0.25 pt**
+
+          → Diminution de la capacité de reproduction de ces individus et par conséquent la diminution de la transmission de l'allèle " ailes vestigiales " **0.25 pt**
+
+          → Diminution de la fréquence du phénotype "ailes vestigiales" **0.25 pt**
+
+          **Déduction** : Le facteur responsable de la variation de la fréquence phénotypique des individus à ailes vestigiales est la sélection naturelle (sélection négative envers les individus à ailes vestigiales) **0.25 pt**
+        reasoning: |-
+          La clé est dans le document 2 : la nourriture est **suspendue**. Pour manger, il faut voler.
+
+          Construis la chaîne, un maillon à la fois :
+
+          - des ailes très petites : ces drosophiles ne volent pas ;
+          - elles n'atteignent pas la nourriture : beaucoup **meurent** ;
+          - elles ont donc moins de **descendants** ;
+          - elles transmettent moins l'allèle vg ;
+          - à la génération suivante, ce phénotype est plus rare.
+
+          Et cela recommence à chaque génération. Le milieu trie les individus : c'est la **sélection naturelle**.
+
+          **L'oubli fréquent :** le maillon de la **reproduction**. Entre « elles meurent » et « la fréquence diminue », il faut dire qu'elles transmettent moins leur allèle.
+
+          **Le piège :** écrire que les ailes « ont changé » pour s'adapter. Aucune drosophile ne change. C'est la **proportion** des phénotypes qui change.

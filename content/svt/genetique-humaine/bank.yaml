@@ -375,3 +375,180 @@ entries:
           **Enfin la conclusion.** Le fœtus est malade seulement s'il est d//d. Il y a une seule case sur quatre : la probabilité est **1/4**, soit 25 %.
 
           **L'oubli fréquent :** la phrase de conclusion. Elle vaut 0,25 point, même si l'échiquier est juste.
+
+  - id: bk-2022-n-x1
+    title: "L'anémie de Blackfan-Diamont : du gène à l'arbre généalogique"
+    source:
+      year: 2022
+      session: normale
+      filiere: "SVT"
+      exercise_label: "Exercice 1"
+    bareme_total: 4.5
+    duration_min: 27
+    sourcing:
+      status: sourced
+      note: >-
+        2022 session normale, filière SVT, code NS 32F, pages 2 et 3 sur 6
+        (https://www.alloschool.com/element/138541) ; corrigé NR 32F, pages 1 et 2 sur 4
+        (https://www.alloschool.com/element/138542). Barème : 1 + 1,5 + 1 + 1 = 4,5. Coquilles gardées : « Diamont »,
+        « RSP19 », « sous-unité » au singulier dans la légende du document 1 ; dans le corrigé, « au grandes »,
+        « CUAAGA » (deux codons collés), « globules rouge ». Figure b du document 1 : schéma redessiné à notre main.
+    intro: |-
+      **Deuxième partie : Raisonnement scientifique et communication écrite et graphique (15 pts)**
+
+      L'anémie de **Blackfan-Diamont** est une maladie héréditaire rare, caractérisée particulièrement par un manque important en globules rouges et en hémoglobine contenue dans ces cellules. Elle est caractérisée aussi par une faiblesse musculaire et des problèmes cardiaques et respiratoires.
+
+      Afin de déterminer l'origine génétique de cette maladie et son mode de transmission, on propose les données suivantes :
+
+      **Donnée 1 :** On mesure la quantité des grandes sous-unités et celle des petites sous-unités des ribosomes chez un individu sain et chez un individu malade. La figure (a) du document 1 donne les résultats obtenus. La figure (b) montre l'intervention des ribosomes au cours de la synthèse de l'hémoglobine au niveau des cellules précurseurs des globules rouges chez un individu sain et chez un individu malade.
+
+      [[figure:2022-n-x1-document-1a]]
+
+      [[figure:2022-n-x1-document-1b]]
+    questions:
+      - id: "1"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **1. En vous basant** sur la figure (a) du document 1, **comparez** la quantité des petites sous-unités à celle des grandes sous-unités des ribosomes chez l'individu sain puis chez l'individu malade. **Expliquez,** à partir de la figure (b), le manque en hémoglobine observé chez l'individu malade. **(1pt)**
+        corrige_officiel: |-
+          **Comparaison :**
+
+          - Chez l'individu sain : la quantité des grandes sous-unités est égale à celle des petites sous-unités ( = 46UA ) ; **0.25 pt**
+          - Chez l'individu malade : la quantité des petites sous unités (= 23UA ) ne représente que la moitié de la quantité des grandes sous unités (= 46 UA) **0.25 pt**
+
+          **Explication :**
+
+          Manque des petites sous unités ribosomiques par rapport au grandes sous unités → formation d'un nombre faible de ribosomes fonctionnels → une faible traduction d'ARNm des hémoglobines → formation d'une faible quantité d'hémoglobine. **0.5 pt**
+        reasoning: |-
+          **Comparer.** Un individu à la fois, avec les valeurs lues sur la figure (a).
+
+          | | Grandes sous-unités | Petites sous-unités |
+          |---|:-:|:-:|
+          | Individu sain | ≈ 46 UA | ≈ 46 UA |
+          | Individu malade | ≈ 46 UA | ≈ 23 UA |
+
+          Chez l'individu sain, c'est égal. Chez le malade, il y a **deux fois moins** de petites que de grandes.
+
+          **Expliquer.** Un ribosome qui marche, c'est **une grande + une petite** sous-unité. Avance pas à pas sur la figure (b) :
+
+          - il manque des petites sous-unités ;
+          - des grandes restent donc seules : elles ne servent à rien ;
+          - il y a peu de ribosomes complets ;
+          - l'ARNm est peu traduit ;
+          - la cellule fabrique peu d'hémoglobine.
+
+          **Le piège :** dire que le malade « manque de ribosomes » sans dire pourquoi. C'est le manque de **petites** sous-unités qui rapporte les points.
+      - id: "2"
+        revoir: pilote/expression-genetique
+        stem: |-
+          **Donnée 2 :** Les analyses ont montré que les cellules précurseurs des globules rouges, chez les personnes malades, présentent un déficit dans la production de la protéine RSP19 nécessaire à la formation des petites sous-unités ribosomiques. Les chercheurs ont identifié le gène codant pour cette protéine. Le document 2 présente un fragment du brin non transcrit de l'allèle normal et un autre de l'allèle anormal responsable de la maladie. Le document 3 présente un extrait du code génétique.
+
+          [[figure:2022-n-x1-document-2]]
+
+          [[figure:2022-n-x1-document-3]]
+
+          **2. En vous basant** sur les documents 2 et 3, **donnez** les séquences d'ARNm et des acides aminés correspondant à l'allèle normal et à l'allèle anormal, puis **montrez** la relation gène-protéine-caractère. **(1,5 pts)**
+        corrige_officiel: |-
+          **L'ARNm et la séquence d'acides aminés correspondants à :**
+
+          **L'allèle normal :**
+
+          ARNm : CAG CAG GAG UUC GUC AGA GCC CUAAGA AGA
+
+          Séquence d'acides aminés : Gln - Gln - Ac.Glu - Phe - Val - Arg - Ala - Leu - Arg - Arg **0.25 pt**
+
+          **L'allèle anormal :**
+
+          ARNm : CAG CAG GAG UUC UUC AGA GCC CGA AGA AGA
+
+          Séquence d'acides aminés : Gln - Gln - Ac.Glu - Phe - Phe - Arg - Ala - Arg - Arg - Arg **0.25**
+
+          **Relation gène – protéine – caractère**
+
+          - Deux mutations par substitution au niveau du triplet 15 (substitution de G par T) et du triplet 18 (substitution de T par G) dans le brin non transcrit **0.25 pt** (on accepte le raisonnement, en se basant sur le brin transcrit)
+          - Synthèse de la protéine RSP19 anormale (non fonctionnelle) ce qui diminue la quantité des petites sous-unité ribosomiques **0.25pt**
+          - Formation d'un nombre faible de ribosomes fonctionnels **0.25pt**
+          - Production faible d'hémoglobine dans les globules rouge conduisant à l'apparition de la maladie Blackfan- Diamont (caractère) **0.25pt**
+        reasoning: |-
+          **L'ARNm.** Le sujet donne le brin **non transcrit**. Il a la même séquence que l'ARNm : remplace seulement chaque **T** par **U**.
+
+          **Les acides aminés.** Cherche chaque codon dans le document 3. Tout est identique, sauf deux triplets :
+
+          | Triplet | Allèle normal | Allèle anormal |
+          |:-:|:-:|:-:|
+          | 15 | GTC → GUC → Val | TTC → UUC → Phe |
+          | 18 | CTA → CUA → Leu | CGA → CGA → Arg |
+
+          Pour trouver le numéro : le premier triplet du fragment est le n° **11**, pas le n° 1. Compte à partir de 11.
+
+          **La relation gène-protéine-caractère.** Trois étages, dans l'ordre :
+
+          - **gène** : deux substitutions, aux triplets 15 et 18 ;
+          - **protéine** : deux acides aminés changent, la protéine RSP19 est anormale ;
+          - **caractère** : peu de petites sous-unités, donc peu de ribosomes, donc peu d'hémoglobine. C'est la maladie.
+
+          **L'oubli fréquent :** s'arrêter à la première différence. Il y a **deux** mutations : compare les dix triplets jusqu'au bout.
+
+          Dans le corrigé, « CUAAGA » est écrit d'un bloc. Ce sont deux codons : CUA puis AGA.
+      - id: 3-a
+        stem: |-
+          **Donnée 3 :** Le document 4 présente l'arbre généalogique d'une famille dont certains membres sont atteints de la maladie de Blackfan-Diamont.
+
+          [[figure:2022-n-x1-document-4]]
+
+          **3. a.** Sachant que les individus I₂, II₂ et II₆ sont homozygotes, **montrez** le mode de transmission de cette maladie. **(1 pt)**
+        corrige_officiel: |-
+          **a. Mode de transmission de la maladie Blackfan- Diamont :**
+
+          - Chaque individu malade est issu d'un parent malade (ou la maladie se manifeste dans toutes les générations), et puisque les individus I₂ ,II₂ et II₆ sont homozygotes, donc l'allèle responsable de la maladie est dominant et l'allèle normal est récessif **0.5 pt**
+          - La maladie touche les mâles et les femelles, donc l'allèle responsable de la maladie n'est pas porté par le chromosome Y,
+
+          Les mâles malades sont issus de mères saines, donc l'allèle responsable de la maladie n'est pas porté par le chromosome X.
+
+          → La maladie est portée par un autosome (chromosome non sexuel) **0.5 pt**
+        reasoning: |-
+          **Dominant ou récessif ?** Sers-toi de l'aide de l'énoncé. I₂ est saine et **homozygote** : elle n'a que des allèles normaux. Tous ses enfants reçoivent donc un allèle normal.
+
+          Or II₁, II₃, II₄ et II₅ sont **malades**. Ils ont un allèle normal, et pourtant la maladie se voit. L'allèle de la maladie est donc **dominant**.
+
+          **Sur quel chromosome ?** On élimine, un par un.
+
+          - **Sur Y ?** Il y a des femmes malades (II₃, II₄, III₄). Une femme n'a pas de Y. Donc non.
+          - **Sur X ?** Un garçon reçoit son X de sa **mère**. II₁ et II₅ sont malades, et leur mère I₂ n'a que des allèles normaux. Donc non.
+
+          Ni Y, ni X : l'allèle est porté par un **autosome**.
+
+          **Le piège :** écrire « la maladie est dans toutes les générations, donc elle est dominante », et s'arrêter là. C'est un indice, pas une preuve. La preuve, c'est l'homozygotie de I₂.
+      - id: 3-b
+        stem: |-
+          **b**. En vous aidant d'un échiquier de croisement, **calculez** la probabilité pour que le couple (II₅ et II₆) donne naissance à un enfant sain. **(1 pt)**
+
+          **(Utilisez les symboles B et b pour désigner les allèles du gène étudié).**
+        corrige_officiel: |-
+          **b. Calcul de probabilité:**
+
+          | Parents | II₅ | II₆ |
+          |---|:-:|:-:|
+          | Phénotypes | [B] | [b] |
+          | Génotypes **0.25 pt** | B//b | b//b |
+          | Gamètes **0.25 pt** | (50%) B/ et (50%) b/ | (100%) b/ |
+
+          Echiquier de croisement ; **0.25 pt**
+
+          | Gamètes II₆ \ Gamètes II₅ | (50%) B/ | (50%) b/ |
+          |:-:|:-:|:-:|
+          | (100%) b/ | (50%) B//b **[B]** | (50%) b//b **[b]** |
+
+          La probabilité d'avoir un enfant sain est de ½ (50% ) **0.25 pt**
+        reasoning: |-
+          Le corrigé note **B** l'allèle de la maladie (dominant) et **b** l'allèle normal (récessif).
+
+          **Le génotype de II₆.** Elle est saine : b//b. L'énoncé le confirme, elle est homozygote.
+
+          **Le génotype de II₅.** Il est malade : il a au moins un B. Son autre allèle ? Sa mère I₂ est b//b. Elle n'a pu lui donner que b. Il est donc **B//b**.
+
+          **Les gamètes.** II₅ en fait deux sortes : moitié B/, moitié b/. II₆ n'en fait qu'une : b/.
+
+          **La conclusion.** Une case sur deux donne b//b, un enfant sain. La probabilité est **½**, soit 50 %.
+
+          **L'oubli fréquent :** ne pas justifier B//b. Beaucoup écrivent B//B « parce qu'il est malade », et trouvent zéro enfant sain. Regarde toujours les parents.
