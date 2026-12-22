@@ -18,8 +18,8 @@
  *   wl    1 : le poids de chaque case remplie ; phe 1 : la barre du bilan ; ph2 1 : la barre en deux classes
  *   cls   un génotype : ses cases s'allument, les autres se grisent
  *   ti, su   le titre et le sous-titre
- * Chaque case a sa progression t, de 0 à 1 : 0 → 0,62 les gamètes glissent ; 0,62 → 0,82 ils se rejoignent ;
- * 0,8 → 1 le génotype naît. Ce que la scène cache jusqu'à la réponse : le génotype et le poids d'une case non
+ * Chaque case a sa progression t, de 0 à 1 : 0 → 0,62 les gamètes glissent ; 0,62 → 0,78 ils se rapprochent,
+ * sans se recouvrir ; 0,72 → 0,84 ils s'effacent ; 0,84 → 1 le génotype naît. Ce que la scène cache jusqu'à la réponse : le génotype et le poids d'une case non
  * remplie, les poids (`wl` 0), la barre (`phe` 0), les en-têtes de la génération suivante (`hq`).
  * Couleurs : des classes seulement ; le rouge n'est donné qu'au gamète en route et à l'en-tête qui le porte.
  */
@@ -74,20 +74,22 @@ export function scenesA(ctx, O) {
       const x3 = [0, 0, 0], fait = [0, 0, 0], tot = [0, 0, 0];
       D.cells.forEach((x, i) => {
         const t = prog[i], c = this.cells[i], f = this.fl[i];
-        const glide = lisse(clamp(t / 0.62, 0, 1)), merge = lisse(clamp((t - 0.62) / 0.2, 0, 1)), born = lisse(clamp((t - 0.8) / 0.2, 0, 1));
+        const glide = lisse(clamp(t / 0.62, 0, 1)), merge = lisse(clamp((t - 0.62) / 0.16, 0, 1)), fond = lisse(clamp((t - 0.72) / 0.12, 0, 1)), born = lisse(clamp((t - 0.84) / 0.16, 0, 1));
         const cx = cxOf(x.ci), cy = cyOf(x.ri);
         const nee = t > 0.9, hl = !!p.cls && x.geno === p.cls && nee;
         c.r.setAttribute("class", `cell${hl ? " hl-a" : ""}`);
         c.g.style.opacity = p.cls && !hl && nee ? 0.6 : 1;
-        // les gamètes : de leurs en-têtes jusqu'au-dessus et en dessous du centre, puis ensemble au centre
-        const yc = lerp(lerp(YG, cy - 30, glide), cy - 4, merge), yr = lerp(cy + 34, cy + 4, merge), xr = lerp(HX - 20, cx, glide);
-        f.c.setAttribute("x", f1(cx)); f.c.setAttribute("y", f1(yc));
-        f.r.setAttribute("x", f1(xr)); f.r.setAttribute("y", f1(yr));
-        const vol = t > 0.001 ? 1 - born : 0;
+        // les gamètes : de leurs en-têtes jusqu'au-dessus et en dessous du centre, puis l'un contre l'autre
+        const yc = lerp(lerp(YG, cy - 30, glide), cy - 10, merge), yr = lerp(cy + 34, cy + 28, merge), xr = lerp(HX - 20, cx, glide);
+        // en route vers la seconde colonne ou la seconde ligne, le gamète contourne le contenu de la case traversée
+        const arc = Math.sin(Math.PI * glide);
+        f.c.setAttribute("x", f1(cx + (x.ri ? 80 * arc : 0))); f.c.setAttribute("y", f1(yc));
+        f.r.setAttribute("x", f1(xr)); f.r.setAttribute("y", f1(yr + (x.ci ? 30 * arc : 0)));
+        const vol = t > 0.001 ? 1 - fond : 0;
         show(f.c, vol); show(f.r, vol);
         if (t > 0.001 && t < 0.85) { actCol.add(x.ci); actRow.add(x.ri); }
         // le génotype naît de la rencontre ; le poids se pose dessous, seulement dans une case remplie
-        const sw = wl > 0.01 ? 1 : 0, nl = 1 + sw, y0 = (j) => cy + (j - (nl - 1) / 2) * 44 + 10;
+        const nl = 1 + wl, y0 = (j) => cy + (j - (nl - 1) / 2) * 44 + 10;
         setFx(c.geno, t > 0.001 ? x.geno : "", 34); setFx(c.w, t > 0.001 ? x.wl : "", 28);
         c.geno.setAttribute("y", f1(y0(0))); c.w.setAttribute("y", f1(y0(1)));
         show(c.geno, born); show(c.w, born * wl);
