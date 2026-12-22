@@ -13,7 +13,7 @@
  * trisomie 21 ne sont jamais tirées (aucune source n'en donne l'écriture). Les barèmes sont « indicatifs ».
  */
 import {
-  arbreExo, svgArbre, genotypesCertains, compte, grilleX, fLab, lab, LETTRES, SYNDROMES, caryo, gametesNd, etiqN, etiqGamete, oeufX, oeuf21, sexeDe,
+  arbreExo, svgArbre, genotypesCertains, compte, grilleX, fLab, lab, LETTRES, SYNDROMES, caryo, gametesNd, etiqN, etiqGamete, oeufX, oeuf21, sexeDe, diploide,
 } from "../genetique-humaine-outils.js";
 
 const CAP = (...ids) => ids.flatMap((id) => [`svt-svt ${id}`, `svt-sma ${id.replace(/^3\.3/, "1.3").replace(/^3\.1/, "1.1").replace(/^3\.2/, "1.2")}`]);
@@ -42,17 +42,17 @@ function opts1(h, mode, A) {
       ]),
       opt(`${parents}, sains, ont un enfant malade, ${L(ev.enfant)} : l’allèle est porté par X`, false, "Tu as pris « récessif » pour « lié au sexe ». Des parents sains qui ont un enfant malade prouvent que l’allèle est récessif, pas sur quel chromosome il est.", "récessif pris pour lié au sexe"),
     ] : [
-      opt(`${L(ev.pere)} ne porte pas l’allèle et son fils ${L(ev.fils)} est malade : l’allèle vient de la mère, il est porté par X`, true),
-      opt(`${L(ev.fils)} est un fils malade, et tous les malades de l’arbre sont des hommes : l’allèle est porté par Y`, false, "Tu as pris « seuls des hommes sont malades » pour une preuve de Y. Un gène de Y passe du père à tous ses fils ; ici le père ne porte pas l’allèle.", "seuls des hommes malades : Y"),
-      opt(`${parents}, sains, ont un fils malade, ${L(ev.fils)} : l’allèle est porté par un autosome`, false, "Tu as confondu récessif et autosome. Un père qui ne porte pas l’allèle ne peut pas donner la maladie à son fils si le gène est sur un autosome.", "récessif pris pour autosome"),
+      opt(`${L(ev.pere)}, sans l’allèle, a un fils malade, ${L(ev.fils)}, qui le tient de sa mère : l’allèle est porté par X`, true),
+      opt(`${L(ev.pere)}, sans l’allèle, a un fils malade, ${L(ev.fils)}, et seuls des hommes sont malades : l’allèle est porté par Y`, false, "Tu as pris « seuls des hommes sont malades » pour une preuve de Y. Un gène de Y passe du père à tous ses fils ; ici le père ne porte pas l’allèle.", "seuls des hommes malades : Y"),
+      opt(`${L(ev.pere)}, sans l’allèle, et ${L(ev.mere)}, saine, ont un fils malade, ${L(ev.fils)} : l’allèle est porté par un autosome`, false, "Tu as confondu récessif et autosome. Un père qui ne porte pas l’allèle ne peut pas donner la maladie à son fils si le gène est sur un autosome.", "récessif pris pour autosome"),
     ];
     return { dom, chr };
   }
   // autosomique dominant
   const dom = [
     opt(`${L(ev.homo)}, saine et homozygote, a un enfant malade, ${L(ev.enfant)} : l’allèle est dominant`, true),
-    opt(`${L(ev.homo)}, saine, a un enfant malade, ${L(ev.enfant)} : l’allèle est récessif`, false, "Tu as conclu « récessif » à partir d’un seul parent sain. Une mère homozygote saine ne cache aucun allèle : l’allèle de son enfant vient de son père malade.", "un enfant malade d’un seul parent sain"),
-    opt(`les malades sont nombreux dans l’arbre (${nMal} sur ${tot}) : l’allèle est dominant`, false, "Tu as pris « dominant » pour « fréquent ». Le nombre de malades ne prouve pas la dominance.", "dominant pris pour fréquent"),
+    opt(`${L(ev.homo)}, saine et homozygote, a un enfant malade, ${L(ev.enfant)} : l’allèle est récessif`, false, "Tu as conclu « récessif » à partir d’un seul parent sain. Une mère homozygote saine ne cache aucun allèle : l’allèle de son enfant vient de son père malade.", "un enfant malade d’un seul parent sain"),
+    opt(`${L(ev.homo)} est homozygote et les malades sont nombreux (${nMal} sur ${tot}) : l’allèle est dominant`, false, "Tu as pris « dominant » pour « fréquent ». Le nombre de malades ne prouve pas la dominance.", "dominant pris pour fréquent"),
   ];
   const critere = h.pick(["pere", "fils"]);
   const effectif = opt(`${pl(cm.h, "homme")} et ${pl(cm.f, "femme")} sont malades : l’allèle est porté par X`, false, "Tu as conclu d’un effectif. Un nombre de malades ne localise aucun gène : ce sont les couples parent-enfant qui testent X.", "effectif pris pour preuve");
@@ -123,7 +123,8 @@ const ex2 = {
   gen(h) {
     const mode = h.pick(["AR", "AD", "XR"]), l = h.pick(LETTRES), A = arbreExo(h, mode), { fam, ev } = A, [a, b] = l;
     const certains = genotypesCertains(mode, fam);
-    const sels = h.melange(fam.pers.filter((p) => certains[p.id].length === 1 && p.g < 2)).slice(0, 2);
+    // le père dont l’énoncé dit « ne porte pas l’allèle » n’est pas demandé : son génotype y serait déjà
+    const sels = h.melange(fam.pers.filter((p) => certains[p.id].length === 1 && p.g < 2 && !(mode === "XR" && p.id === ev.pere))).slice(0, 2);
     const nom = mode === "AR" ? "autosomique récessif" : mode === "AD" ? "autosomique dominant" : "récessif lié au chromosome X";
     const fmt = (p, code) => {
       if (mode !== "XR") return GENO[mode](code, l);
@@ -322,11 +323,11 @@ const ex5 = {
       opt("on ne peut pas le savoir", false, "Les gonosomes sont donnés dans l’énoncé : avec un Y, c’est un homme ; sans Y, une femme.", "sexe illisible au caryotype"),
     ]) });
     if (!S.t21) {
-      const bonne = K.formule, auto1 = K.sx.length > 1 ? `2n = ${K.total} = ${K.auto + 1}A + ${K.sx.slice(1)}` : `2n = ${K.total} = ${K.auto + 1}A`, gam = K.auto / 2;
+      const bonne = K.formule, auto1 = K.sx.length > 1 ? `${diploide(K.total)} = ${K.auto + 1}A + ${K.sx.slice(1)}` : `${diploide(K.total)} = ${K.auto + 1}A`, gam = K.auto / 2;
       questions.push({ type: "qcm", q: "Quelle est sa formule chromosomique ?", options: h.melange([
         opt(bonne, true),
         opt(auto1, false, `Tu as compté un gonosome parmi les autosomes. Il y a ${K.auto} autosomes ; les gonosomes s’écrivent à part.`, "gonosome compté en autosome"),
-        opt(`n = ${gam + 1} = ${gam}A + ${K.sx[0]}`, false, "Tu as écrit la formule d’un gamète. Un caryotype de cellule diploïde s’écrit 2n = total.", "formule d’un gamète pour celle de la cellule"),
+        opt(`n = ${gam + 1} = ${gam}A + ${K.sx[0]}`, false, "Tu as écrit la formule d’un gamète. Une cellule du corps a deux jeux de chromosomes : sa formule part de 2n, avec le total compté.", "formule d’un gamète pour celle de la cellule"),
       ]) });
     }
     return {

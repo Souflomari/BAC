@@ -167,7 +167,7 @@ export function scenesB(ctx, O, GR) {
         const cols = D.cols.length, rows = D.rows.length;
         const haut = n === 1 ? 190 : 150 + gi * 215, cw = n === 1 ? 360 : 330, ch = n === 1 ? 160 : 100;
         const left = 500 - (cols * cw) / 2 + 70;
-        o.sub = fx(gg, 500, haut - 52, D.sub, "t-lab2 s-ink", "middle", 24);
+        o.sub = fx(gg, 500, haut - (n === 1 ? 66 : 52), D.sub, "t-lab2 s-ink", "middle", 24);
         o.colH = D.cols.map((c, i) => fx(gg, left + cw * (i + 0.5), haut - 14, `${c.pl} ${c.t}`, "t-lab2 s-ink", "middle", 28));
         o.rowH = D.rows.map((r, i) => fx(gg, left - 12, haut + ch * (i + 0.5) + 8, `${r.pl} ${r.t}`, "t-lab2 s-ink", "end", 28));
         o.cells = D.cells.map((c, i) => {

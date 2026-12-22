@@ -384,11 +384,13 @@ export function grilleX(mere, pere, dom, rec) {
 }
 
 /* ---------- les caryotypes et les formules ---------- */
+/** l'écriture diploïde d'un total : « 2n » n'est écrit que pour un nombre normal, « 2n + 1 » ou « 2n − 1 » sinon */
+export const diploide = (total) => { const d = total - ESPECES.homme46.n2; return `2n${d ? ` ${d > 0 ? "+" : "−"} ${Math.abs(d)}` : ""} = ${total}`; };
 /** { auto, total, formule } pour un caryotype humain : sx « XY », « XXY », « X »… ; t21 : un 21 de plus */
 export function caryo(sx, t21 = false) {
   const auto = ESPECES.homme46.auto * 2 + (t21 ? 1 : 0), total = auto + sx.length;
-  // « 2n = N » n'est écrit que pour un nombre normal : la notation d'une trisomie n'est pas vérifiée (source 6), on écrit alors le nombre seul
-  return { auto, total, sx, formule: `2n = ${total} = ${auto}A + ${sx}`, cnt: t21 ? `${total} chromosomes` : `2n = ${total}` };
+  // le compte seul : « 2n = N » pour un nombre normal, « N chromosomes » pour une anomalie du nombre
+  return { auto, total, sx, formule: `${diploide(total)} = ${auto}A + ${sx}`, cnt: total !== ESPECES.homme46.n2 ? `${total} chromosomes` : diploide(total) };
 }
 export const CARYO = {
   normal: caryo("XY"), fille: caryo("XX"), klinefelter: caryo("XXY"), turner: caryo("X"),
@@ -420,9 +422,9 @@ export const etiqGamete = (c) => `${ESPECES.homme46.auto}A${c ? " + " + "X".repe
 /** l'œuf d'un gamète de la mère (c exemplaires de X) et d'un gamète du père (« X » ou « Y ») */
 export function oeufX(c, pere) {
   const sx = "X".repeat(c) + pere, A = ESPECES.homme46.auto * 2;
-  const t = A + sx.length;
+  const t = A + sx.length, d = diploide(t);
   // formule : texte brut ; formuleH : pour une option (HTML) ; formuleS : pour une scène (2*n* : italique)
-  return { A, sx, total: t, formule: `2n = ${t} = ${A}A + ${sx}`, formuleH: `2<i>n</i> = ${t} = ${A}A + ${sx}`, formuleS: `2*n* = ${t} = ${A}A + ${sx}` };
+  return { A, sx, total: t, formule: `${d} = ${A}A + ${sx}`, formuleH: `${d.replace("2n", "2<i>n</i>")} = ${A}A + ${sx}`, formuleS: `${d.replace("2n", "2*n*")} = ${A}A + ${sx}` };
 }
 /** l'œuf quand c'est la paire 21 : le gamète porte c exemplaires, le partenaire en porte un */
 export const oeuf21 = (c) => ({ n21: c + 1, total: ESPECES.homme46.n2 + (c - 1) });
@@ -431,7 +433,7 @@ export const oeuf21 = (c) => ({ n21: c + 1, total: ESPECES.homme46.n2 + (c - 1) 
 // la fraction du frère sain, lue sur l'échiquier N//n × N//n (cases saines, dont les hétérozygotes)
 const FRERE_SAIN = (() => { const s = grilleAuto(["N", "n"], ["N", "n"], "N", "n").filter((c) => !c.ill); return fLab(s.filter((c) => c.hetero).length, s.length); })();
 export const PIEGES_FIN = [
-  ["Un couple et son enfant tranchent : un test par question.", "Dominance d’abord, chromosome ensuite : jamais un seul test pour deux questions."],
+  ["Un couple et son enfant tranchent : un test par question.", "Dominance d’abord, chromosome ensuite : deux questions."],
   ["Allèle récessif : une fille malade d’un père sain, donc pas sur X.", "Des femmes malades : pas sur Y ; alors seulement, l’autosome."],
   [`Récessif, parents sains : ${FRERE_SAIN} de chances d’être porteur.`, "Frère ou sœur sains d’un malade ; un nouvel enfant garde son risque."],
   ["Une non-disjonction fait des gamètes n + 1 et n − 1.", "Une erreur de division I ou de division II : on compte les gamètes."],
