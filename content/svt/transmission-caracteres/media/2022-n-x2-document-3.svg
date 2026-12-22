@@ -50,7 +50,7 @@
   <path d="M504 267.1L504 276.1" stroke="var(--figure-ink)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
   <text x="504" y="291.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">50</text>
   <path d="M49.2 88.2C54.3 121.6 59.7 155.1 85.2 176.5C110.8 198 157.5 206.8 202.2 217.4C247.2 228.1 311.1 235.9 354.7 241.2C398.3 246.6 438.7 247.7 463.6 249.5C488.6 251.1 496.7 250.9 504.6 250.9" stroke="var(--figure-ink)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
-  <text x="66" y="24" fill="var(--figure-ink)" font-size="13" font-weight="600">Fréquence du phénotype « ailes vestigiales »</text>
+  <text x="66" y="24" fill="var(--figure-ink)" font-size="13" font-weight="600">Fréquence du phénotype « ailes vestigiales »</text>
   <text x="548" y="308.1" fill="var(--figure-ink)" font-size="13" text-anchor="end" font-weight="600">Générations</text>
   <text x="280" y="328" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
 </svg>

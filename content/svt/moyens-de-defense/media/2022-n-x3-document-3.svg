@@ -61,6 +61,6 @@
   <text x="380" y="235" fill="var(--figure-ink)" font-size="13">dermiques</text>
   <text x="562" y="219" fill="var(--figure-ink)" font-size="13">Pas de lyse des cellules</text>
   <text x="562" y="235" fill="var(--figure-ink)" font-size="13">dermiques</text>
-  <text x="371" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">NB : les souris origine des cellules dermiques et celles origine des Tc sont de même souche.</text>
+  <text x="371" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">NB : les souris origine des cellules dermiques et celles origine des Tc sont de même souche.</text>
   <text x="371" y="308" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Document 3</text>
 </svg>

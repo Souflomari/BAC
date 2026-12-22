@@ -4,7 +4,7 @@
     Sur le sujet, les numéros 15 et 20 sont un peu décalés ; ici, chaque numéro est au-dessus de son triplet.
   -->
   <rect x="6" y="6" width="628" height="156" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
-  <text x="16" y="29" fill="var(--figure-ink)" font-size="13" font-weight="600">Numéros des triplets :</text>
+  <text x="16" y="29" fill="var(--figure-ink)" font-size="13" font-weight="600">Numéros des triplets :</text>
   <text x="232" y="29" fill="var(--figure-ink)" font-size="13" text-anchor="middle">11</text>
   <text x="396" y="29" fill="var(--figure-ink)" font-size="13" text-anchor="middle">15</text>
   <text x="601" y="29" fill="var(--figure-ink)" font-size="13" text-anchor="middle">20</text>
