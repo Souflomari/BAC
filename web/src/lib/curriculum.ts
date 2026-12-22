@@ -41,13 +41,11 @@ export interface Chapter {
    * (§3 below, the lesson page itself stays ungated), and no filière chosen
    * means show everything.
    *
-   * GROUNDING NOTE: per the new cadre extraction
-   * (maths-sexp.yaml (supprimé le 2026-10-22), PROPOSITION status — not yet
-   * owner-validated), SExp excludes "Arithmétique" and "Structures
-   * algébriques" from the maths programme structure it derives entirely,
-   * rather than scoping them per-filière the way this field does. Adjust
-   * this field (and which chapters carry it) once the owner validates the
-   * SExp curriculum against the official cadre.
+   * SOURCE : les cadres officiels 2025 (`docs/referentiel/*.yaml`), dont chaque
+   * capacité nomme ses chapitres (`notions_app`). Un chapitre absent du cadre
+   * d'une filière ne lui est pas proposé. Liste vide : aucun cadre ne le demande
+   * (le rôle des enzymes) ; il n'apparaît que sans filière choisie. La théorie
+   * des plaques n'a pas de capacité à elle, elle sert la géologie de PC et de SVT.
    */
   filieres?: FiliereId[];
 }
@@ -122,7 +120,7 @@ const MATHS: Subject = {
     {
       title: "Géométrie",
       chapters: [
-        { slug: "geometrie-espace", title: "Géométrie dans l’espace" },
+        { slug: "geometrie-espace", title: "Géométrie dans l’espace", filieres: ["pc", "svt"] },
       ],
     },
     {
@@ -162,7 +160,7 @@ const PC: Subject = {
         { slug: "rc-charge", title: "Dipôle RC" },
         { slug: "dipole-rl", title: "Dipôle RL" },
         { slug: "rlc-serie", title: "Oscillations libres dans un circuit RLC série" },
-        { slug: "ondes-em-modulation", title: "Ondes électromagnétiques — modulation d’amplitude" },
+        { slug: "ondes-em-modulation", title: "Ondes électromagnétiques — modulation d’amplitude", filieres: ["pc", "sm-a", "sm-b"] },
       ],
     },
     {
@@ -170,10 +168,10 @@ const PC: Subject = {
       chapters: [
         { slug: "lois-de-newton", title: "Lois de Newton" },
         { slug: "chute-mouvements-plans", title: "Chute libre et mouvements plans" },
-        { slug: "rotation-axe-fixe", title: "Rotation autour d’un axe fixe" },
+        { slug: "rotation-axe-fixe", title: "Rotation autour d’un axe fixe", filieres: ["pc", "sm-a", "sm-b"] },
         { slug: "systemes-oscillants", title: "Systèmes oscillants" },
         { slug: "aspects-energetiques", title: "Aspects énergétiques" },
-        { slug: "atome-mecanique-newton", title: "Atome et mécanique de Newton" },
+        { slug: "atome-mecanique-newton", title: "Atome et mécanique de Newton", filieres: ["pc", "sm-a", "sm-b"] },
       ],
     },
     {
@@ -196,7 +194,7 @@ const PC: Subject = {
       chapters: [
         { slug: "evolution-spontanee", title: "Évolution spontanée d’un système" },
         { slug: "piles", title: "Piles et récupération de l’énergie" },
-        { slug: "electrolyse", title: "Transformations forcées — électrolyse" },
+        { slug: "electrolyse", title: "Transformations forcées — électrolyse", filieres: ["pc", "sm-a", "sm-b"] },
       ],
     },
     {
@@ -218,32 +216,32 @@ const SVT: Subject = {
     {
       title: "Consommation de la matière organique et flux d’énergie",
       chapters: [
-        { slug: "liberation-energie-matiere-organique", title: "La libération de l’énergie emmagasinée dans la matière organique" },
-        { slug: "role-enzymes", title: "Le rôle des enzymes dans la digestion" },
+        { slug: "liberation-energie-matiere-organique", title: "La libération de l’énergie emmagasinée dans la matière organique", filieres: ["pc", "svt"] },
+        { slug: "role-enzymes", title: "Le rôle des enzymes dans la digestion", filieres: [] },
       ],
     },
     {
       title: "Génétique",
       chapters: [
         { slug: "transmission-caracteres", title: "Les lois statistiques de transmission des caractères" },
-        { slug: "genetique-humaine", title: "La génétique humaine" },
-        { slug: "genetique-populations", title: "La génétique des populations" },
+        { slug: "genetique-humaine", title: "La génétique humaine", filieres: ["svt", "sm-a"] },
+        { slug: "genetique-populations", title: "La génétique des populations", filieres: ["svt", "sm-a"] },
       ],
     },
     {
       title: "Immunologie",
       chapters: [
-        { slug: "soi-non-soi", title: "Le soi et le non-soi" },
-        { slug: "moyens-de-defense", title: "Les moyens de défense de l’organisme" },
-        { slug: "dysfonctionnements-immunitaires", title: "Dysfonctionnements et aides du système immunitaire" },
+        { slug: "soi-non-soi", title: "Le soi et le non-soi", filieres: ["svt"] },
+        { slug: "moyens-de-defense", title: "Les moyens de défense de l’organisme", filieres: ["svt"] },
+        { slug: "dysfonctionnements-immunitaires", title: "Dysfonctionnements et aides du système immunitaire", filieres: ["svt"] },
       ],
     },
     {
       title: "Géologie — Tectonique des plaques",
       chapters: [
-        { slug: "theorie-tectonique-plaques", title: "La théorie de la tectonique des plaques" },
-        { slug: "chaines-de-montagnes", title: "Les chaînes de montagnes et la tectonique" },
-        { slug: "granitisation-deformation", title: "La granitisation et la déformation des roches" },
+        { slug: "theorie-tectonique-plaques", title: "La théorie de la tectonique des plaques", filieres: ["pc", "svt"] },
+        { slug: "chaines-de-montagnes", title: "Les chaînes de montagnes et la tectonique", filieres: ["pc", "svt"] },
+        { slug: "granitisation-deformation", title: "La granitisation et la déformation des roches", filieres: ["pc", "svt"] },
       ],
     },
   ],
@@ -496,7 +494,8 @@ export const DEFAULT_SUBJECT_ORDER: SubjectId[] = ["maths", "pc", "svt", "philo"
 export function premiereDuParcours(
   builtIds: Set<string>,
   filiereId: FiliereId | null = null,
-  ordre: SubjectId[] = DEFAULT_SUBJECT_ORDER
+  // sans ordre donné, celui de la filière : une élève de SVT commence par la SVT, pas par les maths
+  ordre: SubjectId[] = getFiliere(filiereId)?.subjects.map((s) => s.id) ?? DEFAULT_SUBJECT_ORDER
 ): string | null {
   for (const s of ordre) {
     const sujet = SUBJECTS[s];
@@ -517,7 +516,8 @@ export function nextInParcours(currentId: string, builtIds: Set<string>): string
   const courante = SUBJECTS[subjectId];
 
   if (courante) {
-    const ids = subjectChapterIds(courante);
+    const horsCadre = new Set(courante.units.flatMap((u) => u.chapters).filter((c) => c.filieres?.length === 0).map((c) => `${subjectId}/${c.slug}`));
+    const ids = subjectChapterIds(courante).filter((id) => id === currentId || !horsCadre.has(id));
     const i = ids.indexOf(currentId);
     if (i >= 0) {
       for (const id of ids.slice(i + 1)) if (builtIds.has(id)) return id;
@@ -543,6 +543,11 @@ export function nextInParcours(currentId: string, builtIds: Set<string>): string
 // `filieres` is common to everyone, and `filiereId === null` (no device
 // preference chosen) always shows everything. These are pure helpers — no
 // browser storage, no side effects — so every consumer narrows the same way.
+
+/** Ce que le cadre d'une filière demande et que le site n'enseigne pas encore : l'élève doit le savoir. */
+export const PAS_ENCORE_COUVERT: Partial<Record<SubjectId, Partial<Record<FiliereId, string>>>> = {
+  svt: { pc: "Pas encore de cours sur l’utilisation des matières organiques et inorganiques (25 % de l’épreuve)." },
+};
 
 /**
  * True iff `chapter` belongs to `filiereId`. A chapter with no `filieres`

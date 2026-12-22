@@ -29,6 +29,7 @@
 
 import { Link } from "@/components/ui/Lien";
 import { sessionFromState } from "@/lib/session";
+import { useFiliere } from "@/lib/useFiliere";
 import { useStudentState } from "@/lib/student-state";
 import { subjectLabel, subjectLabelCourt, notionHref } from "@/lib/subjects";
 import { Icon } from "@/components/ui/Icon";
@@ -37,7 +38,8 @@ import type { NotionMeta } from "@/lib/content";
 
 export function SessionCard({ notions }: { notions: NotionMeta[] }) {
   const { state } = useStudentState();
-  const session = sessionFromState(notions, state);
+  const { filiere, mounted } = useFiliere();
+  const session = sessionFromState(notions, state, mounted ? filiere : null);
   if (!session) return null;
 
   const { notion } = session;

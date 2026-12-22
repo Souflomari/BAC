@@ -64,7 +64,7 @@ export function PiloteCoquille({
       <div className="pilote-barre">
         <div className="pilote-titre">
           <span className="pilote-matiere">{matiere}</span>
-          <strong className="font-display">{titre}</strong>
+          <h1 className="font-display">{titre}</h1>
           {filieres && <span className="pilote-filieres">{filieres}</span>}
         </div>
         <nav className="beats" id="beats" aria-label="Parties de la leçon" />

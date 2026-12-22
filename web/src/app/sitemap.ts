@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/commencer",
     "/examens",
+    "/confidentialite",
     ...DEFAULT_SUBJECT_ORDER.map((s) => `/matieres/${s}`),
     ...PILOTES.flatMap((p) => [`/pilote/${p}`, `/pilote/${p}/exercices`]),
     ...listNotions().map((n) => `/notions/${n.subject}/${n.slug}`),

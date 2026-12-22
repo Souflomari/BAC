@@ -30,13 +30,14 @@ import { NextUp } from "@/components/dashboard/NextUp";
 import { ProgrammeMap } from "@/components/dashboard/ProgrammeMap";
 import { ExamCountdown } from "@/components/dashboard/ExamCountdown";
 import { semainesRestantes } from "@/lib/compte-a-rebours";
+import { SessionDuJour } from "@/components/dashboard/SessionDuJour";
 import { NoteEnJeu } from "@/components/dashboard/NoteEnJeu";
 import { SujetMaths } from "@/components/dashboard/SujetMaths";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
 
 export const metadata: Metadata = {
-  title: "Ta session",
+  title: { absolute: "Préparer le bac sciences au Maroc : cours, exercices, annales" },
   alternates: { canonical: "/" },
 };
 
@@ -51,14 +52,19 @@ export default function HomePage() {
       <div className="mt-6 bp-large:mt-8">
         <header className="mb-4 bp-medium:mb-6">
           <h1 className="min-w-0 font-display text-display font-bold text-primary">Ta session</h1>
+          <p className="mt-2 max-w-lead text-body text-secondary">
+            Prépare ton bac scientifique marocain&#8239;: des leçons pas à pas, des exercices corrigés, de vrais sujets.
+          </p>
         </header>
 
         <div className="grid grid-cols-1 gap-8 bp-large:grid-cols-12 bp-large:items-start">
           <div className="min-w-0 bp-large:col-span-7">
-            <SessionCard notions={notions} />
-            <div className="mt-2">
-              <NextUp notions={notions} />
-            </div>
+            <SessionDuJour>
+              <SessionCard notions={notions} />
+              <div className="mt-2">
+                <NextUp notions={notions} />
+              </div>
+            </SessionDuJour>
           </div>
 
           <section

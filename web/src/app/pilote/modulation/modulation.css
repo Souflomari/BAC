@@ -52,14 +52,14 @@
 .pilote[data-pilote="modulation"] .beats { gap: 4px; }
 @media (max-width: 1500px) and (min-width: 1280px) {
   .pilote[data-pilote="modulation"] .pilote-barre { gap: 10px; }
-  .pilote[data-pilote="modulation"] .pilote-titre strong { font-size: 0.9375rem; }
+  .pilote[data-pilote="modulation"] .pilote-titre h1 { font-size: 0.9375rem; }
   .pilote[data-pilote="modulation"] .pilote-filieres { display: none; }
   .pilote[data-pilote="modulation"] .beats { gap: 2px; }
   .pilote[data-pilote="modulation"] .beat { font-size: 0.6875rem; }
 }
 @media (max-width: 1279px) and (min-width: 900px) {
   .pilote[data-pilote="modulation"] .pilote-barre { gap: 14px; flex-wrap: wrap; row-gap: 8px; }
-  .pilote[data-pilote="modulation"] .pilote-titre strong { font-size: 1.0625rem; }
+  .pilote[data-pilote="modulation"] .pilote-titre h1 { font-size: 1.0625rem; }
   .pilote[data-pilote="modulation"] .pilote-filieres { display: none; }
   .pilote[data-pilote="modulation"] .beats { gap: 6px; order: 3; flex-basis: 100%; }
 }

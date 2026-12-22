@@ -1,10 +1,10 @@
 /**
  * Le registre des exercices « sur le document » : nom de leçon → liste de {id, titre, niveau, capacites, composant}.
  *
- * ExercicesPilote lit ce registre à côté du catalogue des exercices générés (exercices/catalogue.js) : les
+ * Pour le serveur et les contrôles ; le navigateur passe par chargeurs.ts, qui ne charge qu'une leçon. Les
  * entrées de la leçon s'ajoutent à la suite des exercices générés, dans la même barre de navigation, sans
  * rien changer au composant. Déclarer une leçon : écrire sa liste (voir dipole-rc/index.ts) et ajouter UNE
- * ligne ci-dessous. La page serveur de la leçon prend ses libellés officiels avec `idsCapacites(nom)`.
+ * ligne ci-dessous et une dans chargeurs.ts. La page serveur de la leçon prend ses libellés officiels avec `idsCapacites(nom)`.
  *
  * Rien n'est enregistré dans le journal d'apprentissage pour ces exercices : le catalogue de suivi
  * (lib/apprentissage-catalogue/) ne connaît que les gabarits générés.

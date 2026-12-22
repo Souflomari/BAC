@@ -1,9 +1,10 @@
 // @ts-nocheck
 /**
- * Les exercices de chaque leçon pilote, par nom de pilote. Le composant
- * ExercicesPilote les lit ici (les fonctions des gabarits ne peuvent pas
- * passer du serveur au navigateur) ; la page serveur n'y lit que les
- * identifiants de capacités, pour afficher leur libellé officiel.
+ * Les exercices de chaque leçon pilote, par nom de pilote : pour le serveur et
+ * les contrôles seulement. Un composant du navigateur qui l'importerait ferait
+ * télécharger à l'élève les exercices des 42 leçons (480 ko compressés) : il
+ * passe par chargeurs.ts, qui n'en charge qu'une. Toute leçon ajoutée ici
+ * s'ajoute là-bas (TypeScript le vérifie).
  */
 import { EXERCICES as logarithme } from "./logarithme.js";
 import { EXERCICES as radioactivite } from "./radioactivite.js";
@@ -93,9 +94,4 @@ export const CATALOGUE = {
   "mouvement-plan": mouvementPlan,
 };
 
-/** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
-export const SEANCES = {
-  logarithme: { 2: "ln comme fonction" },
-  exponentielle: { 2: "exp comme fonction" },
-  suites: { 2: "Encadrer, comparer" },
-};
+export { SEANCES } from "./seances.js";

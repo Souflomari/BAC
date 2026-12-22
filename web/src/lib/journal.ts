@@ -15,6 +15,8 @@
  */
 
 export const CLE_JOURNAL = "bac-journal-v1";
+/** Une épreuve blanche en cours : `bac-examen:<id>` (components/examens/EpreuveShell). */
+export const CLE_EXAMEN = "bac-examen:";
 /** Au-delà, les plus anciens partent : environ 1 Mo au plus. */
 export const PLAFOND = 4000;
 
@@ -59,10 +61,11 @@ export function journal(evt: EvenementJournal): void {
   }
 }
 
-/** Efface le journal de cet appareil (un jour : le bouton « effacer mes données »). */
+/** Efface de cet appareil les réponses, les reprises de leçon (`pilote:<nom>:reprise`) et les épreuves en cours. */
 export function effacerJournal(): void {
   try {
     localStorage.removeItem(CLE_JOURNAL);
+    for (const cle of Object.keys(localStorage)) if (/^pilote:.*:reprise$/.test(cle) || cle.startsWith(CLE_EXAMEN)) localStorage.removeItem(cle);
   } catch {
     /* rien à effacer */
   }

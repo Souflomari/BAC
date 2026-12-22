@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pilote/mouvement-plan/exercices" },
-  title: "Les lois de Newton : exercices",
+  title: "Mouvement plan : exercices",
   description:
     "Des exercices générés sur le mouvement plan : composantes, équations horaires, trajectoire, flèche et portée, lecture de graphes, obstacle et impact, idées sur le projectile.",
 };

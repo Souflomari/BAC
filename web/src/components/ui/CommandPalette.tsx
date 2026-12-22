@@ -17,6 +17,7 @@
  * header), jamais seule ; Échap ferme ; aucun état n'est fabriqué.
  */
 
+import { PILOTES_PROPOSES } from "@/lib/pilotes";
 import { useCallback, useEffect, useRef, useState } from "react";
 // R4 : le router de next-view-transitions — la navigation depuis la palette
 // fond comme celle des liens, même crossfade, même dégradation (Firefox).
@@ -58,6 +59,39 @@ const ALIAS_MATIERE: Record<string, string> = {
   si: "si sciences de l'ingenieur",
 };
 const motsMatiere = (id: string) => `${subjectLabel(id)} ${subjectLabelCourt(id)} ${ALIAS_MATIERE[id] ?? ""}`;
+
+/** Les mots qu'un élève tape et que le titre de la leçon ne contient pas. */
+const MOTS_LECON: Record<string, string> = {
+  tvi: "TVI dichotomie",
+  limites: "continuité asymptote",
+  derivation: "dérivée tangente extremum",
+  reciproque: "TAF accroissements finis racine",
+  "ln-fonction": "logarithme",
+  primitives: "aire",
+  "integration-parties": "IPP volume",
+  complexes: "nombres complexes module",
+  "complexes-2": "nombres complexes argument rotation homothétie",
+  "complexes-3": "nombres complexes Moivre",
+  "complexes-4": "nombres complexes",
+  noyaux: "nucléaire fission fusion",
+  radioactivite: "nucléaire demi-vie carbone 14",
+  "dipole-rc": "condensateur",
+  "dipole-rl": "bobine",
+  "rlc-libre": "RLC circuit",
+  "rlc-force": "RLC résonance",
+  "mouvement-plan": "chute libre parabole",
+  cinetique: "vitesse de réaction avancement",
+  dosage: "titrage pH équivalence",
+  "acides-bases": "pH pKa",
+  "respiration-fermentation": "glycolyse Krebs ATP mitochondrie",
+  muscle: "contraction sarcomère",
+  "mitose-adn": "chromosome",
+  "expression-genetique": "ARN transcription traduction codon",
+  "genie-genetique": "OGM plasmide",
+  transmission: "Mendel génétique croisement",
+  "genetique-humaine": "génétique pedigree",
+  "genetique-populations": "génétique populations",
+};
 
 /** Accents pliés, casse pliée — « genetique » trouve « génétique ». */
 function normalise(s: string): string {
@@ -168,6 +202,20 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
         <Command.Empty className="px-3 py-6 text-center text-body-sm text-tertiary">
           Rien ne correspond — essaie un autre mot.
         </Command.Empty>
+        {/* Les leçons interactives d'abord : « méiose », « dosage » ou « muscle » ne trouvaient rien. */}
+        <Command.Group heading="Leçons interactives" className="palette-groupe">
+          {PILOTES_PROPOSES.map((l) => (
+            <Command.Item
+              key={l.cle}
+              value={`${l.titre} ${l.cle} ${MOTS_LECON[l.cle] ?? ""} leçon interactive ${motsMatiere(l.matiere)}`}
+              onSelect={() => va(`/pilote/${l.cle}`)}
+              className="palette-item"
+            >
+              <span className="min-w-0 truncate">{l.titre}</span>
+              <span className="ml-auto shrink-0 text-caption text-tertiary">{subjectLabelCourt(l.matiere)}</span>
+            </Command.Item>
+          ))}
+        </Command.Group>
         {parMatiere.map((g) => (
           <Command.Group key={g.id} heading={subjectLabel(g.id)} className="palette-groupe">
             {/* Pas de pastilles par ligne : l'en-tête de groupe nomme déjà

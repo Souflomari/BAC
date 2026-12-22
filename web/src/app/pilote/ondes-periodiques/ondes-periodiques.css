@@ -16,7 +16,7 @@
 .pilote[data-pilote="ondes-periodiques"] .beats { gap: 6px; }
 @media (max-width: 1500px) and (min-width: 900px) {
   .pilote[data-pilote="ondes-periodiques"] .pilote-barre { gap: 14px; }
-  .pilote[data-pilote="ondes-periodiques"] .pilote-titre strong { font-size: 1.0625rem; }
+  .pilote[data-pilote="ondes-periodiques"] .pilote-titre h1 { font-size: 1.0625rem; }
   .pilote[data-pilote="ondes-periodiques"] .pilote-filieres { display: none; }
   .pilote[data-pilote="ondes-periodiques"] .beats { gap: 4px; }
 }

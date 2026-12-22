@@ -55,7 +55,7 @@
 
 /* le titre de la leçon est long : au-dessus de 900 px, la barre des parties tient avant « Exercices » */
 @media (min-width: 900px) {
-  .pilote[data-pilote="integration-parties"] .pilote-titre strong { font-size: 1.25rem; }
+  .pilote[data-pilote="integration-parties"] .pilote-titre h1 { font-size: 1.25rem; }
   .pilote[data-pilote="integration-parties"] .beats { gap: 5px; }
 }
 

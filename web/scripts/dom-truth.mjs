@@ -1294,24 +1294,34 @@ try {
   }
 
   // (Filière-gating) MASTERY MAP NARROWS BY FILIÈRE, NEVER GATES (ADR 0025
-  // §2.11 golden rule): the two SM-only "Approfondissement" chapters
-  // (maths/arithmetique, maths/structures-algebriques) drop out of the
-  // mastery map once the device's filière preference is PC/SVT, and return
-  // once it's an SM filière. The UNFILTERED default (no filière set, a fresh
+  // §2.11 golden rule): a chapter that no capacity of the filière's official
+  // frameworks names (docs/referentiel, `notions_app`) drops out of the map.
+  // The expected set is computed HERE from the frameworks, not read from
+  // curriculum.ts: the two must agree. The UNFILTERED default (no filière set, a fresh
   // browser context) is asserted by the D12 "tokens == notions on disk"
   // sweep below (§5 arithmetic) — that sweep runs on the same fresh `page`
   // this file also reuses elsewhere, with no filière ever set on it, so it
   // continues to prove the unfiltered invariant unchanged. This sweep proves
   // the two NARROWED states on top of it, on its own isolated page/context.
   {
-    console.log(`\n[/] SWEEP: mastery map narrows by filière (SM-only chapters), never gates`);
+    console.log(`\n[/] SWEEP: mastery map narrows by filière (official frameworks), never gates`);
+    const cadre = (f) => new Set([...readFileSync(path.join(CONTENT_ROOT, "..", "docs", "referentiel", `${f}.yaml`), "utf8").matchAll(/notions_app:\s*\[([^\]]*)\]/g)].flatMap((m) => m[1].split(",").map((x) => x.trim().replace(/"/g, "").split("/").pop())));
+    const CADRES = { pc: { maths: "maths-sexp", pc: "pc-pc", svt: "svt-pc" }, "sm-a": { maths: "maths-sm", pc: "pc-sm", svt: "svt-sma" } };
+    // sans capacité à elle, gardée pour la géologie que le cadre demande
+    const APPUI = { "theorie-tectonique-plaques": "chaines-de-montagnes" };
+    const attendus = { pc: 0, "sm-a": 0 };
     const visibleName = (name) => !name.startsWith("_") && !name.startsWith(".");
     let expectedTotal = 0;
     for (const subject of readdirSync(CONTENT_ROOT).filter(visibleName)) {
       const subjectPath = path.join(CONTENT_ROOT, subject);
       if (!statSync(subjectPath).isDirectory()) continue;
       for (const slug of readdirSync(subjectPath).filter(visibleName)) {
-        if (statSync(path.join(subjectPath, slug)).isDirectory()) expectedTotal++;
+        if (!statSync(path.join(subjectPath, slug)).isDirectory()) continue;
+        expectedTotal++;
+        for (const [f, parMatiere] of Object.entries(CADRES)) {
+          const c = parMatiere[subject] ? cadre(parMatiere[subject]) : null;
+          if (!c || c.has(slug) || c.has(APPUI[slug])) attendus[f]++;
+        }
       }
     }
 
@@ -1325,14 +1335,13 @@ try {
       arithmetiquePresent: !!document.querySelector("[data-mastery-token][href='/notions/maths/arithmetique']"),
       structuresPresent: !!document.querySelector("[data-mastery-token][href='/notions/maths/structures-algebriques']"),
       // A known, unrelated PC notion must still be there — the narrowing must
-      // not be over-eager and must not touch anything outside the two
-      // SM-only chapters.
+      // not be over-eager.
       knownPcNotionPresent: !!document.querySelector("[data-mastery-token][href='/notions/pc/rlc-serie']"),
     }));
     checks++;
-    if (pcState.tokens !== expectedTotal - 2)
-      failures += fail(`filière=pc: [data-mastery-token] count ${pcState.tokens} ≠ ${expectedTotal - 2} (${expectedTotal} on disk − the 2 SM-only chapters)`);
-    else console.log(`  ✓ filière=pc: ${pcState.tokens} tokens == ${expectedTotal - 2} (the 2 SM-only chapters narrowed out)`);
+    if (pcState.tokens !== attendus.pc)
+      failures += fail(`filière=pc: [data-mastery-token] count ${pcState.tokens} ≠ ${attendus.pc} (${expectedTotal} on disk, narrowed by the official frameworks)`);
+    else console.log(`  ✓ filière=pc: ${pcState.tokens} tokens == ${attendus.pc} of ${expectedTotal} (official frameworks)`);
     checks++;
     if (pcState.arithmetiquePresent || pcState.structuresPresent)
       failures += fail(`filière=pc: an SM-only chapter is still in the mastery map (arithmetique present=${pcState.arithmetiquePresent}, structures-algebriques present=${pcState.structuresPresent})`);
@@ -1346,9 +1355,9 @@ try {
     await gpage.reload({ waitUntil: "networkidle" });
     const smaTokens = await gpage.evaluate(() => document.querySelectorAll("[data-mastery-token]").length);
     checks++;
-    if (smaTokens !== expectedTotal)
-      failures += fail(`filière=sm-a: [data-mastery-token] count ${smaTokens} ≠ ${expectedTotal} (an SM filière must see its own chapters — golden rule: narrows, never gates)`);
-    else console.log(`  ✓ filière=sm-a: ${smaTokens} tokens == ${expectedTotal} (full count restored, nothing gated)`);
+    if (smaTokens !== attendus["sm-a"])
+      failures += fail(`filière=sm-a: [data-mastery-token] count ${smaTokens} ≠ ${attendus["sm-a"]} (an SM filière must see its own chapters — golden rule: narrows, never gates)`);
+    else console.log(`  ✓ filière=sm-a: ${smaTokens} tokens == ${attendus["sm-a"]} of ${expectedTotal} (official frameworks)`);
 
     await gpage.evaluate(() => localStorage.removeItem("bac-filiere"));
     await gpage.close();

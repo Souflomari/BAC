@@ -33,6 +33,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   if (!ep) return { title: "Épreuve introuvable" };
   return {
     title: `${epreuveTitre(ep)} · ${filiereLabel(ep.filiere)}`,
+    description: `${epreuveTitre(ep)}, ${filiereLabel(ep.filiere)}. Le sujet entier à faire en temps limité, puis sa correction question par question.`,
     alternates: { canonical: `/examens/${params.id}` },
   };
 }

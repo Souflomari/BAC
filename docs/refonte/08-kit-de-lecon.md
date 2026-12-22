@@ -20,7 +20,7 @@ Pour une leçon de nom `nom` (minuscules, tirets), dans `web/src/` :
 | `components/pilote/nom-scenes-a.js`, `-b`, `-c` | les scènes SVG, par parties |
 | `components/pilote/exercices/nom.js` | les gabarits d'exercices (`exercices/modele.js` décrit le format) |
 
-Et quatre endroits où la déclarer : `components/pilote/exercices/catalogue.js` (les exercices) ; la
+Et quatre endroits où la déclarer : `components/pilote/exercices/catalogue.js` et, à côté, `chargeurs.ts` (les exercices ; TypeScript refuse l'un sans l'autre) ; la
 liste `PILOTES` de `web/scripts/pilotes-parcours.mjs` et de `web/scripts/pilotes-regles.mjs` (les
 contrôles) ; la liste `PILOTES` de `app/sitemap.ts` (le plan du site).
 

@@ -158,7 +158,7 @@ export function LeconsVitrine({ className }: { className?: string }) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-t-2 border-accent pt-5">
         <h2 className="font-display text-h2 font-bold text-primary">Leçons interactives</h2>
         <p className="text-body-sm text-secondary">
-          Trois chapitres au nouveau format guidé. Les autres sont dans le programme, plus bas.
+          Trois pour commencer. Les autres sont dans chaque matière, plus bas.
         </p>
       </div>
       <ul role="list" className="mt-6 grid grid-cols-1 gap-6 bp-medium:grid-cols-3">

@@ -63,6 +63,18 @@ export function SiteFooter({ container }: { container: string }) {
             >
               Examens blancs
             </Link>
+            <Link
+              href="/confidentialite"
+              className={cn(
+                "inline-flex min-h-touch items-center px-2",
+                "text-body-sm font-medium",
+                "state-layer text-secondary hover:text-primary",
+                "transition-colors duration-micro ease-enter",
+                "focus-ring"
+              )}
+            >
+              Confidentialité
+            </Link>
           </nav>
         </div>
 

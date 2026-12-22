@@ -402,7 +402,7 @@ function Effacer({ pret, surEffacer }: { pret: boolean; surEffacer: () => void }
       ) : (
         <div role="alertdialog" aria-labelledby="h-eff" className="mt-3 max-w-reading border border-subtle bg-surface-raised p-4">
           <p id="h-eff" className="text-body-sm text-primary">
-            {fr("Effacer tout le journal de cet appareil ? Les leçons et les exercices sont conservés, mais cette page repartira de zéro. Cela ne se défait pas.")}
+            {fr("Effacer tes réponses de cet appareil ? Cette page repartira de zéro, et chaque leçon reprendra au début. Cela ne se défait pas.")}
           </p>
           <div className="mt-3 flex flex-wrap gap-x-6">
             <button

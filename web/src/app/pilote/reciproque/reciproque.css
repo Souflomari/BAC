@@ -53,7 +53,7 @@
 
 /* le titre de la leçon est long : au-dessus de 900 px, la barre des parties tient avant « Exercices » */
 @media (min-width: 900px) {
-  .pilote[data-pilote="reciproque"] .pilote-titre strong { font-size: 1.25rem; }
+  .pilote[data-pilote="reciproque"] .pilote-titre h1 { font-size: 1.25rem; }
   .pilote[data-pilote="reciproque"] .beats { gap: 5px; }
 }
 

@@ -10,8 +10,8 @@
  * fausse, valeur piège) reçoit son explication et note l'erreur classique
  * qu'elle trahit. La fin récapitule ce qui est acquis et les erreurs vues.
  *
- * Rien n'est encore enregistré (le modèle apprenant viendra après la
- * validation du format).
+ * Chaque réponse s'écrit dans le journal de l'appareil (lib/journal) ; rien ne
+ * part vers un serveur. Les gabarits d'une seule leçon se chargent (chargeurs.ts).
  *
  * À la suite des exercices générés, la leçon peut déclarer des exercices « sur le
  * document » (exercices-document/registre.ts) : ils s'ouvrent dans la même barre de
@@ -23,10 +23,12 @@ import { journal } from "@/lib/journal";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useHydrated } from "@/lib/useHydrated";
-import { CATALOGUE, SEANCES } from "./exercices/catalogue";
+import { chargerExercices } from "./exercices/chargeurs";
 import { hasard, nouvelleGraine } from "./exercices/hasard";
 import { NIVEAUX, normaliser } from "./exercices/modele";
-import { REGISTRE_DOCUMENT, type ExerciceDocument } from "./exercices-document/registre";
+import { SEANCES } from "./exercices/seances";
+import { chargerDocuments } from "./exercices-document/chargeurs";
+import type { ExerciceDocument } from "./exercices-document/registre";
 import { lireNombre, proche } from "./exercices/nombre";
 import { formule, rendre, typo } from "./exercices/texte";
 
@@ -100,6 +102,9 @@ const LIBELLE_BILAN = {
   nonfait: "pas encore fait",
 };
 
+// une seule liste vide : sa référence stable évite de relancer les effets à chaque rendu
+const VIDE: any[] = [];
+
 export function ExercicesPilote({
   nom,
   matiere,
@@ -116,9 +121,21 @@ export function ExercicesPilote({
   lecon: string;
 }) {
   const pret = useHydrated();
-  const exercices: Gabarit[] = useMemo(() => (CATALOGUE as Record<string, Gabarit[]>)[nom] ?? [], [nom]);
+  // les exercices de cette leçon seulement, demandés au serveur après l'affichage de la page
+  const [charge, setCharge] = useState<{ exercices: Gabarit[]; documents: ExerciceDocument[] } | null>(null);
+  const [panne, setPanne] = useState(false);
+  useEffect(() => {
+    let vivant = true;
+    Promise.all([chargerExercices(nom), chargerDocuments(nom)])
+      .then(([exercices, documents]) => vivant && setCharge({ exercices, documents }))
+      .catch(() => vivant && setPanne(true));
+    return () => {
+      vivant = false;
+    };
+  }, [nom]);
+  const exercices = charge?.exercices ?? VIDE;
   const N = exercices.length;
-  const documents: ExerciceDocument[] = useMemo(() => REGISTRE_DOCUMENT[nom] ?? [], [nom]);
+  const documents: ExerciceDocument[] = charge?.documents ?? VIDE;
   const D = documents.length;
   const NT = N + D;
   const [k, setK] = useState(0);
@@ -167,6 +184,14 @@ export function ExercicesPilote({
     document.fonts?.ready.then(f).catch(() => {});
     return () => window.removeEventListener("resize", f);
   }, []);
+
+  // au téléphone, la ligne des numéros défile : l'exercice ouvert y reste visible (sans bouger la page)
+  const suivi = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const ol = suivi.current;
+    const on = ol?.querySelector<HTMLElement>(".on");
+    if (ol && on) ol.scrollLeft += on.getBoundingClientRect().left - ol.getBoundingClientRect().left - ol.clientWidth / 2 + 22;
+  }, [k]);
 
   // le temps mis à répondre : depuis l'affichage de l'énoncé, puis depuis la réponse précédente
   const tVue = useRef(0);
@@ -250,7 +275,21 @@ export function ExercicesPilote({
     }));
   };
 
-  if (!pret || (N > 0 && !etats.length) || grainesDoc.length !== D || (ex && (!tirage || !e || e.q.length !== tirage.questions.length))) {
+  if (panne) {
+    return (
+      <div className="exos" data-exercices={nom}>
+        <p className="exos-attente" role="alert">
+          Les exercices n’ont pas pu se charger. Vérifie ta connexion, puis réessaie.
+        </p>
+        <p className="exos-attente">
+          <button type="button" className="exos-btn" onClick={() => window.location.reload()}>
+            Réessayer
+          </button>
+        </p>
+      </div>
+    );
+  }
+  if (!pret || !charge || (N > 0 && !etats.length) || grainesDoc.length !== D || (ex && (!tirage || !e || e.q.length !== tirage.questions.length))) {
     return (
       <div className="exos" data-exercices={nom} aria-busy="true">
         <p className="exos-attente">Préparation des exercices…</p>
@@ -263,10 +302,10 @@ export function ExercicesPilote({
     <div className="exos-barre">
       <div className="exos-titre">
         <span className="exos-matiere">{matiere}</span>
-        <strong className="font-display">{titre}</strong>
+        <h1 className="font-display">{titre}</h1>
         <span className="exos-badge">exercices</span>
       </div>
-      <ol className="exos-suivi" aria-label="Les exercices">
+      <ol ref={suivi} className="exos-suivi" aria-label="Les exercices">
         {exercices.map((x, i) => {
           const b = bilan(etats[i], etats[i]?.q.length ?? 0);
           const sep = (x.seance ?? 1) > 1 && (exercices[i - 1]?.seance ?? 1) !== x.seance;
@@ -399,8 +438,7 @@ export function ExercicesPilote({
                 ))}
               </ul>
               <p className="exos-petit">
-                Dans l’application, ces erreurs choisiront tes prochains exercices. Ici, rien n’est encore
-                enregistré.
+                Tes réponses sont gardées sur cet appareil, dans <Link href="/ou-j-en-suis">Où j’en suis</Link>.
               </p>
             </>
           )}

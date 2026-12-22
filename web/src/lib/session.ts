@@ -31,7 +31,7 @@
  */
 
 import type { NotionMeta } from "@/lib/content";
-import { premiereDuParcours } from "./curriculum";
+import { premiereDuParcours, type FiliereId } from "./curriculum";
 import type { StudentState } from "@/lib/student-state";
 
 export type SessionState =
@@ -67,13 +67,13 @@ export type SessionState =
  *     la ligne suivante une de maths.
  *
  * `premiereDuParcours` (lib/curriculum.ts) est désormais la seule réponse, et
- * les deux surfaces la partagent. Sans filière — `session.ts` est pur et n'en
- * reçoit pas — la règle d'or s'applique d'elle-même : ne rien filtrer.
+ * les deux surfaces la partagent. La carte passe la filière choisie sur l'appareil ;
+ * sans filière, la règle d'or s'applique d'elle-même : ne rien filtrer.
  */
-function startSession(notions: NotionMeta[]): SessionState | null {
+function startSession(notions: NotionMeta[], filiere: FiliereId | null): SessionState | null {
   if (notions.length === 0) return null;
   const construites = new Set(notions.map((n) => n.id));
-  const premiereId = premiereDuParcours(construites);
+  const premiereId = premiereDuParcours(construites, filiere);
   const premiere =
     (premiereId ? notions.find((n) => n.id === premiereId) : undefined) ?? notions[0];
   return {
@@ -107,7 +107,8 @@ function startSession(notions: NotionMeta[]): SessionState | null {
  */
 export function sessionFromState(
   notions: NotionMeta[],
-  state: StudentState | null
+  state: StudentState | null,
+  filiere: FiliereId | null = null
 ): SessionState | null {
   if (state?.lastSession) {
     const { notionId, chapterIndex } = state.lastSession;
@@ -125,5 +126,5 @@ export function sessionFromState(
       };
     }
   }
-  return startSession(notions);
+  return startSession(notions, filiere);
 }

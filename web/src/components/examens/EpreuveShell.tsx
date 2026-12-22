@@ -37,6 +37,7 @@ import { Link } from "@/components/ui/Lien";
 import { cn } from "@/lib/utils";
 import { frenchTypography } from "@/lib/frenchTypography";
 import { ptsDepuisStem, formatPoints } from "@/lib/bareme";
+import { CLE_EXAMEN } from "@/lib/journal";
 import { notionHref } from "@/lib/subjects";
 // Le pipeline markdown/KaTeX (MdBlock, ~126 ko gzip avec KaTeX) n'est PAS
 // importé statiquement (2026-09-06, HANDOFF §11.27). Sur 3G lente (400 kb/s)
@@ -386,8 +387,24 @@ const ExerciceArticle = memo(function ExerciceArticle({
   );
 });
 
+/**
+ * L'épreuve en cours, gardée sur l'appareil : quatre heures de travail ne se perdent pas parce que le téléphone
+ * a fermé la page. Seulement la phase, le temps et les notes que l'élève s'est données.
+ */
+type Sauvegarde = { v: 1; phase: "encours" | "correction"; secondes: number; verdicts: Record<string, Verdict> };
+function lireSauvegarde(cle: string): Sauvegarde | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(cle) || "null");
+    return s?.v === 1 && (s.phase === "encours" || s.phase === "correction") && Number.isFinite(s.secondes) ? s : null;
+  } catch {
+    return null;
+  }
+}
+
 export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   const [phase, setPhase] = useState<Phase>("seuil");
+  const cleSauvegarde = `${CLE_EXAMEN}${epreuve.id}`;
+  const [gardee, setGardee] = useState<Sauvegarde | null>(null);
   // `pret` : faux au rendu serveur et au premier rendu client, vrai après le
   // montage. Tant qu'il est faux, le bouton est désactivé et le dit : un
   // bouton visible qui ignore le doigt est la pire forme de lenteur (§8.7).
@@ -398,11 +415,12 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
   const promesseMd = useRef<Promise<ModuleMd> | null>(null);
   useEffect(() => {
     setPret(true);
+    setGardee(lireSauvegarde(cleSauvegarde));
     // Préchargement du pipeline dès l'hydratation — le temps de lire les
     // conditions. Si l'élève appuie avant, `commencer` attend la même promesse.
     promesseMd.current ??= chargerMd();
     promesseMd.current.then((m) => setMd(() => m.MdBlock)).catch(() => {});
-  }, []);
+  }, [cleSauvegarde]);
   const [secondes, setSecondes] = useState(0);
   const [enPause, setEnPause] = useState(false);
   const [verdicts, setVerdicts] = useState<Record<string, Verdict>>({});
@@ -524,7 +542,20 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
     return () => clearInterval(t);
   }, [phase, enPause]);
 
-  const commencer = useCallback(async () => {
+  // Écrit au plus toutes les 5 s pendant l'épreuve, et à chaque note donnée pendant la correction.
+  const tranche = Math.floor(secondes / 5);
+  const secondesRef = useRef(0);
+  secondesRef.current = secondes;
+  useEffect(() => {
+    if (phase === "seuil") return;
+    try {
+      localStorage.setItem(cleSauvegarde, JSON.stringify({ v: 1, phase, secondes: secondesRef.current, verdicts }));
+    } catch {
+      /* stockage refusé ou plein : l'épreuve marche, elle ne se retrouve pas */
+    }
+  }, [cleSauvegarde, phase, tranche, enPause, verdicts]);
+
+  const ouvrir = useCallback(async (reprise: Sauvegarde | null) => {
     if (!Md) {
       setChargement(true);
       setErreurChargement(false);
@@ -542,7 +573,11 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
       setChargement(false);
     }
     setReveleSujet(0);
-    setPhase("encours");
+    setReveleCorrige(0);
+    setSecondes(reprise?.secondes ?? 0);
+    setVerdicts(reprise?.verdicts ?? {});
+    chronoFinal.current = reprise?.secondes ?? 0;
+    setPhase(reprise?.phase ?? "encours");
     window.scrollTo({ top: 0 });
   }, [Md]);
 
@@ -650,14 +685,29 @@ export function EpreuveShell({ epreuve }: { epreuve: EpreuveData }) {
             </ol>
             <button
               type="button"
-              onClick={commencer}
+              onClick={() => ouvrir(gardee)}
               disabled={!pret || chargement}
               aria-busy={!pret || chargement || undefined}
               data-primary-action
               className="btn-primary mt-8 w-full justify-center bp-medium:w-auto"
             >
-              Commencer l’épreuve
+              {!gardee ? "Commencer l’épreuve" : gardee.phase === "encours" ? "Reprendre l’épreuve" : "Reprendre la correction"}
             </button>
+            {gardee && (
+              <div className="mt-3">
+                <p className="text-body-sm text-secondary">
+                  {frenchTypography(`Tu l’avais commencée sur cet appareil : ${formatDuree(gardee.secondes)} de travail.`)}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => ouvrir(null)}
+                  disabled={chargement}
+                  className="inline-flex min-h-touch items-center text-body-sm text-secondary underline underline-offset-4 hover:text-primary focus-ring"
+                >
+                  Recommencer à zéro
+                </button>
+              </div>
+            )}
             {/* Avant l'hydratation, c'est la ligne globale « La page se prépare… »
                 (HydrationNotice, §11.28) qui parle ; ici, seulement l'attente du
                 module après l'appui. */}

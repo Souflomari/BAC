@@ -23,6 +23,9 @@ import {
   getSubject,
   isNotionInFiliere,
   subjectChapterCount,
+  unitsForFiliere,
+  PAS_ENCORE_COUVERT,
+  type SubjectId,
   subjectAvailableCount,
   sortByProgramme,
 } from "@/lib/curriculum";
@@ -112,13 +115,16 @@ export function ProgrammeMap({ notions }: { notions: NotionMeta[] }) {
                   contient la matière avant qu'on l'ouvre. Un fait du programme, pas un progrès. */}
               {sujet && sujet.units.length > 0 ? (
                 <ul role="list" className="mt-4 flex-1 space-y-1.5 text-body-sm text-secondary">
-                  {sujet.units.map((u) => (
+                  {unitsForFiliere(sujet, filiereActive?.id ?? null).map((u) => (
                     <li key={u.title} className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0">{frenchTypography(u.title.replace(" — ", " : "))}</span>
                       <span className="tnum shrink-0 font-mono text-caption text-tertiary">{u.chapters.length}</span>
                     </li>
                   ))}
                 </ul>
+              ) : null}
+              {filiereActive && PAS_ENCORE_COUVERT[id as SubjectId]?.[filiereActive.id] ? (
+                <p className="mt-3 text-caption text-secondary">{frenchTypography(PAS_ENCORE_COUVERT[id as SubjectId]![filiereActive.id]!)}</p>
               ) : null}
 
               <details className="group mt-4 border-t border-subtle pt-1">
