@@ -835,10 +835,9 @@ for (const dir of dirs) {
           // `revoir` envoie l'élève quelque part : une notion qui existe, ou une leçon proposée.
           if (q?.revoir !== undefined) {
             const [tete, cle] = String(q.revoir).split("/");
-            const racine = dir.replace(/[/\\][^/\\]+[/\\][^/\\]+[/\\]*$/, "");
             const existe = tete === "pilote"
               ? fs.readFileSync(new URL("../src/lib/pilotes.ts", import.meta.url), "utf8").includes(`cle: "${cle}"`)
-              : fs.existsSync(path.join(racine, tete, cle ?? "?", "lesson.md"));
+              : fs.existsSync(path.join(REPO, "content", tete, cle ?? "?", "lesson.md"));
             if (!existe) {
               console.error(`  ✗ ${dir}/bank.yaml: ${eId}.${qid} revoir="${q.revoir}" ne nomme ni une notion ni une leçon proposée`);
               dirFail++;
