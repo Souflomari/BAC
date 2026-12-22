@@ -105,9 +105,6 @@ function ailleurs(questions, i) {
   return false;
 }
 
-/** Le texte d'une question sans ses formules ni ses nombres : deux tirages de la même question le partagent. */
-const patron = (q) => q.q.replace(/\$[^$]*\$/g, "#").replace(/<[^>]*>/g, " ").replace(/[−-]?\d+(?:[,.]\d+)?/g, "#").replace(/\s+/g, " ").trim();
-
 export function ruses(ex, tirages = TIRAGES) {
   const Q = new Map();
   for (let g = 1; g <= tirages; g++) {
@@ -115,11 +112,8 @@ export function ruses(ex, tirages = TIRAGES) {
     try { t = ex.gen(hasard(g)); } catch { continue; }
     const questions = Object.assign([...(t.questions || [])], { enonce: t.enonce });
     questions.forEach((q, i) => {
-      // une place peut servir plusieurs questions (réserve, variantes) : on compte chacune à part, sinon une question
-      // gagnable à tous les coups se dilue sous le seuil
-      const cle = `${i}|${patron(q)}`;
-      const c = Q.get(cle) || { i, q: patron(q), n: 0, R1: 0, R2: 0, R3: 0, R5: 0, places: [], ex: {} };
-      Q.set(cle, c);
+      const c = Q.get(i) || { n: 0, R1: 0, R2: 0, R3: 0, R5: 0, places: [], ex: {} };
+      Q.set(i, c);
       c.n++;
       const noter = (r) => { c[r]++; c.ex[r] ??= g; };
       if (q.type === "qcm" && q.options.length >= 3) {
@@ -134,15 +128,15 @@ export function ruses(ex, tirages = TIRAGES) {
   }
   const trouves = [];
   const NOM = { R1: "l'option la plus proche des autres est la bonne", R2: "la plus longue est la bonne", R3: "la seule de sa forme est la bonne", R5: "la réponse se lit dans une autre question" };
-  for (const { i, ...c } of Q.values()) {
+  for (const [i, c] of Q) {
     if (c.n < MIN) continue;
     for (const r of ["R1", "R2", "R3", "R5"]) {
       const p = c[r] / c.n;
       // une réponse lisible ailleurs est un défaut dès qu'elle revient souvent, même sous le seuil des ruses
-      if (p > (r === "R5" ? 0.25 : SEUIL)) trouves.push(`${r} question ${"abcdefgh"[i]} « ${c.q.slice(0, 60)} » — ${NOM[r]} : ${Math.round(100 * p)} % des tirages (graine ${c.ex[r]})`);
+      if (p > (r === "R5" ? 0.25 : SEUIL)) trouves.push(`${r} question ${"abcdefgh"[i]} — ${NOM[r]} : ${Math.round(100 * p)} % des tirages (graine ${c.ex[r]})`);
     }
     const place = Math.max(0, ...c.places.map((x) => x || 0));
-    if (place / c.n > SEUIL) trouves.push(`R4 question ${"abcdefgh"[i]} « ${c.q.slice(0, 60)} » — la bonne réponse est à la même place : ${Math.round((100 * place) / c.n)} % des tirages`);
+    if (place / c.n > SEUIL) trouves.push(`R4 question ${"abcdefgh"[i]} — la bonne réponse est à la même place : ${Math.round((100 * place) / c.n)} % des tirages`);
   }
   return trouves;
 }

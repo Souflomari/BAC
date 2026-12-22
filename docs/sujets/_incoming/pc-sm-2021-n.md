@@ -19,7 +19,7 @@
 
 ## 2021 — session normale — Exercice 5, Partie II
 Source: https://www.alloschool.com/element/127202
-Statut: non vérifié — transcription à une seule lecture (2026-12-22), à relire par un second lecteur qui re-télécharge la source
+Statut: vérifié — seconde lecture indépendante (2026-12-22) : source téléchargée à nouveau (même exemplaire, MD5 identiques), pages lues en image avant comparaison ; un détail de la figure 3 complété
 
 - Filière / épreuve : Sciences Mathématiques (A) et (B), option française — PC, 4 h, coef 7
 - Code sujet : NS 30F · Exercice 5 (Mécanique) : 4,5 points · Partie II : 1,75
@@ -74,7 +74,7 @@ Le faisceau de protons sort du champ électrostatique en S du condensateur.
 - O à l'extrémité gauche, à mi-distance des plaques : deux cotes verticales
   $\dfrac{d}{2}$ à droite, de l'axe à (A) et de l'axe à (B).
 - Axe x horizontal vers la droite, axe y vertical vers le haut, tous deux depuis O.
-  $\vec{i}$ vers la droite, $\vec{j}$ vers le haut, $\vec{k}$ représenté en O par un cercle.
+  $\vec{i}$ vers la droite, $\vec{j}$ vers le haut, $\vec{k}$ représenté en O par un cercle à point central (⊙, vers l’observateur).
 - $\vec{V_0}$ part de O vers le haut et la droite ; l'angle $\alpha$ est marqué entre l'axe x et $\vec{V_0}$.
 - S : point sur l'axe x, au droit de l'extrémité droite des plaques.
 - Cote horizontale L sous la plaque (B).

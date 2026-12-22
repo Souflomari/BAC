@@ -19,7 +19,7 @@
 
 ## 2016 — session rattrapage — Mécanique, Partie I
 Source: https://www.alloschool.com/element/57665
-Statut: non vérifié — transcription à une seule lecture (2026-12-22), à relire par un second lecteur qui re-télécharge la source
+Statut: vérifié — seconde lecture indépendante (2026-12-22) : source téléchargée à nouveau (même exemplaire, MD5 identiques), pages lues en image avant comparaison ; aucun écart
 
 - Filière / épreuve : Sciences Mathématiques (A) et (B), option française — PC
 - Code sujet : RS31F · Mécanique : 5,5 points · Partie I : 2,5 points (0,5 + 0,5 +
