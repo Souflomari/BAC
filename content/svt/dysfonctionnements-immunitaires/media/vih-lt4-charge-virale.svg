@@ -113,7 +113,7 @@
     <circle cx="520" cy="228" r="3.2" fill="var(--figure-accent)"/>
     <line x1="523" y1="226" x2="560" y2="205" stroke="var(--figure-ink-soft)" stroke-width="0.9" stroke-dasharray="3,2"/>
     <text x="566" y="203" text-anchor="start" font-size="9.5" font-weight="600" fill="var(--figure-ink)">seuil franchi</text>
-    <text x="566" y="215" text-anchor="start" font-size="9" fill="var(--figure-ink-soft)">→ infections opportunistes</text>
+    <text x="566" y="215" text-anchor="start" font-size="9" fill="var(--figure-ink-soft)">→ infections<tspan x="566" dy="11">opportunistes</tspan></text>
   </g><!-- /step-4 -->
 
 </svg>

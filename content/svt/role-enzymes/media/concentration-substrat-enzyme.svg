@@ -57,7 +57,7 @@
        STEP 2 — panneau A : montée puis palier de saturation
        ══════════════════════════════════════════════════════ -->
   <g id="step-2">
-    <path d="M80,240 C160,220 205,130 245,102 C295,76 350,70 440,70"
+    <path d="M80,240 C108,150 160,98 245,84 C312,73 380,70 440,70"
           fill="none" stroke="var(--figure-ink)" stroke-width="2.4"
           stroke-linecap="round" stroke-linejoin="round"/>
 
