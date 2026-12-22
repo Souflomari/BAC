@@ -86,7 +86,7 @@
     <line x1="104" y1="148" x2="104" y2="58"
           stroke="var(--figure-ink-soft)" stroke-width="1.4"/>
     <polygon points="104,58 99.5,69 108.5,69" fill="var(--figure-ink-soft)"/>
-    <text x="611" y="102" font-size="11" fill="var(--figure-ink-soft)"><tspan
+    <text x="604" y="118" text-anchor="end" font-size="11" fill="var(--figure-ink-soft)"><tspan
           font-style="italic">x</tspan><tspan> (m)</tspan></text>
     <text x="96" y="58" text-anchor="end" font-size="11" font-style="italic"
           fill="var(--figure-ink-soft)">y</text>
@@ -109,7 +109,7 @@
     <line x1="104" y1="288" x2="104" y2="198"
           stroke="var(--figure-ink-soft)" stroke-width="1.4"/>
     <polygon points="104,198 99.5,209 108.5,209" fill="var(--figure-ink-soft)"/>
-    <text x="611" y="242" font-size="11" fill="var(--figure-ink-soft)"><tspan
+    <text x="604" y="258" text-anchor="end" font-size="11" fill="var(--figure-ink-soft)"><tspan
           font-style="italic">t</tspan><tspan> (s)</tspan></text>
     <text x="96" y="198" text-anchor="end" font-size="11" font-style="italic"
           fill="var(--figure-ink-soft)">y</text>
