@@ -180,7 +180,7 @@ export const EXERCICES = [
     titre: "Une primitive d’une fonction composée",
     niveau: 2,
     capacites: CAP_COMP,
-    erreurs: [ER.fac, "dérivée de la puissance écrite à la place de la primitive", "primitive calculée facteur par facteur", "ln(u′) écrit à la place de ln(u)", "primitive de u′/u prise pour −1/u, ou de u′/u² pour un logarithme", "ln u écrit quand u est négatif sur l’intervalle", ER.un, ER.trig, ER.pd],
+    erreurs: [ER.fac, "dérivée de la puissance écrite à la place de la primitive", "primitive calculée facteur par facteur", "ln(u′) écrit à la place de ln(u)", "primitive de u′/u prise pour −1/u, ou de u′/u² pour un logarithme", "ln u écrit quand u est négatif sur l’intervalle", ER.un, ER.trig, ER.pd, ER.recopie],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const kind = h.pick(["pow", "pow", "ln", "ln", "inv2", "sqrt", "exp", "exp", "cos", "sin"]);
@@ -590,12 +590,16 @@ export const EXERCICES = [
             correction: [{ tex: `\\int_{0}^{1} \\left(${lc}\\right) = ${al}\\int_{0}^{1} f ${be < 0 ? "-" : "+"} ${Math.abs(be) === 1 ? "" : Math.abs(be)}\\int_{0}^{1} g`, r: "La linéarité : coefficient par coefficient." }, { tex: `= ${al}\\times${sg(F)} ${be < 0 ? "-" : "+"} ${Math.abs(be) === 1 ? "" : `${Math.abs(be)}\\times`}${sg(G)} = ${ans}`, r: "On remplace par les valeurs données." }] };
         }
         if (mode === "produit") {
-          const F = h.int(2, 5), G = h.int(2, 5);
-          if (F === G) continue;
-          const ops = [{ t: "on ne peut pas conclure avec ces deux valeurs seulement", ok: true }, { t: `$${F * G}$ : le produit des deux intégrales`, fb: "Tu as multiplié les intégrales : l’intégrale d’un produit n’est pas le produit des intégrales.", erreur: "intégrale d’un produit prise pour le produit des intégrales" }, { t: `$${F + G}$ : la somme des deux intégrales`, fb: "Tu as ajouté les intégrales : c’est la somme $f + g$ qui s’intègre terme à terme, pas le produit $fg$.", erreur: "intégrale d’un produit prise pour la somme des intégrales" }];
-          return { enonce: `<p>$f$ et $g$ sont continues sur $[0 ; 1]$. On donne $\\displaystyle\\int_{0}^{1} f(x)\\,\\mathrm{d}x = ${F}$ et $\\displaystyle\\int_{0}^{1} g(x)\\,\\mathrm{d}x = ${G}$.</p>`,
-            questions: [{ type: "qcm", q: "Que dire de $\\displaystyle\\int_{0}^{1} f(x)\\,g(x)\\,\\mathrm{d}x$ ?", sujet: "l’intégrale d’un produit n’est pas le produit des intégrales", options: h.melange(ops) }],
-            correction: [{ t: "L’intégrale est linéaire : elle se comporte bien avec les sommes et les coefficients constants, pas avec les produits." }, { t: "Avec $f(x) = g(x) = x$, on a $\\displaystyle\\int_{0}^{1} x\\cdot x\\,\\mathrm{d}x = \\dfrac{1}{3}$, alors que le produit des intégrales vaut $\\dfrac{1}{4}$." }] };
+          // f = px + r, g = qx : le produit se calcule, et les trois options sont trois nombres de même forme
+          const p = 2 * h.pick([-3, -2, -1, 1, 2, 3]), r = h.pick([-4, -3, -2, -1, 1, 2, 3, 4]), q = 2 * h.pick([-3, -2, -1, 1, 2, 3]);
+          const F = p / 2 + r, G = q / 2, prod = [Q(0), Q(r * q), Q(p * q)];
+          const ans = Q(p * q, 3).add(Q(r * q, 2)), pr = Q(F * G), so = Q(F + G);
+          // que des entiers : une fraction, seule de sa forme, désignerait la bonne réponse
+          if (ans.d !== 1 || F === 0 || ans.n === 0 || ans.eq(pr) || ans.eq(so) || pr.eq(so) || sommeDeDeux([ans, pr, so])) continue;
+          const ops = [Op(`$${ans.tex()}$`, true), Op(`$${pr.tex()}$`, false, "Tu as multiplié les intégrales : l’intégrale d’un produit n’est pas le produit des intégrales.", "intégrale d’un produit prise pour le produit des intégrales"), Op(`$${so.tex()}$`, false, "Tu as ajouté les intégrales : c’est la somme $f + g$ qui s’intègre terme à terme, pas le produit $fg$.", "intégrale d’un produit prise pour la somme des intégrales")];
+          return { enonce: `<p>Soit $f(x) = ${polyTex([Q(r), Q(p)])}$ et $g(x) = ${cf(Q(q))}x$. On a déjà calculé $\\displaystyle\\int_{0}^{1} f(x)\\,\\mathrm{d}x = ${F}$ et $\\displaystyle\\int_{0}^{1} g(x)\\,\\mathrm{d}x = ${G}$.</p>`,
+            questions: [{ type: "qcm", q: "Que vaut $\\displaystyle\\int_{0}^{1} f(x)\\,g(x)\\,\\mathrm{d}x$ ?", sujet: "l’intégrale d’un produit n’est pas le produit des intégrales", options: h.melange(ops) }],
+            correction: [{ tex: `f(x)\\,g(x) = ${polyTex(prod)}`, r: "La linéarité ne donne rien pour un produit : on écrit d’abord la fonction produit, en développant." }, { tex: `\\int_{0}^{1} f(x)\\,g(x)\\,\\mathrm{d}x = \\left[${polyTex(polyInt(prod))}\\right]_{0}^{1} = ${ans.tex()}`, r: "Une primitive, terme à terme, puis $F(b) - F(a)$." }] };
         }
         if (mode === "signe") {
           const a = h.int(-3, 1), b = a + h.int(1, 4), inv = h.int(0, 2) === 0 ? false : true;
@@ -690,7 +694,7 @@ export const EXERCICES = [
               const wrong = (d) => ({ ...d });
               const partiel = (() => { const v = I(Q(0), Q(b)); return v.n < 0 ? v.neg() : v; })();
               if (a === 0 || partiel.eq(aire) || partiel.n === 0) continue;
-              ops = [Op(ua(aire), true), Op(`$${partiel.tex()}$ u.a.`, false, `Tu as pris $0$ pour borne inférieure au lieu de $${a}$ : le domaine est limité par la droite $x = ${a}$.`, "borne inférieure remplacée par 0"), Op(`$${somme.tex()}$ u.a.`, false, "Tu as additionné les deux courbes : l’aire entre deux courbes est une différence, pas une somme.", "aire entre deux courbes prise pour la somme des aires"), Op(`$${(dessus ? sousF : sousG).tex()}$ u.a.`, false, "Tu as pris l’aire sous la courbe du dessus seulement : il faut retrancher celle de la courbe du dessous.", "courbe du dessous oubliée", "borne inférieure remplacée par 0")];
+              ops = [Op(ua(aire), true), Op(`$${partiel.tex()}$ u.a.`, false, `Tu as pris $0$ pour borne inférieure au lieu de $${a}$ : le domaine est limité par la droite $x = ${a}$.`, "borne inférieure remplacée par 0"), Op(`$${somme.tex()}$ u.a.`, false, "Tu as additionné les deux courbes : l’aire entre deux courbes est une différence, pas une somme.", "aire entre deux courbes prise pour la somme des aires"), Op(`$${(dessus ? sousF : sousG).tex()}$ u.a.`, false, "Tu as pris l’aire sous la courbe du dessus seulement : il faut retrancher celle de la courbe du dessous.", "courbe du dessous oubliée")];
               corr = [{ tex: `f(x) - g(x) = ${polyTex(dif)}`, r: `Elle garde le même signe sur $[${a} ; ${b}]$ : ${dessus ? "la courbe de $f$ est au-dessus" : "la courbe de $g$ est au-dessus"}.` }, { tex: `\\mathcal{A} = \\left|\\int_{${a}}^{${b}} \\left(f(x) - g(x)\\right)\\mathrm{d}x\\right| = ${aire.tex()}`, r: "Le dessus moins le dessous." }];
             }
             if (!changement && (sousF.eq(sousG))) continue;

@@ -196,7 +196,7 @@ const LIST = {
           TX(`pente de *H* = hauteur de *h* = ${z2(T.fLn(g))}`, "x5", { lect: true })],
       };
     } },
-  cond: { titre: "Une condition", sous: "*f*(*x*) = 2*x* + 1 sur ℝ", xl: "*x*", yl: "*y*",
+  cond: { titre: "Une condition", sous: "*f*(*x*) = 2*x* + 1, pour tout réel *x*", xl: "*x*", yl: "*y*",
     draw() {
       return {
         courbes: [...T.COND.courbes.map((c) => C((x) => T.FAFF(x) + c, "c1", { cls: "k-dim", w: 2.5 })), C((x) => T.FAFF(x) + T.COND.c, "c4", { cls: "k-a" })],

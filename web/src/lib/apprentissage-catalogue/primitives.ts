@@ -70,9 +70,9 @@ export const PRIMITIVES: CatalogueLecon = {
     "bac-2-fin": { capacites: INT, juste: 0, options: [{ t: "∫₁⁴ g(x) dx = G(4) − G(1)", e: "aucune" }, { t: "∫₁⁴ g(x) dx = G(1) − G(4)", e: "prim.bornes-inversees" }, { t: "∫₁⁴ g(x) dx = G(4)", e: "prim.borne-oubliee" }] },
     "sm-puissance": { capacites: SM, juste: 0, options: [{ t: "(3/4) x^{4/3}", e: "aucune" }, { t: "(1/3) x^{−2/3}", e: "prim.primitive-derivee" }, { t: "3 x^{4/3}", e: "prim.puissance-reelle-division" }] },
     "sm-arctan": { capacites: SM, juste: 0, options: [{ t: "π/4", e: "aucune" }, { t: "ln 2", e: "prim.u-sur-u-force" }, { t: "1", e: "prim.arctan-lu-tangente" }] },
-    q1: { capacites: AIRE, juste: 0, options: [{ t: "f ≤ 0 sur [0 ; 2] : l’aire vaut", e: "aucune" }, { t: "aucune : une aire est égale à l’", e: "prim.integrale-aire-signee" }, { t: "l’intégrale vaut 2 : c’est F(0)", e: "prim.bornes-inversees" }] },
-    q2: { capacites: PRO, juste: 0, options: [{ t: "un produit : la linéarité ne s’y", e: "aucune" }, { t: "aucune : la copie applique la li", e: "prim.linearite-produit" }, { t: "∫₀¹ (x2 + 1) dx est mal calculé", e: "inattention" }] },
-    q3: { capacites: AIRE, juste: 0, options: [{ t: "1 u.a. vaut 2 × 1 = 2 cm² : l’ai", e: "aucune" }, { t: "aucune : une intégrale donne dir", e: "prim.unite-aire" }, { t: "1 u.a. vaut 2 + 1 = 3 cm² : l’ai", e: "prim.unite-aire" }] },
+    q1: { capacites: AIRE, juste: 0, options: [{ t: "fausse : f ≤ 0 sur [0 ; 2], et l", e: "aucune" }, { t: "juste : l’aire du domaine est ég", e: "prim.integrale-aire-signee" }, { t: "fausse : l’intégrale vaut 2, c’e", e: "prim.bornes-inversees" }] },
+    q2: { capacites: PRO, juste: 0, options: [{ t: "fausse : la linéarité ne s’appli", e: "aucune" }, { t: "juste : la copie applique la lin", e: "prim.linearite-produit" }, { t: "fausse : ∫₀¹ (x2 + 1) dx est mal", e: "inattention" }] },
+    q3: { capacites: AIRE, juste: 0, options: [{ t: "fausse : 1 u.a. vaut 2 × 1 = 2 c", e: "aucune" }, { t: "juste : une intégrale donne dire", e: "prim.unite-aire" }, { t: "fausse : 1 u.a. vaut 2 + 1 = 3 c", e: "prim.unite-aire" }] },
   },
   gabarits: {
     "primitive-usuelle": {
