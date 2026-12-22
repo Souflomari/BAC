@@ -33,7 +33,7 @@ pas où en est l'élève, et les sujets d'examen ne sont pas présentés comme l
 
 ## À corriger avant l'ouverture
 
-Les points 1 à 7, 9 et 10 sont corrigés (liste ci-dessus). Reste le 8 : dans Limites, étape 10, les exposants sont
+Les points 1 à 7 (6 en partie), 9 et 10 sont corrigés (liste ci-dessus). Reste le 8 : dans Limites, étape 10, les exposants sont
 illisibles au téléphone.
 
 ## Plus tard

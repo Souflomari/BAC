@@ -56,13 +56,9 @@
 .pilote[data-pilote="mitose-adn"] .mot-carte svg text { font-family: var(--font-ui); }
 .pilote[data-pilote="mitose-adn"] .mot-zone { scroll-margin-bottom: 96px; }
 
-/* le bilan : les paris en lignes courtes, et l'action utile en plein */
+/* le bilan : les paris en lignes courtes */
 .pilote[data-pilote="mitose-adn"] .ma-paris { margin: 0 0 8px; padding-left: 20px; list-style: disc; display: grid; gap: 2px; font-size: 1rem; line-height: 1.45; }
-.pilote[data-pilote="mitose-adn"] .lien-exos { background: var(--color-text-primary); color: var(--color-surface-base); }
-.pilote[data-pilote="mitose-adn"] .lien-exos:hover { background: var(--color-text-secondary); }
 .pilote[data-pilote="mitose-adn"] .ma-chip { margin: 0; }
-/* sur le bilan, « Recommencer » passe en contour : l'action utile (les exercices) est la plus visible */
-.pilote[data-pilote="mitose-adn"]:has(.lien-exos) .nav .primary { background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-border-soft); font-weight: 500; }
 
 /* scènes : le tableau de documents, les lettres de la copie, les marques de la réplication */
 .pilote[data-pilote="mitose-adn"] [data-pilote-scene] .ma-tb-h { font-size: 20px; font-weight: 600; fill: var(--st-ink); }
