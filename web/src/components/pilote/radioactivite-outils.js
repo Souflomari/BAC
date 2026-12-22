@@ -251,6 +251,10 @@ export function outilsScene(ctx) {
     }
     return pts;
   }
+  /** la particule α : deux protons et deux neutrons en carré, les quatre bien visibles */
+  function alpha(parent, cx, cy) {
+    [[-11, -11, 1], [11, -11, 0], [-11, 11, 0], [11, 11, 1]].forEach(([dx, dy, p]) => E("circle", { cx: cx + dx, cy: cy + dy, r: 10, class: p ? "prot" : "neut", "stroke-width": 2 }, parent));
+  }
   function noyauHTML(cx, cy, R, nP, nN, rho) {
     const n = nP + nN, isP = placer(n, nP); let h = "";
     for (let i = 0; i < n; i++) {
@@ -267,5 +271,5 @@ export function outilsScene(ctx) {
     E("text", { x: x - 3, y: y + 8, class: "rd-ind s-ink", "text-anchor": "end", text: String(Z).replace("-", "−") }, g);
     return g;
   }
-  return { fx, setFx, titre, courbe, axes, mkDie, setDie, leaveDie, noyau, noyauHTML, symb };
+  return { fx, setFx, titre, courbe, axes, mkDie, setDie, leaveDie, noyau, alpha, noyauHTML, symb };
 }

@@ -91,7 +91,8 @@ scene("choix", {
       const og = E("g", {}, g), x = LX(o.a);
       // un repère qui traverse chaque rangée (sans couper les noms des radioéléments, posés au-dessus)
       RADIO.forEach((r) => E("line", { x1: x, x2: x, y1: r.y - 20, y2: r.y + 20, class: "k-ink", "stroke-width": 1.5, "stroke-dasharray": "3 4" }, og));
-      E("line", { x1: x, x2: x, y1: 500, y2: 562, class: "k-ink", "stroke-width": 1.5, "stroke-dasharray": "3 4" }, og);
+      // sous l'axe, le repère s'interrompt à la hauteur des graduations (« 10 000 ans »)
+      E("line", { x1: x, x2: x, y1: 538, y2: 562, class: "k-ink", "stroke-width": 1.5, "stroke-dasharray": "3 4" }, og);
       E("circle", { cx: x, cy: 500, r: 6, class: "s-ink" }, og);
       fx(og, clamp(x, 160, 715), o.y, o.t, "t-lab s-ink", "middle");
       return { g: og, vin: o.vin };
@@ -201,7 +202,7 @@ scene("nz", {
     E("path", { d, class: "k-ink nofill", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
     fx(g, R, B + 40, "*N* (neutrons)", "t-lab s-ink", "end");
     fx(g, L - 14, T - 14, "*Z* (protons)", "t-lab s-ink", "middle");
-    fx(g, X(70), Y(86), "*N* = *Z*", "t-lab2 s-dim", "end");
+    fx(g, X(70), Y(86), "*N* = *Z*", "t-lab s-dim", "end");
     fx(g, X(132), Y(90), "vallée de stabilité", "t-lab s-ink", "middle");
     this.pt = E("g", {}, g);
     E("circle", { cx: X(82), cy: Y(50), r: 9, class: "s-a" }, this.pt);
