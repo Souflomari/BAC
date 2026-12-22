@@ -148,6 +148,7 @@ export const LOIS_DE_NEWTON: CatalogueLecon = {
       erreurs: {
         "v₂/t₂ par l’origine": "lois.pente-mal-lue",
         "signe de a dans f": "lois.frottement-mal-traite",
+        "m·a pris pour f": "lois.bilan-incorrect",
         "accélération oubliée": "lois.bilan-incorrect",
         "Δv sans ÷Δt": "lois.delta-sans-duree",
         "pente de x(t²) prise pour a": "lois.pente-mal-lue",
@@ -166,6 +167,7 @@ export const LOIS_DE_NEWTON: CatalogueLecon = {
         "pente doublée": "lois.pente-mal-lue",
         "F = m·a : composante du poids oubliée": "lois.bilan-incorrect",
         "poids ajouté au lieu d’être retranché": "lois.projection-plan",
+        "composante du poids prise pour F": "lois.bilan-incorrect",
         "x = a·t²": "lois.erreur-cinematique",
         "t_B = 2·AB/a": "lois.erreur-cinematique",
       },

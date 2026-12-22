@@ -29,6 +29,7 @@ export function monterPilote(root) {
     // un exposant « e^{−x} » : le coefficient 1 ne s'écrit pas
     const ex = (r) => (r === 1 ? "x" : r === -1 ? "−x" : `${ent(r)}x`);
     const exI = (r) => (r === 1 ? "*x*" : r === -1 ? "−*x*" : `${ent(r)}*x*`);
+    const exH = (r) => (r === 1 ? "<i>x</i>" : r === -1 ? "−<i>x</i>" : `${ent(r)}<i>x</i>`);     // le même, dans un texte HTML
     const Q2 = T.Q2, Q3 = T.Q3;
     const PIEGES = [
       {
@@ -556,7 +557,7 @@ export function monterPilote(root) {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
             [`il manque le facteur x : (Ax + B)e<sup>${ex(T.Q2.r0)}</sup>`, true, "Oui : une équation d’ordre 2 demande deux constantes, apportées par le facteur <i>x</i> quand Δ = 0."],
-            [`aucune erreur : la solution reste Ce<sup>${ex(T.Q2.r0)}</sup>`, false, `<i>C</i>e<sup>${exI(T.Q2.r0)}</sup> n’a qu’une constante et manque toutes les solutions en <i>x</i>e<sup>${exI(T.Q2.r0)}</sup>.`, "Combien de constantes libres a une équation du second ordre ?"],
+            [`aucune erreur : la solution reste Ce<sup>${ex(T.Q2.r0)}</sup>`, false, `<i>C</i>e<sup>${exH(T.Q2.r0)}</sup> n’a qu’une constante et manque toutes les solutions en <i>x</i>e<sup>${exH(T.Q2.r0)}</sup>.`, "Combien de constantes libres a une équation du second ordre ?"],
             [`il manque la racine +${-T.Q2.r0} : Ae<sup>${ex(-T.Q2.r0)}</sup> + Be<sup>${ex(T.Q2.r0)}</sup>`, false, `<i>r</i>² + ${T.Q2.a}<i>r</i> + ${T.Q2.b} = (<i>r</i> + ${-T.Q2.r0})² a une seule racine double ${ent(T.Q2.r0)}, pas +${-T.Q2.r0}.`, `${-T.Q2.r0} est-il racine de r² + ${T.Q2.a}r + ${T.Q2.b} = 0 ?`],
           ]),
         },
@@ -567,8 +568,8 @@ export function monterPilote(root) {
         pari: {
           label: "Réponds", reveal: [{ p: { rv: 2 }, d: 1400 }],
           ...VF([
-            [`il manque e<sup>${ex(T.Q3.alpha)}</sup> : e<sup>${ex(T.Q3.alpha)}</sup>(A cos ${T.Q3.beta}x + B sin ${T.Q3.beta}x)`, true, `Oui : la partie réelle α = ${ent(T.Q3.alpha)} porte le facteur e<sup>${exI(T.Q3.alpha)}</sup> devant <i>A</i> cos ${T.Q3.beta}<i>x</i> + <i>B</i> sin ${T.Q3.beta}<i>x</i>.`],
-            [`aucune erreur : la solution reste A cos ${T.Q3.beta}x + B sin ${T.Q3.beta}x`, false, `Sans e<sup>${exI(T.Q3.alpha)}</sup>, on résout <i>y</i>″ + ${T.Q3.beta ** 2}<i>y</i> = 0 (α = 0), pas une équation avec α = ${ent(T.Q3.alpha)}.`, `Où passe la partie réelle α = ${ent(T.Q3.alpha)} de ${ent(T.Q3.alpha)} ± ${T.Q3.beta}i ?`],
+            [`il manque e<sup>${ex(T.Q3.alpha)}</sup> : e<sup>${ex(T.Q3.alpha)}</sup>(A cos ${T.Q3.beta}x + B sin ${T.Q3.beta}x)`, true, `Oui : la partie réelle α = ${ent(T.Q3.alpha)} porte le facteur e<sup>${exH(T.Q3.alpha)}</sup> devant <i>A</i> cos ${T.Q3.beta}<i>x</i> + <i>B</i> sin ${T.Q3.beta}<i>x</i>.`],
+            [`aucune erreur : la solution reste A cos ${T.Q3.beta}x + B sin ${T.Q3.beta}x`, false, `Sans e<sup>${exH(T.Q3.alpha)}</sup>, on résout <i>y</i>″ + ${T.Q3.beta ** 2}<i>y</i> = 0 (α = 0), pas une équation avec α = ${ent(T.Q3.alpha)}.`, `Où passe la partie réelle α = ${ent(T.Q3.alpha)} de ${ent(T.Q3.alpha)} ± ${T.Q3.beta}i ?`],
             [`il faut garder e<sup>(${ent(T.Q3.alpha)}+${T.Q3.beta}i)x</sup> sans cos ni sin`, false, `e<sup>(${ent(T.Q3.alpha)} + ${T.Q3.beta}<i>i</i>)<i>x</i></sup> prend des valeurs complexes : les solutions réelles s’écrivent avec cos et sin.`, `La fonction e<sup>(${ent(T.Q3.alpha)}+${T.Q3.beta}i)x</sup> est-elle à valeurs réelles ?`],
           ]),
         },

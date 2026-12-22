@@ -344,14 +344,15 @@ export const EXERCICES = [
         const m = h.pick([-2, -1, 1, 2]);
         const p = a * m, q = m, c = a * p;
         const lin = (u, v) => `${u < 0 ? "-" : "+"} ${co(Math.abs(u))}x ${sg(v)}`;
+        const tete = (u, v) => `${u < 0 ? "-" : ""}${co(Math.abs(u))}x ${sg(v)}`;      // en début de membre : ni « + » de tête, ni « -- »
         const opts = sansDoublon([
           { t: `$y(x) = Ce^{${a}x} ${lin(-p, -q)}\\ (C \\in \\mathbb{R})$`, ok: true },
           { t: `$y(x) = Ce^{${a}x} ${lin(p, q)}\\ (C \\in \\mathbb{R})$`, fb: `De $z = y ${sg(p)}x ${sg(q)}$, on tire $y = z ${sg(-p)}x ${sg(-q)}$ : les signes de $px + q$ changent en isolant $y$.`, erreur: "signe perdu en isolant y" },
-          { t: `$y(x) = Ce^{${a}x} ${lin(-p, q)}\\ (C \\in \\mathbb{R})$`, fb: `Tu as mal distribué le signe moins : $-(${co(p)}x ${sg(q)}) = -${co(p)}x ${sg(-q)}$, pas $-${co(p)}x ${sg(q)}$.`, erreur: "signe moins mal distribué" },
+          { t: `$y(x) = Ce^{${a}x} ${lin(-p, q)}\\ (C \\in \\mathbb{R})$`, fb: `Tu as mal distribué le signe moins : $-(${tete(p, q)}) = ${tete(-p, -q)}$, pas $${tete(-p, q)}$.`, erreur: "signe moins mal distribué" },
         ]);
         return {
           enonce: `<p>${SM} On considère l’équation $(E) : y' - ${a}y = ${c}x$ sur $\\mathbb{R}$. On pose $z(x) = y(x) + px + q$, où les constantes $p$ et $q$ sont choisies pour que $z' = ${a}z$.</p>`,
-          questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$.", sujet: "se ramener à y′ = ay par un changement affine (SM)", indice: `Remplace $y'$ par $${a}y + ${c}x$ dans $z' - ${a}z$, puis annule les termes en $x$ et les termes constants pour trouver $p$ puis $q$.`, options: h.melange(opts) }],
+          questions: [{ type: "qcm", q: "Déterminer l’ensemble des solutions de $(E)$.", sujet: "se ramener à y′ = ay par un changement affine (SM)", indice: `Remplace $y'$ par $${a}y ${sg(c)}x$ dans $z' - ${a}z$, puis annule les termes en $x$ et les termes constants pour trouver $p$ puis $q$.`, options: h.melange(opts) }],
           correction: [
             { tex: `z' - ${a}z = (${c} - ${a}p)x + (p - ${a}q) \\implies p = ${p},\\ q = ${q}`, r: "On annule les termes en $x$ puis les constantes." },
             { tex: `z' = ${a}z \\implies z(x) = Ce^{${a}x}`, r: "Cas de $y' = ay$." },

@@ -589,7 +589,7 @@ export const EXERCICES = [
       });
       const { cR, cP } = cs;
       const q = qRedox(R, cR, cP);
-      // Les trois sujets ont K ≥ 10¹⁸ et les concentrations préparables donnent Q_r,i entre 10⁻³ et 10³ : le sens est toujours
+      // Les trois sujets ont K ≥ 10¹⁸ et les concentrations préparables donnent Q_r,i au plus vers 10⁹ : le sens est toujours
       // le sens direct (1). L’exercice reste borné à ces trois sujets (aucune donnée inventée) : pas de branche « sens inverse ».
       const sens = 1;
       const cTex = (c) => (c === 0.65 ? "6{,}5\\cdot10^{-1}" : sci(c, 1).replace("1{,}0\\times", "").replace(/^10/, "10"));

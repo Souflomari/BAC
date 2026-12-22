@@ -415,7 +415,7 @@ export const EXERCICES = [
     titre: "Mesurer et lire une accélération",
     niveau: 3,
     capacites: [...C1(6, 8), ...PLAN_ID, ...MRUV_ID, ...VT_ID],
-    erreurs: ["v₂/t₂ par l’origine", "Δv sans ÷Δt", "pente de x(t²) prise pour a", "pente divisée par 2", "signe de a dans f", "accélération oubliée", "signe de P_x", "P et f oubliés", "F et m changés ensemble", "mauvaise grandeur variée"],
+    erreurs: ["v₂/t₂ par l’origine", "Δv sans ÷Δt", "pente de x(t²) prise pour a", "pente divisée par 2", "signe de a dans f", "accélération oubliée", "m·a pris pour f", "signe de P_x", "P et f oubliés", "F et m changés ensemble", "mauvaise grandeur variée"],
     gen(h) {
       if (h.int(1, 4) === 1) {
         /* protocole : le TP de l'annexe, « Vérifier expérimentalement la deuxième loi de Newton » */
@@ -437,7 +437,7 @@ export const EXERCICES = [
           const al = h.pick([15, 20, 25, 30]), mm = h.pick([0.1, 0.2, 0.5]), st = h.pick([0.1, 0.2]), sv = h.pick([0.1, 0.2, 0.5]), v0 = h.int(1, 2) * sv, q = h.int(3, 5), p = h.int(2, 5);
           const t1 = q * st, v1 = v0 + p * sv, a = (v1 - v0) / t1, gs = G * sinD(al), f = mm * (gs - a);
           return { al, mm, st, sv, v0, q, p, t1, v1, a, gs, f };
-        }, (s) => s.a > 0 && s.v1 <= 6 * s.sv + 1e-9 && s.t1 <= 6 * s.st + 1e-9 && s.gs - s.a > 0.35 * s.a && s.f > 0.02);
+        }, (s) => s.a > 0 && s.v1 <= 6 * s.sv + 1e-9 && s.t1 <= 6 * s.st + 1e-9 && s.gs - s.a > 0.35 * s.a && Math.abs(s.gs - 2 * s.a) > 0.25 * s.a && s.f > 0.02);
         const { al, mm, st, sv, v0, t1, v1, a, gs, f } = t;
         const fig = svgDroite({ xmax: 6 * st, xs: st, ymax: 6 * sv, ys: sv, xl: { l: "t", u: "s" }, yl: { l: "V_x", u: "m·s⁻¹" }, pts: [[0, v0], [t1, v1]], ligne: [[0, v0], [6 * st, v0 + a * 6 * st]], aria: "Vitesse en fonction du temps : une droite qui ne part pas de zéro", sx: 1, sy: 1 });
         /* f = m·(g sin α − a_x) hérite de la lecture de a_x (12 %) : la tolérance absolue est celle de m·a_x, jamais moins de 4 % de f */
@@ -455,6 +455,7 @@ export const EXERCICES = [
               pieges(f, tolF, [
                 { v: mm * (gs + a), fb: "Tu as ajouté $a_x$ à $g\\sin\\alpha$ : $f=m\\,(g\\sin\\alpha-a_x)$.", erreur: "signe de a dans f" },
                 { v: mm * gs, fb: "Tu as oublié que le solide accélère : une partie de $m\\,g\\sin\\alpha$ sert à l’accélérer.", erreur: "accélération oubliée" },
+                { v: mm * a, fb: "Tu as pris $f=m\\,a_x$. $m\\,a_x$ est la somme des forces sur l’axe : $m\\,g\\sin\\alpha-f=m\\,a_x$.", erreur: "m·a pris pour f" },
               ]), "f à partir de a"),
           ],
           correction: [
@@ -502,13 +503,13 @@ export const EXERCICES = [
     titre: "Un problème : descente avec force motrice",
     niveau: 3,
     capacites: [...C1(8, 10), ...PLAN_ID, ...MRUV_ID, ...VT_ID],
-    erreurs: ["cos au lieu de sin", "signe de P_x sur un axe descendant", "pente doublée", "F = m·a : composante du poids oubliée", "poids ajouté au lieu d’être retranché", "x = a·t²", "t_B = 2·AB/a"],
+    erreurs: ["cos au lieu de sin", "signe de P_x sur un axe descendant", "pente doublée", "F = m·a : composante du poids oubliée", "poids ajouté au lieu d’être retranché", "composante du poids prise pour F", "x = a·t²", "t_B = 2·AB/a"],
     gen(h) {
       const t = tire(() => {
         const be = h.pick([10, 15, 20, 30]), mm = h.pick([0.2, 0.5, 1, 2]), st = h.pick([0.5, 1]), sv = h.pick([1, 2]), q = h.int(3, 5), p = h.int(2, 5);
         const t1 = q * st, v1 = p * sv, a = v1 / t1, gs = G * sinD(be), F = mm * (a - gs), AB = h.pick([4, 6, 8, 10, 12]);
         return { be, mm, st, sv, q, p, t1, v1, a, gs, F, AB };
-      }, (s) => s.a > s.gs * 1.3 && s.F > 0.3 && s.v1 <= 6 * s.sv + 1e-9 && s.t1 <= 6 * s.st + 1e-9 && s.a > 0.5);
+      }, (s) => s.a > s.gs * 1.3 && Math.abs(s.a - 2 * s.gs) > 0.25 * s.a && s.F > 0.3 && s.v1 <= 6 * s.sv + 1e-9 && s.t1 <= 6 * s.st + 1e-9 && s.a > 0.5);
       const { be, mm, st, sv, t1, v1, a, gs, F, AB } = t;
       const tB = Math.sqrt((2 * AB) / a), VB = a * tB, xt = 0.5 * a;
       const fig = svgDroite({ xmax: 6 * st, xs: st, ymax: 6 * sv, ys: sv, xl: { l: "t", u: "s" }, yl: { l: "V_G", u: "m·s⁻¹" }, pts: [[t1, v1]], ligne: [[0, 0], [6 * st, a * 6 * st]], aria: "Vitesse en fonction du temps : une droite qui passe par l’origine", sx: 1, sy: 1 });
@@ -527,6 +528,7 @@ export const EXERCICES = [
             pieges(F, tolF, [
               { v: mm * a, fb: "Tu as oublié la composante du poids le long du plan : $F=m\\,a_G-m\\,g\\sin\\beta$.", erreur: "F = m·a : composante du poids oubliée" },
               { v: mm * (a + gs), fb: "Tu as additionné $g\\sin\\beta$ : le poids aide la descente, il faut le retrancher.", erreur: "poids ajouté au lieu d’être retranché" },
+              { v: mm * gs, fb: "Tu as donné la composante du poids le long du plan, $m\\,g\\sin\\beta$. $F$ est ce qui manque pour atteindre $m\\,a_G$.", erreur: "composante du poids prise pour F" },
             ]), "F à partir de a"),
           nombre(`Écrire $x(t)$ sous la forme $x=k\\,t^2$ : calculer $k$.`, xt, LU, "m·s⁻²", "Parti du repos en $A$ : $x=\\tfrac12 a_G\\,t^2$.",
             pieges(xt, LU, [{ v: a, fb: "Tu as oublié le ½ : $x=\\tfrac12 a_G\\,t^2$.", erreur: "x = a·t²" }]), "x(t) numérique"),

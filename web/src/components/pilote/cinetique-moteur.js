@@ -89,7 +89,7 @@ return monterLecon(root, (ctx) => {
   const SUBS = [
     [/t_\{1\/2\}/g, "<i>t</i><sub>1/2</sub>"], [/x_max/g, "<i>x</i><sub>max</sub>"], [/x_f/g, "<i>x</i><sub>f</sub>"],
     [/V_E/g, "<i>V</i><sub>E</sub>"], [/V_0/g, "<i>V</i><sub>0</sub>"], [/n_0/g, "<i>n</i><sub>0</sub>"], [/t_1(?![\d/])/g, "<i>t</i><sub>1</sub>"],
-    [/G_0/g, "<i>G</i><sub>0</sub>"], [/G_f/g, "<i>G</i><sub>f</sub>"], [/σ_0/g, "σ<sub>0</sub>"],
+    [/G_0/g, "<i>G</i><sub>0</sub>"], [/G_f/g, "<i>G</i><sub>f</sub>"], [/σ_0/g, "σ<sub>0</sub>"], [/σ_f/g, "σ<sub>f</sub>"],
   ];
   const SOLO = /(^|[^\p{L}\p{N}_<>\/&;])(x|v|V|t|n|G)(?![\p{L}\p{N}_’'<])/gu;
   const conv = (p) => SUBS.reduce((s, [re, r]) => s.replace(re, r), p).replace(SOLO, (m, pre, l) => `${pre}<i>${l}</i>`);
