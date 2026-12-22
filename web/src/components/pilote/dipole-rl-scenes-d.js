@@ -106,7 +106,7 @@ scene("couple", {
     line(this.uG, X0, UT - 12, X0, UB, "k-dim", 2);
     this.uZero = line(this.uG, X0, 0, X1, 0, "k-dim", 2, { "stroke-dasharray": "3 8" });
     this.uL = [0, 1, 2, 3, 4].map(() => lab(this.uG, X0 - 12, 0, "", "t-sous s-c", "end", 22));
-    this.uLab = lab(this.uG, X0 + 14, UT - 28, "*u*_{L} (V)", "rl-l rl-halo s-c", "start", 26);
+    this.uLab = lab(this.uG, X0 + 14, UT - 28, "*u*_{L} (V)", "rl-l s-c", "start", 26);   // sans halo : celui de l'indice L effaçait la hampe du u
     this.uGh = E("path", { class: "k-dim nofill", "stroke-width": 2.5, "stroke-dasharray": "6 7" }, this.uG);
     this.uLv = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, this.uG);
     this.jmp = E("g", {}, this.uG);                                          // le saut de u_L à t = 0

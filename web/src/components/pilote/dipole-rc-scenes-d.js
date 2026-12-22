@@ -139,7 +139,7 @@ scene("couple", {
     this.uD = E("circle", { r: 8.5, class: "s-ink" }, Gc);
     this.iD = E("circle", { r: 8.5, class: "s-a" }, this.iG);
     // les titres d'axe se posent par-dessus le repère vertical, qui passe derrière le mot, pas dedans
-    this.uLab = lab(Gc, X0, UT - 26, "*u*_{C} (V)", "rc-l rc-halo s-c", "start", 26);
+    this.uLab = lab(Gc, X0, UT - 26, "*u*_{C} (V)", "rc-l s-c", "start", 26);   // sans halo : celui de l'indice C effaçait la hampe du u
     this.iLab = lab(Gc, X0, IT - 28, "*i* (mA)", "rc-l rc-halo s-c", "start", 26);
     // « permanent » aussi
     this.perG = E("g", {}, Gc);

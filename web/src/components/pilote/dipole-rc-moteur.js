@@ -636,7 +636,7 @@ const CTL={
       const ymE=e=>e<=12?14:e<=18?21:28;
       // les valeurs des curseurs, pas celles de la scène : à l'entrée, elle s'anime encore depuis l'étape précédente
       const note=()=>{const E=CRANS_E[+I.e.value],tau=CRANS_R[+I.r.value]*CRANS_C[+I.c.value],fait=!!(S.rcE24&&S.rcCouple);
-        fb.innerHTML=ix(`<i>τ</i> = <i>RC</i> = ${fTau(tau)} s ; <i>u</i><sub>C</sub>(<i>τ</i>) = ${fr(uC(tau,E,tau),1)} V.<br>${S.rcE24?'✓':'·'} E = ${fr(2*E_V,0)} V ; ${S.rcCouple?'✓':'·'} un autre couple (R, C) avec τ = ${tauS} s${fait?'.<br>Seul le produit RC règle la vitesse. E règle la hauteur.':''}`);};
+        fb.innerHTML=pct(ix(`<i>τ</i> = <i>RC</i> = ${fTau(tau)} s ; <i>u</i><sub>C</sub>(<i>τ</i>) = ${fr(uC(tau,E,tau),1)} V.<br>${S.rcE24?'✓':'·'} E = ${fr(2*E_V,0)} V ; ${S.rcCouple?'✓':'·'} un autre couple (R, C) avec τ = ${tauS} s${fait?'.<br>Seul le produit RC règle la vitesse. E règle la hauteur.':''}`));};
       const poser=(k,v,marquer)=>{I[k].value=v;Oo[k].textContent=lab[k](+v);
         sc.p.R=CRANS_R[+I.r.value];sc.p.C=CRANS_C[+I.c.value];sc.p.E=CRANS_E[+I.e.value];sc.p.ym=ymE(sc.p.E);sc.render();
         S.rcPos={r:+I.r.value,c:+I.c.value,e:+I.e.value};

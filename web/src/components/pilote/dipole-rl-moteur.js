@@ -586,7 +586,7 @@ const CTL={
       const lab={L:v=>`${fr(CRANS_L[v],2)} H`,R:v=>`${fr(CRANS_R[v],0)} Ω`,r:v=>`${fr(CRANS_r[v],0)} Ω`,E:v=>`${fr(CRANS_E[v],0)} V`};
       // les valeurs des curseurs, pas celles de la scène : à l'entrée, elle s'anime encore depuis l'étape précédente
       const note=()=>{const R=CRANS_R[+I.R.value],r=CRANS_r[+I.r.value],tau=tauDe(R,r,CRANS_L[+I.L.value]),pal=CRANS_E[+I.E.value]/(R+r),fait=S.rlBouges.length>=4;
-        fb.innerHTML=ix(`<i>τ</i> = <i>L</i>/(<i>R</i> + <i>r</i>) = ${fTau(tau*1e3)} ms ; <i>I</i><sub>0</sub> = <i>E</i>/(<i>R</i> + <i>r</i>) = ${fr(pal*1e3,0)} mA.<br>${ks.map(k=>`${S.rlBouges.includes(k)?'✓':'·'} ${k}`).join(' ')}${fait?'.<br><b>L ne règle que la durée, E que la hauteur, R + r les deux.</b>':''}`);};
+        fb.innerHTML=pct(ix(`<i>τ</i> = <i>L</i>/(<i>R</i> + <i>r</i>) = ${fTau(tau*1e3)} ms ; <i>I</i><sub>0</sub> = <i>E</i>/(<i>R</i> + <i>r</i>) = ${fr(pal*1e3,0)} mA.<br>${ks.map(k=>`${S.rlBouges.includes(k)?'✓':'·'} ${k}`).join(' ')}${fait?'.<br><b>L ne règle que la durée, E que la hauteur, R + r les deux.</b>':''}`));};
       const poser=(k,v,marquer)=>{I[k].value=v;Oo[k].textContent=lab[k](+v);
         sc.p.L=CRANS_L[+I.L.value];sc.p.R=CRANS_R[+I.R.value];sc.p.r=CRANS_r[+I.r.value];sc.p.E=CRANS_E[+I.E.value];sc.render();
         S.rlPos={L:+I.L.value,R:+I.R.value,r:+I.r.value,E:+I.E.value};
