@@ -23,7 +23,7 @@ export function MusclePilote() {
         <>
           <li>
             <b>Une énigme.</b> Que deviennent les muscles après la mort&#8239;? Tu paries d’abord, puis tu cherches la raison
-            jusqu’à la réponse, trois parties plus loin.
+            jusqu’à la réponse, cinq parties plus loin.
           </li>
           <li>
             <b>Un sarcomère à mesurer.</b> Tu mesures sur une règle ce qui change et ce qui ne change pas, puis tu
