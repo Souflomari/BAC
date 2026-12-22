@@ -1,7 +1,9 @@
 # Le pipeline : qui fait quoi, et comment on lance une nuit
 
 > Une page. Elle décrit la chaîne telle qu'elle tourne ; les raisons sont dans les ADR
-> [0049](decisions/0049-chaine-v2-modeles-ouverture.md) et [0050](decisions/0050-postes-de-la-chaine-credits-outils-google.md).
+> [0049](decisions/0049-chaine-v2-modeles-ouverture.md), [0050](decisions/0050-postes-de-la-chaine-credits-outils-google.md),
+> [0052](decisions/0052-decisions-du-11-decembre.md) (Claude écrit, Neon relit) et
+> [0053](decisions/0053-critere-d-arret-et-seances-courtes.md) (quand une leçon est finie, des séances courtes).
 > Ce qui n'a pas encore tourné une fois est marqué **(non vérifié)**.
 
 ## Les postes
@@ -9,28 +11,27 @@
 | # | Poste | Qui | Avec quoi | Ce que ça consomme |
 |---|---|---|---|---|
 | 1 | Plan d'une leçon | Claude | `notion-designer`, puis la chaîne `plan-lecon` (critique pédagogie + fidélité au bac, révision) | abonnement Claude |
-| 2 | Première version | **Neon dans Antigravity** | lot 6 de la [file](revue-externe/FILE-ANTIGRAVITY.md), flux `lecon-complete` ; une PR brouillon par leçon | abonnement Google |
-| 2 bis | Première version, sans Neon | Claude | chaîne `lecon`, étape « Écrire » | abonnement Claude |
-| 3 | Mesures | du code | contrôles, `pilotes-captures`, `pilotes-exercices-captures`, `pilotes-fuites`, `pilotes-fuites-ecran` | rien |
-| 4 | Relecture, correction, vérification | Claude | chaîne `lecon` (avec `depart` = la PR de Neon) : relecteur dans le navigateur, correcteur, deux tours au plus | abonnement Claude |
+| 2 | Première version | Claude | chaîne `lecon`, une séance fille neuve par leçon | abonnement Claude |
+| 3 | Mesures | du code | `pilotes-parcours`, `pilotes-mouvement`, `pilotes-fuites`, `pilotes-fuites-ecran`, `pilotes-exercices-ruses`, captures | rien |
+| 4 | Relecture | **Neon dans Antigravity** | flux `relire-lecon`, un rapport en PR par leçon ; jamais fusionné tel quel | abonnement Google |
+| 4 bis | Correction | Claude | chaque constat vérifié puis corrigé, et le diff relu par un lecteur neuf | abonnement Claude |
 | 5 | Les bonnes réponses | **Neon** et **l'API Claude** | lot 7, flux `verifier-cles` ; solveur indépendant sur les captures **(non vérifié, à écrire)** | abonnement Google ; crédits |
 | 6 | Les sources | **NotebookLM** et **l'API Claude** | carnets de [`revue-externe/NOTEBOOKLM.md`](revue-externe/NOTEBOOKLM.md) ; lecture citée des PDF officiels **(non vérifié, à écrire)** | gratuit ; crédits |
 | 7 | Fusion | Claude | `scripts/verif-commit.sh`, une pousse par unité vérifiée, CI verte | abonnement Claude |
 | 8 | Production | **le propriétaire** | séance supervisée (synchronisation, migrations, fusion vers `main`) | — |
 
-Règle de répartition : Neon écrit et contre-vérifie (regard d'une autre famille de modèles, quota du
-propriétaire) ; Claude juge, corrige et fusionne ; le code mesure tout ce qui peut l'être ; les crédits de
-l'API paient le travail de masse qui n'a pas besoin de cette session.
+Règle de répartition : Claude écrit, corrige et fusionne ; Neon relit (regard d'une autre famille de modèles, quota
+du propriétaire) ; le code mesure tout ce qui peut l'être, et ce qu'il mesure n'est plus demandé aux lecteurs ; les
+crédits de l'API paient le travail de masse.
 
 ## Lancer une nuit
 
 **Côté propriétaire, trois gestes.**
 
 1. **Antigravity, modèle Neon.** Coller, dans le dépôt à jour :
-   « Lis AGENTS.md, puis traite le lot 7 de docs/revue-externe/FILE-ANTIGRAVITY.md avec le flux lot, genre
-   verifier-cles. Travaille sans t'arrêter et sans poser de question, jusqu'à la dernière ligne ou jusqu'à la
+   « Lis AGENTS.md, puis traite le lot courant de docs/revue-externe/FILE-ANTIGRAVITY.md avec le flux lot, genre
+   relire-lecon. Travaille sans t'arrêter et sans poser de question, jusqu'à la dernière ligne ou jusqu'à la
    fin de ton quota. À chaque nouveau lancement, reprends à la première ligne « à faire ». »
-   Pour les premières versions : même phrase avec « lot 6 » et « genre lecon-complete ».
 2. **Dire à Claude « lance la nuit »** dans cette session, avec le périmètre s'il diffère de l'ordre ci-dessous.
 3. Au réveil : lire le bilan de Claude, et fermer ou relancer Antigravity.
 
@@ -51,10 +52,10 @@ proprement entre deux unités.
 
 1. Fusionner ce qui est prêt ; reprendre ce qui est à moitié fait.
 2. Passer par la chaîne `lecon` les leçons dont le plan est approuvé.
-3. Traiter chaque PR d'Antigravity arrivée : une leçon passe par `lecon` avec `depart` ; un rapport de clés
-   donne une correction par clé fausse ou question ambiguë, vérifiée par le calcul.
+3. Traiter chaque rapport de Neon arrivé : une séance neuve par lot de rapports d'une même matière, deux ou trois à
+   la fois au plus ; bloquants et à corriger seulement.
 4. Écrire et critiquer les plans suivants du palier 1.
-5. Bilan dans `docs/ETAT.md` : ce qui est fusionné, ce qui reste, ce qui n'a pas été vérifié.
+5. Bilan dans `docs/ETAT.md`, réécrit et non allongé : ce qui est fusionné, ce qui reste, ce qui n'a pas été vérifié.
 
 Jamais pendant une nuit : toucher à `main`, fusionner la PR 2, lancer une migration.
 

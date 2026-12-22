@@ -3,7 +3,7 @@
  * vrai navigateur, comme le ferait un élève pressé.
  *
  *   node scripts/pilotes-parcours.mjs [--base http://localhost:3000]   (sans --base : lance `next start` sur le build)
- *        [--pilote logarithme] [--captures dossier] [--ecran 390x844] [--port 3947] [--porte]
+ *        [--pilote logarithme[,suites…]] [--lot 1/3] [--captures dossier] [--ecran 390x844] [--port 3947] [--porte]
  *        [--sombre] [--texte dossier]   (thème sombre ; texte intégral de chaque étape, pour relecture)
  *
  * À chaque étape : répond à la question (première option), déroule les lignes
@@ -41,11 +41,12 @@ const opt = (k, d) => {
 let BASE = opt("--base", null);
 const CAPTURES = opt("--captures", null);
 const SEUL = opt("--pilote", null);
+const LOT = opt("--lot", null)?.split("/").map(Number) ?? null; // --lot 2/3 : une leçon sur trois (jobs `lecons` de la CI)
 const PORTE = args.includes("--porte");
 const SOMBRE = args.includes("--sombre");
 const TEXTE = opt("--texte", null);
 const [LARGEUR, HAUTEUR] = opt("--ecran", "1280x800").split("x").map(Number);
-const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "muscle", "genie-genetique", "primitives", "respiration-fermentation"].filter((p) => !SEUL || p === SEUL);
+const PILOTES = ["logarithme", "radioactivite", "expression-genetique", "exponentielle", "meiose", "transmission", "noyaux", "suites", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "complexes", "complexes-2", "complexes-3", "acides-bases", "dosage", "genetique-humaine", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "muscle", "genie-genetique", "primitives", "respiration-fermentation"].filter((p, i) => (!SEUL || SEUL.split(",").includes(p)) && (!LOT || i % LOT[1] === LOT[0] - 1));
 
 if (!BASE) {
   const PORT = Number(opt("--port", "3947"));

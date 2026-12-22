@@ -482,7 +482,7 @@ function tweenK(sc,to,d){
   ctx.stop();const my=++tk,from=sc.p.k,t0=performance.now();
   return new Promise(res=>{const step=now=>{
     if(my!==tk||ctx.etape().cle!=='ribo')return res(false);
-    const t=ctx.RM.matches?1:Math.min(1,(now-t0)/d);sc.p.k=ctx.lerp(from,to,ctx.ease(t));sc.render();hooks.frame&&hooks.frame();
+    const t=ctx.RM.matches?1:Math.max(0,Math.min(1,(now-t0)/d));sc.p.k=ctx.lerp(from,to,ctx.ease(t));sc.render();hooks.frame&&hooks.frame();
     if(t<1)requestAnimationFrame(step);else res(true);};requestAnimationFrame(step);});}
 const seg=(cls,label,items,attr)=>`<div class="eg-seg" role="group" aria-label="${label}">${items.map(b=>`<button type="button" class="${cls}" ${attr(b)}>${b}</button>`).join('')}</div>`;
 const CTL={

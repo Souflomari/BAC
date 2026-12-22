@@ -78,7 +78,7 @@ function prendre(sc,keys){ctx.stop();const keep={};keys.forEach(k=>keep[k]=sc.p[
 function tw(sc,key,to,d,vivant){return new Promise(res=>{const a=sc.p[key];
   if(RM.matches||!d){sc.p[key]=to;sc.render();res();return;}
   const t0=performance.now();
-  const f=now=>{if(!vivant()){res();return;}const t=Math.min(1,(now-t0)/d);sc.p[key]=ctx.lerp(a,to,ctx.ease(t));sc.render();if(t<1)requestAnimationFrame(f);else res();};
+  const f=now=>{if(!vivant()){res();return;}const t=Math.max(0,Math.min(1,(now-t0)/d));sc.p[key]=ctx.lerp(a,to,ctx.ease(t));sc.render();if(t<1)requestAnimationFrame(f);else res();};
   requestAnimationFrame(f);});}
 let rolling=false,ep=0;
 function lancer(max,done,vite){

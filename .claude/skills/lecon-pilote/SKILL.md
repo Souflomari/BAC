@@ -26,7 +26,8 @@ ce que la figure dessine, texte de l'étape, et ce que l'étape précédente a l
 déplace à la révélation.
 
 **Les options.** Trois options de même forme : toutes chiffrées ou aucune, même notation, longueurs
-proches, toutes justifiées ou aucune. Un leurre correspond à une erreur réelle et nommée ; il ne dit pas son
+proches, toutes justifiées ou aucune. Les questions d'un exercice sont à l'écran ensemble : l'intitulé de l'une
+ne contient pas la réponse d'une autre. Un leurre correspond à une erreur réelle et nommée ; il ne dit pas son
 erreur (elle va dans sa rétroaction) ; l'écran ne le contredit pas. Pas de question oui/non.
 
 **Les nombres.** Tout nombre vient du fichier `-outils.js` de la leçon. Le texte, la figure et le
@@ -34,7 +35,8 @@ corrigé affichent le même arrondi.
 
 **Le mouvement.** Aucun état intermédiaire faux (un courant « continu » ne tombe pas à zéro pendant une
 transition) ; une étiquette n'apparaît pas avant ce qu'elle nomme ; rien ne se chevauche ni ne sort du cadre
-en route.
+en route. Une scène se dessine juste pour toute valeur intermédiaire de ses paramètres, y compris un peu avant le
+départ (la première image d'une animation peut porter une date antérieure) : jamais de division qui passe par zéro.
 
 **La correction qui casse à côté.** Une réparation locale crée souvent un défaut voisin. Régénère l'étape
 entière plutôt que de la rapiécer, puis relis-la avec ses deux voisines. Ne vise jamais un compteur : un
@@ -58,7 +60,9 @@ npx next build
 node scripts/pilotes-parcours.mjs --porte --pilote <nom>            # puis avec --ecran 390x844
 node scripts/pilotes-fuites.mjs --porte --pilote <nom>              # plafond dans pilotes-fuites.plafonds.json, ne monte jamais
 node scripts/pilotes-regles.mjs --porte
+node scripts/pilotes-mouvement.mjs --porte --pilote <nom>         # animations jouées image par image : aucune erreur de page (NaN, élément retiré)
 node scripts/pilotes-exercices.mjs --porte
+node scripts/pilotes-exercices-ruses.mjs --porte --pilote <nom>   # un élève qui ne sait rien réussit-il ? --detail montre aussi R1
 node scripts/pilotes-exercices-captures.mjs --pilote <nom> --base http://localhost:<port> --porte   # les exercices à 390 px : étiquettes de figure, débordements, texte non rendu
 node scripts/token-gate.mjs && node scripts/contrast-gate.mjs && node scripts/syntaxe-vieux-moteurs.mjs
 npx tsc --noEmit

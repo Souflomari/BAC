@@ -48,6 +48,23 @@ jobs:
           routes=$(cd .. && ls -d content/*/*/ | sed 's|content/\(.*\)/\(.*\)/|/notions/\1/\2|' | sort)
           node scripts/accents-manquants.mjs --porte $routes $(node scripts/routes-examens.mjs) / /examens
 
+  # Les leçons à la vitesse de l'élève, « Suivant » cliqué dès qu'il s'allume, donc souvent en pleine animation.
+  presse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: ["1/3", "2/3", "3/3"]
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparer
+        with: { chromium: "true", build: "true" }
+      - run: node scripts/pilotes-mouvement.mjs --porte --presse --lot ${{ matrix.lot }}
+
   papier:
     runs-on: ubuntu-latest
     timeout-minutes: 60

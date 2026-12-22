@@ -3,7 +3,7 @@
  *
  *   node scripts/pilotes-fuites-ecran.mjs [--pilote nom[,nom…]] [--detail] [--porte]
  *        [--base http://localhost:3333]   (sans --base : lance `next start` sur le build, port --port, défaut 3947)
- *        [--parallele 4] [--json fichier]
+ *        [--parallele 4] [--json fichier] [--lot 1/3]
  *
  * Complète pilotes-fuites.mjs, qui lit le code du moteur et ne voit pas ce que la scène dessine. Ici on
  * parcourt la leçon dans un vrai navigateur (mouvement réduit : l'état d'arrivée de chaque animation) et,
@@ -22,7 +22,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { PILOTES, WEB, lancerNavigateur, lireEcran, obtenirServeur, optionArg, ouvrirLecon, parcourir } from "./lib/pilotes-ecran.mjs";
+import { PILOTES, WEB, duLot, lancerNavigateur, lireEcran, obtenirServeur, optionArg, ouvrirLecon, parcourir } from "./lib/pilotes-ecran.mjs";
 import { analyserQuestion } from "./lib/fuites-ecran-analyse.mjs";
 
 const args = process.argv.slice(2);
@@ -35,7 +35,7 @@ const PLAFONDS = JSON.parse(fs.readFileSync(path.join(WEB, "scripts/pilotes-fuit
 const GRADUATION = /^[−–-]?\d+(?:[.,]\d+)?$/;
 const SEULS = SEUL ? SEUL.split(",").map((s) => s.trim()).filter(Boolean) : null; // --pilote a,b : plusieurs leçons
 for (const n of SEULS || []) if (!PILOTES.includes(n)) { console.error(`pilotes-fuites-ecran : leçon inconnue « ${n} »`); process.exit(2); }
-const lecons = PILOTES.filter((p) => !SEULS || SEULS.includes(p));
+const lecons = duLot(PILOTES.filter((p) => !SEULS || SEULS.includes(p)), optionArg(args, "--lot", null));
 
 const t0 = Date.now();
 const serveur = await obtenirServeur(optionArg(args, "--base", null), Number(optionArg(args, "--port", "3947")));

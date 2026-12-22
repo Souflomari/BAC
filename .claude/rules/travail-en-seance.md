@@ -26,10 +26,14 @@
 - Un agent ne reçoit jamais un chiffre à atteindre : il reçoit des défauts et des exemples. Un plafond ne
   remonte pas (`web/scripts/plafonds-cliquet.mjs`) ; une dérogation s'écrit avec sa raison, par celui qui fusionne.
 - Une citation d'un sujet du bac ne se reformule jamais pour faire taire un contrôle.
+- Une séance fille neuve par unité, deux ou trois à la fois (ADR 0053) : une longue séance relit tout son contexte à
+  chaque tour, et c'est le gros de la dépense.
 - Deux agents qui construisent en même temps, au plus, dans un conteneur de quatre cœurs. Au-delà : des
   séances filles, une par leçon.
 - Un agent commite au fil de l'eau sur sa branche : un travail non commité se perd quand l'agent est arrêté.
 - Un serveur s'arrête par son numéro de processus (`lsof -ti :<port>`, ou `ss -ltnp | grep ':<port> '` quand `ss` est là ; puis `kill`), jamais par `pkill -f`.
+  `lsof` ne voit pas toujours le serveur : vérifier avec `ps -eo pid,args | grep next-server` qu'il est bien mort avant
+  d'en lancer un autre. Un ancien serveur sur un build neuf rend des pages qui ne démarrent pas (22 décembre).
 - Le rapport d'un agent est un témoignage, pas une preuve : regarder le diff et au moins les captures des
   étapes changées avant de fusionner.
 - Avant de lancer des agents : `get_session` sans identifiant, champ `rate_limit_info`. Fenêtre de cinq heures

@@ -34,6 +34,14 @@ export const optionArg = (args, k, d) => {
   return i >= 0 && i + 1 < args.length ? args[i + 1] : d;
 };
 
+/** `--lot 2/3` : la deuxième part de la liste, une leçon sur trois (les jobs `lecons` de la CI). Sans lot : tout. */
+export const duLot = (liste, lot) => {
+  if (!lot) return liste;
+  const [k, n] = String(lot).split("/").map(Number);
+  if (!(n >= 1 && k >= 1 && k <= n)) throw new Error(`--lot ${lot} : attendu k/n, avec 1 ≤ k ≤ n`);
+  return liste.filter((_, i) => i % n === k - 1);
+};
+
 /** Sans --base : lance `next start` sur le build, sur un port libre choisi (défaut 3947), et rend de quoi l'arrêter. */
 export async function obtenirServeur(base, port = 3947, sonde = "/pilote/logarithme") {
   if (base) return { base, arreter() {} };
@@ -65,13 +73,61 @@ export async function obtenirServeur(base, port = 3947, sonde = "/pilote/logarit
 export const lancerNavigateur = () =>
   chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH || "/opt/pw-browsers/chromium", args: avecBanc() });
 
+/**
+ * L'horloge virtuelle (dans la page) : une image toutes les 40 ms de temps simulé, jouées les unes après les autres sans
+ * attendre l'écran. Chaque état intermédiaire d'une animation est donc calculé, toujours le même d'une exécution à
+ * l'autre, et une leçon se joue en quelques dizaines de secondes. La première image d'une animation porte une date
+ * légèrement antérieure à l'appel, comme Chrome peut le faire (la date d'une image est celle de son début) : une
+ * scène qui ne supporte pas t < 0 casse ici, au lieu de casser une fois sur deux chez l'élève.
+ */
+function horlogeVirtuelle() {
+  const PAS = 40;
+  let t = 0, id = 1, pompe = false;
+  const d0 = Date.now(), images = new Map(), minuteurs = new Map();
+  const canal = new MessageChannel();
+  const relancer = () => { if (!pompe && (images.size || minuteurs.size)) { pompe = true; canal.port2.postMessage(0); } };
+  const sur = (f, ...a) => { try { f(...a); } catch (e) { reportError(e); } };
+  canal.port1.onmessage = () => {
+    pompe = false;
+    t += PAS;
+    for (const [k, m] of [...minuteurs]) {
+      if (m.a > t || !minuteurs.has(k)) continue;
+      if (m.tous) m.a = t + m.tous; else minuteurs.delete(k);
+      sur(m.f, ...m.args);
+    }
+    const file = [...images];
+    for (const [k, im] of file) if (images.delete(k)) sur(im.f, im.neuve ? im.a - 3 : t);
+    relancer();
+  };
+  let dansImage = false;
+  performance.now = () => t;
+  Date.now = () => d0 + t;
+  window.requestAnimationFrame = (f) => {
+    const k = id++;
+    images.set(k, { f: (x) => { dansImage = true; try { f(x); } finally { dansImage = false; } }, neuve: !dansImage, a: t });
+    relancer();
+    return k;
+  };
+  window.cancelAnimationFrame = (k) => images.delete(k);
+  const poser = (tous) => (f, d, ...args) => {
+    const k = id++;
+    if (typeof f === "function") minuteurs.set(k, { f, args, a: t + Math.max(0, Number(d) || 0), tous: tous ? Math.max(PAS, Number(d) || 0) : 0 });
+    relancer();
+    return k;
+  };
+  window.setTimeout = poser(false);
+  window.setInterval = poser(true);
+  window.clearTimeout = window.clearInterval = (k) => minuteurs.delete(k);
+}
+
 /** Ouvre une leçon dans un contexte neuf (pas de reprise), jusqu'à l'étape 1. */
-export async function ouvrirLecon(navigateur, base, nom, { largeur = 1280, hauteur = 800, theme = "clair", mouvement = "reduce" } = {}) {
+export async function ouvrirLecon(navigateur, base, nom, { largeur = 1280, hauteur = 800, theme = "clair", mouvement = "reduce", horloge = "reelle" } = {}) {
   const page = await navigateur.newPage({
     viewport: { width: largeur, height: hauteur },
     reducedMotion: mouvement,
     colorScheme: theme === "sombre" ? "dark" : "light",
   });
+  if (horloge === "virtuelle") await page.addInitScript(horlogeVirtuelle);
   page.erreurs = [];
   page.on("pageerror", (e) => page.erreurs.push(e.message));
   page.on("console", (m) => {
@@ -298,7 +354,11 @@ export async function parcourir(page, hooks = {}, selection = null) {
           derniere = "geste";
           // en mouvement réel, laisser le geste jouer comme un élève le regarde : un second clic pendant le glissement
           // l'interrompt (expression-genetique, « Avance d'un codon » : 700 ms, jamais compté si on reclique avant)
-          if (hooks.mouvement && ctx.capturer) await page.waitForTimeout(900);
+          // (900 ms à l'horloge de la page : avec l'horloge virtuelle, elles passent bien plus vite que chez l'élève)
+          if (hooks.mouvement && ctx.capturer) {
+            const fin = (await page.evaluate(() => performance.now())) + 900;
+            await page.waitForFunction((f) => performance.now() >= f || !document.querySelector("#next")?.disabled, fin, { timeout: 5000 }).catch(() => {});
+          }
           continue;
         }
         // Les boutons d'un geste se désactivent pendant qu'il joue (les dés roulent, la paire se retourne) : attendre
@@ -339,8 +399,11 @@ export async function parcourir(page, hooks = {}, selection = null) {
     if (e.lab.startsWith("Recommencer") || i >= total) break;
     await mouvement(doit(st[i].cle));
     await page.click("#next");
-    // attendre le changement d'étape (rAF : quelques ms)
-    await page.waitForFunction((n) => Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]) !== n, i, { timeout: 5000 });
+    // attendre le changement d'étape (rAF : quelques ms). En mouvement réel, un premier clic pendant une animation la
+    // termine sans avancer (`finir` du noyau) : on reclique, comme un élève.
+    const change = (delai) => page.waitForFunction((n) => Number(document.querySelector("#count").textContent.match(/étape (\d+)/)[1]) !== n, i, { timeout: delai });
+    if (hooks.mouvement) await change(1500).catch(async () => { await page.click("#next"); await change(5000); });
+    else await change(5000);
     i = await etapeAffichee(page);
   }
   return { total, blocages };

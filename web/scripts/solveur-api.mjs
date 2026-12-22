@@ -30,8 +30,8 @@
  * La comparaison d'une saisie numérique passe par la fonction `proche()` de la page et la tolérance du gabarit.
  *
  * Comment : SDK officiel, lots (Message Batches, moitié prix), sortie structurée (un seul schéma pour toutes les
- * demandes), préfixe commun (la consigne) mis en cache. Premier avis : claude-opus-5-5. Second avis, pour les seuls
- * désaccords, la même demande sans la réponse du premier : claude-sonnet-5-5.
+ * demandes), préfixe commun (la consigne) mis en cache. Premier avis : claude-opus-5-6. Second avis, pour les seuls
+ * désaccords, la même demande sans la réponse du premier : claude-sonnet-5-6.
  *
  * La clé de l'API se lit dans BAC_CLE_API et se passe au client ; elle n'est jamais écrite ni affichée, et jamais
  * recopiée sous le nom ANTHROPIC_API_KEY (Claude Code basculerait dessus).
@@ -65,14 +65,14 @@ if (LECONS.length && !a("--a-blanc") && !(PLAFOND > 0)) usage("--plafond <dollar
 if (!(G0 >= 1) || !(TIRAGES >= 0)) usage("--tirages : un entier positif ou nul ; --graines : a-b avec 1 ≤ a ≤ b.");
 
 /* ------------------------------------------------------------------------------------------- les modèles */
-/** Dollars par million de jetons (prix publics de l'API au 2026-11) ; un lot coûte la moitié. */
+/** Dollars par million de jetons (prix publics de l'API au 2026-12) ; un lot coûte la moitié. */
 const PRIX = {
-  "claude-opus-5-5": { entree: 4, sortie: 20, lecture: 0.2 },
-  "claude-sonnet-5-5": { entree: 2, sortie: 10, lecture: 0.1 },
+  "claude-opus-5-6": { entree: 4, sortie: 20, lecture: 0.2 },
+  "claude-sonnet-5-6": { entree: 2, sortie: 10, lecture: 0.1 },
 };
 const ECRITURE_CACHE = 1.25; // écriture dans le cache de 5 minutes, par rapport à l'entrée
 const LOT = 0.5;
-const AVIS = { solveur: "claude-opus-5-5", second: "claude-sonnet-5-5" };
+const AVIS = { solveur: "claude-opus-5-6", second: "claude-sonnet-5-6" };
 const coutReel = (modele, u) => {
   const p = PRIX[modele];
   return (LOT * ((u.input_tokens || 0) * p.entree + (u.cache_creation_input_tokens || 0) * p.entree * ECRITURE_CACHE + (u.cache_read_input_tokens || 0) * p.lecture + (u.output_tokens || 0) * p.sortie)) / 1e6;
@@ -83,7 +83,7 @@ const dollars = (x) => `${x.toFixed(2).replace(".", ",")} $`;
 
 /* --------------------------------------------------------------------------------------------- la consigne */
 /* Le préfixe commun à toutes les demandes : il est identique à l'octet près (aucune date, aucun nom de leçon),
- * pour que le cache le relise. Le minimum cachable d'Opus 5.5 est de 512 jetons : la consigne les dépasse. */
+ * pour que le cache le relise. Le minimum cachable est de 512 jetons (Opus et Sonnet 5.6) : la consigne les dépasse. */
 const CONSIGNE = `Tu es un correcteur du baccalauréat marocain, filières scientifiques (2e année du bac : Sciences Mathématiques A et B, Sciences Physiques, SVT), en français. Tu résous des questions de mathématiques, de physique-chimie et de SVT posées à un élève par une application de révision. Ton rôle est celui d'un solveur indépendant : on comparera ensuite tes réponses à la clé de l'application, que tu ne connais pas. Le contrôle ne vaut que si tu résous chaque question pour de bon.
 
 Ce que tu reçois

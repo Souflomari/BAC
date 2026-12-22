@@ -703,7 +703,7 @@ return monterLecon(root, (ctx) => {
           ctx.stop();
           const t0 = performance.now(), d = ctx.RM.matches ? 0 : 2600;
           const pas = (now) => {
-            const k = d ? Math.min(1, (now - t0) / d) : 1;
+            const k = d ? Math.max(0, Math.min(1, (now - t0) / d)) : 1;
             const t = T_FIN * k;
             inp.value = t; pose(t);
             if (k < 1 && inp.isConnected) requestAnimationFrame(pas);

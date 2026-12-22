@@ -173,7 +173,7 @@ function tweenTo(sc,target,d,my){
   if(RM.matches)d=0;
   return new Promise(res=>{const t0=performance.now();
     const step=now=>{if(my!==run)return res();
-      const t=d?Math.min(1,(now-t0)/d):1,k=ease(t);
+      const t=d?Math.max(0,Math.min(1,(now-t0)/d)):1,k=ease(t); // max(0) : la date d'une image est celle de son début, donc parfois avant t0 (téléphone lent) ; à d:1, ease(-3) vaut -108
       for(const key of keys){const a=from[key],b=target[key];sc.p[key]=(typeof a==='number'&&typeof b==='number')?lerp(a,b,k):b;}
       sc.render();hooks.frame&&hooks.frame();
       if(t<1)requestAnimationFrame(step);else res();};

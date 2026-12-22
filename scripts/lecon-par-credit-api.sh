@@ -21,7 +21,7 @@
 set -u
 racine=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "hors d'un dépôt git" >&2; exit 2; }
 D="${LECON_API_DOSSIER:-$(dirname "$racine")/lecon-credit-api}"
-MODELE="${LECON_API_MODELE:-claude-opus-5-5}"
+MODELE="${LECON_API_MODELE:-claude-opus-5-6}"
 usage() { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 en_cours() { [ -f "$D/pid" ] && [ ! -f "$D/fini" ] && kill -0 "$(cat "$D/pid")" 2>/dev/null; }
 
@@ -38,7 +38,7 @@ lance)
   [ "$BRANCHE" = "lecon/$NOM" ] || { echo "branche courante : $BRANCHE ; attendue : lecon/$NOM" >&2; exit 2; }
   mkdir -p "$D/sdk"; rm -f "$D/fini" "$D/pid" "$D/sortie.jsonl"
   cp "$racine/scripts/lecon-sdk.mjs" "$D/sdk/" || exit 1
-  [ -d "$D/sdk/node_modules/@anthropic-ai/claude-agent-sdk" ] || (cd "$D/sdk" && npm i @anthropic-ai/claude-agent-sdk@0.3.337 --no-audit --no-fund --silent) || { echo "le SDK d'agents ne s'installe pas" >&2; exit 1; }
+  [ -d "$D/sdk/node_modules/@anthropic-ai/claude-agent-sdk" ] || (cd "$D/sdk" && npm i @anthropic-ai/claude-agent-sdk@0.3.355 --no-audit --no-fund --silent) || { echo "le SDK d'agents ne s'installe pas" >&2; exit 1; }
   cat > "$D/invite.txt" <<EOF
 Tu travailles dans le dépôt BAC ($racine), sur la branche \`lecon/$NOM\`, dans un conteneur à toi seul. Personne ne te répondra : ne pose pas de question, décide, et note tes décisions dans le rapport. Ta dépense est plafonnée à $PLAFOND \$ : le processus sera coupé net à ce plafond. Commite donc au fil de l'eau : la branche doit toujours contenir le dernier état utile.
 
