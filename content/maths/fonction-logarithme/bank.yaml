@@ -422,7 +422,7 @@ entries:
           - math: '\lim_{x \to 0^+} \ln x = -\infty \implies \lim_{x \to 0^+} (\ln x)^2 = +\infty'
             note: "Limite de référence en 0+ (chapitre 5), au carré."
           - math: '\lim_{x \to 0^+} f(x) = \lim_{x \to 0^+}\left(x+\tfrac12-\ln x+\tfrac12(\ln x)^2\right) = +\infty'
-            note: "Somme de termes qui partent tous vers +infini : pas d'indetermination. Asymptote verticale x=0."
+            note: "Somme de termes qui partent tous vers +infini : pas d'indétermination. Asymptote verticale x=0."
       - id: q2
         stem: |-
           **(0,25 pt)** Vérifier que pour tout $x$ de $]0,+\infty[$, $f(x) = x + \dfrac{1}{2} + \left(\dfrac{1}{2}\ln x - 1\right)\ln x$
@@ -450,11 +450,11 @@ entries:
           On part du membre de droite : $\ln\sqrt x = \frac12\ln x$ (propriété racine carrée, chapitre 3) et $(\sqrt x)^2=x$. Le carré fait apparaître $\frac14\frac{(\ln x)^2}{x}$, et le facteur $4$ compense exactement ce quart. Une fois l'égalité posée, la limite se lit sur le carré de $\frac{\ln\sqrt x}{\sqrt x}$ : en posant $t=\sqrt x$ (qui tend vers $+\infty$ avec $x$), c'est $\left(\frac{\ln t}{t}\right)^2$, qui tend vers $0$ par croissances comparées (chapitre 5).
         steps:
           - math: '\ln\sqrt{x} = \tfrac12\ln x, \qquad (\sqrt{x})^2 = x'
-            note: "Propriété racine carree (chapitre 3)."
+            note: "Propriété racine carrée (chapitre 3)."
           - math: '4\left(\dfrac{\ln\sqrt{x}}{\sqrt{x}}\right)^2 = 4\cdot\dfrac{\frac14(\ln x)^2}{x} = \dfrac{(\ln x)^2}{x}'
-            note: "Le carré du 1/2 donne 1/4, compense par le facteur 4."
+            note: "Le carré du 1/2 donne 1/4, compensé par le facteur 4."
           - math: 't=\sqrt{x}\to+\infty, \quad \dfrac{\ln t}{t}\to 0 \implies \dfrac{(\ln x)^2}{x} = 4\left(\dfrac{\ln t}{t}\right)^2 \to 0'
-            note: "Croissances comparees (chapitre 5) appliquees a t = racine de x."
+            note: "Croissances comparées (chapitre 5) appliquées à t = racine de x."
       - id: q5
         stem: |-
           **(0,75 pt)** Montrer que $(C)$ admet au voisinage de $+\infty$ une branche parabolique de direction asymptotique la droite $(\Delta)$ d'équation $y = x$
@@ -462,7 +462,7 @@ entries:
           Une branche parabolique de direction $(\Delta):y=x$ demande deux vérifications : la pente $\frac{f(x)}{x}$ tend vers $1$ (la direction), mais l'écart $f(x)-x$ ne tend pas vers un réel fini — sinon $(\Delta)$ serait une vraie asymptote. Pour la pente, on divise chaque terme par $x$ et on utilise les croissances comparées : $\frac{\ln x}{x}\to0$ (chapitre 5) et $\frac{(\ln x)^2}{x}\to0$ (question précédente). Pour l'écart, $\frac12(\ln x)^2$ domine et pousse vers $+\infty$.
         steps:
           - math: '\dfrac{f(x)}{x} = 1+\dfrac{1}{2x}-\dfrac{\ln x}{x}+\dfrac{(\ln x)^2}{2x} \xrightarrow[x\to+\infty]{} 1'
-            note: "Chaque terme sauf 1 tend vers 0 (croissances comparees) : la pente tend vers 1."
+            note: "Chaque terme sauf 1 tend vers 0 (croissances comparées) : la pente tend vers 1."
           - math: 'f(x)-x = \tfrac12-\ln x+\tfrac12(\ln x)^2 \xrightarrow[x\to+\infty]{} +\infty'
             note: "Le terme en (ln x) carré l'emporte : pas d'asymptote, branche parabolique de direction y=x."
       - id: q6
@@ -496,7 +496,7 @@ entries:
           - math: 'f''(x)=\dfrac{x-1+\ln x}{x}, \quad x>0 \implies \text{signe}(f'') = \text{signe}(x-1+\ln x)'
             note: "Dénominateur positif : le signe est celui du numérateur (question précédente)."
           - math: 'f(1) = 1+\tfrac12-\ln 1+\tfrac12(\ln 1)^2 = \tfrac32'
-            note: "Minimum de f, atteint en x=1 : f décroît de +infini a 3/2, puis croit de 3/2 a +infini."
+            note: "Minimum de f, atteint en x=1 : f décroît de +infini à 3/2, puis croît de 3/2 à +infini."
       - id: q9
         stem: |-
           **(0,5 pt)** Montrer que $f''(x) = \dfrac{2 - \ln x}{x^2}$ pour tout $x$ de $]0,+\infty[$
@@ -569,7 +569,7 @@ entries:
           - math: '\mathcal{A} = \tfrac12(e-2)-1+\tfrac12(e-1) = e-\tfrac52'
             note: "En réutilisant les deux intégrales de référence."
           - math: '\mathcal{A} = \left(e-\tfrac52\right)\text{cm}^2 \approx 0{,}22\ \text{cm}^2'
-            note: "Unité orthonormee 1 cm : aire positive, comme attendu."
+            note: "Unité orthonormée 1 cm : aire positive, comme attendu."
       - id: q16
         stem: |-
           **Deuxième partie :**
@@ -583,7 +583,7 @@ entries:
           - math: '\text{Initialisation\,: } u_0=1, \quad 1\le1\le e \ \checkmark'
             note: "Rang 0."
           - math: 'f \text{ croissante sur } [1,e] \implies f(1)\le f(u_n)\le f(e)'
-            note: "Monotonie de f appliquee a l'hypothèse de récurrence."
+            note: "Monotonie de f appliquée à l'hypothèse de récurrence."
           - math: 'f(1)=\tfrac32, \quad f(e)=e \implies 1\le\tfrac32\le u_{n+1}\le e'
             note: "f(e)=e car ln e=1. L'encadrement passe au rang n+1."
       - id: q17
@@ -593,7 +593,7 @@ entries:
           On étudie le signe de $u_{n+1}-u_n=f(u_n)-u_n$. C'est exactement la différence calculée plus haut : $f(x)-x=\frac12(\ln x-1)^2\ge0$. Appliquée à $x=u_n$, elle donne $u_{n+1}-u_n\ge0$.
         steps:
           - math: 'u_{n+1}-u_n = f(u_n)-u_n = \tfrac12(\ln u_n-1)^2 \ge 0'
-            note: "Reutilisation de f(x)-x = 1/2 (ln x - 1) carré, un carré donc positif."
+            note: "Réutilisation de f(x)-x = 1/2 (ln x - 1) carré, un carré donc positif."
       - id: q18
         stem: |-
           **(0,5 pt)** En déduire que la suite $(u_n)$ est convergente.
@@ -611,7 +611,7 @@ entries:
           - math: '1\le u_n\le e \implies \ell\in[1,e]\ ; \quad u_{n+1}=f(u_n), f \text{ continue} \implies \ell=f(\ell)'
             note: "La limite est un point fixe de f, dans [1,e]."
           - math: 'f(\ell)=\ell \iff \tfrac12(\ln\ell-1)^2=0 \iff \ell=e'
-            note: "Reutilisation de f(x)-x = 1/2 (ln x -1) carré. Comme e appartient a [1,e] : lim u_n = e."
+            note: "Réutilisation de f(x)-x = 1/2 (ln x -1) carré. Comme e appartient à [1,e] : lim u_n = e."
 
   # ── bk-2023-n-x4 — 2023 N, Problème : f avec ln, 2 points d'inflexion, aire, suite ──
   - id: bk-2023-n-x4
@@ -654,7 +654,7 @@ entries:
           Vérification directe : on développe $(1-\ln x)^2=1-2\ln x+(\ln x)^2$, on ajoute $2-\frac2x$, puis on réduit tout au même dénominateur $x$.
         steps:
           - math: 'f(x) = 2-\dfrac2x+(1-\ln x)^2 = 3-\dfrac2x-2\ln x+(\ln x)^2'
-            note: "On developpe le carré : (1-ln x) carré = 1 - 2 ln x + (ln x) carré."
+            note: "On développe le carré : (1-ln x) carré = 1 - 2 ln x + (ln x) carré."
           - math: 'f(x) = \dfrac{3x-2-2x\ln x+x(\ln x)^2}{x}'
             note: "Chaque terme mis sur le dénominateur commun x."
       - id: q2
@@ -664,9 +664,9 @@ entries:
           Les deux limites se ramènent, via $t=\sqrt x$, aux résultats de référence du cours (chapitre 5). En $0^+$ : $x=t^2$, $t\to0^+$, et $\ln x=2\ln t$, donc $x(\ln x)^2=4t^2(\ln t)^2=4(t\ln t)^2$ ; or $t\ln t\to0$ (corollaire des croissances comparées, chapitre 5), donc le carré aussi. En $+\infty$ : $t\to+\infty$, $\frac{(\ln x)^2}{x}=\frac{4(\ln t)^2}{t^2}=4\left(\frac{\ln t}{t}\right)^2\to0$ par croissances comparées (chapitre 5).
         steps:
           - math: 't=\sqrt{x}\to0^+, \quad x(\ln x)^2 = t^2(2\ln t)^2 = 4(t\ln t)^2 \to 0'
-            note: "t ln t tend vers 0 en 0+ (corollaire des croissances comparees, chapitre 5)."
+            note: "t ln t tend vers 0 en 0+ (corollaire des croissances comparées, chapitre 5)."
           - math: 't=\sqrt{x}\to+\infty, \quad \dfrac{(\ln x)^2}{x} = \dfrac{4(\ln t)^2}{t^2} = 4\left(\dfrac{\ln t}{t}\right)^2 \to 0'
-            note: "Croissances comparees en +infini (chapitre 5)."
+            note: "Croissances comparées en +infini (chapitre 5)."
       - id: q3
         stem: |-
           **(0,5 pt)** Déduire que $\displaystyle\lim_{x \to 0^+} f(x) = -\infty$, puis donner une interprétation géométrique du résultat.
@@ -686,7 +686,7 @@ entries:
           - math: '\lim_{x\to+\infty}\left(2-\dfrac2x\right) = 2, \quad \lim_{x\to+\infty}(1-\ln x)^2 = +\infty \implies \lim_{x\to+\infty} f(x) = +\infty'
             note: "(1-ln x) carré part vers +infini."
           - math: '\dfrac{f(x)}{x} = \dfrac2x-\dfrac{2}{x^2}+\dfrac{(\ln x)^2-2\ln x+1}{x} \xrightarrow[x\to+\infty]{} 0'
-            note: "Chaque terme tend vers 0 (croissances comparees, chapitre 5, et question 2) : branche parabolique de direction l'axe des abscisses."
+            note: "Chaque terme tend vers 0 (croissances comparées, chapitre 5, et question 2) : branche parabolique de direction l'axe des abscisses."
       - id: q5
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x \in ]0,+\infty[$ : $f'(x) = \dfrac{2(1 - x + x\ln x)}{x^2}$
@@ -710,9 +710,9 @@ entries:
           Le tableau donné dit exactement $f'(x)\ge0$ sur tout le domaine, avec égalité seulement au point isolé $x=1$ : une dérivée positive ou nulle, nulle en un point isolé seulement, suffit pour une stricte croissance. Le tableau de variations de $f$ tient donc en une seule flèche montante, de $\displaystyle\lim_{x\to0^+}f(x)=-\infty$ (question 3) à $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ (question 4), avec un point de repère utile $f(1)=2-2+(1-0)^2=1$.
         steps:
           - math: 'f''(x)\ge0 \text{ sur } ]0,+\infty[, \text{ nul seulement en } x=1 \implies f \text{ strictement croissante}'
-            note: "Dérivée positive ou nulle, nulle en un point isole : stricte croissance."
+            note: "Dérivée positive ou nulle, nulle en un point isolé : stricte croissance."
           - math: 'f(1) = 2-2+(1-\ln1)^2 = 1'
-            note: "Point de repère. f croit de -infini (en 0+) a +infini, en passant par 1 en x=1."
+            note: "Point de repère. f croît de -infini (en 0+) à +infini, en passant par 1 en x=1."
       - id: q7
         stem: |-
           **(0,5 pt)** Donner le tableau de signe de la dérivée seconde $f''$ de la fonction $f$ sur $]0,+\infty[$
@@ -722,9 +722,9 @@ entries:
           - math: 'f'' \text{ décroissante sur } ]0,1[ \implies f''''(x)<0 \text{ sur } ]0,1['
             note: "Le signe de f'' est celui de la variation de f'."
           - math: 'f'' \text{ croissante sur } ]1,\beta[ \implies f''''(x)>0 \text{ sur } ]1,\beta['
-            note: "f' croit : sa dérivée f'' est positive."
+            note: "f' croît : sa dérivée f'' est positive."
           - math: 'f'' \text{ décroissante sur } ]\beta,+\infty[ \implies f''''(x)<0 \text{ sur } ]\beta,+\infty[, \quad f''''(1)=f''''(\beta)=0'
-            note: "Aux deux points ou f' change de sens (x=1 et x=beta), f'' s'annule."
+            note: "Aux deux points où f' change de sens (x=1 et x=beta), f'' s'annule."
       - id: q8
         stem: |-
           **(1 pt)** Déduire la concavité de la courbe $(C_f)$ en précisant les abscisses de ses deux points d'inflexion.
@@ -734,7 +734,7 @@ entries:
           - math: '(C_f) \text{ concave sur } ]0,1[, \text{ convexe sur } ]1,\beta[, \text{ concave sur } ]\beta,+\infty['
             note: "Lecture directe du tableau de signe de f'' (question précédente)."
           - math: '\text{Points d''inflexion en } x=1 \text{ et } x=\beta'
-            note: "La concavité change exactement la ou f'' s'annule en changeant de signe."
+            note: "La concavité change exactement là où f'' s'annule en changeant de signe."
       - id: q9
         stem: |-
           La courbe $(C_g)$ ci-contre est la représentation graphique de la fonction $g : x \mapsto f(x) - x$ et qui s'annule en $\alpha$ et $1$ ($\alpha \approx 0,3$)
@@ -760,7 +760,7 @@ entries:
           - math: 'g>0 \text{ sur } ]\alpha,1[ \implies (\Delta) \text{ en dessous de } (C_f) \text{ sur } [\alpha,1]'
             note: "Traduction géométrique directe."
           - math: 'g<0 \text{ sur } ]0,\alpha[ \text{ et } ]1,+\infty[ \implies (\Delta) \text{ au-dessus de } (C_f) \text{ sur ces intervalles}'
-            note: "Même traduction, signe oppose."
+            note: "Même traduction, signe opposé."
       - id: q11
         stem: |-
           **(1,5 pt)** Construire la courbe $(C_f)$ et la droite $(\Delta)$ dans le repère $(O,\vec{i},\vec{j})$. *(On prend : $\alpha \approx 0,3$, $\beta \approx 4,9$ et $f(\beta) \approx 1,9$)*
@@ -787,11 +787,11 @@ entries:
           - math: '\int_\alpha^1(1-\ln x)^2 dx = \big[(1-\ln x)(2x-x\ln x)\big]_\alpha^1 + \int_\alpha^1(2-\ln x)\,dx'
             note: "Formule de l'IPP : le u prime négatif transforme le moins en plus."
           - math: '\big[(1-\ln x)(2x-x\ln x)\big]_\alpha^1 = 2 - \alpha(1-\ln\alpha)(2-\ln\alpha) = 2-2\alpha+3\alpha\ln\alpha-\alpha(\ln\alpha)^2'
-            note: "Valeur en 1 : (1-0)(2-0)=2. Valeur en alpha developpee."
+            note: "Valeur en 1 : (1-0)(2-0)=2. Valeur en alpha développée."
           - math: '\int_\alpha^1(2-\ln x)\,dx = \big[3x-x\ln x\big]_\alpha^1 = 3-(3\alpha-\alpha\ln\alpha) = 3-3\alpha+\alpha\ln\alpha'
             note: "Primitive de 2 - ln x : 3x - x ln x."
           - math: '\int_\alpha^1(1-\ln x)^2 dx = 5-5\alpha+4\alpha\ln\alpha-\alpha(\ln\alpha)^2 = 5(1-\alpha)+\alpha(4-\ln\alpha)\ln\alpha'
-            note: "Somme des deux morceaux, factoree."
+            note: "Somme des deux morceaux, factorée."
       - id: q14
         stem: |-
           **(0,75 pt)** Déduire en fonction de $\alpha$ l'aire de la partie du plan délimitée par la courbe $(C_f)$, l'axe des abscisses et les droites d'équations $x = \alpha$ et $x = 1$
@@ -799,11 +799,11 @@ entries:
           Sur $[\alpha,1]$, $(\Delta):y=x$ est en dessous de $(C_f)$ (question 10), et $y=x>0$ sur ce domaine puisque $x>0$ ; donc $f(x)\ge x>0$ sur $[\alpha,1]$ : $(C_f)$ reste au-dessus de l'axe des abscisses, pas besoin de valeur absolue. L'aire est $\int_\alpha^1 f(x)\,dx$, qu'on décompose en trois morceaux élémentaires, dont le carré $(1-\ln x)^2$ calculé à la question précédente.
         steps:
           - math: '\int_\alpha^1 f(x)\,dx = \int_\alpha^1 2\,dx - \int_\alpha^1\dfrac2x\,dx + \int_\alpha^1(1-\ln x)^2\,dx'
-            note: "On decompose f(x) = 2 - 2/x + (1-ln x) carré (position au-dessus de l'axe garantie par la question 10)."
+            note: "On décompose f(x) = 2 - 2/x + (1-ln x) carré (position au-dessus de l'axe garantie par la question 10)."
           - math: '\int_\alpha^1 2\,dx = 2(1-\alpha), \qquad \int_\alpha^1\dfrac2x\,dx = 2\big[\ln x\big]_\alpha^1 = -2\ln\alpha'
-            note: "Deux intégrales elementaires."
+            note: "Deux intégrales élémentaires."
           - math: '\mathcal{A} = 2(1-\alpha)+2\ln\alpha+5(1-\alpha)+\alpha(4-\ln\alpha)\ln\alpha'
-            note: "On reutilise le résultat de la question précédente pour le troisième morceau."
+            note: "On réutilise le résultat de la question précédente pour le troisième morceau."
           - math: '\mathcal{A} = 7(1-\alpha) + 2(1+2\alpha)\ln\alpha - \alpha(\ln\alpha)^2 \quad \text{cm}^2'
             note: "Regroupement final en fonction de alpha (aire en cm carré, repère orthonormé unité 1 cm)."
       - id: q15
@@ -815,9 +815,9 @@ entries:
           Le point clé : $\alpha$ et $1$ sont tous deux des zéros de $g=f(x)-x$ (donnés dans l'énoncé), donc des points fixes de $f$ : $f(\alpha)=\alpha$ et $f(1)=1$ (déjà calculé, question 6). Comme $f$ est strictement croissante sur $]0,+\infty[$ (question 6), pour $x\in]\alpha,1[$ : $f(\alpha)<f(x)<f(1)$, c'est-à-dire $\alpha<f(x)<1$. Initialisation : $u_0\in]\alpha,1[$ donné. Hérédité : si $\alpha<u_n<1$, la stricte croissance donne $\alpha=f(\alpha)<f(u_n)<f(1)=1$, soit $\alpha<u_{n+1}<1$.
         steps:
           - math: 'f(\alpha)=\alpha, \quad f(1)=1 \quad (\alpha \text{ et } 1 \text{ sont des zéros de } g=f(x)-x)'
-            note: "Points fixes de f, donnes par l'énoncé de la question 9."
+            note: "Points fixes de f, donnés par l'énoncé de la question 9."
           - math: '\alpha<u_n<1, \ f \text{ strict. croissante} \implies f(\alpha)<f(u_n)<f(1) \implies \alpha<u_{n+1}<1'
-            note: "On applique la stricte croissance de f (question 6) a l'hypothèse de récurrence."
+            note: "On applique la stricte croissance de f (question 6) à l'hypothèse de récurrence."
       - id: q16
         stem: |-
           **(0,5 pt)** Montrer que la suite $(u_n)$ est croissante. *(on peut utiliser la question 4) b))*
@@ -825,7 +825,7 @@ entries:
           $u_{n+1}-u_n=f(u_n)-u_n=g(u_n)$. La question 10 donne $(\Delta)$ en dessous de $(C_f)$ sur $[\alpha,1]$, c'est-à-dire $g>0$ sur cet intervalle. Comme $u_n\in]\alpha,1[$ (question précédente), $g(u_n)>0$, donc $u_{n+1}>u_n$.
         steps:
           - math: 'u_{n+1}-u_n = f(u_n)-u_n = g(u_n)'
-            note: "Différence consecutive = g evaluee en u_n."
+            note: "Différence consécutive = g évaluée en u_n."
           - math: 'u_n\in\,]\alpha,1[ \text{ et } g>0 \text{ sur } ]\alpha,1[ \ (\text{question 9-10}) \implies g(u_n)>0 \implies u_{n+1}>u_n'
             note: "(u_n) est croissante."
       - id: q17
@@ -837,9 +837,9 @@ entries:
           - math: '(u_n) \text{ croissante et majoree par } 1 \implies (u_n) \text{ converge vers } \ell, \quad \ell>\alpha, \ \ell\le1'
             note: "Théorème de la convergence monotone ; u_0 > alpha et suite croissante donnent la limite > alpha."
           - math: '\ell=f(\ell) \iff g(\ell)=0 \iff \ell=\alpha \text{ ou } \ell=1'
-            note: "Les seuls zéros de g sont alpha et 1 (donnes dans l'énoncé)."
+            note: "Les seuls zéros de g sont alpha et 1 (donnés dans l'énoncé)."
           - math: '\ell>\alpha \implies \ell = 1'
-            note: "On elimine alpha : la limite de la suite est 1."
+            note: "On élimine alpha : la limite de la suite est 1."
 
   # ── bk-2021-n-x4 — 2021 N, Problème : f prolongee en 0, minimum/inegalite, reciproque, h par morceaux ──
   - id: bk-2021-n-x4
@@ -950,7 +950,7 @@ entries:
           - math: 'f''(x) < 0 \text{ sur } ]0,1[, \quad f''(1)=0, \quad f''(x) > 0 \text{ sur } ]1,+\infty['
             note: "Signe de ln x autour de 1 (chapitre 2)."
           - math: 'f(1) = 2\ln 1 - 2 = -2'
-            note: "Minimum de f, atteint en x=1. f décroît de f(0)=0 a -2, puis croit de -2 a plus l'infini."
+            note: "Minimum de f, atteint en x=1. f décroît de f(0)=0 à -2, puis croît de -2 à plus l'infini."
       - id: q7
         stem: |-
           **(0,5 pt)** Résoudre dans l'intervalle $]0, +\infty[$ les équations $f(x) = 0$ et $f(x) = x$
@@ -958,7 +958,7 @@ entries:
           Pour $f(x)=0$, on repart de la forme factorisée $f(x)=2x(\ln x-1)$ (question 2) : sur $]0,+\infty[$, $x\ne0$, donc l'équation équivaut à $\ln x=1$, soit $x=e$ (définition de $e$, chapitre 6). Pour $f(x)=x$, on regroupe : $2x\ln x-3x=0$, soit $x(2\ln x-3)=0$ ; comme $x\ne0$, il reste $\ln x=\dfrac32$, soit $x=e^{3/2}$ — cohérent avec l'indication $e^{3/2}\simeq4.5$ donnée à la question suivante pour la construction.
         steps:
           - math: 'f(x)=0 \iff 2x(\ln x - 1) = 0 \iff \ln x = 1 \iff x = e \quad (x\ne0 \text{ sur } ]0,+\infty[)'
-            note: "Produit nul, x non nul sur le domaine considere. x=e par définition de e (chapitre 6)."
+            note: "Produit nul, x non nul sur le domaine considéré. x=e par définition de e (chapitre 6)."
           - math: 'f(x)=x \iff 2x\ln x - 3x = 0 \iff x(2\ln x - 3) = 0 \iff \ln x = \dfrac32 \iff x = e^{3/2}'
             note: "Même méthode, x non nul."
       - id: q8
@@ -979,7 +979,7 @@ entries:
           - math: '\left[\dfrac{x^2}{2}\ln x\right]_1^e = \dfrac{e^2}{2}\times 1 - \dfrac{1}{2}\times 0 = \dfrac{e^2}{2}'
             note: "Ln e=1, ln 1=0."
           - math: '\int_1^e \dfrac{x}{2}\,dx = \left[\dfrac{x^2}{4}\right]_1^e = \dfrac{e^2}{4} - \dfrac{1}{4}'
-            note: "Primitive elementaire de x/2."
+            note: "Primitive élémentaire de x/2."
           - math: '\int_1^e x\ln x\,dx = \dfrac{e^2}{2} - \left(\dfrac{e^2}{4} - \dfrac14\right) = \dfrac{e^2}{4} + \dfrac14 = \dfrac{1+e^2}{4}'
             note: "Regroupement final."
       - id: q10
@@ -991,9 +991,9 @@ entries:
           - math: '\int_1^e f(x)\,dx = 2\int_1^e x\ln x\,dx - 2\int_1^e x\,dx'
             note: "Linéarité de l'intégrale."
           - math: '\int_1^e x\,dx = \left[\dfrac{x^2}{2}\right]_1^e = \dfrac{e^2-1}{2}'
-            note: "Primitive elementaire."
+            note: "Primitive élémentaire."
           - math: '\int_1^e f(x)\,dx = 2\cdot\dfrac{1+e^2}{4} - 2\cdot\dfrac{e^2-1}{2} = \dfrac{1+e^2}{2} - (e^2-1)'
-            note: "Reutilisation de la question précédente."
+            note: "Réutilisation de la question précédente."
           - math: '\int_1^e f(x)\,dx = \dfrac{3-e^2}{2}'
             note: "Regroupement final."
       - id: q11
@@ -1015,9 +1015,9 @@ entries:
           - math: '\forall x>0,\ f(x)\ge f(1) \iff 2x\ln x - 2x \ge -2'
             note: "f(1)=-2 est le minimum global de f (question précédente)."
           - math: '2x\ln x - 2x \ge -2 \iff \ln x - 1 \ge -\dfrac1x \quad (\text{division par } 2x>0)'
-            note: "On divise par 2x, strictement positif : le sens de l'inégalité est preserve."
+            note: "On divise par 2x, strictement positif : le sens de l'inégalité est préservé."
           - math: '\ln x \ge 1 - \dfrac1x = \dfrac{x-1}{x}'
-            note: "Inégalité demandee."
+            note: "Inégalité demandée."
       - id: q13
         stem: |-
           Soit $g$ la restriction de la fonction $f$ à l'intervalle $[1, +\infty[$
@@ -1027,7 +1027,7 @@ entries:
           $g$ hérite de $f$ sa continuité et sa stricte croissance sur $[1,+\infty[$ (question 6). Une fonction continue et strictement monotone sur un intervalle réalise une bijection de cet intervalle vers l'intervalle image (corollaire du théorème des valeurs intermédiaires, chapitre « Dérivabilité et étude des fonctions », hors socle de cette leçon). L'intervalle image se lit aux bornes : $g(1)=f(1)=-2$ (question 11) et $\displaystyle\lim_{x\to+\infty}g(x)=\lim_{x\to+\infty}f(x)=+\infty$ (question 2). Donc $g$ admet une réciproque $g^{-1}$ définie sur $J=[-2,+\infty[$.
         steps:
           - math: 'g \text{ continue et strictement croissante sur } [1,+\infty[ \quad (\text{restriction de } f, \text{ question 6})'
-            note: "Continuite et stricte croissance heritees de f."
+            note: "Continuité et stricte croissance héritées de f."
           - math: 'g(1) = f(1) = -2 \quad (\text{question 11}), \qquad \lim_{x\to+\infty} g(x) = \lim_{x\to+\infty} f(x) = +\infty \quad (\text{question 2})'
             note: "Images des bornes de l'intervalle de départ."
           - math: 'g \text{ realise une bijection de } [1,+\infty[ \text{ sur } J = [-2,+\infty['
@@ -1048,9 +1048,9 @@ entries:
           - math: '\lim_{x\to0^-} h(x) = \lim_{x\to0^-} (x^3+3x) = 0 = h(0)'
             note: "Polynôme, continu partout."
           - math: '\lim_{x\to0^+} h(x) = \lim_{x\to0^+} (2x\ln x - 2x) = 0 \quad (\text{même calcul que la question 1})'
-            note: "Reutilisation du corollaire x ln x tend vers 0."
+            note: "Réutilisation du corollaire x ln x tend vers 0."
           - math: '\lim_{x\to0^-} h(x) = \lim_{x\to0^+} h(x) = h(0) = 0 \implies h \text{ continue en } 0'
-            note: "Limites à gauche et à droite égales a h(0)."
+            note: "Limites à gauche et à droite égales à h(0)."
       - id: q16
         stem: |-
           **(0,5 pt)** Etudier la dérivabilité de la fonction $h$ à gauche au point $0$ puis interpréter géométriquement le résultat.
@@ -1070,9 +1070,9 @@ entries:
           $h$ est dérivable en $0$ seulement si les deux demi-dérivées existent ET coïncident. À droite, le taux d'accroissement de $h$ en $0$ est exactement celui de $f$ (question 4), qui tend vers $-\infty$ : ce n'est même pas une demi-dérivée finie. À gauche, la demi-dérivée vaut $3$ (question précédente), un nombre fini. Une limite finie ne peut pas égaler une limite infinie : les deux demi-dérivées ne coïncident pas, donc $h$ n'est pas dérivable en $0$.
         steps:
           - math: '\lim_{x\to0^+} \dfrac{h(x)-h(0)}{x-0} = \lim_{x\to0^+} \dfrac{f(x)}{x} = -\infty \quad (\text{question 4})'
-            note: "Reutilisation du taux d'accroissement de f en 0, déjà calcule."
+            note: "Réutilisation du taux d'accroissement de f en 0, déjà calculé."
           - math: '\lim_{x\to0^-} \dfrac{h(x)-h(0)}{x-0} = 3 \ne \lim_{x\to0^+} \dfrac{h(x)-h(0)}{x-0} = -\infty'
-            note: "Les deux demi-derivees ne coïncident pas : l'une finie, l'autre infinie."
+            note: "Les deux demi-dérivées ne coïncident pas : l'une finie, l'autre infinie."
           - math: 'h \text{ n''est pas dérivable en } 0'
             note: "Conclusion : pas de dérivabilité en 0 (mais deux demi-tangentes distinctes)."
 
@@ -1149,9 +1149,9 @@ entries:
           - math: '\mathcal{A} = \int_0^1 (u(x)-v(x))\,dx = \int_0^1 (e^x-x)\,dx'
             note: "u au-dessus de v sur [0,1] (question précédente)."
           - math: '\int_0^1 (e^x-x)\,dx = \left[e^x - \dfrac{x^2}{2}\right]_0^1 = \left(e-\dfrac12\right) - (1-0)'
-            note: "Primitive elementaire de e^x - x."
+            note: "Primitive élémentaire de e^x - x."
           - math: '\mathcal{A} = e - \dfrac32 \quad \text{unités d''aire}'
-            note: "Aire positive, coherente avec la position relative etablie."
+            note: "Aire positive, cohérente avec la position relative établie."
       - id: q4
         stem: |-
           **Partie II :** On considère la fonction numérique $f$ définie par $f(x) = x + 1 - \ln\left(e^x - x\right)$.
@@ -1161,9 +1161,9 @@ entries:
           $f(x)=x+1-\ln(e^x-x)$ n'a de sens que là où $e^x-x>0$ (rappel de domaine du $\ln$, chapitre 2). Or c'est précisément ce que la Partie I vient d'établir pour tout $x$ réel : $f$ est donc définie sur $\mathbb{R}$ tout entier.
         steps:
           - math: '\forall x\in\mathbb{R},\ e^x - x > 0 \quad (\text{Partie I, question 2})'
-            note: "Reutilisation directe du résultat de la Partie I."
+            note: "Réutilisation directe du résultat de la Partie I."
           - math: 'e^x-x>0 \implies \ln(e^x-x) \text{ existe pour tout } x \implies f \text{ est définie sur } \mathbb{R}'
-            note: "Le domaine du ln (chapitre 2) est verifie partout : f est définie sur R tout entier."
+            note: "Le domaine du ln (chapitre 2) est vérifié partout : f est définie sur R tout entier."
       - id: q5
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x \in \mathbb{R}$, $f(x) = 1 - \ln\left(1 - xe^{-x}\right)$
@@ -1197,9 +1197,9 @@ entries:
           - math: '\lim_{x\to-\infty} e^x = 0, \quad \lim_{x\to-\infty} (-x) = +\infty \implies \lim_{x\to-\infty} (e^x-x) = +\infty'
             note: "Limite de référence de l'exponentielle en moins l'infini (hors socle), plus -x qui domine."
           - math: '\lim_{x\to-\infty} \ln(e^x-x) = +\infty \quad (\text{chapitre 5, argument qui tend vers } +\infty)'
-            note: "Limite de référence du ln en plus l'infini, appliquee a l'argument e^x - x."
+            note: "Limite de référence du ln en plus l'infini, appliquée à l'argument e^x - x."
           - math: '\lim_{x\to-\infty} (x+1) = -\infty, \quad \lim_{x\to-\infty} \ln(e^x-x) = +\infty \implies \lim_{x\to-\infty} f(x) = -\infty'
-            note: "x+1 tend vers moins l'infini, ln(e^x-x) vers plus l'infini : deux termes qui tirent vers moins l'infini, sans indetermination."
+            note: "x+1 tend vers moins l'infini, ln(e^x-x) vers plus l'infini : deux termes qui tirent vers moins l'infini, sans indétermination."
       - id: q8
         stem: |-
           **(0,5 pt)** Vérifier que pour tout $x < 0$, $f(x) = x + 1 - \ln(-x) - \ln\left(1 - \dfrac{1}{xe^{-x}}\right)$
@@ -1223,7 +1223,7 @@ entries:
           - math: 'X=-x\to+\infty,\quad \dfrac{\ln(-x)}{x} = \dfrac{\ln X}{-X} = -\dfrac{\ln X}{X} \to 0 \quad (\text{croissances comparees, chapitre 5})'
             note: "Même limite de référence que le chapitre 5, avec le changement de variable X=-x."
           - math: 'xe^{-x} = -Xe^{X} \to -\infty \implies \dfrac{1}{xe^{-x}} \to 0 \implies \ln\left(1-\dfrac{1}{xe^{-x}}\right) \to \ln(1) = 0'
-            note: "L'exponentielle ecrase X (hors socle) ; continuité de ln en 1 (chapitres 2 et 6)."
+            note: "L'exponentielle écrase X (hors socle) ; continuité de ln en 1 (chapitres 2 et 6)."
           - math: '\lim_{x\to-\infty} \dfrac{f(x)}{x} = 1+0-0-0 = 1'
             note: "La pente tend vers 1 : direction de (Delta):y=x."
           - math: 'f(x)-x = 1-\ln(e^x-x) \xrightarrow[x\to-\infty]{} -\infty \quad (\text{question 7})'
@@ -1235,7 +1235,7 @@ entries:
           On dérive $f(x)=x+1-\ln(e^x-x)$ : le terme $\ln(e^x-x)$ est une composée, on applique $(\ln u)'=\dfrac{u'}{u}$ (chapitre 4) avec $u(x)=e^x-x$, $u'(x)=e^x-1$. Il reste à réduire $1-\dfrac{e^x-1}{e^x-x}$ au même dénominateur.
         steps:
           - math: 'u(x)=e^x-x,\ u''(x)=e^x-1 \implies \big(\ln(e^x-x)\big)'' = \dfrac{e^x-1}{e^x-x} \quad (\text{règle } (\ln u)''=u''/u, \text{ chapitre 4})'
-            note: "On derive l'intérieur du ln."
+            note: "On dérive l'intérieur du ln."
           - math: 'f''(x) = 1-\dfrac{e^x-1}{e^x-x} = \dfrac{(e^x-x)-(e^x-1)}{e^x-x}'
             note: "Dérivée de x+1 moins la dérivée du ln, même dénominateur."
           - math: 'f''(x) = \dfrac{1-x}{e^x-x}'
@@ -1251,7 +1251,7 @@ entries:
           - math: 'f''(x) > 0 \text{ sur } ]-\infty,1[, \quad f''(1)=0, \quad f''(x) < 0 \text{ sur } ]1,+\infty['
             note: "Signe de 1-x autour de 1."
           - math: 'f(1) = 1+1-\ln(e-1) = 2-\ln(e-1)'
-            note: "Maximum de f, atteint en x=1. f croit de moins l'infini a 2-ln(e-1), puis décroît vers 1 (asymptote)."
+            note: "Maximum de f, atteint en x=1. f croît de moins l'infini à 2-ln(e-1), puis décroît vers 1 (asymptote)."
       - id: q12
         stem: |-
           **(0,75 pt)** Montrer que l'équation $f(x) = 0$ admet une solution unique dans l'intervalle $]-1, 0[$
@@ -1259,13 +1259,13 @@ entries:
           $f$ est continue et strictement croissante sur $]-\infty,1]$ (question précédente), donc en particulier sur $[-1,0]$ : elle y est injective. On calcule $f(-1)$ et $f(0)$ : les deux valeurs sont de signes opposés, ce qui donne l'existence d'un zéro, et le corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie, hors socle de cette leçon) garantit que ce zéro est unique.
         steps:
           - math: 'f(-1) = -1+1-\ln\left(e^{-1}+1\right) = -\ln\left(\dfrac1e+1\right) < 0 \quad \left(\dfrac1e+1>1\right)'
-            note: "Valeur en -1, négative car l'intérieur du ln depasse 1."
+            note: "Valeur en -1, négative car l'intérieur du ln dépasse 1."
           - math: 'f(0) = 0+1-\ln(e^0-0) = 1-\ln(1) = 1 > 0'
             note: "Valeur en 0, positive."
           - math: 'f \text{ continue et strictement croissante sur } [-1,0] \ (\subset\, ]-\infty,1], \text{ question 11}), \quad f(-1)<0<f(0)'
             note: "Corollaire du théorème des valeurs intermédiaires, hors socle de cette leçon."
           - math: '\implies \exists!\, x_0 \in\, ]-1,0[,\ f(x_0)=0'
-            note: "Unicité garantie par la stricte monotonie (injectivite) de f sur cet intervalle."
+            note: "Unicité garantie par la stricte monotonie (injectivité) de f sur cet intervalle."
       - id: q13
         stem: |-
           La courbe $(\mathcal{C}_f)$ ci-contre est la représentation graphique de $f$ dans un repère orthonormé.
@@ -1279,7 +1279,7 @@ entries:
           - math: '(\mathcal{C}_f) \text{ croise } (\Delta) \text{ en un point du troisième quadrant, puis en un second point entre } x=1 \text{ et } x=2'
             note: "Lecture directe de la figure."
           - math: 'f \text{ strictement croissante sur } ]-\infty,1] \text{ puis strictement décroissante sur } [1,+\infty[ \implies \text{au plus une solution de } f(x)=x \text{ par branche}'
-            note: "Stricte monotonie = injectivite sur chaque branche (question 11)."
+            note: "Stricte monotonie = injectivité sur chaque branche (question 11)."
           - math: '\implies \text{exactement deux solutions } \alpha \text{ (branche croissante) et } \beta \text{ (branche décroissante)}'
             note: "Une intersection observée sur chaque branche : deux solutions au total."
       - id: q14
@@ -1291,7 +1291,7 @@ entries:
           - math: 'f(x)=x \iff x+1-\ln(e^x-x)=x \iff \ln(e^x-x)=1'
             note: "On isole le terme en ln."
           - math: '\ln(e^x-x) = 1 = \ln(e) \iff e^x-x=e \quad (\text{injectivite de ln, chapitres 2 et 7}; \ \ln(e)=1 \text{ par définition, chapitre 6})'
-            note: "Équation resolue par injectivite, comme au chapitre 7."
+            note: "Équation résolue par injectivité, comme au chapitre 7."
           - math: 'f(\alpha)=\alpha,\ f(\beta)=\beta \implies e^{\alpha}-\alpha = e \quad \text{et} \quad e^{\beta}-\beta = e'
             note: "Alpha et beta sont les deux solutions données par la question précédente."
           - math: '\big(e^{\alpha}-\alpha\big)-\big(e^{\beta}-\beta\big) = 0 \implies e^{\alpha}-e^{\beta} = \alpha-\beta'
@@ -1305,7 +1305,7 @@ entries:
           $g$ hérite de $f$ sa continuité et sa stricte croissance sur $I=]-\infty,1]$ (question 11). Une fonction continue et strictement monotone sur un intervalle réalise une bijection vers l'intervalle image (corollaire du théorème des valeurs intermédiaires, hors socle de cette leçon). L'intervalle image se lit aux bornes de $I$ : $\displaystyle\lim_{x\to-\infty}g(x)=-\infty$ (question 7) et $g(1)=f(1)=2-\ln(e-1)$ (question 11). Donc $g$ admet une réciproque $g^{-1}$ définie sur $J=\left]-\infty,\,2-\ln(e-1)\right]$.
         steps:
           - math: 'g \text{ continue et strictement croissante sur } I=\,]-\infty,1] \quad (\text{restriction de } f, \text{ question 11})'
-            note: "Continuite et stricte monotonie heritees de f."
+            note: "Continuité et stricte monotonie héritées de f."
           - math: '\lim_{x\to-\infty} g(x) = -\infty \ (\text{question 7}), \qquad g(1) = f(1) = 2-\ln(e-1) \ (\text{question 11})'
             note: "Images des bornes de l'intervalle I."
           - math: 'g \text{ realise une bijection de } I \text{ sur } J = \left]-\infty,\, 2-\ln(e-1)\right]'
@@ -1317,7 +1317,7 @@ entries:
           Le théorème de la dérivée d'une fonction réciproque (chapitre « Dérivabilité et étude des fonctions », hors socle de cette leçon) dit : si $g$ est dérivable en $x_0$ avec $g'(x_0)\ne0$, alors $g^{-1}$ est dérivable en $y_0=g(x_0)$, et $(g^{-1})'(y_0)=\dfrac1{g'(x_0)}$. Ici on cherche $x_0\in I$ tel que $g(x_0)=1$ : $x_0=0$ convient, car $f(0)=0+1-\ln(e^0-0)=1-\ln1=1$. On calcule ensuite $g'(0)=f'(0)$ avec la formule de la question 10 : $f'(0)=\dfrac{1-0}{e^0-0}=1$, qui est non nul. Le théorème s'applique donc, et $(g^{-1})'(1)=\dfrac1{g'(0)}=1$.
         steps:
           - math: 'g(0) = f(0) = 0+1-\ln(e^0-0) = 1-\ln(1) = 1'
-            note: "On cherche x0 tel que g(x0)=1 : x0=0 convient (0 appartient a I)."
+            note: "On cherche x0 tel que g(x0)=1 : x0=0 convient (0 appartient à I)."
           - math: 'g''(0) = f''(0) = \dfrac{1-0}{e^0-0} = 1 \ne 0'
             note: "Dérivée de f en 0 (formule de la question 10), non nulle."
           - math: 'g \text{ dérivable en } 0,\ g''(0)\ne0 \implies g^{-1} \text{ dérivable en } g(0)=1, \quad \left(g^{-1}\right)''(1) = \dfrac{1}{g''(0)} = 1'
@@ -2049,9 +2049,9 @@ entries:
           - math: 'V = \pi \int_0^1 \left(f_1(t)\right)^2 dt'
             note: "Formule du volume de révolution autour de (Ox) : le CARRÉ de la fonction, jamais la fonction."
           - math: 'F(0) = \int_0^1 \left(f_1(t)\right)^2 dt = \frac{1}{4}'
-            note: "Même intégrale, mêmes bornes : c'est exactement F(0), établi a la question 2-b."
+            note: "Même intégrale, mêmes bornes : c'est exactement F(0), établi à la question 2-b."
           - math: 'V = \pi \times \frac{1}{4}'
-            note: "Repère orthonormé avec norme de i égale a 1 cm : l'unité de volume vaut 1 cm3."
+            note: "Repère orthonormé avec norme de i égale à 1 cm : l'unité de volume vaut 1 cm3."
           - math: '\boxed{V = \frac{\pi}{4}\ \text{cm}^3 \approx 0{,}785\ \text{cm}^3}'
             note: "Positif et de l'ordre du cm3 : vraisemblable pour une courbe qui reste sous 1 sur [0,1]."
   # ── bk-2024-r-x1 — 2024 R, Exercice 1 : la famille f_n(x) = x - x^n ln x,
@@ -2397,7 +2397,7 @@ entries:
           **Le piège nommé de cette question.** Invoquer le TVI et s'arrêter là. Le TVI donne l'**existence**, jamais l'unicité — c'est la stricte décroissance qui interdit une seconde traversée. Le second piège : traiter le cas $n = 2$ et écrire « de même pour les autres ». La majoration $2^n \geq 4$ vaut pour tout $n \geq 2$ d'un seul coup ; il faut l'écrire ainsi, en une ligne valable pour tous les rangs.
         steps:
           - math: 'f_n(1) = 1 - 1^n \ln 1 = 1 > 0'
-            note: "Valeur au bord gauche : c'est le maximum global de f_n, établi a la question 1-e."
+            note: "Valeur au bord gauche : c'est le maximum global de f_n, établi à la question 1-e."
           - math: 'f_n(2) = 2 - 2^n \ln 2 = 2 - 0{,}7 \times 2^n'
             note: "L'énoncé impose ln 2 = 0,7 : la calculatrice est interdite, cette valeur est une DONNÉE."
           - math: 'n \geq 2 \Longrightarrow 2^n \geq 4 \Longrightarrow 0{,}7 \times 2^n \geq 2{,}8 \Longrightarrow f_n(2) \leq -0{,}8 < 0'
@@ -2617,7 +2617,7 @@ entries:
           - math: '1 \leq \ell \quad \text{(question 4-a)} \quad\text{et}\quad \ell \leq 1'
             note: "Les deux encadrements se referment sur une seule valeur."
           - math: '\boxed{\ell = 1}'
-            note: "Controle numérique : alpha_2 = 1,76 ; alpha_10 = 1,21 ; alpha_200 = 1,02. La descente est lente mais sure."
+            note: "Contrôle numérique : alpha_2 = 1,76 ; alpha_10 = 1,21 ; alpha_200 = 1,02. La descente est lente mais sûre."
 
   # ── bk-2023-n-x1 — 2023 N, Exercice 1 : g(x)=ln(1+x)/x encadree, f=g.e^-x,
   #    et un point fixe itere u_(n+1) = (1/3)f(u_n) qui converge vers alpha ──
@@ -2747,9 +2747,9 @@ entries:
           **Le piège nommé de cette question.** Vouloir dériver une fonction $t \mapsto \dfrac{1}{1+t} - \dfrac{4}{(2+t)^2}$ pour en étudier le signe. C'est possible, mais beaucoup plus long qu'une simple mise au même dénominateur ou qu'un changement de variable bien choisi — et sur une question à $0{,}5$ point, le temps gagné ici finance les questions plus lourdes de la Partie II.
         steps:
           - math: '\dfrac{4}{(2+t)^2} \le \dfrac{1}{1+t} \iff 4(1+t) \le (2+t)^2 \iff 0 \le t^2'
-            note: "Multiplication par (2+t) au carré fois (1+t), toutes deux strictement positives : le sens de l'inégalité est conserve."
+            note: "Multiplication par (2+t) au carré fois (1+t), toutes deux strictement positives : le sens de l'inégalité est conservé."
           - math: 'u = \dfrac{1}{1+t} \in\ ]0,1] \quad\text{et}\quad \dfrac{1}{1+t} \le \dfrac12\left(1+\dfrac{1}{(1+t)^2}\right) \iff 0 \le (1-u)^2'
-            note: "Changement de variable u = 1/(1+t) : l'inégalité se ramene a un carré, toujours positif ou nul."
+            note: "Changement de variable u = 1/(1+t) : l'inégalité se ramène à un carré, toujours positif ou nul."
           - math: '\forall t \in [0,+\infty[\ ;\quad \dfrac{4}{(2+t)^2} \le \dfrac{1}{1+t} \le \dfrac12\left(1+\dfrac{1}{(1+t)^2}\right)'
             note: "Les deux inégalités tiennent sur tout [0, plus infini[, égalité aux deux bouts seulement en t = 0."
       - id: q1b
@@ -2781,11 +2781,11 @@ entries:
           **Le piège nommé de cette question.** Refaire l'étude de signe d'une différence, en oubliant que l'énoncé vient de fournir, une question plus tôt, exactement l'outil à intégrer. « En déduire » n'est jamais une invitation à repartir de zéro.
         steps:
           - math: '\int_0^x \frac{4}{(2+t)^2}\,dt = \left[-\frac{4}{2+t}\right]_0^x = \frac{2x}{2+x}'
-            note: "Primitive de 4/(2+t) au carré : -4/(2+t). Evaluee entre 0 et x."
+            note: "Primitive de 4/(2+t) au carré : -4/(2+t). Évaluée entre 0 et x."
           - math: '\int_0^x \frac{dt}{1+t} = \bigl[\ln(1+t)\bigr]_0^x = \ln(1+x)'
             note: "Définition même du logarithme comme primitive de 1/(1+t) qui s'annule en 0."
           - math: '\int_0^x \frac12\left(1+\frac{1}{(1+t)^2}\right)dt = \frac12\left[t-\frac{1}{1+t}\right]_0^x = \frac12\cdot\frac{x^2+2x}{1+x}'
-            note: "On integre la somme terme a terme, puis on met au même dénominateur."
+            note: "On intègre la somme terme à terme, puis on met au même dénominateur."
           - math: '\forall x \in [0,+\infty[\ ;\quad \frac{2x}{2+x} \le \ln(1+x) \le \frac12\cdot\frac{x^2+2x}{1+x}'
             note: "Intégration de l'encadrement de 1-a entre 0 et x, bornes dans l'ordre 0 <= x."
       - id: q2
@@ -2831,7 +2831,7 @@ entries:
           **Le piège nommé de cette question.** Essayer une limite « à vue » du type $\ln(1+x) \approx x - \frac{x^2}{2}$ (développement limité). C'est correct mathématiquement mais **hors programme de 2ᵉ Bac** et hors de ce que le barème attend : la voie imposée par l'énoncé — encadrer, diviser, gendarmes — ne demande aucun outil au-delà du cours, et c'est elle qui rapporte les points.
         steps:
           - math: '\frac{2x}{2+x} \le \ln(1+x) \le \frac12\cdot\frac{x^2+2x}{1+x} \ \Big/\ x \ \Longrightarrow\ \frac{2}{2+x} \le g(x) \le \frac12\cdot\frac{x+2}{1+x}'
-            note: "Encadrement de la question 1-b divise par x, positif : le sens des inégalités est conserve."
+            note: "Encadrement de la question 1-b divisé par x, positif : le sens des inégalités est conservé."
           - math: '\frac{2}{2+x}-1 = \frac{-x}{2+x} \qquad\text{et}\qquad \frac12\cdot\frac{x+2}{1+x}-1 = \frac{-x}{2(1+x)}'
             note: "On soustrait 1 aux deux bornes pour faire apparaître g(x) moins 1."
           - math: '-\frac{1}{2+x} \le \frac{g(x)-1}{x} \le -\frac{1}{2(1+x)}'
@@ -2903,11 +2903,11 @@ entries:
           **Le piège nommé de cette question.** Invoquer « $g$ est continue comme quotient de fonctions continues » sans remarquer que $g$ n'est **pas définie en $0$** : son domaine est $]0,+\infty[$. Ce qu'on montre ici n'est pas la continuité de $g$ en un point de son domaine, mais l'existence d'une limite qui permet de **prolonger** $f$ par continuité — c'est tout le sens du $f(0)=1$ posé par l'énoncé.
         steps:
           - math: '\frac{2}{2+x} \le g(x) \le \frac12\cdot\frac{x+2}{1+x} \ \xrightarrow[x\to 0^+]{} \ 1 \le \lim g(x) \le 1 \ \Longrightarrow\ \lim_{x\to 0^+} g(x) = 1'
-            note: "Même encadrement qu'a la question I-2, gendarmes en 0."
+            note: "Même encadrement qu'à la question I-2, gendarmes en 0."
           - math: '\lim_{x\to 0^+} e^{-x} = e^{0} = 1 \quad (\text{continuite de exp en 0})'
             note: "Fonction exponentielle continue partout, en particulier en 0."
           - math: '\lim_{x\to 0^+} f(x) = 1\times 1 = 1 = f(0) \ \Longrightarrow\ f \text{ continue à droite en } 0'
-            note: "Produit de deux limites finies, aucune indetermination."
+            note: "Produit de deux limites finies, aucune indétermination."
       - id: q4b
         stem: |-
           **2- b)** (0,25 pt) Vérifier que : $\forall x \in\, ]0, +\infty[\ ;\quad \dfrac{f(x)-1}{x} = \left(\dfrac{e^{-x}-1}{x}\right)g(x) + \left(\dfrac{g(x)-1}{x}\right)$
@@ -2939,7 +2939,7 @@ entries:
           - math: '(e^{-x}-1)g(x) + g(x) - 1 = e^{-x}g(x) - g(x) + g(x) - 1 = e^{-x}g(x) - 1'
             note: "Télescopage : le moins g(x) et le plus g(x) s'annulent."
           - math: '\frac{e^{-x}g(x)-1}{x} = \frac{f(x)-1}{x} \quad (\text{car } f(x)=g(x)e^{-x} \text{ pour } x>0)'
-            note: "On reconnait f(x) dans e puissance moins x fois g(x), par définition de f."
+            note: "On reconnaît f(x) dans e puissance moins x fois g(x), par définition de f."
       - id: q4c
         stem: |-
           **2- c)** (0,5 pt) En déduire que $f$ est dérivable à droite en $0$ et déterminer $f'_d(0)$.
@@ -2969,13 +2969,13 @@ entries:
           **Le piège nommé de cette question.** Oublier qu'un des trois facteurs de l'identité de 2-b est un **produit** de limites ($\frac{e^{-x}-1}{x}$ fois $g(x)$) et l'autre une **somme** — mélanger les deux opérations dans le calcul final change le résultat. Relis l'identité de 2-b terme à terme avant d'assembler.
         steps:
           - math: '\frac{e^{-x}-1}{x} \xrightarrow[x\to 0]{} -1 \quad (\text{forme } \tfrac00,\ \text{limite de référence } \tfrac{e^h-1}{h}\to 1)'
-            note: "Changement de variable h = -x, ramene a la limite de référence de exp en 0."
+            note: "Changement de variable h = -x, ramené à la limite de référence de exp en 0."
           - math: '\lim_{x\to 0^+} g(x) = 1 \ (\text{question 2-a}), \qquad \lim_{x\to 0^+}\frac{g(x)-1}{x} = -\frac12 \ (\text{question I-2})'
-            note: "Deux limites déjà etablies plus haut dans le problème, reutilisees telles quelles."
+            note: "Deux limites déjà établies plus haut dans le problème, réutilisées telles quelles."
           - math: '\lim_{x\to 0^+}\frac{f(x)-1}{x} = (-1)\times 1 + \left(-\frac12\right) = -\frac32'
             note: "Identité de la question 2-b : produit des deux premières limites, plus la troisième."
           - math: '\boxed{f \text{ dérivable à droite en } 0, \quad f''_d(0) = -\frac32}'
-            note: "Limite finie du taux d'accroissement : la dérivabilité à droite est acquise, avec ce nombre derive."
+            note: "Limite finie du taux d'accroissement : la dérivabilité à droite est acquise, avec ce nombre dérivé."
       - id: q5
         stem: |-
           **3)** (0,75 pt) Montrer que $f$ est dérivable sur $]0, +\infty[$ puis que :
@@ -3015,15 +3015,15 @@ entries:
           **Le piège nommé de cette question.** Oublier le signe moins dans $f'=g'e^{-x} - g\,e^{-x}$ (dérivée de $e^{-x}$, qui vaut $-e^{-x}$ et non $e^{-x}$) — l'erreur la plus fréquente sur une dérivée de produit avec exponentielle décroissante. Le second piège : s'arrêter à la somme $g'(x)e^{-x}-g(x)e^{-x}$ sans la factoriser par $e^{-x}$ puis réduire au même dénominateur — la forme non réduite est juste, mais ce n'est pas celle que demande l'énoncé, et une question « montrer que » exige la forme imposée.
         steps:
           - math: 'g''(x) = \frac{\frac{x}{1+x}-\ln(1+x)}{x^2} \qquad (\text{quotient}, u=\ln(1+x),\ v=x)'
-            note: "Règle du quotient appliquee a g = ln(1+x) sur x."
+            note: "Règle du quotient appliquée à g = ln(1+x) sur x."
           - math: 'f''(x) = g''(x)e^{-x} + g(x)\left(-e^{-x}\right) = e^{-x}\bigl(g''(x)-g(x)\bigr)'
             note: "Règle du produit pour f = g fois e puissance moins x ; dérivée de e puissance moins x = moins e puissance moins x."
           - math: 'g''(x)-g(x) = \frac{\frac{x}{1+x}-\ln(1+x)}{x^2} - \frac{\ln(1+x)}{x} = \frac{\frac{x}{1+x}-(1+x)\ln(1+x)}{x^2}'
             note: "Même dénominateur x au carré ; les deux termes en ln(1+x) se regroupent."
           - math: 'g''(x)-g(x) = \frac{x-(1+x)^2\ln(1+x)}{x^2(1+x)}'
-            note: "On multiplie numérateur et dénominateur par (1+x) pour éliminer la fraction imbriquee."
+            note: "On multiplie numérateur et dénominateur par (1+x) pour éliminer la fraction imbriquée."
           - math: '\boxed{f''(x) = \frac{x-(1+x)^2\ln(1+x)}{x^2(1+x)}\,e^{-x}}'
-            note: "Forme exactement imprimée par l'énoncé, prete pour l'étude de signe de la question 4."
+            note: "Forme exactement imprimée par l'énoncé, prête pour l'étude de signe de la question 4."
       - id: q6a
         stem: |-
           **4- a)** (0,5 pt) Montrer que : $\forall x \in\, ]0, +\infty[\ ;\quad -\dfrac{3}{2} < \dfrac{x - (1+x)^2\ln(1+x)}{x^2(1+x)} < 0$
@@ -3061,7 +3061,7 @@ entries:
           - math: '(1+x)^2\ln(1+x) \le \frac{x(x+2)(1+x)}{2} \quad (\text{borne DROITE de I-1-b})'
             note: "On applique la borne droite de I-1-b, multipliée par (1+x) au carré."
           - math: 'x+\frac32 x^2(1+x) - \frac{x(x+2)(1+x)}{2} = x^3 > 0 \ (x>0) \ \Longrightarrow\ (1+x)^2\ln(1+x) < x+\frac32 x^2(1+x)'
-            note: "Écart calcule exactement : x au cube, strictement positif pour x > 0."
+            note: "Écart calculé exactement : x au cube, strictement positif pour x > 0."
           - math: '\boxed{-\frac32 < \varphi(x) < 0} \qquad \varphi(x) = \frac{x-(1+x)^2\ln(1+x)}{x^2(1+x)}'
             note: "Les deux inégalités réunies, chacune tirée d'une borne différente de I-1-b."
       - id: q6b
@@ -3091,9 +3091,9 @@ entries:
           **Le piège nommé de cette question.** Écrire $\varphi(x)e^{-x} < \varphi(x)$ au lieu de $>$, en oubliant que multiplier un négatif par un nombre plus petit que $1$ (mais positif) l'**augmente**, ne le diminue pas. Teste sur un exemple pour t'en convaincre : $-4 \times 0{,}5 = -2$, et $-2 > -4$.
         steps:
           - math: '0 < e^{-x} < 1 \quad (x>0)'
-            note: "e puissance moins x est toujours strictement positif, et strictement inférieur a 1 pour x positif."
+            note: "e puissance moins x est toujours strictement positif, et strictement inférieur à 1 pour x positif."
           - math: '\varphi(x) < 0 \ \text{et}\ 0<e^{-x}<1 \ \Longrightarrow\ \varphi(x) < \varphi(x)e^{-x} < 0'
-            note: "Multiplier un négatif par un facteur entre 0 et 1 le rapproche de 0 : l'inégalité s'inverse par rapport a l'intuition naïve."
+            note: "Multiplier un négatif par un facteur entre 0 et 1 le rapproche de 0 : l'inégalité s'inverse par rapport à l'intuition naïve."
           - math: '-\frac32 < \varphi(x) < \varphi(x)e^{-x} < 0 \ \Longrightarrow\ \boxed{-\frac32 < f''(x) < 0}'
             note: "On combine avec la borne -3/2 de la question 4-a, et phi(x) fois e puissance moins x vaut f'(x) par la question 3."
       - id: q7a
@@ -3144,13 +3144,13 @@ entries:
           **Le piège nommé de cette question.** Tracer une tangente **horizontale** en $0$, par réflexe (beaucoup de courbes de ce type démarrent avec une tangente horizontale) : ici $f'_d(0)=-\dfrac32 \ne 0$, la demi-tangente est clairement inclinée, et l'omettre ou la dessiner plate fait perdre l'essentiel des $0{,}75$ point de cette question. Second piège : faire toucher la courbe à l'axe des abscisses en un point fini — la question 1 a établi une limite, jamais une valeur atteinte.
         steps:
           - math: '(0\,;\,1) \quad (\text{point de départ, } f(0)=1)'
-            note: "Premier ingredient : la valeur en 0, déjà établie."
+            note: "Premier ingrédient : la valeur en 0, déjà établie."
           - math: 'f''_d(0) = -\frac32 \quad (\text{question 2-c, pente de la demi-tangente à droite en 0})'
-            note: "Deuxième ingredient : la pente de départ, oblique et raide."
+            note: "Deuxième ingrédient : la pente de départ, oblique et raide."
           - math: 'f \text{ strictement décroissante sur } [0,+\infty[ \quad (\text{question 5-a})'
-            note: "Troisième ingredient : un seul sens de variation, sans palier ni remontée."
+            note: "Troisième ingrédient : un seul sens de variation, sans palier ni remontée."
           - math: 'f(x) \to 0^{+} \text{ quand } x\to+\infty \quad (\text{question 1, asymptote } y=0)'
-            note: "Quatrième ingredient : la courbe s'approche de l'axe des abscisses sans jamais le toucher."
+            note: "Quatrième ingrédient : la courbe s'approche de l'axe des abscisses sans jamais le toucher."
       - id: q8
         stem: |-
           **Partie III**
@@ -3178,9 +3178,9 @@ entries:
           - math: '\psi(x) = f(x) - 3x \quad \text{sur } [0,+\infty[, \qquad \psi \text{ continue (f continue + } 3x \text{ continue)}'
             note: "Fonction auxiliaire. Hypothèse 1 vérifiée : continuité."
           - math: '\psi''(x) = f''(x) - 3 < 0 - 3 = -3 < 0 \quad (x>0) \ \Longrightarrow\ \psi \text{ strictement décroissante sur } [0,+\infty['
-            note: "Hypothèse 2 vérifiée : stricte monotonie, via le signe de f' établi a la question 4-b."
+            note: "Hypothèse 2 vérifiée : stricte monotonie, via le signe de f' établi à la question 4-b."
           - math: '\psi(0) = 1 > 0, \qquad \lim_{x\to+\infty}\psi(x) = 0-\infty = -\infty'
-            note: "Valeurs aux bornes : borne finie moins la droite qui explose, pas d'indetermination."
+            note: "Valeurs aux bornes : borne finie moins la droite qui explose, pas d'indétermination."
           - math: '\psi \text{ bijection de } [0,+\infty[ \text{ sur } \,]-\infty,1] \ni 0 \ \Longrightarrow\ \exists!\, \alpha \in\,]0,+\infty[,\ \psi(\alpha)=0'
             note: "Corollaire du TVI (continuité + stricte monotonie), hors socle de cette leçon. Alpha différent de 0 car psi(0) = 1."
       - id: q9a
@@ -3212,13 +3212,13 @@ entries:
           **Le piège nommé de cette question.** Écrire « $f(u_n) \ge 0$ donc $u_{n+1}\ge 0$ » sans avoir d'abord établi que $f$ est **strictement positive** (pas seulement positive ou nulle) sur tout son domaine — ce fait n'est pas immédiat, il vient du tableau de variations complet de la question 5-a, et doit être cité explicitement.
         steps:
           - math: 'f \text{ strictement décroissante sur } [0,+\infty[ \text{, de } f(0)=1 \text{ vers une limite } 0 \text{ jamais atteinte} \ \Longrightarrow\ f(x)>0 \ \forall x\ge 0'
-            note: "Fait préalable, tire du tableau de variations complet (question 5-a)."
+            note: "Fait préalable, tiré du tableau de variations complet (question 5-a)."
           - math: '\text{Initialisation\,: } u_0 = \beta \ge 0 \quad (\beta \in \mathbb{R}^{+})'
-            note: "R plus inclut 0 : c'est pourquoi le glyphe casse a été adjuge R plus et non R plus étoile."
+            note: "R plus inclut 0 : c'est pourquoi le glyphe cassé a été adjugé R plus et non R plus étoile."
           - math: '\text{Hérédité\,: } u_n \ge 0 \ \Longrightarrow\ f(u_n) > 0 \ \Longrightarrow\ u_{n+1} = \frac13 f(u_n) > 0 \ge 0'
             note: "u_n dans le domaine de f (positif), donc f(u_n) strictement positif par le fait préalable."
           - math: '\boxed{\forall n \in \mathbb{N}\ ;\ u_n \ge 0} \quad (\text{recurrence, initialisation + hérédité})'
-            note: "Principe de récurrence : les deux étapes etablies séparément suffisent pour tout rang n."
+            note: "Principe de récurrence : les deux étapes établies séparément suffisent pour tout rang n."
       - id: q9b
         stem: |-
           **2- b)** (0,5 pt) Montrer que : $\forall n \in \mathbb{N}\ ;\ |u_{n+1} - \alpha| \le \dfrac{1}{2}|u_n - \alpha|$
@@ -3250,11 +3250,11 @@ entries:
           **Le piège nommé de cette question.** Appliquer le TAF sans vérifier ses deux hypothèses (continuité sur le fermé, dérivabilité sur l'ouvert) — ici elles sont vraies, mais elles ne le sont que parce que les questions 2-a et 3 les ont établies plus haut ; les admettre sans les citer prive la démonstration de son fondement.
         steps:
           - math: 'F(x) = \frac13 f(x), \qquad F(\alpha) = \frac13 f(\alpha) = \frac13(3\alpha) = \alpha \quad (\text{question 1\,: } f(\alpha)=3\alpha)'
-            note: "Alpha est le point fixe de F : c'est ce qui relie la question 1 a celle-ci."
+            note: "Alpha est le point fixe de F : c'est ce qui relie la question 1 à celle-ci."
           - math: '\exists\, c \text{ entre } u_n \text{ et } \alpha \ (c>0), \quad F(u_n)-F(\alpha) = F''(c)(u_n-\alpha) \quad (\text{TAF, F continue sur le ferme, dérivable sur l ouvert})'
-            note: "Théorème des accroissements finis, hors socle de cette leçon (domaine dérivabilité), énoncé et applique ici."
+            note: "Théorème des accroissements finis, hors socle de cette leçon (domaine dérivabilité), énoncé et appliqué ici."
           - math: '-\frac32 < f''(c) < 0 \ (\text{question 4-b, car } c>0) \ \Longrightarrow\ |F''(c)| = \frac13|f''(c)| < \frac12'
-            note: "Borne sur f' reutilisee de la question 4-b, divisée par 3."
+            note: "Borne sur f' réutilisée de la question 4-b, divisée par 3."
           - math: '|u_{n+1}-\alpha| = |F(u_n)-F(\alpha)| = |F''(c)|\,|u_n-\alpha| < \frac12|u_n-\alpha| \le \boxed{\frac12|u_n-\alpha|}'
             note: "Valeur absolue de l'égalité du TAF, puis la borne sur F' de c."
       - id: q9c
@@ -3288,13 +3288,13 @@ entries:
           **Le piège nommé de cette question.** Appliquer la question 2-b directement à $|u_n-\alpha|$ au lieu de $|u_{n+1}-\alpha|$ — confondre le rang qu'on **suppose** connu (HR, au rang $n$) et celui qu'on **cherche** à établir (au rang $n+1$) fait s'effondrer toute la chaîne d'inégalités. Il faut toujours partir de $|u_{n+1}-\alpha|$, lui appliquer 2-b, puis **seulement ensuite** invoquer HR sur le $|u_n-\alpha|$ qui apparaît.
         steps:
           - math: '\text{Initialisation\,: } |u_0-\alpha| = |\beta-\alpha| = \frac{1}{2^0}|\beta-\alpha| \quad (\text{égalité au rang } 0)'
-            note: "u_0 = beta par définition. Égalité exacte au rang 0 : c'est elle qui force le symbole a être <= et non <."
+            note: "u_0 = beta par définition. Égalité exacte au rang 0 : c'est elle qui force le symbole à être <= et non <."
           - math: '\text{HR\,: } |u_n-\alpha| \le \frac{1}{2^n}|\beta-\alpha| \quad \text{(hypothèse, rang } n\text{)}'
-            note: "Ce qu'on suppose connu, a un rang n fixe quelconque."
+            note: "Ce qu'on suppose connu, à un rang n fixé quelconque."
           - math: '|u_{n+1}-\alpha| \le \frac12|u_n-\alpha| \ (\text{question 2-b}) \ \le\ \frac12\cdot\frac{1}{2^n}|\beta-\alpha| \ (\text{HR}) \ =\ \frac{1}{2^{n+1}}|\beta-\alpha|'
-            note: "Hérédité : question 2-b d'abord, puis HR appliquee au terme qui en résulte."
+            note: "Hérédité : question 2-b d'abord, puis HR appliquée au terme qui en résulte."
           - math: '\boxed{\forall n \in \mathbb{N}\ ;\ |u_n-\alpha| \le \frac{1}{2^n}|\beta-\alpha|} \quad (\text{recurrence complete})'
-            note: "Initialisation (avec égalité) et hérédité etablies séparément : la récurrence est complete."
+            note: "Initialisation (avec égalité) et hérédité établies séparément : la récurrence est complète."
       - id: q9d
         stem: |-
           **2- d)** (0,25 pt) En déduire que la suite $(u_n)_{n \in \mathbb{N}}$ converge vers $\alpha$.
@@ -3322,13 +3322,13 @@ entries:
           **Le piège nommé de cette question.** Conclure « la suite est décroissante et minorée, donc elle converge » : rien dans ce problème n'établit que $(u_n)$ est monotone — elle pourrait très bien osciller autour de $\alpha$ en s'en rapprochant. C'est l'encadrement de $|u_n-\alpha|$ par le théorème des gendarmes, et lui seul, qui donne à la fois la convergence et l'identité de la limite en une seule étape.
         steps:
           - math: '0 \le |u_n-\alpha| \le \frac{1}{2^n}|\beta-\alpha| \quad (\text{question 2-c, valeur absolue toujours} \ge 0)'
-            note: "Encadrement de départ : la valeur absolue est bornée des deux cotes."
+            note: "Encadrement de départ : la valeur absolue est bornée des deux côtés."
           - math: '\lim_{n\to+\infty} \frac{1}{2^n} = 0 \ (|q|<1) \ \Longrightarrow\ \lim_{n\to+\infty} \frac{1}{2^n}|\beta-\alpha| = 0'
             note: "Suite géométrique de raison 1/2 : limite de référence du chapitre Suites numériques."
           - math: '\lim_{n\to+\infty} |u_n-\alpha| = 0 \quad (\text{théorème des gendarmes})'
             note: "Les deux bornes (0 et 1/2 puissance n fois |beta-alpha|) tendent vers 0 : le milieu aussi."
           - math: '\boxed{\lim_{n\to+\infty} u_n = \alpha}'
-            note: "Par définition : le taux d'accroissement de u_n a alpha qui tend vers 0 signifie que u_n tend vers alpha."
+            note: "Par définition : le taux d'accroissement de u_n à alpha qui tend vers 0 signifie que u_n tend vers alpha."
   # ── bk-2024-n-x1 — 2024 N, Exercice 1 : f(x) = ln(x)/(x^2-1), continuite
   #    et derivabilite a droite en 1 par le TAF, signe de f' par deux
   #    integrales, suite iteree par point fixe ──
@@ -3443,7 +3443,7 @@ entries:
           - math: 'f(x) = \dfrac{\ln x}{(x-1)(x+1)} = \dfrac{\ln x - \ln 1}{x-1} \times \dfrac{1}{x+1}'
             note: "Factorisation du dénominateur, pour faire apparaître un taux d'accroissement."
           - math: '\lim_{x\to 1} \dfrac{\ln x - \ln 1}{x-1} = \ln''(1) = 1 \quad (\text{chapitre 2\,: dérivée de ln égale } 1/x)'
-            note: "Taux d'accroissement de ln en 1, égal a la dérivée de ln en 1."
+            note: "Taux d'accroissement de ln en 1, égal à la dérivée de ln en 1."
           - math: '\lim_{x\to 1^+} f(x) = 1 \times \dfrac{1}{1+1} = \dfrac12 = f(1)'
             note: "Produit des deux limites : f continue à droite en 1."
       - id: q2
@@ -3469,7 +3469,7 @@ entries:
           - math: 'f(x) = \dfrac{\ln x}{x^2-1} = \dfrac{\ln x}{x} \times \dfrac{1}{x-\frac1x}'
             note: "On fait apparaître la limite de référence ln(x)/x en factorisant x au dénominateur."
           - math: '\lim_{x\to+\infty} \dfrac{\ln x}{x} = 0 \ (\text{chapitre 5}), \qquad \lim_{x\to+\infty}\left(x-\dfrac1x\right) = +\infty \implies \lim_{x\to+\infty}\dfrac{1}{x-\frac1x} = 0'
-            note: "Deux facteurs, chacun tend vers 0 : produit direct, pas d'indetermination."
+            note: "Deux facteurs, chacun tend vers 0 : produit direct, pas d'indétermination."
           - math: '\lim_{x\to+\infty} f(x) = 0 \implies (C) \text{ admet } y=0 \text{ pour asymptote horizontale en } +\infty'
             note: "Limite finie (0) en plus l'infini : lecture graphique directe."
       - id: q3a
@@ -3491,7 +3491,7 @@ entries:
           **Le piège nommé de cette question.** Écrire $\sqrt{(x-1)^2}=x-1$ sans justifier le signe — ce n'est vrai que parce que $x>1$ rend $x-1$ positif ; pour $x<1$ ce serait $1-x$.
         steps:
           - math: 'x>1 \implies x-1>0, \qquad t=(x-1)^2 \implies \sqrt{t} = x-1 \implies x = 1+\sqrt{t}'
-            note: "Racine carree des deux membres, licite car x-1 positif pour x>1."
+            note: "Racine carrée des deux membres, licite car x-1 positif pour x>1."
           - math: '1-x+\ln x = 1-(1+\sqrt{t})+\ln(1+\sqrt{t}) = -\sqrt{t}+\ln(1+\sqrt{t}), \qquad (x-1)^2 = t'
             note: "Report de x = 1 + racine de t dans le numérateur et le dénominateur."
           - math: '\dfrac{1-x+\ln x}{(x-1)^2} = \dfrac{-\sqrt{t}+\ln(1+\sqrt{t})}{t}'
@@ -3539,7 +3539,7 @@ entries:
           - math: '\varphi(u) = -\sqrt{u}+\ln(1+\sqrt{u}), \quad \varphi(0)=0, \qquad \varphi \text{ continue sur } [0,t], \text{ dérivable sur } ]0,t['
             note: "Fonction auxiliaire et vérification des deux hypothèses du TAF."
           - math: '\varphi''(u) = -\dfrac{1}{2\sqrt{u}}+\dfrac{1}{(1+\sqrt{u})\,2\sqrt{u}} = \dfrac{-1}{2(1+\sqrt{u})}'
-            note: "Dérivée de phi, calculée à partir de la dérivée de racine et de ln compose."
+            note: "Dérivée de phi, calculée à partir de la dérivée de racine et de ln composé."
           - math: '\exists\, c\in\,]0,t[\ ;\quad \dfrac{\varphi(t)-\varphi(0)}{t} = \varphi''(c) = \dfrac{-1}{2(1+\sqrt{c})} \quad (\text{TAF sur } [0,t])'
             note: "Application du théorème des accroissements finis, hors socle de cette leçon."
           - math: '0<c<t \implies 1<1+\sqrt{c}<1+\sqrt{t} \implies \dfrac{1}{1+\sqrt{t}} < \dfrac{1}{1+\sqrt{c}} < 1'
@@ -3571,13 +3571,13 @@ entries:
           **Le piège nommé de cette question.** Oublier de repasser par l'identité de la question 3-a pour reformuler la conclusion en termes de $x$ — la question 3-b conclut sur une limite en $t$, pas encore sur la limite en $x$ demandée ici.
         steps:
           - math: 't=(x-1)^2, \qquad x\to1^+ \implies t \to 0^+'
-            note: "Le pont entre la variable x et la variable t introduite a la question 3-a."
+            note: "Le pont entre la variable x et la variable t introduite à la question 3-a."
           - math: '-\dfrac12 < \dfrac{-\sqrt{t}+\ln(1+\sqrt{t})}{t} < \dfrac{-1}{2(1+\sqrt{t})} \ \xrightarrow[t\to 0^+]{} \ -\dfrac12 \le \cdot \le -\dfrac12'
             note: "Les deux bornes de l'encadrement de la question 3-b tendent toutes deux vers -1/2."
           - math: '\lim_{t\to0^+} \dfrac{-\sqrt{t}+\ln(1+\sqrt{t})}{t} = -\dfrac12 \quad (\text{gendarmes})'
             note: "Théorème des gendarmes : le milieu converge vers la même valeur que les deux bornes."
           - math: '\boxed{\lim_{x\to1^+} \dfrac{1-x+\ln x}{(x-1)^2} = -\dfrac12} \quad (\text{via l''identité de la question 3-a})'
-            note: "Retour a x, par l'identité établie a la question 3-a."
+            note: "Retour à x, par l'identité établie à la question 3-a."
       - id: q4a
         stem: |-
           **4- a)** (0,5 pt) Montrer que : $\forall x \in\, ]1, +\infty[\ ,\quad \dfrac{f(x) - \dfrac{1}{2}}{x - 1} = -\dfrac{\ln(x)}{x-1} \times \dfrac{1}{2(x+1)} + \dfrac{\ln(x) - x + 1}{2(x-1)^2}$
@@ -3641,9 +3641,9 @@ entries:
           **Le piège nommé de cette question.** Recalculer $\dfrac{1-x+\ln x}{(x-1)^2}$ depuis zéro au lieu de relire son résultat déjà établi à la question 3-c — c'est exactement ce que la décomposition de la question 4-a préparait.
         steps:
           - math: '-\dfrac{\ln x}{x-1}\times\dfrac{1}{2(x+1)} \ \xrightarrow[x\to1^+]{} \ -1\times\dfrac14 = -\dfrac14 \quad (\text{via question 1})'
-            note: "Premier terme de l'identité de 4-a : même taux d'accroissement de ln qu'a la question 1."
+            note: "Premier terme de l'identité de 4-a : même taux d'accroissement de ln qu'à la question 1."
           - math: '\dfrac{\ln x-x+1}{2(x-1)^2} = \dfrac12\times\dfrac{1-x+\ln x}{(x-1)^2} \ \xrightarrow[x\to1^+]{} \ \dfrac12\times\left(-\dfrac12\right) = -\dfrac14 \quad (\text{via question 3-c})'
-            note: "Second terme : reutilisation directe du résultat de la question 3-c."
+            note: "Second terme : réutilisation directe du résultat de la question 3-c."
           - math: '\lim_{x\to1^+} \dfrac{f(x)-\frac12}{x-1} = -\dfrac14-\dfrac14 = -\dfrac12 \implies f''_d(1) = -\dfrac12'
             note: "Somme des deux limites : f dérivable à droite en 1."
           - math: '(C) \text{ admet en } A\!\left(1,\dfrac12\right) \text{ une demi-tangente à droite de coefficient directeur } -\dfrac12'
@@ -3673,11 +3673,11 @@ entries:
           **Le piège nommé de cette question.** Comparer les intégrandes seulement pour $t=x$ (la borne) au lieu de pour **tout** $t$ dans l'intervalle d'intégration $[1,x]$ — la comparaison d'intégrales exige l'inégalité **sur tout l'intervalle**, pas seulement en un point.
         steps:
           - math: 't\ge1 \implies t^3\ge t^2>0 \text{ et } t^2-1\ge0 \implies 0\le\dfrac{t^2-1}{t^3}\le\dfrac{t^2-1}{t^2}'
-            note: "Comparaison des integrandes sur [1,x] : même numérateur positif, dénominateur plus grand à gauche."
+            note: "Comparaison des intégrandes sur [1,x] : même numérateur positif, dénominateur plus grand à gauche."
           - math: '\int_1^x 0\,dt \le \int_1^x \dfrac{t^2-1}{t^3}\,dt \le \int_1^x \dfrac{t^2-1}{t^2}\,dt \quad (\text{positivité et comparaison des intégrales, chapitre Calcul intégral, hors socle})'
-            note: "Intégration de l'encadrement des integrandes sur [1,x], bornes dans l'ordre 1 <= x."
+            note: "Intégration de l'encadrement des intégrandes sur [1,x], bornes dans l'ordre 1 <= x."
           - math: '\boxed{0 \le I(x) \le J(x)} \quad \forall x\in[1,+\infty['
-            note: "I(x) et J(x) sont exactement les deux intégrales encadrees."
+            note: "I(x) et J(x) sont exactement les deux intégrales encadrées."
       - id: q5b
         stem: |-
           **5- b)** (0,5 pt) Montrer que pour tout $x \in [1, +\infty[$, $\ I(x) = \ln(x) - \dfrac{x^2-1}{2x^2}$ et $J(x) = \dfrac{(x-1)^2}{x}$
@@ -3711,11 +3711,11 @@ entries:
           **Le piège nommé de cette question.** Se tromper de signe dans la primitive de $t^{-3}$ : $\displaystyle\int t^{-3}\,dt = \dfrac{t^{-2}}{-2}=-\dfrac{1}{2t^2}$, et non $+\dfrac{1}{2t^2}$ — un oubli fréquent sur les puissances négatives.
         steps:
           - math: '\dfrac{t^2-1}{t^3} = \dfrac1t - \dfrac{1}{t^3} \implies I(x) = \left[\ln t + \dfrac{1}{2t^2}\right]_1^x = \ln x + \dfrac{1}{2x^2} - \dfrac12'
-            note: "Décomposition, primitives ln(t) et -1/(2t au carré), evaluees entre 1 et x."
+            note: "Décomposition, primitives ln(t) et -1/(2t au carré), évaluées entre 1 et x."
           - math: 'I(x) = \ln x + \dfrac{1-x^2}{2x^2} = \boxed{\ln x - \dfrac{x^2-1}{2x^2}}'
             note: "Mise au même dénominateur du terme constant."
           - math: '\dfrac{t^2-1}{t^2} = 1-\dfrac{1}{t^2} \implies J(x) = \left[t+\dfrac1t\right]_1^x = x+\dfrac1x-2 = \boxed{\dfrac{(x-1)^2}{x}}'
-            note: "Decomposition, primitives t et -1/t, evaluees entre 1 et x, puis mise au même dénominateur."
+            note: "Décomposition, primitives t et -1/t, évaluées entre 1 et x, puis mise au même dénominateur."
       - id: q5c
         stem: |-
           **5- c)** (0,5 pt) Montrer que : $\forall x \in\, ]1, +\infty[$, $\ f'(x) = \dfrac{-2}{(x+1)^2} \times \dfrac{I(x)}{J(x)}$
@@ -3745,7 +3745,7 @@ entries:
           - math: 'f''(x) = \dfrac{\frac1x(x^2-1)-2x\ln x}{(x^2-1)^2} = \dfrac{x^2-1-2x^2\ln x}{x(x^2-1)^2}'
             note: "Dérivée directe de f, formule du quotient (hors socle de cette leçon)."
           - math: '\dfrac{-2}{(x+1)^2}\times\dfrac{I(x)}{J(x)} = \dfrac{-2}{(x+1)^2}\times\dfrac{2x^2\ln x - x^2+1}{2x(x-1)^2} = \dfrac{x^2-1-2x^2\ln x}{x(x-1)^2(x+1)^2}'
-            note: "Report des expressions de I(x) et J(x) etablies a la question 5-b, puis simplification."
+            note: "Report des expressions de I(x) et J(x) établies à la question 5-b, puis simplification."
           - math: '(x-1)^2(x+1)^2 = (x^2-1)^2 \implies \dfrac{-2}{(x+1)^2}\times\dfrac{I(x)}{J(x)} = \dfrac{x^2-1-2x^2\ln x}{x(x^2-1)^2} = f''(x)'
             note: "Regroupement du dénominateur : les deux membres coïncident exactement."
       - id: q5d
@@ -3779,13 +3779,13 @@ entries:
           **Le piège nommé de cette question.** Multiplier l'encadrement $0\le\frac{I(x)}{J(x)}\le1$ par $\dfrac{-2}{(x+1)^2}$ sans inverser le sens des inégalités — un facteur négatif retourne toujours l'encadrement, et l'oublier donnerait $0\le f'(x)\le -\frac{2}{(x+1)^2}$, un encadrement absurde (borne de gauche supérieure à celle de droite).
         steps:
           - math: 'x>1 \implies J(x)=\dfrac{(x-1)^2}{x}>0 \implies 0 \le \dfrac{I(x)}{J(x)} \le 1 \quad (\text{question 5-a, divise par } J(x)>0)'
-            note: "Division par J(x), strictement positif pour x>1 : le sens de l'encadrement est conserve."
+            note: "Division par J(x), strictement positif pour x>1 : le sens de l'encadrement est conservé."
           - math: '\dfrac{-2}{(x+1)^2}\times1 \le f''(x) \le \dfrac{-2}{(x+1)^2}\times0 \implies \dfrac{-2}{(x+1)^2} \le f''(x) \le 0'
             note: "Multiplication par -2/(x+1) au carré, négatif : le sens de l'encadrement s'inverse."
           - math: 'x>1 \implies (x+1)^2>4 \implies \dfrac{-2}{(x+1)^2} > -\dfrac12'
             note: "Affinement de la borne de gauche."
           - math: '\boxed{-\dfrac12 \le f''(x) \le 0} \quad \forall x\in\,]1,+\infty['
-            note: "Chainage des deux encadrements : la borne -1/2 est atteinte au sens large."
+            note: "Chaînage des deux encadrements : la borne -1/2 est atteinte au sens large."
       - id: q6a
         stem: |-
           **6- a)** (0,25 pt) Dresser le tableau de variations de la fonction $f$.
@@ -3803,9 +3803,9 @@ entries:
           - math: 'f''(x) = 0 \iff I(x) = 0, \quad I(x) = \int_1^x \dfrac{t^2-1}{t^3}\,dt > 0 \ \forall x>1 \implies f''(x) < 0 \text{ strictement sur } ]1,+\infty['
             note: "Signe strict de f' affine à partir de la question 5-c : I(x) strictement positif pour x>1."
           - math: 'f(1) = \dfrac12, \qquad \lim_{x\to+\infty} f(x) = 0'
-            note: "Valeurs aux bornes, déjà etablies (donnée de l'énoncé et question 2)."
+            note: "Valeurs aux bornes, déjà établies (donnée de l'énoncé et question 2)."
           - math: 'f \text{ strictement décroissante sur } [1,+\infty[, \text{ de } \dfrac12 \text{ vers } 0 \text{ (limite jamais atteinte)}'
-            note: "Tableau de variations complet : une seule fleche descendante."
+            note: "Tableau de variations complet : une seule flèche descendante."
       - id: q6b
         stem: |-
           **6- b)** (0,5 pt) Tracer la courbe $(C)$. *(On prendra $\|\vec{i}\| = 1\ \text{cm}$ et $\|\vec{j}\| = 2\ \text{cm}$)*
@@ -3822,13 +3822,13 @@ entries:
           **Le piège nommé de cette question.** Tracer une tangente horizontale en $A$ par réflexe : ici $f_d'(1)=-\frac12$ est clairement négatif, la demi-tangente part en descendant fort. Second piège : faire toucher la courbe à l'axe des abscisses en un point fini — c'est une limite, jamais une valeur atteinte, et avec l'échelle $\|\vec j\|=2\,\text{cm}$ un contact visuel trop appuyé se voit immédiatement sur la copie.
         steps:
           - math: 'A\left(1\,;\,\dfrac12\right) \quad (\text{point de départ, } f(1)=\dfrac12 \text{ atteint})'
-            note: "Premier ingredient : la valeur en 1, donnée par l'énoncé."
+            note: "Premier ingrédient : la valeur en 1, donnée par l'énoncé."
           - math: 'f''_d(1) = -\dfrac12 \quad (\text{question 4-b, pente de la demi-tangente à droite en 1})'
-            note: "Deuxième ingredient : la pente de départ, oblique et nettement négative."
+            note: "Deuxième ingrédient : la pente de départ, oblique et nettement négative."
           - math: 'f \text{ strictement décroissante sur } [1,+\infty[ \quad (\text{question 6-a})'
-            note: "Troisième ingredient : un seul sens de variation, sans palier."
+            note: "Troisième ingrédient : un seul sens de variation, sans palier."
           - math: 'f(x) \to 0^{+} \text{ quand } x \to +\infty \quad (\text{question 2, asymptote } y=0)'
-            note: "Quatrième ingredient : la courbe s'approche de l'axe des abscisses sans le toucher."
+            note: "Quatrième ingrédient : la courbe s'approche de l'axe des abscisses sans le toucher."
       - id: q7
         stem: |-
           **(0,5 pt)** Montrer que l'équation $f(x) = x - 1$ admet une unique solution $a$ dans $]1,2[$.
@@ -3852,7 +3852,7 @@ entries:
           - math: 'h(x) = f(x)-x+1 \quad \text{sur } [1,+\infty[, \qquad h \text{ continue (f continue + x-1 continue)}'
             note: "Fonction auxiliaire. Continuité obtenue de f (question 1) et de la fonction affine."
           - math: 'h''(x) = f''(x)-1 \le 0-1 = -1 < 0 \ (x>1, \text{question 5-d}) \implies h \text{ strictement décroissante sur } [1,+\infty['
-            note: "Stricte monotonie, via le signe de f' établi a la question 5-d."
+            note: "Stricte monotonie, via le signe de f' établi à la question 5-d."
           - math: 'h(1) = \dfrac12 > 0, \qquad h(2) = \dfrac{\ln 2}{3}-1 \approx -0{,}769 < 0'
             note: "Valeurs aux bornes de [1,2], de signes opposés."
           - math: 'h \text{ bijection de } [1,2] \text{ sur } [h(2),h(1)] \ni 0 \implies \exists!\, a\in\,]1,2[,\ h(a)=0'
@@ -3892,11 +3892,11 @@ entries:
           - math: '\text{Recurrence\,: } a_0\ge1, \quad a_n\ge1 \implies f(a_n)\ge0 \implies a_{n+1}=1+f(a_n)\ge1'
             note: "Préalable : a_n reste dans le domaine [1, plus infini[ de f pour tout n."
           - math: '\varphi(x)=1+f(x), \qquad \varphi(a) = 1+f(a) = a \quad (\text{question 7\,: } f(a)=a-1)'
-            note: "a est le point fixe de phi : c'est ce qui relie la question 7 a celle-ci."
+            note: "a est le point fixe de phi : c'est ce qui relie la question 7 à celle-ci."
           - math: '\exists\, c \text{ entre } a_n \text{ et } a\ (c\ge1),\quad a_{n+1}-a = \varphi(a_n)-\varphi(a) = f''(c)(a_n-a) \quad (\text{TAF, déjà énoncé a la question 3-b})'
-            note: "Reutilisation du théorème des accroissements finis, hors socle de cette leçon."
+            note: "Réutilisation du théorème des accroissements finis, hors socle de cette leçon."
           - math: '-\dfrac12\le f''(c)\le0 \ (\text{question 5-d, car } c>1) \implies |f''(c)|\le\dfrac12'
-            note: "Borne sur f' reutilisee de la question 5-d."
+            note: "Borne sur f' réutilisée de la question 5-d."
           - math: '\boxed{|a_{n+1}-a| = |f''(c)|\,|a_n-a| \le \dfrac12|a_n-a|}'
             note: "Valeur absolue de l'égalité du TAF, puis la borne sur f' de c."
       - id: q8b
@@ -3926,11 +3926,11 @@ entries:
           - math: '\text{Initialisation\,: } |a_0-a| = \left(\dfrac12\right)^0|a_0-a| \quad (\text{égalité au rang } 0)'
             note: "Membres de gauche et de droite égaux au rang 0."
           - math: '\text{HR\,: } |a_n-a| \le \left(\dfrac12\right)^n|a_0-a| \quad \text{(hypothèse, rang } n\text{)}'
-            note: "Ce qu'on suppose connu, a un rang n fixe quelconque."
+            note: "Ce qu'on suppose connu, à un rang n fixé quelconque."
           - math: '|a_{n+1}-a| \le \dfrac12|a_n-a| \ (\text{question 8-a}) \ \le\ \dfrac12\times\left(\dfrac12\right)^n|a_0-a| \ (\text{HR}) \ = \left(\dfrac12\right)^{n+1}|a_0-a|'
-            note: "Hérédité : question 8-a d'abord, puis HR appliquee au terme qui en résulte."
+            note: "Hérédité : question 8-a d'abord, puis HR appliquée au terme qui en résulte."
           - math: '\boxed{\forall n\in\mathbb{N}\ ,\ |a_n-a| \le \left(\dfrac12\right)^n|a_0-a|} \quad (\text{recurrence complete})'
-            note: "Initialisation et hérédité etablies séparément : la récurrence est complete."
+            note: "Initialisation et hérédité établies séparément : la récurrence est complète."
       - id: q8c
         stem: |-
           **8- c)** (0,25 pt) En déduire que la suite $(a_n)_{n \in \mathbb{N}}$ est convergente.
@@ -3954,13 +3954,13 @@ entries:
           **Le piège nommé de cette question.** Conclure « la suite est décroissante et minorée, donc convergente » : rien n'établit que $(a_n)$ est monotone — elle pourrait très bien osciller autour de $a$ en s'en rapprochant. Seul l'encadrement de $|a_n-a|$ par le théorème des gendarmes donne, en une seule étape, à la fois la convergence et l'identité de sa limite.
         steps:
           - math: '0 \le |a_n-a| \le \left(\dfrac12\right)^n|a_0-a| \quad (\text{question 8-b, valeur absolue toujours} \ge 0)'
-            note: "Encadrement de départ : la valeur absolue est bornée des deux cotes."
+            note: "Encadrement de départ : la valeur absolue est bornée des deux côtés."
           - math: '\lim_{n\to+\infty} \left(\dfrac12\right)^n = 0 \ (|q|<1) \implies \lim_{n\to+\infty} \left(\dfrac12\right)^n|a_0-a| = 0'
             note: "Suite géométrique de raison 1/2 : limite de référence du chapitre suites numériques."
           - math: '\lim_{n\to+\infty} |a_n-a| = 0 \quad (\text{théorème des gendarmes})'
             note: "Les deux bornes tendent vers 0 : le milieu aussi."
           - math: '\boxed{\lim_{n\to+\infty} a_n = a}'
-            note: "Par définition : l'écart de a_n a a qui tend vers 0 signifie que a_n tend vers a."
+            note: "Par définition : l'écart de a_n à a qui tend vers 0 signifie que a_n tend vers a."
   # ── bk-2022-n-x1 — 2022 N, Exercice 1 : encadrement de ln(1+x), etude de
   #    f(x)=(x-ln(1+x))/x^2, point fixe itere u_(n+1)=f(u_n), primitive de f
   #    par IPP et somme telescopique d'ecarts f(k) - integrale de f ──
@@ -4080,7 +4080,7 @@ entries:
           - math: '1-x+x^2-\dfrac{1}{x+1} = \dfrac{(1-x+x^2)(x+1)-1}{x+1} = \dfrac{x^3}{x+1}'
             note: "Mise au même dénominateur x+1, strictement positif pour x >= 0."
           - math: '\forall x \ge 0\ ;\quad 0 \le \dfrac{x^3}{x+1} \le x^3 \quad (\text{car } x+1 \ge 1)'
-            note: "x cube positif divise par x+1 supérieur ou égal a 1 : le quotient est encadre entre 0 et x cube."
+            note: "x cube positif divisé par x+1 supérieur ou égal à 1 : le quotient est encadré entre 0 et x cube."
       - id: q2
         stem: |-
           **2)** (0,25 pt) En déduire que : $\left(\forall x \in \mathbb{R}^{+}\right)\ ;\quad 0 \le x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \ln(1+x) \le \dfrac{x^4}{4}$
@@ -4106,7 +4106,7 @@ entries:
           **Le piège nommé de cette question.** Oublier de vérifier que les bornes d'intégration sont dans le bon ordre ($0 \le x$, ce qui est acquis puisque $x \in \mathbb{R}^+$) avant d'affirmer que l'intégration conserve le sens des inégalités — un réflexe à vérifier systématiquement, pas à supposer.
         steps:
           - math: '\int_0^x \left(1-t+t^2-\dfrac{1}{t+1}\right)dt = x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\ln(1+x)'
-            note: "Intégration terme a terme entre 0 et x, bornes dans l'ordre croissant."
+            note: "Intégration terme à terme entre 0 et x, bornes dans l'ordre croissant."
           - math: '\int_0^x t^3\,dt = \dfrac{x^4}{4}'
             note: "Primitive de t cube."
           - math: '\forall x \ge 0\ ;\quad 0 \le x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\ln(1+x) \le \dfrac{x^4}{4}'
@@ -4140,9 +4140,9 @@ entries:
           **Le piège nommé de cette question.** Essayer de calculer $\lim_{x\to0^+}\dfrac{x-\ln(1+x)}{x^2}$ directement par un développement limité de $\ln(1+x)$ — hors programme au bac marocain. L'encadrement de la Partie A, une fois divisé par $x^2$, fait exactement ce travail sans jamais l'invoquer.
         steps:
           - math: '\dfrac{x^2}{2}-\dfrac{x^3}{3} \le x-\ln(1+x) \le \dfrac{x^2}{2}-\dfrac{x^3}{3}+\dfrac{x^4}{4} \quad (\text{Partie A, question 2, reecrite})'
-            note: "Reecriture de l'encadrement de la Partie A autour du numérateur de f."
+            note: "Réécriture de l'encadrement de la Partie A autour du numérateur de f."
           - math: '\dfrac12-\dfrac{x}{3} \le f(x) \le \dfrac12-\dfrac{x}{3}+\dfrac{x^2}{4} \quad (x>0)'
-            note: "Division par x carré, strictement positif : le sens des inégalités est conserve."
+            note: "Division par x carré, strictement positif : le sens des inégalités est conservé."
           - math: '\lim_{x\to 0^+}\left(\dfrac12-\dfrac{x}{3}\right) = \lim_{x\to 0^+}\left(\dfrac12-\dfrac{x}{3}+\dfrac{x^2}{4}\right) = \dfrac12 \implies \lim_{x\to 0^+} f(x) = \dfrac12 = f(0)'
             note: "Théorème des gendarmes : les deux bornes tendent vers f(0), donc f(x) aussi."
       - id: q3b
@@ -4170,7 +4170,7 @@ entries:
           - math: '-\dfrac{x}{3} \le f(x)-f(0) \le -\dfrac{x}{3}+\dfrac{x^2}{4} \quad (\text{question 1-a moins } f(0)=\tfrac12)'
             note: "On soustrait f(0) aux trois membres de l'encadrement de 1-a."
           - math: '-\dfrac13 \le \dfrac{f(x)-f(0)}{x} \le -\dfrac13+\dfrac{x}{4} \quad (x>0)'
-            note: "Division par x strictement positif : le sens est conserve."
+            note: "Division par x strictement positif : le sens est conservé."
           - math: '\lim_{x\to0^+} \dfrac{f(x)-f(0)}{x} = -\dfrac13 \quad (\text{gendarmes}) \implies f''_d(0) = -\dfrac13'
             note: "Les deux bornes tendent vers -1/3 : f est dérivable à droite en 0."
       - id: q3c
@@ -4196,9 +4196,9 @@ entries:
           **Le piège nommé de cette question.** Invoquer « croissances comparées » sans jamais faire apparaître la forme exacte $\dfrac{\ln(1+x)}{1+x}$ du cours — un détour propre par la limite de référence évite d'admettre un résultat non démontré.
         steps:
           - math: 'f(x) = \dfrac1x - \dfrac{\ln(1+x)}{x^2}, \qquad \dfrac{\ln(1+x)}{x^2} = \dfrac{\ln(1+x)}{1+x}\times\dfrac{1+x}{x^2}'
-            note: "Separation en deux morceaux, puis mise en evidence de la limite de référence."
+            note: "Séparation en deux morceaux, puis mise en évidence de la limite de référence."
           - math: '\lim_{x\to+\infty}\dfrac1x = 0, \qquad \lim_{x\to+\infty}\dfrac{\ln(1+x)}{1+x} = 0, \qquad \lim_{x\to+\infty}\dfrac{1+x}{x^2} = 0'
-            note: "Limite de référence ln(u)/u vers 0, appliquee a u = 1+x, et limite immédiate du dernier facteur."
+            note: "Limite de référence ln(u)/u vers 0, appliquée à u = 1+x, et limite immédiate du dernier facteur."
           - math: '\lim_{x\to+\infty} f(x) = 0 \implies (C) \text{ admet } y=0 \text{ pour asymptote horizontale en } +\infty'
             note: "Limite finie (0) en plus l'infini : lecture graphique directe."
       - id: q4a
@@ -4268,7 +4268,7 @@ entries:
           **Le piège nommé de cette question.** Dériver $\dfrac{x}{x+1}$ comme si c'était $\dfrac1{x+1}$ seul, en oubliant le $x$ au numérateur — une erreur de dérivée de quotient fréquente quand le numérateur n'est pas constant.
         steps:
           - math: '\left(\dfrac{x}{x+1}\right)'' = \dfrac{1}{(x+1)^2} \implies g''(x) = 1+\dfrac{1}{(x+1)^2}-\dfrac{2}{x+1}'
-            note: "Dérivée terme a terme, dont celle du quotient x/(x+1)."
+            note: "Dérivée terme à terme, dont celle du quotient x/(x+1)."
           - math: 'g''(x) = \left(1-\dfrac{1}{x+1}\right)^2 = \left(\dfrac{x}{x+1}\right)^2 \ge 0'
             note: "Identité remarquable (1-v) au carré, avec v = 1/(x+1) : un carré est toujours positif ou nul."
           - math: 'x \ge 0 \implies 0 \le \dfrac{x}{x+1} \le x \implies 0 \le \left(\dfrac{x}{x+1}\right)^2 \le x^2'
@@ -4322,11 +4322,11 @@ entries:
           **Le piège nommé de cette question.** Conclure seulement « $f'\le0$ » sans vérifier si l'inégalité est stricte partout : $g(x)>0$ pour $x>0$ (pas seulement $\ge0$) donne une décroissance strictement, sans aucun palier — un détail qui compte pour le tableau de variations de la question suivante.
         steps:
           - math: 'g''(x) = \left(\dfrac{x}{x+1}\right)^2 > 0 \text{ pour } x>0, \ g(0)=0 \implies g(x)>0 \text{ pour } x>0'
-            note: "g strictement croissante à partir de 0 : elle est strictement positive au-dela."
+            note: "g strictement croissante à partir de 0 : elle est strictement positive au-delà."
           - math: 'x>0 \implies f''(x) = -\dfrac{g(x)}{x^3} < 0 \quad (g(x)>0, \ x^3>0)'
             note: "Report du signe de g dans l'expression de f' de la question 2-a."
           - math: 'f \text{ strictement décroissante sur } ]0,+\infty[, \text{ donc sur } I \text{ (continuité à droite en 0, question 1-a)}'
-            note: "Extension a I tout entier grâce a la continuité déjà établie."
+            note: "Extension à I tout entier grâce à la continuité déjà établie."
       - id: q5a
         stem: |-
           **3- a)** (0,25 pt) Dresser le tableau de variation de $f$.
@@ -4370,13 +4370,13 @@ entries:
           **Le piège nommé de cette question.** Tracer une tangente horizontale en $0$ par réflexe : ici $f'_d(0)=-\dfrac13\ne0$, la demi-tangente est clairement inclinée, et la dessiner plate fait perdre l'essentiel du $0{,}5$ point. Second piège : faire toucher la courbe à l'axe des abscisses en un point fini — la question 1-c a établi une limite, jamais une valeur atteinte.
         steps:
           - math: '\left(0\,;\,\dfrac12\right) \quad (\text{point de départ, } f(0)=\tfrac12)'
-            note: "Premier ingredient : la valeur en 0."
+            note: "Premier ingrédient : la valeur en 0."
           - math: 'f''_d(0) = -\dfrac13 \quad (\text{question 1-b, pente de la demi-tangente à droite en 0})'
-            note: "Deuxième ingredient : la pente de départ, oblique et modérée."
+            note: "Deuxième ingrédient : la pente de départ, oblique et modérée."
           - math: 'f \text{ strictement décroissante sur } I \quad (\text{question 3-a})'
-            note: "Troisième ingredient : un seul sens de variation."
+            note: "Troisième ingrédient : un seul sens de variation."
           - math: 'f(x) \to 0^{+} \text{ quand } x\to+\infty \quad (\text{question 1-c, asymptote } y=0)'
-            note: "Quatrième ingredient : la courbe s'approche de l'axe des abscisses sans le toucher."
+            note: "Quatrième ingrédient : la courbe s'approche de l'axe des abscisses sans le toucher."
       - id: q6
         stem: |-
           **C-**
@@ -4468,7 +4468,7 @@ entries:
           - math: '\exists\, c \text{ entre } u_n \text{ et } \alpha, \text{ tous deux dans } [0,1]\ ;\quad f(u_n)-f(\alpha) = f''(c)(u_n-\alpha) \quad (\text{TAF})'
             note: "Théorème des accroissements finis entre u_n et alpha."
           - math: '|u_{n+1}-\alpha| = |f''(c)|\cdot|u_n-\alpha| \le \dfrac13|u_n-\alpha|'
-            note: "Passage a la valeur absolue et report de la borne 1/3."
+            note: "Passage à la valeur absolue et report de la borne 1/3."
       - id: q7c
         stem: |-
           **2- c)** (0,5 pt) Montrer par récurrence que : $\left(\forall n \in \mathbb{N}\right)\ ;\quad |u_n - \alpha| \le \left(\dfrac{1}{3}\right)^{n}$
@@ -4496,7 +4496,7 @@ entries:
           - math: '|u_n-\alpha|\le\left(\dfrac13\right)^n \implies |u_{n+1}-\alpha| \le \dfrac13|u_n-\alpha| \le \dfrac13\left(\dfrac13\right)^n = \left(\dfrac13\right)^{n+1}'
             note: "Hérédité : on reporte l'hypothèse de récurrence dans l'inégalité de la question 2-b."
           - math: '\forall n\in\mathbb{N}\ ;\quad |u_n-\alpha| \le \left(\dfrac13\right)^{n}'
-            note: "Conclusion par recurrence."
+            note: "Conclusion par récurrence."
       - id: q7d
         stem: |-
           **2- d)** (0,25 pt) En déduire que la suite $(u_n)_{n \in \mathbb{N}}$ converge vers $\alpha$.
@@ -4550,11 +4550,11 @@ entries:
           **Le piège nommé de cette question.** Oublier le signe « moins » venant de la borne variable en position inférieure (et non supérieure comme dans la forme usuelle du théorème) : $\displaystyle\int_x^1$ n'est pas $\displaystyle\int_1^x$, l'échange des bornes inverse le signe.
         steps:
           - math: 'F(x) = \int_x^1 f(t)\,dt = -\int_1^x f(t)\,dt'
-            note: "Echange des bornes pour se ramener a la forme usuelle du théorème fondamental."
+            note: "Échange des bornes pour se ramener à la forme usuelle du théorème fondamental."
           - math: 'f \text{ continue sur } I \ (\text{Partie B}) \implies x\mapsto\int_1^x f(t)\,dt \text{ dérivable sur } I, \text{ de dérivée } f(x)'
             note: "Théorème fondamental du calcul intégral."
           - math: '\boxed{F''(x) = -f(x) \quad \forall x \in I}'
-            note: "Report du signe issu de l'echange des bornes."
+            note: "Report du signe issu de l'échange des bornes."
       - id: q9a
         stem: |-
           **2- a)** (0,5 pt) En utilisant la méthode d'intégration par parties, montrer que :
@@ -4598,7 +4598,7 @@ entries:
           **Le piège nommé de cette question.** Oublier la décomposition en éléments simples de $\dfrac{1}{t(1+t)}$ après l'IPP, et essayer d'intégrer $\dfrac{1}{t(1+t)}$ « à vue » — une fraction rationnelle à deux pôles simples se décompose systématiquement avant de s'intégrer, jamais après coup.
         steps:
           - math: 'F(x) = \int_x^1 \dfrac{dt}{t} - \int_x^1 \dfrac{\ln(1+t)}{t^2}\,dt, \qquad \int_x^1 \dfrac{dt}{t} = -\ln x'
-            note: "Separation de f, premier morceau integre directement."
+            note: "Séparation de f, premier morceau intègre directement."
           - math: 'u=\ln(1+t), \ v''=\dfrac1{t^2} \implies u''=\dfrac{1}{1+t}, \ v=-\dfrac1t, \qquad \int_x^1 \dfrac{\ln(1+t)}{t^2}dt = \left[-\dfrac{\ln(1+t)}{t}\right]_x^1+\int_x^1\dfrac{dt}{t(1+t)}'
             note: "Intégration par parties du second morceau."
           - math: '\dfrac{1}{t(1+t)} = \dfrac1t-\dfrac{1}{1+t} \implies \int_x^1\dfrac{dt}{t(1+t)} = -\ln2-\ln x+\ln(1+x)'
@@ -4632,13 +4632,13 @@ entries:
           **Le piège nommé de cette question.** Calculer la limite de $F(x)$ sans jamais relier explicitement cette limite à $F(0)$ par continuité : le lien n'est pas automatique, il repose sur la continuité de $F$ en $0$, établie à la question 1 de cette partie.
         steps:
           - math: '\left(1+\dfrac1x\right)\ln(1+x) = \ln(1+x)+\dfrac{\ln(1+x)}{x}'
-            note: "Développement du produit avant de passer a la limite."
+            note: "Développement du produit avant de passer à la limite."
           - math: '\lim_{x\to0^+}\ln(1+x) = 0, \qquad \lim_{x\to0^+}\dfrac{\ln(1+x)}{x} = 1 \quad (\text{dérivée de ln en 1})'
             note: "Deux limites de référence : l'une par continuité de ln, l'autre par dérivabilité de ln en 1."
           - math: '\lim_{x\to0^+} F(x) = 2\ln2-1'
             note: "Report des deux limites dans l'expression de F trouvée en 2-a."
           - math: 'F \text{ continue en } 0 \ (\text{question 1}) \implies F(0) = \lim_{x\to0^+}F(x), \quad F(0)=\int_0^1 f(t)\,dt \implies \boxed{\int_0^1 f(t)\,dt = 2\ln2-1}'
-            note: "Continuité de F en 0, puis identification de F(0) a l'intégrale demandee."
+            note: "Continuité de F en 0, puis identification de F(0) à l'intégrale demandée."
       - id: q9c
         stem: |-
           **2- c)** (0,5 pt) Calculer, en $cm^2$, l'aire du domaine plan limité par la courbe $(C)$, l'axe des abscisses, l'axe des ordonnées et la droite d'équation $x = 1$.
@@ -4704,7 +4704,7 @@ entries:
           - math: 'f(k+1) \le \int_k^{k+1} f(t)\,dt \le f(k) \quad (\text{intervalle de longueur 1})'
             note: "Intégration de l'encadrement sur un intervalle de longueur 1."
           - math: '0 \le f(k)-\int_k^{k+1}f(t)\,dt \le f(k)-f(k+1) \implies \boxed{0 \le \Delta_k \le f(k)-f(k+1)}'
-            note: "Soustraction a f(k), qui inverse le sens des inégalités."
+            note: "Soustraction à f(k), qui inverse le sens des inégalités."
       - id: q10b
         stem: |-
           **1- b)** (0,5 pt) En déduire que : $\left(\forall n \in \mathbb{N}^{*}\right)\ ;\quad 0 \le S_n \le \dfrac{1}{2}$
@@ -4734,9 +4734,9 @@ entries:
           - math: 'S_n = \sum_{k=0}^{n-1} \Delta_k \ge 0 \quad (\text{somme de termes positifs ou nuls, question 1-a})'
             note: "Borne inférieure : chaque terme de la somme est positif ou nul."
           - math: 'S_n \le \sum_{k=0}^{n-1}\bigl(f(k)-f(k+1)\bigr) = f(0)-f(n) \quad (\text{telescopage})'
-            note: "Somme de l'encadrement, les termes intermédiaires s'annulent deux a deux."
+            note: "Somme de l'encadrement, les termes intermédiaires s'annulent deux à deux."
           - math: 'f(n) \ge 0 \implies f(0)-f(n) \le f(0) = \dfrac12 \implies \boxed{0 \le S_n \le \dfrac12}'
-            note: "f reste positive, donc l'écart télescope est majore par f(0)."
+            note: "f reste positive, donc l'écart télescopé est majoré par f(0)."
       - id: q11a
         stem: |-
           **2- a)** (0,25 pt) Montrer que la suite $(S_n)_{n \in \mathbb{N}^{*}}$ est monotone.
@@ -4758,7 +4758,7 @@ entries:
           **Le piège nommé de cette question.** Recalculer $\Delta_n$ ou $S_n$ depuis la définition plutôt que de reconnaître que $S_{n+1}-S_n$ est simplement le dernier terme ajouté — un réflexe d'écriture de somme (indice de sommation qui change de borne) plus qu'un nouveau calcul.
         steps:
           - math: 'S_{n+1} = \sum_{k=0}^{n}\Delta_k = S_n+\Delta_n \implies S_{n+1}-S_n = \Delta_n'
-            note: "Le terme ajoute en passant de S_n a S_(n+1)."
+            note: "Le terme ajouté en passant de S_n a S_(n+1)."
           - math: '\Delta_n \ge 0 \quad (\text{question 1-a}) \implies S_{n+1}-S_n \ge 0'
             note: "Signe de l'écart, déjà établi."
           - math: '\boxed{(S_n)_{n\in\mathbb{N}^{*}} \text{ est croissante}}'
@@ -4808,10 +4808,10 @@ entries:
           **Le piège nommé de cette question.** Chercher $\ell \ge S_n$ pour un $n$ arbitraire, ou tenter de calculer $\ell$ exactement : la question ne demande qu'un encadrement, obtenu en choisissant le premier terme utile de la suite croissante ($S_1$, le seul dont la valeur est calculable explicitement à ce stade).
         steps:
           - math: 'S_n \le \dfrac12 \ \forall n \implies \ell \le \dfrac12 \quad (\text{passage a la limite, question 1-b})'
-            note: "Borne supérieure, par passage a la limite dans l'encadrement déjà établi."
+            note: "Borne supérieure, par passage à la limite dans l'encadrement déjà établi."
           - math: '(S_n) \text{ croissante} \implies \ell \ge S_n \ \forall n, \text{ en particulier } \ell \ge S_1 \quad (\text{question 2-a})'
             note: "Une suite croissante est majorée par sa limite en chaque terme."
           - math: 'S_1 = \Delta_0 = f(0)-\int_0^1 f(t)\,dt = \dfrac12-(2\ln2-1) = \dfrac32-2\ln2 \quad (\text{Partie D, question 2-b})'
-            note: "Calcul explicite du premier terme, seul terme calculable a ce stade."
+            note: "Calcul explicite du premier terme, seul terme calculable à ce stade."
           - math: '\boxed{\dfrac32-2\ln2 \le \ell \le \dfrac12}'
             note: "Rassemblement des deux bornes."

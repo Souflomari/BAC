@@ -169,9 +169,9 @@ entries:
           - math: 'U_0 + S_m\cos(2\pi f_s\,t) = U_0\left[1 + \frac{S_m}{U_0}\cos(2\pi f_s\,t)\right]'
             note: "Mise en facteur de U0 (chapitre 3) : c'est ce geste qui fait apparaître A et m."
           - math: 'u_s(t) = \underbrace{k\,P_m\,U_0}_{A}\left[1 + \underbrace{\frac{S_m}{U_0}}_{m}\cos(2\pi f_s\,t)\right]\cos(2\pi F_p\,t)'
-            note: "On reporte : la forme canonique demandee apparaît, avec A et m identifies."
+            note: "On reporte : la forme canonique demandée apparaît, avec A et m identifiés."
           - math: '\boxed{A = k\,P_m\,U_0 \qquad m = \frac{S_m}{U_0}}'
-            note: "Réponse aux deux expressions demandees."
+            note: "Réponse aux deux expressions demandées."
       - id: q2
         stem: |-
           En exploitant la courbe de la figure 4 :
@@ -197,7 +197,7 @@ entries:
           - math: 'U_{s,\max} = A(1+m) = 3\ \text{V} \qquad U_{s,\min} = A(1-m) = 1\ \text{V}'
             note: "Lecture des extrema de l'enveloppe sur la figure 4."
           - math: 'm = \frac{U_{s,\max} - U_{s,\min}}{U_{s,\max} + U_{s,\min}} = \frac{3-1}{3+1} = 0{,}5'
-            note: "Le rapport des extrema elimine A (chapitre 4) ; il ne reste que m."
+            note: "Le rapport des extrema élimine A (chapitre 4) ; il ne reste que m."
           - math: '\boxed{m = 0{,}5 < 1 \implies \text{bonne modulation}}'
             note: "Critère du chapitre 4 : m < 1, l'enveloppe reste positive et fidèle au signal modulant."
 
@@ -308,9 +308,9 @@ entries:
           - math: '\frac{F_p}{f_s} = \frac{1500}{125} = 12 \gg 1'
             note: "Première condition du chapitre 4 : la porteuse oscille bien plus vite que la modulante."
           - math: 'm = \frac{S_m}{U_0} = \frac{0{,}5}{1{,}5} = \frac{1}{3} \approx 0{,}33 < 1'
-            note: "Seconde condition du chapitre 4 : taux de modulation inférieur a 1, pas de surmodulation."
+            note: "Seconde condition du chapitre 4 : taux de modulation inférieur à 1, pas de surmodulation."
           - math: '\boxed{\text{les deux conditions sont vérifiées} \implies \text{bonne modulation}}'
-            note: "Conclusion : Fp >> fs et m < 1 sont toutes deux respectees."
+            note: "Conclusion : Fp >> fs et m < 1 sont toutes deux respectées."
 
   # ── bk-2022-r-x3c — 2022 R, Exercice 3 (section 3) : role des parties 1 et 3,
   #    regler L du circuit d'accord ──
@@ -425,9 +425,9 @@ entries:
           - math: 'f_0^2 = (1{,}71\times10^5)^2 = 2{,}9241\times10^{10}\ \text{Hz}^2'
             note: "f0 = 171 kHz convertie en Hz avant d'être élevée au carré."
           - math: '4\pi^2 f_0^2 C_1 = 40\times2{,}9241\times10^{10}\times8{,}54\times10^{-11} \approx 99{,}89'
-            note: "Application numérique : pi^2 = 10 (impose par l'énoncé), C1 = 85,4 pF = 8,54e-11 F."
+            note: "Application numérique : pi^2 = 10 (imposé par l'énoncé), C1 = 85,4 pF = 8,54e-11 F."
           - math: '\boxed{L = \frac{1}{99{,}89} \approx 1{,}00\times10^{-2}\ \text{H} = 10\ \text{mH}}'
-            note: "Valeur ronde, coherente avec l'ordre de grandeur d'un circuit d'accord grandes ondes."
+            note: "Valeur ronde, cohérente avec l'ordre de grandeur d'un circuit d'accord grandes ondes."
 
   # ── bk-2023-n-x3 — 2023 N, Exercice 3 (§3) : repere en L, taux de modulation et spectre ──
   - id: bk-2023-n-x3
@@ -520,7 +520,7 @@ entries:
           - math: 'f_p = \frac{1}{T_p} = \frac{1}{0{,}25\times10^{-3}} = 4000\ \text{Hz} = 4\ \text{kHz}'
             note: "Fréquence de la porteuse."
           - math: '\boxed{\text{proposition B}: f_p = 4\ \text{kHz}}'
-            note: "Seule B est juste : A et D échangent porteuse et signal modulant (4 kHz revient a la porteuse, 200 Hz reviendrait au signal, pas l'inverse) ; C avance une valeur erronée (100 Hz) pour le signal modulant."
+            note: "Seule B est juste : A et D échangent porteuse et signal modulant (4 kHz revient à la porteuse, 200 Hz reviendrait au signal, pas l'inverse) ; C avance une valeur erronée (100 Hz) pour le signal modulant."
       - id: q2a
         stem: |-
           Répondre par vrai ou faux en justifiant :
@@ -532,9 +532,9 @@ entries:
           - math: 'U_{\max} = 3\ \text{div} \times 2\ \text{V/div} = 6\ \text{V} \qquad U_{\min} = 1\ \text{div} \times 2\ \text{V/div} = 2\ \text{V}'
             note: "Extrema de l'enveloppe, lus via le repère en L (chapitre 4)."
           - math: 'm = \frac{U_{\max}-U_{\min}}{U_{\max}+U_{\min}} = \frac{6-2}{6+2} = 0{,}5'
-            note: "Le rapport des extrema elimine A ; il ne reste que m (chapitre 4)."
+            note: "Le rapport des extrema élimine A ; il ne reste que m (chapitre 4)."
           - math: '\boxed{m = 0{,}5 \neq 0{,}4 \implies \text{affirmation fausse}}'
-            note: "La valeur proposée (0,4) ne correspond pas a la valeur lue (0,5) ; l'affirmation est fausse."
+            note: "La valeur proposée (0,4) ne correspond pas à la valeur lue (0,5) ; l'affirmation est fausse."
       - id: q2b
         stem: |-
           Répondre par vrai ou faux en justifiant :
@@ -546,7 +546,7 @@ entries:
           - math: 'U_0 = \frac{U_{\max}+U_{\min}}{2} = \frac{6+2}{2} = 4\ \text{V}'
             note: "Composante continue = valeur moyenne de l'enveloppe (chapitre 3)."
           - math: '\boxed{U_0 = 4\ \text{V} \neq 2\ \text{V} \implies \text{affirmation fausse}}'
-            note: "La valeur proposée (2 V) ne correspond pas a la valeur lue (4 V) ; l'affirmation est fausse."
+            note: "La valeur proposée (2 V) ne correspond pas à la valeur lue (4 V) ; l'affirmation est fausse."
       - id: q3
         stem: |-
           **(0,5 pt)** Représenter l'allure du spectre de fréquences du signal modulé $u(t)$ sans respect d'échelle très précise.
@@ -554,7 +554,7 @@ entries:
           C'est la dernière sous-section du chapitre 3, « Le même signal, vu en fréquences : trois raies ». On applique la relation trigonométrique de produit-somme, $\cos p \cos q = \frac{1}{2}[\cos(p-q)+\cos(p+q)]$, à la forme canonique donnée dans l'intro : le terme en $\cos(2\pi f_s t)\cos(2\pi f_p t)$ se scinde en deux oscillations pures, à $f_p-f_s$ et $f_p+f_s$. Le spectre attendu porte donc trois raies : une raie centrale à $f_p$, de hauteur $A$, encadrée de deux raies latérales symétriques à $f_p \pm f_s$, chacune de hauteur $Am/2$ — le quart de la raie centrale, puisque $m=0{,}5$.
         steps:
           - math: 'u(t) = A\cos(2\pi f_p t) + A m \cos(2\pi f_s t)\cos(2\pi f_p t)'
-            note: "On developpe la forme canonique donnée par l'énoncé."
+            note: "On développe la forme canonique donnée par l'énoncé."
           - math: 'Am\cos(2\pi f_s t)\cos(2\pi f_p t) = \frac{Am}{2}\cos(2\pi (f_p-f_s) t) + \frac{Am}{2}\cos(2\pi (f_p+f_s) t)'
             note: "Relation trigonométrique produit-somme, comme au chapitre 3 (« trois raies »)."
           - math: 'u(t) = A\cos(2\pi f_p t) + \frac{Am}{2}\cos(2\pi (f_p-f_s) t) + \frac{Am}{2}\cos(2\pi (f_p+f_s) t)'
@@ -782,7 +782,7 @@ entries:
           - math: 'f_0 = \frac{1}{2\pi\sqrt{LC}} \quad\Longrightarrow\quad C = \frac{1}{(2\pi f_0)^2\,L} = \frac{1}{4\pi^2 f_0^2 L}'
             note: "On isole C dans la condition d'accord (chapitre 6), comme dans l'exemple numérique du chapitre."
           - math: 'C_1 = \frac{1}{4\pi^2\,f_p^2\,L}, \qquad f_p = 162\times10^{3}\ \text{Hz}, \quad L = 2\times10^{-3}\ \text{H}, \quad \pi^2 = 10'
-            note: "On accorde le circuit sur la porteuse a capter (f0 = fp) ; valeurs de l'énoncé, pi^2 = 10 impose."
+            note: "On accorde le circuit sur la porteuse à capter (f0 = fp) ; valeurs de l'énoncé, pi^2 = 10 imposé."
           - math: '(162\times10^{3})^2 = 2{,}6244\times10^{10}\ \text{Hz}^2'
             note: "Calcul intermédiaire du carré de la fréquence."
           - math: 'C_1 = \frac{1}{4\times10\times2{,}6244\times10^{10}\times2\times10^{-3}} \approx 4{,}76\times10^{-10}\ \text{F}'
@@ -796,13 +796,13 @@ entries:
           Au chapitre 5, le détecteur de crête ne retrace fidèlement l'enveloppe que si sa décharge, entre deux sommets de la porteuse, respecte un compromis : assez lente pour ne pas redescendre avant le sommet suivant de la porteuse (donc la constante de temps $R_0C_0$ doit être grande devant la période de la porteuse, $1/f_p$), mais assez rapide pour ne pas rater les variations de l'enveloppe elle-même (donc $R_0C_0$ doit rester petit devant la période du signal modulant, $1/f_s$). Le chapitre 5 décrit ce compromis en mots (« charge rapide, décharge lente [qui] rattrape le sommet suivant ») ; ici on le teste numériquement, avec $C_0 = 1\ \mu\text{F}$ — la valeur fixée dans la Partie 1 du même sujet (« Dipôle RC — réponse à un échelon de tension ».md, sujet 2025 session normale, vérifié), puisque l'énoncé de cette Partie 3 renvoie explicitement au condensateur « précédemment utilisé » sans en redonner la valeur ici.
         steps:
           - math: 'R_0 C_0 = 1{,}5\times10^{3} \times 1\times10^{-6} = 1{,}5\times10^{-3}\ \text{s}'
-            note: "Constante de temps du detecteur de crête, avec C0 = 1 microF (Partie 1 du même sujet, « Dipôle RC — réponse à un échelon de tension ».md, verifie)."
+            note: "Constante de temps du détecteur de crête, avec C0 = 1 microF (Partie 1 du même sujet, « Dipôle RC — réponse à un échelon de tension ».md, vérifié)."
           - math: '\frac{1}{f_p} = \frac{1}{162\times10^{3}} \approx 6{,}2\times10^{-6}\ \text{s} \qquad \frac{1}{f_s} = \frac{1}{5\times10^{3}} = 2{,}0\times10^{-4}\ \text{s}'
             note: "Les deux bornes du critère : période de la porteuse et période du signal modulant."
           - math: 'R_0C_0 = 1{,}5\times10^{-3}\ \text{s} \gg \frac{1}{f_p} = 6{,}2\times10^{-6}\ \text{s}'
-            note: "Première borne respectée : la decharge est bien lente devant la porteuse."
+            note: "Première borne respectée : la décharge est bien lente devant la porteuse."
           - math: 'R_0C_0 = 1{,}5\times10^{-3}\ \text{s} \not\ll \frac{1}{f_s} = 2{,}0\times10^{-4}\ \text{s} \qquad (R_0C_0 > 1/f_s)'
-            note: "Seconde borne violée : la decharge est trop lente pour suivre l'enveloppe."
+            note: "Seconde borne violée : la décharge est trop lente pour suivre l'enveloppe."
           - math: '\boxed{R_0C_0 > \frac{1}{f_s} \implies \text{démodulation de mauvaise qualité} \implies \text{réponse\,: non}}'
             note: "La double inégalité du chapitre 5 n'est pas vérifiée sur sa borne haute ; la réponse est non."
 
@@ -911,13 +911,13 @@ entries:
           **Le piège de cette question.** Compter une distance entre un extremum de bord et l'extremum voisin sans vérifier qu'il s'agit bien de deux extrema de MÊME type consécutifs (ici deux minima) — l'énoncé précise lui-même que l'enveloppe fait deux périodes et un quart dans le cadre, donc un comptage naïf sur un intervalle mal choisi ne donne pas une période entière. Deuxième piège : confondre la double flèche de calibration (« $0{,}10$ » sur $2$ carreaux) avec une flèche de période — l'énoncé le précise explicitement, ce n'en est pas une, c'est un simple étalon de longueur.
         steps:
           - math: '2\ \text{carreaux} = 0{,}10\ \text{ms} \implies 1\ \text{carreau} = 0{,}05\ \text{ms}'
-            note: "Etalon de calibration de la figure 4 (double fleche horizontale, PAS une période)."
+            note: "Étalon de calibration de la figure 4 (double flèche horizontale, PAS une période)."
           - math: 'T = 1\ \text{carreau} = 0{,}05\ \text{ms} \implies F = \frac{1}{0{,}05\times10^{-3}}'
-            note: "Porteuse : une oscillation complete par carreau (13 crêtes sur 12 carreaux)."
+            note: "Porteuse : une oscillation complète par carreau (13 crêtes sur 12 carreaux)."
           - math: '\boxed{F = 2{,}0\times10^{4}\ \text{Hz} = 20\ \text{kHz}}'
             note: "Fréquence de la porteuse."
           - math: 'T_{env} = 12\times0{,}05\ \text{ms} = 0{,}60\ \text{ms} \implies f = \frac{1}{0{,}60\times10^{-3}}'
-            note: "Enveloppe : minima consecutifs distants de 12 carreaux (chapitre 4)."
+            note: "Enveloppe : minima consécutifs distants de 12 carreaux (chapitre 4)."
           - math: '\boxed{f \approx 1{,}7\times10^{3}\ \text{Hz} = 1{,}7\ \text{kHz}}'
             note: "Fréquence de l'onde sonore, bien dans le domaine audible."
       - id: q2
@@ -955,11 +955,11 @@ entries:
           - math: 'U_{max} = 10\times0{,}165 = 1{,}65\ \text{V} \qquad U_{min} = 0{,}33\ \text{V}'
             note: "Lecture des crêtes de porteuse aux extrema d'enveloppe (1 carreau = 0,165 V)."
           - math: 'A = \frac{U_{max}+U_{min}}{2} = \frac{1{,}65+0{,}33}{2}'
-            note: "Somme des extrema : elimine m (chapitre 4)."
+            note: "Somme des extrema : élimine m (chapitre 4)."
           - math: '\boxed{A \approx 1{,}0\ \text{V}}'
             note: "Amplitude A."
           - math: 'm = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{1{,}32}{1{,}98}'
-            note: "Rapport des extrema : elimine A (chapitre 4)."
+            note: "Rapport des extrema : élimine A (chapitre 4)."
           - math: '\boxed{m \approx 0{,}67 < 1}'
             note: "Taux de modulation."
           - math: '\boxed{m<1 \text{ et } F/f \approx 12 \gg 1 \implies \text{bonne modulation}}'
@@ -1166,9 +1166,9 @@ entries:
           - math: 'U_0+U_{1m}\cos(2\pi f t) = U_0\left[1+\frac{U_{1m}}{U_0}\cos(2\pi f t)\right]'
             note: "Mise en facteur de U0 (chapitre 3) : c'est ce geste qui fait apparaître A et m."
           - math: 'u_S(t) = \underbrace{k\,U_0\,U_{2m}}_{A}\left[1+\underbrace{\frac{U_{1m}}{U_0}}_{m}\cos(2\pi f t)\right]\cos(2\pi F t)'
-            note: "On reporte : la forme canonique demandee apparaît, avec A et m identifies."
+            note: "On reporte : la forme canonique demandée apparaît, avec A et m identifiés."
           - math: '\boxed{A = k\,U_0\,U_{2m} \qquad m = \frac{U_{1m}}{U_0}}'
-            note: "Réponse aux deux expressions demandees."
+            note: "Réponse aux deux expressions demandées."
       - id: q2
         stem: |-
           **2-2-** (0,5 pt) Après réglage des sensibilités de l'oscilloscope sur : 1 V/div et 0,5 ms/div, les élèves ont visualisé la tension de sortie $u_S(t)$ obtenue. La figure 5 représente les variations de cette tension.
@@ -1210,7 +1210,7 @@ entries:
           **Le piège de cette question.** Croire qu'il faut connaître les volts par division pour calculer $m$ : ce n'est pas le cas, puisque $m$ est un rapport de deux longueurs mesurées dans la MÊME unité — travailler directement en divisions, sans jamais les convertir en volts, donne exactement le même résultat. Convertir inutilement en volts n'est pas faux, mais fait perdre du temps sans rien gagner en précision.
         steps:
           - math: 'm = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{5{,}0-1{,}0}{5{,}0+1{,}0}'
-            note: "Rapport des extrema de l'enveloppe (chapitre 4) : elimine A, pas besoin de connaître les volts par division."
+            note: "Rapport des extrema de l'enveloppe (chapitre 4) : élimine A, pas besoin de connaître les volts par division."
           - math: '\boxed{m \approx 0{,}67 < 1}'
             note: "Taux de modulation."
           - math: '\boxed{m<1 \text{ et } F/f=20\geq10 \implies \text{bonne modulation}}'
@@ -1540,9 +1540,9 @@ entries:
           **Les deux pièges de cette question.** Le premier : **oublier de convertir les kilohertz**, et calculer avec $f = 160$. Le résultat sort alors $10^{6}$ fois trop grand — $2{,}1\times10^{3}\ \text{H}$, une bobine impossible. Le second : **oublier le carré sur $f$** ou le $4\pi^2$ ; on part de $f_0 = \dfrac{1}{2\pi\sqrt{L_1C_1}}$ et l'on élève **les deux membres au carré avant** d'isoler, ce qui fait apparaître $4\pi^2$ et $f^2$ ensemble. Aucune des deux fautes ne se voit sans contrôle d'ordre de grandeur.
         steps:
           - math: 'f = f_0 = \frac{1}{2\pi\sqrt{L_1 C_1}}'
-            note: "Condition d'accord : la fréquence propre du circuit bouchon égale la fréquence de l'onde a recevoir (chapitre 6)."
+            note: "Condition d'accord : la fréquence propre du circuit bouchon égale la fréquence de l'onde à recevoir (chapitre 6)."
           - math: '\boxed{L_1 = \frac{1}{4\pi^{2} f^{2} C_1}}'
-            note: "On élève les deux membres au carré AVANT d'isoler : c'est la que naissent le 4 pi carré et le f carré."
+            note: "On élève les deux membres au carré AVANT d'isoler : c'est là que naissent le 4 pi carré et le f carré."
           - math: 'L_1 = \frac{1}{4\pi^{2} \times \left(1{,}60\times10^{5}\right)^{2} \times 4{,}7\times10^{-10}} = \frac{1}{4{,}75\times10^{2}}'
             note: "Application numérique. La fréquence est convertie en hertz AVANT tout : 160 kHz = 1,60 x 10^5 Hz."
           - math: '\boxed{L_1 \approx 2{,}1\times10^{-3}\ \text{H} = 2{,}1\ \text{mH}}'
@@ -1651,6 +1651,6 @@ entries:
           - math: 'u_{GM} \;\longrightarrow\; \text{courbe (a)}'
             note: "Noeud G, après la diode et le filtre C2/R2 : l'enveloppe AVEC sa composante continue. Courbe entièrement au-dessus de l'axe, valeur moyenne environ +2 divisions."
           - math: 'u_{HM} \;\longrightarrow\; \text{courbe (c)}'
-            note: "Noeud H, après C3 et R3 : le signal modulant seul, centre sur zéro."
+            note: "Noeud H, après C3 et R3 : le signal modulant seul, centré sur zéro."
           - math: '\text{(a) et (c)\,: même amplitude } 0{,}97\ \text{div, même période } \approx 5{,}1\ \text{div, décalage } \approx 2\ \text{div}'
             note: "L'argument mesure qui verrouille l'association : (a) et (c) portent la MÊME sinusoïde, la seule différence étant la composante continue retirée par la partie 3."

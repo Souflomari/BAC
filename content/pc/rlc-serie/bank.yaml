@@ -197,9 +197,9 @@ entries:
           - math: 'i = \frac{dq}{dt} = C\frac{du_c}{dt}'
             note: "On exprime le courant directement en u_c (q = C u_c), plutôt qu'en q comme au chapitre 3."
           - math: 'u_L = L\frac{di}{dt} = LC\frac{d^2u_c}{dt^2}'
-            note: "Tension bobine (chapitre 3), avec i déjà exprime en u_c."
+            note: "Tension bobine (chapitre 3), avec i déjà exprimé en u_c."
           - math: '\boxed{\frac{d^2u_c}{dt^2} + \frac{1}{LC}\,u_c = 0}'
-            note: "Substitution dans la loi des mailles et division par LC : la forme demandee."
+            note: "Substitution dans la loi des mailles et division par LC : la forme demandée."
       - id: q2a
         stem: |-
           **(0,5 pt)** L'une des trois courbes (a), (b) ou (c) de la figure 3 représente, pour cette expérience, l'évolution de la tension $u_c(t)$.
@@ -225,11 +225,11 @@ entries:
           On inverse la formule du chapitre 3, $T_0 = 2\pi\sqrt{LC}$, pour isoler $L$. Il manque une donnée que cette partie ne fournit pas : la capacité $C$. Elle a été déterminée dans la Partie I du même sujet (charge du condensateur à travers $R$) : $C = 10\ \mu\text{F}$ — un pont entre les deux parties du même exercice, pas une donnée nouvelle à deviner.
         steps:
           - math: 'T_0 = 2\pi\sqrt{LC} \implies L = \frac{T_0^2}{4\pi^2 C}'
-            note: "On isole L (chapitre 3), avec T0 lu a la question précédente."
+            note: "On isole L (chapitre 3), avec T0 lu à la question précédente."
           - math: 'L = \frac{(20\times10^{-3})^2}{4\times10\times10\times10^{-6}} = \frac{4\times10^{-4}}{4\times10^{-4}}'
             note: "Application numérique : T0 = 20 ms, C = 10 microF (valeur venant de la Partie I, même sujet), pi^2 = 10."
           - math: '\boxed{L = 1\ \text{H}}'
-            note: "Valeur ronde, coherente avec l'ordre de grandeur d'une bobine de ce type de montage bac."
+            note: "Valeur ronde, cohérente avec l'ordre de grandeur d'une bobine de ce type de montage bac."
       - id: q4a
         stem: |-
           **(0,5 pt)** À l'aide de la courbe représentant l'évolution de la tension $u_c(t)$ pour cette expérience, trouver l'énergie totale $E_t$ du circuit.
@@ -247,11 +247,11 @@ entries:
           Le chapitre 2 donne la relation-clé : l'énergie totale est conservée dans le cas idéal, donc $E_{m1} = E_t - E_{c1}$, où $E_{c1}$ est l'énergie électrique restante à $t_1$. Pour la trouver, on a besoin de $u_c(t_1)$ : la courbe (b) est le cosinus $u_c(t) = U_0\cos\!\left(\frac{2\pi t}{T_0}\right)$ identifié aux questions précédentes ($\varphi = 0$ car départ à l'extremum). On l'évalue à $t_1 = 12\ \text{ms}$.
         steps:
           - math: 'u_c(t_1) = U_0\cos\!\left(\frac{2\pi t_1}{T_0}\right) = 10\cos\!\left(\frac{2\pi\times12}{20}\right)'
-            note: "Forme cosinus identifiee (chapitre 3), evaluee a t1 = 12 ms avec T0 = 20 ms."
+            note: "Forme cosinus identifiée (chapitre 3), évaluée à t1 = 12 ms avec T0 = 20 ms."
           - math: 'u_c(t_1) = 10\cos(216^\circ) \approx 10\times(-0{,}809) \approx -8{,}09\ \text{V}'
-            note: "L'angle 216 degrés depasse 180 : le cosinus est négatif, cohérent avec la courbe qui redescend a cet instant."
+            note: "L'angle 216 degrés dépasse 180 : le cosinus est négatif, cohérent avec la courbe qui redescend à cet instant."
           - math: 'E_{c1} = \frac{1}{2}C\,u_c(t_1)^2 = \frac{1}{2}\times10\times10^{-6}\times8{,}09^2 \approx 3{,}27\times10^{-4}\ \text{J}'
-            note: "Énergie électrique restant dans le condensateur a t1."
+            note: "Énergie électrique restant dans le condensateur à t1."
           - math: '\boxed{E_{m1} = E_t - E_{c1} \approx 5\times10^{-4} - 3{,}27\times10^{-4} \approx 1{,}7\times10^{-4}\ \text{J}}'
             note: "Conservation de l'énergie totale (chapitre 2) : ce qui n'est pas dans le condensateur est dans la bobine."
 
@@ -311,11 +311,11 @@ entries:
           Même méthode qu'au chapitre 8 — loi des mailles avec le générateur inséré — mais avec une différence structurelle : ce montage n'a pas de conducteur ohmique séparé, la seule résistance du circuit est celle de la bobine elle-même, $r$. On remplace donc le $R$ générique du chapitre 8 par $r$ dans le même schéma de substitution.
         steps:
           - math: 'u_C + u_{bobine} = u_G \qquad \text{avec} \qquad u_{bobine} = L\frac{d^2q}{dt^2} + r\frac{dq}{dt}'
-            note: "Loi des mailles avec générateur (chapitre 8) ; ici la bobine porte elle-même la seule résistance du circuit, r, il n'y a pas de R separe."
+            note: "Loi des mailles avec générateur (chapitre 8) ; ici la bobine porte elle-même la seule résistance du circuit, r, il n'y a pas de R séparé."
           - math: '\frac{q}{C} + L\frac{d^2q}{dt^2} + r\frac{dq}{dt} = k\frac{dq}{dt}'
             note: "Chaque tension remplacée par son expression en q, comme au chapitre 8."
           - math: '\boxed{L\frac{d^2q}{dt^2} + (r-k)\frac{dq}{dt} + \frac{q}{C} = 0}'
-            note: "Même structure qu'au chapitre 8, avec r a la place de R (seule résistance ici)."
+            note: "Même structure qu'au chapitre 8, avec r à la place de R (seule résistance ici)."
       - id: q2b
         stem: |-
           **(0,25 pt)** En ajustant le paramètre $k$ sur la valeur $k = 5$ (exprimée dans le système d'unités international), les oscillations deviennent sinusoïdales (figure 6). Déterminer la valeur de $r$.
@@ -327,7 +327,7 @@ entries:
           - math: 'r - k = 0 \implies r = k'
             note: "Condition d'entretien (chapitre 8), généralisée : ici r joue le rôle que R joue au chapitre 8."
           - math: '\boxed{r = 5\ \Omega}'
-            note: "Application numérique directe, k = 5 SI étant donne par l'énoncé."
+            note: "Application numérique directe, k = 5 SI étant donné par l'énoncé."
       - id: q2c
         stem: |-
           **(0,75 pt)** En exploitant la courbe de la figure 6, trouver la valeur de l'inductance $L$ de la bobine.
@@ -335,7 +335,7 @@ entries:
           Une fois l'entretien réalisé (question précédente), le circuit obéit à l'équation idéale du chapitre 3 — la période observée sur la figure 6 n'est plus une pseudo-période approchée, c'est exactement $T_0$. On la lit entre deux maxima consécutifs (chapitre 7) : le premier est à $t=0$, le suivant tombe au milieu entre les repères $2$ et $3$, à $t=2{,}5\ \text{ms}$. Donc $T_0=2{,}5\ \text{ms}$. Contrôle : le maximum d'après est à $5\ \text{ms}$, au bord droit du quadrillage, soit deux périodes. On inverse ensuite $T_0 = 2\pi\sqrt{LC}$ (chapitre 3) avec $C = 2{,}5\ \mu\text{F}$ donné. Ce sujet ne fournit pas l'indication « $\pi^2 = 10$ » utilisée ailleurs : on garde la valeur usuelle de $\pi^2$, comme dans les exemples numériques de la leçon elle-même.
         steps:
           - math: 'T_0 = 2{,}5 - 0 = 2{,}5\ \text{ms}'
-            note: "Deux maxima consecutifs sur la figure 6 (chapitre 7) ; sous entretien, c'est exactement T0, pas une pseudo-periode approchée."
+            note: "Deux maxima consécutifs sur la figure 6 (chapitre 7) ; sous entretien, c'est exactement T0, pas une pseudo-période approchée."
           - math: 'T_0 = 2\pi\sqrt{LC} \implies L = \frac{T_0^2}{4\pi^2 C}'
             note: "On isole L (chapitre 3)."
           - math: 'L = \frac{(2{,}5\times10^{-3})^2}{4\pi^2\times2{,}5\times10^{-6}} \approx \frac{6{,}25\times10^{-6}}{9{,}87\times10^{-5}}'
@@ -420,9 +420,9 @@ entries:
           - math: 'u_C + u_R + u_{bobine} = 0 \qquad \text{avec} \qquad u_{bobine} = L\frac{di}{dt} + r\,i'
             note: "Loi des mailles (chapitre 6), pas de générateur dans cette partie ; deux résistances ici, R externe et r (résistance propre de la bobine), alors que le chapitre 6 n'en compte qu'une."
           - math: 'u_c + Ri + ri + L\frac{di}{dt} = 0 \implies u_c + (R+r)i + L\frac{di}{dt} = 0'
-            note: "On regroupe les deux termes resistifs, R et r, qui jouent le même rôle dans la loi des mailles."
+            note: "On regroupe les deux termes résistifs, R et r, qui jouent le même rôle dans la loi des mailles."
           - math: 'i = C\frac{du_c}{dt} \implies u_c + (R+r)C\frac{du_c}{dt} + LC\frac{d^2u_c}{dt^2} = 0'
-            note: "On exprime i en u_c (même geste qu'au chapitre 3 et qu'a la question 1 du sujet 2019)."
+            note: "On exprime i en u_c (même geste qu'au chapitre 3 et qu'à la question 1 du sujet 2019)."
           - math: '\boxed{\frac{d^2u_c}{dt^2} + \frac{R+r}{L}\frac{du_c}{dt} + \frac{1}{LC}\,u_c = 0}'
             note: "Division par LC ; forme standard du cas amorti (chapitre 6), R+r jouant le rôle de la résistance totale."
       - id: q1c
@@ -432,11 +432,11 @@ entries:
           L'énoncé donne ici l'approximation du chapitre 7 ($T \approx T_0$ pour un amortissement faible) comme une égalité à utiliser directement : $T_0 = T = 10\ \text{ms}$, lu sur la figure 4 par la méthode du chapitre 7 (extrema exactement espacés de $10\ \text{ms}$). On inverse ensuite $T_0 = 2\pi\sqrt{LC}$ (chapitre 3) pour isoler $C$, avec $L = 1\ \text{H}$ — une valeur établie en Partie I (réponse du dipôle RL), pas une donnée de cette partie-ci.
         steps:
           - math: 'T_0 = T = 10\ \text{ms}'
-            note: "Pseudo-periode lue sur la figure 4 (chapitre 7), prise égale a T0 par hypothèse de l'énoncé."
+            note: "Pseudo-période lue sur la figure 4 (chapitre 7), prise égale à T0 par hypothèse de l'énoncé."
           - math: 'T_0 = 2\pi\sqrt{LC} \implies C = \frac{T_0^2}{4\pi^2 L}'
             note: "On isole C (chapitre 3)."
           - math: 'C = \frac{(10\times10^{-3})^2}{4\times10\times1} = \frac{10^{-4}}{40}'
-            note: "Application numérique, avec L = 1 H (établi en Partie I) et pi^2 = 10 donne par l'énoncé."
+            note: "Application numérique, avec L = 1 H (établi en Partie I) et pi^2 = 10 donné par l'énoncé."
           - math: '\boxed{C = 2{,}5\ \mu\text{F}}'
             note: "Valeur ronde, cohérente avec les autres sujets."
       - id: q2a
@@ -456,11 +456,11 @@ entries:
           Le chapitre 8 donne la condition d'entretien pour une seule résistance ($k=R$). Ici, comme à la question 1b, deux résistances dissipent en série — $R$ et $r$ — donc la condition se généralise : le coefficient d'amortissement de la loi des mailles avec générateur est $(R+r-k)$, et l'entretien l'annule, soit $k_0 = R+r$. $R=90\ \Omega$ est donné dans cette partie ; $r=10\ \Omega$ vient de la Partie I (étude du dipôle RL).
         steps:
           - math: 'u_C + u_R + u_{bobine} = u_G \implies L\frac{d^2q}{dt^2} + (R+r-k)\frac{dq}{dt} + \frac{q}{C} = 0'
-            note: "Même substitution qu'au chapitre 8, avec R remplace par R+r (les deux résistances s'additionnent dans la loi des mailles, comme a la question 1b)."
+            note: "Même substitution qu'au chapitre 8, avec R remplacé par R+r (les deux résistances s'additionnent dans la loi des mailles, comme à la question 1b)."
           - math: 'k_0 = R + r = 90 + 10'
             note: "Entretien (chapitre 8) : on annule le coefficient (R+r-k) ; r = 10 ohms établi en Partie I (étude du dipôle RL)."
           - math: '\boxed{k_0 = 100\ \text{(unités SI)}}'
-            note: "k0 est homogène a une résistance (u_G = k.i), donc s'exprime en ohms."
+            note: "k0 est homogène à une résistance (u_G = k.i), donc s'exprime en ohms."
       - id: q2b
         stem: |-
           **(0,75 pt)** Sachant que l'expression de l'intensité $i(t)$ dans le circuit s'écrit ainsi : $i(t) = I_m\cos\!\left(\dfrac{2\pi}{T_0}\, t + \varphi\right)$, déterminer les valeurs de $I_m$, $T_0$ et $\varphi$.
@@ -470,9 +470,9 @@ entries:
           - math: 'I_m = 8{,}0\ \text{mA} = 8{,}0\times10^{-3}\ \text{A}'
             note: "Lecture directe de l'amplitude sur la figure 6 (courbe entre +8 et -8 mA)."
           - math: 'T_0 = 10\ \text{ms}'
-            note: "Écart entre deux extrema consecutifs (chapitre 7) ; identique a la pseudo-periode mesurée sur la figure 4, comme l'énoncé le suggere."
+            note: "Écart entre deux extrema consécutifs (chapitre 7) ; identique à la pseudo-période mesurée sur la figure 4, comme l'énoncé le suggère."
           - math: 'i(0) = I_m\cos\varphi = 0 \quad \text{et} \quad \left.\frac{di}{dt}\right|_{t=0} < 0'
-            note: "La courbe part de zéro en décroissant a t=0 (figure 6)."
+            note: "La courbe part de zéro en décroissant à t=0 (figure 6)."
           - math: '\boxed{\varphi = \frac{\pi}{2}}'
             note: "Seul phi = pi/2 donne à la fois cos(phi)=0 et une pente négative à l'origine (phi = -pi/2 donnerait une pente positive)."
       - id: q2c
@@ -482,7 +482,7 @@ entries:
           Comme au sujet 2019 (question 4a), le régime est maintenant équivalent au cas idéal (chapitre 2) : l'énergie totale est conservée et se calcule au moment le plus simple, ici le maximum du courant ($u_C = 0$, toute l'énergie est magnétique).
         steps:
           - math: 'E_t = \frac{1}{2}L\,I_m^2 = \frac{1}{2}\times1\times(8{,}0\times10^{-3})^2'
-            note: "Au maximum du courant, toute l'énergie est dans la bobine (chapitre 2) ; en régime entretenu l'énergie totale est constante, ce calcul vaut a tout instant."
+            note: "Au maximum du courant, toute l'énergie est dans la bobine (chapitre 2) ; en régime entretenu l'énergie totale est constante, ce calcul vaut à tout instant."
           - math: '\boxed{E_t \approx 3{,}2\times10^{-5}\ \text{J}}'
             note: "Application numérique."
       - id: q2d
@@ -492,11 +492,11 @@ entries:
           Même geste qu'au sujet 2019 (question 4b) : conservation de l'énergie totale (chapitre 2), $E_{e1} = E_t - E_m(t_1)$. On calcule d'abord $E_m(t_1)$ à partir de $i(t_1)$, évalué avec l'expression identifiée à la question précédente.
         steps:
           - math: 'i(t_1) = I_m\cos\!\left(\frac{2\pi}{T_0}t_1+\varphi\right) = 8{,}0\times10^{-3}\cos\!\left(\frac{2\pi}{10}\times16+\frac{\pi}{2}\right)'
-            note: "On evalue i(t) a t1 = 16 ms avec les valeurs de la question précédente."
+            note: "On évalue i(t) à t1 = 16 ms avec les valeurs de la question précédente."
           - math: 'i(t_1) \approx 8{,}0\times10^{-3}\times0{,}588 \approx 4{,}7\times10^{-3}\ \text{A}'
             note: "L'angle vaut 3,7 pi radians, soit 306 degrés après réduction modulo 2 pi ; cosinus environ 0,588."
           - math: 'E_m(t_1) = \frac{1}{2}L\,i(t_1)^2 = \frac{1}{2}\times1\times(4{,}7\times10^{-3})^2 \approx 1{,}1\times10^{-5}\ \text{J}'
-            note: "Énergie magnetique a cet instant."
+            note: "Énergie magnétique à cet instant."
           - math: '\boxed{E_{e1} = E_t - E_m(t_1) \approx 3{,}2\times10^{-5} - 1{,}1\times10^{-5} \approx 2{,}1\times10^{-5}\ \text{J}}'
             note: "Conservation de l'énergie totale (chapitre 2) : ce qui n'est pas dans la bobine est dans le condensateur."
 
@@ -589,7 +589,7 @@ entries:
           - math: 'u_L + u_C = 0'
             note: "Loi des mailles, cas idéal comme au chapitre 3 ; figure 3 confirme l'absence de tout conducteur ohmique dans la boucle."
           - math: 'u_C = \frac{q}{C} \qquad u_L = L\frac{di}{dt} = L\frac{d^2q}{dt^2}'
-            note: "Définitions du chapitre 2 et du chapitre 3, avec i = dq/dt substitue dans u_L."
+            note: "Définitions du chapitre 2 et du chapitre 3, avec i = dq/dt substitué dans u_L."
           - math: '\boxed{L\frac{d^2q}{dt^2} + \frac{q}{C} = 0}'
             note: "Substitution dans la loi des mailles et regroupement : forme standard du cas idéal (chapitre 3)."
       - id: q3
@@ -599,11 +599,11 @@ entries:
           Même démarche que la vérification du cosinus, au chapitre 3 : on injecte la forme cosinus proposée par l'énoncé — ici sans déphasage, cohérent avec la courbe de la figure 4 qui part bien de son maximum à $t=0$ — dans l'équation établie à la question précédente, et on identifie ce qui doit être vrai pour que ce cosinus soit solution.
         steps:
           - math: 'q(t) = Q_m\cos\!\left(\frac{2\pi}{T_0}\,t\right) \implies \frac{d^2q}{dt^2} = -\frac{4\pi^2}{T_0^2}\,q'
-            note: "Dérivée seconde du cosinus propose par l'énoncé (même geste qu'au chapitre 3, la vérification du cosinus)."
+            note: "Dérivée seconde du cosinus proposé par l'énoncé (même geste qu'au chapitre 3, la vérification du cosinus)."
           - math: '-\frac{4\pi^2 L}{T_0^2}\,q + \frac{q}{C} = 0 \implies \frac{4\pi^2 L}{T_0^2} = \frac{1}{C}'
             note: "Substitution dans l'équation de la question précédente ; q se simplifie, il n'est jamais nul en permanence."
           - math: '\boxed{T_0 = 2\pi\sqrt{LC}}'
-            note: "On isole T0 : même expression qu'au chapitre 3, retrouvee ici par la même méthode de substitution."
+            note: "On isole T0 : même expression qu'au chapitre 3, retrouvée ici par la même méthode de substitution."
       - id: q4
         stem: |-
           **(0,25 pt)** Déterminer graphiquement la valeur de $T_0$.
@@ -620,9 +620,9 @@ entries:
           - math: 'T_0 = 2\pi\sqrt{LC} \implies L = \frac{T_0^2}{4\pi^2 C}'
             note: "On isole L (même inversion qu'au sujet 2019, question 3)."
           - math: 'L = \frac{(21\times10^{-3})^2}{4\times10\times12\times10^{-6}} = \frac{441\times10^{-6}}{480\times10^{-6}}'
-            note: "Application numérique : T0 = 21 ms (question précédente), C = 12 microF (valeur venant de la Partie I, même sujet), pi^2 = 10 donne par l'énoncé."
+            note: "Application numérique : T0 = 21 ms (question précédente), C = 12 microF (valeur venant de la Partie I, même sujet), pi^2 = 10 donné par l'énoncé."
           - math: '\boxed{L \approx 0{,}92\ \text{H}}'
-            note: "Valeur coherente avec l'ordre de grandeur d'une bobine de ce type de montage bac ; c'est cette valeur, et non 1,63 H, que donnerait a tort l'ancienne lecture T0 = 28 ms."
+            note: "Valeur cohérente avec l'ordre de grandeur d'une bobine de ce type de montage bac ; c'est cette valeur, et non 1,63 H, que donnerait à tort l'ancienne lecture T0 = 28 ms."
 
   # ── bk-2021-r-x4c — 2021 R, Exercice 4 (Partie III) : RLC amorti, pseudoperiode et bilan d'energie ──
   - id: bk-2021-r-x4c
@@ -837,11 +837,11 @@ entries:
           - math: 'u_C + u_L = 0'
             note: "Loi des mailles, cas idéal (chapitre 3) : ici c'est la résistance propre de la bobine qu'on néglige, il n'y a pas de conducteur ohmique séparé dans ce montage."
           - math: 'i = \frac{dq}{dt} = C\frac{du_C}{dt}'
-            note: "Courant exprime directement en u_C (q = C u_C), même geste qu'a la question 1 du sujet 2019."
+            note: "Courant exprimé directement en u_C (q = C u_C), même geste qu'à la question 1 du sujet 2019."
           - math: 'u_L = L\frac{di}{dt} = LC\frac{d^2u_C}{dt^2}'
-            note: "Tension bobine (chapitre 3), avec i déjà exprime en u_C."
+            note: "Tension bobine (chapitre 3), avec i déjà exprimé en u_C."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{1}{LC}\,u_C = 0}'
-            note: "Substitution dans la loi des mailles et division par LC : la forme demandee."
+            note: "Substitution dans la loi des mailles et division par LC : la forme demandée."
       - id: q2
         stem: |-
           **(0,5 pt)** Choisir, parmi les courbes $(C_1)$, $(C_2)$ et $(C_3)$ de la figure 3, la courbe qui représente l'évolution de la tension $u_C(t)$. Justifier votre réponse.
@@ -858,7 +858,7 @@ entries:
           Même démarche que la vérification du cosinus, au chapitre 3, et que la question 3 du sujet 2021 : on injecte la forme cosinus proposée par l'énoncé dans l'équation établie à la question 1, et on identifie ce qui doit être vrai pour que ce cosinus soit solution.
         steps:
           - math: 'u_C(t) = U_0\cos\!\left(\frac{2\pi}{T_0}t\right) \implies \frac{d^2u_C}{dt^2} = -\frac{4\pi^2}{T_0^2}\,u_C'
-            note: "Dérivée seconde du cosinus propose par l'énoncé (même geste qu'au chapitre 3)."
+            note: "Dérivée seconde du cosinus proposé par l'énoncé (même geste qu'au chapitre 3)."
           - math: '-\frac{4\pi^2}{T_0^2}\,u_C + \frac{1}{LC}u_C = 0 \implies \frac{4\pi^2}{T_0^2} = \frac{1}{LC}'
             note: "Substitution dans l'équation de la question 1 ; u_C se simplifie, il n'est jamais nul en permanence."
           - math: '\boxed{T_0 = 2\pi\sqrt{LC}}'
@@ -870,13 +870,13 @@ entries:
           On inverse la formule de la question précédente pour isoler $L$. Il manque la valeur numérique de $T_0$ : on la lit sur la courbe $(C_1)$ identifiée à la question 2 (méthode du chapitre 7, deux maxima consécutifs) — le premier maximum est à $t = 0$ (départ, condensateur chargé au maximum), le suivant vers $t \approx 10\ \text{ms}$, d'où $T_0 \approx 10\ \text{ms}$. $C = 50\ \mu\text{F}$ est donné directement dans l'énoncé de cette section, pas besoin de pontage cross-notion ici (à la différence des sujets 2019/2020/2021 ci-dessus).
         steps:
           - math: 'T_0 \approx 10\ \text{ms}'
-            note: "Lu sur (C1) (chapitre 7) : deux maxima consecutifs, le premier a t=0."
+            note: "Lu sur (C1) (chapitre 7) : deux maxima consécutifs, le premier à t=0."
           - math: 'T_0 = 2\pi\sqrt{LC} \implies L = \frac{T_0^2}{4\pi^2 C}'
             note: "On isole L (question précédente)."
           - math: 'L = \frac{(10\times10^{-3})^2}{4\times10\times50\times10^{-6}} = \frac{10^{-4}}{2\times10^{-3}}'
-            note: "Application numérique : T0 = 10 ms (lecture graphique), C = 50 microF (donne dans cette section), pi^2 = 10 donne par l'énoncé."
+            note: "Application numérique : T0 = 10 ms (lecture graphique), C = 50 microF (donné dans cette section), pi^2 = 10 donné par l'énoncé."
           - math: '\boxed{L = 0{,}05\ \text{H}}'
-            note: "Valeur ronde ; confirme retroactivement que la lecture T0 = 10 ms était la bonne (elle redonne exactement la période mesurée sur C1)."
+            note: "Valeur ronde ; confirme rétroactivement que la lecture T0 = 10 ms était la bonne (elle redonne exactement la période mesurée sur C1)."
       - id: q5
         stem: |-
           **2.2. Deuxième cas :**
@@ -890,7 +890,7 @@ entries:
           C'est directement la formule du chapitre 2 : l'énergie totale, à un instant donné, est la somme de ce qui est stocké dans le condensateur et de ce qui est stocké dans la bobine — quel que soit le régime. Ce qui change dans ce deuxième cas, ce n'est pas la formule (toujours vraie instant par instant), c'est que cette somme n'est **plus constante** au fil du temps : la résistance $r$, non négligeable ici, la fait décroître (chapitre 4).
         steps:
           - math: '\boxed{E_t = \frac{1}{2}C\,u_C(t)^2 + \frac{1}{2}L\,i(t)^2}'
-            note: "Somme des deux énergies stockees à l'instant t (chapitre 2), valable dans les deux cas ; seule la constance de cette somme diffère entre le cas idéal et le cas amorti."
+            note: "Somme des deux énergies stockées à l'instant t (chapitre 2), valable dans les deux cas ; seule la constance de cette somme diffère entre le cas idéal et le cas amorti."
       - id: q6
         stem: |-
           **(0,75 pt)** En exploitant les courbes de la figure 4, trouver l'énergie $\Delta E$ dissipée dans le circuit entre les instants $t_0 = 0$ et $t_1 = 9\ \text{ms}$.
@@ -900,13 +900,13 @@ entries:
           Pour $t_1 = 9\ \text{ms}$, la même méthode : lire $u_C(9\ \text{ms})$ et $i(9\ \text{ms})$ sur les deux courbes de la figure 4. $t = 9\ \text{ms}$ est à $3$ carreaux fins après le repère $7{,}5$ : la tension remonte vers son maximum $+7\ \text{V}$ (atteint à $10\ \text{ms}$) et se lit $u_C(9) \approx 6\ \text{V}$ ; le courant redescend de son maximum $+250\ \text{mA}$ (à $7{,}5\ \text{ms}$) vers son zéro de $10\ \text{ms}$ et se lit $i(9) \approx 150\ \text{mA}$. (Lectures graphiques au demi-carreau près.)
         steps:
           - math: 'E_t(t_0=0) = \frac{1}{2}\times50\times10^{-6}\times12^2 + 0'
-            note: "A t0=0 : i=0 (courbe de gauche) et u_C=12V (courbe de droite, même palier qu'a la question 2)."
+            note: "À t0=0 : i=0 (courbe de gauche) et u_C=12V (courbe de droite, même palier qu'à la question 2)."
           - math: 'E_t(0) = 3{,}6\times10^{-3}\ \text{J}'
-            note: "Toute l'énergie initiale est électrique, le courant étant nul a cet instant."
+            note: "Toute l'énergie initiale est électrique, le courant étant nul à cet instant."
           - math: 'E_t(9\ \text{ms}) = \frac{1}{2}\times50\times10^{-6}\times6^2 + \frac{1}{2}\times5\times10^{-2}\times(0{,}15)^2 \approx 1{,}5\times10^{-3}\ \text{J}'
             note: "Lectures graphiques : u_C(9 ms) = 6 V environ et i(9 ms) = 150 mA environ (au demi-carreau près)."
           - math: '\boxed{\Delta E = E_t(0) - E_t(9\ \text{ms}) \approx 2{,}1\times10^{-3}\ \text{J}}'
-            note: "Énergie dissipée par effet Joule dans r entre les deux instants ; tolerance de lecture graphique, ordre de grandeur 2 mJ."
+            note: "Énergie dissipée par effet Joule dans r entre les deux instants ; tolérance de lecture graphique, ordre de grandeur 2 mJ."
 
   # ── bk-2022-r-x3b — 2022 R, Exercice 3 (section 2) : equation amortie sans R
   #    separe, C par la pseudoperiode ──
@@ -1049,11 +1049,11 @@ entries:
           **Le piège de cette question.** Écrire l'équation SANS terme d'amortissement, en croyant que « pas de $R$ dans l'énoncé » veut dire « pas de résistance du tout » — et retomber ainsi, à tort, sur l'équation idéale du chapitre 3. La figure 5 dément cette lecture sans ambiguïté : les amplitudes successives ($2{,}45$ puis $2{,}0$ puis $1{,}47\ \text{mC}$…) décroissent nettement, la signature même du régime pseudo-périodique (chapitre 5) — et un régime amorti exige un terme dissipatif dans l'équation, ici porté par $r$.
         steps:
           - math: 'u_C + u_{bobine} = 0 \qquad \text{avec} \qquad u_C = \frac{q}{C}, \quad u_{bobine} = L\frac{d^2q}{dt^2} + r\frac{dq}{dt}'
-            note: "Loi des mailles (chapitre 6) ; pas de conducteur ohmique separe dans ce montage, seule r (résistance propre de la bobine, section 1) dissipe."
+            note: "Loi des mailles (chapitre 6) ; pas de conducteur ohmique séparé dans ce montage, seule r (résistance propre de la bobine, section 1) dissipe."
           - math: '\frac{q}{C} + L\frac{d^2q}{dt^2} + r\frac{dq}{dt} = 0'
             note: "Substitution directe dans la loi des mailles."
           - math: '\boxed{L\frac{d^2q}{dt^2} + r\frac{dq}{dt} + \frac{q}{C} = 0}'
-            note: "Forme standard du cas amorti (chapitre 6), avec r a la place de R."
+            note: "Forme standard du cas amorti (chapitre 6), avec r à la place de R."
       - id: q2
         stem: |-
           **2.2.** (0,75 pt) Sachant que la pseudopériode est approximativement égale à la période propre $T_0$ des oscillations, déterminer la capacité $C$ du condensateur. (On prend $\pi^2 = 10$).
@@ -1085,15 +1085,15 @@ entries:
           **Le piège de cette question.** Utiliser $r=10\ \Omega$ (établi à la section précédente) dans ce calcul. Il n'a AUCUN rôle ici : $T_0=2\pi\sqrt{LC}$ ne dépend que de $L$ et $C$ (chapitre 3 — « R n'apparaît nulle part » dans la période propre, et $r$ y joue exactement le même rôle que $R$). Le faire intervenir ne fait que compliquer un calcul qui n'en a pas besoin. Deuxième piège, plus classique : mélanger $\pi^2=10$ et la vraie valeur $\pi^2\approx9{,}87$ dans le même calcul — l'énoncé impose $\pi^2=10$ pour TOUT le calcul, pas seulement pour une étape.
         steps:
           - math: 'T = t_2 - t_1 = 0{,}196 - 0{,}100 = 0{,}096\ \text{s} \approx 0{,}10\ \text{s}'
-            note: "Pseudoperiode lue entre deux maxima consecutifs (chapitre 7) ; confirmée par deux lectures indépendantes entre minima (0,098 s chacune)."
+            note: "Pseudopériode lue entre deux maxima consécutifs (chapitre 7) ; confirmée par deux lectures indépendantes entre minima (0,098 s chacune)."
           - math: 'T_0 \approx T \approx 0{,}10\ \text{s}'
             note: "Approximation imposée par l'énoncé (chapitre 7)."
           - math: 'T_0 = 2\pi\sqrt{LC} \implies C = \frac{T_0^2}{4\pi^2 L}'
             note: "On isole C (chapitre 3)."
           - math: 'C = \frac{(0{,}10)^2}{4\times10\times1} = \frac{0{,}01}{40}'
-            note: "Application numérique : T0 = 0,10 s, L = 1 H (donne dans cette section), pi^2 = 10 (impose par l'énoncé)."
+            note: "Application numérique : T0 = 0,10 s, L = 1 H (donné dans cette section), pi^2 = 10 (imposé par l'énoncé)."
           - math: '\boxed{C = 2{,}5\times10^{-4}\ \text{F} = 250\ \mu\text{F}}'
-            note: "Valeur ronde, coherente avec le controle T0 recalcule."
+            note: "Valeur ronde, cohérente avec le contrôle T0 recalculé."
 
   # ── bk-2023-n-x3 — 2023 N, Exercice 3 §2 : circuit LC ideal, repere d'echelle en coin ──
   - id: bk-2023-n-x3
@@ -1155,9 +1155,9 @@ entries:
           - math: 'u_C + u_L = 0'
             note: "Loi des mailles, cas idéal (chapitre 3) : aucun conducteur ohmique dans la boucle (figure 3)."
           - math: 'i = C\frac{du_C}{dt} \qquad u_L = L\frac{di}{dt} = LC\frac{d^2u_C}{dt^2}'
-            note: "Même substitution qu'a la question 1 du sujet 2022."
+            note: "Même substitution qu'à la question 1 du sujet 2022."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{1}{LC}\,u_C = 0}'
-            note: "Forme standard du cas ideal (chapitre 3)."
+            note: "Forme standard du cas idéal (chapitre 3)."
       - id: q2
         stem: |-
           La courbe de la figure 4 représente les variations de la tension $u_C(t)$ en fonction du temps.
@@ -1169,11 +1169,11 @@ entries:
           Piège à éviter en premier : le repère porté sur la figure — un coin en L, deux flèches à une seule pointe chacune — n'est PAS une mesure de période. Chaque flèche du coin couvre exactement **une division** (« $5\text{V}$ » verticalement, « $0{,}5\ \text{ms}$ » horizontalement) : c'est un étalonnage des deux axes, pas un repère de temps caractéristique de la courbe. Une fois l'échelle posée (1 division $= 0{,}5\ \text{ms}$), on applique la méthode du chapitre 7 : deux maxima consécutifs, à $t=0$ et $t=2{,}0\ \text{ms}$ (4 divisions), donnent $T_0 = 2{,}0\ \text{ms}$. On inverse ensuite $T_0 = 2\pi\sqrt{LC}$ (chapitre 3) pour isoler $C$, avec $L = 1\ \text{H}$ établi au §1 du même sujet (dipôle RL) — un pont entre les deux parties du même exercice, pas une donnée nouvelle à deviner.
         steps:
           - math: 'T_0 = 2{,}0\ \text{ms}'
-            note: "Lu entre deux maxima consecutifs (chapitre 7), avec l'échelle du coin en L : 4 divisions x 0,5 ms."
+            note: "Lu entre deux maxima consécutifs (chapitre 7), avec l'échelle du coin en L : 4 divisions x 0,5 ms."
           - math: 'T_0 = 2\pi\sqrt{LC} \implies C = \frac{T_0^2}{4\pi^2 L}'
             note: "On isole C (chapitre 3)."
           - math: 'C = \frac{(2\times10^{-3})^2}{4\times10\times1} = \frac{4\times10^{-6}}{40}'
-            note: "Application numérique : T0 = 2,0 ms, L = 1 H (établi au paragraphe 1), pi^2 = 10 donne par l'énoncé."
+            note: "Application numérique : T0 = 2,0 ms, L = 1 H (établi au paragraphe 1), pi^2 = 10 donné par l'énoncé."
           - math: '\boxed{C = 0{,}1\ \mu\text{F}}'
             note: "Valeur ronde, cohérente avec les autres sujets."
       - id: q3
@@ -1183,15 +1183,15 @@ entries:
           Même geste qu'à la question 4b du sujet 2019 : circuit idéal (chapitre 2), énergie totale conservée, $E_m = E_t - E_C(t)$. On évalue d'abord $u_C(1{,}8\ \text{ms})$ avec la forme cosinus identifiée par la courbe ($u_C(0) = +U_0$, donc phase nulle), en utilisant $T_0 = 2{,}0\ \text{ms}$ et $U_0 = 10\ \text{V}$ (amplitude lue à la question précédente).
         steps:
           - math: 'E_t = \frac{1}{2}C\,U_0^2 = \frac{1}{2}\times0{,}1\times10^{-6}\times10^2'
-            note: "Énergie totale, conservée dans le cas idéal (chapitre 2) ; calculée au maximum de u_C, ou tout est électrique."
+            note: "Énergie totale, conservée dans le cas idéal (chapitre 2) ; calculée au maximum de u_C, où tout est électrique."
           - math: '\boxed{E_t = 5\times10^{-6}\ \text{J}}'
             note: "Application numérique."
           - math: 'u_C(1{,}8) = U_0\cos\!\left(\frac{2\pi\times1{,}8}{2{,}0}\right) = 10\cos(1{,}8\pi)'
-            note: "Forme cosinus identifiee (chapitre 3), evaluee a t = 1,8 ms avec T0 = 2,0 ms."
+            note: "Forme cosinus identifiée (chapitre 3), évaluée à t = 1,8 ms avec T0 = 2,0 ms."
           - math: 'u_C(1{,}8) = 10\cos(324^\circ) \approx 10\times0{,}809 \approx 8{,}09\ \text{V}'
-            note: "1,8 ms correspond a 0,9 période, soit 324 degrés ; le cosinus reste positif juste avant de refermer le cycle."
+            note: "1,8 ms correspond à 0,9 période, soit 324 degrés ; le cosinus reste positif juste avant de refermer le cycle."
           - math: 'E_C(1{,}8) = \frac{1}{2}C\,u_C(1{,}8)^2 = \frac{1}{2}\times0{,}1\times10^{-6}\times8{,}09^2 \approx 3{,}27\times10^{-6}\ \text{J}'
-            note: "Énergie électrique restant dans le condensateur a cet instant."
+            note: "Énergie électrique restant dans le condensateur à cet instant."
           - math: '\boxed{E_m \approx 5\times10^{-6} - 3{,}27\times10^{-6} \approx 1{,}7\times10^{-6}\ \text{J}}'
             note: "Conservation de l'énergie totale (chapitre 2) : ce qui n'est pas dans le condensateur est dans la bobine."
 
@@ -1493,9 +1493,9 @@ entries:
           Même méthode qu'à la question 1b du sujet 2020 (chapitre 6, généralisé) : deux résistances en série, le conducteur ohmique $R_0$ (l'énoncé fixe $R=R_0$ pour cette courbe) et la résistance propre $r$ de la bobine, qu'on additionne au même endroit de la loi des mailles puisqu'elles jouent le même rôle physique.
         steps:
           - math: 'u_C + u_R + u_{bobine} = 0 \qquad \text{avec} \qquad u_{bobine} = L\frac{di}{dt} + r\,i'
-            note: "Loi des mailles (chapitre 6) ; deux résistances ici, $R_0$ (le conducteur ohmique ajustable) et $r$ (résistance propre de la bobine), comme a la question 1b du sujet 2020."
+            note: "Loi des mailles (chapitre 6) ; deux résistances ici, $R_0$ (le conducteur ohmique ajustable) et $r$ (résistance propre de la bobine), comme à la question 1b du sujet 2020."
           - math: 'u_C + (R_0+r)\,i + L\frac{di}{dt} = 0'
-            note: "On regroupe les deux termes resistifs."
+            note: "On regroupe les deux termes résistifs."
           - math: 'i = C\frac{du_C}{dt} \implies u_C + (R_0+r)C\frac{du_C}{dt} + LC\frac{d^2u_C}{dt^2} = 0'
             note: "On exprime i en u_C (chapitre 3)."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{R_0+r}{L}\frac{du_C}{dt} + \frac{1}{LC}\,u_C = 0}'
@@ -1785,19 +1785,19 @@ entries:
           **Le piège nommé de cette question.** Traiter $t_1$ comme un extremum et ne garder que le terme électrique. Le raccourci donne ici un résultat presque juste — $1{,}14\ \mu\text{J}$ au lieu de $1{,}137$ — précisément parce que le terme magnétique est minuscule ; mais c'est un coup de chance, pas une méthode, et sur une figure où le courant est important au même instant il coûterait toute la question. Le second piège, plus cher : oublier que la figure 4 est graduée en **millivolts**. Prendre $5{,}1\ \text{V}$ au lieu de $5{,}1\ \text{mV}$ multiplie le terme magnétique par $10^6$ et rend $E_t(t_1)$ plus grand que $E_t(0)$ — un circuit libre qui gagne de l'énergie, ce qui devrait déclencher l'alarme immédiatement.
         steps:
           - math: 'E_t = \frac{1}{2}C\,u_C^2(t) + \frac{1}{2}L\left(\frac{u_R(t)}{R}\right)^2'
-            note: "Expression établie en 2-2 : les deux reserves, écrites avec les deux tensions que les figures donnent."
+            note: "Expression établie en 2-2 : les deux réserves, écrites avec les deux tensions que les figures donnent."
           - math: 'E_t(0) = \frac{1}{2}\times1{,}0\times10^{-7}\times(5{,}0)^2 = 1{,}25\times10^{-6}\ \text{J}'
-            note: "A t=0 le courant est nul (question 2-1-1), donc terme magnétique nul : énergie purement électrique."
+            note: "À t=0 le courant est nul (question 2-1-1), donc terme magnétique nul : énergie purement électrique."
           - math: 'i(t_1) = \frac{u_R(t_1)}{R} = \frac{5{,}1\times10^{-3}}{50} = 1{,}02\times10^{-4}\ \text{A}'
-            note: "Figure 4 graduee en MILLIVOLTS : 5,1 mV, pas 5,1 V. Conversion obligatoire avant tout calcul."
+            note: "Figure 4 graduée en MILLIVOLTS : 5,1 mV, pas 5,1 V. Conversion obligatoire avant tout calcul."
           - math: 'E_t(t_1) = \frac{1}{2}\times1{,}0\times10^{-7}\times(1{,}5)^2 + \frac{1}{2}\times2{,}0\times10^{-2}\times(1{,}02\times10^{-4})^2'
-            note: "t1 tombe sur le flanc montant de u_C (3,30 div), pas sur un extremum : les DEUX termes sont a poser."
+            note: "t1 tombe sur le flanc montant de u_C (3,30 div), pas sur un extremum : les DEUX termes sont à poser."
           - math: 'E_t(t_1) = 1{,}125\times10^{-7} + 1{,}04\times10^{-10} = 1{,}126\times10^{-7}\ \text{J}'
-            note: "Le terme magnétique pèse 0,09 % du total : négligeable, mais on ne le sait qu'après l'avoir calcule."
+            note: "Le terme magnétique pèse 0,09 % du total : négligeable, mais on ne le sait qu'après l'avoir calculé."
           - math: 'E_j = |\Delta E_t| = 1{,}250\times10^{-6} - 0{,}1126\times10^{-6} = 1{,}137\times10^{-6}\ \text{J}'
-            note: "Régime libre : rien n'entre, donc tout ce qui quitte les reserves est parti en chaleur dans R et r."
+            note: "Régime libre : rien n'entre, donc tout ce qui quitte les réserves est parti en chaleur dans R et r."
           - math: '\boxed{E_j \approx 1{,}1\ \mu\text{J}}'
-            note: "Arrondi a la précision réelle de lecture : +/-0,1 V sur u_C(t1) deplace le résultat de +/-0,015 microJ."
+            note: "Arrondi à la précision réelle de lecture : +/-0,1 V sur u_C(t1) déplace le résultat de +/-0,015 microJ."
 
   # ── bk-2025-n-x3 — 2025 N, Exercice 3 (Partie 2) : decharge C-RL, piege etalon-de-temps ──
   - id: bk-2025-n-x3
@@ -1872,7 +1872,7 @@ entries:
           Même structure que la question 2a du sujet 2018 : ce montage n'a pas de conducteur ohmique séparé, seule la résistance propre $r$ de la bobine $(L,r)$ dissipe. On applique donc le chapitre 6 avec $r$ à la place de $R$.
         steps:
           - math: 'u_C + u_{bobine} = 0 \qquad \text{avec} \qquad u_{bobine} = L\frac{di}{dt} + r\,i'
-            note: "Loi des mailles (chapitre 6) ; seule résistance ici : r, la résistance propre de la bobine, comme a la question 2a du sujet 2018."
+            note: "Loi des mailles (chapitre 6) ; seule résistance ici : r, la résistance propre de la bobine, comme à la question 2a du sujet 2018."
           - math: 'i = C_0\frac{du_C}{dt} \implies u_C + rC_0\frac{du_C}{dt} + LC_0\frac{d^2u_C}{dt^2} = 0'
             note: "On exprime i en u_C (chapitre 3)."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{r}{L}\frac{du_C}{dt} + \frac{1}{LC_0}\,u_C = 0}'
@@ -1884,9 +1884,9 @@ entries:
           Le piège de cette figure, précisément : la double flèche imprimée, étiquetée « $7\times10^{-5}\ \text{s}$ », a l'air de mesurer un intervalle caractéristique de la courbe — mais elle ne couvre qu'**une seule division** du quadrillage, entre $t_B$ et le trait principal suivant. C'est l'étalon de l'axe des temps, pas la pseudo-période : la confondre avec la période donnerait une valeur environ quatre fois trop petite. La bonne méthode reste celle du chapitre 7 : on repère deux **maxima consécutifs** de la courbe — le maximum initial à $t=0$ et le deuxième maximum, à la division 4 (l'instant $t_A$, qui touche le pointillé $7\ \text{V}$) — et on compte l'écart en nombre de divisions, qu'on convertit ensuite avec l'étalon.
         steps:
           - math: 'T = 4 \times (\text{1 division}) = 4 \times 7\times10^{-5}\ \text{s}'
-            note: "Deux maxima consecutifs (chapitre 7) : t=0 et t_A, soit 4 divisions - PAS la double fleche imprimée, qui ne couvre qu'une seule division."
+            note: "Deux maxima consécutifs (chapitre 7) : t=0 et t_A, soit 4 divisions - PAS la double flèche imprimée, qui ne couvre qu'une seule division."
           - math: '\boxed{T = 2{,}8\times10^{-4}\ \text{s}}'
-            note: "Pseudo-periode ; coherente avec T0 = 2 pi sqrt(L C0) = 2,81e-4 s (L=2mH, Partie 3 du même sujet ; C0=1 microF, Partie 1)."
+            note: "Pseudo-période ; cohérente avec T0 = 2 pi sqrt(L C0) = 2,81e-4 s (L=2mH, Partie 3 du même sujet ; C0=1 microF, Partie 1)."
       - id: q3
         stem: |-
           **(0,5 pt)** En exploitant la courbe de la figure 3, déterminer le signe de l'intensité du courant $i$ entre l'instant $t_A$ et l'instant $t_B$.
@@ -1907,7 +1907,7 @@ entries:
           - math: 'L\frac{di}{dt} = -u_C - r\,i \quad \text{(loi des mailles, question 1)} \implies L\,i\frac{di}{dt} = -u_C\,i - r\,i^2'
             note: "On isole L di/dt dans l'équation de la question 1, puis on multiplie par i."
           - math: '\frac{dE_T}{dt} = u_C\,i + \left(-u_C\,i - r\,i^2\right)'
-            note: "On additionne les deux morceaux calcules ci-dessus."
+            note: "On additionne les deux morceaux calculés ci-dessus."
           - math: '\boxed{\frac{dE_T}{dt} = -r\,i^2}'
             note: "Le terme u_C i se simplifie exactement : il ne reste que la dissipation par effet Joule dans r."
       - id: q5
@@ -1919,7 +1919,7 @@ entries:
           - math: 'E_{th} = E_T(0) - E_T(t_A) = \frac{1}{2}C_0\,u_C(0)^2 - \frac{1}{2}C_0\,u_C(t_A)^2'
             note: "i=0 en t=0 et en tA (deux extrema de u_C) : toute l'énergie y est électrique."
           - math: 'E_{th} = \frac{1}{2}\times1\times10^{-6}\times\left(10^2 - 7^2\right) = \frac{1}{2}\times10^{-6}\times(100-49)'
-            note: "Application numérique : U0=10V (donne), u_C(tA)=7V (lu sur la figure 3), C0=1 microF (Partie 1 du même sujet)."
+            note: "Application numérique : U0=10V (donné), u_C(tA)=7V (lu sur la figure 3), C0=1 microF (Partie 1 du même sujet)."
           - math: '\boxed{|E_{th}| = 2{,}55\times10^{-5}\ \text{J}}'
             note: "Énergie dissipée par effet Joule entre t=0 et tA."
 
@@ -2020,11 +2020,11 @@ entries:
           On reporte dans la loi des mailles.
         steps:
           - math: 'u_C + u_b = 0'
-            note: "Loi des mailles : une seule maille, deux dipoles (pas de resistor ni de générateur, figure 3)."
+            note: "Loi des mailles : une seule maille, deux dipôles (pas de resistor ni de générateur, figure 3)."
           - math: 'u_C = \frac{q}{C} \qquad u_b = r\,\frac{dq}{dt} + L\,\frac{d^2q}{dt^2}'
             note: "u_C = q/C et u_L = L di/dt viennent du chapitre 3 ; ici la bobine a en plus sa résistance propre r, d'où u_b = r i + L di/dt. Avec i = dq/dt."
           - math: '\boxed{L\,\frac{d^2q}{dt^2} + r\,\frac{dq}{dt} + \frac{q}{C} = 0}'
-            note: "Équation du chapitre 6, avec r a la place de R : seule résistance de cette maille, celle interne de la bobine."
+            note: "Équation du chapitre 6, avec r à la place de R : seule résistance de cette maille, celle interne de la bobine."
       - id: q2
         stem: |-
           **2-** (0,25 pt) Preciser, parmi les courbes $(a)$ et $(b)$, celle correspondante à l'énergie emmagasinée dans la bobine.
@@ -2071,7 +2071,7 @@ entries:
           - math: '\frac{dE_T}{dt} = \frac{q}{C}\frac{dq}{dt} + L\,\frac{dq}{dt}\,\frac{d^2q}{dt^2} = \frac{dq}{dt}\left(\frac{q}{C} + L\,\frac{d^2q}{dt^2}\right)'
             note: "Dérivée de E_T (question 3-1) par rapport au temps, règle de dérivation d'un carré."
           - math: '\frac{q}{C} + L\,\frac{d^2q}{dt^2} = -r\,\frac{dq}{dt} \quad \text{(équation de la question 1)}'
-            note: "On isole la parenthèse dans l'équation différentielle établie a la question 1."
+            note: "On isole la parenthèse dans l'équation différentielle établie à la question 1."
           - math: '\boxed{\frac{dE_T}{dt} = -r\left(\frac{dq}{dt}\right)^2 = -r\,i^2 \implies dE_T = -r\,i^2\,dt}'
             note: "r i^2 est toujours positif (effet Joule, chapitre 4) : l'énergie totale ne remonte jamais."
       - id: q5
@@ -2091,9 +2091,9 @@ entries:
           L'énergie totale a diminué entre les deux instants (cohérent avec la question 3-2) : toute la différence est partie en chaleur dans la résistance $r$ de la bobine.
         steps:
           - math: 'E_T(2) = E_C(2) + E_L(2) \approx 9{,}8 + 0 = 9{,}8\ \text{mJ}'
-            note: "Lecture sur la figure 4 : E_L (pointillé) s'annule a t=2ms, E_C (trait plein) y est a un maximum."
+            note: "Lecture sur la figure 4 : E_L (pointillé) s'annule à t=2ms, E_C (trait plein) y est à un maximum."
           - math: 'E_T(3) = E_C(3) + E_L(3) \approx 0 + 7{,}4 = 7{,}4\ \text{mJ}'
-            note: "E_C (trait plein) s'annule a t=3ms, E_L (pointillé) y est a un maximum."
+            note: "E_C (trait plein) s'annule à t=3ms, E_L (pointillé) y est à un maximum."
           - math: '\boxed{E_{dissipée} = E_T(2) - E_T(3) \approx 9{,}8 - 7{,}4 = 2{,}4\ \text{mJ}}'
             note: "Toute la baisse d'énergie totale est dissipée par effet Joule (question 3-2) : rien d'autre ne peut l'absorber."
 
@@ -2177,7 +2177,7 @@ entries:
           - math: 'u_{C''} + u_R + u_L = 0 \qquad \text{avec} \qquad i = C''\frac{du_{C''}}{dt}'
             note: "Loi des mailles, position 2 (pas de générateur dans cette maille)."
           - math: 'u_R = R\,C''\frac{du_{C''}}{dt} \qquad u_L = L\,C''\frac{d^2u_{C''}}{dt^2}'
-            note: "Chaque tension ramenee a u_C' via i = C'.duC'/dt (chapitre 2)."
+            note: "Chaque tension ramenée à u_C' via i = C'.duC'/dt (chapitre 2)."
           - math: '\boxed{L\,C''\,\frac{d^2u_{C''}}{dt^2} + R\,C''\,\frac{du_{C''}}{dt} + u_{C''} = 0}'
             note: "Équation différentielle du circuit RLC amorti (chapitre 6), écrite en u_C' plutôt qu'en q."
       - id: q2-2
@@ -2191,9 +2191,9 @@ entries:
           $$\boxed{T \approx 3{,}4\ \text{ms}}$$
         steps:
           - math: 'T_{mesure} \approx 3{,}42\ \text{ms}'
-            note: "Écart moyen entre extrema consecutifs de la figure 3."
+            note: "Écart moyen entre extrema consécutifs de la figure 3."
           - math: '\boxed{T \approx 3{,}4\ \text{ms}}'
-            note: "Arrondi confirme par deux controles par conséquence : le maximum a t=3,36 ms (question 2-4) et N0=1/T=294 Hz=Re (question 3-2)."
+            note: "Arrondi confirmé par deux contrôles par conséquence : le maximum à t=3,36 ms (question 2-4) et N0=1/T=294 Hz=Re (question 3-2)."
       - id: q2-3
         stem: |-
           **(0,5 pt)** **2-3-** On considère que la valeur de la pseudopériode $T$ est égale à la valeur de la période propre $T_0$ de l'oscillateur LC. En déduire la valeur de $L$.
@@ -2201,9 +2201,9 @@ entries:
           L'énoncé autorise l'approximation $T \approx T_0$ — légitime quand l'amortissement reste modéré (chapitre 5 : la pseudo-période d'un régime amorti est proche, mais pas rigoureusement égale, à la période propre du cas idéal sans $R$). Avec $T_0 = 2\pi\sqrt{LC'}$ (chapitre 3, cas idéal), on isole $L$.
         steps:
           - math: 'T_0 = 2\pi\sqrt{L\,C''} \implies L = \frac{T_0^2}{4\pi^2\,C''}'
-            note: "On retourne la relation du cas idéal (chapitre 3), avec T0 approxime par T (question 2-2)."
+            note: "On retourne la relation du cas idéal (chapitre 3), avec T0 approximé par T (question 2-2)."
           - math: 'L = \frac{(3{,}4\times10^{-3})^2}{4\pi^2\times0{,}5\times10^{-6}}'
-            note: "Application numérique : T=3,4 ms, C'=0,5 microF donne dans l'énoncé."
+            note: "Application numérique : T=3,4 ms, C'=0,5 microF donné dans l'énoncé."
           - math: '\boxed{L \approx 0{,}59\ \text{H}}'
             note: "Inductance de la bobine."
       - id: q2-4
@@ -2217,7 +2217,7 @@ entries:
           - math: 'E_T = \frac12\times0{,}5\times10^{-6}\times(6{,}75)^2'
             note: "u_C'(3,4 ms) approx 6,75 V, lu sur la figure 3 (premier maximum)."
           - math: '\boxed{E_T \approx 1{,}1\times10^{-5}\ \text{J}}'
-            note: "Énergie totale emmagasinée, purement électrique a cet instant."
+            note: "Énergie totale emmagasinée, purement électrique à cet instant."
       - id: q3-1
         stem: |-
           **3-** Les élèves ont ajouté au montage RLC' précèdent, un appareil d'entretien des oscillations, et ils ont relié le circuit à un haut-parleur qui transforme l'onde électrique de fréquence $N_0$ en une onde sonore de même fréquence.
@@ -2236,11 +2236,11 @@ entries:
           Une fois les oscillations entretenues, le circuit oscille indéfiniment à sa fréquence propre $N_0 = 1/T_0$ (chapitre 8), et c'est cette fréquence que le haut-parleur transforme en onde sonore de même fréquence. Avec $T_0 \approx T = 3{,}4\ \text{ms}$ (question 2-2) :
         steps:
           - math: 'N_0 = \frac{1}{T_0} = \frac{1}{3{,}4\times10^{-3}}'
-            note: "Fréquence propre, T0 approxime par la pseudo-periode T (question 2-2)."
+            note: "Fréquence propre, T0 approximé par la pseudo-période T (question 2-2)."
           - math: '\boxed{N_0 \approx 294\ \text{Hz}}'
             note: "Comparée au tableau des fréquences."
           - math: '\boxed{N_0 = 294\ \text{Hz} = \text{la note Re}}'
-            note: "Coincide au hertz près avec la valeur du tableau : confirme aussi l'arrondi T=3,4 ms de la question 2-2."
+            note: "Coïncide au hertz près avec la valeur du tableau : confirme aussi l'arrondi T=3,4 ms de la question 2-2."
 
   # ── bk-2015-r-x3b — 2015 R, Exercice 3 (§ 2) : oscillations libres dans un circuit RLC série ──
   #
@@ -2335,7 +2335,7 @@ entries:
           - math: 'u_C = r\,i + L\frac{di}{dt} + R\,i'
             note: "Loi des mailles sur la maille série (chapitre 6), bobine réelle (L, r) + resistor R."
           - math: 'i = -C\,\frac{du_C}{dt}'
-            note: "Courant de decharge : la charge de l'armature suivie diminue."
+            note: "Courant de décharge : la charge de l'armature suivie diminue."
           - math: '\boxed{LC\,\frac{d^2u_C}{dt^2} + (R+r)\,C\,\frac{du_C}{dt} + u_C = 0}'
             note: "Équation du régime libre amorti -- le terme en (R+r) explique l'amplitude décroissante de la figure 3."
       - id: q2-3
@@ -2357,7 +2357,7 @@ entries:
           Le piège nommé de cette question. Se tromper d'un facteur $10^3$ en oubliant de convertir les millisecondes : $T$ entre dans la formule AU CARRÉ, donc l'erreur d'unité y est élevée au carré aussi — un $T$ laissé en « 18 » donnerait un $C$ un million de fois trop grand. Toujours $T = 18\times10^{-3}\ \text{s}$ avant d'élever au carré.
         steps:
           - math: 'T = 36 - 18 = 18\ \text{ms}'
-            note: "Pseudo-periode lue entre les deux maxima étiquetés de la figure 3 (vérifiée sur 6 intervalles : 17,9 +/- 0,1 ms)."
+            note: "Pseudo-période lue entre les deux maxima étiquetés de la figure 3 (vérifiée sur 6 intervalles : 17,9 +/- 0,1 ms)."
           - math: 'T = T_0 = 2\pi\sqrt{LC} \implies C = \frac{T^2}{4\pi^2 L}'
             note: "Période propre (chapitre 3), inversée ; L = 0,2 H établie au paragraphe 1."
           - math: 'C = \frac{(18\times10^{-3})^2}{4\pi^2\times0{,}2}'
@@ -2379,11 +2379,11 @@ entries:
           Le piège nommé de cette question. Utiliser $u_C(0) = 9\ \text{V}$ par réflexe « énergie initiale » : la question demande l'énergie À $t = 36\ \text{ms}$, et le circuit en a déjà dissipé plus des trois quarts ($\frac{1}{2}C\times9^2 \approx 1{,}7\times10^{-3}\ \text{J}$ au départ contre $4{,}2\times10^{-4}\ \text{J}$ ici). C'est précisément cette décroissance que la question 2-5 fait commenter.
         steps:
           - math: 'u_C(36\ \text{ms}) = +4{,}5\ \text{V},\quad \text{maximum local} \implies i = 0'
-            note: "A un extremum de u_C, du_C/dt = 0 donc i = 0 : toute l'énergie est dans le condensateur (chapitre 2)."
+            note: "À un extremum de u_C, du_C/dt = 0 donc i = 0 : toute l'énergie est dans le condensateur (chapitre 2)."
           - math: '\mathcal{E}_1 = \frac{1}{2}C\,u_C^2 = \frac{1}{2}\times4{,}1\times10^{-5}\times(4{,}5)^2'
-            note: "Énergie du circuit réduite a l'énergie électrostatique, avec C de la question 2-3."
+            note: "Énergie du circuit réduite à l'énergie électrostatique, avec C de la question 2-3."
           - math: '\boxed{\mathcal{E}_1 \approx 4{,}2\times10^{-4}\ \text{J}}'
-            note: "Bien moins que l'énergie initiale (~1,7e-3 J a 9 V) : la dissipation est déjà passée par la."
+            note: "Bien moins que l'énergie initiale (~1,7e-3 J à 9 V) : la dissipation est déjà passée par là."
       - id: q2-5
         stem: |-
           **2-5-** (0,5 pt) Justifier, du point de vue énergétique, le régime oscillatoire représenté sur la figure 3.
@@ -2664,7 +2664,7 @@ entries:
           - math: 'L\,C\,\frac{d^2u_C}{dt^2} + (R^{\prime}+r)\,C\,\frac{du_C}{dt} + u_C = 0'
             note: "Substitution dans la loi des mailles."
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{R^{\prime}+r}{L}\frac{du_C}{dt} + \frac{1}{LC}\,u_C = 0}'
-            note: "Division par LC : forme normalisee. Le terme du milieu est le frein, il porte la résistance TOTALE."
+            note: "Division par LC : forme normalisée. Le terme du milieu est le frein, il porte la résistance TOTALE."
       - id: q3
         stem: |-
           **3-** (0,5 pt) En considérant que la pseudopériode $T$ est égale la période propre $T_0$ de l'oscillateur LC, vérifier la valeur de l'inductance de la bobine étudiée.
@@ -2693,13 +2693,13 @@ entries:
           **Le piège de cette question.** Prendre $T = \pi/5\ \text{ms}$ en croyant que le repère marque la période entière : $L$ sortirait quatre fois trop petit ($0{,}05\ \text{H}$), et la « vérification » échouerait sans qu'on sache pourquoi. Compte les passages par zéro avant de conclure.
         steps:
           - math: 'T = T_0 = 2\pi\sqrt{LC} \implies L = \frac{T^2}{4\pi^2 C}'
-            note: "Formule de Thomson (chapitre 3), inversée. L'approximation T = T0 est autorisee par la consigne."
+            note: "Formule de Thomson (chapitre 3), inversée. L'approximation T = T0 est autorisée par la consigne."
           - math: 'T = 2\times\frac{\pi}{5} = \frac{2\pi}{5}\ \text{ms} \approx 1{,}26\ \text{ms}'
-            note: "Lecture sur la figure 4 : le repère pi/5 marque la demi-pseudo-periode."
+            note: "Lecture sur la figure 4 : le repère pi/5 marque la demi-pseudo-période."
           - math: 'L = \frac{\left(\frac{2\pi}{5}\right)^2\times10^{-6}}{4\pi^2\times 0{,}2\times10^{-6}} = \frac{4\pi^2/25}{4\pi^2\times 0{,}2}'
             note: "Application numérique : les pi carré se simplifient exactement, le repère pi/5 est choisi pour cela."
           - math: '\boxed{L = \frac{1}{5} = 0{,}200\ \text{H}}'
-            note: "Vérification reussie : la première expérience donnait 0,2016 H, soit 0,8 pourcent d'écart."
+            note: "Vérification réussie : la première expérience donnait 0,2016 H, soit 0,8 pourcent d'écart."
       - id: q4
         stem: |-
           **4-** (0,5 pt) Calculer l'énergie dissipée par effet joule entre les instants $t_0 = 0$ et $t_1 = \dfrac{3}{2}T$.
@@ -2740,15 +2740,15 @@ entries:
           - math: '\mathcal{E} = \frac{1}{2}C\,u_C^2 + \frac{1}{2}L\,i^2'
             note: "Énergie totale du circuit : électrostatique dans le condensateur, magnétique dans la bobine (chapitre 2)."
           - math: 'i(t_0) = 0 \quad\text{et}\quad i(t_1) = 0 \qquad \left(i = C\frac{du_C}{dt},\ \text{nul aux extremums de } u_C\right)'
-            note: "A t = 0 le circuit vient d'être ferme ; a t = 3T/2 la courbe passe par un extremum. Le terme magnétique s'annule aux deux bornes."
+            note: "À t = 0 le circuit vient d'être fermé ; à t = 3T/2 la courbe passe par un extremum. Le terme magnétique s'annule aux deux bornes."
           - math: '\boxed{W_J = \frac{1}{2}C\left[u_C^2(0) - u_C^2\!\left(\tfrac{3}{2}T\right)\right]}'
-            note: "L'énergie dissipée par effet Joule est la différence des énergies totales, ici purement electrostatiques."
+            note: "L'énergie dissipée par effet Joule est la différence des énergies totales, ici purement électrostatiques."
           - math: 'u_C(0) = 4{,}5\ \text{V} \qquad u_C\!\left(\tfrac{3}{2}T\right) = -3{,}5\ \text{V}'
             note: "Deux LECTURES sur la figure 4, comme la consigne le demande. Ne jamais recalculer ces amplitudes depuis R prime et r : voir l'avertissement de la note."
           - math: 'W_J = \frac{1}{2}\times 0{,}2\times10^{-6}\times\left(4{,}5^2 - 3{,}5^2\right) = 0{,}1\times10^{-6}\times 8{,}0'
             note: "Application numérique : le signe de la seconde amplitude disparaît, l'énergie dépend du carré."
           - math: '\boxed{W_J = 8{,}0\times10^{-7}\ \text{J} = 0{,}80\ \mu\text{J}}'
-            note: "Valeur mesurée sur le trace avec les amplitudes fines (4,471 et 3,458) : 0,807 microjoule."
+            note: "Valeur mesurée sur le tracé avec les amplitudes fines (4,471 et 3,458) : 0,807 microjoule."
       - id: q5
         stem: |-
           **5-** Pour compenser l'énergie dissipée, on monte en sérié dans le circuit précédent (figure 3), un générateur maintenant entre ses bornes une tension $u_G$ proportinnelle à l'intensité du courant, tel que $u_G(t) = k.i(t)$.
@@ -2780,7 +2780,7 @@ entries:
           - math: 'u_C + u_{R^{\prime}} + u_b = u_G = k\,i'
             note: "Loi des mailles avec le générateur d'entretien : la somme des tensions n'est plus nulle."
           - math: 'u_C = \frac{q}{C} \qquad i = \frac{dq}{dt} \qquad u_b = r\,\frac{dq}{dt} + L\,\frac{d^2q}{dt^2}'
-            note: "Toutes les tensions exprimées avec la charge q, la variable demandee."
+            note: "Toutes les tensions exprimées avec la charge q, la variable demandée."
           - math: '\frac{q}{C} + (R^{\prime}+r)\frac{dq}{dt} + L\frac{d^2q}{dt^2} = k\,\frac{dq}{dt}'
             note: "Substitution dans la loi des mailles."
           - math: 'L\,\frac{d^2q}{dt^2} + \left(R^{\prime}+r-k\right)\frac{dq}{dt} + \frac{q}{C} = 0'
@@ -2813,13 +2813,13 @@ entries:
           **Le piège de cette question.** Écrire $k = R'$ en oubliant $r$, par analogie mécanique avec la « condition d'entretien $k = R$ » du cours : dans ce circuit-ci, la résistance à compenser est la résistance **totale** de la maille, $R' + r$, résistance interne de la bobine comprise. Le cours dit $k = R_{tot}$ ; ici $R_{tot} = R' + r$.
         steps:
           - math: '\frac{d^2q}{dt^2} + \frac{R^{\prime}+r-k}{L}\frac{dq}{dt} + \frac{1}{LC}\,q = 0'
-            note: "Équation établie a la question 5-1 : tout l'amortissement est dans le terme du premier ordre."
+            note: "Équation établie à la question 5-1 : tout l'amortissement est dans le terme du premier ordre."
           - math: '\text{oscillations sinusoidales} \iff R^{\prime}+r-k = 0'
             note: "Condition d'entretien (chapitre 8) : le coefficient d'amortissement doit s'annuler."
           - math: '\frac{d^2q}{dt^2} + \frac{1}{LC}\,q = 0'
             note: "Ce qui reste : l'oscillateur harmonique idéal, de solution sinusoïdale pure."
           - math: '\boxed{r = k - R^{\prime} = 208{,}4 - 200 = 8{,}4\ \Omega}'
-            note: "Vérification reussie : la première expérience donnait déjà 8,4 ohms par lecture graphique, sur un autre montage."
+            note: "Vérification réussie : la première expérience donnait déjà 8,4 ohms par lecture graphique, sur un autre montage."
 
   # ── bk-2012-r-x3 — 2012 R, Électricité § I : étude du circuit idéal LC ──
   #
@@ -3072,7 +3072,7 @@ entries:
           - math: 'u_C + u_L = 0'
             note: "Loi des mailles en position 2 : la maille ne contient plus que le condensateur et la bobine. R est hors circuit."
           - math: 'u_C = \frac{q}{C} \qquad u_L = L\frac{\mathrm{d}i}{\mathrm{d}t} \qquad i = \frac{\mathrm{d}q}{\mathrm{d}t}'
-            note: "Les trois relations de définition. La troisième est celle qui permet de tout ramener a q."
+            note: "Les trois relations de définition. La troisième est celle qui permet de tout ramener à q."
           - math: 'L\frac{\mathrm{d}^2q}{\mathrm{d}t^2} + \frac{q}{C} = 0'
             note: "Substitution : di/dt devient la dérivée seconde de q."
           - math: '\boxed{\frac{\mathrm{d}^2q}{\mathrm{d}t^2} + \frac{1}{LC}\,q = 0}'
@@ -3102,11 +3102,11 @@ entries:
           - math: 'q(t) = Q_m\cos(\omega_0 t) \quad\text{avec}\quad \omega_0 = \frac{2\pi}{T_0}'
             note: "Solution proposée par l'énoncé. On l'injecte, on ne résout pas."
           - math: '\frac{\mathrm{d}^2q}{\mathrm{d}t^2} = -Q_m\omega_0^{2}\cos(\omega_0 t) = -\omega_0^{2}\,q(t)'
-            note: "Deux derivations : le cosinus se reproduit, affecte du facteur -omega0 au carré."
+            note: "Deux dérivations : le cosinus se reproduit, affecté du facteur -omega0 au carré."
           - math: '\left[\frac{1}{LC} - \omega_0^{2}\right]q(t) = 0 \quad \forall t \quad\Longrightarrow\quad \omega_0^{2} = \frac{1}{LC}'
             note: "L'égalité doit valoir à chaque instant et q(t) n'est pas identiquement nulle : le crochet est donc nul."
           - math: '\boxed{T_0 = 2\pi\sqrt{LC}}'
-            note: "Période propre. Elle ne dépend que du circuit, jamais de la manière dont on l'a excite."
+            note: "Période propre. Elle ne dépend que du circuit, jamais de la manière dont on l'a excité."
       - id: q3
         stem: |-
           **3-** (0,25 pt) Verifier que la période est homogène à un temps.
@@ -3142,7 +3142,7 @@ entries:
           - math: '[LC] = \frac{[U][T]}{[I]} \times \frac{[I][T]}{[U]} = [T]^{2}'
             note: "Les intensités et les tensions se compensent : il ne reste qu'un temps au carré."
           - math: '\boxed{\left[2\pi\sqrt{LC}\right] = \sqrt{[T]^{2}} = [T]}'
-            note: "2 pi est sans dimension : la période propre est bien homogène a un temps."
+            note: "2 pi est sans dimension : la période propre est bien homogène à un temps."
       - id: q4
         stem: |-
           **4-** (0,5 pt) Calculer la valeur maximale $Q_m$ de la charge du condensateur.
@@ -3163,9 +3163,9 @@ entries:
           - math: '\text{Fin de la charge (position 1)\,: régime permanent} \Rightarrow i = 0 \Rightarrow u_R = 0 \Rightarrow u_C = E'
             note: "En régime permanent aucun courant ne circule : le resistor ne prend aucune tension. R ne fixe que la durée de la charge."
           - math: 'q = C\,u_C \quad\text{et}\quad q(0) = Q_m \quad\text{(le basculement se fait condensateur pleinement chargé)}'
-            note: "Définition de la capacité, appliquee à l'instant du basculement. Cohérent avec q(t) = Qm cos(omega0 t), qui vaut Qm en t = 0."
+            note: "Définition de la capacité, appliquée à l'instant du basculement. Cohérent avec q(t) = Qm cos(omega0 t), qui vaut Qm en t = 0."
           - math: '\boxed{Q_m = C\,E = 4{,}7\times10^{-3} \times 12 = 5{,}64\times10^{-2}\ \text{C}}'
-            note: "Charge maximale. Controle : la courbe d'énergie électrique de la figure 2 part bien d'un maximum en t = 0."
+            note: "Charge maximale. Contrôle : la courbe d'énergie électrique de la figure 2 part bien d'un maximum en t = 0."
       - id: q5
         stem: |-
           **5-** La figure 2 donne les variations de l'énergie électrique $E_e$ emmagasinée dans le condensateur en fonction du temps.
@@ -3191,7 +3191,7 @@ entries:
           **Le piège de cette question, et c'est celui que l'énoncé désamorce à moitié.** Lire $0{,}15\ \text{s}$ et répondre « $T_0 = 0{,}15\ \text{s}$ ». La période lue sur la figure est celle de **l'énergie**, pas celle de la **charge** : il faut la doubler. L'énoncé fournit la relation précisément parce que c'est là que les copies se perdent — encore faut-il l'utiliser dans le bon sens ($T_0 = 2T$, et non $T_0 = T/2$).
         steps:
           - math: 'T = 3 \times 0{,}05 = 0{,}15\ \text{s}'
-            note: "Lecture graphique : deux zéros consecutifs (ou deux sommets consecutifs) sont séparés de trois carreaux de 0,05 s."
+            note: "Lecture graphique : deux zéros consécutifs (ou deux sommets consécutifs) sont séparés de trois carreaux de 0,05 s."
           - math: 'T = \frac{T_0}{2} \quad \text{(relation donnée par l''énoncé)}'
             note: "L'énergie oscille deux fois plus vite que la charge, parce qu'elle dépend de q au carré et ne voit pas le signe."
           - math: '\boxed{T_0 = 2T = 0{,}30\ \text{s}}'
@@ -3213,13 +3213,13 @@ entries:
           **Le piège de cette question.** Oublier d'élever $T_0$ au carré, ou l'élever après avoir divisé. La formule s'inverse d'un bloc : on part de $T_0 = 2\pi\sqrt{LC}$, on **élève les deux membres au carré d'abord** — ce qui fait apparaître $4\pi^2$, pas $2\pi$ —, et on isole $L$ ensuite. Écrire $L = \dfrac{T_0}{4\pi^2C}$ ou $L = \dfrac{T_0^2}{2\pi C}$ sont les deux fautes les plus fréquentes, et aucune des deux ne se voit sur le résultat sans contrôle d'ordre de grandeur.
         steps:
           - math: 'T_0 = 2\pi\sqrt{LC} \quad\Longrightarrow\quad T_0^{\,2} = 4\pi^{2}LC'
-            note: "On élève les deux membres au carré AVANT d'isoler : c'est la que naissent le carré de T0 et le 4 pi carré."
+            note: "On élève les deux membres au carré AVANT d'isoler : c'est là que naissent le carré de T0 et le 4 pi carré."
           - math: '\boxed{L = \frac{T_0^{\,2}}{4\pi^{2}C}}'
-            note: "Expression littérale, demandee avant l'application numérique (consigne de la page 1 du sujet)."
+            note: "Expression littérale, demandée avant l'application numérique (consigne de la page 1 du sujet)."
           - math: 'L = \frac{(0{,}30)^{2}}{4\pi^{2} \times 4{,}7\times10^{-3}} = \frac{0{,}090}{0{,}1856}'
-            note: "Application numérique avec T0 = 0,30 s lu a la question 5-1 et C donne par l'énoncé."
+            note: "Application numérique avec T0 = 0,30 s lu à la question 5-1 et C donné par l'énoncé."
           - math: '\boxed{L \approx 0{,}485\ \text{H}}'
-            note: "Environ un demi-henry : une bobine banale. Ce controle de vraisemblance valide toute la chaîne depuis la lecture de la figure."
+            note: "Environ un demi-henry : une bobine banale. Ce contrôle de vraisemblance valide toute la chaîne depuis la lecture de la figure."
       - id: q7
         stem: |-
           **6-** (0,75 pt) On rappelle que l'énergie totale $E_T$ du circuit est, à chaque instant, la somme des énergies : électrique et magnétique, emmagasinées respectivement dans le condensateur et la bobine.
@@ -3253,12 +3253,12 @@ entries:
           **Le piège de cette question.** Écrire l'énergie magnétique avec un signe moins, ou oublier le facteur $\dfrac{1}{2}$. Les deux termes ont exactement la même forme, $\dfrac{1}{2}\times$ (grandeur au carré) $\times$ (coefficient du dipôle) : $\dfrac{1}{2}\dfrac{q^2}{C}$ pour le condensateur, $\dfrac{1}{2}Li^2$ pour la bobine. Une énergie stockée est **toujours positive** — c'est d'ailleurs une des coquilles que la vérification a relevées dans le corrigé non officiel d'un sujet voisin.
         steps:
           - math: 'E_T = E_e + E_m = \frac{q^{2}}{2C} + \frac{1}{2}L\,i^{2}'
-            note: "Les deux énergies stockees. Les deux termes sont positifs et de même forme : un demi, fois une grandeur au carré, fois le coefficient du dipôle."
+            note: "Les deux énergies stockées. Les deux termes sont positifs et de même forme : un demi, fois une grandeur au carré, fois le coefficient du dipôle."
           - math: 'q = Q_m\cos(\omega_0 t) \qquad i = \frac{\mathrm{d}q}{\mathrm{d}t} = -Q_m\omega_0\sin(\omega_0 t)'
-            note: "Régime établi a la question 2 : l'intensité est la dérivée de la charge."
+            note: "Régime établi à la question 2 : l'intensité est la dérivée de la charge."
           - math: 'L\,\omega_0^{2} = \frac{1}{C} \quad\Longrightarrow\quad E_T = \frac{Q_m^{2}}{2C}\left[\cos^{2}(\omega_0 t) + \sin^{2}(\omega_0 t)\right]'
             note: "Geste décisif : la relation omega0 carré = 1/(LC) rend les deux coefficients identiques et permet de factoriser."
           - math: '\boxed{E_T = \frac{Q_m^{2}}{2C} = \text{constante}}'
             note: "Le crochet vaut 1 à chaque instant : E_T ne dépend plus du temps. Sans résistance, rien ne se dissipe."
           - math: '\boxed{E_T = \frac{\left(5{,}64\times10^{-2}\right)^{2}}{2 \times 4{,}7\times10^{-3}} \approx 0{,}34\ \text{J}}'
-            note: "Valeur numérique, 0,3384 J exactement. Controle interne : E_T = CE carré sur 2 = 0,5 x 4,7e-3 x 144 = 0,3384 J, même nombre par un autre chemin."
+            note: "Valeur numérique, 0,3384 J exactement. Contrôle interne : E_T = CE carré sur 2 = 0,5 x 4,7e-3 x 144 = 0,3384 J, même nombre par un autre chemin."

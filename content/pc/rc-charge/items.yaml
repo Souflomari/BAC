@@ -1766,7 +1766,7 @@ items:
       facteur C se simplifie dans RC*(1/C) = R, ce qui donne :
       R dq/dt + q/C = E.
       Vérification par les dimensions : [R dq/dt] = Ω × A = V, et [q/C] = V
-      (definition de C) : les deux termes s'ajoutent bien en volts, comme E.
+      (définition de C) : les deux termes s'ajoutent bien en volts, comme E.
 
   - id: RC-29
     rung: "R2"
@@ -1823,8 +1823,8 @@ items:
       Substitution dans RC du_C/dt + u_C = E :
       RC A alpha e^-(alpha t) + A(1 - e^-(alpha t)) = E
       A + (RC A alpha - A) e^-(alpha t) = E.
-      Pour que ceci soit vrai a CHAQUE instant t, il faut deux conditions
-      independantes du temps :
+      Pour que ceci soit vrai à CHAQUE instant t, il faut deux conditions
+      indépendantes du temps :
       - le terme constant : A = E
       - le coefficient de l'exponentielle nul : RC A alpha - A = 0, soit (A
         non nul) RC alpha = 1, donc alpha = 1/(RC).
@@ -1879,8 +1879,8 @@ items:
       $du_C/dt=i/C$ : $0 = R\,di/dt + i/C$, soit, en multipliant par $C$ :
       $RC\,di/dt + i = 0$.
     solution: |
-      E = Ri + u_C, E constant. On dérive membre a membre par rapport a t (la
-      maille est vraie a chaque instant, donc les deux membres ont des
+      E = Ri + u_C, E constant. On dérive membre à membre par rapport à t (la
+      maille est vraie à chaque instant, donc les deux membres ont des
       dérivées égales) :
       dE/dt = R di/dt + du_C/dt
       0 = R di/dt + du_C/dt (E constant, dérivée nulle).
