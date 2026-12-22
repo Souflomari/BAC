@@ -327,7 +327,9 @@ export const EXERCICES = [
       ];
       if (!(p > 0 && r === 0)) opts.push({ t: "$]0,+\\infty[$", fb: `C’est l’ensemble de définition de $\\ln x$. Ici, c’est $${expr}$ qui doit être strictement positif.`, erreur: "recopier ]0,+∞[ sans calcul" });
       const entier = p > 0 ? Math.floor(r) + 1 : Math.ceil(r) - 1;
-      const pieges = Number.isInteger(r) ? [{ v: r, fb: `En $x = ${rt}$, $${expr} = 0$ : $\\ln 0$ n’existe pas, l’inégalité est stricte.`, erreur: "≥ au lieu de >" }] : [];
+      const pieges = Number.isInteger(r)
+        ? [{ v: r, fb: `En $x = ${rt}$, $${expr} = 0$ : $\\ln 0$ n’existe pas, l’inégalité est stricte.`, erreur: "≥ au lieu de >" }]
+        : [{ v: p > 0 ? entier - 1 : entier + 1, fb: `Pour cet entier, $${expr}$ est négatif : le logarithme n’existe pas. Arrondis de l’autre côté de $${rt}$.`, erreur: "arrondir la borne du mauvais côté" }];
       return {
         enonce: `<p>Soit $f$ la fonction définie par $f(x) = \\ln(${expr})$. On note $D_f$ son ensemble de définition.</p>`,
         questions: [
@@ -436,6 +438,15 @@ export const EXERCICES = [
         { t: `$${itv("-\\infty", hiD)}$`, fb: `Il faut d’abord que $${a}x - ${b} > 0$, soit $x > ${lo}$ : la solution commence là.`, erreur: "oublier l’ensemble de définition" },
         { t: `$${itv(hiD, "+\\infty")}$`, fb: "ln est strictement CROISSANTE : elle conserve le sens de l’inégalité. Plus petit dedans, plus petit dehors.", erreur: "changer le sens de l’inégalité sans raison" },
       ]);
+      const h0 = (c + b) / a,
+        plusGrand = Math.ceil(h0) - 1,
+        sansB = Math.ceil(c / a) - 1;
+      const pieges = [
+        Number.isInteger(h0)
+          ? { v: h0, fb: `En $x = ${hi}$, les deux membres sont égaux : l’inégalité est stricte, cette valeur est exclue.`, erreur: "≥ au lieu de >" }
+          : { v: plusGrand + 1, fb: `Cet entier dépasse $${hi}$ : il n’est pas solution. Arrondis vers le bas.`, erreur: "arrondir la borne du mauvais côté" },
+      ];
+      if (sansB !== plusGrand) pieges.push({ v: sansB, fb: `Tu as résolu $${a}x < ${c}$ : il faut d’abord ajouter $${b}$ aux deux membres.`, erreur: "oublier le terme constant" });
       return {
         enonce: `<p>On veut résoudre dans $\\mathbb{R}$ l’inéquation $\\ln(${a}x - ${b}) < \\ln ${c}$.</p>`,
         questions: [
@@ -448,6 +459,7 @@ export const EXERCICES = [
             indice: Number.isInteger((c + b) / a)
               ? `Les solutions sont strictement plus petites que $${hi}$.`
               : `Les solutions sont strictement plus petites que $${hi} \\approx ${frTex((c + b) / a, 2)}$.`,
+            pieges,
           },
         ],
         correction: [
@@ -626,7 +638,7 @@ export const EXERCICES = [
         vals.map((v) =>
           v === L.ok
             ? { t: `$${v}$`, ok: true }
-            : { t: `$${v}$`, fb: v === L.piege ? L.pfb : `Non. ${L.why}`, erreur: v === L.piege ? L.perr : "limite de référence mal appliquée" },
+            : { t: `$${v}$`, fb: v === L.piege ? L.pfb : L.why, erreur: v === L.piege ? L.perr : "limite de référence mal appliquée" },
         ),
       );
       return {
@@ -655,6 +667,7 @@ export const EXERCICES = [
         { t: `$f'(x) = \\dfrac{${2 * a}x}{${u}}$`, ok: true },
         { t: `$f'(x) = \\dfrac{1}{${u}}$`, fb: "Il manque la dérivée de l’intérieur : $(\\ln u)' = \\dfrac{u'}{u}$, et ici $u'(x) = " + 2 * a + "x$.", erreur: "(ln u)′ = 1/u" },
         { t: `$f'(x) = \\ln(${2 * a}x)$`, fb: "On ne dérive pas sous le logarithme : la dérivée de $\\ln u$ est $\\dfrac{u'}{u}$, une fraction.", erreur: "(ln u)′ = ln(u′)" },
+        { t: `$f'(x) = \\dfrac{-${2 * a}x}{(${u})^2}$`, fb: "C’est la dérivée de $\\dfrac{1}{u}$, soit $\\dfrac{-u'}{u^2}$. Celle de $\\ln u$ est $\\dfrac{u'}{u}$.", erreur: "confondre les dérivées de ln u et de 1/u" },
       ]);
       return {
         enonce: `<p>Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x) = \\ln(${u})$.</p>`,
@@ -755,7 +768,7 @@ export const EXERCICES = [
       const qSigne = h.melange([
         { t: "$f(x) > 0$ pour tout $x > 0$", ok: true },
         { t: "$f$ change de signe sur $]0,+\\infty[$", fb: `Le minimum de $f$ vaut $1 + \\ln ${a}${a === 1 ? " = 1" : ""} > 0$ : $f$ est toujours au-dessus de ce minimum.`, erreur: "conclure sur le signe sans le minimum" },
-        { t: "On ne peut pas savoir sans tracer la courbe", fb: "Le tableau de variations suffit : le minimum est strictement positif, donc $f$ aussi.", erreur: "conclure sur le signe sans le minimum" },
+        { t: "$f$ s’annule en son minimum", fb: "C’est $f'$ qui s’annule là où $f$ atteint son minimum. La valeur de $f$ en ce point, elle, est strictement positive.", erreur: "confondre f′(x) = 0 et f(x) = 0" },
       ]);
       return {
         enonce: `<p>Soit $f$ la fonction définie sur $]0,+\\infty[$ par $f(x) = ${ax} - \\ln x$.${a === 1 ? "" : ` On donne $\\ln ${a} \\approx ${frTex(Math.log(a), 3)}$.`}</p>`,
@@ -770,6 +783,10 @@ export const EXERCICES = [
             reponse: xm0,
             tol: { abs: 0.005 },
             indice: `$f'(x)$ a le signe de $${ax} - 1$ : cherche où cette expression s’annule et change de signe.`,
+            pieges: [
+              ...(a === 1 ? [] : [{ v: a, fb: `$${ax} - 1 = 0$ donne $${ax} = 1$ : il reste à diviser par $${a}$.`, erreur: "inverser la solution de ax = 1" }]),
+              { v: Math.exp(a), fb: "Tu as résolu $\\ln x = " + a + "$. La dérivée de $\\ln x$ est $\\frac{1}{x}$, pas $\\ln x$.", erreur: "(ln x)′ = ln x" },
+            ],
           },
           {
             type: "nombre",
@@ -777,7 +794,10 @@ export const EXERCICES = [
             reponse: ym,
             tol: { abs: 0.015 },
             indice: "Remplace $x$ par l’abscisse trouvée à la question précédente dans $f(x)$, puis utilise $\\ln\\frac{1}{a} = -\\ln a$ si besoin.",
-            pieges: a === 1 ? [] : [{ v: 1 - Math.log(a), fb: "Attention au signe : $-\\ln\\frac{1}{a} = +\\ln a$.", erreur: "ln(1/a) = ln a" }],
+            pieges: [
+              ...(a === 1 ? [] : [{ v: 1 - Math.log(a), fb: "Attention au signe : $-\\ln\\frac{1}{a} = +\\ln a$.", erreur: "ln(1/a) = ln a" }]),
+              { v: Math.log(a), fb: `Il manque le terme $${ax}$ : $f(x)$ est la différence de deux termes, remplace $x$ dans les deux.`, erreur: "oublier le terme ax" },
+            ],
           },
           { type: "qcm", q: "On en déduit :", options: qSigne },
         ],
@@ -882,9 +902,10 @@ export const EXERCICES = [
           { t: `$F(x) = -${kStr}\\ln(${r} - x)$`, fb: `La dérivée de $\\ln(${r} - x)$ est $\\frac{-1}{${r} - x} = \\frac{1}{x - ${r}}$, déjà avec le bon signe : pas de signe moins devant.`, erreur: "erreur de signe sur la dérivée de r − x" },
           { t: `$F(x) = \\dfrac{-${k}}{(x - ${r})^2}$`, fb: "C’est la dérivée de $f$, pas une primitive.", erreur: "confondre dérivée et primitive" },
         ]);
-        const pieges = [{ v: k * Math.log(2) - y0, fb: `On résout $0 + C = ${y0}$, donc $C = ${y0}$, sans changer de signe.`, erreur: "erreur de signe sur la constante C" }];
+        const pieges = y0 === 0 ? [] : [{ v: k * Math.log(2) - y0, fb: `On résout $0 + C = ${y0}$, donc $C = ${y0}$, sans changer de signe.`, erreur: "erreur de signe sur la constante C" }];
         if (y0 !== 0) pieges.push({ v: k * Math.log(2), fb: "Tu as oublié la constante : $G(x) = F(x) + C$, avec $C$ fixée par la valeur donnée.", erreur: "oublier la constante C" });
-        if (y0 === 0) pieges.shift();
+        pieges.push({ v: -k * Math.log(2) + y0, fb: `La dérivée de $\\ln(${r} - x)$ est $\\frac{1}{x - ${r}}$, déjà avec le bon signe : pas de signe moins devant $\\ln$.`, erreur: "erreur de signe sur la dérivée de r − x" });
+        if (k > 1) pieges.push({ v: Math.log(2) + y0, fb: `Il manque le facteur $${k}$ devant $\\ln$ : $F(x) = ${k}\\ln(${r} - x)$.`, erreur: "oublier le facteur devant ln|u|" });
         return {
           enonce: `<p>Soit $f$ la fonction définie sur $I = ${itv("-\\infty", r)}$ par $f(x) = ${fTex}$. ${donneesLn([2])}</p>`,
           questions: [
@@ -928,6 +949,7 @@ export const EXERCICES = [
         pieges.push({ v: k * Math.log(a + 1) - y0, fb: `On résout $0 + C = ${y0}$, donc $C = ${y0}$.`, erreur: "erreur de signe sur la constante C" });
         pieges.push({ v: k * Math.log(a + 1), fb: "Tu as oublié la constante : $G(x) = F(x) + C$, avec $C$ fixée par la valeur donnée.", erreur: "oublier la constante C" });
       }
+      pieges.push({ v: num * Math.log(a + 1) + y0, fb: `Le facteur devant $\\ln$ est $\\frac{${num}}{${2 * a}} = ${k}$, pas $${num}$ : $u'(x) = ${2 * a}x$ est déjà au numérateur.`, erreur: "oublier le facteur devant ln|u|" });
       if (k > 1) pieges.push({ v: Math.log(a + 1) + y0, fb: `Il manque le facteur $${k}$ devant $\\ln$ : $F(x) = ${k}\\ln(${u})$.`, erreur: "oublier le facteur devant ln|u|" });
       return {
         enonce: `<p>Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x) = ${fTex}$. On donne $\\ln ${a + 1} \\approx ${frTex(Math.log(a + 1), 3)}$.</p>`,
