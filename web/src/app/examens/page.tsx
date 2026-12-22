@@ -76,6 +76,10 @@ export default function ExamensPage() {
             depuis les sujets réels. Chronomètre calme, correction après
             l’épreuve, auto-évaluation au barème.
           </p>
+          <p className="mt-3 max-w-[60ch] text-body-sm text-secondary">
+            Pas encore ici&#8239;: les sujets de SVT, et ceux de physique-chimie des
+            filières SM et SVT.
+          </p>
         </div>
         <p className="border-t-2 border-accent pt-3 text-body-sm text-secondary bp-large:col-span-5">
           <span className="font-display text-h1 bp-medium:text-display font-bold leading-none text-primary wdth-62 tnum">

@@ -758,16 +758,17 @@ export function NotionBody({
       // les figures que l'énoncé nomme, rendues ICI (c'est ici que sont les
       // SVG) par le même chemin qu'une figure de la leçon
       const figures: Record<string, ReactNode> = {};
-      for (const slug of slugsFiguresEnonce(ex.intro)) {
+      for (const slug of [ex.intro, ...ex.questions.map((q) => q.stem)].flatMap(slugsFiguresEnonce)) {
         const enonce = mediaStages[slug]?.enonce;
         const svg = svgBySlug[slug];
-        if (enonce !== undefined && svg) {
+        if (svg && (enonce !== undefined || !mediaStages[slug])) {
+          // une figure officielle n'a pas d'étapes : entière, sans ses commentaires
           // l'étape de l'ÉNONCÉ, figée : les étapes suivantes (la lecture)
           // n'existent pas dans le DOM — pas de « Suivant » qui donnerait la
           // réponse avant la tentative
           // … et sans les COMMENTAIRES de l'auteur, qui décrivent souvent la
           // lecture (« t½ = 8,0 jours ») et arrivent dans le DOM avec le SVG
-          const coupee = assembleSvg(extractStepGroups(svg), enonce, null).replace(/<!--[\s\S]*?-->/g, "");
+          const coupee = (enonce !== undefined ? assembleSvg(extractStepGroups(svg), enonce, null) : svg).replace(/<!--[\s\S]*?-->/g, "");
           figures[slug] = <MediaDiagramFigure key={`${key}-figure-${slug}`} slug={slug} svg={coupee} label={figureAriaLabel(slug, coupee)} />;
           continue;
         }

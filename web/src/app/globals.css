@@ -211,6 +211,14 @@ body {
    `touch-action: pan-x pan-y` : sans lui, un doigt qui commence son geste sur
    la figure ne peut plus faire défiler la PAGE verticalement une fois le
    cadre saisi. */
+@property --fondu-gauche { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fondu-droite { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes fondu-figure {
+  0% { --fondu-gauche: 0px; --fondu-droite: 48px; }
+  15% { --fondu-gauche: 48px; }
+  85% { --fondu-droite: 48px; }
+  100% { --fondu-gauche: 48px; --fondu-droite: 0px; }
+}
 @media (max-width: 599.98px) {
   .figure-cadre.figure-cadre {
     overflow-x: auto;
@@ -225,6 +233,16 @@ body {
   .figure-cadre.figure-cadre > * {
     min-width: var(--figure-naturelle, 0px);
   }
+  /* Le bord coupé s'estompe tant qu'il reste de la figure de ce côté : sur un téléphone la barre de défilement est
+     invisible, et une courbe coupée passait pour la courbe entière (22 décembre). Le fondu suit la position du
+     défilement ; un cadre qui ne défile pas n'a pas de fondu. Un navigateur sans `scroll()` garde le bord net. */
+  @supports (animation-timeline: scroll()) {
+    .figure-cadre.figure-cadre {
+      mask-image: linear-gradient(to right, transparent, black var(--fondu-gauche), black calc(100% - var(--fondu-droite)), transparent);
+      animation: fondu-figure linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
 }
 
 /* Impression : le papier n'a pas de barre de défilement. La figure reprend la
@@ -232,6 +250,7 @@ body {
 @media print {
   .figure-cadre.figure-cadre {
     overflow: visible;
+    mask-image: none;
   }
   .figure-cadre.figure-cadre > * {
     min-width: 0;

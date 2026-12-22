@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 236" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : circuit en une seule boucle. À gauche, le condensateur C ; en haut, une flèche de courant i vers la droite puis le conducteur ohmique R ; à droite, la bobine notée (L, r) ; en bas, un fil simple.">
+  <!--
+    Sujet 2020 N, Exercice IV, figure 3, d'après le scan (page 5).
+    Schéma de principe : seules les proportions diffèrent de l'original.
+  -->
+  <path d="M70 34L70 107.5" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M70 116.5L70 190" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M53 107.5H87M53 116.5H87" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M70 34L128 34" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M176 34L240 34" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <rect x="128" y="27" width="48" height="14" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M108 34L99 38L99 30z" fill="var(--figure-ink)"/>
+  <path d="M240 34L240 72" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M240 152L240 190" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M240 72a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <path d="M70 190L240 190" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <text x="103" y="24" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+  <text x="152" y="60" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+  <text x="94" y="116.5" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">C</tspan></text>
+  <text x="232" y="116.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">(<tspan font-style="italic">L</tspan>, <tspan font-style="italic">r</tspan>)</text>
+  <text x="155" y="228" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 3</text>
+</svg>

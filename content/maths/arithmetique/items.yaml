@@ -337,7 +337,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.reste-non-normalise
         feedback: >
-          $35$ est le quotient, pas le reste. Tu as trouve le bon nombre de
+          $35$ est le quotient, pas le reste. Tu as trouvé le bon nombre de
           fois que $7$ tient dans $250$, mais la question demande ce qui
           reste après : $250 = 7 \times 35 + 5$.
       - id: C
@@ -402,7 +402,7 @@ items:
       \equiv 2 \pmod 3$. La congruence transforme une grosse puissance en un
       calcul immédiat.
     solution: |
-      On remplace $2$ par un representant plus commode modulo $3$ :
+      On remplace $2$ par un représentant plus commode modulo $3$ :
       $$2 \equiv -1 \pmod 3$$
       $$2^{2023} \equiv (-1)^{2023} \pmod 3$$
       $$(-1)^{2023} = -1 \equiv 2 \pmod 3$$
@@ -470,7 +470,7 @@ items:
         misconception: mc.math.maths_arithmetique.premier-vs-premiers-entre-eux
         feedback: >
           Ni $8$ ni $15$ n'est premier : $8 = 2^3$ et $15 = 3 \times 5$. Être
-          premier (un seul entier, deux diviseurs) n'a rien a voir avec être
+          premier (un seul entier, deux diviseurs) n'a rien à voir avec être
           premiers ENTRE EUX (une paire, PGCD $= 1$).
       - id: C
         text: "Ni premiers, ni premiers entre eux"
@@ -488,13 +488,13 @@ items:
           Ils sont premiers entre eux, mais $8 = 2^3$ n'est pas un nombre
           premier (il a plus de deux diviseurs).
     correct_feedback: >
-      Exactement le piege a éviter : "premier" qualifie UN entier (deux
+      Exactement le piège à éviter : "premier" qualifie UN entier (deux
       diviseurs), "premiers entre eux" qualifie une PAIRE (PGCD $= 1$). Ici
       $8 = 2^3$ et $15 = 3\times5$ n'ont aucun facteur commun.
     solution: |
       Deux notions distinctes :
       - $8 = 2^3$ n'est pas premier ; $15 = 3 \times 5$ non plus.
-      - Leurs decompositions n'ont aucun facteur premier commun, donc
+      - Leurs décompositions n'ont aucun facteur premier commun, donc
       $$\mathrm{PGCD}(8, 15) = 1$$
       ce qui signifie qu'ils sont premiers ENTRE EUX. Les deux propriétés
       sont indépendantes.
@@ -521,12 +521,12 @@ items:
           On peut conclure. Comme $7 \mid 5n$ et que $7$ est premier avec $5$,
           le théorème de Gauss donne exactement $7 \mid n$.
       - id: C
-        text: "Le théorème de Bezout, car il existe $u, v$ tels que $7u + 5v = 1$"
+        text: "Le théorème de Bézout, car il existe $u, v$ tels que $7u + 5v = 1$"
         correct: false
         misconception: mc.math.maths_arithmetique.bezout-portee
         feedback: >
-          Bezout garantit l'existence de $u, v$ avec $7u + 5v = 1$ (c'est
-          l'ingredient), mais c'est le théorème de GAUSS qui énoncé la
+          Bézout garantit l'existence de $u, v$ avec $7u + 5v = 1$ (c'est
+          l'ingrédient), mais c'est le théorème de GAUSS qui énonce la
           conclusion "$a \mid bc$ et $a \wedge b = 1 \Rightarrow a \mid c$".
       - id: D
         text: "Parce que $5$ est un nombre premier"
@@ -534,7 +534,7 @@ items:
         misconception: mc.math.maths_arithmetique.gauss-condition-ignoree
         feedback: >
           Ce qui compte n'est pas que $5$ soit premier, mais que $7$ et $5$
-          soient premiers ENTRE EUX. Gauss s'applique des que
+          soient premiers ENTRE EUX. Gauss s'applique dès que
           $\mathrm{PGCD}(7,5) = 1$, même si les nombres n'étaient pas premiers.
     correct_feedback: >
       C'est précisément le théorème de Gauss : si $a \mid bc$ et
@@ -578,10 +578,10 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.diophantienne-critere-existence
         feedback: >
-          Le fait qu'ils ne soient pas premiers entre eux n'interdit pas a lui
+          Le fait qu'ils ne soient pas premiers entre eux n'interdit pas à lui
           seul les solutions. Le critère exact est : il y a des solutions
           si et seulement si $\mathrm{PGCD}(6,4) = 2$ DIVISE le second membre
-          $5$. Ici $2 \nmid 5$, d'ou l'impossibilité.
+          $5$. Ici $2 \nmid 5$, d'où l'impossibilité.
     correct_feedback: >
       Exact. L'équation $ax + by = c$ a des solutions entières si et seulement
       si $\mathrm{PGCD}(a,b) \mid c$. Ici $\mathrm{PGCD}(6,4) = 2$ et
@@ -639,7 +639,7 @@ items:
       Exact. Toute quantité atteignable avec des bidons de $4$ L et $6$ L
       est un multiple de $\mathrm{PGCD}(4,6) = 2$. Comme $1$ n'est pas un
       multiple de $2$, mesurer $1$ L est impossible, quelle que soit la
-      strategie suivie.
+      stratégie suivie.
     solution: |
       Les quantités atteignables avec deux bidons de capacités $4$ et $6$
       sont exactement les entiers de la forme $4u + 6v$, avec $u, v \in
@@ -677,7 +677,7 @@ items:
         misconception: mc.math.maths_arithmetique.diophantienne-critere-existence
         feedback: >
           $9$ est un multiple de $3$ : $\mathrm{PGCD}(3,9) = 3$. Avec cette
-          paire "emboitee", on ne mesure jamais que des multiples de $3$.
+          paire "emboîtée", on ne mesure jamais que des multiples de $3$.
       - id: D
         text: "$(6, 8)$, car $8 - 6 = 2$, puis on retire encore $1$ L par différences"
         correct: false
@@ -689,10 +689,10 @@ items:
     correct_feedback: >
       Exact. $4$ et $9$ n'ont aucun facteur premier commun :
       $\mathrm{PGCD}(4,9) = 1$. C'est la condition exacte pour pouvoir
-      mesurer $1$ L (et, par Bezout, toute quantité entière).
+      mesurer $1$ L (et, par Bézout, toute quantité entière).
     solution: |
       On mesure exactement $1$ L avec deux bidons de capacités $a$ et $b$
-      si et seulement si $\mathrm{PGCD}(a,b) = 1$ (Bezout garantit alors
+      si et seulement si $\mathrm{PGCD}(a,b) = 1$ (Bézout garantit alors
       l'existence d'entiers $u,v$ avec $au+bv=1$).
       - $\mathrm{PGCD}(2,4) = 2$, $\mathrm{PGCD}(3,9) = 3$,
       $\mathrm{PGCD}(6,8) = 2$ : aucune de ces paires ne convient.
@@ -737,7 +737,7 @@ items:
         misconception: mc.math.maths_arithmetique.diophantienne-critere-existence
         feedback: >
           $14 = 6 + 8$ est bien une quantité atteignable (les deux bidons
-          pleins reunis), mais la question demande la plus PETITE
+          pleins réunis), mais la question demande la plus PETITE
           quantité, pas la plus grande.
     correct_feedback: >
       Exact. La plus petite quantité entière strictement positive qu'on
@@ -751,7 +751,7 @@ items:
       donc $\mathrm{PGCD}(6,8) = 2$. La plus petite quantité strictement
       positive qu'on peut isoler avec des bidons de $6$ L et $8$ L est
       exactement ce PGCD, soit $2$ L (obtenu en versant le contenu du
-      bidon de $6$ L dans celui de $8$ L, puis en completant : il reste
+      bidon de $6$ L dans celui de $8$ L, puis en complétant : il reste
       $8 - 6 = 2$ L).
 
   - id: AR-10
@@ -770,16 +770,16 @@ items:
         misconception: mc.math.maths_arithmetique.reste-non-normalise
         feedback: >
           Le reste d'une division euclidienne doit être POSITIF ou nul
-          (entre $0$ et $6$ ici). Tu as garde le quotient $-7$ (car
+          (entre $0$ et $6$ ici). Tu as gardé le quotient $-7$ (car
           $-50 = 7\times(-7) - 1$), mais $-1$ n'est pas un reste valide.
       - id: B
         text: "$1$, car le reste de la division de $50$ par $7$ vaut $1$"
         correct: false
         misconception: mc.math.maths_arithmetique.reste-non-normalise
         feedback: >
-          Tu as sans doute divise $50$ par $7$ (reste $1$) en ignorant le
+          Tu as sans doute divisé $50$ par $7$ (reste $1$) en ignorant le
           signe. Mais la division euclidienne de $-50$ n'est pas
-          simplement l'oppose de celle de $50$ : il faut $-50 = 7q + r$
+          simplement l'opposé de celle de $50$ : il faut $-50 = 7q + r$
           avec $0 \le r < 7$, ce qui donne $q = -8$ et $r = 6$, pas $1$.
       - id: C
         text: "$-8$, car $-50$ divisé par $7$ vaut environ $-8$ à l'unité près"
@@ -787,7 +787,7 @@ items:
         misconception: mc.math.maths_arithmetique.reste-non-normalise
         feedback: >
           $-8$ est le QUOTIENT de la division ($-50 = 7\times(-8)+6$), pas
-          le reste. Le reste est ce qui reste après avoir retire
+          le reste. Le reste est ce qui reste après avoir retiré
           $7\times(-8)$, soit $6$.
       - id: D
         text: "$6$, car $-50 = 7\\times(-8) + 6$ avec $0 \\le 6 < 7$"
@@ -802,7 +802,7 @@ items:
       = -56$ :
       $$-50 = 7 \times (-8) + 6$$
       Comme $0 \le 6 < 7$, le quotient est $-8$ et le reste est $6$.
-      Attention : ce n'est ni l'oppose du reste de $50$ par $7$ (qui vaut
+      Attention : ce n'est ni l'opposé du reste de $50$ par $7$ (qui vaut
       $1$), ni un nombre négatif.
 
   - id: AR-11
@@ -831,8 +831,8 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.diviser-relation-inversee
         feedback: >
-          La divisibilite n'est pas une comparaison de taille. Par exemple
-          $5 \mid 5$ (avec $b=a$), et le fait que $-3 \mid 6$ n'a rien a
+          La divisibilité n'est pas une comparaison de taille. Par exemple
+          $5 \mid 5$ (avec $b=a$), et le fait que $-3 \mid 6$ n'a rien à
           voir avec une inégalité entre $-3$ et $6$.
       - id: D
         text: "$a$ et $b$ ont le même reste dans une division"
@@ -841,14 +841,14 @@ items:
         feedback: >
           Tu confonds "diviser" et "être congrus". $a \equiv c \pmod{n}$
           signifie que $a$ et $c$ ont le même reste modulo $n$ ; "$b$
-          divise $a$" est une tout autre relation, ou $a$ est un multiple
+          divise $a$" est une tout autre relation, où $a$ est un multiple
           exact de $b$ (reste $0$ dans la division de $a$ par $b$).
     correct_feedback: >
       Exact. $b \mid a$ signifie qu'il existe $k \in \mathbb{Z}$ tel que
       $a = bk$ : $a$ est un multiple de $b$, ou encore la division de $a$
       par $b$ a un reste nul.
     solution: |
-      Par définition, $b$ divise $a$ (note $b \mid a$) lorsqu'il existe un
+      Par définition, $b$ divise $a$ (noté $b \mid a$) lorsqu'il existe un
       entier $k$ tel que
       $$a = bk$$
       Autrement dit, $a$ est un multiple de $b$ ; de façon équivalente, le
@@ -870,8 +870,8 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.congruence-puissance-mal-reduite
         feedback: >
-          Tu as sans doute reduit $100$ modulo $3$ correctement
-          ($100 = 3\times33+1$) mais oublie le "+1" a la fin :
+          Tu as sans doute réduit $100$ modulo $3$ correctement
+          ($100 = 3\times33+1$) mais oublié le "+1" à la fin :
           $2^{100} \equiv 2^{3\times33} \times 2^1$, et il reste ce
           facteur $2^1 = 2$, pas $1$.
       - id: B
@@ -882,7 +882,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.congruence-puissance-mal-reduite
         feedback: >
-          Tu as du te tromper dans le reste de $100$ par $3$ :
+          Tu as dû te tromper dans le reste de $100$ par $3$ :
           $100 = 3\times33+1$, donc le reste est $1$ (pas $2$). Avec un
           reste de $2$ on trouverait $2^2=4$, mais ici c'est bien $2^1=2$.
       - id: D
@@ -929,7 +929,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.critere-divisibilite-mal-applique
         feedback: >
-          Le critère "somme des chiffres" sert a tester la DIVISIBILITE
+          Le critère "somme des chiffres" sert à tester la DIVISIBILITÉ
           par $9$ (reste $0$ si la somme des chiffres est un multiple de
           $9$), mais ici $17$ n'est pas un multiple de $9$ : $3725$ n'est
           pas divisible par $9$.
@@ -945,14 +945,14 @@ items:
           reste modulo $10$, pas modulo $9$. Les deux tests (chiffre des
           unités, somme des chiffres) ne servent pas au même modulo.
     correct_feedback: >
-      Exact. Comme $10 \equiv 1 \pmod 9$, tout nombre est congru a la
+      Exact. Comme $10 \equiv 1 \pmod 9$, tout nombre est congru à la
       somme de ses chiffres modulo $9$. Ici $3+7+2+5=17$, et
       $17 = 9\times1+8$, donc $3725 \equiv 8 \pmod 9$.
     solution: |
-      Propriété : un entier est congru, modulo $9$, a la somme de ses
+      Propriété : un entier est congru, modulo $9$, à la somme de ses
       chiffres (car $10 \equiv 1 \pmod 9$). Ici :
       $$3+7+2+5 = 17$$
-      Comme $17 \ge 9$, on reduit encore :
+      Comme $17 \ge 9$, on réduit encore :
       $$17 = 9 \times 1 + 8$$
       Le reste de $3725$ par $9$ est donc $8$.
 
@@ -1019,13 +1019,13 @@ items:
         text: "le dernier reste non nul de la suite des divisions"
         correct: true
       - id: B
-        text: "le dernier reste obtenu (c'est-a-dire $0$)"
+        text: "le dernier reste obtenu (c'est-à-dire $0$)"
         correct: false
         misconception: mc.math.maths_arithmetique.pgcd-plus-grand-oublie
         feedback: >
-          $0$ est le signal d'ARRÊT de l'algorithme (on s'arrete quand le
+          $0$ est le signal d'ARRÊT de l'algorithme (on s'arrête quand le
           reste devient nul), mais ce n'est pas le résultat. Le PGCD est
-          le reste non nul juste AVANT, a l'étape précédente.
+          le reste non nul juste AVANT, à l'étape précédente.
       - id: C
         text: "le dernier quotient obtenu"
         correct: false
@@ -1040,19 +1040,19 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.pgcd-plus-grand-oublie
         feedback: >
-          S'arrêter des la première division est premature : il faut
+          S'arrêter dès la première division est prématuré : il faut
           répéter la division (diviseur précédent par reste précédent)
-          jusqu'a obtenir un reste nul. C'est le DERNIER reste non nul,
+          jusqu'à obtenir un reste nul. C'est le DERNIER reste non nul,
           pas le premier, qui est le PGCD.
     correct_feedback: >
       Exact. On divise, on remplace le couple (dividende, diviseur) par
-      (diviseur, reste), et on repete jusqu'a un reste nul : le PGCD est
-      le dernier reste non nul rencontre.
+      (diviseur, reste), et on répète jusqu'à un reste nul : le PGCD est
+      le dernier reste non nul rencontré.
     solution: |
       L'algorithme d'Euclide repose sur la propriété $\mathrm{PGCD}(a,b)
-      = \mathrm{PGCD}(b, r)$ ou $r$ est le reste de $a$ par $b$. On
-      repete : diviser, garder (diviseur, reste), jusqu'a tomber sur un
-      reste nul. Le PGCD cherche est alors le dernier reste NON NUL
+      = \mathrm{PGCD}(b, r)$ où $r$ est le reste de $a$ par $b$. On
+      répète : diviser, garder (diviseur, reste), jusqu'à tomber sur un
+      reste nul. Le PGCD cherché est alors le dernier reste NON NUL
       obtenu, pas $0$ lui-même et pas un quotient.
 
   - id: AR-16
@@ -1084,24 +1084,24 @@ items:
         misconception: mc.math.maths_arithmetique.bezout-portee
         feedback: >
           L'égalité $8\times(-1)+9\times1=1$ est une combinaison linéaire,
-          pas une relation de divisibilite directe. Ni $8$ ne divise $9$
+          pas une relation de divisibilité directe. Ni $8$ ne divise $9$
           (car $9=8\times1+1$), ni $9$ ne divise $8$.
       - id: D
         text: "On ne peut rien conclure sans calculer $\\mathrm{PGCD}(8,9)$"
         correct: false
         misconception: mc.math.maths_arithmetique.bezout-portee
         feedback: >
-          C'est justement la réciproque de Bezout qui permet de conclure
-          directement : des qu'on exhibe des entiers $u,v$ avec
+          C'est justement la réciproque de Bézout qui permet de conclure
+          directement : dès qu'on exhibe des entiers $u,v$ avec
           $au+bv=1$, on sait que $\mathrm{PGCD}(a,b)=1$, sans avoir
           besoin de refaire l'algorithme d'Euclide.
     correct_feedback: >
-      Exact. Des qu'on trouve des entiers $u,v$ avec $au+bv=1$, le
-      théorème de Bezout (sa réciproque) garantit que
+      Exact. Dès qu'on trouve des entiers $u,v$ avec $au+bv=1$, le
+      théorème de Bézout (sa réciproque) garantit que
       $\mathrm{PGCD}(a,b)=1$ : ici $8$ et $9$ sont premiers entre eux.
     solution: |
       L'égalité donnée, $8\times(-1)+9\times1=1$, est une relation de
-      Bezout pour $(8,9)$ : elle exhibe des entiers $u=-1$, $v=1$ tels
+      Bézout pour $(8,9)$ : elle exhibe des entiers $u=-1$, $v=1$ tels
       que $8u+9v=1$. Or tout diviseur commun de $8$ et $9$ divise aussi
       $8u+9v=1$, donc ce diviseur commun vaut $1$. Ainsi
       $\mathrm{PGCD}(8,9)=1$ : $8$ et $9$ sont premiers entre eux (bien
@@ -1122,7 +1122,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.bezout-portee
         feedback: >
-          Le théorème de Bezout garantit l'existence de $u,v$ avec
+          Le théorème de Bézout garantit l'existence de $u,v$ avec
           $au+bv=\mathrm{PGCD}(a,b)$, pas avec $au+bv=1$ en général. Ici
           $\mathrm{PGCD}(6,4)=2 \neq 1$, donc $6u+4v=1$ n'a pas de
           solution.
@@ -1176,7 +1176,7 @@ items:
         misconception: mc.math.maths_arithmetique.gauss-condition-ignoree
         feedback: >
           Le théorème de Gauss ("$a\mid bc$ et $\mathrm{PGCD}(a,b)=1$
-          entrainent $a\mid c$") a une HYPOTHÈSE : $a$ premier avec $b$.
+          entraînent $a\mid c$") a une HYPOTHÈSE : $a$ premier avec $b$.
           Ici $\mathrm{PGCD}(6,4)=2$ et $\mathrm{PGCD}(6,9)=3$, aucune des
           deux hypothèses n'est vérifiée : Gauss ne s'applique pas, et de
           fait ni $6\mid4$ ni $6\mid9$.
@@ -1185,7 +1185,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.gauss-condition-ignoree
         feedback: >
-          Repartir les facteurs de $6$ entre $4$ et $9$ ne prouve pas que
+          Répartir les facteurs de $6$ entre $4$ et $9$ ne prouve pas que
           $6$ divise l'un des deux. $2\mid4$ et $3\mid9$ sont vrais, mais
           il faudrait TOUT le facteur $6$ dans un seul des deux nombres
           pour que $6\mid4$ ou $6\mid9$ ; ce n'est le cas ni pour $4$
@@ -1195,7 +1195,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.gauss-condition-ignoree
         feedback: >
-          Le produit $4\times9=36$ est déjà donne dans l'énoncé, et on
+          Le produit $4\times9=36$ est déjà donné dans l'énoncé, et on
           sait même que $6\mid36$. La question n'est pas de calculer le
           produit mais de savoir si un diviseur du produit doit diviser
           l'un des facteurs : la réponse dépend des PGCD, pas d'un calcul
@@ -1212,7 +1212,7 @@ items:
       Le théorème de Gauss dit : si $a\mid bc$ ET $\mathrm{PGCD}(a,b)=1$,
       alors $a\mid c$. Ici $a=6$, et on veut tester $b=4$ ou $b=9$ :
       $$\mathrm{PGCD}(6,4) = 2 \neq 1 \qquad \mathrm{PGCD}(6,9) = 3 \neq 1$$
-      L'hypothèse de Gauss echoue dans les deux cas : le théorème ne
+      L'hypothèse de Gauss échoue dans les deux cas : le théorème ne
       s'applique pas. Et de fait, $6\nmid4$ (car $4<6$) et $6\nmid9$ (car
       $9=6\times1+3$) : le produit $4\times9=36$ est divisible par $6$
       sans qu'aucun des facteurs ne le soit.
@@ -1267,12 +1267,12 @@ items:
       (divisible par $4$ et $6$, pas par $24$).
     solution: |
       Si $\mathrm{PGCD}(a,b)=1$, alors "divisible par $a$ et par $b$"
-      entraine "divisible par $ab$" (conséquence de Gauss). Mais ici :
+      entraîne "divisible par $ab$" (conséquence de Gauss). Mais ici :
       $$\mathrm{PGCD}(4,6) = 2 \neq 1$$
       l'hypothèse manque, et la conclusion peut être fausse.
       Contre-exemple : $c=12$ est divisible par $4$ ($12=4\times3$) et
       par $6$ ($12=6\times2$), mais pas par $24$. En réalité, "divisible
-      par $4$ et $6$" entraine seulement "divisible par
+      par $4$ et $6$" entraîne seulement "divisible par
       $\mathrm{PPCM}(4,6)=12$", pas par $24$.
 
   - id: AR-20
@@ -1291,38 +1291,38 @@ items:
         misconception: mc.math.maths_arithmetique.primalite-test-incomplet
         feedback: >
           Il ne suffit pas de tester $2, 3, 5, 7$ : $143$ n'est divisible
-          par aucun d'eux, mais il faut continuer jusqu'a
+          par aucun d'eux, mais il faut continuer jusqu'à
           $\sqrt{143}\approx12$. Or $143 = 11\times13$, et $11 \le 12$ :
-          le test s'est arrete trop tot.
+          le test s'est arrêté trop tôt.
       - id: B
         text: "Non : $143 = 11 \\times 13$"
         correct: true
       - id: C
-        text: "Non, car tout nombre impair supérieur à $100$ est compose"
+        text: "Non, car tout nombre impair supérieur à $100$ est composé"
         correct: false
         misconception: mc.math.maths_arithmetique.primalite-test-incomplet
         feedback: >
           Cette règle est fausse : il existe des nombres premiers
-          impairs supérieurs a $100$ (par exemple $101$, $103$...). La
+          impairs supérieurs à $100$ (par exemple $101$, $103$...). La
           bonne conclusion "$143$ n'est pas premier" vient de la
           factorisation $143=11\times13$, pas d'une règle générale sur
           la taille.
       - id: D
-        text: "On ne peut pas savoir sans tester tous les entiers jusqu'a $142$"
+        text: "On ne peut pas savoir sans tester tous les entiers jusqu'à $142$"
         correct: false
         misconception: mc.math.maths_arithmetique.primalite-test-incomplet
         feedback: >
-          Il suffit de tester les diviseurs jusqu'a
-          $\sqrt{143}\approx12$ : si aucun entier de $2$ a $12$ ne divise
+          Il suffit de tester les diviseurs jusqu'à
+          $\sqrt{143}\approx12$ : si aucun entier de $2$ à $12$ ne divise
           $143$, alors $143$ est premier. Ici $11$ divise $143$, donc il
-          n'est pas nécessaire (ni utile) d'aller jusqu'a $142$.
+          n'est pas nécessaire (ni utile) d'aller jusqu'à $142$.
     correct_feedback: >
       Exact. $143 = 11\times13$ : $143$ admet un diviseur autre que $1$
       et lui-même, il n'est donc pas premier.
     solution: |
       Pour tester si $143$ est premier, il suffit d'essayer les
-      diviseurs premiers jusqu'a $\sqrt{143} \approx 11{,}96$, donc
-      jusqu'a $11$ inclus : $2, 3, 5, 7, 11$. On trouve
+      diviseurs premiers jusqu'à $\sqrt{143} \approx 11{,}96$, donc
+      jusqu'à $11$ inclus : $2, 3, 5, 7, 11$. On trouve
       $$143 = 11 \times 13$$
       $143$ admet un diviseur autre que $1$ et $143$ : il n'est pas
       premier.
@@ -1344,7 +1344,7 @@ items:
         misconception: mc.math.maths_arithmetique.pgcd-vs-ppcm
         feedback: >
           C'est le PPCM, pas le PGCD : tu as pris pour chaque facteur
-          premier l'exposant le plus GRAND (et garde tous les facteurs,
+          premier l'exposant le plus GRAND (et gardé tous les facteurs,
           même ceux qui n'apparaissent que dans un seul nombre). Le PGCD,
           lui, ne garde que les facteurs COMMUNS, avec l'exposant le plus
           PETIT.
@@ -1353,9 +1353,9 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.pgcd-plus-grand-oublie
         feedback: >
-          Tu as garde chaque facteur premier commun une seule fois
-          (exposant $1$), sans prendre le plus PETIT exposant present
-          dans les deux decompositions. Pour $2$, le plus petit exposant
+          Tu as gardé chaque facteur premier commun une seule fois
+          (exposant $1$), sans prendre le plus PETIT exposant présent
+          dans les deux décompositions. Pour $2$, le plus petit exposant
           est $\min(3,2)=2$, pas $1$ : il faut $2^2$, pas $2^1$.
       - id: C
         text: "$12 = 2^2 \\times 3$"
@@ -1365,17 +1365,17 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.pgcd-vs-ppcm
         feedback: >
-          Tu as garde les bons exposants pour $2$ et $3$, mais aussi $5$
+          Tu as gardé les bons exposants pour $2$ et $3$, mais aussi $5$
           et $7$, qui n'apparaissent chacun que dans UN SEUL des deux
           nombres. Le PGCD ne retient que les facteurs premiers communs
-          aux deux decompositions.
+          aux deux décompositions.
     correct_feedback: >
       Exact. Le PGCD se lit en gardant chaque facteur premier COMMUN,
       avec le plus PETIT exposant : $2^{\min(3,2)} \times 3^{\min(2,1)}
       = 2^2\times3 = 12$. Le facteur $5$ (absent de $84$) et $7$ (absent
       de $360$) ne sont pas retenus.
     solution: |
-      à partir des decompositions
+      à partir des décompositions
       $$360 = 2^3\times3^2\times5 \qquad 84 = 2^2\times3\times7$$
       le PGCD garde les facteurs premiers COMMUNS avec le plus PETIT
       exposant :
@@ -1421,9 +1421,9 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.diviser-relation-inversee
         feedback: >
-          "Diviser" n'est pas "être égal a". Par exemple $7 \mid
+          "Diviser" n'est pas "être égal à". Par exemple $7 \mid
           14\times3$ (car $14\times3=42=7\times6$) et $7\mid14$, sans que
-          $7$ soit égal à $14$ ni a $3$.
+          $7$ soit égal à $14$ ni à $3$.
       - id: D
         text: "$7 \\mid a$ ou $7 \\mid b$"
         correct: true
@@ -1434,7 +1434,7 @@ items:
     solution: |
       Supposons $7 \nmid a$. Comme $7$ est premier, ses seuls diviseurs
       sont $1$ et $7$ ; si $7\nmid a$, alors $\mathrm{PGCD}(7,a)=1$. Le
-      théorème de Gauss s'applique alors a $7 \mid ab$ avec
+      théorème de Gauss s'applique alors à $7 \mid ab$ avec
       $\mathrm{PGCD}(7,a)=1$, donc $7 \mid b$. On a donc toujours $7\mid
       a$ ou $7 \mid b$ (au moins l'un des deux, pas forcément les deux).
 
@@ -1458,7 +1458,7 @@ items:
         misconception: mc.math.maths_arithmetique.diophantienne-critere-existence
         feedback: >
           $15$ et $6$ ne sont en effet pas premiers entre eux
-          ($\mathrm{PGCD}(15,6)=3$), mais cela n'empeche pas les
+          ($\mathrm{PGCD}(15,6)=3$), mais cela n'empêche pas les
           solutions d'exister. Le critère exact est : $ax+by=c$ a des
           solutions si et seulement si $\mathrm{PGCD}(a,b)$ DIVISE $c$.
           Ici $3\mid9$, donc il y a bien des solutions.
@@ -1477,21 +1477,21 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.diophantienne-critere-existence
         feedback: >
-          Le signe ou la positivité de $9$ n'a rien a voir avec
+          Le signe ou la positivité de $9$ n'a rien à voir avec
           l'existence de solutions entières. Le critère est
-          arithmetique : $\mathrm{PGCD}(15,6)=3$ doit diviser $9$, ce qui
+          arithmétique : $\mathrm{PGCD}(15,6)=3$ doit diviser $9$, ce qui
           est vrai ici, mais pas parce que $9$ est positif.
     correct_feedback: >
       Exact. $ax+by=c$ a des solutions entières si et seulement si
       $\mathrm{PGCD}(a,b) \mid c$. Ici $\mathrm{PGCD}(15,6)=3$ et
-      $3\mid9$ (puisque $9=3\times3$), donc l'équation a une infinite de
+      $3\mid9$ (puisque $9=3\times3$), donc l'équation a une infinité de
       solutions.
     solution: |
       Critère d'existence : $ax+by=c$ a des solutions dans
       $\mathbb{Z}^2$ si et seulement si $\mathrm{PGCD}(a,b) \mid c$.
       $$\mathrm{PGCD}(15,6) = 3$$
       Or $3 \mid 9$ (car $9 = 3\times3$), donc l'équation $15x+6y=9$
-      admet bien des solutions entières (une infinite, obtenues à partir
+      admet bien des solutions entières (une infinité, obtenues à partir
       d'une solution particulière).
 
   - id: AR-24
@@ -1525,28 +1525,28 @@ items:
           Le coefficient de $x$ est correct, mais il y a une erreur de
           signe sur $y$ : pour que $5x+3y$ reste constant quand $x$
           augmente de $3t$, $y$ doit DIMINUER de $5t$ (pas augmenter),
-          car $5\times3t = 3\times5t$ doit être compense par un signe
-          oppose.
+          car $5\times3t = 3\times5t$ doit être compensé par un signe
+          opposé.
       - id: D
         text: "$x = 2,\\quad y = -3$ (solution unique)"
         correct: false
         misconception: mc.math.maths_arithmetique.solution-unique-vs-infinie
         feedback: >
           Une équation $ax+by=c$ avec $\mathrm{PGCD}(a,b)=1$ (ici $=1$) a
-          une INFINITE de solutions entières, pas une seule : $(2,-3)$
+          une INFINITÉ de solutions entières, pas une seule : $(2,-3)$
           n'est qu'UNE solution particulière parmi toute une famille
-          parametree par $t\in\mathbb{Z}$.
+          paramétrée par $t\in\mathbb{Z}$.
     correct_feedback: >
       Exact. Si $(x_0,y_0)=(2,-3)$ est une solution de $5x+3y=1$, la
-      solution générale s'obtient en ajoutant a $x_0$ un multiple de $3$
-      (le coefficient de $y$) et en retranchant a $y_0$ le même multiple
+      solution générale s'obtient en ajoutant à $x_0$ un multiple de $3$
+      (le coefficient de $y$) et en retranchant à $y_0$ le même multiple
       de $5$ (le coefficient de $x$) : $x=2+3t$, $y=-3-5t$.
     solution: |
-      On soustrait la solution particulière a l'équation générale :
+      On soustrait la solution particulière à l'équation générale :
       $$5x+3y = 1 = 5\times2+3\times(-3)$$
       $$5(x-2) + 3(y+3) = 0 \quad\Longrightarrow\quad 5(x-2) = -3(y+3)$$
       Comme $\mathrm{PGCD}(5,3)=1$, le théorème de Gauss donne
-      $5 \mid (y+3)$, donc $y+3 = -5t$ pour un entier $t$, d'ou
+      $5 \mid (y+3)$, donc $y+3 = -5t$ pour un entier $t$, d'où
       $y=-3-5t$, puis $x-2 = 3t$, soit $x=2+3t$. La solution générale
       est
       $$x = 2+3t, \quad y = -3-5t, \quad t \in \mathbb{Z}$$
@@ -1567,8 +1567,8 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.solution-unique-vs-infinie
         feedback: >
-          Des qu'une équation $ax+by=c$ a UNE solution (avec
-          $\mathrm{PGCD}(a,b) \mid c$), elle en a une INFINITE : à partir
+          Dès qu'une équation $ax+by=c$ a UNE solution (avec
+          $\mathrm{PGCD}(a,b) \mid c$), elle en a une INFINITÉ : à partir
           d'une solution particulière $(x_0,y_0)$, on obtient toutes les
           autres par $x=x_0+\frac{b}{d}t$, $y=y_0-\frac{a}{d}t$,
           $t\in\mathbb{Z}$.
@@ -1581,7 +1581,7 @@ items:
           $\mathrm{PGCD}(112,76)=4$ et $4\mid8$ (car $8=4\times2$) :
           l'équation a bien des solutions.
       - id: C
-        text: "Il y en a une infinite, car $4 \\mid 8$"
+        text: "Il y en a une infinité, car $4 \\mid 8$"
         correct: true
       - id: D
         text: "Il y en a exactement $8$"
@@ -1589,13 +1589,13 @@ items:
         misconception: mc.math.maths_arithmetique.solution-unique-vs-infinie
         feedback: >
           Le nombre $8$ qui apparaît ici est le second membre de
-          l'équation, pas un compte de solutions. Des que
+          l'équation, pas un compte de solutions. Dès que
           $\mathrm{PGCD}(a,b)$ divise $c$, l'ensemble des solutions
           entières est infini, pas un nombre fini égal à $c$.
     correct_feedback: >
       Exact. Comme $\mathrm{PGCD}(112,76)=4$ et $4\mid8$, l'équation
       $112x+76y=8$ admet des solutions, et comme pour toute équation de
-      ce type, elle en admet une infinite (parametrees par $t\in
+      ce type, elle en admet une infinité (paramétrées par $t\in
       \mathbb{Z}$).
     solution: |
       Critère d'existence : $ax+by=c$ a des solutions dans
@@ -1603,8 +1603,8 @@ items:
       $$\mathrm{PGCD}(112,76) = 4$$
       et $4 \mid 8$ (car $8 = 4\times2$), donc l'équation admet des
       solutions. Comme pour toute équation linéaire diophantienne
-      resoluble, l'ensemble des solutions n'est jamais réduit a un
-      point : il y en a une infinite, parametrees par $t \in \mathbb{Z}$.
+      résoluble, l'ensemble des solutions n'est jamais réduit à un
+      point : il y en a une infinité, paramétrées par $t \in \mathbb{Z}$.
 
   - id: AR-26
     rung: "R8"
@@ -1622,7 +1622,7 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.solution-mise-a-echelle
         feedback: >
-          $(-2,3)$ verifie $112x+76y=4$, pas $8$ : c'est la relation de
+          $(-2,3)$ vérifie $112x+76y=4$, pas $8$ : c'est la relation de
           départ, non mise à l'échelle. Il faut multiplier toute
           l'identité par $8/4=2$ pour atteindre le second membre voulu.
       - id: B
@@ -1630,15 +1630,15 @@ items:
         correct: false
         misconception: mc.math.maths_arithmetique.solution-mise-a-echelle
         feedback: >
-          Tu as multiplie seulement $y$ par $2$, en oubliant $x$. Pour
-          passer de $112x+76y=4$ a $112x+76y=8$, il faut multiplier LES
+          Tu as multiplié seulement $y$ par $2$, en oubliant $x$. Pour
+          passer de $112x+76y=4$ à $112x+76y=8$, il faut multiplier LES
           DEUX coordonnées par le même facteur $2$.
       - id: C
         text: "$(-8, 12)$, obtenue en multipliant l'identité de départ par $k = 4$"
         correct: false
         misconception: mc.math.maths_arithmetique.solution-mise-a-echelle
         feedback: >
-          Tu as multiplie par $c=8$ au lieu de $c/d = 8/4 = 2$.
+          Tu as multiplié par $c=8$ au lieu de $c/d = 8/4 = 2$.
           L'identité de départ vaut déjà $4$ ; il suffit de la
           multiplier par $2$ (pas par $8$) pour obtenir $8$.
       - id: D
@@ -1701,10 +1701,10 @@ items:
       premier, mais ils n'ont aucun facteur premier commun, donc
       $\mathrm{PGCD}(35,18)=1$ : ils sont premiers entre eux.
     solution: |
-      Decomposons en facteurs premiers :
+      Décomposons en facteurs premiers :
       $$35 = 5 \times 7 \qquad 18 = 2 \times 3^2$$
       Ni $35$ (deux facteurs premiers distincts) ni $18$ (facteurs $2$
-      et $3$) n'est premier. Mais ces deux decompositions n'ont aucun
+      et $3$) n'est premier. Mais ces deux décompositions n'ont aucun
       facteur premier commun, donc
       $$\mathrm{PGCD}(35, 18) = 1$$
       $35$ et $18$ sont premiers entre eux, bien qu'aucun des deux ne
@@ -3866,7 +3866,7 @@ coverage_summary:
     contradiction à deux valeurs (AR-36) et l'extraction d'un inverse
     combinée à une congruence donnée (AR-37), pas seulement la réduction
     d'exposant ou le choix de forme (AR-28/33/34/35).
-    Recompté une troisième fois le 2026-09-27 (dette d'examen, § arithmetique,
+    Recompté une troisième fois le 2026-09-27 (dette d'examen, § arithmétique,
     GAP-A) : `congruence-lineaire-mal-resolue` entre à l'inventaire et rejoint
     d'emblée le lot à marge nulle (count: 3, AR-38/39/40) — dixième famille à
     ce statut. Aucune autre famille n'est touchée par cette édition ; R5 passe

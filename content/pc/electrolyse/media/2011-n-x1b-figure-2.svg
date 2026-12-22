@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : schéma d’un dispositif d’électrolyse. Un récipient contient une solution de nitrate d’argent. À gauche, une plaque de cuivre y est entièrement plongée ; elle est reliée à un générateur G par un interrupteur K, dessiné ouvert. À droite, une électrode de graphite, hachurée, y plonge et est reliée au même générateur. Aucun signe n’est écrit aux bornes du générateur.">
+  <!--
+    Sujet 2011 N, Chimie, « Partie I : Etude quantitative d'une électrolyse », figure 2 (page 3 du sujet, alloschool course-421).
+    Redessiné sur les cotes du scan ; les libellés sont ceux de l'original, qui ne marque pas les bornes du générateur.
+  -->
+  <rect x="83.6" y="271.7" width="239.8" height="90.2" fill="var(--figure-grid)"/>
+  <path d="M 83.6 271.7 H 323.4" fill="none" stroke="var(--figure-ink)" stroke-width="1"/>
+  <path d="M 83.6 231 V 361.9 H 323.4 V 231" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M 171.6 59.4 H 148.5 V 132 M 148.5 180.4 V 283.8 M 259.6 59.4 H 279.4 V 246.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <circle cx="215.6" cy="59.4" r="44" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <text x="215.6" y="66" fill="var(--figure-ink)" font-size="18" text-anchor="middle">G</text>
+  <circle cx="148.5" cy="132" r="2.9" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <circle cx="148.5" cy="180.4" r="2.9" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M 148.5 180.4 L 130.9 133.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="156.2" y="160.6" fill="var(--figure-ink)" font-size="13">K</text>
+  <rect x="136.4" y="283.8" width="23.1" height="67.1" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <rect x="268.4" y="246.4" width="23.1" height="105.6" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M 268.4 277.2 L 291.5 255.2 M 268.4 291.5 L 291.5 269.5 M 268.4 305.8 L 291.5 283.8 M 268.4 320.1 L 291.5 298.1 M 268.4 334.4 L 291.5 312.4 M 268.4 348.7 L 291.5 326.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M 268.4 259.6 L 281.6 246.4 M 280.5 352 L 291.5 341" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <text x="57.2" y="154" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Plaque de</text>
+  <text x="57.2" y="172.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">cuivre</text>
+  <path d="M77 181.5L128.8 278.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M133.1 286L125.3 280L132.4 276.2z" fill="var(--figure-ink)"/>
+  <text x="300.3" y="149.6" fill="var(--figure-ink)" font-size="13">Électrode</text>
+  <text x="300.3" y="168.3" fill="var(--figure-ink)" font-size="13">de graphite</text>
+  <path d="M338.8 176L299.6 238.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M294.8 246.4L296.2 236.6L303 240.9z" fill="var(--figure-ink)"/>
+  <text x="365.2" y="309.1" fill="var(--figure-ink)" font-size="13">Solution de</text>
+  <text x="365.2" y="327.8" fill="var(--figure-ink)" font-size="13">nitrate d’argent</text>
+  <path d="M358.6 311.3L312.6 311.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M303.6 311.3L312.6 307.3L312.6 315.3z" fill="var(--figure-ink)"/>
+  <text x="203.5" y="404.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

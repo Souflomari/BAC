@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 208" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Vue en perspective de trois éléments sur pied. À gauche, une source laser envoie un faisceau horizontal sur une plaque qui porte une fente verticale de largeur a. À droite, un écran porte cinq taches alignées ; la plus grande est au centre. De la fente partent un pointillé horizontal vers la tache centrale et un trait qui atteint le bord de cette tache ; l’angle entre les deux est marqué θ. Une double flèche L mesure la tache centrale, une double flèche D la distance de la fente à l’écran.">
+  <!--
+    Sujet 2025 R, Exercice 2, figure sans numéro (upload-87492, page 3). Relevé au pixel sur le scan, échelle 0,46.
+  -->
+  <path d="M56.9 98.6L56.9 178.2" stroke="var(--figure-ink)" stroke-width="4" fill="none"/>
+  <ellipse cx="56.9" cy="184.6" rx="21" ry="10" fill="var(--figure-ink)"/>
+  <path d="M205 120.2L205 178.2" stroke="var(--figure-ink)" stroke-width="4" fill="none"/>
+  <ellipse cx="205" cy="184.6" rx="21" ry="10" fill="var(--figure-ink)"/>
+  <path d="M410.2 129.4L410.2 178.2" stroke="var(--figure-ink)" stroke-width="4" fill="none"/>
+  <ellipse cx="408.8" cy="184.6" rx="21" ry="10" fill="var(--figure-ink)"/>
+  <rect x="14.6" y="69.2" width="78.2" height="29.4" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <rect x="92.8" y="77" width="13.3" height="14.7" fill="var(--figure-ink)" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M161.8 42L246 59.5L246.9 129L162.3 111.5z" stroke="var(--figure-ink)" stroke-width="1.4" fill="var(--figure-surface)"/>
+  <path d="M332 12.1L476.4 43L476.4 142.3L332.9 112.9z" stroke="var(--figure-ink)" stroke-width="1.4" fill="var(--figure-surface)"/>
+  <path d="M106.1 84.4L202.3 84.4" stroke="var(--figure-accent)" stroke-width="2.4" fill="none"/>
+  <rect x="200.4" y="57.7" width="4" height="57.5" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M206 83.4H394.1" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/>
+  <path d="M206 83.4L388.1 74.2" stroke="var(--figure-accent)" stroke-width="1.6" fill="none"/>
+  <ellipse cx="346.7" cy="62.7" rx="8.3" ry="3.7" fill="var(--figure-ink)" transform="rotate(11 346.7 62.7)"/>
+  <ellipse cx="368.3" cy="68.3" rx="10.6" ry="4.6" fill="var(--figure-ink)" transform="rotate(11 368.3 68.3)"/>
+  <ellipse cx="406.5" cy="80.2" rx="19.8" ry="6" fill="var(--figure-ink)" transform="rotate(11 406.5 80.2)"/>
+  <ellipse cx="441.5" cy="89.4" rx="10.1" ry="4.6" fill="var(--figure-ink)" transform="rotate(11 441.5 89.4)"/>
+  <ellipse cx="465.4" cy="94.5" rx="8.3" ry="3.7" fill="var(--figure-ink)" transform="rotate(11 465.4 94.5)"/>
+  <path d="M393.8 65.2L422.9 71.8" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M427.7 72.9L421.5 68.4L420.2 74.2z" fill="var(--figure-ink)"/>
+  <path d="M389 64.1L395.2 68.6L396.5 62.7z" fill="var(--figure-ink)"/>
+  <text x="413" y="62.3" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+  <path d="M325.1 77.5V83.4" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <text x="316.4" y="71.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+  <path d="M215.2 141.4L399.1 141.4" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M404.7 141.4L396.7 137.9L396.7 144.9z" fill="var(--figure-ink)"/>
+  <path d="M209.6 141.4L217.6 144.9L217.6 137.9z" fill="var(--figure-ink)"/>
+  <text x="311.8" y="158.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">D</tspan></text>
+  <text x="14.6" y="61.4" fill="var(--figure-ink)" font-size="13">Source laser</text>
+  <text x="174.7" y="36.5" fill="var(--figure-ink)" font-size="13">Fente de largeur <tspan font-style="italic">a</tspan></text>
+  <text x="401" y="22.7" fill="var(--figure-ink)" font-size="13">Écran</text>
+</svg>

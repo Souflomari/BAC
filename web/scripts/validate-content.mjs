@@ -770,6 +770,7 @@ for (const dir of dirs) {
         }
 
         katexField("bank.yaml", `${eId}.intro`, e?.intro);
+        katexField("bank.yaml", `${eId}.note_maison`, e?.note_maison);
 
         // Sourcing gate — SAME contract as exercises.yaml (authoring-side only,
         // never rendered). "sourced" needs year + session in the note; under
@@ -1237,7 +1238,7 @@ for (const dir of dirs) {
   //    n'y a rien à arbitrer. Un pointeur que le lecteur ne peut pas suivre
   //    n'a aucune lecture correcte.
   {
-    const RENDU_TXT = new Set(["intro", "stem", "reasoning", "note", "text", "feedback",
+    const RENDU_TXT = new Set(["intro", "note_maison", "stem", "reasoning", "note", "text", "feedback",
       "solution", "correct_feedback", "title", "part", "math", "caption"]);
     // Trois motifs, chacun sans lecture correcte pour un élève :
     //   (a) le renvoi vers une note d'auteur (commentaire YAML, invisible) ;
@@ -1312,7 +1313,7 @@ for (const dir of dirs) {
   //    comprendre. Restaurée. Une porte sans cette exemption REFERAIT ce
   //    dégât en le déclarant conforme.
   {
-    const RENDU_TXT = new Set(["intro", "stem", "reasoning", "note", "text", "feedback",
+    const RENDU_TXT = new Set(["intro", "note_maison", "stem", "reasoning", "note", "text", "feedback",
       "solution", "correct_feedback", "title", "part", "math", "caption"]);
     // Pas de sentinelle arrière : une première version excluait « R4 » suivi
     // d'une virgule et masquait ainsi une vraie fuite (« dit R1, est qu'il
@@ -1445,7 +1446,7 @@ for (const dir of dirs) {
   //    demande de LIRE (quel est le second chapitre ?) — la porte dit qu'il y a
   //    un défaut, elle ne devine pas le numéro.
   {
-    const RENDU_TXT = new Set(["intro", "stem", "reasoning", "note", "text", "feedback",
+    const RENDU_TXT = new Set(["intro", "note_maison", "stem", "reasoning", "note", "text", "feedback",
       "solution", "correct_feedback", "title", "part", "math", "caption"]);
     const REPET = /chapitres?\s+(\d+)\s+et\s+(\d+)/gi;
     const doubles = [];
@@ -1545,7 +1546,7 @@ for (const dir of dirs) {
   //    ABC-12), jamais devinés : une notion ne peut citer que ses propres
   //    items, et un préfixe inventé ferait crier la porte sur du texte sain.
   {
-    const RENDU_TXT = new Set(["intro", "stem", "reasoning", "note", "text", "feedback",
+    const RENDU_TXT = new Set(["intro", "note_maison", "stem", "reasoning", "note", "text", "feedback",
       "solution", "correct_feedback", "title", "part", "math", "caption"]);
     const prefixes = new Set();
     const recolte = (n) => {
@@ -1625,7 +1626,7 @@ for (const dir of dirs) {
   //    même le fond du propos. Une exclusion ajoutée « par prudence » ne
   //    protège rien ; une exclusion appuyée sur un cas mesuré, si.
   {
-    const RENDU_TXT = new Set(["intro", "stem", "reasoning", "note", "text", "feedback",
+    const RENDU_TXT = new Set(["intro", "note_maison", "stem", "reasoning", "note", "text", "feedback",
       "solution", "correct_feedback", "title", "part", "math", "caption"]);
     const FILIERE = new RegExp(
       "\\bau\\s+pixel\\b" +
@@ -1767,7 +1768,7 @@ for (const dir of dirs) {
   //    règle : si une notion est nommée (« … » ou **gras**) AVANT le renvoi
   //    dans le même champ, on se tait.
   {
-    const RENDU_TXT = new Set(["intro", "stem", "reasoning", "note", "text", "feedback",
+    const RENDU_TXT = new Set(["intro", "note_maison", "stem", "reasoning", "note", "text", "feedback",
       "solution", "correct_feedback", "title", "part", "math", "caption"]);
     const nbChapitres = (md.match(/^##\s/gm) || []).length;
     const horsBornes = [];
@@ -1935,7 +1936,7 @@ for (const dir of dirs) {
   //    dans un fichier REVIEW-*.md, qui documente le défaut — les fichiers
   //    de revue ne sont pas rendus et ne sont pas examinés ici.
   {
-    const RENDU_TXT = new Set(["intro", "stem", "reasoning", "note", "text", "feedback",
+    const RENDU_TXT = new Set(["intro", "note_maison", "stem", "reasoning", "note", "text", "feedback",
       "solution", "correct_feedback", "title", "part", "math", "caption"]);
     // La barre oblique ET le tiret : « chapitre 4/4 » comme « chapitre 4-4 ».
     // Le tiret n'est retenu que si les DEUX nombres sont ÉGAUX — « chapitre

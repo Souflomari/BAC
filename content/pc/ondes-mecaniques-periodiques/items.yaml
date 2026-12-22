@@ -1801,11 +1801,11 @@ items:
           La largeur de l'ouverture ne suffit jamais à elle seule :
           c'est sa comparaison à $\lambda$ qui décide. À $20\ \text{Hz}$,
           $\lambda = c/f = 0{,}20/20 = 1{,}0\ \text{cm}$, donc
-          $a = 2\lambda$ — l'ouverture est large devant l'onde. À
+          $a = 2\lambda$ — l'ouverture est plus large que la longueur d'onde. À
           $5{,}0\ \text{Hz}$, $\lambda = 0{,}20/5{,}0 = 4{,}0\ \text{cm}$,
           donc $a = \lambda/2$ : la même ouverture, sans avoir bougé
-          d'un dixième de millimètre, est devenue étroite devant cette
-          onde plus longue. C'est le rapport $a/\lambda$ qui commande
+          d'un dixième de millimètre, est devenue plus étroite que la
+          longueur d'onde. C'est le rapport $a/\lambda$ qui commande
           l'étalement, jamais $a$ seule.
       - id: C
         text: >-
@@ -1837,19 +1837,19 @@ items:
           pas parce que l'ouverture aurait modifié la vitesse de
           propagation.
     correct_feedback: >
-      À $20\ \text{Hz}$, $a = 2\lambda$ : l'ouverture est large devant
-      l'onde, l'étalement est faible. En ramenant le vibreur à
+      À $20\ \text{Hz}$, $a = 2\lambda$ : l'ouverture est plus large
+      que la longueur d'onde, l'étalement est modéré. En ramenant le vibreur à
       $5{,}0\ \text{Hz}$ sans toucher à l'ouverture, $\lambda$ passe à
       $4{,}0\ \text{cm}$ et $a = \lambda/2$ : la même ouverture, devenue
-      étroite devant cette onde plus longue, produit un étalement
+      plus étroite que la longueur d'onde, produit un étalement
       nettement plus marqué.
     solution: |
       $$\lambda_1 = \frac{c}{f_1} = \frac{0{,}20}{20} = 1{,}0\ \text{cm}, \qquad \frac{a}{\lambda_1} = \frac{2{,}0}{1{,}0} = 2$$
       $$\lambda_2 = \frac{c}{f_2} = \frac{0{,}20}{5{,}0} = 4{,}0\ \text{cm}, \qquad \frac{a}{\lambda_2} = \frac{2{,}0}{4{,}0} = 0{,}50$$
       L'ouverture, physiquement, n'a pas changé. Ce qui a changé, c'est
-      le rapport $a/\lambda$ : de $2$ (ouverture large devant l'onde,
-      peu de diffraction) à $0{,}50$ (ouverture étroite devant l'onde,
-      diffraction marquée). Ni $c$ ni la largeur $a$ n'interviennent
+      le rapport $a/\lambda$ : de $2$ (ouverture plus large que
+      la longueur d'onde, étalement modéré) à $0{,}50$ (ouverture plus
+      étroite, diffraction marquée). Ni $c$ ni la largeur $a$ n'interviennent
       dans ce renversement — seule $\lambda$, fixée par la nouvelle
       fréquence de la source, en est responsable.
 

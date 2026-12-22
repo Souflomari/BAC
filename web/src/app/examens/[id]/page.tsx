@@ -10,12 +10,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { listEpreuves, getEpreuve, epreuveTitre, filiereLabel } from "@/lib/examens";
+import { listEpreuves, getEpreuve, epreuveTitre, filiereLabel, type ExamExercice } from "@/lib/examens";
 import { frenchTypography } from "@/lib/frenchTypography";
 import { formatPoints } from "@/lib/bareme";
 import { EpreuveShell, type EpreuveData } from "@/components/examens/EpreuveShell";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
+import { loadNotion } from "@/lib/content";
+import { pilotesDuChapitre } from "@/lib/pilotes";
+import type { FiliereId, SubjectId } from "@/lib/curriculum";
+import { figuresDesEnonces } from "@/lib/figuresEnonceServeur";
 
 // Toutes les valeurs valides sont connues au build (generateStaticParams) ;
 // une adresse inconnue reçoit alors la page « introuvable » PRÉRENDUE — en-tête,
@@ -61,6 +65,28 @@ function numeroSurLaCopie(label: string | undefined, id: string, parIdentifiant:
   return m ? parseInt(m[1], 10) : null;
 }
 
+/** Les filières de l'application qui passent cette épreuve (« SExp » : PC et SVT ont la même épreuve de maths). */
+const FILIERES_DE: Record<string, FiliereId[]> = { SPC: ["pc"], SM: ["sm-a", "sm-b"], SExp: ["pc", "svt"] };
+
+/** Les leçons interactives du chapitre d'un morceau, celles que cette filière étudie. */
+function leconsDe(x: ExamExercice, filiere: string) {
+  const ids = FILIERES_DE[filiere] ?? [];
+  return pilotesDuChapitre(x.subject as SubjectId, x.notionSlug)
+    .filter((l) => !l.filieres || l.filieres.some((f) => ids.includes(f)))
+    .map((l) => ({ cle: l.cle, titre: frenchTypography(l.titre) }));
+}
+
+/** Les figures de l'énoncé d'un morceau, lues dans le `media/` de sa notion. */
+function figuresDe(x: ExamExercice) {
+  const notion = loadNotion(`${x.subject}/${x.notionSlug}`);
+  if (!notion) return undefined;
+  return figuresDesEnonces(
+    [x.entry.intro, ...x.entry.questions.map((q) => q.stem)],
+    notion.mediaSvgs,
+    notion.mediaStages
+  );
+}
+
 export default function EpreuvePage({ params }: { params: { id: string } }) {
   const ep = getEpreuve(params.id);
   if (!ep) notFound();
@@ -79,6 +105,7 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
       subject: x.subject,
       notionSlug: x.notionSlug,
       notionTitle: frenchTypography(x.notionTitle),
+      lecons: leconsDe(x, ep.filiere),
       // TYPOGRAPHIE FRANÇAISE SUR LE TEXTE NON-MARKDOWN (2026-09-05).
       // `intro`, `stem` et `reasoning` passent par MdBlock, donc par
       // `remarkFrenchTypography`. Ces quatre champs-ci sont rendus en texte
@@ -91,11 +118,14 @@ export default function EpreuvePage({ params }: { params: { id: string } }) {
       titre: frenchTypography(x.entry.title),
       baremeTotal: x.entry.baremeTotal,
       intro: x.entry.intro,
+      noteMaison: x.entry.noteMaison,
+      figures: figuresDe(x),
       questions: x.entry.questions.map((q) => ({
         id: q.id,
         part: (q as { part?: string }).part
           ? frenchTypography((q as { part?: string }).part as string)
           : (q as { part?: string }).part,
+        partOfficiel: q.partOfficiel,
         stem: q.stem,
         reasoning: q.reasoning,
       })),

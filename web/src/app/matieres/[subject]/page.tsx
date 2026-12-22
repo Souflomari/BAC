@@ -4,9 +4,8 @@
  * Catalogue des unités et chapitres d'une matière :
  *   - en-tête sobre avec la couverture réelle du cadre affichée une seule fois
  *     en `GeistMono` (`header [data-couverture]`, contrat `dom-truth.mjs:426`) ;
- *   - accès discret à la leçon interactive lorsqu'elle existe pour la matière
- *     (nombre d'exercices lu depuis `CATALOGUE`, jamais saisi en dur) ;
- *   - liste des unités et chapitres (`ChapterList`).
+ *   - liste des unités et chapitres (`ChapterList`) : les leçons interactives
+ *     d'abord (nombre d'exercices lu depuis `CATALOGUE`), le cours écrit ensuite.
  */
 
 import type { Metadata } from "next";
@@ -17,7 +16,6 @@ import { CATALOGUE } from "@/components/pilote/exercices/catalogue";
 import { getSubject, subjectChapterCount, subjectAvailableCount, SUBJECTS, type SubjectId } from "@/lib/curriculum";
 import { subjectLabel } from "@/lib/subjects";
 import { pilotesDeLUnite, pilotesDuChapitre, type LeconPilote } from "@/lib/pilotes";
-import { Link } from "@/components/ui/Lien";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ChapterList, type UnitView } from "@/components/curriculum/ChapterList";
@@ -36,37 +34,6 @@ const vuePilote = (p: LeconPilote) => ({
   nbExercices: CATALOGUE_EXERCICES[p.cle]?.length ?? 0,
   filieres: p.filieres,
 });
-
-const PILOTE_PAR_MATIERE: Partial<
-  Record<
-    SubjectId,
-    {
-      cle: string;
-      href: string;
-      titre: string;
-      description: string;
-    }
-  >
-> = {
-  maths: {
-    cle: "logarithme",
-    href: "/pilote/logarithme",
-    titre: "Fonction logarithme",
-    description: "De Napier à la définition du bac",
-  },
-  pc: {
-    cle: "radioactivite",
-    href: "/pilote/radioactivite",
-    titre: "Décroissance radioactive",
-    description: "De Becquerel au carbone 14",
-  },
-  svt: {
-    cle: "expression-genetique",
-    href: "/pilote/expression-genetique",
-    titre: "Expression de l’information génétique",
-    description: "Du gène à la protéine, la drépanocytose lettre par lettre",
-  },
-};
 
 export function generateStaticParams() {
   return (Object.keys(SUBJECTS) as SubjectId[]).map((subject) => ({ subject }));
@@ -93,9 +60,6 @@ export default function SubjectPage({ params }: { params: { subject: string } })
       .filter((n) => n.subject === subject.id)
       .map((n) => [n.slug, n])
   );
-
-  const pilote = PILOTE_PAR_MATIERE[subject.id];
-  const nbExercicesPilote = pilote ? (CATALOGUE_EXERCICES[pilote.cle]?.length ?? 0) : 0;
 
   // Chaque chapitre conserve sa restriction `filieres` ; le resserrement par
   // filière se fait côté client dans `ChapterList` (composant client).
@@ -171,31 +135,6 @@ export default function SubjectPage({ params }: { params: { subject: string } })
         )}
         <div aria-hidden="true" className="mt-6 h-0.5 bg-accent" />
       </header>
-
-      {pilote && (
-        <aside
-          aria-label="Leçon interactive disponible"
-          className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border border-subtle bg-surface-raised p-4 bp-medium:p-5"
-        >
-          <div className="min-w-0">
-            <p className="font-mono text-caption uppercase tracking-eyebrow text-tertiary">
-              Nouveau format guidé{nbExercicesPilote > 0 ? ` · ${nbExercicesPilote} exercices` : ""}
-            </p>
-            <p className="mt-0.5 font-display text-h4 font-bold text-primary">
-              {pilote.titre}
-            </p>
-            <p className="text-body-sm text-secondary">
-              {pilote.description}
-            </p>
-          </div>
-          <Link
-            href={pilote.href}
-            className="inline-flex min-h-touch items-center whitespace-nowrap text-body-sm font-semibold text-primary underline decoration-border-soft underline-offset-4 hover:text-signal focus-ring"
-          >
-            Ouvrir la leçon interactive →
-          </Link>
-        </aside>
-      )}
 
       <ChapterList subject={subject.id} units={units} />
     </PageShell>

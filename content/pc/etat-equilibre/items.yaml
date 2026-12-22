@@ -1523,7 +1523,7 @@ items:
     solution: |
       K ne dépend que de l'équation de la réaction et de la température. Doubler
       les concentrations initiales, diluer, ou changer le volume modifient
-      l'état initial (donc tau et la valeur instantanee de Qr), mais jamais K.
+      l'état initial (donc tau et la valeur instantanée de Qr), mais jamais K.
       Seul un changement de température peut modifier K. La bonne réponse est
       donc « aucune de ces opérations ».
 

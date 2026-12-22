@@ -85,6 +85,13 @@ const navigateur = await chromium.launch({
   executablePath: process.env.PW_CHROMIUM_PATH || "/opt/pw-browsers/chromium",
 });
 const page = await navigateur.newPage({ viewport: { width: 360, height: 780 } });
+// Une épreuve commencée est retrouvée au rechargement (« Reprendre l'épreuve ») :
+// chaque passage repart d'une épreuve neuve, sinon le sujet n'est plus mesuré.
+await page.addInitScript(() => {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith("bac-examen:")) localStorage.removeItem(k);
+  } catch { /* stockage indisponible : rien à effacer */ }
+});
 
 // UNE PAGE DONT LA FEUILLE DE STYLE MANQUE N'EST PAS UNE PAGE (2026-09-05) : un
 // serveur `next start` qui survit au `next build` suivant sert un HTML qui

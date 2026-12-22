@@ -163,6 +163,11 @@
 .pilote .fb { font-size: 1rem; line-height: 1.5; margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--color-border-soft); }
 .pilote .fb:empty { display: none; }
 /* ce qui suit la réponse à un pari (une formule, une précision) */
+.pilote .refaire { margin-top: 20px; padding-top: 4px; border-top: 1px solid var(--color-border-soft); }
+.pilote .refaire p { margin: 0; font-size: 1rem; line-height: 1.5; }
+.pilote .refaire ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 1rem; line-height: 1.6; color: var(--color-text-secondary); }
+.pilote .refaire li.ok { color: var(--color-text-primary); }
+.pilote .refaire-go { margin-top: 12px; min-height: 48px; padding: 0 18px; font: 700 1rem var(--font-ui); cursor: pointer; color: var(--color-text-primary); background: none; border: 1px solid var(--color-text-primary); }
 .pilote .apres:not(:empty) { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
 .pilote .apres .formula { font-size: 1.0625rem; padding: 6px 14px; margin: 0 0 8px; }
 .pilote .ctl { display: grid; gap: 16px; margin: 6px 0 12px; }
@@ -184,8 +189,10 @@
 .pilote .next { margin-top: 16px; padding: 14px 0; border-top: 2px solid var(--color-text-primary); }
 .pilote .next ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 1rem; line-height: 1.45; list-style: decimal; }
 /* la fin d'une leçon (V3) : une ligne de résultat, une action — le détail se déplie */
-.pilote .lien-exos { display: inline-block; margin: 8px 0 4px; font: 700 1rem var(--font-ui); padding: 12px 16px; border: 2px solid var(--color-text-primary); color: var(--color-text-primary); text-decoration: none; }
-.pilote .lien-exos:hover { background: var(--color-surface-container-low); }
+.pilote .lien-exos { display: inline-block; margin: 8px 0 4px; font: 700 1rem var(--font-ui); padding: 12px 16px; border: 2px solid var(--color-text-primary); background: var(--color-text-primary); color: var(--color-surface-base); text-decoration: none; }
+.pilote .lien-exos:hover { background: var(--color-text-secondary); }
+/* au bilan, « Recommencer » passe en contour : l'action utile (les exercices) est la plus visible */
+.pilote:has(.lien-exos) .nav .primary { background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-border-soft); font-weight: 500; }
 .pilote .lien-exos:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
 .pilote details.detail { margin-top: 14px; font-size: 1rem; line-height: 1.5; }
 .pilote details.detail summary { cursor: pointer; font-weight: 600; color: var(--color-text-secondary); }

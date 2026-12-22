@@ -131,7 +131,7 @@ notion: pc/systemes-oscillants
 entries:
   # ── bk-2018-n-x4b — 2018 N, Exercice IV (Partie II) : oscillateur solide-ressort, étude énergétique ──
   - id: bk-2018-n-x4b
-    title: "Étude énergétique d'un pendule élastique solide-ressort : lecture graphique et travail de la force de rappel"
+    title: "Pendule élastique horizontal : étude énergétique"
     source:
       year: 2018
       session: normale
@@ -153,17 +153,11 @@ entries:
         2026-07-11 ; docs/sujets/pc/systemes-oscillants.md, statut
         « vérifié ») — une seule passe de vérification enregistrée pour
         cette entrée (contrairement aux sujets 2023/2025 ci-dessous, relus
-        en plusieurs passes). LECTURE DE LA FIGURE 4 : le doc source porte
-        la mention « (lecture à confirmer) » sur le sens de départ de la
-        courbe, jamais levée dans docs/sujets/pc/systemes-oscillants.md
-        elle-même — un écart entre le statut « vérifié » de l'entrée et
-        cette réserve non résolue, à signaler (drapeau reporté à
-        l'orchestrateur). Le sens retenu ici (départ au minimum,
-        x(0) = -Xm, φ = π) est ALIGNÉ sur celui déjà établi et publié pour
-        le sommet de leçon r-bac (exercises.yaml, marqueur
-        [[exercise:r-bac]]), qui exploite le même sujet et conclut à ce même
-        départ — cohérent avec la figure 4 telle que décrite (minimum à
-        t=0, maximum à t=0,5 s, retour au minimum à t=1 s). RECOUPEMENT
+        en plusieurs passes). LECTURE DE LA FIGURE 4, reprise sur le
+        scan p. 8 le 2026-12-22 et confirmée par le corrigé d'AlloSchool :
+        la courbe part de son MAXIMUM (+6 cm) à t = 0, y revient à 0,5 s
+        puis à 1 s ; donc T0 = 0,5 s et φ = 0. L'ancienne lecture (départ
+        au minimum, T0 = 1 s, φ = π) était fausse. RECOUPEMENT
         ASSUMÉ avec le sommet de leçon (voir la note éditoriale en tête de
         fichier) : r-bac ne transcrit que les questions d'oscillation
         (Xm, T0, φ) de cette Partie II ; cette entrée transcrit les TROIS
@@ -173,8 +167,8 @@ entries:
         r-bac dans chute-mouvements-plans/bank.yaml. À l'arbitrage de
         l'owner si l'on préfère écarter cette entrée, ou n'y garder que la
         question 1, pour éviter le chevauchement de contenu sur la même
-        page. Physique re-dérivée et cohérente : x(t1=0,5 s) = +Xm (demi-
-        période après le départ au minimum), Epe1 = ½.K.Xm² ≈ 6,3.10⁻² J ;
+        page. Physique re-dérivée et cohérente : x(t1=0,5 s) = +Xm (une
+        période après le départ), Epe1 = ½.K.Xm² ≈ 6,3.10⁻² J ;
         A et B (les deux écarts maximaux) ont |xA| = |xB| = Xm donc
         Epe(A) = Epe(B), d'où W_AB(F) = 0 J exactement — cohérent avec le
         théorème de l'énergie cinétique (vA = vB = 0, ΔEc = 0). SCOPE NOTE
@@ -183,7 +177,9 @@ entries:
         jamais énoncée comme formule dans cette leçon — pontée au point
         d'usage.
     intro: |-
-      **Étude énergétique d'un oscillateur mécanique (solide-ressort) (examen national, session normale 2018, Exercice IV — Partie II).**
+      *Les parties I et II sont indépendantes.*
+
+      **Partie II- Étude énergétique d'un oscillateur mécanique (solide-ressort)**
 
       On modélise une partie d'une machine mécanique par un oscillateur horizontal, constitué d'un solide $(S)$, de centre d'inertie $G$ et de masse $m$ fixé à l'extrémité d'un ressort horizontal à spires non jointives de masse négligeable et de raideur $K = 35\ \text{N.m}^{-1}$.
 
@@ -197,41 +193,42 @@ entries:
 
       On repère la position de $G$ à un instant $t$ par l'abscisse $x$ dans le repère $(O, \vec{i})$ (figure 3).
 
+      [[figure:2018-n-x4b-figure-3]]
+
       On choisit la position de $G$ à l'état d'équilibre ($x = 0$) comme référence de l'énergie potentielle élastique.
 
       L'équation horaire du mouvement de $G$ s'écrit sous la forme : $x(t) = X_m \cos\left(\dfrac{2\pi t}{T_0} + \varphi\right)$.
 
       La courbe de la figure 4 représente les variations de l'abscisse $x$ en fonction du temps.
 
-      **Figure 3 (schéma) :** ressort horizontal fixé par une extrémité à un support mural, l'autre extrémité attachée au solide $(S)$ (centre d'inertie $G$) posé sur un plan horizontal ; axe $(O, \vec{i})$ horizontal orienté vers la droite, origine $O$ à la position d'équilibre, abscisse $x$.
-
-      **Figure 4 (courbe) :** $x\ (\text{cm})$ en fonction de $t\ (\text{s})$ ; sinusoïde ; ordonnées graduées $-6,\ -3,\ 3,\ 6$ ; abscisses repérées aux valeurs $0{,}5$ et $1$. La courbe part de son minimum à $t=0$, remonte jusqu'à son maximum au repère $t=0{,}5\ \text{s}$, puis revient à son minimum au repère $t=1\ \text{s}$ ; ses extrema se posent exactement sur les deux graduations extrêmes.
+      [[figure:2018-n-x4b-figure-4]]
     questions:
       - id: q1
-        part: "Partie II — Lire le graphe $x(t)$ et déterminer les caractéristiques du mouvement"
         stem: |-
           **(0,75 pt)** Déterminer les valeurs de $X_m$, $T_0$ et $\varphi$.
         reasoning: |-
-          Comme au chapitre 3 (« Déterminer $X_m$ et $\varphi$ à partir des conditions initiales »), on lit d'abord $X_m$ et $T_0$ directement sur le graphe : $X_m$ est l'écart maximal atteint (l'amplitude), $T_0$ la durée d'un cycle complet — ici entre deux minima consécutifs ($t=0$ et $t=1\ \text{s}$), cohérente avec un passage par le maximum exactement à mi-chemin ($t=0{,}5\ \text{s}=T_0/2$). Pour $\varphi$, on utilise les conditions initiales lues sur la courbe : $x(0)=-X_m$ et $v(0)=0$ (la courbe part d'un extremum, tangente horizontale) — c'est le « Premier lancer » du chapitre 3, mais avec un départ côté négatif plutôt que positif, donc $\cos\varphi=-1$ plutôt que $\cos\varphi=+1$.
+          Comme au chapitre 3 (« Déterminer $X_m$ et $\varphi$ à partir des conditions initiales »), on lit d'abord $X_m$ et $T_0$ sur le graphe. $X_m$ est l'écart maximal atteint. $T_0$ est la durée d'un cycle complet, ici entre deux maxima consécutifs : $t = 0$ et $t = 0{,}5\ \text{s}$. Attention à la graduation $1\ \text{s}$ : la courbe y a déjà fait deux cycles.
+
+          Pour $\varphi$, on utilise le départ de la courbe : $x(0) = X_m$, avec une tangente horizontale, donc $v(0) = 0$. C'est le « Premier lancer » du chapitre 3.
         steps:
-          - math: 'X_m = 6{,}0\ \text{cm} = 6{,}0\times10^{-2}\ \text{m} \qquad T_0 = 1\ \text{s}'
-            note: "Lecture directe sur la figure 4 : Xm est l'écart maximal (chapitre 3), T0 la durée entre deux minima consecutifs (t=0 et t=1s)."
-          - math: 'x(0) = X_m\cos\varphi = -X_m \implies \cos\varphi = -1 \implies \varphi = \pi\ \text{rad}'
-            note: "Départ au minimum (chapitre 3, même geste que le Premier lancer mais cote négatif) : x(0) = -Xm."
-          - math: 'v(0) = -X_m\,\omega_0\sin\varphi = -X_m\,\omega_0\sin\pi = 0'
-            note: "Controle : la vitesse initiale est bien nulle (sin pi = 0), conforme au lâcher sans vitesse."
+          - math: 'X_m = 6{,}0\ \text{cm} = 6{,}0\times10^{-2}\ \text{m} \qquad T_0 = 0{,}5\ \text{s}'
+            note: "Lecture sur la figure 4 : X_m est l'écart maximal, T_0 la durée entre deux maxima consécutifs (t = 0 et t = 0,5 s)."
+          - math: 'x(0) = X_m\cos\varphi = X_m \implies \cos\varphi = 1 \implies \boxed{\varphi = 0}'
+            note: "La courbe part de son maximum : x(0) = X_m."
+          - math: 'v(0) = -X_m\,\omega_0\sin\varphi = 0'
+            note: "Contrôle : la vitesse initiale est bien nulle (sin 0 = 0), comme le veut un lâcher sans vitesse."
       - id: q2
         stem: |-
           **(0,5 pt)** Trouver la valeur de l'énergie potentielle élastique $E_{pe1}$ du système mécanique à la date $t_1 = 0{,}5\ \text{s}$.
         reasoning: |-
-          le chapitre 6 donne l'expression de l'énergie potentielle élastique comme un résultat, $E_{pe}=\frac12Kx^2$ — pas encore démontrée à ce stade du cours (la démonstration est au chapitre Aspects énergétiques), mais utilisable directement ici. Il faut d'abord la position $x(t_1)$, obtenue en réinjectant $t_1$ dans l'équation horaire trouvée à la question précédente.
+          Le chapitre 6 donne l'expression de l'énergie potentielle élastique comme un résultat, $E_{pe}=\frac12Kx^2$ — pas encore démontrée à ce stade du cours (la démonstration est au chapitre Aspects énergétiques), mais utilisable directement ici. Il faut d'abord la position $x(t_1)$, obtenue en réinjectant $t_1$ dans l'équation horaire trouvée à la question précédente.
         steps:
-          - math: 'x(t_1) = X_m\cos\left(\frac{2\pi}{T_0}t_1+\varphi\right) = 6{,}0\times10^{-2}\cos\left(2\pi\times0{,}5+\pi\right)'
-            note: "On reinjecte t1 = 0,5 s dans l'équation horaire (question 1) : T0 = 1 s, phi = pi."
+          - math: 'x(t_1) = X_m\cos\left(\frac{2\pi}{T_0}t_1+\varphi\right) = 6{,}0\times10^{-2}\cos\left(\frac{2\pi\times0{,}5}{0{,}5}\right)'
+            note: "On reporte t1 = 0,5 s dans l'équation horaire de la question 1 : T0 = 0,5 s et φ = 0."
           - math: 'x(t_1) = 6{,}0\times10^{-2}\cos(2\pi) = 6{,}0\times10^{-2}\ \text{m}'
-            note: "cos(2 pi) = 1 : a t1 = 0,5 s = T0/2, le solide est revenu a l'extremum oppose, ici +Xm."
+            note: "t1 vaut exactement une période : le solide est revenu à son point de départ, x = +X_m. La figure 4 le montre aussi."
           - math: 'E_{pe1} = \frac{1}{2}K\,x(t_1)^2 = \frac{1}{2}\times35\times(6{,}0\times10^{-2})^2'
-            note: "Formule du chapitre 6, Epe = (1/2) K x^2, appliquee a x(t1)."
+            note: "Formule du chapitre 6, Epe = (1/2) K x^2, appliquée à x(t1)."
           - math: '\boxed{E_{pe1} \approx 6{,}3\times10^{-2}\ \text{J}}'
             note: "Application numérique."
       - id: q3
@@ -272,12 +269,12 @@ entries:
   # Proposition : garder les quatre entrées, elles couvrent quatre niveaux de
   # difficulté de lecture graphique croissants. À l'arbitrage de l'owner.
   - id: bk-2022-r-x4b
-    title: "Pendule élastique horizontal : nature du mouvement, équation différentielle par la deuxième loi de Newton, et raideur déduite d'une période lue sans ambiguïté"
+    title: "Pendule élastique horizontal"
     source:
       year: 2022
       session: rattrapage
       filiere: "SPC"
-      exercise_label: "Exercice 4 — §2 : Mouvement d'un oscillateur mécanique (pendule élastique horizontal)"
+      exercise_label: "Exercice 4 — Partie 2 : Étude du mouvement d'un oscillateur mécanique"
     bareme_total: 1.75
     duration_min: 10
     sourcing:
@@ -317,22 +314,21 @@ entries:
         aucune amplitude, aucune phase et aucune énergie n'y sont demandées,
         seulement la nature du mouvement et la raideur.
     intro: |-
-      **Étude du mouvement d'un oscillateur mécanique (examen national, session de rattrapage 2022 — Exercice 4, Partie 2, 1,75 points).**
+      *Les parties 1 et 2 sont indépendantes.*
 
-      *Les parties 1 et 2 de cet exercice sont indépendantes. La Partie 1 — un solide sur un plan incliné, avec frottement — est traitée à part, sous la notion « Lois de Newton ». Rien de ce qui suit n'en dépend.*
+      **Partie 2 : Étude du mouvement d'un oscillateur mécanique**
 
       Un oscillateur mécanique horizontal est constitué d'un solide $(S)$, de masse $m = 0{,}5\ \text{kg}$, fixé à l'extrémité libre d'un ressort $(R)$ à spires non jointives, de masse négligeable et de raideur $k$. L'autre extrémité du ressort est liée à un support fixe.
 
       Pour étudier le mouvement du centre d'inertie $G$ du solide $(S)$, on choisit un repère $(O,\ \vec{i}\,)$ lié à un référentiel terrestre supposé galiléen. On repère, à un instant de date $t$, la position de $G$ par son abscisse $x$ dans le repère $(O,\ \vec{i}\,)$. La position de $G$ à l'équilibre est confondue avec l'origine $O$ de l'axe $(Ox)$ (figure 3).
 
+      [[figure:2022-r-x4b-figure-3]]
+
       On écarte $(S)$ de sa position d'équilibre et on le lâche, sans vitesse initiale, à la date $t = 0$. $(S)$ se met alors à osciller sans frottement. On visualise, à l'aide d'un dispositif informatique approprié, la courbe $x = f(t)$ (figure 4).
 
-      **Figure 3 (schéma).** Dispositif horizontal : à gauche, un support vertical dessiné comme une **barre pleine verte**, posée sur le sol ; le ressort $(R)$, dessiné en spires horizontales, étiqueté « $(R)$ » au-dessus, relie le support au solide $(S)$ (rectangle grisé, étiqueté « $(S)$ » au-dessus, point noir « $G$ » à l'intérieur). Le point $O$ est marqué sur l'axe au niveau de l'extrémité du ressort côté solide, avec le vecteur unitaire $\vec{i}$ (petite flèche vers la droite) juste à sa droite ; l'axe horizontal en pointillés se prolonge des deux côtés et se termine à droite par la flèche « x ». **Seul le sol est hachuré** — une bande de hachures obliques sous toute la largeur du dispositif ; le support de gauche, lui, n'est pas hachuré. Légende : « Figure 3 ».
-
-      **Figure 4 (courbe).** Axe des ordonnées $x\ (\text{cm})$ gradué $4,\ 2,\ 0,\ -2,\ -4$ (quadrillage principal noir de pas $2\ \text{cm}$ ; le cadre s'arrête exactement à $\pm 4\ \text{cm}$) ; axe des abscisses $t\ (\text{s})$ chiffré $0{,}5,\ 1,\ 1{,}5$ (traits principaux noirs tous les $0{,}25\ \text{s}$, chiffrage un trait sur deux ; le bord gauche est $t = 0$ et le bord droit exactement $t = 2\ \text{s}$) ; sous-quadrillage fin bleu à $5$ subdivisions par carreau principal ($0{,}05\ \text{s}$ et $0{,}4\ \text{cm}$). Cosinusoïde : $x = +4\ \text{cm}$ à $t = 0$, zéro descendant à $t = 0{,}25\ \text{s}$, minimum $-4\ \text{cm}$ à $t = 0{,}5\ \text{s}$, zéro montant à $t = 0{,}75\ \text{s}$, maximum $+4\ \text{cm}$ à $t = 1\ \text{s}$, minimum $-4\ \text{cm}$ à $t = 1{,}5\ \text{s}$, et retour à $+4\ \text{cm}$ au bord droit du cadre ($t = 2\ \text{s}$). Légende : « Figure 4 ».
+      [[figure:2022-r-x4b-figure-4]]
     questions:
       - id: q1
-        part: "1 — La nature du mouvement, avant tout calcul"
         stem: |-
           **1.** (0,25 pt) Préciser la nature du mouvement de $G$.
         reasoning: |-
@@ -348,10 +344,9 @@ entries:
         steps:
           - math: 'x(t) = X_m\cos(\omega_0 t + \varphi)'
             note: "Forme de la solution de l'oscillateur harmonique (chapitre 2) : la courbe cosinus de la figure 4 en est la signature."
-          - math: '\boxed{\text{mouvement rectiligne sinusoidal (harmonique), non amorti}}'
+          - math: '\boxed{\text{mouvement rectiligne sinusoïdal (harmonique), non amorti}}'
             note: "Rectiligne : G reste sur l'axe (O,i). Amplitude constante d'un maximum au suivant : sans frottement, régime périodique (chapitre 7)."
       - id: q2
-        part: "2 — Le modèle, établi et non récité"
         stem: |-
           **2.** (0,75 pt) Établir, en appliquant la deuxième loi de Newton, l'équation différentielle du mouvement de $G$.
         reasoning: |-
@@ -384,13 +379,12 @@ entries:
           - math: '\boxed{\ddot x + \frac{k}{m}\,x = 0}'
             note: "Forme standard de l'oscillateur harmonique (chapitre 2)."
       - id: q3
-        part: "3 — La raideur, sur la lecture la plus directe de la banque"
         stem: |-
           **3.** (0,75 pt) Trouver la valeur de la raideur $k$ du ressort. (On prend $\pi^2 = 10$).
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** L'équation de la question précédente donne $\omega_0^2 = k/m$, et la période propre $T_0 = 2\pi/\omega_0$ ; il ne reste qu'à lire $T_0$ sur la figure 4 et à retourner la relation — c'est le chapitre 2, la formule $T_0 = 2\pi\sqrt{m/k}$.
 
-          **La lecture de $T_0$, sur la figure la plus simple de tout ce sujet.** La courbe part de $+4\ \text{cm}$ à $t=0$, redescend, remonte, et repasse par $+4\ \text{cm}$ exactement un cycle plus tard, à $t=1\ \text{s}$. Contrairement aux deux autres pendules élastiques les plus proches de cette banque (le sujet 2023 (rattrapage) et le sujet 2025 (session normale)), il n'y a ici ni double flèche à interpréter comme un étalon de graduation (comme sur le sujet 2025 (session normale)), ni écart à mesurer entre deux extrema non consécutifs (comme sur le sujet 2023 (rattrapage)) : la période se lit directement, d'un maximum au suivant.
+          **La lecture de $T_0$, sur la figure la plus simple de tout ce sujet.** La courbe part de $+4\ \text{cm}$ à $t=0$, redescend, remonte, et repasse par $+4\ \text{cm}$ exactement un cycle plus tard, à $t=1\ \text{s}$. Il n'y a ici ni échelle de temps à déduire d'une double flèche, ni écart à mesurer entre deux extrema éloignés, comme dans d'autres sujets : la période se lit directement, d'un maximum au suivant.
 
           $$T_0 = 1\ \text{s}$$
 
@@ -413,17 +407,17 @@ entries:
           **Le piège nommé de cette question.** **Oublier d'élever $T_0$ au carré**, en écrivant directement $k = 4\pi^2 m / T_0$ — ce qui donnerait ici la même valeur numérique par pure coïncidence ($T_0=1$), un piège qui ne se révèle qu'en changeant les nombres. Reconstruis toujours la relation depuis $T_0 = 2\pi\sqrt{m/k}$ plutôt que de mémoriser une formule à trous.
         steps:
           - math: 'T_0 = 1\ \text{s}'
-            note: "Lecture directe sur la figure 4, d'un maximum au suivant : pas d'ambiguïté ici, contrairement aux deux autres pendules elastiques les plus proches de cette banque."
+            note: "Lecture directe sur la figure 4, d'un maximum au suivant : pas d'ambiguïté ici."
           - math: 'k = \frac{4\pi^2\,m}{T_0^2}'
             note: "On retourne T0 = 2.pi.racine(m/k) (chapitre 2)."
           - math: 'k = \frac{4\times10\times0{,}5}{1^2} = \frac{20}{1}'
-            note: "Application numérique, avec pi^2 = 10 impose par l'énoncé."
+            note: "Application numérique, avec pi^2 = 10 imposé par l'énoncé."
           - math: '\boxed{k = 20\ \text{N.m}^{-1}}'
             note: "Raideur du ressort."
 
   # ── bk-2023-n-x4b — 2023 N, Exercice 4 (Partie II) : la balançoire, pendule pesant ──
   - id: bk-2023-n-x4b
-    title: "La balançoire, pendule pesant : énergie potentielle, vitesse angulaire maximale et période propre"
+    title: "Mouvement d'une balançoire"
     source:
       year: 2023
       session: normale
@@ -468,62 +462,77 @@ entries:
         raisonnement des questions concernées — drapeau reporté à
         l'orchestrateur.
     intro: |-
-      **Étude du mouvement d'une balançoire (examen national, session normale 2023, Exercice 4 — Partie II).**
+      *Les deux parties sont indépendantes.*
 
-      Un enfant oscille à l'aide d'une balançoire (figure 2). On modélise la balançoire avec l'enfant par un pendule formé par un corps solide $(S)$ de masse $m$ et de centre d'inertie $G$, suspendu en un point $O$ par une tige rigide, de masse négligeable et de longueur $\ell$ pouvant effectuer un mouvement de rotation dans un plan vertical autour d'un axe horizontal $(\Delta)$ passant par $O$ (figure 3). On étudie le mouvement du pendule dans un repère $(G_0, \vec{k})$ lié à un référentiel terrestre supposé galiléen.
+      **Partie II : Étude du mouvement d'une balançoire**
+
+      Un enfant oscille à l'aide d'une balançoire (figure 2).
+
+      [[figure:2023-n-x4b-figure-2]]
+
+      On modélise la balançoire avec l'enfant par un pendule formé par un corps solide $(S)$ de masse $m$ et de centre d'inertie $G$, suspendu en un point $O$ par une tige rigide, de masse négligeable et de longueur $\ell$ pouvant effectuer un mouvement de rotation dans un plan vertical autour d'un axe horizontal $(\Delta)$ passant par $O$ (figure 3). On étudie le mouvement du pendule dans un repère $(G_0 ; \vec{k})$ lié à un référentiel terrestre supposé galiléen.
+
+      [[figure:2023-n-x4b-figure-3]]
 
       On écarte le pendule de sa position d'équilibre stable d'un angle petit $\theta_0 = 9°$, dans le sens positif, puis on le lâche sans vitesse initiale à l'instant de date $t_0 = 0$. On repère la position du pendule à un instant de date $t$ par l'abscisse angulaire $\theta$. On néglige tous les frottements et on choisit le plan horizontal passant par $G_0$ (position de $G$ à l'équilibre stable) comme état de référence de l'énergie potentielle de pesanteur ($E_{pp} = 0$).
 
-      **Données :** le moment d'inertie du pendule par rapport à l'axe de rotation $(\Delta)$ est $J_\Delta = m.\ell^2$ ; accélération de la pesanteur $g = 10\ \text{m.s}^{-2}$ ; $\ell = 2{,}4\ \text{m}$ ; pour les oscillations de faible amplitude, $\cos\theta \approx 1 - \dfrac{\theta^2}{2}$ ($\theta$ en radian).
-
-      **Figure 2 (photographie) :** photographie en couleur d'un enfant assis sur une balançoire suspendue par des chaînes/cordes à une structure, dans un cadre extérieur herbeux.
-
-      **Figure 3 (schéma) :** point $O$ en haut (étiquette « O » à gauche de la ligne, « $(\Delta)$ » à sa droite, l'axe de rotation) ; au-dessus de $O$, une courte flèche pleine orientée vers le haut, étiquetée « z » (un « z » simple, sans flèche de vecteur au-dessus). Une ligne verticale en pointillés descend de $O$ jusqu'à un point noir étiqueté « $G_0$ » (position d'équilibre de $G$). Le vecteur $\vec{k}$ est une courte flèche pleine vers le haut, tracée dans le prolongement exact de cette ligne pointillée, partant de $G_0$ ; seule l'étiquette « k » est écrite à gauche de la ligne. Une tige rigide part de $O$ et descend en oblique vers la droite jusqu'à un point noir étiqueté « $G$ » suivi de « $(S)$ ». L'angle $\theta$ est marqué par un arc fléché (pointe du côté de la tige) entre la pointillée et la tige, à mi-longueur de la tige environ (≈54 % de $|OG|$), étiquette « $\theta$ » sous l'arc. Un arc en pointillés relie $G_0$ à $G$, représentant la trajectoire circulaire du pendule.
+      **Données :**
+      - Le moment d'inertie du pendule par rapport à l'axe de rotation $(\Delta)$ est : $J_\Delta = m.\ell^2$ ;
+      - Accélération de la pesanteur : $g = 10\ \text{m.s}^{-2}$ ; $\ell = 2{,}4\ \text{m}$ ;
+      - Pour les oscillations de faible amplitude, on prend $\cos\theta \approx 1 - \dfrac{\theta^2}{2}$ ; $\theta$ en radian.
     questions:
       - id: q1
-        part: "Partie II — Étude du mouvement d'une balançoire : établir l'énergie potentielle de pesanteur"
         stem: |-
           **(0,5 pt)** Montrer que l'expression de l'énergie potentielle de pesanteur du pendule à un instant $t$ pour les oscillations de faible amplitude est : $E_{pp} = \dfrac{1}{2}mg\ell\theta^2$.
         reasoning: |-
           L'énergie potentielle de pesanteur, $E_{pp}=mgz$ (définition générale au chapitre *Aspects énergétiques*), demande ici la hauteur $z$ de $G$ au-dessus de sa position d'équilibre $G_0$ — un calcul de géométrie du cercle que ni le chapitre 4 ni le chapitre 6 ne détaillent pas à pas (chapitre 4 travaille avec les forces et les moments, pas les hauteurs). $G$ est à distance $\ell$ du pivot $O$ ; quand la tige fait l'angle $\theta$ avec la verticale, $G$ est à une profondeur $\ell\cos\theta$ sous $O$, contre $\ell$ (profondeur maximale) à l'équilibre — la différence de hauteur par rapport à $G_0$ est donc $z=\ell-\ell\cos\theta=\ell(1-\cos\theta)$. On substitue ensuite l'approximation des petites oscillations donnée dans les données, $\cos\theta\approx1-\theta^2/2$, exactement l'approximation du chapitre 4.
         steps:
           - math: 'z = \ell - \ell\cos\theta = \ell(1-\cos\theta)'
-            note: "Hauteur de G au-dessus de sa position d'équilibre G0 : géométrie du cercle de rayon ell (ni le chapitre 4 ni le chapitre 6 ne detaillent ce calcul pas a pas, il est ponte ici)."
+            note: "Hauteur de G au-dessus de sa position d'équilibre G0 : géométrie du cercle de rayon ell."
           - math: 'E_{pp} = mgz = mg\ell(1-\cos\theta)'
-            note: "Formule générale Epp = mgz (chapitre 6, renvoyee au chapitre Aspects énergétiques), appliquee a cette hauteur."
+            note: "Formule générale Epp = mgz (chapitre 6, renvoyée au chapitre Aspects énergétiques), appliquée à cette hauteur."
           - math: '1-\cos\theta \approx 1-\left(1-\frac{\theta^2}{2}\right) = \frac{\theta^2}{2}'
             note: "Approximation des petites oscillations du chapitre 4 (donnée aussi dans l'énoncé)."
           - math: '\boxed{E_{pp} \approx \frac{1}{2}mg\ell\theta^2}'
-            note: "On substitue : c'est bien la forme demandee."
+            note: "On substitue : c'est bien la forme demandée."
       - id: q2a
-        part: "2. En exploitant la conservation de l'énergie mécanique du pendule :"
         stem: |-
+          **2-** En exploitant la conservation de l'énergie mécanique du pendule :
+
           **2-1.** (0,5 pt) Déterminer la vitesse angulaire maximale $\dot\theta_{max}$ du centre d'inertie $G$.
         reasoning: |-
           La conservation de l'énergie mécanique (chapitre 6, principe des deux réservoirs, ici transposé de l'énergie élastique à l'énergie de pesanteur comme le chapitre 6 le signale explicitement en fin du chapitre) relie l'état de lâcher et le passage par l'équilibre. Au lâcher ($\theta=\theta_0$), $\dot\theta=0$ : toute l'énergie est potentielle, $E_m=E_{pp}(\theta_0)$ (question précédente). Au passage par l'équilibre ($\theta=0$), $E_{pp}=0$ : toute l'énergie est cinétique, $E_m=E_c$. Il faut ici l'énergie cinétique de ROTATION, $E_c=\frac12J_\Delta\dot\theta^2$ — une formule vue au chapitre sur la rotation d'un solide autour d'un axe fixe (le même chapitre auquel le chapitre 4 renvoie déjà pour la loi $J_\Delta\ddot\theta=\sum M_\Delta$), jamais redonnée sous cette forme énergétique dans ce cours-ci, qui ne traite l'énergie cinétique que sous sa forme de translation $\frac12mv^2$ (chapitre 6). On égalise les deux expressions de $E_m$ et on isole $\dot\theta_{max}$.
         steps:
           - math: 'E_m = E_{pp}(\theta_0) + 0 = \frac12mg\ell\theta_0^2'
-            note: "Au lachage, theta point = 0 (chapitre 6) : toute l'énergie est potentielle."
+            note: "Au lâchage, theta point = 0 (chapitre 6) : toute l'énergie est potentielle."
           - math: 'E_m = 0 + \frac12 J_\Delta\dot\theta_{max}^2 = \frac12 m\ell^2\dot\theta_{max}^2'
-            note: "Au passage par l'équilibre, Epp = 0 (chapitre 6) : toute l'énergie est cinétique de rotation, Ec = (1/2) J_Delta.theta_point^2 (chapitre rotation d'un solide, déjà mobilise au chapitre 4 pour la loi des moments)."
+            note: "Au passage par l'équilibre, Epp = 0 (chapitre 6) : toute l'énergie est cinétique de rotation, Ec = (1/2) J_Delta.theta_point^2 (chapitre rotation d'un solide, déjà mobilisé au chapitre 4 pour la loi des moments)."
           - math: '\frac12 m\ell^2\dot\theta_{max}^2 = \frac12mg\ell\theta_0^2 \implies \dot\theta_{max} = \theta_0\sqrt{\frac{g}{\ell}}'
-            note: "Conservation de l'énergie mécanique (chapitre 6) : on egalise les deux expressions et on isole theta point max ; la masse m se simplifie."
+            note: "Conservation de l'énergie mécanique (chapitre 6) : on égalise les deux expressions et on isole theta point max ; la masse m se simplifie."
           - math: '\dot\theta_{max} = \left(9\times\frac{\pi}{180}\right)\sqrt{\frac{10}{2{,}4}} = 0{,}157\times2{,}04'
             note: "Application numérique : theta0 = 9 degrés converti en radians."
           - math: '\boxed{\dot\theta_{max} \approx 0{,}32\ \text{rad.s}^{-1}}'
             note: "Cohérent avec l'ordre de grandeur d'une vraie balançoire."
       - id: q2b
         stem: |-
+          **2-** En exploitant la conservation de l'énergie mécanique du pendule :
+
           **2-2.** (0,75 pt) Établir l'équation différentielle du mouvement vérifiée par l'abscisse angulaire $\theta(t)$.
         reasoning: |-
-          On revient à la méthode directe du chapitre 4 (pendule pesant) : $J_\Delta\ddot\theta=\sum M_\Delta(\vec F_{ext})$, seul le poids produit un moment non nul (la réaction en $O$ passe par l'axe), à une distance $d=\Delta G=\ell$ ici (le centre d'inertie $G$ est à l'extrémité de la tige de longueur $\ell$). On substitue $J_\Delta=m\ell^2$ (donnée) et $d=\ell$, puis on applique l'approximation des petites oscillations, exactement comme au chapitre 4.
+          **La méthode est imposée** : la consigne « en exploitant la conservation de l'énergie mécanique » vaut aussi pour cette question. On écrit $E_m$ à un instant quelconque, puis on traduit qu'elle est constante : sa dérivée par rapport au temps est nulle.
+
+          Deux dérivées de fonctions composées suffisent : celle de $\dot\theta^2$ est $2\dot\theta\ddot\theta$, celle de $\theta^2$ est $2\theta\dot\theta$. On met alors $\dot\theta$ en facteur. Comme $\dot\theta$ n'est pas nulle à tout instant (le pendule bouge), c'est l'autre facteur qui est nul.
+
+          **Le contrôle.** La loi des moments, $J_\Delta\ddot\theta = -mg\ell\sin\theta \approx -mg\ell\theta$ (chapitre 4), redonne la même équation. Sur la copie, elle ne remplace pas la démonstration par l'énergie que l'énoncé demande.
         steps:
-          - math: 'J_\Delta\ddot\theta = -mg\ell\sin\theta'
-            note: "Loi des moments (chapitre 4), avec d = Delta G = ell (G est a l'extrémité de la tige)."
-          - math: 'm\ell^2\ddot\theta = -mg\ell\sin\theta \approx -mg\ell\theta'
-            note: "On substitue J_Delta = m.ell^2 (donnée), puis l'approximation des petites oscillations sin(theta) ~ theta (chapitre 4)."
+          - math: 'E_m = E_c + E_{pp} = \frac12 m\ell^2\dot\theta^2 + \frac12 mg\ell\theta^2'
+            note: "Énergie mécanique à un instant quelconque : Ec de rotation avec J_Delta = m.ell^2, et Epp de la question 1."
+          - math: '\frac{dE_m}{dt} = 0 \implies m\ell^2\,\dot\theta\,\ddot\theta + mg\ell\,\theta\,\dot\theta = 0'
+            note: "Frottements négligés : l'énergie mécanique est constante, donc sa dérivée est nulle."
+          - math: 'm\ell^2\,\dot\theta\left(\ddot\theta + \frac{g}{\ell}\theta\right) = 0'
+            note: "On met en facteur ; la vitesse angulaire n'est pas nulle à tout instant."
           - math: '\boxed{\ddot\theta + \frac{g}{\ell}\theta = 0}'
-            note: "On simplifie par m.ell (chapitre 4) : même forme que pour le pendule simple, cohérent avec la question suivante."
+            note: "Même équation que pour le pendule simple, cohérent avec la question suivante."
       - id: q3
         stem: |-
           **(0,5 pt)** Calculer la période propre de ce pendule sachant qu'il est analogue à un pendule simple de longueur $\ell$ et de masse $m$.
@@ -567,7 +576,7 @@ entries:
   #     des deux autres entrées ne fait ce geste.
   # Proposition : garder les trois. À l'arbitrage de l'owner.
   - id: bk-2023-r-x4b
-    title: "Pendule élastique horizontal : équation différentielle, phase à l'origine levée par le sens de départ, raideur par la période et variation de l'énergie élastique"
+    title: "Pendule élastique horizontal"
     source:
       year: 2023
       session: rattrapage
@@ -618,26 +627,25 @@ entries:
         passe de 17,75 a 20,00 pt et devient assemblable en entier dans
         Examens blancs.
     intro: |-
-      **Étude du mouvement d'un pendule élastique (examen national, session de rattrapage 2023 — Exercice 4, Partie II, 2,25 points).**
+      *Les parties I et II sont indépendantes.*
 
-      *Les parties I et II de cet exercice sont indépendantes. La Partie I — le service au volley-ball — est traitée à part, sous la notion « Chute libre et mouvements plans ». Rien de ce qui suit n'en dépend.*
+      **Partie II : Étude du mouvement d'un pendule élastique**
 
       On étudie dans cette partie le mouvement oscillatoire d'un système mécanique (solide–ressort).
 
       Ce système est constitué d'un solide $(S)$ de centre d'inertie $G$ et de masse $m = 200\ \text{g}$, et d'un ressort à spires non jointives, de masse négligeable et de raideur $k$. L'une des extrémités du ressort est fixée à un support fixe et l'autre extrémité est liée au solide $(S)$.
 
-      Ce solide peut osciller **sans frottement** sur le plan horizontal.
+      Ce solide peut osciller sans frottement sur le plan horizontal.
 
       On étudie le mouvement de $G$ dans le repère $(O, \vec{i}\,)$ lié à un référentiel terrestre considéré galiléen. On repère la position de $G$ à un instant $t$ par l'abscisse $x$ sur l'axe $(O, \vec{i}\,)$. À l'équilibre, l'abscisse de $G$ est $x = 0$ (figure 2).
 
-      On écarte $(S)$ de sa position d'équilibre **dans le sens positif** et on l'envoie à l'instant $t_0 = 0$ avec une **vitesse initiale dans le sens négatif**. La courbe de la figure 3 représente l'évolution temporelle de l'abscisse $x(t)$ de $G$.
+      [[figure:2023-r-x4b-figure-2]]
 
-      **Figure 2 (schéma).** Pendule élastique horizontal. À gauche, un mur fixe figuré par un court trait vertical hachuré en oblique ; un petit segment horizontal en part et porte le ressort, dessiné en hélice à spires bien séparées (une quinzaine de boucles), qui se relie à droite au solide $(S)$ — un rectangle grisé, à base épaissie, posé sur le plan horizontal (long trait horizontal courant sous le ressort et le solide). À l'intérieur du rectangle, la lettre « $G$ » et, à sa droite, le point matérialisant $G$ ; l'étiquette « $(S)$ » est au-dessus du rectangle. **Le solide est dessiné écarté vers la droite de sa position d'équilibre** ($x > 0$), et une verticale en pointillés descend de $G$ jusqu'à l'axe. En dessous, l'axe horizontal : il porte l'étiquette « $x'$ » sous son extrémité gauche (sans pointe de flèche de ce côté) et « $x$ » sous son extrémité droite, fléchée. Sur cet axe, l'origine « $O$ » est marquée par un petit trait vertical gras, le vecteur unitaire $\vec{i}$ est la courte flèche tracée juste à droite de $O$, et l'abscisse « $x$ » est écrite au pied de la verticale en pointillés issue de $G$. Légende « Figure 2 ».
+      On écarte $(S)$ de sa position d'équilibre dans le sens positif et on l'envoie à l'instant $t_0 = 0$ avec une vitesse initiale dans le sens négatif. La courbe de la figure 3 représente l'évolution temporelle de l'abscisse $x(t)$ de $G$.
 
-      **Figure 3 (courbe).** $x\ (\text{cm})$ en fonction de $t\ (\text{s})$, sur quadrillage à double graduation ; le sous-quadrillage est grossier — un seul trait intermédiaire par division majeure dans les deux directions, le plus petit carreau valant donc $0{,}05\ \text{s} \times 0{,}5\ \text{cm}$. Axe des ordonnées : valeurs chiffrées $1$, $0$ et $-1$, traits majeurs tous les $1\ \text{cm}$ ; le trait $+2$ est à l'intérieur du cadre, tandis que le niveau $-2\ \text{cm}$ coïncide avec le bord inférieur du cadre (le bord supérieur, lui, passe un peu au-dessus de $+2$, vers $+2{,}2\ \text{cm}$). Axe des abscisses : seules les valeurs $0{,}1$ et $0{,}2$ sont chiffrées, traits majeurs tous les $0{,}1\ \text{s}$ ; le cadre couvre $8{,}5$ divisions, soit jusqu'à $t = 0{,}85\ \text{s}$, et l'axe se prolonge au-delà par une flèche étiquetée « $t(\text{s})$ ». Sinusoïde **non amortie** : à $t = 0$ la courbe part du trait chiffré « $1$ », donc $x(0) = 1\ \text{cm}$, **en décroissant** ; elle descend jusqu'à un premier minimum tangent au trait $-2\ \text{cm}$, atteint vers $t \approx 0{,}14\ \text{s}$ ; elle remonte, coupe l'axe, et atteint un premier maximum tangent au trait $+2\ \text{cm}$ — ce maximum atteint le second trait majeur au-dessus de l'axe. Ce maximum est repéré par un segment vertical en pointillés descendant jusqu'à l'axe des abscisses, étiqueté « $t_1$ » sous l'axe, à $t_1 \approx 0{,}33\ \text{s}$. Suivent un deuxième minimum (à $\approx 0{,}53\ \text{s}$) et un deuxième maximum de même hauteur à $\approx 0{,}73\ \text{s}$, soit **quatre divisions après le premier** ; la courbe redescend ensuite et sort du cadre vers $x \approx -0{,}4\ \text{cm}$. Légende « Figure 3 », imprimée à l'intérieur du cadre, en bas à droite.
+      [[figure:2023-r-x4b-figure-3]]
     questions:
       - id: q1
-        part: "1 — Le modèle du pendule élastique"
         stem: |-
           **1-** (0,5 pt) En appliquant la deuxième loi de Newton, établir l'équation différentielle vérifiée par l'abscisse $x(t)$.
         reasoning: |-
@@ -670,7 +678,6 @@ entries:
 
           **Les deux pièges nommés de cette question.** Le premier : **écrire $\ddot{x} - \dfrac{k}{m}x = 0$**, c'est-à-dire perdre le signe. L'équation obtenue n'a plus de solution oscillante du tout — ses solutions sont des exponentielles qui divergent, ce qui contredit la figure. Le second : **faire figurer le poids** dans l'équation projetée, par réflexe de plan incliné. Ici le plan est horizontal et le poids est perpendiculaire à l'axe du mouvement : sa projection est nulle, et l'écrire est une faute, pas une précaution.
       - id: q2
-        part: "2 — Trois grandeurs, dont une qui ne se lit pas"
         stem: |-
           **2-** (0,75 pt) La solution de cette équation différentielle s'écrit $x(t) = X_m\cos\left(\dfrac{2\pi}{T_0}t + \varphi\right)$, avec $T_0$ la période propre de l'oscillateur. En vous aidant du graphe de la figure 3, déterminer les valeurs de $X_m$, $T_0$ et $\varphi$.
         reasoning: |-
@@ -715,7 +722,6 @@ entries:
 
           **Les deux pièges nommés de cette question.** Le premier, et c'est celui qui coûte le plus : **choisir $\varphi = -\pi/3$**, parce que le cosinus donne deux réponses et qu'on prend la première venue. La levée d'ambiguïté ne s'invente pas — elle vient du sens de la vitesse initiale, que l'énoncé prend la peine de préciser justement pour ça. Le second : **mesurer $T_0$ entre un maximum et le minimum voisin**, ce qui donne une demi-période, $0{,}20\ \text{s}$. La conséquence se propage : $k$ serait quadruplé à la question suivante, et vaudrait $200\ \text{N.m}^{-1}$ au lieu des $50$ que l'énoncé annonce.
       - id: q3
-        part: "3 — Remonter à la raideur"
         stem: |-
           **3-** (0,5 pt) Vérifier que la constante de raideur $k$ a pour valeur $k = 50\ \text{N.m}^{-1}$ (on prend $\pi^2 = 10$).
         reasoning: |-
@@ -755,7 +761,6 @@ entries:
 
           **Le piège nommé de cette question.** **Garder $m$ en grammes** : on obtiendrait $k = 50\,000\ \text{N.m}^{-1}$, la raideur d'un ressort de suspension automobile, pour un solide de $200\ \text{g}$ qui oscille de deux centimètres. Le second, déjà annoncé : une période prise à la moitié, qui quadruple $k$. Dans les deux cas, l'énoncé donne la valeur attendue — c'est précisément le filet de sécurité.
       - id: q4
-        part: "4 — Ce que le ressort a emmagasiné entre deux instants"
         stem: |-
           **4-** (0,5 pt) Déterminer la valeur de la variation $\Delta E_{pe}$ de l'énergie potentielle élastique entre l'instant $t_0 = 0$ et l'instant $t_1$ indiqué sur la courbe de la figure 3.
         reasoning: |-
@@ -799,13 +804,13 @@ entries:
           - math: 'x(0) = 1\ \text{cm} = 1\times10^{-2}\ \text{m} \quad;\quad x(t_1) = X_m = 2\times10^{-2}\ \text{m}'
             note: "t1 repère le premier MAXIMUM sur la figure 3 : l'abscisse y vaut l'amplitude. Conversion en mètres obligatoire."
           - math: '\Delta E_{pe} = \frac{1}{2}\times50\times\left[4\times10^{-4} - 1\times10^{-4}\right] = 25 \times 3\times10^{-4}'
-            note: "k = 50 N.m-1, valeur vérifiée a la question 3."
+            note: "k = 50 N.m-1, valeur vérifiée à la question 3."
           - math: '\boxed{\Delta E_{pe} = 7{,}5\times10^{-3}\ \text{J}}'
-            note: "Positif : le ressort s'est charge. Sans frottement, c'est exactement l'énergie cinétique perdue par le solide."
+            note: "Positif : le ressort s'est chargé. Sans frottement, c'est exactement l'énergie cinétique perdue par le solide."
 
   # ── bk-2025-n-x4b — 2025 N, Exercice 4 (Partie 2) : pendule élastique, lecture d'un graphe de vitesse ──
   - id: bk-2025-n-x4b
-    title: "Pendule élastique horizontal : lire un graphe de vitesse, déterminer la raideur et la variation d'énergie potentielle élastique"
+    title: "Mouvement d'un oscillateur"
     source:
       year: 2025
       session: normale
@@ -863,7 +868,9 @@ entries:
         relations déjà données aux rungs R1/R2, pas une technique
         nouvelle ; signalé au point d'usage pour mémoire.
     intro: |-
-      **Mouvement d'un oscillateur (examen national, session normale 2025, Exercice 4 — Partie 2).**
+      *Les parties 1 et 2 sont indépendantes.*
+
+      **Partie 2 : Mouvement d'un oscillateur**
 
       L'oscillateur mécanique étudié est modélisé par le système (solide-ressort) constitué d'un solide $(S)$ de masse $m = 250\ \text{g}$ et d'un ressort à spires non jointives, de masse négligeable et de raideur $K$.
 
@@ -873,16 +880,15 @@ entries:
 
       On repère la position de $G$ à un instant $t$ par l'abscisse $x$ sur l'axe $(O, \vec{i})$. À l'équilibre, l'abscisse de $G$ est nul (figure 2).
 
+      [[figure:2025-n-x4b-figure-2]]
+
       On écarte $(S)$ de sa position d'équilibre dans le sens positif d'une distance $X_m$ et on le lâche sans vitesse initiale à un instant choisi comme origine des dates $(t = 0)$.
 
       L'exploitation d'un enregistrement vidéo du mouvement de $G$ à l'aide d'un logiciel adéquat, a permis d'obtenir la courbe de la figure 3 représentant l'évolution temporelle de la vitesse $v_x(t)$ de $G$.
 
-      **Figure 2 (schéma) :** ressort horizontal à spires, fixé par son extrémité gauche à un mur, l'autre extrémité attachée au solide $(S)$ (centre d'inertie $G$) posé sur un plan horizontal. L'axe $(O, \vec{i})$ : l'origine $O$ est nettement à gauche du solide (position d'équilibre) ; $\vec{i}$ part de $O$ vers la droite ; plus à droite, un trait vertical en pointillés monte de l'axe jusqu'au solide, étiqueté « x » sous l'axe — le solide est dessiné à l'abscisse $x$, pas en $O$.
-
-      **Figure 3 (courbe) :** $v_x\ (10^{-2}\ \text{m.s}^{-1})$ en fonction de $t$, sur un cadre de 4 divisions en abscisse et 4 en ordonnée (1 division $=6{,}25$). Ordonnées graduées $12{,}5$ (trait du haut), $6{,}25$, $0$, $-6{,}25$ ; le trait du bas, non chiffré, vaut $-12{,}5$. Courbe sinusoïdale partant exactement de l'origine $(0\,;\,0)$ à $t=0$, puis décroissante (cohérent avec un lâcher sans vitesse depuis $x=+X_m$, donc $v_x<0$ juste après $t=0$). Extremums, tous tangents aux traits du haut et du bas : division $0{,}5$, premier minimum ($-12{,}5$) ; division $1{,}5$, premier maximum ($+12{,}5$) ; division $2{,}5$, deuxième minimum ; division $3{,}5$, deuxième maximum — le cadre montre exactement deux périodes complètes. Une double flèche horizontale étiquetée « $1\ \text{s}$ » s'étend exactement d'un trait principal au suivant (une division), ses extrémités coïncidant avec deux passages par zéro consécutifs : c'est **l'étalon de graduation de l'axe des temps** (1 division $=1\ \text{s}$), **pas la période propre**. La période se lit entre deux maxima consécutifs.
+      [[figure:2025-n-x4b-figure-3]]
     questions:
       - id: q1
-        part: "Partie 2 — Mouvement d'un oscillateur : établir le modèle"
         stem: |-
           **(0,5 pt)** En appliquant la deuxième loi de Newton, établir l'équation différentielle vérifiée par l'abscisse $x(t)$.
         reasoning: |-
@@ -895,20 +901,21 @@ entries:
           - math: '\boxed{\ddot x + \frac{K}{m}\,x = 0}'
             note: "Forme standard de l'oscillateur harmonique (chapitre 2)."
       - id: q2a
-        part: '2. La solution de cette équation différentielle s''écrit $x(t) = X_m\cos\left(\dfrac{2\pi}{T_0}t+\varphi\right)$ avec $T_0$ la période propre de l''oscillateur.'
         stem: |-
+          **2-** La solution de cette équation différentielle s'écrit $x(t) = X_m\cos\left(\dfrac{2\pi}{T_0}t+\varphi\right)$ avec $T_0$ la période propre de l'oscillateur.
+
           **2-1.** (0,75 pt) Déterminer les valeurs de : $T_0$, $X_m$ et $\varphi$.
         reasoning: |-
-          Différence avec le sujet 2018 ci-dessus : ici la courbe donnée est celle de la VITESSE $v_x(t)$, pas de la position $x(t)$. le chapitre 3 le permet directement — $T_0$ reste la durée au bout de laquelle $x$, $\dot x$ ET $\ddot x$ reprennent les mêmes valeurs, donc se lit tout aussi bien sur $v_x(t)=\dot x(t)$ : deux maxima consécutifs de $v_x$, séparés de 2 divisions, avec 1 division $=1\ \text{s}$ (l'étalon donné par la double flèche, PAS la période elle-même — un piège de lecture détaillé dans la note de sourcing). Pour $X_m$, il faut passer par la relation $v(t)=-X_m\omega_0\sin(\omega_0t+\varphi)$ des chapitres 2 et 3 : l'amplitude de $v_x$ vaut $X_m\omega_0$, donc $X_m=v_{x,max}/\omega_0$ — on ne peut pas la lire directement en ordonnée comme au sujet 2018. Pour $\varphi$, l'énoncé donne directement le lâcher : écart positif, sans vitesse initiale — exactement le « Premier lancer » du chapitre 3, qui donne $\varphi=0$ ; la courbe le confirme ($v_x(0)=0$ et décroissante juste après, cohérent avec $v_x(t)=-X_m\omega_0\sin(\omega_0t)<0$ pour $t$ petit positif).
+          Attention : la courbe donnée est celle de la VITESSE $v_x(t)$, pas de la position $x(t)$. Le chapitre 3 le permet directement — $T_0$ reste la durée au bout de laquelle $x$, $\dot x$ ET $\ddot x$ reprennent les mêmes valeurs, donc se lit tout aussi bien sur $v_x(t)=\dot x(t)$ : deux maxima consécutifs de $v_x$, séparés de 2 divisions, avec 1 division $=1\ \text{s}$ (l'étalon donné par la double flèche, PAS la période elle-même). Pour $X_m$, il faut passer par la relation $v(t)=-X_m\omega_0\sin(\omega_0t+\varphi)$ des chapitres 2 et 3 : l'amplitude de $v_x$ vaut $X_m\omega_0$, donc $X_m=v_{x,max}/\omega_0$ — on ne peut pas la lire directement en ordonnée. Pour $\varphi$, l'énoncé donne directement le lâcher : écart positif, sans vitesse initiale — exactement le « Premier lancer » du chapitre 3, qui donne $\varphi=0$ ; la courbe le confirme ($v_x(0)=0$ et décroissante juste après, cohérent avec $v_x(t)=-X_m\omega_0\sin(\omega_0t)<0$ pour $t$ petit positif).
         steps:
           - math: 'T_0 = 2\times(\text{1 division}) = 2\times1\ \text{s} = 2\ \text{s}'
-            note: "Deux maxima consecutifs de v_x (chapitre 3) séparés de 2 divisions ; 1 division = 1 s est l'etalon de l'axe (la double fleche imprimée), PAS la période directement."
+            note: "Deux maxima consécutifs de v_x (chapitre 3) séparés de 2 divisions ; 1 division = 1 s est l'étalon de l'axe (la double flèche de la figure), PAS la période directement."
           - math: 'v_{x,max} = 12{,}5\times10^{-2}\ \text{m.s}^{-1} \qquad \omega_0 = \frac{2\pi}{T_0} = \pi\ \text{rad.s}^{-1}'
             note: "Vitesse maximale lue en ordonnée (tangente aux traits du cadre) ; pulsation déduite de T0 (chapitre 3)."
           - math: 'X_m = \frac{v_{x,max}}{\omega_0} = \frac{0{,}125}{\pi} \approx 3{,}98\times10^{-2}\ \text{m}'
             note: "v(t) = -Xm.omega0.sin(...) (chapitres 2 et 3) : l'amplitude de v_x vaut Xm.omega0, donc Xm = v_max / omega0."
           - math: '\boxed{T_0 = 2\ \text{s} \qquad X_m \approx 4{,}0\times10^{-2}\ \text{m} \qquad \varphi = 0}'
-            note: "Phi = 0 : lâcher sans vitesse depuis l'écart positif (énoncé), le cas Premier lancer du chapitre 3 - confirme par v_x(0) = 0 décroissante sur la courbe."
+            note: "Phi = 0 : lâcher sans vitesse depuis l'écart positif (énoncé), le cas Premier lancer du chapitre 3 — confirmé par la courbe : v_x(0) = 0, puis v_x décroît."
       - id: q2b
         stem: |-
           **2-2.** (0,5 pt) Déduire la valeur de la raideur $K$ (On prend $\pi^2 = 10$).
@@ -918,7 +925,7 @@ entries:
           - math: 'K = m\,\omega_0^2 = m\left(\frac{2\pi}{T_0}\right)^2'
             note: "On isole K dans omega0^2 = K/m (chapitre 2)."
           - math: 'K = 0{,}250\times\pi^2 = 0{,}250\times10'
-            note: "Application numérique avec pi^2 = 10 (donne par l'énoncé) et T0 = 2 s."
+            note: "Application numérique avec pi^2 = 10 (donné par l'énoncé) et T0 = 2 s."
           - math: '\boxed{K = 2{,}5\ \text{N.m}^{-1}}'
             note: "Raideur du ressort."
       - id: q3
@@ -928,9 +935,9 @@ entries:
           On calcule d'abord $x(t)$ aux deux instants avec l'équation horaire complète ($X_m\approx4{,}0\times10^{-2}\ \text{m}$, $\omega_0=\pi\ \text{rad/s}$, $\varphi=0$, question 2-1), puis on applique la formule du chapitre 6, $E_{pe}=\frac12Kx^2$, aux deux positions. $t=1\ \text{s}=T_0/2$ ramène le solide à l'extrémité opposée ($x=-X_m$) ; $t=2{,}5\ \text{s}=1{,}25\,T_0$ le ramène au passage par l'équilibre ($x=0$) — ce n'est donc pas une variation triviale entre deux mêmes états.
         steps:
           - math: 'x(1) = X_m\cos(\pi\times1) = -X_m \qquad x(2{,}5) = X_m\cos\left(\pi\times2{,}5\right) = X_m\cos\left(\frac{\pi}{2}\right) = 0'
-            note: "On reinjecte t = 1 s et t = 2,5 s dans x(t) = Xm.cos(omega0.t) (phi = 0, question 2-1)."
+            note: "On réinjecte t = 1 s et t = 2,5 s dans x(t) = Xm.cos(omega0.t) (phi = 0, question 2-1)."
           - math: 'E_{pe}(1) = \frac12KX_m^2 \qquad E_{pe}(2{,}5) = 0'
-            note: "Formule du chapitre 6, Epe = (1/2) K x^2, appliquee aux deux positions."
+            note: "Formule du chapitre 6, Epe = (1/2) K x^2, appliquée aux deux positions."
           - math: '\Delta E_{pe} = E_{pe}(2{,}5) - E_{pe}(1) = -\frac12KX_m^2 = -\frac12\times2{,}5\times(4{,}0\times10^{-2})^2'
             note: "Variation entre les deux instants : on retranche l'état initial (t=1s) de l'état final (t=2,5s)."
           - math: '\boxed{\Delta E_{pe} \approx -2{,}0\times10^{-3}\ \text{J}}'
@@ -980,12 +987,12 @@ entries:
   # cinq, cette entrée couvrant le seul système du programme qui n'était pas
   # encore représenté dans la banque. À l'arbitrage de l'owner.
   - id: bk-2025-r-x4b
-    title: "Le pendule de torsion : équation différentielle par la dynamique de rotation, période propre, constante de torsion et travail du couple"
+    title: "Pendule de torsion"
     source:
       year: 2025
       session: rattrapage
       filiere: "SPC"
-      exercise_label: "Exercice 4 — §2 : Mouvement d'un pendule de torsion"
+      exercise_label: "Exercice 4 — Partie II : Pendule de torsion"
     bareme_total: 3.5
     duration_min: 21
     sourcing:
@@ -1027,39 +1034,25 @@ entries:
         \ \text{J}$. Aucune divergence relevée entre ce contre-calcul et les
         valeurs annoncées par le vérificateur.
     intro: |-
-      **Étude du mouvement d'un pendule de torsion (examen national, session de rattrapage 2025 — Exercice 4, §2, 3,5 points).**
+      *Les deux parties sont indépendantes.*
 
-      *Les deux parties de cet exercice sont indépendantes. Le §1 — la chute libre d'un skieur — est traité à part, sous la notion « Chute libre et mouvements plans ». Rien de ce qui suit n'en dépend.*
+      **Partie II : Pendule de torsion**
 
       Dans cette partie on se propose d'étudier le mouvement d'un pendule de torsion afin de déterminer quelques grandeurs qui lui sont liées.
 
       Le dispositif de la figure 2 comporte un fil de torsion de masse négligeable et de constante de torsion $C$ et une barre métallique homogène $AB$. L'une des extrémités du fil est fixée en un point $O$ et l'autre est fixée au centre d'inertie $G$ de la barre. La barre $AB$ effectue, sans frottement, dans le plan horizontal un mouvement de rotation autour de l'axe $(\Delta)$ confondu avec le fil. Le moment d'inertie de $AB$ par rapport à $(\Delta)$ est $J_\Delta = 6{,}67\cdot10^{-3}\ \text{kg.m}^{2}$.
 
+      [[figure:2025-r-x4b-figure-2]]
+
       On fait tourner, dans le sens positif, la barre $AB$, autour de l'axe $(\Delta)$ d'un angle $\theta_m$ par rapport à sa position d'équilibre et on la libère sans vitesse initiale à un instant $t = 0$ qu'on prend comme origine des dates.
 
       On étudie le mouvement de ce système dans un repère lié à un référentiel terrestre supposé galiléen, et on repère la position de $AB$ à chaque instant $t$ par son abscisse angulaire $\theta(t)$ par rapport à sa position d'équilibre $\theta = 0$ (Figure 2).
-
-      **Figure 2 (schéma) :** en haut, des hachures de fixation avec le point « O » juste au-dessous ; de $O$ descend un trait vertical (le fil), désigné par l'étiquette « Fil de torsion » à gauche avec une flèche horizontale pointant vers le fil. En bas, la barre $AB$ : segment épais oblique, extrémité « A » en bas à gauche, extrémité « B » en haut à droite, croisant en son milieu « G » le bas du fil. Une droite horizontale en pointillés passe par $G$ (position d'équilibre) ; l'angle entre cette droite et la barre est marqué « $\theta$ » (petite flèche incurvée) du côté de $B$ ; sous $G$, l'étiquette « $(\Delta)$ » avec un pointillé vertical prolongeant le fil. À droite de $B$, un symbole de sens positif : un cercle marqué « + » entouré d'une flèche incurvée (sens antihoraire vu du dessus). Légende : « Figure 2 ».
-
-      **Figure 3 (courbe) :** $\dot{\theta}\ (\text{rad.s}^{-1})$ en fonction de $t\ (\text{s})$, sur quadrillage fin.
-      **Ordonnée** : traits principaux chiffrés $0{,}1$, $0$ et $-0{,}1$ (un trait principal non chiffré au-delà de $0{,}1$, et de même sous $-0{,}1$) ; l'écart $0 \to 0{,}1$ couvre **10 petits carreaux**, donc petit carreau $= 0{,}01\ \text{rad.s}^{-1}$ ; le cadre va de $-0{,}27$ à $+0{,}27$ environ.
-      **Abscisse** : une seule graduation chiffrée, « $1$ », portée sous l'axe ; 1 seconde couvre **10 petits carreaux** (petit carreau $= 0{,}1\ \text{s}$) et le cadre s'étend jusqu'à $t \simeq 7{,}9\ \text{s}$.
-
-      La courbe est une sinusoïde partant de $\dot{\theta} = 0$ à $t = 0$ en **décroissant** (première alternance négative — cohérent avec $\dot{\theta} = -\theta_m\frac{2\pi}{T_0}\sin(\frac{2\pi}{T_0}t)$), puis alternant régulièrement ; **deux périodes complètes** tiennent dans le cadre, la courbe revenant au voisinage de l'axe au bord droit.
-
-      Lectures (plus aucune indétermination d'échelle) :
-      - la graduation « 1 » tombe **exactement à l'aplomb du premier minimum**, et les extrémums suivants tombent à $t = 3$, $5$ et $7\ \text{s}$ (contrôlés un à un) ;
-      - les sommets et les creux se posent sur $\pm 25$ petits carreaux ;
-      - **à $t_2 = 3{,}4\ \text{s}$** (branche descendante après le maximum de $t = 3\ \text{s}$) la courbe passe à $20$ petits carreaux au-dessus de l'axe.
-
-      Légende : « Figure 3 ».
     questions:
       - id: q1
-        part: "1 — Établir le modèle, par la dynamique de rotation"
         stem: |-
           **1-** (0,5 pt) En appliquant la relation fondamentale de la dynamique dans le cas de la rotation au pendule de torsion étudié, établir l'équation différentielle du mouvement vérifiée par $\theta(t)$.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** L'énoncé nomme lui-même l'outil : la « relation fondamentale de la dynamique dans le cas de la rotation », $\sum \mathcal M_\Delta(\vec F_{ext}) = J_\Delta\,\ddot\theta$ — établie et justifiée point par point (à partir d'un point matériel, puis sommée sur tout le solide) au chapitre 5 du chapitre « Rotation autour d'un axe fixe ». Ici on l'applique au cas particulier du pendule de torsion, exactement comme au chapitre 5 de cette leçon-ci (systèmes oscillants).
+          **Ce qu'on cherche et pourquoi ce geste.** L'énoncé nomme lui-même l'outil : la « relation fondamentale de la dynamique dans le cas de la rotation », $\sum \mathcal M_\Delta(\vec F_{ext}) = J_\Delta\,\ddot\theta$ — établie et justifiée point par point (à partir d'un point matériel, puis sommée sur tout le solide) au chapitre 5 de la leçon « Rotation autour d'un axe fixe ». Ici on l'applique au cas particulier du pendule de torsion, exactement comme au chapitre 5 de cette leçon (systèmes oscillants).
 
           **L'inventaire des moments, avant toute projection.** Trois actions s'exercent sur la barre $AB$ : le poids, la réaction du fil en $O$, et le moment de rappel du fil de torsion. Le poids et la réaction du fil sont tous deux **verticaux**, et passent tous deux par l'axe $(\Delta)$ (confondu avec le fil, lui-même vertical) : leur moment par rapport à cet axe est donc **nul** — exactement la justification donnée au chapitre 5 pour ce même système. Il ne reste qu'une seule contribution : le moment de rappel du fil tordu, $M_{rappel}=-C\theta$ — proportionnel à l'angle de torsion et de signe opposé, l'analogue rotationnel exact de la force de rappel d'un ressort.
 
@@ -1076,14 +1069,15 @@ entries:
           **Le piège nommé de cette question.** Oublier de justifier pourquoi le poids et la réaction du fil ne contribuent pas — les citer sans dire qu'ils passent par l'axe, c'est laisser un trou dans le bilan des moments que le correcteur sanctionne, même si l'équation finale est juste.
         steps:
           - math: '\mathcal M_\Delta(\vec P) = \mathcal M_\Delta(\vec R_{fil}) = 0'
-            note: "Le poids et la réaction du fil sont verticaux et passent par l'axe (Delta) : leur moment par rapport a cet axe est nul."
+            note: "Le poids et la réaction du fil sont verticaux et passent par l'axe (Delta) : leur moment par rapport à cet axe est nul."
           - math: 'J_\Delta\,\ddot\theta = \sum \mathcal M_\Delta(\vec F_{ext}) = M_{rappel} = -C\,\theta'
             note: "Relation fondamentale de la dynamique de rotation (chapitre Rotation autour d'un axe fixe), avec le seul moment non nul : le rappel du fil."
           - math: '\boxed{\ddot\theta + \frac{C}{J_\Delta}\theta = 0}'
             note: "Forme canonique de l'oscillateur harmonique en rotation."
       - id: q2a
-        part: '2. La solution de cette équation différentielle s''écrit sous la forme $\theta(t) = \theta_m\cos\left(\dfrac{2\pi}{T_0}t\right)$, avec $T_0$ la période propre de l''oscillateur.'
         stem: |-
+          **2-** La solution de cette équation différentielle s'écrit sous la forme : $\theta(t) = \theta_m\cos\left(\dfrac{2\pi}{T_0}t\right)$ avec $T_0$ étant la période propre de l'oscillateur.
+
           **2-1.** (0,5 pt) Établir que : $T_0 = 2\pi\sqrt{\dfrac{J_\Delta}{C}}$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On vérifie qu'une solution proposée satisfait bien l'équation différentielle établie à la question précédente — la méthode « on devine, puis on vérifie » du chapitre 2, reprise telle quelle au chapitre 5 pour le pendule de torsion.
@@ -1109,14 +1103,18 @@ entries:
           **Le piège nommé de cette question.** Inverser $J_\Delta$ et $C$ dans le rapport final. Le contrôle qui tranche : plus $J_\Delta$ est grand (barre plus lourde ou plus étalée), plus le système est inerte, donc plus il oscille lentement — $T_0$ doit **croître** avec $J_\Delta$, ce que confirme sa position au numérateur sous la racine.
         steps:
           - math: '\ddot\theta(t) = -\left(\frac{2\pi}{T_0}\right)^2\theta(t)'
-            note: "On derive deux fois la solution proposee."
+            note: "On dérive deux fois la solution proposée."
           - math: '-\left(\frac{2\pi}{T_0}\right)^2\theta + \frac{C}{J_\Delta}\theta = 0 \implies \left(\frac{2\pi}{T_0}\right)^2 = \frac{C}{J_\Delta}'
             note: "On substitue dans l'équation de la question 1, puis on simplifie par theta(t), non identiquement nul."
           - math: '\boxed{T_0 = 2\pi\sqrt{\frac{J_\Delta}{C}}}'
             note: "On isole T0."
       - id: q2b
         stem: |-
-          **2-2.** (0,75 pt) La courbe de la figure 3 représente l'évolution temporelle de la vitesse angulaire $\dot{\theta}(t)$. Déterminer $T_0$ et $\theta_m$.
+          **2-2.** (0,75 pt) La courbe de la figure 3 représente l'évolution temporelle de la vitesse angulaire $\dot{\theta}(t)$.
+
+          [[figure:2025-r-x4b-figure-3]]
+
+          Déterminer $T_0$ et $\theta_m$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux grandeurs, et elles ne se lisent pas de la même façon : $T_0$ se lit **directement**, $\theta_m$ se **déduit**.
 
@@ -1139,7 +1137,7 @@ entries:
           **Le piège nommé de cette question.** Lire $\theta_m$ directement comme $0{,}25$, l'amplitude de la courbe donnée — en confondant l'amplitude de $\dot\theta$ (en rad/s) avec l'amplitude de $\theta$ (en rad). Ce ne sont pas la même grandeur, et elles ne partagent même pas l'unité : $0{,}25$ n'est pas un angle.
         steps:
           - math: 'T_0 = 5-1 = 7-3 = 4{,}0\ \text{s}'
-            note: "Ecart entre deux extremums de MEME nature (deux minima : t=1 et t=5). Deux extremums voisins, eux, ne sont separes que d'une demi-periode."
+            note: "Écart entre deux extremums de MÊME nature (deux minima : t=1 et t=5). Deux extremums voisins, eux, ne sont séparés que d'une demi-période."
           - math: '\dot\theta_{max} = \theta_m\,\frac{2\pi}{T_0} \implies \theta_m = \dot\theta_{max}\,\frac{T_0}{2\pi}'
             note: "L'amplitude de theta-point n'est pas theta_m : c'est theta_m fois 2pi/T0 (dérivée, question 2-1)."
           - math: '\theta_m = 0{,}25\times\frac{4{,}0}{2\pi} \approx \boxed{0{,}16\ \text{rad}}'
@@ -1167,15 +1165,18 @@ entries:
           - math: 'C = \frac{4\pi^2\,J_\Delta}{T_0^2}'
             note: "On retourne T0 = 2.pi.racine(J_Delta/C) de la question 2-1."
           - math: 'C = \frac{4\times10\times6{,}67\times10^{-3}}{16} = \frac{0{,}2668}{16}'
-            note: "Application numérique, avec pi^2=10 impose par l'énoncé et T0=4,0 s (question 2-2)."
+            note: "Application numérique, avec pi^2=10 imposé par l'énoncé et T0=4,0 s (question 2-2)."
           - math: '\boxed{C \approx 1{,}7\times10^{-2}\ \text{N.m.rad}^{-1}}'
             note: "Constante de torsion du fil."
       - id: q3a
-        part: "3 — On prend la position d'équilibre du pendule comme référence de l'énergie potentielle de torsion (Ept=0) et le plan horizontal passant par G comme référence de l'énergie potentielle de pesanteur (Epp=0). En s'aidant du graphique de la figure 3 et en exploitant la conservation de l'énergie mécanique :"
         stem: |-
+          **3-** On prend la position d'équilibre du pendule comme référence de l'énergie potentielle de torsion $(E_{pt} = 0)$ et le plan horizontal passant par $G$ comme référence de l'énergie potentielle de pesanteur $(E_{pp} = 0)$.
+
+          En s'aidant du graphique de la figure 3 et en exploitant la conservation de l'énergie mécanique :
+
           **3-1.** (0,5 pt) Calculer $E_m$ l'énergie mécanique du système étudié.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** L'énergie mécanique de ce pendule a deux réservoirs — cinétique de rotation et potentielle de torsion — établis au chapitre 7 du chapitre « Aspects énergétiques » : $E_m=\frac12J_\Delta\dot\theta^2+\frac12C\theta^2$ (l'énergie potentielle de pesanteur, elle, ne varie pas : $G$ reste toujours dans le même plan horizontal pendant la rotation, d'où la référence $E_{pp}=0$ imposée par l'énoncé — ce n'est pas un oubli, c'est une simplification correcte). Sans frottement, cette somme est **constante** (chapitre 7) : elle vaut donc la même chose à n'importe quel instant, et le plus simple est de la calculer là où l'un des deux termes s'annule.
+          **Ce qu'on cherche et pourquoi ce geste.** L'énergie mécanique de ce pendule a deux réservoirs — cinétique de rotation et potentielle de torsion — établis au chapitre 7 de la leçon « Aspects énergétiques » : $E_m=\frac12J_\Delta\dot\theta^2+\frac12C\theta^2$ (l'énergie potentielle de pesanteur, elle, ne varie pas : $G$ reste toujours dans le même plan horizontal pendant la rotation, d'où la référence $E_{pp}=0$ imposée par l'énoncé — ce n'est pas un oubli, c'est une simplification correcte). Sans frottement, cette somme est **constante** (chapitre 7) : elle vaut donc la même chose à n'importe quel instant, et le plus simple est de la calculer là où l'un des deux termes s'annule.
 
           **Le point le plus simple : le passage par $\theta=0$.** À cet instant, la barre est à sa position d'équilibre, donc $\theta=0$ et $E_{pt}=\frac12C\theta^2=0$ — toute l'énergie est cinétique. C'est exactement là que la figure 3 lit $\dot\theta_{max}$ : la vitesse angulaire est maximale précisément quand l'angle s'annule (la même relation de phase qu'au pendule élastique, où $v$ est maximale à $x=0$).
 
@@ -1199,9 +1200,11 @@ entries:
             note: "Énergie mécanique du pendule de torsion."
       - id: q3b
         stem: |-
+          En s'aidant du graphique de la figure 3 et en exploitant la conservation de l'énergie mécanique :
+
           **3-2.** (0,75 pt) Déterminer $W_C$ le travail du couple de torsion entre les instants $t_1 = 0\ \text{s}$ et $t_2 = 3{,}4\ \text{s}$.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** le chapitre 7 établit, pour ce même système, que le seul moment qui travaille (sans frottement, le poids et la réaction du fil ne travaillant jamais puisqu'ils ne produisent aucun moment) est celui du couple de rappel, et que le théorème de l'énergie cinétique donne, terme à terme : $\Delta E_c = W(M_{rappel})$. C'est exactement l'outil qu'il faut ici : $W_C$ n'est rien d'autre que la variation d'énergie cinétique entre $t_1$ et $t_2$.
+          **Ce qu'on cherche et pourquoi ce geste.** Le chapitre 7 de cette même leçon établit, pour ce même système, que le seul moment qui travaille (sans frottement, le poids et la réaction du fil ne travaillant jamais puisqu'ils ne produisent aucun moment) est celui du couple de rappel, et que le théorème de l'énergie cinétique donne, terme à terme : $\Delta E_c = W(M_{rappel})$. C'est exactement l'outil qu'il faut ici : $W_C$ n'est rien d'autre que la variation d'énergie cinétique entre $t_1$ et $t_2$.
 
           $$W_C = E_c(t_2) - E_c(t_1) = \frac12J_\Delta\dot\theta^2(t_2) - \frac12J_\Delta\dot\theta^2(t_1)$$
 
@@ -1218,11 +1221,11 @@ entries:
           **Le piège nommé de cette question.** Utiliser $\dot\theta_{max}=0{,}25\ \text{rad.s}^{-1}$ (la valeur de la question 2-2) au lieu de relire la courbe exactement à $t_2=3{,}4\ \text{s}$, qui n'est PAS l'instant du maximum ($t=3\ \text{s}$, question 2-2) mais un instant légèrement postérieur, où $\dot\theta$ est redescendue à $0{,}20\ \text{rad.s}^{-1}$. Confondre les deux fait déborder l'erreur d'environ $50\ \%$ sur $W_C$ (le carré amplifie l'écart).
         steps:
           - math: 'W_C = E_c(t_2) - E_c(t_1) = \frac12J_\Delta\dot\theta^2(t_2) - \frac12J_\Delta\dot\theta^2(t_1)'
-            note: "TEC applique au couple de rappel (chapitre 7, aspects énergétiques) : seul moment qui travaille, sans frottement."
+            note: "Théorème de l'énergie cinétique appliqué au couple de rappel (chapitre 7, aspects énergétiques) : seul moment qui travaille, sans frottement."
           - math: '\dot\theta(t_1) = 0 \implies W_C = \frac12 J_\Delta\,\dot\theta^2(t_2)'
-            note: "La barre est lâchée sans vitesse initiale a t1=0 (énoncé) : le premier terme s'annule."
+            note: "La barre est lâchée sans vitesse initiale à t1=0 (énoncé) : le premier terme s'annule."
           - math: 'W_C = \frac12\times6{,}67\times10^{-3}\times(0{,}20)^2'
-            note: "Lecture de theta-point a t2=3,4 s sur la figure 3 (juste après le maximum de t=3s), PAS theta-point_max."
+            note: "Lecture de theta-point à t2=3,4 s sur la figure 3 (juste après le maximum de t=3s), PAS theta-point_max."
           - math: '\boxed{W_C \approx 1{,}3\times10^{-4}\ \text{J}}'
             note: "Travail du couple de torsion entre t1=0 et t2=3,4 s."
 
@@ -1231,12 +1234,12 @@ entries:
   # Exercice 4, indépendante). PREMIÈRE entrée AMORTIE de cette banque :
   # voir la NOTE ÉDITORIALE en tête de fichier.
   - id: bk-2015-n-x4b
-    title: "Oscillateur horizontal amorti par frottement fluide : régime pseudo-périodique, variation d'énergie potentielle élastique et travail de la force de rappel, puis variation d'énergie mécanique"
+    title: "Oscillateur dans un liquide visqueux"
     source:
       year: 2015
       session: normale
       filiere: "SPC"
-      exercise_label: "Exercice 4 — Deuxième partie : étude d'un oscillateur horizontal soumis aux actions de frottements fluides"
+      exercise_label: "Exercice 4 — Deuxième partie : étude d'un oscillateur horizontal"
     bareme_total: 2.5
     duration_min: 15
     sourcing:
@@ -1274,43 +1277,41 @@ entries:
         oscillations mis en évidence » (verbe manquant), « figue »,
         « l' énergie » (espace parasite après l'apostrophe).
     intro: |-
-      **Étude d'un oscillateur horizontal soumis aux actions de frottements fluides (examen national, session normale 2015, Exercice 4 — Deuxième partie, 2,50 points sur les 05,5 de l'exercice complet).**
+      *Les deux parties sont indépendantes.*
 
-      *La Première partie de cet exercice — le mouvement d'une balle de golf — est indépendante de celle-ci et vit sous la notion « Chute libre et mouvements plans » (entrée du sujet 2015).*
+      **Deuxième partie : Étude d'un oscillateur horizontal**
 
-      On étudie dans cette partie les oscillations d'un système mécanique (solide-ressort) dans une situation où les frottements fluides ne sont pas négligeables.
+      On étudie dans cette partie, les oscillations d'un système mécanique (solide-ressort) dans une situation où les frottements fluides ne sont pas négligeables.
 
       On considère un solide $(S)$ de masse $m$ et de centre d'inertie $G$, fixé à l'extrémité d'un ressort, de masse négligeable, à spires non jointives et de raideur $k = 20\ \text{N.m}^{-1}$, dont l'autre extrémité est fixée à un support $A$ fixe. On fixe à $(S)$, à l'aide d'une tige, une plaque qu'on immerge partiellement dans un liquide visqueux, comme indiqué sur la figure 2.
 
-      **Données :**
+      [[figure:2015-n-x4b-figure-2]]
+
       - On néglige les masses de la tige et de la plaque devant la masse du solide $(S)$ ;
       - On repère la position de $G$ sur l'axe $(O,x)$ à l'instant $t$, par l'abscisse $x$ ;
-      - La position $G_0$ de $G$ à l'équilibre, coincïde avec l'origine $O$ de l'axe $(O,x)$ *(« coincïde », tréma sur le i au lieu du e — défaut du sujet officiel, sans incidence)* ;
+      - La position $G_0$ de $G$ à l'équilibre, coincïde avec l'origine $O$ de l'axe $(O,x)$ ;
       - On étudie le mouvement de $G$ dans un repère terrestre supposé galiléen ;
       - On choisit la position $G_0$ comme état de référence de l'énergie potentielle d'élasticité de l'oscillateur, et le plan horizontal passant par $G$ comme état de référence de l'énergie potentielle de pesanteur ;
       - Le ressort est non déformé à l'équilibre.
 
-      On écarte le solide $(S)$ de sa position d'équilibre, d'un distance $d$ *(« d'un distance » tel qu'imprimé, sans l'accord attendu — défaut du sujet officiel, sans incidence)* et on le lâche sans vitesse initiale. Une carte d'aquisition informatique *(« aquisition » tel qu'imprimé — défaut du sujet officiel, sans incidence)* permet de tracer les variations de l'abscisse de $G$ en fonction du temps (figure 3).
+      On écarte le solide $(S)$ de sa position d'équilibre, d'un distance $d$ et on le lâche sans vitesse initiale. Une carte d'aquisition informatique permet de tracer les variations de l'abscisse de $G$ en fonction du temps. (Figure 3)
 
-      **Figure 2 (dispositif, schéma pour redessin).** Un mur hachuré à gauche (support $A$ fixe), un ressort à spires reliant $A$ au solide $(S)$ ; $(S)$ porte le point $G$ en son centre. Une tige descend de $(S)$ jusqu'à une plaque partiellement immergée dans un récipient de liquide visqueux, en dessous. L'axe $(O,x)$ est horizontal, orienté vers la droite, l'origine $O$ étant exactement à l'aplomb de $G$ (position d'équilibre).
-
-      **Figure 3 ($x(t)$, description ET mesures).** Une seule courbe : une sinusoïde amortie, partant d'un maximum à $t_0=0$ ($x(t_0)=+2{,}50\ \text{cm}$, soit la distance $d$ de l'énoncé), oscillant autour de $x=0$ avec une amplitude qui décroît à chaque aller-retour. **Trois maxima successifs relevés à $t=0$, $t\approx0{,}60$ s et $t=1{,}20$ s** : $t_1=1{,}20\ \text{s}$ tombe ainsi EXACTEMENT sur ce troisième maximum, avec $x(t_1)=+1{,}00\ \text{cm}$.
+      [[figure:2015-n-x4b-figure-3]]
     questions:
       - id: q1
-        part: "Deuxième partie — Oscillateur horizontal amorti"
         stem: |-
-          **1-** (0,5 pt) Quel régime des oscillations mis en évidence par la courbe de la figue 3 ? *(« Quel régime des oscillations mis en évidence », verbe manquant, et « figue » pour « figure » — défauts du sujet officiel, sans incidence.)*
+          **1-** (0,5 pt) Quel régime des oscillations mis en évidence par la courbe de la figue 3 ?
         reasoning: |-
           Exactement la méthode du chapitre 7 : deux questions, dans l'ordre, jamais une formule. Première question — le solide dépasse-t-il l'équilibre au moins une fois de plus après le premier passage ? La figure 3 montre plusieurs allers-retours, avec des maxima successifs qui décroissent en amplitude ($+2{,}50$ cm, puis moins, puis $+1{,}00$ cm à $t_1$) : le solide oscille encore, il n'y a donc même pas besoin de passer à la seconde question du chapitre 7 (réservée aux régimes SANS dépassement, critique ou apériodique).
 
           $$\boxed{\text{Régime pseudo-périodique}}$$
 
-          **Le piège de cette question.** Confondre la décroissance de l'AMPLITUDE (bien réelle, visible d'un maximum au suivant) avec une décroissance du RYTHME. le chapitre 7 le distingue explicitement : ce qui fuit, c'est l'énergie (donc l'amplitude), pas la pseudo-période, qui reste ici très proche d'une valeur constante ($T\approx0{,}60$ s entre les trois maxima relevés) — c'est justement cette régularité du rythme qui permet de reconnaître, sans ambiguïté, que $t_1=1{,}20$ s retombe sur un maximum plutôt qu'à un instant quelconque.
+          **Le piège de cette question.** Confondre la décroissance de l'AMPLITUDE (bien réelle, visible d'un maximum au suivant) avec une décroissance du RYTHME. Le chapitre 7 le distingue explicitement : ce qui fuit, c'est l'énergie (donc l'amplitude), pas la pseudo-période, qui reste ici très proche d'une valeur constante ($T\approx0{,}60$ s entre les trois maxima relevés) — c'est justement cette régularité du rythme qui permet de reconnaître, sans ambiguïté, que $t_1=1{,}20$ s retombe sur un maximum plutôt qu'à un instant quelconque.
       - id: q2
         stem: |-
           **2-** (1 pt) En calculant la variation de l'énergie potentielle d'élasticité de l'oscillateur entre les instants $t_0 = 0$ et $t_1 = 1{,}2\ \text{s}$, trouver le travail $W(\vec{F})$ de la force de rappel appliquée par le ressort entre ces deux instants.
         reasoning: |-
-          Deux outils, deux provenances différentes. L'expression $E_{pe}=\frac12kx^2$ vient du chapitre 6 de cette leçon (le pendule élastique, un aperçu). Le lien entre le travail d'une force conservative et sa variation d'énergie potentielle, $W(\vec F_{rappel})=-\Delta E_{pe}$, appartient au chapitre « Aspects énergétiques » (signalé comme tel par le chapitre 6 lui-même, exactement comme pour le sujet 2018 ci-dessus dans cette même banque) — emprunté ici, pas démontré à ce stade du cours.
+          Deux outils, deux provenances différentes. L'expression $E_{pe}=\frac12kx^2$ vient du chapitre 6 de cette leçon (le pendule élastique, un aperçu). Le lien entre le travail d'une force conservative et sa variation d'énergie potentielle, $W(\vec F_{rappel})=-\Delta E_{pe}$, appartient au chapitre « Aspects énergétiques » — emprunté ici, pas démontré à ce stade du cours.
 
           On convertit d'abord les deux positions lues sur la figure 3 en mètres : $x_0=x(t_0)=+2{,}50\ \text{cm}=0{,}0250\ \text{m}$ ; $x_1=x(t_1)=+1{,}00\ \text{cm}=0{,}0100\ \text{m}$.
 
@@ -1319,22 +1320,22 @@ entries:
           - math: 'x_0 = 2{,}50\ \text{cm} = 0{,}0250\ \text{m} \qquad x_1 = 1{,}00\ \text{cm} = 0{,}0100\ \text{m}'
             note: "Positions lues sur la figure 3 aux instants t0 et t1, converties en mètres."
           - math: '\Delta E_{pe} = \frac12k\left(x_1^2-x_0^2\right) = \frac12\times20\times(0{,}0100^2-0{,}0250^2)'
-            note: "Chapitre 6 (Epe = 1/2 k x^2), applique aux deux instants."
+            note: "Chapitre 6 (Epe = 1/2 k x^2), appliqué aux deux instants."
           - math: '\boxed{\Delta E_{pe} \approx -5{,}25\times10^{-3}\ \text{J} = -5{,}25\ \text{mJ}}'
             note: "L'énergie potentielle élastique diminue : x1 est plus proche de l'équilibre que x0."
           - math: 'W(\vec F) = -\Delta E_{pe}'
-            note: "Travail de la force de rappel = oppose de la variation d'énergie potentielle associée (chapitre Aspects énergétiques, chapitre 6 de cette lecon-ci le signale sans le démontrer)."
+            note: "Travail de la force de rappel = opposé de la variation d'énergie potentielle associée (chapitre Aspects énergétiques, chapitre 6 de cette leçon le signale sans le démontrer)."
           - math: '\boxed{W(\vec F) \approx +5{,}25\times10^{-3}\ \text{J} = +5{,}25\ \text{mJ}}'
-            note: "Travail positif : le ressort, en se detendant de x0 vers x1, fournit du travail moteur."
+            note: "Travail positif : le ressort, en se détendant de x0 vers x1, fournit du travail moteur."
       - id: q3
         stem: |-
-          **3-** (1 pt) Déterminer la variation de l' énergie mécanique $\Delta E_m$ du système entre les instants $t_0$ et $t_1$. Donner une explication du résultat obtenu. *(« l' énergie », espace parasite après l'apostrophe — défaut du sujet officiel, sans incidence.)*
+          **3-** (1 pt) Déterminer la variation de l' énergie mécanique $\Delta E_m$ du système entre les instants $t_0$ et $t_1$. Donner une explication du résultat obtenu.
         reasoning: |-
           $\Delta E_m = \Delta E_c + \Delta E_{pe}$ (le pendule d'énergie du chapitre 6, cinétique plus potentielle élastique — pas de terme de pesanteur, le mouvement étant horizontal). Le point qui rend cette question propre, établi à la figure 3 : $t_0$ ET $t_1$ sont TOUS DEUX des maxima de $x(t)$ — $t_0$ parce que le solide y est lâché sans vitesse initiale (énoncé), $t_1$ parce qu'il tombe exactement sur le troisième maximum relevé (pseudo-période $T\approx0{,}60$ s, question 1). Aux deux instants, le solide s'arrête un instant pour repartir en sens inverse : $\dot x=0$, donc $E_c=0$ aux deux bornes.
 
           $$\Delta E_c = 0 \implies \Delta E_m = \Delta E_{pe} \approx -5{,}25\times10^{-3}\ \text{J}$$
 
-          **L'explication demandée.** Le chapitre « Aspects énergétiques » (chapitre 5) établit que, dès qu'un frottement est présent, $\Delta E_m = W(\vec f) < 0$ — l'énergie mécanique DIMINUE, dissipée sous forme de chaleur par le frottement fluide. C'est très exactement le mécanisme du chapitre 7 de cette leçon-ci : le régime pseudo-périodique identifié à la question 1 EST la signature visible de cette fuite d'énergie, cycle après cycle — l'amplitude qui décroît d'un maximum au suivant sur la figure 3 est la trace directe de ce $\Delta E_m$ négatif.
+          **L'explication demandée.** Le chapitre « Aspects énergétiques » (chapitre 5) établit que, dès qu'un frottement est présent, $\Delta E_m = W(\vec f) < 0$ — l'énergie mécanique DIMINUE, dissipée sous forme de chaleur par le frottement fluide. C'est très exactement le mécanisme du chapitre 7 de cette leçon : le régime pseudo-périodique identifié à la question 1 EST la signature visible de cette fuite d'énergie, cycle après cycle — l'amplitude qui décroît d'un maximum au suivant sur la figure 3 est la trace directe de ce $\Delta E_m$ négatif.
 
           $$\boxed{\Delta E_m \approx -5{,}25\times10^{-3}\ \text{J} < 0}$$
 
@@ -1342,14 +1343,14 @@ entries:
 
           **Le piège de cette question.** Croire qu'il faut recalculer une énergie cinétique aux deux instants, alors que la lecture graphique (question 1, la pseudo-période) dit directement que $t_0$ et $t_1$ sont deux extrema — donc deux instants de vitesse nulle. Chercher $\dot x(t_1)$ par un calcul serait, ici, un détour inutile : c'est la régularité du rythme, pas une formule, qui établit $E_c(t_1)=0$.
         steps:
-          - math: '\dot x(t_0)=0 \text{ (lache sans vitesse initiale)} \qquad \dot x(t_1)=0 \text{ (t1 = 3e maximum, pseudo-periode)}'
+          - math: '\dot x(t_0)=0 \text{ (lâché sans vitesse initiale)} \qquad \dot x(t_1)=0 \text{ (t1 = 3e maximum, pseudo-période)}'
             note: "t0 et t1 sont tous deux des extrema de x(t) (figure 3, question 1) : vitesse nulle aux deux bornes."
           - math: '\Delta E_c = E_c(t_1)-E_c(t_0) = 0-0 = 0'
             note: "Conséquence directe : la variation d'énergie cinétique est nulle."
           - math: '\Delta E_m = \Delta E_c + \Delta E_{pe} = 0 + \Delta E_{pe}'
             note: "Pendule d'énergie (chapitre 6) : Em = Ec + Epe, pas de terme de pesanteur (mouvement horizontal)."
           - math: '\boxed{\Delta E_m \approx -5{,}25\times10^{-3}\ \text{J}}'
-            note: "Identique a Delta Epe de la question 2 : cohérent, puisque Delta Ec = 0."
+            note: "Identique à Delta Epe de la question 2 : cohérent, puisque Delta Ec = 0."
           - math: '\boxed{\Delta E_m < 0}'
             note: "Explication physique du signe négatif : l'énergie mécanique perdue est dissipée par le frottement fluide (chapitre 5 d'Aspects énergétiques ; chapitre 7 de cette leçon, le régime pseudo-périodique)."
 
@@ -1364,7 +1365,7 @@ entries:
   # la page 1) : c'est bien l'en-tête de la page 6 qui est fautif, le barème
   # réel de l'exercice Mécanique est 5,50. Voir le sourcing.note ci-dessous.
   - id: bk-2011-r-x4b
-    title: "Oscillateur horizontal {solide, ressort} : amplitude, période propre et phase lues au graphe, raideur déduite, énergie cinétique et vitesse au passage à l'équilibre"
+    title: "Oscillateur solide-ressort"
     source:
       year: 2011
       session: rattrapage
@@ -1410,13 +1411,19 @@ entries:
         19{,}96 \approx 20\ \text{N.m}^{-1}$, une valeur ronde qui conforte
         les trois lectures graphiques.
     intro: |-
-      **Étude d'un oscillateur mécanique {solide, ressort} (examen national, session de rattrapage 2011 — Exercice Mécanique, 2ᵉ situation, 3,25 points sur les 5,50 de l'exercice complet).**
+      Les études dynamique et énergétique, des sysyèmes mécaniques, dans différentes situations, permettent la détermination de quelques caractéristiques du sustème étudié et de suivre son évolution temporelle.
 
-      *La 1ère situation de cet exercice — l'étude dynamique d'une grue — est indépendante et déjà en banque à part, sous la notion « Rotation autour d'un axe fixe » (entrée du sujet 2011). Rien de ce qui suit n'en dépend.*
+      Le but de cet exercice est d'étudier deux situations mécaniques indépendantes.
 
-      Les études dynamique et énergétique des systèmes mécaniques, dans différentes situations, permettent la détermination de quelques caractéristiques du système étudié et de suivre son évolution temporelle. On néglige tous les frottements et on prend $g = 10\ \text{m.s}^{-2}$.
+      On néglige tous les frottements et on prendra : $g = 10\ \text{m.s}^{-2}$.
 
-      **2ᵉ situation.** On fixe à l'extrémité libre d'un ressort de masse négligeable, à spires non jointives et de raideur $K$, un solide $(S_2)$ de masse $m_2 = 182\ \text{g}$. L'autre extrémité est fixée à un support fixe (figure 2). Le solide $(S_2)$ est susceptible de glisser sur un plan horizontal.
+      **2- Deuxième situation :**
+
+      On fixe à l'extrémité libre d'un ressort de masse négligeable, à spires non jointives et de raideur $K$, un solide $(S_2)$ de masse $m_2 = 182\ \text{g}$. l'autre extrémité est fixée à un support fixe (Figure 2).
+
+      [[figure:2011-r-x4b-figure-2]]
+
+      Le solide $(S_2)$ est susceptible de glisser sur un plan horizontal.
 
       On écarte le solide $(S_2)$ de sa position d'équilibre, d'une distance $X_m$, et on l'abandonne sans vitesse initiale. Pour étudier le mouvement du centre de gravité $G_2$ du solide $(S_2)$, on choisit un repère galiléen $(O,\vec{i})$, tel que $G_2$ coïncide à l'équilibre avec l'origine $O$. On repère la position de $G_2$ à un instant $t$ dans le repère $(O,\vec{i})$, par son abscisse $x$.
 
@@ -1424,32 +1431,30 @@ entries:
 
       Une étude expérimentale a permis de tracer la courbe représentée sur la figure 3.
 
-      **Figure 2 — l'oscillateur horizontal.** À gauche, un mur hachuré. Un ressort à spires non jointives (une douzaine de boucles) part du mur, horizontalement, et se raccorde à un bloc carré portant un point plein en son centre : l'étiquette $(S_2)$ est au-dessus du bloc, l'étiquette $G_2$ en dessous. Le ressort et le bloc reposent sur un plan horizontal. Sous ce plan, un axe horizontal fléché vers la droite porte un point $O$ (étiqueté sous l'axe), placé exactement à l'aplomb de $G_2$ — le dessin représente donc la position d'équilibre, cohérent avec « $G_2$ coïncide à l'équilibre avec l'origine $O$ » — et, à sa droite, une courte flèche $\vec{i}$.
-
-      **Figure 3 — la courbe $x(t)$, avec son quadrillage.** Axe des ordonnées $x\,(\text{cm})$, graduations principales $4$, $2$, $0$, $-2$, $-4$ ; axe des abscisses $t\,(\text{s})$, graduations principales $0{,}3$, $0{,}6$, $0{,}9$, $1{,}2$. La courbe part de $x(0) \approx +3{,}98\ \text{cm}$ à $t = 0$, un MAXIMUM (le premier maximum mesuré tombe à $t \approx 0{,}03\ \text{s}$, à moins de deux pixels de l'axe des ordonnées). Minima mesurés à $t \approx 0{,}285$, $0{,}885$ et $1{,}485\ \text{s}$ ; amplitudes lues : $+4{,}03$ / $-3{,}97$ / $-3{,}97$ / $+4{,}00\ \text{cm}$.
+      [[figure:2011-r-x4b-figure-3]]
     questions:
       - id: q2-1
         stem: |-
           **(0,75 pt)** **2-1-** Déterminer graphiquement les grandeurs suivantes : l'amplitude $X_m$, la période propre $T_0$ et la phase $\varphi$ à l'origine des dates.
         reasoning: |-
-          **Lecture graphique** (chapitre 3). L'amplitude $X_m$ est l'écart maximal atteint par la courbe : les extrema de la figure 3 touchent $+4$ et $-4\ \text{cm}$ (mesurés à $0{,}03$ à $0{,}05\ \text{cm}$ près des traits chiffrés) :
+          **Lecture graphique** (chapitre 3). L'amplitude $X_m$ est l'écart maximal atteint par la courbe : les extrema de la figure 3 touchent $+4$ et $-4\ \text{cm}$ :
 
           $$X_m = 4{,}0\ \text{cm} = 4{,}0\times10^{-2}\ \text{m}$$
 
-          La période propre $T_0$ se lit entre deux passages identiques, en prenant l'écart le plus large possible pour limiter l'erreur : les trois minima mesurés, à $0{,}285$, $0{,}885$ et $1{,}485\ \text{s}$, sont espacés d'EXACTEMENT $0{,}600\ \text{s}$ à chaque fois — une régularité qui confirme la lecture :
+          La période propre $T_0$ se lit entre deux passages identiques, en prenant l'écart le plus large possible pour limiter l'erreur : les trois minima, à $0{,}3$, $0{,}9$ et $1{,}5\ \text{s}$, sont espacés de $0{,}6\ \text{s}$ à chaque fois — une régularité qui confirme la lecture :
 
           $$T_0 = 0{,}60\ \text{s}$$
 
-          La phase $\varphi$ ne se lit pas séparément : elle se lit sur la FORME du départ. La solution proposée s'écrit $x(t) = X_m\cos\!\left(\frac{2\pi}{T_0}t+\varphi\right)$ ; à $t=0$, $x(0) = X_m\cos\varphi$. La courbe part de $x(0) \approx X_m$ (le sommet même du premier maximum, à $t\approx0{,}03\ \text{s}$, à peine après l'origine) : c'est un cosinus qui démarre DÉJÀ à son maximum, donc $\cos\varphi = 1$.
+          La phase $\varphi$ ne se lit pas séparément : elle se lit sur la FORME du départ. La solution proposée s'écrit $x(t) = X_m\cos\!\left(\frac{2\pi}{T_0}t+\varphi\right)$ ; à $t=0$, $x(0) = X_m\cos\varphi$. La courbe part de $x(0) \approx X_m$ : c'est un cosinus qui démarre DÉJÀ à son maximum, donc $\cos\varphi = 1$.
 
           $$\boxed{X_m = 4{,}0\ \text{cm} \qquad T_0 = 0{,}60\ \text{s} \qquad \varphi = 0\ \text{rad}}$$
         steps:
           - math: '\boxed{X_m = 4{,}0\ \text{cm}}'
             note: "Lecture graphique : extrema de la courbe (figure 3) touchant +4 et -4 cm."
           - math: '\boxed{T_0 = 0{,}60\ \text{s}}'
-            note: "Lecture graphique : trois minima consecutifs, espaces d'exactement 0,600 s à chaque fois."
+            note: "Lecture graphique : trois minima consécutifs, espacés de 0,6 s à chaque fois."
           - math: 'x(0) \approx X_m \implies \cos\varphi = 1'
-            note: "La courbe demarre a son maximum (t=0 tombe quasiment sur le premier sommet) : c'est un cosinus non dephase."
+            note: "La courbe démarre à son maximum (t=0 tombe sur un sommet) : c'est un cosinus non déphasé."
           - math: '\boxed{\varphi = 0\ \text{rad}}'
             note: "Phase à l'origine des dates."
       - id: q2-2
@@ -1465,11 +1470,12 @@ entries:
           - math: '\boxed{K \approx 19{,}96 \approx 20\ \text{N.m}^{-1}}'
             note: "Valeur ronde : conforte les trois lectures graphiques de la question 2-1."
       - id: q2-3a
-        part: "2-3 — Bilan énergétique de l'oscillateur"
         stem: |-
-          **(0,75 pt)** **2-3-a-** On choisit comme état de référence de l'énergie potentielle de pesanteur le plan horizontal auquel appartient $G_2$ à l'équilibre, et comme état de référence de l'énergie potentielle d'élasticité le ressort non déformé. Montrer que l'expression de l'énergie cinétique $E_C$ du solide $(S_2)$ s'écrit sous la forme : $E_C = \dfrac{K}{2}(X_m^2 - x^2)$.
+          **2-3-** On choisit comme état de référence de l'énergie potentielle de pesanteur, le plan horizontal auquel appartient $G_2$ à l'équilibre, et comme état de référence de l'énergie potentielle d'élasticité, lorsque le ressort est non déformé.
+
+          **(0,75 pt)** **a-** Montrer que l'expression de l'énergie cinétique $E_C$ du solide $(S_2)$ s'écrit sous la forme : $E_C = \dfrac{K}{2}(X_m^2 - x^2)$.
         reasoning: |-
-          C'est le pendule d'énergie de la notion « Aspects énergétiques » (chapitre 6), appliqué à cet oscillateur horizontal : sans frottement, l'énergie mécanique $E_m = E_C + E_{pe}$ se CONSERVE, avec $E_{pe} = \frac{K}{2}x^2$ l'énergie potentielle élastique. On évalue $E_m$ là où elle est la plus simple à calculer : aux positions extrêmes $x = \pm X_m$, où le solide s'arrête un instant pour repartir en sens inverse, $E_C = 0$ et toute l'énergie est élastique.
+          C'est le pendule d'énergie de la leçon « Aspects énergétiques » (chapitre 6), appliqué à cet oscillateur horizontal : sans frottement, l'énergie mécanique $E_m = E_C + E_{pe}$ se CONSERVE, avec $E_{pe} = \frac{K}{2}x^2$ l'énergie potentielle élastique. On évalue $E_m$ là où elle est la plus simple à calculer : aux positions extrêmes $x = \pm X_m$, où le solide s'arrête un instant pour repartir en sens inverse, $E_C = 0$ et toute l'énergie est élastique.
 
           $$E_m = E_C(\pm X_m) + E_{pe}(\pm X_m) = 0 + \frac{K}{2}X_m^2 = \frac{K}{2}X_m^2$$
 
@@ -1477,19 +1483,19 @@ entries:
         steps:
           - math: 'E_m = E_C + E_{pe} = E_C + \frac{K}{2}x^2 \qquad \text{(constante, sans frottement)}'
             note: "Pendule d'énergie (Aspects énergétiques, chapitre 6) : Em = Ec + Epe, conservée."
-          - math: 'E_m = \frac{K}{2}X_m^2 \qquad \text{(evaluee a un extremum, ou } E_C=0\text{)}'
+          - math: 'E_m = \frac{K}{2}X_m^2 \qquad \text{(évaluée à un extremum, où } E_C=0\text{)}'
             note: "Aux positions extrêmes x=+-Xm, la vitesse s'annule : toute l'énergie y est élastique."
           - math: '\boxed{E_C = E_m - \frac{K}{2}x^2 = \frac{K}{2}X_m^2 - \frac{K}{2}x^2 = \frac{K}{2}\left(X_m^2 - x^2\right)}'
-            note: "On isole Ec, en egalant les deux expressions de l'énergie mécanique constante."
+            note: "On isole Ec, en égalant les deux expressions de l'énergie mécanique constante."
       - id: q2-3b
         stem: |-
-          **(1 pt)** **2-3-b-** Trouver l'expression de l'énergie mécanique $E_m$ du système {solide $(S_2)$ – ressort} en fonction de $X_m$ et $K$, et déduire la valeur de la vitesse $V_{G2}$ au passage de $G_2$ à la position d'équilibre dans le sens positif.
+          **(1 pt)** **b-** Trouver l'expression de l'énergie mécanique $E_m$ du système {solide $(S_2)$ – ressort} en fonction de $X_m$ et $K$, et déduire la valeur de la vitesse $V_{G2}$ au passage de $G_2$ à la position d'équilibre dans le sens positif.
         reasoning: |-
-          **L'énergie mécanique** vient directement du calcul de la question précédente, évaluée à un extremum (ou l'énergie totale est purement élastique) :
+          **L'énergie mécanique** vient directement du calcul de la question précédente, évaluée à un extremum (où l'énergie totale est purement élastique) :
 
           $$\boxed{E_m = \frac{K}{2}\,X_m^2}$$
 
-          **La vitesse à l'équilibre.** Au passage par $x = 0$ (position d'équilibre), l'énergie potentielle élastique $E_{pe} = \frac{K}{2}x^2$ s'annule : toute l'énergie mécanique — constante, sans frottement — est alors CINÉTIQUE. C'est l'exact opposé de la situation aux extrema (question 2-3-a), où c'est $E_C$ qui s'annule : les deux réservoirs de la notion « Aspects énergétiques » (chapitre 6) se vident l'un dans l'autre à tour de rôle.
+          **La vitesse à l'équilibre.** Au passage par $x = 0$ (position d'équilibre), l'énergie potentielle élastique $E_{pe} = \frac{K}{2}x^2$ s'annule : toute l'énergie mécanique — constante, sans frottement — est alors CINÉTIQUE. C'est l'exact opposé de la situation aux extrema (question 2-3-a), où c'est $E_C$ qui s'annule : les deux réservoirs de la leçon « Aspects énergétiques » (chapitre 6) se vident l'un dans l'autre à tour de rôle.
 
           $$\frac{1}{2}m_2\,V_{G2}^2 = E_m = \frac{K}{2}X_m^2 \implies V_{G2}^2 = \frac{K}{m_2}X_m^2 \implies |V_{G2}| = X_m\sqrt{\frac{K}{m_2}}$$
 
@@ -1502,10 +1508,10 @@ entries:
           Le piège nommé de cette question. Réutiliser $x$ (variable générale) au lieu de $X_m$ dans $E_m$ : l'énergie MÉCANIQUE est une CONSTANTE du mouvement, elle ne dépend d'aucun $x$ particulier — c'est justement pour cela qu'on peut l'évaluer une fois pour toutes, à l'extremum où le calcul est le plus simple, puis la réutiliser à n'importe quel autre instant, ici à $x=0$.
         steps:
           - math: '\boxed{E_m = \frac{K}{2}\,X_m^2}'
-            note: "Énergie mécanique, constante (sans frottement), evaluee a un extremum (question 2-3-a)."
+            note: "Énergie mécanique, constante (sans frottement), évaluée à un extremum (question 2-3-a)."
           - math: '\frac12m_2\,V_{G2}^2 = \frac{K}{2}X_m^2 \implies V_{G2} = X_m\sqrt{\frac{K}{m_2}}'
-            note: "A x=0, Epe=0 : toute l'énergie mécanique est cinétique (chapitre 6, aspects énergétiques)."
+            note: "À x=0, Epe=0 : toute l'énergie mécanique est cinétique (chapitre 6, aspects énergétiques)."
           - math: 'V_{G2} = 4{,}0\times10^{-2}\times\sqrt{\frac{20}{0{,}182}}'
             note: "Application numérique : Xm=0,04 m, K=20 N/m (question 2-2), m2=0,182 kg."
           - math: '\boxed{V_{G2} \approx +0{,}42\ \text{m.s}^{-1}}'
-            note: "Signe positif : passage dans le sens de i (impose par l'énoncé, sens positif)."
+            note: "Signe positif : passage dans le sens de i (imposé par l'énoncé, sens positif)."

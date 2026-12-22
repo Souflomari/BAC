@@ -24,7 +24,7 @@
  * L73-82); reasoning stays expert-annotated (L65-71) once earned.
  */
 
-import { memo, useState } from "react";
+import { memo, useState, useCallback } from "react";
 import type React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -40,7 +40,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Derivation } from "./Derivation";
 import { useAttemptRecorder } from "./AttemptEvents";
 import { useHydrated } from "@/lib/useHydrated";
-import { decouperEnonce } from "@/lib/figuresEnonce";
+import { EnonceAvecFigures } from "./EnonceAvecFigures";
 
 /** Block-level markdown + KaTeX renderer (stems and reasoning are prose).
  *  Exported so the bank card's intro renders identically (BANK-SPEC §3).
@@ -130,6 +130,8 @@ function Question({
   steps,
   qid,
   exerciseId,
+  figures,
+  onRevele,
 }: {
   index: number;
   part?: string;
@@ -138,6 +140,8 @@ function Question({
   steps?: DerivationStep[];
   qid: string;
   exerciseId: string;
+  figures: Record<string, React.ReactNode>;
+  onRevele?: (qid: string) => void;
 }) {
   const [revealed, setRevealed] = useState(false);
   const { recordExerciseReveal } = useAttemptRecorder();
@@ -146,6 +150,7 @@ function Question({
   function handleReveal() {
     if (revealed) return;
     setRevealed(true);
+    onRevele?.(qid);
     // Attempt-event write path (Lane E): the self-declared attempt commit is
     // the honest observable — recorded as kind "exercise_reveal" with
     // item_id "<exercise_id>:<question_id>" (nulls for choice/correctness,
@@ -169,7 +174,7 @@ function Question({
             {index}
           </span>
           <div className="flex-1 min-w-0">
-            <MdBlock>{stem}</MdBlock>
+            <EnonceAvecFigures md={stem} figures={figures} Md={MdBlock} />
 
             {!revealed ? (
               <div className="mt-3">
@@ -247,11 +252,22 @@ export function AttemptFirstQuestions({
   exerciseId,
   questions,
   className,
+  figures = {},
+  apresTentatives,
 }: {
   exerciseId: string;
   questions: ExerciseQuestion[];
   className?: string;
+  /** Les figures que les énoncés des questions nomment (`[[figure:slug]]`). */
+  figures?: Record<string, React.ReactNode>;
+  /**
+   * N'entre dans le DOM qu'une fois TOUTES les questions tentées : la note de
+   * la maison peut porter sur n'importe laquelle d'entre elles.
+   */
+  apresTentatives?: React.ReactNode;
 }) {
+  const [tentees, setTentees] = useState<ReadonlySet<string>>(new Set());
+  const onRevele = useCallback((qid: string) => setTentees((s) => new Set(s).add(qid)), []);
   return (
     <div className={cn("mt-2", className)}>
       {questions.map((q, i) => (
@@ -264,33 +280,12 @@ export function AttemptFirstQuestions({
           stem={q.stem}
           reasoning={q.reasoning}
           steps={q.steps}
+          figures={figures}
+          onRevele={apresTentatives ? onRevele : undefined}
         />
       ))}
+      {apresTentatives && tentees.size >= questions.length && apresTentatives}
     </div>
-  );
-}
-
-/**
- * L'énoncé et ses figures (`lib/figuresEnonce.ts`) : un marqueur dont la
- * figure n'est pas fournie disparaît, comme dans la leçon — jamais de
- * crochets à l'écran.
- */
-function EnonceAvecFigures({ md, figures }: { md: string; figures: Record<string, React.ReactNode> }) {
-  const morceaux = decouperEnonce(md);
-  return (
-    <>
-      {morceaux.map((x, i) =>
-        "md" in x ? (
-          <MdBlock key={i} className="[&_p]:text-body-lg">
-            {x.md}
-          </MdBlock>
-        ) : (
-          <div key={i} data-figure-enonce={x.slug}>
-            {figures[x.slug] ?? null}
-          </div>
-        )
-      )}
-    </>
   );
 }
 
@@ -311,11 +306,11 @@ export function AttemptFirstExercise({ exercise, figures = {} }: { exercise: Not
 
       {exercise.intro && (
         <div className="mt-4">
-          <EnonceAvecFigures md={exercise.intro} figures={figures} />
+          <EnonceAvecFigures md={exercise.intro} figures={figures} Md={MdBlock} className="[&_p]:text-body-lg" />
         </div>
       )}
 
-      <AttemptFirstQuestions exerciseId={exercise.id} questions={exercise.questions} />
+      <AttemptFirstQuestions exerciseId={exercise.id} questions={exercise.questions} figures={figures} />
     </section>
   );
 }

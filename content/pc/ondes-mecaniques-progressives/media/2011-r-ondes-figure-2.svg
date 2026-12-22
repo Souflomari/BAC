@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 292" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : oscillogramme sur un quadrillage de 20 mailles en largeur sur 10 en hauteur. La trace du haut porte une salve d’oscillations dont le début est marqué A ; la trace du bas porte une salve de même forme, plus à droite, dont le début est marqué B. Au-dessus du quadrillage, une double flèche horizontale étendue sur deux mailles est marquée 0,2 ms.">
+  <!--
+    Sujet 2011 R, Les ondes, figure 2. Relevé au pixel (upload-70317, page 3) : mailles de 17,2 px, 20 x 10 ;
+    A sur la 1re ligne verticale intérieure, B sur la 16e ; la double flèche 0,2 ms va de la 7e à la 9e.
+    L'aria-label ne donne pas l'écart A-B : c'est la lecture demandée.
+  -->
+  <rect x="30" y="34" width="440" height="220" fill="var(--figure-surface)"/>
+  <path d="M30 34V254M52 34V254M74 34V254M96 34V254M118 34V254M140 34V254M162 34V254M184 34V254M206 34V254M228 34V254M250 34V254M272 34V254M294 34V254M316 34V254M338 34V254M360 34V254M382 34V254M404 34V254M426 34V254M448 34V254M470 34V254M30 254H470M30 232H470M30 210H470M30 188H470M30 166H470M30 144H470M30 122H470M30 100H470M30 78H470M30 56H470M30 34H470" stroke="var(--figure-ink-soft)" stroke-width="0.9" fill="none"/>
+  <path d="M30 100H52M102.6 100H470" stroke="var(--figure-accent)" stroke-width="2.2" fill="none"/>
+  <path d="M52 100L52.7 84.4L53.4 78L54.1 84.4L54.8 100L55.5 115.6L56.2 122L56.9 115.6L57.6 100L58.3 84.4L59 78L59.7 84.4L60.4 100L61.1 115.6L61.8 122L62.5 115.6L63.2 100L63.9 84.4L64.7 78L65.4 84.4L66.1 100L66.8 115.6L67.5 122L68.2 115.6L68.9 100L69.6 84.4L70.3 78L71 84.4L71.7 100L72.4 115.6L73.1 122L73.8 115.6L74.5 100L75.2 84.4L75.9 78L76.6 84.4L77.3 100L78 115.6L78.7 122L79.4 115.6L80.1 100L80.8 84.4L81.5 78L82.2 84.4L82.9 100L83.6 115.6L84.3 122L85 115.6L85.7 100L86.4 84.4L87.1 78L87.8 84.4L88.5 100L89.2 115.6L89.9 122L90.7 115.6L91.4 100L92.1 84.4L92.8 78L93.5 84.4L94.2 100L94.9 115.6L95.6 122L96.3 115.6L97 100L97.7 84.4L98.4 78L99.1 84.4L99.8 100L100.5 115.6L101.2 122L101.9 115.6L102.6 100" stroke="var(--figure-accent)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="36" y="80" width="13" height="17" fill="var(--figure-surface)"/>
+  <text x="47" y="92" fill="var(--figure-ink)" font-size="13" text-anchor="end">A</text>
+  <path d="M30 188H382M432.6 188H470" stroke="var(--figure-accent)" stroke-width="2.2" fill="none"/>
+  <path d="M382 188L382.7 172.4L383.4 166L384.1 172.4L384.8 188L385.5 203.6L386.2 210L386.9 203.6L387.6 188L388.3 172.4L389 166L389.7 172.4L390.4 188L391.1 203.6L391.8 210L392.5 203.6L393.2 188L393.9 172.4L394.6 166L395.4 172.4L396.1 188L396.8 203.6L397.5 210L398.2 203.6L398.9 188L399.6 172.4L400.3 166L401 172.4L401.7 188L402.4 203.6L403.1 210L403.8 203.6L404.5 188L405.2 172.4L405.9 166L406.6 172.4L407.3 188L408 203.6L408.7 210L409.4 203.6L410.1 188L410.8 172.4L411.5 166L412.2 172.4L412.9 188L413.6 203.6L414.3 210L415 203.6L415.7 188L416.4 172.4L417.1 166L417.8 172.4L418.5 188L419.2 203.6L420 210L420.7 203.6L421.4 188L422.1 172.4L422.8 166L423.5 172.4L424.2 188L424.9 203.6L425.6 210L426.3 203.6L427 188L427.7 172.4L428.4 166L429.1 172.4L429.8 188L430.5 203.6L431.2 210L431.9 203.6L432.6 188" stroke="var(--figure-accent)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="366" y="168" width="13" height="17" fill="var(--figure-surface)"/>
+  <text x="377" y="180" fill="var(--figure-ink)" font-size="13" text-anchor="end">B</text>
+  <path d="M188.9 26L223.1 26" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M228 26L221 23L221 29z" fill="var(--figure-ink)"/>
+  <path d="M184 26L191 29L191 23z" fill="var(--figure-ink)"/>
+  <text x="206" y="17" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,2 ms</text>
+  <path d="M184 21V34M228 21V34" stroke="var(--figure-ink)" stroke-width="0.9" fill="none"/>
+  <text x="250" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

@@ -41,7 +41,11 @@ exercises:
 
       $$\text{CH}_3\text{COOC}_2\text{H}_{5(aq)} + \text{HO}^-_{(aq)} \rightarrow \text{CH}_3\text{COO}^-_{(aq)} + \text{C}_2\text{H}_5\text{OH}_{(aq)}$$
 
-      On mesure à chaque instant la conductivité $\sigma$ du mélange. La courbe $\sigma(t)$ **part de $\sigma = 0{,}25\ \text{S.m}^{-1}$ à $t = 0$ et décroît** (allure exponentielle) vers un palier voisin de $0{,}09\ \text{S.m}^{-1}$ ; l'axe des temps est gradué $4,\ 8,\ 12,\ 16,\ 20$ (en min). La droite $(T)$ est la **tangente à la courbe au point d'abscisse $t_1 = 4\ \text{min}$**. La conductivité s'exprime en fonction de l'avancement $x$ par :
+      On mesure à chaque instant la conductivité $\sigma$ du mélange. La courbe de la figure 1 donne $\sigma$ en fonction du temps. La droite $(T)$ est la tangente à la courbe au point d'abscisse $t_1 = 4\ \text{min}$.
+
+      [[figure:2021-n-x1-figure-1]]
+
+      La conductivité s'exprime en fonction de l'avancement $x$ par :
 
       $$\sigma = 0{,}25 - 160\,x \qquad (\sigma \text{ en } \text{S.m}^{-1},\ x \text{ en mol})$$
     questions:
@@ -74,8 +78,8 @@ exercises:
             note: "Moitié de l'avancement final déterminé en q1."
           - math: '\sigma\!\left(\tfrac{x_f}{2}\right) = 0{,}25 - 160 \times 0{,}5\times10^{-3} = 0{,}25 - 0{,}08 = 0{,}17\ \text{S.m}^{-1}'
             note: "On convertit la condition sur x en condition sur σ, la grandeur lue en ordonnée."
-          - math: '\sigma = 0{,}17\ \text{S.m}^{-1} \ \Rightarrow\ \boxed{t_{1/2} \approx 8\ \text{min}}'
-            note: "Lecture graphique : abscisse du point de la courbe où σ = 0,17 S/m."
+          - math: '\sigma = 0{,}17\ \text{S.m}^{-1} \ \Rightarrow\ \boxed{t_{1/2} \approx 4\ \text{min}}'
+            note: "Lecture graphique : le point de la courbe où σ = 0,17 S/m a pour abscisse 4 min. C'est justement le point où la tangente (T) est tracée."
       - id: q4
         stem: |-
           **(0,5 pt)** Montrer que la vitesse volumique de la réaction à un instant $t$ s'écrit sous la forme $v = -\dfrac{1}{160\,V_0}\dfrac{d\sigma}{dt}$.
@@ -94,13 +98,13 @@ exercises:
         reasoning: |-
           $\dfrac{d\sigma}{dt}$ à $t_1$ est la **pente de la tangente $(T)$** tracée en ce point : on lit ses coordonnées pour l'estimer. Cette pente est négative (la conductivité décroît) ; injectée dans la formule de q4, le signe moins la rend positive, comme il se doit pour une vitesse. Un seul piège d'unité : pour obtenir $v_1$ en $\text{mol.m}^{-3}.\text{min}^{-1}$, il faut exprimer $V_0$ en $\text{m}^3$, pas en litres.
         steps:
-          - math: '\left.\dfrac{d\sigma}{dt}\right|_{t_1} \approx -0{,}01\ \text{S.m}^{-1}.\text{min}^{-1}'
-            note: "Pente de la tangente (T) lue au point t₁ = 4 min (lecture graphique, pente négative)."
+          - math: '\left.\dfrac{d\sigma}{dt}\right|_{t_1} \approx \dfrac{0 - 0{,}22}{16{,}7 - 0} \approx -0{,}013\ \text{S.m}^{-1}.\text{min}^{-1}'
+            note: "Pente de la tangente (T) entre ses deux points les plus éloignés : elle coupe l'axe vertical à 0,22 S/m et l'axe des temps vers 16,7 min."
           - math: 'V_0 = 100\ \text{mL} = 100\times10^{-6}\ \text{m}^3 = 10^{-4}\ \text{m}^3'
             note: "Conversion en m³, imposée par l'unité demandée (mol.m⁻³.min⁻¹)."
-          - math: 'v_1 = -\dfrac{1}{160\,V_0}\left.\dfrac{d\sigma}{dt}\right|_{t_1} = -\dfrac{1}{160 \times 10^{-4}} \times (-0{,}01)'
+          - math: 'v_1 = -\dfrac{1}{160\,V_0}\left.\dfrac{d\sigma}{dt}\right|_{t_1} = -\dfrac{1}{160 \times 10^{-4}} \times(-0{,}013)'
             note: "On remplace dans v = −1/(160 V₀) · dσ/dt."
-          - math: '\boxed{v_1 \approx 0{,}63\ \text{mol.m}^{-3}.\text{min}^{-1}}'
+          - math: '\boxed{v_1 \approx 0{,}8\ \text{mol.m}^{-3}.\text{min}^{-1}}'
             note: "Résultat positif : la vitesse est bien positive (les deux signes moins se compensent)."
 
   # ── r-variation — jumeau anti-mémorisation frais (PAS un vrai sujet) ──────
@@ -121,7 +125,7 @@ exercises:
     intro: |-
       Même structure profonde que le sujet précédent, habillage différent : ici la transformation est suivie par **spectrophotométrie** (et non par conductimétrie), on dispose d'un **tableau de mesures de $x(t)$** (et non d'une relation $\sigma = f(x)$ avec tangente tracée), et l'on estime la vitesse par une **sécante symétrique**. Le but est que tu ne puisses pas recopier la solution du sujet 2021 : tu dois reconnaître quelle procédure s'applique quand la méthode de suivi et la méthode de lecture changent.
 
-      On étudie la réaction lente $\text{S}_2\text{O}_8^{2-} + 2\,\text{I}^- \rightarrow 2\,\text{SO}_4^{2-} + \text{I}_2$, qui forme du diiode $\text{I}_2$ coloré. On mélange $n_0(\text{S}_2\text{O}_8^{2-}) = 2{,}0\ \text{mmol}$ d'ions peroxodisulfate avec des ions iodure $\text{I}^-$ **en large excès**, dans un volume total $V = 250\ \text{mL} = 0{,}250\ \text{L}$ supposé constant. Le suivi spectrophotométrique donne les valeurs de l'avancement $x$ (en mmol) : $0{,}0$ à $t = 0$ ; $0{,}6$ à $2\ \text{min}$ ; $1{,}0$ à $4\ \text{min}$ ; $1{,}3$ à $6\ \text{min}$ ; $1{,}5$ à $8\ \text{min}$ ; $1{,}75$ à $12\ \text{min}$ ; $1{,}9$ à $16\ \text{min}$ ; $1{,}98$ à $24\ \text{min}$.
+      On étudie la réaction lente $\text{S}_2\text{O}_8^{2-} + 2\,\text{I}^- \rightarrow 2\,\text{SO}_4^{2-} + \text{I}_2$, qui forme du diiode $\text{I}_2$ coloré. On mélange $n_0(\text{S}_2\text{O}_8^{2-}) = 2{,}0\ \text{mmol}$ d'ions peroxodisulfate avec des ions iodure $\text{I}^-$ **en large excès**, dans un volume total $V = 250\ \text{mL} = 0{,}250\ \text{L}$ supposé constant. Le suivi spectrophotométrique donne les valeurs de l'avancement $x$ (en mmol) : $0{,}0$ à $t = 0$ ; $0{,}6$ à $3\ \text{min}$ ; $1{,}0$ à $6\ \text{min}$ ; $1{,}3$ à $9\ \text{min}$ ; $1{,}5$ à $12\ \text{min}$ ; $1{,}75$ à $18\ \text{min}$ ; $1{,}9$ à $24\ \text{min}$ ; $1{,}98$ à $36\ \text{min}$.
     questions:
       - id: q1
         part: "Partie 1 — Avancement maximal"
@@ -137,16 +141,16 @@ exercises:
       - id: q2
         part: "Partie 1 — Vitesse volumique, demi-réaction, ralentissement"
         stem: |-
-          Calculer la vitesse volumique de réaction $v$ à l'instant $t = 4\ \text{min}$, par la méthode de la sécante symétrique.
+          Calculer la vitesse volumique de réaction $v$ à l'instant $t = 6\ \text{min}$, par la méthode de la sécante symétrique.
         reasoning: |-
-          Comme on ne dispose que d'un tableau de mesures (pas d'une tangente tracée), on estime la pente de $x(t)$ à $t = 4\ \text{min}$ par la **sécante symétrique** : la droite qui joint les deux points du tableau encadrant symétriquement cet instant, $t = 2\ \text{min}$ et $t = 6\ \text{min}$. On calcule sa pente, on convertit en $\text{mol.s}^{-1}$, puis on **divise par $V$** — jamais l'inverse.
+          Comme on ne dispose que d'un tableau de mesures (pas d'une tangente tracée), on estime la pente de $x(t)$ à $t = 6\ \text{min}$ par la **sécante symétrique** : la droite qui joint les deux points du tableau encadrant symétriquement cet instant, $t = 3\ \text{min}$ et $t = 9\ \text{min}$. On calcule sa pente, on convertit en $\text{mol.s}^{-1}$, puis on **divise par $V$** — jamais l'inverse.
         steps:
-          - math: '\text{pente} \approx \dfrac{x(6) - x(2)}{6 - 2} = \dfrac{1{,}3 - 0{,}6}{4} = 0{,}175\ \text{mmol.min}^{-1}'
-            note: "Sécante symétrique autour de t = 4 min (points encadrants t = 2 et t = 6 min)."
-          - math: 'v(4\ \text{min}) = \dfrac{1}{V}\times\text{pente} = \dfrac{0{,}175\times10^{-3}}{0{,}250 \times 60}'
+          - math: '\text{pente} \approx \dfrac{x(9) - x(3)}{9 - 3} = \dfrac{1{,}3 - 0{,}6}{6} \approx 0{,}117\ \text{mmol.min}^{-1}'
+            note: "Sécante symétrique autour de t = 6 min (points encadrants t = 3 et t = 9 min)."
+          - math: 'v(6\ \text{min}) = \dfrac{1}{V}\times\text{pente} = \dfrac{0{,}117\times10^{-3}}{0{,}250 \times 60}'
             note: "On divise la pente par V, et on convertit les minutes en secondes (×60 au dénominateur)."
-          - math: '\boxed{v(4\ \text{min}) \approx 1{,}2\times10^{-5}\ \text{mol.L}^{-1}.\text{s}^{-1}}'
-            note: "Vitesse volumique à t = 4 min."
+          - math: '\boxed{v(6\ \text{min}) \approx 7{,}8\times10^{-6}\ \text{mol.L}^{-1}.\text{s}^{-1}}'
+            note: "Vitesse volumique à t = 6 min."
       - id: q3
         stem: |-
           Déterminer graphiquement le temps de demi-réaction $t_{1/2}$.
@@ -155,19 +159,19 @@ exercises:
         steps:
           - math: '\dfrac{x_{max}}{2} = \dfrac{2{,}0}{2} = 1{,}0\ \text{mmol}'
             note: "Moitié de l'avancement maximal déterminé en q1."
-          - math: 'x(4\ \text{min}) = 1{,}0\ \text{mmol} \implies \boxed{t_{1/2} = 4\ \text{min}}'
-            note: "Le tableau donne directement x = 1,0 mmol à t = 4 min."
+          - math: 'x(6\ \text{min}) = 1{,}0\ \text{mmol} \implies \boxed{t_{1/2} = 6\ \text{min}}'
+            note: "Le tableau donne directement x = 1,0 mmol à t = 6 min."
       - id: q4
         stem: |-
-          Calculer $v$ à l'instant $t = 12\ \text{min}$ par la même méthode, comparer à $v(4\ \text{min})$, et expliquer l'écart à l'aide du modèle des chocs efficaces.
+          Calculer $v$ à l'instant $t = 18\ \text{min}$ par la même méthode, comparer à $v(6\ \text{min})$, et expliquer l'écart à l'aide du modèle des chocs efficaces.
         reasoning: |-
-          Même méthode qu'en q2, autour de $t = 12\ \text{min}$ : sécante symétrique entre $t = 8\ \text{min}$ et $t = 16\ \text{min}$. Le résultat sera nettement plus petit qu'à $t = 4\ \text{min}$, et l'interprétation compte autant que le nombre : entre ces deux instants, les réactifs ont continué à être consommés, donc leurs concentrations ont diminué ; les entités réactives se croisent moins souvent, les chocs efficaces par seconde se raréfient, et la vitesse volumique chute. C'est le même mécanisme que celui du chapitre précédent, appliqué à l'évolution d'une seule expérience dans le temps.
+          Même méthode qu'en q2, autour de $t = 18\ \text{min}$ : sécante symétrique entre $t = 12\ \text{min}$ et $t = 24\ \text{min}$. Le résultat sera nettement plus petit qu'à $t = 6\ \text{min}$, et l'interprétation compte autant que le nombre : entre ces deux instants, les réactifs ont continué à être consommés, donc leurs concentrations ont diminué ; les entités réactives se croisent moins souvent, les chocs efficaces par seconde se raréfient, et la vitesse volumique chute. C'est le même mécanisme que celui du chapitre précédent, appliqué à l'évolution d'une seule expérience dans le temps.
         steps:
-          - math: '\text{pente} \approx \dfrac{x(16) - x(8)}{16 - 8} = \dfrac{1{,}9 - 1{,}5}{8} = 0{,}05\ \text{mmol.min}^{-1}'
-            note: "Sécante symétrique autour de t = 12 min (points encadrants t = 8 et t = 16 min)."
-          - math: 'v(12\ \text{min}) = \dfrac{0{,}05\times10^{-3}}{0{,}250 \times 60} \approx 3{,}3\times10^{-6}\ \text{mol.L}^{-1}.\text{s}^{-1}'
+          - math: '\text{pente} \approx \dfrac{x(24) - x(12)}{24 - 12} = \dfrac{1{,}9 - 1{,}5}{12} \approx 0{,}033\ \text{mmol.min}^{-1}'
+            note: "Sécante symétrique autour de t = 18 min (points encadrants t = 12 et t = 24 min)."
+          - math: 'v(18\ \text{min}) = \dfrac{0{,}033\times10^{-3}}{0{,}250 \times 60} \approx 2{,}2\times10^{-6}\ \text{mol.L}^{-1}.\text{s}^{-1}'
             note: "Même conversion min → s et division par V qu'en q2."
-          - math: '\dfrac{v(4\ \text{min})}{v(12\ \text{min})} \approx \dfrac{1{,}2\times10^{-5}}{3{,}3\times10^{-6}} \approx 3{,}5'
+          - math: '\dfrac{v(6\ \text{min})}{v(18\ \text{min})} \approx \dfrac{7{,}8\times10^{-6}}{2{,}2\times10^{-6}} \approx 3{,}5'
             note: "La vitesse a été divisée par environ 3,5 : une chute nette, pas une petite variation."
       - id: q5
         stem: |-

@@ -12,7 +12,8 @@
  */
 
 import { cn } from "@/lib/utils";
-import type { NotionBank } from "@/lib/content";
+import type { NotionBank, MediaStagesSpec } from "@/lib/content";
+import { figuresDesEnonces } from "@/lib/figuresEnonceServeur";
 import { BankCard } from "./BankCard";
 import { resolveExplication, getExplicationInteractive } from "@/lib/explications";
 
@@ -21,7 +22,15 @@ export function bankCountLabel(n: number): string {
   return `${n} sujet${n > 1 ? "s" : ""}`;
 }
 
-export function ExerciseBank({ bank }: { bank: NotionBank }) {
+export function ExerciseBank({
+  bank,
+  mediaSvgs,
+  mediaStages,
+}: {
+  bank: NotionBank;
+  mediaSvgs: Record<string, string>;
+  mediaStages: Record<string, MediaStagesSpec>;
+}) {
   const entries = bank.entries;
   const count = entries.length;
 
@@ -63,6 +72,11 @@ export function ExerciseBank({ bank }: { bank: NotionBank }) {
               notionId={bank.notion}
               explication={resolveExplication(bank.notion, entry.id)}
               interactive={getExplicationInteractive(bank.notion, entry.id)}
+              figures={figuresDesEnonces(
+                [entry.intro, ...entry.questions.map((q) => q.stem)],
+                mediaSvgs,
+                mediaStages
+              )}
             />
           ))}
         </div>

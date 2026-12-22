@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 290" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un circuit à trois branches. À gauche, un générateur de tension avec une flèche E vers le haut, et au-dessus la flèche du courant i vers le haut. En haut, entre la branche de gauche et celle du milieu, un interrupteur K ouvert. Au milieu, une bobine marquée L, avec une flèche u_b vers le haut. À droite, une diode dont le triangle pointe vers le haut, puis en dessous un rectangle marqué R1. En bas, entre la branche de gauche et celle du milieu, un rectangle marqué R, avec une flèche u_R vers la droite.">
+  <!--
+    Sujet 2025 R, Exercice 3, figure 1 : schéma redessiné d'après le scan (page 4).
+    Sens de la diode, flèches i, E, u_b et u_R : ceux de l'original. Aucune étiquette ajoutée.
+    CODES R LÉGITIMES: « R1 » est le nom d'un conducteur ohmique du montage, pas un renvoi.
+  -->
+  <path d="M90 224L90 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="90" cy="136" r="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M90 67L94.5 77L85.5 77z" fill="var(--figure-ink)"/>
+  <text x="76" y="76" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">i</tspan></text>
+  <path d="M58 163L58 115" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M58 109L62 118L54 118z" fill="var(--figure-ink)"/>
+  <text x="50" y="140" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+  <path d="M90 44L164 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M200 44L410 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="164" cy="44" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="200" cy="44" r="2.8" fill="var(--figure-ink)"/>
+  <path d="M164 44L198 31" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <text x="180" y="28" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">K</tspan></text>
+  <path d="M300 44L300 98" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M300 170L300 224" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M300 98A9 9 0 0 1 300 116A9 9 0 0 1 300 134A9 9 0 0 1 300 152A9 9 0 0 1 300 170" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <text x="290" y="138" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">L</tspan></text>
+  <path d="M328 172L328 102" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M328 96L332 105L324 105z" fill="var(--figure-ink)"/>
+  <text x="337" y="138" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">u</tspan><tspan dy="3" font-size="9.5">b</tspan></text>
+  <path d="M410 224L410 194" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M410 150L410 101" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M410 79L410 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="401" y="150" width="18" height="44" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M401 99L419 99L410 81z" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M400 81L420 81" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M410 101L410 99" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M410 81L410 79" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <text x="392" y="177" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <path d="M90 224L176 224" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M220 224L410 224" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="176" y="215" width="44" height="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M166 204L224 204" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M230 204L221 208L221 200z" fill="var(--figure-ink)"/>
+  <text x="198" y="195" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">u</tspan><tspan dy="3" font-size="9.5">R</tspan></text>
+  <text x="198" y="250" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+  <text x="250" y="281" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

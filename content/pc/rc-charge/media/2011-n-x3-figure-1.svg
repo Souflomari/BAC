@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un circuit. À gauche, un générateur de tension, borne plus en haut et borne moins en bas, avec une flèche E vers le haut. En haut, un interrupteur K puis le point A. De A descend une branche : un rectangle marqué R, le point B, un condensateur marqué C avec une flèche u_C vers le haut, le point D, puis retour au générateur. À gauche du condensateur, un bouton poussoir P relâché, en face de deux contacts reliés à B et à D. À droite, B et D sont reliés à une boîte « Composant électronique », qui alimente une lampe marquée L.">
+  <!--
+    Sujet 2011 N, Électricité, figure 1 : schéma redessiné d'après le scan (page 4).
+    K est représenté par ses deux points sur le fil, sans lame, et P relâché, comme sur l'original.
+    Points A, B, D, signes + et - du générateur : ceux du sujet. Rien d'ajouté.
+  -->
+  <path d="M70 262L70 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="70" cy="153" r="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="58" y="128" fill="var(--figure-ink)" font-size="13" text-anchor="end">+</text>
+  <text x="58" y="186" fill="var(--figure-ink)" font-size="13" text-anchor="end">−</text>
+  <path d="M100 181L100 131" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M100 125L104 134L96 134z" fill="var(--figure-ink)"/>
+  <text x="109" y="158" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">E</tspan></text>
+  <path d="M70 44L236 44" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="120" cy="44" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="148" cy="44" r="2.8" fill="var(--figure-ink)"/>
+  <text x="134" y="64" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">K</tspan></text>
+  <circle cx="236" cy="44" r="2.8" fill="var(--figure-ink)"/>
+  <text x="246" y="46" fill="var(--figure-ink)" font-size="13">A</text>
+  <path d="M236 44L236 64" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M236 108L236 128" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="227" y="64" width="18" height="44" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="218" y="91" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">R</tspan></text>
+  <circle cx="236" cy="128" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="236" cy="226" r="2.8" fill="var(--figure-ink)"/>
+  <text x="244" y="145" fill="var(--figure-ink)" font-size="13">B</text>
+  <text x="244" y="244" fill="var(--figure-ink)" font-size="13">D</text>
+  <path d="M236 128L236 166" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M236 188L236 226" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M200 166H272M200 188H272" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <text x="192" y="182" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">C</tspan></text>
+  <path d="M288 207L288 153" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M288 147L292 156L284 156z" fill="var(--figure-ink)"/>
+  <text x="297" y="182" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">u</tspan><tspan dy="3" font-size="9.5">C</tspan></text>
+  <path d="M236 226L236 262" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M70 262L236 262" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M154 128L236 128" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M154 226L236 226" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="154" cy="128" r="2.8" fill="var(--figure-ink)"/>
+  <circle cx="154" cy="226" r="2.8" fill="var(--figure-ink)"/>
+  <path d="M140 128L140 226" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="132" y="149" width="8" height="56" rx="0" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text x="125" y="182" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">P</tspan></text>
+  <path d="M236 128L370 128" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M236 226L370 226" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <rect x="370" y="110" width="62" height="134" rx="0" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <text transform="translate(396 177) rotate(-90)" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Composant</text>
+  <text transform="translate(414 177) rotate(-90)" fill="var(--figure-ink)" font-size="13" text-anchor="middle">électronique</text>
+  <path d="M432 128L490 128L490 159" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M432 226L490 226L490 195" stroke="var(--figure-ink)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <circle cx="490" cy="177" r="18" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M477.3 164.3L502.7 189.7M477.3 189.7L502.7 164.3" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <text x="517" y="182" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">L</tspan></text>
+  <text x="280" y="311" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

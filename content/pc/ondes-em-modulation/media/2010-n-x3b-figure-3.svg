@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 290" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : récepteur radio. Une antenne alimente l&#x27;étage X, où la bobine L et le condensateur C, barré d&#x27;une flèche oblique, sont montés entre les deux fils, le fil du bas étant relié à la masse. Vient ensuite un bloc Amplification. L&#x27;étage Y comprend la diode D sur le fil du haut, puis le condensateur C0 et le conducteur ohmique R0, montés entre les deux fils. L&#x27;étage Z comprend le condensateur C3 sur le fil du haut, puis le conducteur ohmique R3, monté entre les deux fils. Les deux fils aboutissent à un bloc : vers amplificateur puis haut-parleur.">
+  <!--
+    Sujet 2010 N, Électricité, deuxième partie, figure 3, d'après le scan (page 5).
+    Schéma de principe : seules les proportions diffèrent de l'original.
+    CODES R LÉGITIMES: les R suivis d'un indice nomment des conducteurs ohmiques du circuit.
+  -->
+  <path d="M52 88L106 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M52 186L106 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M52 88L52 112" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M52 162L52 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M52 112a6.2 6.2 0 0 0 0 12.5a6.2 6.2 0 0 0 0 12.5a6.2 6.2 0 0 0 0 12.5a6.2 6.2 0 0 0 0 12.5" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <path d="M106 88L106 132.5" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M106 141.5L106 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M90 132.5H122M90 141.5H122" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M84 154L121.7 124.9" stroke="var(--figure-ink)" stroke-width="1.3" fill="none"/>
+  <path d="M128 120L123.3 128.7L118.4 122.3z" fill="var(--figure-ink)"/>
+  <path d="M72 88L72 50" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M54 35L72 50L90 35" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <text x="36" y="141.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">L</text>
+  <text x="130" y="155" fill="var(--figure-ink)" font-size="13">C</text>
+  <path d="M106 88L162 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M106 186L162 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M106 186L106 202" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M91 202H121" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <path d="M97 202l-6 8M103.5 202l-6 8M110 202l-6 8M116.5 202l-6 8M123 202l-6 8" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <rect x="162" y="66" width="34" height="142" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="183.5" y="137" fill="var(--figure-ink)" font-size="13" text-anchor="middle" transform="rotate(-90 183.5 137)">Amplification</text>
+  <path d="M196 88L218.5 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M233.5 88L262 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M218.5 80V96L233.5 88z" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M233.5 80L233.5 96" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M262 88L262 132.5" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M262 141.5L262 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M246 132.5H278M246 141.5H278" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M262 88L326 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M326 88L326 114" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M326 160L326 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <rect x="318" y="114" width="16" height="46" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M326 88L401.5 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M410.5 88L452 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M401.5 73V103M410.5 73V103" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M452 88L452 114" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M452 160L452 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <rect x="444" y="114" width="16" height="46" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M452 88L498 88" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M506 88L497 92L497 84z" fill="var(--figure-ink)"/>
+  <path d="M196 186L498 186" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M506 186L497 190L497 182z" fill="var(--figure-ink)"/>
+  <rect x="508" y="42" width="62" height="190" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="526.5" y="137" fill="var(--figure-ink)" font-size="13" text-anchor="middle" transform="rotate(-90 526.5 137)">Vers amplificateur</text>
+  <text x="543.5" y="137" fill="var(--figure-ink)" font-size="13" text-anchor="middle" transform="rotate(-90 543.5 137)">puis</text>
+  <text x="560.5" y="137" fill="var(--figure-ink)" font-size="13" text-anchor="middle" transform="rotate(-90 560.5 137)">haut-parleur</text>
+  <rect x="18" y="58" width="134" height="182" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="206" y="58" width="144" height="182" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="362" y="58" width="126" height="182" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="94" y="34" fill="var(--figure-ink)" font-size="13">Antenne</text>
+  <text x="226" y="75" fill="var(--figure-ink)" font-size="13" text-anchor="middle">D</text>
+  <text x="242" y="141.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">C<tspan dy="3" font-size="9.5">0</tspan></text>
+  <text x="314" y="141.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">R<tspan dy="3" font-size="9.5">0</tspan></text>
+  <text x="396" y="116" fill="var(--figure-ink)" font-size="13" text-anchor="end">C<tspan dy="3" font-size="9.5">3</tspan></text>
+  <text x="465" y="141.5" fill="var(--figure-ink)" font-size="13">R<tspan dy="3" font-size="9.5">3</tspan></text>
+  <text x="85" y="257" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Etage X</text>
+  <text x="278" y="257" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Etage Y</text>
+  <text x="425" y="257" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Etage Z</text>
+  <text x="290" y="282" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 3</text>
+</svg>

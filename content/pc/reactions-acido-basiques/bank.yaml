@@ -128,7 +128,7 @@ notion: pc/reactions-acido-basiques
 entries:
   # ── bk-2019-n-x1 — 2019 N, Exercice I (Partie 2) : conductimétrie acide benzoïque ──
   - id: bk-2019-n-x1
-    title: "Détermination du pKA de l'acide benzoïque par conductimétrie"
+    title: "Étude conductimétrique d'une solution aqueuse d'acide benzoïque"
     source:
       year: 2019
       session: normale
@@ -146,13 +146,17 @@ entries:
         indépendant AlloSchool + diff OK (docs/sujets/pc/reactions-acido-basiques.md,
         statut « vérifié » agent-vérificateur 2026-07-11).
     intro: |-
-      **Étude conductimétrique d'une solution d'acide benzoïque (examen national, session normale 2019).**
+      **Partie 2 - Étude conductimétrique d'une solution aqueuse d'acide benzoïque**
 
-      L'acide benzoïque $\text{C}_6\text{H}_5\text{COOH}$ est un conservateur alimentaire aux propriétés antiseptiques. On se propose de déterminer le $pK_A$ du couple $\text{C}_6\text{H}_5\text{COOH}_{(aq)}/\text{C}_6\text{H}_5\text{COO}^-_{(aq)}$ par une étude conductimétrique.
+      L'acide benzoïque de formule $\text{C}_6\text{H}_5\text{COOH}$ est connu comme conservateur alimentaire présent dans les boissons gazeuses. Il a également des propriétés antiseptiques, ce qui explique aussi son utilisation comme médicament.
 
-      **Données** (à $25\,^\circ\text{C}$) : conductivités molaires ioniques $\lambda_1 = \lambda(\text{H}_3\text{O}^+) = 35 \times 10^{-3}\ \text{S·m}^2\text{·mol}^{-1}$ et $\lambda_2 = \lambda(\text{C}_6\text{H}_5\text{COO}^-) = 3{,}23 \times 10^{-3}\ \text{S·m}^2\text{·mol}^{-1}$ ; la conductivité d'une solution s'écrit $\sigma = \sum \lambda_i [X_i]$, somme sur les espèces ioniques $X_i$.
+      Cet exercice se propose de déterminer le $pK_A$ du couple $\text{C}_6\text{H}_5\text{COOH}_{(aq)}/\text{C}_6\text{H}_5\text{COO}^-_{(aq)}$ par une étude conductimétrique.
 
-      On prépare une solution aqueuse $S$ d'acide benzoïque de concentration $C = 10^{-3}\ \text{mol/L}$ et de volume $V = 1\ \text{L}$. La mesure de sa conductivité donne $\sigma = 8{,}6 \times 10^{-3}\ \text{S/m}$.
+      **Données :**
+      - les conductivités molaires ioniques à $25\,^\circ\text{C}$ : $\lambda_1 = \lambda(\text{H}_3\text{O}^+) = 35 \cdot 10^{-3}\ \text{S.m}^2\text{.mol}^{-1}$ et $\lambda_2 = \lambda(\text{C}_6\text{H}_5\text{COO}^-) = 3{,}23 \cdot 10^{-3}\ \text{S.m}^2\text{.mol}^{-1}$ ;
+      - On rappelle l'expression de la conductivité $\sigma$ d'une solution aqueuse en fonction des concentrations molaires effectives des espèces ioniques $X_i$ présentes en solution et les conductivités molaires ioniques : $\sigma = \sum \lambda_i [X_i]$.
+
+      On prépare, à $25\,^\circ\text{C}$, une solution aqueuse $S$ d'acide benzoïque de concentration $C = 10^{-3}\ \text{mol.L}^{-1}$ et de volume $V = 1\ \text{L}$.
     questions:
       - id: q1
         stem: |-
@@ -176,7 +180,9 @@ entries:
           À l'équilibre, $[\text{C}_6\text{H}_5\text{COO}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = y_f$ : les deux produits sont formés à parts égales, ce qui servira juste après.
       - id: q3
         stem: |-
-          **(0,75 pt)** En négligeant la participation des ions hydroxyde $\text{HO}^-$ à la conductivité, exprimer $\sigma$ en fonction de $\lambda_1$, $\lambda_2$ et $[\text{H}_3\text{O}^+]$ la concentration effective des ions oxonium à l'équilibre.
+          La mesure de la conductivité de la solution $S$ donne $\sigma = 8{,}6 \cdot 10^{-3}\ \text{S.m}^{-1}$.
+
+          **(0,75 pt)** En négligeant la participation des ions hydroxyde $\text{HO}^-$ à la conductivité de la solution, exprimer $\sigma$ en fonction de $\lambda_1$, $\lambda_2$ et $[\text{H}_3\text{O}^+]$ la concentration molaire effective des ions oxonium à l'équilibre.
         reasoning: |-
           En milieu acide les ions $\text{HO}^-$ sont ultra-minoritaires : on ne garde que les deux ions issus de la réaction, $\text{H}_3\text{O}^+$ et $\text{C}_6\text{H}_5\text{COO}^-$. Le tableau d'avancement les a produits à parts égales, donc $[\text{C}_6\text{H}_5\text{COO}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq}$. On reporte cette égalité dans $\sigma = \sum \lambda_i [X_i]$, ce qui met $[\text{H}_3\text{O}^+]$ en facteur.
         steps:
@@ -186,7 +192,7 @@ entries:
             note: "Les deux produits sont à égale concentration (tableau d'avancement)."
       - id: q4
         stem: |-
-          **(0,75 pt)** Montrer que le taux d'avancement final $\tau$ de la réaction s'écrit $\tau = \dfrac{\sigma}{C(\lambda_1 + \lambda_2)}$, puis calculer sa valeur.
+          **(0,75 pt)** Montrer que le taux d'avancement final $\tau$ de la réaction s'écrit ainsi : $\tau = \dfrac{\sigma}{C(\lambda_1 + \lambda_2)}$. Calculer sa valeur.
         reasoning: |-
           Le taux d'avancement final compare l'avancement réellement atteint à celui d'une réaction supposée totale : $\tau = y_f / y_{max}$. Comme le volume est constant, cela revient à comparer les concentrations : l'avancement final se lit sur $[\text{H}_3\text{O}^+]_{eq}$, tandis qu'une conversion **totale** de l'acide donnerait $[\text{H}_3\text{O}^+]_{max} = C$. On tire $[\text{H}_3\text{O}^+]$ de la question précédente, puis on divise par $C$. Pour l'application numérique, $C = 10^{-3}\ \text{mol/L} = 1\ \text{mol·m}^{-3}$ (cohérence avec des $\lambda$ en $\text{S·m}^2\text{·mol}^{-1}$ et $\sigma$ en $\text{S/m}$).
         steps:
@@ -198,7 +204,7 @@ entries:
             note: "Application numérique avec C = 1 mol/m^3 : tau vaut environ 0,22, soit 22 %."
       - id: q5
         stem: |-
-          **(0,75 pt)** Trouver l'expression de la constante d'équilibre $K$ associée à la réaction entre l'acide benzoïque et l'eau, en fonction de $C$ et $\tau$.
+          **(0,75 pt)** Trouver l'expression de la constante d'équilibre $K$ associée à la réaction entre l'acide benzoïque et l'eau en fonction de $C$ et $\tau$.
         reasoning: |-
           On exprime chaque concentration d'équilibre avec $\tau$. Chaque acide ayant réagi donne un $\text{C}_6\text{H}_5\text{COO}^-$ et un $\text{H}_3\text{O}^+$, donc $[\text{C}_6\text{H}_5\text{COO}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = \tau C$ ; il reste $[\text{C}_6\text{H}_5\text{COOH}]_{eq} = C(1-\tau)$ d'acide non dissocié. On reporte dans le quotient de réaction associé à l'équation de la question 1, qui à l'équilibre vaut $K$.
         steps:
@@ -218,12 +224,12 @@ entries:
           Puisque $K = K_A$, on calcule d'abord $K$ avec l'expression de la question 5 et la valeur de $\tau$, puis on passe au $pK_A = -\log K_A$. La valeur obtenue, proche de $4{,}2$, est la signature de l'acide benzoïque.
         steps:
           - math: 'K_A = K = \dfrac{C\,\tau^{2}}{1-\tau} = \dfrac{10^{-3} \times (0{,}225)^{2}}{1 - 0{,}225} \approx 6{,}5 \times 10^{-5}'
-            note: "Application numerique avec C = 10^-3 mol/L et la valeur non arrondie tau = 0,225 ; avec l'arrondi 0,22 on trouverait 6,2.10^-5, et le meme pKA de 4,2."
+            note: "Application numérique avec C = 10^-3 mol/L et la valeur non arrondie tau = 0,225 ; avec l'arrondi 0,22 on trouverait 6,2.10^-5, et le même pKA de 4,2."
           - math: 'pK_A = -\log K_A = -\log\left(6{,}5 \times 10^{-5}\right) \approx 4{,}2'
             note: "Valeur attendue pour le couple de l'acide benzoïque."
       - id: q8
         stem: |-
-          **(0,5 pt)** Déterminer, parmi $\text{C}_6\text{H}_5\text{COOH}$ et $\text{C}_6\text{H}_5\text{COO}^-$, l'espèce chimique prédominante dans la solution $S$.
+          **(0,5 pt)** Déterminer, parmi les deux espèces $\text{C}_6\text{H}_5\text{COOH}$ et $\text{C}_6\text{H}_5\text{COO}^-$, l'espèce chimique prédominante dans la solution $S$.
         reasoning: |-
           Deux lectures équivalentes du même fait. Par le **rapport des concentrations** : $\dfrac{[\text{C}_6\text{H}_5\text{COO}^-]}{[\text{C}_6\text{H}_5\text{COOH}]} = \dfrac{\tau}{1-\tau} = \dfrac{0{,}22}{0{,}78} \approx 0{,}28 < 1$, donc la forme acide l'emporte. Par le **diagramme de prédominance** : $[\text{H}_3\text{O}^+] = \tau C = 0{,}22 \times 10^{-3}$ donne $\text{pH} = -\log(2{,}2 \times 10^{-4}) \approx 3{,}7 < pK_A \approx 4{,}2$. Sous la frontière $\text{pH} = pK_A$, c'est l'acide qui prédomine.
 
@@ -231,7 +237,7 @@ entries:
 
   # ── bk-2020-n-x1 — 2020 N, Exercice I (Partie 1) : dosage pH-métrique d'une base faible ──
   - id: bk-2020-n-x1
-    title: "Dosage pH-métrique d'une solution d'ammoniac"
+    title: "Étude d'une solution aqueuse d'ammoniac"
     source:
       year: 2020
       session: normale
@@ -250,22 +256,29 @@ entries:
         (docs/sujets/pc/reactions-acido-basiques.md, statut « vérifié »
         agent-vérificateur 2026-07-11).
     intro: |-
-      **Étude d'une solution d'ammoniac (examen national, session normale 2020).**
+      **Les parties 1 et 2 sont indépendantes**
 
-      L'ammoniac $\text{NH}_3$ dissous dans l'eau donne une solution basique. On prépare une solution $S_b$ de volume $V$ en diluant $100$ fois une solution commerciale $S_0$ de concentration $C_0$. Toutes les mesures sont faites à $25\,^\circ\text{C}$ ; produit ionique de l'eau $K_e = 10^{-14}$.
+      **Partie 1 : Étude d'une solution aqueuse d'ammoniac**
 
-      **Dosage.** On dose un volume $V_b = 15\ \text{mL}$ de $S_b$ (concentration $C_b$) par une solution d'acide chlorhydrique $\left(\text{H}_3\text{O}^+_{(aq)} + \text{Cl}^-_{(aq)}\right)$ de concentration $C_a = 10^{-2}\ \text{mol/L}$. La courbe $\text{pH} = f(V_a)$ **décroît** (base faible par acide fort) : elle part de $\text{pH} \approx 10{,}5$, présente un saut d'équivalence marqué au voisinage de $V_{aE} \approx 15\ \text{mL}$ (le pH chutant rapidement d'environ $8$ à environ $4$), puis un palier vers $\text{pH} \approx 2{,}7$. On dispose des indicateurs colorés suivants :
+      L'ammoniac $\text{NH}_3$ est un gaz qui, dissous dans l'eau, donne une solution basique d'ammoniac. Des solutions commerciales d'ammoniac sont utilisées, après dilution, comme produits de nettoyage.
 
-      | Indicateur coloré | Zone de virage |
-      |-------------------|:---:|
-      | hélianthine | 3,1 – 4,4 |
-      | rouge de méthyle | 4,2 – 6,2 |
-      | phénolphtaléine | 8,2 – 10 |
+      Cette partie de l'exercice se propose d'étudier une solution aqueuse d'ammoniac.
 
-      **Étude de $S_b$.** La mesure du pH de la solution $S_b$ donne $\text{pH} = 10{,}6$.
+      On prépare une solution aqueuse $S_b$, de volume $V$, en diluant 100 fois une solution commerciale d'ammoniac $S_0$ de concentration $C_0$.
+
+      **Données :**
+      - toutes les mesures sont effectuées à $25\,^\circ\text{C}$ ;
+      - le produit ionique de l'eau : $K_e = 10^{-14}$.
+
+      **1. Dosage de la solution $S_b$**
+
+      On réalise un dosage pH-métrique d'un volume $V_b = 15\ \text{mL}$ de la solution $S_b$ de concentration $C_b$ par une solution aqueuse $S_a$ d'acide chlorhydrique $\text{H}_3\text{O}^+_{(aq)} + \text{Cl}^-_{(aq)}$ de concentration $C_a = 10^{-2}\ \text{mol.L}^{-1}$.
+
+      La courbe de la figure 1 représente les variations du pH du mélange en fonction du volume $V_a$ versé de la solution $S_a$ : $\text{pH} = f(V_a)$.
+
+      [[figure:2020-n-x1-figure-1]]
     questions:
       - id: q1
-        part: "1) Dosage de la solution S_b"
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction de dosage.
         reasoning: |-
@@ -274,14 +287,14 @@ entries:
           $$\text{NH}_{3(aq)} + \text{H}_3\text{O}^+_{(aq)} \rightarrow \text{NH}_{4(aq)}^+ + \text{H}_2\text{O}_{(l)}$$
       - id: q2
         stem: |-
-          **(0,5 pt)** Écrire, à l'équivalence, la relation entre $C_b$, $C_a$, $V_b$ et $V_{aE}$ le volume versé à l'équivalence.
+          **(0,5 pt)** Écrire, à l'équivalence, la relation entre $C_b$, $C_a$, $V_b$ et $V_{aE}$ le volume versé de la solution $S_a$ à l'équivalence.
         reasoning: |-
           L'équivalence est l'instant où les réactifs ont été introduits dans les proportions stœchiométriques ($1{:}1$ ici) : la quantité de base présente au départ égale la quantité d'acide versée. C'est une égalité de **quantités de matière** — jamais une valeur de pH imposée.
 
           $$C_b\,V_b = C_a\,V_{aE}$$
       - id: q3
         stem: |-
-          **(0,5 pt)** Montrer que la concentration de la solution $S_b$ est $C_b = 10^{-2}\ \text{mol/L}$. En déduire $C_0$.
+          **(0,5 pt)** Montrer que la concentration de la solution $S_b$ est : $C_b = 10^{-2}\ \text{mol.L}^{-1}$. En déduire $C_0$.
         reasoning: |-
           On isole $C_b$ dans la relation d'équivalence, en lisant $V_{aE} \approx 15\ \text{mL}$ au milieu du saut. Puis on remonte à la solution commerciale : $S_b$ a été obtenue en diluant $S_0$ **100 fois**, donc la concentration a été divisée par $100$ — pour retrouver $C_0$, on multiplie par $100$.
         steps:
@@ -291,12 +304,19 @@ entries:
             note: "Sb est S0 diluée 100 fois : on multiplie par 100 pour remonter à C0."
       - id: q4
         stem: |-
-          **(0,5 pt)** Choisir, parmi les indicateurs colorés du tableau, celui qui convient à ce dosage. Justifier.
+          **(0,5 pt)** Choisir, parmi les indicateurs colorés suivants, l'indicateur adéquat pour réaliser ce dosage. Justifier votre réponse.
+
+          | Indicateur coloré | hélianthine | rouge de méthyle | phénolphtaléine |
+          |---|:---:|:---:|:---:|
+          | Zone de virage | 3,1 – 4,4 | 4,2 – 6,2 | 8,2 – 10 |
         reasoning: |-
           Le critère (chapitre 12) : la zone de virage de l'indicateur doit **encadrer** le pH à l'équivalence, pour que le changement de couleur tombe dans le saut. Ici la base faible est dosée par un acide fort : à l'équivalence il ne reste que l'acide conjugué $\text{NH}_4^+$, donc $\text{pH}_E < 7$ ; sur la courbe le saut est centré vers $\text{pH}_E \approx 6$. On teste les trois zones : l'hélianthine ($3{,}1$–$4{,}4$) est trop basse, la phénolphtaléine ($8{,}2$–$10$) trop haute ; seul le **rouge de méthyle** ($4{,}2$–$6{,}2$) contient $\text{pH}_E$. C'est lui qu'on retient — le critère n'est pas « virer à $\text{pH} = 7$ ».
       - id: q5
-        part: "2) Étude de la solution S_b"
         stem: |-
+          **2. Étude de la solution $S_b$**
+
+          La mesure du pH de la solution aqueuse $S_b$ donne : $\text{pH} = 10{,}6$.
+
           **(0,5 pt)** Écrire l'équation de la réaction de l'ammoniac avec l'eau.
         reasoning: |-
           Contrairement au dosage (total, flèche simple), la réaction d'une **base faible** avec l'eau est **limitée** : elle s'arrête sur un équilibre, d'où la **double flèche** $\rightleftharpoons$ (chapitre 7). L'ammoniac $\text{NH}_3$ arrache un proton à l'eau, qui joue ici le rôle d'acide (couple $\text{H}_2\text{O}/\text{HO}^-$).
@@ -314,7 +334,7 @@ entries:
             note: "Produit ionique de l'eau : Ke = [H3O+][HO-] = 10^-14."
       - id: q7
         stem: |-
-          **(0,5 pt)** Calculer le taux d'avancement final $\tau$ de la réaction de l'ammoniac avec l'eau.
+          **(0,5 pt)** Calculer le taux d'avancement final $\tau$ de cette réaction.
         reasoning: |-
           Le taux d'avancement final compare l'avancement atteint à celui d'une réaction totale : $\tau = y_f / y_{max}$. Chaque $\text{NH}_3$ ayant réagi produit un $\text{HO}^-$, donc l'avancement final se lit sur $[\text{HO}^-]$ ; une conversion totale donnerait $[\text{HO}^-]_{max} = C_b$. On divise donc $[\text{HO}^-]$ par $C_b$.
         steps:
@@ -322,14 +342,14 @@ entries:
             note: "tau vaut environ 0,04, soit 4 % : la base est faiblement dissociée."
       - id: q8
         stem: |-
-          **(0,5 pt)** Vérifier que le quotient de la réaction à l'équilibre est $Q_{r,\text{éq}} = 1{,}65 \times 10^{-5}$.
+          **(0,5 pt)** Vérifier que le quotient de la réaction à l'équilibre est : $Q_{r,\text{éq}} = 1{,}65 \cdot 10^{-5}$.
         reasoning: |-
           On dresse les concentrations d'équilibre avec $\tau$ : chaque $\text{NH}_3$ transformé donne un $\text{NH}_4^+$ et un $\text{HO}^-$, donc $[\text{NH}_4^+]_{eq} = [\text{HO}^-]_{eq} = \tau C_b$, et il reste $[\text{NH}_3]_{eq} = C_b(1-\tau)$. On reporte dans le quotient associé à l'équation de la question 5 (l'eau, solvant, n'y figure pas).
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{NH}_4^+]_{eq}\,[\text{HO}^-]_{eq}}{[\text{NH}_3]_{eq}} = \dfrac{(\tau C_b)(\tau C_b)}{C_b(1-\tau)} = \dfrac{C_b\,\tau^{2}}{1-\tau}'
             note: "Concentrations d'équilibre écrites avec tau."
           - math: 'Q_{r,\text{éq}} = \dfrac{10^{-2} \times \left(3{,}98 \times 10^{-2}\right)^{2}}{1 - 3{,}98 \times 10^{-2}} \approx 1{,}65 \times 10^{-5}'
-            note: "Application numerique : Cb = 10^-2 mol/L et la valeur non arrondie tau = 0,0398 ; l'arrondi 0,040 donnerait 1,67.10^-5."
+            note: "Application numérique : Cb = 10^-2 mol/L et la valeur non arrondie tau = 0,0398 ; l'arrondi 0,040 donnerait 1,67.10^-5."
       - id: q9
         stem: |-
           **(0,5 pt)** En déduire la valeur du $pK_A$ du couple $\text{NH}_4^+/\text{NH}_3$.
@@ -344,7 +364,7 @@ entries:
   # ── bk-2021-n-x1 — 2021 N, Exercice I (Partie 2) : dosage + identification d'un acide ──
   # Ce sujet sert aussi de sommet de leçon (r-bac). Voir la note éditoriale en tête.
   - id: bk-2021-n-x1
-    title: "Dosage et identification d'un acide carboxylique inconnu"
+    title: "Étude d'une solution aqueuse d'un acide carboxylique"
     source:
       year: 2021
       session: normale
@@ -364,23 +384,25 @@ entries:
         agent-vérificateur 2026-07-11). NB : ce même sujet sous-tend le sommet de
         leçon r-bac (exercises.yaml) — recoupement assumé, à arbitrer en revue.
     intro: |-
-      **Dosage et identification d'un acide carboxylique (examen national, session normale 2021).**
+      **Partie 2 : Étude d'une solution aqueuse d'un acide carboxylique**
 
-      Un flacon à l'étiquette illisible contient une solution aqueuse $S_a$ d'un acide carboxylique de formule et de concentration inconnues. On note $\text{AH}$ l'acide et $\text{A}^-$ sa base conjuguée ; toutes les mesures sont faites à $25\,^\circ\text{C}$ ($K_e = 10^{-14}$).
+      Un flacon, dont l'étiquette est illisible, contient une solution aqueuse $S_a$ d'un acide carboxylique de formule et de concentration inconnues. Cette partie de l'exercice se propose :
+      - de déterminer la concentration de cette solution aqueuse.
+      - d'identifier cet acide.
 
-      **Dosage.** On dose $V_a = 20\ \text{mL}$ de $S_a$ (concentration $C_a$) par une solution d'hydroxyde de sodium $\left(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}\right)$ de concentration $C_b = 10^{-1}\ \text{mol/L}$. La courbe $\text{pH} = f(V_b)$ est un dosage d'acide faible par base forte : elle part de $\text{pH} \approx 3$, présente un saut d'équivalence marqué au voisinage de $V_b = 20\ \text{mL}$ (le pH montant d'environ $6$ à environ $11$), puis un palier vers $\text{pH} \approx 12$.
+      On notera $\text{AH}$ pour désigner l'acide carboxylique et $\text{A}^-$ pour désigner sa base conjuguée.
 
-      **Identification.** La mesure du pH de $S_a$ donne $\text{pH} = 2{,}88$. On dispose du tableau des $pK_A$ :
+      Toutes les mesures sont réalisées à $25\,^\circ\text{C}$.
 
-      | Couple acide / base | $pK_A$ |
-      |---------------------|:---:|
-      | $\text{HCOOH}/\text{HCOO}^-$ | 3,75 |
-      | $\text{C}_6\text{H}_5\text{COOH}/\text{C}_6\text{H}_5\text{COO}^-$ | 4,2 |
-      | $\text{CH}_3\text{COOH}/\text{CH}_3\text{COO}^-$ | 4,75 |
-      | $\text{CH}_3\text{CH}_2\text{COOH}/\text{CH}_3\text{CH}_2\text{COO}^-$ | 4,9 |
+      **1) Dosage de l'acide carboxylique**
+
+      On dose un volume $V_a = 20\ \text{mL}$ de la solution aqueuse $S_a$ de concentration $C_a$ par une solution aqueuse $S_b$ d'hydroxyde de sodium $\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}$ de concentration $C_b = 10^{-1}\ \text{mol.L}^{-1}$.
+
+      La courbe de la figure 2 représente les variations du pH du mélange réactionnel en fonction du volume $V_b$ de la solution basique versée.
+
+      [[figure:2021-n-x1-figure-2]]
     questions:
       - id: q1
-        part: "1) Dosage de l'acide carboxylique"
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction du dosage.
         reasoning: |-
@@ -407,8 +429,11 @@ entries:
           - math: 'C_a = \dfrac{C_b\,V_{bE}}{V_a} = \dfrac{0{,}1 \times 20}{20} = 0{,}1\ \text{mol/L}'
             note: "VbE = 20 mL lu au saut, Va = 20 mL, Cb = 0,1 mol/L."
       - id: q4
-        part: "2) Identification de l'acide carboxylique"
         stem: |-
+          **2) Identification de l'acide carboxylique**
+
+          La solution $S_a$ est préparée par dissolution de l'acide $\text{AH}$ dans l'eau. La mesure du pH de la solution $S_a$ donne : $\text{pH} = 2{,}88$.
+
           **(0,5 pt)** Écrire l'équation de la réaction de l'acide $\text{AH}$ avec l'eau.
         reasoning: |-
           Contrairement au dosage (total, flèche simple), la mise en solution d'un acide **faible** est **limitée** : elle s'arrête sur un équilibre, d'où la **double flèche** $\rightleftharpoons$ (chapitre 7). L'acide $\text{AH}$ cède un proton à l'eau, qui joue le rôle de base (couple $\text{H}_3\text{O}^+/\text{H}_2\text{O}$).
@@ -416,7 +441,7 @@ entries:
           $$\text{AH}_{(aq)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons \text{A}^-_{(aq)} + \text{H}_3\text{O}^+_{(aq)}$$
       - id: q5
         stem: |-
-          **(0,5 pt)** Montrer que le taux d'avancement final de la réaction de $\text{AH}$ avec l'eau est $\tau \approx 1{,}32\ \%$.
+          **(0,5 pt)** Montrer que le taux d'avancement final de la réaction est : $\tau \approx 1{,}32\ \%$.
         reasoning: |-
           Le taux d'avancement final compare l'avancement atteint à celui d'une réaction totale : $\tau = y_f / y_{max}$. Chaque acide dissocié libère un $\text{H}_3\text{O}^+$, donc l'avancement final se lit sur $[\text{H}_3\text{O}^+]_{eq}$ ; une conversion totale de l'acide apporté donnerait $[\text{H}_3\text{O}^+]_{max} = C_a$. On retrouve d'abord $[\text{H}_3\text{O}^+]_{eq}$ à partir du pH.
         steps:
@@ -426,7 +451,7 @@ entries:
             note: "tau = avancement final / avancement maximal ; le maximal correspond à [H3O+] = Ca."
       - id: q6
         stem: |-
-          **(0,75 pt)** Déterminer l'expression du quotient de réaction $Q_{r,\text{éq}}$ à l'équilibre en fonction de $C_a$ et $\tau$, puis vérifier que $Q_{r,\text{éq}} \approx 1{,}77 \times 10^{-5}$.
+          **(0,75 pt)** Déterminer l'expression du quotient de la réaction $Q_{r,\text{éq}}$ à l'équilibre en fonction de $C_a$ et $\tau$. Vérifier que sa valeur est : $Q_{r,\text{éq}} \approx 1{,}77 \cdot 10^{-5}$.
         reasoning: |-
           On écrit les concentrations d'équilibre avec $\tau$ : chaque acide dissocié donne un $\text{A}^-$ et un $\text{H}_3\text{O}^+$, donc $[\text{A}^-]_{eq} = [\text{H}_3\text{O}^+]_{eq} = \tau C_a$, et il reste $[\text{AH}]_{eq} = C_a(1-\tau)$. On reporte dans le quotient associé à l'équation de la question 4.
         steps:
@@ -436,7 +461,14 @@ entries:
             note: "Application numérique : Ca = 0,1 mol/L et tau = 1,32 %."
       - id: q7
         stem: |-
-          **(0,5 pt)** Identifier l'acide carboxylique $\text{AH}$ à l'aide du tableau des $pK_A$. Justifier.
+          **(0,5 pt)** Identifier l'acide carboxylique $\text{AH}$ étudié en vous aidant du tableau des valeurs de $pK_A$ des couples acide/base ci-dessous. Justifier votre réponse.
+
+          | Couple acide/base | Valeur de $pK_A$ |
+          |---|:---:|
+          | $\text{HCOOH}/\text{HCOO}^-$ | 3,75 |
+          | $\text{C}_6\text{H}_5\text{-COOH}/\text{C}_6\text{H}_5\text{-COO}^-$ | 4,2 |
+          | $\text{CH}_3\text{COOH}/\text{CH}_3\text{COO}^-$ | 4,75 |
+          | $\text{CH}_3\text{-CH}_2\text{-COOH}/\text{CH}_3\text{-CH}_2\text{-COO}^-$ | 4,9 |
         reasoning: |-
           À l'équilibre, $Q_{r,\text{éq}}$ atteint la constante d'équilibre de la réaction de $\text{AH}$ avec l'eau : c'est la constante d'acidité $K_A$ du couple $\text{AH}/\text{A}^-$. On en déduit $pK_A = -\log K_A$, qu'on compare au tableau.
         steps:
@@ -445,9 +477,8 @@ entries:
           - math: 'pK_A = -\log K_A = -\log\left(1{,}77 \times 10^{-5}\right) \approx 4{,}75'
             note: "Valeur à confronter au tableau des pKA."
       - id: q8
-        part: "3) Exploitation de la courbe de dosage"
         stem: |-
-          **(0,75 pt)** Déterminer le volume $V_{b1}$ de la solution basique versée, au cours du dosage, pour que $\dfrac{[\text{AH}_{(aq)}]}{[\text{A}^-_{(aq)}]} = 2{,}24$.
+          **(0,75 pt)** Déterminer le volume $V_{b1}$ de la solution $S_b$ versée, au cours du dosage, pour que : $\dfrac{[\text{AH}_{(aq)}]}{[\text{A}^-_{(aq)}]} = 2{,}24$
         reasoning: |-
           Avant l'équivalence, la réaction de dosage est totale : chaque mole de $\text{HO}^-$ versée convertit une mole de $\text{AH}$ en $\text{A}^-$. La quantité de base conjuguée formée est $n(\text{A}^-) = C_b V_{b1}$, et il reste $n(\text{AH}) = C_a V_a - C_b V_{b1} = C_b V_{bE} - C_b V_{b1}$ (car $C_a V_a = C_b V_{bE}$). Les deux espèces partageant le même volume total, le rapport des concentrations égale le rapport des quantités de matière.
         steps:
@@ -483,13 +514,11 @@ entries:
   #     valeur fausse. La contradiction n'est pas tue : elle est nommée dans le
   #     raisonnement de q8, avec la règle de tranchage (on ne lit sur la figure
   #     que ce que l'énoncé demande d'y lire — ici V_bE ; le pK_A se calcule).
-  # (3) Repères (2) et (4) de la figure 2 : les deux flèches touchent la même
-  #     burette (l'une son embouchure évasée remplie de liquide, l'autre ses
-  #     traits de graduation). La lecture retenue — (2) la solution titrante,
-  #     (4) la burette graduée — est explicitée dans le raisonnement de q1 ;
-  #     aucune autre lecture ne nomme quatre objets distincts.
+  # (3) Repères (2) et (4) de la figure 2 : relu sur le scan, la flèche (2)
+  #     s'arrête sur la paroi du tube, au-dessus du liquide (la burette) ; la
+  #     flèche (4) entre dans la colonne de liquide (la solution titrante).
   - id: bk-2021-r-x1
-    title: "Acide méthanoïque — dosage pH-métrique, pKA et influence de la dilution"
+    title: "Étude d'une solution aqueuse d'acide méthanoïque"
     source:
       year: 2021
       session: rattrapage
@@ -529,41 +558,46 @@ entries:
         SCOPE NOTE au-dessus de l'entrée et le raisonnement de q8, qui
         nomme la contradiction au lieu de la taire.
     intro: |-
-      **Étude d'une solution aqueuse d'acide méthanoïque (examen national, session de rattrapage 2021 — Exercice 1, Partie 1, 5 points).**
+      **Les parties 1 et 2 sont indépendantes**
 
-      L'acide méthanoïque $\text{HCOOH}$ est un acide qui appartient au couple acide/base $\text{HCOOH}/\text{HCOO}^-$. Cet acide est utilisé dans les industries suivantes : textile, insecticides, peinture… On notera $AH$ pour désigner l'acide méthanoïque et $A^-$ pour désigner sa base conjuguée. Toutes les mesures sont réalisées à $25\,^\circ\text{C}$.
+      **Partie 1 : Étude d'une solution aqueuse d'acide méthanoïque**
 
-      Cet exercice se propose d'étudier : le dosage d'une solution aqueuse d'acide méthanoïque ; une solution aqueuse d'acide méthanoïque ; l'influence de la dilution sur le taux d'avancement final.
+      L'acide méthanoïque $\text{HCOOH}$ est un acide qui appartient au couple acide/base $\text{HCOOH}/\text{HCOO}^-$. Cet acide est utilisé dans les industries suivantes : textile, insecticides, peinture…
 
-      **I — Le dosage.** On dispose au laboratoire d'un flacon contenant une solution aqueuse $S_a$ d'acide méthanoïque de concentration $C_a$ inconnue. On dose un volume $V_a = 15\ \text{mL}$ de cette solution avec une solution aqueuse $S_b$ d'hydroxyde de sodium $\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}$ de concentration $C_b = 10^{-1}\ \text{mol.L}^{-1}$, en suivant les variations du pH du mélange réactionnel en fonction du volume $V_b$ versé de la solution $S_b$. Les courbes $C_1$ et $C_2$ de la figure 1 représentent respectivement les variations du pH en fonction du volume $V_b$ versé au cours du dosage et $\dfrac{d\text{pH}}{dV_b} = f(V_b)$.
+      On notera $AH$ pour désigner l'acide méthanoïque et $A^-$ pour désigner sa base conjuguée.
 
-      **La figure 1 — les deux courbes.** L'axe des ordonnées porte « pH ; $\frac{dpH}{dV_b}$ », gradué tous les $2$ et chiffré $0,\ 2,\ 4,\ 6,\ 8,\ 10,\ 12$ ; un trait principal non chiffré subsiste au-dessus de $12$ — le haut du cadre est à $\text{pH} \approx 14$. L'axe des abscisses porte $V_b(\text{mL})$, gradué tous les $3$ et chiffré $3,\ 6,\ 9,\ 12,\ 15,\ 18,\ 21$ ; le cadre se poursuit d'une division au-delà de $21$, jusqu'à $V_b \approx 24\ \text{mL}$. Un quadrillage fin sépare les traits principaux. La courbe $C_1$ (le pH) part de $\text{pH} \approx 3{,}2$ en $V_b \approx 0$, croît lentement ($\text{pH} \approx 4{,}8$ vers $V_b = 7{,}5\ \text{mL}$), présente un saut de pH brutal et quasi vertical centré exactement sur la graduation $V_b = 15\ \text{mL}$, puis un palier qui tend vers $\text{pH} \approx 12$ en fin de plage. La courbe $C_2$ (la dérivée) est quasi nulle partout, avec un pic étroit qui monte jusqu'au haut du cadre, centré exactement sur $V_b = 15\ \text{mL}$.
+      Toutes les mesures sont réalisées à $25\,^\circ\text{C}$.
 
-      **La figure 2 — le montage.** Un montage de dosage pH-métrique sur potence (tige verticale, noix et pince). Quatre repères numérotés fléchés : **(1)** pointe le pH-mètre, boîtier à affichage numérique (l'écran affiche « 3.00 »), posé à gauche sur un support élévateur à ciseaux ; **(2)** pointe l'embouchure supérieure évasée de la burette graduée fixée à la pince (le tube est rempli d'un liquide grisé, la solution titrante) ; **(4)** pointe le corps gradué de cette même burette — la pointe de la flèche touche les traits de graduation —, burette qui se termine en bas par un robinet en croix au-dessus du bécher ; **(3)** pointe le bécher, posé sur un agitateur magnétique (boîtier sombre muni d'un bouton rond ; le barreau aimanté est figuré au fond du bécher). Une **seule** sonde plonge dans le bécher — l'électrode combinée de pH-métrie, dessinée comme un cylindre à bout arrondi — reliée au pH-mètre (1) par un **unique** câble ; les deux traits verticaux noirs qui l'encadrent sont les parois du bécher, pas des électrodes.
+      Cet exercice se propose d'étudier :
+      - le dosage d'une solution aqueuse d'acide méthanoïque.
+      - une solution aqueuse d'acide méthanoïque.
+      - l'influence de la dilution sur le taux d'avancement final.
 
-      **II — L'étude de la solution $S_a$.** La mesure du pH de la solution $S_a$ donne $\text{pH} = 2{,}38$.
+      **I- Dosage d'une solution aqueuse d'acide méthanoïque**
 
-      **III — L'influence de la dilution.** On prépare par dilution plusieurs solutions aqueuses d'acide méthanoïque. Un système d'acquisition informatisé permet de tracer la courbe de la figure 3, représentant les variations du taux d'avancement final $\tau$ de la réaction de l'acide méthanoïque avec l'eau en fonction du pH de la solution préparée.
+      On dispose au laboratoire d'un flacon contenant une solution aqueuse $S_a$ d'acide méthanoïque de concentration $C_a$ inconnue. On dose un volume $V_a = 15\ \text{mL}$ de cette solution avec une solution aqueuse $S_b$ d'hydroxyde de sodium $\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}$ de concentration $C_b = 10^{-1}\ \text{mol.L}^{-1}$ en suivant les variations du pH du mélange réactionnel en fonction du volume $V_b$ versé de la solution $S_b$.
 
-      **La figure 3 — la courbe $\tau = f(\text{pH})$.** L'axe des ordonnées porte $\tau$, chiffré $0$, $0{,}5$ et $1$, avec des traits principaux tous les $0{,}25$ ; le haut du cadre est à $\tau \approx 1{,}25$. L'axe des abscisses porte le pH, chiffré $2$, $4$, $6$, avec des traits principaux tous les $2$ pH et cinq subdivisions fines par division ; le cadre se poursuit jusqu'à $\text{pH} \approx 8$. La courbe est croissante, en forme de S : confondue avec l'axe jusqu'à $\text{pH} \approx 2$ ($\tau \approx 0{,}02$), puis en montée continue — points relevés : $\tau(2{,}8) \approx 0{,}10$ ; $\tau(3{,}4) \approx 0{,}29$ ; $\tau(3{,}6) \approx 0{,}40$ ; $\tau(4{,}0) \approx 0{,}61$ ; $\tau(4{,}4) \approx 0{,}80$ ; $\tau(4{,}8) \approx 0{,}91$ — et un palier horizontal à $\tau = 1$ atteint vers $\text{pH} \approx 5{,}5$.
+      Les courbes $C_1$ et $C_2$ de la figure 1 représentent respectivement les variations du pH en fonction du volume $V_b$ versé au cours du dosage et $\dfrac{d\text{pH}}{dV_b} = f(V_b)$.
+
+      [[figure:2021-r-x1-figure-1]]
+
+      [[figure:2021-r-x1-figure-2]]
     questions:
       - id: q1
-        part: "I- Dosage d'une solution aqueuse d'acide méthanoïque"
         stem: |-
           **(1 pt)** Le schéma de la figure 2 représente le montage expérimental utilisé pour effectuer ce dosage. Nommer les éléments numérotés sur cette figure.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Un point entier pour quatre mots : c'est la question la mieux payée de tout l'exercice, et la seule qui ne demande aucun calcul. Le geste est de suivre chaque flèche jusqu'à sa pointe sur le dessin, puis de donner le nom **normalisé** de l'objet touché — celui du montage de titrage du chapitre 10 : une burette graduée qui contient le titrant, un bécher qui contient la prise d'essai du titré sous agitation, une sonde reliée à un pH-mètre.
+          **Ce qu'on cherche et pourquoi ce geste.** Un point entier pour quatre mots : c'est la question la mieux payée de tout l'exercice. Le geste est de suivre chaque flèche jusqu'à sa pointe sur le dessin, puis de donner le nom **normalisé** de l'objet touché — celui du montage de titrage du chapitre 10 : une burette graduée qui contient le titrant, un bécher qui contient la prise d'essai du titré sous agitation, une sonde reliée à un pH-mètre.
 
           - **(1) Le pH-mètre.** Le boîtier à affichage numérique, posé à gauche sur son support élévateur. C'est lui qui affiche la valeur du pH après chaque ajout, via l'unique câble qui le relie à la sonde plongée dans le bécher.
-          - **(2) La solution titrante $S_b$** (l'hydroxyde de sodium, $C_b = 10^{-1}\ \text{mol.L}^{-1}$), contenue dans la burette : la flèche vise l'embouchure évasée, exactement là où le liquide est visible dans le tube.
-          - **(3) Le bécher**, qui contient la prise d'essai $V_a = 15\ \text{mL}$ de la solution $S_a$ à doser, posé sur un **agitateur magnétique** (le barreau aimanté est dessiné au fond).
-          - **(4) La burette graduée**, fixée à la pince de la potence et fermée en bas par un robinet : c'est elle qui délivre, et qui mesure, le volume versé $V_b$.
+          - **(2) La burette graduée**, fixée à la pince de la potence et fermée en bas par un robinet : c'est elle qui délivre, et qui mesure, le volume versé $V_b$. La flèche s'arrête sur la paroi du tube.
+          - **(3) La solution $S_a$ à doser** (l'acide méthanoïque, $V_a = 15\ \text{mL}$), dans le bécher, posé sur un **agitateur magnétique** (le barreau aimanté est dessiné au fond). La flèche entre dans le liquide.
+          - **(4) La solution titrante $S_b$** (l'hydroxyde de sodium, $C_b = 10^{-1}\ \text{mol.L}^{-1}$), contenue dans la burette. La flèche entre dans la colonne de liquide.
 
-          $$\boxed{(1)\ \text{pH-mètre}\ \cdot\ (2)\ \text{solution titrante}\ \cdot\ (3)\ \text{bécher}\ \cdot\ (4)\ \text{burette graduée}}$$
+          $$\boxed{(1)\ \text{pH-mètre}\ \cdot\ (2)\ \text{burette graduée}\ \cdot\ (3)\ \text{solution à doser}\ S_a\ \cdot\ (4)\ \text{solution titrante}\ S_b}$$
 
-          **Le piège de cette figure.** Les repères (2) et (4) touchent le **même** objet, la burette — l'un son embouchure remplie de liquide, l'autre ses traits de graduation. Ils ne peuvent donc pas recevoir deux fois le même nom : (4), dont la flèche touche les graduations, désigne le **récipient** (la burette graduée) ; (2), qui vise le liquide dans le tube, désigne son **contenu** (la solution titrante). Second piège, plus classique : ne cherche pas deux électrodes dans le bécher. Il n'y en a qu'une, l'**électrode combinée** du pH-mètre ; les deux traits verticaux noirs qui l'encadrent sont les parois du bécher. Un dosage pH-métrique n'est pas un montage d'électrolyse.
+          **Le piège de cette figure.** Les repères (2) et (4) montrent tous les deux la burette. Regarde où s'arrête la pointe : (2) touche la paroi, **au-dessus** du liquide, c'est le **récipient** ; (4) entre **dans** le liquide, c'est le **contenu**. Second piège : ne cherche pas deux électrodes dans le bécher. Il n'y en a qu'une, celle du pH-mètre ; les traits verticaux noirs sont les parois du bécher.
       - id: q2
-        part: "I- Dosage d'une solution aqueuse d'acide méthanoïque"
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction du dosage.
         reasoning: |-
@@ -585,7 +619,6 @@ entries:
 
           **Le piège.** Regarde la question 5 : ce sera le **même** acide face à une base, et pourtant l'autre flèche. Ce n'est pas une hésitation d'écriture. Ici la base est $HO^-$, base forte, et $K \approx 10^{10}$ — flèche simple. Là-bas la base sera l'**eau**, et $K = K_A \approx 1{,}8\times10^{-4}$ — réaction très limitée, double flèche. La flèche se choisit sur la valeur de $K$, jamais sur l'habitude ni sur le fait qu'« il s'agit d'un acide faible ».
       - id: q3
-        part: "I- Dosage d'une solution aqueuse d'acide méthanoïque"
         stem: |-
           **(0,25 pt)** Déterminer, graphiquement, le volume $V_{bE}$ à l'équivalence.
         reasoning: |-
@@ -601,7 +634,6 @@ entries:
 
           **Le piège.** Sur la courbe dérivée, on cherche le **maximum** du pic, pas un endroit où la dérivée s'annule. Le réflexe « un extremum, c'est là où la dérivée est nulle » vient d'ailleurs et trompe ici : ce n'est pas le pH qu'on maximise, c'est **sa dérivée**. Chercher $\dfrac{d\text{pH}}{dV_b} = 0$ te renverrait vers les deux paliers plats, loin de l'équivalence, là où il ne se passe précisément rien. Et on ne lit pas non plus $V_{bE}$ à l'abscisse où $\text{pH} = 7$ : sur cette courbe, $\text{pH} = 7$ tombe quelque part sur la montée du saut, **avant** son milieu.
       - id: q4
-        part: "I- Dosage d'une solution aqueuse d'acide méthanoïque"
         stem: |-
           **(0,5 pt)** Déduire la valeur de la concentration $C_a$.
         reasoning: |-
@@ -619,8 +651,9 @@ entries:
 
           **Le piège.** Ici $V_a = V_{bE} = 15\ \text{mL}$, donc $C_a = C_b$. C'est une coïncidence de ce sujet, pas une règle : la relation d'équivalence ne dit jamais que les volumes sont égaux, elle dit que les **produits** $CV$ le sont. Si $V_{bE}$ avait valu $18\ \text{mL}$, on aurait trouvé $C_a = 0{,}12\ \text{mol.L}^{-1}$ sans que rien ne change à la méthode. Et retiens la nature de la relation : une égalité de quantités de matière, jamais une valeur de pH imposée.
       - id: q5
-        part: "II- Étude de la solution S_a"
         stem: |-
+          **II- Étude de la solution $S_a$**
+
           **(0,5 pt)** Écrire l'équation de la réaction entre l'acide méthanoïque et l'eau.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Même construction qu'à la question 2 — deux couples, deux demi-équations, le $H^+$ qui s'annule — mais avec un partenaire différent : cette fois, la base qui reçoit le proton est l'**eau** elle-même, dans le couple $H_3O^+/H_2O$.
@@ -637,11 +670,12 @@ entries:
 
           La **double flèche** est obligatoire ici : la mise en solution d'un acide faible est une transformation **limitée**, qui s'arrête sur un équilibre (chapitre 7). Tu le vérifieras chiffre en main dès la question suivante — il restera environ $96\,\%$ de l'acide sous forme $AH$ intacte.
 
-          **Le piège.** L'eau est un **ampholyte** (chapitre 2) : elle est base dans le couple $H_3O^+/H_2O$ et acide dans le couple $H_2O/HO^-$. À la question 2, c'est son visage basique $HO^-$ qui attaquait l'acide, et l'eau apparaissait comme **produit** ; ici, c'est l'eau elle-même qui joue la base, et elle est **réactif**. Même molécule, deux rôles, deux équations à ne pas confondre — et deux flèches différentes.
+          **Le piège.** L'eau est un **ampholyte** (chapitre 2) : elle est base dans le couple $H_3O^+/H_2O$ et acide dans le couple $H_2O/HO^-$. À la question 2, c'est l'ion $HO^-$ de la soude qui attaquait l'acide, et l'eau apparaissait comme **produit** ; ici, c'est l'eau elle-même qui joue la base, et elle est **réactif**. Même molécule, deux rôles, deux équations à ne pas confondre — et deux flèches différentes.
       - id: q6
-        part: "II- Étude de la solution S_a"
         stem: |-
-          **2.1)** **(0,5 pt)** Montrer que l'expression du rapport $\dfrac{\left[A^-_{(aq)}\right]}{\left[AH_{(aq)}\right]}$ dans la solution $S_a$ est $\dfrac{\left[A^-_{(aq)}\right]}{\left[AH_{(aq)}\right]} = \dfrac{10^{-\text{pH}}}{C_a - 10^{-\text{pH}}}$. Calculer sa valeur.
+          La mesure du pH de la solution $S_a$ donne : $\text{pH} = 2{,}38$.
+
+          **2.1)** **(0,5 pt)** Montrer que l'expression du rapport $\dfrac{\left[A^-_{(aq)}\right]}{\left[AH_{(aq)}\right]}$ dans la solution $S_a$ est : $\dfrac{\left[A^-_{(aq)}\right]}{\left[AH_{(aq)}\right]} = \dfrac{10^{-\text{pH}}}{C_a - 10^{-\text{pH}}}$. Calculer sa valeur.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le rapport demandé est celui de deux concentrations **à l'équilibre** ; le seul outil qui les relie à ce qu'on a versé dans le bécher est le tableau d'avancement de la réaction de la question 5. On le dresse en concentrations (le volume est constant, on travaille avec l'avancement volumique $y$), puis on remplace $y_f$ par ce que la mesure de pH donne.
 
@@ -674,7 +708,6 @@ entries:
 
           **Le piège.** Deux concentrations portent presque le même nom et ne sont pas la même chose : $C_a = 0{,}10\ \text{mol.L}^{-1}$ est la concentration **apportée** (ce qu'on a dissous, avant toute réaction), tandis que $[AH]_{eq} = 9{,}58\times10^{-2}\ \text{mol.L}^{-1}$ est la concentration **effective** de l'acide resté intact. Le piège qui coûte le point est d'écrire $[AH]_{eq} \approx C_a$ « puisque l'acide est faible et se dissocie peu » : c'est numériquement presque vrai ici, mais l'énoncé demande l'expression **exacte**, et le terme $-\,10^{-\text{pH}}$ au dénominateur est précisément ce qu'il faut montrer.
       - id: q7
-        part: "II- Étude de la solution S_a"
         stem: |-
           **2.2)** **(0,25 pt)** En déduire l'espèce chimique prédominante dans la solution $S_a$.
         reasoning: |-
@@ -686,9 +719,8 @@ entries:
 
           **Le contrôle par le diagramme de prédominance.** Tu vas trouver $pK_A = 3{,}74$ à la question suivante. La solution est à $\text{pH} = 2{,}38 < pK_A$ : on se situe donc **sous** la frontière $\text{pH} = pK_A$, dans la zone où c'est la forme acide qui prédomine. Les deux lectures — le rapport et le diagramme — disent la même chose, comme elles le doivent, puisque le diagramme n'est que la mise en image de $\dfrac{[A^-]}{[AH]} = 10^{\text{pH}-pK_A}$.
 
-          **Le piège.** « Prédominer » ne veut pas dire « être seul ». Retourne le rapport : $\dfrac{[AH]}{[A^-]} = \dfrac{1}{4{,}35\times10^{-2}} \approx 23$. Il y a donc environ $23$ molécules $\text{HCOOH}$ pour un seul ion $\text{HCOO}^-$ — l'ion est écrasé numériquement, mais il est bel et bien là, et c'est justement lui qui fixe le pH mesuré.
+          **Le piège.** « Prédominer » ne veut pas dire « être seul ». Retourne le rapport : $\dfrac{[AH]}{[A^-]} = \dfrac{1}{4{,}35\times10^{-2}} \approx 23$. Il y a donc environ $23$ molécules $\text{HCOOH}$ pour un seul ion $\text{HCOO}^-$ — l'ion est très minoritaire, mais il est bel et bien là : chaque ion $\text{HCOO}^-$ formé a libéré un ion $\text{H}_3\text{O}^+$, et c'est cela qui rend la solution acide.
       - id: q8
-        part: "II- Étude de la solution S_a"
         stem: |-
           **(0,5 pt)** Déterminer la valeur du $pK_A$ du couple $AH/A^-$.
         reasoning: |-
@@ -708,9 +740,14 @@ entries:
 
           **Le piège, et il concerne la figure 1.** Le chapitre 11 offre un raccourci séduisant : à la **demi-équivalence**, $V_b = \dfrac{V_{bE}}{2} = 7{,}5\ \text{mL}$, on lit $\text{pH} \approx pK_A$ directement sur la courbe. Applique-le à la figure de ce sujet : à $7{,}5\ \text{mL}$, la courbe $C_1$ donne $\text{pH} \approx 4{,}8$, donc $pK_A \approx 4{,}8$ — et non $3{,}74$. Qui croire ? **Le calcul.** Cette figure n'est tracée fidèlement qu'au voisinage du saut ; ailleurs elle est qualitative, et elle se trahit elle-même : elle part de $\text{pH} \approx 3{,}2$ en $V_b = 0$ alors que l'énoncé mesure $\text{pH} = 2{,}38$ pour cette même solution $S_a$. La règle à retenir vaut bien au-delà de ce sujet : sur une figure d'examen, on lit ce que l'énoncé demande d'y lire — ici $V_{bE}$, et rien d'autre — et l'on calcule tout le reste.
       - id: q9
-        part: "III- Influence de la dilution sur le taux d'avancement final"
         stem: |-
-          **(0,25 pt)** Montrer que le taux d'avancement final $\tau$ de la réaction de l'acide avec l'eau s'écrit sous la forme $\tau = \dfrac{10^{-\text{pH}}}{C}$, où $C$ est la concentration de la solution préparée.
+          **III- Influence de la dilution sur le taux d'avancement final**
+
+          On prépare par dilution plusieurs solutions aqueuses d'acide méthanoïque. Un système d'acquisition informatisé permet de tracer la courbe de la figure 3 représentant les variations du taux d'avancement final $\tau$ de la réaction de l'acide méthanoïque avec l'eau en fonction du pH de la solution préparée.
+
+          [[figure:2021-r-x1-figure-3]]
+
+          **(0,25 pt)** Montrer que le taux d'avancement final $\tau$ de la réaction de l'acide avec l'eau s'écrit sous la forme : $\tau = \dfrac{10^{-\text{pH}}}{C}$ où $C$ est la concentration de la solution préparée.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le taux d'avancement final compare ce qui s'est réellement passé à ce qui se serait passé si la réaction était allée jusqu'au bout (chapitre 7) : $\tau = \dfrac{x_f}{x_{max}}$. Il faut donc écrire ces deux avancements séparément, dans un volume $V$ quelconque, et regarder ce qui survit au rapport.
 
@@ -730,7 +767,6 @@ entries:
 
           **Le piège.** $x_{max}$ ne se lit sur aucune courbe : il se **calcule** à partir de ce qu'on a versé dans le bécher, $C\,V$. C'est un avancement fictif, celui d'une réaction qui n'a pas eu lieu — et le confondre avec l'avancement réellement mesuré vide la définition de $\tau$ de tout son sens. Note aussi que $V$ disparaît : $\tau$ ne dépend pas de la taille de la prise d'essai, seulement de $C$ et du pH. C'est ce qui rend la question suivante possible.
       - id: q10
-        part: "III- Influence de la dilution sur le taux d'avancement final"
         stem: |-
           **(0,5 pt)** Recopier le tableau suivant et le compléter en exploitant la courbe de la figure 3 :
 
@@ -770,7 +806,6 @@ entries:
 
           **Le piège.** Sur la figure 3, $\tau$ est en ordonnée et le **pH** en abscisse — pas la concentration. Celui qui cherche $C$ sur un axe cherchera longtemps : $C$ n'est jamais lu, il est toujours déduit. Et vérifie l'ordre de grandeur de tes lectures d'ordonnée : le haut du cadre est à $\tau \approx 1{,}25$, mais $\tau$ est un rapport de deux avancements, donc il ne peut jamais dépasser $1$ — une lecture au-dessus de $1$ est une lecture fausse.
       - id: q11
-        part: "III- Influence de la dilution sur le taux d'avancement final"
         stem: |-
           **(0,25 pt)** En déduire l'effet de la dilution sur le taux d'avancement final de la réaction.
         reasoning: |-
@@ -811,7 +846,7 @@ entries:
   #     sur 2021 (sourcé) et une variation fictive not-applicable — aucun
   #     chevauchement d'année, de contexte ni de chiffres avec ce sujet 2018.
   - id: bk-2018-n-x1
-    title: "Dosage pH-métrique de l'acide lactique par l'hydroxyde de sodium"
+    title: "Réaction de l'acide lactique avec l'hydroxyde de sodium"
     source:
       year: 2018
       session: normale
@@ -842,19 +877,29 @@ entries:
         analytique n'est pas repris dans le raisonnement, voir SCOPE NOTE
         ci-dessus).
     intro: |-
-      **Dosage pH-métrique de l'acide lactique par l'hydroxyde de sodium (examen national, session normale 2018).**
+      **Partie II - Étude de quelques réactions de l'acide lactique**
 
-      L'acide lactique (acide 2-hydroxypropanoïque), $CH_3-CH(OH)-COOH$, entre dans de nombreuses réactions biochimiques : on le trouve dans le lait et ses dérivés, dans des fruits et légumes ; il est utilisé comme conservateur des aliments et dans la préparation de certains produits pharmaceutiques. On le note $AH$, et sa base conjuguée $A^-$ ; toutes les mesures sont faites à $25\,^\circ\text{C}$.
+      L'acide 2-hydroxypropanoïque est connu généralement sous le nom de l'acide lactique. C'est un acide organique qui entre dans beaucoup de réactions biochimiques. on le trouve dans le lait et ses dérivés, dans des fruits et légumes. Il est utilisé comme conservateur des aliments et dans la préparation de certains produits pharmaceutiques contre des maladies de la peau…
 
-      **Données :** constante d'acidité du couple $AH_{(aq)}/A^-_{(aq)}$ : $K_A = 10^{-3{,}9}$ ; zones de virage de trois indicateurs colorés :
+      On se propose d'étudier en premier lieu, la réaction de l'acide lactique avec l'hydroxyde de sodium, puis dans un deuxième temps, sa réaction avec un alcool.
+
+      **1. Réaction de l'acide lactique avec l'hydroxyde de sodium**
+
+      **Données :**
+      - Toutes les mesures sont effectuées à $25\,^\circ\text{C}$ ;
+      - On représente l'acide lactique $CH_3-CH(OH)-COOH$ par $AH$ et sa base conjuguée par $A^-$ ;
+      - La constante d'acidité du couple $AH_{(aq)}/A^-_{(aq)}$ : $K_A = 10^{-3{,}9}$ ;
+      - Zone de virage de quelques indicateurs colorés :
 
       | Indicateur coloré | Hélianthine | B.B.T | rouge de crésol |
       |---|:---:|:---:|:---:|
       | Zone de virage | $3-4{,}4$ | $6-7{,}6$ | $7{,}2-8{,}8$ |
 
-      On dose le volume $V_A = 15\ \text{mL}$ d'une solution aqueuse $(S_A)$ d'acide lactique $AH$ de concentration molaire $C_A$ par une solution aqueuse $(S_B)$ d'hydroxyde de sodium de concentration molaire $C_B = 3 \times 10^{-2}\ \text{mol/L}$, en suivant les variations du pH du mélange réactionnel en fonction du volume $V_B$ versé.
+      On dose le volume $V_A = 15\ \text{mL}$ d'une solution aqueuse $(S_A)$ d'acide lactique $AH$ de concentration molaire $C_A$ par une solution aqueuse $(S_B)$ d'hydroxyde de sodium de concentration molaire $C_B = 3 \cdot 10^{-2}\ \text{mol.L}^{-1}$, en suivant les variations du pH du mélange réactionnel en fonction du volume $V_B$ versé de la solution $(S_B)$.
 
-      **La courbe $\text{pH} = f(V_B)$** est croissante : départ vers $\text{pH} \approx 2{,}8$ pour $V_B = 0$, montée lente et régulière, puis un saut d'équivalence très raide, quasi vertical, centré exactement sur le trait de grille $V_B = 10\ \text{mL}$ ; au-delà, la courbe s'aplatit vers un palier voisin de $\text{pH} \approx 11{,}9$. Deux droites en pointillés encadrent le saut, une de part et d'autre : elles sont **parallèles** (pentes mesurées $0{,}891$ et $0{,}890$ unité de pH par mL — elles ne se croisent jamais), la construction classique des tangentes parallèles. Leur parallèle médiane, équidistante des deux, recoupe la courbe exactement à l'intersection des deux traits de grille principaux $V_B = 10\ \text{mL}$ et $\text{pH} = 8$.
+      La courbe de la figure ci-dessous, représente les variations du pH en fonction du volume $V_B$ au cours du dosage.
+
+      [[figure:2018-n-x1-figure]]
     questions:
       - id: q1
         stem: |-
@@ -900,7 +945,7 @@ entries:
 
   # ── bk-2022-n-x1 — 2022 N, Exercice 1 (Partie 2) : acide propanoïque, tau/pKA puis dosage ──
   - id: bk-2022-n-x1
-    title: "Étude d'une solution d'acide propanoïque, puis dosage pH-métrique"
+    title: "Étude de quelques propriétés d'une solution aqueuse d'acide propanoïque"
     source:
       year: 2022
       session: normale
@@ -927,18 +972,19 @@ entries:
         $V_b \approx 21{,}7\ \text{mL}$ — elle identifie la courbe, elle ne
         désigne ni le sommet du pic ni l'équivalence.
     intro: |-
-      **Étude d'une solution d'acide propanoïque, puis dosage pH-métrique (examen national, session normale 2022).**
+      **Partie 2 : Étude de quelques propriétés d'une solution aqueuse d'acide propanoïque**
 
-      L'acide propanoïque, de formule $\text{C}_2\text{H}_5\text{-COOH}$, est utilisé comme conservateur alimentaire et dans la synthèse des anti-inflammatoires. Toutes les mesures sont faites à $25\,^\circ\text{C}$.
+      L'acide propanoïque, de formule $\text{C}_2\text{H}_5-\text{COOH}$, est utilisé comme conservateur alimentaire. On l'utilise aussi dans la synthèse des anti-inflammatoires. L'acide propanoïque intervient également dans de nombreuses synthèses organiques.
 
-      **1. Solution aqueuse d'acide propanoïque.** On prépare une solution aqueuse $S_a$ d'acide propanoïque de concentration $C_a = 5\times10^{-2}\ \text{mol/L}$. La mesure de son pH donne $\text{pH} = 3{,}1$.
+      L'objectif de cette partie est d'étudier quelques propriétés d'une solution aqueuse d'acide propanoïque.
 
-      **2. Dosage.** Pour vérifier $C_a$, on dose $V_a = 20\ \text{mL}$ de $S_a$ par une solution d'hydroxyde de sodium $\left(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}\right)$ de concentration $C_b = 5\times10^{-2}\ \text{mol/L}$. La solution $S_a$ a elle-même été préparée en diluant $10$ fois une solution $S_0$ d'acide propanoïque pur, de masse molaire $M = 74\ \text{g/mol}$.
+      **1. Solution aqueuse d'acide propanoïque**
 
-      **Figure 2 (courbe double).** Sur un même repère : la courbe de dosage $\text{pH} = f(V_b)$ (croissante, départ mesuré $\text{pH} \approx 3{,}15$ à $V_b = 0$, cohérent avec le pH de $S_a$) et la courbe dérivée $\dfrac{d\text{pH}}{dV_b} = f(V_b)$. Le saut de la première courbe et le pic de la seconde tombent tous deux exactement sur le trait de grille $V_b = 20{,}0\ \text{mL}$. La courbe dérivée n'a pas d'échelle d'ordonnée propre — un seul axe vertical, gradué en pH — donc son amplitude n'est pas lisible, seule l'abscisse de son pic compte ici. Une étiquette encadrée « $dpH/dV_b$ », munie d'une flèche, est placée sur la figure : sa pointe touche la queue descendante de la courbe dérivée, vers $V_b \approx 21{,}7\ \text{mL}$ — elle sert seulement à identifier quelle courbe est la dérivée, elle ne désigne pas le sommet du pic ni l'équivalence.
+      On prépare une solution aqueuse $S_a$ d'acide propanoïque de concentration $C_a = 5 \cdot 10^{-2}\ \text{mol.L}^{-1}$.
+
+      La mesure du pH de la solution $S_a$ donne $\text{pH} = 3{,}1$.
     questions:
       - id: q1
-        part: "1. Solution aqueuse d'acide propanoïque"
         stem: |-
           **(0,5 pt)** Écrire l'équation de la réaction entre l'acide propanoïque et l'eau.
         reasoning: |-
@@ -952,7 +998,7 @@ entries:
           Le taux d'avancement final compare l'avancement atteint à l'avancement maximal, $\tau = x_f/x_{max}$ (chapitre 7). Chaque acide dissocié libère un $\text{H}_3\text{O}^+$, donc l'avancement final se lit sur $[\text{H}_3\text{O}^+]_{eq}$, tiré du pH ; une conversion totale de l'acide apporté donnerait $[\text{H}_3\text{O}^+]_{max} = C_a$.
         steps:
           - math: '[\text{H}_3\text{O}^+]_{eq} = 10^{-\text{pH}} = 10^{-3{,}1} \approx 7{,}9\times10^{-4}\ \text{mol/L}'
-            note: "Concentration effective en ions oxonium, tiree du pH."
+            note: "Concentration effective en ions oxonium, tirée du pH."
           - math: '\tau = \dfrac{[\text{H}_3\text{O}^+]_{eq}}{C_a} = \dfrac{7{,}9\times10^{-4}}{5\times10^{-2}} \approx 1{,}6\times10^{-2} = 1{,}6\ \%'
             note: "tau = avancement final / avancement maximal (chapitre 7) ; le maximal correspond a [H3O+] = Ca. Tau très petit (1,6 %) : conclusion, l'acide propanoïque est un acide faible, très peu dissocie."
       - id: q3
@@ -974,10 +1020,17 @@ entries:
           - math: 'K_A = Q_{r,\text{éq}} \approx 1{,}28\times10^{-5}'
             note: "à l'équilibre, le quotient de réaction atteint la constante d'acidité KA (chapitre 5)."
           - math: 'pK_A = -\log K_A = -\log\left(1{,}28\times10^{-5}\right) \approx 4{,}89'
-            note: "Valeur proche de celle tabulee pour l'acide propanoïque (4,87)."
+            note: "Valeur proche de celle tabulée pour l'acide propanoïque (4,87)."
       - id: q5
-        part: "2. Dosage d'une solution aqueuse d'acide propanoïque"
         stem: |-
+          **2-Dosage d'une solution aqueuse d'acide propanoïque**
+
+          Pour vérifier la valeur de la concentration $C_a$ de la solution $S_a$, on réalise le dosage pH-métrique d'un volume $V_a = 20\ \text{mL}$ de la solution $S_a$ par une solution aqueuse $S_b$ d'hydroxyde de sodium $\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}$ de concentration $C_b = 5 \cdot 10^{-2}\ \text{mol.L}^{-1}$.
+
+          Sur la figure 2, sont représentées la courbe donnant les variations du pH du milieu réactionnel en fonction du volume $V_b$ de la solution $S_b$ versée et la courbe $\dfrac{d\text{pH}}{dV_b} = f(V_b)$.
+
+          [[figure:2022-n-x1-figure-2]]
+
           **(0,5 pt)** Écrire l'équation de la réaction du dosage.
         reasoning: |-
           Réaction support d'un titrage : totale, rapide, unique — flèche simple (chapitre 10). L'acide faible $\text{C}_2\text{H}_5\text{COOH}$ cède son proton à l'ion $\text{HO}^-$ de la soude, base forte.
@@ -1001,6 +1054,8 @@ entries:
       - id: q8
         stem: |-
           **(0,5 pt)** La solution $S_a$ a été préparée en diluant 10 fois une solution aqueuse $S_0$ d'acide propanoïque. Déterminer la masse $m$ d'acide propanoïque pur dissout dans un litre de la solution $S_0$.
+
+          **On donne :** la masse molaire de l'acide propanoïque $M = 74\ \text{g.mol}^{-1}$.
         reasoning: |-
           $S_a$ est $S_0$ diluée $10$ fois (chapitre 7) : sa concentration a été divisée par $10$, donc on multiplie par $10$ pour retrouver $C_0$. On convertit ensuite cette concentration molaire en masse dissoute dans $1\ \text{L}$ via la masse molaire $M$.
         steps:
@@ -1056,7 +1111,7 @@ entries:
   # dans cette banque avec celui-ci. Recommandation : garder les quatre.
   # Arbitrage owner.
   - id: bk-2022-r-x1b
-    title: "Solution aqueuse de méthylamine : taux d'avancement, pKA depuis le quotient de réaction, dosage pH-métrique et espèce prédominante en excès d'acide"
+    title: "Étude de quelques propriétés d'une solution aqueuse de méthylamine"
     source:
       year: 2022
       session: rattrapage
@@ -1113,28 +1168,20 @@ entries:
         avec bk-2020-n-x1, bk-2023-r-x1b et bk-2024-r-x1b : voir le
         commentaire en tête de cette entrée.
     intro: |-
-      **Étude d'une solution aqueuse de méthylamine (examen national, session de rattrapage 2022 — Exercice 1, §2, 4,75 points).**
+      **Partie 2 : Étude de quelques propriétés d'une solution aqueuse de méthylamine**
 
-      *La méthylamine de formule semi-développée $\text{CH}_3\text{-NH}_2$ est utilisée dans l'industrie pharmaceutique comme constituant de plusieurs produits tels que des antispasmodiques ou des anesthésiques ou comme matière première pour la fabrication des insecticides.*
+      *La méthylamine de formule semi-développée $\text{CH}_3-\text{NH}_2$ est utilisée dans l'industrie pharmaceutique comme constituant de plusieurs produits tels que des antispasmodiques ou des anesthésiques ou comme matière première pour la fabrication des insecticides.*
 
       Dans cette partie, on se propose d'étudier quelques propriétés d'une solution aqueuse de méthylamine.
 
-      *Le §1 de cet exercice, indépendant, étudie l'électrolyse d'une solution de chlorure d'or (III) pour dorer une plaque de cuivre : il vit sous la notion « Électrolyse », entrée du sujet 2022 (rattrapage).*
+      **1. Étude d'une solution aqueuse de méthylamine**
 
-      **1. Étude d'une solution aqueuse de méthylamine.** On prépare un volume $V = 1\ \text{L}$ d'une solution aqueuse $S_b$ de méthylamine de concentration $C_b = 10^{-2}\ \text{mol.L}^{-1}$. La mesure du pH de la solution $S_b$ à $25\ ^\circ\text{C}$ donne $\text{pH} = 11{,}3$.
+      On prépare un volume $V = 1\ \text{L}$ d'une solution aqueuse $S_b$ de méthylamine de concentration $C_b = 10^{-2}\ \text{mol.L}^{-1}$. La mesure du pH de la solution $S_b$ à $25\,^\circ\text{C}$ donne $\text{pH} = 11{,}3$.
 
-      **Donnée :** le produit ionique de l'eau à $25\ ^\circ\text{C}$ : $K_e = 10^{-14}$.
-
-      **2. Dosage d'une solution aqueuse de méthylamine.** Pour vérifier la valeur de la concentration $C_b$ de la solution aqueuse $S_b$, on réalise le dosage pH-métrique d'un volume $V_b = 15\ \text{mL}$ de la solution aqueuse $S_b$ par une solution aqueuse $S_a$ d'acide chlorhydrique $\left(\text{H}_3\text{O}^+_{(aq)} + \text{Cl}^-_{(aq)}\right)$ de concentration $C_a = 10^{-2}\ \text{mol.L}^{-1}$. La courbe de la figure ci-contre représente les variations du pH du milieu réactionnel en fonction du volume versé $V_a$ de la solution $S_a$.
-
-      | Indicateur coloré | Hélianthine | Bleu de bromothymol | Rouge de crésol | Phénolphtaléine |
-      |---|---|---|---|---|
-      | Zone de virage | 3,0 - 4,6 | 6,0 - 7,6 | 7,2 - 8,8 | 8,2 – 10,0 |
-
-      **Figure du dosage (courbe, sans numéro imprimé — « la figure ci-contre »).** Axe des ordonnées $\text{pH}$ gradué $0,\ 2,\ 4,\ 6,\ 8,\ 10,\ 12$ (quadrillage principal noir de pas $2$ ; le cadre monte jusqu'à $14$, trait principal non chiffré) ; axe des abscisses $V_a\ (\text{mL})$ gradué $3,\ 6,\ 9,\ 12,\ 15,\ 18,\ 21$ (pas principal noir $3\ \text{mL}$ ; le bord gauche du cadre est exactement $V_a = 0$ et le cadre se prolonge au-delà de $21$ jusqu'à $24\ \text{mL}$, dernier trait principal non chiffré) ; sous-quadrillage fin bleu à $10$ subdivisions par carreau principal ($0{,}3\ \text{mL}$ et $0{,}2$ unité pH). Courbe décroissante : elle part de $\text{pH} \approx 11{,}3$ à $V_a = 0$, décroît lentement (elle passe au voisinage de $\text{pH} = 10$ vers $V_a \approx 11{,}9\ \text{mL}$ ; à la demi-équivalence $V_a = 7{,}5\ \text{mL}$ elle vaut $\approx 10{,}6$), présente une chute brutale quasi verticale centrée sur $V_a = 15\ \text{mL}$ (de $\text{pH} \approx 9{,}0$ à $\text{pH} \approx 4{,}2$), puis décroît lentement vers $\text{pH} \approx 2{,}6$ au bord droit du cadre. Deux segments en pointillés, obliques et parallèles entre eux (pentes mesurées $-0{,}66$ et $-0{,}67$ unité pH par mL), encadrent le saut de part et d'autre (construction du type méthode des tangentes) : celui du haut va d'environ $(12{,}9\ ;\ 10{,}2)$ à $(19{,}0\ ;\ 6{,}2)$ et effleure la branche supérieure au voisinage de $V_a \approx 14$ ; celui du bas va d'environ $(11{,}1\ ;\ 6{,}7)$ à $(17{,}0\ ;\ 2{,}7)$ et effleure la branche inférieure au voisinage de $V_a \approx 16{,}5$. La parallèle équidistante (non tracée, à construire par l'élève) rencontrerait la courbe au voisinage de $(15\ \text{mL}\ ;\ 6{,}5)$.
+      **Donnée :**
+      - Le produit ionique de l'eau à $25\,^\circ\text{C}$ : $K_e = 10^{-14}$.
     questions:
       - id: q1
-        part: "1. Étude d'une solution aqueuse de méthylamine"
         stem: |-
           **1-1- (0,25 pt)** Donner la définition d'une base selon Bronsted.
         reasoning: |-
@@ -1158,12 +1205,12 @@ entries:
         stem: |-
           **1-3- (0,5 pt)** Calculer le taux d'avancement final $\tau$ de cette réaction. Que peut-on déduire ?
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Le taux d'avancement final $\tau = x_f/x_{max}$ n'est pas un outil de cette leçon-ci : sa définition et son usage appartiennent à la notion **État d'équilibre d'un système chimique** (chapitre 3 là-bas). On le réutilise ici, comme au chapitre 7 de cette leçon, sur le cas d'une base qui réagit avec l'eau. Chaque méthylamine qui a réagi produit exactement un ion hydroxyde (question 1-2), donc l'avancement final se lit sur $[\text{HO}^-]_{eq}$ ; une conversion **totale** de la base introduite donnerait $[\text{HO}^-]_{max} = C_b$.
+          **Ce qu'on cherche et pourquoi ce geste.** Le taux d'avancement final $\tau = x_f/x_{max}$ n'est pas un outil de cette leçon : sa définition et son usage appartiennent à la notion **État d'équilibre d'un système chimique** (chapitre 3 là-bas). On le réutilise ici, comme au chapitre 7 de cette leçon, sur le cas d'une base qui réagit avec l'eau. Chaque méthylamine qui a réagi produit exactement un ion hydroxyde (question 1-2), donc l'avancement final se lit sur $[\text{HO}^-]_{eq}$ ; une conversion **totale** de la base introduite donnerait $[\text{HO}^-]_{max} = C_b$.
 
           On commence par $[\text{HO}^-]_{eq}$, à partir du pH mesuré, via le produit ionique de l'eau (chapitre 4 de cette leçon) : $[\text{HO}^-]_{eq} = K_e/[\text{H}_3\text{O}^+]_{eq} = 10^{\,\text{pH}-14}$.
         steps:
           - math: '[\text{HO}^-]_{eq} = 10^{\,\text{pH}-14} = 10^{11{,}3-14} = 10^{-2{,}7} \approx 2{,}0\times10^{-3}\ \text{mol.L}^{-1}'
-            note: "Produit ionique de l'eau (chapitre 4), applique a la mesure pH = 11,3."
+            note: "Produit ionique de l'eau (chapitre 4), appliqué à la mesure pH = 11,3."
           - math: '\tau = \dfrac{[\text{HO}^-]_{eq}}{C_b} = \dfrac{2{,}0\times10^{-3}}{1{,}0\times10^{-2}}'
             note: "tau = avancement final / avancement maximal (état d'équilibre d'un système chimique, chapitre 3) ; le maximal correspond a [HO-] = Cb."
           - math: '\boxed{\tau \approx 0{,}20 = 20\ \%}'
@@ -1172,18 +1219,18 @@ entries:
         stem: |-
           **1-4- (0,5 pt)** Montrer que le quotient de la réaction $Q_{r,\text{éq}}$ à l'équilibre s'écrit ainsi : $Q_{r,\text{éq}} = \dfrac{C_b\,.\,\tau^2}{1-\tau}$. Calculer sa valeur.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** Écrire un quotient de réaction à l'équilibre en fonction de $\tau$ est, là encore, un geste de la notion **État d'équilibre d'un système chimique** (le quotient de réaction et sa valeur à l'équilibre s'y construisent aux chapitres 4 et 5) : on écrit les concentrations d'équilibre à partir du tableau d'avancement, comme au chapitre 5 de cette leçon-ci.
+          **Ce qu'on cherche et pourquoi ce geste.** Écrire un quotient de réaction à l'équilibre en fonction de $\tau$ est, là encore, un geste de la notion **État d'équilibre d'un système chimique** (le quotient de réaction et sa valeur à l'équilibre s'y construisent aux chapitres 4 et 5) : on écrit les concentrations d'équilibre à partir du tableau d'avancement, comme au chapitre 5 de cette leçon.
 
           Chaque méthylamine transformée donne un $\text{CH}_3\text{-NH}_3^+$ et un $\text{HO}^-$ en quantités égales (question 1-2), donc $[\text{CH}_3\text{-NH}_3^+]_{eq} = [\text{HO}^-]_{eq} = \tau C_b$ ; il reste $[\text{CH}_3\text{-NH}_2]_{eq} = C_b(1-\tau)$ de base non transformée. On reporte dans le quotient associé à l'équation de la question 1-2.
         steps:
           - math: 'Q_{r,\text{éq}} = \dfrac{[\text{CH}_3\text{-NH}_3^+]_{eq}\,[\text{HO}^-]_{eq}}{[\text{CH}_3\text{-NH}_2]_{eq}} = \dfrac{(\tau C_b)(\tau C_b)}{C_b(1-\tau)}'
             note: "Concentrations d'équilibre écrites avec tau (état d'équilibre d'un système chimique, chapitre 3)."
           - math: '\boxed{Q_{r,\text{éq}} = \dfrac{C_b\,\tau^{2}}{1-\tau}}'
-            note: "Le Cb au numérateur se simplifie une fois : c'est l'expression demandee."
+            note: "Le Cb au numérateur se simplifie une fois : c'est l'expression demandée."
           - math: 'Q_{r,\text{éq}} = \dfrac{1{,}0\times10^{-2}\times(0{,}20)^{2}}{1-0{,}20} = \dfrac{1{,}0\times10^{-2}\times0{,}04}{0{,}80}'
             note: "Application numérique avec Cb = 1,0.10^-2 mol/L et tau = 0,20 (question 1-3)."
           - math: '\boxed{Q_{r,\text{éq}} \approx 5{,}0\times10^{-4}}'
-            note: "Valeur confirmée de façon indépendante dans le sourcing de cette entrée."
+            note: "Résultat du calcul ; un quotient de réaction s'écrit sans unité."
       - id: q5
         stem: |-
           **1-5- (0,5 pt)** Trouver l'expression de la constante d'acidité $K_A$ du couple $\text{CH}_3\text{-NH}^+_{3(aq)}/\text{CH}_3\text{-NH}_{2(aq)}$ en fonction de $Q_{r,\text{éq}}$ et $K_e$ puis vérifier que $pK_A \approx 10{,}7$.
@@ -1196,7 +1243,7 @@ entries:
 
           En additionnant ces deux équations, les deux méthylamines s'annulent (une de chaque côté) : il reste $2\,\text{H}_2\text{O}_{(l)} \rightleftharpoons \text{H}_3\text{O}^+_{(aq)} + \text{HO}^-_{(aq)}$, dont la constante est $K_e$ (chapitre 4) — d'où $Q_{r,\text{éq}}\times K_A = K_e$.
 
-          **Le piège de cette question.** Ne confonds pas $Q_{r,\text{éq}}$ (constante de la réaction de la **base** avec l'eau) et $K_A$ (constante de la réaction de l'**acide conjugué** avec l'eau) : elles ne sont jamais égales, seulement liées par $Q_{r,\text{éq}}\times K_A = K_e$.
+          **Le piège de cette question.** Ne confonds pas $Q_{r,\text{éq}}$ (constante de la réaction de la **base** avec l'eau) et $K_A$ (constante de la réaction de l'**acide conjugué** avec l'eau) : ce sont deux nombres différents, liés par $Q_{r,\text{éq}}\times K_A = K_e$.
         steps:
           - math: '\boxed{K_A = \dfrac{K_e}{Q_{r,\text{éq}}}}'
             note: "Combinaison des deux réactions : leur somme est l'autoprotolyse de l'eau, de constante Ke (chapitre 4)."
@@ -1205,10 +1252,15 @@ entries:
           - math: 'pK_A = -\log K_A = -\log\left(2{,}0\times10^{-11}\right)'
             note: "Définition du pKA (chapitre 5)."
           - math: '\boxed{pK_A \approx 10{,}7}'
-            note: "Valeur a vérifier, conforme a l'énoncé (raccourci : pKA = 14 + log Qr,eq = 14 - 3,30 = 10,70)."
+            note: "Valeur à vérifier, conforme à l'énoncé (raccourci : pKA = 14 + log Qr,eq = 14 - 3,30 = 10,70)."
       - id: q6
-        part: "2. Dosage d'une solution aqueuse de méthylamine"
         stem: |-
+          **2. Dosage d'une solution aqueuse de méthylamine**
+
+          Pour vérifier la valeur de la concentration $C_b$ de la solution aqueuse $S_b$, on réalise le dosage pH-métrique d'un volume $V_b = 15\ \text{mL}$ de la solution aqueuse $S_b$ par une solution aqueuse $S_a$ d'acide chlorhydrique $\text{H}_3\text{O}^+_{(aq)} + \text{Cl}^-_{(aq)}$ de concentration $C_a = 10^{-2}\ \text{mol.L}^{-1}$. La courbe de la figure ci-contre représente les variations du pH du milieu réactionnel en fonction du volume versé $V_a$ de la solution $S_a$.
+
+          [[figure:2022-r-x1b-figure]]
+
           **2-1- (0,5 pt)** Écrire l'équation de la réaction du dosage.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Construction habituelle (chapitre 2) : les deux couples réellement présents dans le bécher, demi-équations en sens opposés, somme, le $H^+$ s'annule. Dans le bécher : la base $\text{CH}_3\text{-NH}_2$ du couple donné, et l'ion $\text{H}_3\text{O}^+$ versé, acide du couple $\text{H}_3\text{O}^+/\text{H}_2\text{O}$ ; l'ion $\text{Cl}^-$ est spectateur.
@@ -1228,7 +1280,7 @@ entries:
 
           $$\boxed{V_{aE} = 15{,}0\ \text{mL} \qquad \text{pH}_E \approx 6{,}5}$$
 
-          **Le contrôle.** $\text{pH}_E < 7$ : cohérent avec une base faible dosée par un acide fort (chapitre 10) — à l'équivalence il ne reste, comme espèce du couple, que l'acide conjugué $\text{CH}_3\text{-NH}_3^+$, qui rend le milieu acide. Ne lis jamais $V_{aE}$ à l'abscisse où $\text{pH} = 7$ : ici cette abscisse serait très en dessous de $15\ \text{mL}$, avant même que le saut n'ait commencé.
+          **Le contrôle.** $\text{pH}_E < 7$ : cohérent avec une base faible dosée par un acide fort (chapitre 10) — à l'équivalence il ne reste, comme espèce du couple, que l'acide conjugué $\text{CH}_3\text{-NH}_3^+$, qui rend le milieu acide. Ne réponds pas « $\text{pH}_E = 7$ » par réflexe : c'est vrai seulement pour un acide fort dosé par une base forte (ou l'inverse). Le volume lu à $\text{pH} = 7$ serait ici presque le même, car le saut est vertical, mais l'ordonnée du point $E$ serait fausse.
       - id: q8
         stem: |-
           **2-3- (0,5 pt)** En déduire la concentration $C_b$.
@@ -1244,6 +1296,10 @@ entries:
       - id: q9
         stem: |-
           **2-4- (0,5 pt)** Choisir, parmi les indicateurs colorés suivants, l'indicateur adéquat pour réaliser ce dosage. Justifier votre réponse.
+
+          | Indicateur coloré | Hélianthine | Bleu de bromothymol | Rouge de crésol | Phénolphtaléine |
+          |---|:---:|:---:|:---:|:---:|
+          | Zone de virage | 3,0 - 4,6 | 6,0 - 7,6 | 7,2 - 8,8 | 8,2 – 10,0 |
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le critère du chapitre 12 : on retient l'indicateur dont la zone de virage **contient** $\text{pH}_E$. On teste les quatre zones contre $\text{pH}_E = 6{,}5$.
 
@@ -1261,11 +1317,11 @@ entries:
         stem: |-
           **2-5- (0,75 pt)** Déterminer le quotient $\dfrac{\left[\text{CH}_3\text{-NH}_{2(aq)}\right]}{\left[\text{CH}_3\text{-NH}^+_{3(aq)}\right]}$ pour le volume $V_{a1} = 20{,}4\ \text{mL}$ de la solution $S_a$ versée. En déduire l'espèce chimique prédominante.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** $V_{a1} = 20{,}4\ \text{mL}$ est **au-delà** de $V_{aE} = 15{,}0\ \text{mL}$ (question 2-2) : la méthylamine, réactif limitant, a déjà été **entièrement** consommée à l'équivalence, et tout l'acide versé depuis s'accumule désormais en excès dans le bécher. Le rapport demandé se lit par la relation de prédominance (chapitre 6), $[\text{CH}_3\text{-NH}_2]/[\text{CH}_3\text{-NH}_3^+] = 10^{\,\text{pH}-pK_A}$ — il faut donc d'abord le pH à ce volume, que la figure ne donne pas directement (elle ne chiffre que $V_{aE}$ et les bornes du cadre, pas ce point précis).
+          **Ce qu'on cherche et pourquoi ce geste.** $V_{a1} = 20{,}4\ \text{mL}$ est **au-delà** de $V_{aE} = 15{,}0\ \text{mL}$ (question 2-2) : la méthylamine, réactif limitant, a déjà été **entièrement** consommée à l'équivalence, et tout l'acide versé depuis s'accumule désormais en excès dans le bécher. Le rapport demandé se lit par la relation de prédominance (chapitre 6), $[\text{CH}_3\text{-NH}_2]/[\text{CH}_3\text{-NH}_3^+] = 10^{\,\text{pH}-pK_A}$ — il faut donc d'abord le pH à ce volume. On le lit sur la courbe : à $V_{a1} = 20{,}4\ \text{mL}$, $\text{pH} \approx 2{,}8$. On peut aussi le calculer, ce qui vérifie la lecture.
 
-          **SCOPE NOTE — technique hors des chapitres, refaite ici et non admise.** Calculer un pH à partir d'un excès de titrant n'est traité nommément par aucun chapitre : le chapitre 10 interdit explicitement tout calcul analytique du pH **aux points remarquables** (équivalence, demi-équivalence) par une formule fermée, mais $V_{a1}$ n'est ni l'un ni l'autre — c'est un point quelconque, **après** l'équivalence, où c'est le seul excès d'acide **fort** qui fixe le pH, sans qu'aucune constante $K_A$ n'intervienne dans ce premier calcul. Le geste, refait en trois temps : compter l'acide en excès par bilan de matière, le diluer dans le volume total, appliquer la définition du pH (chapitre 3).
+          **Le calcul du pH après l'équivalence.** C'est le seul excès d'acide **fort** qui fixe le pH, aucune constante $K_A$ n'intervient dans ce premier calcul. On procède en trois temps : compter l'acide en excès par bilan de matière, le diluer dans le volume total, appliquer la définition du pH (chapitre 3).
 
-          Tout le méthylamine initial ($C_bV_b$) a été consommé à $V_{aE}$ par une quantité égale d'acide, $C_aV_{aE}$ (question 2-3, réaction totale du chapitre 10). Au-delà, l'acide versé n'a plus personne à qui céder son proton : il reste tel quel dans le mélange.
+          Toute la méthylamine initiale ($C_bV_b$) a été consommée à $V_{aE}$ par une quantité égale d'acide, $C_aV_{aE}$ (question 2-3, réaction totale du chapitre 10). Au-delà, l'acide versé n'a plus personne à qui céder son proton : il reste tel quel dans le mélange.
 
           $$n(\text{H}_3\text{O}^+)_{\text{excès}} = C_a\,V_{a1} - C_a\,V_{aE} = C_a\left(V_{a1}-V_{aE}\right)$$
 
@@ -1291,20 +1347,20 @@ entries:
 
           **L'espèce prédominante.** Le rapport est écrasé devant $1$ (chapitre 6) : l'acide conjugué $\text{CH}_3\text{-NH}_3^+$ **prédomine**, très largement — cohérent avec un excès massif d'acide fort dans le bécher, qui protone quasiment toute la méthylamine restante.
 
-          **Le piège de cette question.** Ne réponds pas $[\text{CH}_3\text{-NH}_2] \approx 0$ « donc le rapport est nul » : le rapport reste défini et non nul (chapitre 6, prédominer n'est jamais « être seul »), il est seulement **très petit** — c'est cette petitesse chiffrée, $1{,}3\times10^{-8}$, qui est la réponse attendue, pas une affirmation qualitative. Deuxième piège : ne pas confondre $V_{a1}$ avec un volume **avant** l'équivalence — $20{,}4\ \text{mL} > V_{aE} = 15{,}0\ \text{mL}$, donc c'est l'acide qui est en excès, pas la base ; utiliser le tableau d'avancement d'avant l'équivalence ici inverserait le rôle des deux réactifs et donnerait un rapport supérieur à $1$, à l'opposé du résultat physique.
+          **Le piège de cette question.** Ne réponds pas $[\text{CH}_3\text{-NH}_2] \approx 0$ « donc le rapport est nul » : le rapport reste défini et non nul (chapitre 6, prédominer n'est jamais « être seul »), il est seulement **très petit** — c'est cette petitesse chiffrée, $1{,}3\times10^{-8}$, qui est la réponse attendue, pas une affirmation qualitative. Deuxième piège : ne pas confondre $V_{a1}$ avec un volume **avant** l'équivalence — $20{,}4\ \text{mL} > V_{aE} = 15{,}0\ \text{mL}$, donc c'est l'acide qui est en excès, pas la base ; utiliser le tableau d'avancement d'avant l'équivalence ici donnerait un rapport **négatif**, ce qui est impossible.
         steps:
           - math: 'n(\text{H}_3\text{O}^+)_{\text{excès}} = C_a\left(V_{a1}-V_{aE}\right) = 1{,}0\times10^{-2}\times\left(20{,}4-15{,}0\right)\times10^{-3}'
-            note: "Bilan de matière : au-dela de VaE, la méthylamine est déjà épuisée, tout l'acide verse en plus reste en excès."
+            note: "Bilan de matière : au-delà de VaE, la méthylamine est déjà épuisée, tout l'acide versé en plus reste en excès."
           - math: '\boxed{n(\text{H}_3\text{O}^+)_{\text{excès}} \approx 5{,}4\times10^{-5}\ \text{mol}}'
             note: "Application numérique."
           - math: '[\text{H}_3\text{O}^+] = \dfrac{n(\text{H}_3\text{O}^+)_{\text{excès}}}{V_b+V_{a1}} = \dfrac{5{,}4\times10^{-5}}{35{,}4\times10^{-3}}'
             note: "Dilution dans le volume TOTAL du mélange a Va1, soit Vb + Va1 = 35,4 mL (pas Va1 seul, pas Vb seul)."
           - math: '\boxed{[\text{H}_3\text{O}^+] \approx 1{,}53\times10^{-3}\ \text{mol.L}^{-1} \implies \text{pH} \approx 2{,}82}'
-            note: "Définition du pH (chapitre 3), appliquee a l'excès d'acide fort : la contribution du couple methylamine/methylammonium est ici totalement négligeable."
+            note: "Définition du pH (chapitre 3), appliquée à l'excès d'acide fort : la contribution du couple méthylamine/méthylammonium est ici totalement négligeable."
           - math: '\log\left(\dfrac{[\text{CH}_3\text{-NH}_2]}{[\text{CH}_3\text{-NH}_3^+]}\right) = \text{pH}-pK_A = 2{,}82-10{,}7'
             note: "Relation de prédominance (chapitre 6), avec le pH qu'on vient de trouver et pKA = 10,7 (question 1-5)."
           - math: '\boxed{\dfrac{[\text{CH}_3\text{-NH}_2]}{[\text{CH}_3\text{-NH}_3^+]} \approx 1{,}3\times10^{-8}}'
-            note: "Rapport ecrase devant 1 : CH3-NH3+ predomine très largement, excès massif d'acide fort oblige."
+            note: "Rapport très petit devant 1 : CH3-NH3+ prédomine très largement, excès massif d'acide fort oblige."
 
   # ── bk-2023-n-x1 — 2023 N, Exercice 1 (§2) : reaction acide ethanoique / ion methanoate ──
   # SCOPE NOTE (flag, non résolu ici — à l'arbitrage du pédagogue-architecte) :
@@ -1324,7 +1380,7 @@ entries:
   # dans son ensemble, au-delà de ce que les rungs couvrent nommément. Signalé
   # ici, non corrigé silencieusement par l'invention d'un rung supplémentaire.
   - id: bk-2023-n-x1
-    title: "Mélange acide éthanoïque / ion méthanoate : quotient de réaction et pH"
+    title: "Réaction de l'acide éthanoïque avec l'ion méthanoate"
     source:
       year: 2023
       session: normale
@@ -1351,11 +1407,11 @@ entries:
         autonome, exactement comme le signale la note de transcription de
         docs/sujets.
     intro: |-
-      **Réaction entre l'acide éthanoïque et l'ion méthanoate (examen national, session normale 2023).**
+      **2- Étude de la réaction de l'acide éthanoïque avec l'ion méthanoate**
 
-      **Données nécessaires, reportées du §1 du même exercice** (la même expérience est reprise sous la notion « État d'équilibre d'un système chimique ») : la solution $S_A$ d'acide éthanoïque a pour concentration $C_A = 5\times10^{-2}\ \text{mol/L}$, et le couple $\text{CH}_3\text{COOH}_{(aq)}/\text{CH}_3\text{COO}^-_{(aq)}$ a pour constante $pK_{A1} = 4{,}79$.
-
-      On mélange un volume $V_1$ de la solution $S_A$ avec un volume $V_2 = V_1$ d'une solution aqueuse $S_B$ de méthanoate de sodium $\left(\text{Na}^+_{(aq)} + \text{HCOO}^-_{(aq)}\right)$ de concentration molaire $C_B = C_A$, sachant $pK_{A2} = pK_A\left(\text{HCOOH}_{(aq)}/\text{HCOO}^-_{(aq)}\right) = 3{,}75$.
+      On mélange un volume $V_1$ de la solution $S_A$ avec un volume $V_2 = V_1$ d'une solution aqueuse $S_B$ de méthanoate de sodium $\text{Na}^+_{(aq)} + \text{HCOO}^-_{(aq)}$ de concentration molaire $C_B = C_A$.
+    note_maison: |-
+      **Deux valeurs viennent de la partie 1 du même exercice.** La solution $S_A$ d'acide éthanoïque a pour concentration $C_A = 5\cdot10^{-2}\ \text{mol.L}^{-1}$, et la question 1.3 fait établir $pK_{A1} = pK_A\left(\text{CH}_3\text{COOH}_{(aq)}/\text{CH}_3\text{COO}^-_{(aq)}\right) \simeq 4{,}79$.
     questions:
       - id: q1
         stem: |-
@@ -1383,9 +1439,9 @@ entries:
           - math: '[\text{H}_3\text{O}^+]_{eq} = K_{A1}\dfrac{[\text{CH}_3\text{COOH}]_{eq}}{[\text{CH}_3\text{COO}^-]_{eq}} \qquad [\text{H}_3\text{O}^+]_{eq} = K_{A2}\dfrac{[\text{HCOOH}]_{eq}}{[\text{HCOO}^-]_{eq}}'
             note: "Chaque KA (chapitre 5) isole une expression de [H3O+]eq, une par couple."
           - math: '[\text{H}_3\text{O}^+]_{eq}^{2} = K_{A1}K_{A2}\dfrac{[\text{CH}_3\text{COOH}]_{eq}\,[\text{HCOOH}]_{eq}}{[\text{CH}_3\text{COO}^-]_{eq}\,[\text{HCOO}^-]_{eq}} = K_{A1}K_{A2}'
-            note: "Le produit des deux égalités croisees simplifie exactement le rapport de concentrations a 1 (quantités initiales égales)."
+            note: "Le produit des deux égalités croisées simplifie exactement le rapport de concentrations à 1 (quantités initiales égales)."
           - math: '\text{pH} = \dfrac{pK_{A1}+pK_{A2}}{2} = \dfrac{4{,}79+3{,}75}{2} \approx 4{,}27'
-            note: "On passe au log puis au pH ; valable uniquement parce que V2 = V1 et CB = CA (mélange equimolaire acide 1 / base 2)."
+            note: "On passe au log puis au pH ; valable uniquement parce que V2 = V1 et CB = CA (mélange équimolaire acide 1 / base 2)."
 
   # ── bk-2023-r-x1b — 2023 R, Exercice 1 (Partie II) : dosage de la trimethylamine ──
   # SCOPE NOTE (quatre points, signales et non tus) :
@@ -1417,7 +1473,7 @@ entries:
   #     corrige en douce. Ne pas presenter cette entree comme un dosage
   #     realiste.
   - id: bk-2023-r-x1b
-    title: "Dosage de la triméthylamine"
+    title: "Dosage d'une solution aqueuse de triméthylamine"
     source:
       year: 2023
       session: rattrapage
@@ -1456,23 +1512,27 @@ entries:
         2,2.10^-10 mol/L sont l'un et l'autre hors de toute réalité
         physiologique.
     intro: |-
-      **Dosage d'une solution aqueuse de triméthylamine (examen national, session de rattrapage 2023 — Exercice 1, Partie II, 4,25 points).**
+      **Partie II : Dosage d'une solution aqueuse de triméthylamine**
 
       La triméthylamine, de formule brute $(\text{CH}_3)_3\text{N}$, est une molécule présente dans quelques aliments. Elle a une odeur caractéristique de poisson pourri. Elle est également associée à une maladie génétique appelée syndrome de l'odeur de poisson pourri. La triméthylamine est éliminée par les urines, les sueurs…
 
       On admet qu'un patient est atteint de syndrome de l'odeur de poisson pourri si la concentration en triméthylamine dans son urine est supérieure à $2{,}2\cdot10^{-10}\ \text{mol.L}^{-1}$.
 
-      **Données :** toutes les mesures sont effectuées à $25\,^\circ\text{C}$ ; couple acide-base lié à la triméthylamine : $(\text{CH}_3)_3\text{NH}^+_{(aq)}\,/\,(\text{CH}_3)_3\text{N}_{(aq)}$.
+      **Données :**
+      - Toutes les mesures sont effectuées à $25\,^\circ\text{C}$ ;
+      - Couple acide-base lié à la triméthylamine : $(\text{CH}_3)_3\text{NH}^+_{(aq)}\,/\,(\text{CH}_3)_3\text{N}_{(aq)}$.
 
       Pour doser une solution $S_0$ d'urine d'un patient dont la concentration en triméthylamine est $C_0$, on la dilue $10$ fois pour obtenir une solution $S_B$ de concentration $C_B$.
 
-      On prend le volume $V_B = 20\ \text{mL}$ de la solution $S_B$ auquel on ajoute progressivement un volume $V_A$ d'une solution aqueuse $S_A$ d'acide chlorhydrique $\left(\text{H}_3\text{O}^+_{(aq)} + \text{Cl}^-_{(aq)}\right)$ de concentration $C_A = 4\cdot10^{-2}\ \text{mol.L}^{-1}$. On suppose que l'acide chlorhydrique réagit seulement avec la triméthylamine.
+      On prend le volume $V_B = 20\ \text{mL}$ de la solution $S_B$ auquel on ajoute progressivement un volume $V_A$ d'une solution aqueuse $S_A$ d'acide chlorhydrique $\text{H}_3\text{O}^+_{(aq)} + \text{Cl}^-_{(aq)}$ de concentration $C_A = 4\cdot10^{-2}\ \text{mol.L}^{-1}$. On suppose que l'acide chlorhydrique réagit seulement avec la triméthylamine.
 
-      **Les deux points remarquables.** La courbe représentant la variation du pH du mélange réactionnel en fonction du volume $V_A$ de la solution acide $S_A$ ajoutée présente deux points remarquables : le point $Q$ de coordonnées ($V_A = 10\ \text{mL}$, $\text{pH} = 9{,}9$) ; le point d'équivalence $E$ de coordonnées ($V_{AE} = 20\ \text{mL}$, $\text{pH}_E = 5{,}8$). *Aucune courbe n'est imprimée pour cette partie : les deux points remarquables sont donnés dans le texte, et c'est tout ce dont l'exercice a besoin.*
+      La courbe représentant la variation du pH du mélange réactionnel en fonction du volume $V_A$ de la solution acide $S_A$ ajoutée présente deux points remarquables :
+      - le point $Q$ de coordonnées ($V_A = 10\ \text{mL}$, $\text{pH} = 9{,}9$) ;
+      - le point d'équivalence $E$ de coordonnées ($V_{AE} = 20\ \text{mL}$, $\text{pH}_E = 5{,}8$).
     questions:
       - id: q1
         stem: |-
-          **(0,5 pt)** Définir une base selon Brønsted.
+          **(0,5 pt)** Définir une base selon Bronsted.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une définition de cours, payée $0{,}5$ pt : le geste est de restituer la phrase exacte du chapitre 2, sans l'approximer et sans y ajouter d'exemple qui ne serait pas demandé.
 
@@ -1549,7 +1609,7 @@ entries:
 
           **Le piège de la question.** Le sens du facteur $10$. On a **dilué** pour obtenir $S_B$, donc $S_B$ est la **moins** concentrée des deux : $C_0$ doit être **plus grande** que $C_B$, d'où la multiplication. Écrire $C_0 = C_B/10 = 4\cdot10^{-3}\ \text{mol.L}^{-1}$ est l'erreur classique — et ici elle ne se voit même pas dans la conclusion, puisque $4\cdot10^{-3}$ dépasse encore le seuil de sept ordres de grandeur. Le raisonnement serait faux, la conclusion resterait juste : c'est exactement le genre de question où l'on perd le point sans s'en apercevoir. Vérifie le sens par la phrase, pas par le résultat.
 
-          **Une honnêteté sur ce sujet, à lire et à ne pas rendre.** L'écart est de **neuf** ordres de grandeur. Une urine à $0{,}4\ \text{mol.L}^{-1}$ de triméthylamine, comme un seuil diagnostique posé à $2{,}2\cdot10^{-10}\ \text{mol.L}^{-1}$, sont l'un et l'autre hors de toute réalité physiologique : la comparaison demandée est vraie de façon triviale, quel que soit le sens dans lequel on applique la dilution. C'est le choix du sujet officiel, transcrit tel quel. Réponds à la question telle qu'elle est posée — mais ne prends pas cet exercice pour un modèle de dosage biologique réaliste.
+          **Une honnêteté sur ce sujet, à lire et à ne pas rendre.** L'écart est de **neuf** ordres de grandeur. Une urine à $0{,}4\ \text{mol.L}^{-1}$ de triméthylamine, comme un seuil diagnostique posé à $2{,}2\cdot10^{-10}\ \text{mol.L}^{-1}$, sont l'un et l'autre hors de toute réalité physiologique : la comparaison demandée est vraie de façon triviale, quel que soit le sens dans lequel on applique la dilution. C'est le choix du sujet officiel. Réponds à la question telle qu'elle est posée — mais ne prends pas cet exercice pour un modèle de dosage biologique réaliste.
       - id: q5
         stem: |-
           **(0,5 pt)** Justifier la nature acide $(\text{pH}_E < 7)$ du mélange réactionnel à l'équivalence.
@@ -1645,7 +1705,7 @@ entries:
 
   # ── bk-2024-n-x1 — 2024 N, Exercice 1 (Partie 2) : dosage pH-metrique vitamine C ──
   - id: bk-2024-n-x1
-    title: "Dosage pH-métrique de la vitamine C : lecture de la courbe dérivée et pKA"
+    title: "Dosage d'une solution aqueuse de la vitamine C"
     source:
       year: 2024
       session: normale
@@ -1674,13 +1734,23 @@ entries:
         question 5-1, « eq » à la question 5-2 — un artefact d'impression
         confirmé sur l'image, pas une erreur de transcription.
     intro: |-
-      **Dosage pH-métrique d'une solution aqueuse de vitamine C (examen national, session normale 2024).**
+      **Partie 2 : Dosage d'une solution aqueuse de la vitamine C**
 
-      Un comprimé de vitamine C contient $250\ \text{mg}$ d'acide ascorbique. Laissé plusieurs jours à l'air libre, il a partiellement réagi avec le dioxygène de l'air ; on veut déterminer la masse d'acide ascorbique restante par titrage pH-métrique. Toutes les mesures sont faites à $25\,^\circ\text{C}$ ($K_e = 10^{-14}$). L'acide ascorbique $\text{C}_6\text{H}_8\text{O}_6$ est noté $AH$, le couple associé $AH_{(aq)}/A^-_{(aq)}$, et $M(AH) = 176\ \text{g/mol}$.
+      Un comprimé de vitamine C contient $250\ \text{mg}$ d'acide ascorbique. Ce comprimé a été laissé plusieurs jours à l'air libre. La vitamine C qu'il contient a réagi avec le dioxygène de l'air. On souhaite déterminer la masse d'acide ascorbique restant dans le comprimé à l'aide d'un titrage pH-métrique.
 
-      On dissout le comprimé écrasé dans l'eau : solution $S_A$ de concentration $C_A$, de volume $V_{SA} = 50{,}0\ \text{mL}$. On prélève $V_A = 15{,}0\ \text{mL}$ de $S_A$, dosé par une solution d'hydroxyde de sodium $\left(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}\right)$ de concentration $C_B = 1{,}50\times10^{-2}\ \text{mol/L}$.
+      **Données :**
+      - Toutes les mesures sont effectuées à $25\,^\circ\text{C}$ ;
+      - Produit ionique de l'eau : $K_e = 10^{-14}$ ;
+      - L'acide ascorbique $\text{C}_6\text{H}_8\text{O}_6$ est noté $AH$ et le couple acide/base associé est $AH_{(aq)}/A^-_{(aq)}$ ;
+      - Masse molaire : $M(AH) = 176\ \text{g.mol}^{-1}$.
 
-      **Figure 2 (courbe double).** La courbe $(C_1)$ donne $\text{pH} = f(V_B)$, la courbe $(C_2)$ donne $\dfrac{d\text{pH}}{dV_B} = f(V_B)$, superposées sur un même repère gradué en $V_B$ (mL, traits principaux tous les $5\ \text{mL}$) et en pH (traits principaux tous les $2$ unités). $(C_1)$ part de $\text{pH} \approx 2{,}85$ à $V_B = 0$, monte lentement (par exemple $\text{pH} \approx 3{,}76$ vers $V_B = 8{,}5\ \text{mL}$), puis saute quasiment à la verticale exactement sur le $5^e$ trait principal, $V_B = 25{,}0\ \text{mL}$ — exactement sur le trait — avant un palier final vers $\text{pH} \approx 11{,}45$. $(C_2)$ reste quasi nulle presque partout et présente un pic étroit et positif, centré sur ce même trait $V_B = 25{,}0\ \text{mL}$.
+      On écrase le comprimé laissé à l'air libre et on le dissout dans l'eau, ainsi on obtient une solution aqueuse $S_A$ d'acide ascorbique $AH$ de concentration molaire $C_A$ et de volume $V_{SA} = 50{,}0\ \text{mL}$.
+
+      On prend le volume $V_A = 15{,}0\ \text{mL}$ de $S_A$ auquel on ajoute progressivement un volume $V_B$ d'une solution aqueuse $S_B$ d'hydroxyde de sodium $\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}$ de concentration $C_B = 1{,}50 \cdot 10^{-2}\ \text{mol.L}^{-1}$.
+
+      Seule la réaction acido-basique entre l'acide ascorbique $AH$ et l'hydroxyde de sodium sera prise en compte. La courbe $(C_1)$ de la figure 2 représente les variations de $pH$ du mélange réactionnel en fonction de $V_B$ et la courbe $(C_2)$ représente les variations de $\dfrac{dpH}{dV_B}$ en fonction de $V_B$.
+
+      [[figure:2024-n-x1-figure-2]]
     questions:
       - id: q1
         stem: |-
@@ -1713,7 +1783,7 @@ entries:
           - math: 'n(AH)_{\text{total}} = C_A \times V_{SA} = 2{,}5\times10^{-2} \times 0{,}0500 = 1{,}25\times10^{-3}\ \text{mol}'
             note: "On applique CA a tout le volume VSA, pas seulement au volume titre VA."
           - math: 'm = n(AH)_{\text{total}} \times M = 1{,}25\times10^{-3} \times 176 \approx 0{,}22\ \text{g}'
-            note: "Sur les 250 mg initiaux : une bonne partie de la vitamine C a été oxydée par le dioxygène de l'air."
+            note: "Sur les 250 mg initiaux, il manque environ 30 mg, soit 12 % : cette part de la vitamine C a été oxydée par le dioxygène de l'air."
       - id: q5
         stem: |-
           **(0,5 pt)** À partir de l'expression de la constante d'acidité $K_A$ du couple $AH_{(aq)}/A^-_{(aq)}$, établir l'expression de son $pK_A$ en fonction du $pH$ du mélange réactionnel et des concentrations molaires $[AH_{(aq)}]_{\text{éq}}$ et $[A^-_{(aq)}]_{\text{éq}}$ à l'équilibre.
@@ -1723,7 +1793,7 @@ entries:
           - math: 'K_A = \dfrac{[A^-_{(aq)}]_{\text{éq}}\,[\text{H}_3\text{O}^+]_{eq}}{[AH_{(aq)}]_{\text{éq}}}'
             note: "Définition de la constante d'acidité (chapitre 5)."
           - math: 'pK_A = \text{pH} + \log\left(\dfrac{[AH_{(aq)}]_{\text{éq}}}{[A^-_{(aq)}]_{\text{éq}}}\right)'
-            note: "Reecriture de log([A-]/[AH]) = pH - pKA (chapitre 6), dans l'autre sens."
+            note: "Réécriture de log([A-]/[AH]) = pH - pKA (chapitre 6), dans l'autre sens."
       - id: q6
         stem: |-
           **(0,75 pt)** Pour un volume $V_B$ versé de $S_B$ tel que $0 < V_B < V_{BE}$, montrer, en s'aidant du tableau d'avancement de la réaction de dosage, que : $\dfrac{[AH_{(aq)}]_{\text{eq}}}{[A^-_{(aq)}]_{\text{eq}}} = \dfrac{V_{BE}}{V_B} - 1$.
@@ -1743,7 +1813,7 @@ entries:
           - math: '\dfrac{V_{BE}}{V_B} - 1 = \dfrac{25{,}0}{8{,}5} - 1 \approx 1{,}94'
             note: "Application numérique de la relation 5-2, avec VBE = 25,0 mL (question 2)."
           - math: 'pK_A = \text{pH} + \log(1{,}94) = 3{,}76 + 0{,}29 \approx 4{,}05'
-            note: "pH lu sur la courbe (C1) a VB = 8,5 mL, environ 3,76 (figure 2) ; valeur coherente avec la lecture directe a la demi-equivalence VBE/2 = 12,5 mL."
+            note: "pH lu sur la courbe (C1) à VB = 8,5 mL, environ 3,76 (figure 2) ; valeur cohérente avec la lecture directe à la demi-équivalence VBE/2 = 12,5 mL."
       - id: q8
         stem: |-
           **(0,5 pt)** Déterminer la valeur de la constante d'équilibre $K$ associée à l'équation de la réaction de dosage.
@@ -1751,7 +1821,7 @@ entries:
           Exactement le calcul du chapitre 10 : la réaction de dosage combine le couple $AH/A^-$ ($pK_A = 4{,}05$) et le couple $\text{H}_2\text{O}/\text{HO}^-$, dont on retient par convention $pK_{A2} = pK_e = 14$.
         steps:
           - math: 'K = \dfrac{K_A}{K_e} = 10^{\,pK_e - pK_A} = 10^{\,14 - 4{,}05} = 10^{9{,}95} \approx 8{,}9\times10^{9}'
-            note: "Même construction qu'au chapitre 10 : K est énorme, ce qui confirme a posteriori la fleche simple de la question 1."
+            note: "Même construction qu'au chapitre 10 : K est énorme, ce qui confirme a posteriori la flèche simple de la question 1."
 
   # ── bk-2024-r-x1b — 2024 R, Exercice 1 (Partie 2) : base faible, diagramme de distribution et dosage ──
   # SCOPE NOTE (quatre points, signales et non tus) :
@@ -1807,7 +1877,7 @@ entries:
   # que la banque doit offrir (anti-memorisation, VISION). Recommandation :
   # garder les trois. Arbitrage owner.
   - id: bk-2024-r-x1b
-    title: "Base faible : diagramme de distribution, pKA, prédominance et dosage"
+    title: "Étude d'une solution aqueuse d'une base"
     source:
       year: 2024
       session: rattrapage
@@ -1853,17 +1923,15 @@ entries:
         donne 11,86, l'écart de 0,02 étant l'approximation elle-même et non
         une incohérence du sujet.
     intro: |-
-      **Étude d'une solution aqueuse d'une base (examen national, session de rattrapage 2024 — Exercice 1, Partie 2, 4,75 points).**
+      **Partie 2 : Étude d'une solution aqueuse d'une base**
 
-      Dans cette partie de l'exercice on se propose d'étudier une solution aqueuse d'une amine $R\text{-}NH_2$ où $R$ est une chaîne carbonée. Cette amine a un caractère basique, elle se transforme en son acide conjugué $R\text{-}NH_3^{+}$.
+      *Dans cette partie de l'exercice on se propose d'étudier une solution aqueuse d'une amine $R\text{-}NH_2$ où $R$ est une chaîne carbonée. Cette amine a un caractère basique, elle se transforme en son acide conjugué $R\text{-}NH_3^{+}$.*
 
-      On prépare une solution aqueuse $S_B$ de cette amine de volume $V$ et de concentration $C_B = 9{,}0\cdot10^{-2}\ \text{mol.L}^{-1}$. La mesure de son pH donne $\text{pH} = 11{,}88$. Toutes les mesures sont effectuées à $25\,^\circ\text{C}$.
+      On prépare une solution aqueuse $S_B$ de cette amine de volume $V$ et de concentration $C_B = 9{,}0\cdot10^{-2}\ \text{mol.L}^{-1}$. La mesure de son pH donne $\text{pH} = 11{,}88$.
 
-      **Figure 1 — le diagramme de distribution.** Les courbes de la figure 1 représentent le diagramme de distribution de la forme acide et de la forme basique du couple $R\text{-}NH^{+}_{3(aq)}\,/\,R\text{-}NH_{2(aq)}$. Le **pourcentage %** est en ordonnée, le **pH** en abscisse. Le cadre est quadrillé (traits majeurs sombres, sous-quadrillage fin). En abscisse, traits majeurs tous les $2$ pH, chiffrés $2,\ 4,\ 6,\ 8,\ 10,\ 12,\ 14$ : le cadre commence à $\text{pH} = 0$ (l'axe des ordonnées) et s'arrête exactement au trait $14$, qui est son bord droit. En ordonnée, traits majeurs tous les $20\,\%$, chiffrés $0,\ 20,\ 40,\ 60,\ 80,\ 100$ : le trait $100\,\%$ est le bord supérieur du cadre.
+      On note que toutes les mesures sont effectuées à $25\,^\circ\text{C}$.
 
-      Deux courbes y sont tracées. Une courbe **en trait plein** vaut $100\,\%$ à gauche, reste au plafond jusque vers $\text{pH} \approx 8$, puis chute et rejoint $0\,\%$ vers $\text{pH} \approx 13$ ; une légende encadrée « **Forme acide** » lui est reliée par une flèche qui la touche vers $93\,\%$ (aux alentours de $\text{pH} \approx 9{,}6$). Une courbe **en pointillés**, symétrique de la première, part de $0\,\%$ vers $\text{pH} \approx 8{,}5$ et rejoint $100\,\%$ vers $\text{pH} \approx 13$ ; une légende encadrée « **Forme basique** » lui est reliée par une flèche qui la touche vers $22\,\%$ (aux alentours de $\text{pH} \approx 10{,}2$). **Les deux courbes se coupent au niveau $50\,\%$ exactement à $\text{pH} = 10{,}80$**.
-
-      **Le dosage (questions 2-1 à 2-4).** On a réalisé le dosage d'un volume $V_B = 10{,}0\ \text{mL}$ de la solution $S_B$ de concentration $C_B = 9{,}0\cdot10^{-2}\ \text{mol.L}^{-1}$, par une solution $S_A$ d'acide chlorhydrique $\left(\text{H}_3\text{O}^{+}_{(aq)} + \text{Cl}^{-}_{(aq)}\right)$ de concentration molaire $C_A = 4{,}5\cdot10^{-2}\ \text{mol.L}^{-1}$.
+      **1-Étude de la solution $S_B$ :**
     questions:
       - id: q1
         stem: |-
@@ -1877,7 +1945,7 @@ entries:
 
           $$\boxed{R\text{-}NH_{2(aq)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons R\text{-}NH^{+}_{3(aq)} + \text{HO}^-_{(aq)}}$$
 
-          **Pourquoi la double flèche, et pas une flèche simple.** L'énoncé annonce une base **faible** ; sa mise en solution est une transformation **limitée**, qui s'arrête sur un équilibre (chapitre 7). Tu peux le vérifier en deux lignes, avec les seuls chiffres de l'énoncé. Du pH on tire $[\text{H}_3\text{O}^+]$, puis $[\text{HO}^-]$ par le produit ionique de l'eau (chapitre 4) :
+          **Pourquoi la double flèche, et pas une flèche simple.** Une amine est une base **faible** ; sa mise en solution est une transformation **limitée**, qui s'arrête sur un équilibre (chapitre 7). Tu peux le vérifier en deux lignes, avec les seuls chiffres de l'énoncé. Du pH on tire $[\text{H}_3\text{O}^+]$, puis $[\text{HO}^-]$ par le produit ionique de l'eau (chapitre 4) :
 
           $$[\text{HO}^-]_{eq} = \frac{K_e}{[\text{H}_3\text{O}^+]_{eq}} = 10^{\,\text{pH}-14} = 10^{11{,}88-14} = 10^{-2{,}12} \approx 7{,}6\cdot10^{-3}\ \text{mol.L}^{-1}$$
 
@@ -1890,7 +1958,13 @@ entries:
           **Le piège de cette question.** Ne fais pas produire $\text{H}_3\text{O}^+$ à une base. C'est le réflexe de l'élève qui a trop travaillé les acides : il écrit $R\text{-}NH_2 + \text{H}_2\text{O} \rightleftharpoons R\text{-}NH_3^{+} + \text{H}_3\text{O}^+$, et l'équation n'est même plus équilibrée en atomes d'hydrogène. Une **base** arrache un proton à l'eau, et l'eau appauvrie d'un proton est $\text{HO}^-$ — jamais $\text{H}_3\text{O}^+$. Second piège, celui du chapitre 2 : l'eau est un **ampholyte**. Dans la réaction d'un acide avec l'eau, elle est base (couple $\text{H}_3\text{O}^+/\text{H}_2\text{O}$) ; ici elle est acide (couple $\text{H}_2\text{O}/\text{HO}^-$). Ce n'est pas la même moitié du même couple : c'est deux couples différents, et écrire le mauvais fait rater l'équation d'entrée.
       - id: q2
         stem: |-
-          **1-2-1- (0,5 pt)** En exploitant les courbes de la figure 1, vérifier en justifiant que la valeur du $pK_A$ du couple $R\text{-}NH^{+}_{3(aq)}/R\text{-}NH_{2(aq)}$ est $pK_A = 10{,}8$.
+          **1-2-** Les courbes de la figure 1 représentent le diagramme de distribution de la forme acide et de la forme basique du couple $R\text{-}NH^{+}_{3(aq)}\,/\,R\text{-}NH_{2(aq)}$.
+
+          [[figure:2024-r-x1b-figure-1]]
+
+          En exploitant les courbes de la figure 1 :
+
+          **1-2-1- (0,5 pt)** Vérifier en justifiant que la valeur du $pK_A$ du couple $R\text{-}NH^{+}_{3(aq)}/R\text{-}NH_{2(aq)}$ est $pK_A = 10{,}8$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Vérifier en justifiant » veut dire : ne te contente pas de lire un nombre, dis **pourquoi** cet endroit-là de la figure porte le $pK_A$. Le geste est donc en deux temps — d'abord établir quel point du diagramme de distribution vaut $pK_A$, ensuite seulement lire son abscisse.
 
@@ -1967,6 +2041,10 @@ entries:
           **Le piège de cette question.** Il est dans l'étape 1, et il coûte tout le reste. L'énoncé dit « le pourcentage de l'acide est **quatre fois** celui de la base » : cela ne veut pas dire $\%\,\text{acide} = 100$ et $\%\,\text{base} = 25$, ni $\%\,\text{acide} = 4 \times 50 = 200$. Un pourcentage de distribution ne dépasse jamais $100$, et les deux formes se partagent **exactement** la totalité du couple (chapitre 9) : la seule solution est $80/20$. Second piège, le signe du logarithme. L'acide est majoritaire, donc on est **en dessous** du $pK_A$ : le résultat doit être plus petit que $10{,}8$. Si tu trouves $11{,}4$, tu as ajouté $\log 4$ au lieu de le retrancher — le contrôle « qui domine ? » l'aurait détecté en une seconde. Troisième piège, arithmétique : $\log 4 = 0{,}60$, pas $0{,}4$ et pas $4$.
       - id: q5
         stem: |-
+          **2- Dosage de la solution aqueuse $S_B$**
+
+          On a réalisé le dosage d'un volume $V_B = 10{,}0\ \text{mL}$ de la solution $S_B$ de concentration $C_B = 9{,}0\cdot10^{-2}\ \text{mol.L}^{-1}$, par une solution $S_A$ d'acide chlorhydrique $\text{H}_3\text{O}^{+}_{(aq)} + \text{Cl}^{-}_{(aq)}$ de concentration molaire $C_A = 4{,}5\cdot10^{-2}\ \text{mol.L}^{-1}$.
+
           **2-1- (0,5 pt)** Écrire l'équation de la réaction du dosage.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Toujours la même construction (chapitre 2) : on identifie les deux couples réellement présents dans le bécher, on écrit leurs demi-équations en sens opposés, on additionne. Puis on choisit la flèche — et ce choix se justifie.
@@ -2037,7 +2115,7 @@ entries:
 
           $$\boxed{x_f \approx 7{,}2\cdot10^{-4}\ \text{mol}}$$
 
-          Le second terme est environ **quatre milliards de fois** plus petit que le premier : il ne déplace pas même le douzième chiffre significatif. Il doit pourtant figurer dans l'**expression**, car c'est lui qui empêche d'écrire $x_f = C_A V_A$ sans démonstration.
+          Le second terme est environ **quatre cents millions de fois** plus petit que le premier : il ne change rien au résultat. Il doit pourtant figurer dans l'**expression**, car c'est lui qui empêche d'écrire $x_f = C_A V_A$ sans démonstration.
 
           **Un recoupement qui referme le sujet sur lui-même.** Vérifions que le $\text{pH} = 10{,}2$ annoncé est cohérent. À cet état final il reste $C_B V_B - x_f = 9{,}0\cdot10^{-4} - 7{,}2\cdot10^{-4} = 1{,}8\cdot10^{-4}\ \text{mol}$ d'amine, face à $x_f = 7{,}2\cdot10^{-4}\ \text{mol}$ d'acide conjugué formé. Les deux partagent le même volume, donc le rapport des concentrations est le rapport des quantités :
 
@@ -2080,7 +2158,7 @@ entries:
 
   # ── bk-2025-n-x1 — 2025 N, Exercice 1 (Partie 1) : dosage hydrogenosulfite de sodium ──
   - id: bk-2025-n-x1
-    title: "Dosage acido-basique de l'hydrogénosulfite de sodium : vérifier une étiquette"
+    title: "Dosage d'une solution aqueuse d'hydrogénosulfite de sodium"
     source:
       year: 2025
       session: normale
@@ -2102,11 +2180,30 @@ entries:
         agent-vérificateur-adversarial, 2026-08-06). Aucune figure dans
         cette partie — énoncé intégralement textuel.
     intro: |-
-      **Dosage d'une solution aqueuse d'hydrogénosulfite de sodium (examen national, session normale 2025).**
+      **Les deux parties sont indépendantes**
 
-      L'hydrogénosulfite de sodium $\text{NaHSO}_3$ est utilisé pour le blanchiment de la pâte à papier. L'étiquette d'un flacon contenant une solution commerciale $S_0$ d'hydrogénosulfite de sodium $\left(\text{Na}^+_{(aq)} + \text{HSO}_3^-{}_{(aq)}\right)$ porte l'indication $500\ \text{g/L}$ ; la concentration molaire de $S_0$ est $C_0$. Toutes les mesures sont faites à $25\,^\circ\text{C}$ ($K_e = 10^{-14}$). Masse molaire $M(\text{NaHSO}_3) = 104\ \text{g/mol}$ ; couple $\text{HSO}_3^-{}_{(aq)}/\text{SO}_3^{2-}{}_{(aq)}$, $pK_A = 7{,}2$.
+      Dans cet exercice on se propose d'étudier :
+      - le dosage d'une solution acide ;
+      - le suivi cinétique d'une réaction d'estérification.
 
-      Pour vérifier l'indication de l'étiquette, on dilue $100$ fois $S_0$ pour obtenir une solution $S_A$ de concentration $C_A$, et on dose un volume $V_A = 20{,}0\ \text{mL}$ de $S_A$ par une solution d'hydroxyde de sodium $\left(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}\right)$ de concentration $C_B = 0{,}10\ \text{mol/L}$. Le volume versé à l'équivalence est $V_{BE} = 9{,}6\ \text{mL}$.
+      **Partie 1 : Dosage d'une solution aqueuse d'hydrogénosulfite de sodium**
+
+      L'hydrogénosulfite de sodium $\text{NaHSO}_3$ est utilisé pour le blanchiment de la pâte à papier. L'étiquette d'un flacon contenant une solution commerciale $(S_0)$ d'hydrogénosulfite de sodium $\text{Na}^+_{(aq)} + \text{HSO}^-_{3(aq)}$ porte l'indication : $500\ \text{g.L}^{-1}$. La concentration molaire de $(S_0)$ est $C_0$.
+
+      **Données :**
+      - Toutes les mesures sont effectuées à $25\,^\circ\text{C}$ ;
+      - Le produit ionique de l'eau : $K_e = 10^{-14}$ ;
+      - Masse molaire de l'hydrogénosulfite de sodium : $M(\text{NaHSO}_3) = 104\ \text{g.mol}^{-1}$ ;
+      - Le couple acide/base : $\text{HSO}^-_{3(aq)}/\text{SO}^{2-}_{3(aq)}$ ;
+      - $pK_A\left(\text{HSO}^-_{3(aq)}/\text{SO}^{2-}_{3(aq)}\right) = 7{,}2$.
+
+      Cette partie de l'exercice vise à vérifier par dosage acido-basique l'indication $500\ \text{g.L}^{-1}$ inscrite sur l'étiquette de la solution commerciale.
+
+      Pour vérifier cette indication, on procède comme suit :
+      - On dilue 100 fois la solution $(S_0)$ de concentration molaire $C_0$ et on obtient ainsi une solution $(S_A)$ de concentration molaire $C_A$ ;
+      - On prélève un volume $V_A = 20{,}0\ \text{mL}$ de $(S_A)$ que l'on dose avec une solution aqueuse $(S_B)$ d'hydroxyde de sodium $\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)}$ de concentration molaire $C_B = 0{,}10\ \text{mol.L}^{-1}$.
+
+      Le volume de la solution $(S_B)$ versé à l'équivalence est $V_{BE} = 9{,}6\ \text{mL}$.
     questions:
       - id: q1
         stem: |-
@@ -2125,7 +2222,7 @@ entries:
             note: "VBE = 9,6 mL (donnée), VA = 20,0 mL, CB = 0,10 mol/L."
       - id: q3
         stem: |-
-          **(0,25 pt)** Déduire que $C_0 = 4{,}80\ \text{mol/L}$.
+          **(0,25 pt)** Déduire que $C_0 = 4{,}80\ \text{mol.L}^{-1}$.
         reasoning: |-
           $S_A$ est $S_0$ diluée $100$ fois (chapitre 7) : sa concentration a été divisée par $100$, donc on multiplie par $100$ pour retrouver $C_0$.
         steps:
@@ -2146,7 +2243,7 @@ entries:
           Exactement le calcul du chapitre 10 : la réaction de dosage combine le couple $\text{HSO}_3^-/\text{SO}_3^{2-}$ ($pK_A = 7{,}2$) et le couple $\text{H}_2\text{O}/\text{HO}^-$, dont on retient par convention $pK_{A2} = pK_e = 14$.
         steps:
           - math: 'K = \dfrac{K_A}{K_e} = 10^{\,pK_e - pK_A} = 10^{\,14 - 7{,}2} = 10^{6{,}8} \approx 6{,}3\times10^{6}'
-            note: "Même construction qu'au chapitre 10 : K est énorme, ce qui justifie a posteriori la fleche simple de la question 1."
+            note: "Même construction qu'au chapitre 10 : K est énorme, ce qui justifie a posteriori la flèche simple de la question 1."
       - id: q6
         stem: |-
           **(0,75 pt)** En se basant sur le tableau d'avancement de la réaction de dosage à l'équivalence, trouver la concentration molaire $C_{eq}$ de la solution de sulfite de sodium $\left(2\text{Na}^+_{(aq)} + \text{SO}_3^{2-}{}_{(aq)}\right)$ obtenue à l'équivalence.
@@ -2154,9 +2251,9 @@ entries:
           À l'équivalence, la réaction (totale, chapitre 10) a converti tout le $\text{HSO}_3^-$ initialement présent en $\text{SO}_3^{2-}$ : la quantité de $\text{SO}_3^{2-}$ formée égale la quantité initiale d'acide, $n(\text{SO}_3^{2-}) = C_A V_A$. Mais ce sulfite se retrouve maintenant dilué dans le volume total du mélange, $V_A + V_{BE}$ — pas dans $V_A$ seul.
         steps:
           - math: 'n(\text{SO}_3^{2-}) = C_A V_A = 4{,}8\times10^{-2} \times 20{,}0\times10^{-3} = 9{,}6\times10^{-4}\ \text{mol}'
-            note: "Réaction totale a l'équivalence : tout le HSO3- initial est devenu SO3(2-)."
+            note: "Réaction totale à l'équivalence : tout le HSO3- initial est devenu SO3(2-)."
           - math: 'C_{eq} = \dfrac{n(\text{SO}_3^{2-})}{V_A + V_{BE}} = \dfrac{9{,}6\times10^{-4}}{20{,}0\times10^{-3} + 9{,}6\times10^{-3}} \approx 3{,}2\times10^{-2}\ \text{mol/L}'
-            note: "Le volume total a l'équivalence est VA + VBE, pas VA seul : c'est une dilution."
+            note: "Le volume total à l'équivalence est VA + VBE, pas VA seul : c'est une dilution."
 
   # ── bk-2025-r-x1 — 2025 R, Exercice 1 (§1) : solution aqueuse d'acide ethanoique ──
   # Ses deux autres sous-parties, independantes, vivent ailleurs : le §2
@@ -2225,7 +2322,7 @@ entries:
   #     banque doit offrir (anti-memorisation, VISION).
   # Recommandation : garder les trois. Arbitrage owner.
   - id: bk-2025-r-x1
-    title: "Solution aqueuse d'acide éthanoïque : taux d'avancement, pKA par calcul et par diagramme de distribution, effet de la dilution"
+    title: "Étude d'une solution aqueuse d'acide éthanoïque"
     source:
       year: 2025
       session: rattrapage
@@ -2274,29 +2371,14 @@ entries:
         valeur du sujet, confirmée. FLAG DE JUMELAGE avec bk-2021-r-x1 et
         bk-2024-r-x1b : voir le commentaire en tête de cette entrée.
     intro: |-
-      **Étude d'une solution aqueuse d'acide éthanoïque (examen national, session de rattrapage 2025 — Exercice 1, §1, 2,75 points).**
+      Dans cet exercice on se propose d'étudier une :
+      - solution aqueuse d'acide éthanoïque ;
+      - réaction d'estérification ;
+      - hydrolyse basique d'un ester.
 
-      Dans cet exercice on se propose d'étudier une solution aqueuse d'acide éthanoïque ; une réaction d'estérification ; une hydrolyse basique d'un ester. *Les deux autres sous-parties de cet exercice de 7 points vivent ailleurs : le §2 (estérification, dosage de l'acide restant, rendement) sous la notion « Estérification et hydrolyse » ; le §3 (cinétique de la saponification) sous la notion « Suivi temporel d'une transformation — vitesse de réaction ».*
+      **1- Étude d'une solution aqueuse d'acide éthanoïque**
 
       On prépare une solution aqueuse $S_A$ d'acide éthanoïque $CH_3COOH$ de volume $V$ et de concentration molaire $C_A = 4{,}2\cdot10^{-3}\ \text{mol.L}^{-1}$. Son pH vaut $\text{pH} = 3{,}6$.
-
-      Les courbes de la figure 1 représentent le diagramme de distribution des espèces acide et base conjuguée du couple $CH_3COOH_{(aq)}/CH_3COO^-_{(aq)}$.
-
-      On dilue la solution $S_A$ pour obtenir une solution $S_{A1}$ de concentration $C_{A1}$ et de $pH_1 = 4{,}2$. On définit la proportion de l'espèce basique $CH_3COO^-$ dans une solution par :
-
-      $$\alpha(CH_3COO^-) = \frac{\left[CH_3COO^-_{(aq)}\right]_{éq}}{\left[CH_3COOH_{(aq)}\right]_{éq} + \left[CH_3COO^-_{(aq)}\right]_{éq}} \times 100$$
-
-      **Figure 1 (courbes).** Repère « % » en ordonnée, « pH » en abscisse, sur quadrillage fin (sous-maille 10×10 : petit carreau $=0{,}1$ unité de pH $\times$ $2\ \%$). **Abscisse** : l'origine du repère est $pH = 0$ ; traits principaux tous les $1$ unité de pH, seuls $1$ et $2$ chiffrés ; le cadre s'étend jusqu'à $pH \simeq 10$ (10 traits principaux). **Ordonnée** : traits principaux tous les $20\ \%$, chiffrés $20$ et $40$ (plus le $0$ à l'origine) ; le haut du cadre est exactement $100\ \%$ (5 traits principaux).
-
-      Deux courbes sigmoïdes en sens opposés, et **l'étiquetage est celui-ci** (chaque tête de flèche se pose sur le tracé qu'elle désigne) :
-      - la **courbe 1** — flèche « Courbe 1 » venant de la **droite** et pointant vers la gauche, sa pointe se posant sur le tracé situé **à droite** du point de croisement — est la courbe **décroissante** : elle part du haut du cadre ($100\ \%$) aux faibles pH et tend vers $0$ aux pH élevés. C'est l'espèce **acide** $CH_3COOH$ (ce que la question 1-4-2 demande de justifier) ;
-      - la **courbe 2** — flèche « Courbe 2 » venant de la **gauche**, pointe posée sur le tracé situé **à gauche** du croisement — est la courbe **croissante** : elle part de $0$ aux faibles pH et sature à $100\ \%$ aux pH élevés. C'est la base conjuguée $CH_3COO^-$.
-
-      Lectures :
-      - les deux courbes se croisent à **$50\ \%$** pour **$pH = 4{,}8$** (croisement mesuré à $pH = 4{,}76 \pm 0{,}05$) — valeur qui coïncide avec le $pK_A$ recalculé depuis $pH = 3{,}6$ et $C_A = 4{,}2\cdot10^{-3}$ ;
-      - **à $pH_1 = 4{,}2$, la courbe croissante (base) passe exactement par le trait chiffré $20\ \%$** : $\alpha(CH_3COO^-) = 20\ \%$.
-
-      Légende : « Figure 1 ».
     questions:
       - id: q1
         stem: |-
@@ -2313,7 +2395,7 @@ entries:
         stem: |-
           **1-2. (0,5 pt)** Exprimer $\tau$, le taux d'avancement final de cette réaction, en fonction de $C_A$ et $pH$. Calculer sa valeur.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** $\tau = x_f/x_{max}$, le taux d'avancement final, est une définition **générale** construite nommément au chapitre 3 de la notion **État d'équilibre d'un système chimique** ; on la réutilise ici exactement comme au chapitre 7 de cette leçon-ci, sur le cas particulier d'un acide qui réagit avec l'eau. Chaque molécule $CH_3COOH$ qui a réagi (question 1-1) produit exactement un ion $H_3O^+$, donc l'avancement final se lit sur $[H_3O^+]_{eq}$ ; une conversion **totale** de l'acide introduit aurait donné $[H_3O^+]_{max} = C_A$. Le rapport des deux, une fois le volume $V$ simplifié (chapitre 7), donne :
+          **Ce qu'on cherche et pourquoi ce geste.** $\tau = x_f/x_{max}$, le taux d'avancement final, est une définition **générale** construite nommément au chapitre 3 de la notion **État d'équilibre d'un système chimique** ; on la réutilise ici exactement comme au chapitre 7 de cette leçon, sur le cas particulier d'un acide qui réagit avec l'eau. Chaque molécule $CH_3COOH$ qui a réagi (question 1-1) produit exactement un ion $H_3O^+$, donc l'avancement final se lit sur $[H_3O^+]_{eq}$ ; une conversion **totale** de l'acide introduit aurait donné $[H_3O^+]_{max} = C_A$. Le rapport des deux, une fois le volume $V$ simplifié (chapitre 7), donne :
 
           $$\tau = \frac{x_f}{x_{max}} = \frac{[H_3O^+]_{eq}}{C_A}$$
 
@@ -2353,7 +2435,11 @@ entries:
           **Le piège nommé de cette question.** Ne calcule pas $K_A$ avec la concentration **apportée** $C_A$ au dénominateur : c'est $[CH_3COOH]_{eq}$, la concentration **restante** une fois la réaction établie, qu'il faut y placer — ici la différence est faible ($3{,}95\times10^{-3}$ contre $4{,}2\times10^{-3}\ \text{mol.L}^{-1}$) mais elle n'est pas nulle, et l'énoncé demande la valeur exacte, pas une approximation grossière.
       - id: q4
         stem: |-
-          **1-4-1. (0,5 pt)** à partir du graphe, déterminer, à nouveau, la valeur du $pK_A$.
+          **1-4-** Les courbes de la figure 1 représentent le diagramme de distribution des espèces acide et base conjuguée du couple $CH_3COOH_{(aq)}/CH_3COO^-_{(aq)}$.
+
+          [[figure:2025-r-x1-figure-1]]
+
+          **1-4-1. (0,5 pt)** À partir du graphe, déterminer, à nouveau, la valeur du $pK_A$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Sur un diagramme de distribution, le $pK_A$ du couple est le pH où les deux courbes se **croisent** — le point où chaque forme vaut exactement $50\,\%$ (chapitre 9) : $\%A^- = 100/(1+10^{pK_A-\text{pH}})$ vaut $50$ précisément quand l'exposant $pK_A - \text{pH}$ est nul, c'est-à-dire quand $\text{pH} = pK_A$.
 
@@ -2374,14 +2460,20 @@ entries:
 
           Aux pH **faibles** ($\text{pH} \ll pK_A$), l'exposant $\text{pH}-pK_A$ est très négatif, $10^{(\cdot)} \to 0$, donc $\%AH \to 100$. Aux pH **élevés** ($\text{pH} \gg pK_A$), l'exposant est très positif, $10^{(\cdot)} \to \infty$, donc $\%AH \to 0$ : la courbe de la forme **acide** est nécessairement **décroissante**, de $100\,\%$ vers $0\,\%$.
 
-          Or c'est exactement l'allure de la courbe 1, décrite dans la figure 1 : elle part du haut du cadre ($100\,\%$) aux faibles pH et tend vers $0$ aux pH élevés.
+          Or c'est exactement l'allure de la courbe 1, sur la figure 1 : elle part du haut du cadre ($100\,\%$) aux faibles pH et tend vers $0$ aux pH élevés.
 
           $$\boxed{\text{La courbe 1 est décroissante\,: c’est donc l’espèce acide } CH_3COOH}$$
 
-          **Le piège nommé de cette question.** Cette question n'est pas décorative : les flèches d'étiquetage « Courbe 1 » / « Courbe 2 » sont, sur le sujet, faciles à confondre — c'est précisément pour cette raison que la question demande de **justifier**, et pas seulement de nommer : le critère qui tranche est l'**allure** de la courbe (décroissante = acide, chapitre 9), jamais l'étiquette imprimée à côté, qui peut être trompeuse à la lecture rapide d'un scan.
+          **Le piège nommé de cette question.** Cette question n'est pas décorative : les flèches d'étiquetage « Courbe 1 » / « Courbe 2 » sont, sur le sujet, faciles à confondre — c'est précisément pour cette raison que la question demande de **justifier**, et pas seulement de nommer : le critère qui tranche est l'**allure** de la courbe (décroissante = acide, chapitre 9), jamais l'étiquette imprimée à côté, qu'on peut mal lire en allant vite.
       - id: q6
         stem: |-
-          **1-4-3. (0,5 pt)** On dilue la solution $S_A$ pour obtenir une solution $S_{A1}$ de concentration $C_{A1}$ et de $pH_1 = 4{,}2$. En se basant sur les courbes de la figure 1, trouver la nouvelle valeur $\tau_1$ du taux d'avancement final de la réaction de l'acide éthanoïque avec l'eau. Que peut-on conclure à propos de l'effet de la dilution sur le taux d'avancement final ?
+          **1-4-3. (0,5 pt)** On dilue la solution $S_A$ pour obtenir une solution $S_{A1}$ de concentration $C_{A1}$ et de $pH_1 = 4{,}2$.
+
+          On définit la proportion de l'espèce basique $CH_3COO^-$ dans une solution par :
+
+          $$\alpha(CH_3COO^-) = \frac{\left[CH_3COO^-_{(aq)}\right]_{éq}}{\left[CH_3COOH_{(aq)}\right]_{éq} + \left[CH_3COO^-_{(aq)}\right]_{éq}} \times 100$$
+
+          En se basant sur les courbes de la figure 1, trouver la nouvelle valeur $\tau_1$ du taux d'avancement final de la réaction de l'acide éthanoïque avec l'eau. Que peut-on conclure à propos de l'effet de la dilution sur le taux d'avancement final ?
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le pourcentage $\alpha(CH_3COO^-)$ défini par l'énoncé a exactement la forme du pourcentage $\%A^-$ construit au chapitre 9 de cette leçon : $\alpha(CH_3COO^-) = [CH_3COO^-]_{eq}/([CH_3COOH]_{eq}+[CH_3COO^-]_{eq}) \times 100$. Et le dénominateur de $\alpha$ n'est autre que la concentration totale du couple, conservée par bilan de matière : $[CH_3COOH]_{eq}+[CH_3COO^-]_{eq} = C_{A1}$, la concentration analytique de $S_{A1}$ (rien ne se perd, tout ce qui a été dissous reste sous l'une ou l'autre forme). Or c'est exactement le dénominateur de $\tau_1 = x_f/x_{max}$, une fois le volume simplifié (même geste qu'à la question 1-2) : $\tau_1 = [CH_3COO^-]_{eq}/C_{A1}$. Les deux rapports sont donc identiques :
 
@@ -2393,7 +2485,7 @@ entries:
 
           **La conclusion sur l'effet de la dilution.** $\tau$ est passé de $0{,}060$ (question 1-2, solution $S_A$ non diluée) à $\tau_1 = 0{,}20$ (solution diluée $S_{A1}$) : **la dilution fait augmenter le taux d'avancement final**. Pourquoi, mécaniquement : reprends $K_A = C\,\tau^2/(1-\tau)$ (relation déjà établie à partir des chapitre 5 et 6 de cette leçon, pas un outil neuf). $K_A$ est fixé — c'est le même couple dans les deux béchers — donc si $C$ diminue, le facteur $\tau^2/(1-\tau)$ doit **augmenter** d'autant pour que le produit reste constant, et cette quantité croît avec $\tau$ : diluer force $\tau$ à monter. C'est le cas particulier, pour un acide, de la **loi de dilution** établie nommément au chapitre 7 de la notion **État d'équilibre d'un système chimique** : diluer un système dont le sens direct augmente le nombre d'espèces dissoutes (ici, une molécule $CH_3COOH$ donne deux entités, $CH_3COO^-$ et $H_3O^+$, contre une seule au départ — l'eau, solvant, n'est pas comptée) fait toujours **augmenter** $\tau$.
 
-          **Le piège nommé de cette question.** Ne confonds pas la **force** de l'acide (son $K_A$, son $pK_A$ — une propriété du couple, indépendante de la concentration, chapitre 7) et son **taux d'avancement final** $\tau$ (une propriété de la **solution**, qui dépend à la fois du couple et de la concentration). $pK_A$ reste $4{,}80$ dans les deux béchers ; $\tau$, lui, quadruple presque. On ne peut jamais comparer la force de deux acides par leur seul $\tau$, sauf à concentration égale.
+          **Le piège nommé de cette question.** Ne confonds pas la **force** de l'acide (son $K_A$, son $pK_A$ — une propriété du couple, indépendante de la concentration, chapitre 7) et son **taux d'avancement final** $\tau$ (une propriété de la **solution**, qui dépend à la fois du couple et de la concentration). $pK_A$ reste $4{,}80$ dans les deux béchers ; $\tau$, lui, est multiplié par plus de $3$. On ne peut jamais comparer la force de deux acides par leur seul $\tau$, sauf à concentration égale.
 
   # ── bk-2017-n-x1b — 2017 N, Exercice I (Partie II, §1) : l'acide butanoïque et l'eau ──
   #
@@ -2408,7 +2500,7 @@ entries:
   # content/pc/esterification-hydrolyse/bank.yaml — même convention que
   # bk-2015-n-x1/x1b/x1c (voir la notion État d'équilibre, K-7 bis).
   - id: bk-2017-n-x1b
-    title: "L'acide butanoïque dans l'eau : taux d'avancement final (question tronquée dans le sujet officiel), quotient de réaction à l'équilibre et pKA"
+    title: "Réaction de l'acide butanoïque avec l'eau"
     source:
       year: 2017
       session: normale
@@ -2459,13 +2551,15 @@ entries:
         de `bk-2017-n-x3` (Exercice III Partie II, $F_p$ en litige) n'est
         mobilisée ici.
     intro: |-
-      **Réactions de l'acide butanoïque avec l'eau (examen national, session normale 2017, Exercice I — Partie II, §1, 2,00 points sur les 7,00 de l'exercice).**
+      **Partie II : Réactions de l'acide butanoïque**
 
-      *La Partie I de cet exercice — la pile aluminium-cuivre — vit sous la notion « Piles ». Le §2 de cette même Partie II — estérification de l'acide butanoïque contre anhydride butanoïque sur l'éthanol — vit sous la notion « Estérification et hydrolyse ».*
+      L'acide butanoïque $\text{C}_3\text{H}_7\text{COOH}$ est utilisé pour préparer des produits cosmétiques et des arômes alimentaires…
 
-      L'acide butanoïque $\text{C}_3\text{H}_7\text{COOH}$ est utilisé pour préparer des produits cosmétiques et des arômes alimentaires. On se propose dans cette partie d'étudier la réaction entre l'acide butanoïque et l'eau et de comparer les actions de cet acide et de l'anhydride butanoïque sur l'éthanol $\text{C}_2\text{H}_5\text{OH}$.
+      On se propose dans cette partie, d'étudier la réaction entre l'acide butanoïque et l'eau et de comparer les actions de cet acide et de l'anhydride butanoïque sur l'éthanol $\text{C}_2\text{H}_5\text{OH}$.
 
-      On prépare, dans un laboratoire de chimie, une solution aqueuse d'acide butanoïque de volume $V$ et de concentration molaire $C = 1{,}0\times10^{-2}\ \text{mol.L}^{-1}$. Le pH de cette solution est $\text{pH} = 3{,}41$.
+      **1-Réaction de l'acide butanoïque avec l'eau :**
+
+      On prépare dans un laboratoire de chimie, une solution aqueuse d'acide butanoïque de volume $V$ et de concentration molaire $C = 1{,}0\cdot10^{-2}\ \text{mol.L}^{-1}$. Le pH de cette solution est : $\text{pH} = 3{,}41$.
 
       On modélise la transformation produite par l'équation chimique suivante :
 
@@ -2475,7 +2569,7 @@ entries:
         stem: |-
           **(0,75 pt)** Déterminer le taux d'avancement final de la réaction. En déduire.
         reasoning: |-
-          Le stem est transcrit tel qu'imprimé, y compris sa phrase finale : « En déduire. », sans objet — un défaut confirmé du sujet officiel (la ligne s'arrête là au même endroit sur le PDF natif, la ligne suivante est déjà la question 1.2). Ce que le raisonnement ci-dessous traite : le calcul du taux d'avancement final $\tau$, qui est la seule partie exploitable de la question ; et, par analogie avec la question 2.3 du §2 de cette même partie (« En déduire laquelle des deux réactions chimiques est totale »), la conclusion la plus naturelle que ce calcul permet — dire si la réaction est limitée ou totale.
+          La dernière phrase de la question, « En déduire. », est imprimée ainsi dans le sujet, sans dire quoi : la ligne s'arrête là. Voici donc ce qu'on traite : le calcul du taux d'avancement final $\tau$, qui est la seule partie exploitable de la question ; et, par analogie avec la question 2.3 du §2 de cette même partie (« En déduire laquelle des deux réactions chimiques est totale »), la conclusion la plus naturelle que ce calcul permet — dire si la réaction est limitée ou totale.
 
           Comme au chapitre 7 de cette leçon, $\tau = x_f/x_{max}$. Chaque molécule $\text{C}_3\text{H}_7\text{COOH}$ qui a réagi produit exactement un ion $\text{H}_3\text{O}^+$ (équation donnée), donc l'avancement final se lit sur $[\text{H}_3\text{O}^+]_{eq}$ ; une conversion totale de l'acide introduit aurait donné $[\text{H}_3\text{O}^+]_{max} = C$. Le volume $V$ se simplifie dans le rapport :
 
@@ -2542,7 +2636,7 @@ entries:
           - math: 'pK_A = -\log K_A = -\log(1{,}57\times10^{-5})'
             note: "Définition du pK_A (chapitre 5)."
           - math: '\boxed{pK_A \approx 4{,}80}'
-            note: "Coherent avec un acide faible, tau petit (question 1)."
+            note: "Cohérent avec un acide faible, tau petit (question 1)."
 
   # ── bk-2011-r-x1 — 2011 R, Exercice de Chimie (Partie I) : acide méthanoïque, eau puis dosage par la soude ──
   # PREMIER exercice VRAI du sujet 2011 R (voir le bloc HOMONYME D'IDENTIFIANT
@@ -2550,7 +2644,7 @@ entries:
   # Sa Partie II (pile Nickel-Zinc, indépendante) est transcrite à part sous
   # content/pc/piles/bank.yaml, entrée bk-2011-r-x1b.
   - id: bk-2011-r-x1
-    title: "Acide méthanoïque : réaction avec l'eau (taux d'avancement, pKA) puis dosage pH-métrique par la soude (équivalence, indicateur coloré)"
+    title: "Étude d'une solution d'acide méthanoïque"
     source:
       year: 2011
       session: rattrapage
@@ -2595,30 +2689,32 @@ entries:
         liquide pure, jamais « aqueuse ») — sans conséquence sur le calcul
         demandé.
     intro: |-
-      **Étude d'une solution d'acide méthanoïque, puis dosage par la soude (examen national, session de rattrapage 2011 — Exercice de Chimie, Partie I, 5,00 points sur les 7,00 de l'exercice complet).**
+      **Partie I : Étude d'une solution d'acide méthanoïque :**
 
-      *La Partie II de cet exercice — l'étude de la pile Nickel-Zinc — est indépendante et traitée à part, sous la notion « Piles » (entrée du sujet 2011). Rien de ce qui suit n'en dépend.*
+      L'acide méthanoïque est l'un des médicaments efficaces pour débarrasser les abeilles productrices de miel des parasites prédateurs.
 
-      L'acide méthanoïque est l'un des médicaments efficaces pour débarrasser les abeilles productrices de miel des parasites prédateurs. Le but de cette partie est l'étude de la réaction de l'acide méthanoïque avec l'eau, puis avec une solution d'hydroxyde de sodium.
+      Le but de cette partie est l'étude de la réaction de l'acide méthanoïque avec l'eau est avec une solution d'hydroxyde de sodium.
 
-      **Données** (toutes les mesures à $25\,^\circ\text{C}$) : produit ionique de l'eau $K_e = 10^{-14}$ ; zones de virage de trois indicateurs colorés :
+      **Données :**
+      - Toutes les mesures ont été faites à $25\,^\circ\text{C}$ ;
+      - Le produit ionique de l'eau : $K_e = 10^{-14}$ ;
+      - Le tableau suivant présente quelques indicateurs colorés et leurs zones de virage.
 
-      | Indicateur coloré | Hélianthine | Rouge de méthyle | Phénolphtaléine |
-      |---|---|---|---|
+      | L'indicateur coloré | Hélianthine | Rouge de méthyle | Phénolphtaléine |
+      |---|:---:|:---:|:---:|
       | Zone de virage | 3,1 – 4,4 | 4,2 – 6,2 | 8,2 – 10 |
 
-      **1 — Réaction de l'acide méthanoïque avec l'eau.** On considère une solution $(S_a)$ d'acide méthanoïque de volume $V$ et de concentration molaire $C_a = 10^{-2}\ \text{mol.L}^{-1}$. La mesure du pH de cette solution donne $\text{pH} = 2{,}9$. On modélise la réaction entre l'acide méthanoïque et l'eau par l'équation suivante :
+      **1- Réaction de l'acide méthanoïque avec l'eau :**
+
+      On considère une solution $(S_a)$ d'acide méthanoïque de volume $V$ et de concentration molaire $C_a = 10^{-2}\ \text{mol.L}^{-1}$. La mesure du pH de cette solution donne : $\text{pH} = 2{,}9$.
+
+      On modélise la réaction entre l'acide méthanoïque et l'eau par l'équation suivante :
 
       $$\text{HCOOH}_{(aq)} + \text{H}_2\text{O}_{(aq)} \rightleftharpoons \text{HCOO}^-_{(aq)} + \text{H}_3\text{O}^+_{(aq)}$$
-
-      *(L'eau est notée $\text{H}_2\text{O}_{(aq)}$ dans le sujet officiel, et non $\text{H}_2\text{O}_{(\ell)}$ — défaut du sujet officiel, reproduit tel quel ; l'eau est le solvant, une espèce liquide pure, jamais « aqueuse », mais cela ne change rien au calcul demandé.)*
-
-      **2 — Réaction de l'acide méthanoïque avec une solution d'hydroxyde de sodium.** Le dispositif de la figure ci-contre est utilisé pour titrer un volume $V_a = 20\ \text{mL}$ de la solution $(S_a)$ précédente par une solution $(S_b)$ d'hydroxyde de sodium de concentration molaire $C_b = 10^{-2}\ \text{mol.L}^{-1}$.
-
-      **Figure — le dispositif de dosage** *(le sujet ne lui donne pas de numéro).* De gauche à droite : une burette graduée **(1)**, montée verticalement sur une potence, terminée en pointe au-dessus du bécher ; une électrode de pH-mètre **(2)** plongée dans le bécher depuis le haut ; un agitateur magnétique **(3)**, bloc gris sous le bécher portant un petit barreau aimanté au fond ; le liquide contenu dans le bécher **(4)**, repéré sous la surface. Le pH-mètre, relié par un câble à l'électrode, affiche `3.74` (point décimal, alors que l'énoncé écrit « pH = 3,74 » avec une virgule).
+    note_maison: |-
+      **Une coquille du sujet.** L'eau y est notée $\text{H}_2\text{O}_{(aq)}$ ; c'est le solvant, à écrire $\text{H}_2\text{O}_{(\ell)}$ sur ta copie. Aucun calcul n'en dépend.
     questions:
       - id: q1-1
-        part: "1 — Réaction de l'acide méthanoïque avec l'eau"
         stem: |-
           **(0,5 pt)** **1-1-** Construire le tableau d'avancement de l'évolution du système.
         reasoning: |-
@@ -2657,7 +2753,7 @@ entries:
             note: "Le Ca au numérateur se simplifie une fois."
       - id: q1-4
         stem: |-
-          **(0,5 pt)** **1-4-** Déterminer la valeur de la constante $pK_A$ du couple $(\text{HCOOH}_{(aq)}/\text{HCOO}^-_{(aq)})$.
+          **(0,5 pt)** **1-4-** Déterminer la valeur de la constante $pK_a$ du couple $(\text{HCOOH}_{(aq)}/\text{HCOO}^-_{(aq)})$.
         reasoning: |-
           À l'équilibre, le quotient de réaction se fige exactement à la constante d'équilibre de la réaction (chapitre 5). Or l'équation de la question 1 EST la réaction de définition de $K_A$ pour ce couple (acide + eau $\rightleftharpoons$ base + $\text{H}_3\text{O}^+$) : $K_A = Q_{r,\text{éq}}$, sans calcul neuf, en reprenant l'expression de la question 1-3 et le $\tau$ de la question 1-2.
 
@@ -2672,10 +2768,15 @@ entries:
           - math: '\boxed{K_A \approx 1{,}81\times10^{-4}}'
             note: "Constante d'acidité du couple."
           - math: '\boxed{pK_A = -\log K_A \approx 3{,}74}'
-            note: "Valeur corrigée (le sujet transcrit portait environ 3,8) ; confirmée au point 2-2 par la lecture a la demi-equivalence."
+            note: "Valeur confirmée au point 2-2 par la lecture à la demi-équivalence."
       - id: q2-1
-        part: "2 — Dosage par une solution d'hydroxyde de sodium"
         stem: |-
+          **2- Réaction de l'acide méthanoïque avec une solution d'hydroxyde de sodium :**
+
+          Le dispositif de la figure ci-contre est utilisé pour titrer un volume $V_a = 20\ \text{mL}$ de la solution $(S_a)$ précédente par une solution $(S_b)$ d'hydroxyde de sodium de concentration molaire $C_b = 10^{-2}\ \text{mol.L}^{-1}$.
+
+          [[figure:2011-r-x1-figure]]
+
           **(1 pt)** **2-1-** Écrire les noms correspondants aux numéros (1), (2) et (3) des composants du dispositif, et le nom de la solution correspondante au numéro (4).
         reasoning: |-
           Un dosage pH-métrique (chapitre 10) mobilise toujours le même quatuor d'objets, et la figure les montre chacun à sa place fonctionnelle : la burette **(1)**, montée sur une potence et terminée en pointe au-dessus du bécher, contient et verse le réactif titrant, la solution $(S_b)$ d'hydroxyde de sodium ; l'électrode **(2)**, plongée dans le mélange, est la sonde du pH-mètre, qui mesure le pH au fil du versement ; l'agitateur magnétique **(3)**, sous le bécher, homogénéise le mélange à chaque ajout, pour que la mesure de pH soit représentative de tout le bécher et non d'une seule goutte ; enfin **(4)** désigne le liquide contenu dans le bécher lui-même — au tout début du dosage, c'est la solution titrée $(S_a)$ d'acide méthanoïque (puis, au fil du versement, le mélange réactionnel).
@@ -2683,31 +2784,38 @@ entries:
           **Conclusion.** (1) la burette — (2) l’électrode du pH-mètre — (3) l’agitateur magnétique — (4) la solution $(S_a)$ d’acide méthanoïque.
       - id: q2-2
         stem: |-
-          **(0,5 pt)** **2-2-** Le pH du mélange prend la valeur $\text{pH} = 3{,}74$, lorsque le volume de la solution $(S_b)$ versé est $V_b = 10\ \text{mL}$. À l'aide du tableau d'avancement, s'assurer, en calculant le taux d'avancement final, que cette réaction est totale.
+          **(0,5 pt)** **2-2-** Le pH du mélange prend la valeur $\text{pH} = 3{,}74$, lorsque le volume de la solution $(S_b)$ vérsé est $V_b = 10\ \text{mL}$. À l'aide du tableau d'avancement, s'assurer, en calculant le taux d'avancement final, que cette réaction est totale.
         reasoning: |-
-          Avant l'équivalence, verser $(S_b)$ transforme progressivement $\text{HCOOH}$ en $\text{HCOO}^-$ : le mélange est un couple acide/base en présence des deux formes, exactement la situation du chapitre 6 (diagramme de prédominance), qui donne $\log\!\left(\dfrac{[\text{HCOO}^-]}{[\text{HCOOH}]}\right) = \text{pH} - pK_A$. On connaît maintenant $pK_A \approx 3{,}74$ (question 1-4) et le $\text{pH} = 3{,}74$ mesuré : les deux sont ÉGAUX, donc l'écart est nul, donc le rapport vaut $1$ : les deux formes sont en quantités égales dans le bécher à cet instant.
+          L'énoncé demande le tableau d'avancement. On compare l'avancement réellement atteint, $x_f$, à l'avancement maximal, $x_{max}$.
 
-          Comme le carbone du méthanoate se conserve intégralement entre les deux formes, $n(\text{HCOO}^-) + n(\text{HCOOH restant}) = n_0(\text{acide}) = C_a V_a = 10^{-2}\times20\times10^{-3} = 2{,}0\times10^{-4}\ \text{mol}$ ; à égalité, chacune vaut donc $1{,}0\times10^{-4}\ \text{mol}$ — c'est l'avancement final, $x_f = n(\text{HCOO}^-) = 1{,}0\times10^{-4}\ \text{mol}$.
+          | | $\text{HCOOH}$ | $+\ \text{HO}^-$ | $\longrightarrow\ \text{HCOO}^-$ | $+\ \text{H}_2\text{O}$ |
+          |---|---|---|---|---|
+          | État initial | $C_aV_a$ | $C_bV_b$ | $0$ | en excès |
+          | État final | $C_aV_a - x_f$ | $C_bV_b - x_f$ | $x_f$ | en excès |
 
-          Avant l'équivalence, c'est la base versée qui limite l'avancement maximal possible : $x_{max} = n_0(\text{base versée}) = C_b V_b = 10^{-2}\times10\times10^{-3} = 1{,}0\times10^{-4}\ \text{mol}$.
+          **L'avancement maximal.** $C_aV_a = 2{,}0\times10^{-4}\ \text{mol}$ et $C_bV_b = 1{,}0\times10^{-4}\ \text{mol}$ : avant l'équivalence, c'est la base versée qui limite. Donc $x_{max} = C_bV_b = 1{,}0\times10^{-4}\ \text{mol}$.
 
-          $$\tau = \frac{x_f}{x_{max}} = \frac{1{,}0\times10^{-4}}{1{,}0\times10^{-4}} = 1{,}00$$
+          **L'avancement final.** Le pH dit combien d'ions $\text{HO}^-$ restent, dans le volume total $V_a + V_b = 30\ \text{mL}$ :
 
-          $$\boxed{\tau = 100\ \%\ \implies\ \text{la réaction est totale}}$$
+          $$n_f(\text{HO}^-) = 10^{\,\text{pH}-14}\,(V_a+V_b) = 10^{-10{,}26}\times30\times10^{-3} \approx 1{,}6\times10^{-12}\ \text{mol}$$
 
-          **Le contrôle, indépendant du calcul.** C'est cohérent avec le chapitre 10 : la réaction support d'un dosage doit être quasi totale ($K \gg 1$), et ici $K = K_A/K_e = 1{,}81\times10^{-4}/10^{-14} \approx 1{,}8\times10^{10}$ — un $K$ écrasant, qui impose $\tau \approx 1$ sans même refaire le calcul par les quantités de matière.
+          C'est minuscule devant $1{,}0\times10^{-4}\ \text{mol}$ : presque tous les ions $\text{HO}^-$ versés ont réagi. Donc $x_f = C_bV_b - n_f(\text{HO}^-) \approx 1{,}0\times10^{-4}\ \text{mol}$, et
+
+          $$\boxed{\tau = \frac{x_f}{x_{max}} \approx 1 = 100\ \%\ :\ \text{la réaction est totale}}$$
+
+          **Le contrôle.** La réaction d'un dosage doit être quasi totale. Ici $K = K_A/K_e = 1{,}81\times10^{-4}/10^{-14} \approx 1{,}8\times10^{10}$ : ce très grand $K$ dit la même chose.
         steps:
-          - math: '\text{pH} = pK_A + \log\!\left(\frac{n(\text{HCOO}^-)}{n(\text{HCOOH})}\right) \ \text{et}\ \text{pH} = pK_A \implies n(\text{HCOO}^-) = n(\text{HCOOH})'
-            note: "pH mesure = pKA trouve a la question 1-4 : les deux formes sont en quantités égales."
-          - math: 'n(\text{HCOO}^-) = \frac{C_a V_a}{2} = \frac{2{,}0\times10^{-4}}{2} = 1{,}0\times10^{-4}\ \text{mol} = x_f'
-            note: "Conservation du carbone du méthanoate entre HCOOH restant et HCOO- forme."
           - math: 'x_{max} = C_b V_b = 10^{-2}\times10\times10^{-3} = 1{,}0\times10^{-4}\ \text{mol}'
-            note: "Avant l'équivalence, la base versée limite l'avancement maximal possible."
-          - math: '\boxed{\tau = \frac{x_f}{x_{max}} = 1{,}00 = 100\ \%}'
+            note: "Avant l'équivalence, la base versée est le réactif limitant."
+          - math: 'n_f(\text{HO}^-) = 10^{\,3{,}74-14}\times30\times10^{-3} \approx 1{,}6\times10^{-12}\ \text{mol}'
+            note: "Quantité d'ions HO- restante, calculée avec le pH et le volume total du mélange."
+          - math: 'x_f = C_b V_b - n_f(\text{HO}^-) \approx 1{,}0\times10^{-4}\ \text{mol}'
+            note: "Dernière ligne du tableau d'avancement : ce qui a réagi est ce qui a été versé, moins ce qui reste."
+          - math: '\boxed{\tau = \frac{x_f}{x_{max}} \approx 1 = 100\ \%}'
             note: "Réaction totale."
       - id: q2-3
         stem: |-
-          **(0,5 pt)** **2-3-** Calculer le volume $V_{bE}$ qu'on doit verser pour atteindre l'équivalence.
+          **(0,5 pt)** **2-3-** Calculer le volume $V_{bE}$ qu'on doit verser pour atteindre l'équivalence ?
         reasoning: |-
           À l'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques ($1{:}1$ ici) : la quantité d'acide initialement présente égale la quantité de base versée — une égalité de quantités de matière, jamais une valeur de pH imposée (chapitre 10).
         steps:
@@ -2716,14 +2824,14 @@ entries:
           - math: 'V_{bE} = \frac{C_a\,V_a}{C_b} = \frac{10^{-2}\times20}{10^{-2}}'
             note: "Application numérique : Ca=Cb=1e-2 mol/L, Va=20 mL."
           - math: '\boxed{V_{bE} = 20\ \text{mL}}'
-            note: "Volume a l'équivalence."
+            note: "Volume à l'équivalence."
       - id: q2-4
         stem: |-
           **(0,5 pt)** **2-4-** Préciser en justifiant, parmi les indicateurs colorés indiqués dans le tableau précédent, celui le plus convenable à ce dosage.
         reasoning: |-
           Le critère du chapitre 12 : la zone de virage de l'indicateur doit **encadrer** le pH à l'équivalence, pour que le changement de couleur tombe dans le saut. Ici un acide FAIBLE est dosé par une base FORTE : le chapitre 10 l'établit noir sur blanc pour ce cas précis — à l'équivalence, il ne reste que la base conjuguée $\text{HCOO}^-$ en solution (tout l'acide a été consommé), qui réagit avec l'eau et rend le milieu **basique** — donc $\text{pH}_E > 7$, sans même avoir besoin d'en calculer la valeur précise.
 
-          On teste les trois zones du tableau contre cette seule contrainte $\text{pH}_E > 7$ : l'hélianthine ($3{,}1$–$4{,}4$) et le rouge de méthyle ($4{,}2$–$6{,}2$) sont entièrement en dessous de $7$, ils ne peuvent pas encadrer $\text{pH}_E$. Seule la phénolphtaléine ($8{,}2$–$10$) est au-dessus de $7$.
+          On teste les trois zones du tableau contre cette seule contrainte $\text{pH}_E > 7$ : l'hélianthine ($3{,}1$–$4{,}4$) et le rouge de méthyle ($4{,}2$–$6{,}2$) sont entièrement en dessous de $7$, ils ne peuvent pas encadrer $\text{pH}_E$. Seule la phénolphtaléine ($8{,}2$–$10$) est au-dessus de $7$ : sa zone tombe dans le saut, juste après l'équivalence.
 
           $$\boxed{\text{L’indicateur convenable est la phénolphtaléine.}}$$
 
@@ -2741,7 +2849,7 @@ entries:
   # de la question 1-5) honoré dans le reasoning, PAS de seconde entrée —
   # règle « barème réparti, jamais dupliqué » du sas (_incoming/README.md).
   - id: bk-2015-r-x1
-    title: "Dosage pH-métrique de l'acide éthanoïque par la soude : dispositif, réaction support, concentration à l'équivalence, prédominance et demi-équivalence"
+    title: "Réaction de l'acide éthanoïque avec l'hydroxyde de sodium"
     source:
       year: 2015
       session: rattrapage
@@ -2793,11 +2901,7 @@ entries:
         (question 1-5, le rapport des concentrations à l'équilibre) honoré
         dans le reasoning, pas dupliqué.
     intro: |-
-      **Dosage acide-base (examen national, session de rattrapage 2015 — Exercice 1, Première partie, 4,00 points sur les 07 de l'exercice complet).**
-
-      *La Deuxième partie de cet exercice — la synthèse de la phéromone (P) — est indépendante et traitée à part, sous la notion « Estérification et hydrolyse » (entrée du sujet 2015). Rien de ce qui suit n'en dépend.*
-
-      Quelques insectes, commes les abeilles et les fourmies, communiquent entre elles à l'aide de substances chimiques organiques, appelées phéromones, pour se défendre ou se féconder… *(« commes », « fourmies », « entre elles » tels qu'imprimés — défauts du sujet officiel, sans incidence)*
+      Quelques insectes, commes les abeilles et les fourmies, communiquent entre elles à l'aide de substances chimiques organiques, appelées phéromones, pour se défendre ou se féconder…
 
       Le but de cet exercice dans sa première partie, est d'étudier la réaction d'une solution d'acide éthanoïque avec une solution d'hydroxyde de sodium, et dans sa deuxième partie, à l'étude de la synthèse de la phéromone (P) à partir de l'acide éthanoïque.
 
@@ -2810,16 +2914,17 @@ entries:
       - La masse volumique de l'acide éthanoïque pur est : $\rho = 1{,}05\ \text{g.mL}^{-1}$ ;
       - La masse molaire de la phéromone est : $M(\text{P}) = 130\ \text{g.mol}^{-1}$.
 
-      **Première partie :** *Étude de la réaction de l'acide éthanoïque avec l'hydroxyde de sodium* *(le titre imprimé porte une apostrophe doublée — « l'’acide » — défaut typographique du sujet officiel, sans incidence)*
+      **Première partie : Étude de la réaction de l'acide éthanoïque avec l'hydroxyde de sodium**
 
-      Pour déterminer la concentration molaire d'une solution d'acide éthanoïque, on le neutralise par une solution d'hydroxyde de sodium $(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)})$ de concentration molaire $C_b = 1{,}5.10^{-2}\ \text{mol.L}^{-1}$. On ajoute progressivement, à un volume $v_a = 10\ \text{mL}$ d'une solution d'acide éthanoïque $(S_a)$, de concentration molaire $C_a$, un volume $v_b$ de la solution $(S_b)$ d'hydroxyde de sodium, puis on mesure le pH du mélange.
+      Pour déterminer la concentration molaire d'une solution d'acide éthanoïque, on le neutralise par une solution d'hydroxyde de sodium $(\text{Na}^+_{(aq)} + \text{HO}^-_{(aq)})$ de concentration molaire $C_b = 1{,}5.10^{-2}\ \text{mol.L}^{-1}$.
+
+      On ajoute progressivement, à un volume $v_a = 10\ \text{mL}$ d'une solution d'acide éthanoïque $(S_a)$, de concentration molaire $C_a$, un volume $v_b$ de la solution $(S_b)$ d'hydroxyde de sodium, puis on mesure le pH du mélange.
 
       La figure suivante donne les courbes $\text{pH} = f(v_b)$ et $\dfrac{d\text{pH}}{dv_b} = f(v_b)$ de ce dosage.
 
-      **Figure (courbes du dosage, sans numéro sur le sujet).** Cadre sur quadrillage millimétré ; axe vertical étiqueté « pH , dpH/dv_b », axe horizontal « v_b (mL) ». Étiquettes imprimées : « 0 » sous l'origine, « 1 » sous la PREMIÈRE ligne majeure verticale, « 2 » en face d'une ligne majeure horizontale — soit **1 carreau majeur = 1 mL** en abscisse et **1 carreau majeur = 2 unités de pH** en ordonnée (cadre 0–15 mL × 0–14). Deux courbes noires : la courbe **pH**, croissante à saut — $\text{pH} \approx 3{,}45$ à $v_b \approx 0$ ; $\text{pH} = 4{,}8$ à $v_b = 5\ \text{mL}$ ; saut brutal autour de $v_b = 10\ \text{mL}$ (de $6{,}5$ à $v_b = 9{,}8\ \text{mL}$ jusqu'à $10{,}4$ à $v_b = 10{,}5\ \text{mL}$) ; plateau final $\approx 11{,}3$ — et la courbe **dérivée** $d\text{pH}/dv_b$, quasi nulle partout, avec un pic très étroit à sommet pointu **centré sur la majeure $v_b = 10{,}0\ \text{mL}$**.
+      [[figure:2015-r-x1-figure]]
     questions:
       - id: q1-1
-        part: "Première partie — dosage acide-base"
         stem: |-
           **1-1-** (0,75 pt) Représenter, sur la copie de rédaction, un schéma légendé du dispositif expérimental permettant de réaliser le dosage acide-base par mesure de pH.
         reasoning: |-
@@ -2870,7 +2975,7 @@ entries:
             note: "Ici va = vbE, donc Ca = Cb : une coïncidence du sujet, pas une règle."
       - id: q1-4
         stem: |-
-          **1-4-** (0,5 pt) Préciser, en justifiant, laquelle des deux éspèces $\text{CH}_3\text{COOH}$ et $\text{CH}_3\text{COO}^-$ est dominante dans le mélage réactionnel à $\text{pH} = 7$. *(« éspèces », « mélage » tels qu'imprimés — défauts du sujet officiel, sans incidence)*
+          **1-4-** (0,5 pt) Préciser, en justifiant, laquelle des deux éspèces $\text{CH}_3\text{COOH}$ et $\text{CH}_3\text{COO}^-$ est dominante dans le mélage réactionnel à $\text{pH} = 7$.
         reasoning: |-
           Le diagramme de prédominance du chapitre 6 tranche en une comparaison : la forme basique du couple domine dès que $\text{pH} > pK_A$, la forme acide domine en dessous.
 
@@ -2907,11 +3012,11 @@ entries:
           Le piège nommé de cette question. Répondre « $v_b = v_{bE}/2 = 5\ \text{mL}$ » sans passer par $\text{pH} = pK_A$ ni par la courbe : le résultat est le même, mais l'énoncé demande « à l'aide de la courbe » — la chaîne attendue est rapport $= 1 \Rightarrow \text{pH} = pK_A = 4{,}8 \Rightarrow$ lecture graphique de $v_b$. Et attention au sens du rapport : l'énoncé met l'ACIDE au numérateur ; rapport $= 1$ rend la question symétrique, mais un rapport différent de $1$ ne l'aurait pas été.
         steps:
           - math: '\frac{[\text{CH}_3\text{COOH}]_{eq}}{[\text{CH}_3\text{COO}^-]_{eq}} = 1 \implies K_A = [\text{H}_3\text{O}^+]_{eq}'
-            note: "Rapport des concentrations à l'équilibre (définition générale : notion État d'équilibre) applique a la définition du KA (chapitre 5)."
+            note: "Rapport des concentrations à l'équilibre (définition générale : notion État d'équilibre) appliqué à la définition du KA (chapitre 5)."
           - math: '\text{pH} = pK_A = 4{,}8'
             note: "Les deux formes a parts égales : pH = pKA."
           - math: '\boxed{v_b = 5\ \text{mL} = \frac{v_{bE}}{2}}'
-            note: "Lecture sur la courbe du dosage : pH = 4,8 atteint a vb = 5 mL, la demi-equivalence (chapitre 11)."
+            note: "Lecture sur la courbe du dosage : pH = 4,8 atteint à vb = 5 mL, la demi-équivalence (chapitre 11)."
 
   # ── bk-2013-r-x1b — 2013 R, Chimie, deuxième partie §1 : réaction de l'acide méthanoïque avec l'eau ──
   #
@@ -2957,7 +3062,7 @@ entries:
   # un rung à reactions-acido-basiques/lesson.md — reste À L'ARBITRAGE DE
   # L'OWNER ; elle n'est pas prise ici.
   - id: bk-2013-r-x1b
-    title: "Acide méthanoïque en solution : tableau d'avancement, taux d'avancement final tiré d'une mesure de conductivité, pH et pKa du couple"
+    title: "Réaction de l'acide méthanoïque avec l'eau"
     source:
       year: 2013
       session: rattrapage
@@ -3036,29 +3141,28 @@ entries:
     # est reproduit ici tel qu'imprimé. Voir
     # docs/sujets/_incoming/pc-2013-r.md, D3 / D11 et V.7/V.8.
     intro: |-
-      **Réaction de l'acide méthanoïque avec l'eau (examen national, session de rattrapage 2013 — Chimie, deuxième partie §1, 2,25 points sur les 05,00 de la deuxième partie).**
+      **Deuxième partie (05 points) : Réaction de l'acide méthanoïque avec l'eau et synthèse du méthanoate d'éthyle.**
 
-      *Le §2 de cette même deuxième partie — la synthèse du méthanoate d'éthyle (2,75 pt) — est indépendant et vit sous « Estérification et hydrolyse », entrée du sujet 2013. La Première partie du même exercice de Chimie (électrolyse, 2,00 pt) vit sous « Électrolyse », entrée du sujet 2013. 2,00 + 2,25 + 2,75 = 7,00, le barème imprimé.*
+      Le méthanoate d'éthyle $\text{HCOOC}_2\text{H}_5$, est utilisé comme solvant pour dissoudre les graisses et les dérivés de cellulose, il est aussi utilisé dans l'industrie alimentaire pour donner de la saveur aux aliments synthétisés.
 
-      Le méthanoate d'éthyle $\text{HCOOC}_2\text{H}_5$ est utilisé comme solvant pour dissoudre les graisses et les dérivés de cellulose ; il est aussi utilisé dans l'industrie alimentaire pour donner de la saveur aux aliments synthétisés.
-           Il est préparé au laboratoire par réaction l'acide méthanoïque *(sic — « par réaction **de** l'acide »)* $\text{HCOOH}$ avec l'éthanol.
+      Le méthanoate d'éthyle est préparé au laboratoire par réaction l'acide méthanoïque $\text{HCOOH}$ avec l'éthanol.
 
-      **Le but de cette partie de l'exercice** est l'étude de la réaction de l'acide méthanoïque avec l'eau et la synthèse du méthanoate d'éthyle.
+      Le but de cette partie de l'exercice est l'étude de la réaction de l'acide méthanoïque avec l'eau et la synthèse du méthanoate d'éthyle.
 
       **1- Étude de la réaction de l'acide méthanoïque avec l'eau :**
 
-      On considère une solution aqueuse d'acide méthanoïque, de volume $V$, et de concentration molaire $C = 5{,}0\ \text{mol.m}^{-3}$. La mesure de la conductivité de cette solution donne à $25\ ^\circ\text{C}$ : $\sigma = 4{,}0\times10^{-2}\ \text{S.m}^{-1}$.
+      On considère une solution aqueuse d'acide méthanoïque, de volume $V$, et de concentration molaire $C = 5{,}0\ \text{mol.m}^{-3}$. La mesure de la conductivité de cette solution donne à $25\,^\circ\text{C}$ : $\sigma = 4{,}0\cdot10^{-2}\ \text{S.m}^{-1}$.
 
       **Données :**
-      - L'expression de la conductivité $\sigma$ d'une solution aqueuse est $\sigma = \sum_i \lambda_i\,[X_i]$, où $[X_i]$ est la concentrations molaires effectives *(sic)* de l'espèce ionique $X_i$ se trouvant dans la solution et $\lambda_i$ sa conductivité molaire ioniques *(sic)*.
-      - $\lambda_{\text{H}_3\text{O}^+} = 35{,}0\times10^{-3}\ \text{S.m}^{2}.\text{mol}^{-1}$ ;
-      - $\lambda_{\text{HCOO}^-} = 5{,}46\times10^{-3}\ \text{S.m}^{2}.\text{mol}^{-1}$ ;
-      - On néglige l'action des ions $\text{HO}^-$ sur la conductivité de la solution.
+      - L'expression de la conductivité $\sigma$ d'une solution aqueuse est $\sigma = \sum \lambda_i\,[X_i]$, où $[X_i]$ est la concentrations molaires effectives de l'espèce ionique $X_i$ se trouvant dans la solution et $\lambda_i$ sa conductivité molaire ioniques.
+      - $\lambda_{\text{H}_3\text{O}^+} = 35{,}0\cdot10^{-3}\ \text{S.m}^{2}.\text{mol}^{-1}$
+      - $\lambda_{\text{HCOO}^-} = 5{,}46\cdot10^{-3}\ \text{S.m}^{2}.\text{mol}^{-1}$
 
-      *Attention à l'unité de $C$ : elle est en $\text{mol.m}^{-3}$, pas en $\text{mol.L}^{-1}$ — c'est un choix délibéré du sujet, qui rend l'expression de la question 1-2 directement homogène.*
+      On néglige l'action des ions $\text{HO}^-$ sur la conductivité de la solution.
+    note_maison: |-
+      **L'unité de $C$.** Elle est donnée en $\text{mol.m}^{-3}$, pas en $\text{mol.L}^{-1}$ : l'expression de la question 1-2 est alors directement homogène.
     questions:
       - id: q1
-        part: "Chimie, deuxième partie §1 — Réaction de l'acide méthanoïque avec l'eau"
         stem: |-
           **1-1-** (0,5 pt) Dresser le tableau descriptif de l'avancement de la réaction de l'acide méthanoïque avec l'eau.
         reasoning: |-
@@ -3081,9 +3185,9 @@ entries:
         stem: |-
           **1-2-** (0,75 pt) Trouver l'expression du taux d'avancement final $\tau$ en fonction de $\sigma$, $\lambda_{\text{HCOO}^-}$, $\lambda_{\text{H}_3\text{O}^+}$ et $C$. Calculer sa valeur.
         reasoning: |-
-          **SCOPE NOTE (technique donnée par l'énoncé, non enseignée par cette leçon).** La relation $\sigma = \sum_i \lambda_i\,[X_i]$ — la conductivité d'une solution est la somme, sur chaque ion présent, du produit de sa conductivité molaire ionique par sa concentration effective — n'est pas construite dans les chapitres 2 à 13 de cette leçon. Elle est **donnée dans l'énoncé**, et c'est ainsi qu'il faut la traiter : un outil de mesure fourni, pas un résultat à retrouver. Ce qui relève bien de la leçon, c'est tout le reste : passer d'une concentration d'ions à un avancement, et d'un avancement à un taux.
+          **La relation donnée par l'énoncé.** La relation $\sigma = \sum_i \lambda_i\,[X_i]$ — la conductivité d'une solution est la somme, sur chaque ion présent, du produit de sa conductivité molaire ionique par sa concentration effective — est **donnée dans l'énoncé** : utilise-la telle quelle, il n'y a rien à démontrer. Il reste à passer d'une concentration d'ions à un avancement, et d'un avancement à un taux.
 
-          **Un outil emprunté à une autre notion.** Le taux d'avancement final $\tau = x_f/x_{max}$ est aussi l'outil central de « Évolution spontanée d'un système chimique », où il sert à mesurer à quel point une transformation est limitée. La démonstration est refaite ici en entier, pour que cette question se suffise à elle-même.
+          **Un outil emprunté à une autre notion.** Le taux d'avancement final $\tau = x_f/x_{max}$ se définit au chapitre 3 de « État d'équilibre d'un système chimique », où il sert à mesurer à quel point une transformation est limitée. La démonstration est refaite ici en entier, pour que cette question se suffise à elle-même.
 
           **La chaîne, en trois maillons.**
 
@@ -3097,7 +3201,7 @@ entries:
 
           $\tau \approx 0{,}20$, soit environ $20\ \%$ : la transformation est **limitée**, un cinquième seulement de l'acide a réagi. C'est la signature d'un **acide faible**, et la question 1-4 va lui donner son $pK_a$.
         steps:
-          - math: 'x_{max} = C\,V \quad\text{(l acide est le seul réactif limitant\,: l eau est le solvant)}'
+          - math: 'x_{max} = C\,V \quad\text{(l’acide est le seul réactif limitant\,: l’eau est le solvant)}'
             note: "Lecture du tableau d'avancement de la question 1-1."
           - math: '\tau = \frac{x_f}{x_{max}} = \frac{x_f/V}{C} = \frac{[\text{H}_3\text{O}^+]_f}{C}'
             note: "Définition du taux d'avancement final, ramenée a des concentrations."
@@ -3106,9 +3210,9 @@ entries:
           - math: '\sigma = \left(\lambda_{\text{H}_3\text{O}^+} + \lambda_{\text{HCOO}^-}\right)\frac{x_f}{V}'
             note: "Relation donnée par l'énoncé, avec les ions HO- négligés : deux termes seulement."
           - math: '\boxed{\tau = \frac{\sigma}{\left(\lambda_{\text{H}_3\text{O}^+} + \lambda_{\text{HCOO}^-}\right)C}}'
-            note: "Expression littérale demandee, en fonction des quatre grandeurs de la consigne."
+            note: "Expression littérale demandée, en fonction des quatre grandeurs de la consigne."
           - math: '\lambda_{\text{H}_3\text{O}^+} + \lambda_{\text{HCOO}^-} = 35{,}0\times10^{-3} + 5{,}46\times10^{-3} = 40{,}46\times10^{-3}\ \text{S.m}^{2}.\text{mol}^{-1}'
-            note: "Somme des deux conductivites molaires ioniques."
+            note: "Somme des deux conductivités molaires ioniques."
           - math: '\tau = \frac{4{,}0\times10^{-2}}{40{,}46\times10^{-3}\times 5{,}0} = \frac{4{,}0\times10^{-2}}{0{,}2023}'
             note: "Application numérique en unités SI : C en mol par mètre cube, sans conversion."
           - math: '\boxed{\tau \approx 0{,}198 \approx 19{,}8\ \%}'
@@ -3135,7 +3239,7 @@ entries:
             note: "Valeur attendue : 3,005. Cohérent avec un acide faible dilue."
       - id: q4
         stem: |-
-          **1-4-** (0,5 pt) Trover *(sic, pour « Trouver »)* la valeur du $pKa$ du couple $\left(\text{HCOOH}_{(aq)}/\text{HCOO}^-_{(aq)}\right)$. *(Le document officiel écrit « pKa » avec un a minuscule ; l'original arabe et le corrigé écrivent $pK_A$.)*
+          **1-4-** (0,5 pt) Trover la valeur du $pKa$ du couple $\left(\text{HCOOH}_{(aq)}/\text{HCOO}^-_{(aq)}\right)$.
         reasoning: |-
           le chapitre 5 donne la constante d'acidité du couple, écrite à l'équilibre :
 

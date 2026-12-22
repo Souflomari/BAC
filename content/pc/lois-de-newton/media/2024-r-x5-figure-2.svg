@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : courbe de la vitesse V_x, en mètre par seconde, en fonction du temps t, en secondes, sur un quadrillage fin. L’axe vertical porte les graduations 0,1 et 0,2 ; l’axe horizontal, les graduations 0 ; 0,1 et 0,2. La courbe est une droite qui monte, à partir d’un point de l’axe vertical situé au-dessus de l’origine.">
+  <!--
+    Sujet 2024 R, exercice 5, partie 1, figure 2 — droite V_x = 0,10 + 0,64 t, mesurée au pixel
+    (docs/sujets/_incoming/pc-spc-2024-r.md) : elle vaut 0,42 m/s à 0,5 s et 0,484 m/s à 0,6 s. Cadre et quadrillage
+    du scan (cinq petits carreaux par division de 0,1) ; graduations imprimées seulement.
+  -->
+  <rect x="60" y="42" width="372" height="236" fill="var(--figure-surface)"/>
+  <path d="M72.4 42V278M84.8 42V278M97.2 42V278M109.6 42V278M134.4 42V278M146.8 42V278M159.2 42V278M171.6 42V278M196.4 42V278M208.8 42V278M221.2 42V278M233.6 42V278M258.4 42V278M270.8 42V278M283.2 42V278M295.6 42V278M320.4 42V278M332.8 42V278M345.2 42V278M357.6 42V278M382.4 42V278M394.8 42V278M407.2 42V278M419.6 42V278M60 268.6H432M60 259.1H432M60 249.7H432M60 240.2H432M60 221.4H432M60 211.9H432M60 202.5H432M60 193H432M60 174.2H432M60 164.7H432M60 155.3H432M60 145.8H432M60 127H432M60 117.5H432M60 108.1H432M60 98.6H432M60 79.8H432M60 70.3H432M60 60.9H432M60 51.4H432" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.7" opacity="0.28"/>
+  <path d="M60 42V278M122 42V278M184 42V278M246 42V278M308 42V278M370 42V278M432 42V278M60 278H432M60 230.8H432M60 183.6H432M60 136.4H432M60 89.2H432M60 42H432" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M60 42H432V278H60Z" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M60 278L444 278" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M452 278L443 281.6L443 274.4Z" fill="var(--figure-ink)"/>
+  <path d="M60 278L60 32" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M60 24L63.6 33L56.4 33Z" fill="var(--figure-ink)"/>
+  <text x="69" y="33" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">V</tspan><tspan dy="3" font-size="9.5">x</tspan><tspan dy="-3"> (m.s</tspan><tspan dy="-5" font-size="9.5">−1</tspan><tspan dy="5">)</tspan></text>
+  <text x="448" y="295" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">t</tspan> (s)</text>
+  <path d="M60 275L60 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="60" y="295" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <path d="M122 275L122 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="122" y="295" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,1</text>
+  <path d="M184 275L184 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="184" y="295" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,2</text>
+  <path d="M56 230.8L63 230.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="52" y="235.3" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,1</text>
+  <path d="M56 183.6L63 183.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="52" y="188.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,2</text>
+  <path d="M60.0 230.8L432.0 49.6" fill="none" stroke="var(--figure-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="246" y="320" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

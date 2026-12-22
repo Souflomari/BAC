@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 398" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe de l’activité a, en becquerels, en fonction du temps t, en jours, sur un quadrillage. Elle part de 4 fois 10 puissance 6 à l’origine et décroît de moins en moins vite en se rapprochant de l’axe des temps. L’axe des temps est gradué 8, 16, 24 ; l’axe des activités est gradué de 1 à 4 fois 10 puissance 6.">
+  <!--
+    Sujet 2022 N, Exercice 2, Partie 2, figure 3 (page 4). Mesuré au pixel : 1 carreau = 8 jours et 10^6 Bq, trait fin à mi-carreau.
+    Courbe calculée : a = 4.10^6 x 2^(-t/8) Bq ; elle passe comme au sujet par (8 ; 2.10^6), (16 ; 10^6), (24 ; 0,5.10^6).
+    L'aria-label ne dit pas la demi-vie : c'est la lecture demandée.
+  -->
+  <rect x="58" y="20" width="345.6" height="320" fill="var(--figure-surface)"/>
+  <path d="M90 20V340M154 20V340M218 20V340M282 20V340M346 20V340M58 308H403.6M58 244H403.6M58 180H403.6M58 116H403.6M58 52H403.6" stroke="var(--figure-ink-soft)" stroke-width="0.5" opacity="0.3" fill="none"/>
+  <path d="M58 20V340M122 20V340M186 20V340M250 20V340M314 20V340M378 20V340M58 340H403.6M58 276H403.6M58 212H403.6M58 148H403.6M58 84H403.6M58 20H403.6" stroke="var(--figure-ink-soft)" stroke-width="1.0" opacity="0.45" fill="none"/>
+  <path d="M58 340L416 340" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M421.6 340L413.6 336.5L413.6 343.5z" fill="var(--figure-ink)"/>
+  <path d="M58 340L58 11.6" stroke="var(--figure-ink)" stroke-width="1.4" fill="none"/>
+  <path d="M58 6L54.5 14L61.5 14z" fill="var(--figure-ink)"/>
+  <path d="M58 84L62 94.9L66 105.2L70 115.2L74 124.7L78 133.9L82 142.6L86 151L90 159L94 166.7L98 174L102 181L106 187.8L110 194.2L114 200.4L118 206.3L122 212L126 217.4L130 222.6L134 227.6L138 232.4L142 236.9L146 241.3L150 245.5L154 249.5L158 253.3L162 257L166 260.5L170 263.9L174 267.1L178 270.2L182 273.2L186 276L190 278.7L194 281.3L198 283.8L202 286.2L206 288.5L210 290.6L214 292.7L218 294.7L222 296.7L226 298.5L230 300.3L234 301.9L238 303.6L242 305.1L246 306.6L250 308L254 309.4L258 310.7L262 311.9L266 313.1L270 314.2L274 315.3L278 316.4L282 317.4L286 318.3L290 319.3L294 320.1L298 321L302 321.8L306 322.6L310 323.3L314 324L318 324.7L322 325.3L326 325.9L330 326.5L334 327.1L338 327.7L342 328.2L346 328.7L350 329.2L354 329.6L358 330.1L362 330.5L366 330.9L370 331.3L374 331.6L378 332L382 332.3L386 332.7L390 333L394 333.3L398 333.6L402 333.8" stroke="var(--figure-accent)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="122" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">8</text>
+  <text x="186" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">16</text>
+  <text x="250" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">24</text>
+  <text x="50" y="344" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="50" y="280" fill="var(--figure-ink)" font-size="13" text-anchor="end">10<tspan font-size="9.5" dy="-5">6</tspan></text>
+  <text x="50" y="216" fill="var(--figure-ink)" font-size="13" text-anchor="end">2.10<tspan font-size="9.5" dy="-5">6</tspan></text>
+  <text x="50" y="152" fill="var(--figure-ink)" font-size="13" text-anchor="end">3.10<tspan font-size="9.5" dy="-5">6</tspan></text>
+  <text x="50" y="88" fill="var(--figure-ink)" font-size="13" text-anchor="end">4.10<tspan font-size="9.5" dy="-5">6</tspan></text>
+  <text x="68" y="14" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">a</tspan> (Bq)</text>
+  <text x="419.6" y="358" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (jour)</text>
+  <text x="230.8" y="386" fill="var(--figure-ink)" font-size="13" text-anchor="middle" font-weight="600">Figure 3</text>
+</svg>

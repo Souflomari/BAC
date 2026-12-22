@@ -88,19 +88,19 @@ misconceptions:
     contradicts_principle: "$y(t)$ est une parabole symétrique par rapport à son sommet : la descente dure exactement autant que la montée. Aller plus vite à l'arrivée ne signifie pas mettre moins de temps."
 
   - id: mc.physics.pc_chute_plans.frottement-disparait-a-vlim
-    label: "« A la vitesse limite, il n'y a plus de force / la force de frottement a disparu »"
-    description: "L'élève confond « somme des forces nulle » (a=0 a v_lim) et « aucune force ne s'exerce » ; il croit que le frottement s'annule au moment ou la vitesse se stabilise."
-    contradicts_principle: "A $v_\\ell$, l'accélération est nulle parce que le frottement et le poids se compensent exactement ($k\\,v_\\ell = mg$) : le frottement y est au contraire maximal, pas absent."
+    label: "« À la vitesse limite, il n'y a plus de force / la force de frottement a disparu »"
+    description: "L'élève confond « somme des forces nulle » (a=0 à v_lim) et « aucune force ne s'exerce » ; il croit que le frottement s'annule au moment où la vitesse se stabilise."
+    contradicts_principle: "À $v_\\ell$, l'accélération est nulle parce que le frottement et le poids se compensent exactement ($k\\,v_\\ell = mg$) : le frottement y est au contraire maximal, pas absent."
 
   - id: mc.physics.pc_chute_plans.acceleration-indefinie-avec-frottement
-    label: "« Avec frottement, l'objet accelere indéfiniment / tombe de plus en plus vite tout du long »"
-    description: "L'élève ignore que le frottement croit avec la vitesse et finit par compenser le poids ; il generalise le comportement du régime initial ($a=g$) a toute la chute."
-    contradicts_principle: "L'accélération décroît continûment depuis $g$ (régime initial) vers 0 (régime permanent) à mesure que $kv$ se rapproche de $mg$ ; la vitesse plafonne a $v_\\ell=mg/k$, elle n'augmente pas indéfiniment."
+    label: "« Avec frottement, l'objet accélère indéfiniment / tombe de plus en plus vite tout du long »"
+    description: "L'élève ignore que le frottement croît avec la vitesse et finit par compenser le poids ; il généralise le comportement du régime initial ($a=g$) à toute la chute."
+    contradicts_principle: "L'accélération décroît continûment depuis $g$ (régime initial) vers 0 (régime permanent) à mesure que $kv$ se rapproche de $mg$ ; la vitesse plafonne à $v_\\ell=mg/k$, elle n'augmente pas indéfiniment."
 
   - id: mc.physics.pc_chute_plans.masse-jamais-determinante-en-chute
     label: "« La masse ne joue jamais dans une chute (comme en chute libre) »"
     description: "L'élève transpose la règle du chapitre 2 ($a=g$ indépendant de $m$) au cas avec frottement, sans remarquer que $v_\\ell=mg/k$ contient $m$."
-    contradicts_principle: "Cette règle ne vaut que sans frottement. Des qu'un frottement fluide entre en jeu, $v_\\ell=mg/k$ dépend de $m$ : deux objets de même forme mais de masses différentes n'ont pas la même vitesse limite."
+    contradicts_principle: "Cette règle ne vaut que sans frottement. Dès qu'un frottement fluide entre en jeu, $v_\\ell=mg/k$ dépend de $m$ : deux objets de même forme mais de masses différentes n'ont pas la même vitesse limite."
 
   # ── Ajoutée le 2026-09-27 pour l'extension Archimède du rung 7 (audit
   #    audit-banque-pc1.md, entrées C1/C2 : rho_fluide GAP-A la plus lourde de
@@ -144,8 +144,8 @@ misconceptions:
 
   - id: mc.physics.pc_chute_plans.euler-oubli-dt
     label: "« $v_{i+1}=v_i+a_i$ » (oubli du facteur $\\Delta t$)"
-    description: "L'élève additionne directement l'accélération a la vitesse, sans la multiplier par la durée du pas — incohérence dimensionnelle non détectée."
-    contradicts_principle: "$a_i\\,\\Delta t$ est homogène a une vitesse (accélération x temps) ; $v_i+a_i$ additionnerait une vitesse et une accélération, ce qui n'a pas de sens physique."
+    description: "L'élève additionne directement l'accélération à la vitesse, sans la multiplier par la durée du pas — incohérence dimensionnelle non détectée."
+    contradicts_principle: "$a_i\\,\\Delta t$ est homogène à une vitesse (accélération x temps) ; $v_i+a_i$ additionnerait une vitesse et une accélération, ce qui n'a pas de sens physique."
 
   - id: mc.physics.pc_chute_plans.euler-pente-non-recalculee
     label: "« La pente $a_i$ reste fixe (égale à $g$) à chaque pas, comme en chute libre »"
@@ -153,24 +153,24 @@ misconceptions:
     contradicts_principle: "$a_i=g-\\frac{k}{m}v_i$ dépend de $v_i$ et doit être recalculée à chaque ligne : c'est cette actualisation qui fait apparaître l'effet du frottement (la pente décroît ligne après ligne)."
 
   - id: mc.physics.pc_chute_plans.orbite-sans-gravite
-    label: "« En orbite il n'y a pas de gravite / le satellite ne subit aucune force »"
-    description: "L'élève explique l'apesanteur par une absence de gravite plutôt que par une chute libre permanente."
-    contradicts_principle: "La gravite est exactement la force qui courbe la trajectoire en orbite ; sans elle, par inertie, le satellite partirait en ligne droite. L'apesanteur ressentie vient d'une chute libre continue, pas d'une absence de force."
+    label: "« En orbite il n'y a pas de gravité / le satellite ne subit aucune force »"
+    description: "L'élève explique l'apesanteur par une absence de gravité plutôt que par une chute libre permanente."
+    contradicts_principle: "La gravité est exactement la force qui courbe la trajectoire en orbite ; sans elle, par inertie, le satellite partirait en ligne droite. L'apesanteur ressentie vient d'une chute libre continue, pas d'une absence de force."
 
   - id: mc.physics.pc_chute_plans.orbite-necessite-force-tangentielle
     label: "« Il faut une force dans le sens du mouvement (ou un moteur) pour maintenir le satellite en orbite »"
-    description: "L'élève croit qu'un mouvement circulaire uniforme necessite une force motrice tangentielle, en plus de la force centripete."
-    contradicts_principle: "La seule force est centripete (perpendiculaire a la vitesse) ; elle ne pousse jamais vers l'avant. La norme de la vitesse se maintient seule, par inertie, des lors qu'aucune force tangentielle n'agit."
+    description: "L'élève croit qu'un mouvement circulaire uniforme nécessite une force motrice tangentielle, en plus de la force centripète."
+    contradicts_principle: "La seule force est centripète (perpendiculaire à la vitesse) ; elle ne pousse jamais vers l'avant. La norme de la vitesse se maintient seule, par inertie, dès lors qu'aucune force tangentielle n'agit."
 
   - id: mc.physics.pc_chute_plans.vitesse-orbitale-depend-masse-satellite
     label: "« Un satellite plus lourd doit aller plus vite (ou plus lentement) sur la même orbite »"
-    description: "L'élève croit que la masse du satellite intervient dans sa vitesse orbitale, par analogie avec d'autres contextes ou la masse compte."
-    contradicts_principle: "$v=\\sqrt{GM/r}$ ne contient pas la masse $m$ du satellite : elle se simplifie dans la 2e loi. Sur une orbite de rayon donne, tous les satellites ont la même vitesse, quelle que soit leur masse."
+    description: "L'élève croit que la masse du satellite intervient dans sa vitesse orbitale, par analogie avec d'autres contextes où la masse compte."
+    contradicts_principle: "$v=\\sqrt{GM/r}$ ne contient pas la masse $m$ du satellite : elle se simplifie dans la 2e loi. Sur une orbite de rayon donné, tous les satellites ont la même vitesse, quelle que soit leur masse."
 
   - id: mc.physics.pc_chute_plans.kepler3-exposants-inverses
-    label: "« La 3e loi de Kepler s'écrit $T/r$, $T^3/r^2$ ou $T^2/r^2$ = constante » (exposants mal memorises)"
+    label: "« La 3e loi de Kepler s'écrit $T/r$, $T^3/r^2$ ou $T^2/r^2$ = constante » (exposants mal mémorisés)"
     description: "L'élève retient mal la position des exposants dans la 3e loi, faute de repartir de son établissement."
-    contradicts_principle: "L'établissement (egaler $v=\\sqrt{GM/r}$ et $v=2\\pi r/T$) donne directement $T^2/r^3=4\\pi^2/GM$ : le carré est sur la période, le cube sur le rayon."
+    contradicts_principle: "L'établissement (égaler $v=\\sqrt{GM/r}$ et $v=2\\pi r/T$) donne directement $T^2/r^3=4\\pi^2/GM$ : le carré est sur la période, le cube sur le rayon."
 
   # Déclarée le 2026-09-28 (vague D-E, suite du §35/§36 : le coordinateur a
   # jugé malhonnête le placeholder posé sur les deux distracteurs neufs de
@@ -185,12 +185,12 @@ misconceptions:
   - id: mc.physics.pc_chute_plans.geostationnaire-immobile-absolu
     label: "« Le satellite géostationnaire est immobile dans l'espace / n'a pas de vitesse »"
     description: "L'élève confond « immobile par rapport au sol » et « immobile dans l'absolu », en oubliant le référentiel géocentrique."
-    contradicts_principle: "Dans le référentiel géocentrique, le satellite géostationnaire parcourt un cercle a sa vitesse orbitale (quelques km/s) ; il n'est immobile que par rapport a un observateur au sol, parce qu'il tourne a la même vitesse angulaire que la Terre."
+    contradicts_principle: "Dans le référentiel géocentrique, le satellite géostationnaire parcourt un cercle à sa vitesse orbitale (quelques km/s) ; il n'est immobile que par rapport à un observateur au sol, parce qu'il tourne à la même vitesse angulaire que la Terre."
 
   - id: mc.physics.pc_chute_plans.geostationnaire-toute-altitude
     label: "« N'importe quelle altitude peut être géostationnaire »"
-    description: "L'élève ne voit pas que la condition $T=T_{Terre}$ combinée a la 3e loi impose un rayon unique."
-    contradicts_principle: "$T^2/r^3=4\\pi^2/GM_T$ relie $T$ et $r$ de façon biunivoque pour un astre donne : se donner $T=24\\ \\text{h}$ determine une seule valeur de $r$, pas une plage de rayons possibles."
+    description: "L'élève ne voit pas que la condition $T=T_{Terre}$ combinée à la 3e loi impose un rayon unique."
+    contradicts_principle: "$T^2/r^3=4\\pi^2/GM_T$ relie $T$ et $r$ de façon biunivoque pour un astre donné : se donner $T=24\\ \\text{h}$ détermine une seule valeur de $r$, pas une plage de rayons possibles."
 items:
   - id: CMP-1
     rung: "R2"
@@ -198,7 +198,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Un projectile est lance dans le champ de pesanteur, frottements de l'air
+      Un projectile est lancé dans le champ de pesanteur, frottements de l'air
       négligés. Que devient la composante horizontale $v_x$ de sa vitesse
       pendant le vol ?
     type: mcq
@@ -245,7 +245,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Au sommet de sa trajectoire (la fleche), quelle est la vitesse du
+      Au sommet de sa trajectoire (la flèche), quelle est la vitesse du
       projectile ?
     type: mcq
     choices:
@@ -273,13 +273,13 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.vitesse-nulle-au-sommet
         feedback: >
-          C'est au contraire ou la vitesse est MINIMALE (il ne reste que
-          $v_x$). Elle est maximale au départ et a l'arrivée au sol.
+          C'est au contraire où la vitesse est MINIMALE (il ne reste que
+          $v_x$). Elle est maximale au départ et à l'arrivée au sol.
     correct_feedback: >
       Oui : au sommet $v_y = 0$ mais $v_x = v_{0x} \neq 0$. La vitesse y est
       horizontale et minimale, jamais nulle.
     solution: |
-      Le sommet est défini par $v_y = 0$ (la montée s'arrete, la descente
+      Le sommet est défini par $v_y = 0$ (la montée s'arrête, la descente
       commence). Mais l'axe horizontal reste uniforme :
       $$v_x = v_{0x} = v_0\cos\alpha \neq 0$$
       La vitesse au sommet vaut donc $v_{0x}$, horizontale.
@@ -304,10 +304,10 @@ items:
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
           C'est l'intuition trompeuse. La 2e loi donne $m\vec a = m\vec g$,
-          d'ou $\vec a = \vec g$ : la masse se simplifie. Même accélération,
+          d'où $\vec a = \vec g$ : la masse se simplifie. Même accélération,
           même trajectoire.
       - id: C
-        text: "La bille la plus legere va plus loin"
+        text: "La bille la plus légère va plus loin"
         correct: false
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
@@ -328,7 +328,7 @@ items:
       2e loi, le poids étant la seule force :
       $$m\vec a = m\vec g$$
       $$\vec a = \vec g$$
-      L'accélération ne dépend pas de $m$. A conditions initiales égales, les
+      L'accélération ne dépend pas de $m$. À conditions initiales égales, les
       deux billes suivent la même trajectoire.
 
   - id: CMP-4
@@ -337,7 +337,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Dans l'étude d'un tir, comment definit-on la PORTÉE ?
+      Dans l'étude d'un tir, comment définit-on la PORTÉE ?
     type: mcq
     choices:
       - id: A
@@ -348,7 +348,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          Ca, c'est la FLECHE (hauteur du sommet). La portée est une distance
+          Ça, c'est la FLÈCHE (hauteur du sommet). La portée est une distance
           HORIZONTALE, mesurée au sol.
       - id: C
         text: "La longueur totale de la trajectoire réellement parcourue par le projectile"
@@ -365,11 +365,11 @@ items:
           Une portée est une distance (en mètres), pas une vitesse. Ne
           confonds pas la grandeur avec sa dimension.
     correct_feedback: >
-      Oui : la portée est la distance horizontale sol-a-sol. A ne pas
-      confondre avec la fleche, qui est la hauteur maximale (verticale).
+      Oui : la portée est la distance horizontale sol-à-sol. À ne pas
+      confondre avec la flèche, qui est la hauteur maximale (verticale).
     solution: |
-      Deux grandeurs a distinguer :
-      - la FLECHE : hauteur maximale (verticale) atteinte au sommet, ou
+      Deux grandeurs à distinguer :
+      - la FLÈCHE : hauteur maximale (verticale) atteinte au sommet, où
       $v_y = 0$ ;
       - la PORTÉE : distance horizontale entre le lancement et le retour au
       sol ($y = 0$ de nouveau).
@@ -392,8 +392,8 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          A $90^\circ$ le tir est vertical : la portée est nulle (le projectile
-          retombe au point de départ). C'est un maximum de FLECHE, pas de
+          À $90^\circ$ le tir est vertical : la portée est nulle (le projectile
+          retombe au point de départ). C'est un maximum de FLÈCHE, pas de
           portée.
       - id: C
         text: "$30^\\circ$"
@@ -409,8 +409,8 @@ items:
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
           $60^\circ$ donne la même portée que $30^\circ$ (angles
-          complementaires : $\sin 120^\circ = \sin 60^\circ$), mais pas le
-          maximum, atteint a $45^\circ$.
+          complémentaires : $\sin 120^\circ = \sin 60^\circ$), mais pas le
+          maximum, atteint à $45^\circ$.
     correct_feedback: >
       Exact : la portée vaut $D = \dfrac{v_0^2 \sin(2\alpha)}{g}$, maximale
       quand $\sin(2\alpha) = 1$, soit $2\alpha = 90^\circ$, donc
@@ -427,7 +427,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Une particule chargée penetre avec une vitesse $\vec v_0$ dans un champ
+      Une particule chargée pénètre avec une vitesse $\vec v_0$ dans un champ
       magnétique uniforme $\vec B$ perpendiculaire à $\vec v_0$ (poids négligé).
       Quelle est la nature de son mouvement dans le champ ?
     type: mcq
@@ -442,7 +442,7 @@ items:
         feedback: >
           C'est confondre la force de Lorentz avec une force constante comme le
           poids. La force $\vec F = q\vec v\wedge\vec B$ n'a pas une direction
-          fixe : elle reste perpendiculaire a une vitesse qui tourne. Une force
+          fixe : elle reste perpendiculaire à une vitesse qui tourne. Une force
           de norme constante toujours perpendiculaire à $\vec v$ donne un
           cercle, pas une parabole.
       - id: C
@@ -452,7 +452,7 @@ items:
         feedback: >
           La force de Lorentz est perpendiculaire à $\vec v$ : elle ne travaille
           pas, donc la norme de la vitesse ne change pas ($dv/dt = 0$). Elle
-          devie la particule sans l'accélérer ni la ralentir.
+          dévie la particule sans l'accélérer ni la ralentir.
       - id: D
         text: "Rectiligne uniforme : aucune force ne vient dévier la particule chargée de sa direction initiale de propagation"
         correct: false
@@ -462,7 +462,7 @@ items:
           n'est pas nulle (sa norme vaut $|q|\,v_0\,B$) : elle courbe bel et
           bien la trajectoire. Le mouvement n'est pas rectiligne.
     correct_feedback: >
-      Oui : $\vec F = q\vec v\wedge\vec B$ est toujours perpendiculaire a
+      Oui : $\vec F = q\vec v\wedge\vec B$ est toujours perpendiculaire à
       $\vec v$. Sa composante tangentielle étant nulle, la norme $v = v_0$ reste
       constante ; sa composante normale courbe la trajectoire en un cercle de
       rayon $R = \dfrac{m\,v_0}{|q|\,B}$. C'est un mouvement circulaire uniforme.
@@ -499,10 +499,10 @@ items:
           repart, mais le mouvement horizontal n'a aucune raison d'en faire
           autant : les deux sont indépendants.
       - id: B
-        text: "Il se poursuit a vitesse constante pendant tout le vol, sans jamais ralentir ni accélérer"
+        text: "Il se poursuit à vitesse constante pendant tout le vol, sans jamais ralentir ni accélérer"
         correct: true
       - id: C
-        text: "Il s'arrete completement au sommet de la trajectoire, en même temps que le ballon cesse de monter"
+        text: "Il s'arrête complètement au sommet de la trajectoire, en même temps que le ballon cesse de monter"
         correct: false
         misconception: mc.physics.pc_chute_plans.vitesse-nulle-au-sommet
         feedback: >
@@ -510,7 +510,7 @@ items:
           l'horizontale : au sommet, le ballon garde exactement sa vitesse
           horizontale de départ.
       - id: D
-        text: "Il accelere progressivement du début a la fin du vol, car le poids agit sur tout le mouvement"
+        text: "Il accélère progressivement du début à la fin du vol, car le poids agit sur tout le mouvement"
         correct: false
         misconception: mc.physics.pc_chute_plans.poids-agit-sur-lhorizontale
         feedback: >
@@ -522,8 +522,8 @@ items:
       vitesse horizontale ne change jamais pendant tout le vol.
     solution: |
       Seul le poids agit, et il est vertical : sa projection horizontale est
-      nulle a tout instant, donc $a_x = 0$ et $v_x$ reste constante du début
-      a la fin du vol, indépendamment de ce que fait $v_y$.
+      nulle à tout instant, donc $a_x = 0$ et $v_x$ reste constante du début
+      à la fin du vol, indépendamment de ce que fait $v_y$.
 
   - id: CMP-8
     rung: "R0"
@@ -532,12 +532,12 @@ items:
     tags: []
     stem: >
       On lance, avec exactement la même vitesse initiale (même valeur, même
-      angle), une balle de tennis et une boule de petanque, frottements de
+      angle), une balle de tennis et une boule de pétanque, frottements de
       l'air négligés. Laquelle va le plus loin ?
     type: mcq
     choices:
       - id: A
-        text: "La boule de petanque, plus lourde, va plus loin car elle est moins freinee par sa propre inertie"
+        text: "La boule de pétanque, plus lourde, va plus loin car elle est moins freinée par sa propre inertie"
         correct: false
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
@@ -545,7 +545,7 @@ items:
           ($\vec a = \vec g$) : une masse plus grande ne donne aucun
           avantage de portée.
       - id: B
-        text: "Impossible a dire sans connaître les masses exactes des deux objets"
+        text: "Impossible à dire sans connaître les masses exactes des deux objets"
         correct: false
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
@@ -556,19 +556,19 @@ items:
         text: "Aucune des deux : les deux suivent exactement la même trajectoire, quelle que soit leur masse"
         correct: true
       - id: D
-        text: "La balle de tennis, plus legere, va plus loin car elle est plus facile a propulser"
+        text: "La balle de tennis, plus légère, va plus loin car elle est plus facile à propulser"
         correct: false
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
           Sans frottements, la masse n'intervient nulle part dans le
-          mouvement : être plus legere ne donne aucun avantage de portée.
+          mouvement : être plus légère ne donne aucun avantage de portée.
     correct_feedback: >
       Exact : $\vec a = \vec g$ ne dépend pas de $m$. Mêmes conditions
       initiales, même accélération, donc même trajectoire, quelle que soit la
       masse.
     solution: |
       $$m\vec a = m\vec g \implies \vec a = \vec g$$
-      La masse se simplifie completement. A conditions initiales identiques,
+      La masse se simplifie complètement. À conditions initiales identiques,
       les deux objets suivent rigoureusement la même trajectoire.
 
   - id: CMP-9
@@ -587,16 +587,16 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.poids-agit-sur-lhorizontale
         feedback: >
-          Une force n'influence que les axes ou elle a une composante non
+          Une force n'influence que les axes où elle a une composante non
           nulle. Le poids étant purement vertical, sa composante horizontale
           est exactement nulle, pas seulement petite.
       - id: B
-        text: "Oui, completement : c'est elle qui fait ralentir puis repartir le ballon horizontalement, comme elle le fait verticalement"
+        text: "Oui, complètement : c'est elle qui fait ralentir puis repartir le ballon horizontalement, comme elle le fait verticalement"
         correct: false
         misconception: mc.physics.pc_chute_plans.poids-agit-sur-lhorizontale
         feedback: >
           C'est confondre les deux axes. Le poids agit uniquement sur l'axe
-          vertical ; l'axe horizontal n'est soumis a aucune force, donc a
+          vertical ; l'axe horizontal n'est soumis à aucune force, donc à
           aucun ralentissement.
       - id: C
         text: "Cela dépend de l'angle de lancement : plus l'angle est grand, plus le poids agit horizontalement"
@@ -610,12 +610,12 @@ items:
         text: "Non, aucun : une force purement verticale n'a pas de composante horizontale, donc elle ne peut pas modifier le mouvement horizontal"
         correct: true
     correct_feedback: >
-      Exact : projete sur l'axe horizontal, le poids donne une composante
+      Exact : projeté sur l'axe horizontal, le poids donne une composante
       nulle à chaque instant, donc $a_x = 0$ quel que soit l'angle de
       lancement.
     solution: |
       Le poids $\vec P = m\vec g$ est purement vertical. Sa projection sur
-      un axe horizontal vaut $0$ a tout instant, donc $a_x = 0$ : aucune
+      un axe horizontal vaut $0$ à tout instant, donc $a_x = 0$ : aucune
       force horizontale n'agit, quel que soit l'angle de lancement.
 
   - id: CMP-10
@@ -625,7 +625,7 @@ items:
     tags: []
     stem: >
       On étudie une chute libre verticale avec un axe $Oy$ orienté vers le
-      HAUT. Un élève écrit $a_y = +g$ au lieu de $a_y = -g$. D'ou vient cette
+      HAUT. Un élève écrit $a_y = +g$ au lieu de $a_y = -g$. D'où vient cette
       erreur ?
     type: mcq
     choices:
@@ -645,8 +645,8 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.signe-et-projection-mal-poses
         feedback: >
-          La masse n'est pas en cause ici : elle se simplifie des le départ
-          ($\vec a = \vec g$). L'erreur porte uniquement sur le signe, lie a
+          La masse n'est pas en cause ici : elle se simplifie dès le départ
+          ($\vec a = \vec g$). L'erreur porte uniquement sur le signe, lié à
           l'orientation de l'axe.
       - id: D
         text: "L'erreur vient d'avoir pris une vitesse initiale positive au lieu de la prendre négative sur cet axe"
@@ -657,15 +657,15 @@ items:
           erreur sur l'accélération (projection de $\vec g$), pas sur la
           vitesse initiale.
     correct_feedback: >
-      Avec $Oy$ vers le haut, $\vec g$ pointe dans le sens oppose a l'axe :
+      Avec $Oy$ vers le haut, $\vec g$ pointe dans le sens opposé à l'axe :
       $g_y = -g$, donc $a_y = -g$. Ce signe vient uniquement du choix
       d'orientation de l'axe, pas d'une règle universelle.
     solution: |
-      $Oy$ vers le haut, $\vec g$ vers le bas : $\vec g$ est oppose au sens
+      $Oy$ vers le haut, $\vec g$ vers le bas : $\vec g$ est opposé au sens
       de l'axe, donc sa composante est négative.
       $$a_y = g_y = -g$$
-      Avec $Oy$ vers le bas, on aurait trouve $a_y = +g$ : le signe suit le
-      choix d'axe, il n'est pas fixe une fois pour toutes.
+      Avec $Oy$ vers le bas, on aurait trouvé $a_y = +g$ : le signe suit le
+      choix d'axe, il n'est pas fixé une fois pour toutes.
 
   - id: CMP-11
     rung: "R1"
@@ -675,7 +675,7 @@ items:
     stem: >
       Une balle est lancée verticalement vers le haut avec une vitesse
       initiale $v_{0y}=9{,}8\ \text{m/s}$, depuis le sol. Elle atteint son
-      sommet a $t=1{,}0\ \text{s}$. Combien de temps met-elle, après ce
+      sommet à $t=1{,}0\ \text{s}$. Combien de temps met-elle, après ce
       sommet, pour retomber au sol ?
     type: mcq
     choices:
@@ -684,9 +684,9 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.descente-plus-courte-que-montee
         feedback: >
-          Aller plus vite a l'arrivée ne veut pas dire mettre moins de temps :
-          $y(t)$ est une parabole symétrique par rapport a son sommet, ce qui
-          impose une durée de descente égale a celle de la montée.
+          Aller plus vite à l'arrivée ne veut pas dire mettre moins de temps :
+          $y(t)$ est une parabole symétrique par rapport à son sommet, ce qui
+          impose une durée de descente égale à celle de la montée.
       - id: B
         text: "Exactement 1,0 s : la montée et la descente prennent le même temps, par symétrie de $y(t)$"
         correct: true
@@ -695,8 +695,8 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.descente-plus-courte-que-montee
         feedback: >
-          La vitesse s'annule justement AU sommet, a $t=1{,}0\ \text{s}$ : ce
-          n'est pas un délai supplémentaire, c'est l'instant même ou la
+          La vitesse s'annule justement AU sommet, à $t=1{,}0\ \text{s}$ : ce
+          n'est pas un délai supplémentaire, c'est l'instant même où la
           montée se termine et la descente commence.
       - id: D
         text: "Impossible à savoir sans connaître la hauteur exacte atteinte au sommet"
@@ -708,11 +708,11 @@ items:
           du sommet.
     correct_feedback: >
       $t_{sol} = 2\,t_{sommet}$ : la parabole $y(t)$ est symétrique par
-      rapport a son sommet, donc montée et descente prennent exactement le
+      rapport à son sommet, donc montée et descente prennent exactement le
       même temps, ici $1{,}0\ \text{s}$ chacune.
     solution: |
       $y(t) = v_{0y}t - \frac{1}{2}gt^2$ est une parabole en $t$, symétrique
-      par rapport a $t_{sommet}$. Donc $t_{sol} = 2\,t_{sommet} = 2{,}0\
+      par rapport à $t_{sommet}$. Donc $t_{sol} = 2\,t_{sommet} = 2{,}0\
       \text{s}$, soit $2{,}0 - 1{,}0 = 1{,}0\ \text{s}$ après le sommet.
 
   - id: CMP-12
@@ -721,7 +721,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Un projectile est lance avec une vitesse initiale de norme $v_0$,
+      Un projectile est lancé avec une vitesse initiale de norme $v_0$,
       faisant un angle $\alpha$ au-dessus de l'horizontale. Quelle est
       l'expression correcte de sa composante verticale initiale $v_{0y}$ ?
     type: mcq
@@ -749,7 +749,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.signe-et-projection-mal-poses
         feedback: >
-          Cela reviendrait a ignorer l'angle $\alpha$, comme si tout $v_0$
+          Cela reviendrait à ignorer l'angle $\alpha$, comme si tout $v_0$
           était vertical : ce n'est vrai que dans le cas particulier
           $\alpha = 90^\circ$.
     correct_feedback: >
@@ -759,7 +759,7 @@ items:
     solution: |
       La projection de $\vec v_0$ sur l'axe vertical $Oy$ donne
       $v_{0y} = v_0\sin\alpha$, et sur l'axe horizontal $Ox$,
-      $v_{0x} = v_0\cos\alpha$ — deux fonctions trigonometriques distinctes
+      $v_{0x} = v_0\cos\alpha$ — deux fonctions trigonométriques distinctes
       pour deux axes distincts.
 
   - id: CMP-13
@@ -768,7 +768,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Pour un projectile soumis uniquement a son poids (frottements
+      Pour un projectile soumis uniquement à son poids (frottements
       négligés), pourquoi peut-on affirmer que $a_x = 0$ à chaque instant du
       vol ?
     type: mcq
@@ -801,7 +801,7 @@ items:
         correct: true
     correct_feedback: >
       Oui : le poids est la seule force, et il est purement vertical, donc sa
-      composante sur $Ox$ est nulle a tout instant, d'ou $a_x=0$ tout au long
+      composante sur $Ox$ est nulle à tout instant, d'où $a_x=0$ tout au long
       du vol.
     solution: |
       Bilan : seul $\vec P = m\vec g$ agit. Projection sur $Ox$ :
@@ -815,7 +815,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Un projectile est lance avec $v_0 = 20\ \text{m/s}$ et $\alpha=45^\circ$
+      Un projectile est lancé avec $v_0 = 20\ \text{m/s}$ et $\alpha=45^\circ$
       (donc $\sin\alpha=\cos\alpha\approx 0{,}71$, $\cos^2\alpha=0{,}50$,
       $\tan\alpha=1{,}0$), $g\approx 9{,}8\ \text{m/s}^2$. Quelle est
       l'équation de sa trajectoire $y(x)$ ?
@@ -874,11 +874,11 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
-          Elle avait déjà disparu bien avant : des la deuxième loi de Newton,
+          Elle avait déjà disparu bien avant : dès la deuxième loi de Newton,
           $\vec a_G = \vec g$ ne contient plus $m$. L'élimination du temps
-          n'a rien simplifie de plus a ce sujet.
+          n'a rien simplifié de plus à ce sujet.
       - id: B
-        text: "Elle n'apparaît nulle part : elle a déjà disparu des la deuxième loi de Newton ($\\vec a_G = \\vec g$), avant même d'écrire $x(t)$ et $y(t)$"
+        text: "Elle n'apparaît nulle part : elle a déjà disparu dès la deuxième loi de Newton ($\\vec a_G = \\vec g$), avant même d'écrire $x(t)$ et $y(t)$"
         correct: true
       - id: C
         text: "Elle est cachée dans le terme $g$, qui dépend en réalité légèrement de la masse du projectile considéré"
@@ -893,17 +893,17 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.masse-influe-en-chute-libre
         feedback: >
-          $v_0$ est une donnée du problème (la vitesse a laquelle l'objet est
-          lance), pas une conséquence de la masse de qui que ce soit dans
+          $v_0$ est une donnée du problème (la vitesse à laquelle l'objet est
+          lancé), pas une conséquence de la masse de qui que ce soit dans
           cette équation.
     correct_feedback: >
-      Exact : $m$ disparaît des la deuxième loi de Newton
-      ($\vec a_G = \vec g$), donc elle n'a jamais figure dans $x(t)$, $y(t)$,
+      Exact : $m$ disparaît dès la deuxième loi de Newton
+      ($\vec a_G = \vec g$), donc elle n'a jamais figuré dans $x(t)$, $y(t)$,
       ni dans $y(x)$.
     solution: |
-      $m\vec a_G = m\vec g \implies \vec a_G = \vec g$ : $m$ se simplifie des
+      $m\vec a_G = m\vec g \implies \vec a_G = \vec g$ : $m$ se simplifie dès
       cette première étape. Toutes les équations qui suivent ($x(t)$, $y(t)$,
-      $y(x)$) en heritent, sans jamais faire reapparaitre $m$.
+      $y(x)$) en héritent, sans jamais faire réapparaître $m$.
 
   - id: CMP-16
     rung: "R3"
@@ -922,7 +922,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          Ce calcul oublie completement le second terme
+          Ce calcul oublie complètement le second terme
           ($0{,}01225\,x^2$) de l'équation.
       - id: B
         text: "$y \\approx 7{,}4\\ \\text{m}$"
@@ -956,9 +956,9 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Un ballon est lance avec $v_0 = 18\ \text{m/s}$, $\sin\alpha = 0{,}50$
+      Un ballon est lancé avec $v_0 = 18\ \text{m/s}$, $\sin\alpha = 0{,}50$
       (donc $v_{0y}=9{,}0\ \text{m/s}$), $g\approx 9{,}8\ \text{m/s}^2$.
-      Quelle est la fleche du tir ?
+      Quelle est la flèche du tir ?
     type: mcq
     choices:
       - id: A
@@ -967,7 +967,7 @@ items:
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
           C'est la formule de la PORTÉE ($v_0^2\sin(2\alpha)/g$) qui a été
-          utilisée ici, pas celle de la fleche.
+          utilisée ici, pas celle de la flèche.
       - id: B
         text: "$f \\approx 8{,}3\\ \\text{m}$"
         correct: false
@@ -980,7 +980,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          Ce calcul utilise $v_0^2$ au lieu de $v_{0y}^2$ : la fleche ne
+          Ce calcul utilise $v_0^2$ au lieu de $v_{0y}^2$ : la flèche ne
           dépend que de la composante VERTICALE de la vitesse initiale.
       - id: D
         text: "$f \\approx 4{,}1\\ \\text{m}$"
@@ -1001,32 +1001,32 @@ items:
     tags: []
     stem: >
       Pour un même angle de lancement $\alpha$, on double la vitesse initiale
-      $v_0$ d'un tir. Que deviennent la fleche $f$ et la portée $D$ ?
+      $v_0$ d'un tir. Que deviennent la flèche $f$ et la portée $D$ ?
     type: mcq
     choices:
       - id: A
-        text: "Elles sont toutes les deux multipliees par 4, car $f$ et $D$ dependent de $v_0^2$"
+        text: "Elles sont toutes les deux multipliées par 4, car $f$ et $D$ dépendent de $v_0^2$"
         correct: true
       - id: B
-        text: "Elles sont toutes les deux multipliees par 2, comme $v_0$"
+        text: "Elles sont toutes les deux multipliées par 2, comme $v_0$"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          $f$ et $D$ dependent de $v_0^2$, pas de $v_0$ : doubler $v_0$
+          $f$ et $D$ dépendent de $v_0^2$, pas de $v_0$ : doubler $v_0$
           multiplie donc $v_0^2$ par $4$, pas par $2$.
       - id: C
-        text: "Seule la portée double ; la fleche ne change pas, car elle ne dépend que de l'angle"
+        text: "Seule la portée double ; la flèche ne change pas, car elle ne dépend que de l'angle"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
           $f=v_0^2\sin^2\alpha/(2g)$ dépend elle aussi de $v_0^2$ : elle
           change avec $v_0$, exactement comme la portée.
       - id: D
-        text: "Elles sont toutes les deux multipliees par 8"
+        text: "Elles sont toutes les deux multipliées par 8"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          $f$ et $D$ dependent de $v_0^2$ (une puissance 2), pas de $v_0^3$ :
+          $f$ et $D$ dépendent de $v_0^2$ (une puissance 2), pas de $v_0^3$ :
           doubler $v_0$ multiplie donc par $2^2=4$, pas par $2^3=8$.
     correct_feedback: >
       $f$ et $D$ contiennent toutes deux $v_0^2$ et rien d'autre en $v_0$ :
@@ -1045,46 +1045,46 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Deux tirs, a la même vitesse $v_0$, sont effectues avec des angles
-      complementaires $\alpha_1 = 20^\circ$ et $\alpha_2 = 70^\circ$. Que
+      Deux tirs, à la même vitesse $v_0$, sont effectués avec des angles
+      complémentaires $\alpha_1 = 20^\circ$ et $\alpha_2 = 70^\circ$. Que
       peut-on affirmer ?
     type: mcq
     choices:
       - id: A
-        text: "Les deux tirs ont la même portée ET la même fleche, puisque les angles sont complementaires"
+        text: "Les deux tirs ont la même portée ET la même flèche, puisque les angles sont complémentaires"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          Seule la portée est égale pour des angles complementaires
-          ($\sin(2\alpha)$ identique). La fleche dépend de $\sin^2\alpha$,
-          qui diffère : le tir le plus incline monte plus haut.
+          Seule la portée est égale pour des angles complémentaires
+          ($\sin(2\alpha)$ identique). La flèche dépend de $\sin^2\alpha$,
+          qui diffère : le tir le plus incliné monte plus haut.
       - id: B
-        text: "Les deux tirs ont la même portée, mais le tir a $70^\\circ$ a la fleche la plus grande"
+        text: "Les deux tirs ont la même portée, mais le tir à $70^\\circ$ a la flèche la plus grande"
         correct: true
       - id: C
-        text: "Le tir a $70^\\circ$ a la plus grande portée, car un angle plus grand rapproche le tir de la verticale, donc du maximum"
+        text: "Le tir à $70^\\circ$ a la plus grande portée, car un angle plus grand rapproche le tir de la verticale, donc du maximum"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          La portée dépend de $\sin(2\alpha)$, maximale a $45^\circ$ puis
+          La portée dépend de $\sin(2\alpha)$, maximale à $45^\circ$ puis
           redescendante : $20^\circ$ et $70^\circ$ donnent en réalité la
           MÊME portée, ni l'un ni l'autre n'est supérieur.
       - id: D
-        text: "Le tir a $20^\\circ$ a la plus grande fleche, car un angle plus petit donne un tir plus tendu et plus efficace"
+        text: "Le tir à $20^\\circ$ a la plus grande flèche, car un angle plus petit donne un tir plus tendu et plus efficace"
         correct: false
         misconception: mc.physics.pc_chute_plans.portee-fleche-et-angle-mal-maitrises
         feedback: >
-          C'est l'inverse : la fleche $f=v_0^2\sin^2\alpha/(2g)$ croit avec
-          $\alpha$. Le tir le plus incline ($70^\circ$) monte plus haut, pas
-          celui a $20^\circ$.
+          C'est l'inverse : la flèche $f=v_0^2\sin^2\alpha/(2g)$ croît avec
+          $\alpha$. Le tir le plus incliné ($70^\circ$) monte plus haut, pas
+          celui à $20^\circ$.
     correct_feedback: >
       $\sin(2\times20^\circ)=\sin(2\times70^\circ)$ : même portée. Mais
-      $\sin^2(70^\circ) > \sin^2(20^\circ)$ : le tir le plus incline a la
-      fleche la plus grande.
+      $\sin^2(70^\circ) > \sin^2(20^\circ)$ : le tir le plus incliné a la
+      flèche la plus grande.
     solution: |
       Portée : $\sin(2\alpha_1)=\sin(40^\circ)=\sin(140^\circ)=\sin(2\alpha_2)$
-      (angles complementaires), donc $D_1=D_2$.
-      Fleche : $\sin^2(70^\circ) > \sin^2(20^\circ)$, donc $f_2 > f_1$.
+      (angles complémentaires), donc $D_1=D_2$.
+      Flèche : $\sin^2(70^\circ) > \sin^2(20^\circ)$, donc $f_2 > f_1$.
 
   - id: CMP-20
     rung: "R6"
@@ -1103,7 +1103,7 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.force-de-lorentz-mal-comprise
         feedback: >
-          Contrairement a la chute libre (ou la masse disparaît), le SIGNE
+          Contrairement à la chute libre (où la masse disparaît), le SIGNE
           de la charge intervient directement dans le sens de
           $\vec F = q\vec v\wedge\vec B$ : il ne disparaît pas.
       - id: B
@@ -1128,11 +1128,11 @@ items:
     correct_feedback: >
       $R=mv_0/(|q|B)$ est identique pour les deux (même $|q|$), mais le sens
       de $\vec F=q\vec v\wedge\vec B$ s'inverse avec le signe de $q$ : les
-      deux cercles sont courbes en sens opposés.
+      deux cercles sont courbés en sens opposés.
     solution: |
       Même $m$, $v_0$, $|q|$, $B$ donc même $R$. Mais
       $\vec F = q\vec v\wedge\vec B$ change de sens quand $q$ change de
-      signe : les deux trajectoires sont deux cercles de même rayon, courbes
+      signe : les deux trajectoires sont deux cercles de même rayon, courbés
       de part et d'autre de la direction initiale.
 
   - id: CMP-21
@@ -1144,7 +1144,7 @@ items:
       Le rayon de la trajectoire circulaire d'une particule chargée dans un
       champ magnétique uniforme vaut $R = \dfrac{m\,v_0}{|q|\,B}$. Laquelle
       de ces modifications, prise seule (toutes les autres grandeurs restant
-      fixees), AUGMENTE ce rayon ?
+      fixées), AUGMENTE ce rayon ?
     type: mcq
     choices:
       - id: A
@@ -1178,7 +1178,7 @@ items:
     solution: |
       $$R = \frac{m\,v_0}{|q|\,B}$$
       Seule une augmentation du numérateur ($m$ ou $v_0$) augmente $R$.
-      Parmi les options, seule l'augmentation de $v_0$ correspond a ce cas.
+      Parmi les options, seule l'augmentation de $v_0$ correspond à ce cas.
 
   - id: CMP-22
     rung: "R11"
@@ -1186,7 +1186,7 @@ items:
     skill_code: pc_chute_plans
     tags: []
     stem: >
-      Un jet d'eau est lance avec $v_0 = 15\ \text{m/s}$, $\sin\alpha =
+      Un jet d'eau est lancé avec $v_0 = 15\ \text{m/s}$, $\sin\alpha =
       0{,}60$, $\cos\alpha = 0{,}80$, $g\approx 9{,}8\ \text{m/s}^2$ (sol
       horizontal, frottements négligés). Quelle est la portée de ce jet ?
     type: mcq
@@ -1206,15 +1206,15 @@ items:
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          C'est la formule de la FLECHE ($v_{0y}^2/(2g)$) qui a été utilisée
+          C'est la formule de la FLÈCHE ($v_{0y}^2/(2g)$) qui a été utilisée
           ici, pas celle de la portée.
       - id: D
         text: "$D \\approx 16{,}5\\ \\text{m}$"
         correct: false
         misconception: mc.physics.pc_chute_plans.equation-de-trajectoire-mal-etablie
         feedback: >
-          Les composantes ont été inversées : c'est $v_{0x}$ (horizontale)
-          qui multiplie $t_{portee}$ pour donner une distance, pas $v_{0y}$.
+          C'est $v_{0x}$ (horizontale) qui multiplie $t_{portee}$ pour donner
+          une distance, pas $v_{0y}$.
     correct_feedback: >
       $D = v_0^2\sin(2\alpha)/g = 15^2\times2\times0{,}60\times0{,}80/9{,}8
       = 216/9{,}8 \approx 22{,}0\ \text{m}$.
@@ -1222,7 +1222,7 @@ items:
       $v_{0x}=12\ \text{m/s}$, $v_{0y}=9{,}0\ \text{m/s}$,
       $t_{portee}=2v_{0y}/g\approx1{,}84\ \text{s}$.
       $$
-      D = v_{0x}\times t_{portee} \approx 12\times1{,}84 \approx
+      D = v_{0x}\times t_{portée} \approx 12\times1{,}84 \approx
       22{,}0\ \text{m}
       $$
 
@@ -1236,7 +1236,7 @@ items:
       vitesse initiale $v_0 = 8{,}0\ \text{m/s}$ (donc $\alpha=0^\circ$,
       $v_{0y}=0$), frottements négligés. Elle heurte le sol en contrebas
       après une trajectoire courbe. Que vaut sa vitesse horizontale juste
-      avant l'impact, comparée a $v_0$ ?
+      avant l'impact, comparée à $v_0$ ?
     type: mcq
     choices:
       - id: A
@@ -1245,9 +1245,9 @@ items:
         misconception: mc.physics.pc_chute_plans.vx-varie-pendant-le-vol
         feedback: >
           Le poids, qui provoque la chute, est purement vertical : il ne
-          communique aucune vitesse supplémentaire a l'axe horizontal.
+          communique aucune vitesse supplémentaire à l'axe horizontal.
       - id: B
-        text: "Elle vaut encore exactement $8{,}0\\ \\text{m/s}$ : que le sol soit plus bas que le point de lancement ne change rien a $a_x=0$"
+        text: "Elle vaut encore exactement $8{,}0\\ \\text{m/s}$ : que le sol soit plus bas que le point de lancement ne change rien à $a_x=0$"
         correct: true
       - id: C
         text: "Elle est inférieure à $8{,}0\\ \\text{m/s}$, car une partie de la vitesse initiale se convertit progressivement en vitesse verticale"
@@ -1258,7 +1258,7 @@ items:
           en $v_y$, elle reste intacte pendant que $v_y$ se construit
           séparément sous l'effet de $g$.
       - id: D
-        text: "Impossible a dire sans connaître la hauteur de la falaise"
+        text: "Impossible à dire sans connaître la hauteur de la falaise"
         correct: false
         misconception: mc.physics.pc_chute_plans.vx-varie-pendant-le-vol
         feedback: >
@@ -1266,12 +1266,12 @@ items:
           la hauteur de chute : $v_x$ reste $v_{0x}$, hauteur connue ou non.
     correct_feedback: >
       $a_x=0$ tout au long du vol, quelle que soit la hauteur de la falaise :
-      $v_x$ reste égale à $v_0=8{,}0\ \text{m/s}$ du lancer jusqu'a
+      $v_x$ reste égale à $v_0=8{,}0\ \text{m/s}$ du lancer jusqu'à
       l'impact.
     solution: |
       Seul le poids agit, purement vertical : $a_x=0$ à chaque instant, quel
       que soit le niveau du sol d'arrivée. $v_x(t)=v_{0x}=8{,}0\ \text{m/s}$
-      reste donc constante jusqu'a l'impact.
+      reste donc constante jusqu'à l'impact.
 
   - id: CMP-24
     rung: "R11"
@@ -1281,10 +1281,10 @@ items:
     stem: >
       Dans toute cette étude, on suppose les frottements de l'air
       négligeables. Dans un chapitre précédent, on a vu qu'un objet tombant
-      avec frottements fluides finit par atteindre un régime permanent, a
+      avec frottements fluides finit par atteindre un régime permanent, à
       vitesse limite constante. Un élève affirme : « Même ici, si le vol dure
       assez longtemps, la vitesse horizontale $v_x$ finira par se stabiliser
-      a une valeur limite, à cause de l'air. » Que penser de cette
+      à une valeur limite, à cause de l'air. » Que penser de cette
       affirmation, dans le cadre du modèle étudié ici (frottements
       négligés) ?
     type: mcq
@@ -1296,7 +1296,7 @@ items:
         feedback: >
           Cela importe le résultat d'un AUTRE modèle (avec frottements). Ici,
           les frottements sont explicitement négligés : rien ne peut faire
-          varier $v_x$, ni la stabiliser a une limite.
+          varier $v_x$, ni la stabiliser à une limite.
       - id: B
         text: "Elle est vraie uniquement pour de très longues portées, où les frottements de l'air finissent par ne plus pouvoir être négligés"
         correct: false
@@ -1304,7 +1304,7 @@ items:
         feedback: >
           L'hypothèse « frottements négligés » est posée pour tout le
           problème, pas seulement pour les courtes distances : elle ne
-          s'efface pas d'elle-même au-dela d'une certaine portée.
+          s'efface pas d'elle-même au-delà d'une certaine portée.
       - id: C
         text: "Elle est hors-sujet ici : le modèle étudié néglige explicitement les frottements, donc $v_x = v_{0x}$ reste rigoureusement constante, sans jamais tendre vers une valeur limite"
         correct: true
@@ -1314,7 +1314,7 @@ items:
         misconception: mc.physics.pc_chute_plans.vx-varie-pendant-le-vol
         feedback: >
           Dans CE modèle (frottements négligés), aucune des deux composantes
-          ne se stabilise a une limite : $v_y$ croit indéfiniment en valeur
+          ne se stabilise à une limite : $v_y$ croît indéfiniment en valeur
           absolue, elle ne plafonne pas non plus.
     correct_feedback: >
       Le régime permanent avec vitesse limite est un résultat du modèle AVEC
@@ -1324,7 +1324,7 @@ items:
     solution: |
       Aucune force horizontale n'agit ($a_x=0$) tant que les frottements sont
       négligés : $v_x=v_{0x}$ constante. Le régime permanent / vitesse
-      limite appartient a un modèle différent (chute avec frottements), non
+      limite appartient à un modèle différent (chute avec frottements), non
       applicable ici par hypothèse.
 
   # ══════════════════════════════════════════════════════════════
@@ -1337,10 +1337,10 @@ items:
     skill_code: pc_chute_plans
     tags: [misconception_driven, frottement_fluide, utilisation]
     stem: >
-      Un solide de masse $m$ tombe verticalement dans un fluide, soumis a un
+      Un solide de masse $m$ tombe verticalement dans un fluide, soumis à un
       frottement linéaire $\vec f = -k\vec v$. Après un certain temps, sa
       vitesse atteint la valeur limite $v_\ell$ et ne varie plus. Que peut-on
-      affirmer, a cet instant, sur l'accélération et sur la force de
+      affirmer, à cet instant, sur l'accélération et sur la force de
       frottement ?
     type: mcq
     choices:
@@ -1353,7 +1353,7 @@ items:
         misconception: mc.physics.pc_chute_plans.frottement-disparait-a-vlim
         also_reveals: []
         feedback: >
-          Somme nulle ne veut pas dire absence de force. A $v_\ell$, le
+          Somme nulle ne veut pas dire absence de force. À $v_\ell$, le
           frottement est au contraire maximal, exactement égal au poids
           ($k v_\ell = mg$) : c'est leur somme qui s'annule, pas le
           frottement lui-même.
@@ -1363,8 +1363,8 @@ items:
         misconception: mc.physics.pc_chute_plans.acceleration-indefinie-avec-frottement
         also_reveals: []
         feedback: >
-          C'est l'inverse : le frottement croit avec $v$ et finit par
-          egaler le poids, ce qui annule l'accélération. Une vraie vitesse
+          C'est l'inverse : le frottement croît avec $v$ et finit par
+          égaler le poids, ce qui annule l'accélération. Une vraie vitesse
           limite existe ; ce n'est pas une illusion de mesure.
       - id: D
         text: "$v_\\ell$ est la même pour tous les objets, quelle que soit leur masse, comme en chute libre sans frottement"
@@ -1376,16 +1376,16 @@ items:
           $v_\ell = mg/k$ contient $m$ : deux objets de masses différentes
           n'ont pas la même vitesse limite.
     correct_feedback: >
-      Exact : a $v_\ell$, $dv/dt=0$ donc la somme des forces est nulle, ce
+      Exact : à $v_\ell$, $dv/dt=0$ donc la somme des forces est nulle, ce
       qui impose $k v_\ell = mg$ — le frottement y est maximal, égal au
       poids, pas nul.
     solution: |
       Bilan : poids $mg$ et frottement $kv$ (frottement linéaire), axe
-      oriente vers le bas.
+      orienté vers le bas.
       $$m\frac{dv}{dt} = mg - kv \implies \frac{dv}{dt} = g - \frac{k}{m}v$$
-      A $v_\ell$, l'accélération est nulle :
+      À $v_\ell$, l'accélération est nulle :
       $$g - \frac{k}{m}v_\ell = 0 \implies k v_\ell = mg$$
-      Le frottement est donc maximal a cet instant, exactement égal au
+      Le frottement est donc maximal à cet instant, exactement égal au
       poids ; c'est leur somme (donc l'accélération) qui s'annule, pas le
       frottement.
 
@@ -1399,31 +1399,31 @@ items:
       initiale dans un liquide visqueux ; le frottement est linéaire, de
       coefficient $k=2{,}0\ \text{kg/s}$ ($g\approx9{,}8\ \text{m/s}^2$). La
       2e loi donne $\dfrac{dv}{dt}=9{,}8-10{,}0\,v$ ($v$ en m/s, $t$ en s).
-      Que valent l'accélération a $t=0$ et la vitesse limite $v_\ell$ ?
+      Que valent l'accélération à $t=0$ et la vitesse limite $v_\ell$ ?
     type: mcq
     choices:
       - id: A
-        text: "$v_\\ell$ correspond à l'instant ou le frottement s'annule completement ; comme $k=2{,}0\\ \\text{kg/s}\\neq 0$, cette bille n'atteint jamais de vitesse limite"
+        text: "$v_\\ell$ correspond à l'instant où le frottement s'annule complètement ; comme $k=2{,}0\\ \\text{kg/s}\\neq 0$, cette bille n'atteint jamais de vitesse limite"
         correct: false
         misconception: mc.physics.pc_chute_plans.frottement-disparait-a-vlim
         also_reveals: []
         feedback: >
-          $v_\ell$ ne correspond pas a un frottement nul, mais a une
+          $v_\ell$ ne correspond pas à un frottement nul, mais à une
           accélération nulle : le frottement, lui, est alors maximal
           ($k v_\ell = mg$). Cette bille atteint bien une vitesse limite,
-          comme tout objet soumis a un frottement qui croit avec $v$.
+          comme tout objet soumis à un frottement qui croît avec $v$.
       - id: B
-        text: "A $t=0$, $a=9{,}8\\ \\text{m/s}^2$, et cette accélération continue de croitre par la suite : la vitesse de la bille augmente donc indéfiniment"
+        text: "À $t=0$, $a=9{,}8\\ \\text{m/s}^2$, et cette accélération continue de croître par la suite : la vitesse de la bille augmente donc indéfiniment"
         correct: false
         misconception: mc.physics.pc_chute_plans.acceleration-indefinie-avec-frottement
         also_reveals: []
         feedback: >
           C'est l'inverse : à mesure que $v$ augmente, le frottement $kv$
           augmente aussi et se rapproche du poids, donc l'accélération
-          DIMINUE. Elle s'annule a $v_\ell=0{,}98\ \text{m/s}$ ; la vitesse
-          ne croit pas indéfiniment.
+          DIMINUE. Elle s'annule à $v_\ell=0{,}98\ \text{m/s}$ ; la vitesse
+          ne croît pas indéfiniment.
       - id: C
-        text: "A $t=0$, $a=9{,}8\\ \\text{m/s}^2$ (comme en chute libre, le frottement est nul car $v=0$) ; en annulant l'accélération dans l'équation, $v_\\ell = mg/k = 0{,}98\\ \\text{m/s}$"
+        text: "À $t=0$, $a=9{,}8\\ \\text{m/s}^2$ (comme en chute libre, le frottement est nul car $v=0$) ; en annulant l'accélération dans l'équation, $v_\\ell = mg/k = 0{,}98\\ \\text{m/s}$"
         correct: true
       - id: D
         text: "$v_\\ell = mg/k$ ne dépend en réalité pas de $m$ : une bille deux fois plus lourde, dans le même liquide, atteindrait exactement la même vitesse limite $0{,}98\\ \\text{m/s}$"
@@ -1435,14 +1435,14 @@ items:
           deux fois plus lourde aurait $v_\ell$ deux fois plus grand
           ($1{,}96\ \text{m/s}$), pas la même valeur.
     correct_feedback: >
-      Exact : a $t=0$, $v=0$ donc le frottement est nul et
+      Exact : à $t=0$, $v=0$ donc le frottement est nul et
       $a=g=9{,}8\ \text{m/s}^2$ (comme en chute libre) ; en annulant
       l'accélération, $v_\ell = mg/k = 0{,}20\times9{,}8/2{,}0 =
       0{,}98\ \text{m/s}$.
     solution: |
       Régime initial ($v=0$) :
       $$a(0) = 9{,}8 - 10{,}0\times0 = 9{,}8\ \text{m/s}^2$$
-      comme en chute libre, le frottement étant nul a cet instant.
+      comme en chute libre, le frottement étant nul à cet instant.
       Vitesse limite ($a=0$) :
       $$
       0 = 9{,}8 - 10{,}0\,v_\ell \implies v_\ell = \frac{9{,}8}{10{,}0} =
@@ -1474,7 +1474,7 @@ items:
           maximal et égal au poids ($kv_\ell = mg$). Ce qui s'annule, c'est
           la somme des forces, pas le frottement lui-même.
       - id: B
-        text: "Les deux courbes montent vers des paliers différents : la bille $m_2$ (la plus lourde) se stabilise a une vitesse limite plus grande, car $v_\\ell = mg/k$ croit avec $m$"
+        text: "Les deux courbes montent vers des paliers différents : la bille $m_2$ (la plus lourde) se stabilise à une vitesse limite plus grande, car $v_\\ell = mg/k$ croît avec $m$"
         correct: true
       - id: C
         text: "Ce ne sont pas de vrais paliers : si l'enregistrement durait plus longtemps, les deux courbes continueraient tranquillement de monter"
@@ -1496,15 +1496,15 @@ items:
           frottement, $v_\ell=mg/k$ dépend de $m$ : la bille la plus lourde
           atteint un palier plus haut.
     correct_feedback: >
-      Exact : $v_\ell = mg/k$ croit avec $m$ (a $k$ égal), donc la bille la
-      plus lourde ($m_2$) se stabilise a une vitesse limite plus grande que
-      la bille $m_1$ — contraste direct avec la chute libre, ou la masse
+      Exact : $v_\ell = mg/k$ croît avec $m$ (à $k$ égal), donc la bille la
+      plus lourde ($m_2$) se stabilise à une vitesse limite plus grande que
+      la bille $m_1$ — contraste direct avec la chute libre, où la masse
       n'intervenait pas.
     solution: |
-      $v_\ell = mg/k$, a $k$ fixe (même forme). Une masse plus grande donne
+      $v_\ell = mg/k$, à $k$ fixe (même forme). Une masse plus grande donne
       un $v_\ell$ plus grand : la courbe de $m_2$ monte vers une asymptote
       plus haute que celle de $m_1$. C'est « la masse qui revient » par
-      rapport a la chute libre (chapitre 2 a 3), ou $v_\ell$ n'existait même
+      rapport à la chute libre (chapitre 2 à 3), où $v_\ell$ n'existait même
       pas ($a=g$ pour tous, quelle que soit la masse).
 
   # ══════════════════════════════════════════════════════════════
@@ -1517,19 +1517,19 @@ items:
     skill_code: pc_chute_plans
     tags: [misconception_driven, methode_euler, utilisation]
     stem: >
-      Dans la méthode d'Euler appliquee a une équation différentielle
+      Dans la méthode d'Euler appliquée à une équation différentielle
       $\dfrac{dv}{dt}=a(v)$, avec un pas de temps $\Delta t$, comment
       obtient-on $v_{i+1}$ à partir de $v_i$ ?
     type: mcq
     choices:
       - id: A
-        text: "$v_{i+1}=v_i+a_i$, ou $a_i$ est l'accélération calculée à partir de $v_i$"
+        text: "$v_{i+1}=v_i+a_i$, où $a_i$ est l'accélération calculée à partir de $v_i$"
         correct: false
         misconception: mc.physics.pc_chute_plans.euler-oubli-dt
         also_reveals: []
         feedback: >
           Cette expression additionne une vitesse et une accélération :
-          incoherence dimensionnelle. Il manque le facteur $\Delta t$
+          incohérence dimensionnelle. Il manque le facteur $\Delta t$
           (accélération x temps = vitesse).
       - id: B
         text: "$v_{i+1}=v_i+g\\,\\Delta t$, en gardant $a=g$ fixe à chaque pas"
@@ -1537,8 +1537,8 @@ items:
         misconception: mc.physics.pc_chute_plans.euler-pente-non-recalculee
         also_reveals: []
         feedback: >
-          Garder $a=g$ fixe revient a ignorer tout frottement (ou toute
-          autre force dépendant de $v$) : ca redonne la chute libre, pas la
+          Garder $a=g$ fixe revient à ignorer tout frottement (ou toute
+          autre force dépendant de $v$) : ça redonne la chute libre, pas la
           solution de l'équation différentielle étudiée.
       - id: C
         text: "$v_{i+1}$ est la valeur exacte de $v$ à l'instant $t_{i+1}$, quel que soit le pas $\\Delta t$ choisi"
@@ -1551,11 +1551,11 @@ items:
           qu'approximativement. L'écart avec la vraie courbe se réduit
           quand $\Delta t$ diminue, sans jamais s'annuler pour un pas fini.
       - id: D
-        text: "$v_{i+1}=v_i+a_i\\,\\Delta t$, avec $a_i$ recalcule à chaque pas à partir de l'équation différentielle en $v_i$"
+        text: "$v_{i+1}=v_i+a_i\\,\\Delta t$, avec $a_i$ recalculé à chaque pas à partir de l'équation différentielle en $v_i$"
         correct: true
     correct_feedback: >
       Exact : c'est la formule d'Euler. Le facteur $\Delta t$ est
-      indispensable (homogénéité), et $a_i$ doit être recalcule à chaque
+      indispensable (homogénéité), et $a_i$ doit être recalculé à chaque
       pas à partir de $v_i$ courant, sinon on perd l'effet de la force qui
       dépend de $v$.
     solution: |
@@ -1563,9 +1563,9 @@ items:
       v_{i+1} = v_i + \left(\frac{dv}{dt}\right)_i \Delta t = v_i +
       a_i\,\Delta t, \qquad a_i = g - \frac{k}{m}v_i
       $$
-      Deux points a vérifier à chaque application : le facteur $\Delta t$
+      Deux points à vérifier à chaque application : le facteur $\Delta t$
       (homogénéité) et le recalcul de $a_i$ à partir de $v_i$ courant, pas
-      d'une valeur figee.
+      d'une valeur figée.
 
   - id: CMP-29
     rung: "R8"
@@ -1584,12 +1584,12 @@ items:
         text: "$v_{i+1}=2{,}0+6{,}0\\times0{,}10=2{,}6\\ \\text{m/s}$, une valeur approchée (elle se rapprocherait de la vraie courbe si $\\Delta t$ était plus petit)"
         correct: true
       - id: B
-        text: "$v_{i+1}=2{,}0+6{,}0=8{,}0\\ \\text{m/s}$ : on ajoute directement $a_i$ a $v_i$"
+        text: "$v_{i+1}=2{,}0+6{,}0=8{,}0\\ \\text{m/s}$ : on ajoute directement $a_i$ à $v_i$"
         correct: false
         misconception: mc.physics.pc_chute_plans.euler-oubli-dt
         also_reveals: []
         feedback: >
-          $a_i$ doit être multiplie par $\Delta t$ avant d'être ajoute a
+          $a_i$ doit être multiplié par $\Delta t$ avant d'être ajouté à
           $v_i$ : sans ce facteur, on additionne une vitesse et une
           accélération, ce qui n'est pas homogène.
       - id: C
@@ -1599,9 +1599,9 @@ items:
         also_reveals: []
         feedback: >
           $a_i=6{,}0\ \text{m/s}^2$ est déjà la valeur correcte, issue de
-          l'équation différentielle a $v_i=2{,}0\ \text{m/s}$ ; utiliser
-          $g=9{,}8\ \text{m/s}^2$ a la place revient a ignorer le
-          frottement déjà installe.
+          l'équation différentielle à $v_i=2{,}0\ \text{m/s}$ ; utiliser
+          $g=9{,}8\ \text{m/s}^2$ à la place revient à ignorer le
+          frottement déjà installé.
       - id: D
         text: "$v_{i+1}=2{,}6\\ \\text{m/s}$, exactement, quel que soit $\\Delta t$ choisi : la méthode d'Euler ne fait aucune approximation"
         correct: false
@@ -1610,7 +1610,7 @@ items:
         feedback: >
           La valeur $2{,}6\ \text{m/s}$ est correcte, mais elle reste
           approchée : Euler suppose la pente constante sur tout le pas, ce
-          qui n'est vrai qu'a la limite $\Delta t \to 0$.
+          qui n'est vrai qu'à la limite $\Delta t \to 0$.
     correct_feedback: >
       Exact : $v_{i+1}=v_i+a_i\Delta t = 2{,}0+6{,}0\times0{,}10=
       2{,}6\ \text{m/s}$. Cette valeur reste une approximation, meilleure
@@ -1644,7 +1644,7 @@ items:
         also_reveals: []
         feedback: >
           Au contraire : $a_i=g-\frac{k}{m}v_i$ dépend explicitement de
-          $v_i$ (via le frottement). Garder $a_i=g$ fixe revient a annuler
+          $v_i$ (via le frottement). Garder $a_i=g$ fixe revient à annuler
           artificiellement l'effet du frottement à chaque ligne.
       - id: B
         text: "Le tableau reste exact malgré ce raccourci : la méthode d'Euler donne de toute façon la valeur exacte de $v(t)$ à chaque ligne"
@@ -1654,7 +1654,7 @@ items:
         feedback: >
           La méthode d'Euler n'est jamais exacte, même sans ce raccourci :
           elle suppose la pente constante sur chaque pas, ce qui reste une
-          approximation qui s'ameliore seulement quand $\Delta t$ diminue.
+          approximation qui s'améliore seulement quand $\Delta t$ diminue.
       - id: C
         text: "Ce raccourci revient à ignorer le frottement, et l'on retrouve la droite de la chute libre ; la méthode d'Euler, elle, ne donne jamais qu'une valeur approchée"
         correct: true
@@ -1664,22 +1664,22 @@ items:
         misconception: mc.physics.pc_chute_plans.euler-oubli-dt
         also_reveals: []
         feedback: >
-          Le facteur $\Delta t$ est bien present dans la récurrence
+          Le facteur $\Delta t$ est bien présent dans la récurrence
           ($v_{i+1}=v_i+a_i\Delta t$) ; le problème décrit ici porte sur
-          $a_i$ garde fixe, pas sur un $\Delta t$ manquant.
+          $a_i$ gardé fixe, pas sur un $\Delta t$ manquant.
     correct_feedback: >
       Exact : garder $a_i=g$ fixe supprime l'effet du frottement (on
       retombe sur la droite de la chute libre) ; indépendamment de cela,
       Euler reste par nature une méthode approchée, d'autant meilleure que
       $\Delta t$ est petit.
     solution: |
-      Avec $a_i=g$ fixe, la recurrence devient $v_{i+1}=v_i+g\Delta t$ :
+      Avec $a_i=g$ fixe, la récurrence devient $v_{i+1}=v_i+g\Delta t$ :
       c'est exactement la suite d'Euler de la chute libre (sans
       frottement), une droite de pente $g$, qui ne rejoint jamais
       l'asymptote $v_\ell$. Le bon calcul recalcule $a_i=g-\frac{k}{m}v_i$
-      à chaque ligne, ce qui fait decroitre la pente et fait tendre $v_i$
+      à chaque ligne, ce qui fait décroître la pente et fait tendre $v_i$
       vers $v_\ell$. Dans les deux cas, Euler ne donne que des valeurs
-      approchées, d'autant plus fideles que $\Delta t$ est petit.
+      approchées, d'autant plus fidèles que $\Delta t$ est petit.
 
   # ══════════════════════════════════════════════════════════════
   # R9 — gravitation et mouvement circulaire : force centripete (3 items)
@@ -1696,17 +1696,17 @@ items:
     type: mcq
     choices:
       - id: A
-        text: "Aucune force : a cette altitude, la gravite terrestre ne se fait plus sentir"
+        text: "Aucune force : à cette altitude, la gravité terrestre ne se fait plus sentir"
         correct: false
         misconception: mc.physics.pc_chute_plans.orbite-sans-gravite
         also_reveals: []
         feedback: >
-          Si la gravite disparaissait vraiment, aucune force ne courberait
+          Si la gravité disparaissait vraiment, aucune force ne courberait
           la trajectoire : par inertie, le satellite partirait en ligne
           droite. Or il reste sur une orbite fermée : une force agit bel et
-          bien, et c'est la gravite.
+          bien, et c'est la gravité.
       - id: B
-        text: "La force gravitationnelle, centripete (dirigée vers le centre de la Terre), perpendiculaire a la vitesse à chaque instant"
+        text: "La force gravitationnelle, centripète (dirigée vers le centre de la Terre), perpendiculaire à la vitesse à chaque instant"
         correct: true
       - id: C
         text: "Une force dans le sens du mouvement, qui le pousse continuellement vers l'avant"
@@ -1714,27 +1714,27 @@ items:
         misconception: mc.physics.pc_chute_plans.orbite-necessite-force-tangentielle
         also_reveals: []
         feedback: >
-          La force gravitationnelle est centripete, donc perpendiculaire a
+          La force gravitationnelle est centripète, donc perpendiculaire à
           la vitesse : elle ne pousse jamais vers l'avant. Aucune force
           tangentielle n'est nécessaire pour maintenir le mouvement.
       - id: D
-        text: "La force gravitationnelle, centripete ; mais un satellite plus lourd doit orbiter plus vite qu'un satellite léger, sur la même orbite, pour ne pas retomber"
+        text: "La force gravitationnelle, centripète ; mais un satellite plus lourd doit orbiter plus vite qu'un satellite léger, sur la même orbite, pour ne pas retomber"
         correct: false
         misconception: mc.physics.pc_chute_plans.vitesse-orbitale-depend-masse-satellite
         also_reveals: []
         feedback: >
           La vitesse orbitale $v=\sqrt{GM_T/r}$ ne contient pas la masse du
           satellite : elle se simplifie dans la 2e loi. Un satellite plus
-          lourd suit la même orbite a la même vitesse qu'un satellite
+          lourd suit la même orbite à la même vitesse qu'un satellite
           léger.
     correct_feedback: >
       Exact : la seule force est la force gravitationnelle, dirigée en
-      permanence vers le centre de la Terre, donc perpendiculaire a la
-      vitesse — une force centripete.
+      permanence vers le centre de la Terre, donc perpendiculaire à la
+      vitesse — une force centripète.
     solution: |
       La force gravitationnelle $\vec F = G\frac{M_T m}{r^2}\vec u$ pointe
-      toujours vers le centre de la Terre, donc perpendiculairement a la
-      vitesse (tangente au cercle). Elle est donc centripete : c'est elle
+      toujours vers le centre de la Terre, donc perpendiculairement à la
+      vitesse (tangente au cercle). Elle est donc centripète : c'est elle
       qui courbe la trajectoire en cercle, sans jamais accélérer ni
       ralentir le satellite (elle ne travaille pas).
 
@@ -1746,7 +1746,7 @@ items:
     stem: >
       La 2e loi projetée sur la normale donne la vitesse orbitale d'un
       satellite en orbite circulaire de rayon $r$ autour de la Terre
-      (masse $M_T$). Quelle est cette vitesse, et de quoi depend-elle ?
+      (masse $M_T$). Quelle est cette vitesse, et de quoi dépend-elle ?
     type: mcq
     choices:
       - id: A
@@ -1755,8 +1755,8 @@ items:
         misconception: mc.physics.pc_chute_plans.vitesse-orbitale-depend-masse-satellite
         also_reveals: []
         feedback: >
-          La masse du satellite apparaît des deux cotes de la 2e loi
-          projetée ($mv^2/r = GM_Tm/r^2$) et se simplifie completement : la
+          La masse du satellite apparaît des deux côtés de la 2e loi
+          projetée ($mv^2/r = GM_Tm/r^2$) et se simplifie complètement : la
           formule finale $v=\sqrt{GM_T/r}$ ne la contient plus.
       - id: B
         text: "La question n'a pas de sens : en orbite, aucune force n'agit, donc rien n'impose de vitesse particulière"
@@ -1764,7 +1764,7 @@ items:
         misconception: mc.physics.pc_chute_plans.orbite-sans-gravite
         also_reveals: []
         feedback: >
-          Une force agit bien : la gravite, centripete. C'est justement
+          Une force agit bien : la gravité, centripète. C'est justement
           elle qui, via la 2e loi, impose la vitesse orbitale à chaque
           rayon $r$.
       - id: C
@@ -1773,8 +1773,8 @@ items:
         misconception: mc.physics.pc_chute_plans.orbite-necessite-force-tangentielle
         also_reveals: []
         feedback: >
-          Aucun moteur n'intervient : la seule force est la gravite, déjà
-          centripete. La 2e loi seule, sans propulsion, donne
+          Aucun moteur n'intervient : la seule force est la gravité, déjà
+          centripète. La 2e loi seule, sans propulsion, donne
           $v=\sqrt{GM_T/r}$.
       - id: D
         text: "$v=\\sqrt{GM_T/r}$, indépendante de la masse du satellite (elle se simplifie dans la 2e loi)"
@@ -1798,52 +1798,52 @@ items:
     skill_code: pc_chute_plans
     tags: [misconception_driven, gravitation_satellite, utilisation]
     stem: >
-      Pourquoi un astronaute « flotte-t-il » a l'intérieur d'une station
+      Pourquoi un astronaute « flotte-t-il » à l'intérieur d'une station
       spatiale en orbite ?
     type: mcq
     choices:
       - id: A
-        text: "Il est en chute libre permanente : la gravite continue d'agir sur lui et sur la station, a la même accélération, et courbe leur trajectoire commune en une orbite fermée"
+        text: "Il est en chute libre permanente : la gravité continue d'agir sur lui et sur la station, à la même accélération, et courbe leur trajectoire commune en une orbite fermée"
         correct: true
       - id: B
-        text: "Il n'y a plus de gravite a cette altitude, donc plus rien ne le retient"
+        text: "Il n'y a plus de gravité à cette altitude, donc plus rien ne le retient"
         correct: false
         misconception: mc.physics.pc_chute_plans.orbite-sans-gravite
         also_reveals: []
         feedback: >
-          Si la gravite disparaissait, la station partirait en ligne droite
-          (inertie) au lieu de suivre une orbite fermée. La gravite agit
-          toujours, a peine plus faible qu'au sol.
+          Si la gravité disparaissait, la station partirait en ligne droite
+          (inertie) au lieu de suivre une orbite fermée. La gravité agit
+          toujours, à peine plus faible qu'au sol.
       - id: C
-        text: "La station est munie d'un système de propulsion qui compense en permanence la gravite, ce qui annule son poids"
+        text: "La station est munie d'un système de propulsion qui compense en permanence la gravité, ce qui annule son poids"
         correct: false
         misconception: mc.physics.pc_chute_plans.orbite-necessite-force-tangentielle
         also_reveals: []
         feedback: >
           Aucune propulsion n'est nécessaire pour l'apesanteur ressentie :
           c'est la chute libre commune de l'astronaute et de la station,
-          tous deux soumis a la même accélération gravitationnelle, qui
+          tous deux soumis à la même accélération gravitationnelle, qui
           supprime le contact différentiel.
       - id: D
-        text: "Il flotte parce que sa propre masse est trop faible pour que la gravite terrestre agisse efficacement sur lui, contrairement a la station elle-même"
+        text: "Il flotte parce que sa propre masse est trop faible pour que la gravité terrestre agisse efficacement sur lui, contrairement à la station elle-même"
         correct: false
         misconception: mc.physics.pc_chute_plans.vitesse-orbitale-depend-masse-satellite
         also_reveals: []
         feedback: >
-          La gravite agit sur toute masse, petite ou grande :
+          La gravité agit sur toute masse, petite ou grande :
           $F=GM_Tm/r^2$ n'est jamais nulle pour $m\neq0$. Ce n'est pas une
           question de masse insuffisante.
     correct_feedback: >
-      Exact : l'astronaute et la station tombent ensemble, a la même
-      accélération gravitationnelle, sans jamais atteindre le sol grâce a
+      Exact : l'astronaute et la station tombent ensemble, à la même
+      accélération gravitationnelle, sans jamais atteindre le sol grâce à
       leur vitesse orbitale — c'est l'apesanteur, pas une absence de
-      gravite.
+      gravité.
     solution: |
-      La gravite agit sur l'astronaute exactement comme sur la station
+      La gravité agit sur l'astronaute exactement comme sur la station
       (même accélération, indépendante de la masse). Les deux étant en
-      chute libre permanente l'un par rapport a l'autre, il n'y a pas de
+      chute libre permanente l'un par rapport à l'autre, il n'y a pas de
       contact différentiel entre l'astronaute et les parois : c'est ce qui
-      donne la sensation de flotter, sans que la gravite ait disparu.
+      donne la sensation de flotter, sans que la gravité ait disparu.
 
   # ══════════════════════════════════════════════════════════════
   # R10 — 3e loi de Kepler (circulaire) et satellite geostationnaire (3 items)
@@ -1866,36 +1866,36 @@ items:
         misconception: mc.physics.pc_chute_plans.kepler3-exposants-inverses
         also_reveals: []
         feedback: >
-          C'est l'inverse : l'établissement (egaler $v=\sqrt{GM/r}$ et
+          C'est l'inverse : l'établissement (égaler $v=\sqrt{GM/r}$ et
           $v=2\pi r/T$) donne le carré sur la période et le cube sur le
           rayon, pas l'inverse.
       - id: B
-        text: "Chaque rayon d'orbite possible a sa propre constante $T^2/r^3$ : rien n'empeche de choisir une orbite de n'importe quel rayon pour une période donnée"
+        text: "Chaque rayon d'orbite possible a sa propre constante $T^2/r^3$ : rien n'empêche de choisir une orbite de n'importe quel rayon pour une période donnée"
         correct: false
         misconception: mc.physics.pc_chute_plans.geostationnaire-toute-altitude
         also_reveals: []
         feedback: >
           Au contraire, $T^2/r^3$ est LA MÊME constante pour tous les
           satellites d'un même astre (elle ne dépend que de $M$). Fixer
-          $T$ determine donc un $r$ unique, pas une famille de rayons
+          $T$ détermine donc un $r$ unique, pas une famille de rayons
           possibles.
       - id: C
-        text: "$T^2/r^3 = 4\\pi^2/GM$ = constante, pour tous les satellites d'un même astre central — y compris un satellite géostationnaire, qui n'echappe a aucune loi physique en paraissant immobile depuis le sol"
+        text: "$T^2/r^3 = 4\\pi^2/GM$ = constante, pour tous les satellites d'un même astre central — y compris un satellite géostationnaire, qui n'échappe à aucune loi physique en paraissant immobile depuis le sol"
         correct: true
       - id: D
-        text: "Cette relation ne concerne que les satellites en mouvement ; un satellite géostationnaire, étant immobile, n'a pas de $T$ a proprement parler et echappe a la 3e loi"
+        text: "Cette relation ne concerne que les satellites en mouvement ; un satellite géostationnaire, étant immobile, n'a pas de $T$ à proprement parler et échappe à la 3e loi"
         correct: false
         misconception: mc.physics.pc_chute_plans.geostationnaire-immobile-absolu
         also_reveals: []
         feedback: >
           Un satellite géostationnaire a bien une période
           $T\approx24\ \text{h}$ (dans le référentiel géocentrique, il
-          parcourt un cercle) : la 3e loi s'applique a lui exactement comme
+          parcourt un cercle) : la 3e loi s'applique à lui exactement comme
           aux autres satellites.
     correct_feedback: >
-      Exact : en egalant $v=\sqrt{GM/r}$ (2e loi) et $v=2\pi r/T$
+      Exact : en égalant $v=\sqrt{GM/r}$ (2e loi) et $v=2\pi r/T$
       (géométrie du cercle), on obtient $T^2/r^3=4\pi^2/GM$, une constante
-      propre a l'astre central, valable pour tout satellite, géostationnaire
+      propre à l'astre central, valable pour tout satellite, géostationnaire
       compris.
     solution: |
       $$
@@ -1914,7 +1914,7 @@ items:
     tags: [misconception_driven, kepler_geostationnaire, utilisation]
     stem: >
       Un satellite géostationnaire est décrit comme « fixe au-dessus d'un
-      point de l'equateur ». Est-il réellement immobile ?
+      point de l'équateur ». Est-il réellement immobile ?
     type: mcq
     choices:
       - id: A
@@ -1937,10 +1937,10 @@ items:
         misconception: mc.physics.pc_chute_plans.geostationnaire-immobile-absolu
         also_reveals: []
         feedback: >
-          « Immobile » n'a de sens que par rapport a un référentiel. Dans
-          le référentiel géocentrique, ce satellite se deplace bel et
-          bien, a sa vitesse orbitale ; ce n'est que par rapport au sol
-          qu'il parait fixe.
+          « Immobile » n'a de sens que par rapport à un référentiel. Dans
+          le référentiel géocentrique, ce satellite se déplace bel et
+          bien, à sa vitesse orbitale ; ce n'est que par rapport au sol
+          qu'il paraît fixe.
       - id: D
         text: "N'importe quel satellite, à n'importe quelle altitude, peut être rendu géostationnaire simplement en ajustant convenablement sa vitesse"
         correct: false
@@ -1948,20 +1948,20 @@ items:
         also_reveals: []
         feedback: >
           La 3e loi impose une relation biunivoque entre $T$ et $r$ pour un
-          astre donne : seul un rayon précis donne $T=T_{Terre}$. Changer
-          la vitesse a un autre rayon ne redonnerait pas la bonne période.
+          astre donné : seul un rayon précis donne $T=T_{Terre}$. Changer
+          la vitesse à un autre rayon ne redonnerait pas la bonne période.
     correct_feedback: >
       Exact : « géostationnaire » décrit une immobilité relative au sol,
-      due a une vitesse angulaire égale a celle de la Terre. Dans le
+      due à une vitesse angulaire égale à celle de la Terre. Dans le
       référentiel géocentrique, le satellite parcourt réellement un
-      cercle, a une vitesse de l'ordre de 3 km/s.
+      cercle, à une vitesse de l'ordre de 3 km/s.
     solution: |
       Dans le référentiel géocentrique, le satellite géostationnaire suit
-      un mouvement circulaire uniforme a la vitesse $v=\sqrt{GM_T/r}$
-      (chapitre 10), non nulle. Il n'est « immobile » que par rapport a un
-      point du sol, parce que sa vitesse angulaire est exactement égale a
+      un mouvement circulaire uniforme à la vitesse $v=\sqrt{GM_T/r}$
+      (chapitre 10), non nulle. Il n'est « immobile » que par rapport à un
+      point du sol, parce que sa vitesse angulaire est exactement égale à
       celle de la rotation terrestre : le sol et le satellite tournent
-      ensemble, d'ou l'impression de fixite relative.
+      ensemble, d'où l'impression de fixité relative.
 
   - id: CMP-36
     rung: "R10"
@@ -1991,8 +1991,8 @@ items:
         also_reveals: []
         feedback: >
           Une orbite circulaire quelconque a une période donnée par la 3e
-          loi, différente de 24 h sauf a un rayon précis : un satellite
-          « quelconque » derive par rapport au sol, il n'est pas
+          loi, différente de 24 h sauf à un rayon précis : un satellite
+          « quelconque » dérive par rapport au sol, il n'est pas
           géostationnaire.
       - id: C
         text: "Il suffit que la relation $T^3=r^2\\times(4\\pi^2/GM_T)$ soit vérifiée, ce qui laisse plusieurs rayons possibles pour une même période"
@@ -2002,26 +2002,26 @@ items:
         feedback: >
           Cette formule inverse les exposants de la 3e loi (qui est
           $T^2/r^3=4\pi^2/GM_T$, pas $T^3/r^2=\ldots$) ; et même corrigée,
-          elle donnerait un seul $r$ pour un $T$ donne, pas plusieurs.
+          elle donnerait un seul $r$ pour un $T$ donné, pas plusieurs.
       - id: D
         text: "$T=T_{\\text{Terre}}\\approx24\\ \\text{h}$, orbite dans le plan équatorial, même sens que la rotation terrestre ; la 3e loi fixe alors un rayon unique"
         correct: true
     correct_feedback: >
       Exact : les trois conditions (période terrestre, plan équatorial,
-      même sens de rotation) sont simultanément nécessaires ; combinees a
+      même sens de rotation) sont simultanément nécessaires ; combinées à
       la 3e loi, elles fixent une unique valeur de $r$ (environ
       $4{,}2\times10^7\ \text{m}$ pour la Terre), donc une seule altitude
       géostationnaire possible.
     solution: |
-      Trois conditions simultanees : $T=T_{Terre}\approx24\ \text{h}$ (ou
+      Trois conditions simultanées : $T=T_{Terre}\approx24\ \text{h}$ (ou
       $86\,164\ \text{s}$), orbite équatoriale, même sens que la rotation
-      terrestre. La 3e loi, appliquee avec $T=T_{Terre}$, donne :
+      terrestre. La 3e loi, appliquée avec $T=T_{Terre}$, donne :
       $$
       r = \left(\frac{GM_T\,T^2}{4\pi^2}\right)^{1/3} \approx
       4{,}2\times10^7\ \text{m}
       $$
       une valeur unique : il n'existe qu'une seule altitude géostationnaire
-      autour d'un astre donne.
+      autour d'un astre donné.
 
   # ── Deux items ajoutés le 2026-09-05 pour amener
   #    `descente-plus-courte-que-montee` au plancher de 3 items du banc.

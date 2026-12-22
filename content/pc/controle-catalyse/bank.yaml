@@ -105,7 +105,7 @@
 # sourcing.note de l'entrée : la transcription vérifiée de la figure ne donne
 # que le calibrage des deux axes (26,6 et 53,2 mmol ; 30 et 60 min), pas de
 # coordonnée de croisement de courbe. Les valeurs numériques utilisées pour
-# q2-4 et q2-5 (x_f ~ 133 mmol, t_{1/2}(2) ~ 20 min, eta(3) ~ 67 %) sont
+# q2-4 et q2-5 (x_f ~ 133 mmol, t_{1/2}(2) ~ 90 min, eta(3) ~ 67 %) sont
 # reprises de r-bac (déjà déployé) pour cohérence, et recoupées ici
 # indépendamment par deux voies convergentes : (a) 133 = 26,6 x 5 — cohérent
 # avec une grille dont seules les deux premières divisions sont chiffrées
@@ -126,7 +126,7 @@ entries:
   # entree bk-2025-n-x1. Voir la note "PAS DE DOUBLE COMPTAGE" en tete de
   # fichier pour le detail du partage de bareme.
   - id: bk-2025-n-x1b
-    title: "Suivi cinétique d'une estérification dans trois conditions : isoler l'effet de la température, isoler l'effet du catalyseur, et ce qu'aucun des deux ne change jamais"
+    title: "Suivi cinétique d'une réaction d'estérification"
     source:
       year: 2025
       session: normale
@@ -166,13 +166,13 @@ entries:
         que le calibrage des deux axes (ordonnée graduée à 26,6 et 53,2
         mmol ; abscisse graduée à 30 et 60 min) et un classement qualitatif
         des trois courbes (a la plus rapide, b intermédiaire, c la plus
-        lente, paliers de a et b confondus, celui de c « semble légèrement
+        lente, seule a atteint son palier ; celui de c « semble légèrement
         inférieur — lecture d'échelle à confirmer sur le corrigé ») —
         aucune coordonnée de croisement de courbe n'y est transcrite. Faute
         de cette donnée, cette entrée reprend les valeurs déjà utilisées par
         l'exercice-sommet r-bac de exercises.yaml (marqueur
         [[exercise:r-bac]], même sujet réel) : x_f ≈ 133 mmol pour les
-        courbes (a) et (b) [expériences (3) et (2)], t_{1/2}(exp2) ≈ 20 min,
+        courbes (a) et (b) [expériences (3) et (2)], t_{1/2}(exp2) ≈ 90 min (relu sur le scan),
         rendement(exp3) ≈ 67 %. Choix justifié par cohérence : un même sujet
         réel ne doit pas afficher deux réponses numériques différentes
         selon qu'un élève le rencontre au sommet de la leçon (r-bac) ou dans
@@ -193,29 +193,28 @@ entries:
         divergent des deux recoupements ci-dessus : cette lecture est
         explicitement écartée ici, et le motif de l'écart est documenté
         pour qu'une future passe ne la reproduise pas par erreur. Le temps
-        de demi-réaction t_{1/2}(exp2) ≈ 20 min reste, lui, une lecture
+        de demi-réaction t_{1/2}(exp2) ≈ 90 min reste, lui, une lecture
         graphique directe non re-dérivable indépendamment de cette
         transcription sommaire (aucune divergence relevée avec r-bac, mais
         aucune re-vérification indépendante possible sans le scan
         original) : à vérifier en priorité si une re-vérification de cette
         entrée est un jour engagée.
     intro: |-
-      **Suivi cinétique d'une réaction d'estérification (examen national, session normale 2025 — Exercice 1, Partie 2, 3,25 points).**
-
-      *Cet exercice de 7 points comporte aussi une Partie 1 — un dosage acido-basique de l'hydrogénosulfite de sodium — traitée à part, sous la notion « Réactions acido-basiques ». Les deux parties sont indépendantes ; rien de ce qui suit n'en dépend.*
+      **Partie 2 : Suivi cinétique d'une réaction d'estérification**
 
       On étudie la cinétique de la réaction entre l'acide éthanoïque $CH_3COOH$ et le propan-1-ol $C_2H_5CH_2OH$. On réalise cette estérification dans différentes conditions expérimentales :
 
-      - **Expérience (1) :** On mélange $0{,}200\ \text{mol}$ d'acide éthanoïque avec $0{,}200\ \text{mol}$ du propan-1-ol à la température $\theta_1$.
-      - **Expérience (2) :** On mélange $0{,}200\ \text{mol}$ d'acide éthanoïque avec $0{,}200\ \text{mol}$ du propan-1-ol à la température $\theta_2$ avec $\theta_2 > \theta_1$.
-      - **Expérience (3) :** On mélange $0{,}200\ \text{mol}$ d'acide éthanoïque avec $0{,}200\ \text{mol}$ du propan-1-ol à la température $\theta_2$ avec ajout de quelques gouttes d'acide sulfurique concentré.
+      **Expérience (1) :** On mélange $0{,}200\ \text{mol}$ d'acide éthanoïque avec $0{,}200\ \text{mol}$ du propan-1-ol à la température $\theta_1$.
+
+      **Expérience (2) :** On mélange $0{,}200\ \text{mol}$ d'acide éthanoïque avec $0{,}200\ \text{mol}$ du propan-1-ol à la température $\theta_2$ avec $\theta_2 > \theta_1$.
+
+      **Expérience (3) :** On mélange $0{,}200\ \text{mol}$ d'acide éthanoïque avec $0{,}200\ \text{mol}$ du propan-1-ol à la température $\theta_2$ avec ajout de quelques gouttes d'acide sulfurique concentré.
 
       Les courbes de la figure ci-contre représentent l'évolution temporelle de l'avancement $x$ de la réaction qui se produit pour chaque condition expérimentale.
 
-      *Figure (courbes) :* axe des ordonnées $x\ (\text{mmol})$ gradué à $26{,}6$ et $53{,}2$ ; axe des abscisses $t\ (\text{min})$ gradué à $30$ et $60$. Trois courbes croissantes partant de l'origine vers un palier : **Courbe (a)** la plus rapide (atteint son palier le plus tôt), **Courbe (b)** intermédiaire, **Courbe (c)** la plus lente. Les paliers de $(a)$ et $(b)$ sont au même niveau haut ; celui de $(c)$ semble légèrement inférieur *(lecture d'échelle à confirmer sur le corrigé)*. Interprétation attendue : l'expérience $(3)$ (catalyseur, $\theta_2$) correspond à la courbe la plus rapide.
+      [[figure:2025-n-x1b-figure]]
     questions:
       - id: q1
-        part: "2-1 — Écrire et nommer la réaction étudiée"
         stem: |-
           **2-1.** (0,75 pt) Écrire, en utilisant les formules semi-développées, l'équation modélisant la réaction d'estérification qui se produit. Donner le nom de l'ester $(E)$ formé.
         reasoning: |-
@@ -233,7 +232,6 @@ entries:
 
           **Le piège nommé de cette question.** Écrire une flèche simple au lieu d'une double flèche — en confondant cette estérification ordinaire (acide éthanoïque + alcool, limitée) avec la voie de l'anhydride du chapitre 2 de ce chapitre (rapide et totale, elle). Rien dans cet énoncé ne mentionne un anhydride : les trois expériences utilisent bien l'acide éthanoïque lui-même.
       - id: q2
-        part: "2-2 — Isoler l'effet de chaque facteur cinétique sur les courbes"
         stem: |-
           **2-2.** (0,5 pt) Indiquer, en justifiant, la courbe correspondant à l'expérience $(3)$.
         reasoning: |-
@@ -255,7 +253,6 @@ entries:
 
           **Le piège nommé de cette question.** Ne pas comparer les trois expériences d'un bloc, sur la seule impression que « il y a un catalyseur donc c'est forcément la courbe la plus rapide ». C'est vrai ICI, mais seulement parce que le raisonnement toutes-choses-égales-par-ailleurs, mené sur les DEUX paires d'expériences qui ne diffèrent chacune que par un seul facteur, le confirme — pas parce qu'un catalyseur serait visuellement reconnaissable sur un graphe.
       - id: q3
-        part: "2-3 — Ce qu'un facteur cinétique ne change jamais"
         stem: |-
           **2-3.** (0,75 pt) Répondre, en justifiant, par vrai ou faux à l'affirmation suivante : « La valeur de l'avancement final $x_f$ de la réaction sera la même pour les trois conditions expérimentales ».
         reasoning: |-
@@ -269,11 +266,10 @@ entries:
 
           $$\boxed{\text{VRAI}}$$
 
-          $x_f$ est, à très bonne approximation, la même pour les trois conditions : le catalyseur ne la change jamais (argument général, chapitre 3), et la température ne la change quasiment pas ici parce que l'estérification est quasi athermique (argument propre à cette famille de réactions). C'est cohérent avec la figure : les paliers des courbes (a) et (b) coïncident, exactement ce que prédit l'argument du catalyseur. Le palier de la courbe (c) « semble légèrement inférieur » d'après la description du graphe — mais avec l'argument de l'athermicité, l'attendu est plutôt un palier quasi identique aux deux autres : cet écart visible est donc plus probablement un artefact de lecture ou de tracé qu'un véritable déplacement d'équilibre, exactement ce que suggère la mention « lecture d'échelle à confirmer » qui accompagne cette observation sur la figure.
+          $x_f$ est, à très bonne approximation, la même pour les trois conditions : le catalyseur ne la change jamais (argument général, chapitre 3), et la température ne la change quasiment pas ici parce que l'estérification est quasi athermique (argument propre à cette famille de réactions). La figure ne permet pas de le lire directement : seule la courbe (a) atteint son palier dans la durée représentée, (b) et (c) montent encore au bord du cadre. Ne conclus donc pas « FAUX » parce que les trois courbes s'arrêtent à des hauteurs différentes : elles ne sont pas terminées, et c'est l'argument qui tranche.
 
           **Le piège nommé de cette question.** Confondre « la température et le catalyseur accélèrent la réaction » avec « ils changent forcément où elle finit ». Ce sont deux affirmations indépendantes : un facteur cinétique peut très bien accélérer sans jamais déplacer l'état final — c'est exactement le cas ici, pour les deux facteurs en jeu, et c'est ce résultat qu'il faut savoir démontrer, pas seulement réciter.
       - id: q4
-        part: "2-4 — Lire un temps de demi-réaction sur la bonne courbe"
         stem: |-
           **2-4.** (0,75 pt) Déterminer graphiquement $t_{1/2}$ le temps de demi-réaction correspondant à l'expérience $(2)$.
         reasoning: |-
@@ -283,30 +279,29 @@ entries:
 
           et comme $x(t)$ ne fait que croître, cet instant existe et est unique, quelle que soit l'allure de la courbe.
 
-          **La courbe à utiliser.** L'expérience (2), établie à la question 2-2, correspond à la **courbe (b)** — pas la courbe (a) (celle de l'expérience (3)), un piège facile puisque les deux partagent le même palier.
+          **La courbe à utiliser.** L'expérience (2), établie à la question 2-2, correspond à la **courbe (b)**, pas à la courbe (a) (celle de l'expérience (3)).
 
-          **La valeur de $x_f$ pour cette courbe.** Les courbes (a) et (b) partagent le même palier haut (question 2-3), $x_f \approx 133\ \text{mmol}$ — la valeur canonique $\tau \approx 2/3$ de l'estérification simple, rappelée au chapitre 1 de ce chapitre, appliquée au mélange équimolaire de $0{,}200\ \text{mol} = 200\ \text{mmol}$ de chaque réactif.
+          **La valeur de $x_f$ pour cette courbe.** La courbe (b) monte encore au bord du cadre : son palier ne s'y lit pas. Mais la question 2-3 a établi que $x_f$ est le même pour les trois expériences. On le lit donc sur la courbe (a), la seule qui atteint son palier : $x_f \approx 133\ \text{mmol}$. C'est la valeur habituelle $\tau \approx 2/3$ de l'estérification simple (chapitre 1), pour un mélange équimolaire de $200\ \text{mmol}$ de chaque réactif.
 
-          **La lecture.** On trace, sur le graphe, la droite horizontale $x = 66{,}5\ \text{mmol}$ ; son intersection avec la courbe (b) donne, en abscisse, le temps de demi-réaction cherché.
+          **La lecture.** On trace l'horizontale $x = 66{,}5\ \text{mmol}$, à mi-chemin entre $53{,}2$ et $79{,}8\ \text{mmol}$. Elle coupe la courbe (b) à trois grandes divisions de l'origine, soit $t \approx 90\ \text{min}$.
 
-          **Le piège nommé de cette question.** Lire l'intersection sur la courbe (a) au lieu de la courbe (b) — les deux courbes ont le MÊME palier, donc la même valeur cible $66{,}5\ \text{mmol}$, mais ce n'est pas la même courbe : la courbe (a), plus rapide (expérience (3)), atteint cette hauteur plus tôt que la courbe (b). Utiliser la mauvaise courbe donnerait un $t_{1/2}$ trop court pour l'expérience demandée.
+          **Le piège nommé de cette question.** Lire l'intersection sur la courbe (a) : elle atteint cette hauteur dès $30\ \text{min}$ environ, ce qui donnerait le temps de demi-réaction de l'expérience (3). Autre piège : prendre pour $x_f$ la hauteur où la courbe (b) quitte le cadre ; ce n'est pas un palier.
         steps:
           - math: 'x_f \approx \frac{2}{3}\times200 \approx 133\ \text{mmol}'
-            note: "Palier commun aux courbes (a) et (b) [expériences (3) et (2)], valeur canonique tau=2/3 du chapitre 1."
+            note: "Palier lu sur la courbe (a) ; il est le même pour l'expérience (2), d'après la question 2-3."
           - math: '\frac{x_f}{2} \approx 66{,}5\ \text{mmol}'
-            note: "Cible pour le temps de demi-reaction (chapitre 5 de Suivi temporel d'une transformation)."
-          - math: '\boxed{t_{1/2}(2) \approx 20\ \text{min}}'
+            note: "Cible pour le temps de demi-réaction (chapitre 5 de Suivi temporel d'une transformation)."
+          - math: '\boxed{t_{1/2}(2) \approx 90\ \text{min}}'
             note: "Abscisse, lue sur la courbe (b), du point d'ordonnée 66,5 mmol."
       - id: q5
-        part: "2-5 — Rendement : rien à recalculer"
         stem: |-
           **2-5.** (0,5 pt) Calculer le rendement de la réaction pour le cas de l'expérience $(3)$.
         reasoning: |-
-          **Ce qu'on cherche et pourquoi ce geste.** C'est la définition du rendement établie au chapitre 2 de ce chapitre : $\eta = \dfrac{n_{obtenu}}{n_{max}}$, où $n_{max}$ est la quantité qu'on obtiendrait si la réaction était **totale**.
+          **Ce qu'on cherche et pourquoi ce geste.** C'est la définition du rendement établie au chapitre 2 : $\eta = \dfrac{n_{obtenu}}{n_{max}}$, où $n_{max}$ est la quantité qu'on obtiendrait si la réaction était **totale**.
 
           **$n_{max}$, le mélange étant équimolaire.** Les deux réactifs sont introduits en quantités égales, $0{,}200\ \text{mol}$ chacun (mélange équimolaire, comme dans l'exemple travaillé du chapitre 2) : si la réaction allait jusqu'au bout, les deux réactifs s'épuiseraient exactement ensemble, à $x_{max} = 200\ \text{mmol}$.
 
-          **$n_{obtenu}$, l'avancement réellement atteint par l'expérience (3).** C'est $x_f$ — et la question 2-3 vient de démontrer que le catalyseur **ne change pas** l'état final : $x_f(3) = x_f(2) \approx 133\ \text{mmol}$ (question 2-4). Aucun nouveau calcul n'est nécessaire ici : c'est exactement la même valeur, pas une nouvelle lecture graphique.
+          **$n_{obtenu}$, l'avancement réellement atteint par l'expérience (3).** C'est $x_f$ — et la question 2-3 vient de démontrer que le catalyseur **ne change pas** l'état final : $x_f(3) = x_f(2) \approx 133\ \text{mmol}$. C'est la valeur du palier, déjà utilisée à la question 2-4 : aucune nouvelle lecture n'est nécessaire.
 
           **Le calcul.**
 

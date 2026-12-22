@@ -58,7 +58,7 @@ exercises:
           - **La température** : chauffer (ici, le chauffage à reflux) augmente l'agitation thermique, donc la fréquence et l'énergie des chocs efficaces entre l'acide et l'alcool.
           - **La concentration des réactifs** : partir de réactifs plus concentrés augmente la fréquence de ces chocs.
 
-          Le piège de la leçon vaut d'être rappelé : ces deux leviers accélèrent l'arrivée à l'équilibre **sans en déplacer la position** — le rendement final reste le même. (L'ajout d'un catalyseur acide accélère lui aussi, mais c'est une catalyse ; ce n'est pas, au sens strict du programme, un facteur cinétique.)
+          Le piège de la leçon vaut d'être rappelé : ces deux leviers accélèrent l'arrivée à l'équilibre **sans en déplacer la position** — le rendement final reste le même. Attention : cela vaut si on garde les mêmes proportions. Mettre **un seul** réactif en excès, c'est autre chose : cela augmente le rendement (chapitre 6). (L'ajout d'un catalyseur acide accélère lui aussi, mais c'est une catalyse ; ce n'est pas, au sens strict du programme, un facteur cinétique.)
       - id: q3
         part: "Partie 2 — Équation et rendement"
         stem: |-
@@ -117,7 +117,7 @@ exercises:
         reasoning: |-
           Les deux facteurs cinétiques du programme sont **la température** (le chauffage à reflux) et **la concentration des réactifs**. Tous deux augmentent la fréquence des chocs efficaces, donc la vitesse.
 
-          Sur le rendement final : **aucun effet**. Un facteur cinétique change *quand* on atteint l'équilibre, pas *où* il se situe (chapitre 5). Ici l'acide sulfurique joue en plus le rôle de catalyseur — il accélère l'estérification et l'hydrolyse dans les mêmes proportions, sans déplacer l'équilibre.
+          Sur le rendement final : **aucun effet**. Un facteur cinétique change *quand* on atteint l'équilibre, pas *où* il se situe (chapitre 5). Pour la concentration, cela vaut si on garde les mêmes proportions : un seul réactif en excès, lui, augmente le rendement (question 5). Ici l'acide sulfurique joue en plus le rôle de catalyseur — il accélère l'estérification et l'hydrolyse dans les mêmes proportions, sans déplacer l'équilibre.
       - id: q3
         stem: |-
           Écrire, en formules semi-développées, l'équation de la réaction, puis nommer l'ester obtenu.
@@ -147,4 +147,4 @@ exercises:
 
           Le **premier élève a tort** : l'acide sulfurique est un catalyseur. Il n'apparaît ni dans l'équation bilan ni dans l'expression de $K$ ; il accélère l'estérification et l'hydrolyse à parts égales, donc ne touche pas à la position de l'équilibre. Plus de catalyseur $\Rightarrow$ même rendement, atteint plus vite.
 
-          Le **second élève a raison** : partir d'un excès d'éthanol augmente le dénominateur de $Q_r = \dfrac{[ester][eau]}{[acide][alcool]}$ dès le mélange initial. $Q_{r,i}$ part alors plus bas que $K$, et le système doit avancer davantage dans le sens direct pour rejoindre $K$ — ce qui consomme une plus grande **proportion** de l'acide (le réactif limitant). C'est un déplacement réel de l'équilibre : le rendement rapporté à l'acide augmente.
+          Le **second élève a raison** : partir d'un excès d'éthanol augmente le dénominateur de $Q_r = \dfrac{[ester][eau]}{[acide][alcool]}$ à chaque instant. $Q_r$ part de $0$ dans les deux mélanges, mais avec l'excès il monte moins vite : le système doit avancer davantage dans le sens direct pour rejoindre $K$ — ce qui consomme une plus grande **proportion** de l'acide (le réactif limitant). C'est un déplacement réel de l'équilibre : le rendement rapporté à l'acide augmente.

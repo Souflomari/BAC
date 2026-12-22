@@ -80,7 +80,7 @@ notion: maths/limites-continuite
 entries:
   # ── bk-2020-n-x3 — 2020 N, Exercice 3 : dérivée, monotonie, encadrement, croissances comparées, primitive, intégrale ──
   - id: bk-2020-n-x3
-    title: "Croissances comparées par encadrement, primitive et intégrale (fonction en ln x)"
+    title: "Fonction 2√x − 2 − ln x"
     source:
       year: 2020
       session: normale
@@ -108,12 +108,11 @@ entries:
         toute dernière étape de Q1d touche vraiment au cœur limites de la
         notion.
     intro: |-
-      **Limites, dérivabilité et calcul intégral (étude de $g(x) = 2\sqrt{x} - 2 - \ln x$ : croissances comparées par encadrement, primitive, intégrale).**
+      **Limites, dérivabilité et calcul intégral**
 
       On considère la fonction numérique $g$ définie sur $]0,+\infty[$ par $g(x) = 2\sqrt{x} - 2 - \ln x$
     questions:
       - id: q1a
-        part: "Question 1 — Dérivée, monotonie et encadrement jusqu'à une limite de croissances comparées"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $g'(x) = \dfrac{\sqrt{x} - 1}{x}$
         reasoning: |-
@@ -172,7 +171,6 @@ entries:
           - math: '\lim_{x\to+\infty} \dfrac{(\ln x)^3}{x^2} = 0'
             note: "Théorème des gendarmes : une expression coincée entre deux bornes qui tendent vers la même limite tend elle aussi vers cette limite (croissances comparées : ln x est négligeable devant x carré)."
       - id: q2a
-        part: "Question 2 — Primitive et calcul intégral"
         stem: |-
           **(0,75 pt)** Montrer que la fonction $G : x \mapsto x\left(-1 + \dfrac{4}{3}\sqrt{x} - \ln x\right)$ est une primitive de $g$ sur $]0,+\infty[$
         reasoning: |-
@@ -203,7 +201,7 @@ entries:
 
   # ── bk-2021-n-x1 — 2021 N, Exercice 1 : équation/inéquation en e^x, limite 0/0, existence par TVI ──
   - id: bk-2021-n-x1
-    title: "Équation et inéquation avec l'exponentielle, limite en zéro et existence par TVI"
+    title: "Équations, inéquation et limite avec l'exponentielle"
     source:
       year: 2021
       session: normale
@@ -229,10 +227,9 @@ entries:
         applique fidèlement le mécanisme de factorisation du R3 à travers
         ce même t ; Q2 est du cœur R5 (TVI) sans écart.
     intro: |-
-      **Fonctions numériques (équation et inéquation avec $e^x$, limite en $0$, existence d'une solution par TVI).**
+      **Fonctions numériques**
     questions:
       - id: q1a
-        part: "Question 1 — Équation, inéquation et limite via le changement de variable t = e^x"
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{R}$ l'équation : $e^{2x} - 4e^x + 3 = 0$
         reasoning: |-
@@ -285,7 +282,6 @@ entries:
           - math: '\lim_{x\to 0} \dfrac{e^{2x}-4e^x+3}{e^{2x}-1} = -1'
             note: "Résultat final de la limite."
       - id: q2
-        part: "Question 2 — Existence d'une solution par le théorème des valeurs intermédiaires"
         stem: |-
           **(0,5 pt)** Montrer que l'équation $e^{2x} + e^x + 4x = 0$ admet une solution dans l'intervalle $[-1, 0]$
         reasoning: |-

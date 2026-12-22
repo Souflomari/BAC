@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 460" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : deux courbes en fonction du volume V_B, en millilitres, sur un même quadrillage. L’axe des volumes porte seulement les graduations 5 et 10 ; l’axe vertical, commun au pH et à la dérivée du pH par rapport à V_B, porte les graduations 0, 2 et 4 ; le cadre compte sept grandes divisions dans chaque direction. La courbe (C1), celle du pH, est croissante, avec une montée presque verticale. La courbe (C2), celle de la dérivée, reste proche de zéro sauf un pic étroit qui monte jusqu’en haut du cadre.">
+  <!--
+    Sujet 2024 N, Exercice 1, Partie 2, figure 2 (alloschool element/145763, page 2).
+    Courbe (C1) calculée : acide faible 0,025 mol/L (15 mL, pKA 4,05) par base forte 0,015 mol/L ; superposée au scan, écart inférieur à l'épaisseur du trait.
+    (C2) : dérivée de (C1), à l'échelle 0,35 relevée sur le scan. Sous-quadrillage allégé : 5 carreaux par division (10 sur l'original).
+  -->
+  <rect x="52" y="62" width="392" height="336" fill="var(--figure-surface)"/>
+  <path d="M63.2 62v336M74.4 62v336M85.6 62v336M96.8 62v336M119.2 62v336M130.4 62v336M141.6 62v336M152.8 62v336M175.2 62v336M186.4 62v336M197.6 62v336M208.8 62v336M231.2 62v336M242.4 62v336M253.6 62v336M264.8 62v336M287.2 62v336M298.4 62v336M309.6 62v336M320.8 62v336M343.2 62v336M354.4 62v336M365.6 62v336M376.8 62v336M399.2 62v336M410.4 62v336M421.6 62v336M432.8 62v336M52 388.4h392M52 378.8h392M52 369.2h392M52 359.6h392M52 340.4h392M52 330.8h392M52 321.2h392M52 311.6h392M52 292.4h392M52 282.8h392M52 273.2h392M52 263.6h392M52 244.4h392M52 234.8h392M52 225.2h392M52 215.6h392M52 196.4h392M52 186.8h392M52 177.2h392M52 167.6h392M52 148.4h392M52 138.8h392M52 129.2h392M52 119.6h392M52 100.4h392M52 90.8h392M52 81.2h392M52 71.6h392" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M108 62v336M164 62v336M220 62v336M276 62v336M332 62v336M388 62v336M444 62v336M52 350h392M52 302h392M52 254h392M52 206h392M52 158h392M52 110h392M52 62h392" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M52.2 396.6L106.7 397.2L164.2 397.4L243.7 397.3L288.4 396.9L305.6 396.3L311.5 395.9L316 395.3L319.6 394.6L322.3 393.6L324.5 392.4L326.1 390.9L327.4 389L328.4 386.6L329.2 383.4L329.8 379.5L330.6 368L331.2 349.5L331.5 319.2L331.7 270.2L331.9 62.1L332.1 62.8L332.3 257.2L332.7 338.6L333 359L333.6 372.3L334.4 381.2L335 384.4L335.7 387L336.6 389.1L337.6 390.8L339 392.2L340.6 393.4L342.7 394.3L345.2 395L352.2 396.1L363.1 396.8L379.5 397.2L443.6 397.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M52.1 329.8L67.2 324.6L81 320.5L96.1 316.7L113.3 313.1L129.7 310.1L149.2 306.9L234.9 294L253.5 290.8L269.2 287.7L282.5 284.6L293.7 281.5L303 278.2L310.7 274.7L314.5 272.5L317.9 270.1L320.8 267.6L323.2 264.9L325.3 262L327 258.9L328.4 255.4L329.5 251.6L330.8 243.9L331.6 233.7L331.9 221.4L332.2 184L332.6 175L333.1 168.1L334.2 161.3L335.8 155.6L338 150.9L339.4 148.8L341 146.8L343.3 144.4L346.1 142.2L349.3 140.1L352.9 138.2L357.1 136.4L361.7 134.7L366.8 133.2L372.7 131.7L386.1 129L402.4 126.6L421.5 124.5L443.9 122.6" fill="none" stroke="var(--figure-accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M52 398H464M52 398V38" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M470 398l-9 -4v8zM52 32l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M108 398v5M164 398v5M52 350h-5M52 302h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="108" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">5</text>
+  <text x="164" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">10</text>
+  <text x="44" y="402.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="44" y="354.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <text x="44" y="306.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <text x="484" y="433" fill="var(--figure-ink)" font-size="13" text-anchor="end">V<tspan dy="3" font-size="9.5">B</tspan><tspan dy="-3">​</tspan> (mL)</text>
+  <text x="64" y="44" fill="var(--figure-ink)" font-size="13">pH ;</text>
+  <text x="110" y="35" fill="var(--figure-ink)" font-size="13" text-anchor="middle">dpH</text>
+  <path d="M97.1 40H122.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="110" y="53" fill="var(--figure-ink)" font-size="13" text-anchor="middle">dV<tspan dy="3" font-size="9.5">B</tspan><tspan dy="-3">​</tspan></text>
+  <rect x="223.8" y="262.6" width="37.1" height="19" fill="var(--figure-surface)"/>
+  <text x="242.4" y="275.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(C<tspan dy="3" font-size="9.5">1</tspan><tspan dy="-3">​</tspan>)</text>
+  <rect x="279.8" y="329.8" width="37.1" height="19" fill="var(--figure-surface)"/>
+  <text x="298.4" y="342.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(C<tspan dy="3" font-size="9.5">2</tspan><tspan dy="-3">​</tspan>)</text>
+  <text x="248" y="452" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

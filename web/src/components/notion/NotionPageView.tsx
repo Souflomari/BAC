@@ -39,6 +39,9 @@ import { ExerciseBank } from "@/components/notion/ExerciseBank";
 import { cn } from "@/lib/utils";
 import { subjectLabel, subjectHref } from "@/lib/subjects";
 import { Breadcrumb as SharedBreadcrumb } from "@/components/ui/Breadcrumb";
+import { Link } from "@/components/ui/Lien";
+import { pilotesDuChapitre } from "@/lib/pilotes";
+import type { SubjectId } from "@/lib/curriculum";
 import { manifesteEpreuves } from "@/lib/palette-epreuves";
 import { manifestePourHeader } from "@/lib/palette-notions";
 import "./grille-notion.css";
@@ -225,6 +228,7 @@ export function NotionPageView({
   // client ne fait que choisir l'index courant. Le chapitre synthétique
   // « S'entraîner » reçoit null — une banque d'exercices n'a pas de formule à
   // retenir, et la zone se tait plutôt que d'en inventer une.
+  const pilotes = pilotesDuChapitre(meta.subject as SubjectId, meta.slug);
   const cartesRetenir = cartesParChapitre(lessonMd, retenir, totalChapters);
 
   // Masthead title classes per variant (Set A). a1 = shipped control.
@@ -296,6 +300,20 @@ export function NotionPageView({
                 </h1>
                 <MastheadMeta readingMinutes={meta.readingMinutes} />
               </header>
+              {pilotes.length > 0 && (
+                <p className="mt-4 flex flex-wrap items-center gap-x-5 text-body-sm text-secondary">
+                  <span>{pilotes.length > 1 ? "En leçons interactives\u202f:" : "En leçon interactive\u202f:"}</span>
+                  {pilotes.map((p) => (
+                    <Link
+                      key={p.cle}
+                      href={`/pilote/${p.cle}`}
+                      className="inline-flex min-h-touch items-center font-semibold text-primary underline decoration-border-soft underline-offset-4 hover:text-signal focus-ring"
+                    >
+                      {p.titre}
+                    </Link>
+                  ))}
+                </p>
+              )}
             </div>
             <div className="min-w-0 bp-large:col-span-4">
               <NotionFacts
@@ -409,7 +427,7 @@ export function NotionPageView({
                 hidden
                 className="chapter-view"
               >
-                <ExerciseBank bank={bank!} />
+                <ExerciseBank bank={bank!} mediaSvgs={mediaSvgs} mediaStages={notion.mediaStages} />
                 {hasAnyContent && <LessonEnd next={nextNotion} currentSubject={meta.subject} />}
                 <ChapterTransport index={trailingChapterIndex} />
               </section>

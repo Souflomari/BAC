@@ -27,7 +27,7 @@ exercises:
   # raideur K = 35 N/m, sans frottement ; référence d'E_pe à l'équilibre x = 0 ;
   # équation horaire x(t) = X_m cos(2πt/T_0 + φ). La courbe (figure 4) donne
   # x (cm) en fonction de t (s) : sinusoïde entre −6 et +6 cm, partant de
-  # x(0) = −6 cm (minimum), période lue T_0 = 1 s.
+  # x(0) = +6 cm (maximum), période lue T_0 = 0,5 s (relu sur le scan le 2026-12-22).
   - id: r-bac
     title: "Exercice de type bac — énergie d'un oscillateur solide-ressort (2018)"
     sourcing:
@@ -54,29 +54,31 @@ exercises:
 
       L'équation horaire du mouvement s'écrit $x(t) = X_m \cos\left(\dfrac{2\pi t}{T_0} + \varphi\right)$.
 
-      La courbe enregistrée (figure 4) donne l'abscisse $x$ (en cm) en fonction du temps $t$ (en s) : c'est une sinusoïde (ordonnées graduées $-6,\ -3,\ 3,\ 6$), qui **part de $x(0) = -6\ \text{cm}$** (un minimum) à $t = 0$, puis oscille entre $-6$ et $+6\ \text{cm}$ ; l'axe des temps est repéré aux dates $0{,}5\ \text{s}$ et $1\ \text{s}$, et une période complète correspond à $T_0 = 1\ \text{s}$.
+      La courbe ci-dessous donne l'abscisse $x$ (en $\text{cm}$) en fonction du temps $t$ (en $\text{s}$).
+
+      [[figure:2018-n-x4b-figure-4]]
     questions:
       - id: q1
-        part: "Partie A — Le sujet 2018 (volet énergétique vérifié)"
+        part: "Partie A — Le sujet 2018"
         stem: |-
-          **(0,75 pt)** Déterminer, à partir de la courbe $x(t)$ (figure 4), les valeurs de l'amplitude $X_m$, de la période propre $T_0$ et de la phase $\varphi$.
+          **(0,75 pt)** Déterminer, à partir de la courbe $x(t)$, les valeurs de l'amplitude $X_m$, de la période propre $T_0$ et de la phase $\varphi$.
         reasoning: |-
-          Trois lectures graphiques, chacune sur une caractéristique différente de la sinusoïde. **L'amplitude** $X_m$ est l'écart maximal atteint de part et d'autre de l'équilibre : la courbe plafonne à $\pm 6\ \text{cm}$, donc $X_m = 6\ \text{cm}$. **La période** $T_0$ est la durée d'un aller-retour complet : la courbe repart identique à elle-même après $1\ \text{s}$, donc $T_0 = 1\ \text{s}$. **La phase** $\varphi$ se lit sur la valeur de départ : à $t = 0$, $x(0) = X_m\cos\varphi = -X_m$ (la courbe part du minimum), donc $\cos\varphi = -1$, ce qui impose $\varphi = \pi\ \text{rad}$. On garde ces trois valeurs : elles servent de socle à tout le volet énergétique, car pour trouver l'énergie il faudra d'abord savoir OÙ est le solide à l'instant demandé.
+          Trois lectures graphiques, chacune sur une caractéristique différente de la sinusoïde. **L'amplitude** $X_m$ est l'écart maximal atteint de part et d'autre de l'équilibre : la courbe plafonne à $\pm 6\ \text{cm}$, donc $X_m = 6\ \text{cm}$. **La période** $T_0$ est la durée d'un aller-retour complet : de maximum à maximum, la courbe met $0{,}5\ \text{s}$ (à $1\ \text{s}$, elle a déjà fait deux cycles), donc $T_0 = 0{,}5\ \text{s}$. **La phase** $\varphi$ se lit sur la valeur de départ : la courbe part du maximum, $x(0) = X_m\cos\varphi = X_m$, donc $\cos\varphi = 1$, ce qui impose $\varphi = 0$. On garde ces trois valeurs : elles servent de socle à tout le volet énergétique, car pour trouver l'énergie il faudra d'abord savoir OÙ est le solide à l'instant demandé.
         steps:
           - math: 'X_m = 6\ \text{cm} = 6\times10^{-2}\ \text{m}'
             note: "Amplitude : écart maximal lu sur les extrêmes de la courbe (±6 cm)."
-          - math: 'T_0 = 1\ \text{s}'
-            note: "Période : durée d'un cycle complet lue sur l'axe des temps."
-          - math: 'x(0) = X_m\cos\varphi = -X_m \implies \cos\varphi = -1 \implies \varphi = \pi\ \text{rad}'
-            note: "Phase : la courbe part du minimum à t = 0, donc cos(φ) = −1."
+          - math: 'T_0 = 0{,}5\ \text{s}'
+            note: "Période : durée entre deux maxima consécutifs, lue sur l'axe des temps."
+          - math: 'x(0) = X_m\cos\varphi = X_m \implies \cos\varphi = 1 \implies \varphi = 0'
+            note: "Phase : la courbe part du maximum à t = 0, donc cos(φ) = 1."
       - id: q2
         stem: |-
           **(0,5 pt)** Trouver la valeur de l'énergie potentielle élastique $E_{pe1}$ du système mécanique à la date $t_1 = 0{,}5\ \text{s}$.
         reasoning: |-
-          Le réflexe correct est de **localiser le solide avant de calculer une énergie**. À $t_1 = 0{,}5\ \text{s} = T_0/2$, une demi-période s'est écoulée depuis le lâcher au minimum : le solide est passé à l'extrême opposé. On le vérifie avec l'équation horaire : $x(t_1) = X_m\cos\left(\frac{2\pi\times0{,}5}{1} + \pi\right) = X_m\cos(2\pi) = +X_m$. Le solide est donc à l'allongement maximal $x = +X_m$. L'énergie potentielle élastique se calcule alors avec $E_{pe} = \frac{1}{2}Kx^2$ (établie au chapitre 6, aire du triangle sous $F = Kx$) — et comme on est à un extrême où la vitesse s'annule, cette valeur est aussi l'énergie mécanique totale : $E_{pe1} = E_m$.
+          Le réflexe correct est de **localiser le solide avant de calculer une énergie**. À $t_1 = 0{,}5\ \text{s} = T_0$, une période entière s'est écoulée depuis le lâcher : le solide est revenu à son point de départ. On le vérifie avec l'équation horaire : $x(t_1) = X_m\cos\left(\frac{2\pi\times0{,}5}{0{,}5}\right) = X_m\cos(2\pi) = +X_m$. Le solide est donc à l'allongement maximal. L'énergie potentielle élastique se calcule alors avec $E_{pe} = \frac{1}{2}Kx^2$ (établie au chapitre 6, aire du triangle sous $F = Kx$) — et comme on est à un extrême où la vitesse s'annule, cette valeur est aussi l'énergie mécanique totale : $E_{pe1} = E_m$.
         steps:
-          - math: 'x(t_1) = X_m\cos\left(\frac{2\pi\times0{,}5}{1} + \pi\right) = X_m\cos(2\pi) = +X_m'
-            note: "À t1 = T0/2, le solide est à l'extrême opposé du départ : x = +X_m."
+          - math: 'x(t_1) = X_m\cos\left(\frac{2\pi\times0{,}5}{0{,}5}\right) = X_m\cos(2\pi) = +X_m'
+            note: "À t1 = T0, le solide est revenu à son point de départ : x = +X_m."
           - math: 'E_{pe1} = \frac{1}{2}K\,x(t_1)^2 = \frac{1}{2}K\,X_m^2'
             note: "Énergie potentielle élastique, avec x = +X_m à cet instant."
           - math: 'E_{pe1} = \frac{1}{2}\times 35 \times (6\times10^{-2})^2 = 6{,}3\times10^{-2}\ \text{J}'

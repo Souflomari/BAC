@@ -654,8 +654,8 @@ items:
         feedback: >
           Se lever demande bien de l'énergie musculaire, transmise (au sens
           figuré) de spectateur en spectateur par l'enchaînement des
-          mouvements : c'est justement ce qui fait de la ola un bon exemple
-          de transport d'énergie sans transport de matière.
+          mouvements. La ola est une image : elle montre un mouvement
+          relayé sans que personne ne change de place.
       - id: D
         text: >-
           Une fois la ola passée, chaque spectateur reste debout, car un mouvement, une
@@ -1870,7 +1870,7 @@ items:
           puisse changer la célérité : les deux mesures redonneraient, aux
           incertitudes près, la même valeur. Un protocole qui cherche à
           FAIRE VARIER la célérité doit faire varier le MILIEU (la
-          distance entre les points de mesure, la tension de la corde),
+          tension de la corde, sa masse par unité de longueur),
           jamais l'ébranlement lui-même.
     correct_feedback: >
       Le protocole correct isole un même point IDENTIFIABLE de la forme de
@@ -1951,8 +1951,7 @@ items:
           sens que celui utilisé ici : $v\,\Delta t$ vaut déjà $2L$ (deux
           fois la profondeur), donc il faut DIVISER par $2$ pour isoler
           $L$, pas multiplier une seconde fois. Multiplier par $2$
-          reviendrait à faire parcourir à la salve quatre fois la
-          profondeur, pas deux.
+          donne une profondeur quatre fois trop grande.
       - id: D
         text: >-
           $L \approx 1{,}30\times10^{-8}\ \text{m}$

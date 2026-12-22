@@ -34,16 +34,16 @@ misconceptions:
       (e^x>0 toujours), tandis que e^{ln x}=x exige x>0. E(0) cherche le réel dont
       le ln vaut 0 : c'est 1, parfaitement défini.
   - id: mc.math.maths_fonction_exponentielle.bijection-existence-unicite
-    label: "bijection de ln / corollaire du TVI mal appliques"
+    label: "bijection de ln / corollaire du TVI mal appliqués"
     description: >-
       L'élève confond le domaine ]0,+inf[ de ln (entrées) avec son image R
-      (valeurs, négatives comprises), croit a 0 ou plusieurs solutions la ou la
+      (valeurs, négatives comprises), croit à 0 ou plusieurs solutions là où la
       stricte monotonie en garantit exactement une, ou applique le TVI sans
-      reunir continuite + stricte monotonie + changement de signe.
+      réunir continuite + stricte monotonie + changement de signe.
     contradicts_principle: >-
-      ln realise une bijection de ]0,+inf[ sur R : pour tout réel k (même
+      ln réalise une bijection de ]0,+inf[ sur R : pour tout réel k (même
       négatif), ln(x)=k a une unique solution. Le corollaire du TVI (continuité +
-      stricte monotonie + changement de signe) donne existence ET unicite.
+      stricte monotonie + changement de signe) donne existence ET unicité.
   - id: mc.math.maths_fonction_exponentielle.somme-produit-confondus
     label: "e^{a+b} = e^a + e^b, ou e^a x e^b = e^{a x b}"
     description: >-

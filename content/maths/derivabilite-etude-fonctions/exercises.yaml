@@ -126,9 +126,9 @@ exercises:
           - math: 'x > x_0 \ \Longrightarrow\ x - x_0 > 0 \ \Longrightarrow\ f''''(x) > 0'
             note: "Même raisonnement de l'autre côté de x0."
           - math: 'f'''' \text{ change de signe en } x_0, \quad x_0 \in\ ]0,1[\ \subset\ \mathbb{R} = \text{dom}(f)'
-            note: "f est définie sur R tout entier, donc en particulier en x0 : aucune restriction de domaine ne fait obstacle ici, contrairement a l'exemple de l'asymptote verticale vu au chapitre 7."
+            note: "f est définie sur R tout entier, donc en particulier en x0 : aucune restriction de domaine ne fait obstacle ici, contrairement à l'exemple de l'asymptote verticale vu au chapitre 7."
           - math: '\Longrightarrow\ I\left(x_0, f(x_0)\right) \text{ est un point d''inflexion de } (C)'
-            note: "Changement de signe de f seconde + domaine verifie = point d'inflexion, exactement le critère pose au chapitre 7."
+            note: "Changement de signe de f seconde + domaine vérifié = point d'inflexion, exactement le critère posé au chapitre 7."
 
   # ── r-variation — fresh anti-memorisation twin (NOT a real sujet) ─────────
   - id: r-variation
@@ -163,7 +163,7 @@ exercises:
           - math: 'g''(x) = 2e^{-x}(2-x) - 2(2-x) = 2(2-x)\left(e^{-x}-1\right)'
             note: "On factorise par (2-x) : 2x-4 = -2(2-x)."
           - math: 'g''(x) = 2\left(e^{-x}-1\right)(2-x)'
-            note: "Forme demandee (l'ordre des facteurs d'un produit n'importe pas)."
+            note: "Forme demandée (l'ordre des facteurs d'un produit n'importe pas)."
 
       - id: q-g2
         part: "Partie B — Rolle, les accroissements finis, et le point d'inflexion"
@@ -181,7 +181,7 @@ exercises:
           - math: 'g''(0) = g''(2) = 0'
             note: "Hypothèse de Rolle vérifiée sur [0,2] (et non [0,1] : les racines de g' sont 0 et 2)."
           - math: '\exists\ x_0 \in\ ]0,2[,\quad g''''(x_0) = 0'
-            note: "Conclusion de Rolle applique a g' : sa dérivée, g seconde, s'annule en un point intérieur de ]0,2[."
+            note: "Conclusion de Rolle appliqué à g' : sa dérivée, g seconde, s'annule en un point intérieur de ]0,2[."
 
       - id: q-g3
         stem: |-
@@ -192,17 +192,17 @@ exercises:
           Il faut donc calculer $g'''$ et vérifier son signe — cette fois sur $[0,2]$, pas $[0,1]$. On dérive $g''$ à son tour, on factorise, et on vérifie que le facteur variable reste strictement positif sur ce nouvel intervalle, plus large que celui du sujet précédent.
         steps:
           - math: 'g''''(x) = 2\left[1+(x-3)e^{-x}\right]'
-            note: "On derive g' par la règle du produit : c'est le calcul de g seconde."
+            note: "On dérive g' par la règle du produit : c'est le calcul de g seconde."
           - math: 'g''''''(x) = 2\left[e^{-x} + (x-3)\times(-e^{-x})\right] = 2e^{-x}\left[1-(x-3)\right] = 2e^{-x}(4-x)'
-            note: "On derive g seconde a son tour pour obtenir g tierce."
+            note: "On dérive g seconde à son tour pour obtenir g tierce."
           - math: '\forall x\in[0,2],\quad 4-x \geq 2 > 0 \quad\text{et}\quad e^{-x}>0'
-            note: "Sur [0,2] (plus large que [0,1] du sujet précédent), le facteur (4-x) reste au moins égal a 2."
+            note: "Sur [0,2] (plus large que [0,1] du sujet précédent), le facteur (4-x) reste au moins égal à 2."
           - math: '\Longrightarrow\ g''''''(x) > 0 \quad\text{pour tout } x\in[0,2]'
             note: "g tierce est strictement positive sur tout l'intervalle [0,2]."
           - math: '\exists\ c \text{ strictement entre } x \text{ et } x_0,\quad g''''(x) - g''''(x_0) = g''''''(c)\,(x-x_0)'
-            note: "Théorème des accroissements finis applique a g seconde entre x et x0, les deux dans [0,2]."
+            note: "Théorème des accroissements finis appliqué à g seconde entre x et x0, les deux dans [0,2]."
           - math: 'g''''(x_0) = 0 \ \Longrightarrow\ \dfrac{g''''(x)}{x-x_0} = g''''''(c)'
-            note: "On simplifie grâce a g seconde de x0 = 0, puis on divise par x-x0, non nul."
+            note: "On simplifie grâce à g seconde de x0 = 0, puis on divise par x-x0, non nul."
           - math: 'c \in [0,2] \ \Longrightarrow\ g''''''(c) > 0 \ \Longrightarrow\ \dfrac{g''''(x)}{x-x_0} > 0'
             note: "c est strictement entre x et x0, deux réels de [0,2], donc c y est aussi."
 
@@ -217,8 +217,8 @@ exercises:
           - math: 'x < x_0 \ \Longrightarrow\ x - x_0 < 0 \ \Longrightarrow\ g''''(x) < 0'
             note: "Même raisonnement que pour f : un quotient positif impose le même signe au numérateur et au dénominateur."
           - math: 'x > x_0 \ \Longrightarrow\ x - x_0 > 0 \ \Longrightarrow\ g''''(x) > 0'
-            note: "Même raisonnement de l'autre cote de x0."
+            note: "Même raisonnement de l'autre côté de x0."
           - math: 'g'''' \text{ change de signe en } x_0, \quad x_0 \in\ ]0,2[\ \subset\ \mathbb{R} = \text{dom}(g)'
             note: "g est définie sur R tout entier : aucune restriction de domaine ici non plus."
           - math: '\Longrightarrow\ J\left(x_0, g(x_0)\right) \text{ est un point d''inflexion de } (\Gamma)'
-            note: "Changement de signe de g seconde + domaine verifie = point d'inflexion."
+            note: "Changement de signe de g seconde + domaine vérifié = point d'inflexion."

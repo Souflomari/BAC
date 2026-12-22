@@ -23,8 +23,7 @@
 # source docs/sujets ne porte que « (x,xx) »), y compris pour les quatre
 # items du QCM de bk-2024-n-x2 (options A/B/C/D transcrites mot pour mot,
 # tableau conservé) ; conventions KaTeX (block scalars pour la prose, KaTeX
-# brut entre apostrophes simples dans steps[].math, notes en ASCII sans
-# accent ni backslash).
+# brut entre apostrophes simples dans steps[].math, notes sans backslash).
 #
 # NOTE ÉDITORIALE — RECOUPEMENT AVEC LE SOMMET DE LEÇON (pour la revue) :
 # bk-2018-n-x2 EST le sujet qui sous-tend le sommet de leçon r-bac
@@ -40,21 +39,13 @@
 # l'owner si l'on préfère écarter cette entrée de la banque pour éviter le
 # recoupement sur la même page.
 #
-# LACUNE DE SOURÇAGE SIGNALÉE — NON RÉSOLUE ICI (pour l'owner / la relecture
-# de contrôle) : contrairement aux entrées bk-2022-n-x2 et bk-2024-n-x2 de ce
-# même fichier (dont les fiches docs/sujets portent chacune une section
-# « Physique re-dérivée » avec re-mesure au pixel de la figure), la fiche
-# docs/sujets pour le sujet 2018 (« 2018 — session normale — Exercice II »)
-# décrit la figure 2 (oscillogramme) sans donner le nombre de divisions du
-# décalage effectivement lu sur le scan — elle porte littéralement la mention
-# « nombre de divisions du décalage à lire sur le scan » comme un point
-# resté ouvert. La valeur « 2 divisions » utilisée ci-dessous (et dans
-# r-bac) n'a donc jamais été confirmée par une mesure au pixel indépendante,
-# à la différence de bk-2022-n-x2 (5 divisions, confirmées à trois reprises
-# au pixel) ou de la physique re-dérivée de bk-2024-n-x2. Une passe de
-# vérification dédiée sur la figure 2 du sujet 2018 (sur le modèle de la
-# relecture de bk-2022-n-x2) fermerait ce point pour bk-2018-n-x2 ET pour
-# r-bac à la fois — signalé ici, non corrigé.
+# FIGURE 2 DU SUJET 2018 (bk-2018-n-x2 et r-bac) — VÉRIFIÉE le 2026-12-22 :
+# relue sur le scan et sur le PDF, 10 divisions sur 8 ; la voie B commence
+# 2 divisions avant la voie A, qui commence sur l'axe central. Le retard de
+# 2 divisions, soit 4,0 ms, est donc confirmé.
+#
+# ÉNONCÉS — nettoyés le 2026-12-22 selon docs/pipeline/enonces-officiels.md :
+# texte du sujet seul, figures tracées depuis les scans dans media/.
 #
 # SCOPE NOTES (techniques mobilisées au-delà de ce que la leçon montre
 # explicitement pas à pas — pontées au point d'usage dans le raisonnement de
@@ -136,7 +127,7 @@ notion: pc/ondes-mecaniques-progressives
 entries:
   # ── bk-2018-n-x2 — 2018 N, Exercice II : ultrasons dans un liquide ────────
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir la note
-  # éditoriale et la lacune de sourçage signalées en tête de ce fichier.
+  # éditoriale en tête de ce fichier.
   - id: bk-2018-n-x2
     title: "Détermination de la célérité d'une onde ultrasonore dans un liquide"
     source:
@@ -164,25 +155,28 @@ entries:
         $\tau=4{,}0\ \text{ms}$, $V_p\approx1{,}3\times10^3\ \text{m.s}^{-1}$)
         sont reprises à l'identique de r-bac pour rester cohérentes avec le
         sommet, avec un raisonnement rédigé à nouveau (voix maison), pas
-        copié de exercises.yaml. LACUNE DE SOURÇAGE SIGNALÉE (à l'arbitrage
-        de l'owner, non corrigée ici — voir l'en-tête du fichier) : ni la
-        fiche docs/sujets pour ce sujet 2018 ni exercises.yaml ne documentent
-        de mesure au pixel du décalage réel entre les deux salves sur
-        l'oscillogramme — contrairement aux entrées 2022 et 2024 de cette
-        même notion, qui portent chacune une section « Physique re-dérivée »
-        avec re-mesure au pixel de la figure.
+        copié de exercises.yaml. Figure 2 relue
+        au pixel le 2026-12-22 : décalage de 2 divisions confirmé.
     intro: |-
-      **Détermination de la célérité d'une onde ultrasonore dans un liquide (examen national, session normale 2018, Exercice II).**
+      **Détermination de la célérité d'une onde ultrasonore dans un liquide**
 
       Les ondes mécaniques se propagent seulement dans un milieu matériel, et leur célérité (vitesse de propagation) croît avec la densité du milieu où elles se propagent.
 
-      Pour déterminer la valeur approximative de la célérité $V_p$ d'une onde ultrasonore dans le pétrole liquide, on réalise l'expérience suivante : dans une cuve contenant du pétrole, on fixe à l'une de ses extrémités deux émetteurs $E_1$ et $E_2$ qui sont reliés à un générateur GBF. À l'instant $t_0 = 0$, les deux émetteurs émettent chacun une onde ultrasonore, une se propage dans l'air et l'autre dans le pétrole. À l'autre extrémité de la cuve, on place deux récepteurs $R_1$ et $R_2$, l'un dans l'air et l'autre dans le pétrole. Les récepteurs sont à une distance $L$ des émetteurs. On visualise sur l'écran d'un oscilloscope les deux signaux reçus par $R_1$ et $R_2$.
+      Pour déterminer la valeur approximative de la célérité $V_p$ d'une onde ultrasonore dans le pétrole liquide, on réalise l'expérience suivante :
 
-      **Données :** les deux ondes parcourent la même distance $L = 1{,}84\ \text{m}$ ; la célérité des ultrasons dans l'air $V_{air} = 340\ \text{m.s}^{-1}$ ; la sensibilité horizontale de l'oscilloscope $2\ \text{ms/div}$ ; sur l'écran, le décalage horizontal entre les débuts des deux salves mesure $2$ divisions.
+      Dans une cuve contenant du pétrole, on fixe à l'une de ses extrémités deux émetteurs $E_1$ et $E_2$ qui sont reliés à un générateur GBF. À l'instant $t_0 = 0$, les deux émetteurs émettent chacun une onde ultrasonore, une se propage dans l'air et l'autre dans le pétrole. À l'autre extrémité de la cuve, on place deux récepteurs $R_1$ et $R_2$, l'un dans l'air et l'autre dans le pétrole. Les récepteurs sont à une distance $L$ des émetteurs. (voir figure 1)
 
-      **Figure 1 (schéma).** Cuve horizontale. À gauche, les émetteurs $E_1$ (en haut, dans l'air) et $E_2$ (en bas, dans le pétrole), reliés au GBF. À droite, les récepteurs $R_1$ (air) et $R_2$ (pétrole), reliés à l'oscilloscope. La partie haute de la cuve est de l'air, la partie basse (grisée) est le pétrole ; la distance émetteurs → récepteurs est notée $L$.
+      On visualise sur l'écran d'un oscilloscope les deux signaux reçus par $R_1$ et $R_2$. (voir figure 2)
 
-      **Figure 2 (écran d'oscilloscope).** Deux salves (trains d'ondes ultrasonores) décalées horizontalement — Voie A (en haut) et Voie B (en bas). Le décalage horizontal entre les débuts des deux salves matérialise le retard $\tau$, à mesurer en divisions puis à convertir via $2\ \text{ms/div}$.
+      **Données :**
+
+      - les deux ondes parcourent la même distance $L = 1{,}84\ \text{m}$ ;
+      - la célérité des ultrasons dans l'air : $V_{air} = 340\ \text{m.s}^{-1}$ ;
+      - la sensibilité horizontale de l'oscilloscope : $2\ \text{ms/div}$.
+
+      [[figure:2018-n-x2-figure-1]]
+
+      [[figure:2018-n-x2-figure-2]]
     questions:
       - id: q1
         stem: |-
@@ -207,7 +201,7 @@ entries:
 
           $$\tau = L\left(\dfrac{1}{V_{air}} - \dfrac{1}{V_p}\right).$$
         reasoning: |-
-          Les deux ondes partent ensemble, à $t_0=0$ (même source, le GBF), et parcourent la même distance $L$ — mais pas à la même célérité, donc pas dans le même temps : c'est exactement la relation du chapitre 4, $\tau=d/v$, appliquée séparément à chaque milieu. L'onde dans l'air met $t_{air}=L/V_{air}$, celle dans le pétrole met $t_p=L/V_p$. Comme le pétrole est plus dense que l'air, chapitre 4 dit que sa célérité y est plus grande — l'onde du pétrole arrive donc en premier, et le retard $\tau$ observé est celui de l'onde de l'air par rapport à celle du pétrole : la différence de ces deux durées.
+          Les deux ondes partent ensemble, à $t_0=0$ (même source, le GBF), et parcourent la même distance $L$ — mais pas à la même célérité, donc pas dans le même temps : c'est exactement la relation du chapitre 4, $\tau=d/v$, appliquée séparément à chaque milieu. L'onde dans l'air met $t_{air}=L/V_{air}$, celle dans le pétrole met $t_p=L/V_p$. Le pétrole est un liquide : il se comprime très peu, il est donc bien plus rigide que l'air, et la célérité y est plus grande (chapitre 4). L'onde du pétrole arrive donc en premier, et le retard $\tau$ observé est celui de l'onde de l'air par rapport à celle du pétrole : la différence de ces deux durées.
         steps:
           - math: 't_{air} = \frac{L}{V_{air}} \qquad t_p = \frac{L}{V_p}'
             note: "Durée de parcours de chaque onde sur la distance L (chapitre 4 : temps = distance / célérité)."
@@ -228,11 +222,11 @@ entries:
           - math: '\frac{1}{V_p} \approx 7{,}7\times10^{-4}\ \text{s.m}^{-1}'
             note: "On garde plusieurs chiffres significatifs : petite différence de deux termes voisins."
           - math: '\boxed{V_p \approx 1{,}3\times10^{3}\ \text{m.s}^{-1}}'
-            note: "On inverse. Bien superieure a V_air = 340 m/s : le chapitre 4 l'explique par la RIGIDITE du liquide, tres peu compressible — pas par sa densite, puisqu'a rigidite egale un milieu plus lourd est plus LENT. Le « croit avec la densite » de l'enonce est un raccourci du sujet."
+            note: "On inverse. Bien supérieure à V_air = 340 m/s : le chapitre 4 l'explique par la RIGIDITÉ du liquide, très peu compressible — pas par sa densité, puisqu'à rigidité égale un milieu plus lourd est plus LENT. Le « croît avec la densité » de l'énoncé est un raccourci du sujet."
 
   # ── bk-2021-r-x2 — 2021 R : nature de l'onde (vrai/faux), identification d'un métal ──
   - id: bk-2021-r-x2
-    title: "Les ondes sonores : nature de l'onde (vrai/faux) et identification d'un métal par sa célérité"
+    title: "Les ondes sonores : nature du son et célérité dans une barre métallique"
     source:
       year: 2021
       session: rattrapage
@@ -259,24 +253,11 @@ entries:
         conservée ici pour qu'ils ne soient jamais pris pour des points de
         mesure.
     intro: |-
-      **Les ondes sonores (examen national, session de rattrapage 2021 — Exercice 2, 2 points).**
-
-      **Donnée — célérité du son dans différents métaux.**
-
-      | Métal | fer | cuivre | aluminium | zinc |
-      |---|---|---|---|---|
-      | $v\ (\text{m.s}^{-1})$ | 5960 | 3900 | 5000 | 4190 |
-
-      **Le dispositif (figure 1).** Une barre métallique horizontale. À son extrémité gauche, un marteau. Posés sur la barre, deux capteurs $C_1$ (près de l'extrémité gauche) et $C_2$ (environ aux deux tiers de la barre) ; sous la barre, une double flèche cotée $d$ relie les verticales descendant de $C_1$ et de $C_2$. Chaque capteur est relié par un câble à une interface, elle-même reliée à un ordinateur.
-
-      On produit une impulsion sonore par un bref coup de marteau sur l'extrémité gauche de la barre et on mesure, pour différentes valeurs de la distance $d$, la durée de propagation $\Delta t$ de l'onde entre les deux capteurs. Le système d'acquisition trace la courbe $\Delta t = f(d)$.
-
-      **La courbe (figure 2).** $\Delta t$ en millisecondes en fonction de $d$ en centimètres, sur quadrillage fin. Une droite croissante issue de l'origine passe exactement par les intersections $(10\,;\,0{,}02)$, $(20\,;\,0{,}04)$, $(30\,;\,0{,}06)$ et $(40\,;\,0{,}08)$ du quadrillage principal. *(Deux traits pointillés subsistent en bas à gauche de la figure : ce sont des repères de construction, sans valeur de lecture.)*
+      **Les ondes sonores**
     questions:
       - id: q1
-        part: "1- La nature de l'onde sonore (vrai ou faux)"
         stem: |-
-          Recopier le numéro de la question et répondre par vrai ou faux.
+          **1)** Recopier le numéro de la question et répondre par vrai ou faux.
 
           **a)** (0,25 pt) L'onde sonore est une onde électromagnétique.
 
@@ -298,9 +279,22 @@ entries:
 
           **Le fil qui relie les quatre.** a) et c) disent la même chose (mécanique, donc pas dans le vide), b) précise la géométrie de l'oscillation, d) annonce la suite de l'exercice.
       - id: q2-1
-        part: "2- Identifier le métal de la barre"
         stem: |-
-          (0,75 pt) Déterminer la célérité $v$ de l'onde dans la barre.
+          **2)** Pour déterminer la nature du matériau constituant une barre métallique, on réalise l'expérience représentée par le schéma du dispositif (figure 1). Ce dispositif est composé d'une barre métallique, de deux capteurs $C_1$ et $C_2$ séparés l'un de l'autre d'une distance $d$ et d'un système d'acquisition informatisé.
+
+          On produit une impulsion sonore par un bref coup de marteau sur l'extrémité gauche de la barre et on mesure, pour différentes valeurs de la distance $d$, la durée de propagation $\Delta t$ de l'onde entre les deux capteurs. Le système d'acquisition permet de tracer la courbe de variations de $\Delta t$ en fonction de $d$. (figure 2).
+
+          [[figure:2021-r-x2-figure-1]]
+
+          [[figure:2021-r-x2-figure-2]]
+
+          **Donnée :** célérité du son dans différents métaux
+
+          | Métal | fer | cuivre | aluminium | zinc |
+          |---|---|---|---|---|
+          | $v\ (\text{m.s}^{-1})$ | 5960 | 3900 | 5000 | 4190 |
+
+          **2.1)** (0,75 pt) Déterminer la célérité $v$ de l'onde dans la barre.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** L'onde parcourt la distance $d$ entre les deux capteurs en la durée $\Delta t$ : sa célérité est donc $v = d/\Delta t$. Mais l'énoncé ne donne pas UN couple $(d, \Delta t)$ — il donne une droite. C'est délibéré : exploiter la pente d'une droite qui passe par plusieurs points de mesure vaut mieux qu'un point isolé, car chaque mesure isolée porte son erreur.
 
@@ -318,11 +312,10 @@ entries:
 
           $$\boxed{v = 5000\ \text{m.s}^{-1}}$$
 
-          **Le piège de cet exercice, et il est double.** Les deux axes sont dans des unités « piégées » : des CENTIMÈTRES et des MILLISECONDES. Oublier l'une des deux conversions donne un résultat faux d'un facteur $10$, $1000$ ou $100\,000$ — et aucune des valeurs du tableau ne correspondra, ce qui est justement le signal d'alarme à saisir.
+          **Le piège de cet exercice, et il est double.** Les deux axes sont dans des unités « piégées » : des CENTIMÈTRES et des MILLISECONDES. Oublier les centimètres donne $500\,000$, oublier les millisecondes donne $5$, oublier les deux donne $500$ — et aucune des valeurs du tableau ne correspondra, ce qui est justement le signal d'alarme à saisir.
       - id: q2-2
-        part: "2- Identifier le métal de la barre"
         stem: |-
-          (0,25 pt) En déduire la nature du métal constituant la barre.
+          **2.2)** (0,25 pt) En déduire la nature du métal constituant la barre.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La célérité est une signature du milieu (c'est l'affirmation d) de la première partie). Il suffit donc de comparer la valeur trouvée à la table fournie.
 
@@ -334,9 +327,9 @@ entries:
 
           $$\boxed{\text{La barre est en aluminium.}}$$
 
-          **Ce que la coïncidence exacte t'apprend.** Une valeur qui tombe pile sur la table n'est pas un hasard : c'est la confirmation que ta lecture graphique et tes conversions étaient justes. Si tu avais trouvé $500$ ou $50\,000$, aucune ligne n'aurait correspondu — l'exercice est construit pour que l'erreur d'unité se voie.
+          **Ce que la coïncidence exacte t'apprend.** Une valeur qui tombe pile sur la table n'est pas un hasard : c'est la confirmation que ta lecture graphique et tes conversions étaient justes. Si tu avais trouvé $500$ ou $500\,000$, aucune ligne n'aurait correspondu — l'exercice est construit pour que l'erreur d'unité se voie.
   - id: bk-2022-n-x2
-    title: "Célérité des ondes sonores dans l'air : mesure d'un retard temporel"
+    title: "Célérité des ondes sonores dans l'air"
     source:
       year: 2022
       session: normale
@@ -370,19 +363,22 @@ entries:
         =\mathbf{340\ \text{m.s}^{-1}}$, valeur canonique de la célérité du
         son dans l'air.
     intro: |-
-      **Propagation des ondes sonores dans l'air : mesure d'un retard temporel (examen national, session normale 2022, Exercice 2 — Partie 1).**
+      **Les parties 1 et 2 sont indépendantes**
+
+      **Partie 1 : Propagation des ondes sonores dans l'air**
 
       Pour déterminer la célérité des ondes sonores dans l'air, on réalise le montage expérimental représenté sur le schéma de la figure 1. Ce montage est constitué d'un émetteur $E$ et d'un récepteur $R$ d'ondes sonores distants de $L = 85\ \text{cm}$. Une onde sonore émise par $E$, se propageant dans l'air, est reçue par $R$.
 
+      [[figure:2022-n-x2-figure-1]]
+
       On visualise à l'aide d'un système d'acquisition informatisé, à la fois, le signal (a) émis et le signal (b) reçu (figure 2).
 
-      **Figure 1 (schéma).** Deux blocs rectangulaires étiquetés « $E$ » (Émetteur, à gauche) et « $R$ » (Récepteur, à droite), chacun dessiné avec une découpe en créneau sur le côté qui fait face à l'autre. Entre les deux, une flèche horizontale orientée vers la droite, étiquetée « Sens de propagation » au-dessus. En dessous, une double flèche horizontale reliant les deux blocs, étiquetée « $L$ ». Légende : « Figure 1 ».
-
-      **Figure 2 (écran d'acquisition).** Grille quadrillée de 10 colonnes sur 8 lignes (11 traits verticaux × 9 traits horizontaux) représentant l'affichage du système d'acquisition ; les deux axes médians (ligne horizontale centrale, trait vertical central) portent de fines graduations non chiffrées. Deux petits rectangles pleins (signaux), chacun large d'une division : le signal (a), en haut à gauche, bord gauche sur le 2ᵉ trait vertical, sommet sur le 2ᵉ trait horizontal (étiqueté « (a) » en dessous) ; le signal (b), une ligne plus bas et cinq colonnes plus à droite, bord gauche sur le 7ᵉ trait vertical, sommet sur le 3ᵉ trait horizontal (étiqueté « (b) » en dessous) — soit un décalage horizontal d'exactement 5 divisions entre (a) et (b). Un repère d'échelle temporelle, en bas à droite de la grille, est matérialisé par une double flèche horizontale large d'exactement une division, étiquetée « $0{,}5\ \text{ms}$ » : c'est un étalonnage, 1 division $= 0{,}5\ \text{ms}$ — ce n'est pas une période. Légende : « Figure 2 ».
+      [[figure:2022-n-x2-figure-2]]
     questions:
       - id: q1a
-        part: "1. Recopier le numéro de la question et répondre par vrai ou faux"
         stem: |-
+          **1.** Recopier le numéro de la question et répondre par vrai ou faux.
+
           **1.1.** (0,25 pt) L'onde sonore est une onde transversale.
         reasoning: |-
           D'après le chapitre 5, le son se propage par compressions et dilatations successives de l'air, dans la même direction que celle où il avance — exactement le mécanisme du ressort étudié au chapitre 3. C'est le critère « déplacement parallèle à la propagation » qui définit une onde longitudinale, pas transversale (qui exigerait un déplacement perpendiculaire, comme sur une corde).
@@ -414,11 +410,11 @@ entries:
           - math: 'v = \frac{L}{\Delta t} = \frac{0{,}85}{2{,}5\times10^{-3}}'
             note: "Définition de la célérité (chapitre 4) : distance parcourue divisée par la durée mise pour la parcourir."
           - math: '\boxed{v \approx 340\ \text{m.s}^{-1}}'
-            note: "Valeur canonique de la célérité du son dans l'air (coherente avec le chapitre 5)."
+            note: "Valeur canonique de la célérité du son dans l'air (cohérente avec le chapitre 5)."
 
   # ── bk-2024-n-x2 — 2024 N, Exercice 2 : onde circulaire à la surface de l'eau ──
   - id: bk-2024-n-x2
-    title: "Propagation d'un signal à la surface de l'eau : onde circulaire et célérité"
+    title: "Propagation d'un signal à la surface de l'eau"
     source:
       year: 2024
       session: normale
@@ -450,22 +446,11 @@ entries:
         $t_1=r_1/v=0{,}5\ \text{s} \Rightarrow t_2=t_1+1{,}5=2{,}0\ \text{s}$,
         $h=v^2/g=0{,}28^2/9{,}8\approx8{,}0\times10^{-3}\ \text{m}$.
     intro: |-
-      **Propagation d'un signal à la surface de l'eau (examen national, session normale 2024, Exercice 2).**
+      **Propagation d'un signal à la surface de l'eau**
 
       On se propose dans cet exercice d'étudier la propagation d'un signal mécanique à la surface de l'eau.
 
-      Un caillou jeté, en un point $O$, dans une cuve contenant de l'eau de profondeur $h$, provoque la formation d'une onde circulaire qui se propage à la surface de l'eau. (Figure ci-dessous)
-
-      **Figure (schéma, vue de dessus de la surface de l'eau).** En haut à gauche, un encadré rectangulaire « Caillou » relié par une flèche oblique descendante au point $O$ (gros point noir, centre du dispositif) — le caillou lui-même n'est pas dessiné. Centrés sur $O$ et tracés à droite d'une corde verticale passant par $O$, deux demi-cercles concentriques matérialisent les fronts d'onde successifs : le premier, de petit rayon, est relié par une flèche à un encadré « L'aspect à l'instant $t_1$ » (en haut à droite) ; le second, de grand rayon, est relié par une flèche à un encadré « L'aspect à l'instant $t_2$ » (en bas à droite). Un axe horizontal fléché vers la droite part de $O$, traverse les deux demi-cercles et porte, en bout, l'étiquette « $r(\text{cm})$ ». Les rayons sont repérés par deux étiquettes posées sur cet axe : « $r_1$ » juste après le petit demi-cercle et « $r_2$ » juste après le grand (« $r_2$ » sans l'unité — celle-ci n'apparaît que sur l'étiquette de l'axe). Aucune valeur numérique autre que celles du tableau n'est chiffrée sur le schéma ; pas de légende numérotée imprimée sur cette figure.
-
-      **Tableau de mesures (rayons du front d'onde).** Deux clichés du front circulaire sont pris à deux instants :
-
-      | instant | rayon du front |
-      |---|---|
-      | $t_1$ | $r_1 = 14\ \text{cm}$ |
-      | $t_2 = t_1 + 1{,}5\ \text{s}$ | $r_2 = 56\ \text{cm}$ |
-
-      **On peut estimer la célérité $v$ de l'onde qui se propage à la surface de l'eau par la relation :** $v = \sqrt{g.h}$, avec $g = 9{,}8\ \text{m.s}^{-2}$ l'intensité de la pesanteur et $h$ la profondeur de l'eau.
+      Un caillou jeté, en un point O, dans une cuve contenant de l'eau de profondeur $h$, provoque la formation d'une onde circulaire qui se propage à la surface de l'eau. (Figure ci-dessous)
     questions:
       - id: q1
         stem: |-
@@ -478,18 +463,27 @@ entries:
           | C | Lors de la diffraction dans un même milieu, la célérité de l'onde est modifiée. |
           | D | Les ondes mécaniques progressives peuvent se propager dans le vide. |
         reasoning: |-
-          On élimine d'abord ce qu'on peut trancher avec les chapitres de cette leçon. Proposition D : le chapitre 2 est explicite, une onde mécanique a besoin d'un milieu matériel pour exister — elle ne se propage jamais dans le vide. D est fausse. Proposition C : la diffraction change la direction ou la forme du front d'onde, mais ne change ni le milieu ni sa rigidité — or le chapitre 4 établit que c'est seulement le milieu qui fixe la célérité ; la diffraction ne la modifie donc pas. C est fausse. Proposition A : le chapitre 4 montre que la célérité caractérise toute onde progressive, périodique ou non — ce n'est donc pas un trait qui caractérise spécifiquement le caractère périodique de l'onde ; A est trop imprécise pour être la bonne réponse.
+          On élimine d'abord ce qu'on peut trancher avec les chapitres de cette leçon. Proposition D : le chapitre 2 est explicite, une onde mécanique a besoin d'un milieu matériel pour exister — elle ne se propage jamais dans le vide. D est fausse. Proposition C : la diffraction change la direction ou la forme du front d'onde, mais ne change ni le milieu ni sa rigidité — or le chapitre 4 établit que c'est seulement le milieu qui fixe la célérité ; la diffraction ne la modifie donc pas. Elle ne change pas non plus la période. C est fausse. Proposition A : le chapitre 4 montre que la célérité caractérise toute onde progressive, périodique ou non — ce n'est donc pas un trait qui caractérise spécifiquement le caractère périodique de l'onde ; A est trop imprécise pour être la bonne réponse.
 
-          Reste B, qui est la définition usuelle d'un milieu dispersif — un milieu où la célérité dépend de la période (ou de la fréquence) de l'onde qui le traverse. Cette notion de dispersion n'est pas construite dans les chapitres 1 à 6 de cette leçon (le pointeur d'échelle du chapitre 2 renvoie explicitement la périodicité au chapitre suivant, « Ondes mécaniques progressives périodiques ») ; on la reconnaît ici par élimination des trois autres propositions, toutes tranchables avec les chapitres 2 et 4. La proposition juste est donc B.
+          Reste B, qui est la définition usuelle d'un milieu dispersif — un milieu où la célérité dépend de la période (ou de la fréquence) de l'onde qui le traverse. La dispersion s'étudie dans la leçon suivante, « Ondes mécaniques progressives périodiques » ; ici, on y arrive en éliminant les trois autres propositions. La proposition juste est donc B.
       - id: q2a
-        part: "Exploitation du tableau des rayons du front d'onde"
         stem: |-
+          **2-** La figure suivante donne l'aspect de la surface de l'eau à deux instants $t_1$ et $t_2$.
+
+          [[figure:2024-n-x2-figure]]
+
+          Le tableau suivant donne les valeurs des rayons du front d'onde à des instants donnés :
+
+          | $t(\text{s})$ | $0$ | $t_1$ | $t_2 = t_1 + 1{,}5$ |
+          |---|---|---|---|
+          | $r(\text{cm})$ | $0$ | $r_1 = 14$ | $r_2 = 56$ |
+
           **2-1.** (0,5 pt) Déterminer la valeur de la célérité $v$ de l'onde.
         reasoning: |-
           Exactement la méthode des chapitres 4 à 5 : la célérité, c'est une distance parcourue par le front d'onde divisée par la durée mise pour la parcourir. Entre les instants $t_1$ et $t_2$, le front avance du rayon $r_1$ au rayon $r_2$ — la distance parcourue par le front pendant cet intervalle est donc $r_2-r_1$, et la durée est $t_2-t_1=1{,}5\ \text{s}$ (donnée directement dans la définition de $t_2$ du tableau). Le chapitre 4 établit que la célérité ne dépend que du milieu (ici, l'eau) : elle est donc la même entre $0$ et $t_1$ qu'entre $t_1$ et $t_2$, ce qui justifie de la calculer sur l'intervalle où l'on connaît une durée exploitable.
         steps:
           - math: 'v = \frac{r_2 - r_1}{t_2 - t_1} = \frac{56 - 14}{1{,}5}\ \text{cm.s}^{-1}'
-            note: "Définition de la célérité (chapitre 4) appliquee entre les instants t1 et t2 : distance parcourue par le front divisée par la durée."
+            note: "Définition de la célérité (chapitre 4) appliquée entre les instants t1 et t2 : distance parcourue par le front divisée par la durée."
           - math: 'v = \frac{42}{1{,}5} = 28\ \text{cm.s}^{-1}'
             note: "Application numérique."
           - math: '\boxed{v = 0{,}28\ \text{m.s}^{-1}}'
@@ -501,7 +495,7 @@ entries:
           La célérité étant fixée par le milieu (chapitre 4), elle est aussi celle du trajet entre $t=0$ (où le front part de $r=0$, en $O$) et $t_1$. On isole donc $t_1$ à partir de $v=r_1/t_1$ (retard du chapitre 4 appliqué ici entre $O$ et le rayon $r_1$), puis on utilise la relation donnée dans le tableau, $t_2=t_1+1{,}5$, pour obtenir $t_2$.
         steps:
           - math: 't_1 = \frac{r_1}{v} = \frac{14\times10^{-2}}{0{,}28}'
-            note: "Même célérité qu'a la question précédente (chapitre 4 : elle ne dépend que du milieu), appliquee entre O (r=0, t=0) et r_1."
+            note: "Même célérité qu'à la question précédente (chapitre 4 : elle ne dépend que du milieu), appliquée entre O (r=0, t=0) et r_1."
           - math: '\boxed{t_1 = 0{,}5\ \text{s}}'
             note: "Application numérique."
           - math: 't_2 = t_1 + 1{,}5 = 0{,}5 + 1{,}5'
@@ -509,8 +503,9 @@ entries:
           - math: '\boxed{t_2 = 2{,}0\ \text{s}}'
             note: "Instant correspondant au grand front (r_2 = 56 cm)."
       - id: q3a
-        part: "Estimation de la célérité par la relation donnée dans l'énoncé"
         stem: |-
+          **3-** On peut estimer la célérité $v$ de l'onde qui se propage à la surface d'eau par la relation : $v = \sqrt{g.h}$ avec $g = 9{,}8\ \text{m.s}^{-2}$ étant l'intensité de la pesanteur et $h$ la profondeur de l'eau.
+
           **3-1.** (0,5 pt) En utilisant les équations aux dimensions, vérifier l'homogénéité de cette relation.
         reasoning: |-
           C'est exactement l'outil construit au chapitre 4, et sur cette relation-là : sa sous-section « L'outil qui vérifie une formule sans la connaître » traite $v=\sqrt{g.h}$ comme exemple. On refait le geste. On écrit les dimensions de chaque grandeur : $[g]=\text{L.T}^{-2}$ (accélération), $[h]=\text{L}$ (longueur). Le produit $g.h$ a donc pour dimension $\text{L}^2.\text{T}^{-2}$, et sa racine carrée $\text{L.T}^{-1}$ — exactement la dimension d'une vitesse, celle de $v$ dans la définition du chapitre 4 ($v=d/\Delta t$, une longueur sur un temps). La relation est donc homogène.
@@ -518,7 +513,7 @@ entries:
           - math: '[g.h] = \text{L.T}^{-2}\times\text{L} = \text{L}^2.\text{T}^{-2}'
             note: "Dimension du produit g fois h : g est une accélération (L.T^-2), h une longueur (L)."
           - math: '\left[\sqrt{g.h}\right] = \text{L.T}^{-1} = [v]'
-            note: "La racine carrée donne la dimension d'une vitesse, coherente avec [v] = [d]/[Delta t] (chapitre 4)."
+            note: "La racine carrée donne la dimension d'une vitesse, cohérente avec [v] = [d]/[Delta t] (chapitre 4)."
       - id: q3b
         stem: |-
           **3-2.** (0,5 pt) Calculer $h$.
@@ -528,13 +523,13 @@ entries:
           - math: 'v = \sqrt{g.h} \implies h = \frac{v^2}{g}'
             note: "On isole h par élévation au carré des deux membres."
           - math: 'h = \frac{0{,}28^2}{9{,}8}'
-            note: "Application numérique, avec v = 0,28 m/s trouve a la question 2-1."
+            note: "Application numérique, avec v = 0,28 m/s trouvé à la question 2-1."
           - math: '\boxed{h \approx 8{,}0\times10^{-3}\ \text{m}}'
             note: "Profondeur de l'eau dans la cuve."
 
   # ── bk-2024-r-x2 — 2024 R, Exercice 2 : onde mécanique dans l'air ─────────
   - id: bk-2024-r-x2
-    title: "Onde mécanique dans l'air : retard temporel entre deux microphones et position de l'émetteur"
+    title: "Propagation d'une onde mécanique : un émetteur entre deux microphones"
     source:
       year: 2024
       session: rattrapage
@@ -578,19 +573,19 @@ entries:
         l/d = 0,38) : mention conservée dans l'intro pour qu'aucune
         lecture quantitative n'en soit tirée.
     intro: |-
-      **Propagation d'une onde mécanique dans l'air (examen national, session de rattrapage 2024 — Exercice 2, 2,5 points).**
+      **Propagation d'une onde mécanique**
 
       Dans cet exercice, on se propose d'étudier la propagation d'une onde mécanique dans l'air.
 
       On réalise l'expérience suivante avec deux microphones $M_1$ et $M_2$ distants de $d = 2{,}85\ \text{m}$ et reliés aux voies A et B d'un oscilloscope à mémoire. Entre ces deux microphones, un émetteur produit des salves de son. L'émetteur est à la distance $\ell$ du microphone $M_1$. L'émetteur, $M_1$ et $M_2$ sont alignés. (Figure 1).
 
+      [[figure:2024-r-x2-figure-1]]
+
       Les oscillogrammes obtenus sur les deux voies A et B de l'oscilloscope sont représentés sur la figure 2. La sensibilité horizontale de l'oscilloscope est réglée à $0{,}5\ \text{ms}$ par division.
 
+      [[figure:2024-r-x2-figure-2]]
+
       **Donnée :** La célérité du son dans l'air est $v = 340\ \text{m.s}^{-1}$.
-
-      **Figure 1 (schéma, vue de dessus).** Les trois éléments sont alignés horizontalement. À gauche, le microphone $M_1$ (corps conique pointé vers la droite, tête noire ovale) ; un câble part de sa base vers l'étiquette « Vers la voie A de l'oscilloscope ». À droite, le microphone $M_2$, symétrique (tête noire ovale, corps pointé vers la gauche), son câble portant l'étiquette « Vers la voie B de l'oscilloscope ». Entre les deux, l'émetteur : trois arcs de cercle concentriques autour d'un petit disque, désigné par une flèche venant de l'étiquette « Emetteur » placée en haut à droite des arcs. Un trait vertical pointillé descend de $M_1$, un autre de l'émetteur, un autre de $M_2$. En haut, une double flèche horizontale entre le pointillé de $M_1$ et celui de l'émetteur, cotée $\ell$. En bas, une double flèche horizontale entre le pointillé de $M_1$ et celui de $M_2$, cotée $d$. Légende : « Figure 1 ». *Le schéma n'est pas à l'échelle : l'émetteur y est dessiné à environ $0{,}30\,d$ de $M_1$, alors que la valeur calculée donne $\ell/d \approx 0{,}38$. Aucune lecture quantitative ne doit en être tirée — tout se joue sur la figure 2.*
-
-      **Figure 2 (oscillogramme).** Écran d'oscilloscope (cadre à coins arrondis) contenant un quadrillage de 10 divisions horizontales sur 8 divisions verticales, sans aucune graduation chiffrée. Deux traces horizontales : la trace **(A)**, dans la moitié haute de l'écran (au niveau de la 3ᵉ division depuis le haut), porte une salve d'oscillations dense, large d'environ 1 division, collée au bord gauche de l'écran — l'étiquette « (A) » est imprimée juste à droite de la salve ; la trace **(B)**, au milieu de l'écran (au niveau de la 5ᵉ division), porte une salve identique, plus loin à droite — l'étiquette « (B) » est imprimée juste à droite de cette salve. Le décalage horizontal entre les deux salves vaut exactement **4 divisions**, que l'on compare les débuts ou les fins des deux salves. Sous les traces, une double flèche horizontale longue d'exactement une division, légendée « div », rappelle l'unité de division. Légende : « Figure 2 ».
     questions:
       - id: q1
         stem: |-
@@ -693,7 +688,7 @@ entries:
 
   # ── bk-2011-r-x2 — 2011 R, Exercice Les ondes : ultrasons dans l'air puis échographie d'une nappe de pétrole ──
   - id: bk-2011-r-x2
-    title: "Ondes ultrasonores : célérité dans l'air par lecture d'oscillogramme, puis épaisseur d'une nappe de pétrole par échographie"
+    title: "Les ondes : célérité dans l'air et épaisseur d'une nappe de pétrole"
     source:
       year: 2011
       session: rattrapage
@@ -729,26 +724,25 @@ entries:
         rien dans le sujet ne permet de requalifier l'unité — le scan fait
         foi, la valeur est publiée telle qu'elle se déduit.
     intro: |-
-      **Les ondes : détermination de la célérité de propagation d'une onde ultrasonore dans l'air, puis de l'épaisseur d'une nappe souterraine de pétrole (examen national, session de rattrapage 2011 — Exercice Les ondes, 2,50 points).**
+      **Les ondes**
 
-      L'échographie utilisant les ondes ultrasonores est une méthode de détermination des épaisseurs des nappes souterraines. Cet exercice vise à déterminer la célérité de propagation des ondes ultrasonores dans l'air, ainsi que l'épaisseur d'une nappe souterraine de pétrole.
+      L'échographie utilisant les ondes ultrasonores est une méthode de détermination des épaisseurs des nappes souterraines.
 
-      **§ 1 — Détermination de la célérité des ondes ultrasonores dans l'air.** On place sur un banc rectiligne un émetteur $E$ d'ondes ultrasonores, et deux récepteurs $R_1$ et $R_2$ distants de $d = 0{,}5\ \text{m}$ (figure 1). On visualise sur l'écran d'un oscilloscope, aux entrées $Y_1$ et $Y_2$, les signaux reçus par les deux récepteurs. On obtient l'oscillogramme représenté sur la figure 2. $A$ représente le début du signal reçu par $R_1$, et $B$ le début de celui reçu par $R_2$.
+      Cet exercice vise à déterminer, la célérité de propagation des ondes ultrasonores dans l'air, ainsi que l'épaisseur d'une nappe souterraine de pétrole.
 
-      **Figure 1 — le banc à ultrasons.** Un boîtier étiqueté $E$ (l'émetteur) ; une ligne horizontale part de lui et traverse la figure vers la droite, avec une flèche indiquant le sens de propagation. $R_1$, identique, posé sur la ligne, ergot tourné vers la gauche ; $R_2$, identique, en dessous et à droite. Deux pointillés verticaux descendent des positions de $R_1$ et $R_2$ ; entre eux, en bas, une flèche à double pointe cotée $d = 0{,}5\ \text{m}$, tendue exactement entre $R_1$ et $R_2$.
+      **1- Détermination de la célérité des ondes ultrasonores dans l'air :**
 
-      **Figure 2 — l'oscillogramme, avec son quadrillage.** Deux traces horizontales : la trace supérieure (voie $Y_1$, signal reçu par $R_1$) porte une salve d'encre dense étiquetée $A$ ; la trace inférieure (voie $Y_2$, signal reçu par $R_2$) porte une salve identique, décalée vers la droite, étiquetée $B$. Une flèche à double pointe, au-dessus des deux traces, est étiquetée « $0{,}2\ \text{ms}$ » — *(ses deux pointes tombent sur des lignes de quadrillage distantes de DEUX mailles, donc 1 maille = 0,1 ms, et non 0,2 ms comme l'étiquette pourrait le laisser croire au premier regard).* L'écart entre le début de la salve $A$ et le début de la salve $B$ vaut, mesuré sur ce même quadrillage, exactement 15 mailles.
+      On place sur un banc rectiligne un émetteur $E$ d'ondes ultrasonores, et deux récepteurs $R_1$ et $R_2$ distants de $d = 0{,}5\ \text{m}$ (Figure 1).
 
-      **§ 2 — Détermination de l'épaisseur d'une nappe souterraine de pétrole.** Pour déterminer l'épaisseur $L$ d'une nappe souterraine de pétrole, un ingénieur utilise la sonde d'un appareil d'échographie. La sonde envoie, perpendiculairement à la surface libre de la couche de pétrole, à l'instant $t_0 = 0$, un signal ultrasonore de très courte durée. Une partie du signal se réfléchit sur cette surface, tandis que l'autre partie continue la propagation dans la couche de pétrole pour se réfléchir une deuxième fois sur son fond, et revenir vers la sonde. À l'instant $t_1$, la sonde révèle la raie $P_1$ correspondant à l'onde réfléchie sur la surface libre ; à l'instant $t_2$, elle révèle la raie $P_2$ correspondant à l'onde réfléchie sur le fond de la couche de pétrole (figure 4).
+      On visualise sur l'écran d'un oscilloscope, aux entrées $Y_1$ et $Y_2$, les signaux reçus par les deux récepteurs, On obtient l'oscillogramme représenté sur la figure 2.
 
-      **Figure 3 — la sonde et la nappe.** Un petit carré étiqueté « Sonde », en haut. Une ligne verticale en descend, portant une flèche vers le bas (aller) et une flèche vers le haut (retour). Deux traits horizontaux épais délimitent une bande grisée, la couche de pétrole : le trait supérieur porte l'étiquette « Surface libre », le trait inférieur l'étiquette « Fond ». À droite, une double flèche verticale entre les deux traits, cotée « $L$ ».
+      $A$ représente le début du signal reçu par $R_1$, et $B$ le début de celui reçu par $R_2$.
 
-      **Figure 4 — le spectre des raies.** Axe vertical fléché, étiqueté « Amplitude des raies » ; axe horizontal fléché, étiqueté **`t(s)`** *(un seul glyphe, `s`, ni `m` ni `µ` devant — l'axe est bien en secondes)*. Origine à `0`. Deux raies verticales partant de l'axe des temps : $P_1$, la plus haute, à l'abscisse graduée `1` ; $P_2$, plus basse (environ les deux tiers de la hauteur de $P_1$), à l'abscisse graduée `2,2`.
+      [[figure:2011-r-ondes-figure-1]]
 
-      **Donnée : la célérité de propagation des ondes ultrasonores dans le pétrole brut est $v = 1{,}3\ \text{km.s}^{-1}$.**
+      [[figure:2011-r-ondes-figure-2]]
     questions:
       - id: q1-1
-        part: "§ 1 — Célérité des ondes ultrasonores dans l'air"
         stem: |-
           **(0,5 pt)** **1-1-** Déterminer à partir de l'oscillogramme de la figure 2, le retard horaire $\tau$ entre les deux signaux reçus par les deux récepteurs $R_1$ et $R_2$.
         reasoning: |-
@@ -761,11 +755,11 @@ entries:
           **Le piège nommé de cette question.** Lire « 1 maille = 0,2 ms » directement sur l'étiquette de la flèche, sans vérifier combien de mailles elle enjambe réellement. Cette lecture, appliquée aux mêmes 15 mailles, donnerait $\tau = 3{,}0\ \text{ms}$ — le double de la valeur correcte — et fausserait en cascade la célérité de la question suivante.
         steps:
           - math: '1\ \text{maille} = 0{,}1\ \text{ms}'
-            note: "La fleche 0,2 ms enjambe DEUX mailles du quadrillage, pas une seule."
+            note: "La flèche 0,2 ms enjambe DEUX mailles du quadrillage, pas une seule."
           - math: '\tau = 15\ \text{mailles} \times 0{,}1\ \text{ms/maille}'
-            note: "Écart mesure entre le début de la salve A et le début de la salve B."
+            note: "Écart mesuré entre le début de la salve A et le début de la salve B."
           - math: '\boxed{\tau = 1{,}5\ \text{ms} = 1{,}5\times10^{-3}\ \text{s}}'
-            note: "Retard graphique ; aucun corrige officiel n'existe pour ce sujet."
+            note: "Retard lu sur la figure 2."
       - id: q1-2
         stem: |-
           **(0,5 pt)** **1-2-** Calculer $v_{air}$ la vitesse de propagation des ondes ultrasonores dans l'air.
@@ -783,11 +777,24 @@ entries:
           C'est exactement l'écriture du retard établie au chapitre 4 : le point $B$ (plus loin de la source que $A$) reproduit le même mouvement que $A$, mais avec un temps de retard $\tau$ — ce qu'il fait à l'instant $t$ est ce que $A$ faisait $\tau$ plus tôt, à l'instant $t - \tau$.
         steps:
           - math: '\boxed{y_B(t) = y_A(t - \tau)}'
-            note: "Relation du retard (chapitre 4) : B reproduit le mouvement de A, decale de tau."
+            note: "Relation du retard (chapitre 4) : B reproduit le mouvement de A, décalé de tau."
       - id: q2
-        part: "§ 2 — Épaisseur de la nappe souterraine de pétrole"
         stem: |-
-          **(1 pt)** **2-** Déterminer l'épaisseur $L$ de la couche de pétrole, sachant que la célérité de propagation des ondes ultrasonores dans le pétrole brut est $v = 1{,}3\ \text{km.s}^{-1}$.
+          **2- Détermination de l'épaisseur d'une nappe souterraine de pétrole :**
+
+          Pour déterminer l'épaisseur $L$ d'une nappe souterraine de pétrole, un ingénieur utilise la sonde d'un appareil d'échographie.
+
+          La sonde envoie, perpendiculairement à la surface libre de la couche de pétrole, à l'instant $t_0 = 0$, un signal ultrasonore de très courte durée.
+
+          Une partie du signal se réfléchie sur cette surface, tandis que l'autre partie continue la propagation dans la couche de pétrole pour se réfléchir une deuxième fois sur son fond, et revenir vers la sonde, pour être transformée à nouveau en un signal de très courte durée aussi (Figure 3).
+
+          [[figure:2011-r-ondes-figure-3]]
+
+          À l'instant $t_1$, la sonde révèle la raie $P_1$ correspondante à l'onde réfléchie sur la surface libre de la couche de pétrole, et à l'instant $t_2$ elle révèle la raie $P_2$ correspondante à l'onde réfléchie sur le fond de la couche du pétrole (Figure 4).
+
+          [[figure:2011-r-ondes-figure-4]]
+
+          **(1 pt)** Déterminer l'épaisseur $L$ de la couche de pétrole, sachant que la célérité de propagation des ondes ultrasonores dans le pétrole brut est : $v = 1{,}3\ \text{km.s}^{-1}$.
         reasoning: |-
           **La géométrie du trajet.** Les deux raies $P_1$ et $P_2$ partagent EXACTEMENT le même trajet aller, de la sonde jusqu'à la surface libre : c'est là que les deux ondes se séparent, l'une réfléchie immédiatement (donnant $P_1$ à $t_1$), l'autre continuant jusqu'au fond de la couche avant de revenir (donnant $P_2$ à $t_2$). L'écart $t_2 - t_1$ n'est donc PAS un temps de trajet complet : c'est la différence entre les deux trajets, c'est-à-dire exactement le temps d'un aller-retour supplémentaire À L'INTÉRIEUR de la couche de pétrole, sur l'épaisseur $L$ — descente ET remontée, donc $2L$.
 
@@ -795,16 +802,16 @@ entries:
 
           $$t_2 - t_1 = \frac{2L}{v} \implies L = \frac{v\,(t_2 - t_1)}{2}$$
 
-          **La lecture graphique, sur la figure 4.** $t_1$ se lit à l'abscisse graduée `1`, $t_2$ à l'abscisse graduée `2,2`, sur un axe imprimé et pixel-vérifié `t(s)` — l'unité est bien la seconde, pas la milliseconde ni la microseconde. $t_2 - t_1 = 1{,}2\ \text{s}$.
+          **La lecture graphique, sur la figure 4.** $t_1$ se lit à l'abscisse graduée `1`, $t_2$ à l'abscisse graduée `2,2`, sur un axe marqué `t(s)` — l'unité est bien la seconde, pas la milliseconde ni la microseconde. $t_2 - t_1 = 1{,}2\ \text{s}$.
 
           $$L = \frac{1\,300 \times 1{,}2}{2}$$
 
           $$\boxed{L = 780\ \text{m}}$$
 
-          **Une remarque d'honnêteté sur l'ordre de grandeur, sans toucher au résultat.** $780\ \text{m}$ est une épaisseur considérable pour une « nappe souterraine » — l'échographie industrielle de ce type mesure d'ordinaire des couches de quelques mètres à quelques dizaines de mètres, avec des écarts temporels en microsecondes ou en millisecondes, pas en secondes. Le calcul, lui, est irréprochable : il applique fidèlement les deux données imprimées ($v = 1{,}3\ \text{km.s}^{-1}$ et l'axe `t(s)`). On consigne l'observation, on ne requalifie pas l'unité de la figure — le scan fait foi.
+          **Une remarque d'honnêteté sur l'ordre de grandeur, sans toucher au résultat.** $780\ \text{m}$ est une épaisseur considérable pour une « nappe souterraine » — l'échographie industrielle de ce type mesure d'ordinaire des couches de quelques mètres à quelques dizaines de mètres, avec des écarts temporels en microsecondes ou en millisecondes, pas en secondes. Le calcul, lui, est irréprochable : il applique fidèlement les deux données imprimées ($v = 1{,}3\ \text{km.s}^{-1}$ et l'axe `t(s)`). On garde donc l'unité de la figure : c'est elle que le correcteur attend.
         steps:
           - math: 't_2 - t_1 = \frac{2L}{v}'
-            note: "P1 et P2 partagent le même trajet aller jusqu'a la surface : l'écart t2-t1 est le temps d'un aller-retour supplémentaire sur 2L, dans la couche de pétrole."
+            note: "P1 et P2 partagent le même trajet aller jusqu'à la surface : l'écart t2-t1 est le temps d'un aller-retour supplémentaire sur 2L, dans la couche de pétrole."
           - math: 'L = \frac{v\,(t_2 - t_1)}{2}'
             note: "On isole L."
           - math: 't_2 - t_1 = 2{,}2 - 1 = 1{,}2\ \text{s}'
@@ -812,7 +819,7 @@ entries:
           - math: 'L = \frac{1\,300\times1{,}2}{2}'
             note: "Application numérique, v=1,3 km/s = 1300 m/s."
           - math: '\boxed{L = 780\ \text{m}}'
-            note: "Valeur qui découle fidèlement des données imprimées ; ordre de grandeur surprenant pour une nappe, non requalifie -- le scan fait foi."
+            note: "Valeur qui découle des données de l'énoncé ; l'ordre de grandeur surprend pour une nappe, mais c'est bien l'unité portée sur l'axe."
 
   # ── bk-2015-r-x2 — 2015 R, Exercice 2 (❖ Ondes) : célérité d'un ébranlement le long d'une corde (QCM) ──
   #
@@ -820,7 +827,7 @@ entries:
   # sujet SPC 2015 rattrapage (03 points) est un QCM à numérotation CONTINUE
   # de 1 à 5 : les questions 1-3 (« ❖ Ondes », 1,5 pt) sont ici, les
   # questions 4-5 (« ❖ Physique nucléaire », 1,5 pt) sous
-  # content/pc/decroissance-radioactive/bank.yaml, entrée bk-2015-r-x2b. Les
+  # content/pc/décroissance-radioactive/bank.yaml, entrée bk-2015-r-x2b. Les
   # deux entrées partagent le même numéro d'exercice dans l'exercise_label
   # (« Exercice 2 ») pour que numeroExercice() d'examens.ts ne compte pas
   # deux exercices — précédent direct : bk-2015-n-x2/x2b (2015 N, même
@@ -830,7 +837,7 @@ entries:
   # choices[] ; le reasoning nomme la bonne réponse et dit pourquoi les
   # trois autres échouent.
   - id: bk-2015-r-x2
-    title: "Célérité d'un ébranlement le long d'une corde filmée : durée entre deux photos, distance parcourue et célérité (QCM)"
+    title: "Ondes : un ébranlement le long d'une corde filmée (QCM)"
     source:
       year: 2015
       session: rattrapage
@@ -870,22 +877,21 @@ entries:
         pas ce bloc et n'est jamais une autorité : le plafond de preuve est
         la double chaîne de mesure concordante.
     intro: |-
-      **Ondes le long d'une corde (examen national, session de rattrapage 2015 — Exercice 2, bloc « Ondes », 1,5 point sur les 03 de l'exercice complet).**
+      L'exercice comprend cinq questions, à chacune on a proposé quatres réponses. Recopier sur la copie, le numéro de la question et écrire à coté la réponse juste, parmi les quatres réponses proposées, sans aucune justification.
 
-      *L'Exercice 2 est un QCM de cinq questions à numérotation continue : les questions 1 à 3 (Ondes) sont ici ; les questions 4 et 5 (Physique nucléaire) vivent sous la notion « Décroissance radioactive » (entrée du sujet 2015).*
+      **❖ Ondes (01,5 points) :**
 
-      L'exercice comprend cinq questions, à chacune on a proposé quatres réponses. Recopier sur la copie, le numéro de la question et écrire à coté la réponse juste, parmi les quatres réponses proposées, sans aucune justification. *(« quatres » (×2), « à coté » et la virgule après « Recopier sur la copie » tels qu'imprimés — défauts du sujet officiel, sans incidence)*
+      Pour déterminer la célérité de propagation d'une onde le long d'une corde, le professeur de physique demande à l'un des élèves de produire un ébranlement à l'une des extrémité d'une corde horizontale, et en même temps, il demande à une élève de filmer la séquence à l'aide d'une caméra numérique réglée sur la prise de $25$ images par seconde.
 
-      Pour déterminer la célérité de propagation d'une onde le long d'une corde, le professeur de physique demande à l'un des élèves de produire un ébranlement à l'une des extrémité d'une corde horizontale, et en même temps, il demande à une élève de filmer la séquence à l'aide d'une caméra numérique réglée sur la prise de **25 images par seconde**. *(« à l'une des extrémité » tel qu'imprimé)*
+      Une règle blanche (R) de logueur $1\ \text{m}$, a été placée au voisinage de la corde comme échelle de mesure.
 
-      Une règle blanche (R) de logueur **1 m**, a été placée au voisinage de la corde comme échelle de mesure. *(« logueur » tel qu'imprimé)*
+      [[figure:2015-r-x2-photos]]
 
       Après traitement informatique avec un logiciel convenable, le professeur choisit parmi les photos obtenues, les photos N°8 et N°12 (Figure ci-dessus), pour les étudier et les exploiter.
-
-      **Figure (photos N°8 et N°12, sans numéro sur le sujet).** Deux panneaux superposés sur quadrillage (les lignes majeures espacées d'environ un demi-mètre à l'échelle de la règle). **Panneau haut, « Photo N°8 »** : la corde, trait horizontal épais, porte un ébranlement en S — une crête PUIS un creux dans le sens de lecture ; la règle blanche (R), rectangle à bord noir posé SOUS la corde à droite, couvre **deux carreaux majeurs** pour son mètre de longueur. **Panneau bas, « Photo N°12 »** : même corde, même règle exactement au même endroit ; l'ébranlement, de forme inchangée, s'est déplacé vers la droite. **Mesure de la vérification : entre les deux photos, l'ébranlement s'est déplacé — sur son bord avant comme sur son bord arrière — d'exactement la longueur de la règle, soit deux carreaux majeurs ($d = 130\ \text{px}$ pour une règle de $131\ \text{px}$).**
+    note_maison: |-
+      Les deux autres questions de ce QCM, 4 et 5, portent sur la physique nucléaire : elles sont avec la décroissance radioactive.
     questions:
       - id: q1
-        part: "❖ Ondes (QCM, questions 1 à 3)"
         stem: |-
           **1-** (0,5 pt) La durée $\Delta t$ séparant la prise des deux photos N°8 et N°12 de l'onde est :
 
@@ -923,21 +929,21 @@ entries:
         reasoning: |-
           L'ébranlement se propage SANS se déformer (chapitre 2 : c'est la perturbation qui voyage, la matière de la corde ne fait que monter et descendre) : on peut donc suivre n'importe quel point identifiable de sa forme — son bord avant, son bord arrière — entre les deux photos, à condition de comparer des points HOMOLOGUES.
 
-          La règle (R) donne l'échelle : $1\ \text{m}$ pour deux carreaux majeurs du quadrillage. Entre la photo N°8 et la photo N°12, le bord avant ET le bord arrière de l'ébranlement se sont déplacés de **deux carreaux majeurs** — exactement la longueur de la règle (mesure de la vérification : $130\ \text{px}$ de déplacement pour une règle de $131\ \text{px}$) :
+          La règle (R) donne l'échelle : $1\ \text{m}$ pour deux carreaux majeurs du quadrillage. Entre la photo N°8 et la photo N°12, le bord avant ET le bord arrière de l'ébranlement se sont déplacés de **deux carreaux majeurs** — exactement la longueur de la règle :
 
           $$\boxed{\text{C\,: } d = 1{,}00\ \text{m}}$$
 
-          **Pourquoi les trois autres échouent.** A ($2\ \text{cm}$) lirait une distance « sur le papier », sans passer par l'échelle — la règle est imprimée précisément pour interdire cette lecture. B ($0{,}50\ \text{m}$) ne compte qu'UN carreau majeur : c'est ce qu'on trouve en comparant deux points non homologues (la crête d'une photo avec le creux de l'autre, par exemple), la moitié du déplacement réel. D ($1{,}50\ \text{m}$) exigerait trois carreaux de déplacement — aucun point de l'ébranlement ne se déplace d'autant entre les deux photos.
+          **Pourquoi les trois autres échouent.** A ($2\ \text{cm}$) lirait une distance « sur le papier », sans passer par l'échelle — la règle est imprimée précisément pour interdire cette lecture. B ($0{,}50\ \text{m}$) ne compte qu'UN carreau, la moitié du déplacement réel. D ($1{,}50\ \text{m}$) exigerait trois carreaux de déplacement — aucun point de l'ébranlement ne se déplace d'autant entre les deux photos.
         steps:
           - math: '1\ \text{m (règle)} = 2\ \text{carreaux majeurs}'
             note: "L'échelle est donnée par la règle (R), pas par le papier."
           - math: 'd = 2\ \text{carreaux} = 1{,}00\ \text{m}'
             note: "Déplacement identique du bord avant et du bord arrière : la forme se conserve (chapitre 2)."
           - math: '\boxed{\text{C\,: } d = 1{,}00\ \text{m}}'
-            note: "B (0,50 m) comparerait des points non homologues ; A ignorerait l'échelle."
+            note: "B (0,50 m) ne compte qu'un carreau sur deux ; A ignorerait l'échelle."
       - id: q3
         stem: |-
-          **3-** (0,5 pt) La célerité de propagation de l'onde le long de la corde est : *(« célerité » tel qu'imprimé — défaut du sujet officiel, sans incidence)*
+          **3-** (0,5 pt) La célerité de propagation de l'onde le long de la corde est :
 
           | | |
           |---|---|
@@ -952,9 +958,9 @@ entries:
 
           $$\boxed{\text{B\,: } v = 6{,}25\ \text{m.s}^{-1}}$$
 
-          **Pourquoi les trois autres échouent.** Seule $6{,}25\ \text{m.s}^{-1}$ vaut exactement $d/\Delta t$ avec les valeurs correctes : $5{,}10$ et $7{,}30$ ne correspondent à aucun rapport exact des valeurs proposées aux questions 1 et 2, et $10{,}50$ supposerait un déplacement presque double (ou une durée presque moitié) de ce que montrent les photos. Remarque de prudence propre aux QCM en cascade : une erreur aux questions 1 ou 2 peut retomber « par chance » sur une proposition ici ($1{,}50/0{,}24 = 6{,}25$ aussi !) — c'est la cohérence de TOUTE la chaîne ($4$ intervalles, $2$ carreaux, $6{,}25$) qui valide le triplet, pas une case isolée.
+          **Pourquoi les trois autres échouent.** Seule $6{,}25\ \text{m.s}^{-1}$ vaut exactement $d/\Delta t$ avec les valeurs correctes : $5{,}10$ et $7{,}30$ ne correspondent à aucun rapport exact des valeurs proposées aux questions 1 et 2, et $10{,}50$ supposerait un déplacement de $1{,}68\ \text{m}$ en $0{,}16\ \text{s}$, que les photos ne montrent pas. Remarque de prudence propre aux QCM en cascade : une erreur aux questions 1 ou 2 peut retomber « par chance » sur une proposition ici ($1{,}50/0{,}24 = 6{,}25$ aussi !) — c'est la cohérence de TOUTE la chaîne ($4$ intervalles, $2$ carreaux, $6{,}25$) qui valide le triplet, pas une case isolée.
         steps:
           - math: 'v = \frac{d}{\Delta t} = \frac{1{,}00}{0{,}16}'
             note: "Célérité d'une onde progressive (chapitre 4) : distance / durée."
           - math: '\boxed{\text{B\,: } v = 6{,}25\ \text{m.s}^{-1}}'
-            note: "Coherent avec le triplet complet : 4 intervalles, 2 carreaux, 6,25 m/s."
+            note: "Cohérent avec le triplet complet : 4 intervalles, 2 carreaux, 6,25 m/s."

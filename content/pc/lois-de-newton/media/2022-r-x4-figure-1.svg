@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’un plan incliné qui monte vers la droite ; l’angle alpha est marqué entre le plan et le sol horizontal. Au-dessus du plan et parallèle à lui, un axe x, fléché vers le haut de la pente, porte de bas en haut le point O, le vecteur unitaire i, le solide (S) de centre G, le vecteur F dirigé vers le haut de la pente, le point A, puis le point B.">
+  <!--
+    Sujet 2022 R, exercice 4, partie 1, figure 1 — redessinée aux coordonnées du scan (p. 7). Schéma sans échelle.
+    Le vecteur F est imprimé sur l'original.
+  -->
+  <path d="M13.7 198.4L502.9 31.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M510.5 28.8L503.2 35.2L500.8 28.3Z" fill="var(--figure-ink)"/>
+  <path d="M67.7 199.5L456.5 67.2" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M66.6 201.6L471.6 201.6" fill="none" stroke="var(--figure-ink)" stroke-width="4.5"/>
+  <path d="M67.7 180L124.9 160.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.5"/>
+  <path d="M132.5 157.9L125.2 164.2L122.8 157.4Z" fill="var(--figure-ink)"/>
+  <path d="M196.8 135.9L272.9 109.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.6"/>
+  <path d="M280.5 107.4L273.1 113.7L270.8 106.9Z" fill="var(--figure-ink)"/>
+  <g transform="translate(196.8 135.9) rotate(-18.8)"><rect x="-21" y="-16" width="42" height="32" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/></g>
+  <circle cx="67.7" cy="180" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="318.3" cy="94.5" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="446.3" cy="50.8" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="196.8" cy="135.9" r="2.8" fill="var(--figure-accent)"/>
+  <text x="190.8" y="138.9" fill="var(--figure-ink)" font-size="12" text-anchor="end">G</text>
+  <text x="62.7" y="171" fill="var(--figure-ink)" font-size="13" text-anchor="middle">O</text>
+  <text x="102.6" y="149.8" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan></text>
+  <path d="M101.2 138H110.7M107.7 135.8L110.7 138L107.7 140.2" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="180" y="106.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(S)</text>
+  <text x="246.9" y="99" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">F</tspan></text>
+  <path d="M247.9 85.7H257.7M254.7 83.5L257.7 85.7L254.7 87.9" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="316.3" y="84.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">A</text>
+  <text x="440.3" y="40.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">B</text>
+  <text x="498.6" y="20.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+  <path d="M310.7 199.5Q326.9 158.4 290.2 126" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
+  <path d="M288 123.9L297.2 127.1L292.4 132.5Z" fill="var(--figure-ink)"/>
+  <text x="331.2" y="164.9" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">α</tspan></text>
+  <text x="251.3" y="242.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

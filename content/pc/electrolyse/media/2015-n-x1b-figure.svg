@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 400" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Schéma d’un dispositif d’électrolyse. Un tube en U fermé par deux bouchons contient une solution concentrée de chlorure de sodium. Deux électrodes y plongent : l’électrode (B) dans la branche de gauche, l’électrode (A) dans la branche de droite. Chaque bouchon est traversé par un tube coudé marqué « Sortie du gaz ». Un générateur, placé au-dessus, est relié à la première électrode par la gauche et à la seconde par la droite ; le signe plus est écrit à sa gauche et le signe moins à sa droite.">
+  <!--
+    Sujet 2015 N, Exercice 1, première partie, « figure ci-contre » (page 2 du sujet, alloschool course-422).
+    Redessiné sur les cotes du scan ; les fils, les signes du générateur et les libellés sont ceux de l'original.
+  -->
+  <path d="M 226.6 183.7 V 316.8 z" fill="none"/>
+  <path d="M226.6 183.7V316.8A68.8 68.8 0 0 0 364.1 316.8V183.7H334.4V316.8A40.7 40.7 0 0 1 253 316.8V183.7z" fill="var(--figure-grid)"/>
+  <path d="M226.6 139.7V316.8A68.8 68.8 0 0 0 364.1 316.8V139.7M253 139.7V316.8A40.7 40.7 0 0 0 334.4 316.8V139.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M 226.6 183.7 H 253 M 334.4 183.7 H 364.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M 178.2 33 H 410.3 V 118.8 H 342.1 M 178.2 33 V 118.8 H 246.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M 246.4 118 V 250.8 M 342.1 118 V 250.8" fill="none" stroke="var(--figure-ink)" stroke-width="4"/>
+  <rect x="226.6" y="161.7" width="26.4" height="14.3" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <rect x="334.4" y="161.7" width="29.7" height="14.3" fill="var(--figure-ink-soft)" stroke="var(--figure-ink)" stroke-width="1"/>
+  <circle cx="294.8" cy="33" r="23.1" fill="var(--figure-surface)" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M 271.7 33 H 317.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <text x="259.6" y="27.5" fill="var(--figure-ink)" font-size="17" text-anchor="middle" font-weight="700">+</text>
+  <text x="328.9" y="27.5" fill="var(--figure-ink)" font-size="17" text-anchor="middle" font-weight="700">–</text>
+  <path d="M 231 198 V 150.7 H 203.5 M 237.6 198 V 143 H 203.5 M 356.4 198 V 147.4 H 383.9 M 349.8 198 V 139.7 H 383.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M199.1 146.3L171.8 146.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M162.8 146.3L171.8 142.3L171.8 150.3z" fill="var(--figure-ink)"/>
+  <text x="154" y="150.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">Sortie du gaz</text>
+  <path d="M388.3 143L415.6 143" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M424.6 143L415.6 147L415.6 139z" fill="var(--figure-ink)"/>
+  <text x="433.4" y="147.4" fill="var(--figure-ink)" font-size="13">Sortie du gaz</text>
+  <text x="132" y="227.7" fill="var(--figure-ink)" font-size="13" text-anchor="end">Électrode (B)</text>
+  <path d="M140.8 223.3L234.1 232.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M243.1 233.2L233.8 236.3L234.5 228.4z" fill="var(--figure-ink)"/>
+  <text x="420.2" y="227.7" fill="var(--figure-ink)" font-size="13">Électrode (A)</text>
+  <path d="M413.6 223.3L354.3 231.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M345.4 233.2L353.7 227.9L354.9 235.9z" fill="var(--figure-ink)"/>
+  <text x="180.4" y="365.2" fill="var(--figure-ink)" font-size="13" text-anchor="end">Solution concentrée</text>
+  <text x="180.4" y="383.9" fill="var(--figure-ink)" font-size="13" text-anchor="end">de chlorure de sodium</text>
+  <path d="M189.2 370.7L279.2 370.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M288.2 370.7L279.2 374.7L279.2 366.7z" fill="var(--figure-ink)"/>
+</svg>

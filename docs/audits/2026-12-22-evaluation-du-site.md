@@ -15,25 +15,24 @@ pas où en est l'élève, et les sujets d'examen ne sont pas présentés comme l
 - Téléphone : plus de débordement à 360 px, cibles de 44 px, numéros d'exercices sur une ligne, scène réduite sur petit écran.
 - Un titre principal (h1) dans chaque leçon ; une page `/confidentialite` ; « Effacer mes données » efface tout.
 
-## Bloque encore le lancement
+- Chaque chapitre ouvre d'abord sur ses leçons interactives, puis sur son cours écrit ; le cours renvoie à la leçon (point 1).
+- « Un exercice fait pour la déjouer » ouvre l'exercice annoncé (point 3) ; les exercices déjà faits se retrouvent (point 4).
+- La page des examens dit quels sujets manquent (point 10).
+- La recherche connaît les parties et les mots des leçons : « demi-vie » ouvre l'étape qui l'explique (point 2).
+- Un pari marque la bonne réponse après le choix, sans rien noter (point 5) ; le bilan de Limites compte tout (point 7).
+- Au bilan d'une leçon, les questions ratées au premier essai sont nommées et se refont, options remélangées (point 6). Une
+  explication différente de la première reste à écrire, question par question.
+- Le bilan d'une épreuve liste les questions à reprendre par chapitre, le plus coûteux d'abord, avec la leçon (point 9).
 
-- **Les sujets affichés ne sont pas ceux du jour J.** Physique-chimie (22 épreuves) : aucune figure, les courbes sont
-  décrites en phrases, ce qui fait la lecture à la place de l'élève. Maths (17) : des notes internes et parfois la méthode avant
-  la question. Pendant l'épreuve, n'afficher que l'énoncé officiel ; déplacer les notes dans le corrigé ; remettre les
-  figures. À défaut, ne proposer que les sujets propres.
+## Bloquait le lancement, corrigé le 22 décembre
+
+- **Les sujets affichés n'étaient pas ceux du jour J.** L'énoncé se lit maintenant comme il est imprimé, avec ses figures ;
+  nos notes sont dans le corrigé. Contrôle : `enonces-officiels --porte`, à zéro.
 
 ## À corriger avant l'ouverture
 
-1. Une seule entrée par chapitre : la leçon interactive d'abord, l'ancien cours ensuite, avec un lien entre les deux.
-2. La recherche trouve les leçons par leur titre et quelques mots ; pas encore par le contenu de leurs parties.
-3. « Un exercice neuf, fait pour la déjouer » (`/ou-j-en-suis`) ouvre la page générale, pas l'exercice annoncé.
-4. Les exercices faits s'affichent « pas encore faits » quand on rouvre la page, alors que le journal les a.
-5. Après un pari perdu, la bonne option n'est pas marquée (`noyau.js`).
-6. Après deux erreurs, aucune autre explication n'est proposée ; la question ne revient pas plus loin.
-7. Bilan des Limites : les questions « Réponds » ne sont pas comptées, elles le sont ailleurs.
-8. Limites, étape 10 : exposants illisibles au téléphone.
-9. Le bilan d'une épreuve ne liste pas les questions ratées ; ses liens mènent à l'ancien cours.
-10. Aucun sujet de SVT, ni de physique-chimie pour SM et SVT : le dire sur la page des examens.
+Les points 1 à 7 (6 en partie), 9 et 10 sont corrigés (liste ci-dessus). Le 8 (exposants illisibles au téléphone) est corrigé
+sur la [PR 122](https://github.com/Souflomari/BAC/pull/122), à intégrer : le défaut touchait une trentaine de leçons, pas une.
 
 ## Plus tard
 

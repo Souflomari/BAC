@@ -74,6 +74,13 @@ const nav = await chromium.launch({
   executablePath: process.env.PW_CHROMIUM_PATH || "/opt/pw-browsers/chromium",
 });
 const page = await (await nav.newContext({ viewport: { width: COLONNE, height: 1123 } })).newPage();
+// Une épreuve commencée est retrouvée au rechargement (« Reprendre l'épreuve ») :
+// chaque passage repart d'une épreuve neuve, sinon le sujet n'est plus mesuré.
+await page.addInitScript(() => {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith("bac-examen:")) localStorage.removeItem(k);
+  } catch { /* stockage indisponible : rien à effacer */ }
+});
 
 const lum = (c) => {
   const m = /rgba?\(([^)]+)\)/.exec(c || "");

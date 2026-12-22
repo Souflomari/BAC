@@ -118,7 +118,8 @@ Voici des valeurs de $x(t)$ obtenues par spectrophotométrie sur le mélange dé
      Valeurs = modèle x(t) = 5,0 × (1 − 2^(−t/12)) arrondi au centième de mmol
      (écart max 0,005 mmol). Deux décimales partout, et non une : arrondi au
      dixième, x(4 min) valait 1,0 mmol, le point exact (4 min ; 1,0 mmol) où
-     r-variation lit SON t½ = 4 min. Les quatre figures de x(t)
+     r-variation lit SON t½ = 6 min (22 décembre : le sommet r-bac a été relu
+     sur le scan, sa réponse est 4 min et non 8). Les quatre figures de x(t)
      (prediction-avancement, avancement-tangente, tangentes-decroissantes,
      temps-demi-reaction) tracent ce même modèle. Chaque valeur dérivée (0,146 ;
      2,4e-5 ; 0,0535 ; 8,9e-6 ; 0,017 ; rapports 2,7 et 15) a été cherchée dans

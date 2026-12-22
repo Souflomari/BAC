@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 336" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : intensité i en milliampères en fonction du temps en millisecondes, sur quadrillage. Graduations 25 et 50 sur l’axe vertical et 12, 24, 36 sur l’axe horizontal. La courbe part de l’axe vertical et décroît en s’aplatissant. Une droite en pointillé (T) part du même point.">
+  <!--
+    Sujet 2021 R, Exercice 4, figure 2. Courbe calculée : i = 50 exp(-t/12) mA (t en ms) ;
+    (T) passe par (0 ; 50) et (12 ms ; 0).
+    Quadrillage de l'original : 12 ms et 12,5 mA par division, un trait fin à mi-division. Aucune étiquette ajoutée.
+  -->
+  <rect x="46" y="63.5" width="390" height="212.5" fill="var(--figure-surface)"/>
+  <path d="M85 63.5V276M163 63.5V276M241 63.5V276M319 63.5V276M397 63.5V276M46 254.8H436M46 212.2H436M46 169.8H436M46 127.2H436M46 84.8H436" stroke="var(--figure-grid)" stroke-width="0.7" fill="none" opacity="0.8"/>
+  <path d="M46 63.5V276M124 63.5V276M202 63.5V276M280 63.5V276M358 63.5V276M436 63.5V276M46 276H436M46 233.5H436M46 191H436M46 148.5H436M46 106H436M46 63.5H436" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M46 63.5H436V276H46z" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M46 276H450M46 276V51.5" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M456 276L447 280L447 272z" fill="var(--figure-ink)"/>
+  <path d="M46 45.5L50 54.5L42 54.5z" fill="var(--figure-ink)"/>
+  <path d="M124 276v5M202 276v5M280 276v5M46 191h-5M46 106h-5" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="124" y="294" fill="var(--figure-ink)" font-size="13" text-anchor="middle">12</text>
+  <text x="202" y="294" fill="var(--figure-ink)" font-size="13" text-anchor="middle">24</text>
+  <text x="280" y="294" fill="var(--figure-ink)" font-size="13" text-anchor="middle">36</text>
+  <text x="37" y="195.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">25</text>
+  <text x="37" y="110.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">50</text>
+  <text x="41" y="292" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="55" y="51.5" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan> (mA)</text>
+  <text x="458" y="294" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (ms)</text>
+  <path d="M46 106L48.4 111.2L50.9 116.3L53.3 121.2L55.8 126L58.2 130.6L60.6 135.1L63.1 139.4L65.5 143.6L67.9 147.7L70.4 151.6L72.8 155.5L75.2 159.2L77.7 162.8L80.1 166.2L82.6 169.6L85 172.9L87.4 176.1L89.9 179.1L92.3 182.1L94.8 185L97.2 187.8L99.6 190.5L102.1 193.1L104.5 195.7L106.9 198.2L109.4 200.6L111.8 202.9L114.2 205.1L116.7 207.3L119.1 209.4L121.6 211.5L124 213.5L126.4 215.4L128.9 217.2L131.3 219.1L133.8 220.8L136.2 222.5L138.6 224.2L141.1 225.7L143.5 227.3L145.9 228.8L148.4 230.2L150.8 231.7L153.2 233L155.7 234.3L158.1 235.6L160.6 236.9L163 238.1L165.4 239.2L167.9 240.4L170.3 241.5L172.8 242.5L175.2 243.6L177.6 244.6L180.1 245.5L182.5 246.5L184.9 247.4L187.4 248.2L189.8 249.1L192.2 249.9L194.7 250.7L197.1 251.5L199.6 252.3L202 253L204.4 253.7L206.9 254.4L209.3 255.1L211.8 255.7L214.2 256.3L216.6 256.9L219.1 257.5L221.5 258.1L223.9 258.6L226.4 259.2L228.8 259.7L231.2 260.2L233.7 260.7L236.1 261.1L238.6 261.6L241 262L243.4 262.5L245.9 262.9L248.3 263.3L250.8 263.7L253.2 264.1L255.6 264.4L258.1 264.8L260.5 265.1L262.9 265.5L265.4 265.8L267.8 266.1L270.2 266.4L272.7 266.7L275.1 267L277.6 267.3L280 267.5L282.4 267.8L284.9 268L287.3 268.3L289.8 268.5L292.2 268.8L294.6 269L297.1 269.2L299.5 269.4L301.9 269.6L304.4 269.8L306.8 270L309.2 270.2L311.7 270.4L314.1 270.5L316.6 270.7L319 270.9L321.4 271L323.9 271.2L326.3 271.3L328.8 271.5L331.2 271.6L333.6 271.7L336.1 271.9L338.5 272L340.9 272.1L343.4 272.2L345.8 272.4L348.2 272.5L350.7 272.6L353.1 272.7L355.6 272.8L358 272.9L360.4 273L362.9 273.1L365.3 273.2L367.8 273.3L370.2 273.3L372.6 273.4L375.1 273.5L377.5 273.6L379.9 273.6L382.4 273.7L384.8 273.8L387.2 273.9L389.7 273.9L392.1 274L394.6 274.1L397 274.1L399.4 274.2L401.9 274.2L404.3 274.3L406.8 274.3L409.2 274.4L411.6 274.4L414.1 274.5L416.5 274.5L418.9 274.6L421.4 274.6L423.8 274.7L426.2 274.7L428.7 274.7L431.1 274.8L433.6 274.8L436 274.9" stroke="var(--figure-accent)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <path d="M46 106L124 276" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="6 4" fill="none"/>
+  <rect x="64.1" y="242.6" width="27.8" height="17" fill="var(--figure-surface)"/>
+  <text x="88.9" y="254.6" fill="var(--figure-ink)" font-size="13" text-anchor="end">(T)</text>
+  <text x="250" y="327" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

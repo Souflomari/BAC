@@ -2938,7 +2938,7 @@ items:
       Les droites sont orthogonales.
 
       **Étape 2 — un point commun ?** Un point de $(D)$ s'écrit $(t,0,0)$, un
-      point de $(D')$ s'écrit $(0,s,5)$. L'égalité des cotes exigerait $0=5$ :
+      point de $(D')$ s'écrit $(0,s,5)$. L'égalité des côtés exigerait $0=5$ :
       impossible.
 
       **Conclusion.** Orthogonales, sans point commun : elles ne sont pas

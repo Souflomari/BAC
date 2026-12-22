@@ -43,13 +43,13 @@ export function pilotesConnus() {
 /** Le chemin du moteur d'une leçon. */
 export const cheminMoteur = (lecon) => path.join(PILOTE, `${lecon}-moteur.js`);
 
-/** { BEATS, STEPS } d'une leçon ; lève une erreur claire si le moteur ne se charge pas. */
+/** { BEATS, STEPS, mots } d'une leçon ; lève une erreur claire si le moteur ne se charge pas. */
 export async function chargerEtapes(lecon) {
   preparer();
   let mod;
   try { mod = await import(cheminMoteur(lecon)); } catch (e) { throw new Error(`le moteur de « ${lecon} » ne se charge pas : ${String(e.message).split("\n")[0]}`); }
   const r = mod.monterPilote(leurre);
-  return { BEATS: r.BEATS || [], STEPS: r.STEPS };
+  return { BEATS: r.BEATS || [], STEPS: r.STEPS, mots: r.mots || {} };
 }
 
 /** Le texte brut d'un morceau d'écran : balises ôtées, indices et exposants gardés (u_C, t^2), fiches [[a|b]] → b. */

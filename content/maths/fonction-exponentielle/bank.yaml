@@ -121,7 +121,7 @@
 # (element/109797, pages 3-4) ne montre AUCUN quadrillage sous la question
 # 7, alors que l'énoncé renvoie à un repère « ci-dessous » — confirmé au
 # zoom par le vérificateur, absence du document source et non de la
-# transcription. Reportée à l'élève dans le stem de q7 ci-dessous plutôt que
+# transcription. Reportée à l'élève dans la `note_maison` de l'entrée plutôt que
 # masquée ou inventée (même discipline honnête que l'absence de sujets non
 # trouvés, en tête de fichier).
 #
@@ -346,7 +346,7 @@
 #      AUTHENTIQUE, pas une substitution de plus (une police différente de
 #      la F17 cassée qui produit « £ » et « ³ »). C'est une incohérence du
 #      document officiel, conservée telle quelle dans le stem de q1-3b
-#      ci-dessous, avec une note pour le lecteur.
+#      ci-dessous, avec une ligne pour le lecteur dans `note_maison`.
 #   2. La substitution de police elle-même, sur toute la Partie 3 et sur les
 #      deux « ò »/intégrales de Partie 2 q2-2a. La police cassée (F17) est
 #      RÉELLEMENT INCORPORÉE au PDF (273 884 octets de TrueType) : le dégât
@@ -368,7 +368,7 @@
 # lettres, « entier naturel non nul »). Cette conversion suit la même règle
 # que le repère manquant de bk-2020-n-x4 dans cette même banque (q7) : le
 # stem de q2-4b PORTE le symbole que le sens impose ($\mathbb{N}^*$, pour
-# qu'un élève ne bute jamais sur un trou), ET porte une note explicite
+# qu'un élève ne bute jamais sur un trou), ET la `note_maison` porte la mention
 # disant que le document source ne le porte pas (pour qu'un mainteneur ne
 # croie jamais que le sujet l'imprimait).
 #
@@ -532,7 +532,7 @@ notion: maths/fonction-exponentielle
 entries:
   # ── bk-2019-n-x4 — 2019 N, Exercice 4 (SM) : Rolle, TAF, intégrale, suite ──
   - id: bk-2019-n-x4
-    title: "Étude d'une fonction avec l'exponentielle : Rolle, accroissements finis, intégrale et suite récurrente"
+    title: "Fonction 4x(e⁻ˣ + x/2 − 1) et suite récurrente"
     source:
       year: 2019
       session: normale
@@ -551,18 +551,13 @@ entries:
         agent-vérificateur-adversarial, 2026-07-12
         (docs/sujets/maths/fonction-exponentielle.md, statut « vérifié »).
     intro: |-
-      **Étude de fonction (examen national, session normale 2019, Sciences Mathématiques).**
+      **PARTIE I :** On considère la fonction $f$ définie sur $\mathbb{R}$ par : $f(x) = 4x\left(e^{-x} + \dfrac{1}{2}x - 1\right)$
 
-      **PARTIE I.** On considère la fonction $f$ définie sur $\mathbb{R}$ par :
-
-      $$f(x) = 4x\left(e^{-x} + \dfrac{1}{2}x - 1\right)$$
-
-      et on note $(C)$ sa courbe représentative dans un repère orthonormé $(O;\vec{i},\vec{j})$.
+      et on note $(C)$ sa courbe représentative dans un repère orthonormé $(O;\vec{i},\vec{j})$
     questions:
       - id: q1
-        part: "Partie I, 1 — Limites de f"
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to -\infty} f(x)$ et $\displaystyle\lim_{x \to +\infty} f(x)$.
+          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to -\infty} f(x)$ et $\displaystyle\lim_{x \to +\infty} f(x)$
         reasoning: |-
           Développe d'abord le produit pour séparer les deux régimes : $f(x) = 4x\,e^{-x} + 2x^2 - 4x$. C'est cette forme qui rend chaque limite lisible.
 
@@ -587,7 +582,6 @@ entries:
           - math: '\lim_{x\to-\infty} 4x\,e^{-x} = -\infty \ \Rightarrow\ \lim_{x\to-\infty} f(x) = -\infty'
             note: "Produit direct, x vers moins l'infini fois e puissance moins x vers plus l'infini : moins l'infini, multiplié par un facteur qui tend vers 1."
       - id: q2a
-        part: "Partie I, 2 — Dérivée, variations et existence de α"
         stem: |-
           **(0,5 pt)** Montrer que $f$ est dérivable sur $\mathbb{R}$ et que $(\forall x \in \mathbb{R})\ ;\ f'(x) = 4\left(e^{-x} - 1\right)(1 - x)$
         reasoning: |-
@@ -656,7 +650,6 @@ entries:
           - math: 'e^{-\alpha} = 1 - \dfrac{\alpha}{2}'
             note: "On isole e puissance moins alpha."
       - id: q3a
-        part: "Partie I, 3 — Théorèmes de Rolle et des accroissements finis"
         stem: |-
           **(0,5 pt)** En appliquant le théorème de ROLLE à la fonction $f'$, montrer qu'il existe un réel $x_0$ de l'intervalle $]0,1[$ tel que : $f''(x_0) = 0$
         reasoning: |-
@@ -701,7 +694,6 @@ entries:
           - math: '\Rightarrow\ I\big(x_0,\,f(x_0)\big) \text{ est un point d''inflexion de } (C)'
             note: "Changement de concavité en x0 : c'est la définition d'un point d'inflexion."
       - id: q4a
-        part: "Partie I, 4 — Branches infinies et courbe (C)"
         stem: |-
           **(0,5 pt)** Étudier les branches infinies de la courbe $(C)$
         reasoning: |-
@@ -732,7 +724,6 @@ entries:
 
           On place ces repères, puis on relie par une courbe respectant montée-descente-montée.
       - id: q5a
-        part: "Partie I, 5 — Signe de f et calcul intégral"
         stem: |-
           **(0,25 pt)** Vérifier que : $(\forall x \in ]-\infty,\alpha])\ ;\ f(x) \le 0$
         reasoning: |-
@@ -795,9 +786,8 @@ entries:
           - math: '\text{Aire} = -\dfrac{2}{3}\alpha(\alpha^2-3) = \dfrac{2}{3}\alpha(3-\alpha^2) \ \text{cm}^2'
             note: "On reprend le résultat de la question 5-b, changé de signe ; unité d'aire = 1 cm carré (repère à 1 cm)."
       - id: q6a
-        part: "Partie II, 1 — La suite (u_n) : majoration par α et décroissance"
         stem: |-
-          **PARTIE II.** On considère la suite numérique $(u_n)_{n \in \mathbb{N}}$ définie par $u_0 < \alpha$ et $(\forall n \in \mathbb{N})\ ;\ u_{n+1} = f(u_n) + u_n$.
+          **PARTIE II :** On considère la suite numérique $(u_n)_{n \in \mathbb{N}}$ définie par : $u_0 < \alpha$ et $(\forall n \in \mathbb{N})\ ;\ u_{n+1} = f(u_n) + u_n$
 
           **(0,5 pt)** Montrer par récurrence que : $(\forall n \in \mathbb{N})\ u_n < \alpha$ *(utiliser la question 5-a) de la PARTIE I)*
         reasoning: |-
@@ -822,9 +812,8 @@ entries:
           - math: 'u_{n+1}-u_n = f(u_n) \le 0 \quad (u_n<\alpha,\ \text{Partie I question 5-a}) \ \Rightarrow\ (u_n) \text{ décroissante}'
             note: "$u_{n+1}$ moins u_n vaut f(u_n), négatif ou nul : la suite décroît."
       - id: q7a
-        part: "Partie II, 2 — Cas 0 ≤ u₀ : minoration et limite"
         stem: |-
-          **On suppose que $0 \le u_0$** et on pose $(\forall x \in \mathbb{R})\ ;\ g(x) = e^{-x} + \dfrac{1}{2}x - \dfrac{3}{4}$
+          On suppose que $0 \le u_0$ et on pose $(\forall x \in \mathbb{R})\ ;\ g(x) = e^{-x} + \dfrac{1}{2}x - \dfrac{3}{4}$
 
           **(0,5 pt)** Montrer que : $(\forall x \in \mathbb{R})\ ;\ g(x) > 0$ *(On prendra : $\ln 2 = 0,69$)*
         reasoning: |-
@@ -889,9 +878,8 @@ entries:
           - math: '(u_n) \text{ décroissante},\ u_0<\alpha \ \Rightarrow\ \ell\le u_0<\alpha \ \Rightarrow\ \ell\neq\alpha \ \Rightarrow\ \ell=0'
             note: "La suite décroît depuis u_0, strictement inférieur à alpha : la limite ne peut pas être alpha."
       - id: q8a
-        part: "Partie II, 3 — Cas u₀ < 0 : comportement et limite"
         stem: |-
-          **On suppose que $u_0 < 0$**
+          On suppose que $u_0 < 0$
 
           **(0,5 pt)** Montrer que : $(\forall n \in \mathbb{N})\ ;\ u_{n+1} - u_n \le f(u_0)$
         reasoning: |-
@@ -938,7 +926,7 @@ entries:
   # vérifiée dans exercises.yaml, reformatés pour le contrat bank.yaml
   # (steps[].math single-quoted, plutôt que block scalar).
   - id: bk-2022-n-x3
-    title: "Étude d'une fonction avec l'exponentielle : concavité, points d'inflexion, réciproque et suite"
+    title: "Fonction x(e^(x/2) − 1)² et suite récurrente"
     source:
       year: 2022
       session: normale
@@ -965,20 +953,17 @@ entries:
         (exercises.yaml, [[exercise:r-bac]]) — voir la NOTE ÉDITORIALE en
         tête de ce fichier.
     intro: |-
-      **Problème (examen national, session normale 2022).**
+      **Étude de fonctions numériques et suites numériques**
 
-      On considère la fonction numérique $f$ définie sur $\mathbb{R}$ par :
+      On considère la fonction numérique $f$ définie sur $\mathbb{R}$ par $f(x) = x\left(e^{\frac{x}{2}} - 1\right)^2$
 
-      $$f(x) = x\left(e^{\frac{x}{2}} - 1\right)^2$$
-
-      et $(C)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$ *(unité : 1 cm)*.
-
-      Fil conducteur : ce problème enchaîne toute la boîte à outils du chapitre — limites et croissances comparées, position par rapport à une asymptote, dérivée d'un produit contenant $e^{u}$, tableau de variations, concavité lue à travers une fonction auxiliaire $g$, fonction réciproque, puis une suite $u_{n+1}=f(u_n)$. À chaque étape, garde en tête que $e^{\frac{x}{2}}>0$ ne change jamais de signe : c'est ce facteur toujours positif qui pilote tous les signes de l'étude.
+      Soit $(C)$ sa courbe représentative dans un repère orthonormé $(O;\vec{i},\vec{j})$ *(unité : 1 cm)*
+    note_maison: |-
+      Le problème enchaîne toute la boîte à outils du chapitre. À chaque étape, garde en tête que $e^{\frac{x}{2}}>0$ ne change jamais de signe : c'est ce facteur toujours positif qui pilote tous les signes de l'étude.
     questions:
       - id: q1
-        part: "Partie A — Limites et asymptote"
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ et $\displaystyle\lim_{x \to -\infty} f(x)$.
+          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ et $\displaystyle\lim_{x \to -\infty} f(x)$
         reasoning: |-
           On regarde chaque morceau. En $+\infty$ : $e^{\frac{x}{2}} \to +\infty$ (chapitre 5), donc $\left(e^{\frac{x}{2}}-1\right)^2 \to +\infty$, et le facteur $x \to +\infty$ : le produit tend vers $+\infty$, sans indétermination (deux facteurs qui explosent vers $+\infty$).
 
@@ -994,7 +979,7 @@ entries:
             note: "x tend vers moins l'infini multiplié par un facteur qui tend vers 1 : pas d'indétermination, la limite est moins l'infini."
       - id: q2
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} \dfrac{f(x)}{x}$ et interpréter géométriquement le résultat.
+          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} \dfrac{f(x)}{x}$ et interpréter géométriquement le résultat
         reasoning: |-
           Au voisinage de $+\infty$, $x\neq 0$ : on simplifie $\dfrac{f(x)}{x} = \left(e^{\frac{x}{2}}-1\right)^2$, qui tend vers $+\infty$ (question 1).
 
@@ -1006,7 +991,7 @@ entries:
             note: "f(x)/x tend vers plus l'infini : (C) admet une branche parabolique de direction l'axe (Oy) au voisinage de plus l'infini."
       - id: q3a
         stem: |-
-          **(0,5 pt)** Montrer que la droite $(\Delta)$ d'équation $y = x$ est asymptote à la courbe $(C)$ au voisinage de $-\infty$.
+          **(0,5 pt)** Montrer que la droite $(\Delta)$ d'équation $y = x$ est asymptote à la courbe $(C)$ au voisinage de $-\infty$
         reasoning: |-
           Une droite $y=x$ est asymptote en $-\infty$ si l'écart $f(x)-x$ tend vers $0$. On factorise cet écart : $f(x)-x = x\left[\left(e^{\frac{x}{2}}-1\right)^2 - 1\right] = x\,e^{\frac{x}{2}}\left(e^{\frac{x}{2}}-2\right)$.
 
@@ -1020,7 +1005,7 @@ entries:
             note: "L'écart f(x)-x tend vers 0 : la droite (Delta) d'équation y=x est asymptote à (C) en moins l'infini."
       - id: q3b
         stem: |-
-          **(0,75 pt)** Étudier le signe de $\big(f(x) - x\big)$ pour tout $x$ de $\mathbb{R}$ et en déduire la position relative de la courbe $(C)$ et de la droite $(\Delta)$.
+          **(0,75 pt)** Étudier le signe de $(f(x) - x)$ pour tout $x$ de $\mathbb{R}$ et en déduire la position relative de la courbe $(C)$ et la droite $(\Delta)$
         reasoning: |-
           On repart de la forme factorisée $f(x)-x = x\,e^{\frac{x}{2}}\left(e^{\frac{x}{2}}-2\right)$. Le facteur $e^{\frac{x}{2}}$ est toujours strictement positif (chapitre 2) : il ne compte pas dans le signe. Reste le signe de $x\left(e^{\frac{x}{2}}-2\right)$.
 
@@ -1039,9 +1024,8 @@ entries:
           - math: 'f(x)-x > 0 \text{ sur } ]-\infty,0[\,\cup\,]\ln 4,+\infty[\ ;\quad f(x)-x < 0 \text{ sur } ]0,\ln 4[\ ;\quad f(0)=0,\ f(\ln 4)=\ln 4'
             note: "(C) au-dessus de (Delta) sur les deux extrémités, en dessous sur l'intervalle intermédiaire ; contact en (0,0) et (ln4, ln4)."
       - id: q4a
-        part: "Partie B — Dérivée et variations"
         stem: |-
-          **(0,5 pt)** Montrer que pour tout $x$ de $\mathbb{R}$ : $f'(x) = \left(e^{\frac{x}{2}} - 1\right)^2 + x\,e^{\frac{x}{2}}\left(e^{\frac{x}{2}} - 1\right)$.
+          **(0,5 pt)** Montrer que $f'(x) = \left(e^{\frac{x}{2}} - 1\right)^2 + x\,e^{\frac{x}{2}}\left(e^{\frac{x}{2}} - 1\right)$ pour tout $x$ de $\mathbb{R}$
         reasoning: |-
           $f$ est un produit $f=u\,v$ avec $u(x)=x$ et $v(x)=\left(e^{\frac{x}{2}}-1\right)^2$. On dérive $v$ comme une composée : $v'(x) = 2\left(e^{\frac{x}{2}}-1\right)\cdot\frac{1}{2}e^{\frac{x}{2}} = e^{\frac{x}{2}}\left(e^{\frac{x}{2}}-1\right)$ (la dérivée de l'intérieur $e^{\frac{x}{2}}$ vaut $\frac{1}{2}e^{\frac{x}{2}}$, sans condition de signe puisque $e^{u}$ est dérivable partout, chapitre 4). La règle du produit $(uv)'=u'v+uv'$ donne alors directement l'expression demandée.
         steps:
@@ -1051,7 +1035,7 @@ entries:
             note: "Règle du produit (uv)' = u'v + uv'."
       - id: q4b
         stem: |-
-          **(0,5 pt)** Vérifier que $x\left(e^{\frac{x}{2}} - 1\right) \ge 0$ pour tout $x$ de $\mathbb{R}$, puis en déduire le signe de la dérivée $f'$ sur $\mathbb{R}$.
+          **(0,5 pt)** Vérifier que $x\left(e^{\frac{x}{2}} - 1\right) \ge 0$ pour tout $x$ de $\mathbb{R}$ puis en déduire le signe de la fonction dérivée $f'$ sur $\mathbb{R}$
         reasoning: |-
           Le facteur $e^{\frac{x}{2}}-1$ a le signe de $x$ : $e^{\frac{x}{2}}-1>0 \iff \frac{x}{2}>0 \iff x>0$ (exp strictement croissante, $e^0=1$). Donc $x$ et $e^{\frac{x}{2}}-1$ ont toujours le même signe, et leur produit $x\left(e^{\frac{x}{2}}-1\right)$ est $\ge 0$, nul seulement en $x=0$.
 
@@ -1063,13 +1047,12 @@ entries:
             note: "Somme d'un carré et de $e^{x/2}$ positif fois une quantité positive ou nulle : f prime est positive ou nulle, nulle seulement en 0."
       - id: q4c
         stem: |-
-          **(0,25 pt)** Dresser le tableau de variations de la fonction $f$ sur $\mathbb{R}$.
+          **(0,25 pt)** Dresser le tableau des variations de la fonction $f$ sur $\mathbb{R}$
         reasoning: |-
           Tout est réuni : $f'(x)\ge 0$ avec égalité seulement en $x=0$ (question précédente), donc $f$ est strictement croissante sur $\mathbb{R}$ tout entier — une seule flèche montante. On complète avec les limites de la question 1 : $\displaystyle\lim_{x\to-\infty}f(x)=-\infty$ et $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$, et le passage remarquable $f(0)=0$. Le tableau tient en une ligne, de $-\infty$ à $+\infty$, traversant $0$ en $x=0$.
       - id: q5a
-        part: "Partie C — Concavité (lecture d'une courbe)"
         stem: |-
-          **(0,5 pt)** Montrer que $f''(x) = \dfrac{1}{2}e^{\frac{x}{2}}\,g(x)$, où $g(x) = (2x + 4)e^{\frac{x}{2}} - x - 4$, pour tout $x$ de $\mathbb{R}$.
+          **(0,5 pt)** Montrer que $f''(x) = \dfrac{1}{2}e^{\frac{x}{2}}g(x)$ ; où $g(x) = (2x + 4)e^{\frac{x}{2}} - x - 4$ pour tout $x$ de $\mathbb{R}$
         reasoning: |-
           Pour éviter d'empiler les apostrophes dans les champs de calcul, on note ici $f^{(2)}$ la dérivée seconde de $f$ — même objet que $f''$ dans l'énoncé.
 
@@ -1085,18 +1068,18 @@ entries:
             note: "On factorise un demi $e^{x/2}$ ; le crochet est exactement g(x)."
       - id: q5b
         stem: |-
-          **(0,5 pt)** La courbe $(C_g)$ ci-dessous représente la fonction $g$. En la lisant, déterminer le signe de $g(x)$ sur $\mathbb{R}$. *(Remarque : $g(\alpha) = 0$.)*
+          **(0,5 pt)** À partir de la courbe ci-contre de la fonction $g$, déterminer le signe de $g(x)$ sur $\mathbb{R}$ *(Remarque : $g(\alpha) = 0$)*
 
-          **Description de la courbe $(C_g)$ fournie** *(transcrite fidèlement du scan)* : la courbe de $g$ est tracée sur la fenêtre $x \in [-5\,;\,0{,}5]$, $y \in [-2\,;\,4]$. Elle s'annule en **deux** points : en $x = \alpha \approx -4{,}5$ (marqué sur l'axe des abscisses) et en $x = 0$ (l'origine). Elle est **positive sur $]-\infty,\alpha[$** (petite portion visible au bord gauche, d'ordonnée $\approx +0{,}5$ en $x=-5$), **négative sur $]\alpha,0[$** avec un minimum d'ordonnée $\approx -2$ au voisinage de $x=-2$, puis de nouveau **positive sur $]0,+\infty[$** en croissant fortement (elle atteint $\approx +4$ au bord droit du cadre).
+          [[figure:2022-n-x3-figure-1]]
         reasoning: |-
           On lit les deux changements de signe directement sur $(C_g)$, en s'appuyant sur les deux zéros $x=\alpha$ et $x=0$ :
 
           $$g(x) > 0 \text{ sur } ]-\infty,\alpha[\ ;\quad g(\alpha)=0\ ;\quad g(x) < 0 \text{ sur } ]\alpha,0[\ ;\quad g(0)=0\ ;\quad g(x) > 0 \text{ sur } ]0,+\infty[.$$
 
-          Un contrôle algébrique confirme le zéro en $0$ : $g(0) = (0+4)e^{0} - 0 - 4 = 4 - 4 = 0$. Ces deux changements de signe, en $\alpha$ et en $0$, sont exactement les deux abscisses de points d'inflexion attendues à la question suivante — c'est ce qui rendait l'ancienne description « un seul changement de signe » incohérente, et pourquoi la figure a été corrigée (voir `sourcing.note` de cette entrée).
+          Un contrôle algébrique confirme le zéro en $0$ : $g(0) = (0+4)e^{0} - 0 - 4 = 4 - 4 = 0$. Ces deux changements de signe, en $\alpha$ et en $0$, sont exactement les deux abscisses de points d'inflexion attendues à la question suivante.
       - id: q5c
         stem: |-
-          **(0,5 pt)** Étudier la concavité de la courbe $(C)$ et déterminer les abscisses des deux points d'inflexion.
+          **(0,5 pt)** Étudier la concavité de la courbe $(C)$ et déterminer les abscisses des deux points d'inflexions.
         reasoning: |-
           On a $f''(x) = \frac{1}{2}e^{\frac{x}{2}}g(x)$, et $\frac{1}{2}e^{\frac{x}{2}}>0$ toujours : le signe de $f''$ est exactement celui de $g$ (question 5b). Donc $f''>0$ (courbe convexe) sur $]-\infty,\alpha[$ et sur $]0,+\infty[$, et $f''<0$ (courbe concave) sur $]\alpha,0[$.
 
@@ -1110,7 +1093,7 @@ entries:
             note: "f seconde change de signe en alpha et en 0 : ce sont les deux points d'inflexion, d'abscisses alpha et 0."
       - id: q6
         stem: |-
-          **(1 pt)** Construire la courbe $(C)$ dans le repère $(O,\vec{i},\vec{j})$. *(On prend $\ln 4 \approx 1{,}4$, $\alpha \approx -4{,}5$ et $f(\alpha) \approx -3{,}5$.)*
+          **(1 pt)** Construire la courbe $(C)$ dans le repère $(O;\vec{i},\vec{j})$. *(On prend : $\ln(4) \approx 1,4$, $\alpha \approx -4,5$ et $f(\alpha) \approx -3,5$)*
         reasoning: |-
           On ne trace pas au hasard : on reporte tous les éléments établis.
 
@@ -1122,14 +1105,13 @@ entries:
 
           On place ces repères, puis on relie par une courbe croissante respectant la concavité annoncée.
       - id: q7a
-        part: "Partie D — Fonction réciproque et suite"
         stem: |-
-          **(0,5 pt)** Montrer que la fonction $f$ admet une fonction réciproque $f^{-1}$ définie sur $\mathbb{R}$.
+          **(0,5 pt)** Montrer que la fonction $f$ admet une fonction réciproque $f^{-1}$ définie sur $\mathbb{R}$
         reasoning: |-
           $f$ est continue (car dérivable, question 4a) et strictement croissante sur $\mathbb{R}$ (question 4b). Une fonction continue et strictement monotone sur un intervalle réalise une bijection de cet intervalle sur son image. Ici l'image est $f(\mathbb{R}) = \left]\displaystyle\lim_{x\to-\infty}f,\ \displaystyle\lim_{x\to+\infty}f\right[ = \,]-\infty,+\infty[ = \mathbb{R}$ (question 1). Donc $f$ réalise une bijection de $\mathbb{R}$ sur $\mathbb{R}$, et admet une fonction réciproque $f^{-1}$ définie sur $\mathbb{R}$.
       - id: q7b
         stem: |-
-          **(0,25 pt)** Calculer $\left(f^{-1}\right)'(\ln 4)$.
+          **(0,25 pt)** Calculer $\left(f^{-1}\right)'(\ln 4)$
         reasoning: |-
           On a montré (question 3b) que $f(\ln 4)=\ln 4$, donc $f^{-1}(\ln 4)=\ln 4$. La dérivée de la réciproque s'obtient par $\left(f^{-1}\right)'(y) = \dfrac{1}{f'\!\left(f^{-1}(y)\right)}$, ici $\left(f^{-1}\right)'(\ln 4) = \dfrac{1}{f'(\ln 4)}$.
 
@@ -1143,7 +1125,9 @@ entries:
             note: "Dérivée de la réciproque : (f inverse) prime de ln4 vaut 1 sur f prime de ln4."
       - id: q8a
         stem: |-
-          **(0,5 pt)** Soit $(u_n)$ la suite numérique définie par $u_0 = 1$ et $u_{n+1} = f(u_n)$ pour tout $n$ de $\mathbb{N}$. Montrer par récurrence que $0 < u_n < \ln 4$ pour tout $n$ de $\mathbb{N}$.
+          Soit $(u_n)$ la suite numérique définie par $u_0 = 1$ et $u_{n+1} = f(u_n)$ pour tout $n$ de $\mathbb{N}$
+
+          **(0,5 pt)** Montrer par récurrence que $0 < u_n < \ln 4$ pour tout $n$ de $\mathbb{N}$
         reasoning: |-
           **Initialisation :** $u_0 = 1$, et $0 < 1 < \ln 4$ (car $\ln 4 \approx 1{,}39$). L'encadrement est vrai au rang $0$.
 
@@ -1183,7 +1167,7 @@ entries:
 
   # ── bk-2020-n-x4 — 2020 N, Problème (SExp) : asymptote oblique, position relative, inflexion, réciproque ──
   - id: bk-2020-n-x4
-    title: "Étude d'une fonction avec l'exponentielle : asymptote oblique, position relative, point d'inflexion et fonction réciproque"
+    title: "Fonction −x + 5/2 − ½ eˣ⁻²(eˣ⁻² − 4) et sa réciproque"
     source:
       year: 2020
       session: normale
@@ -1221,22 +1205,21 @@ entries:
         quadrillage sous la question (« construire … ci-dessous »), cadre
         rectangulaire vide confirmé au zoom par le vérificateur — absence
         du document source, pas une omission de transcription ; reportée
-        honnêtement à l'élève dans le stem de q7 ci-dessous. Voir aussi la
+        honnêtement à l'élève dans la `note_maison` ci-dessous. Voir aussi la
         SCOPE NOTE dédiée en tête de fichier pour les deux techniques hors
         du corps R0–R7 (point d'inflexion, fonction réciproque).
     intro: |-
-      **Problème (examen national, session normale 2020, Sciences Expérimentales).**
+      **Étude d'une fonction numérique**
 
-      On considère la fonction numérique $f$ définie sur $\mathbb{R}$ par :
+      On considère la fonction numérique $f$ définie sur $\mathbb{R}$ par $f(x) = -x + \dfrac{5}{2} - \dfrac{1}{2}e^{x-2}\left(e^{x-2} - 4\right)$
 
-      $$f(x) = -x + \dfrac{5}{2} - \dfrac{1}{2}e^{x-2}\left(e^{x-2} - 4\right)$$
+      et $(C)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i}\,;\vec{j})$ *(unité : 2cm)*
+    note_maison: |-
+      Le sujet renvoie à un repère « ci-dessous », mais aucun repère n'y est imprimé : construis le tien, orthonormé, d'unité $2$ cm comme l'énoncé l'indique au début.
 
-      et $(C)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i}\,;\vec{j})$ *(unité : 2 cm)*.
-
-      Fil conducteur : ce problème enchaîne limites et asymptote oblique, position relative à une droite, une dérivée qui se reconnaît comme l'opposé d'un carré (donc jamais positive), un point d'inflexion, une équation résolue par le théorème des valeurs intermédiaires, une construction de courbe, puis une fonction réciproque. Garde en tête que $e^{x-2}>0$ ne change jamais de signe (chapitre 2) : c'est ce facteur toujours positif qui pilote une bonne partie des signes de l'étude — combiné ici au signe d'un carré, toujours négatif une fois l'opposé pris.
+      Garde en tête que $e^{x-2}>0$ ne change jamais de signe (chapitre 2) : ce facteur toujours positif pilote une bonne partie des signes de l'étude.
     questions:
       - id: q1
-        part: "Limites de f aux bornes du domaine"
         stem: |-
           **(0,5 pt)** Montrer que $\displaystyle\lim_{x \to -\infty} f(x) = +\infty$ et $\displaystyle\lim_{x \to +\infty} f(x) = -\infty$
         reasoning: |-
@@ -1247,17 +1230,16 @@ entries:
           En $+\infty$ : $e^{x-2}\to+\infty$, donc $e^{x-2}-4\to+\infty$ aussi, et leur produit $e^{x-2}(e^{x-2}-4)\to+\infty$ (produit de deux facteurs qui explosent). Ici, pas besoin de factoriser pour lever une indétermination : $-x\to-\infty$ ET $-\dfrac12\,e^{x-2}(e^{x-2}-4)\to-\infty$ — les deux termes de $f$ partent déjà dans la même direction. Une somme de deux quantités qui tendent toutes deux vers $-\infty$ (plus une constante) tend vers $-\infty$, sans qu'il y ait à trancher un $+\infty-\infty$.
         steps:
           - math: '\lim_{x\to-\infty} e^{x-2} = 0 \quad (\text{chapitre 5})'
-            note: "En moins l'infini, e puissance x moins 2 tend vers 0, même limite que e puissance x (chapitre 5), appliquee a l'exposant x moins 2."
+            note: "En moins l'infini, e puissance x moins 2 tend vers 0, même limite que e puissance x (chapitre 5), appliquée à l'exposant x moins 2."
           - math: 'e^{x-2}\left(e^{x-2}-4\right) \xrightarrow[x\to-\infty]{} 0\times(-4) = 0'
-            note: "Le produit tend vers 0 : un facteur qui s'efface multiplie par un facteur qui tend vers moins 4."
+            note: "Le produit tend vers 0 : un facteur qui s'efface multiplié par un facteur qui tend vers moins 4."
           - math: 'f(x) = -x+\tfrac52-\tfrac12\,e^{x-2}(e^{x-2}-4) \ \Rightarrow\ \lim_{x\to-\infty} f(x) = +\infty'
-            note: "Pas d'indetermination : moins x explose vers plus l'infini, le reste s'efface."
+            note: "Pas d'indétermination : moins x explose vers plus l'infini, le reste s'efface."
           - math: '\lim_{x\to+\infty} e^{x-2} = +\infty \ \Rightarrow\ \lim_{x\to+\infty} e^{x-2}\left(e^{x-2}-4\right) = +\infty'
             note: "En plus l'infini, e puissance x moins 2 tend vers plus l'infini ; le produit de deux facteurs qui explosent aussi."
           - math: '-x \to -\infty,\quad -\tfrac12\,e^{x-2}(e^{x-2}-4) \to -\infty \ \Rightarrow\ \lim_{x\to+\infty} f(x) = -\infty'
-            note: "Les deux morceaux de f partent déjà vers moins l'infini : la somme suit, sans forme indéterminée a lever."
+            note: "Les deux morceaux de f partent déjà vers moins l'infini : la somme suit, sans forme indéterminée à lever."
       - id: q2a
-        part: "Asymptote oblique et position relative"
         stem: |-
           **(0,5 pt)** Démontrer que la droite $(\Delta)$ d'équation $y = -x + \dfrac{5}{2}$ est une asymptote à la courbe $(C)$ au voisinage de $-\infty$
         reasoning: |-
@@ -1272,7 +1254,7 @@ entries:
           - math: '\lim_{x\to-\infty} e^{x-2} = 0 \quad (\text{chapitre 5})'
             note: "En moins l'infini, e puissance x moins 2 tend vers 0."
           - math: '\lim_{x\to-\infty}\left[-\tfrac12 e^{x-2}\left(e^{x-2}-4\right)\right] = -\tfrac12\times0\times(-4) = 0'
-            note: "L'écart tend vers 0 : (Delta) est bien asymptote a (C) en moins l'infini."
+            note: "L'écart tend vers 0 : (Delta) est bien asymptote à (C) en moins l'infini."
       - id: q2b
         stem: |-
           **(0,75 pt)** Résoudre l'équation $e^{x-2} - 4 = 0$ puis montrer que la courbe $(C)$ est au dessus de $(\Delta)$ sur l'intervalle $]-\infty, 2 + \ln 4]$ et en dessous de $(\Delta)$ sur l'intervalle $[2 + \ln 4, +\infty[$
@@ -1284,7 +1266,7 @@ entries:
           $\exp$ étant strictement croissante (chapitre 2), $e^{x-2}<4 \iff x-2<\ln4 \iff x<2+\ln4$. Donc pour $x\le2+\ln4$ : $4-e^{x-2}\ge0$, l'écart est $\ge0$, $(C)$ est au-dessus de $(\Delta)$. Pour $x\ge2+\ln4$ : $4-e^{x-2}\le0$, l'écart est $\le0$, $(C)$ est en dessous de $(\Delta)$. Les deux courbes se touchent exactement en $x=2+\ln4$.
         steps:
           - math: 'e^{x-2}=4 \iff x-2=\ln4 \iff x=2+\ln4 \quad (\text{chapitre 8})'
-            note: "Injectivite de exp (chapitre 8) : on passe au logarithme des deux cotes de l'équation."
+            note: "Injectivité de exp (chapitre 8) : on passe au logarithme des deux côtés de l'équation."
           - math: 'f(x)-\left(-x+\tfrac52\right) = -\tfrac12 e^{x-2}\left(e^{x-2}-4\right), \qquad e^{x-2}>0 \quad (\text{chapitre 2})'
             note: "Le facteur e puissance x moins 2 est toujours strictement positif : il ne change jamais le signe de l'écart."
           - math: 'f(x)-\left(-x+\tfrac52\right) \text{ a le signe de } \left(4-e^{x-2}\right)'
@@ -1312,7 +1294,7 @@ entries:
           Interprétation géométrique : quand $\dfrac{f(x)}{x}\to\pm\infty$, la courbe s'éloigne plus vite que n'importe quelle droite passant par l'origine — $(C)$ admet une branche parabolique de direction l'axe des ordonnées $(Oy)$ au voisinage de $+\infty$.
         steps:
           - math: '\dfrac{f(x)}{x} = -1+\dfrac{5}{2x} - \dfrac{1}{2x}e^{x-2}\left(e^{x-2}-4\right) \quad (x\neq0)'
-            note: "On divise f(x) par x, terme a terme."
+            note: "On divise f(x) par x, terme à terme."
           - math: 'e^{x-2}\ge8 \ \Rightarrow\ e^{x-2}-4\ge\tfrac12e^{x-2} \ \Rightarrow\ e^{x-2}\left(e^{x-2}-4\right)\ge\tfrac12e^{2x-4}'
             note: "Pour x assez grand, on minore le produit par la moitié du carré du terme exponentiel."
           - math: '\dfrac{e^{2x-4}}{x} = 2\times\dfrac{e^{X}}{X}\times\dfrac{X}{X+4} \xrightarrow[X=2x-4\to+\infty]{} +\infty \quad (\text{chapitre 5})'
@@ -1324,7 +1306,6 @@ entries:
           - math: '(C) \text{ admet une branche parabolique de direction } (Oy) \text{ au voisinage de } +\infty'
             note: "f(x)/x tend vers l'infini : branche parabolique de direction l'axe (Oy)."
       - id: q4a
-        part: "Dérivée et variations"
         stem: |-
           **(0,5 pt)** Montrer que pour tout $x$ de $\mathbb{R}$, $f'(x) = -\left(e^{x-2} - 1\right)^2$
         reasoning: |-
@@ -1341,11 +1322,11 @@ entries:
           - math: 'u = e^{x-2}, \qquad f(x) = -x + \tfrac52 - \tfrac12u^2 + 2u \quad (\text{substitution})'
             note: "On pose u égal e puissance x moins 2 : f se réécrit comme un polynôme du second degré en u."
           - math: 'f''(x) = -1 + 2u - u^2 \quad (\text{dérivation terme a terme, u est sa propre dérivée, chapitre 4})'
-            note: "On derive terme a terme ; u étant sa propre dérivée (chapitre 4), le facteur u apparaît directement."
+            note: "On dérive terme à terme ; u étant sa propre dérivée (chapitre 4), le facteur u apparaît directement."
           - math: 'f''(x) = -\left(u^2 - 2u + 1\right) = -(u-1)^2'
-            note: "On reconnait le carré parfait u au carré moins 2u plus 1."
+            note: "On reconnaît le carré parfait u au carré moins 2u plus 1."
           - math: 'f''(x) = -\left(e^{x-2}-1\right)^2 \quad (\text{retour a } u = e^{x-2})'
-            note: "On revient a la variable x en remplaçant u par e puissance x moins 2 : c'est la formule demandee."
+            note: "On revient à la variable x en remplaçant u par e puissance x moins 2 : c'est la formule demandée."
       - id: q4b
         stem: |-
           **(0,25 pt)** Dresser le tableau de variations de la fonction $f$
@@ -1355,13 +1336,12 @@ entries:
           On complète avec les limites de la question 1 et la valeur remarquable en $x=2$ : $f(2) = -2+\frac52-\frac12\times1\times(1-4) = \frac12+\frac32 = 2$.
         steps:
           - math: 'f''(x) = -\left(e^{x-2}-1\right)^2 \le 0,\ \text{nul seulement en } x=2 \quad (\text{chapitre 2})'
-            note: "f prime est l'oppose d'un carré : toujours négative ou nulle, nulle seulement en un point isole."
+            note: "f prime est l'opposé d'un carré : toujours négative ou nulle, nulle seulement en un point isolé."
           - math: 'f(2) = -2+\tfrac52-\tfrac12\times1\times(1-4) = 2'
-            note: "Valeur remarquable au point ou f prime s'annule."
+            note: "Valeur remarquable au point où f prime s'annule."
           - math: '\lim_{x\to-\infty}f(x)=+\infty,\quad \lim_{x\to+\infty}f(x)=-\infty \quad (\text{question 1})'
-            note: "On complete avec les limites déjà etablies : f décroît de plus l'infini a moins l'infini, en passant par le point (2, 2)."
+            note: "On complète avec les limites déjà établies : f décroît de plus l'infini à moins l'infini, en passant par le point (2, 2)."
       - id: q5
-        part: "Concavité et point d'inflexion"
         stem: |-
           **(0,75 pt)** Calculer $f''(x)$ pour tout $x$ de $\mathbb{R}$ puis montrer que $A(2,2)$ est un point d'inflexion de $(C)$
         reasoning: |-
@@ -1386,9 +1366,8 @@ entries:
           - math: 'e^{x-2}<1 \iff x<2 \ \Rightarrow\ f^{(2)}>0 \text{ sur } \,]-\infty,2[\, ;\quad f^{(2)}<0 \text{ sur } \,]2,+\infty[\, ;\quad f^{(2)}(2)=0'
             note: "f seconde change de signe exactement en x égal 2 : convexe avant, concave après."
           - math: 'f(2)=2 \quad (\text{question 4-b}) \ \Rightarrow\ I(2,f(2)) = A(2,2) \text{ est un point d''inflexion de } (C)'
-            note: "f(2) vaut 2 (déjà établi) : le point ou f seconde change de signe est bien A(2,2)."
+            note: "f(2) vaut 2 (déjà établi) : le point où f seconde change de signe est bien A(2,2)."
       - id: q6
-        part: "Existence et encadrement de la solution"
         stem: |-
           **(0,5 pt)** Montrer que l'équation $f(x) = 0$ admet une solution unique $\alpha$ telle que $2 + \ln 3 < \alpha < 2 + \ln 4$
         reasoning: |-
@@ -1403,17 +1382,14 @@ entries:
           - math: 'f \text{ continue et strictement décroissante sur } \mathbb{R},\ \text{de } +\infty \text{ a } -\infty \ \Rightarrow\ \exists!\,\alpha\in\mathbb{R},\ f(\alpha)=0'
             note: "f est continue, strictement décroissante, et parcourt tout R : l'équation f(x)=0 a une unique solution sur R (corollaire du théorème des valeurs intermédiaires)."
           - math: 'f(2+\ln3) = -(2+\ln3)+\tfrac52-\tfrac12\times3\times(-1) = 2-\ln3 > 0 \quad (\ln3\approx1{,}1)'
-            note: "On evalue f en 2 plus ln3, avec e puissance x moins 2 égal 3 : le résultat est positif."
+            note: "On évalue f en 2 plus ln3, avec e puissance x moins 2 égal 3 : le résultat est positif."
           - math: 'f(2+\ln4) = -(2+\ln4)+\tfrac52-\tfrac12\times4\times0 = \tfrac12-\ln4 < 0 \quad (\ln4\approx1{,}4)'
-            note: "On evalue f en 2 plus ln4, ou le second terme s'annule entièrement : le résultat est négatif."
+            note: "On évalue f en 2 plus ln4, où le second terme s'annule entièrement : le résultat est négatif."
           - math: 'f(2+\ln3)>0>f(2+\ln4) \ \Rightarrow\ \exists!\,\alpha\in\,]2+\ln3,\,2+\ln4[,\ f(\alpha)=0'
-            note: "Changement de signe entre les deux bornes, sur un intervalle ou f est continue et strictement décroissante : existence et unicité de alpha."
+            note: "Changement de signe entre les deux bornes, sur un intervalle où f est continue et strictement décroissante : existence et unicité de alpha."
       - id: q7
-        part: "Construction de la courbe"
         stem: |-
           **(1 pt)** Construire $(\Delta)$ et $(C)$ dans le repère $(O,\vec{i}\,;\vec{j})$ ci-dessous *(on prend $\ln 2 \simeq 0,7$ et $\ln 3 \simeq 1,1$)*
-
-          **Note sur le repère (fidèle au scan)** : l'énoncé renvoie à un repère « ci-dessous », mais aucun repère n'est imprimé sur le scan consulté — le cadre sous cette question est entièrement vide (ni axes, ni quadrillage, ni graduation), confirmé au zoom par une relecture indépendante du même scan. C'est une absence du document source, pas un oubli de transcription. Construis donc ton propre repère orthonormé, d'unité $2\,cm$ comme indiqué en tête de l'énoncé, à partir de tous les éléments établis aux questions précédentes.
         reasoning: |-
           On ne trace pas au hasard : on reporte les éléments déjà établis.
 
@@ -1425,7 +1401,6 @@ entries:
 
           On place ces repères, puis on relie par une courbe strictement décroissante respectant la concavité annoncée.
       - id: q8a
-        part: "Fonction réciproque"
         stem: |-
           **(0,5 pt)** Montrer que la fonction $f$ admet une fonction réciproque $f^{-1}$ définie sur $\mathbb{R}$
         reasoning: |-
@@ -1454,11 +1429,11 @@ entries:
           $$\left(f^{-1}\right)'(2-\ln3) = \frac{1}{f'(2+\ln3)} = \frac{1}{-4} = -\frac14$$
         steps:
           - math: 'f^{-1}(2-\ln3) = 2+\ln3 \quad (\text{question 6})'
-            note: "La remarque de l'énoncé reprend directement le résultat de la question 6, lu a l'envers."
+            note: "La remarque de l'énoncé reprend directement le résultat de la question 6, lu à l'envers."
           - math: 'e^{(2+\ln3)-2} = e^{\ln3} = 3 \ \Rightarrow\ f''(2+\ln3) = -(3-1)^2 = -4'
-            note: "On evalue f prime en 2 plus ln3, avec e puissance x moins 2 égal 3 a ce point."
+            note: "On évalue f prime en 2 plus ln3, avec e puissance x moins 2 égal 3 à ce point."
           - math: '\left(f^{-1}\right)''(2-\ln3) = \dfrac{1}{f''(2+\ln3)} = \dfrac{1}{-4} = -\dfrac14'
-            note: "Dérivée de la réciproque : 1 sur f prime evaluee au point correspondant."
+            note: "Dérivée de la réciproque : 1 sur f prime évaluée au point correspondant."
 
   # ── bk-2025-n-x1 — 2025 N (SM), Exercice 1 : fonction exponentielle
   # symétrique, primitive en arctan, suite point fixe et sommes de Riemann ──
@@ -1466,7 +1441,7 @@ entries:
   # questions q1-a et q1-b) : voir la NOTE ÉDITORIALE et les SCOPE NOTES
   # bk-2025-n-x1 en tête de fichier pour le détail de l'arbitrage.
   - id: bk-2025-n-x1
-    title: "Fonction exponentielle symétrique : dérivée, primitive en arctan, suite point fixe et sommes de Riemann"
+    title: "Fonction eˣ/(e²ˣ + e), intégrales et suites"
     source:
       year: 2025
       session: normale
@@ -1504,16 +1479,15 @@ entries:
         conforme question par question à la carte des composantes du
         sujet : Partie I = 5,25 + Partie II = 3,5 + Partie III = 1,25 = 10.
     intro: |-
-      **Étude d'une fonction exponentielle (examen national, session normale 2025, Sciences Mathématiques).**
+      On considère la fonction numérique $f$ définie sur $\mathbb{R}$ par : $f(x) = \dfrac{e^{x}}{e^{2x} + e}$
 
-      On considère la fonction numérique $f$ définie sur $\mathbb{R}$ par :
+      et soit $(\Gamma)$ sa courbe représentative dans un repère **orthogonal** $(O\,;\vec{i}, \vec{j})$.
 
-      $$f(x) = \dfrac{e^{x}}{e^{2x} + e}$$
-
-      et soit $(\Gamma)$ sa courbe représentative dans un repère **orthogonal** (non orthonormé) $(O\,;\vec{i}, \vec{j})$.
+      **Partie I**
+    note_maison: |-
+      La « question I.2-a) » que cite le sujet dans la Partie II est celle où l'on établit l'expression de $f'(x)$.
     questions:
       - id: qI-1a
-        part: "Partie I, 1 — Symétrie et limites"
         stem: |-
           **(0,25 pt)** Montrer que : $(\forall x \in \mathbb{R})\ ;\quad f(1-x) = f(x)$
         reasoning: |-
@@ -1561,7 +1535,7 @@ entries:
           - math: '\lim_{x\to-\infty} e^{x} = 0,\quad \lim_{x\to-\infty} e^{2x} = 0 \ \Rightarrow\ \lim_{x\to-\infty} f(x) = \dfrac{0}{e} = 0'
             note: "e puissance x et e puissance 2x tendent tous deux vers 0 en moins l'infini (chapitre 5) : le dénominateur tend vers e, non nul."
           - math: 'x\to+\infty \ \Rightarrow\ 1-x\to-\infty,\quad f(x)=f(1-x) \quad (\text{I-1a})'
-            note: "On reutilise la symétrie plutôt que refaire le calcul : quand x tend vers plus l'infini, 1-x tend vers moins l'infini."
+            note: "On réutilise la symétrie plutôt que refaire le calcul : quand x tend vers plus l'infini, 1-x tend vers moins l'infini."
           - math: '\lim_{x\to+\infty} f(x) = \lim_{u\to-\infty} f(u) = 0'
             note: "Même limite que celle déjà calculée en moins l'infini."
       - id: qI-1d
@@ -1570,7 +1544,6 @@ entries:
         reasoning: |-
           Une limite finie $\ell$ de $f$ quand $x\to\pm\infty$ se lit toujours comme une asymptote horizontale d'équation $y=\ell$. Ici $\ell=0$ des deux côtés (question précédente) : la droite $y=0$, c'est-à-dire l'axe des abscisses, est asymptote à $(\Gamma)$ à la fois en $-\infty$ et en $+\infty$. La courbe s'aplatit contre l'axe des abscisses des deux côtés sans jamais le toucher, puisque $f(x)>0$ pour tout $x$ (établi à la question suivante).
       - id: qI-2a
-        part: "Partie I, 2 — Dérivée et variations"
         stem: |-
           **(0,5 pt)** Montrer que : $(\forall x \in \mathbb{R})\ ;\quad f'(x) = f(x)\,\dfrac{1 - e^{2x-1}}{1 + e^{2x-1}}$
         reasoning: |-
@@ -1591,7 +1564,7 @@ entries:
           - math: 'f^{\prime}(x) = \dfrac{e^{x}(e^{2x}+e) - e^{x}\cdot 2e^{2x}}{(e^{2x}+e)^{2}} = \dfrac{e^{x}(e-e^{2x})}{(e^{2x}+e)^{2}}'
             note: "Règle du quotient, applicable partout car le dénominateur ne s'annule jamais."
           - math: 'e^{2x-1} = \dfrac{e^{2x}}{e} \ \Rightarrow\ \dfrac{1-e^{2x-1}}{1+e^{2x-1}} = \dfrac{e-e^{2x}}{e+e^{2x}}'
-            note: "On multiplie haut et bas par e pour faire disparaitre la fraction interne."
+            note: "On multiplie haut et bas par e pour faire disparaître la fraction interne."
           - math: 'f(x)\,\dfrac{1-e^{2x-1}}{1+e^{2x-1}} = \dfrac{e^{x}}{e^{2x}+e}\times\dfrac{e-e^{2x}}{e+e^{2x}} = \dfrac{e^{x}(e-e^{2x})}{(e^{2x}+e)^{2}} = f^{\prime}(x)'
             note: "Les deux expressions coïncident : c'est bien la même dérivée."
       - id: qI-2b
@@ -1617,11 +1590,10 @@ entries:
           - math: 'f \text{ croissante sur } \left]-\infty,\tfrac12\right],\ \text{décroissante sur } \left[\tfrac12,+\infty\right[ \ \Rightarrow\ \max_{\mathbb{R}} f = f\left(\tfrac12\right)'
             note: "Tableau de variations : maximum global atteint en x = un demi."
           - math: 'f\left(\dfrac12\right) = \dfrac{e^{1/2}}{e+e} = \dfrac{\sqrt e}{2e} = \dfrac{1}{2\sqrt e} \approx 0{,}3033'
-            note: "On evalue f en un demi et on simplifie racine de e sur e en 1 sur racine de e."
+            note: "On évalue f en un demi et on simplifie racine de e sur e en 1 sur racine de e."
           - math: '\dfrac{1}{2\sqrt e} < \dfrac12 \ \Rightarrow\ (\forall x\in\mathbb{R})\ ;\ 0<f(x)<\dfrac12'
-            note: "Le maximum global est déjà strictement inférieur a un demi : f ne l'atteint jamais."
+            note: "Le maximum global est déjà strictement inférieur à un demi : f ne l'atteint jamais."
       - id: qI-3
-        part: "Partie I, 3 — Tracé de la courbe"
         stem: |-
           **(0,5 pt)** Représenter graphiquement la courbe $(\Gamma)$.
 
@@ -1637,7 +1609,6 @@ entries:
 
           On place ces repères — le repère est ORTHOGONAL non normé, $2\,cm$ en ordonnée pour $1\,cm$ en abscisse, donc la courbe apparaît visuellement plus « haute » qu'elle ne l'est en unités réelles — puis on relie par une courbe montant jusqu'au sommet en $x=\frac12$ puis redescendant, symétrique par rapport à cet axe, s'aplatissant contre l'axe des abscisses des deux côtés.
       - id: qI-4a
-        part: "Partie I, 4 — Relation de Chasles via la symétrie"
         stem: |-
           **(0,5 pt)** Montrer que : $\displaystyle\int_0^{\frac{1}{2}} f(x)\,dx = \int_{\frac{1}{2}}^{1} f(x)\,dx$
         reasoning: |-
@@ -1654,9 +1625,9 @@ entries:
           (renommer la variable d'intégration ne change jamais la valeur de l'intégrale).
         steps:
           - math: 't=1-x,\quad dx=-dt,\qquad x=\tfrac12\to t=\tfrac12,\quad x=1\to t=0'
-            note: "Changement de variable t = 1 - x, avec les bornes transformees."
+            note: "Changement de variable t = 1 - x, avec les bornes transformées."
           - math: '\int_{1/2}^{1} f(x)\,dx = \int_0^{1/2} f(1-t)\,dt'
-            note: "L'inversion des bornes (de 1/2 a 0 puis de 0 a 1/2) compense le signe moins du dx."
+            note: "L'inversion des bornes (de 1/2 à 0 puis de 0 à 1/2) compense le signe moins du dx."
           - math: 'f(1-t)=f(t) \quad (\text{I-1a}) \ \Rightarrow\ \int_{1/2}^{1} f(x)\,dx = \int_0^{1/2} f(t)\,dt = \int_0^{1/2} f(x)\,dx'
             note: "La symétrie de la question I-1a transforme f(1-t) en f(t) : les deux intégrales coïncident."
       - id: qI-4b
@@ -1672,13 +1643,12 @@ entries:
           $$\int_0^1 f(x)\,dx = \int_0^{1/2} f(x)\,dx + \int_0^{1/2} f(x)\,dx = 2\int_0^{1/2} f(x)\,dx$$
         steps:
           - math: '\int_0^1 f(x)\,dx = \int_0^{1/2} f(x)\,dx + \int_{1/2}^1 f(x)\,dx \quad (\text{relation de Chasles})'
-            note: "On decoupe [0,1] en deux morceaux adjacents."
+            note: "On découpe [0,1] en deux morceaux adjacents."
           - math: '\int_{1/2}^1 f(x)\,dx = \int_0^{1/2} f(x)\,dx \quad (\text{question précédente})'
             note: "Les deux morceaux valent la même chose."
           - math: '\int_0^1 f(x)\,dx = 2\int_0^{1/2} f(x)\,dx'
             note: "On additionne deux quantités égales : c'est le double de l'une d'elles."
       - id: qI-5a
-        part: "Partie I, 5 — Changement de variable et primitive en arctan"
         stem: |-
           **(0,25 pt)** En effectuant le changement de variables : $t = e^{x}$, montrer que :
 
@@ -1701,7 +1671,7 @@ entries:
           - math: 'f(x) = \dfrac{e^{x}}{e^{2x}+e} = \dfrac{t}{t^{2}+e} \ \Rightarrow\ f(x)\,dx = \dfrac{t}{t^{2}+e}\times\dfrac{dt}{t} = \dfrac{dt}{t^{2}+e}'
             note: "Le facteur t se simplifie exactement entre f(x) et dx : c'est ce qui rend ce changement de variable utile."
           - math: '\int_0^{1/2} f(x)\,dx = \int_1^{\sqrt e} \dfrac{dt}{t^{2}+e}'
-            note: "On reporte les bornes transformees."
+            note: "On reporte les bornes transformées."
       - id: qI-5b
         stem: |-
           **(0,5 pt)** Montrer que : $\displaystyle\int_0^{\frac{1}{2}} f(x)\,dx = \dfrac{1}{\sqrt{e}}\left(\arctan\left(\sqrt{e}\right) - \dfrac{\pi}{4}\right)$
@@ -1735,18 +1705,18 @@ entries:
           $$\int_0^{1/2} f(x)\,dx = \dfrac{1}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac\pi4\right)$$
         steps:
           - math: '\left(\arctan x\right)^{\prime} = \dfrac{1}{1+x^{2}} \qquad (\text{fait de référence, même que le sujet 2024})'
-            note: "Primitive de référence du programme SM, reutilisee ici sans redemonstration."
+            note: "Primitive de référence du programme SM, réutilisée ici sans redémonstration."
           - math: '\dfrac{d}{dt}\left[\dfrac1{\sqrt e}\arctan\left(\dfrac{t}{\sqrt e}\right)\right] = \dfrac{1}{t^{2}+e}'
             note: "Généralisation par changement d'échelle : on vérifie la dérivée directement (règle de la fonction composée)."
           - math: '\int_1^{\sqrt e}\dfrac{dt}{t^{2}+e} = \dfrac{1}{\sqrt e}\left[\arctan\left(\dfrac{t}{\sqrt e}\right)\right]_1^{\sqrt e} = \dfrac{1}{\sqrt e}\left(\dfrac{\pi}{4}-\arctan\left(\dfrac{1}{\sqrt e}\right)\right)'
-            note: "On evalue la primitive entre 1 et racine de e, avec arctan(1) = pi/4."
+            note: "On évalue la primitive entre 1 et racine de e, avec arctan(1) = pi/4."
           - math: '\arctan\left(\dfrac1u\right) = \dfrac{\pi}{2}-\arctan(u) \quad (u>0) \ \Rightarrow\ \arctan\left(\dfrac{1}{\sqrt e}\right) = \dfrac{\pi}{2}-\arctan(\sqrt e)'
-            note: "Identité de complementarite de arctan, appliquee avec u = racine de e."
+            note: "Identité de complémentarité de arctan, appliquée avec u = racine de e."
           - math: '\int_1^{\sqrt e}\dfrac{dt}{t^{2}+e} = \dfrac{1}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac{\pi}{4}\right) \ \Rightarrow\ \int_0^{1/2} f(x)\,dx = \dfrac{1}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac{\pi}{4}\right)'
-            note: "On reporte l'identité de complementarite, puis on relie a I-5a."
+            note: "On reporte l'identité de complémentarité, puis on relie à I-5a."
       - id: qI-5c
         stem: |-
-          **(0,25 pt)** En déduire l'aire, en $cm^2$, du domaine plan délimité par $(\Gamma)$, les droites d'équations respectives : $x = 0$, $x = 1$ et $y = 0$
+          **(0,25 pt)** En déduire l'aire, en $\text{cm}^2$, du domaine plan délimité par $(\Gamma)$, les droites d'équations respectives : $x = 0$, $x = 1$ et $y = 0$
         reasoning: |-
           Le domaine est délimité par $(\Gamma)$, l'axe des abscisses et les droites $x=0$, $x=1$ : comme $f(x)>0$ sur $\mathbb{R}$ tout entier (I-2b), la courbe reste au-dessus de l'axe sur $[0,1]$, et l'aire en unités d'aire vaut simplement $\displaystyle\int_0^1 f(x)\,dx$, sans valeur absolue à poser.
 
@@ -1757,15 +1727,16 @@ entries:
           $$\text{Aire} = 2 \times \dfrac{2}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac\pi4\right) = \dfrac{4}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac\pi4\right) \ cm^2 \approx 0{,}583\ cm^2$$
         steps:
           - math: 'f>0 \text{ sur } \mathbb{R} \ \Rightarrow\ \text{Aire (u.a.)} = \int_0^1 f(x)\,dx = 2\int_0^{1/2} f(x)\,dx = \dfrac{2}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac{\pi}{4}\right)'
-            note: "f reste au-dessus de l'axe des abscisses : pas de valeur absolue. On reutilise I-4b puis I-5b."
+            note: "f reste au-dessus de l'axe des abscisses : pas de valeur absolue. On réutilise I-4b puis I-5b."
           - math: '1\,\text{u.a.} = \|\vec i\|\times\|\vec j\| = 1\,cm\times2\,cm = 2\,\text{cm}^{2} \quad (\text{repère orthogonal, pas orthonormé})'
-            note: "Le repère est orthogonal non norme : l'unité d'aire vaut 2 centimètres carrés, pas 1."
+            note: "Le repère est orthogonal non normé : l'unité d'aire vaut 2 centimètres carrés, pas 1."
           - math: '\text{Aire} = \dfrac{4}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac{\pi}{4}\right)\ \text{cm}^{2} \approx 0{,}583\ \text{cm}^{2}'
             note: "On multiplie par 2 pour convertir en centimètres carrés."
       - id: qII-1
-        part: "Partie II, 1 — Une inégalité sur la dérivée"
         stem: |-
-          **PARTIE II.** On considère la suite $(u_n)_{n \in \mathbb{N}}$ définie par : $u_0 \in\, \left]0\,;\dfrac{1}{2}\right[$ et $(\forall n \in \mathbb{N})\ ;\quad u_{n+1} = f(u_n)$
+          **Partie II**
+
+          On considère la suite $(u_n)_{n \in \mathbb{N}}$ définie par : $u_0 \in\, \left]0\,;\dfrac{1}{2}\right[$ et $(\forall n \in \mathbb{N})\ ;\quad u_{n+1} = f(u_n)$
 
           **(0,5 pt)** En utilisant le résultat de la question I.2-a), montrer que :
 
@@ -1782,13 +1753,12 @@ entries:
           - math: 'u = e^{2x-1} > 0 \quad (\forall x\in\mathbb{R})'
             note: "u est toujours strictement positif : exponentielle."
           - math: '1-u < 1+u \quad (\text{car } u>0) \ \Rightarrow\ \dfrac{1-u}{1+u} < 1'
-            note: "On compare 1-u a 1+u : la différence est 2u, positive."
+            note: "On compare 1-u à 1+u : la différence est 2u, positive."
           - math: '-(1+u) < 1-u \quad (\text{car } -1<1) \ \Rightarrow\ -1 < \dfrac{1-u}{1+u}'
             note: "L'autre sens de l'encadrement, toujours vrai."
           - math: '\left|\dfrac{1-u}{1+u}\right|\le1 \ \Rightarrow\ |f^{\prime}(x)| = f(x)\left|\dfrac{1-u}{1+u}\right| \le f(x)'
             note: "f(x) est strictement positive (I-2b) : on multiplie l'encadrement par f(x) sans changer de sens."
       - id: qII-2a
-        part: "Partie II, 2 — Point fixe de f"
         stem: |-
           **(0,5 pt)** Montrer que : $\left(\forall x \in \left[0\,;\dfrac{1}{2}\right]\right)\ ;\quad 0 \le f'(x) < \dfrac{1}{2}$
         reasoning: |-
@@ -1835,15 +1805,14 @@ entries:
           $g(0)>0>g\left(\frac12\right)$, $g$ continue et strictement décroissante entre les deux : il existe un unique $\alpha\in\left]0,\frac12\right[$ tel que $g(\alpha)=0$, c'est-à-dire $f(\alpha)=\alpha$.
         steps:
           - math: 'f(\alpha)=\alpha \iff g(\alpha)=0'
-            note: "Chercher un point fixe de f revient a chercher un zéro de g."
+            note: "Chercher un point fixe de f revient à chercher un zéro de g."
           - math: 'g(0) = f(0) = \dfrac{1}{1+e} \approx 0{,}27 > 0'
-            note: "On evalue g en 0 : f(0) moins 0, soit f(0) directement."
+            note: "On évalue g en 0 : f(0) moins 0, soit f(0) directement."
           - math: 'g\left(\dfrac12\right) = f\left(\dfrac12\right)-\dfrac12 = \dfrac{1}{2\sqrt e}-\dfrac12 \approx -0{,}20 < 0'
-            note: "On evalue g en un demi, avec le maximum de f déjà calcule en I-2b."
+            note: "On évalue g en un demi, avec le maximum de f déjà calculé en I-2b."
           - math: 'g(0)>0>g\left(\dfrac12\right),\ g \text{ continue et strictement décroissante} \ \Rightarrow\ \exists!\,\alpha\in\left]0,\tfrac12\right[,\ f(\alpha)=\alpha'
-            note: "Changement de signe sur un intervalle ou g est continue et strictement monotone : existence et unicité."
+            note: "Changement de signe sur un intervalle où g est continue et strictement monotone : existence et unicité."
       - id: qII-3a
-        part: "Partie II, 3 — La suite (u_n) : encadrement, contraction, convergence"
         stem: |-
           **(0,5 pt)** Montrer que : $(\forall n \in \mathbb{N})\ ;\quad 0 < u_n < \dfrac{1}{2}$
         reasoning: |-
@@ -1858,9 +1827,9 @@ entries:
           - math: 'u_0 \in\, \left]0,\tfrac12\right[ \quad (\text{hypothèse initiale})'
             note: "Rang 0 : c'est la définition de la suite donnée dans l'énoncé."
           - math: 'u_{n+1} = f(u_n),\qquad 0<f(x)<\dfrac12 \quad (\forall x\in\mathbb{R},\ \text{I-2b})'
-            note: "Le résultat de I-2b vaut pour tout réel x, sans condition sur x : il s'applique donc a u_n quel qu'il soit."
+            note: "Le résultat de I-2b vaut pour tout réel x, sans condition sur x : il s'applique donc à u_n quel qu'il soit."
           - math: '\Rightarrow\ 0 < u_{n+1} < \dfrac12 \ \Rightarrow\ (\forall n\in\mathbb{N})\ ;\ 0<u_n<\dfrac12'
-            note: "La propriété se transmet a tous les rangs par récurrence."
+            note: "La propriété se transmet à tous les rangs par récurrence."
       - id: qII-3b
         stem: |-
           **(0,5 pt)** Montrer que : $(\forall n \in \mathbb{N})\ ;\quad |u_{n+1} - \alpha| \le \dfrac{1}{2}|u_n - \alpha|$
@@ -1896,11 +1865,11 @@ entries:
           *(Remarque : contrairement à d'autres sujets qui portent un facteur $|u_0-\alpha|$ dans cette majoration, celui-ci n'apparaît pas ici — c'est licite précisément parce que $u_0$ et $\alpha$ vivent tous deux dans $\left]0,\frac12\right[$, ce qui fournit déjà $|u_0-\alpha|<\frac12$ au rang 0.)*
         steps:
           - math: 'u_0,\alpha \in\, \left]0,\tfrac12\right[ \ \Rightarrow\ |u_0-\alpha| < \dfrac12 = \left(\dfrac12\right)^{0+1}'
-            note: "Rang 0 : les deux valeurs sont dans un intervalle de longueur un demi, donc leur écart est inférieur a un demi."
+            note: "Rang 0 : les deux valeurs sont dans un intervalle de longueur un demi, donc leur écart est inférieur à un demi."
           - math: '|u_n-\alpha|\le\left(\dfrac12\right)^{n+1} \ \Rightarrow\ |u_{n+1}-\alpha| \le \dfrac12\left(\dfrac12\right)^{n+1} = \left(\dfrac12\right)^{n+2}'
-            note: "On applique la question précédente a l'hypothèse de récurrence."
+            note: "On applique la question précédente à l'hypothèse de récurrence."
           - math: '\Rightarrow\ (\forall n\in\mathbb{N})\ ;\ |u_n-\alpha| \le \left(\dfrac12\right)^{n+1}'
-            note: "La propriété se transmet a tous les rangs : récurrence close."
+            note: "La propriété se transmet à tous les rangs : récurrence close."
       - id: qII-3d
         stem: |-
           **(0,25 pt)** En déduire que la suite $(u_n)_{n \in \mathbb{N}}$ converge vers $\alpha$
@@ -1910,11 +1879,12 @@ entries:
           - math: '\left(\dfrac12\right)^{n+1} \xrightarrow[n\to+\infty]{} 0 \quad (\text{suite géométrique de raison } \tfrac12\in\,]0,1[)'
             note: "Raison entre 0 et 1 : la suite géométrique tend vers 0."
           - math: '0\le|u_n-\alpha|\le\left(\dfrac12\right)^{n+1} \ \Rightarrow\ |u_n-\alpha|\to0 \quad (\text{gendarmes}) \ \Rightarrow\ u_n\to\alpha'
-            note: "Théorème des gendarmes : encadre par deux suites qui tendent vers 0, u_n moins alpha tend vers 0."
+            note: "Théorème des gendarmes : encadré par deux suites qui tendent vers 0, u_n moins alpha tend vers 0."
       - id: qIII-1a
-        part: "Partie III, 1 — Réécriture de S_n et un pont vers la Partie I"
         stem: |-
-          **PARTIE III.** On considère la suite numérique $(S_n)_{n \in \mathbb{N}}$ définie par :
+          **Partie III**
+
+          On considère la suite numérique $(S_n)_{n \in \mathbb{N}}$ définie par :
 
           $$(\forall n \in \mathbb{N}^{*})\ ;\qquad S_n = \frac{1}{n(n+1)}\sum_{k=1}^{k=n} \frac{k}{e^{\frac{k}{n}} + e^{\frac{n-k}{n}}}$$
 
@@ -1939,7 +1909,7 @@ entries:
           - math: '\dfrac{n-k}{n} = 1-\dfrac kn \ \Rightarrow\ f\!\left(\dfrac kn\right) = \dfrac{1}{e^{k/n}+e^{(n-k)/n}}'
             note: "On applique la forme équivalente de f au point k sur n."
           - math: '\dfrac{k}{e^{k/n}+e^{(n-k)/n}} = k\,f\!\left(\dfrac kn\right) = n\times\dfrac kn\,f\!\left(\dfrac kn\right)'
-            note: "Le terme général de la somme est exactement k fois f(k/n), reecrit en faisant apparaître k sur n."
+            note: "Le terme général de la somme est exactement k fois f(k/n), réécrit en faisant apparaître k sur n."
           - math: 'S_n = \dfrac{1}{n(n+1)}\times n\sum_{k=1}^n \dfrac kn\,f\!\left(\dfrac kn\right) = \dfrac{1}{n+1}\sum_{k=1}^n \dfrac kn\,f\!\left(\dfrac kn\right)'
             note: "Le facteur n sort de la somme et se simplifie avec le n du dénominateur n(n+1)."
       - id: qIII-1b
@@ -1963,15 +1933,14 @@ entries:
           Et $\dfrac12\displaystyle\int_0^1 f(x)\,dx = \displaystyle\int_0^{1/2} f(x)\,dx$ est exactement le résultat de I-4b, lu à l'envers. Donc $I=\displaystyle\int_0^{1/2} f(x)\,dx$ — l'exercice se recoupe avec lui-même, comme prévu par sa construction.
         steps:
           - math: 't=1-x,\quad dx=-dt,\qquad x=0\to t=1,\quad x=1\to t=0'
-            note: "Changement de variable suggere par l'énoncé."
+            note: "Changement de variable suggéré par l'énoncé."
           - math: 'I = \int_0^1 (1-t)f(1-t)\,dt = \int_0^1 (1-t)f(t)\,dt \quad (f(1-t)=f(t),\ \text{I-1a})'
-            note: "Même symétrie qu'en I-4a et I-4b, reutilisee ici."
+            note: "Même symétrie qu'en I-4a et I-4b, réutilisée ici."
           - math: 'I = \int_0^1 f(t)\,dt - \int_0^1 t\,f(t)\,dt = \int_0^1 f(x)\,dx - I'
-            note: "On distribue le produit (1-t) f(t) : la seconde intégrale est I elle-même, renommee."
+            note: "On distribue le produit (1-t) f(t) : la seconde intégrale est I elle-même, renommée."
           - math: '2I = \int_0^1 f(x)\,dx \ \Rightarrow\ I = \dfrac12\int_0^1 f(x)\,dx = \int_0^{1/2} f(x)\,dx \quad (\text{I-4b})'
-            note: "Équation en I : on la résout, puis on relie a I-4b pour retomber sur l'intégrale déjà connue."
+            note: "Équation en I : on la résout, puis on relie à I-4b pour retomber sur l'intégrale déjà connue."
       - id: qIII-2
-        part: "Partie III, 2 — Convergence de S_n par somme de Riemann"
         stem: |-
           **(0,5 pt)** Montrer que la suite $(S_n)_{n \in \mathbb{N}}$ est convergente et déterminer sa limite.
         reasoning: |-
@@ -2004,11 +1973,11 @@ entries:
           - math: '\dfrac{n}{n+1}\to1 \ \Rightarrow\ S_n \xrightarrow[n\to+\infty]{} \int_0^1 x\,f(x)\,dx'
             note: "Produit de deux suites convergentes : la limite est le produit des limites."
           - math: '\int_0^1 x\,f(x)\,dx = \int_0^{1/2} f(x)\,dx \quad (\text{III-1b}) = \dfrac{1}{\sqrt e}\left(\arctan(\sqrt e)-\dfrac{\pi}{4}\right) \quad (\text{I-5b})'
-            note: "On relie a III-1b puis a I-5b : l'exercice boucle sur lui-même."
+            note: "On relie à III-1b puis à I-5b : l'exercice boucle sur lui-même."
 
   # ── bk-2017-n-x4 — 2017 N, Exercice 4 (SM) : e^(-1/x), primitive fermee, TAF, suite implicite (a_n) ──
   - id: bk-2017-n-x4
-    title: "Étude d'une fonction exponentielle en 1/x, primitive associée et suite implicite : encadrements et limites"
+    title: "Fonction (1 + 1/x) e^(−1/x), intégrale et suites"
     source:
       year: 2017
       session: normale
@@ -2035,16 +2004,19 @@ entries:
         docs/sujets/maths/fonction-exponentielle.md ne recense pas encore
         2017.
     intro: |-
-      **Étude de fonction (examen national, session normale 2017, Sciences Mathématiques).**
-
-      On considère la fonction numérique $f$ définie sur $[0, +\infty[$ par :
+      **Partie 1 :** On considère la fonction numérique $f$ définie sur $[0, +\infty[$ par :
 
       $$f(0) = 0 \qquad \text{et} \qquad \left(\forall x \in\, ]0, +\infty[\right)\quad f(x) = \left(1 + \frac{1}{x}\right)e^{-\frac{1}{x}}$$
 
       Soit $(C)$ la courbe représentative de $f$ dans un repère orthonormé $(O, \vec{i}, \vec{j})$ *(on prend $\|\vec{i}\| = \|\vec{j}\| = 2\,cm$)*.
+    note_maison: |-
+      Dans « $f(1)\,;\ 0{,}7$ et $4e^{-3}\,;\ 0{,}2$ », le point-virgule est une coquille du sujet : lis « $f(1) \simeq 0{,}7$ » et « $4e^{-3} \simeq 0{,}2$ ».
+
+      Dans la partie 2, l'ensemble écrit ici $\mathbb{N}^{*}$ s'imprime mal sur le sujet. C'est bien lui que le sens impose : $\dfrac1n$ n'est pas défini pour $n=0$.
+
+      Les « questions 1-c) et 2-b) » de la partie 3 sont l'égalité $-\dfrac{1}{a_n} + \ln\left(1 + \dfrac{1}{a_n}\right) = -\dfrac{1}{n}$ et l'encadrement de $-x+\ln(1+x)$.
     questions:
       - id: q1-1a
-        part: "Partie 1, 1 — Continuité et dérivabilité à droite en 0"
         stem: |-
           **(0,25 pt)** Montrer que la fonction $f$ est continue à droite en $0$.
         reasoning: |-
@@ -2061,9 +2033,9 @@ entries:
           $f$ est donc continue à droite en $0$.
         steps:
           - math: 'f(x) = (1+u)e^{-u} = u\,e^{-u} + e^{-u} \quad (u = \tfrac1x \to +\infty \text{ quand } x\to0^+)'
-            note: "On pose u = 1 sur x pour se ramener a une limite en plus l'infini."
+            note: "On pose u = 1 sur x pour se ramener à une limite en plus l'infini."
           - math: '\lim_{u\to+\infty} u\,e^{-u} = 0 \quad (\text{inverse de } e^u/u\to+\infty,\ \text{chapitre 5})'
-            note: "Croissance comparee du chapitre 5 : u fois e puissance moins u tend vers 0."
+            note: "Croissance comparée du chapitre 5 : u fois e puissance moins u tend vers 0."
           - math: '\lim_{u\to+\infty} e^{-u} = 0 \quad (\text{chapitre 5})'
             note: "e puissance moins u tend vers 0 quand u tend vers plus l'infini."
           - math: '\lim_{x\to0^+} f(x) = 0+0 = 0 = f(0) \ \Rightarrow\ f \text{ continue à droite en } 0'
@@ -2083,13 +2055,13 @@ entries:
           La limite existe et est finie : $f$ est dérivable à droite en $0$, avec $f'_d(0)=0$.
         steps:
           - math: '\frac{f(x)}{x} = \frac{e^{-1/x}}{x} + \frac{e^{-1/x}}{x^2} = u\,e^{-u} + u^2e^{-u} \quad (u=\tfrac1x)'
-            note: "On developpe le taux d'accroissement en fonction de u = 1 sur x."
+            note: "On développe le taux d'accroissement en fonction de u = 1 sur x."
           - math: 'u^2e^{-u} = \left(u\,e^{-u/2}\right)^2,\qquad u\,e^{-u/2} = \frac{2t}{e^{t}} \ (t=\tfrac u2\to+\infty) \to 0 \quad (\text{chapitre 5})'
             note: "On écrit u carré e puissance moins u comme un carré pour réutiliser la même croissance comparée."
           - math: '\Rightarrow\ u^2e^{-u} \to 0^2 = 0'
             note: "Le carré d'une quantité qui tend vers 0 tend vers 0."
           - math: '\lim_{x\to0^+} \frac{f(x)}{x} = 0+0=0 \ \Rightarrow\ f \text{ dérivable à droite en } 0,\ f''_d(0)=0'
-            note: "Limite finie du taux d'accroissement : f est dérivable à droite en 0, de nombre derive 0."
+            note: "Limite finie du taux d'accroissement : f est dérivable à droite en 0, de nombre dérivé 0."
       - id: q1-1c
         stem: |-
           **(0,5 pt)** Montrer que la fonction $f$ est dérivable sur $]0, +\infty[$ puis calculer $f'(x)$ pour tout $x$ dans l'intervalle $]0, +\infty[$.
@@ -2107,13 +2079,12 @@ entries:
           - math: 'u(x)=1+\dfrac1x,\ u''(x)=-\dfrac1{x^2}\qquad v(x)=e^{-1/x},\ v''(x)=\dfrac1{x^2}e^{-1/x}'
             note: "Dérivées des deux facteurs : u par quotient, v par composition avec e puissance (chapitre 4)."
           - math: 'f''(x) = u''(x)v(x)+u(x)v''(x) = -\dfrac1{x^2}e^{-1/x} + \left(1+\dfrac1x\right)\dfrac1{x^2}e^{-1/x}'
-            note: "Règle du produit appliquee aux deux facteurs u et v."
+            note: "Règle du produit appliquée aux deux facteurs u et v."
           - math: 'f''(x) = \dfrac{e^{-1/x}}{x^2}\left[-1+1+\dfrac1x\right] = \dfrac{e^{-1/x}}{x^2}\times\dfrac1x'
-            note: "On factorise par e puissance moins 1 sur x sur x carré ; le crochet se simplifie a 1 sur x."
+            note: "On factorise par e puissance moins 1 sur x sur x carré ; le crochet se simplifie à 1 sur x."
           - math: 'f''(x) = \dfrac{e^{-1/x}}{x^3}'
             note: "Expression finale de la dérivée sur ]0, plus l'infini[."
       - id: q1-2a
-        part: "Partie 1, 2 — Limite en +infini et tableau de variation"
         stem: |-
           **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ puis interpréter graphiquement le résultat obtenu.
         reasoning: |-
@@ -2123,10 +2094,10 @@ entries:
 
           Graphiquement, ça veut dire que la courbe $(C)$ se rapproche indéfiniment de la droite horizontale $y=1$ sans jamais l'atteindre : $(C)$ admet la droite d'équation $y=1$ comme **asymptote horizontale** en $+\infty$.
         steps:
-          - math: '\dfrac1x\to0 \ \Rightarrow\ 1+\dfrac1x\to1 \quad \text{et} \quad e^{-1/x}\to e^0=1 \quad (\text{continuite de } \exp)'
+          - math: '\dfrac1x\to0 \ \Rightarrow\ 1+\dfrac1x\to1 \quad \text{et} \quad e^{-1/x}\to e^0=1 \quad (\text{continuité de } \exp)'
             note: "Les deux facteurs de f tendent chacun vers une limite finie quand x tend vers plus l'infini."
           - math: '\lim_{x\to+\infty} f(x) = 1\times1 = 1 \quad (\text{produit de limites finies})'
-            note: "Produit de deux limites finies : pas d'indetermination."
+            note: "Produit de deux limites finies : pas d'indétermination."
           - math: '\Rightarrow\ (C) \text{ admet l''asymptote horizontale } y=1 \text{ en } +\infty'
             note: "Interprétation graphique : la courbe se rapproche de la droite y = 1."
       - id: q1-2b
@@ -2140,9 +2111,8 @@ entries:
           - math: 'f''(x) = \dfrac{e^{-1/x}}{x^3} > 0 \quad (\forall x>0) \quad (e^{-1/x}>0 \text{ toujours},\ x^3>0)'
             note: "f prime est strictement positive sur tout l'intervalle ]0, plus l'infini[."
           - math: '\Rightarrow\ f \text{ strictement croissante sur } [0,+\infty[ \, ;\quad f(0)=0,\ \lim_{x\to+\infty}f(x)=1'
-            note: "f croit strictement de 0 a 1 (limite non atteinte), tableau en une seule ligne."
+            note: "f croît strictement de 0 à 1 (limite non atteinte), tableau en une seule ligne."
       - id: q1-3a
-        part: "Partie 1, 3 — Point d'inflexion et tracé"
         stem: |-
           **(0,75 pt)** Montrer que la courbe $(C)$ admet un point d'inflexion $I$ dont on déterminera les coordonnées.
         reasoning: |-
@@ -2159,18 +2129,16 @@ entries:
           $$I\left(\frac13,\ 4e^{-3}\right)$$
         steps:
           - math: 'f^{(2)}(x) = \dfrac1{x^2}e^{-1/x}\times x^{-3} + e^{-1/x}\times(-3x^{-4}) = e^{-1/x}\left[x^{-5}-3x^{-4}\right]'
-            note: "On derive f prime comme un produit ; f seconde notée f exposant 2 pour éviter d'empiler les apostrophes."
+            note: "On dérive f prime comme un produit ; f seconde notée f exposant 2 pour éviter d'empiler les apostrophes."
           - math: 'f^{(2)}(x) = \dfrac{e^{-1/x}(1-3x)}{x^5}'
-            note: "Forme factorisee de f seconde."
+            note: "Forme factorisée de f seconde."
           - math: 'e^{-1/x}>0,\ x^5>0 \ \Rightarrow\ \text{signe de } f^{(2)}(x) = \text{signe de } (1-3x),\ \text{nul en } x=\tfrac13'
             note: "Le signe de f seconde suit exactement le signe de 1 moins 3x, qui change en x = 1/3."
           - math: 'f\!\left(\tfrac13\right) = (1+3)e^{-3} = 4e^{-3} \ \Rightarrow\ I\left(\tfrac13,\,4e^{-3}\right)'
-            note: "Coordonnées du point d'inflexion, obtenues en evaluant f en 1/3."
+            note: "Coordonnées du point d'inflexion, obtenues en évaluant f en 1/3."
       - id: q1-3b
         stem: |-
           **(0,5 pt)** Tracer la courbe $(C)$. *(On prend : $f(1)\,;\ 0{,}7$ et $4e^{-3}\,;\ 0{,}2$)*
-
-          **Note sur ce signe (fidèle au scan)** : le sujet officiel imprime un point-virgule (« ; ») entre chaque valeur exacte et son approximation, là où le sens attend $\simeq$ — $f(1)=2e^{-1}\approx0{,}7358$ et $4e^{-3}\approx0{,}1991$ sont bien deux valeurs approchées, pas deux énumérations. Conservé tel quel ci-dessus : c'est une incohérence du document source (police authentique, encodage WinAnsi, aucune substitution de glyphe), pas un artefact de transcription.
         reasoning: |-
           On ne trace pas au hasard : on reporte tout ce qui a déjà été établi.
 
@@ -2182,9 +2150,8 @@ entries:
 
           On place ces repères — l'origine, $I\left(\frac13,0{,}2\right)$, le point $\left(1,0{,}7\right)$, et l'asymptote $y=1$ — puis on relie par une courbe strictement croissante, convexe sur $\left[0,\frac13\right]$, concave sur $\left[\frac13,+\infty\right[$, s'aplatissant contre $y=1$.
       - id: q2-1
-        part: "Partie 2, 1 — Continuité de F"
         stem: |-
-          **Partie 2.** On considère la fonction numérique $F$ définie sur $[0, +\infty[$ par :
+          **Partie 2 :** On considère la fonction numérique $F$ définie sur $[0, +\infty[$ par :
 
           $$F(x) = \int_x^{1} f(t)\,dt$$
 
@@ -2205,7 +2172,6 @@ entries:
           - math: '\Rightarrow\ F \text{ continue sur } [0,+\infty[ \quad (\text{différence d''une constante et d''une fonction continue})'
             note: "G est continue (car dérivable), donc F, différence avec une constante, l'est aussi."
       - id: q2-2a
-        part: "Partie 2, 2 — Intégration par parties et primitive de f"
         stem: |-
           **(0,5 pt)** En utilisant la méthode d'intégration par parties, montrer que :
 
@@ -2224,11 +2190,11 @@ entries:
           $$\int_x^1 e^{-1/t}\,dt = e^{-1} - x\,e^{-1/x} - \int_x^1 \frac1t\,e^{-1/t}\,dt$$
         steps:
           - math: 'u(t)=e^{-1/t},\ u''(t)=\dfrac1{t^2}e^{-1/t} \qquad v''(t)=1,\ v(t)=t'
-            note: "Choix de l'IPP : u derive vers une forme plus simple, v prime se primitive immédiatement."
+            note: "Choix de l'IPP : u dérive vers une forme plus simple, v prime se primitive immédiatement."
           - math: '\int_x^1 e^{-1/t}\,dt = \big[t\,e^{-1/t}\big]_x^1 - \int_x^1 t\times\dfrac1{t^2}e^{-1/t}\,dt'
-            note: "Formule de l'intégration par parties appliquee aux bornes x et 1."
+            note: "Formule de l'intégration par parties appliquée aux bornes x et 1."
           - math: '\big[t\,e^{-1/t}\big]_x^1 = e^{-1} - x\,e^{-1/x}'
-            note: "Evaluation du terme de bord entre x et 1."
+            note: "Évaluation du terme de bord entre x et 1."
           - math: '\Rightarrow\ \int_x^1 e^{-1/t}\,dt = e^{-1} - x\,e^{-1/x} - \int_x^1 \dfrac1t\,e^{-1/t}\,dt'
             note: "Le facteur t se simplifie avec le t carré du dénominateur : 1 sur t reste dans l'intégrale restante."
       - id: q2-2b
@@ -2270,11 +2236,10 @@ entries:
           - math: 'F \text{ continue en } 0 \ \Rightarrow\ F(0) = \lim_{x\to0^+}\left(e^{-1}-xe^{-1/x}\right)'
             note: "F est continue en 0 (question 1) : on prolonge la formule par une limite."
           - math: 'x\,e^{-1/x} = \dfrac{e^{-u}}{u} \ (u=\tfrac1x\to+\infty) \ \to\ 0 \quad (\text{numérateur vers } 0,\ \text{dénominateur vers } +\infty)'
-            note: "Pas d'indetermination : numérateur qui tend vers 0 sur dénominateur qui tend vers l'infini."
+            note: "Pas d'indétermination : numérateur qui tend vers 0 sur dénominateur qui tend vers l'infini."
           - math: '\Rightarrow\ \int_0^1 f(t)\,dt = e^{-1}-0 = e^{-1}'
             note: "On conclut en substituant la limite trouvée."
       - id: q2-3
-        part: "Partie 2, 3 — Aire du domaine (en cm carré)"
         stem: |-
           **(0,5 pt)** Calculer en $cm^2$, l'aire du domaine plan limité par la courbe $(C)$ et les droites d'équations : $x = 0$, $x = 2$ et $y = 0$.
         reasoning: |-
@@ -2295,15 +2260,14 @@ entries:
           - math: 'f\ge0 \text{ sur } [0,+\infty[ \ \Rightarrow\ \text{aire} = \int_0^2 f(x)\,dx \quad (\text{u.a.})'
             note: "f positive ou nulle partout : l'intégrale est directement l'aire, sans découpage de signe."
           - math: '\int_0^2 f = \int_0^1 f + \int_1^2 f = e^{-1} + \int_1^2 f \quad (\text{Chasles},\ \int_0^1 f = e^{-1}\ \text{question 2-c})'
-            note: "On decoupe par Chasles pour réutiliser le résultat déjà établi sur [0,1]."
+            note: "On découpe par Chasles pour réutiliser le résultat déjà établi sur [0,1]."
           - math: '\int_1^2 f(t)\,dt = -F(2) = -\left(e^{-1}-2e^{-1/2}\right) = 2e^{-1/2}-e^{-1} \quad (F(x)=e^{-1}-xe^{-1/x},\ \text{question 2-b})'
-            note: "On evalue F en 2 grâce a la formule fermée de la question 2-b."
+            note: "On évalue F en 2 grâce à la formule fermée de la question 2-b."
           - math: '\int_0^2 f(x)\,dx = e^{-1}+2e^{-1/2}-e^{-1} = 2e^{-1/2} = \dfrac{2}{\sqrt e} \ \text{u.a.}'
             note: "Le terme en e puissance moins 1 s'annule : il reste 2 sur racine de e."
           - math: '1\ \text{u.a.} = 2\,cm\times2\,cm = 4\,cm^2 \ \Rightarrow\ \text{aire} = \dfrac{2}{\sqrt e}\times4 = \dfrac{8}{\sqrt e}\ cm^2 \approx 4{,}85\ cm^2'
             note: "Conversion : repère orthonormé d'unité 2 cm, donc 1 u.a. vaut 4 cm carrés."
       - id: q2-4a
-        part: "Partie 2, 4 — La suite (u_n) : accroissements finis et encadrement"
         stem: |-
           On considère la suite numérique $(u_n)_{n \ge 0}$ définie par : $u_n = F(n) - F(n+2)$
 
@@ -2324,14 +2288,12 @@ entries:
           - math: 'F''(x) = -f(x) \quad (\text{car } F(x)=G(1)-G(x),\ G \text{ primitive de } f,\ \text{question 1})'
             note: "F est dérivable sur [0, plus l'infini[, de dérivée moins f."
           - math: '\exists\,v_n\in\,]n,n+2[,\quad F(n+2)-F(n) = F''(v_n)\times2 = -2f(v_n) \quad (\text{TAF applique a } F \text{ sur } [n,n+2])'
-            note: "Théorème des accroissements finis applique a F entre n et n+2."
+            note: "Théorème des accroissements finis appliqué à F entre n et n+2."
           - math: 'u_n = F(n)-F(n+2) = -\big(F(n+2)-F(n)\big) = 2f(v_n) = 2\left(1+\dfrac1{v_n}\right)e^{-1/v_n}'
-            note: "u_n est l'oppose de l'accroissement de F : on obtient exactement la formule demandee."
+            note: "u_n est l'opposé de l'accroissement de F : on obtient exactement la formule demandée."
       - id: q2-4b
         stem: |-
           **(0,25 pt)** Montrer que : $\left(\forall n \in \mathbb{N}^{*}\right)\quad 2\left(1+\frac{1}{n}\right)e^{-\frac{1}{n}} \le u_n \le 2\left(1+\frac{1}{n+2}\right)e^{-\frac{1}{n+2}}$
-
-          **Note sur ce symbole (fidèle au scan)** : le quantificateur écrit ici, $\mathbb{N}^{*}$, est celui qu'impose le sens — le membre de gauche, $2\left(1+\frac1n\right)e^{-1/n}$, n'est même pas défini en $n=0$ (division par $n$), donc l'énoncé ne peut viser que $n\ge1$. Sur le document source, ce symbole est **physiquement absent** : à sa place se trouve une image blanche de 2×2 pixels, étirée, sans aucun glyphe dessous (contrairement aux autres symboles cassés de cette partie, qui sont des substitutions de police décodables). $\mathbb{N}^{*}$ n'est donc pas une lecture mais une adjudication par le contexte, déjà signalée comme telle dans le fichier de vérification amont : le trou est comblé ici pour l'élève, jamais silencieusement.
         reasoning: |-
           $v_n\in\,]n,n+2[$ (question précédente), et $f$ est strictement croissante sur $[0,+\infty[$ tout entier (Partie 1, question 2-b) : la monotonie stricte de $f$ transforme l'encadrement de $v_n$ en encadrement de $f(v_n)$ —
 
@@ -2346,11 +2308,11 @@ entries:
           $$2\left(1+\frac1n\right)e^{-1/n} \le u_n \le 2\left(1+\frac1{n+2}\right)e^{-1/(n+2)}$$
         steps:
           - math: 'n<v_n<n+2 \ \Rightarrow\ f(n)<f(v_n)<f(n+2) \quad (f \text{ strictement croissante sur } [0,+\infty[)'
-            note: "La monotonie stricte de f transporte l'encadrement de v_n a f(v_n)."
+            note: "La monotonie stricte de f transporte l'encadrement de v_n à f(v_n)."
           - math: 'u_n = 2f(v_n) \ \Rightarrow\ 2f(n) < u_n < 2f(n+2)'
-            note: "On multiplie l'encadrement par 2, qui est positif : le sens des inégalités est conserve."
+            note: "On multiplie l'encadrement par 2, qui est positif : le sens des inégalités est conservé."
           - math: '\Rightarrow\ 2\left(1+\dfrac1n\right)e^{-1/n} \le u_n \le 2\left(1+\dfrac1{n+2}\right)e^{-1/(n+2)}'
-            note: "On explicite f(n) et f(n+2) : c'est exactement l'encadrement demande."
+            note: "On explicite f(n) et f(n+2) : c'est exactement l'encadrement demandé."
       - id: q2-4c
         stem: |-
           **(0,25 pt)** En déduire $\displaystyle\lim_{n \to +\infty} u_n$
@@ -2368,9 +2330,8 @@ entries:
           - math: '2\left(1+\dfrac1n\right)e^{-1/n} \le u_n \le 2\left(1+\dfrac1{n+2}\right)e^{-1/(n+2)} \ \Rightarrow\ \lim_{n\to+\infty} u_n = 2 \quad (\text{gendarmes})'
             note: "Théorème des gendarmes : les deux bornes convergent vers 2, donc u_n aussi."
       - id: q3-1a
-        part: "Partie 3, 1 — Existence, unicité de a_n et une identité logarithmique"
         stem: |-
-          **Partie 3.**
+          **Partie 3 :**
 
           **(0,5 pt)** Montrer que pour tout entier naturel non nul $n$, il existe un nombre réel strictement positif unique $a_n$ tel que : $f(a_n) = e^{-\frac{1}{n}}$
         reasoning: |-
@@ -2401,7 +2362,7 @@ entries:
           La suite $(a_n)_{n\ge1}$ est donc strictement croissante, en particulier croissante.
         steps:
           - math: 'n\ge1 \ \Rightarrow\ -\dfrac1{n+1}>-\dfrac1n \ \Rightarrow\ e^{-1/(n+1)}>e^{-1/n} \quad (\exp \text{ strictement croissante})'
-            note: "L'exposant croit strictement avec n ; exp conserve l'ordre."
+            note: "L'exposant croît strictement avec n ; exp conserve l'ordre."
           - math: 'f(a_{n+1}) = e^{-1/(n+1)} > e^{-1/n} = f(a_n)'
             note: "Traduction directe via la définition de a_n et a_(n+1)."
           - math: 'f \text{ strictement croissante} \ \Rightarrow\ a_{n+1} > a_n'
@@ -2427,15 +2388,14 @@ entries:
           $$-\frac1{a_n} + \ln\left(1+\frac1{a_n}\right) = -\frac1n$$
         steps:
           - math: '\left(1+\dfrac1{a_n}\right)e^{-1/a_n} = e^{-1/n} \quad (\text{définition de } a_n,\ \text{les deux membres} > 0)'
-            note: "Définition de a_n, reecrite ; les deux membres sont strictement positifs."
+            note: "Définition de a_n, réécrite ; les deux membres sont strictement positifs."
           - math: '\ln\left[\left(1+\dfrac1{a_n}\right)e^{-1/a_n}\right] = \ln\left(e^{-1/n}\right)'
             note: "On applique ln aux deux membres, valide car tous deux positifs."
           - math: '\ln\left(1+\dfrac1{a_n}\right) + \ln\left(e^{-1/a_n}\right) = \ln\left(e^{-1/n}\right) \quad (\ln(uv)=\ln u+\ln v)'
             note: "Le logarithme du produit se sépare en somme de logarithmes."
           - math: '\ln(e^{k})=k \ \Rightarrow\ \ln\left(1+\dfrac1{a_n}\right) - \dfrac1{a_n} = -\dfrac1n \ \Rightarrow\ -\dfrac1{a_n}+\ln\left(1+\dfrac1{a_n}\right) = -\dfrac1n'
-            note: "ln(e puissance k) vaut k des deux cotes ; on reordonne pour retomber sur l'identité demandee."
+            note: "ln(e puissance k) vaut k des deux côtés ; on reordonne pour retomber sur l'identité demandée."
       - id: q3-2a
-        part: "Partie 3, 2 — Un encadrement classique de ln(1+x)"
         stem: |-
           **(0,25 pt)** Montrer que : $\left(\forall t \in [0, +\infty[\right)\quad 1 - t \le \dfrac{1}{1+t} \le 1 - t + t^2$
         reasoning: |-
@@ -2448,11 +2408,11 @@ entries:
           Les deux bornes tiennent pour tout $t\ge0$.
         steps:
           - math: '1-t\le\dfrac1{1+t} \iff (1-t)(1+t)\le1 \iff 1-t^2\le1 \iff t^2\ge0 \quad (\text{toujours vrai})'
-            note: "Borne de gauche : on multiplie par 1+t, positif, puis on developpe."
+            note: "Borne de gauche : on multiplie par 1+t, positif, puis on développe."
           - math: '\dfrac1{1+t}\le1-t+t^2 \iff 1\le(1-t+t^2)(1+t) = 1+t^3'
             note: "Borne de droite : même technique, le développement se simplifie en 1 plus t cube."
           - math: '1\le1+t^3 \iff t^3\ge0 \quad (\text{vrai car } t\ge0)'
-            note: "t au cube est positif ou nul des que t l'est : l'inégalité tient."
+            note: "t au cube est positif ou nul dès que t l'est : l'inégalité tient."
       - id: q3-2b
         stem: |-
           **(0,5 pt)** Montrer que : $\left(\forall x \in [0, +\infty[\right)\quad -\dfrac{x^2}{2} \le -x + \ln(1+x) \le -\dfrac{x^2}{2} + \dfrac{x^3}{3}$
@@ -2474,7 +2434,7 @@ entries:
           $$-\frac{x^2}2 \ \le\ -x+\ln(1+x) \ \le\ -\frac{x^2}2+\frac{x^3}3$$
         steps:
           - math: '\int_0^x(1-t)\,dt \le \int_0^x\dfrac1{1+t}\,dt \le \int_0^x(1-t+t^2)\,dt \quad (\text{comparaison, intégration de la question précédente sur } [0,x])'
-            note: "On integre l'encadrement de la question précédente sur [0, x]."
+            note: "On intègre l'encadrement de la question précédente sur [0, x]."
           - math: '\int_0^x(1-t)\,dt = x-\dfrac{x^2}2 \, ;\qquad \int_0^x\dfrac1{1+t}\,dt = \ln(1+x) \quad (\text{primitive } u''/u)'
             note: "Primitive du polynôme à gauche ; primitive de 1 sur (1+t) au milieu, qui vaut ln(1+t)."
           - math: '\int_0^x(1-t+t^2)\,dt = x-\dfrac{x^2}2+\dfrac{x^3}3'
@@ -2482,9 +2442,8 @@ entries:
           - math: 'x-\dfrac{x^2}2 \le \ln(1+x) \le x-\dfrac{x^2}2+\dfrac{x^3}3'
             note: "On rassemble les trois calculs dans l'encadrement."
           - math: '\Rightarrow\ -\dfrac{x^2}2 \le -x+\ln(1+x) \le -\dfrac{x^2}2+\dfrac{x^3}3 \quad (\text{on soustrait } x \text{ aux trois membres})'
-            note: "On soustrait x partout, ce qui conserve l'ordre : c'est exactement l'encadrement demande."
+            note: "On soustrait x partout, ce qui conserve l'ordre : c'est exactement l'encadrement demandé."
       - id: q3-3a
-        part: "Partie 3, 3 — Minoration de a_n et les deux limites finales"
         stem: |-
           Soit $n$ un entier naturel supérieur ou égal à $4$.
 
@@ -2501,13 +2460,13 @@ entries:
           Comme $(a_n)$ est croissante (question 1-b) et $n\ge4$ : $a_n\ge a_4\ge1$ pour tout $n\ge4$.
         steps:
           - math: 'f(1) = (1+1)e^{-1} = 2e^{-1} = \dfrac2e'
-            note: "On evalue f en 1."
+            note: "On évalue f en 1."
           - math: 'e^{-1/4}\ge\dfrac2e \iff e^{-1/4}\times e\ge2 \iff e^{3/4}\ge2 \quad (\text{admis})'
             note: "On combine les exposants : e puissance moins un quart fois e vaut e puissance trois quarts."
           - math: '\Rightarrow\ f(a_4)=e^{-1/4}\ge f(1) \ \Rightarrow\ a_4\ge1 \quad (f \text{ strictement croissante})'
             note: "f strictement croissante : une image plus grande donne un argument plus grand."
           - math: '(a_n) \text{ croissante},\ n\ge4 \ \Rightarrow\ a_n\ge a_4\ge1'
-            note: "La croissance de la suite (question 1-b) propage la minoration a tous les rangs n supérieurs ou égaux a 4."
+            note: "La croissance de la suite (question 1-b) propage la minoration à tous les rangs n supérieurs ou égaux à 4."
       - id: q3-3b
         stem: |-
           **(0,5 pt)** Montrer que : $1 - \dfrac{2}{3a_n} \le \dfrac{2a_n^2}{n} \le 1$
@@ -2533,11 +2492,11 @@ entries:
           - math: 'a_n\ge1>0 \ \Rightarrow\ x=\dfrac1{a_n}\in\,]0,1] \ \Rightarrow\ -\dfrac1{2a_n^2} \le -\dfrac1{a_n}+\ln\left(1+\dfrac1{a_n}\right) \le -\dfrac1{2a_n^2}+\dfrac1{3a_n^3} \quad (\text{question 2-b})'
             note: "On applique l'encadrement de la question 2-b avec x = 1 sur a_n."
           - math: '-\dfrac1{a_n}+\ln\left(1+\dfrac1{a_n}\right) = -\dfrac1n \quad (\text{question 1-c}) \ \Rightarrow\ -\dfrac1{2a_n^2} \le -\dfrac1n \le -\dfrac1{2a_n^2}+\dfrac1{3a_n^3}'
-            note: "Le terme du milieu se remplace par moins 1 sur n grâce a l'identité de la question 1-c."
+            note: "Le terme du milieu se remplace par moins 1 sur n grâce à l'identité de la question 1-c."
           - math: '\times(-2a_n^2) \ (\text{négatif, les inégalités se retournent}) \ \Rightarrow\ 1 \ge \dfrac{2a_n^2}n \ge 1-\dfrac2{3a_n}'
             note: "On multiplie par moins 2 a_n carré, un nombre négatif : les deux inégalités changent de sens."
           - math: '\Rightarrow\ 1-\dfrac2{3a_n} \le \dfrac{2a_n^2}n \le 1'
-            note: "Même encadrement, réécrit dans l'ordre croissant : c'est exactement le résultat demande."
+            note: "Même encadrement, réécrit dans l'ordre croissant : c'est exactement le résultat demandé."
       - id: q3-3c
         stem: |-
           **(0,5 pt)** Montrer que : $\sqrt{\dfrac{n}{6}} \le a_n$ *(On pourra utiliser les questions 3-a) et 3-b))*, en déduire $\displaystyle\lim_{n \to +\infty} a_n$
@@ -2555,7 +2514,7 @@ entries:
           $$\lim_{n\to+\infty} a_n = +\infty$$
         steps:
           - math: 'a_n\ge1 \ \Rightarrow\ \dfrac1{a_n}\le1 \ \Rightarrow\ \dfrac2{3a_n}\le\dfrac23 \ \Rightarrow\ 1-\dfrac2{3a_n}\ge\dfrac13'
-            note: "On minore le membre de gauche de l'encadrement précédent, grâce a a_n supérieur ou égal a 1."
+            note: "On minore le membre de gauche de l'encadrement précédent, grâce à a_n supérieur ou égal à 1."
           - math: '\dfrac{2a_n^2}n \ge 1-\dfrac2{3a_n} \ge \dfrac13 \ \Rightarrow\ a_n^2\ge\dfrac n6 \ \Rightarrow\ a_n\ge\sqrt{\dfrac n6} \quad (a_n>0)'
             note: "On combine avec la question 3-b, puis on isole a_n par racine carrée."
           - math: '\sqrt{\dfrac n6}\xrightarrow[n\to+\infty]{}+\infty \ \Rightarrow\ \lim_{n\to+\infty} a_n = +\infty \quad (\text{théorème de comparaison})'
@@ -2577,9 +2536,9 @@ entries:
           $$\lim_{n\to+\infty} a_n\sqrt{\frac2n} = 1$$
         steps:
           - math: '\left(a_n\sqrt{\dfrac2n}\right)^2 = a_n^2\times\dfrac2n = \dfrac{2a_n^2}n'
-            note: "Le carré de la quantité cherchée est exactement celle déjà encadrée a la question 3-b."
+            note: "Le carré de la quantité cherchée est exactement celle déjà encadrée à la question 3-b."
           - math: '1-\dfrac2{3a_n} \le \left(a_n\sqrt{\dfrac2n}\right)^2 \le 1 \, ;\quad a_n\to+\infty \ \Rightarrow\ \dfrac2{3a_n}\to0'
-            note: "On reutilise l'encadrement de la question 3-b ; a_n diverge, donc le terme en 1 sur a_n tend vers 0."
+            note: "On réutilise l'encadrement de la question 3-b ; a_n diverge, donc le terme en 1 sur a_n tend vers 0."
           - math: '\Rightarrow\ \left(a_n\sqrt{\dfrac2n}\right)^2 \xrightarrow[n\to+\infty]{} 1 \quad (\text{gendarmes})'
             note: "Les deux bornes de l'encadrement tendent vers 1 : le carré tend vers 1 par le théorème des gendarmes."
           - math: 'a_n\sqrt{\dfrac2n} > 0 \ \Rightarrow\ \lim_{n\to+\infty} a_n\sqrt{\dfrac2n} = \sqrt1 = 1'
@@ -2587,7 +2546,7 @@ entries:
 
   # ── bk-2021-n-x1 — 2021 N, Exercice 1, PARTIE I SEULE (SM) : asymptotes, variations, point d'inflexion, aire ──
   - id: bk-2021-n-x1
-    title: "Étude d'une fonction exponentielle à paramètre : asymptotes, variations, point d'inflexion et aire (Partie I d'un exercice partitionné)"
+    title: "Famille de fonctions −2eˣ/(1 + eˣ) + nx"
     source:
       year: 2021
       session: normale
@@ -2615,20 +2574,21 @@ entries:
         bk-2021-n-x1 en tête de ce fichier pour le détail du
         partitionnement et la réserve owner.
     intro: |-
-      **Étude de fonction à paramètre (examen national, session normale 2021, Sciences Mathématiques) — Partie I.**
-
       Pour tout entier naturel $n$, on considère la fonction $f_n$ définie sur $\mathbb{R}$ par :
 
-      $$f_n(x) = \dfrac{-2e^x}{1+e^x} + nx$$
+      $f_n(x) = \dfrac{-2e^x}{1+e^x} + nx$
 
-      Soit $(C_n)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$ *(on prend $\|\vec{i}\|=\|\vec{j}\|=1\,cm$)*.
+      Soit $(C_n)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$.
 
-      **Portée de cette carte.** Cette carte reprend la **Partie I** de l'exercice 1 (5,0 pts sur les 12 de l'exercice complet) : l'étude de $f_n$ elle-même — limites, asymptotes, dérivée, variations, tangente, point d'inflexion, tracé, aire. Les **Parties II et III** (7,0 pts, deux suites bâties sur cette même fonction) vivent dans une carte sœur, au banc de la leçon « Suites numériques ».
+      (On prendra $\|\vec{i}\| = \|\vec{j}\| = 1cm$)
+
+      **Partie I :**
+    note_maison: |-
+      Cette carte reprend la **Partie I** de l'exercice 1 (5 points sur 12). Les **Parties II et III** (7 points, deux suites bâties sur cette même fonction) sont dans la banque de la leçon « Suites numériques ».
     questions:
       - id: q1a
-        part: "1 — Limite en +infini et asymptote"
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty}\big(f_n(x) - nx + 2\big)$ puis interpréter graphiquement le résultat obtenu.
+          **(0,5 pt)** Calculer $\lim\limits_{x \to +\infty}\big(f_n(x) - nx + 2\big)$ puis interpréter graphiquement le résultat obtenu.
         reasoning: |-
           La quantité à calculer n'est pas $f_n(x)$ elle-même mais son écart à la droite $y=nx-2$ — c'est exactement le test d'une asymptote : si cet écart tend vers $0$, la courbe se rapproche indéfiniment de cette droite. Le terme $nx$ de $f_n$ se simplifie avec le $-nx$ de l'expression : il ne reste que le morceau exponentiel, à réduire au même dénominateur pour reconnaître une limite usuelle.
 
@@ -2641,9 +2601,9 @@ entries:
           - math: 'f_n(x)-nx+2 = \dfrac{-2e^x}{1+e^x}+2 = \dfrac{-2e^x+2(1+e^x)}{1+e^x} = \dfrac{2}{1+e^x}'
             note: "On réduit au même dénominateur : le terme en nx disparaît, il ne reste que le morceau exponentiel."
           - math: '\lim_{x\to+\infty} e^x = +\infty \ \Rightarrow\ \lim_{x\to+\infty}(1+e^x) = +\infty \ \Rightarrow\ \lim_{x\to+\infty}\dfrac{2}{1+e^x} = 0'
-            note: "Un numérateur constant divise par une quantité qui tend vers plus l'infini : le quotient tend vers 0."
+            note: "Un numérateur constant divisé par une quantité qui tend vers plus l'infini : le quotient tend vers 0."
           - math: '\Rightarrow\ (C_n) \text{ admet la droite } y=nx-2 \text{ comme asymptote en } +\infty'
-            note: "Écart nul a la limite : c'est la définition d'une asymptote."
+            note: "Écart nul à la limite : c'est la définition d'une asymptote."
       - id: q1b
         stem: |-
           **(0,5 pt)** Montrer que la courbe $(C_n)$ admet, en $-\infty$, une asymptote $(\Delta_n)$ dont on déterminera une équation cartésienne.
@@ -2661,9 +2621,8 @@ entries:
           - math: '\lim_{x\to-\infty} e^x = 0 \ \Rightarrow\ \lim_{x\to-\infty}\dfrac{-2e^x}{1+e^x} = \dfrac{0}{1} = 0'
             note: "e puissance x tend vers 0 en moins l'infini ; le quotient tend donc vers 0 aussi."
           - math: '\Rightarrow\ (\Delta_n) : y = nx \text{ est asymptote a } (C_n) \text{ en } -\infty'
-            note: "Écart nul a la limite : équation de l'asymptote."
+            note: "Écart nul à la limite : équation de l'asymptote."
       - id: q2a
-        part: "2 — Dérivabilité et expression de la dérivée"
         stem: |-
           **(0,5 pt)** Montrer que la fonction $f_n$ est dérivable sur $\mathbb{R}$ et que : $(\forall x \in \mathbb{R})\ ;\quad f_n'(x) = \dfrac{-2e^x}{(1+e^x)^2} + n$
         reasoning: |-
@@ -2702,7 +2661,7 @@ entries:
           avec égalité exactement quand $e^x=1$, c'est-à-dire en $x=0$ — un point à retenir, il resservira.
         steps:
           - math: '(1+e^x)^2-4e^x = 1+2e^x+e^{2x}-4e^x = 1-2e^x+e^{2x}'
-            note: "On developpe le carré et on regroupe avec le terme -4e^x."
+            note: "On développe le carré et on regroupe avec le terme -4e^x."
           - math: '1-2e^x+e^{2x} = (1-e^x)^2 \ge 0 \quad (\forall x\in\mathbb{R})'
             note: "Identité remarquable : c'est un carré, donc toujours positif ou nul."
           - math: '(1+e^x)^2 \ge 4e^x \ \Rightarrow\ \dfrac{4e^x}{(1+e^x)^2}\le1 \quad (\text{car } (1+e^x)^2>0)'
@@ -2719,14 +2678,13 @@ entries:
 
           **Cas $n\ge1$.** $f_n'(x) = n-\dfrac{2e^x}{(1+e^x)^2} \ge n-\dfrac12 \ge 1-\dfrac12 = \dfrac12 > 0$ : le morceau qu'on soustrait ne dépasse jamais $\dfrac12$, et $n$ vaut au moins $1$, donc $f_n'$ reste strictement positive — $f_n$ est **strictement croissante** sur $\mathbb{R}$.
         steps:
-          - math: '\dfrac{4e^x}{(1+e^x)^2}\le1 \ \Rightarrow\ \dfrac{2e^x}{(1+e^x)^2}\le\dfrac12 \quad (\text{question 2-b, divisee par } 2)'
+          - math: '\dfrac{4e^x}{(1+e^x)^2}\le1 \ \Rightarrow\ \dfrac{2e^x}{(1+e^x)^2}\le\dfrac12 \quad (\text{question 2-b, divisée par } 2)'
             note: "On divise l'inégalité précédente par 2 pour faire apparaître le morceau exact de f_n prime."
           - math: 'n=0\ :\ f_0''(x) = -\dfrac{2e^x}{(1+e^x)^2} < 0 \quad (\forall x\in\mathbb{R})'
-            note: "Pour n=0, f_n prime est l'oppose d'une quantité strictement positive : toujours négative."
+            note: "Pour n=0, f_n prime est l'opposé d'une quantité strictement positive : toujours négative."
           - math: 'n\ge1\ :\ f_n''(x) = n-\dfrac{2e^x}{(1+e^x)^2} \ge n-\dfrac12 \ge \dfrac12 > 0 \quad (\forall x\in\mathbb{R})'
-            note: "Pour n supérieur ou égal a 1, le terme soustrait ne depasse jamais 1/2 : f_n prime reste strictement positive."
+            note: "Pour n supérieur ou égal à 1, le terme soustrait ne dépasse jamais 1/2 : f_n prime reste strictement positive."
       - id: q3a
-        part: "3 — Tangente et point d'inflexion"
         stem: |-
           **(0,5 pt)** Déterminer l'équation de la tangente à la courbe $(C_n)$ au point $I$ d'abscisse $0$
         reasoning: |-
@@ -2741,9 +2699,9 @@ entries:
           $$y = \left(n-\frac12\right)x-1$$
         steps:
           - math: 'f_n(0) = \dfrac{-2e^0}{1+e^0}+0 = \dfrac{-2}{2} = -1'
-            note: "On evalue f_n en 0 : e^0 vaut 1."
+            note: "On évalue f_n en 0 : e^0 vaut 1."
           - math: 'f_n''(0) = \dfrac{-2e^0}{(1+e^0)^2}+n = \dfrac{-2}{4}+n = n-\dfrac12'
-            note: "On evalue f_n prime en 0, avec l'expression de la question 2-a."
+            note: "On évalue f_n prime en 0, avec l'expression de la question 2-a."
           - math: 'y = f_n''(0)(x-0)+f_n(0) = \left(n-\dfrac12\right)x-1'
             note: "Équation de la tangente : coefficient directeur f_n prime de 0, point de passage (0, f_n(0))."
       - id: q3b
@@ -2771,19 +2729,17 @@ entries:
           - math: '\dfrac{2e^x}{(1+e^x)^3}>0 \ \Rightarrow\ \text{signe de } f_n^{(2)}(x) = \text{signe de } (e^x-1),\ \text{nul en } x=0 \text{ seulement}'
             note: "Le signe de f seconde suit exactement le signe de e^x moins 1, qui change de signe une seule fois, en x=0."
       - id: q4
-        part: "4 — Tracé"
         stem: |-
           **(0,5 pt)** Représenter graphiquement dans le même repère, les deux courbes $(C_0)$ et $(C_2)$.
         reasoning: |-
           Rien à inventer : on rassemble ce que les questions précédentes ont déjà établi pour chaque courbe, prise séparément.
 
-          **$(C_0)$ — cas $n=0$.** Strictement décroissante sur $\mathbb{R}$ tout entier (question 2-c). Asymptote horizontale $y=0$ en $-\infty$ (question 1-b, avec $n=0$) et asymptote horizontale $y=-2$ en $+\infty$ (question 1-a, avec $n=0$) — la courbe descend d'une asymptote horizontale à l'autre. Passe par $I(0,-1)$ (question 3-a), avec tangente de coefficient directeur $0-\frac12=-\frac12$ en ce point, et c'est son seul point d'inflexion (question 3-b) : convexe pour $x<0$, concave pour $x>0$.
+          **$(C_0)$ — cas $n=0$.** Strictement décroissante sur $\mathbb{R}$ tout entier (question 2-c). Asymptote horizontale $y=0$ en $-\infty$ (question 1-b, avec $n=0$) et asymptote horizontale $y=-2$ en $+\infty$ (question 1-a, avec $n=0$) — la courbe descend d'une asymptote horizontale à l'autre. Passe par $I(0,-1)$ (question 3-a), avec tangente de coefficient directeur $0-\frac12=-\frac12$ en ce point, et c'est son seul point d'inflexion (question 3-b) : concave pour $x<0$, convexe pour $x>0$.
 
           **$(C_2)$ — cas $n=2$.** Strictement croissante sur $\mathbb{R}$ tout entier (question 2-c, cas $n\ge1$). Asymptote oblique $y=2x$ en $-\infty$ (question 1-b) et asymptote oblique $y=2x-2$ en $+\infty$ (question 1-a) — la courbe se glisse entre deux droites parallèles de pente $2$. Passe par le même point $I(0,-1)$ (le point d'inflexion ne dépend pas de $n$, question 3-b), avec tangente de coefficient directeur $2-\frac12=\frac32$ en ce point.
 
           Les deux courbes partagent le point $I(0,-1)$ : c'est exactement là que la distinction de cas de la question 2-c prend tout son sens visuel — une famille de courbes qui pivotent toutes autour du même point, en changeant de sens de variation selon $n$.
       - id: q5a
-        part: "5 — Aire entre la courbe et son asymptote"
         stem: |-
           Pour tout réel $t>0$, on pose $A(t)$ l'aire du domaine plan limité par $(C_n)$ et les droites d'équations respectives : $y = nx - 2$, $x = 0$ et $x = t$
 
@@ -2806,14 +2762,14 @@ entries:
           - math: 'f_n(x)-(nx-2) = \dfrac{2}{1+e^x} > 0 \quad (\text{question 1-a}) \ \Rightarrow\ A(t) = \int_0^t \dfrac{2}{1+e^x}\,dx'
             note: "L'écart est toujours strictement positif : l'aire s'écrit comme une intégrale sans valeur absolue."
           - math: '\dfrac{2}{1+e^x} = \dfrac{2(1+e^x)-2e^x}{1+e^x} = 2-\dfrac{2e^x}{1+e^x}'
-            note: "On fait apparaître e^x au numérateur pour reconnaitre la forme u prime sur u."
+            note: "On fait apparaître e^x au numérateur pour reconnaître la forme u prime sur u."
           - math: '\text{primitive de } 2-\dfrac{2e^x}{1+e^x} \text{ sur } \mathbb{R}\ :\ x\mapsto 2x-2\ln(1+e^x)'
             note: "Primitive d'une constante (2x) moins primitive de u prime sur u (2 fois ln de u)."
           - math: 'A(t) = \Big[2x-2\ln(1+e^x)\Big]_0^t = 2t-2\ln(1+e^t)+2\ln2 \quad (cm^2)'
-            note: "On evalue la primitive entre 0 et t ; ln(1+e^0) vaut ln(2)."
+            note: "On évalue la primitive entre 0 et t ; ln(1+e^0) vaut ln(2)."
       - id: q5b
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{t \to +\infty} A(t)$
+          **(0,5 pt)** Calculer $\lim\limits_{t \to +\infty} A(t)$
         reasoning: |-
           La forme trouvée, $A(t)=2t-2\ln(1+e^t)+2\ln2$, se présente comme $2t$ moins un logarithme qui diverge aussi — une forme $\infty-\infty$ à retravailler avant de conclure. Factorise $e^t$ à l'intérieur du logarithme, pour faire ressortir explicitement le terme en $t$ :
 
@@ -2830,9 +2786,9 @@ entries:
           Une limite **finie** : l'aire entre $(C_n)$ et son asymptote, prolongée à l'infini, reste bornée — cohérent avec le fait que l'écart $\dfrac{2}{1+e^x}$ s'écrase très vite vers $0$.
         steps:
           - math: '\ln(1+e^t) = \ln\big(e^t(e^{-t}+1)\big) = t+\ln(1+e^{-t})'
-            note: "On factorise e^t a l'intérieur du log pour faire apparaître le terme en t explicitement."
+            note: "On factorise e^t à l'intérieur du log pour faire apparaître le terme en t explicitement."
           - math: 'A(t) = 2t-2\big[t+\ln(1+e^{-t})\big]+2\ln2 = -2\ln(1+e^{-t})+2\ln2'
-            note: "Les termes en 2t s'annulent : l'indetermination infini moins infini a disparu."
+            note: "Les termes en 2t s'annulent : l'indétermination infini moins infini a disparu."
           - math: '\lim_{t\to+\infty} e^{-t} = 0 \ \Rightarrow\ \lim_{t\to+\infty}\ln(1+e^{-t}) = \ln1 = 0'
             note: "e puissance moins t tend vers 0 ; le logarithme, continu en 1, tend vers ln(1) = 0."
           - math: '\lim_{t\to+\infty} A(t) = 2\ln2'

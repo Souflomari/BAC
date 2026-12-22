@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 366" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : tension u_C en volts en fonction du temps en secondes, sur quadrillage. Graduations 2 et 4 sur les deux axes. Le tracé est une droite qui part de l’origine et monte.">
+  <!--
+    Sujet 2025 N, Exercice 3, figure 2. Droite u_C = t (V et s), de l'origine au coin du cadre (10 s ; 10 V).
+    Même quadrillage et mêmes chiffres que l'original. Aucune étiquette ajoutée.
+  -->
+  <rect x="46" y="58" width="310" height="250" fill="var(--figure-surface)"/>
+  <path d="M58.4 58V308M70.8 58V308M83.2 58V308M95.6 58V308M120.4 58V308M132.8 58V308M145.2 58V308M157.6 58V308M182.4 58V308M194.8 58V308M207.2 58V308M219.6 58V308M244.4 58V308M256.8 58V308M269.2 58V308M281.6 58V308M306.4 58V308M318.8 58V308M331.2 58V308M343.6 58V308M46 298H356M46 288H356M46 278H356M46 268H356M46 248H356M46 238H356M46 228H356M46 218H356M46 198H356M46 188H356M46 178H356M46 168H356M46 148H356M46 138H356M46 128H356M46 118H356M46 98H356M46 88H356M46 78H356M46 68H356" stroke="var(--figure-grid)" stroke-width="0.5" fill="none" opacity="0.9"/>
+  <path d="M46 58V308M108 58V308M170 58V308M232 58V308M294 58V308M356 58V308M46 308H356M46 258H356M46 208H356M46 158H356M46 108H356M46 58H356" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M46 58H356V308H46z" stroke="var(--figure-grid)" stroke-width="1.3" fill="none"/>
+  <path d="M46 308H370M46 308V46" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M376 308L367 312L367 304z" fill="var(--figure-ink)"/>
+  <path d="M46 40L50 49L42 49z" fill="var(--figure-ink)"/>
+  <path d="M108 308v5M170 308v5M46 258h-5M46 208h-5" stroke="var(--figure-ink)" stroke-width="1.2" fill="none"/>
+  <text x="108" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="170" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="middle">4</text>
+  <text x="37" y="262.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <text x="37" y="212.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <text x="41" y="324" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="55" y="46" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">u</tspan><tspan dy="3" font-size="9.5">C</tspan><tspan dy="-3"> (V)</tspan></text>
+  <text x="378" y="326" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (s)</text>
+  <path d="M46 308L356 58" stroke="var(--figure-accent)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <text x="210" y="357" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

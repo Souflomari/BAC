@@ -105,9 +105,8 @@ interrupteur $K$, et bobine notée $(L, r)$.
 *Figure 6 (courbe) :* $q\ (\mu\text{C})$ en fonction de $t\ (\text{ms})$ ;
 sinusoïde d'**amplitude constante** oscillant entre $+q_m$ et $-q_m$ (valeur
 $q_m$ non chiffrée sur l'axe, repérée par un trait). Abscisses graduées $1,\ 2,\
-3,\ 4$ ; les maxima successifs apparaissent vers $t\approx 1\ \text{ms}$ puis
-$t\approx 3\ \text{ms}$ (période $\approx 2\ \text{ms}$) *(lecture d'échelle à
-confirmer)*.
+3,\ 4$ ; maxima à $t = 0$, $2{,}5$ et $5\ \text{ms}$ (période $2{,}5\ \text{ms}$)
+*(relu sur le PDF le 2026-12-22 ; le corrigé publié donne aussi $2{,}5\ \text{ms}$)*.
 
 ---
 

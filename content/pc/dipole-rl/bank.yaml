@@ -124,7 +124,7 @@ entries:
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir la note
   # éditoriale en tête pour le recoupement assumé.
   - id: bk-2020-n-x4
-    title: "Réponse d'un dipôle RL à un échelon de tension : résistance interne et inductance par tangente"
+    title: "Réponse d'un dipôle RL à un échelon de tension"
     source:
       year: 2020
       session: normale
@@ -154,20 +154,34 @@ entries:
         l'owner si l'on préfère écarter cette entrée de la banque pour
         éviter le recoupement sur la même page.
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension (examen national, session normale 2020, Exercice IV — Partie I).**
+      *Les condensateurs et les bobines constituent les éléments principaux de la plupart des appareils électriques et électroniques.*
 
-      On réalise le montage schématisé sur la figure 1. Ce montage comporte : une bobine d'inductance $L$ et de résistance $r$ ; un conducteur ohmique de résistance $R = 90\ \Omega$ ; un générateur de force électromotrice $E$ et de résistance interne négligeable ; un interrupteur $K$.
+      Cet exercice se propose d'étudier :
+      - la réponse d'un dipôle RL à un échelon de tension.
+      - la décharge d'un condensateur dans un dipôle RL.
+      - l'entretien des oscillations dans un circuit RLC série.
+
+      **I - Réponse d'un dipôle RL à un échelon de tension**
+
+      On réalise le montage schématisé sur la figure 1.
+
+      Ce montage comporte :
+      - une bobine d'inductance $L$ et de résistance $r$ ;
+      - un conducteur ohmique de résistance $R = 90\ \Omega$ ;
+      - un générateur de force électromotrice $E$ et de résistance interne négligeable ;
+      - un interrupteur $K$.
+
+      [[figure:2020-n-x4-figure-1]]
 
       On ferme l'interrupteur à un instant de date $t = 0$.
 
-      Un système d'acquisition informatisé permet de tracer les courbes $(C_1)$ et $(C_2)$ représentant successivement l'évolution de l'intensité du courant $i(t)$ traversant le circuit et l'évolution de la tension $u_L(t)$ aux bornes de la bobine. La droite $(T)$ représente la tangente à la courbe $(C_1)$ à $t = 0$ (figure 2).
+      Un système d'acquisition informatisé permet de tracer les courbes $(C_1)$ et $(C_2)$ représentant successivement l'évolution de l'intensité du courant $i(t)$ traversant le circuit et l'évolution de la tension $u_L(t)$ aux bornes de la bobine.
 
-      **Figure 1 (schéma).** Circuit série orienté par le courant $i$ : générateur $E$ (branche de gauche), conducteur ohmique $R$ (branche du haut), bobine $(L, r)$ (branche de droite, tension $u_L$ à ses bornes), interrupteur $K$ (branche du bas).
+      La droite $(T)$ représente la tangente à la courbe $(C_1)$ à $t = 0$. (figure 2).
 
-      **Figure 2 (courbes).** $(C_1)$ : $i\ (\text{mA})$ en fonction de $t\ (\text{s})$ ; courbe croissante de $0$ vers un palier à $i = 100\ \text{mA}$ (régime permanent) ; axe des abscisses gradué $0{,}01,\ 0{,}02,\ 0{,}03,\ 0{,}04,\ 0{,}05$ ; ordonnées graduées $20,\ 40,\ 60,\ 80,\ 100$. La tangente $(T)$ à l'origine (en pointillés) est tracée, et coupe le palier à $t = 0{,}01\ \text{s}$. $(C_2)$ : $u_L\ (\text{V})$ en fonction de $t\ (\text{s})$ ; courbe décroissante depuis sa valeur maximale à $t = 0$ (où $i = 0$) vers un palier au voisinage de $u_L \approx 1\ \text{V}$ ; ordonnées graduées $2,\ 4,\ 6,\ 8$ ; abscisses graduées $0{,}01,\ 0{,}02,\ 0{,}03,\ 0{,}04$.
+      [[figure:2020-n-x4-figure-2]]
     questions:
       - id: q1
-        part: "Partie I — Établir l'équation différentielle du dipôle RL"
         stem: |-
           **(0,5 pt)** Montrer que l'équation différentielle vérifiée par l'intensité du courant $i(t)$ s'écrit ainsi :
           $$\dfrac{di}{dt} + \dfrac{R+r}{L}\,i = \dfrac{E}{L}$$
@@ -179,9 +193,9 @@ entries:
           - math: 'u_R = R\,i \qquad u_L = r\,i + L\dfrac{di}{dt}'
             note: "Loi d'Ohm pour R ; relation caractéristique de la bobine avec sa résistance interne r et son inductance L (chapitre 2)."
           - math: 'E = R\,i + r\,i + L\dfrac{di}{dt} = (R+r)\,i + L\dfrac{di}{dt}'
-            note: "On regroupe les deux termes resistifs R et r (chapitre 3)."
+            note: "On regroupe les deux termes résistifs R et r (chapitre 3)."
           - math: '\boxed{\dfrac{di}{dt} + \dfrac{R+r}{L}\,i = \dfrac{E}{L}}'
-            note: "On divise par L : c'est exactement la forme demandee."
+            note: "On divise par L : c'est exactement la forme demandée."
       - id: q2
         stem: |-
           **(0,5 pt)** En exploitant les deux courbes $(C_1)$ et $(C_2)$, lorsque le régime permanent est atteint, déterminer la valeur de $r$.
@@ -189,7 +203,7 @@ entries:
           En régime permanent, $\dfrac{di}{dt}=0$ (chapitre 2) : le terme inductif de la bobine s'annule, et il ne reste que $u_L = r\,i$ — la bobine se comporte comme un simple résistor $r$. On lit alors deux valeurs au même instant, sur les paliers des deux courbes : $I_{max}$ sur $(C_1)$, $u_L$ sur $(C_2)$. Leur rapport donne $r$ directement, sans passer par $E$ ni $L$.
         steps:
           - math: '\dfrac{di}{dt} = 0 \implies u_L = r\,i'
-            note: "Régime permanent (chapitre 2) : le terme inductif s'annule, la bobine se réduit a sa résistance interne r."
+            note: "Régime permanent (chapitre 2) : le terme inductif s'annule, la bobine se réduit à sa résistance interne r."
           - math: 'I_{max} = 100\ \text{mA} = 0{,}1\ \text{A}'
             note: "Palier de (C1) : intensité en régime permanent."
           - math: 'r = \dfrac{u_L(\text{perm})}{I_{max}} = \dfrac{1}{0{,}1}'
@@ -203,9 +217,9 @@ entries:
           L'équation de la question 1 a la forme $\dfrac{di}{dt} + \dfrac{1}{\tau}\,i = \dfrac{E}{L}$, avec $\tau = \dfrac{L}{R+r}$ — c'est le coefficient de $i$ qui la porte (chapitre 3). La tangente $(T)$ à l'origine coupe l'asymptote $i=I_{max}$ exactement à l'abscisse $t=\tau$ (propriété rappelée au chapitre 4) : sur la figure 2, cette lecture donne $\tau=0{,}01\ \text{s}$. On remonte alors à $L=\tau(R+r)$, avec $R=90\ \Omega$ (donnée) et $r=10\ \Omega$ (question 2).
         steps:
           - math: '\tau = \dfrac{L}{R+r}'
-            note: "La constante de temps est le coefficient de i dans l'équation différentielle (chapitre 3)."
+            note: "La constante de temps est l'inverse du coefficient de i, quand le coefficient de di/dt vaut 1 (chapitre 3)."
           - math: '\tau = 0{,}01\ \text{s}'
-            note: "Tangente (T) à l'origine : coupe l'asymptote i = I_max a t = 0,01 s (méthode du chapitre 4)."
+            note: "Tangente (T) à l'origine : coupe l'asymptote i = I_max à t = 0,01 s (méthode du chapitre 4)."
           - math: 'L = \tau\,(R+r) = 0{,}01\times(90+10)'
             note: "On isole L ; R = 90 Ohm donnée, r = 10 Ohm question 2."
           - math: '\boxed{L = 1\ \text{H}}'
@@ -213,7 +227,7 @@ entries:
 
   # ── bk-2021-r-x4b — 2021 R, Exercice 4 (Partie II) : r de la bobine, L par la tangente ──
   - id: bk-2021-r-x4b
-    title: "Dipôle RL — réponse à un échelon, résistance de la bobine, inductance"
+    title: "Réponse d'un dipôle RL à un échelon de tension"
     source:
       year: 2021
       session: rattrapage
@@ -251,18 +265,28 @@ entries:
         équation différentielle et régime permanent (rung 2), lecture de
         tau par la tangente à l'origine (rung 3) — pas de scope note.
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension (examen national, session de rattrapage 2021 — Exercice 4, Partie II, 2 points).**
+      Cet exercice se propose d'étudier :
+      - la réponse d'un dipôle RC à un échelon de tension
+      - la réponse d'un dipôle RL à un échelon de tension
+      - les oscillations libres dans un circuit RLC série
 
-      L'exercice complet se propose d'étudier la réponse d'un dipôle RC à un échelon de tension, la réponse d'un dipôle RL à un échelon de tension, puis les oscillations libres dans un circuit RLC série. Pour cela, on dispose d'un générateur idéal de tension ayant une force électromotrice $E = 6\ \text{V}$, d'un condensateur de capacité $C$, d'une bobine d'inductance $L$ et de résistance $r$, d'un conducteur ohmique de résistance $R$ réglable et d'un interrupteur $K$.
+      Pour cela, on dispose d'un générateur idéal de tension ayant une force électromotrice $E = 6\ \text{V}$, d'un condensateur de capacité $C$, d'une bobine d'inductance $L$ et de résistance $r$, d'un conducteur ohmique de résistance $R$ réglable et d'un interrupteur $K$.
 
-      **II - Réponse d'un dipôle RL à un échelon de tension.** On remplace, dans le montage de la figure 1, le condensateur par la bobine en ajustant $R$ sur la valeur $R_2 = 95\ \Omega$. On ferme le circuit ainsi réalisé à un instant choisi comme nouvelle origine des dates $t = 0$. La courbe de la figure 3 représente l'évolution de l'intensité $i(t)$ du courant dans le circuit. $(T)$ est la tangente à la courbe à l'instant de date $t = 0$.
+      [[figure:2021-r-x4-figure-1]]
 
-      **Figure 1 (schéma — le montage RC de la Partie I, celui que cette partie modifie).** Boucle unique. Branche du haut : le conducteur ohmique $R$ (rectangle traversé d'une flèche oblique montant vers la droite — résistance réglable), étiquette « R » sous le rectangle, du côté de la queue de la flèche. Branche de droite : le générateur, symbolisé par un cercle traversé verticalement par le fil, avec à sa droite, hors du cercle, une flèche verticale montante étiquetée « E » (fléchage de la tension). Branche du bas, de gauche à droite : le condensateur (deux traits parallèles verticaux), étiquette « C » en dessous, puis l'interrupteur $K$ (levier entre deux points, étiquette « K » au-dessus), refermant la boucle vers la droite. Aucun sens de courant n'est fléché sur le schéma.
+      **II- Réponse d'un dipôle RL à un échelon de tension**
 
-      **Figure 3 (courbe).** $i\ (\text{mA})$ en fonction de $t\ (\text{ms})$. Axe des ordonnées chiffré $0$, $15$, $30$, $45$, $60$ ; un trait principal non chiffré au-dessus de $60$ constitue le haut du cadre ($i = 75\ \text{mA}$). Axe des abscisses chiffré $5{,}1$, $10{,}2$, $15{,}3$, $20{,}4$ ; le cadre ne s'arrête pas là — un trait principal non chiffré subsiste à $25{,}5$ et le bord droit du cadre est à $t \approx 30{,}6\ \text{ms}$. Courbe croissante, concave, partant de l'origine et tendant asymptotiquement vers le palier $i = 60\ \text{mA}$, atteint visuellement vers $t \approx 20\ \text{ms}$ ; elle passe par $(5{,}1\ \text{ms}\,;\,\approx 38\ \text{mA})$. La tangente $(T)$, en tirets et étiquetée « (T) » en haut à gauche (juste sous le niveau $60$), part de l'origine avec une forte pente et franchit le niveau $60\ \text{mA}$ à la première graduation, $t = 5{,}1\ \text{ms}$ ; elle se poursuit un peu au-dessus du niveau $60$. *(Quelques traits d'aide fins subsistent dans le coin en haut à gauche : ce sont des repères de construction non chiffrés, sans valeur de lecture propre.)*
+      On remplace, dans le montage de la figure 1, le condensateur par la bobine en ajustant $R$ sur la valeur $R_2 = 95\ \Omega$.
+
+      On ferme le circuit ainsi réalisé à un instant choisi comme nouvelle origine des dates $t = 0$.
+
+      La courbe de la figure 3 représente l'évolution de l'intensité $i(t)$ du courant dans le circuit.
+
+      $(T)$ est la tangente à la courbe à l'instant de date $t = 0$.
+
+      [[figure:2021-r-x4-figure-3]]
     questions:
       - id: q1
-        part: "Partie II — Réponse d'un dipôle RL à un échelon de tension"
         stem: |-
           **(0,25 pt)** **1.** Schématiser le montage expérimental ainsi réalisé.
         reasoning: |-
@@ -391,7 +415,7 @@ entries:
   # cross-section n'est necessaire ici : R = 490 Ω et E = 10 V sont propres a
   # cette section.
   - id: bk-2022-r-x3
-    title: "Réponse d'un dipôle RL à un échelon de tension : brancher le système d'acquisition, équation en u_R(t), comparer deux inductances"
+    title: "Réponse d'un dipôle RL à un échelon de tension"
     source:
       year: 2022
       session: rattrapage
@@ -444,30 +468,32 @@ entries:
         plutôt qu'à $u_R$, structure déjà le raisonnement de bk-2024-r-x4
         (notion sœur rc-charge, même sujet 2024 R).
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension (examen national, session de rattrapage 2022 — Exercice 3, section 1, 2,25 points).**
+      On se propose dans cet exercice d'étudier :
+      - La réponse d'un dipôle RL à un échelon de tension ;
+      - Les oscillations libres dans un circuit RLC série ;
+      - La réception d'une onde modulée en amplitude.
 
-      *On se propose dans cet exercice d'étudier, sur un même montage : la réponse d'un dipôle RL à un échelon de tension (cette section) ; les oscillations libres dans un circuit RLC série ; puis la réception d'une onde modulée en amplitude — les deux dernières sont traitées à part, sous les notions « Oscillations libres dans un circuit RLC série » et « Ondes électromagnétiques — modulation d'amplitude ».*
+      **1. Réponse d'un dipôle RL à un échelon de tension**
 
-      On réalise le montage expérimental schématisé sur la figure 1. Ce montage est constitué :
+      On réalise le montage expérimental schématisé sur la figure 1.
+
+      Ce montage est constitué :
       - d'un générateur idéal de tension de force électromotrice $E = 10\ \text{V}$ ;
       - d'une bobine d'inductance $L$ réglable et de résistance $r$ ;
       - d'un conducteur ohmique de résistance $R = 490\ \Omega$ ;
       - d'un interrupteur $K$.
 
+      [[figure:2022-r-x3-figure-1]]
+
       On ajuste l'inductance de la bobine sur la valeur $L = L_0$ et on ferme le circuit à un instant choisi comme origine des dates $t = 0$.
 
       Un système d'acquisition informatisé permet de visualiser la courbe $C_1$ représentant l'évolution de la tension $u_R(t)$ aux bornes du conducteur ohmique (figure 2). La droite $(T)$ étant la tangente à la courbe au point d'abscisse $t = 0$.
 
-      **Figure 1 (schéma).** Boucle unique. Branche de gauche : le générateur (symbole cercle) avec une flèche de tension verticale étiquetée « $E$ » à sa gauche. Branche du haut : une flèche de courant « $i$ » orientée vers la droite, puis l'interrupteur $K$ (deux plots et un levier ouvert, étiquette « $K$ » au-dessus). Branche de droite : la bobine, dessinée en spires verticales, étiquetée « $(L,r)$ » à sa gauche et barrée d'une flèche oblique (symbole d'inductance réglable). Branche du bas : le conducteur ohmique (rectangle horizontal) étiqueté « $R$ » au-dessous. Légende : « Figure 1 ».
-
-      **Figure 2 (courbe).** Axe des ordonnées $u_R\ (\text{V})$ gradué $0,\ 2,\ 4,\ 6,\ 8,\ 10$ (pas principal noir $2\ \text{V}$ ; le cadre monte au-delà de $10$ et son bord supérieur est exactement le trait principal $12\ \text{V}$, non chiffré) ; axe des abscisses $t\ (\text{ms})$ gradué $1,\ 2,\ 3,\ 4,\ 5,\ 6$ (pas principal noir $1\ \text{ms}$ ; le bord gauche du cadre est exactement $t = 0$ et le bord droit exactement $t = 7\ \text{ms}$, trait non chiffré) ; sous-quadrillage fin bleu à $10$ subdivisions par carreau principal sur chaque axe ($0{,}1\ \text{ms}$ et $0{,}2\ \text{V}$). Courbe $C_1$ croissante, concave, partant de l'origine et tendant vers un palier situé une subdivision fine au-dessous de la ligne $10\ \text{V}$ ; elle passe au voisinage du point $(1\ \text{ms}\ ;\ 6{,}2\ \text{V})$. La droite $(T)$, en pointillés, part de l'origine avec une forte pente ($\approx 9{,}5\ \text{V/ms}$ mesurée), coupe le niveau du palier à $t \approx 1{,}0\ \text{ms}$ et sort du cadre par le haut ($12\ \text{V}$) à $t \approx 1{,}25\ \text{ms}$ ; l'étiquette « $(T)$ » est posée en haut à gauche, à droite de la droite. Légende : « Figure 2 ».
-
-      **Figure 3 (courbes).** Mêmes grandeurs. Axe des ordonnées $u_R\ (\text{V})$ chiffré $0,\ 2,\ 4,\ 6,\ 8,\ 10$ (traits principaux noirs tous les $2\ \text{V}$, lignes bleues intercalées aux volts impairs $1,\ 3,\ 5,\ 7,\ 9,\ 11$ ; le bord supérieur du cadre est le trait noir $12\ \text{V}$, non chiffré) ; axe des abscisses $t\ (\text{ms})$ chiffré $2,\ 4,\ 6,\ 8,\ 10$ (traits principaux noirs tous les $2\ \text{ms}$ — tous chiffrés dans la plage $2$–$10$ — et lignes bleues intercalées aux ms impairs ; le bord gauche est $t = 0$ et le cadre va jusqu'à $14\ \text{ms}$, les traits $12$ et $14$ n'étant pas chiffrés). Les quatre tracés s'arrêtent tous à $t = 12\ \text{ms}$, avant le bord du cadre. Quatre courbes croissantes issues de l'origine : $C_3$ (en tirets, étiquette au bord gauche vers $9\ \text{V}$) est la plus rapide et tend vers un palier légèrement sous $10\ \text{V}$ ; $C_4$ (en pointillés, étiquette en haut) est rapide elle aussi mais tend vers un palier plus haut, exactement sur la ligne bleue $11\ \text{V}$, au-dessus de la ligne $10$ ; $C_1$ (trait plein, étiquette au centre) est plus lente que $C_3$ et tend vers le même palier légèrement sous $10\ \text{V}$ ; $C_2$ (trait mixte point-tiret, la plus lente, étiquette en bas) tend aussi vers ce même palier sous $10\ \text{V}$, qu'elle n'atteint qu'aux alentours de $t = 8$–$9\ \text{ms}$. Ordre de rapidité près de l'origine : $C_3 > C_4 > C_1 > C_2$. Légende : « Figure 3 ».
+      [[figure:2022-r-x3-figure-2]]
     questions:
       - id: q1
-        part: "1. Réponse d'un dipôle RL à un échelon de tension"
         stem: |-
-          **1.1.** (0,25 pt) Recopier le schéma de la figure 1 et indiquer comment est branché le système d'acquisition informatisé pour visualiser la tension $u_R(t)$. (Le branchement du système d'acquisition est identique à celui de l'oscilloscope.)
+          **1.1.** (0,25 pt) Recopier le schéma de la figure 1 et indiquer comment est branché le système d'acquisition informatisé pour visualiser la tension $u_R(t)$. (le branchement du système d'acquisition est identique à celui de l'oscilloscope).
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un quart de point, mais une question purement expérimentale : la leçon (chapitres 2 à 4) construit et résout l'équation du dipôle RL, elle ne dit jamais comment brancher un appareil de mesure sur le montage. Il faut donc reposer, depuis le principe général de la mesure électrique, la règle que l'énoncé rappelle lui-même entre parenthèses — « le branchement du système d'acquisition est identique à celui de l'oscilloscope ».
 
@@ -518,7 +544,7 @@ entries:
           - math: 'ER = (R+r)\,u_R + L_0\,\frac{du_R}{dt}'
             note: "On multiplie toute l'équation par R pour effacer les fractions."
           - math: '\boxed{\frac{du_R}{dt} + \frac{R+r}{L_0}\,u_R = \frac{ER}{L_0}}'
-            note: "On divise par L0 : exactement la forme demandee."
+            note: "On divise par L0 : exactement la forme demandée."
       - id: q3
         stem: |-
           **1.3.** (0,25 pt) Déterminer graphiquement la tension $U_0$ aux bornes du conducteur ohmique quand le régime permanent est atteint.
@@ -551,7 +577,7 @@ entries:
           **Le piège de cette question.** $r$ est ici la DIFFÉRENCE de deux nombres proches, $500$ et $490$ : une petite erreur de lecture sur $U_0$ se transforme en grosse erreur relative sur $r$. Lire $U_0=10\ \text{V}$ au lieu de $9{,}8\ \text{V}$ (le piège de la question précédente) donne $R+r=\frac{4900}{10}=490=R$, donc $r=0$ — la bobine deviendrait, à tort, parfaite.
         steps:
           - math: '\frac{du_R}{dt} = 0 \implies R+r = \frac{ER}{U_0}'
-            note: "Régime permanent (chapitre 3, traduit en u_R) : le terme derive de l'équation de la question 1.2 s'annule."
+            note: "Régime permanent (chapitre 3, traduit en u_R) : le terme dérivé de l'équation de la question 1.2 s'annule."
           - math: 'R+r = \frac{10\times490}{9{,}8} = \frac{4900}{9{,}8}'
             note: "Application numérique : E = 10 V, R = 490 Ohm, U0 = 9,8 V (question 1.3)."
           - math: 'R+r = 500\ \Omega \implies r = 500 - 490'
@@ -581,14 +607,16 @@ entries:
           **Le piège de cette question.** Confondre $\tau$ avec l'instant où la courbe $C_1$ rejoint VISUELLEMENT son palier — la droite $(T)$ sort d'ailleurs du cadre par le haut vers $t\approx1{,}25\ \text{ms}$, bien avant que la courbe elle-même n'ait l'air stabilisée. $\tau$ se lit uniquement sur l'intersection de la tangente avec le palier, jamais sur l'allure visuelle de la courbe.
         steps:
           - math: '\tau \approx 1{,}0\ \text{ms} = 1{,}0\times10^{-3}\ \text{s}'
-            note: "Tangente (T) à l'origine : coupe le niveau du palier a t = 1,0 ms (méthode du chapitre 4)."
+            note: "Tangente (T) à l'origine : coupe le niveau du palier à t = 1,0 ms (méthode du chapitre 4)."
           - math: 'L_0 = \tau\,(R+r) = 1{,}0\times10^{-3}\times500'
             note: "tau = L0/(R+r) (chapitre 4), avec R+r = 500 Ohm (question 1.4)."
           - math: '\boxed{L_0 = 0{,}5\ \text{H}}'
-            note: "Valeur vérifiée, conforme a l'énoncé."
+            note: "Valeur vérifiée, conforme à l'énoncé."
       - id: q6
         stem: |-
-          **1.6.** (0,5 pt) On refait la même expérience en ajustant l'inductance de la bobine sur la valeur $L = L_1 = 2L_0$. Choisir parmi les courbes $C_2$, $C_3$ et $C_4$ représentées sur la figure 3, celle qui représente l'évolution de la tension $u_R(t)$ dans le cas où $L = L_1$. Justifier votre réponse.
+          **1.6.** (0,5 pt) On refait la même expérience en ajustant l'inductance de la bobine sur la valeur $L = L_1 = 2L_0$. Un système d'acquisition informatisé permet de suivre l'évolution de la tension $u_R(t)$ dans les deux cas : $L = L_0$ et $L = L_1$. Choisir parmi les courbes $C_2$, $C_3$ et $C_4$ représentées sur la figure 3, celle qui représente l'évolution de la tension $u_R(t)$ dans le cas où $L = L_1$. Justifier votre réponse.
+
+          [[figure:2022-r-x3-figure-3]]
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux grandeurs pilotent la courbe $u_R(t)$ : le palier $U_0=\dfrac{ER}{R+r}$ (question 1.4) et la constante de temps $\tau=\dfrac{L_0}{R+r}$ (question 1.5) — exactement les rôles de $I_{max}=E/R$ et $\tau=L/R$ aux chapitres 3 et 4 de la leçon. Le point essentiel, à voir avant de regarder les courbes : $U_0$ ne dépend PAS de $L$, seulement de $E$, $R$ et $r$. Doubler $L$ ne peut donc pas changer le palier — seulement la vitesse à laquelle on l'atteint.
 
@@ -600,7 +628,7 @@ entries:
 
           Avec $L_1=2L_0$, on attend donc une courbe qui rejoint le MÊME palier que $C_1$ (≈$9{,}8\ \text{V}$, sous la ligne $10\ \text{V}$), mais deux fois plus lentement.
 
-          **Le tri parmi les quatre courbes de la figure 3.** $(C_4)$ est exclue immédiatement, sans même comparer les vitesses : son palier est à $11\ \text{V}$, un palier DIFFÉRENT — impossible pour une expérience où seul $L$ a changé. $(C_3)$ tend vers le bon palier (sous $10\ \text{V}$, comme $C_1$), mais elle est PLUS RAPIDE que $C_1$ dans l'ordre de rapidité donné ($C_3 > C_1$) — or augmenter $L$ augmente $\tau$, donc ralentit la réponse, jamais l'inverse : $(C_3)$ est donc exclue aussi. Reste $(C_2)$ : même palier que $C_1$ (sous $10\ \text{V}$, atteint seulement vers $t\approx8$–$9\ \text{ms}$), et clairement plus lente que $C_1$ — cohérent avec $\tau_1=2\tau_0$.
+          **Le tri parmi les quatre courbes de la figure 3.** $(C_4)$ est exclue immédiatement, sans même comparer les vitesses : son palier est à $11\ \text{V}$, un palier DIFFÉRENT — impossible pour une expérience où seul $L$ a changé. $(C_3)$ tend vers le bon palier (sous $10\ \text{V}$, comme $C_1$), mais elle est PLUS RAPIDE que $C_1$ (elle rejoint le palier avant elle) — or augmenter $L$ augmente $\tau$, donc ralentit la réponse, jamais l'inverse : $(C_3)$ est donc exclue aussi. Reste $(C_2)$ : même palier que $C_1$ (sous $10\ \text{V}$, atteint seulement vers $t\approx8$–$9\ \text{ms}$), et clairement plus lente que $C_1$ — cohérent avec $\tau_1=2\tau_0$.
 
           $$\boxed{\text{la courbe } (C_2) \text{ représente } u_R(t) \text{ pour } L=L_1}$$
 
@@ -608,7 +636,7 @@ entries:
 
   # ── bk-2023-n-x3 — 2023 N, Exercice 3 (§1) : forme A+B.exp, palier + tangente ──
   - id: bk-2023-n-x3
-    title: "Réponse d'un dipôle RL à un échelon de tension : forme A + B.e^(-t/tau), lecture du palier et de la tangente"
+    title: "Réponse d'un dipôle RL à un échelon de tension"
     source:
       year: 2023
       session: normale
@@ -638,7 +666,12 @@ entries:
         (tangente au trait chiffré « 2 »), $L = R\tau = 1$ H — exactement
         la Q1-2-2.
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension (examen national, session normale 2023, Exercice 3 — §1).**
+      Cet exercice se propose d'étudier :
+      - la réponse d'un dipôle RL à un échelon de tension ;
+      - un circuit oscillant LC ;
+      - la modulation d'amplitude d'un signal.
+
+      **1- Réponse d'un dipôle RL à un échelon de tension**
 
       On réalise le montage électrique, représenté sur le schéma de la figure 1, comportant :
       - un générateur de tension de force électromotrice $E = 24\ \text{V}$ ;
@@ -646,16 +679,13 @@ entries:
       - une bobine $(b)$ d'inductance $L$ et de résistance négligeable ;
       - un interrupteur $K$.
 
+      [[figure:2023-n-x3-figure-1]]
+
       On ferme l'interrupteur $K$ à l'instant de date $t_0 = 0$. Un système d'acquisition informatisé adéquat permet d'obtenir la courbe représentant l'évolution temporelle de l'intensité du courant électrique $i(t)$ dans le circuit (figure 2). La droite $(T)$ représente la tangente à la courbe au point d'abscisse $t_0 = 0$.
 
-      L'expression de l'intensité du courant circulant dans le circuit est : $i(t) = A + B.e^{-t/\tau}$ avec $A$ et $B$ deux constantes et $\tau$ la constante de temps du circuit.
-
-      **Figure 1 (schéma).** Boucle rectangulaire. Branche gauche (verticale) : l'interrupteur $K$ en haut (symbole d'interrupteur ouvert : deux petits disques de contact reliés par un segment oblique, étiquette « K » à gauche), puis, en dessous, le générateur $E$ — un cercle traversé par le fil de la branche, avec une flèche verticale orientée vers le haut, étiquetée « E », placée à gauche du cercle. Branche supérieure : fil portant la flèche de courant $i$ orientée vers la droite (étiquette « i » au-dessus), du sommet de la branche $K$ jusqu'au coin supérieur droit. Branche droite (verticale) : la bobine $(b)$ en spires en haut (étiquette « (b) » à sa gauche) et, en série juste en dessous d'elle, sur la même branche verticale, le conducteur ohmique $R$ (rectangle vertical, étiquette « R » à sa droite). Branche inférieure : simple fil reliant le bas de $R$ au bas du générateur $E$ — le fil inférieur est nu, sans composant.
-
-      **Figure 2 (courbe).** $i\ (\text{mA})$ en fonction de $t\ (\text{ms})$, sur quadrillage à double graduation. Étalonnage : $1$ division $= 2\ \text{ms}$ en abscisse, $1$ division $= 9{,}6\ \text{mA}$ en ordonnée. Courbe croissante et concave, partant de l'origine $(0\,;\,0)$, montant rapidement puis s'aplatissant sur un palier horizontal (régime permanent) situé à $5$ divisions de l'axe, soit $I_0 = 5\times 9{,}6 = 48\ \text{mA}$. La droite $(T)$, en pointillés, tangente à la courbe à l'origine, coupe le palier au premier trait chiffré, soit $\tau \approx 2{,}0\ \text{ms}$.
+      [[figure:2023-n-x3-figure-2]]
     questions:
       - id: q1
-        part: "1- Réponse d'un dipôle RL à un échelon de tension : établir le modèle"
         stem: |-
           **(0,25 pt)** **1-1.** Établir l'équation différentielle vérifiée par $i(t)$.
         reasoning: |-
@@ -671,6 +701,8 @@ entries:
             note: "On divise par L : équation différentielle de i(t)."
       - id: q2a
         stem: |-
+          **1-2.** L'expression de l'intensité du courant circulant dans le circuit est : $i(t) = A + B.e^{-\frac{t}{\tau}}$ avec $A$ et $B$ deux constantes et $\tau$ la constante de temps du circuit.
+
           **(0,5 pt)** **1-2-1.** Déterminer les expressions de $A$ et $B$ en fonction de $E$ et $R$.
         reasoning: |-
           Au chapitre 3, la solution générale de cette équation est $i(t) = I_{max}\left(1-e^{-t/\tau}\right) = I_{max} - I_{max}e^{-t/\tau}$, avec $I_{max}=E/R$ (ici $R$ est la seule résistance, la bobine étant de résistance négligeable). Il suffit d'identifier terme à terme avec la forme donnée par l'énoncé, $A+Be^{-t/\tau}$ : le terme constant donne $A$, le coefficient de l'exponentielle donne $B$.
@@ -678,7 +710,7 @@ entries:
           - math: 'i(t) = I_{max}\left(1-e^{-t/\tau}\right) = I_{max} - I_{max}\,e^{-t/\tau}'
             note: "Forme générale établie au chapitre 3, avec R total = R (bobine de résistance négligeable ici)."
           - math: 'A + B\,e^{-t/\tau} = I_{max} - I_{max}\,e^{-t/\tau} \implies A = I_{max},\ B = -I_{max}'
-            note: "Identification terme a terme avec la forme donnée par l'énoncé."
+            note: "Identification terme à terme avec la forme donnée par l'énoncé."
           - math: '\boxed{A = \dfrac{E}{R} \qquad B = -\dfrac{E}{R}}'
             note: "Avec I_max = E/R (chapitre 3)."
       - id: q2b
@@ -694,11 +726,11 @@ entries:
           - math: '\boxed{R = 500\ \Omega}'
             note: "Application numérique."
           - math: '\tau \approx 2{,}0\ \text{ms}'
-            note: "Tangente (T) à l'origine : coupe le palier au premier trait chiffre de la figure 2 (méthode du chapitre 4)."
+            note: "Tangente (T) à l'origine : coupe le palier au premier trait chiffré de la figure 2 (méthode du chapitre 4)."
           - math: 'L = R\,\tau = 500\times 2\times10^{-3}'
             note: "On isole L à partir de tau = L/R (chapitre 4)."
           - math: '\boxed{L = 1\ \text{H}}'
-            note: "Exactement la valeur demandee."
+            note: "Exactement la valeur demandée."
       - id: q3
         stem: |-
           **(0,5 pt)** **1-3.** Déterminer, en unité SI, l'expression numérique de la tension $u_L(t)$ aux bornes de la bobine lors de l'établissement du courant.
@@ -716,7 +748,7 @@ entries:
 
   # ── bk-2024-n-x4 — 2024 N, Exercice 4 (Partie 2) : graphe di/dt en fonction de i ──
   - id: bk-2024-n-x4
-    title: "Réponse d'un dipôle RL à un échelon de tension : L et la constante de temps lus sur le graphe di/dt en fonction de i"
+    title: "Réponse d'un dipôle RL à un échelon de tension"
     source:
       year: 2024
       session: normale
@@ -751,20 +783,23 @@ entries:
         bien celle du rung 2. Le pont est fait au point d'usage dans le
         raisonnement des deux questions.
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension (examen national, session normale 2024, Exercice 4 — Partie 2).**
+      *Dans les circuits électriques, une bobine peut se comporter comme un conducteur ohmique ou différemment selon le type du courant électrique utilisé et les condensateurs peuvent stocker de l'énergie et la restituer en cas de besoin.*
+
+      On se propose dans cet exercice d'étudier :
+      - la décharge d'un condensateur dans un dipôle RL,
+      - la réponse d'un dipôle RL à un échelon de tension.
+
+      **2- Réponse d'un dipôle RL à un échelon de tension**
 
       On réalise le circuit schématisé dans la figure 3 en utilisant le générateur de tension de force électromotrice $E = 6\ \text{V}$ ; la bobine $(b)$ et le conducteur ohmique de résistance $R$ ajustable et l'interrupteur $K$, précédemment utilisés.
 
+      [[figure:2024-n-x4-figure-3]]
+
       On ajuste la valeur de la résistance $R$ à une valeur $R_1$ et on ferme l'interrupteur $K$ à l'instant $t_0 = 0$.
-
-      **Figure 3 (schéma).** Boucle rectangulaire. Branche gauche : générateur de tension idéale $E$ (cercle traversé d'un trait vertical), avec, à sa gauche et hors de la boucle, une flèche pleine verticale orientée vers le haut étiquetée « E » ; sur le fil de cette même branche gauche, juste au-dessus du générateur, une flèche de courant $i$ (pointe pleine), verticale, orientée vers le haut, étiquetée « i » à sa gauche. Branche supérieure : interrupteur $K$ (à gauche), puis conducteur ohmique de résistance $R$ ajustable (rectangle traversé d'une flèche oblique, symbole rhéostat), étiqueté « R ». Branche droite (verticale) : bobine dessinée en spires, étiquetée « (L,r) » à gauche du symbole et « (b) » à droite. Branche inférieure : simple fil refermant la boucle.
-
-      La courbe de la figure 4 représente les variations de $\dfrac{di}{dt}$ en fonction de l'intensité $i$. En s'aidant du graphe de la figure 4 :
-
-      **Figure 4 (courbe).** Axe des ordonnées $\dfrac{di}{dt}\ (10^{3}\ \text{A.s}^{-1})$, gradué $1$ et $2$, origine $0$ ; axe des abscisses $i\ (\text{mA})$, gradué $1$ et $2$, origine $0$. Le cadre compte $6$ divisions principales en abscisse ($1$ division $=1\ \text{mA}$, bord droit $=6\ \text{mA}$) et $3$ divisions en ordonnée ($1$ division $=10^{3}\ \text{A.s}^{-1}$, bord supérieur $=3\times10^{3}\ \text{A.s}^{-1}$). Droite décroissante tracée d'un coin à l'autre du cadre : elle part du coin supérieur gauche, l'ordonnée à l'origine $\left.\dfrac{di}{dt}\right|_{i=0} = 3\times10^{3}\ \text{A.s}^{-1}$, et rejoint le coin inférieur droit, où elle coupe l'axe des abscisses à $\dfrac{di}{dt}=0$ pour $i = 6\ \text{mA}$.
+    note_maison: |-
+      **« Précédemment utilisés ».** Ces composants viennent de la partie 1 du même exercice, la décharge d'un condensateur : la bobine $(b)$ y a pour inductance $L$ et pour résistance $r$. Aucune valeur chiffrée de la partie 1 n'est nécessaire ici.
     questions:
       - id: q1
-        part: "2- Réponse d'un dipôle RL à un échelon de tension : établir le modèle"
         stem: |-
           **(0,5 pt)** **2-1.** En appliquant la loi d'additivité des tensions, montrer que : $\dfrac{di}{dt} = -\left(\dfrac{R_1+r}{L}\right)i + \dfrac{E}{L}$.
         reasoning: |-
@@ -775,31 +810,37 @@ entries:
           - math: 'u_{R_1} = R_1\,i \qquad u_{bobine} = r\,i + L\dfrac{di}{dt}'
             note: "Loi d'Ohm pour R1 ; relation caractéristique de la bobine, avec sa résistance interne r (chapitre 2)."
           - math: 'E = R_1\,i + r\,i + L\dfrac{di}{dt} = (R_1+r)\,i + L\dfrac{di}{dt}'
-            note: "On regroupe les deux termes resistifs (chapitre 3)."
+            note: "On regroupe les deux termes résistifs (chapitre 3)."
           - math: '\boxed{\dfrac{di}{dt} = -\dfrac{R_1+r}{L}\,i + \dfrac{E}{L}}'
             note: "On isole di/dt : même équation que celle du chapitre 3, présentée sous forme résolue."
       - id: q2a
         stem: |-
+          **2-2.** La courbe de la figure 4 représente les variations de $\dfrac{di}{dt}$ en fonction de l'intensité $i$.
+
+          [[figure:2024-n-x4-figure-4]]
+
+          En s'aidant du graphe de la figure 4 :
+
           **(0,5 pt)** **2-2-1.** Vérifier que la valeur de $L$ est : $L = 2\ \text{mH}$.
         reasoning: |-
           L'équation de la question 2-1 réarrangée est $\dfrac{di}{dt}=-\dfrac{R_1+r}{L}i+\dfrac{E}{L}$ — c'est exactement la relation linéaire entre $\dfrac{di}{dt}$ et $i$ déjà présente au chapitre 3 sous la forme $\dfrac{di}{dt}=-\dfrac{R}{L}\left(i-\dfrac{E}{R}\right)$, mais ici on l'exploite en la lisant directement sur un graphe de $\dfrac{di}{dt}$ en fonction de $i$ plutôt que sur la courbe usuelle $i(t)$ — c'est exactement la troisième lecture vue au chapitre 4. En $i=0$, l'ordonnée à l'origine de cette droite vaut $E/L$ : on la lit sur la figure 4, puis on isole $L$.
         steps:
           - math: '\left.\dfrac{di}{dt}\right|_{i=0} = \dfrac{E}{L}'
-            note: "On evalue l'équation de la question 2-1 en i=0 : c'est l'ordonnée à l'origine de la figure 4."
+            note: "On évalue l'équation de la question 2-1 en i=0 : c'est l'ordonnée à l'origine de la figure 4."
           - math: '\left.\dfrac{di}{dt}\right|_{i=0} = 3\times10^{3}\ \text{A.s}^{-1}'
             note: "Lecture directe sur la figure 4 (coin supérieur gauche du segment)."
           - math: 'L = \dfrac{E}{3\times10^{3}} = \dfrac{6}{3\times10^{3}}'
             note: "On isole L."
           - math: '\boxed{L = 2\times10^{-3}\ \text{H} = 2\ \text{mH}}'
-            note: "Exactement la valeur demandee."
+            note: "Exactement la valeur demandée."
       - id: q2b
         stem: |-
           **(0,5 pt)** **2-2-2.** Déterminer la valeur de la constante de temps $\tau$ du circuit.
         reasoning: |-
-          Toujours sur la même droite de la figure 4 (même scope note qu'à la question précédente) : au point où elle coupe l'axe des abscisses, $\dfrac{di}{dt}=0$, donc l'équation de la question 2-1 donne $0=-\dfrac{R_1+r}{L}I_{max}+\dfrac{E}{L}$, d'où $R_1+r=E/I_{max}$ — la même identification qu'au chapitre 3 pour le régime permanent ($I_{max}=E/R$), appliquée ici à ce graphe plutôt qu'à un palier de $i(t)$. On lit $I_{max}=6\ \text{mA}$ à l'abscisse où la droite coupe l'axe, puis on calcule $\tau=L/(R_1+r)$ comme au chapitre 4, avec le $L$ trouvé à la question précédente.
+          Toujours sur la même droite de la figure 4 : au point où elle coupe l'axe des abscisses, $\dfrac{di}{dt}=0$, donc l'équation de la question 2-1 donne $0=-\dfrac{R_1+r}{L}I_{max}+\dfrac{E}{L}$, d'où $R_1+r=E/I_{max}$ — la même identification qu'au chapitre 3 pour le régime permanent ($I_{max}=E/R$), appliquée ici à ce graphe plutôt qu'à un palier de $i(t)$. On lit $I_{max}=6\ \text{mA}$ à l'abscisse où la droite coupe l'axe, puis on calcule $\tau=L/(R_1+r)$ comme au chapitre 4, avec le $L$ trouvé à la question précédente.
         steps:
           - math: '0 = -\dfrac{R_1+r}{L}\,I_{max} + \dfrac{E}{L} \implies R_1+r = \dfrac{E}{I_{max}}'
-            note: "Point ou la droite de la figure 4 coupe l'axe des i (di/dt = 0) : régime permanent (chapitre 3)."
+            note: "Point où la droite de la figure 4 coupe l'axe des i (di/dt = 0) : régime permanent (chapitre 3)."
           - math: 'I_{max} = 6\ \text{mA} = 6\times10^{-3}\ \text{A}'
             note: "Lecture directe sur la figure 4 (coin inférieur droit du segment)."
           - math: 'R_1+r = \dfrac{6}{6\times10^{-3}}'
@@ -836,7 +877,7 @@ entries:
   # l'ÉTABLISSEMENT seul. Ce geste (questions 2-1 à 2-3) est donc nouveau dans
   # cette banque ; pas de doublon à signaler côté dipole-rl.
   - id: bk-2025-r-x3
-    title: "Établissement et rupture du courant dans un dipôle RL protégé par une diode, puis circuit LC idéal : équation en u_R, lecture de tau et I0, continuité du courant à l'ouverture, fréquence propre"
+    title: "Établissement et rupture du courant dans un circuit RL"
     source:
       year: 2025
       session: rattrapage
@@ -926,11 +967,16 @@ entries:
         de la fréquence propre et la conservation de l'énergie sont
         réénoncées au point d'usage dans le raisonnement, avec renvoi
         nommé vers la leçon « Circuit RLC série », sans supposer le rung
-        correspondant acquis dans cette leçon-ci.
+        correspondant acquis dans cette leçon.
     intro: |-
-      **Établissement et rupture du courant dans un circuit RL, puis circuit LC idéal (examen national, session de rattrapage 2025 — Exercice 3, §1, 3,75 points).**
+      **Les deux parties sont indépendantes**
 
-      *Les deux parties de cet exercice sont indépendantes : cette partie (établissement et rupture du courant dans un circuit RL, puis circuit LC idéal formé avec la même bobine) ; la modulation d'amplitude, traitée à part sous la notion « Ondes électromagnétiques — modulation d'amplitude ».*
+      Le but de cet exercice est d'étudier :
+      - l'établissement et la rupture du courant électrique dans un circuit RL ;
+      - un circuit LC idéal ;
+      - la modulation d'amplitude.
+
+      **Partie I : L'établissement et la rupture du courant dans un circuit RL**
 
       Le dispositif schématisé dans la figure 1 ci-contre comporte :
       - Un générateur de force électromotrice $E = 10\ \text{V}$ et de résistance interne négligeable ;
@@ -939,26 +985,12 @@ entries:
       - Une diode supposée idéale de tension seuil $u_s = 0$ ;
       - Un interrupteur $K$.
 
-      À la date $t = 0$, on ferme $K$ et par suite un courant électrique d'intensité $i$ circule dans le circuit.
-
-      **Figure 1 (schéma) :** circuit à trois branches verticales entre un fil supérieur et un fil inférieur.
-      - Branche de **gauche** : le générateur, symbole cercle traversé par le fil, avec à sa gauche une flèche de tension **verticale montante** étiquetée « $E$ » ; au-dessus, sur le même fil, la flèche du courant « $i$ » **orientée vers le haut**.
-      - Fil **supérieur** : l'interrupteur $K$ (levier ouvert, étiquette « $K$ » au-dessus) entre la branche de gauche et le nœud de la branche centrale ; le fil se poursuit jusqu'à la branche de droite.
-      - Branche **centrale** : la bobine, dessinée en spires, étiquetée « $L$ » à sa gauche, avec à sa droite une flèche de tension **verticale montante** étiquetée « $u_b$ ».
-      - Branche de **droite** : en haut **la diode — triangle en trait fin (non rempli) dont la pointe est dirigée VERS LE HAUT, surmontée de la barre de cathode** ; l'anode est donc en bas (côté $R_1$) et la cathode en haut (côté fil supérieur), le sens passant allant **de $R_1$ vers le fil supérieur**. En dessous, le conducteur ohmique $R_1$ (rectangle vertical, étiquette « $R_1$ » à sa gauche).
-      - Fil **inférieur** : le conducteur ohmique $R$ (rectangle horizontal, étiquette « $R$ » au-dessous), placé **entre la branche du générateur et le nœud de la branche de la bobine** ; au-dessus de ce rectangle, la flèche de tension « $u_R$ » est **orientée vers la DROITE** (donc à contresens du courant qui, dans ce fil, revient de droite à gauche : convention récepteur, $u_R = R\,i > 0$). Le fil inférieur se prolonge ensuite, **sans autre dipôle**, du nœud de la bobine jusqu'au pied de $R_1$. Légende : « Figure 1 ».
-
-      On visualise à l'aide d'un dispositif adéquat l'évolution temporelle de la tension $u_R$. On obtient ainsi la courbe de la figure 2. La droite $(T)$ représente la tangente à la courbe au point d'abscisse $t = 0$.
-
-      **Figure 2 (courbe) :** $u_R\ (\text{V})$ en fonction de $t\ (\text{ms})$, sur quadrillage simple (pas de sous-maille), cadre de **8 divisions en largeur** et **9 divisions en hauteur**. **Abscisse** : $1\ \text{ms}$ par division, un trait sur deux chiffré ($2$ et $4$) ; le cadre va donc de $0$ à $8\ \text{ms}$. **Ordonnée** : les traits chiffrés $2{,}5$ et $5$ sont séparés par **deux** divisions — le pas est donc de **$1{,}25\ \text{V}$ par division** (et non $2{,}5$) ; le haut du cadre vaut $9 \times 1{,}25 = 11{,}25\ \text{V}$.
-
-      Courbe croissante concave partant de l'origine et tendant vers un **palier confondu avec la 8ᵉ ligne horizontale au-dessus de l'axe**, soit $u_R = 8 \times 1{,}25 = \mathbf{10\ \text{V}}$. Le palier est atteint (courbe confondue avec la ligne) à partir de $t \approx 4$–$5\ \text{ms}$.
-
-      La droite $(T)$, tangente à l'origine, est tracée depuis $(0\,;\,0)$ et **coupe le niveau du palier au droit du premier trait vertical** (le tracé passe très légèrement à gauche de ce trait). Légende : « Figure 2 ».
+      [[figure:2025-r-x3-figure-1]]
     questions:
       - id: q1
-        part: "1- Établissement du courant électrique dans le circuit RL"
         stem: |-
+          **1-** À la date $t = 0$, on ferme $K$ et par suite un courant électrique d'intensité $i$ circule dans le circuit.
+
           **1-1.** (0,5 pt) Montrer que l'équation différentielle vérifiée par la tension $u_R$ aux bornes du conducteur ohmique de résistance $R$ s'écrit : $\dfrac{du_R}{dt} + \dfrac{R}{L}u_R = \dfrac{RE}{L}$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le chapitre 3 de la leçon établit l'équation différentielle du dipôle RL en fonction du courant, $L\dfrac{di}{dt}+Ri=E$ — avec, en toute généralité, un terme résistif $r\,i$ propre à la bobine (chapitre 2). Ici l'énoncé précise que la bobine a une résistance négligeable, donc $u_{bobine}=L\dfrac{di}{dt}$ seul. L'énoncé veut en plus l'équation en $u_R(t)$, la grandeur que le dispositif de mesure enregistre réellement (figure 2), et non en $i(t)$ : il faut refaire la démarche du chapitre 3 (loi des mailles puis substitution), en choisissant $u_R$ comme inconnue.
@@ -992,10 +1024,14 @@ entries:
           - math: 'ER = R\,u_R + L\,\frac{du_R}{dt}'
             note: "On multiplie toute l'équation par R pour effacer la fraction."
           - math: '\boxed{\frac{du_R}{dt} + \frac{R}{L}\,u_R = \frac{RE}{L}}'
-            note: "On divise par L : exactement la forme demandee."
+            note: "On divise par L : exactement la forme demandée."
       - id: q2
         stem: |-
-          **1-2.** (0,75 pt) En exploitant la courbe de la figure 2, déterminer $\tau$ la constante du temps du circuit et $I_0$ l'intensité du courant en régime permanent.
+          **1-2.** On visualise à l'aide d'un dispositif adéquat l'évolution temporelle de la tension $u_R$. On obtient ainsi la courbe de la figure 2. La droite $(T)$ représente la tangente à la courbe au point d'abscisse $t = 0$.
+
+          [[figure:2025-r-x3-figure-2]]
+
+          (0,75 pt) En exploitant la courbe de la figure 2, déterminer $\tau$ la constante du temps du circuit et $I_0$ l'intensité du courant en régime permanent.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux méthodes de lecture, toutes deux données au chapitre 4, s'appliquent ici : la tangente à l'origine donne directement $\tau$, et le palier de la courbe donne la valeur en régime permanent — mais la figure 2 trace $u_R(t)$, pas $i(t)$ : il faut donc, pour $I_0$, repasser par la loi d'Ohm $i=u_R/R$ une fois le palier lu.
 
@@ -1014,7 +1050,7 @@ entries:
           - math: '\tau \approx 1{,}0\ \text{ms} = 1{,}0\times10^{-3}\ \text{s}'
             note: "Tangente (T) à l'origine : coupe le palier au premier trait vertical (méthode du chapitre 4)."
           - math: '0{,}63\times10 = 6{,}3\ \text{V} \quad \text{a } t=1{,}00\ \text{ms}'
-            note: "Controle croise par la méthode des 63% (chapitre 4) : même tau."
+            note: "Contrôle croisé par la méthode des 63% (chapitre 4) : même tau."
           - math: 'I_0 = \frac{u_{R,max}}{R} = \frac{10}{100}'
             note: "Loi d'Ohm sur le palier de la figure 2 (pas de 1,25 V/division, pas 2,5)."
           - math: '\boxed{I_0 = 0{,}1\ \text{A} = 100\ \text{mA}}'
@@ -1038,7 +1074,7 @@ entries:
           - math: 'L = 1{,}0\times10^{-3}\times100'
             note: "Application numérique : tau = 1,0 ms (question 1-2), R = 100 Ohm (donnée)."
           - math: '\boxed{L = 0{,}10\ \text{H}}'
-            note: "Valeur vérifiée, conforme a l'énoncé."
+            note: "Valeur vérifiée, conforme à l'énoncé."
       - id: q4
         stem: |-
           **1-4.** (0,75 pt) Quand le régime permanent est atteint, calculer la tension $u_{bf}$ aux bornes de la bobine et $E_m$ l'énergie qui y est emmagasinée.
@@ -1068,9 +1104,10 @@ entries:
           - math: '\boxed{E_m = 5\times10^{-4}\ \text{J} = 0{,}5\ \text{mJ}}'
             note: "Énergie emmagasinée dans la bobine en régime permanent."
       - id: q5
-        part: "2- Rupture du courant électrique dans le circuit RL"
         stem: |-
-          Le régime permanent étant établi. À un instant $t = 0$ choisi comme nouvelle origine des dates, on ouvre l'interrupteur $K$. Juste après l'ouverture de $K$ (à l'instant $t = 0^+$) :
+          **2-** Le régime permanant étant établit. A un instant $t = 0$ choisi comme nouvelle origine des dates, on ouvre l'interrupteur $K$.
+
+          Juste après l'ouverture de $K$ (à l'instant $t = 0^+$) :
 
           **2-1.** (0,25 pt) déterminer l'intensité du courant traversant la bobine.
         reasoning: |-
@@ -1107,7 +1144,7 @@ entries:
           - math: 'u_{R_1} = R_1\,i(0^+) = 1000\times0{,}1'
             note: "Loi d'Ohm sur R1, avec i(0+) = 0,1 A (question 2-1)."
           - math: '\boxed{u_{R_1} = 100\ \text{V}}'
-            note: "Valeur vérifiée, conforme a l'énoncé."
+            note: "Valeur vérifiée, conforme à l'énoncé."
       - id: q7
         stem: |-
           **2-3.** (0,25 pt) déduire la valeur de $u_{bo}$ la tension aux bornes de la bobine.
@@ -1126,16 +1163,15 @@ entries:
         steps:
           - math: 'u_{bo} + u_{diode} + u_{R_1} = 0'
             note: "Loi des mailles sur la maille bobine-diode-R1 (chapitre 3), sans générateur."
-          - math: 'u_{diode} = 0 \quad (\text{diode ideale, seuil nul, passante})'
+          - math: 'u_{diode} = 0 \quad (\text{diode idéale, seuil nul, passante})'
             note: "Donnée de l'énoncé : diode idéale de tension seuil us = 0."
           - math: 'u_{bo} = -u_{R_1} = -100'
             note: "u_R1 = 100 V (question 2-2)."
           - math: '\boxed{u_{bo} = -100\ \text{V}}'
             note: "Tension négative : la bobine restitue l'énergie stockée, elle ne la reçoit plus."
       - id: q8
-        part: "3- Circuit oscillant LC idéal"
         stem: |-
-          On forme un circuit oscillant $LC$ considéré idéal par la bobine précédente et un condensateur de capacité $C = 1\ \mu\text{F}$ totalement chargé par le générateur de f.e.m $E$.
+          **3-** On forme un circuit oscillant $LC$ considéré idéal par la bobine précédente et un condensateur de capacité $C = 1\ \mu\text{F}$ totalement chargé par le générateur de f.e.m $E$.
 
           **3-1.** (0,25 pt) Calculer $N_0$ la fréquence propre de cet oscillateur.
         reasoning: |-
@@ -1162,7 +1198,7 @@ entries:
           - math: 'LC = 0{,}10\times1\times10^{-6} = 1\times10^{-7}\ \text{s}^2'
             note: "L = 0,10 H (question 1-3), C = 1 microF (donnée)."
           - math: '\sqrt{LC} \approx 3{,}162\times10^{-4}\ \text{s}'
-            note: "Racine carree du produit LC."
+            note: "Racine carrée du produit LC."
           - math: '\boxed{N_0 = \frac{1}{2\pi\times3{,}162\times10^{-4}} \approx 503\ \text{Hz}}'
             note: "Fréquence propre de l'oscillateur LC."
       - id: q9
@@ -1188,7 +1224,7 @@ entries:
           **Le piège de cette question.** Utiliser $E$ comme s'il restait présent dans le circuit $LC$ — une fois le condensateur chargé et le circuit $LC$ formé, le générateur n'y figure plus : $E$ n'intervient plus que par la condition INITIALE qu'il a imposée au condensateur ($u_C(0)=E$), pas comme source active de ce nouveau circuit.
         steps:
           - math: '\frac12 C E^2 = \frac12 L I_m^2 \implies I_m = E\sqrt{\frac{C}{L}}'
-            note: "Conservation de l'énergie dans un circuit LC idéal (leçon Circuit RLC série, reenoncee ici)."
+            note: "Conservation de l'énergie dans un circuit LC idéal (leçon Circuit RLC série, réénoncée ici)."
           - math: '\frac{C}{L} = \frac{1\times10^{-6}}{0{,}10} = 1\times10^{-5}'
             note: "C = 1 microF (donnée), L = 0,10 H (question 1-3)."
           - math: 'I_m = 10\times\sqrt{1\times10^{-5}} = 10\times3{,}162\times10^{-3}'
@@ -1202,7 +1238,7 @@ entries:
   # (le sujet ne numérote aucun exercice) et pour la répartition du barème
   # avec la sœur bk-2012-n-x4b (content/pc/rlc-serie/bank.yaml).
   - id: bk-2012-n-x4
-    title: "Réponse d'un dipôle RL à un échelon de tension ascendant : équation différentielle et détermination de r et L par la courbe i(t)"
+    title: "Réponse d'un dipôle RL à un échelon de tension ascendant"
     source:
       year: 2012
       session: normale
@@ -1246,23 +1282,21 @@ entries:
         $L=\tau(R+r)=0{,}10\ \text{H}$ — valeurs rondes, signe qu'on lit la
         bonne courbe (aucune incohérence du sujet officiel relevée ici).
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension ascendant (examen national, session normale 2012 — Electricité, Première partie, 2,5 points sur les 4,5 de l'exercice).**
+      Dans le cadre de la réalisation d'un projet scientifique, une enseignante encadrante dans un club scientifique, propose à un groupe d'élèves de s'assurer du coefficient d'inductance $L$ et de la résistance $r$ d'une bobine $(b)$, et du taux d'influence de cette résistance sur l'énergie électrique totale d'un circuit série RLC libre.
 
-      *La Deuxième partie de cet exercice — oscillations libres dans un circuit RLC série — est indépendante de celle-ci et traitée à part, sous la notion « Circuit RLC série » (entrée du sujet 2012).*
+      **Première partie : Réponse d'un dipôle RL à un échelon de tension ascendant :**
 
-      Dans le cadre de la réalisation d'un projet scientifique, une enseignante encadrant un club scientifique propose à un groupe d'élèves de s'assurer du coefficient d'inductance $L$ et de la résistance $r$ d'une bobine $(b)$, et du taux d'influence de cette résistance sur l'énergie électrique totale d'un circuit série RLC libre.
+      Le groupe a réalisé le montage de la figure 1, qui se compose de :
+      - La bobine $(b)$ ;
+      - Résistor de résistance $R = 92\ \Omega$ ;
+      - Générateur de force électromotrice $E = 12\ \text{V}$ et de résistance négligeable.
+      - Interrupteur $K$.
 
-      Le groupe a réalisé le montage de la figure 1, qui se compose de : la bobine $(b)$ ; un résistor de résistance $R = 92\ \Omega$ ; un générateur de force électromotrice $E = 12\ \text{V}$ et de résistance négligeable ; un interrupteur $K$.
-
-      **Figure 1 (schéma).** Circuit série en boucle rectangulaire unique. Branche du haut : l'interrupteur $K$, dessiné ouvert. Branche de gauche (verticale) : le générateur, avec la flèche $E$ orientée vers le haut à l'intérieur de la boucle. Branche du bas, de gauche à droite : le résistor $R$, puis la bobine $(b)$. Branche de droite : fil nu. Aucune tension n'est fléchée sur la figure — c'est l'objet de la question 1.
-
-      À l'aide d'un matériel informatique convenable, les élèves ont obtenu expérimentalement la courbe de la figure 2, représentant les variations, en fonction du temps, de l'intensité du courant $i$ traversant le circuit.
-
-      **Figure 2 (courbe).** $i\ (\text{mA})$ en fonction de $t\ (\text{ms})$. Graduations noires en ordonnée : $0$, $40$, $80$, $120$ (traits bleus intercalaires tous les $20\ \text{mA}$). Graduations noires en abscisse : $1$, $2$, $3$, $4$, $5$ (traits bleus intercalaires tous les $0{,}5\ \text{ms}$). Courbe croissante, concave, partant de l'origine et plafonnant à $i \approx 120\ \text{mA}$, valeur atteinte vers $t \approx 5\ \text{ms}$. Droite en tirets, tangente à la courbe à l'origine, de pente $120\ \text{mA/ms}$ : elle coupe le niveau du palier $i = 120\ \text{mA}$ à $t \approx 1{,}0\ \text{ms}$.
+      [[figure:2012-n-x4-figure-1]]
     questions:
       - id: q1
         stem: |-
-          **1-** (0,5 pt) Recopier la figure 1 sur votre copie, et représenter dessus la tension $u_R$ aux bornes du résistor, et la tension $u_b$ aux bornes de la bobine, en convention récepteur.
+          **1-** (0,5 pt) Recopier la figure 1 sur votre copie, et représenter dessus, la tension $u_R$ aux bornes du résistor, et la tension $u_b$ aux bornes de la bobine, en convention récepteur.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Ce n'est pas un calcul : c'est la convention qui gouverne TOUT ce qui suit dans l'exercice (l'équation de la question 2-1 en dépend directement). En convention récepteur — la convention qui donne $u = ri + L\,di/dt$ pour la bobine (chapitre 2) — la flèche de tension d'un dipôle est orientée en sens INVERSE de la flèche du courant qui le traverse — le courant « entre » par la borne où la tension est comptée positivement.
 
@@ -1270,9 +1304,12 @@ entries:
 
           Le piège nommé de cette question. Flécher les deux tensions en sens opposés l'un de l'autre — une erreur fréquente quand on croit qu'il faut « faire le tour » de la maille en alternant les sens. Il n'y a rien à alterner : les deux dipôles sont traversés par le MÊME courant $i$, donc les deux flèches suivent la MÊME direction (toutes deux opposées à $i$), dictée uniquement par le sens de $i$, jamais par la position du dipôle dans la boucle.
       - id: q2
-        part: "2- Établir l'équation différentielle et lire r, L sur la courbe"
         stem: |-
-          **2-1-** (0,5 pt) Établir l'équation différentielle vérifiée par $i(t)$.
+          **2-** A l'aide d'un matériel informatique convenable, les élèves ont obtenu expérimentalement la courbe de la figure 2, représentant les variations, en fonction du temps, de l'intensité du courant $i$ traversant le circuit.
+
+          [[figure:2012-n-x4-figure-2]]
+
+          **2-1-** (0,5 pt) Établir l'équation différentielle verifiée par $i(t)$.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Exactement la méthode du chapitre 3 : loi des mailles sur la maille série, puis on remplace chaque tension par l'expression de son dipôle — la loi d'Ohm pour $R$ (question 1), et la relation caractéristique de la bobine $u_b = r\,i + L\dfrac{di}{dt}$ (chapitre 2), qui porte à la fois sa résistance interne $r$ et son inductance $L$. On regroupe ensuite les deux termes résistifs, qui jouent le même rôle du point de vue de la loi d'Ohm, avant de diviser par $L$.
         steps:
@@ -1281,12 +1318,12 @@ entries:
           - math: 'u_R = R\,i \qquad u_b = r\,i + L\,\frac{di}{dt}'
             note: "Loi d'Ohm pour R ; relation caractéristique de la bobine avec sa résistance interne r et son inductance L (chapitre 2)."
           - math: 'E = (R+r)\,i + L\,\frac{di}{dt}'
-            note: "On regroupe les deux termes resistifs R et r (chapitre 3)."
+            note: "On regroupe les deux termes résistifs R et r (chapitre 3)."
           - math: '\boxed{\frac{di}{dt} + \frac{R+r}{L}\,i = \frac{E}{L}}'
             note: "On divise par L : équation différentielle vérifiée par i(t)."
       - id: q3
         stem: |-
-          **2-2-** (0,5 pt) La solution de l'équation différentielle est : $i(t) = A\left(1 - e^{-\frac{t}{\tau}}\right)$. Trouver les expressions de $A$ et $\tau$ en fonction des paramètres du circuit.
+          **2-2-** (0,5 pt) La solution de l'équation différentielle est : $i(t) = A.\left(1 - e^{-\frac{t}{\tau}}\right)$, trouver les expressions de $A$ et $\tau$ en fonction des paramètres du circuit ?
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Même méthode qu'au chapitre 3 : on n'intègre rien, on identifie. La solution proposée doit vérifier l'équation de la question 2-1 : on calcule sa dérivée, on substitue, et on regroupe pour retrouver la forme de l'équation, terme à terme.
 
@@ -1298,13 +1335,13 @@ entries:
 
           Si — et seulement si — $\dfrac{1}{\tau}=\dfrac{R+r}{L}$, le terme en $e^{-t/\tau}$ s'annule exactement entre les deux occurrences, et il reste $\dfrac{R+r}{L}A=\dfrac{E}{L}$, d'où $A=\dfrac{E}{R+r}$.
         steps:
-          - math: '\tau = \frac{L}{R+r} \qquad \text{(coefficient de } i \text{ dans l''équation, chapitre 3)}'
+          - math: '\tau = \frac{L}{R+r} \qquad \text{(inverse du coefficient de } i \text{ dans l''équation, chapitre 3)}'
             note: "Identification par substitution : c'est la seule valeur de tau qui annule le terme exponentiel."
           - math: '\boxed{A = \frac{E}{R+r} \qquad \tau = \frac{L}{R+r}}'
             note: "A est la valeur du palier (régime permanent, di/dt=0) ; tau est le temps caractéristique."
       - id: q4
         stem: |-
-          **2-3-** (1 pt) Déterminer les valeurs de $r$ et $L$.
+          **2-3-** (1 pt) Détérminer les valeurs de $r$ et $L$.
         reasoning: |-
           Ce qu'on cherche et pourquoi ce geste. Les deux lectures graphiques de la figure 2 — le palier et la tangente à l'origine (chapitre 4) — donnent $I_{max}=A$ et $\tau$ ; il suffit ensuite d'inverser les deux relations de la question précédente pour en tirer $r$ puis $L$, avec $R=92\ \Omega$ et $E=12\ \text{V}$ donnés par l'énoncé.
 
@@ -1325,13 +1362,13 @@ entries:
           - math: 'I_{max} = A \approx 120\ \text{mA} \qquad \tau \approx 1{,}0\ \text{ms}'
             note: "Deux lectures graphiques indépendantes sur la figure 2 : palier et tangente à l'origine (chapitre 4)."
           - math: 'R+r = \frac{E}{A} = \frac{12}{0{,}120} = 100\ \Omega'
-            note: "On inverse A = E/(R+r) ; E = 12 V, R = 92 Ohm donnes par l'énoncé."
+            note: "On inverse A = E/(R+r) ; E = 12 V, R = 92 Ohm donnés par l'énoncé."
           - math: '\boxed{r = 100 - 92 = 8\ \Omega}'
             note: "Résistance interne de la bobine."
           - math: 'L = \tau(R+r) = 1{,}0\times10^{-3}\times100'
             note: "On inverse tau = L/(R+r)."
           - math: '\boxed{L = 0{,}10\ \text{H}}'
-            note: "Inductance de la bobine : valeur ronde, coherente avec r=8 Ohm."
+            note: "Inductance de la bobine : valeur ronde, cohérente avec r=8 Ohm."
 
   # ── bk-2017-n-x3b — 2017 N, Exercice III (Partie I) : réponse d'un dipôle RL à un échelon de tension ──
   #
@@ -1350,7 +1387,7 @@ entries:
   # ne mobilise AUCUNE valeur de la Partie II ; le litige $F_p$ n'a aucune
   # incidence sur le dipôle RL de la Partie I.
   - id: bk-2017-n-x3b
-    title: "Réponse d'un dipôle RL à un échelon de tension : établissement, rupture, résistance interne, inductance et énergie emmagasinée"
+    title: "Réponse d'un dipôle RL à un échelon de tension"
     source:
       year: 2017
       session: normale
@@ -1399,37 +1436,34 @@ entries:
         (avec un espace parasite après la parenthèse ouvrante), reconduits
         verbatim dans l'intro ci-dessous.
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension (examen national, session normale 2017, Exercice III — Partie I, 3,25 points sur les 5,00 de l'exercice).**
+      *Nous utilisons quotidiennement des appareils électriques et électroniques qui contiennent des circuits comprenant des conducteurs ohmiques, des bobines, des condensateurs et des circuits intégrés réalisant des opérations mathématiques ou logiques.*
 
-      *La Partie II de cet exercice — la modulation d'amplitude — est indépendante de celle-ci et vit déjà en banque sous la notion « Ondes électromagnétiques — modulation d'amplitude » (entrée du sujet 2017). Rien de ce qui suit n'en dépend.*
+      *L'objectif de cet exercice est d'étudier dans sa première partie, l'établissement et la rupture du courant dans un dipôle RL et dans sa deuxième partie, l'étude de la modulation d'amplitude.*
 
-      Nous utilisons quotidiennement des appareils électriques et électroniques qui contiennent des circuits comprenant des conducteurs ohmiques, des bobines, des condensateurs et des circuits intégrés réalisant des opérations mathématiques ou logiques. Pour étudier la réponse d'un dipôle RL à un échelon de tension, le professeur de physique a réalisé avec ses élèves le montage électrique schématisé sur la figure 1, qui comporte :
+      **Les deux parties sont indépendantes**
 
+      **Partie I : Réponse d'un dipôle RL à un échelon de tension**
+
+      Pour étudier la réponse d'un dipôle RL à un échelon de tension, le professeur de physique a réalisé avec ses élèves le montage électrique schématisé sur la figure 1 qui comporte :
       - Un générateur idéal de tension de force électromotrice $E = 6{,}5\ \text{V}$ ;
       - Une bobine d'inductance $L$ et de résistance $r$ ;
       - Un conducteur ohmique de résistance $R = 60\ \Omega$ ;
       - Un interrupteur $K$ à double position.
 
-      **Figure 1 (schéma).** Circuit en boucle : le générateur $E$ (branche de gauche), un interrupteur $K$ à double position — la position $(1)$ ferme la boucle sur le générateur, la position $(2)$ court-circuite la branche du générateur et referme la boucle directement sur elle-même —, puis, en série, la bobine $(L,r)$ et le conducteur ohmique $R$.
-
-      **1-** Dans une première étape, le professeur étudie l'établissement du courant dans une bobine en mettant l'interrupteur $K$ sur la position(1).
-
-      **2.** Dans une deuxième étape, le professeur étudie la rupture du courant dans la bobine. Lorsque le régime permanent est atteint, il bascule, à un instant $t=0$, l'interrupteur $K$ sur la position ( 2) en prenant les précautions nécessaires. Avec un système informatisé d'acquisition, il obtient la courbe de figure 2 représentant les variations de la tension $u_R(t)$ aux bornes du conducteur ohmique. La droite $(T)$ représente la tangente à la courbe à l'origine des temps.
-
-      **Figure 2 (courbe $u_R(t)$ après la bascule sur la position (2), et sa tangente à l'origine).** Axe des abscisses $t\,(\text{ms})$, gradué $2$ · $4$ · $6$ · $8$ ; axe des ordonnées $u_R\,(\text{V})$, gradué $2$ · $4$ · $6$. Courbe décroissante, exponentielle, partant de $(0\ ;\ 6{,}00\ \text{V})$ et tendant vers $0$. Droite $(T)$ en tirets, tangente à la courbe à l'origine, coupant l'axe des temps à $t \approx 2{,}8\ \text{ms}$.
+      [[figure:2017-n-x3-figure-1]]
     questions:
       - id: q1
-        part: "1.1 — Convention récepteur"
         stem: |-
-          **(0,25 pt)** Recopier le schéma de la figure 1, et représenter en convention récepteur la tension $u_R$ aux bornes du conducteur ohmique.
+          **1-** Dans une première étape, le professeur étudie l'établissement du courant dans une bobine en mettant l'interrupteur $K$ sur la position (1).
+
+          **1.1-** **(0,25 pt)** Recopier le schéma de la figure 1, et représenter en convention récepteur, la tension $u_R$ aux bornes du conducteur ohmique.
         reasoning: |-
           La convention récepteur — celle qui donne $u = ri + L\,di/dt$ pour la bobine (chapitre 2) — dit que la flèche de tension d'un dipôle est orientée en sens INVERSE de la flèche du courant qui le traverse. Le conducteur ohmique $R$ est traversé, comme la bobine, par le même courant $i$ (ils sont en série) : sur la figure 1 recopiée, on flèche $u_R$ le long du fil, en sens inverse de $i$, entre les deux bornes de $R$.
 
           Le piège nommé de cette question. Flécher $u_R$ dans le même sens que $i$ — ce serait la convention générateur, réservée au dipôle qui fournit l'énergie (ici, uniquement le générateur $E$). $R$ et la bobine sont deux récepteurs : leurs deux flèches de tension pointent toutes deux à contre-sens de $i$, jamais dans son sens.
       - id: q2
-        part: "1.2 — L'intensité en régime permanent"
         stem: |-
-          **(0,5 pt)** Trouver, en fonction des paramètres du circuit, l'expression de l'intensité du courant $I_p$ en régime permanent.
+          **1.2-** **(0,5 pt)** Trouver, en fonction des paramètres du circuit, l'expression de l'intensité du courant $I_p$ en régime permanent.
         reasoning: |-
           Comme au chapitre 3, en régime permanent le courant ne varie plus : $\dfrac{di}{dt}=0$, et le terme inductif de la bobine disparaît (chapitre 2) — elle se comporte alors comme un simple résistor de résistance $r$. Le circuit se réduit à trois éléments en série : le générateur $E$, le résistor $R$ et la résistance interne $r$ de la bobine. La loi d'Ohm globale donne directement $I_p$.
 
@@ -1437,9 +1471,16 @@ entries:
 
           Le piège nommé de cette question. Oublier $r$ et répondre $I_p = E/R$ : la constante de temps et le régime permanent sont pilotés par la résistance TOTALE de la boucle, jamais par le seul résistor ajouté — exactement le piège que les questions suivantes (2.3-a) exploitent pour en extraire $r$.
       - id: q3
-        part: "2.1 — L'équation différentielle de la rupture"
         stem: |-
-          **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_R(t)$.
+          **2.** Dans une deuxième étape, le professeur étudie la rupture du courant dans la bobine.
+
+          Lorsque le régime permanent est atteint, il bascule, à un instant $t = 0$, l'interrupteur $K$ sur la position (2) en prenant les précautions nécessaires.
+
+          Avec un système informatisé d'acquisition, il obtient la courbe de figure 2 représentant les variations de la tension $u_R(t)$ aux bornes du conducteur ohmique. La droite $(T)$ représente la tangente à la courbe à l'origine des temps.
+
+          [[figure:2017-n-x3-figure-2]]
+
+          **2.1-** **(0,5 pt)** Établir l'équation différentielle vérifiée par la tension $u_R(t)$.
         reasoning: |-
           À la bascule sur la position (2), le générateur est retiré de la boucle (schéma) : il ne reste que $R$ et la bobine $(L,r)$, refermées sur elles-mêmes — exactement le cas de « la rupture du courant » traité au chapitre 4 de la leçon, avec $R' = R+r$ comme résistance totale de la maille de secours.
 
@@ -1458,11 +1499,10 @@ entries:
           - math: 'u_R = R\,i \implies \frac{di}{dt} = \frac{1}{R}\frac{du_R}{dt}'
             note: "Loi d'Ohm pour changer de variable, i vers u_R."
           - math: '\boxed{\frac{du_R}{dt} + \frac{R+r}{L}\,u_R = 0}'
-            note: "Équation différentielle demandee, après multiplication par R."
+            note: "Équation différentielle demandée, après multiplication par R."
       - id: q4
-        part: "2.2 — Identifier tau par substitution"
         stem: |-
-          **(0,5 pt)** La solution de cette équation différentielle est $u_R(t) = R.I_p.e^{-\frac{t}{\tau}}$. Trouver l'expression de $\tau$.
+          **2.2-** **(0,5 pt)** La solution de cette équation différentielle est $u_R(t) = R.I_p.e^{-\frac{t}{\tau}}$. Trouver l'expression de $\tau$.
         reasoning: |-
           Comme au chapitre 3 (méthode de vérification par substitution), on calcule la dérivée de la solution proposée et on reporte dans l'équation de la question précédente pour identifier $\tau$.
 
@@ -1483,9 +1523,10 @@ entries:
           - math: '\boxed{\tau = \frac{L}{R+r}}'
             note: "Même résistance totale R+r qu'au régime permanent (question 1.2)."
       - id: q5
-        part: "2.3-a — Lire r sur la courbe"
         stem: |-
-          **(0,5 pt)** En exploitant la courbe de la figure 2, montrer que la résistance $r$ de la bobine est $r = 5\ \Omega$.
+          **2.3-** En exploitant la courbe de la figure 2 :
+
+          **a -** **(0,5 pt)** Montrer que la résistance $r$ de la bobine est $r = 5\ \Omega$.
         reasoning: |-
           La courbe part de $u_R(0) = 6{,}00\ \text{V}$ (figure 2) — c'est la tension aux bornes de $R$ à l'instant même de la bascule, quand le courant vaut encore $I_p$ (continuité du courant dans la bobine, chapitre 2 : il ne peut pas sauter). D'où une première lecture, par la loi d'Ohm :
 
@@ -1502,24 +1543,22 @@ entries:
           - math: '\boxed{r = 5\ \Omega}'
             note: "Résistance interne de la bobine."
       - id: q6
-        part: "2.3-b — Vérifier L par la tangente"
         stem: |-
-          **(0,5 pt)** Vérifier que la valeur de l'inductance de la bobine est $L = 182\ \text{m H}$.
+          **b -** **(0,5 pt)** Vérifier que la valeur de l'inductance de la bobine est $L = 182\ \text{mH}$.
         reasoning: |-
           Comme au chapitre 4, la tangente à l'origine de la courbe exponentielle coupe l'axe des temps exactement à $t = \tau$ (elle part de la même ordonnée que la courbe, avec la pente initiale de la décroissance). Sur la figure 2, cette lecture donne $\tau \approx 2{,}8\ \text{ms}$. On retrouve $L$ en inversant $\tau = L/(R+r)$ (question 2.2), avec $R+r = 65\ \Omega$ (question 2.3-a).
 
           $$L = \tau\,(R+r) = 2{,}8\times10^{-3}\times65$$
         steps:
           - math: '\tau \approx 2{,}8\ \text{ms}'
-            note: "Tangente à l'origine de la figure 2 (méthode du chapitre 4) : coupe l'axe des temps a t = tau."
+            note: "Tangente à l'origine de la figure 2 (méthode du chapitre 4) : coupe l'axe des temps à t = tau."
           - math: 'L = \tau\,(R+r) = 2{,}8\times10^{-3}\times65'
             note: "On inverse tau = L/(R+r) (question 2.2), R+r = 65 Ohm (question 2.3-a)."
           - math: '\boxed{L \approx 0{,}182\ \text{H} = 182\ \text{mH}}'
-            note: "Valeur vérifiée, conforme a celle imposée par l'énoncé."
+            note: "Valeur vérifiée, conforme à celle imposée par l'énoncé."
       - id: q7
-        part: "2.4 — L'énergie magnétique à l'instant t1 = tau"
         stem: |-
-          **(0,5 pt)** Trouver la valeur de l'énergie $E_m$ emmagasinée par la bobine à l'instant $t_1 = \tau$.
+          **2.4-** **(0,5 pt)** Trouver la valeur de l'énergie $E_m$ emmagasinée par la bobine à l'instant $t_1 = \tau$.
         reasoning: |-
           Comme au chapitre 5, l'énergie emmagasinée dans la bobine vaut $E_m = \frac{1}{2}Li^2$, avec l'intensité INSTANTANÉE $i(t_1)$ — pas $I_p$, la valeur de régime permanent qui n'a plus cours après la bascule. Pendant la rupture, le courant décroît (chapitre 4) comme la tension : $i(t) = I_p\,e^{-t/\tau}$, la même loi exponentielle que $u_R(t)$ puisque $u_R = R\,i$.
 
@@ -1532,7 +1571,7 @@ entries:
           Le piège nommé de cette question. Utiliser $I_p = 0{,}100\ \text{A}$ directement dans $\frac{1}{2}Li^2$, en oubliant que l'instant demandé, $t_1=\tau$, se situe APRÈS la bascule, en pleine décroissance — le courant y vaut $I_p\,e^{-1} \approx 0{,}368\,I_p$, pas $I_p$ lui-même. Utiliser $I_p$ sans décroissance donnerait une énergie près de $7{,}4$ fois trop grande ($e^2 \approx 7{,}39$).
         steps:
           - math: 'i(\tau) = I_p\,e^{-1} = 0{,}100\times e^{-1} \approx 3{,}68\times10^{-2}\ \text{A}'
-            note: "Décroissance exponentielle du courant après la bascule (chapitre 4), evaluee a t = tau."
+            note: "Décroissance exponentielle du courant après la bascule (chapitre 4), évaluée à t = tau."
           - math: 'E_m = \frac{1}{2}\,L\,i(\tau)^2 = \frac{1}{2}\times0{,}182\times(3{,}68\times10^{-2})^2'
             note: "Chapitre 5 : énergie emmagasinée, avec le courant INSTANTANÉ i(tau), pas I_p."
           - math: '\boxed{E_m \approx 1{,}23\times10^{-4}\ \text{J}}'
@@ -1550,7 +1589,7 @@ entries:
   # Le § 2 réutilise les valeurs établies ici (L = 0,2 H, r = 10 Ω, R = 90 Ω)
   # — dépendance dite dans son intro, pas re-démontrée là-bas.
   - id: bk-2015-r-x3
-    title: "Réponse d'un dipôle RL à un échelon de tension : f.é.m., constante de temps et résistance interne lues sur les courbes, et vérification de L"
+    title: "Réponse d'un dipôle RL à un échelon de tension ascendant"
     source:
       year: 2015
       session: rattrapage
@@ -1588,13 +1627,9 @@ entries:
         jamais une autorité : le plafond de preuve est la double chaîne de
         mesure concordante.
     intro: |-
-      **Réponse d'un dipôle RL à un échelon de tension ascendant (examen national, session de rattrapage 2015 — Exercice 3, § 1, 2,00 points sur les 04,5 de l'exercice complet).**
+      Les résistors, les condensateurs et les bobines, sont parmi les composants essentiels entrant dans la composition de plusieurs appareils électroniques qu'on utilise dans notre vie quotidienne.
 
-      *Le § 2 de cet exercice — les oscillations libres dans un circuit RLC série — vit sous la notion « RLC série » (entrée du sujet 2015) ; il réutilise les valeurs établies ici.*
-
-      Les résistors, les condensateurs et les bobines, sont parmi les composants essentiels entrant dans la composition de plusieurs appareils électroniques qu'on utilise dans notre vie quotidienne. *(La virgule après « les bobines » est telle qu'imprimée — défaut du sujet officiel, sans incidence)*
-
-      Le but de cet exercice est de déterminer les deux grandeurs caractérisant une bobine, et à l'étude d'un circuit électrique oscillant librement, pour déterminer la capacité d'un condensateur. *(Anacoluthe telle qu'imprimée — défaut du sujet officiel, sans incidence)*
+      Le but de cet exercice est de déterminer les deux grandeurs caractérisant une bobine, et à l'étude d'un circuit électrique oscillant librement, pour déterminer la capacité d'un condensateur.
 
       **1- Réponse d'un dipôle RL à un échelon de tension ascendant :**
 
@@ -1604,16 +1639,15 @@ entries:
       - Un résistor de résistance $R = 90\ \Omega$ ;
       - Un interrupteur $K$.
 
-      On ferme l'interrupteur à l'instant $t = 0$. Le suivi de l'évolution des tensions $u_R$ aux bornes du résistor et la tension $U_{PN}$ aux bornes du générateur, permet de tracer les courbes $u_R(t)$ et $U_{PN}(t)$ de la figure 2 ci-dessous. *(La casse mixte $u_R$/$U_{PN}$ et la tournure « des tensions … et la tension …, permet » sont telles qu'imprimées — défauts du sujet officiel, sans incidence)*
+      [[figure:2015-r-x3-figure-1]]
 
-      **Figure 1 (le circuit).** Circuit rectangulaire à une maille : au coin haut-gauche, le nœud $P$ ; sur la branche du haut, l'interrupteur $K$ ; sur la branche droite, de haut en bas, la bobine ($L$, $r$) puis le résistor $R$ ; au coin bas-gauche, le nœud $N$ ; sur la branche gauche, le générateur (cercle traversé d'une flèche), avec à sa gauche une grande flèche vers le haut étiquetée $E$, et au-dessus, sur le fil montant vers $P$, une petite flèche étiquetée $i$.
+      On ferme l'interrupteur à l'instant $t = 0$. Le suivi de l'évolution des tensions $u_R$ aux bornes du résistor et la tension $U_{PN}$ aux bornes du générateur, permet de tracer les courbes $u_R(t)$ et $U_{PN}(t)$ de la figure 2 ci-dessous.
 
-      **Figure 2 (les courbes).** Quadrillage fin ; axe vertical « $U_{PN}$ , $u_R$ (V) » avec les étiquettes « 1 » et « 5 » sur deux lignes majeures ; axe horizontal « t (ms) » avec « 0 », « 2 », « 10 » — soit **1 carreau majeur = 1 V** et **1 carreau majeur = 2 ms** (cadre 0–12 V × 0–20 ms). Deux courbes : une **droite horizontale** à $10{,}0\ \text{V}$ ($U_{PN}$), et une **exponentielle croissante** ($u_R$) partant de $0$, qui passe par $\approx 5{,}7\ \text{V}$ à $t = 2\ \text{ms}$ et sature à $9{,}0\ \text{V}$ — un carreau SOUS la droite.
+      [[figure:2015-r-x3-figure-2]]
     questions:
       - id: q1-1
-        part: "1 — Réponse du dipôle RL à un échelon de tension"
         stem: |-
-          **1-1-** (0,25 pt) Recopier sur la copie, le schéma du circuit de la figure 1, et représenter dessus la tension $u_R$ en convention récepteur. *(La virgule après « Recopier sur la copie » est telle qu'imprimée — défaut du sujet officiel, sans incidence)*
+          **1-1-** (0,25 pt) Recopier sur la copie, le schéma du circuit de la figure 1, et représenter dessus la tension $u_R$ en convention récepteur.
         reasoning: |-
           En convention récepteur (chapitre 2 — la même convention qui donne $u = ri + L\,di/dt$ pour la bobine), la flèche de tension d'un dipôle est orientée en **sens INVERSE** de la flèche du courant qui le traverse.
 
@@ -1623,7 +1657,6 @@ entries:
 
           Le piège nommé de cette question. Dessiner $u_R$ dans le même sens que $i$ : ce serait la convention GÉNÉRATEUR, celle qu'on réserve à la source. Avec la mauvaise convention, $u_R = -Ri$ au lieu de $+Ri$, et tous les signes de la loi des mailles du § basculent — un quart de point qui en coûte bien plus en aval.
       - id: q1-2a
-        part: "1-2 — Exploitation du document de la figure 2"
         stem: |-
           **1-2-** Par exploitation du document de la figure 2, déterminer :
 
@@ -1636,7 +1669,7 @@ entries:
           Le piège nommé de cette question. Lire $E$ sur l'ASYMPTOTE de $u_R$ ($9{,}0\ \text{V}$) : en régime permanent, $u_R$ ne vaut pas $E$ mais $E - r\,I_p$ — l'écart d'un volt entre les deux courbes est précisément ce que la bobine « confisque » par sa résistance interne, et c'est lui qui portera la question 1-2c.
         steps:
           - math: 'U_{PN} = E\ \text{(générateur idéal)}'
-            note: "Un générateur idéal impose sa f.e.m. a ses bornes, quel que soit le courant."
+            note: "Un générateur idéal impose sa f.e.m. à ses bornes, quel que soit le courant."
           - math: '\boxed{E = 10\ \text{V}}'
             note: "Lecture de la droite horizontale de la figure 2 (10 carreaux de 1 V)."
       - id: q1-2b
@@ -1654,7 +1687,7 @@ entries:
           - math: 'u_R(\tau) = 0{,}63\times u_R^{\infty} = 0{,}63\times9{,}0 \approx 5{,}7\ \text{V}'
             note: "63 pourcent de l'ASYMPTOTE de u_R (9,0 V), pas de E (10 V) -- chapitre 4."
           - math: '\boxed{\tau = 2\ \text{ms}}'
-            note: "La courbe u_R passe par 5,7 V a t = 2 ms (étiquette imprimée sur l'axe)."
+            note: "La courbe u_R passe par 5,7 V à t = 2 ms (étiquette imprimée sur l'axe)."
       - id: q1-2c
         stem: |-
           **c-** (0,75 pt) La résistance $r$ de la bobine.
@@ -1676,7 +1709,7 @@ entries:
           - math: 'I_p = \frac{u_R^{\infty}}{R} = \frac{9{,}0}{90} = 0{,}10\ \text{A}'
             note: "Courant permanent, lu sur l'asymptote de u_R (loi d'Ohm dans le resistor)."
           - math: 'E = (R+r)\,I_p \implies r = \frac{E - u_R^{\infty}}{I_p} = \frac{10-9{,}0}{0{,}10}'
-            note: "Loi des mailles en régime permanent (chapitre 3) : di/dt = 0, la bobine se réduit a r."
+            note: "Loi des mailles en régime permanent (chapitre 3) : di/dt = 0, la bobine se réduit à r."
           - math: '\boxed{r = 10\ \Omega}'
             note: "Le volt manquant entre U_PN et u_R infini, converti en ohms."
       - id: q1-3
@@ -1698,7 +1731,7 @@ entries:
           - math: 'L = \tau\,(R+r) = 2\times10^{-3}\times100'
             note: "tau = 2 ms (question 1-2b), R + r = 90 + 10 ohms (question 1-2c)."
           - math: '\boxed{L = 0{,}2\ \text{H}}'
-            note: "La valeur a vérifier retombe exactement : chaîne de lectures coherente."
+            note: "La valeur à vérifier retombe exactement : chaîne de lectures cohérente."
 
   # ── bk-2013-r-x3 — 2013 R, Electricité, première expérience : réponse d'un dipôle RL à un échelon de tension ──
   #
@@ -1730,7 +1763,7 @@ entries:
   # r = k − R' = 208,4 − 200). Deux chaînes totalement indépendantes, même
   # nombre — c'est ce qui rend ce sujet remarquablement solide.
   - id: bk-2013-r-x3
-    title: "Bobine d'un haut-parleur soumise à un échelon de tension : équation différentielle en u_R, homogénéité de la constante de temps, résistance interne et inductance lues sur l'oscillogramme"
+    title: "Détermination des deux caractéristiques d'une bobine de haut-parleur : première expérience"
     source:
       year: 2013
       session: rattrapage
@@ -1796,35 +1829,29 @@ entries:
         lui a trouvé quatre défauts de raisonnement documentés — aucune
         valeur de cette entrée n'en provient.
     intro: |-
-      **Détermination des deux caractéristiques d'une bobine de haut-parleur — première expérience (examen national, session de rattrapage 2013 — exercice « Electricité », 2,25 points sur 05,00).**
+      La bobine est l'une des principales constituants des hauts-parleurs qui se trouvent dans la pluspart des appareils audio.
 
-      *La seconde expérience du même exercice — oscillations amorties dans un circuit RLC série, 2,75 pt — est indépendante et vit sous « Circuit RLC série », entrée du sujet 2013. Elle réutilise la bobine étudiée ici. 2,25 + 2,75 = 5,00, le barème imprimé.*
-
-      La bobine est l'une des principales constituants *(sic)* des hauts-parleurs qui se trouvent dans la pluspart *(sic, pour « plupart »)* des appareils audio. Le but de cet exercice est de déterminer les deux caractéristiques d'une bobine d'un haut-parleur, en réalisant deux expériences différentes.
+      Le but de cet exercice est de déterminer les deux caractéristiques d'une bobine d'un haut-parleur, en réalisant deux expériences différentes.
 
       **Première expérience :**
 
-      Un haut-parleur contient une bobine de coefficient d'inductance $L$ et de résistance interne $r$. Pour déterminer ces deux grandeurs, on a réalisé le montage électrique représenté sur la **figure 1**, où : $E = 12\ \text{V}$ et $R = 42\ \Omega$.
+      Un haut-parleur contient une bobine de coefficient d'inductance $L$ et de résistance interne $r$. Pour déterminer ces deux grandeurs, on a réalisé le montage électrique représenté sur la figure 1, où : $E = 12\ \text{V}$ et $R = 42\ \Omega$.
 
-      Juste après la fermeture du circuit, on visualise à l'aide d'un dispositif informatique convenable, l'évolution de la tension $u_R$ en fonction du temps (**figure 2**).
+      [[figure:2013-r-x3-figure-1]]
 
-      **Figure 1 — le montage.** Une boucle rectangulaire. **Branche haute** : depuis le coin haut-gauche, un interrupteur $K$ (ouvert, étiqueté au-dessus), puis un point noir $A$ au coin haut-droit. **Branche droite**, de haut en bas : un rectangle vertical (le résistor) étiqueté $R$ à sa gauche, avec à sa droite une flèche verticale vers le haut étiquetée $u_R$ ; sous le rectangle, un point noir $B$ ; puis la bobine (quatre arches) étiquetée $(L,\,r)$ à sa gauche ; en bas, un point noir $C$. **Branche gauche** : le générateur, figuré par un grand cercle traversé par le fil vertical, avec à sa droite une flèche verticale vers le haut étiquetée $E$ ; **sous** le cercle, sur le fil, une flèche verticale vers le haut étiquetée $i$. *(Le courant sort du générateur par le haut, passe par $K$, traverse $R$ de $A$ vers $B$, puis la bobine de $B$ vers $C$.)*
+      Juste après la fermeture du circuit, on visualise à l'aide d'un dispositif informatique convenable, l'évolution de la tension $u_R$ en fonction du temps. (Figure 2)
 
-      **Figure 2 — l'oscillogramme $u_R(t)$, décrit pour être exploité.** Tracé sur papier millimétré.
-
-      - **axe vertical** $u_R\ (\text{V})$, graduations chiffrées $2$, $6$, $10$ ; **axe horizontal** $t\ (\text{ms})$, graduations chiffrées $0$, $5$, $15$, $25$ *(le $10$, le $20$, le $30$ et le $35$ ne sont pas chiffrés)* ;
-      - **quadrillage** : maille fine bleue, lignes fortes tous les $2\ \text{V}$ et toutes les $5\ \text{ms}$ ; cadre $t \in [0\,;\,40]\ \text{ms}$, $u_R \in [0\,;\,13]\ \text{V}$ ;
-      - **la courbe** part de l'origine, croît de façon exponentielle et s'aplatit sur un **plateau horizontal atteint vers $t \approx 25\ \text{ms}$**, posé exactement sur la ligne forte $u_R = 10\ \text{V}$ ;
-      - points de repère utiles, mesurés sur le tracé : $u_R = 2\ \text{V}$ à $t \approx 0{,}90\ \text{ms}$ et $u_R = 6\ \text{V}$ à $t \approx 3{,}67\ \text{ms}$.
+      [[figure:2013-r-x3-figure-2]]
+    note_maison: |-
+      **La résistance de la question 3-1.** $r$ est la résistance de la bobine : la version arabe du sujet le dit en toutes lettres, la traduction française a perdu le complément.
     questions:
       - id: q1
-        part: "Electricité — Première expérience (dipôle RL soumis à un échelon de tension)"
         stem: |-
-          **1-** (0,75 pt) Montrer que la tension $u_R$ aux bornes du résistor verifie *(sic, pour « vérifie »)* l'équation différentielle :
+          **1-** (0,75 pt) Montrer que la tension $u_R$ aux bornes du résistor vérifie l'équation différentielle :
 
           $$\tau\,\frac{du_R}{dt} + u_R = A$$
 
-          en exprimant les constantes $A$ et $\tau$ en fonctions *(sic, pour « fonction »)* des paramètres du circuit.
+          en exprimant les constantes $A$ et $\tau$ en fonctions des paramètres du circuit.
         reasoning: |-
           **La méthode, en trois gestes, et c'est toujours la même** (chapitre 3) : loi des mailles, remplacement de chaque tension par sa loi caractéristique, puis remplacement de l'inconnue intermédiaire par celle que la question demande.
 
@@ -1864,13 +1891,13 @@ entries:
           - math: 'u_R = R\,i \qquad u_b = r\,i + L\,\frac{di}{dt}'
             note: "Loi d'Ohm pour le resistor ; relation caractéristique de la bobine réelle (chapitre 2), avec ses deux termes."
           - math: 'i = \frac{u_R}{R} \qquad \frac{di}{dt} = \frac{1}{R}\frac{du_R}{dt}'
-            note: "On exprime l'intensité avec la variable demandee par la question."
+            note: "On exprime l'intensité avec la variable demandée par la question."
           - math: 'E = u_R + \frac{r}{R}u_R + \frac{L}{R}\frac{du_R}{dt}'
             note: "Substitution : il ne reste plus que u_R et sa dérivée."
           - math: '\frac{L}{R}\frac{du_R}{dt} + \frac{R+r}{R}\,u_R = E'
             note: "On regroupe les termes en u_R."
           - math: '\boxed{\frac{L}{R+r}\frac{du_R}{dt} + u_R = \frac{E\,R}{R+r}}'
-            note: "Division par (R+r)/R pour ramener le coefficient de u_R a 1 : la forme demandee apparaît."
+            note: "Division par (R+r)/R pour ramener le coefficient de u_R à 1 : la forme demandée apparaît."
           - math: '\boxed{\tau = \frac{L}{R+r} \qquad A = \frac{E\,R}{R+r}}'
             note: "Identification. Attention : la constante de temps porte sur la résistance TOTALE de la maille."
       - id: q2
@@ -1895,9 +1922,10 @@ entries:
 
           **Pourquoi la question est posée, et ce n'est pas une formalité.** Une équation différentielle du type $\tau\,\dfrac{dy}{dt} + y = A$ n'a de sens que si $\tau$ est un temps : sinon les deux termes de gauche ne s'additionnent pas. La vérification valide donc rétrospectivement la question 1 — et elle prépare la question 3-2, où $\tau$ sera **lue en millisecondes** sur un axe des temps.
       - id: q3
-        part: "3- Trouver :"
         stem: |-
-          **3-1-** (0,5 pt) Trouver la valeur de la résistance $r$. *(L'original arabe précise « la résistance électrique $r$ **de la bobine** » ; le complément est tombé dans l'édition française — sans ambiguïté, $r$ n'étant défini que là.)*
+          **3-** Trouver :
+
+          **3-1-** (0,5 pt) La valeur de la résistance $r$.
         reasoning: |-
           **Ce que le régime permanent dit.** Longtemps après la fermeture, le courant ne varie plus : $\dfrac{du_R}{dt} = 0$, et l'équation de la question 1 se réduit d'un coup à
 
@@ -1924,14 +1952,14 @@ entries:
           - math: '\frac{du_R}{dt} = 0 \implies u_R(\infty) = A = \frac{E\,R}{R+r}'
             note: "Régime permanent : la dérivée s'annule dans l'équation différentielle de la question 1."
           - math: 'u_R(\infty) = 10{,}00\ \text{V}'
-            note: "Lecture du plateau sur la figure 2, pose exactement sur une ligne forte du quadrillage."
+            note: "Lecture du plateau sur la figure 2, posé exactement sur une ligne forte du quadrillage."
           - math: 'R + r = \frac{E\,R}{u_R(\infty)} = \frac{12\times 42}{10} = 50{,}4\ \Omega'
             note: "Résistance totale de la maille, tirée de la lecture du plateau."
           - math: '\boxed{r = R\left(\frac{E}{u_R(\infty)} - 1\right) = 42\left(\frac{12}{10}-1\right) = 8{,}4\ \Omega}'
-            note: "Résistance interne de la bobine. Retrouvee par voie algébrique dans la seconde expérience : r = k - R prime = 208,4 - 200."
+            note: "Résistance interne de la bobine. Retrouvée par voie algébrique dans la seconde expérience : r = k - R prime = 208,4 - 200."
       - id: q4
         stem: |-
-          **3-2-** (0,5 pt) Trouver la valeur du coefficient d'inductance $L$ de la bobine.
+          **3-2-** (0,5 pt) La valeur du coefficient d'inductance $L$ de la bobine.
         reasoning: |-
           La question 1 a donné $\tau = \dfrac{L}{R+r}$ ; il suffit de la lire à l'envers, $L = \tau\,(R+r)$. Tout est disponible : $R + r = 50{,}4\ \Omega$ vient d'être établi (question 3-1), il ne manque que $\tau$ — et $\tau$ se **lit** sur la figure 2.
 
@@ -1954,10 +1982,10 @@ entries:
           **Le piège de cette question.** Utiliser $R$ seul ($42\ \Omega$) au lieu de $R + r$ : on trouverait $0{,}168\ \text{H}$, soit $17\ \%$ d'erreur. La constante de temps du dipôle RL porte toujours sur la résistance **totale** de la maille — c'est le point que la question 1 avait établi, et qui est réutilisé ici.
         steps:
           - math: '\tau = \frac{L}{R+r} \implies L = \tau\,(R+r)'
-            note: "Expression de tau établie a la question 1, lue a l'envers."
+            note: "Expression de tau établie à la question 1, lue à l'envers."
           - math: '0{,}632\times u_R(\infty) = 0{,}632\times 10{,}00 = 6{,}32\ \text{V} \implies \tau = 4{,}00\ \text{ms}'
             note: "Lecture de la constante de temps sur la figure 2 par la méthode des 63 pourcent (chapitre 4)."
           - math: '\tau = 4{,}00\ \text{ms} = 4{,}00\times10^{-3}\ \text{s} \qquad R + r = 42 + 8{,}4 = 50{,}4\ \Omega'
-            note: "Conversion en secondes, et résistance totale établie a la question 3-1."
+            note: "Conversion en secondes, et résistance totale établie à la question 3-1."
           - math: '\boxed{L = 4{,}00\times10^{-3}\times 50{,}4 \approx 0{,}20\ \text{H}}'
-            note: "Inductance de la bobine, 0,2016 H. Retrouvee a 0,7 pourcent par la seconde expérience (0,200 H)."
+            note: "Inductance de la bobine, 0,2016 H. Retrouvée à 0,7 pourcent par la seconde expérience (0,200 H)."

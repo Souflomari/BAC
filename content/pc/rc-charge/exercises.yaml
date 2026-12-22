@@ -33,7 +33,9 @@ exercises:
 
       On réalise un montage série constitué d'un générateur idéal de tension de force électromotrice $E = 10\ \text{V}$, d'un condensateur de capacité $C$ initialement déchargé, d'un conducteur ohmique de résistance $R$, et d'un interrupteur $K$ à double position. On place $K$ sur la position (1) à l'instant choisi comme origine des dates ($t = 0$) : le condensateur se charge à travers $R$.
 
-      Un système d'acquisition informatisé trace la courbe d'évolution de la charge $q(t)$ du condensateur. Sur cette courbe, l'axe des ordonnées $q$ est gradué en microcoulombs ($25,\ 50,\ 75,\ 100\ \mu\text{C}$) et l'axe des abscisses $t$ en millisecondes ($0,\ 1,\ 2,\ 3,\ 4\ \text{ms}$). La courbe part de $0$ et croît de façon exponentielle vers un palier horizontal (asymptote) à $q = 100\ \mu\text{C}$. La droite $(T)$ est la tangente à la courbe à la date $t = 0$ ; elle coupe l'asymptote $q = 100\ \mu\text{C}$ au voisinage de $t = 1\ \text{ms}$.
+      Un système d'acquisition informatisé trace la courbe d'évolution de la charge $q(t)$ du condensateur. La droite $(T)$ est la tangente à la courbe à la date $t = 0$.
+
+      [[figure:2019-n-x3-figure-2]]
     questions:
       - id: q1
         part: "Partie I — Étude de la charge : établir le modèle"

@@ -209,7 +209,7 @@ entries:
   # ── bk-2019-n-x2 — 2019 N, Exercice 2 : équation à paramètre, rotation, milieu, perpendicularité ──
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir EDITORIAL NOTE en tête.
   - id: bk-2019-n-x2
-    title: "Équation à paramètre complexe, rotation et perpendicularité"
+    title: "Équation à paramètre complexe et configuration du plan"
     source:
       year: 2019
       session: normale
@@ -232,14 +232,15 @@ entries:
         sommet de leçon r-bac (exercises.yaml, marqueur [[exercise:r-bac]] à
         R7) — recoupement assumé, voir EDITORIAL NOTE en tête de fichier.
     intro: |-
-      **Nombres complexes (examen national, session normale 2019, Sciences Mathématiques).**
+      Soit $m$ un nombre **complexe non réel** ($m \in \mathbb{C} - \mathbb{R}$)
 
-      Soit $m$ un nombre complexe **non réel** ($m \in \mathbb{C} - \mathbb{R}$).
+      **I –** On considère dans $\mathbb{C}$, l'équation d'inconnue $z$ définie par :
 
-      L'exercice se déroule en deux temps. La **partie I** étudie une équation du second degré dont un coefficient dépend de $m$ : on montre que son discriminant ne s'annule pas, on calcule ses deux racines, puis on lit le module et un argument de leur somme. La **partie II** place ces mêmes nombres dans le plan complexe et en fait une configuration géométrique (rotation, milieu, orthogonalité, point d'intersection). Le fil conducteur : un rapport de deux affixes encode à la fois un rapport de longueurs (son module) et un angle (son argument) — l'outil central du chapitre (chapitre 7).
+      $$(E)\ :\ z^2 - (1+i)(1+m)z + 2im = 0$$
+    note_maison: |-
+      Un rapport de deux affixes code à la fois un rapport de longueurs (son module) et un angle (son argument) : c'est l'outil central du chapitre (chapitre 7), et c'est lui qui relie les deux parties de l'exercice.
     questions:
       - id: q1a
-        part: "Partie I — L'équation $(E)\\ :\\ z^2 - (1+i)(1+m)z + 2im = 0$"
         stem: |-
           **(0,25 pt)** Montrer que le discriminant de l'équation $(E)$ est non nul.
         reasoning: |-
@@ -257,7 +258,7 @@ entries:
             note: "m non réel donc m ≠ 1 : le discriminant ne s'annule pas."
       - id: q1b
         stem: |-
-          **(0,5 pt)** Déterminer $z_1$ et $z_2$, les deux solutions de l'équation $(E)$.
+          **(0,5 pt)** Déterminer $z_1$ et $z_2$, les deux solutions de l'équation $(E)$
         reasoning: |-
           Pour résoudre, il faut une **racine carrée** du discriminant, c'est-à-dire un complexe $\delta$ tel que $\delta^2 = \Delta$. Ici on n'a rien à chercher : $\Delta = 2i(m-1)^2$ est déjà un carré, car $2i = (1+i)^2$. Donc $\Delta = \big[(1+i)(m-1)\big]^2$ et une racine carrée est $\delta = (1+i)(m-1)$.
 
@@ -270,9 +271,10 @@ entries:
           - math: 'z_1 = \frac{(1+i)(2m)}{2} = (1+i)m, \qquad z_2 = \frac{(1+i)(2)}{2} = 1+i'
             note: "Signe + : (1+m)+(m−1) = 2m. Signe − : (1+m)−(m−1) = 2."
       - id: q2a
-        part: "Partie I (suite) — On suppose $m = e^{i\\theta}$ avec $0 < \\theta < \\pi$"
         stem: |-
-          **(0,5 pt)** Déterminer le module et un argument de $z_1 + z_2$.
+          On suppose dans cette question que $m = e^{i\theta}$ avec $0 < \theta < \pi$
+
+          **(0,5 pt)** Déterminer le module et un argument de $z_1 + z_2$
         reasoning: |-
           La somme se factorise : $z_1 + z_2 = (1+i)m + (1+i) = (1+i)(m+1)$. Le module d'un produit est le produit des modules, l'argument d'un produit est la somme des arguments (chapitre 3) — on traite donc les deux facteurs séparément.
 
@@ -288,7 +290,7 @@ entries:
             note: "Module positif (cos(θ/2) > 0) ; argument π/4 + θ/2."
       - id: q2b
         stem: |-
-          **(0,25 pt)** Montrer que si $z_1 z_2 \in \mathbb{R}$, alors $z_1 + z_2 = 2i$.
+          **(0,25 pt)** Montrer que si $z_1 z_2 \in \mathbb{R}$ alors $z_1 + z_2 = 2i$
         reasoning: |-
           On calcule d'abord le produit : $z_1 z_2 = (1+i)m \times (1+i) = (1+i)^2 m = 2im$ (encore $(1+i)^2=2i$). Dire que $z_1 z_2 = 2im$ est réel, c'est dire que $im$ est réel, donc que $m$ est un imaginaire pur.
 
@@ -303,11 +305,14 @@ entries:
           - math: 'z_1 + z_2 = (1+i)(m+1) = (1+i)(i+1) = (1+i)^2 = 2i'
             note: "On remplace m = i : la somme vaut 2i."
       - id: q1a2
-        part: "Partie II — Le plan complexe $(O;\\vec{u},\\vec{v})$ : $a=1+i$, $b=(1+i)m$, $c=1-i$"
         stem: |-
-          $A$, $B$, $C$ ont pour affixes $a=1+i$, $b=(1+i)m$, $c=1-i$. $D$ est l'image de $B$ par la rotation de centre $O$ et d'angle $\dfrac{\pi}{2}$, et $\Omega$ est le milieu de $[CD]$.
+          **II –** Le plan complexe est rapporté à un repère orthonormé direct $(O;\vec{u},\vec{v})$
 
-          **(0,5 pt)** Montrer que l'affixe du point $\Omega$ est $\omega = \dfrac{(1-i)(1-m)}{2}$.
+          On considère les points suivants :
+
+          $A$ le point d'affixe $a = 1+i$, $B$ le point d'affixe $b = (1+i)m$, $C$ le point d'affixe $c = 1-i$, $D$ l'image du point $B$ par la rotation de centre $O$ et d'angle $\dfrac{\pi}{2}$ et $\Omega$ le milieu du segment $[CD]$.
+
+          **(0,5 pt)** Montrer que l'affixe du point $\Omega$ est $\omega = \dfrac{(1-i)(1-m)}{2}$
         reasoning: |-
           Deux outils, chacun déjà construit. **La rotation de centre $O$ et d'angle $\dfrac{\pi}{2}$** s'écrit $z \mapsto e^{i\pi/2}z = iz$ (chapitre 6). Donc l'affixe de $D$ est $d = i\,b$.
 
@@ -321,7 +326,7 @@ entries:
             note: "Affixe du milieu = moyenne des affixes ; on factorise par (1−i)."
       - id: q1b2
         stem: |-
-          **(0,25 pt)** Calculer $\dfrac{b-a}{\omega}$.
+          **(0,25 pt)** Calculer $\dfrac{b-a}{\omega}$
         reasoning: |-
           On exprime numérateur et dénominateur en facteurs simples. Le numérateur $b-a = (1+i)m - (1+i) = (1+i)(m-1)$ ; le dénominateur $\omega = \dfrac{(1-i)(1-m)}{2}$. Le facteur $(m-1)$ (au signe près, car $1-m = -(m-1)$) se simplifie.
 
@@ -335,7 +340,7 @@ entries:
             note: "(1+i)/(1−i) = i (méthode du conjugué)."
       - id: q1c2
         stem: |-
-          **(0,5 pt)** En déduire que $(O\Omega) \perp (AB)$ et que $AB = 2\,O\Omega$.
+          **(0,5 pt)** En déduire que $(O\Omega) \perp (AB)$ et que $AB = 2\,O\Omega$
         reasoning: |-
           Le nombre $\dfrac{b-a}{\omega} = \dfrac{b-a}{\omega - 0}$ est le rapport de l'affixe de $\vec{AB}$ à celle de $\vec{O\Omega}$. Comme tout rapport de deux affixes de vecteurs, il **encode deux informations** (chapitre 7) : son **module** est le rapport des longueurs $\dfrac{AB}{O\Omega}$, et son **argument** est l'angle $(\vec{O\Omega}, \vec{AB})$.
 
@@ -348,8 +353,9 @@ entries:
           - math: '\arg\!\left(\frac{b-a}{\omega}\right) = \arg(-2i) = -\frac{\pi}{2} = \big(\vec{O\Omega},\,\vec{AB}\big) \implies (O\Omega)\perp(AB)'
             note: "Argument ±π/2 : les directions sont orthogonales."
       - id: q2a2
-        part: "Partie II (suite) — La droite $(O\\Omega)$ coupe $(AB)$ au point $H$ d'affixe $h$"
         stem: |-
+          La droite $(O\Omega)$ coupe la droite $(AB)$ au point $H$ d'affixe $h$
+
           **(0,5 pt)** Montrer que $\dfrac{h-a}{b-a}$ est un réel et que $\dfrac{h}{b-a}$ est un imaginaire pur.
         reasoning: |-
           Deux appartenances, deux traductions par un rapport de complexes (chapitre 7).
@@ -368,7 +374,7 @@ entries:
             note: "Réel × (i/2) = imaginaire pur."
       - id: q2b2
         stem: |-
-          **(0,25 pt)** En déduire $h$ en fonction de $m$.
+          **(0,25 pt)** En déduire $h$ en fonction de $m$
         reasoning: |-
           On pose $\dfrac{h-a}{b-a} = t$ (réel, question 2a) et $\dfrac{h}{b-a} = is$ (imaginaire pur, $s$ réel). La différence des deux fait disparaître $h$ :
           $$\frac{h}{b-a} - \frac{h-a}{b-a} = \frac{a}{b-a} = is - t.$$
@@ -383,7 +389,7 @@ entries:
 
   # ── bk-2020-n-x3 — 2020 N, Exercice 3 : cubique à racine donnée, rotations d'angle π/2 ──
   - id: bk-2020-n-x3
-    title: "Équation du troisième degré à paramètre, rotations d'angle π/2"
+    title: "Équation du troisième degré à paramètre et trois centres de rotation"
     source:
       year: 2020
       session: normale
@@ -405,14 +411,19 @@ entries:
         glyphes mojibake confirmés sans incidence sur les valeurs
         transcrites).
     intro: |-
-      **Nombres complexes (examen national, session normale 2020, Sciences Mathématiques).**
+      Soit $m$ un nombre complexe non nul.
 
-      Soit $m$ un nombre complexe **non nul**.
+      **Première partie :**
 
-      La **première partie** résout une équation du troisième degré dont $m$ est, par construction, une solution donnée — il reste à factoriser et résoudre le facteur restant. La **deuxième partie** place les deux autres racines comme affixes des points $A$ et $B$, puis construit trois centres de rotation d'angle $\dfrac{\pi}{2}$ ($P$, $Q$, $R$) et compare deux longueurs et deux directions — encore une fois via un unique rapport de complexes (chapitre 7).
+      On considère dans $\mathbb{C}$ l'équation d'inconnue $z$ :
+
+      $$(E)\ :\ z^3 - 2mz^2 + 2m^2 z - m^3 = 0$$
+    note_maison: |-
+      **Première partie.** Une solution, $m$, est donnée par l'énoncé : il reste à factoriser, puis à résoudre le facteur du second degré.
+
+      **Deuxième partie.** La comparaison de $OQ$ et $PR$, longueurs et directions, tient en un seul rapport de complexes (chapitre 7).
     questions:
       - id: q1
-        part: "Première partie — L'équation $(E)\\ :\\ z^3 - 2mz^2 + 2m^2 z - m^3 = 0$"
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{C}$ l'équation $(E)$ (On remarque que $m$ est une solution de l'équation $(E)$).
         reasoning: |-
@@ -423,15 +434,16 @@ entries:
           - math: '(E)\ :\ z^3-2mz^2+2m^2z-m^3=(z-m)(z^2-mz+m^2)'
             note: "m est racine (donné) : on factorise par (z−m). On vérifie en développant : ça redonne bien (E)."
           - math: 'z^2-mz+m^2=0 \implies \Delta = m^2-4m^2=-3m^2 = \big(im\sqrt3\big)^2'
-            note: "Discriminant du facteur restant. Comme au sujet 2019 (r-bac) de cette notion : −3m² est déjà un carré, ici celui de im√3."
+            note: "Discriminant du facteur restant. Comme au sujet de 2019 : −3m² est déjà un carré, ici celui de im√3."
           - math: 'z = \dfrac{m \pm im\sqrt3}{2} = \dfrac{m(1\pm i\sqrt3)}{2}'
             note: "Formule (−b±δ)/(2a), avec −b=m ici, δ=im√3."
           - math: 'S = \left\{\, m,\ \ \dfrac{m(1+i\sqrt3)}{2},\ \ \dfrac{m(1-i\sqrt3)}{2} \,\right\}'
             note: "Les trois solutions de (E) : m (donnée) et les deux racines du facteur quadratique."
       - id: q2a
-        part: "Première partie (suite) — $z_1$ et $z_2$, les deux autres solutions de $(E)$, autres que $m$"
         stem: |-
-          **(0,25 pt)** Vérifier que : $\dfrac{1}{z_1} + \dfrac{1}{z_2} = \dfrac{1}{m}$.
+          On note $z_1$ et $z_2$ les deux autres solutions de l'équation $(E)$ autre que $m$.
+
+          **(0,25 pt)** Vérifier que : $\dfrac{1}{z_1} + \dfrac{1}{z_2} = \dfrac{1}{m}$
         reasoning: |-
           Pas besoin de reprendre les valeurs explicites : les relations coefficients-racines (Viète) sur $z^2-mz+m^2=0$ donnent directement la somme et le produit de $z_1$ et $z_2$. En regroupant $\dfrac1{z_1}+\dfrac1{z_2}$ au même dénominateur, on retombe exactement sur ces deux quantités.
         steps:
@@ -445,7 +457,7 @@ entries:
         reasoning: |-
           On relit d'abord la question 1 en forme exponentielle : $1+i\sqrt3 = 2e^{i\pi/3}$ et $1-i\sqrt3=2e^{-i\pi/3}$, donc $z_1=me^{i\pi/3}$ et $z_2=me^{-i\pi/3}$ (ce sont d'ailleurs exactement les affixes $a$ et $b$ de la partie II — pas un hasard).
 
-          Reste à mettre $m$ lui-même sous forme exponentielle. Même geste qu'au sujet 2019 (r-bac) de cette notion, question 2a : on factorise $1+e^{i\pi/3}$ par l'angle moitié $e^{i\pi/6}$, ce qui fait apparaître $2\cos\dfrac{\pi}{6}$.
+          Reste à mettre $m$ lui-même sous forme exponentielle. Même geste qu'au sujet de 2019, question 2a : on factorise $1+e^{i\pi/3}$ par l'angle moitié $e^{i\pi/6}$, ce qui fait apparaître $2\cos\dfrac{\pi}{6}$.
         steps:
           - math: 'z_1 = \dfrac{m(1+i\sqrt3)}{2} = m\,e^{i\pi/3}, \qquad z_2 = \dfrac{m(1-i\sqrt3)}{2} = m\,e^{-i\pi/3}'
             note: "Relecture de la question 1 en forme exponentielle : $1+i√3 = 2e^{iπ/3}$ et $1−i√3 = 2e^{−iπ/3}$."
@@ -456,8 +468,15 @@ entries:
           - math: 'z_2 = \sqrt3\,e^{i\pi/6}\times e^{-i\pi/3} = \sqrt3\,e^{-i\pi/6} = \dfrac{3}{2} - i\dfrac{\sqrt3}{2}'
             note: "π/6−π/3=−π/6 ; cos(π/6)=√3/2, sin(π/6)=1/2."
       - id: q3
-        part: "Deuxième partie — $A(a=m\\,e^{i\\pi/3})$, $B(b=m\\,e^{-i\\pi/3})$ ; $P$, $Q$, $R$ centres des rotations d'angle $\\pi/2$ ($O\\to A$, $A\\to B$, $B\\to O$)"
         stem: |-
+          **Deuxième partie :**
+
+          Le plan complexe est rapporté à un repère orthonormé direct $(O;\vec{u},\vec{v})$.
+
+          On considère les points $A$ et $B$ d'affixes respectives $a = m\,e^{i\frac{\pi}{3}}$ et $b = m\,e^{-i\frac{\pi}{3}}$.
+
+          On note $P$ le centre de la rotation d'angle $\dfrac{\pi}{2}$ qui transforme $O$ en $A$, $Q$ le centre de la rotation d'angle $\dfrac{\pi}{2}$ qui transforme $A$ en $B$, et $R$ le centre de la rotation d'angle $\dfrac{\pi}{2}$ qui transforme $B$ en $O$.
+
           **(0,25 pt)** Montrer que les points $O$, $A$ et $B$ ne sont pas alignés.
         reasoning: |-
           Chapitre 7 : $O$, $A$, $B$ sont alignés si et seulement si le rapport $\dfrac{b}{a}$ (rapport des affixes de $\vec{OB}$ et $\vec{OA}$) est réel. Ici $a$ et $b$ ont même module ($|m|$) mais des arguments opposés : le rapport se simplifie en une exponentielle pure, d'argument non nul et non égal à $\pi$ — donc pas réel.
@@ -521,7 +540,7 @@ entries:
 
   # ── bk-2022-n-x2 — 2022 N, Exercice 2 : équation avec j, transformation φ, triangle équilatéral ──
   - id: bk-2022-n-x2
-    title: "Équation avec la racine cubique de l'unité, transformation et triangle équilatéral"
+    title: "Équation avec le nombre j, transformation du plan et triangle PQR"
     source:
       year: 2022
       session: normale
@@ -545,14 +564,15 @@ entries:
         explicitement ; la présente entrée re-dérive Δ indépendamment
         (question 2a ci-dessous) et confirme la forme restituée.
     intro: |-
-      **Nombres complexes (examen national, session normale 2022, Sciences Mathématiques).**
+      Soit $m$ un nombre complexe non nul donné et $j = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\,i = e^{i\frac{2\pi}{3}}$.
 
-      Soit $m$ un nombre complexe non nul donné et $j = -\dfrac12 + \dfrac{\sqrt3}{2}\,i = e^{i\frac{2\pi}{3}}$.
+      **I –** On considère dans l'ensemble $\mathbb{C}$ l'équation d'inconnue $z$ :
 
-      La **partie I** résout une équation du second degré dont les coefficients utilisent $j$, puis étudie une puissance élevée de la somme des racines. La **partie II** construit, à partir d'une transformation $\varphi$ du plan et de trois milieux $P$, $Q$, $R$, une relation caractéristique qui, relue à travers le chapitre 7, prouve que le triangle $PQR$ est équilatéral.
+      $$(E_m)\ :\ z^2 + mj^2 z + m^2 j = 0$$
+    note_maison: |-
+      La relation $p + qj + rj^2 = 0$ se relit à travers le chapitre 7 : c'est elle qui donne la nature du triangle $PQR$.
     questions:
       - id: q1
-        part: "Partie I — L'équation $(E_m)\\ :\\ z^2 + mj^2 z + m^2 j = 0$"
         stem: |-
           **(0,5 pt)** Vérifier que : $j^3 = 1$ et $1 + j + j^2 = 0$.
         reasoning: |-
@@ -566,9 +586,9 @@ entries:
             note: "Les parties imaginaires s'annulent deux à deux ; il reste 1−½−½=0."
       - id: q2a
         stem: |-
-          **(0,25 pt)** Montrer que le discriminant de l'équation $(E_m)$ est : $\Delta = \big(m(1-j)\big)^2$.
+          **(0,25 pt)** Montrer que le discriminant de l'équation $(E_m)$ est : $\Delta = \big(m(1-j)\big)^2$
         reasoning: |-
-          Même geste qu'au sujet 2019 (r-bac) de cette notion : calculer $\Delta = b^2-4ac$, puis reconnaître un carré parfait dans le résultat. Ici $j^4$ se ramène à $j$ via $j^3=1$ (question 1), et $(1-j)^2$ se simplifie via $1+j+j^2=0$ (même question).
+          Même geste qu'au sujet de 2019 : calculer $\Delta = b^2-4ac$, puis reconnaître un carré parfait dans le résultat. Ici $j^4$ se ramène à $j$ via $j^3=1$ (question 1), et $(1-j)^2$ se simplifie via $1+j+j^2=0$ (même question).
         steps:
           - math: '\Delta = (mj^2)^2-4\times1\times m^2j = m^2j^4-4m^2j'
             note: "Δ=b²−4ac, avec a=1, b=mj², c=m²j."
@@ -611,8 +631,11 @@ entries:
           - math: '(z_1+z_2)^{2022} = \big(\sqrt2\big)^{2022}e^{i\,3\pi/2}, \qquad e^{i3\pi/2}=-i'
             note: "Argument 3π/2 : c'est un imaginaire pur (axe imaginaire, direction −i)."
       - id: q4
-        part: "Partie II — La transformation $\\varphi$ : $M(z)\\mapsto M'(z')$ avec $z' = (1+j)z$"
         stem: |-
+          **II –** Le plan complexe est muni d'un repère orthonormé direct $(O;\vec{u},\vec{v})$.
+
+          Soit $\varphi$ la transformation du plan complexe qui à tout point $M(z)$ fait correspondre le point $M'(z')$ tel que : $z' = (1+j)z$.
+
           **(0,25 pt)** Déterminer la nature et les éléments caractéristiques de l'application $\varphi$.
         reasoning: |-
           $\varphi$ a la forme $z\mapsto cz$ étudiée au chapitre 6, avec $c=1+j$. On calcule $c$ en forme exponentielle : sa partie réelle et sa partie imaginaire sont exactement $\cos\dfrac{\pi}{3}$ et $\sin\dfrac{\pi}{3}$, donc $c=e^{i\pi/3}$, de module $1$. Un module $1$ signifie qu'il n'y a aucune homothétie (chapitre 6) : $\varphi$ est une rotation pure.
@@ -625,7 +648,9 @@ entries:
             note: "z′=cz avec |c|=1 : rotation pure, de centre O (z=0 fixe) et d'angle arg(c)=π/3 (chapitre 6)."
       - id: q5
         stem: |-
-          **(0,75 pt)** On considère les points $A$, $B$ et $C$ d'affixes respectives $m$, $mj$ et $mj^2$, et $A'(a')$, $B'(b')$, $C'(c')$ leurs images par $\varphi$. Montrer que : $a' = -mj^2$, $b' = -m$ et $c' = -mj$.
+          On considère les points $A$, $B$ et $C$ d'affixes respectives $m$, $mj$ et $mj^2$, et on note $A'(a')$, $B'(b')$ et $C'(c')$ les images respectives des points $A$, $B$ et $C$ par l'application $\varphi$, et soient $P(p)$, $Q(q)$ et $R(r)$ les milieux respectifs des segments $[BA']$, $[CB']$ et $[AC']$.
+
+          **(0,75 pt)** Montrer que : $a' = -mj^2$, $b' = -m$ et $c' = -mj$.
         reasoning: |-
           Il suffit d'appliquer $\varphi$ (question précédente) à chacun des trois points, en remplaçant systématiquement $1+j$ par $-j^2$ (l'identité $1+j+j^2=0$, question 1, réécrite) : cela fait apparaître des puissances de $j$ supérieures à $2$, qu'on ramène ensuite avec $j^3=1$.
         steps:
@@ -639,7 +664,7 @@ entries:
             note: "φ(C) ; j⁴=j³×j=j."
       - id: q6
         stem: |-
-          **(0,25 pt)** Soient $P(p)$, $Q(q)$ et $R(r)$ les milieux respectifs de $[BA']$, $[CB']$ et $[AC']$. Montrer que : $p + qj + rj^2 = 0$.
+          **(0,25 pt)** Montrer que : $p + qj + rj^2 = 0$.
         reasoning: |-
           Chaque milieu s'écrit comme la moyenne des deux affixes qui le définissent, en réutilisant $a'$, $b'$, $c'$ de la question précédente. En multipliant $q$ par $j$ et $r$ par $j^2$ (et en simplifiant avec $j^3=1$), les six termes de la somme $p+qj+rj^2$ s'annulent exactement deux à deux — un télescopage complet.
         steps:
@@ -658,7 +683,7 @@ entries:
           - math: 'j^2=-1-j \implies p+qj+r(-1-j)=0 \implies (p-r)+j(q-r)=0'
             note: "On substitue j² (identité 1+j+j²=0)."
           - math: '\dfrac{p-r}{q-r} = -j'
-            note: "On isole le rapport (Q ≠ R, sinon deux des trois milieux coïncident, ce que la question précédente exclut par construction)."
+            note: "On isole le rapport (Q ≠ R : avec les expressions de la question précédente, q − r = m(j²+j−2)/2 = −3m/2, non nul)."
           - math: '-j = -\left(-\tfrac12+\tfrac{\sqrt3}{2}i\right) = \tfrac12-\tfrac{\sqrt3}{2}i = e^{-i\pi/3}'
             note: "Forme exponentielle de −j : module 1, argument −π/3."
           - math: '\left|\dfrac{p-r}{q-r}\right|=1 \ \text{et}\ \arg\!\left(\dfrac{p-r}{q-r}\right) = -\dfrac{\pi}{3}\ [2\pi] \implies PQR\ \text{équilatéral}'
@@ -666,7 +691,7 @@ entries:
 
   # ── bk-2024-n-x3 — 2024 N, Exercice 3 : équation à paramètre α, orthogonalité, lieu géométrique ──
   - id: bk-2024-n-x3
-    title: "Équation à paramètre, orthogonalité en O et lieu géométrique"
+    title: "Équation à paramètre α et triangle OM₁M₂"
     source:
       year: 2024
       session: normale
@@ -687,16 +712,17 @@ entries:
         caractère-par-caractère conforme au scan ; glyphes mojibake
         confirmés sans incidence sur les valeurs transcrites).
     intro: |-
-      **Nombres complexes (examen national, session normale 2024, Sciences Mathématiques).**
+      Le plan complexe est rapporté à un repère orthonormé direct $(O;\vec{u},\vec{v})$.
 
-      Le plan complexe est rapporté à un repère orthonormé direct $(O,\vec u,\vec v)$. On considère dans $\mathbb{C}$ l'équation d'inconnue $z$ :
+      On considère dans $\mathbb{C}$ l'équation d'inconnue $z$ :
 
       $$(E_\alpha)\ :\ z^2 - 2iz + \alpha = 0 \qquad \text{où } \alpha \in \mathbb{C}$$
 
-      La **partie I** étudie $(E_\alpha)$ en général : discriminant, condition de deux solutions distinctes, somme et produit des racines. La **partie II** place $\Omega(\alpha)$, $M_1(z_1)$ et $M_2(z_2)$ dans le plan et cherche, pour finir, l'ensemble des $\alpha$ qui rendent le triangle $OM_1M_2$ rectangle en $O$ — une synthèse qui réutilise chaque résultat de la partie précédente.
+      **Partie I :**
+    note_maison: |-
+      La partie I traite $(E_\alpha)$ en général. La dernière question de la partie II est une synthèse : elle réutilise le discriminant, la somme et le produit des racines, et la condition sur $|z_1 - z_2|$.
     questions:
       - id: q1a
-        part: "Partie I — L'équation $(E_\\alpha)\\ :\\ z^2 - 2iz + \\alpha = 0$"
         stem: |-
           **(0,25 pt)** Montrer que le discriminant de l'équation $(E_\alpha)$ est $\Delta = -4(1 + \alpha)$.
         reasoning: |-
@@ -729,8 +755,13 @@ entries:
           - math: 'z_1z_2 = \dfrac{c}{a} = \alpha'
             note: "Viète, produit."
       - id: q3a
-        part: "Partie II — $\\Omega(\\alpha)$, $M_1(z_1)$, $M_2(z_2)$ ; on suppose $\\alpha = m^2-2m$ avec $m\\in\\mathbb{R}$"
         stem: |-
+          **Partie II :**
+
+          Soient $\Omega$, $M_1$ et $M_2$ les points d'affixes respectivement $\alpha$, $z_1$ et $z_2$.
+
+          On suppose que $\alpha = m^2 - 2m$ avec $m \in \mathbb{R}$.
+
           **(0,5 pt)** Déterminer $z_1$ et $z_2$ en fonction de $m$.
         reasoning: |-
           On remplace $\alpha$ par $m^2-2m$ dans $\Delta=-4(1+\alpha)$ : l'expression $1+m^2-2m$ est l'identité remarquable $(m-1)^2$, donc $\Delta$ se réduit à un carré parfait — encore le même geste qu'aux questions précédentes de cette notion, avec $2i(m-1)$ comme racine carrée.
@@ -754,8 +785,9 @@ entries:
           - math: 'O,\ M_1,\ M_2\ \text{alignés}'
             note: "Trois points portés par la même droite (l'axe imaginaire) sont alignés."
       - id: q4a
-        part: "Partie II (suite) — on suppose désormais que $O$, $M_1$, $M_2$ ne sont pas alignés"
         stem: |-
+          On suppose que les points $O$, $M_1$ et $M_2$ ne sont pas alignés.
+
           **(0,25 pt)** Montrer que $\dfrac{z_1}{z_2}$ est un imaginaire pur si et seulement si $\mathrm{Re}\!\left(z_1\overline{z_2}\right) = 0$.
         reasoning: |-
           Sous l'hypothèse de non-alignement, $z_1$ et $z_2$ sont tous deux non nuls (sinon un des deux points serait $O$ lui-même). On multiplie donc $\dfrac{z_1}{z_2}$ par $\dfrac{\overline{z_2}}{\overline{z_2}}$ (méthode du conjugué, chapitre 1) : le dénominateur devient le réel positif $|z_2|^2$, qui ne change ni le signe ni la nullité de la partie réelle du numérateur.
@@ -793,7 +825,6 @@ entries:
           - math: '\dfrac{z_1}{z_2}\ \text{imaginaire pur} \iff \mathrm{Re}\!\left(z_1\overline{z_2}\right)=0 \iff |z_1-z_2|^2=4 \iff |z_1-z_2|=2'
             note: "On enchaîne avec l'équivalence de la question (a) ; le module est positif, donc |z1−z2|²=4 équivaut à |z1−z2|=2."
       - id: q5a
-        part: "Partie II (fin) — retour au cas général de $(E_\\alpha)$"
         stem: |-
           **(0,25 pt)** Montrer que : $(z_1 - z_2)^2 = \Delta$.
         reasoning: |-
@@ -829,7 +860,7 @@ entries:
   # ── bk-2024-r-x3 — 2024 RATTRAPAGE, Exercice 3 : équation paramétrée par m, rotation, homothétie, cocyclicité par le birapport ──
   # DEUXIÈME entrée de session RATTRAPAGE de cette banque (voir SCOPE NOTE 3 en tête de fichier).
   - id: bk-2024-r-x3
-    title: 'Équation paramétrée, rotation, homothétie et cocyclicité'
+    title: "Équation à paramètre m, rotation et homothétie"
     source:
       year: 2024
       session: rattrapage
@@ -873,20 +904,17 @@ entries:
         alignés — le « si et seulement si » de la question 3 est donc exact
         tel qu'imprimé, sans cas dégénéré à retrancher.
     intro: |-
-      **Nombres complexes (examen national Sciences Mathématiques, session de rattrapage 2024, Exercice 3 — 3,5 points).**
-
       Soit $m \in \mathbb{C}^*$
 
-      **Partie I.** On considère dans $\mathbb{C}$ l'équation d'inconnue $z$
+      **Partie I :** On considère dans $\mathbb{C}$ l'équation d'inconnue $z$
 
       $$(E)\ :\ z^2 - (2+i)mz + m^2(1+i) = 0$$
+    note_maison: |-
+      **Partie I.** Le discriminant se factorise par $m^2$ : le reste est un calcul numérique d'une ligne (chapitre 1, « Résoudre une équation du second degré dans $\mathbb{C}$ »).
 
-      **Partie II.** Le plan complexe est rapporté à un repère orthonormé direct $(O, \vec{e_1}, \vec{e_2})$. On pose $z_1 = m$ et $z_2 = m(1+i)$. Soit $M_1$ le point d'affixe $z_1$, $M_2$ le point d'affixe $z_2$, $M_3(z_3)$ l'image du point $O$ par la rotation de centre $M_2$ et d'angle $\left(-\dfrac{\pi}{2}\right)$, et $M_4(z_4)$ l'image du point $M_1$ par l'homothétie de centre $O$ et de rapport $k$ $\left(k \in \mathbb{R}^* - \{1\}\right)$.
-
-      **Ce que fait cet exercice.** Tout est paramétré par un complexe $m$ quelconque — et c'est le sujet lui-même qui organise sa disparition. La partie I résout une équation dont les trois coefficients dépendent de $m$ : le discriminant se factorise par $m^2$ et le reste est un calcul numérique d'une ligne (chapitre 1, « Résoudre une équation du second degré dans $\mathbb{C}$ »). La partie II place les racines dans le plan, leur applique une rotation et une homothétie (chapitre 6), puis demande un produit de quatre rapports d'affixes où **chaque** différence se factorise par $m$ : $m$ se simplifie entièrement et il ne reste qu'une fonction de $k$. Ce n'est pas un hasard — multiplier par $m$ est une rotation-homothétie de centre $O$ (chapitre 6), qui ne change ni les rapports de longueurs ni les angles. Le fil conducteur reste celui du chapitre : un rapport de deux affixes encode un rapport de longueurs et un angle (chapitre 7) ; ici on en prend deux, à deux sommets différents, et leur quotient devient un test de cocyclicité.
+      **Partie II.** Dans le produit des rapports d'affixes, **chaque** différence se factorise par $m$ : $m$ se simplifie entièrement et il ne reste qu'une fonction de $k$. Ce n'est pas un hasard : multiplier par $m$ est une rotation-homothétie de centre $O$ (chapitre 6), qui ne change ni les rapports de longueurs ni les angles. Un rapport de deux affixes encode un rapport de longueurs et un angle (chapitre 7) ; ici on en prend deux, à deux sommets différents, et leur produit devient un test de cocyclicité.
     questions:
       - id: q1a
-        part: 'Partie I — L''équation $(E)\ :\ z^2-(2+i)mz+m^2(1+i)=0$, avec $m\in\mathbb{C}^*$'
         stem: |-
           **(0,25 pt)** Vérifier que le discriminant de l'équation $(E)$ est $\Delta = (im)^2$
         reasoning: |-
@@ -943,11 +971,10 @@ entries:
           - math: 'm+(1+i)m = (2+i)m = -\dfrac{b}{a}, \qquad m\times(1+i)m = (1+i)m^2 = \dfrac{c}{a}'
             note: "Contrôle par somme et produit des racines (chapitre 1) : les deux coïncident avec les coefficients."
       - id: q2
-        part: 'Partie I (suite) — le cas $m = re^{i\theta}$ ($r \in \mathbb{R}_+^*$, $\theta \in \mathbb{R}$)'
         stem: |-
-          **(0,5 pt)** Soient $z_1$ et $z_2$ les deux solutions de $(E)$.
+          Soient $z_1$ et $z_2$ les deux solutions de $(E)$
 
-          Mettre sous la forme exponentielle $z_1 z_2$ dans le cas où $m = re^{i\theta}$ ($r \in \mathbb{R}_+^*$, $\theta \in \mathbb{R}$)
+          **(0,5 pt)** Mettre sous la forme exponentielle $z_1 z_2$ dans le cas où $m = re^{i\theta}$ ($r \in \mathbb{R}_+^*$, $\theta \in \mathbb{R}$)
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On pourrait multiplier les deux racines trouvées. C'est inutile : le produit des racines se lit **directement sur les coefficients**, sans les racines (chapitre 1, « Somme et produit des racines : lire l'équation sans la résoudre ») :
 
@@ -975,8 +1002,13 @@ entries:
           - math: '|z_1z_2| = \sqrt2\,r^2 > 0, \qquad \arg(z_1z_2) = 2\theta+\dfrac{\pi}{4}\ [2\pi]'
             note: "Le coefficient est bien strictement positif : c'est une vraie forme exponentielle."
       - id: q3
-        part: 'Partie II — $z_1 = m$, $z_2 = m(1+i)$ ; $M_3$ image de $O$ par $r\left(M_2, -\frac{\pi}{2}\right)$, $M_4$ image de $M_1$ par $h(O,k)$'
         stem: |-
+          **Partie II :** Le plan complexe est rapporté à un repère orthonormé direct $(O, \vec{e_1}, \vec{e_2})$
+
+          On pose $z_1 = m$ et $z_2 = m(1+i)$
+
+          Soit $M_1$ le point d'affixe $z_1$, $M_2$ le point d'affixe $z_2$ et $M_3(z_3)$ l'image du point $O$ par la rotation de centre $M_2$ et d'angle $\left(-\dfrac{\pi}{2}\right)$ et $M_4(z_4)$ l'image du point $M_1$ par l'homothétie de centre $O$ et de rapport $k$ $\left(k \in \mathbb{R}^* - \{1\}\right)$
+
           **(0,75 pt)** Calculer $z_3$ en fonction de $m$ et $z_4$ en fonction de $m$ et $k$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux transformations, une même écriture (chapitre 6) : une rotation de centre $\Omega$ et d'angle $\alpha$, comme une homothétie de centre $\Omega$ et de rapport $k$, s'écrivent
@@ -1077,7 +1109,7 @@ entries:
 
           (la dernière équivalence est licite parce que $k \neq 1$, donc $2(k-1) \neq 0$). Et $-2$ appartient bien à $\mathbb{R}^*-\{1\}$. Contrôle : pour $k=-2$, $R = \dfrac{3(-2)-4}{2(-3)} = \dfrac{-10}{-6} = \dfrac{5}{3}$, réel comme attendu.
 
-          **Le piège à éviter.** Écrire « $R$ réel donc les quatre points sont cocycliques » et s'arrêter là. Le critère de l'angle inscrit ne donne jamais la cocyclicité seule : il donne **cocycliques *ou* alignés**. Le cas d'alignement doit être explicitement tué, sinon le « si et seulement si » demandé n'est pas démontré. Ici il l'est en une ligne — mais c'est une ligne qui vaut des points, et le correcteur la cherche. Second piège, plus discret : ne « simplifie » pas $\dfrac{k+2}{2(k-1)} = 0$ en $k+2=0$ sans avoir dit pourquoi le dénominateur ne s'annule pas ; c'est l'hypothèse $k \neq 1$ de l'énoncé qui sert ici, et elle ne sert qu'ici.
+          **Le piège à éviter.** Écrire « $R$ réel donc les quatre points sont cocycliques » et s'arrêter là. Le critère de l'angle inscrit ne donne jamais la cocyclicité seule : il donne **cocycliques *ou* alignés**. Le cas d'alignement doit être explicitement tué, sinon le « si et seulement si » demandé n'est pas démontré. Ici il l'est en une ligne — mais c'est une ligne qui vaut des points, et le correcteur la cherche. Second piège, plus discret : ne « simplifie » pas $\dfrac{k+2}{2(k-1)} = 0$ en $k+2=0$ sans avoir dit pourquoi le dénominateur ne s'annule pas ; c'est l'hypothèse $k \neq 1$ de l'énoncé qui sert ici.
         steps:
           - math: 'R = \dfrac{z_4-z_2}{z_4-z_1}\times\dfrac{z_3-z_1}{z_3-z_2} = \left.\dfrac{z_4-z_2}{z_4-z_1}\middle/\dfrac{z_3-z_2}{z_3-z_1}\right.'
             note: "Le produit donné est le QUOTIENT de deux rapports du chapitre 7, pris aux sommets M4 et M3."
@@ -1100,7 +1132,7 @@ entries:
 
   # ── bk-2021-n-x2 — 2021 N, Exercice 2 : équation par Viète, rotations ±π/2, cocyclicité ──
   - id: bk-2021-n-x2
-    title: "Équation par relations coefficients-racines, rotations d'angle π/2 et cocyclicité"
+    title: "Équation du second degré, deux centres de rotation et symétriques"
     source:
       year: 2021
       session: normale
@@ -1132,15 +1164,18 @@ entries:
         adjacents égaux et perpendiculaires, rung R6), pour rester dans le
         corps d'outils enseignés ; signalé pour transparence.
     intro: |-
-      **Nombres complexes (examen national, session normale 2021, Sciences Mathématiques).**
+      Soient $a$, $b$ et $c$ trois nombres complexes non nuls tel que : $a+b \neq c$
+    note_maison: |-
+      **Question 1.** L'équation est déjà écrite sous la forme somme et produit de ses racines : la factorisation se lit directement, sans discriminant (relations coefficients-racines, Viète).
 
-      Soient $a$, $b$, $c$ trois nombres complexes **non nuls** tels que $a+b \neq c$.
+      **Question 2.** La nature du triangle $PDQ$ vient du rapport de complexes du chapitre 7.
 
-      L'exercice se déroule en trois temps. La **première question** résout une équation du second degré déjà écrite sous la forme somme/produit de ses racines — pas besoin de discriminant, la factorisation se lit directement (relations coefficients-racines, Viète). La **deuxième** plante deux centres de rotation d'angle $\pm\dfrac{\pi}{2}$ ($P$, $Q$) autour du triangle $ABC$ et en tire la nature du triangle $PDQ$, $D$ étant le milieu de $[BC]$ — via le rapport de complexes du chapitre 7. La **troisième** construit deux symétriques et leur milieu $K$, pour aboutir à une cocyclicité de quatre points, obtenue ici par un argument de géométrie élémentaire (parallélogramme puis carré) plutôt qu'un nouvel outil.
+      **Question 3.** La cocyclicité s'obtient ici par un argument de géométrie élémentaire (parallélogramme, puis carré), sans nouvel outil.
     questions:
       - id: q1a
         stem: |-
-          **(0,5 pt)** Résoudre dans $\mathbb{C}$ l'équation d'inconnue $z$ :
+          **(0,5 pt)** Résoudre dans l'ensemble $\mathbb{C}$ l'équation d'inconnue $z$
+
           $$(E)\ :\ z^2 - (a+b+c)z + c(a+b) = 0$$
         reasoning: |-
           Pas besoin de discriminant ici : l'équation est déjà écrite sous la forme somme/produit des deux racines qu'elle a. Si $z^2-(a+b+c)z+c(a+b)=0$ a pour racines $z'$ et $z''$, les relations coefficients-racines (Viète) donnent $z'+z''=a+b+c$ et $z'z''=c(a+b)$ — et deux nombres vérifient déjà l'un et l'autre : $c$ et $a+b$, dont la somme vaut $a+b+c$ et le produit $c(a+b)$. Il suffit donc de vérifier que $(z-c)\big(z-(a+b)\big)$ redéveloppe bien $(E)$, sans jamais calculer de discriminant. L'hypothèse $a+b\neq c$, donnée dès l'énoncé, garantit que ces deux racines sont bien distinctes.
@@ -1152,9 +1187,10 @@ entries:
           - math: 'S = \{\,c,\ a+b\,\} \qquad (c\neq a+b,\ \text{racines distinctes, hypothèse donnée})'
             note: "Ensemble des solutions de (E)."
       - id: q1b
-        part: "On suppose dans cette question que $a = i$, $b = e^{i\\frac{\\pi}{3}}$ et $c = a-b$"
         stem: |-
-          **(0,5 pt)** Écrire les deux solutions de l'équation $(E)$ sous forme exponentielle.
+          **(0,5 pt)** On suppose dans cette question que : $a = i$, $b = e^{i\frac{\pi}{3}}$ et $c = a - b$
+
+          Écrire les deux solutions de l'équation $(E)$ sous forme exponentielle.
         reasoning: |-
           Les deux solutions sont $c$ et $a+b$ (question précédente) : $a=i=e^{i\pi/2}$ et $b=e^{i\pi/3}$ sont déjà de module $1$, donc $a+b$ et $c=a-b$ sont une somme et une différence de deux exponentielles de même forme — on factorise chacune par l'angle moyen $\dfrac{\pi/2+\pi/3}{2}=\dfrac{5\pi}{12}$, exactement le même geste que $e^{i\theta}+1=2\cos(\theta/2)e^{i\theta/2}$ (déjà rencontré sur ce chapitre), mais entre deux exponentielles quelconques plutôt qu'avec $1$.
         steps:
@@ -1169,9 +1205,14 @@ entries:
           - math: 'S = \left\{\, \dfrac{\sqrt6-\sqrt2}{2}\,e^{i\frac{11\pi}{12}},\ \ \dfrac{\sqrt6+\sqrt2}{2}\,e^{i\frac{5\pi}{12}} \,\right\}'
             note: "Les deux solutions de (E), c puis a+b, sous forme exponentielle."
       - id: q2a
-        part: "Le plan complexe $(O,\\vec{u},\\vec{v})$ : $A(a)$, $B(b)$, $C(c)$ non alignés ; $P(p)$ centre de la rotation d'angle $\\dfrac{\\pi}{2}$ qui transforme $B$ en $A$, $Q(q)$ centre de la rotation d'angle $\\left(-\\dfrac{\\pi}{2}\\right)$ qui transforme $C$ en $A$, $D(d)$ milieu de $[BC]$"
         stem: |-
-          **(1 pt)** Montrer que : $2p = b+a+(a-b)i$ et $2q = c+a+(c-a)i$.
+          Le plan complexe est rapporté à un repère orthonormé direct $(O, \vec{u}, \vec{v})$.
+
+          On considère les trois points $A(a)$, $B(b)$ et $C(c)$ qu'on suppose non alignés.
+
+          Soient $P(p)$ le centre de la rotation d'angle $\dfrac{\pi}{2}$ qui transforme $B$ en $A$ et $Q(q)$ le centre de la rotation d'angle $\left(-\dfrac{\pi}{2}\right)$ qui transforme $C$ en $A$ et $D(d)$ le milieu du segment $[BC]$
+
+          **(1 pt)** Montrer que : $2p = b + a + (a-b)i$ et $2q = c + a + (c-a)i$
         reasoning: |-
           Chaque centre se retrouve avec la formule décentrée du chapitre 6, résolue en l'inconnue « centre » : si $M'(z')$ est l'image de $M(z)$ par la rotation de centre $\Omega(\omega)$ et d'angle $\theta$, alors $z'-\omega=e^{i\theta}(z-\omega)$, ce qui se résout en $\omega=\dfrac{z'-e^{i\theta}z}{1-e^{i\theta}}$ — déjà utilisé au sujet 2020 de cette notion pour construire trois centres de rotation d'angle $\dfrac{\pi}{2}$ de la même façon.
 
@@ -1191,7 +1232,7 @@ entries:
             note: "Résultat demandé pour q."
       - id: q2b
         stem: |-
-          **(0,5 pt)** Calculer : $\dfrac{p-d}{q-d}$.
+          **(0,5 pt)** Calculer : $\dfrac{p-d}{q-d}$
         reasoning: |-
           $D$ est le milieu de $[BC]$, donc $d=\dfrac{b+c}{2}$. On soustrait cette valeur des expressions de $p$ et $q$ trouvées à la question précédente ; le résultat se réécrit en fonction des deux différences $a-b$ et $c-a$, et l'une des deux expressions apparaît comme « $i$ fois » l'autre — c'est ce qui fait apparaître un rapport constant, indépendant de $a,b,c$.
         steps:
@@ -1201,11 +1242,11 @@ entries:
             note: "Même geste pour q."
           - math: 'i(q-d) = i\dfrac{(a-b)+i(c-a)}{2} = \dfrac{i(a-b)-(c-a)}{2} = \dfrac{(a-c)+i(a-b)}{2} = p-d'
             note: "On vérifie que p−d = i(q−d) : le numérateur et i fois le dénominateur coïncident terme à terme."
-          - math: '\dfrac{p-d}{q-d} = i \qquad (q\neq d,\ \text{sans quoi}\ D=Q)'
-            note: "Rapport constant, indépendant de a, b, c."
+          - math: '\dfrac{p-d}{q-d} = i \qquad (\text{pour}\ q\neq d)'
+            note: "Rapport constant, indépendant de a, b, c. Le sujet suppose q ≠ d : il ne le dit pas, mais si b − a = i(c − a), les points P, Q et D sont confondus et le rapport n'existe pas."
       - id: q2c
         stem: |-
-          **(0,5 pt)** En déduire la nature du triangle $PDQ$.
+          **(0,5 pt)** En déduire la nature du triangle $PDQ$
         reasoning: |-
           Le rapport qu'on vient de calculer est exactement, au sommet $D$, le rapport du chapitre 7 : $\dfrac{p-d}{q-d} = \dfrac{z_P-z_D}{z_Q-z_D}$. Il vaut $i$, qui est imaginaire pur et de module $1$ : d'après la table du chapitre 7, imaginaire pur signale un angle droit en $D$, et module $1$ signale deux côtés égaux issus de $D$.
         steps:
@@ -1216,9 +1257,10 @@ entries:
           - math: 'PDQ\ \text{est rectangle et isocèle en}\ D'
             note: "Les deux conclusions combinées."
       - id: q3a
-        part: "$E$ symétrique de $B$ par rapport à $P$, $F$ symétrique de $C$ par rapport à $Q$, $K$ milieu de $[EF]$"
         stem: |-
-          **(0,5 pt)** Montrer que l'affixe de $K$ est $k = a + \dfrac{i}{2}(c-b)$.
+          Soient $E$ le symétrique de $B$ par rapport à $P$ et $F$ le symétrique de $C$ par rapport à $Q$ et $K$ le milieu du segment $[EF]$
+
+          **(0,5 pt)** Montrer que l'affixe de $K$ est $k = a + \dfrac{i}{2}(c-b)$
         reasoning: |-
           $E$ symétrique de $B$ par rapport à $P$ signifie que $P$ est le milieu de $[BE]$ : $p=\dfrac{b+e}{2}$, donc $e=2p-b$. De même, $F$ symétrique de $C$ par rapport à $Q$ donne $f=2q-c$. Le milieu $K$ de $[EF]$ a alors pour affixe $k=\dfrac{e+f}{2}=p+q-\dfrac{b+c}{2}=p+q-d$ — on retombe sur les expressions de $2p$, $2q$ et $d$ déjà connues, et tout se simplifie.
         steps:
@@ -1249,7 +1291,7 @@ entries:
 
   # ── bk-2023-n-x3 — 2023 N, Exercice 3 : forme exponentielle, tan(π/12), suites couplées ──
   - id: bk-2023-n-x3
-    title: "Forme exponentielle, tangente de π/12 et suites couplées"
+    title: "Forme exponentielle d'un nombre complexe, suites et points du plan"
     source:
       year: 2023
       session: normale
@@ -1273,11 +1315,9 @@ entries:
         équation du second degré — la SCOPE NOTE en tête de fichier ne
         s'applique pas à cette entrée.
     intro: |-
-      **Nombres complexes (examen national, session normale 2023, Sciences Mathématiques).**
-
-      On considère le nombre complexe $u = 1+(2-\sqrt3)i$.
-
-      L'exercice construit d'abord la forme exponentielle de $u$ à partir de deux nombres plus simples ($1-i$ et $1+\sqrt3\,i$), et en tire au passage la valeur de $\tan\dfrac{\pi}{12}$. Il utilise ensuite cette forme pour deux applications bien distinctes : une récurrence sur deux suites couplées $(x_n)$, $(y_n)$ définies terme à terme par $u^{n+1}=u^n\times u$, puis une lecture géométrique — alignement, angle droit — sur les points $A_n$ d'affixe $u^n$, via le rapport de complexes du chapitre 7.
+      On considère le nombre complexe : $u = 1 + (2 - \sqrt{3})\,i$
+    note_maison: |-
+      La forme exponentielle de $u$ sert deux fois : pour les deux suites, à travers $u^{n+1} = u^n \times u$, puis pour les points $A_n$, à travers le rapport de complexes du chapitre 7.
     questions:
       - id: q1a
         stem: |-
@@ -1295,7 +1335,7 @@ entries:
             note: "Forme exponentielle du second nombre."
       - id: q1b
         stem: |-
-          **(0,25 pt)** Montrer que : $\dfrac{(1-i)(1+\sqrt3\,i)}{2\sqrt2} = e^{i\frac{\pi}{12}}$
+          **(0,25 pt)** Montrer que : $\dfrac{(1-i)(1+\sqrt{3}\,i)}{2\sqrt{2}} = e^{i\frac{\pi}{12}}$
         reasoning: |-
           On multiplie les deux formes exponentielles de la question précédente par la règle du produit (chapitre 3) : les modules se multiplient, les arguments s'additionnent. Il ne reste plus qu'à diviser par $2\sqrt2$, qui est exactement le produit des deux modules — le facteur module disparaît, ne laissant que l'exponentielle pure.
         steps:
@@ -1334,8 +1374,11 @@ entries:
           - math: 'u = (\sqrt6-\sqrt2)\,e^{i\pi/12}, \qquad \text{et de façon équivalente\,: } u = \dfrac{e^{i\pi/12}}{\cos(\pi/12)}'
             note: "Les deux écritures de u seront réutilisées : la première ici, la seconde à la question 2b."
       - id: q2a
-        part: "Deux suites $(x_n)_{n\\in\\mathbb{N}}$ et $(y_n)_{n\\in\\mathbb{N}}$ : $x_0=1$, $y_0=0$, et pour tout $n\\in\\mathbb{N}$, $x_{n+1}=x_n-(2-\\sqrt3)y_n$ et $y_{n+1}=(2-\\sqrt3)x_n+y_n$"
         stem: |-
+          On considère les deux suites numériques $(x_n)_{n \in \mathbb{N}}$ et $(y_n)_{n \in \mathbb{N}}$ définies par :
+
+          $$x_0 = 1, \quad y_0 = 0 \quad \text{et} \quad (\forall n \in \mathbb{N}) \ ; \ \begin{cases} x_{n+1} = x_n - (2 - \sqrt{3})\,y_n \\ y_{n+1} = (2 - \sqrt{3})\,x_n + y_n \end{cases}$$
+
           **(0,5 pt)** Montrer par récurrence que pour tout $n \in \mathbb{N}$, $x_n + i y_n = u^n$.
         reasoning: |-
           Récurrence classique. L'initialisation se lit directement sur $x_0,y_0$. Pour l'hérédité, le geste clé est de reconnaître que les deux formules de récurrence sur $x_{n+1}$ et $y_{n+1}$ sont exactement les parties réelle et imaginaire du produit $(x_n+iy_n)\times u$ — une fois qu'on développe ce produit, on retombe terme à terme sur les deux formules données.
@@ -1365,8 +1408,9 @@ entries:
           - math: 'x_n = \dfrac{\cos(n\pi/12)}{\left(\cos(\pi/12)\right)^n}, \qquad y_n = \dfrac{\sin(n\pi/12)}{\left(\cos(\pi/12)\right)^n}'
             note: "Identification partie réelle / partie imaginaire ; (cos π/12)^n est réel."
       - id: q3a
-        part: "Le plan complexe $(O;\\vec{e_1},\\vec{e_2})$ : pour tout entier naturel $n$, $A_n$ est le point d'affixe $u^n$"
         stem: |-
+          Le plan complexe est rapporté à un repère orthonormé direct $(O; \vec{e_1}, \vec{e_2})$. Pour tout entier naturel $n$, on note $A_n$ le point d'affixe $u^n$.
+
           **(0,5 pt)** Déterminer les entiers $n$ pour lesquels les points $O$, $A_0$ et $A_n$ sont alignés.
         reasoning: |-
           Chapitre 7 : $O$, $A_0$, $A_n$ sont alignés si et seulement si le rapport $\dfrac{z_{A_n}-z_O}{z_{A_0}-z_O} = \dfrac{u^n}{u^0} = u^n$ est réel. Or $u=(\sqrt6-\sqrt2)e^{i\pi/12}$ (question 1d) a pour module un réel strictement positif, donc $u^n$ (Moivre, chapitre 4) a pour argument $\dfrac{n\pi}{12}$ : il est réel exactement quand cet angle est un multiple de $\pi$.
@@ -1398,7 +1442,7 @@ entries:
   # ── bk-2023-r-x2 — 2023 RATTRAPAGE, Exercice 2 : système non linéaire remonté dans ℂ ; cercle unité, cordes, p = bc/a ──
   # PREMIÈRE entrée de session RATTRAPAGE de cette banque (voir SCOPE NOTE 3 en tête de fichier).
   - id: bk-2023-r-x2
-    title: 'Système non linéaire remonté dans ℂ, cercle unité et configuration p = bc/a'
+    title: "Système de deux équations et points du cercle unité"
     source:
       year: 2023
       session: rattrapage
@@ -1444,24 +1488,23 @@ entries:
         Partie II alors que z̄ = 1/z exige z ≠ 0 ; (3) cas dégénéré a = −c à
         la question 2-c, où p = r et la droite (PR) n'existe pas.
     intro: |-
-      **Nombres complexes (examen national Sciences Mathématiques, session de rattrapage 2023, Exercice 2 — 3,5 points).**
-
       **Les parties I et II peuvent être traitées indépendamment.**
 
-      **Partie I.** On considère dans $\left(\mathbb{R}_+\right)^2$ le système suivant :
+      **PARTIE I :**
+
+      On considère dans $\left(\mathbb{R}_+\right)^2$ le système suivant :
 
       $$(S)\ :\ \begin{cases} \sqrt{x}\left(1 + \dfrac{1}{x+y}\right) = \dfrac{12}{5} \\[2mm] \sqrt{y}\left(1 - \dfrac{1}{x+y}\right) = \dfrac{4}{5} \end{cases}$$
+    note_maison: |-
+      **Partie I.** Le système est réel et non linéaire, mais on ne le résout pas dans $\mathbb{R}$ : avec $z = \sqrt{x} + i\sqrt{y}$, ses deux lignes deviennent la partie réelle et la partie imaginaire d'une **seule** égalité complexe, qui se ramène à une équation du second degré (chapitre 1, « Résoudre une équation du second degré dans $\mathbb{C}$ »).
 
-      **Partie II.** Le plan complexe est rapporté à un repère orthonormé direct $\left(O;\vec{u},\vec{v}\right)$. Soit $(U)$ le cercle de centre $O$ et de rayon $1$, et $A(a)$, $B(b)$, $C(c)$ trois points du cercle $(U)$ deux à deux distincts.
-
-      **Ce que fait cet exercice.** La partie I est un détour spectaculaire : un système de deux équations **réelles**, non linéaires, qu'on ne résout pas dans $\mathbb{R}$ — on pose $z = \sqrt{x} + i\sqrt{y}$, et les deux lignes deviennent la partie réelle et la partie imaginaire d'une **seule** égalité complexe, qui se ramène à une équation du second degré (chapitre 1, « Résoudre une équation du second degré dans $\mathbb{C}$ »). La partie II travaille sur le cercle unité, où une seule identité — $|z| = 1 \iff \overline{z} = \dfrac{1}{z}$, démontrée à la première question — transforme toute condition géométrique (parallélisme, perpendicularité) en identité algébrique sur $a$, $b$, $c$. Le fil conducteur reste celui du chapitre : un rapport de deux affixes de vecteurs encode une direction — réel pour des directions parallèles, imaginaire pur pour des directions perpendiculaires (chapitre 7).
+      **Partie II.** Sur le cercle unité, une seule identité, démontrée à la première question, transforme toute condition géométrique (parallélisme, perpendicularité) en identité algébrique sur $a$, $b$, $c$. Un rapport de deux affixes de vecteurs encode une direction : réel pour des directions parallèles, imaginaire pur pour des directions perpendiculaires (chapitre 7).
     questions:
       - id: q1a
-        part: 'Partie I — Le système $(S)$, remonté dans $\mathbb{C}$ par $z=\sqrt{x}+i\sqrt{y}$'
         stem: |-
-          **(0,25 pt)** Soit $(x, y) \in \left(\mathbb{R}_+\right)^2$ une solution du système $(S)$. On pose : $z = \sqrt{x} + i\sqrt{y}$
+          Soit $(x, y) \in \left(\mathbb{R}_+\right)^2$ une solution du système $(S)$. On pose : $z = \sqrt{x} + i\sqrt{y}$
 
-          Montrer que : $z + \dfrac{1}{z} = \dfrac{12}{5} + \dfrac{4}{5}i$
+          **(0,25 pt)** Montrer que : $z + \dfrac{1}{z} = \dfrac{12}{5} + \dfrac{4}{5}i$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Regarde les deux lignes de $(S)$ côte à côte avant de calculer quoi que ce soit : même structure, $\sqrt{\ \cdot\ }\left(1 \pm \dfrac{1}{x+y}\right)$, l'une avec un $+$, l'autre avec un $-$. Ce couple « $+$ / $-$ » est la signature d'un complexe et de son conjugué. Le geste consiste donc à fabriquer le nombre dont la partie réelle est la première ligne et la partie imaginaire la seconde — et l'énoncé nous dit lequel : $z + \dfrac{1}{z}$.
 
@@ -1495,7 +1538,7 @@ entries:
         stem: |-
           **(0,75 pt)** Montrer que : $z^2 - \left(\dfrac{12}{5} + \dfrac{4}{5}i\right)z + 1 = 0$, en déduire les valeurs possibles de $z$
 
-          *(On remarque que : $\dfrac{28}{25} + \dfrac{96}{25}i = \left(\dfrac{2}{5}(4 + 3i)\right)^2$)*
+          (On remarque que : $\dfrac{28}{25} + \dfrac{96}{25}i = \left(\dfrac{2}{5}(4 + 3i)\right)^2$)
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La première moitié est mécanique : on chasse le dénominateur en multipliant l'égalité précédente par $z$ (licite, $z \neq 0$), et on ramène tout du même côté. La seconde moitié est une équation du second degré **à coefficients complexes** — exactement le chapitre « Résoudre une équation du second degré dans $\mathbb{C}$ » du chapitre 1 : la formule est celle de $\mathbb{R}$, le seul point neuf est qu'il faut produire un $\delta$ tel que $\delta^2 = \Delta$, au lieu d'écrire un $\sqrt{\Delta}$ qui n'aurait aucun sens ici.
 
@@ -1594,9 +1637,14 @@ entries:
           - math: 'S = \left\{\,(4,1)\,\right\}'
             note: "Analyse (questions 1) + synthèse (cette vérification) : l'ensemble des solutions est fermé."
       - id: q3
-        part: 'Partie II — Le cercle unité $(U)$ : $A(a)$, $B(b)$, $C(c)$ deux à deux distincts'
         stem: |-
-          **(0,25 pt)** Montrer que : $\left(\forall z \in \mathbb{C}\right)$ ; $|z| = 1 \iff \overline{z} = \dfrac{1}{z}$
+          **PARTIE II :**
+
+          Le plan complexe est rapporté à un repère orthonormé direct $\left(O; \vec{u}, \vec{v}\right)$
+
+          Soit $(U)$ le cercle de centre $O$ et de rayon $1$ et $A(a)$, $B(b)$ et $C(c)$ trois points du cercle $(U)$ deux à deux distincts.
+
+          **(0,25 pt)** Montrer que : $\left(\forall z \in \mathbb{C}\right)$ ; $|z| = 1 \iff \bar{z} = \dfrac{1}{z}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une équivalence se démontre dans les deux sens, et les deux tiennent ici sur la même identité du chapitre 1 : $z\overline{z} = |z|^2$. Cette identité est le pont entre une information **métrique** (le module, une longueur) et une information **algébrique** (le conjugué, un nombre avec lequel on calcule). Toute la Partie II consiste à traverser ce pont : « le point est sur le cercle unité » deviendra « son conjugué est son inverse », et une hypothèse géométrique se transformera en identité qu'on manipule.
 
@@ -1612,7 +1660,7 @@ entries:
 
           la dernière implication étant valide parce que $|z|$ est un réel **positif ou nul** : $|z|^2=1$ ne laisse que $|z|=1$, jamais $|z|=-1$.
 
-          **Le piège à éviter, et une imprécision du sujet officiel.** Le quantificateur imprimé est « $\forall z \in \mathbb{C}$ », mais l'équivalence est **fausse telle quelle en $z = 0$** : $\dfrac{1}{0}$ n'existe pas, donc le membre de droite n'a pas de sens et l'énoncé « $|0| = 1 \iff \ldots$ » non plus. Le domaine correct est $\mathbb{C}^*$ — beaucoup d'éditions de ce sujet l'écrivent d'ailleurs ainsi ; le scan, lui, ne porte pas l'étoile. Rédige avec l'étoile, ou dis en une ligne que $z=0$ est écarté : un correcteur ne pénalise jamais une précision juste. Second piège, plus discret : passer de $|z|^2 = 1$ à $|z| = 1$ sans dire que $|z| \geq 0$. C'est une ligne, et c'est la seule chose qui rend le sens réciproque vrai.
+          **Le piège à éviter, et une imprécision du sujet officiel.** Le quantificateur imprimé est « $\forall z \in \mathbb{C}$ », mais l'équivalence est **fausse telle quelle en $z = 0$** : $\dfrac{1}{0}$ n'existe pas, donc le membre de droite n'a pas de sens et l'énoncé « $|0| = 1 \iff \ldots$ » non plus. Le domaine correct est $\mathbb{C}^*$ — beaucoup d'éditions de ce sujet l'écrivent d'ailleurs ainsi ; le sujet imprimé, lui, ne porte pas l'étoile. Rédige avec l'étoile, ou dis en une ligne que $z=0$ est écarté : un correcteur ne pénalise jamais une précision juste. Second piège, plus discret : passer de $|z|^2 = 1$ à $|z| = 1$ sans dire que $|z| \geq 0$. C'est une ligne, et c'est la seule chose qui rend le sens réciproque vrai.
         steps:
           - math: 'z\overline{z} = |z|^2\quad(\text{module et conjugué})'
             note: "L'identité qui fait le pont entre le module (une longueur) et le conjugué (un objet de calcul)."
@@ -1729,7 +1777,7 @@ entries:
 
   # ── bk-2025-n-x2 — 2025 N, Exercice 2 : équation à paramètre α, perpendicularités, cocyclicité ──
   - id: bk-2025-n-x2
-    title: "Équation à paramètre α, perpendicularités et cocyclicité"
+    title: "Équation à paramètre α et configuration du plan"
     source:
       year: 2025
       session: normale
@@ -1761,13 +1809,15 @@ entries:
         complexes, pour rester dans le corps d'outils enseignés ; signalé
         pour transparence.
     intro: |-
-      **Nombres complexes (examen national, session normale 2025, Sciences Mathématiques).**
+      Soit $\alpha \in [0; 2\pi[$.
 
-      Soit $\alpha \in [0\,;\,2\pi[$. Le plan complexe est rapporté à un repère orthonormé direct $(O;\vec{u},\vec{v})$. On considère dans $\mathbb{C}$ l'équation d'inconnue $z$ :
+      On considère dans l'ensemble des nombres complexes $\mathbb{C}$ l'équation $(E_\alpha)$ d'inconnue $z$ :
 
       $$(E_\alpha)\ :\ z^2 - 2^\alpha e^{i\alpha}(1+2i)z + i\,2^{2\alpha+1}e^{i2\alpha} = 0$$
 
-      La **partie I** en calcule le discriminant (déjà un carré parfait) puis les deux solutions $a$ et $b$, et vérifie que leur rapport est un imaginaire pur — indépendant de $\alpha$. La **partie II** construit, à partir de $H$ tel que $\dfrac{1}{h}=\dfrac{1}{a}+\dfrac{1}{b}$, puis des milieux $I$ et $J$, une suite de perpendicularités et d'alignements — jusqu'à la cocyclicité de quatre points, obtenue ici par le théorème de Thalès plutôt qu'un nouvel outil. Le fil conducteur reste, comme presque partout dans ce chapitre, le rapport de deux affixes (chapitre 7).
+      **Partie I :**
+    note_maison: |-
+      Le rapport $\dfrac{b}{a}$ ne dépend pas de $\alpha$ : toute la partie II s'appuie sur ce résultat, à travers le rapport de deux affixes (chapitre 7). La cocyclicité s'obtient par le théorème de Thalès, sans nouvel outil.
     questions:
       - id: q1a
         stem: |-
@@ -1812,8 +1862,17 @@ entries:
           - math: '\dfrac{b}{a} = 2i\ \text{est un imaginaire pur (non nul), et ne dépend même pas de}\ \alpha'
             note: "Résultat constant."
       - id: q3a
-        part: "Partie II. $M(z)$ point d'affixe $z$. On pose $\\dfrac{b}{a}=\\lambda i$ avec $\\lambda=\\mathrm{Im}\\!\\left(\\dfrac{b}{a}\\right)$. $A(a)$, $B(b)$, $H(h)$ avec $\\dfrac{1}{h}=\\dfrac{1}{a}+\\dfrac{1}{b}$"
         stem: |-
+          **Partie II :**
+
+          Le plan complexe est rapporté à un repère orthonormé direct $(O;\vec{u},\vec{v})$.
+
+          On note par $M(z)$ le point d'affixe le nombre complexe $z$.
+
+          On pose $\dfrac{b}{a} = \lambda i$ avec $\lambda = \mathrm{Im}\!\left(\dfrac{b}{a}\right)$.
+
+          On considère les points $A(a)$, $B(b)$ et $H(h)$ avec $\dfrac{1}{h} = \dfrac{1}{a} + \dfrac{1}{b}$.
+
           **(0,5 pt)** Montrer que : $\dfrac{h}{b-a} = -\left(\dfrac{\lambda}{\lambda^2+1}\right)i$ puis en déduire que les droites $(OH)$ et $(AB)$ sont perpendiculaires.
         reasoning: |-
           On calcule d'abord $h$ : $\dfrac1h=\dfrac1a+\dfrac1b=\dfrac{a+b}{ab}$, donc $h=\dfrac{ab}{a+b}$. Le rapport $\dfrac{h}{b-a}$ se réécrit alors en fonction du seul quotient $\dfrac{b}{a}=\lambda i$, en factorisant $a$ au numérateur et au dénominateur (méthode déjà vue : tout ramener au rapport connu). Une fois ce rapport identifié comme imaginaire pur, la perpendicularité de $(OH)$ et $(AB)$ suit du même principe que le chapitre 7 : le rapport de deux affixes de vecteurs — ici $\vec{OH}$ (affixe $h-0=h$) et $\vec{AB}$ (affixe $b-a$) — encode l'angle entre elles par son argument.
@@ -1843,8 +1902,9 @@ entries:
           - math: '\dfrac{1}{\lambda^2+1}\in\mathbb{R} \implies \dfrac{h-a}{b-a}\in\mathbb{R} \implies H,\,A,\,B\ \text{alignés}'
             note: "Chapitre 7 : rapport (des affixes de AH et AB) réel ⟺ alignement."
       - id: q4a
-        part: "Soient $I(m)$ le milieu du segment $[OH]$ et $J(n)$ le milieu du segment $[HB]$"
         stem: |-
+          Soient $I(m)$ le milieu du segment $[OH]$ et $J(n)$ le milieu du segment $[HB]$.
+
           **(0,5 pt)** Montrer que : $\dfrac{n}{m-a} = -\lambda i$
         reasoning: |-
           $I$ et $J$ sont deux milieux, donc $m=\dfrac{h}{2}$ et $n=\dfrac{h+b}{2}$. On exprime $n$ et $m-a$ en fonction de $a$ et $b$ en réutilisant $h=\dfrac{ab}{a+b}$ (question 3a), puis on simplifie : un facteur commun $(2a+b)$ apparaît au numérateur et au dénominateur et se simplifie, laissant $-\dfrac{b}{a}$ — exactement $-\lambda i$.
@@ -1906,7 +1966,7 @@ entries:
 
   # ── bk-2017-n-x2 — 2017 N, Exercice 2 : équation à paramètre m non nul, rotation de centre Ω, cercle de diamètre [AB], cocyclicité ──
   - id: bk-2017-n-x2
-    title: "Équation du second degré à paramètre m, rotation de centre Ω et cocyclicité"
+    title: "Équation à paramètre m et points du plan complexe"
     source:
       year: 2017
       session: normale
@@ -1934,14 +1994,17 @@ entries:
         ajouté et confirmé —, dénominateur $m-i$ (et non $m+i$) de la
         question 2-a re-dérivé indépendamment).
     intro: |-
-      **Nombres complexes (examen national, session normale 2017, Sciences Mathématiques).**
-
       Soit $m$ un nombre complexe **non nul**.
 
-      La **partie 1** résout une équation du second degré dont un coefficient dépend de $m$ : le discriminant se révèle être un carré parfait, $(2im)^2$, ce qui donne directement les deux racines. La **partie 2** place ces mêmes racines dans le plan complexe et enchaîne une rotation (chapitre 6), un rapport de deux affixes qui code à la fois alignement et angle droit (chapitre 7, l'outil central du chapitre), puis une cocyclicité de quatre points construite à partir de deux cercles de Thalès imbriqués.
+      **Partie 1 :** On considère dans $\mathbb{C}$ l'équation :
+
+      $$(E)\ :\ 2z^2 - 2(m+1+i)z + m^2 + (1+i)m + i = 0$$
+    note_maison: |-
+      **Partie 1.** Le discriminant est un carré parfait : il donne directement les deux racines.
+
+      **Partie 2.** Après une rotation (chapitre 6), un rapport de deux affixes code à la fois l'alignement et l'angle droit (chapitre 7, l'outil central du chapitre). La dernière question construit la cocyclicité à partir de deux cercles de Thalès imbriqués.
     questions:
       - id: q1
-        part: "Partie 1 — L'équation $(E)\\ :\\ 2z^2 - 2(m+1+i)z + m^2 + (1+i)m + i = 0$"
         stem: |-
           **(0,5 pt)** Vérifier que le discriminant de l'équation $(E)$ est : $\Delta = (2im)^2$
         reasoning: |-
@@ -1962,14 +2025,19 @@ entries:
           $\Delta$ est déjà un carré parfait (question précédente) : $\delta=2im$ en est directement une racine, sans rien à factoriser. La formule des racines $z=\dfrac{-b\pm\delta}{2a}$, avec $-b=2(m+1+i)$ et $2a=4$, donne les deux solutions ; il reste à regrouper chaque numérateur en un produit reconnaissable.
         steps:
           - math: 'z = \dfrac{2(m+1+i)\pm2im}{4} = \dfrac{(m+1+i)\pm im}{2}'
-            note: "Formule (−b±δ)/(2a), avec δ = 2im (racine carree de Δ)."
+            note: "Formule (−b±δ)/(2a), avec δ = 2im (racine carrée de Δ)."
           - math: 'z_1 = \dfrac{(m+1+i)+im}{2} = \dfrac{m(1+i)+(1+i)}{2} = \dfrac{(1+i)(m+1)}{2}'
             note: "Signe + : on regroupe m+im = m(1+i), puis on factorise par (1+i)."
           - math: 'z_2 = \dfrac{(m+1+i)-im}{2} = \dfrac{m(1-i)+(1+i)}{2} = \dfrac{(1-i)(m+i)}{2}'
             note: "Signe − : m−im = m(1−i) ; on vérifie que (1−i)(m+i) redonne bien (1−i)m + (1+i) — même numérateur."
       - id: q1a2
-        part: "Partie 2 — Plan complexe $(O,\\vec{e_1},\\vec{e_2})$ : $m\\in\\mathbb{C}\\setminus\\{0,1,i\\}$, $z_1=\\frac{1+i}{2}(m+1)$, $z_2=\\frac{1-i}{2}(m+i)$ ; $A(1)$, $B(i)$, $M(m)$, $M_1(z_1)$, $M_2(z_2)$"
         stem: |-
+          **Partie 2 :** Le plan complexe est rapporté à un repère orthonormé direct $(O,\vec{e_1},\vec{e_2})$
+
+          On suppose que : $m \in \mathbb{C} \setminus \{0,1,i\}$ et on pose : $z_1 = \dfrac{1+i}{2}(m+1)$ et $z_2 = \dfrac{1-i}{2}(m+i)$
+
+          On considère les points $A$, $B$, $M$, $M_1$ et $M_2$ d'affixes respectifs $1$, $i$, $m$, $z_1$ et $z_2$
+
           **(0,25 pt)** Vérifier que : $z_1 = iz_2 + 1$
         reasoning: |-
           Un calcul de vérification direct : on développe $iz_2+1$ avec la valeur de $z_2$ trouvée à la question 2, et on doit retomber exactement sur $z_1$.
@@ -1987,26 +2055,25 @@ entries:
           La relation $z_1=iz_2+1$ (question précédente) est une application affine $z\mapsto iz+1$ envoyant $M_2$ sur $M_1$. Le multiplicateur $i$ a pour module $1$ et pour argument $\dfrac{\pi}{2}$ (chapitre 6) : c'est le signe d'une rotation d'angle $\dfrac{\pi}{2}$, de centre le point fixe de cette application, solution de $\omega=i\omega+1$.
         steps:
           - math: '\omega = i\omega+1 \implies \omega(1-i)=1 \implies \omega = \dfrac{1}{1-i} = \dfrac{1+i}{(1-i)(1+i)} = \dfrac{1+i}{2}'
-            note: "Point fixe de z ↦ iz+1 : on résout omega = i.omega + 1 (méthode du conjugue)."
+            note: "Point fixe de z ↦ iz+1 : on résout omega = i.omega + 1 (méthode du conjugué)."
           - math: 'z_1-\omega = i(z_2-\omega)'
-            note: "Forme décentrée de la rotation (chapitre 6) : z1 − omega = i (z2 − omega), équivalente a z1 = i z2 + (1 − i).omega = i z2 + 1."
+            note: "Forme décentrée de la rotation (chapitre 6) : z1 − omega = i (z2 − omega), équivalente à z1 = i z2 + (1 − i).omega = i z2 + 1."
           - math: 'M_1\ \text{est l''image de}\ M_2\ \text{par la rotation de centre}\ \Omega\left(\dfrac{1+i}{2}\right)\ \text{et d''angle}\ \dfrac{\pi}{2}'
             note: "Multiplicateur i : module 1, argument π/2 (chapitre 6)."
       - id: q2a2
-        part: "Un rapport de deux affixes, l'outil du chapitre (chapitre 7)"
         stem: |-
           **(0,5 pt)** Vérifier que : $\dfrac{z_2-m}{z_1-m} = i\,\dfrac{m-1}{m-i}$
         reasoning: |-
           On calcule séparément $z_1-m$ et $z_2-m$, en cherchant à chaque fois un facteur commun qui simplifiera dans le rapport. Le point de vigilance : les deux différences se factorisent chacune par un binôme du type $(m-1)$ ou $(m-i)$, pas par $m$ lui-même — c'est ce facteur qu'il faut repérer.
         steps:
           - math: 'z_1-m = \dfrac{(1+i)(m+1)}{2}-m = \dfrac{m(i-1)+(1+i)}{2} = \dfrac{(i-1)(m-i)}{2}'
-            note: "On regroupe les termes en m, puis on factorise ; (1+i) = (i−1)(−i), verifie par développement."
+            note: "On regroupe les termes en m, puis on factorise ; (1+i) = (i−1)(−i), vérifié par développement."
           - math: 'z_2-m = \dfrac{(1-i)(m+i)}{2}-m = \dfrac{m(-1-i)+(1+i)}{2} = -\dfrac{(1+i)(m-1)}{2}'
-            note: "Même démarche ; le facteur (1+i) se met en evidence des deux cotes."
+            note: "Même démarche ; le facteur (1+i) se met en évidence des deux côtés."
           - math: '\dfrac{z_2-m}{z_1-m} = \dfrac{-(1+i)(m-1)}{(i-1)(m-i)} = \dfrac{(1+i)(m-1)}{(1-i)(m-i)} = \dfrac{1+i}{1-i}\cdot\dfrac{m-1}{m-i}'
             note: "i−1 = −(1−i) : les deux signes moins se simplifient."
           - math: '\dfrac{1+i}{1-i} = \dfrac{(1+i)^2}{(1-i)(1+i)} = \dfrac{2i}{2} = i \implies \dfrac{z_2-m}{z_1-m} = i\,\dfrac{m-1}{m-i}'
-            note: "Méthode du conjugue (chapitre 1) : (1+i)/(1−i) = i."
+            note: "Méthode du conjugué (chapitre 1) : (1+i)/(1−i) = i."
       - id: q2b2
         stem: |-
           **(0,5 pt)** Montrer que si les points $M$, $M_1$ et $M_2$ sont alignés alors $M$ appartient au cercle $(\Gamma)$ de diamètre $[AB]$
@@ -2020,7 +2087,7 @@ entries:
           - math: 'i\,\dfrac{m-1}{m-i}\in\mathbb{R} \iff \dfrac{m-1}{m-i}\in i\mathbb{R} \iff \dfrac{m-i}{m-1}\in i\mathbb{R}'
             note: "Diviser un réel par i donne un imaginaire pur ; l'inverse d'un imaginaire pur non nul reste imaginaire pur."
           - math: '\dfrac{m-i}{m-1} = \dfrac{i-m}{1-m} = \dfrac{b-m}{a-m}\ (\text{affixes de}\ B(i)\ \text{et}\ A(1))'
-            note: "Même rapport, numérateur et dénominateur changes de signe ensemble."
+            note: "Même rapport, numérateur et dénominateur changés de signe ensemble."
           - math: '\dfrac{b-m}{a-m}\in i\mathbb{R} \implies \widehat{\big(\vec{MA},\vec{MB}\big)} = \dfrac{\pi}{2} \implies M\in(\Gamma)\ \text{cercle de diamètre}\ [AB]'
             note: "Chapitre 7 : rapport imaginaire pur = angle droit ; Thalès : M voit [AB] sous un angle droit ⟹ M sur le cercle de diamètre [AB]."
       - id: q2c2
@@ -2033,7 +2100,7 @@ entries:
 
           On calcule ce rapport à partir de l'inverse de celui de la question 2-a) : $\dfrac{z_1-m}{z_2-m} = \dfrac{1}{i}\cdot\dfrac{m-i}{m-1} = -i\,\dfrac{m-i}{m-1}$. Ce produit est imaginaire pur exactement quand $\dfrac{m-i}{m-1}$ est **réel** — et $\dfrac{m-i}{m-1}=\dfrac{i-m}{1-m}$ est, par le chapitre 7, le rapport qui code l'alignement de $M$, $B$ et $A$. Donc : $\Omega,M,M_1,M_2$ cocycliques $\iff$ $M,A,B$ alignés $\iff$ $M\in(AB)$.
 
-          Reste un cas dégénéré à exclure : si $M=\Omega$, il n'y a plus que trois points distincts, pas quatre points cocycliques. Or $\Omega=\dfrac{1+i}{2}$ est justement le milieu de $[AB]$, donc un point de la droite $(AB)$ : il faut l'exclure. L'ensemble cherché est donc la droite $(AB)$ privée du point $\Omega$ (et, comme partout dans cette partie, du domaine déjà restreint $m\notin\{0,1,i\}$, deux points déjà situés sur cette droite).
+          Reste un cas dégénéré à exclure : si $M=\Omega$, il n'y a plus que trois points distincts, pas quatre points cocycliques. Or $\Omega=\dfrac{1+i}{2}$ est justement le milieu de $[AB]$, donc un point de la droite $(AB)$ : il faut l'exclure. De même pour $A$ et $B$, déjà exclus par l'énoncé ($m\neq1$ et $m\neq i$) : en ces points, $M$ est confondu avec $M_1$ ou $M_2$. L'ensemble cherché est donc la droite $(AB)$ privée des trois points $A$, $B$ et $\Omega$.
         steps:
           - math: '\dfrac{z_1-\omega}{z_2-\omega} = i\quad(\text{rotation de la question 1-b, chapitre 7}) \implies \Omega M_1=\Omega M_2\ \text{et}\ \widehat{M_1\Omega M_2}=\dfrac{\pi}{2}\ \text{pour tout}\ m'
             note: "Ceci vaut pour tout m du domaine : Omega est toujours sur le cercle de diamètre [M1M2] (Thalès)."
@@ -2041,7 +2108,7 @@ entries:
             note: "Inverse du rapport de la question 2-a."
           - math: '\dfrac{z_1-m}{z_2-m}\in i\mathbb{R} \iff \dfrac{m-i}{m-1}\in\mathbb{R} \iff M,\,A,\,B\ \text{alignés (chapitre 7)}'
             note: "M voit [M1M2] sous un angle droit exactement quand M, A, B sont alignés."
-          - math: 'M=\Omega \implies m=\dfrac{1+i}{2}\ (\text{milieu de}\ [AB],\ \text{sur}\ (AB)) \implies \text{a exclure (seulement 3 points distincts)}'
-            note: "Cas degenere a retirer de la droite."
-          - math: '\text{Ensemble cherche\,: la droite}\ (AB)\ \text{privee du point}\ \Omega'
-            note: "Omega, M, M1, M2 cocycliques exactement quand M est sur la droite (AB), prive du point Omega."
+          - math: 'M=\Omega \implies m=\dfrac{1+i}{2}\ (\text{milieu de}\ [AB],\ \text{sur}\ (AB)) \implies \text{à exclure (seulement 3 points distincts)}'
+            note: "Cas dégénéré à retirer de la droite."
+          - math: '\text{Ensemble cherché\,: la droite}\ (AB)\ \text{privée de}\ A,\ B\ \text{et}\ \Omega'
+            note: "A et B sont déjà exclus par l'énoncé (m ≠ 1 et m ≠ i) ; Omega l'est par le cas dégénéré."

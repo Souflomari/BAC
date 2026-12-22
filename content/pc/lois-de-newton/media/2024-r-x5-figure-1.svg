@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 356" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma du parcours. Un segment incliné descend de A, en haut à droite, jusqu’à B, plus bas à gauche ; la bille (S) est posée dessus, et l’angle alpha est marqué entre le segment et l’horizontale, à droite de B. En A, un premier repère a son axe x₁ le long du segment, vers B, et son axe y₁ perpendiculaire au segment, vers le haut. En B, un second repère a son axe x horizontal vers la gauche et son axe y vertical vers le bas. Le vecteur vitesse V_B part de B vers le bas et la gauche, dans le prolongement du segment. Le point N est en bas à gauche, sur une horizontale en pointillés.">
+  <!--
+    Sujet 2024 R, exercice 5, figure 1 — redessinée aux coordonnées du scan (p. 6). Schéma sans échelle.
+    La trajectoire après B n'est pas dessinée sur l'original : elle ne l'est pas ici non plus.
+  -->
+  <path d="M496 216L44 216" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M36 216L45 212.4L45 219.6Z" fill="var(--figure-ink)"/>
+  <path d="M484 128L242 216" fill="none" stroke="var(--figure-ink)" stroke-width="2.2"/>
+  <path d="M242 216L242 335" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M242 343L238.4 334L245.6 334Z" fill="var(--figure-ink)"/>
+  <path d="M296 196.4L303.9 188.7L306.9 197.2Z" fill="var(--figure-ink)"/>
+  <path d="M450.2 140.3L458 132.7L461.1 141.1Z" fill="var(--figure-ink)"/>
+  <path d="M484 128L443.7 17.1" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M440.9 9.6L447.4 16.8L440.6 19.3Z" fill="var(--figure-ink)"/>
+  <path d="M469.6 88.5L477.3 96.4L468.8 99.5Z" fill="var(--figure-ink)"/>
+  <path d="M202 216L212 211.5L212 220.5Z" fill="var(--figure-ink)"/>
+  <path d="M242 254L237.5 244L246.5 244Z" fill="var(--figure-ink)"/>
+  <path d="M242 216L193.1 233.8" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M185.6 236.5L192.8 230L195.3 236.8Z" fill="var(--figure-ink)"/>
+  <circle cx="384.1" cy="154.7" r="8.5" fill="var(--figure-accent)" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="374.1" y="139.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(S)</text>
+  <path d="M351 216A109 109 0 0 0 344.4 178.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="364" y="205" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">α</tspan></text>
+  <text x="494" y="138" fill="var(--figure-ink)" font-size="13">A</text>
+  <text x="244" y="203" fill="var(--figure-ink)" font-size="13" text-anchor="middle">B</text>
+  <text x="463.2" y="167" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <path d="M461.8 155.2H471.2M468.2 153L471.2 155.2L468.2 157.3" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="489.7" y="99" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">j</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <path d="M488.8 87.2H498.2M495.2 85L498.2 87.2L495.2 89.4" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="294" y="175" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <text x="418" y="39" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">y</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <text x="206.2" y="205" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan></text>
+  <path d="M204.8 193.2H214.2M211.2 191L214.2 193.2L211.2 195.3" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="259.7" y="247" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">j</tspan></text>
+  <path d="M258.8 235.2H268.2M265.2 233L268.2 235.2L265.2 237.3" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="44" y="202" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">x</tspan></text>
+  <text x="256" y="343" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">y</tspan></text>
+  <text x="185.6" y="272" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">V</tspan><tspan dy="3" font-size="9.5">B</tspan></text>
+  <path d="M186.6 258.6H196.4M193.4 256.4L196.4 258.6L193.4 260.8" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <path d="M7 317L250 317" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="81" cy="317" r="3.4" fill="var(--figure-ink)"/>
+  <text x="77" y="305" fill="var(--figure-ink)" font-size="13" text-anchor="middle">N</text>
+  <text x="387" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

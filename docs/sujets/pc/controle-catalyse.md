@@ -62,9 +62,11 @@ expérimentale.
 $53{,}2$ ; axe des abscisses $t\ (\text{min})$ gradué à $30$ et $60$. Trois
 courbes croissantes partant de l'origine vers un palier : **Courbe (a)** la plus
 rapide (atteint son palier le plus tôt), **Courbe (b)** intermédiaire,
-**Courbe (c)** la plus lente. Les paliers de $(a)$ et $(b)$ sont au même niveau
-haut ; celui de $(c)$ semble légèrement inférieur *(lecture d'échelle à
-confirmer sur le corrigé)*. Interprétation attendue : l'expérience $(3)$
+**Courbe (c)** la plus lente. Seule $(a)$ atteint son
+palier, à $133\ \text{mmol}$ (cinquième grande division) ; $(b)$ et $(c)$ montent encore au
+bord du cadre. À $66{,}5\ \text{mmol}$, $(a)$ passe vers $30$ min, $(b)$ vers $90$ min, $(c)$
+vers $150$ min (relu sur le scan p. 3 le 2026-12-22 ; l'ancienne description donnait à $(b)$
+le même palier que $(a)$, et le corrigé $20$ min, à tort). Interprétation attendue : l'expérience $(3)$
 (catalyseur, $\theta_2$) correspond à la courbe la plus rapide.
 
 ---

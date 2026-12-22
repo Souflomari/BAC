@@ -20,6 +20,7 @@ export const TITRES_LECONS: Record<string, string> = {
   meiose: "La méiose, la fécondation et les brassages",
   "mitose-adn": "L’information génétique : mitose, ADN, réplication",
   transmission: "Les lois de la transmission des caractères",
+  "heredite-sexe": "Hérédité liée au sexe et codominance",
   limites: "Les limites",
   "evolution-spontanee": "Évolution spontanée d’un système chimique",
   cinetique: "La cinétique chimique",

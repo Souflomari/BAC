@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 5 : circuit en une seule boucle. En haut, entre le point A et la bobine, l&#x27;interrupteur K. À gauche, entre A et B, le condensateur C ; une flèche sur le fil descend de A vers lui. À droite, la bobine notée (L, r). En bas, un fil simple jusqu&#x27;au point B.">
+  <!--
+    Sujet 2018 N, Exercice III, figure 5, d'après le scan (page 6).
+    Schéma de principe : seules les proportions diffèrent de l'original.
+  -->
+  <path d="M70 30L120 30" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M165 30L220 30" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M120 30L166 26" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <circle cx="120" cy="30" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="165" cy="30" r="2.6" fill="var(--figure-ink)"/>
+  <path d="M70 30L70 107.5" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M70 116.5L70 194" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M55 107.5H85M55 116.5H85" stroke="var(--figure-ink)" stroke-width="2" fill="none"/>
+  <path d="M70 84L66 75L74 75z" fill="var(--figure-ink)"/>
+  <path d="M220 30L220 72" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M220 152L220 194" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <path d="M220 72a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20" stroke="var(--figure-ink)" stroke-width="1.8" fill="none"/>
+  <path d="M70 194L220 194" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
+  <text x="68" y="22" fill="var(--figure-ink)" font-size="13" text-anchor="middle">A</text>
+  <text x="62" y="206" fill="var(--figure-ink)" font-size="13" text-anchor="end">B</text>
+  <text x="143" y="18" fill="var(--figure-ink)" font-size="13" text-anchor="middle">K</text>
+  <text x="94" y="116.5" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">C</tspan></text>
+  <text x="238" y="116.5" fill="var(--figure-ink)" font-size="13">(<tspan font-style="italic">L</tspan>, <tspan font-style="italic">r</tspan>)</text>
+  <text x="145" y="226" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 5</text>
+</svg>

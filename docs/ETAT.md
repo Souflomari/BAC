@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-42 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 33 du premier
+43 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 33 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -21,9 +21,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   - physique-chimie, 17 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
-  - SVT, 10 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    genetique-humaine, genetique-populations, biometrie (SM-A).
-  - À écrire : heredite-sexe, particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
+  - SVT, 11 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, biometrie (SM-A).
+  - À écrire : particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
@@ -33,11 +33,14 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
 L'[audit du 22 décembre](audits/2026-12-22-audit-methode.md) fixe l'ordre, et l'[ADR 0053](decisions/0053-critere-d-arret-et-seances-courtes.md)
 dit quand une leçon est finie.
 
-0. **Le site autour des leçons** : l'[évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md) donne l'ordre. Bloque
-   encore : les sujets d'examen (figures absentes, indices avant la question).
-1. **Écrire `heredite-sexe`** (codominance, gène létal, hérédité liée au sexe hors de l'espèce humaine) : le programme la
-   demande et aucune leçon ne la traite. Entre `transmission` et `genetique-humaine` ; SVT, SM-A et PC. Plan révisé
-   après deux critiques, prêt à écrire : `docs/refonte/specs/codominance-letal-sexe.md` ; sujets : `docs/sujets/svt/heredite-liee-au-sexe-codominance.md`.
+0. **Le site autour des leçons** ([évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md)) : les sujets
+   d'examen ne bloquent plus. Chaque énoncé de maths et de physique-chimie se lit comme il est imprimé, avec ses figures
+   redessinées ; le contrôle `enonces-officiels` est à zéro et n'a plus le droit de remonter. S'y ajoutent : le bilan
+   d'épreuve par question, « Refais tes erreurs » en fin de leçon, la recherche dans les leçons.
+   **Les corrigés** de maths et de physique-chimie du premier semestre ont tous été recalculés, chaque constat vérifié
+   avant correction (22 décembre). Beaucoup d'années n'ont pas de corrigé officiel : un enseignant reste utile.
+1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
+   (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.
 3. **Compter les ruses par question** : le contrôle de la branche `corrections/ruses` (commit f0eaf4c1) est plus juste,
    mais signale quinze leçons au-dessus de leur plafond ; il entre quand elles sont reprises.
@@ -58,10 +61,12 @@ reçues. Avant : séance supervisée de synchronisation (règle 7, `docs/pipelin
 ## Décisions attendues du propriétaire
 
 **Ce qui bloque le lancement**
-1. **Comptes ou pas.** Sans compte, rien de personnel n'est collecté et le site peut ouvrir tel quel. Avec des comptes, la
-   loi marocaine 09-08 (article 5) demande de nommer le responsable du traitement ; il faut aussi la suppression de compte,
-   le mot de passe oublié, l'information à l'inscription, la synchronisation des leçons v3, la démarche CNDP et la séance de
-   production. Conseil : ouvrir sans compte le 1er janvier.
+1. **Comptes et mesures : reporté par le propriétaire (22 décembre).** Il voudrait des comptes, mais pas de démarche
+   administrative pour l'instant. Donc : ouverture sans compte ; ni codes d'élèves, ni statistiques, même anonymes, sans
+   son accord. À reposer une fois le reste fini. Il vit en France : c'est le RGPD qui s'applique, pas d'abord la loi
+   marocaine. Idée à garder : cette année gratuite, puis peut-être payant (il faudrait alors un statut, un éditeur nommé
+   et un hébergement qui autorise l'usage commercial). Lancement envisagé : une page Facebook ou Instagram au nom du
+   site, partagée dans des groupes d'élèves.
 2. Une adresse de contact pour le site, et ce que diront les mentions légales. La page `/confidentialite` existe et décrit
    le site sans compte ; elle change avant l'ouverture des comptes.
 3. Cinq élèves sur l'aperçu, un vrai téléphone, un enseignant (sept points de la carte du premier semestre sans source).

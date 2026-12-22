@@ -65,7 +65,7 @@ notion: maths/denombrement
 entries:
   # ── bk-2019-n-x3 — 2019 N, Exercice 3 : urne à trois couleurs, même couleur / au moins deux ──
   - id: bk-2019-n-x3
-    title: "Urne à trois couleurs — même couleur et au moins deux boules identiques"
+    title: "Urne à trois couleurs, tirage de trois boules"
     source:
       year: 2019
       session: normale
@@ -84,19 +84,19 @@ entries:
         diff caractère-par-caractère conforme au scan, agent-vérificateur-
         adversarial, 2026-07-12).
     intro: |-
-      **Calcul des probabilités (examen national, session normale 2019).**
+      **Calcul des probabilités**
 
-      Une urne contient dix boules : trois boules vertes, six boules rouges et une boule noire, indiscernables au toucher. On tire au hasard et simultanément trois boules de l'urne.
+      Une urne contient dix boules : trois boules vertes, six boules rouges et une boule noire indiscernables au toucher. On tire au hasard et simultanément trois boules de l'urne.
 
       On considère les événements suivants :
+
       - $A$ : « Obtenir trois boules vertes. »
       - $B$ : « Obtenir trois boules de même couleur. »
       - $C$ : « Obtenir au moins deux boules de même couleur. »
-
-      Point de méthode : « simultanément » signale un tirage **sans ordre et sans remise** — chaque résultat est un sous-ensemble de 3 boules parmi les 10, compté par une **combinaison** (chapitre 6). Les boules étant indiscernables au toucher, tous ces tirages sont **équiprobables** (chapitre 8) : chaque probabilité demandée est un quotient de dénombrements, $\dfrac{\text{card}(E)}{\text{card}(\Omega)}$, avec le même $\text{card}(\Omega)$ — le nombre total de tirages — commun à toutes les questions.
+    note_maison: |-
+      « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
-        part: "Deux probabilités directes"
         stem: |-
           **(2 pt)** Montrer que $p(A) = \dfrac{1}{120}$ et $p(B) = \dfrac{7}{40}$
         reasoning: |-
@@ -113,7 +113,6 @@ entries:
           - math: 'p(B) = \dfrac{21}{120} = \dfrac{7}{40}'
             note: "On simplifie la fraction par 3 : 21 sur 120 égale 7 sur 40."
       - id: q2
-        part: "Au moins deux boules de même couleur"
         stem: |-
           **(1 pt)** Calculer $p(C)$.
         reasoning: |-
@@ -137,7 +136,7 @@ entries:
   # ── bk-2022-n-x3 — 2022 N, Exercice 3 : urne à trois couleurs, quatre événements ──
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir la note éditoriale en tête.
   - id: bk-2022-n-x3
-    title: "Urne à trois couleurs — quatre probabilités par dénombrement"
+    title: "Urne à trois couleurs — quatre probabilités"
     source:
       year: 2022
       session: normale
@@ -159,14 +158,13 @@ entries:
         [[exercise:r-bac]] à R8) — recoupement assumé, voir note éditoriale
         en tête de fichier.
     intro: |-
-      **Calcul des probabilités (examen national, session normale 2022).**
+      **Calcul des probabilités**
 
-      Une urne contient dix boules : trois boules blanches, trois boules vertes et quatre boules rouges, indiscernables au toucher. On tire au hasard simultanément trois boules de l'urne.
-
-      Même point de méthode qu'à la question précédente : « simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) — chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
+      Une urne contient dix boules : trois boules blanches, trois boules vertes et quatre boules rouges indiscernables au toucher. On tire au hasard simultanément trois boules de l'urne.
+    note_maison: |-
+      « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
-        part: "Partie A — L'univers et un comptage direct"
         stem: |-
           **(0,75 pt)** Montrer que $p(A) = \dfrac{1}{6}$ ; où $A$ est l'évènement « N'obtenir aucune boule rouge »
         reasoning: |-
@@ -189,7 +187,6 @@ entries:
           - math: 'p(B) = \dfrac{2}{120} = \dfrac{1}{60}'
             note: "Même dénominateur 120 que pour toutes les questions de l'exercice."
       - id: q3
-        part: "Partie B — Un tirage « mixte » : le principe multiplicatif"
         stem: |-
           **(0,75 pt)** Montrer que $p(C) = \dfrac{1}{2}$ ; où $C$ est l'évènement « Obtenir exactement une boule rouge »
         reasoning: |-
@@ -204,7 +201,6 @@ entries:
           - math: 'p(C) = \dfrac{60}{120} = \dfrac{1}{2}'
             note: "Quotient de dénombrements, dénominateur 120."
       - id: q4
-        part: "Partie C — « Au moins » : réunir tous les cas favorables"
         stem: |-
           **(0,75 pt)** Calculer $p(D)$ ; où $D$ est l'évènement « Obtenir au moins deux boules rouges »
         reasoning: |-
@@ -222,7 +218,7 @@ entries:
   # ── bk-2024-n-x4 — 2024 N, Exercice 4 : urne à trois numéros, même numéro / somme / indépendance ──
   # Voir SCOPE NOTE en tête de fichier (question 4, indépendance non couverte par R1–R7).
   - id: bk-2024-n-x4
-    title: "Urne à trois numéros — même numéro, somme des numéros et indépendance"
+    title: "Urne à boules numérotées, tirage de deux boules"
     source:
       year: 2024
       session: normale
@@ -243,16 +239,15 @@ entries:
         l'indépendance de deux événements, notion non introduite dans le
         corps R1–R7 de lesson.md — voir SCOPE NOTE en tête de fichier.
     intro: |-
-      **Calcul des probabilités (examen national, session normale 2024).**
+      **Calcul des probabilités**
 
       Une urne contient sept boules : quatre boules portant le numéro 1, deux boules portant le numéro 2 et une boule portant le numéro 3. Toutes les boules sont indiscernables au toucher.
 
       On tire simultanément au hasard deux boules de cette urne.
-
-      Même point de méthode que dans les deux sujets précédents : « simultanément » signale une combinaison (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'équiprobabilité (chapitre 8) — chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
+    note_maison: |-
+      « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
-        part: "Partie A — Deux probabilités par comptage direct"
         stem: |-
           **(0,5 pt)** Montrer que $p(A) = \dfrac{1}{3}$, où $A$ est l'évènement « les deux boules tirées portent le même numéro »
         reasoning: |-
@@ -279,7 +274,6 @@ entries:
           - math: 'p(B) = \dfrac{5}{21}'
             note: "Quotient de dénombrements, dénominateur 21."
       - id: q3
-        part: "Partie B — Intersection, puis indépendance"
         stem: |-
           **(0,5 pt)** Calculer $p(A \cap B)$
         reasoning: |-
@@ -309,7 +303,7 @@ entries:
   # ── bk-2018-n-x3 — 2018 N, Exercice 3 : urne à deux couleurs numérotées, dénombrement puis binomiale ──
   # Voir SCOPE NOTE 2 en tête de fichier (question 2, variable binomiale non couverte par R1–R7).
   - id: bk-2018-n-x3
-    title: "Urne à deux couleurs numérotées — dénombrement puis variable binomiale"
+    title: "Urne à boules rouges et blanches numérotées"
     source:
       year: 2018
       session: normale
@@ -331,19 +325,23 @@ entries:
         non couverte par le corps R1–R7 de lesson.md — voir SCOPE NOTE 2 en
         tête de fichier.
     intro: |-
-      **Calcul des probabilités (examen national, session normale 2018, Sciences Expérimentales).**
+      **Calcul des probabilités**
 
       Une urne contient $9$ boules indiscernables au toucher : cinq boules rouges portant les nombres $1\ ;\ 1\ ;\ 2\ ;\ 2\ ;\ 2$ et quatre boules blanches portant les nombres $1\ ;\ 2\ ;\ 2\ ;\ 2$.
 
-      On tire au hasard et simultanément trois boules de l'urne. On considère les événements :
-      $A$ : « les trois boules tirées sont de même couleur » ;
-      $B$ : « les trois boules tirées portent le même nombre » ;
-      $C$ : « les trois boules tirées sont de même couleur et portent le même nombre ».
+      On considère l'expérience suivante : on tire au hasard et simultanément trois boules de l'urne.
 
-      Même point de méthode que dans les autres sujets de cette banque : tirage simultané → combinaison (chapitre 6) ; boules indiscernables → équiprobabilité (chapitre 8) ; chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
+      Soient les événements :
+
+      $A$ : « les trois boules tirées sont de même couleur » ;
+
+      $B$ : « les trois boules tirées portent le même nombre » ;
+
+      $C$ : « les trois boules tirées sont de même couleur et portent le même nombre ».
+    note_maison: |-
+      « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
-        part: "Partie A — Trois probabilités par dénombrement"
         stem: |-
           **(1,5 pt)** Montrer que $p(A) = \dfrac{1}{6}$, $p(B) = \dfrac{1}{4}$ et $p(C) = \dfrac{1}{42}$
         reasoning: |-
@@ -364,7 +362,6 @@ entries:
           - math: '\text{card}(C) = \underbrace{\binom{3}{3}}_{\text{rouges, numéro 2}} + \underbrace{\binom{3}{3}}_{\text{blanches, numéro 2}} = 1+1 = 2 \implies p(C) = \dfrac{2}{84} = \dfrac{1}{42}'
             note: "Seuls les rouges numéro 2 (3 boules) et les blanches numéro 2 (3 boules) permettent une même couleur ET un même nombre à la fois."
       - id: q2
-        part: "Partie B — Répétition avec remise : une loi binomiale"
         stem: |-
           On répète l'expérience précédente trois fois avec remise dans l'urne des trois boules tirées après chaque tirage, et on considère la variable aléatoire $X$ qui est égale au nombre de fois de réalisation de l'événement $A$
 

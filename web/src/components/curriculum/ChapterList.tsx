@@ -2,9 +2,9 @@
  * ChapterList — unités et chapitres d'une matière (rapport 04 : G-04-002,
  * G-04-004, G-04-014).
  *
- * Liste honnête du programme : chaque chapitre construit renvoie vers sa leçon
- * avec sa durée de lecture (et, s'il y en a, un lien discret vers chacune de
- * ses leçons interactives) ; les chapitres non encore publiés affichent « À venir ».
+ * Liste honnête du programme : un chapitre qui a des leçons interactives les
+ * propose d'abord, puis son cours écrit en lien discret ; un chapitre qui n'en
+ * a pas renvoie vers son cours, avec sa durée de lecture ; les chapitres non encore publiés affichent « À venir ».
  *
  * Resserrement par filière côté client (`useFiliere`, ADR 0025 §2.11) :
  * `mounted` évite tout écart d'hydratation. Sans filière choisie, tout est
@@ -54,7 +54,7 @@ function LiensPilotes({ pilotes, className }: { pilotes?: PiloteView[]; classNam
         <li key={p.href}>
           <Link
             href={p.href}
-            className="flex min-h-touch items-center gap-1.5 text-caption font-semibold text-primary hover:underline underline-offset-4 focus-ring"
+            className="flex min-h-touch items-center gap-1.5 text-body-sm font-semibold text-primary hover:underline underline-offset-4 focus-ring"
           >
             <span className="min-w-0">
               Leçon interactive&#8239;: {p.titre}
@@ -113,6 +113,30 @@ function ChapterRow({ subject, chapter, numero }: { subject: string; chapter: Ch
     </>
   );
 
+  // les leçons interactives d'abord, le cours écrit ensuite : une seule porte d'entrée évidente par chapitre
+  if (chapter.available && chapter.pilotes && chapter.pilotes.length > 0) {
+    return (
+      <li className="-mx-2 flex items-baseline gap-4 px-2 py-3.5">
+        <span
+          aria-hidden="true"
+          className="w-10 flex-shrink-0 font-display wdth-62 text-h3 font-bold leading-none tnum text-primary"
+        >
+          {String(numero).padStart(2, "0")}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-body-lg leading-snug text-primary">{chapter.title}</h3>
+          <LiensPilotes pilotes={chapter.pilotes} className="mt-1" />
+          <Link
+            href={notionHref(subject, chapter.slug)}
+            className="inline-flex min-h-touch items-center text-caption text-secondary underline decoration-border-soft underline-offset-4 hover:text-primary focus-ring"
+          >
+            Cours écrit{chapter.minutes != null ? `\u00a0· ${chapter.minutes}\u00a0min de lecture` : ""}
+          </Link>
+        </div>
+      </li>
+    );
+  }
+
   if (chapter.available) {
     return (
       <li>
@@ -126,7 +150,6 @@ function ChapterRow({ subject, chapter, numero }: { subject: string; chapter: Ch
         >
           {inner}
         </Link>
-        <LiensPilotes pilotes={chapter.pilotes} className="-mt-1 pb-2 pl-14" />
       </li>
     );
   }

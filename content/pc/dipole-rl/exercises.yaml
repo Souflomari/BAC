@@ -38,8 +38,9 @@ exercises:
 
       Un système d'acquisition informatisé trace deux courbes : $(C_1)$ donne l'évolution de l'intensité $i(t)$ du courant qui traverse le circuit, et $(C_2)$ celle de la tension $u_L(t)$ aux bornes de la bobine.
 
-      - $(C_1)$ : $i$ (en mA) part de $0$ à $t = 0$ et croît vers un palier horizontal $I_{max} = 100\ \text{mA}$ (régime permanent). La droite $(T)$, tangente à $(C_1)$ à l'origine, coupe ce palier à l'instant $t = 0{,}01\ \text{s}$.
-      - $(C_2)$ : $u_L$ (en V) part à $t = 0$ de sa valeur maximale — qui vaut alors $E$, puisque $i(0) = 0$ — et décroît vers un palier bas au voisinage de $1\ \text{V}$.
+      La droite $(T)$ est la tangente à $(C_1)$ à l'instant $t = 0$.
+
+      [[figure:2020-n-x4-figure-2]]
 
       L'objectif : établir l'équation du circuit, puis exploiter ces deux courbes pour remonter aux caractéristiques de la bobine.
     questions:
@@ -81,7 +82,7 @@ exercises:
           L'équation différentielle de la question 1 a la forme $\frac{di}{dt} + \frac{1}{\tau}\,i = \frac{E}{L}$, avec la constante de temps $\tau = \frac{L}{R+r}$ : c'est le coefficient de $i$ qui la porte. Or la tangente $(T)$ à l'origine coupe l'asymptote horizontale $i = I_{max}$ exactement à l'abscisse $t = \tau$ (propriété de la pente initiale). L'énoncé indique que $(T)$ coupe le palier à $t = 0{,}01\ \text{s}$ : on lit donc $\tau = 0{,}01\ \text{s}$ directement, puis on remonte à $L = \tau\,(R+r)$, avec $R = 90\ \Omega$ (donnée) et $r = 10\ \Omega$ (question 2).
         steps:
           - math: '\tau = \dfrac{L}{R+r}'
-            note: "La constante de temps est le coefficient de i dans l'équation différentielle (forme di/dt + i/τ = E/L)."
+            note: "La constante de temps est l'inverse du coefficient de i dans l'équation différentielle (forme di/dt + i/τ = E/L)."
           - math: '\tau = 0{,}01\ \text{s}'
             note: "La tangente (T) à l'origine coupe l'asymptote i = I_max à t = 0,01 s."
           - math: 'L = \tau\,(R+r) = 0{,}01 \times (90 + 10)'

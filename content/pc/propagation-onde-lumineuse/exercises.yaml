@@ -166,7 +166,7 @@ exercises:
         stem: |-
           On remplace la fente par un cheveu fin, l'écran restant à $D_i = 2{,}0\ \text{m}$. Avec le même laser vert, la tache centrale mesure $L_i = 2{,}7\ \text{cm}$. Déterminer le diamètre $d$ du cheveu.
         reasoning: |-
-          Un cheveu diffracte comme une fente de même largeur : on réutilise $L = \dfrac{2\lambda_0 D}{a}$ en remplaçant $a$ par le diamètre $d$, puis on isole $d = \dfrac{2\lambda_0 D_i}{L_i}$. Même geste que la question 7 du sujet, avec d'autres nombres et une largeur mesurée au lieu d'un diamètre donné.
+          Un cheveu diffracte comme une fente de même largeur : on réutilise $L = \dfrac{2\lambda_0 D}{a}$ en remplaçant $a$ par le diamètre $d$, puis on isole $d = \dfrac{2\lambda_0 D_i}{L_i}$. Même geste que la question 7 du sujet, avec d'autres nombres.
         steps:
           - math: 'd = \dfrac{2\lambda_0 D_i}{L_i} = \dfrac{2\times 532\times10^{-9}\times 2{,}0}{2{,}7\times10^{-2}} \approx 7{,}9\times10^{-5}\ \text{m}'
             note: "λ_0 = 532 nm, D_i = 2,0 m, L_i = 2,7 cm = 0,027 m."

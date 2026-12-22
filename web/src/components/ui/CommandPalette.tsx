@@ -18,7 +18,7 @@
  */
 
 import { PILOTES_PROPOSES } from "@/lib/pilotes";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 // R4 : le router de next-view-transitions — la navigation depuis la palette
 // fond comme celle des liens, même crossfade, même dégradation (Firefox).
 import { useTransitionRouter } from "next-view-transitions";
@@ -64,6 +64,7 @@ const motsMatiere = (id: string) => `${subjectLabel(id)} ${subjectLabelCourt(id)
 const MOTS_LECON: Record<string, string> = {
   tvi: "TVI dichotomie",
   limites: "continuité asymptote",
+  suites: "raisonnement par récurrence arithmétique géométrique",
   derivation: "dérivée tangente extremum",
   reciproque: "TAF accroissements finis racine",
   "ln-fonction": "logarithme",
@@ -95,7 +96,7 @@ const MOTS_LECON: Record<string, string> = {
 
 /** Accents pliés, casse pliée — « genetique » trouve « génétique ». */
 function normalise(s: string): string {
-  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’ʼ]/g, "'").toLowerCase();
 }
 
 /**
@@ -120,6 +121,28 @@ function filtreNet(value: string, search: string): number {
   return 1; // au milieu d'un mot
 }
 
+/** L'intérieur des leçons (scripts/index-recherche.mjs) : l = leçon, p = parties, m = mots des fiches, [étape, texte]. */
+type IndexLecon = { l: string; p: [string, string][]; m: [string, string][] };
+interface Endroit {
+  lecon: string;
+  titre: string;
+  etape: string;
+  texte: string;
+}
+const FICHIER_INDEX = "/pilote/recherche.json";
+const ENDROITS_MAX = 12;
+
+/** Les endroits des leçons qui répondent à la recherche, les meilleurs d'abord ; rien avant deux lettres. */
+function endroits(index: Endroit[], recherche: string): Endroit[] {
+  if (recherche.trim().length < 2) return [];
+  return index
+    .map((e, rang) => ({ e, rang, score: filtreNet(e.texte, recherche) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.e.texte.length - b.e.texte.length || a.rang - b.rang)
+    .slice(0, ENDROITS_MAX)
+    .map((x) => x.e);
+}
+
 export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPourPalette[]; epreuves?: EpreuvePourPalette[] }) {
   const [ouverte, setOuverte] = useState(false);
   // Le focus REVIENT là où il était (HANDOFF §11.34) : Échap rendait le focus à
@@ -140,6 +163,41 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
     if (d && d.isConnected) window.requestAnimationFrame(() => d.focus());
   }, []);
   const router = useTransitionRouter();
+  const [recherche, setRecherche] = useState("");
+  const [index, setIndex] = useState<Endroit[]>([]);
+  // Chargé à la première ouverture seulement. Sans lui (hors ligne), la palette cherche comme avant.
+  const demande = useRef(false);
+  useEffect(() => {
+    if (!ouverte) {
+      setRecherche("");
+      return;
+    }
+    if (demande.current) return;
+    demande.current = true;
+    fetch(FICHIER_INDEX)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((lecons: IndexLecon[]) => {
+        const titres = new Map(PILOTES_PROPOSES.map((l) => [l.cle as string, l.titre]));
+        setIndex(
+          lecons.flatMap(({ l, p, m }) => {
+            const vus = new Set<string>();
+            return [...m, ...p].flatMap(([etape, texte]) => {
+              // « demi-vie » (la fiche) et « La demi-vie » (la partie) : un seul endroit, le premier
+              const cle = normalise(texte).replace(/^(le |la |les |l')/, "");
+              if (vus.has(cle) || !titres.has(l)) return [];
+              vus.add(cle);
+              // majuscule au début, sauf « pH » et « pKA »
+              const lu = /^p[HK]/.test(texte) ? texte : texte.charAt(0).toUpperCase() + texte.slice(1);
+              return [{ lecon: l, titre: titres.get(l)!, etape, texte: lu }];
+            });
+          }),
+        );
+      })
+      .catch(() => {
+        demande.current = false;
+      });
+  }, [ouverte]);
+  const trouves = useMemo(() => endroits(index, recherche), [index, recherche]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -167,6 +225,17 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
     },
     [router]
   );
+  // Déjà dans la leçon : changer l'ancre suffit, le moteur l'écoute (noyau.js, `surAncre`).
+  const vaEtape = useCallback(
+    (e: Endroit) => {
+      const page = `/pilote/${e.lecon}`;
+      if (window.location.pathname === page) {
+        setOuverte(false);
+        window.location.hash = encodeURIComponent(e.etape);
+      } else va(`${page}#${encodeURIComponent(e.etape)}`);
+    },
+    [va]
+  );
 
   // Palette vide (aucune frappe) : cmdk affiche la liste TELLE QU'ON LA
   // DONNE. Sans tri, c'était l'ordre de `readdirSync` — l'alphabet des slugs —
@@ -191,7 +260,9 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
             comme un prompt de terminal égaré (audit R6, P1-5/P2-10). */}
         <Icon name="loupe" size={14} className="shrink-0 text-tertiary" />
         <Command.Input
-          placeholder="Chercher une notion, une matière…"
+          value={recherche}
+          onValueChange={setRecherche}
+          placeholder="Chercher une leçon, un mot du cours…"
           className="h-12 w-full bg-transparent text-body text-primary placeholder:text-tertiary focus:outline-none"
         />
         <kbd className="rounded border border-subtle bg-surface-container-low px-1.5 py-0.5 font-mono text-caption text-tertiary">
@@ -216,6 +287,21 @@ export function CommandPalette({ notions, epreuves = [] }: { notions: NotionPour
             </Command.Item>
           ))}
         </Command.Group>
+        {trouves.length > 0 && (
+          <Command.Group heading="Dans les leçons" className="palette-groupe">
+            {trouves.map((e) => (
+              <Command.Item
+                key={`${e.lecon}#${e.etape}#${e.texte}`}
+                value={`${e.texte} · ${e.titre}`}
+                onSelect={() => vaEtape(e)}
+                className="palette-item"
+              >
+                <span className="min-w-0 shrink-0">{e.texte}</span>
+                <span className="ml-auto min-w-0 truncate text-caption text-tertiary">{e.titre}</span>
+              </Command.Item>
+            ))}
+          </Command.Group>
+        )}
         {parMatiere.map((g) => (
           <Command.Group key={g.id} heading={subjectLabel(g.id)} className="palette-groupe">
             {/* Pas de pastilles par ligne : l'en-tête de groupe nomme déjà

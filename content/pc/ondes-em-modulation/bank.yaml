@@ -40,10 +40,9 @@
 # d'axe déjà chiffrés en temps, avec un drapeau d'échelle jamais levé (« à
 # confirmer ») et des extrema à valeurs rondes ($3\ \text{V}$/$1\ \text{V}$) ;
 # bk-2025-r-x3b lit tout via une calibration géométrique (double flèche sur
-# 2 carreaux, comptage de crêtes/carreaux) et des extrema mesurés au pixel
-# avec incertitude déclarée ($9{,}7$ et $2{,}4$ carreaux, écartant
-# explicitement une lecture concurrente à valeurs rondes) — un exercice de
-# lecture graphique nettement plus exigeant. Proposition : garder les deux.
+# 2 carreaux, comptage de crêtes/carreaux) et des extrema
+# comptés en carreaux ($10$ et $2$) — un exercice de lecture graphique
+# nettement plus exigeant. Proposition : garder les deux.
 # À l'arbitrage de l'owner.
 #
 # SCOPE NOTE (bk-2023-r-x3c, question q2) : le rung R5 accorde le circuit
@@ -72,63 +71,13 @@
 # r-bac, rendu à R6 « Exercice de type bac ») — mêmes
 # données, mêmes trois questions, même barème (1,75 pt). Le raisonnement
 # ci-dessous est rédigé de nouveau (voix maison), pas copié de
-# exercises.yaml. Un point n'est PAS re-dérivé indépendamment ici : la
-# lecture de $T_p$ (période de la porteuse, figure 4) — le scan vérifié
-# donne l'enveloppe et les repères d'abscisse mais ne détaille pas ce
-# comptage ; la valeur $T_p = 0{,}5$ ms ($F_p = 2$ kHz) est reprise à
-# l'identique de r-bac (voir la note de sourcing de l'entrée ci-dessous).
+# exercises.yaml.
 #
-# ⚠️ CETTE VALEUR EST FAUSSE — MESURÉE LE 2026-08-28.
-#
-#   ce que publient cette entrée ET le sommet r-bac : F_p = 2 kHz (T_p = 0,5 ms)
-#   ce que porte le scan                            : F_p = 1 kHz (T_p = 1,0 ms)
-#
-# ⬆️ VERDICT RENFORCÉ LE 2026-08-28 par une passe adversariale indépendante :
-# SEPT mesures, dont deux qui ne dépendent d'aucune calibration ni du PDF —
-# F_p = 1003 ± 15 Hz. **2 kHz est à 66 sigma.** La plus décisive n'utilise
-# AUCUNE échelle : entre les deux repères imprimés (5 et 15 ms), le niveau
-# +0,5 V est franchi EXACTEMENT 20 fois, soit 10 périodes pleines pour 10 ms.
-# Le comptage refait dans le seul JPG 150 dpi d'AlloSchool, sans le PDF,
-# donne 20 lui aussi.
-#
-# ⛔ ET C'EST PIRE QUE « UNE RÉPONSE FAUSSE ». Dans exercises.yaml (r-bac,
-# rendu au rung R6), la valeur est dans l'ÉNONCÉ lui-même : « on RELÈVE la
-# période de l'oscillation rapide : T_p = 0,5 ms ». Elle est présentée à
-# l'élève comme une LECTURE DE LA FIGURE — or la figure donne 1,0 ms. Un
-# élève qui lit réellement le graphe trouve le double et en conclut qu'il
-# s'est trompé. Ce n'est pas un résultat erroné en fin de chaîne : c'est une
-# donnée fabriquée posée en prémisse.
-#
-# TROIS PREUVES CONVERGENTES, dont une extérieure au dépôt :
-#   1. Mesure sur la POLYLIGNE NATIVE de la figure 4 (le PDF est natif,
-#      figures vectorielles) : 22 crêtes, période moyenne 0,9962 ms.
-#   2. Contrôle d'échelle indépendant du comptage : les repères imprimés
-#      5 ms et 15 ms sont EXACTEMENT les deux minima d'enveloppe, et la
-#      porteuse y accomplit 10 oscillations pleines — donc T_p = 10/10 = 1,0 ms.
-#   3. Le CORRIGÉ (element/57713-57715) l'écrit mot pour mot :
-#      « 10×Tp = 10ms alors Tp = 1ms et Fp = 1000Hz ».
-#
-# L'ORIGINE EST ÉCRITE DEUX LIGNES PLUS HAUT : la valeur a été « reprise à
-# l'identique de r-bac », jamais re-dérivée. C'est le motif d'HÉRITAGE que
-# known-issues K-8 décrit — la banque a recopié le sommet, donc le dépôt est
-# cohérent avec lui-même ET faux ensemble. Aucun contrôle interne ne pouvait
-# l'attraper ; seule la re-mesure contre le scan l'a fait.
-#
-# CE QUI AGGRAVE CE CAS par rapport à PC 2010 : la valeur ne vit pas seulement
-# en banque. Elle est dans le SOMMET DE LEÇON r-bac (exercises.yaml), rendu
-# aux élèves au rung R6 « Exercice de type bac ». Un élève la rencontre dans
-# le cours, pas seulement dans une carte d'entraînement.
-#
-# RIEN N'EST CHANGÉ ICI, DÉLIBÉRÉMENT — et pour la même raison que PC 2010 :
-# la valeur vit à DEUX endroits, et les corriger séparément recréerait la
-# divergence que K-8 décrit. Les deux doivent bouger ensemble, et c'est une
-# correction de contenu pédagogique publié : elle revient à l'owner.
-#
-# EN SENS INVERSE, un drapeau de cette même entrée peut être LEVÉ : le
-# « 3 V / 1 V, lecture d'échelle à confirmer » est confirmé (2,989 V et
-# 0,986 V mesurés). Et f_s = 100 Hz est juste.
-#
-# Suivi : docs/sujets/_incoming/pc-2017-n.md, known-issues K-8.
+# CORRIGÉ LE 2026-12-22, dans les deux fichiers ensemble : la porteuse de la
+# figure 4 fait dix oscillations entre 5 ms et 15 ms, donc T_p = 1 ms et
+# F_p = 1 kHz. L'ancienne valeur (0,5 ms, 2 kHz) n'avait jamais été lue sur la
+# figure. Preuves : mesure du tracé et corrigé publié
+# (docs/sujets/_incoming/pc-2017-n.md), revu à l'œil sur le PDF.
 # Même disposition assumée que chute-mouvements-plans bk-2020-n-x5 et
 # rc-charge bk-2019-n-x3 — à l'arbitrage de l'owner si l'on préfère écarter
 # cette entrée de la banque pour éviter le recoupement sur la même page.
@@ -168,7 +117,7 @@ notion: pc/ondes-em-modulation
 entries:
   # ── bk-2017-n-x3 — 2017 N, Exercice III (Partie II) : forme canonique et taux de modulation ──
   - id: bk-2017-n-x3
-    title: "Modulation d'amplitude par circuit multiplieur : forme canonique et taux de modulation"
+    title: "Modulation d'amplitude"
     source:
       year: 2017
       session: normale
@@ -190,29 +139,24 @@ entries:
         2026-07-11). Figure 4 (oscillogramme) transcrite avec sa réserve
         d'origine : la lecture d'échelle des extrema de l'enveloppe (3 V /
         1 V) est marquée « à confirmer » dans la source vérifiée ; conservée
-        telle quelle ici, drapeau non levé pour ce sujet. La source vérifiée
-        donne les repères d'abscisse (5 ms, 15 ms) mais ne détaille pas la
-        période de l'oscillation rapide (porteuse) sur le scan ; comme dans
-        exercises.yaml (r-bac, même sujet), on retient $T_p = 0{,}5$ ms
-        (soit $F_p = 2$ kHz) pour que la question de lecture graphique reste
-        posable au niveau TP décrit par l'énoncé — valeur reprise à
-        l'identique de r-bac, pas re-dérivée indépendamment ici.
+        telle quelle ici, drapeau non levé pour ce sujet. La porteuse fait dix
+        oscillations entre 5 ms et 15 ms : $T_p = 1$ ms, $F_p = 1$ kHz
+        (corrigé le 2026-12-22).
         RECOUPEMENT ASSUMÉ avec le sommet de leçon r-bac (exercises.yaml,
         marqueur exercise r-bac à R6) — voir la note éditoriale en tête de
         fichier.
     intro: |-
-      **Modulation d'amplitude (examen national, session normale 2017, Exercice III — Partie II).**
+      **Partie II : Modulation d'amplitude**
 
       Pour étudier la modulation d'amplitude et vérifier la qualité de la modulation, au cours d'une séance de TP, le professeur a utilisé avec ses élèves, un circuit intégré multiplieur $(X)$ en appliquant une tension sinusoïdale $u_1(t) = P_m \cos(2\pi F_p\,t)$ à son entrée $E_1$ et une tension $u_2(t) = U_0 + s(t)$ à son entrée $E_2$, avec $U_0$ la composante continue de la tension et $s(t) = S_m \cos(2\pi f_s\,t)$ la tension modulante (figure 3).
 
+      [[figure:2017-n-x3-figure-3]]
+
       La courbe de la figure 4 représente la tension de sortie $u_s(t) = k\,u_1(t)\,u_2(t)$, visualisée par les élèves sur l'écran d'un oscilloscope. $k$ est une constante positive caractérisant le multiplieur $X$.
 
-      **Figure 3 (schéma).** Circuit intégré multiplieur $(X)$ (symbole $\times$) avec deux entrées, $E_1$ (tension $u_1(t)$) et $E_2$ (tension $u_2(t)$), et une sortie $S$ (tension $u_s(t)$), le montage étant relié à la masse.
-
-      **Figure 4 (oscillogramme).** $u_s\ (\text{V})$ en fonction de $t\ (\text{ms})$ ; signal modulé en amplitude (enveloppe sinusoïdale) ; ordonnées graduées de $-3$ à $+3$ ; axe des abscisses marqué aux valeurs $5$ et $15\ \text{ms}$. Amplitude maximale de l'enveloppe $\approx 3\ \text{V}$ et minimale $\approx 1\ \text{V}$ *(lecture d'échelle à confirmer)*.
+      [[figure:2017-n-x3-figure-4]]
     questions:
       - id: q1
-        part: "Partie II — Modulation d'amplitude : établir la forme canonique"
         stem: |-
           **(0,75 pt)** Montrer, en précisant les expressions de $A$ et de $m$, que la tension $u_s(t)$ s'écrit sous la forme :
 
@@ -225,24 +169,27 @@ entries:
           - math: 'U_0 + S_m\cos(2\pi f_s\,t) = U_0\left[1 + \frac{S_m}{U_0}\cos(2\pi f_s\,t)\right]'
             note: "Mise en facteur de U0 (chapitre 3) : c'est ce geste qui fait apparaître A et m."
           - math: 'u_s(t) = \underbrace{k\,P_m\,U_0}_{A}\left[1 + \underbrace{\frac{S_m}{U_0}}_{m}\cos(2\pi f_s\,t)\right]\cos(2\pi F_p\,t)'
-            note: "On reporte : la forme canonique demandee apparaît, avec A et m identifies."
+            note: "On reporte : la forme canonique demandée apparaît, avec A et m identifiés."
           - math: '\boxed{A = k\,P_m\,U_0 \qquad m = \frac{S_m}{U_0}}'
-            note: "Réponse aux deux expressions demandees."
+            note: "Réponse aux deux expressions demandées."
       - id: q2
-        part: "En exploitant la courbe de la figure 4"
         stem: |-
+          En exploitant la courbe de la figure 4 :
+
           **(0,5 pt)** Trouver les fréquences $F_p$ de la porteuse et $f_s$ de la tension modulante.
         reasoning: |-
-          Deux échelles de temps distinctes coexistent sur l'oscillogramme — précisément la distinction faite au chapitre 4 entre l'oscillation rapide (la porteuse, $F_p$) et l'enveloppe lente (la modulante, $f_s$). L'enveloppe accomplit une période complète entre les deux repères donnés sur l'axe des abscisses ; cette durée donne $T_s$, d'où $f_s = 1/T_s$. La porteuse, elle, est l'oscillation la plus rapide sous l'enveloppe ; sa période $T_p$ se lit séparément, sur un intervalle bien plus court, et donne $F_p = 1/T_p$.
+          Deux échelles de temps distinctes coexistent sur l'oscillogramme — précisément la distinction faite au chapitre 4 entre l'oscillation rapide (la porteuse, $F_p$) et l'enveloppe lente (la modulante, $f_s$). L'enveloppe accomplit une période complète entre les deux repères donnés sur l'axe des abscisses ; cette durée donne $T_s$, d'où $f_s = 1/T_s$. La porteuse, elle, est l'oscillation la plus rapide sous l'enveloppe ; on compte ses oscillations complètes entre les deux mêmes repères, on en trouve dix, et $T_p$ est le dixième de la durée. Compter dix oscillations est plus sûr que d'en mesurer une seule.
         steps:
           - math: 'T_s = t_2 - t_1 = 15\ \text{ms} - 5\ \text{ms} = 10\ \text{ms} = 10\times10^{-3}\ \text{s}'
             note: "Période de l'enveloppe (chapitre 4), lue entre les deux repères de l'axe des abscisses."
           - math: 'f_s = \frac{1}{T_s} = \frac{1}{10\times10^{-3}} = 100\ \text{Hz}'
             note: "Fréquence de la tension modulante."
-          - math: 'F_p = \frac{1}{T_p} = \frac{1}{0{,}5\times10^{-3}} = 2000\ \text{Hz} = 2\ \text{kHz}'
-            note: "Fréquence de la porteuse, à partir de Tp = 0,5 ms (valeur reprise de r-bac ; la figure vérifiée ne detaille pas ce comptage fin)."
+          - math: 'T_p = \frac{10\ \text{ms}}{10} = 1\ \text{ms} \implies F_p = \frac{1}{1\times10^{-3}} = 1000\ \text{Hz} = 1\ \text{kHz}'
+            note: "Porteuse : dix oscillations complètes entre les repères 5 ms et 15 ms."
       - id: q3
         stem: |-
+          En exploitant la courbe de la figure 4 :
+
           **(0,5 pt)** Déterminer le taux de modulation et en déduire la qualité de modulation.
         reasoning: |-
           L'enveloppe supérieure de la figure 4 vaut $A(1+m)$ à son maximum et $A(1-m)$ à son minimum — c'est directement la lecture de la forme établie à la question 1, prise à $\cos(2\pi f_s t) = +1$ puis $-1$. Le rapport de ces deux extrema élimine $A$ et ne laisse que $m$, sans qu'il soit nécessaire de connaître $A$ séparément. La qualité se tranche ensuite au seul critère du chapitre 4 : $m < 1$ signe une bonne modulation, $m \geq 1$ une surmodulation.
@@ -250,13 +197,13 @@ entries:
           - math: 'U_{s,\max} = A(1+m) = 3\ \text{V} \qquad U_{s,\min} = A(1-m) = 1\ \text{V}'
             note: "Lecture des extrema de l'enveloppe sur la figure 4."
           - math: 'm = \frac{U_{s,\max} - U_{s,\min}}{U_{s,\max} + U_{s,\min}} = \frac{3-1}{3+1} = 0{,}5'
-            note: "Le rapport des extrema elimine A (chapitre 4) ; il ne reste que m."
+            note: "Le rapport des extrema élimine A (chapitre 4) ; il ne reste que m."
           - math: '\boxed{m = 0{,}5 < 1 \implies \text{bonne modulation}}'
             note: "Critère du chapitre 4 : m < 1, l'enveloppe reste positive et fidèle au signal modulant."
 
   # ── bk-2021-n-x4 — 2021 N, Exercice IV (Partie III) : lecture d'un oscillogramme a deux voies ──
   - id: bk-2021-n-x4
-    title: "Modulation d'amplitude d'un signal : lecture d'un oscillogramme à deux voies"
+    title: "Modulation d'amplitude d'un signal"
     source:
       year: 2021
       session: normale
@@ -303,9 +250,11 @@ entries:
         modélise jamais pas à pas sous cette forme (elle ne montre que la
         lecture sur l'enveloppe de la sortie).
     intro: |-
-      **Modulation d'amplitude d'un signal (examen national, session normale 2021, Exercice IV — Partie III).**
+      **III- Modulation d'amplitude d'un signal**
 
       Pour obtenir un signal modulé en amplitude, on réalise le montage représenté sur le schéma de la figure 5 où le multiplieur $X$ est un circuit intégré possédant deux entrées $E_1$ et $E_2$ et une sortie $S$.
+
+      [[figure:2021-n-x4-figure-5]]
 
       On applique :
       - sur l'entrée $E_1$ une tension $u_1(t)$ ayant pour expression $u_1(t) = P_m \cos(2\pi F_p.t)$ ;
@@ -313,17 +262,11 @@ entries:
 
       On obtient à la sortie $S$ du multiplieur $X$ une tension $u_s(t)$ modulée en amplitude. On visualise la tension $u_1(t)$ sur la voie A de l'oscilloscope et la tension $u_2(t)$ sur la voie B (figure 6).
 
-      **Données.** Sensibilité verticale : $1\ \text{V/div}$. Sensibilité horizontale : $2\ \text{ms/div}$.
+      [[figure:2021-n-x4-figure-6]]
 
-      **Figure 5 (schéma).** Cadre englobant, à l'intérieur duquel le multiplieur $X$ est représenté par un rectangle étiqueté « X ». Deux lignes horizontales entrent par la gauche dans le rectangle : la ligne supérieure, étiquetée $E_1$, reliée par une flèche verticale montante $u_1$ à un rail de masse en bas du cadre ; la ligne inférieure, étiquetée $E_2$, reliée par une flèche verticale montante $u_2$ au même rail de masse. Une ligne horizontale sort par la droite du rectangle, étiquetée $S$, reliée par une flèche verticale montante $u_s$ au rail de masse. Le rail de masse porte le symbole de terre (hachures) en son milieu.
-
-      **Figure 6 (oscillogramme).** Écran d'oscilloscope quadrillé de **10 divisions en largeur et 8 divisions en hauteur**, avec un axe vertical central et un axe horizontal central. Deux tracés superposés, étiquetés « $u_2(t)$ » (en haut) et « $u_1(t)$ » (en bas) en bordure droite de l'écran :
-
-      - $u_1(t)$ — la **porteuse** : oscillation très rapide et très resserrée occupant toute la largeur de l'écran, **centrée sur l'axe horizontal central** et d'amplitude **$1,5$ division** (le faisceau s'étend exactement de $-1{,}5$ à $+1{,}5$ division, soit $3{,}0$ divisions crête à crête). Elle compte environ $3$ oscillations par division, soit une trentaine sur la largeur de l'écran *(comptage exact des oscillations — lecture à confirmer)*.
-      - $u_2(t)$ — la **modulante décalée** : oscillation nettement plus lente et de plus faible amplitude que la porteuse, entièrement située au-dessus de l'axe horizontal central, oscillant **exactement entre les traits $+1$ et $+2$ divisions** . Sa période vaut environ $4$ divisions.
+      **Données :** Sensibilité verticale : $1\ \text{V/div}$. Sensibilité horizontale : $2\ \text{ms/div}$.
     questions:
       - id: q1
-        part: "III- Modulation d'amplitude d'un signal : définir et exploiter la courbe"
         stem: |-
           **(0,25 pt)** Définir la modulation d'amplitude.
         reasoning: |-
@@ -331,11 +274,12 @@ entries:
 
           La modulation d'amplitude est le procédé qui consiste à faire varier l'amplitude d'une tension porteuse sinusoïdale de fréquence fixe $F_p$, au rythme d'un signal informatif basse fréquence $s(t)$, la fréquence de l'oscillation rapide restant, elle, inchangée.
       - id: q2a
-        part: "Déterminer graphiquement"
         stem: |-
-          **(0,5 pt)** Déterminer graphiquement les fréquences $F_p$ et $f_s$.
+          Déterminer graphiquement :
+
+          **(0,5 pt)** les fréquences $F_p$ et $f_s$.
         reasoning: |-
-          Deux voies distinctes coexistent sur la figure 6 — exactement la distinction du chapitre 4 entre oscillation rapide (porteuse $u_1$) et oscillation lente (modulante $u_2$), mais ici lues chacune directement sur son propre tracé plutôt que sur l'enveloppe d'un signal unique (le sujet 2017 N ci-dessus, lui, procédait par enveloppe). Pour $f_s$, on lit la période de $u_2$ en divisions, convertie avec la sensibilité horizontale donnée ($2\ \text{ms/div}$). Pour $F_p$, on compte le nombre d'oscillations de $u_1$ sur une division puis on convertit en fréquence — un comptage fin, la source elle-même le signale comme une lecture délicate sur un tracé aussi resserré.
+          Deux voies distinctes coexistent sur la figure 6 — exactement la distinction du chapitre 4 entre oscillation rapide (porteuse $u_1$) et oscillation lente (modulante $u_2$), mais ici lues chacune directement sur son propre tracé plutôt que sur l'enveloppe d'un signal unique (le sujet 2017, lui, procédait par enveloppe). Pour $f_s$, on lit la période de $u_2$ en divisions, convertie avec la sensibilité horizontale donnée ($2\ \text{ms/div}$). Pour $F_p$, on compte le nombre d'oscillations de $u_1$ sur une division puis on convertit en fréquence — un comptage fin, la source elle-même le signale comme une lecture délicate sur un tracé aussi resserré.
         steps:
           - math: 'T_s \approx 4\ \text{div} \times 2\ \text{ms/div} = 8\ \text{ms}'
             note: "Période de u2 (modulante) lue sur la figure 6, convertie avec la sensibilité horizontale (2 ms/div)."
@@ -345,7 +289,9 @@ entries:
             note: "Comptage des oscillations de u1 (porteuse) sur l'écran entier (10 div = 20 ms) ; lecture fine."
       - id: q2b
         stem: |-
-          **(0,5 pt)** Déterminer graphiquement la valeur de $S_m$ et celle de $U_0$.
+          Déterminer graphiquement :
+
+          **(0,5 pt)** la valeur de $S_m$ et celle de $U_0$.
         reasoning: |-
           Sur la figure 6, l'oscillation $u_2$ (la modulante décalée) oscille entre les traits $+1$ et $+2$ division — sa valeur moyenne donne directement la composante continue $U_0$ (chapitre 3 : $u_2(t)=U_0+s(t)$), et l'écart entre son maximum et cette moyenne donne l'amplitude $S_m$ de la partie variable $s(t)$. La sensibilité verticale ($1\ \text{V/div}$) convertit ces divisions en volts.
         steps:
@@ -362,9 +308,9 @@ entries:
           - math: '\frac{F_p}{f_s} = \frac{1500}{125} = 12 \gg 1'
             note: "Première condition du chapitre 4 : la porteuse oscille bien plus vite que la modulante."
           - math: 'm = \frac{S_m}{U_0} = \frac{0{,}5}{1{,}5} = \frac{1}{3} \approx 0{,}33 < 1'
-            note: "Seconde condition du chapitre 4 : taux de modulation inférieur a 1, pas de surmodulation."
+            note: "Seconde condition du chapitre 4 : taux de modulation inférieur à 1, pas de surmodulation."
           - math: '\boxed{\text{les deux conditions sont vérifiées} \implies \text{bonne modulation}}'
-            note: "Conclusion : Fp >> fs et m < 1 sont toutes deux respectees."
+            note: "Conclusion : Fp >> fs et m < 1 sont toutes deux respectées."
 
   # ── bk-2022-r-x3c — 2022 R, Exercice 3 (section 3) : role des parties 1 et 3,
   #    regler L du circuit d'accord ──
@@ -379,7 +325,7 @@ entries:
   # Reproduit tel quel, sans renommer ; sa valeur n'est ni donnée ni demandée
   # dans cette section.
   - id: bk-2022-r-x3c
-    title: "Réception d'une onde modulée en amplitude : rôle des parties 1 et 3, régler l'inductance du circuit d'accord"
+    title: "Réception d'une onde modulée en amplitude"
     source:
       year: 2022
       session: rattrapage
@@ -426,18 +372,20 @@ entries:
         à l'orchestrateur / pedagogy-architect pour arbitrage (ajouter un
         complément à R4, ou assumer que ce développement reste hors-ramp).
     intro: |-
-      **Réception d'une onde modulée en amplitude (examen national, session de rattrapage 2022 — Exercice 3, section 3, 1 point).**
+      On se propose dans cet exercice d'étudier :
+      - La réponse d'un dipôle RL à un échelon de tension ;
+      - Les oscillations libres dans un circuit RLC série ;
+      - La réception d'une onde modulée en amplitude.
 
-      *On se propose dans cet exercice d'étudier, sur un même montage : la réponse d'un dipôle RL à un échelon de tension (section 1, traitée à part sous la notion « Dipôle RL ») ; les oscillations libres dans un circuit RLC série (section 2, traitée à part sous la notion « Oscillations libres dans un circuit RLC série ») ; puis la réception d'une onde modulée en amplitude (cette section).*
+      **3. Réception d'une onde modulée en amplitude**
 
       Pour recevoir une onde radio, modulée en amplitude et de fréquence $f_0 = 171\ \text{kHz}$, on utilise le montage représenté par le schéma simplifié de la figure 6.
 
-      La partie 1 de ce dispositif est constituée d'un condensateur de capacité $C_1 = 85{,}4\ \text{pF}$ et d'une bobine d'inductance $L$ réglable.
+      [[figure:2022-r-x3c-figure-6]]
 
-      **Figure 6 (schéma).** Chaîne de réception en trois blocs encadrés de pointillés, légendés « Partie 1 », « Partie 2 », « Partie 3 », avec l'étiquette « Antenne » en haut à gauche (symbole d'antenne en V relié au point $A$). Partie 1 : entre le point $A$ (en haut) et la masse (symbole de terre hachuré), une bobine $L$ (spires, barrée d'une flèche oblique = réglable) en parallèle avec un condensateur $C_1$. Entre les parties 1 et 2 : un bloc rectangulaire vertical portant la mention « Amplification ». Partie 2 : une diode $D$ (symbole triangle) en série sur le fil du haut, puis, entre le point $B$ (en haut) et le point $M$ (en bas, relié à la masse), un condensateur $C$ en parallèle avec un conducteur ohmique $R$. Partie 3 : un condensateur $C_2$ en série sur le fil du haut (vers le point $E$), puis un conducteur ohmique $R_2$ en dérivation vers le fil du bas ; les deux fils de sortie se terminent par des points de suspension. Légende : « Figure 6 ».
+      La partie 1 de ce dispositif est constituée d'un condensateur de capacité $C_1 = 85{,}4\ \text{pF}$ et d'une bobine d'inductance $L$ réglable.
     questions:
       - id: q1
-        part: "3. Réception d'une onde modulée en amplitude"
         stem: |-
           **3.1.** (0,5 pt) Quel est le rôle de chacune des deux parties 1 et 3 de ce montage ?
         reasoning: |-
@@ -450,7 +398,7 @@ entries:
           **Le piège de cette question.** Confondre le rôle de la Partie 1 avec celui de la Partie 2. Le circuit d'accord (Partie 1) ne fait AUCUNE démodulation : il sélectionne une porteuse entière, enveloppe comprise, sans y toucher. C'est la diode et le dipôle $RC$ de la Partie 2, seuls, qui extraient l'enveloppe. Deuxième piège, sur la Partie 3 : croire qu'un condensateur en série amplifie ou filtre activement les hautes fréquences — en réalité, c'est un simple blocage du continu, pas un composant actif.
       - id: q2
         stem: |-
-          **3.2.** (0,5 pt) Déterminer la valeur de l'inductance $L$ de la bobine qui permet de recevoir l'onde radio de fréquence $f_0$. (On prend $\pi^2 = 10$.)
+          **3.2.** (0,5 pt) Déterminer la valeur de l'inductance $L$ de la bobine qui permet de recevoir l'onde radio de fréquence $f_0$. (On prend $\pi^2 = 10$).
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** C'est l'exemple numérique du chapitre 6, mais résolu à l'envers : là, on fixait $L$ et on isolait $C$ pour accorder le circuit sur une porteuse donnée ; ici $C_1$ est fixée par construction et c'est $L$ qu'il faut régler pour que la fréquence propre coïncide avec $f_0$. Même condition d'accord, même geste d'isolement — seule l'inconnue change de place.
 
@@ -468,22 +416,22 @@ entries:
 
           $$\boxed{L = \frac{1}{99{,}89} \approx 1{,}00\times10^{-2}\ \text{H} = 10\ \text{mH}}$$
 
-          **Le contrôle qui rassure.** $10\ \text{mH}$ est un ordre de grandeur tout à fait réaliste pour la bobine d'un circuit d'accord dans la bande des grandes ondes (autour de $170$–$280\ \text{kHz}$) — c'est d'ailleurs la même famille que l'exemple du chapitre 6, qui accordait $300\ \mu\text{H}$ sur une porteuse dix fois plus élevée, $900\ \text{kHz}$ : une porteuse plus basse exige, à capacité comparable, une inductance plus grande — cohérent.
+          **Le contrôle qui rassure.** $10\ \text{mH}$ est un ordre de grandeur tout à fait réaliste pour la bobine d'un circuit d'accord dans la bande des grandes ondes (autour de $170$–$280\ \text{kHz}$) — c'est d'ailleurs la même famille que l'exemple du chapitre 6, qui accordait $300\ \mu\text{H}$ sur une porteuse environ cinq fois plus élevée, $900\ \text{kHz}$ : une porteuse plus basse exige, à capacité comparable, une inductance plus grande — cohérent.
 
-          **Le piège de cette question.** Poser $\pi=10$ au lieu de $\pi^2=10$ : ça multiplie $4\pi^2$ par un facteur $10/4\approx2{,}5$ supplémentaire et fausse tout le résultat. Deuxième piège, sur les préfixes : $C_1$ est en PICOfarads ($10^{-12}$), pas en microfarads ; convertir $85{,}4\ \text{pF}$ en $85{,}4\times10^{-6}\ \text{F}$ par réflexe multiplierait $L$ par un facteur $10^6$ et donnerait une valeur absurde, à des kilomètres de l'ordre de grandeur attendu pour une bobine d'accord.
+          **Le piège de cette question.** Poser $\pi=10$ au lieu de $\pi^2=10$ : $4\pi^2$ vaudrait $400$ au lieu de $40$, et $L$ serait dix fois trop petite ($1\ \text{mH}$). Deuxième piège, sur les préfixes : $C_1$ est en PICOfarads ($10^{-12}$), pas en microfarads ; convertir $85{,}4\ \text{pF}$ en $85{,}4\times10^{-6}\ \text{F}$ par réflexe diviserait $L$ par $10^6$, puisque $C$ est au dénominateur : on trouverait $10^{-8}\ \text{H}$, une valeur absurde pour une bobine d'accord.
         steps:
           - math: 'f_0 = \frac{1}{2\pi\sqrt{LC_1}} \implies \boxed{L = \frac{1}{4\pi^2 f_0^2 C_1}}'
             note: "Condition d'accord (chapitre 6), isolée pour L au lieu de C."
           - math: 'f_0^2 = (1{,}71\times10^5)^2 = 2{,}9241\times10^{10}\ \text{Hz}^2'
             note: "f0 = 171 kHz convertie en Hz avant d'être élevée au carré."
           - math: '4\pi^2 f_0^2 C_1 = 40\times2{,}9241\times10^{10}\times8{,}54\times10^{-11} \approx 99{,}89'
-            note: "Application numérique : pi^2 = 10 (impose par l'énoncé), C1 = 85,4 pF = 8,54e-11 F."
+            note: "Application numérique : pi^2 = 10 (imposé par l'énoncé), C1 = 85,4 pF = 8,54e-11 F."
           - math: '\boxed{L = \frac{1}{99{,}89} \approx 1{,}00\times10^{-2}\ \text{H} = 10\ \text{mH}}'
-            note: "Valeur ronde, coherente avec l'ordre de grandeur d'un circuit d'accord grandes ondes."
+            note: "Valeur ronde, cohérente avec l'ordre de grandeur d'un circuit d'accord grandes ondes."
 
   # ── bk-2023-n-x3 — 2023 N, Exercice 3 (§3) : repere en L, taux de modulation et spectre ──
   - id: bk-2023-n-x3
-    title: "Modulation d'amplitude d'un signal : lecture par repère en L, taux de modulation et spectre en fréquence"
+    title: "Modulation d'amplitude d'un signal"
     source:
       year: 2023
       session: normale
@@ -540,27 +488,26 @@ entries:
         le spectre, pc-physique-chimie.yaml:236), et le raisonnement de q3
         cite le chapitre 3.
     intro: |-
-      **Modulation d'amplitude d'un signal (examen national, session normale 2023, Exercice 3 — §3).**
+      **3- Modulation d'amplitude d'un signal**
 
-      La courbe de la figure 5 représente l'évolution temporelle de la tension $u(t)$ associée à un signal modulé en amplitude. L'expression mathématique de $u(t)$ est de la forme :
+      La courbe de la figure 5 représente l'évolution temporelle de la tension $u(t)$ associée à un signal modulé en amplitude.
 
-      $$u(t) = A\left(1 + m\cos(2\pi f_s\,t)\right)\cos(2\pi f_p\,t)$$
+      [[figure:2023-n-x3-figure-5]]
 
-      avec $A$ une constante, $m$ le taux de modulation, $f_s$ et $f_p$ respectivement les fréquences du signal modulant et de la porteuse.
-
-      **Figure 5 (oscillogramme).** $u\ (\text{V})$ en fonction de $t\ (\text{ms})$, sur un quadrillage de $12$ divisions en abscisse et $8$ divisions en ordonnée (axe des temps sur la ligne médiane) ; seule l'origine « $0$ » est chiffrée sur l'axe des ordonnées, aucun autre repère n'est chiffré directement sur les axes. Un repère d'échelle en forme de L (deux flèches à une seule pointe) est placé à $7$ divisions à droite de l'axe des ordonnées et $2$ divisions au-dessus de l'axe des temps : la flèche verticale, étiquetée « $2\text{V}$ », couvre exactement $1$ division ; la flèche horizontale, étiquetée « $1\ \text{ms}$ », couvre elle aussi exactement $1$ division. Le sommet du repère (à $t=7{,}0\ \text{ms}$) surplombe un **resserrement** de l'enveloppe — pas le renflement central, qui, lui, culmine deux divisions plus tôt, vers $t\approx5{,}0\ \text{ms}$. Le tracé montre une oscillation rapide (la porteuse) dont l'enveloppe, symétrique par rapport à l'axe des temps, alterne renflements (au bord gauche, $t\approx0$ ; vers $t\approx5{,}0\ \text{ms}$ ; vers $t\approx9{,}8\ \text{ms}$) et resserrements (vers $t\approx2{,}5\ \text{ms}$ ; vers $t\approx7{,}4\ \text{ms}$) ; l'enveloppe supérieure culmine à $3$ divisions ($6\ \text{V}$) et redescend à $1$ division ($2\ \text{V}$) à chaque resserrement.
+      L'expression mathématique de $u(t)$ est de la forme : $u(t) = A\left(1 + m.\cos(2\pi f_s.t)\right).\cos(2\pi f_p.t)$ avec $A$ est une constante, $m$ est le taux de modulation, $f_s$ et $f_p$ sont respectivement les fréquences du signal modulant et de la porteuse.
+    note_maison: |-
+      **Le piège de la figure 5.** Les deux flèches donnent l'échelle des axes : chacune couvre une seule division. La flèche « $1\ \text{ms}$ » n'est la période ni de la porteuse, ni du signal modulant.
     questions:
       - id: q1
-        part: "3- Modulation d'amplitude d'un signal : choisir la bonne proposition"
         stem: |-
           **(0,5 pt)** Choisir la bonne proposition :
 
           | | |
           |---|---|
-          | A | La fréquence du signal modulant est $4\ \text{kHz}$. |
-          | B | La fréquence de la porteuse est $4\ \text{kHz}$. |
-          | C | La fréquence du signal modulant est $100\ \text{Hz}$. |
-          | D | La fréquence de la porteuse est $200\ \text{Hz}$. |
+          | A | La fréquence du signal modulant est de $4\ \text{kHz}$. |
+          | B | La fréquence de la porteuse est de $4\ \text{kHz}$. |
+          | C | La fréquence du signal modulant est de $100\ \text{Hz}$ |
+          | D | La fréquence de la porteuse est de $200\ \text{Hz}$. |
         reasoning: |-
           Deux échelles de temps cohabitent sur la figure 5 — exactement la distinction du chapitre 4 entre l'oscillation rapide (la porteuse) et l'enveloppe lente (le signal modulant). Le repère en L donne l'échelle (1 division = 1 ms, 1 division = 2 V) ; on lit la période de l'enveloppe entre deux renflements successifs pour $f_s$, et la période de l'oscillation rapide, comptée sur l'ensemble du tracé, pour $f_p$. Il ne reste plus qu'à confronter ces deux valeurs aux quatre propositions.
         steps:
@@ -573,30 +520,33 @@ entries:
           - math: 'f_p = \frac{1}{T_p} = \frac{1}{0{,}25\times10^{-3}} = 4000\ \text{Hz} = 4\ \text{kHz}'
             note: "Fréquence de la porteuse."
           - math: '\boxed{\text{proposition B}: f_p = 4\ \text{kHz}}'
-            note: "Seule B est juste : A et D échangent porteuse et signal modulant (4 kHz revient a la porteuse, 200 Hz reviendrait au signal, pas l'inverse) ; C avance une valeur erronée (100 Hz) pour le signal modulant."
+            note: "Seule B est juste : A et D échangent porteuse et signal modulant (4 kHz revient à la porteuse, 200 Hz reviendrait au signal, pas l'inverse) ; C avance une valeur erronée (100 Hz) pour le signal modulant."
       - id: q2a
-        part: "Répondre par vrai ou faux en justifiant"
         stem: |-
-          **(0,5 pt)** **a.** Le taux de modulation est $m = 0{,}4$.
+          Répondre par vrai ou faux en justifiant :
+
+          **(0,5 pt)** **a-** Le taux de modulation est $m = 0{,}4$.
         reasoning: |-
           L'enveloppe supérieure de la figure 5 vaut $A(1+m)$ à son maximum et $A(1-m)$ à son minimum — la lecture directe de la forme donnée dans l'intro, prise à $\cos(2\pi f_s t)=+1$ puis $-1$ (chapitre 4). Le rapport de ces deux extrema, lus au repère en L, élimine $A$ et ne laisse que $m$.
         steps:
           - math: 'U_{\max} = 3\ \text{div} \times 2\ \text{V/div} = 6\ \text{V} \qquad U_{\min} = 1\ \text{div} \times 2\ \text{V/div} = 2\ \text{V}'
             note: "Extrema de l'enveloppe, lus via le repère en L (chapitre 4)."
           - math: 'm = \frac{U_{\max}-U_{\min}}{U_{\max}+U_{\min}} = \frac{6-2}{6+2} = 0{,}5'
-            note: "Le rapport des extrema elimine A ; il ne reste que m (chapitre 4)."
+            note: "Le rapport des extrema élimine A ; il ne reste que m (chapitre 4)."
           - math: '\boxed{m = 0{,}5 \neq 0{,}4 \implies \text{affirmation fausse}}'
-            note: "La valeur proposée (0,4) ne correspond pas a la valeur lue (0,5) ; l'affirmation est fausse."
+            note: "La valeur proposée (0,4) ne correspond pas à la valeur lue (0,5) ; l'affirmation est fausse."
       - id: q2b
         stem: |-
-          **(0,25 pt)** **b.** La valeur de la composante continue de la tension est $U_0 = 2\ \text{V}$.
+          Répondre par vrai ou faux en justifiant :
+
+          **(0,25 pt)** **b-** La valeur de la composante continue de la tension est : $U_0 = 2\ \text{V}$.
         reasoning: |-
           La composante continue $U_0$ est la valeur moyenne de l'enveloppe (chapitre 3 : $u_2(t) = U_0 + s(t)$, l'enveloppe oscille entre $U_0-S_m$ et $U_0+S_m$) : on la retrouve en moyennant les deux mêmes extrema que ceux utilisés à la question précédente.
         steps:
           - math: 'U_0 = \frac{U_{\max}+U_{\min}}{2} = \frac{6+2}{2} = 4\ \text{V}'
             note: "Composante continue = valeur moyenne de l'enveloppe (chapitre 3)."
           - math: '\boxed{U_0 = 4\ \text{V} \neq 2\ \text{V} \implies \text{affirmation fausse}}'
-            note: "La valeur proposée (2 V) ne correspond pas a la valeur lue (4 V) ; l'affirmation est fausse."
+            note: "La valeur proposée (2 V) ne correspond pas à la valeur lue (4 V) ; l'affirmation est fausse."
       - id: q3
         stem: |-
           **(0,5 pt)** Représenter l'allure du spectre de fréquences du signal modulé $u(t)$ sans respect d'échelle très précise.
@@ -604,7 +554,7 @@ entries:
           C'est la dernière sous-section du chapitre 3, « Le même signal, vu en fréquences : trois raies ». On applique la relation trigonométrique de produit-somme, $\cos p \cos q = \frac{1}{2}[\cos(p-q)+\cos(p+q)]$, à la forme canonique donnée dans l'intro : le terme en $\cos(2\pi f_s t)\cos(2\pi f_p t)$ se scinde en deux oscillations pures, à $f_p-f_s$ et $f_p+f_s$. Le spectre attendu porte donc trois raies : une raie centrale à $f_p$, de hauteur $A$, encadrée de deux raies latérales symétriques à $f_p \pm f_s$, chacune de hauteur $Am/2$ — le quart de la raie centrale, puisque $m=0{,}5$.
         steps:
           - math: 'u(t) = A\cos(2\pi f_p t) + A m \cos(2\pi f_s t)\cos(2\pi f_p t)'
-            note: "On developpe la forme canonique donnée par l'énoncé."
+            note: "On développe la forme canonique donnée par l'énoncé."
           - math: 'Am\cos(2\pi f_s t)\cos(2\pi f_p t) = \frac{Am}{2}\cos(2\pi (f_p-f_s) t) + \frac{Am}{2}\cos(2\pi (f_p+f_s) t)'
             note: "Relation trigonométrique produit-somme, comme au chapitre 3 (« trois raies »)."
           - math: 'u(t) = A\cos(2\pi f_p t) + \frac{Am}{2}\cos(2\pi (f_p-f_s) t) + \frac{Am}{2}\cos(2\pi (f_p+f_s) t)'
@@ -617,7 +567,7 @@ entries:
 
   # ── bk-2023-r-x3c — 2023 R, Exercice 3 (section 3) : circuit bouchon LC, detection AM ──
   - id: bk-2023-r-x3c
-    title: "Circuit bouchon LC et détection d'enveloppe : accorder un récepteur sur toute la bande AM"
+    title: "Détection d'un signal modulé en amplitude"
     source:
       year: 2023
       session: rattrapage
@@ -676,16 +626,17 @@ entries:
         montage comme un dispositif unique physiquement réalisable. Nommé
         dans le raisonnement de q2, sans être corrigé.
     intro: |-
-      **Détection d'un signal modulé en amplitude (examen national, session de rattrapage 2023 — Exercice 3, section 3, 1 point).**
+      On se propose dans cet exercice d'étudier :
+      - la charge d'un condensateur et sa décharge dans un dipôle RL ;
+      - la détection d'un signal modulé en amplitude.
 
-      L'exercice complet se propose d'étudier la charge d'un condensateur et sa décharge dans un dipôle RL, puis la détection d'un signal modulé en amplitude. Les deux premières sections utilisent le montage de la figure 1, qui comporte un générateur de tension de force électromotrice $E$, un condensateur de capacité $C$ ajustable initialement déchargé, un conducteur ohmique de résistance $R = 35\ \Omega$, un interrupteur $K$ à double position et une bobine d'inductance $L$ de résistance négligeable. Ce sont ce condensateur et cette bobine que la troisième section réutilise.
+      **3- Détection d'un signal modulé en amplitude**
 
-      **3- Détection d'un signal modulé en amplitude.** On réalise un circuit d'accord (circuit bouchon) par le condensateur de capacité $C$ ajustable et par la bobine d'inductance $L = 0{,}1\ \text{H}$ précédemment utilisés. Ce circuit est schématisé avec une antenne réceptrice d'ondes électromagnétiques (figure 4).
+      On réalise un circuit d'accord (circuit bouchon) par le condensateur de capacité $C$ ajustable et par la bobine d'inductance $L = 0{,}1\ \text{H}$ précédemment utilisés. Ce circuit est schématisé avec une antenne réceptrice d'ondes électromagnétiques (figure 4).
 
-      **Figure 4 (schéma).** En haut, une antenne — un mât vertical surmonté d'un V — étiquetée « antenne » au-dessus. En dessous, le circuit bouchon : une boucle rectangulaire avec, sur la branche de gauche, la bobine en spires étiquetée « L » à sa gauche et, sur la branche de droite, le condensateur ajustable (armatures barrées d'une flèche oblique) étiqueté « C » à sa droite. Des segments en tirets relient le haut de la boucle au mât de l'antenne et prolongent le bas de la boucle vers la droite (vers le reste du récepteur, non représenté). Légende : « Figure 4 ».
+      [[figure:2023-r-x3c-figure-4]]
     questions:
       - id: q1
-        part: "3- Détection d'un signal modulé en amplitude — à quoi sert ce circuit"
         stem: |-
           **(0,25 pt)** **3-1.** Donner le rôle de ce circuit bouchon LC.
         reasoning: |-
@@ -701,7 +652,6 @@ entries:
 
           **Le piège de cette question.** Il est en deux moitiés, et beaucoup tombent dans la première. (1) Confondre **sélectionner** et **démoduler**. Le circuit bouchon ne récupère aucune information : il ne fait que choisir une porteuse. Extraire le signal informatif de l'enveloppe, c'est le travail du détecteur de crête — diode plus dipôle $RC$ — qui vient APRÈS lui dans la chaîne (chapitre 5). Répondre « il sert à démoduler le signal » coûte le quart de point. (2) Croire que régler $C$ agit sur l'émetteur. Tourner le bouton d'une radio ne change évidemment rien à la fréquence qu'émet la station : cela ne change que la fréquence propre du RÉCEPTEUR, jusqu'à ce qu'elle s'accorde sur elle.
       - id: q2
-        part: "3- Détection d'un signal modulé en amplitude — balayer toute la bande"
         stem: |-
           **(0,75 pt)** **3-2.** Trouver les valeurs limites $C_1$ et $C_2$ de la capacité $C$ du condensateur pour balayer la plage de fréquences qui va en modulation d'amplitude de $f_1 = 150\ \text{kHz}$ à $f_2 = 280\ \text{kHz}$ (on prend $\pi^2 = 10$).
         reasoning: |-
@@ -741,7 +691,7 @@ entries:
 
   # ── bk-2025-n-x3 — 2025 N, Exercice 3 (Partie 3) : circuit d'accord et detecteur de crete ──
   - id: bk-2025-n-x3
-    title: "Sélection et démodulation d'une onde modulée en amplitude : circuit d'accord et détecteur de crête"
+    title: "Sélection et démodulation d'une onde modulée en amplitude"
     source:
       year: 2025
       session: normale
@@ -808,16 +758,17 @@ entries:
         cette formulation explicite (c'est un classique des sujets de
         démodulation).
     intro: |-
-      **Sélection et démodulation d'une onde modulée en amplitude (examen national, session normale 2025, Exercice 3 — Partie 3).**
+      **3- Sélection et démodulation d'une onde modulée en amplitude**
 
       On utilise une chaîne électronique simplifiée représentée sur la figure 4 pour sélectionner et démoduler une onde électromagnétique modulée en amplitude.
 
-      Dans cette chaîne on utilise une diode $D$ considérée idéale, la bobine $(b)$ (supposée aussi idéale) et le condensateur de capacité $C_0$ précédemment utilisé.
+      [[figure:2025-n-x3-figure-4]]
 
-      **Figure 4 (schéma).** Chaîne électronique en deux étages encadrés en pointillés, avec deux blocs « Amplification » intercalés. **Étage 1** (à gauche) : une antenne — un mât vertical surmonté d'un V ouvert vers le haut (deux traits obliques divergents) — alimente un circuit formé de la bobine $(b)$ (spires) montée en parallèle avec un condensateur variable $C$ (symbole de capacité réglable) ; la sortie entre dans le premier bloc « Amplification ». **Étage 2** (à droite du premier bloc) : le signal entre par une diode $D$ (triangle + barre, pointe vers la droite) jusqu'au nœud $B$ ; de $B$, un rhéostat $R$ descend vers la masse $M$ ; le fil continue vers le nœud $N$, d'où le condensateur $C_0$ descend également vers $M$ ; le fil continue à travers le condensateur $C_2$ (monté en série) jusqu'à un dernier nœud d'où $R_2$ descend vers $M$ ; la sortie de l'étage 2 entre dans le second bloc « Amplification », dont la sortie porte la flèche « HP » (haut-parleur). Légendes : « Étage 1 », « Étage 2 », « Figure 4 ».
+      Dans cette chaîne on utilise une diode $D$ considérée idéale, la bobine $(b)$ (supposée aussi idéale) et le condensateur de capacité $C_0$ précédemment utilisé.
+    note_maison: |-
+      **Le condensateur « précédemment utilisé ».** Sa capacité, $C_0 = 1\ \mu\text{F}$, a été établie dans la partie 1 du même exercice (charge d'un condensateur par un générateur de courant) : la question 3-3 s'en sert sans la rappeler.
     questions:
       - id: q1
-        part: "3- Sélection et démodulation d'une onde modulée en amplitude : rôle de l'étage 2"
         stem: |-
           **(0,25 pt)** Quel est le rôle de l'étage 2 ?
         reasoning: |-
@@ -831,7 +782,7 @@ entries:
           - math: 'f_0 = \frac{1}{2\pi\sqrt{LC}} \quad\Longrightarrow\quad C = \frac{1}{(2\pi f_0)^2\,L} = \frac{1}{4\pi^2 f_0^2 L}'
             note: "On isole C dans la condition d'accord (chapitre 6), comme dans l'exemple numérique du chapitre."
           - math: 'C_1 = \frac{1}{4\pi^2\,f_p^2\,L}, \qquad f_p = 162\times10^{3}\ \text{Hz}, \quad L = 2\times10^{-3}\ \text{H}, \quad \pi^2 = 10'
-            note: "On accorde le circuit sur la porteuse a capter (f0 = fp) ; valeurs de l'énoncé, pi^2 = 10 impose."
+            note: "On accorde le circuit sur la porteuse à capter (f0 = fp) ; valeurs de l'énoncé, pi^2 = 10 imposé."
           - math: '(162\times10^{3})^2 = 2{,}6244\times10^{10}\ \text{Hz}^2'
             note: "Calcul intermédiaire du carré de la fréquence."
           - math: 'C_1 = \frac{1}{4\times10\times2{,}6244\times10^{10}\times2\times10^{-3}} \approx 4{,}76\times10^{-10}\ \text{F}'
@@ -845,13 +796,13 @@ entries:
           Au chapitre 5, le détecteur de crête ne retrace fidèlement l'enveloppe que si sa décharge, entre deux sommets de la porteuse, respecte un compromis : assez lente pour ne pas redescendre avant le sommet suivant de la porteuse (donc la constante de temps $R_0C_0$ doit être grande devant la période de la porteuse, $1/f_p$), mais assez rapide pour ne pas rater les variations de l'enveloppe elle-même (donc $R_0C_0$ doit rester petit devant la période du signal modulant, $1/f_s$). Le chapitre 5 décrit ce compromis en mots (« charge rapide, décharge lente [qui] rattrape le sommet suivant ») ; ici on le teste numériquement, avec $C_0 = 1\ \mu\text{F}$ — la valeur fixée dans la Partie 1 du même sujet (« Dipôle RC — réponse à un échelon de tension ».md, sujet 2025 session normale, vérifié), puisque l'énoncé de cette Partie 3 renvoie explicitement au condensateur « précédemment utilisé » sans en redonner la valeur ici.
         steps:
           - math: 'R_0 C_0 = 1{,}5\times10^{3} \times 1\times10^{-6} = 1{,}5\times10^{-3}\ \text{s}'
-            note: "Constante de temps du detecteur de crête, avec C0 = 1 microF (Partie 1 du même sujet, « Dipôle RC — réponse à un échelon de tension ».md, verifie)."
+            note: "Constante de temps du détecteur de crête, avec C0 = 1 microF (Partie 1 du même sujet, « Dipôle RC — réponse à un échelon de tension ».md, vérifié)."
           - math: '\frac{1}{f_p} = \frac{1}{162\times10^{3}} \approx 6{,}2\times10^{-6}\ \text{s} \qquad \frac{1}{f_s} = \frac{1}{5\times10^{3}} = 2{,}0\times10^{-4}\ \text{s}'
             note: "Les deux bornes du critère : période de la porteuse et période du signal modulant."
           - math: 'R_0C_0 = 1{,}5\times10^{-3}\ \text{s} \gg \frac{1}{f_p} = 6{,}2\times10^{-6}\ \text{s}'
-            note: "Première borne respectée : la decharge est bien lente devant la porteuse."
+            note: "Première borne respectée : la décharge est bien lente devant la porteuse."
           - math: 'R_0C_0 = 1{,}5\times10^{-3}\ \text{s} \not\ll \frac{1}{f_s} = 2{,}0\times10^{-4}\ \text{s} \qquad (R_0C_0 > 1/f_s)'
-            note: "Seconde borne violée : la decharge est trop lente pour suivre l'enveloppe."
+            note: "Seconde borne violée : la décharge est trop lente pour suivre l'enveloppe."
           - math: '\boxed{R_0C_0 > \frac{1}{f_s} \implies \text{démodulation de mauvaise qualité} \implies \text{réponse\,: non}}'
             note: "La double inégalité du chapitre 5 n'est pas vérifiée sur sa borne haute ; la réponse est non."
 
@@ -862,7 +813,7 @@ entries:
   # fichier (bk-2025-r-x3b face à bk-2017-n-x3, même geste, exigence de
   # lecture graphique différente). Proposition : garder les deux entrées.
   - id: bk-2025-r-x3b
-    title: "Modulation d'amplitude par circuit multiplieur : fréquences par calibration graphique, taux de modulation par les extrema de l'enveloppe, qualité de la modulation"
+    title: "Modulation d'amplitude"
     source:
       year: 2025
       session: rattrapage
@@ -895,45 +846,43 @@ entries:
         CONTRE-CALCUL REFAIT ICI, conforme à la source sur toute la ligne :
         $F=1/(0{,}05\times10^{-3})=2{,}0\times10^{4}\ \text{Hz}=20\
         \text{kHz}$ ; $f=1/(0{,}60\times10^{-3})\approx1{,}7\times10^{3}\
-        \text{Hz}$ ; $U_{max}\approx9{,}7\times0{,}165\approx1{,}6\
-        \text{V}$, $U_{min}\approx2{,}4\times0{,}165\approx0{,}4\
-        \text{V}$ ; $A=(U_{max}+U_{min})/2=1{,}0\ \text{V}$ ;
-        $m=(U_{max}-U_{min})/(U_{max}+U_{min})=1{,}2/2{,}0=0{,}60<1$ —
-        aucune divergence avec les valeurs affichées par la source.
+        \text{Hz}$ ; $U_{max}=10\times0{,}165=1{,}65\ \text{V}$,
+        $U_{min}=2\times0{,}165=0{,}33\ \text{V}$ ; $A\approx1{,}0\ \text{V}$ ;
+        $m\approx0{,}67<1$. Lecture corrigée le 2026-12-22 (l'ancienne,
+        $9{,}7$ et $2{,}4$ carreaux, donnait $m=0{,}60$) : la crête la plus
+        basse est sur la ligne $0{,}33$, et ses voisines tombent à $2{,}5$,
+        $4$ et $6$ carreaux, comme le veut $m=2/3$.
     intro: |-
-      **Modulation d'amplitude (examen national, session de rattrapage 2025, Exercice 3 — §2, 1,25 point).**
+      **Les deux parties sont indépendantes**
 
-      *Les deux parties de cet exercice sont indépendantes : cette partie (modulation d'amplitude) ; l'établissement et la rupture du courant dans un circuit RL, puis un circuit LC idéal, traités à part sous la notion « Dipôle RL ».*
+      Le but de cet exercice est d'étudier :
+      - l'établissement et la rupture du courant électrique dans un circuit RL ;
+      - un circuit LC idéal ;
+      - la modulation d'amplitude.
+
+      **Partie II : Modulation d'amplitude**
 
       Le but de cette partie est d'étudier la technique de modulation d'amplitude afin de transmettre une onde sonore audible de fréquence $f$.
 
-      On réalise le montage de modulation d'amplitude schématisé sur la figure 3. On applique respectivement aux entrées $E_1$ et $E_2$ du circuit multiplieur $X$ :
+      On réalise le montage de modulation d'amplitude schématisé sur la figure 3.
+
+      [[figure:2025-r-x3b-figure-3]]
+
+      On applique respectivement aux entrées $E_1$ et $E_2$ du circuit multiplieur X :
       - la tension $u(t) = U_0 + S_m\cos(2\pi f t)$ constituée d'une composante continue $U_0$ et de la tension $S(t) = S_m\cos(2\pi f t)$ correspondant à l'onde sonore qu'on désire transmettre.
       - la tension porteuse $p(t) = P_m.\cos(2\pi F t)$ de fréquence $F$.
 
-      A la sortie du multiplieur, on visualise à l'aide d'un dispositif adéquat l'évolution temporelle de la tension de sortie $u_S(t) = k.u(t).p(t)$, avec $k$ constante relative au multiplieur. On obtient alors le graphique de la figure 4. On peut écrire la tension $u_S(t)$ sous la forme :
+      A la sortie du multiplieur, on visualise à l'aide d'un dispositif adéquat l'évolution temporelle de la tension de sortie $u_S(t) = k.u(t).p(t)$, avec $k$ constante relative au multiplieur. On obtient alors le graphique de la figure 4.
 
-      $$u_S(t) = A.\left(1 + m.\cos(2\pi f t)\right).\cos(2\pi F t)$$
+      [[figure:2025-r-x3b-figure-4]]
 
-      avec $A$ et $m$ des paramètres du circuit.
+      On peut écrire la tension $u_S(t)$ sous la forme : $u_S(t) = A.\left(1 + m.\cos(2\pi f t)\right).\cos(2\pi F t)$, avec $A$ et $m$ des paramètres du circuit.
 
       En s'aidant du graphique :
-
-      **Figure 3 (schéma, décrite depuis l'image, p. 5) :** le multiplieur est un rectangle marqué « X », avec deux entrées à gauche : « $E_1$ » (fil du haut) et « $E_2$ » (fil du bas), et une sortie « S » à droite. À gauche, une flèche verticale étiquetée « $u(t)$ » entre le fil du bas (masse) et l'entrée $E_1$ ; une flèche verticale étiquetée « $p(t)$ » monte vers l'entrée $E_2$. À droite, une flèche verticale étiquetée « $u_S(t)$ » repère la tension de sortie par rapport au fil du bas. Le fil du bas porte le symbole de masse (trois traits horizontaux superposés). Légende : « Figure 3 ».
-
-      **Figure 4 (courbe) :** $u_S\ (\text{V})$ en fonction de $t\ (\text{ms})$, sur quadrillage serré uniforme, cadre de **27 carreaux de large** et de $\pm 11$ carreaux de haut. **Ordonnée** : seuls trois niveaux sont chiffrés, « $0{,}33$ », « $0$ » et « $-0{,}33$ » ; l'écart $0 \to 0{,}33$ couvre **2 carreaux**, donc 1 carreau $= 0{,}165\ \text{V}$ et le cadre va de $-1{,}8$ à $+1{,}8\ \text{V}$. **Abscisse** : en haut du cadre, une **double flèche horizontale de calibration étiquetée « 0,10 »** s'étendant sur **exactement 2 carreaux** — donc 1 carreau $= 0{,}05\ \text{ms}$ et le cadre couvre $27 \times 0{,}05 = 1{,}35\ \text{ms}$ *(rôle : étalon de temps ; ce n'est pas une flèche de période)*.
-
-      Le signal est une oscillation rapide (porteuse) dont l'amplitude est modulée par une enveloppe lente. **L'enveloppe fait deux périodes complètes et un quart dans le cadre** — et non une seule : de gauche à droite on lit un **maximum au bord gauche ($t \simeq 0$)**, un **minimum vers $t \simeq 0{,}30\ \text{ms}$**, un **maximum vers $t \simeq 0{,}60\ \text{ms}$** (donc au voisinage du milieu du cadre), un **minimum vers $t \simeq 0{,}90\ \text{ms}$**, un **maximum vers $t \simeq 1{,}20\ \text{ms}$**, puis une décroissance jusqu'au bord droit.
-
-      Lectures en carreaux :
-      - **porteuse** : une oscillation rapide par carreau exactement (13 crêtes relevées sur 12 carreaux consécutifs) ;
-      - **enveloppe** : minima consécutifs distants de **12 carreaux** ;
-      - **amplitudes** : aux maxima d'enveloppe les crêtes culminent à $\approx 9{,}7$ carreaux ; aux minima d'enveloppe elles atteignent $\approx 2{,}4$ carreaux — donc **un peu au-dessus de la ligne chiffrée $0{,}33$, sans s'y poser**.
-
-      Légende : « Figure 4 » (cartouche en bas à gauche).
+    note_maison: |-
+      **La double flèche « 0,10 ».** Elle donne l'échelle des temps de la figure 4 (en ms) et couvre deux carreaux : ce n'est la période ni de la porteuse, ni de l'enveloppe.
     questions:
       - id: q1
-        part: "2- Modulation d'amplitude"
         stem: |-
           **1-** (0,5 pt) Déterminer la fréquence $F$ de la porteuse et la fréquence $f$ de l'onde sonore.
         reasoning: |-
@@ -959,16 +908,16 @@ entries:
 
           **Le contrôle qui rassure.** $f\approx1{,}7\ \text{kHz}$ tombe bien dans le domaine audible annoncé par l'énoncé (« onde sonore audible de fréquence $f$ »), et $F/f\approx12$ : la porteuse oscille bien plus vite que le signal (condition 1 du chapitre 4, $f_p\gg f_{signal}$) — cohérent avec le fait que l'enveloppe se dessine nettement sur la figure 4.
 
-          **Le piège de cette question.** Compter une distance entre un extremum de bord et l'extremum voisin sans vérifier qu'il s'agit bien de deux extrema de MÊME type consécutifs (ici deux minima) — l'énoncé précise lui-même que l'enveloppe fait deux périodes et un quart dans le cadre, donc un comptage naïf sur un intervalle mal choisi ne donne pas une période entière. Deuxième piège : confondre la double flèche de calibration (« $0{,}10$ » sur $2$ carreaux) avec une flèche de période — l'énoncé le précise explicitement, ce n'en est pas une, c'est un simple étalon de longueur.
+          **Le piège de cette question.** Compter une distance entre un extremum de bord et l'extremum voisin sans vérifier qu'il s'agit bien de deux extrema de MÊME type consécutifs (ici deux minima) — la figure montre un peu plus de deux périodes de l'enveloppe, donc un comptage naïf sur un intervalle mal choisi ne donne pas une période entière. Deuxième piège : confondre la double flèche de calibration (« $0{,}10$ » sur $2$ carreaux) avec une flèche de période : c'est un simple étalon de longueur.
         steps:
           - math: '2\ \text{carreaux} = 0{,}10\ \text{ms} \implies 1\ \text{carreau} = 0{,}05\ \text{ms}'
-            note: "Etalon de calibration de la figure 4 (double fleche horizontale, PAS une période)."
+            note: "Étalon de calibration de la figure 4 (double flèche horizontale, PAS une période)."
           - math: 'T = 1\ \text{carreau} = 0{,}05\ \text{ms} \implies F = \frac{1}{0{,}05\times10^{-3}}'
-            note: "Porteuse : une oscillation complete par carreau (13 crêtes sur 12 carreaux)."
+            note: "Porteuse : une oscillation complète par carreau (13 crêtes sur 12 carreaux)."
           - math: '\boxed{F = 2{,}0\times10^{4}\ \text{Hz} = 20\ \text{kHz}}'
             note: "Fréquence de la porteuse."
           - math: 'T_{env} = 12\times0{,}05\ \text{ms} = 0{,}60\ \text{ms} \implies f = \frac{1}{0{,}60\times10^{-3}}'
-            note: "Enveloppe : minima consecutifs distants de 12 carreaux (chapitre 4)."
+            note: "Enveloppe : minima consécutifs distants de 12 carreaux (chapitre 4)."
           - math: '\boxed{f \approx 1{,}7\times10^{3}\ \text{Hz} = 1{,}7\ \text{kHz}}'
             note: "Fréquence de l'onde sonore, bien dans le domaine audible."
       - id: q2
@@ -977,41 +926,41 @@ entries:
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** L'enveloppe supérieure de $u_S(t)$ vaut $A(1+m)$ à ses maxima et $A(1-m)$ à ses minima — la lecture directe de la forme canonique donnée dans l'énoncé, prise à $\cos(2\pi ft)=+1$ puis $-1$ (chapitre 4). La somme des deux extrema élimine $m$ et ne laisse que $A$ ; leur différence sur leur somme élimine $A$ et ne laisse que $m$.
 
-          **La lecture.** Aux maxima d'enveloppe, les crêtes culminent à $\approx9{,}7$ carreaux ($1$ carreau $=0{,}165\ \text{V}$, calibration verticale de la figure 4) :
+          **La lecture.** Aux maxima d'enveloppe, la crête la plus haute est à $10$ carreaux ($1$ carreau $=0{,}165\ \text{V}$, calibration verticale de la figure 4) :
 
-          $$U_{max} \approx 9{,}7\times0{,}165 \approx 1{,}6\ \text{V}$$
+          $$U_{max} = 10\times0{,}165 = 1{,}65\ \text{V}$$
 
-          Aux minima d'enveloppe, elles atteignent $\approx2{,}4$ carreaux :
+          Aux minima d'enveloppe, la crête la plus basse s'arrête sur la ligne chiffrée $0{,}33$, soit $2$ carreaux :
 
-          $$U_{min} \approx 2{,}4\times0{,}165 \approx 0{,}4\ \text{V}$$
+          $$U_{min} = 0{,}33\ \text{V}$$
 
           **$A$ et $m$.**
 
-          $$A = \frac{U_{max}+U_{min}}{2} = \frac{1{,}6+0{,}4}{2}$$
+          $$A = \frac{U_{max}+U_{min}}{2} = \frac{1{,}65+0{,}33}{2} = 0{,}99\ \text{V}$$
 
-          $$\boxed{A = 1{,}0\ \text{V}}$$
+          $$\boxed{A \approx 1{,}0\ \text{V}}$$
 
-          $$m = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{1{,}6-0{,}4}{1{,}6+0{,}4} = \frac{1{,}2}{2{,}0}$$
+          $$m = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{1{,}65-0{,}33}{1{,}65+0{,}33} = \frac{1{,}32}{1{,}98}$$
 
-          $$\boxed{m = 0{,}60}$$
+          $$\boxed{m \approx 0{,}67}$$
 
-          **Conclure sur la qualité de la modulation.** Le chapitre 4 fixe DEUX conditions pour une bonne modulation, pas une seule : $f_p\gg f_{signal}$ ET $m<1$. La première est vérifiée à la question précédente ($F/f\approx12$) ; ici, $m=0{,}60<1$ : la seconde l'est aussi.
+          **Conclure sur la qualité de la modulation.** Le chapitre 4 fixe DEUX conditions pour une bonne modulation, pas une seule : $f_p\gg f_{signal}$ ET $m<1$. La première est vérifiée à la question précédente ($F/f\approx12$) ; ici, $m\approx0{,}67<1$ : la seconde l'est aussi.
 
-          $$\boxed{m=0{,}60<1 \text{ et } F/f\approx12\gg1 \implies \text{modulation de bonne qualite}}$$
+          $$\boxed{m\approx0{,}67<1 \text{ et } F/f\approx12\gg1 \implies \text{modulation de bonne qualite}}$$
 
-          **Le contrôle qui rassure.** $U_{min}=0{,}4\ \text{V}$ reste nettement au-dessus de zéro — cohérent avec $m<1$ : si $m$ avait atteint ou dépassé $1$, l'enveloppe inférieure aurait touché ou franchi l'axe $u_S=0$, signe visible de surmodulation (chapitre 4) ; ce n'est pas le cas ici.
+          **Le contrôle qui rassure.** $U_{min}=0{,}33\ \text{V}$ reste nettement au-dessus de zéro — cohérent avec $m<1$ : si $m$ avait atteint ou dépassé $1$, l'enveloppe inférieure aurait touché ou franchi l'axe $u_S=0$, signe visible de surmodulation (chapitre 4) ; ce n'est pas le cas ici.
 
-          **Le piège de cette question.** Lire les extrema sur les lignes chiffrées de la figure 4 ($0{,}33\ \text{V}$ et $-0{,}33\ \text{V}$, soit $2$ carreaux) plutôt qu'à l'endroit RÉEL où les crêtes culminent ($9{,}7$ et $2{,}4$ carreaux) — les lignes chiffrées ne marquent que des repères d'axe, pas les crêtes de la porteuse elle-même ; s'y arrêter donnerait $U_{max}=0{,}33\ \text{V}$, une valeur bien trop petite qui ne correspond à aucune crête réelle du tracé. Deuxième piège : oublier la seconde condition ($f_p\gg f_{signal}$) et conclure uniquement sur $m<1$ — les deux conditions du chapitre 4 sont nécessaires ensemble, ni l'une ni l'autre ne suffit seule.
+          **Le piège de cette question.** Prendre pour $U_{min}$ une crête voisine du creux, qui monte à $2{,}5$ carreaux, au lieu de la plus basse : c'est elle seule qui touche l'enveloppe à son minimum. Deuxième piège : oublier la seconde condition ($f_p\gg f_{signal}$) et conclure uniquement sur $m<1$ — les deux conditions du chapitre 4 sont nécessaires ensemble, ni l'une ni l'autre ne suffit seule.
         steps:
-          - math: 'U_{max} \approx 9{,}7\times0{,}165 \approx 1{,}6\ \text{V} \qquad U_{min} \approx 2{,}4\times0{,}165 \approx 0{,}4\ \text{V}'
+          - math: 'U_{max} = 10\times0{,}165 = 1{,}65\ \text{V} \qquad U_{min} = 0{,}33\ \text{V}'
             note: "Lecture des crêtes de porteuse aux extrema d'enveloppe (1 carreau = 0,165 V)."
-          - math: 'A = \frac{U_{max}+U_{min}}{2} = \frac{1{,}6+0{,}4}{2}'
-            note: "Somme des extrema : elimine m (chapitre 4)."
-          - math: '\boxed{A = 1{,}0\ \text{V}}'
+          - math: 'A = \frac{U_{max}+U_{min}}{2} = \frac{1{,}65+0{,}33}{2}'
+            note: "Somme des extrema : élimine m (chapitre 4)."
+          - math: '\boxed{A \approx 1{,}0\ \text{V}}'
             note: "Amplitude A."
-          - math: 'm = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{1{,}2}{2{,}0}'
-            note: "Rapport des extrema : elimine A (chapitre 4)."
-          - math: '\boxed{m = 0{,}60 < 1}'
+          - math: 'm = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{1{,}32}{1{,}98}'
+            note: "Rapport des extrema : élimine A (chapitre 4)."
+          - math: '\boxed{m \approx 0{,}67 < 1}'
             note: "Taux de modulation."
           - math: '\boxed{m<1 \text{ et } F/f \approx 12 \gg 1 \implies \text{bonne modulation}}'
             note: "Les deux conditions du chapitre 4 sont vérifiées."
@@ -1059,7 +1008,7 @@ entries:
   # est donc pontée au point d'usage dans le raisonnement de la question,
   # relue sur le dessin de la Figure 3, pas déduite de la physique attendue.
   - id: bk-2010-n-x3b
-    title: "Réalisation d'une radio AM simple : le rôle des étages Y et Z, puis la sélection de l'émission par le circuit accordé X"
+    title: "Réalisation d'une radio AM simple"
     source:
       year: 2010
       session: normale
@@ -1096,25 +1045,23 @@ entries:
         f1 = 1/(2.pi.racine(L.C1)) = 604,0 kHz ; f2 = 1/(2.pi.racine(L.C2)) =
         302,0 kHz ; 540 kHz appartient bien a [302 ; 604] kHz.
     intro: |-
-      **Réalisation d'une radio AM simple (examen national, session normale 2010 — Electricité, Deuxième partie, 1,75 point sur les 5,00 de l'exercice complet).**
+      Les conducteurs ohmiques, les condensateurs et les bobines sont utilisés dans le montage de différents appareils électroniques
 
-      *La Première partie de cet exercice — la charge d'un condensateur par un générateur idéal de tension — est traitée à part, sous la notion « Dipôle RC — réponse à un échelon de tension » (entrée du sujet 2010). Rien de ce qui suit n'en dépend.*
+      On étudie dans cet exercice quelques dipôles utilisés pour réaliser une radio simple AM permettant de capter une chaîne radio de fréquence $f$.
+
+      **Deuxième partie : Réalisation d'une radio AM simple**
 
       Au cours d'une séance de travaux pratiques, le montage de la figure 3 a été réalisé pour recevoir une émission radio de fréquence $f = 540\ \text{kHz}$, en utilisant trois étages : X, Y et Z.
 
-      L'étage X est constitué d'une bobine $(b)$ d'inductance $L = 5{,}3\ \text{mH}$ et de résistance négligeable, et d'un condensateur de capacité $C$ ajustable entre deux valeurs : $C_1 = 13{,}1\ \text{pF}$ et $C_2 = 52{,}4\ \text{pF}$. *(L'énoncé rappelle « $1\ \mu\text{F} = 10^{-12}\ \text{F}$ » — défaut du sujet officiel, c'est le picofarad qui vaut $10^{-12}$ F ; sans conséquence, les capacités sont données directement en pF.)*
+      L'étage X est constitué d'une bobine (b) d'inductance $L = 5{,}3\ \text{mH}$ et de résistance négligeable, et d'un condensateur de capacité $C$ ajustable entre deux valeurs : $C_1 = 13{,}1\ \text{pF}$ et $C_2 = 52{,}4\ \text{pF}$. (on rappelle que : $1\ \mu\text{F} = 10^{-12}\ \text{F}$).
 
-      **Figure 3 — le poste radio AM.** Schéma-bloc horizontal, lu de gauche à droite, sur deux rails (haut et bas). Trois rectangles en tirets délimitent les trois étages, nommés en dessous : « Etage X », « Etage Y », « Etage Z ».
+      [[figure:2010-n-x3b-figure-3]]
+    note_maison: |-
+      **Une erreur d'unité dans le sujet.** C'est le picofarad qui vaut $10^{-12}\ \text{F}$, pas le microfarad : $1\ \text{pF} = 10^{-12}\ \text{F}$ et $1\ \mu\text{F} = 10^{-6}\ \text{F}$. Les deux capacités étant données en pF, multiplie par $10^{-12}$ pour les convertir en farads.
 
-      - **Antenne**, hors des boîtes, à gauche : un mât surmonté d'un Y, rejoignant le rail haut à l'entrée de X.
-      - **Étage X** : un circuit bouchon en parallèle entre les deux rails — une bobine (spires, étiquette « L ») en branche gauche, un condensateur variable (étiquette « C », flèche oblique) en branche droite ; le rail bas est relié à la masse sous le condensateur.
-      - **Amplification** : un rectangle plein, texte vertical, entre X et Y.
-      - **Étage Y**, de gauche à droite sur le rail haut : une diode « D » **en série** ; un condensateur « $C_0$ » **en parallèle** (rail haut à rail bas) ; un conducteur ohmique « $R_0$ » **en parallèle**. *(Ce $C_0$ est un composant DIFFÉRENT du $C_0$ du circuit RC de la Première partie — collision de notation du sujet officiel, non réparée.)*
-      - **Étage Z**, de gauche à droite sur le rail haut : un condensateur « $C_3$ » **en série** ; un conducteur ohmique « $R_3$ » **en parallèle**.
-      - **Sortie** : les deux rails entrent dans un rectangle « Vers amplificateur puis haut-parleur ».
+      **Le condensateur $C_0$ de l'étage Y.** Il porte le même nom que celui de la première partie de l'exercice, mais c'est un autre composant.
     questions:
       - id: q1
-        part: "2-1 — Le rôle des étages Y et Z"
         stem: |-
           **2-1-** (0,75 pt) Quel est le rôle de chacun des étages Y et Z dans la réception de l'émission ?
         reasoning: |-
@@ -1126,7 +1073,6 @@ entries:
 
           **Le contrôle qui rassure.** Les deux étages s'enchaînent dans l'ordre logique de la réception : X sélectionne la station (question suivante), Y en extrait l'enveloppe brute $U_0+s_m(t)$, Z retire $U_0$ pour ne garder que $s_m(t)$, prêt pour l'amplificateur et le haut-parleur.
       - id: q2
-        part: "2-2 — La sélection par l'étage X"
         stem: |-
           **2-2-** (1 pt) S'assurer que l'étage X permet la sélection de l'émission désirée.
         reasoning: |-
@@ -1148,7 +1094,7 @@ entries:
             note: "Fréquence propre avec la plus grande capacité C2 (chapitre 6)."
           - math: '\boxed{f_2 \approx 302{,}0\times10^{3}\ \text{Hz} = 302{,}0\ \text{kHz}}'
             note: "Borne basse de la plage de sélection."
-          - math: '\boxed{540\ \text{kHz} \in [302{,}0\,;\,604{,}0]\ \text{kHz} \implies \text{l etage X permet bien la sélection de l émission a 540 kHz}}'
+          - math: '\boxed{540\ \text{kHz} \in [302{,}0\,;\,604{,}0]\ \text{kHz} \implies \text{l’étage X permet bien la sélection de l’émission à 540 kHz}}'
             note: "540 kHz tombe strictement entre les deux bornes : la station voulue est atteignable en réglant C entre C1 et C2."
 
   # ── bk-2015-n-x3b — 2015 N, Exercice 3 (Deuxième partie) : modulation d'amplitude ──
@@ -1158,7 +1104,7 @@ entries:
   # les deux parties de cet exercice (Figure 4 et Figure 5, pas Figure 1 et
   # Figure 2) — reproduit tel quel, conforme au sujet.
   - id: bk-2015-n-x3b
-    title: "Modulation d'amplitude par circuit multiplieur : forme canonique établie depuis le produit brut, fréquences par l'annotation « 1div », taux de modulation"
+    title: "Étude de la modulation d'amplitude"
     source:
       year: 2015
       session: normale
@@ -1194,40 +1140,42 @@ entries:
         conforme à la source : $A=k\,U_0\,U_{2m}$, $m=U_{1m}/U_0$ (forme
         canonique) ; $m=(5-1)/(5+1)=0{,}67<1$ et $F/f=20\geq10$ — les deux
         critères de bonne modulation, cohérence interne parfaite. Trois
-        coquilles du sujet officiel reproduites telles quelles et
-        signalées au point d'usage : « l'aides », « électromagnétique »
+        coquilles du sujet officiel reproduites telles quelles : « l'aides », « électromagnétique »
         (sans le pluriel), « Parmis », « adoptées », « expresions ».
     intro: |-
-      **Étude de la modulation d'amplitude (examen national, session normale 2015, Exercice 3 — Deuxième partie, 2,00 points sur les 04,5 de l'exercice complet).**
+      **Deuxième partie (02 points) : Étude de la modulation d'amplitude**
 
-      *La Première partie de cet exercice — l'étude d'un dipôle RC avec une sonde thermique — est indépendante de celle-ci et vit sous la notion « Dipôle RC — réponse à un échelon de tension » (entrée du sujet 2015).*
+      La transmission d'informations sur de grandes distances à l'aides d'ondes électromagnétique, nécessite la modulation d'amplitude. Parmis les composants adoptées dans cette opération : le circuit multiplieur.
 
-      La transmission d'informations sur de grandes distances à l'aides d'ondes électromagnétique, nécessite la modulation d'amplitude. Parmis les composants adoptées dans cette opération : le circuit multiplieur. *(« l'aides », « électromagnétique » sans pluriel, « Parmis », « adoptées » : défauts du sujet officiel, sans incidence.)*
+      Le but de cette partie de l'exercice est l'étude de la modulation d'amplitude.
 
-      Au cours d'une séance de travaux pratiques, un groupe d'élèves applique à l'entrée $E_1$ du circuit multiplieur une tension sinusoïdale d'expression $u_1(t) = U_0 + U_{1m}\cos(2\pi\,f\,t)$, et à l'entrée $E_2$ du circuit multiplieur une tension sinusoïdale d'expression $u_2(t) = U_{2m}\cos(2\pi\,F\,t)$ correspondant à une onde porteuse (figure 4). $U_0$ est la composante continue de tension.
+      Au cours d'une séance de travaux pratiques, un groupe d'élèves applique à l'entrée $E_1$ du circuit multiplieur une tension sinusoïdale d'expression $u_1(t) = U_0 + U_{1m}\cos(2\pi\,f\,t)$, et à l'entrée $E_2$ du circuit multiplieur une tension sinusoïdale d'expression $u_2(t) = U_{2m}\cos(2\pi\,F\,t)$ correspondante à une onde porteuse. (Figure 4)
 
-      **Figure 4 — le circuit multiplieur (schéma pour redessin).** Un carré traversé d'une grande croix « × » (le symbole du multiplieur). Deux entrées à gauche, $E_1$ (en haut) et $E_2$ (en bas) ; une sortie à droite, $S$. Une ligne de masse en bas, avec le symbole de terre. Trois flèches de tension verticales, toutes dirigées vers le haut : $u_1(t)$ vers $E_1$, $u_2(t)$ vers $E_2$, $u_S(t)$ vers la sortie.
+      ($U_0$ est la composante continue de tension)
 
-      **Figure 5 — le signal modulé, à l'oscilloscope (description ET mesures).** Écran quadrillé de $14$ divisions horizontales sur $12$ verticales, lignes alternées noires et bleues. **Une annotation `1div`, en gras**, surmonte une double flèche horizontale qui va d'une ligne noire à la ligne bleue suivante — **c'est cette annotation, et elle seule, qui définit la division** : une division est l'écart entre deux lignes consécutives, quelle que soit leur couleur (sans elle, on lirait à tort une division = deux intervalles). Une seule trace, dense : une porteuse rapide dont l'amplitude est elle-même modulée, symétrique par rapport à la ligne médiane. **Amplitude maximale de l'enveloppe** $U_{max} = 5{,}0$ div ; **amplitude minimale** $U_{min} = 1{,}0$ div ; **période du signal modulant** (entre deux maxima d'enveloppe) $T_m = 8{,}0$ div ; **période de la porteuse** $T_p = 0{,}4$ div. Après réglage des sensibilités de l'oscilloscope sur **1 V/div** et **0,5 ms/div**, les élèves ont visualisé cette tension de sortie.
+      [[figure:2015-n-x3b-figure-4]]
     questions:
       - id: q1
-        part: "Deuxième partie — Modulation d'amplitude"
         stem: |-
-          **2-1-** (0,75 pt) L'expression de la tension $u_S(t)$ à la sortie du circuit multiplieur est : $u_S(t) = k\,u_1(t)\,u_2(t)$, avec $k$ une constante caractérisant le circuit multiplieur. Montrer que l'amplitude de la tension $u_S(t)$ s'écrit sous la forme : $U_S = A\,[\,1 + m\cos(2\pi\,f\,t)\,]$, en précisant les expressions de $A$ et $m$.
+          **2-1-** (0,75 pt) L'expression de la tension $u_S(t)$ à la sortie du circuit multiplieur est : $u_S(t) = k\,u_1(t)\,u_2(t)$, avec $k$ une constante caractérisant le circuit multiplieur. Montrer que l'amplitude de la tension $u_S(t)$ s'écrit sous la forme : $U_S = A\,[\,1 + m\cos(2\pi\,f\,t)\,]$, en précisant les expresions de $A$ et $m$.
         reasoning: |-
-          Comme au chapitre 3 (la forme générale $s(t)=(U_0+s_m(t))\cos(2\pi f_p t)$), l'enjeu n'est pas de résoudre une équation mais de reconnaître la même structure dans le produit du multiplieur — ici avec les entrées inversées par rapport à l'exercice le plus proche de cette banque (le sujet 2017) : c'est $u_1$, sur $E_1$, qui porte la composante continue $U_0$, et $u_2$, sur $E_2$, qui est la porteuse pure. On part de la définition, on remplace $u_1$ et $u_2$, puis on met $U_0$ en facteur à l'intérieur de $u_1$ — exactement le geste du chapitre 3 — pour faire apparaître d'un bloc l'amplitude globale $A$ (tout ce qui multiplie l'oscillation rapide $\cos(2\pi F t)$) et le taux de modulation $m$ (chapitre 4, $S_m/U_0$ ici renommé $U_{1m}/U_0$).
+          Comme au chapitre 3 (la forme générale $s(t)=(U_0+s_m(t))\cos(2\pi f_p t)$), l'enjeu n'est pas de résoudre une équation mais de reconnaître la même structure dans le produit du multiplieur — ici avec les entrées inversées par rapport à l'exercice le plus proche (le sujet 2017) : c'est $u_1$, sur $E_1$, qui porte la composante continue $U_0$, et $u_2$, sur $E_2$, qui est la porteuse pure. On part de la définition, on remplace $u_1$ et $u_2$, puis on met $U_0$ en facteur à l'intérieur de $u_1$ — exactement le geste du chapitre 3 — pour faire apparaître d'un bloc l'amplitude globale $A$ (tout ce qui multiplie l'oscillation rapide $\cos(2\pi F t)$) et le taux de modulation $m$ (chapitre 4, $S_m/U_0$ ici renommé $U_{1m}/U_0$).
         steps:
           - math: 'u_S(t) = k\,u_1(t)\,u_2(t) = k\left[U_0+U_{1m}\cos(2\pi f t)\right]U_{2m}\cos(2\pi F t)'
             note: "Définition du multiplieur (énoncé) : on remplace u1 et u2 par leurs expressions."
           - math: 'U_0+U_{1m}\cos(2\pi f t) = U_0\left[1+\frac{U_{1m}}{U_0}\cos(2\pi f t)\right]'
             note: "Mise en facteur de U0 (chapitre 3) : c'est ce geste qui fait apparaître A et m."
           - math: 'u_S(t) = \underbrace{k\,U_0\,U_{2m}}_{A}\left[1+\underbrace{\frac{U_{1m}}{U_0}}_{m}\cos(2\pi f t)\right]\cos(2\pi F t)'
-            note: "On reporte : la forme canonique demandee apparaît, avec A et m identifies."
+            note: "On reporte : la forme canonique demandée apparaît, avec A et m identifiés."
           - math: '\boxed{A = k\,U_0\,U_{2m} \qquad m = \frac{U_{1m}}{U_0}}'
-            note: "Réponse aux deux expressions demandees."
+            note: "Réponse aux deux expressions demandées."
       - id: q2
         stem: |-
-          **2-2-** (0,5 pt) Après réglage des sensibilités de l'oscilloscope sur : 1 V/div et 0,5 ms/div, les élèves ont visualisé la tension de sortie $u_S(t)$ obtenue. La figure 5 représente les variations de cette tension. Déterminer la fréquence $f$ du signal modulant, et la fréquence $F$ de l'onde porteuse.
+          **2-2-** (0,5 pt) Après réglage des sensibilités de l'oscilloscope sur : 1 V/div et 0,5 ms/div, les élèves ont visualisé la tension de sortie $u_S(t)$ obtenue. La figure 5 représente les variations de cette tension.
+
+          [[figure:2015-n-x3b-figure-5]]
+
+          Déterminer la fréquence $f$ du signal modulant, et la fréquence $F$ de l'onde porteuse.
         reasoning: |-
           Deux échelles de temps distinctes coexistent sur la figure 5 — exactement la distinction du chapitre 4 entre l'oscillation rapide (la porteuse, $F$) et l'enveloppe lente (le signal modulant, $f$). La figure ne porte AUCUN axe gradué en temps : la seule échelle est l'annotation `1div`, qui fixe combien vaut un intervalle de quadrillage — et c'est là le vrai piège de cette question, pas le calcul lui-même. Une fois la division correctement identifiée (un seul intervalle fin, pas deux), la sensibilité horizontale donnée ($0{,}5$ ms/div) convertit directement les deux durées lues en divisions.
 
@@ -1262,7 +1210,7 @@ entries:
           **Le piège de cette question.** Croire qu'il faut connaître les volts par division pour calculer $m$ : ce n'est pas le cas, puisque $m$ est un rapport de deux longueurs mesurées dans la MÊME unité — travailler directement en divisions, sans jamais les convertir en volts, donne exactement le même résultat. Convertir inutilement en volts n'est pas faux, mais fait perdre du temps sans rien gagner en précision.
         steps:
           - math: 'm = \frac{U_{max}-U_{min}}{U_{max}+U_{min}} = \frac{5{,}0-1{,}0}{5{,}0+1{,}0}'
-            note: "Rapport des extrema de l'enveloppe (chapitre 4) : elimine A, pas besoin de connaître les volts par division."
+            note: "Rapport des extrema de l'enveloppe (chapitre 4) : élimine A, pas besoin de connaître les volts par division."
           - math: '\boxed{m \approx 0{,}67 < 1}'
             note: "Taux de modulation."
           - math: '\boxed{m<1 \text{ et } F/f=20\geq10 \implies \text{bonne modulation}}'
@@ -1352,7 +1300,7 @@ entries:
   #
   # ─── CE QUI EST FAIT ICI, ET CE QUI NE L'EST PAS ─────────────────────
   # FAIT : l'énoncé de la question 2 est transcrit VERBATIM — « 1 et 2 » —,
-  # le défaut est déclaré au fil du texte de l'élève ET dans le
+  # le défaut est déclaré dans la note de l'élève ET dans le
   # `sourcing.note` avec sa nature, ses trois témoins et la lecture
   # attendue, et LA RÉPONSE EST ÉCRITE POUR LES PARTIES 2 ET 3, jamais pour
   # la partie 1. Les trois autres questions du bloc (1-1, 1-2, 3) sont
@@ -1371,7 +1319,7 @@ entries:
   # PC 2015 N — décision owner demandée et laissée ouverte.
   # POUR PASSER DE (a) À (b), il suffit de remplacer « 1 et 2 » par
   # « 2 et 3 » dans le `stem` de la question q3 et de convertir
-  # l'avertissement qui suit en déclaration de correction — le `reasoning`,
+  # l'avertissement de la note en déclaration de correction — le `reasoning`,
   # lui, ne bouge PAS : il répond déjà pour les parties 2 et 3.
   # L'OWNER TRANCHE. RIEN N'EST DÉCIDÉ ICI.
   # ══════════════════════════════════════════════════════════════════════
@@ -1408,7 +1356,7 @@ entries:
   # rangement). C'était le point dont l'inversion aurait coûté 0,75 pt ET
   # fait dire au corrigé le contraire de ce qu'il dit.
   - id: bk-2012-r-x3b
-    title: "Réception d'une onde modulée en amplitude : rôle du circuit d'accord, inductance d'accord sur 160 kHz, rôles des étages de démodulation et association des trois oscillogrammes"
+    title: "Réception d'une onde modulée en amplitude et démodulation"
     source:
       year: 2012
       session: rattrapage
@@ -1472,7 +1420,7 @@ entries:
         valeur de la colonne arabe, gabarit de page 1 identique —, C'EST UN
         DÉFAUT DU SUJET OFFICIEL, pas d'un intermédiaire privé. CE QUI EST
         FAIT ICI : l'énoncé est transcrit VERBATIM (« 1 et 2 »), le défaut
-        est déclaré au fil du texte de l'élève et ici, et LA RÉPONSE EST
+        est déclaré dans la note de l'élève et ici, et LA RÉPONSE EST
         ÉCRITE POUR LES PARTIES 2 ET 3, jamais pour la partie 1. CE QUI
         N'EST PAS FAIT, ET DÉLIBÉRÉMENT : trancher entre les deux issues —
         (a) verbatim + note éditoriale, la forme dans laquelle cette entrée
@@ -1540,34 +1488,23 @@ entries:
     # de langue française, pas d'un intermédiaire prive. Voir
     # docs/sujets/_incoming/pc-2012-r.md, F5 / V.7.
     intro: |-
-      **Réception d'une onde modulée en amplitude et démodulation (examen national, session de rattrapage 2012 — exercice « Electricité », Deuxième partie, 2,00 points sur 05,00).**
+      Les condensateurs et les bobines jouent un rôle très important dans la transmission et la reception d'ondes électromagnétiques.
 
-      *La première partie du même exercice est indépendante — le sujet l'écrit — et vit ailleurs : l'étude du circuit idéal LC (3,00 pt) sous « Circuit RLC série », entrée du sujet 2012. 3,00 + 2,00 = 5,00, le barème imprimé.*
+      Le but de cet exercice est l'étude du circuit idéal LC et à la réception et démodulation d'une ondes modulée en amplitude.
 
-      Pour recevoir une onde issue d'une station de diffusion, on utilise le dispositif simplifié, qui est constitué de **trois parties** comme l'indique la **figure 3**.
+      **Les deux parties sont indépendantes**
 
-      **Figure 3 — le dispositif de réception.** Schéma en **trois cadres en tirets** juxtaposés, partageant un **rail horizontal de masse en bas** et un **rail de signal en haut**. Les trois cadres sont légendés, sous le schéma, **Partie 1**, **Partie 2**, **Partie 3**, de gauche à droite.
+      **Deuxième partie : Réception d'une onde modulée en amplitude et démodulation :**
 
-      - **Partie 1** *(cadre gauche)* : une **antenne** en Y au-dessus du cadre, descendant sur le nœud $E$ du rail haut. Entre le rail haut et le rail bas, **en parallèle** : une **bobine** (arches verticales, barrée d'une **flèche oblique** — son inductance est **ajustable**) et un **condensateur $C_1$**.
-      - **Partie 2** *(cadre milieu)* : sur le rail haut, une **diode $D$** (triangle + barre, pointe vers la droite) entre $E$ et le nœud $F$ ; de $F$ au rail bas, un **condensateur $C_2$** ; plus à droite, le nœud $G$, avec un **résistor $R_2$** de $G$ au rail bas. Sur le rail bas, sous $C_2$, le nœud $M$ porte le **symbole de masse**.
-      - **Partie 3** *(cadre droit)* : un **condensateur $C_3$ en SÉRIE** sur le rail haut, entre $G$ et le nœud $H$ ; de $H$ au rail bas, un **résistor $R_3$**. Les deux rails se prolongent en tirets vers la droite — c'est la sortie.
+      Pour recevoir une onde issue d'une station de diffusion, on utilise le dispositif simplifié, qui est constitué de trois parties comme l'indique la figure 3.
 
-      *Nœuds étiquetés : $E$ (partie 1), $F$ et $G$ (partie 2), $H$ (partie 3), $M$ (la masse). Les trois tensions de la question 3 se lisent toutes par rapport à $M$.*
+      [[figure:2012-r-x3b-figure-3]]
+    note_maison: |-
+      **La question 2 est fautive.** Le sujet imprime « les deux parties 1 et 2 », mais ce sont les parties **2 et 3** qui démodulent : la partie 1 est le circuit d'accord, elle sélectionne la station (question 1-1). L'original arabe du même sujet écrit « les parties 2 et 3 », et la figure 3 le montre. La réponse attendue porte donc sur les parties 2 et 3.
 
-      ---
-
-      **Les trois écrans d'oscilloscope de la question 3.** Trois écrans identiques, cadre gris arrondi, quadrillage **8 divisions en hauteur × 10 en largeur**, avec un **axe horizontal médian** et un **axe vertical médian** en pointillés fins. Étiquetés **(a)**, **(b)**, **(c)** de gauche à droite.
-
-      | Écran | Ce qu'on voit | Position verticale | Amplitude | Période |
-      |---|---|---|---|---|
-      | **(a)** | une sinusoïde **entièrement au-dessus** de l'axe médian | sommets $+2{,}93$ div, creux $+1{,}00$ div, **valeur moyenne $+1{,}97$ div** | $0{,}97$ div | $\approx 5{,}1$ div |
-      | **(b)** | un signal **haute fréquence** dont **l'amplitude est modulée** | centré sur $0$ | enveloppe : demi-amplitude max $\approx 3{,}3$ div, min $\approx 1{,}5$ div | enveloppe $\approx 5{,}2$ div ; porteuse $\approx 0{,}51$ div |
-      | **(c)** | une sinusoïde **centrée** sur l'axe médian | milieu $-0{,}01$ div | $0{,}97$ div | $\approx 5{,}1$ div |
-
-      ⚠️ **Aucun de ces trois écrans ne porte de base de temps ni de sensibilité verticale** — ni dans l'édition française, ni dans l'original arabe. **Aucune fréquence et aucune tension ne peut en être tirée**, et aucune question ne le demande : la question 3 est une association purement qualitative. Les chiffres ci-dessus sont donnés **en divisions**, pour te permettre de comparer les trois courbes entre elles — c'est tout ce dont tu as besoin.
+      **Les trois écrans de la question 3.** Ils ne portent ni base de temps, ni sensibilité : on n'en tire aucune fréquence et aucune tension, on compare seulement les courbes entre elles.
     questions:
       - id: q1
-        part: "Electricité, Deuxième partie — Réception d'une onde AM et démodulation"
         stem: |-
           **1-** La partie 1 est constituée d'une antenne reliée à un circuit parallèle, constitué d'une bobine d'inductance ajustable et de résistance négligeable et d'un condensateur de capacité $C_1 = 4{,}7\times10^{-10}\ \text{F}$.
 
@@ -1582,7 +1519,7 @@ entries:
           **Le piège de cette question.** Répondre « elle démodule » ou « elle détecte l'enveloppe ». La partie 1 **ne démodule rien** : elle ne fait que choisir la fréquence porteuse à laisser passer. La démodulation, c'est-à-dire l'extraction du signal informatif, est le travail des parties **2** et **3** — et c'est exactement le point que la question 2 va rendre confus (voir l'avertissement qui y est porté). Retenir dès maintenant que **partie 1 = sélection** évite d'y perdre des points.
       - id: q2
         stem: |-
-          **1-2-** (0,5 pt) Pour recevoir une onde AM de fréquence $f = 160\ \text{KHz}$ *(sic — le préfixe kilo s'écrit avec un k minuscule ; le K majuscule désigne le kelvin. L'original arabe imprime correctement « 160 kHz ». Sans conséquence sur le calcul)*, on fixe l'inductance de la bobine sur la valeur $L_1$.
+          **1-2-** (0,5 pt) Pour recevoir une onde AM de fréquence $f = 160\ \text{KHz}$, on fixe l'inductance de la bobine sur la valeur $L_1$.
 
           Calculer $L_1$.
         reasoning: |-
@@ -1603,9 +1540,9 @@ entries:
           **Les deux pièges de cette question.** Le premier : **oublier de convertir les kilohertz**, et calculer avec $f = 160$. Le résultat sort alors $10^{6}$ fois trop grand — $2{,}1\times10^{3}\ \text{H}$, une bobine impossible. Le second : **oublier le carré sur $f$** ou le $4\pi^2$ ; on part de $f_0 = \dfrac{1}{2\pi\sqrt{L_1C_1}}$ et l'on élève **les deux membres au carré avant** d'isoler, ce qui fait apparaître $4\pi^2$ et $f^2$ ensemble. Aucune des deux fautes ne se voit sans contrôle d'ordre de grandeur.
         steps:
           - math: 'f = f_0 = \frac{1}{2\pi\sqrt{L_1 C_1}}'
-            note: "Condition d'accord : la fréquence propre du circuit bouchon égale la fréquence de l'onde a recevoir (chapitre 6)."
+            note: "Condition d'accord : la fréquence propre du circuit bouchon égale la fréquence de l'onde à recevoir (chapitre 6)."
           - math: '\boxed{L_1 = \frac{1}{4\pi^{2} f^{2} C_1}}'
-            note: "On élève les deux membres au carré AVANT d'isoler : c'est la que naissent le 4 pi carré et le f carré."
+            note: "On élève les deux membres au carré AVANT d'isoler : c'est là que naissent le 4 pi carré et le f carré."
           - math: 'L_1 = \frac{1}{4\pi^{2} \times \left(1{,}60\times10^{5}\right)^{2} \times 4{,}7\times10^{-10}} = \frac{1}{4{,}75\times10^{2}}'
             note: "Application numérique. La fréquence est convertie en hertz AVANT tout : 160 kHz = 1,60 x 10^5 Hz."
           - math: '\boxed{L_1 \approx 2{,}1\times10^{-3}\ \text{H} = 2{,}1\ \text{mH}}'
@@ -1647,7 +1584,7 @@ entries:
         # « Barème » miroir valeur par valeur de la colonne arabe). C'est
         # donc un défaut du SUJET OFFICIEL, pas d'un intermédiaire prive.
         # CE QUI EST FAIT ICI : énoncé VERBATIM (« 1 et 2 »), défaut declare
-        # au fil du texte de l'élève et dans le sourcing.note, RÉPONSE ÉCRITE
+        # dans la note de l'élève et dans le sourcing.note, RÉPONSE ÉCRITE
         # POUR LES PARTIES 2 ET 3 — jamais pour la partie 1.
         # CE QUI N'EST PAS FAIT, ET DÉLIBÉRÉMENT : l'arbitrage entre les deux
         # issues. (a) VERBATIM + NOTE ÉDITORIALE — la forme dans laquelle
@@ -1658,17 +1595,15 @@ entries:
         # ce sujet. Précédents maison, les deux : PC 2012 N (correction
         # declaree) ; PC 2015 N (decision owner demandee et laissee ouverte).
         # POUR PASSER DE (a) A (b) : remplacer « 1 et 2 » par « 2 et 3 » dans
-        # ce stem et convertir cet avertissement en declaration de
+        # ce stem et convertir l'avertissement de la note en declaration de
         # correction. Le reasoning ne bouge PAS — il répond déjà pour les
         # parties 2 et 3. L'OWNER TRANCHE ; RIEN N'EST DECIDE ICI.
         # Voir docs/sujets/_incoming/pc-2012-r.md, F1 / D1 / V.6 / V.15 /
         # V.16, et la NOTE ÉDITORIALE en tête de cette entrée.
         stem: |-
-          **2-** (0,5 pt) Les deux parties **1 et 2**, permettent la démodulation du signal recu *(sic)*. Quel est le rôle de chacune des deux parties dans la démodulation ?
-
-          ⚠️ **Un avertissement sur cette question, que tu dois lire avant d'y répondre.** L'énoncé ci-dessus est reproduit **exactement tel que le sujet officiel l'imprime**, « 1 et 2 » compris — et **il est fautif**. Les parties qui démodulent sont les parties **2 et 3** : la partie 1 est le circuit d'accord, elle **sélectionne** la station et ne démodule rien, ce que la question 1-1 vient précisément d'établir. Trois témoins indépendants le confirment : l'original arabe du même sujet écrit **deux fois** « les parties 2 et 3 », le corrigé répond pour les parties 2 et 3, et la figure 3 elle-même montre que la partie 1 est un simple circuit bouchon. **C'est un défaut du sujet officiel, déclaré ici et non réparé — et la réponse attendue porte sur les parties 2 et 3.**
+          **2-** (0,5 pt) Les deux parties 1 et 2, permettent la démodulation du signal reçu. Quel est le rôle de chacune des deux parties dans la démodulation ?
         reasoning: |-
-          **La réponse porte sur les parties 2 et 3** — pas sur les parties 1 et 2 (voir l'avertissement porté à l'énoncé). Démoduler, c'est retrouver le signal informatif à partir de l'onde reçue, et cela se fait en **deux étapes successives**, une par partie (chapitre 5).
+          **La réponse porte sur les parties 2 et 3** — pas sur les parties 1 et 2 (voir la note). Démoduler, c'est retrouver le signal informatif à partir de l'onde reçue, et cela se fait en **deux étapes successives**, une par partie (chapitre 5).
 
           **Rôle de la partie 2 — la détection d'enveloppe, c'est-à-dire l'élimination de la porteuse haute fréquence.** Elle est faite de deux organes qui travaillent ensemble :
 
@@ -1686,11 +1621,11 @@ entries:
           **Ce que la partie 1 fait, et qu'il ne faut pas répéter ici.** Elle **sélectionne** la station, et c'est tout : c'était la réponse à la question 1-1. Elle n'intervient en rien dans la démodulation — c'est précisément le défaut de l'énoncé imprimé.
       - id: q4
         stem: |-
-          **3-** (0,75 pt) On visualise sur l'écran d'un oscilloscope les tensions $u_{EM}$ *(sic — le sujet imprime une espace avant la virgule)*, $u_{GM}$ et $u_{HM}$, on obtient les courbes suivantes :
+          **3-** (0,75 pt) On visualise sur l'écran d'un oscilloscope les tensions $u_{EM}$ , $u_{GM}$ et $u_{HM}$, on obtient les courbes suivantes :
 
-          *(les trois écrans **(a)**, **(b)** et **(c)**, décrits en tête d'énoncé)*
+          [[figure:2012-r-x3b-courbes]]
 
-          Associer chacune des courbes (a), (b) et (c), à la tension corréspondante *(sic)*. Justifier.
+          Associer chacune des courbes (a), (b) et (c), à la tension corréspondante. Justifier.
         reasoning: |-
           Trois tensions, trois écrans, et **le montage impose l'ordre** : $E$ est en entrée de la partie 2, $G$ en sortie de la partie 2, $H$ en sortie de la partie 3. On suit donc le signal de gauche à droite dans la figure 3, et à chaque étage on demande : *qu'est-ce que cet étage vient de retirer ?*
 
@@ -1716,6 +1651,6 @@ entries:
           - math: 'u_{GM} \;\longrightarrow\; \text{courbe (a)}'
             note: "Noeud G, après la diode et le filtre C2/R2 : l'enveloppe AVEC sa composante continue. Courbe entièrement au-dessus de l'axe, valeur moyenne environ +2 divisions."
           - math: 'u_{HM} \;\longrightarrow\; \text{courbe (c)}'
-            note: "Noeud H, après C3 et R3 : le signal modulant seul, centre sur zéro."
+            note: "Noeud H, après C3 et R3 : le signal modulant seul, centré sur zéro."
           - math: '\text{(a) et (c)\,: même amplitude } 0{,}97\ \text{div, même période } \approx 5{,}1\ \text{div, décalage } \approx 2\ \text{div}'
             note: "L'argument mesure qui verrouille l'association : (a) et (c) portent la MÊME sinusoïde, la seule différence étant la composante continue retirée par la partie 3."
