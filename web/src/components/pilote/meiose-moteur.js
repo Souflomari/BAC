@@ -491,12 +491,12 @@ const CTL = {
         if (S.mBusy) return; S.mBusy = true; const my = ++jeton, cible = 1 - S.mOr;
         const ici = () => my === jeton && ctx.etape() && ctx.etape().cle === "orientation";
         ctx.stop(); sc.p.gam = 0; sc.p.u = 2; sc.p.o = S.mOr; sc.p.cmp = S.mTypes.size >= 4 ? 2 : 1; sc.render();
-        $("#ori").disabled = true;
+        $("#ori").setAttribute("aria-disabled", "true");   // jamais `disabled` : le panneau garde toujours un geste possible (un clic pendant l’animation est ignoré)
         await ctx.tween(sc, { o: cible }, 1000); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { u: 6 }, 4200); if (!ici()) { S.mBusy = false; return; }
         await ctx.tween(sc, { gam: 1 }, 500); if (!ici()) { S.mBusy = false; return; }
         S.mOr = cible; typesDe(cible, 0, 1).forEach((t) => S.mTypes.add(t)); S.mBusy = false; ctx.tween(sc, { cmp: S.mTypes.size >= 4 ? 2 : 1 }, 500);
-        const b = $("#ori"); if (b) b.disabled = false;
+        const b = $("#ori"); if (b) b.removeAttribute("aria-disabled");
         sync(cible); if (S.mTypes.size >= 4) { const m = $("#montre"); if (m) { m.disabled = true; m.hidden = true; } }
         ctx.majNav();
       };
