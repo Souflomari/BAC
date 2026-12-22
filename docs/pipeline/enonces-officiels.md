@@ -61,7 +61,7 @@ Depuis `web/` :
 node scripts/enonces-officiels.mjs --liste <matière>/<notion>   # ce qui reste, et pourquoi
 node scripts/enonces-officiels.mjs --baisser                    # enregistre le gain (plafonds)
 node scripts/enonces-officiels.mjs --porte                      # le contrôle de la CI
-node scripts/validate-content.mjs --strict ../content/<matière>/<notion>
+node scripts/validate-content.mjs --strict content/<matière>/<notion>
 node scripts/figure-preview.mjs <chemin.svg>                    # puis --dark ; regarder les PNG
 ```
 
