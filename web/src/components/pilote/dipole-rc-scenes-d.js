@@ -56,7 +56,7 @@ const SLOTS = [19, -19, 52, -52];                           // les charges, du c
 const PV = { x: 353, y: YT }, LEV = 86, DY = YT - TOP, DX = Math.sqrt(LEV * LEV - DY * DY), ANG = Math.atan2(DY, DX);   // le pivot et le levier de K
 const C1 = { x: PV.x - DX, y: TOP }, C2 = { x: PV.x - DX, y: YT + DY }, X2 = 215;   // les bornes (1) et (2) ; le fil de (2) rejoint le fil du bas en X2
 const RX0 = 390, RX1 = 485;                                 // le conducteur ohmique
-const XRO = 782;                                            // les lectures
+const XRO = 770;                                            // les lectures
 const RY = [150, 186, 222, 258, 294];                       // leurs lignes
 
 const line = (parent, x1, y1, x2, y2, cls = "k-ink", w = 3.5, extra = {}) => E("line", { x1, y1, x2, y2, class: cls, "stroke-width": w, "stroke-linecap": "round", ...extra }, parent);

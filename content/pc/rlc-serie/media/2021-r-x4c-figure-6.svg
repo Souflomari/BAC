@@ -11,7 +11,7 @@
   <path d="M46 290H382.6M46 290V25.1" stroke="var(--figure-ink)" stroke-width="1.6" fill="none"/>
   <path d="M388.6 290L379.6 294L379.6 286z" fill="var(--figure-ink)"/>
   <path d="M46 19.1L50 28.1L42 28.1z" fill="var(--figure-ink)"/>
-  <text x="54" y="28.1" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">E</tspan><tspan dy="3" font-size="9.5">e</tspan><tspan dy="-3"> (mJ) ; </tspan><tspan font-style="italic">E</tspan><tspan dy="3" font-size="9.5">m</tspan><tspan dy="-3"> (mJ)</tspan></text>
+  <text x="54" y="28.1" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">E</tspan><tspan dy="3" font-size="9.5">e</tspan><tspan dy="-3"> (mJ) ; </tspan><tspan font-style="italic">E</tspan><tspan dy="3" font-size="9.5">m</tspan><tspan dy="-3"> (mJ)</tspan></text>
   <text x="40" y="82.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">1,80</text>
   <text x="40" y="167.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">1,08</text>
   <text x="40" y="252" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,36</text>

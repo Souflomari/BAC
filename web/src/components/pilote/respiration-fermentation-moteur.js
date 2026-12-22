@@ -228,12 +228,12 @@ const STEPS = [
     ["O₂ consommé plus vite ; ATP de la cellule maintenu", "Les électrons s’arrêtent au complexe IV : l’O₂ n’est pas consommé plus vite, il n’est plus consommé du tout, et l’ATP s’épuise."]]) } },
 { cle: "pari-sans-o2", beat: 6, scene: "barrage", sujet: "la chaîne et la glycolyse quand l’O₂ manque",
   set: BR({ ...BARRAGE_REF, ti: TI_BARRAGE, su: SU_BARRAGE }),
-  text: ["On retire le cyanure.", "On coupe l’arrivée d’O₂.", { t: "Que deviennent la chaîne et la glycolyse ?", fort: true }],
+  text: ["On retire le cyanure, puis on coupe l’arrivée d’O₂.", "Ici, seule la chaîne refait les R.", { t: "Que deviennent la chaîne et la glycolyse ?", fort: true }],
   pari: { label: "Je parie", reveal: [{ p: { o2: 0, e: 0, pomp: 0 }, d: 900 }, { p: { H: 0.3, syn: 0.2, r: 0, ph: 0, stock: 0 }, d: 2200 }, { p: { gly: 0 }, d: 300 }],
-    apres: { html: "<b>Sans O₂, plus rien ne refait les R : la glycolyse s’arrête aussi.</b> Pourtant, la levure du bioréacteur continuait sans O₂. Comment ? La suite répond." },
+    apres: { html: "<b>Sans O₂, la chaîne ne refait plus les R : ici, la glycolyse s’arrête aussi.</b> Pourtant, la levure du bioréacteur continuait sans O₂. Comment ? La suite répond." },
     ...BET([
-    ["la chaîne s’arrête ; la glycolyse s’arrête, faute de R", "Tu avais vu juste : sans O₂, plus rien ne refait les R, et la glycolyse s’arrête faute de R.", 1],
-    ["la chaîne s’arrête ; la glycolyse continue sans limite", "La glycolyse a besoin de R, qu’elle transforme en RH₂. Sans O₂, la chaîne ne refait plus de R : la glycolyse s’arrête."],
+    ["la chaîne s’arrête ; la glycolyse s’arrête, faute de R", "Tu avais vu juste : sans O₂, la chaîne ne refait plus les R, et ici la glycolyse s’arrête faute de R.", 1],
+    ["la chaîne s’arrête ; la glycolyse continue sans limite", "La glycolyse a besoin de R, qu’elle transforme en RH₂. Sans O₂, la chaîne ne refait plus de R, et rien d’autre ne les refait ici : la glycolyse s’arrête."],
     ["la chaîne continue, avec l’oxygène du glucose ; la glycolyse aussi", "Cet oxygène est lié dans la molécule : il ne remplace pas le dioxygène. La chaîne s’arrête, et la glycolyse avec elle."]]) } },
 
 /* ===== 7. le compte des ATP ===== */

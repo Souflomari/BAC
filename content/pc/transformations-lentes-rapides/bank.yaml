@@ -277,7 +277,7 @@ entries:
 
           $$\boxed{G = -0{,}72\,x + 2{,}5\cdot10^{-3}\ \ (\text{S})}$$
 
-          La relation demandée est établie ; le contre-calcul complet redonne $-0{,}722$ et $2{,}491\cdot10^{-3}$ avant arrondi, cohérents avec les deux chiffres annoncés par l'énoncé — aucun écart.
+          La relation demandée est établie. Sans arrondir en route, on trouve $-0{,}722$ et $2{,}491\cdot10^{-3}$ : ce sont bien, arrondis, les deux nombres de l'énoncé.
 
           **Le piège nommé de cette question.** Oublier le sodium dans la somme, en se disant qu'un ion spectateur « ne compte pas » : sa contribution constante fait pourtant partie intégrante du terme constant $2{,}5\cdot10^{-3}\ \text{S}$ — l'omettre changerait la valeur de $G$ à $t=0$ elle-même, pas seulement un détail du calcul.
         steps:
@@ -292,7 +292,7 @@ entries:
           - math: '50\times(5{,}46-19{,}9)\cdot10^{-3} = -0{,}722\ \text{S.mol}^{-1} \approx -0{,}72\ \text{S.mol}^{-1}'
             note: "Pente : différence lambda(HCO2-) moins lambda(OH-), négative."
           - math: '\boxed{G = -0{,}72\,x + 2{,}5\cdot10^{-3}\ \ (\text{S})}'
-            note: "Relation démontrée ; contre-calcul complet sans arrondi : -0,722x + 2,491e-3, cohérent."
+            note: "Relation démontrée. Sans arrondi intermédiaire : -0,722x + 2,491e-3."
       - id: q4
         stem: |-
           **4.** (0,5 pt) Justifier la décroissance de la conductance $G$ au cours de la réaction.

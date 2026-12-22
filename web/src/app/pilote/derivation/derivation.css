@@ -22,6 +22,8 @@
 
 @media (max-width: 639px) {
   .pilote[data-pilote="derivation"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
+  /* l’exposant du sous-titre touche le bas du titre : le titre monte d’un cran */
+  .pilote[data-pilote="derivation"] [data-pilote-scene] .t-titre { transform: translateY(-9px); }
 }
 
 .pilote[data-pilote="derivation"] .nw { white-space: nowrap; }

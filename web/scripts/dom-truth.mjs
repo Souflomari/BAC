@@ -824,29 +824,29 @@ try {
     const fautes = [];
     if (pages.length < 60) fautes.push(`${pages.length} pages de notions seulement (≥ 60 attendues)`);
     if (bruts.length) fautes.push(`${bruts.length} page(s) servent un marqueur brut : ${bruts.slice(0, 3).join(", ")}`);
-    // les témoins : chacun sa figure, son exercice, la lecture qu'il ne doit pas montrer
-    const TEMOINS = [
-      ["courbe-activite-quadrillee", "r-variation", /8,0(\s|&nbsp;|\u202f|\u00a0)*jours/, "« 8,0 jours »"],
-      ["courbe-activite-pu238", "r-bac", /88(\s|&nbsp;|\u202f|\u00a0)*ans/, "« 88 ans »"],
-    ];
-    for (const [slug, ex, lecture, dit] of TEMOINS) {
-      const fig = figureDe(html, slug);
-      if (!fig) { fautes.push(`la figure d'énoncé de ${ex} (${slug}) est ABSENTE du HTML servi`); continue; }
-      if (!/id="step-2"/.test(fig)) fautes.push(`la figure d'énoncé de ${ex} n'a pas sa courbe (step-2)`);
-      if (/id="step-3"/.test(fig)) fautes.push(`la figure d'énoncé de ${ex} porte l'étape de la CONSTRUCTION (step-3) — la réponse de sa q2`);
-      if (/<!--/.test(fig)) fautes.push(`la figure d'énoncé de ${ex} porte les commentaires de l'auteur`);
-      if (lecture.test(fig)) fautes.push(`la figure d'énoncé de ${ex} contient ${dit}`);
-    }
     // la portée : toute figure d'énoncé servie, contre l'étape que déclare son .stages.json
-    const declares = new Map();
+    const declares = new Map(), etagees = new Set();
     for (const matiere of readdirSync(path.join(WEB, "..", "content"))) {
       const dm = path.join(WEB, "..", "content", matiere);
       if (!statSync(dm).isDirectory()) continue;
       for (const notion of readdirSync(dm)) {
         const media = path.join(dm, notion, "media");
         if (!existsSync(media)) continue;
-        for (const f of readdirSync(media)) if (f.endsWith(".stages.json")) { try { const j = JSON.parse(readFileSync(path.join(media, f), "utf8")); if (Number.isInteger(j.enonce)) declares.set(f.replace(/\.stages\.json$/, ""), j.enonce); } catch {} }
+        for (const f of readdirSync(media)) if (f.endsWith(".stages.json")) { etagees.add(f.replace(/\.stages\.json$/, "")); try { const j = JSON.parse(readFileSync(path.join(media, f), "utf8")); if (Number.isInteger(j.enonce)) declares.set(f.replace(/\.stages\.json$/, ""), j.enonce); } catch {} }
       }
+    }
+    // les témoins : chacun sa figure, son exercice, la lecture qu'il ne doit pas montrer
+    const TEMOINS = [
+      ["courbe-activite-quadrillee", "r-variation", /8,0(\s|&nbsp;|\u202f|\u00a0)*jours/, "« 8,0 jours »"],
+      ["2021-n-x3-figure", "r-bac", /88(\s|&nbsp;|\u202f|\u00a0)*ans/, "« 88 ans »"],
+    ];
+    for (const [slug, ex, lecture, dit] of TEMOINS) {
+      const fig = figureDe(html, slug);
+      if (!fig) { fautes.push(`la figure d'énoncé de ${ex} (${slug}) est ABSENTE du HTML servi`); continue; }
+      if (declares.has(slug) && !/id="step-2"/.test(fig)) fautes.push(`la figure d'énoncé de ${ex} n'a pas sa courbe (step-2)`);
+      if (/id="step-3"/.test(fig)) fautes.push(`la figure d'énoncé de ${ex} porte l'étape de la CONSTRUCTION (step-3) — la réponse de sa q2`);
+      if (/<!--/.test(fig)) fautes.push(`la figure d'énoncé de ${ex} porte les commentaires de l'auteur`);
+      if (lecture.test(fig)) fautes.push(`la figure d'énoncé de ${ex} contient ${dit}`);
     }
     let servies = 0;
     for (const f of pages) {
@@ -855,7 +855,9 @@ try {
         servies++;
         const slug = m[1], n = declares.get(slug);
         const fig = figureDe(h.slice(m.index), slug);
-        if (n === undefined) { fautes.push(`${slug} est servie en figure d'énoncé sans étape d'énoncé déclarée`); continue; }
+        // la figure redessinée d'un sujet (2026-12-22) n'a pas d'étapes : elle est servie entière. Une figure ÉTAGÉE
+        // (un .stages.json, ou un groupe step-N) sans étape d'énoncé déclarée reste une faute : elle montrerait la lecture.
+        if (n === undefined && (etagees.has(slug) || /id="step-\d+"/.test(fig))) { fautes.push(`${slug} est servie en figure d'énoncé sans étape d'énoncé déclarée`); continue; }
         const au_dela = [...fig.matchAll(/id="step-(\d+)"/g)].map((x) => +x[1]).filter((k) => k > n);
         if (au_dela.length) fautes.push(`${slug} (${f.slice(racine.length)}) porte l'étape ${au_dela.join(", ")} au-delà de son énoncé (${n})`);
         if (/<!--/.test(fig)) fautes.push(`${slug} (${f.slice(racine.length)}) porte les commentaires de l'auteur`);
@@ -863,7 +865,7 @@ try {
     }
     if (servies < TEMOINS.length) fautes.push(`${servies} figure(s) d'énoncé servie(s) — moins que les ${TEMOINS.length} témoins : la mesure ne voit pas ce qu'elle garde`);
     if (fautes.length) failures += fail(fautes.join(" ; "));
-    else console.log(`  ✓ ${pages.length} pages de notions, aucun marqueur brut ; ${servies} figure(s) d'énoncé servie(s), chacune arrêtée à l'étape que déclare son .stages.json, sans commentaire ; les témoins r-variation et r-bac s'arrêtent à la courbe, sans leur lecture`);
+    else console.log(`  ✓ ${pages.length} pages de notions, aucun marqueur brut ; ${servies} figure(s) d'énoncé servie(s), chacune entière si le sujet la donne, arrêtée sinon à l'étape que déclare son .stages.json, sans commentaire ; les témoins r-variation et r-bac s'arrêtent à la courbe, sans leur lecture`);
   }
 
   // ══ SWEEPS (July-2026 external-audit instruments — class-level, per §13) ══
