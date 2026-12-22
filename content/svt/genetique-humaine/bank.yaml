@@ -227,7 +227,7 @@ entries:
         reasoning: |-
           Une bonne comparaison tient en une phrase : qui a le plus, qui a le moins, avec les **deux valeurs**.
 
-          Lis le haut de chaque barre : 100 UA chez l'individu sain, 20 UA chez l'individu atteint. C'est **cinq fois moins**.
+          Lis le haut de chaque barre : 100 UA chez l'individu sain, 20 UA chez l'individu atteint. C'est **cinq fois moins**. (UA veut dire « unité arbitraire » : elle sert seulement à comparer.)
 
           **L'oubli fréquent :** le mot « fonctionnelle ». On ne mesure que la dysferline qui marche.
       - id: 1-b
@@ -244,7 +244,7 @@ entries:
 
           Rôle de la dysferline → réparation des lésions de la membrane de la fibre musculaire dues au stress mécanique.
         reasoning: |-
-          **Décrire.** Prends les deux courbes l'une après l'autre.
+          **Décrire.** Prends les deux courbes l'une après l'autre. (Les « myofibres » du document sont les fibres musculaires.)
 
           - Avant le stress mécanique, il n'y a rien à réparer : les deux courbes sont à 0.
           - Après le stress, avec dysferline fonctionnelle : le taux monte vite, puis plus lentement. Il atteint environ **45 %** à 200 s.
@@ -252,7 +252,7 @@ entries:
 
           **Déduire.** Une seule chose change entre les deux fibres : la dysferline. Quand elle marche, la membrane se répare mieux. Son rôle est donc de **réparer la membrane** de la fibre musculaire après un stress mécanique.
 
-          **Le piège :** sur l'axe vertical, un trait sur deux n'a pas de nombre. Vérifie à quel nombre correspond le trait que tu lis.
+          **Le piège :** sur l'axe vertical, les traits 10 et 30 n'ont pas de nombre. Vérifie à quel nombre correspond le trait que tu lis.
       - id: 1-c
         revoir: pilote/expression-genetique
         stem: |-

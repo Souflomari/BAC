@@ -25,7 +25,8 @@
 >
 > Durée 3 h, coefficient 7. En tête de la page 1 : « Il est permis d'utiliser la calculatrice non programmable ».
 
-Statut: premier lecteur, 2026-12-22 ; second lecteur : voir la fin du fichier.
+Statut: vérifié — second lecteur, 2026-12-22 : les deux PDF relus par un lecteur neuf, couche texte comparée automatiquement puis 10 pages
+relues à l'œil ; aucun écart de texte ni de barème ; une taille de tumeur corrigée au document 1 de l'exercice 4 (lot 2, 30 jours).
 
 ---
 
@@ -318,7 +319,7 @@ Les souris des deux lots sont soumises à une implantation de cellules tumorales
 chaque lot, l'évolution de la taille de la tumeur. Le document 1 présente les résultats obtenus.
 
 *Document 1 (schéma, deux rangées de trois souris) :* « Implantation de cellules tumorales non irradiées » → souris (« Souris du lot 1 »,
-« Souris du lot 2 » ; une seringue « THC » pour le lot 2) → « Après 30 jours » → tache noire sur le dos, de même taille dans les deux lots →
+« Souris du lot 2 » ; une seringue « THC » pour le lot 2) → « Après 30 jours » → tache noire sur le dos, un peu plus grande pour le lot 2 (environ 1,3 fois plus large) →
 « Après quelques semaines » → lot 1 : tache beaucoup plus petite, « Régression de la tumeur » ; lot 2 : tache beaucoup plus grande,
 « Développement de la tumeur ».
 

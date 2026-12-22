@@ -193,7 +193,7 @@ entries:
         reasoning: |-
           **Décrire.** Suis chaque rangée de gauche à droite.
 
-          - Après 30 jours, la tumeur a la même taille dans les deux lots.
+          - Après 30 jours, une tumeur est visible dans les deux lots. Elle est déjà un peu plus grande dans le lot 2.
           - Quelques semaines plus tard, elle a **régressé** dans le lot 1 (sans THC). Elle s'est **développée** dans le lot 2 (avec THC).
 
           **Proposer une hypothèse.** Une seule chose change entre les deux lots : le THC. Chez le témoin, l'immunité fait reculer la tumeur. Avec le THC, elle n'y arrive plus. On suppose donc que le THC **affaiblit la réponse immunitaire** contre les cellules tumorales.
@@ -221,7 +221,7 @@ entries:
           **Comparer**, c'est dire ce qui est pareil, puis ce qui est différent.
 
           - **Pareil :** dans les deux lots, plus on implante de cellules tumorales, plus les lymphocytes T se multiplient.
-          - **Différent :** la barre du lot 2 est toujours plus basse que celle du lot 1. Pour 2500 cellules implantées, on lit environ 21000 UA dans le lot 1, et environ 11000 UA dans le lot 2.
+          - **Différent :** la barre du lot 2 est toujours plus basse que celle du lot 1. À la graduation 2500, on lit environ 21000 UA dans le lot 1, et environ 11000 UA dans le lot 2. (UA veut dire « unité arbitraire » : elle sert seulement à comparer.)
 
           **Déduire.** Le lot 2 a reçu du THC, et ses lymphocytes T se multiplient moins. Le THC **réduit la prolifération** des lymphocytes T.
 
@@ -280,7 +280,7 @@ entries:
           **Reprends la même chaîne avec le THC.** Chaque maillon s'affaiblit :
 
           - moins d'IFN-γ (document 3) ;
-          - donc moins de T8 qui se multiplient et deviennent des Tc (document 2) ;
+          - donc moins de T8 qui se multiplient et deviennent des Tc (le document 2 montre moins de lymphocytes T, et les T8 en font partie) ;
           - donc moins de perforine et de granzyme ;
           - donc les cellules tumorales ne sont plus assez détruites ;
           - donc la tumeur se développe (document 1).

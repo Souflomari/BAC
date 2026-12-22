@@ -184,7 +184,7 @@ entries:
         reasoning: |-
           **Le mode de transmission.** Traite un caractère à la fois.
 
-          - Toute la F₁ se ressemble. D'après la 1ère loi de Mendel, les parents sont de **race pure**.
+          - Toute la F₁ se ressemble. D'après la 1ère loi de Mendel, les parents sont de **race pure** : chacun a deux allèles identiques pour chaque gène.
           - Couleur : la F₁ est grise. Gris (G) est **dominant**, blanc (g) est récessif.
           - Forme : la F₁ est lisse. Lisse (L) est **dominant**, crépu (ℓ) est récessif.
 
@@ -220,7 +220,7 @@ entries:
 
           → Les proportions phénotypiques attendues en F₂ lors du croisement des hybrides sont : 3/4[G, L] et 1/4 [g, ℓ] **(0,25pt)**
         reasoning: |-
-          **Commence par les gamètes : tout est là.** L'hypothèse dit « sans crossing-over ». Les deux allèles d'un même chromosome voyagent donc **toujours ensemble**. Un individu F₁ ne fait que **deux** sortes de gamètes :
+          **Commence par les gamètes : tout est là.** L'hypothèse dit « sans crossing-over », c'est-à-dire sans échange de morceaux entre les deux chromosomes de la paire. Les deux allèles d'un même chromosome voyagent donc **toujours ensemble**. Un individu F₁ ne fait que **deux** sortes de gamètes :
 
           - ½ avec G et L ;
           - ½ avec g et ℓ.
@@ -265,6 +265,8 @@ entries:
           | [g, ℓ] | 48,71 % | parental |
           | [G, ℓ] | 1,29 % | recombiné |
           | [g, L] | 1,71 % | recombiné |
+
+          « Parental » : les caractères sont associés comme chez les parents du premier croisement (gris et lisse, blanc et crépu). « Recombiné » : l'association est nouvelle.
 
           **Conclus en deux temps.**
 
