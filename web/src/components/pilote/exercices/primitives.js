@@ -590,12 +590,15 @@ export const EXERCICES = [
             correction: [{ tex: `\\int_{0}^{1} \\left(${lc}\\right) = ${al}\\int_{0}^{1} f ${be < 0 ? "-" : "+"} ${Math.abs(be) === 1 ? "" : Math.abs(be)}\\int_{0}^{1} g`, r: "La linéarité : coefficient par coefficient." }, { tex: `= ${al}\\times${sg(F)} ${be < 0 ? "-" : "+"} ${Math.abs(be) === 1 ? "" : `${Math.abs(be)}\\times`}${sg(G)} = ${ans}`, r: "On remplace par les valeurs données." }] };
         }
         if (mode === "produit") {
-          const F = h.int(2, 5), G = h.int(2, 5);
-          if (F === G) continue;
-          const ops = [{ t: "on ne peut pas conclure avec ces deux valeurs seulement", ok: true }, { t: `$${F * G}$ : le produit des deux intégrales`, fb: "Tu as multiplié les intégrales : l’intégrale d’un produit n’est pas le produit des intégrales.", erreur: "intégrale d’un produit prise pour le produit des intégrales" }, { t: `$${F + G}$ : la somme des deux intégrales`, fb: "Tu as ajouté les intégrales : c’est la somme $f + g$ qui s’intègre terme à terme, pas le produit $fg$.", erreur: "intégrale d’un produit prise pour la somme des intégrales" }];
-          return { enonce: `<p>$f$ et $g$ sont continues sur $[0 ; 1]$. On donne $\\displaystyle\\int_{0}^{1} f(x)\\,\\mathrm{d}x = ${F}$ et $\\displaystyle\\int_{0}^{1} g(x)\\,\\mathrm{d}x = ${G}$.</p>`,
-            questions: [{ type: "qcm", q: "Que dire de $\\displaystyle\\int_{0}^{1} f(x)\\,g(x)\\,\\mathrm{d}x$ ?", sujet: "l’intégrale d’un produit n’est pas le produit des intégrales", options: h.melange(ops) }],
-            correction: [{ t: "L’intégrale est linéaire : elle se comporte bien avec les sommes et les coefficients constants, pas avec les produits." }, { t: "Avec $f(x) = g(x) = x$, on a $\\displaystyle\\int_{0}^{1} x\\cdot x\\,\\mathrm{d}x = \\dfrac{1}{3}$, alors que le produit des intégrales vaut $\\dfrac{1}{4}$." }] };
+          // f = px, g = q x^n : le produit se calcule, et les trois options sont trois nombres de même forme
+          const n = h.int(1, 2), p = 2 * h.int(1, 4), q = (n + 1) * h.int(1, 3);
+          const F = p / 2, G = q / (n + 1), gT = `${cf(Q(q))}x${n === 2 ? "^{2}" : ""}`;
+          const ans = Q(p * q, n + 2), pr = Q(F * G), so = Q(F + G);
+          if (ans.eq(pr) || ans.eq(so) || pr.eq(so) || sommeDeDeux([ans, pr, so])) continue;
+          const ops = [Op(`$${ans.tex()}$`, true), Op(`$${pr.tex()}$`, false, "Tu as multiplié les intégrales : l’intégrale d’un produit n’est pas le produit des intégrales.", "intégrale d’un produit prise pour le produit des intégrales"), Op(`$${so.tex()}$`, false, "Tu as ajouté les intégrales : c’est la somme $f + g$ qui s’intègre terme à terme, pas le produit $fg$.", "intégrale d’un produit prise pour la somme des intégrales")];
+          return { enonce: `<p>Soit $f(x) = ${cf(Q(p))}x$ et $g(x) = ${gT}$. On a déjà calculé $\\displaystyle\\int_{0}^{1} f(x)\\,\\mathrm{d}x = ${F}$ et $\\displaystyle\\int_{0}^{1} g(x)\\,\\mathrm{d}x = ${G}$.</p>`,
+            questions: [{ type: "qcm", q: "Que vaut $\\displaystyle\\int_{0}^{1} f(x)\\,g(x)\\,\\mathrm{d}x$ ?", sujet: "l’intégrale d’un produit n’est pas le produit des intégrales", options: h.melange(ops) }],
+            correction: [{ tex: `f(x)\\,g(x) = ${p * q}x^{${n + 1}}`, r: "La linéarité ne donne rien pour un produit : on écrit d’abord la fonction produit." }, { tex: `\\int_{0}^{1} ${p * q}x^{${n + 1}}\\,\\mathrm{d}x = \\left[${cf(ans)}x^{${n + 2}}\\right]_{0}^{1} = ${ans.tex()}`, r: `Une primitive de $x^{${n + 1}}$ est $\\dfrac{x^{${n + 2}}}{${n + 2}}$.` }] };
         }
         if (mode === "signe") {
           const a = h.int(-3, 1), b = a + h.int(1, 4), inv = h.int(0, 2) === 0 ? false : true;
