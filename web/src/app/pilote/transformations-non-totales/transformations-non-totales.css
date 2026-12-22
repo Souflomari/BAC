@@ -44,6 +44,9 @@
 .pilote[data-pilote="transformations-non-totales"] [data-pilote-scene] .tn-g { font-size: 30px; font-weight: 700; }
 .pilote[data-pilote="transformations-non-totales"] [data-pilote-scene] .t-sous { font-size: 22px; }
 .pilote[data-pilote="transformations-non-totales"] [data-pilote-scene] .t-tick { font-size: 22px; }
+@media (max-width: 639px) {
+  .pilote[data-pilote="transformations-non-totales"] [data-pilote-scene] :is(.t-tick, .t-sous, .tn-s) { font-size: 28.4px; }
+}
 
 /* les molécules de la loupe : AH plein et son proton, A⁻ ouvert, le jeton H₃O⁺, le proton en vol, les points du compte */
 .pilote[data-pilote="transformations-non-totales"] [data-pilote-scene] .tn-ah { fill: var(--st-fb); stroke: var(--st-ink); stroke-width: 2.5px; }

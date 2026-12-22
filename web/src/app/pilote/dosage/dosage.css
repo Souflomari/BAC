@@ -30,6 +30,9 @@
 .pilote[data-pilote="dosage"] [data-pilote-scene] .ds-g { font-size: 30px; font-weight: 700; }
 .pilote[data-pilote="dosage"] [data-pilote-scene] .t-sous { font-size: 22px; }
 .pilote[data-pilote="dosage"] [data-pilote-scene] .t-tick { font-size: 22px; }
+@media (max-width: 639px) {
+  .pilote[data-pilote="dosage"] [data-pilote-scene] :is(.t-tick, .t-sous, .ds-s) { font-size: 28.4px; }
+}
 
 /* jetons et remplissages (aucune couleur nouvelle : jetons --st-* uniquement) */
 .pilote[data-pilote="dosage"] [data-pilote-scene] .ds-liq { fill: var(--st-fb); fill-opacity: .55; }

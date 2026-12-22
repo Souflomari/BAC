@@ -281,9 +281,9 @@ export const COLS = { generique: ["AH", "H_{2}O", "A^{−}", "H_{3}O^{+}"], etha
 /* ---------- la copie du sujet 2022 (scène `bac`), ligne à ligne ---------- */
 export const COPIE = [
   "*τ* = *x*_{f} / *x*_{max}",
-  "*x*_{max} = *C*_{a} *V*      *x*_{f} = [H_{3}O^{+}]_{f} *V* = 10^{−pH} *V*",
+  "*x*_{max} = *C*_{a} *V* ; *x*_{f} = [H_{3}O^{+}]_{f} *V* = 10^{−pH} *V*",
   "*τ* = 10^{−pH} *V* / (*C*_{a} *V*) = 10^{−pH} / *C*_{a}",
-  `*τ* = 10^{−${fr(S22.pH, 1)}} / (${sciF(S22.Ca, 0)}) ≈ ${sciF(S22.tau, 1)}   soit ${fr(S22.tau * 100, 1)} %`,
+  `*τ* = 10^{−${fr(S22.pH, 1)}} / (${sciF(S22.Ca, 0)}) ≈ ${sciF(S22.tau, 1)}, soit ${fr(S22.tau * 100, 1)} %`,
   "*τ* < 1 : la transformation est limitée (non totale)",
 ];
 export const COPIE_EQ = "C_{2}H_{5}COOH_{(aq)} + H_{2}O_{(l)} ⇄ C_{2}H_{5}COO^{−}_{(aq)} + H_{3}O^{+}_{(aq)}";

@@ -124,7 +124,7 @@ export function scenesA(ctx, O) {
         const gg = E("g", {}, this.gMo);
         E("line", { x1: m.x1, y1: m.y1, x2: m.x2, y2: m.y2, class: "k-a", "stroke-width": 2 }, gg);
         lab(gg, m.tx, m.ty, m.t, "ds-s s-ink", m.a, 22);
-        if (m.t2) lab(gg, m.tx, m.ty + 28, m.t2, "ds-s s-c", m.a, 22);
+        if (m.t2) lab(gg, m.tx, m.ty + 32, m.t2, "ds-s s-c", m.a, 22);
         return gg;
       });
 

@@ -80,7 +80,7 @@ function tirageDosage(h, { acide = null, eviterEgal = true } = {}) {
 
 /** Petite figure SVG d'une courbe de dosage (jetons CSS uniquement) */
 function svgCourbe({ vmax, fn, dfn, ve, phe, mode = "tg" }) {
-  const X0 = 56, X1 = 440, Y0 = 230, Y1 = 22;
+  const X0 = 44, X1 = 440, Y0 = 230, Y1 = 30;
   const X = (v) => X0 + (v / vmax) * (X1 - X0);
   const Y = (y) => Y0 - (y / 14) * (Y0 - Y1);
   let d = "";
@@ -121,19 +121,19 @@ function svgCourbe({ vmax, fn, dfn, ve, phe, mode = "tg" }) {
   let ticks = "";
   for (let v = 0; v <= vmax; v += 5) {
     ticks += `<line x1="${X(v).toFixed(1)}" y1="${Y0}" x2="${X(v).toFixed(1)}" y2="${Y0 + 5}" stroke="var(--color-text-secondary)"/>`;
-    ticks += `<text x="${X(v).toFixed(1)}" y="${Y0 + 18}" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)">${v}</text>`;
+    ticks += `<text x="${X(v).toFixed(1)}" y="${Y0 + 22}" text-anchor="middle" font-size="16" fill="var(--color-text-secondary)">${v}</text>`;
   }
   for (let y = 2; y <= 14; y += 2) {
     ticks += `<line x1="${X0 - 5}" y1="${Y(y).toFixed(1)}" x2="${X0}" y2="${Y(y).toFixed(1)}" stroke="var(--color-text-secondary)"/>`;
-    ticks += `<text x="${X0 - 9}" y="${(Y(y) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--color-text-secondary)">${y}</text>`;
+    ticks += `<text x="${X0 - 9}" y="${(Y(y) + 5.5).toFixed(1)}" text-anchor="end" font-size="16" fill="var(--color-text-secondary)">${y}</text>`;
   }
-  return `<svg viewBox="0 0 470 264" width="100%" role="img" aria-label="Courbe de dosage pH en fonction du volume versé" style="max-width:470px;display:block;margin:8px 0">
+  return `<svg viewBox="0 0 470 284" width="100%" role="img" aria-label="Courbe de dosage pH en fonction du volume versé" style="max-width:470px;display:block;margin:8px 0">
     ${grid}
     <line x1="${X0}" y1="${Y0}" x2="${X1 + 10}" y2="${Y0}" stroke="var(--color-text-secondary)" stroke-width="1.5"/>
     <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 10}" stroke="var(--color-text-secondary)" stroke-width="1.5"/>
     ${ticks}
-    <text x="${X1 + 8}" y="${Y0 + 30}" text-anchor="end" font-size="12" fill="var(--color-text-primary)"><tspan font-style="italic">V</tspan><tspan dy="3" font-size="9">B</tspan><tspan dy="-3"> (mL)</tspan></text>
-    <text x="${X0 + 8}" y="${Y1 - 2}" text-anchor="start" font-size="12" fill="var(--color-text-primary)">pH</text>
+    <text x="${X1 + 8}" y="${Y0 + 45}" text-anchor="end" font-size="16" fill="var(--color-text-primary)"><tspan font-style="italic">V</tspan><tspan dy="4" font-size="13">B</tspan><tspan dy="-4"> (mL)</tspan></text>
+    <text x="${X0 + 8}" y="${Y1 - 10}" text-anchor="start" font-size="16" fill="var(--color-text-primary)">pH</text>
     <path d="${d}" fill="none" stroke="var(--color-text-primary)" stroke-width="2.2"/>
     ${extra}
   </svg>`;
@@ -610,7 +610,7 @@ export const EXERCICES = [
     titre: "Dilution, prélèvement, masse et vérification d’étiquette",
     niveau: 2,
     capacites: CAPD(12),
-    erreurs: ["facteur de dilution oublié ou inversé", "prise d’essai confondue avec le volume total", "égalité stricte exigée", "formule de la concentration massique inversée", "valeurs jugées égales sans écart relatif"],
+    erreurs: ["facteur de dilution oublié ou inversé", "prise d’essai confondue avec le volume total", "égalité stricte exigée", "formule de la concentration massique inversée", "écart absolu lu comme un pourcentage"],
     gen(h) {
       const cas = h.int(0, 2);
       const tol = { rel: 0.05 };
@@ -676,9 +676,9 @@ export const EXERCICES = [
           {
             type: "qcm", q: `Compare $C_0\\,M$ à l’étiquette ($${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$). Que conclure ?`,
             options: h.melange([
-              { t: `L’étiquette est vérifiée : écart relatif $\\approx ${frTex(S25.ecartRel, 2)}\\ \\%$, faible`, ok: true },
-              { t: `L’étiquette est vérifiée : $${frTex(S25.Cm, 0)} = ${frTex(S25.etiq, 0)}$`, fb: `Les deux valeurs ne sont pas égales : on conclut d’après l’écart relatif, ici $${frTex(S25.ecartRel, 2)}\\ \\%$.`, erreur: "valeurs jugées égales sans écart relatif" },
-              { t: `L’étiquette n’est pas vérifiée : $${frTex(S25.Cm, 0)} \\neq ${frTex(S25.etiq, 0)}$`, fb: `En chimie expérimentale, un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ confirme l’indication.`, erreur: "égalité stricte exigée" },
+              { t: `L’étiquette est vérifiée : l’écart relatif vaut $${frTex(S25.ecartRel, 2)}\\ \\%$`, ok: true },
+              { t: `L’étiquette est vérifiée : l’écart relatif vaut $${frTex(S25.ecartAbs, 0)}\\ \\%$`, fb: `Tu as lu l’écart absolu, environ $${frTex(S25.ecartAbs, 0)}\\ \\text{g·L}^{-1}$, comme un pourcentage. L’écart relatif le divise par la valeur annoncée : $${frTex(S25.ecartRel, 2)}\\ \\%$.`, erreur: "écart absolu lu comme un pourcentage" },
+              { t: `L’étiquette n’est pas vérifiée : il manque $${frTex(S25.ecartAbs, 0)}\\ \\text{g·L}^{-1}$`, fb: `En chimie expérimentale, un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ confirme l’indication.`, erreur: "égalité stricte exigée" },
             ]),
           },
         ],

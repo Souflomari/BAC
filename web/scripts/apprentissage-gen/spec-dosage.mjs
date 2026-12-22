@@ -63,7 +63,7 @@ export default {
     "dos-demi": { "pH à l’équivalence divisé par 2": "dos.demi-ph-moitie", "égalité des formes placée à pH = 7": "dos.demi-ph-moitie", "demi-équivalence confondue avec l’équivalence": "dos.demi-equivalence-e", "mauvaise lecture du tableau": "i" },
     "dos-rapport": { "formes acide et basique échangées": "dos.rapport-formes", "« − 1 » oublié dans le rapport": "dos.rapport-formes", "50 % donné hors de la demi-équivalence": "dos.demi-equivalence-e" },
     "dos-indicateur": { "indicateur hors zone de virage": "dos.indicateur-zone", "pH à l’équivalence supposé égal à 7": "dos.ph-equival-7", "pH basique recopié pour le dosage d’une base": "dos.base-copiee-acide" },
-    "dos-chaine": { "facteur de dilution oublié ou inversé": "dos.dilution-chaine", "prise d’essai confondue avec le volume total": "dos.prise-essai", "égalité stricte exigée": "dos.etiquette-stricte", "formule de la concentration massique inversée": "i", "valeurs jugées égales sans écart relatif": "i" },
+    "dos-chaine": { "facteur de dilution oublié ou inversé": "dos.dilution-chaine", "prise d’essai confondue avec le volume total": "dos.prise-essai", "égalité stricte exigée": "dos.etiquette-stricte", "formule de la concentration massique inversée": "i", "écart absolu lu comme un pourcentage": "i" },
     "dos-ceq": { "volume total oublié": "dos.volume-total", "divisé par le seul volume équivalent": "dos.volume-total" },
     "dos-bac": { "rapport inversé": "dos.rapport-inverse", "concentrations supposées égales": "dos.equivalence-egalite", "indicateur hors zone de virage": "dos.indicateur-zone", "pH à l’équivalence supposé égal à 7": "dos.ph-equival-7", "prise d’essai confondue avec le volume total": "dos.prise-essai", "volume total oublié": "dos.volume-total" },
   },

@@ -1112,7 +1112,7 @@ export function monterPilote(root) {
       },
       quotient: {
         t: "quotient de réaction",
-        d: "Grandeur sans unité, notée <i>Q</i><sub>r</sub>, associée à l’équation d’une réaction dans un état donné du système : produit des concentrations des produits, chacune élevée à la puissance de son coefficient stœchiométrique, sur celui des réactifs (en mol·L<sup>−1</sup>) ; ni le solvant ni les solides n’y figurent. À l’équilibre, on l’écrit <i>Q</i><sub>r,éq</sub>.",
+        d: "Grandeur sans unité, notée <i>Q</i><sub>r</sub>, associée à l’équation d’une réaction dans un état donné du système : produit des concentrations des produits, chacune élevée à la puissance de son coefficient stœchiométrique, sur celui des réactifs (en mol·L<sup>−1</sup>). À l’équilibre, on l’écrit <i>Q</i><sub>r,éq</sub>.",
       },
       constante: {
         t: "constante d’équilibre",

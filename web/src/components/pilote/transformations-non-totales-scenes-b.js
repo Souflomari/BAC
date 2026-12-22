@@ -144,9 +144,10 @@ export function zoomBuild(ctx, O, g) {
   const dessin = E("g", { "clip-path": "url(#tnclip)" }, gr);
   const polyN = E("polyline", { class: "k-dim nofill", "stroke-width": 1.5 }, dessin);
   const lissePath = E("polyline", { class: "k-ink nofill", "stroke-width": 4, "stroke-linejoin": "round" }, dessin);
-  const palierL = E("line", { x1: GX0, x2: GX1, class: "k-ink", "stroke-width": 2.5, "stroke-dasharray": "9 7" }, gr);
-  const palierT = lab(gr, GX1 + 6, 0, "", "tn-l s-ink", "end", 26);
-  const palierK = E("line", { x1: GX1 - 20, x2: GX1 - 20, class: "k-dim", "stroke-width": 2 }, gr);
+  const palierL = E("line", { x1: GX0, x2: GX1 + 22, class: "k-ink", "stroke-width": 2.5, "stroke-dasharray": "9 7" }, gr);
+  const palierT = lab(gr, GX1 + 24, 0, "", "tn-l s-ink", "end", 26);
+  // le trait de rappel est à droite du dernier point : il n’en coupe aucun
+  const palierK = E("line", { x1: GX1 + 15, x2: GX1 + 15, class: "k-dim", "stroke-width": 2 }, gr);
   const pts = Array.from({ length: TICS + 1 }, () => E("circle", { r: 6.5, class: "tn-pt" }, dessin));
   const lec = lab(gr, GX0 - 10, 130, "", "tn-l s-ink", "start", 26);
   /* le pH-mètre couplé à la courbe lisse (jamais aux points) */
@@ -187,7 +188,7 @@ export function zoomBuild(ctx, O, g) {
   lab(dv, BX0 + 5 * U + 12, BY0 + U + 8, "après", "tn-s s-ink", "start", 22);
   /* ----- la note de bas de scène, toujours visible ----- */
   // deux lignes de moins de 80 signes, au-dessus du bord bas visible sur un téléphone : une ligne plus longue sort du cadre à droite
-  const note = ["Un modèle : 100 molécules d’acide, l’eau n’est pas dessinée.", "En vrai, des milliards de milliards bougent ; un tic n’est pas une durée."].map((t, j) => lab(root, 60, 652 + 24 * j, t, "tn-s s-c", "start", 22));
+  const note = ["Un modèle : 100 molécules d’acide, l’eau n’est pas dessinée.", "En vrai, des milliards de milliards bougent ; un tic n’est pas une durée."].map((t, j) => lab(root, 60, 656 + 29 * j, t, "tn-s s-c", "start", 22));
 
   const CFG = {
     ethan: { dir: 1, l1a: "CH_{3}COOH", l1b: "CH_{3}COO^{−}", l2a: "H_{2}O", l2b: "H_{3}O^{+}", o1a: 0, o1b: 1, o2a: 0, o2b: 0 },
@@ -248,8 +249,8 @@ export function zoomBuild(ctx, O, g) {
         palierK.setAttribute("y1", (Y(pal + 3.6) - 2).toFixed(1)); palierK.setAttribute("y2", (Y(pal) - 8).toFixed(1)); show(palierK, pa);
         show(phg, clamp(p.lisse * 2 - 1, 0, 1) * p.phm); setFx(phT, fr(phLisse(tic, p.vol > 5 ? 10 : 1), p.vol > 5 ? 2 : 1));
         setFx(lec, p.lecn > 0.5 ? `tic ${k} · ${ions ? `${nAH} AH` : `${n} A^{−}`} sur ${NM}` : `tic ${k}`);
-        // l'étiquette « état d'équilibre » : un trait au-dessus du palier, de 10 à 30
-        const xa = X(Math.max(w0, 10), w0) + 6, xb = X(Math.min(w0 + NX, Math.max(tic, 10)), w0) - 6;
+        // l'étiquette « état d'équilibre » : un trait au-dessus du palier, de 10 à 30, qui s'arrête avant « 4 % »
+        const xa = X(Math.max(w0, 10), w0) + 6, xb = Math.min(GX1 - 28, X(Math.min(w0 + NX, Math.max(tic, 10)), w0) - 6);
         etL.setAttribute("x1", xa); etL.setAttribute("x2", xb); show(etg, p.etiq);
         etT.setAttribute("x", ((xa + xb) / 2).toFixed(1));
       } else show(gr, 0);

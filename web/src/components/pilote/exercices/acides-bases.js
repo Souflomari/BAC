@@ -607,11 +607,11 @@ export const EXERCICES = [
               type: "qcm", sujet: "réaction limitée quand K n’est pas très grand",
               q: "Pour des quantités initiales égales des deux réactifs, que dire de cette transformation ?",
               options: h.melange([
-                { t: "limitée : à l’équilibre, la transformation s’arrête avant l’épuisement des réactifs", ok: true },
+                { t: "limitée : à l’équilibre, réactifs et produits coexistent", ok: true },
                 { t: "totale : un acide et une base réagissent jusqu’à épuisement", fb: `Toute réaction acide-base supposée totale : seule une grande constante $K$ ($K > 10^{${KGRAND_EXP}}$) donne $\\tau \\approx 1$.`, erreur: "toute réaction acide-base dite totale" },
                 petitK
-                  ? { t: "nulle : comme $K < 1$, aucune molécule ne réagit", fb: "$K < 1$ lu comme absence de réaction : même avec $K < 1$, une fraction $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ réagit.", erreur: "K < 1 lu comme réaction nulle" }
-                  : { t: "partagée exactement en deux : la double flèche impose un partage égal des réactifs", fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ dépend de la valeur de $K$.`, erreur: "⇄ donc τ = 0,50" },
+                  ? { t: "nulle : avec $K < 1$, aucune molécule d’acide ne réagit", fb: "$K < 1$ lu comme absence de réaction : même avec $K < 1$, une fraction $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ réagit.", erreur: "K < 1 lu comme réaction nulle" }
+                  : { t: "partagée en deux : la double flèche impose un partage égal", fb: `Double flèche lue comme $\\tau = ${TAU_DEMI}$ : $\\tau = \\sqrt{K}/(1+\\sqrt{K})$ dépend de la valeur de $K$.`, erreur: "⇄ donc τ = 0,50" },
               ]),
             },
         ],
@@ -782,9 +782,9 @@ export const EXERCICES = [
           {
             type: "nombre", sujet: "lire le pK_A au croisement à 50 %",
             q: `Sachant que les deux courbes se croisent à $${PCT(DEMI_PCT)}$ sur le diagramme, que vaut le $\\mathrm{p}K_A$ du couple ?`,
-            reponse: T.a.pka, tol: { abs: 0.2 },
+            reponse: T.a.pka, tol: { abs: 0.4 },
             indice: `Les deux courbes se coupent à $${PCT(DEMI_PCT)}$, là où $[\\mathrm{A^-}] = [\\mathrm{AH}]$, soit $\\mathrm{pH} = \\mathrm{p}K_A$.`,
-            pieges: pieges(T.a.pka, { abs: 0.2 }, [
+            pieges: pieges(T.a.pka, { abs: 0.4 }, [
               { v: PH_NEUTRE, fb: "Croisement placé à $\\mathrm{pH} = 7$ : les courbes de distribution se coupent en $\\mathrm{pH} = \\mathrm{p}K_A$.", erreur: "croisement placé à pH 7" },
               { v: T.a.pka + 2, fb: `Abscisse lue là où la courbe approche $${PCT(CENT_PCT)}$ : le $\\mathrm{p}K_A$ se lit au croisement à $${PCT(DEMI_PCT)}$.`, erreur: "bascule supposée totale à 100 %" },
             ]),

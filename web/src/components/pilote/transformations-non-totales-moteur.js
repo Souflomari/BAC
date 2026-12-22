@@ -48,7 +48,7 @@ const nMol=fr(NM,0), nMoitie=fr(NM/2,0), tPlus=fr(TIC_PAL-TIC_5,0), tPal=fr(TIC_
 
 /* ---------- les pièges des copies qui se jouent sur la scène « quiz » ---------- */
 const QUIZ=[
-  {titre:'Piège de copie',tag:'sujet 2022, question 1.2',big:`*τ* = *C* / [H_{3}O^{+}] = ${sciF(S22.Ca,0)} / ${sciF(Number(S22.h.toPrecision(2)),1)} ≈ ${tauInv22}`,sub:'la copie',r1:'le rapport est inversé : *τ* ≤ 1 l’aurait signalé',r2:`*τ* = [H_{3}O^{+}]_{f} / *C* ≈ ${sciF(S22.tau,1)}`},
+  {titre:'Piège de copie',tag:'sujet 2022, question 1.2',big:`*τ* = *C* / [H_{3}O^{+}] = ${sciF(S22.Ca,0)} / (${sciF(Number(S22.h.toPrecision(2)),1)}) ≈ ${tauInv22}`,sub:'la copie',r1:'le rapport est inversé : *τ* ≤ 1 l’aurait signalé',r2:`*τ* = [H_{3}O^{+}]_{f} / *C* ≈ ${sciF(S22.tau,1)}`},
   {titre:'Piège de copie',tag:'Brønsted',big:'CH_{3}COO^{−} ou H_{3}O^{+} ?',sub:'laquelle est une base, au sens de Brønsted',r1:'CH_{3}COO^{−} : elle peut capter un proton',r2:'H_{3}O^{+} est un acide : il peut en céder un'},
   {titre:'Piège de copie',tag:`sujet 2021 : « montrer que τ ≈ ${tauS21p} % »`,big:`*τ* = ${tauS21}`,sub:'le résultat du calcul',r1:`${tauS21} × 100 = ${tauS21p} %`,r2:'la même valeur : *τ* est un rapport, sans unité'},
 ];
@@ -428,7 +428,7 @@ const STEPS=[
 
 /* ===== 9. bilan ===== */
 {cle:'q1',beat:9,scene:'quiz',set:{qi:0,rv:0},sujet:'τ inversé dans une copie',
-  text:[`Une copie écrit : τ = C / [H₃O⁺] = ${sciH(S22.Ca,0)} / ${hS22s} ≈ ${tauInv22}.`,{t:'Que penses-tu de cette copie ?',fort:true}],
+  text:[`Une copie écrit : τ = C / [H₃O⁺] = ${sciH(S22.Ca,0)} / (${hS22s}) ≈ ${tauInv22}.`,{t:'Que penses-tu de cette copie ?',fort:true}],
   verifie:{...VF([
     ['le rapport est inversé',true,`Oui : τ ≤ 1 aurait dû alerter. τ = [H₃O⁺]_f / C ≈ ${tauS22}.`],
     ['le volume V est oublié',false,'Tu as cru que V manque. V se simplifie : τ = [H₃O⁺]_f / C.','V figure-t-il encore dans τ = [H₃O⁺]_f / C ?'],

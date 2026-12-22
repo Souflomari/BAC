@@ -330,11 +330,12 @@ export const S25 = (() => {
   const Cm = C0 * M;                   // 499,2 g·L⁻¹
   const fauxDivM = C0 / M;             // ≈ 0,046
   const ecartRel = (Math.abs(Cm - etiq) / etiq) * 100; // 0,16 %
+  const ecartAbs = Math.abs(Cm - etiq);                // environ 1 g/L : lu comme un pourcentage, c’est l’erreur visée
   const xmax = CA * VA * 1e-3;         // 9,6 × 10⁻⁴ mol
   const Ceq = xmax / ((VA + VBE) * 1e-3); // ≈ 3,24 × 10⁻²
   const fauxVA = CA;                   // 4,8 × 10⁻²
   const fauxVBE = xmax / (VBE * 1e-3); // 0,10
-  return { etiq, M, pKA, dil, VA, CB, VBE, CA, C0, fauxDilDiv, Cm, fauxDivM, ecartRel, xmax, Ceq, fauxVA, fauxVBE, baremeQ13: 0.25, baremeQ14: 0.75, baremeQ16: 0.75 };
+  return { etiq, M, pKA, dil, VA, CB, VBE, CA, C0, fauxDilDiv, Cm, fauxDivM, ecartRel, ecartAbs, xmax, Ceq, fauxVA, fauxVBE, baremeQ13: 0.25, baremeQ14: 0.75, baremeQ16: 0.75 };
 })();
 
 /* ---------- les outils de scène de la leçon ---------- */

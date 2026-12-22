@@ -78,7 +78,7 @@ return monterLecon(root, (ctx) => {
   const s24m = fr(S24.mRest, 2), s24FxP = fr(S24.fauxPrise, 3), s24Ann = fr(S24.mAnnonce, 2);
   const s24B = S24.bareme.map((b) => fr(b, b % 0.5 === 0 ? 1 : 2));
   const s25Dil = fr(S25.dil, 0), s25Ca = sciH(S25.CA, 1), s25C0 = fr(S25.C0, 2);
-  const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 0), s25DivM = dec3(S25.fauxDivM), s25MsurC = dec3(S25.M / S25.C0), s25CmD = dec3(S25.Cm), s25Ecart = fr(S25.ecartRel, 2);
+  const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 0), s25DivM = dec3(S25.fauxDivM), s25MsurC = dec3(S25.M / S25.C0), s25CmD = dec3(S25.Cm), s25Ecart = fr(S25.ecartRel, 2), s25EcAbs = fr(S25.ecartAbs, 0);
   const s25Va = fr(S25.VA, 1), s25Ve = fr(S25.VBE, 1), s25Xm = sciH(S25.xmax, 1), s25Ceq = sciH(S25.Ceq, 1);
   const s25FxVa = sciH(S25.fauxVA, 1), s25FxVb = sciH(S25.fauxVBE, 1);
   const s25B13 = fr(S25.baremeQ13, 2), s25B14 = fr(S25.baremeQ14, 2), s25B16 = fr(S25.baremeQ16, 2);
@@ -544,9 +544,9 @@ return monterLecon(root, (ctx) => {
       text: [`Suite de la question 1-4 : on trouve C_0·M ≈ ${s25Cm} g·L⁻¹, et l’étiquette annonce ${s25Etiq} g·L⁻¹.`, "Que conclure sur l’étiquette ?"],
       verifie: {
         ...VF([
-          [`l’étiquette est vérifiée : l’écart relatif n’est que de ${s25Ecart} %`, true, `Oui : ${s25Cm} g·L⁻¹ et ${s25Etiq} g·L⁻¹ diffèrent de ${s25Ecart} %, ce qui est très petit pour une mesure expérimentale.`],
-          [`l’étiquette est vérifiée : ${s25Cm} g·L⁻¹ est égal à ${s25Etiq} g·L⁻¹`, false, `Les deux valeurs ne sont pas égales (${s25Cm} ≠ ${s25Etiq}) : on conclut d’après l’écart relatif, ici ${s25Ecart} %, et non d’après une égalité.`, "Deux valeurs mesurées sont-elles jamais exactement égales ?"],
-          [`l’étiquette n’est pas vérifiée : ${s25Cm} g·L⁻¹ est différent de ${s25Etiq} g·L⁻¹`, false, `Tu as exigé une égalité stricte. En mesure expérimentale, un écart relatif de ${s25Ecart} % confirme l’indication.`, `Un écart de ${s25Ecart} % est-il grand ou petit devant l’incertitude d’une mesure ?`],
+          [`l’étiquette est vérifiée : l’écart relatif vaut ${s25Ecart} %`, true, `Oui : ${s25Cm} g·L⁻¹ et ${s25Etiq} g·L⁻¹ diffèrent de ${s25Ecart} %, ce qui est très petit pour une mesure expérimentale.`],
+          [`l’étiquette est vérifiée : l’écart relatif vaut ${s25EcAbs} %`, false, `Tu as lu l’écart absolu, environ ${s25EcAbs} g·L⁻¹, comme un pourcentage. L’écart relatif le divise par la valeur annoncée, ${s25Etiq} g·L⁻¹ : il vaut ${s25Ecart} %.`, "Par quoi divise-t-on l’écart entre les deux valeurs pour obtenir un écart relatif ?"],
+          [`l’étiquette n’est pas vérifiée : il manque ${s25EcAbs} g·L⁻¹`, false, `Tu as exigé une égalité stricte. En mesure expérimentale, un écart relatif de ${s25Ecart} % confirme l’indication.`, `Un écart de ${s25Ecart} % est-il grand ou petit devant l’incertitude d’une mesure ?`],
         ]),
       } },
     { cle: "ceq", beat: 7, scene: "table", set: TB({ mode: "ceq", cases: 12, rv: 0, fx: 10 }), sujet: "concentration d’un produit à l’équivalence",
@@ -762,7 +762,7 @@ return monterLecon(root, (ctx) => {
     const P = STEPS.filter((s) => s.pari && !estV(s)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "sommet du pic de la dérivée"], ["q2", "indicateur pour une base faible"], ["q3", "pK_A à la demi-équivalence"]];
     const res = Q.map(([k]) => ctx.juste(k));
-    const ligne = `« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${pv.length} faits.`;
+    const ligne = `Questions « Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length || V.length}</b>. Tes paris : ${pv.length} faits.`;
     const rows = res.map((ok, i) => `<li class="${ok === true ? "ok" : ok === false ? "ko" : ""}">${ok === true ? "✓" : ok === false ? "✗" : "·"} ${ix(Q[i][1])}</li>`).join("");
     const bets = [];
     const a = bet("goutte"); if (a != null) bets.push(a ? "tu avais prévu le virage d’un coup" : "tu attendais un virage progressif");

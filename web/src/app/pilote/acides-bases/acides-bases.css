@@ -36,6 +36,9 @@
 .pilote[data-pilote="acides-bases"] .ab-copie i { font-family: var(--font-reading-serif), Georgia, serif; padding-right: .08em; }
 .dark .pilote[data-pilote="acides-bases"] .ab-copie { background: var(--color-surface-container-high); }
 
+/* une variable en italique ne touche pas le mot qui la suit (τ de, K est) */
+.pilote[data-pilote="acides-bases"] :is(.say, .fb, .apres, .opt) i { padding-right: .14em; }
+
 /* Tailles des textes SVG (lisibles à 390 px) */
 .pilote[data-pilote="acides-bases"] [data-pilote-scene] .ab-t { font-size: 28px; font-weight: 700; }
 .pilote[data-pilote="acides-bases"] [data-pilote-scene] .ab-s { font-size: 24px; }

@@ -162,7 +162,7 @@ export function scenesD(ctx, O, QUIZ) {
       E("rect", { x: 50, y: 116, width: 900, height: 154, rx: 6, class: "nofill k-dim", "stroke-width": 2 }, this.g20);
       lab(this.g20, 74, 150, `*C*_{b} = ${pw10(S20.Cb)} mol·L^{−1}   ·   pH = ${fr(S20.pH, 1)}   ·   *K*_{e} = ${pw10(KE)}`, "ab-l s-ink", "start", 23);
       lab(this.g20, 74, 184, COPIE_20_EQ, "ab-l s-ink", "start", 23);
-      lab(this.g20, 74, 219, `2.2  Calculer [HO^{−}]_{éq} (${fr(S20.bareme[0], 2)} pt)   ·   2.3  Calculer *τ* (${fr(S20.bareme[1], 1)} pt)`, "ab-l s-ink", "start", 23);
+      lab(this.g20, 74, 219, `2.2  Calculer [HO^{−}]_{éq} (${fr(S20.bareme[0], 2)} pt)   ·   2.3  Calculer *τ*\u2009 (${fr(S20.bareme[1], 1)} pt)`, "ab-l s-ink", "start", 23);
       this.q20Suite = lab(this.g20, 74, 252, `2.4  *Q*_{r,éq} = ${sciF(S20.qrImp, 2)} (${fr(S20.bareme[2], 1)} pt)  ·  2.5  p*K*_{A}(NH_{4}^{+}/NH_{3}) (${fr(S20.bareme[3], 1)} pt)`, "ab-l s-ink", "start", 22);
       lab(this.g20, 50, 304, "copie", "ab-s s-c", "start", 22);
       const nums20 = ["2.2", "2.3", "2.4", "2.5"];
@@ -244,7 +244,7 @@ export function scenesD(ctx, O, QUIZ) {
       titre(g, "Ce que tu as compris", "");
       const I = [
         ["*Q*_{r} : produits sur réactifs, sans solvant ni solide.", "Les coefficients des espèces dissoutes passent en exposant."],
-        ["À l’équilibre, *Q*_{r,éq} = *K*, indépendant de l’état initial.", "*K* dépend de la température ; *τ* dépend de *K* et de *C*."],
+        ["À l’équilibre, *Q*_{r,éq} = *K*, indépendant de l’état initial.", "*K*\u2009 dépend de la température ; *τ*\u2009 dépend de *K*\u2009 et de *C*."],
         [`Eau : *K*_{e} = [H_{3}O^{+}][HO^{−}] = ${sciF(KE, 1)} à ${TEMP_C} °C.`, `p*K*_{e} = ${PKE} : neutre à pH ${PH_NEUTRE}, acide en dessous, basique au-dessus.`],
         ["Couple AH/A^{−} : pH = p*K*_{A} + log([A^{−}]_{éq} / [AH]_{éq}).", `Nature jugée face à ${PH_NEUTRE} ; espèce prédominante et teinte face au p*K*_{A}.`],
         ["Entre deux couples : *K* = *K*_{A1} / *K*_{A2}  (log *K* = p*K*_{A2} − p*K*_{A1}).", "L’acide qui réagit à gauche place son *K*_{A} au numérateur."],
