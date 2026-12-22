@@ -39,7 +39,7 @@
 @media (max-width: 639px) {
   .pilote[data-pilote="integration-parties"] [data-pilote-scene] :is(.t-tick, .t-sous, .t-lab, .t-lab2) { font-size: 28.4px; }
   /* les bornes et les exposants d'un titre en formule touchaient le sous-titre : le noyau rabattait alors tout le titre à 6 px */
-  .pilote[data-pilote="integration-parties"] [data-pilote-scene] .t-titre { transform: translateY(-14px); }
+  .pilote[data-pilote="integration-parties"] [data-pilote-scene] .t-titre { transform: translateY(-9px); }
   /* les exposants, les indices et les bornes (tspan à taille propre) restent lisibles : « e^x », « ∫₀¹ » ne se réduisent pas à un point */
   .pilote[data-pilote="integration-parties"] [data-pilote-scene] :is(.t-titre, .t-sous, .t-lab, .t-lab2) tspan[font-size] { font-size: 0.7em; }
 }
