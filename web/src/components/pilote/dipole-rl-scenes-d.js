@@ -106,12 +106,13 @@ scene("couple", {
     line(this.uG, X0, UT - 12, X0, UB, "k-dim", 2);
     this.uZero = line(this.uG, X0, 0, X1, 0, "k-dim", 2, { "stroke-dasharray": "3 8" });
     this.uL = [0, 1, 2, 3, 4].map(() => lab(this.uG, X0 - 12, 0, "", "t-sous s-c", "end", 22));
-    this.uLab = lab(this.uG, X0 + 14, UT - 28, "*u*_{L} (V)", "rl-l rl-halo s-c", "start", 26);
+    this.uLab = lab(this.uG, X0 + 14, UT - 28, "*u*_{L} (V)", "rl-l s-c", "start", 26);   // sans halo : celui de l'indice L effaçait la hampe du u
     this.uGh = E("path", { class: "k-dim nofill", "stroke-width": 2.5, "stroke-dasharray": "6 7" }, this.uG);
     this.uLv = E("path", { class: "k-ink nofill", "stroke-width": 4.5, "stroke-linejoin": "round" }, this.uG);
     this.jmp = E("g", {}, this.uG);                                          // le saut de u_L à t = 0
     this.jL = line(this.jmp, 0, 0, 0, 0, "k-ink", 3, { "stroke-dasharray": "5 6" });
     this.jD = E("circle", { r: 6.5, class: "s-bg k-ink", "stroke-width": 2.5 }, this.jmp);
+    this.crT = lab(this.uG, X0 + 44, 0, "", "rl-l rl-halo s-ink", "start", 26);   // la crête de u_L avec R₂ : elle reste lisible après le tracé
     // le repère τ, et la lecture de i à τ : 37 % de I₀ à la rupture
     this.t1G = E("g", {}, Gc);
     this.t1L = line(this.t1G, 0, 0, 0, 0, "k-dim", 2, { "stroke-dasharray": "5 7" });
@@ -236,6 +237,7 @@ scene("couple", {
     // le saut de u_L à t = 0 : de ce qu'elle valait juste avant à ce qu'elle vaut juste après
     const avant = tri ? 0 : dec ? cr * I0c : 0, apres = uF(0);
     setL(this.jL, X(0), Yu(avant), X(0), Yu(apres)); setC(this.jD, X(0), Yu(avant)); show(this.jmp, tri ? 0 : 1);
+    setFx(this.crT, `${fr(apres, 0)} V à *t* = 0⁺`); setY(this.crT, Yu(apres) - 4); show(this.crT, R2 && dec ? 1 : 0);
     // le repère τ, la lecture de i à τ
     const xt = X(tauc);
     setL(this.t1L, xt, IT - 6, xt, UB); setY(this.t1T, UB + 70); this.t1T.setAttribute("x", xt.toFixed(1)); show(this.t1G, p.tau1 * (tri ? 0 : 1));
