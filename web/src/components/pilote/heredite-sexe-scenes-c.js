@@ -13,6 +13,11 @@ export function scenesC(ctx, O, BAC, QUIZ, FIN) {
   const { fx, setFx, titre } = O;
 
   /* ---------- l'énoncé du bac ---------- */
+  // les premiers mots d'une ligne en gras, comme dans le sujet : « Croisement 1 : »
+  const gras = (t, n) => {
+    const s = t.querySelector("tspan"), b = s.cloneNode(false), m = s.textContent;
+    b.textContent = m.slice(0, n); b.setAttribute("font-weight", "700"); s.textContent = m.slice(n); t.insertBefore(b, s);
+  };
   scene("bac", {
     p: { ex: 0, z: -1 },
     build(g) {
@@ -21,7 +26,7 @@ export function scenesC(ctx, O, BAC, QUIZ, FIN) {
         const gg = E("g", {}, g); let y = 142; const zones = [];
         B.blocs.forEach((b) => {
           const y0 = y - 32, r = E("rect", { x: 24, y: y0, width: 952, height: b.l.length * B.pas + 8, rx: 8, class: "reg f-a" }, gg);
-          b.l.forEach((t, i) => { fx(gg, 40, y, t, i === 0 && b.gras ? "t-lab2 s-ink" : "t-lab s-ink", "start", B.fs); y += B.pas; });
+          b.l.forEach((t, i) => { const el = fx(gg, 40, y, t, "t-lab s-ink", "start", B.fs); if (i === 0 && b.gras) gras(el, b.gras); y += B.pas; });
           y += 16; zones.push(r);
         });
         return { gg, zones };

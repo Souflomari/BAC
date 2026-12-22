@@ -1,6 +1,6 @@
 # Gène lié au sexe hors de l'Homme, codominance (et rappel du gène létal) : plan v3 (`heredite-sexe`)
 
-> **Statut : plan révisé après deux critiques (22 décembre), pas encore construit.** Les points des critiques sont
+> **Statut : plan révisé après deux critiques (22 décembre), construit le 22 décembre : `/pilote/heredite-sexe`.** Les points des critiques sont
 > traités un par un au §12. Les textes d'écran ci-dessous sont des propositions à polir ; les nombres, les génotypes et
 > les citations sont arrêtés.
 > Étiquettes de source : [V] vérifié sur la source citée ; [S] source secondaire ; [L] légende.

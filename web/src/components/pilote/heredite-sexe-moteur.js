@@ -70,12 +70,12 @@ const MALE_E = { titre: "Un mâle, ses deux gonosomes", l: [{ a: "E", geno: "X^{
 /* les énoncés du bac, mot pour mot (docs/sujets/svt/heredite-liee-au-sexe-codominance.md), coupés en lignes */
 const BAC = [
   { titre: "Hamster syrien : couleur et longueur des poils", sous: "SVT 2026, session normale, exercice 3", fs: 30, pas: 40, blocs: [
-    { gras: 1, l: ["Croisement 1 : entre des mâles à pelage jaune et à poils", "courts (lignée pure), et des femelles à pelage noir et à", "poils longs (lignée pure).", "F₁ : « Toutes les femelles présentent un pelage noir", "tacheté de jaune et des poils courts. »", "« Tous les mâles présentent un pelage noir et des poils", "courts. »"] },
-    { gras: 1, l: ["Croisement 2 : entre des mâles à pelage noir et à poils", "longs (lignée pure), et des femelles à pelage jaune et à", "poils courts (lignée pure).", "F’₁ : « Toutes les femelles présentent un pelage noir", "tacheté de jaune et des poils courts. »", "« Tous les mâles présentent un pelage jaune et des poils", "courts. »"] }] },
+    { gras: 14, l: ["Croisement 1 : entre des mâles à pelage jaune et à poils", "courts (lignée pure), et des femelles à pelage noir et à", "poils longs (lignée pure).", "F₁ : « Toutes les femelles présentent un pelage noir", "tacheté de jaune et des poils courts. »", "« Tous les mâles présentent un pelage noir et des poils", "courts. »"] },
+    { gras: 14, l: ["Croisement 2 : entre des mâles à pelage noir et à poils", "longs (lignée pure), et des femelles à pelage jaune et à", "poils courts (lignée pure).", "F’₁ : « Toutes les femelles présentent un pelage noir", "tacheté de jaune et des poils courts. »", "« Tous les mâles présentent un pelage jaune et des poils", "courts. »"] }] },
   { titre: "Drosophile : la couleur du corps et des yeux", sous: "SM-A 2024, session de rattrapage, exercice 2 (extrait)", fs: 31, pas: 44, blocs: [
     { gras: 0, l: ["P₃ à \"corps gris\" et \"yeux framboise\" ;", "P₄ à \"corps black\" et \"yeux rouges\"."] },
-    { gras: 1, l: ["Croisement 3 : P₃ ♀ x ♂ P₄", "F’₁ : - ♀ corps gris et yeux rouges.", "- ♂ corps gris et yeux framboise."] },
-    { gras: 1, l: ["Remarque : le croisement réciproque donne une", "génération uniforme à \"corps gris\" et \"yeux rouges\""] },
+    { gras: 14, l: ["Croisement 3 : P₃ ♀ x ♂ P₄", "F’₁ : - ♀ corps gris et yeux rouges.", "- ♂ corps gris et yeux framboise."] },
+    { gras: 10, l: ["Remarque : le croisement réciproque donne une", "génération uniforme à \"corps gris\" et \"yeux rouges\""] },
     { gras: 0, l: ["2. b. montrez que : le gène responsable de la couleur du", "corps et le gène responsable de la couleur des yeux sont", "indépendants."] }] },
   { titre: "Drosophile : la couleur des yeux et la forme des ailes", sous: "SM-A 2024, session de rattrapage, exercice 2 (extrait)", fs: 31, pas: 46, blocs: [
     { gras: 0, l: ["4. En vous aidant d’un échiquier de croisement, donnez", "les proportions des phénotypes attendus d’un croisement", "entre une femelle hybride, aux yeux rouges et aux ailes", "normales, et un mâle aux yeux framboise et aux ailes", "vestigiales."] },
@@ -92,7 +92,7 @@ const FIN = [
   ["Réciproques identiques : gène d’un autosome.", "Réciproques différentes : gène lié au sexe."],
   ["La copie s’ouvre sur le mode de transmission.", "Puis génotypes, gamètes, échiquier, résultats."],
   ["Codominance : l’hybride montre les deux allèles.", "Deux hybrides donnent ¼, ½, ¼ : trois phénotypes."],
-  ["Allèles codominants sur l’X : la femelle seule montre les deux.", "Un mâle n’a qu’un X, donc un seul allèle."],
+  ["Sur l’X, seule une femelle montre les deux allèles.", "Un mâle n’a qu’un X, donc un seul allèle."],
 ];
 scenesA(ctx, O);
 scenesB(ctx, O, GRI.f2);

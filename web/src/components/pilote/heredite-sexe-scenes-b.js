@@ -71,7 +71,7 @@ export function scenesB(ctx, O, D) {
     build(g) {
       this.ti = titre(g, "", "");
       this.C = E("g", {}, g); this.M = E("g", {}, g);
-      const rond = (q, nom) => { E("ellipse", { cx: q.x, cy: q.y + 10, rx: 150, ry: 116, class: "cell" }, this.C); fx(this.C, q.x + (q.x < 500 ? -164 : 164), q.y - 84, nom, "t-lab2 s-ink", q.x < 500 ? "start" : "end", 34); };
+      const rond = (q, nom) => { E("ellipse", { cx: q.x, cy: q.y + 10, rx: 150, ry: 116, class: "cell" }, this.C); fx(this.C, q.x + (q.x < 500 ? -164 : 164), q.y - 110, nom, "t-lab2 s-ink", q.x < 500 ? "start" : "end", 34); };
       rond(P.mere, "mère ♀"); rond(P.pere, "père ♂"); rond(P.fille, "fille ♀"); rond(P.fils, "fils ♂");
       // ceux des parents restent ; une copie voyage
       const dep = { m1: [P.mere.x - 48, P.mere.y, "X", "k-a"], m2: [P.mere.x + 48, P.mere.y, "X", "k-a"], pX: [P.pere.x - 48, P.pere.y, "X", "k-ink"], pY: [P.pere.x + 48, P.pere.y, "Y", "k-ink"] };

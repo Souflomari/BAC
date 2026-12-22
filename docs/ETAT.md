@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-42 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 33 du premier
+43 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 33 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -21,9 +21,9 @@ semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien
   - physique-chimie, 17 : ondes-progressives, ondes-periodiques, lumiere, radioactivite, noyaux, dipole-rc, dipole-rl,
     rlc-libre, rlc-force, modulation, lois-de-newton, mouvement-plan, cinetique, transformations-non-totales, acides-bases, dosage,
     evolution-spontanee ;
-  - SVT, 10 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
-    genetique-humaine, genetique-populations, biometrie (SM-A).
-  - À écrire : heredite-sexe, particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
+  - SVT, 11 : respiration-fermentation, muscle, expression-genetique, mitose-adn, genie-genetique, meiose, transmission,
+    heredite-sexe, genetique-humaine, genetique-populations, biometrie (SM-A).
+  - À écrire : particule-chargee (SM). Le second semestre reste en grande partie à l'ancien format.
 - **Le cap** : lancement sur le premier semestre ([ADR 0047](decisions/0047-lancement-decembre-premier-semestre.md),
   [carte](refonte/10-premier-semestre.md)), sans compte d'abord ([ADR 0046](decisions/0046-format-v3-valide-et-lancement-sans-compte-d-abord.md)). Date visée : 1er janvier.
 - **La CI** : `ci.yml` à chaque poussée (leçons en trois lots), `scenes.yml` si une scène change, `hebdo.yml` le lundi.
@@ -35,9 +35,8 @@ dit quand une leçon est finie.
 
 0. **Le site autour des leçons** : l'[évaluation du 22 décembre](audits/2026-12-22-evaluation-du-site.md) donne l'ordre. Bloque
    encore : les sujets d'examen (figures absentes, indices avant la question).
-1. **Écrire `heredite-sexe`** (codominance, gène létal, hérédité liée au sexe hors de l'espèce humaine) : le programme la
-   demande et aucune leçon ne la traite. Entre `transmission` et `genetique-humaine` ; SVT, SM-A et PC. Plan révisé
-   après deux critiques, prêt à écrire : `docs/refonte/specs/codominance-letal-sexe.md` ; sujets : `docs/sujets/svt/heredite-liee-au-sexe-codominance.md`.
+1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
+   (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.
 3. **Compter les ruses par question** : le contrôle de la branche `corrections/ruses` (commit f0eaf4c1) est plus juste,
    mais signale quinze leçons au-dessus de leur plafond ; il entre quand elles sont reprises.

@@ -41,7 +41,7 @@ export function scenesA(ctx, O) {
   scene("echiquier", {
     p: { crx: 1, cr: null, fcnt: 0, grille: 0, G: null, fill: 99, phe: 1, geno: 1, cls: "", leg: 0, gros: 0 },
     build(g) {
-      this.ti = titre(g, "", "");
+      this.ti = titre(g, "", ""); this.ti.S.setAttribute("y", 98);   // au téléphone, le sous-titre grossi touchait le titre
       this.X = E("g", {}, g); this.R = E("g", {}, g); this.Z = E("g", {}, g);
       this._cr = undefined; this._G = undefined;
       // le gros plan : un disque de pelage, poil par poil
@@ -71,12 +71,12 @@ export function scenesA(ctx, O) {
     },
     /* les deux parents d'un croisement simple, ♀ à gauche, ♂ à droite */
     simple(X, cr) {
-      const xs = [350, 770], y = cr.haut ? 214 : 176;
-      if (cr.haut) { cr.haut.forEach((t, i) => fx(X, 500, 128 + i * 38, t, "t-lab s-ink", "middle", 30)); }
+      const xs = [350, 770], y = cr.haut ? 236 : 176;
+      if (cr.haut) { cr.haut.forEach((t, i) => fx(X, 500, 112 + i * 40, t, "t-lab s-ink", "middle", 30)); }
       fx(X, 40, y + 10, cr.gp || "Parents", "t-titre s-ink", "start", 30);
       cr.p.forEach((ph, i) => { icone(X, xs[i], y - 8, 34, cr.ic && cr.ic[i]); fx(X, xs[i], y + 74, ph, "t-lab2 s-ink", "middle", 34); if (cr.pn) fx(X, xs[i], y + 112, cr.pn[i], "t-lab s-dim", "middle", 29); });
       fx(X, 560, y + 10, "×", "t-big2 s-ink", "middle", 46);
-      const yr = cr.haut ? 378 : 366;
+      const yr = cr.haut ? 396 : 366;
       ln(X, "k-dim", 2.5, { x1: 560, x2: 560, y1: y + 60, y2: yr - 18, "marker-end": "url(#arw)" });
       fx(X, 40, yr + (Array.isArray(cr.res) ? 72 : 118), cr.gen, "t-cle s-ink", "start", 38);
       this.resultat(X, cr, 180, 960, yr);
@@ -121,8 +121,8 @@ export function scenesA(ctx, O) {
       const R = this.R; clear(R); this.cells = []; this.bil = [];
       if (!G) return;
       const nc = G.cols.length, nr = G.rows.length, large = G.rows.some((r) => r.t.length > 9);
-      const ix = large ? 250 : 210, iy = 214, iw = 960 - ix, ih = nr > 2 ? 372 : nr === 2 ? 320 : 170, cw = iw / nc, rh = ih / nr;
-      fx(R, ix + iw / 2, 134, G.sexes === false ? "gamètes du taureau (♂)" : "gamètes du mâle ♂", "t-lab s-dim", "middle", 29);
+      const ix = large ? 250 : 210, iy = 236, iw = 960 - ix, ih = nr > 2 ? 372 : nr === 2 ? 320 : 170, cw = iw / nc, rh = ih / nr;
+      fx(R, ix + iw / 2, 150, G.sexes === false ? "gamètes du taureau ♂" : "gamètes du mâle ♂", "t-lab s-dim", "middle", 29);
       fx(R, ix - 16, iy - 14, G.sexes === false ? "vache ♀" : "femelle ♀", "t-lab s-dim", "end", 29);
       G.cols.forEach((c, i) => fx(R, ix + cw * (i + 0.5), iy - 16, `${c.pl} ${c.t}`, "t-lab2 s-ink", "middle", 36));
       G.rows.forEach((r, i) => fx(R, ix - 16, iy + rh * (i + 0.5) + 12, `${r.pl} ${r.t}`, "t-lab2 s-ink", "end", large ? 33 : 36));
