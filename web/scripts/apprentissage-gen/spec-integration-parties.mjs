@@ -47,7 +47,7 @@ export default {
       "dériver cos ou sin et intégrer le polynôme": R("choix-mal-fait"),
       "intégrer ln x : v′ = ln x": R("choix-mal-fait"),
       "le produit entier comme u": R("produit-entier-comme-u"),
-      "ln x seul : pas d’intégration par parties": R("un-seul-terme"),
+      "ln x coupé en x et (ln x)/x": R("choix-mal-fait"),
       "v′ = ln x pour ln x seul": R("v-prime-egale-recherche"),
     },
     "ipp-calcul": {
@@ -83,8 +83,9 @@ export default {
       "longueur de l’intervalle oubliée": R("moyenne-sans-longueur"),
       "bornes de x au lieu des valeurs de f": R("moyenne-bornes-de-x"),
       "m et M intervertis": R("moyenne-intervertis"),
-      "sans primitive, rien à dire": R("sans-primitive-rien"),
       "seule la borne du haut, sans la longueur": R("moyenne-sans-longueur"),
+      "longueur ajoutée au lieu d’être multipliée": R("moyenne-sans-longueur"),
+      "a + b à la place de b − a": R("moyenne-sans-longueur"),
     },
     "positivite-inegalite": {
       "une intégrale est une aire : jugée positive": R("integrale-aire-positive"),

@@ -112,7 +112,7 @@ export const EXERCICES = [
     titre: "Quel choix pour l’intégration par parties ?",
     niveau: 1,
     capacites: CAP_IPP,
-    erreurs: ["dériver l’exponentielle et intégrer le polynôme", "dériver cos ou sin et intégrer le polynôme", "intégrer ln x : v′ = ln x", "le produit entier comme u", "ln x seul : pas d’intégration par parties", "v′ = ln x pour ln x seul"],
+    erreurs: ["dériver l’exponentielle et intégrer le polynôme", "dériver cos ou sin et intégrer le polynôme", "intégrer ln x : v′ = ln x", "le produit entier comme u", "ln x coupé en x et (ln x)/x", "v′ = ln x pour ln x seul"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         const cas = h.pick(["exp", "exp", "exp", "ln", "ln", "trig", "lnseul"]);
@@ -157,7 +157,7 @@ export const EXERCICES = [
           opts = [
             { t: UV("\\ln x", "1"), ok: true },
             { t: UV("1", "\\ln x"), fb: "Tu as mis $\\ln x$ en $v'$ : il faudrait une primitive de $\\ln x$, c’est ce qu’on cherche.", erreur: "v′ = ln x pour ln x seul" },
-            { t: "aucune intégration par parties n’est possible : $\\ln x$ n’est pas un produit", fb: "Tu as lu $\\ln x$ comme un seul terme : $\\ln x = \\ln x \\times 1$, un produit dont un facteur vaut $1$.", erreur: "ln x seul : pas d’intégration par parties" },
+            { t: UV("x", "\\dfrac{\\ln x}{x}"), fb: "Le produit $x \\times \\dfrac{\\ln x}{x}$ redonne bien $\\ln x$, mais $v(x) = \\dfrac{(\\ln x)^{2}}{2}$ : il resterait à intégrer $\\dfrac{(\\ln x)^{2}}{2}$, plus compliqué que $\\ln x$.", erreur: "ln x coupé en x et (ln x)/x" },
           ];
           corr = [{ tex: "\\ln x = \\ln x \\times 1", r: "un produit dont un facteur vaut $1$" }, { tex: "u(x) = \\ln x, \\ u'(x) = \\dfrac{1}{x} ; \\quad v'(x) = 1, \\ v(x) = x", r: "on dérive $\\ln x$, on primitive $1$" }];
         }
@@ -279,7 +279,7 @@ export const EXERCICES = [
     titre: "Deux intégrales de suite",
     niveau: 2,
     capacites: CAP_IPP,
-    erreurs: ["le 2 de u′ perdu", "signe de la formule : un + à la place du −", "h évaluée à la place de sa primitive", "ln 1 lu 1", "crochet seul : l’intégrale qui reste oubliée", "borne du bas oubliée dans le crochet", "F(a) − F(b)"],
+    erreurs: ["le 2 de u′ perdu", "signe de la formule : un + à la place du −", "h évaluée à la place de sa primitive", "ln 1 lu 1", "crochet seul : l’intégrale qui reste oubliée", "borne du bas oubliée dans le crochet", "valeur de G(1) mal évaluée", "valeur de G(e) mal évaluée", "F(a) − F(b)"],
     gen(h) {
       for (let essai = 0; essai < ESSAIS; essai++) {
         if (h.int(0, 2) > 0) {
@@ -471,7 +471,7 @@ export const EXERCICES = [
     titre: "Encadrer une intégrale",
     niveau: 2,
     capacites: CAP_ENC,
-    erreurs: ["longueur de l’intervalle oubliée", "bornes de x au lieu des valeurs de f", "m et M intervertis", "sans primitive, rien à dire", "seule la borne du haut, sans la longueur"],
+    erreurs: ["longueur de l’intervalle oubliée", "bornes de x au lieu des valeurs de f", "m et M intervertis", "seule la borne du haut, sans la longueur", "longueur ajoutée au lieu d’être multipliée", "a + b à la place de b − a"],
     gen(h) {
       // un nombre « coefficient × symbole » : c vaut le coefficient, s le symbole TeX, v la valeur
       const SY = { "": 1, "\\ln 2": Math.LN2, "e^{-4}": Math.exp(-4) };
@@ -499,11 +499,16 @@ export const EXERCICES = [
         const pose = (lo, hi, loV, hiV, fb, erreur) => { if (!vraie(loV, hiV)) leurres.push({ t: texte(lo, hi), fb, erreur }); };
         pose(ecr(m), ecr(M), m.v, M.v, `Tu as oublié la longueur de l’intervalle : $\\int_{${a}}^{${b}} M\\,dx = M(b - a) = M \\times ${L}$, pas $M$.`, seuleHaut ? "seule la borne du haut, sans la longueur" : "longueur de l’intervalle oubliée");
         pose(String(a * L), String(b * L), a * L, b * L, "Tu as pris les bornes de $x$ comme encadrement de $f(x)$ : $m$ et $M$ encadrent $f(x)$, pas $x$.", "bornes de x au lieu des valeurs de f");
-        if (!F.dec) { if (m.v * L < vrai - 1e-9) leurres.push({ t: `$${I} \\le ${ecr(m, L)}$`, fb: "Tu as lu $m = f(b)$ et $M = f(a)$ : $f$ croît, donc $f(a)$ est le plus petit des deux et $f(b)$ le plus grand.", erreur: "m et M intervertis" }); }
-        else pose(ecr(M, L), ecr(m, L), M.v * L, m.v * L, F.dec ? "Tu as lu $m = f(a)$ et $M = f(b)$ : $f$ décroît, donc $f(a)$ est le plus grand des deux et $f(b)$ le plus petit." : "Tu as lu $m = f(b)$ et $M = f(a)$ : $f$ croît, donc $f(a)$ est le plus petit des deux et $f(b)$ le plus grand.", "m et M intervertis");
-        const sel = leurres.filter((l, i, t) => t.findIndex((u) => u.t === l.t) === i && l.t !== bonne.t);
+        if (m.s === "") pose(nb(m.c + L), nb(M.c + L), m.v + L, M.v + L, `Tu as ajouté la longueur de l’intervalle : l’aire d’un rectangle est un produit, $M \\times ${L}$, pas $M + ${L}$.`, "longueur ajoutée au lieu d’être multipliée");
+        if (a !== 0) pose(ecr(m, a + b), ecr(M, a + b), m.v * (a + b), M.v * (a + b), `Tu as multiplié par $a + b = ${a + b}$ : la longueur de l’intervalle est $b - a = ${L}$.`, "a + b à la place de b − a");
+        // m et M échangés : l'encadrement double se lit à l'envers (borne du bas plus grande que celle du haut), il ne sert donc qu'en dernier recours
+        const inverse = [];
+        const fbInv = F.dec ? "Tu as lu $m = f(a)$ et $M = f(b)$ : $f$ décroît, donc $f(a)$ est le plus grand des deux et $f(b)$ le plus petit." : "Tu as lu $m = f(b)$ et $M = f(a)$ : $f$ croît, donc $f(a)$ est le plus petit des deux et $f(b)$ le plus grand.";
+        if (!vraie(M.v * L, m.v * L)) inverse.push({ t: texte(ecr(M, L), ecr(m, L)), fb: fbInv, erreur: "m et M intervertis" });
+        if (seuleHaut) leurres.push(...inverse.splice(0));
+        const sel = [...h.melange(leurres), ...inverse].filter((l, i, t) => t.findIndex((u) => u.t === l.t) === i && l.t !== bonne.t);
         if (sel.length < 2) continue;
-        const opts = [bonne, ...h.melange(sel).slice(0, 2).map((l) => ({ t: l.t, fb: l.fb, erreur: l.erreur })), { t: "on ne peut rien dire sans calculer une primitive de $f$", fb: "Tu as cru qu’il faut une primitive : l’ordre de l’intégrale donne l’encadrement par deux rectangles, sans primitive.", erreur: "sans primitive, rien à dire" }];
+        const opts = [bonne, ...sel.slice(0, 2)];
         const demande = seuleHaut ? `$${I} \\le M(b - a)$` : `$m(b - a) \\le ${I} \\le M(b - a)$`;
         return {
           enonce: `<p>Soit $f(x) = ${F.tex(c)}$ sur $[${a}\\,;${b}]$. On note $a$ et $b$ les bornes de l’intervalle, $m$ et $M$ le minimum et le maximum de $f$ sur cet intervalle.</p>`,

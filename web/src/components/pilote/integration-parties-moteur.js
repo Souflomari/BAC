@@ -21,7 +21,7 @@ import { scenesA } from "./integration-parties-scenes-a";
 import { scenesC } from "./integration-parties-scenes-c";
 
 const { fr, ent, M, outilsScene, TN, fracTxt, frac6, CRANS_B, nomB, lecB } = T;
-const NNB = " ";
+const NNB = "\u00a0";
 const PIF = (x) => { const f = frac6(x); return f.includes("/") ? f.replace("/", "π/") : `${f}π`; };
 
 export function monterPilote(root) {
@@ -157,7 +157,7 @@ export function monterPilote(root) {
         pari: {
           ...VF([
             [`e = 1 × ${e1} − 0 × ${e0}`, true, `Oui : ${x_} ${EX} est une primitive de (${x_} + 1)${EX}, donc l’aire est F(1) − F(0) = 1 × ${e1} − 0 × ${e0} = e.`],
-            [`(1 + 2e)/2 ≈ ${fr(T.XEX.trapTout, 2)} = (1 + 2e)/2 × 1`, false, `Tu as lu la courbe comme sa corde : le trapèze de hauteurs 1 et 2e dépasse la région, car la courbe se creuse sous la corde qui joint ses deux bouts.`, "La courbe se creuse sous la corde qui joint ses deux bouts : le trapèze est-il plus grand ou plus petit que la région ?"],
+            [`e + 1/2 = 1 × (1 + 2e)/2`, false, `Tu as lu la courbe comme sa corde : le trapèze de hauteurs 1 et 2e dépasse la région, car la courbe se creuse sous la corde qui joint ses deux bouts.`, "La courbe se creuse sous la corde qui joint ses deux bouts : le trapèze est-il plus grand ou plus petit que la région ?"],
             [`−e = 0 × ${e0} − 1 × ${e1}`, false, `Tu as retranché dans le mauvais sens : F(b) − F(a), c’est la borne du haut d’abord. Une région au-dessus de l’axe a une aire positive.`, "F(b) − F(a) : quelle borne vient en premier ?"],
           ]),
           reveal: [{ p: { lT: 1 }, d: 600 }],
@@ -499,10 +499,12 @@ export function monterPilote(root) {
         cle: "bac-2", beat: 8, scene: "aire", set: A0("bac22", { tt: 0, reg: 1 }), d: 1, sujet: "écrire la formule avec u′(x) = 2(x + 1) : le 2 suit dans l’intégrale",
         text: ["Bac 2022, session normale (exercice 4, question 1-b). À toi de compléter la copie.", `Ligne 1 écrite : ${u_}(${x_}) = (${x_} + 1)² ; ${v_}′(${x_}) = ${EX}, ${v_}(${x_}) = ${EX}.`, { t: "Quelle est la ligne 2 ?", fort: true }],
         html: () => ENONCE([
+          `b) (0,75) À l’aide d’une intégration par parties calculer ${I("J")} = ${M("\\displaystyle\\int_{-1}^0 (x+1)^2 e^x\\, dx", "∫_{−1}^0 (x + 1)² eˣ dx")}`,
+        ]) + ADMIS([
           `On considère la fonction ${I("h")} définie sur ${M("\\mathbb{R}", "ℝ")} par ${I("h")}(${x_}) = (${x_}+1)${EX}`,
           `1. a) (0,75) Vérifier que ${M("x \\mapsto xe^x", "x ↦ x eˣ")} est une primitive de la fonction ${I("h")} sur ${M("\\mathbb{R}", "ℝ")} ; puis calculer ${I("I")} = ${M("\\displaystyle\\int_{-1}^0 h(x)\\,dx", "∫_{−1}^0 h(x) dx")}`,
-          `b) (0,75) À l’aide d’une intégration par parties calculer ${I("J")} = ${M("\\displaystyle\\int_{-1}^0 (x+1)^2 e^x\\, dx", "∫_{−1}^0 (x + 1)² eˣ dx")}`,
-        ]) + ADMIS(`La question 1-a est supposée traitée : ${x_} ↦ ${x_} ${EX} est une primitive de ${I("h")}, et ${I("I")} = ${M("[xe^x]_{-1}^0=0-(-e^{-1})=\\dfrac{1}{e}", "[x eˣ]_{−1}^0 = 0 − (−e^{−1}) = 1/e")}.`, "1-a"),
+          `La question 1-a est supposée traitée : ${x_} ↦ ${x_} ${EX} est une primitive de ${I("h")}, et ${I("I")} = ${M("[xe^x]_{-1}^0=0-(-e^{-1})=\\dfrac{1}{e}", "[x eˣ]_{−1}^0 = 0 − (−e^{−1}) = 1/e")}.`,
+        ].join("</p><p>"), "le début de l’énoncé et 1-a"),
         pari: {
           ...VF([
             [`${I("J")} = ${CR(`(${x_} + 1)² ${EX}`, "−1", 0)} − ${INT("−1", 0, `2(${x_} + 1)${EX}`)}`, true, `Oui : ${u_}′(${x_}) = 2(${x_} + 1), le 2 suit dans l’intégrale, et on retranche.`],
@@ -541,7 +543,7 @@ export function monterPilote(root) {
       /* ===== 9. Programme SM ===== */
       {
         cle: "sm-double", beat: 9, scene: "aire", set: A0("xln2", { tt: 0, reg: 1 }), d: 1, sujet: "deux intégrations par parties de suite",
-        text: ["Programme SM. Utile pour tous : en PC et SVT, la seconde intégrale est en général donnée par une question précédente.", `Deux fois par parties : ${u_}(${x_}) = (ln ${x_})² et ${v_}′(${x_}) = ${x_}.`],
+        text: ["Programme SM : deux intégrations par parties. En PC et SVT, la seconde est en général donnée."],
         html: () => SAUT,
         deriv: [
           { tex: `\\begin{aligned}u(x)&=(\\ln x)^2,\\ u'(x)=\\dfrac{2\\ln x}{x}\\\\ v'(x)&=x,\\ v(x)=\\dfrac{x^2}{2}\\end{aligned}`, alt: "u(x) = (ln x)², u′(x) = 2(ln x)/x ; v′(x) = x, v(x) = x²/2", r: "Ligne 1 : ce qu’on dérive, ce qu’on primitive." },
@@ -558,19 +560,21 @@ export function monterPilote(root) {
       },
       {
         cle: "sm-inegalite", beat: 9, scene: "aire", set: A0("vide", { tt: 0 }), d: 1, sujet: "prouver une inégalité par la positivité de l’intégrale",
-        text: ["Bac SM 2019, session normale (exercice 4, partie I, question 5).", { t: `Quelle est la ligne qui donne α ≤ √3 ?`, fort: true }],
+        text: ["Bac SM 2019, session normale, exercice 4, I-5.", { t: `Quelle est la ligne qui donne α ≤ √3 ?`, fort: true }],
         html: () => ENONCE([
-          `On considère la fonction ${I("f")} définie sur ${M("\\mathbb{R}", "ℝ")} par : ${I("f")}(${x_}) = 4${x_}${M("\\left(e^{-x}+\\dfrac{1}{2}x-1\\right)", "(e^{−x} + x/2 − 1)")}`,
           `5. a) (0,25) Vérifier que : ${M("(\\forall x \\in ]-\\infty,\\alpha])\\ ;\\ f(x) \\le 0", "(∀ x ∈ ]−∞, α]) ; f(x) ≤ 0")}`,
           `b) (0,75) Montrer que : ${M("\\displaystyle\\int_0^\\alpha f(x)\\,dx = \\dfrac{2}{3}\\alpha\\left(\\alpha^2 - 3\\right)", "∫₀^α f(x) dx = (2/3)α(α² − 3)")}, en déduire que : ${M("\\dfrac{3}{2} < \\alpha \\le \\sqrt{3}", "3/2 < α ≤ √3")}`,
-        ]) + ADMIS(`5-a et l’égalité de 5-b sont supposées traitées ; 2-c a donné 3/2 &lt; α &lt; 2.`, "5-a, 5-b"),
+        ]) + ADMIS([
+          `On considère la fonction ${I("f")} définie sur ${M("\\mathbb{R}", "ℝ")} par : ${I("f")}(${x_}) = 4${x_}${M("\\left(e^{-x}+\\dfrac{1}{2}x-1\\right)", "(e^{−x} + x/2 − 1)")}`,
+          `5-a et l’égalité de 5-b sont supposées traitées ; 2-c a donné 3/2 &lt; α &lt; 2.`,
+        ].join("</p><p>"), "la fonction f, 5-a et 5-b"),
         pari: {
           ...VF([
-            [`${f_} ≤ 0 sur [0, α] et 0 < α, donc ${INA} ${f_}(${x_}) d${x_} ≤ 0 : α² − 3 ≤ 0`, true, `Oui : ${f_} ≤ 0 sur [0, α], bornes dans l’ordre, donc l’intégrale est négative ; elle vaut (2/3)α(α² − 3), et α &gt; 0 donne α² − 3 ≤ 0.`],
-            [`${INA} ${f_}(${x_}) d${x_} est une aire et 0 < α, donc ${INA} ${f_}(${x_}) d${x_} ≥ 0 : α² − 3 ≥ 0`, false, `Tu as lu l’intégrale comme une aire, donc positive : ${f_} est négative sur [0, α], l’intégrale est négative.`, `${f_} ≤ 0 sur [0, α] : quel est le signe de son intégrale ?`],
-            [`${f_}(α) = 0 et 0 < α, donc ${INA} ${f_}(${x_}) d${x_} = 0 : α² − 3 = 0`, false, `${f_}(α) = 0 dit la valeur de ${f_} en un point, pas l’intégrale sur tout [0, α].`, `${f_}(α) = 0 dit la valeur de ${f_} en un point. L’intégrale porte sur tout [0, α].`],
+            [`${f_} ≤ 0 sur [0, α], donc ${INA} ${f_}(${x_}) d${x_} ≤ 0 : α² − 3 ≤ 0`, true, `Oui : ${f_} ≤ 0 sur [0, α], bornes dans l’ordre, donc l’intégrale est négative ; elle vaut (2/3)α(α² − 3), et α &gt; 0 donne α² − 3 ≤ 0.`],
+            [`${INA} ${f_}(${x_}) d${x_} est une aire, donc elle est ≥ 0 : α² − 3 ≥ 0`, false, `Tu as lu l’intégrale comme une aire, donc positive : ${f_} est négative sur [0, α], l’intégrale est négative.`, `${f_} ≤ 0 sur [0, α] : quel est le signe de son intégrale ?`],
+            [`${f_}(α) = 0, donc ${INA} ${f_}(${x_}) d${x_} = 0 : α² − 3 = 0`, false, `${f_}(α) = 0 dit la valeur de ${f_} en un point, pas l’intégrale sur tout [0, α].`, `${f_}(α) = 0 dit la valeur de ${f_} en un point. L’intégrale porte sur tout [0, α].`],
           ]),
-          apres: { html: "Une intégrale d’une fonction négative, bornes dans l’ordre, est négative : c’est la positivité." },
+          apres: { html: "Une intégrale d’une fonction négative, bornes dans l’ordre, est négative : c’est la positivité. Comme α &gt; 0, le signe de (2/3)α(α² − 3) est celui de α² − 3." },
         },
       },
 
@@ -619,15 +623,16 @@ export function monterPilote(root) {
       },
     ];
 
-    // une inégalité ne commence jamais une ligne : espace insécable devant < et >, le signe devant un chiffre
+    // un signe ne se sépare pas de ce qui le suit ; la ligne peut se couper devant =, ≤, ≥, jamais après (une longue chaîne d’égalités tient ainsi à 390 px).
+    // Les insécables s’écrivent en \u00a0 : tapés en clair, ils se perdent à la première recopie
     const insec = (s) => (typeof s === "string"
       ? s.replace(/<i>([A-Za-z])<\/i>(?=[′″‴⁻])/g, '<i class="pr">$1</i>')
-        .replace(/ (&lt;|&gt;|>) /g, " $1 ")
-        .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1 ")
-        .replace(/(\S) (=|≠|≤|≥)(?= )/g, "$1 $2")
-        .replace(/(\S) ([+−]) (?=\S)/g, "$1 $2 ")
-        .replace(/(\d) (cm³|cm²|cm|u\.v\.|u\.a\.)(?![\wÀ-ÿ])/g, "$1 $2")
-        .replace(/\]−/g, "]⁠−")
+        .replace(/ (&lt;|&gt;|>) /g, "\u00a0$1\u00a0")
+        .replace(/(≠|=|≤|≥|∈|∉) (?=\S)/g, "$1\u00a0")
+        .replace(/(\S) ([+−]) (?=\S)/g, "$1\u00a0$2\u00a0")
+        .replace(/(\d) (cm³|cm²|cm|u\.v\.|u\.a\.)(?![\wÀ-ÿ])/g, "$1\u00a0$2")
+        .replace(/(<i[^>]*>[^<]*<\/i>[′″]\((?:<i>[^<]*<\/i>|[^)<]){1,24}\))/g, '<span class="nw">$1</span>')
+        .replace(/\]−/g, "]\u2060−")
       : s);
     const insecT = (v) => (typeof v === "function" ? () => insecT(v()) : Array.isArray(v) ? v.map(insecT) : v && typeof v === "object" && "t" in v ? { ...v, t: insec(v.t) } : insec(v));
     STEPS.forEach((st) => {
