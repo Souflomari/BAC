@@ -44,6 +44,7 @@ import { EXERCICES as mitoseAdn } from "./mitose-adn.js";
 import { EXERCICES as genieGenetique } from "./genie-genetique.js";
 import { EXERCICES as primitives } from "./primitives.js";
 import { EXERCICES as respirationFermentation } from "./respiration-fermentation.js";
+import { EXERCICES as integrationParties } from "./integration-parties.js";
 
 export const CATALOGUE = {
   logarithme,
@@ -85,6 +86,7 @@ export const CATALOGUE = {
   "genie-genetique": genieGenetique,
   primitives,
   "respiration-fermentation": respirationFermentation,
+  "integration-parties": integrationParties,
 };
 
 /** Les séances au-delà de la première, quand une notion en a plusieurs : leur titre. */
