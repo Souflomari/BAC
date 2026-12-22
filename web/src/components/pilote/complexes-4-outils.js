@@ -425,8 +425,8 @@ export const PTS = {
   cc: [P(CC.A, `*A*`, 1, "ul"), P(CC.B, `*B*`, 1, "ur"), P(CC.C, `*C*`, 1, "dr"), P(CC.D, `*D*`, 1, "dr")],
   bar: [P(BA.A, `*A*(${S(BA.A)})`, 1, "ul"), P(BA.B, `*B*(${S(BA.B)})`, 1, "ur"), P(BA.g, `*G*`, 2, "u")],
   b21a: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur")],
-  b21b: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 2, "ur"), P(B21.p, "*P*", 2, "ul"), P(B21.q, "*Q*", 2, "ur")],
-  b21c: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 1, "ur"), P(B21.p, "*P*", 1, "ul"), P(B21.q, "*Q*", 1, "ur"), P(B21.k, "*K*", 2, "ur")],
+  b21b: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 2, "dl"), P(B21.p, "*P*", 2, "ul"), P(B21.q, "*Q*", 2, "ur")],
+  b21c: [P(B21.a, "*A*", 1, "ur"), P(B21.b, "*B*", 1, "ul"), P(B21.c, "*C*", 1, "ur"), P(B21.d, "*D*", 1, "dl"), P(B21.p, "*P*", 1, "ul"), P(B21.q, "*Q*", 1, "ur"), P(B21.k, "*K*", 2, "ur")],
   b24a: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur")],
   b24b: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur")],
   b24c: [P(B24.z1, "*M*_{1}", 1, "ur"), P(B24.z2, "*M*_{2}", 1, "ur"), P(B24.z3, "*M*_{3}", 1, "ur"), P(B24.z4, "*M*_{4}", 2, "dl")],
@@ -457,7 +457,7 @@ export const SEGS = {
 NS.forEach((n) => { SEGS[`r${n}`] = polySegs(n, 1); });
 /** les droites : { l: { a, b, c } en fractions, g, tag, dash } : a x + b y = c */
 export const LINES = {
-  oa0: [{ l: { a: Q(0), b: Q(1), c: Q(0) }, g: 2, tag: "(*OA*_{0})", dash: "9 8" }],
+  oa0: [{ l: { a: Q(0), b: Q(1), c: Q(0) }, g: 2, tag: "(*OA*_{0})", dash: "9 8", bord: 0.04 }],
 };
 /** les cercles : { c, r, g, arc } */
 export const CIRCS = {

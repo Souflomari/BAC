@@ -116,8 +116,8 @@ export const COMPLEXES_4: CatalogueLecon = {
         "module lu à la place de l’argument": "cx4.module-lu-argument",
         "différence au lieu du quotient": "aucune",
         "quotient renversé": "aucune",
-        "conclusion inversée": "aucune",
         "réel et imaginaire pur confondus": "cx4.reel-imaginaire-confondus",
+        "conclusion inversée": "aucune",
       },
     },
     "barycentre": {

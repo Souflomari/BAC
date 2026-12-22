@@ -59,7 +59,7 @@ const COPIES=[
 const FIN=[
   [`${ZN.svg} = *a*, *a* ≠ 0 : *n* solutions.`,['Les sommets d’un polygone régulier, de rayon |*a*|^{1/*n*}.']],
   [`cos 3*x* = 4cos^{3}*x* − 3cos *x*.`,['La formule de Moivre lue à l’envers : développer.']],
-  [`1 + *e*^{*iθ*} = 2cos(*θ*/2)*e*^{*iθ*/2}, signe compris.`,['*e*^{*ix*} − *e*^{*iy*} porte le facteur 2*i*.']],
+  [`1 + *e*^{*i* *θ*} = 2cos(*θ*/2)*e*^{*i* *θ*/2}, signe compris.`,['*e*^{*ix*} − *e*^{*iy*} porte le facteur 2*i*.']],
   [`Composer : les angles s’ajoutent, les rapports se multiplient.`,[]],
   [`(*z* − *a*)/(*z* − *b*) imaginaire pur non nul : le cercle de diamètre [*AB*], privé de *A* et de *B*.`,[]],
   [`Cocycliques : un quotient de quotients réel.`,['Et *A*, *B*, *C* non alignés.']]];
@@ -176,7 +176,7 @@ const STEPS=[
     [`2 sin(${xmy})${EXY}`,false,`Tu as perdu le ${I} : ${NW(`${ex('<i>a</i>')} − ${exm('<i>a</i>')}`)} est imaginaire pur, 2${I} sin <i>a</i>.`,`Euler : ${NW(`${ex('<i>a</i>')} − ${exm('<i>a</i>')} = ?`)} Teste <i>a</i> = ${pi2} : ${NW(`${EK(6)} − ${EK(-6)} = ${H(T.csub(T.fromPolar(1,6),T.fromPolar(1,-6)))}`)}.`],
     [`2cos(${xmy})${EXY}`,false,`Tu as traité la différence comme la somme : ${NW(`${ex('<i>a</i>')} + ${exm('<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`,`${NW(`${ex('<i>a</i>')} + ${exm('<i>a</i>')} = 2cos <i>a</i>`)}. Ici, le signe entre les deux termes a changé.`]]),
     reveal:[{p:{pv:2},d:1000},{p:{pv:3},d:1100},{p:{pv:4},d:1100}],
-    apres:{tex:[[String.raw`e^{ix}-e^{iy}=2i\sin\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}`],[String.raw`\cos x-\cos y=-2\sin\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`cos ${X} − cos ${Y} = −2sin(${xy})sin(${xmy})`],[String.raw`\sin x-\sin y=2\cos\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`sin ${X} − sin ${Y} = 2cos(${xy})sin(${xmy})`],[String.raw`1-e^{i\theta}=-2i\sin\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 − ${ex('θ')} = −2${I} sin(θ/2)${ex('θ/2')}`]],html:`<b>${NW(`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}.`)}</b> La différence est l’autre diagonale du losange, perpendiculaire à la première : c’est le facteur ${I}. C’est la question 1)b) du sujet SM 2021 : ${NW(`${I} − ${EK(DI.y)} = 2${I} sin(${AH(DI.d)})${EK(DI.m)} = 2sin(${AH(DI.d)})${EK(11)}`)}.`}}},
+    apres:{tex:[[String.raw`e^{ix}-e^{iy}=2i\sin\dfrac{x-y}{2}\,e^{i\frac{x+y}{2}}`,`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}`],[String.raw`\cos x-\cos y=-2\sin\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`cos ${X} − cos ${Y} = −2sin(${xy})sin(${xmy})`],[String.raw`\sin x-\sin y=2\cos\dfrac{x+y}{2}\sin\dfrac{x-y}{2}`,`sin ${X} − sin ${Y} = 2cos(${xy})sin(${xmy})`],[String.raw`1-e^{i\theta}=-2i\sin\dfrac{\theta}{2}\,e^{i\theta/2}`,`1 − ${ex('θ')} = −2${I} sin(θ/2)${ex('θ/2')}`]],html:`<b>${NW(`${ex(X)} − ${ex(Y)} = 2${I} sin(${xmy})${EXY}.`)}</b> La différence a la direction de la corde qui joint les deux points, perpendiculaire au rayon d’angle moyen : c’est le facteur ${I}. C’est la question 1)b) du sujet SM 2021 : ${NW(`${I} − ${EK(DI.y)} = 2${I} sin(${AH(DI.d)})${EK(DI.m)} = 2sin(${AH(DI.d)})${EK(11)}`)}.`}}},
 
 /* ===== 4. retour à l'énigme ===== */
 {cle:'rappel',beat:4,scene:'plan',d:1,set:PL({vue:'u',circ:'u1',pts:'z8',pv:1,segs:'z8'}),sujet:'les solutions de z⁸ = 1',
@@ -413,7 +413,7 @@ const mots={
   'formules-transformation':{t:'formules de transformation',d:'Elles transforment une somme de cosinus ou de sinus en produit : cos x + cos y = 2cos((x + y)/2)cos((x − y)/2), sin x + sin y = 2sin((x + y)/2)cos((x − y)/2), et leurs analogues pour les différences.'},
   composee:{t:'composée',d:'La composée g ∘ f de deux transformations : on applique f, puis g. En écriture complexe, on remplace z′ de f dans l’écriture de g.'},
   cocycliques:{t:'cocycliques',d:'Des points sont cocycliques quand ils sont sur un même cercle. Quatre points A, B, C, D, avec A, B, C non alignés, le sont si C et D voient [AB] sous des angles égaux, à π près.'},
-  barycentre:{t:'barycentre',d:'Le barycentre G de (A, α) et (B, β), avec α + β ≠ 0, vérifie α·GA + β·GB = 0 (en vecteurs) ; son affixe est g = (αa + βb)/(α + β).'}
+  barycentre:{t:'barycentre',d:'Le barycentre G de (A, α) et (B, β), avec α + β ≠ 0, vérifie α·GA + β·GB = 0 (en vecteurs).'}
 };
 Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 
