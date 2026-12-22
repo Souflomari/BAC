@@ -22,7 +22,7 @@ export function MusclePilote() {
       pourquoi={
         <>
           <li>
-            <b>Une énigme.</b> Que deviennent les muscles après la mort ? Tu paries d’abord, puis tu cherches la raison
+            <b>Une énigme.</b> Que deviennent les muscles après la mort&#8239;? Tu paries d’abord, puis tu cherches la raison
             jusqu’à la réponse, trois parties plus loin.
           </li>
           <li>
@@ -30,11 +30,11 @@ export function MusclePilote() {
             contractes toi-même le sarcomère. Les longueurs sont calculées, jamais recopiées.
           </li>
           <li>
-            <b>Un moteur à quatre temps.</b> À quoi servent le Ca²⁺ et l’ATP ? Tu ranges les temps du cycle d’une tête de
+            <b>Un moteur à quatre temps.</b> À quoi servent le Ca²⁺ et l’ATP&#8239;? Tu ranges les temps du cycle d’une tête de
             myosine.
           </li>
           <li>
-            <b>Trois robinets d’ATP.</b> D’où vient l’ATP d’un sprint, d’un marathon ? Tu cherches quelle voie le refait, selon
+            <b>Trois robinets d’ATP.</b> D’où vient l’ATP d’un sprint, d’un marathon&#8239;? Tu cherches quelle voie le refait, selon
             le type d’effort.
           </li>
         </>
