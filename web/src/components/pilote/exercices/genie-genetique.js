@@ -336,13 +336,13 @@ export const EXERCICES = [
             opt("tous les animaux du tableau, que leur intestin porte ou non le récepteur", false, "Le tableau montre l’inverse : les animaux sans récepteur ne sont pas touchés. La toxicité n’est pas générale.", "toxicité généralisée à tout animal"),
             opt("seulement les petits animaux du tableau, quel que soit leur récepteur", false, "Dans le tableau, l’insecte B est petit et n’est pas touché : ce n’est pas la taille qui compte, c’est le récepteur.", "données non exploitées")]) },
           { type: "qcm", q: "Déduisez l’importance de cette protéine pour la culture du maïs. (1 pt, indicatif)", options: h.melange([
-            opt("elle vise les ravageurs du tableau et épargne les autres animaux", true),
+            opt(`elle vise ${touches.length > 1 ? "les ravageurs" : "le ravageur"} du tableau et épargne les autres animaux`, true),
             opt("elle tue tout animal qui mange le maïs, ravageur ou non", false, "Elle n’agit que sur ceux qui portent le récepteur : le tableau montre des animaux sans effet.", "toxicité généralisée à tout animal"),
             opt("elle rend le maïs plus nutritif pour les animaux qui le mangent", false, "Le document ne dit rien de la valeur nutritive : une conclusion doit s’appuyer sur ses données.", "conclure sans les données")]) },
         ],
         correction: [
           { t: `La protéine n’agit que là où le récepteur existe : ${touches.join(" et ")} ${touches.length > 1 ? "sont touchés" : "est touché"}, les autres animaux n’ont aucun effet.` },
-          { t: "Elle vise le ravageur : c’est l’intérêt d’un gène qui fait fabriquer une protéine toxique pour certains insectes seulement." }],
+          { t: `Elle vise ${touches.length > 1 ? "les ravageurs" : "le ravageur"} : c’est l’intérêt d’un gène qui fait fabriquer une protéine toxique pour certains insectes seulement.` }],
       };
     },
   },

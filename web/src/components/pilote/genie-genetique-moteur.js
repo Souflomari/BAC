@@ -364,7 +364,7 @@ export function monterPilote(root) {
 
       /* ===== 9. au bac ===== */
       { cle: "bac-doc", beat: 9, scene: "bac", set: bc({}), seq: [{ p: { doc: 1 }, d: 1100, w: 300 }], sujet: "le premier geste : repérer les sites qui encadrent la partie codante",
-        text: ["Exercice construit, sur la forme des sujets. Document 1 : un fragment d’ADN portant la partie codante d’un gène, et un plasmide.", "En vous basant sur le document 1, déterminez l’enzyme de restriction à utiliser pour insérer la partie codante de ce gène dans le plasmide, et justifiez votre réponse. (1 pt, indicatif)", { t: "Ton premier geste ?", fort: true }],
+        text: ["Document 1 : un fragment d’ADN portant la partie codante d’un gène, et un plasmide.", "En vous basant sur le document 1, déterminez l’enzyme de restriction à utiliser pour insérer cette partie codante dans le plasmide ; justifiez. (1 pt, indicatif)", { t: "Ton premier geste ?", fort: true }],
         pari: {
           label: "Ta réponse", reveal: [{ p: { hl: 1 }, d: 1200 }],
           apres: { html: "Les sites hors de la partie codante se surlignent. Ce geste a été construit quand tu as sorti la partie codante du gène." },
@@ -414,7 +414,7 @@ export function monterPilote(root) {
           ...VF([
             ["Elle a reçu un gène étranger, l’exprime et le transmet : c’est une modification génétique", true, "Oui : un gène étranger est exprimé, et ses cellules filles le porteront."],
             ["Elle a reçu un plasmide, comme celle du lot 2 : c’est une modification génétique de même effet", false, "Le lot 2 a reçu le gène de résistance, pas le gène humain : il ne fabrique pas la protéine. Seul le lot 1 a reçu le gène humain et l’exprime.", "Les lots 1 et 2 fabriquent-ils la même protéine ?"],
-            ["Elle a réagi à l’antibiotique, qui lui fait fabriquer la protéine : c’est une adaptation", false, "L’antibiotique trie les bactéries, il ne fait rien fabriquer. La protéine vient du gène du plasmide.", "L’antibiotique crée-t-il quelque chose, ou sert-il à trier ?"]]),
+            ["Elle a réagi à l’antibiotique, qui lui fait fabriquer la protéine : c’est une adaptation", false, "L’antibiotique trie les bactéries, il ne fait rien fabriquer. La protéine vient du gène du plasmide : ce n’est pas une adaptation.", "L’antibiotique crée-t-il quelque chose, ou sert-il à trier ?"]]),
         } },
       { cle: "bac-p1-vf", beat: 9, scene: "bac", set: bc({ c: 1 }), sujet: "le plasmide, une définition de la Partie I",
         text: ["Une question réelle de la Partie I : session de rattrapage 2024, question III, proposition d.", "« Le plasmide est une molécule d’ADN circulaire indépendante du chromosome bactérien. »", { t: "Écris :", fort: true }],

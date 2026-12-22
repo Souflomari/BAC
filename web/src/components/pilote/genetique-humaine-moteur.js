@@ -446,7 +446,7 @@ function finHTML() {
   const ligne = `« Vérifie » réussies du premier coup : <b>${vok} sur ${vu.length || Vs.length}</b>.${paris.length ? ` Tes paris : ${paris.join(" ; ")}.` : ""}`;
   const plan = res.map((ok, i) => (ok === false ? `Le piège « ${P[i][1]} » : ${P[i][2]}.` : null)).filter(Boolean).map((x) => `<li>${x}</li>`).join("");
   const exos = P.map(([, piege, ex]) => `${piege} : ${ex}`);
-  const suite = ["la codominance et la transmission de deux gènes, dans la leçon sur les lois statistiques de la transmission", "ce que tu as fait ici couvre les capacités du programme sur les arbres généalogiques, les caryotypes et les anomalies chromosomiques"];
+  const suite = ["la transmission de deux gènes, dans la leçon sur les lois statistiques de la transmission", "ce que tu as fait ici couvre les capacités du programme sur les arbres généalogiques, les caryotypes et les anomalies chromosomiques"];
   return ty(`<p class="gh-res">${ligne}</p><a class="lien-exos" href="/pilote/genetique-humaine/exercices">Faire les exercices →</a>`
     + `<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>`
     + `${plan ? `<div class="next"><div class="pari-k">Par où commencer les exercices</div><ol>${plan}</ol></div>` : ""}`

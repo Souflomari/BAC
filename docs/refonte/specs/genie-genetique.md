@@ -333,7 +333,7 @@ affronte.
 | L'insuline des malades crue toujours humaine ou faite par chimie | ajoutée | `insuline` | — |
 | Les enzymes de restriction crues au service de la bactérie elle-même (digérer sa nourriture, couper son chromosome), et non de sa défense | ajoutée | `defense` | — |
 | La coupure est droite : pas de base libre | ajoutée | `coupure` | `rappel` (✗3), gabarit 1 |
-| « L'antibiotique rend les bactéries résistantes » / il crée la résistance | ajoutée | `selection` | `bac-2` (✗2), gabarit 4 |
+| « L'antibiotique rend les bactéries résistantes » / il crée la résistance | ajoutée | `selection` | `bac-2-concl` (✗2), gabarit 4 |
 | Deux bouts qui portent la même séquence AATT ne peuvent pas s'apparier | ajoutée (lecture de G2, fiche `complementaire`) | — | `bouts-collants` (✗2), `rappel` (✗2), gabarit 1 |
 | Couper dans la partie codante est sans effet ; couper plus est mieux | ajoutée | — | `sortir-gene` (✗2, ✗3), `bac-doc` (✗3), gabarit 2 |
 | L'appariement des bases suffit à ressouder l'ADN (ligase oubliée) | ajoutée | — | `appariement` (✗2), `ligase` (✗2) |
@@ -386,17 +386,17 @@ Scène `table`, mode `lots`. **Énoncé** : « 1. En vous basant sur le document
 trois lots sur le milieu contenant l'antibiotique, puis expliquez la présence de la protéine humaine dans
 le seul lot 1. (1,5 pt, indicatif) 2. Déduisez ce qu'a subi la bactérie du lot 1. (0,5 pt, indicatif) »
 L'élève choisit **trois** lignes de copie.
-- **`bac-2`** Q · « La ligne de la comparaison ? » ✓ « Sur milieu avec antibiotique, seuls les lots 1 et 2
-  poussent : ils portent le plasmide, donc le gène de résistance » ✗ « Les trois lots poussent :
-  l'antibiotique rend les bactéries résistantes » ✗ « Aucun lot ne pousse : l'antibiotique tue les
-  bactéries ».
+- **`bac-2`** Q · « La ligne de la comparaison ? » ✓ « Les lots 1 et 2 poussent, pas le lot 3 » ✗ « Le lot 1
+  pousse, pas les lots 2 et 3 » (colonne de la protéine lue pour celle de la croissance) ✗ « Les lots 1, 2 et 3
+  poussent tous » (colonne sans antibiotique). Trois lectures du même tableau, de même forme : la ligne se choisit
+  en lisant le document (révision du 2026-12-22, après deux relectures).
 - **`bac-2-prot`** Q · « La ligne de l'explication ? » ✓ « Seul le lot 1 fabrique la protéine humaine : son
   plasmide porte le gène » ✗ « Les lots 1 et 2 la fabriquent : ils ont tous deux un plasmide » ✗ « Le lot 1
   la fabrique parce qu'il est devenu humain ».
-- **`bac-2-concl`** Q · « La ligne de la déduction ? » ✓ « La bactérie du lot 1 a reçu un gène étranger,
-  l'exprime et le transmet : c'est une modification génétique » ✗ « Les lots 1 et 2 ont subi une
-  modification génétique de même effet » (lots mal lus : le lot 2 ne fabrique pas la protéine) ✗
-  « L'antibiotique a provoqué la fabrication de la protéine ».
+- **`bac-2-concl`** Q · « La ligne de la déduction ? » ✓ « Elle a reçu un gène étranger, l'exprime et le
+  transmet : c'est une modification génétique » ✗ « Elle a reçu un plasmide, comme celle du lot 2 : c'est une
+  modification génétique de même effet » (le lot 2 ne fabrique pas la protéine) ✗ « Elle a réagi à
+  l'antibiotique, qui lui fait fabriquer la protéine : c'est une adaptation » (révision du 2026-12-22).
 
 **La Partie I, item réel, sous sa forme d'examen.**
 - **`bac-p1-vf`** Q · SVT **2024, session de rattrapage**, Partie I, question III, proposition **d**
@@ -517,7 +517,7 @@ les deux bouts : les deux paires du milieu prennent leur barreau, les deux paire
 Avant : la grille de bactéries, **aucune** marquée, aucun mot sur le tri ; la mention « schéma : proportion
 non réelle » est à l'écran dès le départ (B9 : aucune fréquence de transformation n'est sourcée). Les trois
 options ont 40 à 51 caractères et la même forme « qui : pourquoi » (A5). Conception affrontée (une seule) :
-l'antibiotique crée la résistance. Le pari revient dans `bac-2` (✗2), le gabarit 4 et le renvoi de `fin`
+l'antibiotique crée la résistance. Le pari revient dans `bac-2-concl` (✗2), le gabarit 4 et le renvoi de `fin`
 (point 4 du §4 de `07`) ; `rappel` porte sur les bouts, pas sur le tri.
 
 ---
