@@ -42,6 +42,8 @@ jobs:
         run: node --no-warnings --experimental-strip-types scripts/apprentissage-catalogue.mjs --strict
       - name: Réponses lisibles avant la question (cliquet par leçon)
         run: node --no-warnings scripts/pilotes-fuites.mjs --porte
+      - name: Paris des leçons (l'option vraie marquée, ou la raison écrite)
+        run: node --no-warnings scripts/pilotes-paris.mjs --porte
       - name: Plafonds (aucune hausse par rapport à la branche visée)
         run: |
           git fetch --quiet --depth=1 origin "${{ github.base_ref }}" || true

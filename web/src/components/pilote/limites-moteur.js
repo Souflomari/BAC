@@ -354,13 +354,14 @@ Object.values(mots).forEach(m=>{m.d=insec(m.d);});
 function profileHTML(){
   const Q=[['q1','« ∞ − ∞ » n’est pas 0','exercice 1'],['q2','la limite n’est pas la valeur','exercice 4'],['q3','l’asymptote verticale','exercice 3']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const Vs=STEPS.filter(s=>s.verifie),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
+  // les questions notées : celles qui ont une option juste, « Vérifie » ou « Réponds » (comme ctx.juste)
+  const Vs=STEPS.filter(s=>{const P=s.verifie||s.pari;return P&&P.opts.some(o=>o.ok);}),vok=Vs.filter(s=>ctx.juste(s.k)===true).length;
   const r=k=>ctx.rep(k),paris=[];
   if(r('cuve-pari')!=null)paris.push(r('cuve-pari')===1?'tu avais vu que la concentration approche une valeur sans l’atteindre':'la concentration qui approche 30 sans l’atteindre t’a surpris');
   if(r('trois-formes')!=null)paris.push(r('trois-formes')===1?'tu savais que « ∞ − ∞ » n’est pas 0':'la différence de deux infinis t’a surpris');
   if(r('berkeley')!=null)paris.push(r('berkeley')===0?'tu avais vu que 0/0 approche un nombre':'le rapport de Berkeley t’a surpris');
   if(r('trou')!=null)paris.push(r('trou')===0?'tu avais vu qu’une fonction sans valeur peut avoir une limite':'une limite sans valeur t’a surpris');
-  const ligne=`« Vérifie » réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
+  const ligne=`Questions réussies du premier coup : ${vok} sur ${Vs.length}.${paris.length?` Tes paris : ${paris.join(' ; ')}.`:''}`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]} : ${Q[i][2]}</li>`).join('')
     +'<li>· « ∞/∞ » et le terme dominant : exercice 1</li><li>· « 0/0 » et la quantité conjuguée : exercice 2</li><li>· la continuité à droite : exercice 5</li><li>· l’encadrement : exercice 6</li><li>· un début de problème du bac : exercice 7</li><li>· l’encadrement et la continuité ensemble : exercice 8</li>';
   const suite=['la continuité sur un intervalle, et ce qu’elle garantit : l’image d’un intervalle','le théorème des valeurs intermédiaires : équations, inéquations, signe','l’unicité de la solution, avec la stricte monotonie','en SM seulement : la méthode de la dichotomie'];
