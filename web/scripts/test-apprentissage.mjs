@@ -396,7 +396,7 @@ ok("exposant lu comme facteur : plus de lien vers le RC", "l'erreur e^{2x} = 2e�
 ok("dénombrer en méiose et « et » en transmission", "les choix additionnés en méiose (2 × n), puis l'addition pour « et » dans deux exercices de transmission : la méiose est le prérequis retenu", () => {
   const a = analyse([
     X(0, "gametes-2n", 51, { lecon: "meiose", juste: false, erreur: "le nombre de types s’additionne (2 × n)" }),
-    X(3, "f2-monohybride", 52, { lecon: "transmission", "heredite-sexe", juste: false, erreur: "addition pour « et »" }),
+    X(3, "f2-monohybride", 52, { lecon: "transmission", juste: false, erreur: "addition pour « et »" }),
     X(3, "f2-deux-genes", 53, { lecon: "transmission", juste: false, erreur: "addition pour « et »", h: 1 }),
   ], { maintenant: maintenant(4) });
   assert.equal(a.hypotheses[0].amont, "conception:meiose.additionner-choix");
@@ -414,7 +414,7 @@ ok("une seule erreur en aval", "une erreur d'aval isolée ne fait remonter aucun
 // lisent les neuf catalogues, comme l'interface (apprentissage-catalogue/index.ts).
 
 const NEUF = [];
-for (const f of ["logarithme", "exponentielle", "suites", "radioactivite", "noyaux", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "acides-bases", "complexes", "complexes-2", "complexes-3", "dosage", "genetique-humaine", "expression-genetique", "meiose", "transmission", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "muscle", "genie-genetique", "primitives", "respiration-fermentation", "integration-parties", "biometrie", "mouvement-plan"]) {
+for (const f of ["logarithme", "exponentielle", "suites", "radioactivite", "noyaux", "dipole-rc", "dipole-rl", "rlc-libre", "transformations-non-totales", "acides-bases", "complexes", "complexes-2", "complexes-3", "dosage", "genetique-humaine", "expression-genetique", "meiose", "transmission", "heredite-sexe", "limites", "evolution-spontanee", "cinetique", "lois-de-newton", "derivation", "tvi", "equations-differentielles", "ondes-progressives", "ondes-periodiques", "reciproque", "genetique-populations", "modulation", "rlc-force", "ln-fonction", "lumiere", "mitose-adn", "complexes-4", "muscle", "genie-genetique", "primitives", "respiration-fermentation", "integration-parties", "biometrie", "mouvement-plan"]) {
   NEUF.push(...Object.values(await import(path.join(WEB, `src/lib/apprentissage-catalogue/${f}.ts`))));
 }
 const CAT9 = A.composerCatalogue(NEUF, GRAPHE);

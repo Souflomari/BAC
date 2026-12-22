@@ -146,7 +146,7 @@ const STEPS = [
   need: () => S.cases.size >= 4, needLabel: "Remplis quatre cases",
   text: [H("La femelle de F₁ a reçu X^{R} de sa mère et X^{r} de son père. Le mâle de F₁ est X^{R} Y."), { t: "Remplis les quatre cases : chacune naît de la rencontre de deux gamètes.", fort: true }] },
 { cle: "v-f2", beat: 0, scene: "echiquier", set: EX({ crx: 0, grille: 1, G: GRI.f2 }), sujet: "une part comptée parmi les mâles",
-  text: () => [PARI1[ctx.rep("pari-f2")] || null, { t: "Parmi les mâles, quelle part attend-on aux yeux blancs ?", fort: true }],
+  text: () => [...(PARI1[ctx.rep("pari-f2")] ? [PARI1[ctx.rep("pari-f2")]] : []), { t: "Parmi les mâles, quelle part attend-on aux yeux blancs ?", fort: true }],
   verifie: { reveal: [{ p: { cls: "M" }, d: 300 }], apres: { html: `Morgan compte ${M2.Mb} mâles aux yeux blancs sur ${ent(MALES_F2)}, moins que la moitié attendue. <b>La preuve n’est pas ce rapport, c’est la classe vide : aucune femelle aux yeux blancs.</b><details class="detail"><summary>Le compte complet de 1910</summary><p>En F₁, Morgan a aussi compté trois mâles aux yeux blancs. Il les attribue à une nouvelle mutation et les laisse de côté.</p></details>` }, ...VF([
     ["La moitié", true, "Oui : deux cases sont des mâles, une seule a les yeux blancs."],
     ["Le quart", false, "Tu as compté sur toute la descendance. La question porte sur les mâles : deux cases, pas quatre.", "Combien de cases sont des mâles ?"],
