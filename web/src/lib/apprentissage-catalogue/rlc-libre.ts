@@ -55,7 +55,7 @@ export const RLC_LIBRE: CatalogueLecon = {
     rappel: { capacites: DIAGR, juste: 0, options: [{ t: "0 µJ", e: "aucune" }, { t: "180 µJ", e: "rlc.maxima-ensemble" }, { t: "90 µJ", e: "aucune" }] },
     "periode-energie": { capacites: DIAGR, juste: 0, options: [{ t: "T0/2, soit 3,1 ms", e: "aucune" }, { t: "T0, soit 6,3 ms", e: "rlc.periode-energie" }, { t: "T0/4, soit 1,6 ms", e: "aucune" }] },
     "amorti-pari": { capacites: [], juste: null, options: [{ t: "la même sinusoïde, d’amplitude c", e: "aucune" }, { t: "des oscillations dont l’amplitud", e: "aucune" }, { t: "des oscillations dont l’amplitud", e: "aucune" }] },
-    "pseudo-pari": { capacites: [], juste: null, options: [{ t: "voisine de T0 : au bac on prend", e: "aucune" }, { t: "nettement plus longue : R freine", e: "aucune" }, { t: "plus courte : plus R est grande,", e: "aucune" }] },
+    "pseudo-pari": { capacites: [], juste: null, options: [{ t: "voisine de T0 : R freine l’ampli", e: "aucune" }, { t: "nettement plus longue : R freine", e: "aucune" }, { t: "plus courte : plus R est grande,", e: "aucune" }] },
     "ed-amortie": { capacites: EDAMORT, juste: 0, options: [{ t: "d2uC/dt2 + ((R + r)/L)·duC/dt +", e: "aucune" }, { t: "d2uC/dt2 + (R/L)·duC/dt + uC/(LC", e: "rl.r-oubliee" }, { t: "d2uC/dt2 + (R + r)·C·duC/dt + uC", e: "aucune" }] },
     "escalier-pari": { capacites: [], juste: null, options: [{ t: "uC est extrémale", e: "aucune" }, { t: "|i| est maximal", e: "aucune" }, { t: "tout le temps, au même rythme", e: "aucune" }] },
     dEdt: { capacites: ETOT, juste: 0, options: [{ t: "−(R + r)·i2", e: "aucune" }, { t: "−R·i2", e: "rl.r-oubliee" }, { t: "−(R + r)·i", e: "aucune" }] },

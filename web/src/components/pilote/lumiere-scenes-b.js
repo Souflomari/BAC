@@ -69,7 +69,8 @@ export function buildPrisme(ctx, O, g, sc) {
   b.xC = lab(b.xR, 0, 0, "", "op-s s-ink", "middle", 22);   // l'ordre des couleurs, en une ligne : aucune frontière chiffrée
   b.xUV = lab(b.xR, 0, 0, "ultraviolet", "op-s s-c", "middle", 22);
   b.xIR = lab(b.xR, 0, 0, "infrarouge", "op-s s-c", "middle", 22);
-  b.xJ = [SPECTRE.jaune21, SPECTRE.jaune23].map((x, i) => ({ m: E("circle", { r: 8, class: "s-ink" }, b.xR), t: lab(b.xR, 0, 0, `jaune, ${fr(nm(x), 0)} nm (${i ? "2023 R" : "2021 N"})`, "op-s s-ink", "start", 22) }));
+  b.xJ = [SPECTRE.jaune21, SPECTRE.jaune23].map((x, i) => ({ m: E("circle", { r: 5, class: "s-ink" }, b.xR), r: E("line", { class: "k-dim", "stroke-width": 1.5 }, b.xR), t: lab(b.xR, 0, 0, `${fr(nm(x), 0)} nm (${i ? "2023 R" : "2021 N"})`, "op-s s-ink", "start", 22) }));
+  b.xJn = lab(b.xR, 0, 0, "jaune", "op-s s-ink", "middle", 22);
   b.g.appendChild(b.rays[0]);   // le rayon rouge est tracé en dernier : il reste lisible au-dessus des rayons gris
 }
 
@@ -87,7 +88,8 @@ export function renderPrisme(sc, p) {
     b.xB.forEach((q, i) => { const x = X(i ? SPECTRE.haut : SPECTRE.bas); setL(q.l, x, yb - 70, x, yb + 6); setT(q.t, x, yb - 84); setFx(q.t, `${fr(nm(i ? SPECTRE.haut : SPECTRE.bas), 0)} nm`); });
     setT(b.xC, (X(SPECTRE.bas) + X(SPECTRE.haut)) / 2, yb - 122); setFx(b.xC, "ordre des couleurs : " + SPECTRE.couleurs.join(", "));
     setT(b.xUV, (X(SPECTRE.axeMin) + X(SPECTRE.bas)) / 2, yb + 78); setT(b.xIR, (X(SPECTRE.haut) + X(SPECTRE.axeMax)) / 2 + 6, yb + 78);
-    b.xJ.forEach((q, i) => { const x = X(i ? SPECTRE.jaune23 : SPECTRE.jaune21); q.m.setAttribute("cx", x.toFixed(1)); q.m.setAttribute("cy", yb); setT(q.t, x - 4, yb + 130 + i * 36); });
+    setT(b.xJn, (X(SPECTRE.jaune21) + X(SPECTRE.jaune23)) / 2, yb - 66);
+    b.xJ.forEach((q, i) => { const x = X(i ? SPECTRE.jaune23 : SPECTRE.jaune21); q.m.setAttribute("cx", x.toFixed(1)); q.m.setAttribute("cy", yb); setL(q.r, x, yb - 8, x, yb - 24); q.t.setAttribute("text-anchor", i ? "end" : "start"); setT(q.t, x + (i ? 3 : -3), yb - 32); });
     return;
   }
   /* le prisme, la lumière entrante */

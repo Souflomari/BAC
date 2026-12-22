@@ -89,7 +89,7 @@ function schemas(variantes) {
     g += `<rect x="${X(136)}" y="${y0 - 6}" width="22" height="12" fill="none" stroke="${encre}" stroke-width="2"/>` + wire(`M${X(158)} ${y0}H${X(172)}`) + txt(X(147), y0 + 22, "R");
     g += wire(`M${X(172)} ${y0}V${y0 + 14}`) + `<path d="M${X(172)} ${y0 + 14}q9 6 0 12q9 6 0 12q9 6 0 12" fill="none" stroke="${encre}" stroke-width="2"/>` + wire(`M${X(172)} ${y0 + 50}V${y1}`);
     if (v === "para") {
-      // le second condensateur est branché aux bornes de la bobine, entre le haut du circuit et le fil du bas
+      // le condensateur est branché aux bornes de la bobine, entre le haut du circuit et le fil du bas
       g += wire(`M${X(172)} ${y0}H${X(192)}V${y0 + 34}M${X(192)} ${y0 + 42}V${y1}H${X(172)}`) + `<path d="M${X(184)} ${y0 + 34}H${X(200)}M${X(184)} ${y0 + 42}H${X(200)}" stroke="${encre}" stroke-width="2.5"/>` + txt(X(206), y0 + 42, "C", "start");
       g += txt(X(164), y0 + 40, "(L, r)", "end");
     } else if (v === "court") {
@@ -125,8 +125,8 @@ export const EXERCICES = [
         questions: [
           { type: "nombre", q: `Calcule la période propre $T_0$ du premier circuit, en ${tu}.`, reponse: T0 / tf, tol, unite: tu, indice: "$T_0 = 2\\pi\\sqrt{LC}$ : convertis $L$ en henrys et $C$ en farads avant de calculer.",
             pieges: pieges(T0 / tf, tol, [{ v: (2 * Math.sqrt(pi2 * T.L / T.C)) / tf, fb: "Tu as pris $2\\pi\\sqrt{L/C}$ : $\\sqrt{L/C}$ n’est pas une durée. C’est le produit $L\\,C$ qui fixe la période.", erreur: "√(L/C) pris pour √(LC)" }, { v: (T.L * T.C) / tf, fb: "Tu as formé $T_0 = L\\,C$, comme $\\tau = RC$. La période propre est $2\\pi\\sqrt{LC}$.", erreur: "T₀ formée comme τ = RC" }, { v: (2 * Math.sqrt(pi2 * T.L * (T.C / fC1))) / tf, fb: `Tu as utilisé la valeur de $C$ en ${uC1} comme si elle était en farads. Convertis $C$ en farads avant de calculer.`, erreur: "préfixe non converti" }]) },
-          { type: "nombre", q: `Second circuit : le condensateur de capacité $C'$ et la même bobine ($L = ${lTex(T.L)}$). Sur la figure, la tension $u_C$ de ce circuit : une division vaut $${num(div * 1e3, 3)}\\ \\text{ms}$ en abscisse, et la période est de ${nT} divisions. Calcule $C'$, en ${uC2}.`, reponse: Cl / fC2, tol, unite: uC2, indice: "Lis la période sur la courbe, entre deux maxima successifs, puis applique $T'_0 = 2\\pi\\sqrt{LC'}$.",
-            pieges: pieges(Cl / fC2, tol, [{ v: (div * div) / (4 * pi2 * T.L) / fC2, fb: "Tu as pris l’échelle de l’axe, une division, pour la période. La période se compte sur la courbe.", erreur: "étalon de l’axe pris pour la période" }, { v: Cl, fb: `Tu as donné $C'$ en farads : la réponse est demandée en ${uC2}. Convertis avant de répondre.`, erreur: "préfixe non converti" }, ...(T.L < 1 ? [{ v: (Cl * 1e-3) / fC2, fb: "Tu as gardé $L$ en millihenrys. Convertis $L$ en henrys avant de calculer.", erreur: "préfixe non converti" }] : [])]) },
+          { type: "nombre", q: `Second circuit : le condensateur de capacité $C'$ et la même bobine ($L = ${lTex(T.L)}$). Sur la figure, la tension $u_C$ de ce circuit : une division vaut $${num(div * 1e3, 3)}\\ \\text{ms}$ en abscisse. Calcule $C'$, en ${uC2}.`, reponse: Cl / fC2, tol: { rel: 0.1 }, unite: uC2, indice: "Lis la période sur la courbe, entre deux maxima successifs, puis applique $T'_0 = 2\\pi\\sqrt{LC'}$.",
+            pieges: pieges(Cl / fC2, { rel: 0.1 }, [{ v: (div * div) / (4 * pi2 * T.L) / fC2, fb: "Tu as pris l’échelle de l’axe, une division, pour la période. La période se compte sur la courbe.", erreur: "étalon de l’axe pris pour la période" }, { v: Cl, fb: `Tu as donné $C'$ en farads : la réponse est demandée en ${uC2}. Convertis avant de répondre.`, erreur: "préfixe non converti" }, ...(T.L < 1 ? [{ v: (Cl * 1e-3) / fC2, fb: "Tu as gardé $L$ en millihenrys. Convertis $L$ en henrys avant de calculer.", erreur: "préfixe non converti" }] : [])]) },
         ],
         figure: figureU({ nx: 10, ny: 4, dxTxt: "t", dyTxt: et("u_C"), f, nbX: 10, aria: "Une tension sinusoïdale sur un quadrillage, dix divisions en abscisse" }).replace("</svg>", `<text x="40" y="190" font-size="13" fill="${gris}">1 division = ${(div * 1e3).toLocaleString("fr-FR")} ms</text></svg>`),
         correction: [
@@ -167,7 +167,7 @@ export const EXERCICES = [
   {
     id: "rlc-equation", titre: "L’équation différentielle de la décharge", niveau: 2, cadre: "R",
     capacites: CAP("1.3.3.3", "1.3.3.9", "1.3.3.11"),
-    erreurs: ["signe perdu", "r oubliée dans l’équation", "équation du premier ordre, comme en RC", "(R + r)·C au lieu de (R + r)/L", "multiplié par L au lieu de diviser", "u_G oubliée dans l’équation", "signe de u_G perdu"],
+    erreurs: ["signe perdu", "r oubliée dans l’équation", "équation du premier ordre, comme en RC", "(R + r)·C au lieu de (R + r)/L", "multiplié par L au lieu de diviser", "u_G oubliée dans l’équation", "signe de u_G perdu", "racine prise pour le coefficient", "préfixe non converti"],
     gen(h) {
       const cas = h.pick(["lc", "rlc", "ent"]), x = h.pick(["u_C", "q"]), X = x === "q" ? "q" : "u_C";
       const d2 = `\\dfrac{\\text{d}^2${X}}{\\text{d}t^2}`, d1 = `\\dfrac{\\text{d}${X}}{\\text{d}t}`;

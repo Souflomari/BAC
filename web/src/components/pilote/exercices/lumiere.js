@@ -77,7 +77,7 @@ export const EXERCICES = [
         { q: "Le phénomène de diffraction de la lumière par une fente met en évidence que la lumière a un aspect…", ok: "ondulatoire",
           faux: [{ t: "uniquement géométrique : des rayons rectilignes", fb: "Des rayons rectilignes donneraient l’ombre de la fente, qui rétrécirait avec elle. La diffraction étale la lumière : c’est un phénomène d’onde.", erreur: "diffraction prise pour une ombre" }, { t: "mécanique", fb: "Une onde mécanique a besoin d’un milieu matériel ; la lumière se propage dans le vide. Son aspect mis en évidence est ondulatoire.", erreur: "lumière prise pour une onde mécanique" }], sujet: "aspect ondulatoire", g: "aspect" },
         { q: "La lumière émise par un laser est…", ok: "une onde qui peut se propager dans le vide",
-          faux: [{ t: "une onde mécanique, comme le son", fb: "Une onde mécanique a besoin d’un milieu matériel : le son ne se propage pas dans le vide, la lumière si.", erreur: "lumière prise pour une onde mécanique" }, { t: "une onde qui ne se propage que dans l’air", fb: "La lumière du Soleil traverse le vide jusqu’à la Terre : elle n’a pas besoin d’air.", erreur: "la lumière nécessiterait un milieu" }], sujet: "la lumière dans le vide", g: "vide" },
+          faux: [{ t: "une onde mécanique, comme le son", fb: "Une onde mécanique a besoin d’un milieu matériel : le son ne se propage pas dans le vide, la lumière si.", erreur: "lumière prise pour une onde mécanique" }, { t: "une onde qui ne se propage que dans l’air", fb: "La lumière du Soleil traverse le vide jusqu’à la Terre : elle n’a pas besoin d’air.", erreur: "la lumière nécessiterait un milieu" }], sujet: "la lumière dans le vide", g: "aspect" },
         { q: "Une lumière monochromatique est…", ok: "constituée d’une seule radiation",
           faux: [{ t: "constituée de toutes les radiations visibles", fb: "C’est la lumière blanche, polychromatique. Une lumière monochromatique n’a qu’une radiation.", erreur: "monochromatique et polychromatique confondues" }, { t: "constituée de deux radiations différentes", fb: "Deux radiations font une lumière polychromatique : une lumière monochromatique n’en contient qu’une.", erreur: "monochromatique et polychromatique confondues" }], sujet: "monochromatique", g: "mono" },
         { q: "Un faisceau de lumière blanche traverse un prisme et donne un spectre sur un écran. Cette expérience montre que la lumière blanche…", ok: "est polychromatique",
@@ -99,7 +99,7 @@ export const EXERCICES = [
         { q: "Un milieu transparent est dit dispersif si…", ok: "la célérité de la lumière y dépend de sa fréquence",
           faux: [{ t: "il absorbe une partie de la lumière", fb: "Dispersif parle de la célérité, pas de l’absorption.", erreur: "dispersif pris pour absorbant" }, { t: "son indice vaut 1", fb: "L’indice vaut 1 dans le vide, qui n’est pas dispersif. Dispersif veut dire : la célérité dépend de la fréquence.", erreur: "dispersif confondu avec le vide" }], sujet: "milieu dispersif", g: "disp" },
         { q: "Un prisme en verre est éclairé par de la lumière blanche. On constate que la radiation la plus déviée est…", ok: "le violet",
-          faux: [{ t: "le rouge", fb: "Tu associes grande longueur d’onde et grande déviation. On constate l’inverse : le violet est le plus dévié, le rouge le moins.", erreur: "le rouge est le plus dévié" }, { t: "aucune : toutes sont autant déviées", fb: "Le verre n’a pas le même indice pour toutes les radiations : elles ne sortent pas dans la même direction.", erreur: "tous les rayons autant déviés" }], sujet: "le violet est le plus dévié", g: "prisme" },
+          faux: [{ t: "le rouge", fb: "Tu associes grande longueur d’onde et grande déviation. On constate l’inverse : le violet est le plus dévié, le rouge le moins.", erreur: "le rouge est le plus dévié" }, { t: "aucune : toutes sont autant déviées", fb: "Le verre n’a pas le même indice pour toutes les radiations : elles ne sortent pas dans la même direction.", erreur: "tous les rayons autant déviés" }], sujet: "le violet est le plus dévié", g: "mono" },
         { q: "Pour observer la diffraction de la lumière par une fente de largeur $a$, il faut que $a$ soit…", ok: "petite, de l’ordre de la longueur d’onde",
           faux: [{ t: "très grande devant la longueur d’onde", fb: "Avec une fente très large devant $\\lambda$, la lumière passe presque tout droit : plus $a$ s’approche de $\\lambda$, plus l’étalement est fort.", erreur: "condition sur a lue à l’envers" }, { t: "sans importance : la tache est toujours la même", fb: "La tache s’élargit quand la fente se referme : la largeur $a$ compte.", erreur: "diffraction prise pour une ombre" }], sujet: "condition sur la largeur de la fente", g: "cond" },
       ];
@@ -136,7 +136,7 @@ export const EXERCICES = [
     titre: "Fréquence, célérité et longueur d’onde dans un milieu",
     niveau: 1,
     capacites: C("1.1.3.4", "1.1.3.9", "1.1.3.7"),
-    erreurs: ["c·λ au lieu de c/λ", "longueur d’onde en nanomètres non convertie", "v/c au lieu de c/v", "n·c au lieu de c/n", "n·λ₀ au lieu de λ₀/n", "λ inchangée d’un milieu à l’autre"],
+    erreurs: ["c·λ au lieu de c/λ", "longueur d’onde en nanomètres non convertie", "v/c au lieu de c/v", "n·c au lieu de c/n", "n·λ₀ au lieu de λ₀/n", "λ inchangée d’un milieu à l’autre", "n/c au lieu de c/n"],
     gen(h) {
       const lam0 = h.pick([450, 500, 532, 589, 633, 650, 700]) * 1e-9, n = h.pick([1.33, 1.47, 1.50, 1.60, 2.42]);
       const parV = h.int(0, 1) === 1;
@@ -149,7 +149,7 @@ export const EXERCICES = [
         ? nombre(`Calculer l’indice $n$ du milieu.`, CL / vP, TOL, "", "$n=\\dfrac{c}{v}$ : un nombre sans unité, plus grand que 1.",
           pieges(CL / vP, TOL, [{ v: vP / CL, fb: "Tu as divisé $v$ par $c$. Comme $v < c$, l’indice $c/v$ est plus grand que 1.", erreur: "v/c au lieu de c/v" }]), "n = c/v")
         : nombre(`Calculer la célérité $v$ de la radiation dans le milieu, en $${UV}$.`, v, TOL, "m·s⁻¹", "$n=\\dfrac{c}{v}$ : isole $v$.",
-          pieges(v, TOL, [{ v: CL * n, fb: "Tu as multiplié $c$ par $n$. Dans un milieu matériel, la lumière va moins vite que dans le vide.", erreur: "n·c au lieu de c/n" }, { v: n / CL, fb: "Tu as inversé le rapport : $v = c/n$.", erreur: "v/c au lieu de c/v" }]), "v = c/n");
+          pieges(v, TOL, [{ v: CL * n, fb: "Tu as multiplié $c$ par $n$. Dans un milieu matériel, la lumière va moins vite que dans le vide.", erreur: "n·c au lieu de c/n" }, { v: n / CL, fb: "Tu as inversé le rapport : $v = c/n$.", erreur: "n/c au lieu de c/n" }]), "v = c/n");
       const nUsed = parV ? CL / vP : n;
       const lamU = lam0 / nUsed;
       const q3 = nombre(`Calculer la longueur d’onde $\\lambda$ de la radiation dans le milieu, en nanomètres.`, lamU * 1e9, TOL, "nm", "La fréquence ne change pas ; la célérité diminue : $\\lambda=\\dfrac{v}{\\nu}=\\dfrac{\\lambda_0}{n}$.",
@@ -176,7 +176,7 @@ export const EXERCICES = [
     gen(h) {
       const lam = h.pick([450, 532, 600, 633, 650]) * 1e-9, a = h.pick([0.040, 0.060, 0.080, 0.100, 0.150, 0.200, 0.300]) * 1e-3;
       const th = lam / a;
-      const q1 = nombre(`Calculer l’écart angulaire $\\theta$ de cette fente, en radians.`, th, TOL, "rad", "$\\theta=\\dfrac{\\lambda}{a}$, avec $\\lambda$ et $a$ en mètres ; tu peux écrire $6e{-3}$ ou $6\\times10^{-3}$.",
+      const q1 = nombre(`Calculer l’écart angulaire $\\theta$ de cette fente, en radians.`, th, TOL, "rad", "$\\theta=\\dfrac{\\lambda}{a}$, avec $\\lambda$ et $a$ en mètres ; tu peux écrire 6e-3 ou $6\\times10^{-3}$.",
         pieges(th, TOL, [{ v: a / lam, fb: "Tu as divisé $a$ par $\\lambda$. L’écart angulaire est $\\lambda/a$ : la fente plus fine donne un angle plus grand.", erreur: "a/λ au lieu de λ/a" }, { v: (lam * 1e9) / (a * 1e3), fb: `Tu as divisé ${Math.round(lam * 1e9)} par ${tx(a * 1e3, 3)} : les nanomètres et les millimètres n’ont pas été convertis. Écris-les en mètres.`, erreur: "nanomètres et millimètres non convertis" }, { v: th * Math.PI / 180, fb: "Tu as pris ton résultat pour des degrés et tu l’as converti. $\\theta=\\lambda/a$ est déjà en radians.", erreur: "θ pris pour des degrés" }]), "θ = λ/a");
       const lam2 = h.pick([450, 532, 600, 633, 650].filter((x) => x * 1e-9 !== lam)) * 1e-9, sens = lam2 < lam;
       const rel = sens ? "court" : "long";
@@ -203,7 +203,7 @@ export const EXERCICES = [
     titre: "La largeur de la tache centrale",
     niveau: 3,
     capacites: C("1.1.3.12", "1.1.3.3", "1.1.3.2"),
-    erreurs: ["L et L/2 confondues", "tangente inversée", "isolement inversé", "unités non converties", "a laissée en mètres", "L prise en centimètres", "proportionnalité prise pour une différence", "fente verticale lue horizontale", "une fente donnerait des anneaux"],
+    erreurs: ["L et L/2 confondues", "tangente inversée", "isolement inversé", "unités non converties", "a laissée en mètres", "L prise en centimètres", "proportionnalité prise pour une différence", "fente verticale lue horizontale", "taches alignées comme l’objet", "a/λ au lieu de λ/a", "une fente donnerait des anneaux", "rapport des largeurs inversé"],
     gen(h) {
       const forme = h.pick(["lam", "a", "fil", "lam2"]);
       const lam = h.pick([450, 532, 600, 633, 650]) * 1e-9, a = h.pick([0.040, 0.060, 0.080, 0.100]) * 1e-3, D = h.pick([1.0, 1.5, 2.0]);
@@ -216,7 +216,7 @@ export const EXERCICES = [
         const rep = (a * L) / (2 * D) * 1e9;
         enonce = `<p>Un laser éclaire une fente de largeur $a=${nb(a * 1e3, 3)}\\ ${m("mm")}$. Sur un écran à $D=${Dt}\\ ${m("m")}$, la tache centrale mesure $L=${lc}\\ ${m("cm")}$.</p>`;
         q2 = nombre("Calculer la longueur d’onde $\\lambda$ du laser, en nanomètres.", rep, TOL, "nm", "$L=\\dfrac{2\\lambda D}{a}$ : isole $\\lambda$, avec $a$ et $L$ en mètres.",
-          pieges(rep, TOL, [{ v: rep * 2, fb: "Tu as pris la tache entière pour la demi-largeur : il manque le facteur 2 de $L=2\\lambda D/a$.", erreur: "L et L/2 confondues" }, { v: (a * D) / (2 * L) * 1e9, fb: "Tu as inversé $L$ et $D$ dans l’isolement de $\\lambda$.", erreur: "isolement inversé" }, { v: rep * 1e3, fb: "Tu as gardé $a$ en millimètres : convertis les longueurs en mètres.", erreur: "unités non converties" }]), "λ = aL/(2D)");
+          pieges(rep, TOL, [{ v: rep * 2, fb: "Tu as pris la tache entière pour la demi-largeur : il manque le facteur 2 de $L=2\\lambda D/a$.", erreur: "L et L/2 confondues" }, { v: (2 * D * a) / L * 1e9, fb: "Tu as écrit $\\theta=a/\\lambda$. L’écart angulaire est $\\lambda/a$ : c’est $\\lambda$ au numérateur.", erreur: "a/λ au lieu de λ/a" }, { v: (a * D) / (2 * L) * 1e9, fb: "Tu as inversé $L$ et $D$ dans l’isolement de $\\lambda$.", erreur: "isolement inversé" }, { v: rep * 1e3, fb: "Tu as gardé $a$ en millimètres : convertis les longueurs en mètres.", erreur: "unités non converties" }]), "λ = aL/(2D)");
         corr = [{ tex: `\\lambda=\\dfrac{aL}{2D}=\\dfrac{${S3(a)}\\times${S3(L)}}{2\\times${Dt}}=${S2(rep / 1e9)}\\ ${m("m")}=${nb(rep, 0)}\\ ${m("nm")}`, r: "$a$ et $L$ en mètres" }];
       } else if (forme === "a") {
         const rep = (2 * lam * D) / L * 1e3;
@@ -234,13 +234,13 @@ export const EXERCICES = [
         const L2 = Number((L * h.pick([1.1, 1.2, 0.8])).toFixed(4)), lam2 = (lam * L2) / L * 1e9;
         enonce = `<p>Un laser de longueur d’onde $\\lambda_1=${nb(lam * 1e9, 0)}\\ ${m("nm")}$ éclaire une fente fine. Sur un écran à $D=${Dt}\\ ${m("m")}$, la tache centrale mesure $L_1=${lc}\\ ${m("cm")}$. Avec un second laser, la même fente et le même écran donnent $L_2=${nb(L2 * 100, 2)}\\ ${m("cm")}$.</p>`;
         q2 = nombre("Calculer la longueur d’onde $\\lambda_2$ du second laser, en nanomètres.", lam2, TOL, "nm", "$L$ est proportionnelle à $\\lambda$ quand $a$ et $D$ ne changent pas : $\\dfrac{L_2}{L_1}=\\dfrac{\\lambda_2}{\\lambda_1}$.",
-          pieges(lam2, TOL, [{ v: (lam * L / L2) * 1e9, fb: "Tu as inversé le rapport des largeurs : une tache plus large vient d’une longueur d’onde plus grande.", erreur: "a/λ au lieu de λ/a" }, { v: (lam * 1e9) + (L2 - L) * 1e2 * 1e2, fb: "Tu as additionné l’écart de largeur à $\\lambda_1$. $L$ est proportionnelle à $\\lambda$ : on multiplie, on n’ajoute pas.", erreur: "proportionnalité prise pour une différence" }]), "λ₂ = λ₁·L₂/L₁");
+          pieges(lam2, TOL, [{ v: (lam * L / L2) * 1e9, fb: "Tu as inversé le rapport des largeurs : une tache plus large vient d’une longueur d’onde plus grande.", erreur: "rapport des largeurs inversé" }, { v: (lam * 1e9) + (L2 - L) * 1e2 * 1e2, fb: "Tu as additionné l’écart de largeur à $\\lambda_1$. $L$ est proportionnelle à $\\lambda$ : on multiplie, on n’ajoute pas.", erreur: "proportionnalité prise pour une différence" }]), "λ₂ = λ₁·L₂/L₁");
         corr = [{ tex: `\\lambda_2=\\lambda_1\\dfrac{L_2}{L_1}=${nb(lam * 1e9, 0)}\\times\\dfrac{${nb(L2 * 100, 2)}}{${lc}}=${nb(lam2, 0)}\\ ${m("nm")}`, r: "$a$ et $D$ ne changent pas : $L\\propto\\lambda$" }];
       }
       const hor = h.int(0, 1) === 0;
       const sujetObj = forme === "fil" ? `Le fil est ${hor ? "horizontal" : "vertical"}` : `La fente est ${hor ? "horizontale" : "verticale"}`;
       const q3 = qcm(h, `${sujetObj}. Sur l’écran, les taches s’alignent…`, hor ? "verticalement" : "horizontalement",
-        [{ t: hor ? "horizontalement" : "verticalement", fb: "Tu fais suivre la tache à la fente. La lumière s’étale perpendiculairement à la fente, dans la direction où elle est étroite.", erreur: "fente verticale lue horizontale" }, { t: "en anneaux autour de l’axe", fb: "Les anneaux sont ceux d’un trou rond. Une fente est étroite dans une seule direction : la lumière ne s’étale que dans celle-là.", erreur: "une fente donnerait des anneaux" }], "direction des taches");
+        [{ t: hor ? "horizontalement" : "verticalement", fb: forme === "fil" ? "Tu fais suivre la tache au fil. La lumière s’étale perpendiculairement au fil, dans la direction où il est étroit." : "Tu fais suivre la tache à la fente. La lumière s’étale perpendiculairement à la fente, dans la direction où elle est étroite.", erreur: forme !== "fil" && !hor ? "fente verticale lue horizontale" : "taches alignées comme l’objet" }, { t: "en anneaux autour de l’axe", fb: "Les anneaux sont ceux d’un trou rond. Une fente est étroite dans une seule direction : la lumière ne s’étale que dans celle-là.", erreur: "une fente donnerait des anneaux" }], "direction des taches");
       return {
         enonce,
         questions: [q1, q2, q3],
@@ -259,7 +259,7 @@ export const EXERCICES = [
     titre: "Exploiter une série de mesures",
     niveau: 2,
     capacites: C("1.1.3.13", "1.1.3.3"),
-    erreurs: ["pente prise pour λ·D ou λ", "demi-largeur confondue avec la tache", "tache prise pour une ombre", "relation inversée", "unités non converties", "facteur 2 mal placé"],
+    erreurs: ["pente prise pour λ·D ou λ", "demi-largeur confondue avec la tache", "tache prise pour une ombre", "relation inversée", "unités non converties", "facteur 2 mal placé", "dépendance de θ en a oubliée"],
     gen(h) {
       const forme = h.int(0, 1) === 0 ? "invA" : "D";
       const lam = h.pick([532, 600, 633, 650]) * 1e-9;
@@ -295,9 +295,9 @@ export const EXERCICES = [
         corr = [{ t: "Les points sont alignés sur une droite qui passe par l’origine : $L$ est proportionnelle à $D$, donc l’angle $\\theta$ ne dépend pas de $D$." }, { tex: `p\\approx${nb(pR, 2)}\\ ${m("cm/m")}=${nb(pR * 1e-2, 4)}`, r: "lecture sur la droite" }, { tex: `\\lambda=\\dfrac{p\\,a}{2}=\\dfrac{${nb(pR * 1e-2, 4)}\\times${S3(a)}}{2}\\approx${nb(lamR, 0)}\\ ${m("nm")}`, r: "la pente de $L=f(D)$ vaut $2\\lambda/a$" }];
       }
       const q1 = qcm(h, forme === "invA" ? "Les points sont alignés sur une droite qui passe par l’origine. On en conclut que…" : "Les points sont alignés sur une droite qui passe par l’origine. On en conclut que…",
-        forme === "invA" ? "$L$ est proportionnelle à $1/a$ : la relation $\\theta=\\lambda/a$ est vérifiée" : "$L$ est proportionnelle à $D$ : l’angle $\\theta$ ne dépend pas de $D$",
+        forme === "invA" ? "$L$ est proportionnelle à $1/a$, comme le prévoit $\\theta=\\lambda/a$" : "$L$ est proportionnelle à $D$ : l’angle $\\theta$ ne dépend pas de $D$",
         forme === "invA"
-          ? [{ t: "$L$ est proportionnelle à $a$ : la relation $\\theta=\\lambda/a$ n’est pas vérifiée", fb: "Quand $a$ diminue, la tache s’élargit : $L$ est proportionnelle à $1/a$, pas à $a$.", erreur: "relation inversée" }, { t: "$L$ ne dépend pas de $a$ : la relation $\\theta=\\lambda/a$ n’est pas vérifiée", fb: "$L$ dépend de $a$ : la tache n’est pas l’ombre de la fente, c’est l’éventail de la diffraction.", erreur: "tache prise pour une ombre" }]
+          ? [{ t: "$L$ est proportionnelle à $a$, comme le prévoit $\\theta=\\lambda/a$", fb: "Quand $a$ diminue, la tache s’élargit : $L$ est proportionnelle à $1/a$, pas à $a$.", erreur: "relation inversée" }, { t: "$L$ ne dépend pas de $a$, comme le prévoit $L=2D\\theta$", fb: "$a$ n’est pas écrit dans $L=2D\\theta$, mais $\\theta=\\lambda/a$ en dépend. Si $L$ ne dépendait pas de $a$, la droite serait horizontale.", erreur: "dépendance de θ en a oubliée" }]
           : [{ t: "$L$ est proportionnelle à $D$ : l’angle $\\theta$ double quand $D$ double", fb: "L’angle ne change pas : c’est la largeur de la tache qui est proportionnelle à $D$.", erreur: "relation inversée" }, { t: "$L$ ne dépend pas de $D$ : la tache est une ombre", fb: "La tache s’élargit quand $D$ augmente : ce n’est pas une ombre, c’est l’éventail de la diffraction.", erreur: "tache prise pour une ombre" }], "droite par l’origine");
       return { enonce, figure: fig, questions: [q1, qa, qb], correction: corr };
     },
@@ -309,12 +309,11 @@ export const EXERCICES = [
     titre: "Le montage de diffraction",
     niveau: 2,
     capacites: C("1.1.3.11"),
-    erreurs: ["élément indispensable jugé inutile", "ordre du montage inversé", "écran contre la fente", "une fente donnerait des anneaux", "tache alignée comme la fente", "laser dirigé vers un œil", "précaution confondue avec un confort d’observation"],
+    erreurs: ["faisceau élargi pris pour un étalement", "élément indispensable jugé inutile", "ordre du montage inversé", "écran contre la fente", "une fente donnerait des anneaux", "tache alignée comme la fente", "laser dirigé vers un œil", "précaution confondue avec un confort d’observation"],
     gen(h) {
-      const intrus = h.pick(["une lentille", "un prisme", "un récepteur à ultrasons"]);
-      const q1 = qcm(h, "On veut mettre en évidence la diffraction d’un laser par une fente. Un seul de ces éléments n’a pas sa place dans le montage :", intrus,
-        [{ t: "un écran", fb: "L’écran reçoit la figure de diffraction : il est indispensable.", erreur: "élément indispensable jugé inutile" }, { t: "une fente de largeur réglable", fb: "La fente est l’objet diffractant : elle est indispensable.", erreur: "élément indispensable jugé inutile" }], "les éléments du montage");
-      const q2 = qcm(h, "Le long du banc, de la source vers l’écran, l’ordre est…", "laser, fente, écran loin de la fente",
+      const q1 = qcm(h, "Avec le même laser et le même écran, on veut une tache centrale plus large. Il faut…", "refermer un peu la fente",
+        [{ t: "ouvrir un peu la fente", fb: "Tu prends la tache pour l’ombre de la fente. Une fente plus large étale moins la lumière : la tache rétrécit.", erreur: "faisceau élargi pris pour un étalement" }, { t: "retirer la fente du banc", fb: "Sans fente, rien ne diffracte : le faisceau garde presque sa largeur. C’est la fente étroite qui étale la lumière.", erreur: "élément indispensable jugé inutile" }], "régler la largeur de la tache");
+      const q2 = qcm(h, "Le long du banc, en partant de la source, l’ordre est…", "laser, fente, écran loin de la fente",
         [{ t: "laser, écran, fente", fb: "L’écran doit recevoir la lumière après la fente : il vient en dernier.", erreur: "ordre du montage inversé" }, { t: "laser, fente, écran collé à la fente", fb: "Collé à la fente, l’écran ne montre pas l’étalement : l’éventail n’a pas la place de s’ouvrir. L’écran doit être loin.", erreur: "écran contre la fente" }], "l’ordre des éléments");
       const hor = h.int(0, 1) === 0, secu = h.int(0, 1) === 0;
       const q3 = secu
@@ -326,7 +325,7 @@ export const EXERCICES = [
         enonce: "<p>On veut réaliser le montage qui met en évidence la diffraction de la lumière par une fente.</p>",
         questions: [q1, q2, q3],
         correction: [
-          { t: `${intrus[0].toUpperCase()}${intrus.slice(1)} n’a pas sa place : le montage est un laser, une fente, un écran et une règle.` },
+          { t: "$\\theta=\\lambda/a$ : à laser et écran inchangés, une fente plus étroite donne une tache plus large." },
           { t: "L’écran est placé loin de la fente, perpendiculairement à l’axe : l’éventail a la place de s’ouvrir." },
           { t: secu ? "Un faisceau laser peut blesser l’œil : on ne le dirige jamais vers un œil." : `La lumière s’étale perpendiculairement à la fente : fente ${hor ? "horizontale" : "verticale"}, taches ${hor ? "verticales" : "horizontales"}.` },
         ],
@@ -340,7 +339,7 @@ export const EXERCICES = [
     titre: "Problème : la lumière dans un milieu transparent",
     niveau: 3,
     capacites: C("1.1.3.4", "1.1.3.7", "1.1.3.8", "1.1.3.9", "1.1.3.10"),
-    erreurs: ["v/c au lieu de c/v", "n·c au lieu de c/n", "n·λ₀ au lieu de λ₀/n", "λ inchangée d’un milieu à l’autre", "rapport L'/L au lieu de L/L'", "longueur d’onde du vide utilisée dans le milieu", "célérité du vide gardée", "produit au lieu du quotient", "durée non convertie", "durée divisée par la longueur", "célérité divisée par la longueur", "terme dispersif négligé", "dispersion niée", "dispersif pris pour absorbant"],
+    erreurs: ["v/c au lieu de c/v", "n·c au lieu de c/n", "n·λ₀ au lieu de λ₀/n", "λ inchangée d’un milieu à l’autre", "rapport L'/L au lieu de L/L'", "longueur d’onde du vide utilisée dans le milieu", "longueur d’onde du milieu utilisée pour le vide", "célérité du vide gardée", "produit au lieu du quotient", "durée non convertie", "durée divisée par la longueur", "célérité divisée par la longueur", "terme dispersif négligé", "dispersion niée", "dispersif pris pour absorbant", "n/c au lieu de c/n"],
     gen(h) {
       const forme = h.pick(["prisme", "liquide", "fibre", "fibre-disp"]);
       let enonce, qs, corr;
@@ -352,9 +351,9 @@ export const EXERCICES = [
         enonce = `<p>Un prisme en verre est éclairé successivement par une radiation jaune ($\\lambda_{0j}=${nb(l0 * 1e9, 0)}\\ ${m("nm")}$ dans le vide, $\\lambda_j=${nb(lj * 1e9, 0)}\\ ${m("nm")}$ dans le verre) et une radiation rouge ($\\lambda_{0r}=${nb(l0r * 1e9, 0)}\\ ${m("nm")}$ dans le vide, $\\lambda_r=${nb(lr * 1e9, 0)}\\ ${m("nm")}$ dans le verre). On donne $c=3{,}00\\times10^{8}\\ ${UV}$.</p>`;
         qs = [
           nombre("Calculer la fréquence $\\nu_j$ de la radiation jaune, en hertz.", nuJ, TOL, "Hz", "$\\lambda_0=\\dfrac{c}{\\nu}$ : la longueur d’onde dans le vide, en mètres.",
-            pieges(nuJ, TOL, [{ v: CL / lj, fb: "Tu as pris la longueur d’onde dans le verre. La fréquence se calcule avec la longueur d’onde dans le vide : $\\nu=c/\\lambda_0$.", erreur: "longueur d’onde du vide utilisée dans le milieu" }, { v: CL * l0, fb: "Tu as multiplié $c$ par $\\lambda_0$. La fréquence est $c/\\lambda_0$.", erreur: "produit au lieu du quotient" }]), "ν = c/λ₀"),
+            pieges(nuJ, TOL, [{ v: CL / lj, fb: "Tu as pris la longueur d’onde dans le verre. La fréquence se calcule avec la longueur d’onde dans le vide : $\\nu=c/\\lambda_0$.", erreur: "longueur d’onde du milieu utilisée pour le vide" }, { v: CL * l0, fb: "Tu as multiplié $c$ par $\\lambda_0$. La fréquence est $c/\\lambda_0$.", erreur: "produit au lieu du quotient" }]), "ν = c/λ₀"),
           nombre("Calculer la célérité $v_j$ de la radiation jaune dans le verre, en $\\mathrm{m\\cdot s^{-1}}$.", vJ, TOL, "m·s⁻¹", "Dans le verre, la fréquence ne change pas : $v=\\lambda\\,\\nu$.",
-            pieges(vJ, TOL, [{ v: CL, fb: "Tu as gardé la célérité du vide, ou pris la longueur d’onde du vide : dans le verre, $v=\\lambda\\nu$ avec $\\lambda$ dans le verre, et la lumière va moins vite.", erreur: "célérité du vide gardée" }]), "v = λ·ν"),
+            pieges(vJ, TOL, [{ v: CL, fb: "Tu as gardé la célérité du vide, ou pris la longueur d’onde du vide : dans le verre, $v=\\lambda\\nu$ avec $\\lambda$ dans le verre, et la lumière va moins vite.", erreur: "longueur d’onde du vide utilisée dans le milieu" }]), "v = λ·ν"),
           qcm(h, `Dans le verre, la radiation rouge a pour célérité $v_r=${S3(vR)}\\ ${UV}$. Comparée à la valeur de $v_j$ de la question précédente, cela met en évidence que le verre est…`, "dispersif : la célérité dépend de la fréquence",
             [{ t: "absorbant : il atténue la lumière", fb: "Dispersif parle de la célérité, pas de l’absorption.", erreur: "dispersif pris pour absorbant" }, { t: "non dispersif : la célérité est la même", fb: "Les deux célérités sont différentes : la célérité dépend de la fréquence.", erreur: "dispersion niée" }], "un prisme dispersif"),
         ];
@@ -382,7 +381,7 @@ export const EXERCICES = [
           nombre("Calculer la célérité $v$ de la lumière dans la fibre, en $\\mathrm{m\\cdot s^{-1}}$.", v, TOL, "m·s⁻¹", "$v=\\dfrac{\\ell}{\\tau}$, avec $\\tau$ en secondes.",
             pieges(v, TOL, [{ v: tau / ell, fb: "Tu as divisé la durée par la longueur. Une célérité est une distance divisée par une durée.", erreur: "durée divisée par la longueur" }, { v: ell / (tau * 1e6), fb: "Tu as gardé $\\tau$ en microsecondes : convertis-la en secondes.", erreur: "durée non convertie" }]), "v = ℓ/τ"),
           nombre("Calculer l’indice $n$ de la fibre.", n, TOL, "", "$n=\\dfrac{c}{v}$, sans unité.",
-            pieges(n, TOL, [{ v: v / CL, fb: "Tu as divisé $v$ par $c$. Comme $v<c$, l’indice $c/v$ est plus grand que 1.", erreur: "v/c au lieu de c/v" }, { v: CL * v, fb: "Tu as multiplié $c$ par $v$. L’indice est le rapport $c/v$.", erreur: "n·c au lieu de c/n" }]), "n = c/v"),
+            pieges(n, TOL, [{ v: v / CL, fb: "Tu as divisé $v$ par $c$. Comme $v<c$, l’indice $c/v$ est plus grand que 1.", erreur: "v/c au lieu de c/v" }, { v: CL * v, fb: "Tu as multiplié $c$ par $v$. L’indice est le rapport $c/v$.", erreur: "produit au lieu du quotient" }]), "n = c/v"),
           nombre("Calculer la longueur d’onde $\\lambda$ de la lumière dans la fibre, en nanomètres.", lam * 1e9, TOL, "nm", "La fréquence ne change pas : $\\lambda=\\lambda_0/n$.",
             pieges(lam * 1e9, TOL, [{ v: lam0 * 1e9 * n, fb: "Tu as multiplié par $n$. La célérité diminue, la fréquence reste : $\\lambda$ diminue.", erreur: "n·λ₀ au lieu de λ₀/n" }, { v: lam0 * 1e9, fb: "Tu as gardé la longueur d’onde du vide ; dans la fibre, $\\lambda$ est plus petite.", erreur: "λ inchangée d’un milieu à l’autre" }]), "λ = λ₀/n"),
         ];
@@ -395,7 +394,7 @@ export const EXERCICES = [
           nombre("Calculer l’indice $n$ de la fibre pour cette radiation.", n2, TOLN, "", "Remplace $\\lambda_0$ par $\\lambda'_0$ en mètres dans la relation donnée.",
             pieges(n2, TOLN, [{ v: A, fb: "Tu as gardé le premier terme seul, ou laissé $\\lambda'_0$ en nanomètres, ce qui rend le second terme négligeable. Il dépend de $\\lambda'_0$ en mètres : il compte.", erreur: "terme dispersif négligé" }]), "n(λ'₀)"),
           nombre("Calculer la célérité $v$ de cette radiation dans la fibre, en $\\mathrm{m\\cdot s^{-1}}$.", v2, TOL, "m·s⁻¹", "$n=\\dfrac{c}{v}$ : isole $v$.",
-            pieges(v2, TOL, [{ v: CL * n2, fb: "Tu as multiplié $c$ par $n$. Dans la fibre, la lumière va moins vite que dans le vide.", erreur: "n·c au lieu de c/n" }, { v: n2 / CL, fb: "Tu as inversé le rapport : $v=c/n$.", erreur: "v/c au lieu de c/v" }]), "v = c/n"),
+            pieges(v2, TOL, [{ v: CL * n2, fb: "Tu as multiplié $c$ par $n$. Dans la fibre, la lumière va moins vite que dans le vide.", erreur: "n·c au lieu de c/n" }, { v: n2 / CL, fb: "Tu as inversé le rapport : $v=c/n$.", erreur: "n/c au lieu de c/n" }]), "v = c/n"),
           nombre("Calculer la durée $\\tau'$ que met cette radiation à traverser la fibre, en microsecondes.", tau2 * 1e6, TOL, "µs", "$\\tau'=\\dfrac{\\ell}{v}$.",
             pieges(tau2 * 1e6, TOL, [{ v: (v2 / ell) * 1e6, fb: "Tu as divisé $v$ par $\\ell$. Une durée est la distance divisée par la célérité.", erreur: "célérité divisée par la longueur" }, { v: tau2 * 1e3, fb: "Tu as donné la durée en millisecondes : la question demande des microsecondes.", erreur: "durée non convertie" }]), "τ' = ℓ/v"),
         ];

@@ -115,7 +115,7 @@ return monterLecon(root, (ctx) => {
   const BEATS = [
     { name: "Ce qu’il faut savoir", court: "Savoir" },
     { name: "L’énigme", court: "Énigme" },
-    { name: "Une onde, mais laquelle", court: "Onde" },
+    { name: "Nature de la lumière", court: "Nature" },
     { name: "La longueur d’onde de la lumière", court: "λ" },
     { name: "L’éventail derrière la fente", court: "Éventail" },
     { name: "Un obstacle", court: "Obstacle" },
@@ -498,7 +498,7 @@ return monterLecon(root, (ctx) => {
           [`${s25F1} ${um}`, false, "Tu as multiplié *c* par l’indice. Dans un milieu matériel, la lumière va moins vite que dans le vide.", "L’indice est *n* = *c*/*v* : isole *v*."],
           [`${s25F2} ${um}`, false, "Tu as gardé la célérité du vide. Dans le liquide, la lumière va moins vite.", "L’indice est *n* = *c*/*v* : isole *v*."],
         ]),
-        apres: { html: `<p><i>v</i><sub>L</sub> = <i>c</i>/<i>n</i><sub>L</sub> = ${cS}·10<sup>8</sup>/${s25n} = ${s25v} m.s<sup>−1</sup>.</p>` },
+        apres: { html: `<p><i>v</i><sub>L</sub> = <i>c</i>/<i>n</i><sub>L</sub> = ${cS}·10<sup>8</sup>/${s25n} = ${s25v} ${um}.</p>` },
       } },
 
     /* ===== 11. Bilan (4 étapes) ===== */
@@ -606,7 +606,7 @@ return monterLecon(root, (ctx) => {
     const g = bet("newton-pari"); if (g != null) bets.push(g ? "tu avais vu que le second prisme ne crée aucune couleur" : "le rouge resté rouge t’avait surpris");
     const revoir = vko.map((x) => x.sujet).filter(Boolean);
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/lumiere/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Aspect ondulatoire, monochromatique, spectre visible, fréquence inchangée, dispersion : exercice 1.</li><li>*λ* = *c*/*ν*, *n* = *c*/*v*, *λ* = *λ*_{0}/*n* : exercice 2.</li><li>*θ* = *λ*/*a*, unités, comparer deux fentes : exercice 3.</li><li>La largeur de la tache, le fil, la direction des taches : exercice 4.</li><li>Un document : la droite de *L*, la pente : exercice 5.</li><li>Le montage : exercice 6.</li><li>Un problème dans un milieu transparent : exercice 7.</li></ol></div>`)}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix(`<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Aspect ondulatoire, monochromatique, spectre visible, fréquence inchangée, dispersion : exercice 1.</li><li>*λ* = *c*/*ν*, *n* = *c*/*v*, *λ* = *λ*_{0}/*n* : exercice 2.</li><li>*θ* = *λ*/*a*, unités, changer de laser ou reculer l’écran : exercice 3.</li><li>La largeur de la tache, le fil, la direction des taches : exercice 4.</li><li>Un document : la droite de *L*, la pente : exercice 5.</li><li>Le montage : exercice 6.</li><li>Un problème dans un milieu transparent : exercice 7.</li></ol></div>`)}</details>`;
   }
 
   /* ---------- le curseur : a (glisse-a) ---------- */
