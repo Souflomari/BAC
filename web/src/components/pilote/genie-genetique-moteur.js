@@ -412,9 +412,9 @@ export function monterPilote(root) {
           label: "Ligne 3",
           apres: { html: "La déduction nomme la modification génétique, avec ses trois éléments : un gène étranger, exprimé, transmis. (0,5 pt, indicatif)" },
           ...VF([
-            ["La bactérie du lot 1 a reçu un gène étranger, l’exprime et le transmet : c’est une modification génétique", true, "Oui : un gène étranger est exprimé, et ses cellules filles le porteront."],
-            ["Les lots 1 et 2 ont subi une modification génétique de même effet : ils ont tous deux un plasmide", false, "Le lot 2 a reçu le gène de résistance, pas le gène humain : il ne fabrique pas la protéine. Seul le lot 1 a reçu le gène humain et l’exprime.", "Les lots 1 et 2 fabriquent-ils la même protéine ?"],
-            ["L’antibiotique a provoqué la fabrication de la protéine : elle apparaît avec lui", false, "L’antibiotique trie les bactéries, il ne fait rien fabriquer. La protéine vient du gène du plasmide.", "L’antibiotique crée-t-il quelque chose, ou sert-il à trier ?"]]),
+            ["Elle a reçu un gène étranger, l’exprime et le transmet : c’est une modification génétique", true, "Oui : un gène étranger est exprimé, et ses cellules filles le porteront."],
+            ["Elle a reçu un plasmide, comme celle du lot 2 : c’est une modification génétique de même effet", false, "Le lot 2 a reçu le gène de résistance, pas le gène humain : il ne fabrique pas la protéine. Seul le lot 1 a reçu le gène humain et l’exprime.", "Les lots 1 et 2 fabriquent-ils la même protéine ?"],
+            ["Elle a réagi à l’antibiotique, qui lui fait fabriquer la protéine : c’est une adaptation", false, "L’antibiotique trie les bactéries, il ne fait rien fabriquer. La protéine vient du gène du plasmide.", "L’antibiotique crée-t-il quelque chose, ou sert-il à trier ?"]]),
         } },
       { cle: "bac-p1-vf", beat: 9, scene: "bac", set: bc({ c: 1 }), sujet: "le plasmide, une définition de la Partie I",
         text: ["Une question réelle de la Partie I : session de rattrapage 2024, question III, proposition d.", "« Le plasmide est une molécule d’ADN circulaire indépendante du chromosome bactérien. »", { t: "Écris :", fort: true }],

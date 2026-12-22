@@ -62,7 +62,7 @@ export const GENIE_GENETIQUE: CatalogueLecon = {
     "bac-enzyme": { capacites: C1, juste: 0, options: [{ t: "Le plasmide a un site EcoRI : on", e: "aucune" }, { t: "Le plasmide porte un site BamHI", e: "gg.deux-enzymes" }, { t: "On coupe le gène avec EcoRI et o", e: "gg.coupure-collage-confondus" }] },
     "bac-2": { capacites: C12, juste: 0, options: [{ t: "Les lots 1 et 2 poussent, pas le", e: "aucune" }, { t: "Le lot 1 pousse, pas les lots 2", e: "gg.pousse-produit" }, { t: "Les lots 1, 2 et 3 poussent tous", e: "gg.donnees-non-exploitees" }] },
     "bac-2-prot": { capacites: C12, juste: 0, options: [{ t: "Le plasmide du lot 1 porte le gè", e: "aucune" }, { t: "Un plasmide suffit : toute bacté", e: "gg.plasmide-suffit" }, { t: "La bactérie du lot 1 est devenue", e: "gg.bacterie-humaine" }] },
-    "bac-2-concl": { capacites: C12, juste: 0, options: [{ t: "La bactérie du lot 1 a reçu un g", e: "aucune" }, { t: "Les lots 1 et 2 ont subi une mod", e: "gg.modification-lots-confondus" }, { t: "L’antibiotique a provoqué la fab", e: "gg.antibiotique-provoque" }] },
+    "bac-2-concl": { capacites: C12, juste: 0, options: [{ t: "Elle a reçu un gène étranger, l’", e: "aucune" }, { t: "Elle a reçu un plasmide, comme c", e: "gg.modification-lots-confondus" }, { t: "Elle a réagi à l’antibiotique, q", e: "gg.antibiotique-provoque" }] },
     "bac-p1-vf": { capacites: C1, juste: 0, options: [{ t: "(d, Vrai) : un anneau d’ADN, à p", e: "aucune" }, { t: "(d, Faux) : le plasmide fait par", e: "gg.plasmide-chromosome" }, { t: "(d, Faux) : le plasmide est une", e: "gg.plasmide-arn" }] },
   },
   gabarits: {
