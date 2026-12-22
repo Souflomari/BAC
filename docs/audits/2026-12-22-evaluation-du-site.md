@@ -15,6 +15,10 @@ pas où en est l'élève, et les sujets d'examen ne sont pas présentés comme l
 - Téléphone : plus de débordement à 360 px, cibles de 44 px, numéros d'exercices sur une ligne, scène réduite sur petit écran.
 - Un titre principal (h1) dans chaque leçon ; une page `/confidentialite` ; « Effacer mes données » efface tout.
 
+- Chaque chapitre ouvre d'abord sur ses leçons interactives, puis sur son cours écrit ; le cours renvoie à la leçon (point 1).
+- « Un exercice fait pour la déjouer » ouvre l'exercice annoncé (point 3) ; les exercices déjà faits se retrouvent (point 4).
+- La page des examens dit quels sujets manquent (point 10).
+
 ## Bloque encore le lancement
 
 - **Les sujets affichés ne sont pas ceux du jour J.** Physique-chimie (22 épreuves) : aucune figure, les courbes sont

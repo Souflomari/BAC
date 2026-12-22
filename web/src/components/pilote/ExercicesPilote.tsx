@@ -19,7 +19,7 @@
  * bilan : leur état vit dans le composant, qui n'expose rien.
  */
 
-import { journal } from "@/lib/journal";
+import { journal, lireJournal } from "@/lib/journal";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useHydrated } from "@/lib/useHydrated";
@@ -87,18 +87,58 @@ const etatNeuf = (graine: number, n: number): EtatEx => ({
 const lettre = (i: number) => String.fromCharCode(97 + i);
 const libelleCadre = (s: string) => typo(s.trim().replace(/\s*[;,]\s*$/, ".")).replace(/(\p{L})'(\p{L})/gu, "$1’$2");
 
-function bilan(e: EtatEx | undefined, nq: number): "premier" | "apres" | "corrige" | "nonfait" {
+type Bilan = "premier" | "apres" | "corrige" | "encours" | "nonfait";
+
+function bilan(e: EtatEx | undefined, nq: number): Bilan {
   if (!e || (e.q.every((q) => q.essais === 0) && !e.correction)) return "nonfait";
   const tout = e.q.length === nq && e.q.every((q) => q.juste);
   if (tout && !e.corrigeAvant && e.q.every((q) => q.essais === 1) && !e.indices.length) return "premier";
   if (tout && !e.corrigeAvant) return "apres";
-  return "corrige";
+  return e.corrigeAvant || e.correction ? "corrige" : "encours";
+}
+
+/**
+ * Ce que l'élève a déjà fait lors d'une visite précédente, relu dans le journal de l'appareil : pour chaque
+ * exercice, le bilan de son dernier tirage commencé. Les nombres changent à chaque visite, donc les réponses ne
+ * sont pas remises ; seul le résultat l'est. Le nombre de questions vient du tirage lui-même, refait avec sa graine.
+ */
+function dejaFait(nom: string, exercices: Gabarit[]): Record<string, Bilan> {
+  const derniers = new Map<string, { graine: number; e: EtatEx }>();
+  for (const v of lireJournal()) {
+    if (v.notion !== nom || typeof v.gabarit !== "string" || typeof v.graine !== "number") continue;
+    let d = derniers.get(v.gabarit);
+    if (!d || d.graine !== v.graine) derniers.set(v.gabarit, (d = { graine: v.graine, e: etatNeuf(v.graine, 0) }));
+    const { e } = d;
+    const j = typeof v.question === "number" ? v.question : 0;
+    if (v.type === "exo_reponse") {
+      while (e.q.length <= j) e.q.push({ saisie: "", choix: null, essais: 0, juste: false, message: null });
+      e.q[j] = { ...e.q[j], essais: e.q[j].essais + 1, juste: e.q[j].juste || v.juste === true };
+    } else if (v.type === "exo_indice") e.indices.push(j);
+    else if (v.type === "exo_correction") {
+      e.correction = true;
+      if (v.tout_juste !== true) e.corrigeAvant = true;
+    }
+  }
+  const s: Record<string, Bilan> = {};
+  for (const x of exercices) {
+    const d = derniers.get(x.id);
+    if (!d) continue;
+    let nq = d.e.q.length;
+    try {
+      nq = x.gen(hasard(d.graine)).questions.length;
+    } catch {
+      /* l'exercice a changé depuis : on garde le nombre de questions vues */
+    }
+    s[x.id] = bilan(d.e, nq);
+  }
+  return s;
 }
 
 const LIBELLE_BILAN = {
   premier: "réussi du premier coup",
   apres: "réussi après une erreur ou un indice",
   corrige: "correction consultée",
+  encours: "commencé",
   nonfait: "pas encore fait",
 };
 
@@ -144,11 +184,27 @@ export function ExercicesPilote({
   const [grainesDoc, setGrainesDoc] = useState<number[]>([]);
   const [ouverts, setOuverts] = useState<number[]>([]);
   const [etats, setEtats] = useState<EtatEx[]>([]);
+  const [deja, setDeja] = useState<Record<string, Bilan>>({});
 
   // les nombres ne se tirent qu'une fois dans le navigateur (le serveur ne rend pas d'exercice)
   useEffect(() => {
     if (pret && !etats.length) setEtats(exercices.map(() => etatNeuf(nouvelleGraine(), 0)));
   }, [pret, etats.length, exercices]);
+  // à l'ouverture : l'exercice demandé par l'adresse (`?exercice=<id>`), sinon le premier pas encore fait
+  useEffect(() => {
+    if (!pret || !exercices.length) return;
+    const passe = dejaFait(nom, exercices);
+    setDeja(passe);
+    const demande = new URLSearchParams(window.location.search).get("exercice");
+    const vise = demande ? exercices.findIndex((x) => x.id === demande) : -1;
+    const suivant = exercices.findIndex((x) => (passe[x.id] ?? "nonfait") === "nonfait" || passe[x.id] === "encours");
+    setK(vise >= 0 ? vise : Math.max(0, suivant));
+  }, [pret, exercices, nom]);
+  // le résultat d'un exercice : celui de cette visite s'il est commencé, sinon celui d'avant
+  const bilanDe = (i: number): Bilan => {
+    const b = bilan(etats[i], etats[i]?.q.length ?? 0);
+    return b === "nonfait" ? (deja[exercices[i]?.id] ?? b) : b;
+  };
   useEffect(() => {
     if (pret && D && grainesDoc.length !== D) setGrainesDoc(documents.map(() => nouvelleGraine()));
   }, [pret, D, documents, grainesDoc.length]);
@@ -307,7 +363,7 @@ export function ExercicesPilote({
       </div>
       <ol ref={suivi} className="exos-suivi" aria-label="Les exercices">
         {exercices.map((x, i) => {
-          const b = bilan(etats[i], etats[i]?.q.length ?? 0);
+          const b = bilanDe(i);
           const sep = (x.seance ?? 1) > 1 && (exercices[i - 1]?.seance ?? 1) !== x.seance;
           return (
             <li key={x.id} className={sep ? "exos-sep" : undefined} data-seance={sep ? `séance ${x.seance}` : undefined}>
@@ -398,8 +454,8 @@ export function ExercicesPilote({
 
   if (!ex) {
     const vues = etats.flatMap((x) => x.erreurs);
-    const compte = { premier: 0, apres: 0, corrige: 0, nonfait: 0 };
-    exercices.forEach((_, i) => compte[bilan(etats[i], etats[i].q.length)]++);
+    const compte = { premier: 0, apres: 0, corrige: 0, encours: 0, nonfait: 0 };
+    exercices.forEach((_, i) => compte[bilanDe(i)]++);
     return (
       <div className="exos" data-exercices={nom}>
         {barre}
@@ -408,7 +464,7 @@ export function ExercicesPilote({
           <h2 className="exos-h">Ce que tu sais faire</h2>
           <ul className="exos-bilan">
             {exercices.map((x, i) => {
-              const b = bilan(etats[i], etats[i].q.length);
+              const b = bilanDe(i);
               return (
                 <li key={x.id} className={`b-${b}`}>
                   <span className="exos-bilan-n">{i + 1}</span>
@@ -422,7 +478,8 @@ export function ExercicesPilote({
           </ul>
           <p className="exos-texte">
             {compte.premier} du premier coup, {compte.apres} après une erreur ou un indice, {compte.corrige} avec la
-            correction, {compte.nonfait} pas encore faits.
+            correction, {compte.encours > 0 ? `${compte.encours} commencé${compte.encours > 1 ? "s" : ""}, ` : ""}
+            {compte.nonfait} pas encore fait{compte.nonfait > 1 ? "s" : ""}.
           </p>
           {D > 0 && (
             <p className="exos-petit">
@@ -450,6 +507,7 @@ export function ExercicesPilote({
                 setEtats(exercices.map(() => etatNeuf(nouvelleGraine(), 0)));
                 setGrainesDoc(documents.map(() => nouvelleGraine()));
                 setOuverts([]);
+                setDeja({});
                 setK(0);
               }}
             >

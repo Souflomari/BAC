@@ -69,7 +69,7 @@ function sansDoublons(b: Bilan, libelles: Record<string, string>): Bilan {
 
 const pluriel = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
 
-const lienCible = (a: Action) => (a.cible.type === "etape" ? `/pilote/${a.cible.lecon}` : `/pilote/${a.cible.lecon}/exercices`);
+const lienCible = (a: Action) => (a.cible.type === "etape" ? `/pilote/${a.cible.lecon}` : `/pilote/${a.cible.lecon}/exercices?exercice=${encodeURIComponent(a.cible.gabarit)}`);
 
 function Marque({ classe }: { classe: string }) {
   return <span aria-hidden="true" className={cn("mt-[0.55em] inline-block h-2 w-2 shrink-0", classe)} />;
@@ -291,7 +291,7 @@ function Erreur({ d, aPrerequis }: { d: DiagnosticConception; aPrerequis: boolea
             </Link>
           ) : null}
           {exo ? (
-            <Link href={`/pilote/${exo[0]}/exercices`} className={lienDiscret}>
+            <Link href={`/pilote/${exo[0]}/exercices?exercice=${encodeURIComponent(exo[1])}`} className={lienDiscret}>
               {fr(`Un exercice fait pour la déjouer`)}
             </Link>
           ) : null}

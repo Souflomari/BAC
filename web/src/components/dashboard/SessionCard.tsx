@@ -30,6 +30,8 @@
 import { Link } from "@/components/ui/Lien";
 import { sessionFromState } from "@/lib/session";
 import { useFiliere } from "@/lib/useFiliere";
+import { chapterInFiliere, type SubjectId } from "@/lib/curriculum";
+import { pilotesDuChapitre } from "@/lib/pilotes";
 import { useStudentState } from "@/lib/student-state";
 import { subjectLabel, subjectLabelCourt, notionHref } from "@/lib/subjects";
 import { Icon } from "@/components/ui/Icon";
@@ -43,6 +45,12 @@ export function SessionCard({ notions }: { notions: NotionMeta[] }) {
   if (!session) return null;
 
   const { notion } = session;
+  // une notion qui commence s'ouvre par sa leçon interactive quand elle existe ; le cours écrit reste
+  // accessible depuis la page de la matière
+  const pilote =
+    session.kind === "start"
+      ? pilotesDuChapitre(notion.subject as SubjectId, notion.slug).find((p) => chapterInFiliere(p, mounted ? filiere : null))
+      : undefined;
 
   return (
     <section aria-label="La session du jour">
@@ -58,20 +66,20 @@ export function SessionCard({ notions }: { notions: NotionMeta[] }) {
               {subjectLabelCourt(notion.subject)}
             </span>
             <span aria-hidden>·</span>
-            <span>Leçon</span>
+            <span>{pilote ? "Leçon interactive" : "Leçon"}</span>
           </p>
-          {notion.readingMinutes ? (
+          {notion.readingMinutes && !pilote ? (
             <p className="tnum normal-case tracking-normal text-body-sm font-normal text-tertiary">
               ≈ {notion.readingMinutes} min de lecture
             </p>
           ) : null}
         </div>
         <h2 className="mt-3 max-w-[24ch] font-display text-h1 font-bold text-primary">
-          {notion.title}
+          {pilote?.titre ?? notion.title}
         </h2>
         <p className="mt-3 max-w-lead text-body-lg text-secondary">
           {session.kind === "start" ? (
-            <>Nouvelle notion, à prendre depuis le début.</>
+            pilote ? <>Nouvelle leçon, étape par étape, puis ses exercices.</> : <>Nouvelle notion, à prendre depuis le début.</>
           ) : (
             <>
               Reprise à « {session.position} », section {session.step} sur{" "}
@@ -98,7 +106,7 @@ export function SessionCard({ notions }: { notions: NotionMeta[] }) {
         )}
 
         <Link
-          href={notionHref(notion.subject, notion.slug)}
+          href={pilote ? `/pilote/${pilote.cle}` : notionHref(notion.subject, notion.slug)}
           data-primary-action=""
           className={cn("mt-6 w-full justify-center bp-medium:w-auto btn-primary focus-ring")}
         >
