@@ -58,14 +58,14 @@ export const EXERCICES = [
     titre: "Les règles de calcul sur exp",
     niveau: 1,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["e^{a+b} = eᵃ + eᵇ", "eᵃeᵇ = e^{ab}", "e^{−a} = −eᵃ"],
+    erreurs: ["e^{a+b} = eᵃ + eᵇ", "eᵃeᵇ = e^{ab}", "e^{−a} = −eᵃ", "diviser par eʳ en ajoutant r", "(eᵃ)ⁿ = n eᵃ", "(eᵃ)ⁿ = e^{a+n}", "e^{−a} = eᵃ"],
     gen(h) {
       let p, q, r;
       do {
         p = h.int(-5, 5);
         q = h.int(-5, 5);
         r = h.int(-5, 5);
-      } while (!p || !q || !r || Math.abs(q) < 2 || p * q === p + q || p * q - r === p + q - r);
+      } while (!p || !q || !r || Math.abs(q) < 2 || p * q === p + q || p * q - r === p + q - r || p * q - r === p + q + r);
       const k = p + q - r;
       const somme = h.melange([
         { t: `$${ep(p)} \\times ${ep(q)}$`, ok: true },
@@ -116,7 +116,7 @@ export const EXERCICES = [
     titre: "exp et ln, l’aller-retour",
     niveau: 1,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["e^{k ln a} = ka", "e^{−ln a} = −a", "exp(ln x) = x pour x ≤ 0"],
+    erreurs: ["e^{k ln a} = ka", "e^{−ln a} = −a", "exp(ln x) = x pour x ≤ 0", "confondre aᵏ et kᵃ", "ln(eˣ) pris pour eˣ", "e^{−ln a} = a"],
     gen(h) {
       const a = h.pick([2, 3, 5]);
       let k;
@@ -128,9 +128,9 @@ export const EXERCICES = [
         { t: `$(${k})^{${a}}$`, fb: `Tu as échangé les rôles. Le nombre $${a}$ est la base, $${k}$ l’exposant : $e^{${k}\\ln ${a}} = ${a}^{${k}}$.`, erreur: "confondre aᵏ et kᵃ" },
       ]);
       const inex = h.melange([
-        { t: "Il n’existe pas", ok: true },
-        { t: `$-${a}$`, fb: `Tu as appliqué $e^{\\ln x} = x$ à un nombre négatif. Elle exige $x > 0$ : $\\ln(-${a})$ n’existe pas.`, erreur: "exp(ln x) = x pour x ≤ 0" },
-        { t: `$${a}$`, fb: `$\\ln(-${a})$ n’existe pas : on ne peut pas poser $x = -${a}$ dans $e^{\\ln x}$.`, erreur: "exp(ln x) = x pour x ≤ 0" },
+        { t: "$x > 0$", ok: true },
+        { t: "$x \\in \\mathbb{R}$", fb: `Tu as appliqué $e^{\\ln x} = x$ à tous les réels. Pour $x = -${a}$, $\\ln(-${a})$ n’existe pas : l’égalité n’a pas de sens.`, erreur: "exp(ln x) = x pour x ≤ 0" },
+        { t: "$x \\ge 0$", fb: "Tu as gardé $x = 0$. Mais $\\ln 0$ n’existe pas : ln n’est définie que sur $]0,+\\infty[$.", erreur: "exp(ln x) = x pour x ≤ 0" },
       ]);
       return {
         enonce: "<p>exp et ln se défont l’une l’autre, chacune là où elle est définie.</p>",
@@ -155,7 +155,7 @@ export const EXERCICES = [
               { v: a, fb: `Le signe de l’exposant compte : $e^{-\\ln ${a}}$ est l’inverse de $e^{\\ln ${a}} = ${a}$.`, erreur: "e^{−ln a} = a" },
             ],
           },
-          { type: "qcm", q: `Que vaut $e^{\\ln(-${a})}$ ?`, options: inex },
+          { type: "qcm", q: "Pour quels réels $x$ a-t-on $e^{\\ln x} = x$ ?", options: inex },
         ],
         correction: [
           { tex: `e^{${k}\\ln ${a}} = e^{\\ln(${a}^{${k}})} = ${a}^{${k}}`, r: "$k\\ln a = \\ln(a^k)$, puis exp défait ln." },
@@ -173,7 +173,7 @@ export const EXERCICES = [
     titre: "Une équation avec une exponentielle",
     niveau: 1,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["x = ln(−k) quand k ≤ 0 (au lieu de l’absence de solution)", "ln d’un négatif", "ln 0 pris pour un nombre", "eᵘ = 0 pris pour u = 0", "diviser par a oublié", "x = eᵏ", "absence de solution conclue à tort"],
+    erreurs: ["ln d’un négatif", "ln 0 pris pour un nombre", "eᵘ = 0 pris pour u = 0", "diviser par a oublié", "x = eᵏ", "absence de solution conclue à tort", "x = ln(−k) quand k ≤ 0", "signe de b mal changé"],
     gen(h) {
       const a = h.pick([-3, -2, -1, 1, 2, 3]);
       const b = h.pick([-4, -3, -2, -1, 1, 2, 3, 4]);
@@ -249,7 +249,7 @@ export const EXERCICES = [
     titre: "Une inéquation avec exp des deux côtés",
     niveau: 2,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["sens renversé sans raison", "sens gardé en divisant par un négatif", "conditions d’existence ajoutées"],
+    erreurs: ["sens renversé sans raison", "sens gardé en divisant par un négatif", "conditions d’existence ajoutées", "erreur de signe sur la borne"],
     gen(h) {
       let a, c;
       do {
@@ -285,11 +285,11 @@ export const EXERCICES = [
           },
           {
             type: "qcm",
-            q: "Faut-il écrire des conditions d’existence avant de résoudre ?",
+            q: "Pour quels réels $x$ les deux membres existent-ils ?",
             options: h.melange([
-              { t: "Non : $e^{u}$ existe pour tout réel $u$", ok: true },
-              { t: `Oui : $${lin(a, b)} > 0$ et $${lin(c, d)} > 0$`, fb: "Tu as transféré le réflexe de ln. Ce sont les conditions d’existence de ln : $e^{u}$ existe pour tout $u$.", erreur: "conditions d’existence ajoutées" },
-              { t: "Oui : $x \\neq 0$", fb: "Aucune valeur de $x$ n’est interdite : une exponentielle est définie sur $\\mathbb{R}$.", erreur: "conditions d’existence ajoutées" },
+              { t: "Pour tout réel $x$", ok: true },
+              { t: `Si $${lin(a, b)} > 0$ et $${lin(c, d)} > 0$`, fb: "Tu as transféré le réflexe de ln. Ce sont les conditions d’existence de ln : $e^{u}$ existe pour tout $u$.", erreur: "conditions d’existence ajoutées" },
+              { t: "Seulement si $x > 0$", fb: "Tu as confondu $e^{x} > 0$ et $x > 0$. C’est l’exponentielle qui est positive : $x$ peut être négatif ou nul.", erreur: "conditions d’existence ajoutées" },
             ]),
           },
         ],
@@ -309,7 +309,7 @@ export const EXERCICES = [
     titre: "Une équation à deux exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["garder t < 0 (ln d’un négatif)", "e^{2x} = 2eˣ", "oublier de revenir de t à x", "exp au lieu de ln"],
+    erreurs: ["e^{2x} = 2eˣ", "oublier de revenir de t à x", "exp au lieu de ln", "oublier de poser t = eˣ", "garder t < 0"],
     gen(h) {
       const pool = [-4, -3, -2, -1, 1, 2, 3, 4, 5];
       let r1, r2;
@@ -385,7 +385,7 @@ export const EXERCICES = [
     titre: "Une inéquation à deux exponentielles",
     niveau: 3,
     capacites: ["maths-sexp 1.2.20", "maths-sm 1.3.13"],
-    erreurs: ["S donné en t au lieu de x", "t ≤ 0 non écarté", "signe du trinôme inversé"],
+    erreurs: ["S donné en t au lieu de x", "signe du trinôme inversé"],
     gen(h) {
       const cas = h.pick([0, 1]);
       let r1, r2;
@@ -448,7 +448,7 @@ export const EXERCICES = [
     titre: "Le signe d’une expression avec exp",
     niveau: 2,
     capacites: ["maths-sexp 1.2.22", "maths-sm 1.3.16"],
-    erreurs: ["« toujours positif car eˣ > 0 »", "eˣ − k a le signe de x − k", "eˣ − 1 > 0 partout"],
+    erreurs: ["« toujours positif car eˣ > 0 »", "eˣ − k a le signe de x − k", "eˣ − 1 > 0 partout", "eˣ − k > 0 partout", "signe d’un produit mal lu", "valeurs comptées deux fois", "signe du facteur inversé", "eˣ pris pour un facteur nul"],
     gen(h) {
       const type = h.pick([0, 1, 2]);
       if (type === 0) {
@@ -530,7 +530,7 @@ export const EXERCICES = [
     titre: "Dériver avec exp",
     niveau: 2,
     capacites: ["maths-sexp 1.2.6", "maths-sexp 1.2.22", "maths-sm 1.3.16"],
-    erreurs: ["(e^u)′ = e^u", "(eˣ)′ = x e^{x−1}", "produit dérivé comme un produit des dérivées", "uv′ oublié", "f(0) donné au lieu de f′(0)"],
+    erreurs: ["(e^u)′ = e^u", "(eˣ)′ = x e^{x−1}", "produit dérivé comme un produit des dérivées", "uv′ oublié", "f(0) donné au lieu de f′(0)", "erreur de signe dans u′v − uv′", "quotient dérivé terme à terme"],
     gen(h) {
       const type = h.pick([0, 1, 2]);
       if (type === 0) {
@@ -795,11 +795,11 @@ export const EXERCICES = [
         questions: [
           {
             type: "qcm",
-            q: "Quel couple $(x\\,;\\,y)$ est solution ?",
+            q: "Quel couple $(x\\,;\\,y)$, avec $x < y$, est solution ?",
             options: h.melange([
               { t: `$(${L(u)}\\,;\\,${L(v)})$`, ok: true },
               { t: `$(${u}\\,;\\,${v})$`, fb: `Tu as pris pour inconnues $e^{x}$ et $e^{y}$. Les inconnues sont $x$ et $y$ : $e^{x} = ${u}$ donne $x = ${L(u)}$.`, erreur: "inconnues prises pour eˣ, eʸ" },
-              { t: `$(${L(s)}\\,;\\,${L(P)})$`, fb: `Tu as lu chaque équation comme une valeur de $e^{x}$ ou de $e^{y}$. Mais $e^{x} + e^{y} = ${s}$ est une somme. On pose $t = e^{x}$ et $t' = e^{y}$ : $t + t' = ${s}$ et $tt' = ${P}$.`, erreur: "eˣ + eʸ lu comme eˣ" },
+              { t: `$(${L(Math.min(s, P))}\\,;\\,${L(Math.max(s, P))})$`, fb: `Tu as lu chaque équation comme une valeur de $e^{x}$ ou de $e^{y}$. Mais $e^{x} + e^{y} = ${s}$ est une somme. On pose $t = e^{x}$ et $t' = e^{y}$ : $t + t' = ${s}$ et $tt' = ${P}$.`, erreur: "eˣ + eʸ lu comme eˣ" },
             ]),
           },
           { type: "nombre", q: "Quelle est la plus grande des deux valeurs de $e^{x}$ et $e^{y}$ ?", reponse: v, tol: { abs: 0.01 }, indice: "Ce sont les racines de $t^{2} - st + P = 0$, avec $s$ leur somme et $P$ leur produit.", pieges: [{ v: s, fb: `$${s}$ est la somme des deux valeurs. La plus grande est une racine de $t^{2} - ${s}t + ${P}$.`, erreur: "somme prise pour une racine" }] },
@@ -822,7 +822,7 @@ export const EXERCICES = [
     niveau: 2,
     seance: 2,
     capacites: ["maths-sexp 1.2.21", "maths-sm 1.3.14"],
-    erreurs: ["facteur k oublié (réponse 1)", "∞ − ∞ pris pour 0"],
+    erreurs: ["∞ − ∞ pris pour 0", "forme 0/0 prise pour 0", "facteur k oublié", "croissances comparées à l’envers"],
     gen(h) {
       const k = h.pick([-3, -2, 2, 3, 5]);
       const m = h.pick([2, 3, 5]);
@@ -864,7 +864,7 @@ export const EXERCICES = [
     niveau: 3,
     seance: 2,
     capacites: ["maths-sexp 1.2.22", "maths-sm 1.3.16"],
-    erreurs: ["lim_{−∞}(x + a)eˣ = −∞", "signe de f′ sans eˣ > 0", "asymptote oubliée"],
+    erreurs: ["lim_{−∞}(x + a)eˣ = −∞", "asymptote oubliée", "signe du produit mal lu", "f et f′ confondues", "asymptote verticale inventée", "asymptote horizontale supposée", "e⁰ oublié", "∞ − ∞ pris pour 0", "croissances comparées à l’envers"],
     gen(h) {
       if (h.pick([false, true])) {
         const a = h.pick([1, 2, 3]);
@@ -885,11 +885,11 @@ export const EXERCICES = [
             { type: "nombre", q: "En quelle abscisse $f'$ s’annule-t-elle ?", reponse: xm, tol: { abs: 0.01 }, indice: "Dérive le produit avec $(uv)' = u'v + uv'$, puis factorise par $e^{x}$.", pieges: [{ v: -a, fb: `Tu as annulé $${xa}$ : c’est là que $f$ s’annule, pas $f'$. La dérivée est $(x + ${a + 1})e^{x}$.`, erreur: "f et f′ confondues" }] },
             {
               type: "qcm",
-              q: "La courbe de $f$ admet-elle une asymptote en $-\\infty$ ?",
+              q: "Quelle droite est asymptote à la courbe de $f$ en $-\\infty$ ?",
               options: h.melange([
-                { t: "Oui : l’axe des abscisses, $y = 0$", ok: true },
-                { t: "Non, car $f$ tend vers l’infini", fb: "Tu as oublié l’asymptote : $f(x) \\to 0$ en $-\\infty$, donc l’axe $y = 0$ est asymptote.", erreur: "asymptote oubliée" },
-                { t: `Oui : la droite $x = ${-a}$`, fb: `La droite $x = ${-a}$ est verticale : $f$ est définie en $${-a}$. L’asymptote en $-\\infty$ est horizontale.`, erreur: "asymptote verticale inventée" },
+                { t: "$y = 0$", ok: true },
+                { t: "aucune", fb: "Tu as oublié l’asymptote horizontale : une limite finie $\\ell$ en $-\\infty$ donne l’asymptote $y = \\ell$, même quand $\\ell = 0$.", erreur: "asymptote oubliée" },
+                { t: `$x = ${-a}$`, fb: `La droite $x = ${-a}$ est verticale : $f$ est définie en $${-a}$. L’asymptote en $-\\infty$ est horizontale.`, erreur: "asymptote verticale inventée" },
               ]),
             },
           ],
@@ -944,7 +944,7 @@ export const EXERCICES = [
     seance: 2,
     filieres: ["SM"],
     capacites: ["maths-sm 1.3.12", "maths-sm 1.3.15"],
-    erreurs: ["(aˣ)′ = x a^{x−1}", "(x^a)′ = ln x · x^a", "aˣ défini pour a ≤ 0"],
+    erreurs: ["(aˣ)′ = x a^{x−1}", "(x^a)′ = ln x · x^a", "aˣ défini pour a ≤ 0", "exposant sorti en facteur", "confondre aˣ et xᵃ", "(e^u)′ = e^u"],
     gen(h) {
       const a = h.pick([2, 3, 5, "1/2"]);
       const aTex = a === "1/2" ? "\\tfrac{1}{2}" : `${a}`;
@@ -952,6 +952,8 @@ export const EXERCICES = [
       const lna = a === "1/2" ? "-\\ln 2" : `\\ln ${a}`;
       const aS = a === "1/2" ? "\\left(\\tfrac{1}{2}\\right)" : `${a}`;
       const dxa = a === 2 ? "2x" : a === "1/2" ? "\\tfrac{1}{2}\\,x^{-1/2}" : `${a}\\,x^{${a - 1}}`;
+      // la même forme « facteur × puissance » que les deux leurres
+      const dxaOpt = a === 2 ? "2 \\times x^{1}" : a === "1/2" ? "\\tfrac{1}{2} \\times x^{-1/2}" : `${a} \\times x^{${a - 1}}`;
       return {
         enonce: `<p>Soit $a = ${aTex}$. On s’intéresse aux fonctions $x \\mapsto a^{x}$ et $x \\mapsto x^{a}$.</p>`,
         questions: [
@@ -959,7 +961,7 @@ export const EXERCICES = [
             type: "qcm",
             q: `Quelle est l’écriture de $${aS}^{x}$ avec l’exponentielle de base $e$ ?`,
             options: h.melange([
-              { t: `$e^{x \\times ${a === "1/2" ? "(-\\ln 2)" : `\\ln ${a}`}}$`, ok: true },
+              { t: `$e^{${a === "1/2" ? "-x \\ln 2" : `x \\ln ${a}`}}$`, ok: true },
               { t: `$e^{${a === "1/2" ? "\\frac{1}{2}" : a} \\ln x}$`, fb: "Tu as échangé les rôles : $e^{a \\ln x} = x^{a}$ (la variable est la base). Pour $a^{x}$, la variable est l’exposant : $e^{x \\ln a}$.", erreur: "confondre aˣ et xᵃ" },
               { t: `$x\\,e^{${lna}}$`, fb: "Tu as sorti $x$ en facteur. Dans $a^{x} = e^{x\\ln a}$, $x\\ln a$ est l’exposant entier de $e$.", erreur: "exposant sorti en facteur" },
             ]),
@@ -977,7 +979,7 @@ export const EXERCICES = [
             type: "qcm",
             q: `Quelle est la dérivée de $x \\mapsto x^{${aE}}$ sur $]0,+\\infty[$ ?`,
             options: h.melange([
-              { t: `$${dxa}$`, ok: true },
+              { t: `$${dxaOpt}$`, ok: true },
               { t: `$\\ln x \\times x^{${aE}}$`, fb: "Tu as dérivé comme si l’exposant variait. Ici l’exposant $a$ est fixe : $(x^{a})' = a\\,x^{a-1}$.", erreur: "(x^a)′ = ln x · x^a" },
               { t: `$${a === "1/2" ? "-\\ln 2" : `\\ln ${a}`} \\times x^{${aE}}$`, fb: "Tu as confondu $x^{a}$ et $a^{x}$. Ici $x$ est la base : la dérivée est $a\\,x^{a-1}$.", erreur: "confondre aˣ et xᵃ" },
             ]),
