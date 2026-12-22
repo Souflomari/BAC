@@ -350,7 +350,9 @@ export async function parcourir(page, hooks = {}, selection = null) {
       if (e.dis) {
         if (e.gestes) {
           immobileDepuis = null;
-          await page.locator("#body .ctl-btn:not([disabled]):visible").first().click();
+          // le bouton lu actif peut se désactiver avant le clic (dernier geste compté) : on relit l'étape au lieu de
+          // l'attendre 30 s (transmission, CI du 22 décembre). Un bouton vraiment bloqué finit en « étape inachevée ».
+          try { await page.locator("#body .ctl-btn:not([disabled]):visible").first().click({ timeout: 3000 }); } catch { continue; }
           derniere = "geste";
           // en mouvement réel, laisser le geste jouer comme un élève le regarde : un second clic pendant le glissement
           // l'interrompt (expression-genetique, « Avance d'un codon » : 700 ms, jamais compté si on reclique avant)
