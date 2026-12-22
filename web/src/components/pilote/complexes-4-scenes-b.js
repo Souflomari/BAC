@@ -93,7 +93,7 @@ scene("plan", {
     this.txs.forEach((q, i) => { const v = lo + i * pas, ok = v <= x1 + 1e-9; if (ok) { set(q.l, { x1: X(v), x2: X(v), y1: cy - 5, y2: cy + 5 }); if (v) { at(q.t, X(v), cy + 28); setFx(q.t, pasMoins(v)); } } q.l.style.opacity = ok ? 1 : 0; q.t.style.opacity = ok && v ? p.lab * (1 - masque("x", v)) : 0; });
     const pasY = y1 - y0 > 9 ? 2 : 1, jlo = Math.ceil(y0 / pasY - 1e-9) * pasY;
     this.tys.forEach((q, i) => { const v = jlo + i * pasY, ok = v <= y1 + 1e-9 && v !== 0; if (ok) { set(q.l, { x1: cx - 5, x2: cx + 5, y1: Y(v), y2: Y(v) }); at(q.t, cx - 12, Y(v) + 6); setFx(q.t, pasMoins(v)); } q.l.style.opacity = ok ? p.axeI : 0; q.t.style.opacity = ok ? p.axeI * p.lab * (1 - masque("y", v)) : 0; });
-    this.nomR.setAttribute("text-anchor", "end"); at(this.nomR, X(x1) - 6, cy + 62); show(this.nomR, p.lab);
+    this.nomR.setAttribute("text-anchor", "end"); at(this.nomR, X(x1) - 6, cy + (p.pts === "a0" ? 84 : 62)); show(this.nomR, p.lab);
     at(this.nomI, cx + 14, PLOT.y0 - 6); this.nomI.setAttribute("text-anchor", "start"); show(this.nomI, p.axeI * p.lab);
     // « O » : caché quand un point nommé est posé à l'origine (D, au bac 2021)
     const surO = surAxe.some((o) => Math.abs(o.q.x) < 1e-9 && Math.abs(o.q.y) < 1e-9 && o.a > 0.05);
@@ -115,7 +115,7 @@ scene("plan", {
       const d = LN[k]; if (!d) { show(o.l, 0); show(o.t, 0); return; }
       const a = d.l.a[0] / d.l.a[1], b = d.l.b[0] / d.l.b[1], c = d.l.c[0] / d.l.c[1], fr = f(d.g);
       if (Math.abs(b) < 1e-12) { const x = c / a; set(o.l, { x1: X(x), x2: X(x), y1: Y(y0 - 1), y2: Y(y1 + 1) }); at(o.t, X(x) + 14, PLOT.y0 + 44); o.t.setAttribute("text-anchor", "start"); }
-      else { const ya = (c - a * (x0 - 1)) / b, yb = (c - a * (x1 + 1)) / b; set(o.l, { x1: X(x0 - 1), y1: Y(ya), x2: X(x1 + 1), y2: Y(yb) }); const xe = x1 - 0.3, ye = (c - a * xe) / b; at(o.t, X(xe), Y(ye) - 16); o.t.setAttribute("text-anchor", "end"); }
+      else { const ya = (c - a * (x0 - 1)) / b, yb = (c - a * (x1 + 1)) / b; set(o.l, { x1: X(x0 - 1), y1: Y(ya), x2: X(x1 + 1), y2: Y(yb) }); const xe = x1 - (d.bord ?? 0.3), ye = (c - a * xe) / b; at(o.t, X(xe), Y(ye) - 16); o.t.setAttribute("text-anchor", "end"); }
       o.l.setAttribute("stroke-dasharray", d.dash || ""); setFx(o.t, d.tag); show(o.l, fr); show(o.t, fr >= 1 ? 1 : 0);
     });
     // les segments (une flèche : le trait s'arrête avant la pointe)

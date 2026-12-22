@@ -457,7 +457,7 @@ export const SEGS = {
 NS.forEach((n) => { SEGS[`r${n}`] = polySegs(n, 1); });
 /** les droites : { l: { a, b, c } en fractions, g, tag, dash } : a x + b y = c */
 export const LINES = {
-  oa0: [{ l: { a: Q(0), b: Q(1), c: Q(0) }, g: 2, tag: "(*OA*_{0})", dash: "9 8" }],
+  oa0: [{ l: { a: Q(0), b: Q(1), c: Q(0) }, g: 2, tag: "(*OA*_{0})", dash: "9 8", bord: 0.04 }],
 };
 /** les cercles : { c, r, g, arc } */
 export const CIRCS = {
