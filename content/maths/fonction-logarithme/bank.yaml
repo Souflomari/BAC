@@ -378,7 +378,7 @@ entries:
   # ── bk-2019-n-x4 — 2019 N, Problème : étude de f avec ln, IPP, suite ──────
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir note éditoriale en tête.
   - id: bk-2019-n-x4
-    title: "Étude d'une fonction avec ln, aire par intégration par parties et suite récurrente"
+    title: "Fonction avec ln x et (ln x)², et suite récurrente"
     source:
       year: 2019
       session: normale
@@ -403,22 +403,19 @@ entries:
         éditoriale en tête de fichier. Recoupe aussi `calcul-integral` (Q6,
         IPP) et `suites-numeriques` (deuxième partie).
     intro: |-
-      **Problème (examen national, session normale 2019, Sciences Expérimentales).**
+      **Etude d'une fonction numérique, calcul intégral et suites numériques**
 
-      Soit $f$ la fonction numérique définie sur $]0,+\infty[$ par :
+      **Première partie :**
 
-      $$f(x) = x + \frac{1}{2} - \ln x + \frac{1}{2}(\ln x)^2$$
+      Soit $f$ la fonction numérique définie sur $]0,+\infty[$ par : $f(x) = x + \dfrac{1}{2} - \ln x + \dfrac{1}{2}(\ln x)^2$
 
-      et $(C)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$ *(unité : 1 cm)*.
-
-      Point de vigilance qui traverse tout le problème : $\ln$ n'existe que sur $]0,+\infty[$, et $(\ln u)' = \dfrac{u'}{u}$ ne se lit que là où $u>0$. Garde en tête la hiérarchie des croissances vue en cours (chapitre 5) : $x$ écrase $\ln x$ à l'infini.
-
-      La **première partie** étudie $f$ (limites, variations, convexité, position par rapport à la droite $(\Delta):y=x$, puis une aire). La **deuxième partie** exploite cette étude pour la suite $(u_n)$ définie par $u_0=1$ et $u_{n+1}=f(u_n)$.
+      et $(C)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$ *(unité : 1 cm)*
+    note_maison: |-
+      $\ln$ n'existe que sur $]0,+\infty[$, et $(\ln u)' = \dfrac{u'}{u}$ ne se lit que là où $u>0$. Garde en tête la hiérarchie des croissances vue en cours (chapitre 5) : $x$ écrase $\ln x$ à l'infini.
     questions:
       - id: q1
-        part: "Première partie — Limites, asymptote et branche parabolique"
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} f(x)$ puis interpréter le résultat géométriquement.
+          **(0,5 pt)** Calculer $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} f(x)$ puis interpréter le résultat géométriquement
         reasoning: |-
           En $0^+$, on examine chaque morceau de $f$ séparément : $x\to 0$ (fini), mais $\ln x \to -\infty$ (limite de référence, chapitre 5), donc $-\ln x\to+\infty$ et $(\ln x)^2\to+\infty$. Tous les termes qui bougent partent vers $+\infty$ — aucune indétermination, la somme suit. Une limite infinie en une borne finie du domaine se lit toujours de la même façon géométriquement : $x=0$ est asymptote verticale à $(C)$.
         steps:
@@ -428,7 +425,7 @@ entries:
             note: "Somme de termes qui partent tous vers +infini : pas d'indetermination. Asymptote verticale x=0."
       - id: q2
         stem: |-
-          **(0,25 pt)** Vérifier que pour tout $x$ de $]0,+\infty[$, $f(x) = x + \dfrac{1}{2} + \left(\dfrac{1}{2}\ln x - 1\right)\ln x$.
+          **(0,25 pt)** Vérifier que pour tout $x$ de $]0,+\infty[$, $f(x) = x + \dfrac{1}{2} + \left(\dfrac{1}{2}\ln x - 1\right)\ln x$
         reasoning: |-
           Une vérification se fait dans le sens le plus sûr : on développe le membre proposé et on retombe sur $f$. Le facteur $\left(\frac12\ln x-1\right)\ln x$ se distribue en $\frac12(\ln x)^2-\ln x$ ; il ne reste qu'à ajouter $x+\frac12$.
         steps:
@@ -438,7 +435,7 @@ entries:
             note: "On retrouve f(x) : égalité vérifiée."
       - id: q3
         stem: |-
-          **(0,5 pt)** En déduire que $\displaystyle\lim_{x \to +\infty} f(x) = +\infty$.
+          **(0,5 pt)** En déduire que $\displaystyle\lim_{x \to +\infty} f(x) = +\infty$
         reasoning: |-
           La forme factorisée de la question précédente sert exactement à lever l'indétermination $\infty-\infty$ qui apparaîtrait sinon. Quand $x\to+\infty$, $\ln x\to+\infty$ (chapitre 5), donc $\frac12\ln x - 1 \to+\infty$ : le produit de deux facteurs tendant vers $+\infty$ tend vers $+\infty$, et $x+\frac12\to+\infty$ s'ajoute sans changer le sens.
         steps:
@@ -448,7 +445,7 @@ entries:
             note: "Produit de deux termes vers +infini, plus x+1/2 vers +infini."
       - id: q4
         stem: |-
-          **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $\dfrac{(\ln x)^2}{x} = 4\left(\dfrac{\ln\sqrt{x}}{\sqrt{x}}\right)^2$ puis en déduire que $\displaystyle\lim_{x \to +\infty} \dfrac{(\ln x)^2}{x} = 0$.
+          **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $\dfrac{(\ln x)^2}{x} = 4\left(\dfrac{\ln\sqrt{x}}{\sqrt{x}}\right)^2$ puis en déduire que $\displaystyle\lim_{x \to +\infty} \dfrac{(\ln x)^2}{x} = 0$
         reasoning: |-
           On part du membre de droite : $\ln\sqrt x = \frac12\ln x$ (propriété racine carrée, chapitre 3) et $(\sqrt x)^2=x$. Le carré fait apparaître $\frac14\frac{(\ln x)^2}{x}$, et le facteur $4$ compense exactement ce quart. Une fois l'égalité posée, la limite se lit sur le carré de $\frac{\ln\sqrt x}{\sqrt x}$ : en posant $t=\sqrt x$ (qui tend vers $+\infty$ avec $x$), c'est $\left(\frac{\ln t}{t}\right)^2$, qui tend vers $0$ par croissances comparées (chapitre 5).
         steps:
@@ -460,7 +457,7 @@ entries:
             note: "Croissances comparees (chapitre 5) appliquees a t = racine de x."
       - id: q5
         stem: |-
-          **(0,75 pt)** Montrer que $(C)$ admet au voisinage de $+\infty$ une branche parabolique de direction asymptotique la droite $(\Delta)$ d'équation $y = x$.
+          **(0,75 pt)** Montrer que $(C)$ admet au voisinage de $+\infty$ une branche parabolique de direction asymptotique la droite $(\Delta)$ d'équation $y = x$
         reasoning: |-
           Une branche parabolique de direction $(\Delta):y=x$ demande deux vérifications : la pente $\frac{f(x)}{x}$ tend vers $1$ (la direction), mais l'écart $f(x)-x$ ne tend pas vers un réel fini — sinon $(\Delta)$ serait une vraie asymptote. Pour la pente, on divise chaque terme par $x$ et on utilise les croissances comparées : $\frac{\ln x}{x}\to0$ (chapitre 5) et $\frac{(\ln x)^2}{x}\to0$ (question précédente). Pour l'écart, $\frac12(\ln x)^2$ domine et pousse vers $+\infty$.
         steps:
@@ -469,9 +466,8 @@ entries:
           - math: 'f(x)-x = \tfrac12-\ln x+\tfrac12(\ln x)^2 \xrightarrow[x\to+\infty]{} +\infty'
             note: "Le terme en (ln x) carré l'emporte : pas d'asymptote, branche parabolique de direction y=x."
       - id: q6
-        part: "Première partie — Dérivée, variations et convexité"
         stem: |-
-          **(0,5 pt)** Montrer que pour tout $x$ de $]0,1]$ : $(x-1) + \ln x \le 0$ et que pour tout $x$ de $[1,+\infty[$ : $(x-1) + \ln x \ge 0$.
+          **(0,5 pt)** Montrer que pour tout $x$ de $]0,1]$ : $(x-1) + \ln x \le 0$ et que pour tout $x$ de $[1,+\infty[$ : $(x-1) + \ln x \ge 0$
         reasoning: |-
           On fixe le signe d'une expression par sa monotonie : soit $g(x)=x-1+\ln x$. $g'(x)=1+\frac1x>0$ sur $]0,+\infty[$ (somme de deux termes positifs), donc $g$ est strictement croissante. Comme $g(1)=0$, la stricte croissance fait tout le travail : avant $1$, $g$ est en dessous de $g(1)=0$ ; après $1$, au-dessus.
         steps:
@@ -483,7 +479,7 @@ entries:
             note: "Lecture directe de la stricte croissance autour du zéro."
       - id: q7
         stem: |-
-          **(1 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $f'(x) = \dfrac{x - 1 + \ln x}{x}$.
+          **(1 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $f'(x) = \dfrac{x - 1 + \ln x}{x}$
         reasoning: |-
           On dérive terme à terme, en traitant $\frac12(\ln x)^2$ comme une composée : $(\ln u)'=\frac{u'}{u}$ étendu au carré (chapitre 4) donne $\left(\frac12u^2\right)'=u'u$ avec $u=\ln x$, $u'=\frac1x$, soit $\frac{\ln x}{x}$. Les deux autres termes donnent $1$ et $-\frac1x$. On réduit au même dénominateur $x$.
         steps:
@@ -493,7 +489,7 @@ entries:
             note: "Réduction au même dénominateur x."
       - id: q8
         stem: |-
-          **(0,5 pt)** Dresser le tableau de variations de la fonction $f$.
+          **(0,5 pt)** Dresser le tableau de variations de la fonction $f$
         reasoning: |-
           Le dénominateur de $f'(x)$ est $x>0$ : le signe de $f'$ est donc celui du numérateur $x-1+\ln x$, connu par la question précédente (négatif sur $]0,1]$, positif sur $[1,+\infty[$, nul en $1$). On lit les variations : $f$ décroît sur $]0,1]$, croît sur $[1,+\infty[$, avec un minimum en $x=1$. On complète avec les limites déjà établies ($+\infty$ en $0^+$ et en $+\infty$) et $f(1)=1+\frac12-0+0=\frac32$.
         steps:
@@ -503,7 +499,7 @@ entries:
             note: "Minimum de f, atteint en x=1 : f décroît de +infini a 3/2, puis croit de 3/2 a +infini."
       - id: q9
         stem: |-
-          **(0,5 pt)** Montrer que $f''(x) = \dfrac{2 - \ln x}{x^2}$ pour tout $x$ de $]0,+\infty[$.
+          **(0,5 pt)** Montrer que $f''(x) = \dfrac{2 - \ln x}{x^2}$ pour tout $x$ de $]0,+\infty[$
         reasoning: |-
           On dérive $f'(x)=1-\frac1x+\frac{\ln x}{x}$. Le terme $-\frac1x$ donne $\frac1{x^2}$. Le terme $\frac{\ln x}{x}$ est un quotient : $\left(\frac{\ln x}{x}\right)'=\frac{\frac1x\cdot x-\ln x}{x^2}=\frac{1-\ln x}{x^2}$ (dérivée d'un quotient, hors socle de cette leçon — vu au chapitre « Dérivabilité et étude des fonctions »). On additionne et on regroupe sur $x^2$.
         steps:
@@ -522,9 +518,8 @@ entries:
           - math: 'f(e^2) = e^2+\tfrac12-2+\tfrac12\cdot 2^2 = e^2+\tfrac12'
             note: "ln(e^2)=2. Point d'inflexion I(e^2 , e^2 + 1/2)."
       - id: q11
-        part: "Première partie — Position relative et aire"
         stem: |-
-          **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $f(x) - x = \dfrac{1}{2}(\ln x - 1)^2$ et déduire la position relative de $(C)$ et $(\Delta)$.
+          **(0,5 pt)** Montrer que pour tout $x$ de $]0,+\infty[$, $f(x) - x = \dfrac{1}{2}(\ln x - 1)^2$ et déduire la position relative de $(C)$ et $(\Delta)$
         reasoning: |-
           On calcule $f(x)-x=\frac12-\ln x+\frac12(\ln x)^2$ et on y reconnaît un carré : $(\ln x)^2-2\ln x+1=(\ln x-1)^2$. Un carré est toujours $\ge0$, donc $f(x)\ge x$ : $(C)$ reste au-dessus de $(\Delta)$ sur tout le domaine, avec contact seulement quand le carré est nul, c'est-à-dire $\ln x=1$, soit $x=e$.
         steps:
@@ -534,12 +529,12 @@ entries:
             note: "(C) au-dessus de (Delta) partout, contact unique en (e,e)."
       - id: q12
         stem: |-
-          **(1 pt)** Construire $(\Delta)$ et $(C)$ dans le même repère $(O,\vec{i},\vec{j})$.
+          **(1 pt)** Construire $(\Delta)$ et $(C)$ dans le même repère $(O,\vec{i},\vec{j})$
         reasoning: |-
           On ne construit pas au hasard : on reporte les éléments déjà établis. La droite $(\Delta):y=x$ d'abord. Pour $(C)$ : l'asymptote verticale $x=0$ (question 1), le minimum $\left(1,\frac32\right)$ (question sur les variations), le point d'inflexion $I\left(e^2,e^2+\frac12\right)$ (question précédente), le fait que $(C)$ reste au-dessus de $(\Delta)$ en la touchant seulement en $(e,e)$, et la branche parabolique de direction $(\Delta)$ au voisinage de $+\infty$ (la courbe s'écarte de plus en plus au-dessus de la première bissectrice). $(C)$ descend de $+\infty$ le long de $x=0$ jusqu'au minimum en $1$, puis remonte en restant au-dessus de $(\Delta)$.
       - id: q13
         stem: |-
-          **(0,5 pt)** Montrer que la fonction $H : x \mapsto x\ln x - x$ est une primitive de la fonction $h : x \mapsto \ln x$ sur $]0,+\infty[$.
+          **(0,5 pt)** Montrer que la fonction $H : x \mapsto x\ln x - x$ est une primitive de la fonction $h : x \mapsto \ln x$ sur $]0,+\infty[$
         reasoning: |-
           Montrer que $H$ est une primitive de $h$, c'est vérifier $H'=h$. On dérive $x\ln x$ comme un produit : $(x\ln x)'=1\cdot\ln x+x\cdot\frac1x=\ln x+1$ (règle du produit, hors socle de cette leçon). En retirant la dérivée de $-x$, qui vaut $-1$, il reste $\ln x$.
         steps:
@@ -549,7 +544,7 @@ entries:
             note: "H'=h sur ]0,+infini[ : H est une primitive de h."
       - id: q14
         stem: |-
-          **(0,75 pt)** À l'aide d'une intégration par parties, montrer que $\displaystyle\int_1^e (\ln x)^2\, dx = e - 2$.
+          **(0,75 pt)** À l'aide d'une intégration par parties, montrer que $\displaystyle\int_1^e (\ln x)^2\, dx = e - 2$
         reasoning: |-
           L'intégration par parties (technique du chapitre « Calcul intégral ») lit $(\ln x)^2=\ln x\cdot\ln x$ : on dérive $u=\ln x$ (plus simple, $u'=\frac1x$) et on primitive $v'=\ln x$ en $v=H(x)=x\ln x-x$ (question précédente). Le crochet $\big[\ln x\,(x\ln x-x)\big]_1^e$ s'annule aux deux bornes ($\ln e=1$ et $e-e=0$ ; $\ln1=0$). Il reste $-\int_1^e\frac1x(x\ln x-x)\,dx=-\int_1^e(\ln x-1)\,dx$, qu'on calcule avec $H$.
         steps:
@@ -563,7 +558,7 @@ entries:
             note: "Crochet nul moins (2-e)."
       - id: q15
         stem: |-
-          **(0,5 pt)** Calculer en $\text{cm}^2$ l'aire du domaine plan limité par $(C)$ et $(\Delta)$ et les droites d'équations $x = 1$ et $x = e$.
+          **(0,5 pt)** Calculer en $cm^2$ l'aire du domaine plan limité par $(C)$ et $(\Delta)$ et les droites d'équations $x = 1$ et $x = e$
         reasoning: |-
           Sur $[1,e]$, $(C)$ est au-dessus de $(\Delta)$ (question sur la position relative), donc l'aire vaut $\int_1^e(f(x)-x)\,dx=\int_1^e\frac12(\ln x-1)^2\,dx$. On développe le carré et on réutilise $\int_1^e(\ln x)^2\,dx=e-2$ (question précédente) et $\int_1^e\ln x\,dx=[H]_1^e=1$. Le repère étant orthonormé d'unité $1$ cm, une unité d'aire vaut $1\ \text{cm}^2$.
         steps:
@@ -576,11 +571,12 @@ entries:
           - math: '\mathcal{A} = \left(e-\tfrac52\right)\text{cm}^2 \approx 0{,}22\ \text{cm}^2'
             note: "Unité orthonormee 1 cm : aire positive, comme attendu."
       - id: q16
-        part: "Deuxième partie — La suite $u_0=1$, $u_{n+1}=f(u_n)$"
         stem: |-
-          Soit $(u_n)$ la suite numérique définie par : $u_0 = 1$ et $u_{n+1} = f(u_n)$ pour tout $n$ de $\mathbb{N}$.
+          **Deuxième partie :**
 
-          **(0,5 pt)** Montrer par récurrence que $1 \le u_n \le e$ pour tout $n$ de $\mathbb{N}$.
+          Soit $(u_n)$ la suite numérique définie par : $u_0 = 1$ et $u_{n+1} = f(u_n)$ pour tout $n$ de $\mathbb{N}$
+
+          **(0,5 pt)** Montrer par récurrence que $1 \le u_n \le e$ pour tout $n$ de $\mathbb{N}$
         reasoning: |-
           Récurrence d'encadrement classique pour $u_{n+1}=f(u_n)$ (chapitre « Suites numériques »). Initialisation : $u_0=1$ vérifie $1\le1\le e$. Hérédité : on suppose $1\le u_n\le e$, et on exploite que $f$ est croissante sur $[1,e]$ (établi dans le tableau de variations, valable car $[1,e]\subset[1,+\infty[$) : $f(1)\le f(u_n)\le f(e)$. Avec $f(1)=\frac32$ et $f(e)=e+\frac12-1+\frac12=e$, on obtient $\frac32\le u_{n+1}\le e$, et comme $\frac32\ge1$, l'encadrement passe au rang $n+1$.
         steps:
@@ -619,7 +615,7 @@ entries:
 
   # ── bk-2023-n-x4 — 2023 N, Problème : f avec ln, 2 points d'inflexion, aire, suite ──
   - id: bk-2023-n-x4
-    title: "Étude d'une fonction avec ln, deux points d'inflexion, aire par IPP et suite récurrente"
+    title: "Fonction avec 2/x et (1 − ln x)², et suite récurrente"
     source:
       year: 2023
       session: normale
@@ -641,16 +637,19 @@ entries:
         $(C_g)$, agent-vérificateur-adversarial, 2026-07-12). Recoupe aussi
         `calcul-integral` (Q6, IPP) et `suites-numeriques` (Q7).
     intro: |-
-      **Problème (examen national, session normale 2023, Sciences Expérimentales).**
+      **Etude de fonctions numériques, calcul intégral et suites numériques**
 
-      On considère la fonction numérique $f$ définie sur $]0,+\infty[$ par $f(x) = 2 - \dfrac{2}{x} + (1 - \ln x)^2$, et $(C_f)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$ *(unité : 1 cm)*.
+      On considère la fonction numérique $f$ définie sur $]0,+\infty[$ par $f(x) = 2 - \dfrac{2}{x} + (1 - \ln x)^2$
 
-      Deux techniques reviennent tout au long du problème et méritent d'être repérées d'emblée : la substitution $t=\sqrt x$ pour ramener une limite en $x$ à une croissance comparée de référence (chapitre 5), et la lecture du signe de $f''$ directement sur les VARIATIONS déjà connues de $f'$ (pas besoin de recalculer $f''$ à chaque fois : $f''=(f')'$).
+      Soit $(C_f)$ sa courbe représentative dans un repère orthonormé $(O,\vec{i},\vec{j})$ *(unité : 1 cm)*.
+    note_maison: |-
+      Deux techniques reviennent dans tout le problème : la substitution $t=\sqrt x$, qui ramène une limite à une croissance comparée de référence (chapitre 5), et la lecture du signe de $f''$ sur les **variations** déjà connues de $f'$ (pas besoin de calculer $f''$ : $f''=(f')'$).
+
+      La « question 4) b) » que cite le sujet est celle où l'on place $(\Delta)$ par rapport à $(C_f)$.
     questions:
       - id: q1
-        part: "Partie 1 — Limites, asymptote et branche parabolique"
         stem: |-
-          **(0,25 pt)** Vérifier que pour tout $x \in ]0,+\infty[$ : $f(x) = \dfrac{3x - 2 - 2x\ln x + x(\ln x)^2}{x}$.
+          **(0,25 pt)** Vérifier que pour tout $x \in ]0,+\infty[$ : $f(x) = \dfrac{3x - 2 - 2x\ln x + x(\ln x)^2}{x}$
         reasoning: |-
           Vérification directe : on développe $(1-\ln x)^2=1-2\ln x+(\ln x)^2$, on ajoute $2-\frac2x$, puis on réduit tout au même dénominateur $x$.
         steps:
@@ -660,7 +659,7 @@ entries:
             note: "Chaque terme mis sur le dénominateur commun x."
       - id: q2
         stem: |-
-          **(0,5 pt)** Montrer que $\displaystyle\lim_{x \to 0^+} x(\ln x)^2 = 0$ et que $\displaystyle\lim_{x \to +\infty} \dfrac{(\ln x)^2}{x} = 0$ *(On peut poser : $t = \sqrt{x}$)*.
+          **(0,5 pt)** Montrer que $\displaystyle\lim_{x \to 0^+} x(\ln x)^2 = 0$ et que $\displaystyle\lim_{x \to +\infty} \dfrac{(\ln x)^2}{x} = 0$ *(On peut poser : $t = \sqrt{x}$)*
         reasoning: |-
           Les deux limites se ramènent, via $t=\sqrt x$, aux résultats de référence du cours (chapitre 5). En $0^+$ : $x=t^2$, $t\to0^+$, et $\ln x=2\ln t$, donc $x(\ln x)^2=4t^2(\ln t)^2=4(t\ln t)^2$ ; or $t\ln t\to0$ (corollaire des croissances comparées, chapitre 5), donc le carré aussi. En $+\infty$ : $t\to+\infty$, $\frac{(\ln x)^2}{x}=\frac{4(\ln t)^2}{t^2}=4\left(\frac{\ln t}{t}\right)^2\to0$ par croissances comparées (chapitre 5).
         steps:
@@ -680,7 +679,7 @@ entries:
             note: "Numérateur vers -2, dénominateur vers 0+ : asymptote verticale x=0."
       - id: q4
         stem: |-
-          **(0,75 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$, puis montrer que la courbe $(C_f)$ admet une branche parabolique de direction l'axe des abscisses au voisinage de $+\infty$.
+          **(0,75 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$, puis montrer que la courbe $(C_f)$ admet une branche parabolique de direction l'axe des abscisses au voisinage de $+\infty$
         reasoning: |-
           Pour la limite : $-\frac2x\to0$ et $(1-\ln x)^2\to+\infty$ (car $\ln x\to+\infty$), donc $f(x)\to+\infty$. Pour la branche parabolique de direction l'axe des abscisses, il faut montrer $\frac{f(x)}{x}\to0$ (la courbe monte, mais infiniment plus lentement qu'aucune droite non horizontale). On développe $(1-\ln x)^2/x$ et on reconnaît des croissances comparées : $\frac{(\ln x)^2}{x}\to0$ (question 2) et $\frac{\ln x}{x}\to0$ (chapitre 5).
         steps:
@@ -689,9 +688,8 @@ entries:
           - math: '\dfrac{f(x)}{x} = \dfrac2x-\dfrac{2}{x^2}+\dfrac{(\ln x)^2-2\ln x+1}{x} \xrightarrow[x\to+\infty]{} 0'
             note: "Chaque terme tend vers 0 (croissances comparees, chapitre 5, et question 2) : branche parabolique de direction l'axe des abscisses."
       - id: q5
-        part: "Partie 2 — Dérivée, variations et concavité"
         stem: |-
-          **(0,5 pt)** Montrer que pour tout $x \in ]0,+\infty[$ : $f'(x) = \dfrac{2(1 - x + x\ln x)}{x^2}$.
+          **(0,5 pt)** Montrer que pour tout $x \in ]0,+\infty[$ : $f'(x) = \dfrac{2(1 - x + x\ln x)}{x^2}$
         reasoning: |-
           On dérive $f(x)=2-\frac2x+(1-\ln x)^2$ terme à terme. $-\frac2x$ se dérive en $\frac{2}{x^2}$. Le carré est une composée : $\left((1-\ln x)^2\right)'=2(1-\ln x)\cdot\left(-\frac1x\right)$, la dérivée de l'intérieur $1-\ln x$ valant $-\frac1x$ (chapitre 2), le tout combiné à la règle de la composée par un carré. On réduit ensuite au même dénominateur $x^2$.
         steps:
@@ -701,9 +699,13 @@ entries:
             note: "Réduction au dénominateur commun x carré, puis facteur 2."
       - id: q6
         stem: |-
-          En exploitant le tableau de variation ci-dessous, de la fonction dérivée $f'$ de $f$ sur $]0,+\infty[$ *(on donne $\beta \approx 4{,}9$)* : $f'$ part de $+\infty$ en $0^+$, décroît jusqu'à $0$ en $x=1$, croît jusqu'à $f'(\beta)$, puis décroît vers $0$ en $+\infty$ — autrement dit $f'(x) \ge 0$ sur $]0,+\infty[$, nul seulement en $x=1$.
+          En exploitant le tableau de variation ci-dessous, de la fonction dérivée $f'$ de $f$ sur $]0,+\infty[$ :
 
-          **(0,5 pt)** Prouver que $f$ est strictement croissante sur $]0,+\infty[$ puis dresser le tableau de variations de $f$.
+          [[figure:2023-n-x4-figure-1]]
+
+          *(On donne $\beta \approx 4.9$)*
+
+          **(0,5 pt)** Prouver que $f$ est strictement croissante sur $]0,+\infty[$ puis dresser le tableau de variations de $f$
         reasoning: |-
           Le tableau donné dit exactement $f'(x)\ge0$ sur tout le domaine, avec égalité seulement au point isolé $x=1$ : une dérivée positive ou nulle, nulle en un point isolé seulement, suffit pour une stricte croissance. Le tableau de variations de $f$ tient donc en une seule flèche montante, de $\displaystyle\lim_{x\to0^+}f(x)=-\infty$ (question 3) à $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ (question 4), avec un point de repère utile $f(1)=2-2+(1-0)^2=1$.
         steps:
@@ -713,7 +715,7 @@ entries:
             note: "Point de repère. f croit de -infini (en 0+) a +infini, en passant par 1 en x=1."
       - id: q7
         stem: |-
-          **(0,5 pt)** Donner le tableau de signe de la dérivée seconde $f''$ de la fonction $f$ sur $]0,+\infty[$.
+          **(0,5 pt)** Donner le tableau de signe de la dérivée seconde $f''$ de la fonction $f$ sur $]0,+\infty[$
         reasoning: |-
           Pas besoin de recalculer $f''$ explicitement : $f''=(f')'$, donc le signe de $f''$ est celui de la variation de $f'$, déjà donnée dans le tableau : $f'$ décroît sur $]0,1[$ (donc $f''<0$), croît sur $]1,\beta[$ (donc $f''>0$), décroît sur $]\beta,+\infty[$ (donc $f''<0$), avec $f''(1)=0$ et $f''(\beta)=0$ aux deux points où $f'$ change de sens de variation.
         steps:
@@ -734,11 +736,14 @@ entries:
           - math: '\text{Points d''inflexion en } x=1 \text{ et } x=\beta'
             note: "La concavité change exactement la ou f'' s'annule en changeant de signe."
       - id: q9
-        part: "Partie 3 — Position de (Δ) par rapport à (C_f), à partir de (C_g)"
         stem: |-
-          La courbe $(C_g)$ ci-contre est la représentation graphique de la fonction $g : x \mapsto f(x) - x$, qui s'annule en $\alpha$ et $1$ ($\alpha \approx 0{,}3$) : $g$ est négative sur $]0,\alpha[$, s'annule en $x=\alpha$, devient positive (maximum faible, ordonnée $<0{,}5$) sur $]\alpha,1[$, s'annule de nouveau en $x=1$, puis reste négative sur $]1,+\infty[$. Soit $(\Delta)$ la droite d'équation $y = x$.
+          La courbe $(C_g)$ ci-contre est la représentation graphique de la fonction $g : x \mapsto f(x) - x$ et qui s'annule en $\alpha$ et $1$ ($\alpha \approx 0,3$)
 
-          **(0,5 pt)** À partir de la courbe $(C_g)$, déterminer le signe de la fonction $g$ sur $]0,+\infty[$.
+          Soit $(\Delta)$ la droite d'équation $y = x$.
+
+          [[figure:2023-n-x4-figure-2]]
+
+          **(0,5 pt)** À partir de la courbe $(C_g)$, déterminer le signe de la fonction $g$ sur $]0,+\infty[$
         reasoning: |-
           On lit directement le signe sur la description de $(C_g)$ : elle est sous l'axe des abscisses (négative) avant $\alpha$, au-dessus (positive) entre $\alpha$ et $1$, de nouveau en dessous après $1$.
         steps:
@@ -746,7 +751,7 @@ entries:
             note: "Lecture directe de la courbe (Cg) : g(alpha)=g(1)=0."
       - id: q10
         stem: |-
-          **(0,5 pt)** Déduire que la droite $(\Delta)$ est en dessous de $(C_f)$ sur l'intervalle $[\alpha,1]$ et au-dessus de $(C_f)$ sur les intervalles $]0,\alpha]$ et $[1,+\infty[$.
+          **(0,5 pt)** Déduire que la droite $(\Delta)$ est en dessous de $(C_f)$ sur l'intervalle $[\alpha,1]$ et au-dessus de $(C_f)$ sur les intervalles $]0,\alpha]$ et $[1,+\infty[$
         reasoning: |-
           $g(x)=f(x)-x$ ; $g>0$ signifie $f(x)>x$, c'est-à-dire $(C_f)$ au-dessus de $(\Delta)$, donc $(\Delta)$ en dessous. $g<0$ signifie l'inverse. D'après la question précédente : $g>0$ sur $]\alpha,1[$ donne $(\Delta)$ en dessous de $(C_f)$ sur $[\alpha,1]$ ; $g<0$ sur $]0,\alpha[$ et $]1,+\infty[$ donne $(\Delta)$ au-dessus de $(C_f)$ sur ces deux intervalles.
         steps:
@@ -757,15 +762,13 @@ entries:
           - math: 'g<0 \text{ sur } ]0,\alpha[ \text{ et } ]1,+\infty[ \implies (\Delta) \text{ au-dessus de } (C_f) \text{ sur ces intervalles}'
             note: "Même traduction, signe oppose."
       - id: q11
-        part: "Partie 4 — Construction de la courbe"
         stem: |-
-          **(1,5 pt)** Construire la courbe $(C_f)$ et la droite $(\Delta)$ dans le repère $(O,\vec{i},\vec{j})$. *(On prend : $\alpha \approx 0{,}3$, $\beta \approx 4{,}9$ et $f(\beta) \approx 1{,}9$)*.
+          **(1,5 pt)** Construire la courbe $(C_f)$ et la droite $(\Delta)$ dans le repère $(O,\vec{i},\vec{j})$. *(On prend : $\alpha \approx 0,3$, $\beta \approx 4,9$ et $f(\beta) \approx 1,9$)*
         reasoning: |-
           On reporte tout ce qui a déjà été établi. La droite $(\Delta):y=x$ d'abord. Pour $(C_f)$ : l'asymptote verticale $x=0$ avec $f\to-\infty$ (question 3), la stricte croissance sur tout le domaine (question 6) avec $f(1)=1$, les deux points d'inflexion en $x=1$ et $x=\beta\approx4{,}9$ (avec $f(\beta)\approx1{,}9$ donné), la branche parabolique de direction l'axe des abscisses au voisinage de $+\infty$ (question 4 — la courbe s'aplatit), et la position par rapport à $(\Delta)$ (question précédente : $(C_f)$ en dessous de $(\Delta)$ avant $\alpha$ et après $1$, au-dessus entre $\alpha$ et $1$). La courbe monte de $-\infty$ le long de $x=0$ jusqu'à croiser $(\Delta)$ en $\alpha$, reste au-dessus entre $\alpha$ et $1$, la recroise en $1$, puis continue de monter en dessous de $(\Delta)$, de plus en plus lentement.
       - id: q12
-        part: "Partie 5 — Primitive, intégration par parties et aire"
         stem: |-
-          **(0,5 pt)** Vérifier que la fonction $x \mapsto 2x - x\ln x$ est une primitive de la fonction $x \mapsto 1 - \ln x$ sur $[\alpha,1]$.
+          **(0,5 pt)** Vérifier que la fonction $x \mapsto 2x - x\ln x$ est une primitive de la fonction $x \mapsto 1 - \ln x$ sur $[\alpha,1]$
         reasoning: |-
           On dérive $F(x)=2x-x\ln x$ : $F'(x)=2-\left(\ln x+x\cdot\frac1x\right)=2-\ln x-1=1-\ln x$ (dérivée d'un produit pour $x\ln x$, hors socle de cette leçon). C'est exactement la fonction annoncée.
         steps:
@@ -775,7 +778,7 @@ entries:
             note: "F est bien une primitive de 1 - ln x sur [alpha,1]."
       - id: q13
         stem: |-
-          **(1 pt)** En utilisant une intégration par parties, montrer que $\displaystyle\int_\alpha^1 (1 - \ln x)^2\, dx = 5(1 - \alpha) + \alpha(4 - \ln\alpha)\ln\alpha$.
+          **(1 pt)** En utilisant une intégration par parties, montrer que $\displaystyle\int_\alpha^1 (1 - \ln x)^2\, dx = 5(1 - \alpha) + \alpha(4 - \ln\alpha)\ln\alpha$
         reasoning: |-
           On lit $(1-\ln x)^2=(1-\ln x)\cdot(1-\ln x)$ : on dérive $u=1-\ln x$ ($u'=-\frac1x$) et on primitive $v'=1-\ln x$ en $v=F(x)=2x-x\ln x$ (question précédente) — technique d'IPP du chapitre « Calcul intégral ». Le crochet $\big[(1-\ln x)(2x-x\ln x)\big]_\alpha^1$ vaut $2$ en $x=1$ (car $\ln1=0$). Il reste $+\int_\alpha^1(2x-x\ln x)\cdot\frac1x\,dx=\int_\alpha^1(2-\ln x)\,dx$, dont une primitive est $3x-x\ln x$.
         steps:
@@ -791,7 +794,7 @@ entries:
             note: "Somme des deux morceaux, factoree."
       - id: q14
         stem: |-
-          **(0,75 pt)** Déduire en fonction de $\alpha$ l'aire de la partie du plan délimitée par la courbe $(C_f)$, l'axe des abscisses et les droites d'équations $x = \alpha$ et $x = 1$.
+          **(0,75 pt)** Déduire en fonction de $\alpha$ l'aire de la partie du plan délimitée par la courbe $(C_f)$, l'axe des abscisses et les droites d'équations $x = \alpha$ et $x = 1$
         reasoning: |-
           Sur $[\alpha,1]$, $(\Delta):y=x$ est en dessous de $(C_f)$ (question 10), et $y=x>0$ sur ce domaine puisque $x>0$ ; donc $f(x)\ge x>0$ sur $[\alpha,1]$ : $(C_f)$ reste au-dessus de l'axe des abscisses, pas besoin de valeur absolue. L'aire est $\int_\alpha^1 f(x)\,dx$, qu'on décompose en trois morceaux élémentaires, dont le carré $(1-\ln x)^2$ calculé à la question précédente.
         steps:
@@ -804,11 +807,10 @@ entries:
           - math: '\mathcal{A} = 7(1-\alpha) + 2(1+2\alpha)\ln\alpha - \alpha(\ln\alpha)^2 \quad \text{cm}^2'
             note: "Regroupement final en fonction de alpha (aire en cm carré, repère orthonormé unité 1 cm)."
       - id: q15
-        part: "Partie 6 — La suite (u_n)"
         stem: |-
-          Soit la suite numérique $(u_n)$ définie par $u_0 \in ]\alpha,1[$ et la relation $u_{n+1} = f(u_n)$, pour tout $n \in \mathbb{N}$.
+          Soit la suite numérique $(u_n)$ définie par $u_0 \in ]\alpha,1[$ et la relation $u_{n+1} = f(u_n)$, pour tout $n \in \mathbb{N}$
 
-          **(0,5 pt)** Montrer par récurrence que $\alpha < u_n < 1$, pour tout $n$ de $\mathbb{N}$.
+          **(0,5 pt)** Montrer par récurrence que $\alpha < u_n < 1$, pour tout $n$ de $\mathbb{N}$
         reasoning: |-
           Le point clé : $\alpha$ et $1$ sont tous deux des zéros de $g=f(x)-x$ (donnés dans l'énoncé), donc des points fixes de $f$ : $f(\alpha)=\alpha$ et $f(1)=1$ (déjà calculé, question 6). Comme $f$ est strictement croissante sur $]0,+\infty[$ (question 6), pour $x\in]\alpha,1[$ : $f(\alpha)<f(x)<f(1)$, c'est-à-dire $\alpha<f(x)<1$. Initialisation : $u_0\in]\alpha,1[$ donné. Hérédité : si $\alpha<u_n<1$, la stricte croissance donne $\alpha=f(\alpha)<f(u_n)<f(1)=1$, soit $\alpha<u_{n+1}<1$.
         steps:
@@ -841,7 +843,7 @@ entries:
 
   # ── bk-2021-n-x4 — 2021 N, Problème : f prolongee en 0, minimum/inegalite, reciproque, h par morceaux ──
   - id: bk-2021-n-x4
-    title: "Étude d'une fonction avec ln prolongée en 0, minimum et inégalité, fonction réciproque et fonction par morceaux"
+    title: "Fonction 2x ln x − 2x, sa restriction et une fonction par morceaux"
     source:
       year: 2021
       session: normale
@@ -875,16 +877,15 @@ entries:
         leçon r-bac/r-variation (exercises.yaml), qui transcrit le sujet
         2019, différent de celui-ci.
     intro: |-
-      **Problème (examen national, session normale 2021, Sciences Expérimentales).**
+      **Etude de fonctions numériques et calcul intégral**
 
-      Soit $f$ la fonction définie sur $[0,+\infty[$ par : $f(0) = 0$ et $f(x) = 2x\ln x - 2x$ si $x > 0$,
+      Soit la fonction $f$ définie sur $[0, +\infty[$ par : $f(0) = 0$ et $f(x) = 2x\ln x - 2x$ si $x > 0$
 
-      et $(C)$ sa courbe représentative dans un repère orthonormé $(O, \vec{i}, \vec{j})$ *(unité : 1cm)*.
-
-      Point de vigilance qui traverse tout le problème : $f$ est prolongée par continuité en $0$ — le vérifier est justement la première question. Garde en tête le corollaire de croissances comparées vu en cours (chapitre 5) : $x\ln x \to 0$ quand $x\to 0^+$, c'est ce qui rend ce prolongement possible.
+      et $(C)$ sa courbe représentative dans un repère orthonormé $(O, \vec{i}, \vec{j})$ *(unité : 1cm)*
+    note_maison: |-
+      $f$ est prolongée par continuité en $0$, et le vérifier est justement la première question. C'est le corollaire des croissances comparées vu en cours (chapitre 5), $x\ln x \to 0$ quand $x\to 0^+$, qui rend ce prolongement possible.
     questions:
       - id: q1
-        part: "Continuité de f en 0"
         stem: |-
           **(0,5 pt)** Montrer que $f$ est continue à droite au point $0$.
         reasoning: |-
@@ -895,9 +896,8 @@ entries:
           - math: '\lim_{x\to0^+} f(x) = \lim_{x\to0^+}\left(2x\ln x - 2x\right) = 2\times 0 - 0 = 0 = f(0)'
             note: "Les deux termes tendent vers 0 : continuité à droite en 0 vérifiée."
       - id: q2
-        part: "Limites en +infini et direction asymptotique"
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$.
+          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$
         reasoning: |-
           On met $2x$ en facteur commun : $f(x)=2x(\ln x - 1)$. Quand $x\to+\infty$, $\ln x\to+\infty$ (chapitre 5), donc $\ln x - 1\to+\infty$ : les deux facteurs $2x$ et $\ln x-1$ tendent vers $+\infty$, leur produit aussi. Pas d'indétermination.
         steps:
@@ -907,7 +907,7 @@ entries:
             note: "Produit de deux facteurs qui tendent vers plus l'infini."
       - id: q3
         stem: |-
-          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} \dfrac{f(x)}{x}$ puis interpréter géométriquement le résultat.
+          **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} \dfrac{f(x)}{x}$ puis interpréter géométriquement le résultat
         reasoning: |-
           En divisant la forme factorisée de la question précédente par $x$, il reste $\dfrac{f(x)}{x}=2\ln x - 2$, qui tend vers $+\infty$ car $\ln x\to+\infty$ (chapitre 5). Quand le rapport $\dfrac{f(x)}{x}$ part lui-même à l'infini, la courbe grossit plus vite que n'importe quelle droite passant par l'origine : c'est une branche parabolique de direction $(O,\vec{j})$ (l'axe des ordonnées).
         steps:
@@ -918,9 +918,8 @@ entries:
           - math: '\lim_{x\to+\infty} \dfrac{f(x)}{x} = +\infty \implies (C) \text{ admet une branche parabolique de direction } (O,\vec{j}) \text{ au voisinage de } +\infty'
             note: "Rapport infini : la courbe grossit plus vite que toute droite issue de l'origine, direction verticale."
       - id: q4
-        part: "Taux d'accroissement en 0, dérivée et tableau de variations"
         stem: |-
-          **(0,75 pt)** Calculer $\displaystyle\lim_{x \to 0^+} \dfrac{f(x)}{x}$ et interpréter géométriquement le résultat.
+          **(0,75 pt)** Calculer $\displaystyle\lim_{x \to 0^+} \dfrac{f(x)}{x}$ et interpréter géométriquement le résultat
         reasoning: |-
           Comme $f(0)=0$, ce rapport est exactement le taux d'accroissement de $f$ entre $0$ et $x$ : $\dfrac{f(x)}{x}=\dfrac{f(x)-f(0)}{x-0}$. Sur $]0,+\infty[$, $\dfrac{f(x)}{x}=2\ln x-2$ (même calcul que la question précédente, valable ici aussi), qui tend vers $-\infty$ quand $x\to0^+$ car $\ln x\to-\infty$ (chapitre 5). Un taux d'accroissement qui part à l'infini signale une tangente verticale : $(C)$ admet une demi-tangente verticale au point $(0,0)$.
         steps:
@@ -932,7 +931,7 @@ entries:
             note: "Taux d'accroissement infini : tangente verticale à l'origine."
       - id: q5
         stem: |-
-          **(0,5 pt)** Calculer $f'(x)$ pour tout $x$ de $]0, +\infty[$.
+          **(0,5 pt)** Calculer $f'(x)$ pour tout $x$ de $]0, +\infty[$
         reasoning: |-
           $f(x)=2x\ln x-2x$. On dérive $2x\ln x$ comme un produit (dérivée d'un produit, chapitre « Dérivabilité et étude des fonctions », hors socle de cette leçon) : $(2x\ln x)'=2\ln x+2x\cdot\dfrac1x=2\ln x+2$. On retire ensuite la dérivée de $2x$, qui vaut $2$.
         steps:
@@ -942,7 +941,7 @@ entries:
             note: "On retire la dérivée de -2x, qui vaut -2."
       - id: q6
         stem: |-
-          **(0,5 pt)** Dresser le tableau de variations de la fonction $f$ sur $[0, +\infty[$.
+          **(0,5 pt)** Dresser le tableau de variations de la fonction $f$ sur $[0, +\infty[$
         reasoning: |-
           Le signe de $f'(x)=2\ln x$ est celui de $\ln x$ (le facteur $2$ est positif) : négatif sur $]0,1[$, nul en $1$, positif sur $]1,+\infty[$ (chapitre 2). $f$ décroît donc sur $[0,1]$ puis croît sur $[1,+\infty[$, avec un minimum en $x=1$ valant $f(1)=2\ln1-2=-2$. On complète avec $f(0)=0$ (donné) et $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ (question 2).
         steps:
@@ -953,9 +952,8 @@ entries:
           - math: 'f(1) = 2\ln 1 - 2 = -2'
             note: "Minimum de f, atteint en x=1. f décroît de f(0)=0 a -2, puis croit de -2 a plus l'infini."
       - id: q7
-        part: "Équations f(x)=0, f(x)=x et construction de (C)"
         stem: |-
-          **(0,5 pt)** Résoudre dans l'intervalle $]0, +\infty[$ les équations $f(x) = 0$ et $f(x) = x$.
+          **(0,5 pt)** Résoudre dans l'intervalle $]0, +\infty[$ les équations $f(x) = 0$ et $f(x) = x$
         reasoning: |-
           Pour $f(x)=0$, on repart de la forme factorisée $f(x)=2x(\ln x-1)$ (question 2) : sur $]0,+\infty[$, $x\ne0$, donc l'équation équivaut à $\ln x=1$, soit $x=e$ (définition de $e$, chapitre 6). Pour $f(x)=x$, on regroupe : $2x\ln x-3x=0$, soit $x(2\ln x-3)=0$ ; comme $x\ne0$, il reste $\ln x=\dfrac32$, soit $x=e^{3/2}$ — cohérent avec l'indication $e^{3/2}\simeq4.5$ donnée à la question suivante pour la construction.
         steps:
@@ -965,13 +963,12 @@ entries:
             note: "Même méthode, x non nul."
       - id: q8
         stem: |-
-          **(1 pt)** Construire la courbe $(C)$ dans le repère $(O, \vec{i}, \vec{j})$ *(on prend $e^{\frac{3}{2}} \simeq 4.5$)*.
+          **(1 pt)** Construire la courbe $(C)$ dans le repère $(O, \vec{i}, \vec{j})$ *(on prend $e^{\frac{3}{2}} \simeq 4.5$)*
         reasoning: |-
           On reporte tout ce qui a déjà été établi. La demi-tangente verticale à l'origine $(0,0)$ (question 4) ; le minimum au point $(1,-2)$ (question 6) ; le zéro de $f$ au point $(e,0)$ et le point $(e^{3/2},e^{3/2})\approx(4{,}5\,;\,4{,}5)$ où $(C)$ croise la droite $y=x$ (question 7) ; et la branche parabolique de direction $(O,\vec{j})$ au voisinage de $+\infty$ (question 3), c'est-à-dire une courbe qui remonte de plus en plus abruptement. $(C)$ part du point $(0,0)$ avec une tangente verticale, descend jusqu'au minimum $(1,-2)$, puis remonte en traversant l'axe des abscisses en $e$ et la droite $y=x$ en $e^{3/2}$.
       - id: q9
-        part: "Intégration par parties et aire"
         stem: |-
-          **(0,5 pt)** En utilisant une intégration par parties, montrer que $\displaystyle\int_1^e x\ln x\, dx = \dfrac{1 + e^2}{4}$.
+          **(0,5 pt)** En utilisant une intégration par parties, montrer que $\displaystyle\int_1^e x\ln x\, dx = \dfrac{1 + e^2}{4}$
         reasoning: |-
           Technique du chapitre « Calcul intégral », hors socle de cette leçon. On lit $x\ln x$ comme un produit à intégrer par parties : on dérive $u=\ln x$ (plus simple, $u'=\dfrac1x$) et on primitive $v'=x$ en $v=\dfrac{x^2}{2}$. Le crochet se calcule aux bornes $1$ et $e$ avec $\ln e=1$ et $\ln 1=0$, puis il reste une intégrale élémentaire de $x/2$.
         steps:
@@ -987,7 +984,7 @@ entries:
             note: "Regroupement final."
       - id: q10
         stem: |-
-          **(0,5 pt)** En déduire : $\displaystyle\int_1^e f(x)\, dx$.
+          **(0,5 pt)** En déduire : $\displaystyle\int_1^e f(x)\, dx$
         reasoning: |-
           $f(x)=2x\ln x-2x$, donc par linéarité $\displaystyle\int_1^e f(x)\,dx = 2\int_1^e x\ln x\,dx - 2\int_1^e x\,dx$. On réutilise le résultat de la question précédente pour le premier terme, et une primitive élémentaire de $x$ pour le second.
         steps:
@@ -1000,9 +997,8 @@ entries:
           - math: '\int_1^e f(x)\,dx = \dfrac{3-e^2}{2}'
             note: "Regroupement final."
       - id: q11
-        part: "Minimum de f et une inégalité"
         stem: |-
-          **(0,25 pt)** Déterminer le minimum de $f$ sur $]0, +\infty[$.
+          **(0,25 pt)** Déterminer le minimum de $f$ sur $]0, +\infty[$
         reasoning: |-
           Lecture directe du tableau de variations (question 6) : $f$ décroît puis croît, avec un minimum en $x=1$.
         steps:
@@ -1012,7 +1008,7 @@ entries:
             note: "Le minimum de f sur ]0,+infini[ vaut -2, atteint en x=1."
       - id: q12
         stem: |-
-          **(0,5 pt)** En déduire que pour tout $x$ de $]0, +\infty[$, $\ln x \ge \dfrac{x - 1}{x}$.
+          **(0,5 pt)** En déduire que pour tout $x$ de $]0, +\infty[$, $\ln x \ge \dfrac{x - 1}{x}$
         reasoning: |-
           Comme $f(1)=-2$ est le minimum global de $f$ sur $]0,+\infty[$ (question précédente), $f(x)\ge f(1)$ pour tout $x>0$, soit $2x\ln x-2x\ge-2$. On divise par $2x$, strictement positif, ce qui préserve le sens de l'inégalité : $\ln x - 1 \ge -\dfrac1x$, c'est-à-dire $\ln x \ge 1-\dfrac1x=\dfrac{x-1}{x}$.
         steps:
@@ -1023,9 +1019,8 @@ entries:
           - math: '\ln x \ge 1 - \dfrac1x = \dfrac{x-1}{x}'
             note: "Inégalité demandee."
       - id: q13
-        part: "Fonction réciproque de la restriction g de f a [1,+infini["
         stem: |-
-          Soit $g$ la restriction de la fonction $f$ à l'intervalle $[1, +\infty[$.
+          Soit $g$ la restriction de la fonction $f$ à l'intervalle $[1, +\infty[$
 
           **(0,5 pt)** Montrer que la fonction $g$ admet une fonction réciproque $g^{-1}$ définie sur un intervalle $J$ qu'on déterminera.
         reasoning: |-
@@ -1039,15 +1034,14 @@ entries:
             note: "Corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie), hors socle de cette leçon."
       - id: q14
         stem: |-
-          **(0,75 pt)** Construire dans le même repère $(O, \vec{i}, \vec{j})$ la courbe représentative de la fonction $g^{-1}$.
+          **(0,75 pt)** Construire dans le même repère $(O, \vec{i}, \vec{j})$ la courbe représentative de la fonction $g^{-1}$
         reasoning: |-
           La courbe d'une fonction réciproque est le symétrique de la courbe de la fonction de départ par rapport à la droite $(\Delta):y=x$. La courbe de $g$ est la portion de $(C)$ pour $x\ge1$ : elle part du minimum $(1,-2)$, passe par $(e,0)$ et par $(e^{3/2},e^{3/2})$, puis remonte indéfiniment (questions 6 et 7). En reflétant cette portion par rapport à $(\Delta)$, on obtient la courbe de $g^{-1}$, définie sur $J=[-2,+\infty[$, qui part du point $(-2,1)$, passe par $(0,e)$ et par $(e^{3/2},e^{3/2})$ (point fixe commun aux deux courbes, sur $(\Delta)$), puis continue de monter.
       - id: q15
-        part: "Une fonction définie par morceaux : h"
         stem: |-
           On considère la fonction $h$ définie sur $\mathbb{R}$ par $\begin{cases} h(x) = x^3 + 3x & ;\ x \le 0 \\ h(x) = 2x\ln x - 2x & ;\ x > 0 \end{cases}$
 
-          **(0,5 pt)** Étudier la continuité de $h$ au point $0$.
+          **(0,5 pt)** Etudier la continuité de $h$ au point $0$
         reasoning: |-
           On calcule les deux limites latérales et on les compare à $h(0)$. À gauche, $h$ est le polynôme $x^3+3x$, continu partout, donc $\displaystyle\lim_{x\to0^-}h(x)=0=h(0)$. À droite, $h(x)=f(x)$ pour $x>0$ : c'est exactement le calcul de la question 1, qui donnait $\displaystyle\lim_{x\to0^+}f(x)=0$. Les deux limites latérales coïncident avec $h(0)=0$ : $h$ est continue en $0$.
         steps:
@@ -1059,7 +1053,7 @@ entries:
             note: "Limites à gauche et à droite égales a h(0)."
       - id: q16
         stem: |-
-          **(0,5 pt)** Étudier la dérivabilité de la fonction $h$ à gauche au point $0$ puis interpréter géométriquement le résultat.
+          **(0,5 pt)** Etudier la dérivabilité de la fonction $h$ à gauche au point $0$ puis interpréter géométriquement le résultat.
         reasoning: |-
           On calcule la limite à gauche du taux d'accroissement de $h$ en $0$ : $\dfrac{h(x)-h(0)}{x-0}=\dfrac{x^3+3x}{x}=x^2+3$ pour $x\ne0$ (on simplifie par $x$). Cette expression a une limite finie, $3$, quand $x\to0^-$ : $h$ est dérivable à gauche en $0$. Géométriquement, $(C_h)$ admet au point $(0,0)$ une demi-tangente à gauche de coefficient directeur $3$.
         steps:
@@ -1084,7 +1078,7 @@ entries:
 
   # ── bk-2024-n-x4 — 2024 N, Problème : comparaison e^x/x, f(x)=x+1-ln(e^x-x), points fixes, reciproque ──
   - id: bk-2024-n-x4
-    title: "Comparaison de l'exponentielle et de x, étude d'une fonction avec ln, points fixes et fonction réciproque"
+    title: "Fonction x + 1 − ln(eˣ − x) et sa restriction"
     source:
       year: 2024
       session: normale
@@ -1130,28 +1124,25 @@ entries:
         sommet de leçon r-bac/r-variation (exercises.yaml), qui transcrit
         le sujet 2019, différent de celui-ci.
     intro: |-
-      **Problème (examen national, session normale 2024, Sciences Expérimentales).**
+      **Etude de fonctions numériques et calcul intégral**
 
-      **Partie I.** On considère les deux fonctions $u$ et $v$ définies sur $\mathbb{R}$ par : $u(x) = e^x$ et $v(x) = x$.
-
-      **Partie II.** On considère la fonction numérique $f$ définie par $f(x) = x + 1 - \ln\left(e^x - x\right)$.
-
-      Point de vigilance qui traverse tout le problème : la Partie I n'est pas un hors-d'œuvre isolé — elle sert à garantir que $e^x-x>0$ pour tout $x$ réel, condition sans laquelle $\ln(e^x-x)$ de la Partie II n'aurait aucun sens (rappel du chapitre 2 : $\ln$ n'existe que sur $]0,+\infty[$).
+      **Partie I :** On considère les deux fonctions $u$ et $v$ définies sur $\mathbb{R}$ par : $u(x) = e^x$ et $v(x) = x$
+    note_maison: |-
+      La Partie I sert à la Partie II : elle garantit que $e^x-x>0$ pour tout $x$ réel, condition sans laquelle $\ln(e^x-x)$ n'aurait aucun sens (chapitre 2 : $\ln$ n'existe que sur $]0,+\infty[$).
     questions:
       - id: q1
-        part: "Partie I — Comparer u(x)=e^x et v(x)=x, puis une aire"
         stem: |-
-          **(0,5 pt)** Tracer dans un même repère orthonormé les courbes $(\mathcal{C}_u)$ et $(\mathcal{C}_v)$ des fonctions $u$ et $v$.
+          **(0,5 pt)** Tracer dans un même repère orthonormé les courbes $(\mathcal{C}_u)$ et $(\mathcal{C}_v)$ des fonctions $u$ et $v$
         reasoning: |-
           $(\mathcal{C}_v)$ est la droite $y=x$, la première bissectrice. $(\mathcal{C}_u)$ est la courbe de l'exponentielle (chapitre « Fonction exponentielle », hors socle de cette leçon) : elle passe par $(0,1)$, est strictement croissante, tend vers $0$ en $-\infty$ (asymptote horizontale) et vers $+\infty$ en $+\infty$, en restant strictement au-dessus de $(\mathcal{C}_v)$ — c'est justement ce que la question suivante demande de justifier.
       - id: q2
         stem: |-
-          **(0,25 pt)** Justifier graphiquement que $e^x - x > 0$ pour tout $x$ de $\mathbb{R}$.
+          **(0,25 pt)** Justifier graphiquement que $e^x - x > 0$ pour tout $x$ de $\mathbb{R}$
         reasoning: |-
           Sur le tracé de la question précédente, $(\mathcal{C}_u)$ reste strictement au-dessus de $(\mathcal{C}_v)$ pour tout $x$ réel — les deux courbes ne se croisent jamais. Lire graphiquement $u(x)>v(x)$ pour tout $x$, c'est lire $e^x>x$, c'est-à-dire $e^x-x>0$.
       - id: q3
         stem: |-
-          **(0,5 pt)** Calculer l'aire de la partie du plan délimitée par la courbe $(\mathcal{C}_u)$, la courbe $(\mathcal{C}_v)$ et les droites d'équations $x = 0$ et $x = 1$.
+          **(0,5 pt)** Calculer l'aire de la partie du plan délimitée par la courbe $(\mathcal{C}_u)$, la courbe $(\mathcal{C}_v)$ et les droites d'équations $x = 0$ et $x = 1$
         reasoning: |-
           $(\mathcal{C}_u)$ est au-dessus de $(\mathcal{C}_v)$ partout (question précédente), donc en particulier sur $[0,1]$ : l'aire vaut $\displaystyle\int_0^1(e^x-x)\,dx$, une primitive élémentaire (technique du chapitre « Calcul intégral », hors socle de cette leçon).
         steps:
@@ -1162,9 +1153,10 @@ entries:
           - math: '\mathcal{A} = e - \dfrac32 \quad \text{unités d''aire}'
             note: "Aire positive, coherente avec la position relative etablie."
       - id: q4
-        part: "Partie II — Domaine, une autre écriture de f et limite en +infini"
         stem: |-
-          **(0,25 pt)** Vérifier que $f$ est définie sur $\mathbb{R}$.
+          **Partie II :** On considère la fonction numérique $f$ définie par $f(x) = x + 1 - \ln\left(e^x - x\right)$.
+
+          **(0,25 pt)** Vérifier que $f$ est définie sur $\mathbb{R}$
         reasoning: |-
           $f(x)=x+1-\ln(e^x-x)$ n'a de sens que là où $e^x-x>0$ (rappel de domaine du $\ln$, chapitre 2). Or c'est précisément ce que la Partie I vient d'établir pour tout $x$ réel : $f$ est donc définie sur $\mathbb{R}$ tout entier.
         steps:
@@ -1174,7 +1166,7 @@ entries:
             note: "Le domaine du ln (chapitre 2) est verifie partout : f est définie sur R tout entier."
       - id: q5
         stem: |-
-          **(0,5 pt)** Montrer que pour tout $x \in \mathbb{R}$, $f(x) = 1 - \ln\left(1 - xe^{-x}\right)$.
+          **(0,5 pt)** Montrer que pour tout $x \in \mathbb{R}$, $f(x) = 1 - \ln\left(1 - xe^{-x}\right)$
         reasoning: |-
           On factorise l'intérieur du $\ln$ par $e^x$ (jamais nul) : $e^x-x=e^x\left(1-xe^{-x}\right)$. La propriété du produit (chapitre 3) donne $\ln(e^x-x)=\ln(e^x)+\ln(1-xe^{-x})$, et $\ln(e^x)=x$ pour tout réel $x$ (propriété de la réciprocité entre $\ln$ et l'exponentielle, chapitre « Fonction exponentielle », hors socle de cette leçon). En remplaçant dans $f(x)=x+1-\ln(e^x-x)$, les deux $x$ s'annulent.
         steps:
@@ -1197,9 +1189,8 @@ entries:
           - math: '\lim_{x\to+\infty} f(x) = 1-0 = 1'
             note: "Asymptote horizontale y=1 en plus l'infini."
       - id: q7
-        part: "Partie II — Limite en -infini et branche parabolique"
         stem: |-
-          **(0,25 pt)** Calculer $\displaystyle\lim_{x \to -\infty} f(x)$.
+          **(0,25 pt)** Calculer $\displaystyle\lim_{x \to -\infty} f(x)$
         reasoning: |-
           Quand $x\to-\infty$, $e^x\to0$ (limite de référence de l'exponentielle, hors socle) et $-x\to+\infty$ : leur somme $e^x-x\to+\infty$. Par la limite de référence du $\ln$ en $+\infty$ (chapitre 5), $\ln(e^x-x)\to+\infty$. Donc $f(x)=x+1-\ln(e^x-x)$ est somme de deux termes qui tendent tous les deux vers $-\infty$ ($x+1\to-\infty$ et $-\ln(e^x-x)\to-\infty$) : pas d'indétermination, $f(x)\to-\infty$.
         steps:
@@ -1211,7 +1202,7 @@ entries:
             note: "x+1 tend vers moins l'infini, ln(e^x-x) vers plus l'infini : deux termes qui tirent vers moins l'infini, sans indetermination."
       - id: q8
         stem: |-
-          **(0,5 pt)** Vérifier que pour tout $x < 0$, $f(x) = x + 1 - \ln(-x) - \ln\left(1 - \dfrac{1}{xe^{-x}}\right)$.
+          **(0,5 pt)** Vérifier que pour tout $x < 0$, $f(x) = x + 1 - \ln(-x) - \ln\left(1 - \dfrac{1}{xe^{-x}}\right)$
         reasoning: |-
           Pour $x<0$, on factorise cette fois par $-x$ (strictement positif) plutôt que par $e^x$ : $e^x-x=-x\left(1-\dfrac{e^x}{x}\right)$, et $\dfrac{e^x}{x}=\dfrac1{xe^{-x}}$. La propriété du produit (chapitre 3) s'applique car les deux facteurs $-x$ et $1-\dfrac1{xe^{-x}}$ sont strictement positifs pour $x<0$. En substituant dans $f(x)=x+1-\ln(e^x-x)$, on obtient l'écriture demandée.
         steps:
@@ -1223,7 +1214,7 @@ entries:
             note: "Substitution directe dans f(x)."
       - id: q9
         stem: |-
-          **(0,75 pt)** Calculer $\displaystyle\lim_{x \to -\infty} \dfrac{f(x)}{x}$ puis déduire que la courbe $(\mathcal{C}_f)$ admet une branche parabolique de direction la droite d'équation $y = x$ au voisinage de $-\infty$.
+          **(0,75 pt)** Calculer $\displaystyle\lim_{x \to -\infty} \dfrac{f(x)}{x}$ puis déduire que la courbe $(\mathcal{C}_f)$ admet une branche parabolique de direction la droite d'équation $y = x$ au voisinage de $-\infty$
         reasoning: |-
           On divise la forme de la question précédente par $x$ (négatif, non nul) et on pose $X=-x$ (qui tend vers $+\infty$) pour se ramener aux limites de référence. Le terme $\dfrac{\ln(-x)}{x}$ devient $-\dfrac{\ln X}{X}\to0$ par croissances comparées (chapitre 5, même limite de référence que dans la leçon, ici appliquée à $X$). Le dernier terme tend aussi vers $0$ : $xe^{-x}=-Xe^X\to-\infty$ (l'exponentielle écrase $X$, hors socle), donc $\dfrac1{xe^{-x}}\to0$ et $\ln\left(1-\dfrac1{xe^{-x}}\right)\to\ln(1)=0$. Il reste $\dfrac{f(x)}{x}\to1$ : c'est la direction de $(\Delta):y=x$. Mais l'écart $f(x)-x=1-\ln(e^x-x)$ tend vers $-\infty$ (question 7) — pas de limite finie, donc pas d'asymptote : c'est une branche parabolique de direction $(\Delta)$.
         steps:
@@ -1238,9 +1229,8 @@ entries:
           - math: 'f(x)-x = 1-\ln(e^x-x) \xrightarrow[x\to-\infty]{} -\infty \quad (\text{question 7})'
             note: "L'écart ne tend pas vers une limite finie : pas d'asymptote, branche parabolique de direction y=x."
       - id: q10
-        part: "Partie II — Dérivée, tableau de variations et un zéro de f"
         stem: |-
-          **(0,5 pt)** Montrer que pour tout $x \in \mathbb{R}$ : $f'(x) = \dfrac{1 - x}{e^x - x}$.
+          **(0,5 pt)** Montrer que pour tout $x \in \mathbb{R}$ : $f'(x) = \dfrac{1 - x}{e^x - x}$
         reasoning: |-
           On dérive $f(x)=x+1-\ln(e^x-x)$ : le terme $\ln(e^x-x)$ est une composée, on applique $(\ln u)'=\dfrac{u'}{u}$ (chapitre 4) avec $u(x)=e^x-x$, $u'(x)=e^x-1$. Il reste à réduire $1-\dfrac{e^x-1}{e^x-x}$ au même dénominateur.
         steps:
@@ -1252,7 +1242,7 @@ entries:
             note: "Simplification du numérateur : les e^x s'annulent."
       - id: q11
         stem: |-
-          **(0,5 pt)** Étudier le signe de la fonction dérivée de $f$, puis déduire le tableau de variations de $f$ sur $\mathbb{R}$.
+          **(0,5 pt)** Etudier le signe de la fonction dérivée de $f$, puis déduire le tableau de variations de $f$ sur $\mathbb{R}$
         reasoning: |-
           Le dénominateur $e^x-x$ est strictement positif pour tout $x$ (Partie I), donc ne compte pas dans le signe : le signe de $f'(x)$ est celui de $1-x$, positif avant $1$, nul en $1$, négatif après. $f$ croît donc sur $]-\infty,1]$ puis décroît sur $[1,+\infty[$, avec un maximum en $x=1$ valant $f(1)=1+1-\ln(e-1)=2-\ln(e-1)$. On complète avec les deux limites déjà établies : $-\infty$ en $-\infty$ (question 7) et $1$ en $+\infty$ (question 6, asymptote).
         steps:
@@ -1264,7 +1254,7 @@ entries:
             note: "Maximum de f, atteint en x=1. f croit de moins l'infini a 2-ln(e-1), puis décroît vers 1 (asymptote)."
       - id: q12
         stem: |-
-          **(0,75 pt)** Montrer que l'équation $f(x) = 0$ admet une solution unique dans l'intervalle $]-1, 0[$.
+          **(0,75 pt)** Montrer que l'équation $f(x) = 0$ admet une solution unique dans l'intervalle $]-1, 0[$
         reasoning: |-
           $f$ est continue et strictement croissante sur $]-\infty,1]$ (question précédente), donc en particulier sur $[-1,0]$ : elle y est injective. On calcule $f(-1)$ et $f(0)$ : les deux valeurs sont de signes opposés, ce qui donne l'existence d'un zéro, et le corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie, hors socle de cette leçon) garantit que ce zéro est unique.
         steps:
@@ -1277,9 +1267,10 @@ entries:
           - math: '\implies \exists!\, x_0 \in\, ]-1,0[,\ f(x_0)=0'
             note: "Unicité garantie par la stricte monotonie (injectivite) de f sur cet intervalle."
       - id: q13
-        part: "Partie II — Deux points fixes alpha et beta"
         stem: |-
-          La courbe $(\mathcal{C}_f)$ ci-contre est la représentation graphique de $f$ dans un repère orthonormé : cadre gradué de $-4$ à $4$ en abscisse et de $-3$ à $4$ en ordonnée, avec deux tracés — une droite non étiquetée passant par l'origine, de pente $1$ (la droite $(\Delta):y=x$), et la courbe $(\mathcal{C}_f)$ elle-même, étiquetée juste en dessous d'elle. La courbe monte depuis le coin inférieur gauche du cadre (où elle est sous $(\Delta)$ et plus pentue qu'elle), coupe $(\Delta)$ une première fois dans le troisième quadrant, coupe l'axe des abscisses une unique fois entre $-1$ et $0$ (question 12), passe par le point $(0,1)$, atteint un maximum aux alentours de $1{,}5$ en $x=1$, recoupe $(\Delta)$ une seconde fois entre $1$ et $2$, puis redescend lentement vers l'asymptote $y=1$ en restant sous $(\Delta)$.
+          La courbe $(\mathcal{C}_f)$ ci-contre est la représentation graphique de $f$ dans un repère orthonormé.
+
+          [[figure:2024-n-x4-figure-1]]
 
           **(0,5 pt)** Justifier graphiquement que l'équation $f(x) = x$ admet deux solutions $\alpha$ et $\beta$.
         reasoning: |-
@@ -1293,7 +1284,7 @@ entries:
             note: "Une intersection observée sur chaque branche : deux solutions au total."
       - id: q14
         stem: |-
-          **(0,5 pt)** Montrer que : $e^{\alpha} - e^{\beta} = \alpha - \beta$.
+          **(0,5 pt)** Montrer que : $e^{\alpha} - e^{\beta} = \alpha - \beta$
         reasoning: |-
           On réécrit d'abord l'équation $f(x)=x$ sous une forme plus maniable, avec la méthode du chapitre 7 : isoler le $\ln$ puis utiliser l'injectivité de $\ln$. $f(x)=x \iff \ln(e^x-x)=1$. Or $1=\ln(e)$ (définition de $e$, chapitre 6), donc par injectivité de $\ln$ (chapitre 2, stricte croissance) : $e^x-x=e$. En appliquant cette équivalence aux deux solutions $\alpha$ et $\beta$ de la question précédente, on obtient deux égalités qu'il suffit de soustraire.
         steps:
@@ -1306,11 +1297,10 @@ entries:
           - math: '\big(e^{\alpha}-\alpha\big)-\big(e^{\beta}-\beta\big) = 0 \implies e^{\alpha}-e^{\beta} = \alpha-\beta'
             note: "On soustrait les deux égalités et on regroupe."
       - id: q15
-        part: "Partie II — Fonction réciproque g et sa dérivée en 1"
         stem: |-
-          Soit $g$ la restriction de la fonction $f$ sur l'intervalle $I = ]-\infty, 1]$.
+          Soit $g$ la restriction de la fonction $f$ sur l'intervalle $I = ]-\infty, 1]$
 
-          **(0,5 pt)** Montrer que $g$ admet une fonction réciproque $g^{-1}$ définie sur un intervalle $J$ que l'on déterminera. *(Il n'est pas demandé de déterminer $g^{-1}(x)$)*.
+          **(0,5 pt)** Montrer que $g$ admet une fonction réciproque $g^{-1}$ définie sur un intervalle $J$ que l'on déterminera. *(Il n'est pas demandé de déterminer $g^{-1}(x)$)*
         reasoning: |-
           $g$ hérite de $f$ sa continuité et sa stricte croissance sur $I=]-\infty,1]$ (question 11). Une fonction continue et strictement monotone sur un intervalle réalise une bijection vers l'intervalle image (corollaire du théorème des valeurs intermédiaires, hors socle de cette leçon). L'intervalle image se lit aux bornes de $I$ : $\displaystyle\lim_{x\to-\infty}g(x)=-\infty$ (question 7) et $g(1)=f(1)=2-\ln(e-1)$ (question 11). Donc $g$ admet une réciproque $g^{-1}$ définie sur $J=\left]-\infty,\,2-\ln(e-1)\right]$.
         steps:
@@ -1322,7 +1312,7 @@ entries:
             note: "Corollaire du théorème des valeurs intermédiaires (continuité + stricte monotonie), hors socle de cette leçon."
       - id: q16
         stem: |-
-          **(0,75 pt)** Vérifier que $g^{-1}$ est dérivable en $1$ et calculer $\left(g^{-1}\right)'(1)$.
+          **(0,75 pt)** Vérifier que $g^{-1}$ est dérivable en $1$ et calculer $\left(g^{-1}\right)'(1)$
         reasoning: |-
           Le théorème de la dérivée d'une fonction réciproque (chapitre « Dérivabilité et étude des fonctions », hors socle de cette leçon) dit : si $g$ est dérivable en $x_0$ avec $g'(x_0)\ne0$, alors $g^{-1}$ est dérivable en $y_0=g(x_0)$, et $(g^{-1})'(y_0)=\dfrac1{g'(x_0)}$. Ici on cherche $x_0\in I$ tel que $g(x_0)=1$ : $x_0=0$ convient, car $f(0)=0+1-\ln(e^0-0)=1-\ln1=1$. On calcule ensuite $g'(0)=f'(0)$ avec la formule de la question 10 : $f'(0)=\dfrac{1-0}{e^0-0}=1$, qui est non nul. Le théorème s'applique donc, et $(g^{-1})'(1)=\dfrac1{g'(0)}=1$.
         steps:
@@ -1365,7 +1355,7 @@ entries:
   # quantificateurs de la Partie II, lus N* par l'indexation de la suite
   # (u_n) n>=1 — lecture sans alternative. Aucune valeur numérique n'est touchée.
   - id: bk-2023-r-x1
-    title: "Problème d'analyse : la famille f_n(x) = √x (ln x)ⁿ — continuité prolongée en 0, variations selon la parité de n, deux suites définies implicitement, et un volume de révolution"
+    title: "Famille de fonctions √x (ln x)ⁿ, suites et intégrale"
     source:
       year: 2023
       session: rattrapage
@@ -1427,26 +1417,19 @@ entries:
         structures-algebriques, arithmétique) — l'épreuve passe de 10,00 à
         20,00 points et devient assemblable en entier dans Examens blancs.
     intro: |-
-      **Problème d'analyse (examen national, Sciences Mathématiques, session de rattrapage 2023 — Exercice 1, 10 points).**
+      **Partie I**
 
-      *L'épreuve dure 4 heures et comporte quatre exercices indépendants, traitables dans l'ordre choisi par le candidat. Cet exercice à lui seul pèse la moitié du barème. L'usage de la calculatrice n'est pas autorisé.*
+      Pour tout entier naturel **non nul** $n$, on considère la fonction $f_n$ définie sur $I = [0, +\infty[$ par : $f_n(0) = 0$ et $\left(\forall x \in\, ]0, +\infty[\right)$ ; $f_n(x) = \sqrt{x}\,(\ln x)^n$
 
-      **Partie I.** Pour tout entier naturel **non nul** $n$, on considère la fonction $f_n$ définie sur $I = [0, +\infty[$ par :
+      et soit $(C_n)$ sa courbe représentative dans un repère orthonormé $\left(O; \vec{i}, \vec{j}\right)$
+    note_maison: |-
+      Ce que l'exercice demande d'avoir révisé : limites, continuité, dérivation et étude de fonctions (Partie I) ; suites numériques et théorème des valeurs intermédiaires (Partie II) ; calcul intégral (Partie III).
 
-      $$f_n(0) = 0 \qquad\text{et}\qquad \left(\forall x \in\, ]0, +\infty[\right)\ ;\quad f_n(x) = \sqrt{x}\,(\ln x)^n$$
-
-      et soit $(C_n)$ sa courbe représentative dans un repère orthonormé $\left(O; \vec{i}, \vec{j}\right)$.
-
-      **Partie II.** On y étudie deux suites construites à partir de cette famille : $u_n = f_n(\beta)$ pour un réel $\beta$ fixé dans $]1, e[$, puis la suite $(x_n)$ définie **implicitement** par $f_n(x_n) = 1$.
-
-      **Partie III.** On y pose $F(x) = \displaystyle\int_x^1 \left(f_1(t)\right)^2 dt$ pour $x \in I$, et l'on termine par un volume de révolution.
-
-      *Aucune figure n'accompagne ce sujet : tout se joue sur le texte. La carte des domaines, pour savoir quoi réviser avant : la Partie I mobilise les limites et la continuité, puis la dérivation et l'étude de fonctions ; la Partie II les suites numériques et le théorème des valeurs intermédiaires ; la Partie III le calcul intégral. Le fil qui traverse tout, et qu'il faut avoir en main dès la première question, c'est la croissance comparée $\dfrac{\ln u}{u} \to 0$ — les deux réécritures imposées par l'énoncé, en I-1a et I-1c, ne servent qu'à la faire apparaître.*
+      Le fil qui traverse tout est la croissance comparée $\dfrac{\ln u}{u} \to 0$ : les deux réécritures imposées au début de la Partie I ne servent qu'à la faire apparaître.
     questions:
       - id: q1a
-        part: "Partie I — 1. La fonction au voisinage de 0 et de +∞"
         stem: |-
-          **1- a)** (0,5 pt) Vérifier que : $\left(\forall x \in\, ]0, +\infty[\right)$ ; $\sqrt{x}\,(\ln x)^n = (2n)^n \left( x^{\frac{1}{2n}} \ln\!\left( x^{\frac{1}{2n}} \right) \right)^n$, en déduire que $f_n$ est continue à droite en $0$.
+          **1- a)** (0,5 pt) Vérifier que : $\left(\forall x \in\, ]0, +\infty[\right)$ ; $\sqrt{x}\,(\ln x)^n = (2n)^n \left( x^{\frac{1}{2n}} \ln\!\left( x^{\frac{1}{2n}} \right) \right)^n$, en déduire que $f_n$ est continue à droite en $0$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La question a deux moitiés, et la première existe uniquement pour rendre la seconde possible. Telle qu'elle est écrite, $f_n(x) = \sqrt{x}\,(\ln x)^n$ est en $0^+$ une forme indéterminée $0 \times (\pm\infty)$ que rien de connu ne tranche. La réécriture imposée par l'énoncé la transforme en une puissance d'une expression du type $t\ln t$, dont la limite en $0^+$ est, elle, une limite de référence. **L'énoncé te donne la clé : ne cherche pas une autre porte.**
 
@@ -1487,7 +1470,7 @@ entries:
           **Le piège nommé de cette question.** Vouloir conclure directement « $\sqrt{x} \to 0$ et $(\ln x)^n \to \pm\infty$, donc… ». Le produit $0 \times \infty$ ne se tranche pas par inspection : c'est précisément le cas où il faut faire apparaître une croissance comparée. Le second piège, plus discret : oublier que pour $n$ **pair** $(\ln x)^n \to +\infty$ et pour $n$ **impair** $(\ln x)^n \to -\infty$ — l'indétermination est de nature différente selon la parité, alors que la réécriture, elle, les traite d'un seul coup. C'est un troisième avantage de l'indication de l'énoncé.
       - id: q1b
         stem: |-
-          **1- b)** (0,25 pt) Calculer $\displaystyle\lim_{x \to +\infty} f_n(x)$.
+          **1- b)** (0,25 pt) Calculer $\displaystyle\lim_{x \to +\infty} f_n(x)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un quart de point : il n'y a **aucune** indétermination ici, et la question est là pour te faire remarquer le contraste avec la précédente. Il suffit de regarder les deux facteurs séparément.
 
@@ -1573,9 +1556,10 @@ entries:
 
           **Le piège nommé de cette question.** Conclure « $f_n$ n'est pas continue en $0$ ». C'est faux, et la question 1-a a démontré le contraire. **Continuité et dérivabilité sont deux choses distinctes** : la fonction arrive bien en $0$ avec la valeur $0$ (elle est continue), mais elle y arrive avec une pente infinie (elle n'est pas dérivable). La tangente verticale est le dessin exact de cette différence.
       - id: q2a
-        part: "Partie I — 2. Dérivée, variations et point d'inflexion"
         stem: |-
-          **2- a)** (0,75 pt) Montrer que $f_n$ est dérivable sur $]0; +\infty[$ et que : $\left(\forall x \in\, ]0, +\infty[\right)$ ; $f_n'(x) = \dfrac{1}{2\sqrt{x}}\,(\ln x)^{n-1}\,(2n + \ln x)$.
+          **2- a)** (0,75 pt) Montrer que $f_n$ est dérivable sur $]0; +\infty[$ et que :
+
+          $\left(\forall x \in\, ]0, +\infty[\right)$ ; $f_n'(x) = \dfrac{1}{2\sqrt{x}}\,(\ln x)^{n-1}\,(2n + \ln x)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une question « montrer que » : le résultat est donné, donc les points sont dans le chemin — justifier la dérivabilité, dériver, **et factoriser jusqu'à la forme imprimée**. Cette dernière étape n'est pas cosmétique : c'est la forme factorisée qui rendra l'étude du signe possible en 2-c.
 
@@ -1608,7 +1592,7 @@ entries:
           **Le piège nommé de cette question.** S'arrêter à la somme non factorisée. Elle est juste, mais elle ne permet pas d'étudier le signe, et une question « montrer que » exige la forme demandée : sans elle, les points ne sont pas acquis, et la suite du problème devient impraticable.
       - id: q2b
         stem: |-
-          **2- b)** (0,25 pt) Vérifier que : $\forall n \geq 2$, $f_n'(x) = 0$ si et seulement si $(x = 1$ ou $x = e^{-2n})$.
+          **2- b)** (0,25 pt) Vérifier que : $\forall n \geq 2$, $f_n'(x) = 0$ si et seulement si $(x = 1$ ou $x = e^{-2n})$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un produit de trois facteurs est nul si et seulement si l'un d'eux l'est. Le premier, $\dfrac{1}{2\sqrt{x}}$, ne s'annule jamais sur $]0,+\infty[$. Il reste deux équations.
 
@@ -1679,7 +1663,7 @@ entries:
           **Le piège nommé de cette question.** Traiter le signe de $(\ln x)^{n-1}$ comme celui de $\ln x$ sans regarder la parité de l'exposant. C'est l'erreur qui échange les deux tableaux et retourne toute la description de la courbe. Le contrôle qui la débusque : les deux cas doivent donner un extremum de signe **opposé** en $e^{-2n}$, puisque $f_n(e^{-2n})$ porte le facteur $(-1)^n$.
       - id: q2d
         stem: |-
-          **2- d)** (0,25 pt) Montrer que si $n$ est impair et $n \geq 3$ alors le point d'abscisse $1$ est un point d'inflexion de $(C_n)$.
+          **2- d)** (0,25 pt) Montrer que si $n$ est impair et $n \geq 3$ alors le point d'abscisse $1$ est un point d'inflexion de $(C_n)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un point d'inflexion est un point où la courbe **change de concavité**, c'est-à-dire où $f_n''$ s'annule **en changeant de signe**. La tentation est de calculer $f_n''$ : c'est faisable mais long. Il existe un argument beaucoup plus court, et c'est celui qu'un quart de point récompense.
 
@@ -1701,9 +1685,14 @@ entries:
 
           **Pourquoi les deux hypothèses sont nécessaires, et il faut le dire.** Si $n$ était **pair**, $n-1$ serait impair, $(\ln x)^{n-1}$ changerait de signe en $1$, et $x = 1$ serait un **minimum** de $f_n$ — pas un point d'inflexion. Si $n = 1$, le facteur $(\ln x)^{0} = 1$ ne s'annule pas et $x = 1$ n'est même pas un point critique. Les deux conditions « $n$ impair » et « $n \geq 3$ » sont donc toutes deux indispensables : une démonstration qui n'utilise ni l'une ni l'autre est nécessairement fausse quelque part.
       - id: q3a
-        part: "Partie II — 1. La suite u_n = f_n(β), à β fixé"
         stem: |-
-          **1- a)** (0,25 pt) Soit $\beta \in\, ]1, e[$ un réel fixé. On considère la suite numérique $(u_n)_{n\geq 1}$ définie par : $\left(\forall n \in \mathbb{N}^*\right)$ ; $u_n = f_n(\beta)$. Montrer que : $\left(\forall n \in \mathbb{N}^*\right)$ ; $0 < u_n < \sqrt{e}$.
+          **Partie II :**
+
+          Soit $\beta \in\, ]1, e[$ un réel fixé. On considère la suite numérique $(u_n)_{n\geq 1}$ définie par :
+
+          $\left(\forall n \in \mathbb{N}^*\right)$ ; $u_n = f_n(\beta)$
+
+          **1- a)** (0,25 pt) Montrer que : $\left(\forall n \in \mathbb{N}^*\right)$ ; $0 < u_n < \sqrt{e}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Changement complet de point de vue, et il faut le prendre consciemment : jusqu'ici $n$ était fixé et $x$ variait ; maintenant c'est $\beta$ qui est **fixé** et $n$ qui varie. La variable de la suite est l'**exposant**, pas le point.
 
@@ -1751,7 +1740,7 @@ entries:
           **Le piège nommé de cette question.** Diviser par $u_n$ sans avoir dit qu'il est non nul, ou conclure de $\frac{u_{n+1}}{u_n} < 1$ à $u_{n+1} < u_n$ sans dire que les termes sont positifs. Si $u_n$ était négatif, l'inégalité se retournerait. La question 1-a n'est pas un préliminaire décoratif : elle est l'hypothèse dont celle-ci a besoin.
       - id: q3c
         stem: |-
-          **1- c)** (0,25 pt) Déterminer $\displaystyle\lim_{n \to +\infty} u_n$.
+          **1- c)** (0,25 pt) Déterminer $\displaystyle\lim_{n \to +\infty} u_n$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La suite est géométrique de raison $q = \ln\beta$ avec $0 < q < 1$ : le résultat du cours s'applique directement, sans détour.
 
@@ -1763,9 +1752,8 @@ entries:
 
           **La lecture, qui vaut la peine d'être faite.** $u_n = f_n(\beta)$ : ce résultat dit que **en un point fixé de $]1, e[$, la famille de courbes $(C_n)$ s'écrase vers $0$ quand $n$ grandit**. Ce n'est pas anodin — la question 2 va justement chercher, pour chaque $n$, le point $x_n$ où $f_n$ vaut exactement $1$. Comme la fonction s'aplatit sur $]1,e[$, ce point doit être poussé de plus en plus à droite pour maintenir la valeur $1$. C'est exactement la croissance de $(x_n)$ que la question 2-b va démontrer, et sa convergence vers $e$ qu'on établira à la fin. Les deux sections de cette partie racontent la même chose, vue de deux côtés.
       - id: q4a
-        part: "Partie II — 2. La suite (xₙ) définie implicitement par fₙ(xₙ) = 1"
         stem: |-
-          **2- a)** (0,5 pt) Montrer que pour tout entier $n$ non nul, il existe un unique réel $x_n \in\, ]1; e[$ tel que : $f_n(x_n) = 1$.
+          **2- a)** (0,5 pt) Montrer que pour tout entier $n$ non nul, il existe un unique réel $x_n \in\, ]1; e[$ tel que : $f_n(x_n) = 1$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Il existe un unique » : deux affirmations, deux outils, et il faut fournir les deux. L'existence vient du **théorème des valeurs intermédiaires**, l'unicité de la **stricte monotonie**. Un candidat qui n'en invoque qu'un perd la moitié du barème — c'est le schéma de démonstration le plus rentable de tout le programme d'analyse, et il se rédige toujours pareil.
 
@@ -1816,9 +1804,10 @@ entries:
 
           **Le piège nommé de cette question.** Écrire $f_{n+1}(x_{n+1}) = 1 = f_n(x_n)$ et en conclure directement quelque chose sur $x_{n+1}$ et $x_n$. C'est une comparaison entre **deux fonctions différentes** en deux points différents : elle ne dit rien. Il faut impérativement évaluer **une seule et même fonction** — ici $f_{n+1}$ — en deux points, pour que la monotonie ait prise.
       - id: q5a
-        part: "Partie II — 3. La limite ℓ, obtenue par l'absurde"
         stem: |-
-          **3- a)** (0,5 pt) On pose $\ell = \displaystyle\lim_{n \to +\infty} x_n$. Montrer que : $1 < \ell \leq e$.
+          On pose : $\ell = \displaystyle\lim_{n \to +\infty} x_n$
+
+          **3- a)** (0,5 pt) Montrer que : $1 < \ell \leq e$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux inégalités, et elles ne se démontrent pas de la même façon — c'est la subtilité de la question, et elle vaut la moitié de son barème.
 
@@ -1841,7 +1830,7 @@ entries:
           **Le piège nommé de cette question.** Passer à la limite dans $x_n > 1$ et écrire $\ell > 1$. C'est une faute classique et le correcteur la cherche : le passage à la limite ne conserve **jamais** la stricte inégalité. Le contre-exemple qui la tue : $\frac{1}{n} > 0$ pour tout $n$, et pourtant la limite vaut $0$.
       - id: q5b
         stem: |-
-          **3- b)** (0,25 pt) Montrer que : $\displaystyle\lim_{n \to +\infty} (\ln x_n)^n = \dfrac{1}{\sqrt{\ell}}$.
+          **3- b)** (0,25 pt) Montrer que : $\displaystyle\lim_{n \to +\infty} (\ln x_n)^n = \dfrac{1}{\sqrt{\ell}}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** L'expression $(\ln x_n)^n$ a un exposant qui varie : on ne sait rien en dire directement. Mais la définition de $x_n$ la relie à quelque chose de simple — il suffit de retourner l'équation qui définit la suite.
 
@@ -1864,7 +1853,7 @@ entries:
           **La remarque qui montre qu'on a compris.** L'hypothèse $\ell > 1$ de la question précédente sert deux fois ici : elle assure $\ell \neq 0$ pour que $\frac{1}{\sqrt\ell}$ existe, et elle assure $\frac{1}{\sqrt\ell} > 0$ pour qu'on puisse en prendre le logarithme. Rien n'est gratuit dans l'enchaînement de cette partie.
       - id: q5c
         stem: |-
-          **3- c)** (0,25 pt) Montrer que si $\ell < e$ alors $\displaystyle\lim_{n \to +\infty} n \ln(\ln x_n) = -\infty$.
+          **3- c)** (0,25 pt) Montrer que si $\ell < e$ alors $\displaystyle\lim_{n \to +\infty} n \ln(\ln x_n) = -\infty$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** C'est une implication **conditionnelle** : on ne prétend pas que $\ell < e$, on explore ce qui se passerait dans ce cas. Cette question prépare une démonstration par l'absurde — elle construit la branche qu'on va faire exploser à la question suivante.
 
@@ -1891,7 +1880,7 @@ entries:
           **Là où la démonstration serait fausse.** Si l'on avait seulement $\ln\ell \leq 1$, avec égalité possible, alors $\ln(\ln\ell)$ pourrait valoir $0$ et le produit $n \times 0$ deviendrait une indétermination $\infty \times 0$. La stricte inégalité $\ell < e$ est donc **indispensable**, et c'est exactement l'hypothèse que l'énoncé pose. C'est le genre de détail qu'un correcteur vérifie.
       - id: q5d
         stem: |-
-          **3- d)** (0,25 pt) En déduire la valeur de $\ell$.
+          **3- d)** (0,25 pt) En déduire la valeur de $\ell$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Les deux questions précédentes ont préparé deux affirmations sur la même quantité. Il ne reste qu'à les confronter — c'est un raisonnement **par l'absurde**, et il faut le rédiger comme tel : supposer, dériver la contradiction, conclure.
 
@@ -1915,9 +1904,12 @@ entries:
 
           **La lecture d'ensemble, qui referme la Partie II.** La question 1-c avait montré que $f_n(\beta) \to 0$ en tout $\beta$ fixé de $]1,e[$ : les courbes s'écrasent vers $0$ sur cet intervalle. Pour que $f_n$ continue à valoir $1$ quelque part, le point où elle le fait doit donc fuir vers la seule borne où elle ne s'écrase pas — l'extrémité $e$, où $f_n(e) = \sqrt e$ reste constant. Le résultat $\ell = e$ n'est pas une surprise : c'était annoncé dès la première section de la partie, et la démonstration par l'absurde ne fait que le rendre rigoureux.
       - id: q6a
-        part: "Partie III — 1. La fonction F et sa forme explicite"
         stem: |-
-          **1- a)** (0,25 pt) On pose pour tout $x \in I$, $F(x) = \displaystyle\int_x^1 \left(f_1(t)\right)^2 dt$. Montrer que la fonction $F$ est continue sur $I$.
+          **Partie III :**
+
+          On pose pour tout $x \in I$, $F(x) = \displaystyle\int_x^1 \left(f_1(t)\right)^2 dt$
+
+          **1- a)** (0,25 pt) Montrer que la fonction $F$ est continue sur $I$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La difficulté potentielle est en $t = 0$, borne du domaine où $f_1$ n'est définie que par prolongement. Il faut donc s'assurer que la fonction qu'on intègre est bien continue **jusqu'en $0$ inclus** — et c'est la Partie I qui l'a déjà fait.
 
@@ -1938,7 +1930,9 @@ entries:
           **Pourquoi cette question minuscule est en réalité l'une des plus utiles du problème.** C'est elle, et elle seule, qui autorisera à la question 2-b d'écrire $F(0) = \lim_{x\to 0^+} F(x)$. Sans la continuité en $0$, la limite calculée en 2-a ne dirait **rien** de la valeur $F(0)$ — et le volume de la question 2-c serait hors d'atteinte. Vingt-cinq centièmes de point qui portent la fin du problème.
       - id: q6b
         stem: |-
-          **1- b)** (1 pt) En utilisant une double intégration par parties, montrer que : $\left(\forall x \in\, ]0, +\infty[\right)$ ; $F(x) = -\dfrac{x^2}{2}\ln^2(x) + \dfrac{x^2}{2}\ln(x) + \dfrac{1}{4}\left(1 - x^2\right)$.
+          **1- b)** (1 pt) En utilisant une double intégration par parties, montrer que :
+
+          $\left(\forall x \in\, ]0, +\infty[\right)$ ; $F(x) = -\dfrac{x^2}{2}\ln^2(x) + \dfrac{x^2}{2}\ln(x) + \dfrac{1}{4}\left(1 - x^2\right)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un point entier, la question la plus chère de la Partie III. L'intégrande $t(\ln t)^2$ contient un logarithme au carré : chaque intégration par parties **fait descendre l'exposant du logarithme d'une unité**. Deux IPP suffisent donc à le faire disparaître, et l'énoncé annonce exactement ce plan.
 
@@ -1993,9 +1987,8 @@ entries:
 
           **Le piège nommé de cette question.** Perdre le signe moins au report de la seconde IPP : c'est l'erreur qui produit $-\frac{x^2}{2}\ln x$ au lieu de $+\frac{x^2}{2}\ln x$, et le test en $x=1$ ne la détecte pas (le terme s'annule là). Le second piège : mal choisir $u$ et $v'$, en intégrant le logarithme au lieu de le dériver — l'exposant monterait au lieu de descendre, et la seconde IPP serait pire que la première.
       - id: q7a
-        part: "Partie III — 2. La valeur en 0, et le volume"
         stem: |-
-          **2- a)** (0,5 pt) Calculer $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} F(x)$.
+          **2- a)** (0,5 pt) Calculer $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} F(x)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On dispose maintenant d'une expression **explicite** de $F$ : la limite se calcule terme par terme, et chacun est une croissance comparée déjà connue.
 
@@ -2016,7 +2009,7 @@ entries:
           **La remarque qui montre qu'on a compris.** Les deux termes qui portaient un logarithme s'évanouissent tous les deux : c'est le facteur $x^2$ qui gagne à chaque fois. Le comportement de $F$ en $0$ est donc entièrement dicté par le terme **polynomial**, celui qui ne contient aucun logarithme. Cette victoire systématique de la puissance sur le logarithme est le fil rouge de tout le problème, depuis la première question.
       - id: q7b
         stem: |-
-          **2- b)** (0,25 pt) En déduire la valeur de $F(0)$.
+          **2- b)** (0,25 pt) En déduire la valeur de $F(0)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Le mot « en déduire » signale que la question précédente suffit — mais elle ne suffit qu'à une condition, et c'est cette condition qu'il faut citer.
 
@@ -2029,7 +2022,7 @@ entries:
           **Le contrôle de vraisemblance.** $F(0) = \int_0^1 t(\ln t)^2 dt$ est l'intégrale d'une fonction **positive** sur $[0,1]$ : elle doit être positive. $\frac14 > 0$ ✔. Et l'intégrande $t(\ln t)^2$ reste modeste sur $[0,1]$ — elle vaut $0$ aux deux bouts, avec un maximum intérieur — donc une valeur de l'ordre du quart est plausible. Rien ne cloche.
       - id: q7c
         stem: |-
-          **2- c)** (0,5 pt) Calculer, en $\text{cm}^3$, le volume du solide engendré par la rotation d'un tour complet autour de l'axe des abscisses de la portion de la courbe $(C_1)$ relative à l'intervalle $[0,1]$. (On prendra $\left\|\vec{i}\right\| = 1\ \text{cm}$.)
+          **2- c)** (0,5 pt) Calculer, en $\text{cm}^3$, le volume du solide engendré par la rotation d'un tour complet autour de l'axe des abscisses de la portion de la courbe $(C_1)$ relative à l'intervalle $[0,1]$. (On prendra $\left\|\vec{i}\right\| = 1\ \text{cm}$)
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** La dernière question du problème, et elle est courte — tout le travail a déjà été fait. Il suffit de reconnaître que l'intégrale du volume est **exactement** $F(0)$.
 
@@ -2090,7 +2083,7 @@ entries:
   # Les deux miroirs se répondent. Proposition : garder les deux, et les
   # travailler dans cet ordre. À l'arbitrage de l'owner.
   - id: bk-2024-r-x1
-    title: "Problème d'analyse : la famille f_n(x) = x − xⁿ ln x — dérivabilité à droite en 0, courbes emboîtées, et la suite décroissante de leurs zéros dans ]1 ; 2["
+    title: "Famille de fonctions x − xⁿ ln x et une suite de réels"
     source:
       year: 2024
       session: rattrapage
@@ -2150,24 +2143,21 @@ entries:
         13,50 à 20,00 points et devient assemblable en entier dans Examens
         blancs.
     intro: |-
-      **Problème d'analyse (examen national, Sciences Mathématiques, session de rattrapage 2024 — Exercice 1, 6,5 points).**
+      Soit $n$ un entier naturel supérieur ou égal à $2$.
 
-      *L'épreuve dure 4 heures et comporte cinq exercices indépendants, traitables dans l'ordre choisi par le candidat. L'usage de la calculatrice n'est pas autorisé.*
+      On considère la fonction numérique $f_n$ définie sur $[0,+\infty[$ par :
 
-      Soit $n$ un entier naturel supérieur ou égal à $2$. On considère la fonction numérique $f_n$ définie sur $[0, +\infty[$ par :
+      $$f_n(0) = 0 \quad \text{et} \quad \forall x \in\ ]0,+\infty[\ ;\ f_n(x) = x - x^n \ln x$$
 
-      $$f_n(0) = 0 \qquad\text{et}\qquad \forall x \in\, ]0, +\infty[\ ;\quad f_n(x) = x - x^n \ln x$$
+      Et on note $(C_n)$ sa courbe représentative dans un repère orthonormé.
+    note_maison: |-
+      Le fil qui traverse tout est la croissance comparée $x^k \ln x \to 0$ en $0^+$ : elle porte à elle seule quatre questions.
 
-      et on note $(C_n)$ sa courbe représentative dans un repère orthonormé.
-
-      *Aucune figure n'accompagne cet exercice. La carte des domaines, pour savoir quoi réviser avant : la question 1 mobilise la continuité prolongée, les limites et les branches infinies, puis la dérivabilité à droite et l'étude de variations ; les questions 3 et 4 mobilisent les suites définies implicitement, leur monotonie et leur convergence. Le fil qui traverse tout est la croissance comparée $x^k \ln x \to 0$ en $0^+$ — elle porte à elle seule quatre questions.*
-
-      *Prends note de l'hypothèse $n \geq 2$ : elle n'est pas décorative. La question 1-c tombe en défaut pour $n = 1$, et c'est exactement pour cela que l'énoncé l'exclut.*
+      L'hypothèse $n \geq 2$ n'est pas décorative : la dérivabilité à droite en $0$ tombe en défaut pour $n = 1$, et c'est pour cela que l'énoncé l'exclut.
     questions:
       - id: q1a
-        part: "1 — La fonction : bords, dérivabilité et variations"
         stem: |-
-          **1- a)** (0,25 pt) Montrer que $f_n$ est continue à droite en $0$.
+          **1- a)** (0,25 pt) Montrer que $f_n$ est continue à droite en $0$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Il faut montrer que $\displaystyle\lim_{x \to 0^+} f_n(x) = f_n(0) = 0$. La fonction est une différence de deux termes ; on traite chacun séparément.
 
@@ -2190,7 +2180,7 @@ entries:
           **Le piège nommé de cette question.** Annoncer que $x^n \ln x \to -\infty$ « parce que $\ln x \to -\infty$ ». La puissance écrase le logarithme, toujours : c'est le contenu même de la croissance comparée, et il faut la citer par son nom, pas la subir.
       - id: q1b
         stem: |-
-          **1- b)** (0,75 pt) Montrer que : $\displaystyle\lim_{x\to+\infty} f_n(x) = -\infty$ et $\displaystyle\lim_{x\to+\infty} \dfrac{f_n(x)}{x} = -\infty$ puis interpréter graphiquement le résultat obtenu.
+          **1- b)** (0,75 pt) Montrer que : $\displaystyle\lim_{x\to+\infty} f_n(x) = -\infty$ et $\displaystyle\lim_{x\to+\infty} \frac{f_n(x)}{x} = -\infty$ puis interpréter graphiquement le résultat obtenu.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux limites et une interprétation, pour trois quarts de point — et c'est l'interprétation qu'on oublie. Les deux limites, elles, se font par **factorisation par le terme dominant**, la technique standard dès qu'on a une différence de deux quantités qui explosent.
 
@@ -2225,7 +2215,7 @@ entries:
           **Le piège nommé de cette question.** Confondre les trois cas de branche infinie. Si $\dfrac{f_n(x)}{x}$ tendait vers une constante finie $a$, il faudrait examiner $f_n(x) - ax$ pour trancher entre asymptote oblique et branche parabolique de direction $y = ax$. Ici le quotient **diverge**, ce qui élimine ces deux cas d'un coup et impose la direction $(Oy)$. Le second piège, symétrique : dire « direction $(Ox)$ », qui correspondrait au cas où le quotient tend vers $0$ — c'est-à-dire exactement l'inverse de ce qui se passe.
       - id: q1c
         stem: |-
-          **1- c)** (0,5 pt) Montrer que $f_n$ est dérivable à droite en $0$ et que son nombre dérivé à droite en $0$ est égal à $1$.
+          **1- c)** (0,5 pt) Montrer que $f_n$ est dérivable à droite en $0$ et que son nombre dérivé à droite en $0$ est égal à $1$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** En $0$, la fonction n'est définie que par un prolongement : aucune formule de dérivation ne s'y applique. Il faut **revenir à la définition** — le taux d'accroissement — et montrer qu'il admet une limite finie.
 
@@ -2252,7 +2242,9 @@ entries:
           **La lecture géométrique.** $(C_n)$ admet à l'origine une **demi-tangente de pente $1$**, c'est-à-dire dirigée par la droite $y = x$. Toutes les courbes de la famille partent donc de $O$ dans la même direction, quelle que soit la valeur de $n$ — un fait que la question 2 va compléter en montrant comment elles se séparent ensuite.
       - id: q1d
         stem: |-
-          **1- d)** (0,5 pt) Montrer que $f_n$ est dérivable sur $]0,+\infty[$ et que : $\forall x \in\, ]0, +\infty[$ ; $f_n'(x) = 1 - x^{n-1} - n\,x^{n-1}\ln x$.
+          **1- d)** (0,5 pt) Montrer que $f_n$ est dérivable sur $]0,+\infty[$ et que :
+
+          $$\forall x \in\ ]0,+\infty[\ ;\ f_n'(x) = 1 - x^{n-1} - n x^{n-1} \ln x$$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une question « montrer que » : le résultat est donné, donc les points sont dans le chemin — justifier la dérivabilité, puis dériver proprement le produit $x^n \ln x$.
 
@@ -2279,7 +2271,7 @@ entries:
           **Le piège nommé de cette question.** Distribuer le signe moins sur un seul des deux termes de la dérivée du produit, et écrire $1 - n x^{n-1}\ln x + x^{n-1}$. La parenthèse entière change de signe : les deux termes sont soustraits. C'est l'erreur la plus banale de tout le programme, et ici elle est détectable en trois secondes par le contrôle en $x = 1$, qui ne donnerait plus $0$.
       - id: q1e
         stem: |-
-          **1- e)** (0,5 pt) Montrer que $f_n$ est strictement croissante sur $[0;1]$ et strictement décroissante sur $[1,+\infty[$.
+          **1- e)** (0,5 pt) Montrer que $f_n$ est strictement croissante sur $[0;1]$ et strictement décroissante sur $[1,+\infty[$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une étude de signe, mais l'expression $1 - x^{n-1} - n x^{n-1}\ln x$ n'est pas factorisée et ne se prête pas à un tableau de signes naïf. Le geste qui débloque : **mettre $x^{n-1}$ en facteur dans les deux derniers termes**, ce qui isole un « $1$ » d'un côté et un produit de l'autre, puis comparer.
 
@@ -2315,9 +2307,8 @@ entries:
 
           **Le piège nommé de cette question.** Vouloir étudier le signe de $f_n'$ en cherchant ses racines par un calcul. L'équation $x^{n-1}(1 + n\ln x) = 1$ n'a pas de solution explicite ; la seule voie est la **comparaison** menée ci-dessus. Reconnaître qu'une équation n'est pas résoluble et contourner par des inégalités est un réflexe d'analyse, pas un aveu d'échec.
       - id: q2a
-        part: "2 — Les courbes de la famille s'emboîtent"
         stem: |-
-          **2- a)** (0,5 pt) Montrer que pour tout entier $n \geq 2$, on a : $\forall x \in [0, +\infty[$ ; $f_{n+1}(x) \leq f_n(x)$.
+          **2- a)** (0,5 pt) Montrer que pour tout entier $n \geq 2$, on a : $\forall x \in [0,+\infty[\ ;\ f_{n+1}(x) \leq f_n(x)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Comparer deux fonctions, c'est **étudier le signe de leur différence**. Ici la différence se calcule et se factorise entièrement — il n'y a aucune astuce à trouver, seulement à mener le calcul jusqu'au bout.
 
@@ -2356,7 +2347,7 @@ entries:
           **Le piège nommé de cette question.** Se contenter d'écrire « $x^{n+1} \leq x^n$ pour $x \leq 1$ donc… ». L'inégalité entre les puissances change de sens en $x = 1$, et le facteur $\ln x$ change de signe au même endroit : les deux renversements se compensent, ce qui est **exactement** le contenu du résultat. Une démonstration qui ne traite qu'un côté de $1$ passe à côté de la moitié de l'énoncé.
       - id: q2b
         stem: |-
-          **2- b)** (0,25 pt) En déduire la position relative des deux courbes $(C_n)$ et $(C_{n+1})$.
+          **2- b)** (0,25 pt) En déduire la position relative des deux courbes $(C_n)$ et $(C_{n+1})$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Position relative » est la traduction géométrique de l'inégalité qu'on vient d'établir. Une réponse complète dit **qui est au-dessus**, sur quel domaine, et **où les courbes se touchent**.
 
@@ -2374,9 +2365,10 @@ entries:
 
           **Ce que cela annonce pour la question 3.** Si les courbes s'enfoncent quand $n$ grandit, alors leur point de traversée de l'axe des abscisses après $x = 1$ se rapproche de $1$. C'est exactement la décroissance de la suite $(\alpha_n)$ que la question 3-d va démontrer, et sa limite $\ell = 1$ que la question 4 va établir. Voir le dessin avant de faire les calculs rend toute la fin de l'exercice lisible.
       - id: q3a
-        part: "3 — La suite (αₙ) des zéros dans ]1 ; 2["
         stem: |-
-          **3- a)** (0,5 pt) Montrer que pour tout $n \geq 2$, il existe un unique réel $\alpha_n \in\, ]1;2[$ tel que : $f_n(\alpha_n) = 0$. *(On prendra $\ln 2 = 0{,}7$.)*
+          **3- a)** (0,5 pt) Montrer que pour tout $n \geq 2$, il existe un unique réel $\alpha_n \in\ ]1;2[$ tel que : $f_n(\alpha_n) = 0$
+
+          *(On prendra $\ln 2 = 0,7$)*
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Il existe un unique » : deux affirmations, deux outils — le **théorème des valeurs intermédiaires** pour l'existence, la **stricte monotonie** pour l'unicité. C'est le schéma le plus rentable du programme d'analyse, et il se rédige toujours de la même façon : les trois hypothèses, puis la conclusion.
 
@@ -2416,7 +2408,7 @@ entries:
             note: "Bijection de [1,2] sur un intervalle contenant 0."
       - id: q3b
         stem: |-
-          **3- b)** (0,25 pt) Vérifier que $(\forall n \geq 2)$ $\alpha_{n+1}^{\,n} \ln \alpha_{n+1} = 1$.
+          **3- b)** (0,25 pt) Vérifier que $(\forall n \geq 2)$ $\alpha_{n+1}^{\,n} \ln \alpha_{n+1} = 1$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Lis bien les indices : la relation porte sur $\alpha_{n+1}$, pas sur $\alpha_n$, et l'exposant est $n$, pas $n+1$. C'est un décalage volontaire, et c'est ce qui rendra la question 3-c possible. On part donc de la définition de $\alpha_{n+1}$ et on ajuste l'exposant.
 
@@ -2447,7 +2439,7 @@ entries:
           **Le piège nommé de cette question.** Confondre $\alpha_n$ et $\alpha_{n+1}$ et écrire $\alpha_n^{\,n}\ln\alpha_n = 1$. Cette relation-là est vraie aussi — elle sert d'ailleurs à la question 4-b, sous la forme $\alpha_n^{\,n-1}\ln\alpha_n = 1$ — mais ce n'est pas celle qu'on demande, et elle ne mène nulle part pour la question 3-c.
       - id: q3c
         stem: |-
-          **3- c)** (0,25 pt) En déduire que pour tout $n \geq 2$, $f_n(\alpha_{n+1}) = \alpha_{n+1} - 1$.
+          **3- c)** (0,25 pt) En déduire que pour tout $n \geq 2$, $f_n(\alpha_{n+1}) = \alpha_{n+1} - 1$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « En déduire » : la question précédente suffit, il n'y a qu'à substituer. C'est un quart de point qui ne coûte que deux lignes — à condition d'avoir vu que le terme à remplacer est déjà tout prêt.
 
@@ -2508,9 +2500,10 @@ entries:
 
           **Le piège nommé de cette question.** Conclure directement $\ell = 1$ « puisque la suite décroît et est minorée par $1$ ». Une suite décroissante minorée par $1$ converge vers sa **borne inférieure**, qui peut être n'importe quel réel supérieur ou égal à $1$ — pas nécessairement le minorant qu'on a choisi. Un minorant n'est pas une limite.
       - id: q4a
-        part: "4 — La limite ℓ, obtenue par l'absurde"
         stem: |-
-          **4- a)** (0,25 pt) On pose $\ell = \displaystyle\lim_{n\to+\infty} \alpha_n$. Montrer que : $1 \leq \ell \leq 2$.
+          On pose : $\ell = \displaystyle\lim_{n\to+\infty} \alpha_n$
+
+          **4- a)** (0,25 pt) Montrer que : $1 \leq \ell \leq 2$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Un encadrement, obtenu par passage à la limite. La seule chose à savoir, et elle est décisive pour la suite : le passage à la limite **affaiblit** toujours une inégalité stricte.
 
@@ -2529,7 +2522,7 @@ entries:
           **Le contraste avec le problème miroir de 2023.** Dans le problème d'analyse du rattrapage 2023, la suite était **croissante** et l'on démontrait $1 < \ell \leq e$ — l'inégalité stricte du côté gauche s'obtenait par minoration par le **premier terme**, pas par passage à la limite. Ici la suite décroît, ce chemin n'existe pas, et l'encadrement reste large des deux côtés. Même schéma, orientation inversée.
       - id: q4b
         stem: |-
-          **4- b)** (0,5 pt) Montrer que pour tout $n \geq 2$, $n - 1 = -\dfrac{\ln(\ln(\alpha_n))}{\ln(\alpha_n)}$.
+          **4- b)** (0,5 pt) Montrer que pour tout $n \geq 2$, $n - 1 = -\dfrac{\ln(\ln(\alpha_n))}{\ln(\alpha_n)}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** On veut faire apparaître $n$ **tout seul** d'un côté de l'égalité. L'idée : $n$ est un exposant dans la relation qui définit $\alpha_n$, et le moyen de faire descendre un exposant est le **logarithme**.
 
@@ -2570,7 +2563,7 @@ entries:
           **Le piège nommé de cette question.** Appliquer $\ln$ sans vérifier la stricte positivité des deux membres. Ici tout va bien parce que $\alpha_n > 1$ — donc $\ln\alpha_n > 0$, donc $\ln(\ln\alpha_n)$ existe — mais c'est une conséquence de l'appartenance de $\alpha_n$ à $]1,2[$, pas une évidence. Le double logarithme est une composée fragile : elle exige que l'argument intérieur soit strictement positif, ce qui exclut tout $\alpha_n \leq 1$.
       - id: q4c
         stem: |-
-          **4- c)** (0,25 pt) On suppose que $\ell > 1$. Calculer $\displaystyle\lim_{n\to+\infty} \dfrac{\ln(\ln(\alpha_n))}{\ln(\alpha_n)}$ en fonction de $\ell$.
+          **4- c)** (0,25 pt) On suppose que $\ell > 1$. Calculer $\displaystyle\lim_{n\to+\infty} \frac{\ln(\ln(\alpha_n))}{\ln(\alpha_n)}$ en fonction de $\ell$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une hypothèse est **posée** — $\ell > 1$ — et on en tire les conséquences. On n'affirme rien sur la vraie valeur de $\ell$ : on construit la branche que la question suivante fera exploser. C'est la première moitié d'un raisonnement par l'absurde.
 
@@ -2591,7 +2584,7 @@ entries:
           **Là où l'hypothèse est indispensable.** Si $\ell$ valait $1$, alors $\ln\ell = 0$ : le dénominateur tendrait vers $0$ et le double logarithme $\ln(\ln\alpha_n)$ vers $-\infty$. Le quotient deviendrait une forme indéterminée $\frac{-\infty}{0^+}$, et rien de ce qui précède ne s'appliquerait. L'énoncé écarte ce cas par hypothèse **précisément parce que c'est celui qui est vrai** — et la question 4-d va le montrer par élimination.
       - id: q4d
         stem: |-
-          **4- d)** (0,5 pt) En déduire la valeur de la limite $\ell$.
+          **4- d)** (0,5 pt) En déduire la valeur de la limite $\ell$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Deux questions ont préparé deux affirmations sur la **même** quantité. Il ne reste qu'à les confronter — c'est un raisonnement **par l'absurde**, et il se rédige en trois temps : on suppose, on dérive la contradiction, on conclut.
 
@@ -2631,7 +2624,7 @@ entries:
   # Voir NOTE ÉDITORIALE — CARTE DES DOMAINES, SCOPE NOTE ADDITIONNELLE et
   # FLAG DE JUMELAGE en tete de fichier.
   - id: bk-2023-n-x1
-    title: "Problème d'analyse : encadrement de ln(1 + x), la fonction f = g·e⁻ˣ, existence d'un point fixe et convergence géométrique d'une suite itérée vers lui"
+    title: "Fonction e⁻ˣ ln(1 + x)/x et suite récurrente"
     source:
       year: 2023
       session: normale
@@ -2725,20 +2718,13 @@ entries:
         d'algèbre — nombres complexes, arithmétique, structures algébriques
         — déjà en banque) à 20,00/20, complète, dans Examens blancs.
     intro: |-
-      **Problème d'analyse (examen national, Sciences Mathématiques, session normale 2023 — Exercice 1, 7,75 points).**
+      **Partie I**
+    note_maison: |-
+      L'ossature vient de cette leçon : les encadrements, la propriété du logarithme, la limite de référence $\dfrac{\ln x}{x}\to 0$. S'y ajoutent les limites et la continuité, la dérivabilité et l'étude de fonctions (dont le facteur $e^{-x}$), le théorème des valeurs intermédiaires et les suites. Une majoration de la Partie III utilise le théorème des accroissements finis : la correction l'énonce au moment où il sert.
 
-      *L'épreuve dure 4 heures et comporte cinq exercices indépendants, traitables dans l'ordre choisi par le candidat. Cet exercice à lui seul pèse près de 40 % du barème. L'usage de la calculatrice n'est pas autorisé.*
-
-      **Partie I.** On encadre $\dfrac{1}{1+t}$ entre deux expressions simples, puis on intègre cet encadrement sur $[0,x]$ pour obtenir un encadrement de $\ln(1+x)$ — dont on tire une première limite.
-
-      **Partie II.** On construit $f(x) = g(x)\,e^{-x}$ à partir de $g(x) = \dfrac{\ln(1+x)}{x}$, avec $f(0)=1$ posé par prolongement, et on étudie $f$ en entier sur $[0,+\infty[$ : limite en $+\infty$, continuité et dérivabilité à droite en $0$, dérivée sur $]0,+\infty[$, encadrement de cette dérivée, tableau de variations, courbe $(C)$.
-
-      **Partie III.** On montre que l'équation $f(x)=3x$ admet une unique solution $\alpha$ dans $]0,+\infty[$, puis on construit une suite $(u_n)$ par $u_0=\beta \in \mathbb{R}^{+}$ et $u_{n+1} = \dfrac13 f(u_n)$, et on démontre qu'elle converge vers $\alpha$ — avec une vitesse de convergence explicite, géométrique de raison $\dfrac12$.
-
-      *Aucune figure n'accompagne ce sujet : la question 5-b de la Partie II demande au candidat de construire la courbe lui-même, sans lui en fournir aucune. La carte des domaines, pour savoir quoi réviser avant : cette leçon (« Fonction logarithme ») porte l'ossature — les encadrements, la propriété du logarithme, la limite de référence $\dfrac{\ln x}{x}\to 0$ — mais Partie I-2 et Partie II-1/2-a empruntent aux limites et à la continuité, Partie II-2-c à II-5 à la dérivabilité et à l'étude de fonctions (dont le facteur $e^{-x}$ mobilise aussi la fonction exponentielle), Partie III-1 au théorème des valeurs intermédiaires (dérivabilité), et Partie III-2 aux suites numériques — avec, pour la seule majoration géométrique de la question 2-b, le théorème des accroissements finis, énoncé et appliqué au moment précis où il sert, jamais supposé acquis. Le fil qui traverse tout le problème : chaque limite délicate se résout en encadrant d'abord, jamais en devinant.*
+      Chaque limite délicate se résout en encadrant d'abord, jamais en devinant.
     questions:
       - id: q1a
-        part: "Partie I — 1. Encadrer 1/(1+t), puis ln(1 + x)"
         stem: |-
           **1- a)** (0,5 pt) Montrer que : $\forall t \in [0, +\infty[\ ;\quad \dfrac{4}{(2+t)^2} \le \dfrac{1}{1+t} \le \dfrac{1}{2}\left(1 + \dfrac{1}{(1+t)^2}\right)$
         reasoning: |-
@@ -2803,9 +2789,12 @@ entries:
           - math: '\forall x \in [0,+\infty[\ ;\quad \frac{2x}{2+x} \le \ln(1+x) \le \frac12\cdot\frac{x^2+2x}{1+x}'
             note: "Intégration de l'encadrement de 1-a entre 0 et x, bornes dans l'ordre 0 <= x."
       - id: q2
-        part: "Partie I — 2. Une première limite, tirée de l'encadrement"
         stem: |-
-          **2)** (0,5 pt) Soit $g$ la fonction numérique de la variable réelle $x$ définie sur $]0, +\infty[$ par $g(x) = \dfrac{\ln(1+x)}{x}$. Montrer que : $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} \frac{g(x) - 1}{x} = \frac{-1}{2}$
+          **2)** (0,5 pt) Soit $g$ la fonction numérique de la variable réelle $x$ définie sur $]0, +\infty[$ par :
+
+          $$g(x) = \frac{\ln(1+x)}{x}$$
+
+          Montrer que : $\displaystyle\lim_{\substack{x \to 0 \\ x > 0}} \frac{g(x) - 1}{x} = \frac{-1}{2}$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Regarde ce qui se passe si tu essaies de calculer cette limite directement : $g(x) \to 1$ quand $x \to 0^+$ (limite classique de $\ln(1+x)/x$), donc $g(x)-1 \to 0$, et le dénominateur $x \to 0$ aussi. C'est une **forme indéterminée $\frac{0}{0}$** — exactement le genre de limite que l'encadrement de la question 1-b a été construit pour résoudre, sans jamais poser de dérivée.
 
@@ -2850,9 +2839,16 @@ entries:
           - math: '\lim_{x\to 0^+} -\frac{1}{2+x} = -\frac12 \quad\text{et}\quad \lim_{x\to 0^+} -\frac{1}{2(1+x)} = -\frac12 \ \Longrightarrow\ \lim_{x\to 0^+}\frac{g(x)-1}{x} = -\frac12'
             note: "Les deux bornes convergent vers la même valeur : théorème des gendarmes."
       - id: q3
-        part: "Partie II — 1. La fonction f = g fois e puissance moins x, limite en +infini"
         stem: |-
-          **1)** (0,5 pt) Soit $f$ la fonction numérique de la variable réelle $x$ définie sur $[0, +\infty[$ par $f(0) = 1$ et $\forall x \in\, ]0, +\infty[\ ;\ f(x) = g(x)\,e^{-x}$. On note $(C)$ sa courbe représentative. Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ puis interpréter graphiquement le résultat obtenu.
+          **Partie II**
+
+          Soit $f$ la fonction numérique de la variable réelle $x$ définie sur $[0, +\infty[$ par :
+
+          $$f(0) = 1 \qquad \text{et} \qquad \forall x \in\, ]0, +\infty[\ ;\quad f(x) = g(x)\,e^{-x}$$
+
+          On note $(C)$ sa courbe représentative dans un repère orthonormé $(O, \vec{i}, \vec{j})$.
+
+          **1)** (0,5 pt) Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ puis interpréter graphiquement le résultat obtenu.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $f$ est un produit de deux facteurs, $g(x)$ et $e^{-x}$ : le réflexe est de regarder la limite de chacun séparément avant de les combiner.
 
@@ -2885,7 +2881,6 @@ entries:
           - math: '(C) \text{ admet la droite } y=0 \text{ pour asymptote horizontale en } +\infty'
             note: "Limite finie (0) en plus l'infini : lecture graphique directe."
       - id: q4a
-        part: "Partie II — 2. Continuité et dérivabilité à droite en 0"
         stem: |-
           **2- a)** (0,25 pt) Montrer que $f$ est continue à droite en $0$.
         reasoning: |-
@@ -2982,9 +2977,10 @@ entries:
           - math: '\boxed{f \text{ dérivable à droite en } 0, \quad f''_d(0) = -\frac32}'
             note: "Limite finie du taux d'accroissement : la dérivabilité à droite est acquise, avec ce nombre derive."
       - id: q5
-        part: "Partie III — 3. Dérivabilité sur ]0, plus infini[ et formule de f'"
         stem: |-
-          **3)** (0,75 pt) Montrer que $f$ est dérivable sur $]0, +\infty[$ puis que : $\forall x \in\, ]0, +\infty[\ ;\quad f'(x) = \dfrac{x - (1+x)^2\ln(1+x)}{x^2(1+x)}\,e^{-x}$
+          **3)** (0,75 pt) Montrer que $f$ est dérivable sur $]0, +\infty[$ puis que :
+
+          $$\forall x \in\, ]0, +\infty[\ ;\quad f'(x) = \frac{x - (1+x)^2\ln(1+x)}{x^2(1+x)}\,e^{-x}$$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Trois quarts de point pour deux tâches : justifier la dérivabilité, puis dériver et **factoriser jusqu'à la forme imprimée** — cette dernière étape n'est pas cosmétique, c'est elle qui rendra l'étude de signe de la question 4-a possible.
 
@@ -3029,7 +3025,6 @@ entries:
           - math: '\boxed{f''(x) = \frac{x-(1+x)^2\ln(1+x)}{x^2(1+x)}\,e^{-x}}'
             note: "Forme exactement imprimée par l'énoncé, prete pour l'étude de signe de la question 4."
       - id: q6a
-        part: "Partie II — 4. Encadrement de f', entre -3/2 et 0"
         stem: |-
           **4- a)** (0,5 pt) Montrer que : $\forall x \in\, ]0, +\infty[\ ;\quad -\dfrac{3}{2} < \dfrac{x - (1+x)^2\ln(1+x)}{x^2(1+x)} < 0$
         reasoning: |-
@@ -3102,7 +3097,6 @@ entries:
           - math: '-\frac32 < \varphi(x) < \varphi(x)e^{-x} < 0 \ \Longrightarrow\ \boxed{-\frac32 < f''(x) < 0}'
             note: "On combine avec la borne -3/2 de la question 4-a, et phi(x) fois e puissance moins x vaut f'(x) par la question 3."
       - id: q7a
-        part: "Partie II — 5. Tableau de variations et construction de (C)"
         stem: |-
           **5- a)** (0,25 pt) Dresser le tableau de variations de $f$.
         reasoning: |-
@@ -3158,8 +3152,9 @@ entries:
           - math: 'f(x) \to 0^{+} \text{ quand } x\to+\infty \quad (\text{question 1, asymptote } y=0)'
             note: "Quatrième ingredient : la courbe s'approche de l'axe des abscisses sans jamais le toucher."
       - id: q8
-        part: "Partie III — 1. Existence et unicité de alpha, solution de f(x) = 3x"
         stem: |-
+          **Partie III**
+
           **1)** (0,5 pt) Montrer que l'équation d'inconnue $x$ : $f(x) = 3x$, admet une unique solution $\alpha$ dans $]0, +\infty[$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Il existe une unique » : deux affirmations, deux outils différents. L'existence vient du **théorème des valeurs intermédiaires**, l'unicité de la **stricte monotonie**. Aucun des deux ne remplace l'autre — un candidat qui n'en invoque qu'un perd la moitié du barème.
@@ -3189,9 +3184,12 @@ entries:
           - math: '\psi \text{ bijection de } [0,+\infty[ \text{ sur } \,]-\infty,1] \ni 0 \ \Longrightarrow\ \exists!\, \alpha \in\,]0,+\infty[,\ \psi(\alpha)=0'
             note: "Corollaire du TVI (continuité + stricte monotonie), hors socle de cette leçon. Alpha différent de 0 car psi(0) = 1."
       - id: q9a
-        part: "Partie III — 2. La suite (u_n), point fixe itere de F = f sur 3"
         stem: |-
-          **2- a)** (0,5 pt) Soit $\beta \in \mathbb{R}^{+}$ et $(u_n)_{n \in \mathbb{N}}$ la suite numérique définie par $u_0 = \beta$ et $\forall n \in \mathbb{N}\ ;\ u_{n+1} = \dfrac{1}{3}\,f(u_n)$. Montrer que : $\forall n \in \mathbb{N}\ ;\ u_n \ge 0$
+          Soient $\beta \in \mathbb{R}^{+}$ et $(u_n)_{n \in \mathbb{N}}$ la suite numérique définie par :
+
+          $$u_0 = \beta \qquad \text{et} \qquad \forall n \in \mathbb{N}\ ;\quad u_{n+1} = \frac{1}{3}\,f(u_n)$$
+
+          **2- a)** (0,5 pt) Montrer que : $\forall n \in \mathbb{N}\ ;\ u_n \ge 0$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une propriété qui porte sur **tous les rangs $n$**, définie par une relation qui construit chaque terme à partir du précédent : c'est le signal exact d'une démonstration par **récurrence**, avec initialisation et hérédité écrites séparément.
 
@@ -3335,7 +3333,7 @@ entries:
   #    et derivabilite a droite en 1 par le TAF, signe de f' par deux
   #    integrales, suite iteree par point fixe ──
   - id: bk-2024-n-x1
-    title: "Étude de f(x) = ln(x)/(x² − 1) : continuité et dérivabilité à droite en 1 par le théorème des accroissements finis, signe de f' par deux intégrales, et convergence géométrique d'une suite par point fixe"
+    title: "Fonction ln x/(x² − 1) et suite récurrente"
     source:
       year: 2024
       session: normale
@@ -3412,18 +3410,15 @@ entries:
         d'algèbre — nombres complexes, structures algébriques, arithmétique
         — déjà en banque) à 20,00/20, complète, dans Examens blancs.
     intro: |-
-      **Problème d'analyse (examen national, Sciences Mathématiques, session normale 2024 — Exercice 1, 7,5 points).**
+      Soit $f$ la fonction numérique définie sur l'intervalle $[1, +\infty[$ par :
 
-      *L'épreuve dure 4 heures et comporte cinq exercices indépendants, traitables dans l'ordre choisi par le candidat. Cet exercice à lui seul pèse plus du tiers du barème. L'usage de la calculatrice n'est pas autorisé.*
+      $$f(1) = \frac{1}{2} \qquad \text{et pour tout } x \in\, ]1, +\infty[\ ,\qquad f(x) = \frac{\ln(x)}{x^2 - 1}$$
 
-      Soit $f$ la fonction numérique définie sur l'intervalle $[1,+\infty[$ par : $f(1) = \dfrac12$, et pour tout $x\in\,]1,+\infty[$, $f(x) = \dfrac{\ln x}{x^2-1}$. Soit $(C)$ la courbe représentative de $f$ dans un repère orthogonal $(O,\vec i,\vec j)$.
-
-      *Le fil de l'exercice.* Après continuité et une première limite (questions 1-2), l'exercice construit un encadrement délicat par le théorème des accroissements finis (question 3), qui sert ensuite à établir la dérivabilité à droite en $1$ (question 4). La question 5 retrouve le signe de $f'$ par un détour inattendu — deux intégrales, $I(x)$ et $J(x)$ — plutôt que par un calcul direct de dérivée seule. Les questions 6 et 7 en tirent le tableau de variations, la courbe et l'existence d'un unique point fixe $a$ dans $]1,2[$ de $x\mapsto1+f(x)$ — que la question 8 approche par une suite itérée, avec une vitesse de convergence géométrique explicite.
-
-      *Aucune figure n'est imprimée : la question 6-b demande au candidat de construire la courbe lui-même. La carte des domaines : cette leçon (« Fonction logarithme ») porte l'ossature — le taux d'accroissement de $\ln$ en $1$ (chapitre 4), la limite de référence $\ln x/x\to0$ (chapitre 5) — mais les questions 1, 2 et 3-c empruntent aux limites et à la continuité, la question 3-b au théorème des accroissements finis (dérivabilité et étude de fonctions, spécifique SM, énoncé et appliqué au point d'usage, jamais supposé acquis), les questions 4, 5-c/5-d, 6 et 7 à la dérivabilité et à l'étude de fonctions, la question 5 dans son entier au calcul intégral, et la question 8 aux suites numériques — avec, pour la question 8-a, un second usage du même théorème des accroissements finis qu'à la question 3-b.*
+      Soit $(C)$ la courbe représentative de la fonction $f$ dans un repère orthogonal $(O, \vec{i}, \vec{j})$.
+    note_maison: |-
+      L'ossature vient de cette leçon : le taux d'accroissement de $\ln$ en $1$ (chapitre 4) et la limite de référence $\dfrac{\ln x}{x}\to0$ (chapitre 5). S'y ajoutent les limites et la continuité, la dérivabilité et l'étude de fonctions, le calcul intégral et les suites. Le théorème des accroissements finis sert deux fois ; la correction l'énonce au moment où il sert.
     questions:
       - id: q1
-        part: "1. Continuité à droite en 1"
         stem: |-
           **(0,5 pt)** Montrer que $f$ est continue à droite en $1$.
         reasoning: |-
@@ -3452,7 +3447,6 @@ entries:
           - math: '\lim_{x\to 1^+} f(x) = 1 \times \dfrac{1}{1+1} = \dfrac12 = f(1)'
             note: "Produit des deux limites : f continue à droite en 1."
       - id: q2
-        part: "2. Limite en +infini et interprétation graphique"
         stem: |-
           **(0,5 pt)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ puis interpréter graphiquement le résultat obtenu.
         reasoning: |-
@@ -3479,7 +3473,6 @@ entries:
           - math: '\lim_{x\to+\infty} f(x) = 0 \implies (C) \text{ admet } y=0 \text{ pour asymptote horizontale en } +\infty'
             note: "Limite finie (0) en plus l'infini : lecture graphique directe."
       - id: q3a
-        part: "3. Un changement de variable, puis un encadrement par le TAF"
         stem: |-
           **3- a)** (0,25 pt) Soit $x \in\, ]1, +\infty[$. En posant $t = (x-1)^2$, vérifier que : $\dfrac{1 - x + \ln(x)}{(x-1)^2} = \dfrac{-\sqrt{t} + \ln(1+\sqrt{t})}{t}$
         reasoning: |-
@@ -3586,7 +3579,6 @@ entries:
           - math: '\boxed{\lim_{x\to1^+} \dfrac{1-x+\ln x}{(x-1)^2} = -\dfrac12} \quad (\text{via l''identité de la question 3-a})'
             note: "Retour a x, par l'identité établie a la question 3-a."
       - id: q4a
-        part: "4. Dérivabilité à droite en 1"
         stem: |-
           **4- a)** (0,5 pt) Montrer que : $\forall x \in\, ]1, +\infty[\ ,\quad \dfrac{f(x) - \dfrac{1}{2}}{x - 1} = -\dfrac{\ln(x)}{x-1} \times \dfrac{1}{2(x+1)} + \dfrac{\ln(x) - x + 1}{2(x-1)^2}$
         reasoning: |-
@@ -3657,11 +3649,10 @@ entries:
           - math: '(C) \text{ admet en } A\!\left(1,\dfrac12\right) \text{ une demi-tangente à droite de coefficient directeur } -\dfrac12'
             note: "Interprétation graphique de la dérivée à droite."
       - id: q5a
-        part: "5. Deux intégrales pour retrouver le signe de f'"
         stem: |-
-          **5- a)** (0,5 pt) Pour tout $x \in [1, +\infty[$ on pose $I(x) = \displaystyle\int_1^x \frac{t^2-1}{t^3}\,dt$ et $J(x) = \displaystyle\int_1^x \frac{t^2-1}{t^2}\,dt$.
+          Pour tout $x \in [1, +\infty[$ on pose $I(x) = \displaystyle\int_1^x \frac{t^2-1}{t^3}\,dt$ et $J(x) = \displaystyle\int_1^x \frac{t^2-1}{t^2}\,dt$
 
-          Montrer que : $\forall x \in [1, +\infty[$, $\ 0 \le I(x) \le J(x)$
+          **5- a)** (0,5 pt) Montrer que : $\forall x \in [1, +\infty[$, $\ 0 \le I(x) \le J(x)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $I$ et $J$ sont deux intégrales entre les mêmes bornes $1$ et $x\ge1$ : les comparer revient à comparer leurs intégrandes sur $[1,x]$, puis à intégrer l'inégalité (domaine « calcul intégral », chapitre 5 de ce chapitre — positivité et comparaison — hors socle de cette leçon).
 
@@ -3796,7 +3787,6 @@ entries:
           - math: '\boxed{-\dfrac12 \le f''(x) \le 0} \quad \forall x\in\,]1,+\infty['
             note: "Chainage des deux encadrements : la borne -1/2 est atteinte au sens large."
       - id: q6a
-        part: "6. Tableau de variations et courbe"
         stem: |-
           **6- a)** (0,25 pt) Dresser le tableau de variations de la fonction $f$.
         reasoning: |-
@@ -3840,7 +3830,6 @@ entries:
           - math: 'f(x) \to 0^{+} \text{ quand } x \to +\infty \quad (\text{question 2, asymptote } y=0)'
             note: "Quatrième ingredient : la courbe s'approche de l'axe des abscisses sans le toucher."
       - id: q7
-        part: "7. Une équation f(x) = x - 1"
         stem: |-
           **(0,5 pt)** Montrer que l'équation $f(x) = x - 1$ admet une unique solution $a$ dans $]1,2[$.
         reasoning: |-
@@ -3869,9 +3858,10 @@ entries:
           - math: 'h \text{ bijection de } [1,2] \text{ sur } [h(2),h(1)] \ni 0 \implies \exists!\, a\in\,]1,2[,\ h(a)=0'
             note: "Corollaire du TVI (continuité + stricte monotonie), hors socle de cette leçon."
       - id: q8a
-        part: "8. La suite (a_n), point fixe de x -> 1+f(x)"
         stem: |-
-          Soit $(a_n)_{n \in \mathbb{N}}$ la suite numérique définie par $a_0 \in [1,+\infty[$ et, pour tout $n\in\mathbb{N}$, $a_{n+1} = 1+f(a_n)$.
+          Soit $(a_n)_{n \in \mathbb{N}}$ la suite numérique définie par :
+
+          $$a_0 \in [1, +\infty[ \qquad \text{et} \qquad \text{pour tout } n \in \mathbb{N},\quad a_{n+1} = 1 + f(a_n)$$
 
           **8- a)** (0,5 pt) Montrer que : $(\forall n \in \mathbb{N})$, $\ |a_{n+1} - a| \le \dfrac{1}{2}|a_n - a|$
         reasoning: |-
@@ -3975,7 +3965,7 @@ entries:
   #    f(x)=(x-ln(1+x))/x^2, point fixe itere u_(n+1)=f(u_n), primitive de f
   #    par IPP et somme telescopique d'ecarts f(k) - integrale de f ──
   - id: bk-2022-n-x1
-    title: "Étude de f(x) = (x − ln(1+x))/x² : encadrement de ln(1+x), continuité et dérivabilité à droite en 0, point fixe itéré, primitive par intégration par parties et somme télescopique d'écarts"
+    title: "Fonction (x − ln(1 + x))/x², suites et intégrale"
     source:
       year: 2022
       session: normale
@@ -4059,24 +4049,13 @@ entries:
         l'épreuve SM 2022 normale de 10,00/20 à 20,00/20, complète, dans
         Examens blancs.
     intro: |-
-      **Problème d'analyse (examen national, Sciences Mathématiques, session normale 2022 — Exercice 1, 10 points).**
+      **A-**
+    note_maison: |-
+      L'ossature vient de cette leçon : l'encadrement de $\ln(1+x)$ (partie A) et la construction de $f$ à partir de lui (partie B). S'y ajoutent les limites et la continuité, la dérivabilité et l'étude de fonctions, le théorème des valeurs intermédiaires, les suites (parties C et E) et le calcul intégral (parties D et E).
 
-      *L'épreuve dure 4 heures et comporte cinq exercices indépendants, traitables dans l'ordre choisi par le candidat. Cet exercice à lui seul pèse la moitié du barème. L'usage de la calculatrice n'est pas autorisé.*
-
-      **Partie A.** On établit un encadrement algébrique élémentaire, puis on l'intègre entre $0$ et $x$ pour obtenir un encadrement de $x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \ln(1+x)$ — l'outil qui va porter presque tout le reste du problème.
-
-      **Partie B.** On étudie $f(x) = \dfrac{x-\ln(1+x)}{x^2}$ sur $I=[0,+\infty[$ (avec $f(0)=\frac12$ posé par prolongement), et $(C)$ sa courbe dans un repère orthonormé $(O\,;\vec i,\vec j)$ : continuité et dérivabilité à droite en $0$ (tirées de l'encadrement de la Partie A), limite en $+\infty$, expression de $f'$, encadrement d'une fonction auxiliaire $g$ par intégration, sens de variation, tableau de variations, courbe.
-
-      **Partie C.** On montre que $f(x)=x$ admet une unique solution $\alpha \in\,]0,1[$, puis on étudie la suite $(u_n)$ définie par $u_0=\frac13$ et $u_{n+1}=f(u_n)$ : stabilité de $[0,1]$, contraction de rapport $\frac13$ (tirée de l'encadrement de $g$ établi en Partie B), majoration géométrique de $|u_n-\alpha|$, convergence vers $\alpha$.
-
-      **Partie D.** On pose $F(x)=\displaystyle\int_x^1 f(t)\,dt$ et on en donne une expression explicite par intégration par parties, ce qui permet de calculer $\displaystyle\int_0^1 f$ et l'aire du domaine sous $(C)$ entre $0$ et $1$.
-
-      **Partie E.** On compare, pour chaque entier $k$, la valeur $f(k)$ à l'intégrale de $f$ sur $[k,k+1]$ : l'écart $\Delta_k$ est encadré grâce à la décroissance de $f$, ce qui permet d'encadrer puis d'étudier la convergence de la somme $S_n=\sum_{k=0}^{n-1}\Delta_k$.
-
-      *Aucune figure n'accompagne ce sujet : la question B-3-b demande au candidat de construire la courbe lui-même, avec $\|\vec i\|=\|\vec j\|=2\,\text{cm}$. La carte des domaines, pour savoir quoi réviser avant : cette leçon (« Fonction logarithme ») porte l'ossature — l'encadrement de $\ln(1+x)$ (Partie A) et la construction de $f$ à partir de lui (Partie B) — mais la Partie B-1 emprunte aux limites et à la continuité, la Partie B-1b à B-3 (et la notion même de sens de variation, tangente, tableau) à la dérivabilité et à l'étude de fonctions — y compris l'existence-unicité du point fixe $\alpha$ en Partie C-1, par le théorème des valeurs intermédiaires —, la Partie C-2 et la Partie E tout entière aux suites numériques, et la Partie D tout entière — plus la Partie E, qui réutilise l'intégrale de $f$ comme une moyenne — au calcul intégral. Le fil qui traverse tout le problème : chaque limite délicate se résout en encadrant d'abord, jamais en devinant — exactement la méthode ouverte par la Partie A.*
+      Chaque limite délicate se résout en encadrant d'abord, jamais en devinant : c'est la méthode ouverte par la partie A.
     questions:
       - id: q1
-        part: "Partie A — 1. Un encadrement algébrique, brique de départ"
         stem: |-
           **1)** (0,25 pt) Vérifier que : $\left(\forall x \in \mathbb{R}^{+}\right)\ ;\quad 0 \le 1 - x + x^2 - \dfrac{1}{x+1} \le x^3$
         reasoning: |-
@@ -4103,7 +4082,6 @@ entries:
           - math: '\forall x \ge 0\ ;\quad 0 \le \dfrac{x^3}{x+1} \le x^3 \quad (\text{car } x+1 \ge 1)'
             note: "x cube positif divise par x+1 supérieur ou égal a 1 : le quotient est encadre entre 0 et x cube."
       - id: q2
-        part: "Partie A — 2. Par intégration, un encadrement de ln(1+x)"
         stem: |-
           **2)** (0,25 pt) En déduire que : $\left(\forall x \in \mathbb{R}^{+}\right)\ ;\quad 0 \le x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \ln(1+x) \le \dfrac{x^4}{4}$
         reasoning: |-
@@ -4134,8 +4112,13 @@ entries:
           - math: '\forall x \ge 0\ ;\quad 0 \le x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\ln(1+x) \le \dfrac{x^4}{4}'
             note: "Intégration de l'encadrement de la question 1 entre 0 et x."
       - id: q3a
-        part: "Partie B — 1. Continuité et dérivabilité à droite en 0, limite en +infini"
         stem: |-
+          **B-** On considère la fonction $f$ définie sur $I = [0, +\infty[$ par :
+
+          $$f(0) = \frac{1}{2} \qquad \text{et pour tout } x \text{ de } ]0, +\infty[\ ;\quad f(x) = \frac{x - \ln(1+x)}{x^2}$$
+
+          et soit $(C)$ sa courbe représentative dans un repère orthonormé $(O\,; \vec{i}, \vec{j})$.
+
           **1- a)** (0,5 pt) Montrer que $f$ est continue à droite en $0$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Continue à droite en $0$ » signifie $\displaystyle\lim_{x\to 0^+} f(x) = f(0) = \dfrac12$. Sur $]0,+\infty[$, $f(x) = \dfrac{x-\ln(1+x)}{x^2}$ : en $x=0$ le numérateur et le dénominateur tendent tous deux vers $0$, forme $\frac00$. C'est précisément le genre de limite que l'encadrement de la Partie A, question 2, sert à trancher, sans jamais poser de développement limité (hors programme) : on va encadrer $f(x)$ lui-même.
@@ -4219,9 +4202,10 @@ entries:
           - math: '\lim_{x\to+\infty} f(x) = 0 \implies (C) \text{ admet } y=0 \text{ pour asymptote horizontale en } +\infty'
             note: "Limite finie (0) en plus l'infini : lecture graphique directe."
       - id: q4a
-        part: "Partie B — 2. Expression de f prime, encadrement de g, sens de variation"
         stem: |-
-          **2- a)** (0,5 pt) Montrer que : $\left(\forall x \in\, ]0, +\infty[\right)\ ;\quad f'(x) = -\dfrac{g(x)}{x^3}$ où $g(x) = x + \dfrac{x}{x+1} - 2\ln(1+x)$
+          **2- a)** (0,5 pt) Montrer que : $\left(\forall x \in\, ]0, +\infty[\right)\ ;\quad f'(x) = -\dfrac{g(x)}{x^3}$
+
+          où $g(x) = x + \dfrac{x}{x+1} - 2\ln(1+x)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $f$ est un quotient $\dfrac{N(x)}{x^2}$ avec $N(x)=x-\ln(1+x)$ : dériver revient à appliquer la formule $\left(\dfrac{u}{v}\right)' = \dfrac{u'v-uv'}{v^2}$ (chapitre « Dérivabilité et étude des fonctions », hors socle de cette leçon), puis à réduire le résultat à la forme demandée.
 
@@ -4344,7 +4328,6 @@ entries:
           - math: 'f \text{ strictement décroissante sur } ]0,+\infty[, \text{ donc sur } I \text{ (continuité à droite en 0, question 1-a)}'
             note: "Extension a I tout entier grâce a la continuité déjà établie."
       - id: q5a
-        part: "Partie B — 3. Tableau de variations et courbe (C)"
         stem: |-
           **3- a)** (0,25 pt) Dresser le tableau de variation de $f$.
         reasoning: |-
@@ -4395,8 +4378,9 @@ entries:
           - math: 'f(x) \to 0^{+} \text{ quand } x\to+\infty \quad (\text{question 1-c, asymptote } y=0)'
             note: "Quatrième ingredient : la courbe s'approche de l'axe des abscisses sans le toucher."
       - id: q6
-        part: "Partie C — 1. Existence et unicité d'un point fixe alpha"
         stem: |-
+          **C-**
+
           **1)** (0,5 pt) Montrer qu'il existe un unique réel $\alpha \in\, ]0\,;1[$ tel que $f(\alpha) = \alpha$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** « Il existe un unique » : deux affirmations distinctes, deux outils distincts. L'existence vient du théorème des valeurs intermédiaires (chapitre « Dérivabilité et étude des fonctions », hors socle de cette leçon), l'unicité de la stricte monotonie. Ni l'un ni l'autre ne suffit seul.
@@ -4426,8 +4410,11 @@ entries:
           - math: 'h \text{ strictement décroissante sur } [0,1] \implies \alpha \text{ unique}'
             note: "Unicité par stricte monotonie (f décroissante, Partie B question 2-d)."
       - id: q7a
-        part: "Partie C — 2. La suite u0=1/3, u(n+1)=f(un), convergence vers alpha"
         stem: |-
+          On considère la suite $(u_n)_{n \in \mathbb{N}}$ définie par :
+
+          $$u_0 = \frac{1}{3} \qquad \text{et} \qquad \left(\forall n \in \mathbb{N}\right)\ ;\quad u_{n+1} = f(u_n)$$
+
           **2- a)** (0,5 pt) Montrer que : $\left(\forall n \in \mathbb{N}\right)\ ;\quad u_n \in [0\,;1]$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** Une récurrence, avec un ingrédient clé : $f$ envoie $[0,1]$ dans lui-même — la stabilité de l'intervalle, condition nécessaire pour que la suite $u_{n+1}=f(u_n)$ y reste indéfiniment (chapitre « Suites numériques », hors socle de cette leçon).
@@ -4539,9 +4526,10 @@ entries:
           - math: '\lim_{n\to+\infty} |u_n-\alpha| = 0 \quad (\text{gendarmes}) \implies \boxed{\lim_{n\to+\infty} u_n = \alpha}'
             note: "Théorème des gendarmes, puis définition de la limite d'une suite."
       - id: q8
-        part: "Partie D — 1. F(x), intégrale de x a 1 de f, et sa dérivée"
         stem: |-
-          **1)** (0,5 pt) Pour tout $x \in I$, on pose : $F(x) = \displaystyle\int_x^{1} f(t)\,dt$. Montrer que la fonction $F$ est dérivable sur $I$ et calculer $F'(x)$ pour tout $x \in I$.
+          **D-** Pour tout $x \in I$, on pose : $F(x) = \displaystyle\int_x^{1} f(t)\,dt$
+
+          **1)** (0,5 pt) Montrer que la fonction $F$ est dérivable sur $I$ et calculer $F'(x)$ pour tout $x \in I$.
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $F(x) = \displaystyle\int_x^1 f(t)\,dt$ : c'est une fonction définie comme une intégrale à borne variable, et le théorème fondamental du calcul intégral (chapitre « Calcul intégral », hors socle de cette leçon) donne directement sa dérivabilité et sa dérivée dès que l'intégrande est continu.
 
@@ -4568,9 +4556,10 @@ entries:
           - math: '\boxed{F''(x) = -f(x) \quad \forall x \in I}'
             note: "Report du signe issu de l'echange des bornes."
       - id: q9a
-        part: "Partie D — 2. Expression explicite de F par IPP, limite en 0 et aire"
         stem: |-
-          **2- a)** (0,5 pt) En utilisant la méthode d'intégration par parties, montrer que : $\left(\forall x \in\, ]0, +\infty[\right)\ ;\quad F(x) = 2\ln 2 - \left(1 + \dfrac{1}{x}\right)\ln(1+x)$
+          **2- a)** (0,5 pt) En utilisant la méthode d'intégration par parties, montrer que :
+
+          $$\left(\forall x \in\, ]0, +\infty[\right)\ ;\quad F(x) = 2\ln 2 - \left(1 + \frac{1}{x}\right)\ln(1+x)$$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $F(x)=\displaystyle\int_x^1 f(t)\,dt$ avec $f(t)=\dfrac{t-\ln(1+t)}{t^2}$. Sépare la fraction : $f(t) = \dfrac1t - \dfrac{\ln(1+t)}{t^2}$. Le premier morceau s'intègre directement ; le second contient un produit $\ln(1+t)\times\dfrac{1}{t^2}$, ce qui signale une intégration par parties (chapitre « Calcul intégral », hors socle de cette leçon) — l'énoncé le confirme.
 
@@ -4683,9 +4672,12 @@ entries:
           - math: '\boxed{\mathcal{A} = (2\ln2-1)\times4 = (8\ln2-4)\ \text{cm}^2 \approx 1{,}55\ \text{cm}^2}'
             note: "Conclusion numérique et littérale."
       - id: q10a
-        part: "Partie E — 1. Encadrement de Delta_k, puis de la somme S_n"
         stem: |-
-          **1- a)** (0,25 pt) On pose : pour tout $k$ de $\mathbb{N}$, $\Delta_k = f(k) - \displaystyle\int_k^{k+1} f(t)\,dt$, et pour tout $n$ de $\mathbb{N}^{*}$, $S_n = \displaystyle\sum_{k=0}^{n-1} \Delta_k$. Vérifier que : $\left(\forall k \in \mathbb{N}\right)\ ;\quad 0 \le \Delta_k \le f(k) - f(k+1)$
+          **E-** On pose : pour tout $k$ de $\mathbb{N}$, $\quad \Delta_k = f(k) - \displaystyle\int_k^{k+1} f(t)\,dt$
+
+          et pour tout $n$ de $\mathbb{N}^{*}$, $\quad S_n = \displaystyle\sum_{k=0}^{k=n-1} \Delta_k$
+
+          **1- a)** (0,25 pt) Vérifier que : $\left(\forall k \in \mathbb{N}\right)\ ;\quad 0 \le \Delta_k \le f(k) - f(k+1)$
         reasoning: |-
           **Ce qu'on cherche et pourquoi ce geste.** $\Delta_k$ compare la valeur $f(k)$ à la moyenne de $f$ sur $[k,k+1]$ (l'intégrale sur un intervalle de longueur $1$ EST cette moyenne). Le levier naturel est la décroissance de $f$ (Partie B, question 2-d, chapitre « Dérivabilité et étude des fonctions ») : sur $[k,k+1]$, $f$ varie entre ses deux valeurs extrêmes $f(k+1)$ et $f(k)$, ce qui encadre directement l'intégrale.
 
@@ -4746,7 +4738,6 @@ entries:
           - math: 'f(n) \ge 0 \implies f(0)-f(n) \le f(0) = \dfrac12 \implies \boxed{0 \le S_n \le \dfrac12}'
             note: "f reste positive, donc l'écart télescope est majore par f(0)."
       - id: q11a
-        part: "Partie E — 2. Monotonie, convergence et encadrement de la limite de (S_n)"
         stem: |-
           **2- a)** (0,25 pt) Montrer que la suite $(S_n)_{n \in \mathbb{N}^{*}}$ est monotone.
         reasoning: |-
