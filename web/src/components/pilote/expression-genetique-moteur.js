@@ -129,13 +129,13 @@ const BEATS=[
   {name:'La mutation',court:'Mutation'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}];
 const STEPS=[
 /* ===== 0. ce qu'il faut savoir ===== */
-{cle:'v-savoir',beat:0,scene:'apercu',set:{n:0},seq:[{p:{n:4},d:1800,w:200}],
+{cle:'v-savoir',beat:0,scene:'apercu',set:{n:0,d:0},seq:[{p:{n:4},d:1800,w:200}],
   text:['Avant l’énigme, quatre idées : protéine, hémoglobine, chromosome, gène.',
     'Tu les connais ? Réponds juste, et passe à l’énigme.'],
-  verifie:VF([
+  verifie:{reveal:[{p:{d:1},d:900}],...VF([
     ['Un gène est un segment d’ADN',true,'Le gène, fait d’ADN, est la recette d’une protéine.<span class="eg-saut-z"> Tu peux passer à l’énigme, ou revoir les quatre idées (Suivant). <button type="button" class="eg-saut">Passer à l’énigme →</button></span>'],
     ['Un gène est une chaîne d’acides aminés',false,'Une chaîne d’acides aminés, c’est une protéine.','Une chaîne d’acides aminés, c’est une protéine. De quoi un gène est-il fait ?'],
-    ['Une protéine s’écrit avec A, T, G, C',false,'A, T, G, C écrivent l’ADN, pas les protéines.','A, T, G, C écrivent l’ADN. De quoi une protéine est-elle faite ?']])},
+    ['Une protéine s’écrit avec A, T, G, C',false,'A, T, G, C écrivent l’ADN, pas les protéines.','A, T, G, C écrivent l’ADN. De quoi une protéine est-elle faite ?']])}},
 {cle:'proteine',beat:0,scene:'prot',set:{ch:1,beads:0,kinds:0,fold:0,hb:0},seq:[{p:{beads:16},d:3400,w:300},{p:{kinds:1},d:2600,w:300},{p:{fold:1},d:2400,w:300}],
   text:['Première idée : une [[proteine|protéine]] est une chaîne, comme un collier de perles.',
     {t:'Chaque perle est un [[acide-amine|acide aminé]]. Il en existe 20 sortes, chacune avec son nom : valine, histidine…',a:1},
@@ -226,7 +226,7 @@ const STEPS=[
 {cle:'pari-u',beat:3,scene:'trans',set:{n:0,fo:0},seq:[{p:{n:1,a3:1},d:900,w:300},{p:{fo:1},d:500,w:200}],
   text:['3. Elle assemble l’ARN, nucléotide par nucléotide : en face de chaque base, sa partenaire.',
     {t:`En face du ${TR_TPL[0]}, elle a placé un ${TR_ARN[0]}.`,a:0},
-    {t:'L’ARN n’a pas de T : il porte l’uracile (U), partenaire de A.',a:1},
+    {t:'L’ARN s’écrit avec quatre bases : A, G, C et U (l’uracile).',a:1},
     {t:`Le brin transcrit porte ensuite un ${TR_TPL[1]}. Que place-t-elle en face ?`,a:1}],
   pari:{reveal:[{p:{n:3,fo:0},d:1400}],...VF([
     ['U',true,'Oui : en face d’un A, l’ARN met un U.'],
@@ -258,12 +258,12 @@ const STEPS=[
   pari:VF([['Ce brin est-il transcrit ou non transcrit ?',true,'Oui : c’est elle qui décide. Brin transcrit : on complémente. Brin non transcrit : on recopie, avec U à la place de T.'],
     ['Combien de triplets compte ce brin ?',false,'Le nombre de triplets ne dit pas comment écrire l’ARNm. Ce qui décide : le brin est-il transcrit ou non transcrit ?','Qu’est-ce qui change la façon d’écrire l’ARNm : la longueur du brin, ou sa nature ?'],
     ['Par quel acide aminé commence la chaîne ?',false,'L’acide aminé vient après, à la traduction. Pour écrire l’ARNm, ce qui décide : le brin est-il transcrit ou non ?','On écrit l’ARNm avant de traduire. De quoi dépend son écriture ?']])},
-{cle:'v-transcription',beat:3,scene:'regle',
+{cle:'v-transcription',beat:3,scene:'regle',set:{r:2,c:0},
   text:[`Voici un fragment du brin non transcrit : ${sq(`5′-${groupe(V1)}-3′`)}.`,'Quel est l’ARNm correspondant ?'],
-  verifie:VF([
-    [sq(`3′-${groupe(toARN(compl(V1)))}-5′`),false,'Tu as pris le complémentaire du brin donné : c’est le brin transcrit, écrit avec U. L’ARNm, lui, a les bases du brin non transcrit, U pour T.','Ce brin est-il le brin transcrit, ou l’autre ?'],
+  verifie:{reveal:[{p:{r:3},d:900},{p:{c:1},d:800}],...VF([
+    [sq(`5′-${groupe(toARN(compl(V1)))}-3′`),false,'Tu as complémenté le brin donné, alors que c’est le brin non transcrit. L’ARNm a les bases du brin non transcrit, U pour T.','Ce brin est-il le brin transcrit, ou l’autre ?'],
     [sq(`5′-${groupe(toARN(V1))}-3′`),true,'Oui : les bases du brin non transcrit, avec U à la place de T.'],
-    [sq(`5′-${groupe(V1)}-3′`),false,'Les bonnes bases, mais avec des T : un ARN n’a jamais de T, il a U à la place.','Les bonnes bases… mais un ARN contient-il des T ?']])},
+    [sq(`5′-${groupe(V1)}-3′`),false,'Les bonnes bases, mais avec des T : un ARN n’a jamais de T, il a U à la place.','Les bonnes bases… mais un ARN contient-il des T ?']])}},
 
 /* ===== 4. le code ===== */
 {cle:'alphabet',beat:4,scene:'code',set:{need:1,tri:0,fill:0,pu:0,pf:0,tab:0,sel:'···',hi:''},
@@ -302,12 +302,12 @@ const STEPS=[
     [chaine(traduire(DECODE).aa.slice(1)),false,`${AUG}, le codon d’initiation, est traduit aussi : il donne Met.`,'Le codon d’initiation est-il lu, lui aussi ?']])},
 
 /* ===== 5. la traduction ===== */
-{cle:'rappel',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},sujet:'du brin à l’ARNm',
+{cle:'rappel',beat:5,scene:'transl',set:{on:0,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},sujet:'du brin à l’ARNm',
   text:['Mi-parcours : c’est le bon moment pour une pause. Avant de repartir, un rappel.',
     {t:'Un fragment de brin non transcrit commence par ATG. Par quoi commence le fragment d’ARNm correspondant ?',fort:true}],
-  verifie:VF([['AUG',true,'Oui : l’ARNm a la séquence du brin non transcrit, avec U à la place de T.'],
+  verifie:{reveal:[{p:{on:1},d:900}],...VF([['AUG',true,'Oui : l’ARNm a la séquence du brin non transcrit, avec U à la place de T.'],
     ['UAC',false,'UAC serait juste à partir du brin transcrit. À partir du brin non transcrit, on recopie, avec U à la place de T : AUG.','Le brin non transcrit et l’ARNm ont la même séquence, à une base près.'],
-    ['ATG',false,'L’ARN n’a pas de T : il porte U à sa place. L’ARNm commence par AUG.','Quelle base l’ARN ne possède-t-il pas ?']])},
+    ['ATG',false,'L’ARN n’a pas de T : il porte U à sa place. L’ARNm commence par AUG.','Quelle base l’ARN ne possède-t-il pas ?']])}},
 {cle:'ribosome',beat:5,scene:'transl',set:{on:1,rib:0,k:0,end:0,met:0,lab:0,hold:1,sites:0,pep:0,fin:0},seq:[{p:{rib:1},d:1900,w:300},{p:{sites:1},d:900,w:600}],
   text:['Place à la traduction, dans le cytoplasme.',
     {t:`[[initiation|Initiation]] : un [[ribosome]] se fixe sur l’ARNm, au codon d’initiation ${sq(AUG)}.`,a:0},
@@ -338,8 +338,8 @@ const STEPS=[
 {cle:'schema',beat:5,scene:'schema',set:{on:1,pl:0},ctl:'schema',need:()=>S.schema>=REPERES.length,needLabel:'Place les légendes',
   text:['Au bac, on demande souvent ce schéma : il résume toute la synthèse.',
     'Pour chaque repère, du 1 au 6, choisis sa légende.']},
-{cle:'v-traduction',beat:5,scene:'transl',set:{k:1,end:0,met:0,lab:1,hold:1,pep:0,sites:1,rib:1,fin:0},
-  text:[`Un ARNt porte l’anticodon 3′-${sq(CAC)}-5′, écrit sous le codon, base en face de base.`,'Quel acide aminé apporte-t-il ?'],
+{cle:'v-traduction',beat:5,scene:'transl',set:{k:0,end:0,met:0,lab:0,hold:1,pep:0,sites:1,rib:1,fin:0},
+  text:[`Un ARNt porte l’anticodon 3′-${sq(CAC)}-5′, écrit sous le codon, base en face de base.`,`Extrait du tableau du code : ${[AUG,CAC,GUG].map(c=>`${sq(c)} = ${AA3[CODE[c]]}`).join(', ')}.`,'Quel acide aminé apporte-t-il ?'],
   verifie:VF([
     [`L’histidine (${AA3[CODE[CAC]]})`,false,`${CAC}, lu dans le tableau, donnerait ${AA3[CODE[CAC]]}. Mais c’est un anticodon : le codon en face est ${GUG}, qui désigne ${AA3[CODE[GUG]]}.`,`${CAC} est un anticodon : quel codon lui fait face ?`],
     [`La méthionine (${AA3[CODE[AUG]]})`,false,`La méthionine vient avec l’anticodon ${UAC}, en face de ${AUG}. En face de ${CAC}, le codon est ${GUG} : ${AA3[CODE[GUG]]}.`,`Met vient avec l’anticodon ${UAC}. Quel codon fait face à ${CAC} ?`],
@@ -362,18 +362,18 @@ const STEPS=[
     {t:`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(G6S))} : ${AA3[A_HBS.aM]}.${rep('gene-chr')==null?'':rep('gene-chr')===0?' Ton pari du début était le bon.':' Tu avais parié plus : un seul suffit.'}`,a:0},
     {t:'Un nucléotide remplacé par un autre : une [[substitution]]. L’acide aminé change : mutation [[faux-sens]].',a:0},
     {t:'C’est l’allèle βS, celui de la drépanocytose.',a:0,fort:true}]},
-{cle:'silencieuse',beat:6,scene:'atelier',set:{mut:'',sel:C6+2,sh:1},
+{cle:'silencieuse',beat:6,scene:'atelier',set:{mut:'',sel:C6+2,sh:1,ver:0,prot:0},
   text:[`Autre essai : le dernier ${G6[2]} de ${sq(G6)} devient ${G6A[2]}.`,`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(G6A))}. Que devient la protéine ?`],
-  pari:{label:'Ton pari',reveal:[{p:{mut:SIL},d:600}],apres:{html:'Une mutation n’est donc pas toujours une maladie : celle-ci ne change rien à la protéine.'},opts:[
+  pari:{label:'Ton pari',reveal:[{p:{mut:SIL,ver:1,prot:1},d:600}],apres:{html:'Une mutation n’est donc pas toujours une maladie : celle-ci ne change rien à la protéine.'},opts:[
     {t:'Rien ne change',fb:`Oui : ${toARN(G6A)} désigne aussi ${AA3[A_SIL.aM]}. Le code est redondant. Mutation [[silencieuse|silencieuse]] : l’allèle change, la protéine non.`},
     {t:'Un acide aminé change',fb:`Regarde le tableau : ${toARN(G6A)} désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. La protéine ne change pas : mutation [[silencieuse|silencieuse]].`},
     {t:'La chaîne s’arrête',fb:`${toARN(G6A)} n’est pas un codon stop : il désigne ${AA3[A_SIL.aM]}, comme ${toARN(G6)}. Mutation [[silencieuse|silencieuse]] : la protéine ne change pas.`}]}},
-{cle:'non-sens',beat:6,scene:'atelier',set:{mut:'',sel:C6,sh:1},
+{cle:'non-sens',beat:6,scene:'atelier',set:{mut:'',sel:C6,sh:1,ver:0,prot:0},
   text:[`Troisième essai : le premier ${G6[0]} de ${sq(G6)} devient ${A_NS6.cM[0]}.`,`Sur l’ARNm, ${sq(toARN(G6))} devient ${sq(toARN(A_NS6.cM))}. Que devient la protéine ?`],
-  pari:{label:'Ton pari',reveal:[{p:{mut:NS6},d:600}],opts:[
+  pari:{label:'Ton pari',reveal:[{p:{mut:NS6,ver:1,prot:1},d:600}],opts:[
     {t:'Un acide aminé change',fb:`${toARN(A_NS6.cM)} ne désigne aucun acide aminé : c’est un codon stop. La chaîne s’arrête après ${A_NS6.len} acides aminés : mutation [[non-sens|non-sens]].`},
     {t:'Rien ne change',fb:`Ce serait vrai si ${toARN(A_NS6.cM)} désignait aussi ${AA3[A_NS6.aN]}. Mais c’est un codon stop : la chaîne s’arrête après ${A_NS6.len} acides aminés. Mutation [[non-sens|non-sens]].`},
-    {t:`Elle s’arrête après ${A_NS6.len} acides aminés`,fb:`Oui. ${toARN(A_NS6.cM)} est un codon stop : la chaîne ne compte que ${A_NS6.len} acides aminés au lieu de ${L_MURE}. Mutation [[non-sens|non-sens]].`}]}},
+    {t:'La chaîne s’arrête',fb:`Oui. ${toARN(A_NS6.cM)} est un codon stop : la chaîne ne compte que ${A_NS6.len} acides aminés au lieu de ${L_MURE}. Mutation [[non-sens|non-sens]].`}]}},
 {cle:'decalage',beat:6,scene:'cadre',set:{u:0,m:0},
   text:[`Dernier essai : on supprime un seul nucléotide, le ${G6[1]} de ${sq(G6)}, sans le remplacer.`,'Combien d’acides aminés vont changer ?'],
   pari:{label:'Ton pari',reveal:[{p:{u:3},d:4800}],opts:[
@@ -500,15 +500,16 @@ const CTL={
         $('#tabfb').innerHTML=ty(m);};
       root.querySelectorAll('.eg-btn[data-k]').forEach(b=>b.addEventListener('click',()=>{const s=(sc.p.sel||'···').split('');const k=+b.dataset.k;s[k]=b.dataset.b;sc.p.sel=s.join('');sc.render();sync();}));
       hooks.onCodon=sync;sync();}},
+  // `vise` : le codon demandé ; un clic pendant l'avancée compte à partir de lui, pas de la position en cours
   ribo:{html:()=>`<div class="ctl eg-ctl"><div class="eg-row"><button type="button" class="eg-lien" id="rbm">← Recule</button><button type="button" class="eg-btn eg-wide ctl-btn" id="rbp">Avance d’un codon →</button></div></div><p class="ctl-note" id="ribofb"></p>`,
-    init(){const sc=scenes.transl;
+    init(){const sc=scenes.transl;let vise=Math.max(1,Math.round(sc.p.k));
       const sync=()=>{const k=clamp(Math.round(sc.p.k),1,NB),c=TL_ARN.slice(3*(k-1),3*k),a=CODE[c];
         $('#rbm').disabled=k<=1;$('#rbp').disabled=k>=NB;
         const ch=traduire(CDS.slice(0,3*k)).aa;
         $('#ribofb').innerHTML=ty(`${ORD(k)} codon : <b class="eg-seq">${c}</b> · anticodon <b class="eg-seq">3′-${anticodon(c)}-5′</b> → <b>${AA3[a]}</b> (${NOM[a]}).<br>Chaîne : ${chaine(ch)}${k>=NB?'. Tu viens de fabriquer le début de la chaîne β.':''}`);};
-      const goK=k=>{sc.p.hold=0;sc.p.lab=0;const to=clamp(k,1,NB);tweenK(sc,to,700).then(ok=>{if(ok){S.riboMax=Math.max(S.riboMax,to);sync();ctx.majNav();}});};
-      $('#rbp').addEventListener('click',()=>goK(Math.round(sc.p.k)+1));
-      $('#rbm').addEventListener('click',()=>goK(Math.round(sc.p.k)-1));
+      const goK=k=>{sc.p.hold=0;sc.p.lab=0;const to=vise=clamp(k,1,NB);S.riboMax=Math.max(S.riboMax,to);tweenK(sc,to,700).then(ok=>{if(ok){sync();ctx.majNav();}});};
+      $('#rbp').addEventListener('click',()=>goK(vise+1));
+      $('#rbm').addEventListener('click',()=>goK(vise-1));
       sync();}},
   atelier:{html:()=>`<div class="ctl eg-ctl">
 <div class="eg-row eg-nav"><button type="button" class="eg-fl" id="agl" aria-label="Nucléotide précédent">←</button><output id="agpos" class="eg-pos"></output><button type="button" class="eg-fl" id="agr" aria-label="Nucléotide suivant">→</button></div>
@@ -516,7 +517,7 @@ const CTL={
 <div class="eg-row"><span class="eg-k">Insérer avant</span>${seg('eg-btn','Insérer un nucléotide avant','ATGC'.split(''),b=>`data-ins="${b}"`)}</div>
 <div class="eg-row eg-liens"><button type="button" class="eg-lien" id="agdel">Supprimer ce nucléotide</button><button type="button" class="eg-lien" id="agrst">Revenir à l’allèle normal</button></div>
 </div><p class="ctl-note" id="agfb"></p>`,
-    init(){const sc=scenes.atelier;let dit='';
+    init(){const sc=scenes.atelier,b0=ctx.etape().base;let dit='';sc.p.sel=b0.sel;sc.p.mut=b0.mut;sc.render();
       const sync=()=>{const A=analyser(sc.p.mut),k=sc.p.sel,c=Math.floor(k/3),pos=k%3+1;
         const etat=!A.m||A.k!==k?CDS[k]:A.t==='s'?`${CDS[k]} → ${A.b}`:A.t==='d'?`${CDS[k]}, supprimé`:`${CDS[k]}, un ${A.b} inséré avant`;
         $('#agpos').textContent=ty(`triplet ${c}, ${ORD(pos)} nucléotide : ${etat}`);
