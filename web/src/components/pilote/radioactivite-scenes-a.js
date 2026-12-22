@@ -14,7 +14,7 @@ import { T_THORON, T_U238, DEPUIS, milliards } from "./radioactivite-outils";
 
 export function scenesA(ctx, O) {
 const { E, lerp, clamp, show, scene } = ctx;
-const { fx, setFx, titre, noyau, symb } = O;
+const { fx, setFx, titre, noyau, alpha, symb } = O;
 
 /* ---------- la plaque de Becquerel ---------- */
 const LAM = ["350,250 420,236 478,262 470,318 404,334 356,306", "520,330 590,318 642,346 628,402 560,414 514,380", "560,226 612,220 630,258 594,280 552,264"];
