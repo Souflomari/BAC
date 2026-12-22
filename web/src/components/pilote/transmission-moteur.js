@@ -100,7 +100,7 @@ const CR_TC1 = { titre: "Un test-cross réel", p: ["[L]", "[ℓ]"], pn: ["plante
 const CR_J = { titre: "Souris jaunes croisées entre elles", p: ["[G]", "[G]"], pn: ["souris jaune", "souris jaune"], g: ["?", "?"], gen: "F1", res: [{ t: `${PC24.jaunes} jaunes`, w: PC24.jaunes }, { t: `${PC24.grises} grises`, w: PC24.grises }], note: "symboles du sujet : G (jaune), g (gris)" };
 const CR_DI = { titre: "Pois : deux caractères", p: ["[L, J]", "[ℓ, j]"], pn: ["lignée pure", "lignée pure"], g: ["", ""], gen: "F1", res: [{ t: "toutes [L, J]" }], note: "puis un test-cross de F1" };
 
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const LB = (s) => s.replace(/ ([?:;!»])/g, " $1");           // un libellé de pari : l'insécable fine, posée à la main
@@ -139,14 +139,14 @@ const STEPS = [
   text: ["De 1856 à 1863, Gregor Mendel cultive des pois, puis présente ses résultats à Brno en 1865.",
     "Il croise deux [[lignee-pure|lignées pures]] : l’une à graines lisses, l’autre à graines ridées. Leurs graines forment la [[generations|génération F1]].", { t: "Les graines F1 seront…", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { fcnt: 1 }, d: 1100 }], opts: [
-    { t: "toutes lisses", fb: "Tu avais vu juste : toutes les graines F1 sont lisses. Le caractère ridé n’apparaît pas." },
+    { t: "toutes lisses", fb: "Tu avais vu juste : toutes les graines F1 sont lisses. Le caractère ridé n’apparaît pas.", vrai: true },
     { t: "toutes d’une forme intermédiaire, un peu ridées", fb: "Tu as supposé que deux allèles différents donnent un intermédiaire. Il faut le lire dans les résultats, pas le supposer : ici toutes les F1 sont lisses." },
     { t: "moitié lisses, moitié ridées", fb: "Les F1 sont toutes pareilles : toutes lisses. Aucune graine ridée n’apparaît." }] } },
 { cle: "f2", beat: 1, scene: "echiquier", set: CX({ cr: CR_F2, v3: 1, fcnt: 0 }),
   text: ["Le ridé a-t-il disparu ? Les plantes F1 s’autofécondent : chacune se féconde elle-même.", "Les graines obtenues forment la génération F2.", { t: "Parmi les graines F2, les ridées seront…", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { fcnt: 1 }, d: 1100 }], opts: [
     { t: "absentes : le ridé a disparu en F1", fb: `Tu as cru qu’une plante lisse ne peut pas donner de graine ridée. Elle le peut : ${ent(rid)} ridées sur ${ent(M_F2)} graines F2.` },
-    { t: "présentes, mais moins nombreuses que les lisses", fb: `Tu avais vu juste : ${ent(rid)} ridées pour ${ent(lis)} lisses, sur ${ent(M_F2)} graines F2.` },
+    { t: "présentes, mais moins nombreuses que les lisses", fb: `Tu avais vu juste : ${ent(rid)} ridées pour ${ent(lis)} lisses, sur ${ent(M_F2)} graines F2.`, vrai: true },
     { t: "présentes, aussi nombreuses que les lisses", fb: `Il y a bien des ridées, mais bien moins que de lisses : ${ent(rid)} contre ${ent(lis)}.` }] } },
 { cle: "ratio", beat: 1, scene: "echiquier", set: CX({ cr: CR_F2, v3: 1, fcnt: 1 }), sujet: "lire un rapport 3 pour 1",
   text: [`${ent(lis)} lisses pour ${ent(rid)} ridées.`, { t: "La part de graines ridées est environ…", fort: true }],
@@ -221,7 +221,7 @@ const STEPS = [
   text: [`Deux parents G//g donneraient 3 jaunes pour 1 grise. On compte ${PC24.jaunes} pour ${PC24.grises}, soit ${fr(PC24_RAPPORT, 1)} pour 1.`, { t: "Pourquoi ce rapport ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { crx: 0, grille: 1, G: D(CAS.letal, { sub: "F1 × F1 : G//g × G//g ; G jaune, g gris" }), fill: 4, phe: 1 }, d: 1800 }], opts: [
     { t: "le hasard : trop peu de souris comptées", fb: `Tu as cru à un effet du hasard. Avec ${PC24_N} souris, 3 pour 1 donnerait environ ${fr(PC24_ATT31.jaunes, 0)} et ${fr(PC24_ATT31.grises, 0)}, et 2 pour 1 environ ${fr(PC24_ATT21.jaunes, 0)} et ${fr(PC24_ATT21.grises, 0)} : on en compte ${PC24.jaunes} et ${PC24.grises}, tout près de 2 pour 1.` },
-    { t: "les embryons G//G meurent avant la naissance", fb: "Tu avais vu juste : la case G//G est barrée. Restent deux cases [G] pour une case [g], donc 2 pour 1. C’est un [[gene-letal|gène létal]]." },
+    { t: "les embryons G//G meurent avant la naissance", fb: "Tu avais vu juste : la case G//G est barrée. Restent deux cases [G] pour une case [g], donc 2 pour 1. C’est un [[gene-letal|gène létal]].", vrai: true },
     { t: "il naît plus de souris grises que prévu", fb: "Ce n’est pas un excès de grises : ce sont des jaunes qui manquent. La case G//G est barrée, il reste 2 [G] pour 1 [g]." }] } },
 { cle: "letal-calc", beat: 4, scene: "echiquier", set: GR(D(CAS.letal, { sub: "F1 × F1 : G//g × G//g ; G jaune, g gris" }), { fill: 4, phe: 1 }), sujet: "compter sur les cases des vivants",
   text: ["La case G//G est barrée : ces embryons ne naissent pas.", { t: "Parmi les souriceaux nés, quelle part est jaune ?", fort: true }],
@@ -242,7 +242,7 @@ const STEPS = [
 { cle: "tc-indep", beat: 5, scene: "echiquier", set: GR(CAS.tcIndep, { fill: 0 }), sujet: "le test-cross de deux gènes indépendants",
   text: ["On fait le test-cross de F1, L//ℓ J//j, avec une plante ℓ//ℓ j//j. Elle ne donne qu’un type de gamète : ℓ/ j/.", { t: "Combien de classes de descendants, et dans quelles proportions ?", fort: true }],
   pari: { label: LB("Ton pari"), reveal: [{ p: { fill: 4, phe: 1 }, d: 1200 }], apres: { html: "Quatre classes égales sont « compatibles avec la 3ème loi de Mendel » (PC 2024 R, question 4) : c’est la [[troisieme-loi|troisième loi de Mendel]]." }, opts: [
-    { t: "4 classes, ¼ chacune", fb: "Tu avais vu juste : quatre gamètes à ¼ pour F1, un seul pour le testeur, donc quatre classes à ¼." },
+    { t: "4 classes, ¼ chacune", fb: "Tu avais vu juste : quatre gamètes à ¼ pour F1, un seul pour le testeur, donc quatre classes à ¼.", vrai: true },
     { t: "4 classes : 9/16, 3/16, 3/16, 1/16", fb: "Tu as appliqué à un test-cross le rapport d’une F2. Les classes d’un test-cross suivent les gamètes de F1 : ¼ chacune." },
     { t: "2 classes, ½ chacune", fb: "Ce serait vrai si F1 ne donnait que L/ J/ et ℓ/ j/. L’orientation des paires en donne quatre, donc quatre classes." }] } },
 { cle: "f2-16", beat: 5, scene: "echiquier", set: GR(D(CAS.f2Indep, { sub: "F1 × F1 : L//ℓ J//j × L//ℓ J//j" }), { fill: 16, phe: 1 }), ctl: "classe", need: () => S.classes.size >= 4, needLabel: "Touche les quatre phénotypes", sujet: "le compte des 16 cases",
@@ -298,7 +298,7 @@ const STEPS = [
   pari: { label: LB("Ton pari"), reveal: [{ p: { fill: 4, hd: 1, phe: 1 }, d: 1500 }], opts: [
     { t: "2 classes à ½ : l’hypothèse est juste", fb: `Tu avais prévu deux classes. Il y en a quatre : deux grandes, ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, et deux petites, ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}.` },
     { t: "4 classes à ¼ : les gènes sont indépendants", fb: `Tu avais prévu quatre classes égales. Ce sont deux grandes, ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, et deux petites, ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}.` },
-    { t: "4 classes, deux grandes et deux petites", fb: `Tu avais vu juste : ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, puis ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}. Les grandes viennent des chromosomes du parent ; pour les petites, il s’est passé autre chose.` }] } },
+    { t: "4 classes, deux grandes et deux petites", fb: `Tu avais vu juste : ${SCP(SV24R.GL)} et ${SCP(SV24R.gl)}, puis ${SCP(SV24R.Gl)} et ${SCP(SV24R.gL)}. Les grandes viennent des chromosomes du parent ; pour les petites, il s’est passé autre chose.`, vrai: true }] } },
 { cle: "quatre-classes", beat: 6, scene: "echiquier", set: GR(D(CAS.sourisTC, { sub: "test-cross : largeurs proportionnelles" }), { fill: 4, aire: 1, phe: 1, leg: 0 }), sujet: "quatre classes inégales",
   text: ["Chaque classe prend une largeur proportionnelle à son pourcentage.", { t: "Quatre classes : que disent-elles des deux gènes ?", fort: true }],
   pari: { label: "Réponds", ...VF([
@@ -308,7 +308,7 @@ const STEPS = [
 { cle: "crossing-over", beat: 6, scene: "lies", set: LI({ u: 0, al: 1, tet: 1 }), sujet: "d’où vient un gamète recombiné",
   text: ["Dans le test-cross, des souris [G, ℓ] existent : chacune a reçu de F1 un gamète G ℓ. Or les chromosomes de F1 portent G L et g ℓ.", { t: "D’où vient un gamète G ℓ ?", fort: true }],
   pari: { label: LB("Ton pari"), reveal: [{ p: { u: 2 }, d: 3200, w: 300 }, { p: { u: 4 }, d: 4200, w: 300 }, { p: { gam: 1, rc: 1 }, d: 600 }], apres: { html: "Cet échange de segments est le [[crossing-over]]. Les gamètes G ℓ et g L, absents des chromosomes de F1, sont <b>recombinés</b> : c’est le brassage intrachromosomique. Les deux autres, G L et g ℓ, sont <b>parentaux</b>. Des gènes liés qui donnent des recombinés sont en [[linkage-relatif|linkage relatif]]." }, opts: [
-    { t: "d’un échange entre les deux homologues", fb: "Tu avais vu juste : c’est ce que montre la figure, un échange de segments entre homologues en prophase I." },
+    { t: "d’un échange entre les deux homologues", fb: "Tu avais vu juste : c’est ce que montre la figure, un échange de segments entre homologues en prophase I.", vrai: true },
     { t: "d’une mutation : L devenu ℓ", fb: `Une mutation est bien trop rare pour donner ${pc(SV24R_REC, 0)} des gamètes. Regarde ce que font les deux homologues en prophase I.` },
     { t: "du testeur, qui a donné son ℓ", fb: "Le testeur donne toujours g ℓ : son ℓ ne dit rien. Pour être [G, ℓ], la souris a reçu G ℓ de F1." }] } },
 { cle: "deux-sur-quatre", beat: 6, scene: "lies", set: LI({ u: 4, al: 1 }), sujet: "deux gamètes sur quatre sont recombinés",
@@ -340,7 +340,7 @@ const STEPS = [
 { cle: "double", beat: 7, scene: "carte", set: { cur: 3, tr: 0, pos: 0, cm: 0, rs: 0, nm: ["G", "L"] }, ctl: "curseur", need: () => S.ans.double != null && S.cpos.size >= 2, needLabel: "Déplace L deux fois", sujet: "la distance et les recombinés",
   text: ["Un crossing-over peut tomber n’importe où le long du chromosome. Imagine L deux fois plus loin de G.", { t: "Les recombinés seraient…", fort: true }],
   pari: { label: LB("Ton pari"), reveal: [{ p: { cur: 2 * SV24R_REC, rs: 1 }, d: 1200 }], opts: [
-    { t: "deux fois plus nombreux", fb: `Tu avais vu juste : ${pc(2 * SV24R_REC, 0)} de recombinés au lieu de ${pc(SV24R_REC, 0)}. C’est vrai tant que les gènes restent proches.` },
+    { t: "deux fois plus nombreux", fb: `Tu avais vu juste : ${pc(2 * SV24R_REC, 0)} de recombinés au lieu de ${pc(SV24R_REC, 0)}. C’est vrai tant que les gènes restent proches.`, vrai: true },
     { t: "aussi nombreux : liés, c’est liés", fb: `Tu as cru que la part de recombinés ne dépend pas de la place des gènes. Elle double avec la distance, tant que les gènes restent proches : ${pc(2 * SV24R_REC, 0)} au lieu de ${pc(SV24R_REC, 0)}.` },
     { t: "quatre fois plus nombreux", fb: `La part double : ${pc(2 * SV24R_REC, 0)} au lieu de ${pc(SV24R_REC, 0)}, pas quatre fois plus. C’est vrai tant que les gènes restent proches.` }] } },
 { cle: "centimorgan", beat: 7, scene: "carte", set: { cur: 3, tr: 0, pos: 0, cm: 1, rs: 1, nm: ["G", "L"] },
@@ -369,7 +369,7 @@ const STEPS = [
   text: [`${REF.svt22n}, questions 1 à 3 (0,75 pt, 1 pt et 1,25 pt, barème imprimé).`,
     "Drosophile, trois lignées : A et B aux ailes longues et au corps clair, C aux ailes vestigiales et au corps noir. Croisement 1 : A × C. Document 1 : la carte du chromosome 2.", { t: "Quel est ton premier geste ?", fort: true }],
   pari: { label: LB("Premier geste ?"), reveal: [{ p: { e1: 1 }, d: 1000 }], opts: [
-    { t: "Lire le croisement 1 et le document 1", fb: "C’est le bon réflexe : le croisement 1 et le document 1 disent déjà la dominance, la liaison et l’autosome." },
+    { t: "Lire le croisement 1 et le document 1", fb: "C’est le bon réflexe : le croisement 1 et le document 1 disent déjà la dominance, la liaison et l’autosome.", vrai: true },
     { t: "Faire l’échiquier du croisement 2", fb: "Tu écrirais des gamètes avant de savoir si les gènes sont liés. Lis d’abord les résultats et le document." },
     { t: "Réciter les lois de Mendel", fb: "Réciter le cours ne répond pas à la question. Il faut exploiter le document." }] } },
 { cle: "bac-q1", beat: 8, scene: "bac", set: { doc: 1, e1: 1, ex2: 0 }, ctl: "lignes", sujet: "déterminer le mode de transmission",

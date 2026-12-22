@@ -59,7 +59,7 @@ export function monterPilote(root) {
     scenesC(ctx);
 
     const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => ({ t: x, ok, fb, indice })) });
-    const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+    const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 
     // l'état complet d'une scène à l'entrée d'une étape : aucun état hérité par accident
     const cp = (o) => ({ frag: "A", hl: 0, hl2: 0, cut: 0, lib: 0, pieces: 0, near: 0, bad: 0, gap: 0, lig: 0, sel: -1, ...o });
@@ -95,7 +95,7 @@ export function monterPilote(root) {
           apres: { html: "<b>Trois questions restent ouvertes : comment ce segment entre-t-il dans la cellule, et que porte-t-il ? Peut-on faire de même avec un gène choisi, chez une bactérie ? À quoi cela sert-il ?</b>" },
           ...BET([
             ["un produit de la bactérie, resté dans le cytoplasme", "Un produit passager se dilue à chaque division, alors que la galle continue de pousser. Mary-Dell Chilton trouve autre chose, dans l’ADN des cellules de la galle : un fragment d’ADN de la bactérie."],
-            ["un segment d’ADN de la bactérie, dans le noyau", "Oui : en 1977, Mary-Dell Chilton trouve un fragment de l’ADN d’un plasmide de la bactérie dans l’ADN des cellules de la galle."],
+            ["un segment d’ADN de la bactérie, dans le noyau", "Oui : en 1977, Mary-Dell Chilton trouve un fragment de l’ADN d’un plasmide de la bactérie dans l’ADN des cellules de la galle.", 1],
             ["une bactérie cachée entre les cellules", "On n’en trouve aucune dans ces cellules. Chilton cherche ailleurs : elle trouve un fragment d’ADN de la bactérie, dans l’ADN des cellules de la galle."]]),
         } },
 
@@ -130,7 +130,7 @@ export function monterPilote(root) {
           ...BET([
             ["de cellules humaines cultivées", "Elle n’était pas fabriquée à partir de cellules humaines : on l’extrayait du pancréas d’animaux, porcs ou bovins."],
             ["d’une fabrication chimique", "Elle n’était pas fabriquée par synthèse : on l’extrayait du pancréas d’animaux, porcs ou bovins."],
-            ["du pancréas d’autres animaux", "Oui : on l’extrayait du pancréas d’autres animaux, porcs ou bovins. Une insuline qui n’est pas humaine."]]),
+            ["du pancréas d’autres animaux", "Oui : on l’extrayait du pancréas d’autres animaux, porcs ou bovins. Une insuline qui n’est pas humaine.", 1]]),
         } },
       { cle: "plasmide", beat: 3, scene: "cellule", set: ce({ m: 1, pl: 1 }), sujet: "le plasmide, un vecteur",
         text: ["Il faut donner à la bactérie la partie codante du gène humain de l’insuline.", "Elle a, en plus de son chromosome, de petites molécules d’ADN circulaires : des [[plasmide|plasmides]].", { t: "Pourquoi y loger le gène ?", fort: true }],
@@ -149,7 +149,7 @@ export function monterPilote(root) {
           apres: { html: "Ce sont les [[enzyme-restriction|enzymes de restriction]]. Le chromosome de la bactérie, protégé par une modification chimique, n’est pas coupé." },
           ...BET([
             ["à digérer l’ADN de leur nourriture", "Une bactérie digère sa nourriture avec d’autres enzymes. Ces ciseaux servent à se défendre : ils coupent l’ADN d’un virus qui entre."],
-            ["à couper l’ADN des virus qui les attaquent", "Oui : l’ADN d’un virus qui entre est coupé en morceaux. Le chromosome de la bactérie, protégé par une modification chimique, ne l’est pas."],
+            ["à couper l’ADN des virus qui les attaquent", "Oui : l’ADN d’un virus qui entre est coupé en morceaux. Le chromosome de la bactérie, protégé par une modification chimique, ne l’est pas.", 1],
             ["à couper leur propre chromosome avant de se diviser", "Une bactérie qui couperait son chromosome se détruirait : il est protégé par une modification chimique. Ce sont les virus qui sont visés."]]),
         } },
 
@@ -172,7 +172,7 @@ export function monterPilote(root) {
           label: "Ton pari", reveal: [{ p: { cut: 1 }, d: 1600 }, { p: { lib: 1 }, d: 800 }],
           ...BET([
             ["face à face, au début du site", `Tu as lu les deux brins de gauche à droite. Le brin du bas se lit dans l’autre sens : son ${X}-${Y} est à l’autre bout du site, et chaque bout garde ${N} bases libres, ${sq(B)}.`],
-            ["décalées, à deux bouts opposés du site", `Oui : le site se lit pareil sur les deux brins, donc chaque coupure est à un bout opposé. Chaque bout garde ${N} bases libres, ${sq(B)}.`],
+            ["décalées, à deux bouts opposés du site", `Oui : le site se lit pareil sur les deux brins, donc chaque coupure est à un bout opposé. Chaque bout garde ${N} bases libres, ${sq(B)}.`, 1],
             ["face à face, au milieu du site", `Une coupure au milieu, en face, laisserait des bouts droits. Ici chaque coupure est entre ${X} et ${Y}, à deux bouts opposés : chaque bout garde ${N} bases libres, ${sq(B)}.`]]),
         } },
       { cle: "bouts-collants", beat: 4, scene: "coupe", set: cp({ cut: 1, lib: 1 }), sujet: "les bouts collants s’apparient",
@@ -203,7 +203,7 @@ export function monterPilote(root) {
           label: "Ton pari", reveal: [{ p: { near: 1 }, d: 1400 }, { p: { bad: 1 }, d: 800 }],
           ...BET([
             [`un bout refermé : les deux ont ${nbMot(N)} bases libres`, `Compter les bases ne suffit pas : chaque base doit trouver sa complémentaire. Les bases du milieu s’apparient, celles des bords non (${FAUX}) : le bout ne se referme pas.`],
-            ["un bout non refermé : toutes les bases ne sont pas complémentaires", `Oui : les bases du milieu s’apparient, celles des bords non (${FAUX}). Le gène et le plasmide se coupent donc avec la même enzyme.`],
+            ["un bout non refermé : toutes les bases ne sont pas complémentaires", `Oui : les bases du milieu s’apparient, celles des bords non (${FAUX}). Le gène et le plasmide se coupent donc avec la même enzyme.`, 1],
             ["un bout refermé : une partie des bases s’apparie, cela suffit", `Il faut que toutes s’apparient. Les bases du milieu le font, celles des bords non (${FAUX}) : le bout ne se referme pas.`]]),
         } },
       { cle: "meme-enzyme", beat: 5, scene: "cellule", set: ce({ m: 1, pl: 1, zp: 1 }), sujet: "un plasmide circulaire coupé une fois",
@@ -254,7 +254,7 @@ export function monterPilote(root) {
           label: "Ton pari", reveal: [{ p: { pl: 1 }, d: 900 }, { p: { ab: 1 }, d: 1600 }],
           ...BET([
             ["toutes : l’antibiotique les rend résistantes", "Un antibiotique ne rend personne résistant. Seules celles qui ont reçu le plasmide, donc le gène de résistance, poussent ; les autres s’arrêtent."],
-            ["celles qui ont le plasmide : il porte la résistance", "Oui : le gène de résistance voyage avec le gène utile. L’antibiotique ne crée rien : il trie."],
+            ["celles qui ont le plasmide : il porte la résistance", "Oui : le gène de résistance voyage avec le gène utile. L’antibiotique ne crée rien : il trie.", 1],
             ["aucune : l’antibiotique tue les bactéries", "Il tue celles qui n’ont pas le gène de résistance. Celles qui ont reçu le plasmide poussent : l’antibiotique trie."]]),
         } },
       { cle: "rappel", beat: 6, scene: "boites", set: { pl: 1, ab: 1 }, sujet: "les bouts d’un gène et d’un plasmide coupés par la même enzyme",

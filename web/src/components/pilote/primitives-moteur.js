@@ -59,7 +59,7 @@ scenesC(ctx,O,COPIES);
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'L’aire qui grandit',court:'Aire'},{name:'Les primitives de x²',court:'Famille'},{name:'Les formules',court:'Formules'},{name:'L’intégrale',court:'Intégrale'},{name:'Les propriétés',court:'Règles'},{name:'Les aires',court:'Aires'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Programme SM',court:'SM'},{name:'Bilan',court:'Bilan'}
 ];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const PARI_NOTE='Pari noté. Regarde la suite.';
@@ -94,7 +94,7 @@ const STEPS=[
 /* ===== 1. l'énigme : le segment d'Archimède ===== */
 {cle:'archimede-pari',beat:1,scene:'aire',set:Z('arch',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1}),d:1,tag:'Archimède',sujet:'le segment de parabole et le triangle inscrit',
   text:['Au IIIᵉ siècle av. J.-C., Archimède compare ce segment de parabole, entre l’arc et la corde, au triangle inscrit de même base et de même hauteur.',{t:'Le segment, comparé au triangle…',fort:true}],
-  pari:{...BET([['un tiers de plus que le triangle','Pari noté. Remplis les morceaux qui restent.'],['la moitié de plus que le triangle','Pari noté. Remplis les morceaux qui restent.'],['le double du triangle','Pari noté. Remplis les morceaux qui restent.']]),
+  pari:{tranche: "aire-borne", ...BET([['un tiers de plus que le triangle','Pari noté. Remplis les morceaux qui restent.',1],['la moitié de plus que le triangle','Pari noté. Remplis les morceaux qui restent.'],['le double du triangle','Pari noté. Remplis les morceaux qui restent.']]),
     reveal:[{p:{g2:1},d:800},{p:{r1:1},d:900,w:150}],
     apres:{html:'Le triangle est coloré ; les deux morceaux qui restent sont hachurés. Remplis-les de triangles.'}}},
 {cle:'archimede-curseur',beat:1,scene:'aire',set:Z('arch',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1,g2:1,r1:1,x1:1,n:1}),d:1,ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:`Pousse jusqu’à l’étage ${E_ARCH}`,tag:'Archimède',sujet:'les étages de triangles et l’approche de 4/3',
@@ -103,7 +103,7 @@ const STEPS=[
 /* ===== 2. l'aire qui grandit ===== */
 {cle:'aire-borne',beat:2,scene:'aire',set:Z('para',{c1:1,r1:1,xb:1,l1:1,x4:1}),d:1,sujet:'l’aire sous une parabole quand la borne double',
   text:[`Note ${I('A')}(${x_}) l’aire sous la parabole, de 0 à ${x_}.`,{t:`La borne passe de 1 à 2 : l’aire ${I('A')}…`,fort:true}],
-  pari:{...BET([[`est multipliée par ${ent(T.ETIRE.sx)}`,`La largeur double, mais la courbe monte aussi : en 2, elle atteint ${ent(T.fPar(2))}. Regarde.`],[`est multipliée par ${ent(T.ETIRE.sy)}`,`La hauteur au bout est multipliée par ${ent(T.ETIRE.sy)}, mais la largeur double aussi. Regarde.`],[`est multipliée par ${ent(T.AIRE.rapport)}`,`Oui : la région de 0 à 2 est celle de 0 à 1, étirée par ${ent(T.ETIRE.sx)} en largeur et par ${ent(T.ETIRE.sy)} en hauteur. Regarde.`]]),
+  pari:{...BET([[`est multipliée par ${ent(T.ETIRE.sx)}`,`La largeur double, mais la courbe monte aussi : en 2, elle atteint ${ent(T.fPar(2))}. Regarde.`],[`est multipliée par ${ent(T.ETIRE.sy)}`,`La hauteur au bout est multipliée par ${ent(T.ETIRE.sy)}, mais la largeur double aussi. Regarde.`],[`est multipliée par ${ent(T.AIRE.rapport)}`,`Oui : la région de 0 à 2 est celle de 0 à 1, étirée par ${ent(T.ETIRE.sx)} en largeur et par ${ent(T.ETIRE.sy)} en hauteur. Regarde.`,1]]),
     reveal:[{p:{xb:2,x1:1},d:2400},{p:{mv:1,g2:1,x3:1},d:1500,w:300}],
     apres:{html:`${I('A')}(2) vaut ${ent(T.AIRE.rapport)} fois ${I('A')}(1). L’aire ne suit ni la largeur seule, ni la hauteur seule : elle dépend de toute la courbe. D’où viennent ${z2(T.A(1))} et ${z2(T.A(2))} ? Regarde à quelle vitesse elle grandit.`}}},
 {cle:'bande',beat:2,scene:'aire',set:Z('para',{c1:1,r1:1,xb:T.BANDE.x,r2:1,g1:1,b2:1,x7:1,l1:1,x4:1,h:T.BANDE.h0,hv:0}),d:1,sujet:'l’aire gagnée par une bande fine',
@@ -130,7 +130,7 @@ const STEPS=[
 /* ===== 3. les primitives de x² ===== */
 {cle:'constante',beat:3,scene:'aire',set:Z('para',{c1:1,c2:1,l4:1,t:'*y* = *x*² et *y* = *x*³/3',s:'pour tout réel *x*'}),d:1,sujet:'les primitives d’une fonction : une infinité',
   text:[`${m('x^{3}/3','x³/3')} a pour dérivée ${x2}.`,{t:`Combien de fonctions ont pour dérivée ${x2} sur ${CT} ?`,fort:true}],
-  pari:{...BET([[`une seule : ${m('x^{3}/3','x³/3')}`,`C’est l’oubli classique de la constante. Regarde : monter la courbe garde ses pentes.`],[`une infinité : ${m('x^{3}/3+C','x³/3 + C')}`,`Oui : pour tout réel C. Regarde.`],[`une infinité : ${m('k\\cdot x^{3}/3','k · x³/3')}`,`Il y en a bien une infinité, mais étirer la courbe change ses pentes : (k · x³/3)′ = k x². Regarde.`]]),
+  pari:{...BET([[`une seule : ${m('x^{3}/3','x³/3')}`,`C’est l’oubli classique de la constante. Regarde : monter la courbe garde ses pentes.`],[`une infinité : ${m('x^{3}/3+C','x³/3 + C')}`,`Oui : pour tout réel C. Regarde.`,1],[`une infinité : ${m('k\\cdot x^{3}/3','k · x³/3')}`,`Il y en a bien une infinité, mais étirer la courbe change ses pentes : (k · x³/3)′ = k x². Regarde.`]]),
     reveal:[{p:{c3:1,c4:1,c5:1,cp:1},d:1700},{p:{l5:1,l6:1,l7:1,x10:1},d:700,w:100}],
     apres:{html:`Monter une courbe ne change aucune de ses pentes : ${m('x^{3}/3+C','x³/3 + C')} a pour dérivée ${x2}, pour tout réel ${I('C')}. Multiplier par ${I('k')} les multiplie toutes : ${m(R`(k\cdot x^{3}/3)'=kx^{2}`,'(k · x³/3)′ = k x²')}.`}}},
 {cle:'famille-nom',beat:3,scene:'aire',set:Z('para',{c1:1,c2:1,c3:1,c4:1,c5:1,cp:1,l4:1,l5:1,l6:1,l7:1,x10:1,t:'*y* = *x*² et *y* = *x*³/3',s:'pour tout réel *x*'}),d:1,
@@ -230,7 +230,7 @@ const STEPS=[
     apres:{tex:[[`F(2)-F(1)=${T.CALC.Fb}-${T.CALC.Fa}=${T.CALC.v}`,`F(2) − F(1) = ${ent(T.CALC.Fb)} − ${ent(T.CALC.Fa)} = ${ent(T.CALC.v)}`]]}}},
 {cle:'signe-integrale',beat:5,scene:'aire',set:Z('para1',{c1:1,dy:0}),seq:[{p:{dy:-1},d:1300,w:200}],sujet:'le signe d’une intégrale sous l’axe',
   text:[`La parabole descend de 1 : ${m('f(x)=x^{2}-1','f(x) = x² − 1')}. `,{t:`${m(R`\int_0^1 (x^{2}-1)\,dx`,'∫₀¹ (x² − 1) dx')} est…`,fort:true}],
-  pari:{...BET([['positive','C’est le réflexe « une intégrale est une aire ». Le calcul dit autre chose : regarde.'],['négative',`Oui : une primitive ${F_} descend quand ${F_}′ = ${f_} ≤ 0, donc ${F_}(1) − ${F_}(0) < 0. Regarde.`],['nulle','La région sous l’axe a bien une aire ; l’intégrale ne l’ignore pas, elle la compte en négatif. Regarde.']]),
+  pari:{...BET([['positive','C’est le réflexe « une intégrale est une aire ». Le calcul dit autre chose : regarde.'],['négative',`Oui : une primitive ${F_} descend quand ${F_}′ = ${f_} ≤ 0, donc ${F_}(1) − ${F_}(0) < 0. Regarde.`,1],['nulle','La région sous l’axe a bien une aire ; l’intégrale ne l’ignore pas, elle la compte en négatif. Regarde.']]),
     reveal:[{p:{rn:1,sn:1},d:900},{p:{c2:1,pf:1,x1:1},d:1600,w:150}],
     apres:{tex:[[R`f\le0\ \text{sur}\ [a\,;b],\ a\le b\ \Longrightarrow\ \int_a^b f(x)\,dx\le0`,'f ≤ 0 sur [a ; b], a ≤ b ⇒ ∫ₐᵇ f(x) dx ≤ 0']],html:`L’aire de cette région est l’opposé : ${FR(-T.SIG.v)} u.a. Une intégrale peut être négative ; une aire, jamais. <b>Sous l’axe, l’intégrale est négative ; l’aire est son opposée.</b>`}}},
 
@@ -323,7 +323,7 @@ const STEPS=[
       html:`Sur [0 ; 1], la corde est au-dessus : ${x_} − ${x2} = ${x_}(1 − ${x_}) ≥ 0. ${F_}(1) − ${F_}(0), et ${F_}(0) = 0. Le triangle : le segment vertical en ${x_} = 1/2 mesure 1/2 − 1/4 = ${FR(T.M_ARCH.vert)} ; il coupe le triangle en deux triangles de base ${FR(0.25)} et de hauteur ${FR(0.5)} : 2 × (1/2 × 1/4 × 1/2) = ${FR(T.T_ARCH)}. Et ${FR(T.SEG)} ÷ ${FR(T.T_ARCH)} = ${FR(T.RAPPORT)}. <b>${FR(T.RAPPORT)} : le nombre d’Archimède, en deux lignes.</b>`}}},
 {cle:'retour-large',beat:8,scene:'aire',set:Z('arch2',{c1:1,c2:1,p1:1,p2:1,p3:1,g1:1}),d:1,tag:'Archimède',sujet:'le rapport d’Archimède sur une corde plus large',
   text:['Plus large : la corde va de 0 à 2.',{t:'Ici, le segment vaut…',fort:true}],
-  pari:{...BET([[`${FR(T.LARGE.rapport)} du triangle`,'Pari noté. Calcule.'],[`${FR(T.LARGE.faux[0])} du triangle`,'Pari noté. Calcule.'],[`${FR(T.LARGE.faux[1])} du triangle`,'Pari noté. Calcule.']]),
+  pari:{...BET([[`${FR(T.LARGE.rapport)} du triangle`,'Pari noté. Calcule.',1],[`${FR(T.LARGE.faux[0])} du triangle`,'Pari noté. Calcule.'],[`${FR(T.LARGE.faux[1])} du triangle`,'Pari noté. Calcule.']]),
     reveal:[{p:{g2:1,x2:1},d:900},{p:{r3:1,x3:1},d:1100,w:200}],
     apres:{tex:[[R`\int_0^2 (2x-x^{2})\,dx=4-${FT(T.A(2))}=${FT(T.LARGE.seg)}`,`∫₀² (2x − x²) dx = 4 − ${FR(T.A(2))} = ${FR(T.LARGE.seg)}`],[R`${FT(T.LARGE.seg)}\div${T.LARGE.tri}=${FT(T.LARGE.rapport)}`,`${FR(T.LARGE.seg)} ÷ ${ent(T.LARGE.tri)} = ${FR(T.LARGE.rapport)}`]],
       html:`Le segment et le triangle grandissent tous deux par ${ent(T.LARGE.lecon8)} par rapport à la corde de 0 à 1 : le rapport ne bouge pas. Archimède l’affirme pour tout segment de parabole. <b>${FR(T.RAPPORT)} pour tout segment : deux primitives remplacent une infinité de triangles.</b>`}}},

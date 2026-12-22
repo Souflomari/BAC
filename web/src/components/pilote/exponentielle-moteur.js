@@ -57,7 +57,7 @@ const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'Défaire ln',court:'Défaire'},{name:'Le miroir',court:'Miroir'},{name:'Les règles de exp',court:'Règles'},{name:'Les équations',court:'Équations'},{name:'La dérivée',court:'Dérivée'},{name:'La tangente',court:'Tangente'},{name:'Retour à l’énigme',court:'Retour'},{name:'Les limites',court:'Limites'},{name:'Au bac',court:'Au bac'},{name:'Bilan',court:'Bilan'}
 /*__BEATS__*/
 ];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const NW=s=>`<span class="nw">${s}</span>`;
@@ -85,7 +85,7 @@ const STEPS=[
     [ent(cap(1)*cap(1)),false,`Tu as appliqué 100 % à chaque semestre. C’est 50 % par semestre : on multiplie par ${fr(SEMESTRE,1)}, deux fois.`,'Le taux annuel de 100 % est partagé entre les deux semestres. Combien chacun ?']]),reveal:[{p:{stair:1,fin:1},d:1100}]}},
 {cle:'fortune',beat:1,scene:'interets',set:{n:2,stair:1,fin:1,ghost:1},
   text:['Bernoulli pousse l’idée : capitaliser chaque mois, chaque jour, chaque seconde.',{t:'Le capital après un an…',fort:true}],
-  pari:{...BET([['grandit sans limite',PARI_NOTE],['s’approche d’un plafond',PARI_NOTE],['grandit de moins en moins vite, sans plafond',PARI_NOTE]])}},
+  pari:{tranche: "plafond", ...BET([['grandit sans limite',PARI_NOTE],['s’approche d’un plafond',PARI_NOTE,1],['grandit de moins en moins vite, sans plafond',PARI_NOTE]])}},
 {cle:'curseur',beat:1,scene:'interets',set:{stair:1,fin:1,ghost:1},ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:'Fais glisser n d’abord',
   text:['Chaque période multiplie le capital par 1 + 1/<i>n</i>, et il y en a <i>n</i>.',`Fais glisser <i>n</i> jusqu’à ${ent(SEUIL_N)}, ou plus loin : le capital s’écrit sur la scène.`],
   tex:[['\\left(1+\\dfrac{1}{n}\\right)^{n}','(1 + 1/n)^n']]},
@@ -276,7 +276,7 @@ const STEPS=[
 ,{cle:'tangente0',beat:7,scene:'miroir',set:{lnc:0,diag:0,tanB:0,tanB2:0,tanX:0,tg0:0,tgp:1,zm:0,zone:0,zoneR:0,asym:0,pts:0,ptsR:0,kOn:0},
   text:['En 0, la pente de exp est e<sup>0</sup> = 1, et la courbe passe par (0 ; 1).','La [[tangente]] a donc pour équation <i>y</i> = <i>x</i> + 1.',{t:'La courbe est-elle au-dessus de cette droite, en dessous, ou la traverse-t-elle en 0 ?',fort:true}],
   tex:[['y=e^{0}\\,(x-0)+e^{0}=x+1','y = e⁰ (x − 0) + e⁰ = x + 1']],
-  pari:{...BET([['au-dessus de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).'],['en dessous de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).'],['elle la traverse en 0','Pari noté. Regarde en zoomant sur le point (0 ; 1).']]),reveal:[{p:{tg0:1,tgp:1},d:900},{p:{zm:1},d:1900}],apres:{html:'La courbe reste au-dessus de sa tangente, sauf au point (0 ; 1).'}}},
+  pari:{...BET([['au-dessus de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).',1],['en dessous de sa tangente','Pari noté. Regarde en zoomant sur le point (0 ; 1).'],['elle la traverse en 0','Pari noté. Regarde en zoomant sur le point (0 ; 1).']]),reveal:[{p:{tg0:1,tgp:1},d:900},{p:{zm:1},d:1900}],apres:{html:'La courbe reste au-dessus de sa tangente, sauf au point (0 ; 1).'}}},
 {cle:'preuve-tangente',beat:7,scene:'miroir',set:{zm:0,tg0:1,tgp:1},sujet:'eˣ ≥ x + 1',
   text:['Pour le prouver, compare la courbe à sa tangente.'],
   deriv:[
@@ -309,7 +309,7 @@ const STEPS=[
 /* ===== 9. les limites ===== */
 ,{cle:'course',beat:9,scene:'course',set:{x:1},sujet:'les croissances comparées',
   text:['eˣ et <i>x</i> tendent tous les deux vers +∞.',{t:'Quand <i>x</i> tend vers +∞, eˣ/<i>x</i>…',fort:true}],
-  pari:{...BET([['tend vers +∞','Pari noté. Regarde la course.'],['tend vers 1 : les deux tendent vers +∞','Pari noté. Regarde la course.'],['tend vers 0','Pari noté. Regarde la course.']]),reveal:[{p:{x:R_COURSE[R_COURSE.length-1]},d:7000}],
+  pari:{...BET([['tend vers +∞','Pari noté. Regarde la course.',1],['tend vers 1 : les deux tendent vers +∞','Pari noté. Regarde la course.'],['tend vers 0','Pari noté. Regarde la course.']]),reveal:[{p:{x:R_COURSE[R_COURSE.length-1]},d:7000}],
     apres:{tex:[['\\lim_{x\\to+\\infty}\\dfrac{e^{x}}{x}=+\\infty','lim eˣ/x = +∞ quand x → +∞'],['\\lim_{x\\to+\\infty}\\dfrac{e^{x}}{x^{n}}=+\\infty\\quad(n\\ \\text{entier non nul})','lim eˣ/xⁿ = +∞ quand x → +∞']],html:'La course le suggère ; [[preuve-ex|la preuve]] tient en trois lignes.'}}},
 {cle:'x-sur-ex',beat:9,scene:'expo',set:{ratio:0,ex:0,fcn:2,fc:0},sujet:'x e^(−x) en +∞',
   text:['Une limite du bac, avec une forme indéterminée.',{t:`Que vaut la limite de ${M('xe^{-x}','x e^(−x)')} quand <i>x</i> tend vers +∞ ?`,fort:true}],
@@ -330,7 +330,7 @@ const STEPS=[
   text:['Un exercice du bac (Sciences expérimentales 2021, session normale, exercice 1, question 1 a) : résoudre dans ℝ l’équation'],
   tex:[['e^{2x}-4e^{x}+3=0','e^(2x) − 4e^x + 3 = 0']],
   pari:{label:'Premier geste ?',reveal:[{p:{f:1},d:1500},{p:{dom:1},d:800}],opts:[
-    {t:'Poser <i>t</i> = e<sup><i>x</i></sup>, avec <i>t</i> > 0',fb:'C’est le bon réflexe : e<sup>2<i>x</i></sup> = (eˣ)², donc l’équation devient un trinôme en <i>t</i>, avec <i>t</i> > 0.'},
+    {t:'Poser <i>t</i> = e<sup><i>x</i></sup>, avec <i>t</i> > 0',fb:'C’est le bon réflexe : e<sup>2<i>x</i></sup> = (eˣ)², donc l’équation devient un trinôme en <i>t</i>, avec <i>t</i> > 0.',vrai:true},
     {t:'Prendre ln des deux membres',fb:'ln 0 n’existe pas, et ln ne découpe pas une somme. Le bon geste : poser <i>t</i> = eˣ.'},
     {t:'Écrire les conditions d’existence',fb:'C’est le réflexe de ln. Ici, eˣ existe pour tout <i>x</i> : il n’y a rien à écrire. Le bon geste : poser <i>t</i> = eˣ.'}]}},
 {cle:'bac-sol',beat:10,scene:'bac',set:{f:0,dom:0,roots:0,back:0},seq:[{p:{f:1},d:1200,w:200},{p:{dom:1},d:600,w:300},{p:{roots:1},d:600,w:300}],sujet:'revenir de t à x',

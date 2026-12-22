@@ -152,6 +152,8 @@
 .pilote .opt.ko, .pilote .opt.ko kbd, .pilote .opt.ko .marque { color: var(--color-text-secondary); }
 .pilote .opt.ko { box-shadow: inset 3px 0 0 var(--color-border-soft); }
 .pilote .opt.off, .pilote .opt.off kbd { color: var(--color-text-secondary); }
+/* un pari, après le choix : l'option vraie porte un ✓ à l'encre, pas au vert — rien n'est noté */
+.pilote .opt.vrai .marque { color: var(--color-text-primary); }
 .pilote .opt[disabled] { cursor: default; }
 .pilote .opt .marque { margin-left: auto; font: 700 1.25rem/1 var(--font-ui); }
 .pilote .fb-lead { font-weight: 700; }

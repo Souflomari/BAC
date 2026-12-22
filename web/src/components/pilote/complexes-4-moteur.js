@@ -45,7 +45,7 @@ const SD=o=>({q:0,qr:0,r1:0,r2:0,r3:0,...o});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 // un pari de prédiction : [texte, retour], aucune option juste : la suite tranche
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 const LAB_SOL='Les solutions ?';
 const pi2=piS([1,2]);
 
@@ -95,7 +95,7 @@ const STEPS=[
   pari:{...BET([
     ['une seule',`C’est vrai dans ℝ. Dans ℂ, un point du cercle peut tourner ${POLY.n} fois et revenir à 1. Regarde.`],
     ['deux',`Tu as pensé à ${NW(`<i>x</i>² = 1`)}, qui en a deux. Ici ${NW(`(−1)${sup('',POLY.n)} = ${fr((-1)**POLY.n,0)}`)} : −1 n’est pas solution. Regarde.`],
-    ['trois',`Avec ${NW(`${Z} = ρ${ex('α')}`)} : ${NW(`ρ${sup('',POLY.n)} = 1`)} et ${NW(`${POLY.n}α ≡ 0 [2π]`)}, donc ρ = 1. Reste à voir quels α, et pourquoi ${POLY.n} : regarde.`],
+    ['trois',`Avec ${NW(`${Z} = ρ${ex('α')}`)} : ${NW(`ρ${sup('',POLY.n)} = 1`)} et ${NW(`${POLY.n}α ≡ 0 [2π]`)}, donc ρ = 1. Reste à voir quels α, et pourquoi ${POLY.n} : regarde.`,1],
     ['une infinité',`Chaque α tel que ${NW(`${POLY.n}α ≡ 0 [2π]`)} convient, mais beaucoup donnent le même point. Regarde.`]]),
     reveal:[{p:{pv:2},d:900},{p:{pv:3},d:900},{p:{ar:1},d:1000},{p:{pv:4},d:900}],
     apres:{html:`${POLY.n===3?'Trois':POLY.n} solutions : 1 et deux points du cercle. Multiplier ${POLY.n} fois par l’un d’eux ramène à 1. Combien pour ${NW(`${Zn} = 1`)}, et à quels angles ?`}}},

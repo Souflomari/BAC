@@ -77,7 +77,7 @@ const EC = (o) => ({ G: null, fill: 99, cd: 0, cls: [], bar: 0, barl: "", v2: 1,
 const BAC24 = { fam: "bac24", leg: 1, src: "Document 5 · SVT 2024, session normale", nb: "NB : M et m", ti: "Document 5 : arbre généalogique", su: "carré : homme · cercle : femme · plein : malade · « ? » : enfant attendu" };
 const BAC22 = { fam: "bac22", leg: 1, src: "Document 4 · SVT 2022, session normale", nb: "NB : B et b", ti: "Document 4 : arbre généalogique", su: "carré : homme · cercle : femme · plein : malade" };
 
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const LB = (s) => s.replace(/ ([?:;!»])/g, " $1");
@@ -99,7 +99,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { cd: 1, lcd: 1 }, d: 800 }],
     apres: { html: "Un parent qui porte l’allèle sans être malade : chez une femme, on l’appelle [[conductrice]]. <b>Trois questions restent ouvertes : comment une femme saine transmet-elle une maladie ? pourquoi un fils, et pas les filles ? comment le prouver sur un arbre ?</b>" },
     ...BET([
-    ["d’un de ses parents, qui le porte sans être malade", "Tu avais vu juste : Alice et Béatrice, saines, portent aussi l’allèle. Trois enfants le portent, il était donc chez un parent."],
+    ["d’un de ses parents, qui le porte sans être malade", "Tu avais vu juste : Alice et Béatrice, saines, portent aussi l’allèle. Trois enfants le portent, il était donc chez un parent.", 1],
     ["d’aucun parent : l’allèle est apparu chez Leopold", "Un allèle apparu chez Leopold seul n’expliquerait pas Alice et Béatrice, saines mais [[conductrice|conductrices]]. Trois enfants le portent : il était chez un parent."],
     ["d’un grand-parent, sans passer par ses parents", "Un allèle ne saute pas un parent : pour venir d’un grand-parent, il est passé par l’un des parents de Leopold, qui le portait sans être malade."]]) } },
 
@@ -173,7 +173,7 @@ const STEPS = [
   text: ["L’alcaptonurie est une maladie héréditaire rare. Ce couple est formé de deux cousins germains : la mère de l’un et le père de l’autre sont frère et sœur.", { t: "Chez les enfants de cousins germains, cette maladie est-elle plus, aussi ou moins fréquente que chez les autres ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { gen: 0, hl: ["I1", "II1", "II3", "III1", "III2"], gt: { I1: "N//n" }, wcap: "un seul allèle, deux chemins" }, d: 900 }],
     apres: { html: "La [[consanguinite|consanguinité]] ne crée pas l’allèle : elle rapproche deux copies d’un même allèle rare, venu d’un grand-parent commun." }, ...BET([
-    ["plus fréquente", "Tu avais vu juste : Garrod l’a observé en 1902. Les deux cousins ont pu recevoir le même allèle rare d’un grand-parent commun."],
+    ["plus fréquente", "Tu avais vu juste : Garrod l’a observé en 1902. Les deux cousins ont pu recevoir le même allèle rare d’un grand-parent commun.", 1],
     ["aussi fréquente", "Tu as supposé que les allèles se tirent au hasard dans la population. Garrod a observé en 1902 que la maladie est plus fréquente chez les enfants de cousins germains."],
     ["moins fréquente", "Garrod a observé le contraire en 1902 : la maladie est plus fréquente chez les enfants de cousins germains."]]) } },
 
@@ -265,7 +265,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { cnt: 1 }, d: 400 }, { p: { tri: 1, num: 1, hl: 21 }, d: 6500 }, { p: { nom: "trisomie 21" }, d: 400 }],
     apres: { html: "Un troisième chromosome 21 : c’est la [[trisomie]] 21. Elle ne vient pas d’un allèle mais d’un chromosome en trop : une anomalie du nombre." }, ...BET([
     [`${N_HOMME}, comme tout le monde : la maladie vient d’un gène`, `Tu as supposé un nombre normal. Gautier compte ${K_21.total} chromosomes : un petit chromosome en trop, qu’on identifiera comme un troisième 21. La maladie ne vient pas d’un gène.`],
-    [`${K_21.total} : un chromosome en trop`, `Tu avais vu juste : ${K_21.total} chromosomes, un petit chromosome en trop, qu’on identifiera comme un troisième 21. C’est une anomalie du nombre, pas un allèle.`],
+    [`${K_21.total} : un chromosome en trop`, `Tu avais vu juste : ${K_21.total} chromosomes, un petit chromosome en trop, qu’on identifiera comme un troisième 21. C’est une anomalie du nombre, pas un allèle.`, 1],
     [`${N_HOMME - 1} : un chromosome manque`, `Un chromosome qui manque donnerait ${N_HOMME - 1}. Gautier en compte ${K_21.total} : un petit chromosome en trop, qu’on identifiera comme un troisième 21.`]]) } },
 { cle: "caryotype-lire", beat: 8, scene: "caryotype", sujet: "la formule chromosomique",
   set: KA({ tri: 1, sx: "XXY", t21: 0, num: 1, tit: "Le caryotype d’une personne" }),
@@ -279,7 +279,7 @@ const STEPS = [
   text: ["À l’anaphase I, les deux chromosomes 21 partent au même pôle. Une seule paire est dessinée.", { t: "Sur quatre gamètes, combien sont anormaux ?", fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { u: 6 }, d: 6000 }, { p: { cnt2: 1 }, d: 500 }],
     apres: { html: `Deux gamètes à ${etiqN(2)} et deux à ${etiqN(0)} : une [[non-disjonction]] à la division I donne quatre gamètes anormaux.` }, ...BET([
-    ["les quatre", `Tu avais vu juste : deux gamètes ont un 21 de trop, deux autres n’en ont aucun. Une erreur à la division I touche les quatre gamètes.`],
+    ["les quatre", `Tu avais vu juste : deux gamètes ont un 21 de trop, deux autres n’en ont aucun. Une erreur à la division I touche les quatre gamètes.`, 1],
     ["deux", "Il n’y en a pas deux seulement. La cellule qui a reçu les deux 21 donne deux gamètes n + 1 ; l’autre, vide, donne deux gamètes n − 1 : les quatre sont anormaux."],
     ["un seul", "Une erreur ne touche pas un seul gamète. À la division I, ce sont deux cellules entières qui sont anormales, donc les quatre gamètes."]]) } },
 { cle: "origine-t21", beat: 8, scene: "caryotype", sujet: "l’origine d’un chromosome en trop",

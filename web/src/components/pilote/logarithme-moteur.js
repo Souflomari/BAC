@@ -681,7 +681,7 @@ const L2=Math.log10(2),L3=Math.log10(3);
 const BEATS=[{name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'La table',court:'Table'},{name:'Les trous',court:'Trous'},
   {name:'La règle',court:'Règle'},{name:'L’aire',court:'Aire'},{name:'La dérivée',court:'Dérivée'},{name:'La courbe de ln',court:'Courbe'},
   {name:'Les règles de ln',court:'Règles'},{name:'Au bac'},{name:'Bilan'}];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const NW=s=>`<span class="nw">${s}</span>`;
@@ -735,7 +735,7 @@ const STEPS=[
 /* ===== 3. les trous ===== */
 {cle:'trou',beat:3,scene:'table',set:{demo:0,gap:0,jump:0},
   text:['Un astronome a besoin de 16 × 3.','Problème : où est 3 dans la table ?'],
-  pari:{reveal:[{p:{gap:1},d:1100}],...BET([['Entre 2 et 4','Justement : entre 2 et 4, il n’y a aucune case. Ni 3, ni 5, ni 6, ni 7. La table est trouée.'],['À un pas et demi, environ','Bien vu : il faudrait des demi-pas, des dixièmes de pas… La table, elle, saute de 2 à 4.'],['Nulle part','Exact. Et c’est le cas de presque tous les nombres. Napier va boucher ces trous.']])}},
+  pari:{sansMarque: "les trois retours acceptent leur option : la question ouvre la recherche, elle ne demande pas laquelle est vraie", reveal:[{p:{gap:1},d:1100}],...BET([['Entre 2 et 4','Justement : entre 2 et 4, il n’y a aucune case. Ni 3, ni 5, ni 6, ni 7. La table est trouée.'],['À un pas et demi, environ','Bien vu : il faudrait des demi-pas, des dixièmes de pas… La table, elle, saute de 2 à 4.'],['Nulle part','Exact. Et c’est le cas de presque tous les nombres. Napier va boucher ces trous.']])}},
 {cle:'pas',beat:3,scene:'fine',set:{pts:0,m70:0,m140:0,m110:0,m196:0,m306:0,sumA:0,sumB:0},seq:[{p:{pts:1},d:4000,w:300},{p:{m110:1},d:900,w:400},{p:{m196:1},d:900,w:700}],
   text:['L’idée de Napier : des pas minuscules. Au lieu de doubler, on multiplie par 1,01 à chaque pas : on grandit de 1 %.',
     {t:'Chaque point est un pas de plus : la table a maintenant des centaines de cases. (Napier prenait 0,9999999 : une précision folle.)',a:0},
@@ -743,7 +743,7 @@ const STEPS=[
 {cle:'p21',beat:3,scene:'fine',
   text:['Alors, 3 × 7 = 21 se trouve à combien de pas ?'],
   pari:{reveal:[{p:{sumA:1},d:700},{p:{sumB:1},d:1500},{p:{m306:1},d:900}],opts:[
-    {t:'110 + 196 = 306 pas',fb:'C’est ça. Regarde les deux longueurs mises bout à bout : 110 pas, puis 196, arrivent au pas 306. Et au pas 306, on lit 21,01.'},
+    {t:'110 + 196 = 306 pas',fb:'C’est ça. Regarde les deux longueurs mises bout à bout : 110 pas, puis 196, arrivent au pas 306. Et au pas 306, on lit 21,01.',vrai:true},
     {t:'110 × 196 = 21 560 pas',fb:'Ce sont les valeurs qu’on multiplie. Les pas, eux, se mettent bout à bout : 110 + 196 = 306. Au pas 306, on lit 21,01.'},
     {t:'21 pas',fb:'21 est la valeur, lue sur l’axe vertical. Les pas vivent sur l’axe horizontal : 110 + 196 = 306, et au pas 306 on lit 21,01.'}]}},
 {cle:'p21-pourquoi',beat:3,scene:'fine',
@@ -788,7 +788,7 @@ const STEPS=[
     {t:'Voici l’aire de 1 à 2. Garde-la en tête.',a:2}]},
 {cle:'a24',beat:5,scene:'hyper',seq:[{p:{A2:1},d:1100}],
   text:['Voici l’aire de 2 à 4 : deux fois plus large, mais deux fois plus basse.','Laquelle est la plus grande ?'],
-  pari:BET([['Celle de 2 à 4','Pari noté. Vérifions, sans calculer une seule aire.'],['Elles sont égales','Pari noté. Vérifions, sans calculer une seule aire.'],['Celle de 1 à 2','Pari noté. Vérifions, sans calculer une seule aire.']])},
+  pari:{ tranche: "egales", ...BET([['Celle de 2 à 4','Pari noté. Vérifions, sans calculer une seule aire.'],['Elles sont égales','Pari noté. Vérifions, sans calculer une seule aire.',1],['Celle de 1 à 2','Pari noté. Vérifions, sans calculer une seule aire.']]) }},
 {cle:'etire',beat:5,scene:'hyper',set:{A2:0,tgt:1,A1:.35,m:1,pt:1,sx:1,sy:1},seq:[{p:{sx:2},d:2800,w:600}],
   text:['Prends une copie de la tranche de 1 à 2, et étire-la deux fois en largeur.',{t:'Elle couvre maintenant 2 à 4… mais elle déborde : elle est deux fois trop haute. Son aire a doublé.',a:0},
     {t:'Suis le point du bord : parti de <i>x</i> = 1,5, il arrive en <i>x</i> = 3, toujours à la hauteur 0,67. La courbe, en 3, n’est qu’à 0,33.',a:0}]},
@@ -811,7 +811,7 @@ const STEPS=[
   text:['Anvers, 1647. Grégoire de Saint-Vincent publie cette propriété ; deux ans plus tard, son élève Sarasa comprend que cette aire <b>est</b> un logarithme.',
     'Teste-le avec tes pas : 2 est au pas 70, et l’aire de 1 à 2 vaut 0,69. Et 3, au pas 110 : son aire ?'],
   pari:{reveal:[{p:{tab3:1},d:500},{p:{tabAll:1},d:1800}],opts:[
-    {t:'Environ 1,10',fb:'C’est ça : 1,10, à peu près 110 ÷ 100. Regarde le tableau : pour chaque nombre, l’aire vaut à peu près ses pas divisés par 100. Les pas et l’aire, c’est la même chose.'},
+    {t:'Environ 1,10',fb:'C’est ça : 1,10, à peu près 110 ÷ 100. Regarde le tableau : pour chaque nombre, l’aire vaut à peu près ses pas divisés par 100. Les pas et l’aire, c’est la même chose.',vrai:true},
     {t:'Environ 3',fb:'3, c’est le nombre lui-même. Son aire vaut 1,10, à peu près 110 ÷ 100. Regarde le tableau : pour chaque nombre, l’aire vaut ses pas divisés par 100.'},
     {t:'Environ 1,39',fb:'1,39 ≈ 0,69 + 0,69, c’est l’aire de 1 à 4. Celle de 3 vaut 1,10, à peu près 110 ÷ 100. Regarde le tableau : l’aire vaut les pas divisés par 100.'}]}},
 {cle:'v-aire',beat:5,scene:'hyper',set:{tab:0,tab3:0,tabAll:0,va:0},
@@ -867,7 +867,7 @@ const STEPS=[
 {cle:'e',beat:7,scene:'courbe',set:{lnR:0,lnL:0,ev:1,xe:1,eNom:0,half:0,q5:0,dot5:0,cp:0,cLab:0,near:0,dom:0,sg:0,ab:0,zone:0},ctl:'e',
   need:()=>!!(S.eFound||S.eMontre),needLabel:'Trouve d’abord ce nombre',
   text:['Il existe un nombre où l’aire sous 1/<i>x</i>, depuis 1, vaut exactement 1. Où est-il, à ton avis ?'],
-  pari:BET([['Vers 2','Pari noté. Cherche-le avec le curseur.'],['Entre 2 et 3','Pari noté. Cherche-le avec le curseur.'],['Vers 10','Pari noté. Cherche-le avec le curseur.']])},
+  pari:{ tranche: "e-nom", ...BET([['Vers 2','Pari noté. Cherche-le avec le curseur.'],['Entre 2 et 3','Pari noté. Cherche-le avec le curseur.',1],['Vers 10','Pari noté. Cherche-le avec le curseur.']]) }},
 {cle:'e-nom',beat:7,scene:'courbe',set:{xe:E_},seq:[{p:{lnR:1},d:2000,w:200},{p:{eNom:1},d:800,w:300}],
   text:()=>['Ce nombre s’appelle [[nombre-e|e]] : e ≈ 2,718.',
     {t:'Sur la courbe rouge de ln : ln e = 1.',a:0,fort:true},
@@ -877,7 +877,7 @@ const STEPS=[
   text:['Et à gauche de 1 ? Prends <i>x</i> = 0,5.','ln 0,5 est-il positif, négatif ou nul ?'],
   pari:{reveal:[{p:{q5:0,lnL:1},d:1600},{p:{dot5:1},d:600}],opts:[
     {t:'Positif',fb:'ln monte toujours (sa pente 1/<i>x</i> est positive) et vaut 0 en 1. Avant 1, sa courbe est donc sous l’axe : ln 0,5 est négatif.'},
-    {t:'Négatif',fb:'Oui : ln monte toujours (sa pente 1/<i>x</i> est positive) et vaut 0 en 1. Avant 1, sa courbe est donc sous l’axe.'},
+    {t:'Négatif',fb:'Oui : ln monte toujours (sa pente 1/<i>x</i> est positive) et vaut 0 en 1. Avant 1, sa courbe est donc sous l’axe.',vrai:true},
     {t:'Nul',fb:'Seul ln 1 vaut 0. ln monte toujours : avant 1, sa courbe est sous l’axe, donc ln 0,5 est négatif.'}]}},
 {cle:'demi',beat:7,scene:'courbe',set:{cp:1,csx:1,csy:1,cLab:0},seq:[{p:{csx:2},d:2200,w:700},{p:{csy:.5},d:2200,w:300},{p:{cLab:1},d:600}],
   text:['Combien vaut ln 0,5 ? Prends l’aire grise, de 0,5 à 1.',
@@ -922,7 +922,7 @@ const STEPS=[
 {cle:'r-puissance',beat:8,scene:'bandes',set:{tit:'La puissance, sur les aires',sous:'8 = 2 × 2 × 2',r1:0,r2:0,br6:0,quot:0,r4:1,b3:0},
   text:['Quatrième règle : la puissance. Un pari d’abord.',{t:'À quoi est égal ln 8 ?',fort:true}],
   pari:{reveal:[{p:{b3:1},d:1400}],opts:[
-    {t:'3 ln 2',fb:'C’est ça : 8 = 2 × 2 × 2, et ln change chaque × en + : ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes égales.'},
+    {t:'3 ln 2',fb:'C’est ça : 8 = 2 × 2 × 2, et ln change chaque × en + : ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes égales.',vrai:true},
     {t:'(ln 2)<sup>3</sup>',fb:'(ln 2)<sup>3</sup> ≈ 0,33. Or 8 = 2 × 2 × 2, et ln change chaque × en + : ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes.'},
     {t:'2 ln 3',fb:'2 ln 3 = ln 3 + ln 3 = ln 9 : l’exposant et le nombre sont échangés. Ici 8 = 2 × 2 × 2, donc ln 8 = ln 2 + ln 2 + ln 2 = 3 ln 2 ≈ 2,08. Regarde les trois bandes.'}]}},
 {cle:'r-puissance2',beat:8,scene:'bandes',set:{r4:0,b3:1},
@@ -964,7 +964,7 @@ const STEPS=[
   text:['Un exercice type du bac : résoudre dans ℝ l’équation'],
   tex:[['\\ln(x-1) + \\ln(x+1) = \\ln 3','ln(x − 1) + ln(x + 1) = ln 3']],
   pari:{label:'Premier geste ?',reveal:[{p:{dom:1},d:800}],opts:[
-    {t:'Écrire les conditions d’existence',fb:'C’est le bon réflexe : la première ligne attendue dit où l’équation a un sens. Sans elle, on garde une fausse solution.'},
+    {t:'Écrire les conditions d’existence',fb:'C’est le bon réflexe : la première ligne attendue dit où l’équation a un sens. Sans elle, on garde une fausse solution.',vrai:true},
     {t:'Regrouper les deux ln en un seul',fb:'Ce sera le deuxième geste. Regrouper d’abord fait oublier les conditions, et l’on garde une fausse solution.'},
     {t:'Enlever les ln des deux côtés',fb:'Ce sera le troisième geste, avec ln <i>a</i> = ln <i>b</i> ⇔ <i>a</i> = <i>b</i>. D’abord : les conditions d’existence.'}]}},
 {cle:'bac-sol',beat:9,scene:'bac',

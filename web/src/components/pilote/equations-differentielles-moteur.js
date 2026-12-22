@@ -84,7 +84,7 @@ export function monterPilote(root) {
       { name: "Au bac", court: "Au bac" },
       { name: "Bilan", court: "Bilan" },
     ];
-    const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+    const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
     const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
     const PARI_NOTE = "Pari noté. Regarde l’expérience.";
     const Z = (f, o = {}) => ({ f, cb: 0, gry: 1, field: 0, y0: 0, cur: 0, pt: 0, asy: 0, note: 0, ...o });
@@ -130,7 +130,7 @@ export function monterPilote(root) {
         text: ["Le café continue de refroidir dans la pièce.", { t: "Au fil du temps, la température du café…", fort: true }],
         pari: {
           ...BET([
-            [`ralentit de plus en plus, vers ${ent(T.CAFE.ta)} °C sans l’atteindre`, PARI_NOTE],
+            [`ralentit de plus en plus, vers ${ent(T.CAFE.ta)} °C sans l’atteindre`, PARI_NOTE, 1],
             [`baisse à rythme constant jusqu’à ${ent(T.CAFE.ta)} °C, puis s’arrête`, PARI_NOTE],
             ["continue de refroidir sans arrêt jusqu’à 0 °C", PARI_NOTE],
           ]),
@@ -149,7 +149,7 @@ export function monterPilote(root) {
         pari: {
           label: "Réponds",
           ...BET([
-            ["proportionnelle à l’écart T − T<sub>a</sub>", "Oui : plus l’écart avec la pièce est grand, plus ça refroidit vite ; à <i>T</i> = <i>T</i><sub>a</sub>, le refroidissement s’arrête."],
+            ["proportionnelle à l’écart T − T<sub>a</sub>", "Oui : plus l’écart avec la pièce est grand, plus ça refroidit vite ; à <i>T</i> = <i>T</i><sub>a</sub>, le refroidissement s’arrête.", 1],
             ["proportionnelle à la température T seule", "Si elle ne dépendait que de <i>T</i>, le café refroidirait jusqu’à 0 °C quelle que soit la pièce."],
             ["constante, indépendante de T", "Un rythme constant ferait chuter la température en ligne droite, ce que nos relevés ont démenti."],
           ]),
@@ -223,7 +223,7 @@ export function monterPilote(root) {
         pari: {
           label: "Réponds",
           ...BET([
-            [`k = ${ent(T.AYB.palier)}`, `Oui : 0 = ${ent(T.AYB.a)}<i>k</i> + ${ent(T.AYB.b)} donne <i>k</i> = ${ent(T.AYB.palier)}. C’est la ligne où les pentes du champ sont horizontales.`],
+            [`k = ${ent(T.AYB.palier)}`, `Oui : 0 = ${ent(T.AYB.a)}<i>k</i> + ${ent(T.AYB.b)} donne <i>k</i> = ${ent(T.AYB.palier)}. C’est la ligne où les pentes du champ sont horizontales.`, 1],
             [`k = ${ent(T.AYB.b)}`, `Avec <i>k</i> = ${ent(T.AYB.b)}, ${ent(T.AYB.a)} × ${ent(T.AYB.b)} + ${ent(T.AYB.b)} = ${ent(T.AYB.a * T.AYB.b + T.AYB.b)} ≠ 0. Le palier vaut −<i>b</i>/<i>a</i> = ${ent(T.AYB.palier)}, pas <i>b</i>.`],
             [`k = ${ent(T.AYB.palierFauxSgn)}`, `Attention au signe moins : −<i>b</i>/<i>a</i> = −${ent(T.AYB.b)}/(${ent(T.AYB.a)}) = +${ent(T.AYB.palier)}.`],
           ]),
@@ -302,7 +302,7 @@ export function monterPilote(root) {
         text: [`On passe à la dérivée seconde : <i>y</i>″ = −${T.OSC.om ** 2}<i>y</i>. Quand <i>y</i> &gt; 0, <i>y</i>″ &lt; 0 ; quand <i>y</i> &lt; 0, <i>y</i>″ &gt; 0.`, { t: `En partant de (0 ; ${T.OSC.A}) avec une tangente horizontale, la courbe…`, fort: true }],
         pari: {
           ...BET([
-            ["oscille de part et d’autre de 0", "Oui : rappelée sans cesse vers l’axe, elle le traverse par élan puis repart dans l’autre sens."],
+            ["oscille de part et d’autre de 0", "Oui : rappelée sans cesse vers l’axe, elle le traverse par élan puis repart dans l’autre sens.", 1],
             ["tend vers 0 sans jamais le franchir", "Elle arrive sur l’axe avec une vitesse non nulle : rien ne la freine, elle traverse l’axe."],
             ["grandit vers +∞ sans s’arrêter", `C’est <i>y</i>″ = +${T.OSC.om ** 2}<i>y</i> qui s’échappe vers +∞ ; ici le signe moins la rabat vers l’axe.`],
           ]),
@@ -368,7 +368,7 @@ export function monterPilote(root) {
         pari: {
           label: "Réponds",
           ...BET([
-            ["aucune solution dans cette famille", `Exact : <i>y</i>(0) = ${T.DNUL.y0} fixe <i>C</i> = ${T.DNUL.y0}, ce qui impose <i>y</i>′(0) = ${ent(T.DNUL.r0 * T.DNUL.y0)} ≠ ${ent(T.DNUL.yp0)}. On vérifie que <i>x</i>e<sup>${ent(T.DNUL.r0)}<i>x</i></sup> est une seconde solution, d’où (<i>Ax</i> + <i>B</i>)e<sup>${ent(T.DNUL.r0)}<i>x</i></sup>.`],
+            ["aucune solution dans cette famille", `Exact : <i>y</i>(0) = ${T.DNUL.y0} fixe <i>C</i> = ${T.DNUL.y0}, ce qui impose <i>y</i>′(0) = ${ent(T.DNUL.r0 * T.DNUL.y0)} ≠ ${ent(T.DNUL.yp0)}. On vérifie que <i>x</i>e<sup>${ent(T.DNUL.r0)}<i>x</i></sup> est une seconde solution, d’où (<i>Ax</i> + <i>B</i>)e<sup>${ent(T.DNUL.r0)}<i>x</i></sup>.`, 1],
             [`une unique solution (pour C = ${T.DNUL.y0})`, `Avec <i>C</i> = ${T.DNUL.y0}, <i>y</i>(<i>x</i>) = e<sup>${ent(T.DNUL.r0)}<i>x</i></sup> vérifie <i>y</i>(0) = ${T.DNUL.y0}, mais <i>y</i>′(0) = ${ent(T.DNUL.r0 * T.DNUL.y0)} ≠ ${ent(T.DNUL.yp0)} : une constante ne suffit pas.`],
             [`une infinité de solutions (en écrivant Ae<sup>${ent(T.DNUL.r0)}x</sup> + Be<sup>${ent(T.DNUL.r0)}x</sup>)`, `<i>Ae</i><sup>${ent(T.DNUL.r0)}<i>x</i></sup> + <i>Be</i><sup>${ent(T.DNUL.r0)}<i>x</i></sup> = (<i>A</i> + <i>B</i>)e<sup>${ent(T.DNUL.r0)}<i>x</i></sup> ne fait toujours qu’une constante. C’est le facteur <i>x</i> qui en apporte une deuxième.`],
           ]),

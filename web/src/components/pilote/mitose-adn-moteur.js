@@ -56,7 +56,7 @@ const BEATS = [
   { name: "La vie d’une cellule", court: "Cycle" }, { name: "La molécule d’ADN", court: "ADN" }, { name: "La copie", court: "Copie" },
   { name: "Retour à l’énigme", court: "Retour" }, { name: "Au bac", court: "Bac" }, { name: "Bilan", court: "Bilan" },
 ];
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const q = (n) => `${n}<i>q</i>`;
@@ -85,7 +85,7 @@ const STEPS = [
     apres: { html: "<b>Trois questions restent ouvertes : partager en deux sans perdre la moitié, comment ? Est-ce bien les chromosomes qui portent l’information, et de quoi est-elle faite ? Comment la copie peut-elle être exacte ?</b>" },
     ...BET([
       [`${N2 / 2} : chacune reçoit la moitié`, `Tu as partagé les chromosomes en deux moitiés. Chaque cellule fille en reçoit ${N2}, autant que la mère : ${N2} et ${N2}.`],
-      [`${N2} : chacune autant que la mère`, `Oui : ${N2} et ${N2}. Chaque fille a autant de chromosomes que la mère. Comment cela se passe-t-il ? La suite le montre.`],
+      [`${N2} : chacune autant que la mère`, `Oui : ${N2} et ${N2}. Chaque fille a autant de chromosomes que la mère. Comment cela se passe-t-il ? La suite le montre.`, 1],
       ["cela dépend du hasard du partage", `Pas de hasard dans ce résultat : chaque fille reçoit exactement ${N2} chromosomes, comme la mère.`]]) } },
 
 /* ===== 2. la division ===== */
@@ -102,7 +102,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { u: 4, nm: 1 }, d: 2200 }],
     apres: { html: "Les chromosomes s’alignent sur la [[plaque-equatoriale|plaque équatoriale]], tirés par les fibres du [[fuseau]] : c’est la métaphase." },
     ...BET([
-      ["un par un, sur une même ligne", "Oui : alignés un par un, centromère sur la plaque."],
+      ["un par un, sur une même ligne", "Oui : alignés un par un, centromère sur la plaque.", 1],
       ["par paires, les deux de même taille côte à côte", "Tu as apparié les deux chromosomes de même taille : en mitose, ils restent séparés, chacun sur la ligne."],
       ["en désordre", "Pas de désordre : à ce moment, ils sont alignés un par un sur la plaque."]]) } },
 { cle: "anaphase", beat: 2, scene: "mitose", set: MI({ u: 4, nm: 0 }), sujet: "ce que sépare l’anaphase",
@@ -133,7 +133,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { rv: 4 }, d: 1400 }],
     apres: { html: "Ce qui commande la forme est dans le pied. Mais le pied contient le noyau <b>et</b> du cytoplasme." },
     ...BET([
-      ["celle de l’espèce du pied", "Oui : le chapeau qui repousse prend la forme de l’espèce du pied, quelle que soit l’origine de la tige."],
+      ["celle de l’espèce du pied", "Oui : le chapeau qui repousse prend la forme de l’espèce du pied, quelle que soit l’origine de la tige.", 1],
       ["celle de l’espèce de la tige greffée", "Tu as cru que la partie qui montre la forme la porte : la tige greffée vient de l’autre espèce, mais le chapeau qui repousse prend la forme de l’espèce du pied."],
       ["un mélange des deux", "À terme, pas de mélange : le chapeau qui repousse prend la forme de l’espèce du pied."]]) } },
 { cle: "noyau-conclusion", beat: 3, scene: "table", set: TB("acet", 5, 5), sujet: "isoler le noyau",
@@ -160,7 +160,7 @@ const STEPS = [
     apres: { html: "Quelque chose des S mortes a transformé des R en S : un [[principe-transformant|principe transformant]]." },
     ...BET([
       ["elle vit : aucune des deux ne tue seule", "Tu as cru que ce qui est mort ne transmet rien. Pourtant la souris meurt : quelque chose des S tuées a agi sur les R."],
-      ["elle meurt, et son sang contient des S vivantes", "Oui : elle meurt, et on retrouve des S vivantes dans son sang."],
+      ["elle meurt, et son sang contient des S vivantes", "Oui : elle meurt, et on retrouve des S vivantes dans son sang.", 1],
       ["elle meurt, mais son sang ne contient que des R", "Elle meurt bien, mais on retrouve des S vivantes dans son sang : les R ont été transformées en S."]]) } },
 { cle: "avery-protocole", beat: 4, scene: "table", set: TB("avery", 1, 1), sujet: "proposer un protocole",
   text: ["Un extrait de bactéries S tuées transforme des R vivantes en S. Il contient notamment des protéines et de l’ADN.", "Le problème : laquelle de ces molécules transforme les R ?", { t: "Quelle expérience permet de le savoir ?", fort: true }],
@@ -175,7 +175,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { rv: 3 }, d: 1600 }],
     ...BET([
       ["les protéines", "Tu as suivi l’idée de l’époque : les protéines, plus variées, semblaient mieux placées. Mais sans protéines, les R sont encore transformées."],
-      ["l’ADN", "Oui : sans ADN, plus de transformation ; sans protéines, elle reste."],
+      ["l’ADN", "Oui : sans ADN, plus de transformation ; sans protéines, elle reste.", 1],
       ["les deux : il faut les deux", "Sans protéines seulement, la transformation reste : il n’en faut donc pas les deux."]]) } },
 { cle: "hershey-chase", beat: 4, scene: "table", tag: "1952 · Hershey et Chase", set: TB("hc", 2, 0), sujet: "l’expérience de Hershey et Chase",
   text: ["Un [[bacteriophage|virus de bactérie]] se fixe sur une bactérie ; peu après, la bactérie fabrique de nouveaux virus.",
@@ -183,7 +183,7 @@ const STEPS = [
     { t: `Où est le ${P32} ?`, fort: true }],
   pari: { label: "Ton pari", reveal: [{ p: { rv: 2 }, d: 1200 }],
     ...BET([
-      ["surtout dans le culot, avec les bactéries", `Oui : environ ${HC_P32_CULOT} % du ${P32} est dans le culot, avec les bactéries (valeur illustrative).`],
+      ["surtout dans le culot, avec les bactéries", `Oui : environ ${HC_P32_CULOT} % du ${P32} est dans le culot, avec les bactéries (valeur illustrative).`, 1],
       ["surtout dans le surnageant, avec les enveloppes", `Pas tout à fait : le ${P32} est surtout dans le culot, avec les bactéries ; c’est le ${S35} qui reste dans le surnageant.`],
       ["à moitié dans chacun", `Pas à égalité : le ${P32} est surtout dans le culot, avec les bactéries.`]]) } },
 { cle: "adn-support", beat: 4, scene: "table", set: TB("hc", 2, 2), sujet: "la molécule de l’hérédité",
@@ -229,7 +229,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { u: 1, lab: 2 }, d: 2400 }],
     ...BET([
       ["à aucun moment", `Tu as pris l’interphase pour un repos : la mesure double en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}. La cellule y copie son ADN.`],
-      ["pendant l’interphase", `Oui, pendant l’interphase : de ${q(ADN_G1)} à ${q(ADN_S)}, avant toute division. Regarde le chromosome : il se copie par morceaux, puis il a deux chromatides.`],
+      ["pendant l’interphase", `Oui, pendant l’interphase : de ${q(ADN_G1)} à ${q(ADN_S)}, avant toute division. Regarde le chromosome : il se copie par morceaux, puis il a deux chromatides.`, 1],
       ["pendant la division", `Tu as attribué la copie à la division : la mesure double avant elle, en pleine interphase, de ${q(ADN_G1)} à ${q(ADN_S)}.`]]),
     apres: { html: "Cette montée est la [[phase-s|phase S]] de l’[[interphase]] : l’ADN est copié. Avant elle, la phase G₁ ; après, la phase G₂. Les bulles sur le chromosome sont des [[oeil-de-replication|yeux de réplication]]." } } },
 { cle: "g2-compte", beat: 6, scene: "cycle", set: CY({ u: 1, chr: 0, vis: 0, lab: 2 }), seq: [{ p: { u: 2 }, d: 1400, w: 300 }], sujet: "les chromosomes en G₂",
@@ -246,7 +246,7 @@ const STEPS = [
     apres: { html: "<b>La mitose est sur le palier haut : elle ne copie pas, elle partage. La phase S copie, la mitose partage.</b>" },
     ...BET([
       ["sur la montée", "Tu as fait doubler l’ADN par la mitose : la montée est la phase S, en interphase."],
-      ["à la fin du palier haut, jusqu’à la chute", "Oui : la mitose est sur le palier haut, jusqu’à la chute. L’ADN y est déjà doublé : elle ne copie pas, elle partage."],
+      ["à la fin du palier haut, jusqu’à la chute", "Oui : la mitose est sur le palier haut, jusqu’à la chute. L’ADN y est déjà doublé : elle ne copie pas, elle partage.", 1],
       ["sur le palier bas, après la chute", "Après la chute, les deux cellules sont déjà formées : c’est la phase G₁ de chaque fille, pas la mitose."]]) } },
 { cle: "condensation", beat: 6, scene: "cycle", set: CY({ u: 2, chr: 1, vis: 1, lab: 3, hl: 1 }), seq: [{ p: { u: 3 }, d: 1800, w: 300 }], sujet: "ce que change la condensation",
   text: ["En mitose, le chromosome se condense : il se replie jusqu’à former un X.", { t: "Qu’est-ce que la condensation change dans le chromosome ?", fort: true }],
@@ -298,7 +298,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { g: 1 }, d: 1400 }],
     ...BET([
       ["deux bandes, une lourde et une légère", "Tu as gardé la molécule mère entière : c’est le modèle conservatif. Meselson et Stahl trouvent une seule bande, intermédiaire : il est écarté."],
-      ["une seule bande, intermédiaire", "Oui : une seule bande, entre le lourd et le léger. Le modèle conservatif est écarté ; le semi-conservatif et le dispersif restent possibles."],
+      ["une seule bande, intermédiaire", "Oui : une seule bande, entre le lourd et le léger. Le modèle conservatif est écarté ; le semi-conservatif et le dispersif restent possibles.", 1],
       ["une seule bande, légère", "Une bande légère supposerait que tout l’ADN est neuf. Or les brins lourds ne disparaissent pas : il en reste dans chaque molécule."]]) } },
 { cle: "meselson-2", beat: 8, scene: "densite", set: { g: 1 }, sujet: "la deuxième génération tranche",
   text: [`Après une copie sur ${N14}, une seule bande, intermédiaire.`, `Les bactéries se divisent une seconde fois, toujours sur ${N14}.`, { t: "Si la copie est semi-conservative, où sera l’ADN ?", fort: true }],
@@ -375,7 +375,7 @@ const STEPS = [
     { t: "Quel est ton premier geste ?", fort: true }],
   pari: { label: "Premier geste ?", reveal: [{ p: { e1: 1 }, d: 1800 }],
     ...BET([
-      ["Décrire chaque cellule : plaque ou pôles, chromatides, nombre", "C’est le bon réflexe : trois observations décident de la phase, la place des chromosomes, les chromatides et leur nombre."],
+      ["Décrire chaque cellule : plaque ou pôles, chromatides, nombre", "C’est le bon réflexe : trois observations décident de la phase, la place des chromosomes, les chromatides et leur nombre.", 1],
       ["Réciter les quatre phases dans l’ordre", "Réciter le cours ne répond pas à la question : il faut exploiter le document. Compte d’abord ce que montre chaque cellule."],
       ["Lire d’abord la courbe, puis les cellules", "Deux phases différentes peuvent avoir la même quantité d’ADN : la courbe seule ne nomme pas une cellule. Commence par les cellules."]]) } },
 { cle: "bac-lignes", beat: 10, scene: "bac", set: { doc: 1, e1: 1, e2: 0, ex2: 0 }, ctl: "lignes", sujet: "nommer une phase et situer une cellule",

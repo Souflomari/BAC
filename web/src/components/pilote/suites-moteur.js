@@ -49,7 +49,7 @@ scenesC(ctx,O,PIEGES);
 const BEATS=[
   {name:'Ce qu’il faut savoir',court:'Savoir'},{name:'L’énigme',court:'Énigme'},{name:'La machine et son escalier',court:'Machine'},{name:'La récurrence',court:'Preuve'},{name:'Le sens de variation',court:'Variation'},{name:'Converger',court:'Converger'},{name:'La limite',court:'Limite'},{name:'Les suites de référence',court:'Référence'},{name:'Retour à l’énigme',court:'Retour'},{name:'Au bac',court:'Bac'},{name:'Bilan',court:'Bilan'}
 ];
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 const NW=s=>`<span class="nw">${s}</span>`;
@@ -88,7 +88,7 @@ const STEPS=[
     apres:{tex:[['u_{n+1}=\\dfrac{1}{2}\\,u_n+1,\\quad u_0=0','u(n+1) = ½u(n) + 1, u(0) = 0']],html:`Chaque matin, la quantité est la moitié de celle de la veille, plus 1 : ${U(3)} = ${fr(D[3],2)}. Ni arithmétique, ni géométrique : chaque terme se calcule à partir du précédent.`}}},
 {cle:'plateau',beat:1,scene:'doses',set:{n:3,saw:1,pts:1,fin:1,tab:0},sujet:'prévoir la suite d’une suite',
   text:['Chaque matin en ajoute un.',{t:'Pendant des mois, la quantité…',fort:true}],
-  pari:{...BET([['grandit sans limite',PARI_NOTE],['s’approche d’un plafond',PARI_NOTE],['grandit, puis finit par redescendre',PARI_NOTE]])}},
+  pari:{tranche: "questions", ...BET([['grandit sans limite',PARI_NOTE],['s’approche d’un plafond',PARI_NOTE,1],['grandit, puis finit par redescendre',PARI_NOTE]])}},
 {cle:'jours',beat:1,scene:'doses',set:{n:3,saw:1,pts:1,fin:1,tab:0},ctl:'n',need:()=>!!(S.nOk||S.nMontre),needLabel:'Fais glisser le nombre de jours d’abord',
   text:['Fais glisser le nombre de jours.','Regarde le sommet de chaque dent, puis le creux.']},
 {cle:'questions',beat:1,scene:'doses',set:{n:30,saw:1,pts:1,fin:1,plaf:1,bas:1,tab:0},
@@ -110,20 +110,20 @@ const STEPS=[
   text:['Même geste, trois fois de plus : on monte à la courbe, on va à la droite, on descend sur l’axe.',{t:`Les termes apparaissent : ${U(2)} = ${fr(D[2],1)}, ${U(3)} = ${fr(D[3],2)}, ${U(4)} = ${fr(D[4],3)}, comme dans l’énigme.`,a:0}]},
 {cle:'ou-vont',beat:2,scene:'toile',set:{k:4,axeU:1,pt1:0,zoom:0,fixe:0,ges:0,gj:1},sujet:'où est le plafond sur la figure',
   text:[`Dans l’énigme, la quantité plafonnait à ${ent(T.PLATEAU)}. Les marches continuent.`,{t:`Sur la figure, où est ce ${ent(T.PLATEAU)} ?`,fort:true}],
-  pari:{...BET([['là où la courbe coupe la droite <i>y</i> = <i>x</i>',PARI_NOTE],['là où la courbe coupe l’axe vertical',PARI_NOTE],['en haut de la dernière marche',PARI_NOTE]]),reveal:[{p:{k:T.U0_MARCHES},d:2800},{p:{zoom:1},d:2200}]}},
+  pari:{...BET([['là où la courbe coupe la droite <i>y</i> = <i>x</i>',PARI_NOTE,1],['là où la courbe coupe l’axe vertical',PARI_NOTE],['en haut de la dernière marche',PARI_NOTE]]),reveal:[{p:{k:T.U0_MARCHES},d:2800},{p:{zoom:1},d:2200}]}},
 {cle:'point-fixe',beat:2,scene:'toile',set:{k:T.U0_MARCHES,zoom:1,axeU:1,fixe:1,ges:0,gj:0},sujet:'le point fixe',
   text:['Le point où la courbe coupe la droite s’appelle le [[point-fixe|point fixe]] ℓ.',`Il vérifie ${F('ℓ')} = ℓ : ½ℓ + 1 = ℓ, donc ½ℓ = ${ent(T.PLATEAU/2)}, donc ℓ = ${ent(T.PLATEAU)}.`,{t:`Voilà pourquoi ${ent(T.PLATEAU)} : la nuit enlève alors exactement ${ent(T.PLATEAU/2)}, ce que la prise ajoute.`,fort:true}],
   tex:[['\\dfrac{1}{2}\\,\\ell+1=\\ell','½ℓ + 1 = ℓ'],[`\\iff \\dfrac{1}{2}\\,\\ell=${T.PLATEAU/2}\\iff \\ell=${T.PLATEAU}`,`équivaut à ½ℓ = ${ent(T.PLATEAU/2)}, soit ℓ = ${ent(T.PLATEAU)}`]]},
 {cle:'depart',beat:2,scene:'toile',set:{zoom:0,u0:5,k:0,fixe:0,axeU:1,lecU:0},sujet:'le départ ne fixe pas la limite',
   text:[`Un patient a reçu une forte dose au départ : ${U(0)} = 5.`,{t:'Les marches vont vers…',fort:true}],
-  pari:{...BET([['2, comme avant',PARI_NOTE],['un plafond plus haut que 2, car on part plus haut',PARI_NOTE],['5 : la suite reste près de son départ',PARI_NOTE]]),reveal:[{p:{k:T.U0_MARCHES},d:3000},{p:{lecU:1},d:500}]}},
+  pari:{...BET([['2, comme avant',PARI_NOTE,1],['un plafond plus haut que 2, car on part plus haut',PARI_NOTE],['5 : la suite reste près de son départ',PARI_NOTE]]),reveal:[{p:{k:T.U0_MARCHES},d:3000},{p:{lecU:1},d:500}]}},
 {cle:'u0-curseur',beat:2,scene:'toile',set:{u0:5,k:T.U0_MARCHES,axeU:1,fixe:1,lecU:1,zoom:0},ctl:'u0',need:()=>!!(S.uOk||S.uMontre),needLabel:'Fais glisser le départ d’abord',
   text:[`Fais glisser ${U(0)}.`,'Du dessous ou du dessus, regarde où vont les marches.']},
 
 /* ===== 3. la récurrence ===== */
 {cle:'pas-assez',beat:3,scene:'table',set:{mode:'tgeo',rows:0},seq:[{p:{rows:8},d:1800,w:200}],sujet:'des termes calculés ne prouvent rien',
   text:[`Rappel de l’énigme : la dose ${un} reste sous ${ent(T.PLATEAU)}, au moins pour les ${T.PAS_ASSEZ.n+1} termes calculés.`,`Une autre suite, ${Tt('n')} = 0,1 × 1,5<sup><i>n</i></sup> : ${Tt(0)} à ${Tt(7)} sont tous sous ${ent(T.PLATEAU)}.`,{t:`Le terme ${Tt(8)} est…`,fort:true}],
-  pari:{...BET([['inférieur à 2',PARI_NOTE],['supérieur à 2',PARI_NOTE]]),reveal:[{p:{rows:9},d:900}],
+  pari:{...BET([['inférieur à 2',PARI_NOTE],['supérieur à 2',PARI_NOTE,1]]),reveal:[{p:{rows:9},d:900}],
     apres:{html:`${Tt(8)} = 0,1 × 1,5<sup>8</sup> ≈ ${fr(T.TG8,2)} : huit termes sous ${ent(T.PLATEAU)} ne disent rien du suivant. <b>Des termes calculés ne prouvent rien : il faut un argument valable pour tout <i>n</i>.</b>`}}},
 {cle:'dominos',beat:3,scene:'toile',set:{f:'dose',cb:1,diag:1,u0:0,k:6,zoom:0,cad:0,fixe:0,zone:0,ecart:0,axeU:1,pt1:0,bornes:0,lecU:0},sujet:'la récurrence en deux pièces',
   text:['La [[recurrence|récurrence]] marche comme des dominos, en deux pièces.','L’initialisation : la propriété est vraie au rang 0.','L’hérédité : si elle est vraie à un rang <i>n</i>, elle l’est au rang <i>n</i> + 1.',{t:'Il faut les deux pièces.',fort:true}],
@@ -172,7 +172,7 @@ const STEPS=[
     ['ni l’une ni l’autre',false,`Tu n’as pas regardé où vivent les ${un}. Pour ${un} > 2, la courbe est sous la droite : la suite est monotone, elle descend.`,`Où est la courbe par rapport à la droite quand ${un} > 2 ?`]]),reveal:[{p:{k:4},d:2400},{p:{zone:2},d:900}]}},
 {cle:'spirale',beat:4,scene:'toile',set:{f:'expm',u0:0,k:0,cad:0,zone:0,ecart:0,axeU:1,fixe:0,lecU:0,zoom:0},sujet:'f décroissante, la suite aussi ?',
   text:[`Une autre machine : ${un1} = e<sup>−${un}</sup>, avec ${U(0)} = 0.`,`Ici ${F('<i>x</i>')} = e<sup>−<i>x</i></sup> est décroissante.`,{t:`La suite (${un}) est…`,fort:true}],
-  pari:{...BET([['décroissante, comme <i>f</i>',PARI_NOTE],['croissante',PARI_NOTE],['ni l’une ni l’autre',PARI_NOTE]]),reveal:[{p:{k:8},d:3800},{p:{fixe:1},d:500}],
+  pari:{...BET([['décroissante, comme <i>f</i>',PARI_NOTE],['croissante',PARI_NOTE],['ni l’une ni l’autre',PARI_NOTE,1]]),reveal:[{p:{k:8},d:3800},{p:{fixe:1},d:500}],
     apres:{tex:[['e^{-\\ell}=\\ell','e^(−ℓ) = ℓ']],html:`Les termes alternent : ${T.SPIRALE.slice(0,6).map((v,i)=>i<2?String(v):fr(v,2)).join(' ; ')}, autour de ℓ ≈ ${fr(T.FIX_EXPM,3)}. Une fonction décroissante renverse l’ordre : ${U(0)} &lt; ${U(2)} entraîne ${U(1)} > ${U(3)}. <b>La suite n’est pas monotone, elle tourne, et pourtant elle converge vers ℓ.</b>`}}},
 /* ===== 5. converger ===== */
 {cle:'rappel',beat:5,scene:'toile',set:{f:'dose',u0:5,k:0,cb:1,diag:1,cad:0,zoom:0,fixe:0,zone:0,ecart:0,axeU:1,pt1:0,bornes:0,lecU:0,wr:0},sujet:'le sens d’une suite récurrente',
@@ -183,7 +183,7 @@ const STEPS=[
     ['ni croissante ni décroissante : elle tourne autour de 2',false,`Tu as confondu avec la spirale, où <i>f</i> est décroissante. Ici <i>f</i> est croissante : les termes restent du même côté de 2, ${U(1)} = ${fr(T.U_DEPART5[1],1)}, ${U(2)} = ${fr(T.U_DEPART5[2],2)}.`,`${U(1)} = ${fr(T.U_DEPART5[1],1)} et ${U(2)} = ${fr(T.U_DEPART5[2],2)} : de quel côté de 2 sont-ils ?`]]),reveal:[{p:{k:6},d:2400}]}},
 {cle:'theoreme',beat:5,scene:'toile',set:{f:'dose',u0:0,k:T.U0_MARCHES,zoom:0,cad:0,fixe:0,zone:0,ecart:0,axeU:1,lecU:0,bornes:0},sujet:'le critère de convergence monotone',
   text:[`La dose monte et ne dépasse jamais ${ent(T.PLATEAU)}.`,{t:'Que peut-on affirmer à coup sûr ?',fort:true}],
-  pari:{...BET([['elle converge',PARI_NOTE],['elle peut monter sans fin',PARI_NOTE],['cela dépend de son départ',PARI_NOTE]]),
+  pari:{...BET([['elle converge',PARI_NOTE,1],['elle peut monter sans fin',PARI_NOTE],['cela dépend de son départ',PARI_NOTE]]),
     apres:{tex:[['(u_n)\\ \\text{croissante, majorée}','u(n) croissante, majorée'],['\\text{ou décroissante, minorée}','ou décroissante, minorée'],['\\Rightarrow\\ (u_n)\\ \\text{converge}','donc u(n) converge']],
       html:'C’est le critère de convergence monotone : on l’admet, sans le démontrer. <b>Il demande les deux à la fois : la monotonie et une borne.</b>'}}},
 {cle:'majorant-3',beat:5,scene:'toile',sujet:'un majorant n’est pas la limite',
@@ -200,7 +200,7 @@ const STEPS=[
     ['elle converge, car une suite bornée est monotone',false,'Tu as cru qu’une suite bornée est monotone. Contre-exemple : (−1)<sup><i>n</i></sup> est bornée, et elle n’est ni croissante ni décroissante.','La suite 1, −1, 1, −1 monte-t-elle ou descend-elle ?']])}},
 {cle:'pas-retrecissent',beat:5,scene:'toile',set:{f:'pas',u0:0,k:0,cb:1,diag:1,axeU:1,zone:0,ecart:0,fixe:0,zoom:0,cad:0,lecU:0,wr:0},sujet:'ralentir, ce n’est pas converger',
   text:[`Une machine dont les marches rétrécissent : ${Wn('n+1')} = ${wn} + e<sup>−${wn}</sup>, avec ${Wn(0)} = 0.`,`Chaque pas e<sup>−${wn}</sup> est plus petit que le précédent.`,{t:`La suite (${wn})…`,fort:true}],
-  pari:{...BET([['converge : les pas rétrécissent',PARI_NOTE],['tend vers +∞',PARI_NOTE],['oscille',PARI_NOTE]]),reveal:[{p:{k:T.U0_MARCHES},d:2600},{p:{wr:1},d:1500}],apres:{html:`La suite ralentit, mais elle ne s’arrête pas : ${Wn(T.PAS_N[0])} ≈ ${fr(T.PAS_V[0],2)}, ${Wn(ent(T.PAS_N[1]))} ≈ ${fr(T.PAS_V[1],2)}, ${Wn(ent(T.PAS_N[2]))} ≈ ${fr(T.PAS_V[2],2)}. Pourquoi ? La partie suivante répond.`}}},
+  pari:{...BET([['converge : les pas rétrécissent',PARI_NOTE],['tend vers +∞',PARI_NOTE,1],['oscille',PARI_NOTE]]),reveal:[{p:{k:T.U0_MARCHES},d:2600},{p:{wr:1},d:1500}],apres:{html:`La suite ralentit, mais elle ne s’arrête pas : ${Wn(T.PAS_N[0])} ≈ ${fr(T.PAS_V[0],2)}, ${Wn(ent(T.PAS_N[1]))} ≈ ${fr(T.PAS_V[1],2)}, ${Wn(ent(T.PAS_N[2]))} ≈ ${fr(T.PAS_V[2],2)}. Pourquoi ? La partie suivante répond.`}}},
 
 /* ===== 6. la limite ===== */
 {cle:'continuite',beat:6,scene:'toile',set:{f:'dose',u0:0,k:T.U0_MARCHES,zoom:0,cad:0,fixe:1,axeU:1,wr:0,cb:1,diag:1,zone:0,ecart:0,bornes:1},sujet:'la limite vérifie ℓ = f(ℓ)',
@@ -242,7 +242,7 @@ const STEPS=[
     ['1',false,`Tu as cru que <i>q</i><sup><i>n</i></sup> s’arrête à 1. Il reste entre 0 et 1 sans s’y arrêter : (½)<sup>10</sup> ≈ ${fr(T.GEO_10,3)}.`,'Regarde le tableau : les puissances de ½ restent-elles près de 1 ?']]),apres:{tex:[['q>1:\\ +\\infty\\qquad q=1:\\ 1','q > 1 : +∞ ; q = 1 : 1 ;'],['-1<q<1:\\ 0','−1 < q < 1 : 0 ;'],['q\\le-1:\\ \\text{pas de limite}','q ≤ −1 : pas de limite']],html:'Et si <i>q</i> est négatif ? Le signe alterne, mais c’est |<i>q</i>| &lt; 1 qui décide : |(−½)<sup><i>n</i></sup>| = (½)<sup><i>n</i></sup> tend vers 0, donc (−½)<sup><i>n</i></sup> aussi.'}}},
 {cle:'malthus',beat:7,scene:'table',tag:'1798',set:{mode:'malthus',rows:4},sujet:'géométrique contre arithmétique',
   text:['Malthus compare une population qui double tous les 25 ans à des vivres qui augmentent d’une même quantité tous les 25 ans.','Au départ, les deux valent 1.',{t:'Au fil des siècles, le rapport population / vivres…',fort:true}],
-  pari:{...BET([['tend vers +∞',PARI_NOTE],['se stabilise',PARI_NOTE],['tend vers 0',PARI_NOTE]]),reveal:[{p:{rows:10},d:2200}],
+  pari:{...BET([['tend vers +∞',PARI_NOTE,1],['se stabilise',PARI_NOTE],['tend vers 0',PARI_NOTE]]),reveal:[{p:{rows:10},d:2200}],
     apres:{html:`En 1798, Malthus écrit « ${ent(T.MALTHUS.pop)} à ${ent(T.MALTHUS.vivres)} » pour ${T.MALTHUS.periodes} périodes de 25 ans. Le rapport 2<sup><i>n</i></sup> / (1 + <i>n</i>) se comporte comme 2<sup><i>n</i></sup> / <i>n</i>, qui tend vers +∞ comme e<sup><i>x</i></sup> / <i>x</i>. <b>Une géométrique de raison > 1 dépasse toute arithmétique.</b>`}}},
 /* ===== 8. retour à l'énigme ===== */
 {cle:'retour-plafond',beat:8,scene:'doses',set:{n:30,saw:1,pts:1,fin:1,plaf:1,bas:1,tab:0,dose2:0},sujet:'les trois questions de l’énigme',
@@ -280,7 +280,7 @@ const STEPS=[
   text:['Un problème du bac : Sciences expérimentales (SVT et Sciences Physiques), 2022, session normale, problème de 8,5 points, question 8.',`La suite est définie par ${U(0)} = 1 et ${un1} = ${F(un)}. Il faut montrer par récurrence que 0 &lt; ${un} &lt; ln 4 (0,5 point), la décroissance (0,5), la convergence (0,25), puis la limite (0,5).`],
   tex:[['f(x)=x\\left(e^{x/2}-1\\right)^{2}','f(x) = x(e^(x/2) − 1)²']],
   pari:{label:`Premier geste${NNB}?`,reveal:[{p:{cb:1,diag:1},d:1400},{p:{k:3,axeU:1,fixe:1},d:2200}],opts:[
-    {t:'chercher, dans les questions précédentes, ce que <i>f</i> fait de l’intervalle ]0 ; ln 4[',fb:`C’est le bon réflexe : <i>f</i> est croissante, ${F('0')} = 0 et ${F('ln 4')} = ln 4. Alors <i>f</i> envoie ]0 ; ln 4[ dans lui-même.`},
+    {t:'chercher, dans les questions précédentes, ce que <i>f</i> fait de l’intervalle ]0 ; ln 4[',fb:`C’est le bon réflexe : <i>f</i> est croissante, ${F('0')} = 0 et ${F('ln 4')} = ln 4. Alors <i>f</i> envoie ]0 ; ln 4[ dans lui-même.`,vrai:true},
     {t:`calculer ${U(1)}, ${U(2)}, ${U(3)} et constater`,fb:'Des termes calculés ne prouvent rien pour tout <i>n</i>. Le bon geste : chercher ce que <i>f</i> fait de l’intervalle ]0 ; ln 4[.'},
     {t:`étudier le signe de ${un1} − ${un}`,fb:`C’est la question b : mais il faut d’abord savoir où vivent les ${un}. Le bon geste : les borner par une récurrence.`}]}},
 {cle:'bac-heredite',beat:9,scene:'toile',set:{cb:1,diag:1,k:3,axeU:1,fixe:1},sujet:'l’hérédité avec une fonction croissante',

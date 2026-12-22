@@ -56,7 +56,7 @@ const BEATS=[
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>ok?{t:x,ok:true,fb}:{t:x,fb,indice})});
 // un pari de prédiction : [texte, retour], aucune option juste : la suite tranche
-const BET=t=>({opts:t.map(([x,fb])=>({t:x,fb}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:x,fb,vrai:!!j}))});
 // l'état complet de chaque scène : chaque étape repart de zéro, rien n'est hérité de l'étape d'avant
 const O0={f:'',f2:'',f3:'',fs:'',dim:'',lk:'',n:0,cb:0,cb2:0,sup:0,asy:0,lect:0,ti:'',sub:''};
 const OD=o=>({...O0,...o});
@@ -87,7 +87,7 @@ const STEPS=[
   pari:{...BET([
     [PARI[0].t,`Les bornes, oui. Mais cos(${X} + π) = −cos ${X}, et le carré efface le signe : la courbe se répète dès π. Regarde.`],
     [PARI[1].t,`La période, oui : c’est celle de cos(2${X}). Mais ${C2} n’est jamais négatif ; ${C2} et cos(2${X}) sont deux fonctions différentes. Regarde.`],
-    [PARI[2].t,`Le carré efface le signe : la courbe se répète dès π, et ne descend jamais sous 0. Reste à savoir quelle onde c’est, exactement. Regarde.`],
+    [PARI[2].t,`Le carré efface le signe : la courbe se répète dès π, et ne descend jamais sous 0. Reste à savoir quelle onde c’est, exactement. Regarde.`,1],
     [PARI[3].t,`Comme cos ${X} : le carré ne changerait donc rien ? ${C2} n’est jamais négatif, et la courbe se répète dès π. Regarde.`]]),
     reveal:[{p:{cb2:1},d:1400},{p:{lect:1},d:500}],
     apres:{html:`Le carré efface le signe de cos ${X} : la courbe se répète tous les π, entre ${fr(PER.cos2.lo,0)} et ${fr(PER.cos2.hi,0)}. Elle a l’allure d’une [[onde|onde]] : laquelle, exactement ?`}}},

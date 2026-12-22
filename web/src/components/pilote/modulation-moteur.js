@@ -66,7 +66,7 @@ const IXRE=new RegExp(KEYS.join('|'),'g');
 const ix=s=>typeof s!=='string'?s:s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p.replace(IXRE,m=>IX[m]).replace(/²/g,'<sup>2</sup>').replace(/<\/i><sup>2<\/sup>/g,'</i><sup style="margin-left:.12em">2</sup>')).join('');
 
 // un pari : neutre à l'écran ; `juste` (3ᵉ case) ne sert qu'au profil de fin
-const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j,vrai:!!j}))});
 // une question : une bonne réponse ; chaque option fausse a son explication et son indice (second essai)
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>({t:ix(x),ok,fb:ix(fb),indice:ix(indice)}))});
 

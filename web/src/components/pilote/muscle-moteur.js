@@ -53,7 +53,7 @@ const VO = (o) => ({ zones: 0, voie: 0, cur: 0, m15: 0, m75: 0, zone: "", ic: ""
 const TA = (o) => ({ mode: "chaleur", v: 2, vf: 1, tit: "", sub: "", ...o });
 const BI = (o) => ({ vis: 3, nm: 0, rep: 0, ng: 0, tit: "", sub: "", ...o });
 
-const BET = (t) => ({ opts: t.map(([x, fb]) => ({ t: x, fb })) });
+const BET = (t) => ({ opts: t.map(([x, fb, j]) => ({ t: x, fb, vrai: !!j })) });
 // une question : [texte, juste ?, explication, indice (pour une option fausse)]
 const VF = (t) => ({ opts: t.map(([x, ok, fb, indice]) => (ok ? { t: x, ok: true, fb } : { t: x, fb, indice })) });
 const LB = (s) => s.replace(/ ([?:;!»])/g, " $1");
@@ -76,7 +76,7 @@ const STEPS = [
     apres: { html: "Les muscles deviennent raides : c’est la [[rigidite|rigidité cadavérique]]. <b>Trois questions restent ouvertes : qu’est-ce qui raccourcit dans un muscle ? pourquoi un muscle sans ATP se bloque-t-il au lieu de se relâcher ? comment un muscle vivant ne manque-t-il jamais d’ATP ?</b>" },
     ...BET([
     ["ils deviennent mous", "Tu as pensé qu’un muscle sans énergie ne peut que se relâcher. Les muscles deviennent raides : c’est la rigidité cadavérique."],
-    ["ils deviennent raides", "Tu avais vu juste : sans ATP, les muscles se raidissent. C’est la rigidité cadavérique."],
+    ["ils deviennent raides", "Tu avais vu juste : sans ATP, les muscles se raidissent. C’est la rigidité cadavérique.", 1],
     ["ils restent comme avant", "Tu as pensé que l’arrêt de l’ATP ne change rien au muscle. Les muscles deviennent raides : c’est la rigidité cadavérique."]]) } },
 
 /* ===== 2. le myogramme ===== */
@@ -91,7 +91,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { s2: 1 }, d: 1900 }], apres: { html: "Les secousses s’additionnent." },
     ...BET([
     ["la même secousse, une seconde fois", "Tu as pensé que chaque stimulation donne la même secousse, sans lien avec la précédente. La seconde part du relâchement en cours : elle s’ajoute à la première et monte plus haut."],
-    ["une secousse qui part de plus haut, et monte plus haut", "Tu avais vu juste : la seconde secousse part du relâchement en cours, et son sommet dépasse celui de la première."],
+    ["une secousse qui part de plus haut, et monte plus haut", "Tu avais vu juste : la seconde secousse part du relâchement en cours, et son sommet dépasse celui de la première.", 1],
     ["une secousse plus petite : le muscle est fatigué", "Tu as pensé à la fatigue, qui vient après de longues séries. Ici la seconde secousse s’ajoute à la première : elle monte plus haut."]]) } },
 { cle: "frequence", beat: 2, scene: "myo", set: MY({ jeu: "freq", f: FREQS[0], noms: 0, tri: 0, tit: "Des stimulations répétées", sub: "même intensité, fréquence réglable" }), ctl: "freq", need: () => S.regVus.size >= REGIMES.length, needLabel: "Règle la fréquence",
   sujet: "ce que devient le tracé quand la fréquence augmente",
@@ -128,7 +128,7 @@ const STEPS = [
   pari: { label: "Parie", reveal: [{ p: { cmp: 1, tit: "Le sarcomère relâché et contracté", sub: "mesuré sur la règle, en graduations" }, d: 1600 }, { p: { mes: 1 }, d: 900 }, { p: { hl: "A" }, d: 600 }],
     apres: { html: "La bande sombre garde sa longueur ; la bande claire et la zone H raccourcissent. En 1954, deux équipes font cette même mesure." },
     ...BET([
-    ["la sombre garde sa longueur, la claire raccourcit", `Tu avais vu juste : la bande sombre mesure ${fr(G.A)} graduations dans les deux états ; la claire passe de ${fr(G.I0)} à ${fr(G.I1)}. La zone H, elle aussi, raccourcit.`],
+    ["la sombre garde sa longueur, la claire raccourcit", `Tu avais vu juste : la bande sombre mesure ${fr(G.A)} graduations dans les deux états ; la claire passe de ${fr(G.I0)} à ${fr(G.I1)}. La zone H, elle aussi, raccourcit.`, 1],
     ["la claire garde sa longueur, la sombre raccourcit", `Tu as pensé que la bande où il n’y a que de l’actine restait fixe. Elle passe de ${fr(G.I0)} à ${fr(G.I1)} graduations ; c’est la bande sombre qui garde ses ${fr(G.A)} graduations.`],
     ["toutes deux raccourcissent", `Tu as supposé que tout raccourcit, comme un ressort. La bande sombre garde ${fr(G.A)} graduations ; seules la bande claire et la zone H raccourcissent.`]]) } },
 { cle: "glisser", beat: 4, scene: "sarcomere", sujet: "ce que deviennent les filaments quand le sarcomère raccourcit",
@@ -174,7 +174,7 @@ const STEPS = [
   pari: { label: "Parie", reveal: [{ p: { arr: 1 }, d: 1400 }, { p: { k: 3 }, d: 1800 }],
     apres: { html: "La fixation d’un ATP décroche la tête de myosine." },
     ...BET([
-    ["elle lâche l’actine aussitôt", "Tu avais vu juste : la fixation de l’ATP suffit, la tête lâche l’actine."],
+    ["elle lâche l’actine aussitôt", "Tu avais vu juste : la fixation de l’ATP suffit, la tête lâche l’actine.", 1],
     ["elle attend que l’ATP soit coupé", "Tu as confondu la fixation de l’ATP et son hydrolyse. Regarde : la tête lâche dès que l’ATP se fixe, avant qu’il soit coupé."],
     ["elle tire l’actine d’un cran", "Tu as pensé que l’ATP sert à tirer. Regarde : la tête ne tire pas, elle lâche l’actine dès que l’ATP se fixe."]]) } },
 { cle: "rearmer", beat: 5, scene: "cycle", sujet: "ce que fait l’hydrolyse de l’ATP sur la tête décrochée",
@@ -242,7 +242,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { a: 1 }, d: 2600 }], apres: { html: "Quelque chose refait l’ATP aussi vite qu’il est consommé." },
     ...BET([
     ["elle s’effondre en quelques secondes", "Tu as pensé que l’ATP consommé n’est pas refait pendant l’effort. La courbe reste presque plate : l’ATP est refait à mesure."],
-    ["elle reste presque constante", "Tu avais vu juste : elle reste presque constante, parce que l’ATP est refait à mesure, pas parce qu’il y en a beaucoup."],
+    ["elle reste presque constante", "Tu avais vu juste : elle reste presque constante, parce que l’ATP est refait à mesure, pas parce qu’il y en a beaucoup.", 1],
     ["elle augmente", "Tu as pensé que l’effort fait monter l’ATP. Il est consommé, puis refait : sa quantité reste presque constante, elle ne monte pas."]]) } },
 { cle: "protocole", beat: 8, scene: "reserves", sujet: "l’expérience qui éprouve une hypothèse",
   set: RE({ jeu: "iodo", c: 0, tit: "Une hypothèse à éprouver", sub: "l’énergie de la contraction vient de la fermentation lactique" }),
@@ -257,7 +257,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { c: 1 }, d: 2600 }], apres: { html: "L’énergie venait de liaisons phosphate. <b>Quelle molécule ?</b>" },
     ...BET([
     ["il ne se contracte plus : sans fermentation, pas d’énergie", "Tu as pensé que la fermentation est la seule source d’énergie du muscle. Le muscle empoisonné se contracte encore."],
-    ["il se contracte encore : une autre source d’énergie prend le relais", "Tu avais vu juste : le muscle se contracte encore, donc l’énergie ne venait pas seulement de la fermentation."],
+    ["il se contracte encore : une autre source d’énergie prend le relais", "Tu avais vu juste : le muscle se contracte encore, donc l’énergie ne venait pas seulement de la fermentation.", 1],
     ["il se contracte encore, mais seulement avec plus de glucose", "Tu as pensé que plus de glucose compenserait. La fermentation étant bloquée, le glucose n’y change rien : le muscle se contracte grâce à une autre source."]]) } },
 { cle: "phosphocreatine", beat: 8, scene: "reserves", sujet: "ce que fait la phosphocréatine",
   set: RE({ jeu: "sprint", a: 1, b: 1, tit: "Un effort maximal", sub: "ATP et phosphocréatine, en % de la valeur de repos" }),
@@ -279,7 +279,7 @@ const STEPS = [
   pari: { label: "Parie", reveal: [{ p: { cur: 30 }, d: 900 }, { p: { zones: 1, zone: "moyen" }, d: 900 }, { p: { m75: 1 }, d: 900 }],
     apres: { html: `Les trois voies travaillent ensemble dès le début de l’effort ; leurs parts changent avec le type d’effort. Sur l’ensemble d’un effort maximal de 30 s, les voies anaérobies fournissent la plus grande part de l’ATP. <em>Pour aller plus loin : les deux parts ne s’égalisent que pour un effort maximal d’environ ${T_EGAL} s.</em>` },
     ...BET([
-    ["surtout des voies anaérobies ; la respiration y participe déjà", "Tu avais vu juste : sur l’ensemble de cet effort, la phosphocréatine et la fermentation lactique fournissent la plus grande part, et la respiration travaille déjà."],
+    ["surtout des voies anaérobies ; la respiration y participe déjà", "Tu avais vu juste : sur l’ensemble de cet effort, la phosphocréatine et la fermentation lactique fournissent la plus grande part, et la respiration travaille déjà.", 1],
     ["seulement des voies anaérobies ; la respiration n’a pas commencé", "Tu as pensé que les voies se relaient : l’une s’arrête, l’autre commence. Or la respiration travaille dès le début ; sur cet effort, elle fournit seulement la plus petite part."],
     ["surtout de la voie aérobie ; elle domine dès le début", "Tu as pensé que la voie qui rapporte le plus d’ATP par glucose en fournit aussi le plus vite. Sur l’ensemble de cet effort, les voies anaérobies en fournissent la plus grande part."]]) } },
 { cle: "type-effort", beat: 8, scene: "voies", sujet: "la voie qui domine dans un effort bref et intense",
@@ -306,7 +306,7 @@ const STEPS = [
   pari: { label: "Ton pari", reveal: [{ p: { fat: 1 }, d: 3400 }], apres: { html: "Rouges : fibres de type I ; pâles : fibres de type II. La couleur vient de la [[myoglobine]]." },
     ...BET([
     ["le muscle rouge", "Tu as pensé que le muscle le plus coloré est le plus fragile. C’est le muscle pâle qui se fatigue le premier : sa tension décroît vite."],
-    ["le muscle pâle", "Tu avais vu juste : la tension du muscle pâle décroît vite, celle du muscle rouge se maintient."],
+    ["le muscle pâle", "Tu avais vu juste : la tension du muscle pâle décroît vite, celle du muscle rouge se maintient.", 1],
     ["les deux en même temps", "Tu as pensé que deux muscles se fatiguent pareil. Le muscle pâle se fatigue bien plus vite : sa tension décroît vite, celle du rouge se maintient."]]) } },
 { cle: "fibres-tableau", beat: 9, scene: "table", sujet: "la voie qui domine dans chaque type de fibre",
   set: TA({ mode: "fibres", v: 2, vf: 0, tit: "Les deux types de fibres", sub: "plus il y a de « + », plus la valeur est élevée" }),

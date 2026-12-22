@@ -79,7 +79,7 @@ const IXRE=/[µmn°]C(?![\p{L}\p{N}_])|(^|[^\p{L}\p{N}_])(RC|E|R|i₀|i|q|C)(?![
 const ix=s=>typeof s!=='string'?s:s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<b>.*?<\/b>|<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p.replace(IXRE,(m,pre,lettre)=>lettre?pre+IX[lettre]:IX[m]||m)).join('');
 
 // un pari : neutre à l'écran ; `juste` (3ᵉ case) ne sert qu'au profil de fin
-const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j}))});
+const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j,vrai:!!j}))});
 // une question : une bonne réponse ; chaque option fausse a son explication et son indice (second essai)
 const VF=t=>({opts:t.map(([x,ok,fb,indice])=>({t:ix(x),ok,fb:ix(fb),indice:ix(indice)}))});
 // un bouton « passer » : seulement si la question d'entrée est réussie du premier coup
@@ -186,10 +186,10 @@ const STEPS=[
 /* ===== 3. la charge, pas à pas ===== */
 {cle:'allure',beat:3,scene:'courbe',set:CV({jeu:'charge',Eline:1,curve:0}),
   text:[`On remplace la lampe par un conducteur ohmique, pour pouvoir calculer : ${Eh} = ${Ev} V, ${Rh} = ${kO} kΩ, ${Ch} = ${uFc} µF.`,`À <i>t</i> = 0, on ferme K en position 1. Prédis ${uCh}(<i>t</i>).`],
-  pari:BET([
+  pari:{ tranche: "permanent", ...BET([
     ['elle saute à E aussitôt','Ton pari : u_C saute à E dès la fermeture. On ne tranche pas encore : tu vas construire la courbe, et ton pari revient dans quelques étapes.'],
     ['elle monte en ligne droite jusqu’à E, puis s’arrête','Ton pari : une montée à débit constant. On ne tranche pas encore : la construction pas à pas va le tester.'],
-    ['elle monte vite, puis de plus en plus lentement vers E','Ton pari : une montée qui ralentit. On ne tranche pas encore : tu vas construire la courbe pas à pas.',1]])},
+    ['elle monte vite, puis de plus en plus lentement vers E','Ton pari : une montée qui ralentit. On ne tranche pas encore : tu vas construire la courbe pas à pas.',1]]) }},
 {cle:'i0',beat:3,scene:'circuit',set:CI({jeu:'rc',K:1,t:0,...ALL,fa:'i'}),sujet:'le courant à t = 0',
   text:[`À <i>t</i> = 0⁺, juste après la fermeture, le condensateur est vide : ${uCh} = 0.`,'Le courant vaut…'],
   verifie:{...VF([
