@@ -309,7 +309,7 @@ export const EXERCICES = [
     titre: "L’équation différentielle de la charge et de la décharge",
     niveau: 2,
     capacites: CAPR("1.3.1.7", "1.3.1.2", "1.3.1.3"),
-    erreurs: ["signe perdu", "RC multiplié au lieu de divisé", "E gardé à la décharge", "E retiré pendant la charge", "u_C = C·q", "rôles de R et 1/C échangés", "E gardé dans l’équation de u_R", "i = C·u_C"],
+    erreurs: ["signe perdu", "RC multiplié au lieu de divisé", "E gardé à la décharge", "E retiré pendant la charge", "u_C = C·q", "rôles de R et 1/C échangés", "E gardé dans l’équation de u_R", "i = C·u_C", "préfixe non converti"],
     gen(h) {
       const charge = h.int(0, 1) === 1, qui = h.pick(["u_C", "q", "u_R"]);
       const R = h.pick([470, 1000, 2200, 4700, 10000, 22000]), C = h.pick([1, 2.2, 4.7, 10, 22, 47, 100]), RC = R * C * 1e-6, alpha = 1 / RC, tol = { rel: 0.02 };
@@ -349,7 +349,7 @@ export const EXERCICES = [
     titre: "La solution : identifier A, α et τ",
     niveau: 2,
     capacites: CAPR("1.3.1.7", "1.3.1.8", "1.3.1.11"),
-    erreurs: ["α = RC", "A = E pour la charge q", "τ = R/C", "τ quelconque"],
+    erreurs: ["α = RC", "A = E pour la charge q", "τ = R/C", "τ quelconque", "E/R pris pour l’amplitude", "préfixe non converti"],
     gen(h) {
       // τ = RC ne doit pas valoir 1 s : τ et 1/τ auraient le même chiffre
       const T = tire(() => ({ R: h.pick([470, 1000, 2200, 4700, 10000, 22000, 47000]), C: h.pick([2.2, 4.7, 10, 22, 47, 100, 220]), E: h.pick([5, 6, 9, 12]), forme: h.int(0, 2) }), (t) => { const tau = t.R * t.C * 1e-6; return !prox(tau, 1 / tau, 0.2) && tau >= 5e-3 && tau <= 30; });
@@ -490,7 +490,7 @@ export const EXERCICES = [
     titre: "Régime transitoire et régime permanent",
     niveau: 1,
     capacites: CAPR("1.3.1.13"),
-    erreurs: ["τ = fin de la charge", "100 % atteint", "100 % atteint (2τ ou 3τ)", "100 % atteint (5τ)", "0 % atteint (5τ)", "63 % et 37 % échangés", "régime permanent avec i ≠ 0"],
+    erreurs: ["τ = fin de la charge", "100 % atteint", "100 % atteint (2τ ou 3τ)", "100 % atteint (5τ)", "0 % atteint (5τ)", "63 % et 37 % échangés", "régime permanent avec i ≠ 0", "2τ pris pour la durée du régime transitoire", "u_C dépasse E"],
     gen(h) {
       const T = tire(() => ({ R: h.pick([1000, 2200, 4700, 10000]), C: h.pick([10, 22, 47, 100, 220]), n: h.pick([1, 2, 3, 5]), charge: h.int(0, 1) === 1 }), (t) => true);
       const tau = T.R * T.C * 1e-6, [tv, tu] = tSI(tau), part = (T.charge ? chargePart(T.n) : dechPart(T.n)) * 100, tolP = { abs: 0.5 };   // en points de pourcentage : « 0,7 % » à 5τ en décharge est juste, « 100 % » à 5τ en charge ne l'est pas
@@ -523,7 +523,7 @@ export const EXERCICES = [
     titre: "L’influence de R, de C et de E sur la charge",
     niveau: 2,
     capacites: CAPR("1.3.1.16", "1.3.1.13"),
-    erreurs: ["E change τ", "produit RC non comparé", "un R plus grand charge plus vite", "τ = R/C", "préfixe non converti"],
+    erreurs: ["E change τ", "produit RC non comparé", "un R plus grand charge plus vite", "τ = R/C", "préfixe non converti", "τ = fin de la charge", "37 % lu sur une montée"],
     gen(h) {
       const modeE = h.int(0, 2) === 0;     // une fois sur trois : l'amplitude E varie, τ ne change pas
       const paire = h.int(0, 2) === 0;      // une fois sur trois : une paire de même produit RC
@@ -647,7 +647,7 @@ export const EXERCICES = [
     titre: "Au bac : l’équation, i(t), R et C",
     niveau: 3,
     capacites: CAPR("1.3.1.7", "1.3.1.8", "1.3.1.9", "1.3.1.11"),
-    erreurs: ["mA non converti", "i₀/E au lieu de E/i₀", "τ lu à 37 % ou à la moitié", "τ laissé en ms", "E oublié", "C oublié"],
+    erreurs: ["mA non converti", "i₀/E au lieu de E/i₀", "τ lu à 37 % ou à la moitié", "τ laissé en ms", "E oublié", "C oublié", "RC multiplié au lieu de divisé", "signe perdu", "i part de zéro"],
     gen(h) {
       // E (en V) et i₀ (en mA) ne doivent pas avoir le même chiffre (R = 1 000 Ω) : « mA non converti » donnerait R/1000 par hasard
       const T = tire(() => ({ E: h.pick([6, 9, 12]), R: h.pick([470, 1000, 2200, 4700, 10000]), C: h.pick([10, 22, 47, 100, 220, 470]) }), (t) => !prox(t.E, (t.E / t.R) * 1e3, 0.02));

@@ -72,10 +72,11 @@ const sci=(x,d=1)=>sciH(x,d);
 const Ee='<i>E</i><sub>e</sub>';
 
 /* les lettres des grandeurs, en italique partout dans le panneau (texte, options, retours, indices) :
-   une seule passe, hors des balises et des fiches [[mot]] */
+   une seule passe, hors des balises et des fiches [[mot]]. Une lettre collée à une lettre accentuée ou à une
+   apostrophe appartient à un mot (« Réaumur », « Résous », « C’est ») : `\b` ne le voit pas, d'où \p{L} */
 const IX={'du_C/dt':dudt,'u_C':uCh,'u_R':uRh,'C_éq':'<i>C</i><sub>éq</sub>','e^(−t/τ)':eTau,'e^0':'e<sup>0</sup>','i₀':'<i>i</i><sub>0</sub>','RC':RCh,'E':Eh,'R':Rh,'i':ih,'q':qh,'C':Ch,'τ':th_};
-const IXRE=/[µmn°]C\b|du_C\/dt|u_C|u_R|C_éq|e\^\(−t\/τ\)|e\^0|i₀|\bRC\b|\bE\b|\bR\b|\bi\b|\bq\b|\bC\b|τ/g;
-const ix=s=>typeof s!=='string'?s:s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<b>.*?<\/b>|<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p.replace(IXRE,m=>IX[m]||m)).join('');
+const IXRE=/[µmn°]C(?![\p{L}\p{N}_])|(^|[^\p{L}\p{N}_])(RC|E|R|i₀|i|q|C)(?![\p{L}\p{Nd}_’'])|du_C\/dt|u_C|u_R|C_éq|e\^\(−t\/τ\)|e\^0|τ/gu;
+const ix=s=>typeof s!=='string'?s:s.split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>|<i>.*?<\/i>|<b>.*?<\/b>|<[^>]+>|\[\[[^\]]*\]\])/).map((p,i)=>i%2?p:p.replace(IXRE,(m,pre,lettre)=>lettre?pre+IX[lettre]:IX[m]||m)).join('');
 
 // un pari : neutre à l'écran ; `juste` (3ᵉ case) ne sert qu'au profil de fin
 const BET=t=>({opts:t.map(([x,fb,j])=>({t:ix(x),fb:ix(fb),juste:!!j}))});
@@ -541,7 +542,7 @@ const STEPS=[
 STEPS.forEach(st=>{if(st.ctl==='pas')st.need=()=>S.pasClics>=5;if(st.ctl==='rc')st.need=()=>!!(S.rcE24&&S.rcCouple);});
 
 // une espace insécable avant « % » ; un nombre ne se sépare pas de son unité
-const pct=s=>typeof s==='string'?s.replace(/(\d) %/g,'$1 %').replace(/(\d) (s|ms|V|mV|kΩ|Ω|µF|nF|pF|mA|µA|mJ|J|µC|mC|F|divisions|dés)(?=[\s.,;:)<]|$)/g,'$1 $2'):s;
+const pct=s=>typeof s==='string'?s.replace(/(\d) %/g,'$1 %').replace(/(\d) (s|ms|V|mV|kΩ|Ω|µF|nF|pF|mA|µA|mJ|J|µC|mC|F|divisions)(?=[\s.,;:)<]|$)/g,'$1 $2'):s;
 const pctP=p=>typeof p==='string'?pct(ix(p)):p&&typeof p==='object'?{...p,t:pct(ix(p.t))}:p;
 const pctOpts=P=>{if(!P)return;if(P.opts)P.opts.forEach(o=>{o.t=pct(o.t);o.fb=pct(o.fb);o.indice=pct(o.indice);});
   if(P.apres){const d=Object.getOwnPropertyDescriptor(P.apres,'html');if(d&&!d.get&&typeof P.apres.html==='string')P.apres.html=pct(ix(P.apres.html));
@@ -633,8 +634,9 @@ const CTL={
       const I={r:$('#rcr'),c:$('#rcc'),e:$('#rce')},Oo={r:$('#rcor'),c:$('#rcoc'),e:$('#rcoe')};
       const lab={r:v=>`${fkO(CRANS_R[v])} kΩ`,c:v=>`${fr(CRANS_C[v]*1e6,0)} µF`,e:v=>`${fr(CRANS_E[v],0)} V`};
       const ymE=e=>e<=12?14:e<=18?21:28;
-      const note=()=>{const tau=sc.p.R*sc.p.C,fait=!!(S.rcE24&&S.rcCouple);
-        fb.innerHTML=ix(`<i>τ</i> = <i>RC</i> = ${fTau(tau)} s ; <i>u</i><sub>C</sub>(<i>τ</i>) = ${fr(uC(tau,sc.p.E,tau),1)} V.<br>${S.rcE24?'✓':'·'} E = ${fr(2*E_V,0)} V ; ${S.rcCouple?'✓':'·'} un autre couple (R, C) avec τ = ${tauS} s${fait?'.<br>Seul le produit RC règle la vitesse. E règle la hauteur.':''}`);};
+      // les valeurs des curseurs, pas celles de la scène : à l'entrée, elle s'anime encore depuis l'étape précédente
+      const note=()=>{const E=CRANS_E[+I.e.value],tau=CRANS_R[+I.r.value]*CRANS_C[+I.c.value],fait=!!(S.rcE24&&S.rcCouple);
+        fb.innerHTML=ix(`<i>τ</i> = <i>RC</i> = ${fTau(tau)} s ; <i>u</i><sub>C</sub>(<i>τ</i>) = ${fr(uC(tau,E,tau),1)} V.<br>${S.rcE24?'✓':'·'} E = ${fr(2*E_V,0)} V ; ${S.rcCouple?'✓':'·'} un autre couple (R, C) avec τ = ${tauS} s${fait?'.<br>Seul le produit RC règle la vitesse. E règle la hauteur.':''}`);};
       const poser=(k,v,marquer)=>{I[k].value=v;Oo[k].textContent=lab[k](+v);
         sc.p.R=CRANS_R[+I.r.value];sc.p.C=CRANS_C[+I.c.value];sc.p.E=CRANS_E[+I.e.value];sc.p.ym=ymE(sc.p.E);sc.render();
         S.rcPos={r:+I.r.value,c:+I.c.value,e:+I.e.value};

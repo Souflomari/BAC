@@ -46,6 +46,12 @@
 .pilote[data-pilote="dipole-rc"] [data-pilote-scene] .rc-halo { paint-order: stroke; stroke: var(--st-bg); stroke-width: 7px; stroke-linejoin: round; }   /* le repère vertical passe derrière le mot, pas dedans */   /* les repères τ, 2τ… : la lettre grecque est basse, elle reste lisible à 11 px */
 .pilote[data-pilote="dipole-rc"] [data-pilote-scene] .t-sous { font-size: 22px; }
 .pilote[data-pilote="dipole-rc"] [data-pilote-scene] .t-tick { font-size: 22px; }
+/* au téléphone, la toile de 1 000 unités tient dans 390 px : 22 unités n'y font que 8,6 px, 27 en font 10,5 */
+@media (max-width: 639px) {
+  .pilote[data-pilote="dipole-rc"] [data-pilote-scene] .rc-s,
+  .pilote[data-pilote="dipole-rc"] [data-pilote-scene] .t-sous,
+  .pilote[data-pilote="dipole-rc"] [data-pilote-scene] .t-tick { font-size: 27px; }
+}
 .pilote[data-pilote="dipole-rc"] .band { fill: var(--st-fa); }
 
 /* les trois curseurs de la figure-clé : R, C et E, à crans */

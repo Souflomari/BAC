@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pilote/dipole-rc" },
   title: "Le dipôle RC : la leçon",
   description:
-    "D’où vient l’énergie des noyaux : E = mc², le défaut de masse, l’énergie de liaison, la courbe d’Aston, le bilan d’une réaction, la fission et la fusion, puis deux sujets du bac.",
+    "Comment un condensateur se charge et se décharge à travers une résistance : l’équation différentielle, la constante de temps τ = RC, l’énergie emmagasinée, puis des sujets du bac.",
 };
 
 export default function PiloteDipoleRcPage() {
