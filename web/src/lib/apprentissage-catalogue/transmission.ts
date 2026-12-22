@@ -46,7 +46,7 @@ export const TRANSMISSION: CatalogueLecon = {
     "deux-hypotheses": { capacites: UN, juste: 0, options: [{ t: "½ [L] et ½ [ℓ]", e: "aucune" }, { t: "¾ [L] et ¼ [ℓ]", e: "trans.rapport-f2-generalise" }, { t: "tous [L]", e: "aucune" }] },
     "v-testcross": { capacites: UN, juste: 0, options: [{ t: "L//ℓ", e: "aucune" }, { t: "L//L", e: "aucune" }, { t: "impossible à dire, 52 n’est pas", e: "trans.rapport-exact-exige" }] },
     jaunes: { capacites: UN, juste: 0, options: [{ t: "le jaune domine ; les parents so", e: "aucune" }, { t: "le gris domine, car il apparaît", e: "aucune" }, { t: "le gris est une mutation des pet", e: "aucune" }] },
-    "deux-pour-un": { capacites: [], juste: null, options: [{ t: "une erreur d’expérience : trop p", e: "aucune" }, { t: "les embryons G//G meurent avant", e: "aucune" }, { t: "il naît plus de souris grises qu", e: "aucune" }] },
+    "deux-pour-un": { capacites: [], juste: null, options: [{ t: "le hasard : trop peu de souris c", e: "aucune" }, { t: "les embryons G//G meurent avant", e: "aucune" }, { t: "il naît plus de souris grises qu", e: "aucune" }] },
     "letal-calc": { capacites: UN, juste: 0, options: [{ t: "2/3", e: "aucune" }, { t: "2/4, soit ½", e: "aucune" }, { t: "¾", e: "aucune" }] },
     "deux-genes": { capacites: DEUX, juste: 0, options: [{ t: "L//ℓ J//j", e: "aucune" }, { t: "L J // ℓ j", e: "aucune" }, { t: "L//J ℓ//j", e: "aucune" }] },
     "tc-indep": { capacites: [], juste: null, options: [{ t: "4 classes, ¼ chacune", e: "aucune" }, { t: "4 classes : 9/16, 3/16, 3/16, 1/", e: "aucune" }, { t: "2 classes, ½ chacune", e: "aucune" }] },
@@ -63,7 +63,7 @@ export const TRANSMISSION: CatalogueLecon = {
     "deux-sur-quatre": { capacites: SCHEMA, juste: 0, options: [{ t: "2 sur 4", e: "aucune" }, { t: "les 4", e: "aucune" }, { t: "1 sur 4", e: "aucune" }] },
     pourcentage: { capacites: CARTE, juste: 0, options: [{ t: "3 % : 1,29 % + 1,71 %", e: "aucune" }, { t: "1,5 % : la moyenne de 1,29 et 1,", e: "aucune" }, { t: "97 % : 48,29 % + 48,71 %", e: "aucune" }] },
     "parentaux-recombines": { capacites: DEUX, juste: 0, options: [{ t: "[G, L] et [g, ℓ]", e: "aucune" }, { t: "[G, ℓ] et [g, L]", e: "aucune" }, { t: "les quatre", e: "aucune" }] },
-    cinquante: { capacites: DEUX, juste: 0, options: [{ t: "dans peu de méioses", e: "aucune" }, { t: "à chaque méiose", e: "aucune" }, { t: "jamais : ces souris sont des err", e: "aucune" }] },
+    cinquante: { capacites: DEUX, juste: 0, options: [{ t: "dans peu de méioses", e: "aucune" }, { t: "à chaque méiose", e: "aucune" }, { t: "jamais : ces souris sont des mut", e: "aucune" }] },
     double: { capacites: [], juste: null, options: [{ t: "deux fois plus nombreux", e: "aucune" }, { t: "aussi nombreux : liés, c’est lié", e: "aucune" }, { t: "quatre fois plus nombreux", e: "aucune" }] },
     total: { capacites: CARTE, juste: 0, options: [{ t: "20 cM", e: "aucune" }, { t: "25 cM", e: "aucune" }, { t: "10,5 cM", e: "aucune" }] },
     "trois-genes": { capacites: CARTE, juste: 0, options: [{ t: "B, car 8 + 5 = 13", e: "aucune" }, { t: "A, car 13 est la plus grande dis", e: "aucune" }, { t: "A, car A vient en premier", e: "aucune" }] },
@@ -77,12 +77,12 @@ export const TRANSMISSION: CatalogueLecon = {
     "bac-2-cases": { capacites: UN, juste: 0, options: [{ t: "les 4 cases D//D", e: "aucune" }, { t: "les 4 cases d//d", e: "aucune" }, { t: "la seule case R//R D//D", e: "aucune" }] },
     "bac-2-suite": { capacites: DEUX, juste: 0, options: [{ t: "6/12 [R, D] ; 3/12 [R, d] ; 2/12", e: "aucune" }, { t: "9/16 [R, D] ; 3/16 [R, d] ; 3/16", e: "aucune" }, { t: "6/16 [R, D] ; 3/16 [R, d] ; 2/16", e: "inattention" }] },
     q1: { capacites: CARTE, juste: 0, options: [{ t: "liés, à 17 cM", e: "aucune" }, { t: "indépendants : il y a quatre cla", e: "trans.quatre-classes-independants" }, { t: "liés, à 8,5 cM", e: "aucune" }] },
-    q2: { capacites: UN, juste: 0, options: [{ t: "tous A//a", e: "aucune" }, { t: "A//A ou A//a", e: "aucune" }, { t: "des A//A, et ⅓ est une erreur", e: "aucune" }] },
+    q2: { capacites: UN, juste: 0, options: [{ t: "tous A//a", e: "aucune" }, { t: "A//A ou A//a", e: "aucune" }, { t: "des A//A, et l’écart vient du ha", e: "aucune" }] },
     q3: { capacites: CARTE, juste: 0, options: [{ t: "10 cM", e: "aucune" }, { t: "11,1 cM", e: "aucune" }, { t: "5,2 cM", e: "aucune" }] },
   },
   gabarits: {
     "f1-dominance": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1"], niveau: 1, optionsQcm: 2,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1"], niveau: 1, optionsQcm: 3,
       erreurs: {
         "F1 hétérogène et lignées pures": "aucune",
         "un seul parent porte l’allèle récessif": "aucune",
@@ -116,11 +116,11 @@ export const TRANSMISSION: CatalogueLecon = {
     "gene-letal": {
       capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1"], niveau: 2, optionsQcm: 3,
       erreurs: {
-        "oublier la case barrée": "aucune",
+        "½ du test-cross": "aucune",
         "un rapport 2:1 pris pour une erreur d’expérience": "aucune",
         "[A] = A//A ou A//a": "aucune",
         "compter sur 4 cases": "aucune",
-        "½ du test-cross": "aucune",
+        "oublier la case barrée": "aucune",
       },
     },
     "gametes-genotype": {
@@ -150,14 +150,12 @@ export const TRANSMISSION: CatalogueLecon = {
       erreurs: {
         "rapport exact exigé": "trans.rapport-exact-exige",
         "« deux grandes classes, donc linkage absolu »": "aucune",
-        "deux classes comptées au lieu de quatre": "aucune",
-        "rapport de la F₂ appliqué au test-cross": "trans.rapport-f2-generalise",
-        "« quatre classes, donc indépendants »": "trans.quatre-classes-independants",
+        "recombinés pris pour les classes majoritaires": "aucune",
         "division par les parentaux": "aucune",
         "une seule classe": "aucune",
+        "« quatre classes, donc indépendants »": "trans.quatre-classes-independants",
         "crossing-over supposé sans classes recombinées": "aucune",
         "indépendants supposés sans quatre classes égales": "aucune",
-        "quatre classes supposées en linkage absolu": "aucune",
       },
     },
     "f2-deux-genes": {
@@ -174,9 +172,10 @@ export const TRANSMISSION: CatalogueLecon = {
     "parentaux-recombines": {
       capacites: ["svt-svt 3.2.2", "svt-pc 2.4.2", "svt-svt 3.2.3", "svt-pc 2.4.3"], niveau: 2, optionsQcm: 3,
       erreurs: {
+        "F1 homogène lue comme un signe de liaison": "aucune",
+        "« quatre classes, donc indépendants »": "trans.quatre-classes-independants",
         "recombinés pris pour les classes majoritaires": "aucune",
         "toute classe prise pour recombinée": "aucune",
-        "« quatre classes, donc indépendants »": "trans.quatre-classes-independants",
         "recombinés pris pour les phénotypes qui mélangent les caractères": "aucune",
       },
     },
@@ -201,13 +200,15 @@ export const TRANSMISSION: CatalogueLecon = {
       erreurs: {
         "distances non additionnées": "aucune",
         "la plus petite distance au milieu": "aucune",
+        "ordre des lettres": "aucune",
       },
     },
     "deux-genes-letal": {
-      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-svt 3.2.2", "svt-pc 2.4.2"], niveau: 3, optionsQcm: 2,
+      capacites: ["svt-svt 3.2.1", "svt-pc 2.4.1", "svt-svt 3.2.2", "svt-pc 2.4.2"], niveau: 3, optionsQcm: 3,
       erreurs: {
         "oubli du gène létal": "aucune",
         "cases barrées sans recompter": "aucune",
+        "classes supposées égales": "aucune",
         "individus létaux comptés": "aucune",
       },
     },

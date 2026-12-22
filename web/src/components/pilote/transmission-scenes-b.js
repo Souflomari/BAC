@@ -49,7 +49,7 @@ export function scenesB(ctx, O) {
       const n = cr.p.length, xs = n === 1 ? [560] : [400, 720];
       // ligne 1 : les parents
       this.r1 = E("g", {}, X); const g1 = this.r1;
-      fx(g1, 40, 168, "Parents", "t-titre s-ink", "start", 26);
+      fx(g1, 40, 168, n === 1 ? "Individu" : "Parents", "t-titre s-ink", "start", 26);
       cr.p.forEach((ph, i) => {
         if (cr.ic && cr.ic[i]) graine(g1, xs[i], 150, 28, cr.ic[i]);
         fx(g1, xs[i], 232, ph, "t-big2 s-ink", "middle", 42);
