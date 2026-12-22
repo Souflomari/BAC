@@ -62,6 +62,7 @@
 .pilote .compte { position: absolute; top: 36px; right: 32px; font: 500 0.75rem/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--color-text-tertiary); }
 /* rejouer l'animation et le texte de l'étape (règle 5 du format : « Rejouer et Précédent, toujours ») */
 .pilote .rejouer { pointer-events: auto; font: 500 0.75rem var(--font-ui); color: var(--color-text-tertiary); background: var(--st-bg); border: 1px solid transparent; padding: 4px 8px; margin-left: -8px; cursor: pointer; }
+.pilote .rejouer-tel { display: none; }
 .pilote .rejouer:hover { color: var(--color-text-primary); border-color: var(--color-text-primary); }
 .pilote .rejouer:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
 /* la ligne de résultat de fin de leçon, la même dans les trois pilotes */
@@ -304,7 +305,11 @@
   /* sous l'en-tête du site, lui-même collé en haut (3,5 rem) : la scène ne passe plus dessous (G-01-001) */
   .pilote .stage-wrap { position: sticky; top: 3.5rem; z-index: 3; border-bottom: 1px solid var(--color-text-primary); }
   .pilote .tel-cache { display: none; }
-  .pilote .rejouer { padding: 8px 10px; }
+  /* « Rejouer » quitte la scène, dont il couvrait les étiquettes, pour la barre du bas, sous le pouce */
+  .pilote .stage-foot { display: none; }
+  .pilote .nav .rejouer-tel { display: block; flex: none; width: 48px; padding: 0; font-size: 1.375rem; line-height: 1; }
+  .pilote .nav #prev { flex: none; }
+  .pilote .nav #prev, .pilote .nav #next { padding-left: 12px; padding-right: 12px; }
   .pilote .script { border-left: 0; padding: 20px 16px 0; overflow: visible; mask-image: none; }
   .pilote .compte { top: 20px; right: 16px; }
   .pilote .script.texte-seul > .kicker { margin-top: 0; }
@@ -315,7 +320,6 @@
      en haut et la navigation collée en bas : la page défile, pas le panneau */
   .pilote .deriv li, .pilote .fb, .pilote .apres, .pilote .mot-zone > *, .pilote .ctl { scroll-margin: calc(var(--scene-tel) + 3.5rem + 12px) 0 88px; }
   .pilote .primary { min-width: 0; flex: 1; }
-  .pilote .stage-foot .keys { display: none; }
 }
 /* petit téléphone (360 × 640) : la scène à 42 % repoussait la question hors de l'écran à l'ouverture */
 @media (max-width: 899px) and (max-height: 700px) {

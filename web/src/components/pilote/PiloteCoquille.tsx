@@ -112,6 +112,10 @@ export function PiloteCoquille({
             <button type="button" id="prev" className="ghost" {...attente}>
               ← Retour
             </button>
+            {/* au téléphone, le même bouton descend ici : posé sur la petite scène, il en couvrait les étiquettes */}
+            <button type="button" id="rejouer-tel" className="ghost rejouer-tel" aria-label="Rejouer l’étape" {...attente}>
+              <span aria-hidden="true">↺</span>
+            </button>
             <button type="button" id="next" className="primary" {...attente}>
               Suivant →
             </button>

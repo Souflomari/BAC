@@ -28,6 +28,10 @@
  *
  *   node scripts/marge-etiquettes.mjs           → le classement
  *   node scripts/marge-etiquettes.mjs --porte   → cliquet
+ *   … --tout                                    → la liste entière, pas les trente premières
+ *
+ * LA POLICE DE REPLI EST FIXÉE (22 décembre) : DejaVu Sans, la plus large des courantes et celle de la CI. Avant, le
+ * conteneur de travail mesurait avec Inter et comptait 21 là où la CI en comptait 48.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -79,7 +83,10 @@ fs.writeFileSync(fichierPage, `<!doctype html><html><head><meta charset="utf-8">
 body{background:#fff;font-family:system-ui,sans-serif;padding:24px}.carte{display:inline-block;margin:8px}
 </style></head><body>${cartes}</body></html>`);
 
-const b = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {});
+const polices = path.join(os.tmpdir(), `polices-${process.pid}.conf`);
+const repli = (nom) => `<match target="pattern"><test name="family" compare="eq"><string>${nom}</string></test><edit name="family" mode="assign" binding="strong"><string>DejaVu Sans</string></edit></match>`;
+fs.writeFileSync(polices, `<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include>${repli("system-ui")}${repli("sans-serif")}</fontconfig>`);
+const b = await chromium.launch({ env: { ...process.env, FONTCONFIG_FILE: polices }, ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}) });
 const page = await b.newPage();
 await page.goto(`file://${fichierPage}`, { waitUntil: "networkidle" });
 const serres = await page.evaluate(() => {
@@ -124,6 +131,7 @@ const serres = await page.evaluate(() => {
 });
 await b.close();
 fs.unlinkSync(fichierPage);
+fs.unlinkSync(polices);
 
 const sous = serres.filter((e) => e.part < SEUIL * 100).sort((a, b2) => a.part - b2.part);
 console.log(`\n━━ la marge d'une étiquette avant que la police la coupe — ${serres.length} textes, ${fichiers.length} figures ━━\n`);
@@ -133,11 +141,12 @@ console.log(`  seuil : ${SEUIL * 100} % de la largeur du texte\n`);
 console.log(`  ${sous.length} étiquette(s) sous le seuil, sur ${serres.length} textes mesurés.\n`);
 if (!sous.length) console.log("  aucune étiquette sous le seuil.\n");
 else {
-  for (const e of sous.slice(0, 30)) {
+  const montres = process.argv.includes("--tout") ? sous.length : 30;
+  for (const e of sous.slice(0, montres)) {
     console.log(`  ✗ ${e.part.toString().padStart(6)} %  marge ${String(e.marge).padStart(6)}u / largeur ${String(e.largeur).padStart(6)}u  « ${e.txt} »`);
     console.log(`            ${e.fig}  (ancre ${e.ancre})`);
   }
-  if (sous.length > 30) console.log(`  … et ${sous.length - 30} autres`);
+  if (sous.length > montres) console.log(`  … et ${sous.length - montres} autres (--tout)`);
   console.log();
 }
 

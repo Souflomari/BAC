@@ -492,7 +492,7 @@ $('#voice').addEventListener('click',surVoix);
 
 const surPourquoi=()=>{const d=$('#whyd');d.showModal();d.scrollTop=0;const h=d.querySelector('h2');if(h)h.focus();};
 $('#why').addEventListener('click',surPourquoi);
-const btRejouer=$('#rejouer');if(btRejouer)btRejouer.addEventListener('click',rejouer);
+const btRejouer=['#rejouer','#rejouer-tel'].map(x=>$(x)).filter(Boolean);btRejouer.forEach(b=>b.addEventListener('click',rejouer));
 const surRetour=()=>go(cur-1);
 $('#next').addEventListener('click',next);$('#prev').addEventListener('click',surRetour);
 const surTouche=e=>{
@@ -517,7 +517,7 @@ return function demonter(){
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
   window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);
-  $('#voice').removeEventListener('click',surVoix);$('#why').removeEventListener('click',surPourquoi);if(btRejouer)btRejouer.removeEventListener('click',rejouer);
+  $('#voice').removeEventListener('click',surVoix);$('#why').removeEventListener('click',surPourquoi);btRejouer.forEach(b=>b.removeEventListener('click',rejouer));
   beatEls.forEach(b=>b.remove());while(svg.firstChild)svg.removeChild(svg.firstChild);
   if('speechSynthesis' in window)speechSynthesis.cancel();
   L.demonter&&L.demonter();
