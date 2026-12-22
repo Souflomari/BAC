@@ -233,7 +233,7 @@ function renderMilieu(b, p) {
   setFx(b.note, "longueur d’onde agrandie, temps ralenti : ni l’une ni l’autre à l’échelle");
   const ws = [[p.T, p.v2, p.nom1], [p.T2, p.v22, p.nom2]];
   const V1 = 4.0;                                                   // la célérité dans l'air du dessin, m·s⁻¹ (le dessin n'est pas à l'échelle)
-  const tw = film && !deux ? (p.fB > 0 ? p.fB : p.fA) : p.t;     // pendant qu'on filme, l'onde avance avec les traces
+  const tw = film && !deux ? Math.max(p.fA, p.fB) : p.t;     // pendant qu'on filme, l'onde avance avec les traces
   const yw = (T, r, x, t) => {
     const tt = x <= x0 ? t - x / V1 : t - x0 / V1 - (x - x0) / (V1 * r);
     return tt > 0 ? AMP * Math.sin((2 * Math.PI * tt) / T) : 0;
@@ -270,7 +270,7 @@ function renderMilieu(b, p) {
   /* les films */
   show(b.F, film ? 1 : 0);
   if (film) {
-    const T = p.T, r = p.v2, AF = 30, rows = [[450, "A", 1.0, p.film, Math.min(p.fB > 0 ? p.fB : p.fA, TMAXF)], [572, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]], YAX = 628;
+    const T = p.T, r = p.v2, AF = 30, rows = [[450, "A", 1.0, p.film, Math.min(Math.max(p.fA, p.fB), TMAXF)], [572, "B", 3.0, p.fB > 0 ? 1 : 0, Math.min(p.fB, TMAXF)]], YAX = 628;
     rows.forEach(([yb, nom, xp, on, tmax], i) => {
       const f = b.fR[i]; show(f.ax, 1); setL(f.ax, XF0, yb, TFm(TMAXF) + 10, yb);
       const q = []; for (let k = 0; k <= 300; k++) { const t = k * 0.005; if (t > tmax + 1e-9) break; q.push([TFm(t), yb - (yw(T, r, xp, t) * AF) / AMP]); }
@@ -359,7 +359,7 @@ scene("corde", {
     const dbl2 = p.dbl > 0.5;
     renderBanc(A, { ...base, y0: dbl2 ? 215 : 265, kt: dbl2 ? KT * 0.7 : KT, demi: dbl2 });
     if (dbl2) renderBanc(B, { ...base, a: p.a2, y0: 450, kt: KT * 0.7, demi: true, nlab: 0, fant: 0 });
-    const note = p.note > 1.5 ? "largeurs ×10 · tout angle est dessiné dix fois trop ouvert" : p.note > 0.5 ? "largeurs ×10" : "";
+    const note = dbl2 ? (p.note > 0.5 ? "largeurs ×7 · tout angle est dessiné sept fois trop ouvert" : "") : p.note > 1.5 ? "largeurs ×10 · tout angle est dessiné dix fois trop ouvert" : p.note > 0.5 ? "largeurs ×10" : "";
     setT(A.note, 40, 640); setFx(A.note, note);
     /* l'écran vu de face : le profil est un choix de rendu, jamais mesuré */
     const vue = p.face > 0.5 && !dbl2, hor = p.ori === "h";
