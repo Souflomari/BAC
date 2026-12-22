@@ -1868,6 +1868,7 @@ entries:
           $$\vec{F} = G\,\frac{m_T\,m_S}{(R_T+h)^2}\,\vec{n}$$
       - id: q2a
         part: "En appliquant la deuxième loi de Newton"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Montrer que le mouvement circulaire du centre d'inertie $G_S$ autour de la Terre est uniforme.
         reasoning: |-

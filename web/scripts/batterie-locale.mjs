@@ -24,6 +24,7 @@ const ETAPES = [
   ["jetons : aucun usage arbitraire", ["node", "scripts/token-gate.mjs"]],
   ["liens entre fichiers", ["node", "scripts/liens-fichiers.mjs", "--porte"]],
   ["validate-content", ["node", "scripts/validate-content.mjs", "--strict", ...contenu]],
+  ["énoncés officiels (figures présentes, cliquet)", ["node", "scripts/enonces-officiels.mjs", "--porte"]],
   ["calculs numériques", ["node", "scripts/calculs-numeriques.mjs", "--porte"]],
   ["nombres affichés", ["node", "scripts/arithmetique-rendue.mjs", "--strict"]],
   ["constantes physiques", ["node", "scripts/constantes-physiques.mjs", "--porte"]],

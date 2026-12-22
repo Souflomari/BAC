@@ -198,6 +198,7 @@ entries:
     questions:
       - id: q1
         part: "I - Recopier le numéro de la question et écrire, parmi les affirmations proposées, la lettre qui correspond à la réponse juste (QCM)"
+        part_officiel: true
         stem: |-
           **(0,25 pt)** Lors de la propagation d'une onde :
 

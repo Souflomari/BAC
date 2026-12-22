@@ -35,6 +35,9 @@ import { useExerciseRevealIds, revealKey } from "@/lib/student-state";
 import { ExplicationPlayer } from "./ExplicationPlayer";
 import type { ExplicationResolue, ExplicationInteractive } from "@/lib/explications";
 import { frenchTypography } from "@/lib/frenchTypography";
+import { EnonceAvecFigures, noeudsFigures } from "./EnonceAvecFigures";
+import { NoteMaison } from "./NoteMaison";
+import type { FigureEnonce } from "@/lib/figuresEnonceServeur";
 
 function sessionLabel(session: string): string {
   if (session === "normale") return "Normale";
@@ -60,6 +63,7 @@ export function BankCard({
   notionId,
   explication = null,
   interactive = null,
+  figures,
 }: {
   entry: NotionBankEntry;
   /**
@@ -73,6 +77,8 @@ export function BankCard({
   explication?: ExplicationResolue | null;
   /** La figure interactive, quand elle existe — elle prime sur la vidéo. */
   interactive?: ExplicationInteractive | null;
+  /** Les figures que l'énoncé de l'entrée nomme (`[[figure:slug]]`). */
+  figures?: Record<string, FigureEnonce>;
 }) {
   const [open, setOpen] = useState(false);
   const hydrated = useHydrated();
@@ -90,6 +96,7 @@ export function BankCard({
   const pts = formatPts(entry.baremeTotal);
   const dur = entry.durationMin != null ? `~${entry.durationMin} min` : null;
   const bodyId = `bank-body-${entry.id}`;
+  const dessins = noeudsFigures(figures);
 
   return (
     <article
@@ -186,14 +193,19 @@ export function BankCard({
         <div id={bodyId} className="px-5 pb-6 bp-medium:px-6">
           {entry.intro && (
             <div className="pt-1">
-              <MdBlock className="[&_p]:text-body-lg">{entry.intro}</MdBlock>
+              <EnonceAvecFigures md={entry.intro} figures={dessins} Md={MdBlock} className="[&_p]:text-body-lg" />
             </div>
           )}
           {/* The attempt-first questions — the same contract + composite-id
               recorder as the summit exercises. `data-exercise` is what
               dom-truth's attempt-first guard targets, verbatim. */}
           <div data-exercise={entry.id} aria-label={entry.title} className="mt-2">
-            <AttemptFirstQuestions exerciseId={entry.id} questions={entry.questions} />
+            <AttemptFirstQuestions
+              exerciseId={entry.id}
+              questions={entry.questions}
+              figures={dessins}
+              apresTentatives={entry.noteMaison ? <NoteMaison md={entry.noteMaison} Md={MdBlock} /> : undefined}
+            />
           </div>
 
           {/* L'explication animée vient APRÈS les questions, jamais avant :

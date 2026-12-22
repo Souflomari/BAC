@@ -382,6 +382,7 @@ entries:
     questions:
       - id: q1a
         part: "1. Recopier le numéro de la question et répondre par vrai ou faux"
+        part_officiel: true
         stem: |-
           **1.1.** (0,25 pt) L'onde sonore est une onde transversale.
         reasoning: |-

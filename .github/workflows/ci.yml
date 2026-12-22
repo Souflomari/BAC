@@ -51,6 +51,8 @@ jobs:
           dirs=$(find ../content -mindepth 2 -maxdepth 2 -type d -not -path '*_media-test*' | sed 's|^\.\./||' | sort)
           test -n "$dirs"
           node scripts/validate-content.mjs --strict $dirs
+      - name: Énoncés du bac (figures présentes ; notes de la maison et figures en phrases, cliquet)
+        run: node scripts/enonces-officiels.mjs --porte
       - name: Calculs justes (égalités, nombres affichés, constantes physiques, barème sur 20)
         run: |
           node scripts/calculs-numeriques.mjs --porte

@@ -1768,7 +1768,7 @@ entries:
 
   # ── bk-2025-n-x3 — 2025 N, Exercice 3 (Partie 2) : decharge C-RL, piege etalon-de-temps ──
   - id: bk-2025-n-x3
-    title: "Décharge d'un condensateur dans un dipôle RL : ne pas confondre l'étalon de temps et la pseudo-période, puis bilan énergétique"
+    title: "Décharge d'un condensateur dans un dipôle RL"
     source:
       year: 2025
       session: normale
@@ -1822,18 +1822,17 @@ entries:
         énergétique) : $|E_{th}| = \frac12 C_0\left(U_0^2 - u_C(t_A)^2\right)
         = \frac12\times10^{-6}\times(100-49) = 2{,}55\times10^{-5}\ \text{J}$.
     intro: |-
-      **2- Décharge d'un condensateur dans un dipôle RL (examen national, session normale 2025, Exercice 3 — Partie 2).**
+      **2- Décharge d'un condensateur dans un dipôle RL**
 
-      Lorsque la tension entre les bornes du condensateur prend la valeur $u_C = U_0 = 10\ \text{V}$, on bascule l'interrupteur $K$ en position (2) à un instant pris comme nouvelle origine des dates $(t_0 = 0)$. Un système d'acquisition informatisé adéquat permet d'obtenir la courbe représentant la tension $u_C(t)$ (figure 3). Le circuit est le condensateur $C_0$ en série avec la bobine $(L, r)$ — pas de conducteur ohmique séparé.
+      Lorsque la tension entre les bornes du condensateur prend la valeur $u_C = U_0 = 10\ \text{V}$, on bascule l'interrupteur $K$ en position (2) à un instant pris comme nouvelle origine des dates $(t_0 = 0)$. Un système d'acquisition informatisé adéquat permet d'obtenir la courbe représentant la tension $u_C(t)$ (figure 3).
 
-      *Figure 3 (courbe) :* $u_C\ (\text{V})$ en fonction de $t$ (axe non chiffré en unité). Cadre de 10 divisions en abscisse ; ordonnées graduées $4, 0, -4$ (1 division $=4\ \text{V}$ ; les traits $\pm8\ \text{V}$ existent mais ne sont pas chiffrés) ; un trait pointillé horizontal non principal, étiqueté « $7$ », marque le niveau $u_C = 7\ \text{V}$.
+      [[figure:2025-n-x3-figure-3]]
+    note_maison: |-
+      **Le circuit.** Après la bascule, c'est le condensateur $C_0$ en série avec la bobine $(L, r)$, sans conducteur ohmique séparé. La valeur $C_0 = 1\ \mu\text{F}$ vient de la partie 1 du même exercice (question 1-2).
 
-      Oscillation pseudopériodique d'amplitude décroissante, tous les extrema tombant sur un trait principal sur deux : maximum initial $u_C(0) = +10\ \text{V}$ à $t=0$ ; premier minimum $\approx -8{,}3\ \text{V}$ à la division 2 ; deuxième maximum à la division 4, touchant **exactement** le pointillé $u_C = 7\ \text{V}$ — c'est l'instant $t_A$ ; à la division 5, le passage par zéro descendant qui suit — c'est l'instant $t_B$, soit une division ($T/4$) après $t_A$ ; deuxième minimum $\approx -5{,}9\ \text{V}$ à la division 6 ; troisième maximum $\approx 4{,}9\ \text{V}$ à la division 8 ; troisième minimum $\approx -4{,}1\ \text{V}$ à la division 10 (bord droit, fin du tracé).
-
-      Un repère à double flèche horizontale, étiqueté « $7\times10^{-5}\ \text{s}$ », est tracé entre le trait vertical de $t_B$ et le trait principal suivant : il couvre **exactement une division**, ni deux, ni quatre — c'est l'étalonnage de l'axe des temps (1 division $=7\times10^{-5}\ \text{s}$), pas la pseudo-période.
+      **Le piège de la figure 3.** La double flèche « $7\times10^{-5}\ \text{s}$ » couvre une seule division : c'est l'étalon de l'axe des temps, pas la pseudo-période. La pseudo-période se lit entre deux maxima consécutifs, soit quatre divisions.
     questions:
       - id: q1
-        part: "2- Décharge d'un condensateur dans un dipôle RL : établir le modèle"
         stem: |-
           **(0,5 pt)** Établir l'équation différentielle vérifiée par $u_C(t)$.
         reasoning: |-
@@ -1846,7 +1845,6 @@ entries:
           - math: '\boxed{\frac{d^2u_C}{dt^2} + \frac{r}{L}\frac{du_C}{dt} + \frac{1}{LC_0}\,u_C = 0}'
             note: "Division par LC0 ; forme standard du cas amorti (chapitre 6), r jouant seul le rôle de la résistance totale."
       - id: q2
-        part: "Exploiter la courbe : ne pas confondre l'étalon de temps et la pseudo-période"
         stem: |-
           **(0,5 pt)** En exploitant la courbe de la figure 3, déterminer la valeur de la pseudopériode des oscillations.
         reasoning: |-
@@ -1858,7 +1856,7 @@ entries:
             note: "Pseudo-periode ; coherente avec T0 = 2 pi sqrt(L C0) = 2,81e-4 s (L=2mH, Partie 3 du même sujet ; C0=1 microF, Partie 1)."
       - id: q3
         stem: |-
-          **(0,5 pt)** Déterminer, en exploitant la courbe de la figure 3, le signe de l'intensité du courant $i$ entre l'instant $t_A$ et l'instant $t_B$.
+          **(0,5 pt)** En exploitant la courbe de la figure 3, déterminer le signe de l'intensité du courant $i$ entre l'instant $t_A$ et l'instant $t_B$.
         reasoning: |-
           Chapitre 2 : $i = C_0\frac{du_C}{dt}$, le signe de $i$ suit donc directement le sens de variation de $u_C$. Entre $t_A$ (le deuxième maximum, sur le pointillé $7\ \text{V}$) et $t_B$ (le passage par zéro descendant qui suit, une division plus loin), la courbe est en train de **redescendre** depuis son maximum vers zéro : $u_C$ décroît, donc $\frac{du_C}{dt} < 0$.
 
@@ -1881,7 +1879,7 @@ entries:
             note: "Le terme u_C i se simplifie exactement : il ne reste que la dissipation par effet Joule dans r."
       - id: q5
         stem: |-
-          **(0,5 pt)** Calculer $|E_{th}|$, l'énergie dissipée par effet Joule dans le circuit entre les instants $t = 0$ et $t = t_A$.
+          **(0,5 pt)** Calculer $|E_{th}|$ l'énergie dissipée par effet Joule dans le circuit entre les instants $t = 0$ et $t = t_A$.
         reasoning: |-
           $t=0$ et $t_A$ sont tous deux des extrema de $u_C$ (le maximum initial et le deuxième maximum) : le courant y est nul dans les deux cas (chapitre 2), donc l'énergie totale y est purement électrique. L'énergie dissipée est la différence — chapitre 4, $r$ ne fait que dissiper, jamais restituer, cohérent avec le signe négatif trouvé à la question 3. $u_C(0) = U_0 = 10\ \text{V}$ (donné) et $u_C(t_A) = 7\ \text{V}$ (touche le pointillé, lu sur la figure 3) ; $C_0 = 1\ \mu\text{F}$ vient de la Partie 1 du même sujet (charge par générateur de courant, transcrite sous « Dipôle RC — réponse à un échelon de tension ».md) — un pont entre les deux parties du même exercice.
         steps:

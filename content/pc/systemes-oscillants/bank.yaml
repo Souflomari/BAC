@@ -497,6 +497,7 @@ entries:
             note: "On substitue : c'est bien la forme demandee."
       - id: q2a
         part: "2. En exploitant la conservation de l'énergie mécanique du pendule :"
+        part_officiel: true
         stem: |-
           **2-1.** (0,5 pt) Déterminer la vitesse angulaire maximale $\dot\theta_{max}$ du centre d'inertie $G$.
         reasoning: |-
@@ -896,6 +897,7 @@ entries:
             note: "Forme standard de l'oscillateur harmonique (chapitre 2)."
       - id: q2a
         part: '2. La solution de cette équation différentielle s''écrit $x(t) = X_m\cos\left(\dfrac{2\pi}{T_0}t+\varphi\right)$ avec $T_0$ la période propre de l''oscillateur.'
+        part_officiel: true
         stem: |-
           **2-1.** (0,75 pt) Déterminer les valeurs de : $T_0$, $X_m$ et $\varphi$.
         reasoning: |-
@@ -1083,6 +1085,7 @@ entries:
             note: "Forme canonique de l'oscillateur harmonique en rotation."
       - id: q2a
         part: '2. La solution de cette équation différentielle s''écrit sous la forme $\theta(t) = \theta_m\cos\left(\dfrac{2\pi}{T_0}t\right)$, avec $T_0$ la période propre de l''oscillateur.'
+        part_officiel: true
         stem: |-
           **2-1.** (0,5 pt) Établir que : $T_0 = 2\pi\sqrt{\dfrac{J_\Delta}{C}}$.
         reasoning: |-
@@ -1172,6 +1175,7 @@ entries:
             note: "Constante de torsion du fil."
       - id: q3a
         part: "3 — On prend la position d'équilibre du pendule comme référence de l'énergie potentielle de torsion (Ept=0) et le plan horizontal passant par G comme référence de l'énergie potentielle de pesanteur (Epp=0). En s'aidant du graphique de la figure 3 et en exploitant la conservation de l'énergie mécanique :"
+        part_officiel: true
         stem: |-
           **3-1.** (0,5 pt) Calculer $E_m$ l'énergie mécanique du système étudié.
         reasoning: |-

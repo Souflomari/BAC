@@ -137,7 +137,7 @@ entries:
   # ── bk-2022-n-x3 — 2022 N, Exercice 3 : urne à trois couleurs, quatre événements ──
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir la note éditoriale en tête.
   - id: bk-2022-n-x3
-    title: "Urne à trois couleurs — quatre probabilités par dénombrement"
+    title: "Urne à trois couleurs — quatre probabilités"
     source:
       year: 2022
       session: normale
@@ -159,14 +159,13 @@ entries:
         [[exercise:r-bac]] à R8) — recoupement assumé, voir note éditoriale
         en tête de fichier.
     intro: |-
-      **Calcul des probabilités (examen national, session normale 2022).**
+      **Calcul des probabilités**
 
-      Une urne contient dix boules : trois boules blanches, trois boules vertes et quatre boules rouges, indiscernables au toucher. On tire au hasard simultanément trois boules de l'urne.
-
-      Même point de méthode qu'à la question précédente : « simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) — chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
+      Une urne contient dix boules : trois boules blanches, trois boules vertes et quatre boules rouges indiscernables au toucher. On tire au hasard simultanément trois boules de l'urne.
+    note_maison: |-
+      « Simultanément » signale une **combinaison** (chapitre 6) pour compter les tirages, et l'indiscernabilité des boules donne l'**équiprobabilité** (chapitre 8) : chaque probabilité est un quotient de dénombrements sur le même dénominateur $\text{card}(\Omega)$, le nombre total de tirages possibles.
     questions:
       - id: q1
-        part: "Partie A — L'univers et un comptage direct"
         stem: |-
           **(0,75 pt)** Montrer que $p(A) = \dfrac{1}{6}$ ; où $A$ est l'évènement « N'obtenir aucune boule rouge »
         reasoning: |-
@@ -189,7 +188,6 @@ entries:
           - math: 'p(B) = \dfrac{2}{120} = \dfrac{1}{60}'
             note: "Même dénominateur 120 que pour toutes les questions de l'exercice."
       - id: q3
-        part: "Partie B — Un tirage « mixte » : le principe multiplicatif"
         stem: |-
           **(0,75 pt)** Montrer que $p(C) = \dfrac{1}{2}$ ; où $C$ est l'évènement « Obtenir exactement une boule rouge »
         reasoning: |-
@@ -204,7 +202,6 @@ entries:
           - math: 'p(C) = \dfrac{60}{120} = \dfrac{1}{2}'
             note: "Quotient de dénombrements, dénominateur 120."
       - id: q4
-        part: "Partie C — « Au moins » : réunir tous les cas favorables"
         stem: |-
           **(0,75 pt)** Calculer $p(D)$ ; où $D$ est l'évènement « Obtenir au moins deux boules rouges »
         reasoning: |-

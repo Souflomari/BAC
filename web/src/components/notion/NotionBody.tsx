@@ -758,7 +758,7 @@ export function NotionBody({
       // les figures que l'énoncé nomme, rendues ICI (c'est ici que sont les
       // SVG) par le même chemin qu'une figure de la leçon
       const figures: Record<string, ReactNode> = {};
-      for (const slug of slugsFiguresEnonce(ex.intro)) {
+      for (const slug of [ex.intro, ...ex.questions.map((q) => q.stem)].flatMap(slugsFiguresEnonce)) {
         const enonce = mediaStages[slug]?.enonce;
         const svg = svgBySlug[slug];
         if (enonce !== undefined && svg) {

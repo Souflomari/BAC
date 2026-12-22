@@ -230,6 +230,7 @@ entries:
             note: "Réponse aux deux expressions demandees."
       - id: q2
         part: "En exploitant la courbe de la figure 4"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Trouver les fréquences $F_p$ de la porteuse et $f_s$ de la tension modulante.
         reasoning: |-
@@ -576,6 +577,7 @@ entries:
             note: "Seule B est juste : A et D échangent porteuse et signal modulant (4 kHz revient a la porteuse, 200 Hz reviendrait au signal, pas l'inverse) ; C avance une valeur erronée (100 Hz) pour le signal modulant."
       - id: q2a
         part: "Répondre par vrai ou faux en justifiant"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** **a.** Le taux de modulation est $m = 0{,}4$.
         reasoning: |-

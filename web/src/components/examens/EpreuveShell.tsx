@@ -39,6 +39,9 @@ import { frenchTypography } from "@/lib/frenchTypography";
 import { ptsDepuisStem, formatPoints } from "@/lib/bareme";
 import { CLE_EXAMEN } from "@/lib/journal";
 import { notionHref } from "@/lib/subjects";
+import { EnonceAvecFigures, noeudsFigures } from "@/components/notion/EnonceAvecFigures";
+import { NoteMaison } from "@/components/notion/NoteMaison";
+import type { FigureEnonce } from "@/lib/figuresEnonceServeur";
 // Le pipeline markdown/KaTeX (MdBlock, ~126 ko gzip avec KaTeX) n'est PAS
 // importé statiquement (2026-09-06, HANDOFF §11.27). Sur 3G lente (400 kb/s)
 // et processeur ×4, le bouton « Commencer » était visible à 4–7 s et ignorait
@@ -54,6 +57,8 @@ const chargerMd = () => import("@/components/notion/AttemptFirstExercise");
 export interface ExamQuestionData {
   id: string;
   part?: string;
+  /** Le `part` porte encore du texte du sujet : visible pendant l'épreuve. */
+  partOfficiel?: boolean;
   stem: string;
   reasoning: string;
 }
@@ -68,6 +73,10 @@ export interface ExamExoData {
   titre: string;
   baremeTotal?: number;
   intro?: string;
+  /** Hors du sujet officiel : montée avec la correction seulement. */
+  noteMaison?: string;
+  /** Les figures que l'énoncé nomme (`[[figure:slug]]`). */
+  figures?: Record<string, FigureEnonce>;
   questions: ExamQuestionData[];
 }
 
@@ -224,6 +233,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
   setVerdicts: React.Dispatch<React.SetStateAction<Record<string, Verdict>>>;
   bareme: Map<string, number>;
 }) {
+  const figures = noeudsFigures(exo.figures);
   return (
     <li key={i} id={`exo-${i + 1}`} className="scroll-mt-40">
       <article data-exam-exo className="border-t-2 border-accent pt-5">
@@ -247,10 +257,14 @@ const ExerciceArticle = memo(function ExerciceArticle({
             <h2 className="min-w-0 break-words font-display text-h3 font-bold text-primary">
               {exo.exerciseLabel ?? `Exercice ${i + 1}`}
             </h2>
-            {/* Le sujet de l'exercice — jamais tronqué (HANDOFF §11.38). */}
-            <p className="mt-1 min-w-0 break-words text-body-sm text-secondary">
-              {exo.titre}
-            </p>
+            {/* Le sujet de l'exercice — jamais tronqué (HANDOFF §11.38). C'est
+                un titre de la maison, qui nomme souvent la méthode : comme le
+                libellé de partie, il n'arrive qu'avec la correction. */}
+            {enCorrection && (
+              <p className="mt-1 min-w-0 break-words text-body-sm text-secondary">
+                {exo.titre}
+              </p>
+            )}
           </div>
           {exo.baremeTotal != null && (
             <p className="col-start-2 text-body-sm text-secondary bp-medium:col-start-auto bp-medium:text-right">
@@ -265,7 +279,7 @@ const ExerciceArticle = memo(function ExerciceArticle({
         <div className="mt-6 space-y-6">
           {exo.intro && nbSujet > 0 && (
             <div className="bp-medium:pl-[5.75rem]">
-              <Md className="max-w-[72ch]">{exo.intro}</Md>
+              <EnonceAvecFigures md={exo.intro} figures={figures} Md={Md} className="max-w-[72ch]" />
             </div>
           )}
           {exo.questions.map((q, k) => {
@@ -284,12 +298,21 @@ const ExerciceArticle = memo(function ExerciceArticle({
                   {transcrit != null ? `${formatPoints(transcrit)} pt` : ""}
                 </p>
                 <div className="min-w-0 max-w-[72ch]">
-                  {q.part && (
-                    <p className="mb-1 text-caption font-semibold uppercase tracking-eyebrow text-secondary">
+                  {/* `part` est un titre de la maison : avec la correction
+                      seulement. Exception transitoire (`part_officiel`) : il
+                      porte une donnée du sujet, sans laquelle la question ne
+                      se fait pas. */}
+                  {(enCorrection || q.partOfficiel) && q.part && (
+                    <p
+                      className={cn(
+                        "mb-1 text-secondary",
+                        q.partOfficiel ? "text-body-sm" : "text-caption font-semibold uppercase tracking-eyebrow"
+                      )}
+                    >
                       <Md inline>{q.part}</Md>
                     </p>
                   )}
-                  <Md>{q.stem}</Md>
+                  <EnonceAvecFigures md={q.stem} figures={figures} Md={Md} />
 
                   {/* ATTEMPT-FIRST ABSOLU : le raisonnement n’entre dans
                       le DOM qu’en phase correction — dom-truth l’asserte. */}
@@ -366,6 +389,11 @@ const ExerciceArticle = memo(function ExerciceArticle({
             <p className="text-body-sm text-tertiary bp-medium:pl-[5.75rem]" aria-busy="true">
               Le sujet se prépare…
             </p>
+          )}
+          {enCorrection && exo.noteMaison && nbCorrige >= exo.questions.length && (
+            <div className="max-w-[72ch] bp-medium:pl-[5.75rem]">
+              <NoteMaison md={exo.noteMaison} Md={Md} />
+            </div>
           )}
           {enCorrection && (
             <p className="border-t border-subtle pt-3 text-body-sm bp-medium:pl-[5.75rem]">

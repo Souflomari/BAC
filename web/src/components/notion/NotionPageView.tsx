@@ -427,7 +427,7 @@ export function NotionPageView({
                 hidden
                 className="chapter-view"
               >
-                <ExerciseBank bank={bank!} />
+                <ExerciseBank bank={bank!} mediaSvgs={mediaSvgs} mediaStages={notion.mediaStages} />
                 {hasAnyContent && <LessonEnd next={nextNotion} currentSubject={meta.subject} />}
                 <ChapterTransport index={trailingChapterIndex} />
               </section>

@@ -240,6 +240,7 @@ entries:
     questions:
       - id: q1a
         part: "Partie I — L'équation $(E)\\ :\\ z^2 - (1+i)(1+m)z + 2im = 0$"
+        part_officiel: true
         stem: |-
           **(0,25 pt)** Montrer que le discriminant de l'équation $(E)$ est non nul.
         reasoning: |-
@@ -271,6 +272,7 @@ entries:
             note: "Signe + : (1+m)+(m−1) = 2m. Signe − : (1+m)−(m−1) = 2."
       - id: q2a
         part: "Partie I (suite) — On suppose $m = e^{i\\theta}$ avec $0 < \\theta < \\pi$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Déterminer le module et un argument de $z_1 + z_2$.
         reasoning: |-
@@ -413,6 +415,7 @@ entries:
     questions:
       - id: q1
         part: "Première partie — L'équation $(E)\\ :\\ z^3 - 2mz^2 + 2m^2 z - m^3 = 0$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Résoudre dans $\mathbb{C}$ l'équation $(E)$ (On remarque que $m$ est une solution de l'équation $(E)$).
         reasoning: |-
@@ -457,6 +460,7 @@ entries:
             note: "π/6−π/3=−π/6 ; cos(π/6)=√3/2, sin(π/6)=1/2."
       - id: q3
         part: "Deuxième partie — $A(a=m\\,e^{i\\pi/3})$, $B(b=m\\,e^{-i\\pi/3})$ ; $P$, $Q$, $R$ centres des rotations d'angle $\\pi/2$ ($O\\to A$, $A\\to B$, $B\\to O$)"
+        part_officiel: true
         stem: |-
           **(0,25 pt)** Montrer que les points $O$, $A$ et $B$ ne sont pas alignés.
         reasoning: |-
@@ -553,6 +557,7 @@ entries:
     questions:
       - id: q1
         part: "Partie I — L'équation $(E_m)\\ :\\ z^2 + mj^2 z + m^2 j = 0$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Vérifier que : $j^3 = 1$ et $1 + j + j^2 = 0$.
         reasoning: |-
@@ -612,6 +617,7 @@ entries:
             note: "Argument 3π/2 : c'est un imaginaire pur (axe imaginaire, direction −i)."
       - id: q4
         part: "Partie II — La transformation $\\varphi$ : $M(z)\\mapsto M'(z')$ avec $z' = (1+j)z$"
+        part_officiel: true
         stem: |-
           **(0,25 pt)** Déterminer la nature et les éléments caractéristiques de l'application $\varphi$.
         reasoning: |-
@@ -730,6 +736,7 @@ entries:
             note: "Viète, produit."
       - id: q3a
         part: "Partie II — $\\Omega(\\alpha)$, $M_1(z_1)$, $M_2(z_2)$ ; on suppose $\\alpha = m^2-2m$ avec $m\\in\\mathbb{R}$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Déterminer $z_1$ et $z_2$ en fonction de $m$.
         reasoning: |-
@@ -755,6 +762,7 @@ entries:
             note: "Trois points portés par la même droite (l'axe imaginaire) sont alignés."
       - id: q4a
         part: "Partie II (suite) — on suppose désormais que $O$, $M_1$, $M_2$ ne sont pas alignés"
+        part_officiel: true
         stem: |-
           **(0,25 pt)** Montrer que $\dfrac{z_1}{z_2}$ est un imaginaire pur si et seulement si $\mathrm{Re}\!\left(z_1\overline{z_2}\right) = 0$.
         reasoning: |-
@@ -976,6 +984,7 @@ entries:
             note: "Le coefficient est bien strictement positif : c'est une vraie forme exponentielle."
       - id: q3
         part: 'Partie II — $z_1 = m$, $z_2 = m(1+i)$ ; $M_3$ image de $O$ par $r\left(M_2, -\frac{\pi}{2}\right)$, $M_4$ image de $M_1$ par $h(O,k)$'
+        part_officiel: true
         stem: |-
           **(0,75 pt)** Calculer $z_3$ en fonction de $m$ et $z_4$ en fonction de $m$ et $k$
         reasoning: |-
@@ -1153,6 +1162,7 @@ entries:
             note: "Ensemble des solutions de (E)."
       - id: q1b
         part: "On suppose dans cette question que $a = i$, $b = e^{i\\frac{\\pi}{3}}$ et $c = a-b$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Écrire les deux solutions de l'équation $(E)$ sous forme exponentielle.
         reasoning: |-
@@ -1170,6 +1180,7 @@ entries:
             note: "Les deux solutions de (E), c puis a+b, sous forme exponentielle."
       - id: q2a
         part: "Le plan complexe $(O,\\vec{u},\\vec{v})$ : $A(a)$, $B(b)$, $C(c)$ non alignés ; $P(p)$ centre de la rotation d'angle $\\dfrac{\\pi}{2}$ qui transforme $B$ en $A$, $Q(q)$ centre de la rotation d'angle $\\left(-\\dfrac{\\pi}{2}\\right)$ qui transforme $C$ en $A$, $D(d)$ milieu de $[BC]$"
+        part_officiel: true
         stem: |-
           **(1 pt)** Montrer que : $2p = b+a+(a-b)i$ et $2q = c+a+(c-a)i$.
         reasoning: |-
@@ -1217,6 +1228,7 @@ entries:
             note: "Les deux conclusions combinées."
       - id: q3a
         part: "$E$ symétrique de $B$ par rapport à $P$, $F$ symétrique de $C$ par rapport à $Q$, $K$ milieu de $[EF]$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Montrer que l'affixe de $K$ est $k = a + \dfrac{i}{2}(c-b)$.
         reasoning: |-
@@ -1335,6 +1347,7 @@ entries:
             note: "Les deux écritures de u seront réutilisées : la première ici, la seconde à la question 2b."
       - id: q2a
         part: "Deux suites $(x_n)_{n\\in\\mathbb{N}}$ et $(y_n)_{n\\in\\mathbb{N}}$ : $x_0=1$, $y_0=0$, et pour tout $n\\in\\mathbb{N}$, $x_{n+1}=x_n-(2-\\sqrt3)y_n$ et $y_{n+1}=(2-\\sqrt3)x_n+y_n$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Montrer par récurrence que pour tout $n \in \mathbb{N}$, $x_n + i y_n = u^n$.
         reasoning: |-
@@ -1366,6 +1379,7 @@ entries:
             note: "Identification partie réelle / partie imaginaire ; (cos π/12)^n est réel."
       - id: q3a
         part: "Le plan complexe $(O;\\vec{e_1},\\vec{e_2})$ : pour tout entier naturel $n$, $A_n$ est le point d'affixe $u^n$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Déterminer les entiers $n$ pour lesquels les points $O$, $A_0$ et $A_n$ sont alignés.
         reasoning: |-
@@ -1813,6 +1827,7 @@ entries:
             note: "Résultat constant."
       - id: q3a
         part: "Partie II. $M(z)$ point d'affixe $z$. On pose $\\dfrac{b}{a}=\\lambda i$ avec $\\lambda=\\mathrm{Im}\\!\\left(\\dfrac{b}{a}\\right)$. $A(a)$, $B(b)$, $H(h)$ avec $\\dfrac{1}{h}=\\dfrac{1}{a}+\\dfrac{1}{b}$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Montrer que : $\dfrac{h}{b-a} = -\left(\dfrac{\lambda}{\lambda^2+1}\right)i$ puis en déduire que les droites $(OH)$ et $(AB)$ sont perpendiculaires.
         reasoning: |-
@@ -1844,6 +1859,7 @@ entries:
             note: "Chapitre 7 : rapport (des affixes de AH et AB) réel ⟺ alignement."
       - id: q4a
         part: "Soient $I(m)$ le milieu du segment $[OH]$ et $J(n)$ le milieu du segment $[HB]$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Montrer que : $\dfrac{n}{m-a} = -\lambda i$
         reasoning: |-
@@ -1942,6 +1958,7 @@ entries:
     questions:
       - id: q1
         part: "Partie 1 — L'équation $(E)\\ :\\ 2z^2 - 2(m+1+i)z + m^2 + (1+i)m + i = 0$"
+        part_officiel: true
         stem: |-
           **(0,5 pt)** Vérifier que le discriminant de l'équation $(E)$ est : $\Delta = (2im)^2$
         reasoning: |-
@@ -1969,6 +1986,7 @@ entries:
             note: "Signe − : m−im = m(1−i) ; on vérifie que (1−i)(m+i) redonne bien (1−i)m + (1+i) — même numérateur."
       - id: q1a2
         part: "Partie 2 — Plan complexe $(O,\\vec{e_1},\\vec{e_2})$ : $m\\in\\mathbb{C}\\setminus\\{0,1,i\\}$, $z_1=\\frac{1+i}{2}(m+1)$, $z_2=\\frac{1-i}{2}(m+i)$ ; $A(1)$, $B(i)$, $M(m)$, $M_1(z_1)$, $M_2(z_2)$"
+        part_officiel: true
         stem: |-
           **(0,25 pt)** Vérifier que : $z_1 = iz_2 + 1$
         reasoning: |-

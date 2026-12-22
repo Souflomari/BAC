@@ -257,6 +257,12 @@ export interface ExerciseQuestion {
   id: string;
   /** Optional part divider label ("Partie 1 — …"), rendered when it changes. */
   part?: string;
+  /**
+   * Banque : `part_officiel` — le `part` porte encore du texte du sujet (donnée,
+   * consigne). Il reste alors visible pendant l'épreuve, le temps que ce texte
+   * passe dans `intro` ou `stem` (docs/pipeline/enonces-officiels.md).
+   */
+  partOfficiel?: boolean;
   /** Question stem (markdown + KaTeX). Always visible. */
   stem: string;
   /** Expert reasoning (markdown + KaTeX). Rendered ONLY after the commit. */
@@ -378,6 +384,12 @@ export interface NotionBankEntry {
   /** Honest duration estimate from the barème weight (minutes). */
   durationMin?: number;
   intro?: string;
+  /**
+   * `note_maison` — ce qui n'est PAS dans le sujet officiel (conseil, piège,
+   * note de transcription). Markdown. Jamais visible pendant une épreuve :
+   * rendue avec la correction, et dans la banque après la tentative.
+   */
+  noteMaison?: string;
   questions: ExerciseQuestion[];
 }
 
@@ -745,6 +757,7 @@ export function loadNotion(id: string): NotionContent | null {
           bareme_total?: number;
           duration_min?: number;
           intro?: string;
+          note_maison?: string;
           questions?: Array<{ id?: string; part?: string; stem?: string; reasoning?: string }>;
         }>;
       } | null;
@@ -766,7 +779,7 @@ export function loadNotion(id: string): NotionContent | null {
                   }
                 }
               }
-              questions.push({ id: q.id, part: q.part, stem: q.stem, reasoning: q.reasoning, steps: steps.length > 0 ? steps : undefined });
+              questions.push({ id: q.id, part: q.part, partOfficiel: (q as { part_officiel?: boolean }).part_officiel === true, stem: q.stem, reasoning: q.reasoning, steps: steps.length > 0 ? steps : undefined });
             }
           }
           if (questions.length === 0) continue;
@@ -782,6 +795,7 @@ export function loadNotion(id: string): NotionContent | null {
             baremeTotal: typeof e.bareme_total === "number" ? e.bareme_total : undefined,
             durationMin: typeof e.duration_min === "number" ? e.duration_min : undefined,
             intro: typeof e.intro === "string" ? e.intro : undefined,
+            noteMaison: typeof e.note_maison === "string" && e.note_maison.trim() ? e.note_maison : undefined,
             questions,
           });
         }
