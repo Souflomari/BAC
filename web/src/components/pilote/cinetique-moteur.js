@@ -664,7 +664,7 @@ return monterLecon(root, (ctx) => {
   /* ---------- fin de séance ---------- */
   const bet = (k) => { const st = STEPS.find((s) => s.cle === k), j = S.first[k]; return (!st || j == null) ? null : !!st.pari.opts[j].juste; };
   function profileHTML() {
-    const { phrase, revoir } = ctx.bilan();
+    const { phrase } = ctx.bilan();
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "t_{1/2} à x_f/2"], ["q2", "la division par V"]];
     const res = Q.map(([k]) => ctx.juste(k));
@@ -677,7 +677,7 @@ return monterLecon(root, (ctx) => {
     const d = bet("points"); if (d != null) bets.push(d ? "tu avais prévu que la courbe s’infléchit" : "tu attendais une courbe qui garde son rythme");
     const e = bet("chaud-pari"); if (e != null) bets.push(e ? "tu savais que x_max ne change pas à chaud" : "x_max à chaud t’avait trompé");
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/cinetique/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Équations d’oxydoréduction : exercice 1.</li><li>Facteurs, excès : exercice 2.</li><li>Trempe, équivalence, x = n(I₂) : exercice 3.</li><li>v, tangente, 1/V : exercice 4.</li><li>t_{1/2}, moitié de la durée, excès : exercice 5.</li><li>σ et conductivité (PC, SM) : exercice 6.</li><li>Un sujet complet : exercice 7.</li><li>Chocs efficaces (PC, SM) : exercice 8.</li></ol></div>')}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Équations d’oxydoréduction : exercice 1.</li><li>Facteurs, excès : exercice 2.</li><li>Trempe, équivalence, x = n(I₂) : exercice 3.</li><li>v, tangente, 1/V : exercice 4.</li><li>t_{1/2}, moitié de la durée, excès : exercice 5.</li><li>σ et conductivité (PC, SM) : exercice 6.</li><li>Un sujet complet : exercice 7.</li><li>Chocs efficaces (PC, SM) : exercice 8.</li></ol></div>')}</details>`;
   }
 
   /* ---------- le curseur de l'instant, à `ralentit` ---------- */

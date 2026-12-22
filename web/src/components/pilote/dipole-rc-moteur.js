@@ -575,7 +575,7 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const {phrase,revoir}=ctx.bilan();
+  const {phrase}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','63 % sur une courbe qui descend'],['q2','la capacité équivalente'],['q3','τ = RC et les préfixes']];
   const res=Q.map(([k])=>ctx.juste(k));
@@ -590,7 +590,7 @@ function profileHTML(){
   const d=bet('double');if(d!=null)bets.push(d?'tu savais que seul le produit RC compte':'« R seul » ou « C seul » t’a tenté');
   const e=bet('energie-pari');if(e!=null)bets.push(e?'tu savais que l’énergie est quatre fois plus grande':'« l’énergie est proportionnelle à la tension » t’a tenté');
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/dipole-rc/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le saut de ${uCh} et le courant initial : les exercices 7 et 8.</li><li>Le débit constant : l’exercice 3. Les 63 % et les 37 % : l’exercice 8.</li><li>τ = <i>R</i>/<i>C</i> : les exercices 1 et 6. Les signes : les exercices 2 et 5.</li><li>Les graphes : les exercices 3 et 9. Les préfixes : les exercices 1 et 12.</li><li>L’énergie : l’exercice 12. Les divisions de l’oscilloscope : l’exercice 13. Le bac : l’exercice 14.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le saut de ${uCh} et le courant initial : les exercices 7 et 8.</li><li>Le débit constant : l’exercice 3. Les 63 % et les 37 % : l’exercice 8.</li><li>τ = <i>R</i>/<i>C</i> : les exercices 1 et 6. Les signes : les exercices 2 et 5.</li><li>Les graphes : les exercices 3 et 9. Les préfixes : les exercices 1 et 12.</li><li>L’énergie : l’exercice 12. Les divisions de l’oscilloscope : l’exercice 13. Le bac : l’exercice 14.</li></ol></div></details>`;
 }
 
 /* ---------- contrôles par étape ---------- */

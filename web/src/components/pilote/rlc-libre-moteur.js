@@ -402,7 +402,7 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const {phrase,revoir}=ctx.bilan();
+  const {phrase}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','R mise à tort dans la période propre'],['q2','l’énergie dissipée entre deux maxima']];
   const res=Q.map(([k])=>ctx.juste(k));
@@ -418,7 +418,7 @@ function profileHTML(){
   const h=bet('escalier-pari');if(h!=null)bets.push(h?'tu avais prévu que l’énergie se perd là où |i| est maximal':'tu n’avais pas prévu que l’énergie se perd là où |i| est maximal');
   const k=bet('entretien-pari');if(k!=null)bets.push(k?'tu savais que G rend l’énergie dissipée':'« G impose sa fréquence » ou « plus de charge au départ » t’a tenté');
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/rlc-libre/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${ix(bets.join(' ; '))}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${ix(revoir.join(' ; '))}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>La décharge comme en RC, et le montage : l’exercice 2. La période propre : l’exercice 1.</li><li>Les signes dans l’équation, et r oubliée : les exercices 3 et 6.</li><li>La phase et i(t) : l’exercice 4. L’énergie et T₀/2 : l’exercice 5.</li><li>L’entretien : l’exercice 6. Un sujet complet : l’exercice 7.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${ix(bets.join(' ; '))}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>La décharge comme en RC, et le montage : l’exercice 2. La période propre : l’exercice 1.</li><li>Les signes dans l’équation, et r oubliée : les exercices 3 et 6.</li><li>La phase et i(t) : l’exercice 4. L’énergie et T₀/2 : l’exercice 5.</li><li>L’entretien : l’exercice 6. Un sujet complet : l’exercice 7.</li></ol></div></details>`;
 }
 
 /* ---------- contrôles par étape ---------- */

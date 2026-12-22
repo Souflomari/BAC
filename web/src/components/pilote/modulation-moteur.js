@@ -528,7 +528,7 @@ Object.values(mots).forEach(m=>{m.d=pct(ix(m.d));});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const {phrase,revoir}=ctx.bilan();
+  const {phrase}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','le taux de modulation par les extrema'],['q2','la porteuse et le signal modulant sur un écran'],['q3','la capacité d’accord'],['q4','la qualité du détecteur']];
   const res=Q.map(([k])=>ctx.juste(k));
@@ -548,7 +548,7 @@ function profileHTML(){
     ['continue-pari','tu savais que C₂ ôte la composante continue','tu avais cru que C₂ bloque tout, ou garde la moyenne']];
   const bets=B.map(([k,a,b])=>{const r=bet(k);return r==null?null:r?a:b;}).filter(Boolean);
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/modulation/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${ix(bets.join(' ; '))}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${ix(revoir.join(' ; '))}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>L’onde électromagnétique, l’antenne, la célérité, la lumière : l’exercice 1.</li><li>Le multiplieur, A et m, les conditions de bonne qualité : l’exercice 2. La lecture d’un écran : l’exercice 3.</li><li>Le spectre : l’exercice 4. L’accord du circuit bouchon : l’exercice 5.</li><li>Le détecteur d’enveloppe : l’exercice 6. Les étages et la chaîne : l’exercice 7.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${ix(bets.join(' ; '))}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>L’onde électromagnétique, l’antenne, la célérité, la lumière : l’exercice 1.</li><li>Le multiplieur, A et m, les conditions de bonne qualité : l’exercice 2. La lecture d’un écran : l’exercice 3.</li><li>Le spectre : l’exercice 4. L’accord du circuit bouchon : l’exercice 5.</li><li>Le détecteur d’enveloppe : l’exercice 6. Les étages et la chaîne : l’exercice 7.</li></ol></div></details>`;
 }
 
 /* ---------- contrôles par étape : le curseur R du détecteur ---------- */

@@ -128,3 +128,21 @@ export function analyserQuestion({ zones, options }) {
   });
   return sortie;
 }
+
+/**
+ * Un éclair : un texte de la scène lisible pendant l'entrée d'une question, absent quand elle est posée, et qui donne la
+ * bonne réponse. `textes` : [texte, nombre d'images] ; `restent` : ce que l'écran montre une fois posé, et ce que
+ * l'étape d'avant montrait déjà (l'élève l'a lu : ce n'est pas une fuite nouvelle). Une seule image ne se lit pas.
+ */
+export function eclairs({ textes, restent, options }) {
+  const la = new Set([...restent].map(net));
+  const passes = textes.filter(([t, k]) => k >= 2 && !la.has(net(t)));
+  if (!passes.length) return [];
+  const longs = analyserQuestion({ zones: [{ nom: "un instant, avant la question", texte: passes.map(([t]) => t).join(" · ") }], options }).filter((x) => x.niveau === "porte").map((x) => x.msg);
+  if (longs.length) return longs;
+  // une réponse courte (« jaune », « 9 − 7i ») : le texte entier, égal à la bonne option et à aucune autre
+  const nu = (t) => normaliser(t).replace(/\s+/g, "").replace(/^[=≈]/, "");
+  const b = options.find((o) => o.ok);
+  return passes.filter(([t]) => b && nu(t).length > 1 && nu(t) === nu(b.t) && !options.some((o) => o !== b && nu(o.t) === nu(t)))
+    .map(([t]) => `la bonne réponse est écrite à l'écran (un instant, avant la question) : « ${net(t)} »`);
+}

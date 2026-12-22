@@ -606,7 +606,7 @@ return monterLecon(root, (ctx) => {
   /* ---------- fin de séance ---------- */
   const bet = (k) => { const st = STEPS.find((s) => s.cle === k), j = S.first[k]; return (!st || j == null) ? null : !!st.pari.opts[j].juste; };
   function profileHTML() {
-    const { phrase, revoir } = ctx.bilan();
+    const { phrase } = ctx.bilan();
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "le signe de a_{y} sur un axe montant"], ["q2", "la vitesse au sommet"], ["q3", "la portée varie comme v_{0}²"], ["q4", "O au sol : + h"]];
     const res = Q.map(([k]) => ctx.juste(k));
@@ -619,7 +619,7 @@ return monterLecon(root, (ctx) => {
     const d = bet("symetrie-pari"); if (d != null) bets.push(d ? "tu avais prévu que la descente dure autant que la montée" : "la durée de la descente t’avait surpris");
     const e = bet("angle-pari"); if (e != null) bets.push(e ? "tu savais que 30° et 60° ont la même portée" : "les deux angles complémentaires t’avaient surpris");
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/mouvement-plan/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>La vitesse horizontale et la chute, la masse, le sommet : exercice 7.</li><li>Composantes, signes, mouvement plan, équations différentielles : exercice 1.</li><li>Équations horaires et trajectoire, O au sol, repère descendant : exercice 2.</li><li>Flèche, portée, angles complémentaires, *v*_{0}² : exercice 3.</li><li>Lire *v*_{x}(*t*) et *v*_{y}(*t*), protocole : exercice 4.</li><li>Obstacle, zone d’arrivée, *v*_{0} minimale : exercice 5.</li><li>Plan incliné, point d’arrivée, vitesse en un point : exercice 6.</li></ol></div>')}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>La vitesse horizontale et la chute, la masse, le sommet : exercice 7.</li><li>Composantes, signes, mouvement plan, équations différentielles : exercice 1.</li><li>Équations horaires et trajectoire, O au sol, repère descendant : exercice 2.</li><li>Flèche, portée, angles complémentaires, *v*_{0}² : exercice 3.</li><li>Lire *v*_{x}(*t*) et *v*_{y}(*t*), protocole : exercice 4.</li><li>Obstacle, zone d’arrivée, *v*_{0} minimale : exercice 5.</li><li>Plan incliné, point d’arrivée, vitesse en un point : exercice 6.</li></ol></div>')}</details>`;
   }
 
   /* ---------- les deux curseurs de `tir` ---------- */

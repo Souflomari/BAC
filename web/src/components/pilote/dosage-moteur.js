@@ -757,7 +757,7 @@ return monterLecon(root, (ctx) => {
   /* ---------- fin de séance ---------- */
   const bet = (k) => { const st = STEPS.find((s) => s.cle === k), j = S.first[k]; return (!st || j == null) ? null : !!st.pari.opts[j].juste; };
   function profileHTML() {
-    const { phrase, revoir } = ctx.bilan();
+    const { phrase } = ctx.bilan();
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "sommet du pic de la dérivée"], ["q2", "indicateur pour une base faible"], ["q3", "pK_A à la demi-équivalence"]];
     const res = Q.map(([k]) => ctx.juste(k));
@@ -771,7 +771,7 @@ return monterLecon(root, (ctx) => {
     const e = bet("allure"); if (e != null) bets.push(e ? "tu avais prévu le saut sur la courbe" : "tu imaginais une droite");
     const f = bet("bande"); if (f != null) bets.push(f ? "tu avais prévu le virage précoce de l’hélianthine" : "le virage de l’hélianthine t’avait surpris");
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/dosage/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Équation, flèche unique et K : exercices 1 et 2. Montage : exercice 3.</li><li>Volumes égaux et rapport inversé dans C_A·V_A = C_B·V_E : exercice 4. Contenu du bécher : exercice 5.</li><li>pH = 7, tangentes et dérivée nulle : exercice 6.</li><li>Demi-équivalence et rapport [AH]/[A⁻] : exercices 7 et 8.</li><li>Indicateur coloré : exercice 9. Dilution, prélèvement et C_eq : exercices 10 et 11.</li><li>Synthèse type bac : exercice 12.</li></ol></div>')}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Équation, flèche unique et K : exercices 1 et 2. Montage : exercice 3.</li><li>Volumes égaux et rapport inversé dans C_A·V_A = C_B·V_E : exercice 4. Contenu du bécher : exercice 5.</li><li>pH = 7, tangentes et dérivée nulle : exercice 6.</li><li>Demi-équivalence et rapport [AH]/[A⁻] : exercices 7 et 8.</li><li>Indicateur coloré : exercice 9. Dilution, prélèvement et C_eq : exercices 10 et 11.</li><li>Synthèse type bac : exercice 12.</li></ol></div>')}</details>`;
   }
 
   /* ---------- contrôle curseur V_B libre à `rappel` (débloqué après réponse) ---------- */

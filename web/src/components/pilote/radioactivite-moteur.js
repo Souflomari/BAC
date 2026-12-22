@@ -565,7 +565,7 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const {phrase,revoir}=ctx.bilan();
+  const {phrase}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','désintégrés ou restants'],['q2','λ en s⁻¹ avant N₀ = a₀/λ'],['q3','activité et nombre de noyaux']];
   const res=Q.map(([k])=>ctx.juste(k));
@@ -578,7 +578,7 @@ function profileHTML(){
   const a=bet('alpha');if(a!=null)bets.push(a?'tu savais que α emporte 2 protons':'« α ne change que A » t’a tenté');
   const b=bet('bac-geste');if(b!=null)bets.push(b?'au bac, tu as écrit d’abord ce qui reste':'au bac, le piège « 95 % » t’a tenté');
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/radioactivite/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${revoir.join(' ; ')}.</p>`:''}${S.n0vu?'<p class="small">Le calcul de <i>N</i><sub>0</sub> depuis une masse : refais-le dans les exercices.</p>':''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Écrire une désintégration et nommer son type.</li><li>Demi-vie, λ, τ et leurs unités ; ${N0} depuis une masse, puis l’activité.</li><li>Un instant, un âge, le choix du radioélément ; un exercice complet au format du bac.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${bets.join(' ; ')}.</p>`:''}${S.n0vu?'<p class="small">Le calcul de <i>N</i><sub>0</sub> depuis une masse : refais-le dans les exercices.</p>':''}<div class="next"><div class="pari-k">Dans les exercices</div><ol><li>Écrire une désintégration et nommer son type.</li><li>Demi-vie, λ, τ et leurs unités ; ${N0} depuis une masse, puis l’activité.</li><li>Un instant, un âge, le choix du radioélément ; un exercice complet au format du bac.</li></ol></div></details>`;
 }
 
 /* ---------- contrôles par étape ---------- */

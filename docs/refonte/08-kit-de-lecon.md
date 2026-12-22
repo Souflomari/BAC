@@ -54,11 +54,11 @@ Trois façons de faire agir l'élève :
   « la bonne réponse » pour un lecteur d'écran). Rien d'autre ne change : ni le journal, ni le bilan. Si la leçon
   garde sa réponse pour plus loin (« Pari noté. »), `tranche: 'cle'` nomme l'étape qui la donne : la marque
   attend que l'élève l'ait atteinte, et se voit quand il revient. Si le retour renvoie à l'expérience de l'étape
-  (« Regarde… », le même pour toutes les options), `apresScene: true` : la marque paraît à la fin de `reveal`, ou tout
+  (« Regarde… », le même pour toutes les options), `apresScene: true` : la marque et `apres` paraissent à la fin de `reveal`, ou tout
   de suite si l'élève la passe ou a demandé moins de mouvement. Si aucune option, ou plusieurs, sont
   défendables : pas de `vrai`, et la raison en une phrase dans `sansMarque`. `pilotes-paris.mjs --porte` le tient.
-- **Le bilan de fin** : `const { phrase, revoir } = ctx.bilan();`. Il compte toutes les questions notées de la leçon
-  (`verifie` et `pari` avec une option `ok`), jamais un pari ; `revoir` donne les sujets manqués au premier essai. Une
+- **Le bilan de fin** : `const { phrase } = ctx.bilan();`. Il compte toutes les questions notées de la leçon
+  (`verifie` et `pari` avec une option `ok`) auxquelles l'élève a répondu, et dit combien il en reste ; jamais un pari. Une
   leçon ne recompte pas et ne réécrit pas la phrase (`pilotes-paris.mjs --porte`).
 - **`verifie`** : une question de compréhension, même forme qu'un `pari` à bonne réponse. C'est elle
   qu'on met dans l'étape `rappel` du milieu (règle A8).

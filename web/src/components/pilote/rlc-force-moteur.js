@@ -436,7 +436,7 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const {phrase,revoir}=ctx.bilan();
+  const {phrase}=ctx.bilan();
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','la droite de la bande passante'],['q2','l’impédance à la résonance'],['q3','Z = U/I avec deux valeurs efficaces']];
   const res=Q.map(([k])=>ctx.juste(k));
@@ -454,7 +454,7 @@ function profileHTML(){
   T('aigu-pari','tu avais prévu que le pic est plus large avec plus de résistance','tu avais cru qu’une résistance plus grande rend le pic plus aigu');
   T('surtension-pari','tu avais prévu que U_C dépasse U à la résonance','tu avais cru que U_C ne dépasse pas U');
   return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/rlc-force/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${ix(bets.join(' ; '))}.</p>`:''}${revoir.length?`<p class="small">À revoir : ${ix(revoir.join(' ; '))}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le rythme imposé, l’excitateur et le résonateur, la surtension : l’exercice 4. La fréquence propre N₀ : l’exercice 1.</li><li>Le déphasage et le décalage horaire : l’exercice 2. L’impédance et les valeurs efficaces : l’exercice 3.</li><li>La bande passante, Q et la résistance : l’exercice 5. La puissance : l’exercice 6.</li><li>Un sujet complet : les exercices 7 et 8.</li></ol></div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length?`<p class="small">Tes paris : ${ix(bets.join(' ; '))}.</p>`:''}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Le rythme imposé, l’excitateur et le résonateur, la surtension : l’exercice 4. La fréquence propre N₀ : l’exercice 1.</li><li>Le déphasage et le décalage horaire : l’exercice 2. L’impédance et les valeurs efficaces : l’exercice 3.</li><li>La bande passante, Q et la résistance : l’exercice 5. La puissance : l’exercice 6.</li><li>Un sujet complet : les exercices 7 et 8.</li></ol></div></details>`;
 }
 
 /* ---------- contrôles par étape : N et R, à crans ---------- */

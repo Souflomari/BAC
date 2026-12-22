@@ -581,7 +581,7 @@ return monterLecon(root, (ctx) => {
   /* ---------- fin de séance ---------- */
   const bet = (k) => { const st = STEPS.find((s) => s.cle === k), j = S.first[k]; return (!st || j == null) ? null : !!st.pari.opts[j].juste; };
   function profileHTML() {
-    const { phrase, revoir } = ctx.bilan();
+    const { phrase } = ctx.bilan();
     const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok)), pv = P.filter((s) => bet(s.cle) != null);
     const Q = [["q1", "les deux trajets de l’écho"], ["q2", "la définition d’une onde longitudinale"], ["q3", "le signe de y_{M}(t) = y_{S}(t − τ)"]];
     const res = Q.map(([k]) => ctx.juste(k));
@@ -594,7 +594,7 @@ return monterLecon(root, (ctx) => {
     const d = bet("photo-pari"); if (d != null) bets.push(d ? "tu avais vu que la photo est le geste retourné" : "la photo retournée t’avait surpris");
     const e = bet("echo-pari"); if (e != null) bets.push(e ? "tu savais que l’écho fait deux trajets" : "les deux trajets de l’écho t’avaient surpris");
     return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/ondes-progressives/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${ix(revoir.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Matière, énergie, milieu, transversale et longitudinale : exercice 1.</li><li>*τ* = *d*/*v*, conversions, front : exercice 2.</li><li>*y*_{M}(*t*) = *y*_{S}(*t* − *τ*), sens du mouvement, film de M : exercice 3.</li><li>Photos d’une corde : exercice 4.</li><li>Oscillogramme, montage : exercice 5.</li><li>Écho, deux micros, deux milieux : exercice 6.</li></ol></div>')}</details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${ix(bets.join(" ; "))}.</p>` : ""}${ix('<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div><ol><li>Matière, énergie, milieu, transversale et longitudinale : exercice 1.</li><li>*τ* = *d*/*v*, conversions, front : exercice 2.</li><li>*y*_{M}(*t*) = *y*_{S}(*t* − *τ*), sens du mouvement, film de M : exercice 3.</li><li>Photos d’une corde : exercice 4.</li><li>Oscillogramme, montage : exercice 5.</li><li>Écho, deux micros, deux milieux : exercice 6.</li></ol></div>')}</details>`;
   }
 
   /* ---------- le curseur de M, à `glisse-M` ---------- */

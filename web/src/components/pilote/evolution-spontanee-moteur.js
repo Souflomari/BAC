@@ -666,7 +666,7 @@ export function monterPilote(root) {
       return !st || j == null ? null : !!st.pari.opts[j].juste;
     };
     function profileHTML() {
-      const { phrase, revoir } = ctx.bilan();
+      const { phrase } = ctx.bilan();
       const P = STEPS.filter((s) => s.pari && !s.pari.opts.some((o) => o.ok));
       const pv = P.filter((s) => bet(s.cle) != null);
       const Q = [
@@ -685,7 +685,7 @@ export function monterPilote(root) {
       const jBac = ctx.juste("bac"); if (jBac != null) bets.push(jBac ? "au bac, tu es parti de Q_r,i" : "au bac, le premier geste (écrire Q_r,i) mérite d’être revu");
 
       return `<p class="res">${pct(ligne)}</p><a class="lien-exos" href="/pilote/evolution-spontanee/exercices">Faire les exercices →</a>
-<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${pct(ix(bets.join(" ; ")))}.</p>` : ""}${revoir.length ? `<p class="small">À revoir : ${pct(ix(revoir.join(" ; ")))}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div>${pct(ix(`<ol><li>Q_r renversé, solides ou exposants oubliés : l’exercice 1.</li><li>Q_r,i d’un mélange de solutions : l’exercice 2.</li><li>Seuil pris à 1, critère à l’envers : l’exercice 3.</li><li>K de deux couples : l’exercice 4.</li><li>Espèce ajoutée, dilution : l’exercice 5.</li><li>Équilibre, durée : l’exercice 6.</li><li>Un sujet du bac complet : l’exercice 7.</li></ol>`))}</div></details>`;
+<details class="detail"><summary>Voir le détail</summary><ul class="prof">${rows}</ul>${bets.length ? `<p class="small">Tes paris : ${pct(ix(bets.join(" ; ")))}.</p>` : ""}<div class="next"><div class="pari-k">Dans les exercices, piège par piège</div>${pct(ix(`<ol><li>Q_r renversé, solides ou exposants oubliés : l’exercice 1.</li><li>Q_r,i d’un mélange de solutions : l’exercice 2.</li><li>Seuil pris à 1, critère à l’envers : l’exercice 3.</li><li>K de deux couples : l’exercice 4.</li><li>Espèce ajoutée, dilution : l’exercice 5.</li><li>Équilibre, durée : l’exercice 6.</li><li>Un sujet du bac complet : l’exercice 7.</li></ol>`))}</div></details>`;
     }
 
     /* ---------- Contrôle interactif : le curseur de la quantité d'éthanoate ---------- */
