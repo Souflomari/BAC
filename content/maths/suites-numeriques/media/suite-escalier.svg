@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 643 600" width="643" height="600"
      font-family="'IBM Plex Sans', system-ui, sans-serif"
      role="img"
      aria-label="Construction en escalier de la suite récurrente u(n+1) = f(u_n), avec f(x) = 0,5x + 10 : un point de départ u0 que l’on peut faire glisser sur l’axe, l’escalier qui se reconstruit en direct, et qui converge toujours vers le même point fixe ℓ = 20 quel que soit u0.">

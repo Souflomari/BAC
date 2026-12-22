@@ -46,8 +46,8 @@ const SEUIL = 0.15;
 //  figure. Le compte doit monter d'exactement 1 — moins, la sonde est aveugle ;
 //  plus, elle compte autre chose au passage.
 const ESSAI_ROUGE = process.argv.includes("--essai-rouge");
-//  Cliquet : mesuré au 2026-09-20, APRÈS la campagne de la même journée.
-const CLIQUET = Number(process.env.CLIQUET_MARGES ?? 30);
+//  Cliquet : à zéro depuis le 22 décembre (55 étiquettes reprises, police de la CI). Il ne remonte pas.
+const CLIQUET = Number(process.env.CLIQUET_MARGES ?? 0);
 
 const fichiers = [];
 (function marcher(d) {

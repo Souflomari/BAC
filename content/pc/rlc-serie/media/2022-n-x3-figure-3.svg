@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 222" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : trois graphes côte à côte, notés (C1), (C2) et (C3), de la tension u_C en volts en fonction du temps en millisecondes, sur quadrillage. Graduations verticales : 12, 6, 0, −6 et −12 pour (C1) et (C3) ; 10, 5, 0, −5 et −10 pour (C2). Graduations horizontales : 5, 10 et 15 pour (C1) et (C2) ; 2,5, 7,5 et 12,5 pour (C3). Une courbe est tracée sur chaque graphe.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 520 222" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : trois graphes côte à côte, notés (C1), (C2) et (C3), de la tension u_C en volts en fonction du temps en millisecondes, sur quadrillage. Graduations verticales : 12, 6, 0, −6 et −12 pour (C1) et (C3) ; 10, 5, 0, −5 et −10 pour (C2). Graduations horizontales : 5, 10 et 15 pour (C1) et (C2) ; 2,5, 7,5 et 12,5 pour (C3). Une courbe est tracée sur chaque graphe.">
   <!--
     Sujet 2022 N, Exercice 3, figure 3, relevée sur le scan (page 6), cadres de 0 à 20 ms :
     (C1) 12 cos(2π t/10) ; (C2) −10 cos(2π t/10) ;

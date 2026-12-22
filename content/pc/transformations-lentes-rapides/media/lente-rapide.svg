@@ -81,8 +81,8 @@
         stroke="var(--figure-grid)" stroke-width="1"/>
 
   <!-- Note d'échelle — permanente, chrome (pas de spoiler pédagogique) -->
-  <text x="335" y="404" text-anchor="middle" font-size="10.5"
-        fill="var(--figure-ink-soft)">Écarts de durée non à l’échelle : une transformation « lente » peut prendre des minutes, des heures, voire bien plus.</text>
+  <text x="335" y="401" text-anchor="middle" font-size="10.5"
+        fill="var(--figure-ink-soft)">Écarts de durée non à l’échelle : une transformation « lente » peut prendre<tspan x="335" dy="14">des minutes, des heures, voire bien plus.</tspan></text>
 
   <!-- ══════════════════════════════════════════════════════
        STEP 1 — les axes (chrome neutre)
@@ -136,7 +136,7 @@
     <text x="260" y="55" text-anchor="middle" font-size="11.5"
           fill="var(--figure-ink)">transformation rapide</text>
 
-    <text x="310" y="150" text-anchor="start" font-size="11.5"
+    <text x="345" y="172" text-anchor="start" font-size="11.5"
           fill="var(--figure-ink-soft)">transformation lente</text>
   </g><!-- /step-2 -->
 
