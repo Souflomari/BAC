@@ -85,7 +85,7 @@ const STEPS=[
 /* ===== 1. l'énigme : le sentier ===== */
 {cle:'sentier-pari',beat:1,scene:'courbe',set:Z('sentier',{c1:1}),d:1,sujet:'deux trajets sur un même sentier',
   text:[`Un randonneur monte du village au refuge, ${T.SENT.km} km de sentier : il part à ${T.SENT.t0} h, arrive à ${T.SENT.t1} h, à son rythme.`,`Le lendemain, il redescend par le même sentier, de ${T.SENT.t0} h à ${T.SENT.t1} h, à un autre rythme.`,{t:'Un endroit où il passe à la même heure les deux jours…',fort:true}],
-  pari:{...BET([['existe, quel que soit son rythme',PARI_NOTE,1],['existe seulement s’il marche au même rythme les deux jours',PARI_NOTE],['n’existe que par chance',PARI_NOTE]]),
+  pari:{tranche:'sentier-curseur',...BET([['existe, quel que soit son rythme',PARI_NOTE,1],['existe seulement s’il marche au même rythme les deux jours',PARI_NOTE],['n’existe que par chance',PARI_NOTE]]),
     reveal:[{p:{c2:1},d:1600},{p:{cx:1},d:600},{p:{lect:1},d:400}],
     apres:{html:'Pose les deux jours sur un même graphique : un marcheur monte, un autre descend, le même jour.'}}},
 {cle:'sentier-curseur',beat:1,scene:'courbe',set:Z('sentier',{c1:1,c2:1,cx:1,lect:1,cur:1}),d:1,ctl:'r',need:()=>!!(S.rOk||S.rMontre),needLabel:'Essaie les trois rythmes',sujet:'le croisement quand le rythme change',

@@ -303,7 +303,7 @@ export function scenesA(ctx, O) {
       this.r3 = lab(R, 500, 440, "", "ci-l s-c", "middle", 26);
       // s21
       const S = this.S = E("g", {}, g);
-      E("rect", { x: 40, y: 108, width: 920, height: 252, rx: 4, class: "nofill k-dim", "stroke-width": 2 }, S);
+      E("rect", { x: 40, y: 108, width: 936, height: 252, rx: 4, class: "nofill k-dim", "stroke-width": 2 }, S);
       lab(S, 62, 148, "CH_{3}COOC_{2}H_{5} + HO^{−} → CH_{3}COO^{−} + C_{2}H_{5}OH", "ci-l s-ink", "start", 26);
       lab(S, 62, 186, `*n*_{0}(HO^{−}) = ${sciF(S21.n0, 0)} mol  ·  *V*_{0} = ${fr(S21.V0, 0)} mL  ·  éthanoate d’éthyle en excès`, "ci-l s-ink", "start", 24);
       this.sQ = [

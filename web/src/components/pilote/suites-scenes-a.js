@@ -103,7 +103,7 @@ scene("toile", {
     this.jR = Array.from({ length: JROWS }, () => { const gg = E("g", {}, this.jg); return { g: gg, l: fx(gg, 80, 0, "", "t-lab s-ink"), b: E("rect", { height: 15, class: "s-ink" }, gg), v: fx(gg, 0, 0, "", "t-lab s-ink", "start") }; });
     this.gs = fx(g, 60, 88, "", "t-lab2 s-ink");
     // les trois valeurs de w_n, écrites quand le pari tranche
-    this.wl = PAS_N.map((n, i) => fx(g, 780, 330 + i * 44, `*w*_{${ent(n)}} ≈ ${fr(PAS_V[i], 2)}`, "t-lab2 s-ink"));
+    this.wl = PAS_N.map((n, i) => fx(g, 750, 330 + i * 44, `*w*_{${ent(n)}} ≈ ${fr(PAS_V[i], 2)}`, "t-lab2 s-ink"));
   },
   render() {
     const p = this.p, R = this.repere(), { F, X, Y, U, x0, x1, y0, y1 } = R, f = F.f, fix = (v) => v.toFixed(1);

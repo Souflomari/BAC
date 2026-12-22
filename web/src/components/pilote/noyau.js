@@ -76,7 +76,31 @@ function show(el,o){el.style.opacity=o;}
    notre réglage ; le réglage (inline, `important`) s'efface quand l'écran s'élargit. */
 const PLANCHER=11,PETIT=matchMedia('(max-width: 639px)');
 const echelle=()=>{const m=svg.getScreenCTM();return m?Math.hypot(m.a,m.b):0;};
-function planchert(t,k){
+// Un exposant, un indice, une flèche de vecteur : un <tspan> en taille absolue (0,7 × la taille du texte) avec des
+// décalages en unités de la toile. Le plancher remontait le texte et pas lui : « x² » se lisait à 11 px avec un 2 de
+// 4 px. Quand le texte est plus grand que la taille pour laquelle ils ont été calculés (`t.__fs`), remonté par le
+// plancher ou par une feuille de style, tailles et décalages passent en em : ils suivent sa taille, `degonfler` compris. Une leçon qui règle déjà ses exposants (feuille de style, em, data-d0) est laissée telle quelle.
+// Grossi, un exposant monte un peu moins haut (× MONTEE) : il ne touche pas la ligne du dessus.
+const EXPOSANT=.78,MONTEE=.76;
+function exposants(t){
+  const L=[...t.querySelectorAll('tspan')],pris=L.filter(x=>x.__exp);
+  if(!pris.length&&!(PETIT.matches&&L.some(x=>x.hasAttribute('font-size'))))return;
+  const fs0=t.__fs||t.__fs0;
+  if(!PETIT.matches||!fs0||t.__mien==null&&parseFloat(getComputedStyle(t).fontSize)<=fs0*1.05){pris.forEach(x=>{const o=x.__exp;x.style.fontSize='';for(const a of ['dy','dx'])if(o[a]!=null)x.setAttribute(a,o[a]);x.__exp=null;});return;}
+  const num=(x,a)=>{const v=x.getAttribute(a);return v!=null&&/^-?[\d.]+$/.test(v)?+v:null;};
+  const neufs=L.filter(x=>!x.__exp),petits=neufs.filter(x=>num(x,'font-size')!=null&&num(x,'font-size')<fs0*.95);
+  if(!petits.length||neufs.some(x=>x.dataset.d0!=null)||petits.some(x=>Math.abs(parseFloat(getComputedStyle(x).fontSize)-num(x,'font-size'))>.5))return;
+  const m=L.some(x=>x.textContent==='→')?1:MONTEE;
+  neufs.forEach(x=>{const dy=num(x,'dy'),dx=num(x,'dx'),petit=petits.includes(x);if(!petit&&dy==null&&dx==null)return;
+    // la flèche d'un vecteur garde sa proportion : son décalage est calé sur la lettre qu'elle coiffe
+    const q=petit?num(x,'font-size')/fs0:1,taille=petit&&x.textContent!=='→'?Math.max(EXPOSANT,q):q;
+    x.__exp={dy:x.getAttribute('dy'),dx:x.getAttribute('dx')};
+    if(petit)x.style.fontSize=taille.toFixed(3)+'em';
+    if(dy!=null)x.setAttribute('dy',(dy*m/fs0/taille).toFixed(3)+'em');
+    if(dx!=null)x.setAttribute('dx',(dx/fs0/taille).toFixed(3)+'em');});
+}
+function planchert(t,k){remonter(t,k);exposants(t);}
+function remonter(t,k){
   const cur=t.style.getPropertyValue('font-size'),mien=t.__mien!=null&&cur===t.__mien&&t.style.getPropertyPriority('font-size')==='important';
   if(!PETIT.matches||!(k>0)){if(mien){t.style.removeProperty('font-size');if(t.__orig)t.style.fontSize=t.__orig;t.__mien=null;t.__orig=null;}if(t.__push){t.style.transform='';t.__push=0;}return;}
   if(mien&&t.__k===k)return;
@@ -92,6 +116,14 @@ function planchert(t,k){
 // plancher, une fois la scène posée.
 const POUSSEE_MAX=14;
 function visibleT(t,fin){let op=1,el=t;while(el&&el!==fin){const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return false;op*=Number(cs.opacity);el=el.parentElement;}return op>=.3;}
+// la boîte d'une ligne, sans ce que ses exposants et ses indices dépassent : leurs dessins tiennent dans la hauteur du
+// texte, seules leurs boîtes en sortent, et deux lignes d'une pile se repousseraient pour rien
+function boite(t){
+  const r=t.getBoundingClientRect(),L=[...t.querySelectorAll('tspan')];if(!L.some(x=>x.__exp))return r;
+  const C=L.filter(x=>x.textContent.trim()&&!x.style.fontSize).map(x=>x.getBoundingClientRect());if(!C.length)return r;
+  const top=Math.min(...C.map(c=>c.top)),bottom=Math.max(...C.map(c=>c.bottom));
+  return {left:r.left,right:r.right,width:r.width,top,bottom,height:bottom-top};
+}
 function degonfler(){
   if(!PETIT.matches||!curScene)return;const k=echelle();if(!(k>0))return;
   const T=[];curScene.g.querySelectorAll('text').forEach(t=>{if(t.textContent.trim()&&visibleT(t,svg))T.push(t);});
@@ -101,7 +133,7 @@ function degonfler(){
   const cle=t=>(parseFloat(getComputedStyle(t).fontWeight)>=600?1e6:0)+(t.__fs0||t.__fsu||0)*1e3-t.textContent.length;
   const reste=t=>t.__mien!=null&&t.__fsu>t.__fs0+.05;
   for(let tour=0;tour<14;tour++){
-    const R=T.map(t=>t.getBoundingClientRect()),vic=new Set(),pousse=new Map();
+    const R=T.map(boite),vic=new Set(),pousse=new Map();
     for(let i=0;i<T.length;i++){const a=R[i];if(a.width<1)continue;
       for(let j=i+1;j<T.length;j++){const c=R[j];if(c.width<1)continue;
         const w=Math.min(a.right,c.right)-Math.max(a.left,c.left),h=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);
@@ -122,7 +154,9 @@ function planTexte(t){touches.add(t);if(!rafT)rafT=requestAnimationFrame(()=>{ra
 function tousLesTextes(){svg.querySelectorAll('text').forEach(planTexte);}
 const obsTexte=new MutationObserver(recs=>{for(const r of recs){
   if(r.type==='attributes'){const t=r.target;if(t.tagName==='text'&&!(t.__mien!=null&&t.style.getPropertyPriority('font-size')==='important'&&t.style.getPropertyValue('font-size')===t.__mien))planTexte(t);continue;}
-  if(r.target.tagName==='text'||r.target.tagName==='tspan')continue;
+  // un texte réécrit (une valeur qui défile) : ses exposants neufs se règlent avant l'image suivante
+  if(r.target.tagName==='text'){exposants(r.target);continue;}
+  if(r.target.tagName==='tspan')continue;
   r.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='text')planTexte(n);else if(n.querySelectorAll)n.querySelectorAll('text').forEach(planTexte);});}});
 obsTexte.observe(svg,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
 const surEchelle=()=>{touches.clear();tousLesTextes();};

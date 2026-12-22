@@ -735,7 +735,7 @@ const STEPS=[
 /* ===== 3. les trous ===== */
 {cle:'trou',beat:3,scene:'table',set:{demo:0,gap:0,jump:0},
   text:['Un astronome a besoin de 16 × 3.','Problème : où est 3 dans la table ?'],
-  pari:{sansMarque: "les trois retours acceptent leur option : la question ouvre la recherche, elle ne demande pas laquelle est vraie", reveal:[{p:{gap:1},d:1100}],...BET([['Entre 2 et 4','Justement : entre 2 et 4, il n’y a aucune case. Ni 3, ni 5, ni 6, ni 7. La table est trouée.'],['À un pas et demi, environ','Bien vu : il faudrait des demi-pas, des dixièmes de pas… La table, elle, saute de 2 à 4.'],['Nulle part','Exact. Et c’est le cas de presque tous les nombres. Napier va boucher ces trous.']])}},
+  pari:{sansMarque: "les trois options se défendent : 3 est entre 2 et 4, son logarithme est à un pas et demi environ, et la table n’a aucune case pour lui", reveal:[{p:{gap:1},d:1100}],...BET([['Entre 2 et 4','Justement : entre 2 et 4, il n’y a aucune case. Ni 3, ni 5, ni 6, ni 7. La table est trouée.'],['À un pas et demi, environ','Bien vu : il faudrait des demi-pas, des dixièmes de pas… La table, elle, saute de 2 à 4.'],['Nulle part','Exact. Et c’est le cas de presque tous les nombres. Napier va boucher ces trous.']])}},
 {cle:'pas',beat:3,scene:'fine',set:{pts:0,m70:0,m140:0,m110:0,m196:0,m306:0,sumA:0,sumB:0},seq:[{p:{pts:1},d:4000,w:300},{p:{m110:1},d:900,w:400},{p:{m196:1},d:900,w:700}],
   text:['L’idée de Napier : des pas minuscules. Au lieu de doubler, on multiplie par 1,01 à chaque pas : on grandit de 1 %.',
     {t:'Chaque point est un pas de plus : la table a maintenant des centaines de cases. (Napier prenait 0,9999999 : une précision folle.)',a:0},
