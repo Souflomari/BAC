@@ -87,7 +87,7 @@ export function renderPrisme(sc, p) {
     b.xB.forEach((q, i) => { const x = X(i ? SPECTRE.haut : SPECTRE.bas); setL(q.l, x, yb - 70, x, yb + 6); setT(q.t, x, yb - 84); setFx(q.t, `${fr(nm(i ? SPECTRE.haut : SPECTRE.bas), 0)} nm`); });
     setT(b.xC, (X(SPECTRE.bas) + X(SPECTRE.haut)) / 2, yb - 122); setFx(b.xC, "ordre des couleurs : " + SPECTRE.couleurs.join(", "));
     setT(b.xUV, (X(SPECTRE.axeMin) + X(SPECTRE.bas)) / 2, yb + 78); setT(b.xIR, (X(SPECTRE.haut) + X(SPECTRE.axeMax)) / 2 + 6, yb + 78);
-    b.xJ.forEach((q, i) => { const x = X(i ? SPECTRE.jaune23 : SPECTRE.jaune21); q.m.setAttribute("cx", x.toFixed(1)); q.m.setAttribute("cy", yb); setL(q.r, x, yb + 8, x, yb + 106 + (1 - i) * 36); setT(q.t, x - 4, yb + 130 + (1 - i) * 36); });
+    b.xJ.forEach((q, i) => { const x = X(i ? SPECTRE.jaune23 : SPECTRE.jaune21); q.m.setAttribute("cx", x.toFixed(1)); q.m.setAttribute("cy", yb); setL(q.r, x, yb - 8, x, yb - 24); q.t.setAttribute("text-anchor", i ? "end" : "start"); setT(q.t, x + (i ? 3 : -3), yb - 32); });
     return;
   }
   /* le prisme, la lumière entrante */

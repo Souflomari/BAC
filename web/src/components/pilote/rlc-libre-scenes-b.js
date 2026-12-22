@@ -219,7 +219,7 @@ scene("courbe", {
       this.bT.set(X(0), X(S23.nT), Y(-10) + 40, `*T*_{0} = ${fr(S23.T0 * MS, 1)} ms`); show(this.bT.g, p.rep);
       const dc = S23.tc / S23.divT;
       setL(this.bCl, X(dc), Y(10), X(dc), Y(-10)); setC(this.bCd, X(dc), Y(f(dc)));
-      setFx(this.bCt, `*u*_{C} = ${fr(S23.ucLu, 1)} V (calculée)`); setT(this.bCt, X(dc) - 18, Y(f(dc)) - 8); show(this.bC, p.tc);
+      setFx(this.bCt, `*u*_{C} = ${fr(S23.ucLu, 1)} V (calculée)`); setT(this.bCt, X(dc) + 120, Y(10) - 14); show(this.bC, p.tc);
       const lignes = [`*E*_{t} = ${sciRF(S23.Et)} J`, `*E*_{e} = ${sciRF(S23.Ee)} J`, `*E*_{m} = ${sciRF(S23.Em)} J`];
       this.bEt.forEach((t, j) => { setFx(t, lignes[j]); setT(t, 130, 600 + 36 * j); }); show(this.bE, p.en);
       show(this.bCoin, 1);
