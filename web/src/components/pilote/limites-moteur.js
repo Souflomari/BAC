@@ -16,6 +16,7 @@
  * calculée n'est tapée à la main : elle sort d'un calcul de limites-outils.js.
  */
 import { monterLecon } from "./noyau";
+import { AUTREMENT } from "./limites-autrement";
 import * as T from "./limites-outils";
 import { scenesA } from "./limites-scenes-a";
 import { scenesC } from "./limites-scenes-c";
@@ -394,7 +395,7 @@ const CTL={
       hooks.frame=sync;
       clearTimeout(minuteur);minuteur=setTimeout(()=>{const st=ctx.etape();if(st&&st.cle==='cuve-curseur')dispo();},20000);}},
 };
-return {BEATS,STEPS,CTL,mots,profileHTML,
+return {BEATS,STEPS,CTL,mots,autrement:AUTREMENT,profileHTML,
   reset(){resetS();},
   plain:s=>s.replace(/\+∞/g,' plus l’infini').replace(/−∞/g,' moins l’infini').replace(/ℓ/g,' ℓ ').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à ').replace(/≠/g,' différent de '),
   demonter(){boucle++;clearTimeout(minuteur);}};
