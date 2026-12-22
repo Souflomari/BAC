@@ -79,8 +79,8 @@ scene("circuit", {
     }
     antenne(Ou, bx(0) + 75, by + bh - 14, 60);
     { const x = bx(1); path(Ou, `M${x + 18} ${by + 44} H${x + 24}`); bobine(Ou, x + 24, by + 44, 102, 4); path(Ou, `M${x + 126} ${by + 44} H${x + 132}`); w(Ou, x + 24, by + 44, x + 24, by + 74); w(Ou, x + 126, by + 44, x + 126, by + 74); cond(Ou, x + 75, by + 94, true, 22, 7); w(Ou, x + 24, by + 74, x + 24, by + 94); w(Ou, x + 24, by + 94, x + 53, by + 94); w(Ou, x + 97, by + 94, x + 126, by + 94); w(Ou, x + 126, by + 74, x + 126, by + 94); }
-    { const x = bx(2); w(Ou, x + 12, by + 65, x + 28, by + 65); diode(Ou, x + 28, by + 65); w(Ou, x + 66, by + 65, x + 138, by + 65); w(Ou, x + 92, by + 65, x + 92, by + 80); cond(Ou, x + 92, by + 88, true, 18, 6); w(Ou, x + 92, by + 94, x + 92, by + 112); resis(Ou, x + 122, by + 92, true, 36, 8); w(Ou, x + 122, by + 65, x + 122, by + 74); }
-    { const x = bx(3); w(Ou, x + 14, by + 65, x + 58, by + 65); cond(Ou, x + 67, by + 65, false, 20, 7); w(Ou, x + 76, by + 65, x + 136, by + 65); w(Ou, x + 110, by + 65, x + 110, by + 80); resis(Ou, x + 110, by + 98, true, 36, 8); }
+    { const x = bx(2); w(Ou, x + 12, by + 65, x + 28, by + 65); diode(Ou, x + 28, by + 65); w(Ou, x + 66, by + 65, x + 138, by + 65); w(Ou, x + 92, by + 65, x + 92, by + 80); cond(Ou, x + 92, by + 88, true, 18, 6); w(Ou, x + 92, by + 94, x + 92, by + 122); resis(Ou, x + 122, by + 92, true, 36, 8); w(Ou, x + 122, by + 65, x + 122, by + 74); w(Ou, x + 122, by + 110, x + 122, by + 122); w(Ou, x + 12, by + 122, x + 138, by + 122); }
+    { const x = bx(3); w(Ou, x + 14, by + 65, x + 58, by + 65); cond(Ou, x + 67, by + 65, false, 20, 7); w(Ou, x + 76, by + 65, x + 136, by + 65); w(Ou, x + 110, by + 65, x + 110, by + 80); resis(Ou, x + 110, by + 98, true, 36, 8); w(Ou, x + 110, by + 116, x + 110, by + 122); w(Ou, x + 14, by + 122, x + 136, by + 122); }
     hp(Ou, bx(4) + 30, by + bh / 2, 0.8);
     ["antenne", "accord", "détection", "C en série", "haut-parleur"].forEach((n, i) => lab(Ou, bx(i) + bw / 2, by + bh + 38, n, "rl-s s-c", "middle", 22));
     this.oSig = E("g", {}, Ou);

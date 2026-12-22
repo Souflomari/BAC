@@ -94,7 +94,7 @@ const BEATS=[
 
 /* ---------- le retour de ce que l'élève avait parié sur le cadran ---------- */
 function rappelCadran(){const j=S.first['cadran-pari'];if(j==null)return '';
-  return j===1?'Tu avais prévu que le son du haut-parleur est celui d’une voix, bien en dessous de 540 kHz.':'Tu avais pensé à autre chose : le son du haut-parleur reste celui de la voix, et 540 kHz est un autre nombre.';}
+  return j===1?'Tu avais prévu que le son du haut-parleur est celui d’une voix, bien en dessous de '+f540+' kHz.':'Tu avais pensé à autre chose : le son du haut-parleur reste celui de la voix, et '+f540+' kHz est un autre nombre.';}
 
 /* ---------- les citations du bac, recopiées mot pour mot de docs/sujets/pc/ondes-em-modulation.md ---------- */
 const copie=(...l)=>`<div class="mo-copie">${l.map(x=>`<p>${x}</p>`).join('')}</div>`;
@@ -212,7 +212,7 @@ const STEPS=[
     [`${ik}·P_m·U₀[1 + S_m cos(2π f_s t)] cos(2π F_p t)`,false,'Tu as oublié de diviser S_m par U₀ en mettant U₀ en facteur. Le facteur 1 du crochet vient de U₀/U₀.','Après avoir mis U₀ en facteur, que devient le terme S_m cos(2π f_s t) ?']])}},
 {cle:'role-U0',beat:6,scene:'courbe',set:AM({env:1,lab:1,tit:'Pourquoi U₀ ?',sub:''}),sujet:'le rôle de la composante continue U₀',
   text:['L’amplitude de u_s vaut k·P_m·(U₀ + s(t)).','Imagine qu’on supprime U₀.'],
-  pari:{label:'Sans U₀, l’enveloppe de u_s…',reveal:[{p:{g0:1},d:1300}],
+  pari:{label:'Sans U₀, l’enveloppe de u_s…',reveal:[{p:{gh:1},d:500},{p:{U0:0},d:1800}],
     apres:{html:'<p>k·P_m·s(t) serait tantôt positive, tantôt négative ; or une amplitude ne peut pas être négative : l’enveloppe devient |s(t)|, deux fois plus rapide, qui n’a plus la forme de s(t). On ajoute U₀ pour que U₀ + s(t) reste positive : c’est la première étape de la modulation ; la seconde est la multiplication.</p>'},
     ...VF([
     ['prend la forme de |s(t)|',true,'Oui : l’amplitude négative se lit en valeur absolue, donc l’enveloppe est |s(t)|.'],
@@ -253,7 +253,7 @@ const STEPS=[
     ...VF([
     ['(U_max − U_min)/(U_max + U_min)',true,'Oui : U_max − U_min = 2Am et U_max + U_min = 2A, donc le rapport vaut m.'],
     ['(U_max − U_min)/U_max',false,'Tu as divisé par U_max seul. Le dénominateur est U_max + U_min, qui vaut 2A.','Que vaut U_max + U_min, en fonction de A ?'],
-    ['(U_max + U_min)/(U_max − U_min)',false,'Tu as inversé le rapport : il serait plus grand que 1. Le taux d’une bonne modulation est plus petit que 1.','Le taux m est-il plus petit ou plus grand que 1, pour une bonne modulation ?']])}},
+    ['(U_max + U_min)/(U_max − U_min)',false,'Tu as inversé le rapport. U_max − U_min vaut 2Am et U_max + U_min vaut 2A : c’est la somme qui divise.','Que vaut U_max − U_min, en fonction de A et de m ?']])}},
 {cle:'taux-num',beat:7,scene:'courbe',set:AM({env:1,ext:1,tit:'Le taux de modulation, lu',sub:`${fr(SENS_B,0)} V par division · U₀ = ${U0v} V`}),sujet:'A et m lus sur l’écran',
   text:[`Les traits marquent les niveaux des renflements et des resserrements. Lis-les, à ${fr(SENS_B,0)} V par division.`],
   pari:{label:'A et m valent :',reveal:[{p:{vext:1},d:800},{p:{aline:1},d:800}],
@@ -269,7 +269,7 @@ const STEPS=[
   verifie:{...VF([
     [`m = ${d2(RAP.m)} ; ${fr(RAP.fs/1e3,1)} kHz`,true,`Oui : m = S_m/U₀ = ${d2(RAP.m)}, et l’enveloppe se répète à la fréquence du message, ${fr(RAP.fs/1e3,1)} kHz.`],
     [`m = ${d2(RAP.m)} ; ${fr(RAP.Fp/1e6,1)} MHz`,false,'Tu as donné à l’enveloppe la fréquence de la porteuse. L’enveloppe suit le message : sa fréquence est f_s.','L’enveloppe se répète-t-elle au rythme de la porteuse, ou à celui du message ?'],
-    [`m = ${d1(RAP.mFaux)} ; ${fr(RAP.Fp/1e6,1)} MHz`,false,'Tu as renversé le taux, U₀/S_m, et donné à l’enveloppe la fréquence de la porteuse. m = S_m/U₀ ; l’enveloppe suit le message.','Le taux est-il S_m/U₀ ou U₀/S_m ? Une bonne modulation donne-t-elle m plus grand que 1 ?']])}},
+    [`m = ${d1(RAP.mFaux)} ; ${fr(RAP.Fp/1e6,1)} MHz`,false,'Tu as renversé le taux, U₀/S_m, et donné à l’enveloppe la fréquence de la porteuse. m = S_m/U₀ ; l’enveloppe suit le message.','Dans le taux, laquelle des deux tensions divise l’autre ? Et qui donne son rythme à l’enveloppe ?']])}},
 {cle:'surmod-pari',beat:8,scene:'courbe',set:AM({env:1,gh:1,tit:'On baisse U₀',sub:`S_m = ${Smv} V · U₀ : ${U0v} → ${d1(U0_SURMOD)} V`}),
   text:[`On garde S_m = ${Smv} V et on baisse la composante continue U₀ de ${U0v} à ${d1(U0_SURMOD)} V.`,'On module donc plus fort.','Les pointillés montrent l’enveloppe actuelle.'],
   pari:{label:`Avec U₀ = ${d1(U0_SURMOD)} V, l’enveloppe…`,reveal:[{p:{U0:U0_FRONTIERE},d:1300},{p:{zero:1},d:600},{p:{att:1},d:600},{p:{U0:U0_SURMOD,zero:0},d:1300},{p:{ghS:1},d:800}],
@@ -406,14 +406,14 @@ const STEPS=[
 
 /* ===== 13. retour à l'énigme ===== */
 {cle:'retour',beat:13,scene:'circuit',set:CI({ouv:1,sigs:1,tit:'Le même poste, ouvert',sub:`réglé sur ${f540} kHz`}),
-  text:()=>[rappelCadran(),`${f540} kHz est la fréquence de la porteuse de la station. La voix est dans son amplitude.`,'Le circuit d’accord garde 540 kHz parmi toutes les ondes reçues ; la diode et le condensateur suivent l’enveloppe ; le condensateur en série ôte la composante continue.',{t:'La porteuse transporte, l’amplitude porte le message.',fort:true}]},
+  text:()=>[rappelCadran(),`${f540} kHz est la fréquence de la porteuse de la station. La voix est dans son amplitude.`,`Le circuit d’accord garde ${f540} kHz parmi toutes les ondes reçues ; la diode et le condensateur suivent l’enveloppe ; le condensateur en série ôte la composante continue.`,{t:'La porteuse transporte, l’amplitude porte le message.',fort:true}]},
 
 /* ===== 14. au bac ===== */
 {cle:'bac',beat:14,scene:'courbe',set:BAC({tit:'Sujet 2023 N, Ex. 3, §3',sub:'figure 5'}),sujet:'le premier geste devant un oscillogramme sans valeurs chiffrées',
   text:['Bac PC 2023, session normale, exercice 3, §3 : la question 3-1 (0,5 pt) porte sur la figure 5.'],
   html:()=>copie('« La courbe de la figure 5 représente l’évolution temporelle de la tension u(t) associée à un signal modulé en amplitude. L’expression mathématique de u(t) est de la forme : u(t) = <i>A</i>(1 + <i>m</i>.cos(2π f_s.<i>t</i>)).cos(2π f_p.<i>t</i>) avec <i>A</i> est une constante, <i>m</i> est le taux de modulation, f_s et f_p sont respectivement les fréquences du signal modulant et de la porteuse. »','« 3-1. (0,5) Choisir la bonne proposition : »'),
   pari:{label:'Pour 3-1, premier geste :',reveal:[{p:{etal:1},d:900}],
-    apres:{html:'<p>Chaque flèche du repère couvre une division : 1 division = 1 ms en temps, 2 V en tension.</p>'},
+    apres:{html:`<p>Chaque flèche du repère couvre une division : 1 division = ${fr(S23.divT*1e3,0)} ms en temps, ${fr(S23.divV,0)} V en tension.</p>`},
     ...VF([
     ['lire l’échelle du repère, 1 ms et 2 V par division',true,'Oui : les flèches « 2V » et « 1 ms » couvrent chacune une division. Elles donnent l’échelle, pas une période.'],
     ['lire T_s = 1 ms sur la flèche « 1 ms »',false,'Tu as pris l’étalonnage pour une période. La flèche ne couvre qu’une division : elle donne l’échelle.','La flèche couvre une seule division : elle donne l’échelle.'],
@@ -474,7 +474,7 @@ const STEPS=[
 {cle:'q3',beat:15,scene:'quiz',set:{qi:2,rv:0},sujet:'la capacité d’accord d’un circuit bouchon',
   text:[`L = ${d1(Q3.L*1e3)} mH ; capter f_p = ${fr(Q3.fp/1e3,0)} kHz (π² = ${fr(PI2,0)}). Quelle erreur contient cette copie ?`],
   verifie:{...VF([
-    [`le carré : f_p manque, C = ${sciR(Q3.C,1)} F`,true,'Oui : N₀² = 1/(4π²LC) donne C = 1/(4π²L·f_p²). La fréquence est au carré.'],
+    [`f_p : son carré manque, C = ${sciR(Q3.C,1)} F`,true,'Oui : N₀² = 1/(4π²LC) donne C = 1/(4π²L·f_p²). La fréquence est au carré.'],
     [`4π² : il est en trop, C = ${sciR(Q3.sans4pi2,1)} F`,false,'Tu as retiré 4π², qui est bien dans la formule. L’erreur est que f_p n’est pas au carré.','La formule de C contient-elle 4π² ?'],
     ['aucune : c’est la formule de l’accord',false,'Tu as validé la formule sans vérifier le carré. C = 1/(4π²L·f_p²) : la copie n’a mis f_p qu’à la puissance 1.','La fréquence est-elle au carré dans la copie ?']]),
     reveal:[{p:{rv:1},d:1200}]}},
@@ -514,7 +514,7 @@ const mots={
   multiplieur:{t:'multiplieur',d:'Un composant à deux entrées, E₁ et E₂, et une sortie S : la tension de sortie est le produit des deux entrées, multiplié par une constante <i>k</i> : u_s = <i>k</i>·u₁·u₂. On le dessine comme un rectangle « X ».'},
   modam:{t:'modulation d’amplitude',d:'Rendre l’amplitude d’un signal de haute fréquence fonction affine de la tension qui porte le message, la tension modulante.'},
   enveloppe:{t:'enveloppe',d:'La courbe qui joint les sommets d’un signal modulé. Pour u_s, elle a la forme de u(t).'},
-  taux:{t:'taux de modulation',d:'<i>m</i> = S_m/U₀ : le rapport de l’excursion du message à la composante continue. On le lit aussi par (U_max − U_min)/(U_max + U_min).'},
+  taux:{t:'taux de modulation',d:'<i>m</i> = S_m/U₀ : le rapport de l’excursion du message à la composante continue.'},
   surmod:{t:'surmodulation',d:'Quand U₀ + s(t) devient négative pendant une partie de la période (<i>m</i> &gt; 1) : l’enveloppe se replie et ne reproduit plus s(t).'},
   spectre:{t:'spectre de fréquences',d:'Pour un signal, la liste des sinusoïdes qui le composent : une raie par fréquence, de hauteur égale à l’amplitude.'},
   bouchon:{t:'circuit bouchon',d:'Une bobine et un condensateur en parallèle. Il ne garde que les tensions de fréquence voisine de sa fréquence propre N₀ = 1/(2π√(<i>LC</i>)) : c’est le circuit d’accord. On change de station en changeant <i>C</i>.'},
