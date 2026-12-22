@@ -6,9 +6,9 @@
   <defs><pattern id="r24x1d2-damier" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="var(--figure-ink)"/><rect x="2" y="2" width="2" height="2" fill="var(--figure-ink)"/></pattern></defs>
   <rect x="4" y="6" width="758" height="438" fill="none" stroke="var(--figure-ink)" stroke-width="1.4"/>
   <rect x="21.5" y="11.5" width="694.6" height="25.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
-  <text x="368.8" y="29.4" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Etat 1 : En absence des ions Ca<tspan dy="-4.5" font-size="10.4">2+</tspan></text>
+  <text x="368.8" y="29.4" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Etat 1 : En absence des ions Ca<tspan dy="-4.5" font-size="10.4">2+</tspan></text>
   <rect x="21.5" y="230.5" width="694.6" height="27.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
-  <text x="368.8" y="249.3" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Etat 2 : En présence des ions Ca<tspan dy="-4.5" font-size="10.4">2+</tspan></text>
+  <text x="368.8" y="249.3" fill="var(--figure-ink)" font-size="14" text-anchor="middle" font-weight="600">Etat 2 : En présence des ions Ca<tspan dy="-4.5" font-size="10.4">2+</tspan></text>
   <rect x="21.5" y="44.2" width="247.9" height="179.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
   <rect x="21.5" y="260.8" width="247.9" height="151.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
   <circle cx="146.1" cy="81.4" r="32.2" fill="var(--figure-ink-soft)" fill-opacity=".3" stroke="var(--figure-ink)" stroke-width="1.2"/>
