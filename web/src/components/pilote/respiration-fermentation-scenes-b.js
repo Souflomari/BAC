@@ -204,8 +204,8 @@ export function scenesB(ctx, O) {
       this.dn = ln(g, "k-a", 5, { x1: SYN, y1: 232, x2: SYN, y2: 322 }); this.dnh = flecheTete(g, "s-a"); setTete(this.dnh, SYN, 232, SYN, 332, 14);
       // la croix sur C_IV
       this.cr = E("g", {}, g); ln(this.cr, "k-a", 8, { x1: CX.c4 - 30, y1: 262, x2: CX.c4 + 30, y2: 346 }); ln(this.cr, "k-a", 8, { x1: CX.c4 + 30, y1: 262, x2: CX.c4 - 30, y2: 346 });
-      // le trajet des électrons et l'arrivée d'O₂
-      this.ep = E("path", { d: `M282 452 L${CX.c1} 340 L${CX.c1} 330 L${CX.c4} 330 L${CX.c4 + 8} 340 L${CX.c4 + 18} 436`, class: "k-a nofill", "stroke-width": 5, "stroke-dasharray": "9 9", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      // le trajet des électrons (interrompu au passage des flèches H⁺ de C_I et C_III : pas de croisement) et l'arrivée d'O₂
+      this.ep = E("path", { d: `M282 452 L${CX.c1} 340 L${CX.c1} 330 L${CX.c1 + 28} 330 M${CX.c1 + 48} 330 L${CX.c3 + 28} 330 M${CX.c3 + 48} 330 L${CX.c4} 330 L${CX.c4 + 8} 340 L${CX.c4 + 18} 436`, class: "k-a nofill", "stroke-width": 5, "stroke-dasharray": "9 9", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       this.eLab = fx(g, 292, 470, "e^{−}", "t-lab2 s-a", "middle", 19);
       this.eau = fx(g, CX.c4 + 22, 462, "½ O_{2} → H_{2}O", "t-lab2 s-ink", "middle", 17);
       this.o2 = E("g", {}, g);
