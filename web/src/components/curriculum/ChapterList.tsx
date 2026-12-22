@@ -3,8 +3,8 @@
  * G-04-004, G-04-014).
  *
  * Liste honnête du programme : chaque chapitre construit renvoie vers sa leçon
- * avec sa durée de lecture (et, lorsqu'elle existe, un lien discret vers sa
- * leçon interactive) ; les chapitres non encore publiés affichent « À venir ».
+ * avec sa durée de lecture (et, s'il y en a, un lien discret vers chacune de
+ * ses leçons interactives) ; les chapitres non encore publiés affichent « À venir ».
  *
  * Resserrement par filière côté client (`useFiliere`, ADR 0025 §2.11) :
  * `mounted` évite tout écart d'hydratation. Sans filière choisie, tout est
@@ -27,11 +27,12 @@ export interface ChapterView {
   minutes?: number;
   /** Absent = commun à toutes les filières. */
   filieres?: FiliereId[];
-  /** Passerelle vers la leçon interactive quand elle existe sur ce chapitre. */
-  pilote?: {
+  /** Les leçons interactives de ce chapitre, dans l'ordre d'étude (`lib/pilotes.ts`). */
+  pilotes?: {
     href: string;
+    titre: string;
     nbExercices: number;
-  };
+  }[];
 }
 
 export interface UnitView {
@@ -97,19 +98,23 @@ function ChapterRow({ subject, chapter, numero }: { subject: string; chapter: Ch
         >
           {inner}
         </Link>
-        {chapter.pilote && (
-          <div className="-mt-1 pb-2 pl-12">
-            <Link
-              href={chapter.pilote.href}
-              className="inline-flex min-h-touch items-center gap-1.5 text-caption font-semibold text-signal hover:underline underline-offset-4 focus-ring"
-            >
-              <span>
-                Leçon interactive
-                {chapter.pilote.nbExercices > 0 ? ` · ${chapter.pilote.nbExercices} exercices` : ""}
-              </span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+        {chapter.pilotes && chapter.pilotes.length > 0 && (
+          <ul role="list" aria-label="Leçons interactives" className="-mt-1 pb-2 pl-14">
+            {chapter.pilotes.map((p) => (
+              <li key={p.href}>
+                <Link
+                  href={p.href}
+                  className="flex min-h-touch items-center gap-1.5 text-caption font-semibold text-primary hover:underline underline-offset-4 focus-ring"
+                >
+                  <span className="min-w-0">
+                    Leçon interactive&#8239;: {p.titre}
+                    {p.nbExercices > 0 ? `\u00a0· ${p.nbExercices}\u00a0exercices` : ""}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
       </li>
     );

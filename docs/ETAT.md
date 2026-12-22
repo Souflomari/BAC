@@ -12,7 +12,8 @@ vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 - **L'application** (`web/`) : 62 notions à l'ancien format, 39 épreuves réelles en mode examen, un modèle apprenant qui
   reste sur l'appareil. Branche `claude/vibrant-fermi-v1lxj5` (PR 2 en brouillon, ne pas toucher) ; aperçu :
-  https://bac-pink.vercel.app.
+  https://bac-pink.vercel.app. Vercel classe cette adresse en « Production » et la met à jour à chaque poussée de la branche ;
+  aucune base n'y est branchée. À régler avant d'ouvrir le site aux élèves.
 - **Les leçons v3** (`/pilote/<nom>`, chacune avec ses exercices générés) :
   - maths, 15 : logarithme, ln-fonction, exponentielle, suites, limites, tvi, derivation, reciproque, primitives,
     integration-parties, equations-differentielles, complexes, complexes-2, complexes-3, complexes-4 (SM) ;

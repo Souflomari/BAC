@@ -16,6 +16,7 @@ import { CATALOGUE } from "@/components/pilote/exercices/catalogue";
 
 import { getSubject, subjectChapterCount, subjectAvailableCount, SUBJECTS, type SubjectId } from "@/lib/curriculum";
 import { subjectLabel } from "@/lib/subjects";
+import { pilotesDuChapitre } from "@/lib/pilotes";
 import { Link } from "@/components/ui/Lien";
 import { PageShell } from "@/components/ui/PageShell";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -35,7 +36,6 @@ const PILOTE_PAR_MATIERE: Partial<
     {
       cle: string;
       href: string;
-      slugChapitre?: string;
       titre: string;
       description: string;
     }
@@ -44,14 +44,12 @@ const PILOTE_PAR_MATIERE: Partial<
   maths: {
     cle: "logarithme",
     href: "/pilote/logarithme",
-    slugChapitre: "fonction-logarithme",
     titre: "Fonction logarithme",
     description: "De Napier à la définition du bac",
   },
   pc: {
     cle: "radioactivite",
     href: "/pilote/radioactivite",
-    slugChapitre: "decroissance-radioactive",
     titre: "Décroissance radioactive",
     description: "De Becquerel au carbone 14",
   },
@@ -98,17 +96,18 @@ export default function SubjectPage({ params }: { params: { subject: string } })
     title: u.title,
     chapters: u.chapters.map((c) => {
       const available = builtIds.has(`${subject.id}/${c.slug}`);
-      const piloteChapitre =
-        pilote && pilote.slugChapitre === c.slug
-          ? { href: pilote.href, nbExercices: nbExercicesPilote }
-          : undefined;
+      const pilotes = pilotesDuChapitre(subject.id, c.slug).map((p) => ({
+        href: `/pilote/${p.cle}`,
+        titre: p.titre,
+        nbExercices: CATALOGUE_EXERCICES[p.cle]?.length ?? 0,
+      }));
       return {
         slug: c.slug,
         title: c.title,
         available,
         minutes: available ? metaBySlug.get(c.slug)?.readingMinutes : undefined,
         filieres: c.filieres,
-        pilote: piloteChapitre,
+        pilotes,
       };
     }),
   }));
