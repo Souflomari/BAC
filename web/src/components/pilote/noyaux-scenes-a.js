@@ -18,7 +18,7 @@ import {
 
 export function scenesA(ctx, O) {
 const { E, lerp, clamp, show, scene, defs } = ctx;
-const { fx, setFx, titre, noyau } = O;
+const { fx, setFx, titre, noyau, alpha } = O;
 
 [["nxarw", "s-ink"], ["nxarwA", "s-a"], ["nxarwD", "s-dim"]].forEach(([id, c]) => {
   const mk = E("marker", { id, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" }, defs);
@@ -42,7 +42,7 @@ scene("desint", {
     E("circle", { cx: 540, cy: Y, r: 80, class: "k-dim nofill", "stroke-width": 2, "stroke-dasharray": "6 6" }, i0);
     fx(i0, 540, Y + 9, "?", "t-cle s-dim", "middle"); fx(i0, 540, 470, "noyau fils", "rd-fort s-ink", "middle"); fx(i0, 540, 498, "*A* = ? · *Z* = ?", "t-lab s-ink", "middle");
     fx(c0, 690, Y + 9, "+", "t-cle s-ink", "middle");
-    E("circle", { cx: 820, cy: Y, r: 34, class: "k-a nofill", "stroke-width": 3 }, c0); noyau(c0, 820, Y, 13, 2, 2, 10);
+    E("circle", { cx: 820, cy: Y, r: 34, class: "k-a nofill", "stroke-width": 3 }, c0); alpha(c0, 820, Y);
     fx(c0, 820, 470, "particule α", "rd-fort s-ink", "middle"); fx(c0, 820, 498, "*A* = 4 · *Z* = 2", "t-lab s-ink", "middle");
     // cas 1 : n + ²³⁵U → ⁹⁴Sr + ¹⁴⁰Xe + 2 n
     const c1 = E("g", {}, g);

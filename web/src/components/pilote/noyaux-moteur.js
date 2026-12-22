@@ -229,7 +229,7 @@ const STEPS=[
     apres:{html:`<p class="small">${fr(EFE/F931,3)} u correspondent à ${fg(EFE,0)} MeV/<i>c</i>² : le MeV/<i>c</i>² est une unité de masse.</p>`}}},
 
 /* ===== 5. comparer les noyaux ===== */
-{cle:'par-nucleon',beat:5,scene:'nz',set:{pt:1},
+{cle:'par-nucleon',beat:5,scene:'nz',set:{pt:1},sujet:'comparer par nucléon, avec E_ℓ/A',
   text:[`Fer 56 : ${El} ≈ ${fg(ELT('56Fe'),0)} MeV. Uranium 238 : ${El} ≈ ${fg(ELT('238U'),0)} MeV.`,'L’uranium se désintègre seul, le fer jamais.','Pour séparer entièrement le noyau, l’énergie à fournir par nucléon est la plus grande…'],
   pari:{label:'Pour quel noyau est-elle la plus grande ?',
     apres:{tex:[[tx`\dfrac{E_\ell}{A}`,'Eℓ / A']],html:`<p class="small">C’est l’[[energieliaisonnucleon|énergie de liaison par nucléon]] ${ElA}, en MeV/nucléon. Au bac, « le plus stable » se lit ainsi : ${ElA} la plus grande. Ce n’est pas la durée de vie du noyau.</p>`},
@@ -445,7 +445,7 @@ const STEPS=[
   verifie:{...VF([
     [`|(${fg(S22.mXe,6)} + 5,4858 × 10<sup>−4</sup> − ${fg(S22.mI,6)}) × ${fg(S22.u,1)}| ≈ ${fr(Math.abs(S22.dE),3)} MeV`,true,'Oui : les masses sont en u, et 1 u vaut 931,5 MeV/<i>c</i>².'],
     [`|(${fg(S22.mXe,6)} − ${fg(S22.mI,6)}) × ${fg(S22.u,1)}| ≈ ${fr(Math.abs(S22.sansBeta),3)} MeV`,false,`Tu as oublié la masse de la particule β<sup>−</sup> : avec elle, |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.`,'Les produits sont-ils le xénon seul ?'],
-    [`|(${fg(S22.mXe,6)} + 5,4858 × 10<sup>−4</sup> − ${fg(S22.mI,6)}) × (3,00 × 10<sup>8</sup>)²| ≈ ${sciH(Math.abs(S22.kg),2)} MeV`,false,'Tu as pris des u pour des kilogrammes. Une masse en u se convertit avec 1 u = 931,5 MeV/<i>c</i>², pas avec <i>c</i>².','Que vaut 1 u en MeV ?']]),
+    [`|(${fg(S22.mXe,6)} + 5,4858 × 10<sup>−4</sup> − ${fg(S22.mI,6)}) × (3,00 × 10<sup>8</sup>)²| ≈ ${sciH(Math.abs(S22.kg),2)} MeV`,false,'Tu as multiplié des u par <i>c</i>². Il faudrait des kilogrammes, et le résultat serait en joules, pas en MeV. En u, on convertit avec 1 u = 931,5 MeV/<i>c</i>².','Que vaut 1 u en MeV ?']]),
     reveal:[{p:{ok:1},d:700}],
     apres:{tex:[[tx`\begin{aligned}\Delta E&=\left[m(\mathrm{Xe})+m(\beta^{-})-m(\mathrm I)\right]c^{2}\\&\approx ${TG(S22.dE,3)}\ \mathrm{MeV}\end{aligned}`,`ΔE ≈ ${fg(S22.dE,3)} MeV`]],html:`<p class="small">Ta phrase de conclusion : ${dE} &lt; 0, la désintégration libère de l’énergie, ${Elib} = |${dE}| ≈ ${fr(Math.abs(S22.dE),3)} MeV.</p><p class="small">Les masses imprimées dans ce sujet sont en réalité celles des atomes, qui comptent déjà les électrons : la masse de la particule β⁻ y est déjà, d’où |${dE}| ≈ ${fr(Math.abs(S22.dENoyaux),2)} MeV avec les masses des noyaux. Le jour du bac, applique l’énoncé.</p>`}}},
 {cle:'bac-2b',beat:10,scene:'calcul',set:{ci:CI.sujet23,ok:0,ok2:0},sujet:'le bilan par les énergies de liaison',
@@ -525,11 +525,12 @@ Object.values(mots).forEach(m=>{m.d=pct(m.d);});
 /* ---------- la fin : une ligne de résultat, les exercices, le détail ---------- */
 const bet=k=>{const st=STEPS.find(s=>s.cle===k),j=S.first[k];return (!st||j==null)?null:!!st.pari.opts[j].juste;};
 function profileHTML(){
-  const V=STEPS.filter(s=>s.verifie),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
+  // une question à bonne réponse compte, qu'elle soit posée comme « Vérifie » ou comme pari
+  const V=STEPS.filter(s=>s.verifie||(s.pari&&s.pari.opts.some(o=>o.ok))),vu=V.filter(s=>ctx.juste(s.k)!=null),vok=V.filter(s=>ctx.juste(s.k)===true),vko=V.filter(s=>ctx.juste(s.k)===false);
   const P=STEPS.filter(s=>s.pari&&!s.verifie&&!s.pari.opts.some(o=>o.ok)),pv=P.filter(s=>bet(s.cle)!=null);
   const Q=[['q1','la masse d’un noyau et celle de ses nucléons'],['q2','E_ℓ pour séparer, E_ℓ/A pour comparer'],['q3','le signe de ΔE']];
   const res=Q.map(([k])=>ctx.juste(k));
-  const ligne=`« Vérifie » réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
+  const ligne=`Questions réussies du premier coup : <b>${vok.length} sur ${vu.length||V.length}</b>. Tes paris : ${pv.length} faits.`;
   const rows=res.map((ok,i)=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${ok===true?'✓':ok===false?'✗':'·'} ${Q[i][1]}</li>`).join('');
   const bets=[];
   const c=bet('charbon');if(c!=null)bets.push(c?'tu avais le bon ordre de grandeur pour le feu chimique':'le feu chimique durait bien moins que tu ne le pensais');
@@ -580,6 +581,7 @@ const CTL={
         fb.innerHTML=nucOk()?'La courbe descend vite jusque vers <i>A</i> ≈ 60, où elle a son creux (le fer et le nickel), puis elle remonte lentement.':`Il te reste à désigner : ${nucReste()}.`;
         ctx.majNav();};
       r.addEventListener('input',()=>poser(+r.value));n.addEventListener('click',()=>poser(+r.value+1));p.addEventListener('click',()=>poser(+r.value-1));
+      sc.p.top=0; // poser() arrête les transitions : la bande « les plus stables » s'efface ici, avant la recherche
       poser(S.nucvus.length?S.nucvus[S.nucvus.length-1]:0);}}
 };
 

@@ -338,7 +338,7 @@ export const EXERCICES = [
     niveau: 1,
     filieres: ["PC", "SM"],
     capacites: [...CAPN_PCSM("1.2.2.9"), "pc-pc 1.2.1.9", "pc-sm 1.2.1.9"],
-    erreurs: ["α et β⁻ confondues", "β⁺ et β⁻ confondues", "α et fission confondues", "fission et fusion confondues", "β⁺ et fusion confondues"],
+    erreurs: ["α et β⁻ confondues", "α et β⁺ confondues", "α et fission confondues", "α et fusion confondues", "β⁻ et β⁺ confondues", "β⁻ et fission confondues", "β⁻ et fusion confondues", "β⁺ et fission confondues", "β⁺ et fusion confondues", "fission et fusion confondues"],
     gen(h) {
       const E = [
         { k: "alpha", eq: `${nk("238U")} \\longrightarrow ${nuc(234, 90, "Th")} + ${nk("4He")}`.replace(nk("4He"), nuc(4, 2, "He")) },
