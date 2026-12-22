@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-43 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 33 du premier
+43 leçons au format v3 sont écrites, relues et proposées depuis les pages des matières de l'aperçu, dont les 34 du premier
 semestre ; aucune n'a été vue par un élève ; `main` (la production) n'a rien reçu depuis juin.
 
 ## Ce qui existe
@@ -39,6 +39,8 @@ dit quand une leçon est finie.
    d'épreuve par question, « Refais tes erreurs » en fin de leçon, la recherche dans les leçons.
    **Les corrigés** de maths et de physique-chimie du premier semestre ont tous été recalculés, chaque constat vérifié
    avant correction (22 décembre). Beaucoup d'années n'ont pas de corrigé officiel : un enseignant reste utile.
+   **Manque : aucune épreuve de SVT** dans le mode examen (17 de maths, 22 de physique-chimie). Une séance en prépare une
+   première, complète (branche `examens/svt`), et dira combien peuvent suivre avant l'ouverture.
 1. **Relire `heredite-sexe`** par un enseignant : la leçon est écrite. À confirmer : l'écriture de la codominance d'un autosome
    (R//B, [RB]) dans les copies marocaines, et la robe rouanne, qui reposent sur des sources secondaires.
 2. **Écrire** particule-chargee (second semestre) : plan révisé, à relire ; trois sujets du bac transcrits et vérifiés.

@@ -31,8 +31,8 @@ pas où en est l'élève, et les sujets d'examen ne sont pas présentés comme l
 
 ## À corriger avant l'ouverture
 
-Les points 1 à 7 (6 en partie), 9 et 10 sont corrigés (liste ci-dessus). Le 8 (exposants illisibles au téléphone) est corrigé
-sur la [PR 122](https://github.com/Souflomari/BAC/pull/122), à intégrer : le défaut touchait une trentaine de leçons, pas une.
+Les points 1 à 10 sont corrigés (6 en partie). Le 8, les exposants illisibles au téléphone, touchait une trentaine de
+leçons, pas une. S'est ajouté depuis : le mode examen n'a aucune épreuve de SVT (une première est en préparation).
 
 ## Plus tard
 
