@@ -132,7 +132,7 @@ function scene(id,def){const g=E('g',{class:'scene'});g.style.opacity=0;const s=
 
 /* état de l'élève : réponses (par clé d'étape), lignes vues, étapes vues */
 const NOM=root.dataset.pilote||'lecon';
-const S={ans:{},first:{},lignes:{},vu:{},essais:{}};
+const S={ans:{},first:{},lignes:{},vu:{},essais:{},refait:{}};
 let STEPS=[],cur=-1;
 const parCle={};
 const ctx={root,svg,$,E,defs,lerp,clamp,ease,fr,ty,esc,RM,wait,show,mtext,setMT,svgPt,scene,scenes,hooks,S,
@@ -225,6 +225,7 @@ function renderPanel(st){
   if(st.tex)h+=texHTML(st.tex);
   if(st.deriv){if(S.lignes[st.k]==null)S.lignes[st.k]=st.pari&&S.ans[st.k]!=null?st.deriv.length:1;h+=derivHTML(st);}
   if(st.html)h+=st.html();
+  if(st.id===STEPS.length-1){file=null;h+=refaireHTML();}
   if(st.pari)h+=pariHTML(st)+`<div class="fb" id="fb"></div><div class="apres" id="apres">${S.ans[st.k]!=null&&resolu(st)?apresHTML(st.pari):''}</div>`;
   if(st.ctl)h+=CTL[st.ctl].html(st);
   if(!st.pari)h+='<div class="fb" id="fb"></div>';
@@ -239,6 +240,7 @@ function renderPanel(st){
   if(TEL.matches){const r=$('#script').getBoundingClientRect(),haut=$('.stage-wrap').getBoundingClientRect().bottom;if(r.top<haut-1)window.scrollBy(0,r.top-haut);}
   if(st.pari){wireOpts(st);if(S.ans[st.k]!=null){const fb=$('#fb');fb.innerHTML=messagePari(st,S.ans[st.k]);fb.classList.toggle('du-premier-coup',!!(st.pari.opts[S.ans[st.k]].ok&&S.first[st.k]===S.ans[st.k]));}}
   if(st.ctl)CTL[st.ctl].init(st);
+  const rf=body.querySelector('.refaire-go');if(rf)rf.addEventListener('click',lancerRefaire);
   renderMath(body);updateNav();planSuite();
 }
 // Amène du texte nouveau dans la vue : entre le haut visible du panneau (le bas de la scène collée au
@@ -273,9 +275,25 @@ if(obsSuite){obsSuite.observe($('#body'));obsSuite.observe($('#script'));}
 function isQuiz(P){return P.opts.some(o=>o.ok);}
 // une question est résolue quand la bonne réponse est trouvée, ou après deux essais ; un pari dès le choix
 function resolu(st){const P=st.pari;if(!P)return true;const a=S.ans[st.k];if(a==null)return false;if(!isQuiz(P))return true;return !!P.opts[a].ok||(S.essais[st.k]||[]).length>=2;}
+/* ---------- refaire ses erreurs ----------
+   À la dernière étape, les questions ratées au premier essai se reposent, options remélangées. Le compte « du
+   premier coup » (`S.first`) ne bouge pas, et le journal note ces réponses à part (`lecon_refaite`) : elles
+   suivent une correction déjà lue, elles ne prouvent pas la même chose qu'un premier essai. */
+let file=null; // { q: les étapes à refaire, i: celle en cours }
+const ratees=()=>STEPS.filter(x=>x.pari&&isQuiz(x.pari)&&S.first[x.k]!=null&&!x.pari.opts[S.first[x.k]].ok);
+const aRefaire=st=>!!(file&&file.q[file.i]===st);
+function reposer(){const st=file.q[file.i];delete S.ans[st.k];S.essais[st.k]=[];melanger(st.pari);go(st.id);}
+function lancerRefaire(){const q=ratees().filter(x=>!S.refait[x.k]);if(q.length){file={q,i:0};reposer();}}
+function suiteRefaire(){if(file.i<file.q.length-1){file.i++;reposer();}else{file=null;go(STEPS.length-1);}}
+function refaireHTML(){const R=ratees();if(!R.length)return '';
+  const reste=R.filter(x=>!S.refait[x.k]),n=reste.length,pl=R.length>1;
+  const dit=!n?(pl?'Tu les as toutes retrouvées sans aide.':'Tu l’as retrouvée sans aide.')
+    :n<R.length?`Encore ${n} à retrouver sans aide.`
+    :`${pl?`${R.length} questions t’ont échappé`:'Une question t’a échappé'} au premier essai. ${pl?'Refais-les':'Refais-la'} maintenant, sans relire la réponse.`;
+  return `<section class="refaire" aria-label="Refaire tes erreurs"><div class="pari-k"><span>Tes erreurs</span></div><p>${dit}</p><ul>${R.map(x=>`<li class="${S.refait[x.k]?'ok':''}">${S.refait[x.k]?'✓':'·'} ${tyP(x.sujet||BEATS[x.beat].name)}</li>`).join('')}</ul>${n?`<button type="button" class="refaire-go">${n>1?`Refaire ces ${n} questions`:'Refaire cette question'}</button>`:''}</section>`;}
 function pariHTML(st){const P=st.pari,a=S.ans[st.k],q=isQuiz(P),ess=S.essais[st.k]||[],fini=resolu(st);
   const essai=q&&!fini&&ess.length===1?'<span class="pari-essai">second essai</span>':'';
-  return `<div class="pari${P.kind==='verifie'?' verifie':''}${fini&&a!=null?' fini':''}${attend(st)?' attend':''}"><div class="pari-k"><span>${P.label||(q?'Réponds':'Ton pari')}</span>${essai}</div><div class="opts">${P.ordre.map((j,pos)=>{const o=P.opts[j];let c='opt',m='',dit='';
+  return `<div class="pari${P.kind==='verifie'?' verifie':''}${fini&&a!=null?' fini':''}${attend(st)?' attend':''}"><div class="pari-k"><span>${P.label||(q?'Réponds':'Ton pari')}${aRefaire(st)?` · à refaire, ${file.i+1} sur ${file.q.length}`:''}</span>${essai}</div><div class="opts">${P.ordre.map((j,pos)=>{const o=P.opts[j];let c='opt',m='',dit='';
     if(q){if(fini&&o.ok){c+=' ok';m='✓';dit='bonne réponse';}else if(ess.includes(j)){c+=' ko';m='✗';dit='ta réponse, fausse';}else if(fini)c+=' off';}
     else if(a!=null){if(a===j){c+=' sel';dit='ton choix';}else c+=' off';}
     const inerte=(!q&&a!=null)||(q&&!fini&&ess.includes(j));
@@ -298,9 +316,10 @@ function choose(st,j){
   if(q){const ess=S.essais[k]||(S.essais[k]=[]);if(ess.includes(j))return;ess.push(j);}
   if(S.first[k]==null)S.first[k]=j;S.ans[k]=j;memoriser();
   // ce qu'il faut pour relire la réponse plus tard : la version de la leçon, l'ordre montré, le temps mis
-  journal({type:'lecon_reponse',notion:NOM,cle:k,nature:q?'question':'pari',option:j,essai:q?(S.essais[k]||[]).length||1:1,juste:q?!!P.opts[j].ok:null,
+  journal({type:aRefaire(st)?'lecon_refaite':'lecon_reponse',notion:NOM,cle:k,nature:q?'question':'pari',option:j,essai:q?(S.essais[k]||[]).length||1:1,juste:q?!!P.opts[j].ok:null,
     sig:empreinte(),n:P.opts.length,ordre:P.ordre.slice(),duree:Math.round(performance.now()-tVue)});tVue=performance.now();
   const fini=resolu(st);
+  if(fini&&aRefaire(st)&&P.opts[j].ok&&S.essais[k].length===1)S.refait[k]=true;
   root.querySelector('.pari').outerHTML=pariHTML(st);wireOpts(st);renderMath(root.querySelector('.pari'));
   const btn=root.querySelector(`.opt[data-j="${j}"]`);if(btn&&!btn.disabled)btn.focus();else if(fini)$('#next').focus();else{const autre=root.querySelector('.opt:not([disabled])');autre&&autre.focus();}
   fb.innerHTML=messagePari(st,j);renderMath(fb);fb.classList.toggle('du-premier-coup',!!(P.opts[j].ok&&S.first[k]===j));
@@ -311,7 +330,7 @@ function choose(st,j){
 function updateNav(){const st=STEPS[cur],n=$('#next'),bet=!!(st.pari&&!resolu(st)&&!attend(st)),need=!!(st.need&&!st.need());
   const reste=st.deriv&&lignesVues(st)<st.deriv.length,encore=bet&&S.ans[st.k]!=null;
   n.disabled=bet||need;
-  n.textContent=cur===STEPS.length-1?'Recommencer':encore?'Essaie encore':bet?'Choisis d’abord':need?(st.needLabel||'Fais-le d’abord'):reste?'Ligne suivante ↓':'Suivant →';
+  n.textContent=cur===STEPS.length-1?'Recommencer':encore?'Essaie encore':bet?'Choisis d’abord':need?(st.needLabel||'Fais-le d’abord'):reste?'Ligne suivante ↓':aRefaire(st)?(file.i<file.q.length-1?'Question suivante →':'Retour au bilan →'):'Suivant →';
   $('#prev').disabled=cur===0;$('#count').textContent=`étape ${cur+1} / ${STEPS.length}`;const cp=$('#compte');if(cp)cp.textContent=`${cur+1} / ${STEPS.length}`;}
 function ligneSuivante(st){
   const j=lignesVues(st);if(j>=st.deriv.length)return false;
@@ -324,12 +343,12 @@ function ligneSuivante(st){
   say(plain((x.alt||x.tex)+'. '+(x.r||'')));
   updateNav();return true;
 }
-function reset(){S.ans={};S.first={};S.lignes={};S.vu={};S.essais={};STEPS.forEach(st=>st.pari&&melanger(st.pari));L.reset&&L.reset();oublier();}
+function reset(){file=null;S.refait={};S.ans={};S.first={};S.lignes={};S.vu={};S.essais={};STEPS.forEach(st=>st.pari&&melanger(st.pari));L.reset&&L.reset();oublier();}
 // « Suivant » pendant que des phrases attendent encore leur image : on termine l'animation (tout le
 // texte apparaît) au lieu de changer d'étape — l'élève ne saute jamais une phrase sans la voir
 function finir(st){if(!root.querySelector('#body .say.later'))return false;run++;const sc=scenes[st.scene];sc.p={...sc.p,...st.pre};sc.render();hooks.frame&&hooks.frame();montrerPhrases(Infinity);S.vu[st.k]=true;planDegonfle();return true;}
 function rejouer(){const st=STEPS[cur];if(!st)return;S.vu[st.k]=false;curScene=null;go(cur);}
-function next(){if($('#next').disabled)return;const st=STEPS[cur];if(finir(st))return;if(st.deriv&&ligneSuivante(st))return;if(cur===STEPS.length-1){journal({type:'lecon_fin',notion:NOM,etapes:STEPS.length});reset();go(0);}else go(cur+1);}
+function next(){if($('#next').disabled)return;const st=STEPS[cur];if(finir(st))return;if(st.deriv&&ligneSuivante(st))return;if(aRefaire(st)){suiteRefaire();return;}if(cur===STEPS.length-1){journal({type:'lecon_fin',notion:NOM,etapes:STEPS.length});reset();go(0);}else go(cur+1);}
 
 /* ---------- fiches de mots ---------- */
 function ouvrirMot(btn){
@@ -403,9 +422,14 @@ const surTouche=e=>{
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
 };
 window.addEventListener('keydown',surTouche);
-go(reprise());
+// une adresse qui finit par #clé (la recherche du site) ouvre la leçon à cette étape, réponses gardées ; l'ancre
+// s'efface aussitôt, pour qu'un rechargement revienne à l'étape où l'élève en est, pas à celle du lien
+function ancre(){let i=-1;try{const h=decodeURIComponent(location.hash.slice(1));if(h){i=STEPS.findIndex(s=>String(s.k)===h);history.replaceState(history.state,'',location.pathname+location.search);}}catch{/* ancre illisible */}return i;}
+const surAncre=()=>{const i=ancre();if(i>=0){file=null;go(i);}};
+window.addEventListener('hashchange',surAncre);
+{const r=reprise(),i=ancre();go(i>=0?i:r);}
 return function demonter(){
-  run++;window.removeEventListener('keydown',surTouche);root.removeEventListener('click',surClic);
+  run++;window.removeEventListener('keydown',surTouche);window.removeEventListener('hashchange',surAncre);root.removeEventListener('click',surClic);
   clearTimeout(degTimer);obsTexte.disconnect();if(obsTaille)obsTaille.disconnect();cancelAnimationFrame(rafT);PETIT.removeEventListener&&PETIT.removeEventListener('change',surEchelle);
   window.removeEventListener('scroll',planSuite);window.removeEventListener('resize',planSuite);if(obsSuite)obsSuite.disconnect();cancelAnimationFrame(suiteRaf);
   $('#next').removeEventListener('click',next);$('#prev').removeEventListener('click',surRetour);
