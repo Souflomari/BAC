@@ -132,7 +132,9 @@ scene("toile", {
     let xl = x1 - 0.07 * (x1 - x0); const yMax = y1 - 0.08 * (y1 - y0);
     while (f(xl) > yMax && xl > x0) xl -= 0.01 * (x1 - x0);
     const sort = xl < x1 - 0.08 * (x1 - x0), lt = 104 / U;
-    const cvX = X(xl) - (sort ? 14 : 0), cvY = sort ? Y(f(xl)) + 6 : Y(Math.max(f(xl), f(Math.max(x0, xl - lt)))) - 16;
+    // si la droite y = x barre ce nom et passe au-dessus de la courbe à cet endroit, le nom va sous la courbe
+    const xg = Math.max(x0, xl - lt), dessus = Y(Math.max(f(xl), f(xg))) - 16, barre = !sort && p.diag > 0.5 && f(xl) < xl && Y(xl) < dessus + 8 && Y(xg) > dessus - 24;
+    const cvX = X(xl) - (sort ? 14 : 0), cvY = sort ? Y(f(xl)) + 6 : barre ? Y(Math.min(f(xl), f(xg), xg)) + 34 : dessus;
     at(this.cvT, cvX, cvY); show(this.cvT, clamp(p.cb * 2 - 1, 0, 1) * (1 - R.z));
     seg(this.dg, x0, x0, x1, x1); show(this.dg, p.diag);
     const xd = Math.min(x1, y1); at(this.dgT, X(xd) + 10, Y(xd) + 4); show(this.dgT, p.diag * (1 - R.z));

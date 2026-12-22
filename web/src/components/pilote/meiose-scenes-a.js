@@ -200,10 +200,12 @@ export function scenesA(ctx, O) {
       titre(F, esp === "homme46" ? "La fécondation chez l’Homme" : "L’œuf fécondé", esp === "homme46" ? "schéma : les chromosomes sont rangés en tas" : "schéma : les deux lots de chromosomes, côte à côte");
       E("rect", { x: 120, y: 130, width: 760, height: 410, rx: 150, class: "cell" }, F);
       this.fNoy = E("g", {}, F);
-      [[340, "noyau venu du spermatozoïde"], [660, "noyau venu de l’ovule"]].forEach(([x, t]) => {
+      [[340, "du spermatozoïde"], [660, "de l’ovule"]].forEach(([x, t]) => {
         E("circle", { cx: x, cy: 340, r: esp === "homme46" ? 120 : 110, class: "reg f-b" }, this.fNoy);
         E("circle", { cx: x, cy: 340, r: esp === "homme46" ? 120 : 110, class: "k-ink nofill", "stroke-width": 2, "stroke-dasharray": "14 7" }, this.fNoy);
-        fx(this.fNoy, x, 188 - (esp === "homme46" ? 16 : 0), t, "t-sous", "middle");
+        const haut = 340 - (esp === "homme46" ? 120 : 110);      // deux lignes : au téléphone, les deux noms se touchaient
+        fx(this.fNoy, x, haut - 48, "noyau venu", "t-sous", "middle");
+        fx(this.fNoy, x, haut - 14, t, "t-sous", "middle");
       });
       // les chromosomes : n par lot (2n si on imagine des gamètes à 2n, `dbl`) ; position séparée, puis position réunie
       this.fRod = [];

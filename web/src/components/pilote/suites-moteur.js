@@ -314,8 +314,7 @@ const STEPS=[
     `<b>8 d)</b> Soit ℓ sa limite. <i>f</i> est continue sur ${NW('<i>I</i> = [0 ; ln 4]')} et ${NW('<i>f</i>(<i>I</i>) ⊂ <i>I</i>')}, donc ${NW(`ℓ = ${F('ℓ')}`)}, soit ℓ = 0 ou ℓ = ln 4.`,
     `Or ${NW(`ℓ ≤ ${U(0)} = 1 &lt; ln 4`)} : <b>ℓ = 0</b>.`].map(l=>`<p>${ctx.ty(l)}</p>`).join('')}</div>`},
 {cle:'bac-2',beat:9,scene:'toile',set:{f:'bac19',cb:1,diag:1,u0:1,k:3,zoom:0,fixe:0,axeU:1,bornes:1,ecart:0},sujet:'l’hérédité : appliquer f, pas ln',
-  text:['À toi, avec la fin d’un autre problème : Sciences expérimentales (SVT et Sciences Physiques), 2019, session normale, problème de 11 points, deuxième partie.','La première partie donne : <i>f</i> est croissante sur [1 ; +∞[. On calcule <i>f</i>(1) = 3/2 et <i>f</i>(e) = e.',{t:`Question 1 a) (0,5 point), avec ${U(0)} = 1 et ${un1} = ${F(un)}. Hérédité : on suppose 1 ≤ ${un} ≤ e.`,fort:true}],
-  tex:[['f(x)=x+\\dfrac{1}{2}-\\ln x+\\dfrac{1}{2}(\\ln x)^{2}','f(x) = x + ½ − ln x + ½(ln x)²']],
+  text:['À toi, avec la fin d’un autre problème : Sciences expérimentales, 2019, session normale.','La fonction <i>f</i> est écrite sur la figure. La première partie donne : <i>f</i> est croissante sur [1 ; +∞[. On calcule <i>f</i>(1) = 3/2 et <i>f</i>(e) = e.',{t:`Question 1 a) (0,5 point), avec ${U(0)} = 1 et ${un1} = ${F(un)}. Hérédité : on suppose 1 ≤ ${un} ≤ e.`,fort:true}],
   pari:{label:`La ligne suivante${NNB}?`,apres:{tex:[['\\dfrac{3}{2}\\le u_{n+1}\\le e','3/2 ≤ u(n+1) ≤ e']]},...VF([
     [`${F('1')} ≤ ${F(un)} ≤ ${F('e')}, car <i>f</i> est croissante sur [1 ; e]`,true,`Oui : <i>f</i> garde l’ordre sur [1 ; e]. Avec ${F('1')} = 3/2 et ${F('e')} = e : 3/2 ≤ ${un1} ≤ e.`],
     [`ln 1 ≤ ln ${un} ≤ ln e, donc 0 ≤ ${un1} ≤ 1`,false,`Tu as appliqué ln au lieu de <i>f</i>. L’hérédité applique la fonction de la suite : ${U(1)} = ${fr(T.BAC19.f1,1)} est plus grand que 1, ton encadrement est faux.`,`Quelle fonction transforme ${un} en ${un1} : ln ou <i>f</i> ?`],
