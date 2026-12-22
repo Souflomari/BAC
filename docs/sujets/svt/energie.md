@@ -38,16 +38,25 @@
 > sont transcrits **à part**, sous chaque exercice, dans un bloc « Corrigé
 > officiel ».
 >
-> **Non trouvés (2026-12-12).** Les sujets **SVT filière PC 2026 rattrapage (RS
-> 34F 2026)** et **SVT filière SVT 2026 normale (NS 32F 2026)** ne sont pas sur
-> AlloSchool aux chemins attendus (`course-399/examen-national-svt-sciences-physiques-2026-{normale,rattrapage}-{sujet,corrige}.pdf`,
-> `course-398/examen-national-svt-2eme-bac-svt-2026-{normale,rattrapage}-{sujet,corrige}.pdf` :
-> réponse « File Not Found ») ; les pages de cours AlloSchool `course/398` et
-> `course/399` renvoient une erreur 404. Une piste hors AlloSchool, non ouverte
-> ni vérifiée : un PDF intitulé « bac 2026 sciences physiques option francais
-> svt rattrapage sujet » chez `tawjih.pro`
+> **Non trouvé (2026-12-12).** Le sujet **SVT filière PC 2026 rattrapage (RS 34F
+> 2026)** n'est pas sur AlloSchool au chemin attendu
+> (`course-399/examen-national-svt-sciences-physiques-2026-{normale,rattrapage}-{sujet,corrige}.pdf` :
+> réponse « File Not Found ») ; la page de cours AlloSchool `course/399` renvoie
+> une erreur 404. Une piste hors AlloSchool, non ouverte ni vérifiée : un PDF
+> intitulé « bac 2026 sciences physiques option francais svt rattrapage sujet »
+> chez `tawjih.pro`
 > (`https://tawjih.pro/api/documents/file/bac-2026-sciences-physiques-option-francais-svt-rattrapage-sujet-tawjih-pro.pdf`)
-> [NC] ; aucun corrigé officiel 2026 repéré.
+> [NC] ; aucun corrigé officiel RR 34F 2026 repéré.
+>
+> **Trouvé depuis, pas encore transcrit ici (2026-12-22).** Le sujet **SVT
+> filière SVT 2026 normale (NS 32F 2026)**, absent d'AlloSchool le 2026-12-12
+> (`course-398`), est relayé par
+> `https://www.svtsciences.com/2026/06/bacsvtbiof2026.html`, avec ses éléments
+> de réponse officiels (RB 32F). Son Exercice 1 (3 points, pages imprimées 14/4 à
+> 14/6 : fibres musculaires de type I / II, LDH / MDH / SDH, AICAR) relève de
+> cette notion et **reste à transcrire**. Liens et empreintes des fichiers :
+> `heredite-liee-au-sexe-codominance.md` (Exercice 3) ; l'Exercice 2 est dans
+> `genetique-populations.md`.
 >
 > **Non transcrits (hors périmètre, signalés).** 2024 normale filière SVT,
 > Partie I, bloc IV (schéma d'un sarcomère à légender, 1 pt) ; 2024 rattrapage
