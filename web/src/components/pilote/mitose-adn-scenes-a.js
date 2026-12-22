@@ -66,7 +66,7 @@ export function scenesA(ctx, O) {
 
   /* ---------- le zoom : cellule → noyau → chromosome → ADN ---------- */
   scene("zoom", {
-    p: { z: 0 },
+    p: { z: 0, c46: 0 },
     build(g) {
       const X = [44, 286, 528, 770], W = 186, YP = 190, H = 236;
       this.panels = X.map((x, i) => {
@@ -117,7 +117,7 @@ export function scenesA(ctx, O) {
       const z = this.p.z;
       this.panels.forEach((pg, i) => (pg.style.opacity = clamp(z - i + 1, 0, 1)));
       this.zm.forEach((zg, i) => (zg.style.opacity = clamp(z - i, 0, 1) * 0.9));
-      show(this.c46, clamp((z - 1.6) * 2.5, 0, 1) * clamp(3 - z, 0, 1));
+      show(this.c46, clamp((z - 1.6) * 2.5, 0, 1) * clamp(3 - z, 0, 1) * clamp(this.p.c46, 0, 1));
       show(this.uneMol, clamp(z - 2.5, 0, 1));
     },
   });
@@ -133,6 +133,8 @@ export function scenesA(ctx, O) {
     K.pl = ln(h, "k-dim", 1.8, { "stroke-dasharray": "7 6" });
     K.plT = fx(h, 500, 124, "plaque équatoriale", "t-sous", "middle");
     K.pol = [0, 1].map(() => E("circle", { r: 7, class: "s-ink" }, h));
+    // la cellule végétale n'a pas de centrosomes : une calotte polaire à chaque pôle
+    K.cal = [[140, -1], [860, 1]].map(([x, sg]) => E("path", { d: `M${x - sg * 8} ${CY - 46}Q${x + sg * 12} ${CY} ${x - sg * 8} ${CY + 46}`, class: "k-ink nofill", "stroke-width": 5, "stroke-linecap": "round" }, h));
     K.ch = CHR.map((c) => {
       const k = c.pat ? "k-a" : "k-ink";
       return { c, k, fib: [0, 1].map(() => ln(h, "k-dim", 1.8)) };
@@ -142,8 +144,8 @@ export function scenesA(ctx, O) {
       ob.cen = E("circle", { class: `s-bg ${ob.k}`, "stroke-width": 3 }, h);
       ob.cen2 = [0, 1].map(() => E("circle", { class: `s-bg ${ob.k}`, "stroke-width": 3 }, h));
     });
-    K.cntH = [0, 1].map(() => fx(h, 500, 604, "", "ma-cnt s-dim", "middle"));
-    K.cnt = [0, 1].map(() => [0, 1, 2].map((i) => fx(h, 500, 636 + 32 * i, "", i === 2 ? "ma-cnt s-ink" : "ma-cnt s-dim", "middle")));
+    K.cntH = [0, 1].map(() => fx(h, 500, 582, "", "ma-cnt s-dim", "middle"));
+    K.cnt = [0, 1].map(() => [0, 1, 2].map((i) => fx(h, 500, 613 + 31 * i, "", i === 2 ? "ma-cnt s-ink" : "ma-cnt s-dim", "middle")));
     return K;
   };
 
@@ -172,8 +174,9 @@ export function scenesA(ctx, O) {
     /* la plaque, les pôles, les fibres */
     K.pl.style.opacity = bump(u, 3.3, 3.8, 4.4, 4.9); setL(K.pl, PL, 172, PL, 520);
     K.plT.style.opacity = bump(u, 3.8, 4.0, 4.4, 4.7);
-    const op = bump(u, 2.7, 3.2, 6.0, 6.5), pI = [x1A + 30, Rx2 - 30];
-    K.pol.forEach((c, i) => { c.setAttribute("cx", f1(pI[i])); c.setAttribute("cy", CY); c.style.opacity = op; });
+    const op = bump(u, 2.7, 3.2, 6.0, 6.5), pI = veg ? [140, 860] : [x1A + 30, Rx2 - 30];
+    K.pol.forEach((c, i) => { c.setAttribute("cx", f1(pI[i])); c.setAttribute("cy", CY); c.style.opacity = veg ? 0 : op; });
+    K.cal.forEach((c) => (c.style.opacity = veg ? op : 0));
     const of = bump(u, 3.4, 3.9, 5.2, 5.7);
     const cenOp = clamp(1 - (u - 4.5) * 20, 0, 1), sepOp = 1 - cenOp;
     K.ch.forEach((ob) => {

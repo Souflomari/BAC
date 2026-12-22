@@ -11,7 +11,7 @@
  * 1, la suite est tracée ; `lab` (0 à 3) : aucune étiquette, G₁, + S et G₂, + mitose ; `hl` surligne le palier de la
  * mitose. Tout nombre sort de mitose-adn-outils.js. Aucune couleur écrite en dur.
  */
-import { N, N2, ADN_G1, ADN_S, ADN_G2, ADN_FILLE, dessinCellule, poser, clamp } from "./mitose-adn-outils";
+import { N, N2, ADN_G1, ADN_G2, ADN_FILLE, dessinCellule, poser, clamp } from "./mitose-adn-outils";
 
 export const REPERES = [
   { phase: "anaphase", t: "anaphase", i: "Des chromosomes à une seule chromatide partent vers chaque pôle : que vient-on de séparer ?" },
@@ -30,10 +30,11 @@ export const REPERES_CYCLE = [
 
 const AX = { y0: 600, h: 60 };
 const Yv = (v) => AX.y0 - AX.h * v;
-const PTS = [[150, 2], [270, 2], [350, 4], [450, 4], [590, 4], [620, 2], [780, 2]];
-const PX = [210, 350, 400, 470, 520, 570, 620, 700];             // l'abscisse du point à chaque palier
+const XS = 250, XG2 = 365, XM = 455;                               // début de la phase S, de G₂, de la mitose
+const PTS = [[150, ADN_G1], [XS, ADN_G1], [XG2, ADN_G2], [XM, ADN_G2], [590, ADN_G2], [620, ADN_FILLE], [780, ADN_FILLE]];
+const PX = [200, XG2, 410, 475, 520, 570, 620, 700];             // l'abscisse du point à chaque palier
 const XFIN = 780;
-const U_S = (270 - PX[0]) / (PX[1] - PX[0]);                       // le point atteint le pied de la montée (≈ 0,43)
+const U_S = (XS - PX[0]) / (PX[1] - PX[0]);                       // le point atteint le pied de la montée (≈ 0,30)
 const valeurEn = (x) => {
   for (let i = 1; i < PTS.length; i++) if (x <= PTS[i][0]) { const [xa, va] = PTS[i - 1], [xb, vb] = PTS[i]; return va + (vb - va) * (x - xa) / (xb - xa); }
   return PTS[PTS.length - 1][1];
@@ -54,13 +55,13 @@ export function scenesB(ctx, O) {
       this.ti = titre(g, "La quantité d’ADN d’une cellule", "en *q*, celle d’un spermatozoïde ou d’un ovule");
       E("line", { x1: 130, x2: 130, y1: 130, y2: AX.y0, class: "k-ink", "stroke-width": 2 }, g);
       E("line", { x1: 130, x2: 830, y1: AX.y0, y2: AX.y0, class: "k-ink", "stroke-width": 2 }, g);
-      [2, 4].forEach((v) => { E("line", { x1: 130, x2: 830, y1: Yv(v), y2: Yv(v), class: "k-line", "stroke-width": 1.5, "stroke-dasharray": "3 6" }, g); fx(g, 116, Yv(v) + 7, `${v}*q*`, "t-lab2 s-ink", "end"); });
+      [ADN_G1, ADN_G2].forEach((v) => { E("line", { x1: 130, x2: 830, y1: Yv(v), y2: Yv(v), class: "k-line", "stroke-width": 1.5, "stroke-dasharray": "3 6" }, g); fx(g, 116, Yv(v) + 7, `${v}*q*`, "t-lab2 s-ink", "end"); });
       fx(g, 830, AX.y0 + 62, "temps", "t-sous", "end");
       this.courbe = E("path", { class: "k-ink nofill", "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
-      this.hlL = E("path", { d: `M450 ${Yv(4)}L590 ${Yv(4)}L620 ${Yv(2)}`, class: "k-a nofill", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      this.hlL = E("path", { d: `M${XM} ${Yv(ADN_G2)}L590 ${Yv(ADN_G2)}L620 ${Yv(ADN_FILLE)}`, class: "k-a nofill", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       // les étiquettes de phase, sous l'axe : (texte, abscisse, seuil de `lab`)
-      this.labs = [["G₁", 210, 1], ["phase S", 310, 2], ["G₂", 400, 2], ["mitose", 535, 3], ["G₁", 700, 3]].map(([t, x, k]) => ({ k, x, nom: t, t: fx(g, x, AX.y0 + 30, t, "t-sous", "middle") }));
-      this.seps = [270, 350, 450, 620].map((x, i) => ({ k: [2, 2, 3, 3][i], l: E("line", { x1: x, x2: x, y1: AX.y0, y2: AX.y0 + 40, class: "k-line", "stroke-width": 1.5 }, g) }));
+      this.labs = [["G₁", 200, 1], ["phase S", (XS + XG2) / 2, 2], ["G₂", 410, 2], ["mitose", 538, 3], ["G₁", 700, 3]].map(([t, x, k]) => ({ k, x, nom: t, t: fx(g, x, AX.y0 + 30, t, "t-sous", "middle") }));
+      this.seps = [XS, XG2, XM, 620].map((x, i) => ({ k: [2, 2, 3, 3][i], l: E("line", { x1: x, x2: x, y1: AX.y0, y2: AX.y0 + 40, class: "k-line", "stroke-width": 1.5 }, g) }));
       // le point, et le fil qui le relie au chromosome
       this.fil = E("line", { class: "k-dim", "stroke-width": 1.5, "stroke-dasharray": "4 5" }, g);
       this.pt = E("circle", { r: 12, class: "s-a" }, g);
@@ -82,11 +83,11 @@ export function scenesB(ctx, O) {
         if (x <= xEnd) d += (j ? "L" : "M") + x + " " + Yv(v).toFixed(1);
         else { const [xa, va] = PTS[j - 1], t = (xEnd - xa) / (x - xa); if (xEnd > xa) d += "L" + xEnd.toFixed(1) + " " + Yv(lerp(va, v, t)).toFixed(1); break; }
       }
-      this.courbe.setAttribute("d", d || "M150 " + Yv(2));
+      this.courbe.setAttribute("d", d || "M150 " + Yv(ADN_G1));
       show(this.hlL, p.hl);
       // « phase S » et son trait n'apparaissent que quand le point quitte le palier bas ; « G₂ » et son trait, quand il l'a quitté (sauf courbe tracée en entier)
       const gS = Math.max(clamp(p.vis, 0, 1), clamp((u - U_S) / 0.1, 0, 1)), gG2 = Math.max(clamp(p.vis, 0, 1), clamp((u - 0.9) / 0.1, 0, 1));
-      const garde = (nom, x) => (nom === "phase S" || x === 270 ? gS : nom === "G₂" || x === 350 ? gG2 : 1);
+      const garde = (nom, x) => (nom === "phase S" || x === XS ? gS : nom === "G₂" || x === XG2 ? gG2 : 1);
       this.labs.forEach(({ k: kk, x, nom, t }) => (t.style.opacity = clamp(p.lab - kk + 1, 0, 1) * garde(nom, x)));
       this.seps.forEach(({ k: kk, x, l }) => (l.style.opacity = clamp(p.lab - kk + 1, 0, 1) * garde("", x)));
       this.pt.setAttribute("cx", f1(px)); this.pt.setAttribute("cy", f1(py));
@@ -95,7 +96,7 @@ export function scenesB(ctx, O) {
       this.fil.setAttribute("x1", f1(px)); this.fil.setAttribute("x2", f1(px)); this.fil.setAttribute("y1", f1(cy + h + 14)); this.fil.setAttribute("y2", f1(py - 14));
       this.fil.style.opacity = p.chr * 0.9;
       show(this.cg, p.chr);
-      const sp = clamp((u - U_S) / (1 - U_S), 0, 1);                                  // la phase S : 0 à 1, de l'abscisse 270 (début de la montée) à 350
+      const sp = clamp((u - U_S) / (1 - U_S), 0, 1);                                  // la phase S : 0 à 1, de XS (début de la montée) à XG2
       const cd = lisse(clamp((u - 2.4) / 0.6, 0, 1)) * (1 - lisse(clamp((u - 6.2) / 0.8, 0, 1)));   // condensation
       const sep = lisse(clamp((u - 4.5) / 0.5, 0, 1));                                // anaphase : les chromatides s'écartent
       const w = lerp(5, 12, cd), ang = lerp(0, 0.2, cd) * (u >= 1 ? 1 : sp) * (1 - sep);
@@ -109,12 +110,14 @@ export function scenesB(ctx, O) {
         return u >= 1 ? 9 * (1 - cd * 1) : sp < 0.02 ? 0 : Math.max(e, 9 * plein);
       };
       const NP = 28;
+      // déroulées, les deux chromatides se rapprochent au centromère, qui les relie
+      const pince = (y) => 1 - 0.75 * lisse(clamp((sp - 0.85) / 0.15, 0, 1)) * Math.exp(-((y / 13) ** 2));
       const op1 = u < 4.5 ? clamp(sp * 4, 0, 1) : 1 - clamp((u - 5) * 2.5, 0, 1);
       [0, 1].forEach((j) => {
         const sg = j ? 1 : -1;
         let dA = "", dE = "", run = false;
         for (let i = 0; i <= NP; i++) {
-          const y = -h + (2 * h * i) / NP, o = dsepEn(y) * (1 - sep);
+          const y = -h + (2 * h * i) / NP, o = dsepEn(y) * pince(y) * (1 - sep);
           const x = cx + dep(sg) + sg * (o + ang * y), yy = cy + y;
           dA += (i ? "L" : "M") + f1(x) + " " + f1(yy);
           if (u < 1 && o > 1.5) { dE += (run ? "L" : "M") + f1(x) + " " + f1(yy); run = true; } else run = false;
@@ -143,8 +146,8 @@ export function scenesB(ctx, O) {
       this.rep = REPERES.map((r, i) => {
         const x = X[i % 2], y = Y[Math.floor(i / 2)], rg = E("g", {}, this.G0);
         poser(E, rg, dessinCellule(r.phase, N, { W: 440, H: 190 }), x, y, 1);
-        const ring = E("circle", { cx: x + 26, cy: y + 28, r: 20, class: "ma-cell" }, rg);
-        E("text", { x: x + 26, y: y + 36, class: "t-lab2 s-ink", "text-anchor": "middle", "font-weight": 700, text: String(i + 1) }, rg);
+        const ring = E("circle", { cx: x + 14, cy: y + 16, r: 20, class: "ma-cell" }, rg);
+        E("text", { x: x + 14, y: y + 24, class: "t-lab2 s-ink", "text-anchor": "middle", "font-weight": 700, text: String(i + 1) }, rg);
         const lab = fx(rg, x + 220, y + 226, r.t, "t-titre s-ink", "middle");
         return { ring, lab };
       });
@@ -170,6 +173,9 @@ export function scenesB(ctx, O) {
         const lab = fx(rg, lx, ly, r.t, "t-titre s-ink", sn > 0.35 ? "start" : sn < -0.35 ? "end" : "middle");
         return { ring, lab };
       });
+      // le repère qui ancre la lecture : la fin d'un cycle, le début du suivant
+      E("line", { x1: cx, x2: cx, y1: cy - R - 34, y2: cy - R + 34, class: "k-a", "stroke-width": 4, "stroke-linecap": "round" }, this.G1);
+      fx(this.G1, cx, cy - R - 48, "la cellule se partage en deux", "t-lab s-a", "middle");
       fx(this.G1, cx, cy + 6, "durées non à l’échelle", "t-sous", "middle");
     },
     render() {
