@@ -159,6 +159,8 @@
 .pilote .fb-lead { font-weight: 700; }
 .pilote .fb-encore { color: var(--color-text-secondary); }
 .pilote .fb-bon { display: block; margin-top: 8px; }
+.pilote .fb-autrement { display: block; margin-top: 8px; outline: none; }
+.pilote .autrement { display: block; margin-top: 4px; min-height: 44px; padding: 0; font: 600 1rem var(--font-ui); text-align: left; cursor: pointer; color: var(--color-text-primary); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; }
 .pilote .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pilote .fb { font-size: 1rem; line-height: 1.5; margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--color-border-soft); }
 .pilote .fb:empty { display: none; }

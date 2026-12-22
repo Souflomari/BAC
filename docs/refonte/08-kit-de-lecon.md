@@ -111,6 +111,20 @@ est calculée par le code ; chaque mauvaise réponse prévue porte son explicati
 l'erreur classique. Chaque exercice déclare ses `capacites` (identifiants du référentiel). Aucune
 capacité en exercice que la leçon n'enseigne pas (règle B7).
 
+## 4 bis. « Explique-moi autrement »
+
+`<leçon>-autrement.js` range, par clé d'étape, une seconde explication pour chaque question notée. Elle paraît sur
+demande après deux erreurs, et à la place de l'indice quand l'élève se trompe encore en refaisant ses erreurs.
+
+- Un autre chemin, pas la même phrase en plus long : un objet qu'on compte, un cas plus petit, un geste à faire, un pas de moins.
+- Deux à quatre phrases courtes, des mots de tous les jours, une seule image. Elle finit sur ce que l'élève doit faire ou chercher.
+- Elle ne donne jamais la réponse à cocher : l'élève la lit aussi pendant qu'il répond.
+- Une image doit rester vraie jusqu'au bout : si elle dit faux sur un point qui compte pour la question, en prendre une autre.
+- Elle ne renvoie pas à ce que l'élève ne voit pas à cette étape.
+
+`node --no-warnings scripts/pilotes-paris.mjs --porte --detail --pilote <leçon>` relit les clés, refuse la réponse donnée et
+liste les questions qui n'en ont pas encore. La justesse de l'image reste au relecteur.
+
 ## 5. Les contrôles, dans l'ordre
 
 Depuis `web/`, après `npx next build` :

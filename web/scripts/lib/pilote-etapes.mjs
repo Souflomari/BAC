@@ -49,7 +49,7 @@ export async function chargerEtapes(lecon) {
   let mod;
   try { mod = await import(cheminMoteur(lecon)); } catch (e) { throw new Error(`le moteur de « ${lecon} » ne se charge pas : ${String(e.message).split("\n")[0]}`); }
   const r = mod.monterPilote(leurre);
-  return { BEATS: r.BEATS || [], STEPS: r.STEPS, mots: r.mots || {} };
+  return { BEATS: r.BEATS || [], STEPS: r.STEPS, mots: r.mots || {}, autrement: r.autrement || null };
 }
 
 /** Le texte brut d'un morceau d'écran : balises ôtées, indices et exposants gardés (u_C, t^2), fiches [[a|b]] → b. */

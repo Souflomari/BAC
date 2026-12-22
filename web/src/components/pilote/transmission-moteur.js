@@ -22,6 +22,7 @@ import {
   PC24, PC24_ATT31, PC24_ATT21, DEM, DEM_N, DEM_PARTS, PC24_TC, PC24_N, PC24_PART, PC24_RAPPORT, SV24R, SV24R_REC, SV24R_PAR, SV22, SV22_D, SV22_PAR, SV22_REC, EX_TC, EX_N, EX_REC, EX_D, EX_LEURRE_PAR, EX_LEURRE_UNE,
   D12, D12_CLASSE, D12_PAR, TROIS, Q1, Q1_D, Q1_MOY, Q3, Q3_N, Q3_D, Q3_PAR, Q3_UNE, TC1, pct, pct1, fLab, gam, typesMeiose, outilsTr,
 } from "./transmission-outils.js";
+import { AUTREMENT } from "./transmission-autrement";
 import { scenesA } from "./transmission-scenes-a";
 import { scenesB } from "./transmission-scenes-b";
 import { scenesC, CARTE_MAX } from "./transmission-scenes-c";
@@ -586,7 +587,7 @@ const surClicL = () => setTimeout(majCurseur, 0);
 const surToucheL = () => setTimeout(majCurseur, 0);
 root.addEventListener("click", surClicL); window.addEventListener("keydown", surToucheL);
 
-return { BEATS, STEPS, CTL, mots, reset() { resetS(); },
+return { BEATS, STEPS, CTL, mots, autrement: AUTREMENT, reset() { resetS(); },
   plain: (s) => s.replace(/ℓ/g, " l ").replace(/\/\//g, " barre ").replace(/⁄/g, " sur "),
   demonter() { clearTimeout(minuteur); jeton++; root.removeEventListener("click", surClicL); window.removeEventListener("keydown", surToucheL); } };
 });

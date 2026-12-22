@@ -28,6 +28,10 @@
  *                // durées, des pourcentages). Une première erreur donne l'`indice`
  *                // de l'option choisie (l'erreur nommée, sans la réponse) et un
  *                // second essai ; la réponse vient après. Un pari n'est jamais noté.
+ *                // `autrement` (rangé par clé d'étape dans `<leçon>-autrement.js`) : la même idée par un autre chemin (un cas plus simple, un objet qu'on
+ *                // compte, un pas de moins). Après deux erreurs, un bouton la propose ; quand l'élève
+ *                // refait ses erreurs et se trompe encore, elle remplace l'indice : elle ne donne donc
+ *                // jamais la réponse à cocher.
  *                // Un pari (aucune option `ok`) porte `vrai: true` sur l'option que la leçon
  *                // établit : elle est marquée d'un ✓ après le choix, sans rien changer à la note,
  *                // au journal ni au bilan. `tranche: 'cle'` : la leçon garde sa réponse pour cette
@@ -206,6 +210,7 @@ STEPS=L.STEPS;
 STEPS.forEach((st,i)=>{
   st.id=i;st.k=st.cle!=null?String(st.cle):String(i);parCle[st.k]=st;
   if(st.verifie)st.pari={label:'Vérifie',...st.verifie,kind:'verifie'};
+  if(st.pari&&L.autrement&&L.autrement[st.k])st.pari.autrement=L.autrement[st.k];
   if(st.pari)melanger(st.pari);
 });
 // l'ordre d'affichage des options : mélangé pour une question, celui de l'auteur pour un pari
@@ -376,10 +381,13 @@ function wireOpts(st){root.querySelectorAll('.opt').forEach(b=>b.addEventListene
 function messagePari(st,j){const P=st.pari,o=P.opts[j];
   if(!isQuiz(P))return motsHTML(tyP(o.fb||''));
   if(o.ok)return motsHTML(tyP(o.fb||'Oui.'));
-  if(!resolu(st))return `<b class="fb-lead">Pas tout à fait.</b> ${motsHTML(tyP(o.indice||o.fb||''))} <span class="fb-encore">Choisis une autre réponse.</span>`;
+  if(!resolu(st))return `<b class="fb-lead">Pas tout à fait.</b> ${motsHTML(tyP((aRefaire(st)&&P.autrement)||o.indice||o.fb||''))} <span class="fb-encore">Choisis une autre réponse.</span>`;
   // après deux erreurs, l'explication de la bonne option suit « La réponse : … » : son « Oui : » initial tombe
   const bon=P.opts.find(x=>x.ok),expl=String(bon.fb||'').replace(/^(Oui|Exactement|Bien vu|Juste|Bravo|C’est ça|C'est ça)\s*[:.,!—–-]?\s*/i,'');
-  return `${motsHTML(tyP(o.fb||''))}<span class="fb-bon"><b>La réponse : ${tyP(bon.t)}.</b> ${motsHTML(tyP(/^(ln|log|exp|[a-z](?![’'])\b)/.test(expl)?expl:expl.charAt(0).toUpperCase()+expl.slice(1)))}</span>`;}
+  return `${motsHTML(tyP(o.fb||''))}<span class="fb-bon"><b>La réponse : ${tyP(bon.t)}.</b> ${motsHTML(tyP(/^(ln|log|exp|[a-z](?![’'])\b)/.test(expl)?expl:expl.charAt(0).toUpperCase()+expl.slice(1)))}</span>${P.autrement&&!aRefaire(st)?'<button type="button" class="autrement">Explique-moi autrement</button>':''}`;}
+// le bouton laisse la place au texte, qui prend le focus : un lecteur d'écran le lit, et la suite reste à portée
+function expliquerAutrement(){const st=STEPS[cur],b=$('#fb .autrement');if(!b)return;const d=document.createElement('span');d.className='fb-autrement';d.tabIndex=-1;
+  d.innerHTML=`<b>Autrement dit.</b> ${motsHTML(tyP(st.pari.autrement))}`;b.replaceWith(d);renderMath(d);voir(d);d.focus({preventScroll:true});say(plain(d.textContent||''));}
 function choose(st,j){
   const P=st.pari,q=isQuiz(P),k=st.k,fb=$('#fb');
   if(attend(st)||(!q&&S.ans[k]!=null))return;
@@ -437,7 +445,7 @@ function ouvrirMot(btn){
   renderMath(z);voir(z.firstElementChild);z.querySelector('.mot-x').addEventListener('click',()=>{z.innerHTML='';btn.setAttribute('aria-expanded','false');btn.focus();});
   say(plain((m.t||c)+'. '+m.d));
 }
-const surClic=e=>{if(!e.target.closest)return;const b=e.target.closest('.mot');if(b&&root.contains(b)){e.preventDefault();ouvrirMot(b);return;}
+const surClic=e=>{if(!e.target.closest)return;if(e.target.closest('#fb .autrement')){expliquerAutrement();return;}const b=e.target.closest('.mot');if(b&&root.contains(b)){e.preventDefault();ouvrirMot(b);return;}
   // une ligne de calcul compactée se rouvre d'un clic
   const li=e.target.closest('.deriv li.ancien');if(li&&root.contains(li))li.classList.toggle('ouvert');};
 root.addEventListener('click',surClic);

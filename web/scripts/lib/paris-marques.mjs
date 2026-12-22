@@ -45,3 +45,25 @@ export function defautsDuBilan(source) {
   if (/réussies du premier coup/.test(source)) D.push("la phrase du bilan est réécrite dans la leçon : elle vient de `ctx.bilan().phrase`");
   return D;
 }
+
+const nu = (t) => String(t ?? "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/<[^>]+>/g, "").replace(/[\s\u00a0\u202f]+/g, " ").trim().toLowerCase();
+
+/**
+ * « Explique-moi autrement » : le texte paraît aussi à la place de l'indice quand l'élève refait ses erreurs. Il vise
+ * donc une question notée qui existe, ne recopie pas la bonne option, et ne répète pas un retour déjà lu.
+ * Rend { defauts, sans } ; `sans` : les questions notées qui n'ont pas encore la leur (compté, jamais un défaut).
+ */
+export function defautsAutrement(STEPS, textes) {
+  const T = textes || {}, D = [], notees = new Map();
+  STEPS.forEach((s, i) => { const P = s.verifie || s.pari; if (P && P.opts.some((o) => o.ok)) notees.set(s.cle != null ? String(s.cle) : String(i), P); });
+  for (const [cle, t] of Object.entries(T)) {
+    const P = notees.get(cle), note = (defaut) => D.push({ cle, defaut });
+    if (!P) { note("une autre explication vise une étape absente, ou sans question notée"); continue; }
+    const x = nu(t), bon = nu(P.opts.find((o) => o.ok).t).replace(/[.\s]+$/, "");
+    if (x.length < 40) note("l'autre explication est trop courte pour en être une");
+    const i = bon ? x.indexOf(bon) : -1, bord = (c) => !c || !/[\p{L}\p{N}]/u.test(c);
+    if (i >= 0 && bord(x[i - 1]) && bord(x[i + bon.length])) note(`l'autre explication donne la réponse à cocher : « ${bon} »`);
+    if (P.opts.some((o) => nu(o.fb) === x || nu(o.indice) === x)) note("l'autre explication répète un retour déjà lu");
+  }
+  return { defauts: D, sans: [...notees.keys()].filter((k) => !T[k]) };
+}

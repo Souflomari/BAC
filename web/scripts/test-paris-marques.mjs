@@ -1,7 +1,7 @@
 // La preuve que le contrôle des paris (scripts/pilotes-paris.mjs) sait rougir, défaut par défaut.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { defautsDesParis, defautsDuBilan } from "./lib/paris-marques.mjs";
+import { defautsAutrement, defautsDesParis, defautsDuBilan } from "./lib/paris-marques.mjs";
 
 const o = (x = {}) => ({ t: "option", fb: "retour", ...x });
 const etape = (opts, plus = {}) => [{ cle: "avant" }, { cle: "p", pari: { opts, ...plus } }, { cle: "apres" }];
@@ -37,4 +37,15 @@ test("un bilan recompté dans la leçon rougit", () => {
   assert.deepEqual(defautsDuBilan("const { phrase } = ctx.bilan();"), []);
   assert.equal(defautsDuBilan("const V=STEPS.filter(s=>s.verifie);`« Vérifie » réussies du premier coup : ${n}`").length, 2);
   assert.equal(defautsDuBilan("ctx.bilan(); `Questions réussies du premier coup : ${n}`").length, 1);
+});
+test("une autre explication qui donne la réponse, vise une étape absente ou répète un retour rougit", () => {
+  const steps = [{ cle: "a", pari: { opts: [o({ t: "1 sur 3", ok: true, fb: "Oui." }), o({ t: "1 sur 4", fb: "Tu as compté sur les quatre cases de l’échiquier." })] } }, { cle: "b", pari: { opts: [o({ vrai: true }), o()] } }];
+  const D = (t) => defautsAutrement(steps, t).defauts.map((d) => d.defaut).join(" ");
+  assert.equal(D({ a: "Jette les ridées : combien de cases restent, et combien n’ont aucun ℓ ?" }), "");
+  assert.match(D({ a: "Jette les ridées : il reste trois cases, la part est donc 1 sur 3." }), /donne la réponse/);
+  assert.equal(D({ a: "Jette les ridées : cherche ta case parmi celles qui restent, 11 sur 30." }), "");
+  assert.match(D({ a: "Tu as compté sur les quatre cases de l’échiquier." }), /répète un retour/);
+  assert.match(D({ b: "Un pari n’est jamais noté : il n’a pas besoin d’une autre explication." }), /sans question notée/);
+  assert.match(D({ zzz: "Cette étape n’existe pas dans la leçon, le texte ne paraîtrait jamais." }), /absente/);
+  assert.deepEqual(defautsAutrement(steps, null), { defauts: [], sans: ["a"] });
 });
