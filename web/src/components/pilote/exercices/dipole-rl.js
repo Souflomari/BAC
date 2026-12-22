@@ -257,9 +257,9 @@ export const EXERCICES = [
       }
       // seulement quand l'énoncé ne donne pas u_L : sinon sa valeur, à l'écran, écarte « 0 » et « E » sans raisonner
       if (!formeA) qs.push({ type: "qcm", q: "En régime permanent, la tension $u_L$ aux bornes de la bobine vaut…", options: h.melange([
-        { t: "$r\\,I_0$ : elle se réduit à sa résistance", ok: true },
-        { t: "0 : elle se réduit à un fil conducteur", fb: "Tu as oublié $r$. En courant constant, $u_L = r\\,I_0$ : elle ne s’annule que si $r$ est négligeable.", erreur: "r = 0 en régime permanent" },
-        { t: "$E$ : elle prend toute la tension fournie", fb: "C’est ce qui se passe à $t = 0^+$, quand $i = 0$. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de t = 0⁺)" }]) });
+        { t: "$r\\,I_0$ : la bobine se réduit à sa résistance", ok: true },
+        { t: "0 : la bobine se réduit à un fil conducteur", fb: "Tu as oublié $r$. En courant constant, $u_L = r\\,I_0$ : elle ne s’annule que si $r$ est négligeable.", erreur: "r = 0 en régime permanent" },
+        { t: "$E$ : la bobine prend toute la tension fournie", fb: "C’est ce qui se passe à $t = 0^+$, quand $i = 0$. En régime permanent, $R\\,I_0$ de la tension est sur le conducteur ohmique.", erreur: "u_L(∞) = E (valeur de t = 0⁺)" }]) });
       return {
         enonce: formeA
           ? `<p>Le montage comporte un générateur $E = ${num(T.E, 3)}\\ \\text{V}$, un conducteur ohmique $R = ${num(T.R, 3)}\\ \\Omega$ et une bobine $(L, r)$. En régime permanent, on lit $I_0 = ${num(I0mA, 3)}\\ \\text{mA}$ et $u_L = ${num(ulAff, 3)}\\ \\text{V}$ aux bornes de la bobine.</p>`

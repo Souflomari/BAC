@@ -78,7 +78,7 @@ return monterLecon(root, (ctx) => {
   const s24m = fr(S24.mRest, 2), s24FxP = fr(S24.fauxPrise, 3), s24Ann = fr(S24.mAnnonce, 2);
   const s24B = S24.bareme.map((b) => fr(b, b % 0.5 === 0 ? 1 : 2));
   const s25Dil = fr(S25.dil, 0), s25Ca = sciH(S25.CA, 1), s25C0 = fr(S25.C0, 2);
-  const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 0), s25DivM = dec3(S25.fauxDivM), s25MsurC = dec3(S25.M / S25.C0), s25CmD = dec3(S25.Cm), s25Ecart = fr(S25.ecartRel, 2), s25EcAbs = fr(S25.ecartAbs, 0);
+  const s25Etiq = fr(S25.etiq, 0), s25M = fr(S25.M, 0), s25Cm = fr(S25.Cm, 1), s25DivM = dec3(S25.fauxDivM), s25MsurC = dec3(S25.M / S25.C0), s25CmD = dec3(S25.Cm), s25Ecart = fr(S25.ecartRel, 2), s25EcAbs = fr(S25.ecartAbs, 1);
   const s25Va = fr(S25.VA, 1), s25Ve = fr(S25.VBE, 1), s25Xm = sciH(S25.xmax, 1), s25Ceq = sciH(S25.Ceq, 1);
   const s25FxVa = sciH(S25.fauxVA, 1), s25FxVb = sciH(S25.fauxVBE, 1);
   const s25B13 = fr(S25.baremeQ13, 2), s25B14 = fr(S25.baremeQ14, 2), s25B16 = fr(S25.baremeQ16, 2);
@@ -535,17 +535,17 @@ return monterLecon(root, (ctx) => {
       text: [`Sujet 2025, question 1-4 (${s25B14} pt) : l’étiquette de (S_0) annonce ${s25Etiq} g·L⁻¹, avec M = ${s25M} g·mol⁻¹ et C_0 = ${s25C0} mol·L⁻¹.`, "Quelle est la concentration massique de (S_0) ?"],
       verifie: {
         ...VF([
-          [`${s25CmD} g·L⁻¹`, true, `Oui : C_0·M = ${s25C0} × ${s25M} ≈ ${s25Cm} g·L⁻¹.`],
+          [`${s25CmD} g·L⁻¹`, true, `Oui : C_0·M = ${s25C0} × ${s25M} = ${s25Cm} g·L⁻¹.`],
           [`${s25DivM} g·L⁻¹`, false, "Tu as divisé par M au lieu de multiplier. La concentration massique vaut C_0·M.", "Quelle relation relie concentration molaire (mol·L⁻¹) et concentration massique (g·L⁻¹) ?"],
           [`${s25MsurC} g·L⁻¹`, false, "Tu as divisé M par C_0. En mol·L⁻¹ × g·mol⁻¹, on obtient des g·L⁻¹ : la concentration massique vaut C_0·M.", "Quel produit donne des g·L⁻¹ à partir de mol·L⁻¹ et de g·mol⁻¹ ?"],
         ]),
       } },
     { cle: "etiquette-ccl", beat: 7, scene: "dosage", set: DO({ jeu: "chaine", cas: "s25", ch: "flacon" }), sujet: "conclure sur l’étiquette d’après l’écart relatif",
-      text: [`Suite de la question 1-4 : on trouve C_0·M ≈ ${s25Cm} g·L⁻¹, et l’étiquette annonce ${s25Etiq} g·L⁻¹.`, "Que conclure sur l’étiquette ?"],
+      text: [`Suite de la question 1-4 : on trouve C_0·M = ${s25Cm} g·L⁻¹, et l’étiquette annonce ${s25Etiq} g·L⁻¹.`, "Que conclure sur l’étiquette ?"],
       verifie: {
         ...VF([
           [`l’étiquette est vérifiée : l’écart relatif vaut ${s25Ecart} %`, true, `Oui : ${s25Cm} g·L⁻¹ et ${s25Etiq} g·L⁻¹ diffèrent de ${s25Ecart} %, ce qui est très petit pour une mesure expérimentale.`],
-          [`l’étiquette est vérifiée : l’écart relatif vaut ${s25EcAbs} %`, false, `Tu as lu l’écart absolu, environ ${s25EcAbs} g·L⁻¹, comme un pourcentage. L’écart relatif le divise par la valeur annoncée, ${s25Etiq} g·L⁻¹ : il vaut ${s25Ecart} %.`, "Par quoi divise-t-on l’écart entre les deux valeurs pour obtenir un écart relatif ?"],
+          [`l’étiquette est vérifiée : l’écart relatif vaut ${s25EcAbs} %`, false, `Tu as lu l’écart absolu, ${s25EcAbs} g·L⁻¹, comme un pourcentage. L’écart relatif le divise par la valeur annoncée, ${s25Etiq} g·L⁻¹ : il vaut ${s25Ecart} %.`, "Par quoi divise-t-on l’écart entre les deux valeurs pour obtenir un écart relatif ?"],
           [`l’étiquette n’est pas vérifiée : il manque ${s25EcAbs} g·L⁻¹`, false, `Tu as exigé une égalité stricte. En mesure expérimentale, un écart relatif de ${s25Ecart} % confirme l’indication.`, `Un écart de ${s25Ecart} % est-il grand ou petit devant l’incertitude d’une mesure ?`],
         ]),
       } },

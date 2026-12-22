@@ -677,12 +677,12 @@ export const EXERCICES = [
             type: "qcm", q: `Compare $C_0\\,M$ à l’étiquette ($${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$). Que conclure ?`,
             options: h.melange([
               { t: `L’étiquette est vérifiée : l’écart relatif vaut $${frTex(S25.ecartRel, 2)}\\ \\%$`, ok: true },
-              { t: `L’étiquette est vérifiée : l’écart relatif vaut $${frTex(S25.ecartAbs, 0)}\\ \\%$`, fb: `Tu as lu l’écart absolu, environ $${frTex(S25.ecartAbs, 0)}\\ \\text{g·L}^{-1}$, comme un pourcentage. L’écart relatif le divise par la valeur annoncée : $${frTex(S25.ecartRel, 2)}\\ \\%$.`, erreur: "écart absolu lu comme un pourcentage" },
-              { t: `L’étiquette n’est pas vérifiée : il manque $${frTex(S25.ecartAbs, 0)}\\ \\text{g·L}^{-1}$`, fb: `En chimie expérimentale, un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ confirme l’indication.`, erreur: "égalité stricte exigée" },
+              { t: `L’étiquette est vérifiée : l’écart relatif vaut $${frTex(S25.ecartAbs, 1)}\\ \\%$`, fb: `Tu as lu l’écart absolu, $${frTex(S25.ecartAbs, 1)}\\ \\text{g·L}^{-1}$, comme un pourcentage. L’écart relatif le divise par la valeur annoncée : $${frTex(S25.ecartRel, 2)}\\ \\%$.`, erreur: "écart absolu lu comme un pourcentage" },
+              { t: `L’étiquette n’est pas vérifiée : il manque $${frTex(S25.ecartAbs, 1)}\\ \\text{g·L}^{-1}$`, fb: `En chimie expérimentale, un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ confirme l’indication.`, erreur: "égalité stricte exigée" },
             ]),
           },
         ],
-        correction: [{ t: `$C_0\\,M = ${frTex(S25.C0, 2)} \\times ${frTex(S25.M, 0)} \\approx ${frTex(S25.Cm, 0)}\\ \\text{g·L}^{-1}$, soit un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ avec les $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ annoncés : l’étiquette est vérifiée.` }],
+        correction: [{ t: `$C_0\\,M = ${frTex(S25.C0, 2)} \\times ${frTex(S25.M, 0)} = ${frTex(S25.Cm, 1)}\\ \\text{g·L}^{-1}$, soit un écart relatif de $${frTex(S25.ecartRel, 2)}\\ \\%$ avec les $${frTex(S25.etiq, 0)}\\ \\text{g·L}^{-1}$ annoncés : l’étiquette est vérifiée.` }],
       };
     },
   },
