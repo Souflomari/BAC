@@ -53,7 +53,9 @@ exercises:
 
       $$\text{HCO}_2\text{CH}_3\,(aq) + \text{OH}^-(aq) \longrightarrow \text{HCO}_2^-(aq) + \text{CH}_3\text{OH}\,(aq)$$
 
-      Un dispositif d'acquisition trace la conductance $G$ du mélange en fonction du temps (Figure 1) : l'ordonnée $G$ est graduée en millisiemens ($0{,}5\,;\ 1\,;\ 1{,}5\,;\ 2\,;\ 2{,}5\ \text{mS}$), l'abscisse $t$ en minutes (de $0$ à $90$). La courbe part de $G \approx 2{,}5\ \text{mS}$ à $t = 0$ et **décroît** de façon monotone vers un palier voisin de $G \approx 1\ \text{mS}$.
+      Un dispositif d'acquisition trace la conductance $G$ du mélange en fonction du temps (Figure 1).
+
+      [[figure:2010-n-x1-figure-1]]
     questions:
       - id: q1
         part: "Première partie — Inventaire des espèces et tableau d'avancement"
@@ -113,13 +115,15 @@ exercises:
           **(1 pt)** Déterminer la valeur du temps de demi-réaction $t_{1/2}$.
         reasoning: |-
           Le temps de demi-réaction est l'instant où l'avancement atteint la **moitié de sa valeur finale**, $x(t_{1/2}) = x_{max}/2$. On calcule d'abord $x_{max}/2$, puis la conductance $G$ correspondante grâce à la relation de q3 ; on **projette** enfin cette valeur de $G$ sur la Figure 1 pour lire l'abscisse $t_{1/2}$. La demi-réaction se repère par l'avancement, pas par le temps : « demi-réaction » n'est pas la moitié de la durée totale (la courbe est bien plus lente à la fin qu'au début).
+
+          Pour la lecture, les points marqués sur la courbe donnent un encadrement : à $10\ \text{min}$, $G \approx 1{,}84\ \text{mS}$ ; à $20\ \text{min}$, $G \approx 1{,}58\ \text{mS}$. La valeur cherchée est entre les deux, bien plus près de la première : la verticale tombe entre $12$ et $13\ \text{min}$.
         steps:
           - math: 'x_{max} = n_B = 2\cdot10^{-3}\ \text{mol} \implies \frac{x_{max}}{2} = 1\cdot10^{-3}\ \text{mol}'
             note: "Mélange stœchiométrique et réaction totale : x_max = n_B."
           - math: 'G(t_{1/2}) = -0{,}72 \times 1\cdot10^{-3} + 2{,}5\cdot10^{-3} = 1{,}78\cdot10^{-3}\ \text{S} = 1{,}78\ \text{mS}'
             note: "Conductance à la demi-réaction : à mi-chemin entre G(0) ≈ 2,5 mS et G(final) ≈ 1,06 mS."
-          - math: 't_{1/2} \approx 20\ \text{min}'
-            note: "Lecture graphique : abscisse du point de la courbe (Figure 1) d'ordonnée G ≈ 1,78 mS."
+          - math: 't_{1/2} \approx 13\ \text{min}'
+            note: "Lecture graphique : on projette 1,78 mS sur la courbe (Figure 1), entre les points marqués à 10 min et à 20 min, plus près de 10."
 
   # ── r-variation — fresh anti-memorisation twin (NOT a real sujet) ────────
   # Same deep skills as r-bac (inventaire des ions, tableau d'avancement,

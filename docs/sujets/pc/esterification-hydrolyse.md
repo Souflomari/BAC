@@ -165,8 +165,8 @@ la Q3.6**. Un palier différent donnerait un autre $K$.
 $r = x_{\text{éq}}/x_{\max} = 0{,}60/0{,}90 = \mathbf{66{,}7\ \%}$ (valeur
 canonique de l'estérification par un alcool primaire) ; $t_{1/2}$ de $C_2$ =
 date où $n_a$ atteint $0{,}9 - x_{\text{éq}}/2 = 0{,}60$ mol, soit le 3ᵉ trait
-principal : $C_2$ le coupe vers $x\simeq796$ px ⇒ $t_{1/2}\simeq\mathbf{3{,}7\
-\text{h}}$ (Q3.4) ; Q3.6 : après ajout de $0{,}1$ mol d'acide,
+principal : $C_2$ le coupe vers $x\simeq796$ px ⇒ $t_{1/2}\simeq\mathbf{3{,}5\
+\text{h}}$ (Q3.4 ; relu le 2026-12-22, l'ancienne lecture disait $3{,}7$) ; Q3.6 : après ajout de $0{,}1$ mol d'acide,
 $Q_r = 0{,}36/0{,}12 = 3 < K$, l'avancement gagne $y$ tel que
 $3y^2-4y+0{,}12=0$ ⇒ $y = 0{,}031$, avancement total $0{,}631$ pour
 $x_{\max} = 0{,}9$ ⇒ **nouveau rendement $\simeq70\ \%$** — cohérent avec

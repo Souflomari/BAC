@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 460" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : deux courbes en fonction du volume V_b versé, en millilitres, sur un même quadrillage. L’axe des volumes porte les graduations 3, 6, 9, 12, 15, 18 et 21 ; l’axe vertical, commun au pH et à la dérivée du pH par rapport à V_b, porte les graduations de 0 à 12, de 2 en 2. La courbe C1, celle du pH, est croissante, avec une montée presque verticale. La courbe C2, celle de la dérivée, reste proche de zéro sauf un pic étroit qui monte jusqu’en haut du cadre.">
+  <!--
+    Sujet 2021 R, Exercice 1, Partie 1, figure 1 (alloschool element/127290, page 2).
+    Courbe C1 calculée pour coïncider avec le tracé imprimé (superposée au scan) : acide 0,05 mol/L, 15 mL, pKA 4,9, base 0,05 mol/L.
+    Ces paramètres ne sont PAS ceux de l'énoncé (Cb = 0,1 mol/L, acide méthanoïque) : le dessin officiel montre une autre solution, l'abscisse de l'équivalence est la même.
+    Courbe C2 : dérivée de C1, à l'échelle 0,5 relevée sur le scan (l'original ne chiffre pas la dérivée).
+  -->
+  <rect x="52" y="62" width="384" height="336" fill="var(--figure-surface)"/>
+  <path d="M61.6 62v336M71.2 62v336M80.8 62v336M90.4 62v336M109.6 62v336M119.2 62v336M128.8 62v336M138.4 62v336M157.6 62v336M167.2 62v336M176.8 62v336M186.4 62v336M205.6 62v336M215.2 62v336M224.8 62v336M234.4 62v336M253.6 62v336M263.2 62v336M272.8 62v336M282.4 62v336M301.6 62v336M311.2 62v336M320.8 62v336M330.4 62v336M349.6 62v336M359.2 62v336M368.8 62v336M378.4 62v336M397.6 62v336M407.2 62v336M416.8 62v336M426.4 62v336M52 388.4h384M52 378.8h384M52 369.2h384M52 359.6h384M52 340.4h384M52 330.8h384M52 321.2h384M52 311.6h384M52 292.4h384M52 282.8h384M52 273.2h384M52 263.6h384M52 244.4h384M52 234.8h384M52 225.2h384M52 215.6h384M52 196.4h384M52 186.8h384M52 177.2h384M52 167.6h384M52 148.4h384M52 138.8h384M52 129.2h384M52 119.6h384M52 100.4h384M52 90.8h384M52 81.2h384M52 71.6h384" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M100 62v336M148 62v336M196 62v336M244 62v336M292 62v336M340 62v336M388 62v336M436 62v336M52 350h384M52 302h384M52 254h384M52 206h384M52 158h384M52 110h384M52 62h384" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M56 388L62.1 391.1L65 392.1L68.1 393L76.1 394.3L87 395.3L103.2 395.9L126 396.4L158.7 396.6L195.3 396.6L220.8 396.3L240.2 395.9L254.3 395.4L264.5 394.6L271.9 393.5L277.4 391.9L279.5 391L281.3 389.8L282.9 388.5L284.2 386.9L285.7 384.3L286.9 381.2L287.9 377.1L288.7 372.2L289.4 366.1L289.9 358.5L290.6 337.7L291.1 305.3L291.4 255.5L291.8 62L292.2 62.3L292.6 249.8L292.8 299.5L293.3 332.4L293.9 353.5L294.7 367.9L295.3 373.2L296.1 377.6L296.9 381.3L298 384.2L299.3 386.7L300.9 388.8L302.9 390.5L305.2 391.9L308.1 393L311.7 393.9L316 394.7L321.3 395.3L335.7 396.2L356.9 396.9L388.6 397.3L435.4 397.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M52 323.5L55.9 318.2L59.2 314.4L62.9 311L67 308L72 305L77.7 302.3L84.3 299.6L91.8 297.1L99.2 295L107.4 292.9L127.2 288.6L148.4 284.5L204.1 274.7L219.2 271.7L231.8 269L244.7 265.7L255.5 262.5L264.4 259.1L271.7 255.6L275.2 253.5L278.3 251.2L280.9 248.8L283.3 246.2L285.2 243.5L286.9 240.6L288.2 237.4L289.3 233.8L290.7 226.4L291.5 216.9L291.8 205.2L292.3 169.4L292.7 160.6L293.4 153.8L294.8 146.9L295.7 144L296.8 141.3L298.1 138.8L299.6 136.5L301.4 134.4L303.4 132.5L306.4 130.1L309.9 127.9L314 125.8L318.7 123.9L324.1 122.1L330.1 120.4L336.7 118.9L344.1 117.4L361.2 114.8L382.2 112.4L406.7 110.4L435.8 108.5" fill="none" stroke="var(--figure-accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M52 398H456M52 398V38" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M462 398l-9 -4v8zM52 32l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M100 398v5M148 398v5M196 398v5M244 398v5M292 398v5M340 398v5M388 398v5M52 350h-5M52 302h-5M52 254h-5M52 206h-5M52 158h-5M52 110h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="100" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">3</text>
+  <text x="148" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">6</text>
+  <text x="196" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">9</text>
+  <text x="244" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">12</text>
+  <text x="292" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">15</text>
+  <text x="340" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">18</text>
+  <text x="388" y="416" fill="var(--figure-ink)" font-size="13" text-anchor="middle">21</text>
+  <text x="44" y="402.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="44" y="354.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">2</text>
+  <text x="44" y="306.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">4</text>
+  <text x="44" y="258.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">6</text>
+  <text x="44" y="210.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">8</text>
+  <text x="44" y="162.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">10</text>
+  <text x="44" y="114.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">12</text>
+  <text x="476" y="433" fill="var(--figure-ink)" font-size="13" text-anchor="end">V<tspan dy="3" font-size="9.5">b</tspan><tspan dy="-3">​</tspan> (mL)</text>
+  <text x="64" y="44" fill="var(--figure-ink)" font-size="13">pH ;</text>
+  <text x="110" y="35" fill="var(--figure-ink)" font-size="13" text-anchor="middle">dpH</text>
+  <path d="M97.1 40H122.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <text x="110" y="53" fill="var(--figure-ink)" font-size="13" text-anchor="middle">dV<tspan dy="3" font-size="9.5">b</tspan><tspan dy="-3">​</tspan></text>
+  <rect x="120.7" y="256.6" width="22.6" height="19" fill="var(--figure-surface)"/>
+  <text x="132" y="269.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">C<tspan dy="3" font-size="9.5">1</tspan><tspan dy="-3">​</tspan></text>
+  <rect x="312.7" y="298.6" width="22.6" height="19" fill="var(--figure-surface)"/>
+  <text x="324" y="311.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">C<tspan dy="3" font-size="9.5">2</tspan><tspan dy="-3">​</tspan></text>
+  <text x="244" y="452" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

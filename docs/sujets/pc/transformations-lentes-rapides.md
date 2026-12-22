@@ -76,8 +76,11 @@ $$\text{HCO}_2\text{CH}_{3(aq)} + \text{OH}^-_{aq} \;\longrightarrow\; \text{HCO
 1{,}5 ;\ 2 ;\ 2{,}5$ ; axe des abscisses $t\ (\text{min})$ gradué de $0$ à $90$
 (par pas de $10$). La courbe part d'une valeur initiale voisine de
 $G \approx 2{,}5\ \text{mS}$ à $t = 0$ et **décroît** de façon monotone vers un
-palier voisin de $G \approx 1\ \text{mS}$ *(lectures d'échelle à confirmer sur le
-corrigé)*.
+palier voisin de $G \approx 1{,}05\ \text{mS}$. Points marqués d'une croix, relevés au
+pixel sur l'image du PDF (2026-12-22) : $(0 ; 2{,}5)$, $(5 ; 2{,}14)$, $(10 ; 1{,}84)$,
+$(20 ; 1{,}585)$, $(30 ; 1{,}305)$, $(40 ; 1{,}195)$, $(50 ; 1{,}12)$, $(60 ; 1{,}095)$,
+$(70 ; 1{,}05)$, $(80 ; 1{,}045)$. La courbe vaut $1{,}78\ \text{mS}$ entre $12$ et
+$13\ \text{min}$ : $t_{1/2} \approx 13\ \text{min}$.
 
 ---
 

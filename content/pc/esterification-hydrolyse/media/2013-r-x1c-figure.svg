@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 614 458" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Courbe donnant l’avancement de la réaction, en millimoles, en fonction du temps, en minutes. Elle part de l’origine, monte vite, s’infléchit, puis atteint un palier horizontal. Une droite en tirets, marquée (T), longe la courbe. Les valeurs 0, 20, 40, 60 et 80 minutes, 20, 40 et 60 millimoles sont écrites sur les axes.">
+  <!--
+    Sujet 2013 R, Chimie, deuxième partie, 2, « courbe ci-contre » (page 3 du sujet, alloschool course-422).
+    Courbe interpolée sur 29 points relevés au pixel ; droite (T) par (5 ; 50) et (36 ; 70), relevés sur le scan . Sur l'original (T) passe un peu au-dessus de la courbe (0,4 mmol) : reproduit tel quel.
+    Cadre 90 min sur 80 mmol, petites divisions 1 min et 1 mmol, chiffres des axes : ceux de l'original.
+  -->
+  <rect x="48" y="46" width="504" height="368" fill="var(--figure-surface)"/>
+  <path d="M53.6 46v368M59.2 46v368M64.8 46v368M70.4 46v368M76 46v368M81.6 46v368M87.2 46v368M92.8 46v368M98.4 46v368M109.6 46v368M115.2 46v368M120.8 46v368M126.4 46v368M132 46v368M137.6 46v368M143.2 46v368M148.8 46v368M154.4 46v368M165.6 46v368M171.2 46v368M176.8 46v368M182.4 46v368M188 46v368M193.6 46v368M199.2 46v368M204.8 46v368M210.4 46v368M221.6 46v368M227.2 46v368M232.8 46v368M238.4 46v368M244 46v368M249.6 46v368M255.2 46v368M260.8 46v368M266.4 46v368M277.6 46v368M283.2 46v368M288.8 46v368M294.4 46v368M300 46v368M305.6 46v368M311.2 46v368M316.8 46v368M322.4 46v368M333.6 46v368M339.2 46v368M344.8 46v368M350.4 46v368M356 46v368M361.6 46v368M367.2 46v368M372.8 46v368M378.4 46v368M389.6 46v368M395.2 46v368M400.8 46v368M406.4 46v368M412 46v368M417.6 46v368M423.2 46v368M428.8 46v368M434.4 46v368M445.6 46v368M451.2 46v368M456.8 46v368M462.4 46v368M468 46v368M473.6 46v368M479.2 46v368M484.8 46v368M490.4 46v368M501.6 46v368M507.2 46v368M512.8 46v368M518.4 46v368M524 46v368M529.6 46v368M535.2 46v368M540.8 46v368M546.4 46v368M48 409.4h504M48 404.8h504M48 400.2h504M48 395.6h504M48 391h504M48 386.4h504M48 381.8h504M48 377.2h504M48 372.6h504M48 363.4h504M48 358.8h504M48 354.2h504M48 349.6h504M48 345h504M48 340.4h504M48 335.8h504M48 331.2h504M48 326.6h504M48 317.4h504M48 312.8h504M48 308.2h504M48 303.6h504M48 299h504M48 294.4h504M48 289.8h504M48 285.2h504M48 280.6h504M48 271.4h504M48 266.8h504M48 262.2h504M48 257.6h504M48 253h504M48 248.4h504M48 243.8h504M48 239.2h504M48 234.6h504M48 225.4h504M48 220.8h504M48 216.2h504M48 211.6h504M48 207h504M48 202.4h504M48 197.8h504M48 193.2h504M48 188.6h504M48 179.4h504M48 174.8h504M48 170.2h504M48 165.6h504M48 161h504M48 156.4h504M48 151.8h504M48 147.2h504M48 142.6h504M48 133.4h504M48 128.8h504M48 124.2h504M48 119.6h504M48 115h504M48 110.4h504M48 105.8h504M48 101.2h504M48 96.6h504M48 87.4h504M48 82.8h504M48 78.2h504M48 73.6h504M48 69h504M48 64.4h504M48 59.8h504M48 55.2h504M48 50.6h504" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M104 46v368M160 46v368M216 46v368M272 46v368M328 46v368M384 46v368M440 46v368M496 46v368M552 46v368M48 368h504M48 322h504M48 276h504M48 230h504M48 184h504M48 138h504M48 92h504M48 46h504" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M48 414H572M48 414V22" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M578 414l-9 -4v8zM48 16l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M160 414v5M272 414v5M384 414v5M496 414v5M48 322h-5M48 230h-5M48 138h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="48" y="432" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0</text>
+  <text x="160" y="432" fill="var(--figure-ink)" font-size="13" text-anchor="middle">20</text>
+  <text x="272" y="432" fill="var(--figure-ink)" font-size="13" text-anchor="middle">40</text>
+  <text x="384" y="432" fill="var(--figure-ink)" font-size="13" text-anchor="middle">60</text>
+  <text x="496" y="432" fill="var(--figure-ink)" font-size="13" text-anchor="middle">80</text>
+  <text x="40" y="326.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <text x="40" y="234.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <text x="40" y="142.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">60</text>
+  <text x="57" y="29" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">x</tspan> (mmol)</text>
+  <text x="592" y="408" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (min)</text>
+  <path d="M48 414L56.6 378.1L69.1 323.9L75.7 297.5L83.3 268.9L87.9 252.7L94.5 231.6L100.8 213.4L105.7 200.7L111 188.8L114.9 181.2L119.6 173.9L124.8 167.1L130.4 161.2L137.7 155.1L145 150.2L159.1 141.8L168.7 136.9L187.2 129.3L196.1 125.9L201.3 124.2L208.3 122.3L216.5 120.3L242.9 114.7L259.1 112.1L278.2 109.7L301.9 107.4L319.4 106.1L326.7 105.8L552 105.8" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M76 184L249.6 92" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-dasharray="8 5" stroke-linejoin="round"/>
+  <rect x="136.7" y="95.1" width="29.8" height="19" fill="var(--figure-surface)"/>
+  <text x="151.6" y="108.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(<tspan font-style="italic">T</tspan>)</text>
+</svg>

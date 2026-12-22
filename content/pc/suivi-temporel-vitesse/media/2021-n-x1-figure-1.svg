@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 502" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : courbe donnant la conductivité du mélange, en siemens par mètre, en fonction du temps, en minutes. Elle part de l’axe vertical, décroît de moins en moins vite et tend vers un palier. Une droite en tirets, marquée (T), touche la courbe et descend jusqu’à l’axe des temps. L’axe horizontal porte 4, 8, 12, 16 et 20 ; l’axe vertical 0,05, 0,1, 0,15, 0,2 et 0,25.">
+  <!--
+    Sujet 2021 N, Exercice I, Partie 1, figure 1 (alloschool course-422, page 2 du sujet).
+    Courbe calculée : 0,09 + 0,16 exp(-t/5,65), t en minutes, ajustée sur le relevé du scan ; 0,25 à t = 0 et 0,09 à la fin sont ce que l'énoncé impose.
+    Droite (T) relevée sur le scan : de (0 ; 0,221) à (16,7 ; 0). Cadre 24 min sur 0,3 S/m, petites divisions 0,8 min et 0,01 S/m.
+  -->
+  <rect x="58" y="46" width="408" height="390" fill="var(--figure-surface)"/>
+  <path d="M71.6 46v390M85.2 46v390M98.8 46v390M112.4 46v390M139.6 46v390M153.2 46v390M166.8 46v390M180.4 46v390M207.6 46v390M221.2 46v390M234.8 46v390M248.4 46v390M275.6 46v390M289.2 46v390M302.8 46v390M316.4 46v390M343.6 46v390M357.2 46v390M370.8 46v390M384.4 46v390M411.6 46v390M425.2 46v390M438.8 46v390M452.4 46v390M58 423h408M58 410h408M58 397h408M58 384h408M58 358h408M58 345h408M58 332h408M58 319h408M58 293h408M58 280h408M58 267h408M58 254h408M58 228h408M58 215h408M58 202h408M58 189h408M58 163h408M58 150h408M58 137h408M58 124h408M58 98h408M58 85h408M58 72h408M58 59h408" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M126 46v390M194 46v390M262 46v390M330 46v390M398 46v390M466 46v390M58 371h408M58 306h408M58 241h408M58 176h408M58 111h408M58 46h408M58 46h408v390" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M58 436H486M58 436V22" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M492 436l-9 -4v8zM58 16l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M126 436v5M194 436v5M262 436v5M330 436v5M398 436v5M58 371h-5M58 306h-5M58 241h-5M58 176h-5M58 111h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="126" y="454" fill="var(--figure-ink)" font-size="13" text-anchor="middle">4</text>
+  <text x="194" y="454" fill="var(--figure-ink)" font-size="13" text-anchor="middle">8</text>
+  <text x="262" y="454" fill="var(--figure-ink)" font-size="13" text-anchor="middle">12</text>
+  <text x="330" y="454" fill="var(--figure-ink)" font-size="13" text-anchor="middle">16</text>
+  <text x="398" y="454" fill="var(--figure-ink)" font-size="13" text-anchor="middle">20</text>
+  <text x="50" y="375.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,05</text>
+  <text x="50" y="310.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,1</text>
+  <text x="50" y="245.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,15</text>
+  <text x="50" y="180.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,2</text>
+  <text x="50" y="115.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,25</text>
+  <text x="67" y="29" fill="var(--figure-ink)" font-size="13">σ (S.m<tspan dy="-5" font-size="9.5">–1</tspan><tspan dy="5">​</tspan>)</text>
+  <text x="506" y="456" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">t</tspan> (min)</text>
+  <text x="50" y="440.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M58 111L64.8 125.2L72.5 140.1L80.1 153.8L87.8 166.4L95.4 178.1L103.1 188.9L111.6 199.9L120.1 210L128.6 219.2L137.9 228.5L147.2 236.9L156.6 244.5L166.8 252L177 258.7L187.2 264.8L198.2 270.7L209.3 276L221.2 281L233.1 285.4L245.9 289.6L259.5 293.5L273.1 296.8L287.5 299.9L302.8 302.7L319 305.3L336 307.5L353.8 309.4L373.4 311.2L393.8 312.7L415.9 314L439.7 315.1L466 316" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M39.3 129.8L346.1 440.3" fill="none" stroke="var(--figure-ink)" stroke-width="1.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+  <rect x="228.4" y="363.2" width="29.8" height="19" fill="var(--figure-surface)"/>
+  <text x="243.3" y="376.2" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(<tspan font-style="italic">T</tspan>)</text>
+  <text x="262" y="494" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 388" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : deux courbes donnant un pourcentage en fonction du pH, sur un quadrillage. L’axe du pH porte seulement les graduations 1 et 2 ; l’axe des pourcentages porte les graduations 0, 20 et 40 ; le cadre compte dix grandes divisions en largeur et cinq en hauteur. La courbe 1, désignée par une flèche, est décroissante ; la courbe 2, désignée par une flèche, est croissante. Les deux courbes se coupent.">
+  <!--
+    Sujet 2025 R, Exercice 1, partie 1, figure 1 (alloschool element/145799, page 2).
+    Courbes calculées : 100/(1+10^(pH-4,8)) et son complément à 100 ; superposées au scan.
+    Sous-quadrillage allégé : 5 carreaux par division (10 sur l'original).
+  -->
+  <rect x="52" y="46" width="400" height="280" fill="var(--figure-surface)"/>
+  <path d="M60 46v280M68 46v280M76 46v280M84 46v280M100 46v280M108 46v280M116 46v280M124 46v280M140 46v280M148 46v280M156 46v280M164 46v280M180 46v280M188 46v280M196 46v280M204 46v280M220 46v280M228 46v280M236 46v280M244 46v280M260 46v280M268 46v280M276 46v280M284 46v280M300 46v280M308 46v280M316 46v280M324 46v280M340 46v280M348 46v280M356 46v280M364 46v280M380 46v280M388 46v280M396 46v280M404 46v280M420 46v280M428 46v280M436 46v280M444 46v280M52 314.8h400M52 303.6h400M52 292.4h400M52 281.2h400M52 258.8h400M52 247.6h400M52 236.4h400M52 225.2h400M52 202.8h400M52 191.6h400M52 180.4h400M52 169.2h400M52 146.8h400M52 135.6h400M52 124.4h400M52 113.2h400M52 90.8h400M52 79.6h400M52 68.4h400M52 57.2h400" fill="none" stroke="var(--figure-grid)" stroke-width="0.5" opacity="0.55"/>
+  <path d="M92 46v280M132 46v280M172 46v280M212 46v280M252 46v280M292 46v280M332 46v280M372 46v280M412 46v280M452 46v280M52 270h400M52 214h400M52 158h400M52 102h400M52 46h400" fill="none" stroke="var(--figure-grid)" stroke-width="1.3"/>
+  <path d="M52 46L103.2 46.1L129.6 46.4L148 47.1L155.2 47.7L161.6 48.4L168 49.5L173.6 50.8L179.2 52.6L184 54.6L188.8 57.2L192.8 60L196.8 63.4L200 66.6L203.2 70.4L206.4 74.8L209.6 80L212.8 85.9L216 92.6L219.2 100.2L224.8 115.7L229.6 131.1L234.4 148.3L250.4 211.5L256.8 235.4L260 246.3L263.2 256.3L268.8 271.8L272 279.4L275.2 286.1L278.4 292L281.6 297.2L284.8 301.6L288.8 306.3L292.8 310.1L296.8 313.2L300 315.3L304 317.4L308 319.1L312.8 320.8L317.6 322L323.2 323.1L328.8 323.9L335.2 324.5L348.8 325.3L368 325.8L452 326" fill="none" stroke="var(--figure-accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M52 326L103.2 325.9L129.6 325.6L148 324.9L155.2 324.3L161.6 323.6L168 322.5L173.6 321.2L179.2 319.4L184 317.4L188.8 314.8L192.8 312L196.8 308.6L200 305.4L203.2 301.6L206.4 297.2L209.6 292L212.8 286.1L216 279.4L219.2 271.8L224.8 256.3L229.6 240.9L234.4 223.7L250.4 160.5L256.8 136.6L260 125.7L263.2 115.7L268.8 100.2L272 92.6L275.2 85.9L278.4 80L281.6 74.8L284.8 70.4L288.8 65.7L292.8 61.9L296.8 58.8L300 56.7L304 54.6L308 52.9L312.8 51.2L317.6 50L323.2 48.9L328.8 48.1L335.2 47.5L348.8 46.7L368 46.2L452 46" fill="none" stroke="var(--figure-accent)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M52 326H472M52 326V22" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M478 326l-9 -4v8zM52 16l-4 9h8z" fill="var(--figure-ink)"/>
+  <path d="M92 326v5M132 326v5M52 270h-5M52 214h-5" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <text x="92" y="344" fill="var(--figure-ink)" font-size="13" text-anchor="middle">1</text>
+  <text x="132" y="344" fill="var(--figure-ink)" font-size="13" text-anchor="middle">2</text>
+  <text x="44" y="330.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <text x="44" y="274.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">20</text>
+  <text x="44" y="218.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">40</text>
+  <text x="61" y="29" fill="var(--figure-ink)" font-size="13">%</text>
+  <text x="492" y="361" fill="var(--figure-ink)" font-size="13" text-anchor="end">pH</text>
+  <rect x="134.9" y="209.4" width="66.2" height="19" fill="var(--figure-surface)"/>
+  <text x="168" y="222.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Courbe 2</text>
+  <path d="M200 218.2L225 218.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M234 218.2L225 222.2L225 214.2z" fill="var(--figure-ink)"/>
+  <rect x="294.9" y="248.6" width="66.2" height="19" fill="var(--figure-surface)"/>
+  <text x="328" y="261.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Courbe 1</text>
+  <path d="M296 257.4L274.2 257.4" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M265.2 257.4L274.2 253.4L274.2 261.4z" fill="var(--figure-ink)"/>
+  <text x="252" y="380" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

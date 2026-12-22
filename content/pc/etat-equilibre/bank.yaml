@@ -62,7 +62,7 @@ entries:
   # Même sujet que le sommet de leçon r-bac (exercises.yaml). Voir la note
   # éditoriale en tête pour le recoupement assumé.
   - id: bk-2015-n-x1
-    title: "L'acide benzoïque dans l'eau : taux d'avancement final, quotient de réaction à l'équilibre et pKA"
+    title: "Étude de la réaction de l'acide benzoïque avec l'eau"
     source:
       year: 2015
       session: normale
@@ -96,24 +96,41 @@ entries:
         KA = 1,0e-2×0,072²/(1-0,072) ≈ 5,6e-5 ⇒ pKA ≈ 4,25 (valeur tabulée de
         l'acide benzoïque ≈ 4,2, cohérente).
     intro: |-
-      **Étude de la réaction de l'acide benzoïque avec l'eau — état d'équilibre (examen national, session normale 2015, Exercice 1 — Deuxième partie, §1).**
+      **Deuxième Partie (4,75 points) : Étude de la réaction de l'acide benzoïque avec l'eau et avec l'éthanol.**
 
-      Toutes les mesures ont été faites à $25\ ^\circ\text{C}$.
+      *L'acide benzoïque est utilisé dans la conservation des aliments et des boissons non alcooliques, ainsi que dans la fabrication de plusieurs composés organiques.*
 
-      **Données.** Conductivités molaires ioniques : $\lambda_1 = \lambda_{C_6H_5COO^-} = 3{,}23\times10^{-3}\ \text{S}\cdot\text{m}^2\cdot\text{mol}^{-1}$ et $\lambda_2 = \lambda_{H_3O^+} = 35\times10^{-3}\ \text{S}\cdot\text{m}^2\cdot\text{mol}^{-1}$. La conductivité d'une solution diluée s'écrit $\sigma = \sum_i \lambda_i\,[X_i]$, où $[X_i]$ est la concentration effective de l'ion $X_i$ ; on néglige l'action des ions $HO^-$ sur la conductivité.
+      Le but de cette partie est de déterminer la constante d'acidité du couple $(C_6H_5COOH/C_6H_5COO^-)$ et l'étude de la réaction de l'acide benzoïque avec l'éthanol.
 
-      On considère une solution $(S)$ d'acide benzoïque de concentration molaire apportée $C = 10\ \text{mol}\cdot\text{m}^{-3}$ et de volume $V$. La mesure de la conductivité $\sigma$ de la solution $(S)$ donne $\sigma = 2{,}76\times10^{-2}\ \text{S}\cdot\text{m}^{-1}$ à $25\ ^\circ\text{C}$. On modélise la transformation qui se produit entre l'eau et l'acide benzoïque par l'équation de la réaction :
+      **Données :**
+      - Toutes les mesures ont été faites à $25\,^\circ\text{C}$ ;
+      - Les conductivités molaires ioniques :
 
-      $$C_6H_5COOH_{(aq)} + H_2O_{(l)} \rightleftharpoons C_6H_5COO^-_{(aq)} + H_3O^+_{(aq)}$$
+      $$\lambda_{C_6H_5COO^-} = 3{,}23.10^{-3}\ \text{S.m}^2.\text{mol}^{-1} \quad , \quad \lambda_{H_3O^+} = 35.10^{-3}\ \text{S.m}^2.\text{mol}^{-1}\ ;$$
+
+      - L'expression de la conductivité $\sigma$ d'une solution diluée : $\sigma = \sum \lambda_i.[X_i]$ :
+
+      Avec $[X_i]$ : la concentration molaire effective de chaque espèce ionique dans la solution, et $\lambda_i$ : sa conductivité molaire ionique.
+
+      - On néglige l'action des ions $HO^-$ sur la conductivité de la solution.
+
+      **1- Étude de la réaction de l'acide benzoïque avec l'eau :**
+
+      On considère une solution $(S)$ d'acide benzoïque de concentration molaire $C = 10\ \text{mol.m}^{-3}$ et de volume $V$.
+
+      La mesure de la conductivité $\sigma$ de la solution $(S)$ donne : $\sigma = 2{,}76.10^{-2}\ \text{S.m}^{-1}$ à $25\,^\circ\text{C}$.
+
+      On modélise la transformation qui se produit entre l'eau et l'acide benzoïque par l'équation de la réaction :
+
+      $$C_6H_5COOH_{(aq)} + H_2O_{(\ell)} \rightleftharpoons C_6H_5COO^-_{(aq)} + H_3O^+_{(aq)}$$
     questions:
       - id: q1
-        part: "Étude de la réaction de l'acide benzoïque avec l'eau (état d'équilibre)"
         stem: |-
-          **(0,75 pt)** Montrer que le taux d'avancement final de la réaction de l'acide benzoïque avec l'eau est $\tau = 0{,}072$.
+          **(0,75 pt)** Montrer que le taux d'avancement final de la réaction est $\tau = 0{,}072$.
         reasoning: |-
           $\tau$ compare l'avancement réellement atteint à celui d'une réaction supposée totale, $\tau = \dfrac{x_f}{x_{max}}$ (chapitre 3). Ici, un acide et un ion formé un pour un : d'après le tableau d'avancement, chaque molécule d'acide qui réagit libère à la fois un ion $C_6H_5COO^-$ et un ion $H_3O^+$, donc les deux concentrations à l'équilibre sont égales et valent l'avancement volumique final $x_f$. Si la réaction allait jusqu'au bout, tout l'acide apporté (concentration $C$) serait converti : $x_{max} = C$.
 
-          La conductivité mesurée est le pont entre l'expérience et $x_f$ : comme on néglige les ions $HO^-$, seuls les deux ions du couple conduisent, donc $\sigma = (\lambda_1+\lambda_2)\,x_f$. On en tire $x_f$, puis $\tau$.
+          La conductivité mesurée est le pont entre l'expérience et $x_f$ : comme on néglige les ions $HO^-$, seuls les deux ions formés conduisent, donc, en notant $\lambda_1 = \lambda_{C_6H_5COO^-}$ et $\lambda_2 = \lambda_{H_3O^+}$, $\sigma = (\lambda_1+\lambda_2)\,x_f$. On en tire $x_f$, puis $\tau$.
         steps:
           - math: '[C_6H_5COO^-]_{eq} = [H_3O^+]_{eq} = x_f'
             note: "Tableau d'avancement (volume constant) : les deux ions se forment un pour un, même concentration à l'équilibre (chapitre 3)."
@@ -127,14 +144,14 @@ entries:
             note: "Application numérique : sigma = 2,76e-2 S/m, C = 10 mol/m3, lambda1+lambda2 = 38,23e-3 S.m2/mol."
       - id: q2
         stem: |-
-          **(0,75 pt)** Trouver l'expression du quotient de réaction à l'équilibre $Q_{r,eq}$ en fonction de la concentration $C$ et du taux d'avancement final $\tau$.
+          **(0,75 pt)** Trouver l'expression du quotient de la réaction à l'équilibre $Q_{r,\text{éq}}$ en fonction de $C$ et $\tau$.
         reasoning: |-
           On construit d'abord $Q_r$ selon la règle du chapitre 4 : produits sur réactifs, chaque coefficient devenant un exposant (ici tous valent $1$), l'eau — solvant en large excès — étant exclue. Puis on passe à l'équilibre en réinjectant les concentrations en fonction de $\tau$ : puisque $\tau = \dfrac{x_f}{x_{max}}$ et $x_{max} = C$ (question précédente), on a $x_f = \tau C$, donc les deux ions valent $\tau C$ et l'acide restant vaut $C - \tau C = C(1-\tau)$.
         steps:
           - math: 'Q_{r,eq} = \dfrac{[C_6H_5COO^-]_{eq}\,[H_3O^+]_{eq}}{[C_6H_5COOH]_{eq}}'
-            note: "Produits sur réactifs, coefficients tous égaux a 1 ; l'eau (solvant) est exclue de Qr (chapitre 4)."
+            note: "Produits sur réactifs, coefficients tous égaux à 1 ; l'eau (solvant) est exclue de Qr (chapitre 4)."
           - math: '[C_6H_5COO^-]_{eq} = [H_3O^+]_{eq} = \tau\,C \qquad [C_6H_5COOH]_{eq} = C - \tau C = C(1-\tau)'
-            note: "x_f = tau x_max = tau C (chapitre 3), reinjecte dans le tableau d'avancement."
+            note: "x_f = tau x_max = tau C (chapitre 3), réinjecté dans le tableau d'avancement."
           - math: '\boxed{Q_{r,eq} = \dfrac{(\tau C)(\tau C)}{C(1-\tau)} = \dfrac{C\,\tau^2}{1-\tau}}'
             note: "Concentrations rapportees a c-standard = 1 mol/L, Qr est donc sans unité (chapitre 4)."
       - id: q3
@@ -144,17 +161,17 @@ entries:
           À l'équilibre, $Q_r$ se fige à la valeur de la constante d'équilibre $K$ (chapitre 5). Pour une réaction entre un acide et l'eau, cette constante $K$ porte un nom particulier — la constante d'acidité $K_A$ du couple acide/base, un nom que la notion « Réactions acido-basiques » reprendra en détail — sa valeur numérique se calcule exactement comme n'importe quel $K$, avec l'expression trouvée à la question précédente. Il reste à convertir $C$ en $\text{mol/L}$ (l'énoncé le donne en $\text{mol/m}^3$) avant l'application numérique, puis à passer au $pK_A = -\log K_A$.
         steps:
           - math: 'K_A = Q_{r,eq} = \dfrac{C\,\tau^2}{1-\tau}'
-            note: "à l'équilibre Qr,eq = K (chapitre 5) ; pour un acide dans l'eau cette constante s'appelle KA."
+            note: "À l'équilibre Qr,eq = K (chapitre 5) ; pour un acide dans l'eau cette constante s'appelle KA."
           - math: 'C = 10\ \text{mol}\cdot\text{m}^{-3} = 1{,}0\times10^{-2}\ \text{mol}\cdot\text{L}^{-1}'
             note: "Conversion : 1 m3 = 1000 L, donc 10 mol/m3 = 1,0e-2 mol/L."
           - math: 'K_A = \dfrac{1{,}0\times10^{-2}\times(0{,}072)^2}{1-0{,}072} \approx 5{,}6\times10^{-5}'
             note: "Application numérique avec tau = 0,072 (question précédente)."
           - math: '\boxed{pK_A = -\log K_A = -\log(5{,}6\times10^{-5}) \approx 4{,}25}'
-            note: "Cohérent avec la valeur tabulee du pKA de l'acide benzoïque (environ 4,2)."
+            note: "Cohérent avec la valeur tabulée du pKA de l'acide benzoïque (environ 4,2)."
 
   # ── bk-2023-n-x1 — 2023 N, Exercice 1 (Chimie), §1 : acide éthanoïque / eau ──
   - id: bk-2023-n-x1
-    title: "L'acide éthanoïque dans l'eau : la proportion CH3COOH à l'équilibre et le pKA à partir du pH"
+    title: "Étude d'une solution aqueuse d'acide éthanoïque"
     source:
       year: 2023
       session: normale
@@ -186,12 +203,16 @@ entries:
         l'énoncé (Q1.3), ce qui verrouille en retour $C_A = 5\times10^{-2}$
         et $pH = 3{,}05$.
     intro: |-
-      **Étude d'une solution aqueuse d'acide éthanoïque (examen national, session normale 2023, Exercice 1 — §1).**
+      Dans cet exercice on se propose d'étudier la réaction d'acide éthanoïque avec :
+      - l'eau ;
+      - une solution aqueuse de méthanoate de sodium ;
+      - le méthanol.
 
-      On prépare un volume $V$ d'une solution aqueuse $S_A$ d'acide éthanoïque $CH_3COOH$ de concentration molaire $C_A = 5\times10^{-2}\ \text{mol}\cdot\text{L}^{-1}$. Son pH est $pH = 3{,}05$.
+      **1- Étude d'une solution aqueuse d'acide éthanoïque**
+
+      On prépare un volume $V$ d'une solution aqueuse $S_A$ d'acide éthanoïque $CH_3COOH$ de concentration molaire $C_A = 5.10^{-2}\ \text{mol.L}^{-1}$. Son pH est $pH = 3{,}05$.
     questions:
       - id: q1
-        part: "1- Étude d'une solution aqueuse d'acide éthanoïque"
         stem: |-
           **(0,5 pt)** **1.1-** Écrire l'équation de la réaction de l'acide éthanoïque avec l'eau.
         reasoning: |-
@@ -204,35 +225,35 @@ entries:
           $$\alpha(CH_3COOH) = \dfrac{[CH_3COOH]_{eq}}{[CH_3COOH]_{eq} + [CH_3COO^-]_{eq}}.$$
           En vous aidant du tableau d'avancement, montrer que $\alpha(CH_3COOH) = 1 - \tau$ avec $\tau$ étant le taux d'avancement final de la réaction de l'acide éthanoïque avec l'eau. Calculer alors la valeur de $\alpha(CH_3COOH)$.
         reasoning: |-
-          On relit chaque terme de la définition dans le tableau d'avancement (chapitre 3) : $[CH_3COOH]_{eq} = C_A - x_f$ (ce qui reste de l'acide) et $[CH_3COO^-]_{eq} = x_f$ (ce qui s'est formé) — les deux se retrouvent dans le dénominateur, dont la somme redonne exactement $C_A$ (bilan de matière : tout l'acide introduit se retrouve, à l'équilibre, soit encore sous forme $CH_3COOH$, soit sous forme $CH_3COO^-$). En remplaçant dans $\alpha$, le dénominateur se simplifie en $C_A$, et il ne reste que $(C_A-x_f)/C_A = 1 - x_f/C_A$ — or $x_f/C_A$ est exactement $\tau$ (chapitre 3, puisque $x_{max}=C_A$ ici, même raisonnement que pour l'acide benzoïque du sujet 2015 ci-dessus).
+          On relit chaque terme de la définition dans le tableau d'avancement (chapitre 3) : $[CH_3COOH]_{eq} = C_A - x_f$ (ce qui reste de l'acide) et $[CH_3COO^-]_{eq} = x_f$ (ce qui s'est formé) — les deux se retrouvent dans le dénominateur, dont la somme redonne exactement $C_A$ (bilan de matière : tout l'acide introduit se retrouve, à l'équilibre, soit encore sous forme $CH_3COOH$, soit sous forme $CH_3COO^-$). En remplaçant dans $\alpha$, le dénominateur se simplifie en $C_A$, et il ne reste que $(C_A-x_f)/C_A = 1 - x_f/C_A$ — or $x_f/C_A$ est exactement $\tau$ (chapitre 3, puisque $x_{max}=C_A$ ici, même raisonnement que pour l'acide benzoïque du sujet 2015, session normale).
 
-          Pour la valeur numérique de $\alpha$, il faut d'abord $\tau$ : ici c'est le $pH$, et non une conductivité, qui donne accès à l'avancement. Chaque molécule d'acide qui réagit libère un ion $H_3O^+$ (même relation un pour un que dans le tableau d'avancement ci-dessus), donc $x_f = [H_3O^+]_{eq} = 10^{-pH}$.
+          Pour la valeur numérique de $\alpha$, il faut d'abord $\tau$ : ici c'est le $pH$, et non une conductivité, qui donne accès à l'avancement. Chaque molécule d'acide qui réagit libère un ion $H_3O^+$ (même relation un pour un que dans le tableau d'avancement), donc $x_f = [H_3O^+]_{eq} = 10^{-pH}$.
         steps:
           - math: '[CH_3COOH]_{eq} = C_A - x_f \qquad [CH_3COO^-]_{eq} = x_f'
-            note: "Tableau d'avancement (chapitre 3) : ce qui reste de l'acide, ce qui s'est forme."
+            note: "Tableau d'avancement (chapitre 3) : ce qui reste de l'acide, ce qui s'est formé."
           - math: '\alpha(CH_3COOH) = \dfrac{C_A-x_f}{(C_A-x_f)+x_f} = \dfrac{C_A-x_f}{C_A} = 1-\dfrac{x_f}{C_A}'
             note: "Le dénominateur se simplifie en C_A (bilan de matière)."
           - math: '\boxed{\alpha(CH_3COOH) = 1-\tau}'
-            note: "x_f/C_A = tau car x_max = C_A ici, stoechiometrie 1 pour 1 (chapitre 3)."
+            note: "x_f/C_A = tau car x_max = C_A ici, stœchiométrie 1 pour 1 (chapitre 3)."
           - math: '[H_3O^+]_{eq} = 10^{-pH} = 10^{-3{,}05} \approx 8{,}91\times10^{-4}\ \text{mol/L}'
             note: "Le pH donne directement la concentration en ions H3O+ à l'équilibre."
           - math: 'x_f = [H_3O^+]_{eq} \qquad \tau = \dfrac{x_f}{C_A} = \dfrac{8{,}91\times10^{-4}}{5\times10^{-2}} \approx 1{,}78\times10^{-2}'
-            note: "Même relation un pour un que dans le tableau d'avancement ci-dessus."
+            note: "Même relation un pour un que dans le tableau d'avancement."
           - math: '\boxed{\alpha(CH_3COOH) = 1-\tau \approx 1-1{,}78\times10^{-2} \approx 0{,}982}'
             note: "Application numérique."
       - id: q3
         stem: |-
           **(0,5 pt)** **1.3-** Montrer que la valeur du $pK_{A1} = pK_A(CH_3COOH_{(aq)}/CH_3COO^-_{(aq)})$ est : $pK_{A1} \simeq 4{,}79$.
         reasoning: |-
-          À l'équilibre, $Q_r$ se fige à la valeur de la constante d'équilibre $K$ (chapitre 5), qui porte ici le nom de constante d'acidité $K_A$ du couple, puisque la réaction est celle d'un acide avec l'eau (même pont qu'à la troisième question du sujet 2015 ci-dessus). On construit $Q_{r,eq}$ selon la règle du chapitre 4 (produits sur réactifs, eau exclue), en réutilisant les résultats de la question précédente : $[CH_3COO^-]_{eq} = [H_3O^+]_{eq}$ (même ion formé un pour un) et $[CH_3COOH]_{eq} = C_A\,\alpha$ (directement, par définition de $\alpha$).
+          À l'équilibre, $Q_r$ se fige à la valeur de la constante d'équilibre $K$ (chapitre 5), qui porte ici le nom de constante d'acidité $K_A$ du couple, puisque la réaction est celle d'un acide avec l'eau (même pont qu'à la troisième question du sujet 2015, session normale). On construit $Q_{r,eq}$ selon la règle du chapitre 4 (produits sur réactifs, eau exclue), en réutilisant les résultats de la question précédente : $[CH_3COO^-]_{eq} = [H_3O^+]_{eq}$ (même ion formé un pour un) et $[CH_3COOH]_{eq} = C_A\,\alpha$ (directement, par définition de $\alpha$).
         steps:
           - math: 'K_A = Q_{r,eq} = \dfrac{[CH_3COO^-]_{eq}\,[H_3O^+]_{eq}}{[CH_3COOH]_{eq}}'
-            note: "à l'équilibre Qr,eq = K (chapitre 5), eau exclue (chapitre 4)."
+            note: "À l'équilibre Qr,eq = K (chapitre 5), eau exclue (chapitre 4)."
           - math: '[CH_3COO^-]_{eq} = [H_3O^+]_{eq} \qquad [CH_3COOH]_{eq} = C_A\,\alpha'
             note: "Même ion un pour un (question précédente) ; CH3COOHeq = CA alpha par définition de alpha."
           - math: 'K_A = \dfrac{[H_3O^+]_{eq}^2}{C_A\,\alpha} = \dfrac{(8{,}91\times10^{-4})^2}{5\times10^{-2}\times0{,}982}'
-            note: "On reinjecte les valeurs numériques déjà calculees."
+            note: "On réinjecte les valeurs numériques déjà calculées."
           - math: 'K_A \approx \dfrac{7{,}94\times10^{-7}}{4{,}91\times10^{-2}} \approx 1{,}62\times10^{-5}'
             note: "Application numérique."
           - math: '\boxed{pK_{A1} = -\log K_A = -\log(1{,}62\times10^{-5}) \approx 4{,}79}'
-            note: "Cohérent avec la valeur tabulee du pKA de l'acide éthanoïque (environ 4,75)."
+            note: "Cohérent avec la valeur tabulée du pKA de l'acide éthanoïque (environ 4,75)."

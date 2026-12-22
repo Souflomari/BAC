@@ -91,7 +91,7 @@ notion: pc/esterification-hydrolyse
 entries:
   # ── bk-2018-n-x1 — 2018 N, Exercice I (Partie 2, sous-partie 2) : estérification acide lactique + méthanol ──
   - id: bk-2018-n-x1
-    title: "Estérification de l'acide lactique par le méthanol : caractéristiques, facteurs cinétiques et rendement"
+    title: "Réaction entre l'acide lactique et le méthanol"
     source:
       year: 2018
       session: normale
@@ -115,14 +115,13 @@ entries:
         sous-tend le sommet de leçon r-bac (exercises.yaml, marqueur
         [[exercise:r-bac]] à R6) — recoupement assumé, à arbitrer en revue.
     intro: |-
-      **Réaction entre l'acide lactique et le méthanol (examen national, session normale 2018).**
+      **2. Réaction entre l'acide lactique et le méthanol**
 
-      On mélange dans un ballon la quantité $n_0 = 10^{-3}\ \text{mol}$ d'acide lactique $CH_3-CH(OH)-COOH$ avec la même quantité $n_0 = 10^{-3}\ \text{mol}$ de méthanol pur $CH_3-OH$, puis on chauffe à reflux le mélange réactionnel pendant une certaine durée.
+      On mélange dans un ballon, la quantité $n_0 = 10^{-3}\ \text{mol}$ d'acide lactique $CH_3-CH(OH)-COOH$ avec la même quantité $n_0 = 10^{-3}\ \text{mol}$ de méthanol pur $CH_3-OH$, puis on chauffe à reflux le mélange réactionnel pendant une certaine durée.
 
-      On obtient à la fin de la réaction la quantité $n_E = 6\times10^{-4}\ \text{mol}$ d'un ester E.
+      On obtient à la fin de la réaction la quantité $n_E = 6 \cdot 10^{-4}\ \text{mol}$ d'un ester E.
     questions:
       - id: q1
-        part: "Partie 1 — Caractériser la réaction"
         stem: |-
           **(0,5 pt)** Citer deux caractéristiques de cette réaction.
         reasoning: |-
@@ -143,9 +142,8 @@ entries:
 
           Le piège à éviter, formulé explicitement au chapitre 5 : ces deux leviers ne déplacent pas l'équilibre. Le rendement final resterait le même qu'on les actionne ou non — seule la durée pour l'atteindre change. (Un catalyseur acide accélère également la réaction, par un mécanisme distinct — ce n'est pas, au sens strict du programme, un facteur cinétique.)
       - id: q3
-        part: "Partie 2 — Équation et rendement"
         stem: |-
-          **(0,5 pt)** Écrire, en utilisant les formules semi-développées, l'équation de la réaction ayant lieu entre l'acide lactique et le méthanol.
+          **(0,5 pt)** Écrire, en utilisant les formules semi développées, l'équation de la réaction ayant lieu entre l'acide lactique et le méthanol.
         reasoning: |-
           On applique le geste du chapitre 2 : le groupe $-COOH$ de l'acide et le groupe $-OH$ de l'alcool se combinent, une molécule d'eau en part, et ce qui reste des deux chaînes se relie par le groupe ester $-COO-$. Ici, c'est le $-OH$ du méthanol qui réagit avec le $-COOH$ de l'acide lactique ; le $-OH$ porté par le carbone central de l'acide lactique (un alcool secondaire, sur la chaîne elle-même) ne participe pas à cette estérification. Avec la double flèche de la réaction limitée (chapitre 3) :
 
@@ -167,7 +165,7 @@ entries:
 
   # ── bk-2023-n-x1 — 2023 N, Exercice 1 (Chimie) §3 : estérification catalysée acide éthanoïque + méthanol ──
   - id: bk-2023-n-x1
-    title: "Estérification de l'acide éthanoïque par le méthanol : comparaison catalysée / non catalysée, lecture graphique de l'équilibre, rendement et déplacement par ajout de réactif"
+    title: "Réaction de l'acide éthanoïque avec le méthanol"
     source:
       year: 2023
       session: normale
@@ -206,20 +204,17 @@ entries:
         acide butanoïque + éthanol) ni avec bk-2018-n-x1 (même sujet 2018) —
         voir l'en-tête du fichier.
     intro: |-
-      **Étude de la réaction de l'acide éthanoïque avec le méthanol (examen national, session normale 2023, Exercice 1 — §3).**
+      **3- Étude de la réaction de l'acide éthanoïque avec le méthanol**
 
       On réalise deux mélanges équimolaires de l'acide éthanoïque avec du méthanol $CH_3OH$ : $n_0(CH_3COOH) = n_0(CH_3OH) = 0{,}9\ \text{mol}$.
 
       Le suivi temporel de la quantité de matière $n_a$ de l'acide éthanoïque dans chaque mélange, à une même température $\theta$, a permis d'obtenir les courbes $C_1$ et $C_2$ de la figure ci-contre. L'une des deux courbes est obtenue en utilisant un catalyseur pour l'un des deux mélanges.
 
-      **Figure (courbes $n_a = f(t)$).** Axe des ordonnées $n_a$ (mol), traits principaux chiffrés $0{,}2$ et $0{,}4$ (une division $=0{,}2$ mol, bord supérieur du cadre $=1{,}0$ mol) ; axe des abscisses $t$ (h), traits principaux chiffrés $5$ et $10$ (une division $=5$ h, bord droit du cadre $=30$ h) ; sous-quadrillage fin à 10 subdivisions par division dans les deux sens.
-
-      Les deux courbes partent du même point, $n_a = 0{,}90\ \text{mol}$ à $t=0$ (conforme à $n_0$). La courbe $C_1$ (étiquette écrite sous la courbe) décroît vite et atteint son palier la première, vers $t\approx13$–$14$ h. La courbe $C_2$ (étiquette écrite au-dessus de la courbe) décroît plus progressivement et reste au-dessus de $C_1$ jusque vers $t\approx20$ h. Les deux courbes rejoignent ensuite le **même palier**, $n_a\approx0{,}30$ mol, et se confondent en un seul tracé de $t\approx20$ h jusqu'au bord droit du cadre ($t=30$ h).
+      [[figure:2023-n-x1-figure]]
     questions:
       - id: q1
-        part: "§3 — Étude de la réaction de l'acide éthanoïque avec le méthanol"
         stem: |-
-          **(0,5 pt)** Écrire l'équation modélisant la réaction qui se produit, en utilisant les formules semi-développées.
+          **(0,5 pt)** Écrire l'équation modélisant la réaction qui se produit en utilisant les formules semi-développées.
         reasoning: |-
           On applique le geste du chapitre 2 : le groupe $-COOH$ de l'acide éthanoïque et le groupe $-OH$ du méthanol se combinent, une molécule d'eau en part, et ce qui reste des deux chaînes se relie par le groupe ester $-COO-$. Avec la double flèche de la réaction limitée (chapitre 3) :
 
@@ -249,13 +244,13 @@ entries:
         stem: |-
           **(0,5 pt)** Trouver la valeur de $t_{1/2}$, le temps de demi-réaction dans le cas de la transformation chimique correspondant à la courbe $C_2$.
         reasoning: |-
-          Le temps de demi-réaction $t_{1/2}$ n'est défini par aucun chapitre de cette leçon — les chapitres 2 à 7 portent sur l'écriture, la position et le déplacement de l'équilibre, jamais sur un repère de vitesse comme celui-ci. Il est défini au chapitre 5 de la notion « Suivi temporel d'une transformation — vitesse de réaction » : c'est l'instant où l'avancement atteint la moitié de sa valeur à l'équilibre. Ici $x_{eq}=0{,}60$ mol (question précédente), donc $t_{1/2}$ est l'instant où $x=0{,}30$ mol, c'est-à-dire où $n_a = n_0 - 0{,}30 = 0{,}60$ mol. Il reste à repérer, sur la courbe $C_2$, l'instant où elle croise cette valeur — une lecture graphique.
+          Le temps de demi-réaction $t_{1/2}$ est défini au chapitre 5 de la notion « Suivi temporel d'une transformation — vitesse de réaction » : c'est l'instant où l'avancement atteint la moitié de sa valeur à l'équilibre. Ici $x_{eq}=0{,}60$ mol (question précédente), donc $t_{1/2}$ est l'instant où $x=0{,}30$ mol, c'est-à-dire où $n_a = n_0 - 0{,}30 = 0{,}60$ mol. Il reste à repérer, sur la courbe $C_2$, l'instant où elle croise cette valeur — une lecture graphique.
         steps:
           - math: 'n_a(t_{1/2}) = n_0 - \frac{x_{eq}}{2} = 0{,}90 - 0{,}30'
             note: "Définition du temps de demi-réaction : l'instant où l'avancement vaut la moitié de x_eq."
           - math: '\boxed{n_a(t_{1/2}) = 0{,}60\ \text{mol}}'
             note: "Valeur à repérer sur l'axe des ordonnées."
-          - math: '\boxed{t_{1/2} \approx 3{,}7\ \text{h}}'
+          - math: '\boxed{t_{1/2} \approx 3{,}5\ \text{h}}'
             note: "Lecture graphique : instant où la courbe C2 croise n_a = 0,60 mol."
       - id: q5
         stem: |-
@@ -353,7 +348,7 @@ entries:
   # la question 2-4, pas converti en entrée séparée (0,5 pt, un orphelin
   # illisible s'il était détaché).
   - id: bk-2025-r-x1b
-    title: "Estérification de l'acide éthanoïque par l'éthanol : acide restant dosé par la soude, rendement"
+    title: "Réaction d'estérification avec l'acide éthanoïque"
     source:
       year: 2025
       session: rattrapage
@@ -393,9 +388,7 @@ entries:
         « Réactions acido-basiques » : voir le commentaire au-dessus de
         cette entrée.
     intro: |-
-      **Étude d'une réaction d'estérification avec l'acide éthanoïque (examen national, session de rattrapage 2025 — Exercice 1, §2, 2,0 points).**
-
-      *Cet exercice de 7 points étudie aussi, dans ses deux autres sous-parties : une solution aqueuse d'acide éthanoïque (§1, sous la notion « Réactions acido-basiques ») ; une hydrolyse basique d'un ester (§3, sous la notion « Suivi temporel d'une transformation — vitesse de réaction »).*
+      **2- Étude d'une réaction d'estérification avec l'acide éthanoïque**
 
       Pour synthétiser l'éthanoate d'éthyle noté E, on fait réagir $0{,}100\ \text{mol}$ d'acide éthanoïque avec $0{,}100\ \text{mol}$ d'éthanol $C_2H_5OH$. Lorsque la réaction est terminée, on dose, dans des conditions expérimentales bien déterminées, l'acide restant avec une solution aqueuse $S_B$ d'hydroxyde de sodium $Na^+_{(aq)} + HO^-_{(aq)}$ de concentration $C_B = 1{,}50\ \text{mol.L}^{-1}$. Le volume de $S_B$ versé à l'équivalence est $V_{BE} = 22{,}0\ \text{mL}$.
     questions:
@@ -452,7 +445,7 @@ entries:
   # la CORRECTION ASSUMÉE du sujet officiel, déclarée en détail ci-dessous
   # dans l'`intro` de cette entrée, au point d'usage.
   - id: bk-2015-n-x1c
-    title: "Estérification de l'acide benzoïque par l'éthanol : rôle du catalyseur, équation, rendement (donnée corrigée), et réactif de substitution"
+    title: "Réaction de l'acide benzoïque avec l'éthanol"
     source:
       year: 2015
       session: normale
@@ -539,25 +532,26 @@ entries:
     # trouvé", point 3) : la décision est prise ici, au point d'usage,
     # plutôt que tranchée par un corrigé.
     intro: |-
-      **Réaction de l'acide benzoïque avec l'éthanol (examen national, session normale 2015, Exercice 1 — Deuxième Partie, §2, 2,50 points).**
-
-      *Le §1 de cette même Deuxième Partie — taux d'avancement final et $pK_A$ du couple $(\text{C}_6\text{H}_5\text{COOH}/\text{C}_6\text{H}_5\text{COO}^-)$ — vit sous la notion « État d'équilibre d'un système chimique », entrée du sujet 2015 (session normale). Cette entrée-ci en est indépendante.*
+      **Deuxième Partie (4,75 points) : Étude de la réaction de l'acide benzoïque avec l'eau et avec l'éthanol.**
 
       L'acide benzoïque est utilisé dans la conservation des aliments et des boissons non alcooliques, ainsi que dans la fabrication de plusieurs composés organiques.
 
       **Données :**
-      - Toutes les mesures ont été faites à $25\ ^\circ\text{C}$ ;
-      - Masse molaire de l'acide benzoïque : $M(\text{C}_6\text{H}_5\text{COOH}) = 122\ \text{g.mol}^{-1}$ ;
-      - Masse molaire de l'éthanol : $M(\text{C}_2\text{H}_5\text{OH}) = 46\ \text{g.mol}^{-1}$ ;
-      - Masse volumique de l'éthanol pur : $\rho = 0{,}78\ \text{g.mL}^{-1}$ *(le sujet imprime « $\text{g.L}^{-1}$ » : c'est une coquille d'unité — avec des $\text{g.L}^{-1}$ la masse d'éthanol serait mille fois trop petite et le rendement dépasserait $100\ \%$)* ;
-      - Masse molaire du benzoate d'éthyle : $M(\text{C}_6\text{H}_5\text{COOC}_2\text{H}_5) = 150\ \text{g.mol}^{-1}$.
+      - Toutes les mesures ont été faites à $25\,^\circ\text{C}$ ;
+      - La masse molaire de l'acide benzoïque : $M(\text{C}_6\text{H}_5\text{COOH}) = 122\ \text{g.mol}^{-1}$ ;
+      - La masse molaire de l'éthanol : $M(\text{C}_2\text{H}_5\text{OH}) = 46\ \text{g.mol}^{-1}$ ;
+      - La masse volumique de l'éthanol pur : $\rho = 0{;}78\ \text{g.L}^{-1}$ ;
+      - La masse molaire du benzoate d'éthyle : $M(\text{C}_6\text{H}_5\text{COOC}_2\text{H}_5) = 150\ \text{g.mol}^{-1}$.
 
-      *Le benzoate d'éthyle est caractérisé par le goût des cerises, c'est pourquoi il est utilisé dans l'industrie alimentaire pour donner ce goût aux aliments synthétisés (encadré du sujet officiel).*
+      **2- Étude de la réaction de l'acide benzoïque avec l'éthanol.**
 
-      Pour préparer le benzoate d'éthyle au laboratoire, on mélange dans un ballon un échantillon d'acide benzoïque de masse $m_{ac} = 2{,}44\ \text{g}$ avec un volume $V_{a\ell} = 10\ \text{mL}$ d'éthanol pur, puis on y ajoute quelques gouttes d'acide sulfurique concentré jouant le rôle d'un catalyseur. Le mélange est chauffé à reflux à température constante.
+      Le benzoate d'éthyle est caractérisé par le gout des cerises, c'est pourquoi il est utilisé dans l'industrie alimentaire pour donner ce gout aux aliments synthétisés.
+
+      Pour préparer le benzoate d'éthyle au laboratoire, on mélange dans un ballon, un échantillon d'acide benzoïque de masse $m_{ac} = 2{,}44\ \text{g}$, avec un volume $V_{a\ell} = 10\ \text{mL}$ d'éthanol pur, puis on y ajoute quelques gouttes d'acide sulfurique concentré jouant le rôle d'un catalyseur. Le mélange est chauffé à reflux à température constante.
+    note_maison: |-
+      **Une unité fausse dans les données.** Le sujet imprime la masse volumique de l'éthanol en $\text{g.L}^{-1}$ ; il faut lire $\rho = 0{,}78\ \text{g.mL}^{-1}$. Avec l'unité imprimée, la masse d'éthanol serait mille fois trop petite et le rendement dépasserait $100\ \%$ : un tel résultat doit toujours te faire relire les unités.
     questions:
       - id: q1
-        part: "§2 — Réaction de l'acide benzoïque avec l'éthanol"
         stem: |-
           **2-1.** (0,5 pt) Quel est le rôle du catalyseur dans cette réaction ?
         reasoning: |-
@@ -587,7 +581,7 @@ entries:
 
           $$n(\text{acide}) = \frac{m_{ac}}{M(\text{acide})} = \frac{2{,}44}{122} = 2{,}00\times10^{-2}\ \text{mol}$$
 
-          Pour l'éthanol, il faut d'abord passer par sa masse — c'est ici qu'intervient la donnée $\rho$, dont la valeur utilisable est $0{,}78\ \text{g.mL}^{-1}$ (voir la correction déclarée dans les données ci-dessus) :
+          Pour l'éthanol, il faut d'abord passer par sa masse — c'est ici qu'intervient la donnée $\rho$, dont la valeur utilisable est $0{,}78\ \text{g.mL}^{-1}$ (le sujet imprime $\text{g.L}^{-1}$ par erreur) :
 
           $$m(\text{éthanol}) = \rho \times V_{a\ell} = 0{,}78\times10 = 7{,}8\ \text{g} \implies n(\text{éthanol}) = \frac{7{,}8}{46} \approx 0{,}1696\ \text{mol}$$
 
@@ -601,25 +595,25 @@ entries:
 
           Un rendement rond, cohérent avec un couple acide/alcool tous deux sans empêchement stérique majeur — nettement au-dessus des $66{,}7\ \%$ de l'« estérification simple » du chapitre 4 (quantités égales), exactement ce que prédit le chapitre 6 : un réactif en excès pousse l'équilibre plus loin que $\tau \approx 2/3$.
 
-          **Le piège de cette question.** Prendre l'acide comme réactif limitant par réflexe (« c'est toujours l'acide dans les exercices simples ») sans vérifier le calcul : ici c'est vrai, mais seulement parce que $n(\text{éthanol}) \gg n(\text{acide})$ — un calcul qu'il faut refaire à chaque énoncé, jamais supposer. Deuxième piège : garder l'unité imprimée sans la questionner, alors qu'une masse volumique en g/L (ce que la coquille imprime) donnerait une masse d'éthanol mille fois trop petite et un rendement supérieur à $100\ \%$ — un signal qui doit alerter, jamais être accepté tel quel (voir la correction déclarée dans les données).
+          **Le piège de cette question.** Prendre l'acide comme réactif limitant par réflexe (« c'est toujours l'acide dans les exercices simples ») sans vérifier le calcul : ici c'est vrai, mais seulement parce que $n(\text{éthanol}) \gg n(\text{acide})$ — un calcul qu'il faut refaire à chaque énoncé, jamais supposer. Deuxième piège : garder l'unité imprimée sans la questionner, alors qu'une masse volumique en g/L (ce que la coquille imprime) donnerait une masse d'éthanol mille fois trop petite et un rendement supérieur à $100\ \%$ — un signal qui doit alerter, jamais être accepté tel quel.
         steps:
           - math: 'n(\text{acide}) = \frac{2{,}44}{122} = 2{,}00\times10^{-2}\ \text{mol}'
             note: "Quantité de matière d'acide benzoïque, depuis la masse donnée."
           - math: 'm(\text{éthanol}) = \rho\times V_{a\ell} = 0{,}78\times10 = 7{,}8\ \text{g}'
-            note: "Masse d'éthanol, avec la valeur utilisable de rho (0,78 g/mL, corrigee - voir les données)."
+            note: "Masse d'éthanol, avec la valeur utilisable de rho (0,78 g/mL, et non g/L comme imprimé)."
           - math: 'n(\text{éthanol}) = \frac{7{,}8}{46} \approx 0{,}1696\ \text{mol}'
-            note: "Quantité de matière d'éthanol : très supérieure a celle de l'acide, donc éthanol en excès."
+            note: "Quantité de matière d'éthanol : très supérieure à celle de l'acide, donc éthanol en excès."
           - math: 'n(\text{éthanol}) \gg n(\text{acide}) \implies \text{acide benzoïque = réactif limitant}'
-            note: "Stoechiometrie 1:1:1:1 (question 2-2) : le réactif le moins abondant limite la réaction."
+            note: "Stœchiométrie 1:1:1:1 (question 2-2) : le réactif le moins abondant limite la réaction."
           - math: 'm_{max} = n(\text{acide})\times M(\text{ester}) = 2{,}00\times10^{-2}\times150 = 3{,}00\ \text{g}'
             note: "Masse maximale d'ester si l'acide, limitant, était totalement converti."
           - math: 'r = \frac{m_e}{m_{max}} = \frac{2{,}25}{3{,}00}'
             note: "Rendement = masse réellement obtenue / masse maximale théorique."
           - math: '\boxed{r = 0{,}75 = 75{,}00\ \%}'
-            note: "Valeur ronde : coherente avec l'excès d'éthanol (chapitre 6), au-dessus des 66,7 pourcent de l'estérification simple (chapitre 4)."
+            note: "Valeur ronde : cohérente avec l'excès d'éthanol (chapitre 6), au-dessus des 66,7 pourcent de l'estérification simple (chapitre 4)."
       - id: q4
         stem: |-
-          **2-4.** (0,5 pt) Pour améliorer le rendement de synthèse de benzoate d'éthyle, on remplace l'acide benzoïque par un autre réactif. Donner le nom de ce réactif et écrire da formule semi-développée. *(« da » tel qu'imprimé — défaut du sujet officiel, sans incidence)*
+          **2-4.** (0,5 pt) Pour améliorer le rendement de synthèse de benzoate d'éthyle, on remplace l'acide benzoïque par un autre réactif. Donner le nom de ce réactif et écrire da formule semi-développée.
         reasoning: |-
           SCOPE NOTE : le rendement obtenu à la question 2-3 ($75\ \%$) est déjà au-dessus des $66{,}7\ \%$ de l'estérification simple, grâce à l'excès d'éthanol — mais rester avec l'acide benzoïque, aussi favorisée soit la réaction, plafonne toujours à un équilibre. Pour dépasser tout plafond d'équilibre, le levier n'est ni un déplacement (chapitre 6 de cette leçon-ci, déjà exploité par l'excès d'éthanol) ni un catalyseur (question 2-1) : c'est de **changer de réactif**, le geste du chapitre 2 de la notion « Contrôle par un réactif ou par catalyse ».
 
@@ -643,7 +637,7 @@ entries:
   # entrée-ci porte donc le suffixe `c`, même convention que
   # bk-2015-n-x1/x1b/x1c (K-7 bis).
   - id: bk-2017-n-x1c
-    title: "Estérification de l'acide butanoïque contre réaction de l'anhydride butanoïque sur l'éthanol : temps de demi-réaction, taux d'avancement final comparés, et l'équation de la réaction totale"
+    title: "Réactions de l'acide butanoïque et de son anhydride sur l'éthanol"
     source:
       year: 2017
       session: normale
@@ -697,21 +691,24 @@ entries:
         `bk-2017-n-x3` (Exercice III Partie II, F_p en litige) n'est mobilisée
         ici.
     intro: |-
-      **Réactions de l'acide butanoïque et de son anhydride sur l'éthanol (examen national, session normale 2017, Exercice I — Partie II, §2, 2,75 points sur les 7,00 de l'exercice).**
+      **Partie II : Réactions de l'acide butanoïque**
 
-      *La Partie I de cet exercice — la pile aluminium-cuivre — vit sous la notion « Piles ». Le §1 de cette même Partie II — l'acide butanoïque avec l'eau, taux d'avancement final et $pK_A$ — vit sous la notion « Réactions acido-basiques ».*
+      *L'acide butanoïque $\text{C}_3\text{H}_7\text{COOH}$ est utilisé pour préparer des produits cosmétiques et des arômes alimentaires…*
+
+      *On se propose dans cette partie, d'étudier la réaction entre l'acide butanoïque et l'eau et de comparer les actions de cet acide et de l'anhydride butanoïque sur l'éthanol $\text{C}_2\text{H}_5\text{OH}$.*
+
+      **2- Réactions de l'acide butanoïque et de son anhydride sur l'éthanol.**
 
       Pour comparer la réaction de l'acide butanoïque et la réaction de son anhydride sur l'éthanol, on réalise séparément deux expériences à la même température.
 
-      - **La première expérience** : on introduit dans un ballon la quantité $n_0 = 0{,}3\ \text{mol}$ d'éthanol, la même quantité $n_0$ d'acide butanoïque, et quelques gouttes d'acide sulfurique concentré ; puis on chauffe à reflux le mélange. Une réaction d'estérification se produit.
-      - **La deuxième expérience** : on introduit dans un autre ballon la quantité $n_0 = 0{,}3\ \text{mol}$ d'anhydride butanoïque et la même quantité $n_0$ d'éthanol, puis on chauffe à reflux le mélange. Une réaction chimique se produit.
+      - La première expérience : On introduit dans un ballon la quantité $n_0 = 0{,}3\ \text{mol}$ d'éthanol, la même quantité $n_0$ d'acide butanoïque et quelques gouttes d'acide sulfurique concentré ; puis on chauffe à reflux le mélange. Une réaction d'estérification se produit.
+      - La deuxième expérience : On introduit dans un autre ballon la quantité $n_0 = 0{,}3\ \text{mol}$ d'anhydride butanoïque et la même quantité $n_0$ d'éthanol, puis on chauffe à reflux le mélange. Une réaction chimique se produit.
 
-      Les courbes (1) et (2) de la figure ci-dessous représentent respectivement l'évolution temporelle de l'avancement de la réaction lors de la première et de la deuxième expérience.
+      Les courbes (1) et (2) de la figure ci-dessous représentent respectivement, l'évolution temporelle de l'avancement de la réaction lors de la première et de la deuxième expérience.
 
-      **Figure A (courbes $x(t)$, mesurée sur les objets vectoriels du PDF natif).** Axe des abscisses $t\,(\text{min})$, gradué de $0$ à $70$ ; axe des ordonnées $x\,(\text{mol})$, gradué $0{,}1$ · $0{,}2$ · $0{,}3$. Deux courbes croissantes partant de l'origine, toutes deux asymptotiques. **La courbe (2)** (supérieure) plafonne à $x \approx 0{,}30\ \text{mol}$ et passe par $x = 0{,}15\ \text{mol}$ vers $t \approx 2{,}3\ \text{min}$. **La courbe (1)** (inférieure) plafonne à $x \approx 0{,}20\ \text{mol}$ et passe par $x = 0{,}10\ \text{mol}$ vers $t \approx 8{,}3\ \text{min}$. *(L'étiquetage (1)/(2) est confirmé par chaîne de mesure indépendante de la proximité des cadres imprimés — voir le sourcing de cette entrée.)*
+      [[figure:2017-n-x1c-figure]]
     questions:
       - id: q1
-        part: "2.1 — Reflux : accélérer sans déplacer"
         stem: |-
           **(0,5 pt)** Quel est l'intérêt d'un chauffage à reflux ?
         reasoning: |-
@@ -719,13 +716,12 @@ entries:
 
           **Le piège de cette question.** Répondre « pour obtenir plus d'ester » : c'est précisément l'idée que le chapitre 5 démonte par le test des deux flacons (avec et sans chauffage/catalyseur), qui atteignent la même composition finale à des vitesses différentes. Le reflux et le catalyseur achètent du temps, jamais de l'ester en plus — c'est tout l'intérêt de comparer ici deux réactifs différents (acide contre anhydride) pour changer réellement le rendement, question 2.3 et 2.4.
       - id: q2
-        part: "2.2 — Lire deux temps de demi-réaction, comparer les vitesses"
         stem: |-
           **(0,75 pt)** Déterminer pour chaque expérience la valeur du temps de demi-réaction $t_{1/2}$. En déduire la réaction la plus rapide.
         reasoning: |-
           $t_{1/2}$ est défini, au chapitre 5 de la notion Suivi temporel d'une transformation — vitesse de réaction, comme l'instant où l'avancement atteint la moitié de son plateau observé : $x(t_{1/2}) = x_{plateau}/2$. C'est le plateau RÉELLEMENT atteint par CHAQUE courbe qui sert de référence — pas la valeur commune $n_0 = 0{,}3\ \text{mol}$ — puisqu'une des deux réactions, on va le voir à la question 2.3, ne va pas jusqu'au bout.
 
-          Sur la figure A, la courbe (1) (l'estérification, première expérience) plafonne à $x \approx 0{,}20\ \text{mol}$ ; elle atteint $0{,}10\ \text{mol}$ vers $t \approx 8{,}3\ \text{min}$. La courbe (2) (l'anhydride, deuxième expérience) plafonne à $x \approx 0{,}30\ \text{mol}$ ; elle atteint $0{,}15\ \text{mol}$ vers $t \approx 2{,}3\ \text{min}$.
+          Sur la figure, la courbe (1) (l'estérification, première expérience) plafonne à $x \approx 0{,}20\ \text{mol}$ ; elle atteint $0{,}10\ \text{mol}$ vers $t \approx 8\ \text{min}$. La courbe (2) (l'anhydride, deuxième expérience) plafonne à $x \approx 0{,}30\ \text{mol}$ ; elle atteint $0{,}15\ \text{mol}$ vers $t \approx 2\ \text{min}$.
 
           $$\boxed{t_{1/2}(\text{estérification}) \approx 8\ \text{min} \qquad t_{1/2}(\text{anhydride}) \approx 2\ \text{min}}$$
 
@@ -738,9 +734,8 @@ entries:
           - math: 't_{1/2}(2) : x(t_{1/2}) = 0{,}30/2 = 0{,}15\ \text{mol} \implies t_{1/2} \approx 2\ \text{min}'
             note: "La courbe (2) plafonne bien près de n0 = 0,3 mol."
           - math: '\boxed{t_{1/2}(2) < t_{1/2}(1) : \text{la deuxième expérience (anhydride) est la plus rapide}}'
-            note: "Un temps de demi-reaction plus petit signifie un état final atteint plus vite (chapitre 5, Suivi temporel)."
+            note: "Un temps de demi-réaction plus petit signifie un état final atteint plus vite (chapitre 5, Suivi temporel)."
       - id: q3
-        part: "2.3 — Comparer les taux d'avancement final, identifier la réaction totale"
         stem: |-
           **(0,75 pt)** Déterminer pour chaque expérience le taux d'avancement final de la réaction. En déduire laquelle des deux réactions chimiques est totale.
         reasoning: |-
@@ -759,9 +754,8 @@ entries:
           - math: '\tau_f(2) = \frac{x_f(2)}{n_0} = \frac{0{,}30}{0{,}30} \approx 1{,}0'
             note: "Anhydride (deuxième expérience) : plateau confondu avec n0 = 0,3 mol."
           - math: '\boxed{\tau_f(2) \approx 1 \implies \text{réaction de l anhydride TOTALE} \qquad \tau_f(1) \approx 0{,}67 \implies \text{estérification LIMITÉE}}'
-            note: "Conclusion demandee par l'énoncé."
+            note: "Conclusion demandée par l'énoncé."
       - id: q4
-        part: "2.4 — Écrire l'équation de la réaction totale"
         stem: |-
           **(0,75 pt)** En utilisant les formules semi-développées, écrire l'équation de la réaction chimique qui se produit lors de la deuxième expérience.
         reasoning: |-
@@ -778,7 +772,7 @@ entries:
           **Le piège de cette question.** Écrire une double flèche $\rightleftharpoons$ par réflexe, comme pour l'estérification classique des chapitres 2 à 3 : la réaction d'un anhydride d'acide est TOTALE, une seule flèche $\longrightarrow$ — c'est précisément ce que la question 2.3 vient d'établir par le calcul ($\tau_f(2) \approx 1$), et l'équation doit le refléter.
         steps:
           - math: '(\text{C}_3\text{H}_7\text{CO})_2\text{O} + \text{C}_2\text{H}_5-\text{OH} \longrightarrow \text{C}_3\text{H}_7-\text{COO}-\text{C}_2\text{H}_5 + \text{C}_3\text{H}_7\text{COOH}'
-            note: "Réaction TOTALE (une seule fleche) : anhydride + alcool -> ester + acide carboxylique (chapitre 2, notion Controle par un réactif ou par catalyse)."
+            note: "Réaction TOTALE (une seule flèche) : anhydride + alcool -> ester + acide carboxylique (chapitre 2, notion Contrôle par un réactif ou par catalyse)."
 
   # ── bk-2015-r-x1b — 2015 R, Exercice 1 (Deuxième partie) : synthèse de la phéromone (P) ──
   #
@@ -809,7 +803,7 @@ entries:
   # 0,5 pt — orphelin, ne devient pas une entrée) honoré dans le reasoning,
   # PAS dupliqué — règle « barème réparti, jamais dupliqué » du sas.
   - id: bk-2015-r-x1b
-    title: "Synthèse de la phéromone (P) : équation d'estérification, caractéristiques, reflux et catalyseur, composition à l'équilibre et rendement"
+    title: "Synthèse de la phéromone (P)"
     source:
       year: 2015
       session: rattrapage
@@ -852,24 +846,19 @@ entries:
         CROSS-LIST `controle-catalyse` (question 2-3a) honoré dans le
         reasoning, pas dupliqué.
     intro: |-
-      **Synthèse de la phéromone (P) (examen national, session de rattrapage 2015 — Exercice 1, Deuxième partie, 3,00 points sur les 07 de l'exercice complet).**
+      Quelques insectes, commes les abeilles et les fourmies, communiquent entre elles à l'aide de substances chimiques organiques, appelées phéromones, pour se défendre ou se féconder…
 
-      *La Première partie de cet exercice — le dosage de l'acide éthanoïque par la soude — est indépendante et traitée à part, sous la notion « Réactions acido-basiques » (entrée du sujet 2015, rattrapage). Rien de ce qui suit n'en dépend.*
-
-      Quelques insectes, commes les abeilles et les fourmies, communiquent entre elles à l'aide de substances chimiques organiques, appelées phéromones, pour se défendre ou se féconder… *(« commes », « fourmies », « entre elles » tels qu'imprimés — défauts du sujet officiel, sans incidence)*
-
-      **Données** (imprimées en tête de l'Exercice 1, communes aux deux parties) :
+      **Données :**
       - Toutes les mesures ont été faites à $25\,^\circ\text{C}$ ;
       - La masse molaire de l'acide éthanoïque est : $M(\text{CH}_3\text{COOH}) = 60\ \text{g.mol}^{-1}$ ;
       - La masse volumique de l'acide éthanoïque pur est : $\rho = 1{,}05\ \text{g.mL}^{-1}$ ;
       - La masse molaire de la phéromone est : $M(\text{P}) = 130\ \text{g.mol}^{-1}$.
 
-      **Deuxième partie :** *Synthèse de la phéromone (P)*
+      **Deuxième partie : Synthèse de la phéromone (P)**
 
-      La synyhèse de la phéromone au laboratoire, peut être réalisée par la réaction entre l'acide éthanoïque (A) et un alcool (B) de formule $\text{C}_5\text{H}_{11}\text{-OH}$. *(« synyhèse » et la virgule entre sujet et verbe tels qu'imprimés — défauts du sujet officiel, sans incidence)*
+      La synyhèse de la phéromone au laboratoire, peut être réalisée par la réaction entre l'acide éthanoïque (A) et un alcool (B) de formule $\text{C}_5\text{H}_{11}\text{-OH}$.
     questions:
       - id: q2-1
-        part: "Deuxième partie — synthèse de la phéromone (P)"
         stem: |-
           **2-1-** (0,5 pt) Écrire l'équation modélisant la réaction entre (A) et (B).
         reasoning: |-
@@ -896,11 +885,10 @@ entries:
 
           Le piège nommé de cette question. Répondre « athermique » n'est pas faux (l'estérification l'est, quasiment), mais ce n'est pas le couple attendu : « lente et limitée » est LE binôme canonique du cours, celui que le reste de l'exercice met en scène — le reflux et le catalyseur répondent à « lente », le rendement de 2-3c répond à « limitée ».
       - id: q2-3a
-        part: "2-3 — Étude quantitative du mélange équimolaire"
         stem: |-
-          **2-3-** On mélange le volume $V_A = 28{,}6\ \text{mL}$ d'acide (A) pur, avec la quantité de matière $n_B = 0{,}50\ \text{mol}$ de l'alcool (B). On ajoute quelques gouttes d'acide sulfurique. On chauffe à reflux, le mélange réactionnel pendant presque quatre heures. à l'équilibre, et après traitement nécéssaire, on obtient une quantité de la phéromone (P), de masse $m_P = 43{,}40\ \text{g}$. *(« On chauffe à reflux, le mélange » et « nécéssaire » tels qu'imprimés — défauts du sujet officiel, sans incidence)*
+          **2-3-** On mélange le volume $V_A = 28{,}6\ \text{mL}$ d'acide (A) pur, avec la quantité de matière $n_B = 0{,}50\ \text{mol}$ de l'alcool (B). On ajoute quelques gouttes d'acide sulfurique. On chauffe à reflux, le mélange réactionnel pendant presque quatre heures. À l'équilibre, et après traitement nécéssaire, on obtient une quantité de la phéromone (P), de masse $m_P = 43{,}40\ \text{g}$.
 
-          **a-** (0,5 pt) Quel est l'interêt du chauffage à reflux, et de l'addition d'acide sulfurique ? *(« interêt » tel qu'imprimé)*
+          **a-** (0,5 pt) Quel est l'interêt du chauffage à reflux, et de l'addition d'acide sulfurique ?
         reasoning: |-
           Les deux leviers visent la même caractéristique — la LENTEUR (question 2-2) — et aucun des deux ne touche à l'équilibre. C'est le cœur du chapitre 5, et, dans sa formulation générale, le terrain de la notion « Contrôle par un réactif ou par catalyse » (chapitre 3 de cette notion-là pour le catalyseur) :
 
@@ -940,7 +928,7 @@ entries:
           - math: 'n(\text{acide})_{éq} = n(\text{alcool})_{éq} = 0{,}50 - 0{,}334 \approx 0{,}166\ \text{mol}'
             note: "Tableau d'avancement, stoechiometrie 1:1:1:1."
           - math: '\boxed{0{,}166\ /\ 0{,}166\ /\ 0{,}334\ /\ 0{,}334\ \text{mol}}'
-            note: "Composition complete à l'équilibre : acide / alcool / ester / eau."
+            note: "Composition complète à l'équilibre : acide / alcool / ester / eau."
       - id: q2-3c
         stem: |-
           **c-** (0,5 pt) Calculer le rendement r de la synthèse de la phéromone (P).
@@ -1033,7 +1021,7 @@ entries:
   #     officiel. Déclaré, non réparé — et la garde de tolérance qui en
   #     découle est portée dans la question 2-4.
   - id: bk-2013-r-x1c
-    title: "Synthèse du méthanoate d'éthyle suivie par l'avancement : catalyseur, lecture de l'équilibre et du temps de demi-réaction, vitesse volumique, constante d'équilibre et nouvel équilibre hors stœchiométrie"
+    title: "Synthèse du méthanoate d'éthyle"
     source:
       year: 2013
       session: rattrapage
@@ -1149,27 +1137,19 @@ entries:
     # dans le raisonnement de la question 2-4.
     # Voir docs/sujets/_incoming/pc-2013-r.md, F2 / V.4.
     intro: |-
-      **Synthèse du méthanoate d'éthyle (examen national, session de rattrapage 2013 — Chimie, deuxième partie §2, 2,75 points sur les 05,00 de la deuxième partie).**
+      **2- Synthèse du méthanoate d'éthyle :**
 
-      *Le §1 de cette même deuxième partie — la réaction de l'acide méthanoïque avec l'eau (2,25 pt) — est indépendant et vit sous « Réactions acido-basiques », entrée du sujet 2013. La Première partie du même exercice de Chimie (électrolyse, 2,00 pt) vit sous « Électrolyse », entrée du sujet 2013. 2,00 + 2,25 + 2,75 = 7,00, le barème imprimé.*
+      On pose un ballon, contenant une quantité de matière $n_0 = 100\ \text{mmol}$ d'acide méthanoïque, dans un bain marie de température constante, puis on lui ajoute une quantité de matière $n = n_0 = 100\ \text{mmol}$ d'éthanol et quelques gouttes d'acide sulfurique concentré, on obtient ainsi un mélange de volume constant $V = 25\ \text{mL}$.
 
-      On pose un ballon, contenant une quantité de matière $n_0 = 100\ \text{mmol}$ d'acide méthanoïque, dans un bain marie de température constante, puis on lui ajoute une quantité de matière $n = n_0 = 100\ \text{mmol}$ d'éthanol et quelques gouttes d'acide sulfurique concentré ; on obtient ainsi un mélange de **volume constant $V = 25\ \text{mL}$**.
+      Le suivi de l'évolution au cours du temps de l'avancement $x$ de la réaction permet de tracer la courbe ci-contre.
 
-      Le suivi de l'évolution au cours du temps de l'avancement $x$ de la réaction permet de tracer la courbe ci-dessous.
-
-      **La courbe $x(t)$, décrite pour être exploitée** *(le sujet imprime un tracé sur papier millimétré ; les repères ci-dessous sont ceux de la figure, mesurés sur les deux éditions)* **:**
-
-      - **axe vertical** $x\ (\text{mmol})$, graduations chiffrées $20$, $40$, $60$ ; **axe horizontal** $t\ (\text{min})$, graduations chiffrées $0$, $20$, $40$, $60$, $80$ ;
-      - **quadrillage** : maille fine de $1\ \text{min} \times 1\ \text{mmol}$, lignes fortes tous les $10\ \text{min}$ et tous les $10\ \text{mmol}$ ;
-      - **la courbe** part de l'origine, monte raide, s'infléchit vers $t \approx 12\ \text{min}$, et rejoint un **plateau parfaitement horizontal à $x = 67\ \text{mmol}$** à partir de $t \approx 53\ \text{min}$ ;
-      - **une droite en tirets, étiquetée $(T)$**, traverse la région de la courbe : elle joint exactement les deux points de grille $(5\ \text{min}\ ;\ 50\ \text{mmol})$ et $(36\ \text{min}\ ;\ 70\ \text{mmol})$.
-
-      *Le sujet ne numérote pas cette figure : son texte l'appelle « la courbe ci-contre ».*
+      [[figure:2013-r-x1c-figure]]
+    note_maison: |-
+      **Quelle vitesse à la question 2-4 ?** Le sujet écrit « cette vitesse » sans l'avoir nommée. C'est la **vitesse volumique** de la réaction : la version arabe du sujet le dit, et l'unité demandée, $\text{mol.L}^{-1}.\text{min}^{-1}$, le confirme.
     questions:
       - id: q1
-        part: "Chimie, deuxième partie §2 — Synthèse du méthanoate d'éthyle"
         stem: |-
-          **2-1-** (0,25 pt) Écrire, en utilisant les formules semi-développées, l'équation modélisant la transformation. *(« Écrire », E majuscule non accentué, tel qu'imprimé.)*
+          **2-1-** (0,25 pt) Écrire, en utilisant les formules semi-développées, l'équation modélisant la transformation.
         reasoning: |-
           C'est le geste du chapitre 2, appliqué au couple le plus simple de toute la chimie organique du programme : le groupe $-\text{COOH}$ de l'acide et le groupe $-\text{OH}$ de l'alcool se rencontrent, une molécule d'eau en part, et ce qui reste des deux chaînes se relie par le groupe ester $-\text{COO}-$.
 
@@ -1184,7 +1164,7 @@ entries:
           **Le piège de cette question.** Répondre par l'équation générale $\text{R}-\text{COOH} + \text{R}'-\text{OH} \rightleftharpoons \text{R}-\text{COO}-\text{R}' + \text{H}_2\text{O}$ sans remplacer $\text{R}$ et $\text{R}'$ : la consigne demande les formules **semi-développées**, donc les chaînes écrites.
       - id: q2
         stem: |-
-          **2-2-** (0,25 pt) Quel est le rôle *(sic, pour « rôle »)* de l'acide sulfurique concentré ajouté ?
+          **2-2-** (0,25 pt) Quel est le role de l'acide sulfurique concentré ajouté ?
         reasoning: |-
           C'est le chapitre 5, et il tient en une phrase que la question suivante va rendre visible : l'acide sulfurique concentré est un **catalyseur**.
 
@@ -1195,7 +1175,7 @@ entries:
           **Le piège de cette question, nommé.** Répondre « il améliore le rendement ». C'est l'idée fausse que le chapitre 5 démonte par le test des deux flacons — avec et sans catalyseur, la **même** composition finale est atteinte, à des vitesses différentes. Le catalyseur achète du **temps**, jamais de l'ester en plus. Ce qui améliore le rendement, c'est le déplacement d'équilibre (chapitre 6), et la question 2-6 en donnera un exemple chiffré.
       - id: q3
         stem: |-
-          **2-3-** (0,5 pt) Déterminer la valeur de l'avancement final $x_{éq}$, et le temps de demi-réaction $t_{1/2}$.
+          **2-3-** (0,5 pt) Déterminer la valeur de l'avancement final $x_{eq}$, et le temps de demi-réaction $t_{1/2}$.
         reasoning: |-
           **Un outil emprunté à une autre notion.** Le temps de demi-réaction est l'outil central de « Suivi temporel d'une transformation, vitesse ». La définition et le geste sont refaits ici en entier, pour que cette question se suffise à elle-même.
 
@@ -1213,21 +1193,19 @@ entries:
 
           *(Mesure fine sur le tracé : $6{,}84\ \text{min}$. À l'échelle du quadrillage, un élève qui lit « environ $7\ \text{min}$ » lit juste.)*
 
-          **Le piège de cette question.** Prendre $x_{max} = 100\ \text{mmol}$ et chercher $t$ à $50\ \text{mmol}$ : cela donnerait $\approx 5\ \text{min}$, et c'est faux. Le temps de demi-réaction se définit sur l'avancement **final atteint**, pas sur l'avancement maximal théorique — la distinction n'existe que pour les transformations limitées, et c'en est une.
+          **Le piège de cette question.** Prendre $x_{max} = 100\ \text{mmol}$ et chercher $t$ à $50\ \text{mmol}$ : cela donnerait $\approx 12\ \text{min}$, et c'est faux. Le temps de demi-réaction se définit sur l'avancement **final atteint**, pas sur l'avancement maximal théorique — la distinction n'existe que pour les transformations limitées, et c'en est une.
         steps:
           - math: 'x_{eq} = 67\ \text{mmol}'
-            note: "Lecture du plateau, atteint vers t = 53 min et pose sur une ligne de grille."
+            note: "Lecture du plateau, atteint vers t = 53 min et posé sur une ligne de grille."
           - math: '\tau = \frac{x_{eq}}{x_{max}} = \frac{67}{100} = 0{,}67 \approx \frac{2}{3}'
-            note: "Controle : mélange équimolaire sans empêchement stérique, le cas canonique du chapitre 4."
+            note: "Contrôle : mélange équimolaire sans empêchement stérique, le cas canonique du chapitre 4."
           - math: 'x(t_{1/2}) = \frac{x_{eq}}{2} = 33{,}5\ \text{mmol}'
             note: "Définition : moitié de l'avancement FINAL, pas de l'avancement maximal."
           - math: '\boxed{t_{1/2} \approx 6{,}8\ \text{min}}'
-            note: "Abscisse du point d'ordonnée 33,5 mmol. Mesure fine sur le trace : 6,84 min."
+            note: "Abscisse du point d'ordonnée 33,5 mmol. Mesure fine sur le tracé : 6,84 min."
       - id: q4
         stem: |-
-          **2-4-** (0,5 pt) La droite $(T)$ représente la tangente à la courbe au point d'abscisse $t = 20\ \text{min}$. Calculer, en $\text{mol.L}^{-1}.\text{min}^{-1}$, la valeur de **la vitesse volumique $v$ de la réaction** à cet instant.
-
-          *Le document officiel imprime ici « la valeur de **cette vitesse** à cet instant » — mais le mot « vitesse » n'apparaît nulle part ailleurs dans les six pages du sujet français : la consigne est référentiellement cassée telle qu'imprimée. L'original arabe écrit « قيمة السرعة الحجمية v للتفاعل », c'est-à-dire « la valeur de la vitesse **volumique** $v$ **de la réaction** » — trois éléments perdus dans l'édition française. La consigne est rétablie ici, et la réparation est déclarée. (L'édition française de ce sujet est ministérielle : c'est donc un défaut du document officiel, pas un artefact de traduction.)*
+          **2-4-** (0,5 pt) La droite $(T)$ représente la tangente à la courbe au point d'abscisse $t = 20\ \text{min}$, Calculer, en $\text{mol.L}^{-1}.\text{min}^{-1}$, la valeur de cette vitesse à cet instant.
         reasoning: |-
           **La définition (chapitre 3 de « Suivi temporel d'une transformation »).** La vitesse **volumique** de réaction est la dérivée de l'avancement par rapport au temps, **rapportée au volume** du mélange :
 
@@ -1243,7 +1221,7 @@ entries:
 
           $$v = \frac{0{,}645\times10^{-3}\ \text{mol.min}^{-1}}{25\times10^{-3}\ \text{L}} \approx 2{,}6\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}$$
 
-          **⚠️ Ce que le sujet fait ici, et qu'il faut savoir.** La droite $(T)$ n'est **pas** exactement la tangente de la courbe qu'elle prétend toucher : mesurée sur le dessin, sa pente vaut $0{,}645\ \text{mmol.min}^{-1}$ alors que la dérivée réelle de la courbe en $t = 20\ \text{min}$ vaut $0{,}684$ — $(T)$ est tracée $5{,}6\ \%$ trop plate, et elle reste au-dessus de la courbe sur tout son parcours sans jamais la toucher (l'écart passe par un minimum de $0{,}41\ \text{mmol}$ vers $t = 21{,}4\ \text{min}$). C'est un **défaut du sujet officiel**, présent dans les deux éditions, déclaré et non réparé ici — le corpus a déjà rencontré exactement ce cas (PC 2010 N, $5{,}5\ \%$).
+          **⚠️ Ce que le sujet fait ici, et qu'il faut savoir.** La droite $(T)$ n'est **pas** exactement la tangente de la courbe qu'elle prétend toucher : mesurée sur le dessin, sa pente vaut $0{,}645\ \text{mmol.min}^{-1}$ alors que la dérivée réelle de la courbe en $t = 20\ \text{min}$ vaut $0{,}684$ — $(T)$ est tracée $5{,}6\ \%$ trop plate, et elle reste au-dessus de la courbe sur tout son parcours sans jamais la toucher (l'écart passe par un minimum de $0{,}41\ \text{mmol}$ vers $t = 21{,}4\ \text{min}$). C'est un **défaut du sujet officiel**, présent dans ses deux éditions, arabe et française ; le sujet 2010 (session normale) a le même.
 
           **La conséquence pratique, et c'est la seule qui compte pour toi :** trois valeurs sont défendables selon ce qu'on lit — $2{,}6\times10^{-2}$ (la pente de $(T)$ **telle qu'elle est tracée**, ce que la consigne demande), $2{,}7\times10^{-2}$ (la dérivée réelle de la courbe), $2{,}8\times10^{-2}$ (une lecture plus large de $(T)$). **Toute valeur entre $2{,}6$ et $2{,}8\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}$ est juste** ; aucune de ces trois n'est « la » valeur exacte. La question reste parfaitement résoluble : c'est le geste — pente de la droite, puis division par le volume — qui est évalué.
 
@@ -1252,13 +1230,13 @@ entries:
           - math: 'v = \frac{1}{V}\left(\frac{dx}{dt}\right)_{t=20\ \text{min}}'
             note: "Définition de la vitesse volumique, valable parce que le volume du mélange est constant."
           - math: '\text{pente}(T) = \frac{70 - 50}{36 - 5} = \frac{20}{31} \approx 0{,}645\ \text{mmol.min}^{-1}'
-            note: "Lecture sur les deux extrémités de (T), qui tombent exactement sur des noeuds du quadrillage."
+            note: "Lecture sur les deux extrémités de (T), qui tombent exactement sur des nœuds du quadrillage."
           - math: 'V = 25\ \text{mL} = 25\times10^{-3}\ \text{L} \qquad \frac{dx}{dt} = 0{,}645\ \text{mmol.min}^{-1} = 0{,}645\times10^{-3}\ \text{mol.min}^{-1}'
-            note: "Les deux conversions a faire avant la division : millimoles en moles, millilitres en litres."
+            note: "Les deux conversions à faire avant la division : millimoles en moles, millilitres en litres."
           - math: 'v = \frac{0{,}645\times10^{-3}}{25\times10^{-3}}'
             note: "Division de la pente par le volume."
           - math: '\boxed{v \approx 2{,}6\times10^{-2}\ \text{mol.L}^{-1}.\text{min}^{-1}}'
-            note: "Tolerance a ouvrir : toute valeur entre 2,6 et 2,8 x 10^-2 est juste (voir le raisonnement : la droite (T) n'est pas exactement la tangente de la courbe)."
+            note: "Tolérance : toute valeur entre 2,6 et 2,8 x 10^-2 est juste (voir le raisonnement : la droite (T) n'est pas exactement la tangente de la courbe)."
       - id: q5
         stem: |-
           **2-5-** (0,5 pt) Déterminer la constante d'équilibre $K$ associée à cette réaction.
@@ -1298,7 +1276,7 @@ entries:
             note: "Le K canonique de l'estérification équimolaire (chapitre 4). Le plateau dessine a 67,0 mmol donne 4,12 ; un plateau a 66,67 donnerait exactement 4,00."
       - id: q6
         stem: |-
-          **2-6-** (0,75 pt) On mélange dans les mêmes conditions expérimentales précédentes, la quantité de matière $n_1 = 150\ \text{mmol}$ d'acide méthanoïque avec la quantité de matière $n_2 = 100\ \text{mmol}$ d'éthanol. S'assurer que la nouvelle valeur de l'avancement de la réaction à l'équilibre est $x'_{éq} = 78{,}5\ \text{mmol}$.
+          **2-6-** (0,75 pt) On mélange dans les mêmes conditions expérimentales précédentes, la quantité de matière $n_1 = 150\ \text{mmol}$ d'acide méthanoïque avec la quantité de matière $n_2 = 100\ \text{mmol}$ d'éthanol. S'assurer que la nouvelle valeur de l'avancement de la réaction à l'équilibre est $x'_{eq} = 78{,}5\ \text{mmol}$.
         reasoning: |-
           **Ce que la consigne demande vraiment.** « S'assurer que » n'est pas « calculer » : on peut, et c'est le chemin le plus court et le plus sûr, **vérifier** que la valeur proposée satisfait la constante d'équilibre — plutôt que résoudre le trinôme et comparer.
 
@@ -1332,12 +1310,12 @@ entries:
           **Le piège de cette question.** Croire que $K$ a changé parce que les quantités initiales ont changé. $K$ est fixé par la température seule ; ce sont les **quantités à l'équilibre** qui s'ajustent, pas la constante.
         steps:
           - math: 'K = \frac{x^{\prime 2}_{eq}}{\left(150 - x^{\prime}_{eq}\right)\left(100 - x^{\prime}_{eq}\right)}'
-            note: "Nouveau tableau d'avancement, volumes simplifies comme a la question 2-5. K inchangé : même température."
+            note: "Nouveau tableau d'avancement, volumes simplifiés comme à la question 2-5. K inchangé : même température."
           - math: '150 - 78{,}5 = 71{,}5 \qquad 100 - 78{,}5 = 21{,}5'
             note: "Quantités restantes à l'équilibre, avec la valeur proposée par la consigne."
           - math: '\frac{78{,}5^2}{71{,}5\times 21{,}5} = \frac{6162{,}25}{1537{,}25} \approx 4{,}01'
             note: "Vérification directe : on retrouve K voisin de 4, ce que la question demandait de s'assurer."
           - math: '\boxed{x^{\prime}_{eq} = 78{,}5\ \text{mmol}\ \text{verifie} \quad (K \approx 4)}'
-            note: "Écart de 2,7 pourcent avec le K = 4,12 lu sur la figure : bien dans la tolerance d'une lecture graphique."
+            note: "Écart de 2,7 pourcent avec le K = 4,12 lu sur la figure : bien dans la tolérance d'une lecture graphique."
           - math: '\tau^{\prime} = \frac{x^{\prime}_{eq}}{x^{\prime}_{max}} = \frac{78{,}5}{100} = 78{,}5\ \% \quad > \quad \tau = 67\ \%'
-            note: "L'alcool est limitant. Mettre l'acide en excès a fait passer le rendement de 67 a 78,5 pourcent : c'est le déplacement d'équilibre du chapitre 6."
+            note: "L'alcool est limitant. Mettre l'acide en excès a fait passer le rendement de 67 à 78,5 pourcent : c'est le déplacement d'équilibre du chapitre 6."
