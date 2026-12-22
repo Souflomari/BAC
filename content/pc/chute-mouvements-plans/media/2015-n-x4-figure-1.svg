@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 254" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma du circuit de golf. Un repère a pour origine O, avec un axe X horizontal vers la droite, un axe Y vertical vers le haut et les vecteurs unitaires i et j. Le vecteur vitesse V₀ part de O et fait l’angle thêta avec l’horizontale. Le sol est horizontal de O à A, monte de A à B avec l’angle alpha, puis est horizontal de B à C ; le trou, de centre T, est entre B et C.">
+  <!--
+    Sujet 2015 N, exercice 4, première partie, figure 1 — redessinée aux coordonnées du scan (p. 6). Schéma sans échelle.
+    La trajectoire de la balle n'est pas dessinée sur l'original : elle ne l'est pas ici non plus.
+  -->
+  <path d="M28.8 193L28.8 11.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M28.8 3.7L32.4 12.7L25.2 12.7Z" fill="var(--figure-ink)"/>
+  <path d="M130.7 193L522.4 193" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M529.2 193L520.2 196.6L520.2 189.4Z" fill="var(--figure-ink)"/>
+  <path d="M28.8 193H130.7L293.5 137H392Q406.5 154 421 137H465.4" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M28.8 193L49.8 193" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M57.8 193L48.8 196.6L48.8 189.4Z" fill="var(--figure-ink)"/>
+  <path d="M28.8 193L28.8 173" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M28.8 165L32.4 174L25.2 174Z" fill="var(--figure-ink)"/>
+  <path d="M28.8 193L75.5 159.1" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M81.9 154.4L76.8 162.6L72.5 156.7Z" fill="var(--figure-ink)"/>
+  <path d="M64.8 193A36 36 0 0 0 57.9 171.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M202.7 193A72 72 0 0 0 198.8 169.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <circle cx="130.7" cy="193" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="293.5" cy="137" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="465.4" cy="137" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="406.5" cy="137" r="2.2" fill="var(--figure-accent)"/>
+  <text x="22.8" y="208" fill="var(--figure-ink)" font-size="13" text-anchor="end">O</text>
+  <text x="130.7" y="211" fill="var(--figure-ink)" font-size="13" text-anchor="middle">A</text>
+  <text x="293.5" y="128" fill="var(--figure-ink)" font-size="13" text-anchor="middle">B</text>
+  <text x="406.5" y="128" fill="var(--figure-ink)" font-size="13" text-anchor="middle">T</text>
+  <text x="474.4" y="132" fill="var(--figure-ink)" font-size="13">C</text>
+  <text x="44" y="212" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan></text>
+  <path d="M42.5 200.1H52M49 197.9L52 200.1L49 202.3" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="13.5" y="178" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">j</tspan></text>
+  <path d="M12.5 166.1H22M19 163.9L22 166.1L19 168.3" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="74.6" y="141.8" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">V</tspan><tspan dy="3" font-size="9.5">0</tspan></text>
+  <path d="M75.6 128.4H85.4M82.4 126.2L85.4 128.4L82.4 130.6" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="71.3" y="181.4" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">θ</tspan></text>
+  <text x="211.4" y="187.2" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">α</tspan></text>
+  <text x="523.4" y="211" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
+  <text x="17.8" y="21" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">Y</tspan></text>
+  <text x="273.7" y="235.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

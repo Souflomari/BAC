@@ -59,7 +59,7 @@ entries:
   # entrée bk-2017-n-x4 — cette entrée-ci porte donc le suffixe `b`, même
   # convention que bk-2015-n-x1/x1b/x1c (known-issues.md (supprimé le 2026-10-22) K-7 bis).
   - id: bk-2017-n-x4b
-    title: "Étude énergétique d'un pendule de torsion : énergie mécanique, lecture de la constante de torsion et du moment d'inertie sur un diagramme d'énergie cinétique"
+    title: "Pendule de torsion"
     source:
       year: 2017
       session: normale
@@ -111,23 +111,31 @@ entries:
         fichier (§ 13.14 du fichier source). Aucune valeur de `bk-2017-n-x3`
         (Exercice III Partie II, $F_p$ en litige) n'est mobilisée ici.
     intro: |-
-      **Étude énergétique d'un pendule de torsion (examen national, session normale 2017, Exercice IV — Partie II, 2,00 points sur les 5,50 de l'exercice).**
+      *Les deux parties sont indépendantes.*
 
-      *Les deux parties de cet exercice sont indépendantes. La Partie I — le mouvement d'un skieur avec frottements — vit à part, sous la notion « Lois de Newton ». Rien de ce qui suit n'en dépend.*
+      **Partie II : Étude énergétique d'un pendule de torsion**
 
-      Historiquement, Cavendish a utilisé le pendule de torsion pour déterminer la valeur de $G$, la constante d'attraction universelle. Ce type de pendule est utilisé parfois pour déterminer la constante de torsion des matériaux solides et déformables. *(Le sujet officiel réutilise ensuite la même lettre $G$ pour désigner, plus bas, le centre d'inertie de la tige — deux grandeurs sans rapport sous la même notation ; reconduit tel quel, aucune des questions posées ne mobilise le $G$ de Cavendish.)* On se propose de déterminer la valeur de la constante de torsion d'un fil en acier ainsi que le moment d'inertie d'une tige en exploitant les diagrammes d'énergie.
+      *Historiquement, Cavendish a utilisé le pendule de torsion pour déterminer la valeur de $G$, la constante d'attraction universelle. Ce type de pendule est utilisé parfois, pour déterminer la constante de torsion des matériaux solides et déformables.*
+
+      *On se propose de déterminer la valeur de la constante de torsion d'un fil en acier ainsi que le moment d'inertie d'une tige en exploitant les diagrammes d'énergie.*
 
       Un pendule de torsion est constitué d'un fil en acier vertical, de constante de torsion $C$, et d'une tige $AB$ homogène de moment d'inertie $J_\Delta$ par rapport à un axe vertical $(\Delta)$ confondu avec le fil et passant par le centre d'inertie $G$ de la tige.
 
-      On écarte la tige horizontalement, dans le sens positif, d'un angle $\theta_m = 0{,}8\ \text{rad}$ par rapport à sa position d'équilibre et on la lâche sans vitesse initiale à un instant $t=0$. On repère la position de la tige à chaque instant par l'abscisse angulaire $\theta$ par rapport à la position d'équilibre. On étudie le mouvement du pendule dans un référentiel terrestre considéré galiléen. On considère la position d'équilibre du pendule comme référence de l'énergie potentielle de torsion et le plan horizontal passant par $G$ comme référence de l'énergie potentielle de pesanteur. On néglige tout frottement.
+      On écarte la tige horizontalement, dans le sens positif, d'un angle $\theta_m = 0{,}8\ \text{rad}$ par rapport à sa position d'équilibre et on la lâche sans vitesse initiale à un instant $t=0$. On repère la position de la tige à chaque instant par l'abscisse angulaire $\theta$ par rapport à la position d'équilibre. (voir figure ci-contre)
 
-      **Figure G (schéma).** Un support hachuré figure le plafond, étiqueté $(\Delta)$. Un fil vertical en descend, étiqueté « Fil en acier ». Une tige rectiligne traverse le bas du fil, inclinée ; le point d'intersection fil/tige est noté $G$. Une ligne horizontale tiretée passe par $G$ (position d'équilibre) ; un arc entre cette ligne et la tige porte l'angle $\theta$, avec le sens positif indiqué par une flèche courbe.
+      [[figure:2017-n-x4b-figure-pendule]]
 
-      **Figure H ($E_C$ en fonction de $\theta$, mesurée sur les objets vectoriels du PDF natif).** Axe des abscisses $\theta\,(\text{rad})$, gradué $-0{,}8$ · $-0{,}6$ · $-0{,}4$ · $-0{,}2$ · $0$ · $0{,}2$ · $0{,}4$ · $0{,}6$ · $0{,}8$ ; axe des ordonnées $E_C\,(\text{mJ})$, gradué $2$ · $4$ · $6$ · $8$ · $10$ · $12$ · $14$. La courbe est une **parabole concave**, symétrique autour de $\theta=0$, dont le **sommet touche une ligne de grille NON étiquetée, une maille au-dessus du $14$ imprimé** — c'est la lecture non triviale de cette figure, et c'est à toi de la faire — et dont les deux zéros tombent à $\theta = \pm0{,}80\ \text{rad}$, cohérents avec $\theta_m$.
+      On étudie le mouvement du pendule dans un référentiel terrestre considéré galiléen. On considère la position d'équilibre du pendule comme référence de l'énergie potentielle de torsion et le plan horizontal passant par $G$ comme référence de l'énergie potentielle de pesanteur. On néglige tout frottement.
+
+      La courbe de la figure ci-contre, représente les variations de l'énergie cinétique $E_C$ du pendule en fonction de l'angle $\theta$.
+
+      [[figure:2017-n-x4b-figure-energie]]
+    note_maison: |-
+      La lettre $G$ désigne deux choses dans ce sujet : la constante d'attraction universelle dans l'introduction, puis le centre d'inertie de la tige. Les questions n'utilisent que le second.
     questions:
       - id: q1
         stem: |-
-          **(0,5 pt)** Écrire l'expression de l'énergie mécanique du pendule en fonction de C, $J_\Delta$, θ et la vitesse angulaire $\dot\theta$.
+          **(0,5 pt)** Écrire l'expression de l'énergie mécanique du pendule en fonction de $C$, $J_\Delta$, $\theta$ et la vitesse angulaire $\dot\theta$.
         reasoning: |-
           Comme au chapitre 7, le pendule de torsion emmagasine son énergie dans deux réservoirs distincts, qui ne se mélangent jamais : l'énergie cinétique de rotation, portée par l'inertie $J_\Delta$ et la vitesse angulaire $\dot\theta$ (l'analogue rotationnel exact de $\frac{1}{2}mv^2$) ; et l'énergie potentielle de torsion, portée par la raideur $C$ du fil et l'angle $\theta$ — jamais par $J_\Delta$, qui n'est pas un rappel mais une inertie.
 
@@ -145,9 +153,9 @@ entries:
         stem: |-
           **(0,75 pt)** Déterminer la valeur de la constante de torsion $C$ du fil en acier.
         reasoning: |-
-          La figure H ne trace que $E_C(\theta)$, pas $E_m$ directement : il faut d'abord en extraire $E_m$, puis $C$, en deux temps — exactement la méthode de lecture des diagrammes d'énergie établie au chapitre 6, transposée de la variable $x$ à la variable $\theta$.
+          La seconde figure ne trace que $E_C(\theta)$, pas $E_m$ directement : il faut d'abord en extraire $E_m$, puis $C$, en deux temps — exactement la méthode de lecture des diagrammes d'énergie établie au chapitre 6, transposée de la variable $x$ à la variable $\theta$.
 
-          **Premier temps : lire $E_m$ au sommet.** Sans frottement, $E_m$ est constante (chapitre 7) — elle vaut ce que $E_C$ vaut là où $E_{p,torsion}$ s'annule, c'est-à-dire à $\theta=0$ (référence de l'énergie potentielle de torsion, énoncé). C'est précisément le SOMMET de la parabole $E_C(\theta)$, qui touche la ligne de grille non étiquetée à $16\ \text{mJ}$.
+          **Premier temps : lire $E_m$ au sommet.** Sans frottement, $E_m$ est constante (chapitre 7) — elle vaut ce que $E_C$ vaut là où $E_{p,torsion}$ s'annule, c'est-à-dire à $\theta=0$ (référence de l'énergie potentielle de torsion, énoncé). C'est précisément le SOMMET de la parabole $E_C(\theta)$, qui touche la ligne de grille non chiffrée à $16\ \text{mJ}$.
 
           $$E_m = E_C(\theta=0) = 16\ \text{mJ} = 1{,}6\times10^{-2}\ \text{J}$$
 
@@ -155,10 +163,10 @@ entries:
 
           $$E_m = \frac{1}{2}C\,\theta_m^2 \implies C = \frac{2\,E_m}{\theta_m^2}$$
 
-          Le piège nommé de cette question. Lire $E_m$ directement sur l'axe des ordonnées comme si le point $14$ (le dernier trait CHIFFRÉ) était le sommet : le sommet touche en réalité la ligne de grille suivante, non étiquetée, à $16\ \text{mJ}$ — c'est le seul comptage de maille non trivial de la figure, et la source du sujet le signale explicitement comme le point fragile de cette lecture.
+          Le piège nommé de cette question. Lire $E_m$ directement sur l'axe des ordonnées comme si le point $14$ (le dernier trait CHIFFRÉ) était le sommet : le sommet touche en réalité la ligne de grille suivante, non chiffrée, à $16\ \text{mJ}$ — il faut compter une maille de plus.
         steps:
           - math: 'E_m = E_C(\theta=0) = 16\ \text{mJ} = 1{,}6\times10^{-2}\ \text{J}'
-            note: "Sommet de la parabole, une maille au-dessus du 14 imprime (chapitre 6, lecture d'un diagramme d'énergie transposée a theta)."
+            note: "Sommet de la parabole, une maille au-dessus du 14 (chapitre 6, lecture d'un diagramme d'énergie, transposée à theta)."
           - math: 'E_m = \frac{1}{2}C\,\theta_m^2 \implies C = \frac{2\,E_m}{\theta_m^2}'
             note: "Aux zéros de E_C (theta = +/- theta_m), toute l'énergie est potentielle de torsion (chapitre 7)."
           - math: 'C = \frac{2\times1{,}6\times10^{-2}}{0{,}8^2} = \frac{3{,}2\times10^{-2}}{0{,}64}'
@@ -175,12 +183,12 @@ entries:
 
           avec $E_m = 1{,}6\times10^{-2}\ \text{J}$, la même valeur qu'à la question 2 — l'énergie mécanique ne se recalcule pas, elle est la même à tout instant (chapitre 7).
 
-          Le contrôle qui rassure. On peut aussi retrouver $J_\Delta$ par la période propre du pendule, $T_0 = 2\pi\sqrt{J_\Delta/C}$ (notion « Systèmes oscillants », chapitre 5) : les deux méthodes — énergétique ici, dynamique là-bas — décrivent le même pendule et doivent s'accorder, même si celle-ci se passe entièrement de $T_0$.
+          Le contrôle qui rassure. On peut aussi retrouver $J_\Delta$ par la période propre du pendule, $T_0 = 2\pi\sqrt{J_\Delta/C}$ (leçon « Systèmes oscillants », chapitre 5) : les deux méthodes — énergétique ici, dynamique là-bas — décrivent le même pendule et doivent s'accorder, même si celle-ci se passe entièrement de $T_0$.
 
           Le piège nommé de cette question. Réutiliser $\theta_m$ au lieu de $\dot\theta_{max}$ dans la formule de $E_c$, ou l'inverse à la question 2 : les deux questions sont symétriques (l'une exploite le sommet en $E_C$, l'autre les zéros), mais chacune n'utilise qu'UNE seule des deux grandeurs extrêmes — jamais les deux à la fois dans la même expression.
         steps:
           - math: 'E_m = \frac{1}{2}J_\Delta\,\dot\theta_{max}^2 \implies J_\Delta = \frac{2\,E_m}{\dot\theta_{max}^2}'
-            note: "A theta=0, E_p,torsion=0 : toute l'énergie mécanique est cinétique (chapitre 7), même E_m qu'a la question 2."
+            note: "À theta=0, E_p,torsion=0 : toute l'énergie mécanique est cinétique (chapitre 7), même E_m qu'à la question 2."
           - math: 'J_\Delta = \frac{2\times1{,}6\times10^{-2}}{2{,}31^2} = \frac{3{,}2\times10^{-2}}{5{,}336}'
             note: "theta_dot_max = 2,31 rad/s (énoncé)."
           - math: '\boxed{J_\Delta \approx 6{,}0\times10^{-3}\ \text{kg.m}^2}'
@@ -234,7 +242,7 @@ entries:
   # entrée bk-2015-r-x4 — même exercise_label « Exercice 4 », barème réparti
   # 3,00 + 2,50 = 05,5 pt.
   - id: bk-2015-r-x4b
-    title: "Pendule de torsion par diagrammes d'énergie : affecter les courbes, constante de torsion, vitesse angulaire et travail du couple de torsion"
+    title: "Pendule de torsion"
     source:
       year: 2015
       session: rattrapage
@@ -282,28 +290,31 @@ entries:
         `systemes-oscillants` et `rotation-axe-fixe` honorés dans le
         reasoning, pas dupliqués.
     intro: |-
-      **Étude d'un système mécanique oscillant (examen national, session de rattrapage 2015 — Exercice 4, Deuxième partie, 2,50 points sur les 05,5 de l'exercice complet).** *(Le sujet officiel étiquette cette partie « Première partie (02,5 points) » — c'est la SECONDE, le sommaire de la page 1 et le barème le confirment ; défaut F2, déclaré — voir la note de sourcing.)*
+      *Les deux partie sont indépendantes.*
 
-      *Les deux parties de cet exercice sont indépendantes. La Première partie — le mouvement d'un skieur — vit à part, sous la notion « Lois de Newton » (entrée du sujet 2015). Rien de ce qui suit n'en dépend.*
+      **Première partie : Étude d'un système mécanique oscillant**
 
-      Le pendule de torsion permet de déterminer quelques grandeurs physiques caractéristiques de la matière, comme la constante de torsion des matériaux solides déformables, et les moments d'inertie des oscillateurs mécaniques. On étudira de façon simplifiée, la méthode de détermination de la constante de torsion d'un fil métallique, et quelques grandeurs dynamiques et cinématiques, en exploitant les diagrammes d'énergie du pendule de torsion. *(« On étudira » et la virgule qui suit tels qu'imprimés — défauts du sujet officiel, sans incidence)*
+      Le pendule de torsion permet de déterminer quelques grandeurs physiques caractéristiques de la matière, comme la constante de torsion des matériaux solides déformables, et les moments d'inertie des oscillateurs mécaniques. On étudira de façon simplifiée, la méthode de détermination de la constante de torsion d'un fil métallique, et quelques grandeurs dynamiques et cinématiques, en exploitant les diagrammes d'énergie du pendule de torsion.
 
       Le pendule de torsion se compose d'un fil de torsion vertical de constante de torsion $C$, et d'une barre $AB$ homogène, de moment d'inertie $J_\Delta = 2{,}4.10^{-3}\ \text{kg.m}^2$ par rapport à un axe vertical $(\Delta)$ colinéaire au fil et passant par le centre d'inertie $G$ de la barre.
 
       On tourne la barre, horizontalement, dans le sens positif, autour de $(\Delta)$, d'un angle $\theta_m = 0{,}4\ \text{rad}$ par rapport à la position d'équilibre, et on la lâche sans vitesse initiale à un instant $t = 0$, considéré comme origine des temps.
 
-      On repère la position de la barre à chaque instant par son abscisse angulaire $\theta$ par rapport à sa position d'équilibre (Figure 1). On étudie le mouvement du pendule dans un repère lié à la terre et supposé galiléen. *(« lié à la terre », minuscule, tel qu'imprimé)*
+      On repère la position de la barre à chaque instant par son abscisse angulaire $\theta$ par rapport à sa position d'équilibre (Figure 1)
+
+      [[figure:2015-r-x4b-figure-1]]
+
+      On étudie le mouvement du pendule dans un repère lié à la terre et supposé galiléen.
 
       La position d'équilibre est choisie comme état de référence de l'énergie potentielle de torsion, et le plan horizontal passant par $G$ comme état de référence de l'énergie potentielle de pesanteur. On néglige tous les frottements.
 
-      Les courbes (a) et (b) de la figure 2 représentent les variations, **en fonction de l'abscisse angulaire $\theta$**, des énergies : potentielle $E_p$ et cinétique $E_C$, de l'oscillateur. *(Le sujet officiel imprime « en fonction du temps » — contredit par l'axe $\theta$(rad) de sa propre figure 2, dont les courbes sont des paraboles en $\theta$ ; renvoi reformulé pour être vrai, défaut F3 déclaré — voir la note de sourcing.)*
+      Les courbes (a) et (b) de la figure 2, représentent les variations, en fonction du temps, des énergies : potentielle $E_p$ et cinétique $E_C$, de l'oscillateur.
 
-      **Figure 1 (le pendule).** En haut, un plafond hachuré ; un fil vertical fin en descend jusqu'à $G$ — étiquette « $(\Delta)$ » à gauche du fil, légende « Fil de torsion » à droite. La barre $AB$, trait épais passant par $G$, est inclinée ($A$ en bas à gauche, $B$ en haut à droite). Un trait horizontal en pointillés passant par $G$ marque la position d'équilibre ; l'angle $\theta$ est marqué par un petit arc entre les pointillés et la barre, côté $B$. En haut à droite, un signe « + » avec une flèche courbe indique le sens positif.
-
-      **Figure 2 (les diagrammes d'énergie).** Quadrillage ; axe VERTICAL au CENTRE du cadre, étiqueté « $E_P$ ; $E_C$ (mJ) », avec un tick étiqueté « 1 » à mi-hauteur (**1 carreau majeur = 0,2 mJ**) ; axe horizontal « $\theta$(rad) », gradué $-0{,}4$ / $0$ / $0{,}4$ (**1 carreau majeur = 0,1 rad**). Deux paraboles épaisses en croix : la courbe **(a)**, ouverte vers le BAS, culmine à $\theta = 0$ **huit carreaux au-dessus de l'axe horizontal** et s'annule à $\theta = \pm0{,}4\ \text{rad}$ ; la courbe **(b)**, ouverte vers le HAUT, s'annule à $\theta = 0$ et atteint $\approx 1{,}6\ \text{mJ}$ à $\theta = \pm0{,}4\ \text{rad}$. Les deux se croisent vers $\theta \approx \pm0{,}28\ \text{rad}$, à $E \approx 0{,}8\ \text{mJ}$ — la moitié du sommet.
+      [[figure:2015-r-x4b-figure-2]]
+    note_maison: |-
+      Le sujet imprime « en fonction du temps », mais l'axe horizontal de la figure 2 est l'abscisse angulaire $\theta$ : les deux courbes se lisent en fonction de $\theta$. Il intitule aussi « Première partie » cette seconde partie de l'exercice.
     questions:
       - id: q1
-        part: "Deuxième partie — le pendule de torsion par ses énergies"
         stem: |-
           **1-** (0,5 pt) Affecter, à chaque courbe, l'énergie correspondante. Justifier.
         reasoning: |-
@@ -331,14 +342,14 @@ entries:
 
           $$\boxed{C = 0{,}02\ \text{N.m.rad}^{-1}}$$
 
-          *(L'objet étudié — un pendule de torsion, sa période propre $T_0 = 2\pi\sqrt{J_\Delta/C}$ — appartient à la notion « Systèmes oscillants » ; ici tout se joue en énergie, sans jamais mobiliser $T_0$.)*
+          *(L'objet étudié — un pendule de torsion, sa période propre $T_0 = 2\pi\sqrt{J_\Delta/C}$ — appartient à la leçon « Systèmes oscillants » ; ici tout se joue en énergie, sans jamais mobiliser $T_0$.)*
 
           Le piège nommé de cette question. Lire le sommet à $1{,}2\ \text{mJ}$ (six carreaux) au lieu de $1{,}6$ (huit) : le comptage des carreaux est LA lecture porteuse de tout l'exercice — le sommet de (a) est posé sur la ligne majeure, huit carreaux de $0{,}2\ \text{mJ}$ au-dessus de l'axe, et deux recoupements le verrouillent : la courbe (b) atteint la même hauteur à $\pm\theta_m$, et le croisement des deux courbes est à mi-hauteur ($0{,}8\ \text{mJ}$). Une lecture à $1{,}2$ serait incompatible avec ce croisement.
         steps:
           - math: 'E_m = E_C(\theta=0) = 1{,}6\ \text{mJ}'
-            note: "Sommet de (a), huit carreaux de 0,2 mJ -- verrouille par le croisement des courbes a E_m/2 = 0,8 mJ."
+            note: "Sommet de (a), huit carreaux de 0,2 mJ — confirmé par le croisement des courbes à E_m/2 = 0,8 mJ."
           - math: 'E_m = \frac{1}{2}C\,\theta_m^2 \implies C = \frac{2\,E_m}{\theta_m^2}'
-            note: "Aux elongations extrêmes, toute l'énergie est potentielle de torsion (chapitre 7)."
+            note: "Aux élongations extrêmes, toute l'énergie est potentielle de torsion (chapitre 7)."
           - math: 'C = \frac{2\times1{,}6\times10^{-3}}{0{,}16}'
             note: "theta_m = 0,4 rad (énoncé)."
           - math: '\boxed{C = 0{,}02\ \text{N.m.rad}^{-1}}'
@@ -353,7 +364,7 @@ entries:
 
           $$E_C(\theta_1) = E_m - \frac{1}{2}C\,\theta_1^2 = 1{,}6\times10^{-3} - \frac{1}{2}\times0{,}02\times(0{,}2)^2 = 1{,}6\times10^{-3} - 4\times10^{-4} = 1{,}2\times10^{-3}\ \text{J}$$
 
-          **En extraire $|\dot\theta|$.** L'énergie cinétique d'un solide en ROTATION s'écrit $E_C = \frac{1}{2}J_\Delta\,\dot\theta^2$ — l'analogue rotationnel du $\frac{1}{2}mv^2$ du chapitre 2, construit dans la notion « Rotation autour d'un axe fixe » ($J_\Delta$ y joue le rôle de la masse, $\dot\theta$ celui de la vitesse) :
+          **En extraire $|\dot\theta|$.** L'énergie cinétique d'un solide en ROTATION s'écrit $E_C = \frac{1}{2}J_\Delta\,\dot\theta^2$ — l'analogue rotationnel du $\frac{1}{2}mv^2$ du chapitre 2, construit dans la leçon « Rotation autour d'un axe fixe » ($J_\Delta$ y joue le rôle de la masse, $\dot\theta$ celui de la vitesse) :
 
           $$|\dot\theta| = \sqrt{\frac{2\,E_C(\theta_1)}{J_\Delta}} = \sqrt{\frac{2\times1{,}2\times10^{-3}}{2{,}4\times10^{-3}}} = \sqrt{1{,}0}$$
 
@@ -364,9 +375,9 @@ entries:
           Le piège nommé de cette question. Mélanger les deux réservoirs : à $\theta_1 = 0{,}2\ \text{rad}$, le pendule N'EST NI à l'équilibre ni à l'élongation maximale — il faut soustraire l'énergie potentielle du moment ($4\times10^{-4}\ \text{J}$) avant d'inverser $\frac{1}{2}J_\Delta\dot\theta^2$. Utiliser $E_m$ entière donnerait $|\dot\theta| \approx 1{,}15\ \text{rad.s}^{-1}$, faux.
         steps:
           - math: 'E_C(\theta_1) = E_m - \frac{1}{2}C\,\theta_1^2 = 1{,}6\times10^{-3} - 4\times10^{-4} = 1{,}2\times10^{-3}\ \text{J}'
-            note: "Conservation de E_m (chapitre 7) ; lisible aussi directement sur la courbe (a) a theta = 0,2 rad."
+            note: "Conservation de E_m (chapitre 7) ; lisible aussi directement sur la courbe (a) à theta = 0,2 rad."
           - math: 'E_C = \frac{1}{2}J_\Delta\,\dot\theta^2 \implies |\dot\theta| = \sqrt{\frac{2\,E_C}{J_\Delta}}'
-            note: "Énergie cinétique de rotation (notion Rotation autour d'un axe fixe) : J_Delta joue le rôle de la masse."
+            note: "Énergie cinétique de rotation (leçon Rotation autour d'un axe fixe) : J_Delta joue le rôle de la masse."
           - math: '|\dot\theta| = \sqrt{\frac{2\times1{,}2\times10^{-3}}{2{,}4\times10^{-3}}} = \sqrt{1{,}0}'
             note: "J_Delta = 2,4e-3 kg.m2 (énoncé)."
           - math: '\boxed{|\dot\theta| = 1{,}0\ \text{rad.s}^{-1}}'
@@ -388,6 +399,6 @@ entries:
           - math: 'W_C(0 \to \theta_1) = -\Delta E_{p,torsion} = -\left(\frac{1}{2}C\,\theta_1^2 - 0\right)'
             note: "Travail d'une force conservative = moins la variation de son énergie potentielle (même geste que le poids, chapitre 4)."
           - math: 'W_C = -\frac{1}{2}\times0{,}02\times(0{,}2)^2'
-            note: "C = 0,02 N.m/rad (question 2), theta_1 = 0,2 rad, départ a theta = 0 (E_p nulle)."
+            note: "C = 0,02 N.m/rad (question 2), theta_1 = 0,2 rad, départ à theta = 0 (E_p nulle)."
           - math: '\boxed{W_C = -4\times10^{-4}\ \text{J}}'
-            note: "Travail résistant (la barre s'ecarte de l'équilibre) = l'énergie perdue par le réservoir cinétique entre les questions 2 et 3."
+            note: "Travail résistant (la barre s'écarte de l'équilibre) = l'énergie perdue par le réservoir cinétique entre les questions 2 et 3."

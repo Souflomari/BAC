@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 344" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 3 : schéma de deux cercles de même centre O. Le cercle intérieur, en trait plein, représente la Terre ; son rayon est noté R_T. Le cercle extérieur, en pointillés, passe par le point S. Une double flèche en pointillés, notée h₁, va de la surface de la Terre au point S, dans le prolongement du rayon.">
+  <!--
+    Sujet 2022 N, exercice 4, partie 2, figure 3 — redessinée aux proportions du scan (p. 8), sans échelle.
+  -->
+  <circle cx="240" cy="160" r="146" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-dasharray="11 7"/>
+  <circle cx="240" cy="160" r="50" fill="none" stroke="var(--figure-ink)" stroke-width="2.2"/>
+  <path d="M244.7 156.3L274.7 132.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M279.4 129.2L275.7 135.9L272 131.2Z" fill="var(--figure-ink)"/>
+  <path d="M240 160L243.7 153.3L247.4 158.1Z" fill="var(--figure-ink)"/>
+  <path d="M284.1 125.5L347.3 76.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M352 72.5L348.4 79.2L344.7 74.5Z" fill="var(--figure-ink)"/>
+  <path d="M279.4 129.2L283.1 122.5L286.8 127.3Z" fill="var(--figure-ink)"/>
+  <circle cx="355" cy="70.1" r="4.5" fill="var(--figure-accent)"/>
+  <circle cx="240" cy="160" r="2.2" fill="var(--figure-ink)"/>
+  <text x="366" y="74.1" fill="var(--figure-ink)" font-size="13">S</text>
+  <text x="231" y="167" fill="var(--figure-ink)" font-size="13" text-anchor="end">O</text>
+  <text x="244" y="184" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Terre</text>
+  <text x="244" y="139" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="3" font-size="9.5">T</tspan></text>
+  <text x="305.2" y="90.7" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <text x="256" y="336" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 3</text>
+</svg>

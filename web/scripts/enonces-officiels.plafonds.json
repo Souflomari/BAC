@@ -1,22 +1,18 @@
 {
   "maths/arithmetique": 10,
   "maths/geometrie-espace": 5,
-  "pc/aspects-energetiques": 2,
-  "pc/chute-mouvements-plans": 19,
+  "pc/chute-mouvements-plans": 2,
   "pc/controle-catalyse": 1,
   "pc/decroissance-radioactive": 13,
   "pc/electrolyse": 8,
   "pc/esterification-hydrolyse": 6,
-  "pc/lois-de-newton": 7,
   "pc/noyaux-masse-energie": 2,
   "pc/ondes-mecaniques-periodiques": 4,
   "pc/ondes-mecaniques-progressives": 7,
   "pc/piles": 5,
   "pc/propagation-onde-lumineuse": 5,
   "pc/reactions-acido-basiques": 11,
-  "pc/rotation-axe-fixe": 3,
   "pc/suivi-temporel-vitesse": 5,
-  "pc/systemes-oscillants": 8,
   "pc/transformations-deux-sens": 1,
   "pc/transformations-lentes-rapides": 1
 }

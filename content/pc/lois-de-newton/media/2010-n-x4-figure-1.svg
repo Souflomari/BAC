@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 416" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma du toboggan et du bassin. La piste descend en ligne droite de A à B, puis en arc de B à C, où elle est horizontale. Le solide (S), de centre G, est posé sur la partie AB ; l’angle alpha est marqué en B entre la piste et l’horizontale. En A, un repère a son vecteur unitaire i₁ le long de la piste et son vecteur unitaire j₁ perpendiculaire à la piste. En C, le vecteur vitesse V_C est horizontal, vers la droite. À la verticale de C, à la surface de l’eau du bassin, le point O est l’origine d’un second repère : axe X horizontal vers la droite, axe Y vertical vers le haut, vecteurs unitaires i et j. Le point D est sur la surface de l’eau, à droite de O.">
+  <!--
+    Sujet 2010 N, exercice de mécanique, figure 1 — redessinée aux coordonnées du scan (p. 6). Schéma sans échelle ;
+    aucune hauteur n'est cotée sur l'original, aucune ne l'est ici.
+  -->
+  <rect x="202.2" y="277.1" width="311.5" height="83.7" fill="var(--figure-grid)"/>
+  <path d="M189.7 254.7H202.2V360.8H513.7V254.7H525.6V374.8H189.7Z" fill="var(--figure-ink-soft)"/>
+  <path d="M202.2 277.1L513.7 277.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <path d="M267.7 324.4L267.7 15.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M267.7 7.2L271.3 16.2L264.1 16.2Z" fill="var(--figure-ink)"/>
+  <path d="M267.7 76.4L196 174.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <circle cx="267.7" cy="76.4" r="2.4" fill="var(--figure-ink)"/>
+  <path d="M31.6 64.4L196 174.6C210 183 236 184 267.7 183" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M196 174.6L224.2 193.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M230.8 198L221.4 196L225.4 190Z" fill="var(--figure-ink)"/>
+  <path d="M31.6 64.4L64 16.2" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M68.4 9.6L66.4 19.1L60.4 15.1Z" fill="var(--figure-ink)"/>
+  <path d="M31.6 64.4L45.8 73.9" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M52.4 78.3L42.9 76.3L46.9 70.3Z" fill="var(--figure-ink)"/>
+  <path d="M31.6 64.4L41.1 50.3" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M45.6 43.6L43.5 53.1L37.6 49.1Z" fill="var(--figure-ink)"/>
+  <g transform="translate(115.2 112.1) rotate(33.9)"><rect x="-10" y="-6.5" width="20" height="13" fill="var(--figure-accent)" stroke="var(--figure-ink)" stroke-width="1.1"/></g>
+  <circle cx="115.2" cy="112.1" r="2.2" fill="var(--figure-surface)"/>
+  <path d="M118.5 174.6L196 174.6" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M162 174.6A34 34 0 0 1 167.7 155.7" fill="none" stroke="var(--figure-ink)" stroke-width="1.2"/>
+  <path d="M267.7 183L302.9 183" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M310.9 183L301.9 186.6L301.9 179.4Z" fill="var(--figure-ink)"/>
+  <path d="M267.7 277.1L451.6 277.1" fill="none" stroke="var(--figure-ink)" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <path d="M459.6 277.1L450.6 280.7L450.6 273.5Z" fill="var(--figure-ink)"/>
+  <path d="M267.7 277.1L286.7 277.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M294.7 277.1L285.7 280.7L285.7 273.5Z" fill="var(--figure-ink)"/>
+  <path d="M267.7 277.1L267.7 256.1" fill="none" stroke="var(--figure-ink)" stroke-width="2.4"/>
+  <path d="M267.7 248.1L271.3 257.1L264.1 257.1Z" fill="var(--figure-ink)"/>
+  <circle cx="346.2" cy="277.1" r="3" fill="var(--figure-ink)"/>
+  <circle cx="267.7" cy="183" r="2.6" fill="var(--figure-ink)"/>
+  <circle cx="196" cy="174.6" r="2.6" fill="var(--figure-ink)"/>
+  <text x="25.6" y="72.4" fill="var(--figure-ink)" font-size="13" text-anchor="end">A</text>
+  <text x="44.9" y="105" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <path d="M43.5 93.1H53M50 90.9L53 93.1L50 95.3" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="61" y="54" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">j</tspan><tspan dy="3" font-size="9.5">1</tspan></text>
+  <path d="M60.1 42.1H69.6M66.6 39.9L69.6 42.1L66.6 44.4" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="128.2" y="96.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(S)</text>
+  <text x="105.2" y="137.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">G</text>
+  <text x="154.9" y="170.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">α</tspan></text>
+  <text x="193" y="192.6" fill="var(--figure-ink)" font-size="13" text-anchor="middle">B</text>
+  <text x="259.7" y="177" fill="var(--figure-ink)" font-size="13" text-anchor="end">C</text>
+  <text x="315.8" y="179.8" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">V</tspan><tspan dy="3" font-size="9.5">C</tspan></text>
+  <path d="M316.8 166.5H326.7M323.7 164.3L326.7 166.5L323.7 168.7" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="277.6" y="27" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">Y</tspan></text>
+  <text x="261.7" y="274.1" fill="var(--figure-ink)" font-size="13" text-anchor="end">O</text>
+  <text x="252.4" y="258.9" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">j</tspan></text>
+  <path d="M251.5 247H261M258 244.8L261 247L258 249.2" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="287.2" y="299.4" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">i</tspan></text>
+  <path d="M285.8 287.6H295.3M292.3 285.4L295.3 287.6L292.3 289.8" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="354.2" y="268.1" fill="var(--figure-ink)" font-size="13" text-anchor="middle">D</text>
+  <text x="476.2" y="271.4" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
+  <text x="271.4" y="404.5" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

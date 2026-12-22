@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 372" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 1 : schéma d’une éprouvette verticale remplie d’un liquide. À gauche de l’éprouvette, un axe vertical fléché vers le bas, noté z, porte le point O, en haut, et le vecteur unitaire k orienté vers le bas. Une ligne horizontale en pointillés part de O et traverse l’éprouvette. Dans le liquide, au-dessous de cette ligne, est dessinée la bille de centre G.">
+  <!--
+    Sujet 2022 N, exercice 4, partie 1, figure 1 — redessinée d'après le scan (p. 7). Légende imprimée « Figure1 ».
+  -->
+  <rect x="232" y="40" width="66" height="286" fill="var(--figure-grid)"/>
+  <path d="M232 26V326M298 26V326" fill="none" stroke="var(--figure-ink)" stroke-width="1.8"/>
+  <path d="M218 326L312 326" fill="none" stroke="var(--figure-ink)" stroke-width="3.5"/>
+  <path d="M176 10L176 338" fill="none" stroke="var(--figure-ink)" stroke-width="1.5"/>
+  <path d="M176 346L172.4 337L179.6 337Z" fill="var(--figure-ink)"/>
+  <path d="M176 56L176 102" fill="none" stroke="var(--figure-ink)" stroke-width="2.2"/>
+  <path d="M176 110L172.4 101L179.6 101Z" fill="var(--figure-ink)"/>
+  <path d="M168 52L318 52" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="158" y="57" fill="var(--figure-ink)" font-size="13" text-anchor="end">O</text>
+  <text x="149.4" y="108" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">k</tspan></text>
+  <path d="M149.8 94.7H159.2M156.2 92.5L159.2 94.7L156.2 96.9" fill="none" stroke="var(--figure-ink)" stroke-width="0.95"/>
+  <text x="158" y="338" fill="var(--figure-ink)" font-size="13" text-anchor="end"><tspan font-style="italic">z</tspan></text>
+  <circle cx="262" cy="104" r="6.5" fill="var(--figure-accent)"/>
+  <circle cx="262" cy="104" r="1.6" fill="var(--figure-surface)"/>
+  <text x="274" y="109" fill="var(--figure-ink)" font-size="13">G</text>
+  <text x="265" y="364" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 1</text>
+</svg>

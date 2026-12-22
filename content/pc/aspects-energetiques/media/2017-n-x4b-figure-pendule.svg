@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 276" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure : schéma du pendule de torsion. Un fil vertical est fixé en haut à un support et lié en bas au centre G de la tige AB. La tige, inclinée sur le dessin, fait avec la droite en pointillés qui passe par G l’angle thêta. L’axe delta est celui du fil. À droite, une flèche courbe marquée + donne le sens positif de rotation.">
+  <!--
+    Sujet 2017 N, exercice IV, partie II, première figure (sans numéro) — redessinée d'après le scan (p. 7). La tige
+    tourne dans le plan horizontal ; dessin en perspective, sans échelle, comme sur l'original.
+  -->
+  <path d="M104 40L196 40" fill="none" stroke="var(--figure-ink)" stroke-width="2"/>
+  <path d="M106 40l9 -9M114 40l9 -9M122 40l9 -9M130 40l9 -9M138 40l9 -9M146 40l9 -9M154 40l9 -9M162 40l9 -9M170 40l9 -9M178 40l9 -9M186 40l9 -9" fill="none" stroke="var(--figure-ink)" stroke-width="1.1"/>
+  <path d="M150 40L150 206" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M56 206L258 206" fill="none" stroke="var(--figure-ink)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M57.3 253.2L242.7 158.8" fill="none" stroke="var(--figure-ink)" stroke-width="5"/>
+  <text x="154" y="226" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">G</tspan></text>
+  <text x="50" y="268" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">A</tspan></text>
+  <text x="251" y="162" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">B</tspan></text>
+  <path d="M214 206A64 64 0 0 0 207 176.9" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="222" y="198" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">θ</tspan></text>
+  <text x="150" y="22" fill="var(--figure-ink)" font-size="13" text-anchor="middle">(Δ)</text>
+  <text x="158" y="100" fill="var(--figure-ink)" font-size="13">Fil en</text>
+  <text x="158" y="117" fill="var(--figure-ink)" font-size="13">acier</text>
+  <path d="M307.9 173.2A46 46 0 0 0 289 132.8" fill="none" stroke="var(--figure-ink)" stroke-width="1.6"/>
+  <path d="M289 132.8L297.5 134.7L293.5 140.2Z" fill="var(--figure-ink)"/>
+  <text x="324" y="146" fill="var(--figure-ink)" font-size="18" text-anchor="middle">+</text>
+</svg>

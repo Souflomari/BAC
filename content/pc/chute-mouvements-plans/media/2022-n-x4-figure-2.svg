@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" font-family="'IBM Plex Sans', system-ui, sans-serif" role="img" aria-label="Figure 2 : courbe de la vitesse v, en mètre par seconde, en fonction du temps t, en secondes, sur un quadrillage fin. L’axe vertical porte les graduations 0 ; 0,2 ; 0,4 ; 0,6 et 0,8 ; l’axe horizontal, les graduations 0,1 ; 0,2 et 0,3. La courbe part de l’origine, monte de moins en moins vite, puis devient presque horizontale. Une droite en pointillés, notée (T), est tangente à la courbe à l’origine. Un trait vertical en pointillés sépare le graphique en deux parties, notées zone1 et zone2.">
+  <!--
+    Sujet 2022 N, exercice 4, partie 1, figure 2 — calculée : v = 0,88 (1 − e^(−t/0,1)), relevé au pixel de
+    docs/sujets/pc/chute-mouvements-plans.md (palier 0,880 m/s ; (T) coupe le palier à 0,100 s ; séparation à 0,50 s).
+    Quadrillage du scan : cinq petits carreaux par division (0,1 s et 0,2 m/s) ; graduations imprimées seulement.
+  -->
+  <rect x="56" y="42" width="450" height="240" fill="var(--figure-surface)"/>
+  <path d="M65 42V282M74 42V282M83 42V282M92 42V282M110 42V282M119 42V282M128 42V282M137 42V282M155 42V282M164 42V282M173 42V282M182 42V282M200 42V282M209 42V282M218 42V282M227 42V282M245 42V282M254 42V282M263 42V282M272 42V282M290 42V282M299 42V282M308 42V282M317 42V282M335 42V282M344 42V282M353 42V282M362 42V282M380 42V282M389 42V282M398 42V282M407 42V282M425 42V282M434 42V282M443 42V282M452 42V282M470 42V282M479 42V282M488 42V282M497 42V282M56 272.4H506M56 262.8H506M56 253.2H506M56 243.6H506M56 224.4H506M56 214.8H506M56 205.2H506M56 195.6H506M56 176.4H506M56 166.8H506M56 157.2H506M56 147.6H506M56 128.4H506M56 118.8H506M56 109.2H506M56 99.6H506M56 80.4H506M56 70.8H506M56 61.2H506M56 51.6H506" fill="none" stroke="var(--figure-ink-soft)" stroke-width="0.7" opacity="0.28"/>
+  <path d="M56 42V282M101 42V282M146 42V282M191 42V282M236 42V282M281 42V282M326 42V282M371 42V282M416 42V282M461 42V282M506 42V282M56 282H506M56 234H506M56 186H506M56 138H506M56 90H506M56 42H506" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M56 42H506V282H56Z" fill="none" stroke="var(--figure-ink-soft)" stroke-width="1" opacity="0.6"/>
+  <path d="M56 282L518 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M526 282L517 285.6L517 278.4Z" fill="var(--figure-ink)"/>
+  <path d="M56 282L56 32" fill="none" stroke="var(--figure-ink)" stroke-width="1.7"/>
+  <path d="M56 24L59.6 33L52.4 33Z" fill="var(--figure-ink)"/>
+  <text x="65" y="33" fill="var(--figure-ink)" font-size="13"><tspan font-style="italic">v</tspan> (m.s<tspan dy="-5" font-size="9.5">−1</tspan><tspan dy="5">)</tspan></text>
+  <text x="522" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle"><tspan font-style="italic">t</tspan> (s)</text>
+  <path d="M101 279L101 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="101" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,1</text>
+  <path d="M146 279L146 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="146" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,2</text>
+  <path d="M191 279L191 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="191" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle">0,3</text>
+  <path d="M236 279L236 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="236" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle"></text>
+  <path d="M281 279L281 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="281" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle"></text>
+  <path d="M326 279L326 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="326" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle"></text>
+  <path d="M371 279L371 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="371" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle"></text>
+  <path d="M416 279L416 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="416" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle"></text>
+  <path d="M461 279L461 286" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="461" y="299" fill="var(--figure-ink)" font-size="13" text-anchor="middle"></text>
+  <path d="M52 282L59 282" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="48" y="286.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0</text>
+  <path d="M52 234L59 234" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="48" y="238.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,2</text>
+  <path d="M52 186L59 186" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="48" y="190.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,4</text>
+  <path d="M52 138L59 138" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="48" y="142.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,6</text>
+  <path d="M52 90L59 90" fill="none" stroke="var(--figure-ink)" stroke-width="1.3"/>
+  <text x="48" y="94.5" fill="var(--figure-ink)" font-size="13" text-anchor="end">0,8</text>
+  <path d="M56 282L104.6 54" fill="none" stroke="var(--figure-ink)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M281 282L281 42" fill="none" stroke="var(--figure-ink)" stroke-width="2" stroke-dasharray="8 4"/>
+  <path d="M56.0 282.0L57.9 273.4L59.8 265.1L61.6 257.2L63.5 249.6L65.4 242.3L67.2 235.3L69.1 228.6L71.0 222.1L72.9 216.0L74.8 210.0L76.6 204.3L78.5 198.9L80.4 193.7L82.2 188.7L84.1 183.8L86.0 179.2L87.9 174.8L89.8 170.6L91.6 166.5L93.5 162.6L95.4 158.8L97.2 155.2L99.1 151.8L101.0 148.5L102.9 145.3L104.8 142.3L106.6 139.4L108.5 136.6L110.4 133.9L112.2 131.3L114.1 128.8L116.0 126.5L117.9 124.2L119.8 122.0L121.6 119.9L123.5 117.9L125.4 116.0L127.2 114.2L129.1 112.4L131.0 110.7L132.9 109.1L134.8 107.5L136.6 106.0L138.5 104.6L140.4 103.2L142.2 101.9L144.1 100.6L146.0 99.4L147.9 98.2L149.8 97.1L151.6 96.0L153.5 95.0L155.4 94.0L157.2 93.1L159.1 92.2L161.0 91.3L162.9 90.4L164.8 89.6L166.6 88.9L168.5 88.1L170.4 87.4L172.2 86.8L174.1 86.1L176.0 85.5L177.9 84.9L179.8 84.3L181.6 83.8L183.5 83.2L185.4 82.7L187.2 82.2L189.1 81.8L191.0 81.3L192.9 80.9L194.8 80.5L196.6 80.1L198.5 79.7L200.4 79.3L202.2 79.0L204.1 78.7L206.0 78.3L207.9 78.0L209.8 77.7L211.6 77.4L213.5 77.2L215.4 76.9L217.2 76.7L219.1 76.4L221.0 76.2L222.9 76.0L224.8 75.8L226.6 75.6L228.5 75.4L230.4 75.2L232.2 75.0L234.1 74.8L236.0 74.7L237.9 74.5L239.8 74.4L241.6 74.2L243.5 74.1L245.4 73.9L247.2 73.8L249.1 73.7L251.0 73.6L252.9 73.5L254.8 73.4L256.6 73.2L258.5 73.1L260.4 73.1L262.2 73.0L264.1 72.9L266.0 72.8L267.9 72.7L269.8 72.6L271.6 72.6L273.5 72.5L275.4 72.4L277.2 72.3L279.1 72.3L281.0 72.2L282.9 72.2L284.8 72.1L286.6 72.1L288.5 72.0L290.4 72.0L292.2 71.9L294.1 71.9L296.0 71.8L297.9 71.8L299.8 71.7L301.6 71.7L303.5 71.7L305.4 71.6L307.2 71.6L309.1 71.6L311.0 71.5L312.9 71.5L314.8 71.5L316.6 71.4L318.5 71.4L320.4 71.4L322.2 71.4L324.1 71.3L326.0 71.3L327.9 71.3L329.8 71.3L331.6 71.3L333.5 71.2L335.4 71.2L337.2 71.2L339.1 71.2L341.0 71.2L342.9 71.2L344.8 71.1L346.6 71.1L348.5 71.1L350.4 71.1L352.2 71.1L354.1 71.1L356.0 71.1L357.9 71.1L359.8 71.0L361.6 71.0L363.5 71.0L365.4 71.0L367.2 71.0L369.1 71.0L371.0 71.0L372.9 71.0L374.8 71.0L376.6 71.0L378.5 71.0L380.4 71.0L382.2 70.9L384.1 70.9L386.0 70.9L387.9 70.9L389.8 70.9L391.6 70.9L393.5 70.9L395.4 70.9L397.2 70.9L399.1 70.9L401.0 70.9L402.9 70.9L404.8 70.9L406.6 70.9L408.5 70.9L410.4 70.9L412.2 70.9L414.1 70.9L416.0 70.9L417.9 70.9L419.8 70.9L421.6 70.9L423.5 70.9L425.4 70.9L427.2 70.9L429.1 70.9L431.0 70.9L432.9 70.8L434.8 70.8L436.6 70.8L438.5 70.8L440.4 70.8L442.2 70.8L444.1 70.8L446.0 70.8L447.9 70.8L449.8 70.8L451.6 70.8L453.5 70.8L455.4 70.8L457.2 70.8L459.1 70.8L461.0 70.8L462.9 70.8L464.8 70.8L466.6 70.8L468.5 70.8L470.4 70.8L472.2 70.8L474.1 70.8L476.0 70.8L477.9 70.8L479.8 70.8L481.6 70.8L483.5 70.8L485.4 70.8L487.2 70.8L489.1 70.8L491.0 70.8L492.9 70.8L494.8 70.8L496.6 70.8L498.5 70.8L500.4 70.8L502.2 70.8L504.1 70.8L506.0 70.8" fill="none" stroke="var(--figure-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="104.4" y="93" width="20.1" height="16" fill="var(--figure-surface)"/>
+  <text x="106.4" y="105" fill="var(--figure-ink)" font-size="13">(T)</text>
+  <rect x="161.8" y="194.8" width="40.4" height="16" fill="var(--figure-surface)"/>
+  <text x="182" y="206.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">zone1</text>
+  <rect x="359.8" y="194.8" width="40.4" height="16" fill="var(--figure-surface)"/>
+  <text x="380" y="206.8" fill="var(--figure-ink)" font-size="13" text-anchor="middle">zone2</text>
+  <text x="281" y="330" fill="var(--figure-ink)" font-size="13" text-anchor="middle">Figure 2</text>
+</svg>

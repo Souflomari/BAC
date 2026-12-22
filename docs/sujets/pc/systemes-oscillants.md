@@ -65,9 +65,11 @@ droite, origine $O$ à la position d'équilibre, abscisse $x$.
 
 *Figure 4 (courbe) :* $x\ (\text{cm})$ en fonction de $t\ (\text{s})$ ; sinusoïde
 d'amplitude $X_m = 6\ \text{cm}$ ; ordonnées graduées $-6,\ -3,\ 3,\ 6$ ;
-abscisses repérées aux valeurs $0{,}5$ et $1$. La courbe part de $x(0) \approx
--6\ \text{cm}$ (minimum) à $t = 0$ *(lecture à confirmer)* et oscille entre $-6$
-et $+6\ \text{cm}$ ; période $T_0$ à lire graphiquement.
+abscisses repérées aux valeurs $0{,}5$ et $1$. La courbe part de $x(0) =
++6\ \text{cm}$ (maximum) à $t = 0$ et oscille entre $-6$ et $+6\ \text{cm}$ ; maxima à
+$0$, $0{,}5$ et $1\ \text{s}$, donc $T_0 = 0{,}5\ \text{s}$ et $\varphi = 0$ (relu sur le
+scan p. 8 et confirmé par le corrigé d'AlloSchool le 2026-12-22 ; l'ancienne lecture,
+départ au minimum, était fausse).
 
 ---
 
